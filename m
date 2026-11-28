@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.6.4.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795895006;
-	b=1P2zMlmpYxympZ4Hoks22bXoyHIM/YAmkqITpUSBzqFp+pwZRsc9jdtDUnWCql4nJPYO
-	 MSIPvh/gI85RSI5I1zoT7X4PcOXR4WYeeeTno8n+tZWnppXemTdQMm64jbWoI5Ko4XF9r
-	 /rarvnth/M6dKhP7UNS1H//PTpu12OQkVO4lsmF8LX1m86jrgqeA+dLsRG/S3y/voqRGu
-	 LfWVYZtuBafc0zOZ0SRnz17EpthOMNOlxP6/2/Fiee28fXE+dFu0F2P2jq4rxRrHTt79K
-	 8UGaTo+lLZnQ61H1mTVZKKB9y7DuB1LGJbXT+f7UTbZi5SGG5No/lXaZmL+A8iDoyNQ==
+	b=5heuYB/a7Ee0ikuy/+A9cLAVIPvWgtEUOvptd4D0CDeYVS9CCUAhyxf9X7cF3urFjZYl
+	 L+rvovcbpZv8Abkb9KnRoryq/T8oS7yK/7lXBuPF3HK21ZZV22SKP0qpESlCVJ9akgMSh
+	 x3RXi0TXHyq9fMWzLyCo3b0ylO1zq/BOejyOA9vzosJPpfxXqpxsnwDcm5Kzk12FFb52z
+	 9vwbY3YNBod8avX6nHIrVx5p+IDvbyOi/Du0RHGG8YmmfoUpdpROGzVMrqhlv67MHDENi
+	 BetmGHRHb+yu0zH8jh7S4i0uH8djx0nj949Mt+5bGXY3TEKJhIBr1smrKhQmB62rDsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795895006;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=XRM7ZTivcOgu0OCn4Sr4E0B/sknylFmGtW6WZO+Fs9A=;
-	b=RuSbRZmTYe+92uln1uEHWSOGrfBLlyOua2he4LshyEKi3AE2ZnWGRHQBSYLCoiE2YYh3
-	 xG1AjTJwSF9F72kBpAJBw/IgldgusyMrCmT4VyRWmYSRGWNCjBejvDQHjQIAfMxDiHGFD
-	 znT3/nnWz40zIY1oaBv6q/GpmIV138VI0AljSAh3Jsd+SAhPfuaIJldn8LB00FlV3jeAg
-	 usSEPMs3l6swwiCvunAPHFzuXGwhrXx+YyN3rqB4WhDjv+el8L/alvA4OITCEOTMFoPpW
-	 /j1/pRjiPXMaTKhkac7wgaUMW7iQJ2ynXmwwfUbEvcngzXI1Q7+tx2x8kmG+0qazFAw==
+	bh=8X14hS5dN1AiUCcoY483iFJOPfstqYylz/eAOeRvuhA=;
+	b=fDgJoTQuci0G1F83L0TSk67xYiyUVH7GBeIlMdpLC+u//TM84PLu6zhrJAvyCJ+Fbhb/
+	 D7pjKnAcMYhZYGmo5V98WtHR3eMHDHGUB9iqoqfeHC1UKw1ST+nI5PGQxBtn2iFjVeUqy
+	 FwpfbDYlEQKYntLQQDVrw/1I+ZF2Mus/8MQot4uEMwRDCKWBZS1PS6lCfUZZF9KuN1tUc
+	 93HDk3lQEecv6CKIaIFaCR5GwA3yRPv09ftBPa5k+D7uyxNZClpARf6PG2ptMhaAcZ4ek
+	 MuvbKyFmPdor4WThULTmFDAly6v/FVKj+EhUsojcWu0pcZ+c2vUkWBHT/O099LGnGeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OmAJphwY;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=iSD0y163;
 	arc=none smtp.remote-ip=101.6.4.70
 Received: from tsinghua.edu.cn (smtp46.tsinghua.edu.cn [101.6.4.70])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4D00606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 101D0606A32D
 	for <kvm@vger.kernel.org>; Sat, 28 Nov 2026 19:43:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D00606A32A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 101D0606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OmAJphwY
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=iSD0y163
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
 	Date:Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=XRM7ZTivcOgu0OCn4Sr4E0B/sknylFmGtW
-	6WZO+Fs9A=; b=OmAJphwYMH3DPA7JucU9WvRt0Evp0iYoHhu4FZCF+teSTCCbu/
-	dKqKUHZNE3w/42OQyc+y3QPzJsT8VRQUbP43VYUrNxva/CEg/GyfQjTOBZBjvo1h
-	BhQLwD3vr5UyPasGTpgNdjEBtlLQ8LrybfOgUgQCrqOYKQ2AIRBE5SL8Y=
+	Content-Transfer-Encoding; bh=8X14hS5dN1AiUCcoY483iFJOPfstqYylz/
+	eAOeRvuhA=; b=iSD0y163e0WRfVt1So39vsncodlgpC3v5NQqNuc04ySVHjXJUH
+	o8QTPt14BCfIBec/pudor6emo9rniQS7Vi97aAjh1+H4yR3+hB7XXvnjz8DlG77N
+	qLm/AWqRTdgEkpx0b5ySacBiIlSRqKyTp+MTk6poh9UPIvEkSh32nVqQg=
 Received: from ubuntu (unknown [183.173.19.62])
-	by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S18;
-	Sun, 29 Nov 2026 03:43:16 +0800 (CST)
+	by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S16;
+	Sun, 29 Nov 2026 03:43:15 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>,
@@ -59,9 +59,9 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	bin.meng@processmission.com,
 	tangtao1634@phytium.com.cn
-Subject: [PATCH v2 16/20] hw/arm: add Radxa ROCK 5B board
-Date: Sun, 29 Nov 2026 03:42:55 +0800
-Message-ID: <b6fb59f666fb545ddeda159eb2aefa3550cfa8c1.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 14/20] hw/misc: add RK3588 SCMI server
+Date: Sun, 29 Nov 2026 03:42:53 +0800
+Message-ID: <acc998b671dddc58cc342b0800f45274212e3c48.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
@@ -75,289 +75,704 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQCXUwHGLgtrS1lmAg--.25996S18
-X-Coremail-Antispam: 1UD129KBjvJXoW3Xw1ktrWUXFWDGr15ur47twb_yoW3ZFy8pF
-	15C3s7WrZ7WF4a9w4fXFyj9a15Xw4v9a4jqr1fu3sYyF9rtr1j9r48t34Fka9rWr4qya15
-	CrZ3Xr1Sq3W5XaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUHq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
-	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
-	z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
-	4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26F4U
-	JVW0owAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFc
-	xC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_
-	Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2
-	IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4vE
-	14v_WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14
-	v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkG
-	c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI
-	0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_
-	Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0pR0_M
-	-UUUUU=
+X-CM-TRANSID:ywQGZQCXUwHGLgtrS1lmAg--.25996S16
+X-Coremail-Antispam: 1UD129KBjvAXoW3uw18JrWUKrW8Cw47Kw45ZFb_yoW8Cw4rAo
+	WUGr95tr1Fgr4rAFn5uw1UJ3y0vryjkay2yws0qrs093ZrX3s5G3ZrJa95J34fGrW8ZryU
+	Wry0q3s7t392kryxn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUOK7AC8VAFwI0_Wr0E3s1l1xkIjI8I6I8E6xAIw20EY4v20xva
+	j40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l82xGYIkIc2x26280x7IE14v26r126s0DM28Irc
+	Ia0xkI8VCY1x0267AKxVW5JVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l
+	84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJV
+	WxJr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8
+	Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrV
+	ACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWU
+	JVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5c
+	I20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r4a6rW5MxkIecxE
+	wVAFwVWrMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrV
+	AFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWrXwCI
+	c40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267
+	AKxVW8Jr0_Cr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8
+	JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7sR_
+	VWlPUUUUU==
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Add initial support for the Radxa ROCK 5B board, which uses the RK3588
-SoC and 128 MiB to 16 GiB of DRAM. Support direct Linux booting.
+RK3588 firmware exposes SCMI through the SMC transport.  Add a minimal
+server implementing the Base and Clock protocols and the shared memory
+area described by the upstream RK3588 device tree, so a guest can
+exercise the standard arm,scmi-smc path without running a complete
+BL31 image.
 
-The first -serial option drives UART2, the debug console on the ROCK 5B
-header. Further -serial options connect to UART1 and UART3 through UART9
-in that order.
+Provide the CPUL, DSU, CPUB01 and CPUB23 clocks using the nominal
+PVTPLL rates accepted by TF-A v2.12. Clock rates and enable state are
+maintained independently of the CRU registers.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- MAINTAINERS        |   1 +
- hw/arm/Kconfig     |   6 ++
- hw/arm/meson.build |   1 +
- hw/arm/rock-5b.c   | 200 +++++++++++++++++++++++++++++++++++++++++++++
- 4 files changed, 208 insertions(+)
- create mode 100644 hw/arm/rock-5b.c
+ MAINTAINERS                    |   2 +
+ hw/misc/meson.build            |   1 +
+ hw/misc/rk3588-scmci.c         | 589 +++++++++++++++++++++++++++++++++
+ include/hw/misc/rk3588-scmci.h |  25 ++
+ 4 files changed, 617 insertions(+)
+ create mode 100644 hw/misc/rk3588-scmci.c
+ create mode 100644 include/hw/misc/rk3588-scmci.h
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index f0dac01ebd..e5360538ec 100644
+index 200d827112..f0dac01ebd 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1065,6 +1065,7 @@ M: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
- L: qemu-arm@nongnu.org
- S: Maintained
+@@ -1067,9 +1067,11 @@ S: Maintained
  F: hw/arm/rk3588.c
-+F: hw/arm/rock-5b.c
  F: hw/misc/rockchip_cru.c
  F: hw/misc/rockchip_otp.c
- F: hw/misc/rk3588-scmci.c
-diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index eaa55eae29..40f7de823c 100644
---- a/hw/arm/Kconfig
-+++ b/hw/arm/Kconfig
-@@ -783,3 +783,9 @@ config RK3588
-     select REGISTER
-     select ROCKCHIP_SFC
-     select UNIMP
-+
-+config ROCK5B
-+    bool
-+    default y
-+    depends on TCG && AARCH64
-+    select RK3588
-diff --git a/hw/arm/meson.build b/hw/arm/meson.build
-index 70c835814f..9af1e01037 100644
---- a/hw/arm/meson.build
-+++ b/hw/arm/meson.build
-@@ -121,5 +121,6 @@ arm_common_ss.add(when: ['CONFIG_AXIADO_EVK', 'TARGET_AARCH64'], if_true: files(
- arm_common_ss.add(files('boot.c'))
++F: hw/misc/rk3588-scmci.c
+ F: hw/ssi/rockchip_sfc.c
+ F: hw/timer/rockchip-hptimer.c
+ F: include/hw/arm/rk3588.h
++F: include/hw/misc/rk3588-scmci.h
+ F: include/hw/timer/rockchip-hptimer.h
  
- arm_common_ss.add(when: 'CONFIG_RK3588', if_true: files('rk3588.c'))
-+arm_common_ss.add(when: 'CONFIG_ROCK5B', if_true: files('rock-5b.c'))
+ SABRELITE / i.MX6
+diff --git a/hw/misc/meson.build b/hw/misc/meson.build
+index 51c09b056e..8f13f5da77 100644
+--- a/hw/misc/meson.build
++++ b/hw/misc/meson.build
+@@ -16,6 +16,7 @@ system_ss.add(when: 'CONFIG_PL310', if_true: files('arm_l2x0.c'))
+ system_ss.add(when: 'CONFIG_INTEGRATOR_DEBUG', if_true: files('arm_integrator_debug.c'))
+ system_ss.add(when: 'CONFIG_A9SCU', if_true: files('a9scu.c'))
+ system_ss.add(when: 'CONFIG_ARM11SCU', if_true: files('arm11scu.c'))
++system_ss.add(when: 'CONFIG_RK3588', if_true: files('rk3588-scmci.c'))
  
- hw_common_arch += {'arm': arm_common_ss}
-diff --git a/hw/arm/rock-5b.c b/hw/arm/rock-5b.c
+ system_ss.add(when: 'CONFIG_ARM_V7M', if_true: files('armv7m_ras.c'))
+ 
+diff --git a/hw/misc/rk3588-scmci.c b/hw/misc/rk3588-scmci.c
 new file mode 100644
-index 0000000000..7906d53175
+index 0000000000..956919e823
 --- /dev/null
-+++ b/hw/arm/rock-5b.c
-@@ -0,0 +1,200 @@
++++ b/hw/misc/rk3588-scmci.c
+@@ -0,0 +1,589 @@
 +/*
-+ * Radxa ROCK 5B Board emulation
++ * Rockchip RK3588 SCMI server
++ *
++ * The RK3588 firmware exposes SCMI through the SMC transport rather
++ * than through a mailbox.  This model provides the shared memory area
++ * and a minimal server implementing the Base and Clock protocols. Clock rates
++ * and enable state are maintained independently of CRU registers. It is
++ * intended to let a guest exercise the standard arm,scmi-smc path without
++ * running a complete BL31 image.
 + *
 + * Copyright (C) 2026 Process Mission
-+ *
-+ * Authors:
-+ *    Chao Liu <chao.liu@processmission.com>
 + *
 + * SPDX-License-Identifier: GPL-2.0-or-later
 + */
 +
 +#include "qemu/osdep.h"
-+#include "qemu/error-report.h"
-+#include "qemu/module.h"
-+#include "qemu/units.h"
 +#include "qapi/error.h"
-+#include "hw/arm/boot.h"
-+#include "hw/arm/rk3588.h"
-+#include "hw/core/boards.h"
-+#include "hw/core/qdev-properties-system.h"
-+#include "system/address-spaces.h"
-+#include "system/device_tree.h"
-+#include "system/kvm.h"
-+#include "system/qtest.h"
-+#include "system/system.h"
++#include "qemu/bswap.h"
++#include "hw/arm/arm-smc.h"
++#include "hw/core/qdev-properties.h"
++#include "hw/core/resettable.h"
++#include "hw/core/sysbus.h"
++#include "hw/misc/rk3588-scmci.h"
++#include "system/memory.h"
 +
-+#define TYPE_ROCK5B_MACHINE MACHINE_TYPE_NAME("rock-5b")
-+OBJECT_DECLARE_SIMPLE_TYPE(Rock5BMachineState, ROCK5B_MACHINE)
-+
-+enum {
-+    ROCK5B_LOW_RAM,
-+    ROCK5B_HIGH_RAM,
-+};
-+
-+static const MemMapEntry rock5b_memmap[] = {
-+    [ROCK5B_LOW_RAM]  = { 0x000000000, 0x0f0000000 },
-+    [ROCK5B_HIGH_RAM] = { 0x100000000, 0x310000000 },
-+};
-+
-+/* Match the low-memory reservation made by Rockchip U-Boot for BL31. */
-+#define ROCK5B_FIRMWARE_RESERVED_SIZE (2 * MiB)
-+/* UART2 drives the board's debug header. */
-+#define ROCK5B_CONSOLE_UART 2
-+
-+struct Rock5BMachineState {
-+    MachineState parent_obj;
-+
-+    RK3588SoCState soc;
-+    MemoryRegion low_ram;
-+    MemoryRegion high_ram;
-+    uint64_t low_ram_size;
-+    uint64_t high_ram_size;
-+    struct arm_boot_info binfo;
-+};
++#define RK3588_SCMI_SHORT_NAME_SIZE     16
++#define RK3588_SCMI_MAX_STR_SIZE        64
 +
 +/*
-+ * The first -serial option drives the debug console; further options
-+ * connect to the remaining UARTs in index order.
++ * Use the U-Boot v2025.01 SPL boot rate, with DSU using its default
++ * LPLL source and divide-by-one setting.
 + */
-+static void rock5b_connect_serial(Rock5BMachineState *s)
++#define RK3588_SCMI_BOOT_RATE           816000000ULL
++
++#define RK3588_SCMI_CPUL                0
++#define RK3588_SCMI_DSU                 1
++#define RK3588_SCMI_CPUB01              2
++#define RK3588_SCMI_CPUB23              3
++
++/*
++ * TF-A v2.12 PVTPLL nominal rates, sorted ascending for enumeration and
++ * selection. These differ from the firmware's advertised rate lists.
++ */
++static const uint64_t rk3588_cpul_rates[] = {
++    408000000, 600000000, 816000000, 1008000000, 1200000000,
++    1416000000, 1608000000, 1704000000, 1800000000,
++};
++
++static const uint64_t rk3588_cpub_rates[] = {
++    408000000, 600000000, 816000000, 1008000000, 1200000000,
++    1416000000, 1608000000, 1800000000, 2016000000, 2112000000,
++    2208000000, 2256000000, 2304000000, 2352000000, 2400000000,
++};
++
++static const struct {
++    const char *name;
++    const uint64_t *rates;
++    size_t num_rates;
++} rk3588_scmi_clocks[] = {
++    [RK3588_SCMI_CPUL] = {
++        "scmi_clk_cpul", rk3588_cpul_rates, ARRAY_SIZE(rk3588_cpul_rates),
++    },
++    [RK3588_SCMI_DSU] = {
++        "scmi_clk_dsu", rk3588_cpul_rates, ARRAY_SIZE(rk3588_cpul_rates),
++    },
++    [RK3588_SCMI_CPUB01] = {
++        "scmi_clk_cpub01", rk3588_cpub_rates, ARRAY_SIZE(rk3588_cpub_rates),
++    },
++    [RK3588_SCMI_CPUB23] = {
++        "scmi_clk_cpub23", rk3588_cpub_rates, ARRAY_SIZE(rk3588_cpub_rates),
++    },
++};
++
++/* SCMI shared memory layout, see Linux struct scmi_shared_mem. */
++#define SCMI_SHMEM_RESERVED             0x00
++#define SCMI_SHMEM_CHANNEL_STATUS       0x04
++#define SCMI_SHMEM_RESERVED1            0x08
++#define SCMI_SHMEM_FLAGS                0x10
++#define SCMI_SHMEM_LENGTH               0x14
++#define SCMI_SHMEM_MSG_HEADER           0x18
++#define SCMI_SHMEM_MSG_PAYLOAD          0x1c
++
++/* Space for response data after the 32-bit SCMI status code. */
++#define RK3588_SCMI_RESP_MAX \
++    (RK3588_SCMI_SHMEM_SIZE - SCMI_SHMEM_MSG_PAYLOAD - sizeof(uint32_t))
++
++#define SCMI_SHMEM_CHANNEL_FREE         BIT(0)
++#define SCMI_SHMEM_CHANNEL_ERROR        BIT(1)
++
++#define SCMI_MSG_ID(hdr)                ((hdr) & 0xff)
++#define SCMI_MSG_PROTOCOL(hdr)          (((hdr) >> 10) & 0xff)
++
++#define SCMI_PROTOCOL_BASE              0x10
++#define SCMI_PROTOCOL_CLOCK             0x14
++
++#define SCMI_SUCCESS                    0
++#define SCMI_ERR_SUPPORT                (-1)
++#define SCMI_ERR_PARAMS                 (-2)
++#define SCMI_ERR_NOT_FOUND              (-4)
++#define SCMI_ERR_OUT_OF_RANGE           (-5)
++#define SCMI_ERR_PROTOCOL               (-10)
++
++#define SCMI_BASE_PROTOCOL_VERSION      0x00020001
++#define SCMI_CLOCK_PROTOCOL_VERSION     0x00020000
++
++#define SCMI_CLOCK_EXTENDED_NAMES        BIT(29)
++#define SCMI_CLOCK_ENABLED               BIT(0)
++
++#define SCMI_CLOCK_SET_ASYNC            BIT(0)
++#define SCMI_CLOCK_SET_IGNORE_RESP      BIT(1)
++#define SCMI_CLOCK_SET_ROUND_UP         BIT(2)
++#define SCMI_CLOCK_SET_ROUND_AUTO       BIT(3)
++
++/* Each rate list is preceded by a 32-bit count/flags field. */
++G_STATIC_ASSERT(sizeof(rk3588_cpul_rates) + sizeof(uint32_t) <=
++                RK3588_SCMI_RESP_MAX);
++G_STATIC_ASSERT(sizeof(rk3588_cpub_rates) + sizeof(uint32_t) <=
++                RK3588_SCMI_RESP_MAX);
++
++struct RK3588SCMIState {
++    /*< private >*/
++    SysBusDevice parent_obj;
++
++    /*< public >*/
++    MemoryRegion shmem;
++    uint8_t *shmem_ptr;
++    uint64_t clock_rate[ARRAY_SIZE(rk3588_scmi_clocks)];
++    uint32_t clock_config[ARRAY_SIZE(rk3588_scmi_clocks)];
++    bool smc_registered;
++};
++
++static uint32_t rk3588_scmi_rd32(RK3588SCMIState *s, hwaddr offset)
 +{
-+    unsigned int hd = 1;
++    return ldl_le_p(s->shmem_ptr + offset);
++}
 +
-+    /* UART0 in the PMU power domain is not modeled. */
-+    for (unsigned int i = 1; i < RK3588_NUM_UARTS; i++) {
-+        g_autofree char *prop = g_strdup_printf("uart%u-chardev", i);
++static void rk3588_scmi_wr32(RK3588SCMIState *s, hwaddr offset, uint32_t value)
++{
++    stl_le_p(s->shmem_ptr + offset, value);
++}
 +
-+        qdev_prop_set_chr(DEVICE(&s->soc), prop,
-+                          serial_hd(i == ROCK5B_CONSOLE_UART ? 0 : hd++));
++static void rk3588_scmi_put_name(uint8_t *dst, const char *name)
++{
++    size_t len = strlen(name);
++
++    memset(dst, 0, RK3588_SCMI_SHORT_NAME_SIZE);
++    memcpy(dst, name, MIN(len, RK3588_SCMI_SHORT_NAME_SIZE));
++}
++
++static int32_t rk3588_scmi_base_protocol(RK3588SCMIState *s, uint8_t msg_id,
++                                         const uint8_t *req, size_t req_len,
++                                         uint8_t *resp, size_t *resp_len)
++{
++    uint32_t value;
++
++    switch (msg_id) {
++    case 0x0: /* PROTOCOL_VERSION */
++        stl_le_p(resp, SCMI_BASE_PROTOCOL_VERSION);
++        *resp_len = 4;
++        return SCMI_SUCCESS;
++
++    case 0x1: /* PROTOCOL_ATTRIBUTES */
++        resp[0] = 1; /* one implemented protocol: Clock */
++        resp[1] = 1; /* one agent */
++        resp[2] = 0;
++        resp[3] = 0;
++        *resp_len = 4;
++        return SCMI_SUCCESS;
++
++    case 0x2: /* PROTOCOL_MESSAGE_ATTRIBUTES */
++        if (req_len < 4) {
++            return SCMI_ERR_PROTOCOL;
++        }
++        value = ldl_le_p(req);
++        if (value > 0x7) {
++            return SCMI_ERR_NOT_FOUND;
++        }
++        stl_le_p(resp, 0);
++        *resp_len = 4;
++        return SCMI_SUCCESS;
++
++    case 0x3: /* BASE_DISCOVER_VENDOR */
++    case 0x4: /* BASE_DISCOVER_SUB_VENDOR */
++        rk3588_scmi_put_name(resp, "QEMU");
++        *resp_len = RK3588_SCMI_SHORT_NAME_SIZE;
++        return SCMI_SUCCESS;
++
++    case 0x5: /* BASE_DISCOVER_IMPLEMENT_VERSION */
++        stl_le_p(resp, 1);
++        *resp_len = 4;
++        return SCMI_SUCCESS;
++
++    case 0x6: /* BASE_DISCOVER_LIST_PROTOCOLS */
++        if (req_len < 4) {
++            return SCMI_ERR_PROTOCOL;
++        }
++        value = ldl_le_p(req);
++        if (value == 0) {
++            stl_le_p(resp, 1);
++            resp[4] = SCMI_PROTOCOL_CLOCK;
++            resp[5] = 0;
++            resp[6] = 0;
++            resp[7] = 0;
++            *resp_len = 8;
++        } else {
++            stl_le_p(resp, 0);
++            *resp_len = 4;
++        }
++        return SCMI_SUCCESS;
++
++    case 0x7: /* BASE_DISCOVER_AGENT */
++        if (req_len < 4) {
++            return SCMI_ERR_PROTOCOL;
++        }
++        value = ldl_le_p(req);
++        if (value == UINT32_MAX) {
++            value = 1; /* The single agent using this channel. */
++        }
++        if (value > 1) {
++            return SCMI_ERR_NOT_FOUND;
++        }
++        stl_le_p(resp, value);
++        rk3588_scmi_put_name(resp + 4, value ? "QEMU" : "platform");
++        *resp_len = 4 + RK3588_SCMI_SHORT_NAME_SIZE;
++        return SCMI_SUCCESS;
++
++    default:
++        return SCMI_ERR_SUPPORT;
 +    }
 +}
 +
 +/*
-+ * arm_load_dtb() replaces the memory nodes with a single node for low RAM;
-+ * add the RAM above the peripheral hole.
++ * Caller validates id. ROUND_AUTO takes precedence; ties select the lower rate.
 + */
-+static void rock5b_modify_dtb(const struct arm_boot_info *binfo, void *fdt)
++static int32_t rk3588_scmi_select_rate(uint32_t id, uint32_t flags,
++                                       uint64_t requested, uint64_t *selected)
 +{
-+    const Rock5BMachineState *s = container_of(binfo, Rock5BMachineState,
-+                                               binfo);
-+    hwaddr base = rock5b_memmap[ROCK5B_HIGH_RAM].base;
-+    g_autofree char *node = NULL;
-+    uint32_t acells, scells;
++    const uint64_t *rates = rk3588_scmi_clocks[id].rates;
++    size_t count = rk3588_scmi_clocks[id].num_rates;
++    size_t i;
 +
-+    if (!s->high_ram_size) {
++    for (i = 0; i < count && rates[i] < requested; i++) {
++        /* Find the first rate at least as high as requested. */
++    }
++    if (i < count && rates[i] == requested) {
++        *selected = rates[i];
++    } else if (flags & SCMI_CLOCK_SET_ROUND_AUTO) {
++        if (i == 0) {
++            *selected = rates[0];
++        } else if (i == count ||
++                   requested - rates[i - 1] <= rates[i] - requested) {
++            *selected = rates[i - 1];
++        } else {
++            *selected = rates[i];
++        }
++    } else if (flags & SCMI_CLOCK_SET_ROUND_UP) {
++        if (i == count) {
++            return SCMI_ERR_OUT_OF_RANGE;
++        }
++        *selected = rates[i];
++    } else {
++        if (i == 0) {
++            return SCMI_ERR_OUT_OF_RANGE;
++        }
++        *selected = rates[i - 1];
++    }
++    return SCMI_SUCCESS;
++}
++
++static int32_t rk3588_scmi_clock_protocol(RK3588SCMIState *s, uint8_t msg_id,
++                                          const uint8_t *req, size_t req_len,
++                                          uint8_t *resp, size_t *resp_len)
++{
++    uint32_t id;
++
++    switch (msg_id) {
++    case 0x0: /* PROTOCOL_VERSION */
++        stl_le_p(resp, SCMI_CLOCK_PROTOCOL_VERSION);
++        *resp_len = 4;
++        return SCMI_SUCCESS;
++
++    case 0x1: /* PROTOCOL_ATTRIBUTES */
++        stw_le_p(resp, ARRAY_SIZE(rk3588_scmi_clocks));
++        resp[2] = 0;
++        resp[3] = 0;
++        *resp_len = 4;
++        return SCMI_SUCCESS;
++
++    case 0x2: /* PROTOCOL_MESSAGE_ATTRIBUTES */
++        if (req_len < 4) {
++            return SCMI_ERR_PROTOCOL;
++        }
++        id = ldl_le_p(req);
++        if (id > 0x8 && id != 0xb) {
++            return SCMI_ERR_NOT_FOUND;
++        }
++        stl_le_p(resp, 0);
++        *resp_len = 4;
++        return SCMI_SUCCESS;
++
++    case 0x3: /* CLOCK_ATTRIBUTES */
++        if (req_len < 4) {
++            return SCMI_ERR_PROTOCOL;
++        }
++        id = ldl_le_p(req);
++        if (id >= ARRAY_SIZE(rk3588_scmi_clocks)) {
++            return SCMI_ERR_NOT_FOUND;
++        }
++        stl_le_p(resp, SCMI_CLOCK_EXTENDED_NAMES |
++                       (s->clock_config[id] & SCMI_CLOCK_ENABLED));
++        rk3588_scmi_put_name(resp + 4, rk3588_scmi_clocks[id].name);
++        stl_le_p(resp + 4 + RK3588_SCMI_SHORT_NAME_SIZE, 0);
++        *resp_len = 4 + RK3588_SCMI_SHORT_NAME_SIZE + 4;
++        return SCMI_SUCCESS;
++
++    case 0x4: { /* CLOCK_DESCRIBE_RATES */
++        uint32_t rate_index;
++        size_t count;
++
++        if (req_len < 8) {
++            return SCMI_ERR_PROTOCOL;
++        }
++        id = ldl_le_p(req);
++        rate_index = ldl_le_p(req + 4);
++        if (id >= ARRAY_SIZE(rk3588_scmi_clocks)) {
++            return SCMI_ERR_NOT_FOUND;
++        }
++        count = rk3588_scmi_clocks[id].num_rates;
++        if (rate_index >= count) {
++            return SCMI_ERR_OUT_OF_RANGE;
++        }
++        count -= rate_index;
++        stl_le_p(resp, count);
++        for (size_t i = 0; i < count; i++) {
++            stq_le_p(resp + 4 + i * 8,
++                     rk3588_scmi_clocks[id].rates[rate_index + i]);
++        }
++        *resp_len = 4 + count * 8;
++        return SCMI_SUCCESS;
++    }
++
++    case 0x5: { /* CLOCK_RATE_SET */
++        uint32_t flags;
++        uint64_t rate;
++        int32_t status;
++
++        if (req_len < 16) {
++            return SCMI_ERR_PROTOCOL;
++        }
++        flags = ldl_le_p(req);
++        id = ldl_le_p(req + 4);
++        if (id >= ARRAY_SIZE(rk3588_scmi_clocks)) {
++            return SCMI_ERR_NOT_FOUND;
++        }
++        if (flags & ~(SCMI_CLOCK_SET_ASYNC | SCMI_CLOCK_SET_IGNORE_RESP |
++                      SCMI_CLOCK_SET_ROUND_UP | SCMI_CLOCK_SET_ROUND_AUTO)) {
++            return SCMI_ERR_PARAMS;
++        }
++        if (flags & SCMI_CLOCK_SET_ASYNC) {
++            return SCMI_ERR_SUPPORT;
++        }
++        rate = ldq_le_p(req + 8);
++        status = rk3588_scmi_select_rate(id, flags, rate, &rate);
++        if (status != SCMI_SUCCESS) {
++            return status;
++        }
++        s->clock_rate[id] = rate;
++        if (id == RK3588_SCMI_CPUL) {
++            /* TF-A v2.12 also sets DSU to the requested CPUL rate. */
++            s->clock_rate[RK3588_SCMI_DSU] = rate;
++        }
++        *resp_len = 0;
++        return SCMI_SUCCESS;
++    }
++
++    case 0x6: /* CLOCK_RATE_GET */
++        if (req_len < 4) {
++            return SCMI_ERR_PROTOCOL;
++        }
++        id = ldl_le_p(req);
++        if (id >= ARRAY_SIZE(rk3588_scmi_clocks)) {
++            return SCMI_ERR_NOT_FOUND;
++        }
++        stq_le_p(resp, s->clock_rate[id]);
++        *resp_len = 8;
++        return SCMI_SUCCESS;
++
++    case 0x7: { /* CLOCK_CONFIG_SET */
++        uint32_t attributes;
++
++        if (req_len < 8) {
++            return SCMI_ERR_PROTOCOL;
++        }
++        id = ldl_le_p(req);
++        if (id >= ARRAY_SIZE(rk3588_scmi_clocks)) {
++            return SCMI_ERR_NOT_FOUND;
++        }
++        attributes = ldl_le_p(req + 4);
++        if (attributes & ~SCMI_CLOCK_ENABLED) {
++            return SCMI_ERR_PARAMS;
++        }
++        s->clock_config[id] = attributes;
++        *resp_len = 0;
++        return SCMI_SUCCESS;
++    }
++
++    case 0x8: /* CLOCK_NAME_GET */
++        if (req_len < 4) {
++            return SCMI_ERR_PROTOCOL;
++        }
++        id = ldl_le_p(req);
++        if (id >= ARRAY_SIZE(rk3588_scmi_clocks)) {
++            return SCMI_ERR_NOT_FOUND;
++        }
++        memset(resp, 0, 4 + RK3588_SCMI_MAX_STR_SIZE);
++        memcpy(resp + 4, rk3588_scmi_clocks[id].name,
++               strlen(rk3588_scmi_clocks[id].name));
++        *resp_len = 4 + RK3588_SCMI_MAX_STR_SIZE;
++        return SCMI_SUCCESS;
++
++    case 0xb: { /* CLOCK_CONFIG_GET */
++        uint32_t flags;
++
++        if (req_len < 8) {
++            return SCMI_ERR_PROTOCOL;
++        }
++        id = ldl_le_p(req);
++        if (id >= ARRAY_SIZE(rk3588_scmi_clocks)) {
++            return SCMI_ERR_NOT_FOUND;
++        }
++        flags = ldl_le_p(req + 4);
++        if (flags & ~0xffU) {
++            return SCMI_ERR_PARAMS;
++        }
++        if (flags) { /* OEM configuration type */
++            return SCMI_ERR_SUPPORT;
++        }
++        stl_le_p(resp, 0);
++        stl_le_p(resp + 4, s->clock_config[id]);
++        stl_le_p(resp + 8, 0);
++        *resp_len = 12;
++        return SCMI_SUCCESS;
++    }
++
++    default:
++        return SCMI_ERR_SUPPORT;
++    }
++}
++
++static void rk3588_scmi_process(RK3588SCMIState *s)
++{
++    uint32_t channel_status = rk3588_scmi_rd32(s, SCMI_SHMEM_CHANNEL_STATUS);
++    uint32_t length = rk3588_scmi_rd32(s, SCMI_SHMEM_LENGTH);
++    uint32_t header = rk3588_scmi_rd32(s, SCMI_SHMEM_MSG_HEADER);
++    uint32_t protocol = SCMI_MSG_PROTOCOL(header);
++    uint32_t msg_id = SCMI_MSG_ID(header);
++    const uint8_t *req = s->shmem_ptr + SCMI_SHMEM_MSG_PAYLOAD;
++    uint8_t resp[RK3588_SCMI_RESP_MAX];
++    size_t req_len;
++    size_t resp_len = 0;
++    int32_t status;
++
++    memset(resp, 0, sizeof(resp));
++
++    if (channel_status & SCMI_SHMEM_CHANNEL_ERROR) {
 +        return;
 +    }
 +
-+    acells = qemu_fdt_getprop_cell(fdt, "/", "#address-cells", NULL,
-+                                   &error_fatal);
-+    scells = qemu_fdt_getprop_cell(fdt, "/", "#size-cells", NULL,
-+                                   &error_fatal);
-+    node = g_strdup_printf("/memory@%" HWADDR_PRIx, base);
-+    qemu_fdt_add_subnode(fdt, node);
-+    qemu_fdt_setprop_string(fdt, node, "device_type", "memory");
-+    if (qemu_fdt_setprop_sized_cells(fdt, node, "reg", acells, base,
-+                                     scells, s->high_ram_size) < 0) {
-+        error_report("rock-5b: device tree cells cannot describe RAM "
-+                     "above 4 GiB");
-+        exit(EXIT_FAILURE);
-+    }
-+}
++    if (length < 4 ||
++        length - 4 > RK3588_SCMI_SHMEM_SIZE - SCMI_SHMEM_MSG_PAYLOAD) {
++        status = SCMI_ERR_PROTOCOL;
++        resp_len = 0;
++    } else {
++        req_len = length - 4;
 +
-+/*
-+ * arm_load_kernel() enters Linux at EL2, keeps the SMC PSCI conduit and
-+ * registers the CPU reset handlers.
-+ */
-+static void rock5b_direct_boot(Rock5BMachineState *s)
-+{
-+    s->binfo.ram_size = s->low_ram_size - ROCK5B_FIRMWARE_RESERVED_SIZE;
-+    s->binfo.loader_start = ROCK5B_FIRMWARE_RESERVED_SIZE;
-+    s->binfo.board_id = -1;
-+    s->binfo.psci_conduit = QEMU_PSCI_CONDUIT_SMC;
-+    s->binfo.modify_dtb = rock5b_modify_dtb;
-+    arm_load_kernel(&s->soc.cpu[0], MACHINE(s), &s->binfo);
-+}
-+
-+static void rock5b_init(MachineState *ms)
-+{
-+    Rock5BMachineState *s = ROCK5B_MACHINE(ms);
-+
-+    if (ms->ram_size < 128 * MiB || ms->ram_size > 16 * GiB) {
-+        error_report("rock-5b: memory size must be between "
-+                     "128 MiB and 16 GiB");
-+        exit(EXIT_FAILURE);
-+    }
-+
-+    if (kvm_enabled()) {
-+        error_report("rock-5b: KVM is not supported");
-+        exit(EXIT_FAILURE);
-+    }
-+
-+    if (ms->firmware) {
-+        error_report("rock-5b: -bios is not supported");
-+        exit(EXIT_FAILURE);
-+    }
-+    if (ms->kernel_filename) {
-+        if (!ms->dtb) {
-+            error_report("rock-5b: direct Linux boot requires -dtb");
-+            exit(EXIT_FAILURE);
++        switch (protocol) {
++        case SCMI_PROTOCOL_BASE:
++            status = rk3588_scmi_base_protocol(s, msg_id, req, req_len,
++                                               resp, &resp_len);
++            break;
++        case SCMI_PROTOCOL_CLOCK:
++            status = rk3588_scmi_clock_protocol(s, msg_id, req, req_len,
++                                                resp, &resp_len);
++            break;
++        default:
++            status = SCMI_ERR_SUPPORT;
++            resp_len = 0;
++            break;
 +        }
-+    } else if (!qtest_enabled()) {
-+        error_report("rock-5b: supply a Linux kernel with -kernel");
-+        exit(EXIT_FAILURE);
 +    }
 +
-+    /* Initialize the SoC object. */
-+    object_initialize_child(OBJECT(s), "soc", &s->soc, TYPE_RK3588_SOC);
-+    object_property_set_link(OBJECT(&s->soc), "memory",
-+                             OBJECT(get_system_memory()), &error_abort);
-+    rock5b_connect_serial(s);
-+    qdev_realize(DEVICE(&s->soc), NULL, &error_fatal);
-+
-+    s->low_ram_size = MIN(ms->ram_size,
-+                          rock5b_memmap[ROCK5B_LOW_RAM].size);
-+    s->high_ram_size = ms->ram_size - s->low_ram_size;
-+    memory_region_init_alias(&s->low_ram, OBJECT(s), "rock-5b.low-ram",
-+                             ms->ram, 0, s->low_ram_size);
-+    memory_region_add_subregion(get_system_memory(),
-+                                rock5b_memmap[ROCK5B_LOW_RAM].base,
-+                                &s->low_ram);
-+    if (s->high_ram_size) {
-+        memory_region_init_alias(&s->high_ram, OBJECT(s),
-+                                 "rock-5b.high-ram", ms->ram,
-+                                 s->low_ram_size, s->high_ram_size);
-+        memory_region_add_subregion(get_system_memory(),
-+                                    rock5b_memmap[ROCK5B_HIGH_RAM].base,
-+                                    &s->high_ram);
++    if (resp_len > RK3588_SCMI_RESP_MAX) {
++        status = SCMI_ERR_PROTOCOL;
++        resp_len = 0;
 +    }
 +
-+    rock5b_direct_boot(s);
++    rk3588_scmi_wr32(s, SCMI_SHMEM_MSG_HEADER, header);
++    rk3588_scmi_wr32(s, SCMI_SHMEM_LENGTH, 8 + resp_len);
++    rk3588_scmi_wr32(s, SCMI_SHMEM_MSG_PAYLOAD, (uint32_t)status);
++    if (resp_len) {
++        memcpy(s->shmem_ptr + SCMI_SHMEM_MSG_PAYLOAD + 4, resp, resp_len);
++    }
++    rk3588_scmi_wr32(s, SCMI_SHMEM_CHANNEL_STATUS,
++                     SCMI_SHMEM_CHANNEL_FREE |
++                     (status == SCMI_ERR_PROTOCOL ?
++                      SCMI_SHMEM_CHANNEL_ERROR : 0));
 +}
 +
-+static void rock5b_class_init(ObjectClass *oc, const void *data)
++static bool rk3588_scmi_smc_handler(const uint64_t args[8], uint64_t *ret,
++                                  void *opaque)
 +{
-+    MachineClass *mc = MACHINE_CLASS(oc);
++    RK3588SCMIState *s = RK3588_SCMCI(opaque);
 +
-+    mc->desc = "Radxa ROCK 5B";
-+    mc->init = rock5b_init;
-+    mc->default_ram_size = 2 * GiB;
-+    mc->default_ram_id = "rock-5b.ram";
-+    mc->min_cpus = RK3588_NUM_CPUS;
-+    mc->default_cpus = RK3588_NUM_CPUS;
-+    mc->max_cpus = RK3588_NUM_CPUS;
-+    mc->default_cpu_type = ARM_CPU_TYPE_NAME("cortex-a55");
++    rk3588_scmi_process(s);
++    *ret = 0;
++    return true;
 +}
 +
-+static const TypeInfo rock5b_typeinfo = {
-+    .name = TYPE_ROCK5B_MACHINE,
-+    .parent = TYPE_MACHINE,
-+    .instance_size = sizeof(Rock5BMachineState),
-+    .class_init = rock5b_class_init,
++static void rk3588_scmi_reset_hold(Object *obj, ResetType type)
++{
++    RK3588SCMIState *s = RK3588_SCMCI(obj);
++
++    memset(s->shmem_ptr, 0, RK3588_SCMI_SHMEM_SIZE);
++    rk3588_scmi_wr32(s, SCMI_SHMEM_CHANNEL_STATUS, SCMI_SHMEM_CHANNEL_FREE);
++    for (size_t i = 0; i < ARRAY_SIZE(rk3588_scmi_clocks); i++) {
++        s->clock_rate[i] = RK3588_SCMI_BOOT_RATE;
++        s->clock_config[i] = 0;
++    }
++}
++
++static void rk3588_scmi_realize(DeviceState *dev, Error **errp)
++{
++    RK3588SCMIState *s = RK3588_SCMCI(dev);
++
++    if (arm_register_smc_handler(RK3588_SCMI_SMC_ID, rk3588_scmi_smc_handler,
++                                 s) < 0) {
++        error_setg(errp, "rk3588-scmci: SMC function is already registered");
++        return;
++    }
++    s->smc_registered = true;
++}
++
++static void rk3588_scmi_unrealize(DeviceState *dev)
++{
++    RK3588SCMIState *s = RK3588_SCMCI(dev);
++
++    if (s->smc_registered) {
++        arm_unregister_smc_handler(RK3588_SCMI_SMC_ID,
++                                   rk3588_scmi_smc_handler);
++        s->smc_registered = false;
++    }
++}
++
++static void rk3588_scmi_instance_init(Object *obj)
++{
++    RK3588SCMIState *s = RK3588_SCMCI(obj);
++
++    memory_region_init_ram(&s->shmem, obj, TYPE_RK3588_SCMCI,
++                           RK3588_SCMI_SHMEM_SIZE, &error_fatal);
++    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->shmem);
++    s->shmem_ptr = memory_region_get_ram_ptr(&s->shmem);
++}
++
++static void rk3588_scmi_class_init(ObjectClass *oc, const void *data)
++{
++    DeviceClass *dc = DEVICE_CLASS(oc);
++    ResettableClass *rc = RESETTABLE_CLASS(oc);
++
++    rc->phases.hold = rk3588_scmi_reset_hold;
++    dc->realize = rk3588_scmi_realize;
++    dc->unrealize = rk3588_scmi_unrealize;
++    dc->desc = "Rockchip RK3588 SCMI server";
++    dc->user_creatable = false;
++}
++
++static const TypeInfo rk3588_scmi_typeinfo = {
++    .name = TYPE_RK3588_SCMCI,
++    .parent = TYPE_SYS_BUS_DEVICE,
++    .instance_size = sizeof(RK3588SCMIState),
++    .instance_init = rk3588_scmi_instance_init,
++    .class_init = rk3588_scmi_class_init,
 +};
 +
-+static void rock5b_register_types(void)
++static void rk3588_scmi_register_types(void)
 +{
-+    type_register_static(&rock5b_typeinfo);
++    type_register_static(&rk3588_scmi_typeinfo);
 +}
 +
-+type_init(rock5b_register_types)
++type_init(rk3588_scmi_register_types)
+diff --git a/include/hw/misc/rk3588-scmci.h b/include/hw/misc/rk3588-scmci.h
+new file mode 100644
+index 0000000000..4a00f621d4
+--- /dev/null
++++ b/include/hw/misc/rk3588-scmci.h
+@@ -0,0 +1,25 @@
++/*
++ * Rockchip RK3588 SCMI server
++ *
++ * This device implements the SCMI shared memory and a minimal SCMI
++ * server for the RK3588 SMC transport.  The guest uses the standard
++ * "arm,scmi-smc" binding, with the SMC function ID and shared memory
++ * address documented by the upstream RK3588 device tree.
++ *
++ * Copyright (C) 2026 Process Mission
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#ifndef HW_MISC_RK3588_SCMCI_H
++#define HW_MISC_RK3588_SCMCI_H
++
++#include "qom/object.h"
++
++#define TYPE_RK3588_SCMCI "rk3588-scmci"
++OBJECT_DECLARE_SIMPLE_TYPE(RK3588SCMIState, RK3588_SCMCI)
++
++#define RK3588_SCMI_SMC_ID      0x82000010
++#define RK3588_SCMI_SHMEM_SIZE  0x100
++
++#endif /* HW_MISC_RK3588_SCMCI_H */
 -- 
 2.53.0
 
