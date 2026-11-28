@@ -1,46 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.6.4.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.90.104.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795895009;
-	b=oWNgF8FOf1vJQV6J9caXMFEToiSbj+lYQWaXYvWP8gED4M30doT87lvZ0mrgz1Hg0Et3
-	 EZcj7icWZDaMKlDNxYGs1Cn0NAMbKZ8LM3VQ7rmF4oHAseSE+7rM90lHqNsf+m8yrxDDw
-	 WNb0L+NxUkIL3kd1cesBwPCVveJzPvz1NZBewlHDiWxn9puOXHSBAO3bYF74cFsfaaGhq
-	 I5YpjYRAqKHOwIMEr2X6xbLsJ0vjDzxL7jFjYiy03a2MgauqkprH0tD1ZOtskxc+V9DFP
-	 QIHCUiO4zUllg2h7FCfl7AJ/gZiQFreyjysdeRkbeFEifAm9t0eJl7MbrAkIxk10YwA==
+	t=1795895049;
+	b=5aChCFMQry2pjvMfQWaaGckkXZOQcmuQ8RlKcCL8cWvABqrS27ySGmBL1DlGH2xs3RLI
+	 7jM84HmgD6DVrU6p/4NEsXm2l8x2+6+pFGgZhAwC1PKUPRQV418G9NOy2+ViqogQFR/kt
+	 /EWgM9c6gm+NBt+y5HEJnppUIOwgAdw2JnMjh/w+XGiZYxmsui2HSGkwgPI4x8I+alS7v
+	 dHxdlefFFbue2JQ70oPypeDnLHR5pJqXPiQlD7I1ijqWWaDl3fDd5XTIfk2YWAvQZegP5
+	 J6QQFOm78G4FL6dz4MkaponG/1pbkyz3/etf2JC5dS2TopicAV7z11K8oKlQq4MtC7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795895009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795895049;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=TFBK+ruV+8TwHllPZXoQ269vGYbSb8v7MRchb9beKss=;
-	b=Lnkz33d0jHFmCu6yx+dAIphFJle6eHDy8njr1E2pnym+8JtwfzAEsqZ31vsDajIl9OD7
-	 mTf22V/Z2+bXamzDybbYq+KG1ZCtFinWTBahJ8dDp4OdOG5XSyxhetLdbaPAdvEDj80Pj
-	 r5IXeA1eaYGUAS/hN8JKpcILhJAHp+VjUJoJctN++EQ1eRSwwzGZkJKrMppg4qJKZtr3f
-	 JXEmQ1GumWHBZjS4GUihcqjUC/5d18qfXVJFEtisrCbIJWFJpmDoTkC1XC0BiJnKqj3Ci
-	 754GtmB3MN+4c1XT2L1cOUGHHR30164i89w7LWtGaCnjydzvTqxDWxC9UhAsTbwzbXw==
+	bh=ziqaSW7s/T3WAwT7Mz/j7jHhExcw1/jQm85lHkw0d7M=;
+	b=raib//lEmwex0ps2w6BvCwaQxJ0Iq7D1kT4w/xeV/uI67x+xQBfW8ttu4H77HEyaiNqQ
+	 GPkyKjXtdIsd6/BTMPXHzcOLeo+jCv5j6b0OaD52GSANiro4VpUvn86/ZHDj+PlCR0ehS
+	 K+sX2R5i8/JPyMhlQgVZNjIbvLn4OrQrKvtLxD+J+xA1rb4Vt8wdZX665WDKXa+XF1vCf
+	 weBlxqg1P1oVBXTrkkrhuv7c/hlnOGq0t+D6fYOFjpuEQ9+e5lbY0aWl8utpaO2+fftBD
+	 tg+GdDSArtq+q4YhrmFjxwZ2/60AiInp03811h+dhPf3zpaUrtyvb1yEPeHv6N1A4gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=XIGzQiTy;
-	arc=none smtp.remote-ip=101.6.4.70
-Received: from tsinghua.edu.cn (smtp46.tsinghua.edu.cn [101.6.4.70])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F07EB606A33B
-	for <kvm@vger.kernel.org>; Sat, 28 Nov 2026 19:43:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F07EB606A33B
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b="YZ6O+M0/";
+	arc=none smtp.remote-ip=47.90.104.110
+Received: from aliyun-sdnproxy-3.icoremail.net (aliyun-cloud.icoremail.net [47.90.104.110])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B311606A31C
+	for <kvm@vger.kernel.org>; Sat, 28 Nov 2026 19:44:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B311606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=XIGzQiTy
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YZ6O+M0/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
 	Date:Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=TFBK+ruV+8TwHllPZXoQ269vGYbSb8v7MR
-	chb9beKss=; b=XIGzQiTyZpVTHgJBc5bR4WvXtrrDUPg0miovf5PaezCtgi0334
-	ZoOoONegfjVjHnVmDMuVoDnFb1QjQyDupSbexmgSIkHJnhesA+DfWErp01F1JGiz
-	yxGgMBe/zwLL7S3JVuyDKlM1Mzp4ZgPDtf9aaoHKI5v6LzJ+uHGRJoSQE=
+	Content-Transfer-Encoding; bh=ziqaSW7s/T3WAwT7Mz/j7jHhExcw1/jQm8
+	5lHkw0d7M=; b=YZ6O+M0/3vLvECrf5XI2UODGtb/0+1OGgYnLE8aE2jxPH1/tal
+	wXhpqefuLLu4uk38EAPedz1pESEBYuBG4Hf1osZxhKZWSQXivbmmMNVye0ZuToo2
+	RapveXBmwXvxjhVXCbZ8Eu6HL79+g7Mof0EwmQhB2hfMVTlXdhvgbpICg=
 Received: from ubuntu (unknown [183.173.19.62])
-	by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S19;
-	Sun, 29 Nov 2026 03:43:17 +0800 (CST)
+	by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S17;
+	Sun, 29 Nov 2026 03:43:16 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>,
@@ -59,9 +59,9 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	bin.meng@processmission.com,
 	tangtao1634@phytium.com.cn
-Subject: [PATCH v2 17/20] hw/arm/rock-5b: connect the XTX XT25F128 SPI NOR flash
-Date: Sun, 29 Nov 2026 03:42:56 +0800
-Message-ID: <537e456e70f3703393658a60268958aba8d8a2cf.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 15/20] hw/arm/rk3588: wire up the SCMI server
+Date: Sun, 29 Nov 2026 03:42:54 +0800
+Message-ID: <e17784a34bb764356b97d2837cefb650ff175abc.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
@@ -75,10 +75,10 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQCXUwHGLgtrS1lmAg--.25996S19
-X-Coremail-Antispam: 1UD129KBjvJXoWxur1fuF1UAr15Jw1rWrWxZwb_yoW5XFy8pF
-	10kFZ8CrZ3G3WagrWayF4Sgw15Ww4vv3WUAr1fu3sYvFy7tFWDWrWxKw15CFyUWrZYy3yj
-	9r9xXF1rtF45ur7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:ywQGZQCXUwHGLgtrS1lmAg--.25996S17
+X-Coremail-Antispam: 1UD129KBjvJXoWxXF18ur4rWr4DXF4UCrW8tFb_yoW5ArW5pF
+	48Zr45XrWkGay7AwsIvr1Sgr43Ja1kWryrt3yfZr9YyFy3tr1Yyr4j9w4YkayIqrZFqw1U
+	ZrWqqF4YgF47XF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUHq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
 	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
 	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
@@ -98,89 +98,91 @@ X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Connect an XT25F128 to chip select 0 of the ROCK 5B SFC. An optional
-if=mtd,index=0 drive provides the flash contents and must be exactly
-16 MiB; without a drive the flash starts erased.
+Instantiate the SCMI server in the RK3588 SoC and map its shared memory
+at the address reserved by the RK3588 device tree.  The shared memory
+is overlaid on RAM so the guest can use it while the rest of the low
+memory map is unchanged.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- hw/arm/Kconfig   |  1 +
- hw/arm/rock-5b.c | 29 +++++++++++++++++++++++++++++
- 2 files changed, 30 insertions(+)
+ hw/arm/rk3588.c         | 22 ++++++++++++++++++++++
+ include/hw/arm/rk3588.h |  1 +
+ 2 files changed, 23 insertions(+)
 
-diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index 40f7de823c..01ae699fee 100644
---- a/hw/arm/Kconfig
-+++ b/hw/arm/Kconfig
-@@ -789,3 +789,4 @@ config ROCK5B
-     default y
-     depends on TCG && AARCH64
-     select RK3588
-+    select SSI_M25P80
-diff --git a/hw/arm/rock-5b.c b/hw/arm/rock-5b.c
-index 7906d53175..abc898c50c 100644
---- a/hw/arm/rock-5b.c
-+++ b/hw/arm/rock-5b.c
-@@ -17,8 +17,12 @@
- #include "hw/arm/boot.h"
- #include "hw/arm/rk3588.h"
- #include "hw/core/boards.h"
-+#include "hw/core/qdev-properties.h"
- #include "hw/core/qdev-properties-system.h"
-+#include "hw/ssi/ssi.h"
- #include "system/address-spaces.h"
-+#include "system/block-backend.h"
-+#include "system/blockdev.h"
- #include "system/device_tree.h"
- #include "system/kvm.h"
- #include "system/qtest.h"
-@@ -37,6 +41,7 @@ static const MemMapEntry rock5b_memmap[] = {
-     [ROCK5B_HIGH_RAM] = { 0x100000000, 0x310000000 },
- };
+diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
+index 2319c54c76..f4ebb59d36 100644
+--- a/hw/arm/rk3588.c
++++ b/hw/arm/rk3588.c
+@@ -19,6 +19,7 @@
+ #include "hw/core/qdev-properties.h"
+ #include "hw/core/sysbus.h"
+ #include "hw/cpu/cluster.h"
++#include "hw/misc/rk3588-scmci.h"
+ #include "hw/misc/unimp.h"
+ #include "hw/timer/rockchip-hptimer.h"
+ #include "migration/vmstate.h"
+@@ -29,6 +30,7 @@
+ #define RK3588_MPIDR_AFF0_PER_AFF1   (1)
  
-+#define ROCK5B_FLASH_SIZE (16 * MiB)
- /* Match the low-memory reservation made by Rockchip U-Boot for BL31. */
- #define ROCK5B_FIRMWARE_RESERVED_SIZE (2 * MiB)
- /* UART2 drives the board's debug header. */
-@@ -70,6 +75,28 @@ static void rock5b_connect_serial(Rock5BMachineState *s)
-     }
+ #define RK3588_CNTFRQ                24000000
++#define RK3588_SCMI_SHMEM_BASE       0x0010f000
+ #define RK3588_SFC_SPI               206
+ #define RK3588_GIC_NUM_IRQS          512
+ 
+@@ -253,6 +255,21 @@ static bool rk3588_soc_create_sfc(RK3588SoCState *s, Error **errp)
+     return true;
  }
  
-+static void rock5b_create_flash(Rock5BMachineState *s)
++static bool rk3588_soc_create_scmi(RK3588SoCState *s, Error **errp)
 +{
-+    DriveInfo *di = drive_get(IF_MTD, 0, 0);
-+    DeviceState *flash = qdev_new("xt25f128");
++    SysBusDevice *scmi = SYS_BUS_DEVICE(s->scmi);
 +
-+    object_property_add_child(OBJECT(s), "spi-nor", OBJECT(flash));
-+    if (di) {
-+        BlockBackend *blk = blk_by_legacy_dinfo(di);
-+        int64_t length = blk_getlength(blk);
-+
-+        if (length != ROCK5B_FLASH_SIZE) {
-+            error_report("rock-5b: SPI NOR image must be exactly 16 MiB");
-+            exit(EXIT_FAILURE);
-+        }
-+        qdev_prop_set_drive_err(flash, "drive", blk, &error_fatal);
++    if (!sysbus_realize(scmi, errp)) {
++        return false;
 +    }
-+    qdev_realize_and_unref(flash, qdev_get_child_bus(s->soc.sfc, "spi"),
-+                           &error_fatal);
-+    qdev_connect_gpio_out_named(s->soc.sfc, "cs", 0,
-+                                qdev_get_gpio_in_named(flash, SSI_GPIO_CS, 0));
++
++    memory_region_add_subregion_overlap(s->memory,
++        RK3588_SCMI_SHMEM_BASE,
++        sysbus_mmio_get_region(scmi, 0), 1);
++
++    return true;
 +}
 +
- /*
-  * arm_load_dtb() replaces the memory nodes with a single node for low RAM;
-  * add the RAM above the peripheral hole.
-@@ -168,6 +195,8 @@ static void rock5b_init(MachineState *ms)
-                                     &s->high_ram);
-     }
+ static bool rk3588_soc_create_uart(RK3588SoCState *s, Error **errp)
+ {
+     for (unsigned int i = RK3588_FIRST_UART; i < RK3588_NUM_UARTS; i++) {
+@@ -329,6 +346,7 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
+         !rk3588_soc_create_cru(s, errp) ||
+         !rk3588_soc_create_otp(s, errp) ||
+         !rk3588_soc_create_sfc(s, errp) ||
++        !rk3588_soc_create_scmi(s, errp) ||
+         !rk3588_soc_create_uart(s, errp) ||
+         !rk3588_soc_create_hptimer(s, errp)) {
+         return;
+@@ -388,6 +406,10 @@ static void rk3588_soc_instance_init(Object *obj)
+     object_property_add_child(obj, "sfc", OBJECT(s->sfc));
+     object_unref(OBJECT(s->sfc));
  
-+    rock5b_create_flash(s);
++    s->scmi = qdev_new(TYPE_RK3588_SCMCI);
++    object_property_add_child(obj, "scmi", OBJECT(s->scmi));
++    object_unref(OBJECT(s->scmi));
 +
-     rock5b_direct_boot(s);
- }
- 
+     s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
+     object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
+     object_unref(OBJECT(s->hptimer));
+diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
+index 1304c11598..f85242f464 100644
+--- a/include/hw/arm/rk3588.h
++++ b/include/hw/arm/rk3588.h
+@@ -55,6 +55,7 @@ struct RK3588SoCState {
+     DeviceState *cru;
+     DeviceState *otp;
+     DeviceState *sfc;
++    DeviceState *scmi;
+     MemoryRegion *memory;
+     MemoryRegion sram;
+     DeviceState *hptimer;
 -- 
 2.53.0
 
