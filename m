@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.6.4.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795895006;
-	b=4cGHY4W1tkykhqiMjvp7ayzi67BAyoiAXgeyMxwFrD1W7IqU/tm4N8iLLwCD7W5w4GuU
-	 rpmml8gaDsu/SuUl+rC1EzsD11i2MiauH5DQOMgCGZ3EZV1+wY8XUioEXWp5MGyOLAyr6
-	 /LPOcPAhPeMgr7ounrpWXVlWYgWuAbuum0jC8nMz+LaEayOH9hXw8f1u//lg2lrgIKmGE
-	 1paUpR802Z/ofgjO4RaX56HrQY/pQ5dQ5Pumkb8R9U7FPnlIhLK8N+/cK/FpuM1Err9Mw
-	 jfPOmEuD4sZRb9GTnYdcScOt/2L7ZDKl+Nu2b5pCbeglZDyIp81VqZ2EeMVk2I0rsVw==
+	b=i3weTlZXTDSjKcRDAjEN9+rZ5Y6NOc/DArXr7fdLOOlCIKxPkHOPskDgxMpe32mJ4Jbk
+	 t+orDdoUzf9RnS5VTUYxXPZ+QEh4CB4BG9gxtWEY7LyK+86EV+Sy5IDSXlUeluTKvju9d
+	 UZ408Vn8Qe1suZNdGqfAzY/bUjU+6Q12WaBFfSbZ5cwrk/Xy3k7/mfc/2AsvwvYmvAqWX
+	 LqQA7DS1sR4umQp33RpJc/uTQetBxXNu1oTPM7WAKuwMeqXm8KwuN8eofcR98iKaJKQR6
+	 pFdPWcalh1lmkaqxOtGmDaExA8Wi4lynzLNKZb1BjxMNAeLytQJnFxsDbKe94vBqgiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795895006;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=lvXq5LqONnqymwf1SdOTO64ErC64IWI4cIFveNvC6AU=;
-	b=RAziLaktSf5E3P7euAo2gu9vLGpH9bSS2u9Dz+vO1+scg9VMz7qziNotBEABxhcI3JBI
-	 OrMREpZpghc47C6PYODRnWRLq8ypyohCHoocrR6geoWkJELJ7PslCaSz6e4+T81HRZhh3
-	 HEuA5jOGNYargI9j4jldXKW+spzfsWTOKok4H+Xnh/WM+uZIfzRxX3EL7C5QAXSOCvLr2
-	 S7KRTWPOsapU8UvLzL6XrmixPAiOLdefZNcYbnJDsr0VooB5IJk1QuMOgRhnx11I8Y/rO
-	 ldlYmvCE9jIT+di3UVcvPA2jzSB4VJqs1gsi4g4SJoyPNbfBpQK+A5SX9Z45sJJ8a2w==
+	bh=vebmJNPowZVtw1g2FtSrGPfu/e2H82/KArRnB82s9pk=;
+	b=1+q4Bj62DQnCOBonYP2+k6ofEju30zXTTJyiNsOQpNRXi0w4XbYDQIzlzaVslZZ/0+YA
+	 1f9+fN5BHracjT4CDO+c00d1VGTZ4ZQvg+3wdCEJp7e1SwpohTPLF6g8gd8qnci3p7iCI
+	 RA+UUGpYdwm/S6N/WM3jrH5yZQZKwLaSknS8lXe2VMyClfs0HumkSIx8vc3ilAmElXjSj
+	 TJTz5rW/XCSx5HzOpNgfFK9RpMbwdz8yoh/JBofV1Uwd5FKUqUPABeNBLciKWliGnXoZQ
+	 Q79hD9BUIQbT66IVaXv1fsF9taWq3K9Frm/EDt1BcZz5tO+4l9qRezEKBWWAVN3XOww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LphuixwO;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=f6rSnBdh;
 	arc=none smtp.remote-ip=101.6.4.70
 Received: from tsinghua.edu.cn (smtp46.tsinghua.edu.cn [101.6.4.70])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C9500606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CAE3B606A329
 	for <kvm@vger.kernel.org>; Sat, 28 Nov 2026 19:43:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9500606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAE3B606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LphuixwO
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=f6rSnBdh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
 	Date:Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=lvXq5LqONnqymwf1SdOTO64ErC64IWI4cI
-	FveNvC6AU=; b=LphuixwOcc4y2SEyTptnEwhp6tRjbjTgBydEk60gKeNKCpqDEu
-	k3of3jN9QcI1VuLD2ZIOGi5j9d4/01Vu/5IR+/l2V2A1yCA5uul/2GA/x5jXgdLl
-	Quyr4gD9XdhQPd5L7VH7XlwtLiQkJ1huXuLmWk23J9qHNdj3ZufpHLEa0=
+	Content-Transfer-Encoding; bh=vebmJNPowZVtw1g2FtSrGPfu/e2H82/KAr
+	RnB82s9pk=; b=f6rSnBdhHwlZsutuu3jZsXuaUhfVRgubTAgLkV5isHFZh8TOsV
+	8NR91hcTgR1XtLfdpQHsUn5NvloCHyk/UXejIkmi76p7vq90se3JeYWFgjRpG/fF
+	qlgXxyAHGQNLMFcqdaVHAIrmS2NWI/vbWaiV1cYIPbn9vAsndMvZ6p0pQ=
 Received: from ubuntu (unknown [183.173.19.62])
-	by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S9;
-	Sun, 29 Nov 2026 03:43:10 +0800 (CST)
+	by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S21;
+	Sun, 29 Nov 2026 03:43:18 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>,
@@ -59,9 +59,9 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	bin.meng@processmission.com,
 	tangtao1634@phytium.com.cn
-Subject: [PATCH v2 07/20] hw/timer: add Rockchip HPTIMER boot control
-Date: Sun, 29 Nov 2026 03:42:46 +0800
-Message-ID: <df1e2770fb4e29e2605bc3aee77cb3feb760baf4.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 19/20] tests/functional: add ROCK 5B boot tests
+Date: Sun, 29 Nov 2026 03:42:58 +0800
+Message-ID: <8cd4501fe456862b5d1a00fa8f41aeff67412811.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
@@ -75,294 +75,197 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQCXUwHGLgtrS1lmAg--.25996S9
-X-Coremail-Antispam: 1UD129KBjvJXoWxtFyxXFWDZFWUGr17Zry7ZFb_yoW3try5p3
-	Z5Cry3GrWkGF47X39xXFnxJF4ftw4kJr12yayfXF9ayFy7tw15Ga1vg3yUGFZ7Xry7Zr1f
-	C397ta43Gr43Xr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUHv14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+X-CM-TRANSID:ywQGZQCXUwHGLgtrS1lmAg--.25996S21
+X-Coremail-Antispam: 1UD129KBjvJXoWxKw1rCw4UKr48CFy5tw1xGrg_yoWxXr4rpw
+	4UCr1UKr4xGF18Jr1IkFs7uF4rAw4vkFW7Jr42grZa9wnxJF1Igry5Kr10ka43Xr9Yvasa
+	kasYqr4xKFWUCaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUHq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
 	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
 	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
-	z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
-	4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4U
-	JVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64
-	xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j
-	6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI
-	8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wrylc2xSY4AK
-	67AK6rWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67
-	AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIY
-	rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14
-	v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j
-	6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjTRG6
-	wZDUUUU
+	z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
+	4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26F4U
+	JVW0owAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFc
+	xC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_
+	Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2
+	IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4vE
+	14v_WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14
+	v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkG
+	c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI
+	0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_
+	Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0pR0_M
+	-UUUUU=
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Implement the HPTIMER control register enable bit used during firmware
-boot and connect the device to the RK3588 SoC. Reset the enable state in
-the device; the board supplies the firmware handoff state.
+Add tests for both boot methods, direct Linux booting and firmware
+booting, and check that the boot flow works for each of them.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- MAINTAINERS                         |   2 +
- hw/arm/rk3588.c                     |  23 ++++++
- hw/timer/meson.build                |   1 +
- hw/timer/rockchip-hptimer.c         | 115 ++++++++++++++++++++++++++++
- include/hw/arm/rk3588.h             |   2 +
- include/hw/timer/rockchip-hptimer.h |  20 +++++
- 6 files changed, 163 insertions(+)
- create mode 100644 hw/timer/rockchip-hptimer.c
- create mode 100644 include/hw/timer/rockchip-hptimer.h
+ MAINTAINERS                              |   1 +
+ tests/functional/aarch64/meson.build     |   2 +
+ tests/functional/aarch64/test_rock_5b.py | 118 +++++++++++++++++++++++
+ 3 files changed, 121 insertions(+)
+ create mode 100755 tests/functional/aarch64/test_rock_5b.py
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index ee7258829d..a4697719c7 100644
+index e5360538ec..c0b8723c1d 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1065,7 +1065,9 @@ M: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
- L: qemu-arm@nongnu.org
- S: Maintained
- F: hw/arm/rk3588.c
-+F: hw/timer/rockchip-hptimer.c
+@@ -1074,6 +1074,7 @@ F: hw/timer/rockchip-hptimer.c
  F: include/hw/arm/rk3588.h
-+F: include/hw/timer/rockchip-hptimer.h
+ F: include/hw/misc/rk3588-scmci.h
+ F: include/hw/timer/rockchip-hptimer.h
++F: tests/functional/aarch64/test_rock_5b.py
  
  SABRELITE / i.MX6
  M: Peter Maydell <peter.maydell@linaro.org>
-diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
-index 1e6f44433c..8255aee7fc 100644
---- a/hw/arm/rk3588.c
-+++ b/hw/arm/rk3588.c
-@@ -18,6 +18,7 @@
- #include "hw/core/qdev-properties.h"
- #include "hw/core/sysbus.h"
- #include "hw/cpu/cluster.h"
-+#include "hw/timer/rockchip-hptimer.h"
- #include "migration/vmstate.h"
- 
- /* MPIDR Aff0 values per Aff1: 1 (one CPU per RK3588 cluster). */
-@@ -46,6 +47,20 @@ static const struct {
- 
- G_STATIC_ASSERT(ARRAY_SIZE(rk3588_cpu_clusters) == RK3588_CLUSTER_COUNT);
- 
-+static bool rk3588_soc_create_hptimer(RK3588SoCState *s, Error **errp)
-+{
-+    SysBusDevice *hptimer = SYS_BUS_DEVICE(s->hptimer);
-+
-+    if (!sysbus_realize(hptimer, errp)) {
-+        return false;
-+    }
-+
-+    memory_region_add_subregion(s->memory, RK3588_HPTIMER_BASE,
-+                                sysbus_mmio_get_region(hptimer, 0));
-+
-+    return true;
-+}
-+
- static void rk3588_soc_realize(DeviceState *dev, Error **errp)
- {
-     RK3588SoCState *s = RK3588_SOC(dev);
-@@ -82,6 +97,10 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
-         }
-     }
- 
-+    if (!rk3588_soc_create_hptimer(s, errp)) {
-+        return;
-+    }
-+
-     if (!memory_region_init_ram(&s->sram, OBJECT(s), "rk3588.sram",
-                                 MiB, errp)) {
-         return;
-@@ -110,6 +129,10 @@ static void rk3588_soc_instance_init(Object *obj)
-             n++;
-         }
-     }
-+
-+    s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
-+    object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
-+    object_unref(OBJECT(s->hptimer));
- }
- 
- static const Property rk3588_soc_properties[] = {
-diff --git a/hw/timer/meson.build b/hw/timer/meson.build
-index e2bcdbdf65..5375f26b47 100644
---- a/hw/timer/meson.build
-+++ b/hw/timer/meson.build
-@@ -23,6 +23,7 @@ system_ss.add(when: 'CONFIG_NPCM7XX', if_true: files('npcm7xx_timer.c'))
- system_ss.add(when: 'CONFIG_NRF51_SOC', if_true: files('nrf51_timer.c'))
- system_ss.add(when: 'CONFIG_PXA2XX_TIMER', if_true: files('pxa2xx_timer.c'))
- system_ss.add(when: 'CONFIG_RASPI', if_true: files('bcm2835_systmr.c'))
-+system_ss.add(when: 'CONFIG_RK3588', if_true: files('rockchip-hptimer.c'))
- system_ss.add(when: 'CONFIG_SH_TIMER', if_true: files('sh_timer.c'))
- system_ss.add(when: 'CONFIG_SLAVIO', if_true: files('slavio_timer.c'))
- system_ss.add(when: 'CONFIG_SSE_COUNTER', if_true: files('sse-counter.c'))
-diff --git a/hw/timer/rockchip-hptimer.c b/hw/timer/rockchip-hptimer.c
-new file mode 100644
-index 0000000000..200894036c
+diff --git a/tests/functional/aarch64/meson.build b/tests/functional/aarch64/meson.build
+index f0881bed16..d6b79314e6 100644
+--- a/tests/functional/aarch64/meson.build
++++ b/tests/functional/aarch64/meson.build
+@@ -11,6 +11,7 @@ test_aarch64_timeouts = {
+   'reverse_debug' : 180,
+   'rme_virt' : 1200,
+   'rme_sbsaref' : 1200,
++  'rock_5b' : 180,
+   'sbsaref_alpine' : 1200,
+   'sbsaref_freebsd' : 720,
+   'smmu' : 720,
+@@ -45,6 +46,7 @@ tests_aarch64_system_thorough = [
+   'reverse_debug',
+   'rme_virt',
+   'rme_sbsaref',
++  'rock_5b',
+   'sbsaref',
+   'sbsaref_alpine',
+   'sbsaref_freebsd',
+diff --git a/tests/functional/aarch64/test_rock_5b.py b/tests/functional/aarch64/test_rock_5b.py
+new file mode 100755
+index 0000000000..5789cfb2c2
 --- /dev/null
-+++ b/hw/timer/rockchip-hptimer.c
-@@ -0,0 +1,115 @@
-+/*
-+ * Rockchip RK3588 HPTIMER boot control register
-+ *
-+ * Copyright (C) 2026 Process Mission
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
++++ b/tests/functional/aarch64/test_rock_5b.py
+@@ -0,0 +1,118 @@
++# Functional test for ROCK 5B SPL, U-Boot and direct Linux boot
++#
++# Copyright (C) 2026 Process Mission
++# SPDX-License-Identifier: GPL-2.0-or-later
 +
-+#include "qemu/osdep.h"
-+#include "qemu/log.h"
-+#include "qemu/module.h"
-+#include "qemu/units.h"
-+#include "hw/core/resettable.h"
-+#include "hw/core/sysbus.h"
-+#include "hw/timer/rockchip-hptimer.h"
-+#include "migration/vmstate.h"
++from qemu_test import Asset, QemuSystemTest, skipIfMissingCommands
++from qemu_test import exec_command, exec_command_and_wait_for_pattern
++from qemu_test import wait_for_console_pattern
 +
-+/* Model the enable state used at firmware handoff; the CPU provides timing. */
-+struct RockchipHPTimerState {
-+    SysBusDevice parent_obj;
-+    MemoryRegion iomem;
-+    uint32_t ctrl;
-+};
 +
-+static uint64_t rockchip_hptimer_read(void *opaque, hwaddr offset,
-+                                     unsigned size)
-+{
-+    RockchipHPTimerState *s = ROCKCHIP_HPTIMER(opaque);
++class Rock5BMachine(QemuSystemTest):
 +
-+    switch (offset) {
-+    case ROCKCHIP_HPTIMER_CTRL:
-+        return s->ctrl;
-+    default:
-+        qemu_log_mask(LOG_UNIMP, "rockchip-hptimer: unimplemented read at "
-+                      "0x%" HWADDR_PRIx "\n", offset);
-+        return 0;
-+    }
-+}
++    ASSET_IMAGE = Asset(
++        ('https://github.com/processmission/qemu-machine-images/releases/'
++         'download/v1.2.0/aarch64-rock-5b-v1.2.0.tar.zst'),
++        'bbec789f25a5e87adb1aeabf58294551d2a26bbf076e0041935f307a9492ce6f')
 +
-+static void rockchip_hptimer_write(void *opaque, hwaddr offset,
-+                                  uint64_t value, unsigned size)
-+{
-+    RockchipHPTimerState *s = ROCKCHIP_HPTIMER(opaque);
++    UBOOT_PATTERNS = ('U-Boot SPL 2025.01',
++                      'Trying to boot from SPI',
++                      'U-Boot 2025.01',
++                      'SF: Detected xt25f128',
++                      'SF: 12582912 bytes @ 0x400000 Read: OK',
++                      'Starting kernel')
++    LINUX_PATTERNS = ('Booting Linux on physical CPU',)
++    LINUX_APPEND = ('console=ttyS2,1500000n8 '
++                    'earlycon=uart8250,mmio32,0xfeb50000 '
++                    'rdinit=/init')
 +
-+    switch (offset) {
-+    case ROCKCHIP_HPTIMER_CTRL:
-+        s->ctrl = value & ROCKCHIP_HPTIMER_ENABLE;
-+        break;
-+    default:
-+        qemu_log_mask(LOG_UNIMP, "rockchip-hptimer: unimplemented write at "
-+                      "0x%" HWADDR_PRIx "\n", offset);
-+        break;
-+    }
-+}
++    def _extract_images(self) -> None:
++        self.require_accelerator('tcg')
++        self.set_machine('rock-5b')
++        archive = self.uncompress(self.ASSET_IMAGE, target='images.tar',
++                                  format='zstd')
++        self.archive_extract(archive, format='tar')
 +
-+static const MemoryRegionOps rockchip_hptimer_ops = {
-+    .read = rockchip_hptimer_read,
-+    .write = rockchip_hptimer_write,
-+    .endianness = DEVICE_LITTLE_ENDIAN,
-+    .valid = {
-+        .min_access_size = 4,
-+        .max_access_size = 4,
-+    },
-+    .impl = {
-+        .min_access_size = 4,
-+        .max_access_size = 4,
-+    },
-+};
++    def _boot_and_login(self, patterns: tuple[str, ...]) -> None:
++        for pattern in patterns + ('rock5b login:',):
++            wait_for_console_pattern(self, pattern, 'Kernel panic')
++        exec_command_and_wait_for_pattern(self, 'root', '# ')
 +
-+static void rockchip_hptimer_reset_enter(Object *obj, ResetType type)
-+{
-+    RockchipHPTimerState *s = ROCKCHIP_HPTIMER(obj);
++    def _check_guest(self, command: str) -> None:
++        # Split the marker so an echoed command cannot satisfy the check.
++        exec_command_and_wait_for_pattern(
++            self,
++            command + " && printf '\\nROCK5B_%s\\n' OK"
++                      " || printf '\\nROCK5B_%s\\n' FAIL",
++            'ROCK5B_OK', 'ROCK5B_FAIL')
++        wait_for_console_pattern(self, '# ')
 +
-+    s->ctrl = 0;
-+}
++    def _check_board(self) -> None:
++        self._check_guest('test "$(uname -m)" = aarch64')
++        self._check_guest('test "$(grep -c ^processor /proc/cpuinfo)" -eq 8')
++        self._check_guest('test -c /dev/ttyS2 && '
++                          'test -d /sys/devices/system/cpu/cpu7')
++        self._check_guest(
++            'test "$(tr -d \'\\000\' < /proc/device-tree/model)" '
++            '= \'Radxa ROCK 5B\'')
++        self._check_guest(
++            "tr '\\000' '\\n' < /proc/device-tree/compatible | "
++            "grep -qx 'radxa,rock-5b'")
++        self._check_guest(
++            "printf 'rock5b-boot\\n' > /root/boot-check && "
++            'test "$(cat /root/boot-check)" = rock5b-boot')
 +
-+static void rockchip_hptimer_init(Object *obj)
-+{
-+    RockchipHPTimerState *s = ROCKCHIP_HPTIMER(obj);
++    def _reboot_and_poweroff(self, patterns: tuple[str, ...]) -> None:
++        exec_command(self, 'reboot -f')
++        self._boot_and_login(patterns)
++        self._check_guest('test "$(grep -c ^processor /proc/cpuinfo)" -eq 8')
++        self._check_guest('test ! -e /root/boot-check')
 +
-+    memory_region_init_io(&s->iomem, obj, &rockchip_hptimer_ops, s,
-+                          TYPE_ROCKCHIP_HPTIMER, 16 * KiB);
-+    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->iomem);
-+}
++        exec_command_and_wait_for_pattern(self, 'poweroff -f',
++                                          'reboot: Power down')
++        self.vm.wait()
++        self.assertEqual(self.vm.exitcode(), 0)
 +
-+static const VMStateDescription vmstate_rockchip_hptimer = {
-+    .name = TYPE_ROCKCHIP_HPTIMER,
-+    .unmigratable = true,
-+};
++    @skipIfMissingCommands('zstd')
++    def test_flash_boot(self) -> None:
++        self._extract_images()
++        firmware = self.scratch_file('images', 'u-boot-spl.bin')
++        flash = self.scratch_file('images', 'spi-nor.img')
 +
-+static void rockchip_hptimer_class_init(ObjectClass *oc, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+    ResettableClass *rc = RESETTABLE_CLASS(oc);
++        self.vm.set_console()
++        self.vm.add_args('-accel', 'tcg', '-m', '2G', '-smp', '8',
++                         '-bios', firmware,
++                         '-drive', f'if=mtd,index=0,file={flash},'
++                                   'format=raw,snapshot=on')
++        self.vm.launch()
++        self._boot_and_login(self.UBOOT_PATTERNS)
++        self._check_board()
++        self._reboot_and_poweroff(self.UBOOT_PATTERNS)
 +
-+    rc->phases.enter = rockchip_hptimer_reset_enter;
-+    dc->desc = "Rockchip RK3588 HPTIMER boot control";
-+    dc->vmsd = &vmstate_rockchip_hptimer;
-+    dc->user_creatable = false;
-+}
++    @skipIfMissingCommands('zstd')
++    def test_direct_boot(self) -> None:
++        self._extract_images()
 +
-+static const TypeInfo rockchip_hptimer_typeinfo = {
-+    .name = TYPE_ROCKCHIP_HPTIMER,
-+    .parent = TYPE_SYS_BUS_DEVICE,
-+    .instance_size = sizeof(RockchipHPTimerState),
-+    .instance_init = rockchip_hptimer_init,
-+    .class_init = rockchip_hptimer_class_init,
-+};
++        self.vm.set_console()
++        # 5 GiB of RAM continues above the peripheral hole at 0x100000000.
++        self.vm.add_args('-accel', 'tcg', '-m', '5G', '-smp', '8',
++                         '-kernel', self.scratch_file('images', 'Image'),
++                         '-initrd',
++                         self.scratch_file('images', 'rootfs.cpio.gz'),
++                         '-dtb',
++                         self.scratch_file('images', 'rk3588-rock-5b.dtb'),
++                         '-append', self.LINUX_APPEND)
++        self.vm.launch()
++        self._boot_and_login(self.LINUX_PATTERNS)
++        self._check_board()
++        self._check_guest('grep -q rdinit=/init /proc/cmdline')
++        self._check_guest('test -d /proc/device-tree/memory@100000000')
++        # Low RAM ends at 0xf0000000, which is 3932160 KiB.
++        self._check_guest(
++            'test "$(awk \'/^MemTotal/ {print $2}\' /proc/meminfo)" '
++            '-gt 3932160')
++        self._reboot_and_poweroff(self.LINUX_PATTERNS)
 +
-+static void rockchip_hptimer_register_types(void)
-+{
-+    type_register_static(&rockchip_hptimer_typeinfo);
-+}
 +
-+type_init(rockchip_hptimer_register_types)
-diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
-index 450af3d282..8539d2e64d 100644
---- a/include/hw/arm/rk3588.h
-+++ b/include/hw/arm/rk3588.h
-@@ -36,6 +36,7 @@ typedef enum RK3588CpuClusterId {
-     RK3588_A76_CPUS_PER_CLUSTER * (RK3588_CLUSTER_COUNT - 1))
- 
- #define RK3588_SRAM_BASE             0xff000000
-+#define RK3588_HPTIMER_BASE          0xfd8c8000
- 
- struct RK3588SoCState {
-     /*< private >*/
-@@ -46,6 +47,7 @@ struct RK3588SoCState {
-     CPUClusterState cluster[RK3588_CLUSTER_COUNT];
-     MemoryRegion *memory;
-     MemoryRegion sram;
-+    DeviceState *hptimer;
- };
- 
- #endif /* HW_ARM_RK3588_H */
-diff --git a/include/hw/timer/rockchip-hptimer.h b/include/hw/timer/rockchip-hptimer.h
-new file mode 100644
-index 0000000000..2e9f5fd819
---- /dev/null
-+++ b/include/hw/timer/rockchip-hptimer.h
-@@ -0,0 +1,20 @@
-+/*
-+ * Rockchip RK3588 HPTIMER
-+ *
-+ * Copyright (C) 2026 Process Mission
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#ifndef HW_TIMER_ROCKCHIP_HPTIMER_H
-+#define HW_TIMER_ROCKCHIP_HPTIMER_H
-+
-+#include "qom/object.h"
-+
-+#define TYPE_ROCKCHIP_HPTIMER "rockchip-hptimer"
-+OBJECT_DECLARE_SIMPLE_TYPE(RockchipHPTimerState, ROCKCHIP_HPTIMER)
-+
-+#define ROCKCHIP_HPTIMER_CTRL   0x04
-+#define ROCKCHIP_HPTIMER_ENABLE (1U << 0)
-+
-+#endif /* HW_TIMER_ROCKCHIP_HPTIMER_H */
++if __name__ == '__main__':
++    QemuSystemTest.main()
 -- 
 2.53.0
 
