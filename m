@@ -1,46 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795895001;
-	b=5desWfPO7GzqKxLHgCQ4jUv4BWAx4twheqJzWMoWcHUrmV+tJVD6AsIti8UvptKvNi8a
-	 gA3ABMXqqNxm7BIk7D60E3dWeqFUuvV2rDugtxUZN//jxyhWpO+S/CQnR5nTfEZL2ViCf
-	 Q7tKaVXNtBBKStA+FwiaXorhM2EAuYXJ/4rENtjdQ8EHD9revl036vw0mqy1CmaWSzoJC
-	 lrloUBxvFtNT+F+GsIenlrWXuJNuRdTkFT7bhcVp1EgZ5EEZChKtKK/bR7f5eQo4xfrBs
-	 uPtabFptGABFM6+HEYTswQfVhcj3VQAoV0g6lNJuUuAUfAxrxLOcmbxDzxERserBiiQ==
+	b=h27OT2LOqJZrxgpBKCYcQd8U2HWkTUrSiEiwb7zuOsTtgOJ0conysuMEXW+/yob0h6nY
+	 GAXYL3CW3naxgUwo3/8c5t+yI+E57tmtgrSJkECX8U6hdq5dkC//9Wap22LuK7fOHoOOA
+	 5ZdNZSAonA7fmlBej7pxLtO4I6LwthjxvDgsPLtWOe/cp+OtJdXPFfF2NmmUl2fuNae/0
+	 mv7qCNRkoXn8WgMR9v+hKrCNcWvlvcF93//f0k9OK6MPDu0/WHIwegc846rjgN+xhmdFz
+	 1FsFTGesQt656q4G9q+wutwYpjlcO82y7G60nebYcDIfepeLjKN5NH2DDZSw1FPSmhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795895001;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=ax6hLLxE1ym9tJj32/Q10/YDqv7M4rFIiU2hc0iz3eA=;
-	b=M82qO46NiKJvJOSLPmi2GVHZwH5a8ZM0dKh6pLeLh9gxqpOMhhY3NXY7MRFdokD0JtfF
-	 D85mOCG6/V7w8rsvlj6NybbXZMT2dlMjE50YMrUbmKE+pUg7U0UR/ThHZg3DPVFUZVZIF
-	 fa/aDhc9N4f/lTkx/zsWSN97yuIVTWqS6y81XDpgmkepBcaNSCKWF1Q/iDnMl0mgnXCdW
-	 Zv4CFFwewZuT0Qf8t8DlzfiwM3b6AXo6/lxHuWYJhhjNP5cGUT0HVxw8K3UPyPvWu0idQ
-	 WXiTC9ZbOmrlx8UoY1mkyw7ht7s1lUjIeix9lfi5lzJDLafdFI2S7RiBq9z5Ws8J3CQ==
+	bh=VukgmGQGZr4MvrSxWB/IM+Ifrl2HHulFsUelCg6qpXo=;
+	b=Iihn4+xELYJPQ7SeGlztIQe2FDwVV0Y7DOAigDUq/plKnhkdKHJ9ALryg26HKq6bPqkr
+	 HZrNDpk13ilEHt7MyorD6buDayy1EzBk/ln3ewp/dGVTGGg+Rbolm2QLqb8MgCyidAdYw
+	 XcowkxPzVjcH9tvKtKcpUDpSJugSZDo6jRLIerflsH/lQBKMYHNOE8rKUabMa7+3A5QFV
+	 ScYxdaa7i0ab5/9qpQoKNkeHSrKC+7yLCEgr20SI6d9HeirR5OFlPDqEO5iCBEsRH0q2w
+	 LKtdZifsIZGoynXhSO9DatRcrhupaEHqrm5vOhqKxuLMM2tDwacRMfryzt7NgWbsT0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=STqeVaFe;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6C12606A321
-	for <kvm@vger.kernel.org>; Sat, 28 Nov 2026 19:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6C12606A321
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=qTsn49K9;
+	arc=none smtp.remote-ip=13.76.78.106
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CD58606A324
+	for <kvm@vger.kernel.org>; Sat, 28 Nov 2026 19:43:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CD58606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=STqeVaFe
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=qTsn49K9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
 	Date:Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=ax6hLLxE1ym9tJj32/Q10/YDqv7M4rFIiU
-	2hc0iz3eA=; b=STqeVaFeoz/ejcej13XOnKUrUvm2YiTddV9vlTb8HxgmL8eAGZ
-	kwFMlCurKbi6uk/Oa/89hMDXdUk+oOTS0Turil7Sk3OtDAsCnKQ4gqveqdeBz3di
-	uppDVsoUcxo53YEDYLFVeYH87uAtlb9DtnaC8preA4coZkbECeer0zINM=
+	Content-Transfer-Encoding; bh=VukgmGQGZr4MvrSxWB/IM+Ifrl2HHulFsU
+	elCg6qpXo=; b=qTsn49K9CTVS4T7V0uDNUwTmst8hWu/DEZiVz4OXVKl7KbdyKF
+	G227vjm5wzf0h4quWX5UMb35X7HqHRBK5nvWfglbWmzKi4JUL2UzdR+gvqxKzRyS
+	eEEGvv5tgnJCfqlGKApFhgOEuG3LvQOIdx9ScQ/OMIIiB/tw6SsbDQFr8=
 Received: from ubuntu (unknown [183.173.19.62])
-	by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S6;
-	Sun, 29 Nov 2026 03:43:08 +0800 (CST)
+	by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S3;
+	Sun, 29 Nov 2026 03:43:06 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>,
@@ -59,9 +59,9 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	bin.meng@processmission.com,
 	tangtao1634@phytium.com.cn
-Subject: [PATCH v2 04/20] target/arm: allow machines to handle SMC calls
-Date: Sun, 29 Nov 2026 03:42:43 +0800
-Message-ID: <f55a524d2e15188663249caef0f8d3431d3e99c0.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 01/20] hw/char/dw8250: implement the UART status register
+Date: Sun, 29 Nov 2026 03:42:40 +0800
+Message-ID: <e5b4867a457e5e2adaf17ea82781b13fce5d3489.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
@@ -75,216 +75,176 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQCXUwHGLgtrS1lmAg--.25996S6
-X-Coremail-Antispam: 1UD129KBjvJXoWxtF4fWw4kKF48Gr17JrWUurg_yoW7tw1fpF
-	Z8Cr98ur4kKa4av34fCF17tF43Ca1kWrW0y39FgrWFyw17ZryFkr1Dta43KFW5Gr4UuF15
-	ZF4Fvr4F93W5X37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUHS14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
-	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
-	z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
-	4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4U
-	JVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64
-	xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j
-	6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI
-	8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wrylc2xSY4AK
-	67AK6rWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67
-	AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIY
-	rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14
-	v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_
-	Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7sR_VWlP
-	UUUUU==
+X-CM-TRANSID:ywQGZQCXUwHGLgtrS1lmAg--.25996S3
+X-Coremail-Antispam: 1UD129KBjvJXoW3Jw4kWrykKrW8Zw1rJF1DKFg_yoW7Aw4rpr
+	4YkFZ5tF4vyF43W34fta43t3yfX3yxGr1jkr43WFZYqFWUCw4rtry3ZF4aqryDZrs5tr45
+	Xr1DJw129a4qqr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUdFb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280
+	aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20x
+	vEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj
+	6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7
+	I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v2
+	6r4a6rW5MxkIecxEwVAFwVWrMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
+	4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
+	67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
+	x0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
+	z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnU
+	UI43ZEXa7xRXzVjUUUUUU==
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Some machines model firmware services which use vendor SMC function IDs
-while QEMU provides PSCI through the same SMC conduit.  There is
-currently no way for such a machine to take over a call before the PSCI
-path handles it.
-
-Add a small registry for SMC function ID handlers.  Machines can
-register a handler which inspects the call and returns whether it was
-handled, without changing the behavior of existing callers.
+The Rock 5B machine runs a vendor U-Boot and Linux that read the UART
+status register to check the transmitter and FIFO state. Implement the
+register.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- MAINTAINERS              |  1 +
- include/hw/arm/arm-smc.h | 31 ++++++++++++++++
- target/arm/helper.c      | 80 ++++++++++++++++++++++++++++++++++++++++
- target/arm/internals.h   |  3 ++
- 4 files changed, 115 insertions(+)
- create mode 100644 include/hw/arm/arm-smc.h
+ hw/char/dw8250.c         | 35 +++++++++++++++++++++++++++++++++++
+ hw/char/serial.c         | 21 ---------------------
+ include/hw/char/serial.h | 25 +++++++++++++++++++++++++
+ 3 files changed, 60 insertions(+), 21 deletions(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9e001a85ee..037c93cba5 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -222,6 +222,7 @@ F: tests/tcg/arm/
- F: tests/tcg/aarch64/
- F: tests/qtest/arm-cpu-features.c
- F: hw/arm/
-+F: include/hw/arm/arm-smc.h
- F: hw/cpu/a*mpcore.c
- F: include/hw/cpu/a*mpcore.h
- F: docs/system/target-arm.rst
-diff --git a/include/hw/arm/arm-smc.h b/include/hw/arm/arm-smc.h
-new file mode 100644
-index 0000000000..e27d64218f
---- /dev/null
-+++ b/include/hw/arm/arm-smc.h
-@@ -0,0 +1,31 @@
-+/*
-+ * ARM SMC call dispatch
-+ *
-+ * Board and SoC models can register handlers for vendor or firmware
-+ * SMC calling convention function IDs. Under TCG, dispatch follows the
-+ * architectural trap checks and precedes exception delivery and QEMU's
-+ * PSCI emulation, so firmware services can share the SMC conduit with PSCI.
-+ *
-+ * Copyright (C) 2026 Process Mission
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
-+
-+#ifndef HW_ARM_ARM_SMC_H
-+#define HW_ARM_ARM_SMC_H
-+
-+typedef bool (*ARMSCMCHandler)(const uint64_t args[8], uint64_t *ret,
-+                              void *opaque);
-+
-+/*
-+ * Register a handler for one SMCCC function ID.  The handler returns
-+ * true when it has handled the call and set *ret. args contains the
-+ * caller's x0-x7 or zero-extended r0-r7; the ARM dispatcher writes *ret
-+ * to x0/r0 and preserves the other registers. Returns 0 on success and
-+ * a negative value if the function ID is already registered.
-+ */
-+int arm_register_smc_handler(uint64_t func_id, ARMSCMCHandler handler,
-+                             void *opaque);
-+void arm_unregister_smc_handler(uint64_t func_id, ARMSCMCHandler handler);
-+
-+#endif /* HW_ARM_ARM_SMC_H */
-diff --git a/target/arm/helper.c b/target/arm/helper.c
-index f413b15eb7..61645fefa6 100644
---- a/target/arm/helper.c
-+++ b/target/arm/helper.c
-@@ -36,6 +36,7 @@
- #include "cpregs.h"
- #include "target/arm/gtimer.h"
- #include "qemu/plugin.h"
-+#include "hw/arm/arm-smc.h"
+diff --git a/hw/char/dw8250.c b/hw/char/dw8250.c
+index 50baeae62c..80ace7f7a7 100644
+--- a/hw/char/dw8250.c
++++ b/hw/char/dw8250.c
+@@ -6,6 +6,7 @@
+  */
  
- static void switch_mode(CPUARMState *env, int mode);
- #ifndef CONFIG_USER_ONLY
-@@ -9815,6 +9816,78 @@ static void arm_cpu_do_interrupt_aarch64(CPUState *cs)
-                   new_el, env->pc, pstate_read(env));
- }
+ #include "qemu/osdep.h"
++#include "qemu/bitops.h"
+ #include "qemu/log.h"
+ #include "qapi/error.h"
+ #include "hw/char/dw8250.h"
+@@ -14,20 +15,54 @@
  
-+typedef struct ARMSCMCHandlerEntry {
-+    uint64_t func_id;
-+    ARMSCMCHandler handler;
-+    void *opaque;
-+    QTAILQ_ENTRY(ARMSCMCHandlerEntry) node;
-+} ARMSCMCHandlerEntry;
+ #define DW_UART_REGION_SIZE 0x100
+ 
++#define DW_UART_USR   (0x7C >> 2) /* UART Status Register */
+ #define DW_UART_RE_EN (0xB4 >> 2) /* Receiver Output Enable Register */
+ #define DW_UART_DLF   (0xC0 >> 2) /* Divisor Latch Fraction Register */
+ #define DW_UART_CPR   (0xF4 >> 2) /* Component Parameter Register */
+ #define DW_UART_UCV   (0xF8 >> 2) /* UART Component Version */
+ #define DW_UART_CTR   (0xFC >> 2) /* Component Type Register */
+ 
++/* UART Status Register bits */
++#define DW_UART_USR_BUSY BIT(0) /* UART busy */
++#define DW_UART_USR_TFNF BIT(1) /* Transmit FIFO not full */
++#define DW_UART_USR_TFE  BIT(2) /* Transmit FIFO empty */
++#define DW_UART_USR_RFNE BIT(3) /* Receive FIFO not empty */
++#define DW_UART_USR_RFF  BIT(4) /* Receive FIFO full */
 +
-+static QTAILQ_HEAD(, ARMSCMCHandlerEntry) arm_smc_handlers =
-+    QTAILQ_HEAD_INITIALIZER(arm_smc_handlers);
+ #define DW_UART_UCV_VALUE 0x3332332A /* "323*" -> v3.23a */
+ #define DW_UART_CTR_VALUE 0x44570110 /* "DW" */
+ 
+ static uint64_t dw8250_ext_read(void *opaque, hwaddr addr, unsigned int size)
+ {
+     DW8250State *s = opaque;
++    SerialState *serial = &s->serial_mm.serial;
+ 
+     switch (addr >> s->regshift) {
++    case DW_UART_USR: {
++        bool fifo_enabled = serial->fcr & UART_FCR_FE;
++        bool thr_empty = serial->lsr & UART_LSR_THRE;
++        bool tx_idle = serial->lsr & UART_LSR_TEMT;
++        bool rx_ready = serial->lsr & UART_LSR_DR;
++        bool tx_empty;
++        bool tx_full;
++        bool rx_full;
 +
-+int arm_register_smc_handler(uint64_t func_id, ARMSCMCHandler handler,
-+                             void *opaque)
-+{
-+    ARMSCMCHandlerEntry *entry;
-+
-+    QTAILQ_FOREACH(entry, &arm_smc_handlers, node) {
-+        if (entry->func_id == func_id) {
-+            return -1;
-+        }
-+    }
-+
-+    entry = g_new0(ARMSCMCHandlerEntry, 1);
-+    entry->func_id = func_id;
-+    entry->handler = handler;
-+    entry->opaque = opaque;
-+    QTAILQ_INSERT_TAIL(&arm_smc_handlers, entry, node);
-+
-+    return 0;
-+}
-+
-+void arm_unregister_smc_handler(uint64_t func_id, ARMSCMCHandler handler)
-+{
-+    ARMSCMCHandlerEntry *entry, *next;
-+
-+    QTAILQ_FOREACH_SAFE(entry, &arm_smc_handlers, node, next) {
-+        if (entry->func_id == func_id && entry->handler == handler) {
-+            QTAILQ_REMOVE(&arm_smc_handlers, entry, node);
-+            g_free(entry);
-+            return;
-+        }
-+    }
-+}
-+
-+bool arm_smc_handle_call(ARMCPU *cpu)
-+{
-+    CPUARMState *env = &cpu->env;
-+    uint64_t func_id = is_a64(env) ? env->xregs[0] : env->regs[0];
-+    ARMSCMCHandlerEntry *entry;
-+
-+    QTAILQ_FOREACH(entry, &arm_smc_handlers, node) {
-+        uint64_t args[8], ret;
-+
-+        if (entry->func_id != func_id) {
-+            continue;
-+        }
-+        for (size_t i = 0; i < ARRAY_SIZE(args); i++) {
-+            args[i] = is_a64(env) ? env->xregs[i] : env->regs[i];
-+        }
-+        if (!entry->handler(args, &ret, entry->opaque)) {
-+            return false;
-+        }
-+        if (is_a64(env)) {
-+            env->xregs[0] = ret;
++        if (fifo_enabled) {
++            tx_empty = fifo8_is_empty(&serial->xmit_fifo);
++            tx_full = fifo8_is_full(&serial->xmit_fifo);
++            rx_full = fifo8_is_full(&serial->recv_fifo);
 +        } else {
-+            env->regs[0] = ret;
++            tx_empty = thr_empty;
++            tx_full = !thr_empty;
++            rx_full = rx_ready;
 +        }
-+        return true;
++
++        return (!tx_idle ? DW_UART_USR_BUSY : 0) |
++               (!tx_full ? DW_UART_USR_TFNF : 0) |
++               (tx_empty ? DW_UART_USR_TFE : 0) |
++               (rx_ready ? DW_UART_USR_RFNE : 0) |
++               (rx_full ? DW_UART_USR_RFF : 0);
 +    }
-+
-+    return false;
-+}
-+
- /*
-  * Do semihosting call and set the appropriate return value. All the
-  * permission and validity checks have been done at translate time.
-@@ -9873,6 +9946,13 @@ void arm_cpu_do_interrupt(CPUState *cs)
-                       env->exception.syndrome);
-     }
+     case DW_UART_UCV:
+         return DW_UART_UCV_VALUE;
+     case DW_UART_CPR:
+diff --git a/hw/char/serial.c b/hw/char/serial.c
+index fefd2cf9fc..0a9821945c 100644
+--- a/hw/char/serial.c
++++ b/hw/char/serial.c
+@@ -84,27 +84,6 @@
+ #define UART_MSR_DCTS       0x01    /* Delta CTS */
+ #define UART_MSR_ANY_DELTA  0x0F    /* Any of the delta bits! */
  
-+    if (tcg_enabled() && cs->exception_index == EXCP_SMC &&
-+        arm_smc_handle_call(cpu)) {
-+        qemu_log_mask(CPU_LOG_INT, "...handled as SMC handler call\n");
-+        qemu_plugin_vcpu_hostcall_cb(cs, last_pc);
-+        return;
-+    }
-+
-     if (tcg_enabled() && arm_is_psci_call(cpu, cs->exception_index)) {
-         arm_handle_psci_call(cpu);
-         qemu_log_mask(CPU_LOG_INT, "...handled as PSCI call\n");
-diff --git a/target/arm/internals.h b/target/arm/internals.h
-index 033d6d66da..4c6825b201 100644
---- a/target/arm/internals.h
-+++ b/target/arm/internals.h
-@@ -717,6 +717,9 @@ bool arm_is_psci_call(ARMCPU *cpu, int excp_type);
- /* Actually handle a PSCI call */
- void arm_handle_psci_call(ARMCPU *cpu);
+-#define UART_LSR_TEMT       0x40    /* Transmitter empty */
+-#define UART_LSR_THRE       0x20    /* Transmit-hold-register empty */
+-#define UART_LSR_BI         0x10    /* Break interrupt indicator */
+-#define UART_LSR_FE         0x08    /* Frame error indicator */
+-#define UART_LSR_PE         0x04    /* Parity error indicator */
+-#define UART_LSR_OE         0x02    /* Overrun error indicator */
+-#define UART_LSR_DR         0x01    /* Receiver data ready */
+-#define UART_LSR_INT_ANY    0x1E    /* Any of the lsr-interrupt-triggering status bits */
+-
+-/* Interrupt trigger levels. The byte-counts are for 16550A - in newer UARTs the byte-count for each ITL is higher. */
+-
+-#define UART_FCR_ITL_1      0x00 /* 1 byte ITL */
+-#define UART_FCR_ITL_2      0x40 /* 4 bytes ITL */
+-#define UART_FCR_ITL_3      0x80 /* 8 bytes ITL */
+-#define UART_FCR_ITL_4      0xC0 /* 14 bytes ITL */
+-
+-#define UART_FCR_DMS        0x08    /* DMA Mode Select */
+-#define UART_FCR_XFR        0x04    /* XMIT Fifo Reset */
+-#define UART_FCR_RFR        0x02    /* RCVR Fifo Reset */
+-#define UART_FCR_FE         0x01    /* FIFO Enable */
+-
+ #define MAX_XMIT_RETRY      4
  
-+/* Dispatch a registered SMC handler call, if any. */
-+bool arm_smc_handle_call(ARMCPU *cpu);
+ static void serial_receive1(void *opaque, const uint8_t *buf, int size);
+diff --git a/include/hw/char/serial.h b/include/hw/char/serial.h
+index ea82ffac47..6bb6dad980 100644
+--- a/include/hw/char/serial.h
++++ b/include/hw/char/serial.h
+@@ -34,6 +34,31 @@
+ 
+ #define UART_FIFO_LENGTH    16      /* 16550A Fifo Length */
+ 
++#define UART_LSR_TEMT       0x40    /* Transmitter empty */
++#define UART_LSR_THRE       0x20    /* Transmit-hold-register empty */
++#define UART_LSR_BI         0x10    /* Break interrupt indicator */
++#define UART_LSR_FE         0x08    /* Frame error indicator */
++#define UART_LSR_PE         0x04    /* Parity error indicator */
++#define UART_LSR_OE         0x02    /* Overrun error indicator */
++#define UART_LSR_DR         0x01    /* Receiver data ready */
++/* Any of the lsr-interrupt-triggering status bits */
++#define UART_LSR_INT_ANY    0x1E
 +
- /**
-  * arm_clear_exclusive: clear the exclusive monitor
-  * @env: CPU env
++/*
++ * Interrupt trigger levels. The byte-counts are for 16550A - in newer UARTs
++ * the byte-count for each ITL is higher.
++ */
++
++#define UART_FCR_ITL_1      0x00 /* 1 byte ITL */
++#define UART_FCR_ITL_2      0x40 /* 4 bytes ITL */
++#define UART_FCR_ITL_3      0x80 /* 8 bytes ITL */
++#define UART_FCR_ITL_4      0xC0 /* 14 bytes ITL */
++
++#define UART_FCR_DMS        0x08    /* DMA Mode Select */
++#define UART_FCR_XFR        0x04    /* XMIT Fifo Reset */
++#define UART_FCR_RFR        0x02    /* RCVR Fifo Reset */
++#define UART_FCR_FE         0x01    /* FIFO Enable */
++
+ struct SerialState {
+     DeviceState parent;
+ 
 -- 
 2.53.0
 
