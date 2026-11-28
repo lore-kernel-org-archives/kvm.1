@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.6.4.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795895007;
-	b=mWmUB+dW4OEK7YbVb1QubjXkIVAvH/ry0zP+kW1pomF7aK9ZEU5WiP5LdJnm5OlOIBpK
-	 YMYno/8pB6BqEtFKqejRJVJoSGzzTnXMbZFcSpI5Gf2rcl5VJZETlkJUtdtpfW9K0+mAN
-	 s3Y57EB2HlZZiXz8IAUWF2MZg9xHHZlsaNbw/k9IcE2kkPJtuwDNwO+Kb2oxHs/GtqoVY
-	 UYxoZlbdSk8Xi8cYo9Rs0NiUNT6AxmkKHMt9vyX88bCOmBTMgL6CmKdz5N8GIPH9N2hzb
-	 W1MbMvvtkKQoJ79OBgZSbiWq/yldP6ngDkN8voN9ycrHsZRTmaOg/Ur0AS2KFx1iNRg==
+	b=22MvhNxhf4BnUMOLtnKt8X5VWfs3UQiHzNSIKUN+c8LvKH4agav1ieJm0egCUKl9oair
+	 DF/x9nAqklu0DkBoCiaSydfsndgH9yv5jPo4POVA3tHpQ/JnRHf/TnJZsWA8HXegLdet5
+	 96/G5Pz5v9UAn7YbkUnckdUYTa4gaw23b7VEKA3lCyH6/oHQ7DvtZEKwQsWo084jKErSI
+	 WDbSvCfpLpCCL80nhhc+quy5XAx6/66Mb01GTh8d92b6lg7T4dxWM9modwiM8PJnJhm4X
+	 64QG6DRejSpVnXT9uYRxdcPTIVGvgAdh0bNs4LIIgsGC+BKthe0srlJq1c0S6UjBbDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795895007;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=K2iFNuflE9lh3ECoYs1e06mchhIrRlnlB7/abMWYdVk=;
-	b=d9N+6wS0Rg6flKUFOK7d6gU+SzjxCtoNqfgzlQVFCNDydU06dUToflfYUHLIxwIoOVUv
-	 CJVcPhoyHv3SXSp8ffMP7yg4FovwIqR1fx3eXfSy6P9jwftgGpFtUfinAo0ormrEp8xlp
-	 QN5EMuNK9EQoBYQessQQn0Buup94hub5LGd84csOK5OjxQrlI+KuPy0+slfuCDlLGmlDi
-	 Y9qS5GKbk5mpgOI2lWlypH3G31XZHCekZoqnqoq71MTUhBtQSbliI1m0CBiXOHJZYPfSW
-	 D2LyKgZXJl9svAeX4GH56ijQBzYPZqn+ASn/VUses/QycgE5J7/Qfx2K2UECA/obDaQ==
+	bh=5CRnXK48rR3rkDlg5BdeQ3/9sHAFSz9US1Ny/AUoQ94=;
+	b=ZVOLIsVOUNqKK4R4dk3X+P3MVW8+shbzL4RRqB7VbyGElH+5VJZ7K4bLWLf65tbB9Qra
+	 CeZmAvryqNnOF2QH6LFPZXITdPOrUjHLHU36qk5U+RJ1Vjb/RpnEs27WpiTJvQz67yHWV
+	 5e3m9a03AnrCrVDtq/Q0jGWRar9BGvVxJ1FO887Q5A/JpZMmHaIfhzTImK8/f8Wbw/Id9
+	 xrOvGTDHZlU8cTYA8Pk8n3H0JS5UhTYmB7dkU1JEke9Q0Dh0u+ma/2U2ouC8GW3Fq9/QZ
+	 1rHdKT/LADS+zhKRmBldniUCgDWhnjM+3t8T64iO3BtHViPW9/ft6AQS6u8zTyI1uyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b="KA6Ga/2+";
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=q+qTlH1z;
 	arc=none smtp.remote-ip=101.6.4.70
 Received: from tsinghua.edu.cn (smtp46.tsinghua.edu.cn [101.6.4.70])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 622EB606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 07817606A68D
 	for <kvm@vger.kernel.org>; Sat, 28 Nov 2026 19:43:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622EB606A330
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07817606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=KA6Ga/2+
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=q+qTlH1z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
 	Date:Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=K2iFNuflE9lh3ECoYs1e06mchhIrRlnlB7
-	/abMWYdVk=; b=KA6Ga/2+MTTX8C3hh96ApMch4CYRpZG1eehdQU9YNQljIrsY34
-	nQvpvveJOvYjU7HDxyiNbwoBk5NzBiSPhXs/DJrN++GYRWN7eum74c7qli/9YSiz
-	hja88a19alUn+d+tJ0J7/XIidst+lUtsLXRfeMXRVg+NarRm9w5R1J2gw=
+	Content-Transfer-Encoding; bh=5CRnXK48rR3rkDlg5BdeQ3/9sHAFSz9US1
+	Ny/AUoQ94=; b=q+qTlH1zweiNq+WVvpngrcUKCSEuXwnKzdPEdOwzwTUGn1w2TF
+	rhe43lXuAyDyYfFIzubwP3VC1taZkcKhcfdnb2RTfHsKPcB7AjnRZstJ/6ON05pi
+	ATxEcddOxsnJJI/1O+PjreVdbJGDCu0cGRuB/buU6zlkS4pTI6fHIMCUk=
 Received: from ubuntu (unknown [183.173.19.62])
-	by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S20;
-	Sun, 29 Nov 2026 03:43:18 +0800 (CST)
+	by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S11;
+	Sun, 29 Nov 2026 03:43:11 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>,
@@ -59,9 +59,9 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	bin.meng@processmission.com,
 	tangtao1634@phytium.com.cn
-Subject: [PATCH v2 18/20] hw/arm/rock-5b: add firmware booting
-Date: Sun, 29 Nov 2026 03:42:57 +0800
-Message-ID: <b72250e738ba553cb7a91b76824d51be44601813.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 09/20] hw/arm/rk3588: add the GICv3 interrupt controller
+Date: Sun, 29 Nov 2026 03:42:48 +0800
+Message-ID: <64748fb438f390212245e4cf0436d14e983c1bf0.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
@@ -75,202 +75,210 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQCXUwHGLgtrS1lmAg--.25996S20
-X-Coremail-Antispam: 1UD129KBjvJXoW3JryUJrWftw18XF1rur4fGrg_yoW7CF1DpF
-	1DArs0krWfGFyagrW3AF42gw13Xw4vvay5Wr93G3sYyF17tr9rWr48K3s5uay7Wr4vvw45
-	Gr9xJrnYvFs8XrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUHq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+X-CM-TRANSID:ywQGZQCXUwHGLgtrS1lmAg--.25996S11
+X-Coremail-Antispam: 1UD129KBjvJXoW3Jr4DJr1xtr48KryrAr1fWFg_yoWxGFy5pr
+	4kCFZ8GrWkGa1fCrWfZrnIgFnxJ3Z2g34j93yfuFy7Aasrt3s0yrWv9w47KFyxXrZ7Ww1U
+	WrZYqF4Ygr13JaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUHv14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
 	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
 	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
-	z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
-	4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26F4U
-	JVW0owAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFc
-	xC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_
-	Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2
-	IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4vE
-	14v_WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14
-	v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkG
-	c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI
-	0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_
-	Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0pR0_M
-	-UUUUU=
+	z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
+	4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4U
+	JVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64
+	xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j
+	6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI
+	8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wrylc2xSY4AK
+	67AK6rWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67
+	AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIY
+	rxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14
+	v26r4UJVWxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j
+	6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjTRG6
+	wZDUUUU
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Load a raw U-Boot SPL image supplied with -bios at address zero and
-start it in non-secure EL2. SPL loads U-Boot proper from SPI NOR, and
-QEMU provides PSCI and SCMI services through SMC calls.
-
-Restore the SPI boot-source value in SRAM and the HPTIMER enable state
-on reset before entering SPL.
+Add a GICv3 interrupt controller with 512 interrupts and wire the
+architectural timer and maintenance interrupts to the CPUs.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- hw/arm/rock-5b.c | 98 ++++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 83 insertions(+), 15 deletions(-)
+ hw/arm/Kconfig          |  1 +
+ hw/arm/rk3588.c         | 86 +++++++++++++++++++++++++++++++++++++++--
+ include/hw/arm/rk3588.h |  2 +
+ 3 files changed, 86 insertions(+), 3 deletions(-)
 
-diff --git a/hw/arm/rock-5b.c b/hw/arm/rock-5b.c
-index abc898c50c..c097e17c5c 100644
---- a/hw/arm/rock-5b.c
-+++ b/hw/arm/rock-5b.c
-@@ -10,6 +10,7 @@
-  */
+diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
+index 55fdc78364..73e1154040 100644
+--- a/hw/arm/Kconfig
++++ b/hw/arm/Kconfig
+@@ -777,5 +777,6 @@ config AXIADO_EVK
  
- #include "qemu/osdep.h"
-+#include "qemu/datadir.h"
- #include "qemu/error-report.h"
- #include "qemu/module.h"
+ config RK3588
+     bool
++    select ARM_GIC
+     select CPU_CLUSTER
+     select UNIMP
+diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
+index ecaaa09721..3682cf275b 100644
+--- a/hw/arm/rk3588.c
++++ b/hw/arm/rk3588.c
+@@ -15,18 +15,34 @@
  #include "qemu/units.h"
-@@ -17,15 +18,18 @@
- #include "hw/arm/boot.h"
+ #include "qapi/error.h"
  #include "hw/arm/rk3588.h"
- #include "hw/core/boards.h"
-+#include "hw/core/loader.h"
++#include "hw/arm/bsa.h"
  #include "hw/core/qdev-properties.h"
- #include "hw/core/qdev-properties-system.h"
- #include "hw/ssi/ssi.h"
-+#include "hw/timer/rockchip-hptimer.h"
- #include "system/address-spaces.h"
- #include "system/block-backend.h"
- #include "system/blockdev.h"
- #include "system/device_tree.h"
- #include "system/kvm.h"
- #include "system/qtest.h"
-+#include "system/reset.h"
- #include "system/system.h"
+ #include "hw/core/sysbus.h"
+ #include "hw/cpu/cluster.h"
+ #include "hw/misc/unimp.h"
+ #include "hw/timer/rockchip-hptimer.h"
+ #include "migration/vmstate.h"
++#include "qobject/qlist.h"
++#include "target/arm/gtimer.h"
  
- #define TYPE_ROCK5B_MACHINE MACHINE_TYPE_NAME("rock-5b")
-@@ -41,6 +45,10 @@ static const MemMapEntry rock5b_memmap[] = {
-     [ROCK5B_HIGH_RAM] = { 0x100000000, 0x310000000 },
- };
+ /* MPIDR Aff0 values per Aff1: 1 (one CPU per RK3588 cluster). */
+ #define RK3588_MPIDR_AFF0_PER_AFF1   (1)
  
-+#define ROCK5B_SPL_ADDR   0x00000000
-+#define ROCK5B_SPL_SIZE   (4 * MiB)
-+#define ROCK5B_BOOTSOURCE_ADDR (RK3588_SRAM_BASE + 0x10)
-+#define ROCK5B_BOOTSOURCE_ID  3 /* BROM_BOOTSOURCE_FSPI_M0 */
- #define ROCK5B_FLASH_SIZE (16 * MiB)
- /* Match the low-memory reservation made by Rockchip U-Boot for BL31. */
- #define ROCK5B_FIRMWARE_RESERVED_SIZE (2 * MiB)
-@@ -58,6 +66,29 @@ struct Rock5BMachineState {
-     struct arm_boot_info binfo;
- };
+ #define RK3588_CNTFRQ                24000000
  
-+static void rock5b_reset(void *opaque)
-+{
-+    Rock5BMachineState *s = opaque;
++#define RK3588_GIC_NUM_IRQS          512
 +
-+    /* Restore the firmware handoff state before entering SPL at EL2. */
-+    address_space_stl_le(&address_space_memory, ROCK5B_BOOTSOURCE_ADDR,
-+                         ROCK5B_BOOTSOURCE_ID, MEMTXATTRS_UNSPECIFIED, NULL);
-+    address_space_stl_le(&address_space_memory,
-+                         RK3588_HPTIMER_BASE + ROCKCHIP_HPTIMER_CTRL,
-+                         ROCKCHIP_HPTIMER_ENABLE, MEMTXATTRS_UNSPECIFIED, NULL);
++enum {
++    RK3588_DEV_GIC_DIST,
++    RK3588_DEV_GIC_REDIST,
++};
++
++/* Memory map of the modeled peripherals. */
++static const MemMapEntry rk3588_memmap[] = {
++    [RK3588_DEV_GIC_DIST]   = { 0xfe600000, 0x00010000 },
++    [RK3588_DEV_GIC_REDIST] = { 0xfe680000, 0x00100000 },
++};
++
+ #define RK3588_UNIMPLEMENTED(name, base, size) \
+     { "unimpl-" name, "rk3588." name, base, size, -1000 }
+ 
+@@ -63,7 +79,6 @@ static const UnimplementedDeviceConfig rk3588_unimpl_devices[] = {
+     RK3588_UNIMPLEMENTED("sdio", 0xfe2d0000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("emmc", 0xfe2e0000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("trng-ns", 0xfe378000, 32 * KiB),
+-    RK3588_UNIMPLEMENTED("gic600", 0xfe600000, 4 * MiB),
+     RK3588_UNIMPLEMENTED("dmac0", 0xfea10000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("dmac1", 0xfea30000, 64 * KiB),
+     RK3588_UNIMPLEMENTED("i2c4", 0xfeac0000, 64 * KiB),
+@@ -113,6 +128,69 @@ static const struct {
+ 
+ G_STATIC_ASSERT(ARRAY_SIZE(rk3588_cpu_clusters) == RK3588_CLUSTER_COUNT);
+ 
++static bool rk3588_soc_create_gic(RK3588SoCState *s, Error **errp)
++{
++    DeviceState *gicdev = DEVICE(&s->gic);
++    SysBusDevice *gicsbd = SYS_BUS_DEVICE(gicdev);
++    QList *redist_region_count = qlist_new();
++
++    qdev_prop_set_uint32(gicdev, "num-cpu", RK3588_NUM_CPUS);
++    qdev_prop_set_uint32(gicdev, "num-irq", RK3588_GIC_NUM_IRQS);
++    qlist_append_int(redist_region_count, RK3588_NUM_CPUS);
++    qdev_prop_set_array(gicdev, "redist-region-count", redist_region_count);
++    object_property_set_link(OBJECT(gicdev), "sysmem",
++                             OBJECT(s->memory), &error_abort);
++
++    if (!sysbus_realize(gicsbd, errp)) {
++        return false;
++    }
++
++    memory_region_add_subregion(s->memory,
++        rk3588_memmap[RK3588_DEV_GIC_DIST].base,
++        sysbus_mmio_get_region(gicsbd, 0));
++    memory_region_add_subregion(s->memory,
++        rk3588_memmap[RK3588_DEV_GIC_REDIST].base,
++        sysbus_mmio_get_region(gicsbd, 1));
 +
 +    for (unsigned int i = 0; i < RK3588_NUM_CPUS; i++) {
-+        ARMCPU *cpu = &s->soc.cpu[i];
++        DeviceState *cpudev = DEVICE(&s->cpu[i]);
++        int intidbase = RK3588_GIC_NUM_IRQS - GIC_INTERNAL + (i * GIC_INTERNAL);
++        static const int timer_irqs[] = {
++            [GTIMER_PHYS] = ARCH_TIMER_NS_EL1_IRQ,
++            [GTIMER_VIRT] = ARCH_TIMER_VIRT_IRQ,
++            [GTIMER_HYP] = ARCH_TIMER_NS_EL2_IRQ,
++            [GTIMER_SEC] = ARCH_TIMER_S_EL1_IRQ,
++            [GTIMER_HYPVIRT] = ARCH_TIMER_NS_EL2_VIRT_IRQ,
++        };
 +
-+        cpu_reset(CPU(cpu));
-+        arm_emulate_firmware_reset(CPU(cpu), 2);
-+        arm_rebuild_hflags(&cpu->env);
-+        if (i == 0) {
-+            cpu_set_pc(CPU(cpu), ROCK5B_SPL_ADDR);
++        for (unsigned int j = 0; j < ARRAY_SIZE(timer_irqs); j++) {
++            qdev_connect_gpio_out(cpudev, j,
++                                  qdev_get_gpio_in(gicdev,
++                                                   intidbase + timer_irqs[j]));
 +        }
++
++        qdev_connect_gpio_out_named(cpudev, "gicv3-maintenance-interrupt", 0,
++                                    qdev_get_gpio_in(gicdev,
++                                                     intidbase +
++                                                     ARCH_GIC_MAINT_IRQ));
++        qdev_connect_gpio_out_named(cpudev, "pmu-interrupt", 0,
++                                    qdev_get_gpio_in(gicdev,
++                                                     intidbase +
++                                                     VIRTUAL_PMU_IRQ));
++
++        sysbus_connect_irq(gicsbd, i,
++                           qdev_get_gpio_in(cpudev, ARM_CPU_IRQ));
++        sysbus_connect_irq(gicsbd, i + RK3588_NUM_CPUS,
++                           qdev_get_gpio_in(cpudev, ARM_CPU_FIQ));
++        sysbus_connect_irq(gicsbd, i + 2 * RK3588_NUM_CPUS,
++                           qdev_get_gpio_in(cpudev, ARM_CPU_VIRQ));
++        sysbus_connect_irq(gicsbd, i + 3 * RK3588_NUM_CPUS,
++                           qdev_get_gpio_in(cpudev, ARM_CPU_VFIQ));
 +    }
++
++    return true;
 +}
 +
- /*
-  * The first -serial option drives the debug console; further options
-  * connect to the remaining UARTs in index order.
-@@ -128,6 +159,35 @@ static void rock5b_modify_dtb(const struct arm_boot_info *binfo, void *fdt)
-     }
- }
- 
-+static void rock5b_firmware_boot(Rock5BMachineState *s)
-+{
-+    MachineState *ms = MACHINE(s);
-+
-+    for (unsigned int i = 0; i < RK3588_NUM_CPUS; i++) {
-+        object_property_set_int(OBJECT(&s->soc.cpu[i]), "psci-conduit",
-+                                QEMU_PSCI_CONDUIT_SMC, &error_abort);
-+    }
-+
-+    if (ms->firmware) {
-+        g_autofree char *filename = qemu_find_file(QEMU_FILE_TYPE_BIOS,
-+                                                  ms->firmware);
-+        ssize_t size;
-+
-+        if (!filename) {
-+            error_report("rock-5b: cannot find SPL '%s'", ms->firmware);
-+            exit(EXIT_FAILURE);
-+        }
-+        size = load_image_targphys(filename, ROCK5B_SPL_ADDR,
-+                                   ROCK5B_SPL_SIZE, &error_fatal);
-+        if (size <= 0) {
-+            error_report("rock-5b: SPL image is empty");
-+            exit(EXIT_FAILURE);
-+        }
-+    }
-+    /* Restore the firmware handoff state after device reset. */
-+    qemu_register_reset(rock5b_reset, s);
-+}
-+
- /*
-  * arm_load_kernel() enters Linux at EL2, keeps the SMC PSCI conduit and
-  * registers the CPU reset handlers.
-@@ -157,20 +217,6 @@ static void rock5b_init(MachineState *ms)
-         exit(EXIT_FAILURE);
+ static bool rk3588_soc_create_hptimer(RK3588SoCState *s, Error **errp)
+ {
+     SysBusDevice *hptimer = SYS_BUS_DEVICE(s->hptimer);
+@@ -163,10 +241,10 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
+         }
      }
  
--    if (ms->firmware) {
--        error_report("rock-5b: -bios is not supported");
--        exit(EXIT_FAILURE);
--    }
--    if (ms->kernel_filename) {
--        if (!ms->dtb) {
--            error_report("rock-5b: direct Linux boot requires -dtb");
--            exit(EXIT_FAILURE);
--        }
--    } else if (!qtest_enabled()) {
--        error_report("rock-5b: supply a Linux kernel with -kernel");
--        exit(EXIT_FAILURE);
--    }
+-    if (!rk3588_soc_create_hptimer(s, errp)) {
++    if (!rk3588_soc_create_gic(s, errp) ||
++        !rk3588_soc_create_hptimer(s, errp)) {
+         return;
+     }
 -
-     /* Initialize the SoC object. */
-     object_initialize_child(OBJECT(s), "soc", &s->soc, TYPE_RK3588_SOC);
-     object_property_set_link(OBJECT(&s->soc), "memory",
-@@ -197,7 +243,29 @@ static void rock5b_init(MachineState *ms)
+     create_unimplemented_devices(OBJECT(s), s->memory, rk3588_unimpl_devices);
  
-     rock5b_create_flash(s);
+     if (!memory_region_init_ram(&s->sram, OBJECT(s), "rk3588.sram",
+@@ -198,6 +276,8 @@ static void rk3588_soc_instance_init(Object *obj)
+         }
+     }
  
--    rock5b_direct_boot(s);
-+    if (ms->kernel_filename) {
-+        if (ms->firmware) {
-+            error_report("rock-5b: -bios and -kernel cannot be combined");
-+            exit(EXIT_FAILURE);
-+        }
-+        if (!ms->dtb) {
-+            error_report("rock-5b: direct Linux boot requires -dtb");
-+            exit(EXIT_FAILURE);
-+        }
-+        rock5b_direct_boot(s);
-+    } else {
-+        if (!ms->firmware && !qtest_enabled()) {
-+            error_report("rock-5b: supply a U-Boot SPL image with -bios "
-+                         "or a Linux kernel with -kernel");
-+            exit(EXIT_FAILURE);
-+        }
-+        if (ms->dtb) {
-+            error_report("rock-5b: -dtb requires -kernel; U-Boot proper "
-+                         "passes the device tree from the FIT");
-+            exit(EXIT_FAILURE);
-+        }
-+        rock5b_firmware_boot(s);
-+    }
- }
++    object_initialize_child(obj, "gic", &s->gic, TYPE_ARM_GICV3);
++
+     s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
+     object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
+     object_unref(OBJECT(s->hptimer));
+diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
+index 8539d2e64d..fcb9ef5964 100644
+--- a/include/hw/arm/rk3588.h
++++ b/include/hw/arm/rk3588.h
+@@ -17,6 +17,7 @@
+ #include "target/arm/cpu.h"
+ #include "hw/core/qdev.h"
+ #include "hw/cpu/cluster.h"
++#include "hw/intc/arm_gicv3.h"
+ #include "system/memory.h"
  
- static void rock5b_class_init(ObjectClass *oc, const void *data)
+ #define TYPE_RK3588_SOC "rockchip.rk3588.soc"
+@@ -45,6 +46,7 @@ struct RK3588SoCState {
+     /*< public >*/
+     ARMCPU cpu[RK3588_NUM_CPUS];
+     CPUClusterState cluster[RK3588_CLUSTER_COUNT];
++    GICv3State gic;
+     MemoryRegion *memory;
+     MemoryRegion sram;
+     DeviceState *hptimer;
 -- 
 2.53.0
 
