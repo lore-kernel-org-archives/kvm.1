@@ -1,46 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.6.4.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.6.4.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795895008;
-	b=f78mit4/KL2dt5ZRmaqCTvURMVtWaxOSxKVw3RE4UuJYgU5HUiZYFBCVXQuVuPkWj489
-	 Na35gp1T6I3Cq1PPgApQbaQulhTdDKxMgtHfeWLzrqYLbJvM+Osyx1D9m1RBl4FDCfGQB
-	 dxtdQQ2//GdDdatPe1Nch0phFOuxuMZRnPTE/ZXs637/3UfVmvtv7nmyHpvB++k5I7vqa
-	 b+xfLRjO0RAL7FdminqjTBAT2uJzf/kJKS75LRnz9Ifa7vSUKYyAoX9v1QO/b/tcQhYkb
-	 VOt1fDKFu7wBn8z+Wm3jESzqiPXFuoy8QW/D4i36zj/JplPxQ7h5sxB01HVZ4lj21Ig==
+	t=1795895009;
+	b=xq311b2uoBJNKki0aP+/vTNa3xBmeV6kK+UhOW0rfJdUoumuPsI7Ve1s8GcdtAZSApUn
+	 XZCs2iU3Z7us14cbwajENIxn9Xvk+IZ1gLOfRQgflM0z8VwxdbSObH2HdyPw3VUndzIyJ
+	 uokj46Zlt/FQy733hK/0FeKb67RHskCJczSXt9McML6Vi13IV+lRJEqTZK621UuMVByd3
+	 eDUIu6PGuiapC5Q+xSX8BxW8cJAvRWKohw35hSQV4NPdVroYdxBcmWD/YUxQcM3nuh/iT
+	 P68x0G+LOLwIdqMdh0LHyQr0lYqeOjtOOyZ6+HCABNPKIyjcIIkDsrLD1//FfCPY5ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795895008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795895009;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=rQfbTfDY8I5gpwb8Q1b3cdyf8SuFwJKAjI3EeFHaHgw=;
-	b=iHse6oXLna0rJuvRg996hZIRcMWYNv8LWX9P8ehWVo4N0wv0BJMVAqobP84Q6CHBnsO9
-	 RF4l3QamurHJF48KjbI7PbnPWYZ1ALyV72jQo/5qCFL+vyRFoRz7pEpevyOR5Vz56HcPC
-	 oGoWQ26CfPlBRhUV5AWyPtCWtGd31quP9bVCqRHy/ZpcRQ0EGUrujaT8rSrykBAcpLpYY
-	 qAOIFmzpguznOSd6ht0N/wSM0SzuMaHD2T12sTA13qBBjfZzy6x5pjNYk2r8WshzuGzKB
-	 GCC+1uWzOGk7j0pR7Do5bLfBc0TbTCWXh+5oZ6qt8ql3ZGFoEuuGzr0rJ9JBQeiH2hg==
+	bh=aM50zm1SNFe6sAy3cLexTrsiYOFJV/2IPCcmTcSX7Ag=;
+	b=UEGIe5ofp65PQ/8eK2bYf4PcaRXj1mhArYcYhJt8XhvAZh+POKNNJNzFtmzZSgRjo+2j
+	 IqHuoXV/6d8rTKcFONRMctYUlhxaGMoRc06hnfE6W3ymQ5qGTO3pTHNs0AC+SmiCh80Ks
+	 Y52OucGUnpDQAG6IWdc5UHnbgmnCWnTNdJsF49XYHENMjfbh2qDfTzeCVpkQQ+yypnn0H
+	 KHXhLp6SDpM1JLDghU93AHYM3iVazV43k+ZmGHHdNa5oRBgFvCFFg9cNgHxCH+NSVv5ln
+	 PSEviHrclCtLDhn6fyGWrx0ijbYZfrFv2c6dBFsDqPDj0AcDfV50LHiAnVIDfw/QxqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=cxcjFIeJ;
-	arc=none smtp.remote-ip=101.6.4.70
-Received: from tsinghua.edu.cn (smtp46.tsinghua.edu.cn [101.6.4.70])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEFDF606A32C
-	for <kvm@vger.kernel.org>; Sat, 28 Nov 2026 19:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEFDF606A32C
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b="ibXZ/B9f";
+	arc=none smtp.remote-ip=101.6.4.71
+Received: from tsinghua.edu.cn (unknown [101.6.4.71])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E180C606A6B2
+	for <kvm@vger.kernel.org>; Sat, 28 Nov 2026 19:43:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E180C606A6B2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=cxcjFIeJ
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ibXZ/B9f
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
 	Date:Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=rQfbTfDY8I5gpwb8Q1b3cdyf8SuFwJKAjI
-	3EeFHaHgw=; b=cxcjFIeJCcK45e5p2dekI7cGdaLi/c1k6WlcWMmszSGzczmYAO
-	H7ZJjTDja/rCyuOwsTw+XncjceNJIttgEgCGbF3XnKF9qZHxUiO8MFg50/pv+8tC
-	VnfN0s+g/MQ5uGQfjiVIet689wZIjwL/T19R+WeDykZXYwolXamMUZpuc=
+	Content-Transfer-Encoding; bh=aM50zm1SNFe6sAy3cLexTrsiYOFJV/2IPC
+	cmTcSX7Ag=; b=ibXZ/B9fjjveIQ9vIL+b256qbN4KM9nYizFRQjSwm60FcdBQxh
+	WBPOvUzXhA87tGrypVyGgD8eh64mFRw+9uWupYvsXoqRWE0xRFn2hh00lDjQ4B5h
+	gW0W9dshNK+JphZdGGBRq2bB5DYjDFHsgrhUn/2Xh76FgS8aYAP9QBBg0=
 Received: from ubuntu (unknown [183.173.19.62])
-	by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S13;
-	Sun, 29 Nov 2026 03:43:13 +0800 (CST)
+	by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S22;
+	Sun, 29 Nov 2026 03:43:19 +0800 (CST)
 From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 To: qemu-devel@nongnu.org
 Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>,
@@ -59,9 +59,9 @@ Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	bin.meng@processmission.com,
 	tangtao1634@phytium.com.cn
-Subject: [PATCH v2 11/20] hw/misc: add the RK3588 clock and reset unit
-Date: Sun, 29 Nov 2026 03:42:50 +0800
-Message-ID: <4534c105d550e0e60cec6c023bdf8a016a1006e6.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Subject: [PATCH v2 20/20] docs/system/arm: document the Radxa ROCK 5B machine
+Date: Sun, 29 Nov 2026 03:42:59 +0800
+Message-ID: <6922d5932a5e9519d33c4568cb59122e53931247.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
@@ -75,414 +75,157 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQCXUwHGLgtrS1lmAg--.25996S13
-X-Coremail-Antispam: 1UD129KBjvAXoW3tw1DuF1DWFWDuF4xJF47Jwb_yoW8JFykZo
-	WvgF43Ww4rKr4fZFyF9w1UZF1xCr4vyr1kWFnxCF13Ca43Aw45G34kA3yvq3WSyryUAF4k
-	Xa9Yyw1fXay8A3yxn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UjIYCTnIWjp_UUUOK7AC8VAFwI0_Wr0E3s1l1xkIjI8I6I8E6xAIw20EY4v20xva
-	j40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l82xGYIkIc2x26280x7IE14v26r126s0DM28Irc
-	Ia0xkI8VCY1x0267AKxVW5JVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l
-	84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJV
-	WxJr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8
-	Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrV
-	ACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWU
-	JVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5c
-	I20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r4a6rW5MxkIecxE
-	wVAFwVWrMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrV
-	AFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWrXwCI
-	c40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267
-	AKxVW8Jr0_Cr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8
-	JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7sR_
-	VWlPUUUUU==
+X-CM-TRANSID:ywQGZQCXUwHGLgtrS1lmAg--.25996S22
+X-Coremail-Antispam: 1UD129KBjvJXoWxAFWkXr15Xr4fuF1UWF4fGrg_yoWrCrWUpa
+	nIk34fKrZ7GFyfurs3GF4xXFy3J3Wvv3yUCr1xJ3s5ZFsxAry8tw1DtF1Fka47GFWFkF4Y
+	vryIqFyUur4rWw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUHq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
+	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
+	z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
+	4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26F4U
+	JVW0owAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFc
+	xC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_
+	Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2
+	IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4vE
+	14v_WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14
+	v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkG
+	c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW5JVW7JwCI42IY6xIIjxv20xvEc7CjxVAFwI
+	0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_
+	Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0pR0_M
+	-UUUUU=
 X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
 
 From: Chao Liu <chao.liu@processmission.com>
 
-Add a model of the RK3588 CRU registers that U-Boot programs before it
-configures the SPI flash controller clock. The model stores the PLL
-parameters and clock selections. CON0/CON1 and clock selections use
-Rockchip high-word write masks; fractional PLL CON2 stores a 16-bit K
-value. Report PLL lock when powered up with valid M, P and S values.
-Other CRU registers read as zero and log as unimplemented.
+Document the currently implemented RK3588 SoC and ROCK 5B board,
+covering the modeled hardware and the boot commands.
 
 Signed-off-by: Chao Liu <chao.liu@processmission.com>
 Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
 ---
- MAINTAINERS             |   1 +
- hw/arm/Kconfig          |   1 +
- hw/arm/rk3588.c         |  33 ++++--
- hw/misc/meson.build     |   2 +
- hw/misc/rockchip_cru.c  | 233 ++++++++++++++++++++++++++++++++++++++++
- include/hw/arm/rk3588.h |   1 +
- 6 files changed, 261 insertions(+), 10 deletions(-)
- create mode 100644 hw/misc/rockchip_cru.c
+ MAINTAINERS                 |  1 +
+ docs/system/arm/rock-5b.rst | 86 +++++++++++++++++++++++++++++++++++++
+ docs/system/target-arm.rst  |  1 +
+ 3 files changed, 88 insertions(+)
+ create mode 100644 docs/system/arm/rock-5b.rst
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index a4697719c7..32a8c71821 100644
+index c0b8723c1d..e3a60f5fe5 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1065,6 +1065,7 @@ M: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
- L: qemu-arm@nongnu.org
- S: Maintained
- F: hw/arm/rk3588.c
-+F: hw/misc/rockchip_cru.c
- F: hw/timer/rockchip-hptimer.c
+@@ -1074,6 +1074,7 @@ F: hw/timer/rockchip-hptimer.c
  F: include/hw/arm/rk3588.h
+ F: include/hw/misc/rk3588-scmci.h
  F: include/hw/timer/rockchip-hptimer.h
-diff --git a/hw/arm/Kconfig b/hw/arm/Kconfig
-index b22d0ce4f6..902c4ba377 100644
---- a/hw/arm/Kconfig
-+++ b/hw/arm/Kconfig
-@@ -780,4 +780,5 @@ config RK3588
-     select ARM_GIC
-     select CPU_CLUSTER
-     select DW8250
-+    select REGISTER
-     select UNIMP
-diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
-index 3dbd579806..6e7cafea1c 100644
---- a/hw/arm/rk3588.c
-+++ b/hw/arm/rk3588.c
-@@ -41,6 +41,7 @@
- enum {
-     RK3588_DEV_GIC_DIST,
-     RK3588_DEV_GIC_REDIST,
-+    RK3588_DEV_CRU,
-     RK3588_DEV_UART1,
-     RK3588_DEV_UART2,
-     RK3588_DEV_UART3,
-@@ -56,6 +57,7 @@ enum {
- static const MemMapEntry rk3588_memmap[] = {
-     [RK3588_DEV_GIC_DIST]   = { 0xfe600000, 0x00010000 },
-     [RK3588_DEV_GIC_REDIST] = { 0xfe680000, 0x00100000 },
-+    [RK3588_DEV_CRU]        = { 0xfd7c0000, 0x0005c000 },
-     [RK3588_DEV_UART1]      = { 0xfeb40000, 0x00010000 },
-     [RK3588_DEV_UART2]      = { 0xfeb50000, 0x00010000 },
-     [RK3588_DEV_UART3]      = { 0xfeb60000, 0x00010000 },
-@@ -89,12 +91,6 @@ static const UnimplementedDeviceConfig rk3588_unimpl_devices[] = {
-     RK3588_UNIMPLEMENTED("vccio2-ioc", 0xfd5fb000, 4 * KiB),
-     RK3588_UNIMPLEMENTED("vccio6-ioc", 0xfd5fc000, 4 * KiB),
-     RK3588_UNIMPLEMENTED("emmc-ioc", 0xfd5fd000, 4 * KiB),
--    RK3588_UNIMPLEMENTED("cru-ns", 0xfd7c0000, 32 * KiB),
--    RK3588_UNIMPLEMENTED("php-ppll-cru", 0xfd7c8000, 32 * KiB),
--    RK3588_UNIMPLEMENTED("pmu1-cru", 0xfd7f0000, 64 * KiB),
--    RK3588_UNIMPLEMENTED("bigcore0-cru", 0xfd810000, 8 * KiB),
--    RK3588_UNIMPLEMENTED("bigcore1-cru", 0xfd812000, 8 * KiB),
--    RK3588_UNIMPLEMENTED("dsu-cru", 0xfd818000, 16 * KiB),
-     RK3588_UNIMPLEMENTED("i2c0", 0xfd880000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("gpio0", 0xfd8a0000, 64 * KiB),
-     RK3588_UNIMPLEMENTED("pwm0", 0xfd8b0000, 64 * KiB),
-@@ -206,6 +202,21 @@ static bool rk3588_soc_create_gic(RK3588SoCState *s, Error **errp)
-     return true;
- }
++F: docs/system/arm/rock-5b.rst
+ F: tests/functional/aarch64/test_rock_5b.py
  
-+static bool rk3588_soc_create_cru(RK3588SoCState *s, Error **errp)
-+{
-+    SysBusDevice *cru = SYS_BUS_DEVICE(s->cru);
-+
-+    if (!sysbus_realize(cru, errp)) {
-+        return false;
-+    }
-+
-+    memory_region_add_subregion(s->memory,
-+        rk3588_memmap[RK3588_DEV_CRU].base,
-+        sysbus_mmio_get_region(cru, 0));
-+
-+    return true;
-+}
-+
- static bool rk3588_soc_create_uart(RK3588SoCState *s, Error **errp)
- {
-     for (unsigned int i = RK3588_FIRST_UART; i < RK3588_NUM_UARTS; i++) {
-@@ -279,14 +290,12 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
-     }
- 
-     if (!rk3588_soc_create_gic(s, errp) ||
-+        !rk3588_soc_create_cru(s, errp) ||
-+        !rk3588_soc_create_uart(s, errp) ||
-         !rk3588_soc_create_hptimer(s, errp)) {
-         return;
-     }
- 
--    if (!rk3588_soc_create_uart(s, errp)) {
--        return;
--    }
--
-     create_unimplemented_devices(OBJECT(s), s->memory, rk3588_unimpl_devices);
- 
-     if (!memory_region_init_ram(&s->sram, OBJECT(s), "rk3588.sram",
-@@ -329,6 +338,10 @@ static void rk3588_soc_instance_init(Object *obj)
-                                   "chardev");
-     }
- 
-+    s->cru = qdev_new("rockchip-cru");
-+    object_property_add_child(obj, "cru", OBJECT(s->cru));
-+    object_unref(OBJECT(s->cru));
-+
-     s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
-     object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
-     object_unref(OBJECT(s->hptimer));
-diff --git a/hw/misc/meson.build b/hw/misc/meson.build
-index 7a071af82b..374af9331b 100644
---- a/hw/misc/meson.build
-+++ b/hw/misc/meson.build
-@@ -182,3 +182,5 @@ system_ss.add(when: 'CONFIG_AXIADO_CLK', if_true: files('axiado_clk.c'))
- 
- # Qualcomm Hexagon DSP subsystems
- system_ss.add(when: 'CONFIG_QCOM_QDSP6SS_CLK', if_true: files('qcom-qdsp6ss-clk.c'))
-+
-+system_ss.add(when: 'CONFIG_RK3588', if_true: files('rockchip_cru.c'))
-diff --git a/hw/misc/rockchip_cru.c b/hw/misc/rockchip_cru.c
+ SABRELITE / i.MX6
+diff --git a/docs/system/arm/rock-5b.rst b/docs/system/arm/rock-5b.rst
 new file mode 100644
-index 0000000000..cd2115a514
+index 0000000000..0de25cdb6d
 --- /dev/null
-+++ b/hw/misc/rockchip_cru.c
-@@ -0,0 +1,233 @@
-+/*
-+ * Rockchip RK3588 clock registers
-+ *
-+ * Copyright (C) 2026 Process Mission
-+ *
-+ * Authors:
-+ *    Chao Liu <chao.liu@processmission.com>
-+ *
-+ * SPDX-License-Identifier: GPL-2.0-or-later
-+ */
++++ b/docs/system/arm/rock-5b.rst
+@@ -0,0 +1,86 @@
++.. SPDX-License-Identifier: GPL-2.0-or-later
 +
-+#include "qemu/osdep.h"
-+#include "qemu/bitops.h"
-+#include "qemu/log.h"
-+#include "qemu/module.h"
-+#include "hw/core/register.h"
-+#include "hw/core/sysbus.h"
-+#include "qom/object.h"
++Radxa ROCK 5B (``rock-5b``)
++===========================
 +
-+#define TYPE_ROCKCHIP_CRU "rockchip-cru"
-+OBJECT_DECLARE_SIMPLE_TYPE(RockchipCRUState, ROCKCHIP_CRU)
++The ``rock-5b`` machine models the Radxa ROCK 5B single-board computer,
++which is built around the Rockchip RK3588 SoC.
 +
-+#define ROCKCHIP_CRU_SIZE 0x5c000
-+#define ROCKCHIP_CRU_NUM_PLL_REGS (5 * 3 + 5 * 4)
-+#define ROCKCHIP_CRU_NUM_REGS (ROCKCHIP_CRU_NUM_PLL_REGS + 11)
++Supported devices
++-----------------
 +
-+struct RockchipCRUState {
-+    SysBusDevice parent_obj;
-+    MemoryRegion iomem;
-+    RegisterInfo regs_info[ROCKCHIP_CRU_NUM_REGS];
-+    uint32_t regs[ROCKCHIP_CRU_NUM_REGS];
-+};
++The ``rock-5b`` machine supports the following devices:
 +
-+#define PLL_POWER_DOWN BIT(13)
-+#define PLL_LOCKED BIT(15)
++* 4 Cortex-A55 and 4 Cortex-A76 CPUs
++* GICv3 and the architectural timers
++* On-chip SRAM
++* HPTIMER boot control register (enable bit)
++* UART1 through UART9
++* Rockchip SFC with a 16 MiB SPI NOR flash
++* Clock and reset unit (CRU) registers
++* SCMI Base and Clock protocols over SMC (CPU and DSU clocks)
++* OTP controller
 +
-+static uint64_t rockchip_cru_masked_write(RegisterInfo *reg, uint64_t value)
-+{
-+    uint32_t old = *(uint32_t *)reg->data;
-+    uint16_t mask = value >> 16;
++The machine always uses all eight CPUs and supports 128 MiB to 16 GiB
++of RAM, with 2 GiB as the default.
 +
-+    return (old & ~mask) | (value & mask);
-+}
++Boot options
++------------
 +
-+static RegisterInfo *rockchip_cru_register(RockchipCRUState *s, hwaddr offset)
-+{
-+    for (unsigned int i = 0; i < ARRAY_SIZE(s->regs_info); i++) {
-+        if (s->regs_info[i].access->addr == offset) {
-+            return &s->regs_info[i];
-+        }
-+    }
-+    return NULL;
-+}
++The ``rock-5b`` machine boots U-Boot SPL when ``-bios`` is given and
++Linux directly when ``-kernel`` is given; one of the two is required.
++Both methods start the primary CPU in non-secure EL2 and provide PSCI
++through SMC calls. DRAM is assumed to be initialized;
++BootROM, DDR training firmware and BL31 are not modeled.
 +
-+static uint64_t rockchip_cru_pll_lock(RegisterInfo *reg, uint64_t value)
-+{
-+    RockchipCRUState *s = ROCKCHIP_CRU(reg->opaque);
-+    hwaddr base = reg->access->addr - 0x18;
-+    uint32_t con0 = *(uint32_t *)rockchip_cru_register(s, base)->data;
-+    uint32_t con1 = *(uint32_t *)rockchip_cru_register(s, base + 4)->data;
-+    bool powered = !(con1 & PLL_POWER_DOWN);
-+    bool configured = (con0 & 0x3ff) >= 64 &&
-+                      (con1 & 0x3f) &&
-+                      extract32(con1, 6, 3) <= 6;
++U-Boot SPL is supplied as a raw binary with ``-bios``. QEMU loads it
++at ``0x00000000``; SPL loads U-Boot proper from SPI NOR. The device tree
++is taken from the Linux FIT image loaded by U-Boot, so ``-dtb`` cannot be
++used with this method.
 +
-+    /* PLL settling is synchronous after configuration and power-up. */
-+    return powered && configured ? PLL_LOCKED : 0;
-+}
++Direct Linux boot supplies an AArch64 Linux ``Image`` with ``-kernel``
++and a device tree with ``-dtb``; ``-initrd`` and ``-append`` are optional.
++QEMU does not generate a device tree for this machine.
 +
-+#define CRU_PLL_CON0(label, base) \
-+    { .name = label "_CON0", .addr = base, \
-+      .pre_write = rockchip_cru_masked_write }
++Running
++-------
 +
-+#define CRU_PLL_CON1(label, base) \
-+    { .name = label "_CON1", .addr = base + 4, \
-+      .pre_write = rockchip_cru_masked_write }
++The first ``-serial`` option connects to UART2, the debug console on
++the board's header; further ``-serial`` options connect to UART1 and
++UART3 through UART9 in that order.
 +
-+#define CRU_PLL_CON2(label, base) \
-+    { .name = label "_CON2", .addr = base + 8, .ro = 0xffff0000 }
++U-Boot SPL boot
++~~~~~~~~~~~~~~~
 +
-+#define CRU_PLL_CON6(label, base) \
-+    { .name = label "_CON6", .addr = base + 0x18, .ro = UINT32_MAX, \
-+      .post_read = rockchip_cru_pll_lock }
++With ``u-boot-spl.bin`` and ``spi-nor.img``:
 +
-+#define CRU_CLOCK(label, offset) \
-+    { .name = label, .addr = offset, .pre_write = rockchip_cru_masked_write }
++.. code-block:: bash
 +
-+static const RegisterAccessInfo rockchip_cru_pll_regs[] = {
-+    CRU_PLL_CON0("B0PLL", 0x50000),
-+    CRU_PLL_CON1("B0PLL", 0x50000),
-+    CRU_PLL_CON6("B0PLL", 0x50000),
-+    CRU_PLL_CON0("B1PLL", 0x52020),
-+    CRU_PLL_CON1("B1PLL", 0x52020),
-+    CRU_PLL_CON6("B1PLL", 0x52020),
-+    CRU_PLL_CON0("LPLL", 0x58040),
-+    CRU_PLL_CON1("LPLL", 0x58040),
-+    CRU_PLL_CON6("LPLL", 0x58040),
-+    CRU_PLL_CON0("V0PLL", 0x00160),
-+    CRU_PLL_CON1("V0PLL", 0x00160),
-+    CRU_PLL_CON2("V0PLL", 0x00160),
-+    CRU_PLL_CON6("V0PLL", 0x00160),
-+    CRU_PLL_CON0("AUPLL", 0x00180),
-+    CRU_PLL_CON1("AUPLL", 0x00180),
-+    CRU_PLL_CON2("AUPLL", 0x00180),
-+    CRU_PLL_CON6("AUPLL", 0x00180),
-+    CRU_PLL_CON0("CPLL", 0x001a0),
-+    CRU_PLL_CON1("CPLL", 0x001a0),
-+    CRU_PLL_CON2("CPLL", 0x001a0),
-+    CRU_PLL_CON6("CPLL", 0x001a0),
-+    CRU_PLL_CON0("GPLL", 0x001c0),
-+    CRU_PLL_CON1("GPLL", 0x001c0),
-+    CRU_PLL_CON2("GPLL", 0x001c0),
-+    CRU_PLL_CON6("GPLL", 0x001c0),
-+    CRU_PLL_CON0("NPLL", 0x001e0),
-+    CRU_PLL_CON1("NPLL", 0x001e0),
-+    CRU_PLL_CON6("NPLL", 0x001e0),
-+    CRU_PLL_CON0("PPLL", 0x08200),
-+    CRU_PLL_CON1("PPLL", 0x08200),
-+    CRU_PLL_CON2("PPLL", 0x08200),
-+    CRU_PLL_CON6("PPLL", 0x08200),
-+    CRU_PLL_CON0("SPLL", 0x18220),
-+    CRU_PLL_CON1("SPLL", 0x18220),
-+    CRU_PLL_CON6("SPLL", 0x18220),
-+};
++   $ qemu-system-aarch64 \
++       -machine rock-5b -m 2G -smp 8 \
++       -display none -monitor none -serial stdio \
++       -bios u-boot-spl.bin \
++       -drive if=mtd,index=0,file=spi-nor.img,format=raw
 +
-+static const RegisterAccessInfo rockchip_cru_clock_regs[] = {
-+    CRU_CLOCK("MODE_CON0", 0x00280),
-+    CRU_CLOCK("SBUS_MODE_CON0", 0x18280),
-+    CRU_CLOCK("CLKSEL_CON8", 0x00320),
-+    CRU_CLOCK("CLKSEL_CON9", 0x00324),
-+    CRU_CLOCK("CLKSEL_CON38", 0x00398),
-+    CRU_CLOCK("CLKSEL_CON78", 0x00438),
-+    CRU_CLOCK("CLKSEL_CON165", 0x00594),
-+    CRU_CLOCK("CLKGATE_CON19", 0x0084c),
-+    CRU_CLOCK("BIGCORE0_MODE_CON0", 0x50280),
-+    CRU_CLOCK("BIGCORE1_MODE_CON0", 0x52280),
-+    CRU_CLOCK("DSU_MODE_CON0", 0x58280),
-+};
++The SPI NOR image must be exactly 16 MiB. Add ``snapshot=on`` to the
++drive option to discard guest writes.
 +
-+G_STATIC_ASSERT(ARRAY_SIZE(rockchip_cru_pll_regs) +
-+                ARRAY_SIZE(rockchip_cru_clock_regs) == ROCKCHIP_CRU_NUM_REGS);
++Direct Linux boot
++~~~~~~~~~~~~~~~~~
 +
-+static uint64_t rockchip_cru_read(void *opaque, hwaddr offset, unsigned size)
-+{
-+    RockchipCRUState *s = opaque;
-+    RegisterInfo *reg = rockchip_cru_register(s, offset);
++With ``Image``, ``rootfs.cpio.gz`` and ``rk3588-rock-5b.dtb``:
 +
-+    if (reg) {
-+        return register_read(reg, UINT32_MAX, TYPE_ROCKCHIP_CRU, false);
-+    }
-+    qemu_log_mask(LOG_UNIMP, "rockchip-cru: unimplemented read at 0x%"
-+                  HWADDR_PRIx "\n", offset);
-+    return 0;
-+}
++.. code-block:: bash
 +
-+static void rockchip_cru_write(void *opaque, hwaddr offset, uint64_t value,
-+                               unsigned size)
-+{
-+    RockchipCRUState *s = opaque;
-+    RegisterInfo *reg = rockchip_cru_register(s, offset);
++   $ qemu-system-aarch64 \
++       -machine rock-5b -m 2G -smp 8 \
++       -display none -monitor none -serial stdio \
++       -kernel Image -initrd rootfs.cpio.gz -dtb rk3588-rock-5b.dtb \
++       -append "console=ttyS2,1500000n8 rdinit=/init"
 +
-+    if (reg) {
-+        register_write(reg, value, UINT32_MAX, TYPE_ROCKCHIP_CRU, false);
-+        return;
-+    }
-+    qemu_log_mask(LOG_UNIMP, "rockchip-cru: unimplemented write at 0x%"
-+                  HWADDR_PRIx " = 0x%" PRIx64 "\n", offset, value);
-+}
++Limitations
++-----------
 +
-+static const MemoryRegionOps rockchip_cru_ops = {
-+    .read = rockchip_cru_read,
-+    .write = rockchip_cru_write,
-+    .endianness = DEVICE_LITTLE_ENDIAN,
-+    .valid.min_access_size = 4,
-+    .valid.max_access_size = 4,
-+};
-+
-+static void rockchip_cru_reset(DeviceState *dev)
-+{
-+    RockchipCRUState *s = ROCKCHIP_CRU(dev);
-+
-+    for (unsigned int i = 0; i < ARRAY_SIZE(s->regs_info); i++) {
-+        register_reset(&s->regs_info[i]);
-+    }
-+}
-+
-+static void rockchip_cru_init(Object *obj)
-+{
-+    RockchipCRUState *s = ROCKCHIP_CRU(obj);
-+
-+    /* Keep sparse CRU addresses in a compact RegisterInfo array. */
-+    for (unsigned int i = 0; i < ARRAY_SIZE(s->regs_info); i++) {
-+        const RegisterAccessInfo *access;
-+        unsigned int pll_regs = ARRAY_SIZE(rockchip_cru_pll_regs);
-+
-+        if (i < pll_regs) {
-+            access = &rockchip_cru_pll_regs[i];
-+        } else {
-+            access = &rockchip_cru_clock_regs[i - pll_regs];
-+        }
-+        s->regs_info[i] = (RegisterInfo) {
-+            .data = &s->regs[i],
-+            .data_size = sizeof(s->regs[i]),
-+            .access = access,
-+            .opaque = s,
-+        };
-+    }
-+    memory_region_init_io(&s->iomem, obj, &rockchip_cru_ops, s,
-+                          TYPE_ROCKCHIP_CRU, ROCKCHIP_CRU_SIZE);
-+    sysbus_init_mmio(SYS_BUS_DEVICE(obj), &s->iomem);
-+}
-+
-+static void rockchip_cru_class_init(ObjectClass *oc, const void *data)
-+{
-+    DeviceClass *dc = DEVICE_CLASS(oc);
-+
-+    device_class_set_legacy_reset(dc, rockchip_cru_reset);
-+}
-+
-+static const TypeInfo rockchip_cru_type_info = {
-+    .name = TYPE_ROCKCHIP_CRU,
-+    .parent = TYPE_SYS_BUS_DEVICE,
-+    .instance_size = sizeof(RockchipCRUState),
-+    .instance_init = rockchip_cru_init,
-+    .class_init = rockchip_cru_class_init,
-+};
-+
-+static void rockchip_cru_register_types(void)
-+{
-+    type_register_static(&rockchip_cru_type_info);
-+}
-+
-+type_init(rockchip_cru_register_types)
-diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
-index 61fa616795..18c66b6bae 100644
---- a/include/hw/arm/rk3588.h
-+++ b/include/hw/arm/rk3588.h
-@@ -52,6 +52,7 @@ struct RK3588SoCState {
-     CPUClusterState cluster[RK3588_CLUSTER_COUNT];
-     GICv3State gic;
-     DW8250State uart[RK3588_NUM_UARTS];
-+    DeviceState *cru;
-     MemoryRegion *memory;
-     MemoryRegion sram;
-     DeviceState *hptimer;
++The machine is TCG-only; KVM is not supported. Only the devices listed
++above are modeled, and the remaining RK3588 peripherals are unimplemented.
++Migration and VM snapshots are unsupported.
+diff --git a/docs/system/target-arm.rst b/docs/system/target-arm.rst
+index 260cd7e4d6..f195f74ce2 100644
+--- a/docs/system/target-arm.rst
++++ b/docs/system/target-arm.rst
+@@ -95,6 +95,7 @@ Board-specific documentation
+    arm/mcimx7d-sabre
+    arm/imx8m
+    arm/orangepi
++   arm/rock-5b
+    arm/raspi
+    arm/collie
+    arm/sx1
 -- 
 2.53.0
 
