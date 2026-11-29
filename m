@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795976662;
-	b=OUS3l0qQq7Kk28qMdoAB3U8e5jlgJHwNgaRsXKbr6RD2doQceeOjx+HQaMtOAtqKALXD
-	 T3/oK0I54eTpNQ9uGfqITRjqnDbjXfUV2dDzzLJP3GMPzQScTn4zlXMsvioXParLJGatQ
-	 2PSK4YqrcHxOp+wq4zJQhKvTgu38Z3R+zkrnhqOpW3pFHPPhGMUOOQtRG6qsseyr488cS
-	 zBlPOWJe4DhHY6Le8PJvaGwytn+V4G7XqUu2JOFS72ZRXzWdb0S5uG1ym06zKrkDyNPzG
-	 ECtnjR/yYUPXlG5qo0HJoYxM7V6RvyCERGwH/QDVc+r0vU41L5Pa11rYtraQbLfK2pw==
+	t=1795976694;
+	b=dh0o2tQhKe52a0eT470K3j79w0Rl7r13Q7X8+bWoaGpSlm3RkMNwn+40bf5eLr3p4eMv
+	 FWgoKTxJaYkovvNGYIe9jqIssdWHkHxBX108Xj3YZ1NN1NDG0UZJMUovqMw06rWbwPbMM
+	 noEOPrqTkPih+aKQa/UHvHN+h+BR7ijF9Zg2vpZcErqymzpzcvSunnGzpEM4lHYkzFGcs
+	 O43wyF4b138jns1dkZhtuzztU1WcDPgDSgHaI1hz82l0ULJoeJz/aoJeGSEoaHMCXUzGW
+	 NI0WOo1yQx1XcuHkierC9pRTxuKAr3rLlwRdHzUvSmGmjnt1yfDFpbWRSwunTPPgMWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795976662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795976694;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=XuX/3/giu9LqSwNPdFGYWM4bNT3JHSi+jBgjppe+Rzs=;
-	b=4Ei2IM7BUbEsc7Sfvg1Mp5CJjbR2yy78sv1VaHFAP9PKyBVExRv8q8c1QakZlxOHwMVi
-	 E1F7vM734GH/MCVYK2MTSRnz46F8cDxY/5sIZGAsLIZd/1ewU1iXmrJbu20Fa3VuHXGUA
-	 RnMzD0bwfRJm72+PSykORgyEhno4hZ6Vekj0Ff9kQuA4jMDzLTND/3s2xI1ggrs3OJBXg
-	 yplm1GZ0ISrbcPThElLm1Wu0nRJGa6AcqwJ4m1jiLZ3w1Iq/Hw/iAVOleTEuvdFVmQIKi
-	 ZxzG3fiBCQytW3IYP4fC0xbyRTFcQQ+s819CvpJO3fTGJVIoi0wkI8o+JW1yHLmWk0w==
+	bh=HjIx34s/1l6Bawf4jJWnXsLjZAGbPI2kYNq9L4BPx5w=;
+	b=G8EwVCT0zui9Z/NbR58UID+gUJWqGsdZAp/9yxRrOQm6574ZTtGnVmjoZdDCS+TatcGz
+	 RqHj2vsK4DGbKfoRjzaHlSVWeT0ZwcpYQkvuM03yq2iOyS/fFQVzRYZ4wc9ua8/QGHHyq
+	 xyFmFvC1USniz1LpZdnkJioqkii/plcGeQdnwJ+JMN6bueYNG7nwrbqXGVZSAq/BoHvHU
+	 s/+KjCpNwlOF6eanUOkaHIBuIS5VEi9okpEi9cNew002EeVPi0166DuoUP7137oNddVME
+	 UrbnTWTxrmHStkrsxwnbkjBE/TC0PehP1n8CdueYGNxU9003cidqb2BihEXgAOLfwMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=f8x0EbvV;
-	arc=none smtp.remote-ip=35.83.148.184
-Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=scuD5qQq;
+	arc=none smtp.remote-ip=44.246.1.125
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412B1606A323;
-	Sun, 29 Nov 2026 18:24:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 412B1606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6291C606A329;
+	Sun, 29 Nov 2026 18:24:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6291C606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=f8x0EbvV
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=scuD5qQq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1795976661; x=1827512661;
+  t=1795976694; x=1827512694;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=XuX/3/giu9LqSwNPdFGYWM4bNT3JHSi+jBgjppe+Rzs=;
-  b=f8x0EbvVVcZMhyiRU9pmqKjLsauvEu+m1caiAhv+ulJ+dv5S0WhNC1hI
-   jmFbrJQV2t0JtxyqPih+EVKWylGi9dk8chVcI6eM4WkWh5ZgE88mm/qE3
-   Leqc68e9qSA77kautecfTAoMvbldCmfXsEqPrB9QMObtAtuOvxzzDBBi9
-   oSpRBzA1GcdQVylrHPmYsvn4msg4OuwacNMnWjoRMmhR4n25uhEUY8NDy
-   nqCmwTARRu6HaWdP6yXqHXN5XClr4sZcsI7U4YGt+EV4Ns6Tr69Znw3Fi
-   YAzulu7M3qVWeH4z7rbqlfHyy2krSk62NehkF66Oz3AryQ4wzGFLzkTLg
-   w==;
-X-CSE-ConnectionGUID: V1gSqQjeSsO84KM+ygSRXg==
-X-CSE-MsgGUID: Z9avz9vXT9OPFqldlNA3/g==
+  bh=HjIx34s/1l6Bawf4jJWnXsLjZAGbPI2kYNq9L4BPx5w=;
+  b=scuD5qQq/jPAV5rRaXy6WQzzvcNod3Ts/FMOG+q5VT76ylkFGP8j8Crf
+   NlyINawNf2F8OjEGjVroYdj0vQwkBJKvGnNpHwHvgbiG3qTCjGOPH7HCG
+   FNySNTFE/6AvAjQOf50CtQ5D7CH9M87xOCIcQ8xkMwFLJM3OMnI38XPOX
+   +bmsI4AeFhn1vZ7hth47YDk9Wgvl5RtmIgNYNnbtP7Fq0IQww47vX9OYS
+   trdiATPSpwGFZSVcKQj8KGtTFV4qlnVnTogkKnxDicR2JXxlO43wv4/g5
+   Oi2bMHMTE7mE+bI4SFo4I+kqiMTSwdM0Mz1opVN3hbiH8eL8nMqFduMQc
+   A==;
+X-CSE-ConnectionGUID: PlO1X1amSEaWfBTHdMey3w==
+X-CSE-MsgGUID: B8MsLoJ4Rf2LkOZiw4A4aA==
 X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="35204433"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:24:18 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:7700]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.6.41:2525] with esmtp (Farcaster)
- id 40d382aa-9233-47ec-bc82-dfabf79077d1; Sun, 29 Nov 2026 18:24:18 +0000 (UTC)
-X-Farcaster-Flow-ID: 40d382aa-9233-47ec-bc82-dfabf79077d1
+   d="scan'208";a="35393332"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:24:53 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.111:18736]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.42.230:2525] with esmtp (Farcaster)
+ id b12b91ad-4201-404d-bca8-a5d6e3ef04b6; Sun, 29 Nov 2026 18:24:53 +0000 (UTC)
+X-Farcaster-Flow-ID: b12b91ad-4201-404d-bca8-a5d6e3ef04b6
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:24:18 +0000
+ Sun, 29 Nov 2026 18:24:53 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:24:14 +0000
+ Sun, 29 Nov 2026 18:24:49 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -79,9 +79,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
 	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
 	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v2 04/23] nitro_enclaves: Split freeing the slot from freeing the enclave
-Date: Sun, 29 Nov 2026 18:21:33 +0000
-Message-ID: <dfbf7ed9904d8e4e3d9642ff7ce92663aca4697c.1795965038.git.graf@amazon.com>
+Subject: [PATCH v2 05/23] nitro_enclaves: Ignore the reply of a failed slot info command
+Date: Sun, 29 Nov 2026 18:21:34 +0000
+Message-ID: <cef0e7a11728cc1b1493aafee9d734c79e397e59.1795965038.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1794820000.git.graf@amazon.com>
 References: <cover.1794820000.git.graf@amazon.com>
@@ -96,197 +96,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Under rare circumstances, the nitro_enclaves device may turn down an
-ENCLAVE_STOP or SLOT_FREE command. In preparation to handle that case,
-split ne_enclave_release() into ne_enclave_free_slot() and
-ne_enclave_free().
+When the nitro_enclaves device fails a SLOT_INFO command,
+ne_event_work_handler() logs the failure and still compares the
+enclave's state against the reply, which then holds zero or the reply
+for the previous enclave. Zero is NE_STATE_INIT, so a running enclave is
+recorded as not started: its owner is woken for a state change that did
+not happen, and NE_ADD_VCPU, NE_SET_USER_MEMORY_REGION and
+NE_START_ENCLAVE become callable on it again.
 
-ne_enclave_free_slot() asks the device to stop the enclave and to free
-its slot. ne_enclave_free() drops the references on the memory region
-pages, puts the enclave's threads back into the NE CPU pool and frees
-the enclave. It only runs once the device has confirmed that it no
-longer owns what the enclave was given, which is the default behavior
-today.
+Skip the enclave when SLOT_INFO fails, so that it stays in
+NE_STATE_RUNNING and a later event can examine it.
 
-With the two apart, all donated Enclave resources like memory and CPUs
-can stay tracked as in-use when the device turns a command down, for as
-long as the device may still use them.
-
+Fixes: e5d616d8bb50 ("nitro_enclaves: Handle out-of-band PCI device events")
+Cc: stable@vger.kernel.org
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 111 ++++++++++++++--------
- 1 file changed, 74 insertions(+), 37 deletions(-)
+ drivers/virt/nitro_enclaves/ne_pci_dev.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index bb16a35f82fc0..1dd77134e3ccc 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -1386,7 +1386,8 @@ static long ne_enclave_ioctl(struct file *file, unsigned int cmd, unsigned long
-  *						from the enclave data structure.
-  * @ne_enclave :	Private data associated with the current enclave.
-  *
-- * Context: Process context. This function is called with the ne_enclave mutex held.
-+ * Context: Process context. This function is called on an enclave that is on
-+ *	    no list and has no file left.
-  */
- static void ne_enclave_remove_all_mem_region_entries(struct ne_enclave *ne_enclave)
- {
-@@ -1413,7 +1414,8 @@ static void ne_enclave_remove_all_mem_region_entries(struct ne_enclave *ne_encla
-  *					     the enclave data structure.
-  * @ne_enclave :	Private data associated with the current enclave.
-  *
-- * Context: Process context. This function is called with the ne_enclave mutex held.
-+ * Context: Process context. This function is called on an enclave that is on
-+ *	    no list and has no file left.
-  */
- static void ne_enclave_remove_all_vcpu_id_entries(struct ne_enclave *ne_enclave)
- {
-@@ -1464,41 +1466,24 @@ static void ne_pci_dev_remove_enclave_entry(struct ne_enclave *ne_enclave,
- }
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+index 3e1455d505269..c37777bb95b49 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+@@ -243,9 +243,12 @@ static void ne_event_work_handler(struct work_struct *work)
+ 		rc = ne_do_request(pdev, SLOT_INFO,
+ 				   &slot_info_req, sizeof(slot_info_req),
+ 				   &cmd_reply, sizeof(cmd_reply));
+-		if (rc < 0)
++		if (rc < 0) {
+ 			dev_err(&pdev->dev, "Error in slot info [rc=%d]\n", rc);
  
- /**
-- * ne_enclave_release() - Release function provided by the enclave file.
-- * @inode:	Inode associated with this file release function.
-- * @file:	File associated with this release function.
-+ * ne_enclave_free_slot() - Stop an enclave and free its slot in the device.
-+ * @ne_pci_dev :	Private data associated with the PCI device.
-+ * @ne_enclave :	Private data associated with the current enclave.
-  *
-- * Context: Process context.
-+ * Context: Process context. This function is called with the ne_pci_dev enclave
-+ *	    mutex and the ne_enclave mutex held.
-  * Return:
-- * * 0 on success.
-+ * * 0 once the device has freed the slot.
-  * * Negative return value on failure.
-  */
--static int ne_enclave_release(struct inode *inode, struct file *file)
-+static int ne_enclave_free_slot(struct ne_pci_dev *ne_pci_dev,
-+				struct ne_enclave *ne_enclave)
- {
- 	struct ne_pci_dev_cmd_reply cmd_reply = {};
- 	struct enclave_stop_req enclave_stop_request = {};
--	struct ne_enclave *ne_enclave = file->private_data;
--	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
--	struct pci_dev *pdev = ne_pci_dev->pdev;
--	int rc = -EINVAL;
- 	struct slot_free_req slot_free_req = {};
--
--	if (!ne_enclave)
--		return 0;
--
--	/*
--	 * Early exit in case there is an error in the enclave creation logic
--	 * and fput() is called on the cleanup path.
--	 */
--	if (!ne_enclave->slot_uid)
--		return 0;
--
--	/*
--	 * Acquire the enclave list mutex before the enclave mutex
--	 * in order to avoid deadlocks with @ref ne_event_work_handler.
--	 */
--	mutex_lock(&ne_pci_dev->enclaves_list_mutex);
--	mutex_lock(&ne_enclave->enclave_info_mutex);
-+	struct pci_dev *pdev = ne_pci_dev->pdev;
-+	int rc;
- 
- 	if (ne_enclave->state != NE_STATE_INIT && ne_enclave->state != NE_STATE_STOPPED) {
- 		enclave_stop_request.slot_uid = ne_enclave->slot_uid;
-@@ -1510,7 +1495,7 @@ static int ne_enclave_release(struct inode *inode, struct file *file)
- 			dev_err_ratelimited(ne_misc_dev.this_device,
- 					    "Error in enclave stop [rc=%d]\n", rc);
- 
--			goto unlock_mutex;
-+			return rc;
- 		}
- 
- 		memset(&cmd_reply, 0, sizeof(cmd_reply));
-@@ -1525,22 +1510,74 @@ static int ne_enclave_release(struct inode *inode, struct file *file)
- 		dev_err_ratelimited(ne_misc_dev.this_device,
- 				    "Error in slot free [rc=%d]\n", rc);
- 
--		goto unlock_mutex;
-+		return rc;
- 	}
- 
--	ne_pci_dev_remove_enclave_entry(ne_enclave, ne_pci_dev);
-+	return 0;
-+}
++			goto unlock;
++		}
 +
-+/**
-+ * ne_enclave_free() - Give back what an enclave was given and free it.
-+ * @ne_enclave :	Private data associated with the current enclave.
-+ *
-+ * Context: Process context. This function is called once the device has freed
-+ *	    the slot of the enclave, on an enclave that is on no list and has no
-+ *	    file left.
-+ */
-+static void ne_enclave_free(struct ne_enclave *ne_enclave)
-+{
- 	ne_enclave_remove_all_mem_region_entries(ne_enclave);
- 	ne_enclave_remove_all_vcpu_id_entries(ne_enclave);
- 
--	mutex_unlock(&ne_enclave->enclave_info_mutex);
--	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
--
- 	kfree(ne_enclave);
-+}
- 
--	return 0;
-+/**
-+ * ne_enclave_release() - Release function provided by the enclave file.
-+ * @inode:	Inode associated with this file release function.
-+ * @file:	File associated with this release function.
-+ *
-+ * Context: Process context.
-+ * Return:
-+ * * 0 on success.
-+ * * Negative return value on failure.
-+ */
-+static int ne_enclave_release(struct inode *inode, struct file *file)
-+{
-+	struct ne_enclave *ne_enclave = file->private_data;
-+	struct ne_pci_dev *ne_pci_dev = ne_devs.ne_pci_dev;
-+	int rc;
-+
-+	if (!ne_enclave)
-+		return 0;
-+
-+	/*
-+	 * Early exit in case there is an error in the enclave creation logic
-+	 * and fput() is called on the cleanup path.
-+	 */
-+	if (!ne_enclave->slot_uid)
-+		return 0;
-+
-+	/*
-+	 * Acquire the enclave list mutex before the enclave mutex
-+	 * in order to avoid deadlocks with @ref ne_event_work_handler.
-+	 */
-+	mutex_lock(&ne_pci_dev->enclaves_list_mutex);
-+	mutex_lock(&ne_enclave->enclave_info_mutex);
-+
-+	/*
-+	 * A slot the device did not free may still run on the memory and the
-+	 * CPUs of the enclave, so the enclave keeps them.
-+	 */
-+	rc = ne_enclave_free_slot(ne_pci_dev, ne_enclave);
-+	if (!rc)
-+		ne_pci_dev_remove_enclave_entry(ne_enclave, ne_pci_dev);
- 
--unlock_mutex:
- 	mutex_unlock(&ne_enclave->enclave_info_mutex);
-+
-+	if (!rc)
-+		ne_enclave_free(ne_enclave);
-+
- 	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
- 
- 	return rc;
+ 		/* Notify enclave process that the enclave state changed. */
+ 		if (ne_enclave->state != cmd_reply.state) {
+ 			ne_enclave->state = cmd_reply.state;
 -- 
 2.47.1
 
