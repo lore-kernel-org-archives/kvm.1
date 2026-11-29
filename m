@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.162.73.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977010;
-	b=kkj8SwIJpCI/+cE9AFMs1Ro5yxNUr2N+Zb6tW/gkqYHq6HI+1ewzswXe3c5lQ8fDW9j+
-	 xaWlfnHozIHaCVo3c8LTJz1PTK8Mqv2A3XchQeF8L8BBNzFXLYQJnqHCS2d1tyxIYeuo6
-	 WWRXdVXlsloVCKMIrfqCtmSMrjr5ZMY5xoi41/XU6xGYFsQa0wke4L4n1PNkGdeITfxFq
-	 dyc5qH/x2Qnjkp9FMvVYccpnmDMfCr6rnMBS55mNscGp2iErlvucnINc9RkHggDqWLmfN
-	 HyZX5hU3U0GiAPnf+o66KT7fOEa8srpl9Ag0zbi8TWLsW0wb9S/beknNukaHWJNbDyA==
+	t=1795977048;
+	b=VHl6EmH3Nkm3o1YsKuQX00C7/pDJjEzr2P4SdRMBSK4f7TnGTPzhrPM7dBz405EaRYFB
+	 3O7h1H+3fUopBpd3jyA1/sodpNysgY5rWdNCgY9BzPxq74XXRVkdDBgBpCWwOWlvGP0au
+	 +cnoBQEkncOcxAdcgWcHJOFTCToKV6yfUPbT7VnRyPEZdjPR0ZTU5HEMxNMVndCHImUrR
+	 ZBwg2kc0pyX5RQs2QT/HjzPrKQ08K5z65+hVmy/HVExGSu0zwOE2NkpAFtPHpWnSDJvGc
+	 uP7MdOyWP7QHvc4vIYvTk2I33TEdXN6T48wbFbTcjpIE70xkOqGQ3qNMPBINpa2C2ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977048;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=QZKrFhiNp+wB/st/cCmB5Ri+7MS6FGl7ZeDRGALBK9c=;
-	b=BcKASGb7D+6G+J+h1HTv6zVS6YLdqzsSVxD8SAqQGeBSqfelR2UZEupAryn8yVuzYfBv
-	 E0mgynf+qeMuXUkBkkArjII8PdZFxMsGJAHFWDjAKdkVAmxxdf59TAy9x+WZUynqa+ivY
-	 FWvSRxwmHINlTuWdHLHxdOj7b7SJVwaBoGEXsKkivCIwqKFShS287XeFW+rTR2ysg8SoK
-	 tZYiROVkuc0Lu+peERnLEkyRonaGJMeJygxOKYXEP178N+Ov1LFGbTGWxKjrEUMZPvJPc
-	 m3/Uu3ODJ49r7VOjYmJ2afHNtK22yV0n4AgS1cDEeNhKa3viSxMOPeDzTA8OoKN7GEw==
+	bh=34GqbRKvvWrglokp4MY5ziNNagU9fbplUFx8UTok7UU=;
+	b=tdtBm5lp845GcdPlad/2uwXxjzX4aHpb6Wzc4iE75gxZziY73WKvOkBD01/2mQ716ZST
+	 8ykbvd6B6Gnsc7SQaeY10YitlNsLAhTUhsfQ1LqOgnDVhUvGccIIRxf3LVn3hmEEYS/B3
+	 rUn4EeVokx06Ropudu8JxsP3paaoChyGa9ACT25tY7bVwsfluxOhIamwmNQsPPd7DtpfK
+	 RxAGDXzNlCY77Pv0gkc7G5GX95ikrA/OnhbG0TZu3+wCXgogm5pnwFBtx+/ZfXoaTdJoB
+	 Yym2hkRRIgi78wDqhdZ+Dn5tzUzsjxPIjl4yz0KoLkrMvtiSVu/otyS3pcWNcsA2AZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=AqBr+SqJ;
-	arc=none smtp.remote-ip=35.83.148.184
-Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=TJaaJ9cJ;
+	arc=none smtp.remote-ip=35.162.73.231
+Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.162.73.231])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B1AA606A323;
-	Sun, 29 Nov 2026 18:30:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B1AA606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DF6606A31C;
+	Sun, 29 Nov 2026 18:30:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88DF6606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=AqBr+SqJ
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=TJaaJ9cJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1795977010; x=1827513010;
+  t=1795977047; x=1827513047;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=QZKrFhiNp+wB/st/cCmB5Ri+7MS6FGl7ZeDRGALBK9c=;
-  b=AqBr+SqJ4PztmKooVLrUGhRO1PnCACBWI/6RqvWsFXvnIqz939YpzK6P
-   b+tDAwJozZKtJe2SEBwH3p9J80rUrcFNBbZi1KclHpQLMfXVavtTSv3K/
-   FnVNjaw+VB08EkxS7UweYpHR8MB65cVnasVYFr2EjcB5jwncJBdtNM+lM
-   mw5Jnc26pU9mtMy7KPJuLsUFlMGxoUncf76/R4tgeIiYf0kaegg/8S4BZ
-   seJk8Mg/qalyhUkqqjHuQOnXP7ZTP5i5MLgrBoCkv2AX6eczXsTc3ph/q
-   +CsNTEipyLDF3ZqTLmpSgbqAhOxOuOd2rpQL63iex1WbCU7bpRx//XJAY
-   A==;
-X-CSE-ConnectionGUID: EM5Cvh5cQG2T7/3TwUYjuw==
-X-CSE-MsgGUID: 6mPssrV4TTGkg+zobhwmXQ==
+  bh=34GqbRKvvWrglokp4MY5ziNNagU9fbplUFx8UTok7UU=;
+  b=TJaaJ9cJnYd0R5XGllne1owXkcE90IwFXX00bwHBsaoWvkk/iQr7UbGW
+   M6lLrVsJTe5/HDmFLFVlbXFH6tRKea7+0xiPZn4gIiB4X6EMRUQ0fgC2g
+   OonzrQVvp8MhiqHLPFISA9N5ZPqfj16GBwr40rsqGb9ZdAxjPJY94qaPv
+   2uZP3hj6GP78xq8tDV1HY4zIWp8kwBfGh5KEGz+X8417p1D1XCAmaX0/A
+   8pLRpVSiyhGbSCLo95pyfGuxDj2zRqewJ8fxMd7QyhWgbSEm9Ysxkl+RN
+   vi1pgZb6bta0FLxbXHN3cca8A4CiPY+YaV+XurzKTfb2Y15w1qv9MHNL0
+   w==;
+X-CSE-ConnectionGUID: xRTER0D5SI65QVED2hFrNQ==
+X-CSE-MsgGUID: bvOttq5aSOOoU2ZC50vJnA==
 X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="35204611"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:30:09 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.236:16675]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.218:2525] with esmtp (Farcaster)
- id 5b4d94ef-4108-4123-97b9-03f6c1bd52d8; Sun, 29 Nov 2026 18:30:09 +0000 (UTC)
-X-Farcaster-Flow-ID: 5b4d94ef-4108-4123-97b9-03f6c1bd52d8
+   d="scan'208";a="35245748"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:30:44 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:27890]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.231:2525] with esmtp (Farcaster)
+ id adfad67f-2f24-4090-884e-7ddd4cc28bb9; Sun, 29 Nov 2026 18:30:44 +0000 (UTC)
+X-Farcaster-Flow-ID: adfad67f-2f24-4090-884e-7ddd4cc28bb9
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:30:09 +0000
+ Sun, 29 Nov 2026 18:30:44 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:30:05 +0000
+ Sun, 29 Nov 2026 18:30:40 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -79,9 +79,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
 	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
 	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v2 14/23] nitro_enclaves: Keep the CPU pool when the new CPU list does not parse
-Date: Sun, 29 Nov 2026 18:21:43 +0000
-Message-ID: <63a2d0304a163cc1ba4bae5f23d10f4c5a36af40.1795965038.git.graf@amazon.com>
+Subject: [PATCH v2 15/23] nitro_enclaves: Put the CPU pool back when the new CPU list is refused
+Date: Sun, 29 Nov 2026 18:21:44 +0000
+Message-ID: <20e6783e5edd915016f478dcfaef48fafe80c992.1795965038.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1794820000.git.graf@amazon.com>
 References: <cover.1794820000.git.graf@amazon.com>
@@ -96,262 +96,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-An admin who mistypes a CPU list into ne_cpus loses the pool that was
-there, because ne_set_kernel_param() tears the pool down before
-ne_setup_cpu_pool() parses the new value. The write fails, but the
-pool's CPUs come back online and ne_cpus reads empty.
+An admin who writes a CPU list that the driver refuses, for example one
+that names CPU 0, leaves out a sibling or spans two NUMA nodes, loses
+the pool that was there. The checks need every CPU of the list online
+and a CPU the pool holds is offline, so they can only run after the old
+pool is torn down.
 
-A list that parses but does not fit the 512 byte ne_cpus buffer fails
-the same way, only later: param_set_copystring() refuses it at the end
-of the replace, after the new pool is already in place, and the
-teardown that follows destroys a pool a new enclave may already have
-drawn threads from. A sysfs write takes a page, and a list of
-single-CPU entries for 128 CPUs is over 600 bytes, so a valid list can
-reach this.
-
-Parse the list and check its length before the teardown and pass the
-mask down. The other checks stay after the teardown, because they want
-every CPU of the list online, and a list that extends the current pool
-names offline CPUs.
+Snapshot the CPUs of the pool before the teardown, and set the pool up
+again from the snapshot when the new list is refused. Where that fails
+as well, clear ne_cpus so that it does not name a pool that is gone.
 
 Fixes: ff8a4d3e3a99 ("nitro_enclaves: Add logic for setting an enclave vCPU")
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
-v1 -> v2:
-
-  - Refuse a list that does not fit ne_cpus before replacing the pool
-
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 77 ++++++++++++++---------
- 1 file changed, 46 insertions(+), 31 deletions(-)
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 43 +++++++++++++++++++----
+ 1 file changed, 37 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 6db8cf5c80257..6efd55cfb6cb6 100644
+index 6efd55cfb6cb6..f4a531e705917 100644
 --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -212,7 +212,7 @@ static void ne_detach_cpu_pool(cpumask_var_t **threads_per_core, unsigned int *n
-  *			 or not using CPU 0, which should remain available for
-  *			 the primary / parent VM. Offline the CPUs from the
-  *			 pool after the checks passed.
-- * @ne_cpu_list:	The CPU list used for setting NE CPU pool.
-+ * @cpu_pool:	The CPU mask used for setting NE CPU pool.
-  *
-  * Context: Process context. No driver lock may be held: remove_cpu() and
-  *	    add_cpu() take device_hotplug_lock. The pool mutex only guards the
-@@ -221,11 +221,10 @@ static void ne_detach_cpu_pool(cpumask_var_t **threads_per_core, unsigned int *n
-  * * 0 on success.
-  * * Negative return value on failure.
-  */
--static int ne_setup_cpu_pool(const char *ne_cpu_list)
-+static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
- {
- 	int core_id = -1;
- 	unsigned int cpu = 0;
--	cpumask_var_t cpu_pool;
- 	unsigned int cpu_sibling = 0;
- 	unsigned int i = 0;
- 	unsigned int nr_parent_vm_cores = 0;
-@@ -234,23 +233,13 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 	int rc = -EINVAL;
- 	cpumask_var_t *threads_per_core = NULL;
- 
--	if (!zalloc_cpumask_var(&cpu_pool, GFP_KERNEL))
--		return -ENOMEM;
--
--	rc = cpulist_parse(ne_cpu_list, cpu_pool);
--	if (rc < 0) {
--		pr_err("%s: Error in cpulist parse [rc=%d]\n", ne_misc_dev.name, rc);
--
--		goto free_pool_cpumask;
--	}
--
- 	cpu = cpumask_any(cpu_pool);
- 	if (cpu >= nr_cpu_ids) {
- 		pr_err("%s: No CPUs available in CPU pool\n", ne_misc_dev.name);
- 
- 		rc = -EINVAL;
- 
--		goto free_pool_cpumask;
-+		goto free_cores_cpumask;
- 	}
- 
- 	/*
-@@ -264,7 +253,7 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 
- 			rc = -EINVAL;
- 
--			goto free_pool_cpumask;
-+			goto free_cores_cpumask;
- 		}
- 
- 	/*
-@@ -279,7 +268,7 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 
- 				rc = -EINVAL;
- 
--				goto free_pool_cpumask;
-+				goto free_cores_cpumask;
- 			}
- 		} else {
- 			if (numa_node != cpu_to_node(cpu)) {
-@@ -288,7 +277,7 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 
- 				rc = -EINVAL;
- 
--				goto free_pool_cpumask;
-+				goto free_cores_cpumask;
- 			}
- 		}
- 
-@@ -301,7 +290,7 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 
- 		rc = -EINVAL;
- 
--		goto free_pool_cpumask;
-+		goto free_cores_cpumask;
- 	}
- 
- 	for_each_cpu(cpu_sibling, topology_sibling_cpumask(0)) {
-@@ -311,7 +300,7 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 
- 			rc = -EINVAL;
- 
--			goto free_pool_cpumask;
-+			goto free_cores_cpumask;
- 		}
- 	}
- 
-@@ -328,7 +317,7 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 
- 				rc = -EINVAL;
- 
--				goto free_pool_cpumask;
-+				goto free_cores_cpumask;
- 			}
- 		}
- 	}
-@@ -344,7 +333,7 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 	if (!threads_per_core) {
- 		rc = -ENOMEM;
- 
--		goto free_pool_cpumask;
-+		goto free_cores_cpumask;
- 	}
- 
- 	for (i = 0; i < nr_parent_vm_cores; i++)
-@@ -395,8 +384,6 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 		}
- 	}
- 
--	free_cpumask_var(cpu_pool);
--
- 	mutex_lock(&ne_cpu_pool.mutex);
- 
- 	ne_cpu_pool.avail_threads_per_core = threads_per_core;
-@@ -413,8 +400,6 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 		add_cpu(cpu);
- free_cores_cpumask:
- 	ne_free_core_slots(threads_per_core, nr_parent_vm_cores);
--free_pool_cpumask:
--	free_cpumask_var(cpu_pool);
- 
- 	return rc;
+@@ -427,6 +427,24 @@ static void ne_teardown_cpu_pool(void)
+ 	ne_free_core_slots(threads_per_core, nr_cores);
  }
-@@ -455,6 +440,7 @@ static void ne_teardown_cpu_pool(void)
- static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
+ 
++/**
++ * ne_snapshot_cpu_pool() - Copy out the CPUs the NE CPU pool holds.
++ * @cpu_pool:	CPU mask to fill in with the CPUs from the NE CPU pool.
++ *
++ * Context: Process context.
++ */
++static void ne_snapshot_cpu_pool(struct cpumask *cpu_pool)
++{
++	unsigned int i = 0;
++
++	mutex_lock(&ne_cpu_pool.mutex);
++
++	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
++		cpumask_or(cpu_pool, cpu_pool, ne_cpu_pool.avail_threads_per_core[i]);
++
++	mutex_unlock(&ne_cpu_pool.mutex);
++}
++
+ /**
+  * ne_set_kernel_param() - Set the NE CPU pool value via the NE kernel parameter.
+  * @val:	NE CPU pool string value.
+@@ -441,6 +459,7 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
  {
  	char error_val[] = "";
-+	cpumask_var_t cpu_pool;
+ 	cpumask_var_t cpu_pool;
++	cpumask_var_t old_pool;
  	struct ne_pci_dev *ne_pci_dev = NULL;
  	cpumask_var_t *threads_per_core = NULL;
  	unsigned int nr_cores = 0;
-@@ -463,9 +449,12 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
- 	if (!capable(CAP_SYS_ADMIN))
- 		return -EPERM;
+@@ -452,9 +471,15 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
+ 	if (!zalloc_cpumask_var(&cpu_pool, GFP_KERNEL))
+ 		return -ENOMEM;
  
-+	if (!zalloc_cpumask_var(&cpu_pool, GFP_KERNEL))
++	if (!zalloc_cpumask_var(&old_pool, GFP_KERNEL)) {
++		free_cpumask_var(cpu_pool);
++
 +		return -ENOMEM;
++	}
 +
  	rc = down_read_killable(&ne_devs.lock);
  	if (rc)
--		return rc;
-+		goto free_cpumask;
+-		goto free_cpumask;
++		goto free_cpumasks;
  
  	ne_pci_dev = ne_devs.ne_pci_dev;
  
-@@ -490,6 +479,31 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
- 		goto unlock;
- 	}
+@@ -512,6 +537,8 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
+ 	 * device_hotplug_lock, which ACPI hotplug holds around the probe and
+ 	 * remove callbacks, and those take ne_devs.lock.
+ 	 */
++	ne_snapshot_cpu_pool(old_pool);
++
+ 	ne_detach_cpu_pool(&threads_per_core, &nr_cores);
  
-+	/*
-+	 * Refuse a list the parameter buffer cannot hold before the detach
-+	 * below, so that the copy at the end of the replace cannot fail
-+	 * once the new pool is in place.
-+	 */
-+	if (strlen(val) >= NE_CPUS_SIZE) {
-+		pr_err("%s: The CPU list does not fit ne_cpus\n", ne_misc_dev.name);
-+
-+		rc = -ENOSPC;
-+
-+		goto unlock;
-+	}
-+
-+	/*
-+	 * Parse the list before the detach below takes the pool out of the
-+	 * driver's view, so that a value that does not parse leaves it in
-+	 * place.
-+	 */
-+	rc = cpulist_parse(val, cpu_pool);
-+	if (rc < 0) {
-+		pr_err("%s: Error in cpulist parse [rc=%d]\n", ne_misc_dev.name, rc);
-+
-+		goto unlock;
-+	}
-+
- 	/*
- 	 * Take the pool out of the driver's view while the enclave list is
- 	 * still locked, so an enclave created once the locks drop sees no pool
-@@ -511,13 +525,13 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
- 		ne_free_core_slots(threads_per_core, nr_cores);
- 	}
- 
--	rc = ne_setup_cpu_pool(val);
-+	rc = ne_setup_cpu_pool(cpu_pool);
+ 	if (ne_pci_dev)
+@@ -529,9 +556,10 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
  	if (rc < 0) {
  		pr_err("%s: Error in setup CPU pool [rc=%d]\n", ne_misc_dev.name, rc);
  
- 		param_set_copystring(error_val, kp);
+-		param_set_copystring(error_val, kp);
++		if (cpumask_empty(old_pool) || ne_setup_cpu_pool(old_pool) < 0)
++			param_set_copystring(error_val, kp);
  
--		return rc;
-+		goto free_cpumask;
+-		goto free_cpumask;
++		goto free_cpumasks;
  	}
  
  	rc = param_set_copystring(val, kp);
-@@ -527,11 +541,9 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
+@@ -540,10 +568,11 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
+ 
  		ne_teardown_cpu_pool();
  
- 		param_set_copystring(error_val, kp);
--
--		return rc;
+-		param_set_copystring(error_val, kp);
++		if (cpumask_empty(old_pool) || ne_setup_cpu_pool(old_pool) < 0)
++			param_set_copystring(error_val, kp);
  	}
  
--	return 0;
-+	goto free_cpumask;
+-	goto free_cpumask;
++	goto free_cpumasks;
  
  unlock:
  	if (ne_pci_dev)
-@@ -540,6 +552,9 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
+@@ -552,7 +581,9 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
  unlock_devs:
  	up_read(&ne_devs.lock);
  
-+free_cpumask:
-+	free_cpumask_var(cpu_pool);
+-free_cpumask:
++free_cpumasks:
++	free_cpumask_var(old_pool);
 +
- 	return rc;
- }
+ 	free_cpumask_var(cpu_pool);
  
+ 	return rc;
 -- 
 2.47.1
 
