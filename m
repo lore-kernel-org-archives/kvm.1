@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795929819;
-	b=RSL6N5EV+65TUr7rvZTEphnXPaJI9KxBsjAHJGHwKMxb3Se/OFYKW9AKnMR2EnX9sXN4
-	 +dyWEY5hd7RjrujRs6esSgewaPPByC5Ire4Z99md/cHO0iCkuuW3nGMpNaVj40ZsIRrz3
-	 2W+bN0b36dHg4sgPiX+ur5dOPSnIV70cboaGDtz+t02QyV7xukekZNZsd0/zBOIa8tWr1
-	 B7GYYjK0MsVbARHJgaEMdlkiLcmO4fz1grsA41psJsYjVKXpZDuw2qzOtNkFvMS4kTeBX
-	 cccTMt4nM5r3D0jyjHJW/jbh4aJZu0YIpWN/niKKs+cwP1Ck95GLi0TxsHdIMj/cmXA==
+	t=1795930087;
+	b=gkason8F4UjpgLeCfPHBRxJJ+wvaq8kvu4MTMebORa7XLrfkP7Jdb5/uXEDKHSZEEpmn
+	 mNOwTib/a4m+qgzMTVbQv7lL3KdOH/r2pPtxHXypIpOIB/Jo2zNRy1d2zbXUo03NDX0pN
+	 3+HqtdZNnvCx4wixpy8Jt7dtsYlmrjfLC1Z0j/b7DT6br+uDUGjOLRTieHZpzQj8S0mDm
+	 iqok1HJThjCaZBTqjQyWh/SEhgN0Etirle4zWwnu6xUHSkga0zlRWaTaOwzJ8HkG0be5h
+	 vqzsLI5SGA1jv36nNF/EMSRIPIzlSzQd3JGXqkuz0MSbjbITxSz/ZgpQWi5Rpqwqc9Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795930087;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pxGkwPDib5f2N61K/CHYfLXNepzo8wtIqBgxwP1oMnY=;
-	b=afP8y/3TU+5yIkboY5hgDc2F9VLEtFHdf6Sk3X5hORMJPlX+jC7Q4rHXYXKtWB9MTDv8
-	 fIl+u7g0ewNSu7ngd8R0WrXIDNHVSGG7NSAk0zNtYwvJq71gqJGNssL4ubNBu50PM07oW
-	 CHTESMTdVSGtKg6iW5ZWBnIm6Hi8y2Z3PfaQxLec+UAOTEGdpol7fnH3ICxpWaUO6A2Yz
-	 W7VbLYbdbFbPLHI+sdfhEvK3ZXQ1aHeGdWsit2nDoJz0BL02HxDrc3zU8/D9DDzOsxzGB
-	 fvVukUOevU/ssRx/nfYNlrY7YebnxfleKWPQVUgypwiWdwyzhl7i5EGnXvCEHSBIaCA==
+	bh=x2CE+Szs28RApEkk9/gwwaft2pFwROYv6bYW6bx/52A=;
+	b=tJwbXTiE0mzBl3aBJ9G7c8wZl+Lz3v/br8xUiydZMK91D59ZMgInj/UQ0h1SyC21/wTO
+	 JZHNUzGZfyON6Ca8JAt3DMtHPhk0AjTRnDxsE+MJwujB2tsSHXKbiiyIp2mCaD7OvIuU1
+	 R+oB6BoVWFFcERewCm6xQcBEPmYx9wGQmNzgnaWp002GyhXqMUhP/qx6hobmRoVOEjqKJ
+	 h6bQovwQGFyW3Zg/XE4xSfY0D7ZfniFukNpZUq145JprgLEyyhIRPLG8E/2MspiLXoRfg
+	 UuQyfk+qz6I8oWw5pNzu8zhffaIbVoxFa0z4G1Wr1lyHgbbOPUOBFmwtX11c3qN93Ug==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=brainfault.org;
 	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b="gdfy/cPR";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=tPlTZuKU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB65F606A323
-	for <kvm@vger.kernel.org>; Sun, 29 Nov 2026 05:23:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB65F606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E33A606A31C
+	for <kvm@vger.kernel.org>; Sun, 29 Nov 2026 05:28:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E33A606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=gdfy/cPR
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso71383f8f.0
-        for <kvm@vger.kernel.org>; Sat, 28 Nov 2026 21:23:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795929817; cv=none;
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=tPlTZuKU
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-49412eb1474so6171344f8f.3
+        for <kvm@vger.kernel.org>; Sat, 28 Nov 2026 21:28:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795930085; cv=none;
         d=google.com; s=arc-20260327;
-        b=BlrIe3I8VmKOPivyoQgJKCG55MLWD2SmEj13lQyYrrqgZfxMY3A+iat3XrY/454g1o
-         1JQY62Xe9q5QaP1QN3MCPEIBvO8nUST9Dlz7FEWh+7dnPlb6uvHjN31oBgtRnSPv6zUc
-         cIDCA0fiKSP1RaFSihx5u+ktsPEg+rQX4q614TuZXrXhWDgfxjsbNYSNMyzJq6GkNxln
-         HabAOjkjN04ynWpg1EwTX3MdK8VBLKYDXBFyTeH8t2GgXQkccS19Hq1oO8AxEw8G5he7
-         AEkmsjZ+OkCtYg3Wytc1FESs4YPpJP8iCtVDNmZcrsZ2rnE87D9WioGbdxabe4vk16yy
-         lBGg==
+        b=YZ5S8J0i6shgIqkzBRQGnywDXcmO8GFv3fkmyUah+PZxpSqQ4QFglgiCd3DfVe0HF8
+         pbkKWtrQSdBDWdySUoefVoQUiO42V/F8GqKhHKoBW1jwMlnc0eRBdl7ZpaaurjadznGC
+         aYovf9dRDObWT93Kk4L3O6mmB5Y6z6h18ysBkqvwGDDTBOo978Ryr+MuGDgz6fsQ8Yp8
+         CehicQcXQK4PzgrmIo2olSLHiUl9y/0qRZ/yjJVbFHuu/6UfWjyp7pnnTFnFXqDwqpQe
+         sgnn7PN9cGgowWl+lEjFb6XXYc3MgIzlwU4hNuwnfajNswpE52tjuzItUPaqCvtj7Z2O
+         yfGA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=pxGkwPDib5f2N61K/CHYfLXNepzo8wtIqBgxwP1oMnY=;
-        fh=sNEJieaxRaZN6fiVEVH/ghdnPfia2RvTV6KXwTQXLkM=;
-        b=FkQCqXqK3pRgJxvSYLHaJ4tcB1BXZZyjMpA/6QZc3h7mjzWf4UE8PDhRRiVRDV72l9
-         DxsRmT6BsRWTpk0tDzC9IeLYYgO71Zz6DLO700BukAIdXRifPyOslMs7QHlt0NRmuPCm
-         8U4iVS8vrD2zVKbsf/no/cW6sfJBCT2zR2d7RFmVeRvAJFB1cyRR5+DOlMh1MaYajG2K
-         4XjYY2Bebv0ytDHJ9btxa30oe+CTRW4w+rVEJIGd5LJZLNXXlBR9NnyQIfJDQdTv4D/4
-         tjZ3rKqM/eDFZVQVPFo6WYlV2rwR+us0Dt5ubVddFTiavDovLLyZIve2XuoTBYE1qgiK
-         M9JA==;
+        bh=x2CE+Szs28RApEkk9/gwwaft2pFwROYv6bYW6bx/52A=;
+        fh=zZL8pLV4SR7wZms79/dYRM2ZaaORt5tCQPYRCF5ISJ4=;
+        b=bKFl8XV8tsj90MvxNNXHlUO72ImKd2YEbHz6xYjjN2CV0wFF4bFqzAvkAkKLYOmUkJ
+         fHX3L9texA8gPHlCuf4YcQQ90QU7JbYazUxS1DNNSGkbfLsUDJ9SaKpiuFGx45ofzkeK
+         vUXonYRoa0vtPZM+cNUfetxKROm/m/YY9cACgUONWTtUbB6geM7ljenW6ttVN46iiTYL
+         tl8Wnwk/MT99m0L9J+1MPFgfMZJeSNMppTzoetNFXyjWNxTExWhwPUBPIeic4T0QzZEb
+         lwOIQsSme6YuAIw54fDm9WQUN76o7gFtCyo/nAVxMumDJXajjtyvb44ZS3TUn+fMKO+c
+         es/A==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1795929817; x=1796534617; darn=vger.kernel.org;
+        d=brainfault.org; s=google; t=1795930085; x=1796534885; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=pxGkwPDib5f2N61K/CHYfLXNepzo8wtIqBgxwP1oMnY=;
-        b=gdfy/cPRS1A47LFrPIeLIBqDCqox8QRrueTfZT+3YFb3egdBOpXZSVq7wN6TX4mgOq
-         COaghRQ03oibwDwlee4N3UjuVlgVbldJqG69JN/lcNUhxodmIqlE3cpZQk4hV/fe99yg
-         7mHxAG5gQu7I10uNnns93m0X082JVmW01oIwDdyUxJDmSyln+QSpax3uLghPwNsEPJtH
-         xo+NNJ94SRwVrYLtIa3ZuetODGDMHOZ2QcCLwSXECH+pS2ZMfTpyCOMHlMimmSvZ391o
-         P3oifbgRNuDuKoA6qQ2+/9wCUVNa10WBKbY7Fw71OuesDtMtIIWjtwusC90aJS3Bwa1J
-         C2jQ==
+        bh=x2CE+Szs28RApEkk9/gwwaft2pFwROYv6bYW6bx/52A=;
+        b=tPlTZuKUS29QaobwKT16PP5N+ilI8gRS6fMNqGkdQgKcg8omCiWm30ZtT2W0z+bIDD
+         /Z8FLES9ETJqiqHNrbB1cvUPgu6vpaz5svYFI5wXDnSG0pPpHzCkdiOoLhonsc1Fg0rj
+         eZEPwWtLCWhUglpHALH8ApFYYcZMrcAtZXH66REz2CWvx5+eC9Y8NnV5z/1eVLjnQJgS
+         iI3rxkAQ35WQcB19jYC65c7H3JxibL/HB8ExHN+i+d+05HcN2TV3tXlXWFn3YT0mWbIu
+         lefOj3t6ZfEU0l4acVT1lFWcrZJ0OWsNJEl6T2hY7nWlE5rPjZ5fioJ5zx5awwk2t5AJ
+         tFYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795929817; x=1796534617;
+        d=1e100.net; s=20260707; t=1795930085; x=1796534885;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pxGkwPDib5f2N61K/CHYfLXNepzo8wtIqBgxwP1oMnY=;
-        b=0hUinY0+daYhA0ILCMxm2EYmbbRq53Cu1tneXzN5s5NS5ihSjbsA1S5O3q35AbwN4L
-         Vit3S5kmHHwN/seBMm9WaNbOe1D8v2/cwyGdq4i6yHm6kqC/M+5DGIUuXmCfA2lkyer2
-         vwJdMkWtj8quzXf4d4HqMDemuw27odFialqv/W9NpE3WZ1Xs7ky/KWbsQ4AEPixqwGFT
-         9M3JVUJZ36M32qpKKlm4sYr9F2vj2et4qFmErEw/8R5Lu7Kvux08K2GWcSTXuru1+aox
-         FCv5sJ1IRpEhVNEEyBZu0Moz73vWv4yCpePJG/Ist7cTtA/nXep0A/EI+ol/QHtkLZKm
-         EIrw==
-X-Forwarded-Encrypted: i=1; AL+hErGdnoF4rcE+wpDkFlSN+rWdv9UyaeXZCTC3lVCfgjaF6p+YLDeRxN2vVEuESYa/ps7WrrA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z93YMwT+UXcf+wU5DIxAzrHuD6Zl1hl3LOL1lF4BtRQ1k5u7iOv
-	63l8ekr8dQ50P0a0XuG8FZCtdcVSMnbYL5zs/36dMgF08qjpNiQk728lCzByXwmzKdSx1BG3jWY
-	53a5uTMZtccglF6m3R1CeTGLgx9wJe4yUOmfPS22cSQ==
-X-Gm-Gg: AZFdTZf+YweZt5CA7r4aXl9TVunB//Oa4ZDMiMb7R3KXUjMBSkNybKm2VDIzTt4NL93
-	JGuFONF+Cvfj60XvmYPr+Dhol6jsOB72eCl6RpqtU0P0tE7BrxZMFJyxT735zLnpFsdCPsyqIiv
-	ZYoFJ6tD6MD87onUy6VECq0dM3RdcWcRIC7Z5UE34gSCTK20lfdipPZU724J0XQphrUuZb5f3xQ
-	nUWOp1o1MlyEDvwlbWw0ZYdBR7e64yA/BQnG2O+IhlisoHau1GJhdc33NIGXc76zbu8S5oz+Pyt
-	XCHoorzRp8Wj/J4qI9TXHd7Aa115WYJvy7k2F+mlLEQ1u+nOLG+FjoyiDVReWb4cF85xF8pZ6Co
-	CUpI2X5bBPkLMNkHPPPjbxcxe7OUdPHBCzTKdD0wBW8YXvx79jEVOlb1nyCASOJfrhh/NUx4A4y
-	Oski9Wj4KU0lqnXH+hEIks1Kk84trliBxReEfZvgolpJZA2z9YY7w+nji9
-X-Received: by 2002:a5d:5d08:0:b0:4a6:4f91:284c with SMTP id
- ffacd0b85a97d-4abb83116bdmr65815745f8f.51.1795929817264; Sat, 28 Nov 2026
- 21:23:37 -0800 (PST)
+        bh=x2CE+Szs28RApEkk9/gwwaft2pFwROYv6bYW6bx/52A=;
+        b=Ow7cUuIA/jMixRBT3AHS8d+jAx+ABR4SZKLI4dmWoNDTVEm7dswYjjGnYcG5rPjyB4
+         2o7LALoketeZYcDTVcGTzb57URVJM1Z/F+yeWlgX4wk5hCeoagSbsIfE2k4GvSxVXe9P
+         4plF+RUBPCk2aS+zq0D20yBhcgxK0R2ilTV8GU7gMCnxA10O9bMv10gMdk1a3I6nbx+v
+         WiGRjW4ZY4UYooPh4Wq2yxpZQnAiFMNVSzNvg94tHgLI2jdF28r1q6S8ASRVAQUehCgA
+         GMAwsItybyM4RAuWviGrkoT5s3ir/mW3hFktkKEUZXgJTEjtCYq8QBe8sVevXcxghZBF
+         DalA==
+X-Forwarded-Encrypted: i=1; AL+hErGFeLnCpLdNC99iszWWLDjVtkhMNEnKUNldxf1x0nHYuMqMorIRkReH/ls9/eWfS7eeGgY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/F0tt1GgAWUmSirTWt3v4VH9xNrTw9rk4FHRQhuX8Yq4p5p9jI
+	nsfo0dT47P5z9rp0SDxx60X87j3sN92/l52wJvz97v7UI1lL+R/ppG4c8bhz7jtG13R/8vNqR4b
+	O+I3OEH+vyXzTnVgo03nPMalw43yipneuCjso4yJ+KA==
+X-Gm-Gg: AZFdTZdq24tWsFghLsGUR78qDIN2rfLkUVLYrxbLihApBxP8ajDD3aFAsjXf++7P/p1
+	hBg+h4I2ZYLHFvNCysD0GyUTERish6CNEwH3fAvZeUvmD+GhJN/JO5QKfwU3HU66UtHzOjkf0uw
+	jRgC4RE5amX1WCQgGaRthvcuQ0DJBCxWVTXhExJier/t6koGmXRq2ZWg88JgsyKZxElAGRuQhu2
+	cRvxGBbGVxIwI3I5jySTsodReszGj+NdSDV5XPaPtbqDF9SEeQnaDHwI1Rk3C5Ii4x6Us/KLXap
+	EpnO4/drXzRapx73Qq+dYMyTvW99Ts/6CdOk+BzVDZIDA/4H7dBrHbiw4+m7Imn1dxY4ckZEKEl
+	r2Moci/+CsdnlIpkTf22vDhYT5Ws6vuxIm+SlxG+MYFR0eut+sFGQYoLgSosOHZEQ92Dpt23Psp
+	fQm+vQTrn0JbLQaVOpB70ktUdJxc1pC94lFcYyNmhXztO6cESBPdW0+gue
+X-Received: by 2002:a05:6000:2906:b0:4a3:777a:a964 with SMTP id
+ ffacd0b85a97d-4aba58de987mr58927214f8f.0.1795930085440; Sat, 28 Nov 2026
+ 21:28:05 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -105,81 +105,156 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1793223506.git.paul.white.kernel@gmail.com> <CAAhSdy2Kk_Wn6gYU+rzYkS-XzZPbFU7PTP1QyC9S-g4yH4kOgw@mail.gmail.com>
-In-Reply-To: <CAAhSdy2Kk_Wn6gYU+rzYkS-XzZPbFU7PTP1QyC9S-g4yH4kOgw@mail.gmail.com>
+References: <OSQPR01MB63265385597FE472C4209353C2602@OSQPR01MB6326.apcprd01.prod.exchangelabs.com>
+In-Reply-To: <OSQPR01MB63265385597FE472C4209353C2602@OSQPR01MB6326.apcprd01.prod.exchangelabs.com>
 From: Anup Patel <anup@brainfault.org>
-Date: Sun, 29 Nov 2026 10:53:25 +0530
-X-Gm-Features: Aa3M54p7Kchy2w0uyIAgx39jMCaEUyW7KiDvivsFQdzz5LJvWCEJJ_3uDfVXdUc
-Message-ID: <CAAhSdy2FcT_gVM7EdTvgNsEQArOzdL0kffcJB0i48tpmrRDePQ@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] KVM: riscv: Unify and optimize FP register loops
-To: Paul White <paul.white.kernel@gmail.com>
-Cc: atish.patra@linux.dev, pjw@kernel.org, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, kvm@vger.kernel.org, 
+Date: Sun, 29 Nov 2026 10:57:53 +0530
+X-Gm-Features: Aa3M54rW7Q9V6BD_mvxCU9PzCBB7X6o8Y197f4Rn4h1YUuvvQsbebK3q5w-UfD4
+Message-ID: <CAAhSdy1XFMQDja52KKYA9VOfQ313PdMSYFBPaxjXwL_rXBT-fA@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/3] RISC-V: KVM: Preserve resident guest Vector state
+To: Andy Chiu <tchiu@tenstorrent.com>
+Cc: Atish Patra <atish.patra@linux.dev>, Palmer Dabbelt <palmer@dabbelt.com>, 
 	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
+	Paul Walmsley <pjw@kernel.org>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, Xiaochun Yu <yxcnew@outlook.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Nov 29, 2026 at 10:51=E2=80=AFAM Anup Patel <anup@brainfault.org> w=
-rote:
->
-> On Thu, Oct 29, 2026 at 4:13=E2=80=AFAM Paul White <paul.white.kernel@gma=
-il.com> wrote:
-> >
-> > The change to both patches in this series is a
-> > structural/architectural one. Both functions set_reg and get_reg use
-> > identical code to locate the register the application specified in the
-> > token even though they do different things with that location
-> > information: the set_reg function adds data the application requested
-> > to send to that identified location  (in the copy_from_user function)
-> > while the get_reg function retrieves what data is at that identified
-> > location and sends it to the application (using the copy_to_user
-> > function). Everything else is the same. That is the only difference
-> > between the code.
-> >
-> > Therefore I was able to apply the same solution to both of the
-> > function's finding-the-requested-register parts (which is everything
-> > up until the final if statement) which were filled with redundancy.
-> > The solution I came up with is to create local variables for the
-> > entire function for all the variables of the original code that would
-> > be different, depending on the floating point type. Then once I ask
-> > whether it is a double floating point or single floating point mode, I
-> > assign the aforementioned variables to the values they should have for
-> > that mode so that when I go through the if statements that ask whether
-> > the requested register number is a status control register or data
-> > register, I only have to go through it once because the respective
-> > floating point values/addresses would have been assigned to the
-> > aforementioned local variables, so the whole code kind of changes or
-> > is tailored to the floating point type.
-> >
-> > This architectural change/solution will make the cpu execute the code
-> > faster (as the cpu will have less decisions to make and the bare-metal
-> > math used to figure out the address of the register is executed faster
-> > by the cpu than looking up object properties and array indexes), is
-> > more maintainable, and is more readable.
-> >
-> > ---
-> > v2:
-> >   - Both patches had the same flawed line of code. The checking if the
-> >     token's size was 32 or 64 bits line allowed token's with mismatched
-> >     sizes & types to pass. I fixed this by checking it had the right
-> >     size for its type by replacing the u32/u64 parts with a
-> >     mode-dependent local variable, byte_offset.
-> >
-> > Paul White (2):
-> >   KVM: riscv: Eliminate redundancy in get_reg function via pointers
-> >   KVM: riscv: Eliminate redundancy in set_reg function via pointers
->
-> No need to have separate patch for get_reg and set_reg function
-> because the overall idea and approach is same which is also reflected
-> in the commit description.
->
-> Create a single patch with the following subject:
-> "KVM: riscv: Eliminate redundancy in get/set_reg_fp functions"
->
-> Please also address issue pointed by sashiko-bot in PATCH2
+Hi Andy,
 
-There is no issue in your v2 of PATCH2 so ignore this last comment.
+On Tue, Oct 27, 2026 at 6:52=E2=80=AFPM slack up <yxcnew@outlook.com> wrote=
+:
+>
+> From: Xiaochun Yu <yxcnew@outlook.com>
+>
+> kvm_arch_vcpu_put() saves the guest Vector state and restores the host
+> register file. A later vCPU load on the same hart saves the host again an=
+d
+> requests a full guest restore, even when no host user touched the Vector
+> data registers in between.
+>
+> This RFC keeps the guest Vector register file resident across a vCPU
+> put/load pair when it is safe to do so. A matching load restores only the
+> control CSRs; all uncertain cases retain the existing full-restore path.
+>
+> The series is intentionally conservative:
+>
+> - every dirty vCPU put still saves the guest state, so guest memory remai=
+ns
+>   authoritative for migration and userspace access;
+> - a per-hart owner records an opaque vCPU identity, an allocation cookie =
+and a
+>   state generation, without retaining a dereferenceable vCPU pointer;
+> - task Vector save/restore/discard, kernel-mode Vector use, preemptible k=
+ernel
+>   Vector task resume and CPU state changes invalidate a resident guest be=
+fore
+>   the registers can be reused;
+> - reset, dirty saves and KVM_SET_ONE_REG advance the generation;
+> - KVM_SET_ONE_REG advances the generation before copy_from_user(), becaus=
+e a
+>   partial copy can modify the destination and still return EFAULT;
+> - the optimization is guarded by a read-only module parameter and default=
+s to
+>   disabled. The generic invalidation sites are guarded by a static key.
+>
+> Patch 1 establishes the generic invalidation boundary without changing KV=
+M
+> behavior. Patch 2 adds the owner tracking, CSR-only restore and tracepoin=
+ts.
+> Patch 3 adds focused lifetime, ONE_REG and partial-fault regression tests=
+.
+>
+> This series currently depends on the separately posted build fix:
+>
+>   Message-ID: <OSQPR01MB6326DDE9C2F390EA3F0F444EC2662@OSQPR01MB6326.apcpr=
+d01.prod.exchangelabs.com>
+>   Link: https://lore.kernel.org/all/OSQPR01MB6326DDE9C2F390EA3F0F444EC266=
+2@OSQPR01MB6326.apcprd01.prod.exchangelabs.com/
+>
+> Ze Huang <ze.huang@oss.qualcomm.com> independently tested that prerequisi=
+te
+> with GCC 16.2.1 and Clang 23.1.3 and supplied a Tested-by tag in this rep=
+ly:
+>
+>   Link: https://lore.kernel.org/all/DMCBQSJ0B22A.2TDXAXPJNPZL2@oss.qualco=
+mm.com/
+>
+> Validation on Torvalds master 21a7f44fd076:
+>
+> - CONFIG_RISCV_ISA_V=3Dy, CONFIG_KVM=3Dm: full Image + modules build;
+> - CONFIG_RISCV_ISA_V=3Dn, CONFIG_KVM=3Dm: full Image + modules build;
+> - lifetime, ONE_REG and partial-fault tests pass with the fast path disab=
+led
+>   and enabled;
+> - nested KVM/RVV smoke passes 3/3 with the fast path enabled;
+> - the smoke trace recorded 785 owner hits, 784 CSR-only restores and eigh=
+t
+>   conservative full fallbacks, with no trace-buffer overwrite;
+> - no emergency, alert, critical or error messages were present in dmesg.
+>
+> Development note: OpenAI Codex was used in an extended interactive sessio=
+n to
+> assist with source analysis, implementation and selftest drafting, experi=
+ment
+> orchestration, patch review and changelog preparation. The prompts focuse=
+d on
+> modeling per-hart ownership as a cache-validity problem, enumerating Vect=
+or
+> register invalidation boundaries, reproducing partial KVM_SET_ONE_REG wri=
+tes
+> and reviewing the resulting patches. The build and runtime results above =
+were
+> collected from the stated test environment rather than inferred by the mo=
+del.
+>
+> The nested QEMU result demonstrates functional behavior and event counts =
+only;
+> it is not presented as a performance result. Hardware performance measure=
+ment
+> remains future work.
+>
+> Feedback is especially welcome on whether the generic invalidation callba=
+ck is
+> an acceptable RISC-V Vector/KVM boundary, whether the default-off module
+> parameter is useful for the first version, and whether the behavior patch
+> should be split further after the interface direction is agreed.
+>
+> Xiaochun Yu (3):
+>   riscv: vector: Add a guest owner invalidation hook
+>   RISC-V: KVM: Preserve guest Vector state across vCPU put/load
+>   KVM: riscv: selftests: Add Vector owner regression tests
+>
+>  arch/riscv/include/asm/kvm_host.h             |   4 +
+>  arch/riscv/include/asm/kvm_vcpu_vector.h      |  54 +++-
+>  arch/riscv/include/asm/processor.h            |   1 +
+>  arch/riscv/include/asm/vector.h               |  31 +++
+>  arch/riscv/kernel/kernel_mode_vector.c        |  38 +++
+>  arch/riscv/kvm/trace.h                        |  98 +++++++
+>  arch/riscv/kvm/vcpu.c                         |  54 +++-
+>  arch/riscv/kvm/vcpu_vector.c                  | 252 +++++++++++++++++-
+>  tools/testing/selftests/kvm/Makefile.kvm      |   3 +
+>  .../kvm/riscv/vector_owner_fault_test.c       | 147 ++++++++++
+>  .../kvm/riscv/vector_owner_lifetime_test.c    | 127 +++++++++
+>  .../kvm/riscv/vector_owner_onereg_test.c      | 191 +++++++++++++
+>  12 files changed, 976 insertions(+), 24 deletions(-)
+>  create mode 100644 tools/testing/selftests/kvm/riscv/vector_owner_fault_=
+test.c
+>  create mode 100644 tools/testing/selftests/kvm/riscv/vector_owner_lifeti=
+me_test.c
+>  create mode 100644 tools/testing/selftests/kvm/riscv/vector_owner_onereg=
+_test.c
+>
+>
+> base-commit: 21a7f44fd0765fcc5194130b28767786eba1d1e7
+> prerequisite-patch-id: 370f0468ecd4354950ab075162058e4b7c31768b
+> --
+> 2.43.0
+
+We need more reviews on this one. Can you please have a look at this series=
+ ?
 
 Regards,
 Anup
