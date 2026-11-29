@@ -1,53 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795962219;
-	b=IK3tgtwLJKHlBX1xwXjaIvUeAoDThHqp3cG+BYClAAWyuanoIaX5IhEiWkDPylefFwJw
-	 Lh3qz5iTv7/x1tOKXVI8L/uANSd0Q+t/ecFw/uAv2WqgUosUT9fZR0tY047Au3dW17x2V
-	 olJn+n1TrmsG4s2u5Ozjh3mpte2WFMjAB3JEdVxlDYKmTcUxANDprr4qtaJDq6tzzgRh3
-	 uD6n2gXUo9VjmHHkKfCZ7whJ7SGWjEydQ0kiNfuiC3tJs1Jxax22QxD1nY6K176E74UI5
-	 Hs3gRGlfelzA89r9XimHvrAj+5Vr5k/YhXof4pGafgBBKn2oqL/r82pgHPpSQeds5Aw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795962219;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=yDeZmOz/qNr2dwaT6sqWo5p9dAyVGrPNyW35udTvtJw=;
-	b=gGnfqZIARWVPlt6yXDEJPBlh27Ws9KOKLRyO5w38/wi0el48TcbGD8OVxA4/IHrxYBwP
-	 n8xmvvbN+lvWUPQHf3TjOKb3Q0jhrhIFXgvxGmaQjvWgWVLTFaUp1mYljLdLd/MqDhk/L
-	 dCVE9IdbNlY0rZTaDLwx9ekZw2s5ogIoyjnr8cvtKi1Ckt4L8P2OI43/iDZTDZeX5MPac
-	 vaKsLtXeI/dPk6OPIFHTNH3aQlYuqAKRV4I0JKpZ4L/EwQA7seLPcbnWIQFIYNrSecr0w
-	 k4dtkmo+PIxD2/eGRjfWUH2LIte6EqOUghU/hQ9J/FwlnNMWHz+rpz5O0L19fwO6f1Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mails.ucas.ac.cn;
-	spf=pass smtp.mailfrom=mails.ucas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.21
-Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795962752;
+	b=W6CldvaAaZojqiQYWJQrjLx0dSBkUOgHB4ZeRGm0tVFc3Iyvit6E/oKw/lCz0vXDz6MF
+	 I1Pmd0ebjS5tHDU2IrYwdpRCL6hBXgrLiIbbvxOmYLfUqZ/yuSWL9KrgXtJiI4keMyzg2
+	 SGyX+puQi0IwgdopaKsHiVPkleK6ZL7DZ1m3xWWHHGYNqCfsQ69B+XP7XD+7dGORAitoA
+	 Mcn/cImFsMMT3LsqZ4iOnWae+ElFU35vQh+IWJQwAfNgZYC8g7jFhTaydMdY0AlChRI18
+	 tb+6SKF/dOemY2aWt5XneFO+4DGcEUMIZcvZVmxhGKVI7xo+eyWDs1RxgghFgHTvW4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795962752;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=hdYbqKHZX2Zj0+d1wYusAp/0+YQkqQFznmEdtrm45io=;
+	b=Kz02SIlFvt0CfFQGS/P+sja6rBDreZVWJ7fLOrL4xiF3OAUldMHfOjLkWFsWjyMr1ERd
+	 A9BTEALCqcPwdBZrkiPh9kBXLf48/wwyAG9rgUqTAZLZ7OtyA35BdgbpZzlXA3TIhO22E
+	 F9GzeYuT+ZOJTfMGF2gNR6jqsseR4fk+ofBelERDpTTM3byvHtzRtsA8Rrmddg7SNwGQZ
+	 +ts/8DrTbsjPJV345mnvFrqOY7Zr9/nzSQshV5MklbOKQ6Bg1vaTFNi6DNuDr9fvGsgj4
+	 3HJGrVnObG249F8txGFYq+nugteMhnzlgGDKPWbmg8jMyMcE6K+W262iIxecbbL1vhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=LbxyPHL+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CEA606A31C
-	for <kvm@vger.kernel.org>; Sun, 29 Nov 2026 14:23:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8CEA606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mails.ucas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.ucas.ac.cn
-Received: from k3-03 (unknown [159.226.43.8])
-	by APP-01 (Coremail) with SMTP id qwCowACnzvhNNQxromD3AQ--.42652S2;
-	Sun, 29 Nov 2026 22:23:10 +0800 (CST)
-From: Tan Chi <tanchi25@mails.ucas.ac.cn>
-To: anup@brainfault.org
-Cc: atish.patra@linux.dev,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	Tan Chi <tanchi25@mails.ucas.ac.cn>
-Subject: [RFC PATCH 0/3] KVM: riscv: Reclaim unused G-stage page tables
-Date: Sun, 29 Nov 2026 22:22:49 +0800
-Message-ID: <20261129142252.171879-1-tanchi25@mails.ucas.ac.cn>
-X-Mailer: git-send-email 2.53.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0752B606A31C
+	for <kvm@vger.kernel.org>; Sun, 29 Nov 2026 14:32:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0752B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=LbxyPHL+
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso86445725e9.3
+        for <kvm@vger.kernel.org>; Sun, 29 Nov 2026 06:32:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795962750; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dMdJa7EbeVpQXCl1lvnXo5uBy39iRoR0QEcaFZ6g2uEKNXbkQQsBKFdwI0bRQZGZ7+
+         RxKMko64obEikVTBorWybzYzZCIfelvKkgfDs5B5mJoTNXqNVBiQXe+2qt2Jto/+2YLC
+         UdT8dBv4ahIMm5Rcr8QxIr1Ld728HPtXgUxJlvtdIZ0qdNwgE5J6eJcok68wbdbcQ6Rx
+         YykcVW2mNuXjCq8frBmilfdsPq0tXAMdrIpx2TsuHgyjHhvuviYiwVjMKhc0WPjr0H4S
+         5ZRsPFmAffe0RZG0BC19hbMXbbxSGGjf5pBtwK22a5nueYFFvNwndz4sH1saOA8+10SC
+         dCEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hdYbqKHZX2Zj0+d1wYusAp/0+YQkqQFznmEdtrm45io=;
+        fh=f0V/3ZnOxawB6aTenVfjFMgFVrXSgTbhAQcjZDQgnUY=;
+        b=cMo2InUddDjI2gwQ1kUcTeZ/l+HKzEPntt3PvJSJpvZI952DtxTP/UOrBOU3t3As+H
+         um10BvKKhngEAy6W/YotRO7xPs83znkouuZSm+JD7uLzAIcgNfeBzg1ttEkeAIb7TS6l
+         KQUbnNPH/Ip5py4iUIvD0u51VLcwePi2qn7plM7RfDDqHhuf5d54lUXPgbQahg7pylWA
+         wslmakXoFsod6A+XtJnZy6ACx+yyqKxZh5bL0OSoB8YWrxLwPTKH348DZ1iMtPJptPHQ
+         i09RHRlhA/v2Iq6YiEDAOTysTw1dWmHlai0JFHbS9de4zRSczs+gWHvyrgqRk5xzGYGX
+         dZng==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=brainfault.org; s=google; t=1795962750; x=1796567550; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hdYbqKHZX2Zj0+d1wYusAp/0+YQkqQFznmEdtrm45io=;
+        b=LbxyPHL+V4l+lRyOPrKGLS6874kTr6PHt9cnum1XSG1FV8TWbmawMvfSmuOt9yRnDF
+         nA78LiHBQi7e4XzSX6IOus+4a4MODqZJ1clLj1jvxHvUSnBLtFgWLAl5hhhWl6DxsLFe
+         Hr3y7H0o6N/iUFnMX8LMuO6vOjH9KgjgIRLauIYALnLUP3d0viAgIiVvzlVUs750AkgN
+         5uDiObO0kChidRFAL2dnFlUIZqCOIGBpP3spURK/c4Rar/KrH6A0wXDII5V48dkRag6g
+         VhbgW4Et2Ps5l1ED4IniUgArlW4OZHBpPwH+FhQjUfgn6VlwOiuzpcwKRxkbMxofHcsS
+         gjTA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795962750; x=1796567550;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hdYbqKHZX2Zj0+d1wYusAp/0+YQkqQFznmEdtrm45io=;
+        b=q3lNUx5Wd2lHgS5r64PFIWh4i6iKp1mt5nUB5G2hALwNDeqt17XXWupmDDNHPEWlY5
+         Fnk1go9K0l+KoJkpg7SaRN9nqqVqGRzeNEHbzjF+rZEuzbY+BWNTuErSY2A9K//yaslK
+         WHXdjvIxLRq+GmjQhpkTiSUPELZIbf/Ah3lhYLYQYOaHDx2HSTZPHHfdsTzs3d98A+82
+         1cxqDWpD8r9n51Re8grGBhKrYWGxrKCO/NvJvUmYu1QHth99Jml4E6A+yLFgLOZaWVr4
+         s1zqbdN9yDXEH4R2BO8GQJsLOHWUevZSbwxO2ARkcBBE+JuvPeXVTTCFhHgE8LJXo2vX
+         ZYhA==
+X-Forwarded-Encrypted: i=1; AL+hErGRYf3MrB58jkwOuCtTDAPpG9+s6jF+l9Y/o0gHw+qqYyqx4PPmM0NVfOOpXtCDuRmvAvk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8gnSW06v827WF3DprBxPB+2RVZTdSBlyosajEFyGC9CpkJP+l7
+	6YhHKUSeWc7KDMe9s1vKW+1CZKRrznl/aiYNjg/w/+cYKC7CWGUN+DWwsymn1CiNCyNm7GxqBqk
+	skNfrg3BGJboq7CBw+hvUZfbnoxZP0OzAT1QhkI8xew==
+X-Gm-Gg: AZFdTZdGhg3pMu10aG9kaBg9xQzNZ4OAWYHOJ8yBlcNCUzMF6VSzS+WRDaQ/1tK3dDK
+	JedrlPdIpDIhC+AobcTaJFfm5sqpER8/oZX35T31/kIAXQE0CYwxBgBW7h/NRuiEo9SezF0Wr9x
+	T5m7XXKgG+XXVk1tRjnL+1iIC+FEZARnjtJ04owFiR5b6SDiEBXAh5yHRWcBi9ijKghVc3Lw2jl
+	ixwSzGESo9LgG9gaeYIi5pCD1RaoLrXo0VqJHiuDM8NH5eVHX1rm+KhQ4puY1Sla+Vdh2wIYyo7
+	1rcP5GS8OfLdQ6Dtv3jo6orm9Ns8AhaXXvGsrqzDYnrx2EWsAFZXq4VUwL1++MBNJ33jGUuxlWe
+	lLvePKQdoEuC1JQTCBdYoVZAccqUreLdWYH+TSBH3sl94OYMgiKb27HZ3G9xgLEiyEnIDiI5eZP
+	QLdLnd78Sf9QP6XxlXi/Uh0O16CmqiIgKHXM6Lw6wouvOIkTGkzbIh6JSKslBGiQyTjyAOa8xbQ
+	GLi4g==
+X-Received: by 2002:a05:600c:8210:b0:4bb:6a2d:b438 with SMTP id
+ 5b1f17b1804b1-4bb88786c81mr606994015e9.0.1795962749832; Sun, 29 Nov 2026
+ 06:32:29 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -57,125 +106,210 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qwCowACnzvhNNQxromD3AQ--.42652S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxWFy8AFW3Zw45CryUCr17Wrg_yoW5KrWrpF
-	WfGryaqws8tryfCrsrJw4qvr1rC3yrGrW5Jr13G3WkZ3ZxCw1jvryUKryxXFy5JrykJF1j
-	qr4qqas8uw4kCwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPj14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4U
-	JVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
-	CE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I
-	648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67
-	AK6ry5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAF
-	wI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc4
-	0Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AK
-	xVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr
-	1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjfUYXdjDUUU
-	U
-X-CM-SenderInfo: pwdquxrlsvqzpdlo2hpxfd2hldfou0/
+References: <20261124084823.1189514-1-jinyue.li@linux.alibaba.com>
+In-Reply-To: <20261124084823.1189514-1-jinyue.li@linux.alibaba.com>
+From: Anup Patel <anup@brainfault.org>
+Date: Sun, 29 Nov 2026 20:02:18 +0530
+X-Gm-Features: Aa3M54roeZAgFI2iriPDtJXYAg9h9bygsTn45lusMD6ym_5or-CMdGKy15iLFeo
+Message-ID: <CAAhSdy24om_MoUnUWX_xed1ce3sP3HV0kRsTrvDW535-xCjHDg@mail.gmail.com>
+Subject: Re: [PATCH] RISC-V: KVM: Age the whole range in kvm_age_gfn() and kvm_test_age_gfn()
+To: Li Jinyue <jinyue.li@linux.alibaba.com>
+Cc: Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, kvm-riscv@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, kvm@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The current G-stage unmap implementation retains unused page tables
-until the VM is destroyed.
+On Tue, Nov 24, 2026 at 2:18=E2=80=AFPM Li Jinyue <jinyue.li@linux.alibaba.=
+com> wrote:
+>
+> kvm_age_gfn() and kvm_test_age_gfn() expect the MMU notifier range to
+> cover exactly one G-stage leaf. They warn when the size is not
+> PAGE_SIZE, PMD_SIZE or PUD_SIZE, and then only look at the leaf that
+> maps range->start.
+>
+> The range is the host mapping being aged, clipped to the memslot, so
+> there is no such guarantee. folio_referenced_one() ages all PTEs of a
+> PTE-mapped large folio in one call, and a PMD-mapped THP backing a
+> memslot smaller than PMD_SIZE is clipped to the memslot size. In both
+> cases the range spans several G-stage leaves. syzkaller hit the second
+> case on a 6.6-based kernel with THP-backed guest memory split into
+> memslots of a few pages, followed by MADV_PAGEOUT. The line number
+> below is from that kernel; the same code in mainline is at
+> arch/riscv/kvm/mmu.c:362 and :382:
+>
+>   WARNING: CPU: 1 PID: 7943 at arch/riscv/kvm/mmu.c:586 kvm_age_gfn+0x14c=
+/0x20a
+>   ...
+>    kvm_age_gfn+0x14c/0x20a
+>    kvm_mmu_notifier_clear_flush_young+0x186/0x45c
+>    __mmu_notifier_clear_flush_young+0xc0/0x17a
+>    folio_referenced_one+0x4b8/0x81e
+>    rmap_walk_anon+0x400/0x9d0
+>    folio_referenced+0x216/0x3ae
+>    shrink_folio_list+0x148a/0x31c4
+>    reclaim_folio_list.constprop.0+0x11c/0x3a0
+>    reclaim_pages+0x2c6/0x420
+>    madvise_cold_or_pageout_pte_range+0xff6/0x16e0
+>
+> Besides the warning, guest accesses to any page in the range other than
+> the first one are missed, so reclaim may treat recently used guest
+> memory as old.
+>
+> Add kvm_riscv_gstage_test_clear_young(), which walks the range the same
+> way kvm_riscv_gstage_wp_range() does and tests or clears the accessed
+> bit of every leaf it finds, and use it in both handlers. arm64 had the
+> same problem and fixed it in commit df6556adf27b ("KVM: arm64: Correctly
+> handle page aging notifiers for unaligned memslot").
+>
+> Found by syzkaller.
+>
+> Fixes: 9955371cc014 ("RISC-V: KVM: Implement MMU notifiers")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Li Jinyue <jinyue.li@linux.alibaba.com>
 
-This series introduces a recursive page table walker, similar to the
-arm64 stage-2 page table walker, as a basis for reclaiming unused
-G-stage page tables.
+This is already coverd by the following series which queued for Linux-7.5:
+"[PATCH v1 0/5] KVM: riscv: Age G-stage PTEs locklessly"
 
-Different reclamation policies are used depending on the unmap context:
+Regards,
+Anup
 
-- Memslot removal: reclaim fully covered page tables that are empty
-  after unmapping.
-- MMU notifier invalidation: reclaim fully covered page tables that
-  were already empty before unmapping.
-- I/O unmapping: keep the existing behavior, as the current use case
-  only unmaps individual IMSIC pages.
-
-A similar selective reclamation approach has been proposed for the
-x86 TDP MMU [1].
-
-Testing
-=======
-
-Tests were performed on a RISC-V KVM host running under QEMU TCG
-with 2 vCPUs and 2 GiB of memory.
-
-Performance
------------
-
-Each memslot_perf_test subtest was run in three interleaved
-baseline/patched pairs with the slot limit set to 32.
-
-The following table shows the mean time per iteration and the
-range of individual paired percentage changes.
-
-    Test                  Before       After    Change      Range
-    ----------------------------------------------------------------------
-    Map                 15.710 s    16.338 s    +4.00%   -2.32% to  +8.47%
-    Single-page unmap   11.664 s    12.006 s    +2.93%   -4.16% to  +8.04%
-    Chunked unmap       45.990 ms   45.299 ms   -1.50%   -2.37% to  -1.01%
-    Move active         15.414 ms   15.186 ms   -1.48%   -6.86% to  +1.50%
-    Move inactive       13.599 ms   12.688 ms   -6.70%  -12.57% to  -2.70%
-    RW                 169.537 s   172.291 s    +1.62%   -3.76% to  +5.73%
-
-Positive values indicate increased execution time. The RW subtest
-completed one iteration per run.
-
-Page table reclamation and the additional TLB synchronization
-required before freeing detached page tables introduce overhead
-that may affect performance in some workloads.
-
-Memory reclamation
-------------------
-
-With one 4 KiB mapping per 2 MiB of GPA space, memslot removal reduced
-G-stage page table memory usage from 2084 KiB to 32 KiB for a 1 GiB
-memslot, and from 16448 KiB to 32 KiB for an 8 GiB memslot.
-
-For a 1 GiB sparse mapping repeatedly invalidated and accessed again,
-the remaining page table memory usage was:
-
-    Hot region      Before       After    Reduction
-    ------------------------------------------------
-    10%            2084 KiB     240 KiB       88.5%
-    50%            2084 KiB    1060 KiB       49.1%
-    90%            2084 KiB    1876 KiB       10.0%
-
-Memory usage was measured with additional G-stage page table accounting.
-
-RFC notes
-------------------
-
-The mean single-page unmap time increased, although the results
-varied across runs. Obtaining consistent performance results under
-QEMU TCG has been difficult. I will try to address this issue in
-the next revision.
-
-To mitigate the single-page unmap overhead, the current implementation
-retains a separate leaf lookup path in kvm_riscv_gstage_unmap_range().
-Suggestions on reducing this overhead while sharing the recursive
-walker would be appreciated.
-
-Feedback on the reclamation policies and other aspects of the design
-is also very welcome.
-
-[1] https://lore.kernel.org/kvm/apVOV56MX4p4anIM@192.168.1.215/
-
-Tan Chi (3):
-  KVM: riscv: Introduce a recursive G-stage unmap walker
-  KVM: riscv: Reclaim G-stage page tables on memslot removal
-  KVM: riscv: Selectively reclaim G-stage page tables on invalidation
-
- arch/riscv/include/asm/kvm_gstage.h |  14 ++-
- arch/riscv/kvm/gstage.c             | 180 ++++++++++++++++++++++++----
- arch/riscv/kvm/mmu.c                |   8 +-
- 3 files changed, 174 insertions(+), 28 deletions(-)
-
-
-base-commit: bc069e58fa1c1da46f7601840f2079a381370893
--- 
-2.53.0
-
+> ---
+>  arch/riscv/include/asm/kvm_gstage.h |  3 +++
+>  arch/riscv/kvm/gstage.c             | 30 +++++++++++++++++++++++++++++
+>  arch/riscv/kvm/mmu.c                | 26 ++++++-------------------
+>  3 files changed, 39 insertions(+), 20 deletions(-)
+>
+> diff --git a/arch/riscv/include/asm/kvm_gstage.h b/arch/riscv/include/asm=
+/kvm_gstage.h
+> index aaf080ba1b77..04e6133665c2 100644
+> --- a/arch/riscv/include/asm/kvm_gstage.h
+> +++ b/arch/riscv/include/asm/kvm_gstage.h
+> @@ -82,6 +82,9 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gs=
+tage,
+>
+>  bool kvm_riscv_gstage_wp_range(struct kvm_gstage *gstage, gpa_t start, g=
+pa_t end);
+>
+> +bool kvm_riscv_gstage_test_clear_young(struct kvm_gstage *gstage, gpa_t =
+start,
+> +                                      gpa_t end, bool mkold);
+> +
+>  bool kvm_riscv_gstage_wp_pt_masked(struct kvm_gstage *gstage, gfn_t base=
+_gfn,
+>                                    unsigned long mask);
+>
+> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+> index be70607a33ea..7cc66880acde 100644
+> --- a/arch/riscv/kvm/gstage.c
+> +++ b/arch/riscv/kvm/gstage.c
+> @@ -485,6 +485,36 @@ bool kvm_riscv_gstage_wp_range(struct kvm_gstage *gs=
+tage, gpa_t start, gpa_t end
+>         return flush;
+>  }
+>
+> +bool kvm_riscv_gstage_test_clear_young(struct kvm_gstage *gstage, gpa_t =
+start,
+> +                                      gpa_t end, bool mkold)
+> +{
+> +       int ret;
+> +       pte_t *ptep;
+> +       u32 ptep_level;
+> +       bool found_leaf;
+> +       gpa_t addr =3D start;
+> +       unsigned long page_size;
+> +       bool young =3D false;
+> +
+> +       while (addr < end) {
+> +               found_leaf =3D kvm_riscv_gstage_get_leaf(gstage, addr, &p=
+tep, &ptep_level);
+> +               ret =3D gstage_level_to_page_size(gstage, ptep_level, &pa=
+ge_size);
+> +               if (ret)
+> +                       break;
+> +
+> +               if (found_leaf) {
+> +                       if (mkold)
+> +                               young |=3D ptep_test_and_clear_young(NULL=
+, 0, ptep);
+> +                       else
+> +                               young |=3D pte_young(ptep_get(ptep));
+> +               }
+> +
+> +               addr =3D ALIGN(addr + 1, page_size);
+> +       }
+> +
+> +       return young;
+> +}
+> +
+>  static inline void clear_huge_mask(unsigned long *mask, unsigned long pa=
+ge_size,
+>                                    gfn_t base_gfn, gpa_t addr)
+>  {
+> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+> index 6b77891d4582..26b85a0dcdb7 100644
+> --- a/arch/riscv/kvm/mmu.c
+> +++ b/arch/riscv/kvm/mmu.c
+> @@ -351,42 +351,28 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kv=
+m_gfn_range *range)
+>
+>  bool kvm_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
+>  {
+> -       pte_t *ptep;
+> -       u32 ptep_level =3D 0;
+> -       u64 size =3D (range->end - range->start) << PAGE_SHIFT;
+>         struct kvm_gstage gstage;
+>
+>         if (!kvm->arch.pgd)
+>                 return false;
+>
+> -       WARN_ON(size !=3D PAGE_SIZE && size !=3D PMD_SIZE && size !=3D PU=
+D_SIZE);
+> -
+>         kvm_riscv_gstage_init(&gstage, kvm);
+> -       if (!kvm_riscv_gstage_get_leaf(&gstage, range->start << PAGE_SHIF=
+T,
+> -                                      &ptep, &ptep_level))
+> -               return false;
+> -
+> -       return ptep_test_and_clear_young(NULL, 0, ptep);
+> +       return kvm_riscv_gstage_test_clear_young(&gstage,
+> +                                                range->start << PAGE_SHI=
+FT,
+> +                                                range->end << PAGE_SHIFT=
+, true);
+>  }
+>
+>  bool kvm_test_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
+>  {
+> -       pte_t *ptep;
+> -       u32 ptep_level =3D 0;
+> -       u64 size =3D (range->end - range->start) << PAGE_SHIFT;
+>         struct kvm_gstage gstage;
+>
+>         if (!kvm->arch.pgd)
+>                 return false;
+>
+> -       WARN_ON(size !=3D PAGE_SIZE && size !=3D PMD_SIZE && size !=3D PU=
+D_SIZE);
+> -
+>         kvm_riscv_gstage_init(&gstage, kvm);
+> -       if (!kvm_riscv_gstage_get_leaf(&gstage, range->start << PAGE_SHIF=
+T,
+> -                                      &ptep, &ptep_level))
+> -               return false;
+> -
+> -       return pte_young(ptep_get(ptep));
+> +       return kvm_riscv_gstage_test_clear_young(&gstage,
+> +                                                range->start << PAGE_SHI=
+FT,
+> +                                                range->end << PAGE_SHIFT=
+, false);
+>  }
+>
+>  static bool fault_supports_gstage_huge_mapping(struct kvm_memory_slot *m=
+emslot,
+> --
+> 2.25.1
+>
