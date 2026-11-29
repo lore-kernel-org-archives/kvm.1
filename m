@@ -1,81 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795953145;
-	b=WqM61dQsz56tdVEggL/CB9b6yl1gFIHnQH07+TG1rMfWpZ8o6G1F60Y4kxUF2dLDrZq4
-	 odC0Cqvhpomgs7O+YQrtWDD/9XxIma1Gxz90RcbrrugKFbVHyVBi0YshzMgcPELo4tY7Y
-	 fvdiCExCr9Z3/0YKRrcXagKqN1napxyVESLrxcNpJsxGpkzUjmUnU6vLuyCC5qbw1Sl6h
-	 NvrP7x2d8EeTKXC0zcJHeshMGhjDXFaKm6MXU8ZbRbmiPuZgitB/iiPoAXnymJ89Vpvmp
-	 qlw69mutVNtD6HT35K7qjVKMflhw0jcle3tSr4uG3Ffq2no0y76O20SvwrdiutiHpxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795953145;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=WAUYxhv0vB83YDZ8HT1pI2OUJIE6FerF+7V/RjNBtHU=;
-	b=fzsl4m/+5HurNjUdlKxlJIKIp0eNjbNVjKHgOLYIGr5PhEoqeX5QSrlsPTgtCuOYOSO2
-	 3syYXl1INLzZbeZZ6FLS143mh2IAWpd9K5ZOfSdxRp3zllctxCf+5/vQG42tYF5btHvGP
-	 El7sXH9/f1SH806XiNsvWR40HYj1GtfWAv7VHEemnZRRQzK1myqFSpnvfWzZQAG683xTT
-	 /Z2xbcyqwKRVXl54SNUN5y6jEqd45QmSO1NfjqESk/2wzEXWHj8+6AaIt9OFlTmISYp0l
-	 BLE7sMrmXKt23+tj6Jy0mPjoD+/HM/iw5GEdXB6GIvdGzw2AbfJctI5kJj+5p8Xpx0g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLL4MKGu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795954945;
+	b=uDOfCU2h/y6pZ93RTcSX9KqyZnV9zKUxhiHLYTCwiz+sX0bUZP7fDzhQna5xqszSEnZI
+	 urb3zC8QHqnlbiqZJf2jCQosWiNNzvURzZdUlO3WBjafVRGf8e6elvtcWXx25WND+6uFr
+	 2rj/HrsUIsuT4mkQEv0H228G3/flz+AGzeQXT8wC13dJa+lA8N3zVRIB+SjTs6LGfe3hO
+	 r468GWbw8vk1+kvBau5slvu/1PHpOfTCbtC0+w64R6Ld6g/I0Zv6l+pAYYao6Vb6d0jSv
+	 7AOg51i6vNFlE1mz9kU3O93lYez5Qldp2zELUFmrZLCurKUOBeQ3yayw2NXCk7h6IaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795954945;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9aOmpPk1LGyM/QSoQKrHwKkczY1AjEs9cIYEj2YkwLI=;
+	b=VaETQKXQIu5qKexss0+EuhGnA8NSxDnphSDBP8pbeaylEjkRITZCdDSdc4hGblF6sRzR
+	 E3B275cUZvMe9y5pxROWUXFJb7WKsniezfGoQ4bM2q0fEhxaIhJhwwjWZDssL2v4OBzLl
+	 kzdesWlWf/PZKV1Ja1oNiD75WhZuc+K48kSlwKXQWEigSS45y5ab2T7RXOwcjG2KC37Lc
+	 G1iar0hIuoxbQt3kcCtaNRqXquuJbndcp375NyZYCW2yggZrEKhPzoikb8Y6IDRNTgoEY
+	 XSpMx4PZk6eSsxyWP9AqWEB3djvPR4oINnuBhsD2Bi6sKutG/szSdJZG8ScqssV1jhA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=dHL8Nk+Q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE52E606A68F;
-	Sun, 29 Nov 2026 11:52:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D833606A323
+	for <kvm@vger.kernel.org>; Sun, 29 Nov 2026 12:22:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D833606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLL4MKGu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B283A1F00896;
-	Sun, 29 Nov 2026 11:52:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795953144;
-	bh=WAUYxhv0vB83YDZ8HT1pI2OUJIE6FerF+7V/RjNBtHU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DLL4MKGu84N6q/qF0nc6sS+qmoh7aHcdyI14vg935LqLcYsYi0JxDMr5VNC23kAxO
-	 udg0wXuh57o0wEudrBUTk8mFMOMc6CaxELYa9nk4oAZVDERlIIp2dZqsAlZ+H2BiEG
-	 OxEhiZUTd7bPHQg6paqrp7R7A3cOETiQnHEAS/1VPRdoMKsrSO3YFrlAOsbsv2t1pj
-	 248LiMhO/B1lPIvBff9aeRz1iy1W4/f5H552xresDCQUhZ/Pp4WBFm5KzpmYbwXWfN
-	 w9aL6zEAqRAxy3bFHAV9mURl1l95awx0DkFMIo0STlXsA9Il/29eKSYv5b+xCRRj8H
-	 P4EI+4zZ8JpRQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xXdSA-00000004d4S-0ttU;
-	Sun, 29 Nov 2026 11:52:22 +0000
-Date: Sun, 29 Nov 2026 11:52:21 +0000
-Message-ID: <86mrqryhvu.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	pbonzini@redhat.com,
-	seanjc@google.com,
-	shuah@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v3 1/4] KVM: arm64: nv: Locate the VNCR page in the host page from its PA
-In-Reply-To: <20261128011447.3588988-2-justin.he@arm.com>
-References: <20261128011447.3588988-1-justin.he@arm.com>
-	<20261128011447.3588988-2-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=dHL8Nk+Q
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-49412eb1474so6287276f8f.3
+        for <kvm@vger.kernel.org>; Sun, 29 Nov 2026 04:22:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795954943; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LfChL2n9DHC8N4/BOV4Yl65ppySA12RLtPDBaprj6Nj0xEaStb37fRek+bpBVkyNwS
+         nV2ST9Tefuqsy3Cwju4K8DYE+bHyd6zHLxxJLA2FAXn3FWzQtv0+zx/3PkO7rKweNHWw
+         Tt4l5Dqh4nk5Qj0dloJqKgw0KaQ5jSDkGZ3IN4RBAnhUkdDEJeRhSv4MCmMkR4kb4tSk
+         t0ngGS9tFH9fl4rmzn78fZBAt82ZfEjyXbGwsW7sjuhM2xah2ZL8w3drOT8OkiZm5Qdi
+         geusSTukll5X4mosEkco/K8BhiOdgoMLYozUxV0scPTr5dZz+DiAoqAI6Iq6+tbeG2Ez
+         6g2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9aOmpPk1LGyM/QSoQKrHwKkczY1AjEs9cIYEj2YkwLI=;
+        fh=J4FtAx/mRej8py3HwiGL+T+1hBewfGNcs4/NHzLAVrE=;
+        b=rNPGLf0GKxwqCmClaInvR9gfDBoewWscJjcLhhTSRMJVPGsyNd0Y/DQeq5WLZ4aKZ2
+         HSDsbCVKWR0xmC98ig0iXyN+rHv8U4RiZaiRaMkaf90D8gGnxt8WfJO07xFfdb5UIRu6
+         AlwJJP32nsGEyBBwD2PlHe2U7D4WO0EyVIX3R/wRllQvTG1E+QY02wJzJD7WrQOvnOoP
+         iRUQNHpmhKbWnO4TRYPcAcEyn0FzSjVJWV871mH5uWTdE85PBtxkL5JfNx/KRit78Jlx
+         YvMimjQ0n56KOPGOFhDOXMlvWZunSbaELy6J3XvUc+Bm42gPd+oUW0upH4a/wwbwb7ID
+         liZQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=brainfault.org; s=google; t=1795954943; x=1796559743; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9aOmpPk1LGyM/QSoQKrHwKkczY1AjEs9cIYEj2YkwLI=;
+        b=dHL8Nk+Q02+ue3BLzqMToyhjhgmXs1dms93fh3BWLv6Oq6RDNzSQ8L/DcIiT+DLtWk
+         MizwGVOATu8VXM2ZfasOpibVGaE1GpD07YZFlaFCRmNv7gRRR2t5kb9U2/+iOI8CX120
+         cGC28VEZQXsVCN4bi8mmPuxEmu9MsondZ03Du0xMX3uzLq24Su0jqFDoOk8c5YjbtJIv
+         zkrcuB2n4TA963NQn80H75j7s2flLzVW8jJ6EbSMmeaHgUqiWORNtnBPBJZ1Umcu0NCj
+         1I8EbYggMX7JFKdJZ0sxptVWmHNsYEXi6Ro8/9S3Zws9ZCY4JX7H2y45Hp8DeL9icUO+
+         xU4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795954943; x=1796559743;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9aOmpPk1LGyM/QSoQKrHwKkczY1AjEs9cIYEj2YkwLI=;
+        b=rJVm/Q6YsmVq2v//v/8YkdaLlYUpw2skVFvz7SaUJWfka95QyLyFeq9h6Cys26hVD+
+         K8feA1nzoyl/xtQgt9rynXUPHe8yK2ZbWNXan1mw9IdFhIP7Sm28ESVb9J/xFvA1NgON
+         Bgb1+3g7Yow3XTmsglhQvZ5y/ex1kbu2Cw6UGAxSf1weSBcvS6cf2s/b/FRy6ZmMxORO
+         mHHb9Zj/z68A6MuMItFkDdv7yj8LOq8vQcCDkLbkfCAhJK6274TJt5B0op8pz0p9uPfn
+         lbM5M/nhdfL6CNJX2Tk2Scv8yyiBmBYwoLmSuf/l26nQIug+qTfrOeJIl8MZNMJk0QLR
+         iojA==
+X-Forwarded-Encrypted: i=1; AL+hErE8Y/TsAppIaLrajzZQx6WIUrm5T02kpmdFgN0TFTkP9Rlo2xLQpquHpF0pS/XBwweW/YM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+65mbcn+ySfg34NAhmv3hArURT6LOMM6sGcfuGIXqo0mYD8oTD
+	NQ+5LnXcLcA4D0J3yvHXPM1CFTU4MoMUhL3SBYcr6macslFEM77+AMraRSHrEWZpEANz87HLWPI
+	2mtD8OJl59Qw7kTxEBIH2zIbYIBBGV95sge/M/oCoVg==
+X-Gm-Gg: AZFdTZcJuTOgwBw6dMTu4lEj4ItoSOk0mg+1Qi4wsuLxF6ncqO7gdjLEAXmin8TfFHO
+	vU4pA0FjbwOUMzTnuWGTosfmerA5OMyu8V9M+UiDkIFfnqtvgVMAs5iCPLpqWy4hXjgN0wk1AI+
+	+U+YggjXEzvQZc+/u/6n/27iXXvj9McmjVVsLN/ozrZRqLzfnqFvG+vTMinV7IPyk9i6dAw8Q82
+	IqMqNEzFVen4oY9tqp+P5a3PHUfw41YNrT7imbPPxBnr3PRHRw5z+FvxkP5maSN14f2oLBoaNdC
+	/wczqzQUwLocQcFhGfw3ayvdX5bBZhtnbnMIXLzOweFm4WC/8CyCCatH1lwmNN3bhbg4bHFf47W
+	2Mp1rx1XHZ7Qznjw4yzMPPEm+1DIpvCxavSLT4SXnufca5kO/a78zAXJplGV6I/1YwTw0rJ7/Rk
+	XXBbKwkpaSilR/hQISfqaBBbNCyI07D4i3uUlm/QWAxBsHIwyugvlK
+X-Received: by 2002:a05:6000:2585:b0:4a6:d298:8329 with SMTP id
+ ffacd0b85a97d-4abb6b1b034mr58398162f8f.43.1795954942603; Sun, 29 Nov 2026
+ 04:22:22 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -84,131 +104,322 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, sashiko-bot@kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+References: <20261115081149.901590-1-anup.patel@oss.qualcomm.com>
+In-Reply-To: <20261115081149.901590-1-anup.patel@oss.qualcomm.com>
+From: Anup Patel <anup@brainfault.org>
+Date: Sun, 29 Nov 2026 17:52:11 +0530
+X-Gm-Features: Aa3M54q1n-BE2_tUuhlQ84odJpPAq0owjczQODwB2wRqnUnGnLwxWfTx3qVcjmc
+Message-ID: <CAAhSdy0e3FUa8S78szX1U2eCO-=VedhVBuSiCrDR6VoWaQiorw@mail.gmail.com>
+Subject: Re: [PATCH v2] RISC-V: KVM: Convert IMSIC vsfile_lock to a raw spinlock
+To: Anup Patel <anup.patel@oss.qualcomm.com>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
+	Atish Patra <atish.patra@linux.dev>, Andrew Jones <andrew.jones@linux.dev>, 
+	Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, kvm-riscv@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 28 Nov 2026 01:14:44 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> VNCR_EL2 only needs to be 4K aligned. On a host with 16K or 64K pages,
-> kvm_translate_vncr() records the host page that contains the guest
-> hypervisor's VNCR page, and that host page is mapped at the VNCR fixmap.
-> __compute_hcr() then takes the offset of the VNCR page in the host page
-> from bits [PAGE_SHIFT-1:12] of the guest's VNCR_EL2, which is a VA.
-> 
-> If the guest hypervisor uses a stage-1 granule smaller than the host
-> page, these bits of the VA and of the PA can differ. The nested context
-> then accesses another 4K page of the guest instead of the VNCR page.
+On Sun, Nov 15, 2026 at 1:41=E2=80=AFPM Anup Patel <anup.patel@oss.qualcomm=
+.com> wrote:
 >
+> The kvm_riscv_vcpu_aia_imsic_put() runs from the scheduler preemption
+> notifier with the raw runqueue lock held, so it must not take vsfile_lock=
+,
+> an rwlock_t, which sleeps on PREEMPT_RT. All vsfile_lock critical section=
+s
+> are short, so a raw spinlock is fine.
+>
+> In addition, converting vsfile_lock to raw spinlock allows us to drop
+> the vsfile_hgei_lock and the raw_spin_unlock() will internally call
+> mmiowb_spin_unlock() which in-turn drains the write-buffer at the time
+> of releasing vsfile_lock.
+>
+> Co-developed-by: Andrew Jones <andrew.jones@linux.dev>
+> Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
+> Signed-off-by: Anup Patel <anup.patel@oss.qualcomm.com>
 
-That's a pretty dubious setup, given that a guest hypervisor cannot
-use a S2 that is smaller than the host page size, and therefore would
-have to use a S1 size different from its S2. Possible, but unlikely.
-
-> Take the offset from the PA that the walk returns, and keep it in
-> vt->hpa. Use it only while the VNCR page is mapped. Otherwise the
-> fixmap is clear, the access faults and KVM translates VNCR_EL2 again,
-> so the offset does not matter.
-> 
-> Tested on a Neoverse-N2 host running 16K and 64K page kernels, with the
-> selftest added later in this series. The test maps the VNCR page at a VA
-> whose bits [15:12] differ from those of its PA. With the offset taken
-> from the VA, the nested context reads 0 instead of the value in the VNCR
-> page. With this patch, it reads the expected value.
-
-That's for the test commit message, not this.
-
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/sashiko-outbox-232440@kernel.org/
-> Fixes: 73e1b621b25d ("KVM: arm64: nv: Program host's VNCR_EL2 to the fixmap address")
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->  arch/arm64/include/asm/kvm_nested.h | 1 +
->  arch/arm64/kvm/hyp/vhe/switch.c     | 9 +++++++--
->  arch/arm64/kvm/nested.c             | 8 +++++++-
->  3 files changed, 15 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_nested.h b/arch/arm64/include/asm/kvm_nested.h
-> index 0f899addafa8..bc54a4b2e863 100644
-> --- a/arch/arm64/include/asm/kvm_nested.h
-> +++ b/arch/arm64/include/asm/kvm_nested.h
-> @@ -432,6 +432,7 @@ int __kvm_find_s1_desc_level(struct kvm_vcpu *vcpu, u64 va, u64 ipa,
->  /* VNCR management */
->  int kvm_vcpu_allocate_vncr_tlb(struct kvm_vcpu *vcpu);
->  int kvm_handle_vncr_abort(struct kvm_vcpu *vcpu);
-> +unsigned long kvm_vncr_page_offset(struct kvm_vcpu *vcpu);
->  void kvm_handle_s1e2_tlbi(struct kvm_vcpu *vcpu, u32 inst, u64 val);
->  
->  u16 get_asid_by_regime(struct kvm_vcpu *vcpu, enum trans_regime regime);
-> diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
-> index 3f2390a13173..0d15beea418c 100644
-> --- a/arch/arm64/kvm/hyp/vhe/switch.c
-> +++ b/arch/arm64/kvm/hyp/vhe/switch.c
-> @@ -94,8 +94,13 @@ static u64 __compute_hcr(struct kvm_vcpu *vcpu)
->  		if (guest_hcr & HCR_EL2_NV) {
->  			u64 va = __fix_to_virt(vncr_fixmap(smp_processor_id()));
->  
-> -			/* Inherit the low bits from the actual register */
-> -			va |= __vcpu_sys_reg(vcpu, VNCR_EL2) & GENMASK(PAGE_SHIFT - 1, 0);
-> +			/*
-> +			 * The fixmap maps the host page that contains the VNCR
-> +			 * page. Locate the VNCR page in it from its PA: with a
-> +			 * smaller guest granule, the VA may have another offset.
-> +			 */
-> +			if (host_data_test_flag(L1_VNCR_MAPPED))
-> +				va |= kvm_vncr_page_offset(vcpu);
-
-This is a bit gross. If nothing is mapped in the fixmap, then the page
-offset doesn't matter, does it? The comment is also pretty confusing.
-It should read something like:
-
-	/*
-	 * Inherit the offset in the fixmap page from the PA bits
-	 * obtained after translating the guest's VA.
-	 */
-	 va |= offset_in_page(vcpu->arch.vncr_tlb->hpa);
-
->  			write_sysreg_s(va, SYS_VNCR_EL2);
->  
->  			/* Force NV2 in case the guest is forgetful... */
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 4d83281a7a28..08582fbc09d5 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -1643,7 +1643,7 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
->  		}
->  
->  		vt->gva = va;
-> -		vt->hpa = pfn << PAGE_SHIFT;
-> +		vt->hpa = (pfn << PAGE_SHIFT) | offset_in_page(vt->wr.pa);
-
-You should also make sure that when this is fed to set_fixmap(), the
-sub-page bits are cleared. Yes, it currently does the right thing, but
-I don't want to rely on this.
-
->  		vt->hpa_writable = writable;
->  		vt->valid = true;
->  		atomic_set(&vt->cpu, -1);
-> @@ -1683,6 +1683,12 @@ static void handle_vncr_perm(struct kvm_vcpu *vcpu)
->  	kvm_inject_nested_sync(vcpu, esr);
->  }
->  
-> +/* Offset of the VNCR page in the host page mapped at the VNCR fixmap */
-> +unsigned long kvm_vncr_page_offset(struct kvm_vcpu *vcpu)
-> +{
-> +	return offset_in_page(vcpu->arch.vncr_tlb->hpa);
-> +}
-
-And this helper can go.
+Queued this patch for Linux-7.5
 
 Thanks,
+Anup
 
-	M.
 
--- 
-Without deviation from the norm, progress is not possible.
+> ---
+> Changes since v1:
+>  - Use writel() instead of writel_relaxed() because mmiowb_spin_unlock()
+>    will be only called by raw_spin_unlock() when writel() is called from
+>    critical section.
+>  - Use swfile_extirq_lock in imsic_swfile_read() to serialize clearing
+>    IRQ_VS_EXT.
+> ---
+>  arch/riscv/kvm/aia_imsic.c | 82 +++++++++++++++++++++-----------------
+>  1 file changed, 45 insertions(+), 37 deletions(-)
+>
+> diff --git a/arch/riscv/kvm/aia_imsic.c b/arch/riscv/kvm/aia_imsic.c
+> index 302938972aa0..c5966019cd1f 100644
+> --- a/arch/riscv/kvm/aia_imsic.c
+> +++ b/arch/riscv/kvm/aia_imsic.c
+> @@ -47,9 +47,7 @@ struct imsic {
+>          */
+>
+>         /* IMSIC VS-file */
+> -       rwlock_t vsfile_lock;
+> -       /* Writers hold both locks; scheduler-out only takes vsfile_hgei_=
+lock. */
+> -       raw_spinlock_t vsfile_hgei_lock;
+> +       raw_spinlock_t vsfile_lock;
+>         int vsfile_cpu;
+>         int vsfile_hgei;
+>         void __iomem *vsfile_va;
+> @@ -490,17 +488,6 @@ static void imsic_vsfile_local_update(int vsfile_hge=
+i, u32 nr_eix,
+>         csr_write(CSR_VSISELECT, old_vsiselect);
+>  }
+>
+> -static void imsic_vsfile_set_hgei(struct imsic *imsic, int cpu, int hgei=
+)
+> -{
+> -       unsigned long flags;
+> -
+> -       /* Serialize the CPU/HGEI pair with scheduler-out's wakeup setup.=
+ */
+> -       raw_spin_lock_irqsave(&imsic->vsfile_hgei_lock, flags);
+> -       imsic->vsfile_cpu =3D cpu;
+> -       imsic->vsfile_hgei =3D hgei;
+> -       raw_spin_unlock_irqrestore(&imsic->vsfile_hgei_lock, flags);
+> -}
+> -
+>  static void imsic_vsfile_cleanup(struct imsic *imsic)
+>  {
+>         int old_vsfile_hgei, old_vsfile_cpu;
+> @@ -512,13 +499,14 @@ static void imsic_vsfile_cleanup(struct imsic *imsi=
+c)
+>          * VCPU is being destroyed.
+>          */
+>
+> -       write_lock_irqsave(&imsic->vsfile_lock, flags);
+> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
+>         old_vsfile_hgei =3D imsic->vsfile_hgei;
+>         old_vsfile_cpu =3D imsic->vsfile_cpu;
+> -       imsic_vsfile_set_hgei(imsic, -1, -1);
+> +       imsic->vsfile_cpu =3D -1;
+> +       imsic->vsfile_hgei =3D -1;
+>         imsic->vsfile_va =3D NULL;
+>         imsic->vsfile_pa =3D 0;
+> -       write_unlock_irqrestore(&imsic->vsfile_lock, flags);
+> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
+>
+>         memset(imsic->swfile, 0, sizeof(*imsic->swfile));
+>
+> @@ -553,6 +541,7 @@ static void imsic_swfile_read(struct kvm_vcpu *vcpu, =
+bool clear,
+>                               struct imsic_mrif *mrif)
+>  {
+>         struct imsic *imsic =3D vcpu->arch.aia_context.imsic_state;
+> +       unsigned long flags;
+>
+>         /*
+>          * We don't use imsic_mrif_atomic_xyz() functions to read and
+> @@ -561,11 +550,15 @@ static void imsic_swfile_read(struct kvm_vcpu *vcpu=
+, bool clear,
+>          * a temporary MRIF on stack.
+>          */
+>
+> +       raw_spin_lock_irqsave(&imsic->swfile_extirq_lock, flags);
+> +
+>         memcpy(mrif, imsic->swfile, sizeof(*mrif));
+>         if (clear) {
+>                 memset(imsic->swfile, 0, sizeof(*imsic->swfile));
+>                 kvm_riscv_vcpu_unset_interrupt(vcpu, IRQ_VS_EXT);
+>         }
+> +
+> +       raw_spin_unlock_irqrestore(&imsic->swfile_extirq_lock, flags);
+>  }
+>
+>  static void imsic_swfile_update(struct kvm_vcpu *vcpu,
+> @@ -606,7 +599,7 @@ bool kvm_riscv_vcpu_aia_imsic_has_interrupt(struct kv=
+m_vcpu *vcpu)
+>          * only check for interrupt when IMSIC VS-file is being used.
+>          */
+>
+> -       read_lock_irqsave(&imsic->vsfile_lock, flags);
+> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
+>         if (imsic->vsfile_cpu > -1) {
+>                 /*
+>                  * This function is typically called from kvm_vcpu_block(=
+) via
+> @@ -621,7 +614,7 @@ bool kvm_riscv_vcpu_aia_imsic_has_interrupt(struct kv=
+m_vcpu *vcpu)
+>                 else
+>                         ret =3D !!(csr_read(CSR_HGEIP) & BIT(imsic->vsfil=
+e_hgei));
+>         }
+> -       read_unlock_irqrestore(&imsic->vsfile_lock, flags);
+> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
+>
+>         return ret;
+>  }
+> @@ -646,10 +639,10 @@ void kvm_riscv_vcpu_aia_imsic_put(struct kvm_vcpu *=
+vcpu)
+>         if (!kvm_vcpu_is_blocking(vcpu))
+>                 return;
+>
+> -       raw_spin_lock_irqsave(&imsic->vsfile_hgei_lock, flags);
+> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
+>         if (imsic->vsfile_cpu > -1)
+>                 csr_set(CSR_HGEIE, BIT(imsic->vsfile_hgei));
+> -       raw_spin_unlock_irqrestore(&imsic->vsfile_hgei_lock, flags);
+> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
+>  }
+>
+>  void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu)
+> @@ -663,13 +656,14 @@ void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vc=
+pu *vcpu)
+>                 return;
+>
+>         /* Read and clear IMSIC VS-file details */
+> -       write_lock_irqsave(&imsic->vsfile_lock, flags);
+> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
+>         old_vsfile_hgei =3D imsic->vsfile_hgei;
+>         old_vsfile_cpu =3D imsic->vsfile_cpu;
+> -       imsic_vsfile_set_hgei(imsic, -1, -1);
+> +       imsic->vsfile_cpu =3D -1;
+> +       imsic->vsfile_hgei =3D -1;
+>         imsic->vsfile_va =3D NULL;
+>         imsic->vsfile_pa =3D 0;
+> -       write_unlock_irqrestore(&imsic->vsfile_lock, flags);
+> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
+>
+>         /* Do nothing, if no IMSIC VS-file to release */
+>         if (old_vsfile_cpu < 0)
+> @@ -726,10 +720,10 @@ int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu=
+ *vcpu)
+>                 return 1;
+>
+>         /* Read old IMSIC VS-file details */
+> -       read_lock_irqsave(&imsic->vsfile_lock, flags);
+> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
+>         old_vsfile_hgei =3D imsic->vsfile_hgei;
+>         old_vsfile_cpu =3D imsic->vsfile_cpu;
+> -       read_unlock_irqrestore(&imsic->vsfile_lock, flags);
+> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
+>
+>         /* Do nothing if we are continuing on same CPU */
+>         if (old_vsfile_cpu =3D=3D vcpu->cpu)
+> @@ -779,11 +773,12 @@ int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu=
+ *vcpu)
+>         /* TODO: Update the IOMMU mapping ??? */
+>
+>         /* Update new IMSIC VS-file details in IMSIC context */
+> -       write_lock_irqsave(&imsic->vsfile_lock, flags);
+> -       imsic_vsfile_set_hgei(imsic, vcpu->cpu, new_vsfile_hgei);
+> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
+> +       imsic->vsfile_cpu =3D vcpu->cpu;
+> +       imsic->vsfile_hgei =3D new_vsfile_hgei;
+>         imsic->vsfile_va =3D new_vsfile_va;
+>         imsic->vsfile_pa =3D new_vsfile_pa;
+> -       write_unlock_irqrestore(&imsic->vsfile_lock, flags);
+> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
+>
+>         /*
+>          * At this point, all interrupt producers have been moved
+> @@ -874,6 +869,7 @@ int kvm_riscv_aia_imsic_rw_attr(struct kvm *kvm, unsi=
+gned long type,
+>         struct imsic *imsic;
+>         struct kvm_vcpu *vcpu;
+>         int rc, vsfile_hgei, vsfile_cpu;
+> +       bool swfile_update =3D false;
+>
+>         if (!kvm_riscv_aia_initialized(kvm))
+>                 return -ENODEV;
+> @@ -893,7 +889,7 @@ int kvm_riscv_aia_imsic_rw_attr(struct kvm *kvm, unsi=
+gned long type,
+>         }
+>         isel =3D KVM_DEV_RISCV_AIA_IMSIC_GET_ISEL(type);
+>
+> -       read_lock_irqsave(&imsic->vsfile_lock, flags);
+> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
+>
+>         rc =3D 0;
+>         vsfile_hgei =3D imsic->vsfile_hgei;
+> @@ -902,13 +898,16 @@ int kvm_riscv_aia_imsic_rw_attr(struct kvm *kvm, un=
+signed long type,
+>                 if (write) {
+>                         rc =3D imsic_mrif_rmw(imsic->swfile, imsic->nr_ei=
+x,
+>                                             isel, NULL, *val, -1UL);
+> -                       imsic_swfile_extirq_update(vcpu);
+> +                       swfile_update =3D true;
+>                 } else
+>                         rc =3D imsic_mrif_rmw(imsic->swfile, imsic->nr_ei=
+x,
+>                                             isel, val, 0, 0);
+>         }
+>
+> -       read_unlock_irqrestore(&imsic->vsfile_lock, flags);
+> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
+> +
+> +       if (swfile_update)
+> +               imsic_swfile_extirq_update(vcpu);
+>
+>         if (!rc && vsfile_cpu >=3D 0)
+>                 rc =3D imsic_vsfile_rw(vsfile_hgei, vsfile_cpu, imsic->nr=
+_eix,
+> @@ -959,6 +958,7 @@ int kvm_riscv_vcpu_aia_imsic_inject(struct kvm_vcpu *=
+vcpu,
+>         unsigned long flags;
+>         struct imsic_mrif_eix *eix;
+>         struct imsic *imsic =3D vcpu->arch.aia_context.imsic_state;
+> +       bool swfile_update =3D false;
+>
+>         /* We only emulate one IMSIC MMIO page for each Guest VCPU */
+>         if (!imsic || !iid || guest_index ||
+> @@ -970,17 +970,26 @@ int kvm_riscv_vcpu_aia_imsic_inject(struct kvm_vcpu=
+ *vcpu,
+>         if (imsic->nr_msis <=3D iid)
+>                 return -EINVAL;
+>
+> -       read_lock_irqsave(&imsic->vsfile_lock, flags);
+> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
+>
+>         if (imsic->vsfile_cpu >=3D 0) {
+> +               /*
+> +                * We must use writel() over here because the raw_spin_un=
+lock()
+> +                * below will do mmiowb_spin_unlock() which in-turn drain=
+s the
+> +                * write-buffer ensuring the write is visible to the CPU =
+owning
+> +                * the target IMSIC VS-file.
+> +                */
+>                 writel(iid, imsic->vsfile_va + IMSIC_MMIO_SETIPNUM_LE);
+>         } else {
+>                 eix =3D &imsic->swfile->eix[iid / BITS_PER_TYPE(u64)];
+>                 set_bit(iid & (BITS_PER_TYPE(u64) - 1), eix->eip);
+> -               imsic_swfile_extirq_update(vcpu);
+> +               swfile_update =3D true;
+>         }
+>
+> -       read_unlock_irqrestore(&imsic->vsfile_lock, flags);
+> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
+> +
+> +       if (swfile_update)
+> +               imsic_swfile_extirq_update(vcpu);
+>
+>         return 0;
+>  }
+> @@ -1036,8 +1045,7 @@ int kvm_riscv_vcpu_aia_imsic_init(struct kvm_vcpu *=
+vcpu)
+>
+>         /* Setup IMSIC context  */
+>         imsic->nr_msis =3D kvm->arch.aia.nr_ids + 1;
+> -       rwlock_init(&imsic->vsfile_lock);
+> -       raw_spin_lock_init(&imsic->vsfile_hgei_lock);
+> +       raw_spin_lock_init(&imsic->vsfile_lock);
+>         imsic->nr_eix =3D BITS_TO_U64(imsic->nr_msis);
+>         imsic->nr_hw_eix =3D BITS_TO_U64(kvm_riscv_aia_max_ids);
+>         imsic->vsfile_hgei =3D imsic->vsfile_cpu =3D -1;
+> --
+> 2.43.0
+>
