@@ -1,115 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970409;
-	b=PJukM5hf0sKgB5rS5yBP5uYmigj4cs+BmhDz0s6kQaWsaIkDKti58tKajgo/cv+7MXC6
-	 NX9I1vFYo7wf9v+lCAQzNFVRdrklsaNgg4+iSozg2KfMPpu12TF9OjiIT4iGeJCNes3rq
-	 RoZgUC5M6lpZeyM5Ns/LUZKrqp+mDev0mFJr/rqV6mRXfzzUrSiV6Y3e1vKZUSpgHPyIt
-	 v1zbx+eOF6DfEHV11Cb89LI8thcQYvB+mFDFEzvJQigy4iQPYZ211+Po95Ck3HrDQ5DnD
-	 BJDfGpdaKpWW/87JXnRvj24m2kA9pUoScnnaTwY3NSoJQGlP+kE3VH+SvD1/uiINpnA==
+	t=1795976525;
+	b=RLbYZQ6V34oxvAxGZ1/+CtyDrC+LlQWKgQ6jbMbP4ZGxFt2dppG74Lx9i9FKnzx8h7xE
+	 o4bqxzMP5c4pg2LBvdhzaA5bd3KoRMARdwOGT+VsPuduXsKUwap41WQTniSywyNy7LauP
+	 abNNbm4/ZBalkD/QbqAMOec+8cHcAglHVeYCDegPHiDkd9a4ZreseuDFdMLnzFToXFpi2
+	 ONmomhhWygbE1n0xLZzdAIzpq5Y3BKBtzA7nxzIyrte7oXV4rTKIN+R4mja1e+LP/5dU4
+	 sAPnvnKAVRvPNLWk611ME0SlLs9Ce2xhqa/SDZBbA78wPARoeYGkfZm+t8Zh5rdSVNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970409;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3K5b3RiKjmie0x7HpU4UpqB/O7CyY/0daDyWYAg+uzk=;
-	b=Lpy9V3Hf+l9fdzIjbsJSVhZWHGl/Lr6NIIOzBCAPrgirSic8y6bAlFns2Ss6MgpQX22m
-	 a+Cr7Pb3fdm2YiVnNUj9BFgReSQ/PCKn/p1RGUxx+gkDJLCcj9Z4TMsHkw7UJ6qMBopgt
-	 HfPnLZzg5SVO1wFLPjZuHNjzNWgRtRpb/wN+37q/tDvbEPANHE8qVqmcrKJPXCaxUBLh1
-	 5MtjApRP3HIEKxmypt5nIVNFLp5dgjGHORwScvdNxAiX3CD4a4OrUIqGBWJpF/61XhVp0
-	 pGFeVmkFEzISDmXKHWcpL2vhR23WBPDYD48+wAocbmYZcK9Pi3y6vLJ6uyuh20Fa1Lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795976525;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=kbEjYixzTXEub2Id/OKzRek/8TgM6wMfGduGuOyX7fc=;
+	b=U+lydGVElaQ9fffJp0ZFDL/KGQ2ZDzrJOF+oIYSM2kb4M6AIoVYJKViQTpBFZGm0a2T1
+	 rp9MA2SgkQJDHZSLYqP8V9f57adoOJ8v/3y7GnFrAwRnGheUYzou7+xghNXwW/MbJTDcl
+	 n1mM8wmJwA29LaeEOcgmlo4eQJHZqduGKxRoIumgBNRCMe/d39EPU5L4VN7bwOF9HSqsP
+	 PNHhA9fb6HyXdmRCBpzYdhlGZyVP/aasEBJDUSQnZAnxGY3y/cwbIGCaDcLTHwdugQQah
+	 yezBSJB7mHeD/oTcleR46utRskY9nK+5aL6SV+HUt7cHPgbJrVP95oUaQ6vMHJh4IFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ca6RAqMD;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=P3mJDqp+;
+	arc=none smtp.remote-ip=44.245.243.92
+Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8717A606A31C
-	for <kvm@vger.kernel.org>; Sun, 29 Nov 2026 16:40:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8717A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE2D606A31C;
+	Sun, 29 Nov 2026 18:22:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FE2D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ca6RAqMD
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-386cf1041cdso8024102eec.0
-        for <kvm@vger.kernel.org>; Sun, 29 Nov 2026 08:40:09 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=P3mJDqp+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795970409; x=1796575209; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3K5b3RiKjmie0x7HpU4UpqB/O7CyY/0daDyWYAg+uzk=;
-        b=ca6RAqMDKKMVzbHlFZ2v59aLPQ5wvldMquwzVHpE1wTMGL9yC+nszYsigbyXi3Mz8E
-         abiW+FllOMNoIPwm9ZjlirkfREzVFWupTGYHCKGWtX5sJUi3cpIriCNqJ6M5uDC6wtnH
-         9mAoER8h+wqVRfLYFYMZwoHshHZ4cpeF8ZWE5m7dkbN9//dliJWwS+axtLG2WOxGJZc+
-         rMYm1EBHVbXO2WlhmvWGPHVlqQqLXfG1mDw1XqAp35zLaqX6ISlc+NX/h3KkrN4oDMaF
-         5S4iwuZxu28hxqruQ/dTKjYnQdZ4s4ndlh5UJ/iI3Drbcvuxww+lSzQ7cYla0T/GXYJU
-         XT0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795970409; x=1796575209;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3K5b3RiKjmie0x7HpU4UpqB/O7CyY/0daDyWYAg+uzk=;
-        b=XCF3d3tADkFIrm6THRdIQpQaoBJNeYUiRqXIi4QqTzpqUCcjuuubNUAwObaIehKZCQ
-         0IUxFyhX96XAvewbsoinxElp3GFqDR4tL3PeEJMxftsoPxaqrSX9V+Bk07scFNh6Hfpm
-         OcelnSxHuBa/0IQsRTU7S4fco0AkBZWMb2I9DqxqIgx+EWO+Q3K0+P1vSQZx96Nlabdt
-         xmnO1muknxwcNZ6DT8kw/979oe/6ZIOQheR64Ga0U+tFFMEvP1z22w5PekyfIn+Q3cnw
-         /SjhKE4p+OS/PU92NCvz9FpZ+YkJOuyQtworJKB5MbC28qlcnSoyinr+4mBUIF/GTHCM
-         /zlA==
-X-Forwarded-Encrypted: i=1; AL+hErENWUpZ5CF4014i0s/4EpmdB26P4LBVxYr8YHCAmdAthvdBxCI1wd2VEELMOjLKR2531PY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9XB9t8TWH+3yYzFW8L3kZyRd3TkbL2Y2dlK/w07CRHoZDSUjsZ
-	swjStfP8z/J3PtQ2WTGOv9LuHvVoJGlFWwkBfQSUAR/c6wS3NT6cSXMp
-X-Gm-Gg: AZFdTZfCeI/NqN/1QLpVbJkuQWbb03EfTLC7zbYXJxD4O4sTXx9hBWDytjXkl8uq0Ac
-	5aOvipNrhLaRHYmhl5OoxwVy9bZxSkFX0UB+PUbIHdkJc2zkTZrD6NKe2DkajTH7d8unitdJMhs
-	yVHn3Sj+0dUi/mhLEWBqvoh+d174vjdjcdnPxpsbHtZcxzsTpsFKyHKtWalT0jkAd/w7ww20z2Z
-	OaT0ZKEl9B7e7QNh06g6PChBUnE1Z2UQ/vHuUyd9Oy5c9dmOy5DKSy9Qt8cRG/Te2VdrgPq/O8M
-	vvlacacazKTQWMkD1i6vViakc8zz1CRtj9kGjP+6mQVKoeUhCa3izDN53fmJdyTEDgaTL+piqE0
-	rmN+f57SdW2UAgMRgsuohtWfgU9pRuSsA864oDwmoAo2KiXuXdKubinO0su0UV7n/k74yCnzE9E
-	lClNeWzSlfMkq9SkgvsPTUfbXgena63BDNJ8MqPzPWSb4uxe+jvGUuEby0r94gLyD6woQnPLEKR
-	CTJOigZOj6kJCXt4sWFKUClQ/4C7Yu5Io07pwylDBVuPHoCv5iSJ+BxeWHc+2CaGWF5lcpu1myN
-	fDhXbs6XYdR9CRmuL0hv7UMz+3uNzYmh6e3hIq946eN+BP+zBH3lFJXHTVEotsVWH34bUdtWO+V
-	x+pd3KBUnsMZMs81e
-X-Received: by 2002:a05:7300:1909:b0:383:f646:9feb with SMTP id 5a478bee46e88-3856c4b8304mr45182748eec.2.1795970408517;
-        Sun, 29 Nov 2026 08:40:08 -0800 (PST)
-Received: from dev ([223.181.113.251])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm51901718eec.17.2026.11.29.08.39.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 08:40:07 -0800 (PST)
-From: Tanish Desai <tanishdesai37@gmail.com>
-To: dwmw2@infradead.org
-Cc: joro@8bytes.org,
-	pbonzini@redhat.com,
-	seanjc@google.com,
-	thomas.lendacky@amd.com,
-	ashish.kalra@amd.com,
-	michael.roth@amd.com,
-	nsaenz@amazon.com,
-	anelkz@amazon.de,
-	James.Bottomley@HansenPartnership.com,
-	huibo.wang@amd.com,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	kvmarm@lists.linux.dev,
-	loongarch@lists.linux.dev,
-	linux-mips@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	kvm-riscv@lists.infradead.org,
-	x86@kernel.org,
-	coconut-svsm@lists.linux.dev,
-	joerg.roedel@amd.com,
-	hmushi@amazon.co.uk,
-	snambakam@linux.microsoft.com,
-	dwmw@amazon.co.uk
-Subject: Re: [PATCH 17/16] Documentation: kvm: Renumber KVM_CREATE_PLANE and restore the kvm_run label
-Date: Sun, 29 Nov 2026 22:09:55 +0530
-Message-ID: <20261129163955.17613-1-tanishdesai37@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261113002948.53522-1-dwmw2@infradead.org>
-References: <20261113002948.53522-1-dwmw2@infradead.org>
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1795976521; x=1827512521;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=kbEjYixzTXEub2Id/OKzRek/8TgM6wMfGduGuOyX7fc=;
+  b=P3mJDqp+d+ChX/NWBleHAd/zc46WugeZ1LRRTVtjUAs0giMV3b6sLmGJ
+   MJDeDd0PllXd5W8pRzkH7PDMhvcuonHtJK6fSBqbPCoJgwnySzqm7jhzA
+   GafzZi3XvY/abWGQKao/90TdunRSwlLrfHWUILaC7++XBq2wC/q8AHCEm
+   x73vHl6GqGxoh4arZ34F4zH23wDZ0skUrWEjteDn26T037NR386qKBFUQ
+   JZZdy+QEVEWF66uLD7AxFUAL7EbTl+trbZK3dxhRTxe7GLahz6OAbcUze
+   c4QiKfTzmh0WLkKoy3KT9kmn5NV1xWG+EXYa6OKyRsv+EcOf9EMWE0pxd
+   A==;
+X-CSE-ConnectionGUID: v7qtM1bxQUu1TzCCpnj8Ug==
+X-CSE-MsgGUID: eUS3GPehRMWZshH/2I9CQA==
+X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
+   d="scan'208";a="34939675"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:21:58 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.178:26171]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.6.41:2525] with esmtp (Farcaster)
+ id cb552a80-6dde-4001-9113-7868ab2b96f4; Sun, 29 Nov 2026 18:21:58 +0000 (UTC)
+X-Farcaster-Flow-ID: cb552a80-6dde-4001-9113-7868ab2b96f4
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sun, 29 Nov 2026 18:21:58 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sun, 29 Nov 2026 18:21:54 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
+	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
+	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
+	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
+Subject: [PATCH v2 00/23] nitro_enclaves: Fix enclave release, command retries and the CPU pool
+Date: Sun, 29 Nov 2026 18:21:29 +0000
+Message-ID: <cover.1794820000.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -120,26 +93,74 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-David Woodhouse wrote:
-> -.. _kvm_run:
-> -
->  .. _KVM_CREATE_PLANE:
->  
-> -4.145 KVM_CREATE_PLANE
-> +4.147 KVM_CREATE_PLANE
->  ----------------------
-[...]
-> +.. _kvm_run:
-> +
->  5. The kvm_run structure
->  ========================
+While working with AI on the nitro_enclaves driver, it stumbled over a few
+issues in the code. None of them are out of the ordinary, but they all fix
+legit corner cases that are better to have fixed upstream.
 
-I hit the same kvm_run label problem while reviewing patch 08:
-with the original placement, the :ref:`kvm_run` in the
-KVM_CAP_SYNC_REGS section rendered as "4.145 KVM_CREATE_PLANE".
-Moving the label back above section 5 fixes it in an htmldocs
-build, and 4.147 is the next free number after
-4.146 KVM_SET_MEMORY_ATTRIBUTES2 in current mainline.
+While at it, I also realized that the MAINTAINERS file is outdated.
+Alexandru Ciobotaru no longer works on Nitro Enclaves. I'm taking over
+the maintainer role instead.
 
-Reviewed-by: Tanish Desai <tanishdesai37@gmail.com>
+Alex
+
+Changes in v2:
+
+  - Rebase onto v7.4-rc4+
+  - Move the MAINTAINERS update to the front
+  - New patch "nitro_enclaves: Request write access to enclave memory regions"
+    to require write permission when pinning an enclave's memory
+  - New patch "nitro_enclaves: Online and offline pool CPUs with no pool lock held"
+    so that no driver lock is held across CPU hotplug (Sashiko)
+  - New patch "nitro_enclaves: Free the CPU pool when driver registration fails"
+    so that a failed module init does not leave the pool CPUs offline (Sashiko)
+  - New patch "nitro_enclaves: Free the CPU pool that ne_exit() does not see"
+    for a module load that fails or an rmmod that races a ne_cpus write
+  - Add the Fixes: tag on the interrupt setup reorder (Sashiko)
+  - Clear a rejected boot-time ne_cpus value (Sashiko)
+  - Refuse a CPU list that does not fit the parameter buffer
+
+v1: https://lore.kernel.org/r/cover.1794300000.git.graf@amazon.com
+
+Alexander Graf (23):
+  MAINTAINERS: Take over the Nitro Enclaves driver
+  nitro_enclaves: Release the reference on a rejected region page
+  nitro_enclaves: Request write access to enclave memory regions
+  nitro_enclaves: Split freeing the slot from freeing the enclave
+  nitro_enclaves: Ignore the reply of a failed slot info command
+  nitro_enclaves: Retry a command the device asks us to retry
+  nitro_enclaves: Stop sending commands to a broken device
+  nitro_enclaves: Set up the device state before requesting its
+    interrupts
+  nitro_enclaves: Online and offline pool CPUs with no pool lock held
+  nitro_enclaves: Wait for file operations before unbinding the PCI
+    device
+  nitro_enclaves: Let the region tracking arrays fall back to vmalloc
+  nitro_enclaves: Do not return enclave threads to a replaced CPU pool
+  nitro_enclaves: Do not report a torn down CPU pool as set
+  nitro_enclaves: Keep the CPU pool when the new CPU list does not parse
+  nitro_enclaves: Put the CPU pool back when the new CPU list is refused
+  nitro_enclaves: Initialise the CPU pool mutex statically
+  nitro_enclaves: Free the CPU pool when driver registration fails
+  nitro_enclaves: Free the CPU pool that ne_exit() does not see
+  nitro_enclaves: Build the boot-time CPU pool once the CPUs are online
+  nitro_enclaves: Set up the CPU pool under the CPU hotplug read lock
+  nitro_enclaves: Let 32-bit processes use the ioctl interface
+  nitro_enclaves: Index CPU pool cores by sibling mask
+  nitro_enclaves: Time the wait for the device to turn off by the clock
+
+ MAINTAINERS                               |   2 +-
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 804 ++++++++++++++++------
+ drivers/virt/nitro_enclaves/ne_misc_dev.h |  24 +-
+ drivers/virt/nitro_enclaves/ne_pci_dev.c  | 236 ++++++-
+ drivers/virt/nitro_enclaves/ne_pci_dev.h  |   4 +
+ 5 files changed, 814 insertions(+), 256 deletions(-)
+
+
+base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+-- 
+2.47.1
+
