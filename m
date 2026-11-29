@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795962219;
-	b=oxhJaUdgZcWDepv7w5/k82qMAH1n3wRbSol6E+Zhbk+XRZ9oN7RERx90tTGZF6jJz1Vp
-	 rEXwK0gPaHDkS62mPDhYmM3ilPX7Ly2IvMujmJsooryzPG7jpVX81JjgUMa8chrOnVDjW
-	 IGEZ7th11AXQEaxVqRByylF14JihedEHVUD45+9wKyUsqTxILhMmJmC1h+QMEir5ydfIx
-	 8AoUG+CEnz4u7WTo1vBwHTvEnuIXlWYYG9W6kP0bqX8xONSN9kxzLqea+OBf3UNbw8oa1
-	 MVTj8AgydoypGFswTJifzTLJdpz8b7X6kxgf6uy+MbtHw6rosc6qRFpXm+57M2lJIFg==
+	b=IK3tgtwLJKHlBX1xwXjaIvUeAoDThHqp3cG+BYClAAWyuanoIaX5IhEiWkDPylefFwJw
+	 Lh3qz5iTv7/x1tOKXVI8L/uANSd0Q+t/ecFw/uAv2WqgUosUT9fZR0tY047Au3dW17x2V
+	 olJn+n1TrmsG4s2u5Ozjh3mpte2WFMjAB3JEdVxlDYKmTcUxANDprr4qtaJDq6tzzgRh3
+	 uD6n2gXUo9VjmHHkKfCZ7whJ7SGWjEydQ0kiNfuiC3tJs1Jxax22QxD1nY6K176E74UI5
+	 Hs3gRGlfelzA89r9XimHvrAj+5Vr5k/YhXof4pGafgBBKn2oqL/r82pgHPpSQeds5Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795962219;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=DQ15AtfVKGQ9EJIzPUPNrPoz6SMo1xLhViplvhGfL6g=;
-	b=ceB9olcIdELTF7U5C0IKoEUQChfCAH9yvCDMbl/37oLDhuQHMVDNlJ8oqwhzzkIWpYnw
-	 78zMgibZ9dsA6GcqOJ8p95bf5nCCPS889rlhSrbmGrzKYgYAeEoR6gS7H71QiytjBA6DZ
-	 9ZUcuhocz81E4iV4wgVOKwAm06owt/pKUdfWE7LEi8vkPliQPMGa56bLVZeYFPkOE/QGh
-	 qbYpXkoFGbHkLwyqWaBQ1SeMrfqRnfcOIMJzs7bag3Br0vhH6mCPCyX5I1wrhSNkwPZdT
-	 F7ii1wY2zYTSh953VHs+nlVGXIe8kQ0SIdW5sQqEpUoSiDbU1jDgOSkW0dLOuwpyXrA==
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=yDeZmOz/qNr2dwaT6sqWo5p9dAyVGrPNyW35udTvtJw=;
+	b=gGnfqZIARWVPlt6yXDEJPBlh27Ws9KOKLRyO5w38/wi0el48TcbGD8OVxA4/IHrxYBwP
+	 n8xmvvbN+lvWUPQHf3TjOKb3Q0jhrhIFXgvxGmaQjvWgWVLTFaUp1mYljLdLd/MqDhk/L
+	 dCVE9IdbNlY0rZTaDLwx9ekZw2s5ogIoyjnr8cvtKi1Ckt4L8P2OI43/iDZTDZeX5MPac
+	 vaKsLtXeI/dPk6OPIFHTNH3aQlYuqAKRV4I0JKpZ4L/EwQA7seLPcbnWIQFIYNrSecr0w
+	 k4dtkmo+PIxD2/eGRjfWUH2LIte6EqOUghU/hQ9J/FwlnNMWHz+rpz5O0L19fwO6f1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mails.ucas.ac.cn;
 	spf=pass smtp.mailfrom=mails.ucas.ac.cn;
@@ -25,14 +25,14 @@ Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75FB4606A323
-	for <kvm@vger.kernel.org>; Sun, 29 Nov 2026 14:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75FB4606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CEA606A31C
+	for <kvm@vger.kernel.org>; Sun, 29 Nov 2026 14:23:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8CEA606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mails.ucas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.ucas.ac.cn
 Received: from k3-03 (unknown [159.226.43.8])
-	by APP-01 (Coremail) with SMTP id qwCowACnzvhNNQxromD3AQ--.42652S5;
-	Sun, 29 Nov 2026 22:23:15 +0800 (CST)
+	by APP-01 (Coremail) with SMTP id qwCowACnzvhNNQxromD3AQ--.42652S2;
+	Sun, 29 Nov 2026 22:23:10 +0800 (CST)
 From: Tan Chi <tanchi25@mails.ucas.ac.cn>
 To: anup@brainfault.org
 Cc: atish.patra@linux.dev,
@@ -44,12 +44,10 @@ Cc: atish.patra@linux.dev,
 	kvm-riscv@lists.infradead.org,
 	linux-riscv@lists.infradead.org,
 	Tan Chi <tanchi25@mails.ucas.ac.cn>
-Subject: [RFC PATCH 3/3] KVM: riscv: Selectively reclaim G-stage page tables on invalidation
-Date: Sun, 29 Nov 2026 22:22:52 +0800
-Message-ID: <20261129142252.171879-4-tanchi25@mails.ucas.ac.cn>
+Subject: [RFC PATCH 0/3] KVM: riscv: Reclaim unused G-stage page tables
+Date: Sun, 29 Nov 2026 22:22:49 +0800
+Message-ID: <20261129142252.171879-1-tanchi25@mails.ucas.ac.cn>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129142252.171879-1-tanchi25@mails.ucas.ac.cn>
-References: <20261129142252.171879-1-tanchi25@mails.ucas.ac.cn>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,115 +58,124 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qwCowACnzvhNNQxromD3AQ--.42652S5
-X-Coremail-Antispam: 1UD129KBjvJXoWxCFykAF1UZw43Xr13tF4xZwb_yoW5tr18pF
-	Z3Crnakr1rXrn3XF9rtF4kuFy8Cws8Gws8JrW5CFn5Aan0kw18Aw1v93s2kry5JFZ5Xay5
-	uF45ur18ur4jyaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUHj14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JrWl82xGYIkIc2
-	x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F4UJw
-	A2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAa
-	c4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzV
-	Aqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S
-	6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxw
-	ACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Xryl
-	42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJV
-	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
-	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F
-	4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY
-	6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUYPETDUUUU
+X-CM-TRANSID:qwCowACnzvhNNQxromD3AQ--.42652S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxWFy8AFW3Zw45CryUCr17Wrg_yoW5KrWrpF
+	WfGryaqws8tryfCrsrJw4qvr1rC3yrGrW5Jr13G3WkZ3ZxCw1jvryUKryxXFy5JrykJF1j
+	qr4qqas8uw4kCwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPj14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4U
+	JVWxJr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
+	CE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I
+	648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67
+	AK6ry5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAF
+	wI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc4
+	0Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AK
+	xVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr
+	1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjfUYXdjDUUU
+	U
 X-CM-SenderInfo: pwdquxrlsvqzpdlo2hpxfd2hldfou0/
 
-Unlike memslot removal, MMU notifier invalidation may be followed by
-accesses to the same guest physical addresses. Reclaiming page tables
-whenever they become empty may therefore lead to repeated allocation
-and freeing of page tables.
+The current G-stage unmap implementation retains unused page tables
+until the VM is destroyed.
 
-However, retaining empty page tables also requires subsequent
-invalidations to traverse them even when there are no mappings left
-to remove.
+This series introduces a recursive page table walker, similar to the
+arm64 stage-2 page table walker, as a basis for reclaiming unused
+G-stage page tables.
 
-Introduce the EMPTY reclamation mode to reclaim fully covered page
-table subtrees that contain no leaf mappings before unmapping, while
-retaining page tables whose leaf mappings are removed by the current
-walk.
+Different reclamation policies are used depending on the unmap context:
 
-Determine whether a page table can be reclaimed during the existing
-walk without an additional scan.
+- Memslot removal: reclaim fully covered page tables that are empty
+  after unmapping.
+- MMU notifier invalidation: reclaim fully covered page tables that
+  were already empty before unmapping.
+- I/O unmapping: keep the existing behavior, as the current use case
+  only unmaps individual IMSIC pages.
 
-A similar approach has been proposed for the x86 TDP MMU [1].
+A similar selective reclamation approach has been proposed for the
+x86 TDP MMU [1].
 
-To compare EMPTY and ALL, create a 1 GiB sparse mapping with one
-4 KiB mapping per 2 MiB of GPA space. Repeatedly invalidate the
-entire range and access only the hot region after each invalidation.
+Testing
+=======
 
-The number of L0 page table allocations across six hot-region
-remappings was:
+Tests were performed on a RISC-V KVM host running under QEMU TCG
+with 2 vCPUs and 2 GiB of memory.
 
-    Hot region       EMPTY       ALL
-    --------------------------------
-    10%                  0       306
-    50%                  0      1530
-    90%                  0      2760
+Performance
+-----------
 
-Both policies achieved the same page table memory usage after
-hot-region remapping in these tests, but EMPTY avoided repeated
-allocation of hot page tables.
+Each memslot_perf_test subtest was run in three interleaved
+baseline/patched pairs with the slot limit set to 32.
+
+The following table shows the mean time per iteration and the
+range of individual paired percentage changes.
+
+    Test                  Before       After    Change      Range
+    ----------------------------------------------------------------------
+    Map                 15.710 s    16.338 s    +4.00%   -2.32% to  +8.47%
+    Single-page unmap   11.664 s    12.006 s    +2.93%   -4.16% to  +8.04%
+    Chunked unmap       45.990 ms   45.299 ms   -1.50%   -2.37% to  -1.01%
+    Move active         15.414 ms   15.186 ms   -1.48%   -6.86% to  +1.50%
+    Move inactive       13.599 ms   12.688 ms   -6.70%  -12.57% to  -2.70%
+    RW                 169.537 s   172.291 s    +1.62%   -3.76% to  +5.73%
+
+Positive values indicate increased execution time. The RW subtest
+completed one iteration per run.
+
+Page table reclamation and the additional TLB synchronization
+required before freeing detached page tables introduce overhead
+that may affect performance in some workloads.
+
+Memory reclamation
+------------------
+
+With one 4 KiB mapping per 2 MiB of GPA space, memslot removal reduced
+G-stage page table memory usage from 2084 KiB to 32 KiB for a 1 GiB
+memslot, and from 16448 KiB to 32 KiB for an 8 GiB memslot.
+
+For a 1 GiB sparse mapping repeatedly invalidated and accessed again,
+the remaining page table memory usage was:
+
+    Hot region      Before       After    Reduction
+    ------------------------------------------------
+    10%            2084 KiB     240 KiB       88.5%
+    50%            2084 KiB    1060 KiB       49.1%
+    90%            2084 KiB    1876 KiB       10.0%
+
+Memory usage was measured with additional G-stage page table accounting.
+
+RFC notes
+------------------
+
+The mean single-page unmap time increased, although the results
+varied across runs. Obtaining consistent performance results under
+QEMU TCG has been difficult. I will try to address this issue in
+the next revision.
+
+To mitigate the single-page unmap overhead, the current implementation
+retains a separate leaf lookup path in kvm_riscv_gstage_unmap_range().
+Suggestions on reducing this overhead while sharing the recursive
+walker would be appreciated.
+
+Feedback on the reclamation policies and other aspects of the design
+is also very welcome.
 
 [1] https://lore.kernel.org/kvm/apVOV56MX4p4anIM@192.168.1.215/
 
-Signed-off-by: Tan Chi <tanchi25@mails.ucas.ac.cn>
----
- arch/riscv/include/asm/kvm_gstage.h | 2 ++
- arch/riscv/kvm/gstage.c             | 3 +++
- arch/riscv/kvm/mmu.c                | 2 +-
- 3 files changed, 6 insertions(+), 1 deletion(-)
+Tan Chi (3):
+  KVM: riscv: Introduce a recursive G-stage unmap walker
+  KVM: riscv: Reclaim G-stage page tables on memslot removal
+  KVM: riscv: Selectively reclaim G-stage page tables on invalidation
 
-diff --git a/arch/riscv/include/asm/kvm_gstage.h b/arch/riscv/include/asm/kvm_gstage.h
-index 97fc376ecebe..ffc14b2842b0 100644
---- a/arch/riscv/include/asm/kvm_gstage.h
-+++ b/arch/riscv/include/asm/kvm_gstage.h
-@@ -11,10 +11,12 @@
- 
- /*
-  * NONE: Do not reclaim page tables.
-+ * EMPTY: Reclaim fully covered tables that were already empty.
-  * ALL: Reclaim fully covered tables that become empty after unmapping.
-  */
- enum kvm_gstage_reclaim_mode {
- 	KVM_GSTAGE_RECLAIM_NONE,
-+	KVM_GSTAGE_RECLAIM_EMPTY,
- 	KVM_GSTAGE_RECLAIM_ALL,
- };
- 
-diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
-index c8b8297b6610..25f1bfae157f 100644
---- a/arch/riscv/kvm/gstage.c
-+++ b/arch/riscv/kvm/gstage.c
-@@ -500,6 +500,9 @@ static int gstage_unmap_walk(struct kvm_gstage *gstage,
- 		if (!pte_val(pte)) {
- 			*addr = ALIGN(*addr + 1, page_size);
- 		} else if (gstage_pte_leaf(pte)) {
-+			if (reclaim_mode == KVM_GSTAGE_RECLAIM_EMPTY)
-+				reclaimable = false;
-+
- 			if (IS_ALIGNED(*addr, page_size) && end - *addr >= page_size) {
- 				*flush |= kvm_riscv_gstage_op_pte(gstage, *addr, ptep,
- 								level, GSTAGE_OP_CLEAR);
-diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
-index 9653a7c1e7cd..44ad0515e7b8 100644
---- a/arch/riscv/kvm/mmu.c
-+++ b/arch/riscv/kvm/mmu.c
-@@ -344,7 +344,7 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
- 	kvm_riscv_gstage_init(&gstage, kvm);
- 	flush = kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHIFT,
- 					     (range->end - range->start) << PAGE_SHIFT,
--					     range->may_block, KVM_GSTAGE_RECLAIM_NONE);
-+					     range->may_block, KVM_GSTAGE_RECLAIM_EMPTY);
- 	if (flush)
- 		kvm_flush_remote_tlbs_range(kvm, range->start,
- 					    range->end - range->start);
+ arch/riscv/include/asm/kvm_gstage.h |  14 ++-
+ arch/riscv/kvm/gstage.c             | 180 ++++++++++++++++++++++++----
+ arch/riscv/kvm/mmu.c                |   8 +-
+ 3 files changed, 174 insertions(+), 28 deletions(-)
+
+
+base-commit: bc069e58fa1c1da46f7601840f2079a381370893
 -- 
 2.53.0
 
