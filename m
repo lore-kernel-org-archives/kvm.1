@@ -1,70 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.90.104.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795895049;
-	b=5aChCFMQry2pjvMfQWaaGckkXZOQcmuQ8RlKcCL8cWvABqrS27ySGmBL1DlGH2xs3RLI
-	 7jM84HmgD6DVrU6p/4NEsXm2l8x2+6+pFGgZhAwC1PKUPRQV418G9NOy2+ViqogQFR/kt
-	 /EWgM9c6gm+NBt+y5HEJnppUIOwgAdw2JnMjh/w+XGiZYxmsui2HSGkwgPI4x8I+alS7v
-	 dHxdlefFFbue2JQ70oPypeDnLHR5pJqXPiQlD7I1ijqWWaDl3fDd5XTIfk2YWAvQZegP5
-	 J6QQFOm78G4FL6dz4MkaponG/1pbkyz3/etf2JC5dS2TopicAV7z11K8oKlQq4MtC7g==
+	t=1795928768;
+	b=IgRH5SvtgednD6orOm4zgVdK+dP+mWK/D3bEZdlNyTLiLMyJEN/sdzABGDHs52f+RsPj
+	 iwSqFmZF8fvrV9TZriykPrwHSuqZaRCq2vcFdG9ae4h9wT0yPplQCu/zr/Jwu6wiqNo3o
+	 FbEACyRkyp8v1PVpYRUk+jP5bCxY11NR9qKAoY0CXQsNxVUggv8gJshe82O/N+ERKy7wE
+	 Fbgbd4aaSfxkbQv28Hx8ktNkm6cVvMhWUNb1K8oMJFcWzuSZApeyofCGodtJPbkhqWc+F
+	 lIjPfOq/G5MJhBw9aaW8mi6anYD5192/jSC7frDEWvP0UCVdRkwhA5XPIpyhmTMLCjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795895049;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=ziqaSW7s/T3WAwT7Mz/j7jHhExcw1/jQm85lHkw0d7M=;
-	b=raib//lEmwex0ps2w6BvCwaQxJ0Iq7D1kT4w/xeV/uI67x+xQBfW8ttu4H77HEyaiNqQ
-	 GPkyKjXtdIsd6/BTMPXHzcOLeo+jCv5j6b0OaD52GSANiro4VpUvn86/ZHDj+PlCR0ehS
-	 K+sX2R5i8/JPyMhlQgVZNjIbvLn4OrQrKvtLxD+J+xA1rb4Vt8wdZX665WDKXa+XF1vCf
-	 weBlxqg1P1oVBXTrkkrhuv7c/hlnOGq0t+D6fYOFjpuEQ9+e5lbY0aWl8utpaO2+fftBD
-	 tg+GdDSArtq+q4YhrmFjxwZ2/60AiInp03811h+dhPf3zpaUrtyvb1yEPeHv6N1A4gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795928768;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7mrJ+TdMdK0gcrljimlLxwwgrPF439AYLKoPKyyMQRs=;
+	b=w98IfQK0d2VHoN7iXXkEXp0zMNLuuIqjiMsbEZiJrGdTiV1I8m2WWN4fLKM6oqUmEEVJ
+	 aSeBLO/RYIY5DBqaHyAyInbLZ7PhUkVI5hZGg5Bp4TbEnFCczZsNpxhYdIxYVlZNTjo6N
+	 HE1W7z3olb8xKvQu4mMe1ZCkM6kCgig01c3kdvACrEOAlk2zyBc78z9htcLKrYaToMznT
+	 2QlEW6EYI5fe0u5qQ10uPTbrW1vBWiulir48YLaGDldRB0LYRgVxWC7bszVijfTsEAMFc
+	 n9FJcBJgs5oSNXDf7JRgC0i7gL0ZlNyF9gu3XdaeTTMa+QjALYVnE+oxSNuEWyHZitQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b="YZ6O+M0/";
-	arc=none smtp.remote-ip=47.90.104.110
-Received: from aliyun-sdnproxy-3.icoremail.net (aliyun-cloud.icoremail.net [47.90.104.110])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B311606A31C
-	for <kvm@vger.kernel.org>; Sat, 28 Nov 2026 19:44:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B311606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MS3DBnAX;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B441B606A31C
+	for <kvm@vger.kernel.org>; Sun, 29 Nov 2026 05:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B441B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YZ6O+M0/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MS3DBnAX
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f07a960666so70230705ad.1
+        for <kvm@vger.kernel.org>; Sat, 28 Nov 2026 21:06:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=ziqaSW7s/T3WAwT7Mz/j7jHhExcw1/jQm8
-	5lHkw0d7M=; b=YZ6O+M0/3vLvECrf5XI2UODGtb/0+1OGgYnLE8aE2jxPH1/tal
-	wXhpqefuLLu4uk38EAPedz1pESEBYuBG4Hf1osZxhKZWSQXivbmmMNVye0ZuToo2
-	RapveXBmwXvxjhVXCbZ8Eu6HL79+g7Mof0EwmQhB2hfMVTlXdhvgbpICg=
-Received: from ubuntu (unknown [183.173.19.62])
-	by web4 (Coremail) with SMTP id ywQGZQCXUwHGLgtrS1lmAg--.25996S17;
-	Sun, 29 Nov 2026 03:43:16 +0800 (CST)
-From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
-To: qemu-devel@nongnu.org
-Cc: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>,
-	qemu-arm@nongnu.org,
-	qemu-block@nongnu.org,
-	kvm@vger.kernel.org,
-	Peter Maydell <peter.maydell@linaro.org>,
-	Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Alistair Francis <alistair@alistair23.me>,
-	Kevin Wolf <kwolf@redhat.com>,
-	Hanna Reitz <hreitz@redhat.com>,
-	Kuan-Wei Chiu <visitorckw@gmail.com>,
-	=?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
-	Chao Liu <chao.liu@processmission.com>,
+        d=gmail.com; s=20260707; t=1795928767; x=1796533567; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7mrJ+TdMdK0gcrljimlLxwwgrPF439AYLKoPKyyMQRs=;
+        b=MS3DBnAXxNkEbW++9/cMoRgXs0lV3/pYBBaw8RO43qye1fBpM235FWCxBGfEmWe4LW
+         jsZ6sMrL6rdHQRRNKRWnBWfUYNr5piwbr7zGzR/rljLRAzD6wJMss14e+L9Fm6PoqdI3
+         jKY39ihrbNcZri0/b1KB6LkYxecqkZ9yuwFq7oisHCpFpdWUjSJ+6NKN+TDO0jkEqLwu
+         wbS38OeCDeMuL2u/or86FqevXSrnvEigzrqbQ2Wpt6pcsDmSfFX/tolfePe+V5Lgocvn
+         bUt4XrnozY/TeGbP4w7Deh5M7t5ZWaEMGkmG9xP6UQ+tlesLD5y52BfZjGMS+sVjU+qh
+         EpWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795928767; x=1796533567;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7mrJ+TdMdK0gcrljimlLxwwgrPF439AYLKoPKyyMQRs=;
+        b=F1C7zaZGTAUU9R0dvoFe1NkFghYZ/lNHdtAy0ot1uckqssQpsDAOTFKq9jQ1tGC4HD
+         kXsX4Vtt+PfYHX22raLbpKL5WiiQ/yp7pIDlHaLLaTF0qEX2/dUffdGSO6MjjfjtwVXM
+         1aNmU4DYgyqpKrIsGqvhYbjv3LcMA8wX+mgeO0Tp6vdnsKIlwg2xNqJLse6HHXhvSmhY
+         qyzDUD5SWMfnYQ3WkjscyKJoZr8d+T3I+2VlUgAYERdzSDucuLsts01KnGJ6GvnrsHRz
+         w7qkUT1EMXm27wKUQWRdMq8oqQxHKlxeSWsA2gNqbC/MPBl576GSDRauRy8brKuYWB2c
+         xOhw==
+X-Forwarded-Encrypted: i=1; AL+hErHx7sWx0gK/olQ72/K8LE9DuoBqajISWUKgydCvJCyGvroVGrCaEFxz0p0jmg855nZkfGw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Bsj4bhE4KZixWiIXdkpWYWtS6jM7EAFke21Xsx46abfKq8SUv
+	huezXfzNfktaRNHKyIEf1UwA4CrlmW5ZK794x9cUYsLa+QIdPTmYt+I/
+X-Gm-Gg: AZFdTZfPNQOf8YunjbXCnIDa0ChosfP4wAhi2cnaDXhp07NlW3WphPg9fPgPnHtvBGu
+	s/CLAGDodpV1jb7DO/HlIE+Iu9U0MAfablu3b6v1sMkc3su1K9BmzLI225xkeZm9gHc4D6ly8hL
+	gjeGPY9x2yl0dYf28sPBeS5XYR2h5Nwbm68FzmNd6vZxY6UvGjGhXPgKDYwD+Y4dQrOdRLYrEgB
+	OaAWo9XMk2Df6e3jGkxJoWwxg9V4XgZeVRA4AZ+dN/mcabMVo0c5WJvHHc30qDvPPy3swR62mzW
+	Qws9GxriRsNgS5X81ecEJE/Agdbq2HIsUXM244EO2Q77VmMq6GRKlAe6umXpxwi9OImQE65Cs9S
+	RLz5LJhJjbl9G3A+U9FlKyvE+82s7QgXLOuprxjRXfNOIHfdE5q/6n5VuRTr2yzmzHemh1ykBPP
+	kV58AMAD4OVUTT+auxjKrcrIW0rQKFJsGPyALLhAjQZ2t97MFPai3m2n2POpWMLm9ZVgjRZQC3Q
+	5sw5egs4gE29s3fSyZhu5XEqkhNn0f6/ikl/uXLY8broVLsPEzoU5pIOp9pTFPDn5uSGsVbew+8
+	DMxRZ1NNarphHcaRPQJTaaR15wWaJy4=
+X-Received: by 2002:a17:903:1c2:b0:2f0:5bc6:6bc8 with SMTP id d9443c01a7336-2f05bc66da3mr280864505ad.25.1795928766960;
+        Sat, 28 Nov 2026 21:06:06 -0800 (PST)
+Received: from phi.nguyendp ([116.86.30.120])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f15663fsm143032385ad.76.2026.11.28.21.06.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 21:06:06 -0800 (PST)
+From: Nguyen Dinh Phi <phind.uet@gmail.com>
+To: Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
-	bin.meng@processmission.com,
-	tangtao1634@phytium.com.cn
-Subject: [PATCH v2 15/20] hw/arm/rk3588: wire up the SCMI server
-Date: Sun, 29 Nov 2026 03:42:54 +0800
-Message-ID: <e17784a34bb764356b97d2837cefb650ff175abc.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Asias He <asias@redhat.com>
+Cc: Nguyen Dinh Phi <phind.uet@gmail.com>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org
+Subject: [PATCH net v2] vhost/vsock: annotate lockless accesses to guest_cid
+Date: Sun, 29 Nov 2026 13:05:12 +0800
+Message-ID: <20261129050514.1278990-1-phind.uet@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
-References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -75,114 +103,87 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQCXUwHGLgtrS1lmAg--.25996S17
-X-Coremail-Antispam: 1UD129KBjvJXoWxXF18ur4rWr4DXF4UCrW8tFb_yoW5ArW5pF
-	48Zr45XrWkGay7AwsIvr1Sgr43Ja1kWryrt3yfZr9YyFy3tr1Yyr4j9w4YkayIqrZFqw1U
-	ZrWqqF4YgF47XF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUHq14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYI
-	kIc2x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2
-	z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F
-	4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26F4U
-	JVW0owAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFc
-	xC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_
-	Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2
-	IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCY02Avz4vE
-	14v_WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14
-	v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkG
-	c2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI
-	0_Gr1j6F4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_
-	Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0pR0_M
-	-UUUUU=
-X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
 
-From: Chao Liu <chao.liu@processmission.com>
+vhost_vsock.guest_cid is written by vhost_vsock_set_cid() under
+vhost_vsock_mutex, but it is also read without that mutex in
+vhost_vsock_handle_tx_kick(), and vhost_vsock_get().
 
-Instantiate the SCMI server in the RK3588 SoC and map its shared memory
-at the address reserved by the RK3588 device tree.  The shared memory
-is overlaid on RAM so the guest can use it while the rest of the low
-memory map is unchanged.
+KCSAN will report data-race if we issue VHOST_VSOCK_SET_GUEST_CID
+ioctl while the device has TX traffic. For example:
 
-Signed-off-by: Chao Liu <chao.liu@processmission.com>
-Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+  write to 0xffff88810f1596ac of 4 bytes by task 7914 on cpu 1:
+   vhost_vsock_dev_ioctl+0x25f/0x720
+   __x64_sys_ioctl+0xc2/0x110
+   x64_sys_call+0x299/0x20a0
+   do_syscall_64+0xc9/0x510
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+
+  read to 0xffff88810f1596ac of 4 bytes by task 7910 on cpu 3:
+   vhost_vsock_handle_tx_kick+0x41b/0x740
+   vhost_run_work_list+0x97/0xc0
+   vhost_task_fn+0x98/0x1f0
+   ret_from_fork+0x2e2/0x3c0
+   ret_from_fork_asm+0x1a/0x30
+
+  value changed: 0x0000004d -> 0x00000032
+
+This is a concurrent data race under the Linux kernel memory model, as
+guest_cid can change while lockless readers access it. It does not cause
+incorrect behavior, though: each reader loads the CID once and works
+safely with either the old or the new value, making the outcome
+equivalent to the read occurring just before or just after the ioctl.
+
+Annotate the store with WRITE_ONCE() and the two lockless loads with
+READ_ONCE(). This also guards against compiler re-fetching or tearing 
+if the surrounding code is refactored in the future. 
+
+Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
+Signed-off-by: Nguyen Dinh Phi <phind.uet@gmail.com>
 ---
- hw/arm/rk3588.c         | 22 ++++++++++++++++++++++
- include/hw/arm/rk3588.h |  1 +
- 2 files changed, 23 insertions(+)
+Changes in v2:
+- Document that READ_ONCE()/WRITE_ONCE() are preferred over data_race()
+  to guard against problems if the code is refactored.
+- Add a comment at the store in vhost_vsock_set_cid().
+v1: https://lore.kernel.org/netdev/20261117164916.2332953-1-phind.uet@gmail.com/
 
-diff --git a/hw/arm/rk3588.c b/hw/arm/rk3588.c
-index 2319c54c76..f4ebb59d36 100644
---- a/hw/arm/rk3588.c
-+++ b/hw/arm/rk3588.c
-@@ -19,6 +19,7 @@
- #include "hw/core/qdev-properties.h"
- #include "hw/core/sysbus.h"
- #include "hw/cpu/cluster.h"
-+#include "hw/misc/rk3588-scmci.h"
- #include "hw/misc/unimp.h"
- #include "hw/timer/rockchip-hptimer.h"
- #include "migration/vmstate.h"
-@@ -29,6 +30,7 @@
- #define RK3588_MPIDR_AFF0_PER_AFF1   (1)
+ drivers/vhost/vsock.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+index 3de1f1920717..03a3b833640d 100644
+--- a/drivers/vhost/vsock.c
++++ b/drivers/vhost/vsock.c
+@@ -78,7 +78,7 @@ static struct vhost_vsock *vhost_vsock_get(u32 guest_cid, struct net *net)
  
- #define RK3588_CNTFRQ                24000000
-+#define RK3588_SCMI_SHMEM_BASE       0x0010f000
- #define RK3588_SFC_SPI               206
- #define RK3588_GIC_NUM_IRQS          512
+ 	hash_for_each_possible_rcu(vhost_vsock_hash, vsock, hash, guest_cid,
+ 				   lockdep_is_held(&vhost_vsock_mutex)) {
+-		u32 other_cid = vsock->guest_cid;
++		u32 other_cid = READ_ONCE(vsock->guest_cid);
  
-@@ -253,6 +255,21 @@ static bool rk3588_soc_create_sfc(RK3588SoCState *s, Error **errp)
-     return true;
- }
+ 		/* Skip instances that have no CID yet */
+ 		if (other_cid == 0)
+@@ -572,7 +572,7 @@ static void vhost_vsock_handle_tx_kick(struct vhost_work *work)
+ 		hdr = virtio_vsock_hdr(skb);
  
-+static bool rk3588_soc_create_scmi(RK3588SoCState *s, Error **errp)
-+{
-+    SysBusDevice *scmi = SYS_BUS_DEVICE(s->scmi);
-+
-+    if (!sysbus_realize(scmi, errp)) {
-+        return false;
-+    }
-+
-+    memory_region_add_subregion_overlap(s->memory,
-+        RK3588_SCMI_SHMEM_BASE,
-+        sysbus_mmio_get_region(scmi, 0), 1);
-+
-+    return true;
-+}
-+
- static bool rk3588_soc_create_uart(RK3588SoCState *s, Error **errp)
- {
-     for (unsigned int i = RK3588_FIRST_UART; i < RK3588_NUM_UARTS; i++) {
-@@ -329,6 +346,7 @@ static void rk3588_soc_realize(DeviceState *dev, Error **errp)
-         !rk3588_soc_create_cru(s, errp) ||
-         !rk3588_soc_create_otp(s, errp) ||
-         !rk3588_soc_create_sfc(s, errp) ||
-+        !rk3588_soc_create_scmi(s, errp) ||
-         !rk3588_soc_create_uart(s, errp) ||
-         !rk3588_soc_create_hptimer(s, errp)) {
-         return;
-@@ -388,6 +406,10 @@ static void rk3588_soc_instance_init(Object *obj)
-     object_property_add_child(obj, "sfc", OBJECT(s->sfc));
-     object_unref(OBJECT(s->sfc));
+ 		/* Only accept correctly addressed packets */
+-		if (le64_to_cpu(hdr->src_cid) == vsock->guest_cid &&
++		if (le64_to_cpu(hdr->src_cid) == READ_ONCE(vsock->guest_cid) &&
+ 		    le64_to_cpu(hdr->dst_cid) ==
+ 		    vhost_transport_get_local_cid())
+ 			virtio_transport_recv_pkt(&vhost_transport, skb,
+@@ -859,7 +859,11 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+ 	if (vsock->guest_cid)
+ 		hash_del_rcu(&vsock->hash);
  
-+    s->scmi = qdev_new(TYPE_RK3588_SCMCI);
-+    object_property_add_child(obj, "scmi", OBJECT(s->scmi));
-+    object_unref(OBJECT(s->scmi));
-+
-     s->hptimer = qdev_new(TYPE_ROCKCHIP_HPTIMER);
-     object_property_add_child(obj, "hptimer", OBJECT(s->hptimer));
-     object_unref(OBJECT(s->hptimer));
-diff --git a/include/hw/arm/rk3588.h b/include/hw/arm/rk3588.h
-index 1304c11598..f85242f464 100644
---- a/include/hw/arm/rk3588.h
-+++ b/include/hw/arm/rk3588.h
-@@ -55,6 +55,7 @@ struct RK3588SoCState {
-     DeviceState *cru;
-     DeviceState *otp;
-     DeviceState *sfc;
-+    DeviceState *scmi;
-     MemoryRegion *memory;
-     MemoryRegion sram;
-     DeviceState *hptimer;
+-	vsock->guest_cid = guest_cid;
++	/* Read locklessly by vhost_vsock_get() and the TX kick handler, keep
++	 * both sides marked so a reader can't tear or re-fetch it if the code
++	 * is refactored.
++	 */
++	WRITE_ONCE(vsock->guest_cid, guest_cid);
+ 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
+ 	mutex_unlock(&vhost_vsock_mutex);
+ 
 -- 
 2.53.0
 
