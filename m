@@ -1,70 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059456;
-	b=xumnt4erWLKSsa5O9QEFCM7pL2gkkiwd16tkF9YYw4o+WU3FZ4yd+Yt6nk67pERf4S0L
-	 +MfB94kRt6Jd+7VXTzWJLNynDsme2zPwyg4ldi768IiPjmjWSMPmcvDYqYWCsbiKGDWHi
-	 mtJ2SMfbrj9hKr24XlvX1bGJSECfvcAoNwmTkC8XQ8lDmwbUUlq1B6UtUHjuscoey+LLV
-	 BaKYP9gwy15VDIYNeTbIshX5pRADt6R9hOk4Y+/vWkY6aRm/grtuoJwTacdDBUUTaRFL7
-	 PVWSCGr64aAXXZ1FtMJgoklzaX4icJH/P7PoQAequplYIfydRro2sISiA9dwsUWSflg==
+	t=1796060433;
+	b=FOsLi3uEo3mKGb+ggztrhLBvrEm6HkepPDc4av0xAgJXEyFRLwjsVauVRrkK7U/hg8CZ
+	 7+owGQcOV9CGJYV+YHGamXXWFxPClXlc+dWzSK8TVeSEDxKFc04yXSIrXgyDYrexawf1t
+	 U2oWpxn05c8biQLvbUCqc97zJKYHuygDNkVbFFjbxkMQ9Oc9TtSxcgfyesnfmNa2dNWZZ
+	 2zGroMFEt72do73WnetLk8EZjFoZ74C96xm6kJtxHBxPas8OURck8blyQjcJ5fmNcvJBo
+	 lgfFVuSAN6UAVANQ3QrKI5UJMmaCsLp53vTN+aoFLWczXIahT0mlQimW7WBbYE14+7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059456;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Xa20c5T9nf9bBeXM2nt5uKtrgfrQ+RAtPE5zHHiRw9Y=;
-	b=sN5c8c9S9zEfnvqEt+tjaItHfaE52kLsmrt2vRodOQFSHo6AQMG5hK+4IqDXhnypA32Q
-	 xh6fobIPgTJ2Oh5A3V72JICwv+QPdbEbva1NAzWjfES9YbMpnt0z7CiI7c3c4t8kFBcDl
-	 P5iYYPOQf1lkugtlq6OCpBDR5N9iMr3e2tO7fPttNfRnGdDbNZFRQcvNchU5TxHSqh0DI
-	 r5n2affwaodEcqdK77ofoiXVOeXMNMwYcuJbrfk4iq3XyOfwsv2T9A54ZFEV/esgboFNY
-	 Z2WBQCXsrtf8HhiwESxmJ5vS+q+NB2y8sRlCTNq8PAPuuwNUKLyq31//hNvPpEIgTqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060433;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
+	b=MvRWqFtIF/pNYXe3v85z7ftvKsXplIQEozik3T9DiGRaYGdQAdXQN2te3qekV+qKDnut
+	 AWSQ7owsab9gU6g7/eJMowi6RB88WSAUDJRR3qzpxHZr5fkX6JeLbTMge6+cls4n/CveO
+	 yPn6GRiziUDaKKvVOW5ScdRTct0aVcASgh7TCvk7Fk5rlfkYJTwK0X3n+laeWE9zPLuJz
+	 h+6x1KsVS0j0e3X00uehLTU0NyvoDC0ewV7mcxpFTEmj/JDYWJR63dEP0/1yG6i9EvYoR
+	 +tLzqxI2EtTIHN4zRBjcHVG4Q0IF8AbXUWp4/B2n/ruswSj5fyW57YBt8duICafmqRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IwcX6f8Z;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59BB4606A325;
-	Mon, 30 Nov 2026 17:24:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59BB4606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Syie7fdZ;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BA6606A320
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 17:40:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0BA6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IwcX6f8Z
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0418F1595;
-	Mon, 30 Nov 2026 09:24:13 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id ABFBE3F86F;
-	Mon, 30 Nov 2026 09:24:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796059455; bh=5biLJy+lf0JqGAy0dg5z3SIifkK/WhlUbq8XaVClyqA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=IwcX6f8Z/iDRwq1rLZMQJilsZJzUbUr6Cu+D3so/99CnBnsPSbQpzcLCsHt7SHxin
-	 sys7bF1AR0EUTCZOVy72QRX2s1q02a2/MZt/fWbJ4kl3AC6ZpAzjHTHVeQTWvEXACV
-	 8B5jyg70mOnqMzuRKeVrR5FBytikjmgSGlZd5Ggg=
-Date: Mon, 30 Nov 2026 17:24:08 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Arnd Bergmann <arnd@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, Arnd Bergmann <arnd@arndb.de>,
-	apais@microsoft.com,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>, hargar@linux.microsoft.com,
-	Joey Gouly <joey.gouly@arm.com>, Marc Zyngier <maz@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Navneet Singh <navneetsingh@microsoft.com>,
-	Oliver Upton <oupton@kernel.org>, rlmenge@gmail.com,
-	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Sven Schnelle <sven@linux.ibm.com>, Will Deacon <will@kernel.org>,
-	Yicong Yang <yangyicong@hisilicon.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Zhou Wang <wangzhou1@hisilicon.com>, kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] arm64: dynamically enable st64bv0 for SVA
-Message-ID: <aw2xOFFqAXsx_Nqd@arm.com>
-References: <20261126155339.1349218-1-arnd@kernel.org>
- <20261126155339.1349218-2-arnd@kernel.org>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Syie7fdZ
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so102545685e9.1
+        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 09:40:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796060431; x=1796665231; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
+        b=Syie7fdZs2DAGj0nqhx4DJJTCQzhFkUlHTZuXy8fy6XiDtX3H/J1ETFz2iZHOdWQ14
+         KcVIalbpAUT1w8sWZI5JkHWV7ulUC4oRsjPBuz+ojQTNEl9KI6PsMnh7FlD2E+LiHG+a
+         NqInz3WBUzlsxtctY6+fIlnUOc3PTcQ3p5RgSigbDHIj8Xwls67F+YycGsSK75JaENny
+         TzOO2wA7/6n3ytf5x1k+ZgLXnTrk7ZRmWGn7PxMUwJEWBAGS9nO43cHJhwxOfAOQ1DqY
+         LTIDDa81B2zXc6RHbB5Syud+8zEDHX4u4STS0U/T75OF0aszmANtPjjZzb9EceAP1PTM
+         uXAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796060431; x=1796665231;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
+        b=VS6rmveqwPPibW2Hmpr9ZomQLnIcuVOJ5sxKawqa9mhqo68RzioYEOJzJQdvwgRhde
+         /2pggPICnw+jlx5pI7ykEZlywoFPN3xSUykl2CO3AM8XytJDtxyKyHn5Xawsxdvt3r4w
+         DnbTX/rlqhWqZi6POql4weo/fQ/hPptO+tGig/c9Rjk2DNm3HyBcmfpimGwEeQ1y5ttf
+         2PYVdrqwFP79dg5KKKoBQaV3R4vU6DXv2tCCZx6eXZY0GaK+vMeSwY/8NYYyWe2tirii
+         ltJq6t+MkygibzhAOR2qTNi97VEI7jS+H0sbhZJ/EZWznknZG2xatvdydwnLnX6Lp1Du
+         ftlA==
+X-Forwarded-Encrypted: i=1; AL+hErH1FP5mmoCIlgnBFFz6HLUyT5iy5H82W8+yQZka5U/QHMovMoBGFiPDAAPrL3ilfAS7aeU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/K8POR+Dj9V5RSwdCaIQRNRUQpGpY9gVDhRAN21LJLrqa3CbRM
+	7W+rL6uF4xF2/d/yeN8SoSwKTy6+dT+ypkAhkacoZffwbUtzomNNFLr02baCtZpuER8=
+X-Gm-Gg: AZFdTZfZYvPZXg5QCoV8x5Xb/HYv6i9jeQEuyAOCNy9wakU3tb0DhJDZrJe6R/XHiQF
+	PJdEonqdfHUCH1N08SyYgdK4ZCeXi6+kbWEgJbggnalt/hMzTRRbcBqA230jSOTwjp1HPtvLaok
+	wCXaSAyxOFKJfcLU0UPj62xDq0ykMoeeSTjdqBHlJEftpy7TH84PPFhYRz34X7FnfkROwqv4pJ+
+	4Cm+mIWNhiaaWqJMCvcwprbIZNjnZFOsu7sYQJIbpIGW8x7ic2rpeC+wnDCpNji+1jq0U/D1YTF
+	zNXPm0RxS6oDyCSP5SD/nzMFYz5JRUGQuhuzK8UaxXDoNono6bAfIvyo30EnS2C8ZqQscC6MdJu
+	ytM0y7uKdBbW7FBa0ekk8YtAPtAOfy0xeJUkI9bGEvBoKkURDJWkjhicYc2uab5g1PXh/lJ7MgS
+	NZ/781MlgCBEDzJW88tOBcwrtc9U7Nd6jeMqYWCY+WeU1Ymj7ZS7CDvKx5Mk2fSDja2umFr3Jfu
+	5wahBttKqB2n/BEsR/CjBvLEl290dyPnL78v++gO+MXqHG/Ulu+aA0vwq1BKJlnk53h4ZS+b7qQ
+	vgvabpGZdJCmZxuFfIPqsyatShFdcWXS7rWTwJAUqDZ9MOO3dZBqVs88RtAV/1I8ev3IWuDe3LN
+	8TO5SNfAOirMApe92
+X-Received: by 2002:a05:600c:b85:b0:4a1:f720:74cd with SMTP id 5b1f17b1804b1-4bb8892ca5amr686724355e9.24.1796060431046;
+        Mon, 30 Nov 2026 09:40:31 -0800 (PST)
+Received: from localhost (p200300f65f125a08442a8896ffafbf0f.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:442a:8896:ffaf:bf0f])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb884b39b6sm879800775e9.12.2026.11.30.09.40.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 09:40:30 -0800 (PST)
+Date: Mon, 30 Nov 2026 18:40:29 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, kvm@vger.kernel.org, 
+	virtualization@lists.linux-foundation.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	david@kernel.org, elb12345@hotmail.co.uk, eperezma@redhat.com, francesco@valla.it, 
+	gubin@cmss.chinamobile.com, jasowangio@gmail.com, jhubbard@nvidia.com, 
+	karthiproffesional@gmail.com, michael.christie@oracle.com, oss.patchbox@gmail.com, 
+	sashiko-bot@kernel.org, shakeel.butt@linux.dev, shunsheng1218@gmail.com, 
+	stjepan.poljak@gmail.com, syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com, 
+	virtualization@lists.linux.dev, yigejiang86@gmail.com, zhaimingbing@cmss.chinamobile.com, 
+	zhaoguohan@kylinos.cn
+Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
+Message-ID: <aw20CBoztBUHo2O-@monoceros>
+References: <20261130105008-mutt-send-email-mst@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -74,178 +104,50 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vh3zhuhpbt7durcn"
 Content-Disposition: inline
-In-Reply-To: <20261126155339.1349218-2-arnd@kernel.org>
+In-Reply-To: <20261130105008-mutt-send-email-mst@kernel.org>
 
-Hi Arnd,
 
-(BTW, you dropped all cc from the cover letter in subsequent patches,
-re-adding them; forgot --cc-cover?)
+--vh3zhuhpbt7durcn
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
+MIME-Version: 1.0
 
-On Thu, Nov 26, 2026 at 04:53:37PM +0100, Arnd Bergmann wrote:
-> diff --git a/arch/arm64/include/asm/el2_setup.h b/arch/arm64/include/asm/el2_setup.h
-> index 12a500181291..56b4b68407a9 100644
-> --- a/arch/arm64/include/asm/el2_setup.h
-> +++ b/arch/arm64/include/asm/el2_setup.h
-> @@ -93,6 +93,9 @@
->  	cmp	x1, #ID_AA64ISAR1_EL1_LS64_LS64_V
->  	b.lt	.Lset_hcrx_\@
->  	orr	x0, x0, #HCRX_EL2_EnASR
-> +	cmp	x1, #ID_AA64ISAR1_EL1_LS64_LS64_ACCDATA
-> +	b.lt	.Lset_hcrx_\@
-> +	orr	x0, x0, #HCRX_EL2_EnAS0
+Hello,
 
-As reported by Siddharth (and Sashiko), we need to disable the
-ACCDATA_EL1 fine-grained traps (HFG{R,W}TR_EL2.nACCDATA_EL1) in
-__init_el2_fgt, similar to the existing PIE/POE/GCS blocks. Otherwise on
-an nVHE/pKVM host the ACCDATA_EL1 write in try_enable_st64bv0() traps to
-EL2 and hits the BUG() in handle_trap(). We should also add a note in
-booting.rst for cases where the kernel is entered at EL1 (HCRX_EL2.EnAS0
-and the nACCDATA_EL1 bits).
+On Mon, Nov 30, 2026 at 10:50:08AM -0500, Michael S. Tsirkin wrote:
+> Sadly, a bunch of issues still left. Working on testing and merging.
+> Notably vduse is still borken, and v3 of a fix just landed in my
+> inbox today (/facepalm). Doesn't seem prudent to rush it in, though.
+> [...]
+> Uwe Kleine-K=F6nig (The Capable Hub) (1):
+>       virtio-pci: Drop inclusion of <linux/mod_devicetable.h>
 
-> diff --git a/arch/arm64/include/asm/mmu_context.h b/arch/arm64/include/asm/mmu_context.h
-> index 803b68758152..1eb171cd546e 100644
-> --- a/arch/arm64/include/asm/mmu_context.h
-> +++ b/arch/arm64/include/asm/mmu_context.h
-> @@ -16,6 +16,7 @@
->  #include <linux/mm_types.h>
->  #include <linux/pgtable.h>
->  #include <linux/pkeys.h>
-> +#include <linux/iommu.h>
->  
->  #include <asm/cacheflush.h>
->  #include <asm/cpufeature.h>
-> @@ -247,6 +248,20 @@ static inline void __switch_mm(struct mm_struct *next)
->  	check_and_switch_context(next);
->  }
->  
-> +/* switch to PASID if new task has enabled st64bv0 */
-> +static inline void switch_iommu_mm(struct mm_struct *mm, struct task_struct *tsk)
-> +{
-> +	u32 pasid;
-> +
-> +	if (!IS_ENABLED(CONFIG_IOMMU_SVA) ||
-> +	    !(tsk->thread.sctlr_user & SCTLR_EL1_EnAS0))
-> +		return;
-> +
-> +	pasid = mm_get_enqcmd_pasid(mm);
-> +	if (pasid != IOMMU_PASID_INVALID)
-> +		write_sysreg_s(pasid, SYS_ACCDATA_EL1);
-> +}
-> +
->  static inline void
->  switch_mm(struct mm_struct *prev, struct mm_struct *next,
->  	  struct task_struct *tsk)
-> @@ -254,6 +269,8 @@ switch_mm(struct mm_struct *prev, struct mm_struct *next,
->  	if (prev != next)
->  		__switch_mm(next);
->  
-> +	switch_iommu_mm(next, tsk);
+While I appreciate that my patch goes in, I'd expected it to be merge
+window material and not go in this late in the stabilization phase. So
+if you respin before Linus pulls for further fixes, feel free to drop my
+patch. (But then please schedule it for the next merge window :-)
 
-I don't think switch_mm() is the right place for this. Even if the PASID
-is per-mm, this function is about per-thread state (EnAS0, ACCDATA_EL1).
-I'd prefer something like ls64_accdata_thread_switch() called from
-__switch_to().
+Best regards
+Uwe
 
-> diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
-> index d6391ab20db3..b69943bfa297 100644
-> --- a/arch/arm64/kernel/traps.c
-> +++ b/arch/arm64/kernel/traps.c
-> @@ -13,6 +13,7 @@
->  #include <linux/kprobes.h>
->  #include <linux/spinlock.h>
->  #include <linux/uaccess.h>
-> +#include <linux/iommu.h>
->  #include <linux/hardirq.h>
->  #include <linux/kdebug.h>
->  #include <linux/module.h>
-> @@ -543,6 +544,63 @@ void do_el1_mops(struct pt_regs *regs, unsigned long esr)
->  	kernel_fastforward_single_step(regs);
->  }
->  
-> +/*
-> + * PASID/ACCDATA is shared by the entire mm, while sctlr_el1
-> + * is maintained per thread. Keep things simple and enable
-> + * ACCDATA dynamically on first access if the feature is
-> + * available and a valid pasid is set.
-> + *
-> + * After exiting back to userspace, the st64bv0 instruction
-> + * should no longer trap.
-> + */
-> +static bool try_enable_st64bv0(struct pt_regs *regs, unsigned long esr)
-> +{
-> +	u32 pasid;
-> +	u64 sctlr;
-> +
-> +	/* unexpectedly already enabled, signal bus error */
-> +	if (current->thread.sctlr_user & SCTLR_EL1_EnAS0)
-> +		return false;
-> +
-> +	/* no PASID set, disallow */
-> +	pasid = mm_get_enqcmd_pasid(current->mm);
-> +	if (pasid == IOMMU_PASID_INVALID)
-> +		return false;
-> +
-> +	preempt_disable();
-> +	write_sysreg_s(pasid, SYS_ACCDATA_EL1);
-> +	sctlr = current->thread.sctlr_user;
-> +	sctlr |= SCTLR_EL1_EnAS0;
-> +	current->thread.sctlr_user = sctlr;
-> +	update_sctlr_el1(sctlr);
-> +	preempt_enable();
-> +
-> +	return true;
-> +}
+--vh3zhuhpbt7durcn
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Nit: are regs and esr used in later patches? They are unused here.
+-----BEGIN PGP SIGNATURE-----
 
-> +
-> +void do_el0_other(struct pt_regs *regs, unsigned long esr)
-> +{
-> +	switch (ESR_ELx_ISS(esr)) {
-> +	case ESR_ELx_ISS_OTHER_ST64BV0:
-> +		if (!system_supports_ls64_accdata())
-> +			break;
-> +
-> +		if (try_enable_st64bv0(regs, esr))
-> +			return;
-> +
-> +		force_signal_inject(SIGBUS, BUS_OBJERR, regs->pc, 0);
-> +		break;
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNtQoACgkQj4D7WH0S
+/k5uTAf9HLjTl73tvN0lzsqLISGnk7gOT/o5x9xJczJE/xJWJRYuRv8kKFnoFugT
+NMypzr6czofUotzCmIQaICxLCmJpErb5/z+9w0QJ4Debrtbjl055YsiiJzxRGgcB
+AdFBboTuGCPI78a8YJp59vi38fwGaXt2DKaGj09H5E04jMjIQl/DbE3mycgehMJt
+zibhxtHgksEFJ55l4jbHhtSgoT3FoNukikJu4qn+uC2vruhv5pUg1AICO7wEzNIq
+y65j9kF+n5qI1o/Nm4sKbxmpl3OYERD5hthM2+tRv42YaqMGLFYY6ty3DVxXHcQQ
+HmdwU2oUM9lEkiN4Sef96k6W01p73A==
+=aFay
+-----END PGP SIGNATURE-----
 
-As mentioned by Sashiko, with this 'break' we end up injecting two
-signals. So better to just return here.
-
-> +
-> +	case ESR_ELx_ISS_OTHER_ST64BV:
-> +	case ESR_ELx_ISS_OTHER_LDST64B:
-> +	default:
-> +		break;
-> +	}
-> +
-> +	/* Treat all other "other" trapping instructions as illegal opcode */
-> +	force_signal_inject(SIGILL, ILL_ILLOPC, regs->pc, 0);
-
-Prior to this patch, we passed the esr_context to the user signal
-handler via bad_el0_sync(). You could pass esr as the last argument or
-just reuse bad_el0_sync().
-
-> diff --git a/arch/arm64/tools/sysreg b/arch/arm64/tools/sysreg
-> index 28d319e63d8f..7612bacdb018 100644
-> --- a/arch/arm64/tools/sysreg
-> +++ b/arch/arm64/tools/sysreg
-> @@ -3707,6 +3707,11 @@ Sysreg	TPIDR_EL1	3	0	13	0	4
->  Field	63:0	ThreadID
->  EndSysreg
->  
-> +Sysreg	ACCDATA_EL1	3	0	13	0	5
-> +Res0	63:32
-> +Field	31:0	ACCDATA
-> +EndSysreg
-
-It makes sense to define this but I think we should remove the
-equivalent in asm/sysreg.h.
-
--- 
-Catalin
+--vh3zhuhpbt7durcn--
