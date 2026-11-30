@@ -1,100 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796037537;
-	b=BRQGF5mfC984nwcOY8KvIHaoYjYSF0wSxAg2BM9JFrjDYrS59UkOZYaRfggUhzbPd7pl
-	 OzMTMMY5KzvB75Oa6YQF2wnzzI3g46LIBRdj8Mrmjgh5znls3q7+r0iI/tsaOdBbeMlKX
-	 Cg5snl8YZmwR80sNagOL+ngYV2ky9yrFR17ZAqnRPLaqmEuSb7I6waT0sCFOTAkBkZlXk
-	 f5HsxNBuuVNDba/9Y6Y7DR13gyWh+Kwj/asiU/4WG+B7hCChbd3KJ6+2w8OVyhq4yWbZX
-	 FviwYsCTSorI0qo6R9FKXUDhFQkffKwLXoNQXqSO9P3+3UiOC6mvV4daztUOTQpbTLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037537;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uEkeOs01JZB29kELP87V9GwBU6VeLZaZmwFbjDtOjmY=;
-	b=s/krCxEj+ESSt84vnurkHU2aF5/yTtqfItfqgx+uHncGiR4nISfkZL6JQ2Zm6CyHYnAC
-	 ImepwaPxIo8OWbWT9ZAAY8RPfk6M28doGFD5TkGQrziJvw9g2dIHacfEPP7PX1+yG2aJj
-	 4qqRK1jIvK528cHaixA/PKN7sKYl21KimEMwZPnLTKVppqAZaprIyQkr51JRMDvZzcgdS
-	 HIrZrGR6pgjigKqKlYqRFlyGuK6rmO9Pt/gPRmfu/HhR90wX4PODQshdf7TlaU3BqfJTH
-	 BIG1ebG+yJPYruromwSjoXuTxDAMBC1av6GX72FYcVPFm/vLfEcMT7s3iCNPu7jmpiA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SPzDoaK6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB6E606A31C
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 11:18:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FB6E606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796037578;
+	b=h66H0m97rM4cUACT2CFT7cwf0r0LMezepFisIf3xvSprtIbd2nQwdbGjeALZV3rcMMHh
+	 Kes3VBz7A61DLsW63sdqXmZgk+mGR5wbw3+QvwU7dMqZeOfEoXBy/NSRHhq0mdkZ1sWVK
+	 Rr2T29Oi1+HIGf6cP5MZnheJpNn1n58ppCQ//DLhDfrV8tr5OXSGkRcduzq56l/jszQFO
+	 98HQSuBToUw0TbcDgTREAQy+i2rB1LbHNbhFY2QA5gydQzqzKWadpmOpWZBlWDQvaD91O
+	 tl54LjKpyDWLDiC9JG6CuI/r1/z9fSJy1fIBkJT77mshR7Zeo3Lo51pi3TGZUWGBTZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037578;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=p7Y1DyV/kqbUizIYGmYMaLKFuXDHQS8eT4F2KcCSr2Q=;
+	b=v/sNJ7C/mcncxWryCaf/e2GoSaGse4N7eIKgdUjkZGayejl7fBuCOrEeSYeyViR/FPsh
+	 sp/rX1xQXf3MWgKAgJaezjRx3yA5wUt3gRaIg8r5Gda/gk/4nB4YbEVdafCMa9dWbkMwP
+	 KAbRZBW7BB+K5yn/pEfrKCDPjSX414q/tZGWYDz9miq+i3waYzqWpv6wwdy+J1by92WlI
+	 9IE7gnTR8GPB/Q9txe68Z/DS1m5yEzqQRxnNsKuUSx6zc3KNbFO+0zyK9XFoAV+nu0AiG
+	 QcXov1nTEs9EXeo3273lBMIgZGIODfqaAKNqyOakhJzc1EGKtkO8ZaK2sytTUWNGNuw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VomwTzKO;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3D1FA606A335;
+	Mon, 30 Nov 2026 11:19:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D1FA606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SPzDoaK6
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b3402105b9so70731917b3.0
-        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 03:18:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796037536; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RuUhz3YZVfJqSXOgf7W8kttvrthwzmMa7n+TPDkSfnRb5qL+TwX+QZakWcgApSZPEn
-         eiFj4ScuJw/YCwQHutTe0TJ05A/nr2iCi+azPpzbApgphjJZageI6/Rblrl9gEhq2KCN
-         yfNEyGCAnyGYerEKvus2TWmjNdErYZCtGR+BEiFkb/NqN4ISwwjzIeUVQwJDFTmOEoQp
-         ZZqPk5MocpsLUyeNoq1IgFCLegmvV42McNHLq3GfJIvMn79aRphellF6Gmo/1I98ErIo
-         J8I1uouoXsjbbOfYToOSh+VBGSqMrEgIv9OYIQ2yE+xeEFWRIPYIUXNQD/0UIHob7Y5M
-         T9vQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=uEkeOs01JZB29kELP87V9GwBU6VeLZaZmwFbjDtOjmY=;
-        fh=Q0oF31E/YPobF/mPqZvtlY5WjOnkaxHXZ/+6jXXkgZU=;
-        b=lktmk5we7Ybweru+mhw5jsrarXyf8DTaCsH5DMiNJcsKQM2YS4lrIDK9l5r+MubJEy
-         5u0vyIdoKd9yePNCBC/jpwqMmSo1miUWPRA2wSppHU1jVGby0ZeL6eLekEleBbCTsDCB
-         3x7FdjJ3rFpmRekjGJUGtJhu89p0GMK9et079xnxPkKwqjBD/OvHwVkUHsdBWkHz6cVa
-         P/Fi2a+P44emflhS6EXn1KmBr5V5LBT0C5zEWqMyoQPTHAmKGElGpQIgucFxD7UAwRV5
-         k45nHZPSkJL9bV+nuUcJtsKuYdnvIX/sDjZGxcoFe9lgZ1M78QltSV57E98czHCuk5wb
-         qKjA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796037536; x=1796642336; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uEkeOs01JZB29kELP87V9GwBU6VeLZaZmwFbjDtOjmY=;
-        b=SPzDoaK6gue0yM11B1bUyT3XpiMldBdNBDhWuW8g8WUc6aUobxENXDTCTvcIkttJcU
-         a2wPbcg16bgQTEI/nbeYEjAAE9eipeyXHWUP4pN6XY7wxzDUgr9PB7wzvmzvzRg3BBvH
-         ntruOGHOUEiEeU2vr+CsL7yZzYzke7MJ+emjdCo0ZTfD4K/1w+6rg1z48QKY6v+FyKUx
-         s6oKCvX45zTYgLg3/BE+5i3wWJNis5iabmQRmuuNzgOryxybW2OyQ2YV6hOkIa5482gk
-         YCXH5GcSNiFAszqFE5iPTVFAdsnRwM/4+xQGz+Psq2vOptDk3u0LGcKOiKIW1hIqBObj
-         g6Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796037536; x=1796642336;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uEkeOs01JZB29kELP87V9GwBU6VeLZaZmwFbjDtOjmY=;
-        b=KT7Mt/BKsXH2Q6SdmlkP3sScIxOw4EtSo8/kPUvjAY/l92AcnTaqaFf4kJMYEUtqLU
-         GxaTJ3YIy0kjT9BivqgO4dt4ixCwQZjPTCGpEBYep1f2huhbAtgNXpC4xnpqaa7AeYW+
-         zofUiswg6SLDau65TRgRIWBjRG57NYQ95d8wdPquN3/fz7g89kLdVmEJY/dICWFM4lLq
-         jHpGD0CNaUAqfTWglpAXzAyW+PiCHq0zd09+15tPctmKwb1UiQcSjugJOr6lfvLQ8GEs
-         OaxYOzHjfmlmBXiq90AVVR4emD2/Z5o3eanYdxp4zRtA03RuVk7Fv+TYr9Yh/XNJtgvO
-         qV3Q==
-X-Forwarded-Encrypted: i=1; AL+hErFDNHp7VgGwlGGNrC+HB9cVs5umwykb6Tm5A5whLh4KeYoD5y6ZpLF1Qvd466rCB/b3pQE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+RGbV9oOney2axk1DggVFz5SwXcceWygi5Tj1Tm6VxJfmhcfx/
-	JIquRrlwZO7+GDlThyRheuHcS3ybIiixYrOtKMtHmGVDgn5aspH1aOVO5C7SBw2qRaAsX8UhSm+
-	QuTJdOb4yjcVjg3ETx+9tkvxX1uLPf9Y=
-X-Gm-Gg: AZFdTZcs69yv8EC/VIK4VpblmmfyTftcJ4eOpSozXlvs5VgIqdZpremnvg/pmQHo2mS
-	JdFiimnZCH/oUBZDilCgA76fpHK9MtO/nBhhp9Gw13/nn1OBTS+BBvs/a0gIUdGTSAmSKxps8ok
-	IdXj6kVr//g4tWYRUzp9f82N6r9INAigViHSiY9V3CpMggoAZm7gOXlVzeLlE2x0pM8ZujrWyaF
-	aDlWhR8dWswK9oDijAdt6aJMeUXoGDAG+C9Q7W3/ZIQyO0r9BGyZ7z+TaUT9qt/legraskZ3chi
-	KIyASQREllTCmX/UzKv3uAe/nKhdx3HrH8d5+HBHaXFOEn6B7sckxiWUpuprxTPwGDoAvOQmrWQ
-	WbemkZum08ubkyjA8d6W5dMwVgDTy4HRWIFY3WuOotBO6PEDb9kezGS4UWBt/qlHLZiE=
-X-Received: by 2002:a05:690c:370a:b0:8b3:90df:6264 with SMTP id
- 00721157ae682-8b52032cae7mr111479037b3.1.1796037536318; Mon, 30 Nov 2026
- 03:18:56 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VomwTzKO
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CA2711691;
+	Mon, 30 Nov 2026 03:19:32 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3766A3F86F;
+	Mon, 30 Nov 2026 03:19:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796037575; bh=FHz9TzexS7b1JesroGotDL2fwEiG/DgFhwJzUINF25o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=VomwTzKOlLNr87M+zHTd2j8tR780i09lFu6fZDR9+QSiS3NiBwOSUyxZuZly4udBM
+	 iN2HnPVUFaRWZxFAEsi3THSIbwdx/nIF4PqM7vOeTdAdF8+AKQNGX6GsNOxkHd15Er
+	 hRW516ochssZeju7Ill66Da8jZ6J6IY9YjTZZJWY=
+Date: Mon, 30 Nov 2026 11:19:25 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org
+Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+Message-ID: <aw1bvZVSJ9qoXNdM@e129823.arm.com>
+References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
+ <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
+ <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
+ <aw1AzFgKKoBU6X2u@e129823.arm.com>
+ <f61256de-7b63-4de4-bfb7-19308753d4a4@kernel.org>
+ <aw1Vnpe8pS_KqwxJ@e129823.arm.com>
+ <5941e418-db7a-4dc8-b154-a7b33a2a0fc6@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -104,189 +101,68 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn> <e5b4867a457e5e2adaf17ea82781b13fce5d3489.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
-In-Reply-To: <e5b4867a457e5e2adaf17ea82781b13fce5d3489.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
-From: Bin Meng <bmeng.cn@gmail.com>
-Date: Mon, 30 Nov 2026 19:18:45 +0800
-X-Gm-Features: Aa3M54pU-JzQMRZWqJnaB-3T8QgG8m3jqibEdYowcdJQZsGUmTUxdxhHJpQBIMo
-Message-ID: <CAEUhbmWfearOFhrBp5EG6bkccmx-tqXoTgjZ5GLJGB7opw_nUA@mail.gmail.com>
-Subject: Re: [PATCH v2 01/20] hw/char/dw8250: implement the UART status register
-To: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
-Cc: qemu-devel@nongnu.org, qemu-arm@nongnu.org, qemu-block@nongnu.org, 
-	kvm@vger.kernel.org, Peter Maydell <peter.maydell@linaro.org>, 
-	Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Alistair Francis <alistair@alistair23.me>, Kevin Wolf <kwolf@redhat.com>, 
-	Hanna Reitz <hreitz@redhat.com>, Kuan-Wei Chiu <visitorckw@gmail.com>, 
-	=?UTF-8?B?TWFyYy1BbmRyw6kgTHVyZWF1?= <marcandre.lureau@redhat.com>, 
-	Chao Liu <chao.liu@processmission.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
-	bin.meng@processmission.com, tangtao1634@phytium.com.cn
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5941e418-db7a-4dc8-b154-a7b33a2a0fc6@kernel.org>
 
-On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM Yifan Wang <w-yf22@mails.tsinghua.e=
-du.cn> wrote:
->
-> From: Chao Liu <chao.liu@processmission.com>
->
-> The Rock 5B machine runs a vendor U-Boot and Linux that read the UART
-> status register to check the transmitter and FIFO state. Implement the
-> register.
+On Mon, Nov 30, 2026 at 12:07:17PM +0100, David Hildenbrand (Arm) wrote:
+> On 11/30/26 11:53, Yeoreum Yun wrote:
+> > On Mon, Nov 30, 2026 at 11:40:18AM +0100, David Hildenbrand (Arm) wrote:
+> >> On 11/30/26 10:24, Yeoreum Yun wrote:
+> >>> Hi David,
+> >>>
+> >>>
+> >>> Thanks. I'll add with
+> >>>
+> >>>   Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
+> >>>
+> >>> where applied pXd_offset_lockless() with stack value in the generic implemenation.
+> >>
+> >> Is this something we want to CC stable and merge early?
+> > 
+> > Agree. But I'm testing build on the latest mm-unstable again.
+> 
+> Please send against mm-core/for-next :)
+> 
+> > After above. I'd like to send the v3 series with below commit message
+> > for this patch:
+> > 
+> >   mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
+> > 
+> >   The default helpers fallback to pud_offset(), passing a pointer to the
+> >   stack value.
+> > 
+> >   Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
+> >   but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+> >   pointer to the stack value like the default handlers would.
+> > 
+> >   With this patch, Drop the arm64 custom variant that did that. As it documents:
+> > 
+> >           Note: reusing the original pointer means that it may be
+> >           dereferenced the same (live) page-table entry multiple times.
+> >           This is safe because it is still only loaded once in the
+> >           context of each level and the CPU guarantees same-address
+> >           read-after-read ordering.
+> > 
+> >   Do not document this, as the double read will be removed in the next patch.
+> > 
+> >   Also, this patch fixes the pXd leaf recheck in fast GUP to read the live
+> >   entry rather than a stack copy, ensuring that concurrent mapping changes
+> >   are detected when the pXd level is folded.
+> > 
+> >   Fixes: Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
+> >   Cc: <stable@vger.kernel.org>
+> >   Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> > 
+> > Or, do you want to post this patch separately first?
+> 
+> Is it possible to move this fix to #1 in the series? then we can easily decide
+> what to do.
 
-Worth mentioning the reason why moving some macros from serial.c to serial.=
-h
+Okay. once checked based on mm-core/for-next, I'll post v3 with above.
 
->
-> Signed-off-by: Chao Liu <chao.liu@processmission.com>
-> Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
-> ---
->  hw/char/dw8250.c         | 35 +++++++++++++++++++++++++++++++++++
->  hw/char/serial.c         | 21 ---------------------
->  include/hw/char/serial.h | 25 +++++++++++++++++++++++++
->  3 files changed, 60 insertions(+), 21 deletions(-)
->
-> diff --git a/hw/char/dw8250.c b/hw/char/dw8250.c
-> index 50baeae62c..80ace7f7a7 100644
-> --- a/hw/char/dw8250.c
-> +++ b/hw/char/dw8250.c
-> @@ -6,6 +6,7 @@
->   */
->
->  #include "qemu/osdep.h"
-> +#include "qemu/bitops.h"
->  #include "qemu/log.h"
->  #include "qapi/error.h"
->  #include "hw/char/dw8250.h"
-> @@ -14,20 +15,54 @@
->
->  #define DW_UART_REGION_SIZE 0x100
->
-> +#define DW_UART_USR   (0x7C >> 2) /* UART Status Register */
->  #define DW_UART_RE_EN (0xB4 >> 2) /* Receiver Output Enable Register */
->  #define DW_UART_DLF   (0xC0 >> 2) /* Divisor Latch Fraction Register */
->  #define DW_UART_CPR   (0xF4 >> 2) /* Component Parameter Register */
->  #define DW_UART_UCV   (0xF8 >> 2) /* UART Component Version */
->  #define DW_UART_CTR   (0xFC >> 2) /* Component Type Register */
->
-> +/* UART Status Register bits */
-> +#define DW_UART_USR_BUSY BIT(0) /* UART busy */
-> +#define DW_UART_USR_TFNF BIT(1) /* Transmit FIFO not full */
-> +#define DW_UART_USR_TFE  BIT(2) /* Transmit FIFO empty */
-> +#define DW_UART_USR_RFNE BIT(3) /* Receive FIFO not empty */
-> +#define DW_UART_USR_RFF  BIT(4) /* Receive FIFO full */
-> +
->  #define DW_UART_UCV_VALUE 0x3332332A /* "323*" -> v3.23a */
->  #define DW_UART_CTR_VALUE 0x44570110 /* "DW" */
->
->  static uint64_t dw8250_ext_read(void *opaque, hwaddr addr, unsigned int =
-size)
->  {
->      DW8250State *s =3D opaque;
-> +    SerialState *serial =3D &s->serial_mm.serial;
->
->      switch (addr >> s->regshift) {
-> +    case DW_UART_USR: {
-> +        bool fifo_enabled =3D serial->fcr & UART_FCR_FE;
-> +        bool thr_empty =3D serial->lsr & UART_LSR_THRE;
-> +        bool tx_idle =3D serial->lsr & UART_LSR_TEMT;
-> +        bool rx_ready =3D serial->lsr & UART_LSR_DR;
-> +        bool tx_empty;
-> +        bool tx_full;
-> +        bool rx_full;
-> +
-> +        if (fifo_enabled) {
-> +            tx_empty =3D fifo8_is_empty(&serial->xmit_fifo);
-> +            tx_full =3D fifo8_is_full(&serial->xmit_fifo);
-> +            rx_full =3D fifo8_is_full(&serial->recv_fifo);
-> +        } else {
-> +            tx_empty =3D thr_empty;
-> +            tx_full =3D !thr_empty;
-> +            rx_full =3D rx_ready;
-> +        }
-> +
-> +        return (!tx_idle ? DW_UART_USR_BUSY : 0) |
-> +               (!tx_full ? DW_UART_USR_TFNF : 0) |
-> +               (tx_empty ? DW_UART_USR_TFE : 0) |
-> +               (rx_ready ? DW_UART_USR_RFNE : 0) |
-> +               (rx_full ? DW_UART_USR_RFF : 0);
-> +    }
->      case DW_UART_UCV:
->          return DW_UART_UCV_VALUE;
->      case DW_UART_CPR:
-> diff --git a/hw/char/serial.c b/hw/char/serial.c
-> index fefd2cf9fc..0a9821945c 100644
-> --- a/hw/char/serial.c
-> +++ b/hw/char/serial.c
-> @@ -84,27 +84,6 @@
->  #define UART_MSR_DCTS       0x01    /* Delta CTS */
->  #define UART_MSR_ANY_DELTA  0x0F    /* Any of the delta bits! */
->
-> -#define UART_LSR_TEMT       0x40    /* Transmitter empty */
-> -#define UART_LSR_THRE       0x20    /* Transmit-hold-register empty */
-> -#define UART_LSR_BI         0x10    /* Break interrupt indicator */
-> -#define UART_LSR_FE         0x08    /* Frame error indicator */
-> -#define UART_LSR_PE         0x04    /* Parity error indicator */
-> -#define UART_LSR_OE         0x02    /* Overrun error indicator */
-> -#define UART_LSR_DR         0x01    /* Receiver data ready */
-> -#define UART_LSR_INT_ANY    0x1E    /* Any of the lsr-interrupt-triggeri=
-ng status bits */
-> -
-> -/* Interrupt trigger levels. The byte-counts are for 16550A - in newer U=
-ARTs the byte-count for each ITL is higher. */
-> -
-> -#define UART_FCR_ITL_1      0x00 /* 1 byte ITL */
-> -#define UART_FCR_ITL_2      0x40 /* 4 bytes ITL */
-> -#define UART_FCR_ITL_3      0x80 /* 8 bytes ITL */
-> -#define UART_FCR_ITL_4      0xC0 /* 14 bytes ITL */
-> -
-> -#define UART_FCR_DMS        0x08    /* DMA Mode Select */
-> -#define UART_FCR_XFR        0x04    /* XMIT Fifo Reset */
-> -#define UART_FCR_RFR        0x02    /* RCVR Fifo Reset */
-> -#define UART_FCR_FE         0x01    /* FIFO Enable */
-> -
->  #define MAX_XMIT_RETRY      4
->
->  static void serial_receive1(void *opaque, const uint8_t *buf, int size);
-> diff --git a/include/hw/char/serial.h b/include/hw/char/serial.h
-> index ea82ffac47..6bb6dad980 100644
-> --- a/include/hw/char/serial.h
-> +++ b/include/hw/char/serial.h
-> @@ -34,6 +34,31 @@
->
->  #define UART_FIFO_LENGTH    16      /* 16550A Fifo Length */
->
-> +#define UART_LSR_TEMT       0x40    /* Transmitter empty */
-> +#define UART_LSR_THRE       0x20    /* Transmit-hold-register empty */
-> +#define UART_LSR_BI         0x10    /* Break interrupt indicator */
-> +#define UART_LSR_FE         0x08    /* Frame error indicator */
-> +#define UART_LSR_PE         0x04    /* Parity error indicator */
-> +#define UART_LSR_OE         0x02    /* Overrun error indicator */
-> +#define UART_LSR_DR         0x01    /* Receiver data ready */
-> +/* Any of the lsr-interrupt-triggering status bits */
-> +#define UART_LSR_INT_ANY    0x1E
-> +
-> +/*
-> + * Interrupt trigger levels. The byte-counts are for 16550A - in newer U=
-ARTs
-> + * the byte-count for each ITL is higher.
-> + */
-> +
-> +#define UART_FCR_ITL_1      0x00 /* 1 byte ITL */
-> +#define UART_FCR_ITL_2      0x40 /* 4 bytes ITL */
-> +#define UART_FCR_ITL_3      0x80 /* 8 bytes ITL */
-> +#define UART_FCR_ITL_4      0xC0 /* 14 bytes ITL */
+Thanks ;)
 
-nits: please make the /* */ block indentation aligned with other 2 blocks
-
-> +
-> +#define UART_FCR_DMS        0x08    /* DMA Mode Select */
-> +#define UART_FCR_XFR        0x04    /* XMIT Fifo Reset */
-> +#define UART_FCR_RFR        0x02    /* RCVR Fifo Reset */
-> +#define UART_FCR_FE         0x01    /* FIFO Enable */
-> +
->  struct SerialState {
->      DeviceState parent;
->
-> --
-
-With above fixed,
-Reviewed-by: Bin Meng <bin.meng@processmission.com>
+-- 
+Sincerely,
+Yeoreum Yun
