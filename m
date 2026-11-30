@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796049389;
-	b=QwbQxO2QRsQYfdu2ZcUtdlIRKYo4wYfrbrTmR5Az6UivoCubCcIZvw3V8UWMv4ovx5qr
-	 r4c3cx/wbFE3o9jl/bMXy0ATiZcQ5WmQ53Y0ZBgDeyUJ0sGoed864GGTLytjdisGIzzov
-	 AmrFrfgkUHiun8i6U92+urNB+wxfBj3dQo9txZx0LhQAwFuFI85m/P7Z1/R+96s9ex8CP
-	 0hyUg7s1mw3rAAAqvH3i1LjPuA8O6U3EBNDsQCMR75wscXVMis+46I84Czafb4M3J+Sde
-	 6/VCCwfbKn+A+kIweWOS+ydWO8OgP+XUMHjxyA6bse1XJQfbBd0LNvuky35lCHIIiSA==
+	b=I+FA/pIq8zZqr8M6bnKbDbh0gSshJXe7XZZE89jq32RFYWSl9c7aKW8aPkx1+dKv+itT
+	 8h3IWSjv1nsgY3d7AMKpuYvOHPWYpJAw2LMoyQn/AdZY91Fbixf+8GzUbr2gN2SlzAUBL
+	 EAL5F7snKM4w955bM8ycX3nZtvG6pVZwmus/cSPYKhL/ahGSLOblH52AWfusNnBVM6U4O
+	 87lu5Mjfpwyj60w4eTVrO3uWVwEgOQMngNF80d14dtETYpE1Np1UHTtUnD7O/8LU1asJQ
+	 6z7m9inaCQPaqbEHMWEOiT5WtjiWmSwVL8yIGJ+FW9NDIKf3yrHmaotkMxr9HEUGGZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796049389;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Sender:X-SRS-Rewrite;
-	bh=4XLc0XqtUkUPukNFX3T/CQrZQ99smaNBoYxivJIYJJQ=;
-	b=yPN0Z7ZH0QLs8r102Bm/ajm4pZO5V8nOWM0Mv3seWlzjELgsX7rEg0TucoM+WDVp2Hao
-	 vmIYQDIlDjs3rVM0Y8hZTZpxP2hupy7rXYo5hUwYqJLtPAUk229+kWr7VGrS2ZvKBQlg8
-	 rqhTriA5uLZ7sgy1L/OTtI4Q25KIckgvaX8IYbEOcSw1GDFjhyDRWq6oG0O2DHEMulAsu
-	 IhEnNux0DOebiYUMLwXRMNdpLm7oQwRZiisUM3jjsIqHPcm+Ord/kRpk0QdjLsn663IDj
-	 897AKy9yJhC50QWDOmVxkrHDy//Bvp5iRYIOU34fxAG0WxPCMB6vtHFymhBTIp+mzvg==
+	 Content-Type:Content-Transfer-Encoding:Sender:X-SRS-Rewrite;
+	bh=Xd0/mZ3wwfyWZ5GKaJRl35wSO9Bnq7Q/swCYHsUrWHg=;
+	b=Ch6SSLmaaeBTD43c5I0rFAxQGSX08sBCZiuC6mIJZh7WvfMp9DNu5xscosBEEbZeI0GU
+	 MNUyKhqu53apnHGEMP6V7Lj5sHDSB92UjYPVmCv4OoJDZGlw3xSKWR01PsAvkmMxOsB/Q
+	 v/bWJNL0uedimGkYD6H2Fc7Wx+AuU8HrL51VnZGQhDnUNcIdkjL2E69G9wBapTA71cS/m
+	 m/MoTgH9DsdQyeOth+mtHB99N4uzaQKgw9GRWFZ3uhqlDjpXgY8ENSOWs4J8XfRa2SKtm
+	 8cqg7OkGzCYGcFoce/oV2plm37cqihyFOwUpa8k2BW6vj/QT/fMWiH9O/Y6bOKXGPDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=none smtp.mailfrom=desiato.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=iFvGdvhR;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=qEECvWB8;
 	arc=none smtp.remote-ip=90.155.92.199
 Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91AD7606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B2E606A33F
 	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:36:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91AD7606A32A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91B2E606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=desiato.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=iFvGdvhR
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=qEECvWB8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Sender:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=4XLc0XqtUkUPukNFX3T/CQrZQ99smaNBoYxivJIYJJQ=; b=iFvGdvhRK9CC+gkyHtCuSC0NpY
-	hq3mk/a8k9SN+eSZGJJZCZ/YwoSvbQwGDoNSUzz66xb1Jr1idM655jVN4vRM/KtLpfCuUFyP/cCN0
-	63tj91yAMopgmxner+heXbAv+vKuT7rWiprqdZmWrp+iNDPgxVuzyKfmXFKpJMdNF6MO1u0LpQ6TE
-	g+ins9GZ+JOv9GvMgETlFIR3YGFCbsY0qI+2cyCZNQ3KJrNC9IBz2jfn/HGK6wJYF/MT7vFZZxDhW
-	xFxx1riJB4f8Vo1rq/tAOpeVcenAgkteqi+1cQwgfUZcVE4IyNIb3Np8+9q8Hn4Haf6SHmD509CQD
-	BTafyq5A==;
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description;
+	bh=Xd0/mZ3wwfyWZ5GKaJRl35wSO9Bnq7Q/swCYHsUrWHg=; b=qEECvWB8Il08zPVbrHZvFzc+Pa
+	2EztYJtW2i9aWx2ATBqPuWyuTH5Ps9mmnYrjpkxfa7XB12c/qep4tAWrLIBc3kFzKRfXB9+Z9fOjO
+	uqxWpCTqN6jg240es2KTRne3Z8pO0dfFJLe9FLKVTgQ0MGE9a256OB9uRSfb1NrFhI/qd8ABFJDYF
+	KqKLQmJRQXh/hzywiuROlpzO/G3gKjunoRtHbK+anwz6j1tXTeaM6DJUx9PzreZz0wd527DpAlyet
+	bIzrLvcOPpZ2EPLnFB5mA01UKYb7V1i2BW/+/k1pw8jYeCrhDwlBPYCe3u1YGBUeIsn4xgJU/OF8b
+	KMJ4YBKg==;
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
 	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2UQ-0000000A0xM-3QrB;
+	id 1xY2UQ-0000000A0xL-3R0N;
 	Mon, 30 Nov 2026 14:36:23 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red Hat Linux))
-	id 1xY2UO-00000000v5t-1JBS;
+	id 1xY2UO-00000000v5o-1D4M;
 	Mon, 30 Nov 2026 14:36:20 +0000
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
@@ -71,9 +71,9 @@ Cc: xen-devel@lists.xenproject.org,
 	Mark Syms <mark.syms@citrix.com>,
 	Feifan Qian <bea1e@proton.me>,
 	David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 11/21] hw/i386/kvm/xen: Don't leak gnttab handle on reset
-Date: Mon, 30 Nov 2026 14:36:09 +0000
-Message-ID: <20261130143619.219423-12-dwmw2@infradead.org>
+Subject: [PULL 10/21] hw/i386/kvm/xen_evtchn: Reuse existing backend port in find_be_port()
+Date: Mon, 30 Nov 2026 14:36:08 +0000
+Message-ID: <20261130143619.219423-11-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
 References: <20261130143619.219423-1-dwmw2@infradead.org>
@@ -86,56 +86,49 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Sender: David Woodhouse <dwmw2@infradead.org>
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by desiato.infradead.org. See http://www.infradead.org/rpr.html
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-xen_xenstore_reset() and xen_primary_console_reset() open a new gnttab
-handle without closing the previous one, leaking it and its mappings on
-each guest soft reset. Close the old handle first; closing unmaps any
-remaining refs.
+After a guest soft reset, close_port() clears only the guest side of an
+interdomain port; the backend handle still owns its be_handles[] slot.
+Binding again then allocated a fresh slot each time, leaking the old
+one — and leaving a dangling entry if the handle is later closed. Reuse
+the slot the handle already owns.
 
-Fixes: d05864d23b1a ("hw/xen: Map guest XENSTORE_PFN grant in emulated Xenstore")
-Fixes: a72ccc7fc449 ("hw/xen: add support for Xen primary console in emulated mode")
+Fixes: 794fba23a53a ("hw/xen: Add backend implementation of interdomain event channel support")
 Reported-by: Hui Peng <benquike@gmail.com>
 Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
- hw/i386/kvm/xen_primary_console.c | 3 +++
- hw/i386/kvm/xen_xenstore.c        | 3 +++
- 2 files changed, 6 insertions(+)
+ hw/i386/kvm/xen_evtchn.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/hw/i386/kvm/xen_primary_console.c b/hw/i386/kvm/xen_primary_console.c
-index bf61f6235b..0a2a6de3ec 100644
---- a/hw/i386/kvm/xen_primary_console.c
-+++ b/hw/i386/kvm/xen_primary_console.c
-@@ -184,6 +184,9 @@ int xen_primary_console_reset(void)
+diff --git a/hw/i386/kvm/xen_evtchn.c b/hw/i386/kvm/xen_evtchn.c
+index 7fd8c3f318..e2803cad0a 100644
+--- a/hw/i386/kvm/xen_evtchn.c
++++ b/hw/i386/kvm/xen_evtchn.c
+@@ -2052,6 +2052,16 @@ static int find_be_port(XenEvtchnState *s, struct xenevtchn_handle *xc)
+ {
+     int i;
  
-     trace_xen_primary_console_reset(s->guest_port);
- 
-+    if (s->gt) {
-+        qemu_xen_gnttab_close(s->gt);
++    /*
++     * A handle may still own a backend port from before a guest soft reset;
++     * close_port() clears only the guest side. Reuse it rather than leaking
++     * the old slot and allocating a second one.
++     */
++    if (xc->be_port && xc->be_port < EVTCHN_2L_NR_CHANNELS &&
++        s->be_handles[xc->be_port] == xc) {
++        return xc->be_port;
 +    }
-     s->gt = qemu_xen_gnttab_open();
-     uint32_t xs_gntref = GNTTAB_RESERVED_CONSOLE;
-     s->granted_xs = qemu_xen_gnttab_map_refs(s->gt, 1, xen_domid, &xs_gntref,
-diff --git a/hw/i386/kvm/xen_xenstore.c b/hw/i386/kvm/xen_xenstore.c
-index 7d6d6d5cbb..ff0dfb1bff 100644
---- a/hw/i386/kvm/xen_xenstore.c
-+++ b/hw/i386/kvm/xen_xenstore.c
-@@ -1490,6 +1490,9 @@ int xen_xenstore_reset(void)
-      * first place. Map the grant anyway, mostly for cosmetic purposes so
-      * it *looks* like it's in use in the guest-visible grant table.
-      */
-+    if (s->gt) {
-+        qemu_xen_gnttab_close(s->gt);
-+    }
-     s->gt = qemu_xen_gnttab_open();
-     uint32_t xs_gntref = GNTTAB_RESERVED_XENSTORE;
-     s->granted_xs = qemu_xen_gnttab_map_refs(s->gt, 1, xen_domid, &xs_gntref,
++
+     for (i = 1; i < EVTCHN_2L_NR_CHANNELS; i++) {
+         if (!s->be_handles[i]) {
+             s->be_handles[i] = xc;
 -- 
 2.55.0
 
