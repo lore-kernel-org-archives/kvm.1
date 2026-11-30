@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796049384;
-	b=5KVXylF2AROXigfT3O6HEqiu0h9BztHIGCrk5AZ2A64KbOzGE0a/ppDh/B0Djl4uT2uM
-	 hhzIPc5evKGpwHuiIuFomA9F6VUFcgjV9arXVAy16Nbwt72Kuidht8rliA1lFdFOV8gqc
-	 4mYiRlBWAK7wql1dcXybivE+D3Bs/ZzXEDaAXzPlVgfBjpg/AZamBZvKK83Y0m5dzydmE
-	 f47U294rreeOxhx1uf05bvdnKc21KveUzmK/+jHEvJ1Gq2d7cFFrlFEuFhL6xEZ1ETHYk
-	 pokhhu9nqhEwfLNYjCnw+EaeUK56/6I33eUMDsrEpFk3pbIFYS/POWVwdSH9VGxnTfw==
+	b=glDXTKynM6TGk7YbwO11ivLOlYy3dr5RNdiKmcve7sI6GphJbUoQrdIipfTP9x0fN77y
+	 0Y/y7mqQZw3h3NDzvKH1lgF0cVtMapriuE9O9Kdph+Btvz4z3qukuplm5poXMbRSfUyWd
+	 vVfbVbiNvWdEPr4phpjKkoNKi7vAMwqWIcseZgyNpGtcBu3yaZdLy8YGDxiwLVYM+OvJH
+	 Oh+bFY6JpYW63zXecrp0jfO9/ca7/I1x05USIA60Gu3rdxgDuK0/q+30zQ5n7cX9zCg1g
+	 T6COKplu87rWb/nPN6y5MV7EOsSoglZYXl0VuQZxNQ76gqSvbf/WwQmI5ZntAI3xAfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796049384;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Sender:X-SRS-Rewrite;
-	bh=DMgWi5nhxpWJkX79kt5o/JDMtDdSOmr8q3sqflyys5E=;
-	b=FWT2PtdHFajElnNKIMmx+uZpduYP6Tkd77+YFjy+nZxmTPr9X73gRyn+F/gLvEOLkaKS
-	 DZE0Uu5COzoqt3r3cqaqW4OgQIWpo4aM3ouXPzMWlIMmtFpnebs2bqKk3ACyC0asjNGXY
-	 FYI0WeGz73+ab3NRsVsJjbp3y+XrZg1PLHETPEGhbsnMvEZjpP696xWbGyFCTu70QC53o
-	 vRHo0KOLyHj/QakM7Kzh4FJbFuYSUkA7olRbenFd3+6Uk5I546fPuotySu0f7zn2DXrgz
-	 uZx9JgYbJvmUX83DzlvSn6Z/LJ6RsEsW9efFX7Vfz0fcWK8vDuRlkukB1qZn4DGWgHg==
+	 Content-Type:Content-Transfer-Encoding:Sender:X-SRS-Rewrite;
+	bh=/VJkU1JUpkyYS5gdDPti5pBe1kJZ3W8d+/w1ytA9rfQ=;
+	b=ZqYvCDcJoMcWC/jiW6D/h1lGzry105NuYamOaDMpXBO/yzHh8M182/xIVn7DWJzWNtm2
+	 /3ije2VzGY867WeTevrU5cZdrHbozGrcGkrUjjoX71/Ov/ptiSkQGmsOBGF/xLfqSpnEq
+	 0MQgI8c5CKlBHwYPYDB8bFI0oPsY7tuqvoF1L5N28TrpBWri50csmfJDFjFr/5128jN5e
+	 fBPb1/C9lKf2GfFwasnWNtKPle8qKlSGFQZhUakWNBp6iHZ46fDJE9PnmCYP53jeL84kx
+	 LlAG6dvKR5bsmDbEZcPi4dhN5Lji1S5tvK6/O3RxPYQN0omB4Das3TovjGJSr1ANHsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=none smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b="NoE4/V8U";
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=i3Vq7AkS;
 	arc=none smtp.remote-ip=90.155.50.34
 Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D2A9606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D423606A32C
 	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:36:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D2A9606A31C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D423606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=NoE4/V8U
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=i3Vq7AkS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=Sender:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=DMgWi5nhxpWJkX79kt5o/JDMtDdSOmr8q3sqflyys5E=; b=NoE4/V8U0+GWNr71PFmAmXk+wb
-	AGaklYCvy10lCDvLNn7z4EzsGGHZsdAD4yAl1F1Qg8j3HseoG4V6hRGqACo82Kcnw3ezfbdDusXG/
-	urljV2Vpg9UP73pcK0sQZJrRfgwvx346ZNUzvVU9u5wRL0ziEdD2UDn2ss4KFK+6ZoqvsnpqGUNBV
-	6ScdD6UPh61+Y17dRPgKUBqWJi+LLpcvqrNz3WoRxjXSIBZn26U223yMfHSu0VewiLdk2kVqSVZrE
-	gk+vHnWJiDdBzVDQ+3zua1E5d1AWSwTPTG11fVCbzyt5fevnP2S9iQoT4apwahVLNoKp4Sp8QzMWx
-	0NH6IrIw==;
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description;
+	bh=/VJkU1JUpkyYS5gdDPti5pBe1kJZ3W8d+/w1ytA9rfQ=; b=i3Vq7AkS+u9GvJWYhkPXDUgYet
+	HFpyveK20HkwG50jhbVH0jfwojSEWBHleH2vWcUQDP2XTIqh4Tld8n+DWkH/qB8WOkc8kW0wXtl1h
+	RsOiTGzNaf6s/yvOVLJFIAt8TEnPjZFW5JzoV6TPZNvtUcIa9e1xTG5dSgp46NbwKyd9AnJC1nic+
+	eUz1XonJafI9POShuHiBG/YWmFmqRSBZ8tmpY7gdY7mSZWv43o6ycDgSMR0fwXd02RwXLO7E52cBZ
+	QjbGJz6ev/J2X3KaUpip3o9k6GH/MZUxqIg5kxQ9AsHl6NdBIAdN9YEL0z2jwxWDdBRJbRFNJwqS5
+	y+xw12Lg==;
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
 	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2UO-0000000EoJX-0ceJ;
+	id 1xY2UO-0000000EoJb-0isL;
 	Mon, 30 Nov 2026 14:36:20 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red Hat Linux))
-	id 1xY2UN-00000000v5I-3vzH;
-	Mon, 30 Nov 2026 14:36:19 +0000
+	id 1xY2UO-00000000v5M-00hP;
+	Mon, 30 Nov 2026 14:36:20 +0000
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
 Cc: xen-devel@lists.xenproject.org,
@@ -71,9 +71,9 @@ Cc: xen-devel@lists.xenproject.org,
 	Mark Syms <mark.syms@citrix.com>,
 	Feifan Qian <bea1e@proton.me>,
 	David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 02/21] i386/xen: Don't resample GSI when per-vCPU upcall vector is in use
-Date: Mon, 30 Nov 2026 14:36:00 +0000
-Message-ID: <20261130143619.219423-3-dwmw2@infradead.org>
+Subject: [PULL 03/21] i386/xen: Free Xen vCPU timers when a vCPU is destroyed
+Date: Mon, 30 Nov 2026 14:36:01 +0000
+Message-ID: <20261130143619.219423-4-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
 References: <20261130143619.219423-1-dwmw2@infradead.org>
@@ -86,53 +86,135 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Sender: David Woodhouse <dwmw2@infradead.org>
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-The callback_via GSI (or PCI INTx) and the per-vCPU upcall vector are
-mutually exclusive delivery mechanisms for Xen event channel upcalls.
-Xen itself will never assert the callback GSI for a vCPU which has a
-per-vCPU upcall vector configured.
+kvm_xen_init_vcpu() allocates the per-vCPU timers with the CPUState as
+callback opaque, and nothing freed them on vCPU destruction. So a guest
+could arm the periodic timer for a vCPU (VCPUOP_set_periodic_timer
+always reaches QEMU; the kernel doesn't handle it) and eject that vCPU
+via ACPI hotplug, leaving the armed timer pointing at a freed X86CPU.
 
-When the interrupt is acked, QEMU's resampling logic reasserts the
-GSI if evtchn_upcall_pending is still set. If the guest has configured
-a per-vCPU upcall vector, events are delivered through that vector and
-the GSI is unexpected; a guest which receives both the vector upcall
-and a spurious GSI interrupt for the same event can crash. This was
-observed in production with Windows guests on a different VMM which
-implements the same resampling logic.
+Free both timers in kvm_xen_destroy_vcpu(), called from
+kvm_arch_destroy_vcpu(). That runs under the BQL, as do the timer
+callbacks, so it cannot race an in-flight callback. It *can* race a
+timer hypercall from another vCPU — hypercalls don't take the BQL,
+which is why xen_timers_lock exists — so clear the pointers under that
+lock and have the periodic timer paths return -ENOENT when the timer is
+gone, as for a nonexistent vCPU. The singleshot ops act only on the
+calling vCPU, so cannot race its destruction.
 
-If a per-vCPU upcall vector is configured, don't resample the GSI;
-just deassert it.
+Also move the timer_del() in do_set_periodic_timer() inside the lock,
+where it should have been all along.
 
-Fixes: ddf0fd9ae1fd ("hw/xen: Support HVM_PARAM_CALLBACK_TYPE_GSI callback")
+Fixes: CVE-2026-123069
+Fixes: b746a779264f ("i386/xen: handle PV timer hypercalls")
+Reported-by: MyeonghunPak <https://gitlab.com/mhun512>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4098
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
- target/i386/kvm/xen-emu.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ target/i386/kvm/kvm.c     |  6 ++++++
+ target/i386/kvm/xen-emu.c | 36 ++++++++++++++++++++++++++++++++++--
+ target/i386/kvm/xen-emu.h |  1 +
+ 3 files changed, 41 insertions(+), 2 deletions(-)
 
+diff --git a/target/i386/kvm/kvm.c b/target/i386/kvm/kvm.c
+index 76528f1123..302621f30a 100644
+--- a/target/i386/kvm/kvm.c
++++ b/target/i386/kvm/kvm.c
+@@ -2556,6 +2556,12 @@ int kvm_arch_destroy_vcpu(CPUState *cs)
+     X86CPU *cpu = X86_CPU(cs);
+     CPUX86State *env = &cpu->env;
+ 
++#ifdef CONFIG_XEN_EMU
++    if (cs->kvm_state->xen_version) {
++        kvm_xen_destroy_vcpu(cs);
++    }
++#endif
++
+     g_free(env->xsave_buf);
+ 
+     g_free(cpu->kvm_msr_buf);
 diff --git a/target/i386/kvm/xen-emu.c b/target/i386/kvm/xen-emu.c
-index 29364a9279..7337561b15 100644
+index 7337561b15..67d1379e02 100644
 --- a/target/i386/kvm/xen-emu.c
 +++ b/target/i386/kvm/xen-emu.c
-@@ -435,6 +435,13 @@ void kvm_xen_maybe_deassert_callback(CPUState *cs)
-         return;
-     }
+@@ -276,6 +276,28 @@ int kvm_xen_init_vcpu(CPUState *cs)
+     return 0;
+ }
  
-+    if (env->xen_vcpu_callback_vector) {
-+        BQL_LOCK_GUARD();
-+        env->xen_callback_asserted = false;
-+        xen_evtchn_set_callback_level(0);
-+        return;
++void kvm_xen_destroy_vcpu(CPUState *cs)
++{
++    CPUX86State *env = &X86_CPU(cs)->env;
++
++    /*
++     * This runs on the vCPU's own thread with the BQL held, and the
++     * timer callbacks run from the main loop thread also with the BQL
++     * held, so freeing the timers cannot race against an in-flight
++     * callback. It *can* race against a Xen hypercall from another
++     * vCPU targeting this one (hypercalls are handled without the
++     * BQL), so clear the pointers under xen_timers_lock to let those
++     * paths observe the vCPU's demise.
++     */
++    QEMU_LOCK_GUARD(&env->xen_timers_lock);
++
++    timer_free(env->xen_singleshot_timer);
++    env->xen_singleshot_timer = NULL;
++
++    timer_free(env->xen_periodic_timer);
++    env->xen_periodic_timer = NULL;
++}
++
+ uint32_t kvm_xen_get_caps(void)
+ {
+     return kvm_state->xen_caps;
+@@ -1079,10 +1101,15 @@ static int do_set_periodic_timer(CPUState *target, uint64_t period_ns)
+     CPUX86State *tenv = &X86_CPU(target)->env;
+     int64_t qemu_now;
+ 
+-    timer_del(tenv->xen_periodic_timer);
+-
+     qemu_mutex_lock(&tenv->xen_timers_lock);
+ 
++    if (!tenv->xen_periodic_timer) {
++        qemu_mutex_unlock(&tenv->xen_timers_lock);
++        return -ENOENT;
 +    }
 +
-     /* If the evtchn_upcall_pending flag is cleared, turn the GSI off. */
-     if (!vi->evtchn_upcall_pending) {
-         bql_lock();
++    timer_del(tenv->xen_periodic_timer);
++
+     qemu_now = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
+     timer_mod_ns(tenv->xen_periodic_timer, qemu_now + period_ns);
+     tenv->xen_periodic_timer_period = period_ns;
+@@ -1120,6 +1147,11 @@ static int vcpuop_stop_periodic_timer(CPUState *target)
+ 
+     qemu_mutex_lock(&tenv->xen_timers_lock);
+ 
++    if (!tenv->xen_periodic_timer) {
++        qemu_mutex_unlock(&tenv->xen_timers_lock);
++        return -ENOENT;
++    }
++
+     timer_del(tenv->xen_periodic_timer);
+     tenv->xen_periodic_timer_period = 0;
+ 
+diff --git a/target/i386/kvm/xen-emu.h b/target/i386/kvm/xen-emu.h
+index fe85e0b195..467b9f088a 100644
+--- a/target/i386/kvm/xen-emu.h
++++ b/target/i386/kvm/xen-emu.h
+@@ -25,6 +25,7 @@
+ 
+ int kvm_xen_init(KVMState *s, uint32_t hypercall_msr);
+ int kvm_xen_init_vcpu(CPUState *cs);
++void kvm_xen_destroy_vcpu(CPUState *cs);
+ int kvm_xen_handle_exit(X86CPU *cpu, struct kvm_xen_exit *exit);
+ int kvm_put_xen_state(CPUState *cs);
+ int kvm_get_xen_state(CPUState *cs);
 -- 
 2.55.0
 
