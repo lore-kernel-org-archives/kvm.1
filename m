@@ -1,81 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047829;
-	b=4FjCeRykf0Ne+CaBnt/wzBQwhXD9uRpxCOLqLiOTMjXnlwYfCn0fGAN8cyZ/prURFSiG
-	 qUBHFm2zkE2TW6gtnis7QRehySNb5FFC49nz5hF7DWWtCdRxAGB6vTOswVP+I6bwLvRIy
-	 q7oGc5OBiRF9Y9MDCcLDYV6qwkyQRJpkjCwump3Vq163AEwg4ElaeALAgpKIqP59JYulh
-	 jBTWxSWQljz7VfY1OmHvcO6h8EEJdkmzgMBuEIM4w0JDznLUuUFS7lDvyEDQxWI+taq8F
-	 s1X633qp/Dma6PCChdwv+3A97Cs0LpsM69ox5FgrMrNns3dNsoYqzSBXswwG2rElBmQ==
+	t=1796048341;
+	b=kKr2br4OdvCdK9vyq6jUILDXOWb5hwrAY3h6fpnIHjTpuEJSuLdecj8Lcydl3E9gcmg4
+	 wp+E1B2blE2oDfltV62LSf0nGJYU07eCIiWKF5SyyXFWXKuZOhQTt4y77Djw06/EBPI/C
+	 hrgp2Z0vmi81rkI/zP7Y/CGM+z8jwAWM965x+LV1Fs4iAql45/LIYYS5DH66JAQSPGxFS
+	 5GLou3mU/2Ek7kPqrM5DrVvafNCdl3tPb6/CSfFgS6opuG7v2QUHo1EXt4wkZfKToBECw
+	 mfObWkYkFe8NcL4Bk/ZVIz31eP3Z0zKj+OTFQT3khf+6u6T7HpaazzIcU/Y/y2s5rgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047829;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=xVNNBltmAtxBQQiTyVSRQehzzJZhAtdNDPZ/BDneaMw=;
-	b=Wf1nnZk3I6EItadQxXJbKAk2DGS3O0BMku06scxtRj03mVoHFRoOG8pQxxvbuyDkqSMM
-	 5c/hq1LJeK4CNf1nR33xCyCUX1OPIxjRqNjiC81bD1q5qxkcnpmb4fXvqHC5n13lbZ++L
-	 7k7WWwDv4LYLgpIDgfGL+gyo62n3NbBD4/zQpdY52W3IdjRwfv7PKr2DBFWw023Bu6AMx
-	 NwcKt5xOaltX7UyLmLCwUSGwFsBo7Yr6vZyIkPjfMvmPVLtztOCItia6yxBdNn51PVE13
-	 Q06DpyEXz6hZr2ll/9e/aPYNYVSYkQKm1SKZ1UaKbeIPhL7MvSX+kE88VFrepqq974A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048341;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=7hs14Qq5pCR3z4WjC1vmjWVFUmPR1SwmgO0162MVSbc=;
+	b=UxLc14NjjHifg68y42JBWxrM6DdZqWofAGRPL70QK9/+/KZwSTRnO0fiQ+jbISaijaXE
+	 SXkGngpJfrl/WaMSa5iBCk3r0CjI4V1TXs4ISOiSKLl/qNWi3Hf2vJHXm+08tsXyJRtSZ
+	 bQFbUo+XJgQQclO7pCe8YRt+J4zvUrD441rigtWvuG6Uj87ANdG+/AMa3swu2NVF4mYyW
+	 P8ApRWcYjTfW0cd/+YxgiuiddnLpSHy6V7UAlO/GsNW27ddic2UkhOzQtoGhhVtCBVksh
+	 qnvVBBaIUvI7c82W+HWpehVBcdScv+llMllixy4p1soJZmxVR+k8i1hIulzvf+0enDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=de.ibm.com;
-	spf=pass smtp.mailfrom=de.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WwsNG9ym;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C24B606A338;
-	Mon, 30 Nov 2026 14:10:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C24B606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=de.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=de.ibm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XeZiWvKg;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DA76F606A31C
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:19:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA76F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WwsNG9ym
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDYuqv2019111;
-	Mon, 30 Nov 2026 14:10:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=xVNNBl
-	tmAtxBQQiTyVSRQehzzJZhAtdNDPZ/BDneaMw=; b=WwsNG9ymCV6zQROd0rzAKN
-	l+oRVmmHJEbC/plsaW0caKKlckDVwahHcq0E5OZonJ2hOofpzw95k5rUu7M8EM00
-	Loewl11Tjk65VWfgqLwpIHROt14A3JSd7OZITA4IdRq+L4+l2kIS71yehbWRHSZy
-	YtcOGNc4s6I9oFLdMNM1u+ZgD+Kb/bRi1FP/WOMrYr7bcq1B+7F6iIuNM9u9OrX5
-	NjYmjGCzK4JFRXtGxELWAGBaCKSjMu4XNBTovaqskNtwp35/ejdZjyU9z2vrWvO3
-	5M9Fkthr36MhzKbTxgQSd64obn0tl3wj+8tWkzHzIPC7Q7owQuwqyzmE77uGsHKA
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchfujr-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 14:10:18 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDJO1l090123;
-	Mon, 30 Nov 2026 14:10:17 GMT
-Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8byxvwgv-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 14:10:17 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com [10.20.54.100])
-	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUEADLp39846212
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 14:10:14 GMT
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E2CDC2004B;
-	Mon, 30 Nov 2026 14:10:13 +0000 (GMT)
-Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7E43520040;
-	Mon, 30 Nov 2026 14:10:13 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 30 Nov 2026 14:10:13 +0000 (GMT)
-Message-ID: <142e48b3-6909-4aa6-a8be-cd48ecd2a78d@de.ibm.com>
-Date: Mon, 30 Nov 2026 15:10:13 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XeZiWvKg
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DEE291595;
+	Mon, 30 Nov 2026 06:18:56 -0800 (PST)
+Received: from raptor (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 53FD93F7D8;
+	Mon, 30 Nov 2026 06:18:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796048339; bh=NkoXfhZyQOKmS7f284PA33BaatZNbGFd3ItlY7HcFdU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=XeZiWvKgoHNnNBS4h086HhxTvYIY6cglphus3hyeGtH4wqbIlahjgdFrdZ4+IhyRV
+	 Glj1Ez62nJ45lW+k4KO/Yt85r7AR2sdI2NQxeRmLeCjH5QWtBAdwtxx63iWXuRty1n
+	 zuKPuWj8Ggjrd1Ft6XJeGFXm9I0oPvmz6eWXY994=
+Date: Mon, 30 Nov 2026 14:18:55 +0000
+From: Alexandru Elisei <alexandru.elisei@arm.com>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org
+Subject: Re: [PATCH kvm-unit-tests] run_tests: replace disabled_if with target
+Message-ID: <aw2Fz-fSgPdr5_49@raptor>
+References: <20261127112751.2510760-1-pbonzini@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -85,125 +58,237 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 02/12] KVM: s390: Fix potential leak in
- kvm_s390_get_io_int()
-To: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, frankja@linux.ibm.com,
-        david@kernel.org, nrb@linux.ibm.com, schlameuss@linux.ibm.com,
-        gra@linux.ibm.com, seiden@linux.ibm.com
-References: <20261127150411.221072-1-imbrenda@linux.ibm.com>
- <20261127150411.221072-3-imbrenda@linux.ibm.com>
- <5911108a-6fec-4c78-b348-2e48758f42c2@de.ibm.com>
- <20261130150415.53d2cf96@p-imbrenda>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@de.ibm.com>
-In-Reply-To: <20261130150415.53d2cf96@p-imbrenda>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1NiBTYWx0ZWRfX9i0rXmDC+jgQ
- tnAyB1C0RHAMp35ZPCLmDtB6ZQKQeJ5a9JOnMCTlw/ll6clOL98C10cCu71Rm55QW+Vh/KsRkHt
- JoGc6C35Qyc6cbWySh3bOqD3Fyq28JvP1HKXXRq8LOalI/aIOPGFQmiAXlbr8g9hhJG9BKkiwwP
- SwO0pvKdMfdVFIIGlzBK6jtxD4qT6xPcZ17awiJUyVSlHbSniRztFhj33Rwcm3taE9/EbPAihV4
- JRRabkuD4D3jwY/wUwMA4xMA15MR8C1/sfIlmAZwVU6Wm8F/MVr5RhSrheBaeUO5R+EkH5V+YA1
- JdRLJF2nPQe2HOjDAgoj4/7spKKzTsRzxRoIPrCC1MVZPJlisW+m73wo6x4N89fGG3ovQtEuN+t
- Wek5heFAT24t1jQF4LycEQNEwRZh80pXNCTBZchq9s1FJh8f6y7gyr1iMUEVkGYMVmJI5VsrtfC
- gpjqXuk5oKHtTreTMpQ==
-X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b0d83ca cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
- a=VwQbUJbxAAAA:8 a=XIhePHW4NSt1sgmx1xUA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: omtjZ0ZaCzvXfMEsW0F4gAl2QB5-59xK
-X-Proofpoint-GUID: omtjZ0ZaCzvXfMEsW0F4gAl2QB5-59xK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1NiBTYWx0ZWRfXyS6+fXbhAZyo
- JaQ4WYgxa0Mly7x9nRR/zegS7rrMU6dnyTVMvBqlzxdbTKsZAujZ//jDel1T8cwVWyJlec/+oi4
- 9Vfj9bQVCrDgGDZkr0tipREc8SaqUuw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
- adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300056
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127112751.2510760-1-pbonzini@redhat.com>
 
+Hi Paolo,
 
+On Fri, Nov 27, 2026 at 12:27:51PM +0100, Paolo Bonzini wrote:
+> All instances of disabled_if are used to prevent the test from running
+> with kvmtool.  Make that explicit, just making target.
 
-Am 30.11.26 um 15:04 schrieb Claudio Imbrenda:
-> On Mon, 30 Nov 2026 09:23:37 +0100
-> Christian Borntraeger <borntraeger@de.ibm.com> wrote:
+The plan with disabled_if was to use it to express more complex conditions, for
+example, do not run the test if the vmm is kvmtool and efi is enabled.
+
+No problem with replacing it with target, since that's the way it ended up being
+used. If we find ourselves needed something more complex than target, we can
+revisit the disabled_if test parameter, or find something else.
+
 > 
->> Am 27.11.26 um 16:04 schrieb Claudio Imbrenda:
->>> In case all of the following apply at the same time:
->>>
->>> * a higher priority GISA interrupt is pending
->>> * a lower priority classic interrupt is also pending
->>> * the pending interrupt queue is full
->>>
->>> then kvm_s390_reinject_io_int() will fail, the classic interrupt is
->>> dropped and its memory is leaked.
->>>
->>> Fix by checking whether the reinjection of the interrupt succeeded, and
->>> free it if not. The interrupt is still dropped, but no leak occurs.
->>>
->>> This is not expected to happen during normal guest operation, due to
->>> the large maximum size of the pending interrupt queue.
->>>
->>> Fixes: 4b35f65e67ee ("KVM: s390: make kvm_s390_get_io_int() aware of GISA")
->>> Cc: stable@vger.kernel.org
->>> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
->>> ---
->>>    arch/s390/kvm/s390/interrupt.c | 13 +++++++++++--
->>>    1 file changed, 11 insertions(+), 2 deletions(-)
->>>
->>> diff --git a/arch/s390/kvm/s390/interrupt.c b/arch/s390/kvm/s390/interrupt.c
->>> index 31a6074feffc..33672f093322 100644
->>> --- a/arch/s390/kvm/s390/interrupt.c
->>> +++ b/arch/s390/kvm/s390/interrupt.c
->>> @@ -1775,8 +1775,17 @@ struct kvm_s390_interrupt_info *kvm_s390_get_io_int(struct kvm *kvm,
->>>    	if (tmp_inti) {
->>>    		tmp_inti->type = KVM_S390_INT_IO(1, 0, 0, 0);
->>>    		tmp_inti->io.io_int_word = isc_to_int_word(isc);
->>> -		if (inti)
->>> -			kvm_s390_reinject_io_int(kvm, inti);
->>> +		if (inti) {
->>> +			/*
->>> +			 * The maximum number of pending interrupts is so
->>> +			 * high that this is impossible in practice during
->>> +			 * normal guest operation.
->>> +			 * Drop the interrupt if the limit was somehow
->>> +			 * reached anyway, and free it, to avoid a leak.
->>> +			 */
->>> +			if (kvm_s390_reinject_io_int(kvm, inti))
->>> +				kfree(inti);
->>> +		}
->>
->> can we do an even better another workaround? make the gisa interrupt lower priority and keep it
->> queued and inject the classic interrupt instead. something like
->>
->>                   if (inti && kvm_s390_reinject_io_int(kvm, inti)) {
->>                           /*
->>                            * The floating I/O queue is full: deliver the classical
->>                            * I/O interrupt and leave the adapter interrupt in GISA.
->>                            */
->>                           kfree(tmp_inti);
->>                           gisa_set_ipm_gisc(gi->origin, isc);
->>                           goto out;
->>                   }
->>                   inti = tmp_inti;
->>
->>
->>
->> This is still a violation, but wrong prio is better then a lost interrupt.
->>
-> 
-> fair enough, since it's already almost impossible to reach this
-> scenario, and dropping an interrupt is a violation anyway, we might as
-> well just disrespect priorities and not drop anything.
-> 
-> Shall I write a proper patch, or do you want to do it yourself?
+> Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+> ---
+>  arm/unittests.cfg       | 14 +++++++-------
+>  docs/unittests.txt      | 16 +++++-----------
+>  scripts/common.bash     | 12 ++++++------
+>  scripts/runtime.bash    |  8 ++++----
+>  scripts/s390x/func.bash |  5 +++--
+>  5 files changed, 25 insertions(+), 30 deletions(-)
 
-If you can do that, feel free. This is probably not super super urgent.
-If you dont have time let me know and I will do it.
+I tried to apply your patch, but git rejected it when applying to
+scripts/common.bash.
+
+Looking at common.bash from current master (commit 32f8ad451c5e, "Merge tag
+'kvm-x86-2026.10.02' of https://github.com/kvm-x86/kvm-unit-tests into HEAD'),
+there is no variable named 'current' in for_each_unittest().
+
+Thanks,
+Alex
+
+> 
+> diff --git a/arm/unittests.cfg b/arm/unittests.cfg
+> index 12fc4468..df6f6d4e 100644
+> --- a/arm/unittests.cfg
+> +++ b/arm/unittests.cfg
+> @@ -43,7 +43,7 @@ groups = selftest
+>  [pci-test]
+>  file = pci-test.flat
+>  groups = pci
+> -disabled_if = [[ "$TARGET" != qemu ]]
+> +target = qemu
+>  
+>  # Test PMU support
+>  [pmu-cycle-counter]
+> @@ -220,7 +220,7 @@ test_args = its-migration
+>  qemu_params = -machine gic-version=3
+>  kvmtool_params = --irqchip=gicv3
+>  groups = its migration
+> -disabled_if = [[ "$TARGET" != qemu ]]
+> +target = qemu
+>  arch = arm64
+>  
+>  [its-pending-migration]
+> @@ -230,7 +230,7 @@ test_args = its-pending-migration
+>  qemu_params = -machine gic-version=3
+>  kvmtool_params = --irqchip=gicv3
+>  groups = its migration
+> -disabled_if = [[ "$TARGET" != qemu ]]
+> +target = qemu
+>  arch = arm64
+>  
+>  [its-migrate-unmapped-collection]
+> @@ -240,7 +240,7 @@ test_args = its-migrate-unmapped-collection
+>  qemu_params = -machine gic-version=3
+>  kvmtool_params = --irqchip=gicv3
+>  groups = its migration
+> -disabled_if = [[ "$TARGET" != qemu ]]
+> +target = qemu
+>  arch = arm64
+>  
+>  # Test PSCI emulation
+> @@ -282,7 +282,7 @@ file = debug.flat
+>  arch = arm64
+>  test_args = bp-migration
+>  groups = debug migration
+> -disabled_if = [[ "$TARGET" != qemu ]]
+> +target = qemu
+>  
+>  [debug-wp]
+>  file = debug.flat
+> @@ -295,7 +295,7 @@ file = debug.flat
+>  arch = arm64
+>  test_args = wp-migration
+>  groups = debug migration
+> -disabled_if = [[ "$TARGET" != qemu ]]
+> +target = qemu
+>  
+>  [debug-sstep]
+>  file = debug.flat
+> @@ -308,7 +308,7 @@ file = debug.flat
+>  arch = arm64
+>  test_args = ss-migration
+>  groups = debug migration
+> -disabled_if = [[ "$TARGET" != qemu ]]
+> +target = qemu
+>  
+>  # FPU/SIMD test
+>  [fpu-context]
+> diff --git a/docs/unittests.txt b/docs/unittests.txt
+> index 921318a6..fa0eb03d 100644
+> --- a/docs/unittests.txt
+> +++ b/docs/unittests.txt
+> @@ -125,15 +125,9 @@ The path and value cannot contain space, =, or shell wildcard characters.
+>  
+>  Can be overwritten with the CHECK environment variable with the same syntax.
+>  
+> -disabled_if
+> ------------
+> -disabled_if = <condition>
+> +target
+> +------
+> +target = <target1> <target2> ...
+>  
+> -Do not run the test if <condition> is met. <condition> will be fed unmodified
+> -to a bash 'if' statement and follows the same syntax.
+> -
+> -This can be used to prevent running a test when kvm-unit-tests is configured a
+> -certain way. For example, it can be used to skip a qemu specific test when
+> -using another VMM and using UEFI:
+> -
+> -disabled_if = [[ "$TARGET" != qemu ]] && [[ "$CONFIG_EFI" = y ]]
+> +Restrict the test to the listed VMM targets, such as `qemu` or `kvmtool`.
+> +By default, the test can run with either target.
+> diff --git a/scripts/common.bash b/scripts/common.bash
+> index 47c45660..0f8ae5d6 100644
+> --- a/scripts/common.bash
+> +++ b/scripts/common.bash
+> @@ -16,7 +16,7 @@ function for_each_unittest()
+>  	local check
+>  	local accel
+>  	local timeout
+> -	local disabled_if
+> +	local test_target
+>  	local rematch
+>  	local raw
+>  	local current
+> @@ -50,7 +50,7 @@ function for_each_unittest()
+>  		if [[ "$line" =~ ^\[(.*)\]$ ]]; then
+>  			rematch=${BASH_REMATCH[1]}
+>  			if [ -n "${testname}" ]; then
+> -				$(arch_cmd) "$cmd" "$testname" "$groups" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout" "$disabled_if"
+> +				$(arch_cmd) "$cmd" "$testname" "$groups" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout" "$test_target"
+>  			fi
+>  			testname=$rematch
+>  			smp="$(vmm_optname_nr_cpus) 1"
+> @@ -67,7 +67,7 @@ function for_each_unittest()
+>  			check=""
+>  			accel=""
+>  			timeout=""
+> -			disabled_if=""
+> +			test_target=""
+>  			continue
+>  		fi
+>  
+> @@ -97,8 +97,8 @@ function for_each_unittest()
+>  		elif [[ $line =~ ^check\ *=\ *(.*)$ ]]; then
+>  			current=check
+>  			value=${BASH_REMATCH[1]}
+> -		elif [[ $line =~ ^disabled_if\ *=\ *(.*)$ ]]; then
+> -			current=disabled_if
+> +		elif [[ $line =~ ^target\ *=\ *(.*)$ ]]; then
+> +			current=test_target
+>  			value=${BASH_REMATCH[1]}
+>  		elif [[ $line =~ ^accel\ *=\ *(.*)$ ]]; then
+>  			current=accel
+> @@ -114,7 +114,7 @@ function for_each_unittest()
+>  		[ -n "$current" ] && eval "$current=\$value"
+>  	done
+>  	if [ -n "${testname}" ]; then
+> -		$(arch_cmd) "$cmd" "$testname" "$groups" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout"
+> +		$(arch_cmd) "$cmd" "$testname" "$groups" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout" "$test_target"
+>  	fi
+>  	exec {fd}<&-
+>  }
+> diff --git a/scripts/runtime.bash b/scripts/runtime.bash
+> index bf5e2125..67518ca3 100644
+> --- a/scripts/runtime.bash
+> +++ b/scripts/runtime.bash
+> @@ -82,7 +82,7 @@ function run()
+>      local check="${CHECK:-$9}"
+>      local accel="${10}"
+>      local timeout="${TIMEOUT:-${11:-90s}}" # TIMEOUT env var overrides unittests.cfg
+> -    local disabled_if="${12}"
+> +    local test_target="${12}"
+>  
+>      if [ "${CONFIG_EFI}" == "y" ]; then
+>          kernel=${kernel/%.flat/.efi}
+> @@ -130,9 +130,9 @@ function run()
+>          accel="$ACCEL"
+>      fi
+>  
+> -    if [[ "$disabled_if" ]] && (eval $disabled_if); then
+> -        print_result "SKIP" $testname "" "disabled because: $disabled_if"
+> -	return 2
+> +    if [ -n "$test_target" ] && ! find_word "$(vmm_get_target)" "$test_target"; then
+> +        print_result "SKIP" $testname "" "$test_target only, but TARGET=$(vmm_get_target)"
+> +        return 2
+>      fi
+>  
+>      # check a file for a particular value before running a test
+> diff --git a/scripts/s390x/func.bash b/scripts/s390x/func.bash
+> index 28c3a70c..d5e132ef 100644
+> --- a/scripts/s390x/func.bash
+> +++ b/scripts/s390x/func.bash
+> @@ -18,9 +18,10 @@ function arch_cmd_s390x()
+>  	local check=${10}
+>  	local accel=${11}
+>  	local timeout=${12}
+> +	local test_target=${13}
+>  
+>  	# run the normal test case
+> -	"$cmd" "$testname" "$groups" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout"
+> +	"$cmd" "$testname" "$groups" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout" "$test_target"
+>  
+>  	# run PV test case
+>  	if [ "$accel" = 'tcg' ] || grep -q "migration" <<< "$groups"; then
+> @@ -36,5 +37,5 @@ function arch_cmd_s390x()
+>  		print_result 'SKIP' $testname '' 'PVM image was not created'
+>  		return 2
+>  	fi
+> -	"$cmd" "$testname" "$groups pv" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout"
+> +	"$cmd" "$testname" "$groups pv" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout" "$test_target"
+>  }
+> -- 
+> 2.56.1
+> 
+> 
