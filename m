@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048820;
-	b=mJIHD8AtcqLwZS6LGcsoiog4BXilkRhbH96QSxUsqhJHpn1vPaQJ2FeC88oFoobzgEzO
-	 1+0HZwgV9NficMdmB2fF1+UoXoc/vJIQrXCRplu94KLYUrh6mtUFXw+V+Fb6qbRU58O0x
-	 SBzg7E1Of8qRCm1+ehlzaQihYUi7nXSTP5rllCBEVMRtjuzul6OEucF5EwP+ur2MAilUr
-	 hK7vRvtkUKOFWrPdkie1vu+3c1d6KecOtEfoEcVPhd+l6u3zhGXZ9kbXBLKwX726Gk94C
-	 EmMQ8m4zmKhykaCxhKIGgT9EGb5UHED8KeWeFNck8rSp6etTOldaB9LF54PiOva0Kcg==
+	t=1796049384;
+	b=5KVXylF2AROXigfT3O6HEqiu0h9BztHIGCrk5AZ2A64KbOzGE0a/ppDh/B0Djl4uT2uM
+	 hhzIPc5evKGpwHuiIuFomA9F6VUFcgjV9arXVAy16Nbwt72Kuidht8rliA1lFdFOV8gqc
+	 4mYiRlBWAK7wql1dcXybivE+D3Bs/ZzXEDaAXzPlVgfBjpg/AZamBZvKK83Y0m5dzydmE
+	 f47U294rreeOxhx1uf05bvdnKc21KveUzmK/+jHEvJ1Gq2d7cFFrlFEuFhL6xEZ1ETHYk
+	 pokhhu9nqhEwfLNYjCnw+EaeUK56/6I33eUMDsrEpFk3pbIFYS/POWVwdSH9VGxnTfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048820;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049384;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=v04B2nWHFSOypxX3U9OhDg/AsIgnKnOYXCtAh9B1xLw=;
-	b=yhHQSMjtsdcYUDAivGLh3TVupgeFrydUb90Uq2V3TZFW0SGKF+goCGvEtR62Qfbhrobu
-	 +gQ9REi4hQns8bzo/tMsC/EkjQJSiQe3/9EUgcBo1xUsF80ov9NKLc0Xxjs85YF+L98nd
-	 /rtEMJ7JlD1/Wyn873PWPvUQ9iQ40CB5e6iICaAzo5ySKk59gSg/flhxIqnQAvoP0m9jS
-	 nM/tiwDHPPZXSaKtShDt4PorjmHlSDw+MrMBD+6IQrTo+Jl2JT8rbDBbRVQm3XCmH7yA+
-	 I2o5n1rKGInpuxd2w29Dtep049IJdECsbQKf47CigHj6e1QoNJL23v0854kbo0bhASQ==
+	 Content-Transfer-Encoding:Sender:X-SRS-Rewrite;
+	bh=DMgWi5nhxpWJkX79kt5o/JDMtDdSOmr8q3sqflyys5E=;
+	b=FWT2PtdHFajElnNKIMmx+uZpduYP6Tkd77+YFjy+nZxmTPr9X73gRyn+F/gLvEOLkaKS
+	 DZE0Uu5COzoqt3r3cqaqW4OgQIWpo4aM3ouXPzMWlIMmtFpnebs2bqKk3ACyC0asjNGXY
+	 FYI0WeGz73+ab3NRsVsJjbp3y+XrZg1PLHETPEGhbsnMvEZjpP696xWbGyFCTu70QC53o
+	 vRHo0KOLyHj/QakM7Kzh4FJbFuYSUkA7olRbenFd3+6Uk5I546fPuotySu0f7zn2DXrgz
+	 uZx9JgYbJvmUX83DzlvSn6Z/LJ6RsEsW9efFX7Vfz0fcWK8vDuRlkukB1qZn4DGWgHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bPRkQaIx;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D2D3606A330;
-	Mon, 30 Nov 2026 14:27:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D2D3606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=casper.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b="NoE4/V8U";
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D2A9606A31C
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:36:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D2A9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bPRkQaIx
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AA7711650;
-	Mon, 30 Nov 2026 06:26:56 -0800 (PST)
-Received: from e122027.arm.com (unknown [10.57.63.145])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 383A83F7D8;
-	Mon, 30 Nov 2026 06:26:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796048819; bh=nj0ekVJSh1hE/G/r4U1rvAOQi4ocMq+J+jjssTiBSK4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=bPRkQaIxjFCy4f6U1CWZpBRk3SYXCVYufQTXWjm0Y4xZeGfKe0lGXhm1YZj4tQr8k
-	 DC82CvF5JCikKO9fZL3QOsuu3iRSOc5Ii6g9Z2oRfmIXqipYc/ZFBLaEFwzq5R0gck
-	 dT/zTjK/lnXoGMDs6aF9Ldz8QIIr1Ghz4GEGSya0=
-From: Steven Price <steven.price@arm.com>
-To: kvm@vger.kernel.org,
-	kvmarm@lists.linux.dev
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	James Morse <james.morse@arm.com>,
-	Oliver Upton <oliver.upton@linux.dev>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Joey Gouly <joey.gouly@arm.com>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Christoffer Dall <christoffer.dall@arm.com>,
-	Fuad Tabba <tabba@google.com>,
-	linux-coco@lists.linux.dev,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	Gavin Shan <gshan@redhat.com>,
-	Shanker Donthineni <sdonthineni@nvidia.com>,
-	Alper Gun <alpergun@google.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-	Emi Kisanuki <fj0570is@fujitsu.com>,
-	Vishal Annapurve <vannapurve@google.com>,
-	WeiLin.Chang@arm.com,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Kohei Enju <enju.kohei@fujitsu.com>,
-	Steven Price <steven.price@arm.com>
-Subject: [PATCH v5 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU operations
-Date: Mon, 30 Nov 2026 14:25:32 +0000
-Message-ID: <20261130142534.219108-12-steven.price@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130142534.219108-1-steven.price@arm.com>
-References: <20261130142534.219108-1-steven.price@arm.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=NoE4/V8U
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Sender:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=DMgWi5nhxpWJkX79kt5o/JDMtDdSOmr8q3sqflyys5E=; b=NoE4/V8U0+GWNr71PFmAmXk+wb
+	AGaklYCvy10lCDvLNn7z4EzsGGHZsdAD4yAl1F1Qg8j3HseoG4V6hRGqACo82Kcnw3ezfbdDusXG/
+	urljV2Vpg9UP73pcK0sQZJrRfgwvx346ZNUzvVU9u5wRL0ziEdD2UDn2ss4KFK+6ZoqvsnpqGUNBV
+	6ScdD6UPh61+Y17dRPgKUBqWJi+LLpcvqrNz3WoRxjXSIBZn26U223yMfHSu0VewiLdk2kVqSVZrE
+	gk+vHnWJiDdBzVDQ+3zua1E5d1AWSwTPTG11fVCbzyt5fevnP2S9iQoT4apwahVLNoKp4Sp8QzMWx
+	0NH6IrIw==;
+Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY2UO-0000000EoJX-0ceJ;
+	Mon, 30 Nov 2026 14:36:20 +0000
+Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red Hat Linux))
+	id 1xY2UN-00000000v5I-3vzH;
+	Mon, 30 Nov 2026 14:36:19 +0000
+From: David Woodhouse <dwmw2@infradead.org>
+To: qemu-devel@nongnu.org
+Cc: xen-devel@lists.xenproject.org,
+	kvm@vger.kernel.org,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Peter Maydell <peter.maydell@linaro.org>,
+	Paul Durrant <paul@xen.org>,
+	Stefano Stabellini <sstabellini@kernel.org>,
+	Anthony PERARD <anthony@xenproject.org>,
+	"Edgar E . Iglesias" <edgar.iglesias@gmail.com>,
+	"Michael S . Tsirkin" <mst@redhat.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Marcelo Tosatti <mtosatti@redhat.com>,
+	=?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Philippe=20Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+	=?UTF-8?q?Alex=20Benn=C3=A9e?= <alex.bennee@linaro.org>,
+	Hui Peng <benquike@gmail.com>,
+	Mark Syms <mark.syms@citrix.com>,
+	Feifan Qian <bea1e@proton.me>,
+	David Woodhouse <dwmw@amazon.co.uk>
+Subject: [PULL 02/21] i386/xen: Don't resample GSI when per-vCPU upcall vector is in use
+Date: Mon, 30 Nov 2026 14:36:00 +0000
+Message-ID: <20261130143619.219423-3-dwmw2@infradead.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
+References: <20261130143619.219423-1-dwmw2@infradead.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -86,153 +87,52 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Sender: David Woodhouse <dwmw2@infradead.org>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
 
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
+From: David Woodhouse <dwmw@amazon.co.uk>
 
-Register the Realm stage-2 MMU operations now that the RMM mapping
-and unmapping helpers are available. Route unmapping through the
-RMM, and use the Realm-specific fault handler for Realm memory faults.
+The callback_via GSI (or PCI INTx) and the per-vCPU upcall vector are
+mutually exclusive delivery mechanisms for Xen event channel upcalls.
+Xen itself will never assert the callback GSI for a vCPU which has a
+per-vCPU upcall vector configured.
 
-The RMM handles TLB invalidation when stage-2 mappings change, so
-the host has no separate TLB flush to perform. Realm stage-2 does
-not support access flags, including for shared IPAs.
+When the interrupt is acked, QEMU's resampling logic reasserts the
+GSI if evtchn_upcall_pending is still set. If the guest has configured
+a per-vCPU upcall vector, events are delivered through that vector and
+the GSI is unexpected; a guest which receives both the vector upcall
+and a spurious GSI interrupt for the same event can crash. This was
+observed in production with Windows guests on a different VMM which
+implements the same resampling logic.
 
-Realm teardown destroys non-root RTTs through RMI, so the Realm
-stage-2 destruction callback frees only the root RTT pages.
+If a per-vCPU upcall vector is configured, don't resample the GSI;
+just deassert it.
 
-Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-Signed-off-by: Steven Price <steven.price@arm.com>
-
+Fixes: ddf0fd9ae1fd ("hw/xen: Support HVM_PARAM_CALLBACK_TYPE_GSI callback")
+Reviewed-by: Paul Durrant <paul@xen.org>
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
-Changes since v4:
-- Omit Realm stage-2 debugfs dumps because the host cannot access RTTs.
+ target/i386/kvm/xen-emu.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Changes since v3:
-- Register realm_mem_abort() as the Realm stage-2 fault handler.
-
-Changes since v2:
-- Move common stage-2 destruction dispatch to a separate patch;
-  retain the Realm-specific destruction callback here.
----
- arch/arm64/kvm/mmu.c    | 47 +++++++++++++++++++++++++++++++++++++++--
- arch/arm64/kvm/ptdump.c |  4 ++--
- 2 files changed, 47 insertions(+), 4 deletions(-)
-
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index c64dbf947979..3bfbe3c99203 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -191,6 +191,12 @@ static int kvm_vm_flush_remote_tlbs(struct kvm *kvm)
- 	return 0;
- }
+diff --git a/target/i386/kvm/xen-emu.c b/target/i386/kvm/xen-emu.c
+index 29364a9279..7337561b15 100644
+--- a/target/i386/kvm/xen-emu.c
++++ b/target/i386/kvm/xen-emu.c
+@@ -435,6 +435,13 @@ void kvm_xen_maybe_deassert_callback(CPUState *cs)
+         return;
+     }
  
-+static int realm_flush_remote_tlbs(struct kvm *kvm)
-+{
-+	/* Nothing to do here, RMM does the job */
-+	return 0;
-+}
++    if (env->xen_vcpu_callback_vector) {
++        BQL_LOCK_GUARD();
++        env->xen_callback_asserted = false;
++        xen_evtchn_set_callback_level(0);
++        return;
++    }
 +
- /**
-  * kvm_arch_flush_remote_tlbs() - flush all VM TLB entries for v7/8
-  * @kvm:	pointer to kvm structure.
-@@ -218,6 +224,13 @@ static int kvm_vm_flush_remote_tlbs_range(struct kvm *kvm,
- 	return 0;
- }
- 
-+static int realm_flush_remote_tlbs_range(struct kvm *kvm,
-+					 gfn_t gfn, u64 nr_pages)
-+{
-+	/* Nothing to do here, RMM does the job */
-+	return 0;
-+}
-+
- int kvm_arch_flush_remote_tlbs_range(struct kvm *kvm,
- 				     gfn_t gfn, u64 nr_pages)
- {
-@@ -353,6 +366,15 @@ static void no_stage2_unmap_range(struct kvm_s2_mmu *mmu,
- {
- }
- 
-+static void realm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
-+				     phys_addr_t start, u64 size, bool may_block,
-+				     enum kvm_gfn_range_filter filter)
-+{
-+	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
-+
-+	kvm_realm_unmap_range_filter(kvm, start, size, may_block, filter);
-+}
-+
- /*
-  * Unmapping vs dcache management:
-  *
-@@ -1054,6 +1076,17 @@ static void pkvm_stage2_destroy(struct kvm_pgtable *pgt)
- 	pkvm_pgtable_stage2_destroy_pgd(pgt);
- }
- 
-+static void realm_stage2_destroy(struct kvm_pgtable *pgt)
-+{
-+	/*
-+	 * Realm RTTs are inaccessible to the host and may contain stale data
-+	 * after the RMM has released them. The non-root RTTs are explicitly
-+	 * destroyed through RMI before the RD is destroyed; only the root PGD
-+	 * pages remain to be freed here.
-+	 */
-+	kvm_pgtable_stage2_destroy_pgd(pgt);
-+}
-+
- static void kvm_stage2_destroy(struct kvm_pgtable *pgt)
- {
- 	struct kvm *kvm = kvm_s2_mmu_to_kvm(pgt->mmu);
-@@ -2478,7 +2511,7 @@ static int kvm_vm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
- 		return user_mem_abort(s2fd, NULL, kvm_s2_fault_map);
- }
- 
--static int __maybe_unused realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
-+static int realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
- {
- 	struct kvm *kvm = s2fd->vcpu->kvm;
- 
-@@ -3350,6 +3383,16 @@ static const struct kvm_vm_s2_ops kvm_default_vm_s2_ops = {
- 	.vm_mem_abort			= kvm_vm_mem_abort,
- };
- 
-+static const struct kvm_vm_s2_ops realm_vm_s2_ops = {
-+	.vm_stage2_destroy		= realm_stage2_destroy,
-+	.vm_flush_remote_tlbs		= realm_flush_remote_tlbs,
-+	.vm_flush_remote_tlbs_range	= realm_flush_remote_tlbs_range,
-+	.vm_age_gfn			= no_age_gfn,
-+	.vm_test_age_gfn		= no_age_gfn,
-+	.vm_stage2_unmap_range		= realm_stage2_unmap_range,
-+	.vm_mem_abort			= realm_mem_abort,
-+};
-+
- #define KVM_VM_S2_OPS(flavor, ops)		\
- 		[(flavor)] = &(ops)
- 
-@@ -3358,7 +3401,7 @@ static const struct kvm_vm_s2_ops *arm64_vm_s2_ops[] = {
- 	KVM_VM_S2_OPS(VM_NVHE, kvm_default_vm_s2_ops),
- 	KVM_VM_S2_OPS(VM_PKVM, pkvm_vm_s2_ops),
- 	KVM_VM_S2_OPS(VM_PROTECTED_PKVM, protected_pkvm_vm_s2_ops),
--	[VM_REALM] = NULL,
-+	KVM_VM_S2_OPS(VM_REALM, realm_vm_s2_ops),
- };
- 
- static int kvm_vm_init_vm_s2_ops(struct kvm *kvm)
-diff --git a/arch/arm64/kvm/ptdump.c b/arch/arm64/kvm/ptdump.c
-index 9f0aebacea5b..ec3acbefa1be 100644
---- a/arch/arm64/kvm/ptdump.c
-+++ b/arch/arm64/kvm/ptdump.c
-@@ -321,8 +321,8 @@ void kvm_nested_s2_ptdump_create_debugfs(struct kvm_s2_mmu *mmu, int idx)
- 
- void kvm_s2_ptdump_create_debugfs(struct kvm *kvm)
- {
--	/* pKVM handles the page-tables in the hypervisor */
--	if (is_protected_kvm_enabled())
-+	/* Protected VMs have stage-2 tables outside the host's access. */
-+	if (kvm_vm_hyp_is_distrusting(kvm))
- 		return;
- 
- 	debugfs_create_file("stage2_page_tables", 0400, kvm->debugfs_dentry,
+     /* If the evtchn_upcall_pending flag is cleared, turn the GSI off. */
+     if (!vi->evtchn_upcall_pending) {
+         bql_lock();
 -- 
-2.43.0
+2.55.0
 
