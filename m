@@ -1,41 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050828;
-	b=RPSTQxGTzsIW/zfukUloAM/qBzeIb7+Sqov7iydSAe4JOPk1Kkd4adTUk+wvH3b8ytnD
-	 kYZ0JJ5+pMMDCB5PZJCBVAwHZBUE7lqcDbcrLiqJM2lsvTD+UPbshmABItZEIgULe/wYl
-	 Km+RO4a1m0hBk4TwrYyre9pdvpPG6kY3AE4lysk7YJDMQrmWV0asO7PM7dAgCLCEWkbw+
-	 xK0Mo5wRADRE0DASUCx8RImWH95v3r0VzER5Ae3gk1XCpjurm5YnJtgs5/nQ2wlCmc3ni
-	 lFUGE4Qr7pPv/Ke0IVsjGRDaM+ZXAmKWkThTc6D5qJcRVc+gWj8Zg4oPNHnW880y8LA==
+	t=1796052513;
+	b=Srzc3rsSw+JwxpI/rAvz0DbmreO5zQGcCjOpI9/VvD/6TDBZp62tXGrXhJtfzuJQz6fy
+	 dT+mSeBmeEFzumYI5zJPbE/JpO//NShAZIUdkNUdkLQAYzEksV/VUh7o3v7o85BH7tNaG
+	 FGIV/Lqciehl2HO6u0eprzAFi4uyy85Bi2tiMauAl5fzPywkN67TRA53ncV93JvS4i7t9
+	 thbXuaXx8ej7QsCwCDlR7gbEpk9C8s15Uq2aDpMYpDkovFtPUXJ/uWFP0GSM++3JquarL
+	 wlbGYqypmc4uvPc5dPxjdgbG1PjYCBxfTRW7yjM13YQokenyljIirGZrgZYAo83bRKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050828;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=TUu33+BQeMbGJTEDrEhEU3o19z9TthQLUr8Bca/QoO0=;
-	b=zs3VMH0A+wvxfhiWHdiRN6821pbjh+Kxjdysqc9GWngJqzt+io5SocAbce3dS2R0fEcd
-	 Dt4KTMLIgK17k3cyks3XYUN/UBzNSZx1AG9MLbs8jAE/venYla8jqtwL3ZtsrnPhDLXS4
-	 IaTVMX0WtVLb1B0I+Kh7H93jWPNsxFQjSg0Xqolg70XW8moU5cRVc5oD6fEvh3vEFjs0K
-	 /1ZVN8h+Bq8IkmrOBOFLB2ZGeL5dBBz8VQTj5oW3DRJx2cdvV8r/oOq0AFeVnFu3aTAws
-	 cQedexwq1ZiteQSiUc0/ltPFEFmpNlb3ZEtj0VUQvIKaEovJZJ03bk0oSdy1P/uASJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052513;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=d8vKOm7VnbyhZx+y5NJ/tPt1nRv5OjF7AlTfX+7bj0c=;
+	b=MTphFA5wESycD1jVaW9MktfIzsR6VCd0jM234BgkrPJzAH06hDD74s+/73u0+zXblMrV
+	 H1Vb0cEyjW436za5QXcQwteM1btq/hw24AHk5Pa9qbKug8o+Mr+oEsGudyYozgWrMdVke
+	 GKqFL3kKAxFzdO7SG0TKYzqi6jyd1pcwQGiNCua6GJS9PV1kebCzlzJZtByGzIOyqUjT8
+	 vxs5iLk+hKxMZjfkTxS1emMBEIqDHvLkWRkq7YlAptUErphk8i00NgRoF5C6RD9X/1+D4
+	 a6KRMM0Xr7qNDXF3cZn6yBXceQ6XLi/sC4CDmH6KYWerST/4BBzbuuQqBlokxjsWSMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phytium.com.cn;
-	spf=pass smtp.mailfrom=phytium.com.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 78DEA606A320
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 15:00:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78DEA606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phytium.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phytium.com.cn
-Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
-	by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwAnL5+Fjw1rxZA8Bw--.43052S2;
-	Mon, 30 Nov 2026 23:00:21 +0800 (CST)
-Received: from [192.168.31.147] (unknown [113.246.117.166])
-	by mail (Coremail) with SMTP id AQAAf8Dwr3R0jw1rxLcBAQ--.48787S2;
-	Mon, 30 Nov 2026 23:00:08 +0800 (CST)
-Message-ID: <cd639264-126e-4041-a25c-36048a8f0418@phytium.com.cn>
-Date: Mon, 30 Nov 2026 23:00:03 +0800
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JH5oQ6dC;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 551F4606A325
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 15:28:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 551F4606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JH5oQ6dC
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0afdb97abso446915ad.1
+        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 07:28:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796052513; x=1796657313; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=d8vKOm7VnbyhZx+y5NJ/tPt1nRv5OjF7AlTfX+7bj0c=;
+        b=JH5oQ6dCX7cxRLoOuo3fa3mCUGXjB/ztNYi5E5h5Gjb1LjyRQdNiBzFUUKVHkjVPeY
+         gaKMir1g50GfMTYvic1RaahY2w2+saGXVeuHsoOBqf9ZqFPYdDxSMG0EAIXMyL41zxGY
+         BFp4oQ4mvnwDAi96zH+vKviC2+EMaHKra4xH1awpwPH2yvGLZ/TxfMJWJ2j+p4RABw/b
+         Wn5Po8YLs3g5dk42laJZK7lGY48T/gbavni6Yrv78cnIOAuT61FNpTY0Y5cuMzhuhcZ3
+         NodnTwBjKddI7CX+MwpUGR0Y4WxFjVQgrj4Wg5G8DTPFSrpCtiZQqTNN8oaO5MYO+gx6
+         DXmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796052513; x=1796657313;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d8vKOm7VnbyhZx+y5NJ/tPt1nRv5OjF7AlTfX+7bj0c=;
+        b=yuWNa2GftDm//bsXYygZPul++cNFvtQ7vZPjW7mHAZo3917Eon0tqz5yB4AsAAN38h
+         0d71td2VBu6YKmCS2O6xnSag81hOjFUqHOHqm47LIiZ2eCenPRSh6MGafiKyfBsBS1Qf
+         kjtSxym9IlLORReGBgIF0PW3p+NZM51+2gU2Pr9dSoRgPy1VyZKZEbY/MnnF40MErPce
+         ke3I2BuFV8idHTfbAwuTQy01G2zlDGxpPTH5reIEEn219bHm1Tf3X2sNYdAdxyYRMDVt
+         2zDZzlNsUZ249nnnEjwfV7LGUBRRPc2bhya1nM1ufwG8v3URJJQsdiULaMeSib8oHRkK
+         EP/g==
+X-Forwarded-Encrypted: i=1; AL+hErH1SawnREX9YWf6Pv2Xhn2KJIpfjvuARshbD83zFoPN2EtGBB5b5PH3o33aQgRffeJ1yzI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NbC4GWqpcOLQTK0E3XAGCxTinACfWYvG+TbY0vFO6fLFXTEhN
+	SI47BIXXB9eQSeDs2K2+/R/v05GfZqIbM1RTHJli6B3bn04pDGogdnl2Lutjt8qsPQ==
+X-Gm-Gg: AZFdTZcyxJfUZd1bLUkPx6FXR2qpcEwg7z8e4NjuQU0AMzMKdWT8bAUipGFYrjhnkDB
+	FBVrBllZjZ8cyIX69w9cuPbbK+A8fjqEVT2kMyEgVS+YgCeeGEU8If8uqfti0eNbISzETl07U5k
+	Bhr4vB5UWLUtAMmTur4HQQHSd5G4I6NXykxDBj0ZvQFJcDRADCpGdAVQdvKMY0PG5seDWFO4xFP
+	nNYI+iY2BeYERVRAeCb0DPK9Dx/X/dOuld4V5+/TNlF7LpdBcrqM35HrNMCPBp7+W0504fcZNIA
+	NGL/33BIieve6ou3ZVxuO1aBbCq/FhF9z//nFEbLT9Y2ANvHteqp7Vz/Y36VgzK/lQQ8ZIVqL5Z
+	vhtCV4oCzuTny6fQ5Iiv17cjjXxvAvpswX+kHRugiUm8mqDYXKNLB5iRcoJCiFNJPTYgyVhV+cg
+	PEQjrygUP9Pj1WEbzFIPpOoGSkcnS362+JUCwqnQnby1WPfRVlzMuumXZhPQW0u4zg9aPCgTnGV
+	fwqb8TNJl5W1qugA74i5m/bdCGKwHrlbzllxr6l2/8E/gtesDy0aPilH7DkqQGdfXeByCTzBMZB
+	vhcSdyGhXPzNmH+ei5JkB6xOvZpDmmXoLxGEgb+8iGHIYkt1W843F3ump29uLxBC+xk=
+X-Received: by 2002:a17:902:cf42:b0:2eb:19f0:6e2a with SMTP id d9443c01a7336-2f066571064mr29044095ad.8.1796052512113;
+        Mon, 30 Nov 2026 07:28:32 -0800 (PST)
+Received: from google.com (105.211.142.34.bc.googleusercontent.com. [34.142.211.105])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1207f1sm167915035ad.64.2026.11.30.07.28.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 07:28:30 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:28:22 +0000
+From: Pranjal Shrivastava <praan@google.com>
+To: David Matlack <dmatlack@google.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Mostafa Saleh <smostafa@google.com>,
+	Daniel Mentz <danielmentz@google.com>,
+	Samiullah Khawaja <skhawaja@google.com>, iommu@lists.linux.dev,
+	kvm@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, Logan Odell <loganodell@google.com>,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 7/7] vfio/selftests: Add observability test for IO
+ page table usage
+Message-ID: <aw2WFpzpwJFF0r_m@google.com>
+References: <20261001224531.765278-1-praan@google.com>
+ <20261001224531.765278-8-praan@google.com>
+ <DN4PXTY768YS.3I99BQYLC8VXI@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -45,53 +110,39 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 18/20] hw/arm/rock-5b: add firmware booting
-To: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-devel@nongnu.org
-Cc: qemu-arm@nongnu.org, qemu-block@nongnu.org, kvm@vger.kernel.org,
- Peter Maydell <peter.maydell@linaro.org>,
- Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
- Paolo Bonzini <pbonzini@redhat.com>,
- Alistair Francis <alistair@alistair23.me>, Kevin Wolf <kwolf@redhat.com>,
- Hanna Reitz <hreitz@redhat.com>, Kuan-Wei Chiu <visitorckw@gmail.com>,
- =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
- Chao Liu <chao.liu@processmission.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, bin.meng@processmission.com
-References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
- <b72250e738ba553cb7a91b76824d51be44601813.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
-From: Tao Tang <tangtao1634@phytium.com.cn>
-In-Reply-To: <b72250e738ba553cb7a91b76824d51be44601813.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:AQAAf8Dwr3R0jw1rxLcBAQ--.48787S2
-X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAPBWsMfUgcLAASs7
-Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=tangtao163
-	4@phytium.com.cn;
-X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
-	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU8nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
-	nUUI43ZEXa7xR_UUUUUUUUU==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DN4PXTY768YS.3I99BQYLC8VXI@google.com>
 
+On Wed, Nov 25, 2026 at 04:33:32PM -0800, David Matlack wrote:
+> On Thu Oct 1, 2026 at 3:45 PM PDT, Pranjal Shrivastava wrote:
+> > Add a new selftest, vfio_nr_pages_test, to validate the iommu-nr-pages
+> > fdinfo metric across all IOMMU backends (Type 1 and IOMMUFD native/compat).
+> 
+> What's the status of this series? Should we expect another version
+> (e.g. after the discussion on the shrinker RFC and at LPC)?
+> 
+> nit: Please use "vfio: selftests:" as the shortlog prefix for VFIO
+> selftests (see Documentation/driver-api/vfio-selftests.rst).
+> 
 
-On 2026/11/29 03:42, Yifan Wang wrote:
-> From: Chao Liu <chao.liu@processmission.com>
->
-> Load a raw U-Boot SPL image supplied with -bios at address zero and
-> start it in non-secure EL2. SPL loads U-Boot proper from SPI NOR, and
+Yes. Following the discussion at LPC, Jason would prefer to expose this
+only through iommufd rather than VFIO type1, so I'm reworking the series
+along those lines and plan to post it soon. That drops the type1 fdinfo
+patch and this VFIO selftest.
 
-Hi Yifan,
+> I gave this a try in QEMU with an emulated Intel IOMMU (which uses
+> generic_pt, so it reports iommu-nr-pages), on top of this series. It
+> fails in every mode except iommufd, which skips. Details below.
+> 
+> [...]
+> 
 
-I think it should be "Non-secure" with a capital N, to match the 
-spelling in Arm architecture. The same applies to the board 
-documentation in patch #20.
-
-BTW I started a CI pipeline in [1]. Although CI isn’t fully green, the 
-failures look unrelated to the RK3588 changes.
-
+Thanks a lot for testing this, and you're right about both the fd
+selection and the PROT_NONE mapping. Your point about the final
+assertion carries over though: I'll make the iommufd selftest check that
+the count goes back down after a full-table unmap, rather than asserting
+that it stays up.
 
 Thanks,
-
-Tao
-
-
-[1] https://gitlab.com/TaoTang/qemu/-/pipelines/3129015469
-
+Praan
