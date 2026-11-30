@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796009941;
-	b=FIXve+kCP3Ko6DfQF1Bvuk5dbRPJhJapV9gWDzaD8PCLpALJyWgFXDNAz7rU9vkWcRHn
-	 FLfR7QWdcNhI6VmWUsUWE1O4o1o+nAap1CZxF1iislxrfmLXfj51lDg4XN23H7IjafByZ
-	 DDMBBvu6Hu2TJwJETQ625hbL8t7iG99+fBdhhHUJcOOpb8I+FrqUwUWiOOyEYH5RQm5AW
-	 XTCOiAyltf/ge3s3kpxcFVCqzbDA2s8zsJpmPXozRjnzV+ToH3zh+jPxKcu5onQDSAoJH
-	 53D6DqcJixDJIcL9jWInfFBqJp1q7ubYsGgo6jVmc8INW+wEKqAFDbR9ZyzhoDSp/Mw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796009941;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=M2T7xVcn2Ej0ILSZWeLe9g+OP++Fc3AfZJWp5AP+1uc=;
-	b=ik8p1H7zoG6Izc8SJAK175oOaVVyizG23F7B0K/HM97xtzz0gkorvx3zRXBwkP1AO4Rd
-	 Vl1kFF1RwMmkPusREltNIBKEPKhkXC7GOS8rw621PvbzLagfLxUIsbhDNc8WY4lm0cY8k
-	 ZgP9a3rruoEcTZ95cOBjJAlWEzhh7gVGXteagUQSRs5Jh5FLY423IYeJhBStQHt89+CMB
-	 HXW1l23pLaIdcbmIyn0HB+p5DRHAiTPYOnPkN/Jrz/8FsQilZSJHa4hmCv8i2nXNbGAr0
-	 GWNd92HD8GgEjzTXMyPUwOQXPGC0O8gAQrR/sWwjDDnIjFFGf6PdGC+TuBuNHn8NyFA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lfFSEhxq;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796012909;
+	b=mEn+8URoXSnkJzddLFMsGTlESQtsk6mpCvHGCMDQ85a0UNRMiAr2ZX+QChy9gVslqAI0
+	 jUNRJgxcsNISCbbOuLuUnAKeol2O4Wcd7ev6IkXq+76v7Rb+IdLtfgsE4a4DogkyvShow
+	 +mAXWw78KY7nSUh+7oy2JLc01Zc4Om4pdS0YbtSjU1Ly6NS7VYcDo+P9hGvIwPKJyYald
+	 mkJRZIYmS/UNMHr703m3qVG3vpaVFA6lx0fypkksA+YZ5U/6rcdhEGNyIAz2Ab8LAq5sp
+	 WyZq2P82YjcFIZSyzns3uYRoH7IFpaRe51TxoEQorbS2k5M/7e+n7/k7HKK91vR2vVQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796012909;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=O+373NbJTG3iu55N6zF5eE9VxgGEZ0RQsPZ7KjIzSaA=;
+	b=B/gUFgEXyH6iRHHowkyB5cTY6IKY92PkvW7T3BC7pCIuDnMnvpUXnQ7Vu3Bi0zc9TkCF
+	 5ZP22py9accgfZztv2Xur3nCaIOFTEi+OnhHzyulA4LY7R9PDrBlqu/zweplHnHjFJN47
+	 ueZ6VFdTvD9k8Q04i6+0G3/54mOvnDKh510plhukkgQp7nkaXjZChrH6veEcbStpI3zH3
+	 uD2snLIyQRYguP14lzIXtujE/z5K49XLk7ivucJ1ocuTwEiOi9hveg+rk4pPj4xRNJi9m
+	 C1SuBbvHpCEkQgSvj3IT1nnfHAkXMe4QiTUU68RKLuF8McyePKsVak2gOOMAQmP9z6w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=VrnemGUR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF47606A32A;
-	Mon, 30 Nov 2026 03:38:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCF47606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7F9606A31C
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 04:28:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C7F9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lfFSEhxq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796009940; x=1827545940;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=PR1zwOi+wzopzrFSgj1FcKJLMDt3CWV32oiuzKbhDCY=;
-  b=lfFSEhxq5hxPlpr6GvNLABGU6sz78tun9ZwETTTUgtah1wCPPcBYAshB
-   S31PNBw+xKVg0hysGlJRggjFuSy8WvDvDE0cH6Bj/M90rIT+uNK0pM7bm
-   /dmSk0FqdoHAPTrf4rTI9kXXDha0QpEhUmQz/KhXYcSKbnYp/bmTpEJYE
-   hNGEA81/F8gNNglXFKJNgVJr70favFkLdtz9TxYzUccfUqfekgygxlD7F
-   y0rwbcb9bsmOZUXi/rlpbWEC95fQCLmlR0ui0vXi5Scmw5Qgv6Egyw9yn
-   7o5tJ4q8sg2h3WezCeOP/46iihxphrU/cRP9BVzy/YiPpy/CMoCo6MQGT
-   A==;
-X-CSE-ConnectionGUID: KIHL+4dLRX6cyBNGgkY6Ww==
-X-CSE-MsgGUID: pqB/N7gCTfOfHG70jgSELw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4815612"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4815612"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 19:38:58 -0800
-X-CSE-ConnectionGUID: Vx3kQIvITCeBqyEohd4uqA==
-X-CSE-MsgGUID: sY6S2EFjR2qiyTBaARFr9Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12994729"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa001.jf.intel.com with ESMTP; 29 Nov 2026 19:38:52 -0800
-Date: Mon, 30 Nov 2026 11:28:16 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
-	patches@lists.linux.dev
-Subject: Re: [PATCH v10 03/18] virt: coco: tsm: Remove the device from lookup
- before PCI teardown
-Message-ID: <awztUJSERsGu9P9M@yilunxu-OptiPlex-7050>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-4-aneesh.kumar@kernel.org>
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=VrnemGUR
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so40923645e9.2
+        for <kvm@vger.kernel.org>; Sun, 29 Nov 2026 20:28:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796012906; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MZxqJabpumVbAZHka9+mqsrQxbTe2NrdV9r+MswcgN5Y/aGlj79OhuXnRXhD9mVK3P
+         P5lW/nnXLf0E81L7a2arrsIrJ0F7OJ4OLvXHZllhD1bRuBiTXn7Hr3a9Z4EN0NXVoEaB
+         EQQ+0YODw9qMjxyz1I1ewX5uYQn6Jsy8tQ86N4dNIK1yjX50sZlj28l7qv+2s4mxjgD6
+         MFFiGR0tf+a75n3KacFZqZVExHRO9IRlkRjwY1kkkusx715vledOGuDkrEoddIuNl69P
+         oRTFTgMdRLLBjWhArYtae+cqzxU0Zs8T0ZETgFqfjyNhK5wGsySDlx3al5gA/DAhUo+6
+         wTZw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=O+373NbJTG3iu55N6zF5eE9VxgGEZ0RQsPZ7KjIzSaA=;
+        fh=N4vyZCkoSx04qKljW9PnB+3P1phbcOkJCZZU44OOPcg=;
+        b=Ng5olMsswMjoRTX/nqAZBCbp/3dZJ0hUlu4E+ZHFFoLz/0mCILymys9k+vYDL6TJM/
+         oqK0CK+ZepIwQR8p6XsrjbTCk1GbUAR3Qe2kzH3SiyjMAoQNJNG5O2ExAQssedP4MJPn
+         k4n8LmudahGYm0w9w9NV/SR6wqYnmftSE+hfjYtDECz9kKRPl6EsiCxVKXYfdf1jz7jE
+         KJKygtSENOe2LJcEK90XOELgcQUQyZ/yXyEKHRsqNuzxD323hB9syHL6dvtBuHo7AznZ
+         DMIMS4u0drCxfCz3K3e2qzeuBP+Q9j8NGmpkujMymj+Os+ytCkAFIqt1aDYxPDbF8FXR
+         C68Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=brainfault.org; s=google; t=1796012906; x=1796617706; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=O+373NbJTG3iu55N6zF5eE9VxgGEZ0RQsPZ7KjIzSaA=;
+        b=VrnemGURj8LkksRVP6uHhXVC0EjeDecNDKEcTO4OZUIkW2IjJQn3kxlZV0cZRibGqZ
+         NKvlu/6/4x24DvMrIpelg2LkLJALNWZXiBIod0B2Wijf8QX/ZPeBi47FFAUvUJuIgAkA
+         AYHQhxp+jY+iKEglXsmPz11cvb65Ok8YraXtOcFoQnCRyfQacQ4r0Nwbb8YvHYOQmlui
+         d/dWY9xxnlqe1ZJWhXYJi0u1p6tfnL2sqwKx3PkBDKG89OEVrqq59HfVygSYvMMOGvle
+         hOJIKn5X2FbczlXY38k8B4/48jLuJeTnRsDIgHilmYiMRH8xGiMPMPLb2T/NgMD1cesH
+         k8kw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796012906; x=1796617706;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=O+373NbJTG3iu55N6zF5eE9VxgGEZ0RQsPZ7KjIzSaA=;
+        b=mxAeyuYSvQXIM6vISeWGUsGrs6N7xJk7SMFhNrQNvo4ArGbVK4e8/LZCa6enpErnsE
+         A6pILBFyb0pvyJcC1i4PP2liSIjWY5xtzwScEz2Zzioel18ysPI6Gj4OY40s0ybjNHzz
+         Mx/ixsKoHZP7hBwNui5PknJsZhCuuF+DwGmvxo4BGbE8sviYWOQbH7+UMQxCnwH5mIFd
+         DPtZlSYb5WYfFd1xc+yrmW2oYwPzGqZbiNKyid+6OO3LhNbfeXJz5lJeTgeIY6BMNigK
+         BHIl0gawc9yQShRT7LhUmo56RQXYwGDv0K8D7wTOgY+T6d4U65q7HpRxSVS+jG6JFSV+
+         ea2w==
+X-Forwarded-Encrypted: i=1; AL+hErE8tlLmIPfxtXuavtgODFU0Si4WLwD+sZliy0I8P8WoTWNngkKhIzKrrBaC+vtWGph6dQA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8nzpL2LU8EW5JTWwEwKIZxAcaO8/77W5hyqWwLCVb3hyROhgXa
+	7zIDSlnsfJGEnCEinUZsBKKWxzLzjTB+zIlzzmM6J+9PP5ZNDw8FaggTGXeBzrA0QORz/d4LDRB
+	vPRZBfpxm6djhcCsJaQFEWpXy7icisZJ23JcXUhxyz0e5SLL1AefG
+X-Gm-Gg: AZFdTZfcy50W8kkvpnNmjYlcRnzsCKiET+Tpa/K+kmR9/durvhZDFYqFC3zV2EQdlUi
+	HiAXcZKcHPqXQC925R31OauTbActY36B3wydeEkMg53nxjtCTXFO9ZJtpLGRUNuwvplRC6ZD4au
+	KmNPMxcvoRN41QnBHL/KKP554UD6NMfJvwh9+mKP7C6bIvb+s6gseMAw6BvW042hDak6LhOX49U
+	tGP6UKGgf9WwPiE8A+f9AAEYO1mNcmreqyfjWgEBcu7l0FxNWRFF/ZzltRCUJU9aResUk/qNZLz
+	EQjYNMk2F2KlQuI2npRuvv1CwR5wPysgWT0uKGo5/VmKUG8fi/mxpYen1VHDQlM0pwRxO1qY+MG
+	SMf6zfque8CGaT4rTxuci6jDodAmL+JslPC0aCgou4OMSQ/MukJQdmNxFFBqEBvXj7NUrcjk3V8
+	rH3OY2qv67LRJsATMtI2iOkSvFLtsu6EBZEJenVjFNqg7od9RDy3BtTNYu
+X-Received: by 2002:a05:600c:530f:b0:4bb:680f:9a3 with SMTP id
+ 5b1f17b1804b1-4bb887e220emr640715255e9.2.1796012906566; Sun, 29 Nov 2026
+ 20:28:26 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -104,104 +105,110 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125081121.379481-4-aneesh.kumar@kernel.org>
+References: <20261118062104.2912910-1-den@valinux.co.jp>
+In-Reply-To: <20261118062104.2912910-1-den@valinux.co.jp>
+From: Anup Patel <anup@brainfault.org>
+Date: Mon, 30 Nov 2026 09:58:15 +0530
+X-Gm-Features: Aa3M54qqFvFmFNjmocDsPDAQ3XqFDdKuyQLTXkZzJ2f9pyxQ5TyaI17e1QF_Kfw
+Message-ID: <CAAhSdy1RgEj1MwuiCz1e+-i5-ssT4hJQuWWgiOkvU9W33a4Zcg@mail.gmail.com>
+Subject: Re: [PATCH] RISC-V: KVM: Run vCPU timer callbacks in hardirq context
+ on RT
+To: Koichiro Den <den@valinux.co.jp>
+Cc: Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, kvm@vger.kernel.org, 
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Nov 25, 2026 at 01:41:06PM +0530, Aneesh Kumar K.V (Arm) wrote:
-> PCI connect looks up a TSM by ID under pci_tsm_rwsem. Previously,
-> pci_tsm_unregister() released that lock after tearing down PCI state
-> while the TSM was still in the class lookup. A racing connect could then
-> attach a new PCI context that the teardown would never see.
-> 
-> Remove the device from the class lookup before pci_tsm_unregister() that
-> destroy their contexts. Drop the device reference only after PCI
-> teardown completes.
-> 
-> Reviewed-by: Kevin Tian <kevin.tian@intel.com>
-> Cc: Alexey Kardashevskiy <aik@amd.com>
-> Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> Cc: Lukas Wunner <lukas@wunner.de>
-> Cc: linux-coco@lists.linux.dev
-> Fixes: 3225f52cde56 ("PCI/TSM: Establish Secure Sessions and Link Encryption")
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+On Wed, Nov 18, 2026 at 11:51=E2=80=AFAM Koichiro Den <den@valinux.co.jp> w=
+rote:
+>
+> On hosts with Sstc, kvm_arch_vcpu_load() cancels the vCPU wakeup hrtimer
+> with preemption disabled, including when called from sched-in preemption
+> notifier. The vCPU reset path also cancels the timer under get_cpu(),
+> with or without Sstc.
+>
+> On PREEMPT_RT, these callbacks run in softirq thread context, so
+> hrtimer_cancel() may sleep waiting for a running callback, which is
+> invalid with preemption disabled.
+>
+> Let the callbacks run in hardirq context on -RT. They only rearm the
+> timer, update interrupt state under a raw spinlock, and kick the vCPU.
+> Similar to commit 9090825fa997 ("KVM: arm/arm64: Let the timer expire in
+> hardirq context on RT").
+>
+> Cc: stable@vger.kernel.org
+> Fixes: 3e1d86569c21 ("RISC-V: KVM: Add SBI HSM extension in KVM")
+> Fixes: 8f5cb44b1bae ("RISC-V: KVM: Support sstc extension")
+> Signed-off-by: Koichiro Den <den@valinux.co.jp>
+
+LGTM.
+
+Reviewed-by: Anup Patel <anup@brainfault.org>
+
+Queued this patch for Linux-7.5
+
+Thanks,
+Anup
+
 > ---
->  drivers/virt/coco/tsm-core.c | 20 +++++++++++++-------
->  1 file changed, 13 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
-> index 3e45b58183e2..863e2f5bb166 100644
-> --- a/drivers/virt/coco/tsm-core.c
-> +++ b/drivers/virt/coco/tsm-core.c
-> @@ -56,8 +56,8 @@ static struct tsm_dev *alloc_tsm_dev(struct device *parent)
->  	return no_free_ptr(tsm_dev);
+> Tested on SpacemiT K3 (which has Sstc) with an -RT host kernel.
+> - Without this patch, with the vCPU thread running at say SCHED_FIFO/50,
+>   just booting a Linux guest triggered "scheduling while atomic" splats.
+> - With this patch, the issue disappeared.
+> ---
+>  arch/riscv/kvm/vcpu_timer.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+>
+> diff --git a/arch/riscv/kvm/vcpu_timer.c b/arch/riscv/kvm/vcpu_timer.c
+> index adbd1617b78a..79500aa61130 100644
+> --- a/arch/riscv/kvm/vcpu_timer.c
+> +++ b/arch/riscv/kvm/vcpu_timer.c
+> @@ -98,7 +98,7 @@ static int kvm_riscv_vcpu_update_hrtimer(struct kvm_vcp=
+u *vcpu, u64 ncycles)
+>
+>         delta_ns =3D kvm_riscv_delta_cycles2ns(ncycles, gt, t);
+>         t->next_cycles =3D ncycles;
+> -       hrtimer_start(&t->hrt, ktime_set(0, delta_ns), HRTIMER_MODE_REL);
+> +       hrtimer_start(&t->hrt, ktime_set(0, delta_ns), HRTIMER_MODE_REL_H=
+ARD);
+>         t->next_set =3D true;
+>
+>         return 0;
+> @@ -148,7 +148,7 @@ static void kvm_riscv_vcpu_timer_blocking(struct kvm_=
+vcpu *vcpu)
+>                 return;
+>
+>         delta_ns =3D kvm_riscv_delta_cycles2ns(t->next_cycles, gt, t);
+> -       hrtimer_start(&t->hrt, ktime_set(0, delta_ns), HRTIMER_MODE_REL);
+> +       hrtimer_start(&t->hrt, ktime_set(0, delta_ns), HRTIMER_MODE_REL_H=
+ARD);
+>         t->next_set =3D true;
 >  }
->  
-> -static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
-> -						 struct pci_tsm_ops *pci_ops)
-> +static int tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
-> +				     struct pci_tsm_ops *pci_ops)
->  {
->  	int rc;
->  
-> @@ -66,13 +66,12 @@ static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
->  	if (rc) {
->  		dev_err(tsm_dev->dev.parent,
->  			"PCI/TSM registration failure: %d\n", rc);
-> -		device_unregister(&tsm_dev->dev);
-> -		return ERR_PTR(rc);
-> +		return rc;
->  	}
->  
->  	/* Notify TSM userspace that PCI/TSM operations are now possible */
->  	kobject_uevent(&tsm_dev->dev.kobj, KOBJ_CHANGE);
-> -	return tsm_dev;
-> +	return 0;
->  }
->  
->  struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
-> @@ -96,14 +95,21 @@ struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
->  	if (rc)
->  		return ERR_PTR(rc);
->  
-> -	return tsm_register_pci_or_reset(no_free_ptr(tsm_dev), pci_ops);
-> +	rc = tsm_register_pci_or_reset(tsm_dev, pci_ops);
-> +	if (rc) {
-> +		device_del(dev);
-> +		return ERR_PTR(rc);
-> +	}
-> +	return no_free_ptr(tsm_dev);
-
-These changes don't make functional difference, it is just trying to
-use the same function calls as the tsm_unregister(). I still don't
-think they are needed:
-
- - The postfix "_reset" of tsm_register_pci_or_reset() means the tsm_dev
-   registration would be rolled back on failure. If you split the
-   rollback out, you need to change the function name.
-
- - All these new changes would be deleted in next patch, replaced by a
-   new flow. So why bother to make a temporary "neat" version, which
-   wastes reviewer's effort.
-
-Maybe a note in changelog is better, like "Don't make the same change
-on register failure path yet as the tsm_register() flow still needs
-refactor in the subsequent patch". Though I don't even think a note is
-needed.
-
->  }
->  EXPORT_SYMBOL_GPL(tsm_register);
->  
->  void tsm_unregister(struct tsm_dev *tsm_dev)
->  {
-> +	/* Remove the class lookup first. */
-> +	device_del(&tsm_dev->dev);
->  	pci_tsm_unregister(tsm_dev);
-> -	device_unregister(&tsm_dev->dev);
-> +	put_device(&tsm_dev->dev);
->  }
->  EXPORT_SYMBOL_GPL(tsm_unregister);
->  
-> -- 
-> 2.43.0
-> 
+>
+> @@ -256,12 +256,12 @@ int kvm_riscv_vcpu_timer_init(struct kvm_vcpu *vcpu=
+)
+>         if (!kvm_riscv_isa_check_host(SSTC)) {
+>                 t->sstc_enabled =3D true;
+>                 hrtimer_setup(&t->hrt, kvm_riscv_vcpu_vstimer_expired, CL=
+OCK_MONOTONIC,
+> -                             HRTIMER_MODE_REL);
+> +                             HRTIMER_MODE_REL_HARD);
+>                 t->timer_next_event =3D kvm_riscv_vcpu_update_vstimecmp;
+>         } else {
+>                 t->sstc_enabled =3D false;
+>                 hrtimer_setup(&t->hrt, kvm_riscv_vcpu_hrtimer_expired, CL=
+OCK_MONOTONIC,
+> -                             HRTIMER_MODE_REL);
+> +                             HRTIMER_MODE_REL_HARD);
+>                 t->timer_next_event =3D kvm_riscv_vcpu_update_hrtimer;
+>         }
+>
+>
+> base-commit: e9bf49bbc4227048685c78f97e1446845760df4f
+> --
+> 2.54.0
+>
