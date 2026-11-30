@@ -1,119 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053818;
-	b=qUCQkOFAbNWd35mZxc7lpuMG/Bc2sTMWoYb/bDuP1eB/GMYTrGmNLupulLpj3N4Yx8Le
-	 4cw7aQu/MCK68GnDai808rxTT6Q3HifNJv6+SVOA+fnFcYyzYDPoc8o+C1ohIAtpq8TOg
-	 isOPO0FIPfuVfbLBMQ24ZgGs3IXPaXAHkQ1HjDxsfi6eSptqFBywt1dbFaT9URQ2yewNM
-	 4WnL+AdEcU5d2EplTYBnqgneiF3fG/ortuv2FRElq1081qzp6by6SM7ElvQS6JdJNDb+F
-	 kvlo1S78nNfW73bBQ/C1Y40tToyybmj91NLC17hA5jKR1+4LKNpdAm6It8Ma4/C3iKg==
+	t=1796054537;
+	b=W5eEgJV6Ycu3e5IXAAISZp6iAGwO6aMFGfhLO/K4v+B1tPwicpH3GqnJGI+xyAT5Jq4O
+	 wkvq58EVbe3DQDASm2iVkZhMIPUO1U9YQ7Ccc6kpFUqboeyZFBHZrGn/CdKpC7XppVc63
+	 vgCA1GxdqGpSTFm3oZaNFyKsLQcMZ5PKcQ/zFuj5dqF/Cv0Vfber8vAT+ZqSuiAFjFFzp
+	 sImm1WILhpNm/3LD8Ro3M190Gxoyo21Fqd/2gqpl54/DvI3VeUnZYNuLfkifRWyoYZL1m
+	 u9UkhT8+WkpeeeU+5ZbDHo96KnFnryTG5RvQfqSL/x5Qgbhdc8bh5FeMer6t9fDh52g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053818;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:X-Mutt-Fcc;
-	bh=dqrqCGk5v+VnyxqainEEu6RtDylvWONsesJs1tTV5WE=;
-	b=Vwfv2pZ3UBxXT/S+GumuI4gKF2CkqSNIDWkPDtoCsBbx0TJAFebVp/zNKX6HPkyLmQ2d
-	 gDoNLku7sPV1TsWiEaf+zPwDSEFgXxzHPgp4eJn9IO69JCr/5sJQNS2BUGBfLuag6nWwA
-	 dirfP4WXIA4uNlKVoCVUQRN2MegQwB7Cg3QIWPBcpkkHMw5ccPFra6DBIBAx3HLJgzwfO
-	 zmuLagGJTjutRE6yqXSeRrPqzLKHqgUgpoSc39VT2++2lZujQACBYzY7HNyVj8EgwMGqr
-	 24gqy8RbO9bdimwUwzzmo13fhUbNna916diTUzBk69IdSnm/ssCp0NUw1zy4g0gH62w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054537;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
+	b=VVpcuKyIMuO4V2aCjaLYREBfafvBx1WkXdLzowS8/XbUGbBEYWKVBdTq0sMRQLj5nHqw
+	 6qLKd1Gz+Uvde7VaIGT93uzTbaQ9nETWHb8eNyTFo7v8JiedlK83VKqO0LPmPEB2u826t
+	 cLjeRd1AAGCtOGURnPwIP1RnegjUyIom92YXvVp9EfryFmiWffzY/kDTQ05NG2dAT3mVE
+	 GQ+K244hOw2KiVpW4WOq3nZ4ttv+D4pW2SLTI6CGx5H/zB1xxtrIMohae01PIALWE+ncV
+	 c8jRMDHAc7NN5ewcoKS00YwAueSgB5KzLgrPu/VUm3gujlpXJMq6mK4GpN7MjjDREZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FLtMPwcP;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="d7/F+J+t";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWUUO35D;
+	arc=none smtp.remote-ip=209.85.218.70
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A164E606A32C
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 15:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A164E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E425C606A32A
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 16:02:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E425C606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FLtMPwcP;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=d7/F+J+t
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796053817;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=dqrqCGk5v+VnyxqainEEu6RtDylvWONsesJs1tTV5WE=;
-	b=FLtMPwcPjg/dreYTbxt5FA/GwZ3gpFNWDI30A2H7OSkqu7ZOOsFf742vq3rjQi+g2qDrp0
-	hj6OSQ1zrwPqElgfvOm59yptaX26JZY6RsdzBFAfWw1jEVDeYHltqyCu3kV5YVOWYfZqUo
-	qKG9kpJMeTMlGYRc147ufBkoMPUq9+4=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-324-8WcJKitcOV2XZ5VF8NA81w-1; Mon, 30 Nov 2026 15:50:14 +0000
-X-MC-Unique: 8WcJKitcOV2XZ5VF8NA81w-1
-X-Mimecast-MFC-AGG-ID: 8WcJKitcOV2XZ5VF8NA81w_1796053813
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb68d624baso70188975e9.2
-        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 07:50:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWUUO35D
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c50549f6cf1so753038266b.3
+        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 08:02:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796053813; x=1796658613; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dqrqCGk5v+VnyxqainEEu6RtDylvWONsesJs1tTV5WE=;
-        b=d7/F+J+tLjPQWJEOg4NNCudjTMzE+DCxVpiwOlLUk9n6oJPNhtrGLsE9LKfsYdeaob
-         fS4UjtGebOo5PN6ynCeeGLc6/fFRdZLDO8lpYgiJYMhEoMMhiXn7NPk+HFT7Z+T74c+W
-         NuzQhPPuzFvO3Rb4+f7NCXiX4LMQ7ppPo6BQaofH9EOGVVEjS3ru3FGl0TSPvClzs5+R
-         RYkUIUeljRegvBYh31OK/s+fPBbpULDiMfJYPoUQ0y63RXRXUGYzaFpp38uFS/3Tl2IO
-         jqc+Fip6sn0RsfyUbH4xbUe2XX2aTteC7zoX78kpxfVWkFErLOZYsIKL208ByjdAwzKR
-         eQog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796053813; x=1796658613;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796054534; x=1796659334; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dqrqCGk5v+VnyxqainEEu6RtDylvWONsesJs1tTV5WE=;
-        b=kzrGVncp29lJwcivvAqrx9pVgP7703/oua68dm7ARtDjYnDAoKGmGHlbU2nZoLIhEx
-         deOhudShUyViqKe78khRAaKERE2rSxOZiQdO8hwBT563LZEpVs3VdYIScgPZ6v+paauJ
-         177aoKfx6QVWmuJ65C+9fdXgstkSZjZOTfX7NrimaEWxKZNDdwkzIwCfz52IJ+I/aK7E
-         OsuoGK9c4kzs3iPVG5ASx0qPPSpdYo1ldToeUuAZ2OhYxoZuEtfTLRhegIiD3XLVBzV7
-         daprBD/fxFwflP0yEqXlZ6EN46XR3v4aQ0oYiBoKwAD7c4HUgTBcy8yrSGWVgRlp0fhs
-         Yd0Q==
-X-Gm-Message-State: APuU4Z9me9aQ3HwrpcPzVUNFwejGZHdyAGkVSAl3H3BrXoeKe3pKFwBj
-	e2uykt3D0/uP+D9hGRxj7YXzlaIsMJ/jGfdAKu4Iin2qVZjsVuYV0LB3+hmKwPKBD8OdHgIuxI0
-	gTsjbHu18iM4MxT2ex/FZPNiRML55kqOwAr27VFB8IFp0Oik/ZNQIJw==
-X-Gm-Gg: AZFdTZdcWB5cF1ELlUM1ZYwK9HZYque6jxKmz9LgrK6RI+avVoxxqP9RrqTPmOrBARc
-	bj7+t5kFGFZ0AjRUdj9MRGLFhm9QTVPYgGaJhENcVEcHKvrPxH9WJz/AqDhOAKgFEK0Ib3qyT1b
-	KnONnKDrPSBF8BtLcWo0HTawy4vg9k+rghgC5auQ6g5thUZ7t3GaQ+l6QT8x4fVr5ewX47SIsBo
-	twz9TPYMe8iQTd6zh8htCY5RMBeJo8SwolA3aj6fMvU53SR6sgIFhZrRvZGpsDdobksq4cTsjTu
-	o0Bj5LHOGdeP5Ov5amkcfnL5qrk/c0mNjioWSebVRbHYMBFH36URCA4iEKEndRSHy9AHsgeEIdp
-	VWqyJDA1mjX7XkyNd/qn1a4grOFxi3Yybqz1ijJPQhVY=
-X-Received: by 2002:a05:600c:4e16:b0:4bb:6f77:1e35 with SMTP id 5b1f17b1804b1-4bb88810991mr721179925e9.21.1796053812687;
-        Mon, 30 Nov 2026 07:50:12 -0800 (PST)
-X-Received: by 2002:a05:600c:4e16:b0:4bb:6f77:1e35 with SMTP id 5b1f17b1804b1-4bb88810991mr721178925e9.21.1796053811930;
-        Mon, 30 Nov 2026 07:50:11 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm642178935e9.0.2026.11.30.07.50.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:50:11 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:50:08 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux-foundation.org,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	david@kernel.org, elb12345@hotmail.co.uk, eperezma@redhat.com,
-	francesco@valla.it, gubin@cmss.chinamobile.com,
-	jasowangio@gmail.com, jhubbard@nvidia.com,
-	karthiproffesional@gmail.com, michael.christie@oracle.com,
-	mst@redhat.com, oss.patchbox@gmail.com, sashiko-bot@kernel.org,
-	shakeel.butt@linux.dev, shunsheng1218@gmail.com,
-	stjepan.poljak@gmail.com,
-	syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com,
-	u.kleine-koenig@baylibre.com, virtualization@lists.linux.dev,
-	yigejiang86@gmail.com, zhaimingbing@cmss.chinamobile.com,
-	zhaoguohan@kylinos.cn
-Subject: [GIT PULL] vhost,virtio: fixes, tests
-Message-ID: <20261130105008-mutt-send-email-mst@kernel.org>
+        bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
+        b=oWUUO35DFiChJsD6HVHeleOkNsfQBvsm7/vzLzg+EjzcGbSCI1hpaTaxuJB08wg3SC
+         nUjJ1QJj8AL0WMYNCbrR0GQQyWbvK95dbU9+LZ9aUIYZaSAAcpbzybrI8rudfN6uKQGu
+         m67RFx4tc3p+YrVKMaiDgtoE0eEnSDEQnI17vihHYM3Q3iLwaf0xNHSeRouMgvla6W6H
+         rXofIW75qciHyRmkyVK7FG2rDVE+e7C+HWD4Mon6h2hNiHhwttzQEeaMT6meGzAY8y95
+         HXfeQn5VeJ/mq8M/OJrDas3encL6+KauVwUIYxowru0ITd5sxXGPYTQZjzEx/V4odc4W
+         1Drg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796054534; x=1796659334;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
+        b=cAtcE4wA4bWRAOpTXfhTvLrobS+QlSvu6+opm146Ygut2UiKIXY2eMRi3YaN246qfv
+         +x+dhXNTC4cXPyML4/RtInVDlF/S2vtSw70im/vMeqvQ/akKsbDsU55dNB9dKOO6Nl+U
+         LvnFO3sYjs7aBvsvLUkCecuKWg9M+sceDwIiHal6YFrlh1iLKXKYml3m6gKl5jyaebBP
+         EavTK76IocuyxyZXsNeqj8zhj/rjXYKUOJ+F/K9wO1s4kDmX9Z7u201lpZW7nwF2F7rJ
+         xW/k7Mh3Pzi7C+o4nWZ9Wgu8Icy1y3WyBFHtFkOr4MoNSK8LcG+1NoxJ9CX9kFO0Cxcm
+         8SBQ==
+X-Forwarded-Encrypted: i=1; AL+hErHz4fLiX5Su9PeUUtveB0Ln2s5lcwbicP/QGjRmpfpRgKPfPSZKIq1omuBMg6gvPCqQGCQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9r1itD6YJjkKLmSjWOmZLGIdPD4rAVy9tsZPg8JINI4KE2bgwe
+	2uRXmd/KBhwjaffJy8c6T5V4tAyzh0gIXH0Fwep4ydGOZTHFocNu+p7zE+SVJ+YDRx2g1W3en8E
+	atXCuKzaDPY6aVnTtTg==
+X-Received: from ejdf22.prod.google.com ([2002:a17:906:856:b0:c3f:75a:4837])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:907:c491:b0:c25:91bc:ff55 with SMTP id a640c23a62f3a-c513ab0c6b4mr2651944366b.23.1796054533462;
+ Mon, 30 Nov 2026 08:02:13 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:02:12 +0000
+In-Reply-To: <2vxzo6bbwlqv.fsf@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -122,105 +77,477 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-X-Mutt-Fcc: =sent
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-6-tarunsahu@google.com>
+ <2vxzo6bbwlqv.fsf@kernel.org>
+Message-ID: <9huzse0imhob.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI compatibility
+From: tarunsahu@google.com
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
+	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Sadly, a bunch of issues still left. Working on testing and merging.
-Notably vduse is still borken, and v3 of a fix just landed in my
-inbox today (/facepalm). Doesn't seem prudent to rush it in, though.
+Pratyush Yadav <pratyush@kernel.org> writes:
+
+> Hi,
+>
+> Other than the general discussion around how we should lay out the bits,
+> here's some quick code review.
+>
+> On Tue, Nov 10 2026, Tarun Sahu wrote:
+> [...]
+>> ---
+>>  include/linux/kho/abi/feature.h | 372 ++++++++++++++++++++++++++++++++
+>>  1 file changed, 372 insertions(+)
+>>  create mode 100644 include/linux/kho/abi/feature.h
+>>
+>> diff --git a/include/linux/kho/abi/feature.h b/include/linux/kho/abi/feature.h
+>> new file mode 100644
+>> index 000000000000..55ff1b9e9b73
+>> --- /dev/null
+>> +++ b/include/linux/kho/abi/feature.h
+>> @@ -0,0 +1,372 @@
+>> +/* SPDX-License-Identifier: GPL-2.0 */
+>> +
+>> +/**
+>> + * DOC: KHO Serialization Feature Header ABI
+>> + *
+>> + * Generic feature header for serialized binary data structures preserved
+>> + * across kexec via KHO or Live Update Orchestrator (LUO).
+>> + *
+>> + * Serialized structures start with an 8-byte base header (struct kho_ser_hdr)
+>> + * containing the total structure size (size, including header, flags, and
+>> + * payload) in bytes, the number of required features (nr_required), and the
+>> + * number of optional features (nr_optional). Following the header is a
+>> + * flexible array of 64-bit flags entries (flags[]) containing one bit per
+>> + * feature.
+>> + *
+>> + * Feature bits:
+>> + *   - Required feature N is at bit N of flags[].
+>> + *   - Optional feature N is at bit (nr_required + N) of flags[].
+>> + *   - The number of __u64 entries in flags[] is
+>> + *     DIV_ROUND_UP(nr_required + nr_optional, 64).
+>> + *   - When nr_required == 0 and nr_optional == 0, flags[] has zero entries
+>> + *     and the header is exactly 8 bytes.
+>> + *
+>> + * A set bit indicates that the feature is present in the payload.
+>> + *
+>> + * Deserialization truth table:
+>> + *
+>> + *   Source bit       Target            Action
+>> + *   ----------       ------            ------
+>> + *   Not set          -                 Accept: feature absent
+>> + *   Optional set     unknown or known  Accept: ignore or use the data
+>> + *   Required set     known             Accept: use the feature data
+>> + *   Required set     unknown           Reject: -EOPNOTSUPP
+>> + *
+>> + * Validation trusts the incoming header: only set required feature bits at or
+>> + * beyond the target's known required feature count are rejected (-EOPNOTSUPP).
+>> + * Optional feature bits are never validated.
+>
+> I don't understand what this paragraph is supposed to mean.
+>
+>> + *
+>> + * Defining features:
+>> + *
+>> + * A serialized structure defines its features using enums and registers with
+>> + * DECLARE_KHO_SER()::
+>> + *
+>> + *   enum foo_ser_required {
+>> + *           FOO_SER_REQ_BAR,
+>> + *           __FOO_SER_NR_REQUIRED,
+>> + *   };
+>> + *
+>> + *   enum foo_ser_optional {
+>> + *           FOO_SER_OPT_BAZ,
+>> + *           __FOO_SER_NR_OPTIONAL,
+>> + *   };
+>> + *
+>> + *   struct foo_ser {
+>> + *           __u64 base;     // base fields, always present
+>> + *           __u64 bar;      // FOO_SER_REQ_BAR
+>> + *           __u64 baz;      // FOO_SER_OPT_BAZ
+>> + *   };
+>> + *
+>> + *   DECLARE_KHO_SER(foo_ser, 24,
+>> + *                   __FOO_SER_NR_REQUIRED, __FOO_SER_NR_OPTIONAL);
+>> + *
+>> + *   // Serialize
+>> + *   kho_ser_init(fhdr, foo_ser);
+>> + *   ser = kho_ser_payload(fhdr, foo_ser);
+>> + *   ser->bar = ...;
+>> + *   kho_ser_set_required(fhdr, FOO_SER_REQ_BAR);
+>> + *   ser->baz = ...;
+>> + *   kho_ser_set_optional(fhdr, FOO_SER_OPT_BAZ);
+>> + *
+>> + *   // Restore
+>> + *   err = kho_ser_validate(fhdr, foo_ser);
+>> + *   ser = kho_ser_payload(fhdr, foo_ser);
+>> + *   if (kho_ser_has_required(fhdr, FOO_SER_REQ_BAR))
+>> + *           use ser->bar;
+>> + *   if (kho_ser_has_optional(fhdr, FOO_SER_OPT_BAZ))
+>> + *           use ser->baz;
+>> + *
+>> + * Rules:
+>> + *   - Required and optional features each have their own enum, numbered
+>> + *     independently from 0.
+>> + *   - New features are only appended at the end of their enum, never
+>> + *     reordered or reused.
+>> + *   - The last entry of each enum (e.g. __FOO_SER_NR_REQUIRED) is the
+>> + *     feature count passed to DECLARE_KHO_SER and stays last.
+>
+> Why are these rules? They read more like design patterns to me. Is there
+> a reason for only using enums, and only using them in this form?
+>
+>> + *   - The fields of a new feature are appended at the end of the payload.
+>> + *   - A reader accesses the fields of a feature only when its bit is set in
+>> + *     the incoming header (kho_ser_has_required() or
+>> + *     kho_ser_has_optional()), because an older source kernel does not
+>> + *     serialize them.
+>
+> Nit: newer source kernel might also not serialize them. No point in
+> saying that. It is enough to say that the field should not be used.
+
+Right, Will update it. Thanks
+
+>
+>> + *   - Use required for data the target must understand to restore
+>> + *     correctly, and optional for data it can safely ignore.
+>> + *   - Variable length data that follows the payload, such as an array of
+>> + *     entries, starts at fhdr->size, the size recorded by the source kernel,
+>> + *     so it stays correct when a later feature appends fields to the
+>> + *     payload.
+>
+> I don't understand this line.
+
+This is for the fields in the serialized structure like kho_vmalloc in
+memfd_luo_ser which also has feature header, So its length is variable.
+Hence it should be added as a pointer and should be allocated in the
+same area just after the parent ser structure which will be of
+fhdr->size size and this size is preserved across kexec which will be
+used during deserialization.
 
 
-The following changes since commit 5570a998b884c988dbe105430d7e2d8e9411e37e:
 
-  vhost: split out-of-order used ring batches at every wrap (2026-11-12 07:44:36 -0500)
+>
+>> + *
+>> + * Writing and reading:
+>> + *
+>> + * kho_ser_size(), kho_ser_init(), kho_ser_set_required() and
+>> + * kho_ser_set_optional() (and the clear variants) use the values this
+>> + * kernel registered with DECLARE_KHO_SER(), so they describe this
+>> + * kernel's layout and are used when serializing.
+>> + *
+>> + * A reader of handed-over data uses only the incoming header:
+>> + * kho_ser_validate(), kho_ser_hdr_size(), kho_ser_payload(),
+>> + * kho_ser_has_required(), kho_ser_has_optional() and fhdr->size, so
+>> + * it follows the layout of the kernel that wrote the data. On data
+>> + * this kernel serialized, these give the same result.
+>> + *
+>> + * Use DECLARE_KHO_SER_HDR(name, *fhdr) (or const
+>> + * DECLARE_KHO_SER_HDR(name, *fhdr)) to document which registered
+>> + * structure a feature header pointer belongs to while verifying at
+>> + * compile time that the structure is registered with DECLARE_KHO_SER().
+>> + */
+>> +
+>> +#ifndef _LINUX_KHO_ABI_FEATURE_H
+>> +#define _LINUX_KHO_ABI_FEATURE_H
+>> +
+>> +#include <linux/build_bug.h>
+>> +#include <linux/err.h>
+>> +#include <linux/errno.h>
+>> +#include <linux/math.h>
+>> +#include <linux/string.h>
+>> +#include <linux/types.h>
+>> +
+>> +/**
+>> + * struct kho_ser_hdr - Header for serialized data structures in KHO.
+>> + * @size:        Total size in bytes (header + flags + payload).
+>> + * @nr_required: Number of required features known to the source kernel.
+>> + * @nr_optional: Number of optional features known to the source kernel.
+>> + * @flags:       Bitmask of present features (required, then optional).
+>> + */
+>> +struct kho_ser_hdr {
+>> +	__u32 size;
+>> +	__u16 nr_required;
+>> +	__u16 nr_optional;
+>> +	__aligned_u64 flags[];
+>> +};
+>
+> Nit: why __u32 and so on? This isn't a uAPI header.
 
-are available in the Git repository at:
+Yes, Received the same feedback by Pasha. I will update it. Thanks
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
+>
+>> +
+>> +static_assert(sizeof(struct kho_ser_hdr) == 8);
+>> +static_assert(__alignof__(struct kho_ser_hdr) == 8);
+>> +
+>> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
+>> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
+>
+> That's not number of flags, that the number of bits in the bitmap.
+> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
+> + nr_optional.
 
-for you to fetch changes up to b31ad78b6fc87209556621f615020fc02390f005:
+I could think three name
 
-  virtio: Release the OF node when unregistering the device (2026-11-30 10:39:43 -0500)
+KHO_SER_FLAGS_SIZE
+KHO_SER_FLAGS_LEN
+KHO_SER_FLAGS_WORDS
 
-----------------------------------------------------------------
-vhost,virtio: fixes, tests
+which one is more clearer?
 
-Just a bunch of small fixes all over the place.  Nothing stands out
-much.
+>
+>> +
+>> +/**
+>> + * kho_ser_hdr_size - Calculate header size in bytes including flags.
+>> + * @fhdr: Pointer to the serialization header.
+>> + *
+>> + * Return: Size of the header and flags array in bytes.
+>> + */
+>> +static inline size_t kho_ser_hdr_size(const struct kho_ser_hdr *fhdr)
+>> +{
+>> +	return sizeof(*fhdr) + sizeof(__u64) *
+>> +		KHO_SER_NR_FLAGS(fhdr->nr_required, fhdr->nr_optional);
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_set_required - Mark a required feature present in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Required feature index to set.
+>> + */
+>> +static inline void kho_ser_set_required(struct kho_ser_hdr *fhdr, unsigned int feat)
+>> +{
+>> +	if (feat < fhdr->nr_required)
+>> +		fhdr->flags[feat / 64] |= 1ULL << (feat % 64);
+>
+> fhdr->flags[BIT_ULL_WORD(bit)] |= BIT_ULL_MASK(bit);
+>
+> Is way more readable.
+>
+> Also,
+>
+> using the below avoids repeating this incantation multiple times.
+>
+> static inline void __kho_ser_set_bit(struct kho_ser_hdr *fhdr, unsigned int bit)
+> {
+> 	fhdr->flags[BIT_ULL_WORD(bit)] |= BIT_ULL_MASK(bit);
+> }
+>
+> static inline bool __kho_ser_test_bit(const struct kho_ser_hdr *fhdr, unsigned int bit)
+> {
+> 	return fhdr->flags[BIT_ULL_WORD(bit)] & BIT_ULL_MASK(bit);
+> }
+>
 
-A new test in tools - given we had a bunch of issues around logging
-discovered recently, seems prudent to just include it.
+Yes it is more clean, Will update it thanks.
 
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_clear_required - Clear a required feature in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Required feature index to clear.
+>> + */
+>> +static inline void kho_ser_clear_required(struct kho_ser_hdr *fhdr, unsigned int feat)
+>> +{
+>> +	if (feat < fhdr->nr_required)
+>> +		fhdr->flags[feat / 64] &= ~(1ULL << (feat % 64));
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_set_optional - Mark an optional feature present in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Optional feature index to set.
+>> + */
+>> +static inline void kho_ser_set_optional(struct kho_ser_hdr *fhdr, unsigned int feat)
+>> +{
+>> +	if (feat < fhdr->nr_optional) {
+>> +		unsigned int bit = (unsigned int)fhdr->nr_required + feat;
+>> +
+>> +		fhdr->flags[bit / 64] |= 1ULL << (bit % 64);
+>> +	}
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_clear_optional - Clear an optional feature in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Optional feature index to clear.
+>> + */
+>> +static inline void kho_ser_clear_optional(struct kho_ser_hdr *fhdr, unsigned int feat)
+>> +{
+>> +	if (feat < fhdr->nr_optional) {
+>> +		unsigned int bit = (unsigned int)fhdr->nr_required + feat;
+>> +
+>> +		fhdr->flags[bit / 64] &= ~(1ULL << (bit % 64));
+>> +	}
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_has_required - Check if a required feature is present in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Required feature index to check.
+>> + *
+>> + * Return: True if the feature is present, false otherwise or if the index
+>> + *         exceeds the header's known required feature count.
+>> + */
+>> +static inline bool kho_ser_has_required(const struct kho_ser_hdr *fhdr,
+>> +					unsigned int feat)
+>> +{
+>> +	if (feat >= fhdr->nr_required)
+>> +		return false;
+>> +	return !!(fhdr->flags[feat / 64] & (1ULL << (feat % 64)));
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_has_optional - Check if an optional feature is present in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Optional feature index to check.
+>> + *
+>> + * Return: True if the feature is present, false otherwise or if the index
+>> + *         exceeds the header's known optional feature count.
+>> + */
+>> +static inline bool kho_ser_has_optional(const struct kho_ser_hdr *fhdr,
+>> +					unsigned int feat)
+>> +{
+>> +	unsigned int bit;
+>> +
+>> +	if (feat >= fhdr->nr_optional)
+>> +		return false;
+>> +	bit = (unsigned int)fhdr->nr_required + feat;
+>> +	return !!(fhdr->flags[bit / 64] & (1ULL << (bit % 64)));
+>> +}
+>> +
+>> +/**
+>> + * __kho_ser_init - Initialize a serialization header and flags.
+>> + * @fhdr:          Pointer to the memory for the serialization header.
+>> + * @payload_size: Size of the payload structure in bytes.
+>> + * @nr_required:  Number of required features known by the caller.
+>> + * @nr_optional:  Number of optional features known by the caller.
+>> + */
+>> +static inline void __kho_ser_init(struct kho_ser_hdr *fhdr, __u32 payload_size,
+>> +				  __u16 nr_required, __u16 nr_optional)
+>
+> I really dislike all the __u32, __u16 and so on. This isn't uAPI code,
+> so should use plain u32, u16 and so on.
 
-----------------------------------------------------------------
-Aamir Ahmed (1):
-      vhost: Run TIF_NOTIFY_RESUME work in the vhost_task loop
+Agreed and will update it.
 
-Gu Bin (2):
-      tools/virtio/virtio-trace: fix swapped read/write label in path error
-      tools/virtio/virtio_test: advance next_reset by reset_n, not completed
+>
+>> +{
+>> +	__u32 nr_flags = KHO_SER_NR_FLAGS(nr_required, nr_optional);
+>
+> flags_size or something like that. nr_flags reads like number of
+> _actual_ flags.
 
-Karthikeyan KS (1):
-      vhost-scsi: use FOLL_PIN for DMA page pinning
+Yes, as mentioned above, I could think of flags_size, flags_len or
+flags_words.
 
-Khan Zhao (1):
-      tools/virtio: add a vhost dirty log test
+which one looks more clear?
 
-Michael S. Tsirkin (1):
-      vhost: set dirty log bits without pinning pages on x86
+>
+>> +
+>> +	fhdr->size = sizeof(*fhdr) + sizeof(__u64) * nr_flags + payload_size;
+>> +	fhdr->nr_required = nr_required;
+>> +	fhdr->nr_optional = nr_optional;
+>> +	memset(fhdr->flags, 0, sizeof(__u64) * nr_flags);
+>> +}
+>> +
+>> +/**
+>> + * __kho_ser_payload - Return pointer to the payload following the header.
+>> + * @fhdr: Pointer to the serialization header.
+>> + *
+>> + * Return: Pointer to payload memory immediately after the flags array.
+>> + */
+>> +static inline void *__kho_ser_payload(const struct kho_ser_hdr *fhdr)
+>> +{
+>> +	return (void *)((const char *)fhdr + kho_ser_hdr_size(fhdr));
+>
+> return (void *)fhdr + kho_ser_hdr_size();
+>
+> does the same thing and is simpler.
+Yeah, Will update it.
 
-Mingbing Zhai (1):
-      virtio_balloon: drain update works on probe error paths
+>
+>> +}
+>> +
+>> +/**
+>> + * __kho_ser_validate - Validate an incoming header against target capabilities.
+>> + * @fhdr:                Pointer to the serialization header.
+>> + * @target_nr_required: Number of required features supported by the target.
+>> + *
+>> + * Checks that the source did not set any required feature bits that the target
+>> + * kernel does not support (index >= @target_nr_required).
+>> + *
+>> + * Return: 0 if all required features are supported, or -EOPNOTSUPP on failure.
+>> + */
+>> +static inline int __kho_ser_validate(const struct kho_ser_hdr *fhdr,
+>> +				     __u16 target_nr_required)
+>> +{
+>> +	unsigned int i;
+>> +
+>> +	for (i = target_nr_required; i < fhdr->nr_required; i++) {
+>> +		if (fhdr->flags[i / 64] & (1ULL << (i % 64)))
+>
+> Same here, this incantation should go away.
 
-Stjepan Poljak (3):
-      virtio_ring: return an error pointer from vring_create_virtqueue()
-      virtio_ring: reject a split ring size that is not a power of two again
-      tools/virtio: vringh_test: check that a split ring must be a power of two
+Yes, Agreed above. Thanks
 
-Uwe Kleine-König (The Capable Hub) (1):
-      virtio-pci: Drop inclusion of <linux/mod_devicetable.h>
+>
+>> +			return -EOPNOTSUPP;
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +/**
+>> + * DECLARE_KHO_SER - Register a serialized payload structure with KHO.
+>> + * @name:         Structure tag name (e.g. luo_ser).
+>> + * @payload_size: Compile-time expected size of struct @name in bytes.
+>> + * @nr_required:  Total number of defined required features.
+>> + * @nr_optional:  Total number of defined optional features.
+>> + *
+>> + * Size and 8-byte alignment are asserted under CONFIG_64BIT: KHO and LUO are
+>> + * 64-bit only, while !CONFIG_KEXEC_HANDOVER stubs pull ABI headers into
+>> + * 32-bit builds where u64 has 4-byte or 2-byte alignment.
+>> + */
+>> +#define DECLARE_KHO_SER(name, payload_size, nr_required, nr_optional)	\
+>> +	static_assert(!IS_ENABLED(CONFIG_64BIT) ||			\
+>> +		      sizeof(struct name) == (payload_size),		\
+>> +		      "struct " #name " size mismatch");		\
+>> +	static_assert(!IS_ENABLED(CONFIG_64BIT) ||			\
+>> +		      __alignof__(struct name) == 8,			\
+>> +		      "struct " #name " must be 8-byte aligned");	\
+>> +	extern struct kho_ser_hdr __kho_ser_hdr_##name;			\
+>> +	enum {								\
+>> +		__KHO_SER_SIZE_##name = (payload_size),			\
+>> +		__KHO_SER_NR_REQUIRED_##name = (nr_required),		\
+>> +		__KHO_SER_NR_OPTIONAL_##name = (nr_optional),		\
+>> +	}
+>
+> Yeah, I agree with Pasha and Chris. Plain types are much better.
+>
+Yes, agreed. Will remove it and use a proper variable name with a
+comment instead.
 
-Yaohan Li (2):
-      virtio_console: defer HVC polling out of the virtqueue callback
-      vhost: synchronize worker freeing on vhost-net teardown
 
-Yige Jiang (1):
-      virtio: Release the OF node when unregistering the device
+Thanks for reviewing it.
+~Tarun
 
-Yuho Choi (2):
-      virtio-mem: only mark the device ready in kdump mode with vmcore support
-      vdpa/mlx5: Don't free QP buffers if destroying the QP fails
-
- arch/um/drivers/virtio_uml.c            |   4 +-
- arch/x86/include/asm/uaccess.h          |  23 ++
- drivers/char/virtio_console.c           |   9 +-
- drivers/s390/virtio/virtio_ccw.c        |   5 +-
- drivers/vdpa/mlx5/net/mlx5_vnet.c       |  10 +-
- drivers/vhost/net.c                     |   4 +-
- drivers/vhost/scsi.c                    |  50 ++--
- drivers/vhost/vhost.c                   |   7 +
- drivers/virtio/virtio.c                 |   4 +-
- drivers/virtio/virtio_balloon.c         |  22 +-
- drivers/virtio/virtio_mem.c             |   2 +-
- drivers/virtio/virtio_mmio.c            |   4 +-
- drivers/virtio/virtio_pci_legacy.c      |   4 +-
- drivers/virtio/virtio_pci_modern.c      |   4 +-
- drivers/virtio/virtio_ring.c            |  19 +-
- drivers/virtio/virtio_vdpa.c            |   4 +-
- include/linux/virtio_pci_legacy.h       |   2 +-
- include/linux/virtio_ring.h             |   6 +-
- kernel/vhost_task.c                     |   9 +
- tools/virtio/.gitignore                 |   1 +
- tools/virtio/Makefile                   |   7 +-
- tools/virtio/vhost_log_test.c           | 432 ++++++++++++++++++++++++++++++++
- tools/virtio/vhost_log_test.rst         |  61 +++++
- tools/virtio/virtio-trace/trace-agent.c |   2 +-
- tools/virtio/virtio_test.c              |   2 +-
- tools/virtio/vringh_test.c              |  11 +
- 26 files changed, 657 insertions(+), 51 deletions(-)
- create mode 100644 tools/virtio/vhost_log_test.c
- create mode 100644 tools/virtio/vhost_log_test.rst
+> [...]
+>
+> -- 
+> Regards,
+> Pratyush Yadav
