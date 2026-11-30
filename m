@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049516;
-	b=u9yBqxYIiO4ARHHxuEj1VjjZCcMKofUoqv8Aws5SwDobLcAO2aDzMzlsdlpUQ5CGED4D
-	 0EeBOfoi5zzNdTGwsMtRGp5rXUjcs8NZoanoeWtXzgfrBYiHqJC2H3Bm8nbsmcM6lUQt9
-	 JGkNdxfxb3Pt5gfvwl570ZmsjJs3sJ1yPbu5qa/Z2jW2CBONKg84tAnJPUb+4CioFhBRR
-	 VkXndkeMjlsVY6F3whbdH7yQ6Kx5BvIzCgTTF+dJnXDMYlltXf+lkaGqBXlfGXT4xHE7N
-	 0aPhqbNdo5at9eodJ1p3pBQEb1Duoc0qBQWVNPafS7LQUqqwM/IiQH7u6CO5CeGoJLA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049516;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yvqvqVH6z+Hr2fyKT4Ta0Gdy+KgDJTXOFAlDpCadPgs=;
-	b=WJnOBmQF+ubGIIrprCDui1abgpmZLKY+qMnzONDPZ3oGrHfO1QEL5qF6ESFavTJ1xaa1
-	 FLlUKA10glubvnwFaaFgmF3i+f8/s/y8t/VA35qegXxg7gMcmQ1XL2lcptsbr3puokmT7
-	 1lhHzqe9g2c1x6aCDFICO5Bep7X+QUJGLA4Diy/rPFan8psRQFiokcSOBP+k3g9Gwd7J2
-	 oDHHe5Ck5qvetSUvY4NPP9jC/zcrcfia9sIKuaVW/Dy6G0zhprE/41GL3XL8bI1w1oYVU
-	 +701z5ruG2qjGHpy7Bdt/1mO7UD+ZsBAGV9Z8sde8RvNELqGWhPYATp8lAY0EoyJ8hw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjgkoO9V;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796049615;
+	b=NaceJNye3LaUsLWAo+FatzS0hQfireA4lryQlYo5N35NniWsa2waBLsPgghIUzgMSNvn
+	 qQ2+W3tsjXiuJcB3S5LeMNFLCKotve9W1BfAOH+JGg8UuSbsHRkileBw7AXaoOVO3/5cm
+	 rnLTHO63Wv5a95/v9o4/Zjh8+hTvHACabEyagdNCBI2xmJ8p60ZSma3NMA5svDVv6WMyF
+	 orwjRptbIKj19+1P7V6toBpgRGKQdJTQW95UqI2XngH6VF1/RjAztB0nTJCV+AKHxJJAx
+	 k2lQ3zUbyxNo9v7yW5ANzxwQio2e8PYmChuz5MCcdZZv+JBj4KBxfBKYbmYF1W+/cew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049615;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=RLTxAzuIhskdjnGnBYcgI2byeP5HJHwESjfre20SZQg=;
+	b=OIRVTC6aw6a3pkdikToPVm1xJIwzUW77aqHwysb2DMxn284eTc8ipK5LwaV75BA/qAVs
+	 qL+7M+GzVfaNYZivkFOYjOg9jK4T/2WI+Nm6C6QSLPeM2bkcm5lNDHsz0UGLb23IoMpOR
+	 JUdDtoYmfC8jX5EKgjd+YsUmsn7whbUoxTdDysYlWl42ETUQ1ellbV8PlB/EKfh84hGsc
+	 01HYOJ83QSLmozR1hJJnBTZORO8CcQTx3JvumjV1MCW9fAtcsYbbCRfIi9JiroX6fN8nw
+	 7f0S+cwDh3Pup37c4iDn3Jk4gTNPs8XUpPddnHnZ1tEJIJCVWqwulHr1hWEvw4EOLcA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DCWj0zcd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67CE2606A338
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:38:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E31E606A33A
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:40:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E31E606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjgkoO9V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4CF31F00899
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:38:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796049515;
-	bh=yvqvqVH6z+Hr2fyKT4Ta0Gdy+KgDJTXOFAlDpCadPgs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=UjgkoO9V11xQY/vImTz8sDaYudmN87gUUo1bEHRJ38AxLgmeZhzUwiEG68gu4jn3H
-	 4zbsBAMmYHmxNWkPYqMmbzU5Lwda7X7Urvy/jAwPPswBQtNHe9oA20dGtygKrp83Tk
-	 Bg2eUtsPG5vXY1R2jpSitvnAo3GljvE8fDDovjXhSYimrnz1qtPMK9gl6RpDkXjrLa
-	 1POLcnVl2rGbx+VauqimlknvsmY5faUmMr1jsYLPZi5G6YxCKTwI6VoC8NPOZAcKzi
-	 HN4uKxUWyeiV+wPHKg7NsardZ8790vALOIcjyIWApX+z0MX10YR7ewQDXpPDvbWjJb
-	 ryLcyQRvO0jIg==
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94965745d92so1041048485a.2
-        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 06:38:35 -0800 (PST)
-X-Gm-Message-State: APuU4Z/xyMpohMagkbokSmevCowvXrw9kcEM7jsrCiFXuh/CM0+Mb+Qr
-	pW0U3+/T4SREO+NwYDJZCKONQfbMW84znKQFq3G9Fi4ieC+HPXBW3/Tg7Zl7Zra31fe0wyPWmJN
-	wvbRhcWnUyRXOYjX5If3unJfyDOGxbYs=
-X-Received: by 2002:a05:620a:1b8c:b0:949:7920:9d09 with SMTP id
- af79cd13be357-949ba99fdd3mr6101532785a.35.1796049515153; Mon, 30 Nov 2026
- 06:38:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DCWj0zcd
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55df91cf1e0so155521cf.0
+        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 06:40:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796049614; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KjHC75OdmicdM9W65IP+dZbsO2cv9qOYHnLvsXvJcgVjTWFvMwno0s5UOvllDOb/R3
+         M8xiYE7IECikLFGWQlFckVMwcQJ78lb8GxF/+4h3Nj2gn/osxNj+a+P4tfW5RsGOvTvQ
+         ebYWP6Mk3r2Bv22CNxsXGwYuw/OL3vWQOzH+P2FhV/AqCceKQ3Vk7uJHm17f4hptduV2
+         tFReoRdSs0A36si1oL0olQMpIBfLjAjGEKlroEzo+E0HKjltVDhQd0KT9fVVWjiQmIwX
+         ObpA9hpvRHNeJKJPx6gcCnqIjm5QUpiJWpkSuvX13qKCwrgKHTlijFE6CkSgwtrJ9QN+
+         NYeA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=RLTxAzuIhskdjnGnBYcgI2byeP5HJHwESjfre20SZQg=;
+        fh=o712hSNBef8xEWVtdUmH0SrpHP2J+zHc+C9ZKkm3JTc=;
+        b=aqidImPasSmb6rUgsE39vfNfoAquYok88zoFKiaYqr4Ap6GN9uPpPCYhO9EFirwOYO
+         raNNOQxjX8ghHUvTctOegonMA5y+7Cn91KT4MvsNFkjtm2XDiXVdSGbOtmkfVmLZWhWs
+         9EYKC3MbmT6wgG8BLTbemLsQ87wj6fBHKfUT+xyYZEE+BibkD8frhfns2lXfs+RH75h1
+         Di8JDXjnmYa2SDSUfuhd0TQPPHfoMA9/2htVmKkBfN88mx9sFS4/TqfwWJZAjw9MizSq
+         meDapl9QzRK7iZudB+B77B9FGXLB83ENG95qeKfeUbQw0XhFccFPLt4Gz95OucxmogyA
+         R2+w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796049614; x=1796654414; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RLTxAzuIhskdjnGnBYcgI2byeP5HJHwESjfre20SZQg=;
+        b=DCWj0zcdlAx3V1owRcrar4bO6j9BxM8gg51bA6L2LXiYkwat53p8oHopJc6wpQXJ6U
+         Wl6ITi57vZpbl7pPliv0agqCfzLX9B5zDiW6QmFJc22TQG1v+P7IfWlWDDmv4ApUK6bn
+         4mFDbpgKQu/TCiVA+8PEcy3Cc93YWV1S7QIZ2Dp83rLeiARaSKDzHTXi84sglli5GdYM
+         cKUdMyuYDuYrWMR533gxyBu0FrYNgURaaGlslUdEZF22EaD6NOSh2E9bY87x+vP8o7re
+         ztuFs1jaG7qK31cMC89aa4vFGVU3of59+Qzoq6kPXWlriEo5F8mrErM+/ENJ5koRaJHR
+         CasQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796049614; x=1796654414;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=RLTxAzuIhskdjnGnBYcgI2byeP5HJHwESjfre20SZQg=;
+        b=hWigcivjqLRfHSCrhJGrxROhBfWQ15RlRn+efRdO1KOmiJ9akmDeHP4gk2TcRbRzre
+         QGf2D3mDHonvbpUKtuxInljmxcnWKICovZ7h+MPe7Ud3ACijEj/NCgNQxuty6csTCWiu
+         XGSgs5L7Xwfz0Eh6z4B+QOqlHSy4EgegrDi8n3DlXGpyQdYs69EVRqVp+yNsxqhXQCuO
+         iGMG/ECUc9v6HKjqO9qlAmk9ZaljgzZfwPHlqk8IHgL1CQ27rusLEYBonLQt3usDF4br
+         /ZcEe9G4kEPrpo0CXh1X/aslzklXU3nL84qxEhwMAmttqegYuhCSA2N16qtr39NxTlKp
+         +9eQ==
+X-Forwarded-Encrypted: i=1; AL+hErFM5BwlZtkEa9OaYZ4bSu3GTz9YPpdNOulYG8/WRgzCjOVay4yG3rvNiNfIjsE8C0sTPoQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+jxwtvZiU2Qte+4nQ1q8SSHIzWhTMlKRuXCIkdwZ+9gLhyr7t3
+	HprdgvyC42F5FlL0X/W4g+UYErmRpd+DZvmAUDba81YruYg/l+6kBjRhLYVklqr1XfNYz9WmVps
+	qkdG2vG1mjx1GiBpsheq1IMVuK87dUhhAtLHd3fte
+X-Gm-Gg: AZFdTZfSjroAytzQKNg0bcIjzBaOXjmuJ67aqqpbB+mWNSpMVKzz7reJSyp0PVikL2m
+	bwUrPinsW5tO5aq5VW22kM6hEKnVgkdsfThHPjA43gPbwY9ENmhD8CvU3ATWXV5rV8PTTuu7uO5
+	Xgajx5wFvdwZnLKmMweH95NfbgTyXiQ1fcegMRA8Fdndw4bHsP6bRQvQhTMQbLop+Rq+zHi1oag
+	UimBRGs6XomO5h1IcPb8R+guEuaMsrhdRbMMMcUS3oxm/B/x2+HZ61ns/ojQ+eolLNX87qLjiT/
+	DV/PFB0usuyOOzXcUN/Smi4tU+lqySTXB48dwbCyw7T96i9VyEn05BhoYj5GjdHA1uXKQNPj3eI
+	U+KPG7Q2lbQYI5JVt8Hc37rA4pfWLFDx6G9S8
+X-Received: by 2002:a05:622a:5594:b0:534:d386:c3f1 with SMTP id
+ d75a77b69052e-55d8900c88dmr70225111cf.9.1796049613107; Mon, 30 Nov 2026
+ 06:40:13 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,123 +103,39 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118133741.1185904-1-manuel.andreas@tum.de>
- <CAO9r8zO480eWUqDA6a-4P_tKv2D9Bd5tKNdG79uUBAVtmT15aw@mail.gmail.com> <3aa3966f-3fc5-423e-b44f-007a5db2acc7@tum.de>
-In-Reply-To: <3aa3966f-3fc5-423e-b44f-007a5db2acc7@tum.de>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Mon, 30 Nov 2026 06:38:20 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPvuiwH2o5CL3bvuKUeiNkedYmrOmpk99+LTKLegf70Yg@mail.gmail.com>
-X-Gm-Features: Aa3M54quWw2oCTTPhN5tVci_rzsrMVSMWhRh_q3y03nOhgPctL8ZuHXoSICMGeM
-Message-ID: <CAO9r8zPvuiwH2o5CL3bvuKUeiNkedYmrOmpk99+LTKLegf70Yg@mail.gmail.com>
-Subject: Re: [PATCH] KVM: nSVM: Reject EVENTINJ of #BR/#OF into a 64-bit L2
-To: Manuel Andreas <manuel.andreas@tum.de>
-Cc: kvm@vger.kernel.org, seanjc@google.com, pbonzini@redhat.com
+References: <20261119185659.889654-1-aaronlewis@google.com>
+ <20261119202713.GU2245175@nvidia.com> <CAAAPnDH=qUXK+Lv75=Ra3XJ-KO++9XX+VYNjxHSQA=qM1d9_Mg@mail.gmail.com>
+ <20261125123432.353f392d@shazbot.org>
+In-Reply-To: <20261125123432.353f392d@shazbot.org>
+From: Aaron Lewis <aaronlewis@google.com>
+Date: Mon, 30 Nov 2026 06:40:01 -0800
+X-Gm-Features: Aa3M54oaY6fCCJBp8zWYaOxMH9l0Ob_hTZOtwntjrw4E1sCkMJJvdg3KfHjyW_c
+Message-ID: <CAAAPnDGkwNTHfCiMm1RW1XHP=kGxF5XT0z-6QeKK_FDqBVMtUQ@mail.gmail.com>
+Subject: Re: [PATCH 0/3] vfio/type1: Fix pin leaks for reserved GUP-pinned pages
+To: Alex Williamson <alex@shazbot.org>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, kvm@vger.kernel.org, dmatlack@google.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 2:25=E2=80=AFAM Manuel Andreas <manuel.andreas@tum.=
-de> wrote:
+> Are you only suggesting 1 & 2 because the RLIMIT enforcement is user
+> visible in 3?  I'd tend to think we should consider them all, they're
+> real fixes, even if the usage scope is pretty narrow, currently.
+
+No, both patches 2 & 3 charge reserved GUP-pinned pages against
+RLIMIT_MEMLOCK (I can make that just as explicit in patch 2's commit
+message in v2). I only suggested 1 & 2 to offer a smaller scope focused
+on the DMA map/unmap paths, in case there was reluctance to take broader
+changes to type1.  After all, that was my main motivation for putting
+this patch series together in the first place.  I wanted refcounting to
+work properly for reserved GUP-pinned pages (e.g. DevDax).
+
+That said, I would definitely prefer to keep all 3 patches so external
+page pinning stays consistent as well.
+
 >
-> On 11/25/26 22:17, Yosry Ahmed wrote:
-> > On Wed, Nov 18, 2026 at 5:38=E2=80=AFAM Manuel Andreas <manuel.andreas@=
-tum.de> wrote:
-> >>
-> >> nested_svm_event_inj_valid_exept() treats BR_VECTOR and OF_VECTOR as
-> >> unconditionally valid for TYPE=3D3 (exception) injection.  However, th=
-e APM
-> >> (Vol 2, 15.20) states that injecting an event that is impossible for t=
-he
-> >> guest mode, e.g. #BR into a guest in 64-bit mode, makes VMRUN fail wit=
-h
-> >> VMEXIT_INVALID.  BOUND and INTO are both invalid in 64-bit mode.
-> >>
-> >> Because the check depends on both the control area (EVENTINJ) and the =
-save
-> >> area (EFER/CR0/CS), add it to nested_svm_check_cached_vmcb12(), which =
-covers
-> >> both nested VMRUN and RSM, rather than to nested_vmcb_check_controls()=
-.
-> >>
-> >> Fixes: 7e79f71bca5c ("KVM: nSVM: Add missing consistency check for EVE=
-NTINJ")
-> >> Signed-off-by: Manuel Andreas <manuel.andreas@tum.de>
-> >> ---
-> >>  arch/x86/kvm/svm/nested.c | 32 ++++++++++++++++++++++++++++++++
-> >>  1 file changed, 32 insertions(+)
-> >>
-> >> diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-> >> index 1cecb82702e2..c69d334e3c3c 100644
-> >> --- a/arch/x86/kvm/svm/nested.c
-> >> +++ b/arch/x86/kvm/svm/nested.c
-> >> @@ -378,6 +378,8 @@ static bool nested_svm_event_inj_valid_exept(struc=
-t kvm_vcpu *vcpu, u8 vector)
-> >>   * set and:
-> >>   * - The type of event_inj is not one of the defined values.
-> >>   * - The type is SVM_EVTINJ_TYPE_EXEPT, but the vector is not a valid=
- exception.
-> >> + * - The event is impossible in the guest's mode. However this depend=
-s on
-> >> + *   save state, see nested_svm_check_event_inj_mode().
-> >>   */
-> >>  static bool nested_svm_check_event_inj(struct kvm_vcpu *vcpu, u32 eve=
-nt_inj)
-> >>  {
-> >> @@ -398,6 +400,31 @@ static bool nested_svm_check_event_inj(struct kvm=
-_vcpu *vcpu, u32 event_inj)
-> >>         return true;
-> >>  }
-> >>
-> >> +/*
-> >> + * #BR and #OF are invalid in 64-bit mode, but not in compatibility m=
-ode,
-> >> + * hence the CS.L check. VMRUN ignores EFER.LMA and derives
-> >> + * long mode from EFER.LME, CR0.PG and CR4.PAE, so do the same.
-> >> + */
-> >> +static bool nested_svm_check_event_inj_mode(u32 event_inj,
-> >> +                                           struct vmcb_save_area_cach=
-ed *save)
-> >> +{
-> >> +       u32 type =3D event_inj & SVM_EVTINJ_TYPE_MASK;
-> >> +       u8 vector =3D event_inj & SVM_EVTINJ_VEC_MASK;
-> >> +
-> >> +       if (!(event_inj & SVM_EVTINJ_VALID))
-> >> +               return true;
-> >> +
-> >> +       if (!((save->efer & EFER_LME) && (save->cr0 & X86_CR0_PG) &&
-> >> +            (save->cr4 & X86_CR4_PAE) && (save->cs.attrib & SVM_SELEC=
-TOR_L_MASK)))
-> >
-> > Why not check these conditions in nested_svm_event_inj_valid_exept()
-> > for BR_VECTOR and OF_VECTOR?
-> >
-> Thanks for your response!
-> As it stands now, we cannot perform the check there since it needs both c=
-ontrol
-> and save state, and we explicitly don't pass save state to
-> nested_vmcb_check_controls(). I documented this in nested_svm_check_event=
-_inj().
->
-> Obviously, we could change this and pass save state to
-> nested_vmcb_check_controls() and then forward it to
-> nested_svm_check_event_inj(), but I figured this was an explicit design d=
-ecision.
+> More reviews would of course be welcome.  Thanks,
 
-Actually I think silently using the cached save area (i.e.
-svm->nested.save) is wrong. On the nested VMRUN path, it establishes a
-subtle dependency on updating the cached save area happening before
-nested_vmcb_check_controls(), which is the case today but without an
-explicit parameter it's easy to miss the dependency.
+Sounds good, I'll ask a few folks internally to take a look and help
+review.
 
-On the restore path (i.e. KVM_SET_NESTED_STATE), it's more complicated
-and I think the code is wrong. I don't think the cached save area is
-up-to-date at this point. I think the source of truth is vmcb02.
-
-One way to fix this would be to introduce a boolean like check_gpat in
-nested_vmcb_check_save(), together with the save area. Another way
-would be to use the fields from vmcb02 in the restore path, which
-depends on restoring SREGS before NESTED_STATE (which is kinda already
-implicitly the case but not explicitly?).
-
-Both options are not great imo.. not sure if it's worth it. What
-practical problem are we trying to fix aside from KVM generally trying
-to do consistency checks in SW rather than letting a HW VMRUN fail?
+Thanks,
+Aaron
