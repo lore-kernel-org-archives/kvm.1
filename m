@@ -1,111 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044654;
-	b=PpIEvZtoesustEirEvXq4hgQxdJn9I2T4tM7sPovL9mpaWDeHYJfhBVaZ+JZj0WPBJUq
-	 qS2xwi5SViHS1vvfyVYEEALNRiBoLXK6hbYkpdvf9MrqFnTGOXOG/DNJotd5DPDBtxBDr
-	 mmmKSvp5kKJAbigsK4RSTkoGDF77ccRdFQ0j5BzLl4AY0sEo+Wsq5VK3rCdnDd8YE8s9U
-	 dP3+vdE8t9mlZ7sEVcL5n5xhlr6GRuxfNfW70ztrKLWpsiBdmWovIte14qBuq5y+U6aD1
-	 X3D5STptn+FCkoI+1WKqUaVVTXuqMdu99x0g/itotz3OL6DUDwk0BXEI3qIDrOMawHA==
+	t=1796045048;
+	b=MARhAWSViVmWlRkgkI5tVah41hnBAhXJTayYrm5p+zJ7SfPn29y8hu7rc+bVKyGV74Gw
+	 uM1Rka9NyBWIGV1B2iokF4DptMbprKkRdmElZM6ErmP6hI8r6WhrXhfFtVcuutLF1ApG2
+	 nCZmrxvF0/5In9Ca6dL5vE2A9kxbuXelYgX/xi24GyhhnEwePd2Ay4AI262vb/rJFXQ5t
+	 cdpHuD3ItguReD18086RelmBwkZzoBZR59+QZPGlLv4LpUIHxP6aYnRGFZZCH3lQSPM6W
+	 l5YEefzqq6Q2iF8q54A+0IhIOrV1QSMMim9SRIzbVu89zBc0DqjYcG0u5VKXRe1skQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044654;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:From:To:Cc:Subject:In-Reply-To:References:User-Agent:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2+fttonPBQr6IirPDLGjAGTFMFZrI1L3EIYCnGBQngk=;
-	b=e7sflklc7qAO9HkBbvbfL3EI8sAL8Bpidzofoxg7g6L2iBT3q3X8tHsw03jQFubG92bK
-	 dtFFV/ohRGVcklZeAZodDUTrNtIT7bsstZxtJGa2Ik2IK7xW0zEBVU1ZF+jH1okmTJdhU
-	 p5eGViTJSdFOGFrJM/DgQgyX4wLAWUrjRezpHL1LsMPc6hUDfhQjts4dWeb7OSfZvuznC
-	 CzLyvsI4y9OY2mNDyvkiio3Inpxfs3xJGgjlQIjJZuRMygvgh5dE5i8TPA3Br0dvqxZ7h
-	 kJqUmV6v6sG+R1seWkU7oJ2ljr9M8iVXpSZ0e9eiaDegkTG8D53ZZKXrVSGC53LdH9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045048;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=vFK4qyaD4M7QoUmfiC5LZJMovPeDqqp18x8cuJbuB4k=;
+	b=KkP+wXeQQiBsIa4PQ8z0K0EBvF8ae9j12QBgyF8rWlyYB0RDCNlzn4GAAEj943rV84En
+	 17yDGSNUdg7vyAGBz8ImCQG9Q7DUcDy+rMyPJVRTsBRN4Ge/29e9HnMS7x5BIMLAUOaTV
+	 +MhFW6Y+VCaJwt3nAbkPDshdSMs5vWwVmUyVyVQl3qeEsgPsqA0PpnB1QJQqmlhZA6y3m
+	 6baA1lHGuKIeDJTRZc2fDMeAgnTjqFEZB1ELFpCivBfI94liFogh+9EuqJ0oRt2tVLne+
+	 L1pRoQvdcFe7EDUVxUAbIdvCWHOJc0xlxvy2qx6xkSWGg4ltKm/o0i+ivGJn1Xd4Fkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CS8NDlVS;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=iwxEkLcG;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FAA606A327
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 13:17:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00FAA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4194606A33E;
+	Mon, 30 Nov 2026 13:24:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4194606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CS8NDlVS
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a32576da88so6083938f8f.3
-        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 05:17:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796044652; x=1796649452; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2+fttonPBQr6IirPDLGjAGTFMFZrI1L3EIYCnGBQngk=;
-        b=CS8NDlVSWy8OxJHBmVTtzwVGFhDC0nHM4pA4ZTYutflQqjuESB7sQ1o11KVcwdruIT
-         HC5nIVKDxR6lfgh3TbLERG5E1YSQhXWUv79porwh/WyL6UefmUG5kKLHMolhLHp4+D89
-         2tkpq88HeQ3Wi7hZr792OEmNpP/YbLT4DFgtVInnoJX3gD3bL4b5TFkDrqd5IRePctBE
-         9h5Cv1uQ+0MO98hzYZTaO+eTWhGUc7eyTUEZV2XgJPtk+tnPqlGCeF+W8ncThj0damfQ
-         1PDNx98QbYwutEfitPsaRwGoFmA0wEykOAq16fzLy3oUK9THA9gF/Sd10LH2y7nge+PQ
-         49vg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796044652; x=1796649452;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2+fttonPBQr6IirPDLGjAGTFMFZrI1L3EIYCnGBQngk=;
-        b=rPcis3w0VXz3tWezs1r0hTj8BqL7tVvBcTR0v5FxPxI3cSUHUCdPiTj1klgJeM+c4r
-         oadLGDs1EqcY4OfK2jVb6ttZ2suaHRqCQTaE8N8U7cyVMud3B6XMzrxYeNF5cDt++NDF
-         DeCiQQTEW0UkCPZWsdwZv86YGslkJgCiCIt54teX147orPfLMIXHlz0MdnxGOCE/FX8o
-         I7mMMGMYd4iBEs03cwKiHs56OdsQI+T0K3agwOpJ/E9WASy5hUQDm3Fcu9cg50LpQ9i0
-         F1yk7SVWnm8BCoI3d1O36JghboWGqKOCdbSolMDKtHv1VfXT52blTFV9XIXIVej5vXFF
-         fnpg==
-X-Forwarded-Encrypted: i=1; AL+hErHLuRQX6rbF6lXEvgCtCDzoBYn+Wq0wLkUGVEptybjKpOvNwxzA4Zt8mHrDPhWIwsKwzQU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YUV1F8VA+veopy4k1u71sjvbTNHBlX998+41CuIiS83/yEYHY
-	VvcuyPv7lZkUHc9IKxujjJ4hsgmCD89f9qS/bjjYDedbgX6nDgcxsK3/8i4NF6KXBovRfrpApkq
-	HE9nR
-X-Gm-Gg: AZFdTZfbm4iXDkT/ohqpfHqH0WJPicaV3ie0mc1lyev2JM0xlTWS/voe0fsDSZ+0OyY
-	n4NSQpjUqgsUZbnt5fd//z3itOz95OvluLziFXwRpSnPbBhzxWlOiCjjDJcUhOmg4p/c2GZcF7N
-	GZ3IiWo8C7m1fZc2KYSs9jvXplIdMSubnv6WM2bhlsaTMKswgo5APXkhE4VoeWkISWgvs+zUxzY
-	CZuHG8rK9eRSMK6lPvgO42XL2pZXQgMVTGREsODFEUF7oOe7LMOcahCm/QEsCA4PtK68JV7Qvi6
-	uR5WupsZ0/57TUE5W62+Rnlg9qDxOXFz0GpJKIMoR70t0TRXVWWgSZ+2UQxnuCJzTjndpNeZ2yy
-	rQywtqPojdltKK750X93AnpiK9vwWQ2xMDyPze82xezwjIfYK2VXBywysxu7Rh64e0d8PN+U2xe
-	O8MrhZwYZBKG96p6qLNSiY1EhcmjNG5+T17p5PIWwHBw6iQqJswuV2OroadfZ5B9zdQdlDlXrFL
-	tj3Mr8OYuHnI7jOHLdCTT4ZSGeuiJjkYDX/CuRm2t/7J2xqwwv9PGXdkCF/SFsUhjKWcQoZjnLC
-	xFJ8fNs6Vz3lO59IbQiQi3a35TDEDQ==
-X-Received: by 2002:a05:6000:2dc6:b0:4b4:55f3:a7d2 with SMTP id ffacd0b85a97d-4b455f3ae70mr58829135f8f.54.1796044652331;
-        Mon, 30 Nov 2026 05:17:32 -0800 (PST)
-Received: from draig.lan ([185.124.0.158])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b1ed8b6a05sm41031678f8f.43.2026.11.30.05.17.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:17:31 -0800 (PST)
-Received: from draig (localhost [IPv6:::1])
-	by draig.lan (Postfix) with ESMTP id 865E45F88E;
-	Mon, 30 Nov 2026 13:17:30 +0000 (GMT)
-From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
-To: David Woodhouse <dwmw2@infradead.org>
-Cc: qemu-devel@nongnu.org,  xen-devel@lists.xenproject.org,
-  kvm@vger.kernel.org,  Paolo Bonzini <pbonzini@redhat.com>,  Peter Maydell
- <peter.maydell@linaro.org>,  Paul Durrant <paul@xen.org>,  Stefano
- Stabellini <sstabellini@kernel.org>,  Anthony PERARD
- <anthony@xenproject.org>,  "Edgar E . Iglesias"
- <edgar.iglesias@gmail.com>,  "Michael S . Tsirkin" <mst@redhat.com>,
-  Richard Henderson <richard.henderson@linaro.org>,  Marcelo Tosatti
- <mtosatti@redhat.com>,  =?utf-8?Q?Marc-Andr=C3=A9?= Lureau
- <marcandre.lureau@redhat.com>,
-  Jason Wang <jasowangio@gmail.com>,  Hui Peng <benquike@gmail.com>,  Mark
- Syms <mark.syms@citrix.com>,  Feifan Qian <bea1e@proton.me>,  David
- Woodhouse <dwmw@amazon.co.uk>
-Subject: Re: [PATCH v1 05/21] hw/i386/kvm/xen_gnttab: Fix error handling in
- xen_be_gnttab_map_refs()
-In-Reply-To: <20261124232247.23169-6-dwmw2@infradead.org> (David Woodhouse's
-	message of "Tue, 24 Nov 2026 23:22:31 +0000")
-References: <20261124232247.23169-1-dwmw2@infradead.org>
-	<20261124232247.23169-6-dwmw2@infradead.org>
-User-Agent: mu4e 1.14.5-pre2; emacs 30.1
-Date: Mon, 30 Nov 2026 13:17:30 +0000
-Message-ID: <87bj765uhh.fsf@draig.linaro.org>
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=iwxEkLcG
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xY1Lx-007hGA-93; Mon, 30 Nov 2026 14:23:33 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=vFK4qyaD4M7QoUmfiC5LZJMovPeDqqp18x8cuJbuB4k=; b=iwxEkLcG1HqX9gbxwP/LUSpVhz
+	GrfV8Ur6bismKDZvAV9ZuGL4vTRBs7nu3IiaeifLEX8PytGOLpwJwweaiFfwHuTIH3SFcfs8f0vxu
+	wL7I5iBdNyDe7XYr9tKBXjAxDPjvqyzA6GgH2H9c7KUTATqKrvHeHIqO7Cnlv+4NedVAufKOyOmTF
+	ioTkEqtvpP/5e1NOmtoO/9f61HiA80PBv01LNF0ghJagehS/hsq65fQrzQTnqabzQafuHftEhkMRM
+	uKcdwJpwpMsntNpwwiYvRyJPEdW4OPMytKQtd/W5JhCHgYnxguSTS1gL/j5dR2njQ2byl8jsNf/m9
+	Wo0lMkQQ==;
+Received: from [10.9.9.72] (helo=submission01.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xY1Lp-0003rw-M6; Mon, 30 Nov 2026 14:23:25 +0100
+Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xY1Lg-007pqZ-H5;
+	Mon, 30 Nov 2026 14:23:16 +0100
+Message-ID: <5f11e584-e8cf-4fa8-8fdf-cdc87235fc0a@rbox.co>
+Date: Mon, 30 Nov 2026 14:23:11 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -115,87 +66,82 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net] vsock/virtio: Fix sock leak on close_timeout race
+ with peer close
+To: Hu Xinyao <huxinyao@kylinsec.com.cn>,
+ Stefan Hajnoczi <stefanha@redhat.com>,
+ Stefano Garzarella <sgarzare@redhat.com>
+Cc: Bobby Eshleman <bobbyeshleman@meta.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Eugenio Perez <eperezma@redhat.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <580BB20747AD7900+1796014782.205252-1-huxinyao@kylinsec.com.cn>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <580BB20747AD7900+1796014782.205252-1-huxinyao@kylinsec.com.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-David Woodhouse <dwmw2@infradead.org> writes:
-
-> From: David Woodhouse <dwmw@amazon.co.uk>
+On 11/30/26 05:59, Hu Xinyao wrote:
+> virtio_transport_close() takes a socket reference and schedules
+> vsk->close_work with vsk->close_work_scheduled set.
 >
-> When the grant's target page cannot be mapped, the failure path calls
-> gnt_unref(), which asserts that the map_track[] refcount is non-zero =E2=
-=80=94
-> but the refcount was only incremented after a successful mapping. Take
-> the reference as soon as gnt_ref() succeeds, so the failure path stays
-> balanced.
->
-> Refuse writable mappings, including a write upgrade of an existing
-> mapping, when the underlying memory region is read-only, and set errno
-> when the upgrade fails.
->
-> Fixes: b08d88e30f06 ("hw/xen: Add emulated implementation of grant table =
-operations")
-> Reported-by: Hui Peng <benquike@gmail.com>
-> Closes: https://gitlab.com/qemu-project/qemu/-/work_items/4525
+> Once a worker dequeues close_work, WORK_STRUCT_PENDING_BIT is cleared
+> before virtio_transport_close_timeout() acquires lock_sock(sk). If a
+> peer RST or SHUTDOWN arrives while close_timeout is waiting for the
+> socket lock, virtio_transport_do_close(vsk, true) sets SOCK_DONE and
+> calls virtio_transport_cancel_close_work(vsk, true), where
+> cancel_delayed_work() returns false and skips releasing the close_work
+> socket reference and removing the socket.
+> 
+> When virtio_transport_close_timeout() then acquires lock_sock(sk), it
+> sees SOCK_DONE already set, skips virtio_transport_do_close(vsk, false),
+> and clears vsk->close_work_scheduled, permanently leaking the socket
+> reference (and on OP_RST, leaving the socket in the connected table).
 
-Again Resolves:
+Right, the leak is real. And netdev bot reported it some time ago [1].
+Not sure what's the status of that series, though.
 
-> Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+[1]
+https://lore.kernel.org/netdev/179003303663.2160803.2038691427232135222@kernel.org/
+
+> Call virtio_transport_cancel_close_work(vsk, false) when SOCK_DONE is
+> already set so whichever side runs last completes the cleanup.
+> 
+> Found during a GLM-5.4-assisted code audit and verified manually against
+> mainline; compile-tested only (not triggered at runtime).
+
+I'm really curious: did you/GLM try to trigger the leak (and fail), or you
+just didn't try triggering it in the first place?
+
+thanks,
+Michal
+
+> Fixes: 06a8fc78367d ("VSOCK: Introduce virtio_vsock_common.ko")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
 > ---
->  hw/i386/kvm/xen_gnttab.c | 12 ++++++++++--
->  1 file changed, 10 insertions(+), 2 deletions(-)
+>  net/vmw_vsock/virtio_transport_common.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index 1e762a4..9dade6e 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+> @@ -1411,10 +1411,10 @@ static void virtio_transport_close_timeout(struct work_struct *work)
+>  		(void)virtio_transport_reset(vsk, NULL);
+>  
+>  		virtio_transport_do_close(vsk, false);
+> +	} else {
+> +		virtio_transport_cancel_close_work(vsk, false);
+>  	}
 >
-> diff --git a/hw/i386/kvm/xen_gnttab.c b/hw/i386/kvm/xen_gnttab.c
-> index 85b324e62d0..26d1febac4d 100644
-> --- a/hw/i386/kvm/xen_gnttab.c
-> +++ b/hw/i386/kvm/xen_gnttab.c
-> @@ -363,7 +363,9 @@ static void *xen_be_gnttab_map_refs(struct xengntdev_=
-handle *xgt,
->      act =3D g_hash_table_lookup(xgt->active_maps, GINT_TO_POINTER(refs[0=
-]));
->      if (act) {
->          if ((prot & PROT_WRITE) && !(act->prot & PROT_WRITE)) {
-> -            if (gnt_ref(s, refs[0], prot) =3D=3D INVALID_GPA) {
-> +            if (act->mrs.readonly ||
-> +                gnt_ref(s, refs[0], prot) =3D=3D INVALID_GPA) {
-> +                errno =3D EINVAL;
->                  return NULL;
->              }
->              act->prot |=3D PROT_WRITE;
-> @@ -376,12 +378,19 @@ static void *xen_be_gnttab_map_refs(struct xengntde=
-v_handle *xgt,
->              return NULL;
->          }
->=20=20
-> +        /*
-> +         * Keep the map_track[] count balanced with the gnt_unref() in t=
-he
-> +         * failure path below, which asserts that it never underflows.
-> +         */
-> +        s->map_track[refs[0]]++;
-> +
->          act =3D g_new0(struct active_ref, 1);
->          act->prot =3D prot;
->          act->refcnt =3D 1;
->          act->mrs =3D memory_region_find(get_system_memory(), gpa, XEN_PA=
-GE_SIZE);
->=20=20
->          if (act->mrs.mr &&
-> +            !(act->mrs.readonly && (prot & PROT_WRITE)) &&
->              !int128_lt(act->mrs.size, int128_make64(XEN_PAGE_SIZE)) &&
->              memory_region_get_ram_addr(act->mrs.mr) !=3D RAM_ADDR_INVALI=
-D) {
->              act->virtaddr =3D qemu_map_ram_ptr(act->mrs.mr->ram_block,
-> @@ -394,7 +403,6 @@ static void *xen_be_gnttab_map_refs(struct xengntdev_=
-handle *xgt,
->              return NULL;
->          }
->=20=20
-> -        s->map_track[refs[0]]++;
->          g_hash_table_insert(xgt->active_maps, GINT_TO_POINTER(refs[0]), =
-act);
->      }
-
---=20
-Alex Benn=C3=A9e
-Virtualisation Tech Lead @ Linaro
+> -	vsk->close_work_scheduled = false;
+> -
+>  	release_sock(sk);
+>  	sock_put(sk);
+>  }
