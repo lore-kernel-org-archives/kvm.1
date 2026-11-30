@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029593;
-	b=hHlMqF7noNNIHsN+WIWJNgj91WhcS87LUG0aVvGPpcy5wqdOMTfiPbELGka9zHGDC3L/
-	 DXOsYtt85UwxZsWTgLx2qXbbTUhjvydf9j0d5gtPcxUM84zhuXHmIds281kJNxgoLRxeK
-	 TTQ/KviopwyZS4jbTytdvMA3IiVVHZWk12/VbBJg4r60yPj9erwr12KmPWCOIjBiSugRm
-	 kblMSef2z+qEx0rdOnFsjKWFL4tPa/wvaw+4rdd+JnilV+IjGKXnnmD9/rTSV8CFUi4r8
-	 e55lR+ZUT0HDp9PY1FoePv8XGiK/6WBTEt96ixETwviAWa2rBj/jY3xNFPhgKQ11dHg==
+	t=1796029782;
+	b=Fnu9gZckKqZe8KciC2CD8Tq/UwjhSkXZYeDvAb8gv0To0vFCMkHb4w/ma/xDHKmbUGZY
+	 WKe0WyrdzsCbltxErds8apAlV3nfMpGH4219n1RarvMo7F8J7Ze/lTUvmniDUCSIgmBg6
+	 l8rlxf2OX+ft0pQsjkPP7xd1M+t9+5Kgvz3o9Px/pIz9gtL35LqdVRUtiISlLNpWb9ULl
+	 ROOCODXwqLje0DPVoFe2aHvpmPf8aY3UsBTmgEo9ijC4+KvA3ntdUyE2hAUuKi2tsvRVV
+	 /js7WDWIaTHlSz65+7d4wzdoJXf1l2OvsvvJpdXA50xs7w8RhAdVonPbxSPGweQPdYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029593;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Yq2DcD3NukFdrLJ07uky9gHvtfjizVRhW0lgyaNXy6Y=;
-	b=zR+K5ItI0+9m6AAs5ywYlUmx8XXiOKCshO1WJkeYhPv+VD8wjsC5aLLdl5cDDDp4TXcQ
-	 h3Oanxcek92qz9ZrK67iuJ14a60G0l3CczJ9kkOZtkKhuyYpgel5DuUvLjrBFNeJXGXjG
-	 N4MQGGNCX0QOTVdK9iE1HaGbwvPItkfWuEBscpmSjzvR+NVKwjUCL5NIRjMlm9biGYa3b
-	 aIHnOBv7yuIqWYZLE8cVIs5+0g905gZPM9gWqegxonXSM+wu1xbvyG9SpQyik1KqvcF9O
-	 xIovuYBiPt3/wV1bYKn/vHPDXGpmxKUZ/uhzD/AE/q+hEVJNM+crL6en6vTCM0R9L4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029782;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=GS8PZ0u09KP6fPUGDhDdiuoUuc83vucohXlJkIlBmYY=;
+	b=DxjsXUvMPy+nlNc1zLXdLPev+IPAN0u6GIukgIpG/kmcQow/HadWza/ASedEPk+cRSZ9
+	 bOX3yMAetRNzPfbxPCD5HlsYEHlJvrpGS1MkhZokraFmwzOyxsqqOSHzf7fFVU0TDLYXZ
+	 txbP1ZEYWxfs/2p7vNIwUAnlR/9Nyz7J2yJTtl9Jk3niLZSgF9UBYnxg7qGWnwt3klPND
+	 s5nmeSMaTbu4pTRRtSlYvCAJ3mbj82UEcwlMHArIQ0LEsZlxi3DuCcF7J7onnL4MHT+i9
+	 s47NwYgycYtaO4pyILdrrJvudJaoN0nkdCtfU8EkVGQ/hrdLGwnHsnCK0maF14aZr2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ny0EsG69;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rM9a6VYH;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC1F606A31C;
-	Mon, 30 Nov 2026 09:06:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F107606A325
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 09:09:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F107606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ny0EsG69
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85B7F1F000C1;
-	Mon, 30 Nov 2026 09:06:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796029592;
-	bh=Yq2DcD3NukFdrLJ07uky9gHvtfjizVRhW0lgyaNXy6Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ny0EsG69VwveuTYbA9ZvGhySl7NQ5SbT8hTTH//7BOWSEuxtEQcO1Igk0FcaBKYJi
-	 k21tL3oSboJOswHYXqNbqPhBu6DOLCSS+YUmnsQWVCYlmFW0g5q7ESRgYu8YBokvs4
-	 giWNduaZKrQsho64vLl62asxmQbPWujwLGoH7ai1Y+9YZ9DqPMIMXa5CR36ruOQafZ
-	 Sx36BoTgm5ezYwR9+k+Ox6E1wJkoVf8Q5o7V9VwoTHxsEiC4LdzeTbyTr7P2nNnrec
-	 y0PcAu6k+42TDBFG2XISPLePxui0Dsdr4z+/vWWcINtKCveGXl24BQMkN4eKUEFxEN
-	 cKk/83/uoK3DQ==
-Message-ID: <sashiko-outbox-240741@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 9/9] KVM: arm64: selftests: Test that a vcpu reset
- clears the vcpu's state
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dan Carpenter" <dan@pereq.eu>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261130-double_exception_v3-v3-9-864856664b26@pereq.eu>
-References: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
- <20261130-double_exception_v3-v3-9-864856664b26@pereq.eu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 09:06:32 +0000
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rM9a6VYH
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261130090932euoutp011ebf0a1ed0349f43a46f612eeae7395c~sx4-t-ElW2719227192euoutp01W
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 09:09:32 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261130090932euoutp011ebf0a1ed0349f43a46f612eeae7395c~sx4-t-ElW2719227192euoutp01W
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796029772;
+	bh=GS8PZ0u09KP6fPUGDhDdiuoUuc83vucohXlJkIlBmYY=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=rM9a6VYHDPTLMNA2nXNg/8iuFDNp8mfuENQmYu7uD7d8bbuSNklC8Sf6x8Fei2+le
+	 8ydBi8M8BRezxyCiAg5wlRx8subu9JGxgouyRvilELW9rWPBG0AwvqtFLL0EqncT+W
+	 Bnf6Rx+3SkBuPwOrE7d+Bpc0bkajzOGrfvMiXFxE=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261130090932eucas1p1b7cd69615f943ff521ad086e8f0909f8~sx4-XLeT82413624136eucas1p1U;
+	Mon, 30 Nov 2026 09:09:32 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261130090930eusmtip2deabc7060a7ebc747e6f2dcd9c02927c~sx49v2ASi0835808358eusmtip2X;
+	Mon, 30 Nov 2026 09:09:30 +0000 (GMT)
+Message-ID: <874f643c-7958-4685-9b27-f185e976bc13@samsung.com>
+Date: Mon, 30 Nov 2026 10:09:29 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,111 +63,151 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
+ reserved IOVA size
+To: Bryan O'Donoghue <bod@kernel.org>, Vikash Garodia
+	<vikash.garodia@oss.qualcomm.com>, Jason Gunthorpe <jgg@nvidia.com>
+Cc: iommu@lists.linux.dev, linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>, Joerg
+	Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, Leon Romanovsky
+	<leon@kernel.org>, Sibi Sankar <sibi.sankar@oss.qualcomm.com>, Honglei Huang
+	<honghuan@amd.com>, prakash.gupta@oss.qualcomm.com, Alex Williamson
+	<alex@shazbot.org>, Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>, Mauro Carvalho Chehab
+	<mchehab@kernel.org>, Hans Verkuil <hverkuil+cisco@kernel.org>,
+	stable@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261130090932eucas1p1b7cd69615f943ff521ad086e8f0909f8
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
+X-EPHeader: CA
+X-CMS-RootMailID: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
+References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
+	<CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
+	<20261127115849.2780625-2-m.szyprowski@samsung.com>
+	<nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
+	<20261127142912.GK114472@nvidia.com>
+	<dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
+	<20261127172626.GQ114472@nvidia.com>
+	<jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
+	<0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
+	<21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] KVM: arm64: selftests: test_reset() fails to test
-  NESTED_SERROR_PENDING reset
-- [Low] KVM: arm64: selftests: inaccurate register names in vcpu_reset
-  comment and log
---
+On 30.11.2026 02:10, Bryan O'Donoghue wrote:
+> On 29/11/2026 14:19, Vikash Garodia wrote:
+>>
+>> On 11/27/2026 10:56 PM, Jason Gunthorpe wrote:
+>>> On Fri, Nov 27, 2026 at 05:21:35PM +0000, Bryan O'Donoghue wrote:
+>>>> On 27/11/2026 14:29, Jason Gunthorpe wrote:
+>>>>> On Fri, Nov 27, 2026 at 12:58:45PM +0100, Marek Szyprowski wrote:
+>>>>>> The IOVA reservation code compares dma_iova_state::__size directly with
+>>>>>> the requested chunk size. __size is internal to the DMA IOVA API and may
+>>>>>> carry flags in its upper bits, so use the dma_iova_size() accessor
+>>>>>> instead.
+>>>>>
+>>>>> WTF is this even doing?
+>>>>>
+>>>>>        Fix this by reserving the 0-600MB range, below the boundary the
+>>>>>        non-pixel stream cannot address, using dma_iova_try_alloc() so the
+>>>>>        IOMMU-DMA core never hands that range out to a real DMA mapping. This
+>>>>>        reserves only IOVA space, it does not allocate any physical memory.
+>>>>>
+>>>>> That isn't what this API is for, and it isn't how it even works! It is
+>>>>> pure luck that the first call to it happens to take out the lower
+>>>>> address space.
+>>>>>
+>>>>> We even had a long discussion about this driver and this need in
+>>>>> another thread and this is the hack job you guys merged?
+>>>>
+>>>> Have to say I wasn't aware of an objection from you, I don't think I was on
+>>>> that thread.
+>>>
+>>> Nobody ever shared this insane thing with us. Seriously, this isn't
+>>> even remotely using these APIs for what they are for. Nobody thought
+>>> "hey this seems like a creative use of APIs, lets ask someone" ?
+>>>
+>>
+>> Sure, its a miss to add the maintainers of the file which defines the
+>> api. Relying on b4 alone was not the right approach. Noted for any
+>> future submissions.
+>>
+>>>> It would be possible to reserve this IOVA range in DT so given what you've
+>>>> highlighted I think this and the Iris commit should be reverted and the DT
+>>>> constraint implemented.
+>>>
+>>> That was the other thread, obviously using DT to describe a hardware
+>>> issue is the correct choice. But there was some problem where they
+>>> also wanted to split the SID space using DT and then the DT mechansim
+>>> doesn't work because the whole thing becomes too hacky :\
+>>>
+>>
+>> We discussed this earlier here[1] and concluded DT as the right place to
+>> address this.
+>> The DT approach is waiting for the series [2] to land, which should take
+>> care of the reservation in a definite way.
+>>
+>> [1]
+>> https://lore.kernel.org/all/c7b956a9-d3e8-4e18-b780-5d08f5cd2ca1@kernel.org/
+>>
+>> [2]
+>> https://lore.kernel.org/all/20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com/
+> The other direction is to have venus and iris register their own IOMMU domain and then the address allocator they will provide places the floor at 600MB for the SID.
+>
+> Jason, do you think this is the right approach ?
+>
+> drivers/media/platform/nvidia/tegra-vde/
+>
+>         vde->domain = iommu_paging_domain_alloc(dev);
+>         if (IS_ERR(vde->domain)) {
+>                 err = PTR_ERR(vde->domain);
+>                 vde->domain = NULL;
+>                 goto put_group;
+>         }
+>
+>         err = iova_cache_get();
+>         if (err)
+>                 goto free_domain;
+>
+>         order = __ffs(vde->domain->pgsize_bitmap);
+>         init_iova_domain(&vde->iova, 1UL << order, 0);
+>
+>         err = iommu_attach_group(vde->domain, vde->group);
+>         if (err)
+>                 goto put_iova;
+>
+>         /*
+>          * We're using some static addresses that are not accessible by VDE
+>          * to trap invalid memory accesses.
+>          */
+>         shift = iova_shift(&vde->iova);
+>         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
+>                             0x70000000 >> shift);
+>         if (!iova) {
+>                 err = -ENOMEM;
+>                 goto detach_group;
+>         }
+>
+> Vikash I can prototype this up it, reverting Vishnu's patch will bring back the reset and the upstream code now relies on dodgy behaviours. If iommu-ranges lands, we can go back to using the default IOMMU domain and drop rolling our own allocations.
 
-commit e0dc05479432662821477413d58658908cb2348e
-Author: Dan Carpenter <dan@pereq.eu>
 
-KVM: arm64: selftests: Test that a vcpu reset clears the vcpu's state
+Well, the iris/venus driver case clearly shows that there are devices which
+does some 'weird' assumptions about the IOVA values. I encountered the similar
+issue long time ago when I tried to port legacy Exynos multimedia drivers to
+the proposed ARM 32bit migration to generic IOMMU-DMA layer. IMHO all what
+those drivers need to fully use the IOMMU-DMA glue and generic DMA-mapping
+API is to let them to mark some parts of the IOVA address space as reserved.
+I'm not sure if this has to be exposed in device-tree though.
 
-This commit adds an arm64 KVM selftest verifying that KVM_ARM_VCPU_INIT
-resets modified registers, pending SErrors, and pending MMIO reads back to
-the state of a freshly initialized vCPU.
 
-> diff --git a/tools/testing/selftests/kvm/arm64/vcpu_reset.c b/tools/testi=
-ng/selftests/kvm/arm64/vcpu_reset.c
-> new file mode 100644
-> index 0000000000000..cdc051e4b897e
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/vcpu_reset.c
-> @@ -0,0 +1,210 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * vcpu_reset - Test that resetting a vcpu that has run with KVM_ARM_VCP=
-U_INIT
-> + * puts it back in the state of a new vcpu.
-> + *
-> + * Before the reset, the vcpu has an MMIO read waiting for userspace and=
- a
-> + * pending SError, and userspace has written to every register it can.  =
-After
-> + * the reset, every register must match a new vcpu's, except the ones in
-> + * preserved_regs[], which must keep the value userspace wrote, and the
-> + * counters, which keep counting.  No SError may be pending, and the next
-> + * KVM_RUN must not complete the MMIO read.
-> + */
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
-[Severity: Low]
-This isn't a bug, but this comment refers to preserved_regs[] while the
-code uses is_preserved().  Also, the commit message refers to CLIDR_EL1
-and CCSIDR as counters that keep counting, whereas those are cache ID
-registers in is_preserved() and the counters are KVM_REG_ARM_TIMER_CNT and
-KVM_REG_ARM_PTIMER_CNT in is_counter().
-
-[ ... ]
-
-> +static void test_reset(bool el2)
-> +{
-> +	struct kvm_vcpu_events events =3D {};
-> +	struct regs new, before, after;
-> +	struct kvm_vcpu *vcpu, *ref;
-> +	struct kvm_vm *vm, *ref_vm;
-> +	u64 i, id;
-> +
-> +	/*
-> +	 * A new vcpu: initialised again to undo what the library set up, and
-> +	 * through its first KVM_RUN without running any code.
-> +	 */
-> +	ref_vm =3D create_vcpu(el2, &ref);
-> +	vcpu_ioctl(ref, KVM_ARM_VCPU_INIT, &ref->init);
-> +	vcpu_run_complete_io(ref);
-> +	get_regs(ref, &new);
-> +
-> +	vm =3D create_vcpu(el2, &vcpu);
-> +	virt_map(vm, MMIO_ADDR, MMIO_ADDR, 1);
-> +
-> +	vcpu_run(vcpu);
-> +	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_MMIO);
-> +	TEST_ASSERT(!vcpu->run->mmio.is_write, "Expected an MMIO read");
-> +	memset(vcpu->run->mmio.data, 0x5a, sizeof(vcpu->run->mmio.data));
-> +
-> +	events.exception.serror_pending =3D true;
-> +	vcpu_events_set(vcpu, &events);
-
-[Severity: Medium]
-Does calling vcpu_events_set() after vcpu_run() leave
-NESTED_SERROR_PENDING untested when el2 is true?
-
-aarch64_vcpu_setup() sets HCR_EL2_TGE and HCR_EL2_E2H in SYS_HCR_EL2 and
-leaves PSTATE.A set, so kvm_serror_undeliverable_at_el2() returns false
-and kvm_inject_serror_esr() pends the SError in HCR_EL2_VSE rather than
-NESTED_SERROR_PENDING:
-
-arch/arm64/kvm/inject_fault.c:kvm_inject_serror_esr() {
-    ...
-	if (vcpu_is_el2(vcpu) && kvm_serror_undeliverable_at_el2(vcpu)) {
-		vcpu_set_vsesr(vcpu, esr);
-		vcpu_set_flag(vcpu, NESTED_SERROR_PENDING);
-		return 1;
-	}
-    ...
-}
-
-Because no KVM_RUN exit occurs between vcpu_events_set() and
-KVM_ARM_VCPU_INIT, kvm_nested_sync_hwstate() never runs to move
-HCR_EL2_VSE into NESTED_SERROR_PENDING, and test_reset(true) would pass
-even if kvm_reset_vcpu() failed to clear NESTED_SERROR_PENDING.  Calling
-vcpu_events_set() before vcpu_run() would let the KVM_EXIT_MMIO exit sync
-HCR_EL2_VSE into NESTED_SERROR_PENDING while PSTATE.A keeps the SError
-masked during the guest MMIO read.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-double_exc=
-eption_v3-v3-0-864856664b26@pereq.eu?part=3D9
