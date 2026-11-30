@@ -1,57 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050723;
-	b=T+f9M5awGmvA9jOvvqTpukPoNZ6nWZjBDJd00zhHYFXHyBmATxBUTo5SB5irBKmsssGI
-	 RMPxuLNlq2kpOmfvk9ooLWvwaF8aUqoEq5p/aG79FH7Lt+glIxfhJATglWN+wcauyThsx
-	 7P5jGIvRpo+Yy+T39WxZNNXJAPXvUVfiEgMIbS6yMWzu/4TBLow5XQE9qu6k5DUuod+6V
-	 o/9ls52I115bvQNuX61+6ounLRhpnQBoIPH7O71JELcHSFWAHeHegr5tRcc23CRGNFpMy
-	 pnbkxZQo5PXfzkuoA1JHSbDRujo5TS7Ps2y0ASS4hTVpxGJ8PQ9u5vlD3wNmI+80UoQ==
+	t=1796050828;
+	b=RPSTQxGTzsIW/zfukUloAM/qBzeIb7+Sqov7iydSAe4JOPk1Kkd4adTUk+wvH3b8ytnD
+	 kYZ0JJ5+pMMDCB5PZJCBVAwHZBUE7lqcDbcrLiqJM2lsvTD+UPbshmABItZEIgULe/wYl
+	 Km+RO4a1m0hBk4TwrYyre9pdvpPG6kY3AE4lysk7YJDMQrmWV0asO7PM7dAgCLCEWkbw+
+	 xK0Mo5wRADRE0DASUCx8RImWH95v3r0VzER5Ae3gk1XCpjurm5YnJtgs5/nQ2wlCmc3ni
+	 lFUGE4Qr7pPv/Ke0IVsjGRDaM+ZXAmKWkThTc6D5qJcRVc+gWj8Zg4oPNHnW880y8LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050723;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=50K22Ts68glzBygdb+HcQpsc4YjZGLsx64xliFLv5vY=;
-	b=dD2OXGeOxyzk2IvGprVUfhOT2UYR7Avoy6khz2c+UfsyA1cTtxnU2TJ0VOef2i/zY5hz
-	 lfGijSklIuwKYDnaqasxNUKJQL6Rp9W82qGMUo5M79gQb5EmXZQX88PxMuW6UGDpyUNbQ
-	 ggM2+1m29YhkAP5vAjtClaOWikUBiFWmb9qSF0bbQZuXy6fp/+qivKcoJAry4b0PiWWMq
-	 l2vbHOEKhj1/LBd2qJAJkwQAVvFd2ytexQ9LjI6fJvAC9hlt2CE2lY3kvVIXtC9GQRI5p
-	 ROhW6kHDIuh/tG1RMqFJoCVroV8XCx5kmT20mVrVc8L3UeITVGf/+rRnCVsMtRW8fSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050828;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=TUu33+BQeMbGJTEDrEhEU3o19z9TthQLUr8Bca/QoO0=;
+	b=zs3VMH0A+wvxfhiWHdiRN6821pbjh+Kxjdysqc9GWngJqzt+io5SocAbce3dS2R0fEcd
+	 Dt4KTMLIgK17k3cyks3XYUN/UBzNSZx1AG9MLbs8jAE/venYla8jqtwL3ZtsrnPhDLXS4
+	 IaTVMX0WtVLb1B0I+Kh7H93jWPNsxFQjSg0Xqolg70XW8moU5cRVc5oD6fEvh3vEFjs0K
+	 /1ZVN8h+Bq8IkmrOBOFLB2ZGeL5dBBz8VQTj5oW3DRJx2cdvV8r/oOq0AFeVnFu3aTAws
+	 cQedexwq1ZiteQSiUc0/ltPFEFmpNlb3ZEtj0VUQvIKaEovJZJ03bk0oSdy1P/uASJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8cD6OUv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F2E606A31C;
-	Mon, 30 Nov 2026 14:58:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8cD6OUv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B1B1F00898;
-	Mon, 30 Nov 2026 14:58:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050722;
-	bh=50K22Ts68glzBygdb+HcQpsc4YjZGLsx64xliFLv5vY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I8cD6OUvkwb0fzIgs2L/9q9rqkc6gwWpbwWP/SESKdeC9jFu6ID/iGF86+yMJenGZ
-	 r/xkGUCSj7QOSSg4XKL2MSjhXTDU39eZxwwpVwQGtVneMBm5wzEsCzMTQiLwjohy4L
-	 0APOLWLGzoCKarTpzwRHcND6Tw/O/8PRSI6rjTz5S00JQyLCSmQ5RfTJjvN7qKEyBR
-	 eOedICs2Ou+HqRw9uwJ2W3/P/+ign0/1NLFta5m2ErM2d3qs6j4W7igzFVjPkvLYS2
-	 DVvaKXzwZ0QjrXh8C9DPOb4PucBR+Nj/7mlQ1HDZqPVGtk30dfHiLye4EJghAYOo4H
-	 rxdWsqt/B4ulw==
-Message-ID: <sashiko-outbox-241452@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Steven Price" <steven.price@arm.com>, kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261130142534.219108-11-steven.price@arm.com>
-References: <20261130142534.219108-1-steven.price@arm.com>
- <20261130142534.219108-11-steven.price@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 14:58:41 +0000
+	dmarc=none header.from=phytium.com.cn;
+	spf=pass smtp.mailfrom=phytium.com.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 78DEA606A320
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 15:00:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78DEA606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phytium.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phytium.com.cn
+Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
+	by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwAnL5+Fjw1rxZA8Bw--.43052S2;
+	Mon, 30 Nov 2026 23:00:21 +0800 (CST)
+Received: from [192.168.31.147] (unknown [113.246.117.166])
+	by mail (Coremail) with SMTP id AQAAf8Dwr3R0jw1rxLcBAQ--.48787S2;
+	Mon, 30 Nov 2026 23:00:08 +0800 (CST)
+Message-ID: <cd639264-126e-4041-a25c-36048a8f0418@phytium.com.cn>
+Date: Mon, 30 Nov 2026 23:00:03 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,112 +44,54 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 18/20] hw/arm/rock-5b: add firmware booting
+To: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, qemu-block@nongnu.org, kvm@vger.kernel.org,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Alistair Francis <alistair@alistair23.me>, Kevin Wolf <kwolf@redhat.com>,
+ Hanna Reitz <hreitz@redhat.com>, Kuan-Wei Chiu <visitorckw@gmail.com>,
+ =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
+ Chao Liu <chao.liu@processmission.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, bin.meng@processmission.com
+References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+ <b72250e738ba553cb7a91b76824d51be44601813.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+From: Tao Tang <tangtao1634@phytium.com.cn>
+In-Reply-To: <b72250e738ba553cb7a91b76824d51be44601813.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:AQAAf8Dwr3R0jw1rxLcBAQ--.48787S2
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAPBWsMfUgcLAASs7
+Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=tangtao163
+	4@phytium.com.cn;
+X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
+	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU8nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
+	nUUI43ZEXa7xR_UUUUUUUUU==
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] KVM: arm64: block mapping over child RTT fails in
-  realm_map_unprotected()
---
 
-commit 23c673437d9940025385704ad240e79450d0dcaa
-Author: Steven Price <steven.price@arm.com>
+On 2026/11/29 03:42, Yifan Wang wrote:
+> From: Chao Liu <chao.liu@processmission.com>
+>
+> Load a raw U-Boot SPL image supplied with -bios at address zero and
+> start it in non-secure EL2. SPL loads U-Boot proper from SPI NOR, and
 
-KVM: arm64: CCA: Support runtime faulting of memory
+Hi Yifan,
 
-This commit adds runtime stage-2 fault handling for Realm VMs, mapping
-private guest_memfd pages into the protected IPA range via the RMM and
-shared guest_memfd or userspace-backed memslot pages into the unprotected
-IPA range.
+I think it should be "Non-secure" with a capital N, to match the 
+spelling in Arm architecture. The same applies to the board 
+documentation in patch #20.
 
-> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-> index 4690df0a5d29a..ce1e7f9a8011c 100644
-> --- a/arch/arm64/kvm/rmi.c
-> +++ b/arch/arm64/kvm/rmi.c
-> @@ -478,6 +478,273 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm, =
-unsigned long start,
->  	}
->  }
-> =20
-> +static unsigned long addr_range_desc(struct realm *realm,
-> +				     unsigned long ipa, unsigned long phys,
-> +				     unsigned long size, unsigned long state)
-> +{
-> +	unsigned long count =3D 1;
-> +	unsigned long out;
-> +	int rmi_size;
-> +
-> +	for (rmi_size =3D KVM_PGTABLE_LAST_LEVEL - realm->start_level;
-> +	     rmi_size >=3D 0; rmi_size--) {
-> +		unsigned long entry_size =3D rmi_addr_block_size_to_bytes(rmi_size);
-> +
-> +		if (size >=3D entry_size && IS_ALIGNED(ipa, entry_size) &&
-> +		    IS_ALIGNED(phys, entry_size))
-> +			break;
-> +	}
+BTW I started a CI pipeline in [1]. Although CI isn’t fully green, the 
+failures look unrelated to the RK3588 changes.
 
-[ ... ]
 
-> +static int realm_map_unprotected(struct kvm *kvm,
-> +				 unsigned long ipa,
-> +				 kvm_pfn_t pfn,
-> +				 unsigned long size,
-> +				 enum kvm_pgtable_prot prot,
-> +				 struct kvm_mmu_memory_cache *memcache,
-> +				 phys_addr_t *mapped_top)
-> +{
+Thanks,
 
-[ ... ]
+Tao
 
-> +	while (ipa < ipa_top) {
-> +		unsigned long range_desc =3D addr_range_desc(realm, ipa, phys,
-> +							   ipa_top - ipa,
-> +							   RMI_OP_MEM_UNDELEGATED);
-> +		unsigned long call_top =3D ipa + RMI_ADDR_RANGE_COUNT(range_desc) *
-> +			rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(range_desc));
-> +		unsigned long out_top;
-> +
-> +		ret =3D rmi_rtt_unprot_map(rd, ipa, call_top, flags, range_desc,
-> +					 &out_top);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		if (ret) {
-> +			/* Create missing RTTs and retry */
-> +			int level =3D RMI_RESULT_DATA_LEVEL(ret);
-> +			int req_level =3D KVM_PGTABLE_LAST_LEVEL -
-> +				RMI_ADDR_RANGE_BLOCK_SIZE(range_desc);
-> +
-> +			if (RMI_RESULT_STATUS(ret) =3D=3D RMI_BLOCKED)
-> +				return -EAGAIN;
-> +			if (RMI_RESULT_STATUS(ret) !=3D RMI_ERROR_RTT ||
-> +			    ++retries > KVM_PGTABLE_LAST_LEVEL + 2 ||
-> +			    level < realm->start_level)
-> +				return -ENXIO;
-> +
-> +			/* Replace an existing mapping to update its permissions. */
-> +			if (level >=3D req_level) {
-> +				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
-> +							 memcache);
-> +				continue;
-> +			}
 
-[Severity: High]
-Can realm_map_unprotected() fail with -ENXIO when installing a block
-mapping over an IPA range that already has a deeper child RTT table?
+[1] https://gitlab.com/TaoTang/qemu/-/pipelines/3129015469
 
-When realm_s2_fault_map() promotes mapping_size to PMD_SIZE for a THP
-(for example, on a write fault or after khugepaged collapse in a 2MB
-range where a 4KB page was previously faulted in), addr_range_desc()
-selects a block mapping at req_level =3D 2.  Because a level 3 RTT table
-already exists, rmi_rtt_unprot_map() fails with RMI_ERROR_RTT and returns
-level >=3D req_level.
-
-realm_unmap_shared_range() only calls rmi_rtt_unprot_unmap() to clear
-leaf entries and does not destroy or fold the empty child RTT table.
-Each retry therefore attempts the same level 2 block mapping over the
-still-present table entry until retries exceeds KVM_PGTABLE_LAST_LEVEL + 2
-and KVM_RUN fails with -ENXIO.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130142534.2191=
-08-1-steven.price@arm.com?part=3D10
