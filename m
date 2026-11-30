@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796027423;
-	b=rXNmrs0olHENqVjy3evvhoaE7SiUj6RbtxTGzGxl3b4/O4hzx/1vTqe/H6aFvyC2khWc
-	 FJudK7wrRrIsmz8uxMIeq7C+diRd/xHvVH37cjQuvEOT1xRoAImNXlnCfxZvBDlkbsXK9
-	 L4HzT5nbGOP/ucCn28UV6jjGKmZepuDxiIK1ce5Dh4mplwY5bKBTdTQ09YtRu2At4pV9X
-	 4qjqBm0qMRYisOQ79TYlEzb2gHxj6aWr8UKeYI1cqOZujilDcTqRc6hPi9E/JLIoVjPXI
-	 QGRvPKZKSxxu2SKhjy1wFsaGfUSEf47lCgD+UIlXKdfs1Z6JjgOvVEReNggOFHk8sUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027423;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=RbHsLm/xZ5sU4tNuYyPB+W5kT+rBAEW7EBWpy/Hl574=;
-	b=IvMk+gDQOoPoSP4MQtdBDsirPmwU3dJGbHG/OU+R5qQaeIZstu3LEnsQwnGd0xzpm95A
-	 U37zCexipVpLhw7YrvxJKA+4PEmFaL30Dhge9CEK19m2qw5wp6oZUKXQHPoZXUCKC1tOo
-	 IEn5s9+iWhYjLG+3DhNTAGWL0LxepJD1kCktjgrp9doafQIxbiuVk42ScUyeLppDcnHHC
-	 TS1+MXUxTxiPfbYaD7Z4BrZqEgfXDN7wJDjGPYZo9Qv4YKLdhzxmcH/ckYdd1lq0NskI0
-	 AdMeC4DakxttlQL4DkDYGPPZ8ZImQquiCR9GqO5CNZgiPNBb+2NLK/nuOilXP+W1Mhw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O5SW2Qac;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796028309;
+	b=qHeDqEAu+pOXIpRE94r2zU1GmFLqsDN4vpgcrN/fqcJxT5kDUXABf5/nge2HHT4KZNQj
+	 iyd9rj24Apj2AGevsdiMotOOSrakKGj9pW3amo0BMBCvYLCZ02liFYm0x5UXsFlF9Y+dS
+	 tDUklbIbf0pwds8KeJKaBJdcOz4TwGoTksHUlSd6JnIQHp3SSk+GDk02VlcnaIC53S8NE
+	 bpPN6Oa84hxrIt96u7+bO/tULwvikElCNNfvBGxQx08Lu1alFrzZRdcWFUd3xZyq2wOMa
+	 SvSrDxLWjjjfzfWI8dfYTVHAotSmFlWCe/JrglouHJ+cQnEi3wKsMvNMRgQP6DXOG0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028309;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=1ZW3RGoTQ/PEMcm8F1ooMbNxmFqvnf0tSuCd3nXYcIk=;
+	b=q4uqpfL519fs4M449hZUFxKruvA0IwsFWwBmbLX/9SqV9QK+XSTHGp84cYhvIQ93ZqdH
+	 sU6rYr7bGUXtRhqdmzZbcP6QDDvR2CaRvJl2/jDwdmlVc7CA5WsvzkUmRWVrOGzt4l4uk
+	 N5blJMyc+sR8YPRbqkTOX04JUbE7/nKSoSfcygz/csGUmbLwimUlRXRoyfl6PmrH7zFpt
+	 lX7lh5pVZ9sWSvhZD5UXaeAERdHg78u9DQ5Tsgbz6VkrGpope9Ehc6G7Uci2hztLTxGa7
+	 Yker1TSMDx9yQcOJTTaGmUdKC0COZXf380lTQOQ7/fiw/qg42kDQrUC2I94k1Gh90bA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRuVVj+E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803B9606A32E
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 08:30:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 803B9606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E991606A683
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 08:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O5SW2Qac
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso55802e87.1
-        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 00:30:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796027421; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Mlcr1LwXH8yufVtK4UrW83fohi6Tf/CkSli0KAnm2OikSMxCXtTuQtqIQ3+ws505Rc
-         +opD8Ge/wvRp+0r/l5+EddkX5OmWQkz4e1dn/0ReGb9r9wN6Qa9lkuHGOAkXYbjyBysC
-         b/dRG4PgmmdqxlsoOpoQYyb0JGvsTFUQ32eXu9juE5AbCpDVeqmoyzDRGfZjBbMckEZ0
-         IYwkIB/5sKfNaLckjkyUF2D1QqTa2EjhNUEqzGJemmiHEe7U86wXZX212XyxFWvnc8rP
-         YxNFKqZkMWKBFQpXj5mlKgwmsiEfLtYk5/tKh5Rv46OZOheYWpE78Mw2055zLpbtpLgq
-         Fh0A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=RbHsLm/xZ5sU4tNuYyPB+W5kT+rBAEW7EBWpy/Hl574=;
-        fh=eX0UUv20AwtGz/6DjiJ0HF+j7ya/SvNd9lj9bQBJBfo=;
-        b=HTkoA8dt6SKDFgXnSzRPpQgDIPmQN7uEJYejpypvM4VFre75LlAZKRiq9v47XIv52S
-         ysvRMcy/PWF7Z3/mwU436HrjnAUeisuTZo/FZ4xWtOleDbVHiByGCYt84T2/+aRKECF2
-         jfQZBvGII+87iIDkM2MLdD5O1VrLAfbNNS6CX2wAQFNmYKn4GrPqywtfjV6mxJG7F03c
-         lcCKBP4f8yfwuJT6zGE5TbmqL3cnWyN3TEFMQd/Zm27WHm1+7oUZ3rLqv7cbOBQL8vRp
-         aiexoQuNrkGLISKy89teIk0a2FgS+hTc5ICrdL4MyAMqbMJR0pP+1DBC+i3oQotMmMrj
-         rfHw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796027421; x=1796632221; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RbHsLm/xZ5sU4tNuYyPB+W5kT+rBAEW7EBWpy/Hl574=;
-        b=O5SW2Qact3SQS21Yc7CrooGxOO3kw2IEDVipCVVZ6w4OgWay7I72oaD9ByyXgF56wh
-         j+8xqDFefn0mK7qu76nULCkse1eZSJXIGSk25TXsqZfCGcQ+g8WWrJOj53bU9m8KxkQK
-         3N2KZZUQPWhbKzvllbPTtnBIgF/yU8Z1GKmkgCZER6UHHt+WfoLMsEarUG3D1/HHWkPR
-         eMmjmb7KwPYGU7545tqYZyd3au1CxB9EQpNfcIDnOTGJH1bjAMArfH/l5x0cdOaM/GT3
-         NrcYydFtiRHlqi8fnxUjkX5ZSqviGW8ZF2v6LbO21ePxqAAwjsCV9R0zogTp15vNY7Cj
-         Wgyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796027421; x=1796632221;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RbHsLm/xZ5sU4tNuYyPB+W5kT+rBAEW7EBWpy/Hl574=;
-        b=haaH2pB7ylIIh73EN6ACs4q/x4SEmE4RHL5vUIkZ1HYSo0zyieWmLSBDett42ltiRK
-         cm9Cgr0UurkDg5fbsDwJ0HjLFysWEzGCjKpmQagRpG63uvcJ8hx1nqB4mk7pCnZPKrDY
-         M2YLIpTr88qIqkqKTIo2euCAzjfgU9xwG92Jm5wWFIHnVhwe/hzGLgyKtBlFP0DxQF8L
-         58P2ERfUMnUFmou+9m5uvFTfrqfCR6IXyq4UllulcqROsOFrHYHKI4CexiQcaQlTvmfd
-         37Z933FtjiEAVZ8c/zauMrI52LMZwYUzIcc61kOym1M9QC3tzHbOYZmpY8h3mE95pGNb
-         AzaQ==
-X-Gm-Message-State: APuU4Z8P0YB/86VUzUqT/ETqwNrXCdPECiOdl3e5jqgZXcig1vTBWSJC
-	iUrZBuGu+D3SvCkFHQZaVjQZ4Caro5HP9Xi8gcNJ/FMfEPIduGRo5nPlyVD1LIz4t5vc+iGFMt8
-	tIP8TqvZKQb87rwX6syp2yB3MSOnmSTgXmK6uX3mx
-X-Gm-Gg: AZFdTZdu6L3eoH5BK7RN2d4iF1DRViDpxh+Ok/t9OUbnbslvyVWXiy7UHk7XvCgtZ+I
-	huzP7RLo1d/w504Iyy1F53WWZqdA7XnpDfEHNe1Smcn9oXsu0s9L1QXMtluBvlvItC51jFQUPGs
-	erEZ6gCrX3+VxxG4tZetmZ/D2A3J08CaVF3/3gN8+XI8HVkgzSVcR2doTi0BOIZ0zJxuwCpYBjs
-	DkogxaKkUqllaXdpDErFCOMftXjqWwgXx5IIbTzL8Q90hCH70EgdWREpx5i8nim5IJ+9B7qPNUy
-	f4nndQhp1oo31tUwb+Mmy+JnsoOuDcM9c/w2jaGgcBTsGT4Q58Cz5lPfj+o4noOsNCkDgZRh4ti
-	C5maECS+OsU8IMZKQx/u/Up4lUuMoEmBwhJ32MS8ysxyEwWaD/K00l57PN3szQkpYUFxjj8CO1A
-	CN1YMAtKK3TZJaxWkGb0hzwQKciQ==
-X-Received: by 2002:a05:6512:3d1d:b0:5bf:f0fb:2c9c with SMTP id
- 2adb3069b0e04-5c1c8256cebmr1039039e87.5.1796027420241; Mon, 30 Nov 2026
- 00:30:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRuVVj+E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC1111F00896;
+	Mon, 30 Nov 2026 08:45:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796028308;
+	bh=1ZW3RGoTQ/PEMcm8F1ooMbNxmFqvnf0tSuCd3nXYcIk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fRuVVj+E4uJE5ikSfP5xXDop3aAvfKSFHicoRdT5tfIu84c6Dt2TcDWwogN/3LJKV
+	 mF382xmGc/I2eccrnPyBzZNzAaEUg2nX7NbvqsjuWxIHDT1IFfTvljWcOLgr6JYNAP
+	 iAX+knCfKAGMDTe2DJks/RCSRzhc02hlTI2+nr+ron6DeFL9v5wE7tiSqEn34rJVaE
+	 jyQIu3INqdnASpvWP660+XD1eHuQJ6fkKah34+yzo8Q3G3Hzla9e9IrB0eOQwRI5yc
+	 V0Rqeb8750HpirBheAOAAj+VleRSqn8aj2bucy0wW0a37TrJwtK1E7WEYqArh5GdEc
+	 TYHgBBXamlwAA==
+Message-ID: <sashiko-outbox-240698@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] RISC-V: KVM: Sanitize TLB on both previous and next
+ host CPU
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anup Patel" <anup.patel@oss.qualcomm.com>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261130082259.2524917-1-anup.patel@oss.qualcomm.com>
+References: <20261130082259.2524917-1-anup.patel@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 08:45:08 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -102,41 +59,170 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261123104233.95710-1-steven.price@arm.com> <20261123104233.95710-5-steven.price@arm.com>
-In-Reply-To: <20261123104233.95710-5-steven.price@arm.com>
-From: Fuad Tabba <tabba@google.com>
-Date: Mon, 30 Nov 2026 08:30:00 +0000
-X-Gm-Features: Aa3M54qgi2JEjUd2nc1TLASUUWrcoAoW35U7grNbPn_a1ZlMi5eEGPGFwwZACFk
-Message-ID: <CA+EHjTzuPrBL496buei0gNaKgX7AYsLpbQnxGUwR+c_08U8uBw@mail.gmail.com>
-Subject: Re: [PATCH v4 04/11] KVM: arm64: Dispatch stage-2 destruction by VM flavor
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei <alexandru.elisei@arm.com>, 
-	Christoffer Dall <christoffer.dall@arm.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Kohei Enju <enju.kohei@fujitsu.com>
-Content-Type: text/plain; charset="UTF-8"
 
-Hi Steven,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] RISC-V: KVM: unconditional kvm_vcpu_kick() in
+  kvm_riscv_local_tlb_sanitize()
+- [High] RISC-V: KVM: deferred and async tlb_sanitize_mask update in
+  kvm_riscv_local_tlb_sanitize()
+- [Medium] RISC-V: KVM: kvm_riscv_reset_vcpu() clears last_exit_cpu
+  before TLB sanitize
+- [Medium] RISC-V: KVM: HFENCE requests consumed before
+  kvm_riscv_local_tlb_sanitize()
+--
 
-On Mon, 23 Nov 2026 10:42:24 +0000, Steven Price <steven.price@arm.com> wrote:
-> Select the stage-2 destruction functions through the VM's stage-2
-> operations. This keeps the native and pKVM paths explicit and lets a
-> Realm provide its own destruction callback when Realm stage-2
-> operations are registered.
->
-> The Realm callback will only free the root RTT pages, because RMI
-> teardown destroys the non-root RTTs separately.
+commit fb6737229a46ed1835b0561db70c3203e3250bc6
+Author: Anup Patel <anup.patel@oss.qualcomm.com>
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+RISC-V: KVM: Sanitize TLB on both previous and next host CPU
 
-Cheers,
-/fuad
+This commit adds a per-vCPU cpumask to track host CPUs that need TLB
+sanitization after a vCPU migrates, kicking sibling vCPUs when setting
+their masks.
+
+> diff --git a/arch/riscv/kvm/tlb.c b/arch/riscv/kvm/tlb.c
+> index 2ae34632cdcb1..cfff35d0173ee 100644
+> --- a/arch/riscv/kvm/tlb.c
+> +++ b/arch/riscv/kvm/tlb.c
+> @@ -207,11 +207,32 @@ void kvm_riscv_local_hfence_vvma_all(unsigned long =
+vmid)
+> =20
+>  void kvm_riscv_local_tlb_sanitize(struct kvm_vcpu *vcpu)
+>  {
+> -	unsigned long vmid;
+> +	struct kvm_vcpu *tvcpu;
+> +	unsigned long i, vmid;
+> =20
+> -	if (!kvm_riscv_gstage_vmid_bits() ||
+> -	    vcpu->arch.last_exit_cpu =3D=3D vcpu->cpu)
+> -		return;
+> +	if (!cpumask_test_cpu(vcpu->cpu, &vcpu->arch.tlb_sanitize_mask)) {
+> +		if (!kvm_riscv_gstage_vmid_bits() ||
+> +		    vcpu->arch.last_exit_cpu =3D=3D vcpu->cpu)
+> +			return;
+> +	}
+
+[Severity: High]
+Can a vCPU still run with stale TLB entries left by a sibling vCPU on the
+same host CPU when the sibling has not yet entered guest mode on another
+CPU?
+
+tlb_sanitize_mask is only updated when the migrating vCPU reaches
+kvm_riscv_local_tlb_sanitize() on a new host CPU:
+
+CPU0                                  CPU1
+vcpu1 runs in guest mode
+vcpu1 exits (last_exit_cpu =3D 0)
+vcpu1 schedules out
+
+vcpu0 runs in guest mode
+  (populates CPU0 TLB)
+vcpu0 exits (last_exit_cpu =3D 0)
+vcpu0 blocks in WFI or schedules out
+
+vcpu1 schedules back on CPU0
+kvm_riscv_local_tlb_sanitize(vcpu1)
+  tlb_sanitize_mask has bit 0 clear
+  last_exit_cpu =3D=3D vcpu1->cpu (0 =3D=3D 0)
+  returns without flushing            (vcpu0 has not entered guest mode)
+vcpu1 enters guest mode               <-- uses vcpu0's stale TLB entries
+
+If vcpu0 and vcpu1 time-share CPU0 without migrating to another CPU,
+last_exit_cpu =3D=3D vcpu->cpu holds for both and CPU0's TLB is never
+sanitized across switches between them.
+
+Also, when vcpu0 does migrate to CPU1 while vcpu1 is running in guest mode
+on CPU0, kvm_vcpu_kick() calls __kvm_vcpu_kick(tvcpu, false), which sends
+an asynchronous reschedule IPI and returns immediately.  vcpu0 then enters
+guest mode on CPU1 before vcpu1 has exited guest mode and flushed CPU0's
+TLB.
+
+[Severity: Medium]
+Can a pending HFENCE or TLB flush request for a vCPU's previous host CPU
+be lost if the vCPU migrates to another CPU and then migrates back before
+reaching kvm_riscv_local_tlb_sanitize()?
+
+In kvm_arch_vcpu_ioctl_run(), kvm_riscv_check_vcpu_requests() runs with
+preemption enabled before kvm_riscv_local_tlb_sanitize():
+
+CPU0                                  CPU1
+vcpu0 exits (last_exit_cpu =3D 0)
+(KVM_REQ_HFENCE queued on vcpu0)
+                                      vcpu0 schedules on CPU1
+                                      kvm_riscv_check_vcpu_requests(vcpu0)
+                                        clears KVM_REQ_HFENCE
+                                        flushes TLB on CPU1
+                                      (preempted or guest entry aborts)
+vcpu0 schedules back on CPU0
+kvm_riscv_local_tlb_sanitize(vcpu0)
+  tlb_sanitize_mask has bit 0 clear
+  last_exit_cpu =3D=3D vcpu0->cpu (0 =3D=3D 0)
+  returns without flushing            <-- HFENCE on CPU0 lost
+
+> +
+> +	/*
+> +	 * The VCPU might have left stale TLBs on the previous host CPU so
+> +	 * mark previous host CPU in the tlb_sanitize_mask of other VCPUs
+> +	 * and force VM-exit for other VCPUs using kvm_vcpu_kick().
+> +	 */
+> +	if (vcpu->arch.last_exit_cpu > -1 && vcpu->arch.last_exit_cpu !=3D vcpu=
+->cpu) {
+> +		kvm_for_each_vcpu(i, tvcpu, vcpu->kvm) {
+> +			if (tvcpu =3D=3D vcpu)
+> +				continue;
+> +			cpumask_set_cpu(vcpu->arch.last_exit_cpu,
+> +					&tvcpu->arch.tlb_sanitize_mask);
+> +			kvm_vcpu_kick(tvcpu);
+> +		}
+> +	}
+
+[Severity: High]
+Does calling kvm_vcpu_kick(tvcpu) unconditionally for every other vCPU in
+the VM force unnecessary VM-exits and spurious WFI wakeups on every vCPU
+migration?
+
+Only a sibling vCPU currently executing on vcpu->arch.last_exit_cpu can
+observe stale TLB entries on that physical CPU.  Kicking every tvcpu sends
+reschedule IPIs and forces VM-exits on sibling vCPUs running on unrelated
+host CPUs (which exit and re-enter without flushing because their CPU is
+not set in tlb_sanitize_mask).  For sibling vCPUs sleeping in guest WFI,
+kvm_vcpu_kick() calls kvm_vcpu_wake_up(), which wakes them from
+kvm_vcpu_block() even though they are already outside guest mode,
+inflating halt_wakeup stats and shrinking tvcpu->halt_poll_ns.
+
+In addition, because vcpu->arch.last_exit_cpu is set in every sibling
+vCPU's tlb_sanitize_mask and cpumask_clear_cpu() only clears it on the
+single vCPU that sanitizes that CPU, the remaining N - 2 vCPUs retain the
+bit and perform redundant HFENCE flushes whenever they later run on that
+host CPU.
+
+> diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
+> index 8b4f70c77b8f9..84ae8ae194092 100644
+> --- a/arch/riscv/kvm/vcpu.c
+> +++ b/arch/riscv/kvm/vcpu.c
+> @@ -107,6 +107,8 @@ static void kvm_riscv_reset_vcpu(struct kvm_vcpu *vcp=
+u, bool kvm_sbi_reset)
+> =20
+>  	vcpu->arch.last_exit_cpu =3D -1;
+> =20
+> +	cpumask_clear(&vcpu->arch.tlb_sanitize_mask);
+> +
+>  	kvm_riscv_vcpu_context_reset(vcpu, kvm_sbi_reset);
+
+[Severity: Medium]
+Does resetting vcpu->arch.last_exit_cpu to -1 in kvm_riscv_reset_vcpu()
+drop the pre-reset host CPU before kvm_riscv_local_tlb_sanitize() can
+propagate it to sibling vCPUs?
+
+When a vCPU is reset at runtime via KVM_REQ_VCPU_RESET (from SBI HSM
+hart_start) or KVM_MP_STATE_INIT_RECEIVED, kvm_riscv_reset_vcpu() runs
+before kvm_riscv_local_tlb_sanitize().  Because last_exit_cpu is already
+-1 when the restarted vCPU reaches kvm_riscv_local_tlb_sanitize(), the
+previous host CPU is never set in sibling vCPUs' tlb_sanitize_mask, and
+clearing vcpu->arch.tlb_sanitize_mask also drops any pending sanitization
+requests already queued for this vCPU.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130082259.2524=
+917-1-anup.patel@oss.qualcomm.com?part=3D1
