@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796049384;
-	b=xzPjZShcxRCtO8dLC98/dU+AfRfgyIBshvZfA2JEXA8IW8dasqXSk+n2oy894sLnV5il
-	 xhbI2JtHzqI3miyc1Bu096o0nuzdyxjfDJFuKYHd2tig2Hc6Egl2rcLGrF5fNklS1rm5y
-	 yEZIR5AnVdsIkimZHLzlyxnJfbiQgVKn70AvwJQGkV6j2ntcYp7edVYjkXZog4snUQ/tM
-	 IrX2LnyzIBzHbleMi8kmb7c7lfNRvlEAUtMr1P9xrzQdJWWac0soC7zJrEoFzklTMHGaG
-	 wb2VZ0M21zKegxpDg8acWsrvZDiaoMidD8FkX6+R+G4CiWb3vdJosMbDSzDfamPjocw==
+	b=3fJF3pupHW/fVBMxMCkQvvHlmANk6RuVqLUWaLzJpaHmE9WGmoMjEFB7egWHRd9kzGPv
+	 f1aHYuBG4tsm6dICeJlom0Z4RZrVWNSdpTNwtyijWBLgaZD7dTuUDA0BlCsL1V1hUTdbW
+	 mljuXgCv9o3MlwL96gaoxd3GZx/QP0OnPTfCYD4pjOZjOUXVVk+4X/35wJ+8vy/Ylx+c7
+	 1j7487qPB239n16DFVATVfAjWt2h/R+C2g1hOqSf1StXLyECaScjCjGTHagYScsk/iSTM
+	 a5orLivqwpPr4yCDnpAQTvcCz5kwAd4uFCfFblQ6E8PIOMsBFukSPiYDLIsbY8P5TSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796049384;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Sender:X-SRS-Rewrite;
-	bh=pLW8tbk0dIaenojvRPfkFqqSPdnuxbpD2U8/pZLE5jg=;
-	b=r1jWd7yjhR8UZcvs6/cMU/u8KeJxsx+00DU5EPlfZw0TKCNzpuX8hE8FRkBxFSx0ehBW
-	 VSXLgiHHzIoMUtqFVbKU5tCxwkN05evbpKIuwoPZVHqFrclu5K75HXEEjAesI9/2XD8pI
-	 SNGIdEmNQMOoefHQ7Zj1U81tXX31lgF+/jOYekXidGQj6ba0W4v8dOPQ+29ftU5SOI/zy
-	 iJoM1O+2J7aT0A3zjtk+Sv4wgCshM0/szlc8E72n3tG/QqAcxkoggg4eiyd1Twa8XlGrz
-	 Pe3iQhdsEW8d7gadO/UHno/1+vwQ1lAAFv8ZFW0wAt978OO3UY3gMcmG66+P10v8RJg==
+	 Content-Transfer-Encoding:Sender:X-SRS-Rewrite;
+	bh=HcAM11BHZqZ3uJjECdnZOZ/0SIBZ7f1TMrb4uFvFcBQ=;
+	b=wIEutGJhacIgm/0emheb+MBvd2UUaY7pXAC/BOKOcJa1kpKip82M84hEeB1Z7eVsTNZh
+	 iPHIKNchATfSzvZGREMe+5BGwHABMJLLBQPYgH/qECpuqjc/yB4xW+SmaKjNgUWUvfQWE
+	 gufoX5AZmWqpHtGRArzLZVvj3eYkc9VZqMYAyKA+yotYBDgzDkXcXcGpZCKYhfWaI2xU3
+	 J83cQ2xANfGjwtiwWs0CBWRJumvYU247yek0cMzAhQ4OuEzemxfL+nFr7iU4CpW36PdJp
+	 rI45PO0S1S85ZlwHa2y7hiMh53MzDt7kTTRMNbiFq5k5GPBRy682nneAF1bUXX8nBeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=none smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=piOb32cj;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=EiaofOfs;
 	arc=none smtp.remote-ip=90.155.50.34
 Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D315606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D488606A32E
 	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:36:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D315606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D488606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=piOb32cj
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=EiaofOfs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=Sender:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description;
-	bh=pLW8tbk0dIaenojvRPfkFqqSPdnuxbpD2U8/pZLE5jg=; b=piOb32cjGc67gG/wAmec1LzOJC
-	ibwo54NCzQ/TvKK73ldXokjjFrDeY/9cfyCL3CDL3DgOIQsIeVfZmwFbUYrqr863Hw9KGHMKTZnpn
-	RabRhKxaHZviz0uEiv0b+t1BxEXFBRQEJHSs4pai1e3av5ixY+HMafNcq+rLjK6eJ54hVYX+SCQHS
-	XrusDAQFQRCUjKZNs2j7353Jly2tk0DxiuyiYVhNk7mABNkydCov0xU+t3WCGG0zrOKygGwz5zXxq
-	h+CkQ+pNZQ+HhfXOLcV01dEKbBc4vWlZ8M4EGdAqgKgsrhQ/PNeA0tkLpbdBw3wjw9bi3kVVhA7Bu
-	62ftKg/Q==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=HcAM11BHZqZ3uJjECdnZOZ/0SIBZ7f1TMrb4uFvFcBQ=; b=EiaofOfsuhdaDl7EcRExoKt1hW
+	9vFq4BMR5cUsj0zkFE4bPnx7ghriMHDBxnOUxiVXyq6gchymOiNwZ9mGmuwFlFW6UqQ+wN4866tVv
+	cqTqlr5W/CPzMsVZcwpQoz0EHFaG57GF9OIFGi/D//JfvYsdV7HOXVysd/P2YX1AuAeXxsUgROb0k
+	nFTymm/i0dx9/pazdSM4i8jhahAc5lLbI51n5aS+KLYQzT55Shp6Ufoss7dhpBx51zZ3hlB5klQd+
+	4Vlce9+5NfHBj/jxbpJU6NLzfqW25PDl9naiTq4gMJcv4FRVzN+6Qb2NMXduuTKvryt7459hyDj5Q
+	E8ngOmPw==;
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
 	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2UO-0000000EoKW-1oNY;
+	id 1xY2UO-0000000EoL7-2O1w;
 	Mon, 30 Nov 2026 14:36:20 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red Hat Linux))
-	id 1xY2UO-00000000v5k-11xg;
+	id 1xY2UO-00000000v65-1bCD;
 	Mon, 30 Nov 2026 14:36:20 +0000
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
@@ -71,9 +71,9 @@ Cc: xen-devel@lists.xenproject.org,
 	Mark Syms <mark.syms@citrix.com>,
 	Feifan Qian <bea1e@proton.me>,
 	David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 09/21] i386/xen: Don't inject event on invalid port in qmp_xen_event_inject()
-Date: Mon, 30 Nov 2026 14:36:07 +0000
-Message-ID: <20261130143619.219423-10-dwmw2@infradead.org>
+Subject: [PULL 14/21] hw/9pfs/xen-9p-backend: Use validated snapshot for request iovecs
+Date: Mon, 30 Nov 2026 14:36:12 +0000
+Message-ID: <20261130143619.219423-15-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
 References: <20261130143619.219423-1-dwmw2@infradead.org>
@@ -86,39 +86,87 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Sender: David Woodhouse <dwmw2@infradead.org>
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-qmp_xen_event_inject() reported the invalid port with error_setg() but
-then carried on regardless, passing it to set_port_pending(). Return
-after setting the error.
+xen_9pfs_out_sg() re-read the consumer index from the shared ring page
+when building the request iovecs, so with an index the validation in
+xen_9pfs_receive() never saw, the iovecs can reach past the end of the
+ring mapping. Reconstruct the index from the out_cons/out_size snapshot
+taken at validation time, and split the iovecs purely against the ring
+size.
 
-Fixes: 507cb64d6e66 ("i386/xen: add monitor commands to test event injection")
+Fixes: CVE-2026-123072
+Fixes: 40a2389207fb ("xen/9pfs: implement in/out_iov_from_pdu and vmarshal/vunmarshal")
 Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4523
 Reviewed-by: Paul Durrant <paul@xen.org>
-Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
- hw/i386/kvm/xen_evtchn.c | 1 +
- 1 file changed, 1 insertion(+)
+ hw/9pfs/xen-9p-backend.c | 43 ++++++++++++++++++----------------------
+ 1 file changed, 19 insertions(+), 24 deletions(-)
 
-diff --git a/hw/i386/kvm/xen_evtchn.c b/hw/i386/kvm/xen_evtchn.c
-index d0807f5fec..7fd8c3f318 100644
---- a/hw/i386/kvm/xen_evtchn.c
-+++ b/hw/i386/kvm/xen_evtchn.c
-@@ -2342,6 +2342,7 @@ void qmp_xen_event_inject(uint32_t port, Error **errp)
- 
-     if (!valid_port(port)) {
-         error_setg(errp, "Invalid port %u", port);
-+        return;
+diff --git a/hw/9pfs/xen-9p-backend.c b/hw/9pfs/xen-9p-backend.c
+index 06709d5408..22b2190b1b 100644
+--- a/hw/9pfs/xen-9p-backend.c
++++ b/hw/9pfs/xen-9p-backend.c
+@@ -105,34 +105,29 @@ static void xen_9pfs_out_sg(Xen9pfsRing *ring,
+                             int *num,
+                             uint32_t idx)
+ {
+-    RING_IDX cons, prod, masked_prod, masked_cons;
+-
+-    cons = ring->intf->out_cons;
+-    prod = ring->intf->out_prod;
+-    xen_rmb();
+-    masked_prod = xen_9pfs_mask(prod, XEN_FLEX_RING_SIZE(ring->ring_order));
+-    masked_cons = xen_9pfs_mask(cons, XEN_FLEX_RING_SIZE(ring->ring_order));
+-
+-    if (masked_cons < masked_prod) {
++    RING_IDX cons, masked_cons;
++    RING_IDX ring_size = XEN_FLEX_RING_SIZE(ring->ring_order);
++
++    /*
++     * Use the consumer index and request size snapshotted when the
++     * request was validated in xen_9pfs_receive(). Do not re-read the
++     * index from the shared page: the guest may have changed it since
++     * validation, and out_size (bounded by the ring size at validation
++     * time) could then reach past the end of the ring mapping.
++     */
++    cons = ring->out_cons - ring->out_size;
++    masked_cons = xen_9pfs_mask(cons, ring_size);
++
++    if (ring->out_size <= ring_size - masked_cons) {
+         out_sg[0].iov_base = ring->ring.out + masked_cons;
+         out_sg[0].iov_len = ring->out_size;
+         *num = 1;
+     } else {
+-        if (ring->out_size >
+-            (XEN_FLEX_RING_SIZE(ring->ring_order) - masked_cons)) {
+-            out_sg[0].iov_base = ring->ring.out + masked_cons;
+-            out_sg[0].iov_len = XEN_FLEX_RING_SIZE(ring->ring_order) -
+-                                masked_cons;
+-            out_sg[1].iov_base = ring->ring.out;
+-            out_sg[1].iov_len = ring->out_size -
+-                                (XEN_FLEX_RING_SIZE(ring->ring_order) -
+-                                 masked_cons);
+-            *num = 2;
+-        } else {
+-            out_sg[0].iov_base = ring->ring.out + masked_cons;
+-            out_sg[0].iov_len = ring->out_size;
+-            *num = 1;
+-        }
++        out_sg[0].iov_base = ring->ring.out + masked_cons;
++        out_sg[0].iov_len = ring_size - masked_cons;
++        out_sg[1].iov_base = ring->ring.out;
++        out_sg[1].iov_len = ring->out_size - (ring_size - masked_cons);
++        *num = 2;
      }
+ }
  
-     QEMU_LOCK_GUARD(&s->port_lock);
 -- 
 2.55.0
 
