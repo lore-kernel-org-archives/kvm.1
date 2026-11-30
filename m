@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796028526;
-	b=iHsXZKNyJXEokvyI/gsUWOdpZjfY5DvNXa8iI+Nm4N8EL0+7tV0PD9FsdtqkM8FF8xfh
-	 bxjB7kbNHhQq7wHD20A+yTm9nzTuLxhfsB1Gwyg643WeJXrduYKVi+cNjpYXspHu4TGDL
-	 noDR/UVwdm0Uai+XF/szj8R1mInLN/l8GCUiSAJGcqogeO1aaob0ZM6iknucrlzXcvkMS
-	 3qU2kqGjd8CS6on70v43Op81yPBHo+hW+JQGitqMVxi0H50rLQLyd2Ut+fMWzuTtexBnj
-	 dfZ0Xf0wZt2iUXFctyA8LXN8Zb6s50TIL6TPWUKM4wvkBmKVEp5lTO+fyis1xJci03A==
+	t=1796028755;
+	b=0O6u+Ku7cNm/5Zr6DZd6cpKBU1uZFyJosw9x16TtkwYagiuCBgr13nI+WVwAJqD2wObx
+	 Rbav5zX+NB2u8HYyIoBwBo3Kvq7BHq3IuPzcttQY20Segbaz7e2YdgkcZ7f9OtShenJbJ
+	 k+eSt+0JGzvM+UFDTOWb/iwEHj/pdoiapE4UEA/ZMFOFQFggN9K5WXIBaR2lhzGQID4eH
+	 Ks9SDv0dfrIGfqSGH2OWu+TR0nVeInyGmYZVAKIN05Lp6klel6/Xma5Q4n3WRqro6QdGn
+	 DymVywiuDqn88ZLFXP7EuVmoMyqeab+Rsa1D9qfs633jhsX2Ub9MOjhJVWE0eFZeTXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796028526;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=1DRM/vpAPPvKW0KqhsCCesfCc6Ts8gukp17HEg6g1v8=;
-	b=h/inRaT1K79Yw2ToquXyfR8otvvul+a+JMSDkxViII4IpwiT/bVkip0LE7OnrWwvl3M/
-	 rqMPfb7cetLeAABTzLEvZF0O9Yk7Uz+OaQE4RoJnxgf0UYTCBVMytfEPQqBbgE6Nea6h9
-	 3zPsgeAzpxYCn99T36DCwYWVLLSgC/Bh/vpIsvK9w9r3Fgdu7ttjUMzzeSN2B22QqHDU5
-	 UZnFkYsIXcP+9NuLcUGAGkgAW3VpOwkrVtjerf5MDlHbc+itTrFFQVC3KkJMh6y6qtOrg
-	 afAyAA6dCG7Z/7HHCV9XrNbrxUZv7jc0HqfFk1280oSyeQaVBV2l7voigpw2oHUJSlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028755;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=KNrnj4+ZROXjstopjHZbpT1F+ndyD9fa/vEbvTY8ntw=;
+	b=jt/irYD0Ew96J2hJL1XWt7PS+16k5ZADZ0a2VIYS141Ur0rF28YIrTqrrbIzaJCktuV7
+	 LY36ApDKQLWJMPyuhBU1Vur5zq2+bNpI+2Vg1l7/G96VQWjT7Z7/LHhG6ejXxAg+PjLT7
+	 lVgJSziNkJfNAdCm4X8uSgM551EK7/XqhsZRQb527CLmL5iafgF2/8csnfujvCNXvkx0k
+	 m0L1dx28inMar4ajjGn1z1ReWhzQD/o+wfMXUdQV6Oaxkw6/NvTzzq58kjGnXAqFqwBlO
+	 8sKisSpJMeMVWJeBJ6TO2Kj6/oPuHBA29i5DJstzACriy/CxtlD6zpykKXtAqxZ/5GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=PNNWrT8v;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=mkTLrbEn;
+	arc=none smtp.remote-ip=117.135.210.8
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A16606A335
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 08:48:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87A16606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98339606A33D;
+	Mon, 30 Nov 2026 08:52:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98339606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=PNNWrT8v
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so96304585e9.2
-        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 00:48:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796028524; x=1796633324; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1DRM/vpAPPvKW0KqhsCCesfCc6Ts8gukp17HEg6g1v8=;
-        b=PNNWrT8vvWf0C9IcR70s1zX0+dicEa6xrnXTON9RnXL8AzO1QRCv6spaMTCGD+E7SD
-         T6S475IBqLyXUVL1ocx7U1/g9C+fGxd14czFVtRGpnEx+3PU/RhZmuH/1r0ikAVIn8Lf
-         5DA3nWrAz5qbL6zV1IOjWSXTtpazCgwMSpztUykVzVkpkyGSfgpQdM/ipqAwOQhDExiy
-         ItD4d6gtJV+2Sl5hNskNYpTD8aFxvQZkUef9EP3wk5ts+DKBtUYvI2RqEwrh0ASjNgMB
-         MgBiVj2uky2PBb0h6w1D7gsM1yFDA19hlWI3xt+tPJa58AKVExPuJScl0ScT25Bme8iY
-         QKnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028524; x=1796633324;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1DRM/vpAPPvKW0KqhsCCesfCc6Ts8gukp17HEg6g1v8=;
-        b=wdox8bl+XvjCAN2xbMs2pkk4rrDrERi5cNvOzrnHz+SjVqe+czlSvKoVu2vFuUgw+l
-         urt1s8TbepCtoKbINc4Nkre3UyDnKPYLb4S1IyU29cC3vCk2vsyIm+15kzKaeX7QCx9x
-         F6d3D5nExj07oZD9b6TBcvHFtJGK3ZsCxlVN26o5/SyEaCMELZVyBQjHtdntijCbxJlT
-         g1rbVpMQMBz8LytO2s4LRVHEFRMIAJU4IbrTPJW+dai4iSNymSc8wJmeYKQ9SQ9L6TvS
-         OAzw7dAqT6S7+arwHAYmd3v4sf3hTM2RS5BWsjzmTAeOqoPOfjUEPkVlfg3cRbN1KjKG
-         wdFg==
-X-Forwarded-Encrypted: i=1; AL+hErEsnijofTudeN4XkqTGGecoe35jakdeDekY2MugTn3J8JVkIpPIRaNTRIbwLN53pWohxdo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8WRiBTssKn3WJTv1+rGuomOv+nOdt++Sw90Ih2Sa7drKyixuDq
-	UTANFuIZ8xyOVD/XOEBb+T9RxqKA4a5P5gYilO3ulD9ASFpasgM3ZcjeQwH1/Grmll8=
-X-Gm-Gg: AZFdTZdOVas0dH72EAh1HZ2N2Ha3PMKdvz2uBdaBJQ3GulDZY00S0v5GV8w6zCTi7GH
-	GTMX6JtiWIXP08eGo2XQPfspw9KpH8IJ4FWkfqYNHlaPnwSKB1fuVV/BU4i1khTCvhQbNrEFiMd
-	4wDDYDYZ++NB0O+RkcSt3lLTkk+en6IfuVLcBPXNPjKWM36wPl1rS98xd/RHj0wy11XPss3k1ZH
-	+1a9P1p5LAjTTW45za4uz0153CTekRkoajx4enGy0UPGqWzE6lutIwQfD5089psTxRmVPVrTP2p
-	g7TyHfkk9+DNhxQKXnMEJDv7eGUfhhxHbWm1ZoRKsleqxpzsEJCFrExaEjNddgU8qmV0nZ4+37h
-	QkeaCnCw4LFhqLN8gVJ/mWYOp563KqLc+1SkxzibvqMF3DFAnQxD49UaE+Qg1cwCrgSp7kS6DlI
-	k5o+XT4eNoI0KgwjAKBVaVUigyZiF0eJkkwsqCVUDwyz0xzL+v5j4ks8VDm84Gg5ceoToi8M6Ek
-	ZQqDsSG3itYAh3txhvWYJQf3hGayPsR5z7yX8tMeCGqGaUhLE3rijnBb90JSSwE04EtyZkSwp3h
-	LsnyUFR+N/3TDDEDq90=
-X-Received: by 2002:a05:600c:5246:b0:4bb:60ba:49e0 with SMTP id 5b1f17b1804b1-4bb88930707mr690379695e9.26.1796028523703;
-        Mon, 30 Nov 2026 00:48:43 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442995sm966400675e9.2.2026.11.30.00.48.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:48:43 -0800 (PST)
-From: Dan Carpenter <dan@pereq.eu>
-Date: Mon, 30 Nov 2026 11:48:19 +0300
-Subject: [PATCH v3 7/9] KVM: arm64: nv: Don't deliver a pending SError to
- the wrong guest
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=mkTLrbEn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=KNrnj4+ZROXjstopjHZbpT1F+ndyD9fa/vEbvTY8ntw=;
+	b=mkTLrbEn2LgO+8+oNaWuTMKhnUyw6v7XqlblTCQ4nJlwRFa+hq+I3isp7VYkdX
+	+f3prKE5u/Ldx8NIDsbv/TOYUZEQvYSvttZ9XVeJdtutlm/tzAd69LSbRALhFwra
+	npgOKPK9TNkqxVie1AnZj6GS8sW/Yv10i9ZIsn+j/vkhQ=
+From: Bilal Hashim <AeeSec@126.com>
+To: Stefan Hajnoczi <stefanha@redhat.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ "Eugenio Perez" <eperezma@redhat.com>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] vhost/vsock: wait for RCU grace period before rehashing CID
+Date: Mon, 30 Nov 2026 16:52:07 +0800
+Message-ID: <179602872770.13688.17108715679213800277@126.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -92,94 +60,83 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-double_exception_v3-v3-7-864856664b26@pereq.eu>
-References: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
-In-Reply-To: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
- Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Rusty Russell <rusty@rustcorp.com.au>, 
- Marcelo Tosatti <mtosatti@redhat.com>, James Morse <james.morse@arm.com>, 
- Sebastian Ott <sebott@redhat.com>, Eric Auger <eric.auger@redhat.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, 
- Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
-Cc: Dan Carpenter <dan@pereq.eu>, Karthik Bhargavan <karthik@pereq.eu>, 
- =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
- linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
+X-CM-TRANSID:QCkvCgAHGAo3OQ1reA+OEQ--.58894S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGw15ZF13tr4kWF48WFyUJrb_yoW5WFW3pr
+	yYk3s3tw47JF1j93WfAr47JF1UGwn5Ary7Xr97W3Zayr48Kr1j9rZFga4FkFnrtFZ7XFyr
+	JrsrKF15C34jyaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UGeHDUUUUU=
+X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrBh6FWsNOTjiGQAA3H
 
-With nested virtualization, when we inject an SError that the guest
-has masked, we set the VSE bit in ->hcr_el2 and the CPU delivers it once
-the guest unmasks SErrors.  The problem is that the bit stays set when
-we switch between L1 and L2, so an SError meant for L2 can be delivered
-to L1, and the other way around.
+In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
+assigned, hash_del_rcu(&vsock->hash) is immediately followed by
+hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
+waiting for an RCU grace period.
 
-When we switch, clear the VSE bit and set NESTED_SERROR_PENDING instead.
+Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
+its next pointer while concurrent RCU readers in vhost_vsock_get()
+(called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
+vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
+This can cause RCU readers to:
+- jump to another hash bucket or terminate early, missing unrelated active
+  vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
+  to reset healthy connections or vhost_transport_send_pkt() to return
+  -ENODEV); or
+- loop indefinitely inside an RCU read-side critical section (RCU stall /
+  soft lockup) when two instances in the same bucket are repeatedly
+  rehashed via VHOST_VSOCK_SET_GUEST_CID.
 
-This matches what kvm_nested_sync_hwstate() does after every guest exit.
-Then kvm_nested_flush_hwstate() injects the SError again and decides
-where it should go in the new context.
+Fix this by returning early when the CID is unchanged, calling
+synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
+and re-inserting into vhost_vsock_hash, and annotating concurrent accesses
+to vsock->guest_cid with WRITE_ONCE()/READ_ONCE().
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-229065@kernel.org/
-Fixes: 77ee70a07357 ("KVM: arm64: nv: Honor SError exception routing / masking")
+Found by manual code inspection.
+
+Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
+Signed-off-by: Bilal Hashim <AeeSec@126.com>
 ---
-v3: no change
-v2: new patch
----
- arch/arm64/kvm/emulate-nested.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/vhost/vsock.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm64/kvm/emulate-nested.c b/arch/arm64/kvm/emulate-nested.c
-index ee71dfc4b861..d1446081fbbf 100644
---- a/arch/arm64/kvm/emulate-nested.c
-+++ b/arch/arm64/kvm/emulate-nested.c
-@@ -2792,6 +2792,18 @@ static u64 kvm_check_illegal_exception_return(struct kvm_vcpu *vcpu, u64 spsr)
- 	return spsr;
- }
+--- a/drivers/vhost/vsock.c
++++ b/drivers/vhost/vsock.c
+@@ -78,7 +78,7 @@ static struct vhost_vsock *vhost_vsock_g
  
-+/*
-+ * HCR_EL2.VSE was set for the context we are leaving.  Store the SError
-+ * instead, so that kvm_nested_flush_hwstate() routes it in the new context.
-+ */
-+static void kvm_nested_stash_serror(struct kvm_vcpu *vcpu)
-+{
-+	if (*vcpu_hcr(vcpu) & HCR_EL2_VSE) {
-+		*vcpu_hcr(vcpu) &= ~HCR_EL2_VSE;
-+		vcpu_set_flag(vcpu, NESTED_SERROR_PENDING);
+ 	hash_for_each_possible_rcu(vhost_vsock_hash, vsock, hash, guest_cid,
+ 				   lockdep_is_held(&vhost_vsock_mutex)) {
+-		u32 other_cid = vsock->guest_cid;
++		u32 other_cid = READ_ONCE(vsock->guest_cid);
+ 
+ 		/* Skip instances that have no CID yet */
+ 		if (other_cid == 0)
+@@ -572,7 +572,7 @@ static void vhost_vsock_handle_tx_kick(s
+ 		hdr = virtio_vsock_hdr(skb);
+ 
+ 		/* Only accept correctly addressed packets */
+-		if (le64_to_cpu(hdr->src_cid) == vsock->guest_cid &&
++		if (le64_to_cpu(hdr->src_cid) == READ_ONCE(vsock->guest_cid) &&
+ 		    le64_to_cpu(hdr->dst_cid) ==
+ 		    vhost_transport_get_local_cid())
+ 			virtio_transport_recv_pkt(&vhost_transport, skb,
+@@ -856,10 +856,17 @@ static int vhost_vsock_set_cid(struct vh
+ 		return -EADDRINUSE;
+ 	}
+ 
+-	if (vsock->guest_cid)
++	if (vsock->guest_cid == guest_cid) {
++		mutex_unlock(&vhost_vsock_mutex);
++		return 0;
 +	}
-+}
 +
- void kvm_emulate_nested_eret(struct kvm_vcpu *vcpu)
- {
- 	u64 spsr, elr, esr;
-@@ -2823,6 +2835,7 @@ void kvm_emulate_nested_eret(struct kvm_vcpu *vcpu)
- 	preempt_disable();
- 	vcpu_set_flag(vcpu, IN_NESTED_ERET);
- 	kvm_arch_vcpu_put(vcpu);
-+	kvm_nested_stash_serror(vcpu);
++	if (vsock->guest_cid) {
+ 		hash_del_rcu(&vsock->hash);
++		synchronize_rcu();
++	}
  
- 	if (!esr_iss_is_eretax(esr))
- 		elr = __vcpu_sys_reg(vcpu, ELR_EL2);
-@@ -2909,6 +2922,7 @@ static int kvm_inject_nested(struct kvm_vcpu *vcpu, u64 esr_el2,
- 	__kvm_adjust_pc(vcpu);
+-	vsock->guest_cid = guest_cid;
++	WRITE_ONCE(vsock->guest_cid, guest_cid);
+ 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
+ 	mutex_unlock(&vhost_vsock_mutex);
  
- 	kvm_arch_vcpu_put(vcpu);
-+	kvm_nested_stash_serror(vcpu);
- 
- 	kvm_inject_el2_exception(vcpu, esr_el2, type);
- 
-
--- 
-2.53.0
 
