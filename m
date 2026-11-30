@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050392;
-	b=g0x7rsgqiD8WmTDScBZ3s945U8AjuZRKGV04eXiDtKZb6MB/Q65Jg7Cioxy0klRX/U4z
-	 3AxB7OgOn3+y5JVlA3defEvFa46Ynus6W/7ZF+sRuAAz6BkpWB93Jf4tA070waTK89Jha
-	 r/qM5skAw+C1yYEbGIQbA4wV569RUe1A/GWoj/NQJWTxtHDM7oxc8dQEp1TnQfncnHqXw
-	 dfyd/P+1Py1dSSL0SkRJ4RV1bPpWdO6PlCyNuWf964ErWkG6utBMAVlDVemA/JCE59YYN
-	 xiGykhy35VjfVM7FjTFoMcPuukAszt6OXUUaIyvZlxkDuF7kRmqAEuq0b+L0AyQVPvg==
+	t=1796050494;
+	b=tfQ/wjSYeyuYSseYHkEsw+QJaQtjdZU6IJ3T9hUn881vZ2MUVKWhFhqE2iQiNt7Toz0B
+	 eyz+P91BEBD9FLDBV6pccXgMX4hU8gh/luvhDfRYucqXn1MPFIhnsFNZmDWMSdi2o2TEs
+	 D5KLhWTf1dLqT+KAtXwmSLnC+I1Y5ekNI7dqmo7/+GJXDqOskUS7g6JYh7/vC4L87h9Cd
+	 guBRPllWeV4P192G1Jce7txeizcYfI2n89w0C7BFRrGJljp+hxLsLVfPX/l+nHCnwpDgM
+	 3FbA5DGpEM4UrfaVrcTj6pKiGZDFP3bz/VW/V4rywBpwqvkkvvuzJyap6ploIX74oMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050392;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=iDdJEh5aIKPCWRJ9gFxdfnheRYGq8yyMlGemYnDVj0o=;
-	b=k+ycz/74taIfVklvptUdKOwUBSaqEPgPxd+CfWxfUxvrRwVBViLm5Rtf+18iHicfkFx5
-	 EamV3+3O/5lDmEeei1MRWnbbdBJSy5oAGoozC24sHZWAjuRsir8DRiuC7klYx5JP567bP
-	 iSBYUjRo1QhyAeyYF7vwdluqmc3+lqtaGNEDkfEbBOGL8ypeqcYootg0loGO0U92sb+nC
-	 wx5R0usU8nBBIUPqfi070IBoHeInUfa9anWz5Xf4AqVws9htIyNWyTb3P/R5a+zTEWKd0
-	 p/fJgRARmnDyCf0/aEeKKyK2/uk1qKYoeOahxMXD7kaQd5U6fLXqj+SOc7GwN7GN7pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050494;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SUCHMeg6h+jzumvKSM4D/vB6qIR2VKnrhAt1EWaj+Gs=;
+	b=pP65N7ESnfm1QInjgZfGNYbyn4ipI0gdbN/Pro1EKZrwiTOCGjJWSkkjr8XmCQqjTCOz
+	 pAkK99VtrJfxmUm2Cc1+OLiE1I+5xtm9T3Nw5HrVv1uL/4reeqZf+cIn8Y/uRw7aL6v+Q
+	 z48F9FszSPffwYmRbJHMX0QeY0zCOKy3BUlyGMnbTY03wlbsJhKPKC/C5GzrhAMDPzqaf
+	 1ANbAv5t0mMPcLMsWBpZ9buP6AiVjR8K6IAkU1yaV3z9Ki360bB+X5JniOJFxhUfNZ6XE
+	 9yQzKYim6VKxA6FztLUnqCJgzX29/s0nGeOOgyxGj/wTABSFH+ZCARswk2bNloFde5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvysSoyM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxL1k9Be;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CCD2606A320;
-	Mon, 30 Nov 2026 14:53:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F3B606A31C
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:54:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvysSoyM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0521F00896;
-	Mon, 30 Nov 2026 14:53:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxL1k9Be
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7004B1F00899
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:54:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050392;
-	bh=iDdJEh5aIKPCWRJ9gFxdfnheRYGq8yyMlGemYnDVj0o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NvysSoyMvdGchQFIg2JEToN/Op3FeEm5uu45gRzE2swS9BhF6o4AZTQLTP3wpJVTH
-	 kIAgLcmFxGjNDMGllbBO6L9VIqqwFzpYNgmW6Z4FdxxZkJs2Z8lzQ0U6HB6nwrBPDH
-	 fWP8NrrvGtO3696T8bCfU3TP9eG1xhCPYxoRxG0b2uMhXDkWxCsyQr1iN6eKc1qpg6
-	 RSmGU85On7UR8bZsxdEw89aLLndSlwQWcWKKbm3o42BT3CkTiK9fhje40sxXRegx78
-	 XnK0eGdj1Ek5WGdZjFJE5oSZSn8ITBhRI5zPAdZYE5/r+w050wg8cs6oirskvthdh0
-	 qAxslVvjRpVJA==
-Message-ID: <sashiko-outbox-241438@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 07/11] KVM: arm64: CCA: Add Realm RTT mapping and
- invalidation helpers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Steven Price" <steven.price@arm.com>, kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261130142534.219108-8-steven.price@arm.com>
-References: <20261130142534.219108-1-steven.price@arm.com>
- <20261130142534.219108-8-steven.price@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 14:53:11 +0000
+	s=k20260515; t=1796050494;
+	bh=SUCHMeg6h+jzumvKSM4D/vB6qIR2VKnrhAt1EWaj+Gs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=LxL1k9BeV6nCgjE4LXkb5Iav3qXTpcqBnv00yzzdnQGAC0B4p8TTwP3IDU2BNPCs5
+	 hPUMosfLhwqTz/s8XAADkpOFYm10LvU3lCsBiWQEyvL/D1ZqJmzmYkZivceWkUCOsu
+	 meFiJdKx4m+ez3LDS0wUgEpE38Bq1qlwe6HN1cBXy6coo5dSXnIFqcfWMyhv69kex/
+	 PMgZTRi0jwdT26bpg2LFpo8nHD75p0JiaRjXx2TdmDh1MxkLEpGv6rrPIa1yj/2BbQ
+	 r6VvP6n7p02hSCO14RwO5F2HEkSt0HwdnAk4Ud2WTECxIRYc3DjNyYjjqp+7jQ16wo
+	 mTtEAQagJ7e3g==
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c50e26763a4so801110066b.1
+        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 06:54:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGfHDk3iaHxTnVgOd0e7u+RIObpHS4HOgwpAFPMZMo26XK2PlPJwNWUDKta5i1GI8Tb2IA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+0rJgwNPij/g0CMsKdmXkrtU1coDQlpH4Zow5QZF+FjEHmllyP
+	C28L1k12C7HA58drMx0YoxdxxzZNFJvfoA15VXXru1eGnobfty48e0bjpAUGoGT0sl6Yjs6HwE0
+	HlNA6P7OKoddOQDpYKAmKcTEWACfVlkM=
+X-Received: by 2002:a17:907:a4cb:b0:c4d:31cd:9dec with SMTP id
+ a640c23a62f3a-c513ab266e1mr2710181066b.30.1796050493389; Mon, 30 Nov 2026
+ 06:54:53 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,151 +58,76 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20260428133524.3628482-1-imammedo@redhat.com> <20260428133524.3628482-3-imammedo@redhat.com>
+ <asSgCLgeSCKh33_n@google.com> <CAO9r8zN_6afHGXu0rN4zZVuwn63eH=tbsnsKu1+CG8mUrRQeNA@mail.gmail.com>
+ <20261124142054.65a8a45c@imammedo>
+In-Reply-To: <20261124142054.65a8a45c@imammedo>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Mon, 30 Nov 2026 06:54:41 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOG5L=pgGVtF3aB-T6wZFWwu6oiOW9RGJdrEWCgPOXTVw@mail.gmail.com>
+X-Gm-Features: Aa3M54qlerMSYYunrTbs0FTb5eHwj4-TXPiaHLQnPMp8hhJgJAYDDowzcMWIWjg
+Message-ID: <CAO9r8zOG5L=pgGVtF3aB-T6wZFWwu6oiOW9RGJdrEWCgPOXTVw@mail.gmail.com>
+Subject: Re: [kvm-unit-tests PATCH 2/2] x86/apic: add retry logic to test_apic_change_mode
+To: Igor Mammedov <imammedo@redhat.com>
+Cc: Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org, pbonzini@redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: arm64: cca: stale err_level and KVM_BUG_ON() on OOM in
-  private unmap
---
+On Tue, Nov 24, 2026 at 5:21=E2=80=AFAM Igor Mammedov <imammedo@redhat.com>=
+ wrote:
+>
+> On Mon, 23 Nov 2026 12:12:00 -0800
+> Yosry Ahmed <yosry@kernel.org> wrote:
+>
+> > On Tue, Oct 6, 2026 at 12:15=E2=80=AFAM Sean Christopherson <seanjc@goo=
+gle.com> wrote:
+> > >
+> > > On Tue, Apr 28, 2026, Igor Mammedov wrote:
+> > > > The APIC timer runs at wall clock time under KVM. If vCPU is stalle=
+d for
+> > > > long enough, timer can expire before the guest reads TMCCT or tick =
+well
+> > > > past expected values, causing various false test failures [1].
+> > > >
+> > > > Add retry attempts with increasing timer period (10ms, 60ms, 700ms)
+> > > > if any test fails, to handle spurious failures due to vCPU stalls.
+> > > >
+> > > > 1) Failures we sometimes observe in CI are:
+> > > >   "FAIL: TMCCT should have a non-zero value"
+> > > >   "FAIL: TMCCT should be reset to the initial-count"
+> > > >   "FAIL: TMCCT should not be reset to TMICT value"
+> > > > Seen on both Intel and AMD hosts.
+> > > >
+> > > > PS:
+> > > > on most test runs, test completes fine on the 1st iteration.
+> > > > The patch would affect only failure path which will be slowed down
+> > > > due to retries but still fail if there is a bug with benefit of
+> > > > getting rid of false positives caused by vCPU stalls.
+> > > >
+> > > > PS2:
+> > > > Number of tries and tmict delta comes from analyzing vcpu stalls
+> > > > on heavily overcommited Haswell host with test being bounced betwee=
+n
+> > > > 2 sockets.
+> > > > Typically 2nd iteration (60ms) is enough to get rid of
+> > > > false positives.
+> > >
+> > > Blech.  I would rather rework the testcases to simply not be flaky.  =
+I don't see
+> > > any value in waiting for the TMCCT to be half of TMICT; just validate=
+ that it
+> > > counts down across switches, and that it can wrap in PERIODIC but not=
+ in ONESHOT.
+> > > We have a KVM selftest to validate the timer counts at the correct ra=
+te, so just
+> > > validate the core functionality here.
+> > >
+> > > E.g. roughly something like this?
+> >
+> > Igor/Sean, do you intend to send a new version? I am running into the
+> > same problem when running the test in a VM (i.e. nested).
+>
+> It's on my TODO list
 
-commit ecf125967f6f8c4f0a2799914ef908db3d675dea
-Author: Steven Price <steven.price@arm.com>
-
-KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
-
-This commit adds RMI Realm Translation Table (RTT) creation and shared/priv=
-ate
-range unmap helpers for CCA Realm stage-2 memory operations.
-
-> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-> index 140c7f9ab2c20..4690df0a5d29a 100644
-> --- a/arch/arm64/kvm/rmi.c
-> +++ b/arch/arm64/kvm/rmi.c
-
-[ ... ]
-
-> @@ -166,6 +286,198 @@ void kvm_realm_unmap_stage2_all(struct kvm *kvm)
->  	realm->stage2_unmapped =3D true;
->  }
-> =20
-> +static bool realm_unmap_cache_topup(struct kvm *kvm,
-> +				    struct kvm_mmu_memory_cache *mc, int needed)
-> +{
-> +	int ret;
-> +
-> +	if (kvm_mmu_memory_cache_nr_free_objects(mc) >=3D needed)
-> +		return false;
-> +
-> +	lockdep_assert_held_write(&kvm->mmu_lock);
-> +	write_unlock(&kvm->mmu_lock);
-> +	ret =3D __kvm_mmu_topup_memory_cache(mc, KVM_PGTABLE_LAST_LEVEL, needed=
-);
-> +	write_lock(&kvm->mmu_lock);
-> +
-> +	return !ret;
-> +}
-> +
-> +static void realm_unmap_shared_range(struct kvm *kvm,
-> +				     unsigned long start,
-> +				     unsigned long end,
-> +				     bool may_block,
-> +				     struct kvm_mmu_memory_cache *mc)
-> +{
-
-[ ... ]
-
-> +			ret =3D realm_create_rtt_levels(realm, addr, err_level,
-> +						      level, mc);
-> +			if (!ret) {
-> +				/* Retry with the RTT levels in place. */
-> +				next_addr =3D addr;
-> +				break;
-> +			}
-> +			WARN_ON(ret !=3D -ENOMEM);
-> +
-> +			/* Splitting failed; unmap the entire existing block. */
-> +			next_addr =3D ALIGN_DOWN(addr, kvm_granule_size(err_level));
-> +			end =3D max(end, next_addr + kvm_granule_size(err_level));
-> +			break;
-> +		}
-> +		default:
-> +			WARN_ON(1);
-> +			return;
-> +		}
-> +
-> +		if (may_block)
-> +			cond_resched_rwlock_write(&kvm->mmu_lock);
-> +	}
-> +}
-> +
-> +static void realm_unmap_private_range(struct kvm *kvm,
-> +				      unsigned long start,
-> +				      unsigned long end,
-> +				      bool may_block,
-> +				      struct kvm_mmu_memory_cache *mc)
-> +{
-
-[ ... ]
-
-> +		case RMI_ERROR_RTT: {
-> +			int err_level =3D RMI_RESULT_DATA_LEVEL(ret);
-> +			int level =3D find_map_level(realm, addr, end);
-> +
-> +			if (WARN_ON(err_level < realm->start_level ||
-> +				    err_level > KVM_PGTABLE_LAST_LEVEL))
-> +				return;
-> +
-> +			if (err_level >=3D level) {
-> +				/* Nothing present, so skip this RTT entry. */
-> +				next_addr =3D ALIGN(addr + 1,
-> +						  kvm_granule_size(err_level));
-> +				break;
-> +			}
-> +
-> +			if (may_block && realm_unmap_cache_topup(kvm, mc,
-> +								 level - err_level)) {
-> +				next_addr =3D addr;
-> +				break;
-> +			}
-> +
-> +			ret =3D realm_create_rtt_levels(realm, addr, err_level,
-> +						      level, mc);
-> +			if (!ret) {
-> +				next_addr =3D addr;
-> +				break;
-> +			}
-> +
-> +			/* A failed split cannot leave the backing pages mapped. */
-> +			KVM_BUG_ON(1, kvm);
-> +			next_addr =3D ALIGN_DOWN(addr, kvm_granule_size(err_level));
-> +			end =3D max(end, next_addr + kvm_granule_size(err_level));
-> +			break;
-
-[Severity: Medium]
-Does an allocation failure during an RTT split in realm_unmap_private_range=
-()
-cause a stale err_level to be used and trigger a host kernel warning via
-KVM_BUG_ON(1, kvm)?
-
-When realm_unmap_cache_topup() needs to allocate objects, it drops and
-re-acquires kvm->mmu_lock around __kvm_mmu_topup_memory_cache(), which uses
-GFP_KERNEL_ACCOUNT.  If that allocation fails (for example under a memory
-cgroup limit), realm_unmap_cache_topup() returns false even though
-kvm->mmu_lock was released, so realm_unmap_private_range() proceeds directly
-to realm_create_rtt_levels() with the pre-unlock err_level instead of
-retrying rmi_rtt_data_unmap().
-
-If realm_create_rtt_levels() then fails with -ENOMEM, KVM_BUG_ON(1, kvm)
-emits a host WARN_ON_ONCE() splat on a __GFP_ACCOUNT allocation failure
-instead of warning only when ret !=3D -ENOMEM and marking the VM dead with
-kvm_vm_dead(kvm).
-
-Also, if realm_create_rtt_levels() creates an intermediate RTT level before
-failing at a deeper level during a multi-level split, the fallback in both
-realm_unmap_private_range() and realm_unmap_shared_range() widens next_addr
-and end using kvm_granule_size(err_level) rather than the granule size of
-the last level reached.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130142534.2191=
-08-1-steven.price@arm.com?part=3D7
+Thanks for the update! Please CC me when you send it!
