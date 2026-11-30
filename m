@@ -1,100 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060433;
-	b=FOsLi3uEo3mKGb+ggztrhLBvrEm6HkepPDc4av0xAgJXEyFRLwjsVauVRrkK7U/hg8CZ
-	 7+owGQcOV9CGJYV+YHGamXXWFxPClXlc+dWzSK8TVeSEDxKFc04yXSIrXgyDYrexawf1t
-	 U2oWpxn05c8biQLvbUCqc97zJKYHuygDNkVbFFjbxkMQ9Oc9TtSxcgfyesnfmNa2dNWZZ
-	 2zGroMFEt72do73WnetLk8EZjFoZ74C96xm6kJtxHBxPas8OURck8blyQjcJ5fmNcvJBo
-	 lgfFVuSAN6UAVANQ3QrKI5UJMmaCsLp53vTN+aoFLWczXIahT0mlQimW7WBbYE14+7A==
+	t=1796061779;
+	b=gAMwlP/aIGxKPz4I0mlTte6N9pWVG/CQpBGxQB+56M90fgH3hmEmoRh7JDlRyPB1xHr1
+	 j0itCkcR07ClXOXzT3qG2zSyiHLhR9NCnqWI2xc+w5zCOPMvgzp9D/VVChzXMJSLzxvwU
+	 Ui0EOv7OI0HwZYWSeQauX7RbtPjFCxoG25ptfC/tavYZVLr9vNbG7GKV/dsy1/OgJnibh
+	 3t8QolO5PXppGHs4R5AIDzJBrpACAMeX3pfwRFMGFi3JjzX3IvDFt4D3ywid/1EbKz5zE
+	 4kLMxMocDo4SsZi8XSbQRz6dHsQJLA6c4wyZgpsDQ9ev1P8RJQnEGXXkTT4NMxQiG5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060433;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
-	b=MvRWqFtIF/pNYXe3v85z7ftvKsXplIQEozik3T9DiGRaYGdQAdXQN2te3qekV+qKDnut
-	 AWSQ7owsab9gU6g7/eJMowi6RB88WSAUDJRR3qzpxHZr5fkX6JeLbTMge6+cls4n/CveO
-	 yPn6GRiziUDaKKvVOW5ScdRTct0aVcASgh7TCvk7Fk5rlfkYJTwK0X3n+laeWE9zPLuJz
-	 h+6x1KsVS0j0e3X00uehLTU0NyvoDC0ewV7mcxpFTEmj/JDYWJR63dEP0/1yG6i9EvYoR
-	 +tLzqxI2EtTIHN4zRBjcHVG4Q0IF8AbXUWp4/B2n/ruswSj5fyW57YBt8duICafmqRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061779;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=HdGSQn6L5zGvS/ySwhj3cjJYAKBOmxO3u9/fjiaAqkA=;
+	b=o1kgpzsz0vrX/9zxsIg8cRWaWZ7PpPTLS+c3cHVF6YjnpaXAxAVgS2uELTKJw3BZEk0c
+	 qJvay54rUhrT+KNM2rRO1xoASqRBYEyddo529Dh5buFSSQt46+g9aX+I5Jra/fkaZv7c8
+	 zLmTEMru/4e9KV6VP1nSm+uaDm9gw1MRqmZaudsSoBrOKXd81myJQt4bzd61jGRwpGTmL
+	 vnmKNA+FvNDuSKJH10yCIlv+K6QrFSggzhKhqOI0dBUh1NOuTTMXRrRNZlinWscDdXK7p
+	 S0dFayXclkfoKo3xEAX30+tX8WAsVIuNvZW/Mdrm+SaPH3qZQ+tZZAgdqsenybzY7Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Syie7fdZ;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H4PPBP50;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BA6606A320
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 17:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0BA6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FCC2606A325
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 18:02:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FCC2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Syie7fdZ
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so102545685e9.1
-        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 09:40:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796060431; x=1796665231; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
-        b=Syie7fdZs2DAGj0nqhx4DJJTCQzhFkUlHTZuXy8fy6XiDtX3H/J1ETFz2iZHOdWQ14
-         KcVIalbpAUT1w8sWZI5JkHWV7ulUC4oRsjPBuz+ojQTNEl9KI6PsMnh7FlD2E+LiHG+a
-         NqInz3WBUzlsxtctY6+fIlnUOc3PTcQ3p5RgSigbDHIj8Xwls67F+YycGsSK75JaENny
-         TzOO2wA7/6n3ytf5x1k+ZgLXnTrk7ZRmWGn7PxMUwJEWBAGS9nO43cHJhwxOfAOQ1DqY
-         LTIDDa81B2zXc6RHbB5Syud+8zEDHX4u4STS0U/T75OF0aszmANtPjjZzb9EceAP1PTM
-         uXAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060431; x=1796665231;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
-        b=VS6rmveqwPPibW2Hmpr9ZomQLnIcuVOJ5sxKawqa9mhqo68RzioYEOJzJQdvwgRhde
-         /2pggPICnw+jlx5pI7ykEZlywoFPN3xSUykl2CO3AM8XytJDtxyKyHn5Xawsxdvt3r4w
-         DnbTX/rlqhWqZi6POql4weo/fQ/hPptO+tGig/c9Rjk2DNm3HyBcmfpimGwEeQ1y5ttf
-         2PYVdrqwFP79dg5KKKoBQaV3R4vU6DXv2tCCZx6eXZY0GaK+vMeSwY/8NYYyWe2tirii
-         ltJq6t+MkygibzhAOR2qTNi97VEI7jS+H0sbhZJ/EZWznknZG2xatvdydwnLnX6Lp1Du
-         ftlA==
-X-Forwarded-Encrypted: i=1; AL+hErH1FP5mmoCIlgnBFFz6HLUyT5iy5H82W8+yQZka5U/QHMovMoBGFiPDAAPrL3ilfAS7aeU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/K8POR+Dj9V5RSwdCaIQRNRUQpGpY9gVDhRAN21LJLrqa3CbRM
-	7W+rL6uF4xF2/d/yeN8SoSwKTy6+dT+ypkAhkacoZffwbUtzomNNFLr02baCtZpuER8=
-X-Gm-Gg: AZFdTZfZYvPZXg5QCoV8x5Xb/HYv6i9jeQEuyAOCNy9wakU3tb0DhJDZrJe6R/XHiQF
-	PJdEonqdfHUCH1N08SyYgdK4ZCeXi6+kbWEgJbggnalt/hMzTRRbcBqA230jSOTwjp1HPtvLaok
-	wCXaSAyxOFKJfcLU0UPj62xDq0ykMoeeSTjdqBHlJEftpy7TH84PPFhYRz34X7FnfkROwqv4pJ+
-	4Cm+mIWNhiaaWqJMCvcwprbIZNjnZFOsu7sYQJIbpIGW8x7ic2rpeC+wnDCpNji+1jq0U/D1YTF
-	zNXPm0RxS6oDyCSP5SD/nzMFYz5JRUGQuhuzK8UaxXDoNono6bAfIvyo30EnS2C8ZqQscC6MdJu
-	ytM0y7uKdBbW7FBa0ekk8YtAPtAOfy0xeJUkI9bGEvBoKkURDJWkjhicYc2uab5g1PXh/lJ7MgS
-	NZ/781MlgCBEDzJW88tOBcwrtc9U7Nd6jeMqYWCY+WeU1Ymj7ZS7CDvKx5Mk2fSDja2umFr3Jfu
-	5wahBttKqB2n/BEsR/CjBvLEl290dyPnL78v++gO+MXqHG/Ulu+aA0vwq1BKJlnk53h4ZS+b7qQ
-	vgvabpGZdJCmZxuFfIPqsyatShFdcWXS7rWTwJAUqDZ9MOO3dZBqVs88RtAV/1I8ev3IWuDe3LN
-	8TO5SNfAOirMApe92
-X-Received: by 2002:a05:600c:b85:b0:4a1:f720:74cd with SMTP id 5b1f17b1804b1-4bb8892ca5amr686724355e9.24.1796060431046;
-        Mon, 30 Nov 2026 09:40:31 -0800 (PST)
-Received: from localhost (p200300f65f125a08442a8896ffafbf0f.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:442a:8896:ffaf:bf0f])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb884b39b6sm879800775e9.12.2026.11.30.09.40.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:40:30 -0800 (PST)
-Date: Mon, 30 Nov 2026 18:40:29 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, kvm@vger.kernel.org, 
-	virtualization@lists.linux-foundation.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	david@kernel.org, elb12345@hotmail.co.uk, eperezma@redhat.com, francesco@valla.it, 
-	gubin@cmss.chinamobile.com, jasowangio@gmail.com, jhubbard@nvidia.com, 
-	karthiproffesional@gmail.com, michael.christie@oracle.com, oss.patchbox@gmail.com, 
-	sashiko-bot@kernel.org, shakeel.butt@linux.dev, shunsheng1218@gmail.com, 
-	stjepan.poljak@gmail.com, syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com, 
-	virtualization@lists.linux.dev, yigejiang86@gmail.com, zhaimingbing@cmss.chinamobile.com, 
-	zhaoguohan@kylinos.cn
-Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
-Message-ID: <aw20CBoztBUHo2O-@monoceros>
-References: <20261130105008-mutt-send-email-mst@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H4PPBP50
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796061778;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HdGSQn6L5zGvS/ySwhj3cjJYAKBOmxO3u9/fjiaAqkA=;
+	b=H4PPBP50iG+4wtBSETAdzKHqtAe/NyKTMO1XJ67PkfHkpVNxTpmp9PMIMjRdPDHr3HuF90
+	49FkfYaSOhP74e6RQj+hcd564lw4t7siX93fJ4FSRdIrIgxtE91wBHwUjcKlRnldK/XziX
+	Z5qgNz3KYWRZ7Ji58kSyUr0JS0k3wzk=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-693-BumLsu1hMOex0IRs5T6RWg-1; Mon,
+ 30 Nov 2026 18:02:51 +0000
+X-MC-Unique: BumLsu1hMOex0IRs5T6RWg-1
+X-Mimecast-MFC-AGG-ID: BumLsu1hMOex0IRs5T6RWg_1796061769
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 41656193FAA7;
+	Mon, 30 Nov 2026 18:02:48 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4E1F1180056E;
+	Mon, 30 Nov 2026 18:02:44 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	Borislav Petkov <bp@alien8.de>
+Cc: Sean Christopherson <seanjc@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Jim Mattson <jmattson@google.com>,
+	Stefan Teodorescu <fane@google.com>,
+	Chris Mason <mason@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	stable@vger.kernel.org
+Subject: Re: [*** OFF-LIST *** PATCH v2 1/3] x86/fpu: Bail early from guest XFD update if XFD isn't supported
+Date: Mon, 30 Nov 2026 19:02:42 +0100
+Message-ID: <20261130180242.201450-1-pbonzini@redhat.com>
+In-Reply-To: <20261120193052.GCawCf7LBmUxT2plv6@fat_crate.local>
+References: <20261119001506.64568-1-seanjc@google.com> <20261119001506.64568-2-seanjc@google.com> <20261120193052.GCawCf7LBmUxT2plv6@fat_crate.local>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -104,50 +88,77 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vh3zhuhpbt7durcn"
-Content-Disposition: inline
-In-Reply-To: <20261130105008-mutt-send-email-mst@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
+On Fri, 20 Nov 2026 11:30:52 -0800, Borislav Petkov wrote:
+> On Wed, Nov 18, 2026 at 04:15:04PM -0800, Sean Christopherson wrote:
+>> Ignore KVM-requested guest XFD updates if the kernel doesn't support XFD,
+>
+>> to allow an upcoming fix to modify xsave.header.xfeatures even when the
+>> incoming XFD value is '0'.
+>
+> Drop that. I agree with Dave and the sentiment to "not even go there" and
+> not support non-sensical configurations.
 
---vh3zhuhpbt7durcn
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
-MIME-Version: 1.0
+Agreed, the real justification for bailing out early should be "allow
+XFD == 0 as that is anyway the initial value of fpstate->xfd, but detect
+XFD != 0 and WARN as that's a clear bug in KVM".
 
-Hello,
+Then subsequent patches are free to do whatever they want.
 
-On Mon, Nov 30, 2026 at 10:50:08AM -0500, Michael S. Tsirkin wrote:
-> Sadly, a bunch of issues still left. Working on testing and merging.
-> Notably vduse is still borken, and v3 of a fix just landed in my
-> inbox today (/facepalm). Doesn't seem prudent to rush it in, though.
-> [...]
-> Uwe Kleine-K=F6nig (The Capable Hub) (1):
->       virtio-pci: Drop inclusion of <linux/mod_devicetable.h>
+> I appreciate your musings, Sean, but to me that commit message ended after the
+> first sentence. All is perfectly clear.
 
-While I appreciate that my patch goes in, I'd expected it to be merge
-window material and not go in this late in the stabilization phase. So
-if you respin before Linus pulls for further fixes, feel free to drop my
-patch. (But then please schedule it for the next merge window :-)
+:)
 
-Best regards
-Uwe
+Here is my take on both the patch and the commit message:
 
---vh3zhuhpbt7durcn
-Content-Type: application/pgp-signature; name="signature.asc"
+----------------------- 8< -----------------
+From c720a41b6df014f95ef7246777db6f066d6396e3 Mon Sep 17 00:00:00 2001
+From: Sean Christopherson <seanjc@google.com>
+Date: Wed, 18 Nov 2026 16:15:04 -0800
+Subject: [PATCH 1/1] x86/fpu: Bail early from guest XFD update if XFD isn't supported
 
------BEGIN PGP SIGNATURE-----
+KVM generally allows userspace to set MSRs to their inactive values even
+if they aren't supported by the guest, as that simplifies userspace code
+noticeably, and XFD is no exception.  Arguably, it should then not try
+to update XFD in struct fpu_guest* if the kernel doesn't support XFD or
+even XSAVE.  However, fixing that flaw could potentially impact KVM's
+uABI; thus, simply ignore KVM-requested guest XFD updates if the kernel
+doesn't support XFD.
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNtQoACgkQj4D7WH0S
-/k5uTAf9HLjTl73tvN0lzsqLISGnk7gOT/o5x9xJczJE/xJWJRYuRv8kKFnoFugT
-NMypzr6czofUotzCmIQaICxLCmJpErb5/z+9w0QJ4Debrtbjl055YsiiJzxRGgcB
-AdFBboTuGCPI78a8YJp59vi38fwGaXt2DKaGj09H5E04jMjIQl/DbE3mycgehMJt
-zibhxtHgksEFJ55l4jbHhtSgoT3FoNukikJu4qn+uC2vruhv5pUg1AICO7wEzNIq
-y65j9kF+n5qI1o/Nm4sKbxmpl3OYERD5hthM2+tRv42YaqMGLFYY6ty3DVxXHcQQ
-HmdwU2oUM9lEkiN4Sef96k6W01p73A==
-=aFay
------END PGP SIGNATURE-----
+The current code is subtly fine and does not corrupt guest_fpu->fpstate by
+interpreting it as an xstate structure; xsave.header.xfeatures is modified
+if and only if xfd != 0, which KVM does reject.  Still, returning early
+is clearer, provides fewer opportunities for bugs, and provides a place
+for WARNing in the indefensible case of xfd != 0.
 
---vh3zhuhpbt7durcn--
+Cc: stable@vger.kernel.org
+Reported-by: Jim Mattson <jmattson@google.com>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261119001506.64568-2-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+---
+ arch/x86/kernel/fpu/core.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
+index 80a7f41cf3ad..2739264b9cf3 100644
+--- a/arch/x86/kernel/fpu/core.c
++++ b/arch/x86/kernel/fpu/core.c
+@@ -334,6 +334,11 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
+ {
+ 	struct fpstate *fpstate = guest_fpu->fpstate;
+ 
++	if (!cpu_feature_enabled(X86_FEATURE_XFD)) {
++		WARN_ON_ONCE(xfd);
++		return;
++	}
++
+ 	fpregs_lock();
+ 
+ 	/*
+-- 
+2.56.1
+
