@@ -1,59 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074994;
-	b=zl4aK1R6qlbKj7Tw2vkKmSaF2J/Aotn0sGoVQFScZw51kACj57WKITCvc5dYzDSuDOhk
-	 beTYr0hIFl8iNYTfmfgmuovpHSrSMPHCUXl8QWBnMFMXo7+Sc2AUOpuSW59ARi2eqBn4J
-	 jy6XZJfk6ItY0zBMTTT5Sa/bQrfI90AF3cJXel5iIHod/xl8HYINrPqljX3Xgj7GntNda
-	 zoL1XxqFB1bHt10UbAjNQd4n0FbW/IUaQiUwwmh03KjWfclzix3F3qH5OR0ZIvsABVfMn
-	 E8PgK5pzBlnADLuHlWqy1WEI/+AzMJYcCBENENBs5QsigyarqCbOVrDEoeUkrSnNADQ==
+	t=1796075567;
+	b=UvEwdL2CtvgSoWuSPEM2yptbyyYOrkFyRTIgKKaU7NNBGvq3VU3m1Dj8LjXXKOHxoGhk
+	 3RgLLYmHxafaT7O0+FjBEmlVg4QlmVr6soVJSQcZ0ZQzks3lp9Sl1FKBoMBfMEKYN5qpA
+	 VtNqVa6irg+DAgsO5A8Al+nKqsbPtS1cw2DDkOUAwhljw8fUQsG3Ej5kEtjqgpLYiPz8K
+	 vKIIpY8Dq7m7cws61IJhcXcNXOuxvY56ZwbbLZFg+NSFZigXT2Ou0ERrEj5hctQzShve3
+	 CITjHXVYkPd8KSs3RDGQ1QPbS3v0RNtouSZvoK0R16u3JwjWQUKil4PUVQ7UVkNPriQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074994;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TeRMmcIcRd9QAEUQD57ydBLbgWupuu9rJKFnY9tg6eU=;
-	b=QUnH9n4QYfpnTwuNSbNRy/UfZxGJZZbiGLIMyBtbpIRRPPw9KmH7iRzcJTThxEZy55Nr
-	 +EjyHbZDg+srZ74ls+BOgFWJcaC15COCy9nfNGhf3P9t0tFWn9HXux/lV63zyEKrMvuFp
-	 k179RcJJ1fChSYpwihAcDx31GLfgYKTHZA1xHI/fuEdy7RSDhbzCywgem5Q7F1cRDirKv
-	 6fEbudUOneslGBKavDXR0tvHTkiyt3b4a5CQpid91h4DYRmQ+JOUyHP9PdHTQty1rNtZM
-	 fj+bJHwlP7L3bBc5cxwZqq3eXFn1yUgGPtwoObU+R1nz7I4PrVj6kJLmiBVuz6N+e6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075567;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=C4HoqXpsff1brFe28oZT8jfEws5s8VhfDPK4GmXExAE=;
+	b=LqzqNS7ZJNVBC+oZmYIJ3lU7WDsWc7EpZ585HCxsO5q+VY0tQZ4yoHXSESAXexWTts3K
+	 PZoRWfRlInA1WN79huO7QTvD3Ei+jt9uQbepZYuWStA7ia+/W3w0cvCEH7Df6L7AIgd9j
+	 7rMk4WOLdw93JoVr62gHmOQspeTARdBeVRCPqqv0U2frlpBTIPGBr8fhbIkwpF3xgDM7s
+	 HYkzmmZzZGDoRqdqKI+htC89q6OfH6ccyHS8cSWwifBEFzvp+YfL4N26lxbjA3093jIcg
+	 P7Hd740jPBp8qaNWnmNSY4CP4Ipsj+vWwUNjQLWjKqAVOXKD0qT7QQ3894zctF73iIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hr58Et41;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JHNjTKO3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3575606A31A;
-	Mon, 30 Nov 2026 21:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E919606A31A;
+	Mon, 30 Nov 2026 21:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hr58Et41
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4891F00897;
-	Mon, 30 Nov 2026 21:43:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JHNjTKO3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7ACF1F000C1;
+	Mon, 30 Nov 2026 21:52:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796074993;
-	bh=TeRMmcIcRd9QAEUQD57ydBLbgWupuu9rJKFnY9tg6eU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hr58Et41kTUUi9b1D1pMm1AjLWtHJobCAOPIkTT3KGx3cMmn45wSVlTYKu2zBdv99
-	 n50Rzm+iGxpK7OFv1Vw1aBBRADvdNKxVGGvkYClJHDF8EjZjIZ0C/T1puqkxqgN2xT
-	 mDe6S3qNFKNMGmKnIV4EJrsD0/3oN/zb3pLlzZw3YjjJyaZfbEoDZMlcEM2kZCwESv
-	 b1ecKtTzMRypuiQ0vEVndR91UhO8FowwyFUYA8ltLS0iAcmudzRhoE7eIYsXVgdJcO
-	 4oD3VvZQszCkWeeHMZhhyKwhtqeK7+uUbin4e8jCrbZCZHDGE22UwOy/gcnaGQglkq
-	 ld9KbThyF73kQ==
-Date: Mon, 30 Nov 2026 13:43:12 -0800
-From: Wei Liu <wei.liu@kernel.org>
-To: "Pratik R. Sampat" <prsampat@amd.com>, kameroncarr@linux.microsoft.com,
-	decui@microsoft.com, ltykernel@gmail.com
-Cc: x86@kernel.org, kvm@vger.kernel.org, linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org, tglx@kernel.org, mingo@redhat.com,
-	bp@alien8.de, dave.hansen@linux.intel.com, haiyangz@microsoft.com,
-	wei.liu@kernel.org, seanjc@google.com, pbonzini@redhat.com,
-	thomas.lendacky@amd.com, kim.phillips@amd.com, nikunj@amd.com,
-	michael.roth@amd.com, ashish.kalra@amd.com
-Subject: Re: [Patch v5 3/3] x86/hyperv: Add guest support for Enhanced SMT
- Protection
-Message-ID: <20261130214312.GD5355@liuwe-devbox-debian-v2.local>
-References: <cover.1794935627.git.prsampat@amd.com>
- <c03379e62765c3408889baef5f582abc8bc19916.1794935627.git.prsampat@amd.com>
+	s=k20260515; t=1796075566;
+	bh=C4HoqXpsff1brFe28oZT8jfEws5s8VhfDPK4GmXExAE=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=JHNjTKO3SvvFsHLG0ppqf0uxVzkvz00sxNtmcvWMG6cS2gA86/Y/HhevrZ7fksitK
+	 l8Xx1NUyJpd6y/Vb1yW2YY/Ln851Y0kZgWpvjAZQDrluHJZtx0W+sW92ChY61JmT52
+	 1ifiPZTdYoYJHQ7CxjLXSdmVQt+n8iwND0x5+gpM0f5CHxdDVYXAWk5x+7Z6xRGySR
+	 3h9Bf+Gcd3qXqsUbHHYShH+unmRZI9Yq6Am5IGKJlrbf7X/M+6zPwA7dj8H9t+im3N
+	 16gtfU7eehQoghuKswqI/rCxqilFkkRVVIcHY6SQAzM4nA1/tkMZhgyOB4y03IO/z0
+	 LwwiYcxaHyCfQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AEA3638068C0;
+	Mon, 30 Nov 2026 21:52:46 +0000 (UTC)
+Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261130105008-mutt-send-email-mst@kernel.org>
+References: <20261130105008-mutt-send-email-mst@kernel.org>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261130105008-mutt-send-email-mst@kernel.org>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
+X-PR-Tracked-Commit-Id: b31ad78b6fc87209556621f615020fc02390f005
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 95c201c4d3b78d2a1f273f40b13106a566de6272
+Message-Id: <179607556539.4041564.4077642661645801598.pr-tracker-bot@kernel.org>
+Date: Mon, 30 Nov 2026 21:52:45 +0000
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, kvm@vger.kernel.org, virtualization@lists.linux-foundation.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, david@kernel.org, elb12345@hotmail.co.uk, eperezma@redhat.com, francesco@valla.it, gubin@cmss.chinamobile.com, jasowangio@gmail.com, jhubbard@nvidia.com, karthiproffesional@gmail.com, michael.christie@oracle.com, mst@redhat.com, oss.patchbox@gmail.com, sashiko-bot@kernel.org, shakeel.butt@linux.dev, shunsheng1218@gmail.com, stjepan.poljak@gmail.com, syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com, u.kleine-koenig@baylibre.com, virtualization@lists.linux.dev, yigejiang86@gmail.com, zhaimingbing@cmss.chinamobile.com, zhaoguohan@kylinos.cn
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,49 +67,16 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c03379e62765c3408889baef5f582abc8bc19916.1794935627.git.prsampat@amd.com>
 
-Dexuan, Tianyu and Kameron please take a look.
+The pull request you sent on Mon, 30 Nov 2026 10:50:08 -0500:
 
-On Tue, Nov 17, 2026 at 05:57:00PM +0000, Pratik R. Sampat wrote:
-> Add corresponding hyperv support for Enhanced SMT protection. A fully
-> enlightened SEV-SNP guest on Hyper-V builds the VMSA itself when
-> bringing up an AP, so populate both fields there, before the page is
-> turned into a VMSA and while it is still writable.
-> 
-> Similar to KVM, fully set the sibling mask so that all threads of the
-> same guest trust each other.
-> 
-> Signed-off-by: Pratik R. Sampat <prsampat@amd.com>
-> ---
-> v4..v5:
-> * Remove comment about vCPU sibling mask configuration - Boris
-> 
-> v3..v4: No change
-> ---
->  arch/x86/hyperv/ivm.c | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
-> diff --git a/arch/x86/hyperv/ivm.c b/arch/x86/hyperv/ivm.c
-> index 2ce4dfe53472..bd57cac18181 100644
-> --- a/arch/x86/hyperv/ivm.c
-> +++ b/arch/x86/hyperv/ivm.c
-> @@ -347,6 +347,11 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_ip, unsigned int cpu)
->  	vmsa->vmpl = 0;
->  	vmsa->sev_features = sev_status >> 2;
->  
-> +	if (sev_status & MSR_AMD64_SNP_ESMT_PROT) {
-> +		vmsa->vcpu_id = apic_id;
-> +		vmsa->vcpu_sibling_mask = U32_MAX;
-> +	}
-> +
->  	ret = snp_set_vmsa(vmsa, true);
->  	if (ret) {
->  		pr_err("RMPADJUST(%llx) failed: %llx\n", (u64)vmsa, ret);
-> -- 
-> 2.43.0
-> 
-> 
+> https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
+
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/95c201c4d3b78d2a1f273f40b13106a566de6272
+
+Thank you!
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
