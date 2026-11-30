@@ -1,80 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027006;
-	b=d10thbjJtHWMp10U57QkjPRELpHzVXZbaqreF60Sk2xSCIgzsRQRWA62Ys9OfbYw3iOI
-	 LhGz5eXq3X9nlTnhcRDYfnS0WUgBdp37cS6vvMyGK9PXbEuq0R43BAq9TEkI4BggqPw3o
-	 fSfjvqloOwR0opC1GmGqw29+QLbo3MHXBg0fqNHZAhLIYLza9+l/gVncBP+PvDMQg3XCi
-	 oueC89qdf6htbpBoYqnTjkueOeDfWqMY2i8iO9AKcDP3bY4Ce4/KAxVv8RizQpb1CUryV
-	 TKl25eILOSHFqzIKNK20Y0VK5aNLZQC1CwZE05cHeAITMc+zIforg0RNtD05dzoxtNw==
+	t=1796027029;
+	b=onEzuXpo+BUw6CPTgzuMLnEb6MzMx2yG26iZ5AUWn74EcofEY/DYiYBL1hA8XTNaVDYu
+	 qKRNDeIzEujT743LgdYmWzG3gaGpJDolvV/JrePMM0FtRM5wnwm+vtKobkSpUdVVSY+yJ
+	 AShQ8VXZrewzxwnjGmbvE6CtIevMILW//3xkkf+7fYT4aq84nRnyWV5wvXqUopd6o+owD
+	 NMEzfnjRyvh1cLHG6AZV+1RVzmqD5VLYkD2ZqgarEYflIiCLf/wht6BKr4kK2Z8bJ1OGa
+	 6qQFOqfZu0tEnYOEvDQ+2tIosiEApJMR3kAkV2lWUtK+LudBja166iCkcK+XnZEfPew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027029;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/Ro1G0wl+WXJpJusqowtAhFNit7JX3gCQSwUd8AzLtU=;
-	b=5VNZ6dwS+opBvUWSwezUkt5bL6NzD8CdoeQFPzRSjWjW9+gosumvIGfNVwLR/9XnrUGe
-	 lpp5jiNBvDbPCE3Cs3BR5HgCJvxM79JyzLEM23zK7sZIb5+CNGzgPHbfYp5FnL5o1wXb2
-	 4NYQNq5xFOcWetb7qZH9CoKmQWvPvix4pPuVXGWPLs3vBJ3rx9UG3ApL3mq0bcuFa9ukK
-	 Y2MGfaX8BAfanvhmwvwC+WnhkzT1MQTFu6Q+vZURYmzi/r23iv4R9JhIyLTHvp+Fw+DCx
-	 tSALaAwwCf9ZQbakcebyF+0yvqWLTi5s9Qe7IJBgUrl1KFXhXDIUrb7Xxhlg4I1Epxg==
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=QeU38narWbFgFPEw7UTNDshF/oZYSZlde44dL4AD/d8=;
+	b=Wji0ilYQFDH/RPodf9XvrhkyKEUsUpOs2+LPR4KSv+fKgHC07ipiKw/VCAcK5wSd3Oqg
+	 AlIajHDs9sKnq/KQEJGB690nYx+P+yoW0g/KNlIzbnwQfYrQ4AOCxQ2mPx/Tv7e8ePIXZ
+	 LdY4SdHGZ0OdYImNHhhlrQE7FKUdqiBEoggqgAq3Dk//DRRI78mdsIrGxbzTvajBJssDu
+	 jh9Yf37xK7OCHGjxryvpQPRZsAbUffxVGIwQ5y+Sb6TGMlIKsvGbXKy8UV5VzcJP9MgFZ
+	 +YNVk0MZBpmz0B/yhyoSGYcIYoNXVho2M8ZSkrcEkNf4V+C5b4rybkKPWyekTsFUqDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BT6psVRk;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=de.ibm.com;
+	spf=pass smtp.mailfrom=de.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ktFpRlRF;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB55606A320;
-	Mon, 30 Nov 2026 08:23:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEB55606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1359D606A320;
+	Mon, 30 Nov 2026 08:23:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1359D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=de.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=de.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BT6psVRk
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GM7e2449013;
-	Mon, 30 Nov 2026 08:23:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=/Ro1G0wl+WXJpJusqowtAhFNit7JX3gCQSw
-	Ud8AzLtU=; b=BT6psVRkkBCL3uGGHyjM7kBNUnCC42aE+Ms6XtuBeLiURGNaLl8
-	SweLWisj2pcpEjReWLLqVkjYW1dpORuKJkGVO56sLmv4zKelpTViNl9oOB4/DsYN
-	/+M8CspQvv8puqR30HZ7rrPtQUDptAHJG5DBT2QCFPORhsIlolqLZWRl0I+0Dgdh
-	klC1mvTbb2MgJx0vE2sicjw/PLe+HDOk0j76NejpH2S1cU1cxv1BzZwCmyacTELf
-	TGuUd/fljCDJG1Iz0TnTOVj5PDynDq5OfrRem85t9c4V8mjBi6T2Sa2DnVK/FoQS
-	Qmhwhbjatnr1LPVnIv00Ck7p7FGmDbr+Cxg==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qpgnd9-1
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ktFpRlRF
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5Z3Io691288;
+	Mon, 30 Nov 2026 08:23:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=QeU38n
+	arWbFgFPEw7UTNDshF/oZYSZlde44dL4AD/d8=; b=ktFpRlRFaQy1fVVgk1oONV
+	PWtIC6LzMrZmypN3KfWMzjjQXF2s8VPp9L3KcpAMAsJIVttiLorHJ46WOaZtiWfR
+	GK2bvvFavqbjwpFJKdxuOtWnI6NqLHsiX09A7YuJjPBtU5xwz3C7aZXmeTSfeII3
+	wQvG/SSPCN9g0TwFSsvX/bx8Co4efw7CESvJABnyX+Ho5x32LnYPhvTZar26iRpp
+	s/M5mbjsuR/sydgMdLGORxLQmadSVsBTn97FxYNPqKYJcm/woLVh7Y2xr07/j3Hf
+	ndRdTgkuKxvrY1dpqw5KaiOmdHEgWYTFc68wR6UVHIzeA0cXsotByHbhUN/7Eq3w
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmsxv53-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 08:23:04 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU8N16U1910327;
-	Mon, 30 Nov 2026 08:23:01 GMT
-Received: from hu-devc-blr-u24-a.qualcomm.com (hu-anuppate-blr.qualcomm.com [10.131.36.165])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6AU8N1XB1910318
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 08:23:01 +0000 (GMT)
-Received: by hu-devc-blr-u24-a.qualcomm.com (Postfix, from userid 486687)
-	id 72F5D22594; Mon, 30 Nov 2026 13:53:00 +0530 (+0530)
-From: Anup Patel <anup.patel@oss.qualcomm.com>
-To: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
-        Atish Patra <atish.patra@linux.dev>,
-        Andrew Jones <andrew.jones@linux.dev>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Anup Patel <anup@brainfault.org>,
-        kvm@vger.kernel.org, kvm-riscv@lists.infradead.org,
-        linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-        Anup Patel <anup.patel@oss.qualcomm.com>,
-        Yaxing Guo <guoyaxing@bosc.ac.cn>
-Subject: [PATCH] RISC-V: KVM: Sanitize TLB on both previous and next host CPU
-Date: Mon, 30 Nov 2026 13:52:59 +0530
-Message-ID: <20261130082259.2524917-1-anup.patel@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	Mon, 30 Nov 2026 08:23:42 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5JHYj3769427;
+	Mon, 30 Nov 2026 08:23:41 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8byxuw4s-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 08:23:41 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AU8NbcK48955722
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 08:23:37 GMT
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A9DCC20043;
+	Mon, 30 Nov 2026 08:23:37 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 58EF620040;
+	Mon, 30 Nov 2026 08:23:37 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 08:23:37 +0000 (GMT)
+Message-ID: <5911108a-6fec-4c78-b348-2e48758f42c2@de.ibm.com>
+Date: Mon, 30 Nov 2026 09:23:37 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -84,132 +85,110 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-ORIG-GUID: qpS5n5qk609x19aYHiwpR9croE2-J_om
-X-Authority-Analysis: v=2.4 cv=YMQKWhGx c=1 sm=1 tr=0 ts=6b0d3268 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8 a=uippKW7piH6fLzinhWwA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfX17Rn7AD+Vh7M
- GdthRbP46U3Das5q6eDRQVrz0ptmn1JI3WpqOfdqzfTH/qm3whvSQArdRiJQSsMqBeFqvLFFvJk
- pkLtGXx6hE6rUl0wLz3YlS2A262/8o8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfX+vemKg7kG3dU
- es9bLVzfZGpfVPoRaLPS08jeyEblBnwSJysXl19Z6TMleMdoofcxxn3vVblXW9o35zm1wQvQ+g1
- B8/ApDZJB974Rq20jdHL6ttFZezFseNt2cByf+hXkNwR35PR0PXfR0hns5qaWEckEXXvrFuWezY
- 1ZTiir9aIjR6pEtijSu3CV0O7GjE8vkjFtmxrE4do22/MBLnmFeGhogLheR61WDAGbKdHqaVyrZ
- dWPtHRD1SVeTrP+wZV4enjm8GloYQGts/Wokh4ZnrnYB9rsVASC6/rT4jqWtdjuXxw+VsRIgkfa
- vyM7byOy9VKGcnJ0wkXDE3HmnqAJk0XjCLdA5xUqXMplPXKN2avGNRccHQFoS95PwsbD/x4vE6B
- tLHR2ULxuDMTtrml5hUKfpBnFyiwP2uuj2dMsoP8ji2KCty75TNiRPPJqMujPJc/csR3smdAACF
- 1qJYg3beG1b83D4AljA==
-X-Proofpoint-GUID: qpS5n5qk609x19aYHiwpR9croE2-J_om
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 02/12] KVM: s390: Fix potential leak in
+ kvm_s390_get_io_int()
+To: Claudio Imbrenda <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
+        nrb@linux.ibm.com, schlameuss@linux.ibm.com, gra@linux.ibm.com,
+        seiden@linux.ibm.com
+References: <20261127150411.221072-1-imbrenda@linux.ibm.com>
+ <20261127150411.221072-3-imbrenda@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@de.ibm.com>
+In-Reply-To: <20261127150411.221072-3-imbrenda@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: 4vCfWaLvFQidBJGQlKztOO01Nbm7_Xt2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzMiBTYWx0ZWRfX2OtnE3ryYOSY
+ fs0W8ZvJxjykqGGJiRcKTHu54fiDFmVS742gIU2DjsdrEc6UhvN53Qu8AIYsSd3IgG5mDOmf+Po
+ z3kodD9QvX5KQNCSLTY/15U1i4fxA9Ts5U8Y2RQ1Nc+l0jYcCCDI/0NieFhNfAKfan9+3TTEjpn
+ qsjrDS1vu6NKyju5+bBYjx+FecHpbgOPtB0tY6b14nHeebU2iuiLNNxYgaZyU78Lj1h8atJRbtF
+ pv2IomdJQ7bXAXIiIHNDRRLOlEZgZtjZ5PCqvBDnmYbk7ETABysVqyn7mlJiisH/scXXWBYVIHj
+ J5w2l09sLlG4Ta2L/qTNfyLMYkg2oCNqPVIzunHgZUql9C1jMUHyqDDqaLlYmrdEIXMAVtWGT43
+ 1AQlzBPIkdSak6QzrOW+HW0XgnprwICHaVr02u9z5NXtQ1dgQK2WG0k8Q5Qlfk3lwSoqF4XG8/d
+ bi6vNkfm7Vre2wjvL0Q==
+X-Proofpoint-GUID: 4vCfWaLvFQidBJGQlKztOO01Nbm7_Xt2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzMiBTYWx0ZWRfXzD6JNzsO3zjW
+ IHxZzb/EcnSewH53dIsSjq833tWTyn65LPsr1i6qjTKXi27CCjiNpsaQ+M+hnaq1U1q7ZsS+5qZ
+ Ow2/tcSFRtEDd9XYD9e6TgjO2b2mGB0=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0d328e cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=_8wECAZwgADUEBZABUwA:9 a=QEXdDO2ut3YA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 priorityscore=1501 clxscore=1011 impostorscore=0
- bulkscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 spamscore=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300033
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300032
 
-Currently, KVM RISC-V only sanitize TLB on the next host CPU after
-VCPU migration but the VCPU might have left stale TLBs on the previous
-host CPU which may affect other VCPUs of the same Guest.
 
-To address the above issue, sanitize TLB on previous host CPU before
-the VCPU runs on the next host CPU. This can be achieved by introducing
-per-VCPU sanitize TLB mask where each VCPU sanitizes TLB before running
-if current host CPU is set in it's sanitize TLB mask. The VCPU must also
-kick other VCPU of same Guest after setting previous host CPU in their
-sanitize TLB mask.
 
-Co-developed-by: Yaxing Guo <guoyaxing@bosc.ac.cn>
-Signed-off-by: Yaxing Guo <guoyaxing@bosc.ac.cn>
-Signed-off-by: Anup Patel <anup.patel@oss.qualcomm.com>
----
- arch/riscv/include/asm/kvm_host.h |  4 ++++
- arch/riscv/kvm/tlb.c              | 29 +++++++++++++++++++++++++----
- arch/riscv/kvm/vcpu.c             |  2 ++
- 3 files changed, 31 insertions(+), 4 deletions(-)
+Am 27.11.26 um 16:04 schrieb Claudio Imbrenda:
+> In case all of the following apply at the same time:
+> 
+> * a higher priority GISA interrupt is pending
+> * a lower priority classic interrupt is also pending
+> * the pending interrupt queue is full
+> 
+> then kvm_s390_reinject_io_int() will fail, the classic interrupt is
+> dropped and its memory is leaked.
+> 
+> Fix by checking whether the reinjection of the interrupt succeeded, and
+> free it if not. The interrupt is still dropped, but no leak occurs.
+> 
+> This is not expected to happen during normal guest operation, due to
+> the large maximum size of the pending interrupt queue.
+> 
+> Fixes: 4b35f65e67ee ("KVM: s390: make kvm_s390_get_io_int() aware of GISA")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+> ---
+>   arch/s390/kvm/s390/interrupt.c | 13 +++++++++++--
+>   1 file changed, 11 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/s390/kvm/s390/interrupt.c b/arch/s390/kvm/s390/interrupt.c
+> index 31a6074feffc..33672f093322 100644
+> --- a/arch/s390/kvm/s390/interrupt.c
+> +++ b/arch/s390/kvm/s390/interrupt.c
+> @@ -1775,8 +1775,17 @@ struct kvm_s390_interrupt_info *kvm_s390_get_io_int(struct kvm *kvm,
+>   	if (tmp_inti) {
+>   		tmp_inti->type = KVM_S390_INT_IO(1, 0, 0, 0);
+>   		tmp_inti->io.io_int_word = isc_to_int_word(isc);
+> -		if (inti)
+> -			kvm_s390_reinject_io_int(kvm, inti);
+> +		if (inti) {
+> +			/*
+> +			 * The maximum number of pending interrupts is so
+> +			 * high that this is impossible in practice during
+> +			 * normal guest operation.
+> +			 * Drop the interrupt if the limit was somehow
+> +			 * reached anyway, and free it, to avoid a leak.
+> +			 */
+> +			if (kvm_s390_reinject_io_int(kvm, inti))
+> +				kfree(inti);
+> +		}
 
-diff --git a/arch/riscv/include/asm/kvm_host.h b/arch/riscv/include/asm/kvm_host.h
-index d705b538875d..bdce08ca4b10 100644
---- a/arch/riscv/include/asm/kvm_host.h
-+++ b/arch/riscv/include/asm/kvm_host.h
-@@ -9,6 +9,7 @@
- #ifndef __RISCV_KVM_HOST_H__
- #define __RISCV_KVM_HOST_H__
- 
-+#include <linux/cpumask.h>
- #include <linux/types.h>
- #include <linux/kvm.h>
- #include <linux/kvm_types.h>
-@@ -186,6 +187,9 @@ struct kvm_vcpu_arch {
- 	/* ISA feature bits (similar to MISA) */
- 	DECLARE_BITMAP(isa, RISCV_ISA_EXT_MAX);
- 
-+	/* Sanitize TLB host CPU mask */
-+	cpumask_t tlb_sanitize_mask;
-+
- 	/* Vendor, Arch, and Implementation details */
- 	unsigned long mvendorid;
- 	unsigned long marchid;
-diff --git a/arch/riscv/kvm/tlb.c b/arch/riscv/kvm/tlb.c
-index 2ae34632cdcb..cfff35d0173e 100644
---- a/arch/riscv/kvm/tlb.c
-+++ b/arch/riscv/kvm/tlb.c
-@@ -207,11 +207,32 @@ void kvm_riscv_local_hfence_vvma_all(unsigned long vmid)
- 
- void kvm_riscv_local_tlb_sanitize(struct kvm_vcpu *vcpu)
- {
--	unsigned long vmid;
-+	struct kvm_vcpu *tvcpu;
-+	unsigned long i, vmid;
- 
--	if (!kvm_riscv_gstage_vmid_bits() ||
--	    vcpu->arch.last_exit_cpu == vcpu->cpu)
--		return;
-+	if (!cpumask_test_cpu(vcpu->cpu, &vcpu->arch.tlb_sanitize_mask)) {
-+		if (!kvm_riscv_gstage_vmid_bits() ||
-+		    vcpu->arch.last_exit_cpu == vcpu->cpu)
-+			return;
-+	}
-+
-+	/*
-+	 * The VCPU might have left stale TLBs on the previous host CPU so
-+	 * mark previous host CPU in the tlb_sanitize_mask of other VCPUs
-+	 * and force VM-exit for other VCPUs using kvm_vcpu_kick().
-+	 */
-+	if (vcpu->arch.last_exit_cpu > -1 && vcpu->arch.last_exit_cpu != vcpu->cpu) {
-+		kvm_for_each_vcpu(i, tvcpu, vcpu->kvm) {
-+			if (tvcpu == vcpu)
-+				continue;
-+			cpumask_set_cpu(vcpu->arch.last_exit_cpu,
-+					&tvcpu->arch.tlb_sanitize_mask);
-+			kvm_vcpu_kick(tvcpu);
-+		}
-+	}
-+
-+	/* Clear current host CPU from the tlb_sanitize_mask */
-+	cpumask_clear_cpu(vcpu->cpu, &vcpu->arch.tlb_sanitize_mask);
- 
- 	/*
- 	 * On RISC-V platforms with hardware VMID support, we share same
-diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
-index 570b6864e94c..1fe48918f524 100644
---- a/arch/riscv/kvm/vcpu.c
-+++ b/arch/riscv/kvm/vcpu.c
-@@ -107,6 +107,8 @@ static void kvm_riscv_reset_vcpu(struct kvm_vcpu *vcpu, bool kvm_sbi_reset)
- 
- 	vcpu->arch.last_exit_cpu = -1;
- 
-+	cpumask_clear(&vcpu->arch.tlb_sanitize_mask);
-+
- 	kvm_riscv_vcpu_context_reset(vcpu, kvm_sbi_reset);
- 
- 	kvm_riscv_vcpu_fp_reset(vcpu);
--- 
-2.43.0
+can we do an even better another workaround? make the gisa interrupt lower priority and keep it
+queued and inject the classic interrupt instead. something like
+
+                 if (inti && kvm_s390_reinject_io_int(kvm, inti)) {
+                         /*
+                          * The floating I/O queue is full: deliver the classical
+                          * I/O interrupt and leave the adapter interrupt in GISA.
+                          */
+                         kfree(tmp_inti);
+                         gisa_set_ipm_gisc(gi->origin, isc);
+                         goto out;
+                 }
+                 inti = tmp_inti;
+
+
+
+This is still a violation, but wrong prio is better then a lost interrupt.
 
