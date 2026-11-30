@@ -1,84 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796061779;
-	b=gAMwlP/aIGxKPz4I0mlTte6N9pWVG/CQpBGxQB+56M90fgH3hmEmoRh7JDlRyPB1xHr1
-	 j0itCkcR07ClXOXzT3qG2zSyiHLhR9NCnqWI2xc+w5zCOPMvgzp9D/VVChzXMJSLzxvwU
-	 Ui0EOv7OI0HwZYWSeQauX7RbtPjFCxoG25ptfC/tavYZVLr9vNbG7GKV/dsy1/OgJnibh
-	 3t8QolO5PXppGHs4R5AIDzJBrpACAMeX3pfwRFMGFi3JjzX3IvDFt4D3ywid/1EbKz5zE
-	 4kLMxMocDo4SsZi8XSbQRz6dHsQJLA6c4wyZgpsDQ9ev1P8RJQnEGXXkTT4NMxQiG5A==
+	t=1796061782;
+	b=C98HABRlQ1waNaBF9sBrIBm3F51WyapOq0LDQfUwacAfBodNDSNuBYt97xjkc0+Ok6No
+	 2sd9Y1BzTDKNqHsNFRyRASkuODnW/wDRV6C2U8axszgMrU9wDSYm/CgwYxZhKHUmQjQxu
+	 9f8LenDmCSmKXZ1UI43OOe2kMYDtA4f/x14Lf/HVRHxhSZKpTuJ3l4IvV5VSio+/M6dqW
+	 3pQeYGUxGJO4Zkl2bxGw+b7RGFEZe+NWopENM1gOs4JHXc0fjMB3AX9bakedgEwcegmWH
+	 ifHyE7950RPkJiBEM8DCnysePWXhsexTVph5L9IKVlGRdshCEJqwNhNquSY9vmg4new==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061779;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=HdGSQn6L5zGvS/ySwhj3cjJYAKBOmxO3u9/fjiaAqkA=;
-	b=o1kgpzsz0vrX/9zxsIg8cRWaWZ7PpPTLS+c3cHVF6YjnpaXAxAVgS2uELTKJw3BZEk0c
-	 qJvay54rUhrT+KNM2rRO1xoASqRBYEyddo529Dh5buFSSQt46+g9aX+I5Jra/fkaZv7c8
-	 zLmTEMru/4e9KV6VP1nSm+uaDm9gw1MRqmZaudsSoBrOKXd81myJQt4bzd61jGRwpGTmL
-	 vnmKNA+FvNDuSKJH10yCIlv+K6QrFSggzhKhqOI0dBUh1NOuTTMXRrRNZlinWscDdXK7p
-	 S0dFayXclkfoKo3xEAX30+tX8WAsVIuNvZW/Mdrm+SaPH3qZQ+tZZAgdqsenybzY7Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061782;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=sQ05FHIarWJMy1IrAOnSk/6CVWRLmzZ48YwJuqN9n3g=;
+	b=XgLJOd0CqpzKMLSR8HFqduvOp8I2Z27M+3nL4GXXcabCjCL8bJeo4maV3ptMn3ywt81X
+	 6AZcoMOvVh6vPROdO+r20MO/AxRfboUPJth5PfLYmML/yDMHvVoWUVifTippTVOHuYz27
+	 nWnn/F+UGDDip/d+sbiyqU4DOvMqi6QJLCV6lNfsx5flekkYyRkRUQzmNd4gbf6FfG1+4
+	 3hVpukEI7LQGm4/QQhOhCm/6jP5LxYP4xH9oTfLUw8+49W/xfKHeXyeziXu5M5mO4Hfe0
+	 TmiDnn01NgmPE/MSOI03EJd1ym4LlTJ2GUNnOxEKHnMPEcxkwNSJYjv5Du1NeAWWPBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H4PPBP50;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FCC2606A325
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 18:02:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FCC2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YUn6u2kT;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5A922606A320;
+	Mon, 30 Nov 2026 18:03:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A922606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H4PPBP50
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796061778;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HdGSQn6L5zGvS/ySwhj3cjJYAKBOmxO3u9/fjiaAqkA=;
-	b=H4PPBP50iG+4wtBSETAdzKHqtAe/NyKTMO1XJ67PkfHkpVNxTpmp9PMIMjRdPDHr3HuF90
-	49FkfYaSOhP74e6RQj+hcd564lw4t7siX93fJ4FSRdIrIgxtE91wBHwUjcKlRnldK/XziX
-	Z5qgNz3KYWRZ7Ji58kSyUr0JS0k3wzk=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-693-BumLsu1hMOex0IRs5T6RWg-1; Mon,
- 30 Nov 2026 18:02:51 +0000
-X-MC-Unique: BumLsu1hMOex0IRs5T6RWg-1
-X-Mimecast-MFC-AGG-ID: BumLsu1hMOex0IRs5T6RWg_1796061769
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 41656193FAA7;
-	Mon, 30 Nov 2026 18:02:48 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4E1F1180056E;
-	Mon, 30 Nov 2026 18:02:44 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	Borislav Petkov <bp@alien8.de>
-Cc: Sean Christopherson <seanjc@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Jim Mattson <jmattson@google.com>,
-	Stefan Teodorescu <fane@google.com>,
-	Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	stable@vger.kernel.org
-Subject: Re: [*** OFF-LIST *** PATCH v2 1/3] x86/fpu: Bail early from guest XFD update if XFD isn't supported
-Date: Mon, 30 Nov 2026 19:02:42 +0100
-Message-ID: <20261130180242.201450-1-pbonzini@redhat.com>
-In-Reply-To: <20261120193052.GCawCf7LBmUxT2plv6@fat_crate.local>
-References: <20261119001506.64568-1-seanjc@google.com> <20261119001506.64568-2-seanjc@google.com> <20261120193052.GCawCf7LBmUxT2plv6@fat_crate.local>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YUn6u2kT
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B51C61655;
+	Mon, 30 Nov 2026 10:02:57 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B90503F86F;
+	Mon, 30 Nov 2026 10:02:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796061780; bh=LU++7KCXMX7VFufm81kC4yGU6LZDKRkMjOx/ydHAjwM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=YUn6u2kTP+jEgNktOwxkKkgJBW8oMxCk1ZToPKsq3xUnIyS4Cz/ly5Ab/Z6YTslrj
+	 mO4iYZLexCgSrcgx5rsE+3Ov5hj1VHhLF++vZN7gKToh50m/zympdxBxW3ccY/Z73A
+	 j1BT+OZHPGfZ7zh2fTKHGjfvWGavYhDugMoXUe8A=
+Date: Mon, 30 Nov 2026 18:02:52 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Arnd Bergmann <arnd@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, Arnd Bergmann <arnd@arndb.de>,
+	apais@microsoft.com,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>, hargar@linux.microsoft.com,
+	Joey Gouly <joey.gouly@arm.com>, Marc Zyngier <maz@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Navneet Singh <navneetsingh@microsoft.com>,
+	Oliver Upton <oupton@kernel.org>, rlmenge@gmail.com,
+	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Sven Schnelle <sven@linux.ibm.com>, Will Deacon <will@kernel.org>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Zhou Wang <wangzhou1@hisilicon.com>, kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] arm64: add HWCAP3_LS64_ACCDATA
+Message-ID: <aw26TP1HH-oo1kjf@arm.com>
+References: <20261126155339.1349218-1-arnd@kernel.org>
+ <20261126155339.1349218-3-arnd@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -88,77 +73,67 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126155339.1349218-3-arnd@kernel.org>
 
-On Fri, 20 Nov 2026 11:30:52 -0800, Borislav Petkov wrote:
-> On Wed, Nov 18, 2026 at 04:15:04PM -0800, Sean Christopherson wrote:
->> Ignore KVM-requested guest XFD updates if the kernel doesn't support XFD,
->
->> to allow an upcoming fix to modify xsave.header.xfeatures even when the
->> incoming XFD value is '0'.
->
-> Drop that. I agree with Dave and the sentiment to "not even go there" and
-> not support non-sensical configurations.
+On Thu, Nov 26, 2026 at 04:53:38PM +0100, Arnd Bergmann wrote:
+> diff --git a/Documentation/arch/arm64/elf_hwcaps.rst b/Documentation/arch/arm64/elf_hwcaps.rst
+> index f60ca5612daa..f63035696654 100644
+> --- a/Documentation/arch/arm64/elf_hwcaps.rst
+> +++ b/Documentation/arch/arm64/elf_hwcaps.rst
+> @@ -478,6 +478,13 @@ HWCAP3_SVE_LUT6
+>      Functionality implied by ID_AA64PFR0_EL1.SVE == 0b0001 and
+>      ID_AA64ISAR2_EL1.LUT == 0b0010.
+>  
+> +HWCAP3_LS64_ACCDATA
+> +    Functionality implied by ID_AA64ISAR1_EL1.LS64 >= 0b0011. Note that
+> +    the function of instruction st64bv0 requires support by CPU, system
+> +    and target (device) memory location and HWCAP3_LS64_ACCDATA implies
+> +    the support of CPU. User should only use st64bv0 on supported target
+> +    (device) memory location, otherwise fallback to the non-atomic
+> +    alternatives.
 
-Agreed, the real justification for bailing out early should be "allow
-XFD == 0 as that is anyway the initial value of fpstate->xfd, but detect
-XFD != 0 and WARN as that's a clear bug in KVM".
+Not sure where to document it but without a device and PASID the
+instruction will trigger SIGBUS. I'm not even sure the fallback to
+non-atomic alternatives is appropriate since user has no knowledge of
+PASIDs. Something like (feel free to reword):
 
-Then subsequent patches are free to do whatever they want.
+    Functionality implied by ID_AA64ISAR1_EL1.LS64 >= 0b0011. Note that
+    the function of instruction st64bv0 requires support by CPU, system
+    and target (device) memory location and HWCAP3_LS64_ACCDATA implies
+    the support of CPU only.
 
-> I appreciate your musings, Sean, but to me that commit message ended after the
-> first sentence. All is perfectly clear.
+    The kernel uses ACCDATA_EL1 to supply the Process Address Space ID
+    (PASID) of the calling process. The CPU replaces bits [31:0] of the
+    64-byte store data with this value. st64bv0 can only be used after a
+    device driver has bound the process address space to a device that
+    takes the PASID from the store payload. Otherwise, the instruction
+    raises SIGBUS with si_code == BUS_OBJERR.
 
-:)
+But a bit more below before deciding what this HWCAP means:
 
-Here is my take on both the patch and the commit message:
+> diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
+> index c88ea4b93138..dcbe024284e0 100644
+> --- a/arch/arm64/kernel/cpufeature.c
+> +++ b/arch/arm64/kernel/cpufeature.c
+> @@ -3223,6 +3223,7 @@ static const struct arm64_cpu_capabilities arm64_elf_hwcaps[] = {
+>  	HWCAP_CAP(ID_AA64ISAR1_EL1, DGH, IMP, CAP_HWCAP, KERNEL_HWCAP_DGH),
+>  	HWCAP_CAP(ID_AA64ISAR1_EL1, I8MM, IMP, CAP_HWCAP, KERNEL_HWCAP_I8MM),
+>  	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64, CAP_HWCAP, KERNEL_HWCAP_LS64),
+> +	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64_ACCDATA, CAP_HWCAP, KERNEL_HWCAP_LS64_ACCDATA),
 
------------------------ 8< -----------------
-From c720a41b6df014f95ef7246777db6f066d6396e3 Mon Sep 17 00:00:00 2001
-From: Sean Christopherson <seanjc@google.com>
-Date: Wed, 18 Nov 2026 16:15:04 -0800
-Subject: [PATCH 1/1] x86/fpu: Bail early from guest XFD update if XFD isn't supported
+This HWCAP is advertised even with CONFIG_IOMMU_SVA=n but in such
+configuration we'll get a SIGILL rather than SIGBUS since
+system_supports_ls64_accdata() is false. It feels a bit inconsistent:
+HWCAP_CAP() above suggests it's a CPU only feature but the behaviour,
+SIGBUS etc. depends on the kernel configuration.
 
-KVM generally allows userspace to set MSRs to their inactive values even
-if they aren't supported by the guest, as that simplifies userspace code
-noticeably, and XFD is no exception.  Arguably, it should then not try
-to update XFD in struct fpu_guest* if the kernel doesn't support XFD or
-even XSAVE.  However, fixing that flaw could potentially impact KVM's
-uABI; thus, simply ignore KVM-requested guest XFD updates if the kernel
-doesn't support XFD.
+We could make this a CPU feature only (irrespective of iommu) but then
+we'd need to inform the user somehow that PASIDs get passed to the
+device. The easiest is to add #ifdef around this with a dedicated
+CONFIG_ARM64_LS64_ACCDATA option which depends on IOMMU_SVA (same with
+system_supports_ls64_accdata()).
 
-The current code is subtly fine and does not corrupt guest_fpu->fpstate by
-interpreting it as an xstate structure; xsave.header.xfeatures is modified
-if and only if xfd != 0, which KVM does reject.  Still, returning early
-is clearer, provides fewer opportunities for bugs, and provides a place
-for WARNing in the indefensible case of xfd != 0.
-
-Cc: stable@vger.kernel.org
-Reported-by: Jim Mattson <jmattson@google.com>
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261119001506.64568-2-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
----
- arch/x86/kernel/fpu/core.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
-index 80a7f41cf3ad..2739264b9cf3 100644
---- a/arch/x86/kernel/fpu/core.c
-+++ b/arch/x86/kernel/fpu/core.c
-@@ -334,6 +334,11 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
- {
- 	struct fpstate *fpstate = guest_fpu->fpstate;
- 
-+	if (!cpu_feature_enabled(X86_FEATURE_XFD)) {
-+		WARN_ON_ONCE(xfd);
-+		return;
-+	}
-+
- 	fpregs_lock();
- 
- 	/*
 -- 
-2.56.1
-
+Catalin
