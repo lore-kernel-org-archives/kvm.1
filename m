@@ -1,81 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031833;
-	b=WAwg6/fXZbeJDdxl8EJMuM2duYxgcN20c/EqWAudL65Wn9jSuuRrsT3JS99pBYhlgk0j
-	 Q1aVYBmhX5C/vPj4q3LPs1uBP2mMqE2Mw5hZxiK6jc2e1QOnx4o7uHQVZIWndvCmBi29r
-	 g3GUakNw2H88iysJ2IF/mU/COzIMSRLRhhaxG7b2D0ycm/vVmx3ZiWY+FBOEbXfyvDEFQ
-	 FbFznB1Ar3KAl+4DVlV7QQcYM0N2DTJjk8htif85tLblIS+Ue9r/dht28PEMU3/7AzJ5j
-	 NCPQeWy95EwP1wd+j7uvRt2SZ4OuUNM1RuuysTOB/xPIW4Xw8ZLyJLyfGQ3UqsEAHMw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031833;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=W6KCEb4Dp8O2zvyr1SLmo5tSczdH9ywxVO00aCqfByw=;
-	b=5cM9nSN1O2kEx+SHNx4TxkNZ6qKu77NpodZFlzQl9LLLxzDxS7JI6r4pMkFlX/wgkvMH
-	 MygThk56qwOIgJadiz7ytwH5lx4m0lNgHKByu0UhG8HoplREOMfvV76942UODr+aZT6hS
-	 vHSGoWygs/t0Q/CDHcZHRKXd+Dm7Hm75yM6xSpK5PTm1RauQM4VPms5uxTiiAav0jRyoo
-	 uCGSnGV0IJePklrnlxEnNFx3G9RJuaMX+7La17unYaERzkYz6xdhAHn0FNxeVlM2UJuxS
-	 0LE/zfgNkazCCbwH2IRI9w32cLH3GYFKAZfsVFmTIj7OelpCfgmIR4s+SjJgQd36J+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="SkLixCb/";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796033580;
+	b=RbON4nf8MAkwl0YDzEV6yLv20RcqLnn1HoY42iVPmxuotO2POIZ8iGkkTAD4jQqU5mRH
+	 nnvViRnaQ7WFQ9mIpbe8sbFT7dbj/P+DvhUFIuC2x+LXGMfzXEAE81xJlaBV45fJknSr8
+	 qbUN/iZFb3sCNc1oxmpwt7wLR8tJUNgs3RsYokAU8dFFl6baPLWw+EqbHLZbHmSLq+YYR
+	 JBM/Lt1vMPNa7Rm50Qiipjwz8CMdvVaM1a6hmB9jYo0DEck6fZkEAbUXPNu5nuFdnsibz
+	 mCzuR5Vo2mWomVq3tepZMZxkDNJCsBPfXn6+yO+s+D06Htdd5s+k6l0i4h2oV6B8xpg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033580;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7wGgHWe1G5KYQqgO59D2L7UAHj+X3mampBiAjTkJxR4=;
+	b=vQSNXpLMw9CaPYSj+BqTcqnhhliFz0uugZ5DOgDivpt5VyydFQV0vQlHmLFrtyJ5qpg2
+	 nsf5vvEnZZwZZgVuZziN75VlAAU+c8/NiC/h1Ba1BB1jHNGVHcEA9ZvLBorp2pL+ggzRY
+	 gd7ASjKDR7zGbd73zCxnl24htsFOK9NP/XOGYmfwOz8k05lTqHjt+FyZBJMa5XeDuqDrd
+	 Em4f7Sg2hZWXncTWopshSYWmuQq2K9xgCbWIMlTc3t/FwGn3UwkNm5ufh9pfQrNUXYGIo
+	 YwPaHrY0dUaAUjKAzFOELb64wrkvAHy14cMwiPINUXok0JtbEuX6VIW0VmqHDFC3CkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="z/EWdXkj";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.50
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010050.outbound.protection.outlook.com [52.101.193.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24AC1606A31C;
-	Mon, 30 Nov 2026 09:43:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24AC1606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4EE1606A325
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 10:12:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4EE1606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=SkLixCb/
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YaVZ1538265;
-	Mon, 30 Nov 2026 09:43:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=W6KCEb
-	4Dp8O2zvyr1SLmo5tSczdH9ywxVO00aCqfByw=; b=SkLixCb/pd6+otU2fhq3v7
-	3J8DU1bFv6H4Q2R59usR0HTVuPMBgIxcD7etUwq3+JSRSR/yud7k8LZfG5LRFTrk
-	QunAPVQCETWYZd2XaI8MS48lvS6sZ5nz59ySb1p9F3QhC9fDxW7vOGwKcZAHrXSS
-	smnV0RsskIRRokByZwugw8Q/8uQDCTerw2MNKKSnml2TyCOIXjqo6b/6cxLBjgG/
-	iacSJnyIFWK9cXKd9p6bbbeN6mMyyGz9ajvsR0bAaVP7zXzDHmwh7RpMdO89s0ac
-	Gv4XLfBOjufC6xfN3gdfctlw5D4TInEBzgI2jthuMAf/K24BX6e35oYAE54Kcijw
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchewds-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 09:43:41 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YGHq1216034;
-	Mon, 30 Nov 2026 09:43:40 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8a9jvchm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 09:43:40 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AU9haEu48234770
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 09:43:36 GMT
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7DD2020043;
-	Mon, 30 Nov 2026 09:43:36 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 43E7A20040;
-	Mon, 30 Nov 2026 09:43:36 +0000 (GMT)
-Received: from [9.87.147.119] (unknown [9.87.147.119])
-	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 30 Nov 2026 09:43:36 +0000 (GMT)
-Message-ID: <801c4cd5-3b90-4a7b-9acd-64d0ef9ca574@linux.ibm.com>
-Date: Mon, 30 Nov 2026 10:43:35 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=z/EWdXkj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fU047MSJ6MW7W5bL1EdMw3zFPCJWunDjUwW2YAP5KRmDiD2oDbbNztJ/2R8BOLP8+9tG/7BYcdaXf68UdQAumM9XQ8dcDotcelMW03A4buqPlvNgz99RdPw46oMTlects5xpyVH2H0TOBrGaBjZ8ocfRiyrwQ47+UrXb6zKSGodUL+tNwAabNbnGNdZ+zIamuK4YL9l2G+lC85FkQMgfSI3GLrQ2VIk7lIvVO33wMv38W/5zOgDFfNjciLZpLN7HG1XywPWgyHmjIwgGh3Q4g7yu1/5i/iCOASgJmqV2gOsl/uISOxO3d10jsW5IE6CcxLXklMZ9YFT2cBRLzHpAVQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7wGgHWe1G5KYQqgO59D2L7UAHj+X3mampBiAjTkJxR4=;
+ b=Lh3KbnkJ66J8xPA3x9D0IQuyQFqvHnynZVagDK8iPmqC0sgXoByhGZ78rORYOPUXFNgBkIsy7NST7mgZzAIQesc2MIj2ZPF4N/Y00NFULGoajyJmOyZhTVW9DWVscBR3HJuMaKysvDjKXSLSTyoj6ZoZjVfOfG5iiDBrWMbBUWo00h+2fXQFWtcdHVNgUc/kzu853id6+EINT9km2/p61XcOChzKKXjl3L5chRKj3AwBygMopegE6YCZhE+jyoutJEkzM+UYVcIvCGELafaje5xdZBGMjWj1vgtVaTuGvZ9CZXjOB474QJzhcglGQb6LSojpmaLHpXjYnA2BaZ3xdA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=bull.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7wGgHWe1G5KYQqgO59D2L7UAHj+X3mampBiAjTkJxR4=;
+ b=z/EWdXkjXAZV2VqqzNpwc2B5CUYVY94Dzp4doIyPpxvS1yRzSmyFzcfdZ/X8sWLpm9r5AtdUldDvXr3pC5ZE/Wm3HD1rN8PRgzSPzeV9QJ/QFH4dR1z3Ugn0z83BiJ1cXtuD9QxdGpDV4U+OcpJuJlR9G1TVPldMlWf8HMtWHj0=
+Received: from PH0PR07CA0065.namprd07.prod.outlook.com (2603:10b6:510:f::10)
+ by LY0PR12MB967422.namprd12.prod.outlook.com (2603:10b6:408:3bc::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
+ 2026 10:12:55 +0000
+Received: from SN1PEPF000397AF.namprd05.prod.outlook.com
+ (2603:10b6:510:f:cafe::13) by PH0PR07CA0065.outlook.office365.com
+ (2603:10b6:510:f::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 10:12:55 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ SN1PEPF000397AF.mail.protection.outlook.com (10.167.248.53) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 10:12:54 +0000
+Received: from BLR-L1-SARUNKOD.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 04:12:49 -0600
+From: Sairaj Kodilkar <sarunkod@amd.com>
+To: =?UTF-8?q?Cl=C3=A9ment=20Mathieu--Drif?= <clement.mathieu--drif@bull.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>, Alejandro Jimenez
+	<alejandro.j.jimenez@oracle.com>, Ani Sinha <anisinha@redhat.com>, "Igor
+ Mammedov" <imammedo@redhat.com>, Jason Wang <jasowangio@gmail.com>, "Marcelo
+ Tosatti" <mtosatti@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, "Richard
+ Henderson" <richard.henderson@linaro.org>, Sairaj Kodilkar
+	<sarunkod@amd.com>, Yi Liu <yi.l.liu@intel.com>, <kvm@vger.kernel.org>,
+	<qemu-devel@nongnu.org>
+CC: <Vasant.Hegde@amd.com>, <Suravee.Suthikulpanit@amd.com>
+Subject: [PATCH 0/6] amd_iommu: Add support for multiple AMD vIOMMUs
+Date: Mon, 30 Nov 2026 15:42:31 +0530
+Message-ID: <20261130101237.1416-1-sarunkod@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -85,138 +110,166 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 06/12] KVM: s390: Fix soft-dirty handling in
- _gmap_link()
-To: Claudio Imbrenda <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, borntraeger@de.ibm.com, david@kernel.org,
-        nrb@linux.ibm.com, schlameuss@linux.ibm.com, gra@linux.ibm.com,
-        seiden@linux.ibm.com
-References: <20261127150411.221072-1-imbrenda@linux.ibm.com>
- <20261127150411.221072-7-imbrenda@linux.ibm.com>
-Content-Language: en-US
-From: Janosch Frank <frankja@linux.ibm.com>
-Autocrypt: addr=frankja@linux.ibm.com; keydata=
- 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
-In-Reply-To: <20261127150411.221072-7-imbrenda@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzOCBTYWx0ZWRfXxF1n12ut/ozF
- AWHo7KBAirkOzgMSuXtZA5tlubZy1clseFVp36Gr0FCY9emwS44Ivd8MDlfJFK2La8NFKy3u6Sw
- x3XoG+bDO4vk81JZG5wjydKsv73xrVludnTYuUxV1DFqptQWuxImDK+mnyeeWMOd6o6Myzfyzvn
- W6CZ/laIuNEccB07Awfc4AKdNrlmUZ99vHRBDDM3wIIfh+o4CG2FvUijScT7WFc88TQ3k3pZi7d
- n9FaOhjkTMtuVkT9J6z2v5bg8W1xkmTILBn7AfYNwqy7UH8qDLqvFNUEk7nXbLYfIm78KRGStgY
- 85rOdrftjjOslxYUp4naSejTES9KO9bSVAoD901mXepD5FbpPy4j/x7STnPnwCPpUqp9p4DBlVd
- ol1CJ2+PD16biZhHUIMFMO6pyGPlIL96ABIqCYcym+8+z7rMYvu3lMyXTHuPByp94c/EcoOXq9s
- JWC+Nq6HcyF+6cOJlNQ==
-X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b0d454d cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=tKhEPRw2z_HYBz24ayQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: 2xjArYX6c4ii3oxlK19p-qDSWzzRuiOZ
-X-Proofpoint-GUID: 2xjArYX6c4ii3oxlK19p-qDSWzzRuiOZ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzOCBTYWx0ZWRfX5HiY9tW8n53F
- gc+m9HgqnRTVo0ovUpx7Ous7AQZVwCFN1Nb60+YjEtfh30LqIUkK01PDJpOaWc6lu08Msmtwwa1
- yCxNx3qPC6vaknsDsyx3P1od9Kd1x54=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
- adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300038
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PEPF000397AF:EE_|LY0PR12MB967422:EE_
+X-MS-Office365-Filtering-Correlation-Id: 67485806-0530-4184-8e0d-08df4eca7ff8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|1800799024|23010399003|11063799006|6133799003|261009223027099003|18002099003|13003099007|921020|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	QtRNk+7yTvQvHDG/UwbKb1Z71IYYo2wdeOKjlq0qrlfyC0+2Xo0WXzFh6n0YD5JQh739GeNcU1DlVP9mcgctpwjQOdi+NWlfZ/So+GfDSVhePKbW9e5GWFXceS32Cgvk67AJWf2tBF8NYHTsozVkv0u+EzTBFYfTueskcnumHFlDh5tcp3ttW5m+dhnewJr98ETn/htwe23NscBhTKeyqyMkMd0PR6YXl1VrXIO05H66pFv62mgWNuH3bDXA30VTWUaZewTexDHR4DX+AIlvy65zE3N8pjXV1dbtHhZW80OxfbfFxLTSpZN2+je5Sr8mE+1rrwvd7NpDR8QHTtzkToKaJFUmX2T+6zEkpDQPpjkS5NHsaPivFgwnStbsHjVVdaoGi1+0VG5PnGCirXuIPD+IeXXq9gP1wT1v2F9Nn64yseI4CuUwTeaEDlMcKUw0huGXTu7ct/s20nXEA1wvP3OzZz7jQKJwlki46vulUzK21KIr7vgVgBI39nzUAFK44ZWr5sZ7dr18DY38vhJ1vz75/pwU/ROo8B5cMOsZn/RLf3dDuHLEHCau8ABV7oUoA10DuGcRAXtoDo7MchA55A/73zqlnVvNmABmp+dqeo0E2yX7TjOGd7DxQLVW/3LvjFwOmhOyIYFtTt6oe8sHLlxhS6Qb/Aw0VgLpdn7EYnGbGBsUPfotWhY9jp6ZPxyAFVzmQjz0HNv8RBjRdP+1SA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(18002099003)(13003099007)(921020)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	B97FXkwfCTGUswLqU2WFBLEFcZg9axhThU1O+bDkBkDDLxdJdOpe8oUmQM5LnkHSN8eg2CKGfcSXaUlZxQYYVf/1wjScNJR13SqjDezUy1yAz8v1S4LJ6fVwn9MaGtbhD6zQ7Nr7+NZ11DC1QbRLgwNvzdKF/eyoqORt4qBSgD3JcINwPlbLucD+x8cjAx3iFGKi/P8NcuhtV/zRCY/AF7rpniIOhbcz6uWx4M6lo4Fb8SRUKT0SWsoRdFzuNGatM5ulT1H8mSqxaNFkuQmRaMQtSDDeeJ7Kg45wHHs2p8Drw7KSKwkwLLlZBIRJWgJCSBHxhnBwOKhHsi4b2SHihKZgfbmlDKNtQeMSo0eXAwinFzDPHBG2mYNgHnCFc7Ops5BAgmSl0zNKRYXSELJAP98ji3FwppqvVB8U48DYXxQKb65NFyl7F8u1/sqDzu7X
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:12:54.6585
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 67485806-0530-4184-8e0d-08df4eca7ff8
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SN1PEPF000397AF.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB967422
 
-On 11/27/26 4:04 PM, Claudio Imbrenda wrote:
-> When resolving a fault in the slow path, via _gmap_link(), the
-> soft-dirty bit of the old entry is used for the new entry, overwriting
-> whatever value it had.
-> 
-> If the new entry would have set the soft-dirty bit, it is overwritten
-> with the old value, potentially losing the soft-dirty status.
-> 
-> Fix by ORing the soft-dirty bit in the new entries with the old one. This
-> way a soft-dirty entry stays soft-dirty, but a previously clean page
-> can become soft-dirty.
-> 
-> Also fix improper check of the old crste. Use crste_none() instead of
-> the improper open coded comparison to _CRSTE_EMPTY(oldval.h.tt).
-> 
-> Fixes: 94fd9b16cc67 ("KVM: s390: KVM page table management functions: lifecycle management")
-> Fixes: 45921d0212d4 ("KVM: s390: Fix gmap_link()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Overview
+--------
+This series lets a guest have more than one AMD vIOMMU. Each vIOMMU takes
+care of the devices under its own PCIe root bus (pcie.0 or a pxb-pcie).
+It builds on the root-bus series [1], which allows an AMD vIOMMU to sit
+on a root bus other than pcie.0.
 
-Reviewed-by: Janosch Frank <frankja@linux.ibm.com>
+Motivation
+----------
+With the upcoming hardware-accelerated vIOMMU, each guest vIOMMU is tied
+to one host IOMMU through that host IOMMU's VFMMIO region. Because of
+this, VFIO devices that sit behind different host IOMMUs cannot share a
+single guest vIOMMU. If a guest gets passthrough devices from more than
+one host IOMMU, it needs one vIOMMU for each of them.
 
-> ---
->   arch/s390/kvm/gmap/gmap.c | 6 +++---
->   1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/s390/kvm/gmap/gmap.c b/arch/s390/kvm/gmap/gmap.c
-> index c7af1ad9f7c1..31669a5c51cc 100644
-> --- a/arch/s390/kvm/gmap/gmap.c
-> +++ b/arch/s390/kvm/gmap/gmap.c
-> @@ -825,7 +825,7 @@ static int _gmap_link(struct kvm_s390_mmu_cache *mc, struct gmap *gmap, int leve
->   		pgste = pgste_get_lock(f->ptep);
->   		oldpte = *f->ptep;
->   		newpte = _pte(f->pfn, f->writable, f->write_attempt | oldpte.s.d, !f->page);
-> -		newpte.s.sd = oldpte.s.sd;
-> +		newpte.s.sd |= oldpte.s.sd;
->   		oldpte.s.sd = 0;
->   		if (oldpte.val == _PTE_EMPTY.val || oldpte.h.pfra == f->pfn) {
->   			pgste = gmap_ptep_xchg(gmap, f->ptep, newpte, pgste, f->gfn);
-> @@ -841,8 +841,8 @@ static int _gmap_link(struct kvm_s390_mmu_cache *mc, struct gmap *gmap, int leve
->   			newval = _crste_fc1(f->pfn, oldval.h.tt, f->writable,
->   					    f->write_attempt | oldval.s.fc1.d);
->   			newval.s.fc1.s = !f->page;
-> -			newval.s.fc1.sd = oldval.s.fc1.sd;
-> -			if (oldval.val != _CRSTE_EMPTY(oldval.h.tt).val &&
-> +			newval.s.fc1.sd |= oldval.s.fc1.sd;
-> +			if (!crste_none(oldval) &&
->   			    crste_origin_large(oldval) != crste_origin_large(newval))
->   				return -EAGAIN;
->   			f->crste_region3 = is_pud(newval);
+Solution
+--------
+1. Track all vIOMMUs in a list in the PC machine, in creation order.
+2. Build one IVHD per AMD vIOMMU. Its device entries are the devices under
+   that vIOMMU's root bus; a child bus served by another vIOMMU is skipped,
+   so IVHDs never overlap.
+3. Give each vIOMMU its own 16 KiB MMIO window starting at 0xfed80000,
+   indexed by creation order. At most 8 vIOMMUs are allowed, so the windows
+   stay below smram-open-high at 0xfeda0000.
+4. Track the IOMMU that the IOAPIC is bound to, and register the KVM IEC
+   notifier on every vIOMMU instead of only the first one.
+5. Allow multiple AMD vIOMMUs in pc_iommu_pre_plug(). They cannot be mixed
+   with Intel or virtio IOMMUs.
+
+Every amd-iommu in a multi-vIOMMU configuration must use 'pci-id' to name
+its AMDVI-PCI device, and each must be on a different root bus.
+
+Command-line
+------------
+qemu-system-x86_64 \
+-enable-kvm -m 10G -smp 8  \
+-netdev user,id=USER0,hostfwd=tcp::3333-:22 \
+-netdev user,id=USER1 \
+-cpu EPYC-Genoa,x2apic=on,kvm-msi-ext-dest-id=on,+kvm-pv-unhalt,kvm-pv-tlb-flush,kvm-pv-ipi,kvm-pv-sched-yield  \
+-machine q35,kernel_irqchip=split \
+-global kvm-pit.lost_tick_policy=discard \
+-nographic \
+-kernel <vmlinuz> \
+-initrd <initrd.img> \
+-blockdev node-name=drive0,driver=qcow2,file.driver=file,file.filename=<IMG> \
+-device virtio-blk-pci,num-queues=8,drive=drive0 \
+-device pxb-pcie,id=pcie.1,bus=pcie.0,bus_nr=0x40 \
+-device pcie-root-port,id=rp1.1,bus=pcie.1,chassis=1,slot=1 \
+-device pcie-root-port,id=rp1.2,bus=pcie.1,chassis=2,slot=1 \
+-device AMDVI-PCI,id=iommupci0,bus=rp1.1 \
+-device amd-iommu,intremap=on,dma-remap=on,intremap=off,xtsup=off,pci-id=iommupci0 \
+-device virtio-net-pci,id=vnet0,iommu_platform=on,disable-legacy=on,romfile=,netdev=USER0,bus=rp1.2 \
+-device pxb-pcie,id=pcie.2,bus=pcie.0,bus_nr=0x50 \
+-device pcie-root-port,id=rp2.1,bus=pcie.2,chassis=3,slot=1 \
+-device pcie-root-port,id=rp2.2,bus=pcie.2,chassis=4,slot=1 \
+-device AMDVI-PCI,id=iommupci1,bus=rp2.1 \
+-device amd-iommu,intremap=on,dma-remap=on,intremap=off,xtsup=off,pci-id=iommupci1 \
+-device virtio-net-pci,id=vnet1,iommu_platform=on,disable-legacy=on,romfile=,netdev=USER1,bus=rp2.2
+
+Examples
+--------
+Example1, For below PCI configuration AMD IOMMU 1 will serve all the devices
+under pxb-pci1 and AMD IOMMU 2 will serve all the devices under pxb-pci2.
+
+pcie.0 -+- pxb-pci1 -+- pcie-root-port1.1 --- AMD IOMMU 1
+        |            +- pcie-root-port2.1 --- Device1
+        |            \- pcie-root-port3.1 --- Device2
+        \- pxb-pci2 -+- pcie-root-port2.1 --- AMD IOMMU 2
+                     +- pcie-root-port2.2 --- Device3
+                     \- pcie-root-port2.3 --- Device4
+
+Example2, For below PCI configuration, AMD IOMMU 3 will only serve Device5 and
+Device6 and devices under pxb-pci buses will be served by IOMMUs of respective
+buses.
+
+pcie.0 -+- pxb-pci1 -+- pcie-root-port1.1 --- AMD IOMMU 1
+        |            +- pcie-root-port2.1 --- Device1
+        |            \- pcie-root-port3.1 --- Device2
+        +- pxb-pci2 -+- pcie-root-port2.1 --- AMD IOMMU 2
+        |            +- pcie-root-port2.2 --- Device3
+        |            \- pcie-root-port2.3 --- Device4
+        +--- AMD IOMMU 3
+        +--- Device5
+        \--- Device6
+
+Example3, The below PCI configuration is invalid since both IOMMUs share same
+root bus i.e. pxb-pci1.
+
+[A] pcie.0 -+- pxb-pci1 -+- pcie-root-port1 --- AMD IOMMU 1
+                         +- pcie-root-port2 --- AMD IOMMU 2
+                         +- pcie-root-port3 --- Device2
+                         \- pcie-root-port4 --- Device3
+
+[B] amd-iommu devices with and without 'pci-id' mixed.
+[C] More than 8 amd-iommu devices.
+[D] amd-iommu mixed with intel-iommu or virtio-iommu.
+
+---
+Patches are based on top of 9cda597a1a39 and patch [1]
+
+[1] https://lore.kernel.org/all/20261116134209.30331-1-sarunkod@amd.com/
+---
+
+Sairaj Kodilkar (6):
+  hw/i386: Track the IOMMU to which IOAPIC is attached
+  i386/kvm: x86_iommu: Introduce per-iommu notify_list_inited flag
+  acpi-build: i386/pc: Track vIOMMUs in a list
+  amd_iommu: acpi-build: Add support for multiple AMD-IOMMUs
+  amd_iommu: Introduce AMDIVRSInfo for shared IVRS construction
+  x86-iommu: Allow multiple AMD vIOMMU devices
+
+ hw/i386/acpi-build.c        | 209 ++++++++++++++++++++----------------
+ hw/i386/amd_iommu-stub.c    |  26 -----
+ hw/i386/amd_iommu.c         |  76 ++++++++++---
+ hw/i386/amd_iommu.h         |  15 ++-
+ hw/i386/intel_iommu.c       |   1 +
+ hw/i386/meson.build         |   3 +-
+ hw/i386/pc.c                |  36 +++++--
+ hw/i386/x86-iommu-stub.c    |   5 -
+ hw/i386/x86-iommu.c         |  16 +--
+ hw/intc/ioapic.c            |  18 ++--
+ include/hw/i386/pc.h        |   9 +-
+ include/hw/i386/x86-iommu.h |   8 +-
+ include/hw/i386/x86.h       |   4 +
+ target/i386/kvm/kvm.c       |  19 ++--
+ 14 files changed, 252 insertions(+), 193 deletions(-)
+ delete mode 100644 hw/i386/amd_iommu-stub.c
+
+
+-- 
+2.34.1
 
