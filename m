@@ -1,108 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.68
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796033890;
-	b=sIafipiUqzP3iX6Me1r1YLiLfFLW5oM/EkfAWR4dbAIi1RmuQCrc4QP2q1doQ0b+QyJi
-	 f4qR9dZABSSutLGh5SiMsf+LGLiCdz4BIWUzTR6I61iASAz8mYDknc7aRuP602EnIOUz6
-	 ZtQKD5k6NkdgObjRrnsdgeJQ2oIpweXfBPUuqMRjP5NAJlqwbev+Gq8dIN2H8iWMPQut8
-	 3ToXU/schyfIsqA4Zo/dZWzSEEvQZOjUcLCGI7yHjciMo5jzIj9N8YPORaBF+C42C47L3
-	 7prhQ/nZ9xcu708CZB9GWL+XK5N4ak+TmytGnAPzz5hO381iLR2MSS73XLRoHtmAoFA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033890;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=noisuYUgb3VP+4h3nMxsoYxrfbo2w4YtIr0J8rg+3so=;
-	b=S5uPf+XgLIySHySzX3fBAZwTzpQ/oHrYomVnPl3CuExXjHDZyYMRUVOBWaBpq6Mi3Qkm
-	 dCq44G0M0N6EsSSB94NN7Iq2SH9XLak4bk5xWLD6/P6aav23kiZps3qb9KZIRm1hcfJnB
-	 etkfNvSDhObSFkAgFq6ZyDU02nnmSDjmV0Oq+zwvEEsGrGNtfIC2Y9aBG1hjW09MwnxSl
-	 1INFR1ZlQNkc9LvK78XyTQVCCy7Yz3rHhylUfgbiT8rdFEJ0fLvI2FJQeVg50+nyGLFxA
-	 TNnh75jnggqDQrt8JXcwQuoBs7uw1MFzJdkv7HYWffHsfCXnT3sILzJPiI0jKFeKIpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Bsl4ThuZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.68
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012068.outbound.protection.outlook.com [40.107.209.68])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796034483;
+	b=bdiMtr7gv/3e5WFdTrH657xWoIxNljFK3w8mANKbfYeNxKCRwDvVJlNWdpzuyFB3wVAH
+	 eU9yKCCL3Nlvy1o4ynT/Gsm2X6Hd3Ze9XTmEhqL8UxaNMO8EfV/a5kFiqiqfjfVIOswSV
+	 WFrr62HaDGtKGkpgVtwkVu15Av7qfuqEWZ6jEu6adeQUu6pUzq7NP/ADHyp1fzRwU1yM/
+	 sObWU4K9ss/0QW4l42uO78TO3sw1v2uz8KOHgblogRdbu2/84VUaZin4xr4CAkR4Ne+aM
+	 6g6q/ius2K2Of+c6IU6s4UD2L2w1ZrbG8vSDZGI9NynB65J3r92wlJKOEEl2xlpoeyA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796034483;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=TcEj3MqMOySj87Xob/4PJUtRcgJgRPcJdPlNYEwTrig=;
+	b=faOHQ9qv1SZOvwstgIQIRbzJ7nKPmFWpVUCX/0Q4i9aalzt+k4HevU6wuO+R4qrIs4b3
+	 518sIAF8rlFacm0Egb/5F3dH2211Epi0yeeBrNlpN3RwDjNmi6cUV+R/fzaHn0FTLjiQ+
+	 8cNVlFbDor71Nu5ZMhLnsTi6rnVnT5jc7bFi5m0jF28cCcWJuLkIU3a0LQ1bYQTAp0f9n
+	 tpLQvufIf8M50yK24ilJLa3A7Qa+NdQtYRlu6AXWmop0mJ7B7zIGoudvxL+6iRUvkjuyl
+	 drJ9pQs64RoxRyQLVSbeja0Q37nAecTzdLpr2tA3GMWzmBq5zBJ9U6aUDhsJ2ivzkdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k05sNUeh;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F4D606A691
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 10:18:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02F4D606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C60606A31C;
+	Mon, 30 Nov 2026 10:27:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13C60606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Bsl4ThuZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Dk16lAHQF7xK730117aZn7r4hQNFCDgP9lpz7tSAS8hAXUD8vjFQl3Ue1eqkrx9WPOwDFLv7sggXj4hP3/WJD+wC16KlYfBzMvCOMtwv3xT9339xNBgWtuFcxS+dwOKqEFsbPIIql7CjWUihUe/Dxq9l0H0hs7d4QX3E1dUkIy1N8HHG+Bmp2aG5XLmoeCvezLZWvueQshBS0mf/fPENT8qycjf7l49HX9M54xMOmEYTLH4QTWXVVwBOTRcZqxNNKhZ1w9pP2nVoOSY8iosNFQXYbXGnvUHuBqDtEVrBiPQABexY59IVdDd1JFEziVVCk8+OvEbNorI4K73xWxkwUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=noisuYUgb3VP+4h3nMxsoYxrfbo2w4YtIr0J8rg+3so=;
- b=ZFU71iXS8PiOIZrkx+5K+RvS0hVPKkVUMKgHrcS2ojdnGWNNDgHMcuECP7GqxnGyFpgbXh46t921X+htxmwoEZukkFrGPoeCk5RIpyBMaKE5iPLTpwzb5NYLp5MplpIB9jjL9ugo+KnXFaNN3rUz9chJ0PS8iMmQc2NYCSmtAnN0/t0mDGJlSZieG50GaGYmm9Ozpk0rzS2iHnqzbt3CwIDwtnMErsE+3L+4WuQOPDlT6LUmPgDROpNE1fFTd8vWWGrpHsMkdOIIuh1+m3Mkm+QOWaie1IsQHz7CXIdmAjiijiFPcfB1GlfHHrnDbaZbJ+iCsP3LO3BqT3rDQApBZw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=bull.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=noisuYUgb3VP+4h3nMxsoYxrfbo2w4YtIr0J8rg+3so=;
- b=Bsl4ThuZwzSgGAGfCgMEJuptVFgDVAlu7ecI+SkK7W9s+FisFcF0jz54Gk2cv2qQ+ApKlSYCCnXzjE/mBcE/vtpobgc8z6TiScJQ5son25DmEES4CutcH7BANgSYdYkrXf2omoyI470mSgHJKK2nNbnlY2Knt5d9Ov2h6eSxLdE=
-Received: from SJ0PR03CA0270.namprd03.prod.outlook.com (2603:10b6:a03:3a0::35)
- by PH7PR12MB9075.namprd12.prod.outlook.com (2603:10b6:510:2f0::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 10:18:05 +0000
-Received: from SJ1PEPF00002320.namprd03.prod.outlook.com
- (2603:10b6:a03:3a0:cafe::7c) by SJ0PR03CA0270.outlook.office365.com
- (2603:10b6:a03:3a0::35) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 10:18:05 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ1PEPF00002320.mail.protection.outlook.com (10.167.242.86) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 10:18:04 +0000
-Received: from BLR-L1-SARUNKOD.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 04:18:00 -0600
-From: Sairaj Kodilkar <sarunkod@amd.com>
-To: =?UTF-8?q?Cl=C3=A9ment=20Mathieu--Drif?= <clement.mathieu--drif@bull.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>, Alejandro Jimenez
-	<alejandro.j.jimenez@oracle.com>, Ani Sinha <anisinha@redhat.com>, "Igor
- Mammedov" <imammedo@redhat.com>, Jason Wang <jasowangio@gmail.com>, "Marcelo
- Tosatti" <mtosatti@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, "Richard
- Henderson" <richard.henderson@linaro.org>, Sairaj Kodilkar
-	<sarunkod@amd.com>, Yi Liu <yi.l.liu@intel.com>, <kvm@vger.kernel.org>,
-	<qemu-devel@nongnu.org>
-CC: <Vasant.Hegde@amd.com>, <Suravee.Suthikulpanit@amd.com>
-Subject: [PATCH 6/6] x86-iommu: Allow multiple AMD vIOMMU devices
-Date: Mon, 30 Nov 2026 15:42:37 +0530
-Message-ID: <20261130101237.1416-7-sarunkod@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130101237.1416-1-sarunkod@amd.com>
-References: <20261130101237.1416-1-sarunkod@amd.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k05sNUeh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Tc
+	Ej3MqMOySj87Xob/4PJUtRcgJgRPcJdPlNYEwTrig=; b=k05sNUeh9DbSRCe4oF
+	5xcGJqc0bdMnE8Ul0+WrOpmpOwfNDjj8Z3Q9vtVFHrlJ23zcH/M2wRqVWTgO47a3
+	vP7wRcUEX1tkOyB9KzsgBUBMEfgzX5ScY6VkHxmTGJMA10BaNEIPI/GDQUhhMawG
+	D2VE1ldBNhXvFwQCACap9721M=
+Received: from ubuntu (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3h05kTw1rq4wzLA--.30825S2;
+	Mon, 30 Nov 2026 18:26:52 +0800 (CST)
+From: Can Qi <qican5708@163.com>
+To: anup@brainfault.org
+Cc: atish.patra@linux.dev,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	kvm-riscv@lists.infradead.org,
+	kvm@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4] KVM: riscv: Allow rescheduling during G-stage range unmap
+Date: Mon, 30 Nov 2026 18:26:44 +0800
+Message-ID: <20261130102644.928941-1-qican5708@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAAhSdy0uDmEQ+id-qb+FL3_45RNxGno0FuuZohKN=CKyxQVtuw@mail.gmail.com>
+References: <CAAhSdy0uDmEQ+id-qb+FL3_45RNxGno0FuuZohKN=CKyxQVtuw@mail.gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -113,79 +70,432 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF00002320:EE_|PH7PR12MB9075:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5f3be912-e85e-4884-f66c-08df4ecb38f2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|82310400026|36860700016|376014|7416014|23010399003|18002099003|22082099003|921020|10067099003|11063799006|56012099006|261028144727099003|261102123227099003|261022113327099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info:
-	uTSCM5lJdFb33NTBmDi9wosEOVmkn8HmjG3muLNC1AMxGeGmo84K0bS1rnXgjXvH1TUWB+n1tYyhHUqB+717FQasqYcfOHnOhHrwuEVCU73c5alytMmE1wtShTE9LIwONGM01xn55NCcPKop4YjClfZtVn3XDZHMEP2gr+yqkmzB+ft5T93KuKZWAmzjTJCKuCnD5XX3RFdiHz9xtyHGnFsaM98Fc2hf11aAc3iE1MRbTDczdPG9BIzrF7E2QS8//hvp9EG5h+8OFbZfo4MoS4viSnyBdTMzWPAMjEqbTaJxGnARccgLcLr9Xt4lxnbpRFsqmjx4F+f4s0lXYfacgolCQwleFIBa+R0BD0u4gOcmSV1RR2ZeNm6v9kxDcbPpPu+fWk25rI1C0M30Rh/W+kCFAPRLIhNtSCp6smM7iOHgoVH8FuZ8HQhS1DwkF7WKYGAbJf4MyQ1N3Tq2RgpIvoTCZ/m4hh2wozI6AS/5TylUfjYBvW7fd+GNckjpPYSiijJXKswqyvbbdX3xVj/pb8eCULTg8uAyjNBW2IQxpoPtt8hcS7jduoCKhivvw8G4a3nuXYpVvbvAewsZ4Iqa8lVKgK+kU7+m/L109Bal+ToNsIK7Zmbro9t9sdDw1BMCDDNAulEKBGaBFGLTSX8oV3Ep3xlicW6PfgjLYsREYTq6+xUTxX/i2vUPzDIKLn7JAf1UQ27r4kPnPiDqZJ0izi9gMR3ayzuszWEqoqvCYQ0jGcDMjn/zQjL8fnYpi3wk
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(36860700016)(376014)(7416014)(23010399003)(18002099003)(22082099003)(921020)(10067099003)(11063799006)(56012099006)(261028144727099003)(261102123227099003)(261022113327099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	Fcy3RE8woMuvs7FmKw5RzyaFx8/ZV5+99GjAoEYUqiTiu1lAONh/yXjgX6h+eyM33WcGkDuBeLcUFf6MGteW61+1x7E111P4BkFNCef41aWsDU56DmQoTuEV6J1mtDj1IKcmpjvLtbCFZYqpSXDhZ48SEImo0bf4NjfuiAxr3wXy1s90aLK9gDuvJA5eiFASYGkv4Y1V2EvDwYGr39Bo9LWAvP/bVD2Q3EJI1Ii/OAdt6puqqg3KvhKsIA9psAm3VexJpUVNQr2qNOAQ5p/PS4EcXqYhjtu8Sstfj970D8VntzJ13OXvT4YNkj1J9njIIzqaK2AaKik8/G7Um187xpLxJftzd7BKbvRSWecqUlMh2aWaGzUNZ2vN+Ox/hl/3Ngc0IE50sP4m4q3sTteA3xr7bJoVZghEA7DVMnsaOV0GjdMss8JPSRGgiV2efx5W
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:18:04.9406
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5f3be912-e85e-4884-f66c-08df4ecb38f2
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF00002320.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB9075
+X-CM-TRANSID:_____wD3h05kTw1rq4wzLA--.30825S2
+X-Coremail-Antispam: 1Uf129KBjvAXoW3Kw4UGF15WFW5Jr4DtF1kXwb_yoW8XF13Ao
+	W0yw4rWF48ury0kFy2yw17tFyjqFWvkrW3WF15XFWYgry2q348ZryjkrZ8Ja47Wr1UuFyf
+	ZFWSqry7XF1rGasrn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUFdb8UUUUU
+X-CM-SenderInfo: ptlft0avxqmqqrwthudrp/xtbC8AwNymsNT2xadAAA3Q
 
-pc_iommu_pre_plug() used to reject any second vIOMMU unconditionally.
-Relax that for TYPE_AMD_IOMMU_DEVICE so several AMD IOMMU instances can
-be plugged into the machine.
+Removing a populated memslot can require walking a large G-stage range
+while holding mmu_lock. Allow this path to use the existing write-lock
+reschedule helper.
 
-The check looks at the first vIOMMU as well as the new one, so an AMD
-IOMMU cannot be combined with an Intel or virtio IOMMU in either order.
-Intel and virtio vIOMMUs are still limited to a single instance.
+Take the shared root snapshot under mmu_lock for lock-based walkers.
+Lockless aging continues to take its snapshot under RCU. Verify the
+root before walking again after dropping the lock.
 
-Signed-off-by: Sairaj Kodilkar <sarunkod@amd.com>
+Flush pending invalidations before yielding so that a concurrent
+invalidator cannot miss PTEs cleared by the current walker. Return the
+length of the remaining range that needs a flush so the memslot and
+MMU notifier paths flush only that range under mmu_lock.
+
+Keep the recursive teardown and RCU freeing of page tables. Request
+the full VM flush before dropping mmu_lock on root detach so another
+invalidator cannot return early after observing a detached root.
+
+Codex assisted with implementation and validation. Sashiko identified
+the redundant final range flush during review.
+
+Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Can Qi <qican5708@163.com>
 ---
- hw/i386/pc.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Changes in v4
 
-diff --git a/hw/i386/pc.c b/hw/i386/pc.c
-index 1b1101af0c79..21135f984e8c 100644
---- a/hw/i386/pc.c
-+++ b/hw/i386/pc.c
-@@ -56,6 +56,7 @@
- #include "hw/cxl/cxl_host.h"
- #include "hw/usb/usb.h"
- #include "hw/i386/intel_iommu.h"
-+#include "amd_iommu.h"
- #include "hw/net/ne2000-isa.h"
- #include "hw/virtio/virtio-iommu.h"
- #include "hw/virtio/virtio-md-pci.h"
-@@ -1321,11 +1322,14 @@ static void pc_sp_mem_plug(const HotplugHandler *hotplug_dev,
- static void pc_iommu_pre_plug(PCMachineState *pcms, DeviceState *dev,
-                               Error **errp)
+- Rebase onto the RISC-V KVM queue at Anup's request.
+- Keep lockless aging under RCU and preserve recursive G-stage
+  teardown and deferred page-table freeing. Limit the new
+  rescheduling to memslot range unmap. The existing MMU notifier
+  reschedule path now flushes pending invalidations before yielding.
+- Drop the split page cache change because the queue already frees
+  the cache in kvm_arch_destroy_vm().
+
+Changes in v3
+
+- Flush only the unflushed tail in the memslot and MMU notifier paths.
+
+Changes in v2
+
+- Skip a final range flush when there are no pending invalidations.
+
+Testing
+
+- Cross-built RV64 vmlinux, Image and modules.
+- QEMU 10.0.0 with two CPUs passed guest_print_test,
+  memslot_modification_stress_test and dirty_log_test, also with
+  lockdep enabled. An MMU stress run with lockdep and a competing
+  CPU-bound task timed out.
+- mmu_stress_test -c 2 -m 2 -s 1 passed with lockdep disabled
+  and without the competing task.
+- The trace showed a final memslot flush of 185558 pages out of
+  262144 after yielding.
+- The trace showed a final MMU notifier flush of 68495 pages out of
+  131072 after yielding.
+
+ arch/riscv/include/asm/kvm_gstage.h | 18 ++++--
+ arch/riscv/kvm/gstage.c             | 35 +++++++---
+ arch/riscv/kvm/mmu.c                | 99 ++++++++++++++---------------
+ 3 files changed, 88 insertions(+), 64 deletions(-)
+
+diff --git a/arch/riscv/include/asm/kvm_gstage.h b/arch/riscv/include/asm/kvm_gstage.h
+index bff1c3812..07e3a8c86 100644
+--- a/arch/riscv/include/asm/kvm_gstage.h
++++ b/arch/riscv/include/asm/kvm_gstage.h
+@@ -80,8 +80,9 @@ enum kvm_riscv_gstage_op {
+ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
+ 			     pte_t *ptep, u32 ptep_level, enum kvm_riscv_gstage_op op);
+ 
+-bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
+-				  gpa_t start, gpa_t size, bool may_block);
++/* Return the number of trailing pages to flush, or zero if none remain. */
++u64 kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
++				 gpa_t start, gpa_t size, bool may_block);
+ 
+ bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage);
+ 
+@@ -111,13 +112,22 @@ static inline unsigned long kvm_riscv_gstage_mode(unsigned long pgd_levels)
+ 	}
+ }
+ 
+-static inline void kvm_riscv_gstage_init(struct kvm_gstage *gstage, struct kvm *kvm)
++/* Protect the shared page tables with mmu_lock or RCU for lockless aging. */
++static inline bool kvm_riscv_gstage_init(struct kvm_gstage *gstage, struct kvm *kvm)
  {
-+    PCIOMMUEntry *first = QTAILQ_FIRST(&pcms->iommus);
-     PCIOMMUEntry *entry;
++	RCU_LOCKDEP_WARN(!lockdep_is_held(&kvm->mmu_lock) && !rcu_read_lock_held(),
++			 "G-stage walk without mmu_lock or RCU");
++
++	gstage->pgd = READ_ONCE(kvm->arch.pgd);
++	if (!gstage->pgd)
++		return false;
++
+ 	gstage->kvm = kvm;
+ 	gstage->flags = 0;
+ 	gstage->vmid = READ_ONCE(kvm->arch.vmid.vmid);
+-	gstage->pgd = READ_ONCE(kvm->arch.pgd);
+ 	gstage->pgd_levels = kvm->arch.pgd_levels;
++
++	return true;
+ }
  
--    if (!QTAILQ_EMPTY(&pcms->iommus)) {
--        error_setg(errp, "QEMU does not support multiple vIOMMUs "
--                   "for x86 yet.");
-+    if (first &&
-+        !(object_dynamic_cast(OBJECT(dev), TYPE_AMD_IOMMU_DEVICE) &&
-+          object_dynamic_cast(OBJECT(first->dev), TYPE_AMD_IOMMU_DEVICE))) {
-+        error_setg(errp, "QEMU supports multiple vIOMMUs for x86 only with "
-+                   "AMD IOMMU, and they cannot be mixed with other types");
-         return;
-     }
+ #endif
+diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+index 66e25b6b4..d200eacda 100644
+--- a/arch/riscv/kvm/gstage.c
++++ b/arch/riscv/kvm/gstage.c
+@@ -440,8 +440,8 @@ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
+ 	return flush;
+ }
  
+-bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
+-				  gpa_t start, gpa_t size, bool may_block)
++u64 kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
++				 gpa_t start, gpa_t size, bool may_block)
+ {
+ 	int ret;
+ 	pte_t *ptep;
+@@ -449,9 +449,19 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
+ 	bool found_leaf;
+ 	unsigned long page_size;
+ 	gpa_t addr = start, end = start + size;
+-	bool flush = false;
++	gfn_t last_flush_gfn = start >> PAGE_SHIFT;
++	bool pending_flush = false;
++
++	if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL))
++		lockdep_assert_held_write(&gstage->kvm->mmu_lock);
+ 
+ 	while (addr < end) {
++		/* A concurrent teardown may have freed the root while unlocked. */
++		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) &&
++		    (!gstage->kvm->arch.pgd ||
++		     gstage->pgd != gstage->kvm->arch.pgd))
++			break;
++
+ 		found_leaf = kvm_riscv_gstage_get_leaf(gstage, addr, &ptep, &ptep_level);
+ 		ret = gstage_level_to_page_size(gstage, ptep_level, &page_size);
+ 		if (ret)
+@@ -460,10 +470,10 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
+ 		if (!found_leaf) {
+ 			addr = ALIGN(addr + 1, page_size);
+ 		} else {
+-			if (!(addr & (page_size - 1)) && ((end - addr) >= page_size))
+-				flush |= kvm_riscv_gstage_op_pte(gstage, addr, ptep,
++			if (!(addr & (page_size - 1)) && ((end - addr) >= page_size)) {
++				pending_flush |= kvm_riscv_gstage_op_pte(gstage, addr, ptep,
+ 								 ptep_level, GSTAGE_OP_CLEAR);
+-			else {
++			} else {
+ 				WARN_ONCE(1, "Skip unmap range addr: %#llx, end: %#llx, page_size: %#lx\n",
+ 						addr, end, page_size);
+ 			}
+@@ -474,12 +484,21 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
+ 		/*
+ 		 * If the range is too large, release the kvm->mmu_lock
+ 		 * to prevent starvation and lockup detector warnings.
++		 * Flush first so another invalidator cannot miss cleared PTEs.
+ 		 */
+-		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < end)
++		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < end &&
++		    (need_resched() || rwlock_needbreak(&gstage->kvm->mmu_lock))) {
++			if (pending_flush) {
++				kvm_flush_remote_tlbs_range(gstage->kvm, last_flush_gfn,
++							    (addr >> PAGE_SHIFT) - last_flush_gfn);
++				pending_flush = false;
++			}
++			last_flush_gfn = addr >> PAGE_SHIFT;
+ 			cond_resched_rwlock_write(&gstage->kvm->mmu_lock);
++		}
+ 	}
+ 
+-	return flush;
++	return pending_flush ? (end >> PAGE_SHIFT) - last_flush_gfn : 0;
+ }
+ 
+ /*
+diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+index dee36dc77..31eb667ea 100644
+--- a/arch/riscv/kvm/mmu.c
++++ b/arch/riscv/kvm/mmu.c
+@@ -26,12 +26,11 @@ static void mmu_wp_memory_region(struct kvm *kvm, int slot)
+ 	phys_addr_t start = memslot->base_gfn << PAGE_SHIFT;
+ 	phys_addr_t end = (memslot->base_gfn + memslot->npages) << PAGE_SHIFT;
+ 	struct kvm_gstage gstage;
+-	bool flush;
+-
+-	kvm_riscv_gstage_init(&gstage, kvm);
++	bool flush = false;
+ 
+ 	write_lock(&kvm->mmu_lock);
+-	flush = kvm_riscv_gstage_wp_range(&gstage, start, end);
++	if (kvm_riscv_gstage_init(&gstage, kvm))
++		flush = kvm_riscv_gstage_wp_range(&gstage, start, end);
+ 	write_unlock(&kvm->mmu_lock);
+ 	if (flush)
+ 		kvm_flush_remote_tlbs_memslot(kvm, memslot);
+@@ -44,7 +43,7 @@ int kvm_riscv_mmu_ioremap(struct kvm *kvm, gpa_t gpa, phys_addr_t hpa,
+ 	pgprot_t prot;
+ 	unsigned long pfn;
+ 	phys_addr_t addr, end;
+-	unsigned long pgd_levels = kvm->arch.pgd_levels;
++	unsigned long pgd_levels = kvm_riscv_gstage_max_pgd_levels;
+ 	struct kvm_mmu_memory_cache pcache = {
+ 		.gfp_custom = (in_atomic) ? GFP_ATOMIC | __GFP_ACCOUNT : 0,
+ 		.gfp_zero = __GFP_ZERO,
+@@ -52,8 +51,6 @@ int kvm_riscv_mmu_ioremap(struct kvm *kvm, gpa_t gpa, phys_addr_t hpa,
+ 	struct kvm_gstage_mapping map;
+ 	struct kvm_gstage gstage;
+ 
+-	kvm_riscv_gstage_init(&gstage, kvm);
+-
+ 	end = (gpa + size + PAGE_SIZE - 1) & PAGE_MASK;
+ 	pfn = __phys_to_pfn(hpa);
+ 	prot = pgprot_noncached(PAGE_WRITE);
+@@ -72,7 +69,10 @@ int kvm_riscv_mmu_ioremap(struct kvm *kvm, gpa_t gpa, phys_addr_t hpa,
+ 			goto out;
+ 
+ 		write_lock(&kvm->mmu_lock);
+-		ret = kvm_riscv_gstage_set_pte(&gstage, &pcache, &map);
++		if (kvm_riscv_gstage_init(&gstage, kvm))
++			ret = kvm_riscv_gstage_set_pte(&gstage, &pcache, &map);
++		else
++			ret = -EFAULT;
+ 		write_unlock(&kvm->mmu_lock);
+ 		if (ret)
+ 			goto out;
+@@ -88,12 +88,11 @@ int kvm_riscv_mmu_ioremap(struct kvm *kvm, gpa_t gpa, phys_addr_t hpa,
+ void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
+ {
+ 	struct kvm_gstage gstage;
+-	bool flush;
+-
+-	kvm_riscv_gstage_init(&gstage, kvm);
++	bool flush = false;
+ 
+ 	write_lock(&kvm->mmu_lock);
+-	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
++	if (kvm_riscv_gstage_init(&gstage, kvm))
++		flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
+ 	write_unlock(&kvm->mmu_lock);
+ 
+ 	if (flush)
+@@ -146,7 +145,7 @@ static bool mmu_split_huge_pages(struct kvm_gstage *gstage,
+ 			write_lock(&kvm->mmu_lock);
+ 		}
+ 
+-		if (!kvm->arch.pgd)
++		if (!kvm->arch.pgd || gstage->pgd != kvm->arch.pgd)
+ 			return flush;
+ 
+ 		flush |= kvm_riscv_gstage_split_huge(gstage, pcache, addr, 0, false);
+@@ -167,7 +166,8 @@ void kvm_arch_mmu_enable_log_dirty_pt_masked(struct kvm *kvm,
+ 	phys_addr_t end = (base_gfn + __fls(mask) + 1) << PAGE_SHIFT;
+ 	struct kvm_gstage gstage;
+ 
+-	kvm_riscv_gstage_init(&gstage, kvm);
++	if (!kvm_riscv_gstage_init(&gstage, kvm))
++		return;
+ 
+ 	kvm_riscv_gstage_wp_pt_masked(&gstage, base_gfn, mask);
+ 
+@@ -205,16 +205,15 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
+ 	gpa_t gpa = slot->base_gfn << PAGE_SHIFT;
+ 	phys_addr_t size = slot->npages << PAGE_SHIFT;
+ 	struct kvm_gstage gstage;
+-	bool flush;
+-
+-	kvm_riscv_gstage_init(&gstage, kvm);
++	u64 nr_pages = 0;
+ 
+ 	write_lock(&kvm->mmu_lock);
+-	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
++	if (kvm_riscv_gstage_init(&gstage, kvm))
++		nr_pages = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, true);
++	if (nr_pages)
++		kvm_flush_remote_tlbs_range(kvm, slot->base_gfn + slot->npages - nr_pages,
++					    nr_pages);
+ 	write_unlock(&kvm->mmu_lock);
+-	if (flush)
+-		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+-					    size >> PAGE_SHIFT);
+ }
+ 
+ static void mmu_split_memory_region(struct kvm *kvm, int slot)
+@@ -224,12 +223,11 @@ static void mmu_split_memory_region(struct kvm *kvm, int slot)
+ 	phys_addr_t start = memslot->base_gfn << PAGE_SHIFT;
+ 	phys_addr_t end = (memslot->base_gfn + memslot->npages) << PAGE_SHIFT;
+ 	struct kvm_gstage gstage;
+-	bool flush;
+-
+-	kvm_riscv_gstage_init(&gstage, kvm);
++	bool flush = false;
+ 
+ 	write_lock(&kvm->mmu_lock);
+-	flush = mmu_split_huge_pages(&gstage, start, end);
++	if (kvm_riscv_gstage_init(&gstage, kvm))
++		flush = mmu_split_huge_pages(&gstage, start, end);
+ 	write_unlock(&kvm->mmu_lock);
+ 
+ 	if (flush)
+@@ -332,20 +330,17 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
+ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ {
+ 	struct kvm_gstage gstage;
+-	bool flush;
+-
+-	if (!kvm->arch.pgd)
+-		return false;
++	u64 nr_pages;
+ 
+ 	lockdep_assert_held_write(&kvm->mmu_lock);
+ 
+-	kvm_riscv_gstage_init(&gstage, kvm);
+-	flush = kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHIFT,
+-					     (range->end - range->start) << PAGE_SHIFT,
+-					     range->may_block);
+-	if (flush)
+-		kvm_flush_remote_tlbs_range(kvm, range->start,
+-					    range->end - range->start);
++	if (!kvm_riscv_gstage_init(&gstage, kvm))
++		return false;
++	nr_pages = kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHIFT,
++						(range->end - range->start) << PAGE_SHIFT,
++						range->may_block);
++	if (nr_pages)
++		kvm_flush_remote_tlbs_range(kvm, range->end - nr_pages, nr_pages);
+ 	return false;
+ }
+ 
+@@ -357,8 +352,7 @@ static bool kvm_riscv_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range,
+ 	guard(rcu)();
+ 	lockdep_assert_not_held(&kvm->mmu_lock);
+ 
+-	kvm_riscv_gstage_init(&gstage, kvm);
+-	if (!gstage.pgd)
++	if (!kvm_riscv_gstage_init(&gstage, kvm))
+ 		return false;
+ 
+ 	return kvm_riscv_gstage_age_range(&gstage, range->start << PAGE_SHIFT,
+@@ -549,12 +543,12 @@ static bool kvm_riscv_mmu_dirty_log_write_fault_fast(struct kvm *kvm,
+ 	bool dirty_marked = false;
+ 	bool ret;
+ 
+-	kvm_riscv_gstage_init(&gstage, kvm);
+ 	mmu_seq = kvm->mmu_invalidate_seq;
+ 
+ 	read_lock(&kvm->mmu_lock);
+ 
+-	if (mmu_invalidate_retry_gfn(kvm, mmu_seq, gfn)) {
++	if (!kvm_riscv_gstage_init(&gstage, kvm) ||
++	    mmu_invalidate_retry_gfn(kvm, mmu_seq, gfn)) {
+ 		ret = false;
+ 		goto out_unlock;
+ 	}
+@@ -634,8 +628,6 @@ int kvm_riscv_mmu_map(struct kvm_vcpu *vcpu, struct kvm_memory_slot *memslot,
+ 	struct kvm_gstage gstage;
+ 	struct page *page;
+ 
+-	kvm_riscv_gstage_init(&gstage, kvm);
+-
+ 	/* Setup initial state of output mapping */
+ 	memset(out_map, 0, sizeof(*out_map));
+ 
+@@ -643,8 +635,8 @@ int kvm_riscv_mmu_map(struct kvm_vcpu *vcpu, struct kvm_memory_slot *memslot,
+ 	    kvm_riscv_mmu_dirty_log_write_fault_fast(kvm, memslot, gpa, out_map))
+ 		return 0;
+ 
+-	/* We need minimum second+third level pages */
+-	ret = kvm_mmu_topup_memory_cache(pcache, kvm->arch.pgd_levels);
++	/* Size the cache before acquiring the shared root under mmu_lock. */
++	ret = kvm_mmu_topup_memory_cache(pcache, kvm_riscv_gstage_max_pgd_levels);
+ 	if (ret) {
+ 		kvm_err("Failed to topup G-stage cache\n");
+ 		return ret;
+@@ -718,6 +710,11 @@ int kvm_riscv_mmu_map(struct kvm_vcpu *vcpu, struct kvm_memory_slot *memslot,
+ 
+ 	write_lock(&kvm->mmu_lock);
+ 
++	if (!kvm_riscv_gstage_init(&gstage, kvm)) {
++		ret = -EFAULT;
++		goto out_unlock;
++	}
++
+ 	if (mmu_invalidate_retry(kvm, mmu_seq)) {
+ 		unused = true;
+ 		goto out_unlock;
+@@ -831,24 +828,22 @@ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
+ {
+ 	struct kvm_gstage gstage;
+ 	void *pgd = NULL;
+-	bool flush = false;
+ 
+ 	write_lock(&kvm->mmu_lock);
+-	if (kvm->arch.pgd) {
+-		kvm_riscv_gstage_init(&gstage, kvm);
+-		flush = kvm_riscv_gstage_unmap_all(&gstage);
+-		pgd = READ_ONCE(kvm->arch.pgd);
++	if (kvm_riscv_gstage_init(&gstage, kvm)) {
++		kvm_riscv_gstage_unmap_all(&gstage);
++		pgd = gstage.pgd;
+ 		/*
+ 		 * Keep pgd_levels unchanged for lockless walkers that already
+ 		 * observed the old root.
+ 		 */
+ 		WRITE_ONCE(kvm->arch.pgd, NULL);
+ 		kvm->arch.pgd_phys = 0;
+-	}
+-	write_unlock(&kvm->mmu_lock);
+ 
+-	if (flush)
++		/* Synchronize before another invalidator can see the detached root. */
+ 		kvm_flush_remote_tlbs(kvm);
++	}
++	write_unlock(&kvm->mmu_lock);
+ 
+ 	if (pgd)
+ 		call_rcu(&virt_to_page(pgd)->rcu_head, kvm_riscv_mmu_free_pgd_rcu);
+
+base-commit: bd68956997dddcc3b1a7dd2fadadf584529027a1
 -- 
-2.34.1
+2.56.1
 
