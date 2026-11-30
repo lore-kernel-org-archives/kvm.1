@@ -1,90 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040271;
-	b=VUmlsMaQPqDnKw2OKU30EudpbP4x9HIB7h4FEkavbw0hHRKWVDvy87rm3tBQzMA6VByY
-	 9dz4dEao23HzIIF8cl7C2+KG3CDOp2N7aUlaI/ICd10q8zrk+VfuZ1wK/6/zNiSzSATmI
-	 K2lCZCvcOWszjF1CLJrxPBxw1X3FVhXtXY/wRSOCTdIANzeUPQ8w8UMXYyKGDS7q5+pdD
-	 OlJiRIsZHR1UiA0rt6luaMM/XzP8qdfBskaDGHQ36G7rGeahtq8NFl+ravFxsEP59NDjv
-	 0f1Ae5mv43xqyBnswYYdmQE3IzBNksfbp/baxl+yUvPrLwQduoTHv6fycAPwaw40fmA==
+	t=1796040336;
+	b=SXQFPVzozG7/uNSOk0fWBlywY3PGVkzuKamiG8fae82ZYS4nMt2gJlJoMLqMkntYPOOE
+	 6YI4eteH3W+UmywX/q0hrMU0AOvE+s5euSOINp15KGjvaXapmOWm/EsAPcfJ/vV/KFkCb
+	 ZovIAL/Ums0dBkdAAbJAZAA2DpWoQ4+QvMHr7o0U175YhSu9nH21GFfj8Aad4W2WZlAyb
+	 mfkj/3tynrqFeuB72sNNOfEGPtxt0mdT6W40Hd96BeFuXTJ2p+D3U162ZYhOXdXgDMlvn
+	 brmAIW7NMFhlLj3Bl8vGVTehf8TnWcOf1ZcSl1zD4q83zCVM5Vy4B8w2LejAKH0Acgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040271;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HHX7I+Jdx/AiXZ/XkzyNPqHcyD47PmjXcu6xv5y1/Z4=;
-	b=xLtv4+5i/ODTRIJVKsWeT9XggiIK5FN340e7PQchOl22QzafMqErDGJzQODYXOZDjwlo
-	 J14cV+L4tomsPSkH8b29SgG3CbaWqueJQ7IaSm9nQugHDfDH6NKls7teKabnn7CQhBROP
-	 tDHi6uOX8HP4B/qmA5F3U0PnFm5vY1vxjcMfwhfirN9aeBRZzWlG07KqIOVrWV5D5C/Ov
-	 ul/CCMzh8wEuvkcUDLa9ef9IQ+RsOtqtb3dYz111jFgqDjG1dxzMh4Z/Oe0AqBoCtOJsK
-	 JAOGHTW7BzMsh92dGYEcHLkFHoWMGDEyXmezjfBG1GNt2bOTmdAq5GGZTJnhf8RWeaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040336;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=izV2zwc+EBxBydXn2nJ4g7g3Hqnz4QeuYI0DewO4tg0=;
+	b=YysGvmFCJMHXwzSDqa6ncK9XkMgWIzCP8IfoyGAPmUbUjCWXMwr6hYmx3l3wQnShjfZ+
+	 vCFqgdqfMwrOBNYXjarLd3JvYQqwtFeKlS7EqZRzwHNxYJrgiOQ8ncPzS9oggQg0f75KQ
+	 aEPylvO5mUW7SuSbWlQXQMHys0/5PDKTxEG2Bh1vhLXVP2YtsmePV3kalN3MnDn8uH0Mn
+	 oyZnKoxIOXSmUwRpvBwKoEdtyfOqwTUPvfNz2pcW/8NWJwZUZVuc7IgigbpKUEftaOibP
+	 Mf+koDPz0KQUhozGPtOiZsInX2sjbSB8ka+n1DTvkqocV0LEUGfl+WrvAfEtk6o0z7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PoQhrTlC;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="M/xmcNC5";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61538606A31C
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 12:04:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61538606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63ED606A31C;
+	Mon, 30 Nov 2026 12:05:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E63ED606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PoQhrTlC
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so84876035e9.3
-        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 04:04:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796040270; x=1796645070; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HHX7I+Jdx/AiXZ/XkzyNPqHcyD47PmjXcu6xv5y1/Z4=;
-        b=PoQhrTlC6ICol/OVjpW+qR0xZjcnSSrvnQisPQyqsRhlkSqZTJUs26NmmUmS3AaP83
-         ASpZZppjMPnLkSSAhK3hWPF+Eh5JDLEEta9+chpJdxAHFPhSg5KcOV7f22yeKsveUi2+
-         2jAzEHWeSV8JRWy4TJXZ/lBd03sguN+oIpw1oBXoDxXtviVErA0re9YRuB5xz0QLggWW
-         2HTaI5cFjoQi95dzDfG6MiGNwZWdj3Ii4ic5P7LTO9ONkzg4/qSALbeqE/RMYMbtdlpz
-         rCK/AaF/clCHq8SbmwGF0JxuMIgiyS1Ey2TGX88q0ZKcky6t31l8BF1gi9yNxcRAysep
-         7Q7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796040270; x=1796645070;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=HHX7I+Jdx/AiXZ/XkzyNPqHcyD47PmjXcu6xv5y1/Z4=;
-        b=g81/isP2dO/DV1jIBmlinAIU/z3uqODOpNycxTrS4uhBUPQ1KXf+5FTDODxtVt8g/X
-         /QGSqHXKWt2k2sQTTOR3988lSfefp7hYM9Rv9C6SfNm2RkSjI+8oJ0bOgBGXz1SdKGB5
-         JNR+3YhM0AabrvwXNlxBeXATLEtO3RUAn5cAdHCuZSBC4VtQuBByLZvI0e5/O98CqUf5
-         mHs0eRhe1OwA6vHGCvnznq5VowG1ttYEOmdtUxLlidrlG15O6tBYw5aD+wEdqCkFv7oT
-         tg1ty6EKGuBSZzFBD4b0tUpRzriamUAibT490qO9YBwZB0Ul9R5uldltTmkV08GanJXL
-         EoSA==
-X-Forwarded-Encrypted: i=1; AL+hErH0K+XatHNc7ZTOICV90NdFuFnTlYB6NprAD9+xfjOU/1xx00Z2VaUyWuKngNFKS2UGTJs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+34FJ8FbFKpWNB74s/IE1JQP1wy9QPxO9Yja8IqlcTZOBOjKcp
-	1Rv3P2vaAmgtIlEZWlBiU2MxOtJRzpeA+L9wzTutLpRyiE2i15wmRMVr
-X-Gm-Gg: AZFdTZdvdpgByUFLjfWtdt+72okGWjnjala+Yl1XRF0k+arDtAb/b9IKQZIxl7Tk9o/
-	/1os74o0O0PtwZXpv9xZEKdgj0/ME2qxKoixK49OsFCpjRMFgdvvzFEtgkp8w/X9K7zH8sHoFsr
-	LbzyEdvikmeIHfWBuGZ4TQ0lgpTmxJd4O2AY8UrtRpx57tvVXki6KPbn0yYsRjeEShAG5oOs64x
-	4jZ6+C4dPUC0xkG0viDFqalvOBtvdcI4z78ISh2JW2a8msSdxyzXktemdLI1gkKWk7by6bbUfCa
-	qeABArXuSmSwlmo3xUlclbYTLKG6wbxGnUjw/wOwHeoSYNX/NjZAJreNT3YNXjboqOu/1OOvUxe
-	Gr7kg8dqHPYfFmRc3BQfK5QSRpZU7TJ+6xZqE/kWD2TQmgbYcVTmdNLH/SbTMclDorOlepLBv+E
-	1HKENZ383Wgft6zyoiv/CuZ1T0aPBUQrekjrhrkrzMkq8bXtuacsJh7lzKqSe0Y+a6NKXTMZs7j
-	NVKibwXAjxGTSPq2eMMpW9Cgx5Jox8OR84+AiH/8jjFTFEo0+9qfm42RcsLVDriha2tIog2gkOG
-	ejyU6oYUqQzB7M6CxVwJztKFwOU1Z5Gt1hifBK969KmA7Jbr7wtOSuLyhetRpq0zbb29lFwlSJG
-	pL0I7uZL1yKiA
-X-Received: by 2002:a05:600c:828e:b0:4a1:cd83:b23e with SMTP id 5b1f17b1804b1-4bb88786ddemr612526455e9.0.1796040269444;
-        Mon, 30 Nov 2026 04:04:29 -0800 (PST)
-Received: from ?IPV6:2a00:23c7:df82:3001:8e3:52db:f145:4055? ([2a00:23c7:df82:3001:8e3:52db:f145:4055])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm1032693985e9.3.2026.11.30.04.04.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 04:04:28 -0800 (PST)
-From: Paul Durrant <xadimgnik@gmail.com>
-X-Google-Original-From: Paul Durrant <paul@xen.org>
-Message-ID: <2cb0d0c8-602e-4c4a-bf12-ca61797b34e4@xen.org>
-Date: Mon, 30 Nov 2026 12:04:27 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=M/xmcNC5
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YUFn1164913;
+	Mon, 30 Nov 2026 12:05:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=izV2zw
+	c+EBxBydXn2nJ4g7g3Hqnz4QeuYI0DewO4tg0=; b=M/xmcNC5sI80pzcnCLocGW
+	sns6DANP5pn0OiflbiROATa/oekKZ78k1PJRkVk3KzDTlO6W8ojzPIE6nWoepf4s
+	2q7245PKOdhjjg0Zu6F3R0exNmSUWP62sxl2MF757ic+H6Yg6eIWR+fK7y/izu+L
+	HecF5MrORl2bEIH+ss1kv6QIOEHe/YXZDkb1E32P0mS1e1115d88b9LHAmJHAnbG
+	N4P4KmIwk0vxgo1IPKuS5wujhH7+AKfSJkLGKuGDwK53/S8JuKNa1X3l355KpPjI
+	qBqWIWvNzYb4NfARZJJO8PVpfCvngbliiFI6DGCaR2mrglHjqfkkVW8VKzhCl/bA
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmsyn1j-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 12:05:28 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YP5i3289232;
+	Mon, 30 Nov 2026 12:05:27 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvcvvb-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 12:05:27 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUC5Njo37683530
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 12:05:23 GMT
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 186322004E;
+	Mon, 30 Nov 2026 12:05:23 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D330B20043;
+	Mon, 30 Nov 2026 12:05:22 +0000 (GMT)
+Received: from [9.87.147.119] (unknown [9.87.147.119])
+	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 12:05:22 +0000 (GMT)
+Message-ID: <637bf57d-9732-4325-a407-b3e8c1d81197@linux.ibm.com>
+Date: Mon, 30 Nov 2026 13:05:22 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -95,59 +86,101 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 08/21] hw/i386/kvm/xen_evtchn: Fix off-by-one in
- do_remove_pci_vector()
-To: David Woodhouse <dwmw2@infradead.org>, Paul Durrant
- <xadimgnik@gmail.com>, qemu-devel@nongnu.org
-Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
- Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell
- <peter.maydell@linaro.org>, Stefano Stabellini <sstabellini@kernel.org>,
- Anthony PERARD <anthony@xenproject.org>,
- "Edgar E . Iglesias" <edgar.iglesias@gmail.com>,
- "Michael S . Tsirkin" <mst@redhat.com>,
- Richard Henderson <richard.henderson@linaro.org>,
- Marcelo Tosatti <mtosatti@redhat.com>,
- =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
- Jason Wang <jasowangio@gmail.com>, Hui Peng <benquike@gmail.com>,
- Mark Syms <mark.syms@citrix.com>, Feifan Qian <bea1e@proton.me>
-References: <20261124232247.23169-1-dwmw2@infradead.org>
- <20261124232247.23169-9-dwmw2@infradead.org>
- <8e8fa5ae-f30a-4e38-8aa8-cd46e3b4ca31@xen.org>
- <51d6301de00d83468af889fd4eda0e9cadf23ec4.camel@infradead.org>
- <7bdf9aad-dea6-4073-97eb-1c5d2535c9ae@xen.org>
+Subject: Re: [PATCH v1 07/12] KVM: s390: Fix race in gmap_clear_young_pte()
+To: Claudio Imbrenda <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, borntraeger@de.ibm.com, david@kernel.org,
+        nrb@linux.ibm.com, schlameuss@linux.ibm.com, gra@linux.ibm.com,
+        seiden@linux.ibm.com
+References: <20261127150411.221072-1-imbrenda@linux.ibm.com>
+ <20261127150411.221072-8-imbrenda@linux.ibm.com>
 Content-Language: en-US
-In-Reply-To: <7bdf9aad-dea6-4073-97eb-1c5d2535c9ae@xen.org>
+From: Janosch Frank <frankja@linux.ibm.com>
+Autocrypt: addr=frankja@linux.ibm.com; keydata=
+ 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
+In-Reply-To: <20261127150411.221072-8-imbrenda@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: n_9GnQYDbzjkpZkGC4_aKSzupGTaTF9V
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX6h9MpHP2N5p+
+ ZyRM1gz8j2TYV3WP0/SGATM7b26gbH1zubeDWFrVRgD6ppAkDyG9RmKhjXcBXqS15zS8w0NHRaL
+ bayP8WnqnKO4YpiPMdwwqLMNiaSI9oXVxf67n2M9mkDCSrNUSkTsX+f4wb78EA+0aY2zKiPTkmn
+ Mn7hK8Byv5DrcBWWX+N0k1D1CZEdH5IRW3upi4Y4jZ4GGC5hSTG7BPRJi3B2apgVPjVnXvWs0IV
+ gY582RL7QR0Jn0pLzEInKSFq7ShNVTZZRe+g3i5oUOXsxZ6arxilZ05meN2roxSy/wBJZjeSFyO
+ /vWrUJw0cQ/HnGn9swEaxgrpZmF+jD6O+1sECXAIeN2/UyCHLuZfDzoihJWrv3cXiZ56mLMs8GE
+ PRJgmjlAVXiWNL3DTJ9F7IfbMROz6NNC5t6UBTF7iR/m1BahP0Vm1mJKqxccz4PPlQndGioI3+W
+ xqCDUlekwc6lGcDCXPQ==
+X-Proofpoint-GUID: n_9GnQYDbzjkpZkGC4_aKSzupGTaTF9V
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfXznvuw5zExYb3
+ lZ/By00wbljAnW1OFzhcHb5Ya7gRoh5yWvw0ekEmjg5CIEbRN8iNz5oxeoudo3UzQPLLIo3X3Hf
+ Ywvdagq5/cLZuL0jm4+SRR5pFmfNMWs=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0d6688 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=GwxBwQO6kiMgh5bAbiYA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300048
 
-On 25/11/2026 13:31, Paul Durrant wrote:
-> On 25/11/2026 05:03, David Woodhouse wrote:
->> On Wed, 2026-11-25 at 11:16 +0000, Paul Durrant wrote:
->>>
->>> I guess I'm missing a subtlety here, but the test only fires if pirq is
->>> a multiple of 64... so why is advancing to the next word by adding 64
->>> not correct?
->>
->> You're missing the same subtlety that I missed when I wrote it in the
->> first place: the loop *itself* does pirq++ every time, so when we do
->> 'pirq += 64; continue;' we end up adding *65*.
->>
->>      for (pirq = 0; pirq < s->nr_pirqs; pirq++) {
->>          /*
->>           * We could be cleverer here, but it isn't really a fast 
->> path, and
->>           * this trivial optimisation is enough to let us skip the big 
->> gap
->>           * in the middle a bit quicker (in terms of both loop 
->> iterations,
->>           * and cache lines).
->>           */
->>          if (!(pirq & 63) && !(pirq_inuse_word(s, pirq))) {
->>              pirq += 63;
->>              continue;
->>          }
+On 11/27/26 4:04 PM, Claudio Imbrenda wrote:
+> In gmap_clear_young_pte(), pte is being READ_ONCE() outside of the lock
+> for an opportunistic check, and then the same value is reused inside
+> the lock without checking again.
 > 
-Given that (in off-thread discussion) this seems to be the least-worst 
-way to fix this...
-
-Reviewed-by: Paul Durrant <paul@xen.org>
+> If the actual value of the pte has changed between the opportunistic
+> check and the lock, a stale value for pte is used and written to the
+> pte.
+> 
+> Fix by reading the value of the pte again inside the lock, and
+> performing the check again.
+> 
+> Fixes: a2c17f9270cc ("KVM: s390: New gmap code")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Reviewed-by: Janosch Frank <frankja@linux.ibm.com>
