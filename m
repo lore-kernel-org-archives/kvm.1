@@ -1,56 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047070;
-	b=moM/qhd6DriZy7M1SVajt3fDDbE+0KsxAUfTe/mqhj4IWXPZwO5JI5zgOzramJGjCM9I
-	 GmuPev28oFKrb4GZLRdwonIuvBsM+mnTuR7yHsnb4VV5i3dRwNRR4IT01Av0Vd1MWaej4
-	 6mLqeR9rj2fHtFwESbfC8BRXcOp//LGVLOa1bC6mDCcZpVL00Grz5WHOst1Or+XJ6ulj0
-	 sG2J7305UytiM76Fb8TSFLD9o+/iGN5JYdpghLp7vzpHmTCyd9MG/MTjkHJvvLeEV3RbA
-	 0c19JKcj/1lfmhHWv+25sYdU0zpCYuUa/O0/f5mdY9JSDdlziQ6tcYEWuiQoWfwXUKA==
+	t=1796047248;
+	b=vVhBIpRT/2MGGzvhdpP6ycSrEo/Zg0RVHuIzmqT5LuReIi1vOGnZZCwxAxSuX39qZ31F
+	 s1G0R/cS51B0M83ozG2CaBPrdI+t1umch+HXouzWI6R+aZjmwsWp9AIpoI38eY13Inp1k
+	 zxhUXLO7q7bAUz/lT8opjWHzG4zl8EaFZ4y8dwzP8u/u1gQim1/uOdNMq+/hwJyglRdb8
+	 zgypCEdHKgxh4Dxkm3bgC5hQUoaAdCXmhg4BBs4xovERl+CcC18xsVGHjdt5qSCUbsHJl
+	 bzkHmJWh6TZXx4Z+Ah/isLSOwxi2P9tKMBybAdT/09pzrpHn7GmUPXDtKf2+pJyJMGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047070;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Z7erEBDBuIuuSKcGOCtHnbHI4E17iKy+bjP4Apwwg7Y=;
-	b=tza+xDk0O+dsBvkaSB8RQy3PbXBDhJf4oSlVhNK9i7JrrsoIlxlqk3tjk0ZTVTj3Bn3M
-	 SsY7wCwMBp6c4MSBbhku+b/T85b6MPRPE0EtE2TbxSjY+GUiVfaRuJJhtQUPScmLgSfG9
-	 K034syyjKCwRSeblhexaGe5kJUKZCWJLAV9uRX648xfKFBun/R+Hi4cAERW8Q/5OR1yg/
-	 I96vj3JhsnGg+GEbol3x1bKZx4te8D5dXVcpHL65nmM75Y84ExAP+hii21NTMn0vAHYMJ
-	 JTIlGG+55/tZOaR/qsDhaTfAYVXqgTLWO/35iKWJR1jxqHqyw9v2C18gHB3AyPwgHwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047248;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=hy4/oI3ySaB85XdRkuZNz/jATFZltjkt8o1uB0Hl8dU=;
+	b=WLOneRL2xOVjUcDD42RlK4iVUjWfpCNzyn6/iKnkjhyOdhipCmk8X5z7Jwfwz9pa2Nlz
+	 b0UZr1IizWxGk4UMVENpfSAbP5kIrtJ66U97UZXFh/8xPnShpJbBRbXPddAwXFSt+dBki
+	 3SGzTNGVHEaO7CJgX7nSmwhHON7JocWxnrdw07MwMzbskE4fndSLEaRac6claow+jsEwd
+	 /uPR1+qH0ZE7j8TzaBO0QCoLGG4B+9OZkeajbqhrn8fq7rWCvIklbdvBfA4GpUakCAtyj
+	 iAWPT62oUEfCy919JhN+xDwBJ7JpHDcF072CLGHsn0HVvSG+kc/ENAB73hGC2Nsxlgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Db0IjGTc;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B9493606A33B
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 13:57:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9493606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=orDRl8t5;
+	arc=none smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EC3606A32A
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:00:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5EC3606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Db0IjGTc
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ECE961575;
-	Mon, 30 Nov 2026 05:57:44 -0800 (PST)
-Received: from raptor (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0E2853F86F;
-	Mon, 30 Nov 2026 05:57:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796047067; bh=F2cGHLoq2fIEUT5j/ucsbmN7HcGRoVrcMTNdm42RsME=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Db0IjGTcr8X90h7GeylfJqLagDhohppQwCLzHjh4CHkDL0Xq3iGVwNDWb/1noNNKO
-	 ebJuiZ+cCA/jojSgmiEvLmv1kURCYGeKRcfEYVquMyZUftjxtRlhc+hSVJRZmrDbVG
-	 hv8HqkYSGpNiyDa4GaTcZh7HNBEQn+GWmGpOSQAs=
-Date: Mon, 30 Nov 2026 13:57:44 +0000
-From: Alexandru Elisei <alexandru.elisei@arm.com>
-To: Mika Tammi <mikatammi@gmail.com>
-Cc: Will Deacon <will@kernel.org>,
-	Julien Thierry <julien.thierry.kdev@gmail.com>, kvm@vger.kernel.org
-Subject: Re: [PATCH kvmtool] Set the VCPU affinity with sched_setaffinity()
- (for musl compatibility)
-Message-ID: <aw2A2LFXowPvS4yV@raptor>
-References: <20261128061232.64870-1-mikatammi@gmail.com>
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=orDRl8t5
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c10dc41270so10775610e87.2
+        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 06:00:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796047245; x=1796652045; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hy4/oI3ySaB85XdRkuZNz/jATFZltjkt8o1uB0Hl8dU=;
+        b=orDRl8t5PU2XlKt1yd6xW9ExBpV0vJH+X8cjNJOGoamKUNLFflyK9RT0sX9I9TdpQk
+         D88B+FwDN9U2G7K4JCDz+5N2txiBkc+uZpXyiacKuGLW46xnRRiqSWyBsF89W4Gj/JB+
+         yV1DUMxHkYPt6TK8IQiJK7M4PveFmc/hkR/Q6zQwWYdjSnL/HzI2tvAGzU7ln9/MtZ3P
+         dFJZ2LU/yZ/1AZAFSiHQZIaUUI1bWhtIAOtBzBji947nDsHnrubFjzenf57iO0KwJDMC
+         YyQGJ1olQYtM6j1EwjzRL6qY2Q8iYUJH7Hc7AYnGM3Gp/VlO3hwpW4WOWWAQ5ciC28uA
+         LHIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796047245; x=1796652045;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hy4/oI3ySaB85XdRkuZNz/jATFZltjkt8o1uB0Hl8dU=;
+        b=WIHP23OLoYUQed3UwGRpn4bjkhViVR1EdAOyBbs9ZoMJKAXSLNUMLQ5WPjcSr/AfJg
+         Mn2owiGGBfTRb0n8ffK1NUhNxUpN6xdn7xYpn2KOrmscjatGd9EPP64+wzMKUMai046k
+         o5YBM4sFPYR/camoXvi4chuSoqoofxWe9/4V2akM1jTlR54ab0TL3O4o4dx9OxuoQ/x/
+         XUlPSC5GL98Hf8trTgtDLxPWq+Za145GJzATK5w2Emhn6lWdCML5wy7ASqAsQiW0Upxd
+         gpYzdMUOKLiv4mS6k3f5g/hd1ikznjnd8+8Nxod0nQCJ5jtio2Ykr1oUo0l9VDW8fH9k
+         zW7A==
+X-Forwarded-Encrypted: i=1; AL+hErH4JfBtz8VIVSH4qVfuLpggOodw+CNcz2BMNsjzAZDyIXHP9r+0sQbax+7Q/WfIMnbHH2g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bEcTNL9eOOG7/m6T9I4DHg9RKRUF1t/eLjeMua9Xx7SR+4Emb
+	qrom0ILOH3FWe3SrYpWpaI1nw4wURTiOiAuS3I2PZdpWsUl6P/eK8OftQkWJ3afE6Vg=
+X-Gm-Gg: AZFdTZdgvueQZK3h+rWE4zXQcZ7X+o3J1dn+Rr2I/VZt39ynpUnhviDzjiylVSigYRg
+	ff7epqcSZiksVLp0ZbDQ2zv5jV7nvviiDsQBD6f/0d5e+/5L+71UgT+0Jj/UJenGDtYJKfZrJx1
+	VtZqgUn302IGapr82BKMfL3Ryf2HiP1zq+42SJjhct2EbITzLVjZ1dfe1ePLqCdCOdwy13Jf011
+	27A4abUMd++VDG78yWKGnGrmCUWzi/7PU0TgyemZ9T5xCHhCL30JuSVIJ2qFIqLk5KH7tVMjp1J
+	j1Relmgq2NVN2xLftsvCZONjRF5byaUQsxpxmfmM0LaxfjT/anPCKF+YLEC2IBgnxvkqIzzkOYC
+	XeN3rLnzaO5F0MbIEuon6zm7hVeZmOtWnnfmDlbaiWG+3nez8bNX4e1IP6g1movMz0W0tQ8NJKZ
+	l7lfVNY7RZdGuMjE++C5R2emBT9Os3AUsNQA3nugZYjIz/JSKBz5wvtchWOKoEy8f2RQVu3S2HD
+	Qr9N+kczAnsQGKXXRD7XpwPQp2/lFDnz6DNXMXb8re6HuBRzzOlxvPrJyym9MZSyKluDvKjg/KX
+	xegVbsahBHP/jvqS8s6VOU6EZN07+ma1jDIU0NX6
+X-Received: by 2002:a05:6512:b91:b0:5bf:ce1f:674d with SMTP id 2adb3069b0e04-5c1bc7b5b0amr10194378e87.15.1796047244374;
+        Mon, 30 Nov 2026 06:00:44 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3afd7653359sm314311fa.16.2026.11.30.06.00.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:00:43 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:00:38 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <aw16t1hwXcT89wRd@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,184 +110,263 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128061232.64870-1-mikatammi@gmail.com>
+In-Reply-To: <179573913907.519186.8407997114208887089.b4-review@b4>
 
-Hi Mika,
+Fri, Nov 27, 2026 at 01:25:39AM +0100, jgg@nvidia.com wrote:
 
-Sorry for this, didn't realize that the 'np' in pthread_attr_setaffinity_np
-stands for 'nonportable'.
+[...]
 
-On Sat, Nov 28, 2026 at 07:12:32AM +0100, Mika Tammi wrote:
-> Commit 4c90ccf4c593 ("Correctly apply --vcpu-affinity to the VCPU
-> threads") creates the VCPU threads with pthread_attr_setaffinity_np().
-> That is a glibc extension, which musl doesn't have, so kvmtool no longer
-> builds with musl:
-> 
->   util/util.c:221:23: error: implicit declaration of function 'pthread_attr_setaffinity_np'; did you mean 'pthread_setaffinity_np'? [-Wimplicit-function-declaration]
-> 
-> musl can only set the affinity of a thread that already exists. If the
-> thread that creates a VCPU thread did that, the VCPU could run before
-> its affinity is in place, and on arm64 KVM_RUN fails on a CPU that the
-> VCPU's PMU doesn't support. So have each VCPU thread set its own
-> affinity as the first thing it does, with sched_setaffinity(), as
-> kvmtool called it before that commit. As that commit intended, only the
-> VCPU threads get the affinity.
-> 
-> Fixes: 4c90ccf4c593 ("Correctly apply --vcpu-affinity to the VCPU threads")
-> Assisted-by: Claude:claude-fable-5-2
-> Signed-off-by: Mika Tammi <mikatammi@gmail.com>
-> ---
-> Tested with nixpkgs' kvmtool package at kvmtool master (4b4aceb1dae7).
-> The x86_64 builds with musl, dynamic and static, fail as above and
-> build with this patch, as do x86_64 with glibc and cross builds for
-> arm64, riscv32 and riscv64. On an 8-CPU x86_64 host with
-> -c 2 --vcpu-affinity 2-3, the VCPU threads may run only on CPUs 2-3 and
-> the other threads that lkvm creates on all eight, with glibc and musl
-> alike and as with master's glibc build, and the guest boots. A static
-> musl lkvm on QEMU rv32 and rv64 KVM hosts boots a guest with
-> --vcpu-affinity 0. For arm64 I could only compile it.
-> 
-> With CPUs that can't be used, each VCPU thread now fails with
-> "sched_setaffinity: Invalid argument", where pthread_create() failed
-> before.
-> 
-> kvm_create_vcpu_thread() no longer uses its kvm argument. I left it
-> alone to keep this fix small, and can send a cleanup on top if you
-> would like one.
+>> +ops:
+>> +  # What the device can do, and its family's fields.
+>> +  device-get:
+>> +    type: action
+>> +    fd-access: read
+>> +    reply:
+>> +      # What the device supports, fixed for its life.
+>> +      caps:
+>> +        # Present when the device produces evidence.
+>> +        evidence?:
+>> +          # One per object evidence-get can produce.
+>> +          objects[16]:
+>> +            # The device's handle for the object in requests.
+>> +            id: uint(..15)
+>> +            # What the object is.
+>> +            class: evidence-class
+>> +            # The layouts a standard defines that the object may have. At
+>> +            # least one of formats and vendor-formats is present.
+>> +            formats[4]?: evidence-format
+>> +            # The layouts its vendor defines that the object may have.
+>> +            vendor-formats[4]?: evidence-vendor-format
+>
+>How do we want to fit AMD's unique GUID scheme into this?
+>
+>I'm not sure we should be passing a GUID from userspace to select an
+>opaque blob. If not then the kernel could have the GUID list and
+>report the correct evidence formats as options here?
+>
+>But then this is maybe a bit limiting because the format is supposed
+>to be the basic envelope, but the AMD version uses almost the same
+>format but they are still different. Though I suppose the difference
+>in the nonce calculation warrants a second format.
+>
+>And then how does generic userspace even know which one to pick? List
+>them all? Should kernel give some 'default signed evidence' ID ?
 
-To be honest, now that kvm_create_vcpu_thread() doesn't set the affinity,
-it can be removed entirely and kvm_cmd_run_work() reverted to calling
-pthread_create() directly, as before commit 4c90ccf4c593. I don't feel
-strongly about removing it or leaving it as it is.
+Nothing in this series takes a GUID. The referenced github all_2
+branch does, for now: its evidence-get carries over configfs-tsm's three
+attributes as optional request fields,
 
-> 
->  builtin-run.c | 14 ++++++++++++++
->  util/util.c   | 19 +------------------
->  2 files changed, 15 insertions(+), 18 deletions(-)
-> 
-> diff --git a/builtin-run.c b/builtin-run.c
-> index f06231e..e366ce9 100644
-> --- a/builtin-run.c
-> +++ b/builtin-run.c
-> @@ -323,10 +323,24 @@ out_free:
->  
->  static void *kvm_cpu_thread(void *arg)
->  {
-> +	cpu_set_t *affinity;
->  	char name[16];
-> +	int ret;
->  
->  	current_kvm_cpu = arg;
->  
-> +	/*
-> +	 * The thread sets its own affinity, before it runs the VCPU.
-> +	 * pthread_attr_setaffinity_np() could create the thread with it,
-> +	 * but is a glibc extension, which musl doesn't have.
-> +	 */
-> +	affinity = current_kvm_cpu->kvm->vcpu_affinity;
-> +	if (affinity) {
-> +		ret = sched_setaffinity(0, sizeof(cpu_set_t), affinity);
+  service-provider?: string(1..128)
+  service-guid?: binary(16)
+  service-manifest-version?: uint(..u32-max)
 
-That's not the size of kvm->vcpu_affinity though:
+all three or none, taken only by a device whose evidence caps have
+the service flag. That is the GUID from userspace selecting an
+opaque blob that you doubt. Perhaps we can do this differently:
 
-	kvm->vcpu_affinity = CPU_ALLOC(NR_CPUS);
+As I understand the SVSM side, a guest under an SVSM has two
+reports. The PSP's has the challenge as REPORT_DATA. The SVSM's has
+SHA-512(challenge || manifest) there, the manifest being either the
+table of all services or one service's own, which is what the GUID
+selects. Same structure, different binding, so two formats, as you
+say.
 
-From man 2 sched_setaffinity:
+For a guest under an SVSM that has a vTPM, device-get would list:
 
-'The underlying system calls (which represent CPU masks as bit masks of type
-unsigned long *) impose no restriction on the size of the CPU mask.  However,
-the cpu_set_t data type used by glibc has a fixed size of 128 bytes, meaning
-that the maximum CPU number that can be represented is 1023.  If the kernel CPU
-affinity mask is larger than 1024, then calls of the form:
+  id  class
+  0   signed      the PSP's report
+  1   signed      the SVSM's report over all services
+  2   auxiliary   the services manifest, which 1 binds
+  3   signed      the SVSM's report over the vTPM
+  4   auxiliary   the vTPM's manifest, its EK public area,
+                  which 3 binds
+  5   cert-chain  the certificate table
 
-           sched_getaffinity(pid, sizeof(cpu_set_t), &mask);
+each with its format; the last two classes are on the branch, not
+in this series. The caller names a report and its manifest by ID in
+one evidence-get. The kernel maps GUIDs to formats and learns which
+services are there from the services manifest, so no GUID crosses
+the uAPI and a new service is a line in the kernel's table.
 
-fail with the error EINVAL, the error produced by the underlying system call for
-the case where the mask size specified in cpusetsize is smaller than the size of
-the affinity mask used by the kernel.'
+For the default I'd say the objects come in the provider's order of
+preference, so generic userspace takes the first signed one whose
+format it knows. Would that do, or do you want it explicit?
 
-Grepping for NR_CPUS results in:
 
-$ ag '^#define NR_CPUS'
-powerpc/include/asm/kernel.h
-6:#define NR_CPUS	2048
+>
+>So many questions :(
+>
+>> +            # The longest the object gets; a blob this long always holds it.
+>> +            max-length: uint
+>> +            # A signed object's challenge lengths: each entry is one length,
+>> +            # or a range from min-length to max-length.
+>> +            challenge-lengths[8]?:
+>> +              # A single length.
+>> +              length?: uint(1..4K, bytes)
+>> +              # The shortest of a range.
+>> +              min-length?: uint(1..4K, bytes)
+>> +              # The longest of a range.
+>> +              max-length?: uint(1..4K, bytes)
+>
+>The comments should be more prescriptive on how userspace has to
+>handle this. I guess if length appears then that length must be used,
+>otherwise within the range described by min/max length
+>
+>But I wonder if this is worth some additional schema support to define
+>a tagged union?
 
-x86/include/asm/kernel.h
-6:#define NR_CPUS	8196
+What if we just simply drop length and just have min-length and
+max-length? Then min-length==max-length is just a special case.
 
-arm64/include/asm/kernel.h
-6:#define NR_CPUS	4096
 
-riscv/include/asm/kernel.h
-6:#define NR_CPUS	512
 
-mips/include/asm/kernel.h
-6:#define NR_CPUS	256
+>
+>> +        # Present when the device has MRs.
+>> +        mr?:
+>> +          # The MR operations the device provides.
+>> +          flags: mr-device-caps
+>> +      # The device's family's fields.
+>> +      info: extension device-info
+>> +
+>> +  # Evidence objects, written into the caller's blobs. A signed object is made
+>> +  # by the call, over the challenge, and never reused; the others are read as
+>> +  # they stand at the call.
+>> +  evidence-get:
+>> +    type: action
+>> +    fd-access: read-write
+>> +    availability: dynamic
+>> +    optional: true
+>> +    request:
+>> +      # Bound into each signed object named: pass a verifier's nonce, or a hash
+>> +      # binding one to your context, never data a peer chose. Present exactly
+>> +      # when a signed object is named, and of a length each of them takes.
+>> +      challenge?: binary(1..4K)
+>> +      # The objects to produce, each named once.
+>> +      objects[16]:
+>> +        # The object, by the ID device-get lists.
+>> +        id: uint(..15)
+>> +        # Where the object is written. One too short for it fails the op with
+>> +        # EMSGSIZE, and error-info's required-length says how long it has to
+>> +        # be.
+>> +        data: blob(out, va)
+>
+>What will this be like when we add memfd later?
 
-which represents the maximum host kernel value for CONFIG_NR_CPUS (checked
-for arm64 and x86).
+The field lists more backings: blob(out, va memfd dma-buf).
+It's on github branch all_2.
 
-The man 2 sched_setaffinity also says this:
 
-'On  success,  the  raw sched_getaffinity() system call returns the number
-of bytes placed copied into the mask buffer; this will be the minimum of
-cpusetsize and the size (in bytes) of the cpumask_t data type that is used
-internally by the kernel to represent the CPU set bit mask.'
+>
+>> +    reply:
+>> +      # One per object, in request order.
+>> +      results[16]:
+>> +        # The layout it came in, where a standard defines it. Exactly one of
+>> +        # format and vendor-format is present.
+>> +        format?: evidence-format
+>> +        # The layout it came in, where its vendor defines it.
+>> +        vendor-format?: evidence-vendor-format
+>> +        # The bytes written to its blob.
+>> +        length: uint
+>> +      # Present when the evidence depends on the MRs.
+>> +      mr-generation?: record
+>
+>Later we will need to add 'tsm controlled challenge' meaning the challenge is
+>an output not an input,
 
-and since in my own tests, on a kernel with CONFIG_NR_CPUS=512, when using
-cpusetsize=128 (1024 CPUs) no error happened, that suggests to me that a
-cpusetsize value larger than what the kernel implements is not considered
-an error.
+That fits later without breaking anything: the request's challenge is
+optional already, a result would carry the challenge the TSM chose,
+and device-get would say per object which of the two it is.
 
-Since the --vcpu-affinity parser allows values up to NR_CPUS - 1, can you
-check that using cpusetsize=CPU_ALLOC_SIZE(NR_CPUS) works as intended? For
-musl too?
 
-Thanks,
-Alex
+>
+>> +
+>> +  # The MRs' IDs and descriptions, which do not change; mr-read returns
+>> +  # values, which change with every extension and are read from the hardware.
+>> +  mr-get:
+>> +    type: query
+>> +    fd-access: read
+>> +    optional: true
+>> +    suggested-reply-length: 4K
+>> +    request:
+>> +      # Only this MR; every MR without it.
+>> +      id?: uint(..u32-max)
+>> +    reply:
+>> +      # One per MR, ordered by ID.
+>> +      items[]:
+>> +        # The device's handle for the MR in requests.
+>> +        id: uint(..u32-max)
+>> +        $include: mr-desc
+>> +
+>> +  # One MR's values, and the MR generation they belong to.
+>> +  mr-read:
+>> +    type: query
+>> +    fd-access: read
+>> +    optional: true
+>> +    suggested-reply-length: 4K
+>> +    request:
+>> +      # The MR to read, by the ID mr-get lists.
+>> +      id: uint(..u32-max)
+>> +    reply:
+>> +      mr-generation: record
+>> +      mr-values: record
+>
+>Can we leave the generation for a followup with more understanding
+>what it will be used for and how it is computed?
 
-> +		if (ret == -1)
-> +			die_perror("sched_setaffinity");
-> +	}
-> +
->  	sprintf(name, "kvm-vcpu-%lu", current_kvm_cpu->cpu_id);
->  	kvm__set_thread_name(name);
->  
-> diff --git a/util/util.c b/util/util.c
-> index c4ee033..59855d6 100644
-> --- a/util/util.c
-> +++ b/util/util.c
-> @@ -210,29 +210,12 @@ void *mmap_guest_memfd(struct kvm *kvm, u64 size)
->  int kvm_create_vcpu_thread(struct kvm *kvm, pthread_t *thread,
->  			   void *(*start_routine)(void *), void *arg)
->  {
-> -	pthread_attr_t attr;
-> -	cpu_set_t *affinity;
->  	int ret;
->  
-> -	pthread_attr_init(&attr);
-> -
-> -	affinity = kvm->vcpu_affinity;
-> -	if (affinity) {
-> -		ret = pthread_attr_setaffinity_np(&attr, sizeof(cpu_set_t), affinity);
-> -		if (ret) {
-> -			/* Set errno so the caller can call die_perror(). */
-> -			errno = ret;
-> -			/* kvmtool treats a negative return value as an error. */
-> -			return -ret;
-> -		}
-> -	}
-> -
-> -	ret = pthread_create(thread, &attr, start_routine, arg);
-> +	ret = pthread_create(thread, NULL, start_routine, arg);
->  	if (ret)
->  		errno = ret;
->  
-> -	pthread_attr_destroy(&attr);
-> -
->  	return -ret;
->  }
->  
-> -- 
-> 2.54.0 (Apple Git-157)
-> 
+Okay. Will move that to journal follow-up.
+
+
+>
+>> +
+>> +  # Extends banks of the MR by digests, as TPM2_PCR_Extend.
+>> +  mr-extend:
+>> +    type: action
+>> +    fd-access: read-write
+>> +    optional: true
+>> +    request:
+>> +      # The MR to extend, by the ID mr-get lists.
+>> +      id: uint(..u32-max)
+>> +      # For the banks to extend, each once, in any order.
+>> +      mr-values: record
+>> +    reply:
+>> +      mr-generation: record
+>
+>The comment should say that mr-values must include exactly every bank
+>inside the MR, not more or less.
+
+A subset is meant. v1 wanted every bank, and review of it brought up
+DRTM, which may extend only one bank while several are active:
+
+https://lore.kernel.org/all/auOVbGYJjIQTN53z@MjU3Nj/
+
+So a bank that is not named is not extended, as with TPM2_PCR_Extend,
+and a bank the MR does not have is refused. The comment says neither,
+I'll fix it.
+
+
+>
+>If we want to later add something like a log entry as an option this
+>is easy to extend for that, right?
+
+Yes, a request can gain optional fields. The all_2 branch does that:
+mr-extend takes the data to hash instead of digests, and what to record
+in the journal with it.
+
+
+>
+>This API eventually needs certificates. I expect that Intel is
+>including the certificates embedded within the EAT returned here as
+>signed evidence. AFAIK ARM does the same
+>
+>But AMD seems to pass them through 'auxblob' in tsm_report, so there
+>should be a certificates API here to get them. SPDM also has them
+>detached from the evidence.
+
+I'd not add an op for them. An evidence object has a class, and the
+full branch adds cert-chain beside signed and event-log, so certificates
+could be listed by device-get and read by evidence-get like the log is.
+
+
+Thanks for the review!
+
+
