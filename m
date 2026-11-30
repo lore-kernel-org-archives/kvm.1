@@ -1,91 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030241;
-	b=QeP1SuzyEr1x0X1SduXUZAQflbM4wTPOEC5KVKgV+gEAS1858Ezsb0IAijI+PTvQXl66
-	 aplci6FWXqbRELjY1/5AyD2pAsYTMLQWiR0EUw+mUnK/SYHcUXL2L3qM3zzBUmVw66Mkk
-	 DC0l484tgtFGHWXCaj5JmyI9q6lVFJzFsdGVGpyrbrmaSjJVCcSHbQ3mmJCr39ctB9soV
-	 moyo0srviEg4ZW1mrXcv5ypeDp/SUkgo7V3JaXcx6e7OVgC8XqdvqDEwuZOCe8e1EvGJ+
-	 MBnlAx/k9KTqhrWvPR1ybmGm0il0PczHciLlBt8XUF8hV+sMLsBQDlWS/6aULp44rHQ==
+	t=1796030679;
+	b=AXW0r7dAYktzeFx8IsCKaVr4o5SXfYu+UWKKJM+2t7bne2qIDIEcgJCh9Fm9ExsKvUD7
+	 JsOL9o3S7uZ6TLJvx3OMBwytT1RqcTgP7CAMitEZGjeFofJXU9pTgb0N9J+aZfb4+ZHsD
+	 2oSIoBvm81Huel+r3shZhNq33gEOIW02nGB64oef/RXn/9qs2zENi2YLnYJ+gkshIy28X
+	 WwmfKQhWuFsmQ/YuyVwm6214QSlAxhj7HfIvKmbaR60UsGCvrezoSNlXGrlLvcmUS+e+H
+	 /cl8MWcX+IgHIdRc9SiAUrqf4r4dOg6rq2IRQwB1lzztH7aYonkq7dKusj68VMr9tNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030241;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=B9rkpAnSZMPFffdmS32MQ2vuoJcQsr4fW3C1nP8erBA=;
-	b=rWDdHfxZyJrj5CGm2xsgYijXHaXYg99IOMP+PbwDCQe1PYp9KF/pQfpIqyOyzAm3jP57
-	 tIau5XMqEEdgZBq0cE4TT3MQwNLBOG6J9SsySWJIDcljBv185f7m7H1jsE4oocRmEiYVr
-	 YeBfAawrSfvs3gkME3+8W40NXg3eEkJNINmedWLK/bMlFLiuPS39GjEFJ83Co9jqMKab/
-	 D2VDLwINAVRgwEfd1M0jEx5MAJoHzHerI/Kv2tREshvf3VWxK0JEWRMkpWEYZWWM/WCjK
-	 Tz/D9Fd/OTks69c9CvmE533eknCXEfs8ylyWhblGMiHD9DFlzjuGIiZ1gTiBOulGcyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030679;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=xjCSHAAkLKJaEB2Gg+8AZI8YU1vk1RDGQX60X0jFLKY=;
+	b=f7RN5WCblgsb43O7dfpegLdd7iVS6fJVhKYUv8uMLhY682aaSGvq387/m1Swh6Xm5/Aa
+	 4jI15RNaALNWM295BskztzkjijDm1ERIpmquFcMW9PINQWrITadZMoBgTtIV4yJoBEJpH
+	 EhWQFSllaPzMFy7CghIg9bNxdaeclLi7DDsgN+BnASColBhiDEsrxyJJMS1LvuV4jUk8p
+	 vL/2fqD5geAhrzQPmDW7lH67mrfghIJPeDQBGbKB+2H0ivTqPcfVXFYJvX1tgGiAgpLab
+	 lqPKZ7EC0nBveWjPIehJwLnaxEjKkMAIiGYYM4EFosU3Ohr4keIkDv3bnxVuDa9cSmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="GB5INE/Z";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E358606A31C;
-	Mon, 30 Nov 2026 09:17:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E358606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Qr2HI0A2;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39FBF606A320;
+	Mon, 30 Nov 2026 09:24:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39FBF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GB5INE/Z
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5Yomx2322952;
-	Mon, 30 Nov 2026 09:17:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=B9rkpAnSZMPFffdmS32MQ2vuoJcQsr4fW3C1nP8er
-	BA=; b=GB5INE/ZGrfT+8ITeI0l+Kz+4GAsY5bwEMg4qdx0gSjvnArWZaV5BdviT
-	C1gOPtPAzw1CkETc7tYrX4d+c6M+DtJodkpsl+Hjz8K5DN3G76VmgDo0GJOS0JBG
-	30NcNtUC1MYx8zIwT0N83BhEryZCMoGHadoOHH5DIGEOEqG0TUCot3T8XZzsH8Js
-	RoNRprKXV3+KpzSEMrDSVbNw1K7mfQEqJVejNNbueXSwKFbpbN+1EwsTUVqmOqIK
-	7Pi4d85/RB+KakhGssZyN4T/MvcB9QuNqWSX3NYuBBF/RnCt/dq+RMmgNPr2Bysv
-	bV7moNnGLwmFaaoRnECSCFlB04LmA==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5q21y-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 09:17:09 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5Jib23655178;
-	Mon, 30 Nov 2026 09:17:08 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j899s4fnc-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 09:17:08 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AU9H7vk19399402
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 09:17:08 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DE08C58059;
-	Mon, 30 Nov 2026 09:17:07 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B92C958058;
-	Mon, 30 Nov 2026 09:17:05 +0000 (GMT)
-Received: from li-d98989cc-2c66-11b2-a85c-93ab83b7dd53.ehn-de.ibm.com (unknown [9.68.16.159])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 30 Nov 2026 09:17:05 +0000 (GMT)
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-To: Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>
-Cc: KVM <kvm@vger.kernel.org>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        David Hildenbrand <david@redhat.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>, linux-s390@vger.kernel.org
-Subject: [PATCH] KVM: s390: Don't kick vcpus for floating IRQs that are no longer pending
-Date: Mon, 30 Nov 2026 10:17:04 +0100
-Message-ID: <20261130091704.1566209-1-borntraeger@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Qr2HI0A2
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5941916F2;
+	Mon, 30 Nov 2026 01:24:34 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B29483F7D8;
+	Mon, 30 Nov 2026 01:24:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796030677; bh=HCA4yE+LMsZ57xUyWdEZlfGUWpiZA6iNg+H1Y5tZilc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Qr2HI0A24+YJM0AH7TblJV4bFPhRhP+2YF9faODLXzhDXpYGfwmkG7Vm4YeW51HEX
+	 00nhHDXu2cp6eZm5dlNAdZbvNKiUgxFYn7JVqt4tpjiseAZqC5OPdc3CsVCnh2uVfW
+	 dXUc5mqxxO64NCfwR/x4ESGNtsassOD/YCZ/qNXc=
+Date: Mon, 30 Nov 2026 09:24:28 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org
+Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+Message-ID: <aw1AzFgKKoBU6X2u@e129823.arm.com>
+References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
+ <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
+ <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -95,104 +97,172 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: v6izP4Yya6RsKg14sQFs66fELrkQbkZ7
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNiBTYWx0ZWRfX+DLfZgVKhjpm
- pwyXc9r0KD+EY1dbDFOMH9SgYXjRIOA8yfcRGX1HjDe4r/H5eT9Pe1d91a0jLBCP892MO6g83fI
- P1TKxm7pUhM6KxVucsMlyKk9C4fDs00=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNiBTYWx0ZWRfX3hiTw7Ot8wFt
- ua22NuIanJ+F12aUMZ61LXmAf3IbSdYYc9c3Sovg8kgvi21G4QyZSI0vzZGa75ZMwiXtPj2zNsu
- QBSIGbJmBvzc5aYWoSR91g13iyLyt7BSUOYVXhs17ePcRgiw6J7w+tPNTN/yFHwj06PcEaS8Dpl
- 0b2LNPIbn6391JDxluZQJldOCYZ2jmE7zDr4LqT5dGysbGNc7itY9zHIuD6sRItTf/CCPR+Qi9Z
- hlkdInRBgzk5LlWNQAe9N8zx2uTg7ct2/Rs3oi452LdG4QBqrgV0t+6DCcFd5N1+TgkO5Nv8PRs
- 9LzPtNQFIurUCvNZS4e4AvUeZmkeRpjRfTmlXxpZZ24W4IEzwCUxqYtsj6mQ8A2yNo1f1fBQQCV
- 8qGmJJ0ngcpDxW5dF0Yoyj3oSk/O+Gs6c+kmOLWBVHCTCnxiUuEhyBLs8hn7YRtgyvypVc3Fhzg
- nmqJGh2qU1NOUGR4huA==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0d3f15 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8 a=AFoWG6DqYG5zgwd3J9IA:9
-X-Proofpoint-ORIG-GUID: v6izP4Yya6RsKg14sQFs66fELrkQbkZ7
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300036
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
 
-kick_cpu_irq() searches for a vcpu that can take the injected floating
-IRQ, starting with last_sleep_cpu, and, if it does not find one that
-is suitable it wakes up all vcpus to avoid starvation.
+Hi David,
 
-For GISA interrupts, __inject_io() only sets the IPM bit and the
-hardware may deliver the interrupt to a vcpu running in SIE before
-kick_cpu_irq() looks at it. The IPM bit is then already clear, so
-deliverable_irqs() returns 0 for every vcpu and all vcpus are woken up
-for an interrupt that has already been delivered.
+> On 11/2/26 12:21, Yeoreum Yun wrote:
+> > From: "David Hildenbrand (Arm)" <david@kernel.org>
+> > 
+> > The default helpers fallback to pud_offset(), passing a pointer to the
+> > stack value.
+> > 
+> > Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
+> > but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+> > pointer to the stack value like the default handlers would.
+> > 
+> > With this patch, Drop the arm64 custom variant that did that. As it documents:
+> > 
+> > 	Note: reusing the original pointer means that it may be
+> > 	dereferenced the same (live) page-table entry multiple times.
+> > 	This is safe because it is still only loaded once in the
+> > 	context of each level and the CPU guarantees same-address
+> > 	read-after-read ordering.
+> > 
+> > Do not document this, as the double read will be removed in the next patch.
+> > 
+> > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> > ---
+> >  arch/arm64/include/asm/pgtable.h    | 23 -----------------------
+> >  include/asm-generic/pgtable-nop4d.h |  7 +++++++
+> >  include/asm-generic/pgtable-nopmd.h |  7 +++++++
+> >  include/asm-generic/pgtable-nopud.h |  7 +++++++
+> >  4 files changed, 21 insertions(+), 23 deletions(-)
+> > 
+> > diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+> > index 763c5a411d64e..b391f325670f8 100644
+> > --- a/arch/arm64/include/asm/pgtable.h
+> > +++ b/arch/arm64/include/asm/pgtable.h
+> > @@ -1141,29 +1141,6 @@ static inline bool pgtable_l5_enabled(void) { return false; }
+> >  #define p4d_clear_fixmap()
+> >  
+> >  #define p4d_offset_kimg(dir,addr)	((p4d_t *)dir)
+> > -
+> > -static inline
+> > -p4d_t *p4d_offset_lockless_folded(pgd_t *pgdp, pgd_t pgd, unsigned long addr)
+> > -{
+> > -	/*
+> > -	 * With runtime folding of the pud, pud_offset_lockless() passes
+> > -	 * the 'pgd_t *' we return here to p4d_to_folded_pud(), which
+> > -	 * will offset the pointer assuming that it points into
+> > -	 * a page-table page. However, the fast GUP path passes us a
+> > -	 * pgd_t allocated on the stack and so we must use the original
+> > -	 * pointer in 'pgdp' to construct the p4d pointer instead of
+> > -	 * using the generic p4d_offset_lockless() implementation.
+> > -	 *
+> > -	 * Note: reusing the original pointer means that we may
+> > -	 * dereference the same (live) page-table entry multiple times.
+> > -	 * This is safe because it is still only loaded once in the
+> > -	 * context of each level and the CPU guarantees same-address
+> > -	 * read-after-read ordering.
+> > -	 */
+> > -	return p4d_offset(pgdp, addr);
+> > -}
+> > -#define p4d_offset_lockless p4d_offset_lockless_folded
+> > -
+> >  #endif  /* CONFIG_PGTABLE_LEVELS > 4 */
+> >  
+> >  #define pgd_set_fixmap(addr)	((pgd_t *)set_fixmap_offset(FIX_PGD, addr))
+> > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
+> > index c6a5a43899b50..019c3f074b771 100644
+> > --- a/include/asm-generic/pgtable-nop4d.h
+> > +++ b/include/asm-generic/pgtable-nop4d.h
+> > @@ -39,6 +39,13 @@ static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
+> >  	return (p4d_t *)pgd;
+> >  }
+> >  
+> > +static inline p4d_t *p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
+> > +		unsigned long address)
+> > +{
+> > +	return (p4d_t *)pgdp;
+> > +}
+> > +#define p4d_offset_lockless p4d_offset_lockless
+> > +
+> >  #define p4d_val(x)				(pgd_val((x).pgd))
+> >  #define __p4d(x)				((p4d_t) { __pgd(x) })
+> >  
+> > diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
+> > index 4e5aaf253b6a5..1dd5b165234be 100644
+> > --- a/include/asm-generic/pgtable-nopmd.h
+> > +++ b/include/asm-generic/pgtable-nopmd.h
+> > @@ -49,6 +49,13 @@ static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
+> >  }
+> >  #define pmd_offset pmd_offset
+> >  
+> > +static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
+> > +		unsigned long address)
+> > +{
+> > +	return (pmd_t *)pudp;
+> > +}
+> > +#define pmd_offset_lockless pmd_offset_lockless
+> > +
+> >  #define pmd_val(x)				(pud_val((x).pud))
+> >  #define __pmd(x)				((pmd_t) { __pud(x) } )
+> >  
+> > diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
+> > index 6c9bca78047c4..5a2b0a81ae197 100644
+> > --- a/include/asm-generic/pgtable-nopud.h
+> > +++ b/include/asm-generic/pgtable-nopud.h
+> > @@ -47,6 +47,13 @@ static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
+> >  }
+> >  #define pud_offset pud_offset
+> >  
+> > +static inline pud_t *pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
+> > +		unsigned long address)
+> > +{
+> > +	return (pud_t *)p4dp;
+> > +}
+> > +#define pud_offset_lockless pud_offset_lockless
+> > +
+> >  #define pud_val(x)				(p4d_val((x).p4d))
+> >  #define __pud(x)				((pud_t) { __p4d(x) })
+> >  
+> > 
+> 
+> This commit seems to fix a real issue as reported by sashiko.
+> 
+> @Levi, can you identify the correct Fixes: tag?
+> 
+> 
+> "On arm64 with CONFIG_PGTABLE_LEVELS=3 (CONFIG_ARM64_4K_PAGES=y and
+> CONFIG_ARM64_VA_BITS_39=y), gup_fast_pud_range() passes a stack pointer as
+> pudp to gup_fast_pud_leaf(), turning the post-pinning PUD revalidation
+> check into a no-op.
+> arch/arm64/include/asm/pgtable.h defines pud_offset_lockless() only when
+> CONFIG_PGTABLE_LEVELS > 3 and lacks a folded override matching
+> p4d_offset_lockless_folded().  When CONFIG_PGTABLE_LEVELS is 3,
+> pud_offset_lockless(p4dp, p4d, addr) falls back to the generic
+> pud_offset(&(p4d), addr), which under <asm-generic/pgtable-nopud.h>
+> evaluates to (pud_t *)&p4d: the address of the local p4d variable on the
+> stack of gup_fast_pud_range() rather than the live page table entry.
+> CPU0                                  CPU1
+> gup_fast_pud_range()
+>   pudp = pud_offset_lockless(p4dp, p4d, addr)
+>     /* pudp = (pud_t *)&p4d */
+>   pud = pudp_get(pudp)
+>   gup_fast_pud_leaf(pud, pudp, ...)
+>                                       munmap() / mprotect()
+>                                         /* zaps or write-protects
+>                                            live PUD entry */
+>     folio = try_grab_folio_fast(...)
+>     pud_val(orig) != pud_val(pudp_get(pudp))
+>       /* reads stack p4d; always false */
+> When lockless fast GUP on a 1GB PUD leaf mapping (such as a 1GB HugeTLB or
+> DAX PUD page) races with munmap(), mprotect(), COW fork() or
+> __split_huge_pud(), gup_fast_pud_leaf() re-reads the unchanged stack copy
+> instead of the live entry and fails to detect that the PUD changed before
+> try_grab_folio_fast() acquired the pin.  Callers can then retain pins on
+> or write to an unmapped or write-protected 1GB folio, causing memory or
+> data corruption."
 
-Whenever a candidate vcpu cannot take the IRQ, check whether the IRQ is
-still pending for the VM at all and skip the kick if it is not. The
-common case, where the last_sleep_cpu guess works, is not affected:
-deliverable_irqs() has already looked at the pending IRQs then.
+Thanks. I'll add with
 
-Measured with a 12 vcpu guest doing 4k random reads (4 jobs, iodepth
-32) on a host NVMe attached as virtio-blk with 4 queues mapped to 2
-iothreads, all QEMU threads pinned to vertical high/medium CPUs of a
-shared LPAR (function profile via ftrace, so absolute times include
-tracing overhead):
+  Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
 
-                                   before          after
-  vcpu wakeups per kick            9.05            1.40
-  kick_cpu_irq() avg               4.77us          0.41us
-  eventfd_write() avg (irqfd)      3.67us          0.70us
-  IOPS                             773k - 774k     806k - 809k
-  host CPU per I/O                 7.7us           7.1 - 7.3us
+where applied pXd_offset_lockless() with stack value in the generic implemenation.
 
-virtio-net also shows benefit.
-
-Fixes: 370b3a89cbd9 ("KVM: s390: Improve floating IRQ injection behavior")
-Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-
----
- arch/s390/kvm/s390/interrupt.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/arch/s390/kvm/s390/interrupt.c b/arch/s390/kvm/s390/interrupt.c
-index 31a6074feffcb..df0f89b33147a 100644
---- a/arch/s390/kvm/s390/interrupt.c
-+++ b/arch/s390/kvm/s390/interrupt.c
-@@ -1963,6 +1963,17 @@ static void vcpu_intervention_kick(struct kvm_vcpu *vcpu, u64 type)
- 	kvm_s390_vcpu_wakeup(vcpu);
- }
- 
-+/* Floating IRQs (including GISA IPM) pending for the VM */
-+static unsigned long pending_float_irqs(struct kvm *kvm)
-+{
-+	struct kvm_s390_gisa_interrupt *gi = &kvm->arch.gisa_int;
-+	unsigned long pending = kvm->arch.float_int.pending_irqs;
-+
-+	if (gi->origin)
-+		pending |= (unsigned long)gisa_get_ipm(gi->origin) << IRQ_PEND_IO_ISC_7;
-+	return pending & ~kvm->arch.float_int.masked_irqs;
-+}
-+
- static void kick_cpu_irq(struct kvm *kvm, u64 type, u64 parm)
- {
- 	struct kvm_vcpu *dst_vcpu;
-@@ -1981,6 +1992,9 @@ static void kick_cpu_irq(struct kvm *kvm, u64 type, u64 parm)
- 		if (!is_vcpu_stopped(dst_vcpu) &&
- 		    deliverable_irqs(dst_vcpu) & irq_pend_mask)
- 			break;
-+		/* IRQ already delivered (e.g. via GISA), nobody to kick */
-+		if (!(pending_float_irqs(kvm) & irq_pend_mask))
-+			return;
- 		/* avoid endless loops if all vcpus are stopped */
- 		if (nr_tries++ >= online_vcpus) {
- 			dst_vcpu = NULL;
 -- 
-2.56.1
-
+Sincerely,
+Yeoreum Yun
