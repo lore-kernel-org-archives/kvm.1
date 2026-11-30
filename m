@@ -1,99 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796034512;
-	b=3ADUFuDVJp5N5Us2TeBPHJcT8+Rd6NzlvmT+IGoLntX7XOqDl72pY+T6QzxVGz0JHPnM
-	 xfCuqKzTuivmpasF92wx3eGr1+RTGYoMWFfJ2HUyBHvFAnjOUpj+k8iU5dPZi/P3Vudqi
-	 K0cToeafts66o15nQZcjgcrjfGMUmXwDBnlkjwiJVv4JTvy6TXsCztGRK1Vug0PD1QRbU
-	 GW4RrVY/DtMhqLT4YbwJAr+NJg/LJ8MDwVQx3Gnmg4xofdmrLardC7MyshefYAE9XpGWk
-	 CcHFJXLWOkMKsuaC95kzhdoTbgfosXS/q41jg5DE7EuoiK+8JE/vBtyUqi9NqXzpPRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034512;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vFZPMYlybD+RNTSOW9H0PGa/tGTCi7Y2lcLvrq9sO4k=;
-	b=2TYjshQTkHf37fzN4h16/OijPIcaHsdk3f+fTq+SUnh993UM271DmJjjZp2DUaklwm1D
-	 YlqYwO1/T2rgaS9PP+68CsHUedsl7jEz7xJabUMAx0nuqnE0hdnFFnTIZJmYPEGUgxo/N
-	 x0bc7yN2U/ZgJaot333F66WtwQrSwNvr9xjPpoL0BZagbL8FQCfLOHDWG7CMHpuYZa4nq
-	 XHj8gcQA/8yLFQFJ9oZQ20uZD/z/NDo/+AvagPqIcGscLMD2UfhCbGkrQ6EvwXfE/TU56
-	 jF4OLqAk1Gnns0hxxTRgPMFAsE9L/Cbe2TQfUj8uObfTd8xL5RwqXuEerYBFOp0CzXA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bz6CtfZD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.14
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010014.outbound.protection.outlook.com [52.101.193.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796035237;
+	b=2XmxYDvcyx3g052iB3ercGAq+aK6/udeGxFlOLRAmmsNDO5G4G+8FuVy30Adj0w9U8av
+	 lmvFHls8JCugHRCo3dl0aUcdx4aakUiXKnc3E6IWAeaKIjC+V/wkmBaCMLrWaJYU/pYzz
+	 ojN5c+S2LtKHnpiHpsBrCwOVLjZrZhMd7nic8fTbKwultQUB40zKueyndboi+oOHIkrGN
+	 gGj4KxNuWy4HgflZze6UzzPl2YtPArAvno2JB3/woHYjrb0tDtIBOYCQpAxCn+mp2Xpuv
+	 g1mOeKuh3ItGVadQUuIzwJMgtHai2awtv5LfqDkNqYLZeGCj5VqKH9b/pdfenBjTCeQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035237;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7VMDcWWkadFTdAjJNk9V/dzAnWuuMVOxqNyOHVR1jDc=;
+	b=E9S3i/eVLhjUx5RQkFiBLVnOB2BSFuVHM211+6Bq8E2LOicBmd8h0wTgHL7bHqqRnpnf
+	 tIaSqZqp4V4eXGIFqiUpw+KpSnG5GKL3bZ7AdZqcZW/QukT9FKAjB50ZDr6XesTLXKwgs
+	 zf4b4uuTYMRz43FHab31GEiP40AMBQxO38TlMV7dIWZMe8Y6eCSC+krv6nGDtxtB16f8l
+	 Dx0zDxPUA8YbTYDvin1QWNVlf3uasaxG8PDK2JqaRm2+NEYDeOKwBjQqcR1scSut0Vwlb
+	 ZqDsqM7WM1TYa/rbfXJ3R77xk4Oxy/9rs9TiWGUYcldbwAZtADkZM19RRof4M4pc7KA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OivR3G0f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F4C606A327;
-	Mon, 30 Nov 2026 10:28:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70F4C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F91606A31C;
+	Mon, 30 Nov 2026 10:40:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bz6CtfZD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qbkwE3njlmWuSSRavjdglvFMALffOEB2HLwAGhbeFjyd8hbN05GG8Xztz0NNF2mXUH4VtaPD747LgfrGQ0q59W3FpWhenaE4D3bTNnFL5T+Y+DmReA+Bq0WVquzlclQ8KXwuK38/L8tAfVnPWvp/LFRKIrT4RJwHBqOeXEDzlw8FQitH/KZxgp0SBc8GoBRaDhfKZzXmPJla9TFzN4ePmi9koGER7s/ldzlyRyLHk+vQU/2BUOO5jJtDtJ/Aie3q9MNrfKc2Iwu3/pH4q074c9P3Wwa83aEYk7YeB9wwPv9kJL21pyTY+8OqI83bb66Pgy/v1Yv6JnkFMTKYfEc/iA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vFZPMYlybD+RNTSOW9H0PGa/tGTCi7Y2lcLvrq9sO4k=;
- b=j6WvS8YbjVfwEdfMZdLoDYq+0bDkX6XcpgUdwLj3YqOOyioFtNucgcKWK9DeCf6S1jM4pUSL3iButmZVYXOESqWhgzJNAkmB0OIvN52cEfS5jUZfsEaVkgXP3BZhcW+wqMHuTIbFIZhQ9vJ7JYGjE8WnTe1xgtm8kkCnBZnSVJ/UvWrPOtxs54+qjWKoy3r8/n+qmF7LC++oZIuMxPn7H8ilw9JXa/cak3Yo1QS05aiSl1H/wEMwl4+NIyyLJqb/2I4hLTKgep5NfYEoLuqMH9KN2x9yQFb4pVXdkC9JBta2YhnIRR2MCf/bNBqystCXU5z6HxPw4oA2I0qWIlkijw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vFZPMYlybD+RNTSOW9H0PGa/tGTCi7Y2lcLvrq9sO4k=;
- b=bz6CtfZDC7KSt8RyFMjlj2j4OB0vXrni3d43pEWZvgL+RENy/961+quxLlUiLUTF5LAmt2Dk1GqLpkIXk8s4Ew5GG2OmZ7I2BfUbPLakwPrcKFSCLX9Jj/lKqGsJjMTZ6O6DZGyA+98LdYj2rFzeTw+WVrX1aqEAqnAjq5W7nPk=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SN7PR12MB6837.namprd12.prod.outlook.com (2603:10b6:806:267::10)
- by PH7PR12MB6489.namprd12.prod.outlook.com (2603:10b6:510:1f7::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 10:28:26 +0000
-Received: from SN7PR12MB6837.namprd12.prod.outlook.com
- ([fe80::42e1:d1c1:d50d:b2d0]) by SN7PR12MB6837.namprd12.prod.outlook.com
- ([fe80::42e1:d1c1:d50d:b2d0%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 10:28:26 +0000
-Date: Mon, 30 Nov 2026 10:28:13 +0000
-From: Ankit Soni <Ankit.Soni@amd.com>
-To: Samiullah Khawaja <skhawaja@google.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
-	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	David Woodhouse <dwmw2@infradead.org>, Robin Murphy <robin.murphy@arm.com>, 
-	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, 
-	Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, David Matlack <dmatlack@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Pranjal Shrivastava <praan@google.com>, 
-	Vipin Sharma <vipinsh@google.com>, Nicolin Chen <nicolinc@nvidia.com>, 
-	John Starks <dev@jstarks.net>
-Subject: Re: [PATCH v8 02/18] iommu: Implement IOMMU Live update FLB callbacks
-Message-ID: <ivllaz7nee7sswnx5kkdapkuntjdupx7lraiywn4mbz34rlxc3@n5rauzwii7sk>
-References: <20261123044949.3610702-1-skhawaja@google.com>
- <20261123044949.3610702-3-skhawaja@google.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123044949.3610702-3-skhawaja@google.com>
-X-ClientProxiedBy: MA5P287CA0087.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1d8::16) To SN7PR12MB6837.namprd12.prod.outlook.com
- (2603:10b6:806:267::10)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OivR3G0f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F8C21F00897;
+	Mon, 30 Nov 2026 10:40:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796035236;
+	bh=7VMDcWWkadFTdAjJNk9V/dzAnWuuMVOxqNyOHVR1jDc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OivR3G0f/msPPi3e0Ho8siXaxNPCiAiOweIRi2ypxyK8E4gGrALWC7XSZh5RQjheT
+	 dz6K6Q225w2fo+RmCPCRUp88EllKiTlG5nkGUKD8fruNOzvDCSk32VfWrKxer6ekyr
+	 H9NzdicIMFyjcAKS5YfN3W+Vka5wjcJGDpYEOWt82uQtA6zORzGc4s6S2yLd6u8/yg
+	 RMzMMCKPi+YUaRbvgnHuYBbXXiMh/GuDd5BJ2bObE93zhMz2XRLYZHswwxj9brscRz
+	 R8bCWFSkmh2ZLocUIXcdmmBiwXAHiDsavMxVQMjLADCTr7u+/qkY30mtGjUDUChURI
+	 MOONlgBz0geTg==
+Message-ID: <f61256de-7b63-4de4-bfb7-19308753d4a4@kernel.org>
+Date: Mon, 30 Nov 2026 11:40:18 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -103,617 +51,258 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN7PR12MB6837:EE_|PH7PR12MB6489:EE_
-X-MS-Office365-Filtering-Correlation-Id: bdf8dfb3-e901-42f9-4c09-08df4eccaaf2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261021135927099003|261021123027099003|261021121427099003|261022113327099003|261022105027099003|261022075727099003|261102123227099003|261102130727099003|261009223327099003|261009223027099003|261009221727099003|261009221227099003|261009220027099003|22082099003|18002099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	wd3ilzn3viOtQT+gwzEBdArotoMQ7biqzv5plXkGL8dj9x3M7XcSx0os+1FDa8QHZOXO2ExYbBpXsRnTBFCzX+Hu75jtfBICWxVnxEv5sNzg00oFfqbiE6OoZlc7Rzm7hBi+ELgoul4XStkKFiVocuiCYj2VP5P3uamBhxmLXyLE34IOr6dv+cPkBj9Lm4BTjUMTVk7oE/8V8FqwutAv8cVkpZQh/qKp/cQECtdF66qHw0SweyX6GgmB2aOT1Y7QH0oHFRdUge0sNguL7G2XQtdsmbKu9j5WOWCNjDKjO8q2NawQR+nVSJl/a9DYWx6XUNowav1AG85LAXRID+IGL6qY2FZNVqUc0kSJ7M1SPQKy8VW1txVmQQsLS2XdOM2FImwIwUYtqkR/0jrwQU51jR5CTFqynjjWteE0qfy0WS3TGHV1nry6waQ1VYIhPjXqKBLiViLXCmeCDVKUxNW2sjnG6GGsXNZ8WNxnICSEcUa2hjHR+LREvs0h2xsWA7JPWfghX2JW/7vnd7tQ+kVX/6FqFMxdxiqX6B5nwfQkCIF/SmqcRHLsMLi/TYB2zbQ+Fgz1bCW+Q4skS1vYyT9xgISLZD/dwJ0Xecy9AiApRD29tANcMmyYgh0p+YK2aGBM/5XDukN3eoK2ehqI1z+fF75ZOibIPXcjFRdWztYcbOg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN7PR12MB6837.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261021135927099003)(261021123027099003)(261021121427099003)(261022113327099003)(261022105027099003)(261022075727099003)(261102123227099003)(261102130727099003)(261009223327099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009220027099003)(22082099003)(18002099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?GDOD4RhQIq142wDlVsxIGFOyahvoSvVqYF6robSA7Yx6oi2HcoZCA/movC/i?=
- =?us-ascii?Q?JKHRh+dm0KrVTPRS8P5E+M/AKGT/uDbbZT5h8GdI6Qw2cj+PjPWjMlt06oi+?=
- =?us-ascii?Q?ojPnUwgLtZ38cGHM4TnhAR6w+/UC7K90UC2TN8Bb/xbDRD+7Dcn/shSHfVE6?=
- =?us-ascii?Q?0eo5pS0CbfyWHyKDnE0qM3NoXb67tKRjSJvPCWDtOfZd0lyDFwbBrcacGayf?=
- =?us-ascii?Q?KIFWl4CR91lBphzs44Dv1HBodLd+1AbESViTT4GlVJs9kQEj4VhvS7uL7cpZ?=
- =?us-ascii?Q?FqXWTIs5+fB9uGAcnbKENoAiR7vP1A3YEPNsrmT5MWuvRctolHUIhjwhL8pM?=
- =?us-ascii?Q?/LTaV0/dabC+bmCZN7GLJJdoBZF5/du4IwqZOZ2VMmxdmTskpg6Z7/mO+bM2?=
- =?us-ascii?Q?K/j4QpXc/hmD1D7Emh2dNRyB1+5//XahVOc/hlDzagdqG/xHvcuMIq764/uT?=
- =?us-ascii?Q?ecvoYO9w5rw0sUhWSA99c1F9W2QW+vKYkuEKo+hDgj1eePKk7FzOkov7tWv1?=
- =?us-ascii?Q?lWOz3amiTOLX2ZkbHCDNchbasrCjme2aiRz+mKsbmuR9vD/sp69mLmCQWlrm?=
- =?us-ascii?Q?vQKon4Bacqh+4RRbExhoJQUxR6Kg88ZBWNNlNsbsw+ZDGHPqKC/vOQCdfA3W?=
- =?us-ascii?Q?1Xyv1AqH1IzO7PrUtM79mzH8oGZ4kA+8YVEZXAyl0Mh2Z9F+cQ6CvZV6D7Zs?=
- =?us-ascii?Q?1YER+BvjONbSKC2tAcZa+f2R47OIEyLCqk/lLuuc9WzO0yQTPdsCCAmvZCpc?=
- =?us-ascii?Q?IEiubLAQ2gBYKkNdy7OmCJoXR+O0OVWRwcLIScyq/pi5KE8yQClOMFyY8fKf?=
- =?us-ascii?Q?vHgu8TBFAcnrbd06cvyK2lyoAnCUj8wANFqBv8m74rjSE/gVdSLTsLvY4jJb?=
- =?us-ascii?Q?51oQYrdt8AwnRzsJUAJ31JjETaQTcPZjn6lecA2HU72pUSFdXDUesxSLE8CB?=
- =?us-ascii?Q?JaIR103kVkDzQyYc0Sjd0M3ieftdcoVhZQ+vHMIH8PnQSky2k6SE6Eh7PZp2?=
- =?us-ascii?Q?NrDold/B8AHQZIBIPGO2tqGHi+lAhAcXprUwSTnJKa4qyicd8xc+NvU4N2SW?=
- =?us-ascii?Q?Kj5aBfeoXV5X251AcTdq2jv5YMOeDZhgFdApLh5bN30dEzg3/McoY+zggDTF?=
- =?us-ascii?Q?jbYohiuIyxud1fvuezhBWmyRVFefQS6v1KeVfkU1t9PDYZUxRvVLghjFsOMh?=
- =?us-ascii?Q?dO8EsHM1+gjH3Jfz7xI0yNyc1VQyq8yGahbpKctvmyProSwNEv1R64Y7teu8?=
- =?us-ascii?Q?+/2iIRD/mGk1nzamMWnkMUtkXhooS7TnCq3GmfvhV3M8axueJlzDKBrvz7v7?=
- =?us-ascii?Q?RvKDKsAaCpihjMpjTuramWvHwMXC//wvxnIh0Mk9pclWYciyUS+5hweVwRop?=
- =?us-ascii?Q?xprlekxa4RlTRJEGa8Y8+LuZA0abyjDdOexRwGO0iV56NUjgJkShFXQ+txML?=
- =?us-ascii?Q?3en3ZiidA3u4k44+6zHYqylkC7WymZ2E5i4wF+BSk7O9iLbIfaozallYWZlM?=
- =?us-ascii?Q?8kuyZ+RgPDUdbLlRLT0MM1NTxC/c+HcCr1DPE2OXtN+VKaoptnE8Hch8hFw7?=
- =?us-ascii?Q?iQ+sQ/SkZw6lnxNvaKUTF5ZhsxBZ6XRbUltcx2RHe6UDLOOyIZFSFAm21fGc?=
- =?us-ascii?Q?H10vMO77dLaluYoNz2RIqFghufnhXWNRRnEy24gXDCUoIJNUg9Kfa76Tu7L9?=
- =?us-ascii?Q?ulEf43tWUXi7cJJIAiy+aELRRg84Ra6GPh0hy7TKTRDcQeLEKaoUKxQKQnKF?=
- =?us-ascii?Q?BuMZqYLq5A=3D=3D?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bdf8dfb3-e901-42f9-4c09-08df4eccaaf2
-X-MS-Exchange-CrossTenant-AuthSource: SN7PR12MB6837.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:28:26.1111
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ds+EMMeBvpXK/ix5gaWQVo5Pjj+DKhDkJPHGwsAX5LRI4hnEy69budlIixVgkxL323AjxRb+/KN8nwuLbjE7ww==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6489
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+To: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
+ <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-mips@vger.kernel.org, linux-arch@vger.kernel.org, linux-mm@kvack.org,
+ kvm@vger.kernel.org, kvm-riscv@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linux-openrisc@vger.kernel.org
+References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
+ <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
+ <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
+ <aw1AzFgKKoBU6X2u@e129823.arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <aw1AzFgKKoBU6X2u@e129823.arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 23, 2026 at 04:49:33AM +0000, Samiullah Khawaja wrote:
-> Add liveupdate FLB for IOMMU state preservation. Use KHO preserve memory
-> alloc/free helper functions to allocate memory for the IOMMU Live update
-> FLB object and the serialization structs for device, domain and iommu.
+On 11/30/26 10:24, Yeoreum Yun wrote:
+> Hi David,
 > 
-> During retrieve, walk through the preserved obj array headers and
-> restore each folio. Also recreate the FLB obj.
+>> On 11/2/26 12:21, Yeoreum Yun wrote:
+>>> From: "David Hildenbrand (Arm)" <david@kernel.org>
+>>>
+>>> The default helpers fallback to pud_offset(), passing a pointer to the
+>>> stack value.
+>>>
+>>> Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
+>>> but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+>>> pointer to the stack value like the default handlers would.
+>>>
+>>> With this patch, Drop the arm64 custom variant that did that. As it documents:
+>>>
+>>> 	Note: reusing the original pointer means that it may be
+>>> 	dereferenced the same (live) page-table entry multiple times.
+>>> 	This is safe because it is still only loaded once in the
+>>> 	context of each level and the CPU guarantees same-address
+>>> 	read-after-read ordering.
+>>>
+>>> Do not document this, as the double read will be removed in the next patch.
+>>>
+>>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>>> ---
+>>>  arch/arm64/include/asm/pgtable.h    | 23 -----------------------
+>>>  include/asm-generic/pgtable-nop4d.h |  7 +++++++
+>>>  include/asm-generic/pgtable-nopmd.h |  7 +++++++
+>>>  include/asm-generic/pgtable-nopud.h |  7 +++++++
+>>>  4 files changed, 21 insertions(+), 23 deletions(-)
+>>>
+>>> diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+>>> index 763c5a411d64e..b391f325670f8 100644
+>>> --- a/arch/arm64/include/asm/pgtable.h
+>>> +++ b/arch/arm64/include/asm/pgtable.h
+>>> @@ -1141,29 +1141,6 @@ static inline bool pgtable_l5_enabled(void) { return false; }
+>>>  #define p4d_clear_fixmap()
+>>>  
+>>>  #define p4d_offset_kimg(dir,addr)	((p4d_t *)dir)
+>>> -
+>>> -static inline
+>>> -p4d_t *p4d_offset_lockless_folded(pgd_t *pgdp, pgd_t pgd, unsigned long addr)
+>>> -{
+>>> -	/*
+>>> -	 * With runtime folding of the pud, pud_offset_lockless() passes
+>>> -	 * the 'pgd_t *' we return here to p4d_to_folded_pud(), which
+>>> -	 * will offset the pointer assuming that it points into
+>>> -	 * a page-table page. However, the fast GUP path passes us a
+>>> -	 * pgd_t allocated on the stack and so we must use the original
+>>> -	 * pointer in 'pgdp' to construct the p4d pointer instead of
+>>> -	 * using the generic p4d_offset_lockless() implementation.
+>>> -	 *
+>>> -	 * Note: reusing the original pointer means that we may
+>>> -	 * dereference the same (live) page-table entry multiple times.
+>>> -	 * This is safe because it is still only loaded once in the
+>>> -	 * context of each level and the CPU guarantees same-address
+>>> -	 * read-after-read ordering.
+>>> -	 */
+>>> -	return p4d_offset(pgdp, addr);
+>>> -}
+>>> -#define p4d_offset_lockless p4d_offset_lockless_folded
+>>> -
+>>>  #endif  /* CONFIG_PGTABLE_LEVELS > 4 */
+>>>  
+>>>  #define pgd_set_fixmap(addr)	((pgd_t *)set_fixmap_offset(FIX_PGD, addr))
+>>> diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
+>>> index c6a5a43899b50..019c3f074b771 100644
+>>> --- a/include/asm-generic/pgtable-nop4d.h
+>>> +++ b/include/asm-generic/pgtable-nop4d.h
+>>> @@ -39,6 +39,13 @@ static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
+>>>  	return (p4d_t *)pgd;
+>>>  }
+>>>  
+>>> +static inline p4d_t *p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
+>>> +		unsigned long address)
+>>> +{
+>>> +	return (p4d_t *)pgdp;
+>>> +}
+>>> +#define p4d_offset_lockless p4d_offset_lockless
+>>> +
+>>>  #define p4d_val(x)				(pgd_val((x).pgd))
+>>>  #define __p4d(x)				((p4d_t) { __pgd(x) })
+>>>  
+>>> diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
+>>> index 4e5aaf253b6a5..1dd5b165234be 100644
+>>> --- a/include/asm-generic/pgtable-nopmd.h
+>>> +++ b/include/asm-generic/pgtable-nopmd.h
+>>> @@ -49,6 +49,13 @@ static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
+>>>  }
+>>>  #define pmd_offset pmd_offset
+>>>  
+>>> +static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
+>>> +		unsigned long address)
+>>> +{
+>>> +	return (pmd_t *)pudp;
+>>> +}
+>>> +#define pmd_offset_lockless pmd_offset_lockless
+>>> +
+>>>  #define pmd_val(x)				(pud_val((x).pud))
+>>>  #define __pmd(x)				((pmd_t) { __pud(x) } )
+>>>  
+>>> diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
+>>> index 6c9bca78047c4..5a2b0a81ae197 100644
+>>> --- a/include/asm-generic/pgtable-nopud.h
+>>> +++ b/include/asm-generic/pgtable-nopud.h
+>>> @@ -47,6 +47,13 @@ static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
+>>>  }
+>>>  #define pud_offset pud_offset
+>>>  
+>>> +static inline pud_t *pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
+>>> +		unsigned long address)
+>>> +{
+>>> +	return (pud_t *)p4dp;
+>>> +}
+>>> +#define pud_offset_lockless pud_offset_lockless
+>>> +
+>>>  #define pud_val(x)				(p4d_val((x).p4d))
+>>>  #define __pud(x)				((pud_t) { __p4d(x) })
+>>>  
+>>>
+>>
+>> This commit seems to fix a real issue as reported by sashiko.
+>>
+>> @Levi, can you identify the correct Fixes: tag?
+>>
+>>
+>> "On arm64 with CONFIG_PGTABLE_LEVELS=3 (CONFIG_ARM64_4K_PAGES=y and
+>> CONFIG_ARM64_VA_BITS_39=y), gup_fast_pud_range() passes a stack pointer as
+>> pudp to gup_fast_pud_leaf(), turning the post-pinning PUD revalidation
+>> check into a no-op.
+>> arch/arm64/include/asm/pgtable.h defines pud_offset_lockless() only when
+>> CONFIG_PGTABLE_LEVELS > 3 and lacks a folded override matching
+>> p4d_offset_lockless_folded().  When CONFIG_PGTABLE_LEVELS is 3,
+>> pud_offset_lockless(p4dp, p4d, addr) falls back to the generic
+>> pud_offset(&(p4d), addr), which under <asm-generic/pgtable-nopud.h>
+>> evaluates to (pud_t *)&p4d: the address of the local p4d variable on the
+>> stack of gup_fast_pud_range() rather than the live page table entry.
+>> CPU0                                  CPU1
+>> gup_fast_pud_range()
+>>   pudp = pud_offset_lockless(p4dp, p4d, addr)
+>>     /* pudp = (pud_t *)&p4d */
+>>   pud = pudp_get(pudp)
+>>   gup_fast_pud_leaf(pud, pudp, ...)
+>>                                       munmap() / mprotect()
+>>                                         /* zaps or write-protects
+>>                                            live PUD entry */
+>>     folio = try_grab_folio_fast(...)
+>>     pud_val(orig) != pud_val(pudp_get(pudp))
+>>       /* reads stack p4d; always false */
+>> When lockless fast GUP on a 1GB PUD leaf mapping (such as a 1GB HugeTLB or
+>> DAX PUD page) races with munmap(), mprotect(), COW fork() or
+>> __split_huge_pud(), gup_fast_pud_leaf() re-reads the unchanged stack copy
+>> instead of the live entry and fails to detect that the PUD changed before
+>> try_grab_folio_fast() acquired the pin.  Callers can then retain pins on
+>> or write to an unmapped or write-protected 1GB folio, causing memory or
+>> data corruption."
 > 
-> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
+> Thanks. I'll add with
+> 
+>   Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
+> 
+> where applied pXd_offset_lockless() with stack value in the generic implemenation.
 
-Reviewed-by: Ankit Soni <Ankit.Soni@amd.com>
+Is this something we want to CC stable and merge early?
 
-> ---
->  MAINTAINERS                      |   9 ++
->  drivers/iommu/Kconfig            |  12 ++
->  drivers/iommu/Makefile           |   1 +
->  drivers/iommu/liveupdate.c       | 241 +++++++++++++++++++++++++++++++
->  include/linux/iommu-liveupdate.h |  28 ++++
->  include/linux/kho/abi/iommu.h    | 190 ++++++++++++++++++++++++
->  6 files changed, 481 insertions(+)
->  create mode 100644 drivers/iommu/liveupdate.c
->  create mode 100644 include/linux/iommu-liveupdate.h
->  create mode 100644 include/linux/kho/abi/iommu.h
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index c00d3612c9ac..96ac907af0d6 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -14139,6 +14139,15 @@ F:	include/linux/iova.h
->  F:	include/linux/of_iommu.h
->  F:	rust/kernel/iommu/
->  
-> +IOMMU LIVEUPDATE
-> +M:	Samiullah Khawaja <skhawaja@google.com>
-> +R:	Pranjal Shrivastava <praan@google.com>
-> +L:	iommu@lists.linux.dev
-> +S:	Maintained
-> +F:	drivers/iommu/liveupdate.c
-> +F:	include/linux/iommu-liveupdate.h
-> +F:	include/linux/kho/abi/iommu.h
-> +
->  IOMMUFD
->  M:	Jason Gunthorpe <jgg@nvidia.com>
->  M:	Kevin Tian <kevin.tian@intel.com>
-> diff --git a/drivers/iommu/Kconfig b/drivers/iommu/Kconfig
-> index 85a8d7fdfa30..13d4759c3f4c 100644
-> --- a/drivers/iommu/Kconfig
-> +++ b/drivers/iommu/Kconfig
-> @@ -421,6 +421,18 @@ config IOMMU_DEBUG_PAGEALLOC
->  	  line to activate the runtime checks.
->  
->  	  If unsure, say N.
-> +
-> +config IOMMU_LIVEUPDATE
-> +	bool "IOMMU live update state preservation support"
-> +	depends on LIVEUPDATE && IOMMUFD && 64BIT
-> +	help
-> +	  Enable support for preserving IOMMU state across a kexec live update.
-> +
-> +	  This allows devices managed by iommufd to maintain their DMA mappings
-> +	  during kexec base kernel update.
-> +
-> +	  If unsure, say N.
-> +
->  endif # IOMMU_SUPPORT
->  
->  source "drivers/iommu/generic_pt/Kconfig"
-> diff --git a/drivers/iommu/Makefile b/drivers/iommu/Makefile
-> index 29a26d2a3af1..248adfabd1bc 100644
-> --- a/drivers/iommu/Makefile
-> +++ b/drivers/iommu/Makefile
-> @@ -17,6 +17,7 @@ obj-$(CONFIG_IOMMU_IO_PGTABLE_LPAE) += io-pgtable-arm.o
->  obj-$(CONFIG_IOMMU_IO_PGTABLE_LPAE_KUNIT_TEST) += io-pgtable-arm-selftests.o
->  obj-$(CONFIG_IOMMU_IO_PGTABLE_DART) += io-pgtable-dart.o
->  obj-$(CONFIG_IOMMU_IOVA) += iova.o
-> +obj-$(CONFIG_IOMMU_LIVEUPDATE) += liveupdate.o
->  obj-$(CONFIG_OF_IOMMU)	+= of_iommu.o
->  obj-$(CONFIG_MSM_IOMMU) += msm_iommu.o
->  obj-$(CONFIG_IPMMU_VMSA) += ipmmu-vmsa.o
-> diff --git a/drivers/iommu/liveupdate.c b/drivers/iommu/liveupdate.c
-> new file mode 100644
-> index 000000000000..a1f40e242d93
-> --- /dev/null
-> +++ b/drivers/iommu/liveupdate.c
-> @@ -0,0 +1,241 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +
-> +/*
-> + * Copyright (C) 2026, Google LLC
-> + * Author: Samiullah Khawaja <skhawaja@google.com>
-> + */
-> +
-> +/**
-> + * DOC: IOMMU Live Update
-> + *
-> + * The IOMMU subsystem participates in the Live Update process to preserve its
-> + * IOMMU domains and IOMMU specific state of preserved devices.
-> + *
-> + * File-Lifecycle-Bound (FLB) Data
-> + * ===============================
-> + *
-> + * Preserved state of IOMMU HW needs to be restored during boot when the IOMMU is
-> + * initialized and registered. The preserved IOMMU domains also need to be
-> + * restored and associated with the preserved devices early during boot. For
-> + * this reason, IOMMU subsystem uses LUO File-Lifecycle-Bound Data to store some
-> + * state globally.
-> + *
-> + * During preservation of IOMMUFD into LUO, some of the state is stored in the
-> + * IOMMU FLB so it can be restored during boot. Once the FDs are retrieved from LUO
-> + * the restored state can be reassociated with the relevant IOMMUFDs.
-> + *
-> + * The FLB also contains the state of IOMMU HW that might be shared between
-> + * multiple devices, domains and iommufds. This is restored early during boot
-> + * and no re-association of this state is needed later.
-> + *
-> + * As the state is preserved using KHO, the FLB handler callbacks are called by
-> + * LUO only when the KHO is enabled. So there is no need to check whether KHO is
-> + * enabled in the callback implementation.
-> + *
-> + */
-> +
-> +#define pr_fmt(fmt)    "iommu: liveupdate: " fmt
-> +
-> +#include <linux/errno.h>
-> +#include <linux/iommu-liveupdate.h>
-> +#include <linux/iommu.h>
-> +#include <linux/kexec_handover.h>
-> +#include <linux/kho_block.h>
-> +#include <linux/liveupdate.h>
-> +
-> +/**
-> + * struct iommu_ser_set - Set of serialized objects of one type
-> + * @bs: KHO block set holding the serialized objects
-> + * @it: Iterator used to reserve new objects at the end of @bs
-> + * @count: Number of reserved objects, including the deleted ones
-> + * @head_pa: Field of struct iommu_flb_ser that records the head of @bs
-> + */
-> +struct iommu_ser_set {
-> +	struct kho_block_set bs;
-> +	struct kho_block_set_it it;
-> +	u64 count;
-> +	u64 *head_pa;
-> +};
-> +
-> +struct iommu_flb_obj {
-> +	/* Protects the serialized state and the object sets */
-> +	struct mutex lock;
-> +	struct iommu_flb_ser *ser;
-> +
-> +	struct iommu_ser_set iommu_set;
-> +	struct iommu_ser_set domain_set;
-> +	struct iommu_ser_set device_set;
-> +};
-> +
-> +/*
-> + * Restore a set of serialized objects from the previous kernel. The objects
-> + * are read using the size recorded by the previous kernel in their header.
-> + *
-> + * Failure to restore preserved IOMMU state is considered fatal. This is
-> + * because the IOMMU translations for preserved IOMMUs were kept enabled in the
-> + * previous kernel and the preserved devices have their IOMMU domains still
-> + * present. Not being able to restore means that the memory mapped into
-> + * preserved domains might be already corrupted by the preserved devices.
-> + */
-> +static void iommu_ser_set_restore(struct iommu_ser_set *set, u64 head_pa)
-> +{
-> +	size_t entry_size = sizeof(struct iommu_hdr_ser);
-> +
-> +	if (head_pa) {
-> +		struct kho_block_header_ser *block = phys_to_virt(head_pa);
-> +		struct iommu_hdr_ser *hdr = (void *)(block + 1);
-> +
-> +		entry_size = hdr->size;
-> +	}
-> +
-> +	if (entry_size < sizeof(struct iommu_hdr_ser) ||
-> +	    entry_size > KHO_BLOCK_SIZE - sizeof(struct kho_block_header_ser))
-> +		goto err_fatal;
-> +
-> +	kho_block_set_init(&set->bs, entry_size);
-> +	if (kho_block_set_restore(&set->bs, head_pa))
-> +		goto err_fatal;
-> +
-> +	return;
-> +
-> +err_fatal:
-> +	panic("Failed to restore IOMMU Live Update FLB\n");
-> +}
-> +
-> +static void iommu_liveupdate_flb_free(struct iommu_flb_obj *obj)
-> +{
-> +	kho_block_set_destroy(&obj->domain_set.bs);
-> +	kho_block_set_destroy(&obj->device_set.bs);
-> +	kho_block_set_destroy(&obj->iommu_set.bs);
-> +
-> +	kho_unpreserve_free(obj->ser);
-> +	mutex_destroy(&obj->lock);
-> +	kfree(obj);
-> +}
-> +
-> +static int iommu_liveupdate_flb_preserve(struct liveupdate_flb_op_args *argp)
-> +{
-> +	struct iommu_flb_obj *obj;
-> +	struct iommu_flb_ser *ser;
-> +
-> +	/* obj exists only in the current kernel to track preserved state */
-> +	obj = kzalloc_obj(*obj, GFP_KERNEL);
-> +	if (!obj)
-> +		return -ENOMEM;
-> +
-> +	/* ser is allocated via KHO and will survive the kexec */
-> +	ser = kho_alloc_preserve(sizeof(*ser));
-> +	if (IS_ERR(ser)) {
-> +		kfree(obj);
-> +		return PTR_ERR(ser);
-> +	}
-> +
-> +	mutex_init(&obj->lock);
-> +	obj->ser = ser;
-> +	ser->version = IOMMU_LUO_FLB_VERSION;
-> +
-> +	kho_block_set_init(&obj->domain_set.bs, sizeof(struct iommu_domain_ser));
-> +	obj->domain_set.head_pa = &ser->domain_block_phys;
-> +	kho_block_set_init(&obj->device_set.bs, sizeof(struct iommu_device_ser));
-> +	obj->device_set.head_pa = &ser->device_block_phys;
-> +	kho_block_set_init(&obj->iommu_set.bs, sizeof(struct iommu_hw_ser));
-> +	obj->iommu_set.head_pa = &ser->iommu_block_phys;
-> +
-> +	argp->obj = obj;
-> +	argp->data = virt_to_phys(ser);
-> +	return 0;
-> +}
-> +
-> +static void iommu_liveupdate_flb_unpreserve(struct liveupdate_flb_op_args *argp)
-> +{
-> +	iommu_liveupdate_flb_free(argp->obj);
-> +}
-> +
-> +static void iommu_liveupdate_flb_finish(struct liveupdate_flb_op_args *argp)
-> +{
-> +	struct iommu_flb_obj *obj = argp->obj;
-> +
-> +	kho_block_set_destroy(&obj->domain_set.bs);
-> +	kho_block_set_destroy(&obj->device_set.bs);
-> +	kho_block_set_destroy(&obj->iommu_set.bs);
-> +
-> +	folio_put(virt_to_folio(obj->ser));
-> +	mutex_destroy(&obj->lock);
-> +	kfree(obj);
-> +}
-> +
-> +static int iommu_liveupdate_flb_retrieve(struct liveupdate_flb_op_args *argp)
-> +{
-> +	struct iommu_flb_obj *obj;
-> +	struct iommu_flb_ser *ser;
-> +
-> +	obj = kzalloc_obj(*obj, GFP_KERNEL);
-> +	if (!obj) {
-> +		/*
-> +		 * If retrieve fails, the finish path won't be called as
-> +		 * can_finish() will fail, preventing the restore.
-> +		 */
-> +		return -ENOMEM;
-> +	}
-> +
-> +	/* Data must be present and valid from the previous kernel */
-> +	if (!kho_restore_folio(argp->data))
-> +		panic("Failed to restore IOMMU Live Update FLB\n");
-> +
-> +	ser = phys_to_virt(argp->data);
-> +
-> +	/*
-> +	 * FLB version mismatch is considered fatal for security reasons for
-> +	 * now. Check it before restoring the arrays, as their layout depends
-> +	 * on the version.
-> +	 */
-> +	if (ser->version != IOMMU_LUO_FLB_VERSION)
-> +		panic("Incoming IOMMU FLB version (v%llu) is incompatible with this kernel (v%d)\n",
-> +		      ser->version, IOMMU_LUO_FLB_VERSION);
-> +
-> +	mutex_init(&obj->lock);
-> +	obj->ser = ser;
-> +
-> +	iommu_ser_set_restore(&obj->domain_set, ser->domain_block_phys);
-> +	iommu_ser_set_restore(&obj->device_set, ser->device_block_phys);
-> +	iommu_ser_set_restore(&obj->iommu_set, ser->iommu_block_phys);
-> +	argp->obj = obj;
-> +	return 0;
-> +}
-> +
-> +static struct liveupdate_flb_ops iommu_flb_ops = {
-> +	.preserve = iommu_liveupdate_flb_preserve,
-> +	.unpreserve = iommu_liveupdate_flb_unpreserve,
-> +	.retrieve = iommu_liveupdate_flb_retrieve,
-> +	.finish = iommu_liveupdate_flb_finish,
-> +};
-> +
-> +static struct liveupdate_flb iommu_flb = {
-> +	.compatible = IOMMU_LUO_FLB_COMPATIBLE,
-> +	.ops = &iommu_flb_ops,
-> +};
-> +
-> +/**
-> + * iommu_liveupdate_register_flb() - Register IOMMU Live Update FLB
-> + * @handler: Live Update file handler to associate FLB with
-> + *
-> + * Register a Live Update FLB for IOMMU state preservation with the file
-> + * handler.
-> + *
-> + * Return: 0 on success, or negative error code.
-> + */
-> +int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler)
-> +{
-> +	return liveupdate_register_flb(handler, &iommu_flb);
-> +}
-> +EXPORT_SYMBOL_GPL(iommu_liveupdate_register_flb);
-> +
-> +/**
-> + * iommu_liveupdate_unregister_flb() - Unregister IOMMU Live Update FLB
-> + * @handler: Live Update file handler to associate FLB with
-> + */
-> +void iommu_liveupdate_unregister_flb(struct liveupdate_file_handler *handler)
-> +{
-> +	liveupdate_unregister_flb(handler, &iommu_flb);
-> +}
-> +EXPORT_SYMBOL_GPL(iommu_liveupdate_unregister_flb);
-> diff --git a/include/linux/iommu-liveupdate.h b/include/linux/iommu-liveupdate.h
-> new file mode 100644
-> index 000000000000..4755ab3cd67a
-> --- /dev/null
-> +++ b/include/linux/iommu-liveupdate.h
-> @@ -0,0 +1,28 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +
-> +/*
-> + * Copyright (C) 2026, Google LLC
-> + * Author: Samiullah Khawaja <skhawaja@google.com>
-> + */
-> +
-> +#ifndef _LINUX_IOMMU_LIVEUPDATE_H
-> +#define _LINUX_IOMMU_LIVEUPDATE_H
-> +
-> +#include <linux/iommu.h>
-> +#include <linux/liveupdate.h>
-> +#include <linux/kho/abi/iommu.h>
-> +
-> +#ifdef CONFIG_IOMMU_LIVEUPDATE
-> +int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler);
-> +void iommu_liveupdate_unregister_flb(struct liveupdate_file_handler *handler);
-> +#else
-> +static inline int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler)
-> +{
-> +	return 0;
-> +}
-> +
-> +static inline void iommu_liveupdate_unregister_flb(struct liveupdate_file_handler *handler)
-> +{
-> +}
-> +#endif
-> +#endif /* _LINUX_IOMMU_LIVEUPDATE_H */
-> diff --git a/include/linux/kho/abi/iommu.h b/include/linux/kho/abi/iommu.h
-> new file mode 100644
-> index 000000000000..a36b498941b0
-> --- /dev/null
-> +++ b/include/linux/kho/abi/iommu.h
-> @@ -0,0 +1,190 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +
-> +/*
-> + * Copyright (C) 2026, Google LLC
-> + * Author: Samiullah Khawaja <skhawaja@google.com>
-> + */
-> +
-> +#ifndef _LINUX_KHO_ABI_IOMMU_H
-> +#define _LINUX_KHO_ABI_IOMMU_H
-> +
-> +#include <linux/mutex_types.h>
-> +#include <linux/bits.h>
-> +#include <linux/compiler.h>
-> +#include <linux/kho/abi/block.h>
-> +#include <linux/types.h>
-> +
-> +/**
-> + * DOC: IOMMU File-Lifecycle Bound (FLB) Live Update ABI
-> + *
-> + * This header defines the ABI for preserving IOMMU state across kexec using
-> + * Live Update File-Lifecycle Bound (FLB) data.
-> + *
-> + * This interface is a contract. Any modification to any of the serialization
-> + * structs defined here constitutes a breaking change. Such changes require
-> + * incrementing the version number in IOMMU_LUO_FLB_VERSION.
-> + *
-> + * Memory Layout of Serialization Structures:
-> + * ==========================================
-> + *
-> + * Each serialized type (IOMMU, Domain, Device) is stored in a set of KHO
-> + * serialization blocks (see include/linux/kho/abi/block.h). Each block starts
-> + * with a struct kho_block_header_ser, followed by the serialized objects of
-> + * the respective type. Blocks are linked through the next field of the header.
-> + *
-> + * Top Level (struct iommu_flb_ser):
-> + * +---------------------------+
-> + * | - iommu_block_phys        |
-> + * | - domain_block_phys       |
-> + * | - device_block_phys       |
-> + * +---------------------------+
-> + *
-> + * For example see below the representation of the domain blocks.
-> + *
-> + * +---------------------------+   +---------------------------+
-> + * | kho_block_header_ser      |-->| kho_block_header_ser      |--> NULL
-> + * | - next                    |   | - next                    |
-> + * | - count                   |   | - count                   |
-> + * |                           |   |                           |
-> + * | [ iommu_domain_ser ]      |   | [ iommu_domain_ser ]      |
-> + * | [ iommu_domain_ser ]      |   | [ iommu_domain_ser ]      |
-> + * | ...                       |   | ...                       |
-> + * +---------------------------+   +---------------------------+
-> + *
-> + * Each object in a block starts with a common header (iommu_hdr_ser). The
-> + * size in the header is the size of each object in the block, so the next
-> + * kernel can read the objects even if their size has changed.
-> + * For example, the layout of struct iommu_domain_ser is:
-> + *
-> + *   +-----------------------------+
-> + *   | iommu_domain_ser            |
-> + *   | +-------------------------+ |
-> + *   | | hdr (iommu_hdr_ser)     | |
-> + *   | | - ref_count             | |
-> + *   | | - deleted / incoming    | |
-> + *   | +-------------------------+ |
-> + *   | - top_table_phys          | |
-> + *   | - top_level               | |
-> + *   | - restored_domain         | |
-> + *   +-----------------------------+
-> + *
-> + * This pattern applies identically to iommu_device_ser and iommu_hw_ser.
-> + */
-> +
-> +#define IOMMU_LUO_FLB_COMPATIBLE "iommu-liveupdate"
-> +#define IOMMU_LUO_FLB_VERSION 1
-> +
-> +/**
-> + * enum iommu_type_ser - Type of the IOMMU being preserved
-> + * @IOMMU_SER_TYPE_INVALID: Invalid type of IOMMU
-> + *
-> + * IOMMU type is stored in the IOMMU HW state to differentiate between various
-> + * IOMMU HWs.
-> + */
-> +enum iommu_type_ser {
-> +	IOMMU_SER_TYPE_INVALID,
-> +};
-> +
-> +#define IOMMU_SER_FLAG_DELETED	BIT(0)
-> +#define IOMMU_SER_FLAG_INCOMING	BIT(1)
-> +
-> +/**
-> + * struct iommu_hdr_ser - Common header for all serialized IOMMU objects
-> + * @ref_count: Reference count for the object
-> + * @flags: Bitmask of IOMMU_SER_FLAG_* flags indicating object state
-> + * @size: Size of the serialized object
-> + * @features: Bitmask of object specific features used by the preserved state
-> + */
-> +struct iommu_hdr_ser {
-> +	u32 ref_count;
-> +	u32 flags;
-> +	u32 size;
-> +	u32 features;
-> +} __packed;
-> +
-> +/**
-> + * struct iommu_domain_ser - Serialized state of an IOMMU domain
-> + * @hdr: Common object header
-> + * @top_table_phys: Physical address of the top-level page table
-> + * @top_level: Level of the top-level page table
-> + * @max_vasz_lg2: Maximum number of bits the VA can contain
-> + * @sign_extend: FEAT_SIGN_EXTEND is enabled for this domain
-> + * @padding: Padding
-> + * @restored_domain: Pointer to the restored domain (valid only after restore)
-> + */
-> +struct iommu_domain_ser {
-> +	struct iommu_hdr_ser hdr;
-> +	u64 top_table_phys;
-> +	u64 top_level;
-> +	u32 max_vasz_lg2;
-> +	u8 sign_extend;
-> +	u8 padding[3];
-> +	struct iommu_domain *restored_domain;
-> +} __packed;
-> +
-> +/**
-> + * struct iommu_attachment_ser - Serialized attachment between device and domain.
-> + * @attachment_id: ID of the attachment between device and domain.
-> + * @domain_phys: Physical address of the domain
-> + * @pasid: PASID of the attachment
-> + * @padding: Padding
-> + */
-> +struct iommu_attachment_ser {
-> +	u64 attachment_id;
-> +	u64 domain_phys;
-> +	u32 pasid;
-> +	u32 padding;
-> +} __packed;
-> +
-> +/**
-> + * struct iommu_device_ser - Serialized state of a device
-> + * @hdr: Common object header
-> + * @devid: Device ID
-> + * @pci_domain_nr: PCI domain number
-> + * @dma_owner_token: Token to identify the DMA owner of this device
-> + * @iommu_phys: Physical address of the serialized IOMMU the device is behind
-> + * @attachment: Attachment of the device to its domain
-> + * @reserved: Reserved for future common fields.
-> + */
-> +struct iommu_device_ser {
-> +	struct iommu_hdr_ser hdr;
-> +	u32 devid;
-> +	u32 pci_domain_nr;
-> +	u64 dma_owner_token;
-> +	u64 iommu_phys;
-> +	struct iommu_attachment_ser attachment;
-> +	u64 reserved[2];
-> +} __packed;
-> +
-> +/**
-> + * struct iommu_hw_ser - Serialized state of an IOMMU instance
-> + * @hdr: Common object header
-> + * @token: Unique token to identify the IOMMU instance
-> + * @type: IOMMU type serialized state belongs to
-> + * @reserved: Reserved for future common fields.
-> + */
-> +struct iommu_hw_ser {
-> +	struct iommu_hdr_ser hdr;
-> +	u64 token;
-> +	u64 type;
-> +	u64 reserved[2];
-> +} __packed;
-> +
-> +/**
-> + * struct iommu_flb_ser - Top-level serialization structure
-> + * @version: Version of the serialized data, IOMMU_LUO_FLB_VERSION
-> + * @iommu_block_phys: Physical address of the first KHO block of IOMMU HWs, or
-> + *                    0 if none
-> + * @domain_block_phys: Physical address of the first KHO block of domains, or
-> + *                     0 if none
-> + * @device_block_phys: Physical address of the first KHO block of devices, or 0
-> + *                     if none
-> + */
-> +struct iommu_flb_ser {
-> +	u64 version;
-> +	u64 iommu_block_phys;
-> +	u64 domain_block_phys;
-> +	u64 device_block_phys;
-> +} __packed;
-> +
-> +#endif /* _LINUX_KHO_ABI_IOMMU_H */
-> -- 
-> 2.56.1.809.ga0b61035b5-goog
-> 
+-- 
+Cheers,
+
+David
