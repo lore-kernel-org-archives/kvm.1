@@ -1,54 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048341;
-	b=kKr2br4OdvCdK9vyq6jUILDXOWb5hwrAY3h6fpnIHjTpuEJSuLdecj8Lcydl3E9gcmg4
-	 wp+E1B2blE2oDfltV62LSf0nGJYU07eCIiWKF5SyyXFWXKuZOhQTt4y77Djw06/EBPI/C
-	 hrgp2Z0vmi81rkI/zP7Y/CGM+z8jwAWM965x+LV1Fs4iAql45/LIYYS5DH66JAQSPGxFS
-	 5GLou3mU/2Ek7kPqrM5DrVvafNCdl3tPb6/CSfFgS6opuG7v2QUHo1EXt4wkZfKToBECw
-	 mfObWkYkFe8NcL4Bk/ZVIz31eP3Z0zKj+OTFQT3khf+6u6T7HpaazzIcU/Y/y2s5rgw==
+	t=1796048402;
+	b=DD9yv/y+3w+0b4ZhhlMRer9d+lhegfQqZVBctkS+xgm4u2KO53oZuf/esnH0brfd7UcR
+	 mAVqj7pye2Yr6/S7Mhe66mV4U0IOssz7kevOx2idjvCPIJ6yIVIuJNRU4HfBrPLS4J64n
+	 W5GUA+4larpeRZ/5MbmyLmwP2bHe5LaMP8g3ogIz63zx+lVcF7NapMfl0YDTrrAlIjwaf
+	 p6zrOMj2nNX4id/N5p0JZCybPIbeLceJoSxnZ71N/86IXM2pHI33niJbR4QnGDs4+RNNf
+	 xx30Cu7rqUFBLEhduRMDwSWaq6CKmjTTON9mPGJO2ParCr2knffUXIqYiFsBwUUiyTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048341;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7hs14Qq5pCR3z4WjC1vmjWVFUmPR1SwmgO0162MVSbc=;
-	b=UxLc14NjjHifg68y42JBWxrM6DdZqWofAGRPL70QK9/+/KZwSTRnO0fiQ+jbISaijaXE
-	 SXkGngpJfrl/WaMSa5iBCk3r0CjI4V1TXs4ISOiSKLl/qNWi3Hf2vJHXm+08tsXyJRtSZ
-	 bQFbUo+XJgQQclO7pCe8YRt+J4zvUrD441rigtWvuG6Uj87ANdG+/AMa3swu2NVF4mYyW
-	 P8ApRWcYjTfW0cd/+YxgiuiddnLpSHy6V7UAlO/GsNW27ddic2UkhOzQtoGhhVtCBVksh
-	 qnvVBBaIUvI7c82W+HWpehVBcdScv+llMllixy4p1soJZmxVR+k8i1hIulzvf+0enDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048402;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=7CtcVUGI1/fc//QAFc/0IZQlbIOE8eEHtGptu4HE0l8=;
+	b=pLhElMuQMb4EfNUlLFBLdJaUrQ8N4NCcAbfqbgFDJ8RUGIMb34pbQi85uxxz64t33v5H
+	 mo14OJHqiHlaky8VG9U1pbxPvGD0MLmX3r0UkpY05sR91KmDJpZUVpO292OI6fM5WGOVB
+	 5YOoHLCcT75EQAO3NB6y8ci8R4sscr799dJylwvoe9EWsR7wRzCFPyFwWFVnMCYvavqEE
+	 lki4CpRcM/i6lxOmX55x8SSh/fvk40fVyXyg6C5DEhsFtXf/TpXgnPxN2gzLc6WhtQPAC
+	 PKptlcs6464FQaugOcYq1ab2Lj+1sVpyKM3UH/XQKlhHbQBxIGUGTQroY/5Hp1RK2hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XeZiWvKg;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DA76F606A31C
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:19:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA76F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=mbbzFGlb;
+	arc=none smtp.remote-ip=209.85.167.44
+Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13623606A68C
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:20:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13623606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XeZiWvKg
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DEE291595;
-	Mon, 30 Nov 2026 06:18:56 -0800 (PST)
-Received: from raptor (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 53FD93F7D8;
-	Mon, 30 Nov 2026 06:18:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796048339; bh=NkoXfhZyQOKmS7f284PA33BaatZNbGFd3ItlY7HcFdU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=XeZiWvKgoHNnNBS4h086HhxTvYIY6cglphus3hyeGtH4wqbIlahjgdFrdZ4+IhyRV
-	 Glj1Ez62nJ45lW+k4KO/Yt85r7AR2sdI2NQxeRmLeCjH5QWtBAdwtxx63iWXuRty1n
-	 zuKPuWj8Ggjrd1Ft6XJeGFXm9I0oPvmz6eWXY994=
-Date: Mon, 30 Nov 2026 14:18:55 +0000
-From: Alexandru Elisei <alexandru.elisei@arm.com>
-To: Paolo Bonzini <pbonzini@redhat.com>
-Cc: kvm@vger.kernel.org
-Subject: Re: [PATCH kvm-unit-tests] run_tests: replace disabled_if with target
-Message-ID: <aw2Fz-fSgPdr5_49@raptor>
-References: <20261127112751.2510760-1-pbonzini@redhat.com>
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=mbbzFGlb
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c14f3dab66so9925744e87.0
+        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 06:20:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796048399; x=1796653199; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7CtcVUGI1/fc//QAFc/0IZQlbIOE8eEHtGptu4HE0l8=;
+        b=mbbzFGlbDB6aqdvoPJNyusIVy2Jh5kB4fLFeg+jFtzrT9zSK1bT/OGeNKYYKqwf7mS
+         s65Ru0wAPyyYH0D9Usya7QQg+sDfCkTqWEFjix6MUDkl44v794pdGQlr0MX91bw3630m
+         dXBHLVN1n+fs7dADE7yGRN+D/nVimzY7CSCQEFKeMvVR4tFm7mTJX+rd4+eDJ2hYFF0X
+         jocHuX9YO4TG5eTcX2gEwqipjYaYnxoXgYzt8QutPRkVHZH0Smcvu2f9qAXWFO2zXNKh
+         U9totxxEIl4WarNF0NBqhxvZL3hNwTd70Z5udMNvm3VLN/jYjn9TihY84okuLIQgFUIf
+         92TQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796048399; x=1796653199;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7CtcVUGI1/fc//QAFc/0IZQlbIOE8eEHtGptu4HE0l8=;
+        b=cpvDhHS+teHC6kha94OBEbrK7fajlk3WyKEEhakD5aKRHXK4Njcy/+ZX79anVtSc8c
+         5JUr0ydB3pxjhldj/pHe+DDLdG71L1Oybz+ROzifBiOEIWx+4dbYE84sp8p7T262rKRO
+         AN/iz2b40b7U5FW2bsowD2GWMQghvQxA49dvFu+V5eQuCIN5/JrBsv24GXRz/FSEqtmB
+         DztEnrZoODNFNbBeSD11XC8W8lXNCBXP14VpQ/0bTUQW9G2vreWvCxdpomrwpGTceGi7
+         LXvZnyRvivspEjHOSlgC9caPR3+ARTk1rdwferSVB02LCiIDrpR14k6iUlDxnx8yk4XZ
+         ecaQ==
+X-Forwarded-Encrypted: i=1; AL+hErHGklbSTA2ROtVKUB6v4uSiwfz32J/aEeXtYfUvjdPsOBr8njBA5kCJf3FIV3hx6OPhmf4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+iuMpcDXenm/yRusM3OMECpbb8J1ru8mCESIbOt3zflhat2aX7
+	9shhqxXUer85K1sQ1WKRbhWNaYPk0+QaqgF9UysB3ZzEwhQzGinD8ivNkRPlRNhUI3k=
+X-Gm-Gg: AZFdTZfI6bm+x5bfbvXu/ci5TFGz3l1ngSqL4RNHl9Gj2AM52T0uGlMC20CKskAejXQ
+	fHly4aoTyqMB/5ujHq+3KjiMOnMglAovff6D4hqh4GpC0uYdP3NEUFz73/as8XUnN8YUid6X/OK
+	yeWvnmCSgFBnFuGxmA5s3J5TSfahjHEQlsnmvro3gwa7Hww85GbMILqAgTkRtdsZAhqHN/RPPi+
+	I3sOxIlWEqzu+Djbn2BLoBYvHMuv5AYFPnXUDa7uoMls0F7vx4qmOt07qJUg7UE0Z3i+cYtOS1c
+	xCEm0gaaBC1PhIGr+xkotVYnoYnDNQ4EFT8KmGhOYGO6tEaRUsmd6BkQw/CzmE/AjC4gJBJgIf7
+	53yawhtkNHaCeQvNEppGnJT9ZTIeFMJ5VP4Otb82Sciism58vdu+6FbAyeE6F0zNd9nfRsaDVVm
+	UquXvLxfS5IyCw7fiTOpnJs2lT26Rm9EA2OPJcUoEN89+W3ovojrDYRCoIVrCefuEaXHuwM1CGW
+	/TcD+Pbpxn0T6s25J9jGbtQ2FOYbIE9LJmdDMuXAMeB9ZpQaH7lGqf7CbBteLavLek0us/mW9lO
+	xLSefoCpSYoawhNTI1NX451WFjE8987CrIziyuvP
+X-Received: by 2002:a05:6512:401d:b0:5c3:38ba:937e with SMTP id 2adb3069b0e04-5c338ba9530mr3590064e87.13.1796048399105;
+        Mon, 30 Nov 2026 06:19:59 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcf332c9sm8416352e87.7.2026.11.30.06.19.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:19:58 -0800 (PST)
+Date: Mon, 30 Nov 2026 15:19:54 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
+ core
+Message-ID: <aw2B8Bz6hClyrtUY@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us>
+ <179573913907.519186.16798649738277789303.b4-review@b4>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,235 +110,220 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127112751.2510760-1-pbonzini@redhat.com>
+In-Reply-To: <179573913907.519186.16798649738277789303.b4-review@b4>
 
-Hi Paolo,
+Fri, Nov 27, 2026 at 01:25:39AM +0100, jgg@nvidia.com wrote:
+>> Add provider validation, instance registration and lifecycle management
+>> for the attestation family. Each instance is a device of the attestation
+>> class, with a node under /dev/attestation/, and embeds its CTLV
+>> instance and node.
+>> 
+>> The provider descriptor is one immutable evidence and MR contract; MR
+>> state follows in the next patch. The core object can be compile-checked
+>> here. CONFIG_ATTESTATION remains unwired until the CTLV handlers land.
+>> 
+>> Assisted-by: Cursor: GPT-5.6 Sol
+>> Assisted-by: Cursor: Claude Opus 5.5
+>> Signed-off-by: Jiri Pirko <jiri@nvidia.com>
+>> ---
+>> RFC->RFCv2:
+>> - gave attestation its own device, class and /dev/attestation/ nodes,
+>>   each a struct ctlv_device
+>> - dropped the goto from attestation_registry_insert()
+>> - noted that instance indexes are never reused
+>> - selected CRYPTO_HASH_INFO
+>> - selected CTLV instead of depending on it
+>> - kept each guard() on one line
+>> - dropped the journal from the Kconfig help
+>> - dropped read(), poll() and the event teardown
+>> - refused hash algorithms the hash-algo enum does not list
+>> - gave each evidence object a class and the formats it may have
+>> - dropped max_total_output_length
+>> - took each signed object's challenge lengths as a list, ascending
+>>   and disjoint
+>> - left the object count and challenge length limits to CTLV
+>> - added attestation_evidence_write(), for blobs of any length
+>> - let a request omit the challenge
+>> - separated the steps of the longer functions
+>> - took an MR's algorithms in any order, each once
+>> - let mr_extend get the digests of some of an MR's banks
+>> - required mr_read of a provider with MRs, as every MR can be read
+>> - said that an MR's extend cap is fixed
+>> - took the UAPI headers from include/uapi/ctlv/
+>> - named evidence objects by ID, and had the provider give each
+>>   result's format
+>> ---
+>>  MAINTAINERS                         |   1 +
+>>  drivers/attestation/Kconfig         |  12 +
+>>  drivers/attestation/Makefile        |   4 +
+>>  drivers/attestation/core/core.c     | 429 ++++++++++++++++++++++++++++
+>>  drivers/attestation/core/internal.h |  21 ++
+>
+>Traditionally subsystems put their core code in the top dir and
+>drivers in sub dirs, or loose in the main dir too. The really big big
+>subsystems use a subdir for core.
 
-On Fri, Nov 27, 2026 at 12:27:51PM +0100, Paolo Bonzini wrote:
-> All instances of disabled_if are used to prevent the test from running
-> with kvmtool.  Make that explicit, just making target.
+Okay. Makes sense.
 
-The plan with disabled_if was to use it to express more complex conditions, for
-example, do not run the test if the vmm is kvmtool and efi is enabled.
 
-No problem with replacing it with target, since that's the way it ended up being
-used. If we find ourselves needed something more complex than target, we can
-revisit the disabled_if test parameter, or find something else.
+>
+>I think in this case we should skip the core/ subdir. Linus has also
+>complained about the directory name stuttering like core/core.c in the
+>past.
+>
+>> [ ... 78 lines skipped ... ]
+>> +/* A reply carries only what hash-algo in ctlv-attestation.yaml lists. */
+>> +static bool attestation_algorithm_valid(enum hash_algo algorithm)
+>> +{
+>> +	return algorithm >= 0 && algorithm <= HASH_ALGO_SHA3_512 && hash_digest_size[algorithm] &&
+>> +	       hash_digest_size[algorithm] <= HASH_MAX_DIGESTSIZE;
+>
+><= HASH_ALGO_SHA3_512 should be < ARRAY_SIZE(hash_digest_size) ?
 
-> 
-> Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-> ---
->  arm/unittests.cfg       | 14 +++++++-------
->  docs/unittests.txt      | 16 +++++-----------
->  scripts/common.bash     | 12 ++++++------
->  scripts/runtime.bash    |  8 ++++----
->  scripts/s390x/func.bash |  5 +++--
->  5 files changed, 25 insertions(+), 30 deletions(-)
+Sure.
 
-I tried to apply your patch, but git rejected it when applying to
-scripts/common.bash.
 
-Looking at common.bash from current master (commit 32f8ad451c5e, "Merge tag
-'kvm-x86-2026.10.02' of https://github.com/kvm-x86/kvm-unit-tests into HEAD'),
-there is no variable named 'current' in for_each_unittest().
+>
+>> +}
+>> +
+>> +static int attestation_mr_props_validate(const struct attestation_provider *provider,
+>> +					 const struct attestation_mr_props *props)
+>> +{
+>> +	DECLARE_BITMAP(seen, HASH_ALGO__LAST) = {};
+>> +	size_t index;
+>> +
+>> +	if (!props || !props->name || !*props->name || strlen(props->name) > 128 ||
+>> +	    !props->algorithms || !props->algorithms_count || props->algorithms_count > 23)
+>> +		return -EINVAL;
+>
+>The magic numbers should come from someplace..
 
-Thanks,
-Alex
+Agreed.
 
-> 
-> diff --git a/arm/unittests.cfg b/arm/unittests.cfg
-> index 12fc4468..df6f6d4e 100644
-> --- a/arm/unittests.cfg
-> +++ b/arm/unittests.cfg
-> @@ -43,7 +43,7 @@ groups = selftest
->  [pci-test]
->  file = pci-test.flat
->  groups = pci
-> -disabled_if = [[ "$TARGET" != qemu ]]
-> +target = qemu
->  
->  # Test PMU support
->  [pmu-cycle-counter]
-> @@ -220,7 +220,7 @@ test_args = its-migration
->  qemu_params = -machine gic-version=3
->  kvmtool_params = --irqchip=gicv3
->  groups = its migration
-> -disabled_if = [[ "$TARGET" != qemu ]]
-> +target = qemu
->  arch = arm64
->  
->  [its-pending-migration]
-> @@ -230,7 +230,7 @@ test_args = its-pending-migration
->  qemu_params = -machine gic-version=3
->  kvmtool_params = --irqchip=gicv3
->  groups = its migration
-> -disabled_if = [[ "$TARGET" != qemu ]]
-> +target = qemu
->  arch = arm64
->  
->  [its-migrate-unmapped-collection]
-> @@ -240,7 +240,7 @@ test_args = its-migrate-unmapped-collection
->  qemu_params = -machine gic-version=3
->  kvmtool_params = --irqchip=gicv3
->  groups = its migration
-> -disabled_if = [[ "$TARGET" != qemu ]]
-> +target = qemu
->  arch = arm64
->  
->  # Test PSCI emulation
-> @@ -282,7 +282,7 @@ file = debug.flat
->  arch = arm64
->  test_args = bp-migration
->  groups = debug migration
-> -disabled_if = [[ "$TARGET" != qemu ]]
-> +target = qemu
->  
->  [debug-wp]
->  file = debug.flat
-> @@ -295,7 +295,7 @@ file = debug.flat
->  arch = arm64
->  test_args = wp-migration
->  groups = debug migration
-> -disabled_if = [[ "$TARGET" != qemu ]]
-> +target = qemu
->  
->  [debug-sstep]
->  file = debug.flat
-> @@ -308,7 +308,7 @@ file = debug.flat
->  arch = arm64
->  test_args = ss-migration
->  groups = debug migration
-> -disabled_if = [[ "$TARGET" != qemu ]]
-> +target = qemu
->  
->  # FPU/SIMD test
->  [fpu-context]
-> diff --git a/docs/unittests.txt b/docs/unittests.txt
-> index 921318a6..fa0eb03d 100644
-> --- a/docs/unittests.txt
-> +++ b/docs/unittests.txt
-> @@ -125,15 +125,9 @@ The path and value cannot contain space, =, or shell wildcard characters.
->  
->  Can be overwritten with the CHECK environment variable with the same syntax.
->  
-> -disabled_if
-> ------------
-> -disabled_if = <condition>
-> +target
-> +------
-> +target = <target1> <target2> ...
->  
-> -Do not run the test if <condition> is met. <condition> will be fed unmodified
-> -to a bash 'if' statement and follows the same syntax.
-> -
-> -This can be used to prevent running a test when kvm-unit-tests is configured a
-> -certain way. For example, it can be used to skip a qemu specific test when
-> -using another VMM and using UEFI:
-> -
-> -disabled_if = [[ "$TARGET" != qemu ]] && [[ "$CONFIG_EFI" = y ]]
-> +Restrict the test to the listed VMM targets, such as `qemu` or `kvmtool`.
-> +By default, the test can run with either target.
-> diff --git a/scripts/common.bash b/scripts/common.bash
-> index 47c45660..0f8ae5d6 100644
-> --- a/scripts/common.bash
-> +++ b/scripts/common.bash
-> @@ -16,7 +16,7 @@ function for_each_unittest()
->  	local check
->  	local accel
->  	local timeout
-> -	local disabled_if
-> +	local test_target
->  	local rematch
->  	local raw
->  	local current
-> @@ -50,7 +50,7 @@ function for_each_unittest()
->  		if [[ "$line" =~ ^\[(.*)\]$ ]]; then
->  			rematch=${BASH_REMATCH[1]}
->  			if [ -n "${testname}" ]; then
-> -				$(arch_cmd) "$cmd" "$testname" "$groups" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout" "$disabled_if"
-> +				$(arch_cmd) "$cmd" "$testname" "$groups" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout" "$test_target"
->  			fi
->  			testname=$rematch
->  			smp="$(vmm_optname_nr_cpus) 1"
-> @@ -67,7 +67,7 @@ function for_each_unittest()
->  			check=""
->  			accel=""
->  			timeout=""
-> -			disabled_if=""
-> +			test_target=""
->  			continue
->  		fi
->  
-> @@ -97,8 +97,8 @@ function for_each_unittest()
->  		elif [[ $line =~ ^check\ *=\ *(.*)$ ]]; then
->  			current=check
->  			value=${BASH_REMATCH[1]}
-> -		elif [[ $line =~ ^disabled_if\ *=\ *(.*)$ ]]; then
-> -			current=disabled_if
-> +		elif [[ $line =~ ^target\ *=\ *(.*)$ ]]; then
-> +			current=test_target
->  			value=${BASH_REMATCH[1]}
->  		elif [[ $line =~ ^accel\ *=\ *(.*)$ ]]; then
->  			current=accel
-> @@ -114,7 +114,7 @@ function for_each_unittest()
->  		[ -n "$current" ] && eval "$current=\$value"
->  	done
->  	if [ -n "${testname}" ]; then
-> -		$(arch_cmd) "$cmd" "$testname" "$groups" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout"
-> +		$(arch_cmd) "$cmd" "$testname" "$groups" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout" "$test_target"
->  	fi
->  	exec {fd}<&-
->  }
-> diff --git a/scripts/runtime.bash b/scripts/runtime.bash
-> index bf5e2125..67518ca3 100644
-> --- a/scripts/runtime.bash
-> +++ b/scripts/runtime.bash
-> @@ -82,7 +82,7 @@ function run()
->      local check="${CHECK:-$9}"
->      local accel="${10}"
->      local timeout="${TIMEOUT:-${11:-90s}}" # TIMEOUT env var overrides unittests.cfg
-> -    local disabled_if="${12}"
-> +    local test_target="${12}"
->  
->      if [ "${CONFIG_EFI}" == "y" ]; then
->          kernel=${kernel/%.flat/.efi}
-> @@ -130,9 +130,9 @@ function run()
->          accel="$ACCEL"
->      fi
->  
-> -    if [[ "$disabled_if" ]] && (eval $disabled_if); then
-> -        print_result "SKIP" $testname "" "disabled because: $disabled_if"
-> -	return 2
-> +    if [ -n "$test_target" ] && ! find_word "$(vmm_get_target)" "$test_target"; then
-> +        print_result "SKIP" $testname "" "$test_target only, but TARGET=$(vmm_get_target)"
-> +        return 2
->      fi
->  
->      # check a file for a particular value before running a test
-> diff --git a/scripts/s390x/func.bash b/scripts/s390x/func.bash
-> index 28c3a70c..d5e132ef 100644
-> --- a/scripts/s390x/func.bash
-> +++ b/scripts/s390x/func.bash
-> @@ -18,9 +18,10 @@ function arch_cmd_s390x()
->  	local check=${10}
->  	local accel=${11}
->  	local timeout=${12}
-> +	local test_target=${13}
->  
->  	# run the normal test case
-> -	"$cmd" "$testname" "$groups" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout"
-> +	"$cmd" "$testname" "$groups" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout" "$test_target"
->  
->  	# run PV test case
->  	if [ "$accel" = 'tcg' ] || grep -q "migration" <<< "$groups"; then
-> @@ -36,5 +37,5 @@ function arch_cmd_s390x()
->  		print_result 'SKIP' $testname '' 'PVM image was not created'
->  		return 2
->  	fi
-> -	"$cmd" "$testname" "$groups pv" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout"
-> +	"$cmd" "$testname" "$groups pv" "$smp" "$kernel" "$test_args" "$opts" "$arch" "$machine" "$check" "$accel" "$timeout" "$test_target"
->  }
-> -- 
-> 2.56.1
-> 
-> 
+>
+>> +	for (index = 0; index < props->algorithms_count; index++) {
+>> +		enum hash_algo algorithm = props->algorithms[index];
+>> +
+>> +		if (!attestation_algorithm_valid(algorithm) ||
+>> +		    __test_and_set_bit(algorithm, seen))
+>> +			return -EINVAL;
+>> +	}
+>> +	if (props->extendable && !provider->mr_extend)
+>> +		return -EINVAL;
+>> +	return 0;
+>> +}
+>> +
+>> +/* What device-get and evidence-get carry, as ctlv-attestation.yaml bounds it. */
+>> +#define ATTESTATION_EVIDENCE_OBJECTS_MAX 16
+>> +#define ATTESTATION_EVIDENCE_FORMATS_MAX 4
+>> +#define ATTESTATION_CHALLENGE_LENGTHS_MAX 8
+>> +#define ATTESTATION_CHALLENGE_MAX 4096
+>
+>> +/* Moves with each value appended to evidence-format. */
+>> +#define ATTESTATION_EVIDENCE_FORMAT_LAST CTLV_ATTESTATION_EVIDENCE_FORMAT_CCEL
+>
+>Should the general schema processor be checking these? Seems odd they
+>are just open coded here when it has the information..
+
+Agreed, The generator will emit the bounds the spec declares as
+constants, and the core will use those, so nothing is open coded and
+a regen follows the spec. The checks stay where they are, as they
+fail a provider at probe; the schema processor does check the same
+when a reply is built, but only then, and with a warning.
+
+
+>
+>> [ ... 110 lines skipped ... ]
+>> +static int attestation_registry_insert(struct attestation_dev *att)
+>> +{
+>> +	unsigned long index;
+>> +	void *old;
+>> +	int ret;
+>> +
+>> +	guard(mutex)(&attestation_registry_lock);
+>> +	if (attestation_next_index > UINT_MAX)
+>> +		return -ENOSPC;
+>> +	index = attestation_next_index;
+>> +	ret = xa_reserve(&attestation_instances, index, GFP_KERNEL);
+>
+>This is usually written as xa_alloc_cyclic()
+>
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	xa_lock(&attestation_instances);
+>> +	if (attestation_parent_exists(att->node.dev.parent)) {
+>
+>Why? What's the issue if a device wants a bunch of attestation end points?
+>
+>> [ ... 19 lines skipped ... ]
+>> +bool attestation_registered(struct attestation_dev *att)
+>> +{
+>> +	bool registered;
+>> +
+>> +	lockdep_assert_held(&att->lock);
+>> +	xa_lock(&attestation_instances);
+>> +	registered = xa_get_mark(&attestation_instances, att->index, ATTESTATION_REGISTERED);
+>> +	xa_unlock(&attestation_instances);
+>
+>No need for the spinlock here
+>
+>> [ ... 50 lines skipped ... ]
+>> +static int attestation_op_pre(struct ctlv *ctlv, struct ctlv_op_ctx *ctx)
+>> +{
+>> +	struct attestation_dev *att = attestation_from_ctlv(ctlv);
+>> +
+>> +	mutex_lock(&att->lock);
+>> +	if (!attestation_registered(att)) {
+>> +		mutex_unlock(&att->lock);
+>> +		return -ENODEV;
+>> +	}
+>
+>I'm struggling to figure out why there is an xa mark, it doesn't seem
+>needed by anything?
+>
+>The revoke flow is already handled by the common code with:
+>
+>	scoped_guard(rwsem_read, &ctlv->registration_lock) {
+>		if (!ctlv->registered || !ctlv->family)
+>			return -ENODEV;
+>		ret = ctlv_op_exec(cfile, &exec, snapshot, &reply, &reply_len);
+>	}
+>
+>Why does it need two layers of the same thing?
+>
+>In fact, why does the xarray exist at all? Its only purpose is to
+>de-duplicate the parent, which seems pointless and not something a
+>subsystem should do. Seems like it can be removed. It is confusing
+>that the xarray gives an id but then the ctlv has an idr which then
+>gives a different id.
+
+You are right, nothing in this series needs it. It is there for
+in-kernel consumers, like IMA. It selects an instance by its parent
+and holds on to it by index. I'll take the registry out of this series
+and leave revoke to CTLV.
+
+After IMA is work will be posted, I'll look at finding the instance
+through the class device instead, so there is one ID and no limit on the
+endpoints of a parent.
+
+
+>
+>> [ ... 146 lines skipped ... ]
+>> +static void __exit attestation_module_exit(void)
+>> +{
+>> +	WARN_ON_ONCE(!xa_empty(&attestation_instances));
+>> +	xa_destroy(&attestation_instances);
+>> +	ctlv_device_class_unregister(&attestation_class);
+>> +}
+>> +
+>> +module_init(attestation_module_init);
+>> +module_exit(attestation_module_exit);
+>
+>subsys_init
+
+Okay. Thanks!
+
+>
+>-- 
+>Jason
