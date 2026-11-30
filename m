@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796049384;
-	b=h6LfFG1sDpn7n8a8bTVE8YnPzhMHA/X6T0ibOo8WOKnaZZ5MkoR4MIGYs6CjE5V1K2GZ
-	 hL9JB4KlW8twn4qcxPucPYrcv23lefZazBHDUAyt4WmhI/equ2UvKIgQz1vnpKJcPuzF6
-	 7fJq2lDTDFKMR0fLj7i9XktDfrf33J82J637D5k95jMpmBFVaXJi7Wtdat8R6jBbEPuVz
-	 Fgb0M4ma6arZ0BFrTePerEczy7JZ0HEiZ8QOyQ5k/NdsJ3Up0PuM1lmxGR0Q32kNNYIoP
-	 ZFxvtrbqstYueP/1HUmec16Q9gEE6lQrNoITLmjrZpXg47DbDBm7G/uVl777481rGpw==
+	b=YmZUNKhlkYZAEIkbsnxO+98GruYPu1qGm1QTVPr1ySZQ3cS/HRz+UXcDSgeROYxwa0cP
+	 Fg/aCpUr9Q7eKFhZHS5M7xaO2KC+qUSdbKUtCFLlADO/65mIk/1A36TjRx1MfVWkVuXON
+	 AYvR8qPldstF7an0+QAb+ngHVDGhDGde02DhWgK5Q9OuAQhbpY84uzWWdLj8rFPgOjLYC
+	 I8MHpbWvYriNPjdh42HvPbGc4jQiT/KQWpBSkPJ5dtd5rVNffcwkN44UJletV9BQf/Hgf
+	 g3mfR7DN1Mt+iAmYg5y5qYpszaURIBAPBsRs9FG7B436dckfE3/PnwivAjFVMA6OZmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796049384;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Sender:X-SRS-Rewrite;
-	bh=9XjvkufjO8Jx6njtRSA2t6b2uHlBRO6pZ0v61lMU1M8=;
-	b=TJ5UbQOc9hErkFPhxp5tKiQkBgXFGBb1B2+anH2jfPTgrftj3AvClDmSXk62yvcpPpZi
-	 vCrhewDG4LZQZ60WBDLZjfZ4b/Wz4PCV0Oo+S6FIPtlO9tElwgkSv7Se7enjfy1oxAXle
-	 K+VAB8sFrlpzqsynHs8zP3McrD0jmCz9IHuDq1CQS8t2N8cvu9vtPWl56ryJKSqDS3xnF
-	 k6kR1YC+ctbc+h6uZpA3Vfi30ASsQjQ6U+CUieCa5FjwMw74ANGZGPkxmTb5FXye1EOG7
-	 26SvJoE0BRAyhZ1SwOGH9/wv5eVtKuTYJVj7D6JjEHQj2VIibB3wtIAeqXk54rqcw7g==
+	bh=Q7t5NUDxoU1GoNQ21iBiSpHgJ0v6MWFBIepEKLODh2k=;
+	b=am4Cz0DQTh7SXgz5lcXZ8U/zEKnB1C1YHStxWQ+arfdNZYE0hbeyW2p1/YDFVS8IZ9aN
+	 tsS3wFodd4OgH40a/WuvE5b5s+wRAqYi9QXnr+hyQ9rUNHJLuI20VmNgP2NC3bF/sxRdK
+	 L/aa/39AzJDeG9UCyV0IVehZlYik/jtP7tDa+FkKfyYdnGwrmqyozUNDZkmibNglZ4AMK
+	 RiAeYP8ogt5K5+wxNOvF/h/pgN3mJBaabQqK8ED/E4FOv5tpZLT5XsnvmEcNm0uSvSjYp
+	 vMwvkYre1AdSfy37JegIKNDO+JnzNUUuu6dBteyCL+dDBtWu2P/w7sxSafXHNMPKsmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=none smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=cbOhFvj1;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=RR4bNGq3;
 	arc=none smtp.remote-ip=90.155.50.34
 Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D402606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D4FA606A32F
 	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:36:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D402606A32A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D4FA606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=cbOhFvj1
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=RR4bNGq3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=Sender:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=9XjvkufjO8Jx6njtRSA2t6b2uHlBRO6pZ0v61lMU1M8=; b=cbOhFvj1nEaJm6GEVG191vH2T1
-	KDLqMHlPmOgyw/0s6x/u5hPVlP5JwaerXrE3ufhY8Q4moRfAhmmLwZO3MJeEe+wmsbJNRtN7GqQ7n
-	w5tFn+Td/oTz7HXAbr+aDv7ljVe5yB2gYoWbmpcrDX8Dt7jj0IkMzaO3ULvVh0RkxBY6AonMASv3V
-	QVRVY31zaijiNIXprzpM3Av2R5BJFOB0klBtENkivOZj7zS0BA5IvlwZugYaishr2DGDk8+MMjas2
-	n+QdEiO5IlaAkcuAzhB1tS7NvqeeGyE0R+rd0zluDGT/8neCvCY0RgCl9u7NCzDX867fGGvMPH6vQ
-	kZ2+QWVQ==;
+	bh=Q7t5NUDxoU1GoNQ21iBiSpHgJ0v6MWFBIepEKLODh2k=; b=RR4bNGq3KevMpXh+t3Wa4UrefC
+	C/2olhNyR3LgFm5GPwBwziMXds3t7+XgJSuQs8d/tOObZpgcJuf6tPYA/juC7pEsZx3aBGyLv9f1S
+	lME7toAt9Ks52LujNFGbTb4J9htQPKSUhmsW0BHKBXwIQnEAa9SBfGJhGWgdRbiJ2yLiE+TJ7igHp
+	cJld9+GWEbh+oA+cx0J9GJOb24tW28Eh4UGQO6azOPAk6HNi2O7iEXzh3/IEvXOPq5byRrt0Kg87W
+	pA0LUi0/Trn7jnPTcCfiqASmqDRAkxDMCEmYdeSqF8fquvQsaKdkvMQv5LG90FY5nKDmNX1lfT4Vj
+	u4wFeW7A==;
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
 	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2UO-0000000EoKw-2DtM;
+	id 1xY2UO-0000000EoKq-26xN;
 	Mon, 30 Nov 2026 14:36:20 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red Hat Linux))
-	id 1xY2UO-00000000v61-1V9T;
+	id 1xY2UO-00000000v5x-1PDS;
 	Mon, 30 Nov 2026 14:36:20 +0000
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
@@ -71,9 +71,9 @@ Cc: xen-devel@lists.xenproject.org,
 	Mark Syms <mark.syms@citrix.com>,
 	Feifan Qian <bea1e@proton.me>,
 	David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 13/21] hw/char/xen_console: Fix buffer trim when size exceeds twice the limit
-Date: Mon, 30 Nov 2026 14:36:11 +0000
-Message-ID: <20261130143619.219423-14-dwmw2@infradead.org>
+Subject: [PULL 12/21] hw/i386/kvm/xen_xenstore: Apply offset before truncation in xs_append_strings()
+Date: Mon, 30 Nov 2026 14:36:10 +0000
+Message-ID: <20261130143619.219423-13-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
 References: <20261130143619.219423-1-dwmw2@infradead.org>
@@ -92,60 +92,64 @@ X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-In buffer_append() we handle a full buffer by discarding bytes from the
-*middle*, preserving the oldest and the newest data. When the overflow
-exceeded the max capacity (a limit set by the guest), the memmove()
-destination was miscalculated and ended up before the start of the
-buffer. In that case there is no older data worth preserving anyway;
-just keep the newest max_capacity bytes.
+Truncating a string to the remaining payload space before applying the
+requested starting offset corrupts the offset accounting, so
+XS_DIRECTORY_PART returned wrong data for non-zero offsets. Skip to the
+offset first, then check what fits.
 
-Fixes: CVE-2026-123071
-Fixes: e57dd20bb706 ("xen: add console backend driver.")
-Reported-by: Giovanni Vignone <https://gitlab.com/gio24>
+Fixes: 0254c4d19df3 ("hw/xen: Add xenstore wire implementation and implementation stubs")
 Reported-by: Hui Peng <benquike@gmail.com>
-Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4191
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4525
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
- hw/char/xen_console.c | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ hw/i386/kvm/xen_xenstore.c | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/hw/char/xen_console.c b/hw/char/xen_console.c
-index df6a708494..849a93a817 100644
---- a/hw/char/xen_console.c
-+++ b/hw/char/xen_console.c
-@@ -89,17 +89,25 @@ static bool buffer_append(XenConsole *con)
+diff --git a/hw/i386/kvm/xen_xenstore.c b/hw/i386/kvm/xen_xenstore.c
+index ff0dfb1bff..7aa5d97e01 100644
+--- a/hw/i386/kvm/xen_xenstore.c
++++ b/hw/i386/kvm/xen_xenstore.c
+@@ -614,6 +614,21 @@ static void xs_append_strings(XenXenstoreState *s, struct xsd_sockmsg *rsp,
+         size_t len = strlen(l->data) + 1; /* Including the NUL termination */
+         char *str = l->data;
  
-     if (buffer->max_capacity &&
-         buffer->size > buffer->max_capacity) {
--        /* Discard the middle of the data. */
--
 +        /*
-+         * Discard the middle of the data: keep the head of the buffer
-+         * up to where the overflowing data will be moved down to end
-+         * at max_capacity, and the newest 'keep' bytes. If the buffer
-+         * has grown to more than twice max_capacity (the frontend may
-+         * set an arbitrarily small 'limit'), there is no head to keep
-+         * and the newest max_capacity bytes alone remain.
++         * Skip to the requested offset before checking what fits, so that
++         * truncation does not corrupt the offset accounting.
 +         */
-         size_t over = buffer->size - buffer->max_capacity;
--        uint8_t *maxpos = buffer->data + buffer->max_capacity;
-+        size_t keep = MIN(over, buffer->max_capacity);
- 
--        memmove(maxpos - over, maxpos, over);
-+        memmove(buffer->data + buffer->max_capacity - keep,
-+                buffer->data + buffer->size - keep, keep);
-         buffer->data = g_realloc(buffer->data, buffer->max_capacity);
-         buffer->size = buffer->capacity = buffer->max_capacity;
- 
--        if (buffer->consumed > buffer->max_capacity - over)
--            buffer->consumed = buffer->max_capacity - over;
-+        if (buffer->consumed > buffer->max_capacity - keep) {
-+            buffer->consumed = buffer->max_capacity - keep;
++        if (start) {
++            if (start >= len) {
++                start -= len;
++                continue;
++            }
++
++            str += start;
++            len -= start;
++            start = 0;
 +        }
++
+         if (rsp->len + len > XENSTORE_PAYLOAD_MAX) {
+             if (truncate) {
+                 len = XENSTORE_PAYLOAD_MAX - rsp->len;
+@@ -626,17 +641,6 @@ static void xs_append_strings(XenXenstoreState *s, struct xsd_sockmsg *rsp,
+             }
+         }
+ 
+-        if (start) {
+-            if (start >= len) {
+-                start -= len;
+-                continue;
+-            }
+-
+-            str += start;
+-            len -= start;
+-            start = 0;
+-        }
+-
+         memcpy(&rsp_data[rsp->len], str, len);
+         rsp->len += len;
      }
-     return true;
- }
 -- 
 2.55.0
 
