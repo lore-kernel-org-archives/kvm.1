@@ -1,99 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796029567;
-	b=smnTDX2w62rPCDwEpNx1FMTKnx/XT05j+VXS3gsNTGNjl6pAD+ilCi/l2yMWlvkTddcS
-	 qbwEebTSgzX4Glg7RO/ZL3uUKuMZpJBvSMTTfyUonz3z4144FTMU1yD3irdX8emMFkQBe
-	 wH1yeFX9AVgUajTRUWOeIiJouvcPdj0sV5jnstH1lv/0JWXLsX0ImYzcu1DrNuNeAkne5
-	 gtaUx2DwSh4E5yqtHq+i2tgiRw4hzydPOg8X5aYAO9CiAGgiuU0ZY8ZXTeTP7iE0BM1Eu
-	 gVXRJWF18AFnOU7+O/eB+5UPMwHI8wGf/4eqzTGBrLmP4PWoV18JUmvbXW0JJVRXUWA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029567;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=up2n9drZHSQp+Qbzvw4qHNPQlERdPiIqGg9nqAEKmnM=;
-	b=de1BX2UKCxAeb3r26djKtUYO7mL2wTieMvmgQi1kYKg5i4EwoYciQWxdMm4cZC6/jSA6
-	 EojhVpAWMDr61ruIfyiCLBbKFDXLKACPw2OaZ8RcOact0hzJxlfTG+qKpdai/dTKdmi0h
-	 ZQ8UhDj/qQZ/Dn66NP2xN+IKk6M3pf1vqHlB2F9eSVBspg6zVFVgNIbRIjI/60uezYDzB
-	 egk2b3fm0TWOZGxYJ/h2iUz0v9KrX6k4WgDG+y8axGRe2i+Ztlpopv4E2Hu0zZLhDMkkj
-	 ts3T5GOE6Z0FPirBylrIZ4GURnaTJnFnu3CUOfU6dmOOLDBi3gZliA2xLu/4dqIHLzQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HP6f3srY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796029593;
+	b=hHlMqF7noNNIHsN+WIWJNgj91WhcS87LUG0aVvGPpcy5wqdOMTfiPbELGka9zHGDC3L/
+	 DXOsYtt85UwxZsWTgLx2qXbbTUhjvydf9j0d5gtPcxUM84zhuXHmIds281kJNxgoLRxeK
+	 TTQ/KviopwyZS4jbTytdvMA3IiVVHZWk12/VbBJg4r60yPj9erwr12KmPWCOIjBiSugRm
+	 kblMSef2z+qEx0rdOnFsjKWFL4tPa/wvaw+4rdd+JnilV+IjGKXnnmD9/rTSV8CFUi4r8
+	 e55lR+ZUT0HDp9PY1FoePv8XGiK/6WBTEt96ixETwviAWa2rBj/jY3xNFPhgKQ11dHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029593;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Yq2DcD3NukFdrLJ07uky9gHvtfjizVRhW0lgyaNXy6Y=;
+	b=zR+K5ItI0+9m6AAs5ywYlUmx8XXiOKCshO1WJkeYhPv+VD8wjsC5aLLdl5cDDDp4TXcQ
+	 h3Oanxcek92qz9ZrK67iuJ14a60G0l3CczJ9kkOZtkKhuyYpgel5DuUvLjrBFNeJXGXjG
+	 N4MQGGNCX0QOTVdK9iE1HaGbwvPItkfWuEBscpmSjzvR+NVKwjUCL5NIRjMlm9biGYa3b
+	 aIHnOBv7yuIqWYZLE8cVIs5+0g905gZPM9gWqegxonXSM+wu1xbvyG9SpQyik1KqvcF9O
+	 xIovuYBiPt3/wV1bYKn/vHPDXGpmxKUZ/uhzD/AE/q+hEVJNM+crL6en6vTCM0R9L4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ny0EsG69;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03DF8606A325
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 09:06:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03DF8606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC1F606A31C;
+	Mon, 30 Nov 2026 09:06:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HP6f3srY
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c144eb2f43so53876e87.1
-        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 01:06:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796029565; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MFnvVkoECDxP7Lr8Xku72vpmHxSAoKUELjhJN673qBtVw6xt8GNCGuDzWM8sxCf/pg
-         HcdLq9lcG9QHfZY7RGSUjy6JdtXQsQsTywiEIDuT/79jrmXUgIe9lOVJK7fb1ndRhRwE
-         UJ56wiZ4d42OYG+Lh4mvCxRtFC4oe/m6vGk9Rn/zXQxcozHxIwUv7T+9zpAAMwUq3iqf
-         IkmPor7ZA039+Ll1Uf9btz+Yv3g2Tu66QIxObHirhSWwKpOnFFql8fvIJWGjh25ZFf/S
-         2QbvgrDMKLbe+rHk/JukQr5WtGZQk1bMYpjlG7wbKO2aMtXJLPWExebpF/r8jQB8u5WI
-         pGMA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=up2n9drZHSQp+Qbzvw4qHNPQlERdPiIqGg9nqAEKmnM=;
-        fh=ShOtn3DH2JacjDhhRuDN/ZzoL2uaqKg1U53ZjQaTW3g=;
-        b=UCbQNozcCGyO4cwQrSSFKcoIIVkivAhZQ4lcHjZPVlWJdljq/FVxCauKG2eVIi7Xop
-         WRru2xGRGd5oK8OQIrZwUetggCF2xdfste7oeI2k0Y8EN9cBUEc+FxYDlBxSeiYX85Lp
-         PJ3LuIGkADklEFw+pXYz5Oh7eZKtyHEm9Mz1IsYTOTQVkPzjYTcJ2jIyESkgi8ofjwwX
-         KA6HEy2RDLpX68OhWGSS3kugLEgKjTQinY2Ukdw6p/1UrV2dN2WrJGKxCw2AnXUUrv+l
-         3C6sTvlXs2IimNoqd6c9G52w+YgxlaFPL+GNYamH+u6u4GVDa8lzEoSGKE/16xCTzgPA
-         ObXg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796029565; x=1796634365; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=up2n9drZHSQp+Qbzvw4qHNPQlERdPiIqGg9nqAEKmnM=;
-        b=HP6f3srY2I4HBemFxtrV9jOIYjI2AWLas+brLvV+/4sAG4H9DI0BTjYUVSezqHKt6/
-         1xONQv50N8/VoB+0CYFAumQT442zbq/3ljUaqKOq4AV8lRwSmgY86owOuYyw1JJ6ARhl
-         svHN+TxfSyey26kc6X+Gm0Yiiy09Iod7Lbz18J/40IClxh8RnrtTV+SD2n+wNdhWHDZv
-         Sp/B8AdAWVXKJhyvPr7fmkBTfNikTgZ2EKT9AGt3f15JwNiNxohFIvlXHQ+0qN1g7/xR
-         Bx+1FSNqrtQ1NWgv1nFXCkteZZ3DMArbAyVeJPVL5iXoEIvK7Q2V2Awkjpfh7rT1eAJV
-         wdGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796029565; x=1796634365;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=up2n9drZHSQp+Qbzvw4qHNPQlERdPiIqGg9nqAEKmnM=;
-        b=Mwq1w0vE07n031VXfrWYApl/Grg2y9YkwvYHLLIHa7PuoGpNPoccDqgrFrMSEicy2h
-         lAcy2H4aA8YjuDN9Hu1EVGra8uzZylCNCZH6EBrtJ3/qPIQ1egAh84fSDwXGVwGuu5jE
-         ImfqVacSWbCUKtVfwJ7pL0pi/qQIpQq2v47hBuBoYs+bt0zbkOUSG7fa0nub4/ZgQd75
-         o0Y5v5dYRrj3h2X75yNk/wqVvZaBb6HLbksW6eVLMBpn1G8Qrao0ZTJtVlAFWMJYgN/y
-         7M+mUWrGusmn16FJ9IYhMTpp/jHMDx0zuVYPUTdEnfWgv85MXiFFKU3b0T0LSNEKZhU8
-         4kjA==
-X-Gm-Message-State: APuU4Z9EzIfif+FcoyEOmR4HIEMQjz6/njiF4m25aAH/qCSElUAvu0c1
-	cFGh2rLOKw64UU0Sy5qLYkGKrPend0MBGfPBPbPQ5sxCV36RwZ9e4/zXZN2MbbCQHc7FVTJsgvf
-	QhtZmwj3Nie6JG4v2EyqrFIBamO9/S1nQOyx4baB1
-X-Gm-Gg: AZFdTZcylNz8ok9OZ2zGuFVLiBhLWKvHNrXL9MfCLG5aw8JGBv3CDTtNNk9ixyGj1Mt
-	E7XFT7f9e7Cz9wG8Anc8A3c+eYe6Eanjm9qxTsWdLnGFMV+72gZzer/xM6iF9zIjCmCPh+6Pvx4
-	DcQriRNjg/OZHhWUmwGYB5Wp7EFxcFe2/T2oFU3UFubV4YlATYlhrjTnlijweRFknQoH9ydhgiC
-	/DzphFeBdW9z5k6HlF5xmx/LffBrXc3nPkdUMKieaRlrdsdI978RWmJ3f2zvw/9t8h30RdAJsr6
-	E/CPnaJizCCHWxOvXqqapaJUaBtkBK/TAASDrzwFm5JE6BAZm+w78gzLbQQMt1mIqZ2QP9H1Cdp
-	P3klFf3ioKWuJaK3OqYzhAaJulvUQgj7JOyePHSSb2eVIWZs1bS95tnBamKQX+XXL0AViLSBpRb
-	jPJSgrHUUotReRwXFCYjW9jizxAg==
-X-Received: by 2002:a05:6512:3ca7:b0:5bf:f060:c0f3 with SMTP id
- 2adb3069b0e04-5c21a26fab2mr922211e87.12.1796029564703; Mon, 30 Nov 2026
- 01:06:04 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ny0EsG69
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85B7F1F000C1;
+	Mon, 30 Nov 2026 09:06:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796029592;
+	bh=Yq2DcD3NukFdrLJ07uky9gHvtfjizVRhW0lgyaNXy6Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ny0EsG69VwveuTYbA9ZvGhySl7NQ5SbT8hTTH//7BOWSEuxtEQcO1Igk0FcaBKYJi
+	 k21tL3oSboJOswHYXqNbqPhBu6DOLCSS+YUmnsQWVCYlmFW0g5q7ESRgYu8YBokvs4
+	 giWNduaZKrQsho64vLl62asxmQbPWujwLGoH7ai1Y+9YZ9DqPMIMXa5CR36ruOQafZ
+	 Sx36BoTgm5ezYwR9+k+Ox6E1wJkoVf8Q5o7V9VwoTHxsEiC4LdzeTbyTr7P2nNnrec
+	 y0PcAu6k+42TDBFG2XISPLePxui0Dsdr4z+/vWWcINtKCveGXl24BQMkN4eKUEFxEN
+	 cKk/83/uoK3DQ==
+Message-ID: <sashiko-outbox-240741@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 9/9] KVM: arm64: selftests: Test that a vcpu reset
+ clears the vcpu's state
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dan Carpenter" <dan@pereq.eu>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261130-double_exception_v3-v3-9-864856664b26@pereq.eu>
+References: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
+ <20261130-double_exception_v3-v3-9-864856664b26@pereq.eu>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 09:06:32 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -102,46 +61,111 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261123104233.95710-1-steven.price@arm.com> <20261123104233.95710-9-steven.price@arm.com>
-In-Reply-To: <20261123104233.95710-9-steven.price@arm.com>
-From: Fuad Tabba <tabba@google.com>
-Date: Mon, 30 Nov 2026 09:05:00 +0000
-X-Gm-Features: Aa3M54qUB40ZHe_xbI62ZChc_Uagnw9CCD0nyRdW-bTVp1qSTG-2TNI8cKgQNfU
-Message-ID: <CA+EHjTz54b-0pNe6qQ_=BCiRLmPEVpcjN4SNSfy3xPK_M6JsMw@mail.gmail.com>
-Subject: Re: [PATCH v4 08/11] KVM: Allow architectures to reject memslot
- changes before invalidation
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
-	Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei <alexandru.elisei@arm.com>, 
-	Christoffer Dall <christoffer.dall@arm.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Kohei Enju <enju.kohei@fujitsu.com>
-Content-Type: text/plain; charset="UTF-8"
 
-Hi Suzuki,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] KVM: arm64: selftests: test_reset() fails to test
+  NESTED_SERROR_PENDING reset
+- [Low] KVM: arm64: selftests: inaccurate register names in vcpu_reset
+  comment and log
+--
 
-On Mon, 23 Nov 2026 10:42:28 +0000, Steven Price <steven.price@arm.com> wrote:
-> From: Suzuki K Poulose <suzuki.poulose@arm.com>
->
-> The next patch needs to reject changes to a realm guest_memfd memslot
-> before invalidation. KVM currently invalidates the slot and calls
-[...]
-> Move arm64's existing pVM checks into the new hook as part of early
-> validation. pVM invalidation uses no_stage2_unmap_range(), so the realm
-> case motivates this hook. Keep resource preparation after invalidation,
+commit e0dc05479432662821477413d58658908cb2348e
+Author: Dan Carpenter <dan@pereq.eu>
 
-With the Realm memslot restrictions in patch 9 being dropped in the
-next version, is this hook still needed? pVM invalidation doesn't
-touch stage-2, so the pVM checks could stay in
-kvm_arch_prepare_memory_region().
+KVM: arm64: selftests: Test that a vcpu reset clears the vcpu's state
 
-Cheers,
-/fuad
+This commit adds an arm64 KVM selftest verifying that KVM_ARM_VCPU_INIT
+resets modified registers, pending SErrors, and pending MMIO reads back to
+the state of a freshly initialized vCPU.
+
+> diff --git a/tools/testing/selftests/kvm/arm64/vcpu_reset.c b/tools/testi=
+ng/selftests/kvm/arm64/vcpu_reset.c
+> new file mode 100644
+> index 0000000000000..cdc051e4b897e
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/arm64/vcpu_reset.c
+> @@ -0,0 +1,210 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * vcpu_reset - Test that resetting a vcpu that has run with KVM_ARM_VCP=
+U_INIT
+> + * puts it back in the state of a new vcpu.
+> + *
+> + * Before the reset, the vcpu has an MMIO read waiting for userspace and=
+ a
+> + * pending SError, and userspace has written to every register it can.  =
+After
+> + * the reset, every register must match a new vcpu's, except the ones in
+> + * preserved_regs[], which must keep the value userspace wrote, and the
+> + * counters, which keep counting.  No SError may be pending, and the next
+> + * KVM_RUN must not complete the MMIO read.
+> + */
+
+[Severity: Low]
+This isn't a bug, but this comment refers to preserved_regs[] while the
+code uses is_preserved().  Also, the commit message refers to CLIDR_EL1
+and CCSIDR as counters that keep counting, whereas those are cache ID
+registers in is_preserved() and the counters are KVM_REG_ARM_TIMER_CNT and
+KVM_REG_ARM_PTIMER_CNT in is_counter().
+
+[ ... ]
+
+> +static void test_reset(bool el2)
+> +{
+> +	struct kvm_vcpu_events events =3D {};
+> +	struct regs new, before, after;
+> +	struct kvm_vcpu *vcpu, *ref;
+> +	struct kvm_vm *vm, *ref_vm;
+> +	u64 i, id;
+> +
+> +	/*
+> +	 * A new vcpu: initialised again to undo what the library set up, and
+> +	 * through its first KVM_RUN without running any code.
+> +	 */
+> +	ref_vm =3D create_vcpu(el2, &ref);
+> +	vcpu_ioctl(ref, KVM_ARM_VCPU_INIT, &ref->init);
+> +	vcpu_run_complete_io(ref);
+> +	get_regs(ref, &new);
+> +
+> +	vm =3D create_vcpu(el2, &vcpu);
+> +	virt_map(vm, MMIO_ADDR, MMIO_ADDR, 1);
+> +
+> +	vcpu_run(vcpu);
+> +	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_MMIO);
+> +	TEST_ASSERT(!vcpu->run->mmio.is_write, "Expected an MMIO read");
+> +	memset(vcpu->run->mmio.data, 0x5a, sizeof(vcpu->run->mmio.data));
+> +
+> +	events.exception.serror_pending =3D true;
+> +	vcpu_events_set(vcpu, &events);
+
+[Severity: Medium]
+Does calling vcpu_events_set() after vcpu_run() leave
+NESTED_SERROR_PENDING untested when el2 is true?
+
+aarch64_vcpu_setup() sets HCR_EL2_TGE and HCR_EL2_E2H in SYS_HCR_EL2 and
+leaves PSTATE.A set, so kvm_serror_undeliverable_at_el2() returns false
+and kvm_inject_serror_esr() pends the SError in HCR_EL2_VSE rather than
+NESTED_SERROR_PENDING:
+
+arch/arm64/kvm/inject_fault.c:kvm_inject_serror_esr() {
+    ...
+	if (vcpu_is_el2(vcpu) && kvm_serror_undeliverable_at_el2(vcpu)) {
+		vcpu_set_vsesr(vcpu, esr);
+		vcpu_set_flag(vcpu, NESTED_SERROR_PENDING);
+		return 1;
+	}
+    ...
+}
+
+Because no KVM_RUN exit occurs between vcpu_events_set() and
+KVM_ARM_VCPU_INIT, kvm_nested_sync_hwstate() never runs to move
+HCR_EL2_VSE into NESTED_SERROR_PENDING, and test_reset(true) would pass
+even if kvm_reset_vcpu() failed to clear NESTED_SERROR_PENDING.  Calling
+vcpu_events_set() before vcpu_run() would let the KVM_EXIT_MMIO exit sync
+HCR_EL2_VSE into NESTED_SERROR_PENDING while PSTATE.A keeps the SError
+masked during the guest MMIO read.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-double_exc=
+eption_v3-v3-0-864856664b26@pereq.eu?part=3D9
