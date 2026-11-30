@@ -1,99 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796049615;
-	b=NaceJNye3LaUsLWAo+FatzS0hQfireA4lryQlYo5N35NniWsa2waBLsPgghIUzgMSNvn
-	 qQ2+W3tsjXiuJcB3S5LeMNFLCKotve9W1BfAOH+JGg8UuSbsHRkileBw7AXaoOVO3/5cm
-	 rnLTHO63Wv5a95/v9o4/Zjh8+hTvHACabEyagdNCBI2xmJ8p60ZSma3NMA5svDVv6WMyF
-	 orwjRptbIKj19+1P7V6toBpgRGKQdJTQW95UqI2XngH6VF1/RjAztB0nTJCV+AKHxJJAx
-	 k2lQ3zUbyxNo9v7yW5ANzxwQio2e8PYmChuz5MCcdZZv+JBj4KBxfBKYbmYF1W+/cew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049615;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=RLTxAzuIhskdjnGnBYcgI2byeP5HJHwESjfre20SZQg=;
-	b=OIRVTC6aw6a3pkdikToPVm1xJIwzUW77aqHwysb2DMxn284eTc8ipK5LwaV75BA/qAVs
-	 qL+7M+GzVfaNYZivkFOYjOg9jK4T/2WI+Nm6C6QSLPeM2bkcm5lNDHsz0UGLb23IoMpOR
-	 JUdDtoYmfC8jX5EKgjd+YsUmsn7whbUoxTdDysYlWl42ETUQ1ellbV8PlB/EKfh84hGsc
-	 01HYOJ83QSLmozR1hJJnBTZORO8CcQTx3JvumjV1MCW9fAtcsYbbCRfIi9JiroX6fN8nw
-	 7f0S+cwDh3Pup37c4iDn3Jk4gTNPs8XUpPddnHnZ1tEJIJCVWqwulHr1hWEvw4EOLcA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DCWj0zcd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E31E606A33A
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:40:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E31E606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DCWj0zcd
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55df91cf1e0so155521cf.0
-        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 06:40:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796049614; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KjHC75OdmicdM9W65IP+dZbsO2cv9qOYHnLvsXvJcgVjTWFvMwno0s5UOvllDOb/R3
-         M8xiYE7IECikLFGWQlFckVMwcQJ78lb8GxF/+4h3Nj2gn/osxNj+a+P4tfW5RsGOvTvQ
-         ebYWP6Mk3r2Bv22CNxsXGwYuw/OL3vWQOzH+P2FhV/AqCceKQ3Vk7uJHm17f4hptduV2
-         tFReoRdSs0A36si1oL0olQMpIBfLjAjGEKlroEzo+E0HKjltVDhQd0KT9fVVWjiQmIwX
-         ObpA9hpvRHNeJKJPx6gcCnqIjm5QUpiJWpkSuvX13qKCwrgKHTlijFE6CkSgwtrJ9QN+
-         NYeA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=RLTxAzuIhskdjnGnBYcgI2byeP5HJHwESjfre20SZQg=;
-        fh=o712hSNBef8xEWVtdUmH0SrpHP2J+zHc+C9ZKkm3JTc=;
-        b=aqidImPasSmb6rUgsE39vfNfoAquYok88zoFKiaYqr4Ap6GN9uPpPCYhO9EFirwOYO
-         raNNOQxjX8ghHUvTctOegonMA5y+7Cn91KT4MvsNFkjtm2XDiXVdSGbOtmkfVmLZWhWs
-         9EYKC3MbmT6wgG8BLTbemLsQ87wj6fBHKfUT+xyYZEE+BibkD8frhfns2lXfs+RH75h1
-         Di8JDXjnmYa2SDSUfuhd0TQPPHfoMA9/2htVmKkBfN88mx9sFS4/TqfwWJZAjw9MizSq
-         meDapl9QzRK7iZudB+B77B9FGXLB83ENG95qeKfeUbQw0XhFccFPLt4Gz95OucxmogyA
-         R2+w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796049614; x=1796654414; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RLTxAzuIhskdjnGnBYcgI2byeP5HJHwESjfre20SZQg=;
-        b=DCWj0zcdlAx3V1owRcrar4bO6j9BxM8gg51bA6L2LXiYkwat53p8oHopJc6wpQXJ6U
-         Wl6ITi57vZpbl7pPliv0agqCfzLX9B5zDiW6QmFJc22TQG1v+P7IfWlWDDmv4ApUK6bn
-         4mFDbpgKQu/TCiVA+8PEcy3Cc93YWV1S7QIZ2Dp83rLeiARaSKDzHTXi84sglli5GdYM
-         cKUdMyuYDuYrWMR533gxyBu0FrYNgURaaGlslUdEZF22EaD6NOSh2E9bY87x+vP8o7re
-         ztuFs1jaG7qK31cMC89aa4vFGVU3of59+Qzoq6kPXWlriEo5F8mrErM+/ENJ5koRaJHR
-         CasQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796049614; x=1796654414;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RLTxAzuIhskdjnGnBYcgI2byeP5HJHwESjfre20SZQg=;
-        b=hWigcivjqLRfHSCrhJGrxROhBfWQ15RlRn+efRdO1KOmiJ9akmDeHP4gk2TcRbRzre
-         QGf2D3mDHonvbpUKtuxInljmxcnWKICovZ7h+MPe7Ud3ACijEj/NCgNQxuty6csTCWiu
-         XGSgs5L7Xwfz0Eh6z4B+QOqlHSy4EgegrDi8n3DlXGpyQdYs69EVRqVp+yNsxqhXQCuO
-         iGMG/ECUc9v6HKjqO9qlAmk9ZaljgzZfwPHlqk8IHgL1CQ27rusLEYBonLQt3usDF4br
-         /ZcEe9G4kEPrpo0CXh1X/aslzklXU3nL84qxEhwMAmttqegYuhCSA2N16qtr39NxTlKp
-         +9eQ==
-X-Forwarded-Encrypted: i=1; AL+hErFM5BwlZtkEa9OaYZ4bSu3GTz9YPpdNOulYG8/WRgzCjOVay4yG3rvNiNfIjsE8C0sTPoQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+jxwtvZiU2Qte+4nQ1q8SSHIzWhTMlKRuXCIkdwZ+9gLhyr7t3
-	HprdgvyC42F5FlL0X/W4g+UYErmRpd+DZvmAUDba81YruYg/l+6kBjRhLYVklqr1XfNYz9WmVps
-	qkdG2vG1mjx1GiBpsheq1IMVuK87dUhhAtLHd3fte
-X-Gm-Gg: AZFdTZfSjroAytzQKNg0bcIjzBaOXjmuJ67aqqpbB+mWNSpMVKzz7reJSyp0PVikL2m
-	bwUrPinsW5tO5aq5VW22kM6hEKnVgkdsfThHPjA43gPbwY9ENmhD8CvU3ATWXV5rV8PTTuu7uO5
-	Xgajx5wFvdwZnLKmMweH95NfbgTyXiQ1fcegMRA8Fdndw4bHsP6bRQvQhTMQbLop+Rq+zHi1oag
-	UimBRGs6XomO5h1IcPb8R+guEuaMsrhdRbMMMcUS3oxm/B/x2+HZ61ns/ojQ+eolLNX87qLjiT/
-	DV/PFB0usuyOOzXcUN/Smi4tU+lqySTXB48dwbCyw7T96i9VyEn05BhoYj5GjdHA1uXKQNPj3eI
-	U+KPG7Q2lbQYI5JVt8Hc37rA4pfWLFDx6G9S8
-X-Received: by 2002:a05:622a:5594:b0:534:d386:c3f1 with SMTP id
- d75a77b69052e-55d8900c88dmr70225111cf.9.1796049613107; Mon, 30 Nov 2026
- 06:40:13 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796050231;
+	b=D0P02Rp9YFxfNUndV5W2MvASC9SCVRTLerxdRxuSz2yvV9DvC0uVYO7pRPI3eXLJfT/e
+	 1488OLzqfBTEF+fWR3r5RnHlyNhqBVitTFmg1vRWv+4hJO667NYvwcCrrk1ziUv6VMb8/
+	 6w9zTtrJFQnyN4gOQAqmAFq0bIFqxMV1yZeWXDaXRSmgAz8WqbSwMFnOlpzLUr42ZmxUc
+	 nW1tWlJfiwgGdeaTwnWuxzKz+6rNSRvosGBaFk4P4TVyrpeDq2ythpMtCTOsgxg54TsIn
+	 3+JojrXLYPVBF2JKko0mf+p2FUeVjyyqjAefOkuvGM4UaCyxDVQWJs+v0WPURVL/NlQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050231;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=raWP6kMOqilh1a8KsZwzE/UC7O0VPDqRKtjtKy9rPHU=;
+	b=RLRgEfy786lXV3GfpuCH38rBsJJt20mJP63Qg+tUsXwiw7imxiX4JWbZBPHy4EjEAjhk
+	 G6je1JIC9ZmmjR8zyjP2st7WrEHHiNh6LczDpjI5XDXR9UJ5J6+DFEQ6+F59jYojyjPUH
+	 VI3Nb73rjf20D8F4m9IkwgYUXdoy2ypy+U2x8WjuLa7it5LN0ihC4FdOJrsciRMlbvl6v
+	 Gn+1HgGbsyDFL9M1yVfgUucepLZcx5uO400nDPbGE+y2VVFrbvFDpoq/YS8QR5tctX1AR
+	 EZHqlT5OLQKyEvnmT0TlJ2YAWpJYHhTvsinOSOeYIKeet2YCd5YLb/L4r/I/YAyeMgQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=phytium.com.cn;
+	spf=pass smtp.mailfrom=phytium.com.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ABAA2606A31C
+	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:50:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABAA2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phytium.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phytium.com.cn
+Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
+	by hzbj-icmmx-6 (Coremail) with UTF8SMTP id AQAAfwCXeX4rjQ1r7y84Ag--.4005S2;
+	Mon, 30 Nov 2026 22:50:19 +0800 (CST)
+Received: from [192.168.31.147] (unknown [113.246.117.166])
+	by mail (Coremail) with SMTP id AQAAf8Dw4XUejQ1rNbcBAQ--.43915S2;
+	Mon, 30 Nov 2026 22:50:07 +0800 (CST)
+Message-ID: <6f5b4dd5-ff9e-4dc3-a2e1-45a23179c512@phytium.com.cn>
+Date: Mon, 30 Nov 2026 22:48:50 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -103,39 +45,291 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119185659.889654-1-aaronlewis@google.com>
- <20261119202713.GU2245175@nvidia.com> <CAAAPnDH=qUXK+Lv75=Ra3XJ-KO++9XX+VYNjxHSQA=qM1d9_Mg@mail.gmail.com>
- <20261125123432.353f392d@shazbot.org>
-In-Reply-To: <20261125123432.353f392d@shazbot.org>
-From: Aaron Lewis <aaronlewis@google.com>
-Date: Mon, 30 Nov 2026 06:40:01 -0800
-X-Gm-Features: Aa3M54oaY6fCCJBp8zWYaOxMH9l0Ob_hTZOtwntjrw4E1sCkMJJvdg3KfHjyW_c
-Message-ID: <CAAAPnDGkwNTHfCiMm1RW1XHP=kGxF5XT0z-6QeKK_FDqBVMtUQ@mail.gmail.com>
-Subject: Re: [PATCH 0/3] vfio/type1: Fix pin leaks for reserved GUP-pinned pages
-To: Alex Williamson <alex@shazbot.org>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, kvm@vger.kernel.org, dmatlack@google.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 19/20] tests/functional: add ROCK 5B boot tests
+To: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>, qemu-devel@nongnu.org
+Cc: qemu-arm@nongnu.org, qemu-block@nongnu.org, kvm@vger.kernel.org,
+ Peter Maydell <peter.maydell@linaro.org>,
+ Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
+ Paolo Bonzini <pbonzini@redhat.com>,
+ Alistair Francis <alistair@alistair23.me>, Kevin Wolf <kwolf@redhat.com>,
+ Hanna Reitz <hreitz@redhat.com>, Kuan-Wei Chiu <visitorckw@gmail.com>,
+ =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
+ Chao Liu <chao.liu@processmission.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, bin.meng@processmission.com
+References: <cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+ <8cd4501fe456862b5d1a00fa8f41aeff67412811.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+From: Tao Tang <tangtao1634@phytium.com.cn>
+In-Reply-To: <8cd4501fe456862b5d1a00fa8f41aeff67412811.1795893747.git.w-yf22@mails.tsinghua.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:AQAAf8Dw4XUejQ1rNbcBAQ--.43915S2
+X-CM-SenderInfo: pwdqw3tdrrljuu6sx5pwlxzhxfrphubq/1tbiAQAPBWsMfUgcLAARs4
+Authentication-Results: hzbj-icmmx-6; spf=neutral smtp.mail=tangtao163
+	4@phytium.com.cn;
+X-Coremail-Antispam: 1Uk129KBjvJXoW3Wr4rXFy3Kr45WF13ArW7CFg_yoWfCw1rp3
+	yUAr15KrZ7WF17Xr18KF48uF4ftws5ZFW7Jr47Xr4F93W3JF1IgF4Ygr10k3y3Xryv93s5
+	AFZaqr4fKr45CaDanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUj1kv1TuYvTs0mT0YCTnIWj
+	DUYxn0WfASr-VFAU7a7-sFnT9fnUUIcSsGvfJ3UbIYCTnIWIevJa73UjIFyTuYvj4RJUUU
+	UUUUU
 
-> Are you only suggesting 1 & 2 because the RLIMIT enforcement is user
-> visible in 3?  I'd tend to think we should consider them all, they're
-> real fixes, even if the usage scope is pretty narrow, currently.
 
-No, both patches 2 & 3 charge reserved GUP-pinned pages against
-RLIMIT_MEMLOCK (I can make that just as explicit in patch 2's commit
-message in v2). I only suggested 1 & 2 to offer a smaller scope focused
-on the DMA map/unmap paths, in case there was reluctance to take broader
-changes to type1.  After all, that was my main motivation for putting
-this patch series together in the first place.  I wanted refcounting to
-work properly for reserved GUP-pinned pages (e.g. DevDax).
-
-That said, I would definitely prefer to keep all 3 patches so external
-page pinning stays consistent as well.
-
+On 2026/11/29 03:42, Yifan Wang wrote:
+> From: Chao Liu <chao.liu@processmission.com>
 >
-> More reviews would of course be welcome.  Thanks,
+> Add tests for both boot methods, direct Linux booting and firmware
+> booting, and check that the boot flow works for each of them.
+>
+> Signed-off-by: Chao Liu <chao.liu@processmission.com>
+> Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+> ---
+>   MAINTAINERS                              |   1 +
+>   tests/functional/aarch64/meson.build     |   2 +
+>   tests/functional/aarch64/test_rock_5b.py | 118 +++++++++++++++++++++++
+>   3 files changed, 121 insertions(+)
+>   create mode 100755 tests/functional/aarch64/test_rock_5b.py
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index e5360538ec..c0b8723c1d 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -1074,6 +1074,7 @@ F: hw/timer/rockchip-hptimer.c
+>   F: include/hw/arm/rk3588.h
+>   F: include/hw/misc/rk3588-scmci.h
+>   F: include/hw/timer/rockchip-hptimer.h
+> +F: tests/functional/aarch64/test_rock_5b.py
+>   
+>   SABRELITE / i.MX6
+>   M: Peter Maydell <peter.maydell@linaro.org>
+> diff --git a/tests/functional/aarch64/meson.build b/tests/functional/aarch64/meson.build
+> index f0881bed16..d6b79314e6 100644
+> --- a/tests/functional/aarch64/meson.build
+> +++ b/tests/functional/aarch64/meson.build
+> @@ -11,6 +11,7 @@ test_aarch64_timeouts = {
+>     'reverse_debug' : 180,
+>     'rme_virt' : 1200,
+>     'rme_sbsaref' : 1200,
+> +  'rock_5b' : 180,
+>     'sbsaref_alpine' : 1200,
+>     'sbsaref_freebsd' : 720,
+>     'smmu' : 720,
+> @@ -45,6 +46,7 @@ tests_aarch64_system_thorough = [
+>     'reverse_debug',
+>     'rme_virt',
+>     'rme_sbsaref',
+> +  'rock_5b',
+>     'sbsaref',
+>     'sbsaref_alpine',
+>     'sbsaref_freebsd',
+> diff --git a/tests/functional/aarch64/test_rock_5b.py b/tests/functional/aarch64/test_rock_5b.py
+> new file mode 100755
+> index 0000000000..5789cfb2c2
+> --- /dev/null
+> +++ b/tests/functional/aarch64/test_rock_5b.py
+> @@ -0,0 +1,118 @@
+> +# Functional test for ROCK 5B SPL, U-Boot and direct Linux boot
+> +#
+> +# Copyright (C) 2026 Process Mission
+> +# SPDX-License-Identifier: GPL-2.0-or-later
+> +
+> +from qemu_test import Asset, QemuSystemTest, skipIfMissingCommands
+> +from qemu_test import exec_command, exec_command_and_wait_for_pattern
+> +from qemu_test import wait_for_console_pattern
+> +
+> +
+> +class Rock5BMachine(QemuSystemTest):
+> +
+> +    ASSET_IMAGE = Asset(
+> +        ('https://github.com/processmission/qemu-machine-images/releases/'
+> +         'download/v1.2.0/aarch64-rock-5b-v1.2.0.tar.zst'),
+> +        'bbec789f25a5e87adb1aeabf58294551d2a26bbf076e0041935f307a9492ce6f')
+> +
+> +    UBOOT_PATTERNS = ('U-Boot SPL 2025.01',
+> +                      'Trying to boot from SPI',
+> +                      'U-Boot 2025.01',
+> +                      'SF: Detected xt25f128',
+> +                      'SF: 12582912 bytes @ 0x400000 Read: OK',
+> +                      'Starting kernel')
+> +    LINUX_PATTERNS = ('Booting Linux on physical CPU',)
+> +    LINUX_APPEND = ('console=ttyS2,1500000n8 '
+> +                    'earlycon=uart8250,mmio32,0xfeb50000 '
+> +                    'rdinit=/init')
+> +
+> +    def _extract_images(self) -> None:
+> +        self.require_accelerator('tcg')
+> +        self.set_machine('rock-5b')
+> +        archive = self.uncompress(self.ASSET_IMAGE, target='images.tar',
+> +                                  format='zstd')
+> +        self.archive_extract(archive, format='tar')
+> +
+> +    def _boot_and_login(self, patterns: tuple[str, ...]) -> None:
+> +        for pattern in patterns + ('rock5b login:',):
+> +            wait_for_console_pattern(self, pattern, 'Kernel panic')
+> +        exec_command_and_wait_for_pattern(self, 'root', '# ')
+> +
+> +    def _check_guest(self, command: str) -> None:
+> +        # Split the marker so an echoed command cannot satisfy the check.
+> +        exec_command_and_wait_for_pattern(
+> +            self,
+> +            command + " && printf '\\nROCK5B_%s\\n' OK"
+> +                      " || printf '\\nROCK5B_%s\\n' FAIL",
+> +            'ROCK5B_OK', 'ROCK5B_FAIL')
+> +        wait_for_console_pattern(self, '# ')
+> +
+> +    def _check_board(self) -> None:
+> +        self._check_guest('test "$(uname -m)" = aarch64')
+> +        self._check_guest('test "$(grep -c ^processor /proc/cpuinfo)" -eq 8')
+> +        self._check_guest('test -c /dev/ttyS2 && '
+> +                          'test -d /sys/devices/system/cpu/cpu7')
+> +        self._check_guest(
+> +            'test "$(tr -d \'\\000\' < /proc/device-tree/model)" '
+> +            '= \'Radxa ROCK 5B\'')
+> +        self._check_guest(
+> +            "tr '\\000' '\\n' < /proc/device-tree/compatible | "
+> +            "grep -qx 'radxa,rock-5b'")
+> +        self._check_guest(
+> +            "printf 'rock5b-boot\\n' > /root/boot-check && "
+> +            'test "$(cat /root/boot-check)" = rock5b-boot')
+> +
+> +    def _reboot_and_poweroff(self, patterns: tuple[str, ...]) -> None:
+> +        exec_command(self, 'reboot -f')
+> +        self._boot_and_login(patterns)
+> +        self._check_guest('test "$(grep -c ^processor /proc/cpuinfo)" -eq 8')
+> +        self._check_guest('test ! -e /root/boot-check')
+> +
+> +        exec_command_and_wait_for_pattern(self, 'poweroff -f',
+> +                                          'reboot: Power down')
+> +        self.vm.wait()
+> +        self.assertEqual(self.vm.exitcode(), 0)
+> +
+> +    @skipIfMissingCommands('zstd')
+> +    def test_flash_boot(self) -> None:
+> +        self._extract_images()
+> +        firmware = self.scratch_file('images', 'u-boot-spl.bin')
+> +        flash = self.scratch_file('images', 'spi-nor.img')
+> +
+> +        self.vm.set_console()
+> +        self.vm.add_args('-accel', 'tcg', '-m', '2G', '-smp', '8',
+> +                         '-bios', firmware,
+> +                         '-drive', f'if=mtd,index=0,file={flash},'
+> +                                   'format=raw,snapshot=on')
+> +        self.vm.launch()
+> +        self._boot_and_login(self.UBOOT_PATTERNS)
+> +        self._check_board()
+> +        self._reboot_and_poweroff(self.UBOOT_PATTERNS)
+> +
+> +    @skipIfMissingCommands('zstd')
+> +    def test_direct_boot(self) -> None:
+> +        self._extract_images()
+> +
+> +        self.vm.set_console()
+> +        # 5 GiB of RAM continues above the peripheral hole at 0x100000000.
+> +        self.vm.add_args('-accel', 'tcg', '-m', '5G', '-smp', '8',
+> +                         '-kernel', self.scratch_file('images', 'Image'),
+> +                         '-initrd',
+> +                         self.scratch_file('images', 'rootfs.cpio.gz'),
+> +                         '-dtb',
+> +                         self.scratch_file('images', 'rk3588-rock-5b.dtb'),
+> +                         '-append', self.LINUX_APPEND)
+> +        self.vm.launch()
+> +        self._boot_and_login(self.LINUX_PATTERNS)
+> +        self._check_board()
+> +        self._check_guest('grep -q rdinit=/init /proc/cmdline')
+> +        self._check_guest('test -d /proc/device-tree/memory@100000000')
+> +        # Low RAM ends at 0xf0000000, which is 3932160 KiB.
+> +        self._check_guest(
+> +            'test "$(awk \'/^MemTotal/ {print $2}\' /proc/meminfo)" '
+> +            '-gt 3932160')
+> +        self._reboot_and_poweroff(self.LINUX_PATTERNS)
+> +
+> +
+> +if __name__ == '__main__':
+> +    QemuSystemTest.main()
 
-Sounds good, I'll ask a few folks internally to take a look and help
-review.
+Hi Yifan,
+
+I tested the SPI boot path with the images from patch 19. With both -m 
+2G and -m 5G, U-Boot reported only 512 MiB of DRAM. I used the following 
+command for the first run and changed only -m 2G to -m 5G for the second:
+./qemu-system-aarch64 \
+     -serial mon:stdio -display none -vga none \
+     -machine rock-5b -accel tcg -m 2G -smp 8 \
+     -bios images/u-boot-spl.bin \
+     -drive if=mtd,index=0,file=images/spi-nor.img,format=raw,snapshot=on
+
+Both runs reached Linux. The relevant U-Boot output was identical:
+
+```
+
+U-Boot SPL 2025.01 (Jun 08 2026 - 20:20:00 +0000)
+Trying to boot from SPI
+## Checking hash(es) for config config-1 ... OK
+## Checking hash(es) for Image u-boot ... sha256+ OK
+## Checking hash(es) for Image fdt-1 ... sha256+ OK
+
+
+U-Boot 2025.01 (Jun 08 2026 - 20:20:00 +0000)
+
+Model: Radxa ROCK 5B
+DRAM:  512 MiB (effective 510 MiB)
+fusb302 usb-typec@22: cannot write 0x01 to 0x0c, ret=-121
+
+.....
+
+```
+
+
+I checked uboot probe callback for rk3588 in [1] as showed below:
+
+static int rk3588_dmc_probe(struct udevice *dev)
+{
+     struct dram_info *priv = dev_get_priv(dev);
+
+     priv->pmugrf = syscon_get_first_range(ROCKCHIP_SYSCON_PMUGRF);
+     priv->info.base = CFG_SYS_SDRAM_BASE;
+     priv->info.size =
+rockchip_sdram_size((phys_addr_t)&priv->pmugrf->os_reg[2]) +
+rockchip_sdram_size((phys_addr_t)&priv->pmugrf->os_reg[4]);
+
+     return 0;
+}
+
+
+It uses default pmugrf that is defined in device tree [2] to specify the 
+RAM info. The offset of pmugrf is 0xfd58a000, which is also defined in 
+qemu/hw/arm/rk3588.c#L87, as a part of unimplemented device. All the 
+Read from it will return zero.
+
+Unfortunately, uboot decodes it as two 256MB [3]. That accounts for the 
+512 MiB in both runs.
+
+
+Could the board initialize these registers based on -m so that uboot 
+reports the configured DRAM size? I found a similar example in upstream 
+QEMU: it will report the configured RAM size in GiB through the 
+PLAT_DDR_CFG register [4]. uboot reads that field in dram_init() to set 
+gd->ram_size [5].
+
 
 Thanks,
-Aaron
+
+Tao
+
+
+[1] 
+https://github.com/u-boot/u-boot/blob/v2025.01/drivers/ram/rockchip/sdram_rk3588.c#L23-L27
+
+[2] 
+https://github.com/u-boot/u-boot/blob/v2025.01/arch/arm/mach-rockchip/rk3588/syscon_rk3588.c#L12
+
+[3] 
+https://github.com/u-boot/u-boot/blob/v2025.01/arch/arm/mach-rockchip/sdram.c#L344-L360
+
+[4] 
+https://github.com/qemu/qemu/blob/9cda597a1a3903d090e8e55e23f5b8a859da88ab/hw/mips/boston.c#L256-L260
+
+[5] 
+https://github.com/u-boot/u-boot/blob/v2025.01/board/imgtec/boston/ddr.c#L16-L23
+
+
+
