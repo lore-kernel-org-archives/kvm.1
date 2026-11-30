@@ -1,74 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062603;
-	b=XieOF+8vc3Ago1eIumCCWfSZbwFDAOX6xrt567A5xzhTFDnch4rxqTctK1JkyFDezdx2
-	 rnB6iNbKfwZbhIYifd6886+1z680T9GH9Y4ZT3rnlPxD6lBHmLeUXCuFtJwxzl3dikxOX
-	 dSK/sVe740DXnAsSSfjoQu/CDNjEJ/NqbVVoHZ3OmPHaSKrcBQ0FkAAeGWi9dOkTfT0ei
-	 6QgJY3zWcqfjoFlA75lFwecDPYXoHR2psVX3BMOiwCBLUXIVCok27uQ9lz50sP45FoG9n
-	 jKfNR5BnunzumZdnwXWJJQi/DAOTTM1+EfteUFaVU379ePR+NuAE13cldb2JM1LT9SQ==
+	t=1796063743;
+	b=4k9baVmoBdvhBAuaSmv5rYcnTlv0WXYzsREl8lJXYPYJRX/n0msh90/jji0qbGsgmMdc
+	 VXkvNEyvCXGmDIyEC1ZDkHV55Wk8fzTa4e6VGTP7gj5StzYPqvr8SFwjqdgmUV2+PSsM5
+	 VKZz9aJ3jIx++sfi8JgwjH10HAmYrU36X5On/Ld0oc3/cnuPAimqRVsdfRBIesXeY9Bwc
+	 h9FJ0njVRPPDA9VAOUPUWxJcCPBFl+hauFoW+LsoRh7kPwqd3Tq1vFD58+f0LeDkDeVsH
+	 DNwwNBegeVRePntFvyFT9HCymNtE84I5r+tH/CfMqIszCrDhF996uY6G2CRbGCUvetg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062603;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=KPGQEbGrDFdY/Pl9uA47BRMTzCB/RJe9IYWExr6A2Xo=;
-	b=KU1I2vhauQQMTHRXRz4FgWblOaLnqh5BPY/f1g5gDIWVJmrVF9jcK2MWBO5DZDRL+Kq9
-	 ZVa54eGUzpCs93J+0vmkodNCbolTWdxpzU1QfuM1FgFblrs3WdHZK4mXidHobZRzyqVc8
-	 OV5FdakjYhksy8HGQFTyq2Moew1PbD+ory9qT/tbyfvOqx5V2Tod4Z+AxTZB5EiPxdfG0
-	 VBHhwEtJwETsfGDMjy0sWHYeEqbBy99KS3sLZjTjfm4bwc9/UHIAl1NeCMP2UzQ7EGIZ0
-	 oIrhlUo+cIX9DZb1f18BkOgVX6755LOQMN3up/auqGIVqQk1M/7j91OyUvLm533PEKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063743;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=dQsqpbLsQx6ENgZffhpLNm+QUY3b9eT28LnvWJV3sf4=;
+	b=2tawJnmCo1TLCuCn/umcZR/RSx/NpEUvc6oYy6VDFVobFYjp98fVo78ETNYDWWP5Hpy+
+	 XiNLGoCCkxXVgZMKqM17cVFjpOdP7Zzfi4sHHebePlD8I6R+MGSpjgFFBJ7eHcCiNa0Hm
+	 uY+iNM2R8Hi+INJvHgyxYaGKrUkk2fMXQRjzPKWfCvXONDvq1fbUR081D5IJ0EcaFyFz2
+	 GU1jiwemnAoLyqy7gfOgE25nVCqTr3ULmJr1h66UJlGAgXsJG1Nwk06VXSoViauTFcvNo
+	 KU95AQKdbSqU40RxPhNQi6bffIA00T6Fx4UQTAXfInZJK6RIKSKEG43W98xovG6WnFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1G2OBsL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejc2p3C0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B4B2606A31C
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 18:16:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21CDB606A31C;
+	Mon, 30 Nov 2026 18:35:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1G2OBsL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 524A01F0089A;
-	Mon, 30 Nov 2026 18:16:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejc2p3C0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A5BB1F000C1;
+	Mon, 30 Nov 2026 18:35:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796062602;
-	bh=KPGQEbGrDFdY/Pl9uA47BRMTzCB/RJe9IYWExr6A2Xo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T1G2OBsLJLZsJ0aV2DZJjlOCrigEyMezwNAj4GnfRMx6o4jGP8R9xNKKfsv+d30rU
-	 rFm0NxRcaAmgqNFa7cRn39H0+uVimGHaKZ7PiUqF1HGYx6QSdmHEznBDD12A/ACLb+
-	 z2rKTlqroa2hY04lFIqOJCSeIdkrRKVbe2aZtyZ9Pfb8eR14TKCYrOJQcMq0e+2iz1
-	 vP8adm7uhdb3ZgQ6GP572uMTiHLjAcsKgFk7XmzNdvwjU4IFUKy2Ia+wT2K1HbOcBp
-	 lmx+4SsiMmitO3uUeCJ9BzfaCjXYi+nAIZpCgNl4mcJzW9kzg4aKtGyfEidtBiI/7p
-	 GRilZxW4Tq+HQ==
-Date: Mon, 30 Nov 2026 12:16:36 -0600
-From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
-To: Artem Bityutskiy <dedekind1@gmail.com>
-Cc: Tony Lindgren <tony.lindgren@linux.intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Peter Xu <peterx@redhat.com>, Fabiano Rosas <farosas@suse.de>,
-	Jon Grimm <Jon.Grimm@amd.com>, Pankaj Gupta <pankaj.gupta@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oliver.upton@linux.dev>,
-	Steven Price <steven.price@arm.com>,
-	Anup Patel <anup@brainfault.org>, Samuel Ortiz <sameo@rivosinc.com>,
-	Jakub =?utf-8?B?UsWvxb5pxI1rYQ==?= <jakub.ruzicka@matfyz.cz>,
-	=?iso-8859-1?Q?J=F6rg_R=F6del?= <joro@8bytes.org>,
-	Vishal Annapurve <vannapurve@google.com>,
-	Elena Reshetova <elena.reshetova@intel.com>,
-	Kishen Maloor <kishen.maloor@intel.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Peter Fang <peter.fang@intel.com>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Xiaoyao Li <xiaoyao.li@intel.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>, kvm@vger.kernel.org
-Subject: Re: [RFC PATCH v2 2/4] KVM: x86: Add optional KVM_CAP_LIVE_MIGRATION
- and KVM_MIGRATE_CMD
-Message-ID: <aw29hD3GRV6bp5B8@shallyn-amd>
-References: <20260831071304.762939-1-tony.lindgren@linux.intel.com>
- <20260831071304.762939-3-tony.lindgren@linux.intel.com>
- <74c6eec32fec9b7db75a8b4cd7f8e00d581eab5f.camel@gmail.com>
+	s=k20260515; t=1796063742;
+	bh=dQsqpbLsQx6ENgZffhpLNm+QUY3b9eT28LnvWJV3sf4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ejc2p3C0rFE+fysq6SrLs5oBtQp5ikbmYvOjqWCT+1zL22o5KDqim6XfE4+rhjteb
+	 rS4uP63vVlEeBrI5XKglJSRQjNIxNuisgk4eS1MeoFIIHnJh4AEwbiKmiVELX0DQ1o
+	 lxDD0HO47CjuhhMVK+skv1P+PZu2jCIPLxQyrGkfrRtvn+JrTd301N5gM3uBelqE/5
+	 bhrTtTq+bdNn7MqN5h6QD/VI589BNiLjQvc+JJQ2EVh52ph5w0eXIyEPan4K0sWoHh
+	 9/6sy5DcfjZI14olKoOLpKjMoOD+VR5oIW689Dh8sCGyXC6cOF3UaNlcUlO1nw7rYt
+	 9CnQQYrGOplng==
+Message-ID: <sashiko-outbox-241810@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 06/23] nitro_enclaves: Retry a command the device
+ asks us to retry
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
+ Bergmann" <arnd@arndb.de>
+Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Paolo
+ Bonzini" <pbonzini@redhat.com>, "Stefano Garzarella" <sgarzare@redhat.com>, "Stefan
+ Hajnoczi" <stefanha@redhat.com>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Robin
+ Murphy" <robin.murphy@arm.com>, "Andrew Morton" <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <912dd2023d5151105ccf4629dc7150b28faf166d.1795965038.git.graf@amazon.com>
+References: <cover.1794820000.git.graf@amazon.com>
+ <912dd2023d5151105ccf4629dc7150b28faf166d.1795965038.git.graf@amazon.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 18:35:41 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,47 +68,122 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <74c6eec32fec9b7db75a8b4cd7f8e00d581eab5f.camel@gmail.com>
 
-On Fri, Nov 27, 2026 at 10:33:40AM +0200, Artem Bityutskiy wrote:
-> On Mon, 2026-08-31 at 10:13 +0300, Tony Lindgren wrote:
-> > +struct kvm_migrate_cmd {
-> > +	__u16 command;
-> > +	__u16 flags;
-> > +	__u32 reserved;
-> > +	struct kvm_transfer_buffer buf;
-> > +};
-> 
-> In addition to dropping 'struct kvm_transfer_buffer', we need separate
-> input and output buffers. Reasons:
-> 
->  - TDX requires them to be separate: using one buffer for both does not work
->    in corner cases such as update-while-setup.
->  - We can't assume other CoCo implementations can use the input buffer as
->    the output buffer either.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] nitro_enclaves: enclaves_list_mutex held across retry in
+  ne_enclave_release()
+--
 
-Indeed.  I figured that at least for AMD the sev driver would take care
-of that opaquely behind the KVM_MIGRATE_CMD API, but separate buffers
-is good for us, too.
+commit 6fed9d92931fd77de6660031a8280950cb317c53
+Author: Alexander Graf <graf@amazon.com>
 
-In September, you had mentioned Intel requiring output space for both
-output and metadata.  The same is of course true for AMD (you can see
-the details for SNP_ARG_EXPORT_PAGE in chapter 6 at
-https://docs.amd.com/api/khub/documents/Gzue7GL~KH3204rrtW369g/content )
-and I would imagine every implementation would export some metadata.
-So, do we actually want three buffers?  If not, of course, userspace
-can just pass in a larger contiguous buffer for both, but perhaps it
-keeps things simpler and cleaner to separate them.
+nitro_enclaves: Retry a command the device asks us to retry
 
->  - It is also a cleaner API.
-> 
-> So I'd like the next version to have two buffers, each with its own pointer
-> and size: one for input, one for output.
-> 
-> Artem
+This commit adds retry handling with exponential backoff in ne_do_request()
+when the Nitro Enclaves PCI device replies with -EAGAIN, and converts
+enclave and list mutex acquisitions in the ioctl and event work paths to
+mutex_lock_killable().
 
--serge
+> diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitr=
+o_enclaves/ne_pci_dev.c
+> index c37777bb95b49..199c3c7f8c42e 100644
+> --- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
+> +++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+[ ... ]
+> @@ -159,6 +209,27 @@ int ne_do_request(struct pci_dev *pdev, enum ne_pci_=
+dev_cmd_type cmd_type,
+> =20
+>  	atomic_set(&ne_pci_dev->cmd_reply_avail, 0);
+> =20
+> +	if (cmd_reply->rc =3D=3D -EAGAIN) {
+> +		/*
+> +		 * The device answered, so nothing is in flight and another
+> +		 * command may go out while this one waits to be sent again.
+> +		 */
+> +		mutex_unlock(&ne_pci_dev->pci_dev_mutex);
+> +
+> +		if (!deadline) {
+> +			unsigned int budget_msecs =3D ne_cmd_frees_slot(cmd_type) ?
+> +						    NE_FREE_TIMEOUT_MSECS :
+> +						    NE_CMD_RETRY_TOTAL_MSECS;
+> +
+> +			deadline =3D jiffies + msecs_to_jiffies(budget_msecs);
+> +		}
+> +
+> +		msleep(delay_msecs);
+> +		delay_msecs =3D min(delay_msecs * 2, NE_CMD_RETRY_MAX_MSECS);
+> +
+> +		goto retry;
+> +	}
+> +
+>  	if (cmd_reply->rc < 0) {
+>  		rc =3D cmd_reply->rc;
+> =20
+> @@ -221,7 +292,14 @@ static void ne_event_work_handler(struct work_struct=
+ *work)
+>  	int rc =3D -EINVAL;
+>  	struct slot_info_req slot_info_req =3D {};
+> =20
+> -	mutex_lock(&ne_pci_dev->enclaves_list_mutex);
+> +	/*
+> +	 * A release holds these locks for as long as the device takes to free
+> +	 * the slot, which can be minutes, so wait killable: that is not
+> +	 * reported as a hung task. The worker gets no signal, so the locks do
+> +	 * not fail.
+> +	 */
+> +	if (mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex))
+> +		return;
+> =20
+>  	/*
+>  	 * Iterate over all enclaves registered for the Nitro Enclaves
+> @@ -229,7 +307,8 @@ static void ne_event_work_handler(struct work_struct =
+*work)
+>  	 * is corresponding to.
+>  	 */
+>  	list_for_each_entry(ne_enclave, &ne_pci_dev->enclaves_list, enclave_lis=
+t_entry) {
+> -		mutex_lock(&ne_enclave->enclave_info_mutex);
+> +		if (mutex_lock_killable(&ne_enclave->enclave_info_mutex))
+> +			break;
+
+[Severity: Medium]
+Does holding ne_pci_dev->enclaves_list_mutex across ne_enclave_free_slot()
+in ne_enclave_release() block out-of-band event delivery for all other
+running enclaves and still trigger hung-task warnings during a slow slot
+release?
+
+drivers/virt/nitro_enclaves/ne_misc_dev.c:ne_enclave_release() {
+	...
+	mutex_lock(&ne_pci_dev->enclaves_list_mutex);
+	mutex_lock(&ne_enclave->enclave_info_mutex);
+
+	/*
+	 * A slot the device did not free may still run on the memory and the
+	 * CPUs of the enclave, so the enclave keeps them.
+	 */
+	rc =3D ne_enclave_free_slot(ne_pci_dev, ne_enclave);
+	if (!rc)
+		ne_pci_dev_remove_enclave_entry(ne_enclave, ne_pci_dev);
+	...
+}
+
+Although ne_do_request() drops ne_pci_dev->pci_dev_mutex between -EAGAIN
+retries so other commands can proceed, ne_enclave_release() holds
+ne_pci_dev->enclaves_list_mutex across the entire ENCLAVE_STOP and
+SLOT_FREE retry loop (up to 10 minutes per command).  While one enclave
+is waiting for its slot to be scrubbed, ne_event_work_handler() blocks on
+ne_pci_dev->enclaves_list_mutex and cannot deliver out-of-band events to
+user space for any other running enclave, and NE_CREATE_VM in ne_ioctl()
+is similarly blocked before it can issue SLOT_ALLOC.
+
+In addition, if a second enclave file descriptor is closed while the first
+release is retrying for longer than the hung-task timeout, the second
+ne_enclave_release() call blocks in uninterruptible mutex_lock() on
+ne_pci_dev->enclaves_list_mutex (and ne_enclave_release() cannot simply
+use mutex_lock_killable() because it may run from do_exit() with a fatal
+signal already pending).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1794820000.gi=
+t.graf@amazon.com?part=3D6
