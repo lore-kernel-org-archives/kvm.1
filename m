@@ -1,60 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029782;
-	b=Fnu9gZckKqZe8KciC2CD8Tq/UwjhSkXZYeDvAb8gv0To0vFCMkHb4w/ma/xDHKmbUGZY
-	 WKe0WyrdzsCbltxErds8apAlV3nfMpGH4219n1RarvMo7F8J7Ze/lTUvmniDUCSIgmBg6
-	 l8rlxf2OX+ft0pQsjkPP7xd1M+t9+5Kgvz3o9Px/pIz9gtL35LqdVRUtiISlLNpWb9ULl
-	 ROOCODXwqLje0DPVoFe2aHvpmPf8aY3UsBTmgEo9ijC4+KvA3ntdUyE2hAUuKi2tsvRVV
-	 /js7WDWIaTHlSz65+7d4wzdoJXf1l2OvsvvJpdXA50xs7w8RhAdVonPbxSPGweQPdYQ==
+	t=1796030241;
+	b=QeP1SuzyEr1x0X1SduXUZAQflbM4wTPOEC5KVKgV+gEAS1858Ezsb0IAijI+PTvQXl66
+	 aplci6FWXqbRELjY1/5AyD2pAsYTMLQWiR0EUw+mUnK/SYHcUXL2L3qM3zzBUmVw66Mkk
+	 DC0l484tgtFGHWXCaj5JmyI9q6lVFJzFsdGVGpyrbrmaSjJVCcSHbQ3mmJCr39ctB9soV
+	 moyo0srviEg4ZW1mrXcv5ypeDp/SUkgo7V3JaXcx6e7OVgC8XqdvqDEwuZOCe8e1EvGJ+
+	 MBnlAx/k9KTqhrWvPR1ybmGm0il0PczHciLlBt8XUF8hV+sMLsBQDlWS/6aULp44rHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029782;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=GS8PZ0u09KP6fPUGDhDdiuoUuc83vucohXlJkIlBmYY=;
-	b=DxjsXUvMPy+nlNc1zLXdLPev+IPAN0u6GIukgIpG/kmcQow/HadWza/ASedEPk+cRSZ9
-	 bOX3yMAetRNzPfbxPCD5HlsYEHlJvrpGS1MkhZokraFmwzOyxsqqOSHzf7fFVU0TDLYXZ
-	 txbP1ZEYWxfs/2p7vNIwUAnlR/9Nyz7J2yJTtl9Jk3niLZSgF9UBYnxg7qGWnwt3klPND
-	 s5nmeSMaTbu4pTRRtSlYvCAJ3mbj82UEcwlMHArIQ0LEsZlxi3DuCcF7J7onnL4MHT+i9
-	 s47NwYgycYtaO4pyILdrrJvudJaoN0nkdCtfU8EkVGQ/hrdLGwnHsnCK0maF14aZr2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030241;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=B9rkpAnSZMPFffdmS32MQ2vuoJcQsr4fW3C1nP8erBA=;
+	b=rWDdHfxZyJrj5CGm2xsgYijXHaXYg99IOMP+PbwDCQe1PYp9KF/pQfpIqyOyzAm3jP57
+	 tIau5XMqEEdgZBq0cE4TT3MQwNLBOG6J9SsySWJIDcljBv185f7m7H1jsE4oocRmEiYVr
+	 YeBfAawrSfvs3gkME3+8W40NXg3eEkJNINmedWLK/bMlFLiuPS39GjEFJ83Co9jqMKab/
+	 D2VDLwINAVRgwEfd1M0jEx5MAJoHzHerI/Kv2tREshvf3VWxK0JEWRMkpWEYZWWM/WCjK
+	 Tz/D9Fd/OTks69c9CvmE533eknCXEfs8ylyWhblGMiHD9DFlzjuGIiZ1gTiBOulGcyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rM9a6VYH;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="GB5INE/Z";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F107606A325
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 09:09:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F107606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E358606A31C;
+	Mon, 30 Nov 2026 09:17:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E358606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rM9a6VYH
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261130090932euoutp011ebf0a1ed0349f43a46f612eeae7395c~sx4-t-ElW2719227192euoutp01W
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 09:09:32 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261130090932euoutp011ebf0a1ed0349f43a46f612eeae7395c~sx4-t-ElW2719227192euoutp01W
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796029772;
-	bh=GS8PZ0u09KP6fPUGDhDdiuoUuc83vucohXlJkIlBmYY=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=rM9a6VYHDPTLMNA2nXNg/8iuFDNp8mfuENQmYu7uD7d8bbuSNklC8Sf6x8Fei2+le
-	 8ydBi8M8BRezxyCiAg5wlRx8subu9JGxgouyRvilELW9rWPBG0AwvqtFLL0EqncT+W
-	 Bnf6Rx+3SkBuPwOrE7d+Bpc0bkajzOGrfvMiXFxE=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261130090932eucas1p1b7cd69615f943ff521ad086e8f0909f8~sx4-XLeT82413624136eucas1p1U;
-	Mon, 30 Nov 2026 09:09:32 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261130090930eusmtip2deabc7060a7ebc747e6f2dcd9c02927c~sx49v2ASi0835808358eusmtip2X;
-	Mon, 30 Nov 2026 09:09:30 +0000 (GMT)
-Message-ID: <874f643c-7958-4685-9b27-f185e976bc13@samsung.com>
-Date: Mon, 30 Nov 2026 10:09:29 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GB5INE/Z
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5Yomx2322952;
+	Mon, 30 Nov 2026 09:17:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=B9rkpAnSZMPFffdmS32MQ2vuoJcQsr4fW3C1nP8er
+	BA=; b=GB5INE/ZGrfT+8ITeI0l+Kz+4GAsY5bwEMg4qdx0gSjvnArWZaV5BdviT
+	C1gOPtPAzw1CkETc7tYrX4d+c6M+DtJodkpsl+Hjz8K5DN3G76VmgDo0GJOS0JBG
+	30NcNtUC1MYx8zIwT0N83BhEryZCMoGHadoOHH5DIGEOEqG0TUCot3T8XZzsH8Js
+	RoNRprKXV3+KpzSEMrDSVbNw1K7mfQEqJVejNNbueXSwKFbpbN+1EwsTUVqmOqIK
+	7Pi4d85/RB+KakhGssZyN4T/MvcB9QuNqWSX3NYuBBF/RnCt/dq+RMmgNPr2Bysv
+	bV7moNnGLwmFaaoRnECSCFlB04LmA==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5q21y-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 09:17:09 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5Jib23655178;
+	Mon, 30 Nov 2026 09:17:08 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j899s4fnc-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 09:17:08 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AU9H7vk19399402
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 09:17:08 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DE08C58059;
+	Mon, 30 Nov 2026 09:17:07 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B92C958058;
+	Mon, 30 Nov 2026 09:17:05 +0000 (GMT)
+Received: from li-d98989cc-2c66-11b2-a85c-93ab83b7dd53.ehn-de.ibm.com (unknown [9.68.16.159])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 09:17:05 +0000 (GMT)
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+To: Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>
+Cc: KVM <kvm@vger.kernel.org>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        David Hildenbrand <david@redhat.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>, linux-s390@vger.kernel.org
+Subject: [PATCH] KVM: s390: Don't kick vcpus for floating IRQs that are no longer pending
+Date: Mon, 30 Nov 2026 10:17:04 +0100
+Message-ID: <20261130091704.1566209-1-borntraeger@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -64,150 +95,104 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
- reserved IOVA size
-To: Bryan O'Donoghue <bod@kernel.org>, Vikash Garodia
-	<vikash.garodia@oss.qualcomm.com>, Jason Gunthorpe <jgg@nvidia.com>
-Cc: iommu@lists.linux.dev, linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>, Joerg
-	Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, Leon Romanovsky
-	<leon@kernel.org>, Sibi Sankar <sibi.sankar@oss.qualcomm.com>, Honglei Huang
-	<honghuan@amd.com>, prakash.gupta@oss.qualcomm.com, Alex Williamson
-	<alex@shazbot.org>, Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>, Mauro Carvalho Chehab
-	<mchehab@kernel.org>, Hans Verkuil <hverkuil+cisco@kernel.org>,
-	stable@vger.kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261130090932eucas1p1b7cd69615f943ff521ad086e8f0909f8
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
-X-EPHeader: CA
-X-CMS-RootMailID: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
-References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
-	<CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
-	<20261127115849.2780625-2-m.szyprowski@samsung.com>
-	<nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
-	<20261127142912.GK114472@nvidia.com>
-	<dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
-	<20261127172626.GQ114472@nvidia.com>
-	<jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
-	<0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
-	<21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: v6izP4Yya6RsKg14sQFs66fELrkQbkZ7
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzNiBTYWx0ZWRfX+DLfZgVKhjpm
+ pwyXc9r0KD+EY1dbDFOMH9SgYXjRIOA8yfcRGX1HjDe4r/H5eT9Pe1d91a0jLBCP892MO6g83fI
+ P1TKxm7pUhM6KxVucsMlyKk9C4fDs00=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzNiBTYWx0ZWRfX3hiTw7Ot8wFt
+ ua22NuIanJ+F12aUMZ61LXmAf3IbSdYYc9c3Sovg8kgvi21G4QyZSI0vzZGa75ZMwiXtPj2zNsu
+ QBSIGbJmBvzc5aYWoSR91g13iyLyt7BSUOYVXhs17ePcRgiw6J7w+tPNTN/yFHwj06PcEaS8Dpl
+ 0b2LNPIbn6391JDxluZQJldOCYZ2jmE7zDr4LqT5dGysbGNc7itY9zHIuD6sRItTf/CCPR+Qi9Z
+ hlkdInRBgzk5LlWNQAe9N8zx2uTg7ct2/Rs3oi452LdG4QBqrgV0t+6DCcFd5N1+TgkO5Nv8PRs
+ 9LzPtNQFIurUCvNZS4e4AvUeZmkeRpjRfTmlXxpZZ24W4IEzwCUxqYtsj6mQ8A2yNo1f1fBQQCV
+ 8qGmJJ0ngcpDxW5dF0Yoyj3oSk/O+Gs6c+kmOLWBVHCTCnxiUuEhyBLs8hn7YRtgyvypVc3Fhzg
+ nmqJGh2qU1NOUGR4huA==
+X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0d3f15 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8 a=AFoWG6DqYG5zgwd3J9IA:9
+X-Proofpoint-ORIG-GUID: v6izP4Yya6RsKg14sQFs66fELrkQbkZ7
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300036
 
-On 30.11.2026 02:10, Bryan O'Donoghue wrote:
-> On 29/11/2026 14:19, Vikash Garodia wrote:
->>
->> On 11/27/2026 10:56 PM, Jason Gunthorpe wrote:
->>> On Fri, Nov 27, 2026 at 05:21:35PM +0000, Bryan O'Donoghue wrote:
->>>> On 27/11/2026 14:29, Jason Gunthorpe wrote:
->>>>> On Fri, Nov 27, 2026 at 12:58:45PM +0100, Marek Szyprowski wrote:
->>>>>> The IOVA reservation code compares dma_iova_state::__size directly with
->>>>>> the requested chunk size. __size is internal to the DMA IOVA API and may
->>>>>> carry flags in its upper bits, so use the dma_iova_size() accessor
->>>>>> instead.
->>>>>
->>>>> WTF is this even doing?
->>>>>
->>>>>        Fix this by reserving the 0-600MB range, below the boundary the
->>>>>        non-pixel stream cannot address, using dma_iova_try_alloc() so the
->>>>>        IOMMU-DMA core never hands that range out to a real DMA mapping. This
->>>>>        reserves only IOVA space, it does not allocate any physical memory.
->>>>>
->>>>> That isn't what this API is for, and it isn't how it even works! It is
->>>>> pure luck that the first call to it happens to take out the lower
->>>>> address space.
->>>>>
->>>>> We even had a long discussion about this driver and this need in
->>>>> another thread and this is the hack job you guys merged?
->>>>
->>>> Have to say I wasn't aware of an objection from you, I don't think I was on
->>>> that thread.
->>>
->>> Nobody ever shared this insane thing with us. Seriously, this isn't
->>> even remotely using these APIs for what they are for. Nobody thought
->>> "hey this seems like a creative use of APIs, lets ask someone" ?
->>>
->>
->> Sure, its a miss to add the maintainers of the file which defines the
->> api. Relying on b4 alone was not the right approach. Noted for any
->> future submissions.
->>
->>>> It would be possible to reserve this IOVA range in DT so given what you've
->>>> highlighted I think this and the Iris commit should be reverted and the DT
->>>> constraint implemented.
->>>
->>> That was the other thread, obviously using DT to describe a hardware
->>> issue is the correct choice. But there was some problem where they
->>> also wanted to split the SID space using DT and then the DT mechansim
->>> doesn't work because the whole thing becomes too hacky :\
->>>
->>
->> We discussed this earlier here[1] and concluded DT as the right place to
->> address this.
->> The DT approach is waiting for the series [2] to land, which should take
->> care of the reservation in a definite way.
->>
->> [1]
->> https://lore.kernel.org/all/c7b956a9-d3e8-4e18-b780-5d08f5cd2ca1@kernel.org/
->>
->> [2]
->> https://lore.kernel.org/all/20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com/
-> The other direction is to have venus and iris register their own IOMMU domain and then the address allocator they will provide places the floor at 600MB for the SID.
->
-> Jason, do you think this is the right approach ?
->
-> drivers/media/platform/nvidia/tegra-vde/
->
->         vde->domain = iommu_paging_domain_alloc(dev);
->         if (IS_ERR(vde->domain)) {
->                 err = PTR_ERR(vde->domain);
->                 vde->domain = NULL;
->                 goto put_group;
->         }
->
->         err = iova_cache_get();
->         if (err)
->                 goto free_domain;
->
->         order = __ffs(vde->domain->pgsize_bitmap);
->         init_iova_domain(&vde->iova, 1UL << order, 0);
->
->         err = iommu_attach_group(vde->domain, vde->group);
->         if (err)
->                 goto put_iova;
->
->         /*
->          * We're using some static addresses that are not accessible by VDE
->          * to trap invalid memory accesses.
->          */
->         shift = iova_shift(&vde->iova);
->         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
->                             0x70000000 >> shift);
->         if (!iova) {
->                 err = -ENOMEM;
->                 goto detach_group;
->         }
->
-> Vikash I can prototype this up it, reverting Vishnu's patch will bring back the reset and the upstream code now relies on dodgy behaviours. If iommu-ranges lands, we can go back to using the default IOMMU domain and drop rolling our own allocations.
+kick_cpu_irq() searches for a vcpu that can take the injected floating
+IRQ, starting with last_sleep_cpu, and, if it does not find one that
+is suitable it wakes up all vcpus to avoid starvation.
 
+For GISA interrupts, __inject_io() only sets the IPM bit and the
+hardware may deliver the interrupt to a vcpu running in SIE before
+kick_cpu_irq() looks at it. The IPM bit is then already clear, so
+deliverable_irqs() returns 0 for every vcpu and all vcpus are woken up
+for an interrupt that has already been delivered.
 
-Well, the iris/venus driver case clearly shows that there are devices which
-does some 'weird' assumptions about the IOVA values. I encountered the similar
-issue long time ago when I tried to port legacy Exynos multimedia drivers to
-the proposed ARM 32bit migration to generic IOMMU-DMA layer. IMHO all what
-those drivers need to fully use the IOMMU-DMA glue and generic DMA-mapping
-API is to let them to mark some parts of the IOVA address space as reserved.
-I'm not sure if this has to be exposed in device-tree though.
+Whenever a candidate vcpu cannot take the IRQ, check whether the IRQ is
+still pending for the VM at all and skip the kick if it is not. The
+common case, where the last_sleep_cpu guess works, is not affected:
+deliverable_irqs() has already looked at the pending IRQs then.
 
+Measured with a 12 vcpu guest doing 4k random reads (4 jobs, iodepth
+32) on a host NVMe attached as virtio-blk with 4 queues mapped to 2
+iothreads, all QEMU threads pinned to vertical high/medium CPUs of a
+shared LPAR (function profile via ftrace, so absolute times include
+tracing overhead):
 
-Best regards
+                                   before          after
+  vcpu wakeups per kick            9.05            1.40
+  kick_cpu_irq() avg               4.77us          0.41us
+  eventfd_write() avg (irqfd)      3.67us          0.70us
+  IOPS                             773k - 774k     806k - 809k
+  host CPU per I/O                 7.7us           7.1 - 7.3us
+
+virtio-net also shows benefit.
+
+Fixes: 370b3a89cbd9 ("KVM: s390: Improve floating IRQ injection behavior")
+Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+
+---
+ arch/s390/kvm/s390/interrupt.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/arch/s390/kvm/s390/interrupt.c b/arch/s390/kvm/s390/interrupt.c
+index 31a6074feffcb..df0f89b33147a 100644
+--- a/arch/s390/kvm/s390/interrupt.c
++++ b/arch/s390/kvm/s390/interrupt.c
+@@ -1963,6 +1963,17 @@ static void vcpu_intervention_kick(struct kvm_vcpu *vcpu, u64 type)
+ 	kvm_s390_vcpu_wakeup(vcpu);
+ }
+ 
++/* Floating IRQs (including GISA IPM) pending for the VM */
++static unsigned long pending_float_irqs(struct kvm *kvm)
++{
++	struct kvm_s390_gisa_interrupt *gi = &kvm->arch.gisa_int;
++	unsigned long pending = kvm->arch.float_int.pending_irqs;
++
++	if (gi->origin)
++		pending |= (unsigned long)gisa_get_ipm(gi->origin) << IRQ_PEND_IO_ISC_7;
++	return pending & ~kvm->arch.float_int.masked_irqs;
++}
++
+ static void kick_cpu_irq(struct kvm *kvm, u64 type, u64 parm)
+ {
+ 	struct kvm_vcpu *dst_vcpu;
+@@ -1981,6 +1992,9 @@ static void kick_cpu_irq(struct kvm *kvm, u64 type, u64 parm)
+ 		if (!is_vcpu_stopped(dst_vcpu) &&
+ 		    deliverable_irqs(dst_vcpu) & irq_pend_mask)
+ 			break;
++		/* IRQ already delivered (e.g. via GISA), nobody to kick */
++		if (!(pending_float_irqs(kvm) & irq_pend_mask))
++			return;
+ 		/* avoid endless loops if all vcpus are stopped */
+ 		if (nr_tries++ >= online_vcpus) {
+ 			dst_vcpu = NULL;
 -- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+2.56.1
 
