@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079757;
-	b=xQunAejyaE6/LUDsALdD5ldOiNKx/2bx+ssFqiVsMw5B/0JfkrdVUsI+5W0P3VCwMXve
-	 AClKdsY5ZIzN0rFPzmUnhvKoE/6+IVbnhDHH8XNzwz6HtOLX27Owi6s+nqN/rl8XMpS+2
-	 fF8t1Uc6fIzcdq5TjHNtNbvrMOct0MCjR8o2oHUQH2BQK8rjuFbdZcfvauCxfW2g4Au0y
-	 JSpGTrdmoZK5WFyQbJIfbzJTd8bAMihHmwloEhs4Ab+Lsa7eBAjdaDJljrBsfuoxl+5VF
-	 AHrW+qYeAJgwFUe5cmUd44NjAE5P8mEhnvQl4ef1ECAConswa3hh39O1Pz7kydxE/ZQ==
+	t=1796080777;
+	b=2G30/h4OlDpsld7ct4NeS3LcozJTTEKSvghV5wlYKrp3Qbwbl7NIWd6mbStyy/Y5d2WC
+	 BMW0Ltc7B5tlNI8/Xq4KOhOaOBUJc7ZuMHmo0FEJrvqeaR9148wZ9lLEkMlVZUf4iDKsK
+	 bugUlwtuoel1J/kzB9mANJFzGY/WGlzPaGwQd0yC2iuZOWG5moq7h4+6JwRaAb5WrFebA
+	 l8fGFLpyEyM4+hukhM3abQzeDyiWRl6p5PQg6de6L1BT8/7tBUhgglVUfYALmpPyVsJjf
+	 IMQD8PXBp6CRcmFnqJhmgAkMVr4WdapTU7nEfN4JmmTcGY1qtImEWR5NAOEuJRutxmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079757;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ZlJ5gDTHwNV763F06DLtQ2/aOTUarJ4scJzKWuTwlx0=;
-	b=lqsab+2EilnYzwMPMpZF1wV2IDCWlq9ofX2y8L+Kr2tS0JtCLZhbhUKYd31DdD6yXG7S
-	 RtcNa1IQn1TkBCERbnN76Eghwg7p3ZIt7L+9rSjFCq2780YvqSzKbX8/VnWummiU2Pj4Y
-	 qTf1uTzayqVGvQ/Qkzu7zLVEbo+9TG54Mmy/thyx91Dv0+hH/aEs/LYWW1w+G8yu4+2d+
-	 NojWIy4MIS5SgJE4a3pLqNWxn3FgAeFqXkfwnhTEGKQ1QLw5h0pf2ul8dUY4FH0MCeg8O
-	 WGTOiThKCHV0yHJlhxYKl3Ukhtuvxd/Bk79eFChu5QhR7EXIk4i3cNwPuhAtPYm2+3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080777;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:CC:
+	 Subject:User-Agent:In-Reply-To:References:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jcEuqr9h2jAwtPPcsQW0kcFxdOsXvhAqrYoxjOO8mBI=;
+	b=tPEoJIV1Mx9BI4eNPoHthFRK5Wsmxfsv6MrvvjFgDqIRh18DQ3tWgKCXguQWvydDcny+
+	 gR8Pt1HcVtzmHbpTABGngWBFKjsIY6c+dN1OWeT0VaLK/d8ynN8zPT22rYxxNAGS79ymT
+	 SNx8pMKxhu1yrVE5kVPlyErc0NRt9OFcr1enr6hhFYumGPPBI5Y30J9OMfCRnWTScsJLl
+	 Ue3Jsbw8sps6Df8qNmutoJTU1rSMqaxn5A57ZeFmQlZOJoXcY1ID0sOqQc6QvlVasOfey
+	 I+RTnceOM7EQuYcZV4taKjuDujkZTTFMoIQbMZm5qqEJ/nEX+Q2aGUP8mYYZa6Hkp/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOADe60f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zytor.com;
+	spf=pass smtp.mailfrom=zytor.com;
+	dkim=pass header.d=zytor.com header.i=@zytor.com header.a=rsa-sha256 header.s=2026112801 header.b=TtEQT+Rs;
+	arc=none smtp.remote-ip=198.137.202.136
+Received: from mail.zytor.com (terminus.zytor.com [198.137.202.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DF2606A31A
-	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 23:02:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A1B606A31A;
+	Mon, 30 Nov 2026 23:19:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8A1B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zytor.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zytor.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOADe60f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FEAE1F0089A;
-	Mon, 30 Nov 2026 23:02:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796079756;
-	bh=ZlJ5gDTHwNV763F06DLtQ2/aOTUarJ4scJzKWuTwlx0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EOADe60fVfOts6ZzxZZ2V1efeo0T6u7nzv4vKgQsJymbdshW4+kPXITvEn/gbYMNg
-	 BItWSE/mYtje6cM4/iX8gq49DAb9fIwaJ6CX+139oFuJ+7c2/DceqJ+tuRD/YohUIm
-	 XWn3vA+NgJEBGtinrq6IbpT8W/0tiVlNbjPww+a6c46VB5MvtufGVQHRRpJ53mqIyw
-	 fVVHfK0EoSbgH3QOMA3jy818r9c+BmtA4z7xRUHBDhLLVvVkhrYldRyHIy3W/AaFSg
-	 gQJmsnYiW4p9yCFHsWCJ7q7QHH/z1Av4XtKJ/IB1MHyl9S/E4DbX/9ZhPGI38XfeKl
-	 f3jK1z5eXd8TQ==
-Message-ID: <sashiko-outbox-242183@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] vfio/cdx: Fix missing detach_ioas op
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261130225358.97751-1-irogers@google.com>
-References: <20261130225358.97751-1-irogers@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 23:02:35 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=zytor.com header.i=@zytor.com header.a=rsa-sha256 header.s=2026112801 header.b=TtEQT+Rs
+Received: from ehlo.thunderbird.net (c-76-133-66-138.hsd1.ca.comcast.net [76.133.66.138])
+	(authenticated bits=0)
+	by mail.zytor.com (8.18.1/8.17.1) with ESMTPSA id 6AUNIkgC2787979
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NO);
+	Mon, 30 Nov 2026 15:18:47 -0800
+DKIM-Filter: OpenDKIM Filter v2.11.0 mail.zytor.com 6AUNIkgC2787979
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zytor.com;
+	s=2026112801; t=1796080728;
+	bh=jcEuqr9h2jAwtPPcsQW0kcFxdOsXvhAqrYoxjOO8mBI=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
+	b=TtEQT+Rshm2EofktirCGL2VDcEK47tbAFbnqcMUHx6C51E+RNiLvDdaSWaXNMTQMS
+	 wc3Mc5Qb/CTQtXjDS7CBRiKFKnEAl/DBq74/N94+bC/IwG8Etr5VeqbEkvvwMXN9mu
+	 ibjb9sVjnunrQuSLrGgXzmncJQz/8IflSLPRh4xljJ25Rd1WFalqQZDoRVunMHHR7q
+	 L82bhPb7KUhcepq4SHTpnVqE8PGBXdtsp6EIPATtzR0/Gf7Ilf1ps9fHweq1UnBu2o
+	 FlZvlhbeuReyZuENA+dF8Z2LpkUu4e/3MMWtZOlqmnsnhOUZ8ItN4vcLFesLQwhUPd
+	 lVMIyohiPYX9g==
+Date: Mon, 30 Nov 2026 15:18:40 -0800
+From: "H. Peter Anvin" <hpa@zytor.com>
+To: Dave Hansen <dave.hansen@intel.com>, Sohil Mehta <sohil.mehta@intel.com>,
+        Dave Hansen <dave.hansen@linux.intel.com>,
+        Borislav Petkov <bp@alien8.de>
+CC: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+        x86@kernel.org, Xin Li <xin@zytor.com>,
+        Andy Lutomirski <luto@kernel.org>,
+        Peter Zijlstra <peterz@infradead.org>,
+        Binbin Wu <binbin.wu@linux.intel.com>,
+        Tom Lendacky <thomas.lendacky@amd.com>,
+        "Chang S . Bae" <chang.seok.bae@intel.com>,
+        Chao Gao <chao.gao@intel.com>, Sean Christopherson <seanjc@google.com>,
+        Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2=5D_x86/fred=3A_Consolidat?=
+ =?US-ASCII?Q?e_the_FRED_stack_pointer_assignments?=
+User-Agent: K-9 Mail for Android
+In-Reply-To: <8525439b-5b3e-4eed-a09f-f387d8377013@intel.com>
+References: <20261124200659.471685-1-sohil.mehta@intel.com> <8525439b-5b3e-4eed-a09f-f387d8377013@intel.com>
+Message-ID: <6F472667-8E3B-4CA7-BC38-27C55B8354AA@zytor.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,46 +78,41 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] vfio/cdx: wrong Fixes tag and inaccurate failure description in
-  commit message
---
-
-commit 7a52ebc6a229b6078a67382f6b46211cab2d89fe
-Author: Ian Rogers <irogers@google.com>
-
-> vfio/cdx: Fix missing detach_ioas op
+On November 30, 2026 2:43:40 PM PST, Dave Hansen <dave=2Ehansen@intel=2Ecom=
+> wrote:
+>On 11/24/26 12:06, Sohil Mehta wrote:
+>> +static unsigned long this_cpu_fred_sp(u32 msr)
+>> +{
 >
-> vfio_cdx_ops sets bind_iommufd, unbind_iommufd, and attach_ioas to the
-> vfio_iommufd_physical_* helpers, but omits detach_ioas. Both
-> vfio_df_ioctl_detach_pt() and the error path in
-> vfio_df_ioctl_attach_pt() invoke device->ops->detach_ioas(device)
-> unconditionally, causing a NULL pointer dereference if an IOAS is
-> detached on a VFIO CDX cdev.
+>I don't super like where this is going=2E
 >
-> Add the missing vfio_iommufd_physical_detach_ioas callback, found with
-> Clang's require_explicit_initialization attribute.
+>The previous code kinda showed in one place how the FRED stack levels
+>map to the exception stacks:
 >
-> Fixes: 234489ac5613 ("vfio/cdx: add support for CDX bus")
-> Signed-off-by: Ian Rogers <irogers@google.com>
+>>  	/* The FRED equivalents to IST stacks=2E=2E=2E */
+>> -	wrmsrq(MSR_IA32_FRED_RSP1, __this_cpu_ist_top_va(ESTACK_DB));
+>> -	wrmsrq(MSR_IA32_FRED_RSP2, __this_cpu_ist_top_va(ESTACK_NMI));
+>> -	wrmsrq(MSR_IA32_FRED_RSP3, __this_cpu_ist_top_va(ESTACK_DF));
+>
+>But the new abstraction hides it completely:
+>
+>> +	wrmsrq(MSR_IA32_FRED_RSP1, this_cpu_fred_sp(MSR_IA32_FRED_RSP1));
+>> +	wrmsrq(MSR_IA32_FRED_RSP2, this_cpu_fred_sp(MSR_IA32_FRED_RSP2));
+>> +	wrmsrq(MSR_IA32_FRED_RSP3, this_cpu_fred_sp(MSR_IA32_FRED_RSP3));
+>>  }
+>
+>It also says MSR_IA32_FRED_RSPX in a redundant way=2E
+>
+>Can this be done without the redundancy? Could it also be done with a
+>build warning instead of a runtime one? I'd honestly be OK with this
+>thing going in a header even=2E It's *tiny*=2E
+>
+>BTW, does the KVM code need the MSR value or does it also need to do a
+>wrmsr()?
 
-[Severity: Low]
-Should the Fixes tag reference 9048c7341c4d ("vfio-iommufd: Add detach_ioas
-support for physical VFIO devices") instead?  At 234489ac5613 ("vfio/cdx:
-add support for CDX bus"), struct vfio_device_ops did not have a
-detach_ioas callback; 9048c7341c4d ("vfio-iommufd: Add detach_ioas support
-for physical VFIO devices") added detach_ioas and wired up
-vfio_iommufd_physical_detach_ioas() across the other physical VFIO drivers
-while omitting vfio_cdx_ops.
-
-Also, is the NULL pointer dereference description in the commit message
-reachable?  When CONFIG_IOMMUFD is enabled, __vfio_register_dev() checks
-!device->ops->detach_ioas and fails registration with WARN_ON() and -EINVAL
-during vfio_cdx_probe() -> vfio_register_group_dev(), before a cdev can be
-exposed or vfio_df_ioctl_attach_pt() and vfio_df_ioctl_detach_pt() can run.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130225358.9775=
-1-1-irogers@google.com?part=3D1
+It *is* doing a wrmsr? The point is that it doesn't need to do a rdmsr=2E
