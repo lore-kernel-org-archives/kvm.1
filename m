@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796049384;
-	b=jT8ZDWDZLb2LlMYHc/SQ5YpL/TdgQFmDEIDYa+Ji4M4A4eXC41fR3AC3E8bM2KIKoQcG
-	 nYSKlwv0EgWDV2a5tkhDCLXCtRex9z+Bpv/HBoztYJwYX71wyUnt7jYmVuz+4jHA9j1xp
-	 Pi3H/PXcDB4COIS7VosmjUZVS7eRglFaz1UZvfnhhugpsbXYqULw7dTWDyGzvONKk0bkt
-	 N65xKjQpZA7LA5xkdm6zXnefJ+o3srhc6i7P7GHwNMfnlUp7usik/BLIDvtNKMsvj7nhA
-	 dlLLnBeuwMNHwaJ7kZuxJsk+e2M8E6DJmWGhsnub35d0y7qNkuJptx70+qzgpo7pqNg==
+	b=kYWmpWAdMnbpCuBy0GrmmxznlBaCQB2V2b6frz3UhdPnzFa9XTBucICpMSCPr4OqaTGU
+	 2CmNDfuqumFfOLlr25VIbo7swTxFadc/aDIVdkEeaVHhaDaswK0erSp7lB02SSIojY0Ca
+	 u7OW36NmjWVhdSdfoi9RuUwITMAb0ogi7qLXKuaKX1klRSGNWDRtIEPMSf/tFFih4u/Vd
+	 AeRHmufMy7CLiZiPxLy7DZIfDGEyotlSZjOEG9fJ9yU/cSNsKp/V2BUVA3Mgk3U0CkEws
+	 ITzGZHfv3Fu5yQd8qJgr4FsyQzkUMw54aYxZOPvSckESwhNRE4k2rvFDRVBNZb5n/LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796049384;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Sender:X-SRS-Rewrite;
-	bh=IsxrRgOlgenLPiIJYs0vRdN0KrsvpGB6lPqdtSTbm0s=;
-	b=LtO49pg7TFgQhvYtg+qN4qBGFvIKTZMaUuKHcuS3IJf2Kvzix8OvswPeU6jgYrDwfCF+
-	 FrqqeURxhZGaWnXjDXB0nLPN/3INbFfgb9macQHscJ+WTI29IQLq4FESEyTtj+PTzb/UK
-	 fciIZGPOKUulJzlxZNZlgcQ7jFGg3WYfTp4jY5ak6p3jIQZjdLG4eRNZByNZKizpc7ts6
-	 J45fVDBIHdjiX4v3ya48Odc5K3oqpt+YFRE4q0MantAzx+ua82sLh4d3TAr5ooHZhX8c4
-	 VwHzPrMB8Y1aJvv/uRFHylvVsvOhPKj9a082bM+QM4t3X1mPpFqYpfwkEWizjlA8D3Q==
+	 Content-Transfer-Encoding:Sender:X-SRS-Rewrite;
+	bh=gvgjY55IHWAJ7eIM91ucdn3ylrQp+1LTnS+Sc6EIjLI=;
+	b=T5y+2Egj2Ek4gU95GDSCSnlVaXeJ57z9V5Qdp/Qe/WahVsBCivdKilafSAHj1Cm6zjxn
+	 8fozVI92Gt/OUvjue6LZBLY+1KDWBaWdP12n0P9QQIs4CcNO+oQsLll2KBZ/F5sqKyn1d
+	 LGj/yJPKaLGqkUu4wIGCTrLAjefREGJH18s54/bIFPOkuw1+5xMNqdGXjRBX3aQzkP9F0
+	 RPeJej4c/Qo9wMxLtqCZ09dlfVfXHyT7U8PK9wDKujl+1VWwTy6uttXo9hzlk8TwzTJd8
+	 yl1Ufxaatlh9mjIm5KRzpENrZzQ4cwGC16aC4kJKzt3VEZVOkee3n2U9Z/6i/hLEJGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=none smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=gdJ5XDYD;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Ef9+1By6;
 	arc=none smtp.remote-ip=90.155.50.34
 Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D3F5606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D2F9606A320
 	for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 14:36:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D3F5606A329
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D2F9606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=gdJ5XDYD
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Ef9+1By6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=Sender:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description;
-	bh=IsxrRgOlgenLPiIJYs0vRdN0KrsvpGB6lPqdtSTbm0s=; b=gdJ5XDYDFvwPhJ8B4S8AF1FOtq
-	FVPNPfvPT07Fj3Y3KfBgNJElZSNDERmoq5X+07zwC8Wvli4hh8ZPJpk/eIVyEgrYuD0Q136XQn02m
-	+C6x3SfCpJ/wZJEuxNvQr5VVisqhxowKNB24yA8Jpcy4wnFCpYUpmrjuhvvY3ZKVzEC/1WAGmhgN0
-	meqHP7+Znsipz5svWEWbADGFETS36NhWq9I4ks75xD5lhXeuDtV8sepd4weqo5Ji1QQen9A2eAN8r
-	6yQUjOf06RHkzc9gCsWhIMdhA29Hg+kfMz6/VONqEOvZekNND+S18/pEHR9AX24ddp9D07zyt8DGC
-	JNk2x3zg==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=gvgjY55IHWAJ7eIM91ucdn3ylrQp+1LTnS+Sc6EIjLI=; b=Ef9+1By6e+HQxPz3E1YL9vscOw
+	808UGXaofO9Jp7om1XNvTUBvvZOx2zPvDAmlB7PDELU3Anx7cL42IaGhSme5ZRU1YAEpNjjUWkqi5
+	7GFRtiiXryXes7FqUTbnIb0fY1tfdsJxZ8beO4ZTA6j7nrIM6XyPJLV3tdLGamiIzMKg7B23iJ2+U
+	qnfApAlnKmC+QcUO04iDid9YMV6CRHeOxzinv+iLbmHW3Gn5mPYO4F6dJQ85u0NK4q0M1P8c52E81
+	PxH4NNtpajXpFOKmtyHu6bzO+KHgbUOISwZfnyEWGGEUzWRz2bj69mKbBLGRkN+qRde9dS33ILkhN
+	6qLidDUQ==;
 Received: from [2001:8b0:10b:1::425] (helo=i7.infradead.org)
 	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY2UO-0000000EoLf-3Eah;
+	id 1xY2UO-0000000EoJW-0MZH;
 	Mon, 30 Nov 2026 14:36:20 +0000
 Received: from dwoodhou by i7.infradead.org with local (Exim 4.99.5 #2 (Red Hat Linux))
-	id 1xY2UO-00000000v6W-2LTZ;
-	Mon, 30 Nov 2026 14:36:20 +0000
+	id 1xY2UN-00000000v5E-3jpj;
+	Mon, 30 Nov 2026 14:36:19 +0000
 From: David Woodhouse <dwmw2@infradead.org>
 To: qemu-devel@nongnu.org
 Cc: xen-devel@lists.xenproject.org,
@@ -71,9 +71,9 @@ Cc: xen-devel@lists.xenproject.org,
 	Mark Syms <mark.syms@citrix.com>,
 	Feifan Qian <bea1e@proton.me>,
 	David Woodhouse <dwmw@amazon.co.uk>
-Subject: [PULL 20/21] hw/i386/kvm/xen_evtchn: Hold port_lock for whole of bind_pirq_op
-Date: Mon, 30 Nov 2026 14:36:18 +0000
-Message-ID: <20261130143619.219423-21-dwmw2@infradead.org>
+Subject: [PULL 01/21] hw/xen: Fix partial request header handling in emulated XenStore
+Date: Mon, 30 Nov 2026 14:35:59 +0000
+Message-ID: <20261130143619.219423-2-dwmw2@infradead.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
 References: <20261130143619.219423-1-dwmw2@infradead.org>
@@ -86,74 +86,39 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 Sender: David Woodhouse <dwmw2@infradead.org>
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
 
 From: David Woodhouse <dwmw@amazon.co.uk>
 
-The check for an existing binding read s->pirq[].port before taking
-port_lock, and the allocation wrote it after. The BQL serialises the
-writers in practice, but holding port_lock across the check and the
-allocation is clearly correct and lets Coverity see it too.
+When a XenStore request header is only partially received, QEMU copies
+XENSTORE_HEADER_SIZE bytes instead of only the remaining header bytes.
 
-The region now under the lock is pure port_table/pirq bookkeeping.
-The MSI unmask and kvm_update_msi_routes_all() calls must remain
-outside port_lock: they can re-enter via the MSI translate function,
-which takes port_lock itself. The PIRQ→evtchn→GSI delivery paths have
-further BQL/port_lock ordering constraints — see the comments in
-xen_evtchn_set_callback_level() and xen_evtchn_set_gsi().
+Fix the length calculation to copy only the missing part of the header.
 
-Resolves: Coverity CID 1527403
-Fixes: 6096cf7877bc ("hw/xen: Support MSI mapping to PIRQ")
-Reported-by: Peter Maydell <peter.maydell@linaro.org>
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3644
+Fixes: f3341e7b915 ("hw/xen: Add basic ring handling to xenstore")
+Fixes: CVE-2026-61403
 Reviewed-by: Paul Durrant <paul@xen.org>
 Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 ---
- hw/i386/kvm/xen_evtchn.c | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ hw/i386/kvm/xen_xenstore.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/hw/i386/kvm/xen_evtchn.c b/hw/i386/kvm/xen_evtchn.c
-index e2803cad0a..cfe735219b 100644
---- a/hw/i386/kvm/xen_evtchn.c
-+++ b/hw/i386/kvm/xen_evtchn.c
-@@ -1289,24 +1289,21 @@ int xen_evtchn_bind_pirq_op(struct evtchn_bind_pirq *pirq)
+diff --git a/hw/i386/kvm/xen_xenstore.c b/hw/i386/kvm/xen_xenstore.c
+index 0dc0edf3bf..7d6d6d5cbb 100644
+--- a/hw/i386/kvm/xen_xenstore.c
++++ b/hw/i386/kvm/xen_xenstore.c
+@@ -1218,7 +1218,7 @@ static unsigned int get_req(XenXenstoreState *s)
  
-     BQL_LOCK_GUARD();
+     if (s->req_offset < XENSTORE_HEADER_SIZE) {
+         void *ptr = s->req_data + s->req_offset;
+-        unsigned int len = XENSTORE_HEADER_SIZE;
++        unsigned int len = XENSTORE_HEADER_SIZE - s->req_offset;
+         unsigned int copylen = copy_from_ring(s, ptr, len);
  
--    if (s->pirq[pirq->pirq].port) {
--        return -EBUSY;
--    }
-+    WITH_QEMU_LOCK_GUARD(&s->port_lock) {
-+        if (s->pirq[pirq->pirq].port) {
-+            return -EBUSY;
-+        }
- 
--    qemu_mutex_lock(&s->port_lock);
-+        ret = allocate_port(s, 0, EVTCHNSTAT_pirq, pirq->pirq,
-+                            &pirq->port);
-+        if (ret) {
-+            return ret;
-+        }
- 
--    ret = allocate_port(s, 0, EVTCHNSTAT_pirq, pirq->pirq,
--                        &pirq->port);
--    if (ret) {
--        qemu_mutex_unlock(&s->port_lock);
--        return ret;
-+        s->pirq[pirq->pirq].port = pirq->port;
-+        trace_kvm_xen_bind_pirq(pirq->pirq, pirq->port);
-     }
- 
--    s->pirq[pirq->pirq].port = pirq->port;
--    trace_kvm_xen_bind_pirq(pirq->pirq, pirq->port);
--
--    qemu_mutex_unlock(&s->port_lock);
--
-     /*
-      * Need to do the unmask outside port_lock because it may call
-      * back into the MSI translate function.
+         copied += copylen;
 -- 
 2.55.0
 
