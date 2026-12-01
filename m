@@ -1,74 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796162024;
-	b=wdSnlA5TF22fJCB9Jrp+wIoLiKjsFBAEZ+2DVemDKsadUFP+VMYpWiU9QAOtOMs3b65g
-	 a5P4zlozFI490kQ/R1+9U921QmKQZR2yvSvI3Tt8OZUi3ZkQw8nmmmLGo73WU1GZ6Lmpd
-	 g1YnXCKkH1NxFy+EV0jEP89oMz/2Jec7TICcRk+5yPInOnv6/Z7izz86JeRB5dvlOv11/
-	 0GYW1/gYgV+9ILRRVgmmaUGxIkVzs0YWgK4zHU4tsC6Nd1xgtf50DSux9N6NLGC9LKrvl
-	 NLDcaUTwylo4WlMOqqfddnYc6zWldDVjKQZU272s+cMJPxwaOCMXyHNJcNCvzO1BHNg==
+	t=1796162371;
+	b=a4A1Hr5n9uWvYvDqM6xQxv0r7uTYYNEWH79n/c773D6TCZuDMLOOR5sIp6Lv8VuhO9+h
+	 HdNXyI6SUtFBXX2VYWtcmi+wJh78zI4qTeVxw6TPF8f/04nHLaJEJ3znUGmukEn74r4yO
+	 2bH7Ly6fDJIEp8DvSb7asJ/PZg0dH+lB0L+w0jtWecnS6oj1oT0ahkyBnYOrXww/aU3SM
+	 mgraCTpAWVT8zcAXr+0nLgbIDxlw5Dty+UvUWq5INu8fD0y1QeMKM97nWWh961LstOUxr
+	 WAEA3TD7Gn9sqg7Q5xZF4VV0m7eiHoKvmRDQQt2SnXcH/nmJaw/qsUs3z+2cGf3zkFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796162024;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=F3u0bXmWl892HXfvV9z9nnU8JLSbh8aLfil+CjUfXXo=;
-	b=Hn6GriK3mrUc/EjPMuX62svpegbIDdJLygAOdbLXp99+iqli8Q0Jh6ISlU94gBxqRaQh
-	 AasA/iz5tkciy6pwH4Rkq3au/CoNx6/2c8ux/TrrJPH09f3pUELBYI6LiICr+WLGk6smj
-	 on9jpAkRvcfgjO65Vf+tq2EVeURu1uV9rpAEBBa/qvnpiM274+zGvRB0qPa2sVeji84oZ
-	 KA2XEqmLXc9jRmQSdmCAllu9DfzsN6wgAqXF+ubZfTC4LiUvVB1oxb5fW/lBO6OoXpAnW
-	 Vzr5HSDCW0qu51Xkkq83ALlISb+RvqcJTeRYgGvJ2W3aFvfWcC6BfpEMbTAiajtM+5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796162371;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=panrMafn8Cdg8SFonq9CP0iEUKfmuidHV3kDI73UxNU=;
+	b=fJPy+zqJGMLYkmhphTapLp0pgBgbRzEw+rxSzVoUR7bOUutcpHgkgsNWJxzPBzhP2H4k
+	 iG+PMG6kH5klylPTJvAnTeR0B1efk+FrWRpvIIVAB31vxzR1x+ivTU1Z/7Xr46zj8qaRR
+	 XMNoMk5r56X57jJUWURcS9twsQKU47csAyNvm2Ec/Mg0LIBlMfSdW/MEY/0XYknupc2Wg
+	 vb1emjBPiEkCdgM3u5GdS1PsHa0FUIEs0nGpmNryTBZHjOTJE21Z6hNf3dohAAd5JYQm3
+	 h+o7K55vPG12aImjSdLz3TdhSJU89rTxsUQqGEqcuRQAMYFmFolGLTK/Ni8YvNqdmDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IhO+DEeo;
-	arc=none smtp.remote-ip=209.85.214.200
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A540B606A322
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 21:53:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A540B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="Apy98OV/";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4764D606A320
+	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 21:59:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4764D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IhO+DEeo
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f1426c0ee8so36796415ad.2
-        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 13:53:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796162023; x=1796766823; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=F3u0bXmWl892HXfvV9z9nnU8JLSbh8aLfil+CjUfXXo=;
-        b=IhO+DEeosX7d+cxFBfQBBiakZJ4xjV7qGFCqhvA14Fj5azru5t6T7ZF85+swyk0ANa
-         pXMMGvFb0ZXjHIicUMYc4nauRT32lR65mallKLf8AlT7U1X3d4LlqxHm/v7O5YwFFmKW
-         tQH2OEfMSZchAhBdQ2CbWEqvxZ+/vz8ZRerQnTcDWaA/vqCSyw4swWgQup8LNjxccCdb
-         wRKV/yFuosjJvgBFto1EuBYcMxwmpm9KUGn7eMRnnzi/meYpCrJPkVyETnpychwvA2b7
-         GtXMp7zF5jwq/SqwvBNkqJkl8jgPgRF6rNdE6k9v1B3cB81j2HBX6PqZg2wp42LQErmC
-         /snA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796162023; x=1796766823;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F3u0bXmWl892HXfvV9z9nnU8JLSbh8aLfil+CjUfXXo=;
-        b=rGW0avFbM57oKc5F9jWL3T7yBVg6+cM9Ksm3r9LLMA4Ed5j0oEU10UrtlqgJrsZpxa
-         4RO7aEk0CrUdgod8pXL6xufbAqWfRDM9AJgnPABnjbahCONlxGS2cOBLfpeHiL9CE4wh
-         BwP//OItu2IRnqppESP2XspsWe7nlfSUODjSlMNeMG0BycjEZ8Z3aH/SSKJxdwYjoRPu
-         qLXssXl13wYQr5kWBO4w3L8J9ENpSIx8G3rAMihQZtDll43k1UPUg7GyBwxs7VSus9GS
-         lGJqXlkZcTNn40VNlX+P32QfFgCVbhfsCkBlmsipZ2bZT05Lx5/qjsXUQkQPcTtmyrmQ
-         vO0Q==
-X-Forwarded-Encrypted: i=1; AL+hErEoU+WIw6KPqjeVgfyr1HIzHCU6lUXLEk0v3VCgl2tharwIlpVHVM6emd+rGuqmaQuX4vA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8pjDKlBI7FITR7aCg57g//tTRE87C+9bRTUC3CUbNykl/gSKlc
-	xzDUW0Umc7E9qC9U8ivooFNhCRh0E3ng7O2THkSPm5PGQsW4Q9YaD+N0BAWngTwCfzZ5ZJntb7F
-	Fc7tg4g==
-X-Received: from plbms16.prod.google.com ([2002:a17:903:ad0:b0:2ef:f76f:c4])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:e80b:b0:2ed:2b2f:8632
- with SMTP id d9443c01a7336-2f03f11e582mr430457785ad.22.1796162022590; Tue, 01
- Dec 2026 13:53:42 -0800 (PST)
-Date: Tue, 1 Dec 2026 13:53:41 -0800
-In-Reply-To: <c0016f0b-0513-415c-9a49-a5bd8b04c618@intel.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Apy98OV/
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3FF6A152B;
+	Tue,  1 Dec 2026 13:59:20 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 727C23F632;
+	Tue,  1 Dec 2026 13:59:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796162363; bh=fyoT/5IBRGQI5VKcqvjQ83Snu+IC6epu+eSswu8SPSI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Apy98OV/awz34IEqqtTvRnavbEKAb8UCSDvx1JUcZvAnGF8Zkhq6RNchtD6IrOnvF
+	 isBkwVpwf5wSHjHtSrmvNSJa8IiyRIc/Ncq5K2ZQ9E0mzQiaUQqOz+n66FdJTiwn6C
+	 oaCQ9HHUCKs4//Y6IxXs+X9K7F49o6DjxgbCi+lU=
+Date: Tue, 1 Dec 2026 21:59:13 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, Yeoreum Yun <yeoreum.yun@arm.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org,
+	kvm@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
+Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct
+ map 1G page support
+Message-ID: <aw9DMRzXjaJmTGQQ@e129823.arm.com>
+References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+ <20261201-dummy_ptxp3-v4-12-9dec1da6a49a@arm.com>
+ <sashiko-outbox-243896@kernel.org>
+ <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,51 +94,118 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261124200659.471685-1-sohil.mehta@intel.com>
- <8525439b-5b3e-4eed-a09f-f387d8377013@intel.com> <6F472667-8E3B-4CA7-BC38-27C55B8354AA@zytor.com>
- <1a3ebcfc-dbb0-48eb-9674-7c34e5fdcb2d@intel.com> <e618f284-c9ab-4655-a80c-0acc915dc275@intel.com>
- <af9593ed-7ff4-4194-80cf-278acc8d5093@intel.com> <c0016f0b-0513-415c-9a49-a5bd8b04c618@intel.com>
-Message-ID: <aw9B5dbk-LiTawOe@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v2] x86/fred: Consolidate the FRED stack pointer assignments
-From: Sean Christopherson <seanjc@google.com>
-To: Sohil Mehta <sohil.mehta@intel.com>
-Cc: Dave Hansen <dave.hansen@intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Borislav Petkov <bp@alien8.de>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, x86@kernel.org, 
-	Xin Li <xin@zytor.com>, Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Binbin Wu <binbin.wu@linux.intel.com>, Tom Lendacky <thomas.lendacky@amd.com>, 
-	"Chang S . Bae" <chang.seok.bae@intel.com>, Chao Gao <chao.gao@intel.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
 
-On Mon, Nov 30, 2026, Sohil Mehta wrote:
-> On 11/30/2026 3:48 PM, Dave Hansen wrote:
-> > On 11/30/26 15:43, Sohil Mehta wrote:
-> >> KVM doesn't write to the same MSR as the kernel. KVM reads the value and
-> >> writes to the VMCS field HOST_IA32_FRED_RSP1.
+On Tue, Dec 01, 2026 at 06:52:08PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/1/26 18:49, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [High] x86/mm: broken >1G fallback in populate_pud() with
+> >   direct_gbpages_enabled()
+> > --
 > > 
-> > This is all optimization, right? How about the series just does rdmsr()
-> > for now. It's the smallest amount of code. Start there. Optimize later.
+> > commit e848aa5278a55a110f7b37832d4d11e02e068633
+> > Author: Dave Hansen <dave.hansen@linux.intel.com>
+> > 
+> > x86/mm: Introduce helper for checking direct map 1G page support
+> > 
+> > This commit introduces direct_gbpages_enabled() to check
+> > CONFIG_X86_DIRECT_GBPAGES, X86_FEATURE_GBPAGES, and direct_gbpages, and
+> > replaces existing direct_gbpages and feature checks with the new helper.
+> > 
+> > Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
+> > Link: [2] https://lore.kernel.org/all/20260902-dummy_ptxp3-v3-15-5d8f5b17c25c@arm.com/
+> > 
+> >> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+> >> index b1d5c5a0ffb41..f27811e6e00bd 100644
+> >> --- a/arch/x86/mm/pat/set_memory.c
+> >> +++ b/arch/x86/mm/pat/set_memory.c
+> > 
+> > [ ... ]
+> > 
+> >> @@ -1737,7 +1737,7 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
+> >>  	/*
+> >>  	 * Map everything starting from the Gb boundary, possibly with 1G pages
+> >>  	 */
+> >> -	while (boot_cpu_has(X86_FEATURE_GBPAGES) && end - start >= PUD_SIZE) {
+> >> +	while (direct_gbpages_enabled() && end - start >= PUD_SIZE) {
+> >>  		set_pud(pud, pud_mkhuge(pfn_pud(cpa->pfn,
+> >>  				   canon_pgprot(pud_pgprot))));
+> >>  
+> > 
+> > [Severity: High]
+> > Can this corrupt page tables in populate_pud() when direct_gbpages is 0
+> > (for example with nogbpages or debug_pagealloc=on) and a mapping spans
+> > more than PUD_SIZE past a 1G boundary, such as when
+> > kernel_map_pages_in_pgd() populates efi_mm.pgd?
+> > 
+> > When direct_gbpages_enabled() returns false, the 1G loop is skipped while
+> > end - start >= PUD_SIZE.  The trailing leftover block then resolves only a
+> > single pud_t entry and passes the entire remaining range to
+> > populate_pmd():
+> > 
+> > arch/x86/mm/pat/set_memory.c:populate_pud() {
+> > 	...
+> > 	/* Map trailing leftover */
+> > 	if (start < end) {
+> > 		long tmp;
+> > 
+> > 		pud = pud_offset(p4d, start);
+> > 		if (pud_none(*pud))
+> > 			if (alloc_pmd_page(pud))
+> > 				return -1;
+> > 
+> > 		tmp = populate_pmd(cpa, start, end, cpa->numpages - cur_pages,
+> > 				   pud, pgprot);
+> > 	...
+> > }
+> > 
+> > Because populate_pmd() never advances pud across PUD_SIZE boundaries,
+> > pmd_offset(pud, start) wraps pmd_index(start) modulo PTRS_PER_PMD within
+> > the first PUD's PMD page, overwriting earlier PMD entries and leaving
+> > subsequent PUD entries unmapped.  If the wrapped range also has a sub-2M
+> > tail, pmd_none(*pmd) sees the 2M leaf PMD installed earlier in that same
+> > PMD table and populate_pte() writes 4K PTEs directly into the mapped
+> > physical data page.
+> > 
 > 
-> Yes, we could do the optimization later.
-> 
-> Sean's request originated here:
-> https://lore.kernel.org/all/aahchI7oiFrjFAmb@google.com/
-> 
-> "The simplest approach would be to read the actual MSR.  _If_ using a
-> per-CPU read provides meaningful performance benefits over RDMSR, ...
-> then have the kernel provide a dedicated accessor."
-> 
-> So, I am assuming he is still okay with deferring the optimization.
+> @Dave is that safe our do we need some changes?
 
-Yes, absolutely.
+With direct_gbpages_enabled(), specifying nogbpages can seem to expose an
+issue in populate_pud().
 
-> FWIW, I measured the cycle difference between the per-CPU read and the
-> MSR read. It was ~6x more with the MSR read but with all the things
-> happening during vCPU load 3 MSR reads shouldn't matter much.
+However, this appears to be a pre-existing issue dating back to commit
+d367cef0a7f0 ("x86/mm/pat: Fix boot crash when 1GB pages are not supported
+by the CPU"). it seem to be able to occur on CPUs without X86_FEATURE_GBPAGES.
 
-It's not even vCPU load, it's specifically task migration (or technically if the
-vCPU is run on a different task that was bound to a different pCPU).  That's why
-I emphasized "if" in my response long ago: the odds of three RDMSRs being meaningful
-is basically zero.
+Might below fix above issue?
+
+@@ -1750,14 +1750,19 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
+        /* Map trailing leftover */
+        if (start < end) {
+                long tmp;
++               unsigned long tail_end;
++               unsigned long nr_pages;
+
+                pud = pud_offset(p4d, start);
+                if (pud_none(*pud))
+                        if (alloc_pmd_page(pud))
+                                return -1;
+
+-               tmp = populate_pmd(cpa, start, end, cpa->numpages - cur_pages,
+-                                  pud, pgprot);
++               tail_end = min_t(unsigned long, end, start + PUD_SIZE);
++               nr_pages = min_t(unsigned long, PUD_SIZE >> PAGE_SHIFT,
++                                  cpa->numpages - cur_pages);
++
++               tmp = populate_pmd(cpa, start, tail_end, nr_pages, pud, pgprot);
+                if (tmp < 0)
+                        return cur_pages;
+
+@Dave, am i missing something?
+-- 
+Sincerely,
+Yeoreum Yun
