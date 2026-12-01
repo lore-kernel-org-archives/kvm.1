@@ -1,93 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.187.255.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143749;
-	b=QKPB7OB8G9v9sHjeM02EAb/zNIc+6I+ob8m2W+Av3qGjECqQPDjcLfn0ZFGDfjsxqCgy
-	 MXkeHRvhnt/av6nBb2jRPlKehw63BWnWaB2VP0P9RjTFt+B3AMTse5Lq8OVgiAd7pvmcM
-	 Bko3nhIWVXsyfYYib3edkoMEGUOdT/tY99HUHHlQp32QVUD1VClJeTo0VXG2LBJEE5HVc
-	 mF68X1YJOinzpgP9rMItKpIgUWlErNP2IQuwaswZV8uIMdvFnr9DTaefjOj/Y26B5rfCb
-	 uKCApVjKeIPU0Iobo/ATXMgu2ulAoaSTRo760eWUVARjEk+BW8PGK3PO0PrgRTztBQg==
+	t=1796143945;
+	b=YPoayJVQunwgt7dcuKYJHBxpzgaXygj60FIcnf6JiCrYS/iu219yI0wZUuDu8iQhQxcd
+	 ZrM8KvWPn0FjTjjskXyYZTD45itRh3ppmjd7fUM5YUpH2ybev+Vrx2tE2WmwwM0Wxaj6l
+	 tAs6LGUo9rjYcMsQRCgDSyo3CkKQGLJqDLP2Z3eilvj0QRk9OSzBDq4ESXncKNv+Od8Hq
+	 Z2vXaKUsuzcZ2XkwWjbk+9Etmd2UCNA4jrzzMNDo16uFMjDt1mwEandq7Y61ROgnL2Dpi
+	 hsjU++g38Asl1OhHdazYfGFLmyDb86JzD2iHdRkSC1jD32iIq7vxtT5GiUv0h1aNVHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143749;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ezD7iHPI6egYn2zIK9m+Ltj5YWBoJQg64zchsO6wZ+k=;
-	b=S3gCWeAe/dDv+UstxTsdsZ/2IgRpIi8rfRvBUmARPRJUfTiSw/VTZo1Kk0NoyC1lJmPe
-	 sSjopmfSTQje5IKWxm6EvrLNw+DeX+fP4KxtOnGoz+2GOU9ZzbrVyERxnDivZbgYywZjn
-	 ZBF8ImDWikFCAL9B7iMt+O9W+brG68gVSyuG6NcoMTyD9U9OufC7fLhgYDM5dbxWbOu5K
-	 jSrlbw7/UtQgugeic3SYHf6rKlXg2xO9uUT+/dCxk8KfR1tK9O5oDn/NvA2bdP2+4yRkp
-	 OmtXghsFXrLdUs1nH6jFn455XVhHOZ/HeJqo+F4DOKFQhjrsi+PcCpCCbsf4MwN7w2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143945;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:X-Spam-Flag:
+	 X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=c54qog18Q3Xi/QJUEdkdheRovyrVtHhQd5vqaVk3Szg=;
+	b=ZZ4sE7UtEuxGQvFDOxfA7Kv94NjnSiEHHAI9JOMqwzbwXFFMWp95XDUQYmORykD9ej1O
+	 HVk9Wp8aoc/1MTpcQn0QhfJ6kHZzobFo1AsQNSnKEIzbGVY0XF/7Yq8URZIkcCDZyOXdx
+	 /TuH5noh8p89TqjDwSCRDjXRxJznd2vhh+bFcSz9t011kx6mqJR52RHCfnG0kEvLObXKn
+	 fvSTHcwhSuFYvWSRNUr6UYnL5b+2F+H4ZLnPy296iX75fecfhI5OjbhpiapvK3oYnFcWd
+	 m3V5FcjfwH1/js1pm57W0VbupjZojJ7yWIzDZUBsNik0qej3arBRUiSCfbzBC8rT8Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=q34jO64c;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C4C7606A31A;
-	Tue,  1 Dec 2026 16:49:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C4C7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=tum.de;
+	spf=pass smtp.mailfrom=tum.de;
+	dkim=pass header.d=tum.de header.i=@tum.de header.a=rsa-sha256 header.s=tu-postout21 header.b=e7jlBWKB;
+	arc=none smtp.remote-ip=129.187.255.138
+Received: from postout2.mail.lrz.de (postout2.mail.lrz.de [129.187.255.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D7A6606A31A
+	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 16:52:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D7A6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tum.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tum.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=q34jO64c
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C9E3719F0;
-	Tue,  1 Dec 2026 08:49:05 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1319B3F86F;
-	Tue,  1 Dec 2026 08:49:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796143748; bh=Puzsh3vA1l/TDN1MUa7oGbBgUI+wtcPTwleRFmSyhE8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=q34jO64cyCD1vHQnFzQaOi++EvjLlAHwwHdyJ5h1P/1lGjqq8tVcoEEyTJASx+S6e
-	 EAi8LezbQFW+pbLFXYz3Phhn/gTPxz8P8xPAHFH5w6Q5Czw7oe8Wd6UMpp/fNpEmFu
-	 4po5p+N6cCv3MgOmnDJsEprVsV9s3Ou1Fqkgb9v0=
-Date: Tue, 1 Dec 2026 16:48:59 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 01/20] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
-Message-ID: <aw76e57W80dV15AJ@e129823.arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
- <1a14468d-5764-419f-9ff6-cf75e5bd74a6@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=tum.de header.i=@tum.de header.a=rsa-sha256 header.s=tu-postout21 header.b=e7jlBWKB
+Received: from lxmhs52.srv.lrz.de (localhost [127.0.0.1])
+	by postout2.mail.lrz.de (Postfix) with ESMTP id 4jf6PS5ZQfzyWC;
+	Tue,  1 Dec 2026 17:52:12 +0100 (CET)
+Authentication-Results: postout.lrz.de (amavis); dkim=pass (2048-bit key)
+ reason="pass (just generated, assumed good)" header.d=tum.de
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tum.de; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:to:to:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=tu-postout21; t=1796143932; bh=c54qog18Q3Xi/QJUEdkdheRovyrVtH
+	hQd5vqaVk3Szg=; b=e7jlBWKBJy7Fd6kCBoDQhZ2GSAUTc+YYDRdgSHxrpXYiJm
+	c/qCsEGkR8bDpjbzkiEc/YonA8/JboIbnQwj1p5Uuib4PNlxtnZnpY7Nn4GnXKrP
+	K7bbC8FQ9y+ywfNZ4v3fN3dwOaQAt+Gsv+ZLXizMcCdHNj8OhVnO8A8CCXPZGNIq
+	zvIM75Q53zZq5w2GTShfverkca/sqGQdI0x3RkdpkNbbW3ZO5JGUFp4XD+mMHsRr
+	7fBtJJev3ArAQNawTB0hrgunY3snfSMQ6jjc0R671d4mwnKQU+VQe76ZKLccHVMt
+	tO4YM0nBHXlYttGkOXvvqJSHDcVv0CrVsCDy+ozQ==
+X-Virus-Scanned: by amavisd-new at lrz.de in lxmhs52.srv.lrz.de
+X-Spam-Flag: NO
+X-Spam-Score: -2.868
+X-Spam-Level:
+Received: from postout2.mail.lrz.de ([127.0.0.1])
+ by lxmhs52.srv.lrz.de (lxmhs52.srv.lrz.de [127.0.0.1]) (amavis, port 20024)
+ with LMTP id O0Z3WT5SFB2Q; Tue,  1 Dec 2026 17:52:12 +0100 (CET)
+Received: from [IPV6:2a09:80c0:50:1:80e:87a2:86a:de98] (unknown [IPv6:2a09:80c0:50:1:80e:87a2:86a:de98])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by postout2.mail.lrz.de (Postfix) with ESMTPSA id 4jf6PS1WzXzyWg;
+	Tue,  1 Dec 2026 17:52:12 +0100 (CET)
+Message-ID: <845e14de-092e-41ad-9a45-203c79b9189d@tum.de>
+Date: Tue, 1 Dec 2026 17:52:12 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -97,45 +75,135 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1a14468d-5764-419f-9ff6-cf75e5bd74a6@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] KVM: nSVM: Reject EVENTINJ of #BR/#OF into a 64-bit L2
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: kvm@vger.kernel.org, seanjc@google.com, pbonzini@redhat.com
+References: <20261118133741.1185904-1-manuel.andreas@tum.de>
+ <CAO9r8zO480eWUqDA6a-4P_tKv2D9Bd5tKNdG79uUBAVtmT15aw@mail.gmail.com>
+ <3aa3966f-3fc5-423e-b44f-007a5db2acc7@tum.de>
+ <CAO9r8zPvuiwH2o5CL3bvuKUeiNkedYmrOmpk99+LTKLegf70Yg@mail.gmail.com>
+Content-Language: en-US
+From: Manuel Andreas <manuel.andreas@tum.de>
+Autocrypt: addr=manuel.andreas@tum.de; keydata=
+ xjMEY9Zx/RYJKwYBBAHaRw8BAQdALWzRzW9a74DX4l6i8VzXGvv72Vz0qfvj9s7bjBD905nN
+ Jk1hbnVlbCBBbmRyZWFzIDxtYW51ZWwuYW5kcmVhc0B0dW0uZGU+wokEExYIADEWIQQuSfNX
+ 11QV6exAUmOqZGwY4LuingUCY9Zx/QIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEKpkbBjgu6Ke
+ McQBAPyP530S365I50I5rM2XjH5Hr9YcUQATD5dusZJMDgejAP9T/wUurwQSuRfm1rK8cNcf
+ w4wP3+PLvL+J+kuVku93CM44BGPWcf0SCisGAQQBl1UBBQEBB0AmCAf31tLBD5tvtdZ0XX1B
+ yGLUAxhgmFskGyPhY8wOKQMBCAfCeAQYFggAIBYhBC5J81fXVBXp7EBSY6pkbBjgu6KeBQJj
+ 1nH9AhsMAAoJEKpkbBjgu6Kej6YA/RvJdXMjsD5csifolLw53KX0/ElM22SvaGym1+KiiVND
+ AQDy+y+bCXI+J713/AwLBsDxTEXmP7Cp49ZqbAu83NnpBQ==
+In-Reply-To: <CAO9r8zPvuiwH2o5CL3bvuKUeiNkedYmrOmpk99+LTKLegf70Yg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 12:21:46PM +0100, David Hildenbrand (Arm) wrote:
-> On 11/30/26 18:18, Yeoreum Yun wrote:
-> > From: "David Hildenbrand (Arm)" <david@kernel.org>
+On 11/30/26 15:38, Yosry Ahmed wrote:
+> On Thu, Nov 26, 2026 at 2:25 AM Manuel Andreas <manuel.andreas@tum.de> wrote:
+>>
+>> On 11/25/26 22:17, Yosry Ahmed wrote:
+>>> On Wed, Nov 18, 2026 at 5:38 AM Manuel Andreas <manuel.andreas@tum.de> wrote:
+>>>>
+>>>> nested_svm_event_inj_valid_exept() treats BR_VECTOR and OF_VECTOR as
+>>>> unconditionally valid for TYPE=3 (exception) injection.  However, the APM
+>>>> (Vol 2, 15.20) states that injecting an event that is impossible for the
+>>>> guest mode, e.g. #BR into a guest in 64-bit mode, makes VMRUN fail with
+>>>> VMEXIT_INVALID.  BOUND and INTO are both invalid in 64-bit mode.
+>>>>
+>>>> Because the check depends on both the control area (EVENTINJ) and the save
+>>>> area (EFER/CR0/CS), add it to nested_svm_check_cached_vmcb12(), which covers
+>>>> both nested VMRUN and RSM, rather than to nested_vmcb_check_controls().
+>>>>
+>>>> Fixes: 7e79f71bca5c ("KVM: nSVM: Add missing consistency check for EVENTINJ")
+>>>> Signed-off-by: Manuel Andreas <manuel.andreas@tum.de>
+>>>> ---
+>>>>  arch/x86/kvm/svm/nested.c | 32 ++++++++++++++++++++++++++++++++
+>>>>  1 file changed, 32 insertions(+)
+>>>>
+>>>> diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
+>>>> index 1cecb82702e2..c69d334e3c3c 100644
+>>>> --- a/arch/x86/kvm/svm/nested.c
+>>>> +++ b/arch/x86/kvm/svm/nested.c
+>>>> @@ -378,6 +378,8 @@ static bool nested_svm_event_inj_valid_exept(struct kvm_vcpu *vcpu, u8 vector)
+>>>>   * set and:
+>>>>   * - The type of event_inj is not one of the defined values.
+>>>>   * - The type is SVM_EVTINJ_TYPE_EXEPT, but the vector is not a valid exception.
+>>>> + * - The event is impossible in the guest's mode. However this depends on
+>>>> + *   save state, see nested_svm_check_event_inj_mode().
+>>>>   */
+>>>>  static bool nested_svm_check_event_inj(struct kvm_vcpu *vcpu, u32 event_inj)
+>>>>  {
+>>>> @@ -398,6 +400,31 @@ static bool nested_svm_check_event_inj(struct kvm_vcpu *vcpu, u32 event_inj)
+>>>>         return true;
+>>>>  }
+>>>>
+>>>> +/*
+>>>> + * #BR and #OF are invalid in 64-bit mode, but not in compatibility mode,
+>>>> + * hence the CS.L check. VMRUN ignores EFER.LMA and derives
+>>>> + * long mode from EFER.LME, CR0.PG and CR4.PAE, so do the same.
+>>>> + */
+>>>> +static bool nested_svm_check_event_inj_mode(u32 event_inj,
+>>>> +                                           struct vmcb_save_area_cached *save)
+>>>> +{
+>>>> +       u32 type = event_inj & SVM_EVTINJ_TYPE_MASK;
+>>>> +       u8 vector = event_inj & SVM_EVTINJ_VEC_MASK;
+>>>> +
+>>>> +       if (!(event_inj & SVM_EVTINJ_VALID))
+>>>> +               return true;
+>>>> +
+>>>> +       if (!((save->efer & EFER_LME) && (save->cr0 & X86_CR0_PG) &&
+>>>> +            (save->cr4 & X86_CR4_PAE) && (save->cs.attrib & SVM_SELECTOR_L_MASK)))
+>>>
+>>> Why not check these conditions in nested_svm_event_inj_valid_exept()
+>>> for BR_VECTOR and OF_VECTOR?
+>>>
+>> Thanks for your response!
+>> As it stands now, we cannot perform the check there since it needs both control
+>> and save state, and we explicitly don't pass save state to
+>> nested_vmcb_check_controls(). I documented this in nested_svm_check_event_inj().
+>>
+>> Obviously, we could change this and pass save state to
+>> nested_vmcb_check_controls() and then forward it to
+>> nested_svm_check_event_inj(), but I figured this was an explicit design decision.
 > 
-> We should adjust the title to
-> 
-> 
-> mm/pgtable: define (p4d|pud|pmd)_offset_lockless() for folded page tables
-> 
-> > 
-> > The default helpers fallback to pud_offset(), passing a pointer to the
-> > stack value.
-> > 
-> > Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
-> > but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
-> > pointer to the stack value like the default handlers would.
-> > 
-> > With this patch, Drop the arm64 custom variant that did that. As it documents:
-> 
-> s/Drop/drop/
-> 
-> > 
-> > 	Note: reusing the original pointer means that it may be
-> > 	dereferenced the same (live) page-table entry multiple times.
-> > 	This is safe because it is still only loaded once in the
-> > 	context of each level and the CPU guarantees same-address
-> > 	read-after-read ordering.
-> 
-> That's not the actual comment we had in there ;)
-> 
-> 
-> All things I can fix up.
+> Actually I think silently using the cached save area (i.e.
+> svm->nested.save) is wrong. On the nested VMRUN path, it establishes a
+> subtle dependency on updating the cached save area happening before
+> nested_vmcb_check_controls(), which is the case today but without an
+> explicit parameter it's easy to miss the dependency.
 
-Thanks!
+I'm not sure I understand this, isn't this necessarily the case on the nested
+VMRUN path since that is called from nested_svm_copy_vmcb12_to_cache(), which
+always first caches the vmcb12 before performing the consistency checks?
 
--- 
-Sincerely,
-Yeoreum Yun
+> On the restore path (i.e. KVM_SET_NESTED_STATE), it's more complicated
+> and I think the code is wrong. I don't think the cached save area is
+> up-to-date at this point. I think the source of truth is vmcb02.
+> 
+> One way to fix this would be to introduce a boolean like check_gpat in
+> nested_vmcb_check_save(), together with the save area. Another way
+> would be to use the fields from vmcb02 in the restore path, which
+> depends on restoring SREGS before NESTED_STATE (which is kinda already
+> implicitly the case but not explicitly?).
+
+That is true, I missed the fact that the restore path calls into the consistency
+checking functions in a different manner.
+> Both options are not great imo.. not sure if it's worth it. What
+> practical problem are we trying to fix aside from KVM generally trying
+> to do consistency checks in SW rather than letting a HW VMRUN fail?
+
+I'm working on a research project that scrutinizes nested virtualization
+implementations and amongst other things finds consistency checks that are not
+enforced by a specific hypervisor.
+For KVM, this is the only consistency check that is missing (at least on the SVM
+side of things..).
+
+In general, I've found that missing consistency checks quickly lead to invalid
+vmcs12/vmcb12 instances being accepted by a hypervisor implementation because
+things often get "repaired" by the time they reach vmcs02/vmcb02, which is then
+an issue of unfaithful emulation.
+However, I'm not aware of this being the case here, so it's reasonable if you do
+not believe this is worth fixing at this point in time.
+
+Let me know if you'd like me to have a go at another version of this patch that
+respects the restore path.
