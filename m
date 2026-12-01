@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114052;
-	b=GlJoYVYHuDoPwYLTZ0ef5ZniTol0OjawVynNpm06wYtmynceMek42pCemH8E/QvzOATK
-	 lzF6eSAHWsCpmQWN+Mf41TOyf6hel1M4SuPUU88WGmqr72CVW772w8J72MEp/g0mJ/24l
-	 FyJvy4Akn3+3L07n7Nxm+RLHtMH+GlFypMIknHGSW4WZuzMr2IW6P+UplOsfHqPvCxCp/
-	 rfsnlleCnzmwsn/pyZTW4xEI/1UMkmeYI9/QNzzC0j5MtuEXzJVfJQaomdhrvysi8LhPk
-	 0htyYRlyocEOEfo+id4cJmG1+rezs8ZqeF5hJaFkWupXxR9bKNM+bUp0djFnm/hTqPg==
+	t=1796115160;
+	b=zwwHmhsx1juLP5L99/2DF3KdQ8jZoApALCpgrtNAFRXYyZ4jIypbDCoNyfyf668T+iZN
+	 oS2LCFYfB2Ito2S0kNSHuxZHDHo8acE7tuDYadBpmQnruQiV5cRuFNPF991k3KmLWRRyk
+	 kj43qrswwKZKv7yowilDfSClCDf7aEzi1BhAroO1ZbuXFie6/ABA8MveqwoNSTbqzBPta
+	 sDqKL8aMPht2cYTyuONPUQ5kN8cY9PGBgBQgGdkDZqxSHVX1neixESdslp/LUMTMT09QW
+	 NXqWk+MeLXQV+kZkQag/59UyV5+1cQ1MczqQ1pR/oye+zY3cChVm7tzAKyoAprFikrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114052;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type;
-	bh=TWRUKh1UCZhwjnNdkhNHFWk1/BKT5DU6M6/gJrLcGBo=;
-	b=jpuiUBW0PicDzxfJSKropW5BKrp6KYhWEpK7QHesirwIE+O0e+4QvIhAY+r7vEGu4BdU
-	 R4Xnv1CQEzHoe4UcSncESzSmGMtiTXeFb3LEo5qKhmpL9S0aHfXl96j/Hk/cU7K+7+5oz
-	 HVYlfVDd8h0eAqo+G8sMPsgmIhX7zdluhtwSFnYQuIAOcSiLAe4j2rZzoECUMyMIpu4hO
-	 Dv5DfX8VhKAYmjrIizkEqemNqlEdmyx6CfihGZ4VFYZPjbD7qtCDw8S0fvsM5XEB9luSz
-	 LFTSGUa5tBrxdtd8VfyHmHc1aHUG/OX4UknD/zqlu/ML+2r+5yF0FEpe8AaxTptm+0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115160;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=94vH5ph7NKAohjI8NVxUXju5SlHjVQqglRbBq4PzSMY=;
+	b=2OtLn0z68mTwXGAoyVg+FR7WYmaES0U3TJDbQ6pQL82785xhfbL70F8KTAYz1g7sUh5i
+	 qr2deH1iPq7tsocctSHyMf9tmW3AO2fya+9dn74rwLgob0FohXgnx3gr9R6NeB3QX0gmL
+	 mImq6YBK7M5XCIM5ttl36dZABKxwCfshXSg3U064csONwuHRQs+MI5FCLmrZNKWpNRSP5
+	 QCVQeEq2JFdrDmDvcEql1bLGdAz+PSljMullUnJdGrKauv5POGZPnhklKeOsVowHoKDoM
+	 YylvokPO2kXvVqqsR/A0FB1ntJIXxBi57NuVySjJO2z3xjB4Fa1MKtx4ZdjRGY79Feg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=Smj4GOem;
-	arc=none smtp.remote-ip=79.135.106.29
-Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOPCPJ2I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E578606A327
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 08:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E578606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953AE606A329;
+	Tue,  1 Dec 2026 08:52:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=Smj4GOem
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1796114049; x=1796373249;
-	bh=TWRUKh1UCZhwjnNdkhNHFWk1/BKT5DU6M6/gJrLcGBo=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Smj4GOemXNjWYNRAocHNazY8DN19wmD4GCidLQr295xXaXclem9pWt8ufK6lXFy4s
-	 9T0lCDZXvFpSDikG4Btm49ZPDOAZ0zkwkS27M2gDgeUCsjTsbNHQGO/XGAfm93E2no
-	 eH5KisqjVr9wP0bdtrMx8z/4bo1i+wtiULfYae/unVmKHsxJs3qgLXkeb9gvFHdGxt
-	 dQ9vEuog8QwjEXsVcLM3SA7P1mCHBAzykuCcEU2IL+lXDc5UZ2DZJuDpf1mPlUBvpO
-	 88uebR+hRuu/Ve2t6P4RThnpfSO8bwU2qOVGa/JjXpXkV9VGbbqwn95m1+d4YzJ+ZQ
-	 Ho9KMHj6hhyVw==
-Date: Tue, 01 Dec 2026 08:34:06 +0000
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-From: fadouse <fadouse@pm.me>
-Cc: Eugenio Perez Martin <eperezma@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, virtualization@lists.linux.dev, kvm@vger.kernel.org
-Subject: Re: [PATCH] vhost: mask the in-order used-ring log cursor
-Message-ID: <nbsVzbHSZpidgv7GBCVhvK9gDsTEjKwwdeWY1ilRfxNK9mISRTwkJ-dOd8uricnJRTpHV1I4mbQzCbDbAD2vTsRHSlyzxjAqjyyjp4kvNE4=@pm.me>
-In-Reply-To: <OS3PR01MB10251C57E853D892F935CB854E7412@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-References: <uD642sRa0jdIPD2nCoKzjJDfS2fpCefT340JqjRvOUyFkoXpwNAAabmjwSltui9-PD1DNwFJrw0xrsZqbYKJ5x3fraz9Wv46l3OrkBVA3vc=@pm.me> <OS3PR01MB10251C57E853D892F935CB854E7412@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Feedback-ID: 173252840:user:proton
-X-Pm-Message-ID: 0525acb0a933c3fc45058408f10aae072b257061
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOPCPJ2I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4D1F1F00899;
+	Tue,  1 Dec 2026 08:52:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796115160;
+	bh=94vH5ph7NKAohjI8NVxUXju5SlHjVQqglRbBq4PzSMY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GOPCPJ2IEejnH90UBNlXOcqrFwSLvI/y48K3mTroxQ142vF3dXdDLmhgnooBkdFId
+	 canxG2xzV5Rkoe5Rgvh92bN4qI7OqEUQc/3zYBs5h/j2q8qUk3nFOExQ9AhbXEjHFH
+	 J4qWtPDHvV5YKkIjfXb4LDQzuTMuBPhd0DiW05uiLnUTcmweuzC9DnOd7bVB7/hQIm
+	 7gxtl2PtMZmscqucyVo70XyR7/Fc4vG6E4Z1UAXHq04YxxN8w6BWhQ4g7pFK5f5Teh
+	 AYg0JL6qI0vpjG+Nh4hjUD/tOZLI9Q2xW4rBeqQRjqF6Q/1Pk42pFiBRXmI/d8FZyw
+	 ng0qVfNiFKfyQ==
+Message-ID: <sashiko-outbox-242892@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] vhost/vsock: wait for RCU grace period before rehashing
+ CID
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bilal Hashim" <AeeSec@126.com>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <179602872770.13688.17108715679213800277@126.com>
+References: <179602872770.13688.17108715679213800277@126.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 08:52:39 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -63,76 +60,61 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------b590496bb456ef5a583bef311eec800cbaabaf951b452cf931a0674198a2c82e"; charset=utf-8
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------b590496bb456ef5a583bef311eec800cbaabaf951b452cf931a0674198a2c82e
-Content-Type: multipart/mixed;boundary=---------------------455c6da90236c2fd4ac60acaf9c7b980
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] vhost/vsock: Fixes trailer cites initial driver commit instead
+  of 834e772c8db0
+--
 
------------------------455c6da90236c2fd4ac60acaf9c7b980
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
+commit 77ca38e1302ecde9680d0e62c90492c21e199dba
+Author: Bilal Hashim <AeeSec@126.com>
 
-Fair point =E2=80=94 capping get_rx_bufs() addresses the RX source of
-headcount > vq->num, though the two loops in vhost_add_used_n_in_order()
-still shouldn't wrap the same index differently (e244725e86be already
-masked the publishing loop for TX, where vhost_tx_batch() can still pass
-nheads[0] up to VHOST_NET_BATCH on a 32-entry ring and only avoids the
-logging-loop OOB because count =3D=3D 1).
+> vhost/vsock: wait for RCU grace period before rehashing CID
+>
+> In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
+> assigned, hash_del_rcu(&vsock->hash) is immediately followed by
+> hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
+> waiting for an RCU grace period.
+>
+> Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
+> its next pointer while concurrent RCU readers in vhost_vsock_get()
+> (called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
+> vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
+> This can cause RCU readers to:
+> - jump to another hash bucket or terminate early, missing unrelated active
+>   vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
+>   to reset healthy connections or vhost_transport_send_pkt() to return
+>   -ENODEV); or
+> - loop indefinitely inside an RCU read-side critical section (RCU stall /
+>   soft lockup) when two instances in the same bucket are repeatedly
+>   rehashed via VHOST_VSOCK_SET_GUEST_CID.
+>
+> Fix this by returning early when the CID is unchanged, calling
+> synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
+> and re-inserting into vhost_vsock_hash, and annotating concurrent accesses
+> to vsock->guest_cid with WRITE_ONCE()/READ_ONCE().
+>
+> Found by manual code inspection.
+>
+> Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bilal Hashim <AeeSec@126.com>
 
-On the cap behavior, with quota =3D min(UIO_MAXIOV, vq->num) that's right
-for small rings (vq->num <=3D UIO_MAXIOV) assuming single-segment chains:
-hitting d =3D=3D vq->num before reaching quota still rewinds and waits as
-before (and multi-segment chains hitting seg >=3D UIO_MAXIOV still bail
-out with -ENOBUFS), whereas reaching quota with datalen > 0 takes the
-UIO_MAXIOV + 1 overrun path and drops the packet (which also does a
-1-byte MSG_TRUNC recvmsg into the first rewound buffer, vq->iov[0]).
+[Severity: Low]
+In 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko"), vhost_vsock instances
+were kept on a spinlock-protected list (vhost_vsock_list), and
+vhost_vsock_set_cid() only updated vsock->guest_cid under vhost_vsock_lock
+without unlinking or relinking any node.  The RCU hashtable
+vhost_vsock_hash and the hash_del_rcu()/hash_add_rcu() rehash sequence in
+vhost_vsock_set_cid() were introduced later by 834e772c8db0 ("vhost/vsock:
+fix use-after-free in network stack callers").
 
-Because of that behavior change on full-ring overruns, keeping the
-one-line mask separate for stable (zero change for conforming guests)
-seems safer. I'll send a cleaned-up v2 for the mask patch shortly, and
-I'm happy to look at bounding get_rx_bufs() as a separate follow-up.
+Should the Fixes tag be updated to:
 
-Thanks,
-YanXin
------------------------455c6da90236c2fd4ac60acaf9c7b980
-Content-Type: application/pgp-keys; filename="publickey - fadouse@pm.me - 0x99485AA3.asc"; name="publickey - fadouse@pm.me - 0x99485AA3.asc"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="publickey - fadouse@pm.me - 0x99485AA3.asc"; name="publickey - fadouse@pm.me - 0x99485AA3.asc"
+  Fixes: 834e772c8db0 ("vhost/vsock: fix use-after-free in network stack ca=
+llers")
 
-LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCgp4ak1FYVV1T01SWUpLd1lCQkFI
-YVJ3OEJBUWRBdG5ZbFN6SFRMSEEySXp1TkUxQXk4SnJLVUN4NmhQKy8KdGM0TERYQ25yZXpOSFda
-aFpHOTFjMlZBY0cwdWJXVWdQR1poWkc5MWMyVkFjRzB1YldVK3dzQVJCQk1XCkNnQ0RCWUpwUzQ0
-eEF3c0pCd2tRdVoxZ3QrWG0yWFJGRkFBQUFBQUFIQUFnYzJGc2RFQnViM1JoZEdsdgpibk11YjNC
-bGJuQm5jR3B6TG05eVp6bTBCcDNlRVhSV2tuSWdDbFd3dmR4Wm1vMVhuVmI2RmthalhUVk0KMUIv
-akF4VUtDQVFXQUFJQkFoa0JBcHNEQWg0QkZpRUVtVWhhbzNaL0FuQkk0TEJZdVoxZ3QrWG0yWFFB
-CkFMcTJBUUQ3OEs2cGVkU1gzbGROeXFkM09IMXVNak8zdjdMWU1oTytsN2NuU0xXckVBRCtPQ1Nx
-MTFTZQphS29ic1ZHckxlalRNc21Nc1BCOGpueGZpZDNoQ04rcGV3VE9PQVJwUzQ0eEVnb3JCZ0VF
-QVpkVkFRVUIKQVFkQXdYZHpWSXFFSC94OEhaalIvUE90MkFpRmJFbTZZcVhYMmoydjJpS0RzUU1E
-QVFnSHdyNEVHQllLCkFIQUZnbWxMampFSkVMbWRZTGZsNXRsMFJSUUFBQUFBQUJ3QUlITmhiSFJB
-Ym05MFlYUnBiMjV6TG05dwpaVzV3WjNCcWN5NXZjbWRkS05RWURGV2NFVmQzeE9IZVFwNnN5bjc5
-TkZwTnFrSHoraXpwSUxCblVnS2IKREJZaEJKbElXcU4yZndKd1NPQ3dXTG1kWUxmbDV0bDBBQUR6
-UWdEL2NJSjA4OUprbm9nVHM2dnZRWitKCjNMUklEYUk5K1FtK1Q1cU9tTms0eVhFQkFMUElsSkNT
-OGFoNWRCWVphOUwrSHFqYkRtZVNnRG81OHVTeAoraVd3KzZVTAo9TXVzVAotLS0tLUVORCBQR1Ag
-UFVCTElDIEtFWSBCTE9DSy0tLS0tCg==
------------------------455c6da90236c2fd4ac60acaf9c7b980--
-
---------b590496bb456ef5a583bef311eec800cbaabaf951b452cf931a0674198a2c82e
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wrsEARYKAG0FgmsOhmIJELmdYLfl5tl0RRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmdRhE73aOmmdbO5fBJiB5LMrnwqHDQhZPoQQuIX
-XT65HxYhBJlIWqN2fwJwSOCwWLmdYLfl5tl0AAC3LQEA2mEeA4m8DHDXpSpz
-7ZFHzZGsOziyE7bg05gP/WM3WqABANHLK6npNXnGQ6n2JJnWkVwkKXwYDtN3
-P3udSN4Qy0cN
-=fE9A
------END PGP SIGNATURE-----
-
-
---------b590496bb456ef5a583bef311eec800cbaabaf951b452cf931a0674198a2c82e--
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179602872770.13688.=
+17108715679213800277@126.com?part=3D1
