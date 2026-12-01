@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796083516;
-	b=JRSSlwqKz09hEJK5NsA6kCCb+o0s7nDKnFnc+xX+Yb2u7CLJ2hwZLRBNoUe7TuXqiqXv
-	 wAXCRYD74LXZ8tkH7LlfkA6xPaoYqBmIE+ZSyh1Q2/j8b5NGo/uOJVk5PCIHz84GCMhQr
-	 FZaAn1UTIEhby7nQhRmudp1cNCNzJkUa3DWP2mI5HswKgUHSAfTc/gd4qaNdV7K4O61hU
-	 Owr9yFLHpYuorP1UaZTUTUkRbjKu5B/TPCwU7kEthn0raVSiCGqx0vir5vS9erIyZ8aus
-	 h/NTLTUxV6Zp6vl7wVsXDEshu+pF027tyUolaIa9AOj5P5HqqCduo/Cv2JJlzXU+fow==
+	t=1796083656;
+	b=bmE0qOJEUVhhNMvpB2kWIYdOatbwhfB+RRaJhacSNhJBchgizNUh5xrytiizDd9/hDSa
+	 FQuwngZHc70e0Kn/JVkIz9E9YeevK938i9yTHHAdlfi2rjSh3Gv4f5/toWbACoTBqjiUn
+	 e0ks6CwS9mR4G51zAiFBNteukUjw2Lvm4zu0/ZsWsOzaSDSBORomJnn4gouDW4r00lPr7
+	 giVyE3xKe0TC7nqtn7Pif3kEmWdh+uthB4/4cTUtWsLd8bcjO2w+r7AM3B9tdXYC0ISMU
+	 BcOVOYb2vzCv92ff/Lxl6LQz0TgT/cQIIhejwSiaaPyzDuaUXN1GGpbdTT0S6EMiEMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796083516;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
-	b=mDVQD6LS7+yR4sGVvPdbNq5IQ2FquSEkXSMqcw5mIwbGMfF2dccYFV36+GRRLQ4ytGCj
-	 Rz36IUK/ZPSCY5vHUBby60zehQg9YYf3EeUScRxrZMMbhTGSMjT/x7jQTvppvKdE9BTSm
-	 wDuwrvbCi2zqsWgoKFTTAptYeNgA1Fd0Uk7Drcllz9ZTCJHh+p/YNO9qgcajvQHvSWBQJ
-	 sesX6Y34W73QPlLBTIz7qftBHlB47XgINjhN6PYIA1KDirnIntTxC5XhL6iskysvhSqzI
-	 3fdbX5VFAw49sZLF83dbF191U/Tqtlp1ySK77WzEdAN7l/Arv1gy5ey7NfvUvT0Axug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796083656;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:CC:
+	 Subject:User-Agent:In-Reply-To:References:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=yewgSafZKJgXdeLfiKlKMIQZ9Dc4+KuZ21gSrmpJtb8=;
+	b=4o5X23X1JBFEt7da9lKR1SlCfjmbwUuukNhRGADarG5bRVEweIvizuF84ED2rMu4P8aj
+	 dp9aiZhLUuEslsO7NqRvjRBofzEI3qfZrmnoIbvrJiX7MOCxhukGVFmIyruRFpWyrcjMB
+	 UyZlUj9ip4bsl7ye8rIJWop3fFwvvgZw7N5l/97JfycT3ZlLUgt6ROAiwzM7YqmtgHupw
+	 t/wE6pZNbV+vCZmScfNLyxxEzKA20nuLD5O97sZivxEmKd97gS/KTgCwEJhXs+0os5WxH
+	 4OUAlfreABWTcvV6t9IOEhVaAaS+UdhF20cWCKoP22xMcrqMuiJancbhR/StHl9/0/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zytor.com;
+	spf=pass smtp.mailfrom=zytor.com;
+	dkim=pass header.d=zytor.com header.i=@zytor.com header.a=rsa-sha256 header.s=2026112801 header.b=PcByBoyf;
+	arc=none smtp.remote-ip=198.137.202.136
+Received: from mail.zytor.com (terminus.zytor.com [198.137.202.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3039606A31A;
-	Tue,  1 Dec 2026 00:05:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D631606A31A;
+	Tue,  1 Dec 2026 00:07:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D631606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zytor.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zytor.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uuyZhaz7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0698F1F00893;
-	Tue,  1 Dec 2026 00:05:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796083515;
-	bh=zQ5Otyh6U2C+lHvF4WvNtrxgrYpCMtTM/YmK/Pa2RcI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=uuyZhaz7UK2PWyxpPfk/9n2yeuc8OeP4bznLYOmsFpFhaBDftlmRpXAwsk4eqPmom
-	 VGT+B9jXbjQnJbcbMCKX9ujfMGxf96wqR/UxVtvYF0FIieeYrGyCbP7QAYgazJuJaf
-	 2oXDKceG6XecAdt02XBGpKYGrbX5hO+joNSyuD4A=
-Date: Mon, 30 Nov 2026 16:05:13 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
- <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, Thomas
- Bogendoerfer <tsbogend@alpha.franken.de>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Arnd Bergmann
- <arnd@arndb.de>, Kairui Song <kasong@tencent.com>, Qi Zheng
- <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Barry Song
- <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie
- <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Johannes Weiner
- <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, Michal Hocko
- <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao
- <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>, Anup Patel
- <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>, Paul Walmsley
- <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
- <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen
- <dave.hansen@linux.intel.com>, Andy Lutomirski <luto@kernel.org>, Peter
- Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
- Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Suren
- Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonas
- Bonn <jonas@southpole.se>, Stefan Kristiansson
- <stefan.kristiansson@saunalahti.fi>, Stafford Horne <shorne@gmail.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org, Sohil Mehta
- <sohil.mehta@intel.com>
-Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page()
- in compile-time folded pgtable
-Message-Id: <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
-In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=zytor.com header.i=@zytor.com header.a=rsa-sha256 header.s=2026112801 header.b=PcByBoyf
+Received: from ehlo.thunderbird.net (c-76-133-66-138.hsd1.ca.comcast.net [76.133.66.138])
+	(authenticated bits=0)
+	by mail.zytor.com (8.18.1/8.17.1) with ESMTPSA id 6B106nZZ2886540
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NO);
+	Mon, 30 Nov 2026 16:06:50 -0800
+DKIM-Filter: OpenDKIM Filter v2.11.0 mail.zytor.com 6B106nZZ2886540
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zytor.com;
+	s=2026112801; t=1796083611;
+	bh=yewgSafZKJgXdeLfiKlKMIQZ9Dc4+KuZ21gSrmpJtb8=;
+	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
+	b=PcByBoyfywJbkjAgHtcLqJm2EfaenQbL5eLUExBk5AURN8ckkYulRzFt2doDHuRW/
+	 60YwXVEdpBkKttNbeQhjeuVNc0XSKpOWoMXBNIGTdoimsvpmnLI0rTCxa5bRrJmeW3
+	 nwGWXjW5n9tfPIkHz9u4OtnD9Ks89zSGQVPIpiQVxkeJ+WJgHirQpw//px/pjcP+gw
+	 qyGmy99bCxnc27o1zKB6LSm66fhwkMSw3v7A8QoDJa3ge7SbKHSljorFah8LjKk7eC
+	 SYUXTxb7zAwQ1aQr1QpUeaJHmlT2YzXu4+4VpmRqRmnCiIMnigow2kx0uIYiMWQJu0
+	 NcJLRRgHVbBYw==
+Date: Mon, 30 Nov 2026 16:06:43 -0800
+From: "H. Peter Anvin" <hpa@zytor.com>
+To: Sohil Mehta <sohil.mehta@intel.com>, Dave Hansen <dave.hansen@intel.com>,
+        Dave Hansen <dave.hansen@linux.intel.com>,
+        Borislav Petkov <bp@alien8.de>
+CC: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+        x86@kernel.org, Xin Li <xin@zytor.com>,
+        Andy Lutomirski <luto@kernel.org>,
+        Peter Zijlstra <peterz@infradead.org>,
+        Binbin Wu <binbin.wu@linux.intel.com>,
+        Tom Lendacky <thomas.lendacky@amd.com>,
+        "Chang S . Bae" <chang.seok.bae@intel.com>,
+        Chao Gao <chao.gao@intel.com>, Sean Christopherson <seanjc@google.com>,
+        Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2=5D_x86/fred=3A_Consolidat?=
+ =?US-ASCII?Q?e_the_FRED_stack_pointer_assignments?=
+User-Agent: K-9 Mail for Android
+In-Reply-To: <c0016f0b-0513-415c-9a49-a5bd8b04c618@intel.com>
+References: <20261124200659.471685-1-sohil.mehta@intel.com> <8525439b-5b3e-4eed-a09f-f387d8377013@intel.com> <6F472667-8E3B-4CA7-BC38-27C55B8354AA@zytor.com> <1a3ebcfc-dbb0-48eb-9674-7c34e5fdcb2d@intel.com> <e618f284-c9ab-4655-a80c-0acc915dc275@intel.com> <af9593ed-7ff4-4194-80cf-278acc8d5093@intel.com> <c0016f0b-0513-415c-9a49-a5bd8b04c618@intel.com>
+Message-ID: <712DC603-0E37-4B39-AE44-3446A198B40A@zytor.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -82,42 +78,40 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 30 Nov 2026 17:18:33 +0000 Yeoreum Yun <yeoreum.yun@arm.com> wrote:
+On November 30, 2026 4:02:52 PM PST, Sohil Mehta <sohil=2Emehta@intel=2Ecom=
+> wrote:
+>On 11/30/2026 3:48 PM, Dave Hansen wrote:
+>> On 11/30/26 15:43, Sohil Mehta wrote:
+>>> KVM doesn't write to the same MSR as the kernel=2E KVM reads the value=
+ and
+>>> writes to the VMCS field HOST_IA32_FRED_RSP1=2E
+>>=20
+>> This is all optimization, right? How about the series just does rdmsr()
+>> for now=2E It's the smallest amount of code=2E Start there=2E Optimize =
+later=2E
+>
+>Yes, we could do the optimization later=2E
+>
+>Sean's request originated here:
+>https://lore=2Ekernel=2Eorg/all/aahchI7oiFrjFAmb@google=2Ecom/
+>
+>"The simplest approach would be to read the actual MSR=2E  _If_ using a
+>per-CPU read provides meaningful performance benefits over RDMSR, =2E=2E=
+=2E
+>then have the kernel provide a dedicated accessor=2E"
+>
+>So, I am assuming he is still okay with deferring the optimization=2E
+>
+>FWIW, I measured the cycle difference between the per-CPU read and the
+>MSR read=2E It was ~6x more with the MSR read but with all the things
+>happening during vCPU load 3 MSR reads shouldn't matter much=2E
+>
+>
 
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expands to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
-> 
-
-lazy drive-by comment:
-
->  Documentation/mm/page_tables.rst            | 84 +++++++++++++++++++++++++----
->  arch/arm/include/asm/page-nommu.h           |  4 +-
->  arch/arm/include/asm/pgtable-2level-types.h | 20 +++++--
->  arch/arm/include/asm/pgtable.h              |  2 -
->  arch/arm64/include/asm/pgtable.h            | 23 --------
->  arch/loongarch/include/asm/pgtable.h        |  2 +
->  arch/loongarch/kvm/mmu.c                    | 20 ++++---
->  arch/mips/include/asm/pgtable.h             |  2 +
->  arch/openrisc/include/asm/pgtable.h         |  3 --
->  arch/riscv/kvm/mmu.c                        | 20 ++++---
->  arch/riscv/mm/fault.c                       | 52 +++++++++++-------
->  arch/x86/include/asm/pgtable.h              | 14 +++++
->  arch/x86/kernel/cpu/common.c                |  2 +-
->  arch/x86/kernel/machine_kexec_64.c          |  2 +-
->  arch/x86/mm/dump_pagetables.c               | 18 ++++---
->  arch/x86/mm/init.c                          |  2 +-
->  arch/x86/mm/pat/set_memory.c                |  6 +--
->  include/asm-generic/pgtable-nop4d.h         | 54 +++++++++++++++----
->  include/asm-generic/pgtable-nopmd.h         | 54 +++++++++++++++----
->  include/asm-generic/pgtable-nopud.h         | 56 +++++++++++++++----
->  include/linux/pgtable.h                     | 69 +++++++++++++++++-------
->  21 files changed, 369 insertions(+), 140 deletions(-)
-
-afaict, this series is an unquantified speed/.text improvement?  That's
-a lot of churn!  What actual benefit are we getting from it?
+The one reason I see to avoid rdmsr is the idea of "frustrate an attacker"=
+ by resetting fixed-value control registers when convenient=2E
