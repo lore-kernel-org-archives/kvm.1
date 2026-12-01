@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168486;
-	b=wpZH9uT6Z0ks+jSNVroh8CPMced0e6sF2XmMfmS+9ar+0wCRmi8nVv837GiWq6xbtymb
-	 eI4vGRFyQzJYu3fGSZLo8Obk+DoDm9L1JPhpqDGk+8MUHbfHHkjIU7GogQAk82R5d689I
-	 KZLcKHxp/JEsyUu9wsuMYhQVE89sqk1Otg9aZDuwtudxM3xis+zYrHFGfnd4U5QBAlyHj
-	 GZotYz7SLelIBuxiu6AuoDBOU32+qM03Z2kLDDgsSeYAEaTka/vgzi9iLnHVmAf0EVYQY
-	 OQQPVsSlPZ/sZRvSO7X0AMWKV8s0C1eciIue3GnGoyaDkQq7TuLZU1w+4Z77xWaa2zQ==
+	t=1796168562;
+	b=GknzTOMFlIffP1FEz7bVaak2h0uqKsVISJ/lZZJyfTfF9p8k1cYdqHssWMvcxEIgUhl/
+	 wT9/8MBcvsc1k+qMuyuTW+BeK6BZdAUmK9L7S2pe0qXv60wNXhV/UOn+kqex0w0WmiaVG
+	 BiLvM08vi36pdyWDc+A+rn0xtMjeFZF8U11ZhDUMmrqcL4b01eJqPLfa283xhTK4fWKRS
+	 6wzU6n+nYMORKXXNL7NcFYOcCWzLUm5GCRhjkCLeElnXbgwrpiPRx5GXlGtdfHssA0GI9
+	 i2bwUU3nL5ChSkcfRyYjFdpUW1FXNQ9ieR/V7TkjZqv0a9T+yl+uRLl5EsK+y2iNzzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168486;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=fW9QQJMGeL4z7P6+9rsyK7JEGxDbL2d2kXpPyFaF3dA=;
-	b=hCPJHUx4DGJyry0x5ITJ49ZHf+Dl9ukhtmFgsuyJije3GtGo5RY8o83HZWw8RRpyc/rZ
-	 QeHDe6LMdqUpUuZg5mIUk8RxgEOtZ0iFuwqqdY9keOVKyrUd/iJbE9bVZfyrUXLX1a8Kj
-	 QBieIJHjLyosjnGeUOLKVpUp/ks99PiTxWYIIB13QY4kgpPu9BQSdm9LL1ZpmfKNQLdY0
-	 pYRlRL+qPqyJsEs2Ch2jf4Y5VhyhrAq87og7ML8UWXIAsOUoRmLdpT3xQWGpfuiLmDYKE
-	 TR+28Ij/cu+sDipPRdWq/VCdSlLXcvW3xJ6PJ0pkRLerLlJ3rwY5Vjnf2RX1d7g5MpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168562;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=/fZWOQhQBtKcWtyHhRs72b9rovQm7Jw2y/j2MSRFxTw=;
+	b=QbvJnLO+H+a3P0K6J4trTiP0YEijJ4Tc09qJoVAyqkEMGJHnfpXPWj8Bs3bwrkTBgoyq
+	 VCEw8wjHLXO2VV1KOxQ2iAQZl/y8LEKvtDqt48/Wi6wQYC6f3rhtID54KbiWNHYoZMXtY
+	 T7fbvpdiI7b7kodRIBAUKhmxeFBEDqgYGpYz+tNYrzGc4DvkUs5uiqoEywyjgCpmwkSAG
+	 ZF4qiqqzJPu0oZgZ+DeJqVsjdvcFdw2jDoBsEzBBSUqT/ssB0uIjZJdWvAQlZtLaQfTc4
+	 HUahFRKN1+29fAJfwzTt1iN8gd3PzicsqEQ7rMrZHB0qYvi/OOE0oM3/iRPcvvHDQxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hsfl7k+/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NPGJd3Ao;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA23A606A31A;
-	Tue,  1 Dec 2026 23:41:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F30606A31A
+	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 23:42:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F30606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsfl7k+/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FD61F00893;
-	Tue,  1 Dec 2026 23:41:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796168486;
-	bh=fW9QQJMGeL4z7P6+9rsyK7JEGxDbL2d2kXpPyFaF3dA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hsfl7k+/fg2dt13nD1VGbAjLK5ljTv2GlyXMvDLphP+dfAms0uRF5muwOAmg6v+8s
-	 mjVlY3VuY244gIs2/GVF4YvbtD2s/FAuch8aCYpr8H0b5blTRfn59SKY0p1tKtzkv+
-	 MlK6utHBwDQtWGmZngt9hFfqJkwyHB9YE68fYTXiMpUup5pm++8Zkb2O88/vQtWYQE
-	 yH+fqts1we2eX0W1r5e9SlfajXQSQgfEr1jove6TwDv3mT3/QUUEDgC4wzFTP9fVl5
-	 HWNP+paufpFztbhdXxVFohUubZpSxkQSUck9wVKl9EScg7sCP9+yDXhb0KVj0DzUzQ
-	 +WAw5SDiIQkrQ==
-Message-ID: <sashiko-outbox-244428@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 11/16] perf report, script: Add host_ip, host_dso,
- and host_sym fields
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ian Rogers" <irogers@google.com>
-Cc: linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <20261201232116.1988791-12-irogers@google.com>
-References: <20261201232116.1988791-1-irogers@google.com>
- <20261201232116.1988791-12-irogers@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 23:41:26 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NPGJd3Ao
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so2345ad.1
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 15:42:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796168561; x=1796773361; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/fZWOQhQBtKcWtyHhRs72b9rovQm7Jw2y/j2MSRFxTw=;
+        b=NPGJd3Ao+3SHCas1MefLvBEEGlpqyoxaNUt2q1Nu1AGzfo/J1Jz6EgmRCez/+hlZYA
+         HYVTbABjK2VRRKeAEXVa0putBwja8w2kKBH5lX0cErhtrCxX29guh5Cab67sNJ9wBfjN
+         ID3rGS5EtgrcJw09rQgHQUlVA5GO8Isvzy85SjjNINsn4aghJnX/jA9VtKoaGXeHtPbU
+         iT9v232JKBLobbxv0VvzvDnB5IdwgL58Rl3cpd3CCBI9FM/yOuuHjVHre+XyQmYpfJCR
+         jLTBvHgK9OCTz5Af/r3ForaZp4UZzTCEo5Mmzuti9UpPLi3AvAJodbXK3WwdPPAGDIUF
+         urcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796168561; x=1796773361;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/fZWOQhQBtKcWtyHhRs72b9rovQm7Jw2y/j2MSRFxTw=;
+        b=XJgEQi2lyKAikHQopoNXu0NmjiFsfi6T8odo4PDk82T8iDAJOPKB/bxpLCn4EzT+gg
+         PcaLAiN67f7pOtIJ59PzRw5Sqq+pdy79Ns7XWnmXrdCYGb1CmR55d9C9VibtCxdWLCFM
+         6wvwrz1+gMtPB9RdL4OAITQqXOt9bB8TOZmQRo4LdzmQo0kd0deHGWBjwUkbcaqBqVZ/
+         gRBu58n+ExtMySx40WxWV8IGz2HwcoXW7s1Loc4BPVh2+MfmXGU1N7ew3i0B8Y/q30Yp
+         ThZruomKzxzp1YosdV4GnUiUWGDYELdsgfifkCrTK+JEgJOrLO7ZJ2oh8x/akSzEwapi
+         CMDg==
+X-Gm-Message-State: APuU4Z/kaMhxy71PBivS9DC/0NJqwtAEYR2H34keyeabnyTaDpcIUpB7
+	B3saTkGnBMWawiqYukKHCmb1vxSe2pXSkOh7nvEtyWCbY2y01O/oOOKiRejCRiAVMDL6hkWUpCi
+	18JacbA==
+X-Gm-Gg: AZFdTZdwP0H/+IRt+R10v9UkGnnC3SSLPzR+FxIGG1cIQPt5lpjRSaNuE+hrmTymS33
+	aG3CQD58xEnc9Vvt7peuWHWR0ncHmNzNRe78Qqq5hr4R4pAIFmTeLLCQhuDBqAcePFwoFAIUoz0
+	LWRUv3A5o2/bttzbYLf8mZpO3KwbDGr82r7u7IXGeVEJ06cHLc4F+Bkop6qExRfnIc9kP1mvIVq
+	hJbHu3DrMozl2/H7Bb+jBYEod4SR0uaWIjrX79r5kHLIM8bgILpi3yWjqSTcQwoeRiynS/hRWjB
+	magsXmWe5KAHzy2+jyzfZ3UfBPP7dMVyp65b8ThdOPgCjdsx5Z+bGn4syLj8nauKLNieCOtNba4
+	RSHydVl5IzZmwHM5XI+XJOzAuEoEWCxG7MP0UV8GCxkXBwVixIEfK9EXLHT3te63bmDV/gpl5UV
+	C5oWdqjOmxSNJ726NSjVBSUj5yMYCI1IqFRqPIoDJi9HSRAdumO5L2/w3aEOa5Ahr1nY+i0ZzOQ
+	4Dq8qQ77HdwIzUsCamy+E8PuqsVTkX6Exs8NayCEIyhABUTF5e4XD33GQx/hYy8roWLOYrpkHve
+	16jPFt2zM3sn0uMtlEqFl89RYaV+zOn3C0Lu/3J/lNmbgR3rFaNGcqos/Xs/Nmw=
+X-Received: by 2002:a17:903:3d0d:b0:2e9:73e0:2a6e with SMTP id d9443c01a7336-2f17a11b714mr193345ad.17.1796168560276;
+        Tue, 01 Dec 2026 15:42:40 -0800 (PST)
+Received: from google.com (60.89.247.35.bc.googleusercontent.com. [35.247.89.60])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0a34asm59539610a91.3.2026.12.01.15.42.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 15:42:39 -0800 (PST)
+Date: Tue, 1 Dec 2026 15:42:35 -0800
+From: Vipin Sharma <vipinsh@google.com>
+To: Aaron Lewis <aaronlewis@google.com>
+Cc: kvm@vger.kernel.org, alex@shazbot.org, dmatlack@google.com, 
+	jgg@nvidia.com
+Subject: Re: [PATCH 1/3] vfio/type1: Skip reserved PFNs in vpfn_pages()
+Message-ID: <20261130214104.GA2554154.vipinsh@google.com>
+References: <20261119185659.889654-1-aaronlewis@google.com>
+ <20261119185659.889654-2-aaronlewis@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,178 +96,35 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261119185659.889654-2-aaronlewis@google.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] perf sort: double unmapping of host_ip in
-  hist_entry__host_sym_snprintf()
-- [Medium] perf sort: strict weak ordering violation in
-  sort__host_sym_cmp()
-- [Low] perf script: symoff and dsoff validation ignores host_sym and
-  host_dso
-- [Low] perf hist: missing verbose width for unresolved
-  HISTC_HOST_SYMBOL
---
+On Thu, Nov 19, 2026 at 06:56:57PM +0000, Aaron Lewis wrote:
+> vpfn_pages() is used by vfio_pin_pages_remote() and
+> vfio_unpin_pages_remote() to count how many pages in an IOVA range are
+> already accounted in dma->locked_vm via external page pinning.
+> 
+> However, while vfio_pin_page_external() and
+> vfio_iommu_unmap_unpin_reaccount() skip invalid and reserved PFNs when
+> accounting dma->locked_vm, vpfn_pages() counts every entry in
+> dma->pfn_list indiscriminately. If a reserved PFN is externally pinned,
+> vpfn_pages() reports it as accounted in dma->locked_vm even though it
+> never was.
+> 
+> As a result, vfio_unpin_pages_remote() inflates locked_vm when it
+> unwinds a failed vfio_iommu_replay(). vfio_pin_pages_remote() would
+> under-account for the same reason, but today it only consults
+> vpfn_pages() for runs that start with a non-reserved PFN. A subsequent
+> patch removes that restriction and relies on vpfn_pages() being exact.
+> 
+> Check is_invalid_reserved_pfn() in vpfn_pages() so it only counts
+> externally pinned PFNs that were actually accounted.
+> 
+> Fixes: f6c84a52cc41 ("vfio/type1: optimize vfio_pin_pages_remote()")
+> Fixes: d10872050ffe ("vfio/type1: batch vfio_find_vpfn() in function vfio_unpin_pages_remote()")
+> Signed-off-by: Aaron Lewis <aaronlewis@google.com>
 
-commit 976f06507181de924b5188635a7f011b6d5746e0
-Author: Ian Rogers <irogers@google.com>
+Reviewed-by: Vipin Sharma <vipinsh@google.com>
 
-perf report, script: Add host_ip, host_dso, and host_sym fields
-
-This commit records resolved host map, symbol, and address fields on
-struct hist_entry and adds host_ip, host_dso, and host_sym sort keys and
-output fields to perf report and perf script.
-
-> diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-> index b6691ebb1b4ef..f1f0e388d713e 100644
-> --- a/tools/perf/builtin-script.c
-> +++ b/tools/perf/builtin-script.c
-[ ... ]
-> @@ -2745,6 +2763,36 @@ static void process_event(struct perf_script *scri=
-pt,
->  				    symbol_conf.bt_stop_list, fp);
->  	}
-> =20
-> +	if (PRINT_FIELD(HOST_IP) || PRINT_FIELD(HOST_SYM) || PRINT_FIELD(HOST_D=
-SO)) {
-> +		struct perf_sample host_sample =3D *sample;
-> +		struct addr_location host_al;
-> +		unsigned int host_opts =3D 0;
-> +
-> +		if (PRINT_FIELD(HOST_IP))
-> +			host_opts |=3D EVSEL__PRINT_IP;
-> +		if (PRINT_FIELD(HOST_SYM))
-> +			host_opts |=3D EVSEL__PRINT_SYM;
-> +		if (PRINT_FIELD(HOST_DSO))
-> +			host_opts |=3D EVSEL__PRINT_DSO;
-> +		if (PRINT_FIELD(DSOFF))
-> +			host_opts |=3D EVSEL__PRINT_DSOFF;
-> +		if (PRINT_FIELD(SYMOFFSET))
-> +			host_opts |=3D EVSEL__PRINT_SYMOFFSET;
-
-[Severity: Low]
-Should evsel__check_attr() and perf_session__check_output_opt() also account
-for HOST_SYM and HOST_DSO when validating SYMOFFSET and DSOFF?
-
-evsel__check_attr() rejects PRINT_FIELD(SYMOFFSET) when !PRINT_FIELD(SYM), =
-so
-running perf script with -F -sym,+host_sym or -F host_sym,symoff fails with
--EINVAL.  Likewise, perf_session__check_output_opt() unconditionally sets
-PERF_OUTPUT_DSO whenever PERF_OUTPUT_DSOFF is requested, even if only
-host_dso was selected.
-
-> diff --git a/tools/perf/util/hist.c b/tools/perf/util/hist.c
-> index 364754e9d12aa..50ecb65a354ad 100644
-> --- a/tools/perf/util/hist.c
-> +++ b/tools/perf/util/hist.c
-> @@ -119,6 +119,24 @@ void hists__calc_col_len(struct hists *hists, struct=
- hist_entry *h)
->  		hists__new_col_len(hists, HISTC_DSO, len);
->  	}
-> =20
-> +	if (h->host_ms.sym) {
-> +		symlen =3D h->host_ms.sym->namelen + 4;
-> +		if (verbose > 0)
-> +			symlen +=3D BITS_PER_LONG / 4 + 2 + 3;
-> +		hists__new_col_len(hists, HISTC_HOST_SYMBOL, symlen);
-> +	} else {
-> +		symlen =3D unresolved_col_width + 4 + 2;
-> +		hists__new_col_len(hists, HISTC_HOST_SYMBOL, symlen);
-> +		hists__set_unres_dso_col_len(hists, HISTC_HOST_DSO);
-> +	}
-
-[Severity: Low]
-Does the unresolved branch here and hists__sort_list_width() in
-tools/perf/ui/hist.c miss the verbose address-and-origin prefix width for
-HISTC_HOST_SYMBOL?
-
-_hist_entry__sym_snprintf() prints the verbose prefix even when ms->sym is
-NULL, and hists__sort_list_width() only checks hists__has(hists, sym) before
-adding 3 + BITS_PER_LONG / 4.  When running perf report -v sorted by
-host_sym without sym, unresolved host symbols can overflow the calculated
-column width and truncate the output line in hists__fprintf().
-
-> diff --git a/tools/perf/util/sort.c b/tools/perf/util/sort.c
-> index 58638ec9ae0ed..229b836479c45 100644
-> --- a/tools/perf/util/sort.c
-> +++ b/tools/perf/util/sort.c
-[ ... ]
-> +/* --sort host_sym */
-> +
-> +static int64_t
-> +sort__host_sym_cmp(struct hist_entry *left, struct hist_entry *right)
-> +{
-> +	int64_t ret;
-> +
-> +	if (!left->host_ms.sym && !right->host_ms.sym)
-> +		return sort__host_ip_cmp(left, right);
-> +
-> +	ret =3D sort__host_dso_cmp(left, right);
-> +	if (ret !=3D 0)
-> +		return ret;
-> +
-> +	return _sort__sym_cmp(left->host_ms.sym, right->host_ms.sym);
-> +}
-
-[Severity: Medium]
-Does comparing sort__host_ip_cmp() before sort__host_dso_cmp() when both
-symbols are NULL break comparator transitivity for the hists RB-tree?
-
-When one entry has a symbol and the other does not, sort__host_sym_cmp()
-orders them by host DSO first, whereas two unresolved entries are ordered by
-unmapped host_ip across different DSOs.  Three entries across DSOs liba.so
-(sym =3D=3D NULL, host_ip =3D 0x3000), libb.so (sym !=3D NULL), and libc.so
-(sym =3D=3D NULL, host_ip =3D 0x1000) can then form a cycle A > B > C > A,
-corrupting RB-tree lookups under --sort host_sym.  In addition, if two
-unresolved entries with different host_ms.map pointers share the same
-unmapped host_ip, sort__host_sym_cmp() returns 0 and hists__findnew_entry()
-overwrites he->host_ms.map in place without rebalancing the RB-tree.
-
-> +static int64_t
-> +sort__host_sym_sort(struct hist_entry *left, struct hist_entry *right)
-> +{
-> +	if (!left->host_ms.sym || !right->host_ms.sym)
-> +		return cmp_null(left->host_ms.sym, right->host_ms.sym);
-> +
-> +	return strcmp(right->host_ms.sym->name, left->host_ms.sym->name);
-> +}
-> +
-> +static int hist_entry__host_sym_snprintf(struct hist_entry *he, char *bf,
-> +					 size_t size, unsigned int width)
-> +{
-> +	struct dso *dso =3D he->host_ms.map ? map__dso(he->host_ms.map) : NULL;
-> +	char level =3D (dso && dso__kernel(dso)) ? 'k' : '.';
-> +	u64 ip =3D he->host_ip;
-> +
-> +	if (!he->host_ms.sym && he->host_ms.map)
-> +		ip =3D map__unmap_ip(he->host_ms.map, ip);
-> +
-> +	return _hist_entry__sym_snprintf(&he->host_ms, ip, level, bf, size, wid=
-th);
-> +}
-
-[Severity: Medium]
-Doesn't calling map__unmap_ip() here cause _hist_entry__sym_snprintf() to
-unmap ip a second time in verbose mode?
-
-tools/perf/util/sort.c:_hist_entry__sym_snprintf() {
-    ...
-	if (verbose > 0) {
-		struct dso *dso =3D map ? map__dso(map) : NULL;
-		char o =3D map ? dso__symtab_origin(dso) : '!';
-		u64 rip =3D ip;
-
-		if (dso && dso__kernel(dso) && dso__adjust_symbols(dso))
-			rip =3D map__unmap_ip(map, ip);
-    ...
-}
-
-Because he->host_ip already holds al->host_addr when he->host_ms.map is
-present (matching how he->ip holds al->addr in hist_entry__sym_snprintf()),
-pre-unmapping ip when !he->host_ms.sym && he->host_ms.map causes adjusted
-kernel and module DSOs to be unmapped twice under perf report -v, printing a
-bogus address.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201232116.1988=
-791-1-irogers@google.com?part=3D11
