@@ -1,93 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796168562;
-	b=GknzTOMFlIffP1FEz7bVaak2h0uqKsVISJ/lZZJyfTfF9p8k1cYdqHssWMvcxEIgUhl/
-	 wT9/8MBcvsc1k+qMuyuTW+BeK6BZdAUmK9L7S2pe0qXv60wNXhV/UOn+kqex0w0WmiaVG
-	 BiLvM08vi36pdyWDc+A+rn0xtMjeFZF8U11ZhDUMmrqcL4b01eJqPLfa283xhTK4fWKRS
-	 6wzU6n+nYMORKXXNL7NcFYOcCWzLUm5GCRhjkCLeElnXbgwrpiPRx5GXlGtdfHssA0GI9
-	 i2bwUU3nL5ChSkcfRyYjFdpUW1FXNQ9ieR/V7TkjZqv0a9T+yl+uRLl5EsK+y2iNzzg==
+	t=1796168631;
+	b=3O63v/5KP3ef9omdcLtXbSb5RjEimojnEQaITfaBu0RdrvNnSWH56Zw9SoJ43J1/8VHB
+	 3Q1ftkl1ez5/y5+1jfdUw9e70iyimp0+sSOPFEZkLc1UWiWLXyImYAEX4Ph7Fgemba1D/
+	 TEDIWgw/LGyQHYi0QvdPlZOVKuyMjSJUaVrJ/OfHhgVgNYQmBIDeQzhK+dLXUX2aQT0lk
+	 ne032KZzveHlOe4uypFmeovEcsDj4eMoQ6Z7a6HVTIUvnbQTZLkBkMMPksKVex9Ko20hK
+	 ojY2rP57oiaNtRBV5HZaDasO+NtaBC7nmeLA0SBJDwDVVDSG48QzZJXQGzXwa7hBq2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796168562;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=/fZWOQhQBtKcWtyHhRs72b9rovQm7Jw2y/j2MSRFxTw=;
-	b=QbvJnLO+H+a3P0K6J4trTiP0YEijJ4Tc09qJoVAyqkEMGJHnfpXPWj8Bs3bwrkTBgoyq
-	 VCEw8wjHLXO2VV1KOxQ2iAQZl/y8LEKvtDqt48/Wi6wQYC6f3rhtID54KbiWNHYoZMXtY
-	 T7fbvpdiI7b7kodRIBAUKhmxeFBEDqgYGpYz+tNYrzGc4DvkUs5uiqoEywyjgCpmwkSAG
-	 ZF4qiqqzJPu0oZgZ+DeJqVsjdvcFdw2jDoBsEzBBSUqT/ssB0uIjZJdWvAQlZtLaQfTc4
-	 HUahFRKN1+29fAJfwzTt1iN8gd3PzicsqEQ7rMrZHB0qYvi/OOE0oM3/iRPcvvHDQxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168631;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=/JM4Hu60HnDz+1jEoW+iPyG452q2KfQMTpCrw8AYYFI=;
+	b=EYU6jtBKPEXrSUxffP8Zn20QUOArRJwK5VUmGNXBiNR7qwbz4K3Sv4MdNiUP/yF90oF0
+	 PTs5acDwFyRL8hCqJeFeW3M1lrRNcMEEySe2jbrLp021aD6CZjfp0HWIZyieH3M3dMkTC
+	 brk3D/uK9xQNlLjX6TLxbJWNxvYjMuHaTyX7vPaZ9zRsU+aihKZuEBuW7l3fP1jDE2C08
+	 9aBRDxA+PXpqLXplqi+wdi8QnrfCC/VMwchWxlpPw0RXIF87r6uSV0b9Neq63KUBtsl1y
+	 F7kOLDUnbCjjFB5dkC0CubJ5OhV5qcen0k0Mpk/t3sN8SpCVJA+8HRvRQ9fRn8n5hqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NPGJd3Ao;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYKoAESJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F30606A31A
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 23:42:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F30606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B0D606A31A;
+	Tue,  1 Dec 2026 23:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NPGJd3Ao
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so2345ad.1
-        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 15:42:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796168561; x=1796773361; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/fZWOQhQBtKcWtyHhRs72b9rovQm7Jw2y/j2MSRFxTw=;
-        b=NPGJd3Ao+3SHCas1MefLvBEEGlpqyoxaNUt2q1Nu1AGzfo/J1Jz6EgmRCez/+hlZYA
-         HYVTbABjK2VRRKeAEXVa0putBwja8w2kKBH5lX0cErhtrCxX29guh5Cab67sNJ9wBfjN
-         ID3rGS5EtgrcJw09rQgHQUlVA5GO8Isvzy85SjjNINsn4aghJnX/jA9VtKoaGXeHtPbU
-         iT9v232JKBLobbxv0VvzvDnB5IdwgL58Rl3cpd3CCBI9FM/yOuuHjVHre+XyQmYpfJCR
-         jLTBvHgK9OCTz5Af/r3ForaZp4UZzTCEo5Mmzuti9UpPLi3AvAJodbXK3WwdPPAGDIUF
-         urcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796168561; x=1796773361;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/fZWOQhQBtKcWtyHhRs72b9rovQm7Jw2y/j2MSRFxTw=;
-        b=XJgEQi2lyKAikHQopoNXu0NmjiFsfi6T8odo4PDk82T8iDAJOPKB/bxpLCn4EzT+gg
-         PcaLAiN67f7pOtIJ59PzRw5Sqq+pdy79Ns7XWnmXrdCYGb1CmR55d9C9VibtCxdWLCFM
-         6wvwrz1+gMtPB9RdL4OAITQqXOt9bB8TOZmQRo4LdzmQo0kd0deHGWBjwUkbcaqBqVZ/
-         gRBu58n+ExtMySx40WxWV8IGz2HwcoXW7s1Loc4BPVh2+MfmXGU1N7ew3i0B8Y/q30Yp
-         ThZruomKzxzp1YosdV4GnUiUWGDYELdsgfifkCrTK+JEgJOrLO7ZJ2oh8x/akSzEwapi
-         CMDg==
-X-Gm-Message-State: APuU4Z/kaMhxy71PBivS9DC/0NJqwtAEYR2H34keyeabnyTaDpcIUpB7
-	B3saTkGnBMWawiqYukKHCmb1vxSe2pXSkOh7nvEtyWCbY2y01O/oOOKiRejCRiAVMDL6hkWUpCi
-	18JacbA==
-X-Gm-Gg: AZFdTZdwP0H/+IRt+R10v9UkGnnC3SSLPzR+FxIGG1cIQPt5lpjRSaNuE+hrmTymS33
-	aG3CQD58xEnc9Vvt7peuWHWR0ncHmNzNRe78Qqq5hr4R4pAIFmTeLLCQhuDBqAcePFwoFAIUoz0
-	LWRUv3A5o2/bttzbYLf8mZpO3KwbDGr82r7u7IXGeVEJ06cHLc4F+Bkop6qExRfnIc9kP1mvIVq
-	hJbHu3DrMozl2/H7Bb+jBYEod4SR0uaWIjrX79r5kHLIM8bgILpi3yWjqSTcQwoeRiynS/hRWjB
-	magsXmWe5KAHzy2+jyzfZ3UfBPP7dMVyp65b8ThdOPgCjdsx5Z+bGn4syLj8nauKLNieCOtNba4
-	RSHydVl5IzZmwHM5XI+XJOzAuEoEWCxG7MP0UV8GCxkXBwVixIEfK9EXLHT3te63bmDV/gpl5UV
-	C5oWdqjOmxSNJ726NSjVBSUj5yMYCI1IqFRqPIoDJi9HSRAdumO5L2/w3aEOa5Ahr1nY+i0ZzOQ
-	4Dq8qQ77HdwIzUsCamy+E8PuqsVTkX6Exs8NayCEIyhABUTF5e4XD33GQx/hYy8roWLOYrpkHve
-	16jPFt2zM3sn0uMtlEqFl89RYaV+zOn3C0Lu/3J/lNmbgR3rFaNGcqos/Xs/Nmw=
-X-Received: by 2002:a17:903:3d0d:b0:2e9:73e0:2a6e with SMTP id d9443c01a7336-2f17a11b714mr193345ad.17.1796168560276;
-        Tue, 01 Dec 2026 15:42:40 -0800 (PST)
-Received: from google.com (60.89.247.35.bc.googleusercontent.com. [35.247.89.60])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0a34asm59539610a91.3.2026.12.01.15.42.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 15:42:39 -0800 (PST)
-Date: Tue, 1 Dec 2026 15:42:35 -0800
-From: Vipin Sharma <vipinsh@google.com>
-To: Aaron Lewis <aaronlewis@google.com>
-Cc: kvm@vger.kernel.org, alex@shazbot.org, dmatlack@google.com, 
-	jgg@nvidia.com
-Subject: Re: [PATCH 1/3] vfio/type1: Skip reserved PFNs in vpfn_pages()
-Message-ID: <20261130214104.GA2554154.vipinsh@google.com>
-References: <20261119185659.889654-1-aaronlewis@google.com>
- <20261119185659.889654-2-aaronlewis@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYKoAESJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2411F00893;
+	Tue,  1 Dec 2026 23:43:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796168630;
+	bh=/JM4Hu60HnDz+1jEoW+iPyG452q2KfQMTpCrw8AYYFI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VYKoAESJRgj7nYXUQAOeeNqRxzjkTLCPZNVThK8pEaCwMb/ixjUiHihxl6qObcKz7
+	 t/KJy5pXq5m4QX+DxD/k07yawuktkeFFt+AdwgsRS4T0nyWkOGQa9dp5WAhMsVx1XC
+	 BJdP8zTLfNalBZXoYwPUMSK7y/DTmz+gCpq7neezJudr419U2OWNgsdABfXKGKw+lm
+	 d3s73juPIp9pqxES0FmoBPQIIagbkE8t2+BDq5nH9UjJbibOHKpl94QHTj+ZFH4ziW
+	 v0oPFCCMgD1NdVDu2jvpTlbopWTaNV4REane1DNW203XqiOvDAoGW0+C6ZPMpntHI0
+	 4qbTJFc8r3f6w==
+Message-ID: <sashiko-outbox-244430@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 13/16] perf record: Filter runtime hypervisor data
+ mmaps with BPF for --host-ip
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>
+Cc: linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, bpf@vger.kernel.org
+In-Reply-To: <20261201232116.1988791-14-irogers@google.com>
+References: <20261201232116.1988791-1-irogers@google.com>
+ <20261201232116.1988791-14-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 23:43:50 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -96,35 +60,75 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119185659.889654-2-aaronlewis@google.com>
 
-On Thu, Nov 19, 2026 at 06:56:57PM +0000, Aaron Lewis wrote:
-> vpfn_pages() is used by vfio_pin_pages_remote() and
-> vfio_unpin_pages_remote() to count how many pages in an IOVA range are
-> already accounted in dma->locked_vm via external page pinning.
-> 
-> However, while vfio_pin_page_external() and
-> vfio_iommu_unmap_unpin_reaccount() skip invalid and reserved PFNs when
-> accounting dma->locked_vm, vpfn_pages() counts every entry in
-> dma->pfn_list indiscriminately. If a reserved PFN is externally pinned,
-> vpfn_pages() reports it as accounted in dma->locked_vm even though it
-> never was.
-> 
-> As a result, vfio_unpin_pages_remote() inflates locked_vm when it
-> unwinds a failed vfio_iommu_replay(). vfio_pin_pages_remote() would
-> under-account for the same reason, but today it only consults
-> vpfn_pages() for runs that start with a non-reserved PFN. A subsequent
-> patch removes that restriction and relies on vpfn_pages() being exact.
-> 
-> Check is_invalid_reserved_pfn() in vpfn_pages() so it only counts
-> externally pinned PFNs that were actually accounted.
-> 
-> Fixes: f6c84a52cc41 ("vfio/type1: optimize vfio_pin_pages_remote()")
-> Fixes: d10872050ffe ("vfio/type1: batch vfio_find_vpfn() in function vfio_unpin_pages_remote()")
-> Signed-off-by: Aaron Lewis <aaronlewis@google.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf bpf: direct field access in perf_kvm_mmap_filter() breaks
+  GEN_VMLINUX_H=3D1
+--
 
-Reviewed-by: Vipin Sharma <vipinsh@google.com>
+commit ee1db873881f238429396b011d3810e0ce79e595
+Author: Ian Rogers <irogers@google.com>
 
+perf record: Filter runtime hypervisor data mmaps with BPF for --host-ip
+
+This commit adds the kvm_mmap_filter BPF skeleton and attaches it via
+attr.mmap_bpf to filter runtime non-executable file-backed hypervisor
+mappings during perf record --host-ip.
+
+> diff --git a/tools/perf/util/bpf_skel/kvm_mmap_filter.bpf.c b/tools/perf/=
+util/bpf_skel/kvm_mmap_filter.bpf.c
+> new file mode 100644
+> index 0000000000000..3f089412fa594
+> --- /dev/null
+> +++ b/tools/perf/util/bpf_skel/kvm_mmap_filter.bpf.c
+> @@ -0,0 +1,79 @@
+
+[ ... ]
+
+> +SEC("perf_event")
+> +int perf_kvm_mmap_filter(void *ctx)
+> +{
+> +	struct bpf_perf_event_data_kern *kctx;
+> +	struct vm_area_struct *vma;
+> +	struct file *file;
+> +	struct inode *inode;
+> +	struct mm_struct *mm;
+> +	unsigned int nlink;
+> +	unsigned short mode;
+> +	__u32 tgid;
+> +
+> +	kctx =3D bpf_cast_to_kern_ctx(ctx);
+> +	if (!bpf_core_field_exists(kctx->vma))
+> +		return 0;
+> +
+> +	vma =3D kctx->vma;
+
+[ ... ]
+
+> +	mm =3D BPF_CORE_READ(vma, vm_mm);
+> +	if (mm && bpf_core_field_exists(mm->notifier_subscriptions) &&
+> +	    BPF_CORE_READ(mm, notifier_subscriptions) !=3D NULL) {
+> +		__u8 one =3D 1;
+> +
+> +		bpf_map_update_elem(&hypervisor_pids, &tgid, &one, BPF_ANY);
+> +		return 1;
+> +	}
+
+[Severity: Low]
+Does referencing kctx->vma and mm->notifier_subscriptions directly on
+struct bpf_perf_event_data_kern and struct mm_struct break builds with
+GEN_VMLINUX_H=3D1?
+
+When GEN_VMLINUX_H=3D1 is set, tools/perf/bpf_skel.mak generates vmlinux.h
+from the host kernel BTF instead of using the bundled header.  If that BTF
+comes from a kernel predating bpf_perf_event_data_kern::vma or built
+without CONFIG_MMU_NOTIFIER, the fields do not exist on the static struct
+types and clang fails at compile time despite the bpf_core_field_exists()
+guards.  Defining local ___new CO-RE struct flavors (such as
+struct bpf_perf_event_data_kern___new and struct mm_struct___new) avoids
+relying on the generated vmlinux.h definitions.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201232116.1988=
+791-1-irogers@google.com?part=3D13
