@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167304;
-	b=La4q8P7mxSPtuR6kTSvAqPkrYJwJL0qJQ9kwRR/mBCH6dCalYqBveBMRDOpnuPqNEYFK
-	 ewb8NR12MX7pM9TJ3Cao2qbV5abmcxDoUaR8SvcqXv0UrUREiiBH+1r2u7nDSy9IUNiey
-	 J9pJBqPGiMazDOvTCdf63iZ+JVwXQgJ7qN/RJFo1VA0PMfSCTkeoRDn55atBfGHM+PoIh
-	 n8GNXwZNcGEZ+Q9I+S+r/Jm7RW5bJoPH0AI2AIFlTBnvToSY9bVAheGOP+qjytupde6FT
-	 gyb7ra7OFTUGGuwGHpxfX+vOvskqldBBkFTQdzbeL3WQSQaNdw2Fs2M9GySF69G/pvQ==
+	t=1796167306;
+	b=Na9tzHPm17L/i//IyiWRnALjHx++qTsM3QuS1EWGWSqmP1AWlCxXfdA0IswlQaki27u3
+	 bLb6NPmaWce5mTjmrJ9/4g5NlpxQ2c6sb3f7HuN0yPF9tHqMmyYUr+8Kshdsf7ea34D2Y
+	 xGYMt9BuJsyo2/GisNaDeodpIlDiqQPujcGA+mx9nRUAFBmuxi3t32qqWtkDYsJWmy8wE
+	 kHgqMbu5qCjOPGccg5b4O5VUQ1FivlgFUCKs1A/PsV2I0zS2e40BYtTVi4j5DxufvgAGT
+	 NeYyWHAI7db1o0FVYhxIYHY8sauE3FnphvP5IawV3KWYW8kR38uyAm5OG4XSGZayiXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167306;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=nuO/6i4yKwSRAr6Lr/3Ig9p9A8/HbkfIm+sWSKS/dAQ=;
-	b=0A8aNBwCaNoQjRwhy81XLZVZ02U13ia+iqPxe3xnhTC5OLNBShsTdWTNI+3Hfa7mN2EF
-	 tuM3xSSmxugMYUq0tc8VELaO8JLBOpZkkWB1bWPlgwtuM6LP0VUmq9guZQJH70qe7ADwq
-	 jk13WSK/WQl0AYZIXp7ES2ksE7DSvpwClihU9doquoS1HShY04e/M9nTGdtveatQqXuPb
-	 PCmF65GC1Pm3LaXEgsp7ZMPAG4sWsxiwUL+lr6Iht+2vgt9BLH6Br3t5swH+X2Y7fV9ae
-	 EIlsOb38IKCTewzVYq6UNItKAYOoR2ejxPlUXQnl1nfx2WDFXrJcJn1/1vUtjRPKkRg==
+	bh=1P1oEwqDxOE5FV+poKZh/5bs+uXS9l4cOb6IrdC4r80=;
+	b=JZMhHGGpg6P/wGAKBUu6Pf8sbZWhVOMc6NKkons7tU4F54TgPv5dBt6svOqp3nZOSaJm
+	 aBhCjLNFMoxnSkWyjQdpmChd9gGJ3kftgKXfC3/l/3WksGt8wb/TDueedSLWknMuMWNAo
+	 vs5tKHP8drbHxExfU4p4R4fNE8ssJdleuBUxcDlPfFp6AKehRGFBpY5jzw0KHUySbdl4S
+	 uWy8E6+xe2H0AH/UhGU3vX96AtJUKoQ4bNf8P4wGIHrcNRghQinsXxZtZdfB4o4RJmmpc
+	 0rxQ5M6TLtXkOT/Q1/RO6uqdi8kxLV211gnOF72ioVL+xaG25j6qWSmj+6xyfVs439A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mZGuZXFs;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UdIBiwBk;
 	arc=none smtp.remote-ip=74.125.82.198
 Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2922560A3801
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 23:21:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2922560A3801
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 646A560A3801
+	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 23:21:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 646A560A3801
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mZGuZXFs
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-384c78aa0dbso15111299eec.0
-        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 15:21:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UdIBiwBk
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so10062260eec.0
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 15:21:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796167303; x=1796772103; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796167306; x=1796772106; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nuO/6i4yKwSRAr6Lr/3Ig9p9A8/HbkfIm+sWSKS/dAQ=;
-        b=mZGuZXFsnLlzK+i3HZkJwVZgdi06vTcjb4/XlswdoGXTHtLalycw4sws1FmP5OMt60
-         9bV7Inp4LPPlqM/gD+quvAbz23JvH2yf9fcnPvY+psf+erWfpsYG5a0jTXHxguM2MP/c
-         2wB6mmmfyuYUjC+aO7XzOYUb7qEXSPg4hXaXxCgIZ3p5m23TnxU6COfIviPXot348vIK
-         i3DRElyRcM6pr43PObF+EWKlhkNAWNeNU5eGmdZv1xC3dtPob/PJ1psx9rPDPioJpcbF
-         ixhc3pIMiXRwlotC5SZAoQAHU/bWUCfuhIsF3xRJbnZhQIINXADR5x8EbOPkgqOVbwFK
-         SElQ==
+        bh=1P1oEwqDxOE5FV+poKZh/5bs+uXS9l4cOb6IrdC4r80=;
+        b=UdIBiwBkpfiSOwZe6t/cMactTlCq74t1TyNVGnWZh1QqtcyzKoKWbYnS7OGTGtW4V8
+         nbwO0V6lkeMU5pFG9kwdqbaaRfwT2iV1KfHiTl9IfX8+kcUJfPQA/PvYf5juFTr8jgMY
+         9Tu1YKs4FjJ8uldU1TqP9FiDPRsUAXkQme6sCw/tf5qhO4eGindpJjDoF+qPshrlS+IL
+         Ceb84OF757aWsMa89VNLuNvkN1TCdD1VgYAAqnwlfFIn1EknGfgPNg+GPudvfGHYofIy
+         jszm9VU+Dvj9nEiQmntU/0YNrVAlAH7alvGzxbAO6mGs8LxlLiteVJz7kgVSofFthekB
+         Yt+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796167303; x=1796772103;
+        d=1e100.net; s=20260707; t=1796167306; x=1796772106;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nuO/6i4yKwSRAr6Lr/3Ig9p9A8/HbkfIm+sWSKS/dAQ=;
-        b=dODKjKY0sa4oBbS5mV8aHQgJ3grJ+vBDnxj4xHJhFb7PqFHTCy/6WnrUORSs1GHPW6
-         o6wyllZTLkWVbESCkkona89dtofRBuPek1NERM8olSrAOqVdyDUxKX8DXr89NqCE9IA4
-         4bWszJ5DPS6dHLd7In49jNhVAe3dvcfNNxKc5NLVlNmdxu7+yPd9cfSsPwx2Wqsrhwmk
-         tAY41lomctj65b3xY9t4ZkILIebvT4mxZJmmMaHhVG/LWX1afRIgvqAuoTWN02L6o/it
-         qL2xAzfc2s+WWj61HmexlzC96QKoika5bgQxq+9QB78wUHI4X/iMIYOQChvjYwJJghnI
-         YYJA==
-X-Forwarded-Encrypted: i=1; AL+hErF8IwQ6HyyKKezcE49p4ZNpqLJ+V8f6k/RnSb+2elNc1pX5JaM3CbdULOzw58J4hqkmGGU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8bBSiYHs0xLPxGDMwPH1duwoihD+qVEZ7i0YhDB5eipvSqRY12
-	3yb0SODMF2dfSUWDEw7soexZ3IDXe/lCUsWP9NgPpb6iQVxHZOohxcJG35NLwaTnrYvx9EhNko8
-	UugP48EmeBw==
-X-Received: from dycmv2.prod.google.com ([2002:a05:693c:2802:b0:386:b5d2:c426])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:a986:b0:386:c6e4:5732
- with SMTP id 5a478bee46e88-386c6e458eamr31183268eec.3.1796167302918; Tue, 01
- Dec 2026 15:21:42 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:21:07 -0800
+        bh=1P1oEwqDxOE5FV+poKZh/5bs+uXS9l4cOb6IrdC4r80=;
+        b=bv9bUBmKH6N/z4OHQcaM2vYMksdJ3FhLiAG433fqTSt79s8bKoy+WG5SFhz6sMTEyk
+         1NaiLBdwU8Pp266djp7HmLHp5BPPk3NqD81K7RSYzOs9YI9aMPUWbJ+MpbZOfffHKfdc
+         embc8h4tVoSC3xZYDPfKDgxTkBsA6lIgWmb81JMJ8RZv7lEBejnwP4NLw6qm4JsbWR4Z
+         2eSjaiBdSIWHn250b6XoKi5hBciMVDHZ38ONe/CjBbGu+6JBhOSPwfg/ybwyFYO94ii2
+         yH7DhTR6JwQGzi7s3LEsLWsLUJJM2DSFPi+/IXYm/Gmm3tYmTQoSSpJw7b/+hlg4bame
+         fkLQ==
+X-Forwarded-Encrypted: i=1; AL+hErF9CPeArst/+vklIJeJqW5DBCif9DASsutJb070Mx4zSVcAFHVyDvxzLp6+sMbbLp4M6f8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z883vehux3q4NAY7pp2rRmZW8PitWi4qFbQQIV/5FAMADUKzRTF
+	JgEBMPloPCcxghpDN37YXGYiR9p0Slh9Y2T6a2QO7DYbYfnZR5qbxVdo8ziw++W5Kj8EP05xPpw
+	HDiaiTx2eug==
+X-Received: from dybkz3.prod.google.com ([2002:a05:7301:1a03:b0:358:2c8e:30e3])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:4d11:b0:386:c666:ec45
+ with SMTP id 5a478bee46e88-386c666eeb2mr21051696eec.12.1796167305173; Tue, 01
+ Dec 2026 15:21:45 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:21:08 -0800
 In-Reply-To: <20261201232116.1988791-1-irogers@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201232116.1988791-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261201232116.1988791-8-irogers@google.com>
-Subject: [RFC PATCH 07/16] KVM: loongarch: Implement kvm_arch_vcpu_get_ip_gpa()
+Message-ID: <20261201232116.1988791-9-irogers@google.com>
+Subject: [RFC PATCH 08/16] tools headers UAPI: Sync linux/perf_event.h with
+ the kernel sources
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -92,145 +93,47 @@ Cc: Marc Zyngier <maz@kernel.org>, Alexei Starovoitov <ast@kernel.org>, linux-pe
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Implement kvm_arch_vcpu_get_ip_gpa() on LoongArch so PERF_SAMPLE_HOST_IP
-translates the guest PC to a guest physical address using non-faulting
-guest memory reads.
-
-Handle direct-addressing mode, DMWIN0/DMWIN1 instruction fetch windows,
-and PWCTL0/PWCTL1 multi-level page-table walks (up to 4 levels plus huge
-pages) with execute and PLV/RPLV permission checks using
-kvm_vcpu_read_guest_nofault().
+Copy the PERF_SAMPLE_HOST_IP and attr.mmap_bpf additions from
+include/uapi/linux/perf_event.h to tools/include/uapi/linux/perf_event.h.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- arch/loongarch/kvm/vcpu.c | 104 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 104 insertions(+)
+ tools/include/uapi/linux/perf_event.h | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/arch/loongarch/kvm/vcpu.c b/arch/loongarch/kvm/vcpu.c
-index 76afd386abd2..32985380a636 100644
---- a/arch/loongarch/kvm/vcpu.c
-+++ b/arch/loongarch/kvm/vcpu.c
-@@ -4,9 +4,12 @@
-  */
+diff --git a/tools/include/uapi/linux/perf_event.h b/tools/include/uapi/linux/perf_event.h
+index c49fc76292f7..146df3041c31 100644
+--- a/tools/include/uapi/linux/perf_event.h
++++ b/tools/include/uapi/linux/perf_event.h
+@@ -165,8 +165,9 @@ enum perf_event_sample_format {
+ 	PERF_SAMPLE_DATA_PAGE_SIZE		= 1U << 22,
+ 	PERF_SAMPLE_CODE_PAGE_SIZE		= 1U << 23,
+ 	PERF_SAMPLE_WEIGHT_STRUCT		= 1U << 24,
++	PERF_SAMPLE_HOST_IP			= 1U << 25,
  
- #include <linux/kvm_host.h>
-+#include <asm/addrspace.h>
- #include <asm/fpu.h>
-+#include <asm/kvm_csr.h>
- #include <asm/lbt.h>
- #include <asm/loongarch.h>
-+#include <asm/pgtable-bits.h>
- #include <asm/setup.h>
- #include <asm/time.h>
- #include <asm/timex.h>
-@@ -396,6 +399,107 @@ unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *vcpu)
- 	return vcpu->arch.pc;
- }
+-	PERF_SAMPLE_MAX = 1U << 25,		/* non-ABI */
++	PERF_SAMPLE_MAX = 1U << 26,		/* non-ABI */
+ };
  
-+static bool kvm_loongarch_pte_exec_allowed(u64 entry, unsigned long plv)
-+{
-+	unsigned long entry_plv = (entry & _PAGE_PLV) >> _PAGE_PLV_SHIFT;
-+
-+	if (!(entry & _PAGE_VALID) || (entry & _PAGE_NO_EXEC))
-+		return false;
-+	if (plv > entry_plv)
-+		return false;
-+	if ((entry & _PAGE_RPLV) && plv != entry_plv)
-+		return false;
-+	return true;
-+}
-+
-+gpa_t kvm_arch_vcpu_get_ip_gpa(struct kvm_vcpu *vcpu)
-+{
-+	unsigned long gva = vcpu->arch.pc;
-+	unsigned long crmd, plv, dmw0, dmw1, pgd, pwctl0, pwctl1;
-+	struct {
-+		unsigned int base;
-+		unsigned int width;
-+	} dirs[4];
-+	unsigned int ptbase, ptwidth;
-+	u64 entry;
-+	gpa_t table_gpa;
-+	int i;
-+
-+	preempt_disable();
-+	crmd = read_gcsr_crmd();
-+	dmw0 = read_gcsr_directwin0();
-+	dmw1 = read_gcsr_directwin1();
-+	pgd = (gva & BIT_ULL(63)) ? read_gcsr_pgdh() : read_gcsr_pgdl();
-+	pwctl0 = read_gcsr_pwctl0();
-+	pwctl1 = read_gcsr_pwctl1();
-+	preempt_enable();
-+
-+	if ((crmd & CSR_CRMD_DA) && !(crmd & CSR_CRMD_PG))
-+		return gva & TO_PHYS_MASK;
-+
-+	if (!(crmd & CSR_CRMD_PG))
-+		return INVALID_GPA;
-+
-+	plv = crmd & CSR_CRMD_PLV;
-+	if (((dmw0 & BIT(plv)) && ((dmw0 ^ gva) >> 60) == 0) ||
-+	    ((dmw1 & BIT(plv)) && ((dmw1 ^ gva) >> 60) == 0))
-+		return gva & TO_PHYS_MASK;
-+
-+	dirs[0].base = (pwctl1 >> CSR_PWCTL1_DIR3BASE_SHIFT) & 0x3f;
-+	dirs[0].width = (pwctl1 >> CSR_PWCTL1_DIR3WIDTH_SHIFT) & 0x1f;
-+	dirs[1].base = (pwctl1 >> CSR_PWCTL1_DIR2BASE_SHIFT) & 0x3f;
-+	dirs[1].width = (pwctl1 >> CSR_PWCTL1_DIR2WIDTH_SHIFT) & 0x1f;
-+	dirs[2].base = (pwctl0 >> CSR_PWCTL0_DIR1BASE_SHIFT) & 0x1f;
-+	dirs[2].width = (pwctl0 >> CSR_PWCTL0_DIR1WIDTH_SHIFT) & 0x1f;
-+	dirs[3].base = (pwctl0 >> CSR_PWCTL0_DIR0BASE_SHIFT) & 0x1f;
-+	dirs[3].width = (pwctl0 >> CSR_PWCTL0_DIR0WIDTH_SHIFT) & 0x1f;
-+	ptbase = (pwctl0 >> CSR_PWCTL0_PTBASE_SHIFT) & 0x1f;
-+	ptwidth = (pwctl0 >> CSR_PWCTL0_PTWIDTH_SHIFT) & 0x1f;
-+
-+	if (ptbase < 12 || ptbase > 16 || !ptwidth || ptbase + ptwidth > 48)
-+		return INVALID_GPA;
-+
-+	table_gpa = pgd & GENMASK_ULL(47, 12);
-+	for (i = 0; i < ARRAY_SIZE(dirs); i++) {
-+		unsigned long idx;
-+
-+		if (!dirs[i].width)
-+			continue;
-+		if (dirs[i].base < ptbase + ptwidth ||
-+		    dirs[i].base + dirs[i].width > 63)
-+			return INVALID_GPA;
-+
-+		idx = (gva >> dirs[i].base) & ((1UL << dirs[i].width) - 1);
-+		if (kvm_vcpu_read_guest_nofault(vcpu,
-+						table_gpa + idx * sizeof(u64),
-+						&entry, sizeof(entry)))
-+			return INVALID_GPA;
-+
-+		if (entry & _PAGE_HUGE) {
-+			if (dirs[i].base >= 48 ||
-+			    !kvm_loongarch_pte_exec_allowed(entry, plv))
-+				return INVALID_GPA;
-+			return (entry & GENMASK_ULL(47, dirs[i].base)) |
-+			       (gva & GENMASK_ULL(dirs[i].base - 1, 0));
-+		}
-+
-+		table_gpa = entry & GENMASK_ULL(47, 12);
-+	}
-+
-+	if (kvm_vcpu_read_guest_nofault(vcpu,
-+					table_gpa +
-+					(((gva >> ptbase) & ((1UL << ptwidth) - 1)) *
-+					 sizeof(u64)),
-+					&entry, sizeof(entry)))
-+		return INVALID_GPA;
-+
-+	if (!kvm_loongarch_pte_exec_allowed(entry, plv))
-+		return INVALID_GPA;
-+
-+	return (entry & GENMASK_ULL(47, ptbase)) |
-+	       (gva & GENMASK_ULL(ptbase - 1, 0));
-+}
-+
- /*
-  * Returns true if a Performance Monitoring Interrupt (PMI), a.k.a. perf event,
-  * arrived in guest context.  For LoongArch64, if PMU is not passthrough to VM,
+ #define PERF_SAMPLE_WEIGHT_TYPE	(PERF_SAMPLE_WEIGHT | PERF_SAMPLE_WEIGHT_STRUCT)
+@@ -468,7 +469,8 @@ struct perf_event_attr {
+ 				sigtrap        :  1, /* send synchronous SIGTRAP on event */
+ 				defer_callchain:  1, /* request PERF_RECORD_CALLCHAIN_DEFERRED records */
+ 				defer_output   :  1, /* output PERF_RECORD_CALLCHAIN_DEFERRED records */
+-				__reserved_1   : 24;
++				mmap_bpf       :  1, /* filter mmap_data events with BPF prog */
++				__reserved_1   : 23;
+ 
+ 	union {
+ 		__u32		wakeup_events;	  /* wake up every n events */
+@@ -1093,6 +1095,7 @@ enum perf_event_type {
+ 	 *	{ u64			cgroup;} && PERF_SAMPLE_CGROUP
+ 	 *	{ u64			data_page_size;} && PERF_SAMPLE_DATA_PAGE_SIZE
+ 	 *	{ u64			code_page_size;} && PERF_SAMPLE_CODE_PAGE_SIZE
++	 *	{ u64			host_ip;} && PERF_SAMPLE_HOST_IP
+ 	 *	{ u64			size;
+ 	 *	  char			data[size]; } && PERF_SAMPLE_AUX
+ 	 * };
 -- 
 2.56.1.915.g69d5ec7298-goog
 
