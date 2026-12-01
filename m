@@ -1,91 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796162371;
-	b=a4A1Hr5n9uWvYvDqM6xQxv0r7uTYYNEWH79n/c773D6TCZuDMLOOR5sIp6Lv8VuhO9+h
-	 HdNXyI6SUtFBXX2VYWtcmi+wJh78zI4qTeVxw6TPF8f/04nHLaJEJ3znUGmukEn74r4yO
-	 2bH7Ly6fDJIEp8DvSb7asJ/PZg0dH+lB0L+w0jtWecnS6oj1oT0ahkyBnYOrXww/aU3SM
-	 mgraCTpAWVT8zcAXr+0nLgbIDxlw5Dty+UvUWq5INu8fD0y1QeMKM97nWWh961LstOUxr
-	 WAEA3TD7Gn9sqg7Q5xZF4VV0m7eiHoKvmRDQQt2SnXcH/nmJaw/qsUs3z+2cGf3zkFg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796162371;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=panrMafn8Cdg8SFonq9CP0iEUKfmuidHV3kDI73UxNU=;
-	b=fJPy+zqJGMLYkmhphTapLp0pgBgbRzEw+rxSzVoUR7bOUutcpHgkgsNWJxzPBzhP2H4k
-	 iG+PMG6kH5klylPTJvAnTeR0B1efk+FrWRpvIIVAB31vxzR1x+ivTU1Z/7Xr46zj8qaRR
-	 XMNoMk5r56X57jJUWURcS9twsQKU47csAyNvm2Ec/Mg0LIBlMfSdW/MEY/0XYknupc2Wg
-	 vb1emjBPiEkCdgM3u5GdS1PsHa0FUIEs0nGpmNryTBZHjOTJE21Z6hNf3dohAAd5JYQm3
-	 h+o7K55vPG12aImjSdLz3TdhSJU89rTxsUQqGEqcuRQAMYFmFolGLTK/Ni8YvNqdmDQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="Apy98OV/";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4764D606A320
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 21:59:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4764D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796162600;
+	b=GzZQvmaTtmRRRF5ihxz6OBiN1e0fKQU5AuTx/Kx4l0rkmv9FeZwQKK1KFyJGAAsw9Y3b
+	 mm2m/6xxvwG30wwWDJcIIqwiJAftg1fkpTgtEn+SuiJ11IwZZmVwPUTkEtEl74OMXotpH
+	 zBs9pGWh/cr8IQucGB5H91lykYX5ii3Vw0mn3ZfTbmi3Q0ARuA+6US7GVRZi9Tb0BQrOE
+	 5OKsM2QdPhV1DaibP20si/UcT27w587lLTYnDOumqZfkexmAYCpGGtumv+K3/Zpl3NFNG
+	 LEUbxa/6Ig4/Y+U9PpLBCX1X+8Q1e048E8OZxDYDoF20kgJJ3Ow2EUk6uO0ktNgvwqw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796162600;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Io88TzVN9H4dsossMw0fVJIniv90yDCCDkxrfrT/hvY=;
+	b=jcl7EJZRHethOq/4qQe5p/VjzhvRpkfxg/Rs+Lcqqa5Qw6EGE6/mRO46r6i5TxU9WQdT
+	 RUjnnkdpjmu7HHlsA4bRu/NjXS/hq3WItW+M1rLJSqhs7Gyro1EuY8aiviV3Crv3hseVm
+	 90DVVf5tlN3lh/uEK5rgPgwl7XJws/qzRG22Ieiozr5bhAIr/rFg868OxfdoHiKd2BsYx
+	 esJ1y1x4RqeRieTJwi7PVb1NOomiLmeh7xaRj2prAXv2yZmDU20hhAQe30w9YCztfWBZ3
+	 awWOEbN4of2BPPqLNadGsVqeJj/jiEmOPEa/Hrjy0uPLSe896C6Mx7Vf/g/rgdesuXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NXB9SCXM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.43
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012043.outbound.protection.outlook.com [52.101.43.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0236E606A31A;
+	Tue,  1 Dec 2026 22:03:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0236E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Apy98OV/
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3FF6A152B;
-	Tue,  1 Dec 2026 13:59:20 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 727C23F632;
-	Tue,  1 Dec 2026 13:59:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796162363; bh=fyoT/5IBRGQI5VKcqvjQ83Snu+IC6epu+eSswu8SPSI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Apy98OV/awz34IEqqtTvRnavbEKAb8UCSDvx1JUcZvAnGF8Zkhq6RNchtD6IrOnvF
-	 isBkwVpwf5wSHjHtSrmvNSJa8IiyRIc/Ncq5K2ZQ9E0mzQiaUQqOz+n66FdJTiwn6C
-	 oaCQ9HHUCKs4//Y6IxXs+X9K7F49o6DjxgbCi+lU=
-Date: Tue, 1 Dec 2026 21:59:13 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, Yeoreum Yun <yeoreum.yun@arm.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org,
-	kvm@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct
- map 1G page support
-Message-ID: <aw9DMRzXjaJmTGQQ@e129823.arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
- <20261201-dummy_ptxp3-v4-12-9dec1da6a49a@arm.com>
- <sashiko-outbox-243896@kernel.org>
- <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NXB9SCXM
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FMF0azDzRRp39DtN8x8liiQbnCKDaH1095WfnjK7etq3umrugzspxOZ9L8D/kxjuq2e7kjiI88zKX5uAMQ2QCYsserhhol7G6L+0xkUocV4BQ9RhVZTrazZcyvMcenh7zda46nBFQXlaYi0XNih94Q+BLYZNVq2ZCOjNc+BwzspEUyxnwW7kuPZol0dNW2TBHUIplJ1mvemCXMpata8HwGk3j0t53zvehqa3Bq4adaxkjaiGmQtxeI0gWNa+KbxdtNFQn0JseoqO/IvMumvfgSRqaP1mN/GnfDcmWjVP0hBstmkN+0/BHqIE4tzBCsYsc4FrCZgMn5x/1OiFxxBRRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Io88TzVN9H4dsossMw0fVJIniv90yDCCDkxrfrT/hvY=;
+ b=yL9xV3Wq4l8RC6ITIKl15ywA7HGjNVlUMhe8Vhuu1aJFr8JfUjMgZHP3amkVZzTsV/2bT3UozHbrM3rCtbksoLLIyOeybCoyBDm7/f3v3WB7gE/07q5sEuuJ7xK9ktqgHNsobiAkEAK+2A+4cG49tLNw68hWpNErAzNIj8VEZqRZ/l2S/WxR6sSrJMGCuY7yXMg/6pyMdWPM/iMBc2NzNG6x1oE4QzlLE6QiYX0Vi+OyII7OB49HgpF8n4ZWYIUvke7HatK7reFE6dbpGG0AEqUDIfXi+qLbsYa7n2C2CDMXz4No0A4jWLFkJ90/rEjI5f6OOt/rVGy/2BpBACv8zA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Io88TzVN9H4dsossMw0fVJIniv90yDCCDkxrfrT/hvY=;
+ b=NXB9SCXMq8CH/UHNq+1hTVe6BF0+IugXySwSr6wYaOHn14UXsV+YIMrHl0jb9F4/uq+0gGlFxYZbMf0J9WMKT7KQtUabAS+qA4Bcvn0M5Imek32XC48l4sjh2bH8PW/nfya7Xs2ZprynxS1B9RJ3pE9bFsjjjx1J9q8EpNCyGAw=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DM4PR12MB5389.namprd12.prod.outlook.com (2603:10b6:5:39e::8) by
+ DM6PR12MB4329.namprd12.prod.outlook.com (2603:10b6:5:211::9) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.13; Tue, 1 Dec 2026 22:03:17 +0000
+Received: from DM4PR12MB5389.namprd12.prod.outlook.com
+ ([fe80::1f4e:98f9:2c94:8e4e]) by DM4PR12MB5389.namprd12.prod.outlook.com
+ ([fe80::1f4e:98f9:2c94:8e4e%7]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 22:03:17 +0000
+Message-ID: <9f534fa9-f1c0-4111-b8ca-082e7f62c4fa@amd.com>
+Date: Tue, 1 Dec 2026 14:03:14 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] vfio/pds: Release migration files on allocation failure
+To: Alex Williamson <alex@shazbot.org>, Zhu Jun <zhujun2@cmss.chinamobile.com>
+Cc: brett.creeley@amd.com, jgg@ziepe.ca, yishaih@nvidia.com,
+ skolothumtho@nvidia.com, kevin.tian@intel.com, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261112023101.118174-1-zhujun2@cmss.chinamobile.com>
+ <20261201141919.0ea34e1b@shazbot.org>
+Content-Language: en-US
+From: "Creeley, Brett" <bcreeley@amd.com>
+In-Reply-To: <20261201141919.0ea34e1b@shazbot.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR03CA0338.namprd03.prod.outlook.com
+ (2603:10b6:a03:39c::13) To DM4PR12MB5389.namprd12.prod.outlook.com
+ (2603:10b6:5:39e::8)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -95,117 +97,141 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR12MB5389:EE_|DM6PR12MB4329:EE_
+X-MS-Office365-Filtering-Correlation-Id: 69a9415b-fbbf-4a1a-1a22-08df4ff6e711
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|376014|1800799024|23010399003|4143699003|22082099003|18002099003|11063799006|10067099003|56012099006|261026140227099003|261028144727099003|261026121527099003|261102123227099003|261021121427099003|261021123027099003|261022105027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	SkIAP3ONVkX9Pz46hwL8+i3GESvdTdIqGMLUNV2doneSnPuwmaY4h/nOxNrqFlhxRk+3UWzHMxCQsPFbGJBqta0EFwvkANQcguflIonFzdq6wuPbVEu3NBRTwJ3O+x6okqhYgb5y/qZiX5B7rkNjZGP01ngx90+46QR+jd36Zd3XShtPvfuUZ7iiIas5ODrdh9gs/7k/MRiJDYbq9lL2bs0QmxPi4EQVVnA1aCrJcK1trbM1UWGDlxzv/hBEFZIUEih+Z6uCu1um+LBScI6aKh552AJ6qV13dWa6AGYnU2CJAm7xeXanc7XjJHQyw/GYnG3gjPIqmlZbBdiF6xXrjTSJm5F/goPRV0FD2mrE6lbPmBSsKl9MnEfIfJupIa86f4pQWD2461ViSEwhLoGzKowEXWJOAnCM88787KF+dAg/GVS7DZo80Nhvm49NRNHEwbWQU7DWQXj5UceLnftEWBx4oBs8mJghalIJz0WGjqcWdj4QVKhyQIGLUH/+YFYXWSulaQhtZd34qmzHxv6tbLGlS1y7Rp+nZlyn/fzCES7EgfHSRQ5x4Zt/iLpUGwCqINp6v4d/6l3kHxVYVAP9NM3r2pk7g3vDXN8xj4nKP2sHfchUe2pa1jybZXjpPrNURTLUz5bocQ1hnyrw4lXhzEPkFr+poBNzcmaXq3/SIzU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5389.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(4143699003)(22082099003)(18002099003)(11063799006)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?M3ViWkZ1dHc1eGRrU2tHazVyZ2dTNHZmNXM2M0tyK3FWTWo5QUdRMlpZRnJP?=
+ =?utf-8?B?RkN2OFFzSG9UdFRPMGNJWUxrc0RjMkwxOHFnQVNkUHpWckQ5ai9WUEhyWGpL?=
+ =?utf-8?B?NlBPdVF5bFVhVG0zRUtiNUZuRHA0QWNYQWxjSVlBanQzRkR5RGswUFcrK0V3?=
+ =?utf-8?B?WVhrUzVkcGVSdkVEVktoUWpzWEhDVmNxdU1XMy9yaGFweHlUaVc5T0dvUU9t?=
+ =?utf-8?B?TERRamsxOFZEY1AwZHBnQkFZYkRKZmljOGpxMDhXYjlJQXprOFhBTDRUQnov?=
+ =?utf-8?B?VkY2aVRJWGZtVDVodGFmNW5UeHhMaS9oenVaOEtTLzhmVGhlWUlIQ0pEc0lT?=
+ =?utf-8?B?MEVvZlJSb0VGQzlzM3FrY0JKSG9lVTBNeFZrZmcxejNZZFlSUnNUQUJ0N0Y5?=
+ =?utf-8?B?WWNaeG56SCsvS3ZlV3V6SEUxcEUzUHlzU1ZIU1BUR0pvbVdvMytoWW4yc2tM?=
+ =?utf-8?B?cjhFSnY3bk1hU2syRTdEY1RicDdtNFZXZFdpVXhPRVpPUGRLdzZYVWxrTEFK?=
+ =?utf-8?B?UElYLy9WYzErVHNtbmkxUlBGTndFaitOeFdibG9WNktqYlpOZkZxSW9QcWZF?=
+ =?utf-8?B?SHpoZmJ1bDBXT0E4UEhSNENZMDZPd3haVEhpNEZlNHRiMXo3cHNlRFVLeGhR?=
+ =?utf-8?B?TlZDb3piRi90OFdxZ0c5Q2pmSFNBTXpkVXlRSEZoRzFUMTF3RUlpTFVYMy93?=
+ =?utf-8?B?bFZpYjJMbno5VDlwcytaYzRQWW5PUjNDOVRXNE8xNTVMaXpWNzVSYXMrNitv?=
+ =?utf-8?B?a3NwY28yL3JiTm1CMmRYSTZRVVFIa3NkWEQrVEJjSk9zOTVBQ2l6cER6M2Nm?=
+ =?utf-8?B?VkZ6RkVoWGQ3TVpLays5OFB3U3FWUGpEQmZvQ3p5cHM3VFpiZDA2RWxIMTRv?=
+ =?utf-8?B?L3Zac0NJOUZsQUJ6K3JwQWdBU09SOG52WStLbFhrRWE0RGdadTl5TjU2UGxq?=
+ =?utf-8?B?VnAzbm8yS0RDaHNPcjF3eHk2c3dXRXdzbkg5S05JaXFCSnBGajZ2b1VXVkIx?=
+ =?utf-8?B?Nm9wdzBybXU1aWY1RDFIcHJOSTdiWmZ6b05kdUR1MkdodHU5ck8vS2tDeVNj?=
+ =?utf-8?B?TkRES0VhZnRoR2kxaUZXNk14WXV5TE5KQ2EvSHh1b0kyN1owMFl0YTdyZlpj?=
+ =?utf-8?B?NithTnZ3OTQ1MkhuN05ic1dBMndMWjNyM0JFTnNEY3JrcW1iblFKcG9jVURk?=
+ =?utf-8?B?ZkxPUndoMFVzcTR6bU1iWEtsejZCUmQ2ZW52b3ViMUlkRFk0NkRSS0tOelNj?=
+ =?utf-8?B?NWZtT3B5dWRna1JYVmVINXhBZkN5QlRsMysyNWFlR20yQmljc3BtUWVjb0gz?=
+ =?utf-8?B?S2tHam42Wko0d1NCQUkwVjBYNnhZcDdpeXdSaG5IRmh0TkNTNS95b3NSSm5P?=
+ =?utf-8?B?WFU5YmNEK0RLVENXenlYUmlDMVk4b2M1N3BPYW85WnNlYU9xS3p1YjJiTlVS?=
+ =?utf-8?B?SGt5T0gzNTQ3NnMwOW96VG0rN0FqNTVJODh1ZG9SdUNLcG55SW1pNSsvRlJi?=
+ =?utf-8?B?Mk5sVVBOeE9tZHV1TktlaUthb3VNaG9ubzNFb0djckttamdVRmhvU0d2dEN0?=
+ =?utf-8?B?MW5rRE4xUS9LRjdxZVdyMTFkbm5LSjBtRjFsYXFuRnhKVlRDRG93eW1RbFla?=
+ =?utf-8?B?Uzk3UVkvQ1cvZmJtek9qUTI0b0VXODFLSi9zSExVb1hMMm5GSHNnVFB4VG12?=
+ =?utf-8?B?QVQvdkxOWjJhS1JtRkFibXl5d2ptSTZia2RnYW1FMVBSN3drYVF4OTR3eU4x?=
+ =?utf-8?B?QSs4MFEyM0hJbTA4RGpKWnJBcURmSE1sVE1iZHJJc0U1bXhHRzdFVHdHVHFs?=
+ =?utf-8?B?VFh6NE83a3hTRGJhK0lXTDNPemMwWUdNb3MzM2g0bzhGTGxkbm82d1E1R1Rk?=
+ =?utf-8?B?MnF1blZKMU1MR0dkTUNUQ3cyb01idGI3L1NtUmpRRStoQkRoc2ZMYlZ0TEVi?=
+ =?utf-8?B?enMxR3h2d1VVVElvQXNXK3ZuSStvQ25kMTQ2OVBmeWxnMit1SlVYakh4Z1hl?=
+ =?utf-8?B?bFpQUHBqaS90WVNxOGZJeFZXa3RIZlFDRzBTd3hzZGFFRXdLQUJtZUN5cy9k?=
+ =?utf-8?B?N0lqSFNaVEs3Nnh0WCtXSE45QklRVGFxczVPK0g0QUJBdzEyRjZEbXdpWklk?=
+ =?utf-8?B?YkdFWkdvMXpmU2ZFdjd1TSs0dDRDSVNyK3creUpKSldnMHVFWmxhM0habk15?=
+ =?utf-8?B?YWtRSndDSW9PY2U3akc5TUNCRUlvdGJsUVBBdUZ5Y1N3Ulo4VFJSR3A5ak9J?=
+ =?utf-8?B?ZWtDSXBZOFk4WlR3M3ZVQlVQVVl6b0IwNHJLS3B6bDVnOTVrdmU2b0lwblg2?=
+ =?utf-8?Q?T7BxdagR1+u1HikW8l?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 69a9415b-fbbf-4a1a-1a22-08df4ff6e711
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5389.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 22:03:16.9777
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: mSCwgGrhHnNHu5ZXy0OIekYWvh6ZVWTwhNgzmljsBti0EDCFAt1HJk39NFOf6nr4TYmCVmGpd16GV6W5uSa86Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4329
 
-On Tue, Dec 01, 2026 at 06:52:08PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/1/26 18:49, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [High] x86/mm: broken >1G fallback in populate_pud() with
-> >   direct_gbpages_enabled()
-> > --
-> > 
-> > commit e848aa5278a55a110f7b37832d4d11e02e068633
-> > Author: Dave Hansen <dave.hansen@linux.intel.com>
-> > 
-> > x86/mm: Introduce helper for checking direct map 1G page support
-> > 
-> > This commit introduces direct_gbpages_enabled() to check
-> > CONFIG_X86_DIRECT_GBPAGES, X86_FEATURE_GBPAGES, and direct_gbpages, and
-> > replaces existing direct_gbpages and feature checks with the new helper.
-> > 
-> > Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
-> > Link: [2] https://lore.kernel.org/all/20260902-dummy_ptxp3-v3-15-5d8f5b17c25c@arm.com/
-> > 
-> >> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-> >> index b1d5c5a0ffb41..f27811e6e00bd 100644
-> >> --- a/arch/x86/mm/pat/set_memory.c
-> >> +++ b/arch/x86/mm/pat/set_memory.c
-> > 
-> > [ ... ]
-> > 
-> >> @@ -1737,7 +1737,7 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
-> >>  	/*
-> >>  	 * Map everything starting from the Gb boundary, possibly with 1G pages
-> >>  	 */
-> >> -	while (boot_cpu_has(X86_FEATURE_GBPAGES) && end - start >= PUD_SIZE) {
-> >> +	while (direct_gbpages_enabled() && end - start >= PUD_SIZE) {
-> >>  		set_pud(pud, pud_mkhuge(pfn_pud(cpa->pfn,
-> >>  				   canon_pgprot(pud_pgprot))));
-> >>  
-> > 
-> > [Severity: High]
-> > Can this corrupt page tables in populate_pud() when direct_gbpages is 0
-> > (for example with nogbpages or debug_pagealloc=on) and a mapping spans
-> > more than PUD_SIZE past a 1G boundary, such as when
-> > kernel_map_pages_in_pgd() populates efi_mm.pgd?
-> > 
-> > When direct_gbpages_enabled() returns false, the 1G loop is skipped while
-> > end - start >= PUD_SIZE.  The trailing leftover block then resolves only a
-> > single pud_t entry and passes the entire remaining range to
-> > populate_pmd():
-> > 
-> > arch/x86/mm/pat/set_memory.c:populate_pud() {
-> > 	...
-> > 	/* Map trailing leftover */
-> > 	if (start < end) {
-> > 		long tmp;
-> > 
-> > 		pud = pud_offset(p4d, start);
-> > 		if (pud_none(*pud))
-> > 			if (alloc_pmd_page(pud))
-> > 				return -1;
-> > 
-> > 		tmp = populate_pmd(cpa, start, end, cpa->numpages - cur_pages,
-> > 				   pud, pgprot);
-> > 	...
-> > }
-> > 
-> > Because populate_pmd() never advances pud across PUD_SIZE boundaries,
-> > pmd_offset(pud, start) wraps pmd_index(start) modulo PTRS_PER_PMD within
-> > the first PUD's PMD page, overwriting earlier PMD entries and leaving
-> > subsequent PUD entries unmapped.  If the wrapped range also has a sub-2M
-> > tail, pmd_none(*pmd) sees the 2M leaf PMD installed earlier in that same
-> > PMD table and populate_pte() writes 4K PTEs directly into the mapped
-> > physical data page.
-> > 
-> 
-> @Dave is that safe our do we need some changes?
 
-With direct_gbpages_enabled(), specifying nogbpages can seem to expose an
-issue in populate_pud().
 
-However, this appears to be a pre-existing issue dating back to commit
-d367cef0a7f0 ("x86/mm/pat: Fix boot crash when 1GB pages are not supported
-by the CPU"). it seem to be able to occur on CPUs without X86_FEATURE_GBPAGES.
+On 12/1/2026 1:19 PM, Alex Williamson wrote:
+> Caution: This message originated from an External Source. Use proper caution when opening attachments, clicking links, or responding.
+>
+>
+> On Thu, 12 Nov 2026 10:31:01 +0800
+> Zhu Jun <zhujun2@cmss.chinamobile.com> wrote:
+>
+>> pds_vfio_get_lm_file() takes an extra file reference before allocating its
+>> backing storage. If an allocation fails, the error path drops only one
+>> reference and frees the private data, leaving the anonymous file leaked.
+>>
+>> Take the extra reference only after all allocations succeed. On failure,
+>> drop the initial reference and let the file's release callback destroy the
+>> mutex and free the private data.
+>>
+>> OpenAI Codex assisted with analysis and patch preparation.
+>>
+>> Fixes: bb500dbe2ac6 ("vfio/pds: Add VFIO live migration support")
+>> Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
+>> ---
+>>   drivers/vfio/pci/pds/lm.c | 9 +++++----
+>>   1 file changed, 5 insertions(+), 4 deletions(-)
+>>
+>> diff --git a/drivers/vfio/pci/pds/lm.c b/drivers/vfio/pci/pds/lm.c
+>> index 08487eab11b0..d96ec77402c0 100644
+>> --- a/drivers/vfio/pci/pds/lm.c
+>> +++ b/drivers/vfio/pci/pds/lm.c
+>> @@ -37,9 +37,6 @@ pds_vfio_get_lm_file(const struct file_operations *fops, int flags, u64 size)
+>>        stream_open(lm_file->filep->f_inode, lm_file->filep);
+>>        mutex_init(&lm_file->lock);
+>>
+>> -     /* prevent file from being released before we are done with it */
+>> -     get_file(lm_file->filep);
+>> -
+>>        /* Allocate memory for file pages */
+>>        npages = DIV_ROUND_UP_ULL(size, PAGE_SIZE);
+>>        pages = kmalloc_objs(*pages, npages);
+>> @@ -73,6 +70,9 @@ pds_vfio_get_lm_file(const struct file_operations *fops, int flags, u64 size)
+>>        lm_file->page_mem = page_mem;
+>>        lm_file->alloc_size = npages * PAGE_SIZE;
+>>
+>> +     /* prevent file from being released before we are done with it */
+>> +     get_file(lm_file->filep);
+>> +
+>>        return lm_file;
+>>
+>>   out_free_page_mem:
+>> @@ -81,7 +81,8 @@ pds_vfio_get_lm_file(const struct file_operations *fops, int flags, u64 size)
+>>        kfree(pages);
+>>   out_put_file:
+>>        fput(lm_file->filep);
+>> -     mutex_destroy(&lm_file->lock);
+>> +     return NULL;
+>> +
+>>   out_free_file:
+>>        kfree(lm_file);
+>>
+> I might opt to do the lm_file free+return in the anon_inode_getfile()
+> error branch, rather than create this split unwind chain.  There's a
+> natural inflection after that where we rely on the release callback for
+> the final cleanup anyway.  The change itself looks correct as is to me
+> otherwise.  Brett?  Thanks,
 
-Might below fix above issue?
+I agree that you should do the restructure based on Alex's comment. 
+Please submit a v2 based on his suggestion and I will be happy to add my 
+Reviewed-by on that one.
 
-@@ -1750,14 +1750,19 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
-        /* Map trailing leftover */
-        if (start < end) {
-                long tmp;
-+               unsigned long tail_end;
-+               unsigned long nr_pages;
+Thanks for the fix,
 
-                pud = pud_offset(p4d, start);
-                if (pud_none(*pud))
-                        if (alloc_pmd_page(pud))
-                                return -1;
+Brett
+> Alex
 
--               tmp = populate_pmd(cpa, start, end, cpa->numpages - cur_pages,
--                                  pud, pgprot);
-+               tail_end = min_t(unsigned long, end, start + PUD_SIZE);
-+               nr_pages = min_t(unsigned long, PUD_SIZE >> PAGE_SHIFT,
-+                                  cpa->numpages - cur_pages);
-+
-+               tmp = populate_pmd(cpa, start, tail_end, nr_pages, pud, pgprot);
-                if (tmp < 0)
-                        return cur_pages;
-
-@Dave, am i missing something?
--- 
-Sincerely,
-Yeoreum Yun
