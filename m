@@ -1,47 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124121;
-	b=sqDMrhQalGV6zCK8kmUbr+fZviEkur7A87T+B6CPBCyGk6cN7uyLg6ZEVAerI3dTQXn2
-	 ZjGdhPap6JEgjhhPlqnjU0QZfPLFB7Chrl1uKb0XxWXQnK3Ip997LXnMXQ1xmcjkeGL7D
-	 kTubANH+GlKEd+iwW3Hi0dtdhdytSP0XQcWWwFkLpWfeGJHM3mgkMzq7OCxrpUMUo9uOm
-	 JwWh9sLflpTRinkhojrDuXslk2rSNPv1gcntyEPfbXmkzzVk1VQcFWWtFYnAQKdPV46a1
-	 RrVEP+c7fUIZoMgMdiZXyUPKm4cSugF/LS44HcX70HUpDkjnQDOBBEtR3eUuRj+Lawg==
+	t=1796124458;
+	b=KgGVYNy2vLllXYiic2mDIczDD3ZPeeXTXJgECvD6u5w7Ru41nYNtDDcO28t2KAw3r/CD
+	 2SSDUQQ8If7Mzaz6KRBu7XvzyLZg8x5kbGG/SmfoGD4ea7D5cpaPM0bncVLB5Ee/JCD8G
+	 kWgzhQaDCjEn361LzAmMKLquE2PLR3x5trl+OnfnQQC/+M+PN6Sue889cRmVgtSj4Wl3W
+	 wn+mR7a+HhyksUhN890QbBPm9vBuxqd7LV2kMJbvL5ju/GM03V2mIeyU2hMTVwUNQH9rP
+	 Mgmq4SYDBQfkc3EDLyo4baKSYyYWotDHyvKG5VVFAqJGnTshrEILhWRObUYCkH77XlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124121;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=peZWHnL2UZcfK/F8/Cel9fkQeD7rJYEspaFILsI8HxM=;
-	b=qFVDqJQuKPCG8yVbOy7aGJ33iCDJrRcsQZIQEx8XnY9wnEEdmOmfNyEipkWKIDWtcGNM
-	 9ESge9MOGM/k8FqJDucq80hETjZBHdbpJbZG5D2JnRSbmgBdLeXH7OpAPaekFiji/D3sk
-	 fH1KGmDgerInfuVABxIsELlJgE9J+TPvHc+dnlZUS3E3wwbsCuO+94nS3kkwB5efYdYjV
-	 sNBLsXopm7GOs8FbzsZo7Fz7J8JqLVunSWSXxtWfBWEiKTDm7GdtxYY+MXWxLcRn/gFPi
-	 VtysEXMSa4gUbfaZ5VVj/7XVy1pdQgMW2QVLFO+RQ/ntoi65bYFkanOXXwdM29H4OBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124458;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=zSJCuUhCPgopFZ5r3NQ7/iH8/w/H6ngLzTHTVGXKlXI=;
+	b=3xRrXtmtvSygPdCsvhKpDlv4cpy5UQa7nL0AFWYmUXSkxQ5eccb47mTAZVpyT6dhsDDR
+	 mo6wyEzZX0N7U8KGcR1s7NfPb72lE6wPXuaoNJiVrGr0w99J2hJsTP0790HucX8J2JsHL
+	 /w6d25kPtsILxxx5ZHK2we+zYxSVCPV+5zlKsILPvPub+J3qkC5yAw+n+EzW3izNgPKsW
+	 Cu5QUDR0SxD+2poDfOLmppRBHeYrLIJpWTVQLc5zQsQfTp8upo7spz9Vj/seGHPg+7Aaz
+	 Qqz0v/uohUpYrexLqjpytdsiSezuQz7U8rqM34jE+P0xit7w7OlzZhgby4feLCMOWjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzKrlJds;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VP4MNXYp;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74E2606A325;
-	Tue,  1 Dec 2026 11:22:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E5B606A32E
+	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 11:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37E5B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzKrlJds
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17AF01F0089F;
-	Tue,  1 Dec 2026 11:21:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796124121;
-	bh=peZWHnL2UZcfK/F8/Cel9fkQeD7rJYEspaFILsI8HxM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=nzKrlJds18G/x/TKqnTP88fK5DzQNA5bqNvtp5423/6RJAIPUyJBOAGF4kfYasEmF
-	 EKu4h/rJZDnHOqIqvinThkrS+ZnIotjeAcTN2qogOu7DK1kl583fEs+oPURX05Y1rb
-	 n8sXXOqqgBHAO0I14yxe1nBR7clFojvRqLggoN1ksHxmIZqBJwQFjkmViS4+0vyOUQ
-	 Dck2mw88cdmsv31KMD3RRAX32C+1boHfN51+Tj6+4uHoYh0RWdFSIuUs4hHqpINPhK
-	 8PoZ1UC/IZkZfMGqGHyfKQwQa0AZd49wYZd9PYHoCKlfpQrDJ8NeafNDFJz5WvdNJf
-	 b6otzy2M5AWig==
-Message-ID: <1a14468d-5764-419f-9ff6-cf75e5bd74a6@kernel.org>
-Date: Tue, 1 Dec 2026 12:21:46 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VP4MNXYp
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so2944978a91.3
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 03:27:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796124457; x=1796729257; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zSJCuUhCPgopFZ5r3NQ7/iH8/w/H6ngLzTHTVGXKlXI=;
+        b=VP4MNXYpRaRID7KGTxLojVXeuerwK8NEzolEuWvSlm9GbIfJ11Qgd3WO3Av1fzPvoQ
+         BshmIvRCjI9EKwIytjpNSU5eHP57GABtQM1NqJZTxC+ue0jVbCzSdDtFBbHPR41bMRbt
+         QTHagK3zff2sQetMUiaahXfdEDv+eXn5IToH5nYiqrulIxEC22pRELoKnBW2gEVuyye+
+         GJ2Hcb7xYOsGvTZW+HrFysZfx9REB1YhuZW2JIoGXY/QvbXWJbsEKUZHDN/44uFhxHKI
+         M3TFVM01WeyaevbC0AhYoUTKM8xRLKAJlv3H4qFhWRUcrT9y0TPo+tFvaO4dolbOse2Y
+         dWpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796124457; x=1796729257;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zSJCuUhCPgopFZ5r3NQ7/iH8/w/H6ngLzTHTVGXKlXI=;
+        b=idb9wo0MLZtaxPxEfzKOkXOw+0KOIwPbWpDqOJTxt8nixH7Hr8fD5tSGu3avP/AGCH
+         A2pduIFKxhRX8DMXHq5lT5wRc1mnO+LdexoRskCg8R7vw2pLd8vSqKLZDu+JMRdXpAxK
+         aUNyIAzDD/iBstkoS/GL9cuQ+UHyeq9bz3rf81b3gUysMnuS6QX0sYM3gZK8jknxCZgx
+         K4qq6R96/vSxTfvWugD/vYdmpDSZn6yhWn8rD4xmtVEPsFk3t4b2CnrGHiqIQcvJN1Cu
+         pw3Ss3binEwPnGUszx2B2xkkRloR8wZcNBqT5ZAjbS8YaO3PHvMyesbLBT6viMLvdkzA
+         NcRw==
+X-Gm-Message-State: APuU4Z/4OcM9EXkwxMhtDaU8vsI4xDIA+8cx/uUzOEC2pM+t6xTkqrl9
+	BN3xSwtyVsoF7RIYmE2xcvFugf3FJ+xdLpyc6gAMs13v7xpx3MHCi1pS
+X-Gm-Gg: AZFdTZcndjxIV0ZREK8nPh/dhxcQlTyoFskPgbO5Flg7zTggEGy1rFpr6ZBNPig27lP
+	jSO+QH6nZQBCa0ITcFuDzaREGrjsZQz1QOUBolh5BFLRubRdko9htUN4bq6sQsLF6FoUakx7qyg
+	clraNgL4a7hqp3Z12U6yQly0gBjuEgegve+GzF2eV/f8cVQLFkIoLnEqziUFQmuWx0Gs01fdBpw
+	0JwQImqjBCHcxz4yFxMBsBHLqrSeFTZgJ2yYmBCl6YswwanL7r57WPUoDYdvdZhCRpROZdHVnT7
+	OTRVi3Arh75i8+sZaeFdL8FyO5p4/V7kXwayyPLH+fURBoMVAQREcXOpnkgACloLuPq0fxdGeXU
+	vDbhrST4Vw/K9N6leuVNS2//U8ig7zZ0jvFU+pQgvnsby6aluUv6mDRTnUUFjLPafz+WlGg6i8h
+	guK/NmoRHbsH2QM/U28yRRXSapW7MuhYu5Bi0j2R3VoYxI05AOp31+E8hNJK2DnSiXkqiTWlWGW
+	hQkvJtlOuoMbrL0IjSqqnihD1FUyQTZDyPxdW6704bjUsO4xmEeOsu5a6df1mCdyg/xNz47ESPx
+	3LeunpoqpbxEMHzBVnmsxJ+e9fsA9B/IvmI1BE4mh+TGlwjagD4FVOmwnrvB5qcwvN5LFpM=
+X-Received: by 2002:a17:90b:3d4d:b0:3b4:402:b3f5 with SMTP id 98e67ed59e1d1-3b41c8fe48amr40164501a91.22.1796124457286;
+        Tue, 01 Dec 2026 03:27:37 -0800 (PST)
+Received: from FLYINGPENG-MC2.tencent.com ([43.132.141.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d63728sm64157505a91.8.2026.12.01.03.27.35
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 03:27:36 -0800 (PST)
+From: Peng Hao <flyingpenghao@gmail.com>
+X-Google-Original-From: Peng Hao <flyingpeng@tencent.com>
+To: mst@redhat.com,
+	jasowangio@gmail.com
+Cc: kvm@vger.kernel.org
+Subject: [PATCH] vhost: wrap the in-order used ring log index with a mask too
+Date: Tue,  1 Dec 2026 19:27:33 +0800
+Message-ID: <20261201112733.96626-1-flyingpeng@tencent.com>
+X-Mailer: git-send-email 2.47.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -51,123 +94,54 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 01/20] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
-To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Jonas Bonn <jonas@southpole.se>,
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/30/26 18:18, Yeoreum Yun wrote:
-> From: "David Hildenbrand (Arm)" <david@kernel.org>
+Commit e244725e86be ("vhost: fix used ring index wrap in
+vhost_add_used_n_in_order") made the loop that writes the used ring
+entries wrap start with a mask, because start + nheads[i] can reach
+2 * vq->num, e.g. on the vhost-net TX path where done_idx can reach
+VHOST_NET_BATCH (64) with a 32-entry ring.
 
-We should adjust the title to
+The loop that logs those entries for dirty tracking, added just before
+by commit bfcde6b64769 ("vhost: fix dirty logging for in-order used ring
+entries"), walks the same sequence of positions but still wraps with a
+single subtraction:
 
+	next = start + nheads[i];
+	if (next >= vq->num)
+		next -= vq->num;
 
-mm/pgtable: define (p4d|pud|pmd)_offset_lockless() for folded page tables
+so with the same inputs next stays at or above vq->num. The following
+run is then logged at vq->used->ring + log_start with log_start past the
+end of the ring, and the entries that were actually written after the
+wrap are not logged. With migration in progress that leaves stale used
+ring entries on the destination, and log_used() can set bits for guest
+memory beyond the used ring.
 
-> 
-> The default helpers fallback to pud_offset(), passing a pointer to the
-> stack value.
-> 
-> Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
-> but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
-> pointer to the stack value like the default handlers would.
-> 
-> With this patch, Drop the arm64 custom variant that did that. As it documents:
+Use the same mask as the write loop. VHOST_SET_VRING_NUM guarantees
+vq->num is a power of two.
 
-s/Drop/drop/
+Fixes: bfcde6b64769 ("vhost: fix dirty logging for in-order used ring entries")
+Signed-off-by: Peng Hao <flyingpeng@tencent.com>
+---
+ drivers/vhost/vhost.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-> 
-> 	Note: reusing the original pointer means that it may be
-> 	dereferenced the same (live) page-table entry multiple times.
-> 	This is safe because it is still only loaded once in the
-> 	context of each level and the CPU guarantees same-address
-> 	read-after-read ordering.
-
-That's not the actual comment we had in there ;)
-
-
-All things I can fix up.
-
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index dc97328756..80b887e151 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -3206,9 +3206,7 @@ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
+ 				log_start = start;
+ 			log_count++;
+ 
+-			next = start + nheads[i];
+-			if (next >= vq->num)
+-				next -= vq->num;
++			next = (start + nheads[i]) & (vq->num - 1);
+ 			if (i + 1 == count || next != start + 1) {
+ 				used = vq->used->ring + log_start;
+ 				log_used(vq,
 -- 
-Cheers,
+2.43.7
 
-David
