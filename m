@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167415;
-	b=KrWwdqhBq+09iOL2jOvjZg+NbKdmEHu3Y+PCPm4qIYKsfz0LVB8NSHTtnlkvi1o2OobH
-	 TquebHNwab3q3dnD6pnd484abcYUmZxZWjViUir0E/oFcUWDceKSJDWQrBCdlx633zLFJ
-	 23+dUT1KImG9BAKnYqjyEc0TmWmiy2DvtYhgwDdwXaFlN04/ncutkq3ezV3UHqIMcP50i
-	 fUMrrVEzUJOC3OZQJGvINZOmxvxuHLYTY1FpUfjj13IK5BybbhV2mC/UiAAyhQ5cAtORV
-	 sfV1YAYCXsJ/kuf38iMlumU7Ljeq+CiHVLWqPZfX1neCGsfLtYH6OThITEALnvPVTRA==
+	t=1796168171;
+	b=ALon8lkym2uTqMZbeTpYDwvtqKQJ5teYU6uhrKuL30cFHHIYY6rCkKefoPc3m4Asyc5R
+	 mUkFrVZJMIq6V4JsnJQXw3GbRR/Y2VXDNCSrIpqyncfSGfWfAWSFz7l4otF/t8PIrc80R
+	 JtDkRAXdMd5FQqFcNsEsbBqMTyhuBfHi4pkUwvdNaUvNFSKwFeocFeTbj0jvmAa36bcRH
+	 ENX8380wMZwu9ycKAfm7QsG9FfZCtLyi80bP0zSD0beEPLNAy8gUdBEv2G7kmGxY55HLS
+	 3QpDBgSsxEM2esZwxvBcM1zwOePVcLjO23fyy9RrZqICy0pCYroV3Qgv95UeX89zxsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167415;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=axBIUmxfurG10DuwgzjqHFjX7xMk2NKEjRHc0t1OOW8=;
-	b=KT87nw2fJ90iHzYMo0toU2Rju00awYFJ7ise23WkTfM2BJbieRBQgFzkOjJLFYF1ZkJX
-	 iIGxq+L1oC+fCjVHJ2W5LaMhm0g45dlo5elh0MwKSSjtpmFbVAK90ELW7H42N05m4yljT
-	 DhSW6k0Bd63MV4Diy30gEVw3q/wZBKYrK8MjMsFdsW6Istbt4+mJ0oipIfVSYJFDFudWC
-	 r4x2p77r0TO0QdEU9I8BBffubIy2ri5klrQjRPGL8Yl8tPyzyC7sk6jmYROHzb62OH8fe
-	 8f6ZIMpSX505VdJ7FPS+2AqS8LAzloAzeZ00ZzNOhqvd8KtgfjIqv2SZ/b21smIUoEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168171;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=utF4cO5pI0CR6EL0r7McCw6mgZk3pkn6jZatKV12oX8=;
+	b=Q6ar/EA9d4O6dUXkUeExdEpchhCnGg4CX752VfgvV8fhQtxoXk9ouH8VRWsLQvmLfGOp
+	 ZMEsf8O8wLM5OpY11cxv2b1t+iNHRanQmL8FaK5+dWzSMi9TB5EYqujY44VkPwpsQAD2e
+	 PbXU/bFl+yPzdQ2xPMuv9il1ZeBcAOe41iMp0n3DbEddMYBWammghARhAwM4ucUPGmEkB
+	 4iNLwL6t0y2YReIckolwzSguc7oHbia3x9zG6E+dP4wAo8wzP0qDdLNhM2UHDeftFsBv9
+	 ilZfxIj2RX7zz45gt0wGj8mscvWaLrN7qEdc4AmC1CBVW2gFM5eT8olfnm06SDnWc6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jqqsgpXM;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5C10D606A320;
-	Tue,  1 Dec 2026 23:23:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C10D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2X0RUuc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37FE9606A31A;
+	Tue,  1 Dec 2026 23:36:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jqqsgpXM
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7216D1570;
-	Tue,  1 Dec 2026 15:23:30 -0800 (PST)
-Received: from [10.57.33.131] (unknown [10.57.33.131])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9CC923F632;
-	Tue,  1 Dec 2026 15:23:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796167413; bh=cw/SV8p5usdG7vZLNZ/k6gQRF6Vk/d+QkkmO5gue1yM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=jqqsgpXMnYErcNmA96i1ZxW220VHmEYDVQ9Kd064sPfdwlnPV2/2v2o5DvzcpTFVV
-	 wfRBTYU+3/djLSZB8TR6QLbdVwRWutlChwfi/vt9919sT/DDWmr8lMJrVBG51CdT3q
-	 UJCRwy9VsIM74EkcE7HTQ4yNQEVMdDxKotVnkoa8=
-Message-ID: <75159452-686e-426d-8527-e96fbd7c92db@arm.com>
-Date: Tue, 1 Dec 2026 23:23:27 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2X0RUuc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA02C1F000C1;
+	Tue,  1 Dec 2026 23:36:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796168170;
+	bh=utF4cO5pI0CR6EL0r7McCw6mgZk3pkn6jZatKV12oX8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=D2X0RUucQOir68olyvrXspbDsOGuxxXWHqXpIfq9o/21Ym0pavIpv7175Tf3iut9T
+	 kwvYdat59dX70E2Cb1TxDIoBl0dx//oC4XCBtn6qMXreb6gmvYqogpiwJ3nmIc4CPK
+	 OUjlaQdj6madPqsvEGCPoYiIO3YRBwjU66VPj6/W/CX+ca2+XhxGbqhdFYcPrCAEoZ
+	 N5CbnNJFPY/xDR0Ddh74erACQGk+iLcKoVqqtTGCL/dHRmsMs6YJBaclGy7c/WiR5t
+	 vA0J8+e3vCIzOR8LoAHrvWhAM7FGWxCUtHbXe6I8kKQodTY9ljtDY+Pav8MVEJDjU2
+	 ON4HInmNzk0Ow==
+Message-ID: <sashiko-outbox-244415@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 09/16] perf tools: Add PERF_SAMPLE_HOST_IP parsing,
+ synthesis, and record --host-ip
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ian Rogers" <irogers@google.com>
+Cc: linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, bpf@vger.kernel.org
+In-Reply-To: <20261201232116.1988791-10-irogers@google.com>
+References: <20261201232116.1988791-1-irogers@google.com>
+ <20261201232116.1988791-10-irogers@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 23:36:10 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -52,64 +60,87 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 09/11] KVM: arm64: CCA: Advertise private memory
- support for Realms
-Content-Language: en-GB
-To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>
-References: <20261130142534.219108-1-steven.price@arm.com>
- <20261130142534.219108-10-steven.price@arm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261130142534.219108-10-steven.price@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 30/11/2026 14:25, Steven Price wrote:
-> Define kvm_arch_has_private_mem() so generic KVM recognizes Realm VMs as
-> supporting private memory. This also enables gmem_in_place_conversion
-> for arm64. Guest_memfd slots are therefore marked gmem-only even for
-> non-Realm VMs, but non-Realm private-memory requests fail the VM check.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] perf build-id: redundant host_ip resolution work in
+  build_id__mark_dso_hit()
+--
 
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+commit f48af508d6ae21b2cf368f9f3892365b8960eca5
+Author: Ian Rogers <irogers@google.com>
 
+perf tools: Add PERF_SAMPLE_HOST_IP parsing, synthesis, and record --host-ip
 
-> 
-> ---
-> Changes since v4:
-> - Split private-memory capability advertisement from Realm memslot checks.
-> ---
->   arch/arm64/include/asm/kvm_host.h | 2 ++
->   1 file changed, 2 insertions(+)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-> index 3ddeddfacd06..55673d08e3eb 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
-> @@ -1607,6 +1607,8 @@ struct kvm *kvm_arch_alloc_vm(void);
->   
->   #define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor == VM_REALM)
->   
-> +#define kvm_arch_has_private_mem(kvm) kvm_vm_is_realm(kvm)
+This commit adds userspace support for PERF_SAMPLE_HOST_IP, including sample
+parsing, synthesis, build-id hit tracking, and a --host-ip option in perf
+record.
+
+> diff --git a/tools/perf/util/build-id.c b/tools/perf/util/build-id.c
+> index 02233ef0eafff..cc5ce39ddacd4 100644
+> --- a/tools/perf/util/build-id.c
+> +++ b/tools/perf/util/build-id.c
+> @@ -74,6 +74,33 @@ int build_id__mark_dso_hit(const struct perf_tool *too=
+l __maybe_unused,
+> =20
+>  	addr_location__exit(&al);
+> =20
+> +	if (sample->host_ip) {
+> +		struct machine *host_machine =3D machine__is_host(machine) ?
+> +			machine : (machine->machines ? &machine->machines->host : NULL);
 > +
->   #define kvm_has_mte(kvm)					\
->   	(system_supports_mte() &&				\
->   	 test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
+> +		if (host_machine) {
+> +			struct thread *host_thread =3D machine__findnew_thread(host_machine,
+> +									     sample->pid,
+> +									     sample->tid);
+> +			struct maps *host_maps =3D NULL;
+> +
+> +			if (machine__kernel_ip(host_machine, sample->host_ip))
+> +				host_maps =3D machine__kernel_maps(host_machine);
+> +			else if (host_thread)
+> +				host_maps =3D thread__maps(host_thread);
+> +
+> +			if (host_maps) {
+> +				struct map *host_map =3D maps__find(host_maps, sample->host_ip);
+> +
+> +				if (host_map) {
+> +					dso__set_hit(map__dso(host_map));
+> +					map__put(host_map);
+> +				}
+> +			}
+> +			thread__put(host_thread);
+> +		}
+> +	}
 
+[Severity: Low]
+Does calling machine__kernel_ip() on every non-zero sample->host_ip force an
+eager load of the host kernel symbol table even for pure user-space samples?
+
+machine__kernel_ip() calls machine__get_kernel_start(), which invokes
+map__load() on the host vmlinux map on the first sample, bypassing
+symbol_conf.lazy_load_kernel_maps in cmd_record():
+
+tools/perf/util/machine.c:machine__get_kernel_start() {
+	...
+	if (map) {
+		err =3D map__load(map);
+		/*
+		 * On x86_64, PTI entry trampolines are less than the
+		 * start of kernel text, but still above 2^63. So leave
+		 * kernel_start =3D 1ULL << 63 for x86_64.
+		 */
+		if (!err && !machine__is(machine, EM_X86_64))
+			machine->kernel_start =3D map__start(map);
+	}
+	...
+}
+
+In addition, when host_machine =3D=3D machine and sample->host_ip =3D=3D sa=
+mple->ip,
+this repeats machine__findnew_thread() (even before checking whether
+host_thread is needed for a user-space address) and repeats the map lookup
+already done by thread__find_map() above.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201232116.1988=
+791-1-irogers@google.com?part=3D9
