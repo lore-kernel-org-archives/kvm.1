@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167065;
-	b=i+BeKh0g0pVdPQFQs9TA1V+0um62YbW4VnHJr0QkjQhp1l2xgpfsvJU7svtC3sOUGED8
-	 s6zV1lMHx2dWeMygvpu/zqrEImyDyXHOLt3rutVfIot4Km40yXLxwCUulS90xSn+kx+HQ
-	 K52Zv5BqWpSEWGeG+RU00UhI3PJSJgJzrpu75yoMRFLPRjWfSLXJkt6tk1ASnuVeiHIIR
-	 /19xAIK80geF/F+7ISwltC0/6LI9fzJUWxAJjjtiZX7DeIiqLKkyh6mxVVdkR48IFw8Zn
-	 YlY6UYeZSwpQVs45xKzwiqfZnsCT5DnIo4oIU9pMePZCkMJ001IhUwSKlKS5eM07T6A==
+	t=1796167291;
+	b=ArUnnITICQNWR/pY0g2lF+laPiJYwMA445b2f7q6TMksv5eJEl0kQlGwzcFa7wLTi60z
+	 nl+BvSDV/DxriCcKtjtRXdFqX0PZG03U6g7EEwGvAp1nOjf6N4ButgF4Jz+61IvYugLsh
+	 TUyDZDdEwD2JSftlVhpXr7sALy03DOjDuoZ4t5/YDeSUHSS622YIa0du3nn/Jogspev/t
+	 7UI1Wa8Eoy9b4o+DjLGStRVp3jPPhTQr7h3IT7ijlf2gZ3JEazNZsyR4NPP4nY7rjgF65
+	 m0lVDAt8ptVOqNoaoy7w28342mFz6b2+ByWZQXE9UNGauKL4qPTbRT3DDrvparNbS6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167065;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qZuTnkBDWumAeV19sfJ5p47ABEoO3elWb+2Op6w0LUU=;
-	b=UODeyL1s5BX38febyvyfaJGwLrQ7ea2RkKVMszsLUYUGUpWMYTAQc3YUtZ18KR/l+VkT
-	 459fz30ULE6YIRco6xS9hwgeLmGbTnzAoD3dJz1cmHO2TupyC+ao33OP59si8/qfCewgQ
-	 LF4UGfKE1mIYxz/nXO4+JVm8HQM2X33VCzy27nQq3Bnav1D1ECo9Nuoe4YaxBLJ8Fyj66
-	 5B4Ukem6dQTAW4CR/hyZh0F9qlIGZnRB6v3+kodAqObvxPmwrLIvUjcB6wv4wZW5KKktH
-	 wUyqbLh7h+vHUsV/tnIQKPSxaquaeuolMcyhyLjrXk48X7BXjRaML3DWKxCiJafPBrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167291;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Nxu0lmrx/WkSzf+rVvyQdTPNS8N3lr0mwF8RgzipvZ8=;
+	b=QhNGwx/sbodSSsfpUM/hyZSkjh+RPAksB7Rd93ttOR6a7VRqlLum7oKUOez4wiFRlOPu
+	 eevkjenOdyVitmMym7Yd2sWdL1Ykpkuwz8v0TwDvYwviR58entz1Y8ql8njrFeSLhZ/bK
+	 n2zsHgcXB/oH58NVnqAy/sSdQk5mRs3jkL8LF9sAT1mj5Hj/sKbe4Oilxpkp9XpiX74te
+	 OQ0Jh2+8OmM6pFVk1JKkg1VfUHrzcZLZh+X2kiRxbxNX2Ny3bQ//cZAmCLZVPuVB1WSbU
+	 TSqXQl/210Ydwqw9impitBBn5Ec3ul8bYmqGEhOfaE0raZ/CZ0m+BC87ZTPrH7W4IZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hIMddbLk;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7693F606A31A;
-	Tue,  1 Dec 2026 23:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7693F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N397jMQ8;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A00606A323
+	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 23:21:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A00606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hIMddbLk
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1855F1570;
-	Tue,  1 Dec 2026 15:17:41 -0800 (PST)
-Received: from [10.57.33.131] (unknown [10.57.33.131])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CCDD23F632;
-	Tue,  1 Dec 2026 15:17:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796167063; bh=OX6cZqUOBGP/nza9xmqj7j7x9qR+yKDRnoXfeoNjx4A=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=hIMddbLkPlg9O2D3bu11N0EBq5X+3zXD6uWtuNgB51EYcOE9QfnLm2xcz4MHbBgUY
-	 T2OxJZWxOWI6h/M1xEVumLOUgdpbvtpDjxHnV9Msse24G4Kvg+2kNJuLvE9RzOm4jC
-	 jGasVC0M7qFudl4/J/8vh+kfKrXJhMjMZY8aSdtg=
-Message-ID: <78571dbf-2237-462d-b34d-a1045a9250ad@arm.com>
-Date: Tue, 1 Dec 2026 23:17:38 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N397jMQ8
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3869865a304so14726878eec.0
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 15:21:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796167289; x=1796772089; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Nxu0lmrx/WkSzf+rVvyQdTPNS8N3lr0mwF8RgzipvZ8=;
+        b=N397jMQ8K1B5NF+xrylLhigeVgZ6zSAjSLoJAD+yAZHmCIR/smZAVi+8A7iphTi85u
+         GPclgO/dYqErMRYuhJ64+aozXJPd1jPKqLci4uCvkw7w6K7b2a6B9oNZAywUmCT4d067
+         zHXqhMADbPzG7A4JX7xFY5d9DaR8R+tAQ6rIIJCCQD9JbyB+wb7MWr4hSE5urpkwlhn4
+         Jxl2FcNAzIfgMB0CV+FT4knIsY914lJ+io1tvJawCeuK7lqgJSzti8rLA3IUla9t/mUD
+         xmcDC6MH04zyGicmhSe0AKCHz1jtiTP3ilBqI1cxhkIYnd5PcswfwvmKN0pOhx/OGBmp
+         dbwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796167289; x=1796772089;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Nxu0lmrx/WkSzf+rVvyQdTPNS8N3lr0mwF8RgzipvZ8=;
+        b=HYx5klXjf48TWYGkUiWw6shMwWHo/oVson2+UGDcfttGkvel0DRnKUJfW/B3sGN0Sg
+         mAw/e30Zzn4E+1FkniDHZLNuVZ1QWmj6yCSaLV8AJhliSxxNLkoCh8RD3Ca2Rz8cEOpo
+         C6GNFaAWXgVQa5hgqbVXLcPyv9htPSCbhAMiHwGDMpRTPiOqPLzPnBZnNz3BPwaKf2mP
+         YL6t7Jz3da4xenF9TbmOO3CWayz7K9fgaWrPH9vKZis+8GT8KmhdrFKlFeMnBnDaHsOs
+         VEOe4b7+/WDbP6UaL3ykDPq+Msq3dISpzCsdG+63kMpkpBPJeLE40ULpCpQHod9fUKMb
+         8KJA==
+X-Forwarded-Encrypted: i=1; AL+hErEx4Y7PMMVTwDl+HocQ8ILCzc2bKbc24wJae4kzKl49Nm14yQIsL9ejU1RYUvam1ObJRTI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8aA9dOuq8DHplpSBOEAzf6gItn++ENVe7BXREwByZE5LbwwCD7
+	kAZ3SDBUIT+wYHSfxM+oQSDHLzUpPZrLZ2+XcddXR1A8DNMFuVQAbWc3L1Pt9PwHbcVzxDy5PJz
+	vAKyMqP5qiw==
+X-Received: from dyw11.prod.google.com ([2002:a05:7300:880b:b0:36a:de0:d28a])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:2e32:b0:387:11c7:1ff0
+ with SMTP id 5a478bee46e88-38711c72693mr6018890eec.15.1796167288829; Tue, 01
+ Dec 2026 15:21:28 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:21:00 -0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -52,375 +75,260 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 06/11] KVM: arm64: CCA: Destroy RTTs
-Content-Language: en-GB
-To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>
-References: <20261130142534.219108-1-steven.price@arm.com>
- <20261130142534.219108-7-steven.price@arm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261130142534.219108-7-steven.price@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261201232116.1988791-1-irogers@google.com>
+Subject: [RFC PATCH 00/16] perf, kvm: Add PERF_SAMPLE_HOST_IP for host-side
+ guest symbolization
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: Marc Zyngier <maz@kernel.org>, Alexei Starovoitov <ast@kernel.org>, linux-perf-users@vger.kernel.org, 
+	kvm@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 30/11/2026 14:25, Steven Price wrote:
-> The RMM owns the stage 2 page tables for a realm, and KVM must request
-> that the RMM creates/destroys entries as necessary. The physical pages
-> to store the page tables are delegated to the realm as required, and can
-> be undelegated when no longer used.
-> 
-> Creating new RTTs is the easy part, destroying them is a little more
-> tricky. The result of realm_rtt_destroy() can be used to effectively
-> walk the tree and destroy the entries (undelegating pages that were
-> given to the realm).
-> 
-> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. Unmap
-> the protected IPA half, then use REALM_TERMINATE to move the Realm to
-> ZOMBIE. Destroy non-root RTTs before destroying the RD. Unprotected
-> entries are not live and need no explicit unmap. Undelegate the root
-> RTTs only after the RD has gone away.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> 
-> ---
-> Changes since v4:
-> - Clarify Realm liveness and drop the stale start-level explanation.
-> - Fold the RTT destroy wrapper, use a scoped mutex guard, and unmap
->    only private mappings during teardown.
-> 
-> Changes since v3:
-> - Match VTCR's minimum of two stage-2 levels for Realm RTTs.
-> - Use explicit config_lock cleanup in Realm destruction.
-> 
-> Changes since v2:
-> - Use the actual stage-2 start level and correct the RTT skip
->    granularity. Free SRO state on final teardown errors.
-> 
-> Changes since v1:
-> - Tear down created Realms in both NEW and ACTIVE states. Fix the
->    RTT start level, page accounting on failed undelegation, and
->    handling of RTT granules returned by RMI.
-> ---
->   arch/arm64/include/asm/kvm_mmu.h |   5 +
->   arch/arm64/include/asm/kvm_rmi.h |   3 +
->   arch/arm64/kvm/mmu.c             |  23 ++++-
->   arch/arm64/kvm/rmi.c             | 171 +++++++++++++++++++++++++++++++
->   4 files changed, 198 insertions(+), 4 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-> index 32392abf2e21..6ae9d07fefee 100644
-> --- a/arch/arm64/include/asm/kvm_mmu.h
-> +++ b/arch/arm64/include/asm/kvm_mmu.h
-> @@ -182,6 +182,11 @@ int create_hyp_exec_mappings(phys_addr_t phys_addr, size_t size,
->   int create_hyp_stack(phys_addr_t phys_addr, unsigned long *haddr);
->   void __init free_hyp_pgds(void);
->   
-> +enum kvm_gfn_range_filter;
-> +
-> +void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu, phys_addr_t start,
-> +				   u64 size, bool may_block,
-> +				   enum kvm_gfn_range_filter filter);
+This RFC proposes PERF_SAMPLE_HOST_IP along with BPF-filtered mmap_data
+recording so host-side perf can symbolize KVM guest code directly from
+host file-backed / DAX mappings without needing guest symbol state.
 
-If we bring the Patch 7 before this one, we could avoid this and 
-directly call kvm_realm_unmap_stage2_range_filter() or even 
-realm_unmap_private_range()
+Note: This work is incomplete (for example, guest callchain / stack
+trace support is missing, as described below). It is being posted early
+as an RFC because combining host-translated guest IPs with DAX /
+host-mapped guest binaries is a novel approach, and I would like
+feedback on the overall idea, UAPI, and kernel/KVM/BPF design before
+investing further.
+
+Motivation: Host IPs + DAX / file-backed guest mappings
+=======================================================
+
+Profiling KVM guests from the host currently records guest virtual IPs
+(PERF_SAMPLE_IP), which can only be symbolized if the host copies
+/proc/kallsyms, /proc/modules, and userspace maps/binaries out of each
+guest. That is difficult or impossible for opaque, ephemeral, or
+multi-tenant VMs.
+
+When guest executables, shared libraries, or kernel/rootfs images are
+backed by host files mapped into the hypervisor address space (for
+example via DAX / virtio-pmem or direct file-backed guest memory), the
+host already knows which backing file and offset correspond to each
+guest page. By translating the guest instruction pointer (GVA -> GPA ->
+HVA in the hypervisor process) at PMI time into PERF_SAMPLE_HOST_IP and
+recording the hypervisor's non-executable file-backed mappings, host
+perf report/script can resolve guest samples to host DSOs, symbols, and
+build-IDs with no guest cooperation.
+
+Known gaps & open questions for discussion
+==========================================
+
+1. Missing guest callchain support:
+   Perf currently bails out of perf_callchain_{kernel,user}() when
+   perf_guest_state() is active on all architectures, so this RFC only
+   translates the single sampled guest IP. Supporting host-IP
+   translation for guest stack traces (where a per-sample on-stack page
+   translation cache could amortize walks across frames in the same
+   page) is left as future work.
+
+2. No cross-PMI translation caching:
+   Each PMI walks guest page tables fresh. Under hardware TDP
+   (EPT/NPT/Stage-2), guest page-table updates, INVLPG/TLBI, and CR3
+   loads do not trap to KVM, so caching GVA -> HVA across PMIs risks
+   stale symbol attribution on guest remaps or THP splits.
+
+3. UAPI for host IP sampling (Patch 1):
+   Is PERF_SAMPLE_HOST_IP alongside PERF_SAMPLE_IP (placed before
+   PERF_SAMPLE_AUX so AUX remains last in PERF_RECORD_SAMPLE) the right
+   UAPI, or would maintainers prefer a different representation?
+
+4. Filtering non-executable hypervisor mappings via attr.mmap_bpf
+   (Patch 2):
+   Hypervisors map guest memory without PROT_EXEC, so PERF_RECORD_MMAP
+   misses DAX/file-backed guest images, while enabling attr.mmap_data
+   system-wide floods the ring buffer with anonymous data mappings from
+   every process. Patch 2 adds attr.mmap_bpf to run an attached
+   BPF_PROG_TYPE_PERF_EVENT program (with access to the target
+   vm_area_struct) as a per-event filter in perf_event_mmap_match().
+   Because it attaches to a non-tracing event's own event->prog and is
+   evaluated per sideband perf_event in perf_iterate_sb(), separate
+   perf commands do not filter each other's mmap records. However,
+   setting attr.mmap_data still incurs system-wide d_path() preparation
+   in perf_event_mmap_event() before per-event filtering, and reusing
+   event->prog means a single perf_event cannot carry both an overflow
+   BPF filter and an mmap_bpf filter (perf record puts mmap_bpf on a
+   dedicated dummy tracking event). Is BPF filtering of mmap_data the
+   right mechanism here?
+
+5. NMI-safe KVM guest-to-host IP translation (Patches 3-7):
+   Patch 3 pairs synchronize_srcu_expedited(&kvm->srcu) with
+   synchronize_rcu_expedited() in kvm_swap_active_memslots() for
+   lockless NMI-safe memslot lookup and adds
+   kvm_vcpu_read_guest_nofault() using copy_from_user_nofault().
+   Patches 4-7 implement kvm_arch_vcpu_get_ip_gpa() for x86 (including
+   nested EPT/NPT), arm64, riscv, and loongarch. Feedback on the KVM
+   locking/RCU tradeoffs and per-arch walkers is especially welcome.
+
+Series overview
+===============
+
+- Patch 01: Add PERF_SAMPLE_HOST_IP and optional ->get_host_ip() on
+  perf_guest_info_callbacks.
+- Patch 02: Add attr.mmap_bpf to allow BPF filtering of non-executable
+  mmap_data events.
+- Patch 03: Add common NMI-safe KVM guest-to-host IP translation
+  infrastructure (kvm_vcpu_read_guest_nofault(), kvm_guest_get_host_ip()).
+- Patch 04: Implement kvm_arch_vcpu_get_ip_gpa() on x86.
+- Patch 05: Implement kvm_arch_vcpu_get_ip_gpa() on arm64.
+- Patch 06: Implement kvm_arch_vcpu_get_ip_gpa() on riscv.
+- Patch 07: Implement kvm_arch_vcpu_get_ip_gpa() on loongarch.
+- Patch 08: Sync tools/include/uapi/linux/perf_event.h.
+- Patch 09: Add PERF_SAMPLE_HOST_IP parsing, synthesis, build-id hit
+  marking, perf record --host-ip, and sample-parsing test updates.
+- Patch 10: Resolve sample->host_ip against machines->host and fall
+  back to host symbolization for unresolved guest samples.
+- Patch 11: Add host_ip, host_dso, and host_sym sort keys in perf
+  report and output fields in perf script.
+- Patch 12: Discover hypervisor processes via /proc and synthesize
+  existing non-executable file-backed data mappings for --host-ip.
+- Patch 13: Add the kvm_mmap_filter BPF skeleton to filter runtime
+  non-executable hypervisor mappings via attr.mmap_bpf.
+- Patch 14: Support host_ip in BPF sample filters (--filter) and test.
+- Patch 15: Anonymize sampled host_ip values in aslr_tool.
+- Patch 16: Add the host-ip-sym C unit test suite for fallback
+  symbolization, sorting, and ASLR anonymization.
+
+Prerequisites
+=============
+
+This series is based on torvalds/master (19cc08c1a6a6) plus two small
+pre-existing fix series posted separately:
+- perf/bpf: Fix BPF program inheritance and overflow races
+  https://lore.kernel.org/linux-perf-users/20261201071653.827828-1-irogers@google.com/
+- perf evsel: Add missing bounds checks in __evsel__parse_sample()
+  https://lore.kernel.org/linux-perf-users/20261201071435.824674-1-irogers@google.com/
+
+Development & testing notes
+===========================
+
+This prototype, tests, and changelogs were developed with an AI coding
+assistant and reviewed with Sashiko.
+
+Tested:
+- Build-tested kernel/events/core.o and KVM across x86_64, arm64,
+  riscv, loongarch, CONFIG_BPF_SYSCALL=n, and CONFIG_BPF_EVENTS=n.
+- Build-tested tools/perf across intermediate split commits and at HEAD
+  with BUILD_BPF_SKEL=1 EXTRA_CFLAGS=-DREFCNT_CHECKING=1 and
+  BUILD_BPF_SKEL=0 NO_LIBBPF=1, passing
+  'perf test "Sample parsing" "PERF_SAMPLE_HOST_IP"'.
+- Runtime-tested in x86_64 QEMU/KVM (CONFIG_PROVE_LOCKING=y,
+  CONFIG_PROVE_RCU=y): verified 2MB huge-page (797/797) and 4KB 4-level
+  (800/800) guest IP-to-HVA translations, plus end-to-end
+  'perf record --host-ip' + kvm_mmap_filter capturing a non-executable
+  PROT_READ file-backed guest image and symbolizing guest execution in
+  perf report/script with zero lockdep/RCU splats.
+- Runtime-tested in arm64 QEMU/KVM (VHE EL2, CONFIG_PROVE_LOCKING=y,
+  CONFIG_PROVE_RCU=y): verified MMU-off (154/154) and non-identity
+  Stage-1 MMU-on (391/391) guest IP-to-HVA translations.
+
+Not runtime-tested:
+- riscv and loongarch KVM guest IP translation (compile-tested only).
+- x86 nested EPT/NPT guest IP translation (compile-tested only).
+
+Ian Rogers (16):
+  perf/core: Add PERF_SAMPLE_HOST_IP sample format
+  perf/core, bpf: Support BPF filtering of mmap_data events
+  KVM: Add NMI-safe guest-to-host IP translation infrastructure
+  KVM: x86: Implement kvm_arch_vcpu_get_ip_gpa()
+  KVM: arm64: Implement kvm_arch_vcpu_get_ip_gpa()
+  KVM: riscv: Implement kvm_arch_vcpu_get_ip_gpa()
+  KVM: loongarch: Implement kvm_arch_vcpu_get_ip_gpa()
+  tools headers UAPI: Sync linux/perf_event.h with the kernel sources
+  perf tools: Add PERF_SAMPLE_HOST_IP parsing, synthesis, and record
+    --host-ip
+  perf symbol: Support host IP resolution and guest fallback
+    symbolization
+  perf report, script: Add host_ip, host_dso, and host_sym fields
+  perf record: Synthesize hypervisor file-backed data mappings for
+    --host-ip
+  perf record: Filter runtime hypervisor data mmaps with BPF for
+    --host-ip
+  perf bpf-filter: Support host_ip in BPF sample filters
+  perf aslr: Anonymize sampled host_ip values
+  perf test: Add PERF_SAMPLE_HOST_IP symbolization, sorting, and ASLR
+    tests
+
+ arch/arm64/include/asm/kvm_nested.h           |   2 +
+ arch/arm64/kvm/arm.c                          |  38 +
+ arch/arm64/kvm/at.c                           |  39 +-
+ arch/loongarch/kvm/vcpu.c                     | 104 +++
+ arch/riscv/kvm/vcpu.c                         | 103 +++
+ arch/x86/include/asm/kvm-x86-ops.h            |   1 +
+ arch/x86/include/asm/kvm_host.h               |   7 +-
+ arch/x86/kvm/mmu.h                            |  14 +-
+ arch/x86/kvm/mmu/mmu.c                        |  53 +-
+ arch/x86/kvm/mmu/paging_tmpl.h                |  86 +++
+ arch/x86/kvm/svm/nested.c                     |  17 +-
+ arch/x86/kvm/vmx/main.c                       |   9 +
+ arch/x86/kvm/vmx/nested.c                     |   5 +-
+ arch/x86/kvm/vmx/vmx.c                        |  16 +
+ arch/x86/kvm/vmx/x86_ops.h                    |   1 +
+ arch/x86/kvm/x86.c                            |  38 +
+ include/linux/kvm_host.h                      |   3 +
+ include/linux/perf_event.h                    |  12 +
+ include/uapi/linux/perf_event.h               |   7 +-
+ kernel/events/core.c                          | 111 ++-
+ tools/include/uapi/linux/perf_event.h         |   7 +-
+ tools/perf/Documentation/perf-record.txt      |   7 +
+ tools/perf/Documentation/perf-report.txt      |   3 +
+ tools/perf/Documentation/perf-script.txt      |   4 +
+ tools/perf/builtin-record.c                   |  25 +-
+ tools/perf/builtin-script.c                   |  48 ++
+ tools/perf/tests/Build                        |   1 +
+ tools/perf/tests/builtin-test.c               |   1 +
+ tools/perf/tests/host-ip-sym.c                | 691 ++++++++++++++++++
+ tools/perf/tests/sample-parsing.c             |   7 +-
+ tools/perf/tests/shell/record_bpf_filter.sh   |   8 +
+ tools/perf/tests/tests.h                      |   1 +
+ tools/perf/util/Build                         |   3 +
+ tools/perf/util/addr_location.c               |   7 +
+ tools/perf/util/addr_location.h               |   4 +
+ tools/perf/util/aslr.c                        |  32 +
+ tools/perf/util/aslr.h                        |   3 +-
+ tools/perf/util/bpf-filter.c                  |   3 +-
+ tools/perf/util/bpf-filter.l                  |   1 +
+ tools/perf/util/bpf_kvm_mmap.c                | 120 +++
+ .../perf/util/bpf_skel/kvm_mmap_filter.bpf.c  |  79 ++
+ tools/perf/util/bpf_skel/sample-filter.h      |   3 +-
+ tools/perf/util/bpf_skel/sample_filter.bpf.c  |   9 +-
+ tools/perf/util/bpf_skel/vmlinux/vmlinux.h    |  25 +
+ tools/perf/util/build-id.c                    |  27 +
+ tools/perf/util/event.c                       |  58 +-
+ tools/perf/util/evsel.c                       |  22 +
+ tools/perf/util/evsel.h                       |   1 +
+ tools/perf/util/hist.c                        |  48 ++
+ tools/perf/util/hist.h                        |   6 +
+ tools/perf/util/kvm-mmap-filter.c             | 210 ++++++
+ tools/perf/util/kvm-mmap-filter.h             |  46 ++
+ tools/perf/util/perf_event_attr_fprintf.c     |   3 +-
+ tools/perf/util/record.h                      |   1 +
+ tools/perf/util/sample.h                      |   2 +
+ tools/perf/util/session.c                     |   3 +
+ tools/perf/util/sort.c                        | 114 +++
+ tools/perf/util/sort.h                        |   4 +
+ tools/perf/util/synthetic-events.c            |   8 +
+ virt/kvm/kvm_main.c                           |  64 ++
+ 60 files changed, 2336 insertions(+), 39 deletions(-)
+ create mode 100644 tools/perf/tests/host-ip-sym.c
+ create mode 100644 tools/perf/util/bpf_kvm_mmap.c
+ create mode 100644 tools/perf/util/bpf_skel/kvm_mmap_filter.bpf.c
+ create mode 100644 tools/perf/util/kvm-mmap-filter.c
+ create mode 100644 tools/perf/util/kvm-mmap-filter.h
 
 
-Otherwise, looks good to me
-
-Suzuki
-
-
->   void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
->   			    u64 size, bool may_block);
->   void kvm_stage2_flush_range(struct kvm_s2_mmu *mmu, phys_addr_t addr, phys_addr_t end);
-> diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
-> index 4ac1af622872..ec6b06ffc28b 100644
-> --- a/arch/arm64/include/asm/kvm_rmi.h
-> +++ b/arch/arm64/include/asm/kvm_rmi.h
-> @@ -58,6 +58,7 @@ enum realm_state {
->    * @state: The lifetime state machine for the realm
->    * @ia_bits: Number of valid Input Address bits in the IPA
->    * @start_level: Starting level of the Realm Translation Table
-> + * @stage2_unmapped: The Realm's protected stage-2 mappings have been removed
->    */
->   struct realm {
->   	phys_addr_t rd_phys;
-> @@ -72,11 +73,13 @@ struct realm {
->   	enum realm_state state;
->   	unsigned int ia_bits;
->   	int start_level;
-> +	bool stage2_unmapped;
->   };
->   
->   u32 kvm_rmm_ipa_limit(void);
->   
->   int kvm_init_realm(struct kvm *kvm);
->   void kvm_destroy_realm(struct kvm *kvm);
-> +void kvm_realm_unmap_stage2_all(struct kvm *kvm);
->   
->   #endif /* __ASM_KVM_RMI_H */
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index e4bfd25bda45..c2cb231ea65b 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -403,9 +403,9 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt, u64 addr, u
->    * be called while holding mmu_lock otherwise another faulting VCPU may
->    * come in and mess with things behind our backs.
->    */
-> -static void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu, phys_addr_t start,
-> -					  u64 size, bool may_block,
-> -					  enum kvm_gfn_range_filter filter)
-> +void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu, phys_addr_t start,
-> +				   u64 size, bool may_block,
-> +				   enum kvm_gfn_range_filter filter)
->   {
-
-I
->   	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
->   
-> @@ -1149,9 +1149,24 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
->   	return err;
->   }
->   
-> +static void kvm_realm_uninit_stage2(struct kvm_s2_mmu *mmu)
-> +{
-> +	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
-> +
-> +	guard(mutex)(&kvm->arch.config_lock);
-> +	if (kvm_realm_state(kvm) == REALM_STATE_NEW ||
-> +	    kvm_realm_state(kvm) == REALM_STATE_ACTIVE) {
-> +		kvm_set_realm_state(kvm, REALM_STATE_DYING);
-> +		kvm_realm_unmap_stage2_all(kvm);
-> +	}
-> +}
-> +
->   void kvm_uninit_stage2_mmu(struct kvm *kvm)
->   {
-> -	kvm_free_stage2_pgd(&kvm->arch.mmu);
-> +	if (kvm_realm_is_created(kvm))
-> +		kvm_realm_uninit_stage2(&kvm->arch.mmu);
-> +	else
-> +		kvm_free_stage2_pgd(&kvm->arch.mmu);
->   	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
->   }
->   
-> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-> index 6a8bff1d8d46..140c7f9ab2c2 100644
-> --- a/arch/arm64/kvm/rmi.c
-> +++ b/arch/arm64/kvm/rmi.c
-> @@ -16,19 +16,187 @@ u32 kvm_rmm_ipa_limit(void)
->   	return u64_get_bits(rmi_feat_reg(0), RMI_FEATURE_REGISTER_0_S2SZ);
->   }
->   
-> +static void free_rtt(phys_addr_t phys)
-> +{
-> +	kvm_account_pgtable_pages(phys_to_virt(phys), -1);
-> +	if (rmi_free_delegated_page(phys))
-> +		kvm_account_pgtable_pages(phys_to_virt(phys), 1);
-> +}
-> +
-> +/*
-> + * realm_rtt_destroy - Destroy an RTT at @level for @addr.
-> + *
-> + * Returns - Result of the RMI_RTT_DESTROY call, and:
-> + * @rtt_granule:	RTT granule, if the RTT was destroyed.
-> + * @next_addr:		IPA corresponding to the next possible valid entry we
-> + *			can target
-> + */
-> +static long realm_rtt_destroy(struct realm *realm, unsigned long addr,
-> +			      int level, phys_addr_t *rtt_granule,
-> +			      unsigned long *next_addr)
-> +{
-> +	unsigned long out_rtt;
-> +	long ret;
-> +
-> +	ret = rmi_rtt_destroy(realm->rd_phys, addr, level,
-> +			      &out_rtt, next_addr);
-> +
-> +	if (ret == RMI_SUCCESS)
-> +		*rtt_granule = out_rtt;
-> +
-> +	return ret;
-> +}
-> +
-> +static int realm_destroy_rtt_level(struct realm *realm, int level,
-> +				   unsigned long start, unsigned long end)
-> +{
-> +	ssize_t map_size;
-> +	unsigned long addr, next_addr;
-> +
-> +	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
-> +		return -EINVAL;
-> +
-> +	map_size = kvm_granule_size(level - 1);
-> +	if (WARN_ON(!IS_ALIGNED(start, map_size)))
-> +		return -EINVAL;
-> +
-> +	for (addr = start; addr < end; addr = next_addr) {
-> +		phys_addr_t rtt_granule;
-> +		long ret;
-> +		unsigned long align_addr = ALIGN(addr, map_size);
-> +
-> +		next_addr = ALIGN(addr + 1, map_size);
-> +
-> +		if (next_addr > end || align_addr != addr) {
-> +			/*
-> +			 * The target range is smaller than what this level
-> +			 * covers, recurse deeper.
-> +			 */
-> +			ret = realm_destroy_rtt_level(realm,
-> +						      level + 1,
-> +						      addr,
-> +						      min(next_addr, end));
-> +			if (ret)
-> +				return ret;
-> +			continue;
-> +		}
-> +
-> +		ret = realm_rtt_destroy(realm, addr, level,
-> +					&rtt_granule, &next_addr);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		switch (RMI_RESULT_STATUS(ret)) {
-> +		case RMI_SUCCESS:
-> +			free_rtt(rtt_granule);
-> +			break;
-> +		case RMI_ERROR_RTT:
-> +			if (next_addr > addr) {
-> +				/* Missing RTT, skip */
-> +				break;
-> +			}
-> +			/*
-> +			 * We destroy the RTT range for the full IPA
-> +			 * space, after everything is unmapped. Also we
-> +			 * descend down only if we cannot destroy a
-> +			 * top level RTT. Thus RMM must be able to walk
-> +			 * to the requested level. e.g., a block mapping
-> +			 * exists at L1 or L2.
-> +			 */
-> +			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
-> +				return -EBUSY;
-> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
-> +				return -EBUSY;
-> +
-> +			/*
-> +			 * The table has active entries in it, recurse deeper
-> +			 * and destroy the RTTs.
-> +			 */
-> +			next_addr = ALIGN(addr + 1, map_size);
-> +			ret = realm_destroy_rtt_level(realm,
-> +						      level + 1,
-> +						      addr,
-> +						      next_addr);
-> +			if (ret)
-> +				return ret;
-> +			/*
-> +			 * Now that the child RTTs are destroyed,
-> +			 * retry at this level.
-> +			 */
-> +			next_addr = addr;
-> +			break;
-> +		default:
-> +			WARN_ON(1);
-> +			return -ENXIO;
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int realm_destroy_rtts(struct kvm *kvm)
-> +{
-> +	struct realm *realm = &kvm->arch.realm;
-> +	unsigned int ia_bits = realm->ia_bits;
-> +
-> +	lockdep_assert_held(&kvm->arch.config_lock);
-> +	if (WARN_ON_ONCE(!realm->stage2_unmapped))
-> +		return -EINVAL;
-> +
-> +	/* Root RTTs remain until after the RD has been destroyed. */
-> +	return realm_destroy_rtt_level(realm, realm->start_level + 1,
-> +				       0, 1UL << ia_bits);
-> +}
-> +
-> +void kvm_realm_unmap_stage2_all(struct kvm *kvm)
-> +{
-> +	struct realm *realm = &kvm->arch.realm;
-> +
-> +	lockdep_assert_held(&kvm->arch.config_lock);
-> +
-> +	if (realm->stage2_unmapped)
-> +		return;
-> +
-> +	write_lock(&kvm->mmu_lock);
-> +	kvm_stage2_unmap_range_filter(&kvm->arch.mmu, 0,
-> +				      BIT(realm->ia_bits - 1), true,
-> +				      KVM_FILTER_PRIVATE);
-> +	write_unlock(&kvm->mmu_lock);
-> +
-> +	realm->stage2_unmapped = true;
-> +}
-> +
->   void kvm_destroy_realm(struct kvm *kvm)
->   {
->   	struct realm *realm = &kvm->arch.realm;
->   	size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
->   
-> +	/*
-> +	 * Serialize final Realm destruction with Realm creation and stage-2 unmapping,
-> +	 * which also access Realm state under config_lock.
-> +	 */
-> +	guard(mutex)(&kvm->arch.config_lock);
-> +
->   	if (!kvm_realm_is_created(kvm))
->   		goto out_free_sro;
->   
->   	kvm_set_realm_state(kvm, REALM_STATE_DYING);
->   
-> +	/*
-> +	 * REALM_DESTROY requires the realm to be non-live: all RECs must have
-> +	 * been destroyed and the root RTTs must be empty. Unmap protected IPAs
-> +	 * and destroy any non-root RTTs before tearing down the RD. The root
-> +	 * RTT pages are still owned by the RMM at this point, so keep the KVM
-> +	 * pgtable alive until after REALM_DESTROY and undelegation.
-> +	 */
-> +	kvm_realm_unmap_stage2_all(kvm);
-> +
->   	if (WARN_ON(rmi_realm_terminate(realm->rd_phys, realm->sro)))
->   		goto out_free_sro;
->   
-> +	if (WARN_ON(realm_destroy_rtts(kvm)))
-> +		goto out_free_sro;
-> +
->   	if (WARN_ON(rmi_realm_destroy(realm->rd_phys, realm->sro)))
->   		goto out_free_sro;
->   	rmi_free_delegated_page(realm->rd_phys);
-> @@ -39,6 +207,9 @@ void kvm_destroy_realm(struct kvm *kvm)
->   
->   	kvm_set_realm_state(kvm, REALM_STATE_DEAD);
->   
-> +	/* Now that the realm is destroyed, free the entry-level RTTs. */
-> +	kvm_free_stage2_pgd(&kvm->arch.mmu);
-> +
->   out_free_sro:
->   	kfree(realm->sro);
->   	realm->sro = NULL;
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+prerequisite-patch-id: 9d5da60cadbe4821cfe47b4ec47d6e2f11d635f1
+prerequisite-patch-id: 974971a9ccbd0a396dcab1c1f587d8b807ef4abb
+prerequisite-patch-id: 2b50af50ad0619ae3324a7a8932a68561ed55129
+-- 
+2.56.1.915.g69d5ec7298-goog
 
