@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116327;
-	b=Dc41X8ASwEl9vdssKXW/FFEx1qstrt51aAUYlleI2Q6TWHrmwegv/id5x79u1FsAv0lO
-	 5yhVQFT0lz/gSLEBtbLQt7Ijge+5JantkiFgNGUf5x3brcJte0MvwQAcX8wy7QgW6YJOC
-	 j2kDCTLqLisu9VdSaI+bciEywlG76DHNlWQNW2C4J1MOvDaqnHb1LSnJWqq7floaDws24
-	 IghHBqX92b/SUwq8OGx7PNvVxH19YDzTVTK96GLX1B+ePz17QajWtW7bgR0dcf291iNcs
-	 aVO+nhfwHCip79SyyRVcxai0aPzHh9WjjhIGPZOt1MiKBDRDYQ/QsFNpnXtZ5mhBcMw==
+	t=1796116655;
+	b=RwVAuc4+qqdPxm614MElQdSrRWdtAw2L/O3OCb6tByC006GCcOap+KUsfpUPTLdhBYmI
+	 nBJ+sTDU+Of+LEMy4pkXefsf/szVdsZTE1U8uY7EKCgookGq+l46mKEV7CE60x4zyfjc0
+	 bileb0EmYF/w2mi4X164pgCN2u0cm96ATvitiCq9z55JpOs5pdBfR+OxK8ROkFIc8Ly+l
+	 fyKxuYiRl+4JWNx1Lhh4o6S/LUqy/Nrti3OnNGxUgYNrt+8exEgOspxyK9ruOEDAcw+MF
+	 DVaJRVD21BTIv+UQ937g+7gEXP3lUcg10Lg7/tQ6VHleMcVFNANMMAp4sn0Vwe1Gpeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116327;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=yJ6fdrLNORuyurdtqXjc18VGP2zVLdQgtVFe2nQ3lAk=;
-	b=Cx2g0f03G9crlm/vw0CxHcUwzJVpxrhp/WOACv6eWWZYUddWcd8K4MfkUeoLmabN080K
-	 PDN2FcXPuJMMbIRDSxF+1uyo+HHAvlQHqhnj2I6Am68OOs2k0TKeUVHXSTzy7iRZGyYUQ
-	 LSP57+Cfn9cIk8eIYK+VOJZ2rKMMx0Pjq1wwVKEi3ZAzcS/F1Ty4dMSRn+/BOoQagMcD6
-	 w0WiwsswObKNNrB8g8w6yvcoM/VXo/tz/ek+7QSB5+ybwYdNe1/q85KByIFwJcpCw959+
-	 eXjzZyp242nduXxVgovgWxEp0HeV9VqhIS3I1CqXmJczh4TUmUdxnpQmDUMPEWL8E9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116655;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VOHg4f1HdWpjl4kqDIEpPLPk5MFZEdqlz0P6SvWbDhs=;
+	b=0bTgA+uQMk8Uxnr67DIX3RA3Wr4BqFZ40vZyPCLK7lurEbSBiuHHd+Tl2NXSSWm1VqQ8
+	 D5x5W0v37ejKry5LMJ0aG3imZhlRTpETU/E8ib4ripOkqIiEOzcidoO+0YwwEuAjleBGr
+	 FHfQGZNZIWXua3JpTjGMqsnRQsq6iP564zQoPlctT36xCMc1+bnkCYGpH3IfqSFgNm9As
+	 u66q1FegUtQYbk2kE4gaQWuJg7ZkewA/2ZalqE41ARuV2J3deFVnHYiXInDT2pFZrJla9
+	 l/eFAcDN8ZwHyURd1yDo7dL3V4GVdu7Ds6bG/F/bfYkYPh03M+42NXDQmQ/cBIp5sjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2ZA37Nc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=GPm+dk7H;
+	arc=none smtp.remote-ip=115.124.28.148
+Received: from out28-148.mail.aliyun.com (out28-148.mail.aliyun.com [115.124.28.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC2F606A31A
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 09:12:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFD2606A320;
+	Tue,  1 Dec 2026 09:17:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FFD2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2ZA37Nc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB7EB1F000C1;
-	Tue,  1 Dec 2026 09:12:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796116326;
-	bh=yJ6fdrLNORuyurdtqXjc18VGP2zVLdQgtVFe2nQ3lAk=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=O2ZA37NcycQ4IEqDPNqRlQEEBZQut4B0BfSX5E49LyZEXm7nlwQmQzUSD2pXLGWD5
-	 atkXyg8QKhB7SD+ake/AeTYZJQKnehhUuKWLxBAsfAxG1I5nTJVrU81oVprSn1RZSe
-	 f4POtTJJspzdPJ2rh9tWRSIGHHW12bxiY/dOAYCNyuAJ5Y/4x6Q/JDD6CXuIU5qDob
-	 kXj/W6JjUFaNZGHx9q6Ed2WaJZ+vvPGPu3EpLiyPtcmrDdq5iQ9IjhJDv04H2ilD1V
-	 YRpy0Tb7ertYbsutaIDZuMbSWMBMMh+zDvF+jnWdl1tnnQCUIi/HXtMk9Geg/OvKJo
-	 dxWFfoHLQP28w==
-Message-ID: <sashiko-outbox-242923@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] KVM: selftests: Free the stats id string when no
- stats are defined
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gokul K" <gokul02k@gmail.com>, kvm@vger.kernel.org
-In-Reply-To: <20261201090632.2482795-4-gokul02k@gmail.com>
-References: <20261201090632.2482795-1-gokul02k@gmail.com>
- <20261201090632.2482795-4-gokul02k@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 09:12:06 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=GPm+dk7H
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796116644; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=VOHg4f1HdWpjl4kqDIEpPLPk5MFZEdqlz0P6SvWbDhs=;
+	b=GPm+dk7HSH5xdXR0eOlGDUVUqoPclP/IIOwJe2qErjQ+hREzIlVNLnt7oV7VeSLr87ErDcS0v1/+RGgh5yGZb5HxuW91hQWRdqsWUwu52hn8HGuWmPl9ws7XySuBh9dKPT+p3csPTq7aDZa3jG1y2v49NggfZDDhxYOg6qwlReE=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.05600889|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0261335-0.00126391-0.972603;FP=10657372862706624451|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kE3zIk-_1796116642;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE3zIk-_1796116642 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 17:17:24 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	jasowangio@gmail.com,
+	eperezma@redhat.com
+Cc: fan.jiaming@hotmail.com,
+	xiongweimin@kylinos.cn,
+	xieyongji@bytedance.com,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] vhost-vdpa: reject mappings over unmapped VA gaps
+Date: Tue,  1 Dec 2026 17:17:20 +0800
+Message-ID: <20261201091722.46805-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,56 +65,69 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: selftests: stats_fd leak in stats_test() when
-  header.num_desc =3D=3D 0
---
+vhost_vdpa_va_map() walks a request with find_vma(), which returns the
+first VMA whose vm_end is past the address and says nothing about
+vm_start.  When uaddr lies in an unmapped gap that VMA is used anyway:
+uaddr - vma->vm_start wraps in u64 arithmetic, so the segment is filed
+under a file offset that belongs to no VMA.
 
-commit 38dd872f0f6bd2de7be54a91cb51a47a844eca82
-Author: Gokul K <gokul02k@gmail.com>
+Two patches, to be applied in this order:
 
-KVM: selftests: Free the stats id string when no stats are defined
+  1/2 vhost-vdpa: reject zero-size unmap
+      Weimin Xiong's 2026-07-16 patch, rebased onto v7.4-rc5, his
+      authorship and Eugenio's Acked-by kept.
 
-This commit frees the allocated id string in stats_test() before returning
-early when header.num_desc is zero.
+  2/2 vhost-vdpa: use vma_lookup() in vhost_vdpa_va_map()
+      The one-line change Jiaming Fan suggested while reviewing v2,
+      with Cc stable.
 
-> diff --git a/tools/testing/selftests/kvm/kvm_binary_stats_test.c b/tools/=
-testing/selftests/kvm/kvm_binary_stats_test.c
-> index b7dbde9c08436..89ae011ffae9f 100644
-> --- a/tools/testing/selftests/kvm/kvm_binary_stats_test.c
-> +++ b/tools/testing/selftests/kvm/kvm_binary_stats_test.c
-> @@ -53,6 +53,7 @@ static void stats_test(int stats_fd)
->  	/* Sanity check for other fields in header */
->  	if (header.num_desc =3D=3D 0) {
->  		ksft_print_msg("No KVM stats defined!\n");
-> +		free(id);
->  		return;
->  	}
+Patch 2 has to come after patch 1 because vma_lookup() makes a request
+that reaches a gap fail on the first iteration, and the rollback in
+vhost_vdpa_va_map() then runs with size 0, which is the case patch 1
+closes.  Measured on v7.4-rc5 with two probe vdpa parents, one with
+dma_map() and one with set_map() only, and the four states built from
+the files of this series.  For a one page request whose uaddr lies in
+a hole below a shared file-backed VMA:
 
-[Severity: Low]
-Does this early return still leak stats_fd?
+  pristine    mapped, offset=0xfffffffffffff000 reaches the parent
+  patch 2     -EINVAL, and the rollback removes every mapping of the
+              address space, two of them not named by the request
+  patch 1 + 2 -EINVAL, and those mappings survive
 
-main() passes newly opened or duplicated file descriptors directly to
-stats_test(), such as stats_test(kvm_dup(vm_stats_fds)) and
-stats_test(vm_get_stats_fd(vms[i])), and relies on the tail of stats_test()
-to close them:
+Removing the whole table is not new with patch 2: it is already
+reachable today with a uaddr above every VMA, and that is the route on
+which the set_map-only parent was seen to be reprogrammed with an
+empty table (set_map, nmaps 0).  Patch 1 stops both cases.
 
-tools/testing/selftests/kvm/kvm_binary_stats_test.c:stats_test() {
-    ...
-	free(stats_data);
-	free(stats_desc);
-	free(id);
+Changes in v3:
+ - vma_lookup() instead of skipping the unmapped gap, following
+   Jiaming Fan: skipping leaves a request with a hole in the middle
+   partly mapped, and userspace cannot tell that from one mapped in
+   full
+ - patch 1 added, so that the guard and the lookup change land
+   together
 
-	close(stats_fd);
-	TEST_ASSERT(fcntl(stats_fd, F_GETFD) =3D=3D -1, "Stats fd not freed");
-}
+Weimin: your authorship and Eugenio's Acked-by are intact on patch 1
+and you are cc'd on the series; if you would rather resend it
+yourself, say so and I will drop it from mine.
 
-Placing a label right before free(id) at the end of stats_test() and jumping
-to it here would free id and close stats_fd without touching the
-uninitialized stats_data and stats_desc pointers.
+Link: https://lore.kernel.org/all/20261126072414.97199-1-fangxy@xiaopeng.com/
+Link: https://lore.kernel.org/all/20260716030238.124368-1-xiongwm2026@163.com/
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201090632.2482=
-795-1-gokul02k@gmail.com?part=3D3
+Fang Xieyan (1):
+  vhost-vdpa: use vma_lookup() in vhost_vdpa_va_map()
+
+xiongweimin (1):
+  vhost-vdpa: reject zero-size unmap
+
+ drivers/vhost/vdpa.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+-- 
+2.50.1
+
