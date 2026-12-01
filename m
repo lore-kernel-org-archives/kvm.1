@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119257;
-	b=3oWsFlbTkVVr7hvesLkPbrZAdW5N4gizynyYCiT2uBSa95vdXPz5JSuNCsc3MWqoOO7d
-	 /Sa0+euJxZLIuZNzBmgwbaLjI/h7l+vUDiJ3TtQGltTvATRJAbI7ySs3gkF2an+V8mSiA
-	 4jMGg5RD6w0l4qMUs7vaDvJEpnAG87V5Al4xeEBrViX61kHYvP/4KEb0BXS8RNXHODz6X
-	 s6I+ex6T8FvOv1Bbhwz/JJb1WxcliyXR1CeB4zmLOYvYyPWmUfaVclv7PeiX5owy8LPJe
-	 75ESWO3BINGUrdes/Irh+wcm+r7yrVWpHJm3gBwKnU7LJEcgzB2eeGukKh3vYPLwGvw==
+	t=1796119968;
+	b=bOlxNF51hNPu0sjtZWuR5J+16Ug9Sv+omAkq7fPi6DBMklpDatXaJjElgCQ49SdkLdWv
+	 Vlw5OWxQC12EB5JWfXgpAtX8wnjjHsKyVxhC4G895lzGO4Cv3rE6a59sMolUsiBzIlFv0
+	 ssnsx+OfgiSJX2avQaSJj456QQCrLUhSCJsaTIw5X6guoVXgVUASN4305+Cfk/l4ELOl2
+	 o3NHw09AWAnhwqM7vIOfsYnmpGCM59fj8zy8AVXuiAWe0+EbKGHQFi+WR8grf4L/hFsYk
+	 0Lsu/nfHHRpyvelq25ydG/h/Z7gUzEoAwYwsRWPOga3/vr1vsyqKw4lAXv7FL/OI7ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119257;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=oY7n8e4OjlO+jux6a+1aMulSd4WVRtWPxXiSVM3m0oM=;
-	b=ubsqvbcE377OA08Rcq7Vb7e3XQulV1ZUaPQHk3EfMTUaxJkLuSgBNVR6JfbziYR++4Wx
-	 7GfZynF81bxeDa7dC8AbtH5vWti5DMRUUjW6dB18YyGNb75aq4zgE0xJybHYpuCQ7M8zZ
-	 1Sso6U29H249nIWfh5ODPO2n4OzIqYMiUoAK9oZoqeuXyBKwr8Cep4q906AegmziaOqG9
-	 Nt+Gmm717zeuRz2Qty6C3HOg8rNzIWV/kPEqayzwzvznqonPq67qYqDKI9gf7aaqHqCAD
-	 hzWD+RE0LRrlBR/zPljfZr8Odw0wzgVODibsQiWKLbikhnvwngj+uw8/+iNrkzyGSgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119968;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cJWv8rzLol9or5PcO4EUN5DUE0m+KaS7HIHsCJVT52I=;
+	b=gQ3U1CT32xvDN5GsTaGfPM4O/+Pm6zn9jh+yyo4mY1Eh3kYv9CHyNmAzsNcj2P3EG70J
+	 QsmPEKS0sCTKhvj4koLToL0qv5vpNpfyDa7Z2Nici7D52WC6qtkXIRMrlQAGtAdZ7kYUQ
+	 9Rp9K5ldcheY5qzecOGjc9shLlRfA1FED/6ZjYH7Mi0mXncJKodggAAUmoifBk51nLi18
+	 oyxECkKIpQSTetgwVcfagKB9CN3/fKBQxv5jMM6xBoY1n4+U3joRW8pnttvuJCg4lRmiD
+	 8Bfze5tMOHBuftc2N8DKuN23i4iYeTnOaD1Pw3+Ti7xbMgMmAI3laZW2+kuzgJdpLOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQVSCWCB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="npQSeu/U";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6157606A31A
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 10:00:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84928606A31A;
+	Tue,  1 Dec 2026 10:12:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQVSCWCB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ACE71F00897;
-	Tue,  1 Dec 2026 10:00:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=npQSeu/U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 081421F00893;
+	Tue,  1 Dec 2026 10:12:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119257;
-	bh=oY7n8e4OjlO+jux6a+1aMulSd4WVRtWPxXiSVM3m0oM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UQVSCWCBbU6OUabmXOskSpCXhFcpft+z/1YzuR/D8IBk0fuVI6QBgLe7dHH/LWNz+
-	 Kz9BuPfadYvRuXyUgO9Je7vjriWeUijScohPzFz1n0ybmja5uabup4O2SPBFmOYr/L
-	 +Rc26svTAw0HpgwUazDR3ZaDpM86mJc1E+k1BY68dBJwrC5Qzvbug3cI/hWm11ZGzR
-	 g8syDZ9hI4+BdYM1LkeEvCptHcyhnwmTjT7RFqtJcRF95wDLmxO2dZwOT5M7ijkief
-	 Xl/bx9DPeQgv/aKD366qDV5B0kvLbuBZcc4q/vcQkjRWF35QPDhOrYYoK7oThR2HiU
-	 RW3VyAvldselg==
-Message-ID: <sashiko-outbox-243025@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 3/7] KVM: SVM: Implement GET_AP_APIC_IDS NAE event
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261201094525.1240736-4-joro@8bytes.org>
-References: <20261201094525.1240736-1-joro@8bytes.org>
- <20261201094525.1240736-4-joro@8bytes.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 10:00:56 +0000
+	s=k20260515; t=1796119967;
+	bh=cJWv8rzLol9or5PcO4EUN5DUE0m+KaS7HIHsCJVT52I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=npQSeu/UGDr2GtTLgurTyyK0b6CpTgGy9qw60tVDcqVgaXJZve5OXTXpid/wDhLWY
+	 L4+0MJTB7vkNJvfcHSc3dukbb6lDE0s6CxNQKbXtmjvnoV6Qj9seIYpTN2Nx67TlvU
+	 ExUrUfbO6u/hOLTBUOtJ+CaxKkC1OuSfGwDwS5FsfN5ailWabnv8rU4d+JlzTpMTiM
+	 h8NlXFZbYGkSzHrlK7bedFjKh0w/7KihjjLzPGJSqNkIk+HxoxB/jQ4edkpE1c04uf
+	 VYaApHPDbpagmAnbETV5FUYS+cT3msmdDrOf/tyUCPAOv4s/ml7zBs1x32lUCjCcIk
+	 ezlPWdFvuHUdg==
+Message-ID: <613d6203-e28c-4a00-bb47-cb1a41ee2029@kernel.org>
+Date: Tue, 1 Dec 2026 11:12:29 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,85 +50,137 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
+ compile-time folded pgtable
+To: Andrew Morton <akpm@linux-foundation.org>,
+ Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Russell King <linux@armlinux.org.uk>, Huacai Chen
+ <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>,
+ Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+ Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, loongarch@lists.linux.dev,
+ linux-mips@vger.kernel.org, linux-arch@vger.kernel.org, linux-mm@kvack.org,
+ kvm@vger.kernel.org, kvm-riscv@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linux-openrisc@vger.kernel.org,
+ stable@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261130160513.b6c6fc2c27f764dc2dd96ee0@linux-foundation.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] KVM: SVM: incomplete GET_APIC_IDS VMGEXIT on -EINTR in
-  sev_snp_get_apic_ids()
---
+On 12/1/26 01:05, Andrew Morton wrote:
+> On Mon, 30 Nov 2026 17:18:33 +0000 Yeoreum Yun <yeoreum.yun@arm.com> wrote:
+> 
+>> Using ptep_get() and its counterparts in common code is suboptimal on
+>> kernel configurations with generic compile-time folded page tables.
+>> By default, ptep_get() and its friends expands to READ_ONCE(),
+>> forcing the compiler to emit a load even when the value is not used afterwards.
+>>
+> 
+> lazy drive-by comment:
+> 
+>>  Documentation/mm/page_tables.rst            | 84 +++++++++++++++++++++++++----
+>>  arch/arm/include/asm/page-nommu.h           |  4 +-
+>>  arch/arm/include/asm/pgtable-2level-types.h | 20 +++++--
+>>  arch/arm/include/asm/pgtable.h              |  2 -
+>>  arch/arm64/include/asm/pgtable.h            | 23 --------
+>>  arch/loongarch/include/asm/pgtable.h        |  2 +
+>>  arch/loongarch/kvm/mmu.c                    | 20 ++++---
+>>  arch/mips/include/asm/pgtable.h             |  2 +
+>>  arch/openrisc/include/asm/pgtable.h         |  3 --
+>>  arch/riscv/kvm/mmu.c                        | 20 ++++---
+>>  arch/riscv/mm/fault.c                       | 52 +++++++++++-------
+>>  arch/x86/include/asm/pgtable.h              | 14 +++++
+>>  arch/x86/kernel/cpu/common.c                |  2 +-
+>>  arch/x86/kernel/machine_kexec_64.c          |  2 +-
+>>  arch/x86/mm/dump_pagetables.c               | 18 ++++---
+>>  arch/x86/mm/init.c                          |  2 +-
+>>  arch/x86/mm/pat/set_memory.c                |  6 +--
+>>  include/asm-generic/pgtable-nop4d.h         | 54 +++++++++++++++----
+>>  include/asm-generic/pgtable-nopmd.h         | 54 +++++++++++++++----
+>>  include/asm-generic/pgtable-nopud.h         | 56 +++++++++++++++----
+>>  include/linux/pgtable.h                     | 69 +++++++++++++++++-------
+>>  21 files changed, 369 insertions(+), 140 deletions(-)
+> 
+> afaict, this series is an unquantified speed/.text improvement?  That's
+> a lot of churn!  What actual benefit are we getting from it?
 
-commit bf4fda927f82a937a9bfab8fabf43d37858e2284
-Author: Joerg Roedel <joerg.roedel@amd.com>
+This is one relevant bit in the description above:
 
-KVM: SVM: Implement GET_AP_APIC_IDS NAE event
+"This issue was recently reported by Christophe Leroy [1] for ppc32
+preventing futher code conversion to ptep_get()/pmdp_get()/... helper
+and the same behavior can also be observed on arm64 when built with
+2- or 3-level page tables"
 
-This commit implements the GHCB APIC ID List VMGEXIT event for SEV-SNP
-guests when direct VMSA support is enabled.
+-- 
+Cheers,
 
-> diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> index 18ccab1139895..f22490f86a4ab 100644
-> --- a/arch/x86/kvm/svm/sev.c
-> +++ b/arch/x86/kvm/svm/sev.c
-[ ... ]
-> @@ -4261,6 +4262,93 @@ static int sev_snp_ap_creation(struct vcpu_svm *sv=
-m)
->  	return 0;
->  }
-> =20
-[ ... ]
-> +static int sev_snp_get_apic_ids(struct vcpu_svm *svm)
-> +{
-> +	struct kvm_vcpu *vcpu =3D &svm->vcpu;
-> +	struct kvm *kvm =3D vcpu->kvm;
-> +	struct sev_apic_id_desc *desc;
-> +	unsigned int nr_vcpus, size;
-> +	unsigned int i;
-> +	gpa_t gpa, end_gpa;
-> +	gfn_t gfn;
-> +	u64 pages, len;
-> +
-> +	nr_vcpus =3D atomic_read(&kvm->online_vcpus);
-> +	size =3D sizeof(*desc) + (nr_vcpus * sizeof(desc->apic_ids[0]));
-> +
-> +	pages =3D vcpu->arch.regs[VCPU_REGS_RAX];
-> +	if (pages < PFN_UP(size)) {
-> +		vcpu->arch.regs[VCPU_REGS_RAX] =3D PFN_UP(size);
-> +		return 1;
-> +	}
-> +
-> +	gpa =3D svm->vmcb->control.exit_info_1;
-> +	if (!PAGE_ALIGNED(gpa) ||
-> +	    check_mul_overflow(pages, (u64)PAGE_SIZE, &len) ||
-> +	    check_add_overflow(gpa, len - 1, &end_gpa) ||
-> +	    !page_address_valid(vcpu, gpa) ||
-> +	    !page_address_valid(vcpu, end_gpa & PAGE_MASK))
-> +		goto invalid_buffer;
-> +
-> +	for (gfn =3D gpa_to_gfn(gpa); gfn <=3D gpa_to_gfn(end_gpa); gfn++) {
-> +		struct kvm_memory_slot *slot =3D gfn_to_memslot(kvm, gfn);
-> +
-> +		if (kvm_is_error_hva(gfn_to_hva_memslot(slot, gfn)) ||
-> +		    kvm_is_private_gfn(kvm, gfn))
-> +			goto invalid_buffer;
-> +
-> +		if (signal_pending(current))
-> +			return -EINTR;
-> +		cond_resched();
-> +	}
-
-[Severity: High]
-Does returning -EINTR here leave the SVM_VMGEXIT_GET_APIC_IDS event
-uncompleted while telling the guest it succeeded?
-
-Before dispatching to sev_snp_get_apic_ids(), sev_handle_vmgexit() clears
-ghcb->save.valid_bitmap in sev_es_sync_from_ghcb() and presets the GHCB
-return code to success via svm_vmgexit_success(svm, 0).  Hardware has
-already advanced the guest RIP past VMGEXIT, and no
-vcpu->arch.complete_userspace_io callback is installed when returning
--EINTR.  On the next KVM_RUN, svm_prepare_switch_to_guest() syncs the
-preset success status back to the GHCB and resumes the guest past VMGEXIT
-without ever writing the APIC ID descriptor to guest memory.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201094525.1240=
-736-1-joro@8bytes.org?part=3D3
+David
