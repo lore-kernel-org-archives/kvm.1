@@ -1,64 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118086;
-	b=fHEDm7EGHDj7JkXK2GMDBPq1K9yA8Dxe+HZvS61DMZZcwTKV5H5fWQ7dIi9aNdox8TZE
-	 1Ef7Tw1bgSyyYsMuXyBESJyl9dpEoPDG6q33iPo7kDpZmCXKBDnUOVwydTeMO+LGrIyS+
-	 G8AkNFnvSabFKTCeSyf2u9SSc++7fzjzc3hoZGQS0jF9XAWV05z0mlbpME4nx7ZY6LyH8
-	 3ydxg+clADI6WF/WwMXwpHTaTJPeOvkfU/Hx3UgYuqOjM0f4VrF/PoxTsy69nJm/Zszop
-	 v5YMDdIxKeh15qsJGPOhPqF2+8YZ3mFWcC2FEliPZb1e0sGvYeVdyYnNJniwD2y3XVQ==
+	t=1796118342;
+	b=2WBjEvycHa2wJBEQdDcqO0UXRBFNR7nGtkVMTV3JQbjFuKDlY8EibblA7Q90FbT74KDr
+	 q3z6WNp0mrF1XJCbGxPSz8PawZHnBzKCWlRpMzdyNjS2iYcFqTbiSSlrLYJOL+tcGpGrh
+	 is0aXBPZj5Jazj3p6aO+y/vV91ysAnch5L+8d66p1ExDF7cpoTVoQm1Fi7vf83cYhctGn
+	 TgrhyczpKaoC82Gp32EvDSltdc9uaNs9Aby73gn1t2NH2mtB52Y+JPIu/LuvHk+pru09a
+	 V0ZfL5b9qR0lzli9+JdfR/Zg9FF1vEg9+avbI0bWuXGhmiE+N5CDt+hLHuq8UYgeJ2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118086;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DolwJWVI8wlx0Xq+mTE8OVEySguuB5plRVunM6HSgXE=;
-	b=VeEZt4ORTUKVqkeKLpBqYtv9RXzoPjixLNss5Yj+gvZlC/9VsG0n/M2TaerwrP8ExqNC
-	 xAWrPtF3kd+QFkPCWF2i/YqSrxp77xhHW3YXQ+6IkRh8gPDRvFA+iXOQLf4yT9j+iLDvp
-	 pRLOkRcz/OtST8/63hGu0KeKJqYVkRPDnGpB4hbtbnyd/M4EhBTFcig7Hsband3lRgwGO
-	 6elrctl8nPMbGhntCbfRGAtry8z1DWtHkVCgmpPWy/YRBZ7XMN4I27tFZrskkiGu/6Uzl
-	 /xeIwhCK8P/3/7Xrc/5IJVnrowpNlA/1U6rlfTSWRSXRIJI5OBkqlekDGV0gzIsqw+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118342;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=sobnCan6FjXL7ruKrsatbmd3M6Avh3kSEVekSwFR0iI=;
+	b=lz4j2gWQ5GaRWairrxlMhaF1krJ8MoG7bLzCkkDx5iSDpkELES0dR74iZ3iMzhehM1LN
+	 H6DNp/taNHHUhv53cnGsEEp8/oZnRp5kcOoIpdmTfUAO3Fmc7b3hWvxowyY8UD8Xl3HYa
+	 CvFks7AYrPPIfcFxczLchiel67LwqZRl1Hk5HfO+bOdT/Ygu6EChKVRfDzMtcdGI7gJ40
+	 Wrcix7mcsD0bK+TaAvdlQjdo9JS5H5b1/cUrLBiwWrHCQPsUmLuqZozya7bVSctb5H2bS
+	 HoxjYQLAQbgz6vZMBfVnZR1dsTKu7Nj34QWTgenHDyajj2qMEpiXTnbYw2rrOH3HzpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PG6JiJjy;
-	arc=none smtp.remote-ip=115.124.28.145
-Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
+	dmarc=none header.from=8bytes.org;
+	spf=pass smtp.mailfrom=8bytes.org;
+	arc=none smtp.remote-ip=85.214.250.239
+Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 88CFF606A680;
+	Tue,  1 Dec 2026 09:45:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88CFF606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
+Received: from io.home.8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC71606A31A;
-	Tue,  1 Dec 2026 09:41:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC71606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PG6JiJjy
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796118076; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=DolwJWVI8wlx0Xq+mTE8OVEySguuB5plRVunM6HSgXE=;
-	b=PG6JiJjyHBwIVUASVTD3daLZsCbNLK9qZiDhP8LO1C5MfuGQJye//bCB6evIjEnN2NnWLxLkkyHjOGQpD2x3KOfQjRxqCa6I4M0rUu4Fpda+QZC90Yoz9cRdefeHBuch+815yCe2kvzEsOkMwp5mYy98/BfhWOf4ejp7yRmEXik=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09639896|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.065667-0.00351377-0.930819;FP=7617729374879889147|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kE3YeJS_1796118074;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE3YeJS_1796118074 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 17:41:15 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	"Jason Wang" <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"Xie Yongji" <xieyongji@bytedance.com>,
-	xiongweimin <xiongweimin@kylinos.cn>,
-	virtualization@lists.linux.dev,
+	by mail.8bytes.org (Postfix) with ESMTPSA id 2B32224586F;
+	Tue,  1 Dec 2026 10:45:34 +0100 (CET)
+From: =?UTF-8?q?J=C3=B6rg=20R=C3=B6del?= <joro@8bytes.org>
+To: Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>
+Cc: Michael Roth <michael.roth@amd.com>,
+	Liam Merwick <liam.merwick@oracle.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	Ninad Naik <ninadnaik07@gmail.com>,
+	Joerg Roedel <joerg.roedel@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
 	kvm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] vhost-vdpa: skip unmapped gap in vhost_vdpa_va_map()
-Date: Tue,  1 Dec 2026 17:41:14 +0800
-Message-ID: <20261201094114.70256-1-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <OS3PR01MB1025190F5285E8D5EC0BCF66CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-References: <20261126072414.97199-1-fangxy@xiaopeng.com> <OS3PR01MB102513620123817B5CC67D58CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com> <OS3PR01MB1025190F5285E8D5EC0BCF66CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	coconut-svsm@lists.linux.dev,
+	joro@8bytes.org
+Subject: [PATCH v4 4/7] KVM: SEV: Allow VMSA pages in SNP launch updates
+Date: Tue,  1 Dec 2026 10:45:22 +0100
+Message-ID: <20261201094525.1240736-5-joro@8bytes.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201094525.1240736-1-joro@8bytes.org>
+References: <20261201094525.1240736-1-joro@8bytes.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -70,35 +65,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Jiaming,
+From: Joerg Roedel <joerg.roedel@amd.com>
 
-> Weimin already sent the rollback fix in July [1]. I've asked him for a
-> rebased v2, vma_lookup() can go on top of that.
+Pass the firmware VMSA page type through KVM_SEV_SNP_LAUNCH_UPDATE.
+Accept exactly one 4 KiB page per request when KVM_CAP_SNP_DIRECT_VMSA is
+enabled. Keep measurement independent of association with a vCPU.
 
-Done, in that order: patch 1 is Weimin's July change rebased onto
-v7.4-rc5 with his authorship and Eugenio's Acked-by kept, patch 2 is
-your line, with Suggested-by on it.  The gap-skipping is gone.
+Require VMPL 0 and match sev_features against the VM's configured
+VMSA features before submitting the page to firmware.
 
-> vma_lookup() just makes it easier to hit.
+Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
+---
+ arch/x86/include/uapi/asm/kvm.h |  1 +
+ arch/x86/kvm/svm/sev.c          | 20 ++++++++++++++++++++
+ 2 files changed, 21 insertions(+)
 
-Right, and that is what puts patch 1 in front: with patch 2 alone, the
-request that fails on a gap takes every mapping of the address space
-with it.  The four-state numbers are in the notes of patch 1.
+diff --git a/arch/x86/include/uapi/asm/kvm.h b/arch/x86/include/uapi/asm/kvm.h
+index 00ce265391e1..f3c389d3c70e 100644
+--- a/arch/x86/include/uapi/asm/kvm.h
++++ b/arch/x86/include/uapi/asm/kvm.h
+@@ -885,6 +885,7 @@ struct kvm_sev_snp_launch_start {
+ /* Kept in sync with firmware values for simplicity. */
+ #define KVM_SEV_PAGE_TYPE_INVALID		0x0
+ #define KVM_SEV_SNP_PAGE_TYPE_NORMAL		0x1
++#define KVM_SEV_SNP_PAGE_TYPE_VMSA		0x2
+ #define KVM_SEV_SNP_PAGE_TYPE_ZERO		0x3
+ #define KVM_SEV_SNP_PAGE_TYPE_UNMEASURED	0x4
+ #define KVM_SEV_SNP_PAGE_TYPE_SECRETS		0x5
+diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+index f22490f86a4a..4d492abb233b 100644
+--- a/arch/x86/kvm/svm/sev.c
++++ b/arch/x86/kvm/svm/sev.c
+@@ -2374,6 +2374,7 @@ struct sev_gmem_populate_args {
+ 	__u8 type;
+ 	int sev_fd;
+ 	int fw_error;
++	bool vmsa_invalid;
+ };
+ 
+ static int sev_gmem_post_populate(struct kvm *kvm, gfn_t gfn, kvm_pfn_t pfn,
+@@ -2404,6 +2405,19 @@ static int sev_gmem_post_populate(struct kvm *kvm, gfn_t gfn, kvm_pfn_t pfn,
+ 		kunmap_local(src_vaddr);
+ 	}
+ 
++	if (sev_populate_args->type == KVM_SEV_SNP_PAGE_TYPE_VMSA) {
++		struct sev_es_save_area *vmsa = kmap_local_pfn(pfn);
++
++		if (vmsa->vmpl || vmsa->sev_features != sev->vmsa_features) {
++			sev_populate_args->vmsa_invalid = true;
++			ret = -EINVAL;
++		}
++
++		kunmap_local(vmsa);
++		if (ret)
++			goto out;
++	}
++
+ 	ret = rmp_make_private(pfn, gfn << PAGE_SHIFT, PG_LEVEL_4K,
+ 			       sev_get_asid(kvm), true);
+ 	if (ret)
+@@ -2467,7 +2481,10 @@ static int snp_launch_update(struct kvm *kvm, struct kvm_sev_cmd *argp)
+ 		 params.gfn_start, params.len, params.type, params.flags, params.uaddr);
+ 
+ 	if (!params.len || !PAGE_ALIGNED(params.len) || params.flags ||
++	    (params.type == KVM_SEV_SNP_PAGE_TYPE_VMSA &&
++	     (!sev->snp_direct_vmsa || params.len != PAGE_SIZE)) ||
+ 	    (params.type != KVM_SEV_SNP_PAGE_TYPE_NORMAL &&
++	     params.type != KVM_SEV_SNP_PAGE_TYPE_VMSA &&
+ 	     params.type != KVM_SEV_SNP_PAGE_TYPE_ZERO &&
+ 	     params.type != KVM_SEV_SNP_PAGE_TYPE_UNMEASURED &&
+ 	     params.type != KVM_SEV_SNP_PAGE_TYPE_SECRETS &&
+@@ -2516,6 +2533,9 @@ static int snp_launch_update(struct kvm *kvm, struct kvm_sev_cmd *argp)
+ 				  params.type == KVM_SEV_SNP_PAGE_TYPE_CPUID,
+ 				  sev_gmem_post_populate, &sev_populate_args);
+ 	if (count < 0) {
++		if (sev_populate_args.vmsa_invalid)
++			return -EINVAL;
++
+ 		argp->error = sev_populate_args.fw_error;
+ 		pr_debug("%s: kvm_gmem_populate failed, ret %ld (fw_error %d)\n",
+ 			 __func__, count, argp->error);
+-- 
+2.53.0
 
-> Are you planning a v3? If not I'm happy to pick it up and keep you
-> credited.
-
-Posted just before this reply, as its own thread so that the cover
-carries the defect:
-
-https://lore.kernel.org/all/20261201091722.46805-1-fangxy@xiaopeng.com/
-
-Nothing to pick up, thanks - Weimin has the choice to resend patch 1
-himself, which I offered him in the cover.  Patch 1 deliberately
-carries no Cc stable, for the reason in its notes; patch 2 does.
-
-Thanks again for the pointer and the repro.
-
-Fang Xieyan
-
-[1] https://lore.kernel.org/all/20260716030238.124368-1-xiongwm2026@163.com/
