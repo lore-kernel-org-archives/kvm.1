@@ -1,52 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144931;
-	b=c99/bpnnspygMyA2pJ1BGt5kWvoez7XuMJk4FTEaAJSr/0ov7cCOk9hBAeoq9sOosF7y
-	 jkS8x0yPB1zLsHWN7AjTFp6LWkESQMzeu+58Ypw86YexMn8A9w6nLHEo2F+y8Fja5COo2
-	 0cEAqMCjW5af2dOKSCdEHOuPEY8eFdeHieB3+bjj0RM4DlvKgz4Tbmh03TZvLwSnD3frO
-	 3U1meq56sbkA62+junuMJyNJfP7zDSCFMPHtJSKUGwV9eWKuW0WTIiXZ0S9PU4OjWmAv+
-	 i5YX5RVFfOB0AzsSOtAVeS8nq3uxnHaUfiQ49TQI1PVIoWTdGdfJkPEOM2VGtlfoIUg==
+	t=1796144932;
+	b=GF+VF7dKk9LYO4wheRCnF7YEVU2usuNRehOE91v9hZeu5a6aQY3XQ6dV3L+qi1k0Pqdw
+	 azlAgvQw3d4kUAZZ/jugME4KLO/lwnLjwf4BsfWuU5ZgvBoInvXAeevzyi+S5qzUZ4p79
+	 1On+kTS4vyNga04b2VDYcGu1LRPSmDfpVNljzqIfHhCtCnTFV/8BReBzHzT/jPdHx74he
+	 5t4icpTfMkWLIjj0KFH045h09CAdrlKYRcmgSyrmJ9DyJaIW0tCvhrHbgaoKMv35FS6um
+	 2dxQoqsD89A3taPg5jrTIFvhAl4lPaSang8ziPFSwsGeAgMNwnxoUHCGK6MTBCpzCIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144931;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=/agqu0GgUlytCY8Ns/j1PFhbPtJTUXxDKgeihgGRYVc=;
-	b=SbZ24Pp2mOvy9UDmHnniXkvHYZd236Pl3sBHKbtdM2uBHscokA01HDb166atos4kAQMn
-	 n7eQF25bbPXFO1p7hbkgl5bblaF5LFnGjr1KgDNpHXSNFDuFvLQN3vUzZsJoPDlloIF0S
-	 AzcZyMooYvnTMnAjtbXzUpD7gr1hBvr5XFDxxSs54oWpxG+dWD7GYE/a/5hqFLvUKSiNO
-	 pRk8OM40VuxHsyky5TpxxhImbvN9g5CHbOdPHOFUCPUQUJnJWSmOrbtMinhn3YcK0qwDc
-	 CreC2mcMfuCqVANyZraaAPi0LgwrJ7Gev8kcm1S2gOuU+NePaIF1i70onZuNj+kVRJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144932;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=OVi1Y8oGwuMRmslxoa5rBZoeT4nHiPho8v5/pIEoZyc=;
+	b=E4N6NcL9FnmzrQEnSZZp9a4HiPMvejWPlim0Iuix62SlTSEFmuNUGrwu0UhQixXpnDV+
+	 pxTzteq0XcOxucAkGX6VJWKiH8tQlaG2t+XEeqKu8lED/phZF+z4vnpqDXVrG8yX4fB9a
+	 MrrRMOB5iFhxbVcGcaRWeBns1iBlGWtPLD2XfDgT1wmkiPHYLCYX1WP6dNUGGw5Ci7ZZ6
+	 zCoiYppmnVYdODehtwVtcfclm4r/L2ssFYer3xRWXRAi112hcguLm+4hgTqQUG9Hr8ZlZ
+	 bgc481cyfBqq4E5W3u5KglUlANRFRFfBJ6Olf31w4og/AmIv+vHxOdskRD9TQwBtu7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=I0yGdOdS;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A0CB8606A320;
-	Tue,  1 Dec 2026 17:08:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0CB8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jrhilke.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AUjBMJqF;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6133F606A327
+	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 17:08:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6133F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jrhilke.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=I0yGdOdS
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3854B1BC0;
-	Tue,  1 Dec 2026 09:08:47 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 926EB3F7D8;
-	Tue,  1 Dec 2026 09:08:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144930; bh=CS7S4qyDEY/ym2/jNhqB1KEfzImwEZdl1mbLKXxYkQ8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=I0yGdOdSRNtYt3zSBTl2x80BWKArq+oYYkjctUibkV60dJKfnHSbL3sFiSK7bu750
-	 XuqEDcCidpFiZShBrCmV7fPBaYUZiNmH8kzcB1yjjuyT4XcFSwVwSo7cxShnppwMct
-	 rNnPROPHFRg5unBQzFT06HVRnSwm3wQeVYGTjtBQ=
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:15 +0000
-Subject: [PATCH v4 13/20] x86/mm: Use pgtable_level enum in
- effective_prot_pXd()
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AUjBMJqF
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f022026e60so129363435ad.0
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 09:08:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796144931; x=1796749731; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OVi1Y8oGwuMRmslxoa5rBZoeT4nHiPho8v5/pIEoZyc=;
+        b=AUjBMJqFWPnF9snOZiu14ayTSaJIzxg7QdH2LoUybH8MDrfiGFdT+I9uEf5p70Jl9k
+         I8D8mcAig+wajHd0hiTqVW3PNtVaD+kt3DRbcXiJtK/KVr54bjEKAw6gb4D4vPo2f76G
+         JKkdchtPqYbbLrWvtgdDD6QS3u4x4J4ii+GMaCfRSbMGm6pjwFmaoLQaDuW3QpOaBl8t
+         vSaFjR+biaYDZY3IPW7BbHfrGXtOwGjl1ic1qbnggPEC1z/4j0H+wAcjonVFDwZ9Q312
+         19Y7kknZRK+7VB7yUxABHP5U2aOPwhM2+17KFOGuUE4iQvw+rJ4kSmZbPTbp2mVAdQcX
+         AG3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796144931; x=1796749731;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OVi1Y8oGwuMRmslxoa5rBZoeT4nHiPho8v5/pIEoZyc=;
+        b=U/YAkptx80iOBh4FTbQNrT3MqNS/EmLHZjYvoIfO1DTLQCTjG7UmpPZkfjdSzYamFy
+         jb6J70uLQqhDfuXJjAfzkFpuKhsO5ogBL86LtDXFtpiw9SsPQTrMRfWbfO4OEj1LwhRg
+         Fsr7VN0jWFY1f4pN2GbvULn1aGEML+tjdhj2wZ8d9bGyEAWZRUyHfJTZ7ViN3g1N3Tt9
+         QmTKrtNbWjgxFSU3/TCKt733CxMAe+/w/8EojEWXIScVLgxls1hcllJb+kICcsdHFltB
+         GJGV/jGjs5YRaK/3O4ZxN0Tj10LqfuUNOQjXvDA5T0ZsBZ8o7faEToOpjghsv4oOb8cP
+         3Q8g==
+X-Forwarded-Encrypted: i=1; AL+hErEvdQIxAE4MPz9YM30jWFRhaxpPNm3v7Tk0OraGSv24VS+cLsDdLTdnLjYJWkmmFWDU0Dc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9DebJCrgi2jFD8hean+kDq2j0C3OjqMgBA/tJ2tEcWZYEGvPa2
+	SDAXXGamibOBeIYHbA0AyRlv4wNe3X+crCVzzHM/rtUFZdu5zoB9oP8gsGnjKtGkM/2QjMrBFu7
+	+0WKY6mFA
+X-Received: from plbmb6.prod.google.com ([2002:a17:903:986:b0:2e9:84f0:65ba])
+ (user=jrhilke job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:e80a:b0:2ea:1079:e518
+ with SMTP id d9443c01a7336-2f03ee64ac4mr287183215ad.0.1796144931303; Tue, 01
+ Dec 2026 09:08:51 -0800 (PST)
+Date: Tue,  1 Dec 2026 17:08:48 +0000
+In-Reply-To: <20261201170849.296378-1-jrhilke@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -55,130 +78,122 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dummy_ptxp3-v4-13-9dec1da6a49a@arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-To: Russell King <linux@armlinux.org.uk>, 
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
- Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>, 
- Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Jonas Bonn <jonas@southpole.se>, 
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, 
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>, 
- Yeoreum Yun <yeoreum.yun@arm.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2640; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=CS7S4qyDEY/ym2/jNhqB1KEfzImwEZdl1mbLKXxYkQ8=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7A79ZYuoF7R0KrxXEnMxqK5rwgj0BBwSrgZ
- 5OpuFrpCNiJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wAAKCRBt1cPRWsUx
- M2TODADUeeLbdb8YsKX/gzQd7Y6kbLS7V3e8l7RmxlUgALCGJRnVPRZ0Ybmcdsy/drQX2qafnuS
- PeVNz4CzhxktS1jlfpAVBkPVIbSlV0ltRtI2px40mDb/LqxkNtpjTE6tH4wUUCiAjX6HamU1EHY
- 4WGOTZIJt4jxB+CO1wBFXqC7+68I+5VFcwylGYpeIN8qONzOOk6ZqB5k7DDz2Gu/yo+ccOwcs+l
- ibjAWjpS46I40A5/flaAWFTSn5TmBzVwA0ThXbsheYAb5t99Cwu5O5eFzSuWxaipghE4aIWG3V+
- /kjZ+FH59ENHjaOG4W8P+x6xZa16StYJNoXKhpNXUr+W2Gg13lI474Nr/0T3Gws78mS/3rxvl/o
- APejGMgWuCef2sGdjaXHVfMwYei1RJ2oxA44vXBmY+OeNPXWkjwI4Ubp/kcmc7q+akMrY+iY4Wp
- CVrN59sbd1gihktHGWmK4mCCwRh3cm2NzjM7EvRtUo0r45D4Ab6uhDdOozs2vjzJRxq/U=
-X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
- fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
+Mime-Version: 1.0
+References: <20261201170849.296378-1-jrhilke@google.com>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201170849.296378-2-jrhilke@google.com>
+Subject: [PATCH v10 1/2] vfio: selftests: Require -f in setup.sh to unbind a
+ bound device
+From: Josh Hilke <jrhilke@google.com>
+To: Alex Williamson <alex@shazbot.org>
+Cc: Josh Hilke <jrhilke@google.com>, David Matlack <dmatlack@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Sean Christopherson <seanjc@google.com>, 
+	Vipin Sharma <vipinsh@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Instead of using hard-coded integers in effective_prot_pXd(), use the
-page-table level enum so that architecture code does not need to know
-the numeric value of each page-table level, while also providing type
-safety.
+Make setup.sh refuse to set up a device that is currently bound to a
+driver other than vfio-pci unless -f is passed. Devices that are unbound
+or already bound to vfio-pci do not require -f.
 
-This also prepares for using generic MM helpers, mm_first_pgtable_level()
-which use symbolic names for page-table levels rather than integers.
+Validate all device arguments before modifying any device so a refused
+device does not leave partial state behind.
 
-There should be no functional change.
+Also add -h to print usage and exit 0, and document -f in
+Documentation/driver-api/vfio-selftests.rst.
 
-Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
-Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
-Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
+Suggested-by: David Matlack <dmatlack@google.com>
+Signed-off-by: Josh Hilke <jrhilke@google.com>
 ---
- arch/x86/mm/dump_pagetables.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ Documentation/driver-api/vfio-selftests.rst   |  9 ++--
+ tools/testing/selftests/vfio/scripts/setup.sh | 41 +++++++++++++++++--
+ 2 files changed, 43 insertions(+), 7 deletions(-)
 
-diff --git a/arch/x86/mm/dump_pagetables.c b/arch/x86/mm/dump_pagetables.c
-index 2afa7a23340e9..a18a61e732c3d 100644
---- a/arch/x86/mm/dump_pagetables.c
-+++ b/arch/x86/mm/dump_pagetables.c
-@@ -248,13 +248,13 @@ static void note_wx(struct pg_state *st, unsigned long addr)
- 		  (void *)st->start_address);
- }
+diff --git a/Documentation/driver-api/vfio-selftests.rst b/Documentation/driver-api/vfio-selftests.rst
+index 9d39a22519d6..cfe7a3a06602 100644
+--- a/Documentation/driver-api/vfio-selftests.rst
++++ b/Documentation/driver-api/vfio-selftests.rst
+@@ -48,12 +48,13 @@ Setting up Devices
  
--static void effective_prot(struct ptdump_state *pt_st, int level, u64 val)
-+static void effective_prot(struct ptdump_state *pt_st, enum pgtable_level level, u64 val)
- {
- 	struct pg_state *st = container_of(pt_st, struct pg_state, ptdump);
- 	pgprotval_t prot = val & PTE_FLAGS_MASK;
- 	pgprotval_t effective;
+ .. code-block:: sh
  
--	if (level > 0) {
-+	if (level > PGTABLE_LEVEL_PGD) {
- 		pgprotval_t higher_prot = st->prot_levels[level - 1];
+-    tools/testing/selftests/vfio/scripts/setup.sh 0000:01:00.0
++    tools/testing/selftests/vfio/scripts/setup.sh [-f] 0000:01:00.0
  
- 		effective = (higher_prot & prot & (_PAGE_USER | _PAGE_RW)) |
-@@ -268,27 +268,27 @@ static void effective_prot(struct ptdump_state *pt_st, int level, u64 val)
+ The script handles unbinding the device from its current driver and binding it
+-to ``vfio-pci``. Metadata about this device is stored in
+-``/tmp/vfio-selftests-devices`` so that the device can be cleaned up later
+-(bound back to its original driver).
++to ``vfio-pci``. If a device is currently bound to a driver other than
++``vfio-pci``, ``setup.sh`` refuses to unbind it unless ``-f`` is passed.
++Metadata about this device is stored in ``/tmp/vfio-selftests-devices`` so that
++the device can be cleaned up later (bound back to its original driver).
  
- static void effective_prot_pte(struct ptdump_state *st, pte_t pte)
- {
--	effective_prot(st, 4, pte_val(pte));
-+	effective_prot(st, PGTABLE_LEVEL_PTE, pte_val(pte));
- }
+ Execution
+ ---------
+diff --git a/tools/testing/selftests/vfio/scripts/setup.sh b/tools/testing/selftests/vfio/scripts/setup.sh
+index 49a499e51cbe..7eacd301f0c7 100755
+--- a/tools/testing/selftests/vfio/scripts/setup.sh
++++ b/tools/testing/selftests/vfio/scripts/setup.sh
+@@ -3,20 +3,55 @@ set -e
  
- static void effective_prot_pmd(struct ptdump_state *st, pmd_t pmd)
- {
--	effective_prot(st, 3, pmd_val(pmd));
-+	effective_prot(st, PGTABLE_LEVEL_PMD, pmd_val(pmd));
- }
+ source $(dirname -- "${BASH_SOURCE[0]}")/lib.sh
  
- static void effective_prot_pud(struct ptdump_state *st, pud_t pud)
- {
--	effective_prot(st, 2, pud_val(pud));
-+	effective_prot(st, PGTABLE_LEVEL_PUD, pud_val(pud));
- }
++function usage() {
++	cat >&2 <<EOF
++Usage: $0 [-f] [-h] segment:bus:device.function ...
++
++Options:
++  -f  Unbind devices that are currently bound to a driver other than vfio-pci.
++  -h  Print this help message.
++EOF
++}
++
+ function main() {
++	local device_bdfs=()
+ 	local device_bdf
+ 	local device_dir
++	local force=""
+ 	local numvfs
+ 	local driver
++	local opt
  
- static void effective_prot_p4d(struct ptdump_state *st, p4d_t p4d)
- {
--	effective_prot(st, 1, p4d_val(p4d));
-+	effective_prot(st, PGTABLE_LEVEL_P4D, p4d_val(p4d));
- }
+-	if [ $# = 0 ]; then
+-		echo "usage: $0 segment:bus:device.function ..." >&2
++	while getopts "fh" opt; do
++		case "${opt}" in
++		f) force="true" ;;
++		h) usage; exit 0 ;;
++		*) usage; exit 1 ;;
++		esac
++	done
++	shift $((OPTIND - 1))
++
++	device_bdfs=("$@")
++	if [ ${#device_bdfs[@]} -eq 0 ]; then
++		usage
+ 		exit 1
+ 	fi
  
- static void effective_prot_pgd(struct ptdump_state *st, pgd_t pgd)
- {
--	effective_prot(st, 0, pgd_val(pgd));
-+	effective_prot(st, PGTABLE_LEVEL_PGD, pgd_val(pgd));
- }
+-	for device_bdf in "$@"; do
++	for device_bdf in "${device_bdfs[@]}"; do
+ 		test -d /sys/bus/pci/devices/${device_bdf}
  
- 
++		if [ "${force}" ]; then
++			continue
++		fi
++
++		driver=$(get_driver ${device_bdf})
++		if [ "${driver}" ] && [ "${driver}" != "vfio-pci" ]; then
++			echo "${device_bdf} is bound to ${driver}, pass -f to unbind it." >&2
++			exit 1
++		fi
++	done
++
++	for device_bdf in "${device_bdfs[@]}"; do
+ 		device_dir=${DEVICES_DIR}/${device_bdf}
+ 		if [ -d "${device_dir}" ]; then
+ 			echo "${device_bdf} has already been set up, exiting."
 
 -- 
-2.43.0
+2.56.1.839.g22a8290db9-goog
 
