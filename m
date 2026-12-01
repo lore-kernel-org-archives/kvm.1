@@ -1,88 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129546;
-	b=3MO56yYB0V83od9kJEswcBZF0ucRvCUwISQdaukle9aHGlIlHFeOBVqmzW7FgtlVr9u6
-	 8WM4GWZckzZpCGdxBYWLHK3RjE9FC73KWQ0VMEsbpgqYIBA2UlB98v/3J5Sza2g1m0S5v
-	 BPH4Jd3un57LlP4kxXCtBdF8OWZ7hBHiaaKCvtECfvrwjT0xk+MDrVImNsTNrL3aegkoA
-	 PLcARkcGgBRsL87Efw854FthlQRQ2smn2X4j975yf43Jtlft0pMlQ65N95NeBD+DHrrOE
-	 c7PUGWTDfULMbfKMt+L5M6JnO5bdJlCiUgna1ucTlGm0sd3p0v+cvv4ecizyzt+UtAw==
+	t=1796129570;
+	b=ipl8db7sd1mkxcugXQ6tliNzNCT/jUk6yZ3+MoTE3S8HjSJrPQe1RxtlqbBiei/YFmBW
+	 9ejsOumVzjM+4KLLROfgBeMslFxl5f+aM7aAWxGMJRLmJ8MMuS08t2i+I3muFcwJPKRs1
+	 2MwFpImztRCCSCS9/h5IDS8E+Df4N+Ak5co9GipqL8B73O4xbRGUbCbbZ9F2QinCvhxNY
+	 F+ulPHo/BUbgYwl06vCG2nvRUTBcIn0dIF0ymlSKRMqg7YXhaM8SrXsEM9optuKNJfb/0
+	 AvtNdWpjBNFD8Rrt7nDhSv94K4vQfLrLFClEPjKCOTD6WnMeef9poHVbS/RExGGb7Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129546;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=zz1OyMVqpNtXUTst6XUgS43suMsHszTKFFC9J0tBH5c=;
-	b=tyrfI65gggb1f7f+yGQbQj3aEHlLvsPAGVoEx+5MNJcxjmqZtIm4WPYwkgZwJDq/5W/o
-	 tdPcRh8vBrxVH0a0dQk3oMyaKER0uZt0uSY34S+yD/gBG11hVOc1qQJVIva8gEM9UUCgq
-	 f14OY4vvnHtr7OjI/b0D0Ub9Ay4LOhOkcbWaZ1tfpB0wLQue3YCDf5c1VLGjPvSJ/5bmj
-	 BeKgL2/ube6gXPyjUzHXD8EdR2zlb8UV/4PlE2cFWAjAngX1kFQzX7z4a+zA5nY6+0VI0
-	 372FbKjWUkUcKRswOp7eTWPqma6PVMZT0ak7ZCENF3/Z96ABtwQzOq8ZDo9k306zdgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129570;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NE4rqwt0aDwH+miD/xpzeVPCHRv52Q9cjifTSo6F1Xo=;
+	b=fL22CczelEGuUUjiZuACPRO4+rciXxcZNqZxLW5bXDmjD0AiW+Y1lVWRckTJMmqVgvkq
+	 ElNKzNiR5JaoQpPQYScbGfZ0KzWYzGR7qfKRYBnUFdvtdZewelnUlKY2QCkCxNDiU61Wv
+	 NIW0wrWAsTp7+6eKxrAAcEMYVZMa7WuZf7Y1pxQrDYTnnojfB1uzadfat35yYYeWfeR/7
+	 289nDGIGHUmXJaUCD8piqLuP1NBBHggXksXfb59LKSEuH5S5TmXPnQJtzrrBzt6n59Ym2
+	 h8M9gH23QiVmQf1fqqWYdlVokw50fYaSgFFeIxy90/O5NNOZFRJ/MICG36qaoLIj+LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kZU3EfGI;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oktKGwn0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CBA4606A329;
-	Tue,  1 Dec 2026 12:52:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CBA4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C0A606A31A;
+	Tue,  1 Dec 2026 12:52:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kZU3EfGI
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AZ2e84142964;
-	Tue, 1 Dec 2026 12:52:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=zz1OyMVqpNtXUTst6XUgS43suMsHsz
-	TKFFC9J0tBH5c=; b=kZU3EfGI8uO570vU1jOweCgj5e9P8qbsPVNQvKUUXWdPRZ
-	QjeC2WQJMIAWn8ONRyNDpdi5JsQlcv+Li+P4sdoJFF6LeohZhUzy+ejJXMxc9rEO
-	/CZkVwtRL6Dv49YcZJJBrGRqi+rbXyt/muCx1r6GUr1hsLEa5GxkIgh4YkqmOW7x
-	aPmbGxKOtI2aIPckffdwzLsMBWOG1O3sn0xiQBuNnS1czkMLBNwzdI6gnrGNpUV0
-	Ixov7nZ5qbwT6YqCET7VtYpbnrylfE7J1BKSwm8/hcWGEQM4L0E+uLZL412IxFpc
-	GaV/WOinsdOqkMdbv97IJ6kJF7buPVwLAEW5teWA==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt4nm7-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 12:52:16 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AYOaG717025;
-	Tue, 1 Dec 2026 12:52:15 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvh8y9-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 12:52:15 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1CqAsr41353678
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 1 Dec 2026 12:52:10 GMT
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BEFEC20043;
-	Tue,  1 Dec 2026 12:52:10 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9583220040;
-	Tue,  1 Dec 2026 12:52:10 +0000 (GMT)
-Received: from osiris (unknown [9.68.29.29])
-	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Tue,  1 Dec 2026 12:52:10 +0000 (GMT)
-Date: Tue, 1 Dec 2026 13:52:46 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, borntraeger@de.ibm.com,
-        frankja@linux.ibm.com, david@kernel.org, nrb@linux.ibm.com,
-        schlameuss@linux.ibm.com, gra@linux.ibm.com
-Subject: Re: [PATCH v1 03/12] KVM: s390: Introduce gmap_enable_cmm()
-Message-ID: <20261201125246.818009-A-seiden@linux.ibm.com>
-References: <20261127150411.221072-1-imbrenda@linux.ibm.com>
- <20261127150411.221072-4-imbrenda@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oktKGwn0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 209641F0092C;
+	Tue,  1 Dec 2026 12:52:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796129569;
+	bh=NE4rqwt0aDwH+miD/xpzeVPCHRv52Q9cjifTSo6F1Xo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oktKGwn0vdh9E9lCSYAoaP7X76atmPx2RgkCy+WW4FhhWCRqDDdAtUb1D3wXBUnum
+	 DqlT5Pqgg03UUvO7RH/S05yxnv/x+J7ywseyfy+7DlcTahQJ5Y+sRFz/4mbk1m4/fX
+	 ca6jdEK3eyb/nBbqRDKnHRFgauV1UL8mEeTVwr+SrpN7BhmjDpH4psIMtkkTseIBUk
+	 8BxMEdI2yBZ0Vn3sbQfKtBNbrhulPlv3bGY92aWJfdf+Mg4lZ817MUNErjzPLvPfJf
+	 hv1FE3kRb2gmCZL5MYY7UMkt6k+w0zzs5sE2JjLnUa3pPzVnmeEeoVXi8P5jQXRRSI
+	 VBxzymvlZ2lpA==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+To: Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>,
+	Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-mm@kvack.org,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org,
+	stable@vger.kernel.org,
+	Sohil Mehta <sohil.mehta@intel.com>
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in compile-time folded pgtable
+Date: Tue,  1 Dec 2026 13:52:22 +0100
+Message-ID: <179612937612.21767.14588433831450071031.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -92,111 +112,87 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127150411.221072-4-imbrenda@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: SLKnxJqIkvMJx7VHwnacpOWT-z3k23BL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX3hrRAd/Bmec1
- +DTUpKmFouKCUNC8QxvQw3XcQLBGmR4vRpL95GHfe7E7KUsAgS0WNlKoyD80aohV0dZ/6sUNd3a
- I8ebSErmaa9TZBP+IiUAq/hqaNRSoVi/ND194diimSKFKnlSgpvr/QKrRFAtqa+7osKc9oodheI
- mVMSFfjK4OJrUDZGDAqMZWj6q0j/X/TUlo0ZxKDQmoNatQAMg3DG3aREvTNT6Vfhc0JKPPrhCzh
- rhYVvEJmY4UuXGL+1B5oEaBNf2enpxcsbqEUzpgU75pUhR7MCdpwk9fTS9kyPpy6SncIe+pv1XN
- nSOSNkWyDHbCpaYmq51Cg6f6kvm4yRgiABClbAHW8g1//9mtBnt0cmG+pbE2aJSnxejA+V8DpAo
- hz8nCjtdiLfw6ixuZDa4LuyWO1mKl21loxsdWR6/E9YAb8rk2m/jbCTV8hR3FDiay0j8mr7QIk9
- xunigcBbXGJ+wKZxeWQ==
-X-Proofpoint-GUID: SLKnxJqIkvMJx7VHwnacpOWT-z3k23BL
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX/ED+rn4k8Uss
- lb5AJwZK/eRfuQLdkWcO9uDKH8blq62x+7o8MnF0d5YFwksp0NhTid5YH475HyY8SLFy0TW16BZ
- 9qlMNKT/JS4SreEMaDHVFbKaa5o6taQ=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0ec300 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=adC-klQ9gqEMgNjzTuUA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010050
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 27, 2026 at 04:04:02PM +0100, Claudio Imbrenda wrote:
-> Introduce gmap_enable_cmm_already_locked() and its locking wrapper
-> gmap_enable_cmm() to attempt to allocate all page tables of a running
-> guest. This means that all hugepages will be mapped with 4k pages
-> regardless of the hpage parameter.
+On Mon, 30 Nov 2026 17:18:33 +0000, Yeoreum Yun wrote:
+> Using ptep_get() and its counterparts in common code is suboptimal on
+> kernel configurations with generic compile-time folded page tables.
+> By default, ptep_get() and its friends expands to READ_ONCE(),
+> forcing the compiler to emit a load even when the value is not used afterwards.
 > 
-> Existing mappings with large pages will be split.
+> This issue was recently reported by Christophe Leroy [1] for ppc32
+> preventing futher code conversion to ptep_get()/pmdp_get()/... helper
+> and the same behavior can also be observed on arm64 when built with
+> 2- or 3-level page tables
 > 
-> If any memory allocation fails, ignore the error and give up. This is
-> only a best effort.
-> 
-> Cc: stable@vger.kernel.org # 7.0+: prerequisite for the next patch
-> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
-> ---
->  arch/s390/kvm/gmap/gmap.c | 48 +++++++++++++++++++++++++++++++++++++++
->  arch/s390/kvm/gmap/gmap.h | 14 ++++++++++++
->  2 files changed, 62 insertions(+)
-> 
-> diff --git a/arch/s390/kvm/gmap/gmap.c b/arch/s390/kvm/gmap/gmap.c
-> index ef1243ad4e54..c7af1ad9f7c1 100644
-> --- a/arch/s390/kvm/gmap/gmap.c
-> +++ b/arch/s390/kvm/gmap/gmap.c
-> @@ -1527,3 +1527,51 @@ struct gmap *gmap_create_shadow(struct kvm_s390_mmu_cache *mc, struct gmap *pare
->  	}
->  	return new;
->  }
-> +
-> +#if KVM_S390_MANAGES_S390_GUEST
-> +/* Bail out for any allocation failure. This is only a best effort to allocate all page tables. */
-> +void gmap_enable_cmm_already_locked(struct kvm_s390_mmu_cache *mc, struct gmap *gmap)
-> +{
+> [...]
 
-[...]
+I fixed up all things I reported (commit messages, cover letter in merge
+commit, smaller fixups) and pushed it to a topic branch to give it
+some exposure in -next.
 
-> +}
+Levi, it would be good to send an official v4. You can see all the fixed
+up commits on the branch below.
 
-Wouldn't it make more sense if you put the function in a region that is
-already marked as KVM/s390 only? Like just below ''_gmap_set_cmma_all'
-then all cmma functions are at one place and we have fewer regions.
+tree: mm/core.git
+branch: core-7.5.folded
 
-> +#endif /* KVM_S390_MANAGES_S390_GUEST */
-> diff --git a/arch/s390/kvm/gmap/gmap.h b/arch/s390/kvm/gmap/gmap.h
-> index 8f47f29c89fd..fe96268b6de7 100644
-> --- a/arch/s390/kvm/gmap/gmap.h
-> +++ b/arch/s390/kvm/gmap/gmap.h
-> @@ -102,6 +102,7 @@ void gmap_ucas_unmap(struct gmap *gmap, gfn_t c_gfn, unsigned long count);
->  
->  #if KVM_S390_MANAGES_S390_GUEST
->  int gmap_enable_skeys(struct gmap *gmap);
-> +void gmap_enable_cmm_already_locked(struct kvm_s390_mmu_cache *mc, struct gmap *gmap);
->  #endif /* KVM_S390_MANAGES_S390_GUEST */
->  
->  int gmap_pv_destroy_range(struct gmap *gmap, gfn_t start, gfn_t end, bool interruptible);
-> @@ -345,4 +346,17 @@ static inline bool gmap_is_shadow_valid(struct gmap *sg, union asce asce, int ed
->  	return sg->guest_asce.val == asce.val && sg->edat_level == edat_level;
->  }
->  
-> +#if KVM_S390_MANAGES_S390_GUEST
-> +static inline void gmap_enable_cmm(struct kvm_s390_mmu_cache *mc, struct gmap *gmap)
-> +{
-> +	/* CMMA already enabled, nothing to do */
-> +	if (uses_cmm(gmap))
-> +		return;
-> +
-> +	guard(srcu)(&gmap->kvm->srcu);
-> +	guard(mutex)(&gmap->kvm->slots_arch_lock);
-> +
-> +	gmap_enable_cmm_already_locked(mc, gmap);
-> +}
-> +#endif /* KVM_S390_MANAGES_S390_GUEST */
->  #endif /* ARCH_KVM_GMAP_GMAP_H */
+Applied patches will appear soon in mm-next, followed by linux-next.
 
-Like above. Both functions might be better placed just below
-'gmap_set_cmma_all_clean'
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
 
-	Steffen
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
 
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[01/20] mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
+        https://git.kernel.org/mm/core/c/6564cc97
+[02/20] ARM: mm: make nommu pgd_t a scalar
+        https://git.kernel.org/mm/core/c/28d66222
+[03/20] ARM: mm: make 2-level pgd_t a scalar
+        https://git.kernel.org/mm/core/c/4a240a55
+[04/20] ARM: mm: remove custom pgdp_get()
+        https://git.kernel.org/mm/core/c/e84a1737
+[05/20] LoongArch: mm: define pud_leaf() only when PUD exists
+        https://git.kernel.org/mm/core/c/6f717fc7
+[06/20] MIPS: mm: define pud_leaf() only when PUD exists
+        https://git.kernel.org/mm/core/c/e20c807c
+[07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for folded page tables
+        https://git.kernel.org/mm/core/c/296a08f0
+[08/20] loongarch: kvm: remove stack copy address of pXd in pXd_offset()
+        https://git.kernel.org/mm/core/c/bfa25acc
+[09/20] riscv: kvm: remove stack copy address of pXd in pXd_offset()
+        https://git.kernel.org/mm/core/c/f9d6060a
+[10/20] riscv: mm: use proper set_pXd() for generic compile-time folded patable in vmalloc_fault()
+        https://git.kernel.org/mm/core/c/616c8b83
+[11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with ascend order from PGD
+        https://git.kernel.org/mm/core/c/6097176c
+[12/20] x86/mm: Introduce helper for checking direct map 1G page support
+        https://git.kernel.org/mm/core/c/bc54d4d3
+[13/20] x86: mm: use pgtable_level enum in effective_prot_pXd()
+        https://git.kernel.org/mm/core/c/c7fbc5e3
+[14/20] x86: mm: carve out the generic compile-time folded pgtable case in effective_prot()
+        https://git.kernel.org/mm/core/c/a330dee4
+[15/20] openrisc/pgtable: drop __pmd_offset()
+        https://git.kernel.org/mm/core/c/0a90b8ae
+[16/20] mm/pgtable: optimize pmdp_get() and friends for folded pagetable levels
+        https://git.kernel.org/mm/core/c/cb108376
+[17/20] mm/pgtable: catch abuse of folded dummy pgd_t/p4d_t/pud_t
+        https://git.kernel.org/mm/core/c/3410e8df
+[18/20] mm/pgtable: disallow calling (pgd|p4d|pud)_page, pgd_page_vaddr() and (p4d|pud)_pgtable with dummy
+        https://git.kernel.org/mm/core/c/c0611c1d
+[19/20] mm/pgtable: disallow calling folded set_pgd/set_p4d/set_pud with dummy
+        https://git.kernel.org/mm/core/c/2276a877
+[20/20] Documentation: mm: clarify behaviour of compile-time folded page tables
+        https://git.kernel.org/mm/core/c/20280c60
+
+-- 
+Cheers,
+
+David
