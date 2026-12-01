@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796083656;
-	b=bmE0qOJEUVhhNMvpB2kWIYdOatbwhfB+RRaJhacSNhJBchgizNUh5xrytiizDd9/hDSa
-	 FQuwngZHc70e0Kn/JVkIz9E9YeevK938i9yTHHAdlfi2rjSh3Gv4f5/toWbACoTBqjiUn
-	 e0ks6CwS9mR4G51zAiFBNteukUjw2Lvm4zu0/ZsWsOzaSDSBORomJnn4gouDW4r00lPr7
-	 giVyE3xKe0TC7nqtn7Pif3kEmWdh+uthB4/4cTUtWsLd8bcjO2w+r7AM3B9tdXYC0ISMU
-	 BcOVOYb2vzCv92ff/Lxl6LQz0TgT/cQIIhejwSiaaPyzDuaUXN1GGpbdTT0S6EMiEMg==
+	t=1796084214;
+	b=mc/sK41xJ8RHiXz9/7bC3DIPWE1HHWWHqt7OICiicnCdsVKbpFv/SW0/GJN02eTLJJIf
+	 aWoWhg3MT/SOZldtkogHTzYnLencsFFfyATeKN7zzcrR1FEZG1QEwsDY1R29szItslM6l
+	 vL6g0yycQbY6lNFXhLVjridLrwI/adtBxoTh+L5cDOmvUnJJHbRgmSRFpB2DA+jMQ01M+
+	 iEZVHBl7UNCd0qhXRchh6UD06iYIWhS/oP2OvKBwXNUYKExfgGChNb/Gksi/UWqprxjkp
+	 UgvvLkofIo/CbFBj+X/Pq48AQjCFP7Oqi47FvQt5KkidYoXz6Ts3wlA0iKZWOP2h1Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796083656;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:CC:
-	 Subject:User-Agent:In-Reply-To:References:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=yewgSafZKJgXdeLfiKlKMIQZ9Dc4+KuZ21gSrmpJtb8=;
-	b=4o5X23X1JBFEt7da9lKR1SlCfjmbwUuukNhRGADarG5bRVEweIvizuF84ED2rMu4P8aj
-	 dp9aiZhLUuEslsO7NqRvjRBofzEI3qfZrmnoIbvrJiX7MOCxhukGVFmIyruRFpWyrcjMB
-	 UyZlUj9ip4bsl7ye8rIJWop3fFwvvgZw7N5l/97JfycT3ZlLUgt6ROAiwzM7YqmtgHupw
-	 t/wE6pZNbV+vCZmScfNLyxxEzKA20nuLD5O97sZivxEmKd97gS/KTgCwEJhXs+0os5WxH
-	 4OUAlfreABWTcvV6t9IOEhVaAaS+UdhF20cWCKoP22xMcrqMuiJancbhR/StHl9/0/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796084214;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=y1l+NmmhA95HJM7wTiyC4E1skCgkqpTRzPQduzA0goc=;
+	b=lM45c6HwslgJlKGOMa3ztqdGqgtWreUJrNB+LXsAbd2ojMc8bdmmyu3273aFV7YugydK
+	 rwiKGuCRqB/Qs0KCdff7a+w990bIfzn34dUxsNAMR8BzBxcUnfvjdZHw+kLRqTGlqIWfL
+	 9O+rK61T7CW4qTFXLvHtrlv1SY4qwvdizvqFAyqBzmBNJma55i+Kgx6StjUidC339xxJH
+	 xpLVbpK4AzDBpSBvjGuLi3xZShk6ut6BvUn60mSNjJPnOfS1IrVxVNiOJmqZE4mbRspbC
+	 g0wAL5zX0gKBCpr8C9UC5GIRWFIdNkJEwewn7oyHXZHhWgibSp5dmyzFcVChlV6RhWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zytor.com;
-	spf=pass smtp.mailfrom=zytor.com;
-	dkim=pass header.d=zytor.com header.i=@zytor.com header.a=rsa-sha256 header.s=2026112801 header.b=PcByBoyf;
-	arc=none smtp.remote-ip=198.137.202.136
-Received: from mail.zytor.com (terminus.zytor.com [198.137.202.136])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kwl26BjU;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D631606A31A;
-	Tue,  1 Dec 2026 00:07:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D631606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zytor.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zytor.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2629B606A31A
+	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 00:16:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2629B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zytor.com header.i=@zytor.com header.a=rsa-sha256 header.s=2026112801 header.b=PcByBoyf
-Received: from ehlo.thunderbird.net (c-76-133-66-138.hsd1.ca.comcast.net [76.133.66.138])
-	(authenticated bits=0)
-	by mail.zytor.com (8.18.1/8.17.1) with ESMTPSA id 6B106nZZ2886540
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NO);
-	Mon, 30 Nov 2026 16:06:50 -0800
-DKIM-Filter: OpenDKIM Filter v2.11.0 mail.zytor.com 6B106nZZ2886540
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zytor.com;
-	s=2026112801; t=1796083611;
-	bh=yewgSafZKJgXdeLfiKlKMIQZ9Dc4+KuZ21gSrmpJtb8=;
-	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
-	b=PcByBoyfywJbkjAgHtcLqJm2EfaenQbL5eLUExBk5AURN8ckkYulRzFt2doDHuRW/
-	 60YwXVEdpBkKttNbeQhjeuVNc0XSKpOWoMXBNIGTdoimsvpmnLI0rTCxa5bRrJmeW3
-	 nwGWXjW5n9tfPIkHz9u4OtnD9Ks89zSGQVPIpiQVxkeJ+WJgHirQpw//px/pjcP+gw
-	 qyGmy99bCxnc27o1zKB6LSm66fhwkMSw3v7A8QoDJa3ge7SbKHSljorFah8LjKk7eC
-	 SYUXTxb7zAwQ1aQr1QpUeaJHmlT2YzXu4+4VpmRqRmnCiIMnigow2kx0uIYiMWQJu0
-	 NcJLRRgHVbBYw==
-Date: Mon, 30 Nov 2026 16:06:43 -0800
-From: "H. Peter Anvin" <hpa@zytor.com>
-To: Sohil Mehta <sohil.mehta@intel.com>, Dave Hansen <dave.hansen@intel.com>,
-        Dave Hansen <dave.hansen@linux.intel.com>,
-        Borislav Petkov <bp@alien8.de>
-CC: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-        x86@kernel.org, Xin Li <xin@zytor.com>,
-        Andy Lutomirski <luto@kernel.org>,
-        Peter Zijlstra <peterz@infradead.org>,
-        Binbin Wu <binbin.wu@linux.intel.com>,
-        Tom Lendacky <thomas.lendacky@amd.com>,
-        "Chang S . Bae" <chang.seok.bae@intel.com>,
-        Chao Gao <chao.gao@intel.com>, Sean Christopherson <seanjc@google.com>,
-        Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2=5D_x86/fred=3A_Consolidat?=
- =?US-ASCII?Q?e_the_FRED_stack_pointer_assignments?=
-User-Agent: K-9 Mail for Android
-In-Reply-To: <c0016f0b-0513-415c-9a49-a5bd8b04c618@intel.com>
-References: <20261124200659.471685-1-sohil.mehta@intel.com> <8525439b-5b3e-4eed-a09f-f387d8377013@intel.com> <6F472667-8E3B-4CA7-BC38-27C55B8354AA@zytor.com> <1a3ebcfc-dbb0-48eb-9674-7c34e5fdcb2d@intel.com> <e618f284-c9ab-4655-a80c-0acc915dc275@intel.com> <af9593ed-7ff4-4194-80cf-278acc8d5093@intel.com> <c0016f0b-0513-415c-9a49-a5bd8b04c618@intel.com>
-Message-ID: <712DC603-0E37-4B39-AE44-3446A198B40A@zytor.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kwl26BjU
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57ce46ad0c1so11419242b6e.2
+        for <kvm@vger.kernel.org>; Mon, 30 Nov 2026 16:16:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796084213; x=1796689013; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y1l+NmmhA95HJM7wTiyC4E1skCgkqpTRzPQduzA0goc=;
+        b=kwl26BjUqzm2qEZWToCplWQqsvhIz3XPXatofzxkS3+LvMw8r4w7LEhSGx77QmpZBb
+         sSqLBXeHJqEFVIvhy0kyMM9z/3u5OhSViimPcobtBItzwdlW4aC2who1pAlpZF/Wqt9V
+         LjUrJiu/ZMmoScASUg5f9v31UIU2xypsiYWwfBAQuen9A8wRFTKpV67cpYmcow0izulA
+         vzp07Ht6furJBrwumGLdA/uTYfcqOkv0eCvG8VNCCAVSFDMEC7SxKpgvuMj32+N9t0LD
+         ABL8plcrLi6/15EjgLSXdBa13zseTWQXDKI4whM7hAep3q4HiQ7tC19ona0A6/wH5Fqw
+         4tlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796084213; x=1796689013;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y1l+NmmhA95HJM7wTiyC4E1skCgkqpTRzPQduzA0goc=;
+        b=agLVpm8c0HHm5UYK0Rb2lvM1ii6BGhCY25YxqKHbzzXsMWOrbFIpI+l4uePFe50xSU
+         73KlKA/9kIEC+87kWSS3tSSaP906OiEuSRvISlVL4d+7VmU2VbkmuGGdl0ZGkXx0MdMd
+         JZovFXLnIloL478+TjeSc2N2b51IO1UKyio+39N7tfHwpfKFMDyFri7YI9fLRvMlTnZf
+         rJ/mHJeNhxS4J8ZBdXmR4yRU+RAj3fgbelCCwjH+jlD4B2v4CAlkMfNHgP/AeFElcbnT
+         qvpte6L62JFGNcHOqTYAEtVctq2b19sjQOJFk4Wkufp5JnxJgunup+I0HDaE9awU63OM
+         uqoQ==
+X-Forwarded-Encrypted: i=1; AL+hErFQFVEoW+VsV1x5f0WB2Dvr5pYw1atOLOrc1D8nLNzq4Y+qtHcwuIUotDMYtAwqgZEDIbs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DHTsV8LeGk9sGAaoxp9bicXMlwi6hSGcIoJPpXqCqFKvxmJk7
+	+201TR282005wcijNg9LI9zbLzr189BXoYmPVJBeFoMYD8OVIs6eQQX31XcIW6P4UY7y69JFnKX
+	iudimLCEeFFi/Y7U7Jp2uiHrjsw==
+X-Received: from iocow4-n2.prod.google.com ([2002:a05:6602:c5c4:20b0:9c4:bd6e:a838])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:151f:b0:576:b73b:f273 with SMTP id 5614622812f47-57a0a404fcfmr36448512b6e.21.1796084212742;
+ Mon, 30 Nov 2026 16:16:52 -0800 (PST)
+Date: Tue,  1 Dec 2026 00:16:01 +0000
+In-Reply-To: <6a874faa-04d0-4c8f-aa23-2a80fa1fa379@linaro.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -78,40 +78,37 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261119185215.632334-1-coltonlewis@google.com> <6a874faa-04d0-4c8f-aa23-2a80fa1fa379@linaro.org>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201001651.930488-1-coltonlewis@google.com>
+Subject: Re: [PATCH v10 00/33] ARM64 PMU Partitioning
+From: Colton Lewis <coltonlewis@google.com>
+To: James Clark <james.clark@linaro.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
+	Oliver Upton <oupton@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Russell King <linux@armlinux.org.uk>, 
+	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Alexandru Elisei <alexandru.elisei@arm.com>, 
+	Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On November 30, 2026 4:02:52 PM PST, Sohil Mehta <sohil=2Emehta@intel=2Ecom=
-> wrote:
->On 11/30/2026 3:48 PM, Dave Hansen wrote:
->> On 11/30/26 15:43, Sohil Mehta wrote:
->>> KVM doesn't write to the same MSR as the kernel=2E KVM reads the value=
- and
->>> writes to the VMCS field HOST_IA32_FRED_RSP1=2E
->>=20
->> This is all optimization, right? How about the series just does rdmsr()
->> for now=2E It's the smallest amount of code=2E Start there=2E Optimize =
-later=2E
->
->Yes, we could do the optimization later=2E
->
->Sean's request originated here:
->https://lore=2Ekernel=2Eorg/all/aahchI7oiFrjFAmb@google=2Ecom/
->
->"The simplest approach would be to read the actual MSR=2E  _If_ using a
->per-CPU read provides meaningful performance benefits over RDMSR, =2E=2E=
-=2E
->then have the kernel provide a dedicated accessor=2E"
->
->So, I am assuming he is still okay with deferring the optimization=2E
->
->FWIW, I measured the cycle difference between the per-CPU read and the
->MSR read=2E It was ~6x more with the MSR read but with all the things
->happening during vCPU load 3 MSR reads shouldn't matter much=2E
->
->
+James Clark <james.clark@linaro.org> writes:
 
-The one reason I see to avoid rdmsr is the idea of "frustrate an attacker"=
- by resetting fixed-value control registers when convenient=2E
+> Tested-by: James Clark <james.clark@linaro.org>
+>
+> Re-tested some of the old bugs and ran the Perf tests on a partitioned
+> guest on Orion O6 and N1SDP boards. Also tested some basic Perf commands
+> in a nested guest using your QEMU patches on the FVP.
+>
+> Had a quick scan through the patches and LGTM. I'm impressed you managed
+> to get the sashiko comments down to just one for such a big patchset.
+
+Thanks for the testing and the compliment James!
