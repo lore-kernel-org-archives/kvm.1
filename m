@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115160;
-	b=zwwHmhsx1juLP5L99/2DF3KdQ8jZoApALCpgrtNAFRXYyZ4jIypbDCoNyfyf668T+iZN
-	 oS2LCFYfB2Ito2S0kNSHuxZHDHo8acE7tuDYadBpmQnruQiV5cRuFNPF991k3KmLWRRyk
-	 kj43qrswwKZKv7yowilDfSClCDf7aEzi1BhAroO1ZbuXFie6/ABA8MveqwoNSTbqzBPta
-	 sDqKL8aMPht2cYTyuONPUQ5kN8cY9PGBgBQgGdkDZqxSHVX1neixESdslp/LUMTMT09QW
-	 NXqWk+MeLXQV+kZkQag/59UyV5+1cQ1MczqQ1pR/oye+zY3cChVm7tzAKyoAprFikrw==
+	t=1796115402;
+	b=xQZo5rdF+vn7dvXLdG3H98EQ2iZDz73Hjv9xGJtYzzQk2rJZcqK3nPGmyzJwCKjvy668
+	 Cdm2NQam/6Eec7Qr3DeMXNqhLcAFtYljLpgRlfYejWi3WwqSS1HnwO2Gt+AYnO7PZZl/q
+	 Z2DquC5ecpyHl25bwXjo0e7L7bJp3ntDvh/YOL8hjafMfSrxcKCnCLEYFkAUs9TNUerAH
+	 HuJ06otEJsJNy+oQlamfcbne1ZP2EOTbbUm8PrcKPexM3Ow0iGGhscQjk2egL4TtDuiBy
+	 d4y4vSKwyw0AZ6AkQfK+xeyCbkJaJW80tFhFVJydl2V7rv1rfW7lffKuoiMhO0M5O0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115160;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=94vH5ph7NKAohjI8NVxUXju5SlHjVQqglRbBq4PzSMY=;
-	b=2OtLn0z68mTwXGAoyVg+FR7WYmaES0U3TJDbQ6pQL82785xhfbL70F8KTAYz1g7sUh5i
-	 qr2deH1iPq7tsocctSHyMf9tmW3AO2fya+9dn74rwLgob0FohXgnx3gr9R6NeB3QX0gmL
-	 mImq6YBK7M5XCIM5ttl36dZABKxwCfshXSg3U064csONwuHRQs+MI5FCLmrZNKWpNRSP5
-	 QCVQeEq2JFdrDmDvcEql1bLGdAz+PSljMullUnJdGrKauv5POGZPnhklKeOsVowHoKDoM
-	 YylvokPO2kXvVqqsR/A0FB1ntJIXxBi57NuVySjJO2z3xjB4Fa1MKtx4ZdjRGY79Feg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115402;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=e6LxdO7OiNovFbJslmHGg/Vm8tlmlD/mHTMxoQupAl0=;
+	b=Sdi8V4dtLYBiT2HhNDU6PqJzHo6ZywcuFyRmGXGk0N/Df96FgtRSgzP7ae8VmmbLDs4Q
+	 Lyfvx0G9bMfkXm8TRkTJDLpYHFL5Hk/QRTGLe7RHucvMDsdphqdkVa3uU/eUTzFhehT7P
+	 nK2RrZ/cOs3mj+iPIYy7cOLhDQQjo4ILElxuXFxTZnwy29dglkwEmHVp8ooXMpcH8kCIG
+	 nrYd4Z/uhaewI7rYAfb70WU6hGmGBfZKnZpRN9ag2EFVUbzqDt7oNeKkRewSznDWPWW6R
+	 Q5Sz7s9XSyG1M5xW8c4/nCvWxqGGKMgYgNVmfwdCfKtjDVyj1ng7gHRz+mwkPT7gVRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOPCPJ2I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SuCg7+bO;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953AE606A329;
-	Tue,  1 Dec 2026 08:52:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D35EA606A31A;
+	Tue,  1 Dec 2026 08:56:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D35EA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOPCPJ2I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4D1F1F00899;
-	Tue,  1 Dec 2026 08:52:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796115160;
-	bh=94vH5ph7NKAohjI8NVxUXju5SlHjVQqglRbBq4PzSMY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GOPCPJ2IEejnH90UBNlXOcqrFwSLvI/y48K3mTroxQ142vF3dXdDLmhgnooBkdFId
-	 canxG2xzV5Rkoe5Rgvh92bN4qI7OqEUQc/3zYBs5h/j2q8qUk3nFOExQ9AhbXEjHFH
-	 J4qWtPDHvV5YKkIjfXb4LDQzuTMuBPhd0DiW05uiLnUTcmweuzC9DnOd7bVB7/hQIm
-	 7gxtl2PtMZmscqucyVo70XyR7/Fc4vG6E4Z1UAXHq04YxxN8w6BWhQ4g7pFK5f5Teh
-	 AYg0JL6qI0vpjG+Nh4hjUD/tOZLI9Q2xW4rBeqQRjqF6Q/1Pk42pFiBRXmI/d8FZyw
-	 ng0qVfNiFKfyQ==
-Message-ID: <sashiko-outbox-242892@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] vhost/vsock: wait for RCU grace period before rehashing
- CID
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bilal Hashim" <AeeSec@126.com>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <179602872770.13688.17108715679213800277@126.com>
-References: <179602872770.13688.17108715679213800277@126.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 08:52:39 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SuCg7+bO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796115401; x=1827651401;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=e6LxdO7OiNovFbJslmHGg/Vm8tlmlD/mHTMxoQupAl0=;
+  b=SuCg7+bO6h8Z0fw+1cj74T08/LDffim93nXlqaM70h7GFD8cUTHudYL9
+   QX4/+tJAP+Q0hjiHQCHN1u1SbKcgvs78Efes+UQBJUamqVCK7oilabrpA
+   ZTe7uwvJ8nehFJ6bt7b3a19hPs0VoKBpMpe/WgzPs5coJBx4iAyOoFnfF
+   exMACffqS7r/3eo4Ahd694YpYGT1gcmoGryphw7OEDKXlZiBCJGkCWhze
+   n0r37d0Njfb+gGxXfREx2dfRT+4QfJswRMQmQ2sEwpcawP7qhS0olPS3L
+   NmJVdCiTy5jp0YTw0sVK1b5ZvIe7bCTANALFf/Mb3CQmSFIy8D+NWlfK+
+   A==;
+X-CSE-ConnectionGUID: BpbajL1UQAW1suWacwqbnA==
+X-CSE-MsgGUID: hkUH/PVUQDOSu1k2WHqT3A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4945367"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4945367"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 00:56:41 -0800
+X-CSE-ConnectionGUID: Y75WSdExQTS4D3C276mgnA==
+X-CSE-MsgGUID: rd5FxMmvQ6WskhvmPx0eWw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13314739"
+Received: from unknown (HELO gnr-sp-2s-612) ([10.112.229.148])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 00:56:36 -0800
+Date: Tue, 1 Dec 2026 16:56:28 +0800
+From: Zhenzhong Duan <zhenzhong.duan@intel.com>
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
+	Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
+	kvm@vger.kernel.org, patches@lists.linux.dev
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+Message-ID: <aw6LvOrw3JsWFQ2f@gnr-sp-2s-612>
+References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
+ <20261123083337.2731019-9-aneesh.kumar@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,61 +92,78 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261123083337.2731019-9-aneesh.kumar@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] vhost/vsock: Fixes trailer cites initial driver commit instead
-  of 834e772c8db0
---
+On Mon, Nov 23, 2026 at 02:03:35PM +0530, Aneesh Kumar K.V (Arm) wrote:
+> A confidential guest needs to lock a PCI device before collecting and
+> verifying evidence about it. Userspace also needs a way to unlock the
+> device after use or when verification fails.
+> 
+> Add tsm/lock and tsm/unlock sysfs attributes for TSM drivers
+> implementing devsec_ops. Writing a TSM device name to tsm/lock calls its
+> lock callback. Unlock calls the matching driver's unlock callback
+> 
+> Take device::mutex to prevent driver attachment, then pci_tsm_rwsem
+> for write to protect pci_dev::tsm during either operation. This order
+> matches PCI DMA preparation, which runs with the device mutex held.
+> Return -EBUSY if a PCI driver is already attached. Also call unlock
+> during PCI device removal or TSM unregister, using the same lock order.
+> Guest TSM unregister processes one PCI device at a time and releases
+> both locks before moving to the next device.
+> 
+> Require ARCH_HAS_CC_PLATFORM and select CONFIDENTIAL_DEVICES so
+> pci_tsm_unlock() clears the device's accepted state.
+> 
+> Expose the TSM class device's pci_mode attribute so userspace can
+> distinguish host link TSM from guest device-security TSM. Evidence
+> retrieval and acceptance are handled separately through the attestation
+> subsystem.
+> 
+> Based on the original Device Security LOCK patch from
+> Dan Williams <djbw@kernel.org>, adapted to the current PCI/TSM structures
+> and locking rules.
+> 
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>  Documentation/ABI/testing/sysfs-bus-pci   |  35 ++-
+>  Documentation/ABI/testing/sysfs-class-tsm |  19 ++
+>  Documentation/driver-api/pci/tsm.rst      |  47 ++++
+>  drivers/pci/Kconfig                       |   2 +
+>  drivers/pci/tsm.c                         | 247 ++++++++++++++++++++--
+>  drivers/virt/coco/tsm-core.c              |  48 ++++-
+>  include/linux/pci-tsm.h                   |  21 +-
+>  7 files changed, 401 insertions(+), 18 deletions(-)
 
-commit 77ca38e1302ecde9680d0e62c90492c21e199dba
-Author: Bilal Hashim <AeeSec@126.com>
+<...>
+  
+> +/**
+> + * pci_tsm_unlock() - Transition TDI from LOCKED/RUN to UNLOCKED
+> + * @pdev: TDI device to unlock
+> + *
+> + * Returns void, requires all callers to have satisfied dependencies like making
+> + * sure the device is locked and detached from its driver.
+> + */
+> +static void pci_tsm_unlock(struct pci_dev *pdev)
+> +{
+> +	lockdep_assert_held_write(&pci_tsm_rwsem);
+> +	device_lock_assert(&pdev->dev);
+> +
+> +	if (dev_WARN_ONCE(&pdev->dev, pdev->dev.driver,
+> +			  "unlock attempted on driver attached device\n"))
+> +		return;
+> +
+> +	device_cc_reject(&pdev->dev);
+> +	to_pci_tsm_ops(pdev->tsm)->unlock(pdev->tsm);
+> +	pdev->tsm = NULL;
+> +}
 
-> vhost/vsock: wait for RCU grace period before rehashing CID
->
-> In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
-> assigned, hash_del_rcu(&vsock->hash) is immediately followed by
-> hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
-> waiting for an RCU grace period.
->
-> Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
-> its next pointer while concurrent RCU readers in vhost_vsock_get()
-> (called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
-> vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
-> This can cause RCU readers to:
-> - jump to another hash bucket or terminate early, missing unrelated active
->   vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
->   to reset healthy connections or vhost_transport_send_pkt() to return
->   -ENODEV); or
-> - loop indefinitely inside an RCU read-side critical section (RCU stall /
->   soft lockup) when two instances in the same bucket are repeatedly
->   rehashed via VHOST_VSOCK_SET_GUEST_CID.
->
-> Fix this by returning early when the CID is unchanged, calling
-> synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
-> and re-inserting into vhost_vsock_hash, and annotating concurrent accesses
-> to vsock->guest_cid with WRITE_ONCE()/READ_ONCE().
->
-> Found by manual code inspection.
->
-> Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bilal Hashim <AeeSec@126.com>
+Vendor specific unlock() implemenation can fail for whatever reason, don't
+we need to return the failure to caller and finally to userspace?
 
-[Severity: Low]
-In 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko"), vhost_vsock instances
-were kept on a spinlock-protected list (vhost_vsock_list), and
-vhost_vsock_set_cid() only updated vsock->guest_cid under vhost_vsock_lock
-without unlinking or relinking any node.  The RCU hashtable
-vhost_vsock_hash and the hash_del_rcu()/hash_add_rcu() rehash sequence in
-vhost_vsock_set_cid() were introduced later by 834e772c8db0 ("vhost/vsock:
-fix use-after-free in network stack callers").
+I looked into old thread but didn't find why, sorry if I missed.
 
-Should the Fixes tag be updated to:
-
-  Fixes: 834e772c8db0 ("vhost/vsock: fix use-after-free in network stack ca=
-llers")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179602872770.13688.=
-17108715679213800277@126.com?part=3D1
+Thanks
+Zhenzhong
