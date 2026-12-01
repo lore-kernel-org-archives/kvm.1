@@ -1,47 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120715;
-	b=DtN7yUJlJvHWthBmsGz7nIzZJhCPSIVhFAYIToBTnUd2UdTSSmA3ff+6apmCum64Kh0i
-	 85rEF7KjtsG7qHSN5PXsqy43qwI1WF7Lq6l5FpAERXQ+ZLr3YHdFRq7Nx4/wi4jQ5UAnD
-	 Yd5pyhs0+pyovc4jjAfZ6nlQ1PohcSQ+4Ptgs4kC/t01ET04nePnaOR71UC9c/MjSPv2u
-	 xjLNsvkI8s/hE2qYOA7Mv8HJY+EwbHpkTCgfTWM3NT8Ymys06CLjaCHlZ2BtHjlQMTRA0
-	 Sq2VWSGN7JE3nusCCMjhVuXXuzTr3bojS4Tz9+3rRIjWOVvrHy38iQMg6m6Q+GR3szw==
+	t=1796121127;
+	b=uftJYYdwLLzIM1PXm8JXzILWR4S/kdPHZhtuEPzBsQly736tJZrXZP0FBHBlMQbS3RxZ
+	 t4tohBlRW4d5gVGCV5BuYMWNkvALYWb3+DMnT+eFxhrLlr/rBu+Zl8mZrmonTH/wBZXOE
+	 nO3UeTKA0GIfkQhO/JyxW0SYJ7sVIYg5bcU0nLBFPuqRII7wVcdF/0kjLqv1c+KhHS2GV
+	 2kpy1+fx+q1XBOZSu5C6ic+nvFhrXey3P2+7zboMfW9doCX9xoFc0twhZoMKDmBmWVjlw
+	 OoS9kBmrG6U5zEdDi8kEvD+2vviHN2fPKs2M9Nuwa55rQ3uqT5j6qtaeBPMbUQ8vpcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120715;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=aaibx5SNI4QtF1PpvC7o79RAcj5fVBtxVnwowIWDd5w=;
-	b=kayizDqn/bfgWrlGPldxr9TsrHgQ2VXkFrlqXwgm2wrUkv/U4ZfJUY4e9SsON2h55acy
-	 WDBEh+imgYZNQKWxJRs0GoR+I7DsttTW1GtIAdEFKMDp4gYakL159/7mMougfuokiwRs7
-	 huNoeALnynteWxNgp2Y4sbmLC+1wc4zDR2gKIflC099dyt/EXvnpWceneD2F7xsZWpsa7
-	 ssfpDLqRK6S60FJ9+lUr1bCd1Tm6PKptWsXn1xfSZsq7i7A5rsLnneCSad9e0kTUsmk2K
-	 C4lIDDLn9wlVZiRc/EKeEAS7R/22f1qS0nw/Y3OXHCqhq1fq+noXkVmyp126G4Mv4dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121127;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=AkRitSUIYYj0ukryZRTejmPn7PMC9aQJ/BIH7axR1AY=;
+	b=2PjS6P6u3Hc8bhOUVFIPVKLKskyoVCRmYVlKC/QpIjZ1Wg+Z1NHN8WxQrXeKaZHRvvQL
+	 c5iRhOlXKUdwaBS55m5WFyiudle+O5slaWCB7DmdxawyATLHH5HcQk/gboXJyh5RvJbnL
+	 6++eUquCTidVb60FSlJcSIa1u7e9TVhTdzwhSgSyTi38UcC6XykWk8AMFuIWcEt/1ZibJ
+	 K08mQcs2wT+TYnJDJ/ceK4rp/kS7XnFLa3ZhuupBQErUkH9ZpLXcAQGY0E2+ZNo1bwcXE
+	 B6TSuZEO0tnkB/E9aYYafTIlovkaU3mllBWesfHNRjjfW0BMbZTXq5XKzc7z78Nxf6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F33B6I04;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GSjXyRdN;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE9B606A32D;
-	Tue,  1 Dec 2026 10:25:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F532606A329
+	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 10:32:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F532606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F33B6I04
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FBA01F008A0;
-	Tue,  1 Dec 2026 10:25:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120715;
-	bh=aaibx5SNI4QtF1PpvC7o79RAcj5fVBtxVnwowIWDd5w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=F33B6I04sPo+V6EGY9DY92wBvUF3ypJh7yS7onYr4QT5sIbHCrhXpAPrd13k7eXm2
-	 N2dwwAjl2PqKljgfXRKzPOTQ8iAZVBSiZfYrhtUevGslgwBDs5jA3zWP4jSAXg+3Z+
-	 PkMN8MaoY5JxX0j0qhpmBNDbgJM36Yxv70phmvHzY1cytLaME7A5WqwLzFaFe9SWpi
-	 7y9kpEOzqE2QjJKRnqVdAvFNiZCw0UbdhRez/PzkMLr29IGwKLYcCBHvp96eOcFYFD
-	 dz8joERcsK5cANQZPdM7XwzhWlu8AuM6XOD8pNNlRRO5YLqgywn1l6VDFhd6OZC36Q
-	 t8XmS9MFVLu6A==
-Message-ID: <c4cfeb12-d96c-4e91-b952-e6074d9163bc@kernel.org>
-Date: Tue, 1 Dec 2026 11:24:57 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GSjXyRdN
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so85651715e9.3
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 02:32:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796121126; x=1796725926; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AkRitSUIYYj0ukryZRTejmPn7PMC9aQJ/BIH7axR1AY=;
+        b=GSjXyRdNUkLf6wHqKbmxEB09kgRJMSyyGyqIw66wsMEDkHogEHe39cy35+0ynJPi5G
+         tFLY2B2wzsFnhHyTpOvjM5XLlLcDLYdH9nZ5OURmPK2q/ZId56L4Lz0Mq6fNpGYQopJ6
+         Owzx2LsEp7dQwiRsQcffwFRiqbsC/fXBp9dUbmeyzpvG7U7W5XjE7Q8gnY0rYaUSQtap
+         8d3gNV+jU3eY4eGRt5nbYtm/+L01ske5uI73wWC0kk9T8AC1UIVxwmQ/FU74vjxzm3Pv
+         8vk5yqUgYmYTUo3m0e9Ju4Sr83rhSa26j7Asu/+o9lc9y74mvDsLOV5aU7Czrpnklm25
+         10Gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796121126; x=1796725926;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AkRitSUIYYj0ukryZRTejmPn7PMC9aQJ/BIH7axR1AY=;
+        b=rbFjrKgO+lwEao2vaKpnOPPSoFqgd01JECMsxA010sLuUUVrs/AbVjI0RlU7EwlIea
+         jZjOfKWF65m32X3jEta1aLHxd6nVnOUHxFAuA5xJ5jo1BHWgpFUP8+sTW6LjP9Wbr400
+         CVo/kf5dUFfxc6HYGWMGpZjRlKmXFaznq9z09bwBtU8QUbcj3LEsvKlh/3DglKgbD54F
+         Vd1CN58I5J34AAQD7+MHpE9XD7eivXVIHU5KDSuml/JSWN5mZJyfiKXslpP1dFksm4Ow
+         oq5SyIVsoJOzvTmWXmqRAJIKV4cmVRnH4C45klElGnkltVoeJNnyL96ieuayI/r24dOe
+         jpsw==
+X-Forwarded-Encrypted: i=1; AL+hErFkQS+Y4S0QtjEbDCFjQ4cQeazTZSqibCzGliw/zomFh/SX2ICVXIdD96uH/XKACGewSwA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9KMKxykf8waEGcKta+Fts6kl5CIbFT98cxFNT7ON0Bg1oGhZMo
+	W8l+CqxzRD9chf2AvGI5jQb7XKxNd/5dJ5iTfFc8RzR3eMH0Xcr8wszh
+X-Gm-Gg: AZFdTZczX5OKJrrCoq5eN2BZePoYsEr3vy7VLRjUUQs141a3FclKjHLDZqT4J+R/wTs
+	HN0GFfP4oF4NgTTEMQWFOysBTsZG7ZB5aocdK0qEbQX6gcuZ3mJTJ3U7HO653ekChZ+ORznKyTZ
+	4aYpDIk0TKs6Bs8BlKriRXuJipFpoX1//hJkLD6H93437vvty6qKr+Zy0gql8g+6B62gSYxZdBH
+	vnXPf/Vzm5L9mvJZirrvq7Jf3bLw5o6micDmeTooADNyPTPwFUDpO0FmnnetJ4wAgljonadl/ED
+	w5GYaGv+v1itANc2FC7c9ZIHP8dDNNY4xJqUquMVqn58fyfmOi8GTc/WwGxSPMvfjSBeLiJS/tk
+	AAVFTHN/SLyHN9NSDLxngL3+lZTKhpGmmUSRG/Trws70E+l5k/kIG5ZjM2L/bla/efPzr75QU7S
+	nN5FHGYZfOcuax7z0Fa1Is6Zzk4L8hosJghk5y7hQp4Hj8qKTtxulLDLMFdzovIvgWO2yW7ppsZ
+	qFBWScs/Y8qDTGUmo6mc6IxNe0gmetEovXrNZkXRjyZv7d2MY7/yiX7DM9e8WtJSD4USCPkGBDQ
+	6im9hjvddzMe7yLuvaBbRxpCtINLot6HI0nUwleBUZ3B5Q3xMIDxP7XmPdnZss9m
+X-Received: by 2002:a05:600c:37c9:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bb887fe7f7mr624006485e9.5.1796121125438;
+        Tue, 01 Dec 2026 02:32:05 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906cdcc1sm643638815e9.2.2026.12.01.02.32.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 02:32:04 -0800 (PST)
+Date: Tue, 1 Dec 2026 10:31:59 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "H. Peter Anvin" <hpa@zytor.com>
+Cc: Sohil Mehta <sohil.mehta@intel.com>, Dave Hansen
+ <dave.hansen@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>,
+ Borislav Petkov <bp@alien8.de>, Thomas Gleixner <tglx@kernel.org>, Ingo
+ Molnar <mingo@redhat.com>, x86@kernel.org, Xin Li <xin@zytor.com>, Andy
+ Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Binbin
+ Wu <binbin.wu@linux.intel.com>, Tom Lendacky <thomas.lendacky@amd.com>,
+ "Chang S . Bae" <chang.seok.bae@intel.com>, Chao Gao <chao.gao@intel.com>,
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini
+ <pbonzini@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] x86/fred: Consolidate the FRED stack pointer
+ assignments
+Message-ID: <20261201103159.2e083365@pumpkin>
+In-Reply-To: <712DC603-0E37-4B39-AE44-3446A198B40A@zytor.com>
+References: <20261124200659.471685-1-sohil.mehta@intel.com>
+	<8525439b-5b3e-4eed-a09f-f387d8377013@intel.com>
+	<6F472667-8E3B-4CA7-BC38-27C55B8354AA@zytor.com>
+	<1a3ebcfc-dbb0-48eb-9674-7c34e5fdcb2d@intel.com>
+	<e618f284-c9ab-4655-a80c-0acc915dc275@intel.com>
+	<af9593ed-7ff4-4194-80cf-278acc8d5093@intel.com>
+	<c0016f0b-0513-415c-9a49-a5bd8b04c618@intel.com>
+	<712DC603-0E37-4B39-AE44-3446A198B40A@zytor.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -51,104 +113,42 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
- compile-time folded pgtable
-To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Jonas Bonn <jonas@southpole.se>,
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
- Sohil Mehta <sohil.mehta@intel.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 18:18, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expands to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
+On Mon, 30 Nov 2026 16:06:43 -0800
+"H. Peter Anvin" <hpa@zytor.com> wrote:
 
-I'll throw this into a topic branch today to get this into -next. I think there
-should currently not be any conflicts with stuff in -next.
+> On November 30, 2026 4:02:52 PM PST, Sohil Mehta <sohil.mehta@intel.com> wrote:
+> >On 11/30/2026 3:48 PM, Dave Hansen wrote:  
+> >> On 11/30/26 15:43, Sohil Mehta wrote:  
+> >>> KVM doesn't write to the same MSR as the kernel. KVM reads the value and
+> >>> writes to the VMCS field HOST_IA32_FRED_RSP1.  
+> >> 
+> >> This is all optimization, right? How about the series just does rdmsr()
+> >> for now. It's the smallest amount of code. Start there. Optimize later.  
+> >
+> >Yes, we could do the optimization later.
+> >
+> >Sean's request originated here:
+> >https://lore.kernel.org/all/aahchI7oiFrjFAmb@google.com/
+> >
+> >"The simplest approach would be to read the actual MSR.  _If_ using a
+> >per-CPU read provides meaningful performance benefits over RDMSR, ...
+> >then have the kernel provide a dedicated accessor."
+> >
+> >So, I am assuming he is still okay with deferring the optimization.
+> >
+> >FWIW, I measured the cycle difference between the per-CPU read and the
+> >MSR read. It was ~6x more with the MSR read but with all the things
+> >happening during vCPU load 3 MSR reads shouldn't matter much.
+> >
+> >  
+> 
+> The one reason I see to avoid rdmsr is the idea of "frustrate an attacker" by resetting fixed-value control registers when convenient.
+> 
 
-Let me see ...
-
-I'd appreciate more arch review.
-
--- 
-Cheers,
+Unless you make writes to the per-cpu variables fault aren't they likely
+to be just as easy to overwrite?
 
 David
