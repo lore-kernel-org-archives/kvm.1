@@ -1,72 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144932;
-	b=H0G3R8LoFYdn6yLnfuP50j8oX9fipARVVkmfHwW6QE3d7lZWRNszF9BMrWjjO0lHwQK9
-	 eqEnzQapYrvgLPm4bFT1fCL6PtNBHLSlE22DF+vFNPgJEw1uJzzeStVcfxMxMeCDFlheO
-	 9VOjww7uQQzbLSF/cfcj6LYefrJGV0P/LfwnLWuqA2k8UNhHl6Zbq2VSom2blkGYEdh7x
-	 Fc7lgAwGte1729SyDOOeBMvx8wGwx7W7d63TVlMirm5ImZpWMWkR4qEN1fMSFLb76JmrU
-	 dhDG5BjfjpZwfXA0ASLonMq+hbqHjuec4q9M+Jxgd2UiyPob+GxrZxu7gysVYpGzM6A==
+	t=1796144945;
+	b=irP9anK75FMyq1sr3DMHCrqOlfkG1t4uu98SHa2ikZ5JndRsPmrauIPf3FdVciL0Ec0R
+	 7ks7Jtbu/VlV2mvYu5Ns98Ufy15iZ4XSQlZ8dk+Ayn6NZekqFUKwWynQtYJovHybBGOKo
+	 HYpEyODkK2E9Q7USTUXvA27XtwJvFezwqNMmteaQPxLLDm88yBUOoypChSv4/AykPqNer
+	 EQukwWRp6EML3EcjC3QjPpABX8s97ARVSgvn4pbwdEdQxg4bUcJAKMvRvTr8Q6gsu7CzF
+	 WG/yTZHWV5qYwu9KHvHla7/4goXMkjssnJpCVakNWaMFrSnwXLaSplzIz1GSPrSOjeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144932;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=S/GY0T9ridP2sxPfWGG2Dy7jN5WiKDmNgMx1nvI3UXM=;
-	b=dHrPXXTFmzp0LjsSm4lE+ZZSmeBg85KWjTzDH2IcODUjjvDFf1PRcfATJoiBD2tsCYKI
-	 VbPz8UXFFlp1+hqVZHRi4iQ9WE/ART7HH4QOvXc6HKJPuoYklCry3Uj5EyF5qSLKRKL6R
-	 spo6WAN0raZbp5Ke97H2H6Xl5M0SE3oqpopgfNnU7v4GFViMD6O4JrfIjtb3DOnllrrWi
-	 +zAeDvxtuYYgvgiTfcHIvveWwOlK52MOerUg5srz5mH0W0q6LrVI9VOfSWqH+nWBOSowu
-	 w170evxXdOpN2m/7elucc2dLbkY3/DqmIcx1lyLgoPLolxORmYAFfa2o9XykfZkQhyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144945;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=NVu+WJswwHFMQ6+1XR3rGo1PgQT2QhprI4uArj2uxzM=;
+	b=yzv6d2p2gkLRYYb2uhJ3V6pgjJCdZ1XUCf6mH4UfPRqLp5ukInZIa7R1FsDPxoQQjBmc
+	 yZ3Gscpb0VNDGhZM5ms3tLsVjEL65zAMir5kmWFU9BUir4YetWyjlTMLS5QZ1oQVOJTeb
+	 fcsY56SF9tDqlfH2EEXzwLNQu1cYUgAdtVvw81ktbdfZ8s6DzPz0Z4f5KrZS32VAQ9slp
+	 K2YO5SZF+mEvYQawSmEyvIqFRzNYYPQpONDKW8+74UFCy2WrR/7LsMCduGdG1dQ1JDnBV
+	 0zg954XqFRPFt6m47fKKXz4zQJrhzIZ6VRZ7tx5S4VJsnLqar8KW3HE8CjUo1dNbJng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jrhilke.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ojWCLD2Q;
-	arc=none smtp.remote-ip=209.85.210.197
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7909606A32F
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 17:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7909606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jrhilke.bounces.google.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TKUOEgMe;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DB8F2606A691;
+	Tue,  1 Dec 2026 17:09:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB8F2606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ojWCLD2Q
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8a0592d4539so13940350b3a.3
-        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 09:08:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796144931; x=1796749731; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S/GY0T9ridP2sxPfWGG2Dy7jN5WiKDmNgMx1nvI3UXM=;
-        b=ojWCLD2Q16WJWHtnoospaMnHYpygLfHtXyWWfThNkuagGAcY0NQDsgyQIY8mIDf5K2
-         IuM5JcRdSCBDZWa0uA43bYSuG1FQzCGfRkDZPZKd7+zjI6oGWUY+mlW2vUlVuwTEX6eX
-         2bHWv9sMf2FqRjEyGz+9n/BkXGTHTCnPVVIiiGIa0WsjsiUSg+Q8x4KEAG8H/edRO4mT
-         rXxxDz2SzoKtKq6WgJSn1hfQ8J4XL+dOJBsoC6XnbBSscZGa+NoX2Y9XTWkiHEY0SXq5
-         r089htrltqmXWjX0uItFcF7S2v5KPxFh4hy2InrvAwDlPgMIPQ50hdvz95U8Mml/8UFN
-         CfrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144931; x=1796749731;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S/GY0T9ridP2sxPfWGG2Dy7jN5WiKDmNgMx1nvI3UXM=;
-        b=U4kGGDX31jwbuEN8N5GLt78crMxxwGL5dOpmoIwux2fMdHPt3Fsp2i+jzPY9+dxusi
-         HfPBeg7S8IczfS/qFmgKgDOjuhxL74ckyh8b7P1dV/LETeF+85yVPah3PrS5aUR4COMX
-         AqDaHT6N3w3jdAN5n97EV0uJNwXLOtPZdXImJPfV31iop9Ei5ZprHaUKUBXgqFg6p1x6
-         DxtgwYGSOqFe5VUwqXilnZmzVI0oHZbp+0jkJNSkKRZTe0rs4uKsMkJjiyonCitNSzgN
-         OgU1aMod7uynwCVwEccntPH6wmmzwcoV/yfv9sTKQ1tgyHOya7NoBQoVbnF92tVl+lae
-         ZlzA==
-X-Forwarded-Encrypted: i=1; AL+hErHlfEsobKHVfMG6eUUOeIed8+g8KRZ9slFGwIgSL2KVmajNWTG20WRCqPmU0NRa1PLSBc4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z852NuFq4+zYrhMThNMImRKp5VvuK5bEtTqD968hrTrgF6U+DWw
-	sDshWidJOGmmAb8/lJgpm4q5tUDB8ltgyojdeH1QbJt2yIExFP119PsMRsVAn9OKV7VYFjQyGa7
-	2aF9rv6hl
-X-Received: from pfak11.prod.google.com ([2002:aa7:92cb:0:b0:891:b886:dd4b])
- (user=jrhilke job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:2e91:b0:8b5:f313:9f40
- with SMTP id d2e1a72fcca58-8c87d322aa5mr35992202b3a.49.1796144930659; Tue, 01
- Dec 2026 09:08:50 -0800 (PST)
-Date: Tue,  1 Dec 2026 17:08:47 +0000
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TKUOEgMe
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 92F0C1BD0;
+	Tue,  1 Dec 2026 09:09:00 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 137963F7D8;
+	Tue,  1 Dec 2026 09:08:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796144943; bh=UonsUyHHY7j+8g5NxSBkP+8/Mnkkgl6e1InbEhRzgm0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=TKUOEgMejhfyp/lsDw2RM4nVT1pqIrVHT2Th6n7RnCSn5wk/sVYpg7MQktRtWS9we
+	 A0xUiC05mqGRm3niQRkgbvOE4ru0WmPStYYgiZxO6HW2qDhZbSQd5iF/7xStZtFF6v
+	 DAZH1fKlkyKI+xofqC5uD3JygMqNHPZUUBRKkvWM=
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+Date: Tue, 01 Dec 2026 17:07:17 +0000
+Subject: [PATCH v4 15/20] openrisc: mm: drop __pmd_offset()
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -75,63 +54,83 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201170849.296378-1-jrhilke@google.com>
-Subject: [PATCH v10 0/2] vfio: selftests: Find supported devices for testing
-From: Josh Hilke <jrhilke@google.com>
-To: Alex Williamson <alex@shazbot.org>
-Cc: Josh Hilke <jrhilke@google.com>, David Matlack <dmatlack@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Sean Christopherson <seanjc@google.com>, 
-	Vipin Sharma <vipinsh@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261201-dummy_ptxp3-v4-15-9dec1da6a49a@arm.com>
+References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+To: Russell King <linux@armlinux.org.uk>, 
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+ David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
+ Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>, 
+ Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+ Jonas Bonn <jonas@southpole.se>, 
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, 
+ Stafford Horne <shorne@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
+ linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1026; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=SoGufEoUfWpHm7STbWU0raxpcvUQp4m2f14PoiVtw1Y=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7BHf5rFPjBJEprL5PNwuBQNJW6IrFAnA6cI
+ VZYSJ5y8+qJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wQAKCRBt1cPRWsUx
+ M3y2C/0dPDd0sqv5qXafNXkXOlENHRMWf1r9hgjwfnz0Z9Z54rrxMVkuoFlKvw2BS/VtQ8Xm4qU
+ FDc3DWU7WPzpPtSfzXuGwkNTL8KUsfGvz1DAjlrEDeA31hrqEA77rBnJVXjYOYrgt1mfDYgQQCI
+ AFSDspTgnlXotrH8KDgLLvnqk3/jI98DZq2rPFwIOSf36Al7lki0ZIB7uc16B5gC3SyduydrPuu
+ yuDFw4sAsrv+CooyCHN2D6u+x11ee5LOqaM8JhnDWJid0/ZHy2lTV8XfglBdA08vKgrf79i8JVC
+ nSI9D0zIFWKDbkByGqsu0waA9e01ZyoznqI6AKAxPmT/+D1Jh7Jz8Zs0YdhqsH0agbhN+E0IZS8
+ OzSEUBkqutEWM6nDnmAu+bcEuypGIvXyg6YN6GvSAZHKgcpl5osa5A3Ih0JAlzXdpDSwoTQUoH0
+ BP5HI7HjGmkCkW4cuhzZ8iFsEpo709oVuI+aG7aVt2UeQaRfc8UUZuGAsPGaMv6WeceVc=
+X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
+ fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 
-This series makes it safer and easier to find and set up PCI devices
-that have a VFIO selftest driver:
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-- Patch 1 makes setup.sh refuse to unbind devices bound to a driver
-  other than vfio-pci unless -f is passed, and adds -h.
-- Patch 2 adds list_supported_devices.sh to find devices on the host
-  that have a VFIO selftest driver, showing their selftest driver path
-  and current kernel driver binding, and updates vfio-selftests.rst.
+The macro is unused, and will collide with a folded page table helper.
+Let's just remove it.
 
-Changelog
+Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
+Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ arch/openrisc/include/asm/pgtable.h | 3 ---
+ 1 file changed, 3 deletions(-)
 
-v9 -> v10:
-- Add patch 1 to require -f in setup.sh before unbinding a device bound
-  to a driver other than vfio-pci, and add -h.
-- Print the current kernel driver binding via lib.sh get_driver() on
-  each device line in list_supported_devices.sh.
-- Print "No devices with a VFIO selftest driver found." to stderr and
-  exit non-zero when no devices are printed, including under -q.
-- Add -h to list_supported_devices.sh to print usage and exit 0.
-- Use disable_denylist=Y in print_denylist_note() to match
-  is_denylist_enforced() and vfio-selftests.rst.
-- Add "Keep in sync with" comments on DEVICES and DENYLIST.
-- Refactor list_supported_devices.sh main() into format_device_line(),
-  scan_devices(), and print_devices().
-- Document setup.sh -f and list_supported_devices.sh in
-  Documentation/driver-api/vfio-selftests.rst.
+diff --git a/arch/openrisc/include/asm/pgtable.h b/arch/openrisc/include/asm/pgtable.h
+index 13afcc0bd8631..7fceed641610c 100644
+--- a/arch/openrisc/include/asm/pgtable.h
++++ b/arch/openrisc/include/asm/pgtable.h
+@@ -331,9 +331,6 @@ static inline unsigned long pmd_page_vaddr(pmd_t pmd)
+ 	return ((unsigned long) __va(pmd_val(pmd) & PAGE_MASK));
+ }
+ 
+-#define __pmd_offset(address) \
+-	(((address) >> PMD_SHIFT) & (PTRS_PER_PMD-1))
+-
+ #define PFN_PTE_SHIFT		PAGE_SHIFT
+ #define pte_pfn(x)		((unsigned long)(((x).pte)) >> PAGE_SHIFT)
+ #define pfn_pte(pfn, prot)  __pte((((pfn) << PAGE_SHIFT)) | pgprot_val(prot))
 
-v9: https://lore.kernel.org/kvm/20261120012553.3745742-1-jrhilke@google.com/
-v8: https://lore.kernel.org/kvm/20261118064309.219592-1-jrhilke@google.com/
-v7: https://lore.kernel.org/kvm/20261106051726.3964374-1-jrhilke@google.com/
-v6: https://lore.kernel.org/kvm/20260602222941.3133236-1-jrhilke@google.com/
-v5: https://lore.kernel.org/kvm/20260602185615.3025904-1-jrhilke@google.com/
-
-Josh Hilke (2):
-  vfio: selftests: Require -f in setup.sh to unbind a bound device
-  vfio: selftests: Find devices that have VFIO selftest drivers
-
- Documentation/driver-api/vfio-selftests.rst   |  25 +-
- tools/testing/selftests/vfio/Makefile         |   1 +
- .../vfio/scripts/list_supported_devices.sh    | 306 ++++++++++++++++++
- tools/testing/selftests/vfio/scripts/setup.sh |  41 ++-
- 4 files changed, 363 insertions(+), 10 deletions(-)
- create mode 100755 tools/testing/selftests/vfio/scripts/list_supported_devices.sh
-
-
-base-commit: 076d7e989cb69f6ded7d60f2a080eb909930061b
 -- 
-2.56.1.839.g22a8290db9-goog
+2.43.0
 
