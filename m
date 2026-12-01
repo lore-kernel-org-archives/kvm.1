@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145286;
-	b=LbrhQZ0/jETwB+fTlg9EWc31tDNrXDylGQ4jkb/BLZqQxEbZ5i6xwoplR7+bwyFKPXp5
-	 7VCdtFujzc1k8VloY9y9U117KECm+C7xIHbNAxY67fLYDge1ReQHWdKNUm6sykhDEu2pI
-	 jbG3QujUFkAouZqiH7s6TkM0y+N/nbipWw8Q8P/pGqcRcyZWOVtnjW7dQbKXE7K21Segj
-	 yEP+Q/47D2/NdWWpNxqwdjY/2GUXyXXyPqH3ZjGtmPD0WZsfuRKdfPq3zVRqauSwGjmtU
-	 fzhfFwP4NTArIIRBe51aqFhFOZFdlxTBr4tmFBfs0uBc/apIMpHf93UT6Sf6zjOPgYA==
+	t=1796145284;
+	b=lntTXflaV135u2tXg5cQDvkQYs1RKjkHDxnegPmP8V11Enki015/hvcAhVn/jbDU3bnd
+	 p5iuvg9o/FBTjmQzSn9zG5h6pqjrL1pbUieMOsblsxCS/skOCmwWchojEMMZMyYE3b6AX
+	 UzCerZnHPKb8RRkU9Bq3IagFcb2kceIqD2ft8/dhsII4nULtOmSR/h/LZgD+dl7Lg5jZe
+	 ifKoQstZcI7QvChpldtk9ONaDv/GEenbNDuaeX/utX9231odwxRQ26saoBAg89vCkQ3cu
+	 P+zLWS91g+Aofa/jT4Ey1dFJVb71wlWR/KYiU/rWeQE7R7Ui5sXC8PV1NFrRc0fBDkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145284;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QbWeV1z6ZCZfLikoCkxLKELbWCAO63+x2LX6SExgFxY=;
-	b=2wx8sFEkxVJJKfNr1P8kx76Sk91pgIGXARtoDloMyebL0CW//QXRfvNlx/DrCCBTzV0P
-	 udLo/T8VjSN0CRgsryiUkWDChxO8BIKJEbTwYJIKS5zBQcj31Ny//Nx9JGcHRLMVMOZKe
-	 eRyIS7aseySghiGZX99GPg2q6XVXbmS2qZIL7M9NPyuh+F/2YElmShApxSqQyA4qSl9ws
-	 w/EE6j3fxdykVFFHnp7vKQlgKyCFuyh8gsrjhsvpX7vVg8ryLq6Y3qjXtKOD4zv4WOcJX
-	 PAtH51dz6suSPQzVUVPknGdAC6uIxoxjPWJGMvwH7wu0+Tr4nCK5PhKoGlHRu/cdENA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Ywd3Sao/2QPVyANnjBC+387y7dhUHqjBc3SBmN9WNYw=;
+	b=jnSMW0Go5cOjn+t8ARAUHWM8j1dZZ/j+mqoNxTO/c7D4ZEJBhN0a8xXlncwpLQPdeu2c
+	 juK1m/XbZSPEZK67xyw6GUsz5vnjhKfPuy5DowjRIIOlNE2/wAiA9/eBfmFAio2ijoQyb
+	 0JQfKY1XUzN+qJvz0OFbtDVbGW8svGJoWo/eFhyYpaebmgBi/NvQJwE316PWz83FnFqCs
+	 2cSYMKtLgIFSK9LsfJWB9foZRXc6+PBlDTtClLEOvBdUf4n7kxTNwDYulYq0724WMfB0f
+	 WSXZwznGgm0ciK03Yteg1AQv1bO7wt9nVv8Pk68Qk6+PJbZTYkOpnJOr0bTQTQFii6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM5cvX+c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6Jmg9eD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E152606A33F;
-	Tue,  1 Dec 2026 17:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A439C606A320;
+	Tue,  1 Dec 2026 17:14:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QM5cvX+c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3871F00929;
-	Tue,  1 Dec 2026 17:14:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6Jmg9eD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DB201F00897;
+	Tue,  1 Dec 2026 17:14:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796145286;
-	bh=QbWeV1z6ZCZfLikoCkxLKELbWCAO63+x2LX6SExgFxY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QM5cvX+cm1Didr0YrjfAtbzmrFNVA+Twq+omYYJn9C327KIBNO/oEyqVxbwinLz97
-	 owhM2SklCjGcMxMIgHZkX71W0obRNaNzPegt5O/BJdDyKuUYpwXZTxkwpjBlG/UtSO
-	 gyRpV9sfXdbQSprxI7n6lR32CbKdwCU2BXFjxnTa/vVF8bUWyskRokwsDHV841KqbW
-	 Hju8y9OupOKD9iD4e2qN2DaIeRJUV8vKxHKVCb2y9pxMWqbNAlbzU/gftC3vxQWZz6
-	 9Zw/nzhSlC8ABNCUMD13YMTKVRKeJx/EfjskgufMe4Q32vwFbnIr9fFQBk4+aPJP5d
-	 9b4WnDOLjCeDA==
+	s=k20260515; t=1796145284;
+	bh=Ywd3Sao/2QPVyANnjBC+387y7dhUHqjBc3SBmN9WNYw=;
+	h=From:To:Cc:Subject:Date;
+	b=D6Jmg9eDMwMTR6R8e0JdM/IFxRotkNmci1c+mVK+Jl9GV1uflq/GSE+1/XuXvbz9N
+	 y+sO5Np36wdEHflhskr8Rh1g7OYDjNlP4JbHIkBgEzT9ffCZrs+8cTZsNAQg58D8BD
+	 jQAy5OnuOK2nlSzrFhbuZmB0+USL1sLHBGcfN3C5KngMqxX6LrKUgJD6vtAWO5CZ45
+	 6fHGMNhmwM12f+kYVOEJum68pH2000OyEOYFMMa0a7ZECeYlQIP4/VUD4t0iFmPmNp
+	 WEhZbKLl7KzETmoxuySkVMVlSe7C0F0P0XiOW2O58M5CaJ0uhf400iMxa/Rz0d8b0m
+	 2ruZTTBxYaV0g==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Sean Christopherson <seanjc@google.com>
@@ -58,14 +58,11 @@ Cc: Ingo Molnar <mingo@redhat.com>,
 	linux-perf-users@vger.kernel.org,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching to guest LVTPC
-Date: Tue,  1 Dec 2026 17:14:13 +0000
-Message-ID: <20261201171413.2289887-3-yosry@kernel.org>
+	Yosry Ahmed <yosry@kernel.org>
+Subject: [PATCH 0/2] perf/x86: Fix races when loading guest mediated PMU context
+Date: Tue,  1 Dec 2026 17:14:11 +0000
+Message-ID: <20261201171413.2289887-1-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-In-Reply-To: <20261201171413.2289887-1-yosry@kernel.org>
-References: <20261201171413.2289887-1-yosry@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,62 +74,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
-switching to guest LVTPC. Otherwise, the host perf NMI handler may set
-bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Intel,
-through __intel_pmu_enable_all()). This results in PERF_GLOBAL_CTRL not
-being cleared when the guest counters and event selectors are loaded, so
-the guest counters could start counting in the host.
+Fix a couple of race conditions that can happen while loading the guest
+mediated PMU context, resulting in either clobbered PMI handling or
+leaking host events into guest counters.
 
-Switching LVTPC while PERF_GLOBAL_CTRL is non-zero should be safe as all
-host events should be disabled at this point, and guest
-counters/selectors are not loaded yet. Although it is worth noting that
-switching LVTPC while PERF_GLOBAL_CTRL was cleared was intentional [1].
+The series is based on tip/perf/urgent.
 
-Alternatively, clearing PERF_GLOBAL_CTRL could be moved inside
-perf_load_guest_lvtpc(), after setting guest_lvtpc_loaded but before
-writing APIC_LVTPC. This would make sure PERF_GLOBAL_CTRL is cleared
-after host NMIs can no longer set it, and that switching LVTPC happens
-with PERF_GLOBAL_CTRL cleared. However, this would require more plumbing
-on the perf side.
+An LLM was used to reproduce both issues (using kprobe + BPF to force
+races), and verify the fixes.
 
-Fixes: 56bb27369750 ("KVM: x86/pmu: Load/put mediated PMU context when entering/exiting guest")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/20250818143204.GH3289052@noisy.programming.kicks-ass.net # [1]
-Signed-off-by: Yosry Ahmed <yosry@kernel.org>
----
- arch/x86/kvm/pmu.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Yosry Ahmed (2):
+  perf/x86: Prevent races between NMIs and switching LVTPC
+  KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching to guest LVTPC
 
-diff --git a/arch/x86/kvm/pmu.c b/arch/x86/kvm/pmu.c
-index eef2f792dc9e8..1a41cd4c4ecb4 100644
---- a/arch/x86/kvm/pmu.c
-+++ b/arch/x86/kvm/pmu.c
-@@ -1355,6 +1355,8 @@ void kvm_mediated_pmu_load(struct kvm_vcpu *vcpu)
- 
- 	perf_load_guest_context();
- 
-+	perf_load_guest_lvtpc(kvm_lapic_get_reg(vcpu->arch.apic, APIC_LVTPC));
-+
- 	/*
- 	 * Explicitly clear PERF_GLOBAL_CTRL, as "loading" the guest's context
- 	 * disables all individual counters (if any were enabled), but doesn't
-@@ -1367,11 +1369,13 @@ void kvm_mediated_pmu_load(struct kvm_vcpu *vcpu)
- 	 * configuring all events to be GUEST_ONLY.  Clear PERF_GLOBAL_CONTROL
- 	 * even for SVM to minimize the damage if a perf event is left enabled,
- 	 * and to ensure a consistent starting state.
-+	 *
-+	 * Clear PERF_GLOBAL_CTRL after switching to the guest LVTPC, as the
-+	 * host perf NMI handler may set bits in PERF_GLOBAL_CTRL even if events
-+	 * are disabled.
- 	 */
- 	wrmsrq(kvm_pmu_ops.PERF_GLOBAL_CTRL, 0);
- 
--	perf_load_guest_lvtpc(kvm_lapic_get_reg(vcpu->arch.apic, APIC_LVTPC));
--
- 	kvm_pmu_load_guest_pmcs(vcpu);
- 
- 	kvm_pmu_call(mediated_load)(vcpu);
+ arch/x86/events/core.c | 13 ++++++++++++-
+ arch/x86/kvm/pmu.c     |  8 ++++++--
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+
+
+base-commit: 67b34211a9eb103aba474bc179fab3dd2912f07e
 -- 
 2.56.1.839.g22a8290db9-goog
 
