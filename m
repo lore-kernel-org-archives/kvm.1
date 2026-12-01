@@ -1,68 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142010;
-	b=eCm+hCApPYXZrgLKfDoFhZTQo4lU63b7A2lBQI8cGIWTPABtlPUKdzOcTfe5xqxjfUgG
-	 Hi+JsNqYRUFDgqNoEm3gUBLH6CopK23YsaiUNv8+91PtqklOpf2XOP0Cznih+El5yEPus
-	 ndsA4un5bGBtjSnTTh62IzxQKb7qilmoYmjCG2VU2H5OjLby6mvppuqXl6fenEvUbmRgU
-	 iaxLbIxIKFJ51Ir8WKhqiQ3ta8OWFM6cEpel63H70PozoD5fnBrDTxkRlZtzteon1slfW
-	 F3+8vZ1M8dqXAJj7Xa1qbv3js4Ipkz3XXa1Cv2CMMtRoC3kFuRCCRaY5Jakbsa9j50g==
+	t=1796142026;
+	b=UH3STEMByfhtgocicJm1ygp/eA2rJbLj1b4f26fjYYKCsuOIBxh5d+SPJ6Ba5HVLbkhK
+	 qRzRNsy8KiNaKfMtQsAOQ+vEuXjZL917MmxEDHqsMX/yzaMAf78KSIZNHxgK3kkOl3Izu
+	 qvh4IcpWe+wyBftI0n6iaaBhpKBpGuy1ttHN8pkIDIpkob5bY8m2Ws79yMa4yorbZmhQ5
+	 KvLZzsvHilULikquyXY7vB+X2wP7DQnww/TJ6o6ZyC2wWdQfpwNTvNsZrJMxXzZwdX+NY
+	 KOfCRfk1+VnBuGt7YjIHqNQNJBqWML2rodmjh9Haty8yaWYpObXPOSodMNFB9XdtYjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142010;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142026;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=82j3WfHmBl0oy34DwAHegH1bFx1iOOWpyP1+cmjD+Jw=;
-	b=R40Bjz+NvfSOpiTk4k1zI+RHLEt8oiXxELQMxQZZOfRUkgwWI8x+YSzJO0mqrOuVyxLF
-	 SZGpIzGA4R7hfqqXac++loXoSy5SGtm3gmCVUJRRS1VAoG2fh6L5dz1IsC8XbRd5tZqVY
-	 lsDUpSBsIfzTDENSjcuR1TXBnvBDWQ3VCwSuwM5TW7cNKOg/dBoFjppnZJbJO5KWGQjnh
-	 rtl6NDyF7G/eSH9HJ6ZYEknriLB3UIayekEyXrMlNyeatvNEuU0CmKCaxqXTpfhb/YcLk
-	 qNTBQFZnUDcdYkBXBvVVa/KwJxHKIUPLtNk2N5YBrphYtL7gFui3+k4B2MvOWvIFt2A==
+	bh=aI21O0qn1CjEujQ27HeScSoQkRXWSSOXQJlFVhKZBWY=;
+	b=vWOqf+kohQ6Q65+jthSZAEFGvjsr2qkFBunYzCWWygObnOY4d9zSubbo7Dthmpf8BKWx
+	 OCK/bmGs118s/TLtNkymM2Tvzzba5zmurf6K8Hqqfl5bV98Hf9hkYD5KEdrxImg9k9A1D
+	 wVX79RMVmDne8TEgzNmnz1ehW8sbndijidXKgWIGR15o9FSAuSFh1gTTvEZKsh7yaF1ws
+	 D0x6UD1aIS4CxGEVBLW8IustSydU8gLgclR5BKX/JDPpoEQk2O2WC58SoPftVjuJBTf2S
+	 E6D9M7q4Ymxe/0Tkjl64Z4jEk6Rw6SWY3VSxKRBfcQ4rXh5MBXPtsz7+MNK3tckmbZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gh7Iqudc;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=wjDs2XKX;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD93460A263A;
-	Tue,  1 Dec 2026 16:20:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD93460A263A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7849D606ABCC;
+	Tue,  1 Dec 2026 16:20:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7849D606ABCC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gh7Iqudc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796142011; x=1827678011;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=82j3WfHmBl0oy34DwAHegH1bFx1iOOWpyP1+cmjD+Jw=;
-  b=gh7IqudcP3p1V9Uii4lfJkcrkA5g/sGqF8sJqIcpIvzr2n49uCAq9oEw
-   rwhcRruSVRk9/pn6mRAq+QJKcwLuG70wMEDfgezG+azN2quaJ55h5Csdq
-   iIZnA+O2h2IlgSR2g08xgIHSCioE5/xe1pm1SzAVxpkqlDauQjruLICX+
-   HzQlF8ak1b+cUF6cOt3Jterkr2q3Ytp0WeziE9ExuQK5QZK0fwSF5b+Sm
-   kS6NDczO5lxLHW53eRETMOLAwj/qvdvEgfsCLugKWSbEJQikz6Gn6zW2W
-   TcUuan+MeE5ijTwBylrxBK3i0umRerhNMvTO+dEvnI1hyz+KNc2/pbWLM
-   w==;
-X-CSE-ConnectionGUID: BDDE4LuTThqe37oEi1/zfw==
-X-CSE-MsgGUID: ADdAUFttSnS453KOD3x0Tg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5046190"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5046190"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 08:20:09 -0800
-X-CSE-ConnectionGUID: 4su8wpthSiGNv3lLMj7EcA==
-X-CSE-MsgGUID: 3w+Op0ZTSbykOWFZzSImFA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13769064"
-Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.111.29]) ([10.125.111.29])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 08:19:48 -0800
-Message-ID: <7187409e-becb-4a94-a669-29c39ecd7343@intel.com>
-Date: Tue, 1 Dec 2026 09:19:47 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=wjDs2XKX
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xYQaN-00Bjj5-J0; Tue, 01 Dec 2026 17:20:07 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=aI21O0qn1CjEujQ27HeScSoQkRXWSSOXQJlFVhKZBWY=; b=wjDs2XKXcUit3dOCGccp1945Rr
+	Qwu2L59r+PmZ9GGqAHYbjfabQ94zajQMj3Blnpxn5QtEEayZZWd2IA8OcJUIJl4YAczGO3o1S1/G4
+	EPv8z6fYE6nkTodXDn1rlmWzZTq5mFAU27DX8NoGZxCOQW2dmMVB2CmsPuI3fo0bZiBa0Tbbmrpua
+	qShEGfc5D+wCRAcKvOhduqBef7UGd6GIQRlMW4lt3vOpqlWe+BvG/avVGgnUfpKkWxjBQdfwQHbXy
+	Ij33ZkxzDMoS7W93PQ29ZktfMdSIs3+IRfTcHb6wYjRpDdTZvWVNL8z/hKiztE6oopBSZMxvaMAp/
+	GUAmVU4w==;
+Received: from [10.9.9.74] (helo=submission03.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xYQa0-00069G-L5; Tue, 01 Dec 2026 17:19:44 +0100
+Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xYQZo-00DPam-SA;
+	Tue, 01 Dec 2026 17:19:33 +0100
+Message-ID: <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
+Date: Tue, 1 Dec 2026 17:19:31 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -73,240 +67,114 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH tsm 3/4] attestation: Move Intel TDX Guest tsm_report and
- mr driver
-To: Jason Gunthorpe <jgg@nvidia.com>, Alexey Kardashevskiy <aik@amd.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Borislav Petkov
- <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
- Kiryl Shutsemau <kas@kernel.org>, kvm@vger.kernel.org,
- linux-coco@lists.linux.dev, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, Lukas Wunner <lukas@wunner.de>,
- Ingo Molnar <mingo@redhat.com>, Randy Dunlap <rdunlap@infradead.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>, Shuah Khan <shuah@kernel.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
- x86@kernel.org
-Cc: Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
- Yeoreum Yun <yeoreum.yun@arm.com>
-References: <3-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <3-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+To: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-
-
-On 11/30/26 5:52 PM, Jason Gunthorpe wrote:
-> tdx-guest.c is the driver for the Root of Trust inside the TDX module
-> accessed by the guest.
-> 
-> The Intel TDX spec supports two token formats and 4 measurement registers.
-> 
-> Move it into drivers/attestation/intel/tdx-guest.c.
-> 
-> Module autoloading continues to be triggered by the x86_cpu_id match
-> mechanism.
-> 
-> Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
-> ---
->  arch/x86/coco/tdx/tdx.c                             |  8 ++++----
->  drivers/attestation/Kconfig                         |  1 +
->  drivers/attestation/Makefile                        |  1 +
->  drivers/attestation/intel/Kconfig                   | 13 +++++++++++++
->  drivers/attestation/intel/Makefile                  |  4 ++++
->  .../tdx-guest => attestation/intel}/tdx-guest.c     |  4 ++--
->  drivers/virt/coco/Kconfig                           |  2 --
->  drivers/virt/coco/Makefile                          |  1 -
->  drivers/virt/coco/tdx-guest/Kconfig                 | 11 -----------
->  drivers/virt/coco/tdx-guest/Makefile                |  2 --
->  tools/testing/selftests/tdx/config                  |  2 +-
->  11 files changed, 26 insertions(+), 23 deletions(-)
->  create mode 100644 drivers/attestation/intel/Kconfig
->  create mode 100644 drivers/attestation/intel/Makefile
->  rename drivers/{virt/coco/tdx-guest => attestation/intel}/tdx-guest.c (99%)
->  delete mode 100644 drivers/virt/coco/tdx-guest/Kconfig
->  delete mode 100644 drivers/virt/coco/tdx-guest/Makefile
-> 
-> diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
-> index 8bacbef62891fd..55124b201b3c1a 100644
-> --- a/arch/x86/coco/tdx/tdx.c
-> +++ b/arch/x86/coco/tdx/tdx.c
-> @@ -139,7 +139,7 @@ int tdx_mcall_get_report0(u8 *reportdata, u8 *tdreport)
->  
->  	return 0;
->  }
-> -EXPORT_SYMBOL_FOR_MODULES(tdx_mcall_get_report0, "tdx-guest");
-> +EXPORT_SYMBOL_FOR_MODULES(tdx_mcall_get_report0, "attestation_intel_tdx_guest");
->  
->  /**
->   * tdx_mcall_extend_rtmr() - Wrapper to extend RTMR registers using
-> @@ -175,7 +175,7 @@ int tdx_mcall_extend_rtmr(u8 index, u8 *data)
->  
->  	return 0;
->  }
-> -EXPORT_SYMBOL_FOR_MODULES(tdx_mcall_extend_rtmr, "tdx-guest");
-> +EXPORT_SYMBOL_FOR_MODULES(tdx_mcall_extend_rtmr, "attestation_intel_tdx_guest");
->  
->  /**
->   * tdx_hcall_get_quote() - Wrapper to request TD Quote using GetQuote
-> @@ -196,7 +196,7 @@ u64 tdx_hcall_get_quote(void *buf, size_t size)
->  	/* Since buf is a shared memory, set the shared (decrypted) bits */
->  	return _tdx_hypercall(TDVMCALL_GET_QUOTE, cc_mkdec(virt_to_phys(buf)), size, 0, 0);
->  }
-> -EXPORT_SYMBOL_FOR_MODULES(tdx_hcall_get_quote, "tdx-guest");
-> +EXPORT_SYMBOL_FOR_MODULES(tdx_hcall_get_quote, "attestation_intel_tdx_guest");
->  
->  /*
->   * Ask the TDX module what the largest Quote on the host platform might be.
-> @@ -213,7 +213,7 @@ int tdx_get_max_quote_size(u64 *max_quote_size)
->  
->  	return 0;
->  }
-> -EXPORT_SYMBOL_FOR_MODULES(tdx_get_max_quote_size, "tdx-guest");
-> +EXPORT_SYMBOL_FOR_MODULES(tdx_get_max_quote_size, "attestation_intel_tdx_guest");
->  
->  /*
->   * The kernel cannot handle #VEs when accessing normal kernel memory. Ensure
-> diff --git a/drivers/attestation/Kconfig b/drivers/attestation/Kconfig
-> index c71b6e1e5a501e..d632503a55f85a 100644
-> --- a/drivers/attestation/Kconfig
-> +++ b/drivers/attestation/Kconfig
-> @@ -18,4 +18,5 @@ menuconfig ATTESTATION
->  
->  if ATTESTATION
->  source "drivers/attestation/arm/Kconfig"
-> +source "drivers/attestation/intel/Kconfig"
->  endif # ATTESTATION
-> diff --git a/drivers/attestation/Makefile b/drivers/attestation/Makefile
-> index c48d12d31c6579..e12162cb55e30b 100644
-> --- a/drivers/attestation/Makefile
-> +++ b/drivers/attestation/Makefile
-> @@ -5,3 +5,4 @@ attestation-y := \
->  obj-$(CONFIG_ATTESTATION) += attestation.o
->  
->  obj-$(CONFIG_ATTESTATION_ARM_CCA_GUEST) += arm/
-> +obj-$(CONFIG_ATTESTATION_INTEL_TDX_GUEST) += intel/
-> diff --git a/drivers/attestation/intel/Kconfig b/drivers/attestation/intel/Kconfig
-> new file mode 100644
-> index 00000000000000..18a6a2b87e9188
-> --- /dev/null
-> +++ b/drivers/attestation/intel/Kconfig
-> @@ -0,0 +1,13 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +config ATTESTATION_INTEL_TDX_GUEST
-> +	tristate "Intel TDX Guest Attestation Driver"
-> +	depends on INTEL_TDX_GUEST
-> +	help
-> +	  Driver for the TDX guest signed quote from the Root of Trust inside
-> +	  the TDX module for confidential VMs. The quote includes 4 measurement
-> +	  registers.
-
-Unlike the RMM and the PSP, the TDX module doesn't sign anything. It produces the TD report, and the TD Quoting Enclave (QE) on the host signs it into a quote, which the guest gets through the GetQuote hypercall. See the Attestation section of Documentation/arch/x86/tdx.rst.
-
-Also looking at tsm_mrs[], it looks to expose 8 measurement registers.
-
-How about something like this?
-
-	  Driver for TDX guest attestation. The TDX module produces a TD
-	  report, and the host's TD Quoting Enclave signs it into a quote
-	  through the GetQuote hypercall. The report carries MRTD,
-	  RTMR0-RTMR3, MRCONFIGID, MROWNER and MROWNERCONFIG.
-
-DJ> +
-> +	  Reports are available in user-created directories under
-> +	  /sys/kernel/config/tsm/report/ with provider "tdx_guest".
-> +	  Measurement registers are exposed under
-> +	  /sys/devices/virtual/misc/tdx_guest/measurements/.
-> diff --git a/drivers/attestation/intel/Makefile b/drivers/attestation/intel/Makefile
-> new file mode 100644
-> index 00000000000000..43ba77b6bfa012
-> --- /dev/null
-> +++ b/drivers/attestation/intel/Makefile
-> @@ -0,0 +1,4 @@
-> +# SPDX-License-Identifier: GPL-2.0
-> +attestation_intel_tdx_guest-y := tdx-guest.o
+On 12/1/26 02:06, Bobby Eshleman wrote:
+> +/* Reset @sk if it can no longer reach the g2h device, as an unplug of the
+> + * device does (see virtio_vsock_reset_sock()).
+> + */
+> +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
+> +{
+> +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
+> +		return;
 > +
-> +obj-$(CONFIG_ATTESTATION_INTEL_TDX_GUEST) += attestation_intel_tdx_guest.o
-> diff --git a/drivers/virt/coco/tdx-guest/tdx-guest.c b/drivers/attestation/intel/tdx-guest.c
-> similarity index 99%
-> rename from drivers/virt/coco/tdx-guest/tdx-guest.c
-> rename to drivers/attestation/intel/tdx-guest.c
-> index 11d741da3b35f5..1ccc81f507141e 100644
-> --- a/drivers/virt/coco/tdx-guest/tdx-guest.c
-> +++ b/drivers/attestation/intel/tdx-guest.c
-> @@ -403,7 +403,7 @@ static const struct attribute_group *tdx_attr_groups[] = {
->  };
->  
->  static struct miscdevice tdx_misc_dev = {
-> -	.name = KBUILD_MODNAME,
-> +	.name = "tdx_guest",
->  	.minor = MISC_DYNAMIC_MINOR,
->  	.fops = &tdx_guest_fops,
->  	.groups = tdx_attr_groups,
-> @@ -416,7 +416,7 @@ static const struct x86_cpu_id tdx_guest_ids[] = {
->  MODULE_DEVICE_TABLE(x86cpu, tdx_guest_ids);
->  
->  static const struct tsm_report_ops tdx_tsm_ops = {
-> -	.name = KBUILD_MODNAME,
-> +	.name = "tdx_guest",
->  	.report_new = tdx_report_new,
->  	.report_attr_visible = tdx_report_attr_visible,
->  	.report_bin_attr_visible = tdx_report_bin_attr_visible,
-> diff --git a/drivers/virt/coco/Kconfig b/drivers/virt/coco/Kconfig
-> index cc5fa179f2e850..5329f82c2b1e6d 100644
-> --- a/drivers/virt/coco/Kconfig
-> +++ b/drivers/virt/coco/Kconfig
-> @@ -9,8 +9,6 @@ source "drivers/virt/coco/efi_secret/Kconfig"
->  source "drivers/virt/coco/pkvm-guest/Kconfig"
->  
->  source "drivers/virt/coco/sev-guest/Kconfig"
-> -
-> -source "drivers/virt/coco/tdx-guest/Kconfig"
->  endif
->  
->  source "drivers/virt/coco/tdx-host/Kconfig"
-> diff --git a/drivers/virt/coco/Makefile b/drivers/virt/coco/Makefile
-> index acda2e49d5e173..ea4e27a5ce5040 100644
-> --- a/drivers/virt/coco/Makefile
-> +++ b/drivers/virt/coco/Makefile
-> @@ -5,6 +5,5 @@
->  obj-$(CONFIG_EFI_SECRET)	+= efi_secret/
->  obj-$(CONFIG_ARM_PKVM_GUEST)	+= pkvm-guest/
->  obj-$(CONFIG_SEV_GUEST)		+= sev-guest/
-> -obj-$(CONFIG_INTEL_TDX_GUEST)	+= tdx-guest/
->  obj-$(CONFIG_INTEL_TDX_HOST)	+= tdx-host/
->  obj-$(CONFIG_TSM) 		+= tsm-core.o
-> diff --git a/drivers/virt/coco/tdx-guest/Kconfig b/drivers/virt/coco/tdx-guest/Kconfig
-> deleted file mode 100644
-> index bfb7e6787ffc88..00000000000000
-> --- a/drivers/virt/coco/tdx-guest/Kconfig
-> +++ /dev/null
-> @@ -1,11 +0,0 @@
-> -config TDX_GUEST_DRIVER
-> -	tristate "TDX Guest driver"
-> -	depends on INTEL_TDX_GUEST
-> -	depends on ATTESTATION
-> -	help
-> -	  The driver provides userspace interface to communicate with
-> -	  the TDX module to request the TDX guest details like attestation
-> -	  report.
-> -
-> -	  To compile this driver as module, choose M here. The module will
-> -	  be called tdx-guest.
-> diff --git a/drivers/virt/coco/tdx-guest/Makefile b/drivers/virt/coco/tdx-guest/Makefile
-> deleted file mode 100644
-> index 775cb463f9c876..00000000000000
-> --- a/drivers/virt/coco/tdx-guest/Makefile
-> +++ /dev/null
-> @@ -1,2 +0,0 @@
-> -# SPDX-License-Identifier: GPL-2.0
-> -obj-$(CONFIG_TDX_GUEST_DRIVER) += tdx-guest.o
-> diff --git a/tools/testing/selftests/tdx/config b/tools/testing/selftests/tdx/config
-> index aa1edc829ab679..c5382d0cbcbad1 100644
-> --- a/tools/testing/selftests/tdx/config
-> +++ b/tools/testing/selftests/tdx/config
-> @@ -1 +1 @@
-> -CONFIG_TDX_GUEST_DRIVER=y
-> +CONFIG_ATTESTATION_INTEL_TDX_GUEST=y
+> +	sk->sk_state = TCP_CLOSE;
+> +	sk->sk_err = ECONNRESET;
+> +	sk_error_report(sk);
+> +}
 
+...
+
+> +/* Move the g2h device to @net, which keeps @net alive until the device leaves
+> + * again. Returns -ENODEV if no g2h transport is loaded, -EOPNOTSUPP if the
+> + * loaded one cannot be moved, and -EADDRINUSE if a guest in @net already uses
+> + * the device's CID.
+> + */
+> +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
+> +				struct genl_info *info)
+> +{
+> +	struct netlink_ext_ack *extack = info->extack;
+> +	netns_tracker old_tracker;
+> +	struct net *old;
+> +	int ret;
+> +
+> +	mutex_lock(&vsock_register_mutex);
+> +
+> +	ret = -ENODEV;
+> +	if (!transport_g2h) {
+> +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
+> +		goto unlock;
+> +	}
+> +
+> +	ret = -EOPNOTSUPP;
+> +	if (!vsock_net_assignable(transport_g2h)) {
+> +		NL_SET_ERR_MSG(extack,
+> +			       "the loaded guest-to-host transport does not support namespace assignment");
+> +		goto unlock;
+> +	}
+> +
+> +	if (transport_h2g && !transport_h2g->has_remote_cid) {
+> +		NL_SET_ERR_MSG(extack,
+> +			       "the loaded host-to-guest transport cannot check the device's CID");
+> +		goto unlock;
+> +	}
+> +
+> +	ret = -EADDRINUSE;
+> +	if (transport_h2g &&
+> +	    transport_h2g->has_remote_cid(net,
+> +					  transport_g2h->get_local_cid())) {
+> +		NL_SET_ERR_MSG(extack,
+> +			       "a guest in the target namespace already uses the device's CID");
+> +		goto unlock;
+> +	}
+> +
+> +	ret = vsock_nl_dev_netns_fill(msg, info, net);
+> +	if (ret)
+> +		goto unlock;
+> +
+> +	ret = genlmsg_reply(msg, info);
+> +	msg = NULL;
+> +	if (ret)
+> +		goto unlock;
+> +
+> +	old = vsock_g2h_net_swap(net, &old_tracker);
+> +
+> +	/* See vsock_maybe_set_connected() comment about synchronizing with
+> +	 * connecting sockets.
+> +	 */
+> +	vsock_for_each_connected_socket(transport_g2h,
+> +					vsock_g2h_reset_unreachable_sk);
+> +
+
+Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
+hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
+fix all those lockless transport resets. With this version, instead, we're
+introducing more lockless socket state writes.
+
+thanks,
+Michal
