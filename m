@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088168;
-	b=1U2hBMMPfHdjsobwYTsJAlzgM/WGVVrCmX78IBP6+09aXHb6xCSIvU0od3TTapDaaLmC
-	 Wl3LRn75OIcyho6UzmffPlByJ1aU6swOVrjwlGALD433L4gz7QZWDzaQmrdxLGPSZygxB
-	 Aq/hDAfHiAILWTDdI69Nune7D1dDo04fky6RVTto5vj/59w3ALyo6frF/x1xngVBsepbz
-	 ieMLocy9nsUEGRiUMqQ14D3CLL75GjJ7ZDBc2hohf6RWo8BW+chj9i4WyxkYGyvAqERMR
-	 Loys7AbYpnGbB6jyifrhhQ71SIBIwpkgKWurhIrO/TTWCCqAouvmIEou9iVaOGyOmNw==
+	t=1796088190;
+	b=QTmnW1eoyaQdYdhCOKI2ooEnGx79+FrT+6D5KKB4z9u6EckR7yo2/hBsL7Ro1woVbeXz
+	 +n4AVReTQ40BIXk3mPGoqImGBgdwCdwb8T1d4PXZnRAeP967ASs7DPjao3xdxRqvXFPL6
+	 ZjrRC9YukVyC2I+px54m9LySwwZxFIIcqv65XtIRvcvzyCcYBACkR6LL+LGDykvUwIbpr
+	 LDxv4BnBQCaW/iS/mZaVlOLZLDDW2N/eB9f5DXfE0S+WLEu3pLbvuRkEQqqHwxb3Eyq6k
+	 LA1hhWsJkbutUNW2P03tbqm5UVLJH0JL5QKn/ZGT8DDnN/oNw4dlZek1e4c+LNVMCYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088168;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=3y8bj/yR974Xk1rwfWbWF0xs4pGQ2VTtRNdrQGIvZYc=;
-	b=A93to4JQCXkmqy/YvqOCpKh+VviO0A8CDYB68tyPIL+quHyn+/I0jdRgb+P9jGWwzIDq
-	 DM7M5R3K+wUXbkctwwU5r7V5k8BG3Juy5XQUkapAQI2rnTLqeaDskeATj/hsNxWeYLahp
-	 8dW0f42Rc0p0e5J6/72v3Asa/W5GlmC19Cba9g07r8XsFjdV/5yIOW4+Z83p5JkrFGDUP
-	 a/xyWnv0G928wZIdsdim8O7OJmc0VKTpx2jj3mdIHoD3bnpy0NCoG5gxs3B+tPojYnyF1
-	 RlE8ukvtLUGXu8T1Fd/OZpTome/Cg5M+cVRCoeYBdXTnyXbD22GbDmUJszLQ1dMVaRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088190;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Originating-IP:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version;
+	bh=iuH5LZPZkGefr2cwUlkcNgsMOHWDaxh4NxS4LYTEjYg=;
+	b=2LS6RFjezxjHZgG4TBVxFQkiqwoE8zz2N7JQexs41FdPjT75D+iIltUR8qIujcyQaJrj
+	 E8thVrdfm18LL2sDN9WglxcOo3A7iS+9Ik+8JoUzE/26g1qeUkFImhQzXNujZBluXqwn4
+	 14cLSgsVwd7Mi1ZByz18M3xRcGCdKg36Jyec2AbWqvQpVoFKKGsirBU5jpIF24mzw2GhV
+	 hQm2v8mPW/cGoiSSt/3SC06lhAZeWz4wT3eweYSZwO2D1hb/c8VDHbBrDpHwSRBEy+uq8
+	 n18J89wGmmn+eRny9wMq8hPs9ifm2aiUrMJrOgtESS8rXG0puT9zCaIu9yQ99CpMmRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dbCJgIPZ;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=bKozmxQR;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F517606A31A
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 01:22:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F517606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2431606A31A;
+	Tue,  1 Dec 2026 01:23:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2431606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dbCJgIPZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3y
-	8bj/yR974Xk1rwfWbWF0xs4pGQ2VTtRNdrQGIvZYc=; b=dbCJgIPZ3c2HYErQZ2
-	UjwT8l19+KqSd2/FRobG8IIXRdp35xGj2P+ORykRKepj3FDya3x2kNfSv/Ei3LFF
-	JcO4YUwiD9+z7kqJmag4ndNTDDrfFnH33nGln85FbGvsDG5ZiC6FeiG83S2e5nVn
-	wG4bOtFtiC5HVPb2xRViTxIJM=
-Received: from neo-TianYi510Pro-15ICK.. (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgD3_4c3IQ5rPkHZIA--.63665S2;
-	Tue, 01 Dec 2026 09:22:01 +0800 (CST)
-From: liuqiangneo@163.com
-To: pbonzini@redhat.com,
-	seanjc@google.com,
-	liuyun@kylinos.cn
-Cc: zengchi@kylinos.cn,
-	kvm@vger.kernel.org,
-	Qiang Liu <liuqiang@kylinos.cn>
-Subject: [PATCH] KVM: Fix kvm_range_has_memory_attributes() for a zero mask
-Date: Tue,  1 Dec 2026 09:21:36 +0800
-Message-ID: <20261201012137.12592-1-liuqiangneo@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=bKozmxQR
+Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKVWBe424732;
+	Mon, 30 Nov 2026 17:23:02 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=iuH5LZPZk
+	Gefr2cwUlkcNgsMOHWDaxh4NxS4LYTEjYg=; b=bKozmxQR5BLZxwQ1Vre/2lbNK
+	uZ4U5K8HAusIKLV3sl0JQSvisC766JEj9cgtwDajoR/ZOxvG2podLAkVtBu9n40a
+	1NKmsFCAd0PU792CnMdwpgCqYo0i4tzYxTMU97D4SYpsunaw1/Cva8bCXQVkZ3me
+	Hp2JubsZ546wCutOehl0OkhyrVr3GgAtA3rAEXjbbR11eI0dL2cwBKdngOg+1YQr
+	to/CseUfOb/3/c22QIl1mORWu/lzMwqAaZOZuLkSE08R828i7ia5y+e5bPlcs3BE
+	peWMNMC4EoAGNQqsfw/DQ6h9iVmC3ccAzV5ZrR7GEiocMQ+32aDT4zc9LbQCQ==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j8gfp3hhm-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 30 Nov 2026 17:23:02 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::7cb7) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 1 Dec
+ 2026 01:23:01 +0000
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+Date: Mon, 30 Nov 2026 17:22:30 -0800
+Subject: [PATCH net-next] MAINTAINERS: add Bobby Eshleman as vsock
+ co-maintainer
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,53 +69,87 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgD3_4c3IQ5rPkHZIA--.63665S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZrykGryxtw4rXry5CFW7Jwb_yoW8GF17pF
-	Z5JryUW3yrCryxAF97Kws7X34rG39Yqws5GFWDWr4Fvry3XFsavrn8Kr1jyr9xAr95Wa4r
-	AFWjq347uws8XaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jOL0nUUUUU=
-X-CM-SenderInfo: 5olx1xxdqj0vrr6rljoofrz/xtbC4Bm0FmsOITmgUQAA3X
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
+X-B4-Tracking: v=1; b=H4sIAFYhDmsC/x3MQQqDMBAF0KsMf23AiSKYq5Qugv62s+goSSiCe
+ PeC7wDvRGUxViQ5UfizapsjiXaC5ZP9zWArkiD2cVId+vDN5i2bs9QwM6quHEdOMzrBXviy494
+ ecLbgPBqe1/UH+RsIcWcAAAA=
+X-Change-ID: 20261130-maintainers-9e211de44e69
+To: Stefano Garzarella <sgarzare@redhat.com>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>
+CC: "Michael S. Tsirkin" <mst@redhat.com>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>,
+        "David
+ S. Miller" <davem@davemloft.net>,
+        Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        Bobby Eshleman <bobbyeshleman@meta.com>
+X-Mailer: b4 0.14.3
+X-Proofpoint-GUID: DPXf1KEgGLWfGfe-1o45BLCrGZuMIvYH
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAwNSBTYWx0ZWRfX0e5RFaBVecu+
+ Rvf3rrEkvtAg7hG3FdAc1OymvYiWs67bG4Gkcg1ZVc1Vno+PPINKlQ3oLR12QzGTXQfk2KHlIi2
+ G0btq0v7mgvG7Srd6ZmjfPiUJyuXYw4fvjJRmbhf2oL4N3wzReePciaOyYnglBareXHVQVCkPSK
+ olETuCyRe8aVwaF8HGpXHazxH7G9q/RwiNT12fQdejN87t5lQnlq2dC61fApDWbeep61euphMcN
+ kd3u+JnvNAWQF2BpITVq24m/L04O/QpScqCV4wMWElhPEmt/SVkwxMGW/yt7DtCkMaKa81ruzsV
+ cMEMOsMzmTJK4ZlTXu8FQz8JTkcIcdtN/A++Gj1XFpg8I//B2kyJT/NYCQsp//QZmlT5N2n8UAo
+ pBn4bC2vrj28ZXFUfr2CTnQO7Olevio6kAAuejcifhOyc0vo+wMjpi3JZpj6KZLN49DJFMQnSR3
+ Il5gzpmRuTuhPVxmvsQ==
+X-Authority-Analysis: v=2.4 cv=MsPHeGae c=1 sm=1 tr=0 ts=6b0e2176 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22 a=VabnemYjAAAA:8
+ a=20KFwNOVAAAA:8 a=VwQbUJbxAAAA:8 a=69LWc1rl86c1DZQ69rIA:9 a=QEXdDO2ut3YA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-ORIG-GUID: DPXf1KEgGLWfGfe-1o45BLCrGZuMIvYH
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAwNSBTYWx0ZWRfX1tay33kJtmoq
+ o/Obn3UiLfBeWsl1m9L/Oes+H/LE5ze/Jd/Q5mAoHIB0aAZRuioyzx3RlfVhHCaVyLb3QBCugeT
+ 5FVoBKP/tyJMQOl20LqCOv1INh/CUS4=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
 
-From: Qiang Liu <liuqiang@kylinos.cn>
+Add myself as a co-maintainer of VM SOCKETS (AF_VSOCK) and VIRTIO AND
+VHOST VSOCK DRIVER to further help with patch review and ongoing
+maintenance.
 
-When asked whether a range has no attributes (attrs == 0), the loop uses
-xas_next_entry(), which skips holes and may land past the current index.
-Only perform the index check for attrs != 0, where it guards against a
-missing entry.
+For context, discussed offlist with Stefano and Stefan beforehand.
 
-No current caller passes a zero mask: both pass ~0.  This is a latent API
-bug; fix it so the helper behaves consistently for all mask values.
-
-Fixes: 277d3623d99a ("KVM: Don't treat reserved xarray entries as having memory attributes")
-Signed-off-by: Qiang Liu <liuqiang@kylinos.cn>
+Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
 ---
- virt/kvm/kvm_main.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ MAINTAINERS | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 3746682b1a72..1d55c4ee4835 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -2548,7 +2548,13 @@ bool kvm_range_has_vm_memory_attributes(struct kvm *kvm, gfn_t start, gfn_t end,
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 9336fa93ce38..5d7e26b383e2 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -29628,7 +29628,7 @@ F:	virt/lib/
+ VIRTIO AND VHOST VSOCK DRIVER
+ M:	Stefan Hajnoczi <stefanha@redhat.com>
+ M:	Stefano Garzarella <sgarzare@redhat.com>
+-R:	Bobby Eshleman <bobbyeshleman@meta.com>
++M:	Bobby Eshleman <bobbyeshleman@meta.com>
+ L:	kvm@vger.kernel.org
+ L:	virtualization@lists.linux.dev
+ L:	netdev@vger.kernel.org
+@@ -29945,7 +29945,7 @@ F:	drivers/media/test-drivers/vivid/*
  
- 		WARN_ON_ONCE(!xa_to_value(entry));
- 
--		if (xas.xa_index != index ||
-+		/*
-+		 * With @attrs == 0, xas_next_entry() can land past @index.
-+		 * Skipped holes and reserved entries match; only real entries
-+		 * with bits in @mask set are rejected. Checking index wrongly
-+		 * rejects holes when @mask is 0.
-+		 */
-+		if ((attrs && xas.xa_index != index) ||
- 		    (xa_to_value(entry) & mask) != attrs)
- 			return false;
- 	}
+ VM SOCKETS (AF_VSOCK)
+ M:	Stefano Garzarella <sgarzare@redhat.com>
+-R:	Bobby Eshleman <bobbyeshleman@meta.com>
++M:	Bobby Eshleman <bobbyeshleman@meta.com>
+ L:	virtualization@lists.linux.dev
+ L:	netdev@vger.kernel.org
+ S:	Maintained
+
+---
+base-commit: ac4607255f45f64654ba7dbacc26ffcdef21576f
+change-id: 20261130-maintainers-9e211de44e69
+
+Best regards,
 -- 
-2.43.0
-
-
-No virus found
-		Checked by Hillstone Network AntiVirus
+Bobby Eshleman <bobbyeshleman@meta.com>
 
