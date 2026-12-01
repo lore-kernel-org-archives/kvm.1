@@ -1,74 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145259;
-	b=Gxi1TUpGBN1YBNLIZI06VhkJtHgtCEHA3xRUD775BZv1jHYQ1jf0XTJ2zHEbBQN5Mvh4
-	 Ip8gb0t01T7Kfwf8IB9I9OJWsSjItlgcedW0lTuz0gCLVRnicXrHV71iK8yAGGnx+qp+K
-	 jDmvcTwAKnKYfzrSrvFZ2oNQIejAJLCrEdtuRS1sUf/RnK+PjcNWL5uHRza7l16Op+7zH
-	 eOFImu33ObxwOJkZrSpQp9nmBrsvjd4OC9nmguQwWK2RwaEfBsML3UixLt6kNdQKPmln7
-	 L40mWqTpHvkstlYe+wN0UQHbKy0ONr8NBAnP3VJ5h0Zlp8LXITnU1amJ9AoIZffa0CQ==
+	t=1796145278;
+	b=X0gE3/SG8x2425JkD7w238RCXtbNEUGLO2aYtgL+DXuysHvVWevCN0Tq/bUlgxvQC9rI
+	 DiFbygariad/oq/JitkN7IfH1iCdD1fsLbAFqyg8e/8pqQx4vwqWLjAMu6gGgJ3j+aLCW
+	 ff2aYcVpVA6hDrW1p78GsghGYrKxTWaEC308OXCzR9osPPu8YQoyTY9Rhy0kuOqYDcvZa
+	 xFM74FFSNouSkiTgxcDFMBtKaeBAZTIkZ65E4kkgFpI/9gTTK0//F/xzl0ogVdup3ggyh
+	 gDPFRI77iISOY2hAGOGE8v2yAjaKR07otDSwRF9yXZAbWRlJ4DJ9j5L9+zpTQAFb+/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145259;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=iQiYxcYLFWRFM9Rl18ELYXX9SbGy3kL1hNw1KXQubDg=;
-	b=qjtoPJ/JhxsnQZRbIo3vg+2c5moR3w3viPG0zD7uREFzOz1mRrCTIEW+ZyQ43kyFFjWd
-	 LuSuaImLz82pfWOdZEOuD/bQuPBZClLt2FTtx7ji01hzaRLKaVjWZtCKsfrqWnwl9R6Yh
-	 vFm9DJKmtfaEq429w/EemoO8dmtJHgS/+IqWCpM/c2mOgtULZU1lHQLcWe7mr8q6NCpjz
-	 PMDF8pf//glTfdMjIsmySvVo7kX2LbPcw7vjjNHTrmz9aLS4oJyPVrYLjoyWFKghTNjWy
-	 jctfQiurYsjzppm2iFT0wzkCs/eZ4rCIRAn7C6zVvT4D+u/xiP+JDHaH2wMhap8pH0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145278;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=mfjqNq9VqxcqXovfZtwwxbzJ3ttiqS98gJfYWbASCD0=;
+	b=wWzY+qG5d7E/Qo+0z9VFTkDouWphUiCr9fMwqgtAv4BW5aSLpMtZZqimiApVzdpwEttp
+	 Fircb8JIq1IixF9IA1gJkq/M17HuweLAmz8F5UK4ZuPtn1F+Marp4fQvkodli3oHbstl4
+	 ZdetxfuzHdR+7+6KEW0K27DceEUj7aHyT5gvK8OVbLmYr1GDihvLD0u1sHIEZx24ZKtEj
+	 PqAbAs/Ui7qAFqKKMk3QXRtFpRrXJVVmvupkihgj/BZXxUVJj/bb9b8NB8zEzhL37Q+Iz
+	 Wehdh7WS5rGsvvZNOdQMLUQoIUUexg2TYVGEknJUIgfqR9w1z6UIQ1tO8sQ4Nrqp5gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oY1CnaBn;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F7wlUyqn;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=KgrUx3MK;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C04B0606A32C
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 17:14:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C04B0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C0D0606A322
+	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 17:14:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C0D0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oY1CnaBn
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b4cd0f7abfso10001038a91.3
-        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 09:14:18 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F7wlUyqn;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=KgrUx3MK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796145276;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=mfjqNq9VqxcqXovfZtwwxbzJ3ttiqS98gJfYWbASCD0=;
+	b=F7wlUyqnQqW3o08Jf/0+VnKnVoEzBUVGfhcho2C/G/QJUQ1rLAYbuwiC87VeuK7+lN/Dcv
+	dNVNo7C4w5O8A7fkg1ockmZPCGhdQVvxTd/VG2ofPFesY+DahD7yRgVUFEGLhP2/dzGieZ
+	ztQXSX7tlZt/TKEwFik0DTPmF7rxR3Q=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-67-wZKcW5LLPxu_EqwbpE8YeA-1; Tue, 1 Dec 2026 17:14:33 +0000
+X-MC-Unique: wZKcW5LLPxu_EqwbpE8YeA-1
+X-Mimecast-MFC-AGG-ID: wZKcW5LLPxu_EqwbpE8YeA_1796145272
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-48e4d1e29f3so10122756f8f.3
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 09:14:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796145258; x=1796750058; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iQiYxcYLFWRFM9Rl18ELYXX9SbGy3kL1hNw1KXQubDg=;
-        b=oY1CnaBnnvqZ9kWmpniCe4jipH8PZzSTMJqKkeaNLa9Dgw2wHk+9okEEFfYBkRPFDs
-         U0RaHX/cQPoOpzc2aI3M/WLDzaDQTYT/w4StShhB4zIw3lYf87/L1azcyjT0vlV6nvzE
-         U2C8UXZUZmKkogR6BA06h41G54jleQadY4OQEXT6ifCqgMT9+9d5AO8RmzTbxKd3qjTb
-         pmLZQ1mdHgfyB78x2aL3K+x8KsyLpdqbaDmOM7EZq9mAUtnihcllw2D/3G29GTc5ZIqr
-         ZbmZiA4LQHKo3Zm9ncr2QHlx+BmV9LRjWc4ip9gFPxSJ4JBmHN2euuJBnCt+sgZIHkKd
-         K1uw==
+        d=redhat.com; s=google; t=1796145272; x=1796750072; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mfjqNq9VqxcqXovfZtwwxbzJ3ttiqS98gJfYWbASCD0=;
+        b=KgrUx3MKo5Fk5mtQgt0jCourwYqHbsuOmkWLqfcg9557JDh/+jPKx7wU8ZnMZrIFHZ
+         zbcXc3Lsy+pyaJnsy9jrq/nVOhsJ9cd7Qvm0kXzVBl3mgRZDJnrY93LNkdo53ScZYQCj
+         6ba83oPTRiA9pG0yw2cftxvGfMzrUsIhTYTJ6b7fE2HDeatataO28TaqrJwfx4/gkObH
+         atwbMLGxyYqAhB5sS5Q/mGtEO2ngpQRRcU+OwWOSMvnn7jac1RcpWdf0UUs6TpqXGA0Z
+         l4rwj5AC7ASgUoCgsZBNusvWfuVUl7ooIXsY15ojovSM2g7uM7Zlb2KfPobuK/f6evlX
+         RhUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145258; x=1796750058;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iQiYxcYLFWRFM9Rl18ELYXX9SbGy3kL1hNw1KXQubDg=;
-        b=JqqBf0ENJQADvRujYUi8E8cLThVYXKad8w/DYOnLy8rWTeSJszmRym4Jy7UsK5MfBn
-         y35Lfw/92pOFu9KoF/JvNDZfHsehhMJUidR6ejNr8vEQZOkR/pQiHgFA0qsESR1tSE/e
-         g++9msKoUCN+WiD28JZjgFhy0guj+Mph6eQqACIVu3NyXapW3/UcXBjk3mK0S8K/cO8Z
-         QfEvi8kImNUxQEQrjfE9NXBHAbFdVlMKoxwmQW0EiUV4J6hx7wPMy7FiLzkNQT2MOtZ6
-         0gMFb/SDQNEpkYiidGUHWJMTO//nVkTs4y2NiZuFc68Ze+x528g8u+TaWFd2+B31X9Sq
-         6aEA==
-X-Forwarded-Encrypted: i=1; AL+hErH4aAkwqD8fLrL43dzhBLH7w4HDd2OQUPILulBWlG4uFLhs4ywonzYrA7dyxsoU41EC324=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Q1Hzh2fJ0GSo5EeuJvtGyGe1J7y1ZiOh/9TpV7aiul+RWseGO
-	XIEwo4BzVL6onB66FkN74+ZRAJcoybEEVlN96DPFXxSL6OdsuUMO3nqvzML3yBcQZMAIyrszF3v
-	EcqitZw==
-X-Received: from pghg20.prod.google.com ([2002:a63:e614:0:b0:cdb:53a9:eb7a])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90a:e7d0:b0:3a7:3474:b1ee
- with SMTP id 98e67ed59e1d1-3b41cb3276cmr38111946a91.60.1796145257628; Tue, 01
- Dec 2026 09:14:17 -0800 (PST)
-Date: Tue, 1 Dec 2026 09:14:16 -0800
-In-Reply-To: <20261125182703.1694998-3-yosry@kernel.org>
+        d=1e100.net; s=20260707; t=1796145272; x=1796750072;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mfjqNq9VqxcqXovfZtwwxbzJ3ttiqS98gJfYWbASCD0=;
+        b=ECV9l3fjyApJ3wV88H20QoeuGmFm62Pg7DgD80v0ngsYJcWI0AXpqszvqIn0I+sRMK
+         RPRLKWS+v4quCf535x5kG1GAIEE40grCtsIIbsB9QqjX1rxxEqvNet3YtFip3RW1taVh
+         mHWMI/LbxNFdOLnG72CTvInNoVXW6lsxNcFAvJZxn8+YJcujxPaOML/EqFxyDSSUPspQ
+         0DEZW+wAjNRN1S3RM8IzdP85rdkoCmFkGX5wQECno7GkDyyTHNvk6ZER54iWhCJyxctj
+         1yLcq2RoHJ/ZowBAYn0q4nb9dTIRgzbH8/UF4wW9h5WX9sD6OIypcgRiY7Lk4gj8acaj
+         +Zow==
+X-Forwarded-Encrypted: i=1; AL+hErHEfXy0iUYSy+dt0pBAQMc2MtIc06xQgPo05pkxknHCGum/D/bfzA7Rmk+icHr5G48qsmw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+cHV4b8EWdjelu8w2Iw6LEp5tADdgDoGpDxFmDWA9pzYIdYxaF
+	Gki6DVrqizBfy0qRPPCbWFo4Eqn3J6BUNV5HAQt2djh64dXU5UR3IXBAr+4u23YIu7Nyt2nMUIB
+	EswujepVh+oAlP83/3y8JVHx2aLlUjo2E/i3NCikvtSLYinQFKaA8jw==
+X-Gm-Gg: AZFdTZdocQwK5SiEyU0zW2S0ZZzqxs+B1UVEtAWlY/Z1zAYBsvLlgvBYmmsQvkz7hi9
+	fayYh2T9Dg77ilh83/l4oP9N0m1MCMYkw/E2HZEW57PrIqpqhACHfh+WxRQWcBHpHutjxxbegYo
+	9OKDTT+z3uZcu0G00gCUNsgY4oN2pf0MMJb3745kZwh25+qYHVQ4rxQjB4Kf/APa9NhHcEBY1rx
+	UWsLmCVMJMeUS7PLksjFHYFkaw829JVbdlW7j/RFVqpPGrNUcfdAkCanuLxmnpe9OwgRgkL+Gwo
+	kclGzPpbo+gY3u0P5kfROVJBz0J0HKtf35qobXwrJaItUu1QUJqGwBdoOKGMeLkY38vyJBJRpk0
+	s+TYvBbSmmpNo2BJICdlwwYWhoRxerRa/gIbalQIeplHgOp2SVNbvT0C5ekgDEiKXYXYmEJKHDK
+	s5E6MedOyj4Rm/nA==
+X-Received: by 2002:a05:6000:4616:b0:4a8:714:7ae2 with SMTP id ffacd0b85a97d-4abb32a3f61mr73047877f8f.29.1796145272277;
+        Tue, 01 Dec 2026 09:14:32 -0800 (PST)
+X-Received: by 2002:a05:6000:4616:b0:4a8:714:7ae2 with SMTP id ffacd0b85a97d-4abb32a3f61mr73047811f8f.29.1796145271739;
+        Tue, 01 Dec 2026 09:14:31 -0800 (PST)
+Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b1ed8b6a05sm46949361f8f.43.2026.12.01.09.14.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 09:14:30 -0800 (PST)
+Date: Tue, 1 Dec 2026 18:14:23 +0100
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Bilal Hashim <AeeSec@126.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio Perez <eperezma@redhat.com>, phind.uet@gmail.com, 
+	kvm@vger.kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] vhost/vsock: wait for RCU grace period before
+ rehashing CID
+Message-ID: <aw8AB7LztgwYqBbd@sgarzare-redhat>
+References: <179602872770.13688.17108715679213800277@126.com>
+ <aw7fDHS1lUMOlvb2@sgarzare-redhat>
+ <179614298864.2872.3567081270371906851@126.com>
+ <20261201115614-mutt-send-email-mst@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,92 +120,46 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261125182703.1694998-1-yosry@kernel.org> <20261125182703.1694998-3-yosry@kernel.org>
-Message-ID: <aw8AaM0HwfvUINaL@seanjc-mac.roam.internal>
-Subject: Re: [PATCH 2/3] KVM: x86/pmu: Always defer PMU reprogramming on SVM
- nested transitions
-From: Sean Christopherson <seanjc@google.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261201115614-mutt-send-email-mst@kernel.org>
 
-On Wed, Nov 25, 2026, Yosry Ahmed wrote:
-> Always defer PMU counter reprogramming via KVM_REQ_PMU on SVM nested
-> transitions and EFER.SVME toggles instead of invoking
-> kvm_pmu_handle_event() synchronously. The motivation for synchronous
-> handling was to ensure to-be-emulated PMCs are updated before
-> instruction emulation completes, such that instructions count in the
-> mode they retire in (as per the hardware behavior).
-> 
-> However, since kvm_pmu_request_counters_reprogram() now recalculates
-> to-be-emulated PMCs synchronously, and kvm_pmu_recalc_pmc_emulation() ->
-> pmc_is_locally_enabled() already accounts for Host-Only and Guest-Only
-> bits on AMD, VMRUN or WRMSR(MSR_EFER) would correctly be counted in the
-> mode they retire in.
-> 
-> In addition to being a nice cleanup, this fixes an unprotected SRCU
-> access (and potential UAF) when userspace updates EFER.SVME via
-> KVM_SET_SREGS[2], as svm_set_efer() ends up calling
-> kvm_mediated_pmu_refresh_event_filter() -> pmc_is_event_allowed(), which
-> dereferences kvm->arch.pmu_event_filter via srcu_dereference(). This
-> results in the following splat (with CONFIG_PROVE_RCU):
-> 
->   WARNING: suspicious RCU usage
->   arch/x86/kvm/pmu.c:539 suspicious rcu_dereference_check() usage!
->   ...
->   pmc_is_event_allowed+0x27c/0x2b0 [kvm]
->   kvm_pmu_handle_event+0x365/0x880 [kvm]
->   svm_set_efer+0x16b/0x1a0 [kvm_amd]
->   __set_sregs_common+0x2fd/0x6a0 [kvm]
->   __set_sregs+0x37/0xd0 [kvm]
->   kvm_arch_vcpu_ioctl_set_sregs+0x3e/0x50 [kvm]
->   kvm_vcpu_ioctl+0x53a/0x6b0 [kvm]
-> 
-> Fixes: a02a25a65246 ("KVM: x86/pmu: Reprogram Host/Guest-Only counters on nested transitions")
+On Tue, Dec 01, 2026 at 11:58:42AM -0500, Michael S. Tsirkin wrote:
+>On Wed, Dec 02, 2026 at 12:36:28AM +0800, Bilal Hashim wrote:
+>> In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
+>> assigned, hash_del_rcu(&vsock->hash) is immediately followed by
+>> hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
+>> waiting for an RCU grace period.
+>>
+>> Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
+>> its next pointer while concurrent RCU readers in vhost_vsock_get()
+>> (called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
+>> vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
+>> This can cause RCU readers to:
+>> - jump to another hash bucket or terminate early, missing unrelated active
+>>   vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
+>>   to reset healthy connections or vhost_transport_send_pkt() to return
+>>   -ENODEV); or
+>> - loop indefinitely inside an RCU read-side critical section (RCU stall /
+>>   soft lockup) when two instances in the same bucket are repeatedly
+>>   rehashed via VHOST_VSOCK_SET_GUEST_CID.
+>>
+>> Fix this by returning early when the CID is unchanged and calling
+>> synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
+>> and re-inserting into vhost_vsock_hash.
+>>
+>> Found by manual code inspection.
+>>
+>> Fixes: 834e772c8db0 ("vhost/vsock: fix use-after-free in network stack callers")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Bilal Hashim <AeeSec@126.com>
+>
+>Some process comments:
+>- pls include net/net-next [PATCH ...] to indicate the tree this is
+>  against
+>- send new versions as a new thread not as reply to the old one
 
-I strongly prefer we fix the immediate SRCU issue and then do the more agressive
-cleanup.  I don't want to get into a game of whack-a-mole with stable@ backports,
-e.g. if it turns out there's a flaw with always deferring updates.
+- answer reviewer comments/questions before posting a new version
 
-IIUC, it would be this?
-
-diff --git a/arch/x86/kvm/regs.c b/arch/x86/kvm/regs.c
-index 3621f1a47d37..36e518df017b 100644
---- a/arch/x86/kvm/regs.c
-+++ b/arch/x86/kvm/regs.c
-@@ -577,7 +577,6 @@ static bool kvm_is_valid_sregs(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs)
- static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
- 			      int *mmu_reset_needed, bool update_pdptrs)
- {
--	int idx;
- 	struct desc_ptr dt;
-
- 	if (!kvm_is_valid_sregs(vcpu, sregs))
-@@ -589,6 +588,8 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
- 	if (vcpu->arch.guest_state_protected)
- 		return 0;
-
-+	guard(srcu)(&vcpu->kvm->srcu);
-+
- 	dt.size = sregs->idt.limit;
- 	dt.address = sregs->idt.base;
- 	kvm_x86_call(set_idt)(vcpu, &dt);
-@@ -611,13 +612,9 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
- 	*mmu_reset_needed |= kvm_read_cr4(vcpu) != sregs->cr4;
- 	kvm_x86_call(set_cr4)(vcpu, sregs->cr4);
-
--	if (update_pdptrs) {
--		idx = srcu_read_lock(&vcpu->kvm->srcu);
--		if (is_pae_paging(vcpu)) {
--			load_pdptrs(vcpu, kvm_read_cr3(vcpu));
--			*mmu_reset_needed = 1;
--		}
--		srcu_read_unlock(&vcpu->kvm->srcu, idx);
-+	if (update_pdptrs && is_pae_paging(vcpu)) {
-+		load_pdptrs(vcpu, kvm_read_cr3(vcpu));
-+		*mmu_reset_needed = 1;
- 	}
-
- 	kvm_set_segment(vcpu, &sregs->cs, VCPU_SREG_CS);
+Stefano
