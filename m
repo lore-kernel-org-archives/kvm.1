@@ -1,115 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122578;
-	b=kkHFf3wdw74Uf6wwPYJWp/v6MfQoEjQEhqLtvASbtv4J2cPq2+gU5MV3R2XDZ4AYWjRd
-	 AxBk5EItiKtFbYuO/qPUnib41VLvogizU0yPFPXLfFxHD3tXkaRDWdwNdDXvK0JUs7Bfv
-	 cNrTPeiH2SkdnuVPe9xk+oLKbdqXh/sw7wjPIFs7xabOgbsVUQQjGjrTyMtHWjbguZ7I9
-	 +sXl7i+vjQUpgA4MfaxLc9ncOEm8s0cS+8Pl1T/ycYKoJjaWD5V7PRv9q3zgUx5Ci7tSs
-	 l8nC0Ymr4b/pVbYnTvill3qE7mE/bQaAS1YKxF4309NVM16NzKdAKxMJwdm/uGNiY+Q==
+	t=1796124121;
+	b=sqDMrhQalGV6zCK8kmUbr+fZviEkur7A87T+B6CPBCyGk6cN7uyLg6ZEVAerI3dTQXn2
+	 ZjGdhPap6JEgjhhPlqnjU0QZfPLFB7Chrl1uKb0XxWXQnK3Ip997LXnMXQ1xmcjkeGL7D
+	 kTubANH+GlKEd+iwW3Hi0dtdhdytSP0XQcWWwFkLpWfeGJHM3mgkMzq7OCxrpUMUo9uOm
+	 JwWh9sLflpTRinkhojrDuXslk2rSNPv1gcntyEPfbXmkzzVk1VQcFWWtFYnAQKdPV46a1
+	 RrVEP+c7fUIZoMgMdiZXyUPKm4cSugF/LS44HcX70HUpDkjnQDOBBEtR3eUuRj+Lawg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122578;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=H126plEZ+WVpkORqJdgLwK1E0LMbBg2gJqshDmKlmVI=;
-	b=W93z79Haqe2FY6r2zLQZVe98tHDfBG8DKgBT9RTEgm4sJSigIjKM3fc9meIGUixcGNSt
-	 T0nRARxMDV8kVfbv4i72X+H+jgz6PPanuPyWn2I9cYW0x4xQYXRUe37WbbbvWMTchotKe
-	 a8T9SayfYTs67NhGa4+XcqUHQ5tEGeZDzR9ViJwlTiOvzeah3aUiaTthpwGcHP0h3ihk0
-	 SECSAhpStuApY/kdH/x5PFybS2J6HvXODRsh+Ww3APoC+COrlrskqtOAyCDlTqTLlSyPt
-	 V0aD/1dZWXpbUlhdYNYvSv5HAZMKBlca6sUTNjX+mZBd6G+t+n6xmzuaL8TSvAbIO2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124121;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=peZWHnL2UZcfK/F8/Cel9fkQeD7rJYEspaFILsI8HxM=;
+	b=qFVDqJQuKPCG8yVbOy7aGJ33iCDJrRcsQZIQEx8XnY9wnEEdmOmfNyEipkWKIDWtcGNM
+	 9ESge9MOGM/k8FqJDucq80hETjZBHdbpJbZG5D2JnRSbmgBdLeXH7OpAPaekFiji/D3sk
+	 fH1KGmDgerInfuVABxIsELlJgE9J+TPvHc+dnlZUS3E3wwbsCuO+94nS3kkwB5efYdYjV
+	 sNBLsXopm7GOs8FbzsZo7Fz7J8JqLVunSWSXxtWfBWEiKTDm7GdtxYY+MXWxLcRn/gFPi
+	 VtysEXMSa4gUbfaZ5VVj/7XVy1pdQgMW2QVLFO+RQ/ntoi65bYFkanOXXwdM29H4OBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Ma3/O+9R";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="pio/6yG0";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzKrlJds;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD19606A32E
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 10:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BD19606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74E2606A325;
+	Tue,  1 Dec 2026 11:22:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ma3/O+9R;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=pio/6yG0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796122576;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=H126plEZ+WVpkORqJdgLwK1E0LMbBg2gJqshDmKlmVI=;
-	b=Ma3/O+9Rmfz4WFLJIdQjmy0lJ+j8XY6GnTzIULrF1PRGZO9ylMK6ZW9tcpBZU3zw8rD5GC
-	c4YQeyVXxn8Bk9LD80cc8WKAwLMtuWcC6m8pqzWcR5MkH6upZi0RcRNDiQMj+UT936YPEC
-	D6AdkBXLsbd5BO5QQtpjruS+YFUPdUg=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-681-beiEjOH-OVW0QBHAedcy9w-1; Tue, 1 Dec 2026 10:56:14 +0000
-X-MC-Unique: beiEjOH-OVW0QBHAedcy9w-1
-X-Mimecast-MFC-AGG-ID: beiEjOH-OVW0QBHAedcy9w_1796122573
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bba856092dso41696875e9.1
-        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 02:56:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796122573; x=1796727373; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=H126plEZ+WVpkORqJdgLwK1E0LMbBg2gJqshDmKlmVI=;
-        b=pio/6yG08KqXoMNkjfaxlNp9CJk1XLA7+XkUB+A48pRjJMEckjbSRFeQFulM8lS6zT
-         hN8x1GbqlupvQiDh41QwegseTwNixTLJ8697WVqFmLxRgK8bFXh07tg8tHLU18KEij5z
-         S723RFpCIW4G05Z+yAOgJsF5Yc6754GFRl+ixW3Y+5BhHjt9zMKDlgSqhdVTO+/B4zxe
-         VFmmcTxJULbpMM2tNgmHwA48yTjp+89UYzG5OgofHK89hOr0kQnl3oaFl5r6o3vS3zZE
-         Xq5fV/uNaNcCrdxYUiPZJUkliRj7s7w1CJANN3PbT5WD+IX65Vay79y06yC9XPhA5pGd
-         sc7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122573; x=1796727373;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H126plEZ+WVpkORqJdgLwK1E0LMbBg2gJqshDmKlmVI=;
-        b=gHCdbGJGz0FEXSPPua2yMb8WysUx8b3w+B+5rGjRkm8YQwFeuwzqOTCFhcXQsxvGeG
-         xKvwaWUZJJ0PflTECj+UDKMx1CP4Zqw0Qnsl0fNuBbwk1uSgbeTsR9zGJnQs7Gae6FCc
-         G1J2LnAzzF1uomD0ILcX5WkO1aF+7RqBI9/F5lL0zw+3ps/uGHh6j/LViImAe4e0X9HN
-         jH+aqCChkkTWbEEWFpmHdp8qad2duIwyIt+E6L8GJYh4aeqgqPLcBR6rbDtJ+cm81ksr
-         A1Qgaew2apkhOE2E4x2O3z1TChs4X9QYNmgrhGQZIA6exRAAQtWgdhLXpqDsZW5RA+r9
-         1pCQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnRDvjCDh7EbTfiLrRYzJOH5O+CkqAMKrJDbSsMQaYjB3xyvQSIZtcMCZkq2pXltNHskc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/KlNMR+5K8DJWAVh//BrDtfj75RCmagwVAdOd+Jz0GS3RjhOYB
-	8k8pZr1/5EhqGZppn7g4AnX/iPhqq0aXNJ+iGqNTkzUjwJi7hFA/+60ii7mS6crU+b8q6zxvnm2
-	r6Qjf1maHrY+mzaGEbA9kcsZjrvism7t6omTRP8FWjlqOzmzrCgo9e7Hij3xBgw==
-X-Gm-Gg: AZFdTZewIO2vDxzYn1VYsFqyEM8pb6LQ5D+djBw4L5HrqrBMSA7NRaKEPQ7j0Di/mMd
-	jbIekjZPUnJaqQbys88xzjDC0swbkUFsBzc/RT3QIOho3POOvlP2BN7Qxc9ArIy0lF+Mrv3Bjgb
-	TBNiz/UI2hEAri+lXLyE44POkAb/BvHxtABXeJFsNM4EINwPOdEQlv/9BZVHRKgncgOBpHg2MPb
-	nltnVTdKN2Rle6hOP0OkbZPPfevJj2ps1gvJg4FjwGBhph7u4vXVZmcX2f+70MvACxp5fFWb4iB
-	t4zM/RkiHR+fvURiXb81lWQRttgiN3kulGxnXEMXX5AP1pddBWzNqRspM+aEVx+xTmxqqybNT+i
-	9o+sPn5rGntsWIqnPjyiDAfPmT0JPpQCb7huTWyq2BxELbUn26oK7KPGn5zzX1dP+3JRwpdJ/gF
-	FGCL+LpWGsSKpjkg==
-X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr725149515e9.31.1796122573384;
-        Tue, 01 Dec 2026 02:56:13 -0800 (PST)
-X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr725149235e9.31.1796122572901;
-        Tue, 01 Dec 2026 02:56:12 -0800 (PST)
-Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba6a0d65fsm525495585e9.3.2026.12.01.02.56.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:56:11 -0800 (PST)
-Date: Tue, 1 Dec 2026 11:56:05 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Tao Cui <cui.tao@linux.dev>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
-	Stefan Hajnoczi <stefanha@redhat.com>, Bobby Eshleman <bobbyeshleman@meta.com>, 
-	Andrey Drobyshev <andrey.drobyshev@virtuozzo.com>, virtualization@lists.linux.dev, kvm@vger.kernel.org, 
-	linux-mm@kvack.org, akpm@linux-foundation.org, cuitao@kylinos.cn
-Subject: Re: [PATCH v2] vhost: account the per-device kernel allocations to
- memcg
-Message-ID: <aw6nar3Mkcnce6rj@sgarzare-redhat>
-References: <20261120054517.526275-1-cui.tao@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzKrlJds
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17AF01F0089F;
+	Tue,  1 Dec 2026 11:21:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796124121;
+	bh=peZWHnL2UZcfK/F8/Cel9fkQeD7rJYEspaFILsI8HxM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=nzKrlJds18G/x/TKqnTP88fK5DzQNA5bqNvtp5423/6RJAIPUyJBOAGF4kfYasEmF
+	 EKu4h/rJZDnHOqIqvinThkrS+ZnIotjeAcTN2qogOu7DK1kl583fEs+oPURX05Y1rb
+	 n8sXXOqqgBHAO0I14yxe1nBR7clFojvRqLggoN1ksHxmIZqBJwQFjkmViS4+0vyOUQ
+	 Dck2mw88cdmsv31KMD3RRAX32C+1boHfN51+Tj6+4uHoYh0RWdFSIuUs4hHqpINPhK
+	 8PoZ1UC/IZkZfMGqGHyfKQwQa0AZd49wYZd9PYHoCKlfpQrDJ8NeafNDFJz5WvdNJf
+	 b6otzy2M5AWig==
+Message-ID: <1a14468d-5764-419f-9ff6-cf75e5bd74a6@kernel.org>
+Date: Tue, 1 Dec 2026 12:21:46 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -119,160 +51,123 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120054517.526275-1-cui.tao@linux.dev>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 01/20] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linux-openrisc@vger.kernel.org, stable@vger.kernel.org
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 20, 2026 at 01:45:17PM +0800, Tao Cui wrote:
-> From: Tao Cui <cuitao@kylinos.cn>
-> 
-> Everything except the worker struct is allocated with plain GFP_KERNEL:
-> the per-vq iovec and log arrays at VHOST_SET_OWNER, the memory table at
-> VHOST_SET_MEM_TABLE whose size follows the user supplied region count,
-> the pending message nodes, and the vhost_net/vhost_vsock device structs
-> with their fallback to vmalloc.  The worker has been accounted since the
-> vhost_task conversion.
-> 
-> A container that can open /dev/vhost-net or /dev/vhost-vsock, which
+On 11/30/26 18:18, Yeoreum Yun wrote:
+> From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-Why not including also vhost-scsi and vhost-vdpa in this patch/series?
+We should adjust the title to
 
-Thanks,
-Stefano
 
-> device plugins hand out with passthrough, holds roughly 150KB of
-> resident kernel memory per device after SET_OWNER.  Charge the rest the
-> same way the worker already is.
+mm/pgtable: define (p4d|pud|pmd)_offset_lockless() for folded page tables
+
 > 
-> Acked-by: Michael S. Tsirkin <mst@redhat.com>
-> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-> ---
-> Changes in v2:
-> - rebased on next-20261118, where the vq->nheads allocation now uses
->   kmalloc_objs(); the flag addition follows the new form.  No
->   functional change.  Carries Michael's Acked-by from v1.
-> Link to v1: https://lore.kernel.org/r/20261106131829.3228926-4-cui.tao@linux.dev
+> The default helpers fallback to pud_offset(), passing a pointer to the
+> stack value.
 > 
->  drivers/vhost/net.c   | 14 ++++++++------
->  drivers/vhost/vhost.c | 17 +++++++++++------
->  drivers/vhost/vsock.c |  5 +++--
->  3 files changed, 22 insertions(+), 14 deletions(-)
+> Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
+> but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+> pointer to the stack value like the default handlers would.
 > 
-> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-> index 435d8ed3851f..390858056d20 100644
-> --- a/drivers/vhost/net.c
-> +++ b/drivers/vhost/net.c
-> @@ -249,7 +249,7 @@ vhost_net_ubuf_alloc(struct vhost_virtqueue *vq, bool zcopy)
->  	/* No zero copy backend? Nothing to count. */
->  	if (!zcopy)
->  		return NULL;
-> -	ubufs = kmalloc_obj(*ubufs);
-> +	ubufs = kmalloc_obj(*ubufs, GFP_KERNEL_ACCOUNT);
->  	if (!ubufs)
->  		return ERR_PTR(-ENOMEM);
->  	atomic_set(&ubufs->refcount, 1);
-> @@ -302,7 +302,8 @@ static int vhost_net_set_ubuf_info(struct vhost_net *n)
->  		if (!zcopy)
->  			continue;
->  		n->vqs[i].ubuf_info =
-> -			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV);
-> +			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV,
-> +				     GFP_KERNEL_ACCOUNT);
->  		if  (!n->vqs[i].ubuf_info)
->  			goto err;
->  	}
-> @@ -1340,17 +1341,18 @@ static int vhost_net_open(struct inode *inode, struct file *f)
->  	struct xdp_buff *xdp;
->  	int i;
->  
-> -	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
-> +	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
-> +			 __GFP_ACCOUNT);
->  	if (!n)
->  		return -ENOMEM;
-> -	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX);
-> +	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX, GFP_KERNEL_ACCOUNT);
->  	if (!vqs) {
->  		kvfree(n);
->  		return -ENOMEM;
->  	}
->  
->  	queue = kmalloc_array(VHOST_NET_BATCH, sizeof(void *),
-> -			      GFP_KERNEL);
-> +			      GFP_KERNEL_ACCOUNT);
->  	if (!queue) {
->  		kfree(vqs);
->  		kvfree(n);
-> @@ -1358,7 +1360,7 @@ static int vhost_net_open(struct inode *inode, struct file *f)
->  	}
->  	n->vqs[VHOST_NET_VQ_RX].rxq.queue = queue;
->  
-> -	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH);
-> +	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH, GFP_KERNEL_ACCOUNT);
->  	if (!xdp) {
->  		kfree(vqs);
->  		kvfree(n);
-> diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-> index dc973287567c..e8f9dce52aa7 100644
-> --- a/drivers/vhost/vhost.c
-> +++ b/drivers/vhost/vhost.c
-> @@ -526,10 +526,14 @@ static long vhost_dev_alloc_iovecs(struct vhost_dev *dev)
->  
->  	for (i = 0; i < dev->nvqs; ++i) {
->  		vq = dev->vqs[i];
-> -		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV);
-> -		vq->log = kmalloc_objs(*vq->log, dev->iov_limit);
-> -		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit);
-> -		vq->nheads = kmalloc_objs(*vq->nheads, dev->iov_limit);
-> +		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV,
-> +					    GFP_KERNEL_ACCOUNT);
-> +		vq->log = kmalloc_objs(*vq->log, dev->iov_limit,
-> +				       GFP_KERNEL_ACCOUNT);
-> +		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit,
-> +					 GFP_KERNEL_ACCOUNT);
-> +		vq->nheads = kmalloc_objs(*vq->nheads, dev->iov_limit,
-> +					  GFP_KERNEL_ACCOUNT);
->  		if (!vq->indirect || !vq->log || !vq->heads || !vq->nheads)
->  			goto err_nomem;
->  	}
-> @@ -2052,7 +2056,8 @@ static long vhost_set_memory(struct vhost_dev *d, struct vhost_memory __user *m)
->  		return -E2BIG;
->  	if (max_iotlb_entries <= 0)
->  		return -EINVAL;
-> -	newmem = kvzalloc_flex(*newmem, regions, mem.nregions);
-> +	newmem = kvzalloc_flex(*newmem, regions, mem.nregions,
-> +			       GFP_KERNEL_ACCOUNT);
->  	if (!newmem)
->  		return -ENOMEM;
->  
-> @@ -3407,7 +3412,7 @@ EXPORT_SYMBOL_GPL(vhost_disable_notify);
->  struct vhost_msg_node *vhost_new_msg(struct vhost_virtqueue *vq, int type)
->  {
->  	/* Make sure all padding within the structure is initialized. */
-> -	struct vhost_msg_node *node = kzalloc_obj(*node);
-> +	struct vhost_msg_node *node = kzalloc_obj(*node, GFP_KERNEL_ACCOUNT);
->  	if (!node)
->  		return NULL;
->  
-> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-> index 88a310390eb0..2fa205967f8a 100644
-> --- a/drivers/vhost/vsock.c
-> +++ b/drivers/vhost/vsock.c
-> @@ -719,11 +719,12 @@ static int vhost_vsock_dev_open(struct inode *inode, struct file *file)
->  	/* This struct is large and allocation could fail, fall back to vmalloc
->  	 * if there is no other way.
->  	 */
-> -	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
-> +	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
-> +			     __GFP_ACCOUNT);
->  	if (!vsock)
->  		return -ENOMEM;
->  
-> -	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs));
-> +	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs), GFP_KERNEL_ACCOUNT);
->  	if (!vqs) {
->  		ret = -ENOMEM;
->  		goto out;
-> -- 
-> 2.53.0
+> With this patch, Drop the arm64 custom variant that did that. As it documents:
+
+s/Drop/drop/
+
 > 
+> 	Note: reusing the original pointer means that it may be
+> 	dereferenced the same (live) page-table entry multiple times.
+> 	This is safe because it is still only loaded once in the
+> 	context of each level and the CPU guarantees same-address
+> 	read-after-read ordering.
+
+That's not the actual comment we had in there ;)
+
+
+All things I can fix up.
+
+-- 
+Cheers,
+
+David
