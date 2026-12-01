@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167298;
-	b=0x2nCRoFgjlv1gxiBm+BxtdzAMS6bNKkT6MWPYxq74uE2jaYDOC4HMH21U6jUIB81YJZ
-	 PlQf/15oA1ZI+gRyS86UDVwktThasaUFT0auWxGS1YpjPGeoD1+VKc/9JQWsjYP8ileq7
-	 I2vVEFrcIfboTdKKpTF/Yg8GGnwwk43wzMinY+3PkeEOTs0zVn62lIdy5ahtWcuD1ruUI
-	 vtb31mDYlQ/Lte4/VA49idcjRJh4OOtCGtUgvM44Q63YHHJvxQ5RVBhIbiucmCOmAjiam
-	 S99dYQCGTzO9yCy68DrwejhpC4b7KHC9Nvd+DnjlMgdSjMuuuhSW5gNMXuOOXwnZH6w==
+	t=1796167304;
+	b=La4q8P7mxSPtuR6kTSvAqPkrYJwJL0qJQ9kwRR/mBCH6dCalYqBveBMRDOpnuPqNEYFK
+	 ewb8NR12MX7pM9TJ3Cao2qbV5abmcxDoUaR8SvcqXv0UrUREiiBH+1r2u7nDSy9IUNiey
+	 J9pJBqPGiMazDOvTCdf63iZ+JVwXQgJ7qN/RJFo1VA0PMfSCTkeoRDn55atBfGHM+PoIh
+	 n8GNXwZNcGEZ+Q9I+S+r/Jm7RW5bJoPH0AI2AIFlTBnvToSY9bVAheGOP+qjytupde6FT
+	 gyb7ra7OFTUGGuwGHpxfX+vOvskqldBBkFTQdzbeL3WQSQaNdw2Fs2M9GySF69G/pvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167304;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=3Y5h6QeehhJGc666qJSqXAyexi0j3SIvgUDFY+q67x4=;
-	b=CsQ8uqr06yg09+nND5E9QvucawRlzCIerMnzvRwsZ8EbwX2B79aJLVYTYfpJss5uEwRm
-	 589PFSdbInv3k/dN1IoWSTBztNY4Xhz0JBHVqvMamp5uN1CTiAsEFyJjlK4aoYVuto9Yq
-	 JnyHaWHdkZsKu5er3f18asdUujoHv+NY+cJ99Nhz7vX0K2025zUVyVb/Jm8d9eHZKe3gi
-	 6twkA6v7pLuPp465Y00nDzwL4/L3PVB8vMOW2pf89DYxvQ5lQL7qH0mpARoxnuoBJc4wM
-	 srKT8hxoGf6Depo4iEFAH12hs2fUv8kXcc4sN6iuDc7fBBrSX6UU8yvHoDAByam6I/w==
+	bh=nuO/6i4yKwSRAr6Lr/3Ig9p9A8/HbkfIm+sWSKS/dAQ=;
+	b=0A8aNBwCaNoQjRwhy81XLZVZ02U13ia+iqPxe3xnhTC5OLNBShsTdWTNI+3Hfa7mN2EF
+	 tuM3xSSmxugMYUq0tc8VELaO8JLBOpZkkWB1bWPlgwtuM6LP0VUmq9guZQJH70qe7ADwq
+	 jk13WSK/WQl0AYZIXp7ES2ksE7DSvpwClihU9doquoS1HShY04e/M9nTGdtveatQqXuPb
+	 PCmF65GC1Pm3LaXEgsp7ZMPAG4sWsxiwUL+lr6Iht+2vgt9BLH6Br3t5swH+X2Y7fV9ae
+	 EIlsOb38IKCTewzVYq6UNItKAYOoR2ejxPlUXQnl1nfx2WDFXrJcJn1/1vUtjRPKkRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lVBl3cSQ;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mZGuZXFs;
 	arc=none smtp.remote-ip=74.125.82.198
 Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D8660A2613
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 23:21:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3D8660A2613
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2922560A3801
+	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 23:21:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2922560A3801
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lVBl3cSQ
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3854627c1c8so15780419eec.1
-        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 15:21:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mZGuZXFs
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-384c78aa0dbso15111299eec.0
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 15:21:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796167297; x=1796772097; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796167303; x=1796772103; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3Y5h6QeehhJGc666qJSqXAyexi0j3SIvgUDFY+q67x4=;
-        b=lVBl3cSQQuTBqQCdbCW8e3BlQlmtw5Ev+HtFA3AeTqX3eytMTuroccVKkM8zKNfSUd
-         24OUmfqQkRflOvaCo4hQ9pK6FkzaGUB2Ocqq8ah6DSg1i4hcgvYGFss1TDcDmsEULrfb
-         BVclPHjkmIMAst3eIGL26Nzw5xNXGzO+hAVbW9V7j/lfQVUO7pArOzmFnQVcnxIqxU2z
-         kuV9EJdZtM+ZMg5HUychVEj+0qGLLZT8dhFyJoPFA7+S94m/t5XLXTcV5cRW4OBT79h0
-         CHH3tvSLsQ4CMGj32JPzt+YhThYGnGlaosu29Nnir/XwXKWgynzYBPrYf490WxGJXIgp
-         ajng==
+        bh=nuO/6i4yKwSRAr6Lr/3Ig9p9A8/HbkfIm+sWSKS/dAQ=;
+        b=mZGuZXFsnLlzK+i3HZkJwVZgdi06vTcjb4/XlswdoGXTHtLalycw4sws1FmP5OMt60
+         9bV7Inp4LPPlqM/gD+quvAbz23JvH2yf9fcnPvY+psf+erWfpsYG5a0jTXHxguM2MP/c
+         2wB6mmmfyuYUjC+aO7XzOYUb7qEXSPg4hXaXxCgIZ3p5m23TnxU6COfIviPXot348vIK
+         i3DRElyRcM6pr43PObF+EWKlhkNAWNeNU5eGmdZv1xC3dtPob/PJ1psx9rPDPioJpcbF
+         ixhc3pIMiXRwlotC5SZAoQAHU/bWUCfuhIsF3xRJbnZhQIINXADR5x8EbOPkgqOVbwFK
+         SElQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796167297; x=1796772097;
+        d=1e100.net; s=20260707; t=1796167303; x=1796772103;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3Y5h6QeehhJGc666qJSqXAyexi0j3SIvgUDFY+q67x4=;
-        b=c0BplJxCMhSZSi/VLSXEUEu7dzX2qofJlEdk8/6ozg+HUNsAXXX9B+c8aILNyoQA+j
-         A8OpVI1oFSrsyGUdl/C44B8/6kvuheumj1nwZ+NEmds8X55t94FxSVPKrguooJZVp1vR
-         TEyHb/jo8XUpthrUAbUliFOjRJqGgYxnpaod9SvO0SUxKIgym8GJ3IvJCsPjH049yeZH
-         4AJr+m037gRJS7l2tHPNw4iRVwdfKbR3kTeEq6xBp6+Cc0VkvPpYhsYnes0Nu5iJ6QoX
-         mK5LVsZMp8Ka5it2nYTk6b7qoQF3AkAwcWjfqufGR4+pWqYhseS5hkaxytCmE7VBP0Ls
-         Bg9g==
-X-Forwarded-Encrypted: i=1; AL+hErHL4qc2ZXe81D6giu/FsdEjj9zwjn0iYSmpd06yPXaDpBa2sOrLdgJvKuCXVnGPiL/E+II=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Rb7drxI3KRy+J0vy6hBcXaXmpGL3+lPK606WW/qqRcgZNJVuJ
-	9yfPeImH9Mm9mW+hkG3I/ibiV1r/0nHoGNjVSpThUZo13/nojw167QpXc19jeMtVjWMKNvWBzxL
-	933cvX8wxfg==
-X-Received: from dyaw16-n2.prod.google.com ([2002:a05:693c:4150:20b0:386:2134:b328])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:f58f:b0:386:c6dd:261e
- with SMTP id 5a478bee46e88-386c6dd2a23mr22817360eec.19.1796167296620; Tue, 01
- Dec 2026 15:21:36 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:21:04 -0800
+        bh=nuO/6i4yKwSRAr6Lr/3Ig9p9A8/HbkfIm+sWSKS/dAQ=;
+        b=dODKjKY0sa4oBbS5mV8aHQgJ3grJ+vBDnxj4xHJhFb7PqFHTCy/6WnrUORSs1GHPW6
+         o6wyllZTLkWVbESCkkona89dtofRBuPek1NERM8olSrAOqVdyDUxKX8DXr89NqCE9IA4
+         4bWszJ5DPS6dHLd7In49jNhVAe3dvcfNNxKc5NLVlNmdxu7+yPd9cfSsPwx2Wqsrhwmk
+         tAY41lomctj65b3xY9t4ZkILIebvT4mxZJmmMaHhVG/LWX1afRIgvqAuoTWN02L6o/it
+         qL2xAzfc2s+WWj61HmexlzC96QKoika5bgQxq+9QB78wUHI4X/iMIYOQChvjYwJJghnI
+         YYJA==
+X-Forwarded-Encrypted: i=1; AL+hErF8IwQ6HyyKKezcE49p4ZNpqLJ+V8f6k/RnSb+2elNc1pX5JaM3CbdULOzw58J4hqkmGGU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bBSiYHs0xLPxGDMwPH1duwoihD+qVEZ7i0YhDB5eipvSqRY12
+	3yb0SODMF2dfSUWDEw7soexZ3IDXe/lCUsWP9NgPpb6iQVxHZOohxcJG35NLwaTnrYvx9EhNko8
+	UugP48EmeBw==
+X-Received: from dycmv2.prod.google.com ([2002:a05:693c:2802:b0:386:b5d2:c426])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:a986:b0:386:c6e4:5732
+ with SMTP id 5a478bee46e88-386c6e458eamr31183268eec.3.1796167302918; Tue, 01
+ Dec 2026 15:21:42 -0800 (PST)
+Date: Tue,  1 Dec 2026 15:21:07 -0800
 In-Reply-To: <20261201232116.1988791-1-irogers@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261201232116.1988791-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261201232116.1988791-5-irogers@google.com>
-Subject: [RFC PATCH 04/16] KVM: x86: Implement kvm_arch_vcpu_get_ip_gpa()
+Message-ID: <20261201232116.1988791-8-irogers@google.com>
+Subject: [RFC PATCH 07/16] KVM: loongarch: Implement kvm_arch_vcpu_get_ip_gpa()
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -92,490 +92,145 @@ Cc: Marc Zyngier <maz@kernel.org>, Alexei Starovoitov <ast@kernel.org>, linux-pe
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Implement NMI-safe guest virtual-to-physical instruction pointer
-translation on x86 via kvm_arch_vcpu_get_ip_gpa() so PERF_SAMPLE_HOST_IP
-can translate guest RIP into the backing host virtual address:
+Implement kvm_arch_vcpu_get_ip_gpa() on LoongArch so PERF_SAMPLE_HOST_IP
+translates the guest PC to a guest physical address using non-faulting
+guest memory reads.
 
-- Add gva_to_gpa_nofault and get_pdptr_nofault callbacks for nonpaging,
-  32-bit, PAE/64-bit/LA57, and nested EPT/NPT page walks that read guest
-  page tables via kvm_vcpu_read_guest_nofault(), never sleep, never
-  mutate guest A/D bits, and validate PFERR_FETCH_MASK permissions.
-- Temporarily restore host PKRU while reading guest page tables via
-  copy_from_user_nofault() if an NMI PMI fires while guest PKRU is
-  loaded, and translate kvm_get_linear_rip() with the guest's current
-  CPL.
+Handle direct-addressing mode, DMWIN0/DMWIN1 instruction fetch windows,
+and PWCTL0/PWCTL1 multi-level page-table walks (up to 4 levels plus huge
+pages) with execute and PLV/RPLV permission checks using
+kvm_vcpu_read_guest_nofault().
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- arch/x86/include/asm/kvm-x86-ops.h |  1 +
- arch/x86/include/asm/kvm_host.h    |  7 ++-
- arch/x86/kvm/mmu.h                 | 14 ++++-
- arch/x86/kvm/mmu/mmu.c             | 53 ++++++++++++++++--
- arch/x86/kvm/mmu/paging_tmpl.h     | 86 ++++++++++++++++++++++++++++++
- arch/x86/kvm/svm/nested.c          | 17 +++++-
- arch/x86/kvm/vmx/main.c            |  9 ++++
- arch/x86/kvm/vmx/nested.c          |  5 +-
- arch/x86/kvm/vmx/vmx.c             | 16 ++++++
- arch/x86/kvm/vmx/x86_ops.h         |  1 +
- arch/x86/kvm/x86.c                 | 38 +++++++++++++
- 11 files changed, 240 insertions(+), 7 deletions(-)
+ arch/loongarch/kvm/vcpu.c | 104 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 104 insertions(+)
 
-diff --git a/arch/x86/include/asm/kvm-x86-ops.h b/arch/x86/include/asm/kvm-x86-ops.h
-index 4dde4e3e608a..ca9d1e37306c 100644
---- a/arch/x86/include/asm/kvm-x86-ops.h
-+++ b/arch/x86/include/asm/kvm-x86-ops.h
-@@ -52,6 +52,7 @@ KVM_X86_OP(set_gdt)
- KVM_X86_OP(sync_dirty_debug_regs)
- KVM_X86_OP(set_dr7)
- KVM_X86_OP(cache_reg)
-+KVM_X86_OP_OPTIONAL(read_pdptr_nofault)
- KVM_X86_OP(get_rflags)
- KVM_X86_OP(set_rflags)
- KVM_X86_OP(get_if_flag)
-diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
-index 1ee4b127004d..44c492e6b15f 100644
---- a/arch/x86/include/asm/kvm_host.h
-+++ b/arch/x86/include/asm/kvm_host.h
-@@ -487,12 +487,16 @@ struct kvm_page_fault;
- struct kvm_pagewalk {
- 	unsigned long (*get_guest_pgd)(struct kvm_vcpu *vcpu);
- 	u64 (*get_pdptr)(struct kvm_vcpu *vcpu, int index);
-+	int (*get_pdptr_nofault)(struct kvm_vcpu *vcpu, int index, u64 *pdptr);
- 	void (*inject_page_fault)(struct kvm_vcpu *vcpu,
- 				  struct x86_exception *fault,
- 				  bool from_hardware);
- 	gpa_t (*gva_to_gpa)(struct kvm_vcpu *vcpu, struct kvm_pagewalk *w,
- 			    gpa_t gva_or_gpa, u64 access,
- 			    struct x86_exception *exception);
-+	gpa_t (*gva_to_gpa_nofault)(struct kvm_vcpu *vcpu,
-+				    struct kvm_pagewalk *w,
-+				    gpa_t gva_or_gpa, u64 access);
+diff --git a/arch/loongarch/kvm/vcpu.c b/arch/loongarch/kvm/vcpu.c
+index 76afd386abd2..32985380a636 100644
+--- a/arch/loongarch/kvm/vcpu.c
++++ b/arch/loongarch/kvm/vcpu.c
+@@ -4,9 +4,12 @@
+  */
  
- 	union kvm_cpu_role cpu_role;
- 	struct kvm_page_format fmt;
-@@ -1565,6 +1569,7 @@ struct kvm_x86_ops {
- 	void (*sync_dirty_debug_regs)(struct kvm_vcpu *vcpu);
- 	void (*set_dr7)(struct kvm_vcpu *vcpu, unsigned long value);
- 	void (*cache_reg)(struct kvm_vcpu *vcpu, enum kvm_reg reg);
-+	int (*read_pdptr_nofault)(struct kvm_vcpu *vcpu, int index, u64 *pdptr);
- 	unsigned long (*get_rflags)(struct kvm_vcpu *vcpu);
- 	void (*set_rflags)(struct kvm_vcpu *vcpu, unsigned long rflags);
- 	bool (*get_if_flag)(struct kvm_vcpu *vcpu);
-@@ -1774,7 +1779,7 @@ struct kvm_x86_nested_ops {
- 	gpa_t (*translate_nested_gpa)(struct kvm_vcpu *vcpu, gpa_t gpa,
- 				      u64 access,
- 				      struct x86_exception *exception,
--				      u64 pte_access);
-+				      u64 pte_access, bool nofault);
+ #include <linux/kvm_host.h>
++#include <asm/addrspace.h>
+ #include <asm/fpu.h>
++#include <asm/kvm_csr.h>
+ #include <asm/lbt.h>
+ #include <asm/loongarch.h>
++#include <asm/pgtable-bits.h>
+ #include <asm/setup.h>
+ #include <asm/time.h>
+ #include <asm/timex.h>
+@@ -396,6 +399,107 @@ unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *vcpu)
+ 	return vcpu->arch.pc;
+ }
  
- 	int (*enable_evmcs)(struct kvm_vcpu *vcpu,
- 			    uint16_t *vmcs_version);
-diff --git a/arch/x86/kvm/mmu.h b/arch/x86/kvm/mmu.h
-index b2a295a9f084..4636e020c922 100644
---- a/arch/x86/kvm/mmu.h
-+++ b/arch/x86/kvm/mmu.h
-@@ -394,7 +394,19 @@ static inline gpa_t kvm_translate_gpa(struct kvm_vcpu *vcpu,
- 	if (!mmu_is_nested(vcpu) || w == &vcpu->arch.ngpa_walk)
- 		return gpa;
- 	return kvm_nested_call(translate_nested_gpa)(vcpu, gpa, access,
--						     exception, pte_access);
-+						     exception, pte_access,
-+						     false);
++static bool kvm_loongarch_pte_exec_allowed(u64 entry, unsigned long plv)
++{
++	unsigned long entry_plv = (entry & _PAGE_PLV) >> _PAGE_PLV_SHIFT;
++
++	if (!(entry & _PAGE_VALID) || (entry & _PAGE_NO_EXEC))
++		return false;
++	if (plv > entry_plv)
++		return false;
++	if ((entry & _PAGE_RPLV) && plv != entry_plv)
++		return false;
++	return true;
 +}
 +
-+static inline gpa_t kvm_translate_gpa_nofault(struct kvm_vcpu *vcpu,
-+					      struct kvm_pagewalk *w,
-+					      gpa_t gpa, u64 access,
-+					      u64 pte_access)
++gpa_t kvm_arch_vcpu_get_ip_gpa(struct kvm_vcpu *vcpu)
 +{
-+	if (!mmu_is_nested(vcpu) || w == &vcpu->arch.ngpa_walk)
-+		return gpa;
-+	return kvm_nested_call(translate_nested_gpa)(vcpu, gpa, access,
-+						     NULL, pte_access, true);
- }
- 
- static inline bool kvm_has_mirrored_tdp(const struct kvm *kvm)
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index b122061b1fab..c92ba1555b2f 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -4487,6 +4487,15 @@ static gpa_t nonpaging_gva_to_gpa(struct kvm_vcpu *vcpu, struct kvm_pagewalk *w,
- 				 exception, ACC_ALL);
- }
- 
-+static gpa_t nonpaging_gva_to_gpa_nofault(struct kvm_vcpu *vcpu,
-+					  struct kvm_pagewalk *w,
-+					  gpa_t vaddr, u64 access)
-+{
-+	return kvm_translate_gpa_nofault(vcpu, w, vaddr,
-+					 access | PFERR_GUEST_FINAL_MASK,
-+					 ACC_ALL);
-+}
++	unsigned long gva = vcpu->arch.pc;
++	unsigned long crmd, plv, dmw0, dmw1, pgd, pwctl0, pwctl1;
++	struct {
++		unsigned int base;
++		unsigned int width;
++	} dirs[4];
++	unsigned int ptbase, ptwidth;
++	u64 entry;
++	gpa_t table_gpa;
++	int i;
 +
- static bool mmio_info_in_cache(struct kvm_vcpu *vcpu, u64 addr, bool direct)
- {
- 	/*
-@@ -5566,6 +5575,8 @@ static void __reset_rsvds_bits_mask(struct kvm_page_format *fmt,
- 						   rsvd_bits(1, 2);	/* PDPTE */
- 		fmt->rsvd_bits_mask[0][1] = high_bits_rsvd;	/* PDE */
- 		fmt->rsvd_bits_mask[0][0] = high_bits_rsvd;	/* PTE */
-+		fmt->rsvd_bits_mask[1][2] =
-+			fmt->rsvd_bits_mask[0][2];
- 		fmt->rsvd_bits_mask[1][1] = high_bits_rsvd |
- 						   rsvd_bits(13, 20);	/* large page */
- 		fmt->rsvd_bits_mask[1][0] =
-@@ -6156,6 +6167,36 @@ static void init_kvm_shadow_mmu(struct kvm_vcpu *vcpu,
- 	shadow_mmu_init_context(vcpu, context, root_role);
- }
- 
-+static int kvm_pdptr_read_nofault(struct kvm_vcpu *vcpu, int index, u64 *pdptr)
-+{
-+	struct kvm_pagewalk *w = &vcpu->arch.gva_walk;
-+	gpa_t pdpt_gpa;
++	preempt_disable();
++	crmd = read_gcsr_crmd();
++	dmw0 = read_gcsr_directwin0();
++	dmw1 = read_gcsr_directwin1();
++	pgd = (gva & BIT_ULL(63)) ? read_gcsr_pgdh() : read_gcsr_pgdl();
++	pwctl0 = read_gcsr_pwctl0();
++	pwctl1 = read_gcsr_pwctl1();
++	preempt_enable();
 +
-+	if (!tdp_enabled) {
-+		*pdptr = vcpu->arch.pdptrs[index];
-+		return 0;
++	if ((crmd & CSR_CRMD_DA) && !(crmd & CSR_CRMD_PG))
++		return gva & TO_PHYS_MASK;
++
++	if (!(crmd & CSR_CRMD_PG))
++		return INVALID_GPA;
++
++	plv = crmd & CSR_CRMD_PLV;
++	if (((dmw0 & BIT(plv)) && ((dmw0 ^ gva) >> 60) == 0) ||
++	    ((dmw1 & BIT(plv)) && ((dmw1 ^ gva) >> 60) == 0))
++		return gva & TO_PHYS_MASK;
++
++	dirs[0].base = (pwctl1 >> CSR_PWCTL1_DIR3BASE_SHIFT) & 0x3f;
++	dirs[0].width = (pwctl1 >> CSR_PWCTL1_DIR3WIDTH_SHIFT) & 0x1f;
++	dirs[1].base = (pwctl1 >> CSR_PWCTL1_DIR2BASE_SHIFT) & 0x3f;
++	dirs[1].width = (pwctl1 >> CSR_PWCTL1_DIR2WIDTH_SHIFT) & 0x1f;
++	dirs[2].base = (pwctl0 >> CSR_PWCTL0_DIR1BASE_SHIFT) & 0x1f;
++	dirs[2].width = (pwctl0 >> CSR_PWCTL0_DIR1WIDTH_SHIFT) & 0x1f;
++	dirs[3].base = (pwctl0 >> CSR_PWCTL0_DIR0BASE_SHIFT) & 0x1f;
++	dirs[3].width = (pwctl0 >> CSR_PWCTL0_DIR0WIDTH_SHIFT) & 0x1f;
++	ptbase = (pwctl0 >> CSR_PWCTL0_PTBASE_SHIFT) & 0x1f;
++	ptwidth = (pwctl0 >> CSR_PWCTL0_PTWIDTH_SHIFT) & 0x1f;
++
++	if (ptbase < 12 || ptbase > 16 || !ptwidth || ptbase + ptwidth > 48)
++		return INVALID_GPA;
++
++	table_gpa = pgd & GENMASK_ULL(47, 12);
++	for (i = 0; i < ARRAY_SIZE(dirs); i++) {
++		unsigned long idx;
++
++		if (!dirs[i].width)
++			continue;
++		if (dirs[i].base < ptbase + ptwidth ||
++		    dirs[i].base + dirs[i].width > 63)
++			return INVALID_GPA;
++
++		idx = (gva >> dirs[i].base) & ((1UL << dirs[i].width) - 1);
++		if (kvm_vcpu_read_guest_nofault(vcpu,
++						table_gpa + idx * sizeof(u64),
++						&entry, sizeof(entry)))
++			return INVALID_GPA;
++
++		if (entry & _PAGE_HUGE) {
++			if (dirs[i].base >= 48 ||
++			    !kvm_loongarch_pte_exec_allowed(entry, plv))
++				return INVALID_GPA;
++			return (entry & GENMASK_ULL(47, dirs[i].base)) |
++			       (gva & GENMASK_ULL(dirs[i].base - 1, 0));
++		}
++
++		table_gpa = entry & GENMASK_ULL(47, 12);
 +	}
 +
-+	if (kvm_x86_ops.read_pdptr_nofault)
-+		return kvm_x86_call(read_pdptr_nofault)(vcpu, index, pdptr);
-+
-+	/*
-+	 * Under NPT, SVM hardware does not cache architectural PDPTRs in the
-+	 * VMCB and instead fetches PAE PDPTEs directly from guest CR3.
-+	 */
-+	pdpt_gpa = (kvm_read_cr3(vcpu) & GENMASK_ULL(31, 5)) +
-+		   (unsigned int)index * sizeof(u64);
-+	pdpt_gpa = kvm_translate_gpa_nofault(vcpu, w, pdpt_gpa,
-+					     PFERR_WRITE_MASK |
-+					     PFERR_USER_MASK |
-+					     PFERR_GUEST_PAGE_MASK, 0);
-+	if (pdpt_gpa == INVALID_GPA)
-+		return -EFAULT;
-+
-+	return kvm_vcpu_read_guest_nofault(vcpu, pdpt_gpa, pdptr,
-+					   sizeof(*pdptr));
-+}
-+
- static void init_kvm_page_walk(struct kvm_vcpu *vcpu, struct kvm_pagewalk *w,
- 			       union kvm_cpu_role cpu_role)
- {
-@@ -6165,14 +6206,19 @@ static void init_kvm_page_walk(struct kvm_vcpu *vcpu, struct kvm_pagewalk *w,
- 	w->cpu_role.as_u64   = cpu_role.as_u64;
- 	w->inject_page_fault = kvm_inject_page_fault;
- 	w->get_pdptr         = kvm_pdptr_read;
-+	w->get_pdptr_nofault = kvm_pdptr_read_nofault;
- 	w->get_guest_pgd     = get_guest_cr3;
- 
--	if (!is_cr0_pg(w))
-+	if (!is_cr0_pg(w)) {
- 		w->gva_to_gpa = nonpaging_gva_to_gpa;
--	else if (is_cr4_pae(w))
-+		w->gva_to_gpa_nofault = nonpaging_gva_to_gpa_nofault;
-+	} else if (is_cr4_pae(w)) {
- 		w->gva_to_gpa = paging64_gva_to_gpa;
--	else
-+		w->gva_to_gpa_nofault = paging64_gva_to_gpa_nofault;
-+	} else {
- 		w->gva_to_gpa = paging32_gva_to_gpa;
-+		w->gva_to_gpa_nofault = paging32_gva_to_gpa_nofault;
-+	}
- 
- 	reset_guest_paging_metadata(vcpu, w);
- }
-@@ -6251,6 +6297,7 @@ void kvm_init_shadow_ept_mmu(struct kvm_vcpu *vcpu, bool execonly,
- 
- 		context->page_fault = ept_page_fault;
- 		ngpa_walk->gva_to_gpa = ept_gva_to_gpa;
-+		ngpa_walk->gva_to_gpa_nofault = ept_gva_to_gpa_nofault;
- 		context->sync_spte = ept_sync_spte;
- 
- 		update_permission_bitmask(ngpa_walk, true, true);
-diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmpl.h
-index 939a10fc1110..02753a1042b9 100644
---- a/arch/x86/kvm/mmu/paging_tmpl.h
-+++ b/arch/x86/kvm/mmu/paging_tmpl.h
-@@ -933,6 +933,92 @@ static gpa_t FNAME(gva_to_gpa)(struct kvm_vcpu *vcpu, struct kvm_pagewalk *w,
- 	return gpa;
- }
- 
-+static gpa_t FNAME(gva_to_gpa_nofault)(struct kvm_vcpu *vcpu,
-+				       struct kvm_pagewalk *w,
-+				       gpa_t addr, u64 access)
-+{
-+	int level = w->cpu_role.base.level;
-+	pt_element_t pte = kvm_mmu_get_guest_pgd(vcpu, w);
-+	u64 nested_access = (PT_HAVE_ACCESSED_DIRTY(w) ? PFERR_WRITE_MASK : 0) |
-+			    PFERR_USER_MASK;
-+	u64 walk_nx_mask = 0;
-+	u64 pt_access, pte_access = ~0;
-+	unsigned int pte_pkey, walker_pte_access;
-+	gpa_t real_gpa;
-+	gfn_t gfn;
-+
-+#ifndef CONFIG_X86_64
-+	if ((addr >> 32) && w == &vcpu->arch.gva_walk)
-+		return INVALID_GPA;
-+#endif
-+
-+#if PTTYPE == 64
-+	walk_nx_mask = 1ULL << PT64_NX_SHIFT;
-+	if (level == PT32E_ROOT_LEVEL) {
-+		if (!w->get_pdptr_nofault ||
-+		    w->get_pdptr_nofault(vcpu, (addr >> 30) & 3, &pte))
-+			return INVALID_GPA;
-+		if (!FNAME(is_present_gpte)(w, pte) ||
-+		    FNAME(is_rsvd_bits_set)(&w->fmt, pte, PT32E_ROOT_LEVEL))
-+			return INVALID_GPA;
-+		--level;
-+	}
-+#endif
-+	if (unlikely((is_long_mode(vcpu) && !is_pae(vcpu)) ||
-+		     level > PT_MAX_FULL_LEVELS || level < 1))
++	if (kvm_vcpu_read_guest_nofault(vcpu,
++					table_gpa +
++					(((gva >> ptbase) & ((1UL << ptwidth) - 1)) *
++					 sizeof(u64)),
++					&entry, sizeof(entry)))
 +		return INVALID_GPA;
 +
-+	++level;
-+	do {
-+		gfn_t table_gfn;
-+		int offset;
-+
-+		pt_access = pte_access;
-+		--level;
-+		if (unlikely(level < 1))
-+			return INVALID_GPA;
-+
-+		table_gfn = gpte_to_gfn(pte);
-+		offset = PT_INDEX(addr, level) * sizeof(pt_element_t);
-+
-+		real_gpa = kvm_translate_gpa_nofault(vcpu, w,
-+						     gfn_to_gpa(table_gfn),
-+						     nested_access |
-+						     PFERR_GUEST_PAGE_MASK, 0);
-+		if (unlikely(real_gpa == INVALID_GPA))
-+			return INVALID_GPA;
-+
-+		if (unlikely(kvm_vcpu_read_guest_nofault(vcpu,
-+							 real_gpa + offset,
-+							 &pte, sizeof(pte))))
-+			return INVALID_GPA;
-+
-+		pte_access = pt_access & (pte ^ walk_nx_mask);
-+		if (unlikely(!FNAME(is_present_gpte)(w, pte) ||
-+			     FNAME(is_rsvd_bits_set)(&w->fmt, pte, level)))
-+			return INVALID_GPA;
-+	} while (!FNAME(is_last_gpte)(w, level, pte));
-+
-+	pte_pkey = FNAME(gpte_pkeys)(vcpu, pte);
-+	walker_pte_access = FNAME(gpte_access)(pte_access ^ walk_nx_mask);
-+	if (unlikely(permission_fault(vcpu, w, walker_pte_access, pte_pkey, access)))
++	if (!kvm_loongarch_pte_exec_allowed(entry, plv))
 +		return INVALID_GPA;
 +
-+	gfn = gpte_to_gfn_lvl(pte, level);
-+	gfn += (addr & PT_LVL_OFFSET_MASK(level)) >> PAGE_SHIFT;
-+#if PTTYPE == 32
-+	if (level > PG_LEVEL_4K && is_cpuid_PSE36())
-+		gfn += pse36_gfn_delta(pte);
-+#endif
-+	real_gpa = kvm_translate_gpa_nofault(vcpu, w, gfn_to_gpa(gfn),
-+					     access | PFERR_GUEST_FINAL_MASK,
-+					     walker_pte_access);
-+	if (real_gpa == INVALID_GPA)
-+		return INVALID_GPA;
-+
-+	return real_gpa | (addr & ~PAGE_MASK);
++	return (entry & GENMASK_ULL(47, ptbase)) |
++	       (gva & GENMASK_ULL(ptbase - 1, 0));
 +}
 +
  /*
-  * Using the information in sp->shadowed_translation (kvm_mmu_page_get_gfn()) is
-  * safe because SPTEs are protected by mmu_notifiers and memslot generations, so
-diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-index 07554089ec05..989912a2c190 100644
---- a/arch/x86/kvm/svm/nested.c
-+++ b/arch/x86/kvm/svm/nested.c
-@@ -89,6 +89,17 @@ static u64 nested_svm_get_tdp_pdptr(struct kvm_vcpu *vcpu, int index)
- 	return pdpte;
- }
- 
-+static int nested_svm_get_tdp_pdptr_nofault(struct kvm_vcpu *vcpu, int index,
-+					    u64 *pdpte)
-+{
-+	struct vcpu_svm *svm = to_svm(vcpu);
-+	u64 cr3 = svm->nested.ctl.nested_cr3;
-+
-+	return kvm_vcpu_read_guest_nofault(vcpu,
-+					   (cr3 & ~0x1fULL) + index * 8,
-+					   pdpte, sizeof(*pdpte));
-+}
-+
- static unsigned long nested_svm_get_tdp_cr3(struct kvm_vcpu *vcpu)
- {
- 	struct vcpu_svm *svm = to_svm(vcpu);
-@@ -116,6 +127,7 @@ static void nested_svm_init_mmu_context(struct kvm_vcpu *vcpu)
- 
- 	vcpu->arch.ngpa_walk.get_guest_pgd     = nested_svm_get_tdp_cr3;
- 	vcpu->arch.ngpa_walk.get_pdptr         = nested_svm_get_tdp_pdptr;
-+	vcpu->arch.ngpa_walk.get_pdptr_nofault = nested_svm_get_tdp_pdptr_nofault;
- 	vcpu->arch.ngpa_walk.inject_page_fault = nested_svm_inject_npf_exit;
- }
- 
-@@ -2163,7 +2175,7 @@ static bool svm_get_nested_state_pages(struct kvm_vcpu *vcpu)
- static gpa_t svm_translate_nested_gpa(struct kvm_vcpu *vcpu, gpa_t gpa,
- 				      u64 access,
- 				      struct x86_exception *exception,
--				      u64 pte_access)
-+				      u64 pte_access, bool nofault)
- {
- 	struct vcpu_svm *svm = to_svm(vcpu);
- 	struct kvm_pagewalk *w = &vcpu->arch.ngpa_walk;
-@@ -2175,6 +2187,9 @@ static gpa_t svm_translate_nested_gpa(struct kvm_vcpu *vcpu, gpa_t gpa,
- 	if (!(svm->nested.ctl.misc_ctl & SVM_MISC_ENABLE_GMET))
- 		access |= PFERR_USER_MASK;
- 
-+	if (nofault)
-+		return w->gva_to_gpa_nofault(vcpu, w, gpa, access);
-+
- 	return w->gva_to_gpa(vcpu, w, gpa, access, exception);
- }
- 
-diff --git a/arch/x86/kvm/vmx/main.c b/arch/x86/kvm/vmx/main.c
-index d75170a6199e..9ec117ceeea7 100644
---- a/arch/x86/kvm/vmx/main.c
-+++ b/arch/x86/kvm/vmx/main.c
-@@ -495,6 +495,14 @@ static void vt_cache_reg(struct kvm_vcpu *vcpu, enum kvm_reg reg)
- 	vmx_cache_reg(vcpu, reg);
- }
- 
-+static int vt_read_pdptr_nofault(struct kvm_vcpu *vcpu, int index, u64 *pdptr)
-+{
-+	if (WARN_ON_ONCE(is_td_vcpu(vcpu)))
-+		return -EINVAL;
-+
-+	return vmx_read_pdptr_nofault(vcpu, index, pdptr);
-+}
-+
- static unsigned long vt_get_rflags(struct kvm_vcpu *vcpu)
- {
- 	if (is_td_vcpu(vcpu))
-@@ -1050,6 +1058,7 @@ struct kvm_x86_ops vt_x86_ops __initdata = {
- 	.set_dr7 = vt_op(set_dr7),
- 	.sync_dirty_debug_regs = vt_op(sync_dirty_debug_regs),
- 	.cache_reg = vt_op(cache_reg),
-+	.read_pdptr_nofault = vt_op(read_pdptr_nofault),
- 	.get_rflags = vt_op(get_rflags),
- 	.set_rflags = vt_op(set_rflags),
- 	.get_if_flag = vt_op(get_if_flag),
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index cd9465f4ee34..773f8f1be629 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -7495,7 +7495,7 @@ __init int nested_vmx_hardware_setup(int (*exit_handlers[])(struct kvm_vcpu *))
- static gpa_t vmx_translate_nested_gpa(struct kvm_vcpu *vcpu, gpa_t gpa,
- 				      u64 access,
- 				      struct x86_exception *exception,
--				      u64 pte_access)
-+				      u64 pte_access, bool nofault)
- {
- 	struct kvm_pagewalk *w = &vcpu->arch.ngpa_walk;
- 
-@@ -7510,6 +7510,9 @@ static gpa_t vmx_translate_nested_gpa(struct kvm_vcpu *vcpu, gpa_t gpa,
- 	if ((pte_access & ACC_USER_MASK) && (access & PFERR_GUEST_FINAL_MASK))
- 		access |= PFERR_USER_MASK;
- 
-+	if (nofault)
-+		return w->gva_to_gpa_nofault(vcpu, w, gpa, access);
-+
- 	return w->gva_to_gpa(vcpu, w, gpa, access, exception);
- }
- 
-diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-index af52568b551b..944d86091968 100644
---- a/arch/x86/kvm/vmx/vmx.c
-+++ b/arch/x86/kvm/vmx/vmx.c
-@@ -3436,6 +3436,22 @@ void ept_save_pdptrs(struct kvm_vcpu *vcpu)
- 	kvm_register_mark_available(vcpu, VCPU_REG_PDPTR);
- }
- 
-+int vmx_read_pdptr_nofault(struct kvm_vcpu *vcpu, int index, u64 *pdptr)
-+{
-+	static const u16 guest_pdptr_fields[] = {
-+		GUEST_PDPTR0, GUEST_PDPTR1, GUEST_PDPTR2, GUEST_PDPTR3,
-+	};
-+
-+	if (WARN_ON_ONCE((unsigned int)index >= ARRAY_SIZE(guest_pdptr_fields)))
-+		return -EINVAL;
-+
-+	if (enable_ept)
-+		*pdptr = vmcs_read64(guest_pdptr_fields[index]);
-+	else
-+		*pdptr = vcpu->arch.pdptrs[index];
-+	return 0;
-+}
-+
- #define CR3_EXITING_BITS (CPU_BASED_CR3_LOAD_EXITING | \
- 			  CPU_BASED_CR3_STORE_EXITING)
- 
-diff --git a/arch/x86/kvm/vmx/x86_ops.h b/arch/x86/kvm/vmx/x86_ops.h
-index cd72684d075d..21450e3dc94c 100644
---- a/arch/x86/kvm/vmx/x86_ops.h
-+++ b/arch/x86/kvm/vmx/x86_ops.h
-@@ -76,6 +76,7 @@ void vmx_set_gdt(struct kvm_vcpu *vcpu, struct desc_ptr *dt);
- void vmx_set_dr7(struct kvm_vcpu *vcpu, unsigned long val);
- void vmx_sync_dirty_debug_regs(struct kvm_vcpu *vcpu);
- void vmx_cache_reg(struct kvm_vcpu *vcpu, enum kvm_reg reg);
-+int vmx_read_pdptr_nofault(struct kvm_vcpu *vcpu, int index, u64 *pdptr);
- unsigned long vmx_get_rflags(struct kvm_vcpu *vcpu);
- void vmx_set_rflags(struct kvm_vcpu *vcpu, unsigned long rflags);
- bool vmx_get_if_flag(struct kvm_vcpu *vcpu);
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 0549c0b48901..7533a22c2b4b 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -10482,6 +10482,44 @@ unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *vcpu)
- 	return kvm_rip_read(vcpu);
- }
- 
-+gpa_t kvm_arch_vcpu_get_ip_gpa(struct kvm_vcpu *vcpu)
-+{
-+	struct kvm_pagewalk *gva_walk = &vcpu->arch.gva_walk;
-+	unsigned long gva;
-+	u32 saved_pkru;
-+	bool restore_pkru = false;
-+	u64 access;
-+	gpa_t gpa;
-+
-+	WARN_ON_ONCE(!kvm_arch_pmi_in_guest(vcpu));
-+
-+	if (vcpu->arch.guest_state_protected || !gva_walk->gva_to_gpa_nofault)
-+		return INVALID_GPA;
-+
-+	/*
-+	 * An NMI PMI can fire inside vcpu_run() while guest PKRU is loaded.
-+	 * Temporarily switch back to host PKRU so copy_from_user_nofault()
-+	 * reads host VMAs using the host protection-key permissions.
-+	 */
-+	saved_pkru = read_pkru();
-+	if (saved_pkru != vcpu->arch.host_pkru) {
-+		write_pkru(vcpu->arch.host_pkru);
-+		restore_pkru = true;
-+	}
-+
-+	gva = kvm_get_linear_rip(vcpu);
-+	access = PFERR_FETCH_MASK;
-+	if (kvm_x86_call(get_cpl)(vcpu) == 3)
-+		access |= PFERR_USER_MASK;
-+
-+	gpa = gva_walk->gva_to_gpa_nofault(vcpu, gva_walk, gva, access);
-+
-+	if (restore_pkru)
-+		write_pkru(saved_pkru);
-+
-+	return gpa;
-+}
-+
- static inline u32 kvm_async_pf_hash_fn(gfn_t gfn)
- {
- 	BUILD_BUG_ON(!is_power_of_2(ASYNC_PF_PER_VCPU));
+  * Returns true if a Performance Monitoring Interrupt (PMI), a.k.a. perf event,
+  * arrived in guest context.  For LoongArch64, if PMU is not passthrough to VM,
 -- 
 2.56.1.915.g69d5ec7298-goog
 
