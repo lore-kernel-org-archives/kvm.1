@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147509;
-	b=CNoACgAP/3yLnTfrPhR8F1S6ko2hJ8p14WsNvUjmJ+2/R8LqE8oJesngudE+Y3VpEXxl
-	 l5fygasIbnM1tMK1AaUXELJ0Rw0hsvCLyW2SmuN/0cBqHSDA6UrIwrkR+2K4I8SV02H5x
-	 +BP/cub6NGSpE8oYk8GsxA7Gx0Rc1bRcPS5UVqlVNMNjaQ+XtNT44sta2T9qPoG8gMXvV
-	 76/dAChBsUVNVWhgwZTlc2qqVtpdnyM8qaFUUbEjf8VOH0dLQ9GxqMMV8LHUiBqZvnosm
-	 X4ZyOpWtP4GdS4yj3yoritXOcByw3eClLL6Jy1TRwv7issAMjvu3So34aGVgAWe5o6A==
+	t=1796147544;
+	b=AtG2kBys36ZEaEKCRLkzf6N6sFudywI/6Ov+fW69buwfGqjeUeThmTV9S/dwvYxcZ4CL
+	 xNShxqDB89h4Xha2ekW9z78hl+R2k4s6TCVo0di4qzoO9O+MRsW6H9pjJPin1oACGOrGt
+	 hX747MSQ5sFlR2fsZuoQ3Yi9bXnGqyik5tALje6Z3CH0os/WW9e8BYOCfbB6CablAhdg9
+	 TI270mNr32Jbb41kdf9Kt5mHXfICZbrwoY2fSZHrCKzKxsm5Ly8VRxcmEyjlfe4DAWxPY
+	 p+zePcfeZ2hd8zQpmi78sGaTdsaKpdhjNiGIwriMa+gLuAoZXZXrkuxKz/a2nZMvnMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147544;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Dw1mRUqJgU8jNFnBYVP5+9uHzditVuASncyt4KCbCYE=;
-	b=1y5jSWNCkQL93NP8dnCON4WagcblQ0nlyDO2OBiIaxYRhgA47NON36KoIBuJJYtC5H62
-	 1s/ygEMbpqiuxo/OvCQKKQYHdAl+0/Vz4YtG5uTfPjRyoMTGg2c90MhdglU2xH3iTVvpl
-	 fIuY4opUEF5EdlZi7tagLcoKm+hno9S38LGQ3D6p6KvoCdBXvHGQiXdaS5dbjMJUJl6u4
-	 8ia+bxl0nJ6fW2zqrYD3aMM6MuCW8oZO4hVx6md3JO0vd0opmggIlQKLQPMqxPf9W223o
-	 eDq3FPqOzVKWS6d+jmzA3vCM5i7vvPTjwHy2ukdimxI9u9kt3rh9bhaXHFC7iiNdjOw==
+	bh=F+/XLW8HA67miHmfR8HhJ3pYGqPXh5wtvvHxI7mLmmA=;
+	b=U03oQ8BlN67InhVl9Qty5fSIgE67y+M6rHmYyw6Vb0X97fgdk7R8mA+uQVtaSpF2R52A
+	 JJbqliyMBYkbUhXyZnUN9RmH47aQ8SxGBFj1eI6tDQQtbGV3eROthDrcE406FI0kzuMXR
+	 Wd2zKxBb0j2XAg/IeEpTf2aGuA0pqvJbMc2RUeJHVt16gPYg4+bAyW0tWp4hEcVbVvz11
+	 5kz5dlzjV2sVthwAhjboc+vzgdTsoIPHh0wzsFIn2/Urez+e4cLeNsqY7waWODHFjFSIM
+	 sGA+unawHULh9GeY77vcBK1MYNje59Ai+BuCDgIPVbZrjbzZPgJvw2cVE+ZSgMc+vhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBR+oly+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNkeehbt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D345C606A31A;
-	Tue,  1 Dec 2026 17:51:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB654606A31A;
+	Tue,  1 Dec 2026 17:52:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBR+oly+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F41D1F000C1;
-	Tue,  1 Dec 2026 17:51:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNkeehbt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A788D1F00893;
+	Tue,  1 Dec 2026 17:52:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796147509;
-	bh=Dw1mRUqJgU8jNFnBYVP5+9uHzditVuASncyt4KCbCYE=;
+	s=k20260515; t=1796147544;
+	bh=F+/XLW8HA67miHmfR8HhJ3pYGqPXh5wtvvHxI7mLmmA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=JBR+oly+cDCirvCJnP5/rZThXortL6peZSfO2USuZbwrADUWkkbGaXrWIPHdQe+3J
-	 bgkC2fIu4sdLOQI0+VRM7MRgF4pFd6shRKkjGsgMX1m0p8xSII8sEyKJrshZp3lDlK
-	 i1BslhRjQZYpaiyC1OiaxpRMBRGBo0U5jD1MNqdaMhHeX+8R/wrR93DWdgzSXsx6dV
-	 ZRiSMZfZq+2bc5+GGRO/ckagREnZXNlNGHF8hdFZt04ilP5Kotpe2BzQ065GIcRe/+
-	 sYwktxmAR5mmeF/ERRG5QX66UnuKQPGLdnoUAyfP05A6BfJOYYSmnIxle9ihNmhKrm
-	 JlC9nx80Vfttw==
-Message-ID: <fb2de06f-67d5-44c3-8a6c-c9af571765c3@kernel.org>
-Date: Tue, 1 Dec 2026 18:51:33 +0100
+	b=lNkeehbtHPI+j9LOSCbaUW9Qu6Uv+Z6fcOdI00NK/2muRKYhuXCfjr9iTN66W+FVN
+	 iDl71r6setvqAuxbq1ub6C+CpusNaO1SbVoonk9RcvoSAyqbPqtOQHy0zQ9LpmObCT
+	 7NWLqlyZjwFaDe/68mVZoW5tW/ZRxmcf/PPFNkeV7YcnJ0beuTUVnEtJxFFMxY9pMw
+	 va9hLCbsaTcFkIr65WS3WZ/+8wptT008nm4i+WtJ4QLKkd+lwyrT0SRzjhL0ZoZ0L7
+	 zpY5uv/EH/zSKU5oIybfktMi7W+WnCLu+pKsjsa8eJPALX9zn6kBDeexMwcKdYTXcR
+	 hYfxyvqAA9JEg==
+Message-ID: <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
+Date: Tue, 1 Dec 2026 18:52:08 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 01/20] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
+Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct map
+ 1G page support
 To: sashiko-reviews@lists.linux.dev, Yeoreum Yun <yeoreum.yun@arm.com>,
  Russell King <linux@armlinux.org.uk>, Huacai Chen <chenhuacai@kernel.org>,
  WANG Xuerui <kernel@xen0n.name>,
@@ -80,10 +80,10 @@ To: sashiko-reviews@lists.linux.dev, Yeoreum Yun <yeoreum.yun@arm.com>,
  Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
  Stafford Horne <shorne@gmail.com>
 Cc: linux-mm@kvack.org, kvm@vger.kernel.org,
- Muhammad Usama Anjum <usama.anjum@arm.com>
+ Sohil Mehta <sohil.mehta@intel.com>
 References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
- <20261201-dummy_ptxp3-v4-1-9dec1da6a49a@arm.com>
- <sashiko-outbox-243885@kernel.org>
+ <20261201-dummy_ptxp3-v4-12-9dec1da6a49a@arm.com>
+ <sashiko-outbox-243896@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -130,22 +130,83 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-243885@kernel.org>
+In-Reply-To: <sashiko-outbox-243896@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/1/26 18:49, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] mm/pgtable: malformed Fixes trailer and invalid SHA in commit
->   message
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] x86/mm: broken >1G fallback in populate_pud() with
+>   direct_gbpages_enabled()
+> --
+> 
+> commit e848aa5278a55a110f7b37832d4d11e02e068633
+> Author: Dave Hansen <dave.hansen@linux.intel.com>
+> 
+> x86/mm: Introduce helper for checking direct map 1G page support
+> 
+> This commit introduces direct_gbpages_enabled() to check
+> CONFIG_X86_DIRECT_GBPAGES, X86_FEATURE_GBPAGES, and direct_gbpages, and
+> replaces existing direct_gbpages and feature checks with the new helper.
+> 
+> Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
+> Link: [2] https://lore.kernel.org/all/20260902-dummy_ptxp3-v3-15-5d8f5b17c25c@arm.com/
+> 
+>> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+>> index b1d5c5a0ffb41..f27811e6e00bd 100644
+>> --- a/arch/x86/mm/pat/set_memory.c
+>> +++ b/arch/x86/mm/pat/set_memory.c
+> 
+> [ ... ]
+> 
+>> @@ -1737,7 +1737,7 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
+>>  	/*
+>>  	 * Map everything starting from the Gb boundary, possibly with 1G pages
+>>  	 */
+>> -	while (boot_cpu_has(X86_FEATURE_GBPAGES) && end - start >= PUD_SIZE) {
+>> +	while (direct_gbpages_enabled() && end - start >= PUD_SIZE) {
+>>  		set_pud(pud, pud_mkhuge(pfn_pud(cpa->pfn,
+>>  				   canon_pgprot(pud_pgprot))));
+>>  
+> 
+> [Severity: High]
+> Can this corrupt page tables in populate_pud() when direct_gbpages is 0
+> (for example with nogbpages or debug_pagealloc=on) and a mapping spans
+> more than PUD_SIZE past a 1G boundary, such as when
+> kernel_map_pages_in_pgd() populates efi_mm.pgd?
+> 
+> When direct_gbpages_enabled() returns false, the 1G loop is skipped while
+> end - start >= PUD_SIZE.  The trailing leftover block then resolves only a
+> single pud_t entry and passes the entire remaining range to
+> populate_pmd():
+> 
+> arch/x86/mm/pat/set_memory.c:populate_pud() {
+> 	...
+> 	/* Map trailing leftover */
+> 	if (start < end) {
+> 		long tmp;
+> 
+> 		pud = pud_offset(p4d, start);
+> 		if (pud_none(*pud))
+> 			if (alloc_pmd_page(pud))
+> 				return -1;
+> 
+> 		tmp = populate_pmd(cpa, start, end, cpa->numpages - cur_pages,
+> 				   pud, pgprot);
+> 	...
+> }
+> 
+> Because populate_pmd() never advances pud across PUD_SIZE boundaries,
+> pmd_offset(pud, start) wraps pmd_index(start) modulo PTRS_PER_PMD within
+> the first PUD's PMD page, overwriting earlier PMD entries and leaving
+> subsequent PUD entries unmapped.  If the wrapped range also has a sub-2M
+> tail, pmd_none(*pmd) sees the 2M leaf PMD installed earlier in that same
+> PMD table and populate_pte() writes 4K PTEs directly into the mapped
+> physical data page.
+> 
 
-Yes, that needs a fixup.
-
-> - [Low] mm/pgtable: commit subject names pgd instead of pmd in
->   offset_lockless list
-
-That as well, I fixed that up on the patches I picked earlier.
+@Dave is that safe our do we need some changes?
 
 -- 
 Cheers,
