@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145824;
-	b=NkMh6nsqe4EvIB7Bu+0KMlU9MsDT3ZBKFpP6r6zh16RT+EFFV7bQnZp2KrFIbshPsA9v
-	 Iy1qFxCkwlN1RY0vyOzh/t8oUezIs6YlK4ugumG/HBMyfRPa4yPnHLkiab+ydKoS4ycoV
-	 JwdS+8DJu56v4Y7aKcs/8cXyA3L+UPLlkhid/RYQZBhx6QZrT/OX8zAoLIHZT5RWZomxN
-	 ohz2Hw+bZLXnUBldLkxb62zfTFUkYZoP179kVdjZ/8zv9RWzJ18nX/BlucMX3XVCIYt/J
-	 WdksMGySp3GA+y7qQbOCpboViqDke0aqjZhwDyBSPCTWCPFG1ADtb8vmvU3EOH/lPTQ==
+	t=1796145959;
+	b=e9TZyq3INUsEn0KlYiInFvMiO7HmuncPfBbmpPIQL/iEdzl1fPMESYnVZ+c/QRPkYWhS
+	 huUalzphWgGz3ZECQVRGg3esHD13xb6hD5SgGecgxQZbV57l0NuO2Hx6KUM8FIKZqopmI
+	 FX5teqsaZQYHPuU3qWE+b/vAdL3w1m7N1GXcWQXMI6S6vAYB0ayBwvwUCosEzguyFw3lf
+	 OZu/uJflshfl6/b+cHLzORbwUISeOcZSINQX5bXvSeYfzp0VxqhV4vo/MnWZsWiqmQ6aG
+	 6A1bZMyYRUfojWmexR726Kzhqo+sPnXVGni/z74FcnxY0B8MnOlmTAr2+a60x/WJoSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145824;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AyUG9gu+hmnFVbMMWfb+vwn/Mn7sdWo5x2neojrw8NI=;
-	b=CFzCaA08U28UvBiD1Nobi7coNY6XDnBg9Xd3269I3zoTAaN9R43spPrz1CVqvnyMOs5n
-	 LSXvlxP8WbKGoVi6XjyompkyeHyNwQD3tUiYg7n6PknbsImggvvo2sFxIClKwZT4/qTrR
-	 j/bjRN8c117qPnQAEaV/gzr68g938Yv17RNF9R+4YErDKQm7Xju9d+ouqI8RAEcItWcrm
-	 vpceqn7QlU20Ph/nhjkB2IyVyIHuUEERE67vQbfzRMbO5Pi6o16YpO9Hu0UEukIY18CeU
-	 thTYlZ0bzzoO2KbY4czJqd4VMkGYaL2Zmdtc1xyi+M17A+L/OGsUBozomCEmHElhZ2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145959;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=YmnWQmIKESe8xqo7Xd3UBvhTFs/9DXqlK5wKWfp/eeQ=;
+	b=kQD/Z1KpX+LV7aQ3hr5plCw7R52CpLts2K1eVUmKTv/vKJz0zmdYoG8BSlG1XHfegxwl
+	 1cKv7saP068aShhHLBgFEUOx50FRPcrTBUxTGjlugvyziK8XkOOoOkvqCKzIufJgl9koW
+	 XwvXdZ7OLtcLvnq/8aUW5OoCPuuLZTzYr7U0izdl7/6MLkO3EYHadA4cWzS5TCuJwKyAd
+	 tVml9owXNrIOiSQofPKxneTHyI4P9BbbW31DazfbsHzoHzel2mrHjFeFB2QEUWVjXSrfM
+	 yk4bJPJDtAVPpcN13xtABu4S8IZwL9bZEfwr2H1F328YfmPOP0n9QTWdrJuBiAee7ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQNVav2j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KrYJTZUm;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0285606A325;
-	Tue,  1 Dec 2026 17:23:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F69B606A320
+	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 17:25:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F69B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQNVav2j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24DAA1F008A0;
-	Tue,  1 Dec 2026 17:23:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796145824;
-	bh=AyUG9gu+hmnFVbMMWfb+vwn/Mn7sdWo5x2neojrw8NI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oQNVav2jkSJ8oHPqnRoIV3cnP7vyDQxYydLW2QbJaBRQDgmmhHSMmyPBNknI7I0QW
-	 XsdDcKI6GZTfOqy0P2zy2GGwziyp3oBQZVOPXaieJspwaaTKfSVLF39Zkdjtd0I/hH
-	 JboWsQ3O9sBc65gJS8QonRxBfWzhrjUruHQMd7LICqgdi5o4BhuOpwkjcU6BeW2LAh
-	 mIfnMaKRjWs8PmnAqx2YvesCw7kSle6gdy3S9CivhEjV2SWX0IbtrPpnt7YuETO+6g
-	 RGwpgpiJKmvD0aDfhpwSybwRvHKDuM5QUNdHQeI5/AlkdN8GKH4cjQnhFy0p1mHLbt
-	 UeO8qD02jzvuw==
-Date: Tue, 1 Dec 2026 17:23:42 +0000
-From: Yosry Ahmed <yosry@kernel.org>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/3] KVM: x86/pmu: Always defer PMU reprogramming on SVM
- nested transitions
-Message-ID: <aw8B4sRhtLpqM9mF@google.com>
-References: <20261125182703.1694998-1-yosry@kernel.org>
- <20261125182703.1694998-3-yosry@kernel.org>
- <aw8AaM0HwfvUINaL@seanjc-mac.roam.internal>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KrYJTZUm
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3869accaac2so7772810eec.1
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 09:25:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796145958; x=1796750758; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YmnWQmIKESe8xqo7Xd3UBvhTFs/9DXqlK5wKWfp/eeQ=;
+        b=KrYJTZUmI5/C5ynZZPDs5JQwGqZzULgxd7IKNN/spglwR57F7YNBz9HvJv+h+I4OVo
+         anxLjnakdwF6mD75cyNHkKBeKFs4D3CI/5HNZ5d3GaoCmmUETD+Uv2COjpmK3mzjbGOh
+         LlNXExRfSmEH0QtX5niN2daZQtivzh84TL6fLgWPYm/7fnCdCuS6X3+/w7Fk+wxu1OK9
+         5x59d/zGFFd18a1Ul+dKOjpA7fveTJo6kVELn/0WfD8rOjb5roKHSvH76kBnZBW9s34B
+         Tz8Gon/bxeao+LKC2NudlV5VDLbpJScEIpmXhJiF1VB+bFiylhY+10RBbvpAKJf5JaB5
+         qXSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796145958; x=1796750758;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YmnWQmIKESe8xqo7Xd3UBvhTFs/9DXqlK5wKWfp/eeQ=;
+        b=nKNkM5gbwBcCsfXqdfKVi/qA/Mh2aUVn6wLtjBDY2c4/o8sanichg6/8DNbra6FJLH
+         7EBDMEhrn57sXN7n8/24a+ZS57tUnHy/FhhgPPjTSj5WNKJ/+2CqHmyjZH4i8xmLWPRs
+         zEW66kffrZ0ABcr1dSguWCcmvEsOfBJgEUc9Kpx0fcvsyzaavFsacdpkXZxUGhH8Iwhg
+         YHND9MmzA2m2ipOnqCROA7P5Rtiegx/OFwujQHI7GGm0VtvxfqaX1vKC2nCaEhpYQs4h
+         FLNeXoBGYpNvidJP+cym4hHdC/IdM6uw8f3Wdf3A25nkl3m6JlxoR+Rak1pDs2C3jpHo
+         YNgA==
+X-Forwarded-Encrypted: i=1; AL+hErHKYyC4WEOhk1fDx2PQ/qJb9rMyrrOF6wbsj/gvC19ZyWLEF2bTlEOIFBXr+Igi3ePJP44=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ozXi3BC93mVMid+dwJo7SHphnmPVun6vvPwZBPuQ1At9ylaJ7
+	4LXpGXuVqO1gyI6QQkYNf1nMlkVqzvfocPLfyyzUZW8nftFBALNn3c12q6JvyViZNN2d/w8Ffc1
+	StX/Vm6oWbg==
+X-Received: from dybqf1.prod.google.com ([2002:a05:7301:6481:b0:387:14f8:97d1])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:1a85:b0:36a:79cd:12df
+ with SMTP id 5a478bee46e88-3856fe5ae43mr36830205eec.9.1796145957841; Tue, 01
+ Dec 2026 09:25:57 -0800 (PST)
+Date: Tue,  1 Dec 2026 09:25:54 -0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,131 +75,62 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw8AaM0HwfvUINaL@seanjc-mac.roam.internal>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201172554.1402224-1-irogers@google.com>
+Subject: [PATCH v2] vfio/cdx: Fix missing detach_ioas op
+From: Ian Rogers <irogers@google.com>
+To: Alex Williamson <alex@shazbot.org>, Nipun Gupta <nipun.gupta@amd.com>, 
+	Nikhil Agarwal <nikhil.agarwal@amd.com>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, Kevin Tian <kevin.tian@intel.com>, Yi Liu <yi.l.liu@intel.com>, 
+	Nathan Chancellor <nathan@kernel.org>, kvm@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 01, 2026 at 09:14:16AM -0800, Sean Christopherson wrote:
-> On Wed, Nov 25, 2026, Yosry Ahmed wrote:
-> > Always defer PMU counter reprogramming via KVM_REQ_PMU on SVM nested
-> > transitions and EFER.SVME toggles instead of invoking
-> > kvm_pmu_handle_event() synchronously. The motivation for synchronous
-> > handling was to ensure to-be-emulated PMCs are updated before
-> > instruction emulation completes, such that instructions count in the
-> > mode they retire in (as per the hardware behavior).
-> > 
-> > However, since kvm_pmu_request_counters_reprogram() now recalculates
-> > to-be-emulated PMCs synchronously, and kvm_pmu_recalc_pmc_emulation() ->
-> > pmc_is_locally_enabled() already accounts for Host-Only and Guest-Only
-> > bits on AMD, VMRUN or WRMSR(MSR_EFER) would correctly be counted in the
-> > mode they retire in.
-> > 
-> > In addition to being a nice cleanup, this fixes an unprotected SRCU
-> > access (and potential UAF) when userspace updates EFER.SVME via
-> > KVM_SET_SREGS[2], as svm_set_efer() ends up calling
-> > kvm_mediated_pmu_refresh_event_filter() -> pmc_is_event_allowed(), which
-> > dereferences kvm->arch.pmu_event_filter via srcu_dereference(). This
-> > results in the following splat (with CONFIG_PROVE_RCU):
-> > 
-> >   WARNING: suspicious RCU usage
-> >   arch/x86/kvm/pmu.c:539 suspicious rcu_dereference_check() usage!
-> >   ...
-> >   pmc_is_event_allowed+0x27c/0x2b0 [kvm]
-> >   kvm_pmu_handle_event+0x365/0x880 [kvm]
-> >   svm_set_efer+0x16b/0x1a0 [kvm_amd]
-> >   __set_sregs_common+0x2fd/0x6a0 [kvm]
-> >   __set_sregs+0x37/0xd0 [kvm]
-> >   kvm_arch_vcpu_ioctl_set_sregs+0x3e/0x50 [kvm]
-> >   kvm_vcpu_ioctl+0x53a/0x6b0 [kvm]
-> > 
-> > Fixes: a02a25a65246 ("KVM: x86/pmu: Reprogram Host/Guest-Only counters on nested transitions")
-> 
-> I strongly prefer we fix the immediate SRCU issue and then do the more agressive
-> cleanup.  I don't want to get into a game of whack-a-mole with stable@ backports,
-> e.g. if it turns out there's a flaw with always deferring updates.
+vfio_cdx_ops sets bind_iommufd, unbind_iommufd, and attach_ioas to the
+vfio_iommufd_physical_* helpers, but omits detach_ioas. When
+CONFIG_IOMMUFD is enabled, __vfio_register_dev() checks
+!device->ops->detach_ioas and fails registration with WARN_ON() and
+-EINVAL during vfio_cdx_probe() -> vfio_register_group_dev().
 
-Yeah I figured you might prefer this (and called it out in the cover
-letter).
+Commit 9048c7341c4d ("vfio-iommufd: Add detach_ioas support for physical
+VFIO devices") added detach_ioas across the other physical VFIO drivers
+while omitting vfio_cdx_ops.
 
-> 
-> IIUC, it would be this?
+Add the missing vfio_iommufd_physical_detach_ioas callback, found with
+Clang's require_explicit_initialization attribute.
 
-Actually what I had was more localized, in kvm_pmu_handle_event(). It's
-consistent with kvm_pmu_trigger_event(), and avoids hiding other bugs. I
-think we generally don't want to hold the SRCU read lock more than
-needed?
+Fixes: 9048c7341c4d ("vfio-iommufd: Add detach_ioas support for physical VFIO devices")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Changes in v2:
+- Fix the Fixes tag to 9048c7341c4d ("vfio-iommufd: Add detach_ioas
+  support for physical VFIO devices") and update the failure description
+  to reflect __vfio_register_dev() failing probe with WARN_ON() and
+  -EINVAL under CONFIG_IOMMUFD=y (spotted by Sashiko).
+- Link to v1: https://lore.kernel.org/r/20261130225358.97751-1-irogers@google.com
 
-I can add this as patch #1 in the series for a stable fix, not sure if
-you'd prefer that we keep it anyway or revert it later in the series:
+Note: Found using Clang's require_explicit_initialization attribute;
+an AI coding assistant helped audit call sites, verify Fixes commits,
+and draft the changelog.
 
-diff --git a/arch/x86/kvm/pmu.c b/arch/x86/kvm/pmu.c
-index ae781bce7d322..e740da2f2a92e 100644
---- a/arch/x86/kvm/pmu.c
-+++ b/arch/x86/kvm/pmu.c
-@@ -662,7 +662,7 @@ void kvm_pmu_handle_event(struct kvm_vcpu *vcpu)
-        DECLARE_BITMAP(bitmap, X86_PMC_IDX_MAX);
-        struct kvm_pmu *pmu = vcpu_to_pmu(vcpu);
-        struct kvm_pmc *pmc;
--       int bit, r;
-+       int bit, r, idx;
+ drivers/vfio/cdx/main.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-        bitmap_copy(bitmap, pmu->reprogram_pmi, X86_PMC_IDX_MAX);
+diff --git a/drivers/vfio/cdx/main.c b/drivers/vfio/cdx/main.c
+index 28dc8c825600..8aca3538293d 100644
+--- a/drivers/vfio/cdx/main.c
++++ b/drivers/vfio/cdx/main.c
+@@ -308,6 +308,7 @@ static const struct vfio_device_ops vfio_cdx_ops = {
+ 	.bind_iommufd	= vfio_iommufd_physical_bind,
+ 	.unbind_iommufd	= vfio_iommufd_physical_unbind,
+ 	.attach_ioas	= vfio_iommufd_physical_attach_ioas,
++	.detach_ioas	= vfio_iommufd_physical_detach_ioas,
+ };
+ 
+ static int vfio_cdx_probe(struct cdx_device *cdx_dev)
 
-@@ -674,6 +674,7 @@ void kvm_pmu_handle_event(struct kvm_vcpu *vcpu)
-        BUILD_BUG_ON(sizeof(bitmap) != sizeof(atomic64_t));
-        atomic64_andnot(*(s64 *)bitmap, &pmu->__reprogram_pmi);
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1.839.g22a8290db9-goog
 
-+       idx = srcu_read_lock(&vcpu->kvm->srcu);
-        kvm_for_each_pmc(pmu, pmc, bit, bitmap) {
-                /*
-                 * If reprogramming fails on a transient condition, e.g. due to
-@@ -686,6 +687,7 @@ void kvm_pmu_handle_event(struct kvm_vcpu *vcpu)
-                if (r == -EBUSY || r == -ENOMEM)
-                        set_bit(pmc->idx, pmu->reprogram_pmi);
-        }
-+       srcu_read_unlock(&vcpu->kvm->srcu, idx);
-
-        /*
-         * Release unused perf_events if the corresponding guest MSRs weren't
-
-> 
-> diff --git a/arch/x86/kvm/regs.c b/arch/x86/kvm/regs.c
-> index 3621f1a47d37..36e518df017b 100644
-> --- a/arch/x86/kvm/regs.c
-> +++ b/arch/x86/kvm/regs.c
-> @@ -577,7 +577,6 @@ static bool kvm_is_valid_sregs(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs)
->  static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
->  			      int *mmu_reset_needed, bool update_pdptrs)
->  {
-> -	int idx;
->  	struct desc_ptr dt;
-> 
->  	if (!kvm_is_valid_sregs(vcpu, sregs))
-> @@ -589,6 +588,8 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
->  	if (vcpu->arch.guest_state_protected)
->  		return 0;
-> 
-> +	guard(srcu)(&vcpu->kvm->srcu);
-> +
->  	dt.size = sregs->idt.limit;
->  	dt.address = sregs->idt.base;
->  	kvm_x86_call(set_idt)(vcpu, &dt);
-> @@ -611,13 +612,9 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
->  	*mmu_reset_needed |= kvm_read_cr4(vcpu) != sregs->cr4;
->  	kvm_x86_call(set_cr4)(vcpu, sregs->cr4);
-> 
-> -	if (update_pdptrs) {
-> -		idx = srcu_read_lock(&vcpu->kvm->srcu);
-> -		if (is_pae_paging(vcpu)) {
-> -			load_pdptrs(vcpu, kvm_read_cr3(vcpu));
-> -			*mmu_reset_needed = 1;
-> -		}
-> -		srcu_read_unlock(&vcpu->kvm->srcu, idx);
-> +	if (update_pdptrs && is_pae_paging(vcpu)) {
-> +		load_pdptrs(vcpu, kvm_read_cr3(vcpu));
-> +		*mmu_reset_needed = 1;
->  	}
-> 
->  	kvm_set_segment(vcpu, &sregs->cs, VCPU_SREG_CS);
-> 
