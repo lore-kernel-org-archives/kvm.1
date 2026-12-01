@@ -1,115 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163543;
-	b=ylavZOeO/t0T3PUe25kAAttrg33UD8jGitSsODf0EwhS0yaKmSyzVGKWcxfxQXSjDPep
-	 aZ8nWbGuVqCGQ4WFA9kMOyszaIGPBYMuzd66BpQ+6LJ0Ejcq20myZi74tBIij+Pi7Mr4u
-	 WgwrKnr6cH6MCfycVwm03pWg+Jco7TXZwxYnLntw6KdnAyZkV/XeqeUMrQsH0mD1nS5VL
-	 AjxlCOnUyiX+DobkQwXjsW0hv4VUyAFxYHoOvIlBCaWtxVAbUmmdF7PR8rEmUqgeKe7hA
-	 0N4eMNNRivPwQzBX35Lk0Bv/wI49CElElXaoc+P1R1tL6R1wKakwwfhGKPJKqUh4mWg==
+	t=1796166935;
+	b=Te6Ql2e2BPwqHpbaiHCVipMoJFM0vSZdxicyOWermAEBjOifrJ+WTnmAlMvCgszSFVMd
+	 LDiFP5+bbnkksAZCXFSLb9PcIe0GxyRWPJXOn83B0OsO9eroptG4xkFFeMkv4tbce+F7A
+	 8fKlv4MDqTAxmdU77ymfdZGeIedbB2EIJLXqX7sULVknb+Lk4BUGMkaeCv+ciIQGZ+n4B
+	 FYLswq9mtBscUigVaKus1TE46sUR67yzV9cyEcDnHwSTVxf6ZidKGPtIABoUMEEF+IeDe
+	 UYd1Dj1X8lAPFSZTVFzwpTJvqO2CyM8nTI4KkMqgCBP42QS20a9s9SdgDhQCk3foA5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163543;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:X-Mailer:
-	 X-Mutt-Fcc;
-	bh=UZ48MngefBJdWf0J8QKgc4p/60pjqTYdCLU+OvMSko8=;
-	b=qOYxkt1yr8g4zyGBoINPX7/KeO7CESvm5KR/myImbttNkGPFWreTpTbkRf80VV09RUtv
-	 DBK8q4wgY3BMOvc/L9H3bqtUe74YYgPge5qoMDlHGhAAXmLv7KecYXe5K0UPivY2ouf9j
-	 +VCUvxTQGyGoD/xuMPWFrk/mXpCCOHCGOFC0VTDwOuzQ/nqqFwO2q2NRIx+MVWrPJ6GQv
-	 CEHYdBJdkctIPrWKMXsIgJMByO+jxBlvGtbidQXHH+M6AHF9STHdEd7y7hOx4RXwuJsRd
-	 XElNxbe/fPWopzkRAV3GFEhzSPz2oHwomoz7qKM/pXQqLRtar0Ti2maj/99OJrI6HiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166935;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=QJB/Q3/HTolpM6xxxY9M0czfp9sR/17wiKxUasTUsYE=;
+	b=NIpXnSVB0MuyFa73VxRpxF2ZwzquHKtXbm2qBK6b9iMLRN3YgSsd2RlqPjk3Rt08F8rn
+	 Fckqkf6V3V53iaQxXoeS7mOB0hu01NdAAOu+Hx2T203adACVbfiCI0TZzzVztnZsofLRq
+	 wjFIa1He7Z3HB10ZxSA1tAxzOTCXzmth06j4Rhuqt6S/5rJz2c5tdMmj+a9jLEM/tVHic
+	 +W+SYm9qLoRH2+kCkt2WKjJqkX0tvk5OBdn9+YgSw8dYAtXPlXAAo7++xNVukje68gIRL
+	 4YEWYV3cdHCGvc9bZ0zGdazxHihKBg8kJrGyme57+qWFNCg3jN/UhcmPfjZwbwuag1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cMsjJOg6;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=P6AoQPIT;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE32606A31A
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 22:19:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE32606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vWMaiIWZ;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA73B606A31A;
+	Tue,  1 Dec 2026 23:15:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA73B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cMsjJOg6;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=P6AoQPIT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796163542;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=UZ48MngefBJdWf0J8QKgc4p/60pjqTYdCLU+OvMSko8=;
-	b=cMsjJOg6SsWAL4sEa6Jc4FX68R0cK/RZx2gysfoNqxqsmXMDKzjyb1Lq8soMuZeb17c3yu
-	HePy3SAQRDOjiIBfjzjMaOwEGCZEDzviki9gx3IFfLK8yMRYeOql92r/7ZDcF68mmCBofw
-	nVvdbn+C4sso29gIMkXxtPXpsdMwQdM=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-536-HDr5VeN_OvOHPtv9vbk6_g-1; Tue, 1 Dec 2026 22:19:00 +0000
-X-MC-Unique: HDr5VeN_OvOHPtv9vbk6_g-1
-X-Mimecast-MFC-AGG-ID: HDr5VeN_OvOHPtv9vbk6_g_1796163539
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bba856092dso48089475e9.1
-        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 14:18:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796163539; x=1796768339; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UZ48MngefBJdWf0J8QKgc4p/60pjqTYdCLU+OvMSko8=;
-        b=P6AoQPIT4D0C1orQRMMa4NGmcfZaEy1cK2XYRaL7wghhns2KlSsoN2X5zk5yTCqTGK
-         G6izGAAwNhhNRRyTuNs8hkzpr/OXf5eWQPjHjFLycS5ll6QqfE+DFs+7NCnppVlIv0XQ
-         KLZWX95q9rVKQKY5BC4qHUdv5nKm7oTIgJhR9bbkJqqAt7doWvI5spk12Ubtj18OgJOo
-         jnAv9e+Tln0Z3p9RSfZXqFRrpQrNZ5+wz4PeBM26Kblnzv5RdeagkFpx+Bk2ununyAD1
-         TntVAoHATuR1u/FWvAoEkN5J5L9LiMttTy3MXgTTSQC22UZQsJ95E6KSwiGF13i3iO0B
-         z0tg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796163539; x=1796768339;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UZ48MngefBJdWf0J8QKgc4p/60pjqTYdCLU+OvMSko8=;
-        b=otWIGtEFrFTPD1NyQazetVKcsSMl+USNd80123wZNLGofJ0k94NpU25hMnjNxMCSep
-         OtJDrGaFyCmw659s7uVqjbOUQ1SraQa7eeJQ98vR6jhvEszoZM5JPir+zkw4pLukovnL
-         5ZkqE2m5Pt6TMwS120sojWHvYE+6jnUlOA7yauBuazHfoNbysR/XW/E0optWHHBiCfcg
-         +vfMIMO7eX9DEYfv3y9fBDK5xD2/Cxp+4Wy19hbRRV11nTUysW8ZFwt6d01myxq8r1yE
-         A00VO352ceXpIp1CaD8KGAu9Mdh9PBgHce9I8KBI1Fcw2F8Xk9ix9be+7+ps3+Ls3A0F
-         kiAw==
-X-Forwarded-Encrypted: i=1; AL+hErFStm753r/dQtxCW6Xl6Npol68RrCSc5LDHEK9u3peRl5XO9oWhYsWeKMva8rnOK8GeU+g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/yDQN/4Ig7leUWKyh3H9MjOoD91q31pAZA+B7CtlDtL4aZ69Nm
-	DWhXVl6qMiyt8AmyZqZy0xw5x1pk6s4VpQCx0hsFbL5y4QzTKQJdWNiQPJCcOpXroX9zTgT3ciI
-	JfLZu44rszIp9aDvwz03SSzDYMoDKOB3EDzZWJvOkbdU72P0IDnJyDQ==
-X-Gm-Gg: AZFdTZcPDdh3eIx+A8Ckzg7zwICte9PbEojDV4/weNIaWj+iErrsGzs6FaOPc9SeaE6
-	EbDeuhyKLyQ3tsYkInpStmnCFl2luLvsPIoul7OEzWVX2cilnaW/sCqhP+n4e5q1qxBl3j5dJrx
-	VicGDnsYyGkZWlq8i0Q4gsdziSDDZaITL7Hdl1XwM2mVx2Mj/VaOgf9XakC8Q1LJVv7Qn9JcoIo
-	yhXZ2D+AGUIz3ydJ2B3HYFYx5V0gJdmgbvhEDZ1Py+MrH66Pi/0IPUztgjxMYSTRyBZyDvLpCKy
-	KKI7k1dms2Jni4yJQ5vJHrrQi33z4KniKLHYm2WGWb/B2/TozrwPd4hJ49pG+iefnkAwo1QBm6j
-	YcfGq2kGxtB/8kbnWSEW7ZI+trVGYc/GspfZXEBZM8w==
-X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr761271965e9.31.1796163538612;
-        Tue, 01 Dec 2026 14:18:58 -0800 (PST)
-X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr761271725e9.31.1796163538138;
-        Tue, 01 Dec 2026 14:18:58 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm73481653f8f.42.2026.12.01.14.18.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 14:18:56 -0800 (PST)
-Date: Tue, 1 Dec 2026 17:18:53 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org, Seohyeon Maeng <bioloidgp@gmail.com>,
-	minki@morningstarsec.dev, YanXin Li <fadouse@pm.me>,
-	Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, netdev@vger.kernel.org
-Subject: [PATCH] vhost: reject used ring batches larger than the ring
-Message-ID: <66327153423e98bd10778bac1f29c26ba633e02a.1796163071.git.mst@redhat.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vWMaiIWZ
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AEFD4176B;
+	Tue,  1 Dec 2026 15:15:29 -0800 (PST)
+Received: from [10.57.33.131] (unknown [10.57.33.131])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2A5EB3F632;
+	Tue,  1 Dec 2026 15:15:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796166932; bh=85YeWgsIffRHSqFW8KXRoJuvlfs51V7Cfvs4oo3/DSA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=vWMaiIWZRYCROpOfWhJWJgCtaN1uZeouNS0xkXPeqGXDBwqTraAWw/7wvenSxmvxr
+	 N5fyyaAaOWmEzxGM+WK0yow64VlTlmbTUMhHsP9u3sxA8dZbg2PTZnjzv3DZ6Vluca
+	 GjMEKB/DPiLnNxaGCmmgtUPR4mkoK5/z2auzS7fU=
+Message-ID: <54c43dbb-1f39-4bd9-986c-e4bfe71d118d@arm.com>
+Date: Tue, 1 Dec 2026 23:15:27 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -119,69 +53,273 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-X-Mailer: git-send-email 2.51.2.2891.g4157995a80.dirty
-X-Mutt-Fcc: =sent
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 07/11] KVM: arm64: CCA: Add Realm RTT mapping and
+ invalidation helpers
+Content-Language: en-GB
+To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>
+References: <20261130142534.219108-1-steven.price@arm.com>
+ <20261130142534.219108-8-steven.price@arm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261130142534.219108-8-steven.price@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-A compliant driver never has more than vq->num buffers in flight at
-once, so a batch accumulated before used->idx advances never exceeds
-vq->num.
+On 30/11/2026 14:25, Steven Price wrote:
+> Add the RMI RTT creation and unmap helpers needed by CCA Realm stage-2
+> memory operations. REC exit handling and guest requested RIPAS changes
+> follow in the vCPU series.
+> 
 
-Reject used count > vq->num in
-vhost_add_used_n()/vhost_add_used_n_in_order().
+minor nit :
+Can this patch come before the Destroy RTTs ? If so we could use
+kvm_realm_unmap_range_filter() directly from 
+kvm_realm_stage2_unmap_all() instead of looping through 
+kvm_stage2_unmap_range_filter()
 
-Cc: stable@vger.kernel.org
-Reported-by: Seohyeon Maeng <bioloidgp@gmail.com>
-Reported-by: minki@morningstarsec.dev
-Reported-by: YanXin Li <fadouse@pm.me>
-Fixes: e2b3b35eb989 ("vhost_net: batch used ring update in rx")
-Fixes: 4afb52c2af44 ("vhost_net: batch update used ring for datacopy TX")
-Fixes: bfcde6b64769 ("vhost: fix dirty logging for in-order used ring entries")
-Cc: Jason Wang <jasowangio@gmail.com>
-Cc: Eugenio Pérez <eperezma@redhat.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
----
- drivers/vhost/vhost.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index d1831f4e09981..a00151932e4e5 100644
---- a/drivers/vhost/vhost.c
-+++ b/drivers/vhost/vhost.c
-@@ -3181,6 +3181,7 @@ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
- {
- 	vring_used_elem_t __user *used;
- 	u16 old, new = vq->last_used_idx;
-+	unsigned int total = 0;
- 	int start, i;
- 
- 	if (!nheads)
-@@ -3189,6 +3190,12 @@ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
- 	start = vq->last_used_idx & (vq->num - 1);
- 
- 	for (i = 0; i < count; i++) {
-+		total += nheads[i];
-+		if (unlikely(total > vq->num)) {
-+			vq_err(vq, "Added %u > %u used heads\n",
-+			       total, vq->num);
-+			return -EINVAL;
-+		}
- 		if (vhost_put_used(vq, &heads[i], start, 1)) {
- 			vq_err(vq, "Failed to write used");
- 			return -EFAULT;
-@@ -3245,6 +3252,11 @@ int vhost_add_used_n(struct vhost_virtqueue *vq, struct vring_used_elem *heads,
- 	bool in_order = vhost_has_feature(vq, VIRTIO_F_IN_ORDER);
- 	int r;
- 
-+	if (unlikely(count > vq->num)) {
-+		vq_err(vq, "Added %u > %u used entries\n", count, vq->num);
-+		return -EINVAL;
-+	}
-+
- 	if (!in_order || !nheads)
- 		r = vhost_add_used_n_ooo(vq, heads, count);
- 	else
--- 
-MST
+
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> 
+> ---
+> Changes since v4:
+> - Drop RTT folding during unmap.
+> - Avoid cache topups during shared unmap; use atomic RTT splits and
+>    fall back to unmapping the whole block if a split fails.
+> 
+> Changes since v3:
+> - Use the VTCR-derived Realm start level for RTT operations.
+> 
+> Changes since v2:
+> - Use a local MMU cache during notifier invalidation, handle
+>    failed RTT splits, and validate RMI levels and cache state.
+> 
+> Changes since v1:
+> - Rework RTT creation and folding around missing or existing RTTs.
+>    Use a shared RMI block-size helper and handle alignment, partial
+>    progress and errors in range operations.
+> ---
+>   arch/arm64/include/asm/kvm_rmi.h |   8 +
+>   arch/arm64/kvm/rmi.c             | 312 +++++++++++++++++++++++++++++++
+>   drivers/firmware/arm_rmm/rmi.c   |  10 -
+>   include/linux/arm-rmi-cmds.h     |   8 +
+>   4 files changed, 328 insertions(+), 10 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
+> index ec6b06ffc28b..d23ec620195b 100644
+> --- a/arch/arm64/include/asm/kvm_rmi.h
+> +++ b/arch/arm64/include/asm/kvm_rmi.h
+> @@ -82,4 +82,12 @@ int kvm_init_realm(struct kvm *kvm);
+>   void kvm_destroy_realm(struct kvm *kvm);
+>   void kvm_realm_unmap_stage2_all(struct kvm *kvm);
+>   
+> +enum kvm_gfn_range_filter;
+> +
+> +void kvm_realm_unmap_range_filter(struct kvm *kvm,
+> +				  unsigned long ipa,
+> +				  unsigned long size,
+> +				  bool may_block,
+> +				  enum kvm_gfn_range_filter attr_filter);
+> +
+>   #endif /* __ASM_KVM_RMI_H */
+> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+> index 140c7f9ab2c2..4690df0a5d29 100644
+> --- a/arch/arm64/kvm/rmi.c
+> +++ b/arch/arm64/kvm/rmi.c
+> @@ -16,6 +16,76 @@ u32 kvm_rmm_ipa_limit(void)
+>   	return u64_get_bits(rmi_feat_reg(0), RMI_FEATURE_REGISTER_0_S2SZ);
+>   }
+>   
+> +static int find_map_level(struct realm *realm,
+> +			  unsigned long start,
+> +			  unsigned long end)
+> +{
+> +	int start_level = realm->start_level;
+> +	int level = KVM_PGTABLE_LAST_LEVEL;
+> +
+> +	while (level > start_level) {
+> +		unsigned long map_size = kvm_granule_size(level - 1);
+> +
+> +		if (!IS_ALIGNED(start, map_size) ||
+> +		    (start + map_size) > end)
+> +			break;
+> +
+> +		level--;
+> +	}
+> +
+> +	return level;
+> +}
+> +
+> +static int undelegate_range_desc(unsigned long desc)
+> +{
+> +	unsigned long size = rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(desc));
+> +	unsigned long count = RMI_ADDR_RANGE_COUNT(desc);
+> +	unsigned long addr = RMI_ADDR_RANGE_ADDR(desc);
+> +	unsigned long state = RMI_ADDR_RANGE_STATE(desc);
+> +
+> +	if (state == RMI_OP_MEM_UNDELEGATED)
+> +		return 0;
+> +
+> +	if (size * count == 0)
+> +		return 0;
+> +
+> +	return rmi_undelegate_range(addr, size * count);
+> +}
+> +
+> +static phys_addr_t alloc_delegated_granule(struct kvm_mmu_memory_cache *mc)
+> +{
+> +	phys_addr_t phys;
+> +	void *virt;
+> +
+> +	if (mc && kvm_mmu_memory_cache_nr_free_objects(mc)) {
+> +		virt = kvm_mmu_memory_cache_alloc(mc);
+> +	} else {
+> +		virt = (void *)__get_free_page(GFP_ATOMIC | __GFP_ZERO |
+> +					       __GFP_ACCOUNT);
+> +	}
+> +
+> +	if (!virt)
+> +		return PHYS_ADDR_MAX;
+> +
+> +	phys = virt_to_phys(virt);
+> +	if (rmi_delegate_page(phys)) {
+> +		free_page((unsigned long)virt);
+> +		return PHYS_ADDR_MAX;
+> +	}
+> +
+> +	return phys;
+> +}
+> +
+> +static phys_addr_t alloc_rtt(struct kvm_mmu_memory_cache *mc)
+> +{
+> +	phys_addr_t phys = alloc_delegated_granule(mc);
+> +
+> +	if (phys != PHYS_ADDR_MAX)
+> +		kvm_account_pgtable_pages(phys_to_virt(phys), 1);
+> +
+> +	return phys;
+> +}
+> +
+>   static void free_rtt(phys_addr_t phys)
+>   {
+>   	kvm_account_pgtable_pages(phys_to_virt(phys), -1);
+> @@ -23,6 +93,15 @@ static void free_rtt(phys_addr_t phys)
+>   		kvm_account_pgtable_pages(phys_to_virt(phys), 1);
+>   }
+>   
+> +static long realm_rtt_create(struct realm *realm,
+> +			     unsigned long addr,
+> +			     int level,
+> +			     phys_addr_t phys)
+> +{
+> +	addr = ALIGN_DOWN(addr, kvm_granule_size(level - 1));
+> +	return rmi_rtt_create(realm->rd_phys, phys, addr, level);
+> +}
+> +
+>   /*
+>    * realm_rtt_destroy - Destroy an RTT at @level for @addr.
+>    *
+> @@ -47,6 +126,47 @@ static long realm_rtt_destroy(struct realm *realm, unsigned long addr,
+>   	return ret;
+>   }
+>   
+> +static int realm_create_rtt_levels(struct realm *realm,
+> +				   unsigned long ipa,
+> +				   int level,
+> +				   int max_level,
+> +				   struct kvm_mmu_memory_cache *mc)
+> +{
+> +	long ret = 0;
+> +	phys_addr_t rtt = PHYS_ADDR_MAX;
+> +
+> +	while (level++ < max_level) {
+> +		if (rtt == PHYS_ADDR_MAX)
+> +			rtt = alloc_rtt(mc);
+> +		if (rtt == PHYS_ADDR_MAX)
+> +			return -ENOMEM;
+> +
+> +		ret = realm_rtt_create(realm, ipa, level, rtt);
+> +		if (ret < 0)
+> +			break;
+> +
+> +		if (RMI_RESULT_STATUS(ret) == RMI_ERROR_RTT &&
+> +		    RMI_RESULT_DATA_LEVEL(ret) == level - 1) {
+> +			/* The RTT already exists, reuse the granule at the next level. */
+> +			ret = 0;
+> +			continue;
+> +		}
+> +
+> +		if (ret) {
+> +			WARN(1, "Failed to create RTT at level %d: %ld\n",
+> +			     level, ret);
+> +			ret = -ENXIO;
+> +			break;
+> +		}
+> +		rtt = PHYS_ADDR_MAX;
+> +	}
+> +
+> +	if (rtt != PHYS_ADDR_MAX)
+> +		free_rtt(rtt);
+> +
+> +	return ret;
+> +}
+> +
+>   static int realm_destroy_rtt_level(struct realm *realm, int level,
+>   				   unsigned long start, unsigned long end)
+>   {
+> @@ -166,6 +286,198 @@ void kvm_realm_unmap_stage2_all(struct kvm *kvm)
+>   	realm->stage2_unmapped = true;
+>   }
+>   
+> +static bool realm_unmap_cache_topup(struct kvm *kvm,
+> +				    struct kvm_mmu_memory_cache *mc, int needed)
+> +{
+> +	int ret;
+> +
+> +	if (kvm_mmu_memory_cache_nr_free_objects(mc) >= needed)
+> +		return false;
+> +
+> +	lockdep_assert_held_write(&kvm->mmu_lock);
+> +	write_unlock(&kvm->mmu_lock);
+> +	ret = __kvm_mmu_topup_memory_cache(mc, KVM_PGTABLE_LAST_LEVEL, needed);
+> +	write_lock(&kvm->mmu_lock);
+> +
+> +	return !ret;
+> +}
+
+...
+
+> +
+> +void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
+> +				  unsigned long size, bool may_block,
+> +				  enum kvm_gfn_range_filter attr_filter)
+> +{
+> +	/*
+> +	 * MMU notifier callbacks only invalidate shared mappings, which can
+> +	 * fall back to unmapping a larger block if an atomic split fails.
+> +	 * Private invalidation uses a local cache instead of the eager split
+> +	 * cache protected by slots_lock.
+> +	 */
+> +	struct kvm_mmu_memory_cache cache = { .gfp_zero = __GFP_ZERO };
+
+Is it better to keep a cache in struct realm that can be used here
+instead of the local cache ? That could be reused for RMI_POPULATE
+and even SET_RIPAS.
+
+
+Suzuki
