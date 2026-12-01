@@ -1,117 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132055;
-	b=TI68BCSK4tBwreWiDjvtFLEa18MHLEOttjscCQJC5ctvSVMj9ZLKLRLHIskLZY8G6B1b
-	 NYnffkjCLwSd+qJAVrQEjiMaiSkuEVn2GdKOmyQXgB+PYPRLOAUUKiIkx39NxTuvhpRST
-	 0KGkV92BUyWTPze/A1pBxUyRCGYg1WCfGM8/G5wAIndTeanRd7wcQzoSoCjkbVQjz5360
-	 EolGRJN2aSwOl5LxzBbAq3+uaZaKuoaXcP6dRxH6L82LVMKufVuOakdGd+oNiXPJO0fVb
-	 mnsGuWiqObKF3U1SRTsQ40WbpxQQv/Pw2ncoUHjI48HlZyknOqrgNHGUavOWlMVKzyQ==
+	t=1796135558;
+	b=JzyTlWg7sMaTF6vIh6sEwsB6pUHkVjxu7EIAUND7R9NVJxQGmcVVZtQCWIwcUVLk+r78
+	 VO29pgRPMJmMThAxxsdOdizhzmXUcbYvteK8q1QyhwUIi4HiH6xAVu9pefnhmdGE0am6A
+	 XdqO1OcoBlLs4/I4PYKq+anYpA5inIzg9eOQpVKJHzfKepI39YRJ9K/VuscwI3wUoxn+e
+	 QOn/MP6GmzI0Y15vQxPMlU0HVY3t3ZIQBc7Sx5R+8isbnsrLLDf6Sn1awcuoq6VLoiYKV
+	 AeuQEfp9rXrCnGmzIZ9JflVOyDSXJ4Aqet+W687vYY0WiWcyMD2HgV3ta7Xtj+Rai7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135558;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Gb+GlhsqgT0L95+7y93unAx9DaB8iQ3xxO8JErluKpc=;
-	b=i2ISKhRV+O/7lOwCf6SYoPeYcJLKtzpyfr7ppuRl8xoNKxQk5i0MraFuvqTL/HAvzECl
-	 ECUu7vlbmlGTFPpDXJWAtWH81Bj2RqOc9bRUdyYt5Y5WaJ89oPeLcNwhlZfRjnFszbAa0
-	 bcd3FWnxgTT8mmD/oa2znmexU/6oULbAgXMEgMc4YXXMTgjaxji9s7hrIL7cPSroMgGbx
-	 cB2HKf8YKSis/ZkNaZ/+7tCn3b4fsKQ7O/Xsc4JOyWMTbFDRyXR08YTiKzPI4Bg2CDcfG
-	 rYEGa37q9pY52s8J+jMltf7ILMAi8nDJAABc4kfhR2fiviZ7y9HH3Qv2IUxdOb23GqQ==
+	bh=S9rNK6jfhU++ocz1Fus606Gf0mM8OvONxZWXaaSENoc=;
+	b=1TpIGqkSavyrf7zz6pKuoCa1xFdrt64wOQD8GupRp5hWmhswc6JvoNXsrDtfsscbbRSo
+	 gKydHyhYQeTQL8SOa+FbMNM+a4GRmb6YM1grJ9bkUYDMIuNxRrkIPTxKUaWdZGZde+s6a
+	 SdYBxVTNbDK1DPhjHwmqUcIqWjHG627YXKVwUhDhmVs89FvxmzX6cZvKJGujqUNqxWb/y
+	 eSDI2sFO7LdqlZ2GyG8YBxfnUM508Kl66HXyOakJvCWpObOP8H2lM+fTeQ3qW45cdkbxF
+	 q5Mm7Fa/mHHbihi6Yc1Kb3VVAqeT/Q9G7JYWZPgMVMwDLG+fYuq0sExFUYx2mkEMoQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=XTHPOKHM;
-	arc=none smtp.remote-ip=209.85.219.44
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=kFl0azkp;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE734606A32D
-	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 13:34:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE734606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54971606A322
+	for <kvm@vger.kernel.org>; Tue,  1 Dec 2026 14:32:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54971606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=XTHPOKHM
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-9213eb1f3a7so101712276d6.0
-        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 05:34:14 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=kFl0azkp
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so88200055e9.3
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 06:32:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796132054; x=1796736854; darn=vger.kernel.org;
+        d=resnulli.us; s=google; t=1796135555; x=1796740355; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Gb+GlhsqgT0L95+7y93unAx9DaB8iQ3xxO8JErluKpc=;
-        b=XTHPOKHMwqUtLyhnz9UTSbISkZu/w3vhuZXdQ2UiUAQIyeEpEWRkby4mdH0xLWKFi/
-         j+L0MYL2CgZjzlw+ipRAtkL1+zZiWpnjIR1JTWumw4gAO/gU0aHf9fGQtitIUAzjvcVd
-         szEpjIw8reDjDQ6CKwCWEmQRwox6GKi7qefTT6O4tPZ3Wc5jTUYDrSGhxS70MEwONDRu
-         26ND8LRnTgwHTuVrUJujAy453517m46z2a6aC9TEU/3TPDLMdtcKIu739qGIzvmUICLj
-         9s4oBIb8XVWS2DXJXapTv7JOk8RUUY8U2XzG4ck+uD+ob+fShruI/NiOlBxkXzlNMEui
-         xvTA==
+        bh=S9rNK6jfhU++ocz1Fus606Gf0mM8OvONxZWXaaSENoc=;
+        b=kFl0azkpWHdDt3/BGLLaJuU9S78nMrXSpOY7Y9gg3rTk/PG943O8Rv0ECfvOhleQ4D
+         Z1vbi46Hcl011oB+Pmt1/EKmz6wOJm4u9YVUkSpbF7xtGI4WGMzNFT++dUDKfQEBHQwE
+         39vp8ZX//kZ75cF4+yieitfBpeUVbQGN6TczHVTKWWLmUZIqb70gq/cqTpCHtNDgkbFs
+         G2Mj74q8N2Sd1CAbNocEKwDPQgDkXM0M4Qu8U2x/PcviVPEWUNYBF5eyl0ssxVyBrGYI
+         Odq/WYTDOneDtpa5nwPglV67eBDg/OHk5gIvJd1ehfDD0al52YQmYig+jtj0EXx1NnIg
+         A10Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796132054; x=1796736854;
+        d=1e100.net; s=20260707; t=1796135555; x=1796740355;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Gb+GlhsqgT0L95+7y93unAx9DaB8iQ3xxO8JErluKpc=;
-        b=VR8q1K9TtYk4RhIB1FYIGQkfj5itvbdKwKY7r+lX6c1O5NerspvjCZy+CxG7qONoMp
-         v3jO8IXh9/clwrsVqsK6VmY1PC+HVnnye14S2lGItQlmlXa512l77tlsSF3wXo1acMTY
-         QtVOVz2rbld67QIwQotqFjE2PedFDgLx6e/bickCev0ijFwNG7q6XCLYTq5fQtEDnQLc
-         EPBX8B8MUEf/npMts3lHG2hjBN1pIPicFjQf18xQ3g0z0lBnBUMcF2p88gdhs+h9Qims
-         6e3Vm9MZu4Q0agp+w5EwPoYbCtvXT3pSBpEnyqxV7GHPLKCowO1UTPtG8JBzOoBHjl0E
-         TSng==
-X-Forwarded-Encrypted: i=1; AL+hErHVRDDySjaL/Y5sgFAoY7bNhGWyHixpEBluAijPjDBvN3V9lnLIaboyoJLYpz9AI3iRVI8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Rspthj1rHSTObn6oUBTA1+lwqQJax+aLaLGBLBWLOi4y55M3S
-	GnT1StjMIm4Fv5kYRGtrEwGWupXOrVzHJFRdp4HGQRzRLfZ4m/1MGsgO5aDpsSBVaSM=
-X-Gm-Gg: AZFdTZdgERL1VPujPq8KmOnyznsTn9e5KjECy5lIVoyzKtcaz/QtYpAkMoXUoGKr0UQ
-	GaIHt3EoImgyEuSHnn0oqJEpxE6juM0406f6/d09jxwDkFgssO9rxzRr40EKGNh3IFuRmdgtWRk
-	BUxv0rz2NMIUdb63nV/cr/qa0afxFrcgnbOaZcae/h4vUvmm1a0edvKFyEzfFSVkIj4fC/JIfwM
-	DmtyBskGYSZ6hZCVh3+Fnzllqe4lk9GoM1Mkd5MazP8Q611stSesd/C9cxlJrMqfrN24unK9HaH
-	SbVxhkye5KHCwoe/eje7Fc2yrcJEOBJLmynDSD54TDM4pZxiwHPpWFXAIlMtPxmJoKdReK7xhK+
-	1R2czzMoWeqMo84hyeoBJUYSHhklmpy0fY6Qfz8XkgYKH7V7Dsjj+vtvadEXOAcqpgV1ASivVcV
-	Rqb8lOjHA0GMjAjXhXYtxcj8dehlDIwKucJheBiZHr1q9UzEdhsuAiZzyQ0c+MhyPXWyS7t3oyr
-	n1U6EFu5YBvYOOvecmFxewW/vAuR00P9Wwg7QWzgcETwZc0upgcm5/7pgADXJCC2IFN0UPmP2tA
-	oEG8oQ==
-X-Received: by 2002:a05:6214:8616:b0:921:1ac1:34e4 with SMTP id 6a1803df08f44-92134aefa1amr694628096d6.27.1796132053820;
-        Tue, 01 Dec 2026 05:34:13 -0800 (PST)
-Received: from ziepe.ca ([142.177.118.84])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349f8c34sm325769616d6.32.2026.12.01.05.34.13
+        bh=S9rNK6jfhU++ocz1Fus606Gf0mM8OvONxZWXaaSENoc=;
+        b=14TmTFQMguKuvyCwtk8rxhXxkSMSBSeQb8eFCweHU68oYWJxCwGuHp2vjDaTOCT6Sn
+         YsZFdfJNOzRuMyEeZuIUNqC0uhgV2D5w4VVsoPSpsdaaCUAJhG8x9CbIuIUuZl0KGsU9
+         4OBkJ/qJifgtC32bW6XKw+8u5i4Wxt100SIsXEnbsRDR+uxvUJAsXqtZiOHy5GqNvnJa
+         qt/kz83jnkttVxmyqJxkaI7aKoLkGT+PRqn2YFrXYZgjlzUlLKMtvL1ttR25RwPcCDca
+         ICOCpEZWbNiBuuNBdqn94u1GUrU3Ikgb2JTqFUjiqxlqIroZeTZVCH3dMZYctduHK8YE
+         5KFA==
+X-Forwarded-Encrypted: i=1; AL+hErEf/hn1oBZ9HWIvB41rBxw6KKv6FpwGun7MJXsEryAxNTrWlNz3VbvVkctYBNlNtRxW6A0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/sVz0whAJcNb3LJvmdJ8VtzDATcIjdVynnuLd6EcUqpehqDf9Q
+	/rvIQn1MUWiB6fmbvZEcMp2QbQtvg9sbBZN5/EFv7ml9wet7LRHgQtbkWhbKpJPbpBY=
+X-Gm-Gg: AZFdTZdyUtbv7F5FDlMvKljXzEMl+wjTf+uRaqkBYskWdec5HmwYJdL3u4JbwKbOaiG
+	Qrjx8tx0e0xsCuleY3p9g/sEv3H0gh6WCOO1Egc/lvwh2dENkapf81Idrzn0vEP3pVaeca1B+So
+	G7FzXFzLexFK9NcQX3UbsxxVG+Xvwc7wiNEXgE62jzFNVF/glr/3vRLo1n0b/mPD44zcMYN2Ijo
+	9xCy0nDaB1P9DL+na73jMrxadTcH7Bbidju7ZcM+wl/UZooPliCyc5xtIeS6d9cqFKlpYuFe7c1
+	aqb+QDliC8YSaoj7PtgOfonkXn4HWHmlJX8pOtZAbo1YV3hQXHEG5I0787keQP7iITR2fXAESxt
+	Tn9yQ37zyX8RuRYJYlr9NAI1b5mhBRZDOQsTZS55f5UKP7odEw4qr24e8krfiAFQFlL4xxfARYI
+	Z0hU1bloqDjl1sg57Rb37cz55ndDviJRWnIiAz6qnHlTKVxVBclYNHMaRTlVUFADuHkCw5LT9ty
+	DUdaKyRwIWwJPpr1CDisM7XabRkXVtLSl/ageCKxRiNPrAi7lVHQonq4rcjPc4Gjk/3d79ZFJ2S
+	M5xLaEFNfALZ2C0Z2vZAk8wR5/XBPBtGjbRV
+X-Received: by 2002:a05:600c:5303:b0:4a2:1655:87db with SMTP id 5b1f17b1804b1-4bb88785d2fmr718370235e9.0.1796135554938;
+        Tue, 01 Dec 2026 06:32:34 -0800 (PST)
+Received: from localhost ([128.77.52.125])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1080146545e9.12.2026.12.01.06.32.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:34:13 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xYNzo-00000000ogh-3PxO;
-	Tue, 01 Dec 2026 09:34:12 -0400
-Date: Tue, 1 Dec 2026 09:34:12 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
-	Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
-	kvm@vger.kernel.org, patches@lists.linux.dev
-Subject: Re: [PATCH v1 02/10] coco: tsm: Register the TSM class before device
- drivers
-Message-ID: <20261201133412.GF1856591@ziepe.ca>
-References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
- <20261123083337.2731019-3-aneesh.kumar@kernel.org>
- <20261123152903.GG179082@ziepe.ca>
- <9f92f7ed-5198-45aa-9cef-515ccbf98398@amd.com>
- <20261124170754.GB114530@ziepe.ca>
- <17ee3598-9cc3-45d8-b068-31fafa06268a@amd.com>
- <20261125141722.GB246011@ziepe.ca>
- <976a20b1-9e40-4cff-ba70-5c58c98a340d@amd.com>
+        Tue, 01 Dec 2026 06:32:34 -0800 (PST)
+Date: Tue, 1 Dec 2026 15:32:29 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Alexey Kardashevskiy <aik@amd.com>, 
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Kiryl Shutsemau <kas@kernel.org>, kvm@vger.kernel.org, linux-coco@lists.linux.dev, 
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, Lukas Wunner <lukas@wunner.de>, 
+	Ingo Molnar <mingo@redhat.com>, Randy Dunlap <rdunlap@infradead.org>, 
+	Rick Edgecombe <rick.p.edgecombe@intel.com>, Shuah Khan <shuah@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, x86@kernel.org, 
+	patches@lists.linux.dev, Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: Re: [PATCH tsm 0/4] Start building drivers/attestation
+Message-ID: <aw7YA_dPuqaGKRRS@FV6GYCPJ69>
+References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -123,14 +105,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <976a20b1-9e40-4cff-ba70-5c58c98a340d@amd.com>
+In-Reply-To: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
 
-On Tue, Dec 01, 2026 at 12:45:37PM +1100, Alexey Kardashevskiy wrote:
+Tue, Dec 01, 2026 at 01:52:20AM +0100, jgg@nvidia.com wrote:
+>Move tsm_report and tsm_mr, along with all their drivers, into
+>drivers/attestation. There are no functional changes, but some modules
+>are renamed to consistent attestation_* names.
+>
+>This largely just moves drivers/virt/coco/* stuff to drivers/attestation
+>and makes some adjustments to have per-arch subdirectories to hold all the
+>stuff. virt/coco was OK when this was only going to be used inside
+>confidential VMs, but with the new coming needs for bare metal and host
+>support under the same umbrella it isn't a good place to build an entire
+>subsystem.
+>
+>The attestation subsystem is intended to support drivers for all Roots of
+>Trust (ROTs), both local to the CPU and on-device ROTs accessed through
+>SPDM. A well-known example of a ROT is a Trusted Platform Module, though
+>many different specifications for much simpler ROTs now exist.
+>
+>The existing drivers are all for the ROTs integrated into confidential
+>VMs. AMD, Intel and ARM each have an attestation ROT linked to their
+>respective implementations.
+>
+>A following set of drivers, like ARM FIRME, will start to bring in non-TPM
+>ROTs on bare metal systems. The kernel SPDM implementation will also live
+>here and use the upcoming enhanced uAPI.
+>
+>Eventually we hope to provide a kernel multiplexer so that in-kernel
+>users, like IMA, can access any attestation measurement register instead
+>of being hardwired to use only the TPM.
+>
+>Several reorganization and cleanup passes will be needed after this to
+>turn it into a well-formed subsystem.
 
-> PCI_TSM is built in (drivers/pci/tsm.c) and is using the
-> drivers/virt/coco/tsm-core.c's exports (in C terms, these are not
-> even EXPORT_SYMBOL_GPL) - tsm_get, tsm_trylock_registration.
+Looks fine to me overall. Thanks!
 
-Yuk. I think this will need a look too :(
-
-Jason
+set-
+Reviewed-by: Jiri Pirko <jiri@nvidia.com>
