@@ -1,86 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214332;
-	b=sXKQkMnl5FaSfUWdBK3mh4fZ2FZyxG+qEs/udOHnMZ5uIli3fq78Q4UG+lXw7F+qqiiQ
-	 esARx+gSk5PP9RS+2VEMRCZAa46vieqKAt8E5cfRyILT31zk7bHugLbX3df/10wD8ju+p
-	 ujFm/1nkbehN+0t7l2rMBFj+ytFLm0kvZ039SMf/DC828DmVlFBN83GrcUSlh9w/tBlX4
-	 PM+K5C0iyW5/Jy1LbXzsaw73aXiKWPWLhxrDJkUudKwrZfJa8wuSga0+zkJF5M1mjqJr8
-	 Ma/CEsHXFalbRNrgmrHEBOZ5HmCX5c1FATFwLUM0ycbXpA6cNXdz6XFuTbRtwIlXzrg==
+	t=1796214339;
+	b=UzF2AEifMYsBtjD0/oGKxKajGrFN4Rzhu4Kqqsr+EYBm7ezlPPqsN5pPlwSpBOdl5XLJ
+	 nQUE5n3yRYXsIxoGP0xBJ+JaO3hJgQTQosQAf95n1Bp8KVGDoUIY3mpmtFtqKN21TR+HS
+	 EdS0Z8fEQHT8c0A1rJhZ2cihyDNLybiWVf9A0vO9A1YFUggry0VlNT6cEqvxHkEsUYEJ3
+	 KBx27Y/06vaV7Fe/U1SbTyCoDtGxdg8Jf9xFlNpTYJJeCZaMkFLng29GEu1l54kQyt/mJ
+	 RKB2BDMgZ9hRhUCPws0UXTFcW/seDk67AeqnhjQpJiAV/7k1DqcbQPKAPeLpz0MtF0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214339;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=nc9i/r+bVR3LpvHQIkuzRBrOcCGZxao9ik2mxeJKP2E=;
-	b=RaP1b/8EWpN+BANqj7fqQBsUQegTPmUOo8hIS3feJSOnpYHnDtC9A6midMqrSSelEm5/
-	 INCVEb+V8Ax176x6MVCX1XtNyCiF1z55rmjC/GoghJX6RjFnafBsmBNEV4yoZ/BJuuCRZ
-	 smGvE9h9v6RxV5L37GTAXCPh6NObjcM6Dj8DSYqZjWnm8fpDTfaZh1UJYRDyWl7IRmZLe
-	 zBBZyXewGmB+7moLv4Z1BjvLmpqTJyfpLIeaJ9qpEobcugrImMYqzX8ZbWp5H7QPyrjgl
-	 6a3p+zNSQvvhHhHAT3CTBUkVK3NxYLJq/03NijyqhDryBat1DAsHCG2hMZfYbIPrzbA==
+	bh=gWFu8KEjjJDvs7QrureyFnca67UFr/J5qbg/rrmQRLo=;
+	b=v+aj8uL7PPu7C+ymsBn+3s4T6RolIANjMBNnYHujbVXzLSPe4Tr971URzdQv5L8vWq+G
+	 nZGpVtItlPhRAHQx2F5kb4xQKScbQpGyPl8NBQQdl8calzaPgJV6eZeRVZ8b4y0jqAWeI
+	 6Tx+53igbynluBHDTmTlZ3BF2NJ0fDu3UHQCvC7SOCvy/BHoykh4Fea0Fx0i34voxiRFr
+	 SZC9vA3SnDZEuquSFp0qFtklD28+p/cYL3MFKLerhsnIeIFnwZk6vDy8hAEgkeLRnRR0j
+	 JUT5yvc7JtsrBb5aqaF94Qy5tLS21FJ8u3sG5vWvRL60nghV+VK1yPr0QEV9FwnpZeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HpenEtrm;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dYKUx2eK;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52EE4606A31A;
-	Wed,  2 Dec 2026 12:25:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52EE4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC0F606A329;
+	Wed,  2 Dec 2026 12:25:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC0F606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HpenEtrm
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AMTYK381767;
-	Wed, 2 Dec 2026 12:25:18 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dYKUx2eK
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AMKkj2795343;
+	Wed, 2 Dec 2026 12:25:22 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=nc9i/r+bVR3LpvHQIkuzRBrOcCGZxao9ik2mxeJKP
-	2E=; b=HpenEtrmVz8kJ5A3ePntmRxpxuAbfsYF7Jmnb0+37mdpOyqCBnCu+Ul5U
-	Mt5KJY3mR8QRifaaeFYdZLIMVl7ppBwavB0fk3qmhIp4WpPyy3tYShQuovnnqh0V
-	9sO+vs92g7B8frig/qkdHTMHAxPlrKq7hhMuVvRtj9z1vs3fOA1b/wmsbKnOguwt
-	ZA/oavgjhePcdhmwK5IaH9QwzgUSUt69jeXcAZs07D+V2oMhdYAG3p1U+rRhEj+k
-	ygTUIxRyBWzRNusu9nQWp5iHqvvpTq4aDEpF/OJuk2lfIBmdifS9XrzKtLsB3ETV
-	zFvAAvMciNEoC7kRDkEGhhTEBa96g==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf41rxq-1
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=gWFu8KEjjJDvs7Qru
+	reyFnca67UFr/J5qbg/rrmQRLo=; b=dYKUx2eKVCxBwLusFUkVsXbke63Aq5WFf
+	GOYD3oM37Jit+BDo3t7/hk//eCCIgv6lwt3GTo4nXesqbRy6Fl1qlNrDoY6uhCA7
+	qTWTvy+siQbwWwWc61WS+fk+57M27gYhH1yEC+CVEd3QKycGtusPkGCdsTVk45Ox
+	5aRHpfpkuP4ybok/6QlxHFuLg3vwUoVWZcRIi7EuNOkCxt7HrSMaZfnBbG91RJ71
+	c50t0ogLStaMQ2QS2EVrmhFZd79QQrGOQ867Si7AAu0bg+ERKNl3gF7u9dFL6xOC
+	UyAqcjI5IlIRoV9kI/+d8lx3xl0cVb4oLYEPPRf0eSkOc9EWg6qhg==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt9pan-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 12:25:17 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BVFHj4173537;
-	Wed, 2 Dec 2026 12:25:16 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j9u5fw663-1
+	Wed, 02 Dec 2026 12:25:22 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Bb27d1627082;
+	Wed, 2 Dec 2026 12:25:21 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq3y1f-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 12:25:16 +0000 (GMT)
+	Wed, 02 Dec 2026 12:25:21 +0000 (GMT)
 Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2CPFKS18154232
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2CPKuk18612854
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 12:25:15 GMT
+	Wed, 2 Dec 2026 12:25:20 GMT
 Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id AE36058055;
-	Wed,  2 Dec 2026 12:25:15 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 42FEF5803F;
+	Wed,  2 Dec 2026 12:25:20 +0000 (GMT)
 Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9EE0D5803F;
-	Wed,  2 Dec 2026 12:25:13 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 7434658054;
+	Wed,  2 Dec 2026 12:25:18 +0000 (GMT)
 Received: from li-7897874c-2179-11b2-a85c-c322b68a81ac.ibm.com.com (unknown [9.111.87.152])
 	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 12:25:13 +0000 (GMT)
+	Wed,  2 Dec 2026 12:25:18 +0000 (GMT)
 From: Janosch Frank <frankja@linux.ibm.com>
 To: pbonzini@redhat.com
 Cc: kvm@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
         borntraeger@linux.ibm.com, cohuck@redhat.com,
-        linux-s390@vger.kernel.org, imbrenda@linux.ibm.com
-Subject: [GIT PULL 0/4] KVM: s390: Third round of fixes for 7.4
-Date: Wed,  2 Dec 2026 13:14:06 +0100
-Message-ID: <20261202122437.289764-1-frankja@linux.ibm.com>
+        linux-s390@vger.kernel.org, imbrenda@linux.ibm.com,
+        Gautam Gala <ggala@linux.ibm.com>
+Subject: [GIT PULL 2/4] KVM: s390: vsie: Do not overwrite guest 3 state on early validity icpt
+Date: Wed,  2 Dec 2026 13:14:08 +0100
+Message-ID: <20261202122437.289764-3-frankja@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202122437.289764-1-frankja@linux.ibm.com>
+References: <20261202122437.289764-1-frankja@linux.ibm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -92,78 +96,147 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfX389Llr5bse2w
- fCQCseTh0hPdsp276CeL1SQ6kU1isbcbtxoRynECh95HWsakbCxpns25NHcDR1Wtb7LOFoQE6qe
- DukKiwURl3fJy2CL1rT3/t3pD6PMfM4=
-X-Proofpoint-ORIG-GUID: kOTCVHsBJjoAdhhprO_CMIU31RwHiH3a
-X-Proofpoint-GUID: kOTCVHsBJjoAdhhprO_CMIU31RwHiH3a
-X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b100e2d cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Proofpoint-ORIG-GUID: IKb2kKHMa3iKFT7J7ppUCLpXCOWh6jWY
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfX62VQGKatQfQj
+ Tv1IFureh5TeS67AzCaNNKPG65U1ePRVuX3MSQ7ayJwGGDAAZWeKp34Z5LBPEBkoTjN1PV3h0iu
+ yCaqq5VgVXOBmWUBSGoZznDIQOOLRp3Yua5BT3rFTC8nbOIDNRVSfpZI7su+xQ12n7YDq/gqTca
+ VR8vhFg2qXmXSPkD4jpxg6ID9wpE2nH5MIUnfj9amqe+4hELwOTUM5k0Brrr82aVgXvlRB5epgB
+ JdWn8aPVOzoEnzuIb2uVQV0QBm3Ccd8054HVvdq0EcGxMdRuDtp3Hyz/O9KVlRgfW2codjJhFjs
+ 5XGCeHtvnIMWYtrfY4cn79LvfQKiPCw3M43thcJ9FqJv1EF2NNr2IOVY79lSY3RIXCNXqwi4Kdr
+ EGfjo9VwVzEj8FOguB9GCs02c2Lap5LQd164vH1ZumJGK2OLxIC0V/+iGnPaS2LKq9snOGddXNQ
+ IuaDMzkFQBS2Rpwu1+A==
+X-Proofpoint-GUID: IKb2kKHMa3iKFT7J7ppUCLpXCOWh6jWY
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfXyButyVsErz+D
+ 6h1RxfoPmnU3wsnR9u2JLD9H38F1kXC8WDi7NV3Z2w+qSTuQmY8L2xAf2djy8/1+vjxlrqwoq8f
+ aCWqff2J1VzdLZrNQZd3eB/X7HzQJ/A=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b100e32 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=DK9DY2uTxvvdnQ4eJVcA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfX0hCCvd6htVvv
- d9gwJMud8FzbLyPtjdWoMExl8wXNGODF3bNbu+DK06t9HJVNc5VIma2WBzGeu95gMvGVF8jj4pt
- dlMYeVp3TC/lJ/J19VxEsOz27THFoDLH6RWabKLlvwBWTL6zJvdBA/ozrM81xYGIrmTYTYBGBKB
- nABDOXCgocEM+DNU5IoLTBQhPF477xkcWRoIp3CFMg1DqLAN2ZTYYeWdX5R2PtFWL5jjD88Y5PY
- AanE7u8JUZ80YCUyvw8kMVOcMiw0Sa0dywiesVsL241I6XLR+zfpMcnRAyILzIP9Ly7Ggr0mkl1
- UoXE/+LRxMBQDtrCa2EITr6cvvfnAwPcc+0uFQuf8Kqq0LyixNAwB3y+EJkCbDhCcZ+B5bqHfaa
- jSRbbPsLxLt5qMIaI2xbJEbUJaqNEOJpzl2C/MSxgyxSL9ovlQBvhoqv7er85aNvsfO43488SK+
- WE0ERT2QifI68+67z/Q==
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=HnRTBInXDna0ns452sMA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020048
 
-Paolo,
+From: Gautam Gala <ggala@linux.ibm.com>
 
-another small haul of fixes for s390.
-Two are fixing VSIE state manipulation behavior, one touches up my IRQ
-kick code and the last one fixes MMU migration behavior.
-The VSIE ESA fix also has a test patch which I moved to next.
+shadow_scb() calls prepare_cpuflags() first, which can reject the SCB
+provided by guest 2 with a validity interception. This happens before
+the guest state (gpsw, gg14, gg15, gcr, cputm, ckc, todpr, pp) and the
+control fields (gbea, fpf) are copied from the original SCB into the
+shadow SCB.
 
-Please pull.
+The error path still calls unshadow_scb(), which copies that state from
+the shadow SCB back into the original one. The shadow SCB does not hold
+guest 3 state at this point:
 
+ - For a new or recycled vsie page, get_vsie_page() has cleared the
+   shadow SCB, so the guest 3 state in the guest 2 SCB is overwritten
+   with zeroes.
+ - For a cached vsie page that is looked up again by SCB address, the
+   shadow SCB still holds the state from the end of the previous run,
+   so the current guest 3 state is replaced by the old one.
 
-The following changes since commit 6761f65e6823876534a9c3eec4cee1674dce415d:
+No guest 3 instruction ran, yet guest 2 sees its guest 3 state (PSW,
+GRs, CRs, timers) modified. unshadow_scb() also clears FPF_BPBC if
+facility 82 is available, because fpf was cleared in the shadow SCB
+just before, and copies back a stale ihcpu.
 
-  KVM: s390: vsie: Fix pinning using the wrong flag (2026-11-12 15:11:08 +0100)
+The SCB and the validity condition are controlled by guest 2, so this
+is a correctness problem for guest 2 only and does not cross a guest or
+host boundary.
 
-are available in the Git repository at:
+Only the interception data needs to be passed on in this case. Add
+unshadow_icpt() for that and use it from unshadow_scb() and from the
+prepare_cpuflags() failure path, which now returns directly. The other
+failure paths of shadow_scb() are reached after the guest state has
+been copied and keep using unshadow_scb().
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/kvms390/linux.git tags/kvm-s390-master-7.4-3
+On a cached vsie page, the interception data in the shadow SCB still
+holds the values of the previous run. set_validity_icpt() writes ipa,
+ipb and icptcode, but not icptstatus, so a stale icptstatus would be
+passed on together with the new validity interception. Also, it is not
+defined what SIE stores in icptstatus, ipa and ipb when it exits without
+an interception, so they must not be relied upon to be zero or unchanged.
+Clear them together with icptcode when the shadow SCB is reused,
+so that no stale interception data is passed on to guest 2.
 
-for you to fetch changes up to 7d0dce6d8913d06fd0789cafebc184ce96b4e631:
+Fixes: a3508fbe9dc6 ("KVM: s390: vsie: initial support for nested virtualization")
+Reported-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Signed-off-by: Gautam Gala <ggala@linux.ibm.com>
+Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+---
+ arch/s390/kvm/s390/vsie.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-  KVM: s390: Don't kick vcpus for floating IRQs that are no longer pending (2026-12-01 10:04:55 +0100)
-
-----------------------------------------------------------------
-Memory, vsie and IRQ injection fixes:
- - Floating IRQ kick improvement (Christian)
- - VSIE ESA PSW manipulation fix (Yvan)
- - VSIE early validity state synchronization fix (Gautam)
- - Migration MMU fix (Gautam)
-----------------------------------------------------------------
-
-Christian Borntraeger (1):
-  KVM: s390: Don't kick vcpus for floating IRQs that are no longer
-    pending
-
-Gautam Gala (2):
-  KVM: s390: reserve mmu cache before stopping migration mode
-  KVM: s390: vsie: Do not overwrite guest 3 state on early validity icpt
-
-Yvan Janssens (1):
-  KVM: s390: vsie: Rewind the PSW of ESA mode guests in the right format
-
- arch/s390/kvm/gmap/kvm_mmu.c   | 15 +++++++-----
- arch/s390/kvm/s390/interrupt.c | 14 ++++++++++++
- arch/s390/kvm/s390/vsie.c      | 42 ++++++++++++++++++++++++++--------
- 3 files changed, 56 insertions(+), 15 deletions(-)
-
+diff --git a/arch/s390/kvm/s390/vsie.c b/arch/s390/kvm/s390/vsie.c
+index 3ce133f20fa2..e2cb9bd411fd 100644
+--- a/arch/s390/kvm/s390/vsie.c
++++ b/arch/s390/kvm/s390/vsie.c
+@@ -425,6 +425,15 @@ static void prepare_ibc(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ 	}
+ }
+ 
++static void unshadow_icpt(struct kvm_s390_sie_block *scb_o,
++			  struct kvm_s390_sie_block *scb_s)
++{
++	scb_o->icptcode = scb_s->icptcode;
++	scb_o->icptstatus = scb_s->icptstatus;
++	scb_o->ipa = scb_s->ipa;
++	scb_o->ipb = scb_s->ipb;
++}
++
+ /* unshadow the scb, copying parameters back to the real scb */
+ static void unshadow_scb(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ {
+@@ -432,10 +441,7 @@ static void unshadow_scb(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ 	struct kvm_s390_sie_block *scb_o = vsie_page->scb_o;
+ 
+ 	/* interception */
+-	scb_o->icptcode = scb_s->icptcode;
+-	scb_o->icptstatus = scb_s->icptstatus;
+-	scb_o->ipa = scb_s->ipa;
+-	scb_o->ipb = scb_s->ipb;
++	unshadow_icpt(scb_o, scb_s);
+ 	scb_o->gbea = scb_s->gbea;
+ 
+ 	/* timer */
+@@ -491,6 +497,9 @@ static int shadow_scb(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ 
+ 	/* make sure we don't have any leftovers when reusing the scb */
+ 	scb_s->icptcode = 0;
++	scb_s->icptstatus = 0;
++	scb_s->ipa = 0;
++	scb_s->ipb = 0;
+ 	scb_s->eca = 0;
+ 	scb_s->ecb = 0;
+ 	scb_s->ecb2 = 0;
+@@ -500,8 +509,10 @@ static int shadow_scb(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ 	scb_s->fpf = 0;
+ 
+ 	rc = prepare_cpuflags(vcpu, vsie_page);
+-	if (rc)
+-		goto out;
++	if (rc) {
++		unshadow_icpt(scb_o, scb_s);
++		return rc;
++	}
+ 
+ 	/* timer */
+ 	scb_s->cputm = scb_o->cputm;
+@@ -615,7 +626,6 @@ static int shadow_scb(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ 
+ 	prepare_ibc(vcpu, vsie_page);
+ 	rc = shadow_crycb(vcpu, vsie_page);
+-out:
+ 	if (rc)
+ 		unshadow_scb(vcpu, vsie_page);
+ 	return rc;
 -- 
 2.56.1
 
