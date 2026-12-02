@@ -1,84 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245571;
-	b=BsSPTWGV7oil7GL5FwOVCIdbmrT5cCoNQTegII3o516e1wyGmj6W+9Uw+wgrY1eLE7qV
-	 wrBP5bSYyQaAiNPbbJQ9WLNKVciP/T6XXRsCt+G7YGyREWWRdRD1BeI+jZbTzs+cSyYEV
-	 rKDWl9zD0dyFWtYShWsLabtVysWeKk5f0xfEJW8U4tlni19N3Kugx+c57laBIy9Gtliu/
-	 ZDajaFdSEH5eW7P93vJ94IxLB1hLNfnCCRID3Shchd9SpVcirZVabqp23qBXSQYzv+q6i
-	 0QhCsOXqLJlBFzTLYLAduULqxVOGjGN6wMBdX6TWJoG+mUqsBG3k61/BIKUnbX9I3kg==
+	t=1796247121;
+	b=MtNLLpxW6J8w9BW45+8pg5isyhLUdjkAnBcgXM1UKLWyVJ+FrQSydSfGvHsHBe7lpfam
+	 3YmTzduGLpFVyyxzaLP+RK20BUcszBzkgSxleUyO+fDxjB5an66WGyXAKAmu47XGOLXFl
+	 ucHHdwtXBzVB/quAgFYb4iy60C+Fesu/k66dAWyFxCT2TGKbWRRoV5WMQDaM6Hb0yGwfn
+	 NlFuN4UKOZe2UFeTYKBKYnj6mlLMlqLPsiRLJhLdp5UCg1z5hJUElCHeFPFciqugavU8z
+	 0iFTKY8NJOfL1xvYnD8Om0Ce6AZzFJ9KAXYrCRzDNKov6b+dT4c7CDx12lP65/5Dwxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247121;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=kZMAtHrdfjezJivrZLICUFsmHkXfik2AMEUuuPfiWDE=;
-	b=EWXDtd6Cg0qmRv/mimGfsrKSHTHrM1KzgI33O4gQIatU0ZKxyZcGa/W4v/hzsMS5ztQ9
-	 aAajV+WjgFqBl4mk+JBU4Nd6NdNQbhsPVB2YXqcTj7eZRbHqaroBfoMe67K2mLjzQAbW/
-	 CiS/MP77AXG9jA6FlAtS2n2akbtMw7+kLJkhJISpeNZ6qwwoz8fdPV3Jf0iLchGu0SIUs
-	 oNVAUlRnaCR71x8XoaCi2Wk7VLBEhIL9sVtw/eiJA5/QnekpdhHYuye+j99yI5247tHPE
-	 aTBF/R3TEV6dxaAC0yDpBtmcn1DJLGGUVTe4jEnYA94UCeuswVe7tT9+j2SECbyme6Q==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JOlD2bO39aw95jJdYzwH438eUNZgkAWY3feRBpuJF8M=;
+	b=eOM9LMUr+QPJ/8mLyZzhMXWJKp3AFTSDaCoFwpaVplDd/5WsBGLGbgzuBPDcduNeAyas
+	 khpfrrOkHym6q1dmHtvqXRbXJxu4ztam1zu96MaEabyxqAQ4ZrqVXs34IUXlJwJ9kLWjy
+	 iQrGxgYqMa97Guo9oR6SfbFvUZt/+SRh6+hZtXGMACZI+P1faAj1ggLU4YvrKIDqmRn1d
+	 3WhAPOIilsi/wKiJgfHxk71fowAAhGjN57g9n84aHBxzzZbNdzSTI68Ss8BiTfzoGSS/9
+	 drwt24mW264LJjEODcQ+AWjmb/SwjDjTiBANYJF2ME0kxKPuoluiStPpAJgoTO/Zi7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS+4WfHU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOuz+TMy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5AD7606A322;
-	Wed,  2 Dec 2026 21:06:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C50D7606A322;
+	Wed,  2 Dec 2026 21:32:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS+4WfHU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42EDD1F0089C;
-	Wed,  2 Dec 2026 21:05:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOuz+TMy
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 79C291F00931;
+	Wed,  2 Dec 2026 21:32:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796245571;
-	bh=kZMAtHrdfjezJivrZLICUFsmHkXfik2AMEUuuPfiWDE=;
+	s=k20260515; t=1796247121;
+	bh=JOlD2bO39aw95jJdYzwH438eUNZgkAWY3feRBpuJF8M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PS+4WfHUp8ljOXns8PqbGCG5n1Fn9HD7kETdXjFgh1D0uf8O+rV4HPaP//EQwil2f
-	 bNvwVXKTtY5ZKNsNROHupHrZxIO2wKK13gWDYM1d8fE6+nBd+o3tvNB2HH/pNTyd/t
-	 Hpc9zoUeKIHN2Z4J3XS7/7M+YVcyNc1MbHd2+v+0EGKOt2JDY8Rm7glri44aJAyauQ
-	 1K3K1zR1eVxow1bUjzGN90RYnPtU+B2lT5zETITx3BGABidi3da3LedHUT25LJMfq0
-	 vuyvLvykftM1gUyl/qtGI4tXpaRi//I4y25x9zMxF9TwI8sXueo0KD1qt66zaVL6Aw
-	 89Fhua5zosOhQ==
-Date: Wed, 2 Dec 2026 21:05:53 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Paul Moore <paul@paul-moore.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, 
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
-	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
-	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
-	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
-	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
-	netdev@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
-Message-ID: <axCIH8JzS6jRtFtg@gremlin>
-References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
- <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
- <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
- <axAEv-44Uw5tOsBE@gremlin>
- <20261202084730.7045b3b9b45fa43a89a9d3ca@linux-foundation.org>
- <CAHC9VhQGnnoik9ZvD4mVcuvwCXg0pz-FCzP46Ado6bwoO3-i6g@mail.gmail.com>
+	b=lOuz+TMyvEZ7ZW+bIQHf7aGLHZvvAoq3d5IuiHim4GfO6IVB1w52X0r2VO2aSiXCx
+	 xqjmYQuHXXmeg825Z3PP4meGoOL1L8Q3P9C+9TPJ1C5OBXuAa7jEVdVfIxFty/gbyt
+	 s/XFdJpmSSfj9f0NuP5UruftrA205F9Tu1IuhVwISWqwjC/CmrGUjOneJ4h6dsoGBc
+	 eeTK1DMSi1YOhntpXHv4K/lU7tZ6QkQ36ITf03nI49bOKtDkbUHHDVNbzunToX46zX
+	 VHZ7NU3F0WFsyjMEV2ooB3dJodAo6APAFp7RfEgO1srkRMKEbVoPrxyK+v96vq6T30
+	 8bdxgWaA8u5Hw==
+Date: Wed, 2 Dec 2026 23:31:56 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
+ and generated files
+Message-ID: <axCOTHnGiBPYWppc@kernel.org>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-9-jiri@resnulli.us>
+ <20261202201130.GA1083313@nvidia.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -88,69 +72,42 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhQGnnoik9ZvD4mVcuvwCXg0pz-FCzP46Ado6bwoO3-i6g@mail.gmail.com>
+In-Reply-To: <20261202201130.GA1083313@nvidia.com>
 
-On Wed, Dec 02, 2026 at 04:04:18PM -0500, Paul Moore wrote:
-> On Wed, Dec 2, 2026 at 11:47 AM Andrew Morton <akpm@linux-foundation.org> wrote:
-> > On Wed, 2 Dec 2026 11:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
-> > > On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
-> > > > On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> > > > >
-> > > > > Move from the deprecated mmap hook to the new mmap_prepare hook for the
-> > > > > policy and status files.
-> > > > >
-> > > > > The policy file only sets VMA flags and operations. The status file remaps
-> > > > > a single page, so use the PFN remap mmap action to do so.
-> > > > >
-> > > > > Acked-by: Paul Moore <paul@paul-moore.com>
-> > > > > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > > > > ---
-> > > > >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
-> > > > >  1 file changed, 11 insertions(+), 13 deletions(-)
-> > > >
-> > > > Similar to the vma_flags_t patch, I didn't see this get picked up so I
-> > > > just merged it into the selinux/dev branch.  If you are merging this
-> > > > via another route let me know so I can drop it.
-> > >
-> > > Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
-> > > you can keep this in your tree?
-> > >
-> > > Andrew?
-> >
-> > Yep, I've dropped "selinux: convert VMA flag tests to use vma_flags_t"
-> > and "selinuxfs: convert mmap hooks to mmap_prepare" "because it was
-> > merged into selinux/dev".
-> >
-> > - assumes that the patches weren't dependent on other things in that
-> >   series
-> >
-> > - assumes that Paul doesn't lose the patch ;) Not a very trusting
-> >   soul, sorry.
-> >
-> > Traditionally when this happens I hang on to the mm.git copy until broonie
-> > says "duplicate!", just to make sure it's safe.  I'll come up with a
-> > less disruptive way of doing this check-it-didnt-get-lost thing.
->
-> I'm sure Andrew sent an email when he merged the patches into his
-> tree, but I didn't see any comments in the patchwork series saying
-> they had been picked up so I merged them last night while trying to
-> make a dent in the review backlog.  My apologies for the confusion.
->
-> Regardless, both are now in the selinux/dev branch and will be sent up
-> to Linus during the next merge window.  Please note the small tweak to
-> the selinuxfs/mmap patch's subject line.
->
-> 7826de2fcd50 selinux: convert selinuxfs mmap hooks to mmap_prepare
-> cae5ac463902 selinux: convert VMA flag tests to use vma_flags_t
+On Wed, Dec 02, 2026 at 04:11:30PM -0400, Jason Gunthorpe wrote:
+> On Fri, Nov 13, 2026 at 05:08:37PM +0100, Jiri Pirko wrote:
+> 
+> > +records:
+> > +  # Fills ctlv-attestation's device-info.
+> > +  device-info:
+> 
+> I feel like this should have some more syntax around it, this is not
+> introducing a new record, but it is hooking an extension point set
+> somewhere else. Without knowing about that there is no way to
+> understand what is happening just from this text.
+> 
+> Maybe it should be in an 'extensions' section for more clarity?
+> 
+> I'm also wondering about the symbol namespaces, how does that work?
+> 
+> Like this is in the tdx yaml, so how does it know to look in the
+> attestation yaml for this? Are the names system wide global or just
+> global to all inheriting yamls?
+> 
+> It seems like this could be regreful down the road, maybe names should
+> be fully qualified for extensions:
+> 
+> extensions:
+>    attestation.device-info:
+>         mrconfigid: binary(48)
+> 
+> ?
+> 
+> Jason
 
-LGTM and thanks very much for taking these :)
+One more why that came to mind from this: why yaml? Not for or against;
+I just have not found out so far where the roots are for that pick.
 
->
-> --
-> paul-moore.com
-
---
-Cheers, Lorenzo
+Br, Jarkko
