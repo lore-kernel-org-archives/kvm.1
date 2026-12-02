@@ -1,72 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205854;
-	b=SkC1bCozNSPPEIBCRGnEBBo5JmSiSAjYTLPsh3CGA1oviGYWYNVt/KkD5BuBnzUDA14w
-	 jfbDPAOvECEebVqnRyVa7vYiWdXuHLO3JPHXoIE6EEfeZduAMACEB0bZLeaqLG5JiRuLw
-	 dP/v939vhWBK1UNDOsN9dpBv9uteVLJcD3I6tU8BPqwtphug+REHQGHHmLjc4wD9qjCaH
-	 0jU5a13ogGt/iywC3cGUq7e5hu7HKMXcrpjO7ywR8gVw5rZW9i98041CcmQAok49OGcFo
-	 LG8jw2DsKgiJJnbEK6bMTGMzI5yQ1M3DXfSk0OLCBj0aM6BqnV1H8C+1rICtickuCdQ==
+	t=1796206097;
+	b=kXXzWZH2gDkLMsGI70yntZSiJK1Wmc5KsKH/YbSa0c3p6CO80FZCgvbgd9SLmHBFcJAM
+	 cenn/qnnMFByCG1ynGyhVdwO9G7mnAPr7PVEl9/vUzyhhR5hbKJ79Lsxkd9ZAgxHbjdsq
+	 cPVR49NZ+Chxm81XaFOL18k/X6HtuVFSbIX867Qb130kjtNtNRgDzQrqFd7PPX8udmFsC
+	 cNPCi1xcJqxkPM+3bgEIiz8hDFfY9UBx/V8/MF7HUoN9Y0IVvLOVRHFarQw56Z3qNUQz9
+	 l/Ja6nLTBz9FsdQ9EVf1q23JvFWJgN5dU1Lyuu3fBy7xMkuPkFkB46F2ZEyAzRwccrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205854;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=JW8JT6sg4bkIrxj1bGbZGsXckZcN5+mNA9SuZwpatMs=;
-	b=kbiGzOHbLAWarjGkQghyLKr9HSG4TVv87JUgQvjAQ5o1nj1djQMJEIUd6RaC3Un8NlYS
-	 0qVkJHn4+SBwJGBWtVbBiBIytOtVb1D5YovbZB7h2IwBpIdtsK5M7+SGoDZ5fZfgNTh3I
-	 y8qruzeJPT77BTgBV5dRcT4JrNivAvwIgJBP0OSPOKNjK6z/pt149GayGpjgYwBsIYnyi
-	 AezcitAUt3zPxq0GMZQA2JXHwFN13Gp0OsH+txw6otLVE5mUxOYA/4pdbTHj+ZMdWAMcj
-	 RHUAiD8Q6BGVQ/jbWFeDfCENXo9kl+LaVkDy0gbJ29Mkur2NEU8l1Y2YP5vppngCplQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206097;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=3JL+A+2JTZM8Xu+PabM6LyjiVjVzCFN+RRouhBq9PWg=;
+	b=zJAlkGnsLeSBXEbz7QPI1tWkok/iFVR8B42q6XmqgAohJwaPC7bqAhQKf7fpzsrZgxEd
+	 X3iRHU8YorrIAuefPKfR/vC7/vnSKy1S2FgeYVxT2JDAzZP9nocfukrjSqV2OKSqz03eR
+	 p2otonTrs6viEE8K7MLOAFQt9lw4WROZRwv+Yl21CXvmjPxEtlJb4I9G0chIT8/1o/yiG
+	 0claldy4RpcvwinPSQgXkYS7FIGAWBDu9n3kN/cyox/zxp2mMftgmri5otsp+Fh5SIgyR
+	 hfItiWeQM6Xu1/vZ9RaslReHW8DaltIplSQ5YXfVIL0FiKHeoUZAFTb1q7WRjg4H2Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBgymjM9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b="ufiupPD/";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=BRUB3wov;
+	arc=none smtp.remote-ip=202.12.124.139
+Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B29B1606A31A;
-	Wed,  2 Dec 2026 10:04:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ACC4606A335
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 10:08:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ACC4606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IBgymjM9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E6B1F00893;
-	Wed,  2 Dec 2026 10:04:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796205854;
-	bh=JW8JT6sg4bkIrxj1bGbZGsXckZcN5+mNA9SuZwpatMs=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=IBgymjM9CFe3OcPSBKTfpgpNCMndW3GkTkljCjii5UwKTpaKqpmWjrbpJ0AMe1wCK
-	 yKhiiYzbMNK+ACov6OLRPTH9zcNTI9vFKj0OekIurBMxPmRMY/z6j6Tqmor+8c+GsO
-	 +dXfKZyxoykgsj0WBDHEwzuUc9Q0VNxxVDNOT1h3oxf3+ecbVCszdxgl43hbhE2HRZ
-	 9eJLFRNXbqifGRmEqWhlc9rGwuLxsgFUhHB60d35WnOnZ5fzE5c0dkooPiuCApV/pP
-	 yHN6Xsif6nYFpzLcmemvP9oiZh+sfALA15+5Pev74mlJv+sMXBduBCuxmnLXvgj9Kk
-	 lhASadIKW6mqA==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Zhenzhong Duan <zhenzhong.duan@intel.com>
-Cc: linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
-	Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
-	kvm@vger.kernel.org, patches@lists.linux.dev
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-In-Reply-To: <aw6LvOrw3JsWFQ2f@gnr-sp-2s-612>
-References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
- <20261123083337.2731019-9-aneesh.kumar@kernel.org>
- <aw6LvOrw3JsWFQ2f@gnr-sp-2s-612>
-Date: Wed, 02 Dec 2026 15:34:03 +0530
-Message-ID: <yq5acxrk3soc.fsf@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=ufiupPD/;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=BRUB3wov
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id E213713002E1
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 05:08:15 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:08:16 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796206069;
+	 x=1796213269; bh=3JL+A+2JTZM8Xu+PabM6LyjiVjVzCFN+RRouhBq9PWg=; b=
+	ufiupPD/PIwTKZYC/vTOIlMCWnTmiVKuAxznBGnGTQ6Ju5SRDVNRgGujK89PohwH
+	4Y4peNunHpRW1kHO4iXlI8BAPqnOhbLgkyRnZWJyL6C4emcjTEjOhQZwX2nqrrB5
+	a5PsT2TMiX1AJvgq0JOQMc99QPNv/j6dji+8lFdyMt0JzLMwwlyDMpkQ2ssnW7j8
+	Eog9kt3YIieRdc++uIqO7Td1R/GoGiIfBkEBghMhbW5gd8966S016sfiJl+WtyCL
+	85NIQmwkCvfYhKNURvCVqVsEchf3xcPmkhvv4dvxgTOyL23G6L0UywGcV+kDxum0
+	29AX3tGGHfyOB7rRW2qq8w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796206069; x=
+	1796213269; bh=3JL+A+2JTZM8Xu+PabM6LyjiVjVzCFN+RRouhBq9PWg=; b=B
+	RUB3wovSTwTkzIY/nmyWXHhCNmX4x1guHguJKhVzIcf/VGSqFTtwY+SFVnlCHoWp
+	d5DdyKo3M+uicBMfjlkeoXvuRhHxGg9zKIx3XNv/3z2Rltbs4DugEpOo7i8ZQrMr
+	0XFbhgVDxfd6mSii+1Vr9O9Sn2qdWCx1gaNeloFFW9op3nBhtu2P1s2lBEgN+Vcj
+	dAnXGeoeQMgi1NC77kcqGATbrAQKgQzWCsok3iFjWxhpS+j1YX4HVV04QKKanOV+
+	/PtDlwLbcS7hZFn5QvmTLCmUjoz8yu1Q8GG9uib65AqfB1/sp0W7jreniklx2jTS
+	SowwkNVLSj0bezVhKlrzw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796206069; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:X6Mv2CSTJQs+B7lUq1edXVBmVsQkOiLI39Cgsp/QNkvAXO9
+	l3aDYJsf+3z/DiY2uX9V4mzJ5PcaxAyaIV36GmVopGxQhMnMkRwg+MaikO9sEUkv
+	hiNa3+oKpXg9VXSyJ+APmLt2Id2qEYztr6P7iL8E5qktqGFh71LVHjjdfuREDCgp
+	rJyOEmE7Zu+x1puS90RUiJw5rO0WJXSm+3hePPpX0jFKfCuz5/WCCTyCrhT84mCr
+	7mtwhWGFYtWO3wRQLKjRarBTCIzzFgwBI+83GUOkk56hMMPc6bi00vUDDL2R5PMU
+	GD1oSiJrGSTVjzoBZGXLNBtE3qbWuXA5Y6RmN1Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:IrEa/rMu3zW+fazznf2cAbTTI5UTtQXhHlK158Qgkbo=:3JL+A+2JTZM8Xu+PabM6LyjiVjVzCFN+RRouhBq9PWg=;
+X-ME-Sender: <xms:5e0Pa6tVeW5EueID8T8df-MbsGcCUMl2Kt2sOHdwWhKbJk3PIwwaXA>
+    <xme:5e0Pa6Tv0ytqElBzrM4SMyfM1FPlR5E3aPgLnbjjLVesknxmX2GlLtIceL5tS1u-h
+    THobG3D3jicao826WfMatk_HGTSVMFU2_fQ2fOOgqd6hk1W30MsHyw>
+X-ME-Proxy-Cause: dmFkZTEYd0YxtX+XzWSG/nf2C/xtTavKBc5TOn2icdIiV0z/ldfiGQ433GetUo5YDCxgmh
+    iAt+PHFJqYaDUarR6bi2pFusmrJk0QGENGBIshIjCbi1vou8RcBxFFjtHa6uDSEp6kDK1Z
+    YbNKsJb1GsjuXz954jeTyQN8iGVpH9YBvuUGJspWf4DpFjYlnZ5KZNl/PliS0Yd/qMJyIu
+    KyISoU4I0pf09wvLKnlZhJAjMZtXcucthzO7s1/jaa73/I5JAXtyIgt480yYl6+64ZPCF/
+    xGSJ4ifCKjc2pFs3Cbubjt4FrymaTWwuTYRp+SZ2hwyjwnekolnNdQ/n8vTYOFq/4cRNk8
+    oAI/c7BfiOxqcFPR9aP7KH/auS+ft4yTdo77TxyVOo5TabXn6wX6gq0/WwFljco6eG3AcB
+    MiNWsZgEsR7yREfYY5VU0zyav/QBLgzRKergDEc75MvWOk5FPne2j2DTEaQ9ZcyJCbbICb
+    +oU+cpeRC/zlZY/2EwDev0O9XKMEdVqie5zRi4Wa5RAAO4JanvePTGI/yb23egFi9f+S39
+    uftsdG/Eq6G+c0KUCKW92MoHWDJpMRD9rBKgwxj4+rfg4j2uqgRrgm3icE5gCsQI1Naoqz
+    49qwsvTqO3orOTgeWPyprIcG23VuaH79yKaldamaZh0q8JH+sfFbpfH+fRew
+X-ME-Proxy: <xmx:7O0Pa4ZUhnR_To_CloARW1hacqWptfYueK00ChQkrSY_wDs_HS6DSQ>
+    <xmx:7O0PaxqRHkTB7KtFWpRmpz-FRaUUK5DRt4nljP13xj_ybd3Pbfy5Cg>
+    <xmx:7O0Pa8EbImbTXNucGHi6TXiQv15nPcKTa5yah0hYqY4HYq1Wo7vZNQ>
+    <xmx:7O0Paz1h9qJkwKEBfjmnYcOtuWupRP-jbe9iuiFR2wfEOsehMeCfLA>
+    <xmx:9e0Pa9IjZppd6lAdGpfH7eS9ex9zWS1QJaVReJq0AEZBtiGTAnTrofKW>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id E1DE232A009E; Wed,  2 Dec 2026 05:07:33 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -76,85 +114,92 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-ThreadId: AELQ_VKHK5iw
+Date: Wed, 02 Dec 2026 11:07:13 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "James Houghton" <jthoughton@google.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Sean Christopherson" <seanjc@google.com>,
+ "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
+ "Jens Axboe" <axboe@kernel.dk>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
+ "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
+ "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Madhavan Srinivasan" <maddy@linux.ibm.com>,
+ "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
+ "Dinh Nguyen" <dinguyen@kernel.org>,
+ "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
+ "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
+ "Peter Zijlstra" <peterz@infradead.org>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>,
+ "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
+ "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
+ Linux-Arch <linux-arch@vger.kernel.org>, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Message-Id: <ee548774-35a4-4460-a2e2-39defd363e5e@app.fastmail.com>
+In-Reply-To: <20261202023920.595207-2-jthoughton@google.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <20261202023920.595207-2-jthoughton@google.com>
+Subject: Re: [PATCH v2 01/12] xtensa, nios2: Don't use __copy_{from,to}_user() in
+ __{get,put}_user()
 Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Zhenzhong Duan <zhenzhong.duan@intel.com> writes:
-
-> On Mon, Nov 23, 2026 at 02:03:35PM +0530, Aneesh Kumar K.V (Arm) wrote:
->> A confidential guest needs to lock a PCI device before collecting and
->> verifying evidence about it. Userspace also needs a way to unlock the
->> device after use or when verification fails.
->> 
->> Add tsm/lock and tsm/unlock sysfs attributes for TSM drivers
->> implementing devsec_ops. Writing a TSM device name to tsm/lock calls its
->> lock callback. Unlock calls the matching driver's unlock callback
->> 
->> Take device::mutex to prevent driver attachment, then pci_tsm_rwsem
->> for write to protect pci_dev::tsm during either operation. This order
->> matches PCI DMA preparation, which runs with the device mutex held.
->> Return -EBUSY if a PCI driver is already attached. Also call unlock
->> during PCI device removal or TSM unregister, using the same lock order.
->> Guest TSM unregister processes one PCI device at a time and releases
->> both locks before moving to the next device.
->> 
->> Require ARCH_HAS_CC_PLATFORM and select CONFIDENTIAL_DEVICES so
->> pci_tsm_unlock() clears the device's accepted state.
->> 
->> Expose the TSM class device's pci_mode attribute so userspace can
->> distinguish host link TSM from guest device-security TSM. Evidence
->> retrieval and acceptance are handled separately through the attestation
->> subsystem.
->> 
->> Based on the original Device Security LOCK patch from
->> Dan Williams <djbw@kernel.org>, adapted to the current PCI/TSM structures
->> and locking rules.
->> 
->> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->> ---
->>  Documentation/ABI/testing/sysfs-bus-pci   |  35 ++-
->>  Documentation/ABI/testing/sysfs-class-tsm |  19 ++
->>  Documentation/driver-api/pci/tsm.rst      |  47 ++++
->>  drivers/pci/Kconfig                       |   2 +
->>  drivers/pci/tsm.c                         | 247 ++++++++++++++++++++--
->>  drivers/virt/coco/tsm-core.c              |  48 ++++-
->>  include/linux/pci-tsm.h                   |  21 +-
->>  7 files changed, 401 insertions(+), 18 deletions(-)
+On Wed, Dec 2, 2026, at 03:39, James Houghton wrote:
+> Architectures that don't define __get_kernel_nofault() or
+> arch_get_kernel_nofault() use the generic fallback in
+> include/linux/uaccess.h, which accesses *kernel* addresses with
+> __get_user() and __put_user(). That relies on __get_user() and
+> __put_user() being raw accessors, i.e. plain fixup-protected loads and
+> stores with no extra checks that only make sense for user memory.
 >
-> <...>
->   
->> +/**
->> + * pci_tsm_unlock() - Transition TDI from LOCKED/RUN to UNLOCKED
->> + * @pdev: TDI device to unlock
->> + *
->> + * Returns void, requires all callers to have satisfied dependencies like making
->> + * sure the device is locked and detached from its driver.
->> + */
->> +static void pci_tsm_unlock(struct pci_dev *pdev)
->> +{
->> +	lockdep_assert_held_write(&pci_tsm_rwsem);
->> +	device_lock_assert(&pdev->dev);
->> +
->> +	if (dev_WARN_ONCE(&pdev->dev, pdev->dev.driver,
->> +			  "unlock attempted on driver attached device\n"))
->> +		return;
->> +
->> +	device_cc_reject(&pdev->dev);
->> +	to_pci_tsm_ops(pdev->tsm)->unlock(pdev->tsm);
->> +	pdev->tsm = NULL;
->> +}
+> xtensa and nios2 use this fallback, but don't quite meet that: on
+> xtensa, 8-byte __get_user() and __put_user() are implemented with
+> __copy_from_user() and __copy_to_user(), and on nios2, __put_user() of
+> any size other than 1, 2 or 4 bytes (i.e. 8-byte puts) uses
+> __copy_to_user(). __copy_{from,to}_user() do more than a plain copy: they
+> inject failures with CONFIG_FAULT_INJECTION_USERCOPY, check the kernel
+> object size with CONFIG_HARDENED_USERCOPY, and, with a later patch in
+> this series, refuse and warn on user accesses when current->mm is NULL.
 >
-> Vendor specific unlock() implemenation can fail for whatever reason, don't
-> we need to return the failure to caller and finally to userspace?
+> As neither architecture selects HAVE_EFFICIENT_UNALIGNED_ACCESS,
+> copy_from_kernel_nofault() and copy_to_kernel_nofault() use 8-byte
+> accesses when both pointers are 8-byte aligned, so kernel nofault
+> accesses (used e.g. by d_path() and print_worker_info()) end up in
+> __copy_{from,to}_user() on kernel addresses. With the NULL mm check,
+> copy_from_kernel_nofault() would then fail on valid kernel memory when
+> called from kernel threads.
 >
-> I looked into old thread but didn't find why, sorry if I missed.
+> Use raw_copy_{from,to}_user() instead, as asm-generic's
+> __get_user_fn()/__put_user_fn() do, and as nios2 already does for 8-byte
+> gets (__get_user_8()). This only drops the extra checks and KASAN/KCSAN
+> instrumentation for 8-byte accesses, making them consistent with the 1,
+> 2 and 4-byte cases, which are plain inline asm.
 >
+> The fallback itself is fine and is still needed: it's used by alpha,
+> arc, csky, hexagon, microblaze, nios2, openrisc, sh, sparc and xtensa.
+> Of those, only xtensa and nios2 have __get_user()/__put_user() that
+> aren't raw. The others use either asm-generic's, which call
+> raw_copy_{from,to}_user(), or inline asm for all sizes. The remaining
+> architectures (arm, arm64, loongarch, m68k, mips, parisc, powerpc,
+> riscv, s390, um and x86) define their own __get_kernel_nofault() or
+> arch_get_kernel_nofault(), which don't use __get_user()/__put_user() or
+> __copy_{from,to}_user().
+>
+> Signed-off-by: James Houghton <jthoughton@google.com>
 
-
-Yes. This was in part based on how pci_tsm_destroy() was handled, and
-that path did not handle errors. We have since changed it so that PCI
-device destruction waits for device disconnect, which returns -EBUSY if
-the device is still locked. Unlock is a CTLV spdm-end operation and can
-return an error status, so we should propagate that error to the caller
-and userspace.
-
--aneesh
+Reviewed-by: Arnd Bergmann <arnd@arndb.de>
