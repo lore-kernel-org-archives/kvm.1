@@ -1,89 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237443;
-	b=X8irGZO88E5bsUd4Qqu0d+/ZyV21L9ylzc92VP2sm3wZXfbc/NWw3KisWoi5gnl2rZfz
-	 /o84Qib77uSFimqSxHvRb6U7dHCdHyJAewFTirYFTnaXuN6n5FHNjjRAB3MjeEaQwBLkk
-	 kXHaAvXFX4S9WNkUU0ZOATGjwn5H0zljE1SgyY30TY8D175hvwx3uZ9r3OdbS7Wo/CX7Q
-	 /V2gf9xJq/bbyX5FoP52sD8oCBp/ud8wolrZ2rpT2SEi79PbhBU6hKSQqb5cS39NOZRmt
-	 ikopfiofFkfChAzGueJwg2Qt/AxZqLH4quW1O8S9VY5Bu5/J5ciXxUNQ8FPHeviqoxA==
+	t=1796237625;
+	b=xpzLZMcR7sHRXZsUAgqaw2bPDePXS5UrpzD5zGXS7R5joncjUfiHlvA9mQ/gcVphxtML
+	 9vSor3JIR4N/mf71lA1tPIMHR1G1Ah6ur0lQdv2IQtA8hsUSBpYocLnxt1rystDaAVY46
+	 QhcT1HGRqiczTkJsHAm8zzNdeNRGviQpYY12oxrg8/elmCclEB+9DwxsM9hmlteneiwcV
+	 8aJZyGwsjq3/Mwl6ElWDfHhqKSb+nzbdRSvXGDCxZeNKTT7/jaZXFwdN4n3M7q5EGiXVV
+	 c+gfWLEYJeFsvplN/WUh/90smr8cSqKSC6qkEtIAdqEJH9n5HloKSai5B7+5gxXg0/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237443;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=aVnxt86cEXXgqrjA5GEqH0EoGaNYiB+I+dzAuES7PaU=;
-	b=EnvDULrb1VWCwESDLV57BzzaltYNVBEUHYC02iNEFH3zsTzsHtwphss2WdCij5ybvGNO
-	 wsP3hzSiYeSKdGWUG+dPqInWSIxznqwPH10bR/24xsTz6+xCDv8dNdN2L9tqIwjA33COB
-	 3ZB3m/K0AVcpQVpmMysGrbEk9oWYWvB6XAooEGfBy580kwd8ZkLC1NrrgS+7cpaYibV8z
-	 ovFHsiLkEEkWbLnbPVW4bZHtNLcKEhdQWgJgPDi3iQ1GekOZYB9+uY9vHklWm5fnWqdYQ
-	 74hujO09m/zKLijAQ1vL38Vf/rQPGhk5QU+LhppNsQdyYC36JgpPoUMV5REdQ2GGtPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237625;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=w35jCRlhRLLvHg58p8rFyCGw2hlF86JawSdZUY4ueM4=;
+	b=Os8/ao4yGvwicGHCQrCQfGAxAHm4GeepPWk4poIQKqPS+TnMcHQqLrxQFs9QBHFkUp7d
+	 HlVYqUR+w6cDgbryE0/9dYVnoSbxb2SS+VnXHQsEEE+OWTyhLYandTrz+nT/wm2fAHNoe
+	 PjBnddzMiQWmnP2nI0SYii1EpsJSbBKx1LWm6OC6nSb/arpNF402Ipj5kZSh5kkaE86oN
+	 o2gPwdBdCypenkJyD2JouU272lzrDkdwQWbhanHHMStwakTZrhavx6NHeSCgrRVDg9erU
+	 4gvV8JHxFJ2LWggGcUzvV2bBh8b6w7ZPu4kJQCfQ0lD6Ibv/77UA2maeKqki6JJs9kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fL5X9duy;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=etMLyHs3;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA44606A6A8;
-	Wed,  2 Dec 2026 18:50:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDA44606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA9F7606A33F;
+	Wed,  2 Dec 2026 18:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA9F7606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fL5X9duy
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I4rPS3755120;
-	Wed, 2 Dec 2026 18:50:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=aVnxt86cEXXgqrjA5
-	GEqH0EoGaNYiB+I+dzAuES7PaU=; b=fL5X9duyjG32yI0jwmHnAr+4tIKZ+35M/
-	AlEZNt7npQHBeq045VYwnXJpF2bF5Rnfzwr7w8QagnbkYDtjlmk6TBKOP1vOh0Na
-	9W4AxIX+jSw0OojWJNviolHj1AnA99szXTwz62Ob/wlkB0XXbpL1NDeVp0d378Xr
-	UIGweFhNgwQ3/qRtgWP09A3/uCgIrMK/ogCkwddD2nXdcIk5YDTTuwu0FE/5lhkD
-	CK9adozpV77NaaLpxiuJPaMCyKQqsgR1YaMQNIEym45FXS6p3x/Na3Fa/c1d8PSR
-	6XnRO56uXDN7/3mA+OEAfhhQFIft7BTwz2xXXuFlsnZgC1bBBKi4w==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmtbf87-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 18:50:27 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I7PCg416887;
-	Wed, 2 Dec 2026 18:50:26 GMT
-Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv4sfr-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 18:50:26 +0000 (GMT)
-Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
-	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2IoMOi51905002
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 18:50:22 GMT
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CC26F20040;
-	Wed,  2 Dec 2026 18:50:22 +0000 (GMT)
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A23E92004B;
-	Wed,  2 Dec 2026 18:50:22 +0000 (GMT)
-Received: from p-imbrenda.ehn-de.ibm.com (unknown [9.68.31.243])
-	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 18:50:22 +0000 (GMT)
-From: Claudio Imbrenda <imbrenda@linux.ibm.com>
-To: kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, borntraeger@de.ibm.com, frankja@linux.ibm.com,
-        david@kernel.org, nrb@linux.ibm.com, schlameuss@linux.ibm.com,
-        gra@linux.ibm.com, seiden@linux.ibm.com
-Subject: [PATCH v2 10/12] KVM: s390: Disallow 2G pages for guests up to 2G
-Date: Wed,  2 Dec 2026 19:50:18 +0100
-Message-ID: <20261202185020.241132-11-imbrenda@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202185020.241132-1-imbrenda@linux.ibm.com>
-References: <20261202185020.241132-1-imbrenda@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=etMLyHs3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796237623; x=1827773623;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:to:cc;
+  bh=w35jCRlhRLLvHg58p8rFyCGw2hlF86JawSdZUY4ueM4=;
+  b=etMLyHs3Swk23lcmFAMlYUzHzfhkoJ8ELBxAbKvUodBAMv8hcho62OGs
+   Zbkdud4KZkYET8q6bPvMwajbUFzssGIIvFIrVEGnySMPxaGi9mbMYMyA5
+   mQXIBcRAxesfXwhHEa8CkmshiQqXjNQHPtq+3CgnqKgoH/ZVthq9ttHqo
+   CGFNsMJuimLjC03uS79HM19q/A13r+RgSK9bnQn0MVotBXQQHzl9Cvycv
+   EBYo4be4foOmeDxeE//RUnXH3hvyhpuNhBC11uTq6p3KtDfsuUPcHSp0Q
+   Dk6XCpQTHEJmD6xgM7lm9MEmbaAKXyr+3K4e+JKYwQbVfa8lgtPGM/06T
+   w==;
+X-CSE-ConnectionGUID: c4KDNYwPT+CehhPSSYfecg==
+X-CSE-MsgGUID: YiMm1ofHR9+BYmilQkGwPg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5139524"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5139524"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:53:43 -0800
+X-CSE-ConnectionGUID: jibrixlSQheoWEddUeOLOw==
+X-CSE-MsgGUID: mCxWmjMcTM6y6eFhRxRQyw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13701849"
+Received: from vverma7-desk1.amr.corp.intel.com (HELO [192.168.1.200]) ([10.125.108.47])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:53:42 -0800
+From: Vishal Verma <vishal.l.verma@intel.com>
+Date: Wed, 02 Dec 2026 11:53:34 -0700
+Subject: [PATCH v3] x86/tdx: Remove the early #VE handler
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -93,64 +74,153 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: QNfwXlaBYR96phwnaJ3IXI3ClQktgR4m
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3NCBTYWx0ZWRfX4FSb/AzlCxV9
- YJJI2hBGFDWtzJl4vcvzNuJjYU/hNER6E+2P2ZSI/L4APAkb6chDrwIOUgXuOg67nvwbI6KnCSz
- ucMSRxnH03DNXIsqxf/Bs9S5/5DfhCpZp0KyumBCaS8CrhSddAP6NtmJnH0RQQzbx2DfuZY/IL9
- KdOKlbVtHq//vS0b662OQJlqMPHCFJSkZF2VsmWKsL+x4x7gahU3743DfkSsBsZSCuoT/Gus2ny
- /zIkddZMUyQTgmx2qLxjGAC7mry7tD9v135fn3Zhn237BhzGLqnPsGPbZdl4wtg+DjhKBHkN39N
- 1DKbyMcn2GczX27F1GaMg5ndwJfUL449yvxK9IMpC4iPb+XTOH8XMPAaW/nTN2VXMDzjkwj5nE9
- S7+Yo1z846fNm1wHXmavWFcr/BLlBIqzkckqLVmdJ71iQCvE9sTvASRUBZKSMPTgiBOf55a7Tql
- zI2503y/yO/9fXO2/vQ==
-X-Proofpoint-GUID: QNfwXlaBYR96phwnaJ3IXI3ClQktgR4m
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3NCBTYWx0ZWRfX28DfgcqdvK0V
- 8xBYKkwK3UQ71K6bkJ4UnycrlNddzkGBkV36rA5z5Pm20kNUlLVFBSIb+QRRfYDqjM8T5R9J97+
- q3+K4x6uDd+ElLj3FPLdXLOKUeZLz1g=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b106873 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=0wzihvzkjKV-SC02:21 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=cSz8bIq6rPpAfU98cMMA:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020074
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-b4-tdx_remove_early_ve_handler-v3-1-54c340e251a7@intel.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOzQrCMBAGX0VyNpJN0lQ9+R4ipU02GumPJDW0l
+ L67aQvizdsOfMzsRAJ6h4GcdxPxGF1wXZtA7HdEP8r2jtSZxIQzrtiRH2klaW+GwmPTRSyw9PV
+ YpCNtTY2e5hqkEtoyqwRJkpdH64Y1cL1tHN7VE3W/WJfFw4W+8+P6QYRlt8VOwP7FIlCglZV5K
+ Y1QTGcX1/ZYH3TXkCUW+VcHwPhfHU+6HIQCA9KK7PSrm+f5A7/JxZUtAQAA
+X-Change-ID: 20260828-b4-tdx_remove_early_ve_handler-7c1463cf0f63
+To: x86@kernel.org, Dave Hansen <dave.hansen@linux.intel.com>, 
+ Rick Edgecombe <rick.p.edgecombe@intel.com>, 
+ Kiryl Shutsemau <kas@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-coco@lists.linux.dev, 
+ kvm@vger.kernel.org, Vishal Verma <vishal.l.verma@intel.com>, 
+ Nikolay Borisov <nik.borisov@suse.com>, Andi Kleen <ak@linux.intel.com>
+X-Mailer: b4 0.17-dev-e5168
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4319;
+ i=vishal.l.verma@intel.com; h=from:subject:message-id;
+ bh=f1m7Ahr3xFX1hMojKvFGIjKqwjnQXycNhNhmlG/1f+Y=;
+ b=owGbwMvMwCXGf25diOft7jLG02pJDNkCmfpXln6ceOzE7OqJrEv1Pqa+vOF8dMKp4uuzukMv2
+ fZlrreX6ShlYRDjYpAVU2T5u+cj4zG57fk8gQmOMHNYmUCGMHBxCsBENhky/I+Z3vD3/J31Gunx
+ kxby/Zr54vqhkOwfCk9by3Mu++wTCbdnZPi5rlJLXCCv5uaTu3+1Ulus5jBWHJVki9jiMie4V6p
+ KhAkA
+X-Developer-Key: i=vishal.l.verma@intel.com; a=openpgp;
+ fpr=F8682BE134C67A12332A2ED07AFA61BEA3B84DFF
 
-If a guest of size exactly 2G is being backed with a 2G page by
-userspace, gmap will try to use a 2G page (large pud).
-But due to the address space being <= 2G, a segment-type ASCE is used,
-which means that there are no puds. This causes some checks to fail and
-ultimately kill the VM.
+tdx_early_handle_ve() emulates port I/O for #VEs taken before
+idt_setup_early_traps() installs the real #VE gate. Per commit
+32e72854fa5f ("x86/tdx: Port I/O: Add early boot support"), it exists to
+support earlyprintk's serial driver.
 
-Fix by disallowing 2G large pages for guests with a segment-type ASCE.
+"earlyprintk=" and "earlycon=" are both early_param() handlers, so no
+console can be registered before parse_early_param(), which runs from
+setup_arch(), after idt_setup_early_traps() has replaced the early IDT.
+Nothing in the window between idt_setup_early_handler() and
+idt_setup_early_traps() does port I/O, so this emulation doesn't ever
+get called.
 
-Fixes: 46756c086310 ("KVM: s390: Allow for 2G hugepages")
-Cc: stable@vger.kernel.org
-Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Remove the handler. Any #VE in the early window now falls through to
+early_fixup_exception().
+
+Signed-off-by: Vishal Verma <vishal.l.verma@intel.com>
+Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
+Cc: Andi Kleen <ak@linux.intel.com>
+Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>
 ---
- arch/s390/kvm/gmap/gmap.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changes in v3:
+- Mostly a resend - rebase to v7.4-rc5, and verify it applies to tip/master
+- Link to v2: https://patch.msgid.link/20261102-b4-tdx_remove_early_ve_handler-v2-1-71361d14f359@intel.com
 
-diff --git a/arch/s390/kvm/gmap/gmap.c b/arch/s390/kvm/gmap/gmap.c
-index e54f911aa841..437abb32d2c7 100644
---- a/arch/s390/kvm/gmap/gmap.c
-+++ b/arch/s390/kvm/gmap/gmap.c
-@@ -802,7 +802,8 @@ static inline bool gmap_2g_allowed(struct gmap *gmap, struct guest_fault *f,
- 	return test_bit(GMAP_FLAG_ALLOW_HPAGE_2G, &gmap->flags) &&
- 	       !((f->gfn ^ f->pfn) & ~_REGION3_FR_MASK) &&
- 	       slot->base_gfn <= ALIGN_DOWN(f->gfn, _PAGES_PER_REGION3) &&
--	       slot->base_gfn + slot->npages >= ALIGN(f->gfn + 1, _PAGES_PER_REGION3);
-+	       slot->base_gfn + slot->npages >= ALIGN(f->gfn + 1, _PAGES_PER_REGION3) &&
-+	       gmap->asce.dt > ASCE_TYPE_SEGMENT;
+Changes in v2:
+- Add review tags (Rick, Kiryl, Nikolay)
+- Move LLM attribution below the ---
+- Rebase to v7.4-rc1
+- Link to v1: https://patch.msgid.link/20260910-b4-tdx_remove_early_ve_handler-v1-1-bf47a4d360c5@intel.com
+---
+Dave, I assume this will go through you - it has review tags and should
+be ready for you unless of course you have any comments.
+
+---
+
+Found with the help of an LLM observing that the real IDT is installed
+before parse_early_param(). LLMs were also used to verify this. On a TDX
+guest booted with earlyprintk, a counter added to tdx_early_handle_ve()
+for testing remained 0 after boot.
+---
+ arch/x86/include/asm/tdx.h |  4 ----
+ arch/x86/coco/tdx/tdx.c    | 22 ----------------------
+ arch/x86/kernel/head64.c   |  3 ---
+ 3 files changed, 29 deletions(-)
+
+diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
+index 1fcfaed515fec..3f7a96b85beb0 100644
+--- a/arch/x86/include/asm/tdx.h
++++ b/arch/x86/include/asm/tdx.h
+@@ -76,8 +76,6 @@ bool tdx_handle_virt_exception(struct pt_regs *regs, struct ve_info *ve);
+ 
+ void tdx_halt(void);
+ 
+-bool tdx_early_handle_ve(struct pt_regs *regs);
+-
+ int tdx_mcall_get_report0(u8 *reportdata, u8 *tdreport);
+ 
+ int tdx_mcall_extend_rtmr(u8 index, u8 *data);
+@@ -94,8 +92,6 @@ void __init tdx_dump_td_ctls(u64 td_ctls);
+ static inline void tdx_early_init(void) { };
+ static inline void tdx_halt(void) { };
+ 
+-static inline bool tdx_early_handle_ve(struct pt_regs *regs) { return false; }
+-
+ #endif /* CONFIG_INTEL_TDX_GUEST */
+ 
+ #if defined(CONFIG_KVM_GUEST) && defined(CONFIG_INTEL_TDX_GUEST)
+diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
+index 8bacbef62891f..288142062991e 100644
+--- a/arch/x86/coco/tdx/tdx.c
++++ b/arch/x86/coco/tdx/tdx.c
+@@ -737,28 +737,6 @@ static int handle_io(struct pt_regs *regs, struct ve_info *ve)
+ 	return ve_instr_len(ve);
  }
  
- /**
--- 
-2.56.1
+-/*
+- * Early #VE exception handler. Only handles a subset of port I/O.
+- * Intended only for earlyprintk. If failed, return false.
+- */
+-__init bool tdx_early_handle_ve(struct pt_regs *regs)
+-{
+-	struct ve_info ve;
+-	int insn_len;
+-
+-	tdx_get_ve_info(&ve);
+-
+-	if (ve.exit_reason != EXIT_REASON_IO_INSTRUCTION)
+-		return false;
+-
+-	insn_len = handle_io(regs, &ve);
+-	if (insn_len < 0)
+-		return false;
+-
+-	regs->ip += insn_len;
+-	return true;
+-}
+-
+ void tdx_get_ve_info(struct ve_info *ve)
+ {
+ 	struct tdx_module_args args = {};
+diff --git a/arch/x86/kernel/head64.c b/arch/x86/kernel/head64.c
+index fd28b53dbac51..7b8b13f454545 100644
+--- a/arch/x86/kernel/head64.c
++++ b/arch/x86/kernel/head64.c
+@@ -166,9 +166,6 @@ void __init do_early_exception(struct pt_regs *regs, int trapnr)
+ 	    trapnr == X86_TRAP_VC && handle_vc_boot_ghcb(regs))
+ 		return;
+ 
+-	if (trapnr == X86_TRAP_VE && tdx_early_handle_ve(regs))
+-		return;
+-
+ 	early_fixup_exception(regs, trapnr);
+ }
+ 
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20260828-b4-tdx_remove_early_ve_handler-7c1463cf0f63
+
+Best regards,
+--  
+Vishal Verma <vishal.l.verma@intel.com>
 
