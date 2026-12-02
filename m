@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204197;
-	b=IB2KA/q5QupD13LM4kx2ETclvGD07+DIUA6zThdkYQmf9ouSZYUCrijq3w2Al0wEsswt
-	 mQtqBZNTGW2fuZZjxowUXOr1G3oH1BdP+tDhDX9WBGYVPpq+ogNywxIYyi5QLx3r8TnBl
-	 ATfnliGPaWKSxD8q18etkZur80oq/Kt3xaY0FSsH+hAfMDM13OIY2xOMp2yJos/Zp2b0T
-	 4rX4I0DlhVsoi7F8gjFlhYQQg3SBxC0+d9Nd+qVv+XN1gQ6Xp0Pi5GCdkKkKfpfsu2j9r
-	 +B672uyj9CGoTfa2+3JbtSd+2NmehOm7K6f72onK1PZlcmGA8dN33ZppCd74m4+TlAA==
+	t=1796204451;
+	b=wImSpXmxcdmJkVfIjAAdiARsAz2mnMF767cRG8BIhoXUJXz5HD7xjW1i2343viyvSQhD
+	 apMPOx0z4nSuwmLLGNq/WnIPAeaOcUtsqnMeQ2NjEw4rbegFjEQ9/ts7eO1DK3VgZPR5I
+	 +6TZPGi5JkhjM1PgQLsrvJRYNqjMIvEz8gfImeIjYAlx/q1k9wFv5clCjgDac6c0wbWZ/
+	 VaSTVbivzfI1jaxUMEyxIObqNvb+DYLpGD2E0iF534iNvGtDTNeAw9MJ850GGjFJimWk9
+	 xpDEwczIzO+bafSDog+UtBKb7ggAVm1maQgVm5aVbAboyd6pa5/tcEHg06DYVOxj+iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204197;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LhNJFpWwAdXm/errFeDgg9cOrjom3dxTrp+F4Gj82Jg=;
-	b=JFJIeY/E+p3KxkI7vs0mXlNoe2UOVl5t4+8mnGsw1cKHStpISTiOGe8A69XefJktgNBd
-	 8UU9OwaKkdBtQMsEKxb/pbJCZSD1ySZghVCNq31uzSRtUXihNefDx7IWzPTxHYAuS15j4
-	 b80QGQUxefFxtRaBMZInqOIviekOdO1nHpxGYo0HseVagXGDSNNBtbR0zm3p7teEpIEm5
-	 KQvyBwswdBgwbfxkPa23YxSCvM3CGg9UbuvU5zzOCbDHpSqW+HsNJlHXJ/yl8zNSNTW8/
-	 1kGW7GOWyUjDSRBumxIjWBqykFSG66s54bJt5Ex+PjjFyEARyyMElUYHXciHuLNpPjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204451;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=hFKtklvO3gMEr2387brhn4HEprR5wTO3Dp/nHIKwPMg=;
+	b=uZuSFzeEpO7hciT1Yg0fqzDwu1P3CjQRunQ7ll23oxeSkVHyULSQNstwBajwkF3nkCBr
+	 oQXnBynepuEXsNXbtV3T9xxCG83bwqzXSNrESWhJNKJrZHmXZw5gwgOdlImoJdg0qIBUt
+	 CBrR6M8K8GdunvXN74Qtw+KmFzHlbw86265Ix1KL2zsElTXJu2YXyXv14mzLbIMaU0hhO
+	 kAa84ikrQrd4sFG9OXa/7OxckPpKjMuid4E52Y51y13KUJ4vt3PLfSRrGQ+ANIEB4gske
+	 gwFJ4T7WWmXPRc4u18L2+jx5Y+yvRjRhiuKl7sqxDdZXZ+neg5/mzRAzgYnkX/tWZyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoERje+y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B6AD606A322;
-	Wed,  2 Dec 2026 09:36:37 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bzqrOtD+;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E053606A323
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 09:40:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E053606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoERje+y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 883151F0089C;
-	Wed,  2 Dec 2026 09:36:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204196;
-	bh=LhNJFpWwAdXm/errFeDgg9cOrjom3dxTrp+F4Gj82Jg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JoERje+yJEVAP7daT6AJUw3y4IFcWZwYpvm5V6ajCYbgnMfNqsr9SdaWMCoF2cJTC
-	 6aQsu0V22p9q8gwJOGXDSOFCEWzzBiZHrdd/l5eI0+hDML4WcHmuCZeCKedXaUzy8K
-	 RQA625Gujj1PSTEo0ypZHy04T1z4RCIFIu70W5IhDSRW3AHtlDSbbjYPoVCQUtz6OS
-	 pNwj77C0179xHrPKve6asVHkivqpPK/l+hHirM0j6/Q2VD+LuT1Cgq43ml7flBbJLd
-	 kbQgESzoabUIR7GVPg/9RXLY43NleZe+JkyzfSe8Dejkdv4DBFd+Vvf8DWi8VcZz/I
-	 6d/rJhburgGMw==
-Date: Wed, 2 Dec 2026 09:36:19 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Eric Curtin <ericcurtin17@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Muchun Song <muchun.song@linux.dev>, 
-	Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Vladimir Oltean <vladimir.oltean@nxp.com>, Sabrina Dubroca <sd@queasysnail.net>, 
-	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Russell King <linux@armlinux.org.uk>, 
-	Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>, 
-	Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>, 
-	Fugang Duan <fugang.duan@cixtech.com>, 
-	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>, Kiryl Shutsemau <kas@kernel.org>, 
-	Rick Edgecombe <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jacky Huang <ychuang3@nuvoton.com>, 
-	Shan-Chun Hung <schung@nuvoton.com>, Geert Uytterhoeven <geert+renesas@glider.be>, 
-	Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	Sumit Semwal <sumit.semwal@linaro.org>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
-	Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
-	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev, 
-	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
-	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	linaro-mm-sig@lists.linaro.org
-Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
- selection on arm64
-Message-ID: <aw_jWZ_swp33wzh7@gremlin>
-References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bzqrOtD+
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9D2AB1570;
+	Wed,  2 Dec 2026 01:40:46 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D1DF13F7D8;
+	Wed,  2 Dec 2026 01:40:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796204449; bh=Z4uRti8b1aMM9xBK8RW6995u+jJnEuxwQCc83rXR8EU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=bzqrOtD+wvn0TiuIm4PGl4wpHj373Pz5/WyebrvFjofymGEb5D53o+s5z7ZxbCwrf
+	 j/JEe/afVJgmp7xV5gSmevFz3GqazxNOxHhw3Bazjai1XkEZY47yrr27EvaFKrpK7u
+	 Yt/XYszmTU30Ay5+hXwPkvM0J+wWtXZ6DoVa12tU=
+Date: Wed, 2 Dec 2026 09:40:40 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, Yeoreum Yun <yeoreum.yun@arm.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org,
+	kvm@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>
+Subject: Re: [PATCH v4 01/20] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+Message-ID: <aw_nmLwQQlnuKVWr@e129823.arm.com>
+References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+ <20261201-dummy_ptxp3-v4-1-9dec1da6a49a@arm.com>
+ <sashiko-outbox-243885@kernel.org>
+ <fb2de06f-67d5-44c3-8a6c-c9af571765c3@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -98,48 +97,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+In-Reply-To: <fb2de06f-67d5-44c3-8a6c-c9af571765c3@kernel.org>
 
-Obviously NAK to this, and everything you're doing. Stop.
+On Tue, Dec 01, 2026 at 06:51:33PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/1/26 18:49, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issues to consider:
+> > - [Low] mm/pgtable: malformed Fixes trailer and invalid SHA in commit
+> >   message
+> 
+> Yes, that needs a fixup.
+> 
+> > - [Low] mm/pgtable: commit subject names pgd instead of pmd in
+> >   offset_lockless list
+> 
+> That as well, I fixed that up on the patches I picked earlier.
 
-On Wed, Dec 02, 2026 at 03:17:36AM +0000, Eric Curtin wrote:
-> From: Eric Curtin <eric.curtin@docker.com>
-> The patches here convert RDMA drivers. They apply on top of the core series
-> [1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
+Sorry for typo for last hash. and thanks.
 
-The 'core series' is you taking somebody's previously submitted work, feeding it
-into an LLM and putting your name on it.
-
-> of each other. Patches authored by Ryan Roberts come from his v1 [2],
-> updated for v7.4-rc5. The full tree is at:
->   https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
->
-> Testing: allmodconfig with the option enabled builds cleanly on arm64
-> with all of these applied, and the defconfig kernel boots to userspace
-> with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
-> this series is not otherwise exercised on hardware.
->
-> Tool use: these conversions were prepared with an LLM coding assistant
-> (opencode with Claude Sonnet), driven by build errors and followed by an
-
-Sonnet... *shakes head*.
-
-> automated review pass. I have not hand-audited every patch, so please
-> review with that in mind and tell me where you would prefer a different
-> approach for your subsystem.
-
-"Please donate your actual human time to stuff I got an LLM to do and do not
-understand."
-
->
->  .clang-format                                 |    807 +
-
-<... 12 MiB of text ...>
-
-Sigh.
-
-Please stop with this, you clearly haven't a clue what you're doing and we're
-not interested in your faulty AI slop, thanks.
-
---
-Cheers, Lorenzo
+-- 
+Sincerely,
+Yeoreum Yun
