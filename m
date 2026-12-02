@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245453;
-	b=MjcQMGrZ5H2zv9aM7YVpX1SeGQ3h+G7PiZkwnE8ex3g4A2dfqXndY8elfZDh2fMCI9mF
-	 vuZuJ1ImqM8WM1X4HItU5DCfzVrguI/gpdVuFsngvHAJnb2umYzYA1z5vUqDCA5bQP5BU
-	 h4fPaGZn/vR1QsnEmbtD4OKq0GDosY/IE9T53ig99L9tkxtnznlAr3xIg0bAHBczq2Awm
-	 UbvAJPAp8RdZtnZp0egTu04UM7VP9tpnAlxKzNAWF+mxmBdI1jLrl5QQ47h8F/uqycNhF
-	 sM9vkAI+AKXHAn0K92mW/32aN9KSYN3wDKUt2IVFbj5vAhyIQ0vsGLl0rJPmdmeL1Sw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245453;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=AhSLzcu1PA0IQafJOTPsA+ayii8ypJyfDjQCZ6vFdHQ=;
-	b=djsPO8NZfEcudFwVXiA52WeMbuc9GKpoMx0bMHQx121yCWD1VJFx8L78q3AHIcTOmhjw
-	 df4A5cAqctIuzwxCASo+KNGivaUhJwkp4VpC82XEXhRHxjPqb3EDhkMcFvrYOA1CKhMhq
-	 EPsdY8x5dS7RNhoMeJNdYgV4a0L0rff0hUXndon/8uSPxmQwtZoOhqhJtjvaxFiYcwLKX
-	 I1AcIWyQ0tF92mZ+oJ6z2KoC5dUB6xMCegwQIKLUacDUXdC2OJvDrwWPnaNNIh25kizNj
-	 c4ezLnFBS/0TlujQ4RbiGRdko7mBboN75xUDXcbFFCmC08ocKsCypncyZSypk35tY6Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TupSTW0v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796245471;
+	b=CzspnXQyEVhdCM65m3EfUPd3qXKDQZa9gtku/3ych3vGzQBaVeSB9AL+bV8ODVmb5vNC
+	 Pb8QbtB0TrzaE2OoGGD+roFj8nwOoBnIx3qzKyIuxvu8AUoFw7oSkQRps+UWsPJNGrzze
+	 NqRpLw43Pv6B/2BGNV5nNMLm+yc85upZ6AN2QbvhF8ZTo4pY48rnESG2cyH88xUMu8D3a
+	 VQyHxWJQFpdFnwDrozMYj1ZoZsKDEJOOTP/ELBdDcLVvQfN9wAelZm7QyeVrKsUbFUl1Y
+	 FXTF95++Fmk5cAtSUsmohhi+xYxlPX4YmUitE1lwhARYhtTt34V/sS2YySGg9/VpjRQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245471;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=IMLxRGXu3w+/9GSWnnMrp200pn3E/CURWnJtjseoowY=;
+	b=pxLwp9kG2wCM0niO7U3/e4tmX8TmoynNFslGn0TTvkzl0QwTyDTuiFeUGfZPSw122KNE
+	 65lkKi/HvSGiDcAKaFegWYT91w6v4OFNIFdThDd9sHj9SreH0iycQ2HJljElpjr1MymAt
+	 YmQgsEnOCopH8L0IEEMnfsUpNZPWP4g1Inle+/no2/NsIG+ZsVPxnhq4kvY8E9hoZpjkp
+	 NIfVI3JcPohDADTq83VCrOV6mTaseGMdJfe7d5vXWwVg1CiXeGV+ABamWTFKQFslluv+P
+	 FnLNjYG3HtwvdePdaY1c43tIxuxeD+nLFUl0GBmrdb1Ey5tw+WKfS9N7XExsZu6OzhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=MwnvL670;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D7A1606A330
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 21:04:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9E4606A6B3
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 21:04:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F9E4606A6B3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TupSTW0v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C78711F00919
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 21:04:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796245452;
-	bh=AhSLzcu1PA0IQafJOTPsA+ayii8ypJyfDjQCZ6vFdHQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=TupSTW0vARHbukvhyMjhrBNHMh5qeM4oc3SlQUOdtP89DVxBZn97fIxqhuyCjB182
-	 5ftEOkT5jVKYDyvNIAaWasX0j/j3udmoGNb6lMgk6TypAKfZnXgjQC7i23KS4lL00G
-	 XbmR7rQ2/I1NkrMtCNeoBhCKZ6JiTL5n3Xun+9piD+y0rjiitMCRibVgnv7tKJCgnp
-	 jlOQeN0uN9NhW6yxUyxJoL0o9y821v492MX+5rulL3VoQbB7u8GuibbTdYjA+DENiu
-	 yOhBoYGeetvyoTFAUAD6sJv2SosxUJQTLkiGM0FbAnurT3Osu5+IUM2HzgQqX1tkDy
-	 8cIdqzRAbWC/A==
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so2169065166b.2
-        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 13:04:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHao+6x2szn833mXV2VpGmnx1yU/fkAYNQx0VMRqtT0MOrlA524tE8fAWBuSmVmUxfi+rg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/715DmOcIDjTatPvgxBDIr5LuVy85ZhVND9f5XfFBV8ZmCssPy
-	VbHGmJWPACb0GwTyqKKtUGuQFerBhr5iuDgHSxxcLoCjZZwkUVkdbHOQox+ZWi2TtYU9OQ3g8PX
-	uhZGrHYJhtAjbqHNzzBlSNNVVajEPTwE=
-X-Received: by 2002:a17:906:f583:b0:c52:1c03:2cdf with SMTP id
- a640c23a62f3a-c521c03327bmr818369266b.34.1796245451400; Wed, 02 Dec 2026
- 13:04:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=MwnvL670
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b600fae14dso5318758b3a.2
+        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 13:04:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796245470; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CmIH3Q89KxUIy8RjImMK/B4KbFAmXqikTOqjLrik1hwIfDelr3unrDngeDPpZPR+tm
+         OQMEElW3sCLu/qdSVfnaYsb528vQrjvQQnWYl2nCF7STiZ37fsHz/8T00+6QYSfTUjSQ
+         KfpyHO40cqlI6IpD+Mc1ORLuoFbt+bZhK61IHspdJV+vqdFYfbjW4h/bk6Y7DOdf5Urq
+         +zQRYWy23HA57mxaCRPzHEgRQuhKp6hzjzDqgTPu8IGLT/2epSR4ZBczgTUUVIxXyK5W
+         DyQQjlQVsGi5w+eudZNH6WjIcvjkk3UgBovTjAY5bOXXZLLrUVlJn3q+xIR57xEY/iat
+         NrTg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IMLxRGXu3w+/9GSWnnMrp200pn3E/CURWnJtjseoowY=;
+        fh=SoDbGXTM0HfDJMsZf//t9acp90M/BH7td9FMFF49YQY=;
+        b=oE7vIokJRXleMPWjCwzaB1t16nAhb9GoSuwHiJmLumVynuBv8I7Gye0xQlnn4FlAlY
+         08n1uZ8GI682kjh1KL2ndS45NoPGR4lo3FLwdhDYe8DSxC3ZU1q/1TFhxJqAEtSbuRqf
+         6Z3wHQHum8EBM+A9/SlNaQUSj1i2OfXEAb8GZRSbxEATOrxHomo8mandeMLnD7amcTKm
+         hUvZ7gBo783gT/kTwIOp2k8MTNlkjGKEskiOSAoityanyfFbI/vIqAqzrmCX5zNsvcEW
+         7SrL5wrMukOBoNz5Ey1FcsXihFGQSQ9hKovZ1N3grUkhz1KDZ/keFp9fxHuyZye1UvDr
+         3Atg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796245470; x=1796850270; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IMLxRGXu3w+/9GSWnnMrp200pn3E/CURWnJtjseoowY=;
+        b=MwnvL670sKYj373CzZlHMU+G2mb0hnDBc+2fXHx+njQp/AaEWHgMkrtrLliz/xruni
+         0/y62eBCaXU2PPWECvvy6g8oO5v8Mx1RtT9GK9fgggnYmCKG6fukcdEbVJIOSbFX3ph3
+         CfH3ZXHQtjesrfSzP+kBSQLTreFXq5O0xTTc21JhrUWgY7SvZY77hkdJH/++1IGJyDXU
+         BOgXfRW3i8CWxuo3LbpkaHOmUePQxrUiPggbcbA97oURe1k97nlTEfUp+9BhyLbD9djo
+         rsXWc0+OHsci/hPZA529XlZ+CcI5yWIFbZYysFaKUFs7SfND5KNnXaqayXKSWQx6NB8a
+         Bjcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796245470; x=1796850270;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IMLxRGXu3w+/9GSWnnMrp200pn3E/CURWnJtjseoowY=;
+        b=i3z11iNFo5mrtb3Y74+s/r7HnX7kW8R4+4n4DcFcFiGP8v8CMDydw4HWvEL5voXMhz
+         tIZ61XiJunAUKasekDQXfviuTt0QH+MEYWCAMe2L3IPmQNcuGPiEYglrbxubkRSikKng
+         6zgFX5oGEiqxs8kQhw2TuYDHWCxUo+PGA5SaoVeKJCWF76UAxwmkV2l8sqgZRUXPfOW/
+         4v9NknnZsz+wtHy49GwfjQ0B+lMDeOMXX2hb2Eg7IZmdbJgcwzc4h8iPjgi3mzffRY/8
+         OF8sHsXcdvXEDWZV30EGi40feMp78fyORRHuUvJ1NeEC++PVdzZz3evak0FiGme3JGyX
+         fuQA==
+X-Forwarded-Encrypted: i=1; AL+hErFbigSATquqTBpRCCy9GGRSLu9bhb/fP4Vo8ounpFJ4Vao55jYg+E3ToSJ6cdC6W857acw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z98GYsDFiXrEHUHjyaXppKWPD1B/6fhjypDPX5XpWX8MVTVGif/
+	n5dkqpOd9uKVKpiAfjX5Ckljosf3VeFtAXc3jhbOlTytD9ZdpYWPLkRiCxxDMb0rfZcqtmG802V
+	3/x28ZgHCfTmNUW9GPR4imafxYIBBYPWEz5Eh0PAP
+X-Gm-Gg: AZFdTZfLpqNLteaTfYgS98DCM4OERzuQ6D5/DlSn0/qziqy94F8/wdJmrCHDk04UrZT
+	NnWjTYdYKO3hNju8xCEE4U4VxYoX2G/dI5HiR33WyYAqkzpUMD9LPVpcb6bxNXW+E+5rlgBwe/H
+	xn1xttqq8H3b2cim5MwTJGOvgnJoOAggogrvbGC+CreVsqtuWAalgFt5t0JCWMu3eC0OOBlKgef
+	32MmXqxlCLjisRF9OEEs3JMJm7mnugPCfm/Bb9FUBnmTPPyJDle2H97Juyu5Ex27Pmnn0MYthlx
+	0OI9zAHiFCBL43KdqCQabPVUKwR/LMrq3m30N84wPKCQLcejro3veq//ikjDEnpL6xe5f6WvRv7
+	KJPCPkES937MDr9iHUq83pv4LCFrgE4sswv9YLauO55xHJE1tbn5PyGEeAAo2cRP+rZHv
+X-Received: by 2002:a05:6a20:7350:b0:3e2:86b6:9bed with SMTP id
+ adf61e73a8af0-4014d75e099mr48330500637.57.1796245470203; Wed, 02 Dec 2026
+ 13:04:30 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,85 +104,109 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-3-yosry@kernel.org>
- <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal> <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
- <aw9w9k2viyG573Km@seanjc-mac.roam.internal> <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
- <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
- <0f15903d-8354-496e-8d03-3ea3e15e38df@linux.intel.com> <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
- <a46e2a28-74ef-4cde-bbd9-24b35e328d07@linux.intel.com>
-In-Reply-To: <a46e2a28-74ef-4cde-bbd9-24b35e328d07@linux.intel.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 2 Dec 2026 13:04:00 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zMnKaxY3LMfC6J13HBRFOvyf6p8t-yuC6j6K=sV+vc9tw@mail.gmail.com>
-X-Gm-Features: Aa3M54pbCyISGVcs8WvM9SMwgv6JTrcGfoYgz-7aMmdjuGuJTuibiEvdU9tl_08
-Message-ID: <CAO9r8zMnKaxY3LMfC6J13HBRFOvyf6p8t-yuC6j6K=sV+vc9tw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
- to guest LVTPC
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-Cc: Sean Christopherson <seanjc@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
-	Mingwei Zhang <mizhang@google.com>, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
+ <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
+ <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+ <axAEv-44Uw5tOsBE@gremlin> <20261202084730.7045b3b9b45fa43a89a9d3ca@linux-foundation.org>
+In-Reply-To: <20261202084730.7045b3b9b45fa43a89a9d3ca@linux-foundation.org>
+From: Paul Moore <paul@paul-moore.com>
+Date: Wed, 2 Dec 2026 16:04:18 -0500
+X-Gm-Features: Aa3M54o_59D150nMQnrEuYWTzuS8nrfe8JVzNZZqJrjeM4I5-JrZ3Is85RYs30c
+Message-ID: <CAHC9VhQGnnoik9ZvD4mVcuvwCXg0pz-FCzP46Ado6bwoO3-i6g@mail.gmail.com>
+Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Juergen Gross <jgross@suse.com>, 
+	Stefano Stabellini <sstabellini@kernel.org>, 
+	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Jarkko Sakkinen <jarkko@kernel.org>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
+	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
+	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
+	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+	kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
+	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, 
+	op-tee@lists.trustedfirmware.org, netdev@vger.kernel.org, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> >> IMO, making active_events really track active events could be the simplest
-> >> and straightforward way to fix this issue.
-> > Taking a closer look, I don't think this is viable:
-> > - active_events is global, not per-CPU.
+On Wed, Dec 2, 2026 at 11:47=E2=80=AFAM Andrew Morton <akpm@linux-foundatio=
+n.org> wrote:
+> On Wed, 2 Dec 2026 11:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org=
+> wrote:
+> > On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
+> > > On Tue, Nov 24, 2026 at 9:04=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@ke=
+rnel.org> wrote:
+> > > >
+> > > > Move from the deprecated mmap hook to the new mmap_prepare hook for=
+ the
+> > > > policy and status files.
+> > > >
+> > > > The policy file only sets VMA flags and operations. The status file=
+ remaps
+> > > > a single page, so use the PFN remap mmap action to do so.
+> > > >
+> > > > Acked-by: Paul Moore <paul@paul-moore.com>
+> > > > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> > > > ---
+> > > >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
+> > > >  1 file changed, 11 insertions(+), 13 deletions(-)
+> > >
+> > > Similar to the vma_flags_t patch, I didn't see this get picked up so =
+I
+> > > just merged it into the selinux/dev branch.  If you are merging this
+> > > via another route let me know so I can drop it.
+> >
+> > Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop=
+ it so
+> > you can keep this in your tree?
+> >
+> > Andrew?
 >
-> Yes, but we can extend the active_events to per-cpu, PMI is per-cpu, right?
-
-Maybe? I didn't take a closer look to check how straightforward it might be.
-
-> > - If active_events tracks currently scheduled events (which is what we
-> > need here AFAICT), bailing in the NMI handler can miss a PMI if a PMI
-> > was in-flight or delayed when the event is scheduled out.
+> Yep, I've dropped "selinux: convert VMA flag tests to use vma_flags_t"
+> and "selinuxfs: convert mmap hooks to mmap_prepare" "because it was
+> merged into selinux/dev".
 >
-> Generally the GLOBAL_CTRL is cleared in the entire schedule_in or
-> schedule_out process until the scheduling finishes, this would prevent the
-> PMI is triggered again in the event scheduling in theory.
-
-Hmm yeah if we always disable the PMU first (and account for NMI delays).
-
-> > - active_events is not necessarily 0 while the guest mediated PMU
-> > context is loaded. Other PMUs like Intel PT/BTS could have active
-> > events AFAICT.
+> - assumes that the patches weren't dependent on other things in that
+>   series
 >
-> Yes, Intel PT is an issue. The simplest way to fix the issue is to disallow
-> PT and mediated vPMU to work in coexistence.
+> - assumes that Paul doesn't lose the patch ;) Not a very trusting
+>   soul, sorry.
+>
+> Traditionally when this happens I hang on to the mm.git copy until brooni=
+e
+> says "duplicate!", just to make sure it's safe.  I'll come up with a
+> less disruptive way of doing this check-it-didnt-get-lost thing.
 
-That was also a sticking point in the dynamic PMU context switching
-RFC, Intel PT and BTS use the same PMI vector but are not mediated (so
-are not scheduled out).
+I'm sure Andrew sent an email when he merged the patches into his
+tree, but I didn't see any comments in the patchwork series saying
+they had been picked up so I merged them last night while trying to
+make a dent in the review backlog.  My apologies for the confusion.
 
-I think changing the semantics of active_events or adding mutual
-exclusion between Intel PT/BTS and the mediated vPMU is a larger lift
-that can be explored separately.
+Regardless, both are now in the selinux/dev branch and will be sent up
+to Linus during the next merge window.  Please note the small tweak to
+the selinuxfs/mmap patch's subject line.
 
-> An alternative way is to move perf_load_guest_lvtpc() into
-> perf_load_guest_context(), call perf_load_guest_context() between the
-> disabling perf contexts and enabling perf contexts. Actually it goes back
-> our previous implementation.
+7826de2fcd50 selinux: convert selinuxfs mmap hooks to mmap_prepare
+cae5ac463902 selinux: convert VMA flag tests to use vma_flags_t
 
-I think this works as an alternative to this patch, although it still
-doesn't guarantee PERF_GLOBAL_CTRL being 0 when LVTPC is switched
-AFAICT. I think perf_ctx_disable() may not clear PERF_GLOBAL_CTRL if
-there are no core PMU events being scheduled out. Also,
-perf_ctx_enable() will re-enable PERF_GLOBAL_CTRL before returning
-anyway, so KVM still needs to clear it afterwards. So it doesn't buy
-us much compared to this patch, does it?
-
-Additionally, we'd need to restore the arch hook which I think Peter
-didn't like in previous implementations:
-https://lore.kernel.org/all/20250815113951.GC4067720@noisy.programming.kicks-ass.net/
-
-> I'm fine with either way.
-
-I think out of all the options I prefer this patch because it's a much
-smaller change and is more stable-friendly. I am also fine with moving
-perf_load_guest_lvtpc() into perf_load_guest_context() if others are
-okay with it.
+--=20
+paul-moore.com
