@@ -1,60 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224584;
-	b=FZYyFiPhX4GCsejtzrVvM1RzOHWR8un/Vxs4ALLwUDDou30oaLvaGZ2G1pWcDJEfron7
-	 dDbSmB1Pqvp5MdndD1/WTwmnCRW/hUyeR22OP32srwZxhIrgWX09v3ghMqBBX/8mvpR3Q
-	 iDbLeOxytV9AjJ61H0+/MXqbjaq7eHAiJmDVwKKBB25Ku3/IUlFbBZoRNVbbARdI8cumJ
-	 UvOiQP5Kj0PSv68IRiSZMPECMrbFyyK7XcGUd97XWrcTX0fbsJR01B1MzIqoXzFZRhMym
-	 cDdH+VZ0edVf9rzBXl8qdLtFvhtgsGhgELEI5cn681rh+wjlc8HjM1Ho/Q/PU2F7SSQ==
+	t=1796225058;
+	b=Q3XQA8l+mu1GONGyH4pbOeQwaobPjx4s7tbny+aSa7rcOEhbk66QxWCZK3AgJoQ8kWNk
+	 jvz255jWBojVRkCgmEbDKJFlC01co/zBbdQ/PUZSssKhWYWlf//IW+N+kCkpFRPxs/2fZ
+	 1GHHu+XkQaKVuABjKdS7cmBNSuAJHX6itJfYkOlZroeAR+AqbvUVFNrleZmzk7ZaUxKJs
+	 wx8e9dHMPjwwgEPfzakp/JhXWzpy4i+YAKtH95cVKkm5pFTfehb76nXx4g9ehFh79imTy
+	 Gog/27dIxBnerBs/RFF6rais4XIPhqA+QiUk5EDvP8gm2D69Cpy6Js5P3VIT0AzVLzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224584;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=yBCtVYIJQISW7YhqGBT5swU4Wo/M5GVpktzOchstFC0=;
-	b=LhBJrmEjTZFe5yaRddr8t+UW8sJlnnH13M0Y+Bn8sU2CdKzOsDf/Sto9Zd4AzZhnq3Zq
-	 V4Z0QR3VmRY9zL5DQ3m69gQKcbGzJWV1dzbPjyQpoa2E5HJ6UuPkdDqVuXwd+IXirvvDw
-	 JmslszFmmEDfosVCoOLsGyXDeNtLbWdh4mB8jCSFETH6J6RqSlGXyBLWmGVyUREXsLRgs
-	 5boeQeRCUKULlgDyBP0y/ZFVKmImjqSKaTAVp8Of8Plf2XMlg/fa9TAeagbG4XsE/SdGx
-	 iOAm1vuEMqVsYYA3hbKP5VkEwkz8iDm5p8bmkO9ELGN1bXEXD8vZ0w8a/TpF5+1jQTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225058;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JzLE/LlLoGJP0lgVwHDpmBYHYAwKcula9f2ro/NVemc=;
+	b=FFWXbFni0DxUCz6llb/89/cR2S7tnmWa5yOG8SqbLf3huKvZL93snkZC/yAl2q/JpRKY
+	 zRPgysZaJBcjxYzI3G8SMNjk0BgGpd4IJql4YK8agOJvQdLK6Sk19PMyb+K8fpwkOthMV
+	 SnFsSrDyUowSnWo57jTQx1gHpXG7kOS71O4LFQzFkVVQPHd0PfA+lpO27/mx1Ntj+HByr
+	 1YHMrWnna7yIdiRK2gQkcs7IRnY+1umFC8rPic7dnezU2KEt6d2pkxU4h+Fw96XnB3y1Z
+	 oRRKdYz4DDNx7hBIUf76YrMWioEv2Y9r6PLrCe6rhFHYbZRXy12wdiEX17H84oDmkAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="W+OzmS/C";
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hUUeyWHz;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B78606A327
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 15:16:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B78606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AE0606A681;
+	Wed,  2 Dec 2026 15:24:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8AE0606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=W+OzmS/C
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202151620euoutp01d78e5b8c260a760b71958a332db37e26~teL1NEv3f0032000320euoutp01W
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 15:16:20 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202151620euoutp01d78e5b8c260a760b71958a332db37e26~teL1NEv3f0032000320euoutp01W
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796224580;
-	bh=yBCtVYIJQISW7YhqGBT5swU4Wo/M5GVpktzOchstFC0=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=W+OzmS/CZcVF0yQ1qsotaGMq0S5RRA9/fnzc1+picmC0qfpVcmpULdTDozOZrKQCC
-	 iFiQ9ENsyjuXlbq9v5PA2Jm0T4vWh5/Qi6jwYymyzU+WmQSzJTntOwLKf1+AVXlQQG
-	 9aASE312qfvSEk0g1e4ysnWnympV7Z310dMyrijM=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202151620eucas1p2f73d141154163ce115e0623c8e7c8b8a~teL0ubY5U1981919819eucas1p2t;
-	Wed,  2 Dec 2026 15:16:20 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202151619eusmtip175497445bdbc009fca91b15a7c877d8c~teLziXwHJ3171231712eusmtip1M;
-	Wed,  2 Dec 2026 15:16:18 +0000 (GMT)
-Message-ID: <e656d896-e59f-4f49-a7a7-91e702d77e88@samsung.com>
-Date: Wed, 2 Dec 2026 16:16:18 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hUUeyWHz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796225057; x=1827761057;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=JzLE/LlLoGJP0lgVwHDpmBYHYAwKcula9f2ro/NVemc=;
+  b=hUUeyWHzgrv30vCgbNDdWwkWG5IEHB7gP5SVSyoFBZpgmO281/Ul8UNj
+   zKqlNop8evvY6N43oTmyx6zDilU5uz4w/uBHDD6NKWfz7kWcWAgpgv22Z
+   FaOd9tAavsGn3Ek4bCgx7egRIc7zLWw4RyfxG4XQ/OU0zx8pyW0orQVYD
+   D2K7Rd2JvoHw50Xk6ARvXac32P5FquKkTtYgY8QNBCOH4e3MJHk+9redn
+   V5HnOdw42mm+0qcJKyQX14B3ddhK/MNhDMIElIZV0gVyaW/nWWxY3ROA6
+   F3Ko2fjbXQBPflEssMg+xtniRWkyygnV7u+uRY0C+lGAGi14Q3qwpMmPZ
+   w==;
+X-CSE-ConnectionGUID: TzfowH3jSGGWp2yzpFkP0w==
+X-CSE-MsgGUID: Ra+ukDLySCqpdu5izSX4qg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5063344"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5063344"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:24:15 -0800
+X-CSE-ConnectionGUID: Urh1vsWMR4ehlCTxBZ/S+g==
+X-CSE-MsgGUID: FMxBo6RRQaCNELAbOXtxjw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13353228"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.33]) ([10.125.108.33])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:24:14 -0800
+Message-ID: <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
+Date: Wed, 2 Dec 2026 07:24:13 -0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -64,97 +73,104 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
- reserved IOVA size
-To: Jason Gunthorpe <jgg@nvidia.com>, Bryan O'Donoghue <bod@kernel.org>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, iommu@lists.linux.dev,
-	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, Robin Murphy
-	<robin.murphy@arm.com>, Joerg Roedel <joro@8bytes.org>, Will Deacon
-	<will@kernel.org>, Leon Romanovsky <leon@kernel.org>, Sibi Sankar
-	<sibi.sankar@oss.qualcomm.com>, Honglei Huang <honghuan@amd.com>,
-	prakash.gupta@oss.qualcomm.com, Alex Williamson <alex@shazbot.org>, Dikshita
-	Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar
-	<abhinav.kumar@linux.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
-	Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ James Houghton <jthoughton@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
+Cc: Sean Christopherson <seanjc@google.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
+ Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
+ Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
+ Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
+ Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
+From: Dave Hansen <dave.hansen@intel.com>
 Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261130195457.GW114472@nvidia.com>
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261202151620eucas1p2f73d141154163ce115e0623c8e7c8b8a
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
-X-EPHeader: CA
-X-CMS-RootMailID: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
-References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
-	<CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
-	<20261127115849.2780625-2-m.szyprowski@samsung.com>
-	<nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
-	<20261127142912.GK114472@nvidia.com>
-	<dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
-	<20261127172626.GQ114472@nvidia.com>
-	<jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
-	<0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
-	<21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
-	<20261130195457.GW114472@nvidia.com>
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 30.11.2026 20:54, Jason Gunthorpe wrote:
-> On Mon, Nov 30, 2026 at 01:10:03AM +0000, Bryan O'Donoghue wrote:
->
->> The other direction is to have venus and iris register their own IOMMU
->> domain and then the address allocator they will provide places the floor at
->> 600MB for the SID.
->>
->> Jason, do you think this is the right approach ?
-> There is yet another thread about this too, and you shouldn't this
-> because you loose the DMA API and all the cache flushing it gives.
->
-> I suggested that people who want this should follow the old design of
-> PASID to get a dummy struct device just for the DMA API to use with
-> its own private iommu domain.
->
-> However, that still leaves us with the issue here that the DMA API is
-> not aware of the weird HW limitation.
->
->> drivers/media/platform/nvidia/tegra-vde/
->>
->>         vde->domain = iommu_paging_domain_alloc(dev);
->>         if (IS_ERR(vde->domain)) {
->>                 err = PTR_ERR(vde->domain);
->>                 vde->domain = NULL;
->>                 goto put_group;
->>         }
->>
->>         err = iova_cache_get();
->>         if (err)
->>                 goto free_domain;
->>
->>         order = __ffs(vde->domain->pgsize_bitmap);
->>         init_iova_domain(&vde->iova, 1UL << order, 0);
->>
->>         err = iommu_attach_group(vde->domain, vde->group);
->>         if (err)
->>                 goto put_iova;
->>
->>         /*
->>          * We're using some static addresses that are not accessible by VDE
->>          * to trap invalid memory accesses.
->>          */
->>         shift = iova_shift(&vde->iova);
->>         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
->>                             0x70000000 >> shift);
-> Is this HW or software that is motivating this carve out? I was never
-> clear on that..
-If I got it right, the addresses below 600M have special meaning for the hw,
-so it is the driver role to avoid putting generic buffers there. IMHO it is
-not strictly a HW limitation and I'm not sure if the early mentioned
-device-tree based approach is the right way of solving this.
+On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
+> Also about the masked user access path, the principle of that path is to
+> be branch-less, the whole purpose was the remove the test/branch from
+> access_ok(). With your new check it is not anymore branch-less
 
+Branches themselves are OK. The problem branches are around access
+checks because they potentially allow transient execution paths to skip
+the checking.
 
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+In this case, the new check forces a return before any accesses happen
+or any bounds checks are done. If the new check was incorrectly
+speculated, we'd just have transient execution doing what the
+*architectural* path is allowed to do today.
 
+I _think_ that's OK, at least from a spectre v1 perspective. But it
+could definitely use some more eyeballs on it.
+
+I do agree with you about the code size concerns.
