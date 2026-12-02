@@ -1,59 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216321;
-	b=aF53j4UV6oR4SubRMmzE+rTDRJqrCC5gLP111XbcJcAwg0ocU/DtN0Xk4DU7APmy5igL
-	 9Fz5Fx5Oxs8CQyewH6lpN88OM7SznGiVyOSpviMlQK47lNBv7mPUE1l2O97vfFeJDADWw
-	 vG+Dz+JECPuV8gbWHJb6BICsijxYXcgWrGs1KqLLVr49JTj8w95EoLw1jVZ0tcpiw/qLe
-	 ldGrBQlcaD9BYbGBJZup0AuHLosYw4qcMiGISj070YaRa/Eqm/eAa8eAa1wZ7LcxjcX6M
-	 o2nXZOHzqgTEa7MBmZ8riJpkWUjxT5xM9C6t+TfEvzr2iVimbzFzJQpNMSqmQGX1R2g==
+	t=1796216582;
+	b=ZWuS4VlKjU5pAEUMIZD7uxSuH8Ctx7qEYtKtBZsDLlKbyGueXQ7r34cipQxUXERkg9P7
+	 D6SEA4xiVamYRemzzS8p/p1KEiCJ2CArnLoYFeSGeki0vA3Fs9z/OaWFT+wtNFjjySGNK
+	 asZy5iNFcgsjgEtp35wrqrtded/9Rtais635eZJLCtMhcDhN+SYfxHUB3tSR1BrP1zVe1
+	 Tv7w2qxSLCWGzEtfZktaVntkJ6qmM01jrGb4CR8j9ryQu0ktPy9zeLQHtEIrvInUOpv9i
+	 k5I+lPqL6bj4y38x2CnFZHZt2TauOjFaxvS++5HYpTELDHq+joZPL+X4P2JaF7tR7Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216321;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YUDS1Dra7K0+BktQFa3qSFj1C8YuxBRcN7wawXlNcnI=;
-	b=aKq/Oq5G7dHH1xH/+pG/MMOs2x+eNe1RlMZKY6NjGoUdpbH2HA2NFiVwbMWBpF2BIA4R
-	 EVDayRZGaut1LjxvpH8tXYY9qXj1I2aHqIyCHjMZNFDtzxE8qhlNealfBXJmjLOjOOMoU
-	 1QQgTcR5Sec1eHTsb9c7nQHMCIkevKk6xqYvSoPRGT2S5fVcITBQgKmEwU6vyHwJj7OkK
-	 zU6gXHLAs4ojB1MGw3YwjH8T+nwKTF4SbJ40jOxlKTEELml+KkZ51M3Cdg4JJ+NJq5qKy
-	 9IiKPEBPVs4m2YO04kTTyd5WFfAqapwaRFqest0wHiaA2DqvRZpTuD7UCiqJmrLydMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216582;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=;
+	b=HyvQ0gXO8wCJT7qc/VFwaetIc6KZpikwC1dKangN69qJlvFBJz2iNENSDhSDgnZn34Xc
+	 tox/vsSXbJeu8oOB5LP9FPiCBrV8naF14F4wmQpbq0yZ1PAGT/R5lN5yBKCwrWwuS/LDp
+	 gHnJKvriuqzC3HhBoqbYK+mnN+4pQFEmCh8RSKuu3pZIPl/qK2N9zdXQq9Moipjw+qjMz
+	 +lZqHh1bzvmyKf2hUPZZUlSX1mbPJ3rg8euagHrdQhBJVn+GWObFGVy9A2fgXVAmHuTWP
+	 zHu8L9XAuOiMsnlr4PXcqMBLUo8n7avE2zf5uEFa6c4NvYwnV4rWq27MbrL+/h2nkWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6djyaKR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DrxqxdiZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v+AKyt3R;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79339606A322;
-	Wed,  2 Dec 2026 12:58:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8E9C606A323
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 13:03:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8E9C606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6djyaKR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AA931F00893;
-	Wed,  2 Dec 2026 12:58:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796216321;
-	bh=YUDS1Dra7K0+BktQFa3qSFj1C8YuxBRcN7wawXlNcnI=;
-	h=From:To:Cc:Subject:Date;
-	b=e6djyaKR+a7RGr/U65kmRQYKFouT4SoXvU+tjB2xsca0PIRypIR11q17qOM4llAzv
-	 09XsaPyF/tt1PcE7KvoqQd8IUBNhYXZiT4oR3IuQwiJXIMVAsUc5l73fZpSB19Ne50
-	 W84/JZFxAEjWJ8tGzWOzgyte52o7SRTFJDqKBqSNo+8cttvYYpvcsisIed14RAbufU
-	 HOg9lwVacpBV9qn8+7AveOuRnARX2z8Xt7IxwWeqF+CqRJwPCWa8xG1o2lT23B473N
-	 zlmmK3S+F1qWz+lg7nG6uDHbBxAFSDS2IDm5q3GMP4H0d9uC3pMY2pZBrrKGuJ4Fa6
-	 LWWJScIbOjCug==
-From: "Naveen N Rao (AMD)" <naveen@kernel.org>
-To: Joerg Roedel <joro@8bytes.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
-Cc: <iommu@lists.linux.dev>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Sairaj Kodilkar <sarunkod@amd.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	<kvm@vger.kernel.org>
-Subject: [PATCH] iommu/amd: Explicitly disable GAPPI
-Date: Wed,  2 Dec 2026 18:25:22 +0530
-Message-ID: <20261202125522.1993642-1-naveen@kernel.org>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DrxqxdiZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v+AKyt3R
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 0061513800B9
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 08:03:00 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 08:03:01 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796216560;
+	 x=1796223760; bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=; b=
+	DrxqxdiZnilK1FP0mAQBHZGKlgYgweqhQn6Ra/EefmZxyRdArW4QkTEbamBg6VKD
+	UtKUn32ryP2c8JW8aZtEYv/VdjV0SZ2X7ysG8XbFnwyIOSUg1CQ/w/fvqIXvlKDG
+	SxNmS50JoRWOmTc/X//xoevjUB0s+nlmsMd8EBVUS1BRh7DksT34MRR+sR8KhFAB
+	OjcHs8qgMA8THVpwe5nY+o96LvV9z32NI2onpe+/CCozsXlIrzH5zGisnPtDFwCh
+	eH3mQBlE//9h6m0q/tnaGtMJ/m69FOmFjaRWjBd3BRaIFACoegSO0SDTggG8o9H/
+	8IHZE6xUDIFy7Gsj94HQvg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796216560; x=
+	1796223760; bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=; b=v
+	+AKyt3RqZPc+f+5l2d4pjV+aiH5hBMHhgmPLtvu231uKIOHg4slOcTNeTkH9FIu8
+	b+SM3tmSZnpKt3Ep4BCRxeOoODYdKOL/tz9dfxdAtWB5+Vf1bX7l/CiLvUfNXpjn
+	6CVnIUNoMF6OiDEBT8e+6roCpXtg5hzfzUhlRQSN/239TXxOPcpk1f1v0951Vq5Y
+	/1KyFZOfUXRjmLvjWYgFnXaN1zupWJJaGu6wBScy79FUMbr9VBooh3uS6rWDbXvE
+	4il1mf+aAX8Y4mYXBZyGZj6GsafK+5rw104ilcXA11vszsgm95fz3l4s1tZH/r72
+	8gNC/6AOUKArre/K/t3OQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796216560; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:NQjaWYjXUSQtxrzDm9ui3gh3a0z+HwhQ0Fok8p9VxkkpcEj
+	OMggyIzR72FKl1DmKwajTu7pxLVUWI3Gew+tI3Qu6sz89Zv5tbIcr2BiHNFykp41
+	fKLdOw9G6E2zXh56hQkQ8X7AyM5zv9WeeQxPW0BFaF1dDL4Skz4Fb2oKXYwTHbXK
+	kwp94SlBswrw9AErTku7POFWkIcQ6Pwok7mPvh8Xp/FyYrqPSADLUrgbt6BR0wJy
+	t8uXmf+yoCx32zBPSeS0ZBF6Yg2wNAATPU/fAN3UoeP2dx4DEtOz8P+sveIB28v6
+	KPyLcm6XAzdAWgiHLlBQ6dSJT5BJor5E1OF8t6Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:jCLoQLoV5MS6Nd4eYahFuc7OtU+ezT8n0HGoIeKAnIw=:m9RlZYhnmQfg6KfBh7/KkP96RGAP/CmkWNXlaOZ6EjA=;
+X-ME-Sender: <xms:4xYQayNbckU3AVmBOglDa_82Eq22SZBgsMIktwfVXxPK-32hd8-X2A>
+    <xme:4xYQa7wTZYniiV4ke37p6zgE9rzCCsZQhwJR-jE2N8Mo_DIEn1XjPc8dWVPonR0p1
+    DKJpRT-JOWxCnU-QvmcqeYpuh2wdLrbsOtnD33U0XYG2F4NEZTPxsQH>
+X-ME-Proxy-Cause: dmFkZTE6rcEl3VN3Sh7oFHz0l8U3C7nldpd1EAl+fQ3vs0OZn7tKs5ADtsxPCtsJrlFXh/
+    uu4YQR2I3vxboxosuASTQ5Sug04uc+2lxedqCMkivctIYEPbBQaP26vEeqyM3Tic5/XG0t
+    ouS5XAsMwdK/36nUgnpCVKwcfmNhcBndwdjFB/9WDLI04KjTn1C5fo/m/I9u921w2phGpv
+    4IYJcttnPR6X27UrGVFlwU9gyhiAAy0bjZZhwNdydjt3Dt/NuP5r23oTuTxVEPUP4yo/Y0
+    EMUKs1HTGxa4ucSaOoliX52Bn2+q/+1j9X4wSO/slHZZAcIuDbBI1qf3Mn43KrbFZvL+BS
+    AuYKT1xYeDoFrMDVNnRqvSLu8z420/g+DCcKHTWtqeJ8vJqmJdGZrD8D9Q94KYIJLnJEYN
+    N9J2CaSsqygg6dqBCzk66T+Y9dmV2J6iGuuoICYDKvJvxho0VCw+Z2hcfV835Icm0iHH7Q
+    bmXRbPcd11OhX0HoNR8Res4r37BCLXX0Xx8cDNjskSu6iR1afQp0Gdz3zZZZMKH+PgAdzE
+    gvrOxzVydVfhPtEPeYV/z22CVU7DwvQzJ0a4DZr5OqRGh6VuEkyrKMboOb6B15Y4HKPQno
+    EstLGJbYQf/WDvXdj6WHU+tvcfaejaoC+SLCWs7nBeB0vE32kiqXBn88An8A
+X-ME-Proxy: <xmx:6RYQa74YB1TC9NXATHassoP3YYdLIqfwjnqCQUWulOX8aqlvAiBpiA>
+    <xmx:6RYQa_Js3JFpdskpGlRWBgeXH81_r1oa7gL2hmpo8j2WwyHOrsKQEg>
+    <xmx:6RYQa7nGnA65yvnoVQ3P8TCoEsDNJvXNrhaF9wuNXEGCM6MxnU89tA>
+    <xmx:6RYQa9X8a0EtcfSq7_zzHC3ypStKPYXixrH2xoqvLRDeq7K2os4mvg>
+    <xmx:8BYQa4pLYL7V_axr4ux7uPhIWYaPTYAOpHt51ncqIaerSt0lLAYxmYQc>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id E664732A0099; Wed,  2 Dec 2026 08:02:26 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -63,76 +114,72 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: Aosl1Dtb0UaR
+Date: Wed, 02 Dec 2026 14:01:46 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>,
+ "James Houghton" <jthoughton@google.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Sean Christopherson" <seanjc@google.com>,
+ "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
+ "Jens Axboe" <axboe@kernel.dk>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
+ "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
+ "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Madhavan Srinivasan" <maddy@linux.ibm.com>,
+ "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
+ "Dinh Nguyen" <dinguyen@kernel.org>,
+ "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
+ "David Sterba" <dsterba@suse.com>, "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
+ "Peter Zijlstra" <peterz@infradead.org>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>,
+ "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
+ "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
+ Linux-Arch <linux-arch@vger.kernel.org>, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Message-Id: <a611a1a5-e20f-4ff1-aeb1-520a307e6d30@app.fastmail.com>
+In-Reply-To: <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <20261202023920.595207-7-jthoughton@google.com>
+ <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
+Subject: Re: [PATCH v2 06/12] bpf: Don't read user memory without an mm in tracing
+ helpers
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Since commit b03500f03ea0 ("KVM: SVM: Generate GA log IRQs only if the
-associated vCPUs is blocking"), running a VM with AVIC enabled and a
-passed-through (VFIO) device can result in unexpected host interrupts
-with kernel log messages such as:
-  No irq handler for 99.39
+On Wed, Dec 2, 2026, at 05:07, Alexei Starovoitov wrote:
+> On Tue, Dec 01, 2026 at 06:39 PM James Houghton <jthoughton@google.com> wrote:
+>> +	/*
+>> +	 * Tracing programs may run in any context, including kernel threads
+>> +	 * and exiting tasks, which have no user memory to read. That's not a
+>> +	 * kernel bug, so fail before the user copy helpers warn about it.
+>> +	 */
+>> +	if (unlikely(!current->mm))
+>> +		ret = -EFAULT;
+>> +	else
+>> +		ret = copy_from_user_nofault(dst, unsafe_ptr, size);
+>
+> The nofault helpers exist for callers that run in any context.
+> v1 had the check inside the helpers. That was the right place.
+> Nack to v2.
 
-Or worse, the host hangs, or panics with:
-  Kernel panic - not syncing: Unexpected external interrupt 0x80
+Looking through it all again, I agree with this now, as it simplifies
+the rules. If {copy_from,strncpy_from,strnlen}_user_nofault()
+silently fail on !current->mm, a couple of patches in this series
+are no longer needed, and James has checked the remaining users
+for correctness.
 
-AMD IOMMU supports GAPPI mode (Guest APIC Physical Processor Interrupt)
-wherein device interrupts for vCPUs that are not running can result in
-host interrupts. More specifically, if IRTE[IsRun]=0 and
-IRTE[GALogIntr]=0, and if GAPPI mode is enabled, IOMMU sends a host
-interrupt to IRTE[destination] with vector number derived from the low
-byte of IRTE[GATag] (which KVM populates with the vCPU index).
-
-Prior to the above commit, KVM never cleared IRTE[GALogIntr] and so 
-device interrupts for non-running vCPUs always resulted in a GALog 
-entry, with an optional GALog interrupt to the host. Since the above 
-commit, KVM clears IRTE[GALogIntr] if the vCPU is scheduled out without 
-blocking, which can trigger GAPPI interrupts if GAPPI mode is enabled.
-
-GAPPI mode is controlled by GAPPIEn in the IOMMU Control register with a
-reset value of 0 and Linux never sets it. So, GAPPI mode is not enabled
-by default. However, enabling SEV-SNP in the BIOS sets GAPPIEn to 1
-resulting in GAPPI mode being enabled on boot.
-
-Fix this by disabling GAPPI mode in iommu_disable(). Disabling GAPPI
-mode in kdump path is left for the series that enables GAPPI, since
-GAPPI is never otherwise left enabled by Linux kernel today.
-
-
-Fixes: b03500f03ea0 ("KVM: SVM: Generate GA log IRQs only if the associated vCPUs is blocking")
-Cc: stable@vger.kernel.org
-Signed-off-by: Naveen N Rao (AMD) <naveen@kernel.org>
----
- drivers/iommu/amd/amd_iommu_types.h | 1 +
- drivers/iommu/amd/init.c            | 3 +++
- 2 files changed, 4 insertions(+)
-
-diff --git a/drivers/iommu/amd/amd_iommu_types.h b/drivers/iommu/amd/amd_iommu_types.h
-index f98770db0090..31bdcb6b3bbf 100644
---- a/drivers/iommu/amd/amd_iommu_types.h
-+++ b/drivers/iommu/amd/amd_iommu_types.h
-@@ -180,6 +180,7 @@
- #define CONTROL_EPH_EN		45
- #define CONTROL_XT_EN		50
- #define CONTROL_INTCAPXT_EN	51
-+#define CONTROL_GAPPI_EN	55
- #define CONTROL_GCR3TRPMODE	58
- #define CONTROL_IRTCACHEDIS	59
- #define CONTROL_SNPAVIC_EN	61
-diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
-index 58f63298493b..a31ad62b472b 100644
---- a/drivers/iommu/amd/init.c
-+++ b/drivers/iommu/amd/init.c
-@@ -481,6 +481,9 @@ static void iommu_disable(struct amd_iommu *iommu)
- 	iommu_feature_disable(iommu, CONTROL_GALOG_EN);
- 	iommu_feature_disable(iommu, CONTROL_GAINT_EN);
- 
-+	/* Disable IOMMU GAPPI */
-+	iommu_feature_disable(iommu, CONTROL_GAPPI_EN);
-+
- 	/* Disable IOMMU PPR logging */
- 	iommu_feature_disable(iommu, CONTROL_PPRLOG_EN);
- 	iommu_feature_disable(iommu, CONTROL_PPRINT_EN);
-
-base-commit: 10bcc637f7a657725dd8bbcc2b30d027acee6f2d
--- 
-2.56.0
-
+     Arnd
