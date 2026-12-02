@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220770;
-	b=RDyegmUkSWO1FyfgzgZr04+1a3kBd/Vx6/+Y0MoOCLxlVWjfm6IzqqQBIKkbKBUPCb+J
-	 8rnTF2tjeQLe8CHdSVdcL0WWX25nBqpteIdkSLtC3kKxXDNr7gy5oqMA1A4YFNO1VYSI5
-	 GSu+leITtSuB+yYrs9R9ZqVWAVqmvqTaERfnNKCDk4UuuVUBzSzMdET2wOZntpjbHaTrf
-	 KY1e0Psgxy1oMFdAoZPZ9uUc8slwCINPDJsP2jTuhOOG1ve6yqOE4bmXzWuK1rWYZzXal
-	 EC2pPvbbbDGrw+L0z4V+IRTskW2Py73S+5NF7wfXoF8PuMNjYXPjR/Xrfat9YNP1bDA==
+	t=1796220766;
+	b=UO7B1b/OwJbQfeYbzBLBsxROsGJt9a7AhNzFmoo05SsBmYJDOhB+gaXbSp5llPWDjfAt
+	 KSYA1Z2wA4kv2NH3QiGF4GYR878iTC+w63DM1t0qbONP2Xr9OklJES5YU3W/TDr0FcAk2
+	 ZpNsqFMPD2zt86LfS8o5DKflTfuvo18TB15pkgIY5SA9zwacqgotgu7J3SE7UrDCJKsjp
+	 fCib1NuZA2lahS1Pfc3kc3qPqoXbyrIs5vuA30CqiEzGp3MMnzM3RQmkJWCRXqMcOoDIn
+	 uuPJtoKjpdFVN9XD0FclgrdnGGwWjfDunF41Ueah60hNKJyZW8YXEj/OzEhhXU79TAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220766;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=J8Q0G/xqTz80OmbvpmRo1s4zX6dxUhlHw35N4sL5eYA=;
-	b=qsejN8sE1uhb0/UPtim6vLM3CvDIqu+m3MCUMnAKggmDgBzW1IkW8qjHqd7hCWeLXDke
-	 qUWyCB0+/At0K/K7PgtAee8m47mW4FLw2CNkQvuq4CfzTc6/alnPYFoe/JgopD5f10mMx
-	 R7EqkJNadvmJWgFGLSAHCisZosG8vXivWJdqf1fB2xIHqxstp+kSPtoMhVQvpuyXFHvDx
-	 4rrzOwQwiMPcIzHHrkX56oIJe+7nIKv5+aWjFz32XOCXh63lyoI9tIOwE2GA+8Okhsjge
-	 xNPqofY3pMkrP8BV2mQR1DYvojp2XTDYQQrixOaGvhz0hiA7NnNaZeekiqBgWMihKbA==
+	 In-Reply-To:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=K+syVaiR7B9VOOOlu+TZnkRX+MggRqsqOxN6NVuJg/w=;
+	b=fx7w4apEcUBP9ciiOoJKnOCvSiHMVLlSCXMb4HBSJvzck30I1PP0/9LGEI+wckYG92/z
+	 SoWktp29FQpzqcF2LvLQz5NVX7H6PGu8/ujiMnvnBIhrfrZeFUal2Zri5mQ3teUSJlqep
+	 2WNyMwAQ3Hk7p1epO9Wl4z5cZL70dGXrvtMfyyYYj8d9H3wtPgxP1JdbG0BXgfJvHzURO
+	 dIu+FC5mUnhaDKPWNnU1DVO85pwLDVGdxcJfXSM7FNt8m+HnIyAGgEyGPmx4i8xP7gNcT
+	 7ybA6Au/tjAehLbEDaEyq7DhJXum6XZcFLOv83n+hbt18XpXnyb58DWPY3n1aCRkHyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TvHMTQJa;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TOcYtJEa;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B88C3606A686;
-	Wed,  2 Dec 2026 14:12:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B88C3606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E27E6606A32F;
+	Wed,  2 Dec 2026 14:12:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E27E6606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TvHMTQJa
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AMHm5198098;
-	Wed, 2 Dec 2026 14:12:08 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=TOcYtJEa
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AMCl22795200;
+	Wed, 2 Dec 2026 14:12:12 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=J8Q0G/
-	xqTz80OmbvpmRo1s4zX6dxUhlHw35N4sL5eYA=; b=TvHMTQJacAujitiRIOpr7z
-	uOrvFQIC5tLU30lViA7ACWu4ZXM+3RXtHDij9UdqcHVdPI6+MYY5bMm2gmDCclw6
-	pkQHMJWQvYRJNh6HVWVKQZiuwXd0LWt1PlZct/E+i7+vcG1170O1/fYeXGuyzS/6
-	gkTBf6et6fz3XYFdhRAuvzfnRdn424TS+T41+7/LqQN8KJ0ukL64HOoYnMZt3KBg
-	PyH8dm7bH2B/P+vCZ22hTtk1MAIiMf7/Hw7UJfLvBLF+4GQgF7JfvLTh1zya7slS
-	ld6K7cmEUq4zyJxfCxs5pL9UiuCES1Ipy3F1LwCuYtScgaCmBsw6ow5m3wJteQmw
+	:message-id:mime-version:references:subject:to; s=pp1; bh=K+syVa
+	iR7B9VOOOlu+TZnkRX+MggRqsqOxN6NVuJg/w=; b=TOcYtJEaBNeUfSot3vRU01
+	PEikn829ICMF3mkp0R4J7li5DylPquu/FQzI98X1AEEyUvE7A7Iq+xGINVG/0+G0
+	j/h77puawUbl5ph5eYXYfNS6lYFbOuWHPRdEhAo30ErctsVzHoE1SyKQ79A/BBEV
+	rtpV3jm+cLQ/uL1M3l7ipLUKr3dmlQOxLBEzol/ogt0pg0bw5ta8P6vS88OY+UPW
+	rlcddL+SM0lI+FV1mgUJbuKB3ymvobN+YRF189hgj15Rl7Ud68lrG7LadLKiHyh5
+	BVFGR3t/t+7wzqgNzUXDU4Ev+/2G2CfUTcvYi1hdxe8LaoAS/C5qy3zQYZEwQ6Aw
 	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mckj9js-1
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmta4e7-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 14:12:08 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BZfag1626953;
-	Wed, 2 Dec 2026 14:12:07 GMT
-Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq4a1y-1
+	Wed, 02 Dec 2026 14:12:11 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BYdfB3858174;
+	Wed, 2 Dec 2026 14:12:10 GMT
+Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv3rwt-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 14:12:07 +0000 (GMT)
+	Wed, 02 Dec 2026 14:12:10 +0000 (GMT)
 Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2EC3Gk6684992
+	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2EC6bn44499302
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 14:12:03 GMT
+	Wed, 2 Dec 2026 14:12:06 GMT
 Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8FF4320040;
-	Wed,  2 Dec 2026 14:12:03 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 99F192004B;
+	Wed,  2 Dec 2026 14:12:06 +0000 (GMT)
 Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 422E220043;
-	Wed,  2 Dec 2026 14:12:03 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 4C2E520040;
+	Wed,  2 Dec 2026 14:12:06 +0000 (GMT)
 Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
 	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 14:12:03 +0000 (GMT)
+	Wed,  2 Dec 2026 14:12:06 +0000 (GMT)
 From: Steffen Eiden <seiden@linux.ibm.com>
-Date: Wed, 02 Dec 2026 15:11:40 +0100
-Subject: [PATCH 02/12] arm64: Share timer and smccc functionality with s390
+Date: Wed, 02 Dec 2026 15:11:49 +0100
+Subject: [PATCH 11/12] KVM: s390: arm64: Trap WFx
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -88,7 +88,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-smccc-v1-2-48340e2737b6@linux.ibm.com>
+Message-Id: <20261202-smccc-v1-11-48340e2737b6@linux.ibm.com>
 References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
 In-Reply-To: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
@@ -117,178 +117,144 @@ Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
         linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
 X-Mailer: b4 0.14.3
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX4wXJQts9u3j4
- do3yGa+KwMC7kBUQ5CU6sXjUwvUjo0nDZ/nKPok6SMKUhDoOf/JcP2lHjm4FlE608BleohUmGiA
- 1dLMHWS1rbGPEkvi9euiETT7qxPYZrE=
-X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b102738 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+X-Proofpoint-ORIG-GUID: Ic_LC9-fAM-tzBPSDpueqyprk4TXfgxb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX7CmwnzT84y+5
+ WuAM32GQYrDQiDNaGOTOo89aYbN6+zKci49TVGzppaOCeZTWs4HPaLX//yX8eutvKfXC3pxJ5MP
+ k0hV6jsMvLYaSajK2ZVM9pABgWCkjt2uCbAASs12fHiwI/c9ghBQGSXOl7kKqKa/FhgL/ERF21W
+ /vYEzB7Vh5E69sw6j7DYqPksN9zE+yH/PVGsiUYuHKJgGP6yTHcUTXJa6ibEWYNqX7vWOKwvTQ2
+ 4eTCa5DPN95ZUhht06MmOAwYjlWjfAN93pzyG4dEIE8ACw3i45fMfxBUhMwiXNPjAx5AR7V1A+U
+ rcvMQo4DL1ai98veWxj7AlhiYFmM3s6YrJACxRW+Xz5DQ9Tsd+q3HCgDgxGBjsWmuuI4QauSNtG
+ zSrpUhc59FuJHa/qnmUNky7KXKs37XJUp5aFW16EA+znQD/37KGCEOYHzjaU6SCCZVml6nOt0PO
+ ehOlmDYNoAGo8Nn5VEA==
+X-Proofpoint-GUID: Ic_LC9-fAM-tzBPSDpueqyprk4TXfgxb
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfXw/NDdcVusom7
+ yhtheu2YXsrS0NTfD+iIVhK9dlqc5sdUjUCviCoMytJG9VX3/SETRKR3Zmb//e6Owa1wv8P2Egc
+ R7dCAVzD6hNDao0Jj1OZFWl7xErMroI=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b10273b cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8
- a=r-xEq-E5ctG86EsfqpQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX5Dm7tH3nq29F
- 3S9JCRXXz4StDYcQpw3eDhW3k3nPjFG7rxA9KcAN9rXcRlHAseUwBnJ3P/qiTlBdBN1MqDSEMId
- 0DZ56y8sBPPogUZ7ib7feIBuJE3m1OvyGlV+Y7rNHFveOcfaAJPRGPEFjDbX4vi0PYafOKf8BFe
- eeqiPJXDjjdjVzhkvp9XFJg8dnNL6r5G5NBipuNiIvr8CX69or7FCxpeVBtpilkmdmqnsvxV26j
- pUeSpV2i9fgSQnBdL40a3w7j/Q5qtLgYo57NDTNHnrXxiCXXWG/krmOhhSWbAZTKduwHsxd4AT8
- d6th+CRoO2mX3cnUxjo1Y99oezSEafyh57N3W0ce1M8BlSuirC1dqQIhIPm6fxu+pSCvIygOevL
- 4wghK1xBLJe1Wc/0f2nHspXPvBrZ7fnHXwH59zUHZ5cdCq6sY3ahXGmae7NPP/B/tX2FIFAvrUQ
- aTMHXGCvmRUS1Y/LwCg==
-X-Proofpoint-GUID: k8p5ok83MCBgbmzJS-7E4UxfE7pYyJJH
-X-Proofpoint-ORIG-GUID: k8p5ok83MCBgbmzJS-7E4UxfE7pYyJJH
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=HKtmopZd6QwW6iNG6zkA:9 a=QEXdDO2ut3YA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
- clxscore=1015 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020056
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020056
 
-Share functions and definitions required to implement guest timers and
-smccc.
+From: Gautam Gala <ggala@linux.ibm.com>
 
+Enable the TWI and TWE trap bits in HCR_EL2 and handle the resulting
+WFx exceptions in kvm_handle_wfx().
+
+WFI halts the vCPU until it becomes runnable again, i.e. until userspace
+asserts an IRQ/FIQ line (KVM_IRQ_LINE) or a guest timer output level
+changes. WFE is treated as a directed yield to another vCPU of the same
+VM. WFxT carries a deadline: compare it against the guest counter
+obtained with PTFF QAGPT from the guest physical time offset (GPTO) in
+the SAE block, and complete the instruction immediately if it has
+already passed. Otherwise, halt as for WFI with IN_WFIT set so the timer
+code takes the deadline into account. WFxT with an invalid RN is
+executed as plain WFI/WFE.
+
+Co-developed-by: Steffen Eiden <seiden@linux.ibm.com>
+Signed-off-by: Gautam Gala <ggala@linux.ibm.com>
 Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
 ---
- arch/arm64/include/asm/kvm_emulate.h |  4 ++--
- arch/arm64/include/asm/kvm_host.h    | 36 ++++++++++++++++++++----------------
- arch/arm64/include/asm/kvm_mmu.h     |  2 ++
- arch/arm64/include/asm/pvclock-abi.h |  1 +
- 4 files changed, 25 insertions(+), 18 deletions(-)
+ arch/s390/kvm/arm64/handle_exit.c | 54 +++++++++++++++++++++++++++++++++++++++
+ arch/s390/kvm/arm64/reset.c       |  3 ++-
+ 2 files changed, 56 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
-index 9e75db26929c..71e4024825eb 100644
---- a/arch/arm64/include/asm/kvm_emulate.h
-+++ b/arch/arm64/include/asm/kvm_emulate.h
-@@ -546,13 +546,13 @@ static inline bool kvm_is_write_fault(struct kvm_vcpu *vcpu)
- 	return esr_abt_is_write_fault(kvm_vcpu_get_esr(vcpu));
- }
+diff --git a/arch/s390/kvm/arm64/handle_exit.c b/arch/s390/kvm/arm64/handle_exit.c
+index 551cf6fc3afe..06f73be83f46 100644
+--- a/arch/s390/kvm/arm64/handle_exit.c
++++ b/arch/s390/kvm/arm64/handle_exit.c
+@@ -6,6 +6,8 @@
+ #include <arm64/kvm_emulate.h>
+ #include <kvm/arm_hypercalls.h>
  
--#endif /* ARM64_S390_COMMON == 1 */
--
- static inline unsigned long kvm_vcpu_get_mpidr_aff(struct kvm_vcpu *vcpu)
- {
- 	return __vcpu_sys_reg(vcpu, MPIDR_EL1) & MPIDR_HWID_BITMASK;
- }
- 
-+#endif /* ARM64_S390_COMMON == 1 */
++#include <asm/timex.h>
 +
- /* In nVHE hyp code, registers are always in memory: use the raw accessors. */
- #if defined(__KVM_NVHE_HYPERVISOR__)
- #define vcpu_read_sys_reg(v, r)		__vcpu_sys_reg(v, r)
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 5072de2ac8ce..4ed8c2bd2101 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -124,6 +124,20 @@ struct kvm_vm_id_regs {
- 	u64 ctr_el0;
- };
+ #include "handle_exit.h"
+ 
+ typedef int (*exit_handle_fn)(struct kvm_vcpu *);
+@@ -43,8 +45,60 @@ static int handle_smc(struct kvm_vcpu *vcpu)
+ 	return kvm_smccc_call_handler(vcpu);
+ }
  
 +/**
-+ * struct kvm_smccc_features: Descriptor of the hypercall services exposed to the guests
++ * kvm_handle_wfx - handle a wait-for-interrupts or wait-for-event
++ *		    instruction executed by a guest
 + *
-+ * @std_bmap: Bitmap of standard secure service calls
-+ * @std_hyp_bmap: Bitmap of standard hypervisor service calls
-+ * @vendor_hyp_bmap: Bitmap of vendor specific hypervisor service calls
++ * @vcpu:	the vcpu pointer
++ *
++ * WFI: Virtualize the instruction by halting the vCPU until it becomes
++ * runnable, i.e. until userspace asserts an IRQ/FIQ line (KVM_IRQ_LINE) or
++ * a guest timer output level changes.
++ * WFE: Handled as a directed yield to another vCPU of the same VM.
++ * WFxT: WFI/WFE with a deadline; if the deadline has already passed, the
++ * instruction completes immediately.
 + */
-+struct kvm_smccc_features {
-+	unsigned long std_bmap;
-+	unsigned long std_hyp_bmap;
-+	unsigned long vendor_hyp_bmap; /* Function numbers 0-63 */
-+	unsigned long vendor_hyp_bmap_2; /* Function numbers 64-127 */
-+};
++static int kvm_handle_wfx(struct kvm_vcpu *vcpu)
++{
++	u64 esr = kvm_vcpu_get_esr(vcpu);
++	bool is_wfe = !!(esr & ESR_ELx_WFx_ISS_WFE);
 +
- #endif /* ARM64_S390_COMMON == 1 */
- 
- #define KVM_DIRTY_LOG_MANUAL_CAPS   (KVM_DIRTY_LOG_MANUAL_PROTECT_ENABLE | \
-@@ -354,20 +368,6 @@ struct kvm_s2_mmu {
- struct kvm_arch_memory_slot {
- };
- 
--/**
-- * struct kvm_smccc_features: Descriptor of the hypercall services exposed to the guests
-- *
-- * @std_bmap: Bitmap of standard secure service calls
-- * @std_hyp_bmap: Bitmap of standard hypervisor service calls
-- * @vendor_hyp_bmap: Bitmap of vendor specific hypervisor service calls
-- */
--struct kvm_smccc_features {
--	unsigned long std_bmap;
--	unsigned long std_hyp_bmap;
--	unsigned long vendor_hyp_bmap; /* Function numbers 0-63 */
--	unsigned long vendor_hyp_bmap_2; /* Function numbers 64-127 */
--};
--
- struct kvm_protected_vm {
- 	pkvm_handle_t handle;
- 	struct kvm_hyp_memcache stage2_teardown_mc;
-@@ -381,6 +381,8 @@ struct kvm_protected_vm {
- 	bool is_dying;
- };
- 
-+#if ARM64_S390_COMMON == 1
++	if (is_wfe)
++		vcpu->stat.wfe_exit_stat++;
++	else
++		vcpu->stat.wfi_exit_stat++;
 +
- struct kvm_mpidr_data {
- 	u64			mpidr_mask;
- 	DECLARE_FLEX_ARRAY(u16, cmpidr_to_idx);
-@@ -398,6 +400,8 @@ static inline u16 kvm_mpidr_index(struct kvm_mpidr_data *data, u64 mpidr)
- 
- struct kvm_vcpu *kvm_mpidr_to_vcpu(struct kvm *kvm, unsigned long mpidr);
- 
-+#endif /* ARM64_S390_COMMON == 1 */
++	if (esr & ESR_ELx_WFx_ISS_WFxT) {
++		if (esr & ESR_ELx_WFx_ISS_RV) {
++			u64 val, now;
 +
- struct kvm_sysreg_masks;
- 
- enum fgt_group_id {
-@@ -1406,8 +1410,6 @@ unsigned long kvm_mmio_read_buf(const void *buf, unsigned int len);
- int kvm_handle_mmio_return(struct kvm_vcpu *vcpu);
- int io_mem_abort(struct kvm_vcpu *vcpu, phys_addr_t fault_ipa);
- 
--#endif /* ARM64_S390_COMMON == 1 */
--
- /*
-  * Returns true if a Performance Monitoring Interrupt (PMI), a.k.a. perf event,
-  * arrived in guest context.  For arm64, any event that arrives while a vCPU is
-@@ -1430,6 +1432,8 @@ int kvm_arm_pvtime_get_attr(struct kvm_vcpu *vcpu,
- int kvm_arm_pvtime_has_attr(struct kvm_vcpu *vcpu,
- 			    struct kvm_device_attr *attr);
- 
-+#endif /* ARM64_S390_COMMON == 1 */
++			now = ptff_qagpt(vcpu->arch.sae_block.gpto);
++			val = vcpu_get_reg(vcpu, kvm_vcpu_sys_get_rt(vcpu));
++			if (now >= val)
++				goto out;
++		} else {
++			/* Treat WFxT as WFx if RN is invalid */
++			esr &= ~ESR_ELx_WFx_ISS_WFxT;
++		}
++	}
 +
- extern unsigned int __ro_after_init kvm_arm_vmid_bits;
- int __init kvm_arm_vmid_alloc_init(void);
- void __init kvm_arm_vmid_alloc_free(void);
-diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-index 32392abf2e21..7f11b7d76c82 100644
---- a/arch/arm64/include/asm/kvm_mmu.h
-+++ b/arch/arm64/include/asm/kvm_mmu.h
-@@ -297,6 +297,7 @@ static inline int kvm_read_guest_lock(struct kvm *kvm,
- 	return ret;
++	if (esr & ESR_ELx_WFx_ISS_WFE) {
++		kvm_vcpu_on_spin(vcpu, vcpu_mode_priv(vcpu));
++	} else {
++		if (esr & ESR_ELx_WFx_ISS_WFxT)
++			vcpu_set_flag(vcpu, IN_WFIT);
++
++		kvm_vcpu_wfi(vcpu);
++	}
++out:
++	kvm_incr_pc(vcpu);
++
++	return 1;
++}
++
+ static exit_handle_fn arm_exit_handlers[] = {
+ 	[0 ... ESR_ELx_EC_MAX]	= kvm_handle_unknown_ec,
++	[ESR_ELx_EC_WFx]	= kvm_handle_wfx,
+ 	[ESR_ELx_EC_SMC64]	= handle_smc,
+ 	[ESR_ELx_EC_HVC64]	= handle_hvc,
+ 	[ESR_ELx_EC_SYS64]	= kvm_handle_sys_reg,
+diff --git a/arch/s390/kvm/arm64/reset.c b/arch/s390/kvm/arm64/reset.c
+index 391f6e5e49b7..feec5009d2cb 100644
+--- a/arch/s390/kvm/arm64/reset.c
++++ b/arch/s390/kvm/arm64/reset.c
+@@ -30,7 +30,8 @@ static inline void vcpu_reset_hcr(struct kvm_vcpu *vcpu)
+ 	/* traps */
+ 	vcpu->arch.hcr_el2 |= HCR_EL2_TSC | HCR_EL2_TID1 | HCR_EL2_TID2 |
+ 			      HCR_EL2_TID3 | HCR_EL2_TID4 | HCR_EL2_TID5 |
+-			      HCR_EL2_TIDCP | HCR_EL2_TLOR;
++			      HCR_EL2_TIDCP | HCR_EL2_TLOR |
++			      HCR_EL2_TWI | HCR_EL2_TWE;
  }
  
-+#if ARM64_S390_COMMON == 1
- static inline int kvm_write_guest_lock(struct kvm *kvm, gpa_t gpa,
- 				       const void *data, unsigned long len)
- {
-@@ -307,6 +308,7 @@ static inline int kvm_write_guest_lock(struct kvm *kvm, gpa_t gpa,
- 
- 	return ret;
- }
-+#endif /* ARM64_S390_COMMON == 1 */
- 
- #define kvm_phys_to_vttbr(addr)		phys_to_ttbr(addr)
- 
-diff --git a/arch/arm64/include/asm/pvclock-abi.h b/arch/arm64/include/asm/pvclock-abi.h
-index c4f1c0a0789c..0e38e38fc804 100644
---- a/arch/arm64/include/asm/pvclock-abi.h
-+++ b/arch/arm64/include/asm/pvclock-abi.h
-@@ -1,5 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /* Copyright (C) 2019 Arm Ltd. */
-+/* Whole file is shared with s390 */
- 
- #ifndef __ASM_PVCLOCK_ABI_H
- #define __ASM_PVCLOCK_ABI_H
+ void vcpu_reset_hcrx(struct kvm_vcpu *vcpu)
 
 -- 
 2.56.1
