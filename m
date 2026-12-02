@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796250456;
-	b=ZhyKC94patRQjHBmaWcSTHGo5oxJsdm69hxxzdO7hAsZvAQ32fMUcCzHnJ/hp2BB9gz0
-	 SNNa8R2WR0w35IOd23cAPE0AjgSQ1VX8OFnqdBrqoy5s7DHMiRxU461fboeh+00NVVfzz
-	 RYRp1nPp5c/IB74O7BkUU9ZPvsMvB1sI5LahxDyqHS2OSIQ3L/VujD19JRZ7/u+LVVCto
-	 UuwLrrJT+GDGjY4XwlzSO4UZowFvEGLxqNa+3pjNVlPBisdSX9Uwbp4BjSskRUaLD2WeY
-	 9xxLjaB/UqSQJ/ye7W+Sbo4L4+A+NbJ5hKxzpKDwR1Gr7Zzzi6KwoYKQK2+/GlLlqDg==
+	t=1796250514;
+	b=QvAffWptDepSE/bwrjc3OoaTNgzWPxGgIpxqk7/sFW3gTJa0C3FFUdSFMkAoV2zdfmap
+	 G8m9VEF+ToYdcDKCKtFFi+IRAUc3AgAfSV32fjM6m+xJNR5i1ia952lTMr38L40QglV8q
+	 0mrdZkAwkyZUqo9oxDGQ14gcOqNg/YNr/7m9YN2WjOKXRR2HidGV89tUrtG0+nAUkFMaf
+	 lt2JNZ0/6/PMuXnicr/wNYx4lvy8AVJTNIJg4464pc3nid3jgSZ2ObwvF/0nqRl/lm7Cz
+	 fBmAudI/BNrI4x2XrhPo4fFNiSJbTowBsv8WcXfBSOJEB1BImKuPgd7blDaqxZl14zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796250456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796250514;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=mU9ThZkuzOUsPISAZi7fBm1thRHtHCagSQVI4nV75Wg=;
-	b=sur5lnzWMmaBtZanF+Loen6c02G33I1VA+HMC+8tOUdrveh7wZ4cxIfFFfHxufoSlyer
-	 62l5dbGljBtsYkB+ganL+b0jbUwz+2PSPn1EUi/rn+To3iuMlEjeRgV5i7OsBQZbWBIr2
-	 zlaBApBKcuPrU1VhW/+LGLEI22sV0NHPl9RS6TjlDuZPj31pjuPpmbeamKNtAMUnzV0c+
-	 7qF4FhNJRSRR+9/09fcNzLdRJbMM0zF/6HIsJ7A/lXTa3skzi/J/0P5rWcSrHZGJ6pyz+
-	 8IjmgkBx91Svtev5hW9QWJWywCEjg+IYBxGDuagx05wX8ll7LFFxkDmXVE9JOFaZs/w==
+	bh=Zdgy1FzvEPfceilQkJh1u5Ho2aATwsgXE+/GR9oikCQ=;
+	b=AtX0STjHDX7je4nsV/9JZ38r7Kiq9ONbGBrgIlO13tsumK0QVT7QNp+dX02pQ1xb/gU3
+	 67iyfggsWnW9X1ErU93Vql1kETP41FHTjrUGGqJBTy03fAkQvA50NTKpk8g4SJ6sND+R5
+	 z4isERt3piymHWi1tUBDJK2I6NRysVoqAvnvPxnSlxQtYtfK+IA6FXZQ663u63mJ23alv
+	 9GnJgkkjDBxFj9yTgu+fpWy4c57z9lehxfbZqukjRyFpRzOn8BVWT/hOMHGgHFDOWpjql
+	 TLUTVWavnjGt5d4epPFH/6L6XJL0E07/gq0fC5TFiqsfAtQVPE38LiQ58frc5H/VIDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqLEoFK7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDr9eZvR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEF6606A322;
-	Wed,  2 Dec 2026 22:27:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D880606A335;
+	Wed,  2 Dec 2026 22:28:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqLEoFK7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC0D91F000C1;
-	Wed,  2 Dec 2026 22:27:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDr9eZvR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE9241F00893;
+	Wed,  2 Dec 2026 22:28:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796250456;
-	bh=mU9ThZkuzOUsPISAZi7fBm1thRHtHCagSQVI4nV75Wg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZqLEoFK7UDRQxp/wfVZlrWUYXEamwqT1pgCZQH94jtsRhXOF2nchxFI/dbLAoVmUl
-	 lxWDuTetKk7RmcPxhvJebI7kUcmG54sQDkVNnn06GNNjUwo1Y0S5mFyWU7XQ0ehipT
-	 zkGuxuizsFkvgVmIIQQ5dZz7dbeGstcNxhZ+UmDBCUGystj1GUTbrZ2m7qaXIK2v7l
-	 qewAkm83W0MjzuT6HwefixkSuhB304Gbu/4J++FjLOlk//b3gUudbr1pDvGqhHUU36
-	 K7Nkun+pwYyiSDWxfP+Ffn/nRiYhc1UxbWM4mfz0KdBiX2n36PmvtXyD9kM5G8lI3Q
-	 ZRiUReL4slmZQ==
-Message-ID: <9854d654-b076-4627-81f0-1c594f140a4c@kernel.org>
-Date: Wed, 2 Dec 2026 23:27:22 +0100
+	s=k20260515; t=1796250514;
+	bh=Zdgy1FzvEPfceilQkJh1u5Ho2aATwsgXE+/GR9oikCQ=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=ZDr9eZvR4ApLbdSymKrUWpozBesFqIGbSwLQofsshbc6na73LvROF0gDuNEW0nfvr
+	 8HrlP46Tqrksu8WZOwTy69zzDC1bBWQXd84uxhtoe7dt0dWmmulUmOhG80zyvXJ5Vf
+	 j66LXugIMpRXTG7ouXLSJ0JWLVfFMYby0AoyUaOp/SditDvmycuZKGepwS+d0dSPy0
+	 7q8XTOS1u2Mv7NXIx9s3RhKFwzqT8K3jdxHZTGQMujRuzm7mdwFfEqogVxCO2lqgWC
+	 lr+BgFMjhDsoQVWt/mPANTQz2ZnESCtX297y8U/6ljmYXqWzd5OGjctb9MHQUIRN5Z
+	 +vI3LXDjng6PQ==
+Message-ID: <e571530b-afe0-4706-b94c-ca9e64c70c74@kernel.org>
+Date: Wed, 2 Dec 2026 23:28:19 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -54,6 +54,7 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct map
  1G page support
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 To: Dave Hansen <dave.hansen@intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>
 Cc: sashiko-reviews@lists.linux.dev, Russell King <linux@armlinux.org.uk>,
  Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
@@ -90,7 +91,7 @@ References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
  <23c24c39-0fc9-4d56-a762-29fe3421552f@intel.com>
  <axCX__5GSm1nGo5t@e129823.arm.com>
  <737e6641-12fa-41b8-a87a-e64032483ced@intel.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+ <9854d654-b076-4627-81f0-1c594f140a4c@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
  xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
@@ -136,24 +137,27 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <737e6641-12fa-41b8-a87a-e64032483ced@intel.com>
+In-Reply-To: <9854d654-b076-4627-81f0-1c594f140a4c@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/2/26 23:19, Dave Hansen wrote:
-> On 12/2/26 14:13, Yeoreum Yun wrote:
->> Well, The problem is as we use direct_gbpages_enabled(), the
->> nogbpages options can affect this situation where sashiko complains.
+On 12/2/26 23:27, David Hildenbrand (Arm) wrote:
+> On 12/2/26 23:19, Dave Hansen wrote:
+>> On 12/2/26 14:13, Yeoreum Yun wrote:
+>>> Well, The problem is as we use direct_gbpages_enabled(), the
+>>> nogbpages options can affect this situation where sashiko complains.
+>>
+>> Sashiko is a tool. It spews irrelevant noise. Just like checkpatch.pl.
+>>
+>> We humans need to be on the lookout for that noise, and filter it out.
+>>
+>> Given that, I'll ask my question again: Does anyone *need* a fix for
+>> this? Can't it just be ignored for the purposes of this set?
 > 
-> Sashiko is a tool. It spews irrelevant noise. Just like checkpatch.pl.
-> 
-> We humans need to be on the lookout for that noise, and filter it out.
-> 
-> Given that, I'll ask my question again: Does anyone *need* a fix for
-> this? Can't it just be ignored for the purposes of this set?
+> I thought the original patch we had in was to make the compiler happy. Levi, do
+> I remember correctly?
 
-I thought the original patch we had in was to make the compiler happy. Levi, do
-I remember correctly?
+Ah, or are we only talking about Sashiko's finding and not the entire patch #12?
 
 -- 
 Cheers,
