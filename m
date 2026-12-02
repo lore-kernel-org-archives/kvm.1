@@ -1,68 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203925;
-	b=KNE4VJzu8mLUz0NWE95YdTE17Qw1mLkaFwm6NblpVLGVYBs/oLxL6GTJ1mMRwpAGec48
-	 99rXMDaIv6oWw+om7PjUfTPiyGwhMcd3CMqOl90vTRhx/v77RcOq3XihGoBM0WoVWX7qC
-	 C1Ay/y+r17g/J8XayAmARZtWLguSyxoOzESCG3CdfufSHhbHEkJ8nLXNgo97kTaMnyg70
-	 Dl9QskAlORufHg0shUSf3ueBVgUOxvkVSousBvtO9GGvdIQhn0E+KHA7C/l7FsE3etwNI
-	 8ivA+l0xKgkHfBfhGS0yHuEK2VhxhefghBpr+H6OFE+m5hQJu5ou0e5R9L5X/iTXx4g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203925;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=BPs0fatOg0urBauIZ6/gqWIcSKZgVDQmEkkOmFheUdk=;
-	b=zVlClNJ1SopmW0bef9uoCTF1sDH5P3xNlWgraVHGZNq3Vf8cmlc1+6VnsJtOoJx9tnYL
-	 Lfa6ur+ROht7/kRdtggqNELX1yZT94d/R1jnYDvuTd11rqBRqm5gxjD54TF8COsQA1Zn+
-	 Ye7FKE7l+hp3mYYlWbjAQ3ttYPfVh8DtiEpBYt0X4EpuK8MgTc/sx6+0w3LlNmqsOjYX0
-	 qxyCbmhJzz8krsVkYMo9smUTqoN/+xPHnKQ25C7RNe4WhYeWK3CXHlxDcgdpeA3uXzqrA
-	 EPtRypFRZvHXLU1BQuQIzDlCgG6hwl4DNsTfSBrceoC+86pdYJOoDJD39xOTQ14fSWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BHgFDLN7;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796204029;
+	b=3j+x759AoUzyqLefoARlBPxFo1bLdPRIjxRNc2pC/bKWolRa7mozaaobsWR/1HvxXn5v
+	 AMbcbtS6P2S8FWwg4HYi1R7Ua8zU3PI80ZOo2OIA8vncV1M+ymPrXAYBwW1mppe7Cclr7
+	 2dIccR3rEn/fARWVV9ZrwPcyLehV2peDtzGS+GigeGtIw+HyMQNyNoQULExyJktnfCfvz
+	 FRNr6azFyUsDbi+fX9aqMhShJe0Ya4cHLpIa/LTuXNfWfNlSdMw5nDtsVOlkJ+zZw3yP4
+	 Po5Wqaf9wUgzpTsEBJiMtFq7c7vxVUTXAVdpOqtBlohJs8iHUsfURyPOd+GruJf1/Sw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204029;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2l1O6m2l7BIh950F3CI+XyDXyn6/YYJR1Ic90iiA8yM=;
+	b=PpK9lS52G/CMkAJKbyF58COAGn/lLRbIJSGecUqHCJHk5uCYTignDX39qahtjsgJmxH0
+	 glJc8NUAIvIOZ6PX/HAcUB8EUqhTlnbCEK5hUNh8KnVQINVekhGRAIxzo+hhNvjcWcaOb
+	 BdNdR8CHbskxWkseAYt3rYBfhjfQS9ZuOYzV7pUdzVgp7JON7JLTPRnox+HAYStCg6fSb
+	 gnt1wn4u6HmmcRp+0Q2R72+bWfZMS/K/AtN0UNocHeihVVrqHUfALiZjssFcmkljp+fwR
+	 d5Yh/pwg0uSf8HXwgfB5dFq29buMeFj0sac6FrsydJx7ICopwxHJK6/1zyatLt/nQFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="jIcFCl2/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.47
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011047.outbound.protection.outlook.com [52.101.52.47])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6617A606A322;
-	Wed,  2 Dec 2026 09:32:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6617A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368BD606A322;
+	Wed,  2 Dec 2026 09:33:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 368BD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BHgFDLN7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796203925; x=1827739925;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=BPs0fatOg0urBauIZ6/gqWIcSKZgVDQmEkkOmFheUdk=;
-  b=BHgFDLN7rTeVeCNAtwmpxvSJ8W6ohDZUgtAj4sT1RU1hdDt9PKTZdbY6
-   507t9EJkJttLIa5sxqmT36wxJtmlm3IJtYqyOBe1lIpYGogd6NYjQoPJ3
-   NNoyCP6DA+xu4FeeKmF5/ylr7rHzvfdR/itKxoM6cq7Tl1/rJalgOh8kV
-   hrORCO59SfQCILx/wIV5C6y35AUY3fZqiLR4h2RB3VA/TjSOBmnFbAZse
-   sNwM2CGFNSOLa8FARfaEfr3Z838Tq+9cUR06XWVuEc3X3Tm7shQfPymEv
-   JTqGf7oVthxuiOTY9MsApUCnCGvRsjtZ0l2KbU+4htf0WU84Q2Er2yCS3
-   g==;
-X-CSE-ConnectionGUID: OvOp3KnMS4+pkYKEpQJY1A==
-X-CSE-MsgGUID: I0sV/nSQSfKog+kMCZ2v1Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4999721"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="4999721"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 01:31:45 -0800
-X-CSE-ConnectionGUID: WqF9SsJrQHSOYyoxEq2uEw==
-X-CSE-MsgGUID: eESESp6QTDWzXE8D6hTcUg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13576950"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 01:31:39 -0800
-Message-ID: <996526e8-97e3-4161-8e83-f10af12b9530@linux.intel.com>
-Date: Wed, 2 Dec 2026 17:31:36 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jIcFCl2/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=E70LqytwMdsLaXN2E9zQDc17+JRU3raoDSa81+3stWUna2+Ji0CKURfMj4hN3javX83liBkmtgGu+VPGfn9R7YWqjBuR7i7FL8VE0s6/nDkOdDQWXl92mRFS4noQGXSa2rRuH6Z8ANXKDGK9z7K23OgCSqsApkz0zGArEQVdZbFaJNvfEivQJ9s2UY7MmbeooCuh6Vxk4ts+D29LvAjFPXFnQIUl5MD0EZHF3t9YMQKdsv9u53uL6wn5mGUVbdwUtgNc3zusNTM3mkZ/Gj0FMAE+j7aQGkTsMrQzaKGqHOD7YeIY2OnT/HdnpRtwUP2Ico4SdyMAAc5C5pvCKImJrg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2l1O6m2l7BIh950F3CI+XyDXyn6/YYJR1Ic90iiA8yM=;
+ b=p/Blbue32e7XoDibozEQfCKP+BTYJ8CCBPb7pOr/b7DZ4m1AKyNmN8y9vEFUE3itUx3z7FvED0t8KKsaIeEFFTM9ouehbcsbipfql9RTZ4mSEgrRmisL/GYdZc6czJds3cGwXhy5oQky8zQKuFkl2a3NMkm0ou5AohOd9VCNndRsZzoi00LbzKn8ChToWL4PH/Wnl22+lwqAmYSgzJkHqgkvdGxRjupR7fKbgorOZoWirPlebNgAl8lj3uRgK36Nb13jOaBqU3np/aqWHqEPK20OFciAhiZ9hbC5k7dTWlW2HbPKw+vZxOBuI7Pzot2Iu/RqB6Qr18JPw9BTrcFcsw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2l1O6m2l7BIh950F3CI+XyDXyn6/YYJR1Ic90iiA8yM=;
+ b=jIcFCl2/JBV4WoBo6pX1mQsP9nH1WaYjr0nv4cotia5wlmi5nM3lQIel9+rGcDdVrQgQCL2Uz/6nOT4KunnXnu2hACqHUiGbBKj8p1Bok3Vd3D/k0ff6PNnopoKmuBSYOHG40tKMrKv9kt3f3TCpXGi8j+pJCbBBPbD6OG4z+QAhL4yNqUg0NIzczsQZCHq4wxYxq0hGlKFycG8Ah4Q+7T7apjVVWPgW7hrWhzx9IlbSAt0zCu+bOC6Gqzyv/P1KT3ZFyJzxK0I+0guAl6+wQ2LE3h2Bv5rnQjqX7EDRJMn25Lh/AcFJz8ZjHaSSKo0CNtrDZTl+uVLxiBQedJe1jw==
+Received: from PH7P223CA0015.NAMP223.PROD.OUTLOOK.COM (2603:10b6:510:338::11)
+ by SA1PR12MB6704.namprd12.prod.outlook.com (2603:10b6:806:254::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 09:33:41 +0000
+Received: from PH7PEPF0000000F.namprd21.prod.outlook.com
+ (2603:10b6:510:338:cafe::48) by PH7P223CA0015.outlook.office365.com
+ (2603:10b6:510:338::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 09:33:41 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ PH7PEPF0000000F.mail.protection.outlook.com (10.167.243.102) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.2 via Frontend Transport; Wed, 2 Dec 2026 09:33:40 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 01:33:22 -0800
+Received: from nvidia-4028GR-scsim.nvidia.com (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 01:33:18 -0800
+From: <mhonap@nvidia.com>
+To: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>
+CC: <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
+	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<linaro-mm-sig@lists.linaro.org>, <mhonap@nvidia.com>,
+	<linux-cxl@vger.kernel.org>
+Subject: [PATCH 1/5] vfio/pci: Move the excluded windows out of vfio_pci_core_do_io_rw()
+Date: Wed, 2 Dec 2026 15:02:46 +0530
+Message-ID: <20261202093250.1683744-2-mhonap@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202093250.1683744-1-mhonap@nvidia.com>
+References: <20261202093250.1683744-1-mhonap@nvidia.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,193 +113,317 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 22/26] KVM: x86/pmu: Put the mediated PMU context
- lazily on slowpath VM-Exits
-To: Yosry Ahmed <yosry@kernel.org>, Sean Christopherson <seanjc@google.com>,
- Peter Zijlstra <peterz@infradead.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Kan Liang <kan.liang@linux.intel.com>,
- Mingwei Zhang <mizhang@google.com>, Jim Mattson <jmattson@google.com>,
- Zide Chen <zide.chen@intel.com>, linux-perf-users@vger.kernel.org,
- kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261124002303.1785363-1-yosry@kernel.org>
- <20261124002303.1785363-23-yosry@kernel.org>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261124002303.1785363-23-yosry@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PEPF0000000F:EE_|SA1PR12MB6704:EE_
+X-MS-Office365-Filtering-Correlation-Id: 73576650-27b5-4621-07b3-08df505759df
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|376014|36860700016|11063799006|18002099003|261009223027099003|22082099003|260925021911599003|56012099006|10067099003|260925022911599003|260925021311599003|261102130727099003|261021123027099003|261102123227099003|261026121527099003|261021121427099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261022115727099003;
+X-Microsoft-Antispam-Message-Info:
+	YOVn+eDnJtsllRn9BqaETOp4VGJC1HJDRqwkDB8vVjgnuIZLNV8aqZ3u8LVQezshE344ZhGGn0ROmBn2VZ4zdMsy+xYL9JY1+YBlLCEX+VWaweRZO2mP1tbCE+ev6zhLLoUhUf5Wm/Cd+GeCcjjX/+JkG9PGWf4NR32o4mGnhl7uepeBTs0FHVECynQWMWAkn4L8VRn9+4ZXOLWwVamzlVH/Lptr+yWq0z8D90ZWA+JM17FWIKHFv7YSycPjCGBd+1pirMwRYFCbemDMG2ir4o7A/Yvind7fek2n8lo/+ejEvKTSB1b60rK67dcJJOyXHMUbRB1giS8AZ7AglOHDxVTmlAoorWC1igbJS6WmuNC3xXUJYWNUMjmMrLcQk1F7iHAA9YsdDXIZ+IFCZ2D1L3VL27JVoILSvsaeiFoW3RJHe2V7FxeTAzzUUmzZ3kICOW+ZsviRi3DUWKdZdh7Q4JX3GvPD/invLmLhFBdF/gd84OiL8hLjm5ZGTgLPZRT41iNeUqGwFXWriSnstV675drsEIpEtEmso7zwnkzGK4eWfPvhQ7+9lfwQwfhki3Fslbusx+Q8KFvrH6s2Yjfva8aDzvZL5ECebcjRMvRTKr0z4cxb4sEym4BdDh+gpA4yA66UyKnuCw3ldsPNSLcaWJhhSeAU4VZI9nqYiKQJoOmvdY4nH+V2BMqkBk+O2nRn/C3kBVKKKhCKs5mEOtbyNw==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(376014)(36860700016)(11063799006)(18002099003)(261009223027099003)(22082099003)(260925021911599003)(56012099006)(10067099003)(260925022911599003)(260925021311599003)(261102130727099003)(261021123027099003)(261102123227099003)(261026121527099003)(261021121427099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261022115727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	cV9W91TCOo8evT3aJTIB1c32NBzK5Xgoz98WQpjOLOm/y7sIF79XbqQbAfqrYkaNtrKe1D+kuN3Vfqn3XQGV+hJAMc0QB3r7ByNZ0yBtxo8GSLsWb+VhQpYpV0XYBKWCcU5UU/gWAcOpYfJu3XoJU7sYDpcSwAz/vOCzvjvCXLwwWiTJR4VqwkQpALjatBDU4FN5OkWdbQxovBItAVGmcIPeEic7yGMQxNunfBs3s0iA8EJndwHYCj7v5j3QwzWlNF0at5tRQx4+rHilaDfo2Sic62Kn0odzJA0tfFfJoVC5Cb2PozDxf6oD9z99n+n03iwYhB5f8/AyGaKYd81lY8Z2cdXJc8d2+LhteR8sCAeQwHMyf0QdvU7tNGSs6K5OJFlk+PSyme8sT3m034afnRtKdNE7UdlmzUpbJdG6TeYY3gtoFqBLbwlLYpeUcMx9
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:33:40.9586
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 73576650-27b5-4621-07b3-08df505759df
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	PH7PEPF0000000F.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6704
 
+From: Manish Honap <mhonap@nvidia.com>
 
-On 11/24/2026 8:22 AM, Yosry Ahmed wrote:
-> Instead of putting the guest's mediated PMU context on every slowpath
-> VM-Exit, only put it on slowpath VM-Exits if perf has events conflicting
-> with the mediated PMU, i.e. events on mediated-capable PMUs or on PMUs
-> that deliver interrupts like guest PMIs.  Otherwise, leave the guest
-> context loaded while handling slowpath VM-Exits, and put it when the
-> vCPU is put (including when the vCPU task is scheduled out), or when
-> perf reclaims the mediated PMU before accessing it for the host.
->
-> Saving and restoring the guest's PMU state on every slowpath VM-Exit is
-> expensive.  Below is the throughput (median of 10 x 5s runs) of a CPUID
-> loop in a guest and of netperf TCP_RR between two guests, on AMD Turin
-> and Intel Granite Rapids, with a mediated PMU before (eager) and after
-> (lazy) this change, and without a vPMU.  The rows are without perf
-> events (idle), and with perf events in the guest, in the host, or both:
->
->                           Turin                   Granite Rapids
->                  eager     lazy   no vPMU     eager     lazy   no vPMU
->   CPUID/s:
->     idle        547.8K  1688.6K  1816.5K     687.9K  1386.2K  1352.5K
->     guest perf  483.2K  1484.8K        -     631.6K  1266.7K        -
->     host perf   342.1K   352.5K        -     418.4K   411.4K        -
->     both        339.9K   338.4K        -     403.4K   396.2K        -
->   TCP_RR/s:
->     idle         43.4K    49.9K    50.4K      12.1K    13.7K    13.8K
->     guest perf   42.5K    50.0K        -      12.0K    13.7K        -
->     host perf    39.5K    40.1K        -      11.8K    12.0K        -
->     both         39.7K    40.0K        -      11.8K    12.0K        -
+vfio_pci_core_do_io_rw() fills reads with 0xff and drops writes in one
+excluded window given by its caller. vfio_pci_bar_rw() sets it to the
+MSI-X table or to the part of a ROM BAR past the ROM image.
+vfio_pci_vga_rw() and nvgrace-gpu pass an empty window.
 
-The improvement looks promising. The perfmon v6 introduces more PMU MSRs,
-the lazy PMU context switch would contribute more improvement if v6 is
-supported.
+The next patch for vfio-cxl series puts the MSI-X table on
+a per-BAR list of excluded ranges, and a BAR can then have more than one
+such range (CXL component register region range)
 
-BTW, is there some performance data for some typical user workloads besides
-these micro benchmarks? Thanks.
+Add a helper in vfio_pci_bar_rw() that sends the bytes before a range to
+the device in a call of their own, so no device access runs into the
+range, and fills or drops the bytes of the range. Use it for the MSI-X
+table and for the ROM BAR past the ROM image. Remove the window
+arguments from vfio_pci_core_do_io_rw() and its callers.
 
+No functional change.
 
->
-> Without perf events, CPUID throughput improves by 208% on Turin and 102%
-> on Granite Rapids, reaching 93% and 100% of the throughput without a
-> vPMU, and TCP_RR throughput improves by 15% and 13%, reaching 99% of the
-> throughput without a vPMU.  With host perf events, KVM still puts the
-> guest context on every slowpath VM-Exit, and throughput is within 3% of
-> before.
->
-> KVM already accesses guest PMU state in hardware while the guest context
-> is loaded, including the LVTPC.  Conflicting events can only be added
-> after perf reclaims the mediated PMU, and conflicts are checked with
-> IRQs disabled after the VM-Exit, so host events never run with the guest
-> context loaded.  As loading and putting the guest context is idempotent,
-> it doesn't matter which path puts it first.
->
-> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
-> ---
->  arch/x86/kvm/pmu.c       | 10 ++++++++++
->  arch/x86/kvm/pmu.h       |  1 +
->  arch/x86/kvm/x86.c       | 10 ++++++++--
->  include/linux/kvm_host.h |  5 +++--
->  virt/kvm/kvm_main.c      |  4 +++-
->  5 files changed, 25 insertions(+), 5 deletions(-)
->
-> diff --git a/arch/x86/kvm/pmu.c b/arch/x86/kvm/pmu.c
-> index d56cd0fa817d7..4879578c7d579 100644
-> --- a/arch/x86/kvm/pmu.c
-> +++ b/arch/x86/kvm/pmu.c
-> @@ -223,6 +223,16 @@ void kvm_handle_guest_mediated_pmi(void)
->  	kvm_make_request(KVM_REQ_PMI, vcpu);
->  }
->  
-> +void kvm_handle_mediated_pmu_reclaim(void)
-> +{
-> +	struct kvm_vcpu *vcpu = kvm_get_running_vcpu();
-> +
-> +	if (WARN_ON_ONCE(!vcpu || !kvm_vcpu_has_mediated_pmu(vcpu)))
-> +		return;
-> +
-> +	kvm_mediated_pmu_put(vcpu);
-> +}
-> +
->  static inline void __kvm_perf_overflow(struct kvm_pmc *pmc, bool in_pmi)
->  {
->  	struct kvm_pmu *pmu = pmc_to_pmu(pmc);
-> diff --git a/arch/x86/kvm/pmu.h b/arch/x86/kvm/pmu.h
-> index 317848ac3df7b..89807e7a3c771 100644
-> --- a/arch/x86/kvm/pmu.h
-> +++ b/arch/x86/kvm/pmu.h
-> @@ -73,6 +73,7 @@ extern bool enable_mediated_pmu;
->  void kvm_pmu_ops_update(const struct kvm_pmu_ops *pmu_ops);
->  
->  void kvm_handle_guest_mediated_pmi(void);
-> +void kvm_handle_mediated_pmu_reclaim(void);
->  
->  static inline bool kvm_pmu_has_perf_global_ctrl(struct kvm_pmu *pmu)
->  {
-> diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-> index 8370ccceadb82..7fb954ed8e84b 100644
-> --- a/arch/x86/kvm/x86.c
-> +++ b/arch/x86/kvm/x86.c
-> @@ -2708,6 +2708,11 @@ void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
->  		srcu_read_unlock(&vcpu->kvm->srcu, idx);
->  	}
->  
-> +	if (kvm_vcpu_has_mediated_pmu(vcpu)) {
-> +		scoped_guard(irqsave)
-> +			kvm_mediated_pmu_put(vcpu);
-> +	}
-> +
->  	kvm_x86_call(vcpu_put)(vcpu);
->  	vcpu->arch.last_host_tsc = rdtsc();
->  }
-> @@ -7176,7 +7181,8 @@ int kvm_x86_vendor_init(struct kvm_x86_init_ops *ops)
->  #endif
->  
->  	__kvm_register_perf_callbacks(ops->handle_intel_pt_intr,
-> -				      enable_mediated_pmu ? kvm_handle_guest_mediated_pmi : NULL);
-> +				      enable_mediated_pmu ? kvm_handle_guest_mediated_pmi : NULL,
-> +				      enable_mediated_pmu ? kvm_handle_mediated_pmu_reclaim : NULL);
->  
->  	if (IS_ENABLED(CONFIG_KVM_SW_PROTECTED_VM) && tdp_mmu_enabled)
->  		kvm_caps.supported_vm_types |= BIT(KVM_X86_SW_PROTECTED_VM);
-> @@ -8433,7 +8439,7 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
->  
->  	kvm_load_host_pkru(vcpu);
->  
-> -	if (kvm_vcpu_has_mediated_pmu(vcpu))
-> +	if (kvm_vcpu_has_mediated_pmu(vcpu) && perf_has_mediated_pmu_conflicts())
->  		kvm_mediated_pmu_put(vcpu);
->  
->  	/*
-> diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
-> index 6debea9c255ee..3656fa2212c8e 100644
-> --- a/include/linux/kvm_host.h
-> +++ b/include/linux/kvm_host.h
-> @@ -1825,11 +1825,12 @@ static inline bool kvm_arch_intc_initialized(struct kvm *kvm)
->  unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *vcpu);
->  
->  void __kvm_register_perf_callbacks(unsigned int (*pt_intr_handler)(void),
-> -				   void (*mediated_pmi_handler)(void));
-> +				   void (*mediated_pmi_handler)(void),
-> +				   void (*mediated_pmu_reclaim_handler)(void));
->  
->  static inline void kvm_register_perf_callbacks(void)
->  {
-> -	__kvm_register_perf_callbacks(NULL, NULL);
-> +	__kvm_register_perf_callbacks(NULL, NULL, NULL);
->  }
->  
->  void kvm_unregister_perf_callbacks(void);
-> diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-> index 2b9a46bfd3696..1bd3aa2227d28 100644
-> --- a/virt/kvm/kvm_main.c
-> +++ b/virt/kvm/kvm_main.c
-> @@ -6603,10 +6603,12 @@ static struct perf_guest_info_callbacks kvm_guest_cbs = {
->  };
->  
->  void __kvm_register_perf_callbacks(unsigned int (*pt_intr_handler)(void),
-> -				   void (*mediated_pmi_handler)(void))
-> +				   void (*mediated_pmi_handler)(void),
-> +				   void (*mediated_pmu_reclaim_handler)(void))
->  {
->  	kvm_guest_cbs.handle_intel_pt_intr = pt_intr_handler;
->  	kvm_guest_cbs.handle_mediated_pmi = mediated_pmi_handler;
-> +	kvm_guest_cbs.reclaim_mediated_pmu = mediated_pmu_reclaim_handler;
->  
->  	perf_register_guest_info_callbacks(&kvm_guest_cbs);
->  }
+Signed-off-by: Manish Honap <mhonap@nvidia.com>
+---
+ drivers/vfio/pci/nvgrace-gpu/main.c |   4 +-
+ drivers/vfio/pci/vfio_pci_rdwr.c    | 115 ++++++++++++++++++----------
+ include/linux/vfio_pci_core.h       |   3 +-
+ 3 files changed, 76 insertions(+), 46 deletions(-)
+
+diff --git a/drivers/vfio/pci/nvgrace-gpu/main.c b/drivers/vfio/pci/nvgrace-gpu/main.c
+index 5ddec340b73b..432f6b9c2842 100644
+--- a/drivers/vfio/pci/nvgrace-gpu/main.c
++++ b/drivers/vfio/pci/nvgrace-gpu/main.c
+@@ -787,7 +787,7 @@ nvgrace_gpu_map_and_read(struct nvgrace_gpu_pci_core_device *nvdev,
+ 		ret = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
+ 					     nvdev->resmem.ioaddr,
+ 					     buf, offset, mem_count,
+-					     0, 0, false, VFIO_PCI_IO_WIDTH_8);
++					     false, VFIO_PCI_IO_WIDTH_8);
+ 	}
+ 
+ 	return ret;
+@@ -925,7 +925,7 @@ nvgrace_gpu_map_and_write(struct nvgrace_gpu_pci_core_device *nvdev,
+ 		ret = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
+ 					     nvdev->resmem.ioaddr,
+ 					     (char __user *)buf, pos, mem_count,
+-					     0, 0, true, VFIO_PCI_IO_WIDTH_8);
++					     true, VFIO_PCI_IO_WIDTH_8);
+ 	}
+ 
+ 	return ret;
+diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
+index df8848087681..68008f28bcbe 100644
+--- a/drivers/vfio/pci/vfio_pci_rdwr.c
++++ b/drivers/vfio/pci/vfio_pci_rdwr.c
+@@ -12,6 +12,7 @@
+ 
+ #include <linux/fs.h>
+ #include <linux/pci.h>
++#include <linux/range.h>
+ #include <linux/uaccess.h>
+ #include <linux/io.h>
+ #include <linux/vfio.h>
+@@ -126,66 +127,41 @@ VFIO_IORDWR(16)
+ VFIO_IORDWR(32)
+ VFIO_IORDWR(64)
+ 
+-/*
+- * Read or write from an __iomem region (MMIO or I/O port) with an excluded
+- * range which is inaccessible.  The excluded range drops writes and fills
+- * reads with -1.  This is intended for handling MSI-X vector tables and
+- * leftover space for ROM BARs.
+- */
++/* Read or write from an __iomem region (MMIO or I/O port) */
+ ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
+ 			       void __iomem *io, char __user *buf,
+-			       loff_t off, size_t count, size_t x_start,
+-			       size_t x_end, bool iswrite,
++			       loff_t off, size_t count, bool iswrite,
+ 			       enum vfio_pci_io_width max_width)
+ {
+ 	ssize_t done = 0;
+ 	int ret;
+ 
+ 	while (count) {
+-		size_t fillable, filled;
+-
+-		if (off < x_start)
+-			fillable = min(count, (size_t)(x_start - off));
+-		else if (off >= x_end)
+-			fillable = count;
+-		else
+-			fillable = 0;
++		size_t filled;
+ 
+-		if (fillable >= 8 && !(off % 8) && max_width >= 8) {
++		if (count >= 8 && !(off % 8) && max_width >= 8) {
+ 			ret = vfio_pci_iordwr64(vdev, iswrite, test_mem,
+ 						io, buf, off, &filled);
+ 			if (ret)
+ 				return ret;
+ 
+-		} else if (fillable >= 4 && !(off % 4) && max_width >= 4) {
++		} else if (count >= 4 && !(off % 4) && max_width >= 4) {
+ 			ret = vfio_pci_iordwr32(vdev, iswrite, test_mem,
+ 						io, buf, off, &filled);
+ 			if (ret)
+ 				return ret;
+ 
+-		} else if (fillable >= 2 && !(off % 2) && max_width >= 2) {
++		} else if (count >= 2 && !(off % 2) && max_width >= 2) {
+ 			ret = vfio_pci_iordwr16(vdev, iswrite, test_mem,
+ 						io, buf, off, &filled);
+ 			if (ret)
+ 				return ret;
+ 
+-		} else if (fillable) {
++		} else {
+ 			ret = vfio_pci_iordwr8(vdev, iswrite, test_mem,
+ 					       io, buf, off, &filled);
+ 			if (ret)
+ 				return ret;
+-
+-		} else {
+-			/* Fill reads with -1, drop writes */
+-			filled = min(count, (size_t)(x_end - off));
+-			if (!iswrite) {
+-				u8 val = 0xFF;
+-				size_t i;
+-
+-				for (i = 0; i < filled; i++)
+-					if (copy_to_user(buf + i, &val, 1))
+-						return -EFAULT;
+-			}
+ 		}
+ 
+ 		count -= filled;
+@@ -198,17 +174,55 @@ ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
+ }
+ EXPORT_SYMBOL_GPL(vfio_pci_core_do_io_rw);
+ 
++static ssize_t vfio_pci_excluded_range_rw(struct vfio_pci_core_device *vdev,
++					  bool test_mem, void __iomem *io,
++					  char __user *buf, loff_t pos,
++					  size_t count, const struct range *x,
++					  bool iswrite,
++					  enum vfio_pci_io_width max_width)
++{
++	size_t before = 0, len, i;
++	ssize_t ret;
++
++	if (pos < x->start) {
++		before = min_t(u64, count, x->start - pos);
++		ret = vfio_pci_core_do_io_rw(vdev, test_mem, io, buf, pos,
++					     before, iswrite, max_width);
++		if (ret < 0)
++			return ret;
++		if (before == count)
++			return before;
++		pos += before;
++		buf += before;
++		count -= before;
++	}
++
++	if (pos > x->end)
++		return before;
++
++	len = min_t(u64, count, x->end - pos + 1);
++	if (!iswrite) {
++		u8 val = 0xFF;
++
++		for (i = 0; i < len; i++)
++			if (copy_to_user(buf + i, &val, 1))
++				return -EFAULT;
++	}
++
++	return before + len;
++}
++
+ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 			size_t count, loff_t *ppos, bool iswrite)
+ {
+ 	struct pci_dev *pdev = vdev->pdev;
+ 	loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
+ 	int bar = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
+-	size_t x_start = 0, x_end = 0;
+ 	resource_size_t end;
+ 	void __iomem *io;
+ 	struct resource *res = &vdev->pdev->resource[bar];
+-	ssize_t done;
++	bool test_mem = res->flags & IORESOURCE_MEM;
++	ssize_t done = 0, ret;
+ 	enum vfio_pci_io_width max_width = VFIO_PCI_IO_WIDTH_8;
+ 
+ 	if (pci_resource_start(pdev, bar))
+@@ -224,20 +238,21 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 	count = min(count, (size_t)(end - pos));
+ 
+ 	if (bar == PCI_ROM_RESOURCE) {
++		size_t rom_len;
++
+ 		/*
+ 		 * The ROM can fill less space than the BAR, so we start the
+ 		 * excluded range at the end of the actual ROM.  This makes
+ 		 * filling large ROM BARs much faster.
+ 		 */
+ 		if (pci_resource_start(pdev, bar)) {
+-			io = pci_map_rom(pdev, &x_start);
++			io = pci_map_rom(pdev, &rom_len);
+ 		} else {
+ 			io = ioremap(pdev->rom, pdev->romlen);
+-			x_start = pdev->romlen;
++			rom_len = pdev->romlen;
+ 		}
+ 		if (!io)
+ 			return -ENOMEM;
+-		x_end = end;
+ 
+ 		/*
+ 		 * Certain devices (e.g. Intel X710) don't support qword
+@@ -248,6 +263,14 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 		 * worked reliably for years before qword access is enabled.
+ 		 */
+ 		max_width = VFIO_PCI_IO_WIDTH_4;
++
++		if (rom_len < end) {
++			struct range x = DEFINE_RANGE(rom_len, end - 1);
++
++			done = vfio_pci_excluded_range_rw(vdev, test_mem, io, buf,
++							  pos, count, &x, iswrite,
++							  max_width);
++		}
+ 	} else {
+ 		io = vfio_pci_core_get_iomap(vdev, bar);
+ 		if (IS_ERR(io)) {
+@@ -257,12 +280,20 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 	}
+ 
+ 	if (bar == vdev->msix_bar) {
+-		x_start = vdev->msix_offset;
+-		x_end = vdev->msix_offset + vdev->msix_size;
++		u64 start = vdev->msix_offset;
++		struct range x = DEFINE_RANGE(start,
++					      start + vdev->msix_size - 1);
++
++		done = vfio_pci_excluded_range_rw(vdev, test_mem, io, buf, pos,
++						  count, &x, iswrite, max_width);
+ 	}
+ 
+-	done = vfio_pci_core_do_io_rw(vdev, res->flags & IORESOURCE_MEM, io, buf, pos,
+-				      count, x_start, x_end, iswrite, max_width);
++	if (done >= 0) {
++		ret = vfio_pci_core_do_io_rw(vdev, test_mem, io, buf + done,
++					     pos + done, count - done, iswrite,
++					     max_width);
++		done = ret < 0 ? ret : done + ret;
++	}
+ 
+ 	if (done >= 0)
+ 		*ppos += done;
+@@ -336,7 +367,7 @@ ssize_t vfio_pci_vga_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 	 * to the memory enable bit in the command register.
+ 	 */
+ 	done = vfio_pci_core_do_io_rw(vdev, false, iomem, buf, off, count,
+-				      0, 0, iswrite, VFIO_PCI_IO_WIDTH_4);
++				      iswrite, VFIO_PCI_IO_WIDTH_4);
+ 
+ 	vga_put(vdev->pdev, rsrc);
+ 
+diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
+index dc25f737fe93..e472777afc16 100644
+--- a/include/linux/vfio_pci_core.h
++++ b/include/linux/vfio_pci_core.h
+@@ -197,8 +197,7 @@ void vfio_pci_core_disable(struct vfio_pci_core_device *vdev);
+ void vfio_pci_core_finish_enable(struct vfio_pci_core_device *vdev);
+ ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
+ 			       void __iomem *io, char __user *buf,
+-			       loff_t off, size_t count, size_t x_start,
+-			       size_t x_end, bool iswrite,
++			       loff_t off, size_t count, bool iswrite,
+ 			       enum vfio_pci_io_width max_width);
+ bool __vfio_pci_memory_enabled(struct vfio_pci_core_device *vdev);
+ bool vfio_pci_core_range_intersect_range(loff_t buf_start, size_t buf_cnt,
+-- 
+2.53.0
+
