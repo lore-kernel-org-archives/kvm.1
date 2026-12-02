@@ -1,102 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207226;
-	b=oyMWB8wrKZaZNIKTeT0Ei5qJ/Yz/kqujUU9KvmFfxGHWOniBFen92ZqoZ62wb32MoFi3
-	 Z5RV5+Mngo3K9DRHfyBpwYNX9sRXnNtubI/j1EigpqzI1ycowKLL++HfsceHX0BKkFDdq
-	 aQAkvh6Jr/ygEYw9FbgjfUhtBY7D1byJPxJXzKwzAHibrPzkvFLfkNyOTiO8YF7JM3PCb
-	 y5b6g/PwPdhJums4hnyH35kIx1x0nHfcdfU/HzRw1gOhR+ItY4VI15TY9kwocOwtNqo+w
-	 mKE5Q+XqCFIS+qIfyuhN4W0wbXXth8M+CZUNhGXJYPwun576PKvjz7rsyXkj912c6zg==
+	t=1796207486;
+	b=FW0WOREJIcEOynZrteU677WVAWNAtlBfOQQevPvVbO1bd4FTIYnQdpEvtTfhtx0i02tJ
+	 066pX1Ji9XIN1enHdxUwx4Fab9HMIDvRGwrl2vpqLtc6FNcleIwQu2Nj6gok32vUsjDep
+	 v1FA/3+ZV5U1f3lpnkq+98ukJ3V8zu8YiUH09KIW15BxmOq6uxlIEZ9sgBVmQ27L+xC8I
+	 89ONDedWVG9rtd0hcnS8k9aMu1TnSWNE5HCnhnY5J8vkYJNr9TBe6n+HkF2jpHV17lK7Z
+	 O74HAVMHCoFIX6wPK90GxkD+obBK2l8CDEeRmA7FEGl3p9nz/NYGVFSrCZzJlxkwAQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207226;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Level:X-Spam-Flag;
-	bh=FMzFu87E/Yx2XCp8ozPcpTj8ZOM4flXDeWIvmZRldkQ=;
-	b=ipv5os/CuYdDYS1F0BqcZkqYXNfmLoGyHfbYtDovNwnkCabmma7SIzvv+KTrFcGQg0B8
-	 +/BA6sqvgRR83RqkD5o5EEkjW8Bf5iUloAV3ZUJU4NH8U6749tai7EEZmE2KNXZaXHU44
-	 b5YvzaJXeWfxKYgHy3Vn3l4Je1Le2Ab8icPKOtOwflHrc/jt7JdtAts2mzsTn/2Hwl4zn
-	 Z9wRjOhQrVDApD3dq1ueDtI57nVqXfp5L+ystlo7mmCYtw3b6Tq3yjn00L6KF1RPkVJCD
-	 VEyz5Xx0bNfOZXXDEDV5EZF3aIVcMyxF6344qnE0QhC4kxx2m2yizJeVV/8163rRAFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207486;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=+bISUPV9vqFffoWMWzzpOZc8ncUMv0VOb8odWMakG2U=;
+	b=xaw9CQtJzl/8Z2i01uVz6cXeIrVLFFNml4qt72fKYHAQ74YWt9oehcrhV1ESVM2/JEvT
+	 B08Aksqtpxm2VHIG8aH2USEs+h7ZJ5tdClTFE9AQvEr81WesDjJQjBmF+zXI4Q1ch+JTo
+	 1xm7ZSuW/HaEMQewB+buslNgL7tJmNRt5kI0Q/sIg0PwOC5ly8eJhS3GtAp79ZF2/YGDd
+	 /a469DHEU7Jai3nkpiPLw4hivPvHQwmPofuj0lhGTawZHSsYSXhdLUj3i0Ss6lD37d6ko
+	 0ulV4gxKLxFKN1WXiYohKA1o0ApcpCODFfQ9GyiHCpy/e1HJIE19KCwgPWs4OmciEmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Hs8VRmwW;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=r16GG6qs;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Hs8VRmwW;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=r16GG6qs;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=memvA1Ba;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC20606A31A;
-	Wed,  2 Dec 2026 10:27:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEC20606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88104606A31A
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 10:31:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88104606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Hs8VRmwW;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=r16GG6qs;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Hs8VRmwW;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=r16GG6qs
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id E26AF221D7;
-	Wed,  2 Dec 2026 10:27:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796207223; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FMzFu87E/Yx2XCp8ozPcpTj8ZOM4flXDeWIvmZRldkQ=;
-	b=Hs8VRmwWhYBr7XBFAyaHcLhSIpuWkoP/2dD1y+YC6qJIfmJefbwCNZEYnMfpet5TJxHWdF
-	FmJHETGVe/vSrsviKXR4RKqhGAbLAHJqxsfX4Jrv3QkAY3nXYTqKVUY0BIexsVWm2Q418C
-	zuf9zOf73Lm0AEHTs3S0AGtPo4hxjNg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796207223;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FMzFu87E/Yx2XCp8ozPcpTj8ZOM4flXDeWIvmZRldkQ=;
-	b=r16GG6qsBgxc6+12B1liN7uUxwi5y3YtpGV+/5PbMN7YqItGVakvUekPqbTueEI+/v9oem
-	PXFJUONRNc+C8qBQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796207223; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FMzFu87E/Yx2XCp8ozPcpTj8ZOM4flXDeWIvmZRldkQ=;
-	b=Hs8VRmwWhYBr7XBFAyaHcLhSIpuWkoP/2dD1y+YC6qJIfmJefbwCNZEYnMfpet5TJxHWdF
-	FmJHETGVe/vSrsviKXR4RKqhGAbLAHJqxsfX4Jrv3QkAY3nXYTqKVUY0BIexsVWm2Q418C
-	zuf9zOf73Lm0AEHTs3S0AGtPo4hxjNg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796207223;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FMzFu87E/Yx2XCp8ozPcpTj8ZOM4flXDeWIvmZRldkQ=;
-	b=r16GG6qsBgxc6+12B1liN7uUxwi5y3YtpGV+/5PbMN7YqItGVakvUekPqbTueEI+/v9oem
-	PXFJUONRNc+C8qBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AC64F13505;
-	Wed,  2 Dec 2026 10:27:02 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id hsX1HXbyD2vjZwAAD6G6ig
-	(envelope-from <clopez@suse.de>); Wed, 02 Dec 2026 10:27:02 +0000
-Message-ID: <43d74d02-3363-4c50-b567-6cdbaef15314@suse.de>
-Date: Wed, 2 Dec 2026 11:26:54 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=memvA1Ba
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so132411465e9.3
+        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 02:31:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796207484; x=1796812284; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=+bISUPV9vqFffoWMWzzpOZc8ncUMv0VOb8odWMakG2U=;
+        b=memvA1BaXTPdDpIsUG+sriGq4QL3tBJchxaxf89orozhsWSZO7TVude0O9mV+VANEe
+         yFlMC9Yb2qY5CbbOSEBZZqj1+EW2sw/6SbQjOr2ENmLblB4WBzTptgZVfoDGoH6IlR0d
+         x5W+/+naYIU2SGI3M4WkDCfLoJnYzPAT0xH3zt1Yhiugxzvuxt2uir/Yp5aOpBQDgxIC
+         0Ce2HFGwO9Kn1X5Y4Zh6QN8x2Id8hvXyAsw8aIsrCFVLBYc1FM5Cq0IXskwoDz2xSSly
+         5mq5TxXKJCWHXQR39n1s7FfyxP+yTeWueSfpqKlYM0qDhOXBW7++MTsCoNECZ2v5EBC8
+         SN/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796207484; x=1796812284;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+bISUPV9vqFffoWMWzzpOZc8ncUMv0VOb8odWMakG2U=;
+        b=ln5T56+dEm4tnfe5S8sZXuMxUYL8Y1ElIKsHDswCGMmDELgjaMPqnALX7NDCFbQaof
+         j08/+RXeBsiZiCNS9artE6epYw4anmtvryEJgZ5rc0UoGVVi02ebLR89VAy3pqHjEf8H
+         ajWHkR/AraoSBVdTEas5X5icuCtHK7lH+q1Ytf9aCjJo21mm8FhhKegYl+b3npaLqf4M
+         LztfxkR1dSkQahJz2Vt+cmwwHGEhqv2vzGVoN41NywwCSD0oviNxbkDtKFYCckApO4Df
+         yAq/bwdHIKLNClcT7+m7904nYUyEB+O5TRP7sMEc7a7rkEz8T9lMHrZJ8YHKxfR87yMs
+         G1Tg==
+X-Forwarded-Encrypted: i=1; AL+hErGXcQMI44bKh+bWzo7b/KlseaXcYGu06yZR3zmeryGZWXfIe5QLo7A2Gz/a4q5iYADU6dA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8C33r/04R95OR/wYDtUf/fKABTLmeP+UnZbnHcDEZMecEFK5vh
+	ncrBIGLx/J1scKel1hhfQgak5Y4QlS1FDX3A1ECCtNguskGalYYnR7HQ
+X-Gm-Gg: AZFdTZfaV0fZUwsJrHhg/xhjWHc2p0OfgNX4Ujn+e4JNJPqry97N1E9aom3F4Hu+c17
+	2+Xm8Au4jO0UluFapsQnnHmQHu/eLu27jrLcjPzWVq2xu9ReQrHZpHzRzZ8JVLuSLJ4Kfs17Ys+
+	NNXJfP/w8hzJ8wcqGgapyf+XFil2sa9R3Tojxgzb5yX/S302WnLCfi0yREhrnfkVWon1a3nzf3W
+	zqZkVzBQXgeJxBBHlyhACuYg7qeD+nipkFltZ2CVF0pbCA9h1CjL1IB5emjFZzuSaoKF9uX89lF
+	76gTAzS9g98q9KedZLwMVSG27xM+SrvNSTFG4HCfURjQGzJHizEi2bP39sxsEVvWUjBtuMAfuoT
+	oEjmyykBFjO2SC0gjqh+PpCnWhfTC3+q6s1lw0RI9G+0OozU5uq1AMl3CXKKVqsWKx/LMY8eTal
+	iJRomH8DlIjNFl8snEQ+z6zXqwbM5ns8ibVm1F0augjyVkJyw0i7C3B9t1JddJ97u/c87yHmCvP
+	IskrHG/ngXUuSoZsubeMATY54BHCsesS2IE7Q0s/Wp8oZh8cA5HJHPSkbduFiYqSK9nYmWp31sW
+	nGYhyesf9etNzf9mZSx5/2v13aiTCltU
+X-Received: by 2002:a05:600c:848d:b0:4a5:1cf1:b7bd with SMTP id 5b1f17b1804b1-4bb88810b2dmr768234325e9.16.1796207483754;
+        Wed, 02 Dec 2026 02:31:23 -0800 (PST)
+Received: from [10.245.245.124] ([192.198.151.45])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1471134135e9.11.2026.12.02.02.31.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:31:23 -0800 (PST)
+Message-ID: <4aba17135640e38f41b714b36d3db4807194c843.camel@gmail.com>
+Subject: Re: [RFC PATCH v2 2/4] KVM: x86: Add optional
+ KVM_CAP_LIVE_MIGRATION and KVM_MIGRATE_CMD
+From: Artem Bityutskiy <dedekind1@gmail.com>
+To: "Serge Hallyn (AMD)" <sergeh@kernel.org>
+Cc: Tony Lindgren <tony.lindgren@linux.intel.com>, Paolo Bonzini	
+ <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, Peter Xu	
+ <peterx@redhat.com>, Fabiano Rosas <farosas@suse.de>, Jon Grimm	
+ <Jon.Grimm@amd.com>, Pankaj Gupta <pankaj.gupta@amd.com>, Tom Lendacky	
+ <thomas.lendacky@amd.com>, Marc Zyngier <maz@kernel.org>, Oliver Upton	
+ <oliver.upton@linux.dev>, Steven Price <steven.price@arm.com>, Anup Patel	
+ <anup@brainfault.org>, Samuel Ortiz <sameo@rivosinc.com>, Jakub
+ =?UTF-8?Q?R=C5=AF=C5=BEi=C4=8Dka?=	 <jakub.ruzicka@matfyz.cz>,
+ =?ISO-8859-1?Q?J=F6rg_R=F6del?= <joro@8bytes.org>,  Vishal Annapurve
+ <vannapurve@google.com>, Elena Reshetova <elena.reshetova@intel.com>,
+ Kishen Maloor	 <kishen.maloor@intel.com>, Mika Westerberg
+ <mika.westerberg@linux.intel.com>,  Peter Fang <peter.fang@intel.com>, Rick
+ Edgecombe <rick.p.edgecombe@intel.com>, Xiaoyao Li	 <xiaoyao.li@intel.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>, 	kvm@vger.kernel.org
+Date: Wed, 02 Dec 2026 12:31:19 +0200
+In-Reply-To: <aw29hD3GRV6bp5B8@shallyn-amd>
+References: <20260831071304.762939-1-tony.lindgren@linux.intel.com>
+	 <20260831071304.762939-3-tony.lindgren@linux.intel.com>
+	 <74c6eec32fec9b7db75a8b4cd7f8e00d581eab5f.camel@gmail.com>
+	 <aw29hD3GRV6bp5B8@shallyn-amd>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -106,93 +116,109 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 5/9] mm/mprotect: add MM_CP_PERM_UPGRADE
-To: "David Hildenbrand (Arm)" <david@kernel.org>, kvm@vger.kernel.org,
- linux-mm@kvack.org
-Cc: linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org,
- linux-riscv@lists.infradead.org, seanjc@google.com, pbonzini@redhat.com,
- akpm@linux-foundation.org, peterx@redhat.com, ljs@kernel.org,
- imbrenda@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>,
- Pedro Falcato <pfalcato@suse.de>
-References: <20261112142039.907090-2-clopez@suse.de>
- <20261112142039.907090-7-clopez@suse.de>
- <3314e44d-dbfe-45da-a1b0-8337784a5e86@kernel.org>
- <5412ba3a-ff32-48e8-b5a1-d46b97cf5f8f@suse.de>
- <4b60cf7b-bf8f-42dc-979e-71fe6d00c5d1@kernel.org>
-From: =?UTF-8?Q?Carlos_L=C3=B3pez?= <clopez@suse.de>
-Content-Language: en-US
-In-Reply-To: <4b60cf7b-bf8f-42dc-979e-71fe6d00c5d1@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.999];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	FROM_HAS_DN(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[21];
-	MIME_TRACE(0.00)[0:+];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	MID_RHS_MATCH_FROM(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -13.29
-X-Spam-Level: 
-X-Spam-Flag: NO
 
-On 11/26/26 3:12 PM, David Hildenbrand (Arm) wrote:
-> On 11/15/26 23:03, Carlos López wrote:
->> On 11/13/26 7:51 PM, David Hildenbrand (Arm) wrote:
->>>> diff --git a/mm/mprotect.c b/mm/mprotect.c
->>>> index 84bcfe0281d3..8c0fcd10f5a3 100644
->>>> --- a/mm/mprotect.c
->>>> +++ b/mm/mprotect.c
->>>> @@ -767,6 +767,17 @@ static const struct mm_walk_ops prot_none_walk_ops = {
->>>>  	.walk_lock		= PGWALK_WRLOCK,
->>>>  };
->>>>  
->>>> +static bool vma_flags_is_perm_upgrade(vma_flags_t old_vma_flags,
->>>> +				      vma_flags_t new_vma_flags)
->>>
->>> Two tab indent.
->>
->> Will fix
->>
->>>> +{
->>>> +	vm_flags_t old = vma_flags_to_legacy(old_vma_flags);
->>>> +	vm_flags_t new = vma_flags_to_legacy(new_vma_flags);
->>>> +	/* VM_ACCOUNT does not affect page tables */
->>>> +	vm_flags_t mask = VM_READ | VM_WRITE | VM_EXEC | VM_ACCOUNT;
->>>
->>> Why is VM_ACCOUNT a permission upgrade? At best it's "no change".
->>>
->>> What am I missing?
->>
->> It isn't, this just means to cover the case where mprotect(PROT_READ |
->> PROT_WRITE) on a private read-only VMA sets VM_ACCOUNT as well. Without
->> this, the change is not detected as an upgrade.
-> 
-> Why is setting VM_ACCOUNT and upgrade for permissions?!
+On Mon, 2026-11-30 at 12:16 -0600, Serge Hallyn (AMD) wrote:
+> On Fri, Nov 27, 2026 at 10:33:40AM +0200, Artem Bityutskiy wrote:
+> > On Mon, 2026-08-31 at 10:13 +0300, Tony Lindgren wrote:
+> > > +struct kvm_migrate_cmd {
+> > > +	__u16 command;
+> > > +	__u16 flags;
+> > > +	__u32 reserved;
+> > > +	struct kvm_transfer_buffer buf;
+> > > +};
+> >=20
+> > In addition to dropping 'struct kvm_transfer_buffer', we need=C2=A0sepa=
+rate
+> > input=C2=A0and output buffers. Reasons:
+> >=20
+> > =C2=A0 - TDX requires them to be separate: using one buffer for both do=
+es not work
+> > =C2=A0=C2=A0=C2=A0 in corner cases such as update-while-setup.
+> > =C2=A0 - We can't assume other CoCo implementations can use the input b=
+uffer as
+> > =C2=A0=C2=A0=C2=A0 the output buffer either.
+>=20
+> Indeed.=C2=A0 I figured that at least for AMD the sev driver would take c=
+are
+> of that opaquely behind the KVM_MIGRATE_CMD API, but separate buffers
+> is good for us, too.
 
-The mask contains the bits that may be added on a protection change that
-is an upgrade. PROT_READ -> PROT_READ | PROT_WRITE | VM_ACCOUNT is an
-upgrade, so VM_ACCOUNT needs to be in the mask to be detected as such.
+To clarify, my comment was about the setup ioctl. It is used at the
+initial stage, when the platform security agents (the TDX module in
+our case) establish trust, migration keys, etc.
 
-> I'm sorry but this is all way to shaky and confusing.
-> 
-> Take a step back and think how to do all of this cleanly without making this
-> code here unmaintainable :)
-> 
 
+> In September, you had mentioned Intel requiring output space for both
+> output and metadata.=C2=A0 The same is of course true for AMD (you can se=
+e
+> the details for SNP_ARG_EXPORT_PAGE in chapter 6 at
+> https://docs.amd.com/api/khub/documents/Gzue7GL~KH3204rrtW369g/content=C2=
+=A0)
+> and I would imagine every implementation would export some metadata.
+> So, do we actually want three buffers?=C2=A0 If not, of course, userspace
+> can just pass in a larger contiguous buffer for both, but perhaps it
+> keeps things simpler and cleaner to separate them.
+
+This one is about the memory export ioctl, which is a different story.
+
+The current TDX module exports private memory into a "memory bundle"
+that consists of 4 buffers:
+
++------------+  +---------------+
+|    MBMD    |  | GPA list page |
+|            |  |  GPA entries  |
++------------+  +---------------+
+
++-------------+  +-----------------------+
+| MAC page 0  |  | MAC page 1 (optional) |
+| MAC entries |  | MAC entries           |
++-------------+  +-----------------------+
+
++----------------------+  +----------+
+| Encrypted memory     |  |   ...    |
+|     data page        |  |          |
++----------------------+  +----------+
+
+Details:
+https://github.com/dedekind/dedekind-share/blob/master/misc/intel-cpu/tdx-m=
+igration-structs.md#memory-bundle
+
+Partitioned TDs need a 5th buffer. Upstream does not support them
+today, but that may change some day.
+
+So there are many buffers, not just two as in the AMD case. As far as
+I know, ARM CCA may need about as many buffers as TDX.
+
+Of the TDX buffers, only the GPA list is interesting to the VMM. It
+says which GPAs were exported, and which were not and why. The rest is
+opaque to the VMM and only matters to the destination TDX module.
+
+Maybe some data from the MBMD (and also from the AMD metadata) can be
+interesting for debugging or research, but not in general.
+
+I suggest this uAPI model:
+
+- One opaque output buffer (blob). The VMM transfers it to the
+  destination as is and feeds it to the import ioctl.
+- Everything the VMM needs to know goes into explicit fields of the
+  ioctl structure: the blob size, which GPAs were exported, how many,
+  per-GPA status, etc. This data is for the source VMM only and is not
+  transferred.
+
+If a platform produces multiple buffers, either the platform ABI
+must be improved, or the kernel must pack them into a single blob.
+Either way, userspace sees one opaque buffer.
+
+For AMD, I guess the kernel could simply prepend or append the 40-byte
+metadata to the exported data. Yes, there may be challenges of "wasted
+space" or "gaps" in the blob, which are transferred over the wire. But
+I'd say each platform should deal with them somehow, or just accept
+the small wastage.
+
+To me this is the cleanest and most platform-agnostic approach.
+
+An alternative is to return some sort of scatter-gather list of
+buffers. But that is more complex, and it would likely slow down
+upstreaming, which already has many moving pieces.
+
+Thoughts?
