@@ -1,54 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204136;
-	b=pJfFaJ68m6vFiP3uYetzb1PffUahubMT3q1Gxi+pAE+sgHqG8985aNzhMq30x19DWLVZ
-	 ODzUbGwIjB042cVcKVqArtqBn8IURyiSsb1CcAZA6AgHouBF7aqGqoQ/SRP6xmbYgapW1
-	 xG1RjROHW6SNL+FjwMmjJhEJIitB714nT1JECdlln5IxMe6YtrIDYIPhnFqIn6HY0uhyl
-	 Q7T3vH/lgz7vYPDz0MilfZf40fu/aanoabCYMuoXDfaB05+STxLIT9fZN7whuteGD/jQ9
-	 VUMcc2PNi5kBTDpiyfQ1YTZCp3NCXIFsdyEVpyQiaO7xVLTAjDWIjox6UtKpTwHvZ2g==
+	t=1796204197;
+	b=IB2KA/q5QupD13LM4kx2ETclvGD07+DIUA6zThdkYQmf9ouSZYUCrijq3w2Al0wEsswt
+	 mQtqBZNTGW2fuZZjxowUXOr1G3oH1BdP+tDhDX9WBGYVPpq+ogNywxIYyi5QLx3r8TnBl
+	 ATfnliGPaWKSxD8q18etkZur80oq/Kt3xaY0FSsH+hAfMDM13OIY2xOMp2yJos/Zp2b0T
+	 4rX4I0DlhVsoi7F8gjFlhYQQg3SBxC0+d9Nd+qVv+XN1gQ6Xp0Pi5GCdkKkKfpfsu2j9r
+	 +B672uyj9CGoTfa2+3JbtSd+2NmehOm7K6f72onK1PZlcmGA8dN33ZppCd74m4+TlAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204136;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-FangMail-Miltered:X-FangMail-Envelope:X-FangMail-Bounce-Flag:
-	 X-FangMail-Outinfo:X-CLEAN:Message-Id:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=8inOB5lbTYZHRGVfcS6kl50ZuF1athRBHup3knC32D8=;
-	b=tVB3RJLfJcHKmJCS17ibLSpe5vz0QguGB8+rHb0oSCdo40ToyPG7JiDUADEa7nuGgxU9
-	 K7KlL3GCtG+Rt4W/h0YJHUO4a9IepwHp1Prg0C2FL2e95cz1HvmxEl1/omlRPIhurK9CI
-	 qMgePyS3Pn+3h8CfiQiEmUYVUmOkc9bElo8RgVQud2/TkIve8a3xa3UqLVKhlWPR/jw8t
-	 i8qOoicPLN60UI3y7uLpMSc/DNIvdJw+PytZJHYDyCyw1ccUt63J3CEbidwph6Iq2pUKT
-	 XPH7n2WcRIMPhR5RoNI7xyPGb8Un9RYIAZ4Dxqw9wwqSitnTebk/ezQwHSlnvLtDN4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204197;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LhNJFpWwAdXm/errFeDgg9cOrjom3dxTrp+F4Gj82Jg=;
+	b=JFJIeY/E+p3KxkI7vs0mXlNoe2UOVl5t4+8mnGsw1cKHStpISTiOGe8A69XefJktgNBd
+	 8UU9OwaKkdBtQMsEKxb/pbJCZSD1ySZghVCNq31uzSRtUXihNefDx7IWzPTxHYAuS15j4
+	 b80QGQUxefFxtRaBMZInqOIviekOdO1nHpxGYo0HseVagXGDSNNBtbR0zm3p7teEpIEm5
+	 KQvyBwswdBgwbfxkPa23YxSCvM3CGg9UbuvU5zzOCbDHpSqW+HsNJlHXJ/yl8zNSNTW8/
+	 1kGW7GOWyUjDSRBumxIjWBqykFSG66s54bJt5Ex+PjjFyEARyyMElUYHXciHuLNpPjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=isoftstone.com;
-	spf=pass smtp.mailfrom=isoftstone.com;
-	arc=none smtp.remote-ip=219.143.121.9
-Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoERje+y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4D6606A31A;
-	Wed,  2 Dec 2026 09:35:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E4D6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
-Received: from ldzh.. (unknown [221.226.109.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jfXg23kdKz5Z5R;
-	Wed, 02 Dec 2026 17:35:26 +0800 (CST)
-From: Daolong Zhang <dlzhangak@isoftstone.com>
-To: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Chenyi Qiang <chenyi.qiang@intel.com>,
-	Daolong Zhang <dlzhangak@isoftstone.com>
-Subject: [PATCH] KVM: x86: Validate all KVM_SET_VCPU_EVENTS inputs before mutating state
-Date: Wed,  2 Dec 2026 17:35:26 +0800
-X-Mailer: git-send-email 2.48.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B6AD606A322;
+	Wed,  2 Dec 2026 09:36:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoERje+y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 883151F0089C;
+	Wed,  2 Dec 2026 09:36:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796204196;
+	bh=LhNJFpWwAdXm/errFeDgg9cOrjom3dxTrp+F4Gj82Jg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JoERje+yJEVAP7daT6AJUw3y4IFcWZwYpvm5V6ajCYbgnMfNqsr9SdaWMCoF2cJTC
+	 6aQsu0V22p9q8gwJOGXDSOFCEWzzBiZHrdd/l5eI0+hDML4WcHmuCZeCKedXaUzy8K
+	 RQA625Gujj1PSTEo0ypZHy04T1z4RCIFIu70W5IhDSRW3AHtlDSbbjYPoVCQUtz6OS
+	 pNwj77C0179xHrPKve6asVHkivqpPK/l+hHirM0j6/Q2VD+LuT1Cgq43ml7flBbJLd
+	 kbQgESzoabUIR7GVPg/9RXLY43NleZe+JkyzfSe8Dejkdv4DBFd+Vvf8DWi8VcZz/I
+	 6d/rJhburgGMw==
+Date: Wed, 2 Dec 2026 09:36:19 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Alexander Lobakin <aleksander.lobakin@intel.com>, Muchun Song <muchun.song@linux.dev>, 
+	Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, 
+	Vladimir Oltean <vladimir.oltean@nxp.com>, Sabrina Dubroca <sd@queasysnail.net>, 
+	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Yixun Lan <dlan@kernel.org>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Russell King <linux@armlinux.org.uk>, 
+	Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>, 
+	Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>, 
+	Fugang Duan <fugang.duan@cixtech.com>, 
+	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>, Kiryl Shutsemau <kas@kernel.org>, 
+	Rick Edgecombe <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+	Shan-Chun Hung <schung@nuvoton.com>, Geert Uytterhoeven <geert+renesas@glider.be>, 
+	Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+	Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
+	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev, 
+	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linaro-mm-sig@lists.linaro.org
+Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
+ selection on arm64
+Message-ID: <aw_jWZ_swp33wzh7@gremlin>
+References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,84 +96,50 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TLS: YES
-X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
-X-SOURCE-IP: 221.226.109.28 unknown Wed, 02 Dec 2026 17:35:26 +0800
-X-FangMail-Miltered: at fangwg01 with ID 6B0FE65E.001 by FangMail milter!
-X-FangMail-Envelope: 1796204126/4jfXg23kdKz5Z5R/6B0FE65E.001/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
-X-FangMail-Bounce-Flag: 1796204126.6B0FE65E.001
-X-FangMail-Outinfo: 1796204126/6B0FE65E.001/4jfXg23kdKz5Z5R/dlzhangak@isoftstone.com/1
-X-CLEAN: YES
-Message-Id: <1796204126.6B0FE65E.001.4jfXg23kdKz5Z5R@fangwg01>
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B0FE65E.001/4jfXg23kdKz5Z5R
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202032044.1705331-1-ericcurtin17@gmail.com>
 
-In kvm_vcpu_ioctl_x86_set_vcpu_events(), the validation checks for
-KVM_VCPUEVENT_VALID_SMM (when !CONFIG_KVM_SMM) and
-KVM_VCPUEVENT_VALID_TRIPLE_FAULT (when KVM_CAP_X86_TRIPLE_FAULT_EVENT is
-not enabled) are performed after mutating vCPU state.
+Obviously NAK to this, and everything you're doing. Stop.
 
-As a result, when KVM_SET_VCPU_EVENTS (or KVM_RUN with
-KVM_SYNC_X86_EVENTS) fails with -EINVAL on either check, KVM has already
-executed process_nmi(), overwritten exception/interrupt/NMI/SIPI state,
-and, in the triple fault case, even left nested virtualization and
-toggled SMM via kvm_smm_changed(), while returning early without queuing
-KVM_REQ_EVENT.
+On Wed, Dec 02, 2026 at 03:17:36AM +0000, Eric Curtin wrote:
+> From: Eric Curtin <eric.curtin@docker.com>
+> The patches here convert RDMA drivers. They apply on top of the core series
+> [1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
 
-Move both checks to the top of kvm_vcpu_ioctl_x86_set_vcpu_events()
-before process_nmi() so that rejected calls leave the vCPU state
-untouched.
+The 'core series' is you taking somebody's previously submitted work, feeding it
+into an LLM and putting your name on it.
 
-Fixes: ed2351174e38 ("KVM: x86: Extend KVM_{G,S}ET_VCPU_EVENTS to support pending triple fault")
-Fixes: 4b8e1b32013d ("KVM: allow compiling out SMM support")
-Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
----
- arch/x86/kvm/x86.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+> of each other. Patches authored by Ryan Roberts come from his v1 [2],
+> updated for v7.4-rc5. The full tree is at:
+>   https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
+>
+> Testing: allmodconfig with the option enabled builds cleanly on arm64
+> with all of these applied, and the defconfig kernel boots to userspace
+> with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
+> this series is not otherwise exercised on hardware.
+>
+> Tool use: these conversions were prepared with an LLM coding assistant
+> (opencode with Claude Sonnet), driven by build errors and followed by an
 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index afcac1042947..2f64415fec2e 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -5650,6 +5650,16 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
- 	    (events->exception.nr > 31 || events->exception.nr == NMI_VECTOR))
- 		return -EINVAL;
- 
-+	if (!IS_ENABLED(CONFIG_KVM_SMM) &&
-+	    (events->flags & KVM_VCPUEVENT_VALID_SMM) &&
-+	    (events->smi.smm || events->smi.pending ||
-+	     events->smi.smm_inside_nmi))
-+		return -EINVAL;
-+
-+	if ((events->flags & KVM_VCPUEVENT_VALID_TRIPLE_FAULT) &&
-+	    !vcpu->kvm->arch.triple_fault_event)
-+		return -EINVAL;
-+
- 	process_nmi(vcpu);
- 
- 	/*
-@@ -5707,11 +5717,6 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
- 			else
- 				vcpu->arch.hflags &= ~HF_SMM_INSIDE_NMI_MASK;
- 		}
--
--#else
--		if (events->smi.smm || events->smi.pending ||
--		    events->smi.smm_inside_nmi)
--			return -EINVAL;
- #endif
- 
- 		if (lapic_in_kernel(vcpu)) {
-@@ -5723,8 +5728,6 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
- 	}
- 
- 	if (events->flags & KVM_VCPUEVENT_VALID_TRIPLE_FAULT) {
--		if (!vcpu->kvm->arch.triple_fault_event)
--			return -EINVAL;
- 		if (events->triple_fault.pending)
- 			kvm_make_request(KVM_REQ_TRIPLE_FAULT, vcpu);
- 		else
--- 
-2.48.1
+Sonnet... *shakes head*.
 
+> automated review pass. I have not hand-audited every patch, so please
+> review with that in mind and tell me where you would prefer a different
+> approach for your subsystem.
+
+"Please donate your actual human time to stuff I got an LLM to do and do not
+understand."
+
+>
+>  .clang-format                                 |    807 +
+
+<... 12 MiB of text ...>
+
+Sigh.
+
+Please stop with this, you clearly haven't a clue what you're doing and we're
+not interested in your faulty AI slop, thanks.
+
+--
+Cheers, Lorenzo
