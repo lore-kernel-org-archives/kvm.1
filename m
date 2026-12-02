@@ -1,123 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235328;
-	b=qY+fRf4MqbLIgC/C4GRL93a5FYFXFF5m9lt04Mr43Zdr+hy9512JiDH4+JKlJ+bL0d6B
-	 k/AD6hy+X3MCqqmevfA6BPB80cIP3Feoa3XTl8LNCz0VYXmRXAqYmrcTzqL1HzrDSAE+D
-	 uWW5KcwgpJ+DapcPDLdAvH4ZqCGusBrmq1uYGs+5fcnrga5zAQE4ZpSgrjD7jFhaZZgf3
-	 mTr/OxYVRpicGmS0mD1Bso3UWN7JGVsbYm3MHKr+xzvubhSd+F96WA37qQL5KjqAbjQsF
-	 G5dApLZ/tEhl4egbz+XsOwcm8w+Ydp1Ohu6SS8DQUmc+wbM+kxpeW+NBUNyk5NNUGLw==
+	t=1796235426;
+	b=rTCVQc+yq+qdNHqzjxSHUuwxXDnp4AZP6FzNfHqgkDT4I8SiXqlXWFcQ/BcEKq7KRSTB
+	 +6fVA58Z92Znrx8+o5IgUf8YY39/ljBaz/7lzX1OstPbh+c4+oaEosqqyWHn1Qki5PGxy
+	 ogQbCJ2DpPTdQTbXUUTnKKR6yMA5uEozwDOHRYBOzV2S4aXPx8H/mc15rVs/jMSdFSPQg
+	 f5p+cayWroH8XQllpIKNl8MMgNAiTZsU2EC1zE3BfBOZROEQpj1eP/OZPtuC18Zad3sJT
+	 RfDrDNwjFVqJzngmRuIYtJOSIPWwqnWENYbeiyPgFr5xUsuRztr52V10l4vwFXuDCbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235328;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xQrZic0oP2deQLOq4Lpl0nIWjZeG9bAA9scKYMX/7zg=;
-	b=beKxEiKNwFEz6oqaXk2vlk7PjcqW4D/mV8HFYLTrpxZLeJFtfcXp6sIyXi7bP+anzGeS
-	 gIy5yNNXjHj+5pWeaBtaG+8gBQ7rGIWyeuOhftbmBekgGXnnQ/9h6YOliRUv/zy9C2VFq
-	 BlR3mg1UuK+NA4qQPbb8ZPwIDcLet8y8nCJ0UfvE43v4Vf918cH3dXb9ygi1P3HRu++ty
-	 k42aoEVvkzCyZvzyegDUDpya0fxUDKYuHoszvodKaUW8vvC4vAQflLtOmt79IIT7OJOt8
-	 5jJeImCzvaXyRfcxq2tY34J2HOVoM+HPWW+8wMUvyvLPqbQKWbcMR7B5/LljnDgXm3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235426;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=N1vmqPLH1A1UsUQ5xnyX+uSjbiVdLXK3z8oIbJcI5mI=;
+	b=kvcF9FPo04ue2+lkJtrMJUwCIh/GoHPSf9M9Dm5wXkP7b7bYMjYKYiX8Sk+wFRWNCokG
+	 BPwg8K7X0K4AhfSMw5TsepPt+0/WNrX1GrIrf4SCs3V8NzTkVmfBFwJbgjJgboNHx3lPK
+	 Ju4luo/cG/vdgEspalG2yyjhCsdvv4qNGQrdb4t8QSMu6TT62t0wq8hEbTFHHol59Lvwd
+	 A3Vwr9TEUc0Fv7nCWJ4orBfSUGq+wQrNhclioKDD6ppLySb3Pvm19znnwwMG1ET1hxaD2
+	 1Wi56kjHqdDN9S1BBCIFo4mn1mefwLwImjskNBRojPadrgSrSTR3eM7gkCPe8DCF9zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GNHuiJei;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TV4s11c2;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qUCOsioD;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3A83606A335
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 18:15:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3A83606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F89F606A322;
+	Wed,  2 Dec 2026 18:17:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F89F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GNHuiJei;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TV4s11c2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796235326;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xQrZic0oP2deQLOq4Lpl0nIWjZeG9bAA9scKYMX/7zg=;
-	b=GNHuiJei016jMgmMBS4KF1UySktkjChn+z+bN092z1xyITBscJLKvObHRcqlbJWKhUFoMu
-	XY4J4rSVUBkW/clD0Ya9ex648p86+CbQlHRhSpNXpD0VeDa4qkgPR1MuNhud63GwPAncDY
-	eT9VZwrWx4pJoViF8nEDvnUVHZO0/+Y=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-319-HY8cnVD_PvSHL_IfFiSXQw-1; Wed, 2 Dec 2026 18:15:24 +0000
-X-MC-Unique: HY8cnVD_PvSHL_IfFiSXQw-1
-X-Mimecast-MFC-AGG-ID: HY8cnVD_PvSHL_IfFiSXQw_1796235323
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a1f03f2e8aso119262765e9.1
-        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 10:15:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796235323; x=1796840123; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xQrZic0oP2deQLOq4Lpl0nIWjZeG9bAA9scKYMX/7zg=;
-        b=TV4s11c2DW1h77mKoIYQvlOXhrsM8QaMt2YKhBd4Mg+DasQz8Ycyc2JOPgulBPH3Ww
-         EcQMPScp4vDPAV0X65kDiVL8fbLgLCo/j6zAkhSAk7a4DQnsGzFLZ93FgeC/uWQ977va
-         pxydi45W0wLVoBLsKlqIUnRTghxwK1PwwLWqc5rn01fXjDBbl38N7bqLMZK1hK29QvsR
-         Zi/C61z3Mw3q4Ez8nRWYIy8ye6Z0IqAy1YPMC8NrC5rgGAfEmUVyWtHT3l1g2Ac6i8e6
-         nscO6shH5Pu+D0+nJVWiNGey14Te32k6VYv2Pf+eMM6EGYSA0JPXRMhjVE90GdJI5IfL
-         pBKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796235323; x=1796840123;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xQrZic0oP2deQLOq4Lpl0nIWjZeG9bAA9scKYMX/7zg=;
-        b=EcH1iOsBjX2aypq5K5AOy37S99Hjj1hvnlQ1QIvcEALxFjYPt/jN23tYVEP1qaAuuX
-         5tNOcSEcP/54yF34JSriTNUmxUbil9Cfv5O0S7Y49ytw8J8AeHf5/JXL3JXaFpk2ZPGi
-         lueYytOyW1YAZkPfChfA6Gf0Bkfz2fowYXQHQ2hJLuzEEYKwltlvb4BZl142GHw/4Oa8
-         EuECusOjcPGWVvONQB9E5C6ohp3Mq8xPTD2XV3ADdLt8wIe+feicEEE35uCoTRS3nOsc
-         vdzUyzxx1ElfhJ2gkiEcaFNFI1XPTDF+vtpjjJJpZt9WpRsZzewkUAhPGgh0V4RkKgVR
-         jk2A==
-X-Forwarded-Encrypted: i=1; AL+hErHh+WOwJJBOW+vKvSJ9mezege8cp/a9bB0EABQaG63qY0rcSPa+mwcn0IlW5aXB91lxa4A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ZUu79JeoANNKu0HF4GIC2kEviZtYNTJihvX/U567vp4ixhio8
-	kGONCpu6mDEjQZjEVG5KbqbOYtD5w73u2W0okH3OqxnySKi2ueRaPwttNASfI8OeosCO5f4GWQT
-	he4seGcQ0fjSyMKJUPAymwCsaqHZgR250sNpNht25/ReWNxL08MquGQ==
-X-Gm-Gg: AZFdTZe9iUvr/rio5WaqOXUZMksWQ2awoakz0xJedkS5vTDAyD9FraE57XZHl9CI1vn
-	5I6Al5JgJayxEFnKjtJyJ+k4ud9HQ0zB97mWdAgINEqmUqYdSZA6JHuTWN5OgnaqJ4bVf5Q1mSg
-	9oUAZhAnJ+Z+ZslR2xid3m0cRxYCjV6cFsUMn5yU8hbsElGhbxE1zDyTTeSQTNsoLFIR0oFebOo
-	ApoVJCBiALujZpBg5Krj5w2AQzf8sc5CDU/EkULZWNj+gWyvp9vvy4h4yldS4m6VCAGlk4uBWfO
-	az6lr6XZR6+Hmc3mVpVB8/Fj1D9h12hHDwQhzMMKPKBK174hX3c7OtWpUVWg9r4WudtbgqC7H1l
-	4xIaNDTzFFgmH/hbqmIRFFEl1VcAig6mRE0qz1G88mTv0HKm3v6enIOM/Z5UynPnJIhjf5ggX+N
-	q2GJpIULLg7mmP/A==
-X-Received: by 2002:a05:600c:a09:b0:4a2:1a:a129 with SMTP id 5b1f17b1804b1-4bb88829115mr859953935e9.35.1796235323071;
-        Wed, 02 Dec 2026 10:15:23 -0800 (PST)
-X-Received: by 2002:a05:600c:a09:b0:4a2:1a:a129 with SMTP id 5b1f17b1804b1-4bb88829115mr859953395e9.35.1796235322550;
-        Wed, 02 Dec 2026 10:15:22 -0800 (PST)
-Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ceb834dfc5sm646625f8f.40.2026.12.02.10.15.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:15:20 -0800 (PST)
-Date: Wed, 2 Dec 2026 19:15:14 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Donald Hunter <donald.hunter@gmail.com>, 
-	Eric Dumazet <edumazet@kernel.org>, George Zhang <georgezhang@vmware.com>, 
-	Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>, 
-	Willem de Bruijn <willemb@google.com>, virtualization@lists.linux.dev, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com, 
-	Bobby Eshleman <bobbyeshleman@gmail.com>
-Subject: Re: [PATCH net-next v8 0/7] vsock: assign the guest vsock device to
- a network namespace
-Message-ID: <axBfZ6dAEoqFJVBY@sgarzare-redhat>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qUCOsioD
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I4igW1333811;
+	Wed, 2 Dec 2026 18:16:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=N1vmqPLH1A1UsUQ5xnyX+uSjbiVdLXK3z8oIbJcI5
+	mI=; b=qUCOsioDcjVSzhWcBs5mNui8BCzXtH71JfVXli1zW/66yS6JMR703jBvG
+	bldupN7huXfG1If212sOcg0P1NO7uHRtb5Jm0r0PyB2aE8+4UK1xohRB3jamUZ1z
+	OWMtWFKC+1Eko58GgTcEGCrRiGiF2odQC3taZ/41nTWlrnhKVPwoCOZvVddnYmll
+	auuyg0SGm+Qma1VK9/NHFFIUWSXqZijQMjcs0biGDp3z1546Npzqgdn84SgeLFlm
+	nY83PBKM/Kyxr7DZq8JUFx2N8AdTbwXIJpF0+eeUZ0K55ijd48KKvmfX4aLU+8Sh
+	9IGyF8usTrs12XamdaqfE2vzgYF3A==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf43cxk-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 18:16:43 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I7TLQ737126;
+	Wed, 2 Dec 2026 18:16:42 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j9u5fxekx-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 18:16:42 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2IGeNJ30736822
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 18:16:41 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8EE9C5805A;
+	Wed,  2 Dec 2026 18:16:40 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 654BB5805E;
+	Wed,  2 Dec 2026 18:16:35 +0000 (GMT)
+Received: from localhost.localdomain (unknown [9.124.213.56])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 18:16:35 +0000 (GMT)
+From: Amit Machhiwal <amachhiw@linux.ibm.com>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
+Cc: Amit Machhiwal <amachhiw@linux.ibm.com>,
+        Gautam Menghani <gautam@linux.ibm.com>,
+        Harsh Prateek Bora <harshpb@linux.ibm.com>,
+        Nicholas Piggin <npiggin@gmail.com>,
+        Michael Ellerman <mpe@ellerman.id.au>,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>,
+        Jordan Niethe <jniethe5@gmail.com>, kvm@vger.kernel.org,
+        stable@vger.kernel.org
+Subject: [PATCH 0/2] KVM: PPC: Don't alias unclassified guest state IDs onto bit 0
+Date: Wed,  2 Dec 2026 23:46:28 +0530
+Message-ID: <20261202181630.21203-1-amachhiw@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -127,81 +98,84 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MiBTYWx0ZWRfX1Ado5hk6LrnU
+ 9McVkPcHN70SaL5TPOcpnglnpnv5ttoVvgekZRqHWB5boRUxwYWjELR/W4MQ874A6lOIFsQNDy4
+ uPXqAQMXgV4d9P2FrLJlj7qnrghiXNQ=
+X-Proofpoint-ORIG-GUID: dI3WbY__MUexyid1s6vf22eQSY-_FqN4
+X-Proofpoint-GUID: xq3D3o6fVDLyonlqKzYhHEjw9WGevlSR
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b10608b cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=jvz0XqEJj1tBe20BJJ4A:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MiBTYWx0ZWRfXy88o1uL+qfg9
+ G77vMelzzFx6imanRXRXTNwUnTXpq+Z4ypRfuJAftJOUFowUvnOS2qrQY1nmKlEIOoK1EWYEf1E
+ J4Os++5hmqA5U2/36nn6oIqVbSvTFLW+OrnwelVJ6C7IOCZf+rnByww+1CM1SiJObcsg027twf5
+ 1xw2udRGFK9MhPso1GSCIwOO6MJGv/+QsPpYdgZkPUQ8fJf9XBbDF2CJJvlC3ObLWfdFFVqGqhP
+ esMS1Ccm8b6OhnjapIIqyY6cpeIWaFS24TEg+8x9RYZLwXOwDmaD7zR7CFw+hCvNOtuKXk80o/k
+ /V/o+M58iYswrMRzYVY2gLsjNRv/tmvzHOzbGJXOe2byLEqooatwXENXpMDP/MbsfUbSumBAT98
+ IYiNrEQVbzJr1QkvGV+3ylrRUyAjZEryHoc0jIAP12TFWbZxS1/28QCS4JRDSQajKwg45UW+FtJ
+ tZXxngio54sM5sYMCCQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020072
 
-On Mon, Nov 30, 2026 at 05:06:48PM -0800, Bobby Eshleman wrote:
->vsock network namespaces let a host put each VM in a namespace of its
->own. A guest has no equivalent yet. It has a single G2H device that
->cannot be assigned to a network namespace.
->
->This series lets a guest move that device into a network namespace. A
->new generic netlink family, "vsock", supports the command
->VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
->by fd or PID, or else to the namespace the request was sent from. The
->namespace's existing ns_mode then decides who may use it: a "global"
->namespace shares the device with every other global namespace, and a
->"local" namespace keeps the host connection to itself. The device starts
->out in the initial namespace, so until the command is issued global
->namespaces see no change, and local namespaces still cannot use it.
->There is no explicit unassign as assigning the device back to the
->initial namespace is equivalent.
->
->The command requires CAP_NET_ADMIN in the initial user namespace, so
->that an unprivileged user namespace cannot claim the device.
->
->Connections that can no longer reach the device after a move are reset,
->so that a namespace which has lost access cannot keep using a socket it
->opened while it still had access. They are reset the same way as when
->the device is removed, so to the old namespace a move looks like an
->unplug. The assignment holds a reference on the namespace, so deleting
->that namespace does not move the device; only another assignment does.
->
->Because a move looks like an unplug, swept sockets share two known
->issues with unplug and replug: connect() can fail with ECONNRESET and
->leave the socket SS_CONNECTED, and shutdown() and credit updates can
->still be sent once the device is reachable again. These will be
->addressed in a separate series.
->
->A socket swept while connect() sleeps hits the same connect() vs reset
->race as on unplug, which is fixed separately in net. This series builds
->and applies without it:
->https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
->
->Transports opt in through a new netns_assign_allow flag. Only
->virtio-vsock sets it here, because it is the only guest transport
->that I am able to test against.
->
->Based off of Stefano's original series:
->https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
->
->Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
->Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
->Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
->---
->Changes in v8:
->- When the device moves to a netns that can no longer reach it, model
->  the behavior after a device unplug instead of a peer RST. This
->  simplifies the code by reusing vsock_for_each_connected_socket() and
->  dropping the lock_sock() sweep, vsock_g2h_assign_mutex and the
->  SOCK_DONE/peer_shutdown/TCP_CLOSING juggling
->- Drop cancel_pkt() of swept sockets, so purged skbs no longer leave
->  vvs->bytes_unsent elevated (Sashiko)
->- Swept sockets now behave as after an unplug: recv() returns -ENOTCONN
->  rather than EOF, and SIOCINQ may report bytes that recv() can no longer
->  read (fixing that requires recvmsg() to drain regardless of socket
->  state)
->- Fix stale comments
->- Rebased to latest net-next, the tap netns fix is now merged
->- Link to v7: https://lore.kernel.org/r/20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com
->
+The Guest State Buffer helpers map a guest state ID to a bitmap position with
+kvmppc_gse_flatten_iden().  For an ID that does not belong to any guest state
+class, it returns 0, which is also the valid position of KVMPPC_GSID_BLANK.
+Such an ID therefore silently aliases bit 0, and because ID 0 is the terminator
+of the kvmppc_gsbm_for_each() and kvmppc_gsp_for_each() iterators, a stray bit 0
+makes them stop before visiting any other element.  Nothing reports an error.
 
-Aaaaa, I tried spending time today to review this, but I failed, sorry 
-:-(
+I found this while debugging an L2 guest that failed to start under a nestedv2
+L1 with trap = 0xffffffea (-EINVAL) and an all-zero vCPU state.  The cause was
+a new guest state ID, defined by a change that is not in mainline, without a
+matching class.  Setting the corresponding register marked bit 0 dirty in the
+vCPU message bitmap, the message iterator then stopped at once, and nothing was
+flushed to L0.  These patches make the helpers fail visibly instead of aliasing
+bit 0 when an ID has no class, which is easy to hit when adding a new ID.
 
-FYI I'll be travelling till Dec 8, so on Dec 9 this will be my 
-priority.
+ - Patch 1 closes the only path by which an unclassified ID can arrive from L0:
+   kvmppc_gse_parse() accepts a zero-length element with such an ID, because
+   kvmppc_gsid_size() returns 0 for it.  It now rejects the element with
+   -EINVAL.
 
-Sorry about that!
-Stefano
+ - Patch 2 fixes the root cause.  kvmppc_gse_flatten_iden() returns -1 instead
+   of 0 for an unclassified ID, and its users handle that.  This protects
+   callers that pass IDs chosen by the kernel itself, such as when marking state
+   dirty, where a missing class used to silently corrupt the bitmap.  Those
+   cases now warn once and do nothing.  The warnings can only come from a kernel
+   bug, because patch 1 filters IDs from L0 before they reach these helpers.
+   That is also why patch 2 must be applied after patch 1.
+
+IDs defined in mainline today all have a class, so existing behaviour is
+unchanged.  The series makes a missing class fail visibly instead of silently
+aliasing bit 0.
+
+Testing: with a nestedv2 L1 running under QEMU TCG as L0, the L2 guest fails
+with trap = 0xffffffea without this series.  With it applied, the L2 guest boots
+and the new WARN_ON_ONCE() reports the ID that has no class.
+
+On a Power10 LPAR (PowerVM as L0), with the series applied on top of a mainline
+kernel, L2 guests boot and reboot normally.  A kernel build run as a workload
+inside the KVM guest completed with no problems seen.
+
+Amit Machhiwal (2):
+  KVM: PPC: Reject unknown guest state IDs in kvmppc_gse_parse()
+  KVM: PPC: Don't map unclassified guest state IDs onto bit 0
+
+ arch/powerpc/kvm/guest-state-buffer.c | 51 ++++++++++++++++++++++-----
+ 1 file changed, 43 insertions(+), 8 deletions(-)
+
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+-- 
+2.54.0 (Apple Git-157)
+
