@@ -1,70 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796173685;
-	b=vZ5tknDlyvr8+fffwZejPh3XAIJpq0+ShK+IOYHm/9LZR8JGwtRsd4JC9YVwU9HAsMLW
-	 UPpHT+sEg0nh7MD7maqt2g0rhaRdtJyB2h9K9FNx5FF9SAnb2NPkvphKZsovufAgm1oFH
-	 StqU7QyOChCZEK2qYeKuZMZ+b7uWLefkYOXLClpA1VrRwpD39vjXH/ZA7K/t/rWg9tpAJ
-	 kHoHcJHF6+C34ts/VFvBA/DYkBVsK6dOMY3fV6bnnz9SizchDpFxvT7a5+e8DbFU1cvFn
-	 FKcBJ9SRVqpmNBCw5RYGC8GOnuLlEJ14wLDv1s/OTsOw09nA+PBBjeTM83C5Nxb3I7Q==
+	t=1796173689;
+	b=cqnuo/fqUakMcEST/xWAK0pJjiCRNMtr4epmlIExCa18nlW1f9sjOtW7j0xGBEvp4dKU
+	 cRPaDLXcMfH6lLkli50DvkEa8Jc59cTc5lXGwkq3PHvAKRHzHcOey6LRO6G+QQ1mwe/JV
+	 miDCj+ghr7xKuz6n3CSM5/NG9Ml9OvoLtUISNMVOTEr2f3PE8svMXQ6DEItKbXuaAa2/R
+	 PssN/ttIOuCtV4LripyxSlrhFZm1EMr9LgOTH1/fFmp4Ru0uxBIGx18zG5k3P/Sqpjtvw
+	 /uM6oj0lT7bAu/26rlE7EP4KrlwgnTwEOvoEmGVe8tu66FewMMt2hvDrJP0NHdknHdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173685;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+RJmWhDhsVp+dARFm2Li7RnXWeem0OafcN1suYSrX3Y=;
-	b=eaXkl2rzEQaFrNms7eZFgtRN70wNz/bnLNW2DhlXKAzTvj9U51RFja/PgVpFeLA7MZKq
-	 00dtnOIccMabbzP+ab/ZnQBnJ9qRLDOSFKyEULsSDPbOQEZM+ffffyKN+FmigMs3nzf66
-	 AwR3wOevIoONJsRG1vVZ6vpfiEToc0ywt94UCOUC4vSVnbdvxIFKZ3aiC85FJ+A5iikcE
-	 NVTZcaFHadO1JI5ZrRBLZMrOtxkc/CPqROifpPJaTqQhJO6ojdcCzWZGOG/Qg4T6lOQqc
-	 SKNyCap0T1/BXMJUUP4eb0YbeNbCmxSXV6/40sg8t76WPyR++Z9UpP0vBhnuxlM00LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796173689;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=8j34Flly6CKaf15aPk93GwITaoioLMNIJUojgnYM5Gk=;
+	b=pcR37mYtqS8g5fmEQ357UJUNJjOUljksVVVFq7QGLyQsUAFfP5tnZONvDPhhi6l8TLHw
+	 G554ubnjbI9ajgzUfCjxVRp24D7zt2Mf33U3y+ecByP68Ffx1a5m69M5zf0rsMQrXLgeu
+	 AjFlq+PCHJdCBr0qAgMRr676RvtCI+8HUnm8EPs2syws2gjMNJLbmkUeomSEhhy7YijfB
+	 lKBmsNkNzNlcrW6/7hbZx8ToS+Fb+9w32pBosJrHz4HI5XTD/c3gNYm2G10N+rOi6n/qW
+	 Muk+DUa0lS4U5mmrv9hpCfC7TumUlB6d9ChlJmeqHM4YwBC7vMly8W2Eo5d63PxgkFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYXJgZCd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FGRDYbUL;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15435606A322;
-	Wed,  2 Dec 2026 01:08:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F440606A685;
+	Wed,  2 Dec 2026 01:08:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F440606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYXJgZCd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ACFE1F00897;
-	Wed,  2 Dec 2026 01:08:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796173684;
-	bh=+RJmWhDhsVp+dARFm2Li7RnXWeem0OafcN1suYSrX3Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LYXJgZCdON9CtxDk97vV9JWOkScOA+s32j7o2hKG35s4uBCXQm8nPuvl6Q0TvClRl
-	 XXrqAshvYaoTrvmASKELoI2YP45YoTNieSU8DoiSXQI04zCJfpF0JqQo8ZjiyaaHcO
-	 HC7HYt2k3PLykHcnQ8MVrGsySWxUTnFaaNNsVrwEmlIpsaQBvb/1Df3BrUSF5uDJdN
-	 oRudDGWRXgRyPgyexeFIn0GEOttfXXPy+Zt5Lld18f1dStYJYQ3K3flW2WY+8QbgZA
-	 s5shYCrGf/pNkXp5qZl2KfsTN+w5McqSpqc6vr1UZL33CxdGXR9hP4jlNkDIrS4Ivg
-	 +JvQcMoNkKbYQ==
-Date: Tue, 1 Dec 2026 17:08:03 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Colton Lewis <coltonlewis@google.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 13/33] KVM: arm64: Make __vcpu_rmw_sys_reg() atomic
-Message-ID: <aw9vcwVL6DE1bGAV@kernel.org>
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-14-coltonlewis@google.com>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FGRDYbUL
+Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NUjaN2294448;
+	Tue, 1 Dec 2026 17:08:01 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=8j34Flly6CK
+	af15aPk93GwITaoioLMNIJUojgnYM5Gk=; b=FGRDYbULcVGuMvLag1H7c+2OHkE
+	k+OmrTuTeZMaiNC9P4zqFcABmp4+aiRQfGnVpk3X2nakZbBDYAW12MPaTshaPHR8
+	APpaPo4rIEFo2Lmyr3W94Hcw8nKBz3JDlf2gDf/q3sy23io2vP2cnu/T403jG3VY
+	xKcWcsJ3ersUKA/4NM46fONVW8EHUo/JkVsCwwyU4IkVKX9hLizCaXwwRWMalWBY
+	1oR/fVRf8pUjmE0mlN5L2wCHPAmfXneGSfFlSyxWX58MbcVL8aJf/BaW1EE8bUa+
+	Z3DOG6SpEvS4Y1Pfc6xvT/3Rt8PbkOcw/3UF/akfGjENMblzoiZ+fXJAM8A==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j9qxfq57c-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Tue, 01 Dec 2026 17:08:01 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 2 Dec
+ 2026 01:08:00 +0000
+Date: Tue, 1 Dec 2026 17:08:00 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Willem de Bruijn <willemb@google.com>,
+        Simon Horman
+	<horms@kernel.org>, <virtualization@lists.linux.dev>,
+        <netdev@vger.kernel.org>, <kvm@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net-next] MAINTAINERS: add Bobby Eshleman as vsock
+ co-maintainer
+Message-ID: <aw9vcA4WfPKay5Cm@devvm29614.prn0.facebook.com>
+References: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
+ <20261201073815-mutt-send-email-mst@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -74,55 +85,48 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <20261119185215.632334-14-coltonlewis@google.com>
+In-Reply-To: <20261201073815-mutt-send-email-mst@kernel.org>
+X-Authority-Analysis: v=2.4 cv=M/HYuCws c=1 sm=1 tr=0 ts=6b0f6f71 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=crHB47gyY4rKiduisYu9:22 a=VabnemYjAAAA:8
+ a=20KFwNOVAAAA:8 a=6NUxBcJ-_MTqTKn_K7YA:9 a=CjuIK1q_8ugA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAwNCBTYWx0ZWRfXyY/kYSXNXetT
+ WU7CAr/aQ8603yKRVdgm05+KbMC9wa8QhC52rQftdskiAS5qjj7HTy4vSIl/Tyy93v1tL/f5YXY
+ R7aKM91kBWoymdbP9GDPdpISWF47Qa8=
+X-Proofpoint-GUID: Zf_BS3VB_0PBuxPDf-AwtieDGzEpGWUt
+X-Proofpoint-ORIG-GUID: Zf_BS3VB_0PBuxPDf-AwtieDGzEpGWUt
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAwNCBTYWx0ZWRfX6UgVAoej1tq0
+ wIVWSfyDFkoxRlRuV6Sh3kFXI4BYe4iRARy/IR/y8u0o6lsgGvoLgcQAHzpa9HQ+AGCifUXa//m
+ R0ff/RxdFUvuofhbA5fxUQIA6rU7T8EzR1MaRlrSMXF/dcEzJIDqO1AFJSxo17hP1Kg6V7Ex1+w
+ ESTl0sX31+Dtbles2VfLKn+C9gGEhtQCwaNIpiJSuv6iGQkdKie3vJN/ZSQmDsa2E66K9WdOaf0
+ Fr35z1o+klQJt9q2isJAR7P3+Yu04UA/5aelFYmWM1hnrLHNn22z7fqvsQp9Ux5rC8OMIdHO6Rz
+ ZI6bE0qnu5F3di6ZpCaoUN8dMtpsUPYkEXJTjFlFLAb2Rakpc5IvA/c2QEbu65VfwiHjK0vsF6t
+ Cm7Z+oCIpBYYHm5xeEBDqCcAWE+cPsuGY+jBAuTlDsp982ma3VPaN5mehY5Vb1LTJ2KwqC7PUAy
+ nXZKxF7BW885M1T54hw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_05,2026-12-01_01,2025-10-01_01
 
-On Thu, Nov 19, 2026 at 06:51:55PM +0000, Colton Lewis wrote:
-> Use try_cmpxchg_local() in __vcpu_rmw_sys_reg() so read-modify-write
-> updates to vCPU system registers are atomic with respect to local
-> interrupts and GICv3 pseudo-NMIs. This prevents lost updates when a PMU
-> overflow handler (which may run as a pseudo-NMI that is not masked by
-> local_irq_save()) updates PMOVSSET_EL0 concurrently with vCPU register
-> accesses.
+On Tue, Dec 01, 2026 at 07:38:41AM -0500, Michael S. Tsirkin wrote:
+> On Mon, Nov 30, 2026 at 05:22:30PM -0800, Bobby Eshleman wrote:
+> > Add myself as a co-maintainer of VM SOCKETS (AF_VSOCK) and VIRTIO AND
+> > VHOST VSOCK DRIVER to further help with patch review and ongoing
+> > maintenance.
+> > 
+> > For context, discussed offlist with Stefano and Stefan beforehand.
+> > 
+> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
 > 
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
-> ---
->  arch/arm64/include/asm/kvm_host.h | 14 ++++++++------
->  1 file changed, 8 insertions(+), 6 deletions(-)
 > 
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-> index 89683a690828e..103c25001c0d2 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
-> @@ -1313,12 +1313,14 @@ u64 kvm_vcpu_apply_reg_masks(const struct kvm_vcpu *, enum vcpu_sysreg, u64);
->  #define __vcpu_rmw_sys_reg(v, r, op, val)				\
->  	do {								\
->  		const struct kvm_cpu_context *ctxt = &(v)->arch.ctxt;	\
-> -		u64 __v = ctxt_sys_reg(ctxt, (r));			\
-> -		__v op (val);						\
-> -		if (vcpu_has_nv((v)) && (r) >= __SANITISED_REG_START__)	\
-> -			__v = kvm_vcpu_apply_reg_masks((v), (r), __v);	\
-> -									\
-> -		ctxt_sys_reg(ctxt, (r)) = __v;				\
-> +		u64 __old = READ_ONCE(ctxt_sys_reg(ctxt, (r)));		\
-> +		u64 __new;						\
-> +		do {							\
-> +			__new = __old;					\
-> +			__new op (val);					\
-> +			if (vcpu_has_nv((v)) && (r) >= __SANITISED_REG_START__)	\
-> +				__new = kvm_vcpu_apply_reg_masks((v), (r), __new); \
-> +		} while (!try_cmpxchg_local(__ctxt_sys_reg(ctxt, (r)), &__old, __new)); \
+> Acked-by: Michael S. Tsirkin <mst@redhat.com>
+> 
+> Thanks Bobby for volunteering to help with this effort!
 
-Urgh, my strong preference is that we avoid upgrading all RMW patterns
-to atomics. I'm guessing you only need this for the overflow flags?
+Thanks Michael, I'm looking forward to further collab!
 
-If that's the case then we should just special-case the handling of the
-overflow flags, stuffing them in an atomic that can be drained from the
-vCPU outside of an IRQ.
-
-You'd need to make sure those flags are architectural before re-entering
-the guest or vcpu_put().
-
-Thanks,
-Oliver
+Best,
+Bobby
