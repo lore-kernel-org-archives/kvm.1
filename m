@@ -1,58 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796173688;
-	b=wdci6MbtXcAwThZBZ09Y0t1NIJkHUNMzPtErzCdh0POixaVEez57afZ7D2gvcbMhWJxl
-	 1SZbbuO0bPoz41IJFtefc3m8sgxznwgFtYwZcW30EHUGSXwq8nuo63LSUEoNJSs3+U87I
-	 WPlueW67f19mEP+fJ+XPZveJe9C8rsJ8xaDnh0cgdFqC4GvZOSSgI/EmFBlHWJVql/5dd
-	 iYARMnzV2b+G80jvzDaOYx2ojD0GznCWji/t5i+Blfak8NIZmPfiqpybUBW0aoF6n+Le0
-	 fWbHKiC2LIPf7ogT/afp2mvwhyu4tbKwwErqGENljhgbIGg/ZHqtg77g1xGY9A9tBlA==
+	t=1796173685;
+	b=vZ5tknDlyvr8+fffwZejPh3XAIJpq0+ShK+IOYHm/9LZR8JGwtRsd4JC9YVwU9HAsMLW
+	 UPpHT+sEg0nh7MD7maqt2g0rhaRdtJyB2h9K9FNx5FF9SAnb2NPkvphKZsovufAgm1oFH
+	 StqU7QyOChCZEK2qYeKuZMZ+b7uWLefkYOXLClpA1VrRwpD39vjXH/ZA7K/t/rWg9tpAJ
+	 kHoHcJHF6+C34ts/VFvBA/DYkBVsK6dOMY3fV6bnnz9SizchDpFxvT7a5+e8DbFU1cvFn
+	 FKcBJ9SRVqpmNBCw5RYGC8GOnuLlEJ14wLDv1s/OTsOw09nA+PBBjeTM83C5Nxb3I7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173688;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=P0kQ/efCzzq6E7tbAg3WWaB+I/B1Xh8byB28KBnEqDE=;
-	b=DeJx0Zf9x5JQV0Nq7fPmQnc5s1mlPVM+O+1FYXsfQXOsas4H46apGooDT3h8cCouGSHZ
-	 cWrJGrKmhxdhu02lyponOuSzm9HaMhx5fPwzZyhOP25qG7fXijJ8D6wSCOyDzCzVPt92u
-	 xA9VJ9vtYd+FnQg+ptYZ2Vfh7Ta7zNsd3cPo1dZ7o4xsppt+ClguDbdgf2uN5yX1cOImw
-	 LnkI8u91A0fsb4ePpzARfiy1IlwpHwQ87VIgdVDRr5dz+IVYqHp7GHdAbPmigv1H+l+QN
-	 jyR4deWQHQO9u5XIa9QK7wwRQ7P6iDVASPMbMWYal9l8d3sYHiCz3yjB1Wf1zfmnrKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796173685;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+RJmWhDhsVp+dARFm2Li7RnXWeem0OafcN1suYSrX3Y=;
+	b=eaXkl2rzEQaFrNms7eZFgtRN70wNz/bnLNW2DhlXKAzTvj9U51RFja/PgVpFeLA7MZKq
+	 00dtnOIccMabbzP+ab/ZnQBnJ9qRLDOSFKyEULsSDPbOQEZM+ffffyKN+FmigMs3nzf66
+	 AwR3wOevIoONJsRG1vVZ6vpfiEToc0ywt94UCOUC4vSVnbdvxIFKZ3aiC85FJ+A5iikcE
+	 NVTZcaFHadO1JI5ZrRBLZMrOtxkc/CPqROifpPJaTqQhJO6ojdcCzWZGOG/Qg4T6lOQqc
+	 SKNyCap0T1/BXMJUUP4eb0YbeNbCmxSXV6/40sg8t76WPyR++Z9UpP0vBhnuxlM00LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kNEWNm2T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYXJgZCd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F353E606A325;
-	Wed,  2 Dec 2026 01:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15435606A322;
+	Wed,  2 Dec 2026 01:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kNEWNm2T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E221F00923;
-	Wed,  2 Dec 2026 01:08:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYXJgZCd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ACFE1F00897;
+	Wed,  2 Dec 2026 01:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796173687;
-	bh=P0kQ/efCzzq6E7tbAg3WWaB+I/B1Xh8byB28KBnEqDE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kNEWNm2TyvYjNIrPLhUF0HQ8meVVQ9WN5Kccd53fP/pIMDGs3rxa9d4MJEAPl9Y+I
-	 xXKWfzjMxW5Z2MTzu3dPY4laH25MOxadf7bLdjpJ2mmbQMrX5QHH8EmaQ0sPYUGvxm
-	 BOfIYDzIeO4rysalDwyuq9BesT4foQgaKqHBZea0ZCyfwFR6UCzDySOERbx/VxyVfH
-	 0n7tBHXxicQAmnURMTpUFyCTlKCpIpjPcp66Bxn9cKlODqlOjbU01hmFHOjanUsAp6
-	 lAT/pujPfCTBsiXcZPLd2fFFdAWL2kOROtkW1AFQCTbYo28eKjoqLm1BaI9j8Yd08s
-	 J5zOGar3OFF3A==
-Message-ID: <sashiko-outbox-244569@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
- network namespace
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bobby Eshleman" <bobbyeshleman@meta.com>
-Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 01:08:07 +0000
+	s=k20260515; t=1796173684;
+	bh=+RJmWhDhsVp+dARFm2Li7RnXWeem0OafcN1suYSrX3Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LYXJgZCdON9CtxDk97vV9JWOkScOA+s32j7o2hKG35s4uBCXQm8nPuvl6Q0TvClRl
+	 XXrqAshvYaoTrvmASKELoI2YP45YoTNieSU8DoiSXQI04zCJfpF0JqQo8ZjiyaaHcO
+	 HC7HYt2k3PLykHcnQ8MVrGsySWxUTnFaaNNsVrwEmlIpsaQBvb/1Df3BrUSF5uDJdN
+	 oRudDGWRXgRyPgyexeFIn0GEOttfXXPy+Zt5Lld18f1dStYJYQ3K3flW2WY+8QbgZA
+	 s5shYCrGf/pNkXp5qZl2KfsTN+w5McqSpqc6vr1UZL33CxdGXR9hP4jlNkDIrS4Ivg
+	 +JvQcMoNkKbYQ==
+Date: Tue, 1 Dec 2026 17:08:03 -0800
+From: Oliver Upton <oupton@kernel.org>
+To: Colton Lewis <coltonlewis@google.com>
+Cc: Marc Zyngier <maz@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	James Clark <james.clark@linaro.org>,
+	Alexandru Elisei <alexandru.elisei@arm.com>,
+	Mingwei Zhang <mizhang@google.com>,
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v10 13/33] KVM: arm64: Make __vcpu_rmw_sys_reg() atomic
+Message-ID: <aw9vcwVL6DE1bGAV@kernel.org>
+References: <20261119185215.632334-1-coltonlewis@google.com>
+ <20261119185215.632334-14-coltonlewis@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,134 +73,56 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261119185215.632334-14-coltonlewis@google.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] vsock: race between vsock_maybe_set_connected() and netns reset
-  corrupts connect()
-- [Medium] vsock/virtio: swept sockets can still send packets after
-  device reassign
---
+On Thu, Nov 19, 2026 at 06:51:55PM +0000, Colton Lewis wrote:
+> Use try_cmpxchg_local() in __vcpu_rmw_sys_reg() so read-modify-write
+> updates to vCPU system registers are atomic with respect to local
+> interrupts and GICv3 pseudo-NMIs. This prevents lost updates when a PMU
+> overflow handler (which may run as a pseudo-NMI that is not masked by
+> local_irq_save()) updates PMOVSSET_EL0 concurrently with vCPU register
+> accesses.
+> 
+> Signed-off-by: Colton Lewis <coltonlewis@google.com>
+> ---
+>  arch/arm64/include/asm/kvm_host.h | 14 ++++++++------
+>  1 file changed, 8 insertions(+), 6 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+> index 89683a690828e..103c25001c0d2 100644
+> --- a/arch/arm64/include/asm/kvm_host.h
+> +++ b/arch/arm64/include/asm/kvm_host.h
+> @@ -1313,12 +1313,14 @@ u64 kvm_vcpu_apply_reg_masks(const struct kvm_vcpu *, enum vcpu_sysreg, u64);
+>  #define __vcpu_rmw_sys_reg(v, r, op, val)				\
+>  	do {								\
+>  		const struct kvm_cpu_context *ctxt = &(v)->arch.ctxt;	\
+> -		u64 __v = ctxt_sys_reg(ctxt, (r));			\
+> -		__v op (val);						\
+> -		if (vcpu_has_nv((v)) && (r) >= __SANITISED_REG_START__)	\
+> -			__v = kvm_vcpu_apply_reg_masks((v), (r), __v);	\
+> -									\
+> -		ctxt_sys_reg(ctxt, (r)) = __v;				\
+> +		u64 __old = READ_ONCE(ctxt_sys_reg(ctxt, (r)));		\
+> +		u64 __new;						\
+> +		do {							\
+> +			__new = __old;					\
+> +			__new op (val);					\
+> +			if (vcpu_has_nv((v)) && (r) >= __SANITISED_REG_START__)	\
+> +				__new = kvm_vcpu_apply_reg_masks((v), (r), __new); \
+> +		} while (!try_cmpxchg_local(__ctxt_sys_reg(ctxt, (r)), &__old, __new)); \
 
-commit 8a88d97e551b287b3bd8b7283a009a1e7f59f9be
-Author: Bobby Eshleman <bobbyeshleman@meta.com>
+Urgh, my strong preference is that we avoid upgrading all RMW patterns
+to atomics. I'm guessing you only need this for the overflow flags?
 
-vsock/virtio: support guest device network namespace
+If that's the case then we should just special-case the handling of the
+overflow flags, stuffing them in an atomic that can be drained from the
+vCPU outside of an IRQ.
 
-This commit allows assigning the guest virtio-vsock device to a network
-namespace, updating socket reachability checks and handshake insertion in
-virtio_transport.
+You'd need to make sure those flags are architectural before re-entering
+the guest or vcpu_put().
 
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virt=
-io_transport_common.c
-> index 027fe41c676aa..c8049dd80cbcd 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-> @@ -295,6 +295,9 @@ static struct sk_buff *virtio_transport_alloc_skb(str=
-uct virtio_vsock_pkt_info *
->   * since a socket assigned to a transport is required.
->   *
->   * Do not use on listener sockets!
-> + *
-> + * This checks that the socket can reach the g2h device, so device-only =
-replies
-> + * such as virtio_transport_reset_no_sock() must keep not using this pat=
-h.
->   */
->  static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
->  					  struct virtio_vsock_pkt_info *info)
-> @@ -317,6 +320,9 @@ static int virtio_transport_send_pkt_info(struct vsoc=
-k_sock *vsk,
->  	if (unlikely(!t_ops))
->  		return -EFAULT;
-> =20
-> +	if (!vsock_g2h_reachable_sk(vsk))
-> +		return -ENETUNREACH;
-
-[Severity: Medium]
-Can a socket that was swept by VSOCK_CMD_DEV_NETNS_SET still send packets
-if the device is later reassigned back to a reachable namespace?
-
-vsock_g2h_reset_unreachable_sk() resets unreachable sockets to TCP_CLOSE
-while leaving sock->state as SS_CONNECTED.  vsock_g2h_reachable_sk() only
-checks whether sock_net(sk) can currently reach vsock_g2h_net, not whether
-the socket itself was already closed by an earlier sweep.  If the device
-moves back to a reachable namespace (such as init_net) before the socket
-fd is closed, paths that do not check sk->sk_state, such as
-vsock_shutdown() or virtio_transport_notify_set_rcvlowat(), pass this
-check and transmit VIRTIO_VSOCK_OP_SHUTDOWN or
-VIRTIO_VSOCK_OP_CREDIT_UPDATE from a dead TCP_CLOSE socket.
-
-> @@ -1468,8 +1474,8 @@ void virtio_transport_release(struct vsock_sock *vs=
-k)
->  EXPORT_SYMBOL_GPL(virtio_transport_release);
-> =20
->  static int
-> -virtio_transport_recv_connecting(struct sock *sk,
-> -				 struct sk_buff *skb)
-> +virtio_transport_recv_connecting(struct sock *sk, struct sk_buff *skb,
-> +				 struct virtio_transport *t)
->  {
->  	struct virtio_vsock_hdr *hdr =3D virtio_vsock_hdr(skb);
->  	struct vsock_sock *vsk =3D vsock_sk(sk);
-> @@ -1478,9 +1484,18 @@ virtio_transport_recv_connecting(struct sock *sk,
-> =20
->  	switch (le16_to_cpu(hdr->op)) {
->  	case VIRTIO_VSOCK_OP_RESPONSE:
-> -		sk->sk_state =3D TCP_ESTABLISHED;
-> +		if (!vsock_maybe_set_connected(vsk)) {
-> +			/* The net arg is required but unused: only g2h can fail
-> +			 * vsock_maybe_set_connected(), and g2h
-> +			 * virtio_transport_reset_no_sock() ignores the net arg.
-> +			 */
-> +			virtio_transport_reset_no_sock(t, skb, sock_net(sk));
-> +			skerr =3D ECONNRESET;
-> +			err =3D -ENETUNREACH;
-> +			goto close;
-> +		}
-> +
->  		sk->sk_socket->state =3D SS_CONNECTED;
-> -		vsock_insert_connected(vsk);
->  		sk->sk_state_change(sk);
->  		break;
-
-[Severity: High]
-Can a namespace assign sweep right after vsock_maybe_set_connected() leave
-vsk in vsock_connected_table while vsock_connect() resets sock->state to
-SS_UNCONNECTED?
-
-CPU0 (client connect)             CPU1 (rx_work / netns assign)
-vsock_connect()
-  sk->sk_state =3D TCP_SYN_SENT
-  sock->state =3D SS_CONNECTING
-  release_sock(sk)
-  schedule_timeout()
-                                  virtio_transport_recv_connecting()
-                                    vsock_maybe_set_connected(vsk)
-                                      sk->sk_state =3D TCP_ESTABLISHED
-                                      __vsock_insert_connected(list, vsk)
-                                    sock->state =3D SS_CONNECTED
-                                  ...
-                                  vsock_g2h_net_assign()
-                                    vsock_g2h_reset_unreachable_sk(sk)
-                                      sk->sk_state =3D TCP_CLOSE
-                                      sk->sk_err =3D ECONNRESET
-  lock_sock(sk)
-  if (sk->sk_state =3D=3D TCP_ESTABLISHED ||
-      sk->sk_state =3D=3D TCP_CLOSING) // false
-  ...
-  err =3D sock_error(sk) // -ECONNRESET
-  sock->state =3D SS_UNCONNECTED  <-- vsk still in vsock_connected_table
-
-Because vsock_g2h_reset_unreachable_sk() runs under vsock_table_lock
-without lock_sock(sk) and sets sk->sk_state to TCP_CLOSE rather than
-TCP_CLOSING, vsock_connect() does not recognize that the socket was
-already established and inserted into vsock_connected_table.  Resetting
-sock->state to SS_UNCONNECTED allows a second connect() on the same fd to
-call __vsock_insert_connected() again on the already-linked
-vsk->connected_table node, corrupting vsock_connected_table and leaking a
-socket reference.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-vsock-gues=
-t-ns-v8-0-5fff852d325b@meta.com?part=3D5
+Thanks,
+Oliver
