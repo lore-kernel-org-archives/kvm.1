@@ -1,110 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796252025;
-	b=Q0u7bBW8uzUasfOX+/YJTFWlfiJaIea437P7sng7lu7dO63x91WulYYg8S1m0kzOpE2M
-	 UzRDJnFOa5r1OfSXWrgxpb+Bgl+5gCSqh7zJSdiEfkvhXRrFn44aVh9vVtt7SXzTcxHcP
-	 NJIhTTztdSSR8madH2HdhMlFDRKdSILdqgqenFBeYyn3wFO7ITIejfNmu+Ll9Pp/EhkPA
-	 4tjDSKla2LDQKbrw6VXuj2+6WNz792dk8jw5dlQfq52wsT8Lw1SmRiQtstZcrzL5w8eQu
-	 6GrHCdhg9hlc6ZoGh9iR/lNwo6vJqwNloEgG9NsRH2TB5yR4qiRX8pMPUnpmcjEAT9w==
+	t=1796253343;
+	b=UP/StwAFQn8+gtjW1mDG1RFbJZoEjYQPuq8dSmODPH2yrjxA8EKxF579P+/MxXWmNIA3
+	 U3MN347sG5sXxbsqIK64GtZqs4fPQRBDrmZuRygdINnDT+F+H219hWklmc1B+sQYYvTMD
+	 37VZxHozFBPt1KFbuHC+UXz3UU430790GEeJ+6RqWXL/wVGc477fL/jUzHZFC7vlLoL5h
+	 qIINokDRPyp8aiinZRWfYyoQHU5W/pzuyN71B3YLilm/JBML3ff61QosvNtJZoOBiKP/t
+	 CbxAOOqM987+mIHMOfjkhlXIyqY7hBE5zafk2dGjzrESP/MxX5dnLSTL47jSnP2pkUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796252025;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=2ypPuj8Ig9vYGbvSy4J7zDr3HwWJbJrKaS8NTyWgdd0=;
-	b=hqxYE16YUi0GVBdVV8XNY9zJJmsIUnZUAmXLyTvWn2q463V7Vb3Ug+eaDvUr+6TMbvcZ
-	 BgtpjxMfHoU4UXcVDa+MgNES/4ndzGZToBWzU1fxzvBWCp5S9UXkAaOuKmmNOKrLbRC5y
-	 qmafETDZKenVtmkel7fzk5AhLEDvfK3rnG6+LdbYk5Uk7Bt+42fIDV2nVquvqCLYbnEwo
-	 yQfjPZZdDWqNzjJ2h3sMN478dac4+qsfUkEmfd7j6KAObwJNv44bJtGUGWSHnayBhWh57
-	 0Y1UJnFECDakgdZ35sz4G2m9MgFZUd7nIFh0w6QOI4IVt8M5VqMOrKsIaT6kLYOdJQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796253343;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version;
+	bh=QQNYI+iadF2fb0u0RdmHeum4DI9VF2V0AjRcaRsSnhU=;
+	b=c3DlCGTxJ1nVJmFtSw1BIPXyZ2RuAhbPM/OlFPibxRmhWAow3aJy9xbfnd24oHNNfjhV
+	 3ToGXvwF/x+36RzcV1ueVjldb7Xgru+EVAJ/EfDc2/egzwMrnKoRv9rNvanSAuZmT8T8D
+	 ue+iVlx1FY64erY7UsTrN7p5nBSS2m89vVwrsgehxDBe3me+QSU+0aiotplcdIwwwiL+i
+	 LUxinBh5dwhSHwYD0SbvVBmNa3ZDiyokmYePoWiKfR0YV09Ibyhiox1tupousuTF8cIF7
+	 +BePexp4Trm3b3/SVicQIi1p6VswJ7LnX5MIDQYiCMDqUFPF/Spe8CEpdnAdhFoRZ1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=KDSwQ13A;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=b+IY9K5v;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="jFjce8/3";
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6BD606A32C
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 22:53:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A6BD606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4235E606A322;
+	Wed,  2 Dec 2026 23:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4235E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=KDSwQ13A;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=b+IY9K5v
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.phl.internal (Postfix) with ESMTP id 75BB6EC031F
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 17:53:44 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 17:53:44 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796252013;
-	 x=1796338413; bh=2ypPuj8Ig9vYGbvSy4J7zDr3HwWJbJrKaS8NTyWgdd0=; b=
-	KDSwQ13AezWQ94YAlNi9RFOgZZ86YVza52HqGp74ohrgV+uqhgLpJCzab4XxGGyr
-	4sXEr/v9NvhVLjXMheYd+yzu3xcc1IogRgoUHo/KMqDUvKN8PyfO8y8P5VGzpItu
-	xP9/o+9p5DUKJWtWG7/VYIDO0SIGPdUmqCwYfX35Hf/zGW9haDNgDADBQ5E0Bpqw
-	j1ghn7tLvt/7ZrDk2IuYO5zYTd3fDsUPENCma31kgGdiKvcv8sCmfDLViJHDtnyP
-	iiMrdQ+tzKKGIs2tqmr2HLNRVNalcTsYQeLzzBiqevUKkwgyEUFbs5uv5uejm20c
-	y5AqrNSuN67D+v3+RPLrrg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796252013; x=
-	1796338413; bh=2ypPuj8Ig9vYGbvSy4J7zDr3HwWJbJrKaS8NTyWgdd0=; b=b
-	+IY9K5vKa7QpLTuyT29bcgPF+8hFG8TISxrntnJMhlxcEIAZarCf2TbJsrRGzVbt
-	Oqm5h4EKxenKMLiNBTuDNF0uzyh/wl7UDkUnsG5FATnPmnnfF7kXB/2gaSQyQ3vS
-	rWbenk6I10IGJ4ykfZgmH4UV3SCnwjHd1PwayMwsD+Mck4cxKjr9Rigo5Grfj+Li
-	9+3eDRXJoxPlyxq/U/2hNx/ldBEb3ZU0fuZIdG5vghp/etMNWs4c/j14g88nkfcO
-	SetUIkr2xshh5MkNueGOqlj+ytK18vd5JFyiPfLTrnnKSZnWtY9TeYS1jSjysi4K
-	73hqL7uKIJflAqO9adzog==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796252013; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:CyrO0Hcqzhfw9j448PWZja1Zbs3MkqtxjmXh0tQ0+Yb+wrK
-	WOVTCvt4L0T7ccqEliZfz8ZmflUVOAt4m29F1xXJfeKMszkS8PsOtw9vXHGRaCtx
-	LKLfyZb7EuzZufFXwvPcmtPs4EXDLiLBDlMxe9t8KEYhmQJOciMLT9ENLleBrkvA
-	TkRcf1cJwX/1jSQz+uChnx0fYoFho+9Q8VyZ3ML3Mm+BxzoWBsLnKwBwQ02q13u1
-	aasn14DcbkdVHYf3MN+OOuS7Mk/WN4qWfZU9HylKG7C1vXUE+NXTtc13+DAk4Jr2
-	vXCf3n/3EvWfOCW91p9KB6LnjDdWsMCACYIv8hQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:QzpUfuIGouRwPYuJBcxDyqNU6AMRMgZ0HlXVAJOS9zI=:rfhirJi5Xn6XmuMqdNplDg0B0VObU8LEPicXSXCxpQA=;
-X-ME-Sender: <xms:ZqEQa2oOMcui_0t7ZbdVpYHq52f3fCjxgcq6VY3Ye0Rk9ktI_5Akzw>
-    <xme:ZqEQa_cyHahtOod5piieqQaMBQ4HSRGkCUpFFzNl2kqT1a68RlL0RztzdVapWk5AE
-    1cencFm9hMzlhSgSxuIHRjFKr3AEEPR8d6F08iRNZx3aqOoZcQ1vwM>
-X-ME-Proxy-Cause: dmFkZTFz76pZzhxp2vNF/gWStBIOUjMN/pXLUy74sJ6Q0oDU4Xw7fBJIWB5gb3IzAXFTbO
-    hj/OmNELfd/2QK6xO2Ip7VasN7iTvwvDMZLNux1CB8E/O5vR6nWOwdNaxwFxqyLn7+mFnt
-    D0if/rEWH2bt/ZnuBl3EWnR0t4q4F8BeKBpoALBv5hlsJp55xbuKEe1dH3It+tkkg7+lI2
-    cBz3bXZcQk+tXNz2hOgygjtTAzAg6xkQWxS3wmPyrt9H1cYxa0B1M22AV20b8WjTPvOjky
-    ZrCWpO4o2ZkJJNxpVVum66O5G+51ZXi52gTk7pxos5yNSjXqhIHElTCn9GLwz5YTVXJtLp
-    M7Bl9y0MggzDfjny/29klM9WfgX/5C3jQ7r2i3Nbk5GQlH9sE7KrsW7uwOm75nlZT0QBjA
-    YVCEvPXbpnmlqlceCKw0lXByFdUoEPsdghfkDQXkV+Q42GmLNp3bIF+PmnpTOpsQIhgh01
-    bf4knDRtT8U9G2X+dP+MqJb76LfEFHeP24K6OtAzB0scKZrdVIBS0kFClxSbiXH1ot4z2e
-    I23KQyBvRPNTygT7lMKEtzbviW2tvcW3biG7pT673vJQOeFe63jrsFaZ1Q/84Y4olksUkD
-    N/9xJQpM3CasQUG4HvV4Xn8b2KUiUoG7Zp6luqaLa8y+ImVHXLyVK2efXXeQ
-X-ME-Proxy: <xmx:aaEQaxwJjKILlm-2elxv5IaCSE8kuDPt3w7ad9M1L-6Jxsxf5q8foQ>
-    <xmx:aaEQa8sa6LKfFrlyyyXA-caBU6LtPfJdPvQaB9y5qpDRnfPMJszE8w>
-    <xmx:aaEQa6Dw-sGt5Bs40KNmmBmM9oAkPnF1icvN_GPKKE6cBqOrpd8nxA>
-    <xmx:aaEQawpjKvisSFOLQ3Rew420OQX69cezEHKgBGG6q2UilA1MUzTfWQ>
-    <xmx:baEQa8_hgPs2WGn79JnKLVuoY2X5UTXlRs_ZqOxHhZIHr54TpkByXI0n>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id DD8D232A009C; Wed,  2 Dec 2026 17:53:25 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=jFjce8/3
+Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LFQcS045497;
+	Wed, 2 Dec 2026 15:15:32 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=QQNYI+iadF2
+	fb0u0RdmHeum4DI9VF2V0AjRcaRsSnhU=; b=jFjce8/35apJUggcJEVzNhzyUh/
+	5csFuqwm9mOx2L6uZoqZkuRmO2DK2eInykJMo0/sNQayIYTqua9hz84kIvvezGJ1
+	ryhzxMbMJIZ/ywyyiKpzHESzd/eAdt/6xjMGwQXCl6gtfMhyesqycNsk3lZj0F6z
+	P0U+LyTD07r2N2m3PhJEu17bL1nMFTmxZFqYPvDUnaFw0T/GNvAzC5e90fHkJ0US
+	89QWnUNxxuMMJia3C/uT6DIYL8yzuc8d+I1C1lAPoINtW1yi7KRwav0YYlfchQ3y
+	FIhqKP57o/z0GbIvVVV1Ivh3V9YTLOEw/vczNfJx0nh7Ec2yVmqO5Wo6vAQ==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja2qwb12q-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 02 Dec 2026 15:15:32 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 2 Dec
+ 2026 23:15:31 +0000
+Date: Wed, 2 Dec 2026 15:15:29 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Andrew Stellman <bugs@stellman-greene.com>
+CC: Stefan Hajnoczi <stefanha@redhat.com>,
+        Stefano Garzarella
+	<sgarzare@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Eugenio =?iso-8859-1?Q?P=E9rez?=
+	<eperezma@redhat.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        "David S.
+ Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Simon Horman
+	<horms@kernel.org>,
+        <virtualization@lists.linux.dev>, <kvm@vger.kernel.org>,
+        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net] vsock/virtio: wait for EOM before reporting
+ SEQPACKET readable
+Message-ID: <axCmkcXoW3BfkfKa@devvm29614.prn0.facebook.com>
+References: <20261202181307.73934-1-bugs@stellman-greene.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -114,101 +89,87 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ApAsq4-PLDFJ
-Date: Wed, 02 Dec 2026 23:53:03 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Catalin Marinas" <catalin.marinas@arm.com>,
- "Arnd Bergmann" <arnd@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, apais@microsoft.com,
- "Christian Borntraeger" <borntraeger@linux.ibm.com>,
- "Fuad Tabba" <fuad.tabba@linux.dev>, hargar@linux.microsoft.com,
- "Joey Gouly" <joey.gouly@arm.com>, "Marc Zyngier" <maz@kernel.org>,
- "Mark Rutland" <mark.rutland@arm.com>,
- "Navneet Singh" <navneetsingh@microsoft.com>,
- "Oliver Upton" <oupton@kernel.org>, rlmenge@gmail.com,
- "Siddharth Chintamaneni" <sidchintamaneni@gmail.com>,
- "Steffen Eiden" <seiden@linux.ibm.com>,
- "Suzuki K Poulose" <suzuki.poulose@arm.com>,
- "Sven Schnelle" <sven@linux.ibm.com>, "Will Deacon" <will@kernel.org>,
- "Zenghui Yu" <yuzenghui@huawei.com>, "Zhou Wang" <wangzhou1@hisilicon.com>,
- kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-Id: <0f482f23-53fc-4537-a11e-85ef20ce9859@app.fastmail.com>
-In-Reply-To: <aw26TP1HH-oo1kjf@arm.com>
-References: <20261126155339.1349218-1-arnd@kernel.org>
- <20261126155339.1349218-3-arnd@kernel.org> <aw26TP1HH-oo1kjf@arm.com>
-Subject: Re: [PATCH v2 2/3] arm64: add HWCAP3_LS64_ACCDATA
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261202181307.73934-1-bugs@stellman-greene.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA5MiBTYWx0ZWRfXxM45X8INHrUo
+ YIOVq8GAtQi7bxh2OWcWn2iCOijYuZSRgLi0OPsNvcFySZ9gPYLGXJhY3vSmVMUU4NEOQqcH90z
+ PT9+T2Ei/9wxZTy7h3IfE5ipDlQLaDA1M0TtBX4CY7HDKNb/6tHakXmkTQil1VUg5hXwIkA0XAg
+ xP4SO5bJpwuk7JVbp4hTRxqSVHOooaLpIUns84evMbNUOitszC8F05Hj1f2cntIxdQhYlz1vOGo
+ eIhBg6QZPYENo7Ak4rWA8saBRf+awrmAsmIU3IY+jcGImD3iqZ/+Tc2wiIgHLXrxG31xhIJv1+v
+ 6Kx5uIpOgyhnJlqS3cJQd2Ox8ZLp247JRIv4gHjjoSv/E9JjiYVdpSJ4izc1skl8V/rkJgedinT
+ 2j96QldSUZ1AorhlKTRf/Lp6IGUwgHAJwOq7OES0OA9n5NpXuXxRddqD7nzSy/aNEVu+L9wSYI+
+ N3vFcySd2Sg3m8XQ7AQ==
+X-Proofpoint-ORIG-GUID: IHOgz57vixSRNKS2do4b1ri2xtS1MoPj
+X-Authority-Analysis: v=2.4 cv=dK8zC+Zb c=1 sm=1 tr=0 ts=6b10a694 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22 a=NEAV23lmAAAA:8
+ a=9FA5dTSvAAAA:8 a=MpY7FBy0DexmbPu5EYgA:9 a=CjuIK1q_8ugA:10
+ a=SJrKH111sO7Rm7Y-nST0:22
+X-Proofpoint-GUID: IHOgz57vixSRNKS2do4b1ri2xtS1MoPj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA5MiBTYWx0ZWRfXz+JNrBdmJrsb
+ bcM1364nv4NeR1nKaoEB3nv2I+KKScqZR/3fyC2K3J/mqVHQGWSXf5zYF6c5PFLeJ9JO7HlbTN3
+ g4Rj29Gw7mGD9trwlQUuSjZQp+moZfg=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
 
-On Mon, Nov 30, 2026, at 19:02, Catalin Marinas wrote:
-> On Thu, Nov 26, 2026 at 04:53:38PM +0100, Arnd Bergmann wrote:
->> diff --git a/Documentation/arch/arm64/elf_hwcaps.rst b/Documentation/arch/arm64/elf_hwcaps.rst
->> index f60ca5612daa..f63035696654 100644
->> --- a/Documentation/arch/arm64/elf_hwcaps.rst
->> +++ b/Documentation/arch/arm64/elf_hwcaps.rst
->> @@ -478,6 +478,13 @@ HWCAP3_SVE_LUT6
->>      Functionality implied by ID_AA64PFR0_EL1.SVE == 0b0001 and
->>      ID_AA64ISAR2_EL1.LUT == 0b0010.
->>  
->> +HWCAP3_LS64_ACCDATA
->> +    Functionality implied by ID_AA64ISAR1_EL1.LS64 >= 0b0011. Note that
->> +    the function of instruction st64bv0 requires support by CPU, system
->> +    and target (device) memory location and HWCAP3_LS64_ACCDATA implies
->> +    the support of CPU. User should only use st64bv0 on supported target
->> +    (device) memory location, otherwise fallback to the non-atomic
->> +    alternatives.
->
-> Not sure where to document it but without a device and PASID the
-> instruction will trigger SIGBUS. I'm not even sure the fallback to
-> non-atomic alternatives is appropriate since user has no knowledge of
-> PASIDs.
+On Wed, Dec 02, 2026 at 01:13:07PM -0500, Andrew Stellman wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
+> 
+> virtio_transport_notify_poll_in() compares queued bytes with the
+> receive low-water mark for every socket type, but SEQPACKET recv() only
+> returns a message once its EOM packet has arrived. When only the first
+> packet of a message larger than 64 KiB is queued, poll() and epoll
+> report the socket readable and a nonblocking recv() returns EAGAIN.
+> 
+> Use the completed-message count for SEQPACKET, as recv() does. An
+> incomplete message is no longer reported readable, and SO_RCVLOWAT no
+> longer affects SEQPACKET poll.
+> 
+> Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> Tested on mainline 693c2e04e3f1 (7.4.0-rc5) in arm64 QEMU with KASAN
+> over vsock loopback, with a test-only three-second delay after the
+> first packet: before the fix poll() and epoll reported the socket
+> readable while recv() returned EAGAIN, and with the fix they didn't.
+> 
+> Found with Quality Playbook
+> (https://github.com/andrewstellman/quality-playbook) running Claude
+> Opus 5; the fix was drafted with OpenAI GPT-6 (Codex).
+> 
+> A reproducer is available on request.
+> 
+>  net/vmw_vsock/virtio_transport_common.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index 1e762a480df4..d659986bb48b 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+> @@ -1107,7 +1107,11 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
+>  				size_t target,
+>  				bool *data_ready_now)
+>  {
+> -	*data_ready_now = vsock_stream_has_data(vsk) >= target;
+> +	/* A SEQPACKET message is readable only after its EOM packet arrives. */
 
-My mistake, that reference was leftover from the original ls64
-enablement patch.
+I'd probably drop this comment.
 
-> Something like (feel free to reword):
->
->     Functionality implied by ID_AA64ISAR1_EL1.LS64 >= 0b0011. Note that
->     the function of instruction st64bv0 requires support by CPU, system
->     and target (device) memory location and HWCAP3_LS64_ACCDATA implies
->     the support of CPU only.
->
->     The kernel uses ACCDATA_EL1 to supply the Process Address Space ID
->     (PASID) of the calling process. The CPU replaces bits [31:0] of the
->     64-byte store data with this value. st64bv0 can only be used after a
->     device driver has bound the process address space to a device that
->     takes the PASID from the store payload. Otherwise, the instruction
->     raises SIGBUS with si_code == BUS_OBJERR.
->
-> But a bit more below before deciding what this HWCAP means:
+> +	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
+> +		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
+> +	else
+> +		*data_ready_now = vsock_stream_has_data(vsk) >= target;
 
-Thanks, I've taken this with very minor changes
+This looks good, but I also noticed that vsock_data_ready() is still
+using `vsock_stream_has_data() >= sk->sk_rcvlowat`, so won't seqpacket
+readers still get woken up on incomplete messages (e.g., in
+virtio_transport_recv_connected())?
 
->> diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
->> index c88ea4b93138..dcbe024284e0 100644
->> --- a/arch/arm64/kernel/cpufeature.c
->> +++ b/arch/arm64/kernel/cpufeature.c
->> @@ -3223,6 +3223,7 @@ static const struct arm64_cpu_capabilities arm64_elf_hwcaps[] = {
->>  	HWCAP_CAP(ID_AA64ISAR1_EL1, DGH, IMP, CAP_HWCAP, KERNEL_HWCAP_DGH),
->>  	HWCAP_CAP(ID_AA64ISAR1_EL1, I8MM, IMP, CAP_HWCAP, KERNEL_HWCAP_I8MM),
->>  	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64, CAP_HWCAP, KERNEL_HWCAP_LS64),
->> +	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64_ACCDATA, CAP_HWCAP, KERNEL_HWCAP_LS64_ACCDATA),
->
-> This HWCAP is advertised even with CONFIG_IOMMU_SVA=n but in such
-> configuration we'll get a SIGILL rather than SIGBUS since
-> system_supports_ls64_accdata() is false. It feels a bit inconsistent:
-> HWCAP_CAP() above suggests it's a CPU only feature but the behaviour,
-> SIGBUS etc. depends on the kernel configuration.
->
-> We could make this a CPU feature only (irrespective of iommu) but then
-> we'd need to inform the user somehow that PASIDs get passed to the
-> device. The easiest is to add #ifdef around this with a dedicated
-> CONFIG_ARM64_LS64_ACCDATA option which depends on IOMMU_SVA (same with
-> system_supports_ls64_accdata()).
+Maybe we should change vsock_data_ready() too to generally fix seqpacket
+rcvlowat?
 
-I've moved the check for CONFIG_ARM64_LS64_ACCDATA out of 
-system_supports_ls64_accdata() into the callers now, which
-makes the SIGBUS behavior consistent regardless of kernel
-configuration.
-
-      Arnd
+Best,
+Bobby
