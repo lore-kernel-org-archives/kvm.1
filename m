@@ -1,118 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200200;
-	b=oHyPexFTlV1LCGj5PUyYKJ5xRA60EB+iDfWUHgF82SCutaPUm6N0ghkXvBlC5s/UTfhz
-	 cFq0yI35jLvfqVg1fO9aGynI5l9zbcLS2X12NEjfEkmLIR0YCxLce7F8yQn5ffIPycjjR
-	 we/ODdvenEJloSmQddXzBZu/jnoSe2vUOHpZjbQK0Sq0+Gh4Niafhdw+hRbtr12B2c2MG
-	 zXYvAFZHC9OXLKKQMg8juNWswUZyNuzrW5tOJsShOEeiAMM9vfIs332ZwCQovc0/+BTx+
-	 jmcAUyk570ICVPvaESZ1ScUQ+N+JSMY892zF0oL3MJxypfqowuLjLnDI/4sMXmKiqgA==
+	t=1796200245;
+	b=3NaunH/Nlnl3ayKB0bsFhBzK1FrEYjf0MlpNEfF2wIQlSLKEXlPU1Khusr+9oOK5TH9F
+	 olcRPdMZDv5+OmIPTv9leKbPjTbyt1H64hN4XgvmKbpZSAZuuEYs617blY3gS03QA5lHW
+	 E1Ve8rpRqwKyc2PbMtheQnF6aOg6p5s9WhiAujmDxG++6mrLcWI68IcnAXd1oJAYUMz3m
+	 EtUCHg+KGJEGrXsUyre/ZFhV2Nusq3KuGYe5jXMfYYgZi+3UrK45cgSpRTfuNtGmCLl/k
+	 1MKCgUJpoY+HuXz1R/WawivwY9WmJ022I7MlAS3b8lNvJu97o74X1DbqcOJ9bheXogw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200200;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QhuXJIrWtyUIj/dE7ROcBphxlTMyzsA1Nds3aj7B87Y=;
-	b=syGcl0SpB21+KBADLSLPCplC1N3fYQbJwPwOFTBFcLDrHLtfrNVpAEQrnZr7qB8rBhLo
-	 xyxLXq3HAttm3nmxdMXnMRqx0SqIFIuH6QBL3S0IOmYIY7ck95q0Rd8DK70l+0nzpshpK
-	 3wuZnuJ2zrHIPKZMjE8YOLO/zT9v/5kS/r2OMJwjilyKgca4lpdw0i0uzb4AK+tc/qqba
-	 Ippkadd6VRiQwJJQrZGVVqMIu3xBtJ1eXJWmqPfbkwmZiqCdIa4L9eebr31V9dQRDcYyV
-	 5MA2FcPH+ARoI7olbwebXnGVu5A3kg3BNf8Ma3ql2A70txAi/vC68aTjs2bO40NAqHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200245;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=iQP4hboi9JuFD+Cs3A0sf3/lt+wBjRg34BGU9/ZGS8U=;
+	b=y/z2uX2X1CHDg1EI+CNoOpjvhn0VqzvxnzqimkN/tA6qemc3L6sxoE5ZI4J4Uj1GzSJZ
+	 ur8wdnSVkEHwHWrgYRyEhhvlcD4MX6tse/4KYDHne7fcIiiP5R4aQA8i6ShmCS9WdiWWF
+	 Sp1gSvK/DNti0O/sBYYif4sIz2iLBSvvzgOV7GaaAF3JpqTcrSjNHYDw90S8PT49CSZKy
+	 aymRJnbfQECBuhVJe3Jghi/KtBf4RH87aON++wUz4KPTFS8ITgKw2Kkiw/jHdowCkXDDG
+	 LFSP4HZOnd2I/26X6E7/SkQBhyWReUWgjGrFb3EcxUy5TzbZ3NZujavtR/ZgHipt1Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gjRWgi25;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XcmywCS5;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PDgn+suD;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 603D0606A327
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 08:30:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 603D0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4871B606A31A;
+	Wed,  2 Dec 2026 08:30:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4871B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gjRWgi25;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XcmywCS5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796200199;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=QhuXJIrWtyUIj/dE7ROcBphxlTMyzsA1Nds3aj7B87Y=;
-	b=gjRWgi25aRNygoVl3Vz02ujDELhuKIDeWf+WSWCdBUpC5q+jdtiQop+9Av/TWIG1drIgWQ
-	gdiU0kCMQ06os8OpTLy+CX4uyRMcRoOQx/iVMyXSZsFF73IEBKajkOpp2xcsIWg3duoLPp
-	ESreJ/9ACLlsuwzsDCfnzi2GbpYFZ+U=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-126-MiC2pPZWMNyoeSTdXA36jw-1; Wed, 2 Dec 2026 08:29:57 +0000
-X-MC-Unique: MiC2pPZWMNyoeSTdXA36jw-1
-X-Mimecast-MFC-AGG-ID: MiC2pPZWMNyoeSTdXA36jw_1796200196
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so7891763f8f.1
-        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 00:29:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796200196; x=1796804996; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QhuXJIrWtyUIj/dE7ROcBphxlTMyzsA1Nds3aj7B87Y=;
-        b=XcmywCS5gYaAuso8+xBzYuf8AgVdaOwrsT/yvXowjaAAHgZBpb7KodES0ACCRbQWv7
-         gjbT4yR0mdul9247mLPg6i3XZEweaVbpzM2X1KAt+LJ+mI4HOBu2sbzPGkCnLjkAzhIE
-         E0BlxZ7BM2txH2kUMrkUwu/dGQCiEnlp+6pfgbu6W14oFQr+KJuLEoJj4fcOpqrN3214
-         jjWUGB/iSSTTkCVbOghJakC9ej+DNSEOGyXN5pGtrnX4YTuKFueChNc8O8QDAWxQNfwW
-         A+8qeuW+sBe5ay1ccuf2S8Mmwh6M1R+bmfrVW6AYsVG4YXdUUnKgda+xnoNZAzEDpUrE
-         2ArA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200196; x=1796804996;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QhuXJIrWtyUIj/dE7ROcBphxlTMyzsA1Nds3aj7B87Y=;
-        b=Oalc3H6y46eyLluNjb7kLGghfvRFNiU49886ni2Ek2TX9PeMTXYbHUrXiOoodraBez
-         iQ0Nktc28reiEa5Ip7ESidnYzU10gZhV7GmYEkomIUhZiNnqS/HMK6Dfp3qR+2ZJ5j5j
-         asPr58fdFA0LqEp1LmeOnOYMwQQ6SkDoWNoOeiTkYF1ZjsF8b4D20yezhIv7I3jdjFD5
-         ODylJDHhIBNKf9UaO3eY66f72PpzoovrTDoNvEzHXkImjeO1uRKQd1zWDxIzLSQQS0Ae
-         BmbXm6JOylStzqeiRpmcb7Y1AwvRTXUNQZw7A+yB3I9Dld5CDF1PmtUadyg8ww/FTx1b
-         jgPQ==
-X-Forwarded-Encrypted: i=1; AL+hErFzdopvV311EiVgx8+PqeUP0Ecb/IQPUJjR+75rEKzpRoHIXZznHnOSW5Jbh8YOp/PdKg4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/xjXOFLOaxthR5De4oyjukYQNWdkPopFq6LJ/kAw7pE5J3i1Fq
-	KfWg6TPttStG1EXEy4WW1vZmUUa3manmmJa9LTcilmSWgNPchDk2VTzu4r7ckZpwyLPUeLbWhUz
-	We3Nx+etIzm78Zc7B2X/5GROaiWny0jLW9q5t9/BKtJlTr7jnPnRBpQ==
-X-Gm-Gg: AZFdTZfXkGrO10gReJ2etdUc6H6qDflmSB2LfjXE3SxA+kFUZPd6YO95QImnV+kvGGA
-	eJf+f5622Q2+YFEi9iVKkddGldZBGqavsER+r1BqRZy7HphD3ApUz9VXfWtNy0Ph6ciepOsnBqO
-	DSqSNFE8YZDeJZzSgLdqlUOzZtGWRGLEDWf5mOVLztW/0Y8zdfQt84GdSaKUdeLdv4Zz+2hqjHj
-	W3Fc0k6uZop1NiglEb7Iu4RHS0whURwVa4vZamsVylNwkwJGrMtbfgXmnTWLpwqShRSjee7zwh5
-	Cvf5FLuidwz/OG9yIbSu02lCsLqK4CwcLmiJY3jwdvRsVDXCmDGgQG4BwEPfNc58F+kV78jOHh0
-	OGBrfnVTB4iDn2f+tIjv9loey/00zSaPJbmkmEcdvBSIcvHaCMxwOkLLLmTQM2Bob4ZxThSX0BC
-	ewRGx8rHTmMaNRVw==
-X-Received: by 2002:a05:6000:2dc5:b0:4a8:1b63:2165 with SMTP id ffacd0b85a97d-4abaab631b4mr81146136f8f.8.1796200196392;
-        Wed, 02 Dec 2026 00:29:56 -0800 (PST)
-X-Received: by 2002:a05:6000:2dc5:b0:4a8:1b63:2165 with SMTP id ffacd0b85a97d-4abaab631b4mr81146087f8f.8.1796200195922;
-        Wed, 02 Dec 2026 00:29:55 -0800 (PST)
-Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f281sm72700696f8f.22.2026.12.02.00.29.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:29:54 -0800 (PST)
-Date: Wed, 2 Dec 2026 09:29:48 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Hu Xinyao <huxinyao@kylinsec.com.cn>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>, 
-	Bobby Eshleman <bobbyeshleman@meta.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, Eugenio Perez <eperezma@redhat.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, virtualization@lists.linux.dev, 
-	kvm@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] vsock/virtio: Fix sock leak on close_timeout race
- with peer close
-Message-ID: <aw_Th2YmVo7pmZsU@sgarzare-redhat>
-References: <580BB20747AD7900+1796014782.205252-1-huxinyao@kylinsec.com.cn>
- <aw7-Nh5fEE51GYNy@sgarzare-redhat>
- <4F56BD84AD04C29B+1796182154.53519-reply-vsock-huxinyao@kylinsec.com.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PDgn+suD
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B274W2o4176884;
+	Wed, 2 Dec 2026 08:29:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=iQP4hb
+	oi9JuFD+Cs3A0sf3/lt+wBjRg34BGU9/ZGS8U=; b=PDgn+suDYzdE7c5w5Z/N3Z
+	g2YgffMUg2ImfSWXp6HuHh95s5dSUHClYFX8CyCoBppZIwJjMulcccjn6DbjluYz
+	p03OodV7LoYhiO2IRL69Fd6iyw0JyI2bcb+76J6WhSyepW2ieRTOom06QQotKUVD
+	Tejv7c2SKdYf5xIwtV2dvI8pnk76bIvQGcZxXogdbx+k++wr8Q9+xFDu6WJog4zG
+	9zWZNfEWcyi5/8EjM0hIz1x/Gl5Kks1RTRmggel6KkxmYGrTzVePD2UGKdz7hh8H
+	KhN9ChmJnp6NbDoooujzJMXI5fqd6H5UiPK4drp/vdb/DWs7/Bwg/xB9Bp363hTw
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf40uhg-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 08:29:51 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26nFu52046194;
+	Wed, 2 Dec 2026 08:29:50 GMT
+Received: from smtprelay04.fra02v.mail.ibm.com ([9.218.2.228])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajs8ye3-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 08:29:50 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (smtpav07.fra02v.mail.ibm.com [10.20.54.106])
+	by smtprelay04.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B28TmRR31785682
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 08:29:48 GMT
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 35B4920040;
+	Wed,  2 Dec 2026 08:29:48 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D47FB20043;
+	Wed,  2 Dec 2026 08:29:47 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav07.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 08:29:47 +0000 (GMT)
+Message-ID: <68e364c8-9a07-4bef-bc09-559ed1ae1a1c@linux.ibm.com>
+Date: Wed, 2 Dec 2026 09:29:47 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -122,85 +85,120 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <4F56BD84AD04C29B+1796182154.53519-reply-vsock-huxinyao@kylinsec.com.cn>
-
-On Wed, Dec 02, 2026 at 12:29:14PM +0900, Hu Xinyao wrote:
->On Tue, Dec 01, 2026 at 06:05:30PM +0100, Stefano Garzarella wrote:
->> >diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
->> >index 1e762a4..9dade6e 100644
->> >--- a/net/vmw_vsock/virtio_transport_common.c
->> >+++ b/net/vmw_vsock/virtio_transport_common.c
->> >@@ -1411,10 +1411,10 @@ static void virtio_transport_close_timeout(struct work_struct *work)
->> > 		(void)virtio_transport_reset(vsk, NULL);
->> >
->> > 		virtio_transport_do_close(vsk, false);
->> >+	} else {
->> >+		virtio_transport_cancel_close_work(vsk, false);
->> > 	}
->> >
->> >-	vsk->close_work_scheduled = false;
->>
->> Why we are removing this?
->
->Hi Stefano,
->
->With the else branch added, both branches now call
->virtio_transport_cancel_close_work(vsk, false) (the !SOCK_DONE branch
->via virtio_transport_do_close(vsk, false), and the SOCK_DONE branch
->directly).
-
-Okay, I see now.
-
->
->In virtio_transport_cancel_close_work(vsk, false), !cancel_timeout is
->unconditionally true, so whenever vsk->close_work_scheduled is set it
->already clears vsk->close_work_scheduled = false (along with calling
->virtio_transport_remove_sock(vsk) and sock_put(sk)), and if it was
->already false it remains false. Previously, the trailing assignment only
->had an effect when SOCK_DONE was already set and do_close() was skipped,
->clearing the flag without releasing the socket reference or removing the
->socket.
->
->Sorry for not spelling that out in the commit message (since
->virtio_transport_cancel_close_work() is outside the diff context).
->Alternatively, we could avoid the else branch and just replace
->"vsk->close_work_scheduled = false;" with an unconditional
->"virtio_transport_cancel_close_work(vsk, false);" after the if
->(!sock_flag(sk, SOCK_DONE)) block, which is a no-op if do_close()
->already ran. Happy to send a v2 whichever way you prefer.
-
-Just mention this in the commit message. Without too many words, 
-including only the necessary information. The commit message is already 
-hard enough to understand...
-
-This is just how I'd have wrote it (just a suggestion, feel free to 
-write as you prefer):
-
-   virtio_transport_close() takes a socket reference and schedules
-   vsk->close_work, which runs virtio_transport_close_timeout(). If the
-   peer resets the connection after the work started running but before
-   it takes the socket lock, nobody drops that reference:
-   
-     CPU0 (close_work)                 CPU1 (rx: OP_RST)
-     close_timeout()
-                                       lock_sock()
-       lock_sock() /* waits */         do_close(vsk, true)
-				        SOCK_DONE = 1
-				        cancel_delayed_work() == false
-				        /* ref not dropped */
-				      release_sock()
-       SOCK_DONE set, skip do_close()
-       close_work_scheduled = false /* ref leaked */
-   
-   Fix it by letting virtio_transport_close_timeout() complete the cleanup
-   when SOCK_DONE is already set. The explicit "close_work_scheduled =
-   false" is no longer needed, since virtio_transport_cancel_close_work()
-   clears it in both branches.
-
-   ...
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 03/16] KVM: Add NMI-safe guest-to-host IP translation
+ infrastructure
+To: Ian Rogers <irogers@google.com>, Peter Zijlstra <peterz@infradead.org>,
+        Ingo Molnar <mingo@redhat.com>,
+        Arnaldo Carvalho de Melo <acme@kernel.org>,
+        Namhyung Kim <namhyung@kernel.org>,
+        Sean Christopherson <seanjc@google.com>,
+        Paolo Bonzini <pbonzini@redhat.com>
+Cc: Marc Zyngier <maz@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+        linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+        bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Hendrik Brueckner <brueckner@linux.ibm.com>
+References: <20261201232116.1988791-1-irogers@google.com>
+ <20261201232116.1988791-4-irogers@google.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261201232116.1988791-4-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMiBTYWx0ZWRfX4K0jtKAAYG5C
+ EH8O8DJpKL30CwF2IRoPsTA4zsiuaup5aUdCVHNQQotsFzV82fZSxDvlhY7qtCJg2GceqOlHPll
+ PlAstxe8NDIR01h9CJSAQmB/kB0LLO8=
+X-Proofpoint-ORIG-GUID: iRJKATsqWsq6twXtFdgLUv7g2yOFIIq0
+X-Proofpoint-GUID: rE189l7ITxXLWFnYlQ6SP0s8kZdc5etL
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0fd700 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=1XWaLZrsAAAA:8
+ a=Q38cYjeQcSIVbElLLHMA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMiBTYWx0ZWRfX0AzQhh1bszK1
+ p8YVkKtdlhhbhLy5TmGVctasWYGGBmx59ovbCmPC/awsE1caM4fEfgnujsiB0tH5A+yjatq5PdW
+ cgh7BUKGWfcKB1QUWAp3F2buZ2P0RP0D8WBrPwRQdzYX5verTz5Kx3QBBMpxfoXsrUnbXeSNREM
+ NLHebaSiKRztaJExu/vebRd1w28T5lI0M3qm96HIgOAFHSAiXQuDP9ir0swu2upMpcmQuJhhwQX
+ V5mrHwzVyu6/eu2iKZma4dNQfucCazwBuOIDskCuoZ+1l6viiBrgZr9dP+afzEbuGYimmGQwHm1
+ o+6T6D4yp9eEVD1JMOG5/1rC+lMndsUqGV3oJ5IdnFLgy0m6i4TvXCWLQAvGx22iGFOJOSpmyDt
+ CmFHFUk1lpX8kYeL5V6F6wm6F7E1tC2gJ72+ZlubOI1hNiFlZFZz/Mj51seAB/BFS619f9A9uAL
+ nVeRIU/42mDsnU8146A==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1011 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020032
 
 
-Thanks,
-Stefano
+
+Am 02.12.26 um 00:21 schrieb Ian Rogers:
+> Wire up kvm_guest_get_host_ip() in common KVM code and provide the
+> NMI-safe primitives architectures need to implement
+> kvm_arch_vcpu_get_ip_gpa() for PERF_SAMPLE_HOST_IP.
+> 
+> Because perf PMIs run in NMI or hardirq-disabled context and cannot
+> sleep or mix SRCU flavors on kvm->srcu:
+> 
+> - Pair synchronize_srcu_expedited(&kvm->srcu) with
+>    synchronize_rcu_expedited() in kvm_swap_active_memslots() and add an
+>    RCU-protected, read-only memslot lookup helper
+>    (kvm_vcpu_gfn_to_hva_nofault()) so NMI callers never touch kvm->srcu
+>    or last_used_slot caches.
+> - Add kvm_vcpu_read_guest_nofault() using copy_from_user_nofault() so
+>    arch guest page-table reads are non-faulting, NMI-safe, and support
+>    KVM_MEM_READONLY memslots.
+> - Add a __weak kvm_arch_vcpu_get_ip_gpa() default returning INVALID_GPA
+>    and wire kvm_guest_get_host_ip() into kvm_guest_cbs.get_host_ip.
+> 
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
+>   include/linux/kvm_host.h |  3 ++
+>   virt/kvm/kvm_main.c      | 64 ++++++++++++++++++++++++++++++++++++++++
+>   2 files changed, 67 insertions(+)
+> 
+> diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
+> index fe300a22ab0f..c3e5366d01ea 100644
+> --- a/include/linux/kvm_host.h
+> +++ b/include/linux/kvm_host.h
+> @@ -1468,6 +1468,8 @@ DEFINE_VCPU_MAP_CLASS(_readonly);
+>   
+>   unsigned long kvm_vcpu_gfn_to_hva(struct kvm_vcpu *vcpu, gfn_t gfn);
+>   unsigned long kvm_vcpu_gfn_to_hva_prot(struct kvm_vcpu *vcpu, gfn_t gfn, bool *writable);
+> +int kvm_vcpu_read_guest_nofault(struct kvm_vcpu *vcpu, gpa_t gpa, void *data,
+> +				unsigned long len);
+>   int kvm_vcpu_read_guest_page(struct kvm_vcpu *vcpu, gfn_t gfn, void *data, int offset,
+>   			     int len);
+>   int kvm_vcpu_read_guest_atomic(struct kvm_vcpu *vcpu, gpa_t gpa, void *data,
+> @@ -1821,6 +1823,7 @@ static inline bool kvm_arch_intc_initialized(struct kvm *kvm)
+>   
+>   #ifdef CONFIG_GUEST_PERF_EVENTS
+>   unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *vcpu);
+> +gpa_t kvm_arch_vcpu_get_ip_gpa(struct kvm_vcpu *vcpu);
+>   
+>   void __kvm_register_perf_callbacks(unsigned int (*pt_intr_handler)(void),
+>   				   void (*mediated_pmi_handler)(void));
+> diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+> index 83e727bf6452..7935d4a346a3 100644
+> --- a/virt/kvm/kvm_main.c
+> +++ b/virt/kvm/kvm_main.c
+> @@ -1658,6 +1658,7 @@ static void kvm_swap_active_memslots(struct kvm *kvm, int as_id)
+>   	mutex_unlock(&kvm->slots_arch_lock);
+>   
+>   	synchronize_srcu_expedited(&kvm->srcu);
+> +	synchronize_rcu_expedited();
+
+Probably not critical but maybe limit that to architectures that implement CONFIG_GUEST_PERF_EVENTS.
+
+
+
+cc Hendrik. We might want to look at GUEST_PERF_EVENTSfor s390 in general. Right now this
+perf_arch_instruction_pointer() returns the _guest_ PSW address when the interrupt hit (or via hw sample)
+If we decide to change that, we could re-use the existing gaccess DAT walker to also implement
+this here for s390.
+
+This might also be relevant for our arm on s390.
