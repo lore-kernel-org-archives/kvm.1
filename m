@@ -1,49 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796184011;
-	b=Y9LqIv6LYjxQUeW/AFQ2cwi152WoZMlOqPGTgfpMckbSmNh/xTcJ2HtDzq2Y6JMFl4rj
-	 8mNdpkaXnXZOrkfBVTC5sZq8InBOD7K0sEMJlmwZ97FnHrQxPnTG9a+OulW2+vvt4q81/
-	 sAKuvXPqA/YLhm+NtnZofGUGaopkCk2NQaO6raagJTm9/MgfkQ18+MoIEaTsM4kA8Jbiw
-	 JdaC0SVqK+XXLNIVM52Zxn8IAluZkoYPzgPC9Z5mvT5SiEpg72bbUu0srWPS+nsyOjtzM
-	 AdV8vqduiOLFwT5n1enAdAd0ZvA/y9FI4SBKyIWNWDFzIiZOVpO4kC/do6qioSl0TZA==
+	t=1796184427;
+	b=W7qrdnkNH6dfKY4RrHtBz6uP6n/uYR5d9fHaQki7HLbUXvo4ZlY26DPmYgR5DBsbZRK7
+	 HWwFVvIa6wPxZ98bezbld3xA9ly08/e1MQFr16Q//W+Og4uaWysrFuWEgZybFvWiknuxa
+	 gy5Ql3uuEJTsOlyE7UP/Ep0hoBQxKuHERg43Vy7w/9jj0i4g26itXtzmjfeW5sLk9jW7i
+	 5oY2EwIav5uHyrEEShvfKyzEXJW2bWyZHrW1OnLviPLwMDiyFb0FDKprW3nJvMphNEBX7
+	 d/lbRDQjmz5XxxB0nr2Qgnh+zQxoFHZ1xYsQGR1YGGZfK9oOnuI6XARlKT7qOqyrHAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796184011;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=5h7s261SvoTVAqssFl2oYZPujpnUxzqmmqkTy3kBodY=;
-	b=UGTCBHudtAYIhyumzX8Vpzify7X3rhRPZt2i2ZTbbVv23qTmFlO6HDt/lOG8OyqWRS2h
-	 oJLRsVnqjmo7mb/4LEs7RLEGXyFTyrYu8ZkEpiwoQqxg6AzzQgk5o1CgF2TwcMGsMr/gl
-	 Ff121q4Kq9lM20IXce0ovGBUazCxkBxjw6rAM1gmHa7cINfRc7wzKfrUgVpHjO2PVpQAX
-	 Y9b7EHtjFWY0cQ028ipl0jZ+cxrWp1UN4jfKvl4Nfx95FSrZImlC0K0stDQftexfL7zP5
-	 cGCGHopbo9sLQgXERCkQFRojbr/QrKZ2h8ifPPdVbZ2U8h20sgX5MuY+ROhRX9A6DLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796184427;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=ICAIu5rsNFAEp+o5alrfqdl+znI9wwcst/4cqHXUf6U=;
+	b=LOeIPnLkLuRng/Dbb6GSDHfHhm9hkteN0nbaqCPdu7Un22KikClkOiUDUrmWE7lt9y2+
+	 /XJWv6D8+Qn3KZ+y4vUYd8gfJAmtsYKXMcOhWNHxStWb5oVtwAuPT+7QoGfuDABqIFA1r
+	 j6K6Xn/Fvx4JwhylCKEXRILxevcobEVM4HOeO0xVijvEgl9BaqW5WqFtctHsj7GDUt3HH
+	 5qqL0TMfuDHg8v+M1ZG67UYxCwiSa0lZkTKjHdeRzBKZ5OIktw23dwUUWbwgK6sBRho1R
+	 H/NhV1Vbt3/hpPBaney+hw/jGSaOO/ZDfmx0Ow2Zm5PuyfiV6ZvDBbC8ej3d9HN9OBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOgyh2rr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHjqw7LS;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F01BD606A329;
-	Wed,  2 Dec 2026 04:00:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEED8606A31A
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 04:07:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEED8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HOgyh2rr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BBEF1F000C1;
-	Wed,  2 Dec 2026 04:00:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796184010;
-	bh=5h7s261SvoTVAqssFl2oYZPujpnUxzqmmqkTy3kBodY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=HOgyh2rr2mK/S8gJJVAv3PRA2oU3BUi/OaZpgetScXzJ0SE5M8CPRsnqTJNgePLmN
-	 WoRbQMABVj/5PKJ/t966KZZa9YS1F8gcwZkGbDWnf9cTYEI1dIq5X1cVUZX900JYws
-	 TbBCof5F/CBHhFFbxlY5qZYBdSe3Zx2VxUvM9z3/YSzx1q3yD3p9C5nYSgLAUhh97e
-	 z0D0svYOOj9COj1zsYtbgbcCXYT/ZWjcQJvBFoWvQLbWJOXdoL3+NNryjSyOrf8CGf
-	 jL0raEfK5+ouevw8PFxFZmJowQ6F0SLp+0T/PhytJsYmxIp5kciiGnKK7GksBDBK8Z
-	 GG21WMlI1zoHg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 716E8380821E;
-	Wed,  2 Dec 2026 04:00:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHjqw7LS
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8d1aec63541so2378761b3a.3
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 20:07:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796184426; x=1796789226; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ICAIu5rsNFAEp+o5alrfqdl+znI9wwcst/4cqHXUf6U=;
+        b=XHjqw7LS97Jf6ow0mBEQacQDjPFfNoOCJ1DEpKaIWdZbjptrkLaKjWCTLMQRA6Jiqs
+         GvhGHMRibNLz1l0tN7yeme5B8HFYdRuK+jl2EbPwbrz/9ighFcY6vD3UJJbsrBpFy5Xj
+         JYGb99XVJs5sWaN9K/4NLt7RPuZlvBRyo+6jrJ6NzWDnxCdqx1DG9hAeASSv1Aay/KRa
+         mIxOkOb/fOjTSDgn05YvOJoyN7aaNAyBTysiP66wOY1biU/D2c8lPSMygyxYmKQzWDEK
+         kFrwoTILFkjwzLVCdNaDLPKOyyQjBh7JC0HjxQHHb3qwz/eO/ZWm1rD5Li7BlrS4z6pE
+         ngtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796184426; x=1796789226;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ICAIu5rsNFAEp+o5alrfqdl+znI9wwcst/4cqHXUf6U=;
+        b=M/Jn7uTZx49neApg/0hGfHJ+xdvdnzTurd4+3gkRs7G9c3VeNgsXXdLA5WUG9A3ERQ
+         Y6JaYJTN2FN1sZzrZKxmV599w2wMol42+dzMrSKs7LsVPMxY9Q7ZxJAybHLnjWf+CbL4
+         aG8oQ9xdCYgEMJjqx2UerdoRr2R/rpAxUBTalnPcn2JQiGefMgf5O6aLFQILrXxNsX+5
+         RWsgspmt81HJCQmBJo2sAg3fca1P8hxGEqAxbIxspYwMQh8tg0b/sy5wK3+jnTEdRvOO
+         iT3ExQfJ5TmyPGQpmGGvjan1H99PzLoLQK4Ny1+JJp2FU5MzAYY7365QeMy3bmAuOVa4
+         uGMA==
+X-Forwarded-Encrypted: i=1; AL+hErFKuiOL5KlYs+dFE4FISADpY1pJgftNEy8rBCHCYIpBUvdvMiurNqORzsERRc35AOas8IE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+6dB2ksmS46MArtvWM5CN2GQ/1L79zKCgyYVBG/y3pDOMIBg8n
+	iEFXERXIRY+TlZqeaFNpLsEfyn+CuGlc72i1wQqOLo2AHfSMF76Ynori
+X-Gm-Gg: AZFdTZcNqW/v9ZZg8uZwXPGMsdmZSV2xex30DPJW0EYcQ60LDZ+q2BhfQzOiKknW8xC
+	nAViFyBd3rbOphnO+UNxVhY9TrABf2KafP7CYm36Vaf7XHJrPsKVSdjo7B4LKx24cJ3CCKD+dxX
+	3miOVNQTeDyLYIg3SrdpJtawyDPeV2U6uVb4+HZLh/Yi5WLYbT/PAZ4tZZ/p359bSv+BTofFuPx
+	z95ZzCVqSifM3FTGORv6zhcsJLG8oyvVb/8DF+fif6HS5hoMVIL6lQU8tb3xjW54v+AUuEFSnzh
+	HagpD/SI8tLQ5W00KqlTEccgA0w4JF3ChsVH6Z5bNyPUNUviJHlhLzovrGc7Lv5Jh6IEbWzSuaq
+	6dbHJ0WV5SoMuXbot4fZIqyk7XdGimqB6E/Gpi8+nzWjWXVB9L/WIejBb9k4kWJiaiIUzYbHfwE
+	ZfwZGm3BNooh9rSphAO250fXxMlGEDImCi1IHs/aQJJkI1Xg0jQeiyw9wLZuuI6K7TeJlRqCnJL
+	1y+Zh4hPx0CYc76/JTc3LMoLF1J2FXFVQ5ig5yYYa33PQVlTmVPAEvXpxKza4fJl2pFOWlRJ9hN
+	6CvZ9312gTqW6RkyzU2dGMhjflWMTSxH8UkoRcnSBcwXKH4DKyflGw/HcrFr6dvYqOpjPEXrOdg
+	5LiCBg2nasuuIAk4goJDPC1hwN8NErin5mVXnN2FWmnOh0YOS95oFw/o=
+X-Received: by 2002:a05:6a00:10c4:b0:886:3bd6:fe65 with SMTP id d2e1a72fcca58-8c87b9d0526mr41994300b3a.19.1796184426014;
+        Tue, 01 Dec 2026 20:07:06 -0800 (PST)
+Received: from localhost ([153.61.198.254])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872951febsm20735054b3a.14.2026.12.01.20.07.04
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 20:07:05 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 04:07:04 +0000
+Message-Id: <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
+Subject: Re: [PATCH v2 06/12] bpf: Don't read user memory without an mm in
+ tracing helpers
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "James Houghton" <jthoughton@google.com>, "Andrew Morton"
+ <akpm@linux-foundation.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Arnd Bergmann" <arnd@arndb.de>
+Cc: "Sean Christopherson" <seanjc@google.com>, "Paolo Bonzini"
+ <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>, "Jens Axboe"
+ <axboe@kernel.dk>, "David Hildenbrand" <david@kernel.org>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>,
+ <x86@kernel.org>, "Catalin Marinas" <catalin.marinas@arm.com>, "Will
+ Deacon" <will@kernel.org>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Chris Zankel"
+ <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>, "Dinh Nguyen"
+ <dinguyen@kernel.org>, "Simon Schuster"
+ <schuster.simon@siemens-energy.com>, "David Sterba" <dsterba@suse.com>,
+ "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar
+ Kartikeya Dwivedi" <memxor@gmail.com>, "KP Singh" <kpsingh@kernel.org>,
+ "Matt Bobrowski" <matt@bobrowski.net>, "Peter Zijlstra"
+ <peterz@infradead.org>, "Arnaldo Carvalho de Melo" <acme@kernel.org>,
+ "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt"
+ <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>,
+ <linux-mm@kvack.org>, <linux-arch@vger.kernel.org>,
+ <linux-fsdevel@vger.kernel.org>, <linux-block@vger.kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <bpf@vger.kernel.org>,
+ <linux-trace-kernel@vger.kernel.org>, <linux-perf-users@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-riscv@lists.infradead.org>,
+ <linuxppc-dev@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
+ <kvm@vger.kernel.org>, <io-uring@vger.kernel.org>
+In-Reply-To: <20261202023920.595207-7-jthoughton@google.com>
+References: <20261202023920.595207-1-jthoughton@google.com> <20261202023920.595207-7-jthoughton@google.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,42 +127,20 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] vhost/vsock: annotate lockless accesses to
- guest_cid
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179618400899.1171047.6829245759510363356.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 04:00:08 +0000
-References: <20261129050514.1278990-1-phind.uet@gmail.com>
-In-Reply-To: <20261129050514.1278990-1-phind.uet@gmail.com>
-To: Nguyen Dinh Phi <phind.uet@gmail.com>
-Cc: stefanha@redhat.com, sgarzare@redhat.com, bobbyeshleman@meta.com,
- mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, asias@redhat.com,
- kvm@vger.kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org
 
-Hello:
+On Tue, Dec 01, 2026 at 06:39 PM James Houghton <jthoughton@google.com> wrote:
+> +	/*
+> +	 * Tracing programs may run in any context, including kernel threads
+> +	 * and exiting tasks, which have no user memory to read. That's not a
+> +	 * kernel bug, so fail before the user copy helpers warn about it.
+> +	 */
+> +	if (unlikely(!current->mm))
+> +		ret = -EFAULT;
+> +	else
+> +		ret = copy_from_user_nofault(dst, unsafe_ptr, size);
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+The nofault helpers exist for callers that run in any context.
+v1 had the check inside the helpers. That was the right place.
+Nack to v2.
 
-On Sun, 29 Nov 2026 13:05:12 +0800 you wrote:
-> vhost_vsock.guest_cid is written by vhost_vsock_set_cid() under
-> vhost_vsock_mutex, but it is also read without that mutex in
-> vhost_vsock_handle_tx_kick(), and vhost_vsock_get().
-> 
-> KCSAN will report data-race if we issue VHOST_VSOCK_SET_GUEST_CID
-> ioctl while the device has TX traffic. For example:
-> 
-> [...]
-
-Here is the summary with links:
-  - [net,v2] vhost/vsock: annotate lockless accesses to guest_cid
-    https://git.kernel.org/netdev/net-next/c/c68d8b4cb2e7
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: cr
