@@ -1,70 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211187;
-	b=ekrVs6kg65LBUrAqBurjNgA5dkgWQIXcJ6ApIbdBIfkKxlzPQWNxMrkePrHZNA/6HcSB
-	 MjuipgjzkeVIiOhe2kY340wy/YXxNuKxn1loPf31scPOvhwmYC9U8X1W9iVWHi3UbqFHo
-	 ZePuUCE6XOBqljnM8khGSWIGWEpv7cDTr7UC5IklFdH776mJwq8ihmJ41XzsNfS9KqSi1
-	 Pv/fZgD6fLlzwv4271VoAJgp5QYwSrnNjS7pgX7DeOYqJd/oU6eB8X+pmDvklcSk4kdOu
-	 bTXrqbkchIB/SyyJGVC9GW9Zeo936AJFBwGIkVZfYFMGJYE9WjGX9ceum3H1xXU5IUA==
+	t=1796211815;
+	b=mVXZqLPL8ukcnMyTxd1JviwoyBSlHSqxvvS+xwrjHxriJhiNkYjgzC4iiOqKkv3iV2XQ
+	 VLXRhDgXu2hqRXIwi6CqGtu2KbXlmw99IoQrGnsKjIkuH5MygAzVGeNTWyNFJx96DwQf8
+	 gjShQlZuE4qerZcUJ2ltaXbff0P7q6uy9elmZG6Sx6kifGxGHA0FALtgIzr851Q/P6bAT
+	 BHwednYTJDSJNl3alc14YOdpoFOhJTbbmMcml/wDFUFaoP+77uaMoaglIHAlA7vU0+luh
+	 HNtC4xaAVdwGlfTWBi4+T4rLaFwy2c/ldl0GvKgpmI19tczwlR7l0NdnSvNi1w/F9+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211187;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=acqk7hdofjtIuzK+K6r4xJtY+td5A74q3zdcmze/G+4=;
-	b=jjg60sS2I8scv0BkMbSTLqt/yPQSVPnfXbYDVKujTLfIHqk6XkZnbuqHvRpHlnJBsihA
-	 h5jVOrViB4/5GlaAx6Dk18Ds/C601lAMesLB8+pWpziCj9uEkXxvg2nMuLDC/n+dX/72b
-	 3R679LNJbEVfscTP6khk12NCfA+Za0oh0Eo05MGdWBaKIcE6bZbYzw/3Bl/vAuVDcHQeH
-	 5k8tpDyInOmA6u+6pWBNZcSZaMckRxG8sMsFC179ViRxFo0Lad00veKC6wjS+VRnxg8CP
-	 G3B6IO+CFkZjtBP91mIlkFaH49l/ig1AkxRbaPtpR6mBA0sfk5AfL7hHVyG/AUBnBlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211815;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Nagims29h4nAcRCNzr0LCPSdTWPDggFCPraL+La+GiA=;
+	b=EMmSQiuWmr1t56G+LiV3SKakw8P3cBi/RI9T/8vOGPXuCiZDgyk+LVGZPa3ydbJ4dpJM
+	 Aq70cL1EyHFst96tFJ6gRjXoHl6bUh8zqr8lwJnG2IGz5Fsvt3HZSyMfClmDF85KydK9p
+	 MPZUD108qBu0De3KapdVPAAK2QXSTTFMyYK/ploMGmdJ44WpIddn11amegPNyDQVeNHen
+	 AJpypbyVa6Bi6xwE1NiW0f53WTecvBzwVmH252+IGOIhQFWCuto8bXsUrviHMFwGP6o3t
+	 rC1JSZPtjKqzBJizPt/Yx8l55Nd0eDz2y8gE3PVH6Mp8AcZEiAfl5/+WbuwG2hbJK9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/FJsJ+g";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHbzZBIC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4C4606A322;
-	Wed,  2 Dec 2026 11:33:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CC8D606A335
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 11:43:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/FJsJ+g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255091F00899;
-	Wed,  2 Dec 2026 11:32:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OHbzZBIC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F29201F00A1C
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 11:43:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211186;
-	bh=acqk7hdofjtIuzK+K6r4xJtY+td5A74q3zdcmze/G+4=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=B/FJsJ+gpH0K0umZk21R0xffjzAf/nmFcfDzy1dWEfGXzjgIgYCALuc5TgHI+0t+b
-	 IN7uaUYl5KeY2u3gfIhUmVv5hTuXkjRMWAqgF2YOs2ws9VjfAPi3oO8lOluD9TH5jx
-	 /atp2Kw5RXY5uaDrkL0FY3mnZnUpQ7S2Yqw2tRk0s1wCt0PAYiytyIUSzGCTrSKpPd
-	 aOmXkZS4pDHnWswrAZCUwq5EckZdJBTSqnoQ1judYEYHO2b38T4xRuKjC6LjCGBKqM
-	 s5z8CdJPoB9KU5Dqldqtvgwtn9xBHhsOev4qUIvXSo5PUhLHLymWbX9EKMKgfbqxyn
-	 PiRXAYn7AlKmg==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: tarunsahu@google.com
-Cc: Pratyush Yadav <pratyush@kernel.org>,  Pasha Tatashin
- <pasha.tatashin@soleen.com>,  Mike Rapoport <rppt@kernel.org>,
-  robin.murphy@arm.com,  maz@kernel.org,  will@kernel.org,  David Matlack
- <dmatlack@google.com>,  Alexander Graf <graf@amazon.com>,
-  seanjc@google.com,  jgg@nvidia.com,  loganodell@google.com,
-  arnd@arndb.de,  dwmw2@infradead.org,  baolu.lu@linux.intel.com,  Bjorn
- Helgaas <bhelgaas@google.com>,  oupton@kernel.org,  alex@shazbot.org,
-  gle.com@google.com,  pbonzini@redhat.com,  Andrew Morton
- <akpm@linux-foundation.org>,  kevin.tian@intel.com,  joro@8bytes.org,
-  kvmarm@lists.linux.dev,  linux-pci@vger.kernel.org,
-  kexec@lists.infradead.org,  kvm@vger.kernel.org,  iommu@lists.linux.dev,
-  linux-arm-kernel@lists.infradead.org,  skhawaja@google.com,
-  sagis@google.com,  linux-arch@vger.kernel.org,  linux-mm@kvack.org,
-  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI
- compatibility
-In-Reply-To: <9huzse0imhob.fsf@tarunix.c.googlers.com> (tarunsahu@google.com's
-	message of "Mon, 30 Nov 2026 16:02:12 +0000")
-References: <20261110050202.529473-1-tarunsahu@google.com>
-	<20261110050202.529473-6-tarunsahu@google.com>
-	<2vxzo6bbwlqv.fsf@kernel.org> <9huzse0imhob.fsf@tarunix.c.googlers.com>
-Date: Wed, 02 Dec 2026 11:32:58 +0000
-Message-ID: <2vxz7bhrvrx1.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	s=k20260515; t=1796211815;
+	bh=Nagims29h4nAcRCNzr0LCPSdTWPDggFCPraL+La+GiA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OHbzZBICsEbtwJm921kwjydstzQHxW5mvFIUNs7znmNI0iRaqZhWwtHD/ynpc4RYf
+	 3he8hFSCAPWPs+ToLAdnbkSJjFC6Sh9NNLywRokwt1H9OmihAepQsTEcFbYf334Opa
+	 CB4GBUSGfLJEbWpDNwS/NKH1ZGE8tFX9qXOfweA+tx5R6nDo6k5yORr2hgDzoncOEt
+	 jhQ8nMEn4siOX9WH7Q4TiCev4yMadbg3PiMgBmno8LYbKXZy0YqzjZyQM+qCUzq+jq
+	 Pks/yFshiOtWrc8aI/bG2UaqTddWbA04/1XFIPCHcwHGKBtSPvDul4O8CSYKUY7Nu5
+	 q1zt7XV+rljJw==
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-949680e6d83so1201186085a.3
+        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 03:43:34 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHuhX8uJdp/idIzdpdYgI8C99kMOt7L0g/XZWxi6eKqAgP4qZ5g7UnaCoo/85K2J1lSTbQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+fdfERM2H2qqpo0BhAK4tp+gAmET1fp6WS2Wjxipr+cmIFQcoc
+	POQWM+jH3oVOC+AKNLrtpUqitk0yuAPh02lVg/ON1lQcFiOvwGx2lRXuWMIKcd19WMZCtMOJunG
+	kMQ/VEGm2TXLjAGedwu7X2me4u+JTPjA=
+X-Received: by 2002:a05:620a:4008:b0:949:72f0:cc12 with SMTP id
+ af79cd13be357-949baa151a2mr7850242585a.64.1796211813113; Wed, 02 Dec 2026
+ 03:43:33 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -74,31 +59,74 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org> <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
+In-Reply-To: <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
+From: Barry Song <baohua@kernel.org>
+Date: Wed, 2 Dec 2026 19:43:08 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4wK_1_pGm4zvYdjdeEBODWXhh_5qBZaPhrhQ_rfKZCOLg@mail.gmail.com>
+X-Gm-Features: Aa3M54o6vCWVVrYfsG9uTpE5r5haNavKKUJmr64OeEiIUJR_fWbVbSAIu3nYYRg
+Message-ID: <CAGsJ_4wK_1_pGm4zvYdjdeEBODWXhh_5qBZaPhrhQ_rfKZCOLg@mail.gmail.com>
+Subject: Re: [PATCH v2 05/11] fs/coredump: convert vma_dump_size() to use vma_flags_t
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Rik van Riel <riel@surriel.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+	Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Leon Romanovsky <leon@kernel.org>, 
+	SJ Park <sj@kernel.org>, Rakie Kim <rakie.kim@sk.com>, David Rientjes <rientjes@google.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Oleg Nesterov <oleg@redhat.com>, John Johansen <john.johansen@canonical.com>, 
+	Georgia Garcia <georgia.garcia@canonical.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, Mimi Zohar <zohar@linux.ibm.com>, 
+	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
+	Eric Snowberg <eric.snowberg@oracle.com>, Fan Wu <wufan@kernel.org>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+	kvm@vger.kernel.org, damon@lists.linux.dev, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
+	linux-integrity@vger.kernel.org, selinux@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30 2026, tarunsahu@google.com wrote:
-
-> Pratyush Yadav <pratyush@kernel.org> writes:
-[...]
->>> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
->>> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
->>
->> That's not number of flags, that the number of bits in the bitmap.
->> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
->> + nr_optional.
+On Wed, Nov 25, 2026 at 1:10=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.o=
+rg> wrote:
 >
-> I could think three name
+> Replace use of the legacy vm_flags_t flags with vma_flags_t values when
+> determining how much of a VMA to dump.
 >
-> KHO_SER_FLAGS_SIZE
-> KHO_SER_FLAGS_LEN
-
-This one sounds the best to me.
-
-> KHO_SER_FLAGS_WORDS
+> The flags copied into struct core_vma_metadata remain legacy flags as the=
+y
+> are consumed by the binfmt handlers.
 >
-> which one is more clearer?
-[...]
+> No functional change intended.
+>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
+> ---
+>  fs/coredump.c | 16 ++++++++--------
+>  1 file changed, 8 insertions(+), 8 deletions(-)
 
--- 
-Regards,
-Pratyush Yadav
+Reviewed-by: Barry Song <baohua@kernel.org>
