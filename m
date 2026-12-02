@@ -1,86 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213366;
-	b=WsDe6nADAso0O8K+DLAaXL/P366paapzWhYbeVs8UvA8Vm+R9mvtQYtKbFIcgMo0/K4u
-	 hAD2madk5OfbkWiSXhVWNrRcdm2yUPCRpQbzc4gdccuAM4fWrKpsQ1RS5u7/7Y2iVyylt
-	 SpLEWN8rL8LbAdccFoXNZc+qzeTVdQgFLOORVRC/Bn7HuQmT6Xpgz9I0YAFllY8Vrozpl
-	 x0SChIv39AIvo1yGCbZD6jl58D59ApR21QmO5g9Uoaqwa/hw+nG6z+0n5HgD4OGkXPHxt
-	 kwHSvmbqQ08K1Pw9PZcfrOoe4Tl+J3uu2AhOTObOAGmymp2gUoh9H6NxMo2OOkeoNdQ==
+	t=1796214334;
+	b=01sn9EHYBdg+ya1cxaxbpx255ZcqBs+a/yVrmXxMvA0TXr8wukVQBc/GMOMkmXuJNnRT
+	 luD9jnbnmf8vph5XG9HBKNi3Fcqk8OeekH7I8Yn2r2iux4PNcRIdUgcvf19AVt1Vugl4X
+	 itbzgH2UM/uA+aHZBHcTwfNEAO2ktA2rJjgz/zEm6dsY1LZ97jfLqJZztG1Zp4sCmayf6
+	 v+bPmI3SUbbMxGgUFHaVsonH6iuLzmi0vEVB+dB3QBbMLPiOFpZb9cwGBNL/At3Yq9kfC
+	 R1xALH0AUu67zTM+dip5ZeKWGy6pNOY7DcOT4CsxPaG8BsP3l0jQc0LQ14joEb2gCqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213366;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
-	 X-SRS-Rewrite;
-	bh=AXo66BGlmB+Q42R44MaEY28E+CdC0FelJZw08TVaTi0=;
-	b=Jq5eSB6MjJjQ/etfJdksL0W1AbT6BehkjNQkhcr9q2eXQkiq5CdnvyJ4yl+swSvqJaB3
-	 HAgHD7SlaPy1PhbPo1ubpaspnewlEB6hxN7mhBXcnGKbd1dzPnKJkeGKXwl1jPpmKQaXu
-	 Isd3FLlWlZt/d7czYiSZ2486KmkKYM8wtCoK33XO+DW8Y/dNwHIaKMYnehDcQxc77W68y
-	 UzMsXh1AwCqIHchfk1KaRiWPd9/0tBw9CYpQYMuH+aHx12Ab3Z9X8uvECXYyLNucTrTeC
-	 H0XPlQXj9D2hr6qFQ2sm+WwwHGGFxXzaYXuwTUDcZeWihFvuyVp1Iye89A8lSdGc06Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214334;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=zyeiUEwA1bFs6rRywAaHsnKGrBFkT9Rxogz08gkrh5A=;
+	b=sSWC/tcvyaWgcDeIiRueIESrROsw0T4Gk3B770z26Xn4R9cP9icUovpQDs50z6YQb5ii
+	 fLavVouhSAuYEPi+KzKd7X0BDuREEPQUULplS6uIVon+kwzzet6219JvRxX+AepsWQXQX
+	 ZjpbWq1a7glCJoasakXUTSIfRgzZnvZ7Vemb8vxFWbECU61Agg2Xj7q+ekdAOcaf/Gu/Z
+	 sAOb7DBZZDw2mVDsNHEtF33ygQSj1HcCCBwyTcVZMRVRvMC/1nlBr06GJ8wkxvBwZkeHi
+	 9zCyG01mu0UheNSCML3X/Aje8UdNJ6I7+r3Mni0gB4fcnBeF2Q5LQJs0Nx4T+Oy5egg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Av2YRtmE;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PvKvY9es;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32497606A322;
-	Wed,  2 Dec 2026 12:09:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32497606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F589606A333;
+	Wed,  2 Dec 2026 12:25:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F589606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Av2YRtmE
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=AXo66BGlmB+Q42R44MaEY28E+CdC0FelJZw08TVaTi0=; b=Av2YRtmEr1b8d8Wz3R3pH6AQNR
-	aqZ2uNQapg1CqvaID7j81hHcFbkQDuKbk+UTOrsUNJI7cXLpnp5wObaIsgI4NFn4+DiyAFlOovErB
-	wSvFYM/eO9WG7N7B+EkajwRXVyFL5eKxH3qIi9pImI/deh6QY68Z5MMNNOWb6l/N9t6tZ880M2vOF
-	1rFnejw9wWSWnt0VYY8WiKqqETzXARlbNufGYtvS2WRVWzTECWFHe4//YXe5Jqdl4bRBu/5Os/kkw
-	UZr4vQ20JhzC9G33B5Bamx2iOHBJL9+5zD7/kdOIVo34z5dD2xTcJQ5jRJv4LnM34Rs2JMK35egrX
-	SHMYYVhw==;
-Received: from 54-240-197-239.amazon.com ([54.240.197.239] helo=u09cd745991455d.ant.amazon.com)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYj9D-0000000Cdh1-0FgZ;
-	Wed, 02 Dec 2026 12:09:19 +0000
-Message-ID: <ed03b6e951f558d956259db594a250b29f43999f.camel@infradead.org>
-Subject: Re: [PATCH v3 00/15] KVM: x86: Exit handling for Hyper-V hcalls,
- register intercept
-From: David Woodhouse <dwmw2@infradead.org>
-To: Zack Rusin <zack.rusin@broadcom.com>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-hyperv@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, Sean
- Christopherson <seanjc@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>,
- Marcelo Tosatti <mtosatti@redhat.com>,  Joerg Roedel <joro@8bytes.org>, Tom
- Lendacky <thomas.lendacky@amd.com>, James Bottomley	
- <James.Bottomley@hansenpartnership.com>, Thara Gopinath	
- <tgopinath@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, Michael
- Kelley	 <mhklinux@outlook.com>, Nicolas Saenz Julienne <nsaenz@amazon.com>,
- Nikolas Wipper <nik.wipper@gmx.de>, Mushahid Hussain <hmushi@amazon.co.uk>,
- Sriram Nambakam	 <snambakam@linux.microsoft.com>, Doug Covelli
- <doug.covelli@broadcom.com>,  Jim Mattson <jmattson@google.com>, Thomas
- Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,  Borislav
- Petkov	 <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H . Peter Anvin"	 <hpa@zytor.com>, Jonathan Corbet
- <corbet@lwn.net>, Randy Dunlap	 <rdunlap@infradead.org>, Shuah Khan
- <skhan@linuxfoundation.org>, Paul Durrant	 <paul@xen.org>, Xin Li
- <xin@zytor.com>, Francesco Lavra <flavra@baylibre.com>,  Radim
- =?UTF-8?Q?Kr=C4=8Dm=C3=A1=C5=99?=	 <rkrcmar@ventanamicro.com>, Liran Alon
- <liran.alon@oracle.com>, Arbel Moshe	 <arbel.moshe@oracle.com>
-Date: Wed, 02 Dec 2026 12:09:17 +0000
-In-Reply-To: <CABQX2QPpZXvahSx9SUNjaoBONKOwGeehctG8V=e1aH8yCaaGJw@mail.gmail.com>
-References: <20261127152730.99319-1-dwmw2@infradead.org>
-	 <CABQX2QO40gGGqQEPCqaUmtR=Rv4yyXiMVwYvuHKVTn7Fx1rb0A@mail.gmail.com>
-	 <64287f89f88e885448bfbcab9e93fc2a9c424ee6.camel@infradead.org>
-	 <CABQX2QPpZXvahSx9SUNjaoBONKOwGeehctG8V=e1aH8yCaaGJw@mail.gmail.com>
-Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-Ev4fyWtPWYqNry+x/4ay"
-User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PvKvY9es
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AM61S233328;
+	Wed, 2 Dec 2026 12:25:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=zyeiUEwA1bFs6rRyw
+	AaHsnKGrBFkT9Rxogz08gkrh5A=; b=PvKvY9esKxKFjHuXGVSbfTtVQFqmGLf2/
+	l0sngW/fN1etLhzpXoG17RZVtxMSkeHCIkcDiuMTFftmji6jSvqC1waqi7Nl8C4r
+	IFRkvwUZTZrim5gSeQdbHfCKzcoaMpBtRkHr2eiTyx88AlRhihkwmqAStN+AL20q
+	ZtIjduSb+YxCyb8SiKz1FIQsB4dcAO2TZF6PQO4O+8u9uOdLM3bIcklAuM3Fh/T/
+	gy7K8YNDTVa8VnhZuK+D5JmtoALXmJ3Er0avvf9yBjtkzguSWWGnnFhNFh9ges0N
+	OwsLNpIDE/JS819ozW90CjQqmJnkfo9Umqo/XszfO4lu9XvKIG5HA==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku9gpd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 12:25:20 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Be1uN4173534;
+	Wed, 2 Dec 2026 12:25:19 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j9u5fw664-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 12:25:19 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2CPIF15898958
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 12:25:18 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1194A5804E;
+	Wed,  2 Dec 2026 12:25:18 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 11BC95803F;
+	Wed,  2 Dec 2026 12:25:16 +0000 (GMT)
+Received: from li-7897874c-2179-11b2-a85c-c322b68a81ac.ibm.com.com (unknown [9.111.87.152])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 12:25:15 +0000 (GMT)
+From: Janosch Frank <frankja@linux.ibm.com>
+To: pbonzini@redhat.com
+Cc: kvm@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
+        borntraeger@linux.ibm.com, cohuck@redhat.com,
+        linux-s390@vger.kernel.org, imbrenda@linux.ibm.com,
+        Gautam Gala <ggala@linux.ibm.com>
+Subject: [GIT PULL 1/4] KVM: s390: reserve mmu cache before stopping migration mode
+Date: Wed,  2 Dec 2026 13:14:07 +0100
+Message-ID: <20261202122437.289764-2-frankja@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202122437.289764-1-frankja@linux.ibm.com>
+References: <20261202122437.289764-1-frankja@linux.ibm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -90,174 +94,91 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b100e30 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=AlrIGapwclO0HmhTc2IA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfX6yI5s1HOxcRi
+ HrwmSJ9wc7baPfBS4Q/vSt652n0O6huFmy0BplLf8uI0WfjenuPf3H94QC6FCDHW+m8F8G+kFXQ
+ w2q8UqCuaJcCDSHngCDI/X8990uepoGlNOVAUu8FamgVzgM/+ug9o+wiDeqJsObBLDAUbYCf4X6
+ PZeHROdt4ogmwRgvl/SNpHBTgB9CeL8dFHG5B6jPIizN1qBxLvrgaSeY42gLqB+wwR/3VtbbINE
+ Vk8eB990XIBG/4mG+TX0ZdYm65EkbopPyONjHETODICNxQ+JzD11k2X2u+ECpf3gG/OL8sEYEd+
+ EIfxoV5QC+VWUbbimrLIeemzmFk2NPfGCEhDrFVphWqgz4r7lKHKtzOdGDSYzvmtgz6hAP80DOc
+ XPDlIwZd59hdgcdgT253uiLuhePqB8U3UwGrOTGQQ2HT33AwRumtZx3v+Kf1zcJ7ClJRYQsFTDY
+ G4dzyiVD+p9673ucXTQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfXzUGwlTL6m0kL
+ o820pfk078EX4biAVhK82kQIJmw3XIsZk8AvZuIJ63xLOhecSONzbwbKR998hzQGIXwp8V81Qn3
+ xmqWF4wPkQGjwPS4J1Am8PvxlOt/awk=
+X-Proofpoint-ORIG-GUID: CYb22nQcHeEj-06R8wpn8vm_HPitSc7z
+X-Proofpoint-GUID: CYb22nQcHeEj-06R8wpn8vm_HPitSc7z
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
+ suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020048
 
+From: Gautam Gala <ggala@linux.ibm.com>
 
---=-Ev4fyWtPWYqNry+x/4ay
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Creating or moving a memslot without KVM_MEM_LOG_DIRTY_PAGES stops
+migration mode in s390_kvm_mmu_prepare_memory_region(). If the mmu
+cache reservation fails afterwards, the ioctl returns -ENOMEM with
+the memslots unchanged, but migration mode stays stopped: the CMMA
+state cleared by kvm_s390_vm_stop_migration() cannot be restored,
+so an in-flight migration aborts over an unrelated allocation
+failure.
 
-On Mon, 2026-11-30 at 15:00 -0500, Zack Rusin wrote:
-> On Mon, Nov 30, 2026 at 1:07=E2=80=AFPM David Woodhouse <dwmw2@infradead.=
-org> wrote:
-> >=20
-> > On Mon, 2026-11-30 at 12:19 -0500, Zack Rusin wrote:
-> > >=20
-> > > My unposted v4 drops the exception fields and any non-zero ret leaves
-> > > the instruction alone.=C2=A0 I think with your numbering, that would =
-give 1
-> > > and 2 a different meaning for VMware.
-> > >=20
-> > > Could VMware take just 0 (complete if the linear RIP still matches)
-> > > and 3 (resume as userspace left it)?=C2=A0 KVM_RUN could fail with -E=
-INVAL
-> > > for anything else, leaving 1 and 2 available for #GP(0) and #UD.
-> >=20
-> > Any reason *not* to allow #GP(0) and #UD? I'd have been OK with not
-> > supporting those at all, and only having COMPLETE/RESUME. But the MSR
-> > handling already has the #GP(0) option. Now I'm just trying to be a
-> > little more consistent.
->=20
-> No technical reason :) Our hypercalls can raise both #GP(0) and #UD,
-> and userspace can already queue either fault through vCPU events.
->=20
-> I suggested taking 0 and 3 and failing the rest with -EINVAL so the
-> VMware series stays independent of the 2nd patch. That leaves 1 and 2
-> free to add once patch 2 is in. If Sean is happy with the numbering, I
-> can take all four in v4 of my VMware series.
+Reserve the mmu cache before tearing down migration mode so the
+error path leaves both memslots and migration state untouched.
 
-Feel free to lift patch 2 of my series, which just adds the KVM_INSN_x
-definitions without actually using them yet. Or just make the 0123
-values work the same as if by coincidence, and we can make it look
-intentional later.
+Fixes: 19192a404327 ("KVM: s390: Move all code into s390_kvm_mmu_prepare_memory_region()")
+Reported-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Signed-off-by: Gautam Gala <ggala@linux.ibm.com>
+Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Reviewed-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+---
+ arch/s390/kvm/gmap/kvm_mmu.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-There's no rush for my series; I'm just trying to line up the parts of
-VSM support which can be done independently before any of the Planes
-stuff lands.
+diff --git a/arch/s390/kvm/gmap/kvm_mmu.c b/arch/s390/kvm/gmap/kvm_mmu.c
+index 4e2da60b9859..b9b56390ae6d 100644
+--- a/arch/s390/kvm/gmap/kvm_mmu.c
++++ b/arch/s390/kvm/gmap/kvm_mmu.c
+@@ -78,6 +78,14 @@ int s390_kvm_mmu_prepare_memory_region(struct kvm *kvm,
+ 			return -EINVAL;
+ 		if (!asce_contains_gfn(kvm->arch.gmap->asce, new->base_gfn + new->npages - 1))
+ 			return -EINVAL;
++
++		/*
++		 * Must be allocated before migration mode is stopped below:
++		 * kvm_s390_vm_stop_migration() is not rolled back on failure.
++		 */
++		mc = kvm_s390_new_mmu_cache();
++		if (!mc)
++			return -ENOMEM;
+ 	}
+ 
+ 	if (kvm_s390_is_migration_mode(kvm)) {
+@@ -97,12 +105,7 @@ int s390_kvm_mmu_prepare_memory_region(struct kvm *kvm,
+ 
+ 	if (change == KVM_MR_FLAGS_ONLY)
+ 		return 0;
+-	if (change != KVM_MR_DELETE) {
+-		/* Enough capacity to add a new memslot */
+-		mc = kvm_s390_new_mmu_cache();
+-		if (!mc)
+-			return -ENOMEM;
+-	}
++
+ 	scoped_guard(write_lock, &kvm->mmu_lock) {
+ 		kvm_s390_update_cmma_dirty(kvm, old);
+ 		if (change == KVM_MR_DELETE || change == KVM_MR_MOVE)
+-- 
+2.56.1
 
-And all I *really* need for VSM is the Hyper-V and control reg
-intercepts, with a way for them and the existing MSR intercept to
-support the 'RESUME' action when the exit is being reflected to another
-VTL.
-
-Harmonising the return codes is just trying to make the world a better
-place, but I'd like to see Sean and/or Paolo opine on that.
-
-
---=-Ev4fyWtPWYqNry+x/4ay
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Transfer-Encoding: base64
-
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
-ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
-AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
-BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
-MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
-AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
-DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
-q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
-S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
-Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
-72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
-CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
-mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
-h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
-CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
-GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
-v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
-MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
-CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
-b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
-Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
-A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
-vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
-0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
-jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
-FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
-HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
-IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
-MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
-MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
-sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
-tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
-EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
-6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
-ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
-bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
-Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
-02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
-sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
-ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
-JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
-LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
-BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
-LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
-hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
-SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
-c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
-RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
-AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
-EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
-ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
-+3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
-+icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
-McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
-LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
-nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
-gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
-Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
-CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
-QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
-Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
-SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
-YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
-kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
-pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
-v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
-vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
-PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
-REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
-lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
-aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
-D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
-bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
-MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
-oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
-TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
-bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
-BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
-MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
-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
-umemcC3sACq+92dwu/MEz5MAAAAAAAA=
-
-
---=-Ev4fyWtPWYqNry+x/4ay--
