@@ -1,76 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.248.84.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247723;
-	b=SXzrTZ187LbT/1bpnathuw8Tq22rln8iAhBF+MvpuBEy2/OtMebTtH7P2a2e9+sYZ+X/
-	 qRTdTjyhhUTAK9q5kHVXCj7jRFGgd2tgcFNPDZ5f6kNhINbCXg6CKflyxCBD6VEihEFT/
-	 tSvxbuIuewtmL++PE9Um2xjUcKbWRVkB4p7AO9mGv/cGWhZABnmGia+1Eg+yxqzq1tNU+
-	 ZYdx0SaFf3K8KemL33T6/0+XmPeB2zl8dk8zjbguTCIzxoqdW7Efzn3eNrbU7BSDNttUY
-	 9veRcFS61Ehn1hp0br9wy3yTp4csTYIJyJtltNGljNvQWgVuIrNz+4RTHPwlztlwuJQ==
+	t=1796248088;
+	b=eid062jQFUI7bc3d37DwxEvvUNGwKLk/KT82MiyGKQLVSKlZlR7PpsTEGcweqFajlzwX
+	 unrrS0JVyLR3GfFDBxVCHzjORbib21zAXltgAF7coy3fQoKelPFhzZoVaorcgQK9TE+QA
+	 VDr3T7Jlk1u4l2HMneYW/yj5A3d6evlqvfXf9wrUavvNPZ2lLatyDLHaUqKqr4R5OR817
+	 ptmQskbkhZWf8dF3Gx3YE/EjjkeZ/NN4Eu/1kWJheesd+pEroHUfV65ZXvGp1qwY5eol3
+	 SBIerognRaYwn2XvteXKRaZ09/xDaHgwtTbE4wxwIS2xwQowGTtO3844RN6iC7hcQqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247723;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DXPAxL/KJXj8lcJ/VTEIfrb//EVTPqIYqHF3ND15wZQ=;
-	b=Wj92v81kSDte6OoLBHNSaJGhtC/NY13R+P8pgdZ8/33ZcvemB6hOJ7BXMB/SFgBP8p9/
-	 s7i9cxXEwxywnPW7qE7DUxEEH18G9V7EdNlG4NWZp7nPt3v/Nh/Fi+RGVJU7lQ7ZK00n+
-	 Ay1+dD/GGoRPgI8F1DS5lE4jJE70dZZTEPjeQPC1jWsjpnzP72T/SaIzubfQpC9fcG28S
-	 lQ/cO3meg1ZpPyKp3xSAPQbCzuMWd1C4nlR23LGhajuH1vEPKwaItmoqPCwdPLKJ/hhC9
-	 wLVHRFTMOdHh8Vxu+jUsJncbuUyNNsj/0KT9o/7cBYGQ/v2LPgbc7YLZUFu8p5rVHng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248088;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZdIswi+lZ5pJhk0FCbLkTCVJZi0WvRVRv1hfuFRJWTw=;
+	b=pqq8X/XYQ0TVRwIrQ/snvLxaAVc+nvPd2ClyAFDvtH0EmoQNN6V6rY6+kLf2ql6hOLFI
+	 71Hy00+menm6OKjV124rVQa5OlZZxigo2B1+u2Io6dde5DA1ucsfeBACoAC/tTWHQ3Rq+
+	 tdkx3z05SY7hBW89xRKpeTU66XHMpZC7QzffntRuQMaHlrIWVpXAUQdqLAFgCOg2UfYAg
+	 vQn4MSccSIqT6lAP0xqaKJZgSmLIrU8Bh2yRHp8cLA+edWIK4VtXFeam03QtvsT9Nko7G
+	 Q8TapJt0fpjLXUPhtZWoGONPxDs+vrt+9ktq3fB+qCBs9cLHFILZ62oBYXPE9JkEzaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ptzAdUHV;
-	arc=none smtp.remote-ip=209.85.214.200
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=tls.msk.ru;
+	spf=pass smtp.mailfrom=tls.msk.ru;
+	dkim=pass header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=LKhQqiT1;
+	arc=none smtp.remote-ip=212.248.84.144
+Received: from isrv.corpit.ru (isrv.corpit.ru [212.248.84.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F15B1606A32C
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 21:42:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F15B1606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1981A606A322
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 21:48:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1981A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tls.msk.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tls.msk.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ptzAdUHV
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0ac2d8225so89174585ad.3
-        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 13:42:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796247722; x=1796852522; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=DXPAxL/KJXj8lcJ/VTEIfrb//EVTPqIYqHF3ND15wZQ=;
-        b=ptzAdUHV6ljExI+UuVe3MjelEfGGDeCuBreFU2BEBqA7vzo3AmNYmHQvahW0nLd+dU
-         GC5E8MqoViCpy+ZRoLjEVz0BmFxG2CaZgRZQ8QoHm6p7shU9Kd+qYKcip3QZ/KXbOgDU
-         IFDH3lPXHB/OK8obD0fZTPboa4H9rLDFLro6/O3qMU5Dur3/P0RQhsmqrFE8RKcjjt4B
-         /aeOPuBt/dTkV3Q28KiNnd35C75vsa1sDoB7dL7rNuLuDDDYj1w3JY16X3IXR9IB0EN0
-         MvgcGWCFTRozH4nNe1/aBOGJdXZobajphREpGuHHfOCtz4kUU1AwxAJ/3YuokGMWMUcl
-         PfrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796247722; x=1796852522;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DXPAxL/KJXj8lcJ/VTEIfrb//EVTPqIYqHF3ND15wZQ=;
-        b=lWnTsm4uuUS8PajdbPmi5ESO4/vCAZASpYwZLlp5ddAmLStr/7Cn4+DdPYYRrnlkhd
-         EF7HtllCaah/56/Tu4WBzsyr8EVE7xhnqlw+FqIf+s5DslXD8EkvqjJJQFunEhIVqUTf
-         YeUmzL3iYJ45RUev2fTeLyjNbpXAmZqlJ1Td95mZqvMuIiwOyGzkqaLd2kfBoxhWtXiV
-         uXr3CKuhRH+aNh1jZDJllsQL2P1Vgp6AV925icsBVbzf7NJvBcS0oFQ9mlxg5zCgu/hn
-         0+GpQbl+Mh7MVjjmFrpu8r2OeAqBw1QcA8K1ggXrywMy659BZfnU9WNy6sPcVXPpkiPO
-         ebag==
-X-Forwarded-Encrypted: i=1; AL+hErErvJDj1ZBT1Mjeh2zB96fgYye9MFNTtDciEgFAold2mGjxT5tWHfEDMKZY78ryMgLlaXo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/x3WqX6bAHRUMjoU7xqnendXwtn1Vv5o/YxHb7yLUXF9EvGaD7
-	rYQpTg8j8sI47s+GA+o10xQHElZD5Lr/ynlwdyRYGyHIkZopg7XZy6iLPdOF+II2BrxEVc0djDg
-	TvrEKgA==
-X-Received: from plbkv15.prod.google.com ([2002:a17:903:28cf:b0:2e2:c8c0:e8eb])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:110c:b0:2f1:6c6f:a685
- with SMTP id d9443c01a7336-2f16c6fb216mr70935535ad.39.1796247721958; Wed, 02
- Dec 2026 13:42:01 -0800 (PST)
-Date: Wed, 2 Dec 2026 13:42:01 -0800
-In-Reply-To: <154d3685-bf48-4d18-a2d9-40f2425fa03c@intel.com>
+	dkim=pass (2048-bit key) header.d=tls.msk.ru header.i=@tls.msk.ru header.a=rsa-sha256 header.s=202602 header.b=LKhQqiT1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=tls.msk.ru; s=202602;
+	t=1796248076; bh=0vMdSrmT7D5DLFrnNtoqHarLqShSFPI4tOOsywOoakI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=LKhQqiT1jqHPq/vz2UcVQ0iCNXNqnjm59muZOZoeSsx982vwRE4hRU3TXQ9O+Fkro
+	 gpwUTeloyu5XlCL4QBD3ckOz+hm6O4hAwhV/rMkaPKC8sG4HIKfJCk/OvkxKcihFnH
+	 TT/FzE9gO4o7+AlHOQQaVA5BDjEoc98sGVAwCKVVO2t3jJTcdNVm+aZ+42x6Q8KcMx
+	 SEC6Mdol3Qc8QvMLW40gbciPGFHAmEP/QjiUVuzXvaMpnEMgtrLieZD28CGNBnozmV
+	 Lr3DLLuewHkQYoruA/gqlNwknl0Jv+osIFbcbkhdqXL/R01ICnarleNQUqJxCL8o/T
+	 9YCCjeTDqMvxQ==
+Received: from tsrv.corpit.ru (tsrv.tls.msk.ru [192.168.177.2])
+	by isrv.corpit.ru (Postfix) with ESMTP id 0E7921EC26E;
+	Thu, 03 Dec 2026 00:47:56 +0300 (MSK)
+Received: from [192.168.177.130] (mjt.wg.tls.msk.ru [192.168.177.130])
+	by tsrv.corpit.ru (Postfix) with ESMTP id D484D46E686;
+	Thu, 03 Dec 2026 00:47:55 +0300 (MSK)
+Message-ID: <dacba9ce-4692-4393-9414-ae8f5f8b204e@tls.msk.ru>
+Date: Thu, 3 Dec 2026 00:47:55 +0300
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -79,131 +58,101 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261126022743.4082392-1-sohil.mehta@intel.com>
- <20261126022743.4082392-3-sohil.mehta@intel.com> <11528fd2-7045-4184-bf27-b3b115327f7d@intel.com>
- <154d3685-bf48-4d18-a2d9-40f2425fa03c@intel.com>
-Message-ID: <axCQqf_PEixzRKwn@seanjc-mac.roam.internal>
-Subject: Re: [PATCH 2/3] KVM: VMX: Treat partial support of an entry/exit pair
- as inconsistent
-From: Sean Christopherson <seanjc@google.com>
-To: Sohil Mehta <sohil.mehta@intel.com>
-Cc: "Chang S. Bae" <chang.seok.bae@intel.com>, kvm@vger.kernel.org, 
-	Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H . Peter Anvin" <hpa@zytor.com>, Xin Li <xin@zytor.com>, Shivansh Dhiman <shivansh.dhiman@amd.com>, 
-	David Woodhouse <dwmw@amazon.co.uk>, Chao Gao <chao.gao@intel.com>, 
-	Binbin Wu <binbin.wu@linux.intel.com>, Zhao Liu <zhao1.liu@intel.com>, 
-	Jon Kohler <jon@nutanix.com>, x86@kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PULL 00/21] xen queue
+To: David Woodhouse <dwmw2@infradead.org>, qemu-devel@nongnu.org
+Cc: xen-devel@lists.xenproject.org, kvm@vger.kernel.org,
+ Paolo Bonzini <pbonzini@redhat.com>, Peter Maydell
+ <peter.maydell@linaro.org>, Paul Durrant <paul@xen.org>,
+ Stefano Stabellini <sstabellini@kernel.org>,
+ Anthony PERARD <anthony@xenproject.org>,
+ "Edgar E . Iglesias" <edgar.iglesias@gmail.com>,
+ "Michael S . Tsirkin" <mst@redhat.com>,
+ Richard Henderson <richard.henderson@linaro.org>,
+ Marcelo Tosatti <mtosatti@redhat.com>,
+ =?UTF-8?Q?Marc-Andr=C3=A9_Lureau?= <marcandre.lureau@redhat.com>,
+ Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+ =?UTF-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>,
+ Hui Peng <benquike@gmail.com>, Mark Syms <mark.syms@citrix.com>,
+ Feifan Qian <bea1e@proton.me>, David Woodhouse <dwmw@amazon.co.uk>,
+ QEMU Stable <qemu-stable@nongnu.org>
+References: <20261130143619.219423-1-dwmw2@infradead.org>
+Content-Language: en-US, ru-RU
+From: Michael Tokarev <mjt@tls.msk.ru>
+In-Reply-To: <20261130143619.219423-1-dwmw2@infradead.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026, Sohil Mehta wrote:
-> On 12/2/2026 10:12 AM, Chang S. Bae wrote:
-> > On 11/25/2026 6:27 PM, Sohil Mehta wrote:
-> >> =C2=A0 +/*
-> >> + * A pair may consist of one entry control and several exit controls.=
- It
-> >> + * is consistent only if all of its controls are supported, or none
-> >> of them
-> >> + * are.
-> >> + */
-> >> =C2=A0 #define vmx_check_entry_exit_pairs(pairs, entry_controls,
-> >> exit_controls)=C2=A0=C2=A0=C2=A0 \
-> >> =C2=A0 ({=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 \
-> > ...
-> >> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!(entry_controls & n_c=
-trl) =3D=3D !(exit_controls &
-> >> x_ctrl))=C2=A0=C2=A0=C2=A0 \
-> >> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if ((exit_controls & x_ctr=
-l) =3D=3D=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 \
-> >> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ((=
-entry_controls & n_ctrl) ? x_ctrl : 0))=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 \
+On 11/30/26 17:35, David Woodhouse wrote:
 
-Oof, this is impressively difficult to read.  It took me a *long* time to t=
-ease
-out that the "? x_ctrl" was the exit control, not the entry control.  Rathe=
-r than
-get cute with a ternary check, what if we separate the two cases (all vs. n=
-othing)?
-That would allow us to "fix" the M:N case entirely, i.e. to also handle the=
- case
-where multiple entry controls are bound to one exit control.  E.g. untested=
-, but
-this?
+> KVM/Xen fixes for 11.2
+> 
+> Round up a bunch of open tickets in time for the 11.2 release. As noted in
+> https://lore.kernel.org/all/20261124232247.23169-1-dwmw2@infradead.org/ I
+> used AI for almost all of this. I was hoping the policy change would go in
+> first, but I'm offering these for inclusion in time for 11.2 anyway.
+> 
+> Most notably, this fixes:
+> 
+>   • CVE-2026-61403: xen_xenstore get_req() copies a full header length
+>     regardless of how much was already consumed, so a guest feeding the
+>     header in two parts overshoots req_offset and the next length
+>     calculation underflows: a guest-controlled linear heap overwrite.
+>   • CVE-2026-123069: the per-vCPU Xen timers survive ACPI ejection of
+>     their vCPU, with the freed CPUState as the callback opaque.
+>   • CVE-2026-123070: PHYSDEVOP_eoi and irq_status_query index the PIRQ
+>     tables with no bounds check (OOB read).
+>   • CVE-2026-123071: the xen-console output trim underflows when the
+>     frontend sets a small enough 'limit' — up to ~2 KiB of
+>     guest-controlled bytes written *before* the buffer.
+>   • CVE-2026-123072: xen-9p-backend re-reads the guest's ring indices
+>     after validating the request, so the iovecs can reach up to 1 MiB
+>     past the end of the ring mapping (OOB read, disclosable via Twrite).
+>   • CVE-2026-123074: grant copy segments weren't validated against the
+>     page size. I don't believe this one is guest-reachable in-tree
+>     (xen-block already bounds its segments), so this is hardening to
+>     match Xen's GNTST_bad_copy_arg.
+> 
+> ----------------------------------------------------------------
+> David Woodhouse (21):
+>        hw/xen: Fix partial request header handling in emulated XenStore
+>        i386/xen: Don't resample GSI when per-vCPU upcall vector is in use
+>        i386/xen: Free Xen vCPU timers when a vCPU is destroyed
+>        hw/xen: Publish backend features before setting state to InitWait
+>        hw/i386/kvm/xen_gnttab: Fix error handling in xen_be_gnttab_map_refs()
+>        hw/xen: Validate grant copy segments against the page size
+>        hw/i386/kvm/xen_evtchn: Validate PIRQ numbers in physdev operations
+>        hw/i386/kvm/xen_evtchn: Fix off-by-one in do_remove_pci_vector()
+>        i386/xen: Don't inject event on invalid port in qmp_xen_event_inject()
+>        hw/i386/kvm/xen_evtchn: Reuse existing backend port in find_be_port()
+>        hw/i386/kvm/xen: Don't leak gnttab handle on reset
+>        hw/i386/kvm/xen_xenstore: Apply offset before truncation in xs_append_strings()
+>        hw/char/xen_console: Fix buffer trim when size exceeds twice the limit
+>        hw/9pfs/xen-9p-backend: Use validated snapshot for request iovecs
+>        hw/9pfs/xen-9p-backend: Validate the request header size field
+>        hw/9pfs/xen-9p-backend: Validate frontend-supplied connect parameters
+>        hw/9pfs/xen-9p-backend: Close event channel handle on disconnect
+>        hw/net/xen_nic: Bound the TX and RX rings' producer index
+>        hw/xen: Bound the rep count of PIO and MMIO ioreqs
+>        hw/i386/kvm/xen_evtchn: Hold port_lock for whole of bind_pirq_op
+>        hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ
+Ok.  From this list of 21 patches, which ones should *not* be picked up for
+the active qemu stable series?
 
-		if (((entry_controls & n_ctrl) =3D=3D n_ctrl) &&			\
-		    ((exit_controls  & x_ctrl) =3D=3D x_ctrl))			\
-			continue;						\
-										\
-		if (!(entry_controls & n_ctrl) && !(exit_controls & x_ctrl))	\
-			continue;						\
+I'm not sure about the following:
 
-With an updated comment:
+  i386/xen: Don't resample GSI when per-vCPU upcall vector is in use
+  hw/xen: Publish backend features before setting state to InitWait
+  hw/i386/kvm/xen_evtchn: Hold port_lock for whole of bind_pirq_op
+  hw/i386/kvm/xen_evtchn: Allow unmapping an emulated MSI PIRQ
 
-diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-index b341af4c6057..dd7b9b67aaec 100644
---- a/arch/x86/kvm/vmx/vmx.c
-+++ b/arch/x86/kvm/vmx/vmx.c
-@@ -2716,6 +2716,15 @@ static u64 adjust_vmx_controls64(u64 ctl_opt, u32 ms=
-r)
- 	return  ctl_opt & allowed;
- }
+should anything from these 4 be picked up?
 
-+
-+/*
-+ * Note, one entry control may be paired with multiple exit controls, and =
-vice
-+ * versua, e.g. if there's one entry control to load guest state, and then=
- two
-+ * exit controls to save guest state and then load/clear host state.  For =
-pairs
-+ * of controls, KVM expects all controls to exist if one of the controls e=
-xist,
-+ * so treat a "pair" as consistent if and only if all of its controls are
-+ * supported, or none are supported.
-+ */
- #define vmx_check_entry_exit_pairs(pairs, entry_controls, exit_controls)	\
- ({										\
- 	int i, r =3D 0;								\
-@@ -2727,7 +2736,11 @@ static u64 adjust_vmx_controls64(u64 ctl_opt, u32 ms=
-r)
- 		typeof(entry_controls) n_ctrl =3D pairs[i].entry_control;		\
- 		typeof(exit_controls) x_ctrl =3D pairs[i].exit_control;		\
- 										\
--		if (!(entry_controls & n_ctrl) =3D=3D !(exit_controls & x_ctrl))	\
-+		if (((entry_controls & n_ctrl) =3D=3D n_ctrl) &&			\
-+		    ((exit_controls  & x_ctrl) =3D=3D x_ctrl))			\
-+			continue;						\
-+										\
-+		if (!(entry_controls & n_ctrl) && !(exit_controls & x_ctrl))	\
- 			continue;						\
- 										\
- 		pr_warn_once("Inconsistent VM-Entry/VM-Exit pair, "		\
+The rest seems to be something which should be in current stable series.
 
-> >> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 continue;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 \
-> >=20
-> > Nit: Since this condition is a little difficult to follow without
-> > explanation nearby, perhaps better to move the comment down right there=
-.
->=20
-> I considered it but a multi-line comment inside a macro body felt odd. I
-> don't think any KVM macro or other arch/x86 code typically does it.
+Thanks,
 
-Heh, yeah, because multi-line block comments inside of macros straight up d=
-on't
-work.
+/mjt
 
-> The comment describes what makes a pair consistent, which is what the
-> whole macro checks as well. So, I think it looks okay above the macro.
-> I'd prefer to keep it there unless you feel strongly about it.
-
-Yes, leave it exactly where it is.
