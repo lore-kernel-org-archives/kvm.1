@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796241801;
-	b=b2ozexYvuy05ZBd8Tlri/D/G1i8r8clzp9WuSnnTGel/F8rhS9JrejKvg69uNXA7m11U
-	 aac+vSwHTIHOPfqAewULPjIhGEWaH4LYKfIZgrbdC4o7PQ8XZ/r5I9STtJwkg8mWqQ7pf
-	 IG8fOR3O3tAIVr51ojIefBBXBJU3ho2I7VLO+UEL1Ds5PzNzyaJswU4ZVSGHBAevkj6rY
-	 VSCszEriZb5ayDxY+Emsa0EKOfYHu+k9Ez3b/34s/VFIiz51gFkRluI+Pq1CsVbQAZo9M
-	 ehVk5tn6bY+aigdF7PHzjCaZDonnugSZN3HFwW5CMlo8NhptXf9P9vPZZi8GyM+euuA==
+	t=1796242099;
+	b=wLzQ4ghT2LOalcT6uzKiR+gUmEy+JXugqzCdbz8yLdB583D5/EkBx+c+HiqJcAt7o3/u
+	 BZnKuPW6yAasi8TXMvJNtL28FckExGqollqne85qAySeKKcsvxyZtzpikayOJrxtpGbpq
+	 G24zrDrD7n4xqJvSgCyTDyAUo0CnFBGcs0oAa6aKLsWKixtv+aSlaKG+p8s9sj9/s2FY5
+	 Pbnu6CtN79lwsJAY40LeEOL6SWTR9KGY17Iyk89ua4hZYl8IHadKtyhWxRAYIDj9llbuJ
+	 7EZQ2ZvW1nG8AKOoDFqiZD5sY8m91VrZhk1qVcySy7Vsi+xmmZYm7YHIXfACo202KQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241801;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=FJrEO+e96QjMgcM/233cOVSDs23LcEUk+BGYLSeLPB4=;
-	b=kNdqaNvZsoocf3X3jmOFojbg6ox+IxK35sCs4DqCYjDp8GZZGVc4qfft5nkyJFev/SoV
-	 u06d71upK0Eqk76NURQJ+0sHvgKGR3SIWXtN5Q26AIN8Sjwbvr+ZbWtWzXUBcHbcdgl8g
-	 QnyZoIdBirh6WyboQFC+bYz3xIQbzosKXcy0y6V2JCwnipzxtaBGGBZQoh4Wb1V4fNUPt
-	 9iIPgwk5/sgdwMgenUQObKxDJTTc7DXdRP68cmXtZfIt6DFSmp1O4nkZPe+vOkFm4pf33
-	 dNg+SeHY9VqnGJQAb74U303ix3eaoNsr966fA69Q7LR5HyhvFCD3jcj9LGqyi4vy9/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242099;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=iBWxLYYe8DEfhJqcm67asHiS37a+hXLRnTwhcysP9Cc=;
+	b=A87y5ucUB09uz74LvESLGLWsBiIt51WgcSKR+7rEcfyLTeT+re+oD/UVGEOxlyPzWy8t
+	 4PtBo1B50iVSwPQrf9ivxpQRTAd6LE6Rp+O+qrWB/JY6LFii3t3O55QtEn9qOcD7e9/2O
+	 fci7lhxIW80AUCL+Q61xWS1I0Z1EpDcAPZtlH1UkBsrUI5EYAw8SpUYLJID0v7wEP3iD0
+	 butT98rg1BOs+457tnufdUXhO+ZAYYu02hB261ZN2pp8wuKl8ag3hjd1bDYZDkE0CznIh
+	 0JHFVnJyRiqSMq8a8YtTmOOLpaKBEztQZ6keomkQNUkuuFDmYDK5Wi5h0PqoutMkYEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SSdqa7Zn;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9EF8E606A686
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 20:03:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EF8E606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWzKBbBD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C90606A68C
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 20:08:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SSdqa7Zn
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3CFCB1570;
-	Wed,  2 Dec 2026 12:03:16 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C253D3F86F;
-	Wed,  2 Dec 2026 12:03:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796241799; bh=UiQhi1q58eD+W38/V353gs9hIKPjygdb9qjHoa1ndTI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=SSdqa7ZnNFPbNp/fyRTY8vYyrxe5EE89nTJgTdk3AY30+ZQHioYOpFzRsiBZ80J1a
-	 MX0vhrotBMOoAjmo3zxRhEaAKrpCXGXRyznKlzvsWelhpmwiFOyyPjd/lShLVr2tB+
-	 Ckm8D4WRsgZXOGuYvMvxaxdpMRyKQuAimED0KkqY=
-Date: Wed, 2 Dec 2026 20:03:10 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	sashiko-reviews@lists.linux.dev,
-	Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org,
-	kvm@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct
- map 1G page support
-Message-ID: <axB5fhoV2W9lZmZy@e129823.arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
- <20261201-dummy_ptxp3-v4-12-9dec1da6a49a@arm.com>
- <sashiko-outbox-243896@kernel.org>
- <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
- <aw9DMRzXjaJmTGQQ@e129823.arm.com>
- <36d2dc8f-0bba-40e3-9d69-d0d3feb9e77e@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWzKBbBD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D0131F00893;
+	Wed,  2 Dec 2026 20:08:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796242099;
+	bh=iBWxLYYe8DEfhJqcm67asHiS37a+hXLRnTwhcysP9Cc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IWzKBbBD2Gw/EG474F7/MCU04AEwA+L8zNLrAZsGeB81gSKrLGN+dz/fPwd96ledt
+	 FYq59oE/16YglCQu2kSsHdd3eWCAOfSdYvkDJGNLEI8quS1vihrukYJxWIH3FcOeqQ
+	 xndD4xftQh2+QiJpOUldWELPPyJlrhRuvcyKc8jzqqNN5l4XMk62xNaCt0KRdY7onQ
+	 FWpYsVV4Mnhd3JLu2XtDbmzprcPJ8Xj6dcmT1kmt8herTKb2Lej0lhF38r5OIl6aku
+	 gQGfL9ZNOpmlssBOqRZ9KHAomDQDaFH59FWDiKXhTLb31ObIFzP432NPMKCNhcpiou
+	 PJquteZReBAPw==
+Message-ID: <sashiko-outbox-246577@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 2/2] x86/early_printk: Add earlyprintk=tdx to drive
+ the UART with TDVMCALLs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Vishal Verma" <vishal.l.verma@intel.com>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261202-b4-tdx_earlyprintk_tdcalls-v6-2-779b5ae3a85d@intel.com>
+References: <20261202-b4-tdx_earlyprintk_tdcalls-v6-0-779b5ae3a85d@intel.com>
+ <20261202-b4-tdx_earlyprintk_tdcalls-v6-2-779b5ae3a85d@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 20:08:18 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -98,79 +60,52 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <36d2dc8f-0bba-40e3-9d69-d0d3feb9e77e@intel.com>
 
-On Wed, Dec 02, 2026 at 11:18:12AM -0800, Dave Hansen wrote:
-> On 12/1/26 13:59, Yeoreum Yun wrote:
-> > Might below fix above issue?
-> > 
-> > @@ -1750,14 +1750,19 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
-> >         /* Map trailing leftover */
-> >         if (start < end) {
-> >                 long tmp;
-> > +               unsigned long tail_end;
-> > +               unsigned long nr_pages;
-> > 
-> >                 pud = pud_offset(p4d, start);
-> >                 if (pud_none(*pud))
-> >                         if (alloc_pmd_page(pud))
-> >                                 return -1;
-> > 
-> > -               tmp = populate_pmd(cpa, start, end, cpa->numpages - cur_pages,
-> > -                                  pud, pgprot);
-> > +               tail_end = min_t(unsigned long, end, start + PUD_SIZE);
-> > +               nr_pages = min_t(unsigned long, PUD_SIZE >> PAGE_SHIFT,
-> > +                                  cpa->numpages - cur_pages);
-> > +
-> > +               tmp = populate_pmd(cpa, start, tail_end, nr_pages, pud, pgprot);
-> >                 if (tmp < 0)
-> >                         return cur_pages;
-> 
-> I don't think that's the right fix.
-> 
-> This will stop populate_pmd() from crashing. But it still leaves a chunk
-> of the mapping empty. The logical error here is that this if() assumes a
-> <1GB area needs to be mapped. With no 1GB pages, it can be >1GB and
-> needs to be a loop, not an if().
-> 
-> I think populate_pmd() probably also needs some better sanity checking.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] x86/boot: missing earlyprintk=3Dtdx support in
+  parse_earlyprintk()
+--
 
-Sorry. just for a making a while but not change the if() to while().
-and yes I think it seems enough like:
+commit 6e993a158e40bdf99a8c420abebe730e1cbee0b0
+Author: Vishal Verma <vishal.l.verma@intel.com>
 
-@@ -1748,20 +1748,26 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
-        }
+x86/early_printk: Add earlyprintk=3Dtdx to drive the UART with TDVMCALLs
 
-        /* Map trailing leftover */
--       if (start < end) {
-+       while (start < end) {
-                long tmp;
-+               unsigned long tail_end;
-+               unsigned long nr_pages;
+This commit adds an earlyprintk=3Dtdx option along with tdx_serial_in() and
+tdx_serial_out() accessors to drive COM1 directly via TDVMCALLs in a TDX
+guest instead of taking #VE exceptions on port I/O instructions.
 
-                pud = pud_offset(p4d, start);
-                if (pud_none(*pud))
-                        if (alloc_pmd_page(pud))
-                                return -1;
+> diff --git a/arch/x86/kernel/early_printk.c b/arch/x86/kernel/early_print=
+k.c
+> index cba75306e5b62..04dadcd73b857 100644
+> --- a/arch/x86/kernel/early_printk.c
+> +++ b/arch/x86/kernel/early_printk.c
+[ ... ]
+> @@ -414,6 +429,11 @@ static int __init setup_early_printk(char *buf)
+>  			early_serial_init(buf + 4);
+>  			early_console_register(&early_serial_console, keep);
+>  		}
+> +		if (!strncmp(buf, "tdx", 3)) {
+> +			early_serial_tdx_init();
+> +			early_console_register(&early_serial_console, keep);
+> +			break;
+> +		}
+>  #ifdef CONFIG_PCI
+>  		if (!strncmp(buf, "pciserial", 9)) {
+>  			buf +=3D 9; /* Keep from match the above "pciserial" */
 
--               tmp = populate_pmd(cpa, start, end, cpa->numpages - cur_pages,
--                                  pud, pgprot);
-+               tail_end = min_t(unsigned long, end, start + PUD_SIZE);
-+               nr_pages = min_t(unsigned long, PUD_SIZE >> PAGE_SHIFT,
-+                               cpa->numpages - cur_pages);
-+
-+               tmp = populate_pmd(cpa, start, tail_end, nr_pages, pud, pgprot);
-                if (tmp < 0)
-                        return cur_pages;
+[Severity: Medium]
+Should parse_earlyprintk() in arch/x86/boot/early_serial_console.c also
+handle "tdx"?
 
-                cur_pages += tmp;
-+               start = tail_end;
-        }
-        return cur_pages;
- }
--- 
-Sincerely,
-Yeoreum Yun
+In the decompressor, extract_kernel() calls early_tdx_detect() to wire
+pio_ops to TDVMCALLs before calling console_init() -> parse_earlyprintk().
+Because parse_earlyprintk() only recognizes "serial" and "ttyS", booting
+with earlyprintk=3Dtdx leaves port =3D 0 and skips early_serial_init(),
+losing early serial console output in the boot stub and decompressor
+compared to earlyprintk=3Dserial.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-b4-tdx_ear=
+lyprintk_tdcalls-v6-0-779b5ae3a85d@intel.com?part=3D2
