@@ -1,55 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171973;
-	b=wViaCTjxnBxXgFOIc636ZvP4p3h6+xVxsC75ZCd6bDdAOTrLrTc2HS7F88t9dCxzmuD3
-	 Rgx2tkWqdo/vmIN6RP7jyzhuQ33qo61eXxb4inf1x2WraW1lBfXRrLqzoQa3z/tWu5W0P
-	 eTcWKzZiGxJ7q33swuQTWGbPRvMf/zjRrXcKkqDc+F8FY5fYrXj94xgkD+TEt552gUpja
-	 iPznKLmqFneHvDJ7xLDxCHjPhEuFDcx5PIMGwaHRdF4aIzRwLxK8eMraFLLMc72HEfLdJ
-	 IqqDSLL21g0xoGj3V+hLGiUZX+Kt1VvYjnfua+x/kGVQ5hlGq90pD9GuMgPn8sFN4kw==
+	t=1796172172;
+	b=Y2h3R67/Kfm3zuCAacc1eMUpP5K+GUQmIQ6uSoky+ovkbkfwB4PP16buu34LuSorh78P
+	 p92k3jLTUQ87FFT/J9Ln+wtwt/XZq1IBZ6NPLvQnQrTLKMr2KIBZCRisxhMxyKvwhgVtf
+	 FUYR/trNcGdY4+2WDj/CeELgoOsjp4C7KDhjCbfL+P7Bun7I95SiIcKWHpefxn5qD91WR
+	 aglVJXZNKGcG3P7QYPhHksBWWYZtB6//D2L0XY2pX60G2JzLTj8VJzwMMvlY08xvhomPJ
+	 JCTMpMGds4Bv9ThCojsD8EKO1P8Sq0YxoTFgvEYNl/0YYYcJyH86SpQrf79s2VqJPAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171973;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=723IRzbwLwGQ5Dr29KTHLlPdY86RpZsyGfKPB2xA4tE=;
-	b=5ObCRtQZqv/nmAMqpGQFescmeb+rjvvLZx++H85ktteo242NGVuvCfZvL7gXYLnjmmEo
-	 Vzq8sdBkNZXrQP+EURUv6fjvptiZ1ZVnF1asc6BlDUH4DoxkOk7f3yr8D3GbB71NZ/6LZ
-	 p5ZZATxK/XYqKGgXwhZTDD6N6Z1lytDgElWrzgDepq7cc8mCInItHAMiwVmuUTFPipcvC
-	 eWRvclurCZkQ2AAUkv9Kmkf+sOhi8/BAhanQMeLhWdPAU3hdyhcbUSTjtCG1vDkY10Mkc
-	 /r8V6SDkwJaDKGGFOJew/9bj64o6PERhTgr2K6ZN9g5CUrBoAuFG1yLP4ng7C55xi3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172172;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
+	b=EUOaL0YTSas6YxEs70bGCKhX5nMtqs98ngqnPm8h3GJA2HQcXvXtLpP5+NL4pkYBbXPY
+	 OQm72Leaz6SR1kYkQRGm6TFXRoyQG7AtBCMnj9Y6/kbfHdPMP+IPpkDch3MXz2I1xM4P/
+	 Tq/+hq+yNcSwoeNA/OUahTbfLES6Tyah929L6v6WZZSYfeRqDMLbZQeFxmsKDNYNiFYEq
+	 RviCzGSkwLvsmW4imuVGP9vtLYSRt0DcNo8Uvxa5qpnVNFd01SPpdRxeELFvL1j23nCrG
+	 aZmWeo5mubNFeqbn9wMYc88+LWwK1+kMabPVyvP6Vwq77tQqCK2i7oR/MVONZr2tYUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="We/SOKYP";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Hzq1MBC/";
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D68C606A323
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 00:39:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F4A8606A329
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 00:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F4A8606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=We/SOKYP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5D01F008A0
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 00:39:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796171973;
-	bh=723IRzbwLwGQ5Dr29KTHLlPdY86RpZsyGfKPB2xA4tE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=We/SOKYPwxAPvyf9pixCyySgGkHufQ1JTSWtC21wPlpzDTF6ip5G3sbbsJcz1uHBa
-	 9DIfkHp/8VpoHgC1ViqKpRGFR2fY1zgdQNb5mhXAPzvC8qipSJp20cwy67EJh42gWO
-	 b2gaybg8B1bwTO4ffaFxwPB3b6Fsli68FviRUWiAFxVK1XLbhP0URhL9JFKZz59vby
-	 8Vitn0kkuxhDYh18x4N+udVfwrgFneq4NcM9ocpIFz4xyrMOZ4WF7AkzXQpJRa341J
-	 Zs6xqj53LtiCnptPho/3vK73Zuksj7mvqgsyRYCEL3qXr/T5NeKfgROm41WcdTjd1z
-	 O8/gRX7ZW4t7Q==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so2192818766b.2
-        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 16:39:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFifqNNCFgSa7v04aC0S+SFHgbGzXPm1wGx64dQT53St5yAgCTitO2Om3lpX4Zhj8YjyuM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/B6bH3Zg9EzM3T+Va6rWo8i/PF4IjTFvaJpfEgNetu825OrJuZ
-	eTzy4euDfGOf9b0cnxpEisR0AoY1bByafpbmCXRkV7374JgMo2G07Npvqq/KVrYqmCQYgxhrXdU
-	I+T/js1gHxWqZJfvxRLh6Uc7VNF/kT6Y=
-X-Received: by 2002:a17:907:b053:20b0:c49:8fa2:4a22 with SMTP id
- a640c23a62f3a-c513acaefdfmr2167646666b.41.1796171972224; Tue, 01 Dec 2026
- 16:39:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Hzq1MBC/
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so4965ad.1
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 16:42:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796172171; x=1796776971; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
+        b=Hzq1MBC/4iTL8s2rMmYVMTaH/tG2SLCH5pCmc+IBJ0EgtgiM0XoPm5cR8/kQxuEH2Q
+         Q0NuKfPS9IZqW4bZ8fiK1rsk6K6w6fwKaw2TGmD8eRX7JghMU1QdRGhhcoH+Eb38pcc6
+         +SlMg9ci5dgI9v8EZe+kbJjo3fwLK5CieBNoSKJ//xG1sSE2W2og3CAh1ICXxXYjIwZm
+         oYyior19R7D9oaAQma8YVlQN7mzTPjOhnhcQR0/8fbLJ3ko6I4SNtlLcFrGKXKpGaYL2
+         BB+Fw1ZJDV0IgG2jk5ig2Hg8y2Z5aTSe2j5qiTzI5jT5GN0FRtfWCFSiUUz8AEGxT9zS
+         4l4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796172171; x=1796776971;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+qmifNe+whiKhc6SYRCoQg4L89Y6Jn5/ysKe0SVmVCI=;
+        b=Qb3N36dTXPVQ9sRfCn4sjY6jsPExrxAIdiIAys6Je98eUxp4YL79dX4x1jreEiRIrC
+         fXWzUThVlj6VZAoeC3FgVixlvmMUERz6HRLcAZnW4EIs0kWCWY8JSAXqyK6iMbgSuHiE
+         bYdLG0HtQNod3SJPP8KL6oEmBg0tiCZow+vsgS9gYcl/lzona74uHcerxrVRqat5cKVX
+         IvH+zBMtfNIlOsq5k/CVMWMxNvSFBJ28z6z72dT0wCpFLn9z4P2ljjD5xfzONN3nRgXy
+         LwGgPwQZyhdG1pEMljZt/LdOlqmCYXxt2/eD/0hSOdseDE+6k5CN5hXdb3vF5LB8Zrwv
+         gpQQ==
+X-Forwarded-Encrypted: i=1; AL+hErGuQB8x3oCC0FD1M5xwhZVTVKEOkKIEC9pb6qrVoge1oayDhyuYOF7zfr/grYQ+E1s6NTY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/g6RJpSoJqVepNXuUDNdLGl6BGqICBZDfcTrwbluYspmlnhOvf
+	+nAcrpnLAYu4h5mmvgaMOjS9VnkuLYnWPVMXgPusjcC+5m5wei/PRcRXMWBw+7UKUw==
+X-Gm-Gg: AZFdTZcVAKummid5E2U8cYs1JKxEKXoS96Spw0sq+dSsf31680ZxPkfwU2wbYinATFG
+	u8Y1K+My5wgk92OeLdK/D4lz+1yrUIV0165ie1TSiwboTAm0CsabJVEcV5blyUjiwdeowisCTbE
+	8vPV664yZYF8V92lc2a10ioFdU691zfpV/zpdcRfFL2up5GyIQ+zEHz75Fx3CHSGFb25bMdNksC
+	d4C52v0NrXVLLKiwT4+v2aoAT9LFk65U9buWlM2OHjVeWk3MGSUKeYpxyP0ywNfr4IlRWrYnyEy
+	8KXZHL2JYU1Um+9fzDAMjy8dXUE4fR1Nf9uvYopxRkbIyt4IxijaXxDAH4RH24b7zYC/W3/rOc8
+	83Ff8JbA7P4lj4I09PPjhO25enAhuNBa5wftUQ3buc1iYnc5fpwYldtjfU0UBwj5rVQV8bnv4OH
+	z/z+Mc7E9TdPaRU6z84lCd7J4C+Q2RMvyXdCxL2w00jLE83FHuc+cxh5K/41v9q7x4QiEKkqFQy
+	QG8mSEBbKuWTKgeZgTPvnuavAei7jjOa+ESl8TpbtDE1tHdTvHRwZi9/zDrtnu0Jf7dKUZ23KPq
+	MmmrFaCY1SzkBPVFUqGwu+KaaIG6TPOe+EFv0wESRga9qh8NcUPNOwS7EFqC/SVplfekFlQQ4uD
+	2RoUdQtlhV73ou9XNqYS3
+X-Received: by 2002:a17:902:f705:b0:2e9:5a0b:9f3 with SMTP id d9443c01a7336-2f179e87feamr536635ad.7.1796172170958;
+        Tue, 01 Dec 2026 16:42:50 -0800 (PST)
+Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d06ee37sm19897733a12.28.2026.12.01.16.42.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 16:42:49 -0800 (PST)
+Date: Wed, 2 Dec 2026 00:42:47 +0000
+From: Samiullah Khawaja <skhawaja@google.com>
+To: Tarun Sahu <tarunsahu@google.com>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, maz@kernel.org, will@kernel.org, 
+	David Matlack <dmatlack@google.com>, Alexander Graf <graf@amazon.com>, seanjc@google.com, 
+	jgg@nvidia.com, loganodell@google.com, arnd@arndb.de, dwmw2@infradead.org, 
+	baolu.lu@linux.intel.com, Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, 
+	alex@shazbot.org, gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, kvmarm@lists.linux.dev, 
+	linux-pci@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, 
+	kvm@vger.kernel.org, iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	sagis@google.com, linux-arch@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI
+ compatibility
+Message-ID: <aw9YIAbHd9zpuRKM@google.com>
+References: <20261110050202.529473-1-tarunsahu@google.com>
+ <20261110050202.529473-6-tarunsahu@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,106 +108,53 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-2-yosry@kernel.org>
- <aw9eywBC7BaplLV0@seanjc-mac.roam.internal>
-In-Reply-To: <aw9eywBC7BaplLV0@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 1 Dec 2026 16:39:20 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOViigS986ZwYKFgurRxTBNbYw3CAFuasm=bQaFOGiggA@mail.gmail.com>
-X-Gm-Features: Aa3M54o7ntMkmJpsFnMOo_2nfv6mZrcSTXysJfY82himzin3xsF5yjnLzzgz_mE
-Message-ID: <CAO9r8zOViigS986ZwYKFgurRxTBNbYw3CAFuasm=bQaFOGiggA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] perf/x86: Prevent races between NMIs and switching LVTPC
-To: Sean Christopherson <seanjc@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
-	Dapeng Mi <dapeng1.mi@linux.intel.com>, Mingwei Zhang <mizhang@google.com>, 
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261110050202.529473-6-tarunsahu@google.com>
 
-On Tue, Dec 1, 2026 at 3:57=E2=80=AFPM Sean Christopherson <seanjc@google.c=
-om> wrote:
+On Tue, Nov 10, 2026 at 05:01:48AM +0000, Tarun Sahu wrote:
+>Serialized structures in KHO and Live Update Orchestrator currently rely
+>on whole-structure compatibility strings or monolithic version fields to
+>validate handed-over state across kexec. Any change to a serialized
+>structure, even an optional additive field, requires bumping the
+>compatibility string or version number and breaks live update between
+>adjacent kernels.
 >
-> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
-> > perf_event_nmi_handler() checks guest_lvtpc_loaded to skip handling NMI=
-s
-> > and unmasking LVTPC on Intel (as it is automasked by hardware on PMI).
-> > However, when loading the guest LVTPC, perf_load_guest_lvtpc() updates
-> > APIC_LVTPC before setting guest_lvtpc_loaded. If an NMI arrives in
-> > between, perf_event_nmi_handler() will observe !guest_lvtpc_loaded and
-> > proceed.
-> >
-> > On Intel, the NMI handler will unconditionally write APIC_LVTPC to
+>Introduce a generic feature header (struct kho_ser_hdr) for serialized
+>binary structures in include/linux/kho/abi/feature.h. Each subsystem
+>groups the fields of its serialized structure under feature indices,
+>starting with index 0 for base fields. When a subsystem adds a new
+>capability, it appends new fields to the end of its payload structure
+>under a new feature index. Retired fields are kept in place so existing
+>field offsets never shift; if the type or format of a field needs to
+>change, the existing field and feature are kept intact until retired and
+>a new feature index with an appended field of the new type is added.
+>Only when a change requires a complete break in the serialized layout or
+>semantics that feature flags cannot handle, a new handler or format can
+>be introduced with an incremented version number.
 >
-> Unconditionally writing APIC_LVTCP is fine.  The issue is specifically th=
-at
-> it does a straight write, not a read-modify-write operation.  That's kind=
-a
-> sorta mentioned below, but it really should be the focus of the changelog=
-.
+>Each feature belongs to either a required feature space or an optional
+>feature space. Both spaces are numbered independently starting from 0.
+>In the serialized header, required features occupy the first nr_required
+>bits, followed immediately by nr_optional bits for optional features:
+>
+>  struct kho_ser_hdr {
+>          __u32 size;
+>          __u16 nr_required;
+>          __u16 nr_optional;
+>          __aligned_u64 flags[];
+>  };
+>
+>A set bit indicates that the feature is present in the payload. The
+>truth table for deserialization:
+>
+>  Source bit       Target            Action
+>  Not set          -                 Accept: feature absent
+>  Optional set     unknown or known  Accept: ignore or use the data
 
-Ack, will clarify in the next version.
+A real world example would be really helpful to understand this. What
+does optional mean here? If the bit is unknown to the next kernel, how
+does it decided to ignore it.
 
->
-> > unmask PMIs, overwriting it to APIC_DM_NMI and clobbering the guest PMI
-> > vector. The first guest PMI is delivered as an unknown host NMI (which
-> > results in a panic if unknown_nmi_panic/panic_on_unrecovered_nmi is
-> > set). Subsequent guest PMIs will be completely lost because
-> > perf_event_nmi_handler() will observe guest_lvtpc_loaded and bail
-> > without unmasking LVTPC. Recovery only happens when
-> > perf_put_guest_lvtpc() restores unmasked host NMIs in APIC_LVTPC.
-> >
-> > Set guest_lvtpc_loaded before writing APIC_LVTPC in
-> > perf_load_guest_lvtpc() to prevent a racing NMI from clobbering LVTPC.
-> > The current ordering of perf_put_guest_lvtpc() is correct,
-> > guest_lvtpc_loaded should be cleared before writing APIC_LVTPC to ensur=
-e
-> > that NMIs immediately start unmasking APIC_LVTPC as needed.  Document i=
-t
-> > as such.
-> >
-> > Fixes: 560ac136f25d ("perf/x86/core: Add APIs to switch to/from mediate=
-d PMI vector (for KVM)")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
-> > ---
-> >  arch/x86/events/core.c | 13 ++++++++++++-
-> >  1 file changed, 12 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
-> > index 4e344fb1ae3ed..c6608ada06ebd 100644
-> > --- a/arch/x86/events/core.c
-> > +++ b/arch/x86/events/core.c
-> > @@ -2224,15 +2224,26 @@ void perf_load_guest_lvtpc(u32 guest_lvtpc)
-> >  {
-> >       u32 masked =3D guest_lvtpc & APIC_LVT_MASKED;
-> >
-> > +     /*
-> > +      * Set guest_lvtpc_loaded before writing APIC_LVTPC, otherwise an=
- NMI
-> > +      * arriving in between will unconditionally write APIC_DM_NMI to
-> > +      * APIC_LVTPC on Intel, clobbering the guest's mediated PMI vecto=
-r.
-> > +      */
-> > +     this_cpu_write(guest_lvtpc_loaded, true);
-> > +     barrier();
->
-> I doubt the barrier() is necessary, though it doesn't harm anything eithe=
-r.  WRMSR
-> (for x2APIC) and MMIO accesses (xAPIC) are both volatile asm().
-
-I was on the fence, so I thought I'd include it and see what others
-think. I am fine either way.
-
->
-> >       apic_write(APIC_LVTPC,
-> >                  APIC_DM_FIXED | PERF_GUEST_MEDIATED_PMI_VECTOR | maske=
-d);
-> > -     this_cpu_write(guest_lvtpc_loaded, true);
-> >  }
-> >  EXPORT_SYMBOL_FOR_KVM(perf_load_guest_lvtpc);
+Thanks,
+Sami
