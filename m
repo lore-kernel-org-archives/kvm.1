@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796234192;
-	b=hJOmJZo9jqvvJe9DZcLy6ehBoAj0rsLnx1oNVyGossQ6q5UCQ6GTpTS9a++GWNXWaGr+
-	 uqfnMvLsEu301aNvhvsH1Ioegq+EMXHl+NEsxhjtzMau6jN0EdUuWXvDKRtqIyvJiF8Cf
-	 +hPVBYvjKQUwgsd7LaDyZtHieF2gMSIfq3k3YDu/gdOyvtDmBGq3fF1MfpMaahFGFFCtL
-	 XKjvGPYe0cOj88b74x+YquB9EwQikLu2aa6WEa2tNur7rPW6g8VKzyoPE+vjd6xIPXgp1
-	 fv5GhWE3xiEvLxnfVgOsQ9O2ivScDMXs70Rk/oIo5VLJf4yDPm1sZzexOU8S/W1faiw==
+	t=1796234256;
+	b=RVQTj4QGBooNwH0Yt8xwx9wTzQUCGFQMQYxp5QthoGaENI7m9Ti6MabFxVI3XOhEg/j4
+	 YAMonkVjzQqIMYkc2BipPkyb0E6VPusMHozSaANZP2+8ZqtWgPa+SMEQWkWXii3vDmXOb
+	 4EQTTsDFLXDGAB+5PgVjubVdhcTS3rrPJkdoPylqM4Mbyl3i/Ljr8R5ABgBTNfPL34+et
+	 5lv2SGLsid/KJZ0NnRu6c32QqAG2SvDUngDpWNmVZgKYlFpb1q6VDBhKwZb7rVViuR2Wr
+	 tpIpYk8mVwL2r9VGqVeXsQ4stVoC+azdtTLpKUUfAA0YxtvCiX1PNL7RtOLGNGohqhw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234256;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
 	 To:Cc:References:From:Content-Language:In-Reply-To:Content-Type:
@@ -28,88 +28,88 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info;
-	bh=ec/4Fyd2xYudPubzD4tI6GsOqKys3DSIs9/+QS7fpsw=;
-	b=Y+bT7JNlitTyrFfzaVSxuOmbfm2GpjqP/0blrXdUqy2PyZ3Et5zuMfxOj+1OJKWCo144
-	 DPTPwjbqRD/BX6b2XZDEseOOFtC++j6Bcws6meCqxrxQo2/ts6XKoq64DYTOxtSDLy4y2
-	 93jQlFl0bMe4/xbZMm2eC7lCoAUBmr5jAq45cxvOi5VWXgqUWXoCoiAuFYy5H8yPyR3Z6
-	 Rt9SAN5HnVs/yFgnpQr/MzajF3SfjDnZ8Y9lrz5wv/yXruTDrQg+MUFBJ/vrONqJXkhcs
-	 c8pPRRCL7TKEL7ieksBqGcSl3z7wPWUfYLBugYjJS+5f8OLxsb7eSFLrrsvBLieGyZA==
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis;
+	bh=rlN4Vw0F2VxV30v8J+3R0t06ZWMLxAwye/pI/4MLlRg=;
+	b=jMdJxOkro1Z9XYJpbdFgGhAfAnNBvoiAS5JD2u/vXrQtJKvOPLIsiaTrpGdOtUWroVjG
+	 tWWLSdA1Y7fiR0B+VW5R6tJc+zTpRZpJmBkHRA3dinL2PQQkErXMfiMPXSNt5T7m11ZI4
+	 7WnueTzoooKwxJGZVQ10ocdE1S8YZDv0OuuCprjEt8qh0FCkB/dVVJLPwNmqvtRxtGjeq
+	 xvrlJcmvxwZ69FBax7G8PWT8rTxak+jtet8fcmYmiJ+i4+OtuhuzQBvMFLoOZJCj1dx2t
+	 krOVhG7OF1lPXru5po/F4DIsQOf9yxho+VYpsXSZTLokAcVBwqjgHiUv+iBgadusKbA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oracle.com;
 	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=vlXxcPNF;
-	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=CIZwJQpA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
-Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=2cWUwnH2;
+	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=Bqo8XJrR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
+Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4602B606A322;
-	Wed,  2 Dec 2026 17:56:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4602B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB56A606A322;
+	Wed,  2 Dec 2026 17:57:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB56A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=vlXxcPNF;
-	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=CIZwJQpA
-Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2EtfL74174371;
-	Wed, 2 Dec 2026 17:56:08 GMT
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=2cWUwnH2;
+	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=Bqo8XJrR
+Received: from pps.filterd (m0246631.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2EtdsW3602923;
+	Wed, 2 Dec 2026 17:57:19 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	corp-2026-11-19; bh=ec/4Fyd2xYudPubzD4tI6GsOqKys3DSIs9/+QS7fpsw=; b=
-	vlXxcPNFhXO4Xa8v8daU1h9xGBV42nPPur1rxE2nchTGYa9q1by+yfmIqsQE3l4O
-	pDGidXWPg9/Jx38s1T8xtrnQTPfpgSqAXQIQYlekrf+jKrGzqX5yu/1sLUcPpecU
-	aybLpk3+Yq64EbVwmKlEaBOPDsYmTq3l1GeeFdZM9ATrGk7smFFP6fijDwSaE1hJ
-	KTVU46K3PLBjiSCDbvagTfap9nxX3tgFbmsbbf/VRpPVY6/5bldAnw3qxLIAJJ2U
-	nS+M5a9mdytFQj5k7sS50Kucq7ePEGJeprW3u0gGIogO46waL+eOp4z0m5/S3/zM
-	PWVeAFNhVChiIdSO0AHnqw==
-Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4ja82n9cse-1
+	corp-2026-11-19; bh=rlN4Vw0F2VxV30v8J+3R0t06ZWMLxAwye/pI/4MLlRg=; b=
+	2cWUwnH2fZ0v76R5gr43PmmQaDxcfCwUfBtPqhh5sM/cwS4u3FcF5LrekJ9ee4LQ
+	/0oBWbLd4FWklu+YGuUHjHAv0Jo1UtVaZ1eRETD5QJDgYb8zxZbo9/Tf6VzqmEGR
+	dVephzDzI75f12+v6aBFilssvNoFXc7/RBl4nGGOP0yAQjtbqWwBE4CFxk8kuyPt
+	aojk3fCnJvtb6riy5O+2NKhr2dezzpl4JUdopGcPkFi7odEwaUoXx07CvPDYLKCa
+	vqR5QPaajLQz14lDDvinvVMZgVcl4EpBgf+TSW8/G7o60oy2EZBvaWGWktIdkcPG
+	uESbXTYKqzRRirvgjqB64w==
+Received: from iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (iadpaimrmta02.appoci.oracle.com [147.154.18.20])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4ja82ehbhs-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
-	Wed, 02 Dec 2026 17:56:08 +0000 (GMT)
-Received: from pps.filterd (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
-	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2HY0sr1222723;
-	Wed, 2 Dec 2026 17:56:07 GMT
-Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11011010.outbound.protection.outlook.com [40.93.194.10])
-	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id 4japt9bsjt-1
+	Wed, 02 Dec 2026 17:57:19 +0000 (GMT)
+Received: from pps.filterd (iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+	by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2HXsMH1971527;
+	Wed, 2 Dec 2026 17:57:18 GMT
+Received: from bl2pr02cu003.outbound.protection.outlook.com (mail-eastusazon11011011.outbound.protection.outlook.com [52.101.52.11])
+	by iadpaimrmta02.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id 4jaqckt673-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
-	Wed, 02 Dec 2026 17:56:07 +0000 (GMT)
+	Wed, 02 Dec 2026 17:57:18 +0000 (GMT)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MwQ0HOuYScgoPPNYCLVcj7vLpR17ytKVmIlWoaw4MavufJpR5ZJ7V6IMksc+N/A0/CnGqBKcG5f5ltwbhgJJ8iiFfGBuLt5NkI/DZnYw0GqDh4Oj1uARgMzLKBwjeXYYt6x19XyFs6VW5WS2MpQmEllCol0ZNI+WGoC7kfynZn8HreM8+slYWf/lvyZnPfqPHw5y8i2a+ozcCx2dkIrlMnCQojEshEDp7pX/a7FVOCx1MZysY4H1DftCFhEinFJCQp3AGIR3AtYbw3Jfzra0cvu/LIO7/KJK9wdGWYN3SniyXcQ0Pz1r/ukoHThOUSeHbv/8YrhawoOuUaJNYqJzSA==
+ b=LIa41fSZd5ZR7ga0LK6hPYj6Ql59lbV+Pw4/7LF10xlk6iIEyDTc7XCVUY4SjdWQpjOkOONTsJjmSIQrOYAsDH3fVVDTSOOi8EpBvVACnGIb4AQvnU8YjyuuN5iH5zHLvtrOTFsUw8SaaXKz3Yyl6h14IFyOxSUbflmVoUbpmVCazuebNnVatrrh1GZWj6YnjVQcgqn7943YjPmiHNS+/vqZI9c2tFU+Zo0LfjJKAE/5UE3ciSHf56svjQuZHS+LkKjrbuFPl+MauoA+fS7dNWQcuVzDx6RCJXCJ5GfGxslc9izdY+ww8xBol/0pB7l3g+K6F1QSqvSkh8pnA8EPug==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ec/4Fyd2xYudPubzD4tI6GsOqKys3DSIs9/+QS7fpsw=;
- b=wJAfnvhem3K6Q9+TuJ2GMZBtvAjRPMUXKEqS1elnYHn3NwgOYSN5aA+tiiHWyclyvt/8THuTtvEf0YkqgDjLDZtaoZTyXqtPkvJgWfIThFB2vkh1p1LxNhakRGS0K3c4lb/oopIlc5iPf3lUlMP5gVTc8/k9nTtbeKa1MPZv6Ecsi0f+yx2jhRQCJVpOsdtnw5syotyP+C6V3RLwrjt1ViPqknAUxfL1vHH3bMB6DkD3o7c0+U9Wzm8LQxlziVUJuaBnhibzKg/v5vac/AO6akQKNMBZInPixYM4gu0DnyXi+17vzty+Ikq6HbzhL7ZkLaXeZvAskjKnZn0sTx2FmQ==
+ bh=rlN4Vw0F2VxV30v8J+3R0t06ZWMLxAwye/pI/4MLlRg=;
+ b=PNxi+XCdEGwDdmY9AnHq6QQ1fggv7Kd2vBVXF/JIsaLbyItFfiTULYpnJ9B4GafE4P9FrUjWdB1DotbdXvpPt75scmMWK4gOznut3s3mYeBMtXIXd555K6B3+Chs3+wj7louDyL8E7DHGCZ6Cc4gwSCEBKC8gkpsd2QyeDzpSyN+0oaLm5eiPENFQai6dSmB/hhRo+ZfDEnjF0FMuTfZCo+bQJbp4NplAZ/0eN55o0F5B0Q5jLoaieypYnpJMpDxqfxz5Br7XykScN4t5tZjrl8AzLkD7kSLgNi4YBC76rVKQ0LchY2L0n8pDGQ8je6TYLNoxKGR9jM0YAuSHBH9iw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
  dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ec/4Fyd2xYudPubzD4tI6GsOqKys3DSIs9/+QS7fpsw=;
- b=CIZwJQpA92w1mfLKQ1P66CnTJM+8mctQMRqcf2yTU0jJovg6jfqqK59xrBzYhTR9AMW17C0UKhoIxlabrEvB3m0miXv6gIuMCpwkWVlps+aanpPT+vMad5pUXlESckgzjYXQz1i4pv4XHDGnsBMPZZpUtrNVvzeuqu1rMOXFfjk=
+ bh=rlN4Vw0F2VxV30v8J+3R0t06ZWMLxAwye/pI/4MLlRg=;
+ b=Bqo8XJrRxaebeq8MbFNQuV4SiDnx4qMnNQ0AnB1x2mDVifqejDCAIpZJ0ij0hwRZf2dgY7sFjp7Y2jtQwCdTNuUNNhkycmSJGRAfONzFDB3FI6SNgeESORYvMaOvAOfpZlykaHslBGtYtguAP1zPMksDCaKDyCyBkB0VqB/+j2w=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oracle.com;
 Received: from BLAPR10MB5380.namprd10.prod.outlook.com (2603:10b6:208:333::14)
- by PH3PPF860E415BA.namprd10.prod.outlook.com (2603:10b6:518:1::7b3) with
+ by DS0PR10MB6752.namprd10.prod.outlook.com (2603:10b6:8:13a::19) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
- 2026 17:55:54 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 17:57:16 +0000
 Received: from BLAPR10MB5380.namprd10.prod.outlook.com
  ([fe80::a93f:a5f1:22ab:bd68]) by BLAPR10MB5380.namprd10.prod.outlook.com
  ([fe80::a93f:a5f1:22ab:bd68%5]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 17:55:52 +0000
-Message-ID: <d3c06156-2eee-4151-b73b-08aa3f3940e4@oracle.com>
-Date: Wed, 2 Dec 2026 17:55:49 +0000
+ 17:57:15 +0000
+Message-ID: <10bdd527-10b0-47c8-be72-fdf8ec78d99d@oracle.com>
+Date: Wed, 2 Dec 2026 17:57:12 +0000
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 6/7] KVM: selftests: Test SNP vCPU state and direct
- VMSA launch
+Subject: Re: [PATCH v4 7/7] KVM: selftests: Test the SNP APIC-ID-list GHCB
+ request
 To: =?UTF-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>,
         Paolo Bonzini <pbonzini@redhat.com>,
         Sean Christopherson <seanjc@google.com>
@@ -124,14 +124,14 @@ Cc: Michael Roth <michael.roth@amd.com>,
         linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
         coconut-svsm@lists.linux.dev, liam.merwick@oracle.com
 References: <20261201094525.1240736-1-joro@8bytes.org>
- <20261201094525.1240736-7-joro@8bytes.org>
+ <20261201094525.1240736-8-joro@8bytes.org>
 From: Liam Merwick <liam.merwick@oracle.com>
 Content-Language: en-GB
-In-Reply-To: <20261201094525.1240736-7-joro@8bytes.org>
+In-Reply-To: <20261201094525.1240736-8-joro@8bytes.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: LO4P265CA0301.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:391::19) To BLAPR10MB5380.namprd10.prod.outlook.com
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: LO4P265CA0300.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:391::10) To BLAPR10MB5380.namprd10.prod.outlook.com
  (2603:10b6:208:333::14)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -143,119 +143,125 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BLAPR10MB5380:EE_|PH3PPF860E415BA:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1fa56971-4de4-4094-17f4-08df509d81a5
+X-MS-TrafficTypeDiagnostic: BLAPR10MB5380:EE_|DS0PR10MB6752:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1baee4f1-ea22-42a7-272f-08df509db338
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|366016|23010399003|376014|4143699003|6133799003|261009223027099003|18002099003|22082099003|3023799007|10067099003|56012099006|261022075727099003|261102123227099003|261026140227099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|261022105027099003;
+	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|10067099003|261021121427099003|4143699003|261021123027099003|56012099006|261009223027099003|5023799004|261022075727099003|261102123227099003|261022105027099003|261026140227099003|261028144727099003|22082099003|18002099003|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	mcYkyfPrgLD5ISCCnvKPKLbjvCySZ74xxeMMY4uH19wE4YHEs/BM7/QOzWNYWLo73Frtyl3gzetyxNhoGvxUuy8EcRaMTZURdadMd5Ajkcl44McshTO6cyN1uPtofmqnpT/Fq3B06n3WLpOeq9vat3g54cfwLXtNvivRXc1ahvRoee0Pcp6eODAnhYn3umQFUaVgsnIRivnTj4cBVcYCy1tDClXAkwxPVf674SoNuTABciVk1otJe8yeJKwaCk6BEi1z0ZH7/qgpEA87++9oqLMRuLAAREMrFcqHpLEcayvLpmIKy3fQk/n2aZgHr1oM1HPyNx5Ejl5YhRXGvTNUp2BZbjOA57Y+RA0+b6A6XsDrFaYcyx+YSR/Ruv0KQT/2OM8tU9tvpnGLJkNhNkUYKdOiLELUn1gVhMYPa1bsVWKmOf7sRe2whYGSLv3ONqa/cEM5gvXUN3NPZ9Oc6JQE1XjTMB1UJxc6ZReqO3421QWtmoVGT9Cn9kcd5oGgw3EJ9OHcOmQUr00pRS54pGO04loTsScTRpW+ikgRMU4iEUpBcYgy7tXGj8Cjzqw9tZtcvu0fkLjkgYt+mr6TgVUF77DiuEOx+uXQkzAuhWww3K+UG2Q735b+aeu79g01Wcb0ZTMtD9Wk/a+1CLSjmo7zbRHF93aHxVOTgDg0DgRyqdE=
+	0+DQ0rTIeWpvKnR+1V1JJT8FjhoPN6n1tdyLiX8f0LzcbNRVzveEquHWqcVQpUuiuQaz6CrtBCe4iMjOYfPfrQQe1v9Xo60cXq4GWuFYC5RS3RfeAnLSzPZk1PM+hBsEKziIeoFI3qQDpxLB4jrYSf4t/oNlJ/mvQkTdGIQTb+o/gR/0b9y/aMKDph8mJs63RUMsj7kVTksXOJI3rULgYVY6Y7ujuqZj8ggmdaxX2IFoGcy/UT19zPSohQkFhRYBlrGC69XJXJEK4mIcTEfgWM9Oib2isiMKozgU9dyPO+nes4hGvl1aPaeL872x21VTxTqLs0wCpQlQ75FcRUQUX/2nmQvyknKAiQ72I3Y99u+FDndSkllfE3UPA2jqtZDSNhM8cHAQwQldisTJeC0CeCdfk0uqZ6G05Utyb+/4+S7mvqYsKmpT0WgSyVYIqlmOb2C023I5SvtOmnMhs5ExSdZ9bceRzb5xOMY6FEz6TyCCQCMg6wcnw8roC4/2kN01u/7akVsiwpQqN8AbqS9+NMZ6hq0lLYpRH/9UA36SPmfzZkcFo47NItgHxyjxpsT2jzuOs8HXF8HokzCFVSSSApwRMNR96lh4318hU7Y9EDOp3hehOr756eLSosrpzgGM6VDFlJyJYnm1JOU2jdWzrATeR6DvzdwXgUUjUfg7Z0U=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BLAPR10MB5380.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(366016)(23010399003)(376014)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261022075727099003)(261102123227099003)(261026140227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022105027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BLAPR10MB5380.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(10067099003)(261021121427099003)(4143699003)(261021123027099003)(56012099006)(261009223027099003)(5023799004)(261022075727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261028144727099003)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RklrU1RTclVZeTBoR09jK3JxdkEyK3Nta1k0c3ZUeng1ZGNIY0J6VXlHSW5G?=
- =?utf-8?B?YVFYemdUNjBnZkhQeXBweUtoWVVmS2ViU2k3QWRTdUFhL3k0K3MrZE1xb1Zm?=
- =?utf-8?B?bUpDQkYwdm11cXF2ZFRwOUVuMjhTVVZ0S2RBa3JSWThNOWp1U2RGdTRQcGFW?=
- =?utf-8?B?R240b0FXcnNNYnRGNzdrZFF3S0NsKzE0QTdwUnVQZGQrR1VLMFJqWUZrek9M?=
- =?utf-8?B?U3dpWTJXNkNSTkZaT0pzbkZQTHNpVklUMFg5YnNoNmYrekVaaDlmMmo1SlVu?=
- =?utf-8?B?UXJrV1RHakJNa0FLWGtvaTZHR0sxcFFiZVp3WnMzb0o4c0lRK0VVT29vM3pI?=
- =?utf-8?B?eWREUnM2cGJRak1XZ3NlTkVTT28wRk1BSnpKWmhOZ3ZEUHQvK01INWtwMTdu?=
- =?utf-8?B?U1M3bVZyMGk2R0RJUnNGWFp4b0Q3bCs2VklDcjBoa3I4NXlGdlg0ZGlWWnc3?=
- =?utf-8?B?NERQNEtSRWhHQUNRUWlDQ1VIbVZiZ3Q3TysvRWMvU1JKNGh4ZkhvY2d5eHlR?=
- =?utf-8?B?ZzRsSFVyNVJKaE9JNXg3a0hIcDhMM0ZEbjMwT1JhTnUwcnBiYk4zc0paMGd1?=
- =?utf-8?B?aTIvWHgrakQzQ3hORFRsK0RKcENQVE1wZVFmWmM0Zkd5eDlIQ0hsNzZwaDBz?=
- =?utf-8?B?dkhONDFvNEJxUkVKTTZNNS9tQmJUZkVIMnlZT0tjam9mZVh6R0dZWm9GdmxH?=
- =?utf-8?B?QXM4QjZYY2twNjBxcituRDNZVkZmeE50OFpnSjJNL3pycFYyMVF0WjQxZHo2?=
- =?utf-8?B?K2dHRUcxTTlkNmlaV3VQVnZkUklBZzlkWVh6R1l0UDJJNHRmRG1ySjEydWNE?=
- =?utf-8?B?SXNmODVBNklpTjVDVnd5MDRWZ2dkRWZyUm85RysrQ1ZhL3FvR0VKUUFnUEEx?=
- =?utf-8?B?WFlIL1dDeU90OTdKcW94Tm8wZk5wbzVpcU93dVhrTG0ySjVFYmdROW93elJo?=
- =?utf-8?B?MENNczNpOUJUN0ZEU0tzZmhHM3dwTnI5Q0ZJMTNjMnhHd2p4V0tjb2dRT2Fr?=
- =?utf-8?B?cTV3Z3R1Qi82Wm03OGRYbThXVDVMbHNZRUpyeGRVZ21Gd1pMbEJPbWhJNmly?=
- =?utf-8?B?bGtnYitSdU82N1VxYm9DWFZsczZ5Z0FCc1huRE1aQjF4OU1pZEwyUjJyNFR4?=
- =?utf-8?B?YzFPSnJwVnRrOTFrVEZaQldaNmZ6dklQd0duY1F2N0g0anpyejZIaDhMMnNK?=
- =?utf-8?B?TkFOY1NnNE00NVErUEc0WEpKV081SHp4ckh3UUZIQ3pPYjBCNHpkWGJKWU9J?=
- =?utf-8?B?RnBOMENPK1J2S253eU1DMmpmUTV0bVBzUis4QkRrd3NjOTN0MlNtbFBvdkFs?=
- =?utf-8?B?YW9uSTVONmcrWTNzNHNla3FoSVRCVk9scnhhL084UXl0MlN5RFJMbXkxalMv?=
- =?utf-8?B?aDdnYlVsRDVOdVlUQzBYVGJBbkw1RXFZTnlxbFRhdzRJZDArTXRhZGQ5ZDVa?=
- =?utf-8?B?N1g1L2ZoK0Z4NGpIUTFweVZERHd6Y3l4SDBlcGdHM2ZFUk5uYjJnTFFSMXJT?=
- =?utf-8?B?cXRQS25ORzYzUGZiRFhuTlQxVStSMHJRL2NuNTdLSCtnUmJhRzRBNUNYbko3?=
- =?utf-8?B?MmFTRzJLbmFNMnpuR2VoYUtQVWJlUE1iUVVmVFNOWHNzbEVJSmRvbEMxa1p5?=
- =?utf-8?B?U2lIZTljdGVYZ3JBUll0ZTE5eVZtWkx4K3JuM0IxODVHbnZXQnIzOFBISm14?=
- =?utf-8?B?YVdpVDR2Y0NFN25UTktyUWJUM0ZTWnRTV3ZzYk9ZaU4ydG9GWVgrWEZUc1E5?=
- =?utf-8?B?NjJkK3R6VEtKdm95UkdiSW5MV2pwblFyYXV5WjBIdWpCSTlUQ1N4bVg4aXV5?=
- =?utf-8?B?Y0JUeEZyZ2ZFcUtOQU9wYk9tYmljblBVQVUrVllKMFpLS2thVmlPdEdnWnAw?=
- =?utf-8?B?WVZhVjl4YUErZ0ZrekRpbmowSkxWMnRIeHhla0RaZ1NrZncxRi9KLzRsU2VR?=
- =?utf-8?B?ajJPcmxiK2hEK2VvSTN6Z281RE9tRzZCejJ0TmVvQTVXSGFYV2l2QkVCSUs4?=
- =?utf-8?B?SXB6clRGeHNxNCt5ckxuWklJcEdhejduTFNFT3FrVzd2dllSci8reFRic2dD?=
- =?utf-8?B?Yi9ndE95QjdhbnVMdGtkb0VxMTAxcjFNck5FMWVtS0p1SUtJaUg2amxqcjNX?=
- =?utf-8?B?bXArVUVJYjUyN3hWMm9hRFdUak1SOFV4Nnd0UkRSMGYycmlKOVlkeGx3V0pi?=
- =?utf-8?B?N2t4TVc5a2plRFlPOTBCMVNUVFJTS0hqTFZvSTdRVmhNTVFpaWIyNmRPVVdz?=
- =?utf-8?B?bFJ6aFJvb09CRjBaRGhGWFRQTEp6ODIrSDFzTzloeDludjZXMTJWclNjU2c4?=
- =?utf-8?B?b200S21LbElPSmZ2b1BzK1NrNTl0a2VJRWg0K0ZDaEpVcTRKWGxCZz09?=
+	=?utf-8?B?Wk1sMXArZDFQaC9UU0krTStEdlM3TzhhVW5MNFArRVBCK2k4NlhNTjIvM3NY?=
+ =?utf-8?B?dGhCTDlSMUh1REg1OVhNNDl5YmtOc1V0TkNGOFI0WThXOVp1Nlo5MDA2d055?=
+ =?utf-8?B?STY1Y3FRcW5ab09Ic3RkcSs4ZW15dlNWb2FrQVFwTVdaNVM4c3FvaCtMOGx1?=
+ =?utf-8?B?MGdsalZWbWZKaUF0bDFha3U0NnFaTEg5VnEvOFA4anMxVHZEMy81RmRVNU01?=
+ =?utf-8?B?QW5ZV25yTklVRXJ2WFBaSlVrQjU3eEFuZTNiay8xM2ErYlV2UFZXbWdNS2to?=
+ =?utf-8?B?b3JISTg4M0lOQUk3WkdKaVZ1R3JsOGk1cjI4eGVEVFpLL2hOVEJLOWtXQlJq?=
+ =?utf-8?B?Ky9mUUViT3FBMDZnTmx6Q0doV1RoTXVWMU1IMkpkRHVlVnJic0pDQkY2NmMz?=
+ =?utf-8?B?MzFTREdaTjIzMHBpS285aWRnZW11SWRvdnNxVEcvUUdpQXlqUzlTZWlISUVN?=
+ =?utf-8?B?VUhiZHBiSGhlMU55Tzdnb2dHNXBNQ3VyOG90cjg4RmFXL0VSWmtTWnA5RDJn?=
+ =?utf-8?B?RTJQUUdzZTU4UEJadDcvTFNtZk03VDhXTDZiQS9uZDRjTGlaSFdONHN6M3V2?=
+ =?utf-8?B?ejQyb2FnaU1LUGIyRFE1YmQ1TTFOQ2lRZ0xuVk5RYnQvdGJPQjJhRFJ0UnV5?=
+ =?utf-8?B?ekxnWWwrandtaTdlVWkzbnZuREFsL2E3SS9GdTdvL0h0TjAyQ3BTbXVQc3ZW?=
+ =?utf-8?B?QzlKYUF1bEFIMlQrUlJQaURibVZES29Vcms2cUxwZGYwWDVPTkV6ZVY3cmdz?=
+ =?utf-8?B?Qk1sTDVGeWlkS3RqTjFudFZwbUsvKzJYQlBzNEkrQTVJUjc0bTRjakM0bnNK?=
+ =?utf-8?B?bVJ2Rk9qaTZNc2k3RDBqWENRcENvSVJmN2NJWHR2ajZEZ2JlblFSRUdzaVdW?=
+ =?utf-8?B?dkdCa2ZVb3hyV0F2SS83Vk85Yzk5YUtDUUVTVHAzUUxyYll3RU1GYllsWmVY?=
+ =?utf-8?B?NWVNNlZDenRkczFxaDQ0UkF1NXhJbWF3NUlhREM1MTExRVQzWHNIdHFubHZh?=
+ =?utf-8?B?Yk42dVVzOFhkTXdOYWRkM2txdWQyN280Tjh1eHpKZEZDM2srU3RRSGVWM0Np?=
+ =?utf-8?B?eW9MdTFkVnRrTEZGYkpOTUx1V0tXb2IxWWVDbmlOZ0NsVjF6VTI5SzEzWG5l?=
+ =?utf-8?B?VUw0UGdqTE5USGE1MUNDampXOGlnTlpuTFRESE45aXZ5TWhaSENFcERQY3Vi?=
+ =?utf-8?B?RE5JRnVZUFR3cnE5N1hYUkhERW80ZkNuZFFwSGlLd1A3VE9tSk91bVJ6RC9I?=
+ =?utf-8?B?ci9yY09wWSsrNEcvQ0VCMHJzTnFsd1ZRNnhwcS9Pc2k1VWdqY3c4ZThTZ2FC?=
+ =?utf-8?B?cnprVThiQi83RVNUbXJtNndPTlNFd3oxbkd6WG02bXZiU3dZcjFjRThhN1B1?=
+ =?utf-8?B?ZHF0eEwyTHhuRVFnNXNPZmZiUFdaQzRScFo5M1R4RW42Vk5qR3dBQ2kxRXZE?=
+ =?utf-8?B?V0dyNmxNYWQ2MVU4VHhKQmlkWnNEUUhDelZyWkZGQjROOGF6NzB4RVpCSzEz?=
+ =?utf-8?B?czhnWjMvNlRCQ2ZLVlo4OXRPQ0VlVzZpaW0yaEpZeXVtakdhUkQ5UG5RYU9j?=
+ =?utf-8?B?UjR3MVZ3S2pxTXlXUGxjTUh5LzdXTHlnTEt4UFVBMjFLZzhxM1ArV08xaVNS?=
+ =?utf-8?B?Z2dqQzJhamlwMmZQWlN3eVlsVHhMNkNkZzR2SXRQZWFtdndLZ2hyN1luKzcv?=
+ =?utf-8?B?K1VaWkRoZGlydlZLL3RHUitxUlBKeHRvbm9RWE5WQnlRdm9PV1JIbXlJdXBu?=
+ =?utf-8?B?NXFqWGdpRHoyVVZJRFlsbTdQV05Va0szbzdrc1M2V0w0MHVaZVFhWUlJY1pI?=
+ =?utf-8?B?OXAvOW43Znl5QUEyd29TRTBZbDRPSFpWUUlDQnYrTVE3ck1RQStYdThNaS9D?=
+ =?utf-8?B?NU45NFdjTnRWYkJlSnJOT0RNZEx0c2pjbk1senJEWnZFcUNIUDBrbUdLU2NR?=
+ =?utf-8?B?UVBabDMzekxiTzBNVmxqVUdZL21qQ3BhbWNQWHQ5Z3pXOWNDeGRTbEhOZ2w5?=
+ =?utf-8?B?WE9MS05obkx2cE05cFlwSnVjbmZZVyt2VE02U2M3bnppOU9ON0JPZVMwaGIy?=
+ =?utf-8?B?OXoxM3BEdjlpSnBrbDRhK1FNcjkzdVgwWTNtYmRXQUN6WU5mREtvQWxseGZm?=
+ =?utf-8?B?ZE5XWmdraGlmL2tlOFhIU1VmTkhJZksyazFEMndoN3lyeUFXZDRsek9IK3Fr?=
+ =?utf-8?B?MkIwMEtlTkVNVFZlQXdVay9pcmNmdUlFWjYybFZNTnl4dWJnUDZkL1BJZy9B?=
+ =?utf-8?B?bzNueWp4WGpmN3NyeXRadFhkd1lEOVpMdnV2L0RjUXUzS2dDc2JIcjVWWEpx?=
+ =?utf-8?B?a2NMZFp5VzMraTAwdjgwWEdtcFliNkFFSzkwRStHTjRHbFh2allpUT09?=
 X-Exchange-RoutingPolicyChecked:
-	cR9zie+kmXT7UHdhHAE3TlazyJ9XIC0c71zv/+MRB9J6Xwb4+jzWJvTh0x7j7dVIcz9MICNr21RBqJ0OClZ3TrnmJAnVl8pyyl0/niA6g3Djhcbq0Zx2AvdxI1L0bjojvrCBoQ6Xh/QYH3ACl+p6NkzBaoy1Mkkt9SyiMdFtOP7fINBOQUpWJ6E3ePvsUuMwqBg5B7QpLVkTXIvjH8Uv0naGq+fYzw7V55pBWWObOEXWEtyaWDYR03vH9IgdvLFxCl1LkPKFZi/WwQiRVgqjNs4P0w0TlmCX8F1875QSZC4X39sa1CpEwgv2gha65f3KP+hZKswMvy0LTwg7/IZDvA==
+	NtVLDfKAAcQiSGapiRuDxI8kTrp/QK6zkrmk8AxkOprkFI0KOOOjMqjrjnJwRzGXwJs0AS92Tj8bV8nn1ZoKdgt+VD/fcBhtd3skYTrOPwPOQCsh10+MUSCZQkAu7biKD3sNQksrqSIOgFHqsgmlsI/xwOhqcGmh8JbrnVEwPYcK88JOH6qgDWixhIunrGXiPsG4Wih2e0D5qlnRrI0a61DnAKywGQkot0393UOEKqbc4IB+GMy175UPdsD2qK+alM4Y00wj5c54EBdG53w1yD4igPL4S8H38OVAID8ccznA2h1BAQv7Z2iaKi4bs4vaPbq4doX/B0bojVc5xqpO/Q==
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	nqys1bfjH+oaYLszLDAHgtqmyz2CUb95osqQjRL7sg5XiBb7iPqsSaSudOOdkw+PybF7u1cqcFOdriBDNSUJvgU1olnWGNXGPP1Hj8yISq+R/+LkHHkEktP6+pNXEYmqhp+aKugUbf2DnGC50PHvSbg4LnJynM5XDjFg5d2N2bonlglsZvVi0AWF+tGGG8tMdw0YEIU5SnErvENS/TuowSuZuqatu/jcIgvkRRKy48dalUftmX6ftAoNQplXRar0Dy8X/nSgKrLlrpa6luB1/BH0fJBHVrd4jBWco0UNnTC+gXMxPXDPVaIRpEGLesF0flDwhR7lqGzwqkqDhunZEX6wb1qR71v7kMxFJcd0p/1CNyDOSYUmmYl2/a9T5UIzvoTcuTnwH5y9Bb0JsXrNhUq7+XaTMA42d6EFU03bNwX8q8aMPWDOZHSk37+Aq+tjVUL+DHZUZcFLiSTlq8XrUd+lwCP08W9CLLVY3f3PkJY80Img/ATQyudvGDPs0uK536YcjWpqo2zV67jExu6CwRsLJ+snecfdQDFZN40GlVPodUzYTn80dC/iB2qSyVvuVwE0HCfI8YK13RzevXMNAvnZMTX9EgTKHiwIH5EOn8E=
+	cixVGGgBPvXGhqDrBdPgUIzVqcIxJAaL27qpPOkEQ/LTlvZDjpxjz/abZWya3SaURVbgU9z57zyt2ik1FMwd2KSD9QHDzvS68qCgJvjzLw7bmGQXKBr6qN9w95FcZ6QQjw+KMRAmhLAK5EFp6AmjBl+/rMdgNl5gKos7mlQk1721QGRio1nLT+UkSPixxgXlBO4p0HTm8eFyCB+v7cn69lnpgTG+LZUgDSBGPrqbqdGiwolDojBp90p9dt/auqoEGXqd2O5WCTUM3WosNWQH30j6MZQ3W1K63VbS6yH0GnInzOn1wJj7vYBJppt+5ORqqg89qGWjLKGm7FOcsgGG7dmTFHfKQkNDfqZzDYTLtVLm9UMHgx2xPgrY3AdbuvpFSG2cEzNu5Wi94t3CEpQDDnuf1kbze3uMTnCkZ3kQrAt0EJUssr18Pfdq6sKpsH0GPdJ3UnJ790AqfgMiwCdcBbBMfUg5blsDvdHa7Qf6uujKcjS+hHPIcRqfWdY1Swqhq/hkP14N04OBRCGcxNci3+vVEtZVQUGYpBoCVYq5JnfkGImmW5DiuCzlpote28u5KhtEh9SQeQp19rgMlnHk7d5K3P1R9p5bRtg5JVmvJUc=
 X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1fa56971-4de4-4094-17f4-08df509d81a5
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1baee4f1-ea22-42a7-272f-08df509db338
 X-MS-Exchange-CrossTenant-AuthSource: BLAPR10MB5380.namprd10.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 17:55:52.7179
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 17:57:15.8805
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZM6GaZuBWirHRIJkGySzWVF2VVWbaZKXHABvnkgChxit8YICERnYm6YUQ2w4Dj/0lQmJviwW3R01i5Zl3xBqVQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3PPF860E415BA
+X-MS-Exchange-CrossTenant-UserPrincipalName: nvQPBYXHuYeSuhfmtyE9G1yfhy3xqlByzL8UspDW7zlpQhLiUliSpnOLTjvqeO1e0Vm7NuXQePI1SmO/tIG2ig==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR10MB6752
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_04,2026-12-02_05,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
- mlxlogscore=999 adultscore=0 spamscore=0 mlxscore=0 bulkscore=0
- malwarescore=0 lowpriorityscore=0 suspectscore=0 classifier=spam adjust=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ adultscore=0 malwarescore=0 phishscore=0 bulkscore=0 mlxscore=0
+ mlxlogscore=999 lowpriorityscore=0 suspectscore=0 classifier=spam adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020071
-X-Proofpoint-GUID: R6q7VjENQC-JKCnLChc8RAH6C0Im8xNh
-X-Proofpoint-ORIG-GUID: R6q7VjENQC-JKCnLChc8RAH6C0Im8xNh
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MSBTYWx0ZWRfXyv4H1kY+iD35
- 33zB34l+2aRcZKYryDZtPQD7Q51yWSyBQFDohzVhNwY6RRoXjQSlWu5xB/0DDUUDU1q4LJ6wCuj
- GRNdFYYfhVryADwN10oXoLM79K7qXQj7X4mh4HniA7kvHmTmLBs3/oNBoV89GmGM/lKyY0pEQl4
- ad2TboXQ1BhobCej5+lyAjhLdiJXenGH1X2biNpQ5qbLTChFRfWErFsK3QEvIN6VxFJIOhfRx7n
- 15AISiGOBnL0iUYI1vowcIxbO7e/ZLmFY4pHqFp2em8kujPPrCNlWEK2SeIfW+qTazzuw2tFdMh
- GyC7quB+nn64ZUhu504vN/95YzBG3h2iu81uAcbAiR5S4r2RW/1hNwuAMk3Ylqb/SMk1GdzLZJd
- OCl5tljqkqZI+VqoPIp/x52eHNEyPtph/+/2wGcKAnsx30s55sA6dW+329RtKyMKN3YHWVZcWFZ
- A2NGmo30HuuxOSEpQkqPAD+WULrIUs9o9rqGovbw=
-X-Authority-Analysis: v=2.4 cv=F/fC5ahN c=1 sm=1 tr=0 ts=6b105bb8 b=1 cx=c_pps
- a=zPCbziy225d3KhSqZt3L1A==:117 a=zPCbziy225d3KhSqZt3L1A==:17
+X-Proofpoint-GUID: 8jQPBixe2IlD2ievBsuXoEwARCWuhs-5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MSBTYWx0ZWRfX/TE+OUfPvjAk
+ nV78VC3duKJaHsfcRW/O3H6emu505cLVtcdzK68eokWjH+RBIzDkBdBI6/oUvhNXJH8L/3SddzQ
+ mYX8ovP+NVgBBsq+iFSPITUdfKrDhIj38wBB57kYD4+NxjvJxq9O
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MSBTYWx0ZWRfX985K09QVO2Q5
+ RZ5BuEcJ0N0vdvfpORmS9pvSDkYGZ/EjKDJ1O316jB6/DwgUBcam6YKDkTTY7Akms2DF/pYpreS
+ e2p+eFJwwSg73oG9f6fFrIvjVDxfg7GPBJtr6/8ahz7g2ulp6+61c678ilu868ZqFKFf8uCmlKx
+ yC+U3Ais4U6WHnGNenW5T+Q1JW0pqXmHU+Whu7PiC8K6mdwqcL1FpuiaJF8GjUVXjoyCBVdrz7S
+ P8fIjQ5s/xgVFtiuRK4BuaAo7KU6KSnKoUsCKkWZjia2/5MuhPDej0Vem1OgAI8cQDnUHzNDmIL
+ jxpuiXYY0iYTdhVnuQVD6OGba2FJ3A8ophcfGyEXT5V1jgcj/Pt21bK4evQVFrOZK7FA6RSlYG6
+ O74WpWP38yAP7R36avL2s30Q7XeoOS/coXabGWaXVb30move3Qm2V7zHk8GYZbA+YgeMs4MxN74
+ j/c4/wcq7IfcjHy1SJ6JvkrHPCVwdSKVI/2MR4TA=
+X-Proofpoint-ORIG-GUID: 8jQPBixe2IlD2ievBsuXoEwARCWuhs-5
+X-Authority-Analysis: v=2.4 cv=W5KtxhWk c=1 sm=1 tr=0 ts=6b105bff b=1 cx=c_pps
+ a=e1sVV491RgrpLwSTMOnk8w==:117 a=e1sVV491RgrpLwSTMOnk8w==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
  a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=jiCTI4zE5U7BLdzWsZGv:22 a=EIcjfB9IiI4px24ztqRk:22 a=zd2uoN0lAAAA:8
- a=yPCof4ZbAAAA:8 a=wdPEb6rVa4LqVvJmp3oA:9 a=QEXdDO2ut3YA:10
- a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22 cc=ntf awl=host:12100
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MSBTYWx0ZWRfX3/+qJuc3/nGp
- QZwJCAvu2UmJcgqJ4Eu3/YYyhQAwwnRwrHOigqacJbrYNwRKOtzL9Ecgy1Ysl4VApKGhZf8ZdxR
- 5stJCjCrybxJpYYLm+AWyMBU6hXwpgLXmjz0dGBNBlEvKa6usztQ
+ a=jiCTI4zE5U7BLdzWsZGv:22 a=o5oIOnhZENCTenyL_yNV:22 a=zd2uoN0lAAAA:8
+ a=yPCof4ZbAAAA:8 a=UMU8H2XOv5Xzmtmof-AA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22 cc=ntf awl=host:13532
 
+
+On 01/12/2026 09:45, Jörg Rödel wrote:
 > From: Joerg Roedel <joerg.roedel@amd.com>
 > 
-> Test direct and legacy SNP launch. Validate VMSA launch updates and
-> measure the initial VMSAs before launch finish. Check that GET and SET
-> reject requests before successful finish, that a debug-enabled AP
-> prevents partial protection, and that the BSP boots from the second
-> VMSA after reassociation.
+> Check feature discovery through both GHCB interfaces and verify that
+> legacy SNP guests cannot invoke the event. Measure the BSP VMSA and
+> associate it after launch finish succeeds, as required by the SNP
+> vCPU state ABI.
 > 
-> Round-trip and clear GHCB registration without changing the reset GHCB
-> MSR. Reject invalid state requests and verify that SET accepts ordinary
-> data backing while VMRUN rejects it. Exercise guest_memfd hole punching,
-> memslot replacement and removal, and VMSA reload. Check that SVM reports
-> a missing or invalid VMSA through KVM_EXIT_FAIL_ENTRY.
+> Create vCPUs with sparse APIC IDs and check every descriptor entry and
+> the bytes beyond the descriptor. Verify that zero-page queries and
+> one-page requests at the 1024-vCPU boundary report the required size
+> without writing. Cover missing RAX, invalid buffers, and a request
+> whose first page is writable but whose second page is unmapped.
 > 
-> Codex assisted with test development, comparison with the documented
-> ABI, compilation, and checkpatch. Runtime testing requires an SNP host
-> with /dev/kvm.
+> Use GHCB protocol version 2 and a VMGEXIT memory clobber so the
+> compiler preserves access to the shared request and response. Use the
+> standard test-data allocator to keep GFN 0 out of the private launch
+> ranges, and pass the vCPU count as u64 to match vcpu_args_set().
+> 
+> Sashiko flagged the variadic type mismatch. Codex assisted with the
+> ABI review, test coverage and build verification. The test built with
+> GCC and Clang. Runtime testing requires an SNP host with /dev/kvm.
 > 
 > Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
 
@@ -265,248 +271,45 @@ Reviewed-by: Liam Merwick <liam.merwick@oracle.com>
 
 > ---
 >   tools/testing/selftests/kvm/Makefile.kvm      |   1 +
->   tools/testing/selftests/kvm/include/x86/sev.h | 101 ++++
->   tools/testing/selftests/kvm/lib/x86/sev.c     |  79 +++
->   .../kvm/x86/sev_snp_direct_vmsa_test.c        | 476 ++++++++++++++++++
->   4 files changed, 657 insertions(+)
->   create mode 100644 tools/testing/selftests/kvm/x86/sev_snp_direct_vmsa_test.c
+>   tools/testing/selftests/kvm/include/x86/sev.h |   2 +-
+>   .../selftests/kvm/x86/sev_snp_apic_id_test.c  | 340 ++++++++++++++++++
+>   3 files changed, 342 insertions(+), 1 deletion(-)
+>   create mode 100644 tools/testing/selftests/kvm/x86/sev_snp_apic_id_test.c
 > 
 > diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-> index 283c59d7649c..2086b6e1ee25 100644
+> index 2086b6e1ee25..3b8867f67b04 100644
 > --- a/tools/testing/selftests/kvm/Makefile.kvm
 > +++ b/tools/testing/selftests/kvm/Makefile.kvm
 > @@ -154,6 +154,7 @@ TEST_GEN_PROGS_x86 += x86/xen_vmcall_test
 >   TEST_GEN_PROGS_x86 += x86/sev_dbg_test
 >   TEST_GEN_PROGS_x86 += x86/sev_init2_tests
 >   TEST_GEN_PROGS_x86 += x86/sev_migrate_tests
-> +TEST_GEN_PROGS_x86 += x86/sev_snp_direct_vmsa_test
+> +TEST_GEN_PROGS_x86 += x86/sev_snp_apic_id_test
+>   TEST_GEN_PROGS_x86 += x86/sev_snp_direct_vmsa_test
 >   TEST_GEN_PROGS_x86 += x86/sev_smoke_test
 >   TEST_GEN_PROGS_x86 += x86/amx_test
->   TEST_GEN_PROGS_x86 += x86/max_vcpuid_cap_test
 > diff --git a/tools/testing/selftests/kvm/include/x86/sev.h b/tools/testing/selftests/kvm/include/x86/sev.h
-> index dec383e59a47..1def4f9b246b 100644
+> index 1def4f9b246b..0c67625d7ce1 100644
 > --- a/tools/testing/selftests/kvm/include/x86/sev.h
 > +++ b/tools/testing/selftests/kvm/include/x86/sev.h
-> @@ -31,6 +31,59 @@ enum sev_guest_state {
+> @@ -183,7 +183,7 @@ void snp_vm_init(struct kvm_vm *vm);
 >   
->   #define GHCB_MSR_TERM_REQ	0x100
->   
-> +#define SNP_ACTIVE_SEV_FEATURE	BIT_ULL(0)
-> +#define VMSA_PMD_SIZE		BIT_ULL(21)
-> +#define VMSA_MIN_GPA		(VMSA_PMD_SIZE + PAGE_SIZE)
-> +
-> +struct snp_test_vmsa {
-> +	struct vmcb_seg es, cs, ss, ds, fs, gs;
-> +	struct vmcb_seg gdtr, ldtr, idtr, tr;
-> +	u64 pl0_ssp, pl1_ssp, pl2_ssp, pl3_ssp;
-> +	u64 u_cet;
-> +	u8 reserved_0xc8[2];
-> +	u8 vmpl;
-> +	u8 cpl;
-> +	u8 reserved_0xcc[4];
-> +	u64 efer;
-> +	u8 reserved_0xd8[104];
-> +	u64 xss;
-> +	u64 cr4, cr3, cr0, dr7, dr6, rflags, rip;
-> +	u64 dr0, dr1, dr2, dr3;
-> +	u64 dr0_addr_mask, dr1_addr_mask, dr2_addr_mask, dr3_addr_mask;
-> +	u8 reserved_0x1c0[24];
-> +	u64 rsp, s_cet, ssp, isst_addr, rax;
-> +	u64 star, lstar, cstar, sfmask, kernel_gs_base;
-> +	u64 sysenter_cs, sysenter_esp, sysenter_eip, cr2;
-> +	u8 reserved_0x248[32];
-> +	u64 g_pat, dbgctl, br_from, br_to, last_excp_from, last_excp_to;
-> +	u8 reserved_0x298[80];
-> +	u32 pkru, tsc_aux;
-> +	u64 tsc_scale, tsc_offset;
-> +	u8 reserved_0x300[8];
-> +	u64 rcx, rdx, rbx, reserved_0x320, rbp, rsi, rdi;
-> +	u64 r8, r9, r10, r11, r12, r13, r14, r15;
-> +	u8 reserved_0x380[16];
-> +	u64 guest_exit_info_1, guest_exit_info_2, guest_exit_int_info, guest_nrip;
-> +	u64 sev_features, vintr_ctrl, guest_exit_code, virtual_tom, tlb_id, pcpu_id;
-> +	u64 event_inj, xcr0;
-> +	u8 reserved_0x3f0[16];
-> +	u64 x87_dp;
-> +	u32 mxcsr;
-> +	u16 x87_ftw, x87_fsw, x87_fcw, x87_fop, x87_ds, x87_cs;
-> +	u64 x87_rip;
-> +	u8 fpreg_x87[80];
-> +	u8 fpreg_xmm[256];
-> +	u8 fpreg_ymm[256];
-> +} __packed;
-> +
-> +static_assert(offsetof(struct snp_test_vmsa, vmpl) == 0xca, "VMSA VMPL offset");
-> +static_assert(offsetof(struct snp_test_vmsa, rip) == 0x178, "VMSA RIP offset");
-> +static_assert(offsetof(struct snp_test_vmsa, sev_features) == 0x3b0, "VMSA SEV features offset");
-> +static_assert(offsetof(struct snp_test_vmsa, xcr0) == 0x3e8, "VMSA XCR0 offset");
-> +
-> +void snp_prepare_vmsa(struct kvm_vcpu *vcpu, struct snp_test_vmsa *vmsa,
-> +		      void *entry);
-> +
->   static inline bool is_sev_snp_vm(struct kvm_vm *vm)
+>   static inline void vmgexit(void)
 >   {
->   	return vm->type == KVM_X86_SNP_VM;
-> @@ -100,6 +153,30 @@ static inline u64 snp_default_policy(void)
->   	__TEST_ASSERT_VM_VCPU_IOCTL(!ret, #cmd,	ret, vm);		\
->   })
->   
-> +static inline int __vcpu_sev_ioctl(struct kvm_vcpu *vcpu, u32 cmd, void *arg)
-> +{
-> +	union {
-> +		struct kvm_sev_cmd c;
-> +		unsigned long raw;
-> +	} sev_cmd = { .c = {
-> +		.id = cmd,
-> +		.data = (u64)arg,
-> +		.sev_fd = vcpu->vm->arch.sev_fd,
-> +	} };
-> +	int ret;
-> +
-> +	ret = __vcpu_ioctl(vcpu, KVM_MEMORY_ENCRYPT_OP, &sev_cmd.raw);
-> +	return ret ?: sev_cmd.c.error;
-> +}
-> +
-> +#define vcpu_sev_ioctl(vcpu, cmd, arg)				\
-> +({								\
-> +	struct kvm_vcpu *__vcpu = (vcpu);				\
-> +	int ret = __vcpu_sev_ioctl(__vcpu, cmd, arg);		\
-> +								\
-> +	__TEST_ASSERT_VM_VCPU_IOCTL(!ret, #cmd, ret, __vcpu->vm);	\
-> +})
-> +
->   void sev_vm_init(struct kvm_vm *vm);
->   void sev_es_vm_init(struct kvm_vm *vm);
->   void snp_vm_init(struct kvm_vm *vm);
-> @@ -144,6 +221,30 @@ static inline void snp_launch_update_data(struct kvm_vm *vm, gpa_t gpa,
->   	vm_sev_ioctl(vm, KVM_SEV_SNP_LAUNCH_UPDATE, &update_data);
+> -	__asm__ __volatile__("rep; vmmcall");
+> +	__asm__ __volatile__("rep; vmmcall" ::: "memory");
 >   }
 >   
-> +static inline void snp_launch_update_vmsa(struct kvm_vm *vm, gpa_t gpa,
-> +					  void *vmsa)
-> +{
-> +	vm_mem_set_private(vm, gpa, PAGE_SIZE);
-> +	snp_launch_update_data(vm, gpa, (u64)vmsa, PAGE_SIZE,
-> +			       KVM_SEV_SNP_PAGE_TYPE_VMSA);
-> +}
-> +
-> +static inline void snp_get_vcpu_state(struct kvm_vcpu *vcpu,
-> +				      struct kvm_sev_snp_vcpu_state *state)
-> +{
-> +	vcpu_sev_ioctl(vcpu, KVM_SEV_SNP_GET_VCPU_STATE, state);
-> +}
-> +
-> +static inline void snp_set_vcpu_state(struct kvm_vcpu *vcpu, gpa_t vmsa_gpa)
-> +{
-> +	struct kvm_sev_snp_vcpu_state state = {
-> +		.vmsa_gpa = vmsa_gpa,
-> +		.valid_fields = KVM_SEV_SNP_VCPU_STATE_VMSA_VALID,
-> +	};
-> +
-> +	vcpu_sev_ioctl(vcpu, KVM_SEV_SNP_SET_VCPU_STATE, &state);
-> +}
-> +
->   static inline void sev_dbg_crypt_memory(struct kvm_vm *vm, unsigned int cmd,
->   					void *dst, void *src, unsigned int len)
->   {
-> diff --git a/tools/testing/selftests/kvm/lib/x86/sev.c b/tools/testing/selftests/kvm/lib/x86/sev.c
-> index 93f916903461..b9fbed4cd7ea 100644
-> --- a/tools/testing/selftests/kvm/lib/x86/sev.c
-> +++ b/tools/testing/selftests/kvm/lib/x86/sev.c
-> @@ -71,6 +71,85 @@ void sev_es_vm_init(struct kvm_vm *vm)
->   	}
->   }
->   
-> +static void copy_segment(struct vmcb_seg *dst, const struct kvm_segment *src)
-> +{
-> +	dst->selector = src->selector;
-> +	dst->base = src->base;
-> +	dst->limit = src->limit;
-> +	dst->attrib = src->type |
-> +		(src->s << SVM_SELECTOR_S_SHIFT) |
-> +		(src->dpl << SVM_SELECTOR_DPL_SHIFT) |
-> +		((src->present && !src->unusable) << SVM_SELECTOR_P_SHIFT) |
-> +		(src->avl << SVM_SELECTOR_AVL_SHIFT) |
-> +		(src->l << SVM_SELECTOR_L_SHIFT) |
-> +		(src->db << SVM_SELECTOR_DB_SHIFT) |
-> +		(src->g << SVM_SELECTOR_G_SHIFT);
-> +}
-> +
-> +static void copy_dtable(struct vmcb_seg *dst, const struct kvm_dtable *src)
-> +{
-> +	dst->base = src->base;
-> +	dst->limit = src->limit;
-> +}
-> +
-> +void snp_prepare_vmsa(struct kvm_vcpu *vcpu, struct snp_test_vmsa *vmsa,
-> +		      void *entry)
-> +{
-> +	struct kvm_sregs sregs;
-> +	struct kvm_regs regs;
-> +
-> +	memset(vmsa, 0, PAGE_SIZE);
-> +	vcpu_sregs_get(vcpu, &sregs);
-> +	vcpu_regs_get(vcpu, &regs);
-> +
-> +	copy_segment(&vmsa->es, &sregs.es);
-> +	copy_segment(&vmsa->cs, &sregs.cs);
-> +	copy_segment(&vmsa->ss, &sregs.ss);
-> +	copy_segment(&vmsa->ds, &sregs.ds);
-> +	copy_segment(&vmsa->fs, &sregs.fs);
-> +	copy_segment(&vmsa->gs, &sregs.gs);
-> +	copy_dtable(&vmsa->gdtr, &sregs.gdt);
-> +	copy_segment(&vmsa->ldtr, &sregs.ldt);
-> +	copy_dtable(&vmsa->idtr, &sregs.idt);
-> +	copy_segment(&vmsa->tr, &sregs.tr);
-> +
-> +	vmsa->cpl = sregs.cs.dpl;
-> +	/*
-> +	 * KVM_GET_SREGS exposes the guest-visible EFER and therefore omits
-> +	 * SVME, which KVM normally adds to the hardware VMSA itself.
-> +	 */
-> +	vmsa->efer = sregs.efer | EFER_SVME;
-> +	vmsa->cr4 = sregs.cr4;
-> +	vmsa->cr3 = sregs.cr3;
-> +	vmsa->cr0 = sregs.cr0;
-> +	vmsa->dr7 = 0x400;
-> +	vmsa->dr6 = 0xffff0ff0;
-> +	vmsa->rflags = regs.rflags;
-> +	vmsa->rip = (u64)entry;
-> +	vmsa->rsp = regs.rsp;
-> +	vmsa->rax = regs.rax;
-> +	vmsa->rcx = regs.rcx;
-> +	vmsa->rdx = regs.rdx;
-> +	vmsa->rbx = regs.rbx;
-> +	vmsa->rbp = regs.rbp;
-> +	vmsa->rsi = regs.rsi;
-> +	vmsa->rdi = regs.rdi;
-> +	vmsa->r8 = regs.r8;
-> +	vmsa->r9 = regs.r9;
-> +	vmsa->r10 = regs.r10;
-> +	vmsa->r11 = regs.r11;
-> +	vmsa->r12 = regs.r12;
-> +	vmsa->r13 = regs.r13;
-> +	vmsa->r14 = regs.r14;
-> +	vmsa->r15 = regs.r15;
-> +	vmsa->g_pat = 0x0007040600070406ULL;
-> +	vmsa->sev_features = SNP_ACTIVE_SEV_FEATURE;
-> +	/* The selftest compiler and string helpers can use SSE instructions. */
-> +	vmsa->xcr0 = XFEATURE_MASK_FP | XFEATURE_MASK_SSE;
-> +	vmsa->mxcsr = 0x1f80;
-> +	vmsa->x87_fcw = 0x37f;
-> +}
-> +
->   void snp_vm_init(struct kvm_vm *vm)
->   {
->   	struct kvm_sev_init init = { 0 };
-> diff --git a/tools/testing/selftests/kvm/x86/sev_snp_direct_vmsa_test.c b/tools/testing/selftests/kvm/x86/sev_snp_direct_vmsa_test.c
+>   static inline void sev_register_encrypted_memory(struct kvm_vm *vm,
+> diff --git a/tools/testing/selftests/kvm/x86/sev_snp_apic_id_test.c b/tools/testing/selftests/kvm/x86/sev_snp_apic_id_test.c
 > new file mode 100644
-> index 000000000000..be15b43f85cb
+> index 000000000000..8f69fb1c45c7
 > --- /dev/null
-> +++ b/tools/testing/selftests/kvm/x86/sev_snp_direct_vmsa_test.c
-> @@ -0,0 +1,476 @@
+> +++ b/tools/testing/selftests/kvm/x86/sev_snp_apic_id_test.c
+> @@ -0,0 +1,340 @@
 > +// SPDX-License-Identifier: GPL-2.0-only
-> +#include <errno.h>
+> +#include <stddef.h>
+> +#include <stdint.h>
 > +#include <stdlib.h>
 > +
 > +#include "kvm_util.h"
@@ -514,471 +317,334 @@ Reviewed-by: Liam Merwick <liam.merwick@oracle.com>
 > +#include "sev.h"
 > +#include "svm_util.h"
 > +
-> +#define DIRECT_MARKER	0x444952454354564dULL
-> +#define LEGACY_MARKER	0x4c4547414359564dULL
-> +#define GHCB_MSR_INFO_MASK	GENMASK_ULL(11, 0)
-> +#define GHCB_MSR_SEV_INFO_RESP	0x001
+> +#define GHCB_SAVE_RAX_OFFSET		0x1f8
+> +#define GHCB_SAVE_SW_EXIT_CODE_OFFSET	0x390
+> +#define GHCB_SAVE_SW_EXIT_INFO_1_OFFSET	0x398
+> +#define GHCB_SAVE_SW_EXIT_INFO_2_OFFSET	0x3a0
+> +#define GHCB_SAVE_VALID_BITMAP_OFFSET	0x3f0
+> +#define GHCB_PROTOCOL_VERSION_OFFSET	0xffa
+> +#define GHCB_PROTOCOL_VERSION		2
 > +
-> +struct direct_results {
-> +	u64 marker;
-> +	u64 initial_ghcb_msr;
+> +#define GHCB_MSR_REG_GPA_REQ		0x012
+> +#define GHCB_MSR_REG_GPA_RESP		0x013
+> +#define GHCB_MSR_HV_FT_REQ		0x080
+> +#define GHCB_MSR_HV_FT_RESP		0x081
+> +#define GHCB_MSR_HV_FT_POS		12
+> +#define GHCB_MSR_INFO_MASK		GENMASK_ULL(11, 0)
+> +#define GHCB_HV_FT_APIC_ID_LIST		BIT_ULL(4)
+> +
+> +#define GHCB_HV_RESP_MALFORMED_INPUT	2
+> +#define GHCB_ERR_MISSING_INPUT		4
+> +#define GHCB_ERR_INVALID_INPUT		5
+> +#define GHCB_ERR_INVALID_EVENT		6
+> +
+> +#define APIC_ID_BOUNDARY		(PAGE_SIZE / sizeof(u32))
+> +#define APIC_ID_STRIDE		2
+> +#define BUFFER_PATTERN		0xa5
+> +
+> +struct apic_id_desc {
+> +	u32 nr_entries;
+> +	u32 apic_ids[];
 > +};
 > +
-> +static void guest_direct_entry(struct direct_results *results)
+> +struct apic_id_response {
+> +	u64 info1;
+> +	u64 info2;
+> +	u64 pages;
+> +};
+> +
+> +struct apic_id_results {
+> +	gpa_t private_gpa;
+> +	gpa_t one_page_gpa;
+> +	u64 features_msr;
+> +	u64 features_nae;
+> +	u64 features_nae_status;
+> +	struct apic_id_response missing;
+> +	struct apic_id_response zero;
+> +	struct apic_id_response undersized;
+> +	struct apic_id_response misaligned;
+> +	struct apic_id_response out_of_range;
+> +	struct apic_id_response private;
+> +	struct apic_id_response unmapped;
+> +	struct apic_id_response partial;
+> +	struct apic_id_response valid;
+> +	bool list_unchanged;
+> +};
+> +
+> +static bool buffer_has_pattern(const void *buffer, size_t size)
 > +{
-> +	results->initial_ghcb_msr = rdmsr(MSR_AMD64_SEV_ES_GHCB);
-> +	results->marker = DIRECT_MARKER;
-> +	wrmsr(MSR_AMD64_SEV_ES_GHCB, GHCB_MSR_TERM_REQ);
-> +	vmgexit();
+> +	const u8 *bytes = buffer;
+> +	size_t i;
+> +
+> +	for (i = 0; i < size; i++) {
+> +		if (bytes[i] != BUFFER_PATTERN)
+> +			return false;
+> +	}
+> +	return true;
 > +}
 > +
-> +static void guest_legacy_entry(u64 *marker)
+> +static void ghcb_init(void *ghcb)
 > +{
-> +	*marker = LEGACY_MARKER;
-> +	wrmsr(MSR_AMD64_SEV_ES_GHCB, GHCB_MSR_TERM_REQ);
-> +	vmgexit();
+> +	memset(ghcb, 0, PAGE_SIZE);
+> +	*(u16 *)(ghcb + GHCB_PROTOCOL_VERSION_OFFSET) = GHCB_PROTOCOL_VERSION;
 > +}
 > +
-> +static void expect_launch_update_vmsa_error(struct kvm_vm *vm, gpa_t gpa,
-> +					    void *vmsa, u64 size)
+> +static void ghcb_set_field(void *ghcb, size_t offset, u64 value, bool valid)
 > +{
-> +	struct kvm_sev_snp_launch_update update = {
-> +		.gfn_start = gpa >> PAGE_SHIFT,
-> +		.uaddr = (u64)vmsa,
-> +		.len = size,
-> +		.type = KVM_SEV_SNP_PAGE_TYPE_VMSA,
+> +	u8 *valid_bitmap = ghcb + GHCB_SAVE_VALID_BITMAP_OFFSET;
+> +
+> +	*(u64 *)(ghcb + offset) = value;
+> +	if (valid)
+> +		valid_bitmap[(offset / sizeof(u64)) / 8] |=
+> +			BIT((offset / sizeof(u64)) % 8);
+> +}
+> +
+> +static u64 ghcb_get_field(void *ghcb, size_t offset)
+> +{
+> +	return *(u64 *)(ghcb + offset);
+> +}
+> +
+> +static struct apic_id_response get_apic_ids(void *ghcb, gpa_t buffer_gpa,
+> +					   u64 pages, bool rax_valid)
+> +{
+> +	ghcb_init(ghcb);
+> +	ghcb_set_field(ghcb, GHCB_SAVE_SW_EXIT_CODE_OFFSET,
+> +		       SVM_VMGEXIT_GET_APIC_IDS, true);
+> +	ghcb_set_field(ghcb, GHCB_SAVE_SW_EXIT_INFO_1_OFFSET, buffer_gpa, true);
+> +	ghcb_set_field(ghcb, GHCB_SAVE_SW_EXIT_INFO_2_OFFSET, 0, true);
+> +	ghcb_set_field(ghcb, GHCB_SAVE_RAX_OFFSET, pages, rax_valid);
+> +	vmgexit();
+> +
+> +	return (struct apic_id_response) {
+> +		.info1 = ghcb_get_field(ghcb, GHCB_SAVE_SW_EXIT_INFO_1_OFFSET),
+> +		.info2 = ghcb_get_field(ghcb, GHCB_SAVE_SW_EXIT_INFO_2_OFFSET),
+> +		.pages = ghcb_get_field(ghcb, GHCB_SAVE_RAX_OFFSET),
 > +	};
-> +
-> +	errno = 0;
-> +	TEST_ASSERT_EQ(__vm_sev_ioctl(vm, KVM_SEV_SNP_LAUNCH_UPDATE, &update), -1);
-> +	TEST_ASSERT_EQ(errno, EINVAL);
 > +}
 > +
-> +static void exclude_from_normal_launch(struct kvm_vm *vm, gpa_t gpa,
-> +				       unsigned int npages)
+> +static void guest_code(void *ghcb, gpa_t ghcb_gpa, void *list,
+> +		       gpa_t list_gpa, struct apic_id_results *results,
+> +		       u64 expected_vcpus)
 > +{
+> +	u64 msr;
+> +
+> +	wrmsr(MSR_AMD64_SEV_ES_GHCB, GHCB_MSR_HV_FT_REQ);
+> +	vmgexit();
+> +	msr = rdmsr(MSR_AMD64_SEV_ES_GHCB);
+> +	if ((msr & GHCB_MSR_INFO_MASK) != GHCB_MSR_HV_FT_RESP)
+> +		goto terminate;
+> +	results->features_msr = msr >> GHCB_MSR_HV_FT_POS;
+> +
+> +	wrmsr(MSR_AMD64_SEV_ES_GHCB, ghcb_gpa | GHCB_MSR_REG_GPA_REQ);
+> +	vmgexit();
+> +	msr = rdmsr(MSR_AMD64_SEV_ES_GHCB);
+> +	if (msr != (ghcb_gpa | GHCB_MSR_REG_GPA_RESP))
+> +		goto terminate;
+> +
+> +	wrmsr(MSR_AMD64_SEV_ES_GHCB, ghcb_gpa);
+> +
+> +	ghcb_init(ghcb);
+> +	ghcb_set_field(ghcb, GHCB_SAVE_SW_EXIT_CODE_OFFSET, SVM_VMGEXIT_HV_FEATURES, true);
+> +	ghcb_set_field(ghcb, GHCB_SAVE_SW_EXIT_INFO_1_OFFSET, 0, true);
+> +	ghcb_set_field(ghcb, GHCB_SAVE_SW_EXIT_INFO_2_OFFSET, 0, true);
+> +	vmgexit();
+> +	results->features_nae_status = ghcb_get_field(ghcb, GHCB_SAVE_SW_EXIT_INFO_1_OFFSET);
+> +	results->features_nae = ghcb_get_field(ghcb, GHCB_SAVE_SW_EXIT_INFO_2_OFFSET);
+> +
+> +	if (!expected_vcpus) {
+> +		results->valid = get_apic_ids(ghcb, list_gpa, 2, true);
+> +		goto terminate;
+> +	}
+> +
+> +	results->missing = get_apic_ids(ghcb, list_gpa, 1, false);
+> +	results->zero = get_apic_ids(ghcb, list_gpa, 0, true);
+> +	if (expected_vcpus == APIC_ID_BOUNDARY)
+> +		results->undersized = get_apic_ids(ghcb, list_gpa, 1, true);
+> +	results->misaligned = get_apic_ids(ghcb, list_gpa + 1, 2, true);
+> +	results->out_of_range = get_apic_ids(ghcb, BIT_ULL(63), 2, true);
+> +	results->private = get_apic_ids(ghcb, results->private_gpa, 2, true);
+> +	results->unmapped = get_apic_ids(ghcb, results->one_page_gpa + PAGE_SIZE, 2, true);
+> +	results->partial = get_apic_ids(ghcb, results->one_page_gpa, 2, true);
+> +	results->list_unchanged = buffer_has_pattern(list, 2 * PAGE_SIZE);
+> +	results->valid = get_apic_ids(ghcb, list_gpa, 2, true);
+> +
+> +terminate:
+> +	wrmsr(MSR_AMD64_SEV_ES_GHCB, GHCB_MSR_TERM_REQ);
+> +	vmgexit();
+> +}
+> +
+> +static void launch_direct_bsp(struct kvm_vcpu *vcpu)
+> +{
+> +	struct kvm_vm *vm = vcpu->vm;
+> +	u32 slot = vm->memslots[MEM_REGION_TEST_DATA];
 > +	struct userspace_mem_region *region;
-> +
-> +	region = memslot2region(vm, vm->memslots[MEM_REGION_TEST_DATA]);
-> +	sparsebit_clear_num(region->protected_phy_pages, gpa >> PAGE_SHIFT, npages);
-> +}
-> +
-> +static void assert_vcpu_terminated(struct kvm_vcpu *vcpu)
-> +{
-> +	vcpu_run(vcpu);
-> +	TEST_ASSERT_EQ(vcpu->run->exit_reason, KVM_EXIT_SYSTEM_EVENT);
-> +	TEST_ASSERT_EQ(vcpu->run->system_event.type, KVM_SYSTEM_EVENT_SEV_TERM);
-> +}
-> +
-> +static void assert_vcpu_entry_failed(struct kvm_vcpu *vcpu)
-> +{
-> +	vcpu_run(vcpu);
-> +	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_FAIL_ENTRY);
-> +	TEST_ASSERT_EQ(vcpu->run->fail_entry.hardware_entry_failure_reason,
-> +		       SVM_EXIT_ERR);
-> +}
-> +
-> +static struct kvm_vm *create_direct_vmsa_vm(unsigned int nr_vcpus,
-> +					    void *guest_code,
-> +					    struct kvm_vcpu **vcpus)
-> +{
-> +	struct vm_shape shape = {
-> +		.mode = VM_MODE_DEFAULT,
-> +		.type = KVM_X86_SNP_VM,
-> +	};
-> +	struct kvm_vm *vm;
-> +	unsigned int i;
-> +
-> +	vm = __vm_create(shape, nr_vcpus, 0);
-> +	vm_enable_cap(vm, KVM_CAP_SNP_DIRECT_VMSA, 0);
-> +	for (i = 0; i < nr_vcpus; i++)
-> +		vcpus[i] = vm_vcpu_add(vm, i, guest_code);
-> +	kvm_arch_vm_finalize_vcpus(vm);
-> +
-> +	return vm;
-> +}
-> +
-> +static void expect_set_vcpu_state_error(struct kvm_vcpu *vcpu,
-> +					struct kvm_sev_snp_vcpu_state *state,
-> +					int expected_errno)
-> +{
-> +	errno = 0;
-> +	TEST_ASSERT_EQ(__vcpu_sev_ioctl(vcpu, KVM_SEV_SNP_SET_VCPU_STATE, state), -1);
-> +	TEST_ASSERT_EQ(errno, expected_errno);
-> +}
-> +
-> +static void expect_vcpu_state_unavailable(struct kvm_vcpu *vcpu,
-> +					  struct kvm_sev_snp_vcpu_state *state,
-> +					  int expected_errno)
-> +{
-> +	errno = 0;
-> +	TEST_ASSERT_EQ(__vcpu_sev_ioctl(vcpu, KVM_SEV_SNP_GET_VCPU_STATE, state), -1);
-> +	TEST_ASSERT_EQ(errno, expected_errno);
-> +	expect_set_vcpu_state_error(vcpu, state, expected_errno);
-> +}
-> +
-> +static void test_direct_vmsa(void)
-> +{
-> +	struct snp_test_vmsa *vmsas, *selected_vmsa;
-> +	struct kvm_sev_snp_vcpu_state state = {};
-> +	struct kvm_mp_state mp_state = {
-> +		.mp_state = KVM_MP_STATE_UNINITIALIZED,
-> +	};
-> +	struct kvm_guest_debug debug = {
-> +		.control = KVM_GUESTDBG_ENABLE | KVM_GUESTDBG_SINGLESTEP,
-> +	};
-> +	struct kvm_sev_snp_launch_finish finish = {};
-> +	struct kvm_vcpu *vcpus[2];
-> +	struct kvm_vcpu *vcpu, *ap;
-> +	struct kvm_vm *vm;
-> +	struct direct_results *results;
-> +	gva_t marker_gva;
-> +	gpa_t vmsa_gpa;
-> +
-> +	vm = create_direct_vmsa_vm(ARRAY_SIZE(vcpus), guest_legacy_entry, vcpus);
-> +	vcpu = vcpus[0];
-> +	ap = vcpus[1];
-> +	/* Restore normal AP state after vm_vcpu_add() makes it runnable. */
-> +	vcpu_mp_state_set(ap, &mp_state);
-> +	marker_gva = vm_alloc_shared(vm, PAGE_SIZE, KVM_UTIL_MIN_VADDR,
-> +				     MEM_REGION_TEST_DATA);
-> +	results = addr_gva2hva(vm, marker_gva);
-> +	vcpu_args_set(vcpu, 1, marker_gva);
-> +
-> +	vmsa_gpa = ____vm_phy_pages_alloc(vm, 2, VMSA_MIN_GPA,
-> +					vm->memslots[MEM_REGION_TEST_DATA], true, false);
-> +	TEST_ASSERT(vmsa_gpa & (VMSA_PMD_SIZE - 1), "unsafe VMSA GPA");
-> +	vmsas = aligned_alloc(PAGE_SIZE, 2 * PAGE_SIZE);
-> +	TEST_ASSERT(vmsas, "Failed to allocate VMSA source pages");
-> +	selected_vmsa = (void *)vmsas + PAGE_SIZE;
-> +	snp_prepare_vmsa(vcpu, &vmsas[0], guest_legacy_entry);
-> +	snp_prepare_vmsa(vcpu, selected_vmsa, guest_direct_entry);
-> +
-> +	snp_vm_launch_start(vm, snp_default_policy());
-> +	vm_mem_set_private(vm, vmsa_gpa, 2 * PAGE_SIZE);
-> +	expect_launch_update_vmsa_error(vm, vmsa_gpa, vmsas, 2 * PAGE_SIZE);
-> +
-> +	vmsas[0].vmpl = 1;
-> +	expect_launch_update_vmsa_error(vm, vmsa_gpa, vmsas, PAGE_SIZE);
-> +	vmsas[0].vmpl = 0;
-> +	vmsas[0].sev_features = 0;
-> +	expect_launch_update_vmsa_error(vm, vmsa_gpa, vmsas, PAGE_SIZE);
-> +	vmsas[0].sev_features = SNP_ACTIVE_SEV_FEATURE;
-> +
-> +	snp_launch_update_vmsa(vm, vmsa_gpa, vmsas);
-> +	snp_launch_update_vmsa(vm, vmsa_gpa + PAGE_SIZE, selected_vmsa);
-> +	exclude_from_normal_launch(vm, vmsa_gpa, 2);
-> +	snp_vm_launch_update(vm);
-> +
-> +	state.valid_fields = KVM_SEV_SNP_VCPU_STATE_VMSA_VALID;
-> +	state.vmsa_gpa = vmsa_gpa;
-> +	expect_vcpu_state_unavailable(vcpu, &state, EINVAL);
-> +	memset(results, 0, sizeof(*results));
-> +	assert_vcpu_entry_failed(vcpu);
-> +	TEST_ASSERT_EQ(results->marker, 0);
-> +
-> +	/* A debug-enabled AP must not cause partial protection of the BSP. */
-> +	vcpu_ioctl(ap, KVM_SET_GUEST_DEBUG, &debug);
-> +	TEST_ASSERT_EQ(__vm_sev_ioctl(vm, KVM_SEV_SNP_LAUNCH_FINISH, &finish), -1);
-> +	TEST_ASSERT_EQ(errno, EINVAL);
-> +	debug.control = 0;
-> +	vcpu_ioctl(ap, KVM_SET_GUEST_DEBUG, &debug);
-> +	snp_vm_launch_finish(vm);
-> +
-> +	/* Rebind to the second VMSA and register a GHCB in the same request. */
-> +	snp_set_vcpu_state(vcpu, vmsa_gpa);
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, KVM_SEV_SNP_VCPU_STATE_VMSA_VALID);
-> +	TEST_ASSERT_EQ(state.vmsa_gpa, vmsa_gpa);
-> +	TEST_ASSERT_EQ(state.ghcb_gpa, 0);
-> +
-> +	state.valid_fields |= KVM_SEV_SNP_VCPU_STATE_GHCB_VALID;
-> +	state.vmsa_gpa = vmsa_gpa + PAGE_SIZE;
-> +	state.ghcb_gpa = PAGE_SIZE;
-> +	vcpu_sev_ioctl(vcpu, KVM_SEV_SNP_SET_VCPU_STATE, &state);
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, KVM_SEV_SNP_VCPU_STATE_VMSA_VALID |
-> +		       KVM_SEV_SNP_VCPU_STATE_GHCB_VALID);
-> +	TEST_ASSERT_EQ(state.vmsa_gpa, vmsa_gpa + PAGE_SIZE);
-> +	TEST_ASSERT_EQ(state.ghcb_gpa, PAGE_SIZE);
-> +
-> +	vcpu_mp_state_get(ap, &mp_state);
-> +	TEST_ASSERT_EQ(mp_state.mp_state, KVM_MP_STATE_UNINITIALIZED);
-> +	assert_vcpu_terminated(vcpu);
-> +	TEST_ASSERT_EQ(results->marker, DIRECT_MARKER);
-> +	TEST_ASSERT_EQ(results->initial_ghcb_msr & GHCB_MSR_INFO_MASK,
-> +		       GHCB_MSR_SEV_INFO_RESP);
-> +
-> +	state.valid_fields = KVM_SEV_SNP_VCPU_STATE_GHCB_VALID;
-> +	vcpu_sev_ioctl(vcpu, KVM_SEV_SNP_SET_VCPU_STATE, &state);
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, KVM_SEV_SNP_VCPU_STATE_GHCB_VALID);
-> +	TEST_ASSERT_EQ(state.vmsa_gpa, 0);
-> +	TEST_ASSERT_EQ(state.ghcb_gpa, PAGE_SIZE);
-> +
-> +	free(vmsas);
-> +	kvm_vm_free(vm);
-> +}
-> +
-> +static void test_ghcb_registration(void)
-> +{
-> +	struct kvm_sev_snp_vcpu_state state = {};
-> +	struct kvm_vcpu *vcpu;
-> +	struct kvm_vm *vm;
-> +
-> +	vm = create_direct_vmsa_vm(1, guest_legacy_entry, &vcpu);
-> +	snp_vm_launch_start(vm, snp_default_policy());
-> +	snp_vm_launch_update(vm);
-> +	snp_vm_launch_finish(vm);
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, 0);
-> +
-> +	state.valid_fields = KVM_SEV_SNP_VCPU_STATE_GHCB_VALID;
-> +	state.ghcb_gpa = PAGE_SIZE;
-> +	vcpu_sev_ioctl(vcpu, KVM_SEV_SNP_SET_VCPU_STATE, &state);
-> +	memset(&state, 0, sizeof(state));
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, KVM_SEV_SNP_VCPU_STATE_GHCB_VALID);
-> +	TEST_ASSERT_EQ(state.ghcb_gpa, PAGE_SIZE);
-> +
-> +	state.ghcb_gpa = 0;
-> +	expect_set_vcpu_state_error(vcpu, &state, EINVAL);
-> +	state.ghcb_gpa = GHCB_MSR_TERM_REQ;
-> +	expect_set_vcpu_state_error(vcpu, &state, EINVAL);
-> +	state.ghcb_gpa = BIT_ULL(63);
-> +	expect_set_vcpu_state_error(vcpu, &state, EINVAL);
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, KVM_SEV_SNP_VCPU_STATE_GHCB_VALID);
-> +	TEST_ASSERT_EQ(state.ghcb_gpa, PAGE_SIZE);
-> +
-> +	state.valid_fields = 0;
-> +	vcpu_sev_ioctl(vcpu, KVM_SEV_SNP_SET_VCPU_STATE, &state);
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, 0);
-> +	TEST_ASSERT_EQ(state.ghcb_gpa, 0);
-> +	kvm_vm_free(vm);
-> +}
-> +
-> +static void test_failed_launch_finish(void)
-> +{
-> +	struct kvm_sev_snp_vcpu_state state = {
-> +		.valid_fields = KVM_SEV_SNP_VCPU_STATE_GHCB_VALID,
-> +		.ghcb_gpa = PAGE_SIZE,
-> +	};
-> +	struct kvm_sev_snp_launch_finish finish = {
-> +		.id_block_en = 1,
-> +		.id_block_uaddr = -1ULL,
-> +	};
-> +	struct kvm_vcpu *vcpu;
-> +	struct kvm_vm *vm;
-> +
-> +	vm = create_direct_vmsa_vm(1, guest_legacy_entry, &vcpu);
-> +	snp_vm_launch_start(vm, snp_default_policy());
-> +	snp_vm_launch_update(vm);
-> +
-> +	/* Bad ID data fails after the vCPU has already been protected. */
-> +	errno = 0;
-> +	TEST_ASSERT_EQ(__vm_sev_ioctl(vm, KVM_SEV_SNP_LAUNCH_FINISH, &finish), -1);
-> +	TEST_ASSERT_EQ(errno, EFAULT);
-> +	expect_vcpu_state_unavailable(vcpu, &state, EINVAL);
-> +	assert_vcpu_entry_failed(vcpu);
-> +	kvm_vm_free(vm);
-> +}
-> +
-> +static void test_vmsa_memslot_replacement(void)
-> +{
-> +	const gpa_t gpa = BIT_ULL(32) + PAGE_SIZE;
-> +	const u32 slot = 10;
-> +	struct kvm_sev_snp_vcpu_state state;
 > +	struct snp_test_vmsa *vmsa;
-> +	struct kvm_vcpu *vcpu;
-> +	struct kvm_vm *vm;
+> +	gpa_t gpa;
 > +
-> +	vm = create_direct_vmsa_vm(1, guest_legacy_entry, &vcpu);
+> +	gpa = ____vm_phy_pages_alloc(vm, 1, VMSA_MIN_GPA, slot, true, false);
+> +	TEST_ASSERT(gpa & (VMSA_PMD_SIZE - 1), "unsafe VMSA GPA");
 > +	vmsa = aligned_alloc(PAGE_SIZE, PAGE_SIZE);
 > +	TEST_ASSERT(vmsa, "Failed to allocate a VMSA source page");
-> +	snp_prepare_vmsa(vcpu, vmsa, guest_legacy_entry);
-> +	snp_vm_launch_start(vm, snp_default_policy());
+> +	snp_prepare_vmsa(vcpu, vmsa, guest_code);
 > +
-> +	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, gpa, slot, 1,
-> +				    KVM_MEM_GUEST_MEMFD);
+> +	snp_vm_launch_start(vm, snp_default_policy());
 > +	snp_launch_update_vmsa(vm, gpa, vmsa);
+> +	region = memslot2region(vm, slot);
+> +	sparsebit_clear(region->protected_phy_pages, gpa >> PAGE_SHIFT);
 > +	snp_vm_launch_update(vm);
 > +	snp_vm_launch_finish(vm);
 > +	snp_set_vcpu_state(vcpu, gpa);
-> +
-> +	/* SET can fault in a new page after hole punching. */
-> +	vm_guest_mem_punch_hole(vm, gpa, PAGE_SIZE);
-> +	snp_set_vcpu_state(vcpu, gpa);
-> +	assert_vcpu_entry_failed(vcpu);
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, KVM_SEV_SNP_VCPU_STATE_VMSA_VALID);
-> +	TEST_ASSERT_EQ(state.vmsa_gpa, gpa);
-> +
-> +	vm_mem_region_delete(vm, slot);
-> +	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, gpa, slot, 1,
-> +				    KVM_MEM_GUEST_MEMFD);
-> +	vm_mem_set_private(vm, gpa, PAGE_SIZE);
-> +	/* GET still reports the association while reload is pending. */
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, KVM_SEV_SNP_VCPU_STATE_VMSA_VALID);
-> +	TEST_ASSERT_EQ(state.vmsa_gpa, gpa);
-> +
-> +	/* The replacement page is ordinary data and fails guest entry. */
-> +	assert_vcpu_entry_failed(vcpu);
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, KVM_SEV_SNP_VCPU_STATE_VMSA_VALID);
-> +	TEST_ASSERT_EQ(state.vmsa_gpa, gpa);
-> +
-> +	vm_mem_region_delete(vm, slot);
-> +	expect_set_vcpu_state_error(vcpu, &state, EINVAL);
-> +	/* With no slot to resolve, reload clears the tracked GPA. */
-> +	assert_vcpu_entry_failed(vcpu);
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, 0);
-> +	TEST_ASSERT_EQ(state.vmsa_gpa, 0);
-> +
 > +	free(vmsa);
-> +	kvm_vm_free(vm);
 > +}
 > +
-> +static void test_invalid_requests(void)
+> +static void assert_invalid_input(const struct apic_id_response *response)
 > +{
-> +	const gpa_t shared_gpa = BIT_ULL(32) + PAGE_SIZE;
-> +	struct kvm_sev_snp_vcpu_state state = {
-> +		.valid_fields = KVM_SEV_SNP_VCPU_STATE_VMSA_VALID,
-> +	};
-> +	struct kvm_sev_snp_launch_update update = {
-> +		.len = PAGE_SIZE,
-> +		.type = KVM_SEV_SNP_PAGE_TYPE_ZERO,
-> +	};
-> +	struct kvm_vcpu *vcpu;
-> +	struct kvm_vm *vm;
-> +	gpa_t private_gpa;
-> +
-> +	vm = vm_create_with_one_vcpu(&vcpu, guest_legacy_entry);
-> +	expect_vcpu_state_unavailable(vcpu, &state, ENOTTY);
-> +	kvm_vm_free(vm);
-> +
-> +	vm = create_direct_vmsa_vm(1, guest_legacy_entry, &vcpu);
-> +	snp_vm_launch_start(vm, snp_default_policy());
-> +	private_gpa = ____vm_phy_pages_alloc(vm, 1, VMSA_MIN_GPA,
-> +					    vm->memslots[MEM_REGION_TEST_DATA], true, false);
-> +	TEST_ASSERT(private_gpa & (VMSA_PMD_SIZE - 1), "unsafe VMSA GPA");
-> +	vm_mem_set_private(vm, private_gpa, PAGE_SIZE);
-> +	update.gfn_start = private_gpa >> PAGE_SHIFT;
-> +	vm_sev_ioctl(vm, KVM_SEV_SNP_LAUNCH_UPDATE, &update);
-> +	exclude_from_normal_launch(vm, private_gpa, 1);
-> +	snp_vm_launch_update(vm);
-> +	snp_vm_launch_finish(vm);
-> +
-> +	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, shared_gpa, 10, 1, 0);
-> +
-> +	state.vmsa_gpa = private_gpa;
-> +	state.pad[4] = 1;
-> +	expect_set_vcpu_state_error(vcpu, &state, EINVAL);
-> +	state.pad[4] = 0;
-> +	state.valid_fields |= BIT_ULL(2);
-> +	expect_set_vcpu_state_error(vcpu, &state, EINVAL);
-> +	state.valid_fields &= ~BIT_ULL(2);
-> +	state.vmsa_gpa = private_gpa + 1;
-> +	expect_set_vcpu_state_error(vcpu, &state, EINVAL);
-> +	state.vmsa_gpa = VMSA_PMD_SIZE;
-> +	expect_set_vcpu_state_error(vcpu, &state, EINVAL);
-> +	state.vmsa_gpa = BIT_ULL(63) + PAGE_SIZE;
-> +	expect_set_vcpu_state_error(vcpu, &state, EINVAL);
-> +
-> +	/* Failed VMSA lookup must leave the GHCB registration unchanged. */
-> +	state.vmsa_gpa = shared_gpa;
-> +	state.ghcb_gpa = PAGE_SIZE;
-> +	state.valid_fields |= KVM_SEV_SNP_VCPU_STATE_GHCB_VALID;
-> +	expect_set_vcpu_state_error(vcpu, &state, EFAULT);
-> +
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, 0);
-> +	TEST_ASSERT_EQ(state.ghcb_gpa, 0);
-> +
-> +	/* SET accepts existing data backing.  VMRUN checks the RMP VMSA bit. */
-> +	snp_set_vcpu_state(vcpu, private_gpa);
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, KVM_SEV_SNP_VCPU_STATE_VMSA_VALID);
-> +	TEST_ASSERT_EQ(state.vmsa_gpa, private_gpa);
-> +	assert_vcpu_entry_failed(vcpu);
-> +
-> +	kvm_vm_free(vm);
+> +	TEST_ASSERT_EQ(response->info1, GHCB_HV_RESP_MALFORMED_INPUT);
+> +	TEST_ASSERT_EQ(response->info2, GHCB_ERR_INVALID_INPUT);
 > +}
 > +
-> +static void test_direct_vmsa_capability(void)
+> +static void assert_apic_id_list(const struct apic_id_desc *desc,
+> +				unsigned int nr_vcpus)
 > +{
-> +	struct kvm_enable_cap cap = {
-> +		.cap = KVM_CAP_SNP_DIRECT_VMSA,
-> +	};
+> +	bool seen[APIC_ID_BOUNDARY] = {};
+> +	size_t size = sizeof(*desc) + nr_vcpus * sizeof(desc->apic_ids[0]);
+> +	unsigned int i;
+> +
+> +	TEST_ASSERT_EQ(desc->nr_entries, nr_vcpus);
+> +	for (i = 0; i < nr_vcpus; i++) {
+> +		u32 id = desc->apic_ids[i];
+> +		u32 index = id / APIC_ID_STRIDE;
+> +
+> +		TEST_ASSERT(id % APIC_ID_STRIDE == 0 && index < nr_vcpus,
+> +			    "Unexpected APIC ID %u at entry %u", id, i);
+> +		TEST_ASSERT(!seen[index], "Duplicate APIC ID %u", id);
+> +		seen[index] = true;
+> +	}
+> +
+> +	TEST_ASSERT(buffer_has_pattern((const u8 *)desc + size, 2 * PAGE_SIZE - size),
+> +		    "GET_APIC_IDS wrote past the end of the descriptor");
+> +}
+> +
+> +static void run_apic_id_test(unsigned int nr_vcpus, bool direct)
+> +{
+> +	const gpa_t one_page_gpa = BIT_ULL(32);
 > +	struct vm_shape shape = {
 > +		.mode = VM_MODE_DEFAULT,
 > +		.type = KVM_X86_SNP_VM,
 > +	};
-> +	struct kvm_vm *vm;
-> +
-> +	vm = vm_create_barebones();
-> +	TEST_ASSERT_EQ(__vm_enable_cap(vm, KVM_CAP_SNP_DIRECT_VMSA, 0), -1);
-> +	TEST_ASSERT_EQ(errno, EINVAL);
-> +	kvm_vm_free(vm);
-> +
-> +	vm = __vm_create(shape, 1, 0);
-> +	TEST_ASSERT_EQ(__vm_enable_cap(vm, KVM_CAP_SNP_DIRECT_VMSA, 1), -1);
-> +	TEST_ASSERT_EQ(errno, EINVAL);
-> +	cap.args[3] = 1;
-> +	TEST_ASSERT_EQ(__vm_ioctl(vm, KVM_ENABLE_CAP, &cap), -1);
-> +	TEST_ASSERT_EQ(errno, EINVAL);
-> +	cap.args[3] = 0;
-> +	cap.flags = 1;
-> +	TEST_ASSERT_EQ(__vm_ioctl(vm, KVM_ENABLE_CAP, &cap), -1);
-> +	TEST_ASSERT_EQ(errno, EINVAL);
-> +	vm_enable_cap(vm, KVM_CAP_SNP_DIRECT_VMSA, 0);
-> +	vm_vcpu_add(vm, 0, guest_legacy_entry);
-> +	TEST_ASSERT_EQ(__vm_enable_cap(vm, KVM_CAP_SNP_DIRECT_VMSA, 0), -1);
-> +	TEST_ASSERT_EQ(errno, EINVAL);
-> +	kvm_vm_free(vm);
-> +}
-> +
-> +static void test_legacy_launch(void)
-> +{
-> +	struct kvm_sev_snp_vcpu_state state;
+> +	struct apic_id_results *results;
 > +	struct kvm_vcpu *vcpu;
 > +	struct kvm_vm *vm;
-> +	gva_t marker_gva;
-> +	u64 *marker;
+> +	void *list;
+> +	gva_t ghcb_gva, list_gva, results_gva;
+> +	gpa_t ghcb_gpa, list_gpa;
+> +	unsigned int i;
+> +	int ret;
 > +
-> +	vm = vm_sev_create_with_one_vcpu(KVM_X86_SNP_VM, guest_legacy_entry, &vcpu);
-> +	marker_gva = vm_alloc_shared(vm, PAGE_SIZE, KVM_UTIL_MIN_VADDR,
-> +				     MEM_REGION_TEST_DATA);
-> +	marker = addr_gva2hva(vm, marker_gva);
-> +	vcpu_args_set(vcpu, 1, marker_gva);
-> +	vm_sev_launch(vm, snp_default_policy(), NULL);
-> +	snp_get_vcpu_state(vcpu, &state);
-> +	TEST_ASSERT_EQ(state.valid_fields, 0);
-> +	TEST_ASSERT_EQ(state.vmsa_gpa, 0);
-> +	expect_set_vcpu_state_error(vcpu, &state, EINVAL);
+> +	kvm_set_files_rlimit(nr_vcpus);
+> +	vm = __vm_create(shape, 1, 0);
+> +	if (direct)
+> +		vm_enable_cap(vm, KVM_CAP_SNP_DIRECT_VMSA, 0);
+> +	vcpu = vm_vcpu_add(vm, 0, guest_code);
+> +	for (i = 1; i < nr_vcpus; i++)
+> +		__vm_vcpu_add(vm, i * APIC_ID_STRIDE);
+> +	kvm_arch_vm_finalize_vcpus(vm);
 > +
-> +	*marker = 0;
-> +	assert_vcpu_terminated(vcpu);
-> +	TEST_ASSERT_EQ(*marker, LEGACY_MARKER);
+> +	ghcb_gva = vm_alloc_shared(vm, PAGE_SIZE, KVM_UTIL_MIN_VADDR,
+> +				   MEM_REGION_TEST_DATA);
+> +	list_gva = vm_alloc_shared(vm, 2 * PAGE_SIZE, KVM_UTIL_MIN_VADDR,
+> +				   MEM_REGION_TEST_DATA);
+> +	results_gva = vm_alloc_shared(vm, PAGE_SIZE, KVM_UTIL_MIN_VADDR,
+> +				      MEM_REGION_TEST_DATA);
+> +	ghcb_gpa = addr_gva2gpa(vm, ghcb_gva);
+> +	list_gpa = addr_gva2gpa(vm, list_gva);
+> +	list = addr_gva2hva(vm, list_gva);
+> +	results = addr_gva2hva(vm, results_gva);
+> +
+> +	vcpu_args_set(vcpu, 6, ghcb_gva, ghcb_gpa, list_gva, list_gpa,
+> +		      results_gva, direct ? (u64)nr_vcpus : 0);
+> +	memset(list, BUFFER_PATTERN, 2 * PAGE_SIZE);
+> +	memset(results, 0, PAGE_SIZE);
+> +	if (direct) {
+> +		/* The launch range iterator uses GFN 0 as its end sentinel. */
+> +		results->private_gpa = vm_phy_pages_alloc(vm, 2, MEM_REGION_TEST_DATA);
+> +		/* A writable first page followed by an unmapped page. */
+> +		vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, one_page_gpa, 10, 1, 0);
+> +		memset(addr_gpa2hva(vm, one_page_gpa), BUFFER_PATTERN, PAGE_SIZE);
+> +		results->one_page_gpa = one_page_gpa;
+> +		launch_direct_bsp(vcpu);
+> +	} else {
+> +		vm_sev_launch(vm, snp_default_policy(), NULL);
+> +	}
+> +
+> +	ret = _vcpu_run(vcpu);
+> +	if (ret && vcpu->run->exit_reason == KVM_EXIT_MEMORY_FAULT)
+> +		TEST_FAIL("KVM_RUN %s/%u vCPUs: errno=%d GPA=%#llx size=%#llx flags=%#llx",
+> +			  direct ? "direct" : "legacy", nr_vcpus, errno,
+> +			  vcpu->run->memory_fault.gpa, vcpu->run->memory_fault.size,
+> +			  vcpu->run->memory_fault.flags);
+> +	TEST_ASSERT(!ret, KVM_IOCTL_ERROR(KVM_RUN, ret));
+> +	TEST_ASSERT_EQ(vcpu->run->exit_reason, KVM_EXIT_SYSTEM_EVENT);
+> +	TEST_ASSERT_EQ(vcpu->run->system_event.type, KVM_SYSTEM_EVENT_SEV_TERM);
+> +
+> +	TEST_ASSERT_EQ(results->features_nae_status, 0);
+> +	TEST_ASSERT_EQ(results->features_msr, results->features_nae);
+> +	TEST_ASSERT_EQ(!!(results->features_msr & GHCB_HV_FT_APIC_ID_LIST), direct);
+> +	if (!direct) {
+> +		TEST_ASSERT_EQ(results->valid.info1, GHCB_HV_RESP_MALFORMED_INPUT);
+> +		TEST_ASSERT_EQ(results->valid.info2, GHCB_ERR_INVALID_EVENT);
+> +		TEST_ASSERT(buffer_has_pattern(list, 2 * PAGE_SIZE),
+> +			    "GET_APIC_IDS modified the legacy guest's buffer");
+> +		kvm_vm_free(vm);
+> +		return;
+> +	}
+> +
+> +	TEST_ASSERT_EQ(results->missing.info1, GHCB_HV_RESP_MALFORMED_INPUT);
+> +	TEST_ASSERT_EQ(results->missing.info2, GHCB_ERR_MISSING_INPUT);
+> +	TEST_ASSERT_EQ(results->zero.info1, 0);
+> +	TEST_ASSERT_EQ(results->zero.info2, 0);
+> +	TEST_ASSERT_EQ(results->zero.pages,
+> +		       DIV_ROUND_UP(sizeof(struct apic_id_desc) + nr_vcpus * sizeof(u32),
+> +				    PAGE_SIZE));
+> +	if (nr_vcpus == APIC_ID_BOUNDARY) {
+> +		TEST_ASSERT_EQ(results->undersized.info1, 0);
+> +		TEST_ASSERT_EQ(results->undersized.info2, 0);
+> +		TEST_ASSERT_EQ(results->undersized.pages, 2);
+> +	}
+> +	assert_invalid_input(&results->misaligned);
+> +	assert_invalid_input(&results->out_of_range);
+> +	assert_invalid_input(&results->private);
+> +	assert_invalid_input(&results->unmapped);
+> +	assert_invalid_input(&results->partial);
+> +	TEST_ASSERT(results->list_unchanged,
+> +		    "GET_APIC_IDS modified an invalid or undersized buffer");
+> +	TEST_ASSERT(buffer_has_pattern(addr_gpa2hva(vm, one_page_gpa), PAGE_SIZE),
+> +		    "GET_APIC_IDS modified the mapped part of an invalid buffer");
+> +	TEST_ASSERT_EQ(results->valid.info1, 0);
+> +	TEST_ASSERT_EQ(results->valid.info2, 0);
+> +	TEST_ASSERT_EQ(results->valid.pages, 2);
+> +	assert_apic_id_list(list, nr_vcpus);
+> +
 > +	kvm_vm_free(vm);
 > +}
 > +
 > +int main(int argc, char *argv[])
 > +{
-> +	TEST_REQUIRE(kvm_check_cap(KVM_CAP_SNP_VCPU_STATE));
-> +	TEST_REQUIRE(kvm_check_cap(KVM_CAP_SNP_DIRECT_VMSA));
-> +	TEST_ASSERT(sizeof(struct snp_test_vmsa) <= PAGE_SIZE, "VMSA structure is too large");
+> +	unsigned int max_vcpus;
 > +
-> +	test_direct_vmsa_capability();
-> +	test_ghcb_registration();
-> +	test_failed_launch_finish();
-> +	test_vmsa_memslot_replacement();
-> +	test_invalid_requests();
-> +	test_direct_vmsa();
-> +	test_legacy_launch();
+> +	TEST_REQUIRE(kvm_check_cap(KVM_CAP_VM_TYPES) & BIT(KVM_X86_SNP_VM));
+> +	TEST_REQUIRE(kvm_check_cap(KVM_CAP_SNP_DIRECT_VMSA));
+> +	TEST_REQUIRE(kvm_check_cap(KVM_CAP_SNP_VCPU_STATE));
+> +	run_apic_id_test(2, false);
+> +	run_apic_id_test(2, true);
+> +
+> +	/* 1024 IDs cross the one-page descriptor boundary. */
+> +	max_vcpus = kvm_check_cap(KVM_CAP_MAX_VCPUS);
+> +	if (max_vcpus >= APIC_ID_BOUNDARY)
+> +		run_apic_id_test(APIC_ID_BOUNDARY, true);
+> +	else
+> +		pr_info("Skipping vCPU-count boundary test (max vCPUs: %u)\n", max_vcpus);
+> +
 > +	return 0;
 > +}
 > -- 
