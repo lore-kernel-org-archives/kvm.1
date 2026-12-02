@@ -1,55 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.61.253
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796185958;
-	b=tVyjfbk19vunWburUqUe82iX8my8yjzYwcB01ImrBt10XAWTY/inXY7aPd24SiOSIeVF
-	 IapAe8AZw9YMIGfSfV5n06MCEsQ/5/tOLlDqiAuMAfkHL+1lKyobxcgCYiMKdTRF+l/vs
-	 vfGrndyhZSw3sblj1ylK4vVHY48z1U26ZG0LxHY3KDwDUEO/moxoufZIsUeG47h2IuTut
-	 yR45qeJMzaKif6zKzHqml/3cXl9T28K1imr+IMRSwktb9HAsgQxE3p8wfeRAcH77enzft
-	 G387/DxlOuo9RnGHipY/yZgT+4MM8Yo2a+aEUc3BYwOOB9kzbLhTyAwvVgT+WA4PHsQ==
+	t=1796186744;
+	b=H4OL5ODqQnJnM0U4sZ9fbuI+/JUnuS/q+qGU9ILl6uFVo0FK+MRxJ2OWAJqd7mcOP+MX
+	 DmeStWTzcPwU3VwzPgdj0eoxH+JLs1UrGZRwQs3Zy8bqqbCuo/8p9XuZYwbWkvOG5UZjr
+	 xNeVPWmAw/7c7aDan0vcLg9z1OPC2XMLAMyLDYcJAFnNDkycI2vh5a01K59DbtM/ze8UL
+	 35UPkuo7FC8fNSsYZGfhb2IL6vu56aU5CxBMQdwr1KE93HmPhKTdHZu6is6PAjq6xG58b
+	 MSiDHDiHZkwJxx6dOXumpFfT3BAFEYSDJ8F33JxHSa5WOCwjeXU5OBaKjNiDqekEPsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185958;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QiO3Ktgm+8qWGGtQ7AxW5H9ehR2V6uBs8mEdo7pw7KU=;
-	b=QiXhs1+XUOTzVUP4hlwKLXEP16I1WoNg36U7ah0fJ/dfSdqNrFticSJSa08PA5WPURhH
-	 uhP5wI6ATgYdD7udn8b3yI3afA6rQrlrXQaDB6Qg7Gca861Bsoh/HpWX1cjfO8witRJXw
-	 fZ+68LuDOq7C/sBeqbhmjFt+fuVW0fvZ5IB8PFGRp4uyC9Jx6B119PfPjaU62xQFy8xLS
-	 T8djxe0Tc+x2AiL4Crbo9dh8JsuxC2cwEf6Ctqn3rhkbhJycKZTCSoM2B+qnIwaxiqK2h
-	 UcDVOQ/VvFFAb+vMjhOTl3TRTHqpjuMH/wcjlOqyIxy7jXUjLrOLGzitVdz6yHqNtrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796186744;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=rCUsgw0n8r2jjnAi+qmNUE26vY0kHKW+BQybsuAMs+I=;
+	b=lA6UiXqb7VnPxFM3OYUFQc/T5eE7dd+6PdzmO2YGW35Q7p+AVVb2mGLvax2Y426chTfn
+	 fzjS//QlPdG/WB0ya9SY21TXDDUcceIURS9fZwOwLpTY2MPnLpuRCNrpjxjMS+nk8jYml
+	 wRVS9RtJp+BCHNQJ0EAWB55LJ3lt8lpgGHi9Sf1L5k1ZDhAtcYEmX1qwjbflTclb12Uq3
+	 3Eih8Q4LOd960KH2DbXPzZZ89kKeZkZsdg5/r3PZn39C5Es/6RamcLXKBwrQn5lY2bKSt
+	 b2ObGTAjlC1DqQN0ybeYB1kPLWK9afzMpchK/I0OT8wkuA4a0XowRKwfOyZTifybeCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iR+MdXxd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=Yf9EjtNL;
+	arc=none smtp.remote-ip=139.138.61.253
+Received: from esa8.hc1455-7.c3s2.iphmx.com (esa8.hc1455-7.c3s2.iphmx.com [139.138.61.253])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458AA606A327
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 04:32:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE692606A322;
+	Wed,  2 Dec 2026 04:45:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE692606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iR+MdXxd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4EB11F00919
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 04:32:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796185957;
-	bh=QiO3Ktgm+8qWGGtQ7AxW5H9ehR2V6uBs8mEdo7pw7KU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=iR+MdXxdiLwjC1eMQ2pokPb9yjvqgpb4QRePBJ/8bIVp9EwghG7Js3wF53lqWePWN
-	 QHG+pk/ialSAQmLLdXUoeHdApNCLaNmAx8M5BaMBG1hH4mPEd2t0ZUHHKntnu3Dc0C
-	 NHunCTCfAa5wPUXPREyUbPR/ME3NHzSbYU6+Lu3GeyEsDW+npz4w2M4T2AnrJd6o2t
-	 rFse/msQIsAf/cwGHa7ZkvC65nmMGBxS0reLvXMl6JPVAQYf4ue+mYvHW8fOdjnG+M
-	 UfA50MmUxjb9P4r/a0LJgqYJcz78mrYdHFTP6Sff2laTtjXVWHuf5SCk91DlfkL7Js
-	 /iCJhy+94nqcw==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so2213872066b.2
-        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 20:32:37 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFg3sFuYva6PZbr6hzazr0pdTRqd9p8Zo4KEVVkYQXVJhPGMqnPyRWOZkGZvHKrMb93Y+A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/MCoEriXJJ9M4LEvpJrMGDW2R0Qa8XkxZd+tV06SW7fVCAwxSS
-	+BopxzrXJp88QmKUcmCJL+cOzg6Mn+Ul1MDu1W+eqR1EFxW5jxdQLcT9Okw+WWf6RbsAGSCxIGQ
-	nTycTn0XNl5qK81hmW1Epx+KhEtqPaRI=
-X-Received: by 2002:a17:907:a890:b0:c41:266:68a7 with SMTP id
- a640c23a62f3a-c513aacd82cmr3220932566b.10.1796185956766; Tue, 01 Dec 2026
- 20:32:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=Yf9EjtNL
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1796186742; x=1827722742;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=2CCLcXc+oc2RNp/jpz67z5fyOgoobi4Xf3mFHIFIKco=;
+  b=Yf9EjtNLqzLn3/Ft2a7pfSEDlrhczWmabxa+bCCaXl2+nMrgnnVmZt10
+   5Q80KOWfWdeJa8/YDMVi2F3euLZd9b3P8ZWiQryQ/HNI7GHz56zJqtXLp
+   ePCdWkOi4YS2yFbrVVX953NOp/am0hHj0HyCC7595Fxv6T3KQGtAa0jR9
+   cvsHUUDa+U2yAKXQeU5apBNbIxm1kH+bHYRF4ycVAth+ixrtIQ94JGvZE
+   pLn7ofnTAKT1HPizGGgRrv+/mTCj6ZbHFuLLPSvnCSypJwR77OON1MwDi
+   z0TujdtqDkYTknDnFAQw+tkv/7uBTczQSC9h7241Qiq5BE0+L4BR9wZWn
+   Q==;
+X-CSE-ConnectionGUID: /97gwTkSQZaP1X/gXgfiIw==
+X-CSE-MsgGUID: To0wbyJrQIStsj3F8cOkQw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="251879389"
+X-IronPort-AV: E=Sophos;i="6.27,246,1786978800"; 
+   d="scan'208";a="251879389"
+Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
+  by esa8.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 13:45:34 +0900
+Received: from az2uksmgm1.o.css.fujitsu.com (unknown [10.151.22.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id BE16EC023FD;
+	Wed,  2 Dec 2026 04:45:34 +0000 (UTC)
+Received: from az2uksmom2.o.css.fujitsu.com (unknown [10.151.22.203])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2uksmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id 7EC3A8D828A;
+	Wed,  2 Dec 2026 04:45:34 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.229.201])
+	by az2uksmom2.o.css.fujitsu.com (Postfix) with SMTP id 863191400F30;
+	Wed,  2 Dec 2026 04:45:22 +0000 (UTC)
+Date: Wed, 2 Dec 2026 13:45:22 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
+	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
+Subject: Re: [PATCH v5 00/11] KVM: arm64: CCA: Prepare Realm memory management
+Message-ID: <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
+References: <20261130142534.219108-1-steven.price@arm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,83 +94,37 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-3-yosry@kernel.org>
- <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal> <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
- <aw9w9k2viyG573Km@seanjc-mac.roam.internal> <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
-In-Reply-To: <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 1 Dec 2026 20:32:25 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
-X-Gm-Features: Aa3M54p9lhcWU2KajfZSFlXQkf6czaus5KCLK0dURPBFyNv05-9uj2TRzER1zlE
-Message-ID: <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
-Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
- to guest LVTPC
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-Cc: Sean Christopherson <seanjc@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
-	Mingwei Zhang <mizhang@google.com>, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261130142534.219108-1-steven.price@arm.com>
 
-On Tue, Dec 1, 2026 at 7:39=E2=80=AFPM Mi, Dapeng <dapeng1.mi@linux.intel.c=
-om> wrote:
->
->
-> On 12/2/2026 9:14 AM, Sean Christopherson wrote:
-> > On Tue, Dec 01, 2026, Yosry Ahmed wrote:
-> >> On Tue, Dec 1, 2026 at 3:50=E2=80=AFPM Sean Christopherson <seanjc@goo=
-gle.com> wrote:
-> >>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
-> >>>> When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
-> >>>> switching to guest LVTPC. Otherwise, the host perf NMI handler may s=
-et
-> >>>> bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Intel,
-> >>>> through __intel_pmu_enable_all()).
-> >>> But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs, n=
-o?
-> >> If I am reading the code correctly, perf_event_nmi_handler() ->
-> >> intel_pmu_handle_irq() -> __intel_pmu_enable_all() will be executed on
-> >> an NMI even if it wasn't a perf NMI (__intel_pmu_enable_all() is
-> >> called in the done label even if status is clear), but I might be
-> >> mistaken.
-> > That feels like a perf bug?  I would expect perf_load_guest_context() t=
-o prevent
-> > trying to enable perf events.
+On 11/30 14:25, Steven Price wrote:
+> This series adds the memory management plumbing for CCA, building on the
+> basic RMM support [1]. Thanks to everyone who reviewed and tested the
+> earlier versions.
+> 
+> The patches introduce internal Realm VM state, prepare Realm stage-2
+> setup and teardown, and provide RTT mapping and invalidation helpers.
+> Realm memslots are restricted to the lower half of the IPA space because
+> the protected and shared halves alias each other. The final patch
+> connects the helpers to KVM's stage-2 MMU operations.
+> 
+> This is the memory management portion of the larger Realm host series.
+> Realm descriptor creation, REC entry and exit, activation, and the new
+> uAPI follow in the integration stack. This series alone does not enable
+> Realm creation.
+> 
+> The integration branch [2] includes Realm creation, REC entry and exit,
+> and the remaining host support on top of this series. The MM branch [3]
+> contains just this series.
 
-IIUC, perf not clearing PERF_GLOBAL_CTRL after
-perf_load_guest_context() is the reason KVM clears PERF_GLOBAL_CTRL
-here to begin with:
-https://lore.kernel.org/all/aR43LoV1ti5-2WRD@google.com/.
+Hi Steve,
 
-> perf_load_guest_context() schedule out all host events, and
-> perf_event_nmi_handler() should early return and don't touch any PMU MSRs
-> if active_events is 0. While the issue is that active_events currently
-> doesn't really track the active events as what it intends. Instead, it
-> seems to track the created events regardless of it's active. This is a pe=
-rf
-> bug.
->
-> It's intended to clear GLOBAL_CTRL MSR before calling
-> perf_load_guest_lvtpc(), it prevents triggering PMI from hit into
-> perf_load_guest_lvtpc().
->
-> It looks the better way to fix this issue is to make active_events really
-> track the active events (increase/decrease active_events in
-> x86_pmu_add()/x86_pmu_del()).
+I've tested the v5 integration branch on our real hardware, and I
+haven't seen any issues so far.
 
-If active_events is always 0 while the guest LVTPC is loaded, then we
-can probably drop guest_lvtpc_loaded, right?
+For the series:
+Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
 
-Having perf clear GLOBAL_CTRL when no events are active (e.g. in
-perf_load_guest_context() and in the NMI handler) would also let KVM
-drop the MSR write completely. It seems like that's what Peter and
-Sean initially expected based on the discussion linked above
-
-Anyway, either of the above seems like it may be a more intrusive fix
-for stable, but if Sean/Peter think it's fine then it works for me
-too.
+I'd also like to review the series if time permits, but unfortunately
+I've only had enough bandwidth for testing so far :D
