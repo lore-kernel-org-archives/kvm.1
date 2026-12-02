@@ -1,85 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796253343;
-	b=UP/StwAFQn8+gtjW1mDG1RFbJZoEjYQPuq8dSmODPH2yrjxA8EKxF579P+/MxXWmNIA3
-	 U3MN347sG5sXxbsqIK64GtZqs4fPQRBDrmZuRygdINnDT+F+H219hWklmc1B+sQYYvTMD
-	 37VZxHozFBPt1KFbuHC+UXz3UU430790GEeJ+6RqWXL/wVGc477fL/jUzHZFC7vlLoL5h
-	 qIINokDRPyp8aiinZRWfYyoQHU5W/pzuyN71B3YLilm/JBML3ff61QosvNtJZoOBiKP/t
-	 CbxAOOqM987+mIHMOfjkhlXIyqY7hBE5zafk2dGjzrESP/MxX5dnLSTL47jSnP2pkUQ==
+	t=1796253584;
+	b=hQWs78BMcgKcWME++oGW5fL5hTNO07S3w4QvvspQ4YkeoadglaggbL6f84rWlcZBozp0
+	 02LuCBzUN2f9KeIJzFowUp61YZSRtL9AQZW4NKS/rPOw/DAXhXK7431fnjdFWP7K0AF0Z
+	 htvDt29+5YOTAYrm489bigxr2JmCdtTCzKkdjOJo1i9zLdwVKllwKwJu45xQ2OwrjRLaT
+	 omG8lhaUybmdeIr1rwhCWPFlOZenXCk+1UIRL30N7YOXeuqUiJTbkBY/TLPUR3o+JKxDR
+	 Y83f3ELVoyDdewJoeBqXfcLK58kqaSr1Hp8g1A76DrM6au4rNDMNOtUAexxi7H2jSbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796253343;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version;
-	bh=QQNYI+iadF2fb0u0RdmHeum4DI9VF2V0AjRcaRsSnhU=;
-	b=c3DlCGTxJ1nVJmFtSw1BIPXyZ2RuAhbPM/OlFPibxRmhWAow3aJy9xbfnd24oHNNfjhV
-	 3ToGXvwF/x+36RzcV1ueVjldb7Xgru+EVAJ/EfDc2/egzwMrnKoRv9rNvanSAuZmT8T8D
-	 ue+iVlx1FY64erY7UsTrN7p5nBSS2m89vVwrsgehxDBe3me+QSU+0aiotplcdIwwwiL+i
-	 LUxinBh5dwhSHwYD0SbvVBmNa3ZDiyokmYePoWiKfR0YV09Ibyhiox1tupousuTF8cIF7
-	 +BePexp4Trm3b3/SVicQIi1p6VswJ7LnX5MIDQYiCMDqUFPF/Spe8CEpdnAdhFoRZ1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796253584;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=M0kWpO0xmUA/aLLLky+zUz37HyUUdFOEEtJy5seodeo=;
+	b=P6ikYhSrrQvZA5BHaIpfkZDAVT3PFvprkccQiDSgMgUErL6e7f5uHph6ZzTozUvl0sx3
+	 fSOLACfsaQ78yLRNJVYnXMaa7qOmGW4Ehr0rUH1oJGA8wGZCqIxV7/Hx7jD2vOi4fA5Ou
+	 OUmq8cNU0HyVwnBa7uVave+EoSXPNddArxo18aCjymz5xJGrr7Ae/dli4y66/QNEHgkcm
+	 HEGgXYZjFyUdjDH0wTZI5wPzQUNW+cGw+k5e4QCHe4QngUQBBuEAJy9FSX9u7n1NhVzB5
+	 +ao3vESjBc8lz45U9/GffJcbviJgCv6ilsxexoZTEiMP2zK1AXqBC6XABIS+55j2oPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="jFjce8/3";
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=CoSjUVpQ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=GIPBOhx6;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4235E606A322;
-	Wed,  2 Dec 2026 23:15:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4235E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E91606A322
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 23:19:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E91606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=jFjce8/3
-Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LFQcS045497;
-	Wed, 2 Dec 2026 15:15:32 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=QQNYI+iadF2
-	fb0u0RdmHeum4DI9VF2V0AjRcaRsSnhU=; b=jFjce8/35apJUggcJEVzNhzyUh/
-	5csFuqwm9mOx2L6uZoqZkuRmO2DK2eInykJMo0/sNQayIYTqua9hz84kIvvezGJ1
-	ryhzxMbMJIZ/ywyyiKpzHESzd/eAdt/6xjMGwQXCl6gtfMhyesqycNsk3lZj0F6z
-	P0U+LyTD07r2N2m3PhJEu17bL1nMFTmxZFqYPvDUnaFw0T/GNvAzC5e90fHkJ0US
-	89QWnUNxxuMMJia3C/uT6DIYL8yzuc8d+I1C1lAPoINtW1yi7KRwav0YYlfchQ3y
-	FIhqKP57o/z0GbIvVVV1Ivh3V9YTLOEw/vczNfJx0nh7Ec2yVmqO5Wo6vAQ==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja2qwb12q-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 02 Dec 2026 15:15:32 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
- (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 2 Dec
- 2026 23:15:31 +0000
-Date: Wed, 2 Dec 2026 15:15:29 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Andrew Stellman <bugs@stellman-greene.com>
-CC: Stefan Hajnoczi <stefanha@redhat.com>,
-        Stefano Garzarella
-	<sgarzare@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Eugenio =?iso-8859-1?Q?P=E9rez?=
-	<eperezma@redhat.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        "David S.
- Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman
-	<horms@kernel.org>,
-        <virtualization@lists.linux.dev>, <kvm@vger.kernel.org>,
-        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net] vsock/virtio: wait for EOM before reporting
- SEQPACKET readable
-Message-ID: <axCmkcXoW3BfkfKa@devvm29614.prn0.facebook.com>
-References: <20261202181307.73934-1-bugs@stellman-greene.com>
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=CoSjUVpQ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=GIPBOhx6
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id 9BFB1EC035D
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 18:19:41 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Wed, 02 Dec 2026 18:19:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796253581;
+	 x=1796339981; bh=M0kWpO0xmUA/aLLLky+zUz37HyUUdFOEEtJy5seodeo=; b=
+	CoSjUVpQCqJNXEN0FwDUaFPiw3B2sefvEo7lVSE8+zbhGGem4KniBdp2N6HUCPuE
+	X1THLog85n9bCmckRgROphfJENJphCMMYWZubmN3I7PzGFJGlgv14fShbDxlwJE1
+	aes4SePIEkdAfw7QXrxrgwN94dB4R8MVvmGVgEgr+NcJYVU/RWcfYsmtCNya4NSZ
+	/Jrn7eZNcHXIdcefBPFmAfssW0/8IgIyspys99QV9gIEyn10SWlU07zvXiFO5h5G
+	MW44BjadTmy1x5P7HP94SUOh5IcLrPAhoprpCYb67jdwmTZt7pgaL4IxLha+2cKe
+	cKlrImHJIlQ4+CEYYcLGHg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796253581; x=
+	1796339981; bh=M0kWpO0xmUA/aLLLky+zUz37HyUUdFOEEtJy5seodeo=; b=G
+	IPBOhx6iWF295jgewMpmQJlLrpwXR1VYiunDs8LKibnzggbDOfE+IJsEliz5NdZI
+	hPQ8d/2WxDJEdN50KMOyg+xNZbhIbPdOJILIihLlAwg7SOKlxzVXQXW8pQ7jnoWx
+	vh9kgYah7psMUQdX4ujRU3lYiUA5OQ74uFwXPJB2AzSDLPdDNq9yFoxiciy8k+os
+	BiPOuz7aQFM1ipmHPgxYyrRCb6J+BRHdXDiN2EnjbrabEiTt27lch8f9tXfXMTsh
+	2VCvaOBXOOZGSCLcYC2Z6hdnmwyxLf2hUMGiuyafmJU7QsexHU0rBBKvFsZo2c6S
+	Jj+sSa5+2/zI5gXUN4HcA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796253581; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:YkhBxorQ6DcxH3q/fjce6fhG6UZZEdguHmcOlFWIeQOtM9E
+	snMp48r5h3ok23rCGR/BhBjK685r3hr+aeVZLKEmHa83LMIGnQWRVsHQUqxgEoP3
+	fhcTO+cOCYOxpuKZ1vWtN1mGFOUvg1DwUI32bDGor2m1KwYb5E9Q5r1or3b4bsIo
+	huPENGyJxjw1iwAwsZ0nQkpJ8seXlpAEwlwfOfRh7pCK1CX8AztxGfp6AEGglsgL
+	5ukerxFcnOqFb4UvdkX3MX4uf2avGktHZNcV2gCaIytDLUMkoXrQTYbXafCwbeS+
+	OjfqHqsQxASNg9EvKS4h5QnLcGIapi4+2r7M5OA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:EtPPNx1EjygbFezPDbQP3Pz38JHidk8WRLLfNCkDfEE=:XUSBbsYugn43EQPUknnDJWwHDsp6ILuJpzA02y+Jgpg=;
+X-ME-Sender: <xms:jacQa3WSr_mEahFCoBPSr5SuM8Qzfs8-HptJZW18-0BYKPJo5iMvRQ>
+    <xme:jacQa3tLMbKeWaHt3JvSnxyu-gsBDxIQjg2tWJlrKnDnZ9XFdIRls0DgA-FdkPTJF
+    adPkFLhaLMixxEUwZ_YUY04dtDa8VVPcwe3Kp2lOZH4B3pePef6Jnk>
+X-ME-Received: <xmr:jacQay6zyjE6PWMoeqUrZPPRCeMzD0O2hyHju3_xRmHl2O0bFccpC5sJSAhZ6A>
+X-ME-Proxy-Cause: dmFkZTEXyJb/eDIsSuK7ylBpLNPCpyBiPHtP5oCEDymQX6axQbKaf//wvBpF5DodnHZQmQ
+    CPcje2n4s4+jBJlsN5S4zJn5/+3MY94vy8XAJ5zfIVL9vALh9DKVxdzS4+p+FXyDMg3Qq5
+    gCv7O1RNVQoPOK2cUfwQx8KrqlLE4ZKVuVahi8OTwdk1v0o4xuAJX32kPNM9Xxlm4sugYa
+    hQIMy30wwn1jJAIi93mvI3Mj2yo8Ks3GSQbaVyIrn2V/fXGk345CghTD8xQ3I8y68y1+bp
+    bwCW9rFjOYYdIvmp2b3gUCcXkFG16jep2G4r/+dNf77mkLDHUv/rGMo3vDMdWkfP5DoAtH
+    nWHXVBgkC9jFb0rAsSNtcJzwGNCr7YS6PRY9x3Pd5MY9LofzPqq6cF0Xc5Jz/EpJV3MXvx
+    bUo4eb85Ev9HI5sWbmnzEJMoyPygs17tk9rm15PtWWc5RNC4oUfQAOtXYUYQJQtofyUXTG
+    2sgxpFCGJmTUfkkOY5Lx8K7ZNoQrQuxDpsBp7V9oF66zlX2f/eHku/oWH618GM7t6EVnL6
+    tDborG6To1zvHVIQJdNUdyAG9HBNpwvscZpmPMoSzSgI48Fm9ernkMM/C1oYRY1hB/o+cW
+    rjq8UjwDaT8nCmzgyKMZ5NK6f5kXwAKZDgF8aW0E/RYOJwR5ZD6ANX5pdTyA
+X-ME-Proxy: <xmx:jacQayQdHLVS2QwH4ETVlfYacZF8FQC2BF8JikdNs8Wm_tEDXr_WJA>
+    <xmx:jacQa9vhRvFyS6uKZAT5V7idncuCa8Idzr4qERy_zKtXwysOwjxBKA>
+    <xmx:jacQa8-Lau_39RGvPKV9-ulgmx5MG0kKyBrJuTyOI32RELM3rOH0Gg>
+    <xmx:jacQa-yLt6cKmVVFDj47ZLs9H8PIHXPZr0weePyJgHHmEuasEkdHjg>
+    <xmx:jacQa0gt4GahztrzA0wBwDaASpZwv7pqt8oQvNNVxiBihEJUUUX6CPsX>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 2 Dec 2026 18:19:40 -0500 (EST)
+Date: Wed, 2 Dec 2026 16:19:11 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: <mhonap@nvidia.com>
+Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>,
+ <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>,
+ alex@shazbot.org
+Subject: Re: [PATCH 5/5] vfio/pci: Refuse ioeventfds and dma-buf exports
+ over excluded ranges
+Message-ID: <20261202161911.1fc80ac4@shazbot.org>
+In-Reply-To: <20261202093250.1683744-6-mhonap@nvidia.com>
+References: <20261202093250.1683744-1-mhonap@nvidia.com>
+	<20261202093250.1683744-6-mhonap@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -89,87 +129,128 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261202181307.73934-1-bugs@stellman-greene.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA5MiBTYWx0ZWRfXxM45X8INHrUo
- YIOVq8GAtQi7bxh2OWcWn2iCOijYuZSRgLi0OPsNvcFySZ9gPYLGXJhY3vSmVMUU4NEOQqcH90z
- PT9+T2Ei/9wxZTy7h3IfE5ipDlQLaDA1M0TtBX4CY7HDKNb/6tHakXmkTQil1VUg5hXwIkA0XAg
- xP4SO5bJpwuk7JVbp4hTRxqSVHOooaLpIUns84evMbNUOitszC8F05Hj1f2cntIxdQhYlz1vOGo
- eIhBg6QZPYENo7Ak4rWA8saBRf+awrmAsmIU3IY+jcGImD3iqZ/+Tc2wiIgHLXrxG31xhIJv1+v
- 6Kx5uIpOgyhnJlqS3cJQd2Ox8ZLp247JRIv4gHjjoSv/E9JjiYVdpSJ4izc1skl8V/rkJgedinT
- 2j96QldSUZ1AorhlKTRf/Lp6IGUwgHAJwOq7OES0OA9n5NpXuXxRddqD7nzSy/aNEVu+L9wSYI+
- N3vFcySd2Sg3m8XQ7AQ==
-X-Proofpoint-ORIG-GUID: IHOgz57vixSRNKS2do4b1ri2xtS1MoPj
-X-Authority-Analysis: v=2.4 cv=dK8zC+Zb c=1 sm=1 tr=0 ts=6b10a694 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22 a=NEAV23lmAAAA:8
- a=9FA5dTSvAAAA:8 a=MpY7FBy0DexmbPu5EYgA:9 a=CjuIK1q_8ugA:10
- a=SJrKH111sO7Rm7Y-nST0:22
-X-Proofpoint-GUID: IHOgz57vixSRNKS2do4b1ri2xtS1MoPj
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA5MiBTYWx0ZWRfXz+JNrBdmJrsb
- bcM1364nv4NeR1nKaoEB3nv2I+KKScqZR/3fyC2K3J/mqVHQGWSXf5zYF6c5PFLeJ9JO7HlbTN3
- g4Rj29Gw7mGD9trwlQUuSjZQp+moZfg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 01:13:07PM -0500, Andrew Stellman wrote:
-> From: Andrew Stellman <astellman@stellman-greene.com>
+On Wed, 2 Dec 2026 15:02:50 +0530
+<mhonap@nvidia.com> wrote:
+
+> From: Manish Honap <mhonap@nvidia.com>
 > 
-> virtio_transport_notify_poll_in() compares queued bytes with the
-> receive low-water mark for every socket type, but SEQPACKET recv() only
-> returns a message once its EOM packet has arrived. When only the first
-> packet of a message larger than 64 KiB is queued, poll() and epoll
-> report the socket readable and a nonblocking recv() returns EAGAIN.
+> vfio_pci_bar_rw() keeps the excluded ranges of a BAR off the device, but
+> two other paths can reach BAR MMIO without it.
 > 
-> Use the completed-message count for SEQPACKET, as recv() does. An
-> incomplete message is no longer reported readable, and SO_RCVLOWAT no
-> longer affects SEQPACKET poll.
+> An ioeventfd writes the BAR directly when it fires, through
+> vfio_pci_core_iowriteN(). Refuse an ioeventfd whose range overlaps a
+> write-excluded range. This replaces the open-coded MSI-X test: the MSI-X
+> table is a write-excluded range, and the BAR length test already refuses
+> the part of a table past the BAR.
 > 
-> Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> A dma-buf export of a BAR range lets an importer map it for DMA, which
+> reaches a range that the BAR keeps off mmap. Refuse an export whose
+> ranges overlap an mmap-excluded range in validate_dmabuf_input(), so the
+> dma-buf follows the same rule as mmap.
+
+These are different things they fall into different categories.  An
+ioeventfd is just a write triggered by an eventfd.  The WRITE exclusion
+series is incomplete without it.  MSI-X shouldn't be left open coded
+relative to ioeventfds.
+
+dma-buf export is a memory access through DMA.  It's more related to
+mmap.  It should be implemented along with VFIO_PCI_EXCLUDE_MMAP.
+Thanks,
+
+Alex
+
+> 
+> Suggested-by: Alex Williamson <alex@shazbot.org>
+> Signed-off-by: Manish Honap <mhonap@nvidia.com>
 > ---
-> Tested on mainline 693c2e04e3f1 (7.4.0-rc5) in arm64 QEMU with KASAN
-> over vsock loopback, with a test-only three-second delay after the
-> first packet: before the fix poll() and epoll reported the socket
-> readable while recv() returned EAGAIN, and with the fix they didn't.
+>  drivers/vfio/pci/vfio_pci_core.c   |  4 ++--
+>  drivers/vfio/pci/vfio_pci_dmabuf.c | 10 ++++++++--
+>  drivers/vfio/pci/vfio_pci_priv.h   |  3 +++
+>  drivers/vfio/pci/vfio_pci_rdwr.c   |  6 ++----
+>  4 files changed, 15 insertions(+), 8 deletions(-)
 > 
-> Found with Quality Playbook
-> (https://github.com/andrewstellman/quality-playbook) running Claude
-> Opus 5; the fix was drafted with OpenAI GPT-6 (Codex).
-> 
-> A reproducer is available on request.
-> 
->  net/vmw_vsock/virtio_transport_common.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> index 1e762a480df4..d659986bb48b 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-> @@ -1107,7 +1107,11 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
->  				size_t target,
->  				bool *data_ready_now)
+> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
+> index 0b9da823456e..5d54d624982f 100644
+> --- a/drivers/vfio/pci/vfio_pci_core.c
+> +++ b/drivers/vfio/pci/vfio_pci_core.c
+> @@ -988,8 +988,8 @@ static int vfio_pci_for_each_slot_or_bus(struct pci_dev *pdev,
+>  	return walk.ret;
+>  }
+>  
+> -static bool vfio_pci_bar_range_excluded(struct vfio_pci_core_device *vdev,
+> -					int bar, u64 start, u64 len, u32 flags)
+> +bool vfio_pci_bar_range_excluded(struct vfio_pci_core_device *vdev, int bar,
+> +				 u64 start, u64 len, u32 flags)
 >  {
-> -	*data_ready_now = vsock_stream_has_data(vsk) >= target;
-> +	/* A SEQPACKET message is readable only after its EOM packet arrives. */
+>  	struct range r = DEFINE_RANGE(start, start + len - 1);
+>  	struct vfio_pci_excluded_range *x;
+> diff --git a/drivers/vfio/pci/vfio_pci_dmabuf.c b/drivers/vfio/pci/vfio_pci_dmabuf.c
+> index 7d1d34029b95..6f28cc285e78 100644
+> --- a/drivers/vfio/pci/vfio_pci_dmabuf.c
+> +++ b/drivers/vfio/pci/vfio_pci_dmabuf.c
+> @@ -193,7 +193,8 @@ int vfio_pci_core_get_dmabuf_phys(struct vfio_pci_core_device *vdev,
+>  }
+>  EXPORT_SYMBOL_GPL(vfio_pci_core_get_dmabuf_phys);
+>  
+> -static int validate_dmabuf_input(struct vfio_device_feature_dma_buf *dma_buf,
+> +static int validate_dmabuf_input(struct vfio_pci_core_device *vdev,
+> +				 struct vfio_device_feature_dma_buf *dma_buf,
+>  				 struct vfio_region_dma_range *dma_ranges,
+>  				 size_t *lengthp)
+>  {
+> @@ -207,6 +208,11 @@ static int validate_dmabuf_input(struct vfio_device_feature_dma_buf *dma_buf,
+>  		if (!len || !PAGE_ALIGNED(offset) || !PAGE_ALIGNED(len))
+>  			return -EINVAL;
+>  
+> +		if (vfio_pci_bar_range_excluded(vdev, dma_buf->region_index,
+> +						offset, len,
+> +						VFIO_PCI_EXCLUDE_MMAP))
+> +			return -EINVAL;
+> +
+>  		if (check_add_overflow(length, len, &length))
+>  			return -EINVAL;
+>  	}
+> @@ -260,7 +266,7 @@ int vfio_pci_core_feature_dma_buf(struct vfio_pci_core_device *vdev, u32 flags,
+>  	if (IS_ERR(dma_ranges))
+>  		return PTR_ERR(dma_ranges);
+>  
+> -	ret = validate_dmabuf_input(&get_dma_buf, dma_ranges, &length);
+> +	ret = validate_dmabuf_input(vdev, &get_dma_buf, dma_ranges, &length);
+>  	if (ret)
+>  		goto err_free_ranges;
+>  
+> diff --git a/drivers/vfio/pci/vfio_pci_priv.h b/drivers/vfio/pci/vfio_pci_priv.h
+> index 6def038cb213..a969ae3025c9 100644
+> --- a/drivers/vfio/pci/vfio_pci_priv.h
+> +++ b/drivers/vfio/pci/vfio_pci_priv.h
+> @@ -55,6 +55,9 @@ struct vfio_pci_excluded_range {
+>  	u32			flags;
+>  };
+>  
+> +bool vfio_pci_bar_range_excluded(struct vfio_pci_core_device *vdev, int bar,
+> +				 u64 start, u64 len, u32 flags);
+> +
+>  #ifdef CONFIG_VFIO_PCI_VGA
+>  ssize_t vfio_pci_vga_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+>  			size_t count, loff_t *ppos, bool iswrite);
+> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
+> index 04aed725325c..e620798f9007 100644
+> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
+> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
+> @@ -475,10 +475,8 @@ int vfio_pci_ioeventfd(struct vfio_pci_core_device *vdev, loff_t offset,
+>  	if (pos + count > pci_resource_len(pdev, bar))
+>  		return -EINVAL;
+>  
+> -	/* Disallow ioeventfds working around MSI-X table writes */
+> -	if (bar == vdev->msix_bar &&
+> -	    !(pos + count <= vdev->msix_offset ||
+> -	      pos >= vdev->msix_offset + vdev->msix_size))
+> +	if (vfio_pci_bar_range_excluded(vdev, bar, pos, count,
+> +					VFIO_PCI_EXCLUDE_WRITE))
+>  		return -EINVAL;
+>  
+>  	io = vfio_pci_core_get_iomap(vdev, bar);
 
-I'd probably drop this comment.
-
-> +	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
-> +		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
-> +	else
-> +		*data_ready_now = vsock_stream_has_data(vsk) >= target;
-
-This looks good, but I also noticed that vsock_data_ready() is still
-using `vsock_stream_has_data() >= sk->sk_rcvlowat`, so won't seqpacket
-readers still get woken up on incomplete messages (e.g., in
-virtio_transport_recv_connected())?
-
-Maybe we should change vsock_data_ready() too to generally fix seqpacket
-rcvlowat?
-
-Best,
-Bobby
