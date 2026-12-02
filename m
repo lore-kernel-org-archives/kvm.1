@@ -1,60 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230051;
-	b=wD1+PE+eahv1fEUfyu6b1CymRjC9q+Oodj81ONYBJDyWNU7TU51HQtRI39QXxmEo2pFg
-	 K3J7PG/zyhRejojebGg1clyTIWfFqoZraxdqVe659XNxVgw/AQspz3OJGeqPerS1lIkDR
-	 BGCT9mKwJ9VEzd1V8AGbS/LtPfjhhkOjd7umpIP5MUgV41ZscSjAhXqLQimbqVrVaV+Na
-	 uRwbsh3aAKIbBwJ3+YxRZHrpaJCArZPgSGpdrEiNRUdCNQS6+ltZsciF/aD35Q1/r4zQQ
-	 62FkrWXZA8uQGiv6mGBFwdoo4YUTJG7cdYxoj34oR/kU9c21ybKSRzQGLw++NKnw/bw==
+	t=1796230053;
+	b=zev0ArvvMHpooNRp12QTU/DtkwYpPQzIJ2iOz2OfJh2fs1cDhTkkr+eESzf6B9Lt2moG
+	 Xt5bmjLsFIurCO2rX73k1rbPynPq8FSoljv92FvRsf24323KdhJPOZ3kkb2xA9QH2WhKL
+	 zWvyKM98KkuToTq4/Bi3m3HoxHBSDgkwJ0Oo2hOIgSyTHd2Eso399M/98Y09PVFbU2zZ/
+	 2gDQTZkBdVTKQO9T7/06K/Cvd90W87rI+q5nfpZVLEgg2Ybfcfm4Ej7YxWEpyRkKVcXOs
+	 zLWzG9zxmrcuNoFiUoSQRIrCcmv3XL0xXaqf0MklTOAY9XF+L5m65Xw4esNgGT175sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230051;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=mpNi9/BzhBtnbzcKW5E8sWEKjgG7pz00JhmuaYMJBnY=;
-	b=oom8tQ0Z0AUFeIrYpaCumSmTuKXMej3WLkHxGTEPRiDXMsTcIkkQd6oj4vHnbdcYz97+
-	 iekNJ/m5xg4ThbH1pK0dy+8VIcePGKCJSIpFmWVFur5C9C5XF8nqOvJoWA6U8p77As0sL
-	 6Zpj0/MZ4+CramuW2dJNdhQdb4JpNZx3vcweZgDbEe2SMrsGR0Ljj6Hoc8reniJje1eV3
-	 lezuCjVAtwL6p4ZL1cqXeiOFYbQsCXLYcJfCLV/emdo7Iba9MNN6qcLWyCUNqSHAgs5vi
-	 C+kxZSUrvU9REjuPgkeIHIMAtj05UFvejpWfpfFjyVGQrE67+r78fk+hTITYQr67ZtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230053;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pW3zjbmGXlzeMxGZpDFoTsqL/ZFwduuCstdLh41G944=;
+	b=M2XopBeBvpfB4JN4iEYVITp+93ZU/Q0BYdq9qxGh+bNq2AFdaeHAY4XsW7u25ZrApISl
+	 J5dffzzixt3CiJfogL2IrWGlGsb1iLvv+0dgGIFIYWHzJmwsm+/moCu6GvvV2Sb9bSGex
+	 r6HtNUeB7gEh6/svmfjVGud4c9WV/k3GbZ51PRxxL96oOS7YzGCNgperk97V5vXX8tSaA
+	 KfeO9jqqd8Xhnj+g4bcyZG1n6nrMc+qI1rqd3O8P4sa97StACPHGIe3f5NeKa2uGkybe8
+	 BcD9mPre5EvCX/a4aKEj4G0mhlmjSUHbFJgnvxTdXqoq7X7aoIDuMDurrzL1dMThVSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uA62VcB7;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sE7W745C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2362606A68C
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 16:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2362606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4F760A2603;
+	Wed,  2 Dec 2026 16:47:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uA62VcB7
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202164728euoutp01a66aee7f19925e567ad18d6864146a87~tfbZx3KLf0156501565euoutp01t
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 16:47:28 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202164728euoutp01a66aee7f19925e567ad18d6864146a87~tfbZx3KLf0156501565euoutp01t
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796230048;
-	bh=mpNi9/BzhBtnbzcKW5E8sWEKjgG7pz00JhmuaYMJBnY=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=uA62VcB77PBHiKM2PDg45oq8idEi4SYAb+CQEbgQyGjAIX6YZPx4C+FFUF6FMVjLX
-	 3gF5x4cB6vDKjsz5ebKLNx4OGjViSRb478e9md7AQbpCXsdizHc4R8tzoO3TIyIF9/
-	 N0ZwOaF5hviMtKJgJNf2EbFn8Hg3pQ3XnNdkmu+Y=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202164728eucas1p215d92994d3fe9c45b973bad4581014e3~tfbZY8z2b3228332283eucas1p24;
-	Wed,  2 Dec 2026 16:47:28 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202164726eusmtip2b2f13d1a0d2fdf62c64029b672f82ffa~tfbXcN3ZC2308323083eusmtip2t;
-	Wed,  2 Dec 2026 16:47:26 +0000 (GMT)
-Message-ID: <26a76b1a-18df-4321-9b51-f09db3bd5624@samsung.com>
-Date: Wed, 2 Dec 2026 17:47:25 +0100
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sE7W745C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42A281F0093B;
+	Wed,  2 Dec 2026 16:47:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796230053;
+	bh=pW3zjbmGXlzeMxGZpDFoTsqL/ZFwduuCstdLh41G944=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=sE7W745CVgPwUJstspQs7qODnN50kFcj+rjTLBAUGIDQZIdYhVrbKPqnF+n8nAji4
+	 /xQpEFQMaWPRnqpHh2aXk6c1oID5+qgU86XKV37QsYZtqdu4Z+3yVfG/tBdxpi/hfr
+	 f4u5Yr+bBjy30Bv8tZ5Ochlwv0wjTmZISXJzBLKg=
+Date: Wed, 2 Dec 2026 08:47:30 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>, Juergen Gross <jgross@suse.com>,
+ Stefano Stabellini <sstabellini@kernel.org>, Oleksandr Tyshchenko
+ <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
+ <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang
+ Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
+ <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang
+ <jasowangio@gmail.com>, Eugenio =?UTF-8?B?UMOpcmV6?= <eperezma@redhat.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Jarkko Sakkinen
+ <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, Thomas
+ Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+ <bp@alien8.de>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara
+ <jack@suse.com>, Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej
+ =?UTF-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, Joel Stanley
+ <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, Ryan Chen
+ <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, Bjorn
+ Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, Sumit
+ Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran
+ <richardcochran@gmail.com>, David Woodhouse <dwmw2@infradead.org>, Andrew
+ Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org,
+ linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, linux-hyperv@vger.kernel.org,
+ virtualization@lists.linux.dev, linux-sgx@vger.kernel.org,
+ selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org,
+ op-tee@lists.trustedfirmware.org, netdev@vger.kernel.org,
+ linux-mm@kvack.org
+Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
+Message-Id: <20261202084730.7045b3b9b45fa43a89a9d3ca@linux-foundation.org>
+In-Reply-To: <axAEv-44Uw5tOsBE@gremlin>
+References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
+	<20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
+	<CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+	<axAEv-44Uw5tOsBE@gremlin>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -63,97 +90,46 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
- reserved IOVA size
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Bryan O'Donoghue <bod@kernel.org>, Vikash Garodia
-	<vikash.garodia@oss.qualcomm.com>, iommu@lists.linux.dev,
-	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, Robin Murphy
-	<robin.murphy@arm.com>, Joerg Roedel <joro@8bytes.org>, Will Deacon
-	<will@kernel.org>, Leon Romanovsky <leon@kernel.org>, Sibi Sankar
-	<sibi.sankar@oss.qualcomm.com>, Honglei Huang <honghuan@amd.com>,
-	prakash.gupta@oss.qualcomm.com, Alex Williamson <alex@shazbot.org>, Dikshita
-	Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar
-	<abhinav.kumar@linux.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
-	Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261202153839.GD868208@nvidia.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261202164728eucas1p215d92994d3fe9c45b973bad4581014e3
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202153849eucas1p1b7e0b36314bf67a03c66d92e1e6cc495
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202153849eucas1p1b7e0b36314bf67a03c66d92e1e6cc495
-References: <20261127115849.2780625-2-m.szyprowski@samsung.com>
-	<nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
-	<20261127142912.GK114472@nvidia.com>
-	<dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
-	<20261127172626.GQ114472@nvidia.com>
-	<jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
-	<0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
-	<21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
-	<20261130195457.GW114472@nvidia.com>
-	<e656d896-e59f-4f49-a7a7-91e702d77e88@samsung.com>
-	<CGME20261202153849eucas1p1b7e0b36314bf67a03c66d92e1e6cc495@eucas1p1.samsung.com>
-	<20261202153839.GD868208@nvidia.com>
 
-On 02.12.2026 16:38, Jason Gunthorpe wrote:
-> On Wed, Dec 02, 2026 at 04:16:18PM +0100, Marek Szyprowski wrote:
->
->>>>         /*
->>>>          * We're using some static addresses that are not accessible by VDE
->>>>          * to trap invalid memory accesses.
->>>>          */
->>>>         shift = iova_shift(&vde->iova);
->>>>         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
->>>>                             0x70000000 >> shift);
->>> Is this HW or software that is motivating this carve out? I was never
->>> clear on that..
->> If I got it right, the addresses below 600M have special meaning for the hw,
->> so it is the driver role to avoid putting generic buffers there. IMHO it is
->> not strictly a HW limitation and I'm not sure if the early mentioned
->> device-tree based approach is the right way of solving this.
-> Is it a special meaning the driver setup and programmed in or a
-> special meaning hard wired into the HW
+On Wed, 2 Dec 2026 11:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 
-Such limits are rather wired into the HW...
+> On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
+> > On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
+> > >
+> > > Move from the deprecated mmap hook to the new mmap_prepare hook for the
+> > > policy and status files.
+> > >
+> > > The policy file only sets VMA flags and operations. The status file remaps
+> > > a single page, so use the PFN remap mmap action to do so.
+> > >
+> > > Acked-by: Paul Moore <paul@paul-moore.com>
+> > > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> > > ---
+> > >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
+> > >  1 file changed, 11 insertions(+), 13 deletions(-)
+> >
+> > Similar to the vma_flags_t patch, I didn't see this get picked up so I
+> > just merged it into the selinux/dev branch.  If you are merging this
+> > via another route let me know so I can drop it.
+> 
+> Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
+> you can keep this in your tree?
+> 
+> Andrew?
 
-> And what is the special meaning anyhow?
-Commit 953439251b59 ("media: venus: Fix iova allocation from restrict region")
-gives very cryptic explanation:
+Yep, I've dropped "selinux: convert VMA flag tests to use vma_flags_t"
+and "selinuxfs: convert mmap hooks to mmap_prepare" "because it was
+merged into selinux/dev".
 
- +-----------------------------------------------------------+
- | non-pixel stream addressable range (600 MB - 3.5 GB)      |
- | 0x25800000 - 0xe0000000                                   |
- +-----------------------------------------------------------+
- | pixel stream addressable range (0 - 3.5 GB)               |
- | 0x00000000 - 0xe0000000                                   |
- +-----------------------------------------------------------+
+- assumes that the patches weren't dependent on other things in that
+  series
 
-Whatever the 'non-pixel stream' means. BTW, this also shows that the upper 0.5GB
-of IOVA space is also not supported by this device. What if the buffer lands
-there?
+- assumes that Paul doesn't lose the patch ;) Not a very trusting
+  soul, sorry.
 
-IMHO allowing the drivers to mark some IOVA space as reserved (for whatever reasons)
-would let us cleanly support such weird cases (it would also cover my case of legacy
-Exynos drivers, which have very limited IOVA address space; it must not start
-at 0, so it was not possible to limit it via dma_mask).
-
-> Answering those questions will be important if asking Robin to add a
-> reserved allocation to dma-iommu.c
->
-> Who builds HW that should work with Linux and gives special meaning to
-> IOVA anyhow :( :(
-Its not that uncommon in multimedia integrated peripherals world, I already saw
-it a few times in other IPs.
-
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
-
+Traditionally when this happens I hang on to the mm.git copy until broonie
+says "duplicate!", just to make sure it's safe.  I'll come up with a
+less disruptive way of doing this check-it-didnt-get-lost thing.
