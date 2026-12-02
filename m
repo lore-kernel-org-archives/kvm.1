@@ -1,104 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796190455;
-	b=hhQwtvSfplprAXZCaj6+HDZZptUASqJVGhYZa0xbaAsCvQHESVbKvbcy4OiQne3gmjyw
-	 ZOFITW9jHK0kQa2g2dq/t7ZNiaXJRhOS97XiyZpyxcJFsygoinWqbKc99tETHqqCERqbN
-	 Vl4nfO85Pk/q3l5p2UgwpHLrFT4SOPNRfDGpkSWMV2P820waSq/aR2KyPK/r/SvC82p2b
-	 WPApj+OtJuWQ1W0l1p+Ey+rnmKwIgEVbhJ+WKGVWcukXe2JJyTHsRWn/Ozba5eRQhcZaH
-	 Ovo9NUrlhzvMZweGt9X8E0E7BIuM/+x96efjAOeibtTDK2ym1BP+hzNH4D9n7QgPryw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190455;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ETvPTeHsrW7/ida3m5fLC3KJt0ImIartxGB4lexg820=;
-	b=nRGd2gJzYzUHc02wZMJp0Mlu/meIjOCYJ1LBxS0tQYBlkLEpKK4N8XQ50RJe55L18Kk9
-	 LNjieb7ewPgfLMsfJ5/DzhOu1bi6x/mro3MbSm+uEKRnvjPeE9606DlhvP8+7fKhGtfXm
-	 jbXnQ1gamwO/pTdMpFEj6uDfe0JrVbcIjI/oFmbNDYb0xQTSwCuIgCal7UxVv4dgHvCiS
-	 Yotj8MtE9z4UII6KtmRkPVt0I0GbQN2LOLG9N369j3PvFX7h1EoWhacxi+vIaWd/9GmWT
-	 BMLfMCmCBRQuoDNXfMsXndzgMyFz5al4Ec5TV8Vvhh2UDpbTARdovlcR7ITJp7j9Bfw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=KGJdFRFh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.17
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012017.outbound.protection.outlook.com [40.107.200.17])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796190500;
+	b=MqVv88ctEkEVu0Dvuf7XCsCc+Jo6wVIIdbvjPg4DYjDSQDoF774NBhecGBZ1dyd2ZDM2
+	 NyfbUlLjyXUbU8qrbpWMbQsdshMtGg9+r+9UzepqufC/DZhZplmYOl7DRFmXoKmACC+70
+	 U2uirVH/FFSMdWs9cSkL52/km5w1L/9HXNLB2TlS8Aoc8byQefAAW4OZyhpJ1zECwKyO6
+	 xeK7GZucfmUtNFSgFlYX1AYpek+yrDFl89NizGCa9AV8mgSt4p6rUxvVppBfBx+EnWtdc
+	 uY4X8vv1JBWSZsvOLYPH3IrobGVWGLLHZdU0KrFxnkBmK8WoW078zC6ONSCduIOhlOw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190500;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=o9rZuXTzb50BkehyDTGKHH/mbuoMzPUAqs1Uvf47ZkM=;
+	b=VR4peSp9glMZqZPh75ywjB3OEBMb71lQuQ+zdMsEcYIn5GH2HTwawNAMc4pr0S/vCL6o
+	 a2PesmnxNgx77E1if4FcQ0H2sbcm5yZKurfdKD2qSGX8ylhL8UlhCSvRUAh4Ai/lKqpbA
+	 lgJrv/05wT7tTg4aG+JP8NDas3VmdEB1IpIhI8hZkX014VKwFTD/xQr+nEg4jB0+XHlOy
+	 MHNtbAsO0WDPBivarGLskbGXn+qL0TXnmlFl5TYMyLIJqY5tXYrAq/PMxfEcr8ZHDZFmX
+	 0L3jK60S082P2xsIf3rJnwRzIEy9VZvdYHWQweNlIqHQLxW4X7t3AGl6tt9lueqHfig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1dlIZzQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC9A606A687;
-	Wed,  2 Dec 2026 05:47:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC9A606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E10606A339
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 05:48:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=KGJdFRFh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xtlpLSTGMS5qrkvvYueMXCJH877xxhIcsJOm/o7ehTaMGwy7MkHtV4ESex+Gow9oWHi6daGQxhOl4yogGkIpevUrdHUGx+2mOW5R9hXIoFXWKd1NlO+gFkzWBc53Pvy/wNwC5GTJNXnWG0FpI7azpvXsDBhz/gc6mpgysyMzjr9ljbE46Xb1xhN51sMx4BQBfoopxd7duIggV5c+aEzpq0FunNNrdaFNBp/nNUR9BwmL/QyUwZFm7tJ8/bxnBExuW9Tt/Uxm+mnd8kmh+sY0Sdyk7TBCSVfYgkorG/IEVZrS2DuXWaVzx9sSzfdxzKTZTeTZ+0m5pF8V5vp7OU3acw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ETvPTeHsrW7/ida3m5fLC3KJt0ImIartxGB4lexg820=;
- b=qmHbb5VAq4Grcda6ceckRLEzz2q0NtMpOF434u21aHJb3x65L97FOazPi/+ofZ0oBimDWegOrxVZsm3uF5rhD3cz6QBoSpqE5jn8lkqzOYbtl0x6jWLMyMA+1SzhmMTF22iCbeg9FMnQ0UgV2GFEHXfEDIoDiyP4VgyuZoQA5k1LktZpIIGm6xsjWV3vb1+Ot/8lkGtcDorRq6igUEchzA1O0ZNUiIFwtH3EYK+3+LD30Qxfp9YxdLCGY7TGOOv3VJIubUt7VMhucECG568g3pQZJ37BabP53djEcSiqFX3MiYfl/eS5IR6/jqJDN3/xcLvF0cRJB6czEdQ8bR7nvA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ETvPTeHsrW7/ida3m5fLC3KJt0ImIartxGB4lexg820=;
- b=KGJdFRFhtRSFRzTx746qrY9WOHpd8h2so1348dD+d3EGC8qsMGz2uv5+VpOB2qn3c7M56xjfjNOyWFz4avuJ/ggruhfinXtseoq/0dP21ypuaYjy/MAfcgR5y/1wmI1vRiIMGn9lfeYHM7oFWvGIOZuFo9mVGkL532ihyr21K/g=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by LY0PR12MB635447.namprd12.prod.outlook.com
- (2603:10b6:408:3b9::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 05:47:32 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 05:47:32 +0000
-Message-ID: <ba690c83-50cd-446c-b5a6-73e7d04b9e07@amd.com>
-Date: Wed, 2 Dec 2026 16:47:24 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 03/10] PCI/TSM: Let TSM drivers discover the CMA DOE
- mailbox
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, linux-coco@lists.linux.dev
-Cc: Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Xu Yilun <yilun.xu@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J . Wysocki" <rafael@kernel.org>, Steven Price
- <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
- Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
- Tom Lendacky <thomas.lendacky@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>, driver-core@lists.linux.dev,
- linux-pci@vger.kernel.org, kvm@vger.kernel.org, patches@lists.linux.dev
-References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
- <20261123083337.2731019-4-aneesh.kumar@kernel.org>
- <4279cc50-0e05-4d86-ac12-398adcfb6091@amd.com> <yq5atsl59usb.fsf@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <yq5atsl59usb.fsf@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5PR01CA0052.ausprd01.prod.outlook.com
- (2603:10c6:10:1fc::12) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1dlIZzQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F5171F00923
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 05:48:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796190500;
+	bh=o9rZuXTzb50BkehyDTGKHH/mbuoMzPUAqs1Uvf47ZkM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=O1dlIZzQ/HsqBh/0bWgX0nTcnkm2+MN/XgyXw/AhHUjaKHgqx4rAmcPo+JPxixeIc
+	 KFi43ZQXGODKBrJYzOOROPgKorX0CK/xeyZYLaeAvCh4WG3fQniuIjqsEXTQAq529i
+	 zEazqvQzrz0wYbnx5kN+Soai6Hq3ccj1EHRRtutiCdMWfayAdDWS/UhI7ARZEtFE3L
+	 bZIgNg3h5C/ZhazjDEMupb9wawBfi7cZmKhG/y7Ro84pd3jBmwY2oWOgRnthJjvyrm
+	 qemdSs80ltf1bV2xZFiat71iSJQs4sWwau7966FGMunTvZCPX4MCJa0xZs3p+ADjk9
+	 GmXnMlCJId3Mw==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c4d427836e9so1657191166b.1
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 21:48:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEQyLGPjF6k8rMY6+bZDNkNSkIrva6LrOfwRfHleRXBmDDy7VB5+BDsEf+oOFQZeDDql6k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ZjCFlQoeJmkVhtvaEtB0pttpVPit9IKDQCkCGAiP1M1DHjn9e
+	55oMuPgyG0kjx4HO9z9ndOmHGREYLqSyL2lCnzr52PnCIC6rjtQ5z+f1rBqZiuF712l/EwRDBWD
+	WcIXNBfw7IkjKBbEEm4X1zlopHYyg+yU=
+X-Received: by 2002:a17:907:3e1c:b0:c51:53bb:8d70 with SMTP id
+ a640c23a62f3a-c5153bb8ed8mr2809340266b.16.1796190499108; Tue, 01 Dec 2026
+ 21:48:19 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -108,102 +59,115 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|LY0PR12MB635447:EE_
-X-MS-Office365-Filtering-Correlation-Id: b5c3d227-e4ce-4aef-fa26-08df5037c267
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|4143699003|11063799006|18002099003|22082099003|56012099006|10067099003|261026121527099003|261028144727099003|261022105027099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	+AJCA4MuuZQzy1VjZvIBqMBCqtCaBJlfaMyL0ZDVNP11OohxwqurboYTTtLvETRFGM+nUqmVkklHgqmoYIszP+gDn/xlwfGqk7kiOC/vlba3zHIS57MksrEijGv8oTZcMFN+FWgL+OWP67IsGzoyAKcLzc/fHwBnRDDGhYiECnYmudl/9gx5xmndrYoyWzE1h6bLwYrTrOC55Q0J021ILv0LSmrpbdqLqROKGUsLJApQ4t9437g4ooV2AT/el7KF8Ix8EUZyJ2CJex/51Z8uHlO9z4y1wmqVS+FdMzZb2v4t6CJ6FIk1AS2+Sy5yDQrnXe0KkRLUpykd0gY2bJGvzU83zcSUmWquzUmTW7x1WKjV3Ao2LSjNvyaKU9qSezi2fBr9x5xCntwiI/WPb5qTmXlwmHo74Iy9WvGtMX1Wo1iHKRKxllDMvf7LioGum0eHD/Yf3K17cmkeCUqdKC7RZICm2KfTarPRGH8MdoCpSZgGIDN0Y6SohebF3J0/HjkVMIcxZleEGA9J8r9VwIemJAFmcfC76Zsxz5HW1JaEtRPsWLJZci5/rpx0v3nF5y63JDWsAbS1Y5x+fRU9qvFCGLBGOP158x+QgdHq1hBA5eEV8A/pKGY32YaqmJ2IoHo0TF8Qr4ALhM6mUF2mXivmDDHEhmZrYdqgC8SCwEHwpoU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(4143699003)(11063799006)(18002099003)(22082099003)(56012099006)(10067099003)(261026121527099003)(261028144727099003)(261022105027099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?amVXZE5VY21zVlFjZVljMENNNDJRc0JQeTdrRnNSOFkwT3VFc2tGbERvZ2lJ?=
- =?utf-8?B?a05pWGdzd2hhQTJBaDRTQUpVK3ZPdHQxT3V0KzFVWUxWZXQ1THVVcVhGdDJx?=
- =?utf-8?B?dUFxcENOK3lRbytGV29YVmE1ZjNlblZrdkpPNWZpWWtTL3hLdVc2ejdKajdU?=
- =?utf-8?B?cUtvanVVUnhaanVPWTB6ZW93SC82Mko0LzlLNG8wR2lrN1JSNjZqNFFtRmoy?=
- =?utf-8?B?RE9INWtWN2xSNUhkeXBLZndnOUpsbHJzMXJFMFdJdzJDenkzQXJCZmQ5cDM3?=
- =?utf-8?B?THI2OHVzWkFBY1l2bm04dzlVaitkTS9wZEFiUmpKQUR1SENwaG1FUkpQcndP?=
- =?utf-8?B?eVFSUHl2L1VZK21LQkx2bDdWbHBRaDc1SzZEQllEa09yQWJISHlHUHZVbW93?=
- =?utf-8?B?c1BLZHhJQWEybVFyd0Y0UW5oNGt5bm9HL084bUJzOFFCVUpTQmRrWVlMeWhw?=
- =?utf-8?B?QlpUWGVxbHk4SEwvVE1zaDY4T25HOXN3MlorWWZpVkdnaW8yL0RhcHNWL2xM?=
- =?utf-8?B?d1ZxQTlQb3QrdW9mRm04Y2ZlajE1VlZya2htSGZXYnRzTlZZYi80Rlpub3A2?=
- =?utf-8?B?NEhnWVIvMWc4YTd4ZVZIN1UvMWtFN1dvaC9GK3l5T2pvb0M0U3dYV1JKZWZr?=
- =?utf-8?B?d2E3N1J4WlBKRkRHL1hodDhoUk4reDRmNlB4RU9OREp3YVgxSnQ5Znk4bE82?=
- =?utf-8?B?eTBBWHpQMXA5eFNGeW44T3RtNW5JNFFaRkt2U0FQdlhCQXdYMDk0MVZ4REc5?=
- =?utf-8?B?WW1GbmJ4eFgxY1pTY2VlWFBUeThMdlBKTERtOTRkNGdaK3FYZFNYZVNFSlBz?=
- =?utf-8?B?SzU2TExMT2k4MFJPTU9xNFlGb29BazdwamhnZUJCQlBxTlVLeUE5VEFnaTlX?=
- =?utf-8?B?TGFVZHFJOXV3WVJMY1ZWMmdNeE1OakEvNnNqK0c0Zks1SG10L0JsWURoOFA2?=
- =?utf-8?B?eithSWRWQzVPYnNUa1R5cGpocXNDMzN6Z1NhdUVocGNZTzBrRGErYnRoRDVV?=
- =?utf-8?B?ckJkcHR6M3FaMDl1OVZKVCtsVGF0R0UwZGovS2tudXM2cVlkaEdDSi9RTENI?=
- =?utf-8?B?UFFEQWU5TmNMMVM0MjVRai8xdG13dHhGSnB6ZFgwVjRzcHB4S3B4U3JSN0s2?=
- =?utf-8?B?MCtUU0hiWGVaMS9ocnZwcSs1WTNOTVFqY1F4d3l5blQwRzJKSmVBYVc1d0pT?=
- =?utf-8?B?OGVoZmFEZnY5UzVxVXYzOTg1dFd1Q2t5YjR1VU0yc0c3UTk1YW0zSTZPWjRr?=
- =?utf-8?B?RlY2SkorWmtSZkliS3V0WmR6dlE1VXdSVzJNNklKaUs0QVV3UVc2dXpPK0sr?=
- =?utf-8?B?bWJBejlLU2RGSmNaTFU3YnVLLzJHUHkxK2NoVHMxcFhYRDd2ZjBZV3BTRGJy?=
- =?utf-8?B?TE85WkNKM1BQZWY1Y1ZTa1JvbnZKZloxMUV5K1NjY2lORmxIZExCR1hWbHpD?=
- =?utf-8?B?bG00UCs3bDZnYlBGYlMyelFTUUNDSnlYVXc0czE1blJBeFk1L0dFQUJWSGlr?=
- =?utf-8?B?eHdZZzdVVkE0aWJiT2N2R2lvenA5TW5sQUJQR0xNUG5xb1ZkUVZWTllQTFdv?=
- =?utf-8?B?OG5VSTJYd2Fua29ETE85SkNJbWNHQWt0cGU3c1ZHSk9YK0IzYWplYVlHUU1S?=
- =?utf-8?B?Tk5IOVdsbEoyNnE1dm0zNzRhY0pJU00zb3R3WHBQMHBRbVllWnpoTGdyRUNW?=
- =?utf-8?B?c0UzcU1Tc2dYcjZQTWU1dG92UURsclJBTm9yZEloUVR3cm5QRmZQTllodjBH?=
- =?utf-8?B?YWQ0d0xwMWhiZXdXSDlDWGVQaWNPblFpSFdBU3FqTDVubVRrMjN0dG5UeUdL?=
- =?utf-8?B?bGFaUUk2dWNwUzZObTFwOS9zeUlTM3RkNTNQaS9SalhVbjBzT2orVldDQ2NE?=
- =?utf-8?B?K0dLUHZITEx4MFZnMlZDQnpqQmhkTVMwQXRKeWtJK3U3bkQxVTZoVWpmb1VK?=
- =?utf-8?B?UDVXM1M4amFkL3dqTjR2alNUQmVwL01EYlRhVUErMHg5WSszUmpieStqRW5p?=
- =?utf-8?B?TXNkUkZjelplc1haZFhxajNmK0VRNmd1SVErZ204VXhIVThwN1U3akN5TW1F?=
- =?utf-8?B?OHYrbCthTjVkYkpQQkRyMWMrdDlDVUhGb1BwRGdOZTBXL2ZhZE5YTWxGZlVB?=
- =?utf-8?B?SDVJWHZmdTVobHJhS3FsTFpFNTZuK3pCWldWTG45TUtXejBsUmRIYk1Za05T?=
- =?utf-8?B?dnZLbFloYXF1a2FuMTg3cTBNVFZ5cFU3b2d4bHNNdjNUaVdwZUN1cm9KUGts?=
- =?utf-8?B?YzhpUy9iclErL2g5cWhocHg2aWE5c1c0ZDNESGJiZEUvZlBzM3dLVlhYSlJJ?=
- =?utf-8?Q?qOuU0d0FE+OsTJVO9o?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b5c3d227-e4ce-4aef-fa26-08df5037c267
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:47:32.5993
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: eQ6PjLMqHpiK/vgpfObG8sfMXmCIs3MbbeZk4Myym+DtGr5nouLjCRB/n5F0Y0I0cb2mFUJ7YtTGrBPakl4Ktg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB635447
+References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-3-yosry@kernel.org>
+ <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal> <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
+ <aw9w9k2viyG573Km@seanjc-mac.roam.internal> <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
+ <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com> <0f15903d-8354-496e-8d03-3ea3e15e38df@linux.intel.com>
+In-Reply-To: <0f15903d-8354-496e-8d03-3ea3e15e38df@linux.intel.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 1 Dec 2026 21:48:06 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
+X-Gm-Features: Aa3M54pVVEHSG3GZBcNsPGW8MwuSo3YCoR-Lh8EPOPgAozW1C5uAsey_dvglBNU
+Message-ID: <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
+Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
+ to guest LVTPC
+To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+Cc: Sean Christopherson <seanjc@google.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
+	Mingwei Zhang <mizhang@google.com>, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 25/11/26 19:31, Aneesh Kumar K.V wrote:
-> Alexey Kardashevskiy <aik@amd.com> writes:
-> 
->> On 23/11/26 19:33, Aneesh Kumar K.V (Arm) wrote:
->>> Move CMA DOE discovery out of pci_tsm_pf0_constructor(). An external
->>> Endpoint requires a mailbox, while an RcIEP can use device assignment
->>> without DOE. Let each TSM driver enforce its own requirement.
->>>
->>
->> It is DOE of a PF which will be passed through (or its VF).
->>
->> The AMD hardware has such devices too which are still PCIe so I'd
->> think it is the same TSM driver. imho this is quite common and needs
->> to be handled in the common code.
->>
-> 
-> If this is common across TSM drivers, we can move it into the common
-> code. For the next iteration, I will implement the arm requirement
-> there, and we can resolve any architectural differences later?
+On Tue, Dec 1, 2026 at 9:26=E2=80=AFPM Mi, Dapeng <dapeng1.mi@linux.intel.c=
+om> wrote:
+>
+>
+> On 12/2/2026 12:32 PM, Yosry Ahmed wrote:
+> > On Tue, Dec 1, 2026 at 7:39=E2=80=AFPM Mi, Dapeng <dapeng1.mi@linux.int=
+el.com> wrote:
+> >>
+> >> On 12/2/2026 9:14 AM, Sean Christopherson wrote:
+> >>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+> >>>> On Tue, Dec 1, 2026 at 3:50=E2=80=AFPM Sean Christopherson <seanjc@g=
+oogle.com> wrote:
+> >>>>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+> >>>>>> When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
+> >>>>>> switching to guest LVTPC. Otherwise, the host perf NMI handler may=
+ set
+> >>>>>> bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Inte=
+l,
+> >>>>>> through __intel_pmu_enable_all()).
+> >>>>> But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs,=
+ no?
+> >>>> If I am reading the code correctly, perf_event_nmi_handler() ->
+> >>>> intel_pmu_handle_irq() -> __intel_pmu_enable_all() will be executed =
+on
+> >>>> an NMI even if it wasn't a perf NMI (__intel_pmu_enable_all() is
+> >>>> called in the done label even if status is clear), but I might be
+> >>>> mistaken.
+> >>> That feels like a perf bug?  I would expect perf_load_guest_context()=
+ to prevent
+> >>> trying to enable perf events.
+> > IIUC, perf not clearing PERF_GLOBAL_CTRL after
+> > perf_load_guest_context() is the reason KVM clears PERF_GLOBAL_CTRL
+> > here to begin with:
+> > https://lore.kernel.org/all/aR43LoV1ti5-2WRD@google.com/.
+> >
+> >> perf_load_guest_context() schedule out all host events, and
+> >> perf_event_nmi_handler() should early return and don't touch any PMU M=
+SRs
+> >> if active_events is 0. While the issue is that active_events currently
+> >> doesn't really track the active events as what it intends. Instead, it
+> >> seems to track the created events regardless of it's active. This is a=
+ perf
+> >> bug.
+> >>
+> >> It's intended to clear GLOBAL_CTRL MSR before calling
+> >> perf_load_guest_lvtpc(), it prevents triggering PMI from hit into
+> >> perf_load_guest_lvtpc().
+> >>
+> >> It looks the better way to fix this issue is to make active_events rea=
+lly
+> >> track the active events (increase/decrease active_events in
+> >> x86_pmu_add()/x86_pmu_del()).
+> > If active_events is always 0 while the guest LVTPC is loaded, then we
+> > can probably drop guest_lvtpc_loaded, right?
+>
+> I think so.
+>
+>
+> >
+> > Having perf clear GLOBAL_CTRL when no events are active (e.g. in
+> > perf_load_guest_context() and in the NMI handler) would also let KVM
+> > drop the MSR write completely. It seems like that's what Peter and
+> > Sean initially expected based on the discussion linked above
+>
+> Currently GLOBAL_CTRL keeps enabled for all counters by default even thou=
+gh
+> there is no active event. Whether a single event is enabled depends on it=
+s
+> EVENTSEL "enable" field. GLOBAL_CTRL is usually used to ensure all counte=
+rs
+> are enabled or disabled simultaneously.
+>
+> In theory, it can work by making perf_load_guest_context() clear
+> GLOBAL_CTRL, but it won't be a simple change and could break current x86
+> perf convention. It may cause some corner issues.
+>
+> IMO, making active_events really track active events could be the simples=
+t
+> and straightforward way to fix this issue.
 
-The patch is about (not) having DOE, what other ARM requirement do you have to handle there?
-
-> 
->>
->> And the patch does too many unrelated renames, a bit harder to see the
->> actual change.
->>
-> 
-> Sure, I will drop the unrelated renames.
-> 
-> -aneesh
-
--- 
-Alexey
-
+Taking a closer look, I don't think this is viable:
+- active_events is global, not per-CPU.
+- If active_events tracks currently scheduled events (which is what we
+need here AFAICT), bailing in the NMI handler can miss a PMI if a PMI
+was in-flight or delayed when the event is scheduled out.
+- active_events is not necessarily 0 while the guest mediated PMU
+context is loaded. Other PMUs like Intel PT/BTS could have active
+events AFAICT.
