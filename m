@@ -1,45 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247345;
-	b=bjaXogQmKtk80NeKbS6UWM2dS4wnACw9zISOm+wdaF14wD9PFHYGAxzgbW2ztyRG1swg
-	 8nVRgiiNiDm6n71P3YsyCtPYDNpfFSlyD3yu1/qKfOsdMQRPNzqCjf868f9wMmm+MyZfF
-	 bFozUU8bPmM3YiJHsjpX/Sot6H3ZerRB3IUuDyPbndkkqT2s4vLDYiCO/gwzHYP/4Lbf3
-	 vVaf/jHwQnORoQyP+/n8EBaE/Io74tAs/RWDJ1bVaaglrAm9BukVOpZPp+rFTtsxSo/Ca
-	 lYoC3eFrd+nF+4zCZ1nrMfbq3MVwBH4OLdXxGz4m+TzWMbTN6mboYT2mabmps1iqbqg==
+	t=1796247723;
+	b=SXzrTZ187LbT/1bpnathuw8Tq22rln8iAhBF+MvpuBEy2/OtMebTtH7P2a2e9+sYZ+X/
+	 qRTdTjyhhUTAK9q5kHVXCj7jRFGgd2tgcFNPDZ5f6kNhINbCXg6CKflyxCBD6VEihEFT/
+	 tSvxbuIuewtmL++PE9Um2xjUcKbWRVkB4p7AO9mGv/cGWhZABnmGia+1Eg+yxqzq1tNU+
+	 ZYdx0SaFf3K8KemL33T6/0+XmPeB2zl8dk8zjbguTCIzxoqdW7Efzn3eNrbU7BSDNttUY
+	 9veRcFS61Ehn1hp0br9wy3yTp4csTYIJyJtltNGljNvQWgVuIrNz+4RTHPwlztlwuJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247345;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=DlEvsgcKqnHykQ1twZEs94JHYHv88w0guh1kIYGwWsM=;
-	b=vHnYzX6KJT5dvkWqfZhkpHMm/x93+FpRcMyIQY5LWKvtX824T9+BzquI18UuxDe2J+UV
-	 AbgWa+hNY1i5iam+U7YVUD81rNE3NR26aAfN/4aFiNU1c5+5geVoSx6q13zM4Obv1PLSy
-	 R4aPLfjOcMBDGr1wA5ZS4PNOInSXUMsBrO3WcHo+15whpapzq2s5kSULF5ypTLN04oejE
-	 QZ5BmhOkDjW8XKyXITkSwjQDEKGJd0WwvPERt3PWA45/j6eAA1NI1Wxj1Rd3y+lm0a9nC
-	 644tUIpjpjICcwF2+YQD1ZAFiHBOHzWGqeraQsKVqV1ljUoY1FPKke1wokeWyFRVlUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247723;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DXPAxL/KJXj8lcJ/VTEIfrb//EVTPqIYqHF3ND15wZQ=;
+	b=Wj92v81kSDte6OoLBHNSaJGhtC/NY13R+P8pgdZ8/33ZcvemB6hOJ7BXMB/SFgBP8p9/
+	 s7i9cxXEwxywnPW7qE7DUxEEH18G9V7EdNlG4NWZp7nPt3v/Nh/Fi+RGVJU7lQ7ZK00n+
+	 Ay1+dD/GGoRPgI8F1DS5lE4jJE70dZZTEPjeQPC1jWsjpnzP72T/SaIzubfQpC9fcG28S
+	 lQ/cO3meg1ZpPyKp3xSAPQbCzuMWd1C4nlR23LGhajuH1vEPKwaItmoqPCwdPLKJ/hhC9
+	 wLVHRFTMOdHh8Vxu+jUsJncbuUyNNsj/0KT9o/7cBYGQ/v2LPgbc7YLZUFu8p5rVHng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghGWh67E;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ptzAdUHV;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6CFD606A322;
-	Wed,  2 Dec 2026 21:35:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F15B1606A32C
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 21:42:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F15B1606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghGWh67E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937031F000C1;
-	Wed,  2 Dec 2026 21:35:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796247345;
-	bh=DlEvsgcKqnHykQ1twZEs94JHYHv88w0guh1kIYGwWsM=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=ghGWh67Eopp7Exehz8UEog6Uia06/YMc/gFHJV0ahq0tdAK0YoK1HndWYwQj8ftx8
-	 V3Z4XF2dt90h7P0mOuwMdNrrE1jcU0t2R/cqmwOV5FRgqhKnRjrRm61rWZ8kMFHYK7
-	 skXcAH48naoSwwhiWiNr+KWhPOsKW8/73bVnQ4NGyBfYNNHBKMaOFvV+6D5C8QCACH
-	 tr2MdYRXo5KR4H9wBl/zvmOCAHyQShAXEjjBs63RzcLvOIUVK4nlpJiXcNqL4GfyyW
-	 hE8bwyj69c4xO7Rn0lp+U8HhKNrnSAkYZHCUk/o3JSBqN7lH/aiwpVFj+prT0L1XET
-	 bpeIZR+9ogYTA==
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ptzAdUHV
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0ac2d8225so89174585ad.3
+        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 13:42:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796247722; x=1796852522; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=DXPAxL/KJXj8lcJ/VTEIfrb//EVTPqIYqHF3ND15wZQ=;
+        b=ptzAdUHV6ljExI+UuVe3MjelEfGGDeCuBreFU2BEBqA7vzo3AmNYmHQvahW0nLd+dU
+         GC5E8MqoViCpy+ZRoLjEVz0BmFxG2CaZgRZQ8QoHm6p7shU9Kd+qYKcip3QZ/KXbOgDU
+         IFDH3lPXHB/OK8obD0fZTPboa4H9rLDFLro6/O3qMU5Dur3/P0RQhsmqrFE8RKcjjt4B
+         /aeOPuBt/dTkV3Q28KiNnd35C75vsa1sDoB7dL7rNuLuDDDYj1w3JY16X3IXR9IB0EN0
+         MvgcGWCFTRozH4nNe1/aBOGJdXZobajphREpGuHHfOCtz4kUU1AwxAJ/3YuokGMWMUcl
+         PfrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796247722; x=1796852522;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DXPAxL/KJXj8lcJ/VTEIfrb//EVTPqIYqHF3ND15wZQ=;
+        b=lWnTsm4uuUS8PajdbPmi5ESO4/vCAZASpYwZLlp5ddAmLStr/7Cn4+DdPYYRrnlkhd
+         EF7HtllCaah/56/Tu4WBzsyr8EVE7xhnqlw+FqIf+s5DslXD8EkvqjJJQFunEhIVqUTf
+         YeUmzL3iYJ45RUev2fTeLyjNbpXAmZqlJ1Td95mZqvMuIiwOyGzkqaLd2kfBoxhWtXiV
+         uXr3CKuhRH+aNh1jZDJllsQL2P1Vgp6AV925icsBVbzf7NJvBcS0oFQ9mlxg5zCgu/hn
+         0+GpQbl+Mh7MVjjmFrpu8r2OeAqBw1QcA8K1ggXrywMy659BZfnU9WNy6sPcVXPpkiPO
+         ebag==
+X-Forwarded-Encrypted: i=1; AL+hErErvJDj1ZBT1Mjeh2zB96fgYye9MFNTtDciEgFAold2mGjxT5tWHfEDMKZY78ryMgLlaXo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/x3WqX6bAHRUMjoU7xqnendXwtn1Vv5o/YxHb7yLUXF9EvGaD7
+	rYQpTg8j8sI47s+GA+o10xQHElZD5Lr/ynlwdyRYGyHIkZopg7XZy6iLPdOF+II2BrxEVc0djDg
+	TvrEKgA==
+X-Received: from plbkv15.prod.google.com ([2002:a17:903:28cf:b0:2e2:c8c0:e8eb])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:110c:b0:2f1:6c6f:a685
+ with SMTP id d9443c01a7336-2f16c6fb216mr70935535ad.39.1796247721958; Wed, 02
+ Dec 2026 13:42:01 -0800 (PST)
+Date: Wed, 2 Dec 2026 13:42:01 -0800
+In-Reply-To: <154d3685-bf48-4d18-a2d9-40f2425fa03c@intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -49,358 +80,130 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261126022743.4082392-1-sohil.mehta@intel.com>
+ <20261126022743.4082392-3-sohil.mehta@intel.com> <11528fd2-7045-4184-bf27-b3b115327f7d@intel.com>
+ <154d3685-bf48-4d18-a2d9-40f2425fa03c@intel.com>
+Message-ID: <axCQqf_PEixzRKwn@seanjc-mac.roam.internal>
+Subject: Re: [PATCH 2/3] KVM: VMX: Treat partial support of an entry/exit pair
+ as inconsistent
+From: Sean Christopherson <seanjc@google.com>
+To: Sohil Mehta <sohil.mehta@intel.com>
+Cc: "Chang S. Bae" <chang.seok.bae@intel.com>, kvm@vger.kernel.org, 
+	Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H . Peter Anvin" <hpa@zytor.com>, Xin Li <xin@zytor.com>, Shivansh Dhiman <shivansh.dhiman@amd.com>, 
+	David Woodhouse <dwmw@amazon.co.uk>, Chao Gao <chao.gao@intel.com>, 
+	Binbin Wu <binbin.wu@linux.intel.com>, Zhao Liu <zhao1.liu@intel.com>, 
+	Jon Kohler <jon@nutanix.com>, x86@kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 22:35:35 +0100
-Message-Id: <DNAKJDWJ4JHK.JRY1IDO00NSZ@kernel.org>
-Subject: Re: [PATCH v4 3/5] rust: vfio: add PCI variant driver abstractions
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
- <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
- <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
- <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
- <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
- <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
- <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
- <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
- <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
- <ljs@kernel.org>
-To: "Gary Guo" <gary@garyguo.net>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <20261127224928.1511382-4-xinmengs@nvidia.com>
- <DNADTLFKJ1RK.3926JZRGLFCG3@garyguo.net>
-In-Reply-To: <DNADTLFKJ1RK.3926JZRGLFCG3@garyguo.net>
 
-On Wed Dec 2, 2026 at 5:19 PM CET, Gary Guo wrote:
-> On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
->> +    /// Handle a VFIO ioctl.
->> +    ///
->> +    /// The default `vfio_pci_core_ioctl()` is available via
->> +    /// [`Device::core_ioctl()`] for delegation.
->> +    ///
->> +    /// [`Device::core_ioctl()`]: Device#method.core_ioctl
->> +    #[optional]
->> +    fn ioctl<'reg>(
->> +        _dev: &Device<Self, Ioctl>,
->> +        _reg_data: &Self::RegistrationData<'reg>,
->> +        _open_data: Pin<&Self::OpenData<'_, 'reg>>,
->
-> If the API is from-scratch Rust design I'd actually make this two traits,=
- with
-> these ioctls implemented on `OpenData` as a trait, and the `open_device` =
-and
-> other non-open-data methods only on `RegistrationData`.
+On Wed, Dec 02, 2026, Sohil Mehta wrote:
+> On 12/2/2026 10:12 AM, Chang S. Bae wrote:
+> > On 11/25/2026 6:27 PM, Sohil Mehta wrote:
+> >> =C2=A0 +/*
+> >> + * A pair may consist of one entry control and several exit controls.=
+ It
+> >> + * is consistent only if all of its controls are supported, or none
+> >> of them
+> >> + * are.
+> >> + */
+> >> =C2=A0 #define vmx_check_entry_exit_pairs(pairs, entry_controls,
+> >> exit_controls)=C2=A0=C2=A0=C2=A0 \
+> >> =C2=A0 ({=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 \
+> > ...
+> >> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!(entry_controls & n_c=
+trl) =3D=3D !(exit_controls &
+> >> x_ctrl))=C2=A0=C2=A0=C2=A0 \
+> >> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if ((exit_controls & x_ctr=
+l) =3D=3D=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 \
+> >> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ((=
+entry_controls & n_ctrl) ? x_ctrl : 0))=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 \
 
-I think we'd still need an Operations trait carrying the type families,
-otherwise we'd probably have to fall back to ForLt if I understand correctl=
-y.
+Oof, this is impressively difficult to read.  It took me a *long* time to t=
+ease
+out that the "? x_ctrl" was the exit control, not the entry control.  Rathe=
+r than
+get cute with a ternary check, what if we separate the two cases (all vs. n=
+othing)?
+That would allow us to "fix" the M:N case entirely, i.e. to also handle the=
+ case
+where multiple entry controls are bound to one exit control.  E.g. untested=
+, but
+this?
 
-Either way, I feel like that'd be an additional complication with not much
-benefit.
+		if (((entry_controls & n_ctrl) =3D=3D n_ctrl) &&			\
+		    ((exit_controls  & x_ctrl) =3D=3D x_ctrl))			\
+			continue;						\
+										\
+		if (!(entry_controls & n_ctrl) && !(exit_controls & x_ctrl))	\
+			continue;						\
 
-> That said, this isn't too bad either so I guess it's okay.
+With an updated comment:
 
-Yeah, I think it's pretty straightforward as is.
-
->> +/// A VFIO PCI variant device, wrapping `struct vfio_pci_core_device`.
->> +///
->> +/// Callback contexts expose only their matching core helper and cannot=
- be
->> +/// refcounted or shared across threads.
->> +///
->> +/// # Invariants
->> +///
->> +/// In addition to the invariants of `DeviceBase`:
->> +///
->> +/// - The wrapped `vfio_pci_core_device` was initialized by `vfio_pci_c=
-ore_init_dev()`.
->> +/// - The callback data follows the VFIO registration and first-open/la=
-st-close lifetimes.
->> +///   Open data is destroyed before PCI core close, and registration da=
-ta is
->> +///   released after PCI core unregistration has drained callbacks.
->> +pub type Device<T, Ctx =3D Normal> =3D DeviceBase<bindings::vfio_pci_co=
-re_device, T, Ctx>;
->> +
->> +static_assert!(core::mem::offset_of!(bindings::vfio_pci_core_device, vd=
-ev) =3D=3D 0);
->> +
->> +impl<T: Operations> Device<T> {
->> +    /// Allocate a VFIO PCI device for subsequent registration.
->> +    pub fn new(pdev: &pci::Device<device::Core<'_>>) -> Result<ARef<Sel=
-f>> {
->> +        let size =3D Kmalloc::aligned_layout(Layout::new::<Self>()).siz=
-e();
->> +
->> +        // SAFETY: The bound PCI device and static ops are valid. The a=
-llocation
->> +        // includes the full Rust wrapper with kmalloc-compatible size =
-and alignment.
->> +        let raw =3D from_err_ptr(unsafe {
->> +            bindings::_vfio_alloc_device(size, pdev.as_ref().as_raw(), =
-&Self::OPS)
->> +        })?;
->
-> This doesn't make sure alignment is correct.
-
-It looks correct to me, what do you think is incorrect?
-
-(I think the justification could deal with the fact that _vfio_alloc_device=
-()
-uses kvzalloc(), but the code should be correct.)
-
->> +        let this =3D NonNull::new(raw.cast::<Self>()).ok_or(ENOMEM)?;
->> +
->> +        // SAFETY: `vfio_pci_core_init_dev()` initialized the C device =
-in this new allocation,
->> +        // which nothing else can access yet. `vfio_pci_core_device` be=
-gins with its
->> +        // `vfio_device`, as asserted above.
->> +        // INVARIANT: The layout and the initialized `raw` are as just =
-described.
->> +        unsafe { Self::init(this.as_ptr()) };
->> +
->> +        // SAFETY: No registration or callbacks can observe this alloca=
-tion yet.
->> +        unsafe { (*this.as_ref().as_raw()).pci_ops =3D &Self::PCI_OPS }=
-;
->> +
->> +        // SAFETY: `this` owns the initial VFIO device reference.
->> +        Ok(unsafe { ARef::from_raw(this) })
->> +    }
->> +}
->>
->> [snip]
->>
->> +
->> +/// Build the `vfio_device_ops` vtable for a variant driver `T`.
->> +///
->> +/// The open callback and the implemented I/O callbacks dispatch to `T`=
-; unimplemented I/O
->> +/// callbacks are not installed. Other installed callbacks use VFIO cor=
-e functions or wrappers.
->> +macro_rules! build_ops {
->> +    ($T:ty) =3D> {
->> +        bindings::vfio_device_ops {
->> +            #[allow(clippy::disallowed_methods)]
->> +            name: <$T>::NAME.as_ptr().cast_mut().cast(),
->> +            init: Some(bindings::vfio_pci_core_init_dev),
->> +            release: Some(bindings::vfio_pci_core_release_dev),
->> +            open_device: Some(open_device_cb::<$T>),
->> +            close_device: Some(close_device_cb::<$T>),
->> +            ioctl: if <$T>::HAS_IOCTL {
->> +                Some(ioctl_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->
-> None here (and below) means returning EINVAL instead of forwarding to cor=
-e
-> callbacks. Is this what's whated? Most existing vfio pci variant drivers =
-forward
-> un-implemented callbacks.
-
-I suggested this in the last version, as it is consistent with the C API. I=
-f a
-driver wants to forward a callback to the core callback it does that explic=
-itly.
-
-> Perhaps it's worth changing the C side to switch the meaning, but regardl=
-ess we
-> should consider what's actually the desired behaviour when people use Rus=
-t
-> abstraction's trait "provided methods".
-
-I think returning EINVAL for these missing callbacks is intentional, i.e. t=
-he
-core returning EINVAL is valid behavior.
-
->
->> +            read: if <$T>::HAS_READ {
->> +                Some(read_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->> +            write: if <$T>::HAS_WRITE {
->> +                Some(write_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->> +            mmap: if <$T>::HAS_MMAP {
->> +                Some(mmap_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->> +            request: Some(bindings::vfio_pci_core_request),
->> +            get_region_info_caps: if <$T>::HAS_GET_REGION_INFO {
->> +                Some(get_region_info_cb::<$T>)
->> +            } else {
->> +                None
->> +            },
->> +            match_: Some(bindings::vfio_pci_core_match),
->> +            match_token_uuid: Some(bindings::vfio_pci_core_match_token_=
-uuid),
->> +            device_feature: Some(bindings::vfio_pci_core_ioctl_feature)=
-,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            bind_iommufd: Some(bindings::vfio_iommufd_physical_bind),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            bind_iommufd: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            unbind_iommufd: Some(bindings::vfio_iommufd_physical_unbind=
-),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            unbind_iommufd: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            attach_ioas: Some(bindings::vfio_iommufd_physical_attach_io=
-as),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            attach_ioas: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            detach_ioas: Some(bindings::vfio_iommufd_physical_detach_io=
-as),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            detach_ioas: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            pasid_attach_ioas: Some(bindings::vfio_iommufd_physical_pas=
-id_attach_ioas),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            pasid_attach_ioas: None,
->> +            #[cfg(CONFIG_IOMMUFD)]
->> +            pasid_detach_ioas: Some(bindings::vfio_iommufd_physical_pas=
-id_detach_ioas),
->> +            #[cfg(not(CONFIG_IOMMUFD))]
->> +            pasid_detach_ioas: None,
->> +            dma_unmap: None,
->> +        }
->> +    };
->> +}
->> +
->> +/// The registration of a VFIO PCI variant device.
->> +///
->> +/// Owns both the VFIO device reference and the registration data, tyin=
-g
->> +/// resource lifetimes to the PCI binding scope `'a`. The device is reg=
-istered
->> +/// on construction and unregistered when the `Registration` is dropped=
-.
->> +pub struct Registration<'a, T: Operations> {
->> +    dev: ARef<Device<T>>,
->> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
->> +}
->> +
->> +impl<T: Operations> Device<T> {
->> +    const OPS: bindings::vfio_device_ops =3D build_ops!(T);
->> +
->> +    const PCI_OPS: bindings::vfio_pci_device_ops =3D bindings::vfio_pci=
-_device_ops {
->> +        #[cfg(CONFIG_VFIO_PCI_DMABUF)]
->> +        get_dmabuf_phys: if T::HAS_DMABUF_LEN {
->> +            Some(get_dmabuf_phys_cb::<T>)
->> +        } else {
->> +            None
->> +        },
->> +        #[cfg(not(CONFIG_VFIO_PCI_DMABUF))]
->> +        get_dmabuf_phys: None,
->> +    };
->> +}
->> +
->> +impl<'a, T: Operations> Registration<'a, T> {
->> +    /// Register a previously allocated VFIO PCI device with its callba=
-ck data.
->> +    ///
->> +    /// `dev` must have been allocated for `pdev`, and can be registere=
-d only once. `D` is the
->> +    /// PCI driver bound to `pdev`.
->> +    ///
->> +    /// # Safety
->> +    ///
->> +    /// The returned `Registration` must be stored in the bus device pr=
-ivate data of `D`, the
->> +    /// driver bound to `pdev`, and must not be leaked: it has to be dr=
-opped while that driver
->> +    /// is being unbound from `pdev`, or when its probe fails.
->> +    pub unsafe fn new<D: pci::Driver>(
->> +        pdev: &'a pci::Device<device::Core<'_>>,
->> +        dev: &Device<T>,
->> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
->> +    ) -> Result<Self> {
->> +        const_assert!(
->> +            D::DRIVER_MANAGED_DMA.is_some(),
->> +            "VFIO drivers must manage DMA ownership"
->> +        );
->> +        const_assert!(
->> +            !D::HAS_SRIOV_ENABLE && !D::HAS_SRIOV_DISABLE,
->> +            "VFIO PCI variant drivers do not support SR-IOV configurati=
-on"
->> +        );
->
-> D has no association with `pci::Device` at all so it can be completely ar=
-bitrary
-> and the checks here don't really serve any soundness purpose.
-
-The unsafe contract currently requires D to be the bound driver, but we can
-avoid relying on that by checking the actual driver. I suggest adding the
-following methods to pci::Device<Bound> instead.
-
-diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-index 03b210a21cef..444a791ee534 100644
---- a/rust/kernel/pci.rs
-+++ b/rust/kernel/pci.rs
-@@ -795,6 +795,34 @@ pub fn pci_class(&self) -> Class {
-     }
+diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+index b341af4c6057..dd7b9b67aaec 100644
+--- a/arch/x86/kvm/vmx/vmx.c
++++ b/arch/x86/kvm/vmx/vmx.c
+@@ -2716,6 +2716,15 @@ static u64 adjust_vmx_controls64(u64 ctl_opt, u32 ms=
+r)
+ 	return  ctl_opt & allowed;
  }
-=20
-+impl Device<device::Bound> {
-+    /// Returns whether the bound driver manages DMA ownership.
-+    #[inline]
-+    pub fn driver_has_managed_dma(&self) -> bool {
-+        // SAFETY: The bound context keeps `dev.driver` valid and unchange=
-d.
-+        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-+
-+        // SAFETY: The driver of a PCI device is embedded in a `struct pci=
-_driver`.
-+        let driver =3D unsafe { container_of!(driver, bindings::pci_driver=
-, driver) };
-+
-+        // SAFETY: `driver` is valid and `driver_managed_dma` is immutable=
- while registered.
-+        unsafe { (*driver).driver_managed_dma }
-+    }
-+
-+    /// Returns whether the bound driver provides an SR-IOV configuration =
-callback.
-+    #[inline]
-+    pub fn driver_has_sriov_configure(&self) -> bool {
-+        // SAFETY: The bound context keeps `dev.driver` valid and unchange=
-d.
-+        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-+
-+        // SAFETY: The driver of a PCI device is embedded in a `struct pci=
-_driver`.
-+        let driver =3D unsafe { container_of!(driver, bindings::pci_driver=
-, driver) };
-+
-+        // SAFETY: `driver` is valid and `sriov_configure` is immutable wh=
-ile registered.
-+        unsafe { (*driver).sriov_configure }.is_some()
-+    }
-+}
-+
- impl<'a> Device<device::Core<'a>> {
-     /// Returns the total number of VFs, or [`None`] if SR-IOV is not avai=
-lable.
-     #[inline]
 
-We could also have a new type pci::BoundDriver with Opaque<bindings::pci_dr=
-iver>
-having the corresponding methods, but that seems overkill for now.
++
++/*
++ * Note, one entry control may be paired with multiple exit controls, and =
+vice
++ * versua, e.g. if there's one entry control to load guest state, and then=
+ two
++ * exit controls to save guest state and then load/clear host state.  For =
+pairs
++ * of controls, KVM expects all controls to exist if one of the controls e=
+xist,
++ * so treat a "pair" as consistent if and only if all of its controls are
++ * supported, or none are supported.
++ */
+ #define vmx_check_entry_exit_pairs(pairs, entry_controls, exit_controls)	\
+ ({										\
+ 	int i, r =3D 0;								\
+@@ -2727,7 +2736,11 @@ static u64 adjust_vmx_controls64(u64 ctl_opt, u32 ms=
+r)
+ 		typeof(entry_controls) n_ctrl =3D pairs[i].entry_control;		\
+ 		typeof(exit_controls) x_ctrl =3D pairs[i].exit_control;		\
+ 										\
+-		if (!(entry_controls & n_ctrl) =3D=3D !(exit_controls & x_ctrl))	\
++		if (((entry_controls & n_ctrl) =3D=3D n_ctrl) &&			\
++		    ((exit_controls  & x_ctrl) =3D=3D x_ctrl))			\
++			continue;						\
++										\
++		if (!(entry_controls & n_ctrl) && !(exit_controls & x_ctrl))	\
+ 			continue;						\
+ 										\
+ 		pr_warn_once("Inconsistent VM-Entry/VM-Exit pair, "		\
+
+> >> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 continue;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 \
+> >=20
+> > Nit: Since this condition is a little difficult to follow without
+> > explanation nearby, perhaps better to move the comment down right there=
+.
+>=20
+> I considered it but a multi-line comment inside a macro body felt odd. I
+> don't think any KVM macro or other arch/x86 code typically does it.
+
+Heh, yeah, because multi-line block comments inside of macros straight up d=
+on't
+work.
+
+> The comment describes what makes a pair consistent, which is what the
+> whole macro checks as well. So, I think it looks okay above the macro.
+> I'd prefer to keep it there unless you feel strongly about it.
+
+Yes, leave it exactly where it is.
