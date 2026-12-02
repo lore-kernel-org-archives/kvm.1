@@ -1,102 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796239357;
-	b=Km7Ud8EYSarMpeI53cmsae3+8orcIQP4LkFZvZA7PdaABk5LeOohqZXvIvSbr72ejKUk
-	 44dg4P7E++FmpD88VvLvRJkgPRkq6FJhDKOoyT9iS5iiju2VK+/Tr7nVg/7eZIcwiZj/o
-	 70QhJX8DRiYrQQoi7b2qOYa7zi7+7W1i52kUPbM7pe5/lUfN5YY0/Btk9A+KGzwPzaEvL
-	 g0VlSaWg9Xpvj162orfg6KnZyoMZUtTlQq7DMB5U2pjPhDuMq/VMW8N7EJWmN+oRZ00Ea
-	 Np6KB53eLzhCPU4bnARvbwuMCyJ8wKKbaGBRgk1EGjA9V31U5Q5GYvUlX3eS1K9XdTA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239357;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Nrz8p5NvNKZSKD8VYCrqCW0sW1ljdvUD9d9xBXCsx3E=;
-	b=03k8UVUWxvND2pYtheeHxMq+xcxldS1ZSyT5NB5dihria6V4Fil+JyNdQcVAKksLEOBA
-	 MkG2rasLl1HJLbzwSW9RLF5UqBuWpQsYQ7sb9ZDdAqtztJJzKXD+B7o7KOfx2t8K5Ihco
-	 Ekzcjr5KHNcB69SCJyr7pVc6AIbT7CF/4qKYtrwORyWY150sQ1A2cyYkYgZKnhzrN2GvF
-	 adW8gq/T4jZWwDL23FuRda25IQqsd4zyTzYhFd5Dw4craOIYAQnePDlF6tWC6C0ftYAyx
-	 NbqZeagviPMJgdxu1VSWiSSEf5UW2JJ/8gMMhu0L22Ua0C9RxyLO8hxyGj6W0nEKUOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FbCe5i1k;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796239674;
+	b=AlIuTHWeR067n7s2XizmlSpswCQy5UJ3j3tU7nFRUUkP5AkEkmhXsWVBEPwUvsT1AckD
+	 i98PQWmoMEHEGnMXQLXVpJH1vMZWS249WnMGstSx+RP1nsHeWoEIdr7uf2n1g9LmZSFCk
+	 Ptz8/ijELFzXO+AemovaLYOT/D9yXcqWPqHn/pKikKYBMHHJFYwTtay0E4fcHGXirg8t8
+	 fx7HIW4kRyMsTPpvjHweijJpaPtnUA16rvXYwTf6sb/TuX6tgQikYL23B3CX6i2+Bo3g6
+	 OOjih0lJVsTfgQekBizpwzChMzhoBNpjdt+t7jDVT3Ug3ic+t2xfhioy0icF5OdGkiQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239674;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RLCal/gOCmgRqlMyTN60xYIfihrXcPmaT1Ktl4uOdK4=;
+	b=d/oP3mNtUSkfQ/Fd82CRRMGAf5UEHkA6zjitP6fnRvVVz2EIiVWYTNDc3kQk3Ju2pLRb
+	 wYa/iE8cx2aGZmgyUcZeVXAqPMk8iV3txTVm0PeluCj9TNeX8XBtF9ZEvLsvZAgUpstgb
+	 +yTHxWPVcgKwd0iapXnM13j2B45juG4ozIhebYFCr0dw7eyI0ZfUIGocCzEScXTMglisr
+	 InsA/e5EEQzDxXNhcMD2vimt7UOZkgtJgRRzrLVyDmaX/r1WkzXUbfeuZT8WNCsA3dxJp
+	 J6wdTQi1zdGf+nrSE3mi0Oz0SJxFamD3G8H/i/t1xRtAGGTD+wgEKZMg5bKLXnLPwXQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=IHui9OrE;
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F5F606A322
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 19:22:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79F5F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8440606A322;
+	Wed,  2 Dec 2026 19:27:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8440606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FbCe5i1k
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c515369b627so1542903666b.1
-        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 11:22:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796239356; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YcATXkwmeNDAhs3/lpKUKDhSyDoALSlh4vopWqNEYhp5EWiTBRPQV+CRMx5Qq/DSah
-         BCmeRjlIaHZI/7n4EL37V+lHA5r0tcsdtNUJP6vCWfdVHZTYZBNBECC4vqkIRsCUKu0h
-         gUy+eZRAv5RJ2HOyG2G2deTfC383EF3sxP8JBh2YSzcXxdsXXKOUM10nN4kRzxdnYL8e
-         VfXsccFm3T5vC8Mk1XRTE2fwi8xMuokgwquBRdyiEF2bcSlUW1eM+nJoFU0NInq1o8wg
-         KXiBkQdut90o7f4jESKs1Y9c9iMQIBdmHCEK0xC06uBQnENOLKd8GX5NJ1XSWC8iR7QU
-         g/DA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Nrz8p5NvNKZSKD8VYCrqCW0sW1ljdvUD9d9xBXCsx3E=;
-        fh=Luryjfcb8sYbZoUq9Bdhtu7/+qfSSUcdFJ89aT3E+h8=;
-        b=n5x+4VLa6/PXv1yCViIvjUVMp+sUbLVWEdvza/gyf8YgfCoBDg3kTwOJ1n1v2994Fy
-         arWbIF0R6DVcd7R/8iD4CQd0xhnlijeuhqQ29LDK8M/R7G5isVSGswR0IamLaxiXnVDr
-         amftxtNMuJRg5NffHBRlXqT1HhHiuvGtD2tw1NcZqyJH6DQu8l/RY58roiHAcC6NQUj2
-         sUsXWmlHiSm3xxtVcSo06Q87V6WBZ8DhsdzZTHRWpWLGkHOipMtvSC1em5wDGsm/RfSj
-         4OJTobbGBgv+gto9Wz9OcHhJjc/Cqgik1yjXnI0KViqNUO1uJwdHzlx472Mr8My6stiw
-         6Wsg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796239356; x=1796844156; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Nrz8p5NvNKZSKD8VYCrqCW0sW1ljdvUD9d9xBXCsx3E=;
-        b=FbCe5i1kzT23dvyuYFcWl8HLpITmYHP5t7q77/FxiBaCtZl99l5kERpX8KJJaz0TBb
-         g8i5h31tyMyVCsG2chl6am9QV5JhtXlOj0z/svzlX2ZNbEqPy5Tu5HaZ3l4/lHKJqlhq
-         ofT+7XTc20U8NbKj9P7vjIriNi3P/ZQSEJKFV8KTSxUXVXbREXIwQsRePtLjlWJ3v4sR
-         gUBp40B0A0o0Tw9C0Jn0T5MjOCho5rn6WqrTDY4WXE38o75hOHOUVFTMbbaH608fwtWf
-         1M9My4cu03QQlr/JnosZmLyPJobelQZU4ijGoPgi4lKEAOE+JAqh5AVuxfLzaPDrbKdf
-         fJow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796239356; x=1796844156;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Nrz8p5NvNKZSKD8VYCrqCW0sW1ljdvUD9d9xBXCsx3E=;
-        b=QqS8Mpssf7/lBFpJw4LjwG9/JCYjtIRIyzJCfwWdXWuS36H39blU+m2AsMHwucDQFy
-         eZIKj1reTDH09NlPup14YbGhDizC1WCOvXokrV+7MDbAfHrECfn+oAhxrcyEy30ceZZn
-         c/fNTb7we/qdaxGNm7gooWj0EzCwFOU6lSkU9BmRQO9SglYKIhqae9fitKGe1Ejy9DI8
-         DvclE2YrXArqYy2AjCQfo6pt/UXTnKgfjZ0dm7nYsK3CA3FP/Y04yLmYz4k/rFc+5u/h
-         6iPcavNL8XQWOdM/Sz8dlxDJt7AAuGh9ILDok3gyJXq6Z1Z/0Wr4TJVtA7ZCH+W5nBBu
-         q9UA==
-X-Forwarded-Encrypted: i=1; AL+hErFoR0Csb/nc/oadyDkiyOysMM+tY941kDijR6SKeoTHrp35G39Bg1bdriYZg3XnG8pvXKg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Z0SiUbt3wLRZBOYgM5VaB87dg/VVLh2ziG9hrCa0prc4HrFDD
-	WN0/vVDxuRXz0oCCKRR0gpTjMkpZjZhq5SnoPyB7ICEPWdKExdaPxNnUUQ7vL1WtzG6UMHSsWHP
-	0WkOyS1ZrUnw2ZQFjmZVcxE+e6alLA/0GhtK7QJaY
-X-Gm-Gg: AZFdTZcmQFGJX6iIx4GF5WAtIUtZJt/wCMZ9pQdhoNCHC22l+kB1Q54Fzv+1Ul27Oc5
-	/SYEJgZg5I4ZABDFzskJHw+F6fgn/EZ3B2zbEy5JvRjRoqwlLj6eIpguxoQM5ilXIsDw+x+Z08t
-	ruwtsAAsOYSJeowblzTir1xmnZ5uwwzhXzBx0E0XF2JLIxtBH+3cI4x3R763qoWULEe2LxcKM9L
-	rm88IdawSKFWzNEvUEu+OZwQ7/E1NIpWr4i1d0quijdmVuL5DVCoXlWcWlj5P6HnBL+wzT4u18j
-	URPwoNSh4fYAadh1RVb0s22uOV+877krRwdUTQTw0i18dWcgx3dXJ3CRqBfXpcQMf+S8A2XnwJa
-	yW9WSWdZh21kFs33ftnKS+/2mlwPQDn/VCMA7lbGcroq6lYGyvGzKWGNrrqOOswq9wabWyjPytD
-	OTGm6tGyQVlJoQYD1O6QMD3V03WDQ8fXtVAokHwf74QGv57CI9FcjFm/LvFG3kErMEtwMRQLy6e
-	9nmVhXM
-X-Received: by 2002:a17:907:948e:b0:c51:3b09:f7f8 with SMTP id
- a640c23a62f3a-c513b09f8eamr3166905066b.25.1796239355344; Wed, 02 Dec 2026
- 11:22:35 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=IHui9OrE
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xYpz1-00HQh5-CB; Wed, 02 Dec 2026 20:27:15 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=RLCal/gOCmgRqlMyTN60xYIfihrXcPmaT1Ktl4uOdK4=; b=IHui9OrE9FLwZZIuShS+NUdwn+
+	XrAnpf5JMENx1okHgR+sylqLlYifJQajtcTGy3F2LkC9mCS83IZw9KN5GJpuAIiIHSoxpMjc4k0eW
+	qRs1p73hM7cvhnMhic7XgIk27St/lruaDyrlkrPiafjdxpJnRSawrx5aPZ4LmoF6fsyzyq/4OvuCC
+	0zF3qAfmYThFytNXdNjXoMaDSmNdqUO/Bo++hZfnxpr26fFGKkP6DSQy4YnZGCtOGKCWWea9Ha2YC
+	XHW8ypWj9dfEckHZnu7AJEB9H0jMVT3q4Aw96n4kHvyXUoYvGwfyomTBla95RzO0u6cRTHFOwIm71
+	jkxLtZdQ==;
+Received: from [10.9.9.74] (helo=submission03.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xYpy4-0008Uv-CD; Wed, 02 Dec 2026 20:26:56 +0100
+Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xYpxr-00Gtsl-LR;
+	Wed, 02 Dec 2026 20:26:03 +0100
+Message-ID: <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
+Date: Wed, 2 Dec 2026 20:26:01 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -106,40 +66,62 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202091824.25209-1-kq5y@proton.me>
-In-Reply-To: <20261202091824.25209-1-kq5y@proton.me>
-From: James Houghton <jthoughton@google.com>
-Date: Wed, 2 Dec 2026 14:21:57 -0500
-X-Gm-Features: Aa3M54rSN8NkA6VMeeoV8kA1YIj4-9m4dqfEA2swBJuqLv496gNt2oDyDaUctd8
-Message-ID: <CADrL8HV7Ya2PpK6tGhuuDyVDBdyn=9kSPsccxuz4b3V82Y_42g@mail.gmail.com>
-Subject: Re: [PATCH] KVM: Account dirty ring backing pages to the active memcg
-To: kq5y <kq5y@proton.me>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, 
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+To: Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
+ <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
+ <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 2, 2026 at 4:18=E2=80=AFAM kq5y <kq5y@proton.me> wrote:
->
-> KVM allocates each vCPU dirty ring with vzalloc(), which uses
-> GFP_KERNEL without __GFP_ACCOUNT.  Unlike other long-lived KVM
-> resources, the ring backing pages are therefore not charged to the
-> active memory cgroup.
->
-> Use __vmalloc() with GFP_KERNEL_ACCOUNT and retain __GFP_ZERO to
-> preserve the ring initialization semantics.  This keeps the vmalloc
-> address required by kvm_dirty_ring_get_page() while accounting the
-> backing pages to the active memory cgroup.
->
-> OpenAI Codex was used for source analysis, reproducer development, and
-> preparation of this patch and changelog.  The change was built for arm64
-> without new diagnostics, passed scripts/checkpatch.pl, and was tested by
-> comparing dirty-ring allocation before and after the change.
->
-> Fixes: fb04a1eddb1a65b6588a021bdc132270d5ae48bb ("KVM: X86: Implement rin=
-g-based dirty memory tracking")
-> Signed-off-by: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
+On 12/1/26 22:05, Bobby Eshleman wrote:
+> On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
+>> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
+>> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
+>> fix all those lockless transport resets. With this version, instead, we're
+>> introducing more lockless socket state writes.
+>>
+>> thanks,
+>> Michal
+> 
+> I definitely agree with that goal. But since the lockless resets are a
+> broader vsock issue (virtio_vsock_reset_sock(),
+> vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
+> to treat them as pre-existing for this series and fix socket state
+> handling across vsock in follow-up patches.
+> 
+> Long term I agree with using lock_sock(), but in this series AFAICT it
+> mostly just prevents an inconsistent state that doesn't affect the user
+> much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
+> ECONNRESET). I'm just not sure I see a big enough win to justify the
+> extra complexity of iterator functions, the extra mutex, etc...
+> (additional ~75 lines of code) for this series in particular.
 
-Feel free to add:
+Ah, ok. I get your point. Let me know if you'll be following up on this
+locklessness or I should give it a try. I just hope my questions were not
+taken as an attempt to put more work on you.
 
-Reviewed-by: James Houghton <jthoughton@google.com>
+Thanks,
+Michal
