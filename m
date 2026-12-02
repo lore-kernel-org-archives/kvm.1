@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179183;
-	b=NlFYmg9Oqa/WNlB7j/ZLcHZcto8oyKEbHpGm8bHNLUX3+c+BTV26fiYObpXYc0lIi0ts
-	 eaXrtnTbSGRehMGM8s7L6nnQ25KC3l3MD9X2fpWkHUljfAttG2DexX8TT8GW/Lk8fEoWe
-	 HlX24d/CiSO8hY97dhKlGJtu7EoIwH8GzNWfyffv+NYSF2eWGRidJ97grjIsA/1unCnlv
-	 QHpevEJxiG7EkwIbYam092iHPCvIwwTBsyKdq8etKpDNIwwHS+MYphuIoE0T2h/wqjMNP
-	 ucZyWbVfOgM9nfJJZV5Ej9JfZ7WVZ2OIjIMP4jaB1IdVxEUmzgxmneEPQ22pXWmQ8Kw==
+	t=1796179179;
+	b=PXDB6PsQs7wePy8i7LouZuY257ryiHy9iILUbT9ob1I/YUtIB1oEbWoOr2go48x77L7R
+	 RnL8EXfsgSB3WoLCBIh53zUr0sKK0yNDKWxAmv1jOxCydEReHZEW/RhZH8npR8e3Zd+2E
+	 zC/2TG757xi/Clkx8hS7wWDS+QxVLUba8ZkRnDRKNnZ0hp6/2Tzo1W1XsebIeMMwg6M/Y
+	 W0rB5Iyla06d/gOOsffKmggTrE8BJ6257HMNQJli36/mIauvceWw+1BmeDqNE33PWOTwB
+	 NjZD9V8h5E4QnY3a6mg+ZiB2dLEQz4R5i8InTuYni3y1PoeUhxCCILrojbBR4gyPXSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179179;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=YzwDy+tWxS+4zgdZfjchBFrZz6WSRxFROtgSmfrulws=;
-	b=t+ay4h19GhgxVr0Nj59RHOttfkyGp7MlricxaCwy5kPVQMGNlziyttrLRsLznNLkJSj8
-	 k5VKMXsSwi3XP4rra85KpeUepT5HPMbLoc9tFt3X7bndscGLX/B9ujEu9d1q4XV+PJu0F
-	 KzzhIHrKnVR0UPROu//++7aLc9I8KfMEpaQZalRfoIdzf1fLCXggMD2X/t9o+idse/ZyG
-	 d2yrP8CeRbltXUArWQT2RI8kuwiBhMcVNdSokkPK84C4TlSYCh5ucSTgjXXhQgF7pz5x6
-	 RjkVk8sKkbO0AJU7mPdahAgXfSI2d0fjs/owm9M9oRmilsA+XCMxxH7lBHyX1RJosiQ==
+	bh=E442JYo85y3qiFHINqVIiTjIuoKvNijr60QcWJGv6Ro=;
+	b=UzS0bL8yeJ0kdDdGCDedVBYjxNb7/upkzj5qdeaQEuOFHaP0FskQbHWp6aAo30cbDMVX
+	 uJFTkZl659r0qELkCYbhDA4ioScxE1k/fNN6EEeayZUpiaUUywYkIKpyWOncy1Cn6CwvL
+	 Uoo5kyvduzlxZs6Xb2DLRDeLc8RFtWVjsRdIimXEOflpUsHibOWe9o8rJvor3DHQiz0qO
+	 BBrnfoHqwXpnvQtufu6kBF5uSF8Zhrx+ulSC/rSSwIap132jq7oA7F4oPYdE2ykpknWtf
+	 kFt7jUDDfUU8RCZ2Q0z18lGGgB4quZr0kaZlwgqzZttLCXQhe1otMscmY5q8cF2C1JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KQkUa8U1;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nCjwJi67;
+	arc=none smtp.remote-ip=209.85.210.199
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90BCC606E95C
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 02:39:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90BCC606E95C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BCB606B7D1
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 02:39:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20BCB606B7D1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KQkUa8U1
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd652c0385bso9335967a12.2
-        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 18:39:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nCjwJi67
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8d3a6306dadso3251916b3a.3
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 18:39:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179183; x=1796783983; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796179177; x=1796783977; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YzwDy+tWxS+4zgdZfjchBFrZz6WSRxFROtgSmfrulws=;
-        b=KQkUa8U1X91JgG+yTvUGMPbgZDNDrqrEKoJAdiM/qYSNWgT73doycy+RM7OFYXz8fg
-         6Pbd38lXeZOOcwa1Q1Xwa5/ezJ4ISuC6QesUE3lZvmc6WuKojtUvNONevm/Ahs3sqdIe
-         A0YBudE0Iz57+JOEcXdjOr/uHjyX2Q/iYmuUKPzJnlfv2cleS3M2bquXZY4yvQDwlqcA
-         cs7dpTt7bSbcv68hwdLP6/kEUnGxyYLdZP+zutMV+5T4H6nzOqFAUwl9+LU3l4zS54Hv
-         9X7WoR55cxvGx7Vod3Ntuznv9Pol/bjbpePKVt3RJa1RQK1tJzh8MZwi5WXDARhWJgxj
-         jKMA==
+        bh=E442JYo85y3qiFHINqVIiTjIuoKvNijr60QcWJGv6Ro=;
+        b=nCjwJi67URp+9dF+ejR/Wcb1+pfx2DDmH5XmWwwFNUK4E+XIFJsMVsDz4cJ4NM73ke
+         eG/4ELaBAHeRfH4E6E6V4ioqCtgkJjZe3SowvcvuegTU0W4n+B1fkf8qv0iDEdI2H616
+         PRmBK6i7Dm6ZeR7JNjPhyC3qep2aWgwkEPjHFRzPrQUwf/BJ6T50yzl7hQ8xCWKC2aQY
+         he9Q7DEyLJvjgWR4eEZY91RwfDifIOuhaQFLNOG60kSukDFSE+wc0Lfn1104Pna1QjUz
+         AhGmd1cLKTpuXzTHIfeEQpxx5U+zbCuOdoSmdgySkH6eutpr8/W6Pr+4YwPt12jOq2Bq
+         x/Mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179183; x=1796783983;
+        d=1e100.net; s=20260707; t=1796179177; x=1796783977;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YzwDy+tWxS+4zgdZfjchBFrZz6WSRxFROtgSmfrulws=;
-        b=i+4cPqLYqULV8lBPlkkp+F3NOoNcQoLZfla1p8EwDnvLqERUnjN3Ry660ZZBmpniwX
-         4CaVISpv0lGfIdz0SDXr99zUELjW4thTxcjcYf1hhrJPplG1l9W+/e00Vp051n6LNPWq
-         QUmIjHdlBTmGM/HODTuUVF7ig7x/AI4lL2L00gr2Y/yU0YIzUThHgvmeM5V9IHa87xXx
-         zOszgzzLvh1JX0noZuW1eRV8Tl1uYKY1EdD/rszlZA2WW69O0QSTdzxl2FpI6N2B2Wz2
-         WQ8I0OrRwNuMAUERxh/yLnP950f02MaqoFIsTo8hXcEbfGBTOu28oe7YHjvaAXStWDez
-         vyOA==
-X-Forwarded-Encrypted: i=1; AL+hErE2Fa0CqSmUMo4yJZV0sH95esiIb7AaKh/Nm2Jf7RC797aonO06Aw0IzGYs4y3eLurrgeQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8YH7y1TvmQLWnUUd3H+OyQkmCr91ZN3uY1IJuA4LIMXSyhIxlr
-	Pi+AlDIkfjl14OySzFNovnKYsWSdw4Vsv95H5CJtLS3LzH1dDUpHWCXsU7hVOePUO8+C7fz6xeZ
-	/r6oritehQiCzJoVPVy17hQ==
-X-Received: from pjbgj2.prod.google.com ([2002:a17:90b:1082:b0:3b4:119b:5835])
+        bh=E442JYo85y3qiFHINqVIiTjIuoKvNijr60QcWJGv6Ro=;
+        b=efnVBK43jyhFinopVnlBCtmjSKCoePvUuUp/v+TSPeZ7VZLtKt68S+QI8eP7knd2+A
+         YhAAOaaIxQXwkAXc1VP+69tfYc29hyc1PG5cZrdAuglIbI7izGCu6IFQMzNUtgLSwEvn
+         z8qd/lvUTltEW7LHnrxVcvb0kSdLvnNYu+63h8AfTT4AEyphYg9LGb746qzLe2+Ggwj8
+         1x2Z8rW4xR6GktXYJYMtBdxr+RKiTGXSjMzEmlLQ7/jf7xr/2jPPIAsv60dxJmC0emRD
+         fBHvIco5J/U6VTkFrAyjzXliv4AiLsvP+0OapXQ1kOUDE3tJRqJepdFum903YeWgbkRf
+         XZ0g==
+X-Forwarded-Encrypted: i=1; AL+hErEMuQyPcZj5asRr4XEUyv2D/4fPuZdzj1781LIBdXjLGzJ/nfg20Qbml053SLLK7v8Fy0o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bYnaTpYNM7r04xKoM6k3ILUPUT5QA7fCvVTK7ywLuqqvwzLRH
+	Atvli8Ffl0iatW79SMUxA+p8ldMmTzlQtkT49mPl9zoSxwWybXyzPioG0Z8w3XVUCA+pZaq0ZSq
+	2pfNfb/SAYi3VEZm9e2GZdQ==
+X-Received: from pfbld1.prod.google.com ([2002:a05:6a00:4f81:b0:88f:f68e:660b])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:1dc2:b0:3b5:32db:117 with SMTP id 98e67ed59e1d1-3b532db0508mr18734575a91.53.1796179182548;
- Tue, 01 Dec 2026 18:39:42 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:19 +0000
+ 2002:a05:6a00:4407:b0:89e:cfbb:e8a2 with SMTP id d2e1a72fcca58-8c8793b7dd6mr36946682b3a.4.1796179177082;
+ Tue, 01 Dec 2026 18:39:37 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:15 +0000
 In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-13-jthoughton@google.com>
-Subject: [PATCH v2 12/12] uaccess: Refuse and warn on unchecked user accesses
- without an mm
+Message-ID: <20261202023920.595207-9-jthoughton@google.com>
+Subject: [PATCH v2 08/12] powerpc/perf: Don't read user memory without an mm
+ in BHRB decoding
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -111,112 +111,54 @@ Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 	James Houghton <jthoughton@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-__copy_{from,to}_user() and __copy_{from,to}_user_inatomic() don't call
-access_ok(): they rely on the caller having called it earlier. That
-earlier check may have happened in a different context, e.g. KVM checks
-a guest's memory slots when they are set up, and then accesses them
-through __copy_{from,to}_user() from whichever task happens to run the
-vCPU, or to tear down the VM. So the check in access_ok() doesn't cover
-these accesses.
+power_pmu_bhrb_to() reads the branch instruction at a user address to
+compute the branch target of a BHRB entry. It runs from the PMU
+interrupt.
 
-Add uaccess_should_fail(), which combines the NULL current->mm check
-with the existing should_fail_usercopy() fault injection, and use it in
-place of should_fail_usercopy() in __copy_{from,to}_user() and
-__copy_to_user_inatomic(). __copy_from_user_inatomic() never called
-should_fail_usercopy(), so only add the NULL mm check there, rather than
-start injecting failures that some of its callers don't expect, e.g.
-__wp_page_copy_user() warns if the copy fails twice.
+The BHRB is cleared when a task is scheduled in, but not when a task
+exits, so between exit_mm() and its final schedule, an exiting task can
+still have its own user branches in the BHRB. On ISA v3.1, which only
+records user branches, they stay there for the rest of the exit; on
+older processors, the kernel's own branches push them out after a
+while. If a CPU-wide event with a branch stack samples the task in that
+window, e.g. during exit_files() or exit_task_work(), power_pmu_bhrb_to()
+reads one of those user addresses with current->mm == NULL. (The task's
+own events are already gone, as perf_event_exit_task() runs before
+exit_mm().)
 
-arm64's copy_from_user_flushcache() also relies on an earlier
-access_ok(), so add the check to it as well.
+This doesn't read another task's memory: the mm that is still loaded is
+the exiting task's own, so the read either faults, if exit_mmap() has
+already torn it down, or returns the right instruction, if another
+thread still uses the mm. But a later patch in this series makes the
+uaccess helpers warn when current->mm is NULL, and this path can be
+reached by anyone allowed to open CPU-wide events (CAP_PERFMON, or a
+low enough perf_event_paranoid), so it must not get there.
 
-Ideally, the remaining users of these unchecked accessors would be
-converted to the checked ones, which would make these checks
-unnecessary, but that can be done separately.
-
-The callers of copy_from_user_nofault() that may run without an mm
-check for it first (see "uaccess: Document that the user nofault
-helpers need an mm"), and the generic user stack unwinding entry points
-(perf_callchain(), get_perf_callchain() and stack_trace_save_user())
-only unwind the user stack of a user task with an mm, so neither is
-affected by the check in __copy_from_user_inatomic().
+Check for a NULL current->mm first, and treat it like a failed read.
 
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- arch/arm64/include/asm/uaccess.h |  3 +++
- include/linux/uaccess.h          | 17 ++++++++++++++---
- 2 files changed, 17 insertions(+), 3 deletions(-)
+ arch/powerpc/perf/core-book3s.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/uaccess.h
-index 6ce7d0fe3bf9..be4d34dfe63f 100644
---- a/arch/arm64/include/asm/uaccess.h
-+++ b/arch/arm64/include/asm/uaccess.h
-@@ -484,6 +484,9 @@ extern unsigned long __must_check __copy_user_flushcache(void *to, const void __
- static inline size_t copy_from_user_flushcache(void *dst, const void __user *src, size_t size)
- {
- 	kasan_check_write(dst, size);
-+	/* Like __copy_from_user(), this relies on an earlier access_ok(). */
-+	if (uaccess_without_mm())
-+		return size;
- 	return __copy_user_flushcache(dst, __uaccess_mask_ptr(src), size);
- }
- #endif
-diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-index ff7132cdda65..dc60acd25617 100644
---- a/include/linux/uaccess.h
-+++ b/include/linux/uaccess.h
-@@ -11,6 +11,15 @@
- #include <linux/ucopysize.h>
- #include <linux/uaccess_mm.h>
+diff --git a/arch/powerpc/perf/core-book3s.c b/arch/powerpc/perf/core-book3s.c
+index 10ded865583c..88425e40854c 100644
+--- a/arch/powerpc/perf/core-book3s.c
++++ b/arch/powerpc/perf/core-book3s.c
+@@ -471,6 +471,13 @@ static __u64 power_pmu_bhrb_to(u64 addr)
+ 		return branch_target(&instr);
+ 	}
  
-+/*
-+ * Return true if a user copy must not be attempted, either because the
-+ * current task has no mm, or because a failure is being injected.
-+ */
-+static __always_inline bool uaccess_should_fail(void)
-+{
-+	return uaccess_without_mm() || should_fail_usercopy();
-+}
++	/*
++	 * The PMU interrupt may hit a task without an mm, e.g. a kernel
++	 * thread, which has no user memory to read.
++	 */
++	if (!current->mm)
++		return 0;
 +
- #include <asm/uaccess.h>
- 
- /*
-@@ -101,6 +110,8 @@ __copy_from_user_inatomic(void *to, const void __user *from, unsigned long n)
- {
- 	unsigned long res;
- 
-+	if (uaccess_without_mm())
-+		return n;
- 	instrument_copy_from_user_before(to, from, n);
- 	check_object_size(to, n, false);
- 	res = raw_copy_from_user(to, from, n);
-@@ -115,7 +126,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
- 
- 	might_fault();
- 	instrument_copy_from_user_before(to, from, n);
--	if (should_fail_usercopy())
-+	if (uaccess_should_fail())
- 		return n;
- 	check_object_size(to, n, false);
- 	res = raw_copy_from_user(to, from, n);
-@@ -139,7 +150,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
- static __always_inline __must_check unsigned long
- __copy_to_user_inatomic(void __user *to, const void *from, unsigned long n)
- {
--	if (should_fail_usercopy())
-+	if (uaccess_should_fail())
- 		return n;
- 	instrument_copy_to_user(to, from, n);
- 	check_object_size(from, n, true);
-@@ -150,7 +161,7 @@ static __always_inline __must_check unsigned long
- __copy_to_user(void __user *to, const void *from, unsigned long n)
- {
- 	might_fault();
--	if (should_fail_usercopy())
-+	if (uaccess_should_fail())
- 		return n;
- 	instrument_copy_to_user(to, from, n);
- 	check_object_size(from, n, true);
+ 	/* Userspace: need copy instruction here then translate it */
+ 	if (copy_from_user_nofault(&instr, (unsigned int __user *)addr,
+ 			sizeof(instr)))
 -- 
 2.56.1.911.g883d8bcb20-goog
 
