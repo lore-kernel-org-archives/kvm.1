@@ -1,71 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.187.255.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212033;
-	b=3uViGvtyTxehtYzL6C8JhAZkozIQNK1uYCDFym9KQa+BAXoiRFQHxrNdo3kbcJSru5G0
-	 36gvquKX9BzZYjoAW93QBFmqyhp2pgYpMqCogzIoMiuhSe5V6PdO1hh8474Ufg+wR+NSO
-	 mGWhGwykJ0bFWL5bgOqtfPbSHlaDCJYrrMgkVlYeuw89qZCSJ/GolNrSUfepm50gk2Rrq
-	 nPFtWDJIC1GCPblfFBEciuu/U1FP41e06h76ILavqzZoGmzsIuVqZCg32ckFHfqPff3Gm
-	 NrMBosjxDL/B/ex37DVWnJZQgLomK0QuP3lh671sBhlZvmHbSwhy/oGROBvrjQIDOcw==
+	t=1796212174;
+	b=KLgDt5AnzMoTtzFSl1wujoxmYRW0XDwcnJuiuphf3LXfE97Ne09vr7DAMRMHfZLznA0A
+	 VjTdrE8hogfUkcDNBRZYB2e7B464E9FGnikIIHRjjN1YzatDdVy+5lW9pZ5Mqand9dgnj
+	 nxbY6M6H9sgaK/rFJkesYjSLvNPlSdQYpDR+Bp8fwS3U2zxy7TcXBWUxi1InmT4QzNpU7
+	 cJZKZ71Q8KH0q4oqr90I0RxGiXTy1DFaYp7QiBSfNfPOKMD/Pa1o1CFbp7GBX2wsUXvWo
+	 rTjC67fx7YIvCFrK2lW2bKFsDwXIdtjZYzWqTpNXIp4hxA16dSlHcPxzDYSAUNXxpHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212033;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:X-Spam-Flag:
-	 X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XqWZul6myZ/wjKeGVCh3t8RJk8z9Jj3nFZt0CCeA6ps=;
-	b=SsjnGJRz/B1Z5QLg7N5HlwvdC9is0DQXehv3FqOtc3Gv8PGvapCx+Y+mCvdrGmrAQxUq
-	 OCgUS1uG4+p7V8baEaQm9JG7fUoxyhfGf+TMRXbt9ru9EENb6qey/oVhnZEialqdAX0m5
-	 JVTANzxtixKAQTdnGV//BKLxbNsWt1EVx5FUAQD2CAfCDyt4A/n7hcEqgr6YUEffspTvj
-	 4a2KCU/pRgFtcrMH4U+58PRZ0h+SqZ36M514KXwsCAlHRxLIGcy2ZYv8mG7TwtjDJzzsQ
-	 bbMuTRA/yd9kd/LAQL0FpbgzqUuRbVU2PETm/oDI5k+qJXaRak3THf3EqhffRhqwuXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212174;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1ZvZd51b9TkuCcRjPLm/CJEhFtyGzJOgqKDjOpRkaBA=;
+	b=kpWbIwieEn/GZrNv0+FP7yYTQhHcC+Tm+vMDQbwJOgosp3Dx3TlN4S6HRiLcgmml1gRS
+	 A/ISVPaJ1BpFCFKBWb1Co1cacA2g1sozKBdcJUj0GYZsgClCgASZEKtQe8HVcUlv8u77R
+	 G3qVzDu5vDQB1gpVQNeylSObcp7T2NBrZ8mfARG9kz9G4gBVgF9zrY77jyf4PaPFVgOUo
+	 /Y9ZSDL1yL9g/hZphtqV7mEkSluLpC7yUt/8UNgxk30cuUSCxHCk0kS88mQm/DVsyNhSn
+	 fbTEdb2Z1IclzVq+o/ynwBi8FWsfGir6LIiv+g9iA5YAF/yWhbAtufNbqJFaqil4ihw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tum.de;
-	spf=pass smtp.mailfrom=tum.de;
-	dkim=pass header.d=tum.de header.i=@tum.de header.a=rsa-sha256 header.s=tu-postout21 header.b=nHHnCLxm;
-	arc=none smtp.remote-ip=129.187.255.137
-Received: from postout1.mail.lrz.de (postout1.mail.lrz.de [129.187.255.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3384606A32D
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 11:47:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3384606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tum.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tum.de
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kgMWl2Aq;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 151EC606A322;
+	Wed,  2 Dec 2026 11:49:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 151EC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tum.de header.i=@tum.de header.a=rsa-sha256 header.s=tu-postout21 header.b=nHHnCLxm
-Received: from lxmhs51.srv.lrz.de (localhost [127.0.0.1])
-	by postout1.mail.lrz.de (Postfix) with ESMTP id 4jfbZt2Wf5zyYX;
-	Wed,  2 Dec 2026 12:47:02 +0100 (CET)
-Authentication-Results: postout.lrz.de (amavis); dkim=pass (2048-bit key)
- reason="pass (just generated, assumed good)" header.d=tum.de
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tum.de; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:to:to:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=tu-postout21; t=1796212021; bh=XqWZul6myZ/wjKeGVCh3t8RJk8z9Jj
-	3nFZt0CCeA6ps=; b=nHHnCLxmlso02WhGxJYq88Ka3aGpfXaPrHA8DssYqBxbH/
-	hdafHkObzSDeLS+BF94MlMtkbm5Z9f03IETpaRTA1VQTgn9QL3noLufcjimvGS2F
-	1SAV+eDeLjUaSUPTdwKdJdFqHCFqxHZWIJGPBpofpi7qvk8Kl5KvERe+bzXQfYXW
-	IXnVz1dE7OPhrCOleSWxrA1Hhukx6eSTCHiv1L28tFCRIGX7VLsskGR70Bi/BJzq
-	kRf2Zj2XmG1RSea2i0hzJIPs+wJbVl8vrooI/QYsL5RcxyGHW8z1zVXWLM2seSaj
-	fVYgR1CdErxt42Vi8yMg0dQIb6MI1XYiJKyu711A==
-X-Virus-Scanned: by amavisd-new at lrz.de in lxmhs51.srv.lrz.de
-X-Spam-Flag: NO
-X-Spam-Score: -2.868
-X-Spam-Level:
-Received: from postout1.mail.lrz.de ([127.0.0.1])
- by lxmhs51.srv.lrz.de (lxmhs51.srv.lrz.de [127.0.0.1]) (amavis, port 20024)
- with LMTP id i_3gN-f2CX77; Wed,  2 Dec 2026 12:47:01 +0100 (CET)
-Received: from [IPV6:2a02:2455:1b1c:5000:a2c4:f9c8:74:1614] (unknown [IPv6:2a02:2455:1b1c:5000:a2c4:f9c8:74:1614])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by postout1.mail.lrz.de (Postfix) with ESMTPSA id 4jfbZs4fXFzyTf;
-	Wed,  2 Dec 2026 12:47:01 +0100 (CET)
-Message-ID: <b065dcf1-9dd2-4198-8864-d4aaacf58229@tum.de>
-Date: Wed, 2 Dec 2026 12:47:01 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kgMWl2Aq
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1F6F21570;
+	Wed,  2 Dec 2026 03:49:30 -0800 (PST)
+Received: from [10.57.53.204] (unknown [10.57.53.204])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6B8CF3F7D8;
+	Wed,  2 Dec 2026 03:49:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796212172; bh=NY2nEnQaEtalk+ySl8ixjYr0hNQy/XuXTn9aBEXezNo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=kgMWl2AqidrRYv5JShYoVp2ZKA0shZtmu8DgF2l4VvJD9hRoDF+2b4W9P0s6bvhh+
+	 HtdS5Ms2wOyS7R39AuRXK0sFGgrtuHlDZfoMIjHBke4/GZ9vyAcvtcXV+gB1oNZNO3
+	 QIZFAneJjBlHDBZpIO/yxKHTUBea27s+gk2lDUG8=
+Message-ID: <a70eda13-3ce6-4140-90b2-e0c6fe65c21d@arm.com>
+Date: Wed, 2 Dec 2026 11:49:25 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -76,119 +54,382 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] KVM: nSVM: Reject EVENTINJ of #BR/#OF into a 64-bit L2
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: kvm@vger.kernel.org, seanjc@google.com, pbonzini@redhat.com
-References: <20261118133741.1185904-1-manuel.andreas@tum.de>
- <CAO9r8zO480eWUqDA6a-4P_tKv2D9Bd5tKNdG79uUBAVtmT15aw@mail.gmail.com>
- <3aa3966f-3fc5-423e-b44f-007a5db2acc7@tum.de>
- <CAO9r8zPvuiwH2o5CL3bvuKUeiNkedYmrOmpk99+LTKLegf70Yg@mail.gmail.com>
- <845e14de-092e-41ad-9a45-203c79b9189d@tum.de>
- <CAO9r8zM6bZrx1KZLvnG0kqsFcnYtWbaN2Wh=K_F6a5U5xp2HVQ@mail.gmail.com>
-Content-Language: en-US
-From: Manuel Andreas <manuel.andreas@tum.de>
-Autocrypt: addr=manuel.andreas@tum.de; keydata=
- xjMEY9Zx/RYJKwYBBAHaRw8BAQdALWzRzW9a74DX4l6i8VzXGvv72Vz0qfvj9s7bjBD905nN
- Jk1hbnVlbCBBbmRyZWFzIDxtYW51ZWwuYW5kcmVhc0B0dW0uZGU+wokEExYIADEWIQQuSfNX
- 11QV6exAUmOqZGwY4LuingUCY9Zx/QIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEKpkbBjgu6Ke
- McQBAPyP530S365I50I5rM2XjH5Hr9YcUQATD5dusZJMDgejAP9T/wUurwQSuRfm1rK8cNcf
- w4wP3+PLvL+J+kuVku93CM44BGPWcf0SCisGAQQBl1UBBQEBB0AmCAf31tLBD5tvtdZ0XX1B
- yGLUAxhgmFskGyPhY8wOKQMBCAfCeAQYFggAIBYhBC5J81fXVBXp7EBSY6pkbBjgu6KeBQJj
- 1nH9AhsMAAoJEKpkbBjgu6Kej6YA/RvJdXMjsD5csifolLw53KX0/ElM22SvaGym1+KiiVND
- AQDy+y+bCXI+J713/AwLBsDxTEXmP7Cp49ZqbAu83NnpBQ==
-In-Reply-To: <CAO9r8zM6bZrx1KZLvnG0kqsFcnYtWbaN2Wh=K_F6a5U5xp2HVQ@mail.gmail.com>
+Subject: Re: [PATCH v5 06/11] KVM: arm64: CCA: Destroy RTTs
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>
+References: <20261130142534.219108-1-steven.price@arm.com>
+ <20261130142534.219108-7-steven.price@arm.com>
+ <78571dbf-2237-462d-b34d-a1045a9250ad@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <78571dbf-2237-462d-b34d-a1045a9250ad@arm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
->>>>>> +/*
->>>>>> + * #BR and #OF are invalid in 64-bit mode, but not in compatibility mode,
->>>>>> + * hence the CS.L check. VMRUN ignores EFER.LMA and derives
->>>>>> + * long mode from EFER.LME, CR0.PG and CR4.PAE, so do the same.
->>>>>> + */
->>>>>> +static bool nested_svm_check_event_inj_mode(u32 event_inj,
->>>>>> +                                           struct vmcb_save_area_cached *save)
->>>>>> +{
->>>>>> +       u32 type = event_inj & SVM_EVTINJ_TYPE_MASK;
->>>>>> +       u8 vector = event_inj & SVM_EVTINJ_VEC_MASK;
->>>>>> +
->>>>>> +       if (!(event_inj & SVM_EVTINJ_VALID))
->>>>>> +               return true;
->>>>>> +
->>>>>> +       if (!((save->efer & EFER_LME) && (save->cr0 & X86_CR0_PG) &&
->>>>>> +            (save->cr4 & X86_CR4_PAE) && (save->cs.attrib & SVM_SELECTOR_L_MASK)))
->>>>>
->>>>> Why not check these conditions in nested_svm_event_inj_valid_exept()
->>>>> for BR_VECTOR and OF_VECTOR?
->>>>>
->>>> Thanks for your response!
->>>> As it stands now, we cannot perform the check there since it needs both control
->>>> and save state, and we explicitly don't pass save state to
->>>> nested_vmcb_check_controls(). I documented this in nested_svm_check_event_inj().
->>>>
->>>> Obviously, we could change this and pass save state to
->>>> nested_vmcb_check_controls() and then forward it to
->>>> nested_svm_check_event_inj(), but I figured this was an explicit design decision.
->>>
->>> Actually I think silently using the cached save area (i.e.
->>> svm->nested.save) is wrong. On the nested VMRUN path, it establishes a
->>> subtle dependency on updating the cached save area happening before
->>> nested_vmcb_check_controls(), which is the case today but without an
->>> explicit parameter it's easy to miss the dependency.
+On 01/12/2026 23:17, Suzuki K Poulose wrote:
+> On 30/11/2026 14:25, Steven Price wrote:
+>> The RMM owns the stage 2 page tables for a realm, and KVM must request
+>> that the RMM creates/destroys entries as necessary. The physical pages
+>> to store the page tables are delegated to the realm as required, and can
+>> be undelegated when no longer used.
 >>
->> I'm not sure I understand this, isn't this necessarily the case on the nested
->> VMRUN path since that is called from nested_svm_copy_vmcb12_to_cache(), which
->> always first caches the vmcb12 before performing the consistency checks?
+>> Creating new RTTs is the easy part, destroying them is a little more
+>> tricky. The result of realm_rtt_destroy() can be used to effectively
+>> walk the tree and destroy the entries (undelegating pages that were
+>> given to the realm).
+>>
+>> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. Unmap
+>> the protected IPA half, then use REALM_TERMINATE to move the Realm to
+>> ZOMBIE. Destroy non-root RTTs before destroying the RD. Unprotected
+>> entries are not live and need no explicit unmap. Undelegate the root
+>> RTTs only after the RD has gone away.
+>>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+>>
+>> ---
+>> Changes since v4:
+>> - Clarify Realm liveness and drop the stale start-level explanation.
+>> - Fold the RTT destroy wrapper, use a scoped mutex guard, and unmap
+>>    only private mappings during teardown.
+>>
+>> Changes since v3:
+>> - Match VTCR's minimum of two stage-2 levels for Realm RTTs.
+>> - Use explicit config_lock cleanup in Realm destruction.
+>>
+>> Changes since v2:
+>> - Use the actual stage-2 start level and correct the RTT skip
+>>    granularity. Free SRO state on final teardown errors.
+>>
+>> Changes since v1:
+>> - Tear down created Realms in both NEW and ACTIVE states. Fix the
+>>    RTT start level, page accounting on failed undelegation, and
+>>    handling of RTT granules returned by RMI.
+>> ---
+>>   arch/arm64/include/asm/kvm_mmu.h |   5 +
+>>   arch/arm64/include/asm/kvm_rmi.h |   3 +
+>>   arch/arm64/kvm/mmu.c             |  23 ++++-
+>>   arch/arm64/kvm/rmi.c             | 171 +++++++++++++++++++++++++++++++
+>>   4 files changed, 198 insertions(+), 4 deletions(-)
+>>
+>> diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/
+>> asm/kvm_mmu.h
+>> index 32392abf2e21..6ae9d07fefee 100644
+>> --- a/arch/arm64/include/asm/kvm_mmu.h
+>> +++ b/arch/arm64/include/asm/kvm_mmu.h
+>> @@ -182,6 +182,11 @@ int create_hyp_exec_mappings(phys_addr_t
+>> phys_addr, size_t size,
+>>   int create_hyp_stack(phys_addr_t phys_addr, unsigned long *haddr);
+>>   void __init free_hyp_pgds(void);
+>>   +enum kvm_gfn_range_filter;
+>> +
+>> +void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu,
+>> phys_addr_t start,
+>> +                   u64 size, bool may_block,
+>> +                   enum kvm_gfn_range_filter filter);
 > 
-> This is the case for the current implementation. We can do things
-> differently, e.g. cache the control area and check it, then cache the
-> save area and check it. If you do not explicitly pass the save area to
-> nested_vmcb_check_controls(), the dependency is subtle and it can be
-> easily broken.
-> 
->>
->>> On the restore path (i.e. KVM_SET_NESTED_STATE), it's more complicated
->>> and I think the code is wrong. I don't think the cached save area is
->>> up-to-date at this point. I think the source of truth is vmcb02.
->>>
->>> One way to fix this would be to introduce a boolean like check_gpat in
->>> nested_vmcb_check_save(), together with the save area. Another way
->>> would be to use the fields from vmcb02 in the restore path, which
->>> depends on restoring SREGS before NESTED_STATE (which is kinda already
->>> implicitly the case but not explicitly?).
->>
->> That is true, I missed the fact that the restore path calls into the consistency
->> checking functions in a different manner.
->>> Both options are not great imo.. not sure if it's worth it. What
->>> practical problem are we trying to fix aside from KVM generally trying
->>> to do consistency checks in SW rather than letting a HW VMRUN fail?
->>
->> I'm working on a research project that scrutinizes nested virtualization
->> implementations and amongst other things finds consistency checks that are not
->> enforced by a specific hypervisor.
->> For KVM, this is the only consistency check that is missing (at least on the SVM
->> side of things..).
->>
->> In general, I've found that missing consistency checks quickly lead to invalid
->> vmcs12/vmcb12 instances being accepted by a hypervisor implementation because
->> things often get "repaired" by the time they reach vmcs02/vmcb02, which is then
->> an issue of unfaithful emulation.
->> However, I'm not aware of this being the case here, so it's reasonable if you do
->> not believe this is worth fixing at this point in time.
->>
->> Let me know if you'd like me to have a go at another version of this patch that
->> respects the restore path.
-> 
-> I agree that missing consistency checks often lead to problems and
-> that KVM should generally not rely on hardware to do the consistency
-> checks. But it's a tradeoff given the complexity/subtlety of this.
-> It's ultimately up to Sean/Paolo whether it's worth the complexity or
-> not. It seems a bit too much to be worth it imo.
-Then I'll wait and see if they even deem this worth their time :) thanks!
+> If we bring the Patch 7 before this one, we could avoid this and
+> directly call kvm_realm_unmap_stage2_range_filter() or even
+> realm_unmap_private_range()
 
-> If we are worried about an invalid vmcb12, we can filter out injected
-> #BR/#OF on 64-bit. This won't honor the consistency check, so it's
-> arguably a regression from an architectural pov, but it protects KVM
-> from the failed VMRUN. I am not sure if that's better than the
-> proposal here or the status quo, I am just thinking out loud :)
-IMO that would be misguided, since a failed VMRUN itself isn't ever a problem,
-so really architectural correctness should be the priority.
+Ah, yes that's a good change. Thanks for the suggestion.
+
+Steve
+
+> 
+> Otherwise, looks good to me
+> 
+> Suzuki
+> 
+> 
+>>   void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
+>>                   u64 size, bool may_block);
+>>   void kvm_stage2_flush_range(struct kvm_s2_mmu *mmu, phys_addr_t
+>> addr, phys_addr_t end);
+>> diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/
+>> asm/kvm_rmi.h
+>> index 4ac1af622872..ec6b06ffc28b 100644
+>> --- a/arch/arm64/include/asm/kvm_rmi.h
+>> +++ b/arch/arm64/include/asm/kvm_rmi.h
+>> @@ -58,6 +58,7 @@ enum realm_state {
+>>    * @state: The lifetime state machine for the realm
+>>    * @ia_bits: Number of valid Input Address bits in the IPA
+>>    * @start_level: Starting level of the Realm Translation Table
+>> + * @stage2_unmapped: The Realm's protected stage-2 mappings have been
+>> removed
+>>    */
+>>   struct realm {
+>>       phys_addr_t rd_phys;
+>> @@ -72,11 +73,13 @@ struct realm {
+>>       enum realm_state state;
+>>       unsigned int ia_bits;
+>>       int start_level;
+>> +    bool stage2_unmapped;
+>>   };
+>>     u32 kvm_rmm_ipa_limit(void);
+>>     int kvm_init_realm(struct kvm *kvm);
+>>   void kvm_destroy_realm(struct kvm *kvm);
+>> +void kvm_realm_unmap_stage2_all(struct kvm *kvm);
+>>     #endif /* __ASM_KVM_RMI_H */
+>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>> index e4bfd25bda45..c2cb231ea65b 100644
+>> --- a/arch/arm64/kvm/mmu.c
+>> +++ b/arch/arm64/kvm/mmu.c
+>> @@ -403,9 +403,9 @@ static int kvm_pgtable_stage2_unmap_tracked(struct
+>> kvm_pgtable *pgt, u64 addr, u
+>>    * be called while holding mmu_lock otherwise another faulting VCPU may
+>>    * come in and mess with things behind our backs.
+>>    */
+>> -static void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu,
+>> phys_addr_t start,
+>> -                      u64 size, bool may_block,
+>> -                      enum kvm_gfn_range_filter filter)
+>> +void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu,
+>> phys_addr_t start,
+>> +                   u64 size, bool may_block,
+>> +                   enum kvm_gfn_range_filter filter)
+>>   {
+> 
+> I
+>>       struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+>>   @@ -1149,9 +1149,24 @@ int kvm_init_stage2_mmu(struct kvm *kvm,
+>> struct kvm_s2_mmu *mmu, unsigned long t
+>>       return err;
+>>   }
+>>   +static void kvm_realm_uninit_stage2(struct kvm_s2_mmu *mmu)
+>> +{
+>> +    struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+>> +
+>> +    guard(mutex)(&kvm->arch.config_lock);
+>> +    if (kvm_realm_state(kvm) == REALM_STATE_NEW ||
+>> +        kvm_realm_state(kvm) == REALM_STATE_ACTIVE) {
+>> +        kvm_set_realm_state(kvm, REALM_STATE_DYING);
+>> +        kvm_realm_unmap_stage2_all(kvm);
+>> +    }
+>> +}
+>> +
+>>   void kvm_uninit_stage2_mmu(struct kvm *kvm)
+>>   {
+>> -    kvm_free_stage2_pgd(&kvm->arch.mmu);
+>> +    if (kvm_realm_is_created(kvm))
+>> +        kvm_realm_uninit_stage2(&kvm->arch.mmu);
+>> +    else
+>> +        kvm_free_stage2_pgd(&kvm->arch.mmu);
+>>       kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+>>   }
+>>   diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index 6a8bff1d8d46..140c7f9ab2c2 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+>> @@ -16,19 +16,187 @@ u32 kvm_rmm_ipa_limit(void)
+>>       return u64_get_bits(rmi_feat_reg(0), RMI_FEATURE_REGISTER_0_S2SZ);
+>>   }
+>>   +static void free_rtt(phys_addr_t phys)
+>> +{
+>> +    kvm_account_pgtable_pages(phys_to_virt(phys), -1);
+>> +    if (rmi_free_delegated_page(phys))
+>> +        kvm_account_pgtable_pages(phys_to_virt(phys), 1);
+>> +}
+>> +
+>> +/*
+>> + * realm_rtt_destroy - Destroy an RTT at @level for @addr.
+>> + *
+>> + * Returns - Result of the RMI_RTT_DESTROY call, and:
+>> + * @rtt_granule:    RTT granule, if the RTT was destroyed.
+>> + * @next_addr:        IPA corresponding to the next possible valid
+>> entry we
+>> + *            can target
+>> + */
+>> +static long realm_rtt_destroy(struct realm *realm, unsigned long addr,
+>> +                  int level, phys_addr_t *rtt_granule,
+>> +                  unsigned long *next_addr)
+>> +{
+>> +    unsigned long out_rtt;
+>> +    long ret;
+>> +
+>> +    ret = rmi_rtt_destroy(realm->rd_phys, addr, level,
+>> +                  &out_rtt, next_addr);
+>> +
+>> +    if (ret == RMI_SUCCESS)
+>> +        *rtt_granule = out_rtt;
+>> +
+>> +    return ret;
+>> +}
+>> +
+>> +static int realm_destroy_rtt_level(struct realm *realm, int level,
+>> +                   unsigned long start, unsigned long end)
+>> +{
+>> +    ssize_t map_size;
+>> +    unsigned long addr, next_addr;
+>> +
+>> +    if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
+>> +        return -EINVAL;
+>> +
+>> +    map_size = kvm_granule_size(level - 1);
+>> +    if (WARN_ON(!IS_ALIGNED(start, map_size)))
+>> +        return -EINVAL;
+>> +
+>> +    for (addr = start; addr < end; addr = next_addr) {
+>> +        phys_addr_t rtt_granule;
+>> +        long ret;
+>> +        unsigned long align_addr = ALIGN(addr, map_size);
+>> +
+>> +        next_addr = ALIGN(addr + 1, map_size);
+>> +
+>> +        if (next_addr > end || align_addr != addr) {
+>> +            /*
+>> +             * The target range is smaller than what this level
+>> +             * covers, recurse deeper.
+>> +             */
+>> +            ret = realm_destroy_rtt_level(realm,
+>> +                              level + 1,
+>> +                              addr,
+>> +                              min(next_addr, end));
+>> +            if (ret)
+>> +                return ret;
+>> +            continue;
+>> +        }
+>> +
+>> +        ret = realm_rtt_destroy(realm, addr, level,
+>> +                    &rtt_granule, &next_addr);
+>> +        if (ret < 0)
+>> +            return ret;
+>> +
+>> +        switch (RMI_RESULT_STATUS(ret)) {
+>> +        case RMI_SUCCESS:
+>> +            free_rtt(rtt_granule);
+>> +            break;
+>> +        case RMI_ERROR_RTT:
+>> +            if (next_addr > addr) {
+>> +                /* Missing RTT, skip */
+>> +                break;
+>> +            }
+>> +            /*
+>> +             * We destroy the RTT range for the full IPA
+>> +             * space, after everything is unmapped. Also we
+>> +             * descend down only if we cannot destroy a
+>> +             * top level RTT. Thus RMM must be able to walk
+>> +             * to the requested level. e.g., a block mapping
+>> +             * exists at L1 or L2.
+>> +             */
+>> +            if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
+>> +                return -EBUSY;
+>> +            if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
+>> +                return -EBUSY;
+>> +
+>> +            /*
+>> +             * The table has active entries in it, recurse deeper
+>> +             * and destroy the RTTs.
+>> +             */
+>> +            next_addr = ALIGN(addr + 1, map_size);
+>> +            ret = realm_destroy_rtt_level(realm,
+>> +                              level + 1,
+>> +                              addr,
+>> +                              next_addr);
+>> +            if (ret)
+>> +                return ret;
+>> +            /*
+>> +             * Now that the child RTTs are destroyed,
+>> +             * retry at this level.
+>> +             */
+>> +            next_addr = addr;
+>> +            break;
+>> +        default:
+>> +            WARN_ON(1);
+>> +            return -ENXIO;
+>> +        }
+>> +    }
+>> +
+>> +    return 0;
+>> +}
+>> +
+>> +static int realm_destroy_rtts(struct kvm *kvm)
+>> +{
+>> +    struct realm *realm = &kvm->arch.realm;
+>> +    unsigned int ia_bits = realm->ia_bits;
+>> +
+>> +    lockdep_assert_held(&kvm->arch.config_lock);
+>> +    if (WARN_ON_ONCE(!realm->stage2_unmapped))
+>> +        return -EINVAL;
+>> +
+>> +    /* Root RTTs remain until after the RD has been destroyed. */
+>> +    return realm_destroy_rtt_level(realm, realm->start_level + 1,
+>> +                       0, 1UL << ia_bits);
+>> +}
+>> +
+>> +void kvm_realm_unmap_stage2_all(struct kvm *kvm)
+>> +{
+>> +    struct realm *realm = &kvm->arch.realm;
+>> +
+>> +    lockdep_assert_held(&kvm->arch.config_lock);
+>> +
+>> +    if (realm->stage2_unmapped)
+>> +        return;
+>> +
+>> +    write_lock(&kvm->mmu_lock);
+>> +    kvm_stage2_unmap_range_filter(&kvm->arch.mmu, 0,
+>> +                      BIT(realm->ia_bits - 1), true,
+>> +                      KVM_FILTER_PRIVATE);
+>> +    write_unlock(&kvm->mmu_lock);
+>> +
+>> +    realm->stage2_unmapped = true;
+>> +}
+>> +
+>>   void kvm_destroy_realm(struct kvm *kvm)
+>>   {
+>>       struct realm *realm = &kvm->arch.realm;
+>>       size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
+>>   +    /*
+>> +     * Serialize final Realm destruction with Realm creation and
+>> stage-2 unmapping,
+>> +     * which also access Realm state under config_lock.
+>> +     */
+>> +    guard(mutex)(&kvm->arch.config_lock);
+>> +
+>>       if (!kvm_realm_is_created(kvm))
+>>           goto out_free_sro;
+>>         kvm_set_realm_state(kvm, REALM_STATE_DYING);
+>>   +    /*
+>> +     * REALM_DESTROY requires the realm to be non-live: all RECs must
+>> have
+>> +     * been destroyed and the root RTTs must be empty. Unmap
+>> protected IPAs
+>> +     * and destroy any non-root RTTs before tearing down the RD. The
+>> root
+>> +     * RTT pages are still owned by the RMM at this point, so keep
+>> the KVM
+>> +     * pgtable alive until after REALM_DESTROY and undelegation.
+>> +     */
+>> +    kvm_realm_unmap_stage2_all(kvm);
+>> +
+>>       if (WARN_ON(rmi_realm_terminate(realm->rd_phys, realm->sro)))
+>>           goto out_free_sro;
+>>   +    if (WARN_ON(realm_destroy_rtts(kvm)))
+>> +        goto out_free_sro;
+>> +
+>>       if (WARN_ON(rmi_realm_destroy(realm->rd_phys, realm->sro)))
+>>           goto out_free_sro;
+>>       rmi_free_delegated_page(realm->rd_phys);
+>> @@ -39,6 +207,9 @@ void kvm_destroy_realm(struct kvm *kvm)
+>>         kvm_set_realm_state(kvm, REALM_STATE_DEAD);
+>>   +    /* Now that the realm is destroyed, free the entry-level RTTs. */
+>> +    kvm_free_stage2_pgd(&kvm->arch.mmu);
+>> +
+>>   out_free_sro:
+>>       kfree(realm->sro);
+>>       realm->sro = NULL;
+> 
+
