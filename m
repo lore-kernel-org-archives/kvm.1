@@ -1,82 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220781;
-	b=JQMjMGbMHQ6c6Nt1HrZ1XsS08fSWFyjDJMQlBvyq8EOr9dAA9eUw+FzyiNiuTQc4XGJG
-	 Uislu2cwRgB58YXFOda887OmZ7XJR6Ulk2vbWqkNtao3vYYc93gDzSrOJHibpV9OVBKX4
-	 ye7GRo8b9Il/K454VlWC+vusqgmkBIDxYbqP+eiJh/s3m12P+ZSGgQOg8aXX64xGe3ztp
-	 wLpYjlbU0AQPFZxLoYoEwBLo21MbHa98copWNEUy1THpXcrd4OvegTncp09x8EviPCD+E
-	 H0Mi4dGvql2/rvUSSqy+38CAnh9ZcAtydrX2k34vFskT69Fa9cKKE3gzLxf9BRfFXGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220781;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=NNGFxP5um5XrlCAQgQ0BI169rXg2l1+1sydwEe92W9Y=;
-	b=KjGBexLptdufGJn1/J2u9sScLumnxSAGQig+Qwaxx+lu6CjgwQ9jM5QzTe0hSM7jOw2I
-	 bcm0PmoMrZWbvsKGTv+66hLJE0SrM2zcynGueMl9zWd3Xsf1dLdwzrxGu0oRX3a5KkO/k
-	 aL3FCvvUvIgdxp5tjbuj8rD2dypzhdNSgePqexcKCIWEogBAzVaoWXGqazFKKmRSGwkNp
-	 dsjXVL/3R1sK/PXOQUkyKOF0z4d8ygPlD8Fbo04AP5kLtM6aHpGpiLyqgxToY9cmkBtiX
-	 5sqqMAmALatEC1mdSOGhzQFBOD2KI10LfdQRqBiI92HnTiRWS/Nwwi5gDBtitvrqLsg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OqNHb5uw;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.97
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796220901;
+	b=aQxNFfVhNRU2bCo/GZQSUafiqYe8Jogvu2lah8Z+q+L5KS+J6DCULK3IdyyOYm32oLik
+	 GEkT4jX1vx/H+UJEkd855dEWgDzzHrJamSVI1Ou80egYUkYYZFgtcEeBZ1Kk+UVniBUt7
+	 RzNMTzj3i4FBsvhFHKBIT96jvpwMcmyr5U7M6X5HX7kqzbWhu4k6179OVOWoGACD1IGgS
+	 fvEe8G2Z6R7rakiJ2mPNKQkn8UUI3DDWktow9aTW9+QZwG8M9irG6NKWqglPxV+NnWHgp
+	 icJaSGPJlHdibLWcc1ubOjHRK4c8h9zF7FsRGK/zQVZgV1WwGiJ+BYZOwXELjqzsP6g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220901;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=wCs7j08uF9YYBwz/xYFJYhlO1cvarGot3l4rViefqFk=;
+	b=1A7IfSPVqgCby9700N5622bWZDYcXJdfesnWUVgykf5l5a0iNbLMScNSMvoVnS/R/zuA
+	 4SGmVQfEuxGhPts4DI+klFryGgu5VfazJNgQtkZ0VAd6HMiRf6RY/R1PsJJ02jWbSXz64
+	 lKQ2i6tct25A8FT/zMrIotwivFl1xrG54Pivob1nOeIj+zSYsHu5EAqZEA4lhtIdNkihE
+	 4Q/Qo9OWUsitAzCO4LzNaljrodHpMmQkNPbXHPxYhonx2/p68ls8vg2w91EEVMWVXLLGy
+	 OJR1pEGUzs4sAVlkngIBMjG+rqag666Kh7i5hbq3N011fyt1vNYXOf9RAqpyv8wkQZA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=J5jaK2jI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.97
+Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022097.outbound.protection.outlook.com [52.101.101.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB5D606A331;
-	Wed,  2 Dec 2026 14:13:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB5D606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E64606A329;
+	Wed,  2 Dec 2026 14:14:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E64606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OqNHb5uw
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AM34A237459;
-	Wed, 2 Dec 2026 14:12:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=NNGFxP
-	5um5XrlCAQgQ0BI169rXg2l1+1sydwEe92W9Y=; b=OqNHb5uwGXNVEZMniUr0LD
-	ii0SpmxgJVseY/YZ7XnQGqAcP0X5ggrGCtwi4ZV0oxuAWCsV6PrRFuYgLctwdeNt
-	CoMdJvFzYXdOD2JZTLWznFpMpXXzMfymd0d6DxYRd3mBlWxYdiqGlhAkUTZ/pWsK
-	8+NgSdKSihGEGqr/v1oT+g4Oa126xZEf+vB1Jk1h5K0Hkk105bLRmHXVic9h5vDy
-	J9JGtkTgsLV7+0+ULmyqJ0h39BMdV8POxXhz8OPz9374lDitdN8R0TqrPST921Be
-	BkW3au2JiPF2Fg5SoKKgeByQPbGVCrSGJXHr8clwJmDCbQ8rKB/AV2lHI2zmNo1w
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp624t1-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 14:12:12 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BWV4A4173543;
-	Wed, 2 Dec 2026 14:12:11 GMT
-Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j9u5fwh9q-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 14:12:10 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2EC7md47055264
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 14:12:07 GMT
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id EF2D020040;
-	Wed,  2 Dec 2026 14:12:06 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9A4AE2004D;
-	Wed,  2 Dec 2026 14:12:06 +0000 (GMT)
-Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
-	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 14:12:06 +0000 (GMT)
-From: Steffen Eiden <seiden@linux.ibm.com>
-Date: Wed, 02 Dec 2026 15:11:50 +0100
-Subject: [PATCH 12/12] KVM: s390: arm64: Add IRQ line
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=J5jaK2jI
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dEbJpTJMt65nAaHHH3GdAaog1ZoXzbwkCwlUGhw1ypBmx3hQfxNyuNl6TLiQsgHURMwikGx1CQQG6dEeefGfuGKxuiOOEPmR4/I9POSroKrH3DEGy7EMLdtxFcNmvTbRzlNQ61n5e5Xfd5uB1r15wvrfD6veE70ExZZ1w4UzwkiujmFAZ6THaV56Pcex3hIqqNNQTDpZ2xH+pS7ZAlOdQjVgeMUw0ZZwi7EhaBdm6NREOS/aIB8mULeeW7RBbE51TxhD8AeutFkWvrHf01EVlgKaZM0MqdIJoBcTqpqTCU1Ml2om8KH0GXjSVobhCWSbgQhYyFBiYX309p1uog7bJw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wCs7j08uF9YYBwz/xYFJYhlO1cvarGot3l4rViefqFk=;
+ b=TnF5R7nvpa5Ho1xIoTKAu3H8wmF6npqElPHv7oPE3FfNjNm2BcZDE2n+CWS+mCYbN+/4hrw/ye8zHmOzVQiFGTSudPDa7GROP0IzeLzU9yT+nQQdonDD3+r98JIcd5bFYaV7+mRWHn/ttaKjUWU4RXSN7aieaUhPsgBOh1mSj9bdTEyir/zJ+lpgf+k9JOvaYXzgtlzWi4BW33UC4g9+VyND2ZoD4v5yvKdpPkp+76fbkg2OKW9ExdZKbzVI4FSWFUA/999l6swAEpEQ/t49z+1wkvGv4A0UVyqqWUlxgjhkvOI78jXEgu1J/QXVf8/1IOMbKHtD5eZ9S/RdZboEaQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wCs7j08uF9YYBwz/xYFJYhlO1cvarGot3l4rViefqFk=;
+ b=J5jaK2jIJTGvzplIvRhZCGaafLWRNUksBnP6PcA9jqD05oSYBjmwHEKaf+CcFXkCeVEeCc/oEkW5FXPRsUJRdJ/s2LdfzWl7F/cB+Qq4SOK7MkTOBBzSO0EIfkKauo0hRKBCG/S5EEH+r/C5Px6jpaxUk3eLO0d5+L2MsEaqQKQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by CW1P265MB7847.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:214::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 14:14:55 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 14:14:55 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 14:14:54 +0000
+Message-Id: <DNAB5Z4K0J7P.2DPSWHTLXOW6E@garyguo.net>
+From: "Gary Guo" <gary@garyguo.net>
+To: "Gary Guo" <gary@garyguo.net>, "Simon Song" <xinmengs@nvidia.com>,
+ <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>
+Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+ <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
+ <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
+ <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
+ <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
+ <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
+ <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+Subject: Re: [PATCH v4 0/5] Rust VFIO PCI support and NVIDIA vGPU driver
+X-Mailer: aerc 0.22.0
+References: <20261127224928.1511382-1-xinmengs@nvidia.com>
+ <DNAAVFHNUWQC.1SVOQS0MZ5UWW@garyguo.net>
+In-Reply-To: <DNAAVFHNUWQC.1SVOQS0MZ5UWW@garyguo.net>
+X-ClientProxiedBy: LO4P265CA0129.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:2c6::20) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -86,256 +113,154 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-smccc-v1-12-48340e2737b6@linux.ibm.com>
-References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
-In-Reply-To: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Andreas Grapentin <gra@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Friedrich Welter <fritz@linux.ibm.com>,
-        Gautam Gala <ggala@linux.ibm.com>,
-        Hariharan Mari <hari55@linux.ibm.com>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>,
-        Nico Boehr <nrb@linux.ibm.com>,
-        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
-X-Mailer: b4 0.14.3
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: Oad9MadolgTQtnpuKwWPLde9Bn31YOxg
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX5C1SgoIWfMDU
- Tc4YwHNX15IjKTAJXe5i/xiXD3tCiI67DRkzoaHXbACqCS724p36ZMuTpeDkqeeWPFvbMbuCw12
- 6zg1y2wW8IqBp8fltjDx48HTX3Ztoxo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX6lZhFQQLDoaj
- YD/jEhosUV367qo++A0Uf4hpAPC8lIEbqjrGiJp256f163CwbHzYiqrvsYMN+VMt+EIJiTFqO2m
- aNJtJGM3Bzty77THmkavgi3FhmG/kAxrxsq4Fs4Rn0YSHsNGICaZSTcrWnDcaZXzFcJCYzTKRrg
- B2YDaZbQHB2qoVu0IMRpnFDEjEJEYei+ilNYO84sfw20Hh3GM1tFSC+hV6ex8w5nJ9cc5XYMhyF
- 2pu7nU1dx0AOC8gIFRAsFgb/TpvLbxJ0PFGTeej63dmOvGzfJvqSdyo/T8wiUs29yXrOL0P1j3T
- vrhEFH3ZqijUz6FwlFgRtmSaxPTCAj0SVq8y2/XpPjhX0w154QUu1tS5X5atIEJNl6HmkO7zE7y
- oDgUromQPZXz8qUA7O3Uy9Tl2p5F6MCd0LIfgD+r2wam0BT+LuOCbW+6j8TnKyU/uVVTX+9F04M
- l3XoUjQz3tKTEH2IsTQ==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b10273c cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
- a=aV0gADxxeNA0_9RiaBQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: Oad9MadolgTQtnpuKwWPLde9Bn31YOxg
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020056
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CW1P265MB7847:EE_
+X-MS-Office365-Filtering-Correlation-Id: f25ab1a7-2540-4219-53b6-08df507ea3a5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|376014|7416014|1800799024|366016|23010399003|5023799004|4143699003|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021130227099003|261021135927099003|261021121427099003|261022113327099003|261022105027099003|261022075727099003|261021123027099003|261022115727099003|261028144727099003|261102123227099003|261026140227099003|261026130827099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	ginIrv3a3irl+iuILfEvw8PkMqrTGVWNW/g/NYcluDm2FYnXcFcBBUQo8IDrkQ/cuQfQGKK3GxGVsDipB8ztMSlRyh3rMEKZd13eLlIuGcQ5LrW8dYX5Uyug/UYOIIoFmmpvtMzloa+zhs85gQY4RAEEPETcsdN2j0QUFdxY7HBf7hMU9jt59K1U6E1UdBM0H4SggJM/suXEVlY1Trjp8watWQkfUn2GNIZ5yrgg9XQS2jUobVChzILzaAIUlC2066mhb185P97Kkf+hQDiwyu4x/uBGMvpuNkVeV6bTFqrYp4/qHsKpEl1SYrIgA042UxB42ZpCSqwf46WMz0+iIisenTTLadG2iESs4piWLwQGKWDX+6BN17FezT5BvHwXhEhOFpS7HSvHxLUfUe3eM7MflQgyKd7n3FqXFcnh/4M9WoG70x92GNgjXdo9ICL3jjhYjK1qND/5Cq8zBnVp9dJK9Bz6srvbcRTO5C6SMI6fDnbIRN2RdUMtZ373iS+07Gyl09/2UwpaV3YsmiD9R0yYkyNVdB9ME66uwn46M47rWZaJgihePR6QTOgvhQPSJOOFMokQJxMe/TJuXKR+M94PkVoIT9LAfgHgwTqUc7IYJeLk00CLBQe8Jtha3DFB
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(7416014)(1800799024)(366016)(23010399003)(5023799004)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021130227099003)(261021135927099003)(261021121427099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021123027099003)(261022115727099003)(261028144727099003)(261102123227099003)(261026140227099003)(261026130827099003)(261026121527099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?QndZVmU3N2FCSUREbDVtMTNxd0x5ZG9xQUwrOGFMQkhyYkpPQWJqSlR4ekFG?=
+ =?utf-8?B?ODFLUVRmMDJ5TXJqLzN6QTZySXg3V0JoSUdIUVFGMkpXa0tEdmxNYTFUZVNK?=
+ =?utf-8?B?em5MSU9id201QUxuMlBEOWxhQ2s5TnBreXovZFRMMVhPaVpHbklJV2FLRUc2?=
+ =?utf-8?B?alpFUmQyL0NTRS9FdjdxNXZpbktqajRWcjJxVWQxRkx4aDRTOGFld3Z4VkRI?=
+ =?utf-8?B?MEVyeFhMMmVBT1RrTzl1RTlPQmZmVGVMc0dxR25lQ3N0eWpnTlZYNFA0VmJa?=
+ =?utf-8?B?dWRJc0RqK2xVM1JJWG5TMkZpUWlBdXZIalUvL2oyd2lqZmJSVFNGL3FkUFRr?=
+ =?utf-8?B?Q2VPRCtPWDZZdHFKM2t6d3Z0N05heTBXNGtxUzhTSHkrd2NNekNlNFhRSlRi?=
+ =?utf-8?B?bVpEOWFnZjhEdXR5TlA3NEVyUzNac1J2TjVsdEV6ZlEycnBJMnZqUTE1NWtF?=
+ =?utf-8?B?SDJWdk5hc1BtWG56dTdRekRTSFlYVE9sQ3pQMG82REZEcE10N3ZTVHlPeUFW?=
+ =?utf-8?B?QUVxamFjbjFVSGxvZU9LelFGTkNUUWMzN0txY24yQ2w0SDRYWVE1K2NoZ1Nt?=
+ =?utf-8?B?VFg4Z1BaWHZ3a1VYQ2dOL3o1L1lGc0JjbTVyK0pJSkRWNnVQZk9XN1VGZWEr?=
+ =?utf-8?B?SDZIbC9oOTZrMmdLeVNPOGQ1TzNMZFE3WHY0VXQrSGhYNCtDVFFHYmgzRkFE?=
+ =?utf-8?B?UlpSa3prbjF6ZEZSNTJEMmw1SWwxUHVwWHNMNkFGTm5ZdUhzVmNLUG1YZ09F?=
+ =?utf-8?B?UmVWbU9pTnZrK2hKVEVvSlB1VS9DLzFtN1RUeFYwcGN0ZEdoM3VLeE9QTHZS?=
+ =?utf-8?B?a3lVSmNjTnluYTV5V1F2dUxqZFVwNXF4V2g0TmppY2VmNHJrQktiaFFhVzk1?=
+ =?utf-8?B?YlA5aFRTNXl6ak9OdHdrcjkrTGlHbGJTWm03b2JyV1ZsYk1rV1UwTjY5WWhq?=
+ =?utf-8?B?US9PTzFPNHh6UldDZm9mR1NZdDFQMkFtL2xWSUpoa0lySVZuQjdMQ3ViUjB1?=
+ =?utf-8?B?WFdKbks3cGtYeHYzMnR1NTdhaXcxSGJBalFBOW9LREU3dHliL0xiS3pROCtR?=
+ =?utf-8?B?Z1VCbjAwdWFGaVB2SzVHMHl2dFcxTDhFL2M0bHN0L0NnREIwdVZQQThTUkZG?=
+ =?utf-8?B?U21GLy9qbWJqVmlHT2xwUit2LzljY1YzMVZ6OXJPSitSM0hGdFRFckl1b2xu?=
+ =?utf-8?B?dG5VOC8raTFQejhyYnVvM1BDT3JNcnZVUERmVThsZ3JoNU1wL1lJSXlCT3kr?=
+ =?utf-8?B?VzdXZ2Z5aitMVFVoWUc3blB4a3k5Z3JuT01JWHdvWEt0WmlQSXJYTEQxSHd2?=
+ =?utf-8?B?eWdQbHlrYUNmdjhRRHk3NTc4RUN5Wk1DaTQzTHQ5dkd6RVpOc0IzNyt5Y1BI?=
+ =?utf-8?B?R1VVRWZFcVBFOUk2anNmUTN0SWVJZDJYK2ZsaklsWmErSlB6SnptbjJIMDRp?=
+ =?utf-8?B?bmhMbi9oQ0NrVW5NMmY0NVRJMzBBQzA4ZXk1OWVUc3pXVy9rWHZLcDFNajF0?=
+ =?utf-8?B?bTVrWkdHbFdFVnI3NmY1OEVaK0FOWUVBbjQxNTMrV3dYd25oelRENUFBSzZw?=
+ =?utf-8?B?VFkwTUt0UzFaWjJWQkF4dm5OYWE1MlNGNTRkWXlGWTFtSnIxZXMveVJCbDF4?=
+ =?utf-8?B?T044V1VMRjhvVTVVdlh5aWUzTlVGU2dNbDhSUm5KU1A4ckRXZVJxaXp4QnM1?=
+ =?utf-8?B?bHhoTktVVTJIRCt5U1FEUE1VdlpDeEI1NnFtY09GRGhROTdNOFZtcFFGRGgv?=
+ =?utf-8?B?VkZtSXN4dHl6WEhLWlhlK2JaTnA4djl4QVdhV0RoV0F1cGJMVVdtSWc4Zkt6?=
+ =?utf-8?B?MWZURndWWlhoL09KL1Y5U3VlOGZyNmdRazZyZ2U1TzdHTm4wV1NFUVdmYS9h?=
+ =?utf-8?B?WDlESTlpZXJKU3B4OVVqTjA5aThFYjZETStWMmRMQzAyNzV2VHJqSXlPMWh4?=
+ =?utf-8?B?czN4M2xiVWx0bzJONE9ZNUpEMjFtc1lnRm5Uc1M4WmRUNjFEaUJST1VjdUFo?=
+ =?utf-8?B?ZjVaTC9HZk5rNHh4dmFRUnptRGZreTJpa3lvaVFHUUF6VU5VNHdnaHhIUitH?=
+ =?utf-8?B?czgzeW5FSkV2SVB1MUVMZG1JRkdXdS8xMkJCb1ZsT3hHLzFzT1VUdDN0VFNQ?=
+ =?utf-8?B?TW5HdEl3bk9zaitoQy84RUJpS3pMZWNnWGtDYUFTbE83Uis3MnY1aU5NYStS?=
+ =?utf-8?B?VXFEN09uSzltVkt5UmhjWVltc2ZGb3V3dXJCOW5MVUs1TlYwN0ZQVUJqRzlj?=
+ =?utf-8?B?OXVvVVlDNzF5cm1PVG81RGhJVG9WUnRyRmRtTm5PMkRWZVRQQ0NWc3cvWFdp?=
+ =?utf-8?B?aGZUVHh6YXc4ZkxsdmJicUpQa2xBbVlMVzJuVG4wN2h3RXhEV1BlQT09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: f25ab1a7-2540-4219-53b6-08df507ea3a5
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:14:55.2856
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: eQUZA0XNs3C3mjD0FHgl8/hbVuBgGfumcOZw5GfuZTPR2KlbM/xyoxIu/RCzCgGJJ8+gjmKr4fjEtLMBbT6aow==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CW1P265MB7847
 
-From: Andreas Grapentin <gra@linux.ibm.com>
+On Wed Dec 2, 2026 at 2:01 PM GMT, Gary Guo wrote:
+> On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
+>> This is v4 of the Rust VFIO PCI abstractions and the NVIDIA VFIO variant
+>> driver [1]. The driver uses nova-core's typed SR-IOV PF interface to
+>> create, reset and release vGPU instances while VFIO provides userspace
+>> access to the PCI device.
+>>
+>> Patches 1-5 of v3 were applied to driver-core-next, so this version
+>> carries the remaining patches. Patch 1 adds the VFIO device handling
+>> common to all buses. Patch 2 adds two VmaRef accessors for patch 3, the
+>> VFIO PCI abstractions. Patch 4 publishes the typed Nova PF interface,
+>> and patch 5 adds the NVIDIA VFIO variant driver.
+>>
+>> This series is based on driver-core-next. Patches 1-3 need nothing else.
+>> Patches 4 and 5 also depend on v5 of Alok's vGPU manager series [2] and
+>> can follow once it has landed.
+>>
+>> Runtime PM is still not part of this series. It will follow once the
+>> generic Rust runtime PM support [3] and the PCI bus handling for it are
+>> available. Until then, vfio::pci::Registration keeps the device runtime
+>> active while it is registered.
+>>
+>> Link: https://lore.kernel.org/nova-gpu/20261119215046.2892839-1-xinmengs=
+@nvidia.com/ [1]
+>> Link: https://lore.kernel.org/nova-gpu/20261124135937.18583-1-alkumar@nv=
+idia.com/ [2]
+>> Link: https://lore.kernel.org/all/20261124113555.2480381-1-beata.michals=
+ka@arm.com/ [3]
+>>
+>> Danilo Krummrich (2):
+>>   rust: vfio: add PCI variant driver abstractions
+>>   vfio/nova-vgpu: add the Rust VFIO variant driver
+>>
+>> Simon Song (1):
+>>   rust: mm: add VmaRef::size() and VmaRef::pgoff()
+>>
+>> Zhi Wang (2):
+>>   rust: vfio: add common VFIO device handling
+>>   gpu: nova-core: publish typed SR-IOV PF APIs
+>>
+>>  drivers/gpu/Makefile                    |  15 +-
+>>  drivers/gpu/nova-core/driver.rs         |  34 +-
+>>  drivers/gpu/nova-core/nova_core.rs      |   3 +-
+>>  drivers/gpu/nova-core/vgpu.rs           |   1 -
+>>  drivers/gpu/nova-core/vgpu/vgpu_api.rs  | 171 +++--
+>>  drivers/vfio/pci/Kconfig                |   2 +
+>>  drivers/vfio/pci/Makefile               |   2 +
+>>  drivers/vfio/pci/nova-vgpu/Kconfig      |  20 +
+>>  drivers/vfio/pci/nova-vgpu/Makefile     |   3 +
+>>  drivers/vfio/pci/nova-vgpu/nova_vgpu.rs | 418 ++++++++++++
+>>  rust/bindings/bindings_helper.h         |   4 +
+>>  rust/kernel/lib.rs                      |   2 +
+>>  rust/kernel/mm/virt.rs                  |  14 +
+>>  rust/kernel/pci.rs                      |  12 +
+>>  rust/kernel/vfio.rs                     | 462 ++++++++++++++
+>>  rust/kernel/vfio/pci.rs                 | 812 ++++++++++++++++++++++++
+>>  16 files changed, 1930 insertions(+), 45 deletions(-)
+>>  create mode 100644 drivers/vfio/pci/nova-vgpu/Kconfig
+>>  create mode 100644 drivers/vfio/pci/nova-vgpu/Makefile
+>>  create mode 100644 drivers/vfio/pci/nova-vgpu/nova_vgpu.rs
+>>  create mode 100644 rust/kernel/vfio.rs
+>>  create mode 100644 rust/kernel/vfio/pci.rs
+>
+> Which tree is this created against? This doesn't apply against rust-next,
+> linux-next nor drm-rust-next.
+>
+> I checked that the status of all 4 versions of the series is "Failed to A=
+pply"
+> on Sashiko so this series never went through Sashiko review.
 
-As all relevant helper and CPU management functions are in place and
-behave correctly it is time to add support for non-kernel IRQ handling.
-Implement the IRQ line for the !irqchip_in_kernel case.
+Some additional (hopefully helpful) information then just complaints:
 
-With that arm on s390 is able to run full Linux arm64 guests using the
-user irq chip.
+You should include base tree information in your series. See
+https://git-scm.com/docs/git-format-patch. This means a base-commit tag and
+prerequisite-patch-id tags for all dependencies. B4/Sashiko/Kernel test rob=
+ot
+can use these information to discover the proper base tree and required pat=
+ches
+so your changes can be tested and reviewed.
 
-Co-developed-by: Steffen Eiden <seiden@linux.ibm.com>
-Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
-Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
----
- arch/s390/include/arm64/kvm_emulate.h  |  1 +
- arch/s390/include/asm/kvm_host_arm64.h |  1 +
- arch/s390/kvm/arm64/arm.c              | 49 +++++++++++++++++++++++++++++++---
- arch/s390/kvm/arm64/reset.c            |  6 +++--
- arch/s390/kvm/arm64/trace.h            | 25 +++++++++++++++++
- 5 files changed, 77 insertions(+), 5 deletions(-)
+If you use b4 to manage your patches, it has dependency management tool so =
+this
+can all be automated: https://b4.docs.kernel.org/en/latest/contributor/prep=
+.html
 
-diff --git a/arch/s390/include/arm64/kvm_emulate.h b/arch/s390/include/arm64/kvm_emulate.h
-index bb2ddfe22b95..4b6aae2d6e67 100644
---- a/arch/s390/include/arm64/kvm_emulate.h
-+++ b/arch/s390/include/arm64/kvm_emulate.h
-@@ -125,6 +125,7 @@ static inline void kvm_reset_fpsimd(struct kvm_vcpu *vcpu)
- 	vcpu->arch.sae_block.fpcr = 0;
- }
- 
-+void vcpu_reset_hcr(struct kvm_vcpu *vcpu);
- void vcpu_reset_hcrx(struct kvm_vcpu *vcpu);
- 
- static inline bool is_hyp_ctxt(const struct kvm_vcpu *vcpu)
-diff --git a/arch/s390/include/asm/kvm_host_arm64.h b/arch/s390/include/asm/kvm_host_arm64.h
-index 8367d34990a9..08dd08e58f33 100644
---- a/arch/s390/include/asm/kvm_host_arm64.h
-+++ b/arch/s390/include/asm/kvm_host_arm64.h
-@@ -39,6 +39,7 @@ bool cpus_have_final_cap(unsigned int num);
- /* GICv2 maximum  TODO change with in-kernel gic support*/
- #define KVM_MAX_VCPUS 8
- #define __KVM_HAVE_VCPU_RUN_PID_CHANGE
-+#define __KVM_HAVE_IRQ_LINE
- 
- #define KVM_S390_ARM64_IMPL_FEATURES (			\
- 	 BIT(KVM_ARM_VCPU_PTRAUTH_ADDRESS)	|	\
-diff --git a/arch/s390/kvm/arm64/arm.c b/arch/s390/kvm/arm64/arm.c
-index 7964848f37dd..0a736ff85a77 100644
---- a/arch/s390/kvm/arm64/arm.c
-+++ b/arch/s390/kvm/arm64/arm.c
-@@ -59,6 +59,7 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
- 	case KVM_CAP_MP_STATE:
- 	case KVM_CAP_ARM_PSCI:
- 	case KVM_CAP_ARM_PSCI_0_2:
-+	case KVM_CAP_ARM_USER_IRQ:
- 		ret = 1;
- 		break;
- 	case KVM_CAP_ARM_SVE:
-@@ -319,7 +320,12 @@ int kvm_arch_vcpu_ioctl_set_mpstate(struct kvm_vcpu *vcpu,
- 
- int kvm_arch_vcpu_runnable(struct kvm_vcpu *vcpu)
- {
--	return 0;
-+	int irq_lines = vcpu->arch.hcr_el2 & (HCR_EL2_VI | HCR_EL2_VF | HCR_EL2_VSE);
-+
-+	irq_lines |= (!irqchip_in_kernel(vcpu->kvm) &&
-+		      kvm_timer_should_notify_user(vcpu));
-+
-+	return irq_lines && vcpu_can_run(vcpu);
- }
- 
- static unsigned long system_supported_vcpu_features(struct kvm_vcpu *vcpu)
-@@ -475,6 +481,13 @@ static int kvm_arch_vcpu_ioctl_vcpu_init(struct kvm_vcpu *vcpu,
- 	if (ret)
- 		return ret;
- 
-+	/*
-+	 * Only KVM_ARM_VCPU_INIT ioctl rebuilds hcr_el2. The PSCI CPU_ON
-+	 * reset must preserve it so that the interrupt lines asserted via
-+	 * KVM_IRQ_LINE (VI/VF/VSE) survive.
-+	 */
-+	vcpu_reset_hcr(vcpu);
-+
- 	scoped_guard(spinlock, &vcpu->arch.mp_state_lock) {
- 		if (power_off)
- 			__kvm_arm_vcpu_power_off(vcpu, KVM_MP_STATE_STOPPED);
-@@ -488,8 +501,38 @@ static int kvm_arch_vcpu_ioctl_vcpu_init(struct kvm_vcpu *vcpu,
- int kvm_vm_ioctl_irq_line(struct kvm *kvm, struct kvm_irq_level *irq_level,
- 			  bool line_status)
- {
--	/* stub for now*/
--	return -EINVAL;
-+	u32 irq = irq_level->irq;
-+	unsigned int irq_type, vcpu_id, irq_num;
-+	struct kvm_vcpu *vcpu = NULL;
-+	bool level = irq_level->level;
-+
-+	irq_type = (irq >> KVM_ARM_IRQ_TYPE_SHIFT) & KVM_ARM_IRQ_TYPE_MASK;
-+	vcpu_id = (irq >> KVM_ARM_IRQ_VCPU_SHIFT) & KVM_ARM_IRQ_VCPU_MASK;
-+	vcpu_id += ((irq >> KVM_ARM_IRQ_VCPU2_SHIFT) & KVM_ARM_IRQ_VCPU2_MASK) * (KVM_ARM_IRQ_VCPU_MASK + 1);
-+	irq_num = (irq >> KVM_ARM_IRQ_NUM_SHIFT) & KVM_ARM_IRQ_NUM_MASK;
-+
-+	trace_kvm_irq_line(irq_type, vcpu_id, irq_num, irq_level->level);
-+
-+	switch (irq_type) {
-+	case KVM_ARM_IRQ_TYPE_CPU:
-+		if (irqchip_in_kernel(kvm))
-+			return -ENXIO;
-+
-+		vcpu = kvm_get_vcpu_by_id(kvm, vcpu_id);
-+		if (!vcpu)
-+			return -EINVAL;
-+
-+		if (irq_num > KVM_ARM_IRQ_CPU_FIQ)
-+			return -EINVAL;
-+
-+		return vcpu_interrupt_line(vcpu, irq_num, level);
-+	/* no in kernel gic */
-+	case KVM_ARM_IRQ_TYPE_PPI:
-+	case KVM_ARM_IRQ_TYPE_SPI:
-+		return -ENXIO;
-+	default:
-+		return -EINVAL;
-+	}
- }
- 
- static noinstr void arm_vcpu_enter_exit(phys_addr_t sae_block)
-diff --git a/arch/s390/kvm/arm64/reset.c b/arch/s390/kvm/arm64/reset.c
-index feec5009d2cb..891fe4b4fc16 100644
---- a/arch/s390/kvm/arm64/reset.c
-+++ b/arch/s390/kvm/arm64/reset.c
-@@ -23,7 +23,7 @@ bool kvm_arm_vcpu_is_finalized(struct kvm_vcpu *vcpu)
- 	return true;
- }
- 
--static inline void vcpu_reset_hcr(struct kvm_vcpu *vcpu)
-+void vcpu_reset_hcr(struct kvm_vcpu *vcpu)
- {
- 	vcpu->arch.hcr_el2 = HCR_EL2_E2H | HCR_EL2_RW | HCR_EL2_AMO |
- 			     HCR_EL2_IMO | HCR_EL2_FMO | HCR_EL2_PTW;
-@@ -105,12 +105,14 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
- 	kvm_timer_vcpu_reset(vcpu);
- 
- 	/* Reset special registers */
--	vcpu_reset_hcr(vcpu);
- 	vcpu_reset_hcrx(vcpu);
- 	vcpu_reset_cptr(vcpu);
- 	vcpu_reset_cnthctl(vcpu);
- 	vcpu_reset_icc(vcpu);
- 
-+	/* Discard a pending SError */
-+	vcpu->arch.hcr_el2 &= ~HCR_EL2_VSE;
-+
- 	if (reset_state.reset) {
- 		/* The guest found the shoot yourself in the foot button */
- 		if (reset_state.be)
-diff --git a/arch/s390/kvm/arm64/trace.h b/arch/s390/kvm/arm64/trace.h
-index 694752842cc4..ab69e66aaa7b 100644
---- a/arch/s390/kvm/arm64/trace.h
-+++ b/arch/s390/kvm/arm64/trace.h
-@@ -43,6 +43,31 @@ TRACE_EVENT(kvm_exit,
- 		  __entry->vcpu_pc)
- );
- 
-+TRACE_EVENT(kvm_irq_line,
-+	TP_PROTO(unsigned int type, int vcpu_idx, int irq_num, int level),
-+	TP_ARGS(type, vcpu_idx, irq_num, level),
-+
-+	TP_STRUCT__entry(
-+		__field(	unsigned int,	type		)
-+		__field(	int,		vcpu_idx	)
-+		__field(	int,		irq_num		)
-+		__field(	int,		level		)
-+	),
-+
-+	TP_fast_assign(
-+		__entry->type		= type;
-+		__entry->vcpu_idx	= vcpu_idx;
-+		__entry->irq_num	= irq_num;
-+		__entry->level		= level;
-+	),
-+
-+	TP_printk("Inject %s interrupt (%d), vcpu->idx: %d, num: %d, level: %d",
-+		  (__entry->type == KVM_ARM_IRQ_TYPE_CPU) ? "CPU" :
-+		  (__entry->type == KVM_ARM_IRQ_TYPE_PPI) ? "VGIC PPI" :
-+		  (__entry->type == KVM_ARM_IRQ_TYPE_SPI) ? "VGIC SPI" : "UNKNOWN",
-+		  __entry->type, __entry->vcpu_idx, __entry->irq_num, __entry->level)
-+);
-+
- TRACE_EVENT(kvm_mmio_nisv,
- 	TP_PROTO(unsigned long vcpu_pc, unsigned long esr,
- 		 unsigned long far, unsigned long ipa),
-
--- 
-2.56.1
-
+Best,
+Gary
