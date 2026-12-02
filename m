@@ -1,111 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.110
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796236996;
-	b=kyALfT+orKYxKZLBh6e+ATq4MI5lI23ghySCvAWgjd/vHCTdO0oUOa0sxivY16xiHrVS
-	 eM6+waNh2SzI+IGHeUTqd//Ef++nulNswqcnayaejTzyuI+ODO46OFSIk/MwUA4uFDuFf
-	 iPGIpGAyxjtXkPWz9UM9PjSLzSmJcmQKjbLKhVfb5uWt6C4NJ5WB8cQ5tPbQPCMuKqtW6
-	 dP7Utv18KJTPLLvZHvxZQYIc4vf7A41M37MLuv8+KOv463ly75XaHF/GH2EcrlX48hrqV
-	 bUfW/9kwjBPwoaFD0N5OxudkyMrRaytmPDNYxa7JUFW0yfR2/dO0Ja7J/XA0/cixPYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236996;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vv39kbQHDV7j4sQeIxIFJb1KOj5ghe2cEqYBcgGUAjs=;
-	b=XV8hIShpkDBhQbeECfDSTfcCDmbxEIcoZK4nM0VOCABJyl2Lnl/ozxPNI8KQSX93uYjy
-	 vow6LEdlMT3dvog/ob/RIQyKwK1DUarxbqixr/pIqT8XYHv60uCcXnX6UCnGhFSomB/rH
-	 Oq9JP8cSYrk+C2WSUCwqOUXBFqxcXHDZqZuMvZlvUWxZPoOG2lpT1GCiBxpjGk8XEr8JB
-	 wLhbAe4C12ldv4NcvzhIqm3oxRuAjCWhQVbPo9gwdj0ns9CAHy/DaGJ1ftK9VApdP+BUq
-	 WJv1j7MP73v4J4KQzFxDNRyxbqiU0xx2omUf+LTWHN3JDKtHAe/pPj+eUAC/8XbZNvA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=ioOkWyJu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.110
-Received: from CWXP265CU009.outbound.protection.outlook.com (mail-ukwestazon11021110.outbound.protection.outlook.com [52.101.100.110])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796237438;
+	b=Mp+79eQ+XHyitfvRKghkuFnGq+b1Lb2eG+ZWDtfzIRWEq7XvxkNY52xz1yI7ipvOLO4O
+	 wdbRxybWKC0cZ//mh4iBTN8ySBGGFTtSoWWEd28V2UGs9EVIzIAlg/a6s8If4rJ23pxbK
+	 hNsXni2xgsbdKZIRJXqfjRwDFb2JVwHGzw4vdM3cgzNbhl0qEdfN27aM7zsv0FzjGpVWX
+	 Q9yexA9uk2pdrL3MR3Tw3MAc9GvztOWVp93PABhGA6MNLVTfO6VpU53NCj6T6c1NRk5gv
+	 +0PoYVNlaj9X64GgklD5vgtWlUaa8O4Ri3cIwD7nGtt3ly6Tl95Qf6p6YIZk9hg6Lpw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237438;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=5Vw1tiwcENJEdZk439sBdlhYZkRX/REPpo0mfPG/fUo=;
+	b=2LjmunoMa+wQWJGrv7hvLgKKbCEnynYHznJGGUdi7Tw1UdL/VJmBTPldUAy/kv9LCy/+
+	 IoNxN1j5QFeD2uGVGLHWiYdhU/PQHSmPbbC/LhVhfrozfjFnemmIQYJbe0DYRvTaqt1iI
+	 t0xdvGypUYWk+5cNZuzEXpeOYirYAsqGJLQjb/iM2W9Hkam4ipfsuvnPlPXV/Mxyr6V6k
+	 WVzohmwgHp4a/3MbfywmVbGdijOvFfsm1zRV3nkghwGltqbPL7ZkFvptjNfdr/JzUKcPE
+	 DjznbOCI7pbsIfjie3p6boWcAa5PE5lT9bwWyUKRK0pSTeY8Z22tgnp0TtlGX6VIR9Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=iHr31jjX;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B8AF606A6B8;
-	Wed,  2 Dec 2026 18:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B8AF606A6B8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26388606A68B;
+	Wed,  2 Dec 2026 18:50:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26388606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=ioOkWyJu
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oPVf+8GpDBz2TM1LkYHh1RZ7UESV3EUdcyPbkUhA0YkQ70ffppMAC5d3onoLEXLFVMgSoqU2RrSCwXwHS2jcKHtaCnw+oxrPMJ+li01xgRnTUwRUb93HORWPYbZnNnvhDtcN1pG8AoEgVOSE4QuMJi/vFm/JDxbctG8uLqYtGK69b4P8+JrX3Cy31ocRYN3bmky5K6PRpDB9M2BcUBIkJk+GnFwRpGKTl/ChHpANU0BOUe6OXHyTrE2/zggVJdV3gk5DgWaWBldpCOyaJ0uo/z76wnSTLV/vkHCRpjeRIwsIx5WIfi8hMinttsj+rH0WSkC9OfGWaXlQnG30IcUNBw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vv39kbQHDV7j4sQeIxIFJb1KOj5ghe2cEqYBcgGUAjs=;
- b=wSrU4snkVKYHmpBtJnLom2WkFkoXlf4iIE+XHjJAzDSUZ5zAIt0OICVZWpimC42T5B4v+4fwrqUyMCZ0I20CiBXuor1NIiUcpXt262z6ZJYWvaChJ/cDa36orSIDLouNzoANsPFR+Dz9uJSywcTu3ReyvuamZkXI3ELUOaSLG9ABW+U/Tq1RMjlSdwV+dEfzKptZvLoHok2cM6VQ9aUU7i9QNLJyvHUWex8bC/WorjxcF3TVinvt/B6CExJ47VvuTC8fgrWHwstdUkjrs61fMU3zm5ZjUC3qJUbWpaE9JrLEL2yMjJ1UUVW+pKfx6Q6enZ4iQ2BigFlQiXGGvmqbLw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vv39kbQHDV7j4sQeIxIFJb1KOj5ghe2cEqYBcgGUAjs=;
- b=ioOkWyJuGUmsnDDLBk3mQKxYNXGqnUpZzMNaGfVAkfjurSif2m1M2EVg/8BOo5oULloX1aVxqXzAV42S17QECBFRSnAJoY99BHqMYeaPbjvtprx/uJPZG4BM+1pQqtaZd946E1cV9yXKiC3qC8FF6nVN0MguZd+LySRCc1+Tjw0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CWLP265MB3364.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:d7::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 18:43:04 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 18:43:04 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 18:43:03 +0000
-Message-Id: <DNAGVAA2FOQ9.2YUR6RCA7UZM5@garyguo.net>
-Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
-From: "Gary Guo" <gary@garyguo.net>
-To: "Danilo Krummrich" <dakr@kernel.org>, "Gary Guo" <gary@garyguo.net>
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, "Zhi Wang"
- <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
- <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
- <ljs@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <20261127224928.1511382-2-xinmengs@nvidia.com>
- <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
- <DNAFUIDQJEFT.36BDC1KS4OQZ4@kernel.org>
-In-Reply-To: <DNAFUIDQJEFT.36BDC1KS4OQZ4@kernel.org>
-X-ClientProxiedBy: LO0P265CA0014.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:355::16) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=iHr31jjX
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I4hLY3754796;
+	Wed, 2 Dec 2026 18:50:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=5Vw1tiwcENJEdZk43
+	9sBdlhYZkRX/REPpo0mfPG/fUo=; b=iHr31jjX0xr0o08RgO52ovHPAPLfWSHsl
+	ooUk0dRZxDRNlJ20dYXHzLs+zaFVZnhNNyzV3QhuA3C1K96ruHQbvW6faOGLuaQp
+	14kQZc2DkRfkRoPAvMyDzSlodh62iKvX7riNcg2vNNnayft8+6fSNxPTZQ8Qg9dF
+	E3m758NSPdw1KrdpSRJOAhqNcqr2FaT2uLsHifM2wlxkmIE1J+VJ2V1gAvPqKkHa
+	wXtEGf3Qf/F4NuT1JKFiCGl+4hcVQzoPbfmmDHi1S01bAZKqPVKgAQ+oaByWF7Td
+	Lb8C3+iB7YFUwnJ1Fk6Kp+n8CyRG8Z94XVSJaLyuaJDdwVmSLFStw==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmtbf88-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 18:50:28 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I7S2e737120;
+	Wed, 2 Dec 2026 18:50:27 GMT
+Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j9u5fxhvy-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 18:50:27 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
+	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2IoNL840501592
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 18:50:23 GMT
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2D15920043;
+	Wed,  2 Dec 2026 18:50:23 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0BDBA2004B;
+	Wed,  2 Dec 2026 18:50:23 +0000 (GMT)
+Received: from p-imbrenda.ehn-de.ibm.com (unknown [9.68.31.243])
+	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 18:50:22 +0000 (GMT)
+From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+To: kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, borntraeger@de.ibm.com, frankja@linux.ibm.com,
+        david@kernel.org, nrb@linux.ibm.com, schlameuss@linux.ibm.com,
+        gra@linux.ibm.com, seiden@linux.ibm.com
+Subject: [PATCH v2 12/12] KVM: s390: vsie: Drop shadow gmaps when a memslot is deleted or moved
+Date: Wed,  2 Dec 2026 19:50:20 +0100
+Message-ID: <20261202185020.241132-13-imbrenda@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202185020.241132-1-imbrenda@linux.ibm.com>
+References: <20261202185020.241132-1-imbrenda@linux.ibm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -115,294 +93,130 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWLP265MB3364:EE_
-X-MS-Office365-Filtering-Correlation-Id: e90378ef-9142-4881-700d-08df50a4196b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|10070799003|366016|1800799024|376014|7416014|4143699003|6133799003|261009223027099003|22082099003|18002099003|56012099006|261028144727099003|261026121527099003|261102123227099003|261022105027099003|261021121427099003|261022075727099003|10067099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	tzQLBl/pKK+COK1xskNfwt41gVUnzNBBuuk3uFan6fMh/kSPkNip+ktRNAyZhioreYF+bV5hvL4pt1ydVNI2bgugHN4Thlpd5TPLhEhn1nmJTnNep47awy28oCyIVw0gpqW32WOBPcwWqJUkXPqgEL/22bZWotwaxbfUsxp36O04TVlkN/gj7Jt4X/Gw0cNdZIk8C66nZjLjsH3xdhYql4C+dpBKEYCwWKKJA7PIPjHyxbuRf3e7hNq8+O4suxUYWDfyNp8RFB8ZYsQoH1dmma+V7sBTROi7y3+QThTfkaH/dOytBtz9lxGhx+hVkiY5DPKvNTu9Un8VmwkL773D34uL0RN8cRRHp8z8iW4N0w07R1saMFrWOgKNisthq5opnEU6aubZJQMowjc2NCHQi2ZpYl2woB//cg+M7WnQat3so4uG6fgHXKJ5M0Pd7YFG7o/LA3fB6D8JlZKzhfZzLuf579lL6YBMZrXptp/cr+b8MV/WyXXQwRsN8/C4QhWn6xHUiPtCvv4pIgrVOG/jHkVaBzZsyqjqQfn2vgVYuwUeWDHrOjPaBTTm64kr5YpRT8Ax8ulH8VQboTgck1BOQyBdh4Cvkd7ndbBSvp1c/jVpK1J7lEJAjboozmhfEhJSVS2w8coCthZNcdGE7Cr6eCeRLvZLJK8NVyyBYw4JV2Q=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(366016)(1800799024)(376014)(7416014)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261028144727099003)(261026121527099003)(261102123227099003)(261022105027099003)(261021121427099003)(261022075727099003)(10067099003)(261026140227099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?a0x4VjB2NFNxQm1iSFhaeFpPd0hGREFzUU1TdmdGbDR2VmxSa1A0c0hwSjNY?=
- =?utf-8?B?U1BOdm05SlRwc1J2c0lNbHI0Y1VGOE9pRmxmbkp6aWsvSzNLTFE0L1haTDcw?=
- =?utf-8?B?VnpuY1N0MnlDYXI4anJZdTBLUEtVS2p1ZU95Ky9oamZJaWR6dGNFdGFXamN1?=
- =?utf-8?B?a3NpQjUzQlF0eHM5OUNaR1RnZGdPV0MvbWJYc2pXSHMvNWFrKzFFS2FuLy96?=
- =?utf-8?B?cUVWVk1qS3RxOWk3d3pIWnF6eE1rZFNhQzFCYTloWnpiU3E0eEt1OFEzT1Ez?=
- =?utf-8?B?MzQzNTc5VjFIMmNXdkxGRUR4VkJ1NXE4NnZYUzlMcVh5am1TVTF2eVd2bC9M?=
- =?utf-8?B?aUtYZ1daRG1wVjhpbUpKQ1Y4UTc3K2VNa2NBWW9OU2xTNXcwUElFUDhUSE9R?=
- =?utf-8?B?bzFjd2l4UHV4R2xueXBDTkxBY1NEZEt6TnpKVWlQOHVKQ0xBd01EZlc4dGZN?=
- =?utf-8?B?U3dTTEJKQk9zNDNVeGNrMVF6WTZ1NlIvUmV0TGxRMFZtcDVZRHhuUU04cGIv?=
- =?utf-8?B?akk1Smk5djVpOTF6ejBXaXlyZEVwNXhLQytDVVl5THVwODdtaFlScHlBcWVx?=
- =?utf-8?B?aDRtdXUxUlhCSWJHSmVmZTlOMjQ2WFN6QUY5STN1SjUwOFY5Mmp6U0RIQVVx?=
- =?utf-8?B?WHozVlFYQnJ2SDRYNWg2ZWl1aGdGQ2kyUnlPSTR3SVk2eTRMMmpnY0QwUFRa?=
- =?utf-8?B?OStNci9rc1JGaFB4RVFGOThiL2xKVjJ4NnBmL0hnU01VNnR6V3czQ1A3VSt5?=
- =?utf-8?B?THpVS2NHak9JczV2L0lnZW1rMzRyZ3hpTVp1bkNtV0Q2QTNMalpFY0tmUUVT?=
- =?utf-8?B?QWx5NERYTGR4UEpPa0hPRTZnYXFCSWRIcE1INkRIVWxmTXhJZlZTOWJmQlc3?=
- =?utf-8?B?MkxTckpxNEkyU0RhS3JGUjRZLzdHNGtyRjNNL3JFcnEraXFLYzN6TjhSMUJJ?=
- =?utf-8?B?bHJtblp3QU92VmVpZGVDdlZSL1BsRnBta0Evb0lWUzJ1Sjd6VEZRekdhTCto?=
- =?utf-8?B?Zy9meXZwcGg5NVFjQUtZcU1sbjdSMW0yTXFOOEh3a0M1OFpFZlJZRWpKRzBs?=
- =?utf-8?B?eW44aHMwQW1ING1iSDA0WWRkZ1NadjFzeWViM2V2d0Y5Z2xES2Q2VkZRZ0VQ?=
- =?utf-8?B?YytWS055ZW1YWlFaYU5adnBYdzVCYTFXRzVZVjk2c04vRm1mWElRSWNKRmVu?=
- =?utf-8?B?ZFJOZTZ0U0ZIUlowTzRYREdJS053djJMa0h0eEZGMVJkeUQ3N2ZnR1RZS1E5?=
- =?utf-8?B?R2NXa0VmalByeGI0UnQzWjR0cDZrZjArY3B4OXRJdkc5WXNibjBmREpqY1dO?=
- =?utf-8?B?cUJaazVrV3M0bWdqbHIyNGRGazc0dXhTb2VubWN6MGlzVEFpUW5idFdWMDZp?=
- =?utf-8?B?Um5wSGlsRldSdkZUNlpqSDQ0QVpCZUZ5RytQcGR0cko3TFR6ZnhUQk9LYkt5?=
- =?utf-8?B?cld0ZGVvM2FjV0VyWXkwcEJ5VUp4M01lRi8zc3pvSUV2d3AxbXhEM2F3bC8v?=
- =?utf-8?B?Y1J4R1F2RmpTcFl6Z0NJZG1aeUYwRGhteVZiUWV6VlMwQUJ3NTNna1NEeTlZ?=
- =?utf-8?B?Sm5XSll1djAyWFdXMWtsUzVnL2ZVeDFMT0RncXpkejYrcVQ5ZGNCR0xOV1gv?=
- =?utf-8?B?M2J4REdRcC9EK2Z6SDJzUUVnbmxYaDZ2Mlp6UzZZOHpSUzdyWWJFQVdVN3or?=
- =?utf-8?B?eEZmTjVFQ3JCUll0c0xXZ0ZCQVlCWmVMNjdQemY3VEdySExQNWkzWFFUVXpU?=
- =?utf-8?B?SGVqbHc0U3orM1Z3d3NPa0cxQXRwZGlCTzdqN3VFendrL3RXYk9mRHlOM3N4?=
- =?utf-8?B?NmNMNnpRYnY0cys1U29oY1FMVWo1RzQ2L29ZUlAvSUNLT204ZExNOEJrUE5M?=
- =?utf-8?B?SkduNldldDZSbzdMRTVTMUh3L1pZSjV5Z2dUanlEK2haWFhLYWx0UlRSYUxD?=
- =?utf-8?B?TWxKem5FRU0zejd1T0NGeTUvL2dkeHZzTWpVc3hrS3VTa0kxOUpxMS9IR2FI?=
- =?utf-8?B?Vms0L1RlSllRR0lxYkwxNnBNOXRBOE5jYU9KK3J3empyeUlxV2RJYmlTRCtE?=
- =?utf-8?B?eERQZ1pSSUVPUStFL0pVdldHWUFJNy85M1EwL3ViKzkyY1lKa3NEeHJhWTNz?=
- =?utf-8?B?QTRLNlZERWx0b2p6cjRDdnJyS1FoSk1qS0FRVnRCYzEvdmd3aGJkcTVVTXJX?=
- =?utf-8?B?Qy9IczdTQlliVmZ6NGUvSVZNbk51Qk9KM0pRNWJlNmNHQWthY09NekhsWTB0?=
- =?utf-8?B?cDV2RndpS3g3enpHNUNiMW84UHgwR2pHMWdnbUZzWThpWEE4MHZnZXdoQ3JN?=
- =?utf-8?B?alM4WHBKOW15SDdYeGFJNXJZZUh0ak1GWURjVWI5Skh5bFdMUjlhZz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: e90378ef-9142-4881-700d-08df50a4196b
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:43:04.2569
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XfrVCvIpp9uu+xzS6TrcX6Kapq6u6I2jqCghvVPubn0QfT/CljkLYlvxe+K4y392mNnfrOnV2WPYFBM9Y6aeWQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP265MB3364
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: Yc0W_APvVgq0bnBmRgXYyI_zjvhFL6lt
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3NCBTYWx0ZWRfX//FvLcqaCjgJ
+ b4HZendhOk0Ar+ZlOZG6DF2Lnq+kVQhYLRcHOUPJOTx5Ec/p/30zJAMHbUzngztH946p7as/CM3
+ gze9djsHBgpSYF2uhBgKhoIbW5UkrrT12MMX967haTMFNLtiAHiGokzoMUP7bwdJp2ZPgz3PznG
+ zSWBRxvLg59Ar12+ZJvpj5qK1ahk6lE6UaSR8VCxgt+X1QRgYDBTy7R/dbmNaTKwgqaciEU57OJ
+ d3ljQh3hSbEgjGjawU5+n32/CHyIu50EkHNs6naxcoo6eoruLyQTIvRqPeqJiz+T2/btLbdvA3w
+ 4ot3944twjuuGDf/CZB9lxdyce7OpTbaOsR/bcKQgCb6TymsUtoU/YasJryRTfHEicJlfyCAFWf
+ akBYImOsW7xgomyZbwz5KCaqKPf27cQ77OWhK9aZ35fIatXPD+dtLHGYAXt9Xx6iREoMxQWPFU9
+ cWe4X4XUlohq/0V8UMA==
+X-Proofpoint-GUID: Yc0W_APvVgq0bnBmRgXYyI_zjvhFL6lt
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3NCBTYWx0ZWRfX8NgqZLyo0F+o
+ 5nA44suYjAOOQTWeGXIbVT0tYot6/Tff5R9FYVKrqItos+iV5vc2LDWrJgtY9T6QoacAz0mUDum
+ XS/M5a7O4V9q4HR+d6OK55yNNYUfD8I=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b106874 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8
+ a=ePVJgtpp52EJgN1FYG4A:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020074
 
-On Wed Dec 2, 2026 at 5:55 PM GMT, Danilo Krummrich wrote:
-> On Wed Dec 2, 2026 at 4:58 PM CET, Gary Guo wrote:
->> On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
->>>  rust/bindings/bindings_helper.h |   2 +
->>>  rust/kernel/lib.rs              |   2 +
->>>  rust/kernel/vfio.rs             | 454 ++++++++++++++++++++++++++++++++
->
->>> +/// The data the driver of a [`Device`] shares with its callbacks.
->>> +///
->>> +/// Bus-specific operations traits extend this trait.
->>> +pub trait Operations: Sized + Send + Sync + 'static {
->>> +    /// Data owned by the registration and passed to VFIO callbacks.
->>> +    ///
->>> +    /// It can borrow resources of the driver's binding for `'reg`. Pe=
-r-device state lives here.
->>> +    type RegistrationData<'reg>: Send + Sync + 'reg;
->>> +
->>> +    /// Data shared by callbacks from the first successful open until =
-the last close.
->>> +    ///
->>> +    /// It can borrow the registration data, of lifetime `'reg`, for `=
-'open`.
->>> +    type OpenData<'open, 'reg: 'open>: Send + Sync + 'open;
->>
->> The lifetime here is confusing. `'open` is actually the lifetime borrowe=
-d from
->> `'reg`, and the `'reg` is lifetime borrowed (usually) from the device.
->
-> I think it's reasonable if this is read as 'reg is the lifetime Registrat=
-ionData
-> is constrained by and 'open is the lifetime OpenData is constrained by; s=
-ince
-> OpenData may borrow RegistrationData, we require 'reg: 'open.
->
-> With that reading, I think the above shouldn't say "the registration data=
-, of
-> lifetime `'reg`" though, as this is misleading.
->
-> That said, I can see why you say it is confusing if you read it as "borro=
-ws".
->
-> In this case we'd probably want something like
->
-> 	type RegistrationData<'a>: Send + Sync + 'a;
->
-> 	type OpenData<'reg, 'a: 'reg>: Send + Sync + 'reg;
->
-> 'a is usually the lifetime of borrowed device resources, so it could also=
- be
-> called 'res.
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
 
-That's okay to me.
+Shadow gmaps map host frames directly and do not hold references to
+them; they rely on vsie unshadow events from the parent gmap to stay
+consistent. When a memslot is deleted or moved, dat_delete_slot()
+removes the parent entries with the raw exchange helpers, which do not
+raise unshadow events, and kvm_arch_flush_shadow_memslot() is empty.
 
->
-> I'm fine with both; but in case of the latter I'd probably prefer 'res ov=
-er 'a.
->
->>> +#[expect(dead_code)]
->>> +impl<Raw, T: Operations> DeviceBase<Raw, T> {
->>> +    /// Publishes the registration data passed to callbacks.
->>> +    ///
->>> +    /// Returns [`EBUSY`] if registration data has been published befo=
-re, so that a device can
->>> +    /// be registered at most once.
->>> +    ///
->>> +    /// # Safety
->>> +    ///
->>> +    /// The caller must serialize calls for this device. `data` must p=
-oint to pinned data that
->>> +    /// remains valid until the device has been unregistered or, if re=
-gistration fails, is not
->>> +    /// accessed through this device.
->>> +    unsafe fn publish_registration_data<'reg>(
->>> +        &self,
->>> +        data: NonNull<T::RegistrationData<'reg>>,
->>> +    ) -> Result {
->>> +        // SAFETY: The caller serializes publication, and callbacks on=
-ly read the slot.
->>> +        if unsafe { (*self.data.reg_data.get()).is_some() } {
->>> +            return Err(EBUSY);
->>> +        }
->>
->> This looks quite strange.
->>
->> I believe this is only here so you can never call `Registration::new()` =
-twice.
->> But this raises the question on why you'd want the user to create the de=
-vice
->> first before giving it to the registration.
->>
->> I think this should be one of the either approach:
->>
->> - Never allow user to create the device directly. Create it inside regis=
-tration
->>   and expose it to the user via registration only.
->>
->> - (drm approach) If there're some configuration needed on the device bef=
-ore
->>   registering, create a `UnregisteredDevice` (or `UnpublishedRegistratio=
-n`)
->>   type. It is then converted to a `Registration`.
->
-> I think this is fair and in my PoC I did it that way to make it a bit mor=
-e
-> accessible reading it coming from C; I think it should be the former for =
-now.
+Once userspace unmaps the memory of the old slot, the mmu notifier finds
+no memslot and does nothing, the host frames are freed, and existing
+shadow gmaps still map them. A nested guest (guest 3) can then read and
+write freed host memory.
 
-From patch 5 it does seem that there's no use case currently for an unregis=
-tered
-device, so yeah we should go for first approach (even if we need to do
-configruation on unregistered device, we can add that while keeping the dir=
-ect
-registration creation as a shorthand).
+Remove all shadow gmaps right after the parent entries of the old slot
+have been removed, still under kvm->mmu_lock and before the ioctl
+returns, so before userspace can unmap the memory. Memslot deletion is
+rare; vSIE recreates shadows on demand.
 
->
->>> +/// Opaque wrapper around a `char __user *` buffer from a VFIO read or=
- write callback.
->>> +///
->>> +/// Provides bounds-checked copying of kernel data into the user-space=
- buffer.
->>> +///
->>> +/// This type cannot be constructed by driver code =E2=80=94 it is onl=
-y created by the
->>> +/// callback trampoline.
->>> +pub struct UserBuf {
->>> +    ptr: UserPtr,
->>> +    count: usize,
->>> +}
->>
->> No ad-hoc infrastructure for what's supposed to be in uaccess please. Th=
-is looks
->> like like it should just be `User<[u8]>` (the generic user pointer type =
-that
->> integrates with I/O projection); I have that in my plan and I can priori=
-tize it.
->
-> IIRC, I did bring this up previously too. I don't think adding the User t=
-ype
-> should be a blocker for this series though.
->
-> We should be able to pass a UserSlice in the callbacks and take it from t=
-here
-> with UserSliceReader and UserSliceWriter, e.g. with core_read() taking a
-> UserSliceWriter as argument.
->
-> The only change we need in uaccess is something like this:
->
-> diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
-> index f1aecda7a90c..5e95d017b52e 100644
-> --- a/rust/kernel/uaccess.rs
-> +++ b/rust/kernel/uaccess.rs
-> @@ -15,7 +15,13 @@
->      ptr::KnownSize,
->      transmute::{AsBytes, FromBytes},
->  };
-> -use core::mem::{size_of, MaybeUninit};
-> +use core::{
-> +    cmp,
-> +    mem::{
-> +        size_of,
-> +        MaybeUninit, //
-> +    }, //
-> +};
-> =20
->  /// A pointer into userspace.
->  ///
-> @@ -217,6 +223,16 @@ pub struct UserSliceReader {
->  }
-> =20
->  impl UserSliceReader {
-> +    /// Returns the current userspace pointer.
-> +    pub(crate) fn as_ptr(&self) -> UserPtr {
-> +        self.ptr
-> +    }
-> +
-> +    /// Limits the remaining buffer to at most `length` bytes, keeping i=
-ts current address.
-> +    pub fn truncate(&mut self, length: usize) {
-> +        self.length =3D cmp::min(self.length, length);
-> +    }
-> +
->      /// Skip the provided number of bytes.
->      ///
->      /// Returns an error if skipping more than the length of the buffer.
-> @@ -449,6 +465,25 @@ pub struct UserSliceWriter {
->  }
-> =20
->  impl UserSliceWriter {
-> +    /// Returns the current userspace pointer.
-> +    pub(crate) fn as_ptr(&self) -> UserPtr {
-> +        self.ptr
-> +    }
-> +
-> +    /// Limits the remaining buffer to at most `length` bytes, keeping i=
-ts current address.
-> +    pub fn truncate(&mut self, length: usize) {
-> +        self.length =3D cmp::min(self.length, length);
-> +    }
-> +
-> +    /// Skips the provided number of bytes without writing to them.
-> +    ///
-> +    /// Returns an error if skipping more than the length of the buffer.
-> +    pub fn skip(&mut self, num_skip: usize) -> Result {
-> +        self.length =3D self.length.checked_sub(num_skip).ok_or(EFAULT)?=
-;
-> +        self.ptr =3D self.as_ptr().wrapping_byte_add(num_skip);
-> +        Ok(())
-> +    }
-> +
->      /// Returns the amount of space remaining in this buffer.
->      ///
->      /// Note that even writing less than this number of bytes may fail.
+Fixes: e38c884df921 ("KVM: s390: Switch to new gmap")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+---
+ arch/s390/kvm/gmap/gmap.c    | 21 +++++++++++++++++++++
+ arch/s390/kvm/gmap/gmap.h    |  1 +
+ arch/s390/kvm/gmap/kvm_mmu.c | 10 +++++++++-
+ 3 files changed, 31 insertions(+), 1 deletion(-)
 
-So there's no need to actually do read/write at arbitrary position? The exi=
-sting
-helpers added feel like it's needed.
+diff --git a/arch/s390/kvm/gmap/gmap.c b/arch/s390/kvm/gmap/gmap.c
+index 437abb32d2c7..f66e23d6302b 100644
+--- a/arch/s390/kvm/gmap/gmap.c
++++ b/arch/s390/kvm/gmap/gmap.c
+@@ -1414,6 +1414,27 @@ static void gmap_unshadow(struct gmap *sg)
+ 	gmap_put(sg);
+ }
+ 
++/**
++ * gmap_unshadow_all() - Remove all shadow gmaps of a parent gmap.
++ * @parent: The parent gmap.
++ *
++ * Shadow gmaps map host frames directly and do not hold references to them.
++ * Use this when parent gmap entries are removed without raising vsie
++ * unshadow events, e.g. when a memslot is deleted or moved.
++ *
++ * Context: Takes parent->children_lock; kvm->mmu_lock may be held.
++ */
++void gmap_unshadow_all(struct gmap *parent)
++{
++	struct gmap *sg, *next;
++
++	guard(spinlock)(&parent->children_lock);
++	list_for_each_entry_safe(sg, next, &parent->children, list) {
++		if (is_shadow(sg))
++			gmap_unshadow(sg);
++	}
++}
++
+ void _gmap_handle_vsie_unshadow_event(struct gmap *parent, gfn_t gfn)
+ {
+ 	struct vsie_rmap *rmap, *rnext, *head;
+diff --git a/arch/s390/kvm/gmap/gmap.h b/arch/s390/kvm/gmap/gmap.h
+index 8f47f29c89fd..eeb57493a649 100644
+--- a/arch/s390/kvm/gmap/gmap.h
++++ b/arch/s390/kvm/gmap/gmap.h
+@@ -110,6 +110,7 @@ int gmap_insert_rmap(struct kvm_s390_mmu_cache *mc, struct gmap *sg, gfn_t p_gfn
+ int gmap_protect_rmap(struct kvm_s390_mmu_cache *mc, struct gmap *sg, gfn_t p_gfn, gfn_t r_gfn,
+ 		      kvm_pfn_t pfn, int level, bool wr);
+ void _gmap_handle_vsie_unshadow_event(struct gmap *parent, gfn_t gfn);
++void gmap_unshadow_all(struct gmap *parent);
+ struct gmap *gmap_create_shadow(struct kvm_s390_mmu_cache *mc, struct gmap *gmap,
+ 				union asce asce, int edat_level);
+ void gmap_split_huge_pages(struct gmap *gmap);
+diff --git a/arch/s390/kvm/gmap/kvm_mmu.c b/arch/s390/kvm/gmap/kvm_mmu.c
+index 4e2da60b9859..cea38de7dcb1 100644
+--- a/arch/s390/kvm/gmap/kvm_mmu.c
++++ b/arch/s390/kvm/gmap/kvm_mmu.c
+@@ -105,8 +105,16 @@ int s390_kvm_mmu_prepare_memory_region(struct kvm *kvm,
+ 	}
+ 	scoped_guard(write_lock, &kvm->mmu_lock) {
+ 		kvm_s390_update_cmma_dirty(kvm, old);
+-		if (change == KVM_MR_DELETE || change == KVM_MR_MOVE)
++		if (change == KVM_MR_DELETE || change == KVM_MR_MOVE) {
+ 			rc = dat_delete_slot(kvm->arch.gmap->asce, old->base_gfn, old->npages);
++			/*
++			 * The parent entries were removed without vsie unshadow
++			 * events, and shadow gmaps do not hold references to
++			 * the host frames they map. Drop all shadows before
++			 * userspace can unmap the memory of the old slot.
++			 */
++			gmap_unshadow_all(kvm->arch.gmap);
++		}
+ 		if (!rc && (change == KVM_MR_MOVE || change == KVM_MR_CREATE))
+ 			rc = dat_create_slot(mc, kvm->arch.gmap->asce, new->base_gfn, new->npages);
+ 	}
+-- 
+2.56.1
 
-Also, I don't understand the name `read_overlapping` and `write_overlapping=
-` as
-currently defined in the patch.
-
-But if vfio can work with the diff above that you have, I think that's
-reasonable addition to unblock the series (with `#[inline]` added, that is)=
-.
-
-Best,
-Gary
