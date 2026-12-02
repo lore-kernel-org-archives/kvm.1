@@ -1,71 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183418;
-	b=iZZzD/FCP2rHrSX6WeTX6DOSIog5RH4W9VCesEDWqPzpm97iQ+E1hjg8h7xrUZdbCmoz
-	 rlAxPrc9wtA9pkLAVsk+rolPpXiZLuEnqr1Ct9v1VcVvzyMLi2NIjqu6dnb8nhi4ipL/H
-	 k+g5el4LA4xZh6Q1vsmyUPbOugGPW1uD4J46PVehsw3HZqdeRnGLs2t2Hib7DpUrQAqWV
-	 6PCio2BFeFZ4EEuZyXOqpsYTQoP9GvLeBeRWFHAyVFj0jWUTWmgUt38QKiBRDQIAlvtPs
-	 rV6Yu2iZ4rxuvFN9LpiA6SnM426sqEjgVo4r3247g/QW/raZd8FSHFLTroCI1k0Tobw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183418;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HUulmf2joHlZuynAeSDDYRAyCIrtoU3eBFvUOd8Bc+w=;
-	b=IEcjN9kmvdTnVR46CfN0mHxhmNbob2PNXgHBr+L/BAMfS5sebei4dVYhWppNWnMBE3wW
-	 95QSaCM/3oaDyodKejn5A3DR+P/GDZXyhQAC31MFP5I5/czU+vqdqMhpNfYbd+EljPpYx
-	 XQ+sse72GjsId7xog0IMuVaBBGDA6PnAyMz8+D3us9hfpsd4eRyRqI2N006m9tQGay2bb
-	 7N5goTcDg8mTlkIhMExmuTp2iQ8eZLmZJmllXeLRJC/5YphpOKFejVSJ9H4aioZt+aKzp
-	 cWs/gFYEF1x38U+qcWBTZWikVhLT416g0OTH2QlPqInm1ZH6GCNN9imfu2443FSjE1g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOsDFjmF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796183610;
+	b=01ArlHst/bEdsVegSaOFHHq+gGw0ryI8gayvw6gWHiykifwC90h2ZEVRV4m7UL6IaOPM
+	 bw4zt+Omg1m6L+SInDWwiYUF4vZ2xWQhUt224egRJjeJY8YZex+8gQIgEeaqS9ccPx2ze
+	 J7TB9asE/C4Ym6kcOCtlMAJPcshtFGjGSXm8WYfRfzk4gTDpmQYdfOeqoLRCC98nErOYu
+	 lftoG8Luk5bxhzje+uvYnDivXqIQOf/fsW+fhsWytLxGpmBByOfjfTxYC7zyTDr9emaZL
+	 e1qPy2vJQcsdWfGOPVIJIPuebT4EHuN5+j6IfHZYgoEqe2O/o+I08Cgjdw1YAU8ulsg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183610;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8rCuEEE7XGyIIDMuQopaApox1N7Je/PpPPB5eNeNHVM=;
+	b=eDvJcJUFPgqh8Uo5oWc1M8QgutixrPeuPpmZPHU6+aaTCBO5O1UOnTDKUgOZaNSQwXY9
+	 h5CbgTArNsrA9QOsE3edqSxhND9YlvMNPsCAPiRgsT/bm4x4TDxC0gSolZrO8wHc9QY6n
+	 6Wcl+iIu2Gw0lOOSVa/XYAbOmgUzbPB8NE8QyVyctpTTF6sjRB+G0LTCGKCdq3tef8l8t
+	 AHMQL4EOlEUfHn2LZLE+PfaSsvUkMt+qgycz8cXYbuWAdewK04itdZrGSj0I8pFTdNBhg
+	 6illr1qZvQy78TNqTOhSvI76u3CDjBMV9rD+aM33Zn4RihA01KFvDQwaAqZ/MdZgdSw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=OCKXGXGi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E049606A31A;
-	Wed,  2 Dec 2026 03:50:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE54606A322
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 03:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BE54606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOsDFjmF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 304141F00893;
-	Wed,  2 Dec 2026 03:50:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796183418;
-	bh=HUulmf2joHlZuynAeSDDYRAyCIrtoU3eBFvUOd8Bc+w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XOsDFjmFOawHRDCl52hsFa8yX2/oe62t1OqwzbuxllrP0Ksb8KFxFxnxXFBCJ3seH
-	 OpT886Bt+Af9vclpY0acqdOrJpxL/zXTMIRaaJb0SChGdw9hKBMtymEnfCpe11/CR3
-	 xZ/4e+x+sEdT2Ha/xMfaVxBGbWBDsgzAaIF4DEz/9DU3EtLGVclo+hnFe41bQazug/
-	 /a0HSpnYoMlTaMoc5EHqUYUprWXAK3g/4QzSnHZaNkBR/bMDCIYussl5E9Vq0cHvg4
-	 j1hJJMm/qrrmPJsQevp9HhfaaksU/7lclrEz5jZdc6bH5WIxsygWJEIdhtSXbJZGsK
-	 MyN0bMk7qdtzw==
-Date: Tue, 1 Dec 2026 19:50:17 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Colton Lewis <coltonlewis@google.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 16/33] KVM: arm64: Set up MDCR_EL2 to handle a
- Partitioned PMU
-Message-ID: <aw-VeT2KvcuBsjHG@kernel.org>
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-17-coltonlewis@google.com>
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=OCKXGXGi
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b413997581so8589700a91.2
+        for <kvm@vger.kernel.org>; Tue, 01 Dec 2026 19:53:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796183610; cv=none;
+        d=google.com; s=arc-20260327;
+        b=piJBtNBS0wiKxMhsMyd89j+OVr+iF+4z6TQ3iH53j+3hn7xrYzGQ1gRyEiRFRh8eSp
+         kRn//Ls0x5rp4tt+JrNgOBuWSB0wuchfIeTLa0m6uQ9dyxvPiOcxvLtl6QyuP9U+J819
+         FH1dDBp+cxCotwJvu+TaSOFlsnj+Rv229H2h2xTRNQ8S4kO/Hnmpot1U77SQ1GjiudmZ
+         qbPHJcL+tvsmUg+w1T3ix1CM7RVNRxxsKU4x6ZgC6FqB3KJZHTkgTbSXc/3dBSqs7eTo
+         fdRvlGKSLYLcV/8Ql7EL+Y7Qd/1s4Z/Onongo9LbmQagPGdRKN7vzUGU2kUy5TvAkPhs
+         aI/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=8rCuEEE7XGyIIDMuQopaApox1N7Je/PpPPB5eNeNHVM=;
+        fh=8/LtTEFZMkyo6HKKfVWG8EHmc6NqOwl0bOSFCuWlWxY=;
+        b=L3Q4rouYuky/hdiKGMoSHclkIvX7Xg55o/VhqoNEB+5bEdZFz1rptmj4cmyroQBT+g
+         gexwyzs9oWsKfOv7zz5Ik6hhPe8vek2Gev/1lAp9BOSg0YpqdUGdxSrVRKM/qJsitfqh
+         aSPA9cBd5WMq49aj63QWemNjhE2ceGTVO0K/9Mw2jCldvndEl0/6/Hh+2bGaXQoavLib
+         cRX98ZjiRQAUo50VR/RmKvCc9Edgohbwmgmz+62pElB7wpC2jmiI6WJjfXDoraxOJSBX
+         B0asoj11Q1re9wCOnCg0LopZLUKcs9EXzzr2Xg+js80xC6xlQLnPLKybtAx90Wtfav7P
+         npTQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796183610; x=1796788410; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8rCuEEE7XGyIIDMuQopaApox1N7Je/PpPPB5eNeNHVM=;
+        b=OCKXGXGi0f0rXIpCHVdCLpM5KTYfgo+3pPStnDMbmeAAGyTbh3d4jCgi8TnHU6eNrz
+         HXaTBCijlgjPJuNKpqktO9Vfn3QjHmpX7te3u1IPBDLV5bjrpBm8xgMC8rue4RRUPOYZ
+         8t3hPsRDd4l5j00T9855UArCqKAHl0MSZLIQi+xSNyJklC7AqLtM2p+5oIJyluhb0csH
+         kAgPfKGXyjlm/kW/NeuM+YW0+Crff0SqWTjfdDLNPqPbIhY1+LMbParjnA2FN0UoR8aV
+         6uk+U5eilF5zuX3zZNbOk0VCGWDCjqI95HwwhDYuWtJfVA34pdUV6WTidovjTW56YLaA
+         druA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796183610; x=1796788410;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8rCuEEE7XGyIIDMuQopaApox1N7Je/PpPPB5eNeNHVM=;
+        b=qq/46RznUpv4S5VO8DCjinEXkLTrOXrrMIu6cB3lXJRN2Nq2V2nu//mQCydHgyBugB
+         kZaW39iD73DQvQWlT1VCsVUfAT0zoUir/koKCTSIMcP7qYbVAdIn44j/jYRD6LQRiKi9
+         UvPSzL2aBLP+/bR4QNwglpeW5T4XQym70hyzqSag5nLrDw7+8vL4vQTmri0Xqmro5Okm
+         2AwhdegaKDKjcFsqlnD1g/4IwoBSARGqsx+kY2i9DpJrBVf+pKLPU+dw4N6yi00y2XAT
+         TIri0yDY1hgpeZpz6dneeQSWaBo0WmfSIaPqkLNUAoBTy1Z5VyJukTZNzyM6ZeFPhYjU
+         WKmQ==
+X-Forwarded-Encrypted: i=1; AL+hErF3N2CUqJNLLeYQkxGkfc6Gcj8T6jMMuwDofWhbHBot6FQAcPiMj05Qq+8Ynhk1ksxo9Xg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/zZOZ4aRfKouFFNVsdm0RnAQw5zSYqlT1uzWvil7HgxCTn7tTt
+	MTOS8UA3GMbx3kcHJzbZRhrF5Pn9JhX+mi3CGS1zWDL1yhZ+QpoJ9HCG43KNoYgGxmWJDAokAf1
+	V7wEkt47FvvsOsgXH4dAov0NzwovJjqRerPKD8njy
+X-Gm-Gg: AZFdTZfFT8Uv3MvAzS2eX016DIDoiQsbt0W3tHXlodfhvCxvkaKuQ3PAkFdSRVXHDGg
+	4DX45fuEb/IgIUIM9CnR31egBDnrI8ce3/Y6+k6YPBaJtTVstECPzoW9Q6SvNCswY0BUdS6HjvS
+	UAb886uhZVIqne2LET5JYcP3aIp1jPUjTsD59KKsr5yqNrYdIf82/7JWZizEz85QPtpGf4GFIlL
+	e1sAy1a0RaJVJm64G02y1sNqz71DtDtftOYjApwbszzHmzTakbCkG+dVarS1Yjzzstbi5W5XvpW
+	7+BdVtL/tHJr2EWiYG3IQbEigwc8ctQqv4T4MJdImTPfxrTdyLGo7QlaE6oO0OgvpVwvolQw+F/
+	BPtv8PlOdd2c7qq78fMMmBmK0Y1r7X/jmqwAW5cnaY0Cgh8zq/pHWBSQP8Gf+G55VPjds
+X-Received: by 2002:a17:90b:1644:b0:3b0:ae41:2711 with SMTP id
+ 98e67ed59e1d1-3b41c911824mr38227005a91.24.1796183609731; Tue, 01 Dec 2026
+ 19:53:29 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -75,186 +104,66 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119185215.632334-17-coltonlewis@google.com>
+References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org> <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
+In-Reply-To: <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
+From: Paul Moore <paul@paul-moore.com>
+Date: Tue, 1 Dec 2026 22:53:18 -0500
+X-Gm-Features: Aa3M54qXNLa11mW5-PL34ooS1lFeTy3AYUCTJ0H2BEELNWwT3VEgSOopmIOJVkY
+Message-ID: <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Juergen Gross <jgross@suse.com>, 
+	Stefano Stabellini <sstabellini@kernel.org>, 
+	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Jarkko Sakkinen <jarkko@kernel.org>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
+	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
+	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
+	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+	kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
+	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, 
+	op-tee@lists.trustedfirmware.org, netdev@vger.kernel.org, linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 19, 2026 at 06:51:58PM +0000, Colton Lewis wrote:
-> Configure MDCR_EL2 for a Partitioned PMU in kvm_arm_setup_mdcr_el2():
-> set HPME, HPMD, and HCCD (plus HLP on FEAT_PMUv3p5 so host counters
-> retain 64-bit overflow width), program HPMN to the guest's general
-> purpose counter count, and clear coarse-grained TPM and TPMCR traps when
-> FEAT_FGT is available. Protect MDCR_EL2 updates with local_daif_save()
-> so GICv3 pseudo-NMI PMU handlers toggling MDCR_EL2.HPME cannot race with
-> kvm_arm_setup_mdcr_el2().
-> 
-> Update kvm_nested_setup_mdcr_el2() for the two nested execution contexts:
-> - Nested guest context (is_nested_ctxt(vcpu), L2 at vEL1/vEL0):
->   NV_MDCR_GUEST_INCLUDE already propagates L1's virtual TPM and TPMCR.
->   When L1 sub-partitions its counters (vHPMN < nr_pmu_counters, so
->   kvm_pmu_hyp_counter_mask(vcpu) is non-zero), physical MDCR_EL2.HPMN
->   still equals nr_pmu_counters, so hardware alone cannot stop L2 from
->   accessing L1's hypervisor counters (vHPMN..nr_pmu_counters-1) or
->   reading nr_pmu_counters from PMCR_EL0.N. Force TPM and TPMCR so L0
->   emulates 0..vHPMN-1 locally and forwards hypervisor counter traps to
->   L1.
-> - Nested hypervisor context (else branch, L1): under VHE, both L1 vEL2
->   (physical EL1) and VHE host EL0 (physical EL0) run in this context
->   without exiting to L0 across ERET and SVC. When L1's PMUSERENR_EL0 is
->   0, hardware traps EL0 PMU accesses directly to L1 vEL2, allowing TPM
->   and TPMCR to stay clear for untrapped L1 vEL2 access. When L1 enables
->   EL0 access in PMUSERENR_EL0, propagate L1's virtual TPM/TPMCR (and set
->   TPM/TPMCR if L1 sub-partitions counters) so VHE host EL0 cannot bypass
->   L1's traps or vHPMN boundary.
-> 
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
+On Tue, Nov 24, 2026 at 9:04=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.o=
+rg> wrote:
+>
+> Move from the deprecated mmap hook to the new mmap_prepare hook for the
+> policy and status files.
+>
+> The policy file only sets VMA flags and operations. The status file remap=
+s
+> a single page, so use the PFN remap mmap action to do so.
+>
+> Acked-by: Paul Moore <paul@paul-moore.com>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 > ---
->  arch/arm64/kvm/debug.c  | 41 +++++++++++++++++++++++++++++++++++++++--
->  arch/arm64/kvm/nested.c | 35 ++++++++++++++++++++++++-----------
->  2 files changed, 63 insertions(+), 13 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/debug.c b/arch/arm64/kvm/debug.c
-> index 89c9fb0cfeee2..a1cb4c076bdb4 100644
-> --- a/arch/arm64/kvm/debug.c
-> +++ b/arch/arm64/kvm/debug.c
-> @@ -11,6 +11,7 @@
->  #include <linux/hw_breakpoint.h>
->  
->  #include <asm/arm_pmuv3.h>
-> +#include <asm/daifflags.h>
->  #include <asm/debug-monitors.h>
->  #include <asm/kvm_asm.h>
->  #include <asm/kvm_arm.h>
-> @@ -37,9 +38,10 @@ static int cpu_has_spe(u64 dfr0)
->   */
->  static void kvm_arm_setup_mdcr_el2(struct kvm_vcpu *vcpu)
->  {
-> +	unsigned long daif;
->  	u64 mdcr;
->  
-> -	preempt_disable();
-> +	daif = local_daif_save();
->  
->  	/*
->  	 * This also clears MDCR_EL2_E2PB_MASK and MDCR_EL2_E2TB_MASK
-> @@ -53,6 +55,41 @@ static void kvm_arm_setup_mdcr_el2(struct kvm_vcpu *vcpu)
->  		 MDCR_EL2_TDRA |
->  		 MDCR_EL2_TDOSA);
->  
-> +	if (kvm_pmu_is_partitioned(vcpu->kvm)) {
-> +		u8 nr_host_cntr = *host_data_ptr(nr_event_counters);
-> +		u8 nr_guest_cntr = vcpu->kvm->arch.nr_pmu_counters;
-> +
-> +		if (cpumask_test_cpu(smp_processor_id(),
-> +				     vcpu->kvm->arch.supported_cpus) &&
-> +		    nr_guest_cntr < nr_host_cntr &&
-> +		    (cpus_have_final_cap(ARM64_HAS_HPMN0) || nr_guest_cntr > 0)) {
+>  security/selinux/selinuxfs.c | 24 +++++++++++-------------
+>  1 file changed, 11 insertions(+), 13 deletions(-)
 
-nr_pmu_counters <= *host_data_ptr(nr_event_counters) should be a
-precondition of running on a supported CPU... IOW, the number of guest
-counters must already be supported by the selected PMU implementation.
+Similar to the vma_flags_t patch, I didn't see this get picked up so I
+just merged it into the selinux/dev branch.  If you are merging this
+via another route let me know so I can drop it.
 
-> +			u64 hpmn = FIELD_GET(MDCR_EL2_HPMN, read_sysreg(mdcr_el2));
-> +			bool hpme;
-> +
-> +			if (hpmn < nr_host_cntr)
-> +				hpme = !!(read_sysreg(mdcr_el2) & MDCR_EL2_HPME);
-> +			else
-> +				hpme = !!(read_sysreg(pmcr_el0) & ARMV8_PMU_PMCR_E);
-
-This bit is extremely confusing. MDCR_EL2.HPME needs to always follow
-the host enable/disable of the PMU. We already have the PMU driver
-publish information into KVM for percpu state, this might be another
-example of where that makes sense.
-
-It shouldn't ever be the case that on vcpu_load() the canonical bit for
-the host PMU is MDCR_EL2.HPME.
-
-> +			mdcr |= (MDCR_EL2_HPMD | MDCR_EL2_HCCD);
-> +			if (is_pmuv3p5(read_pmuver()))
-
-read_pmuver() reads the ID register for every invocation which will be a
-trap to the L0 hypervisor every time under nested. If you need this sort
-of percpu state, set it up in kvm_init_host_debug_data().
-
-> +				mdcr |= MDCR_EL2_HLP;
-> +			if (hpme)
-> +				mdcr |= MDCR_EL2_HPME;
-> +
-> +			/*
-> +			 * Take out the coarse grain traps if we are using
-> +			 * fine grain traps and enforce counter access with
-> +			 * HPMN.
-> +			 */
-> +			mdcr &= ~MDCR_EL2_HPMN;
-> +			mdcr |= FIELD_PREP(MDCR_EL2_HPMN, nr_guest_cntr);
-> +
-> +			if (cpus_have_final_cap(ARM64_HAS_FGT))
-> +				mdcr &= ~(MDCR_EL2_TPM | MDCR_EL2_TPMCR);
-> +		}
-> +	}
-> +
->  	/* Is the VM being debugged by userspace? */
->  	if (vcpu->guest_debug)
->  		/* Route all software debug exceptions to EL2 */
-> @@ -73,7 +110,7 @@ static void kvm_arm_setup_mdcr_el2(struct kvm_vcpu *vcpu)
->  	if (has_vhe())
->  		write_sysreg(mdcr, mdcr_el2);
->  
-> -	preempt_enable();
-> +	local_daif_restore(daif);
->  }
->  
->  void kvm_init_host_debug_data(void)
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index b80d90ede9004..06a535c54b708 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -2241,16 +2241,29 @@ void kvm_nested_setup_mdcr_el2(struct kvm_vcpu *vcpu, u64 *mdcr)
->  {
->  	u64 guest_mdcr = __vcpu_sys_reg(vcpu, MDCR_EL2);
->  
-> -	if (is_nested_ctxt(vcpu))
-> +	if (is_nested_ctxt(vcpu)) {
->  		*mdcr |= (guest_mdcr & NV_MDCR_GUEST_INCLUDE);
-> -	/*
-> -	 * In yet another example where FEAT_NV2 is fscking broken, accesses
-> -	 * to MDSCR_EL1 are redirected to the VNCR despite having an effect
-> -	 * at EL2. Use a big hammer to apply sanity.
-> -	 *
-> -	 * Unless of course we have FEAT_FGT, in which case we can precisely
-> -	 * trap MDSCR_EL1.
-> -	 */
-> -	else if (!cpus_have_final_cap(ARM64_HAS_FGT))
-> -		*mdcr |= MDCR_EL2_TDA;
-> +		if (kvm_pmu_is_partitioned(vcpu->kvm) &&
-> +		    kvm_pmu_hyp_counter_mask(vcpu))
-> +			*mdcr |= MDCR_EL2_TPM | MDCR_EL2_TPMCR;
-
-This could use a comment, because there's a rather load bearing detail
-here: you're emulating the effects of HPMN because the architecture
-doesn't nest.
-
-> +	} else {
-> +		/*
-> +		 * In yet another example where FEAT_NV2 is fscking broken,
-> +		 * accesses to MDSCR_EL1 are redirected to the VNCR despite
-> +		 * having an effect at EL2. Use a big hammer to apply sanity.
-> +		 *
-> +		 * Unless of course we have FEAT_FGT, in which case we can
-> +		 * precisely trap MDSCR_EL1.
-> +		 */
-> +		if (!cpus_have_final_cap(ARM64_HAS_FGT))
-> +			*mdcr |= MDCR_EL2_TDA;
-> +
-> +		if (kvm_pmu_is_partitioned(vcpu->kvm) &&
-> +		    (__vcpu_sys_reg(vcpu, PMUSERENR_EL0) &
-> +		     ARMV8_PMU_USERENR_MASK)) {
-> +			*mdcr |= guest_mdcr & (MDCR_EL2_TPM | MDCR_EL2_TPMCR);
-> +			if (kvm_pmu_hyp_counter_mask(vcpu))
-> +				*mdcr |= MDCR_EL2_TPM | MDCR_EL2_TPMCR;
-
-Why do we need to do this in a hyp context?
-
-Thanks,
-Oliver
+--=20
+paul-moore.com
