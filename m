@@ -1,108 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.113
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796220078;
-	b=Y/41XhQOWBjP7MftY2WrG7C+qM6rRyfzaC5FflS2ZDrdoXzqF5sA6tQcIwqqZefdlfxH
-	 +BMkxHn3Xwqao+mjezmRovCtjp2hkI1g+sTjlGvtPI599aUiCvhG2TLEqQOio/BN8ESDF
-	 kSJawGzfV8qMxCP9sKvW55EKvrnAecqiH2YvLc04whHd9M2Z37PM4ZgqDx4wr0D7lWuG8
-	 +QCpSz4R7YTLSaj/eYcQRjoX1H/Bxxe6x8i0k4LDXq34Ogq4muFMZBWhOzVrNpqWe/uIE
-	 bazAl0DuFjL1tfQgs0r5F77s2z//mt7/okyLN0hWYqkHxJrxFU7WbXRFmkRrVgrX3zw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220078;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=h/J8eShfi8eGrzfuQnqlbJiIBLSHGF6FVgE6A8dkENM=;
-	b=OBp0cjVSRzHQDgQUue+SIP0vqOF8CXbhLUyctu5E2oo+n5s0SbeOu0Juj4pLyCX2xsdy
-	 teMO/iw+Zz0C52BFJX/BCu2QAmlDT3eo2ExqaEle6yP9E2xJbvbL2hQy0kB+54pct6N9y
-	 Ze3XBibCDZU6B1RtXxbNh+A3M7aLWguCdmgutVJ66jurM0H+JplOBBEFusUtWa1avQ7ZT
-	 sx779TmErfgbXsZBGOyjpQ/tjRyBvWoTfzRuTBtF+85wfHxZMwDsWmZgpsvFEISNhdTbE
-	 9rVARuXXN/gf0ujySs7jMcwRJw9OQwZEDlxQgVRdyIpWyENKeSTNB9LwP4LB/RBg8JA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=yFcUNvs4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.113
-Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022113.outbound.protection.outlook.com [52.101.101.113])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796220127;
+	b=kk5Ick/74K0hGGJ0Uu5Ui4FS0diJVB25GEA4eeJi9gMcU5eN49NnWdCy0vzkjUjlfoRI
+	 UOL/ScFLz22EPw/4zQhKt9w6mNIgKSyAdXVHQ6LRAF4RCopYEsQMqj7iqQ3Z5oyEFAtZ3
+	 Z/4FqiuT4Z2gfWNP/E9Fdy2iNbbOFH81rEeiiIrFnCYj2zXaK0+5f05DFjr+i8Lr1rHSq
+	 bXVCcL0B4t3XN4BtR6KhXPBUIS3MZIYMw03VdlKhK3gycOcM4K+LvNbWhToUtHkiDxsVE
+	 FqW8fofxTHPNxTYFXrEHyYoeRgwWagcaFxNWTje9VkOUCiLQifN3nnJBvqe/N4WBwdQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220127;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=dm6gXyc2EJyn60UGRNSvzoAn9rXyrP3f056RacPtqBw=;
+	b=fl1xWxoH7ELOL7KaGYURhCYHdAL4xnAKdzykjuwi39jx6HLhXkeCijj//jbbjh4FXXKl
+	 7nPKE+k+Blid0rfQPPV0NY1M4r2SCIZ1kl8zPxAED0e9Qsy9oGgkxuQ68Eh0zGTJvyNOt
+	 zG/nx/RMIEFEivlcrTX/ajfX5ELwuu8kAd/r78YZZeGf5HAZK3gQl6AA8N6X17xdKNXWd
+	 oxrn6CcUK2nndgIWitJOO4VCiwYP+f5yYOVEIcvWGoaLqJ6rItngXp3Qu8bzx2CnnP9KP
+	 x3XCOzkWvAVQGJlFzdMoF3p2ngksoRFVE+dNPEtVUla1MtSf2dw6xluhI5ycm9YaI9Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=e0+O9W9L;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27197606A323;
-	Wed,  2 Dec 2026 14:01:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27197606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D261A606A33B
+	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 14:02:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D261A606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=yFcUNvs4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cIRo3IcoHSqUfDjDdIRJRPeEOe5eRgDOVO+qrzJB/F08mbRyvXOuiPpy/Gih248En9V6HmILEowJtUxihJerO+9IUyTr3D6XKIgEUbkQetH7/DmlnFi/5Hf8l2rngVCI0sLAermFpbrzBxdIQwMWJGFn+TdfSgigi69P2J+t8Sk1jL9JJgqjgXVjyxvuMXel9vCWRGjAuYx8dEnfISfRM2JlRJYWybWD6WT3lLmU3VyY4EHAbzWA5sFE0qPuutPe2BWWr3Hz9pV5We18QkzIK1GYiORsmbxThD2akVmE8N6P8Pp1XPwbGScmk0hM/mH66ryNaGzhr/ccdNsmWQA3Fw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=h/J8eShfi8eGrzfuQnqlbJiIBLSHGF6FVgE6A8dkENM=;
- b=GZ/AZk6MX92exaNk8FTgxJHQtkSND3rL5vEaSTmLCL/WbMVNi/6nAQ1OiJSr7maK2mZLEZuKSaHPYUFpBjt+A2EDc/UJnbtXGvDyLYx/d4KtTzuSViVTdIrILbkryNuS8r878GCEx6JwpdgLNCSRk3UGXr7mPwXjCY0O5FbgZAY//IkXcZMojgWj/NfHql63wuFwM6U6ds2HC+os5oVEt9JEKvQzw8Napk6B+vAcskLrFevL8Id5TugdI4G0spSCpcJLM2g145FsW8cjQWnYQdfmUx6PkogKDalw1VRKCQqD+83BNM+moewIsCkeA6YCLeOhmQIUI0B+eIivT0Smuw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=h/J8eShfi8eGrzfuQnqlbJiIBLSHGF6FVgE6A8dkENM=;
- b=yFcUNvs4nFywG7QdcV2JluTtYFOcLANGNxDKZ/UhISUHNGVgtv82OUVJlSsVfpr/yd7Ltl4lzdPVbJcf6mzokOfOymcCApXkh47jwG3hvv6ze+iGsO3O98+CRYsKUQCT1U/PFLklspw8UaJaaUWnDx/CJQj0zhDx+Sm/KKPzGSE=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO4P265MB6154.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:27a::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 14:01:09 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 14:01:09 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 14:01:07 +0000
-Message-Id: <DNAAVFHNUWQC.1SVOQS0MZ5UWW@garyguo.net>
-Subject: Re: [PATCH v4 0/5] Rust VFIO PCI support and NVIDIA vGPU driver
-From: "Gary Guo" <gary@garyguo.net>
-To: "Simon Song" <xinmengs@nvidia.com>, <dakr@kernel.org>,
- <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>
-Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
- <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
- <tmgross@umich.edu>, <jhubbard@nvidia.com>, <ecourtney@nvidia.com>,
- <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
- <alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
-In-Reply-To: <20261127224928.1511382-1-xinmengs@nvidia.com>
-X-ClientProxiedBy: LO6P123CA0049.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:310::9) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=e0+O9W9L
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so122026005e9.2
+        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 06:02:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796220124; x=1796824924; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dm6gXyc2EJyn60UGRNSvzoAn9rXyrP3f056RacPtqBw=;
+        b=e0+O9W9LqybAn04HgsPQG08zxTiUAahX75owxKJveAQ33a4ysisuk3Vhpc1clDuLw5
+         MLRoTC9W+SkWrAG8gh8RmB1OCeW31vKkDQtmdFDMtkH8zqXnzWVgFWn2nXtW96qvYO96
+         EB7BdlIRwWSAbLyUpcltlzsQkxnW/TYmhlG/fCoN5jJCQNDeM1sSkWM4HTC4PlVql8vM
+         YQChWst/N+WivlGWLiIyczI6iFcGscV18UV4fNM81ZlEFfV5+ArPeNpLEWdAs2vTmCZY
+         YdOiq1vVeX4lJ9BJJrsx6boOf45Z9UuxTgDyux+MTRlwP7OTClR4XuIHyqbdy+gcsOJL
+         6v6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796220124; x=1796824924;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dm6gXyc2EJyn60UGRNSvzoAn9rXyrP3f056RacPtqBw=;
+        b=N3n77/I1gL47qKvHlGlmI12M4gsJuqgvENNeAuW+Bjv5MUmJSx3Si/QUo5H6YuNOxv
+         jfOQGYJlspp61hng6XGXUVmY79wbjj9+GL45bhHgWnPMhnhfCOykOM6f/ODP6F3fgUrr
+         BQ/iVBTN2/PvJ4WYiGnFZzAx+pLT2SqlEVs79Ydbmmx0JqmhLoKEH+gxqsRFC90e4n0+
+         SHgCEc0KegVtsZIxKdutGv3QDaXUQVUglZYfmoBUOfEC2Sr/yMo00YP3rZebVcVLfR4t
+         Ca06480/jEHDsim9vkyvQ+efJWxut7VWFNnjEa4+YgG2YgFfAcqRHKAVDjsYQBVdRcAC
+         EKRA==
+X-Forwarded-Encrypted: i=1; AL+hErHgBT6utoo/3ZQbUaVr68rOtuB/8q/bGhr/wXRHy/sC41mllSx6N8VH6lFaQrcJeJUvRk0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wQW2PTbbOYlcHfXEGNI4vgb8tJM1Bjan6QSWasWDV5ym82yH0
+	9h4PlX0NOHQWoikuqr/d0Y0pIhEwkNJXMIj9HsXhflZiHDDWtYCWUH2ZdJL1VY46u2Y=
+X-Gm-Gg: AZFdTZeDWoJkY74IlSPmFcqgi6arsq1g+ywcmbpoWy46HTIA5jz0JXsODqfCbFKx0iP
+	2w7XZTOpgVR9RIrJx+N9J1pOinlYsCR+7KrYpY+kIDBW9taW/lyjJ51XiNrIEi0+lQnowsL1eji
+	McWBzNMqz1XIsTkUimNL1QgBuK+QC7l614u8fdhIO6gNiZ+h1HOYa3mSRW5itzClkcmtVaMSfcE
+	AqnLo9AbCg+BoXa1seePuhOu3+FJBaXWkJHCi0s5RQuZbEpXdJgckaq7mg/cmAJs8Rk/+36qgI7
+	c1CrAC9woWmzGLw1sCguXFBQIoDqShexS01eP+oQtgCL6uROP0PRmI2kOgeg1eTfCFze84XhuXU
+	1s/id46YTEZNy3rTh4qOTFjZKvatlZwEZjOrypxevgLMBmqjDtnLL3JwDZZDviukNfj+3NgPpQ1
+	XMX36kmisDidw3yZSKTG4L1FjsLcKBkpCzGYWdt1hBNLvgKDeHlQUtqvCcOlKeeaCKlICoPfQ4M
+	d4VXPka6A+NZbDCOFu9xEctkjos6mbGm9GIIUn2WZfoVGljtf5RL5aAVUx/OBExCV33xHoaJ6HG
+	UCQaRJiuG37MLApyTPU8aQdRg3p3fl67gDGD
+X-Received: by 2002:a05:600c:64c9:b0:4bb:679a:86ee with SMTP id 5b1f17b1804b1-4bb88938dbemr781581665e9.29.1796220123747;
+        Wed, 02 Dec 2026 06:02:03 -0800 (PST)
+Received: from localhost ([128.77.52.125])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm89072368f8f.24.2026.12.02.06.02.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 06:02:03 -0800 (PST)
+Date: Wed, 2 Dec 2026 15:01:58 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -112,138 +110,95 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO4P265MB6154:EE_
-X-MS-Office365-Filtering-Correlation-Id: e1c55ecf-a1f7-457b-6916-08df507cb71a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|376014|7416014|1800799024|366016|23010399003|5023799004|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021130227099003|261021135927099003|261021121427099003|261022113327099003|261022105027099003|261022075727099003|261021123027099003|261022115727099003|261028144727099003|261102123227099003|261026140227099003|261026130827099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	FrbClaKBd4OwEeQIijkKlEeL4y69B588OJ+pn439KlfLVCj+sZ+eTkFrJ0wSTf7zAwRYUmXd0AgVhXlQ9KbiZqJ4nIOxB173fQzenqgtrjfiSYkeSzj1nRpKb0qrN+VxB2oadx6rm2lrV1vfR5wYQmMLaZKiX+dR+fyVRQxOMuCGl9l77h4ipnOHFOdc2X8GBgEhF8OFyvR/7orn4Bb5SQSzoLLkKduR4z5rhNRwkj5bmxOUxX6ruSMgD0c25a4b/9EBBIBLcxkhstzt7qmkQdG2fJaovqjiguI98zlsfe+yVyoGMfkXcMQLMBQ+Q63l691VQD2vidGfoWWfhS4rxD8dKHRszBcknIRrPXmEqN1E3QYUzJvmrhJx/9e0LH08GDSSm3sgmDgCS+r5YO43lOON46R0zPGYHFYQJI45VetIjjGcfpLgEUNltZNQnxhp95nqGYylCfAlVKdOhuISsMFw9ttcchqVmn8A9hg0R/yO52u1FVhQZqAiCzqYixOfDYbz+21AvJ+tU0RTFmTy/fsHjnY3XN229RiO93q1VlZkfvFcKO+6Qpwy9XlUbkBCaG8cROtLqjCtaMmU7DIGSvcNcXo0unbq05Dnx9s5Ke0FUR8Vcn3tYPKMLNFTq9M6
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(7416014)(1800799024)(366016)(23010399003)(5023799004)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021130227099003)(261021135927099003)(261021121427099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021123027099003)(261022115727099003)(261028144727099003)(261102123227099003)(261026140227099003)(261026130827099003)(261026121527099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SjVzUGd3RE1ya2dNTVJ2aFFmSmlSTDJmOWRoTmowNnNzcFduMG1MN1lKQVQz?=
- =?utf-8?B?SG42dDZXU0lZTHZSMlArOS9iS04xdXlQcmE5bHpmMXB4VmJURUttZTNPU1Bu?=
- =?utf-8?B?cERNZUVPTG12M1RXT2NpKy9GaE42WU5xamVTaVRUL2dEUXhXYjQ4dzRsT0Fx?=
- =?utf-8?B?NVJxZys3amdWaFBWQytXalIvSy9XTnpJT0JDdiswRmJGbmRONXNNY2N4R29h?=
- =?utf-8?B?S3RodTFMQlI4UE1YK0tqT1BjYkdxcUdRUXpHc0tZVWs4ZVEyem1LTDY4Mmx0?=
- =?utf-8?B?NUFUSU42KzZTYjNxN0QxWk52Nk5uc3U2cnNBcVp0a2pUNDJva3hxaFQzTGJK?=
- =?utf-8?B?Wkp0LzU5ZXBxYWJ2WmJzYk5sQmtQRmJaMVlVdFdTbjBoS1lHeDFyeThyNDFE?=
- =?utf-8?B?NVNjZE1HUFR1VjZQOFp5eWplYzJpMWNkUHRzcGJWRjl3UWM0M0VDbk9QSmxj?=
- =?utf-8?B?U2tNcEUwcjlDVmUzMHlBcDg3Y3RlWkNIY0JtdnpxVXFpL1JNMm0vUUpwUUVJ?=
- =?utf-8?B?MytoS3JFeXNTcVVUSXlPM3ZPUXVTKy9YTkkycDV5L3kyZ09SMkx4d21GOGxI?=
- =?utf-8?B?M1ZKQzBWWFpaRkgxNFYvb1F4SldqNzNkU0RLN0RNU3lESnlUbEE3QjVYeG1p?=
- =?utf-8?B?L09qTzdEa0RxU09CanNYUU5TbzlGeTVLTUQ0ZnNINXpzcHJxUngxMm5kK0ZZ?=
- =?utf-8?B?Q0hJRUx0Tm9aanEzYUpPRVlYVFd2RERGWmw0REpZTmVodytYaGwvQlhNT2tm?=
- =?utf-8?B?QVNFbWw3ZmRuMUQ5ZmoxL3pvYTVPK3dLZVBEUHFGNElZUXRQRDBhNGZENHZG?=
- =?utf-8?B?bFprMHJnc3o5cE5xNG8wcG1ueGREdWs3R0x4Zm0vekRibXR2UGIvMWRCNTZZ?=
- =?utf-8?B?d05NYzR2eFNhSWpsZXBmcngxWlVCLzVsRnFLcDhKaDBIcCtMWElPNndBUkFB?=
- =?utf-8?B?Q2xkd3VZdHkyL1RRV0ZOZWNPcmp5SUNDTWdQZWRVeGdrVWFqNW1HMXRCZ0s1?=
- =?utf-8?B?U3lDa0RqcERFV2Eyd1BTVExzV2I1VFgxQkhreDhDRFRoV0JwYzNEb2dNTEVv?=
- =?utf-8?B?RUw4bnNMc3RsU3hqL09sdVA4M090M09hcmt3M1dIRWNhYWlzMkxLZHdGV0pV?=
- =?utf-8?B?QXc3UXhxUUFpNGVpUndjYnFaek8vV1FaTWhPRkdJTGZNMldSTCtLZzJTNDJN?=
- =?utf-8?B?cHRmbEgrK3o5Z3hCazZZMXI3UCt3TTBXT2c3TUNIYzZWQVdJNTE4ZXJlSVhN?=
- =?utf-8?B?UDd6bDhISHQyLzlMeHZHeXZMSmVtYzRkLzdUeEx1R1c5OS9VWjRhcmkzVVo4?=
- =?utf-8?B?VGtvOE40Nnc2bVJ1Z1UrcDBRVFNsODZqL2FwSWxabGhBek5ZdGxzenpMT0dn?=
- =?utf-8?B?dW1SM2dNK05FOE42b0UzQXViNHZNKzFSS1I1RkJhUERwM1E1TmFNelBKRWFa?=
- =?utf-8?B?L3U1b2lCZFdWSXR5Y1lGK2pKa2NLOURoVXExWXpBV1gzZ2hHY2h0SzJQMzU2?=
- =?utf-8?B?Mm5WQTFSTmlyWmx1RjJoM0dleEtUUHdVc3VYdXN0WXVLc1ZHVTQvVXZKUHVS?=
- =?utf-8?B?NFdOR2VVMHczVWM1UUtYS3JVM01JSVVZSUVPeWEvbHFtRWVLa0trRittOE9B?=
- =?utf-8?B?UGd1UEdBUll4Qk0vbHJPdWpFT0lnaFFqOE5WckNiQi9PSWk1WVhZQnlubytO?=
- =?utf-8?B?VGRWVHZ4eXBSMGU1L0dMWmtFaGNIUDVBYWlxTmozSDFMa3hucmRsdUpOZjdy?=
- =?utf-8?B?eXN2Wmh3QUJMUEkwM3RpZERwNVA2Z1ZPeFVZRm1XdmFDc1ExdzBLYmNYK2E4?=
- =?utf-8?B?Ymw2a2FvbHFNNVo0UUt5NTVWdlF6dFF0NDNoWDRPZkFBMkJWeTkyS3N2UGNX?=
- =?utf-8?B?SWNJWGN2SWtkeGk2UXBDVUNyU1ZoQXllNzFHV2xPSExYWUM5WWxVSDNvZUkx?=
- =?utf-8?B?NlZNbU03NEJSdmgwdzZQR004WGxXeDRZcUxCNG1lVzNoSUJmbHIyM0dNOEwz?=
- =?utf-8?B?QmdjZTJmM09yVU9tODQ0RE9QZC9MVUZlbGVGM0k5elFsQXpJZ0RRcFNHRUdv?=
- =?utf-8?B?UU4vWWdwL2pybmNsWnhqNk1IRUtsOWxEKzdJTWo2VStpSkt1MUpaMjZXdDQ4?=
- =?utf-8?B?WHZFS0x6Rm9rWnNCbEFSejcxdWsrUmVYajYxU1pRZFFPaTZ2R2kvcW55OExh?=
- =?utf-8?B?SzdVS1dhMXRlREMyU3VjbWxDL042TCtMMFkwQTdsL3FtOTBOdWtWc1pjeTRW?=
- =?utf-8?B?di9qRkN3MnVOM1JhSjlIeHhURy9RTzVKUHh2VWxnUDF0VWRoem9EVDVZdVR5?=
- =?utf-8?B?VlkxajBXUU54UTFobzVJMEc0VlRMZ2piSW5qTkRkVWZMTWgzTytBZz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: e1c55ecf-a1f7-457b-6916-08df507cb71a
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:01:08.9437
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7R0iOELQdBRn22BpkOQ4DpYmxxZdab681pyEIXG/0tuIc1d/CHWc0pawfL54vzCrZjX18c9G4i98TfI1BgxibQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO4P265MB6154
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130202539.GA114472@nvidia.com>
 
-On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
-> This is v4 of the Rust VFIO PCI abstractions and the NVIDIA VFIO variant
-> driver [1]. The driver uses nova-core's typed SR-IOV PF interface to
-> create, reset and release vGPU instances while VFIO provides userspace
-> access to the PCI device.
+Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+>> >> +  # A layout of an evidence object that one vendor defines, given by the
+>> >> +  # device's family.
+>> >> +  evidence-vendor-format: extension
+>> >
+>> >I find this 'standard' 'vendor' distinction confusing. Is this an
+>> >artifact of the compilation process?
+>> >
+>> >This would be more usable if there was one enum but both this yaml and
+>> >the driver yaml can contribute values to it. If we made an 'extendable
+>> >enum' then the values could be full 64 bit ID numbers with the tree
+>> >coding so that the extension works the same way as a op and record?
+>> >
+>> >Though I'm a bit nervous about what happens if something in a driver
+>> >turns into a standard. It would be nice to be able to make the
+>> >driver's ID promoted to a global ID without changing the ID. That
+>> >sounds like something the generator could learn to do later I guess.
+>> 
+>> I see your point. Bit if we have 64bit enum value what included the
+>> family id, we still have per-family namespace of enum values. Hard to
+>> "promote to global id". We would have to have one range of enum values,
+>> some of which would be driver, some global. How exactly you see this
+>> happening?
 >
-> Patches 1-5 of v3 were applied to driver-core-next, so this version
-> carries the remaining patches. Patch 1 adds the VFIO device handling
-> common to all buses. Patch 2 adds two VmaRef accessors for patch 3, the
-> VFIO PCI abstractions. Patch 4 publishes the typed Nova PF interface,
-> and patch 5 adds the NVIDIA VFIO variant driver.
+>I would just do the dumb simple thing, if we put something in a driver
+>and realise later it was really global, then have some syntax like
 >
-> This series is based on driver-core-next. Patches 1-3 need nothing else.
-> Patches 4 and 5 also depend on v5 of Alok's vGPU manager series [2] and
-> can follow once it has landed.
->
-> Runtime PM is still not part of this series. It will follow once the
-> generic Rust runtime PM support [3] and the PCI bus handling for it are
-> available. Until then, vfio::pci::Registration keeps the device runtime
-> active while it is registered.
->
-> Link: https://lore.kernel.org/nova-gpu/20261119215046.2892839-1-xinmengs@=
-nvidia.com/ [1]
-> Link: https://lore.kernel.org/nova-gpu/20261124135937.18583-1-alkumar@nvi=
-dia.com/ [2]
-> Link: https://lore.kernel.org/all/20261124113555.2480381-1-beata.michalsk=
-a@arm.com/ [3]
->
-> Danilo Krummrich (2):
->   rust: vfio: add PCI variant driver abstractions
->   vfio/nova-vgpu: add the Rust VFIO variant driver
->
-> Simon Song (1):
->   rust: mm: add VmaRef::size() and VmaRef::pgoff()
->
-> Zhi Wang (2):
->   rust: vfio: add common VFIO device handling
->   gpu: nova-core: publish typed SR-IOV PF APIs
->
->  drivers/gpu/Makefile                    |  15 +-
->  drivers/gpu/nova-core/driver.rs         |  34 +-
->  drivers/gpu/nova-core/nova_core.rs      |   3 +-
->  drivers/gpu/nova-core/vgpu.rs           |   1 -
->  drivers/gpu/nova-core/vgpu/vgpu_api.rs  | 171 +++--
->  drivers/vfio/pci/Kconfig                |   2 +
->  drivers/vfio/pci/Makefile               |   2 +
->  drivers/vfio/pci/nova-vgpu/Kconfig      |  20 +
->  drivers/vfio/pci/nova-vgpu/Makefile     |   3 +
->  drivers/vfio/pci/nova-vgpu/nova_vgpu.rs | 418 ++++++++++++
->  rust/bindings/bindings_helper.h         |   4 +
->  rust/kernel/lib.rs                      |   2 +
->  rust/kernel/mm/virt.rs                  |  14 +
->  rust/kernel/pci.rs                      |  12 +
->  rust/kernel/vfio.rs                     | 462 ++++++++++++++
->  rust/kernel/vfio/pci.rs                 | 812 ++++++++++++++++++++++++
->  16 files changed, 1930 insertions(+), 45 deletions(-)
->  create mode 100644 drivers/vfio/pci/nova-vgpu/Kconfig
->  create mode 100644 drivers/vfio/pci/nova-vgpu/Makefile
->  create mode 100644 drivers/vfio/pci/nova-vgpu/nova_vgpu.rs
->  create mode 100644 rust/kernel/vfio.rs
->  create mode 100644 rust/kernel/vfio/pci.rs
+>  xx:
+>    - new_global = 0x1212342345
 
-Which tree is this created against? This doesn't apply against rust-next,
-linux-next nor drm-rust-next.
+Ugh, hate this... Will try to figure something else up.
 
-I checked that the status of all 4 versions of the series is "Failed to App=
-ly"
-on Sashiko so this series never went through Sashiko review.
 
-Best,
-Gary
+>
+>Where the hex is the exact value in use by the driver, and the driver
+>continues to have its enum unchanged to hold the value and keep source
+>compatibility.
+>
+>This would be something used only rarely and to correct mistakes so I
+>view it as OK if it is a bit messy.
+>
+>> >The comment should be improved to define what consitutes a 'format'. I
+>> >was advocating that the format should define enough to check the
+>> >signature and the challenge universally.
+>> >
+>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
+>> >
+>> >Poking at the IETF RFCs with AI a bit I think it should be described
+>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
+>> >challenge and uses the CWT packaging which defines how the signature
+>> >is placed.
+>> >
+>> >I think ARM uses this format too, IDK what AMD uses.
+>> >
+>> >The EAT itself should have information inside that describes the
+>> >"tdx-quote-1.0" idea, so we don't need it externally.
+>> 
+>> Perhaps we need 2 attributes, "evidence-packaging" and
+>> "evidence-format"? This is a bit unclear to me to be honest.
+>
+>I think for now we can just have the packaging, the "CWT EAT". It is
+>supposed to be self describing so userspace should be able to
+>understand what it is after looking inside it.
+
+Okay.
+
+
+
+>
+>> >I wonder if it would be wise to put a bit more syntax here:
+>> >    supported-hash-algorithms[num_entries(hash-algo)]: hash-algo
+>> >
+>> >Just to be clear about exactly what is being extracted from
+>> >hash_algo.. It is the total number of entries, not the maximum value
+>> >or something else.
+>> 
+>> I already have this changed in my work tree as:
+>> "supported-hash-algorithms[enum hash-algo]: enum hash-algo". I think it
+>> is enough, what do you think?
+>
+>I still look at it and wonder what value is inside the [], max value
+>or total number? Here we want total number
+>
+>The enum is certainly helpful though
+
+the docs define it as "up to once per value of the enum". So it is the
+number of values,n ever the highest one.
