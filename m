@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198693;
-	b=eo4wOLht5HZ3OazABcpz+ZMPe0f03X+DpTPF4jaEaUtMSRLtLdiTfAGKsza3k0uWJYF4
-	 B3+gSloyX9hcbY6xetODY0QhlC1jsnNI416sIDOg1xcZorqb9q25DAn6EeB+aVNcP21LC
-	 su4kV8HgARAFO7Lba2GjBO9p1xxVNHp4DPNN84/qFXnVhdMyRQFq6Jlvfmb+lzMPaaLS+
-	 ZbgD3SgEepLlItxeMpL7Xj8vxy/HasaXUgezIwHQSHg77F33Iu/Zz+jgEgLo9V4CQehi2
-	 SJWQ+99vVjB2vKOy9Ix3Lbikh8H+i7loiyvfA8YjzoMHhwrw4B5fmHt30OQVZ6eGvyQ==
+	t=1796198692;
+	b=YugVBaALpNe6BwiIhAmq7PtSRrsrMC2/+4aVuVQUnHCQPuWE+d39uD4MCV76RvaE/9XO
+	 rNTalT1lIqI+r1tgD1YPEcQT3AFQ8C+1NeitdvPFzfNzHDXENe8SZIoMA8JB100Dl1o1P
+	 YVgsw0UIQ//DV72WLscI1F4FpgpC4iQdYJOxN0swCbePRX2+A0JrNatNlpay/UhKl0TmY
+	 czSH8fvSBH7eGuvKmHDfyonOmAxmjn+nqFb6cmi1QIAGtkkPLUe1+hSuqHVi4bUnGkzJ8
+	 hKdUfGw4kzGHo+WdZmGe4KYsY8RAO9SEnFmtjrQBXc13vLaIDuU7WH+wD0R7pleEYHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198692;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=GIE3YtOBP29lFyC6Y+5znOL51frLRXt5kSMonXI54Ew=;
-	b=v9et6p8J6tadX+NoqvdVSL7moLXHLa4MofxJPEPGdX4EarfWINPCDvNSRpZT0ajS9c2S
-	 RMn/VBcyXN5YXaHbpKTR7FTcnb+6Swce6crl98fmYN88SO6xm0hxo/64Fx5seYO+HCCY+
-	 7IPQmM/QG36+rYYOCgzvn89r2ksEYfpxQK6PLpS+jvyd4srKJ8jIOXKbAvafAlbyevyMe
-	 nzAeIGji30o5Vh+Ju637EgAP1hmydN0SK/0zDHY/MiZ2w5APOpk8+WSmPCyKd7Dlpswtj
-	 1ftzFhBlizxdbXDmVuhYHuiLGWRR19kdkJ5Kn7eJADBu7iyYZ7bU6YGtSzxUrfrrfzQ==
+	bh=ea2LoXeSXdmN2RyDSyiFmQkCPec/utamPR3/dtP3xCM=;
+	b=YLubzS/Tx9K1/y8pvPWDVvxlb9V2gGgic8+6KHdYPUFBDNQzM94ZVkvMCifqlpH2Mzcj
+	 FVRQMCwq1+tQn9tnqrN1wbNuiIsNyX1k6KKsV6mmx5iwShytBhz9ZDWQSXBiAIKwUQq5P
+	 FVrb+8jp1xx6yZe2lRcTXB4CcmX6vvi6R7e/TulEcHl5APq+cKUkfQODB3+ylbxIn/wlu
+	 3WNYc5ViEpQ3nUuB/1/w85yg9OkkjDDTyHZgJwr7H9sv0q5FN33u+vgirh2WOiux7WcMb
+	 ons+o6keg9QhEz7kxzqaVv9S8GDewLN1R6hHDDjg3a4n39SZOspi8ysqYOFOTYB/PJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CRoOyljL;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="T9Qj/hpR";
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBE2606A337;
-	Wed,  2 Dec 2026 08:04:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBE2606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8EA9606A31A;
+	Wed,  2 Dec 2026 08:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8EA9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CRoOyljL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T9Qj/hpR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796198694; x=1827734694;
+  t=1796198692; x=1827734692;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=GIE3YtOBP29lFyC6Y+5znOL51frLRXt5kSMonXI54Ew=;
-  b=CRoOyljLipDMyI5GiA3HVrdo4G4VlEBLmOvBeF/cj75r+7+1JZq8ej0T
-   WwI4vsDBjfBxxMI4/1wfPxGs84MavF3oFALG0/RVcdxiB7xAaxjzSQKfQ
-   rwHHFEod2d1NoqEXYsyD/iR/6cSP6/6IMjpoT1L0qIbeVIYTBlqhqSILe
-   js93JJ5HmjmCy5nOf94hTy3qbJx8lJ2y/V+DMIRUjcfRG6mWgq+sHqDLi
-   +KdnbHaWKW+Tq/mHFYCI8z0FBq/+SrYpdDHoy837XX35GYv+B3EYMVqLd
-   cbt6ZmavYpKMNtDY9lyjFP3vrxTzWK9HJpJlzN/i/FaNwTr5z1rY/HaiE
+  bh=ea2LoXeSXdmN2RyDSyiFmQkCPec/utamPR3/dtP3xCM=;
+  b=T9Qj/hpRWq+AzVktWwJifKePClpzZM5Xx9Ihi+mS4NLhQJnL/oeNVadb
+   /tsI8k61oF/xazf6L2pv9XwaZUzRnuuxe6+6WMO247qYD9+5Ba8sBjgwx
+   i11vFMaMhqt3uPU0yfDLI5l5QyQ5WL72jpuFpCnlc+aQlTJYbfnrAb6q8
+   EuKGlXjq5aYoj327MGAsUcr2WDySg9wzrYYX0oLgbKLJ9Z+9nFX9Shkek
+   ZgWxpHPcTFD5EDlOd+d/dNbqLA2kDoo+WtvTQ7TbrivmOrbq3HgBeSS0Q
+   u2LbsTTASVJqhBpwmI/h5PU6AMahIhyrysBHkvCfvAYtFgg2iJu0Ow79e
    g==;
-X-CSE-ConnectionGUID: g/EpU2GIQiGNqsNklyTFgg==
-X-CSE-MsgGUID: ybcMx6F8RwOGMX8T6cR9eQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5211625"
+X-CSE-ConnectionGUID: lVizU5RyRKmurdgGRCSvKw==
+X-CSE-MsgGUID: WTXz9SDqRD+0rzJjjwzJEA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5211610"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5211625"
+   d="scan'208";a="5211610"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:04:43 -0800
-X-CSE-ConnectionGUID: hRHPf98wQh+N/Yas687NQA==
-X-CSE-MsgGUID: iIqfpK8HT8uc+xUO7itslQ==
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:04:42 -0800
+X-CSE-ConnectionGUID: KOF9zFFHQpe5xJyOSbyjBQ==
+X-CSE-MsgGUID: 1U/DmoJxTO6PYw3IJyjV+Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="15428629"
+   d="scan'208";a="15428623"
 Received: from sohilmeh.sc.intel.com ([172.25.103.65])
   by fmviesa013.fm.intel.com with ESMTP; 02 Dec 2026 00:04:42 -0800
 From: Sohil Mehta <sohil.mehta@intel.com>
@@ -89,9 +89,9 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	x86@kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH 3/4] KVM: VMX: Re-inject an ICEBP #DB as a privileged software exception
-Date: Wed,  2 Dec 2026 00:02:23 -0800
-Message-ID: <20261202080224.4165883-4-sohil.mehta@intel.com>
+Subject: [PATCH 1/4] KVM: x86: Track the event type of a queued exception
+Date: Wed,  2 Dec 2026 00:02:21 -0800
+Message-ID: <20261202080224.4165883-2-sohil.mehta@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202080224.4165883-1-sohil.mehta@intel.com>
 References: <20261202080224.4165883-1-sohil.mehta@intel.com>
@@ -106,128 +106,242 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ICEBP (INT1) generates a #DB with the event type of a privileged software
-exception. KVM always intercepts #DB on VMX, and handles the #DB of an
-ICEBP by skipping the instruction and injecting a hardware exception. A
-guest that delivers events through the IDT can't tell the difference.
+KVM derives the event type of an exception from its vector when it
+injects the exception. However, the vector can't tell an INT1 (ICEBP)
+from any other #DB. An INT1 raises a #DB that is a privileged software
+exception, while every other #DB is a hardware exception.
 
-However, L1 can. If the delivery of the #DB to L2 causes a VM-exit to
-L1, L1 finds a hardware exception in the IDT-vectoring information,
-without an instruction length, and L2's RIP already past the ICEBP.
-With FRED, which pushes the event type onto the stack, the guest itself
-will see a hardware exception too.
+Add the event type to the queued exception, so that KVM can inject an
+INT1 as what it is. Derive it from the vector, except in
+__vmx_complete_interrupts(), where VMX requeues an exception whose
+delivery was interrupted. Take the type from the IDT-vectoring
+information there.
 
-Re-inject the #DB as a privileged software exception instead, with the
-instruction length from the VM-exit, and let VM-entry advance RIP past
-the ICEBP. Keep clearing STI and MOV SS blocking, as skipping the
-instruction did.
+The event type isn't part of the vCPU events uAPI, so derive it from the
+vector when userspace sets an exception.
 
-If userspace saves the vCPU before the #DB is delivered, KVM doesn't
-report the #DB, as for INT3 and INTO, and the guest re-executes the
-ICEBP. RIP still points at it.
+No functional change intended.
 
-An ICEBP in enclave mode causes a VM-exit as a hardware exception, so
-it's unaffected. SVM is unchanged, as it can inject a privileged
-software exception only for FRED guests.
-
-Suggested-by: Andrew Cooper <andrew.cooper3@citrix.com>
-Reported-by: David Woodhouse <dwmw2@infradead.org>
-Closes: https://lore.kernel.org/all/7f93eb25874ddd13a1ad6e3c75785f11041c8b7f.camel@infradead.org/
 Signed-off-by: Sohil Mehta <sohil.mehta@intel.com>
 ---
- arch/x86/kvm/vmx/vmx.c | 36 +++++++++++++++++++++---------------
- arch/x86/kvm/x86.c     |  7 +++++++
- arch/x86/kvm/x86.h     |  2 ++
- 3 files changed, 30 insertions(+), 15 deletions(-)
+ arch/x86/include/asm/kvm_host.h |  2 ++
+ arch/x86/kvm/svm/svm.c          |  2 +-
+ arch/x86/kvm/vmx/vmx.c          |  4 +++-
+ arch/x86/kvm/x86.c              | 32 ++++++++++++++++++++++----------
+ arch/x86/kvm/x86.h              | 12 +++++++++++-
+ 5 files changed, 39 insertions(+), 13 deletions(-)
 
+diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
+index 3efef3415f8e..0b8d854f4a2f 100644
+--- a/arch/x86/include/asm/kvm_host.h
++++ b/arch/x86/include/asm/kvm_host.h
+@@ -687,6 +687,8 @@ struct kvm_queued_exception {
+ 	u32 error_code;
+ 	unsigned long payload;
+ 	bool has_payload;
++	/* Architectural EVENT_TYPE_* */
++	u8 event_type;
+ };
+ 
+ /*
+diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+index 721dc5e7e13a..bd775f02bd49 100644
+--- a/arch/x86/kvm/svm/svm.c
++++ b/arch/x86/kvm/svm/svm.c
+@@ -4502,7 +4502,7 @@ static void svm_complete_interrupts(struct kvm_vcpu *vcpu)
+ 
+ 		kvm_requeue_exception(vcpu, vector,
+ 				      exitintinfo & SVM_EXITINTINFO_VALID_ERR,
+-				      error_code);
++				      error_code, kvm_exception_event_type(vector));
+ 		break;
+ 	}
+ 	case SVM_EXITINTINFO_TYPE_INTR:
 diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-index fdc531a61fd3..72d16282b559 100644
+index 68fa251dda60..a6c0e8ccdfad 100644
 --- a/arch/x86/kvm/vmx/vmx.c
 +++ b/arch/x86/kvm/vmx/vmx.c
-@@ -1883,13 +1883,12 @@ void vmx_update_emulated_instruction(struct kvm_vcpu *vcpu)
- 	/*
- 	 * Per the SDM, MTF takes priority over debug-trap exceptions besides
- 	 * TSS T-bit traps and ICEBP (INT1).  KVM doesn't emulate T-bit traps
--	 * or ICEBP (in the emulator proper), and skipping of ICEBP after an
--	 * intercepted #DB deliberately avoids single-step #DB and MTF updates
--	 * as ICEBP is higher priority than both.  As instruction emulation is
--	 * completed at this point (i.e. KVM is at the instruction boundary),
--	 * any #DB exception pending delivery must be a debug-trap of lower
--	 * priority than MTF.  Record the pending MTF state to be delivered in
--	 * vmx_check_nested_events().
-+	 * or ICEBP (in the emulator proper), and doesn't skip an intercepted
-+	 * ICEBP either, so T-bit traps and ICEBP never get here.  As
-+	 * instruction emulation is completed at this point (i.e. KVM is at the
-+	 * instruction boundary), any #DB exception pending delivery must be a
-+	 * debug-trap of lower priority than MTF.  Record the pending MTF state
-+	 * to be delivered in vmx_check_nested_events().
- 	 */
- 	if (nested_cpu_has_mtf(vmcs12) &&
- 	    (!vcpu->arch.exception.pending ||
-@@ -5533,17 +5532,24 @@ static int handle_exception_nmi(struct kvm_vcpu *vcpu)
- 		if (!(vcpu->guest_debug &
- 		      (KVM_GUESTDBG_SINGLESTEP | KVM_GUESTDBG_USE_HW_BP))) {
- 			/*
--			 * If the #DB was due to ICEBP, a.k.a. INT1, skip the
--			 * instruction.  ICEBP generates a trap-like #DB, but
-+			 * ICEBP, a.k.a. INT1, generates a trap-like #DB, but
- 			 * despite its interception control being tied to #DB,
- 			 * is an instruction intercept, i.e. the VM-Exit occurs
--			 * on the ICEBP itself.  Use the inner "skip" helper to
--			 * avoid single-step #DB and MTF updates, as ICEBP is
--			 * higher priority.  Note, skipping ICEBP still clears
--			 * STI and MOVSS blocking.
-+			 * on the ICEBP itself. Re-inject the #DB as what it
-+			 * is, a privileged software exception, so that VM-Entry
-+			 * advances RIP past the ICEBP using its length. Clear
-+			 * STI and MOVSS blocking, as retiring the ICEBP would.
-+			 * Note, an ICEBP in enclave mode exits as a hardware
-+			 * exception, so it never gets here.
- 			 */
--			if (is_icebp(intr_info))
--				WARN_ON_ONCE(!skip_emulated_instruction(vcpu));
-+			if (is_icebp(intr_info)) {
-+				vcpu->arch.event_exit_inst_len =
-+					vmcs_read32(VM_EXIT_INSTRUCTION_LEN);
-+				vmx_set_interrupt_shadow(vcpu, 0);
-+				kvm_queue_exception_p_type(vcpu, DB_VECTOR, dr6,
-+							   EVENT_TYPE_PRIV_SWEXC);
-+				return 1;
-+			}
+@@ -7189,6 +7189,8 @@ static void __vmx_complete_interrupts(struct kvm_vcpu *vcpu,
+ 		vcpu->arch.event_exit_inst_len = vmcs_read32(instr_len_field);
+ 		fallthrough;
+ 	case INTR_TYPE_HARD_EXCEPTION: {
++		/* VMX's INTR_TYPE_* are the architectural EVENT_TYPE_* << 8. */
++		u8 event_type = type >> 8;
+ 		u32 error_code = 0;
  
- 			kvm_queue_exception_p(vcpu, DB_VECTOR, dr6);
- 			return 1;
+ 		if (idt_vectoring_info & VECTORING_INFO_DELIVER_CODE_MASK)
+@@ -7196,7 +7198,7 @@ static void __vmx_complete_interrupts(struct kvm_vcpu *vcpu,
+ 
+ 		kvm_requeue_exception(vcpu, vector,
+ 				      idt_vectoring_info & VECTORING_INFO_DELIVER_CODE_MASK,
+-				      error_code);
++				      error_code, event_type);
+ 		break;
+ 	}
+ 	case INTR_TYPE_SOFT_INTR:
 diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index b58518a777de..44d24f1b8109 100644
+index 2cd9ee316aad..c27813bde407 100644
 --- a/arch/x86/kvm/x86.c
 +++ b/arch/x86/kvm/x86.c
-@@ -549,6 +549,13 @@ void kvm_queue_exception_p(struct kvm_vcpu *vcpu, unsigned nr,
+@@ -454,7 +454,8 @@ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_deliver_exception_payload);
+ 
+ static void kvm_queue_exception_vmexit(struct kvm_vcpu *vcpu, unsigned int vector,
+ 				       bool has_error_code, u32 error_code,
+-				       bool has_payload, unsigned long payload)
++				       bool has_payload, unsigned long payload,
++				       u8 event_type)
+ {
+ 	struct kvm_queued_exception *ex = &vcpu->arch.exception_vmexit;
+ 
+@@ -467,11 +468,13 @@ static void kvm_queue_exception_vmexit(struct kvm_vcpu *vcpu, unsigned int vecto
+ 	ex->error_code = error_code;
+ 	ex->has_payload = has_payload;
+ 	ex->payload = payload;
++	ex->event_type = event_type;
+ }
+ 
+ static void kvm_multiple_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+ 				   bool has_error, u32 error_code,
+-				   bool has_payload, unsigned long payload)
++				   bool has_payload, unsigned long payload,
++				   u8 event_type)
+ {
+ 	u32 prev_nr;
+ 	int class1, class2;
+@@ -485,7 +488,7 @@ static void kvm_multiple_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+ 	if (is_guest_mode(vcpu) &&
+ 	    kvm_nested_call(is_exception_vmexit)(vcpu, nr, error_code)) {
+ 		kvm_queue_exception_vmexit(vcpu, nr, has_error, error_code,
+-					   has_payload, payload);
++					   has_payload, payload, event_type);
+ 		return;
+ 	}
+ 
+@@ -499,6 +502,7 @@ static void kvm_multiple_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+ 		vcpu->arch.exception.error_code = error_code;
+ 		vcpu->arch.exception.has_payload = has_payload;
+ 		vcpu->arch.exception.payload = payload;
++		vcpu->arch.exception.event_type = event_type;
+ 		return;
+ 	}
+ 
+@@ -531,7 +535,8 @@ static void kvm_multiple_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+ 
+ void kvm_queue_exception(struct kvm_vcpu *vcpu, unsigned nr)
+ {
+-	kvm_multiple_exception(vcpu, nr, false, 0, false, 0);
++	kvm_multiple_exception(vcpu, nr, false, 0, false, 0,
++			       kvm_exception_event_type(nr));
+ }
+ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_queue_exception);
+ 
+@@ -539,18 +544,20 @@ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_queue_exception);
+ void kvm_queue_exception_p(struct kvm_vcpu *vcpu, unsigned nr,
+ 			   unsigned long payload)
+ {
+-	kvm_multiple_exception(vcpu, nr, false, 0, true, payload);
++	kvm_multiple_exception(vcpu, nr, false, 0, true, payload,
++			       kvm_exception_event_type(nr));
  }
  EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_queue_exception_p);
  
-+void kvm_queue_exception_p_type(struct kvm_vcpu *vcpu, unsigned int nr,
-+				unsigned long payload, u8 event_type)
-+{
-+	kvm_multiple_exception(vcpu, nr, false, 0, true, payload, event_type);
-+}
-+EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_queue_exception_p_type);
-+
  static void kvm_queue_exception_e_p(struct kvm_vcpu *vcpu, unsigned nr,
  				    u32 error_code, unsigned long payload)
  {
+-	kvm_multiple_exception(vcpu, nr, true, error_code, true, payload);
++	kvm_multiple_exception(vcpu, nr, true, error_code, true, payload,
++			       kvm_exception_event_type(nr));
+ }
+ 
+ void kvm_requeue_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+-			   bool has_error_code, u32 error_code)
++			   bool has_error_code, u32 error_code, u8 event_type)
+ {
+ 
+ 	/*
+@@ -575,6 +582,7 @@ void kvm_requeue_exception(struct kvm_vcpu *vcpu, unsigned int nr,
+ 	vcpu->arch.exception.error_code = error_code;
+ 	vcpu->arch.exception.has_payload = false;
+ 	vcpu->arch.exception.payload = 0;
++	vcpu->arch.exception.event_type = event_type;
+ }
+ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_requeue_exception);
+ 
+@@ -601,7 +609,8 @@ void kvm_inject_page_fault(struct kvm_vcpu *vcpu, struct x86_exception *fault,
+ 	if (is_guest_mode(vcpu) && fault->async_page_fault)
+ 		kvm_queue_exception_vmexit(vcpu, PF_VECTOR,
+ 					   true, fault->error_code,
+-					   true, fault->address);
++					   true, fault->address,
++					   kvm_exception_event_type(PF_VECTOR));
+ 	else
+ 		kvm_queue_exception_e_p(vcpu, PF_VECTOR, fault->error_code,
+ 					fault->address);
+@@ -639,7 +648,8 @@ void kvm_inject_nmi(struct kvm_vcpu *vcpu)
+ 
+ void kvm_queue_exception_e(struct kvm_vcpu *vcpu, unsigned nr, u32 error_code)
+ {
+-	kvm_multiple_exception(vcpu, nr, true, error_code, false, 0);
++	kvm_multiple_exception(vcpu, nr, true, error_code, false, 0,
++			       kvm_exception_event_type(nr));
+ }
+ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_queue_exception_e);
+ 
+@@ -3100,6 +3110,7 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
+ 	vcpu->arch.exception.error_code = events->exception.error_code;
+ 	vcpu->arch.exception.has_payload = events->exception_has_payload;
+ 	vcpu->arch.exception.payload = events->exception_payload;
++	vcpu->arch.exception.event_type = kvm_exception_event_type(events->exception.nr);
+ 
+ 	vcpu->arch.interrupt.injected = events->interrupt.injected;
+ 	vcpu->arch.interrupt.nr = events->interrupt.nr;
+@@ -9006,7 +9017,8 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 	    kvm_nested_call(is_exception_vmexit)(vcpu, ex->vector, ex->error_code)) {
+ 		kvm_queue_exception_vmexit(vcpu, ex->vector,
+ 					   ex->has_error_code, ex->error_code,
+-					   ex->has_payload, ex->payload);
++					   ex->has_payload, ex->payload,
++					   ex->event_type);
+ 		ex->injected = false;
+ 		ex->pending = false;
+ 	}
 diff --git a/arch/x86/kvm/x86.h b/arch/x86/kvm/x86.h
-index 00218af728d4..91941f12b835 100644
+index 43850b524774..00218af728d4 100644
 --- a/arch/x86/kvm/x86.h
 +++ b/arch/x86/kvm/x86.h
-@@ -515,6 +515,8 @@ int kvm_complete_insn_gp(struct kvm_vcpu *vcpu, int err);
- void kvm_queue_exception(struct kvm_vcpu *vcpu, unsigned nr);
+@@ -6,6 +6,7 @@
+ #include <asm/fpu/xstate.h>
+ #include <asm/mce.h>
+ #include <asm/pvclock.h>
++#include <asm/trapnr.h>
+ #include "msrs.h"
+ #include "mmu.h"
+ #include "regs.h"
+@@ -185,6 +186,15 @@ static inline bool kvm_exception_is_soft(unsigned int nr)
+ 	return (nr == BP_VECTOR) || (nr == OF_VECTOR);
+ }
+ 
++/*
++ * The vector can't identify the #DB of an INT1, a privileged software
++ * exception, so that one has to be queued with its event type explicitly.
++ */
++static inline u8 kvm_exception_event_type(unsigned int nr)
++{
++	return kvm_exception_is_soft(nr) ? EVENT_TYPE_SWEXC : EVENT_TYPE_HWEXC;
++}
++
+ static inline bool x86_exception_has_error_code(unsigned int vector)
+ {
+ 	static u32 exception_has_error_code = BIT(DF_VECTOR) | BIT(TS_VECTOR) |
+@@ -506,7 +516,7 @@ void kvm_queue_exception(struct kvm_vcpu *vcpu, unsigned nr);
  void kvm_queue_exception_e(struct kvm_vcpu *vcpu, unsigned nr, u32 error_code);
  void kvm_queue_exception_p(struct kvm_vcpu *vcpu, unsigned nr, unsigned long payload);
-+void kvm_queue_exception_p_type(struct kvm_vcpu *vcpu, unsigned int nr,
-+				unsigned long payload, u8 event_type);
  void kvm_requeue_exception(struct kvm_vcpu *vcpu, unsigned int nr,
- 			   bool has_error_code, u32 error_code, u8 event_type);
+-			   bool has_error_code, u32 error_code);
++			   bool has_error_code, u32 error_code, u8 event_type);
  void kvm_inject_page_fault(struct kvm_vcpu *vcpu, struct x86_exception *fault,
+ 			   bool from_hardware);
+ void __kvm_inject_emulated_page_fault(struct kvm_vcpu *vcpu,
 -- 
 2.43.0
 
