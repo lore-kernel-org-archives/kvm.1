@@ -1,91 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204451;
-	b=wImSpXmxcdmJkVfIjAAdiARsAz2mnMF767cRG8BIhoXUJXz5HD7xjW1i2343viyvSQhD
-	 apMPOx0z4nSuwmLLGNq/WnIPAeaOcUtsqnMeQ2NjEw4rbegFjEQ9/ts7eO1DK3VgZPR5I
-	 +6TZPGi5JkhjM1PgQLsrvJRYNqjMIvEz8gfImeIjYAlx/q1k9wFv5clCjgDac6c0wbWZ/
-	 VaSTVbivzfI1jaxUMEyxIObqNvb+DYLpGD2E0iF534iNvGtDTNeAw9MJ850GGjFJimWk9
-	 xpDEwczIzO+bafSDog+UtBKb7ggAVm1maQgVm5aVbAboyd6pa5/tcEHg06DYVOxj+iQ==
+	t=1796204568;
+	b=NNKBHGFE3mI0oEWDIcweTUXdu1LjUjz/a2zhR1JGfQtn7HjAd1nBXPgEaTUqjOSNZen1
+	 +1Msv+GYNJkBX4jVQDN+JlUPdxP4t/+WzMVEiFzv8Mc0f2SvgakDnRNWWFS5RKv3UMi9D
+	 0Y1og9kwwGGYW//KpmKlsBi6kseG8SNdDxXglv+XKEVvzFoxQe4HlkGaglrvkAYJ49+zJ
+	 XsaPKAGZHXhrNKfdrqNb9FKiriam+2Vcqxli0s/xNMTlLyWqgxdS3QWPAWvgzaztMn+Cr
+	 zuzF5mq6ZrhP+hWQVzBXPwU/+U7Xy7sd7RtYHltTu0T6OwZg4hl+xdzrzibpWkircKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204451;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hFKtklvO3gMEr2387brhn4HEprR5wTO3Dp/nHIKwPMg=;
-	b=uZuSFzeEpO7hciT1Yg0fqzDwu1P3CjQRunQ7ll23oxeSkVHyULSQNstwBajwkF3nkCBr
-	 oQXnBynepuEXsNXbtV3T9xxCG83bwqzXSNrESWhJNKJrZHmXZw5gwgOdlImoJdg0qIBUt
-	 CBrR6M8K8GdunvXN74Qtw+KmFzHlbw86265Ix1KL2zsElTXJu2YXyXv14mzLbIMaU0hhO
-	 kAa84ikrQrd4sFG9OXa/7OxckPpKjMuid4E52Y51y13KUJ4vt3PLfSRrGQ+ANIEB4gske
-	 gwFJ4T7WWmXPRc4u18L2+jx5Y+yvRjRhiuKl7sqxDdZXZ+neg5/mzRAzgYnkX/tWZyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204568;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=XXTgJBWRslkSVH3Dx8EKprSNEilSB9g7KXKSC36JpKI=;
+	b=iQt4L+49ej+Guz51pIdkBWzS0DP2DvEeAUeexhGLwDuvwYo/KLf3MbwvFE+hFDUyRwLn
+	 kC17/qJifpCles+DfWHrMyj7HvTTWwGjyrfs34QElrongOSxJWv+SizNMNCSaw2s40oNa
+	 I+Zh4vut5ah4L8zoJ6I/JFLTEtxW4JZN8Tww/c/9wwhpdib82ktu7VvAXIhfmkQvcFomk
+	 mZCnF2apx7eubytGf2ZvpX48znykWLyBnm7Y0+USpNv5GrS9WbWyz2Bv1N9oNBNTNR89a
+	 nlE8O4WK3FNBLYetuLwL1CVD4qIoQvYVHIx/gCzi2a2ammQzua1xTPfdG85SEsX+inw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bzqrOtD+;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E053606A323
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 09:40:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E053606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+YVdEZR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 826EE606A31A;
+	Wed,  2 Dec 2026 09:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bzqrOtD+
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9D2AB1570;
-	Wed,  2 Dec 2026 01:40:46 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D1DF13F7D8;
-	Wed,  2 Dec 2026 01:40:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796204449; bh=Z4uRti8b1aMM9xBK8RW6995u+jJnEuxwQCc83rXR8EU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bzqrOtD+wvn0TiuIm4PGl4wpHj373Pz5/WyebrvFjofymGEb5D53o+s5z7ZxbCwrf
-	 j/JEe/afVJgmp7xV5gSmevFz3GqazxNOxHhw3Bazjai1XkEZY47yrr27EvaFKrpK7u
-	 Yt/XYszmTU30Ay5+hXwPkvM0J+wWtXZ6DoVa12tU=
-Date: Wed, 2 Dec 2026 09:40:40 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, Yeoreum Yun <yeoreum.yun@arm.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org,
-	kvm@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>
-Subject: Re: [PATCH v4 01/20] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
-Message-ID: <aw_nmLwQQlnuKVWr@e129823.arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
- <20261201-dummy_ptxp3-v4-1-9dec1da6a49a@arm.com>
- <sashiko-outbox-243885@kernel.org>
- <fb2de06f-67d5-44c3-8a6c-c9af571765c3@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+YVdEZR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63CF11F000C1;
+	Wed,  2 Dec 2026 09:42:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796204567;
+	bh=XXTgJBWRslkSVH3Dx8EKprSNEilSB9g7KXKSC36JpKI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=T+YVdEZRUCYqq0dq3AuJUbj9PfGkcIqnsFAQeYx7tqQKHE330ITbX3IVhJNRTZeze
+	 sNKLT3j+KjlYW/1/K5AWWMskCFTBDbpEXQYIMn4NZBXkQCEZx2OeLlDSy+6/TiD6zV
+	 FNHTuuv3NutIzt5fQ/INyoga86cg9A4G7zWe+k/Vli7gNOyi05ZoEfwlji5O5liK90
+	 XcMwe6TogH+7DnE2k0L9p0LTTmocYg/2D0kRXw1rSHsBwRs6nm9Fd4aYaRg+O8nnSA
+	 1+YVn7JJYeDqNj2m+3GPJv6CEtTwWpAgPpd4orFy1BEfkgAHHfbGOCT5SpPD3S7jub
+	 zGIe3+tsnRETQ==
+Message-ID: <sashiko-outbox-245340@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 5/5] vfio/pci: Refuse ioeventfds and dma-buf exports
+ over excluded ranges
+Reply-To: sashiko-reviews@lists.linux.dev
+To: mhonap@nvidia.com
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, dri-devel@lists.freedesktop.org, linux-cxl@vger.kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261202093250.1683744-6-mhonap@nvidia.com>
+References: <20261202093250.1683744-1-mhonap@nvidia.com>
+ <20261202093250.1683744-6-mhonap@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 09:42:47 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -94,27 +61,56 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fb2de06f-67d5-44c3-8a6c-c9af571765c3@kernel.org>
 
-On Tue, Dec 01, 2026 at 06:51:33PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/1/26 18:49, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [Low] mm/pgtable: malformed Fixes trailer and invalid SHA in commit
-> >   message
-> 
-> Yes, that needs a fixup.
-> 
-> > - [Low] mm/pgtable: commit subject names pgd instead of pmd in
-> >   offset_lockless list
-> 
-> That as well, I fixed that up on the patches I picked earlier.
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [Critical] vfio/pci: missing alignment check in vfio_pci_ioeventfd()
+  [1]
+--
 
-Sorry for typo for last hash. and thanks.
+commit a0e0e83a63bca771356893cca68d9c824c8b8bc6
+Author: Manish Honap <mhonap@nvidia.com>
 
--- 
-Sincerely,
-Yeoreum Yun
+vfio/pci: Refuse ioeventfds and dma-buf exports over excluded ranges
+
+This commit rejects ioeventfds that overlap write-excluded BAR ranges and
+dma-buf exports that overlap mmap-excluded BAR ranges.
+
+> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci=
+_rdwr.c
+> index 04aed725325c4..e620798f90078 100644
+> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
+> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
+> @@ -475,10 +475,8 @@ int vfio_pci_ioeventfd(struct vfio_pci_core_device *=
+vdev, loff_t offset,
+>  	if (pos + count > pci_resource_len(pdev, bar))
+>  		return -EINVAL;
+> =20
+> -	/* Disallow ioeventfds working around MSI-X table writes */
+> -	if (bar =3D=3D vdev->msix_bar &&
+> -	    !(pos + count <=3D vdev->msix_offset ||
+> -	      pos >=3D vdev->msix_offset + vdev->msix_size))
+> +	if (vfio_pci_bar_range_excluded(vdev, bar, pos, count,
+> +					VFIO_PCI_EXCLUDE_WRITE))
+>  		return -EINVAL;
+> =20
+>  	io =3D vfio_pci_core_get_iomap(vdev, bar);
+
+[Severity: Critical]
+This problem wasn't introduced by this patch, but should
+vfio_pci_ioeventfd() reject an offset where pos is not naturally aligned
+to count [1]?
+
+Without an alignment check (such as !IS_ALIGNED(pos, count)), userspace
+can register an ioeventfd at an unaligned BAR offset.  When the eventfd
+fires, vfio_pci_ioeventfd_do_write() passes the unaligned io + pos address
+to vfio_pci_core_iowriteN(), which triggers an unhandled alignment fault
+on device memory on architectures with strict MMIO alignment such as
+arm64.
+
+[1] https://sashiko.dev/#/bug/linux-37b4aa33-2a11-48a3-939f-b70ba1577441
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202093250.1683=
+744-1-mhonap@nvidia.com?part=3D5
