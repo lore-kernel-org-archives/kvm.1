@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318448;
-	b=nb+orK1WHJe5c4FzdFfOw3AmhQVmf4nJYprvczuwOdTcPiAj9XJHdY30+or7Ndaedcqd
-	 gkWsZgv0LTrnakPerpHwfLCCIV0DZMleCqLdQNnJItttUh8mpPPWV5jiT/K9RTs8miLr/
-	 WPV6HClfme55ZStN0Guj+tRqEK7utJxZdkVa6Z7ad42Onb8bn8RcuYKV5guJVxfp3BiZF
-	 NkCMQWcabBW0yaXKWtOI8X7SZsgQSmixVxMWxY18Y/ojp24amr2wTyFxFxG5d7FadQ9eZ
-	 3U3hh/UPV5iM2S5s4gcGkGZsuyPcMV6x2X+P6tKh/Lw7jF+1ceEmZGMVbUESSFnTEKw==
+	t=1796318677;
+	b=YzYa8JV8l9YR69aUZ4NBpf4NxYdamICj0mqjhhKOQMy/7xQjqdH9Vm1IOOl9zoB2zLHy
+	 ZRatOsOHRWuMeMoHV3vGqpG4c7sij/qCE9nWYeh9dky/Im9MN3oe9l8qc9ybjlVfItZAx
+	 wcJPkerBfJpyEjtr8oMu524umMqDTUGFY8G6uTuMpmDw+DIAAMg5j3gkSCcbJccucbfGh
+	 gtU8+O1rr8VRLlC2uoFwv5XeDwG2KJDjr84x0O48P376wkhtY+OUyhly0RWg9ZkQN5W94
+	 W1hvza7zcFX7b8JPRAHLUj/NFOPYWRO+TEUvvcFLvpfPk7iNGe+CKs4Hqn/+lB75Ufg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318448;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9ufs7X4wznslb5/LUe8wkyYqG7yj3a/5Mn+Wr1UIANA=;
-	b=cnc96zYEsB966tqa99XRyxG4MfSw/FP3j+rK2iCDw+/JJAeMrmVixoDVI/dVpQrRy56T
-	 /zZNWvpqcvKhqPS48iW0YEsJnBYfsv2H0jm5IK9oGrKPe8nOiLybi+BvjLJSLsv5H03FO
-	 fSpmgmbkvE30loKJbGgbZgnDnbffoSUpsmUST6fqPYpA/cmz6mZH4Ckpb7yqvML4mMnrZ
-	 W6VQhjPyS2+ttAog9f99cRYUtxtx2sqQEGTenDi6CVQI/e19SB2XYq+fXJ0N/ApALqAjG
-	 k+edNHMLV7yZRNN7H0iqTUm+Qce8NO0pDoVuW1J1HwD3KEyG33CtuuyMnCkOD/nYg5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318677;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=JyD/OAVsnYfKV6W/GmflRRdpm9APmWzshOaq2YBAr0E=;
+	b=QRx6rrGzNPI1jiGLq0oD451KkfSimI3XNmGcxbPlEPQQGHyiokM7Pdo4I4maaPAxvUWT
+	 eAKr1wCC3RHw1ekb/37jVaIqjzGZ14l7phvCTnIQmEoDcJoVu32wGU1936/xhLk67o32s
+	 uyOR+4eBFu+MdlbnMOX421x7qW2UDI39MiQIn/Vo+VZgWVbxpYIM78z+Uxx0nb+jhLm/p
+	 xwbhDo10p5cJZTkP+gdVSjodm1RVp93QeUaMQLtY6juHIEcJ6XbaqwgtR97DDxjzKI1PQ
+	 E+8WCPkeBzr9WOmePgkpGDBRlf1r5UWUjKntkzipumsDwTmguyuneY4hYDSrE8oW4pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+g3bJTS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZ19dKFn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA0B606A322;
-	Thu,  3 Dec 2026 17:20:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC8C606A322;
+	Thu,  3 Dec 2026 17:24:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+g3bJTS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 053031F00898;
-	Thu,  3 Dec 2026 17:20:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZ19dKFn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 009B41F00893;
+	Thu,  3 Dec 2026 17:24:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796318447;
-	bh=9ufs7X4wznslb5/LUe8wkyYqG7yj3a/5Mn+Wr1UIANA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Q+g3bJTSVXcIwuvn1DE4F+IvWLtrAf/edR8eyQsvzF+kJjkOPmv8rJ62K5S+3AEZ0
-	 te2cBgfW80DjBpeasdVGVTCDoqfwux/dhF5G77YYXpc6151zTS/PCw8NvGBmLQuqQg
-	 qAv9RxXVmfV9JQ8I/SXuHIi7Y/yEW2Q6CDyVEAnEcQ68/lR7OHnVsaxe6VcOHVFjRQ
-	 KP2ekw/IO0eHNdL60v928CWsdew9gJklzndUhkMlJfQTftVmLmlZuEb2Ki41vW59k9
-	 omx1Th5IXhfm4UKkAGjwK92SmElT5WMiblMfCZ4UhRtNut+eFudGaFak8QcX+MuzHU
-	 2/moeYCDFov3Q==
-Message-ID: <172cc928-9758-43b4-b6ba-a577fee991cf@kernel.org>
-Date: Thu, 3 Dec 2026 18:20:34 +0100
+	s=k20260515; t=1796318677;
+	bh=JyD/OAVsnYfKV6W/GmflRRdpm9APmWzshOaq2YBAr0E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iZ19dKFnnRcrPS0NALu8Y70qJxuouQ5cGXiA/YfP3SY4GgFvQhMGP8TcB1ocf/ISy
+	 y34J7Hjq+5Oa0wIwRZdaSzQCvQEgcv3a7rrD0jve1fvcPY/GcxuoITQJBYjpXoMqJB
+	 byjJyeTI6i4H7sszU6fmNnShdZBS9nea4JxPXZ+SNBU9+abV4QlLLxeUe4k3Tkpvjy
+	 mb++zNLLmMkOGaKfHMD29YJK5g3M0ybHj8qwUK8XBxpaE0xwvfWtG7B82lSuIwcsST
+	 TAkYeyzntjgcgcQzOhOs1AFaKzYFhXu7yAXJ2byhM58a2+cnm3gJQBiVqTANver9hI
+	 tuIxKwNzHrJHg==
+Message-ID: <sashiko-outbox-248255@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 03/12] KVM: s390: Small miscellaneous CMMA fixes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Claudio Imbrenda" <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261203161527.188235-4-imbrenda@linux.ibm.com>
+References: <20261203161527.188235-1-imbrenda@linux.ibm.com>
+ <20261203161527.188235-4-imbrenda@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 17:24:36 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -50,117 +61,105 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct map
- 1G page support
-To: Dave Hansen <dave.hansen@intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: sashiko-reviews@lists.linux.dev, Russell King <linux@armlinux.org.uk>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Jonas Bonn <jonas@southpole.se>,
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org, kvm@vger.kernel.org,
- Sohil Mehta <sohil.mehta@intel.com>
-References: <sashiko-outbox-243896@kernel.org>
- <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
- <aw9DMRzXjaJmTGQQ@e129823.arm.com>
- <36d2dc8f-0bba-40e3-9d69-d0d3feb9e77e@intel.com>
- <axB5fhoV2W9lZmZy@e129823.arm.com>
- <23c24c39-0fc9-4d56-a762-29fe3421552f@intel.com>
- <axCX__5GSm1nGo5t@e129823.arm.com>
- <737e6641-12fa-41b8-a87a-e64032483ced@intel.com>
- <9854d654-b076-4627-81f0-1c594f140a4c@kernel.org>
- <e571530b-afe0-4706-b94c-ca9e64c70c74@kernel.org>
- <axEzokrHgG-UP5Qi@e129823.arm.com>
- <97de3320-c9ef-4658-a358-d330ee6909d7@intel.com>
- <58e73673-d5f8-4eec-ac5a-3b8f0b562073@kernel.org>
- <7dd16b92-612e-4d90-a705-f2b5e918845c@kernel.org>
- <265c6949-2427-496c-837b-b472ccc093c7@intel.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <265c6949-2427-496c-837b-b472ccc093c7@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-On 12/3/26 18:18, Dave Hansen wrote:
-> On 12/3/26 09:07, David Hildenbrand (Arm) wrote:
->> To be precise, it did trigger on CPUs without support for 1G pages. Now it would
->> trigger for:
->>
->> * nogbpages,
->> * debug_pagealloc=on
->> * CONFIG_X86_DIRECT_GBPAGES=n
->>
->> Your call as an x86 maintainer whether that's acceptable 🙂
-> 
-> This is 100% totally acceptable to me. I fully understand the tradeoffs.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] KVM: s390: unconditional set_bit() in handle_essa() bounces
+  gmap cacheline
+- [Low] KVM: s390: duplicate set_bit() and misleading comment in
+  handle_essa()
+- [Low] KVM: s390: commit message lacks rationale and omits Fixes tag
+  190df4a212a7
+--
 
-Cool, so we'll just move forward with this patch here as is :)
+commit cd4e277c7fd2a4a1a6aeb296049a2aed0451995b
+Author: Claudio Imbrenda <imbrenda@linux.ibm.com>
 
--- 
-Cheers,
+> KVM: s390: Small miscellaneous CMMA fixes
+>
+> Set the CMMA flag also when the first ESSA instruction was performed in
+> migration mode.
+>
+> Set the CMMA flag in kvm_s390_set_cmma_bits() before starting to set
+> the CMMA values, instead of afterwards.
+>
+> Fix the stale comments in handle_essa().
+>
+> Fence UCONTROL VMs from using the KVM_S390_SET_CMMA_BITS ioctl,
+> returning -EINVAL.
+>
+> Fixes: e38c884df921 ("KVM: s390: Switch to new gmap")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
 
-David
+[Severity: Low]
+The commit message describes what each change does, but not why (for
+example, why missing GMAP_FLAG_USES_CMM in migration mode breaks
+kvm_s390_get_cmma_bits(), or why UCONTROL VMs must now be fenced from
+KVM_S390_SET_CMMA_BITS).
+
+Also, failing to mark CMMA as used in the migration-mode branch of
+handle_essa() was introduced in 190df4a212a7 ("KVM: s390: CMMA
+tracking, ESSA emulation, migration mode"), not e38c884df921 ("KVM:
+s390: Switch to new gmap").  Omitting 190df4a212a7 prevents stable
+backporting to kernels prior to e38c884df921.
+
+> diff --git a/arch/s390/kvm/s390/priv.c b/arch/s390/kvm/s390/priv.c
+> index f22612a127c96..4b590c09240cf 100644
+> --- a/arch/s390/kvm/s390/priv.c
+> +++ b/arch/s390/kvm/s390/priv.c
+> @@ -1243,19 +1243,15 @@ static int handle_essa(struct kvm_vcpu *vcpu)
+>  	if (!READ_ONCE(vcpu->kvm->arch.migration_mode)) {
+>  		/*
+>  		 * CMMA is enabled in the KVM settings, but is disabled in
+> -		 * the SIE block and in the mm_context, and we are not doing
+> -		 * a migration. Enable CMMA in the mm_context.
+> -		 * Since we need to take a write lock to write to the context
+> -		 * to avoid races with storage keys handling, we check if the
+> -		 * value really needs to be written to; if the value is
+> -		 * already correct, we do nothing and avoid the lock.
+> +		 * the SIE block and in the gmap, and we are not doing a
+> +		 * migration. Enable CMMA in the gmap.
+>  		 */
+>  		set_bit(GMAP_FLAG_USES_CMM, &vcpu->arch.gmap->flags);
+
+[Severity: Low]
+Both branches of the migration_mode check now start with
+set_bit(GMAP_FLAG_USES_CMM, &vcpu->arch.gmap->flags); could this be
+hoisted above the if?
+
+The updated comment here also implies CMMA is only enabled in the gmap
+outside migration mode, which contradicts the else branch below.
+
+[ ... ]
+
+> @@ -1264,6 +1260,8 @@ static int handle_essa(struct kvm_vcpu *vcpu)
+>  		/* Retry the ESSA instruction */
+>  		kvm_s390_retry_instr(vcpu);
+>  	} else {
+> +		set_bit(GMAP_FLAG_USES_CMM, &vcpu->arch.gmap->flags);
+> +
+>  		scoped_guard(mutex, &vcpu->kvm->slots_arch_lock)
+>  			scoped_guard(read_lock, &vcpu->kvm->mmu_lock)
+>  				i =3D __do_essa(vcpu, orc);
+
+[Severity: Medium]
+Can this unconditional set_bit() bounce the struct gmap cacheline
+across vCPUs during live migration?
+
+In migration mode, ECB2_CMMA is cleared so every guest ESSA instruction
+enters this else branch.  On s390, set_bit() unconditionally executes
+an atomic laog, taking exclusive ownership of the struct gmap cacheline
+even when GMAP_FLAG_USES_CMM is already set.
+
+Because struct gmap fits in a single 256-byte cacheline, this
+invalidates it for other vCPUs reading gmap->flags on every SIE entry
+(vcpu_pre_run() -> kvm_is_ucontrol()).
+
+Guarding the write with if (!uses_cmm(vcpu->arch.gmap)), as
+_gmap_enable_skeys() does with uses_skeys(), would keep the cacheline
+shared after the first ESSA.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203161527.1882=
+35-1-imbrenda@linux.ibm.com?part=3D3
