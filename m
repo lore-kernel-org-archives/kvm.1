@@ -1,108 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307156;
-	b=36/c8mfXhDu8f0dseLMj8yerBSVEGMZOUPV022KdTryisc9NdIvmz/jexIRtWcdwvlUQ
-	 MqdX8pRn6ME3tqas/33L0AS2iE/36zzXeCdOs9jITVcQAZFctOheOQ5XZH59PZ6LaOKXZ
-	 212NG60omHYPM0RilLQOBgwFU5ekp03CUiaW0BZ8komvGoxerM4+FAfDALqUwnEEqCjLq
-	 ztTR/xBqtI4C0vjN2hrK/JFyit3opG8g/2iugHjr90Z/MFhYLxx+xxArm/qnCfpOh171J
-	 cKWZfTbTeVQAMlayxuz8MNj2nDSb/oqtnMRySD+oxqrFHScPgtt8VqoDzEtyJMMUxMQ==
+	t=1796307784;
+	b=qXE8p4M741iahTSy4FKr2D+Fx+Y3kQ1j2DfoZzLJ6Jx9+ESsZfT1+THC6At01thaPzXq
+	 RdQV0Hz20AltvkDlBK5ogmQMLD0fqtr7pifjoe5iZmV/C+/f5GieIIO+DHntVpli+9D90
+	 VFWt0lN52x4WHtif0NS5A017OpN+5VJI7quQYIKGf7YF651zXXfTnmBlUSbEu7ApYEPtI
+	 r1A3y3jNdWikJHoSRwSZqx4/YrawJWLVOSQWOYZRUlunAjuSvMYVgjma/cXLUlauNyusX
+	 rsq3o7m2rWqZV5GU493QrrxJAQNZ4RRiwCHOoby9rIuh65+UrF5REZdeptWisLSPrqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307156;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=N+tIWqgtXfpzdTZ+fmLiADU5LYkq6uKctpA8Dz4r7Ko=;
-	b=iwvhWnpv8YW5EF5NtF/x7tw7SoitQN6jUByYhylP67ZoqkDc/hmDeALjHCbVLatlDCg7
-	 GzIDwkVH+e4NXf8orZnACrjQ1zbA9WiKkhma6/Cj+kNj/dNqw8CZk2hsdovYJCOuEQpEE
-	 q65Y1G6A4rtJDhzK9XnmEDgDm4I9g6LNR1rrUEBNfByPsqoNS3rxPN29WlQScnkQn6Sr1
-	 tq0AXPX00IuNRLHM7nmIsWEwYG7wgDgL2qRLqs61eEs8BRknCeokTqeOcFFEyFKssJLFj
-	 wkxhtQDRfRg3sMe5lXmRoEdcnDws83HI/lVbjERo64Y4lsuJYSKgxjd63BcOPJg4y5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307784;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1D5cpPxWjEtXJR6KoFQqJhlpn6v7oHoK6g18yWMQfcs=;
+	b=m+J7MqyjA+4ufdZEgjg6M321qp1H9ROoMP1AqKeZbAsnT/9WvO58j/vOu7I7AIfP+QwM
+	 t9axXqIF4RRA5ObG351AetOnDmWIqlTBvwdVEfQHTFtiajEXzY81olfch0TnR26wD3OCs
+	 +tufdhCsHpHRVOhQyuUVfikbBOsn5SDpiE7AiZ53yT32Rkv/IvZ9cOV/SZMZomvnDDiuT
+	 K3/kOGG6Udnd13oIM0wcKzpIbHp/YkCt/VBQjfgAwKmOWlj7TVgLVJO9v3lrdSOqDsR6T
+	 h89SBeIzP+2kGVyQZoe60a4Jkc7uEMN5Oii7KvBoJ4pFuijaNm9x7pRHnEQSIZSC/zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ZbMtvNcu;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nXYOb2YK;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025F1606A32F
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 14:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 025F1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A56F606A681;
+	Thu,  3 Dec 2026 14:23:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A56F606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ZbMtvNcu
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so14568268a12.0
-        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 06:12:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nXYOb2YK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796307153; x=1796911953; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=N+tIWqgtXfpzdTZ+fmLiADU5LYkq6uKctpA8Dz4r7Ko=;
-        b=ZbMtvNcuzqg+pBWWvrc+Kx6CsMY42C08D0Do1PMe1VvBny/A92mtQgEbRdcUNkDmmk
-         vECa9cqxt78HKbfWe8gZ8uTx2g8Uh/qJOfrJ8fA7mi7ZJx/44Ek4qMZfWLr90H6JEySq
-         ZU2GVkgZx/M26AxGw7NHY+kESRqw7uSIS1LxwzPv54xh8cBdXVteDtiqhrGMVNIDbuH8
-         zsKa4yobtGTdRz3prho8Prz5EXPCNL8KEtDgkyW935qQlRGs3kbpkyDjUhHrXOvZfl7X
-         vAKQBnYI1KI9BFnBqFP/jdjecxPPPHIZGUwsVV4oXf2D3ImpzDHcdCwiUxqKsglVr4AV
-         ESIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796307153; x=1796911953;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N+tIWqgtXfpzdTZ+fmLiADU5LYkq6uKctpA8Dz4r7Ko=;
-        b=Js3z+Q21tP0Sd1HHiH+6Ap1ELMiEJR2sIzU3U3KXHGYOzb99+pZRGFuKE8l71Wf4rQ
-         XH/ShKA1TU/KSTw2xVuMDnAEw3n72E7yFGW46aqCHZ2udAVGAen4CUDqg7P/4xgF/DBl
-         Mtfp6P2gOWYLbyJNLJGWAfct1YEE+P41cz0zfqUke4HvFi8xsMtOl5pzx8lFpWAM4aMX
-         DpZNedM63QgAtqBxOVuwaEDPAIQH5gMDEsE4yNs+cPxh8gK8lV8UsvqjXFf39PEIaZnn
-         9XdQV5FMwxBMEpn8nrVm4ykzymklsh6FNU68CpwvoGBZs653eKNbp2d5c0Q9ROjvrBlO
-         l42A==
-X-Forwarded-Encrypted: i=1; AL+hErH9VzVo3pUIYMJ4z0IEpvOeBdDJLwihftcc/B3nTuXo8/SiIeNLWB6cRCO44yR5vzL6C4Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NoKXCFwjxVk2JeelUXmXWDFGfV/B6PQV8Fq+SuTZVSl06RNf+
-	84XizdqNTd040OzKM0/tuhd+5M7TMJ83zbhg00Fncm8CitEsoqr0U4FI1Ux9wYxgE4o=
-X-Gm-Gg: AZFdTZf1CB8nsq9rbF3NE9sbvEYI18YKI8xLFopoBDvydO8JQJzbjdRCoxH1yzHvY71
-	B2XWa45A1GWyiq2Y73dw1jgWM7r0ZzK3HRZKEGGKZQjiDlQsvH2ItXe8qHKYtD7kg7FBFpM54Hj
-	BJ3Z4xI4365hVyLmnunys9pEC4HiQlOL4ESEgZoBszZsfg4OTmcM3Gwic8CTOZ44r9WiBRhZggL
-	Z02n20alFoPlvsnPo2ZJoo00Ep5UWzUa4wTmmqnKY8xnGkU4y7XTqDvm0tgQHZgcSqSPWQFl+x/
-	VvzdgEhR+s9sIxN4zCIh33DyDj58rffFAGhapcySqF379SuWxWkyZTsU4sH4jwfpFcfu0bHsjsV
-	dlP6o+n89HqhdbsuKYN5psajfMwQMw4UZbPidzR4nqgffvmiRT2JRQLX3HZ7JY2L+E+rDxdAkxc
-	Zzhj2wSrxhTubVYC2o99RAwd7/1T68CK0rtt/f3BdCr8jrZrTj+xid2WypIePxRVbKmbAhvEjKy
-	hJasuzDD+Hu7N/jhnqadXgm6remNIqyzPqUI94NWaM/pUfHeiX2iKqBz6uaQVrRnCDtzAhQofMv
-	P7zw4PLr2Q1UtMQ5X0Uzm5ixs9AOCsh8WVEPmQw=
-X-Received: by 2002:aa7:d587:0:b0:6b7:a647:c28d with SMTP id 4fb4d7f45d1cf-6ba37eb44b0mr21257497a12.32.1796307152919;
-        Thu, 03 Dec 2026 06:12:32 -0800 (PST)
-Received: from localhost ([140.209.217.212])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370fc020sm17079848a12.25.2026.12.03.06.12.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 06:12:32 -0800 (PST)
-Date: Thu, 3 Dec 2026 15:12:28 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
- core
-Message-ID: <axF4WQDafr68Mdkc@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-4-jiri@resnulli.us>
- <179573913907.519186.16798649738277789303.b4-review@b4>
- <aw2B8Bz6hClyrtUY@FV6GYCPJ69>
- <20261130203738.GC114472@nvidia.com>
- <axE8zBsGqfXQjBtA@FV6GYCPJ69>
- <20261203134344.GJ868208@nvidia.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796307784; x=1827843784;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=1D5cpPxWjEtXJR6KoFQqJhlpn6v7oHoK6g18yWMQfcs=;
+  b=nXYOb2YKRW38ZYuJMd8ASN7MkAqFr5Q6QC/suRhA62i5KI7JLVbDSeMp
+   OAuV94TiZly4qYPpHPKoH5WrC6JDYfWJk34YH76yU1ObP04dIVZJ/wNbt
+   BsKXab2ZHzY6TuikQmdoLIFKmtjNGJ19zuj6Z/J6prYeHx4s9P0AUIW4e
+   pY0Jriob++/mrae6RXXTO1qu0GH6cMF7LVGXnzMW2vlTl0GocGhDwY7mc
+   87W448y2NyS20YSIdG3Ub10PqbQRUy2Ptywq6bA42a+MrROfotvLV78Ys
+   QWZWnAmUEm0l7mm3TnxbH9UuQgi4/C7/QYSTpWpUmvXI7Z22ilEp0CfkM
+   w==;
+X-CSE-ConnectionGUID: NeAtggQfQ92r+zMl0tlMYg==
+X-CSE-MsgGUID: fOO2vB90Tsi2UMV6sxBKHw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5264621"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5264621"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:23:03 -0800
+X-CSE-ConnectionGUID: lQkAe+RIQYq7sdubClFvFA==
+X-CSE-MsgGUID: k1RQtYSGTxqSccS8IpYKpA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="15576434"
+Received: from dliang1-mobl.ccr.corp.intel.com (HELO [10.124.240.160]) ([10.124.240.160])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 06:22:59 -0800
+Message-ID: <e0df4d9e-5b6f-4f67-a455-8bfa5b207789@linux.intel.com>
+Date: Thu, 3 Dec 2026 22:22:47 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -112,55 +72,56 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203134344.GJ868208@nvidia.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] KVM: VMX: Treat partial support of an entry/exit
+ pair as inconsistent
+To: Sohil Mehta <sohil.mehta@intel.com>
+Cc: kvm@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>,
+ Sean Christopherson <seanjc@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin"
+ <hpa@zytor.com>, Xin Li <xin@zytor.com>,
+ Shivansh Dhiman <shivansh.dhiman@amd.com>,
+ David Woodhouse <dwmw@amazon.co.uk>, Chao Gao <chao.gao@intel.com>,
+ "Chang S . Bae" <chang.seok.bae@intel.com>, Zhao Liu <zhao1.liu@intel.com>,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+References: <20261203065149.2952509-1-sohil.mehta@intel.com>
+ <20261203065149.2952509-3-sohil.mehta@intel.com>
+Content-Language: en-US
+From: Binbin Wu <binbin.wu@linux.intel.com>
+In-Reply-To: <20261203065149.2952509-3-sohil.mehta@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thu, Dec 03, 2026 at 02:43:44PM +0100, jgg@nvidia.com wrote:
->On Thu, Dec 03, 2026 at 11:16:43AM +0100, Jiri Pirko wrote:
->> Mon, Nov 30, 2026 at 09:37:38PM +0100, jgg@nvidia.com wrote:
->> >On Mon, Nov 30, 2026 at 03:19:54PM +0100, Jiri Pirko wrote:
->> >
->> >> After IMA is work will be posted, I'll look at finding the instance
->> >> through the class device instead, so there is one ID and no limit on the
->> >> endpoints of a parent.
->> >
->> >Yeah that makes more sense and more broadly we should have some string
->> >based way to identify the ROT for IMA to use, somehow. I don't know
->> >what that will look like but it can come in a later series.
->> 
->> For IMA, I have following identification in mind for now:
->> 
->> kernel parameter:
->> 
->>   ima_attestation=<family>:<mr-name>
->>   ima_attestation=<bus>/<dev>:<mr-name>
+On 12/3/2026 2:51 PM, Sohil Mehta wrote:
+
+> Make the VM-entry/VM-exit pair check require all of a pair's controls to
+> be supported, or none of them. The existing pairs are unaffected.
 >
->We probably want an option to select a "pcr policy", which defines
->both a ROT to host them and the way the PCRs should be assigned in the
->system. Overall, in a way that effects all the kernel users and is
->visible to userspace too.
+> Currently, the check only requires one of a pair's exit controls to be
+> supported along with the entry control. That is fine while every pair
+> has a single exit control.
 >
->Like tpm-non-drtm and tpm-drtm both specify the ROT and the MR # to
->use.
+> However, a feature can have multiple exit controls paired with a single
+> entry control. For example, PAT and EFER each have two exit controls,
+> but KVM doesn't use their save controls. In future, FRED will use both:
+> its state is loaded on VM-entry, and both saved and restored on VM-exit.
 
-Okay. That would be even more abstracted out config.
+Nit:
 
-
->
->Most liekyl bus/dev is not that useful because we probably won't see
->two ROTs of the same type in real systems.
-
-True. I have it in unlikely case there are multiple devices of the same
-family and user would still like to pick (like 2 tpm devices).
+I feel this sentence is a bit loose.
+If there is a new version,  how about:
+In the future, FRED will use both exit controls: VM-entry loads the guest
+FRED state, and VM-exit saves the guest state and loads the host state.
 
 
 >
->In practical cases this would be selecting between FIRME and (firt)
->TPM, as an example on ARM systems.
+> If hardware supports only one of those exit controls, the existing check
+> passes and the feature would be enabled with part of its state left
+> unswitched. Check the entry side the same way, which also covers a pair
+> with several entry controls, although no such pair exists today.
 >
->It probably makes sense to offer a fixed MR option somehow, maybe that
->is defining some policy on the command line instead of subsystem by
->subsystem, I don't know.
->
->Jason
+> Signed-off-by: Sohil Mehta <sohil.mehta@intel.com>
+
+Reviewed-by: Binbin Wu <binbin.wu@linux.intel.com>
+
