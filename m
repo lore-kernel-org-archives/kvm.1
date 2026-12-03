@@ -1,102 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796334477;
-	b=JpTsU+OhRMohrOLPXBIqROcKerm0GCwNyJqSJsMRw4WzeHhOJonzgcw33J+ZgaX6pKZI
-	 aEyYRKBd49Ows0uJ+pSBZzwngBZNdqFIN8kVnYyf25bDxPbKKM8LNoJMzMvzMlrzWUQUO
-	 GpqVwNFAsDuztS7dvkncKVzLnSbDOMUDDRxzyKhq80/3MCJGzZdMnV7Vi6n7jYL6kR2St
-	 Wdr8+suzRoOyhBtNx56B6u7zwWOpco4OiIOqiYFOYwCzzaFctCpE10CLGWt+waS5eVAyf
-	 OKJbZIgtridWCBcXUg6cv+p7BYfUnXLNrNlEdECc/IbTaHBywNB1jhV+Q1EdUhJ0csg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=AoenQjYZP9Ot+g2DvGhyiVHkAAoh96+wePVq75BxoEk=;
-	b=pyjiLT/ewUTLlHaRI0GkiXnq7oJWtB+smDriYMuOaNuhdZKXG8lCKIUmetYhHp/gOTZG
-	 dLQvlyvp3lVf1R9ehdGcsOw+7jMmJpWHMflnI4a09dwLCvnSKCDWp74CWw7zuWL46z0c4
-	 4XaNWyJ4n/2KFqch/kJpyi3zRJjmMifjAU9EwGD+VwM5mRl2m+GBby6BQRTMZkjdwi7Mr
-	 4B2JKgoWd2ulpdiN/ZG0qsVPXw6+bSw2kwVHHIyMuR8ACbwJqj2OHX4S5F447UsiKm2GP
-	 6ALlkwQWXheeJm8oqaR7lFwb8K/V3acvcnjnsc73ozj28s+cDmdI61QE+b/GUOzK5hA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MDIT8W12;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796335033;
+	b=AStGh2zejC05TfVJHTwL7rM0L+sHZoVZMxEh1q9mNspafhoIMTCih7FGRE6le/axjE2E
+	 lGxJ8B6pUnevsReuf8eMNOLFIXll/EUVHywPxPz5U7r8nZf7i7lnY4TcGArEmvNA8xhA4
+	 2jNSIyybMfoY1MlZSvnt/qKh7n7bSeQn1yIuMmfi9vMwxYyCrq0oBBGM8npi9cH4ARPq2
+	 ilw/X2+MkmxE7nyc3NzM9Ps/dSpsNIIw9U9xifBPWH2lwSMtegDMWQyTw3oZIULrHNDIp
+	 CEV6uQhGbG7/yJmR6IPoUw4soEmpZNy2uId9ZAVEYYeHyt863deUV01QOerXztJHLRw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335033;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=aiQYfm14I46dqgaVpmmH2dhnS0D6weVrKJgulH1q44Y=;
+	b=hgwSlzP3S2scHsNG4ucJIRQJ/vyLty48yotLOqFINVBopXsEg7NkJLTyJ7mdWa9Zopy0
+	 UGpXnQlTUGv0dSqYLZ0i1hpd42hjuSE7S6YgyIySqKyGiGtUkYFdcwK6p8a/oPL5Lz6z8
+	 ugmhiWlr0oKFkHZ9fLZgedcCMyX8/7KNFoIkAAU1oRnYz52trDWxE8x9yV+AYkAL3AL1H
+	 aM1MtOu6YoIMZYkoBb7MtPvXN+/+rDAbc95AMAAbhYrFoqvzBMtNciAk/X+4LJLd8Hk/K
+	 aE23sPkil1RGLr+sb6R5w5kS/gyWDwFUwNKugO8tTIvjpWlK29+46xv+vKFtkvJij/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=jQWcET0K;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=g1zDKgZE;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A4D606A322
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 21:47:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21A4D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5018606A332
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 21:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5018606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MDIT8W12
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5255770bf8so99143566b.0
-        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 13:47:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796334475; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KUE9OHrKqoqFovukdLIIdVLywRRAud1jdzRMERc+Y9URTGKAfg0GkCZyzqSIAV1a5n
-         E8n/QErR2pBRJsqD6pAc6ZsUIzcSZ8FES62mP7mBDCwm7qywKYZyoKSPcF/VeJhSGztg
-         l1mNEj+V3XPICgsTlGHdjWUwc/Qkl9hRY+dIW2ihzGUZKxoKXxd7ROtfYafjvzeFjx7D
-         9kUzwjhu13ELVCArzKcH8YpND+o6lZXyM9RUwraOm9/t+Vg7iapzSRmW/Aqqnx1bTQZL
-         7b8OCLsukG7CAgxGqBYRAK5N8x8O5BoFGn/HYSahmibN6rlpyjT/CaMuZ+ejYumOEQIg
-         JeUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AoenQjYZP9Ot+g2DvGhyiVHkAAoh96+wePVq75BxoEk=;
-        fh=UARFrE3w9PoCrpb1NAfTGXP9UDfZXLMb6odYyx9lnQw=;
-        b=oYaRlSra2Vj7HtZ+u+ZkvI9O/Ai3Y5IdEEYdzlTtEJfEy+wAXSj4a+srx6COPMffOK
-         0EeCsWfyfEoRtUcf78yzkOk7x+lV52vy+CdtB5DaoLR/QlqVYc2x6ukoFJE7AqCycCzt
-         gALp96bPrAx1hTfQM3urAhcW/h08Ptu4JEyU+FME08bgfWOgV4rtLRogwECxsiMJs7oQ
-         Xnk1F3y9lxaHygO+lE3dN99vMIMbAj3Ccrmr58kPkVPknxKaH1VclRCGFMe9zv4o565J
-         YJxH+8I8UVGv+fYOeCe42l964ozBKvXW7wIz75Y4dxlJ/aSlVnsJT/1e0kCu9nfa8wZb
-         wK8w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796334475; x=1796939275; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AoenQjYZP9Ot+g2DvGhyiVHkAAoh96+wePVq75BxoEk=;
-        b=MDIT8W12mA0TGFPCck7QC4eeeEHNl9/yxH+r1jNTzJs+fDsTTkhKH273Ij9atV2Lqq
-         SVYa4c0TcYCOt59NYBEpjy+EpYtzhzMFjeoqA4RXB23WIZlMVcMFdOfsAJbWj7dhncd4
-         WTtYMQaFAc0mJ1MZwOrJipOHgn293MrI2/5i+52UoZ/AcLEsPa2uJS6kmuwEmAZwWJgt
-         A+qI65Jj2dpMM8KN9Qwl+LgkOqSKycrBjCS/H6pvRPiXuGNJwPtet16k6dD18QpFsg9j
-         Qf85AywOlkmG/gS6I2pUkj4P439ZrcAGCzIAP5UpA79n/tJ3Oy5UR4WpwOie8/bs8aqS
-         375g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796334475; x=1796939275;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AoenQjYZP9Ot+g2DvGhyiVHkAAoh96+wePVq75BxoEk=;
-        b=oFDTK5/wK8tgKa40sZ6gRkEa4w23x2B+x93bMToZz5PNdm/4k9YKKit09ufjrYd892
-         czGbv2t7F4CP/BoXBcfKW+4WE2eIZb64V6jfRQbZfL01jcNML7cSYWX9ONosQonm4PUa
-         5++Et8mw5gsjDxl/Yia1qvIB+Na6uKE8qzws8t+imPqqWi7lW7AsbAkAvv0+gRLlzaif
-         lrMKrtYVKMC131durMgKhKOuRutGM1BfYMzXE6b12zWyTjSX5RzPiBkgk4mtRvKUoFjM
-         obUV67eJCwvnBkI+pnUrDzfrCy80NwTGaYna+Wfn2IJQVO9az7lScUmp9cD0JStMt35N
-         rRvw==
-X-Forwarded-Encrypted: i=1; AL+hErGhdLWVuI4q9TQusYd1jc0R8ixA4eTjcrPddzedZxI46x4z2nYbxzuvegl0iOCrjDbxod8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IGtBnklc3Lkon5NPKymG53lQ1iigXwWAXhBepOOttzQw8FLVW
-	KZhAfKfr0qNKEt2inJ/fu+SFe1fKhoq7GqaeMpRpTP0sraT/8huBV42YVnXd5H33j9FA5xjQ8bW
-	Hfklqw8cm5T3CQR5gLNPP0ijhjrLTXAJQY4FIfTo/
-X-Gm-Gg: AZFdTZc5bopMM78qibxOD3YseqqFoz5L2ae34+yderM35Q12M7k5k/Fv4jwmBtfO2Bz
-	dCnfl9vKSvIs3+OJoH3yjsx57merM03pMLw9neLJG8d6dwsLmf6CaPqfkT8COSVuDy7/h8sWD1z
-	FyNkaT05Ar3QJA7RQRpkgX5yn3j8DgfAMcX/vbV6SU7On7CuRDytW5dHBZ0+VWIOJ0DscvMGYBx
-	I/ft63Cos+KKSh/3MlItBK3DKQ6jcWrvhz7IOGU6VLFRoM5PGJS3BvqNScKm7hGiXzemh7IzUgU
-	E9ILrsv3HXYs+IJVWONMvPc5F7wdWOHUveTNy9klyV6VBjIknE3vJ7GKym2V/DPGNEUgKnkH2pi
-	7aDGUCtBKoGH1Qthehv01zLd3rJqDzId8K/unHXVArNJhpPr7fsERyGN2QfvqJDMHvxJKiYi5k8
-	tWYPdQ/osrG9FdfZG52dPgc5W0h0McPFcFA/vOoOC0q1rNWO+1nYWIItjIAIPHHXVGcyicT1d9Q
-	VCqBqTxAyqdasjfxTzXcWDVJhTUC0Qp6g==
-X-Received: by 2002:a17:907:3e9a:b0:c48:a838:c17e with SMTP id
- a640c23a62f3a-c52490832f1mr282691566b.14.1796334475309; Thu, 03 Dec 2026
- 13:47:55 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=jQWcET0K;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=g1zDKgZE
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 338447A00F3
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 16:57:12 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 16:57:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796335031;
+	 x=1796421431; bh=aiQYfm14I46dqgaVpmmH2dhnS0D6weVrKJgulH1q44Y=; b=
+	jQWcET0K4hs8Ij7O+no7LIpHnZcA77HDRL0OcyeDwU83v96K4zBCn7IJkAwe1uok
+	Q5bXtXRfLMahlZmH/2DIhWXRyBRtxQx9QlipvhX237z9hGz9vZiFPtIwG6BquUY9
+	HU96ezVU9q6Jtqs/WYYl3Rgxi0O/ylil4wbymhRzjrRwIXETwEH7UwQHANuUj6Qt
+	jY3eMKdmBZcRaOHueBckA0K3NWWDpLWl6vKxnrm/Nvjj+7n8LX2qhx0cdIVJ5aK/
+	OZMkaLZ0ezlUzBf55D/YdSJFT6q08JblI0yFL2rr9EFO88PtUtmB8+94GcWqGubo
+	bgtzEIb14usUUg2SOUn09Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796335031; x=
+	1796421431; bh=aiQYfm14I46dqgaVpmmH2dhnS0D6weVrKJgulH1q44Y=; b=g
+	1zDKgZELpUipSKFxpvTaznRwwaUaYdFLDP9ifON5YVDqgp7SOwEPfE+VxD7PPPCy
+	JkZvdqi0pkOpj8Q8GwA9Nec3kNxWqir7A2ra7amyIi2+/OBw7/kl3DKf5gV0/wlv
+	TstKI0OvSBS5yje19eeE4awPT8lrFCGGnrvdaNzk3j0OCVvdWf/z2ODRAuIPuY0J
+	gl/rrrZHT05eX9rt0IIwnv0/0db4E5ym8us9NfbVn6CpDir3TaVPs12wCG9sMpTq
+	jSG0UIziyrbCclV/1F3FvzAkPlsdw5Mha3xYg/1eHZbI0nzay4s+ceuYKzh5S11U
+	n0s0f0+MSXqs1RUDO8psw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796335031; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:X58GnOV3+rCjWefWWY3SEzE5buyE8laJUqIFhl8iywC9PKy
+	aVveMPL2asdF1HOnglKYQLL7gEhfwgIa27z7sOug4Gp9n6pC3eCa7icTlgIlmLu2
+	eZbQyVK4ngXFVKvlpNGwFOSTJhrwEGP2tXsRSMfohL9KsNT5cb178sdXtkxdNpmK
+	EGoWlxrPlHLtYlOKwPQppMk/YWwkm4e2qoNawnHZHs0JVb830JBaTnc0Uxq5tMP1
+	sZdzqCLrM7TjJnnO6qHA1QWaVaHpPUawfOZXf3oykoSDuU67BbEtQssX+3qv2pa6
+	JxDbg6oQlCt1Pot64lniDnjiV8ZvwzW8WvZ8ekQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:QyriLNp0ECzCg6+xrBxueShtKuOgQIN2k+v6NoSWRDA=:I1/N4aRekrwARaBVKEAE58jMqPghMxKUI5K4Nl5zLwc=;
+X-ME-Sender: <xms:t-URa8GA1PL9upwsC1xkGuhhQw5bPpVhQnqojHF04XSm3CSiypPBxA>
+    <xme:t-URazJGNDnIhRRCV6y6773e_sMpYbswUoYRrB5d4UDQ6pxbv8w00gTXB3QsBFZNt
+    Ty92LGvWi3zBc0w-7phdToQ-wQfc_6A37NUTO8lkIvSkhj7AIl1SZ8>
+X-ME-Received: <xmr:t-URawkFrBGWgl_kQKAuFp-0orCczqAdPBz-T8FbSVH7KtOXieH1qRL9GX_1mQ>
+X-ME-Proxy-Cause: dmFkZTFhfCeVJn6MVaTfF2Zg9/0gIecEzmiveyo8/ocRLg5S95y9tN49UmpfUmC7EbRvwS
+    U/xjjLr1M9mBDs6aJ1Pvr2ezoykS9KZYmoC9torp70Joosmwpj54ZxyYlyXwixdHuUFGeI
+    0yUGYEEM9m/Yw3gJ6WsDR3NmCJF149ha/xgdUWsmT7xcJaFSvJO0K8Qal0Q2fZC+1ztTnS
+    fFx/70KsqCU0fgshvIg/nyIJ9F5RWkXWqXL1REwKoMHcIR8h45psDhxy3mM/zftcG0Yf5u
+    XVFsjzlKsxGa/e4RyXWGUd9VQSzS9jWkKKtewc/LRL85uoSbIqXwVyYqiwqkv9Dzfh4CeN
+    75Gmo0gp8isZWJnDwWOHqAn7EGNRrFkVSyYPC+7ml/x8azXKtdcETEeWWikyc3HZunKa0n
+    3rxQi54Jgn13NCWaFIsLHo0B2E1iqpwkRwqseBaOB3XCdzd6geInswWhnsV3Uz9fFAEQnY
+    WjIFbaLPwfsgGbEW45Uj/3cVv2sbbx+yFi375XAWG1yAcbmdeCP0BFsj0tvbmaHqKIjI5l
+    TyuZ6VV18Kfn5rhIgjNzdQdO//NE6wDb6YK9V6d7KlbDCAtwVwbr4ObR3k4DFncDRbec/H
+    4QHhM1STmaTTvqqv8Tq7MnVK9YJF+uqBavdLa78fcXsXXvXyHeePym5DftbA
+X-ME-Proxy: <xmx:t-URa7SIptMREon_lYkxj8-e-wfqxAyb2vHtTTOXotoPOQabDC22qQ>
+    <xmx:t-URayIAlWI_aOChrtgQgy_FSpiOCrd6sPIqQa1SsvYjVW3osUiKyA>
+    <xmx:t-URaxCBFI7NmTFlCOCGIBD19pHeOwP6S7MdJLlPdK6Ulmn2SqJkzg>
+    <xmx:t-URa7DmgWgFRrsfu07pQOdpVLGKN3DzMV5svW132bn1n-AhZ44b7Q>
+    <xmx:t-URa8m8gFB_CKNkyLyueLouJxp9S7BroyD8Lm3QWbYdoMCaaaOKKhJ0>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 16:57:10 -0500 (EST)
+Date: Thu, 3 Dec 2026 14:57:09 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: linux-kernel@vger.kernel.org, kvm@vger.kernel.org, alex@shazbot.org
+Subject: Re: [PATCH v3] vfio/pci: expose ACPI _ROM through a device region
+Message-ID: <20261203145709.29c06f89@shazbot.org>
+In-Reply-To: <147be6bed8795824d27429a8c717e2d1d08ad89f.1796307888.git.mst@redhat.com>
+References: <147be6bed8795824d27429a8c717e2d1d08ad89f.1796307888.git.mst@redhat.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -106,56 +123,74 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203212054.2957430-1-jthoughton@google.com> <axHgyvVdj1H76ShL@seanjc-mac.roam.internal>
-In-Reply-To: <axHgyvVdj1H76ShL@seanjc-mac.roam.internal>
-From: James Houghton <jthoughton@google.com>
-Date: Thu, 3 Dec 2026 16:47:17 -0500
-X-Gm-Features: Aa3M54rIxSWJUXk87tlkVc5hTCFT96rx3BVsZjLER7TYt7V-wNN8a4iB8PJAKeA
-Message-ID: <CADrL8HUN9tO_3wOnU0hRWEK6nRJq5bCGWOq2digU9zNy8GTm8A@mail.gmail.com>
-Subject: Re: [PATCH v2 0/4] KVM: Don't let dirty ring resets pass dirty_index
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Peter Xu <peterx@redhat.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, 
-	syzbot+55eaa971f4924b62c9a5@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 3, 2026 at 4:36=E2=80=AFPM Sean Christopherson <seanjc@google.c=
-om> wrote:
->
-> On Thu, Dec 03, 2026, James Houghton wrote:
-> > Fix a userspace-triggerable WARN in kvm_dirty_ring_push() reported by
-> > syzbot[1], and tidy up the memory ordering and annotations around the
-> > dirty ring indices while in the area.
->
-> ...
->
-> > v2:
-> >  - Rebase onto v7.4-rc5.
-> >  - Selftest: clear the bogus RESET flags after verifying that KVM doesn=
-'t
-> >    reset them, so that they can't race with KVM pushing to the entries
-> >    while the ring is being reaped[2].
->
-> Doh, I was just a hair late in giving an update.  I pushed v1 to kvm-x86/=
-generic
-> this morning, with a few comment tweaks to try to clarify some of the sub=
-tle
-> behavior around updating the index.  Can you take a look and make it sure=
- I got
-> the fixups right (and didn't break anything else in the process)?
->
->   4be77a92049629483a5ef993d7b76f6a7e914573 KVM: selftests: Verify KVM doe=
-sn't reset unused dirty ring entries
->   5510a1d5371805ee0d77876f7f8ae904b792ea33 KVM: Annotate concurrent acces=
-ses to dirty ring indices
->   32299d83582a9f7df297dbc1e3dfed30e009f3cd KVM: Use smp_store_release() t=
-o mark dirty ring entries as dirtied
->   1a56dadc3c69b8ba654f9b12f3397dc7d451a6f8 KVM: Don't reset dirty ring en=
-tries that KVM hasn't pushe
+On Thu, 3 Dec 2026 09:35:01 -0500
+"Michael S. Tsirkin" <mst@redhat.com> wrote:
+> +void vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev)
+> +{
+> +	acpi_handle handle = ACPI_HANDLE(&vdev->pdev->dev);
+> +	union acpi_object args[] = {
+> +		{ .integer = { .type = ACPI_TYPE_INTEGER } },
+> +		{ .integer = { .type = ACPI_TYPE_INTEGER, .value = SZ_4K } },
+> +	};
+> +	struct acpi_object_list params = { ARRAY_SIZE(args), args };
+> +	size_t size = 0, capacity = 0;
+> +	void *rom = NULL;
+> +	acpi_handle method;
+> +	int ret = -EIO;
+> +
+> +	if (!handle || ACPI_FAILURE(acpi_get_handle(handle, "_ROM", &method)))
+> +		return;
+> +
+> +	/*
+> +	 * Some firmware requires 4 KiB-aligned requests. Snapshot the image
+> +	 * at open so reads never invoke AML and the size and contents agree.
+> +	 */
 
-The fix is in there correctly, thanks Sean! Your other changes look
-good to me. :) Sorry for the unlucky timing.
+Can you cite some firmware that has this requirement?  I don't want to
+come back to this in the future without an example of firmware that
+imposes this requirement.
 
-> > v1: https://lore.kernel.org/kvm/20261117212913.3634487-1-jthoughton@goo=
-gle.com
+That alone also doesn't feel like it justifies allocating up to 16MB of
+kernel memory and holding it for the whole user session.  We can
+perform reads with 4K alignment and return short reads to get the user
+onto the alignment we require.
+
+Sashiko notes a couple issues, particularly in this method of sizing
+the ROM.  Why shouldn't we walk the ROM image chain read through _ROM
+to determine the size, save only that size in the init phase, then do
+aligned reads (if necessary), on demand as the user accesses?
+
+Aside from the alignment, and the device specific region proposed here,
+I basically proposed those mechanics in
+https://lore.kernel.org/all/20261015112719.20d08b4c@shazbot.org/
+
+Architecturally I'm fine with the device specific region approach.
+
+> diff --git a/include/uapi/linux/vfio.h b/include/uapi/linux/vfio.h
+> index e41437fa17ad0..0d77f860020e9 100644
+> --- a/include/uapi/linux/vfio.h
+> +++ b/include/uapi/linux/vfio.h
+> @@ -345,6 +345,15 @@ struct vfio_region_info_cap_type {
+>  #define VFIO_REGION_TYPE_GFX                    (1)
+>  #define VFIO_REGION_TYPE_CCW			(2)
+>  #define VFIO_REGION_TYPE_MIGRATION_DEPRECATED   (3)
+> +#define VFIO_REGION_TYPE_ACPI			(4)
+> +
+> +/* sub-types for VFIO_REGION_TYPE_ACPI */
+> +/*
+> + * The device firmware's ACPI _ROM image, when available. The region size is
+> + * the exact image length in bytes. This region supports read() and pread()
+> + * only. It is independent of the PCI expansion ROM region.
+> + */
+> +#define VFIO_REGION_SUBTYPE_ACPI_ROM		(1)
+>  
+>  /* sub-types for VFIO_REGION_TYPE_PCI_* */
+>
+
+Note that the sub-type definitions are in the same order as the types
+are defined.  This jumps the line.  Thanks,
+
+Alex
