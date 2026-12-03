@@ -1,94 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263642;
-	b=N2kMqh8bCRCgbRvPdQ9y2yzqjEZDwPtp3kpsFjk42dBQmZ+UCoTHva5BodlNONcCItcZ
-	 j6Ekhguz+FC3Sdob3GFw29zpTsIxLyrN2CaNtxoURltSKcjY35KUpIjyDLfV34Z/humgp
-	 fErq0JshXaitgAs4gOhGgM5UsKVKczO7jEAyrYE8SR3A40f6uTdVHlg6i6md4wLw0DAks
-	 6Cl4zQlYjUVqLpmqLcAeedbivQsqMPRM3PZcljaG239RqZnVa2xD1n5nhVSJVGDL9J6OH
-	 HzXFKzFlYdm3MyscoZo4R7JSvl8HCQPwyW5wStVDcNFnOLIeNsyLouexOegdELrHPgQ==
+	t=1796263657;
+	b=4STFnarFW88rGu9kjZfi+Scw3QlHdBBAjwMTJztTBFG4CVvvsL2Yr73VvqFEQqs98Bfo
+	 vDRXhteiKuRvaS5puQkecs8f4NfQYy2fzs5HX9cdyoLSzAb1KVr7CIoQODsDgcNsQwA/W
+	 ygSiKqhbFZHHOsPU86kJuX5biLFr32ZO8yGa0+8eJI4o2dd7bafRzdwpaBefPQA6XhSWa
+	 VOwlEHWBfVociHtCJcpfwsmPMssrQR6WdIJUcozhq55w9AnF8DjGgoKDcoEHc4+D6WJxt
+	 rZpw8qHt3V2YAgWsgtpIUuwqDgoyQP7TSK06S0xln4LXfaN5//kKdtT/rC2VPaI224Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263642;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=Wne3VlxtMwZkz7vTK/F2dcAhFR8ooFECygAhI9FBa7o=;
-	b=MuODJQgSreS7TswSKQ9ey1fHvC+ET0jzO1/NRmeycMY3X4nYarloROpkC5Lyydenq8KT
-	 BZQ48UVMV0qFgNgK6k2EBWDHoJOsCtf8DdnDH5ZppyPY8j64j4En0hsDT2ZseNshmXoQC
-	 tvCAFxVW2Ro6gKGRwpP7plNDCz/Lly8go2AYrv3Ep+BNG5j7cDG24nVRoz5EEyDhgXfyx
-	 ua2fEfDH70LDb8xl3pJBwT+VuC3TddBrFDpncIRF16v/5u+n0caGt1grcrp/U6Ulmd1+3
-	 6The3nxgGnTmehFXh56t2B8L+tCnjo0u1203y7To1AC3Be636H3wcoi13D6URgMFAqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263657;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=l7C77yGlBckIhUOPwKufQu+i+nlAYlkUzwhWcDT9LAU=;
+	b=ywJqEYOheQUZqJ03nxsqD2m6gigfIGgjf0p4WdAy6nhecYwcXNMQi+TtlYtv7uZyl1Jz
+	 1AjWwIp0FJ7wzKSaJ/z63fNAdO6ttJ1caQgroKMLDGe3k1NaILPHs2Y5sI4erGWvlmDI6
+	 L46fBswEd86wMttVj/jxt7bD0/knSV83GSEolN0/FNbnYlwZdiUiLm7qHjfMlqrR40X7S
+	 1eKVcT1nkdCFn1QtmKBW30jAFOY4gnEzMay5ih9Od/4aZjiei+GJaHJgvcpVBsxfPnSbi
+	 0kG603QPFcDoCRm8kjX5bkXHhTf+n3SBQcDjd+yBBKQX2oTR4LrUEVuDi6gmJH7x7Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dCizOYU0;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="g/PbjkhY";
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EBF606A322;
-	Thu,  3 Dec 2026 02:07:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76EBF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0CA606A32D;
+	Thu,  3 Dec 2026 02:07:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0CA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dCizOYU0
-Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B305jK0457815;
-	Wed, 2 Dec 2026 18:06:55 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=Wne3VlxtMwZ
-	kz7vTK/F2dcAhFR8ooFECygAhI9FBa7o=; b=dCizOYU0/ky1arrV3jPhMCszBCH
-	6/PSlm7T11mHMvUlPTsMkLvmqrXiXV92RNk6qrbjyBd+ofVaUAOOtSQgSxgKsk0v
-	tY/RHt7ribUzVTO/EgKoSQ2fJ155bt0lZp1w09kL3PoyrUkDeRLzjp24XqJ7vwQE
-	rBmKw7iQLCoD86gEg5aNt8fAsA6RXagk5hdwBNtKESAwmBsGfT2oFbllaRi8Z3qH
-	vjobtAjYYYhxokZTeKYSnxNM0pje51PDk+F7OFNoRyRbDxH9z0ubWqZ9ntqglNq9
-	0K5NYIAezJ5yMd0r0nAoE73/RLT/wA/qF/t9eirBStcHg2EZkuR98LSBH6A==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jawbv8paq-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 02 Dec 2026 18:06:55 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 3 Dec
- 2026 02:06:54 +0000
-Date: Wed, 2 Dec 2026 18:06:54 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-CC: "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        "Jonathan
- Corbet" <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        "Stefan
- Hajnoczi" <stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        "Jason Wang" <jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v8 0/7] vsock: assign the guest vsock device to
- a network namespace
-Message-ID: <axDOvpwmS+mR6cyd@devvm29614.prn0.facebook.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <axBfZ6dAEoqFJVBY@sgarzare-redhat>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g/PbjkhY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796263656; x=1827799656;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=l7C77yGlBckIhUOPwKufQu+i+nlAYlkUzwhWcDT9LAU=;
+  b=g/PbjkhYxqPwG5m5W9xhxcQtfbvAXuEV3+Qe/Gxh8kOraBM2bU+Ia8im
+   t5NI0t0HEb9CkjFlSU1N/lm/XU2nG+7y4UJtbocLSfpBp+aMfKv75l0Kt
+   RH/8aj9mauKZ0X4tEYwcFxiiXmpGIhXDJi1YH534amTDBPozfYMwqu/Wf
+   dn3nHeiwQFmbDAajsy/zl8k1eluq5cFLUL6oMlp0NS0z2v4xczg9nd2Gw
+   z1JuUEBA/8RKkZ8PO394fL2GnSOatMcJwr9ehlO5BZjdji0/Zx05QDZUD
+   9Tb8zWP8BI76IMa8e7KW8L9fvuUlLQNdqw/p3uUycbYFYIK9CLpd3TZcr
+   A==;
+X-CSE-ConnectionGUID: It1yj6A0TjSwxVAuyGk73g==
+X-CSE-MsgGUID: miLruzyHTc28odwEGTQdvA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5177124"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5177124"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:07:35 -0800
+X-CSE-ConnectionGUID: d/uWn6prRmWg67abXhtIVA==
+X-CSE-MsgGUID: 7dcHHSZOT6a84aiO5OHssQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13557596"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:07:28 -0800
+Message-ID: <c34ebe28-ce75-4948-bacc-3b715d34fbac@linux.intel.com>
+Date: Thu, 3 Dec 2026 10:07:26 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -98,107 +72,71 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <axBfZ6dAEoqFJVBY@sgarzare-redhat>
-X-Proofpoint-GUID: ZqlOkgbuGX5ZzKUWKH7pg_Q1xz5c-gTi
-X-Proofpoint-ORIG-GUID: ZqlOkgbuGX5ZzKUWKH7pg_Q1xz5c-gTi
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAwOCBTYWx0ZWRfXywZJfbBDeQwj
- z2YCJfESWZSXf3wXhr+uK2T/h92kLT9SxfZ82Gjc5Im0Saf3JqKs/7yy21TpgwLrCJTpG2N8W3g
- /UPXp4DIvJtTGdrj/SCeMJChM+WJhog=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAwOCBTYWx0ZWRfX2gqIgyUQJGX+
- Vgpcd/2Q4XxJDWBmS0JgbMYJu4yjDiN47/OQuLxfZGYrAGL/R/ygdberywrCKSgYUG90pg8F9rG
- kjAt1pjZqPQSm8K/R7LhFv2/7eU/Uf4bFXgNKMQmDZ+NP2SXHcnkWtgJuk8owDTFiHgCFF/HhHC
- bqDxttEFS/VzsHLl21+GsZc2BNd+cSu/0q6fFY+qFy6GLavPtSwlCnkXPqV6xfL277Ehl9+pPLY
- 7uMwQaYyZgbfNhz1neFtpiJy7Tbf8VGNVWftArAkuO0LjcKDJ1GoMrwkE3lolTA05qqRzxF8Jal
- WlJcqIsccBGkt8Kj+UtdR5xeuVrriXXlaaov3C2NX2NnjtHwW9PZDNIpiqO2faAqnIqQuo4sdBT
- COF3NbAzBqNpIiwDK9K+hBK8sgVJujmEkDPpxZ09JXL523eggz91V6vt9v10iUzYy/b+wZsqzVT
- IRHPTrIaax9TEfwz+eg==
-X-Authority-Analysis: v=2.4 cv=Ao97T+9P c=1 sm=1 tr=0 ts=6b10cebf cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22 a=VwQbUJbxAAAA:8
- a=VabnemYjAAAA:8 a=20KFwNOVAAAA:8 a=FX3rGARlmeLr0HBe6AcA:9 a=CjuIK1q_8ugA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_07,2026-12-02_07,2025-10-01_01
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
+ Alexey Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+ patches@lists.linux.dev, Jason Gunthorpe <jgg@nvidia.com>
+Subject: Re: [PATCH v10 06/18] iommufd/device: Associate KVM file pointer with
+ iommufd_device
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-7-aneesh.kumar@kernel.org>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261125081121.379481-7-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 07:15:14PM +0100, Stefano Garzarella wrote:
-> On Mon, Nov 30, 2026 at 05:06:48PM -0800, Bobby Eshleman wrote:
-> > vsock network namespaces let a host put each VM in a namespace of its
-> > own. A guest has no equivalent yet. It has a single G2H device that
-> > cannot be assigned to a network namespace.
-> > 
-> > This series lets a guest move that device into a network namespace. A
-> > new generic netlink family, "vsock", supports the command
-> > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
-> > by fd or PID, or else to the namespace the request was sent from. The
-> > namespace's existing ns_mode then decides who may use it: a "global"
-> > namespace shares the device with every other global namespace, and a
-> > "local" namespace keeps the host connection to itself. The device starts
-> > out in the initial namespace, so until the command is issued global
-> > namespaces see no change, and local namespaces still cannot use it.
-> > There is no explicit unassign as assigning the device back to the
-> > initial namespace is equivalent.
-> > 
-> > The command requires CAP_NET_ADMIN in the initial user namespace, so
-> > that an unprivileged user namespace cannot claim the device.
-> > 
-> > Connections that can no longer reach the device after a move are reset,
-> > so that a namespace which has lost access cannot keep using a socket it
-> > opened while it still had access. They are reset the same way as when
-> > the device is removed, so to the old namespace a move looks like an
-> > unplug. The assignment holds a reference on the namespace, so deleting
-> > that namespace does not move the device; only another assignment does.
-> > 
-> > Because a move looks like an unplug, swept sockets share two known
-> > issues with unplug and replug: connect() can fail with ECONNRESET and
-> > leave the socket SS_CONNECTED, and shutdown() and credit updates can
-> > still be sent once the device is reachable again. These will be
-> > addressed in a separate series.
-> > 
-> > A socket swept while connect() sleeps hits the same connect() vs reset
-> > race as on unplug, which is fixed separately in net. This series builds
-> > and applies without it:
-> > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
-> > 
-> > Transports opt in through a new netns_assign_allow flag. Only
-> > virtio-vsock sets it here, because it is the only guest transport
-> > that I am able to test against.
-> > 
-> > Based off of Stefano's original series:
-> > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
-> > 
-> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
-> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
-> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> > ---
-> > Changes in v8:
-> > - When the device moves to a netns that can no longer reach it, model
-> >  the behavior after a device unplug instead of a peer RST. This
-> >  simplifies the code by reusing vsock_for_each_connected_socket() and
-> >  dropping the lock_sock() sweep, vsock_g2h_assign_mutex and the
-> >  SOCK_DONE/peer_shutdown/TCP_CLOSING juggling
-> > - Drop cancel_pkt() of swept sockets, so purged skbs no longer leave
-> >  vvs->bytes_unsent elevated (Sashiko)
-> > - Swept sockets now behave as after an unplug: recv() returns -ENOTCONN
-> >  rather than EOF, and SIOCINQ may report bytes that recv() can no longer
-> >  read (fixing that requires recvmsg() to drain regardless of socket
-> >  state)
-> > - Fix stale comments
-> > - Rebased to latest net-next, the tap netns fix is now merged
-> > - Link to v7: https://lore.kernel.org/r/20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com
-> > 
+On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
+> From: Shameer Kolothum<shameerali.kolothum.thodi@huawei.com>
 > 
-> Aaaaa, I tried spending time today to review this, but I failed, sorry :-(
+> TSM vDevice support needs access to the KVM associated with a VFIO device
+> after the device has been bound to iommufd.
 > 
-> FYI I'll be travelling till Dec 8, so on Dec 9 this will be my priority.
+> Extend iommufd_device_bind() to accept the device's KVM file and store it
+> in the iommufd_device. The KVM file reference is owned by VFIO and is
+> already held for the duration of the device open path.
 > 
-> Sorry about that!
-> Stefano
+> Reviewed-by: Kevin Tian<kevin.tian@intel.com>
+> Reviewed-by: Jason Gunthorpe<jgg@nvidia.com>
+> Signed-off-by: Shameer Kolothum<shameerali.kolothum.thodi@huawei.com>
+> [nicolinc: fix build error in iommufd_test_mock_domain()]
+> Signed-off-by: Nicolin Chen<nicolinc@nvidia.com>
+> [aneesh.kumar: Switch to use kvm_file]
+> Cc: Jason Gunthorpe<jgg@ziepe.ca>
+> Cc: Kevin Tian<kevin.tian@intel.com>
+> Cc: Joerg Roedel<joro@8bytes.org>
+> Cc: Will Deacon<will@kernel.org>
+> Cc: Robin Murphy<robin.murphy@arm.com>
+> Cc: Alex Williamson<alex@shazbot.org>
+> Cc:iommu@lists.linux.dev
+> Signed-off-by: Aneesh Kumar K.V (Arm)<aneesh.kumar@kernel.org>
+> ---
+>   drivers/iommu/iommufd/device.c          | 7 ++++++-
+>   drivers/iommu/iommufd/iommufd_private.h | 2 ++
+>   drivers/iommu/iommufd/selftest.c        | 2 +-
+>   drivers/vfio/iommufd.c                  | 3 ++-
+>   include/linux/iommufd.h                 | 4 +++-
+>   5 files changed, 14 insertions(+), 4 deletions(-)
 
-No worries, safe travels!
-
-Best,
-Bobby
+Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
