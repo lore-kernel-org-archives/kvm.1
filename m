@@ -1,49 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290566;
-	b=dreZo8Xl0dWNZGi/M6kIfeImmoeqJDfOa2T14f2g7722PJUWBKjBQP3dEY/oxGF7aoqW
-	 Or1/YrofmuNMlwhLkHChb7IYrzjYlA2waasfVaq85iOnoHt9tamWDsVufO5wK49dOmkHC
-	 vK+XGgPT6HKnnxh8qAKbf6zFySyJDL3NsapqH20Go2OLsYWAUbchRGMtBcyji1Iy4MyAM
-	 OTKRRQqKnz3+2IEbBH3XxrH0qcj58gtZZ2pCTjbeyv8hkL/H5r85RbOhMrqxKlcr4aX+W
-	 /wD+tmeBnZDrBqcDa/sqh6OCefmWIWVCGbu0Ou3qc1eXlSNKzWizqM+ZDuGLW/oyEfQ==
+	t=1796290608;
+	b=NmFsEX6LJ364x0S+VyBZKU44E7j2tjJOx5pHX/umv1FKKcL+X0henWgNGH1VdVHTZTcE
+	 8PJNGrT3udwSIjVWIlym5tvRBAzqtW0Mt6fvsm/1rKwHm7oWy/tmH84+m/eBriyEv8oA+
+	 5J4OUsYiNPyvnlkeD2uqemQ7elS+6BdtG/QbMwGkPHAhnRM6a5NrIaoVGcZrgL3vEpArj
+	 6CX2HPSyHt2SoeFihd8+r0dVh4OLam/D4Dht0lqOpAjzHHlyr51Bbmjvx9Q1btH38LfVN
+	 8aqY316wkcrlrGZLxaYHAuoXQ1vh58AQCRCh4cM4qtQrygOmzXQPiVX+8fS0+kbdhUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290566;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=L66Fe0WHiHa7QR5gMz3B1ZQMDN4OTGgU+stWV53c1D4=;
-	b=gSmEUxKx9TqoGGe86upGFoDxQbQ4T8nF1Y26bsx8GbqO6qKzhfv8vdtk0hVn3jU36hPA
-	 xlv0d+lYtoYO/2mssFCiBT+bEODFEJxc9EnzWjhsTzTpChZJhtwE61JmUYo2VkwwQlmFm
-	 uRlgJSLfEjQZkKenJqVtofBl9eTJiUco6ZUKsCkdzRQvxnMhaFXWsQKOPaFiGX9k7u41R
-	 RdC5nT0gcLztm4qkkXuJzzoG0v+IFFk+E/ML5GI7mNWAF0v3NlkySfAOVcLbzM5x2SpHW
-	 PtNO39AMWtxz4jS5YaoozbobWeFimGqasJeH6Gfno3zY/sWO5yF6Wrh1ubPpVRO4dlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290608;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ddqThFo3Ch0cIdaZpmgubRmGzahfhpB6brgPyZTqMCU=;
+	b=FBYvF98AjY5/Y72H/WOlGBkeG5MhaWtSSvP9rmzuoUKf7Ghd70ZdUQgUSnGx6sZhWUr4
+	 zG09ScNWr7aW7+mKqJ3R/YCiLh3ZergvuXdEwWTk8pjn5HE21Y3lVf4h0qIfYErVZrW9F
+	 w8cxwgqXlq9BSx6mpJBq71F+nWQ2tfjWKJCfAqrdd3WTgxfY9HMus0iAWzXCfy8INqldh
+	 w5Yn/QrTVd+uYS8aFNlOHzo9JCHoVqo23mZtBDzIjPNt2dFJUKPxxunJFaQ9oo1+n6Nj/
+	 o6GO8ZJ309qknNWCoVEUssmClCCEquNa+EhtvicZjsKba5u7BoS6XWstOjqm5kXzCNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Rv4cUHQG;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 432E6606A32F
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 09:36:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 432E6606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=c4U+eXdh;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCF8606A322;
+	Thu,  3 Dec 2026 09:36:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DCF8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Rv4cUHQG
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C5B5B1516;
-	Thu,  3 Dec 2026 01:36:01 -0800 (PST)
-Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 60AD83F7D8;
-	Thu,  3 Dec 2026 01:36:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796290564; bh=TJxqXTl7QvEDJ+zr+OtqVx1Pnnrr4zCfgOUElnPC6Kc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Rv4cUHQGFK7wIDqVVWuxUVg+4qrRJXqpDyAhf/uMF0acmUeYiTvLbmhWfSYuS7asU
-	 e5JTYT4HNsx+JQR2sVp90bet4/YPq8dPeApS9QRUrfSCnVLzeynGxHReayB+MuS12I
-	 DhDaPtzOALLFMxz6dVmDvciaBcpkbRIREZ8SoqsE=
-Message-ID: <eccd164c-ebd8-4667-b56c-ab3f40485557@arm.com>
-Date: Thu, 3 Dec 2026 09:35:57 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=c4U+eXdh
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B374mql1463995;
+	Thu, 3 Dec 2026 09:36:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=ddqThFo3Ch0cIdaZpmgubRmGzahfhp
+	B6brgPyZTqMCU=; b=c4U+eXdhOHt7TS0TqN5RfYUAjm8kM/p1Ud0J7l7FXpiYhm
+	wUEh+ro1y94ZymwWpKnrkPBdpk1HW4aGHyGDJgPSRD6M7anryAOKl/G4sAWa7M9t
+	+XVAS7uRuYr5SGGO61jYdmG7Z42Y3+SUgqOngz8G/Dn0kcTRQRboPTG+w8c/yeZ1
+	SclqIkPN1gJXDYnLSmMRjzxvSsURQ2lgBXdBjwvfeyuclb/ARv7knHsZiwm9cf4q
+	PBb/kCOJjOGjgNb12ryAm5wWtJNvpZbWP01MnvMiLfchrseFM8ksXtMKs/4/825F
+	54jxPr7QddozDT8q1PgzgJr8/Ar86nYAGjhqrA8g==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchxa5y-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 09:36:42 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36nElc1550809;
+	Thu, 3 Dec 2026 09:36:42 GMT
+Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa0p5r-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 09:36:42 +0000 (GMT)
+Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com [10.20.54.100])
+	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B39acmw45809964
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 09:36:38 GMT
+Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 322DD2006C;
+	Thu,  3 Dec 2026 09:36:38 +0000 (GMT)
+Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 00F3C2006A;
+	Thu,  3 Dec 2026 09:36:38 +0000 (GMT)
+Received: from osiris (unknown [9.68.29.29])
+	by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Thu,  3 Dec 2026 09:36:37 +0000 (GMT)
+Date: Thu, 3 Dec 2026 10:36:36 +0100
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: Timo Keller <tkeller@linux.ibm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Christoph Schlameuss <schlameuss@linux.ibm.com>, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] s390/uvdevice: Fix UVC bit for retrieve secret ioctl
+Message-ID: <20261203093636.12992-A-seiden@linux.ibm.com>
+References: <20261203-uv-fixes-v1-0-3c605396591e@linux.ibm.com>
+ <20261203-uv-fixes-v1-1-3c605396591e@linux.ibm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,135 +98,51 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-To: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261130142534.219108-1-steven.price@arm.com>
- <20261130142534.219108-11-steven.price@arm.com>
- <sashiko-outbox-241452@kernel.org>
-Content-Language: en-GB
-From: Steven Price <steven.price@arm.com>
-In-Reply-To: <sashiko-outbox-241452@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-uv-fixes-v1-1-3c605396591e@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAzOCBTYWx0ZWRfX7DwXzH9kX1LX
+ kb4LkOHXSUW5XdCAUtpG/kqNcO33Lv/usnH6vQh+UgMNeJW7IZcNWc8iSNj8RgcrymRLT5aGdU3
+ KRWVgh04rZySc1A8FDfuWMrQvOCCpGNsFIntOHZYJPP97rsl/TYuCoVTmZzERuALsai2gWJwgU+
+ nwFB7hg4ex8BzzAmbjN5WY00kemMmzSTucT3ORxQWhbZuEn079e5N1+CtOlM0iIIUHJdIa88tz+
+ 1QfyA8i6lo8oR04Xot1ZrM6CWQPfnmVZ/CuBPlA4jpyOmAkBn0jgkCNtW3mcFL8EKB+76IXkC7j
+ PeEtV4Ju1+LTiZ6KQt73xIiZWnyQUH9/HaDmLAfFnjoGT+f2FGF7J0d2tfeFKSApI/4sTcjIzY5
+ HheAEGRzNVyPFJtGU9+uTRq5nwDDChzbmH248FkWDorVTSijHt6hRO27vJsR0CaWGMABu6XQAf2
+ zL7vmbYEPqZngRrA9Pg==
+X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b11382a cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=4pmMG7ARP8d3rSDJuKwA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: NjKjG0_rxqEinOpZI_Id6NlPp6MQsRNP
+X-Proofpoint-GUID: NjKjG0_rxqEinOpZI_Id6NlPp6MQsRNP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAzOCBTYWx0ZWRfX8Ye7dTlZDWJ7
+ vDlUjiV4FSTg47UTtCt/TMDrL3EEu56MQhzqpIjs7KwuyBgOPqJ0S5qe5Yxko75E97RyxWgbngd
+ ykdUQ0TutnOKPk4WcEU6V3ydgCguTDc=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030038
 
-On 30/11/2026 14:58, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] KVM: arm64: block mapping over child RTT fails in
->   realm_map_unprotected()
-> --
+On Thu, Dec 03, 2026 at 10:02:42AM +0100, Timo Keller wrote:
+> The retrieve secret ioctl is mapped to the retrieve attestation
+> measurement UVC bit instead of the retrieve secret UVC bit. As a result,
+> supp_uv_cmds reported by the info ioctl shows the retrieve secret ioctl
+> as supported by the Ultravisor based on the availability of the
+> attestation UVC, not the retrieve secret UVC.
 > 
-> commit 23c673437d9940025385704ad240e79450d0dcaa
-> Author: Steven Price <steven.price@arm.com>
+> Use BIT_UVC_CMD_RETR_SECRET.
 > 
-> KVM: arm64: CCA: Support runtime faulting of memory
-> 
-> This commit adds runtime stage-2 fault handling for Realm VMs, mapping
-> private guest_memfd pages into the protected IPA range via the RMM and
-> shared guest_memfd or userspace-backed memslot pages into the unprotected
-> IPA range.
-> 
->> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->> index 4690df0a5d29a..ce1e7f9a8011c 100644
->> --- a/arch/arm64/kvm/rmi.c
->> +++ b/arch/arm64/kvm/rmi.c
->> @@ -478,6 +478,273 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
->>  	}
->>  }
->>  
->> +static unsigned long addr_range_desc(struct realm *realm,
->> +				     unsigned long ipa, unsigned long phys,
->> +				     unsigned long size, unsigned long state)
->> +{
->> +	unsigned long count = 1;
->> +	unsigned long out;
->> +	int rmi_size;
->> +
->> +	for (rmi_size = KVM_PGTABLE_LAST_LEVEL - realm->start_level;
->> +	     rmi_size >= 0; rmi_size--) {
->> +		unsigned long entry_size = rmi_addr_block_size_to_bytes(rmi_size);
->> +
->> +		if (size >= entry_size && IS_ALIGNED(ipa, entry_size) &&
->> +		    IS_ALIGNED(phys, entry_size))
->> +			break;
->> +	}
-> 
-> [ ... ]
-> 
->> +static int realm_map_unprotected(struct kvm *kvm,
->> +				 unsigned long ipa,
->> +				 kvm_pfn_t pfn,
->> +				 unsigned long size,
->> +				 enum kvm_pgtable_prot prot,
->> +				 struct kvm_mmu_memory_cache *memcache,
->> +				 phys_addr_t *mapped_top)
->> +{
-> 
-> [ ... ]
-> 
->> +	while (ipa < ipa_top) {
->> +		unsigned long range_desc = addr_range_desc(realm, ipa, phys,
->> +							   ipa_top - ipa,
->> +							   RMI_OP_MEM_UNDELEGATED);
->> +		unsigned long call_top = ipa + RMI_ADDR_RANGE_COUNT(range_desc) *
->> +			rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(range_desc));
->> +		unsigned long out_top;
->> +
->> +		ret = rmi_rtt_unprot_map(rd, ipa, call_top, flags, range_desc,
->> +					 &out_top);
->> +		if (ret < 0)
->> +			return ret;
->> +
->> +		if (ret) {
->> +			/* Create missing RTTs and retry */
->> +			int level = RMI_RESULT_DATA_LEVEL(ret);
->> +			int req_level = KVM_PGTABLE_LAST_LEVEL -
->> +				RMI_ADDR_RANGE_BLOCK_SIZE(range_desc);
->> +
->> +			if (RMI_RESULT_STATUS(ret) == RMI_BLOCKED)
->> +				return -EAGAIN;
->> +			if (RMI_RESULT_STATUS(ret) != RMI_ERROR_RTT ||
->> +			    ++retries > KVM_PGTABLE_LAST_LEVEL + 2 ||
->> +			    level < realm->start_level)
->> +				return -ENXIO;
->> +
->> +			/* Replace an existing mapping to update its permissions. */
->> +			if (level >= req_level) {
->> +				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
->> +							 memcache);
->> +				continue;
->> +			}
-> 
-> [Severity: High]
-> Can realm_map_unprotected() fail with -ENXIO when installing a block
-> mapping over an IPA range that already has a deeper child RTT table?
-> 
-> When realm_s2_fault_map() promotes mapping_size to PMD_SIZE for a THP
-> (for example, on a write fault or after khugepaged collapse in a 2MB
-> range where a 4KB page was previously faulted in), addr_range_desc()
-> selects a block mapping at req_level = 2.  Because a level 3 RTT table
-> already exists, rmi_rtt_unprot_map() fails with RMI_ERROR_RTT and returns
-> level >= req_level.
-> 
-> realm_unmap_shared_range() only calls rmi_rtt_unprot_unmap() to clear
-> leaf entries and does not destroy or fold the empty child RTT table.
-> Each retry therefore attempts the same level 2 block mapping over the
-> still-present table entry until retries exceeds KVM_PGTABLE_LAST_LEVEL + 2
-> and KVM_RUN fails with -ENXIO.
-> 
+> Fixes: 99961593e364 ("s390/uvdevice: Add Retrieve Secret IOCTL")
+> Cc: <stable@vger.kernel.org> # 6.13+
+> Signed-off-by: Timo Keller <tkeller@linux.ibm.com>
 
-This has been raised internally to get some clarification on. The
-intention is that rmi_rtt_unprot_map() would not fail in this case (it
-would instead map the entries at level 3). There's an RMM patch to align
-with this behaviour here:
+Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
 
-https://review.trustedfirmware.org/c/TF-RMM/tf-rmm/+/57412
-
-Thanks,
-Steve
-
+Thank you for fixing this.
 
