@@ -1,55 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305732;
-	b=Pow9FlMBxL1I6HsVmX4dElSdefXLkMaERM2ePlOTs5yhPbx9QjskByspIL2jG15uiqPF
-	 mMTP7HQTvaKf75Ey0K2zzj4M0DK218F3N3hGv42smEiGZrKf3JxHCydsrpFqN4klh9W8b
-	 1uyuWayFH2PLanRYdPcEI/cLdqRkbLLt6BZldmwJx5OBNK5IhHfRSfb31x6AcoWQ6Dxo0
-	 BiqgBCNmpnaz2T1992bvz6uPbeloZIYYVIeEBktyFwaRSUjWkW06NU91u7mdtZsDJGvDT
-	 wG1IKK6nNuCbx3UqjlVt0s2AmVwtObWpe0L+WR8wh6gYd/iFLqCb0pwlHf4pfhK5LgA==
+	t=1796306605;
+	b=SXzqVqbplKIvpz2WxYIthTmXz8y9Sz5ym/QZ8+iqGjPWZXcKKYn/OHgO+qWdWN+T2NX8
+	 ymHee2rnEfrW2eG1qzdhstpFP26FtdfHL6dTrqdzi4Kw9rPSCN3t14TOmzO+bDHdzgxnQ
+	 d3F1HHrzhw/NnRLEnpYo0uW4Istbp9j7jNoUae5aMdCsltyW85AYwz6dVaiYFC9LbnhHt
+	 MRH1pqzgnBbgt5umFnMOFBNgbHDCvo+w4j/m64IXXk7N1At5uv0PQGvUZnBiBc6rB5Jgb
+	 /QXzpYvulvvui9kgxF6vgAbZzvFBzabhyoWEahixzvYH/2ZX/JHATJGGB5WjTdso0XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305732;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3d3udbyLexeeoBVRrT58ZWqAqzac7TXObQp3i5/aVOk=;
-	b=KonIXr0QkS2XqCSAPvLODk1w2Zt+nKv39CvVqUr9QcuM8JfH9aPmtobB7pW1IOm6XbGo
-	 AUjqht9ECtnfCD23YExX2s9VdxI3cd1pIZmUMrX4JRYNpQicJfHTO0Lsu4rzBByS/yh9i
-	 eeEOaT4NY3MUL+u1J5fP//D8aJHEJA8Cwl3F58UsMCvBHDEfC0X5WlPgCbHAwpf1zku4t
-	 zpn0njoUxahZeqFR83iG8TpGGy1z1GoWOOFCwFhntyoGtT0Lx9wBHUKlwacgMOYO29wFc
-	 9I0f4xvm1NwL3ZqBWhYPkkKshbJu2WAAPIJ54ZuMUpY5jwVDe5qDnFrgrM0tQOiyeaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306605;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=uyB2d7JldGTrGzC0YCKTHJcf0w2QHiOdrCM0jtxiBRA=;
+	b=Ushj2J5uORh0MeGqxHsvNDVFXXmff3hJ6VLYJt/afY3wyvgYxpdu/ogQLcE0S2KdI3Hf
+	 yGKIe1kAQ57n2qxMnbYQEC6uOt9Yr3c3PMPaOiVigukv/EVH1DlUeL6fVWduhV8mxzr4z
+	 Gbpz6pKpzzSk3F2dok/haJwV+iFrRPs6qTg9vNY8U5UhM5DAJRyGRuMmsxj+MpmeyS7jN
+	 m6k1rZSm/CQCVKliNQp/gdckEabCGGz0X/PB84kld2428ZuptepUE4LVfqNIehxwNoYI+
+	 FpS86C5ln2SmMChd/qxGctkhIJkXCChlmu2Ijl/NxwBcqaPWCoKTfE7PyOnBrRUIIpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQ95VWRO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72AC606A33A
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 13:48:52 +0000 (UTC)
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LqV0oLME;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F5D6606A32D
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 14:03:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F5D6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HQ95VWRO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 750ED1F00899;
-	Thu,  3 Dec 2026 13:48:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305732;
-	bh=3d3udbyLexeeoBVRrT58ZWqAqzac7TXObQp3i5/aVOk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HQ95VWROpGONtTtTSJd3PyS/3sEt/1HdBHLLnn2iATzIzGNEa+4iOLy8f1N0WYbV5
-	 3Q/q5auc2Nol2rdrg1m3iltzC1sHyXL+TneZc74uDolH3ZG3tSLzXt+Pt00ABEvEFM
-	 78kFSwpEd4MmaCVGmijv8OhUAdOf6YnbUj7B7UWk9tv+vs47FmnfP8V74JMPVZTYFZ
-	 9cL2JiAESXesBFA4BWaFK3AxxSTYD5Z5+F+rjFf/GiiCDhsWSLgwvtMA6FubQKo0S9
-	 i7P1kyJVihEXCACjLviWhhap8paAzB0fRthN3c2ycLhFeO6gZbLKEmw8p1CX9KDW8N
-	 SbguwWfW2o5HA==
-Message-ID: <sashiko-outbox-247887@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] powerpc/trace: Print hcall names instead of opcode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gautam Menghani" <gautam@linux.ibm.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261203133921.1080661-1-gautam@linux.ibm.com>
-References: <20261203133921.1080661-1-gautam@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 13:48:52 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LqV0oLME
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=uyB2d7JldGTrGzC0YCKTHJcf0w2QHiOdrC
+	M0jtxiBRA=; b=LqV0oLMEMmU+fba07wdlcrCifyfaor2V4bU+IPZN9EkqC6T84k
+	Jb8CrYCtJTWxHjykz7bNyHKiL/iAm6HdT239FUR+krsrUEP0cmR9zm/Sj3HVD456
+	26CTWAt3/1XNCqZXrwNU4Q3sK163iF8ug1I7Rdf6WpnZ9IupuaEbJ5udg=
+Received: from ubuntu (unknown [101.5.155.157])
+	by web3 (Coremail) with SMTP id ygQGZQA3242SdhFrYrvpAA--.57140S5;
+	Thu, 03 Dec 2026 22:03:11 +0800 (CST)
+From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+To: qemu-devel@nongnu.org
+Cc: bin.meng@processmission.com,
+	tangtao1634@phytium.com.cn,
+	Chao Liu <chao.liu@processmission.com>,
+	Peter Maydell <peter.maydell@linaro.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	qemu-arm@nongnu.org,
+	kvm@vger.kernel.org
+Subject: [PATCH v3 03/22] target/arm: report SMCCC v1.1 support
+Date: Thu,  3 Dec 2026 22:02:37 +0800
+Message-ID: <b013ba4fe239aefb0119e014c293b55c97eba94d.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
+References: <cover.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,35 +64,93 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ygQGZQA3242SdhFrYrvpAA--.57140S5
+X-Coremail-Antispam: 1UD129KBjvJXoWxCr1DCw4DXF47uF47KF48Zwb_yoW5JFWkpF
+	W5Xrn8GryxX343Ga9xArWUZF15Ga9YkFn0yr47t3W8Wws8Jry5CrZ0g3ZakFZ8K39xua9r
+	AF12vr13KFWkXwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmab7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26rxl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEnc
+	xIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E
+	87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxV
+	Aaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6ry5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCj
+	c4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4
+	CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1x
+	MIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF
+	4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsG
+	vfC2KfnxnUUI43ZEXa7IU8zOJ5UUUUU==
+X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] powerpc/trace: commit message claims kvm_hcall_exit uses
-  HCALL_TRACE_SYMBOLS
---
+From: Chao Liu <chao.liu@processmission.com>
 
-commit c7596bdb09134592e46dab4bcefc6922c9babf92
-Author: Gautam Menghani <gautam@linux.ibm.com>
+Guests use the SMCCC version call to select the conduit for firmware
+services such as SCMI.  QEMU reports PSCI 1.1 but rejects the SMCCC
+version call, so a guest running with the SMC PSCI conduit never
+initializes SMCCC and cannot use SCMI over SMC.
 
-powerpc/trace: Print hcall names instead of opcode
+Advertise SMCCC 1.1 through PSCI_FEATURES and the SMCCC version call.
 
-This commit moves the hcall opcode-to-name mapping into a shared header so
-powerpc:hcall_entry, powerpc:hcall_exit, and kvm_hv:kvm_hcall_enter print
-symbolic hcall names.
+Signed-off-by: Chao Liu <chao.liu@processmission.com>
+Signed-off-by: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
+---
+ target/arm/kvm-consts.h |  5 +++++
+ target/arm/tcg/psci.c   | 15 +++++++++++++++
+ 2 files changed, 20 insertions(+)
 
-> Introduce a single mapping that can be used by powerpc:hcall_{entry/exit}
-> and kvm_hv:kvm_hcall_{enter/exit} tracepoints to print hcall names.
+diff --git a/target/arm/kvm-consts.h b/target/arm/kvm-consts.h
+index 9fba3e886d..ab64c91888 100644
+--- a/target/arm/kvm-consts.h
++++ b/target/arm/kvm-consts.h
+@@ -88,6 +88,11 @@ MISMATCH_CHECK(QEMU_PSCI_0_2_FN64_CPU_ON, PSCI_0_2_FN64_CPU_ON);
+ MISMATCH_CHECK(QEMU_PSCI_0_2_FN64_MIGRATE, PSCI_0_2_FN64_MIGRATE);
+ MISMATCH_CHECK(QEMU_PSCI_1_0_FN_PSCI_FEATURES, PSCI_1_0_FN_PSCI_FEATURES);
+ 
++/* SMCCC architecture calls. */
++#define QEMU_SMCCC_VERSION_FUNC_ID                0x80000000
++#define QEMU_SMCCC_ARCH_FEATURES_FUNC_ID          0x80000001
++#define QEMU_SMCCC_VERSION_1_1                     QEMU_PSCI_VERSION_1_1
++
+ /* PSCI v0.2 return values used by TCG emulation of PSCI */
+ 
+ /* No Trusted OS migration to worry about when offlining CPUs */
+diff --git a/target/arm/tcg/psci.c b/target/arm/tcg/psci.c
+index d8e01df762..81ca2fbb44 100644
+--- a/target/arm/tcg/psci.c
++++ b/target/arm/tcg/psci.c
+@@ -95,6 +95,20 @@ void arm_handle_psci_call(ARMCPU *cpu)
+     case QEMU_PSCI_0_2_FN_PSCI_VERSION:
+         ret = QEMU_PSCI_VERSION_1_1;
+         break;
++    case QEMU_SMCCC_VERSION_FUNC_ID:
++        ret = QEMU_SMCCC_VERSION_1_1;
++        break;
++    case QEMU_SMCCC_ARCH_FEATURES_FUNC_ID:
++        switch ((uint32_t)param[1]) {
++        case QEMU_SMCCC_VERSION_FUNC_ID:
++        case QEMU_SMCCC_ARCH_FEATURES_FUNC_ID:
++            ret = 0;
++            break;
++        default:
++            ret = QEMU_PSCI_RET_NOT_SUPPORTED;
++            break;
++        }
++        break;
+     case QEMU_PSCI_0_2_FN_MIGRATE_INFO_TYPE:
+         ret = QEMU_PSCI_0_2_RET_TOS_MIGRATION_NOT_REQUIRED; /* No trusted OS */
+         break;
+@@ -177,6 +191,7 @@ void arm_handle_psci_call(ARMCPU *cpu)
+     case QEMU_PSCI_1_0_FN_PSCI_FEATURES:
+         switch (param[1]) {
+         case QEMU_PSCI_0_2_FN_PSCI_VERSION:
++        case QEMU_SMCCC_VERSION_FUNC_ID:
+         case QEMU_PSCI_0_2_FN_MIGRATE_INFO_TYPE:
+         case QEMU_PSCI_0_2_FN_AFFINITY_INFO:
+         case QEMU_PSCI_0_2_FN64_AFFINITY_INFO:
+-- 
+2.53.0
 
-[Severity: Low]
-Should this refer to kvm_hv:kvm_hcall_enter instead of
-kvm_hv:kvm_hcall_{enter/exit}?
-
-In arch/powerpc/kvm/trace_hv.h, only kvm_hcall_enter is updated to use
-HCALL_TRACE_SYMBOLS.  kvm_hcall_exit is unchanged and only prints ret and
-hcall_rc using kvm_trace_symbol_kvmret and kvm_trace_symbol_hcall_rc, not t=
-he
-hcall name.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203133921.1080=
-661-1-gautam@linux.ibm.com?part=3D1
