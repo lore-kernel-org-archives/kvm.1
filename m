@@ -1,66 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306606;
-	b=vw7R8V8tGGs+1RPPPGGFaTLOY/ZccGKwNMX3PGk2Pvq+k4V+9qZvRnKkgwyqCRC9foT8
-	 bFQgFAIgEX5DPqHrrvR82fq/4rl2OQYGkn1jiuWSL+bf0KQ4Vn0ODHd8iXM9EN7gqNk7I
-	 OwLkb4ev6gJOxtDwVLnOury8N2scZAitrqU+SH0bJmgdGn5VB+5DwJyIL4/QJ2A7wfLLs
-	 LppVsbKjR+vYDjLjGqPzWiOVwPAUJ2zP4zG+k1kJvJF+CXZA6BHNaquOH5ni4QctxisLw
-	 He0fh41q+tt1p73s1qm+vH7i56XGcC03XOoKa7ksstrefT5FCXnKMnfcMuXy/uYV8dQ==
+	t=1796306663;
+	b=IjriOx6cho1oP0VDfcF7Xy33Y2uRSr75GWyZ5IFlaApM35wqEIg4uA8/jNfScxavrDKB
+	 h1w5HByeKzurBdYroYPKfLRmLg41HA/m/arDSinPei/BGtKRMpYOUgjiJTQcL1T2CZ6Pu
+	 KiLDlL8m+bl0x38JhSQUxqE9f0KQu2sU6qBTYNRm3+6X7bt6tonfN46iwQ0OX1Doqm+Ly
+	 8xKtKDrRkOrQSY/z68mSnXEJ0WsKnDeR6GqFB9ZyKNI6liMP42mc/BVsu4/34S6+n6T7e
+	 4xXaZqeT0hNBsA6NulVOdsu2xQLel+cc1Imz9QLNEuMcatwdUbsL8cJ/G/AgoI3Rblw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306606;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=YsUa4xdVSbJWLrFo+7kpl0ruUvblwyguu9NTrHwcteQ=;
-	b=PY9QP3lBcW7GiH6WRetL/53Hq5xxCw43ebp9t88cjhbcfzSWvbXALw5VCOtd3mJzawdz
-	 ZO/HI6pNOYywAzWexL4lKZCcXbfnHH6NCvY/b8RmGIDKk4D0Loqzxr4eqh6nmqPx42EyM
-	 ijnwbTuJueiqOOM5ubWlfd1rp7FJidWJb3dHBdwlFXB4o2X2cZqLQL/db1PN9gwHPLW34
-	 5Hq0XyTInH4MrZBLG4wh32iwj03ydDPZZouOC8/sPmMA+i0cZQAkt41lGaNV2uUVYBU0/
-	 mMEX8H/5mgLYnmsJP5vHNPvtCBC1uz2QRlVioGC6BGHfxpf8QSXXBP/uKqo6X0wnwIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306663;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=3e3Mcsi+3XFHsa1DMZwb6SdtvsFfh0tlFSZFPudF3gY=;
+	b=EIdoN3K0hkKnffj07Nc3gXUT2eMRcN3QbBmmEsmXYUe3vNmQFiOimEl4Mdwb2E1ugse+
+	 An9GiM3mW65zVPUvdin//P6ZJnikYJ2+BYbZrVhWWGT4yqVIPZ3y6wXcJ7q1CrG3bLSAc
+	 0SzenSrukfAIrU90knTrI+8n0d2lYklhN7hyu7rfCAaDRtWixhWHZdRYQTPGLsIlhQm3l
+	 f3vvQTfEsEyfggzTUQS2IRWk8BTFRwBdx05ih8Ie3+T4DFcGV6DS+Vz1/t2yx7mq/4bM7
+	 TsIVREz6OnLaTAdft+yMATsQEiXKFee0SEfM5P15CTcTlND8SVkxx7KnsezrhwbkjPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EE9L2ioN;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C1FE4606A33B
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 14:03:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1FE4606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ObtSTv/p";
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF778606A322
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 14:04:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF778606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=EE9L2ioN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ObtSTv/p
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so9023337a91.3
+        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 06:04:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=YsUa4
-	xdVSbJWLrFo+7kpl0ruUvblwyguu9NTrHwcteQ=; b=EE9L2ioNjxJyH3EFgOwlz
-	FwKFb8KYoWTF7pFKjQeiDCBfBnPsrUMUCfSmjft1d9WwmdlXyO+Qk50/+KJegZiT
-	cqI/+lK27u8mwBtayuGXkXUNK6/zJkdjLajeRQvVXL7xM5rJsKOd3Pz0oaMvZOJu
-	UcrZY5pEowZADagMQqug4I=
-Received: from ubuntu (unknown [101.5.155.157])
-	by web3 (Coremail) with SMTP id ygQGZQA3242SdhFrYrvpAA--.57140S2;
-	Thu, 03 Dec 2026 22:03:00 +0800 (CST)
-From: Yifan Wang <w-yf22@mails.tsinghua.edu.cn>
-To: qemu-devel@nongnu.org
-Cc: bin.meng@processmission.com,
-	tangtao1634@phytium.com.cn,
-	qemu-arm@nongnu.org,
-	qemu-block@nongnu.org,
-	kvm@vger.kernel.org,
-	Peter Maydell <peter.maydell@linaro.org>,
-	Pierrick Bouvier <pierrick.bouvier@oss.qualcomm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Alistair Francis <alistair@alistair23.me>,
-	Kevin Wolf <kwolf@redhat.com>,
-	Hanna Reitz <hreitz@redhat.com>,
-	Kuan-Wei Chiu <visitorckw@gmail.com>,
-	=?UTF-8?q?Marc-Andr=C3=A9=20Lureau?= <marcandre.lureau@redhat.com>,
-	Chao Liu <chao.liu@processmission.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>
-Subject: [PATCH v3 00/22] hw/arm: Add initial RK3588 and ROCK 5B support
-Date: Thu,  3 Dec 2026 22:02:34 +0800
-Message-ID: <cover.1796304943.git.w-yf22@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.53.0
+        d=gmail.com; s=20260707; t=1796306662; x=1796911462; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3e3Mcsi+3XFHsa1DMZwb6SdtvsFfh0tlFSZFPudF3gY=;
+        b=ObtSTv/pXX8ddkgrPQIFrTWasSj4jxy0+T6JX87y7FBgnkAtVjegAIODKm6itbbDkM
+         Fx9xiGMliZX/nSD4E/BhN1aZe7PfjpQ0ZZUomRJxs0dGvFw1oolU8L79o3FgfC18TL3e
+         EeAq15Pkz4Pri6VeAkSc5QpbZV45UmACzb9HxpqVFvtzM/OpS0xDVS4ILqb3tKmHCVEF
+         z8PQPvWFUBjDlLyoM315cl9KvZ3Vu48v4aXUtxtpQqrzsv3ZunloY+gzHdyx9Zq6jM4I
+         Zc4KodPkx5+hUAMKrMUJaA9RMm6qmAVu7AJD2hbIs6w8O4MSwu4yVbxaYhseLDmUrIei
+         Vf5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796306662; x=1796911462;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3e3Mcsi+3XFHsa1DMZwb6SdtvsFfh0tlFSZFPudF3gY=;
+        b=OZsSBFa9AbFUcZGUn1N61V9c1ONUnmrYpggTHCL48LxpZVfsAK0pVK2DyZMs2gkOm9
+         qEfqVSKGq2XvEFnNof4mT7bCZWoq4C9vBcgf7ws3obdqWi6MSoZ6zfh/feTdq+hqslsI
+         o5ethWEijYiGHJENHNiHf8fpPAzaDemIBV2HR09t3qr6XuJ2KmlfVAoqLv8OS4CO3Y+I
+         D15jugY3WZRDnSOoK+vdxJvshlAoB9xIalOsaG1uhPzix2MsJddAfDmBnu15jvEPnQmK
+         +fqRMUE4TI4IV1Ke0EpuOOFfZuLyBZhmKwVdXxTYui75kzrTepF5GeKmeGeBb09rSpgJ
+         HjlQ==
+X-Gm-Message-State: APuU4Z8S7Zo2aM/weJF/kxr2zH8MY7Fz16/vH5efmEbOpY/VOOFvtoL2
+	SUTrILHSNBcFLQ0fHQbD0A8RlurKxZOSXaf0/qfKAiwzts8jBJXy130P
+X-Gm-Gg: AZFdTZdgwF+B0NaLeiw5LxgRVmWh07FOPI1qWoq5H1rznZwE5A0vFAWosYDy36tWXwt
+	srMJ6n97GkOxtK1p/IKPyNrBLCNH0GPimR/8Ib47OCdbIWr4ulEaXKuTka1SmibNtg2MQkFHHBH
+	xk6hQFj8Ma4LG+kvqY1dwcs8xLD4oXJLbGg2kbN/tHuVp9w4hjQ/QsFzn80U2VGOzBn12fvFJ6V
+	qcIBSehiXhllLxDr+DecdrK9FEwP1oLZCuke89oU5/SFnHRMflwYs4+RmghZIab+8uQptusCINI
+	af/3U28kMbms3/IJ4WpZXRKLEJCdLHXkhdXn5ZTybQrEdDvtmMWLhBd3JjZe423AawSJzxidD6o
+	WZ+5CpzSi+kQ2fKGA19/AJAaCrbXsvH9auMn9TJoUba65ECUAuJXrLwerhK8hgXY+Ls/2fhMfWc
+	Y8X228UYu66MD3L/Yo7F3kWAMKwt/Ui/BIvBOUxAReGk/lsKvIkDLQtJJHIsVJv0QsEb+rGv1jc
+	D3+ZnpvIxFpAJ3LOePsSAk2rNHDWOk69yolw8IfQRZTgx+yZTCsyZZ6mjzJo8D1Evvocc6sNxG5
+	kRj8A1Ld6WCUWbWoVOHkrdIDRuIS/Stb22EkqD8cRDftBNiI1rxq4X99eWAHEoYO1XzScGTOhNG
+	ZQrOAFVm0ZzEahCWRi2NsbLsjSo35uEUIMs/lnJaGmUg0l8lwpw==
+X-Received: by 2002:a17:90b:39a7:b0:3b3:9ce9:f747 with SMTP id 98e67ed59e1d1-3b41c9b2d4fmr44182420a91.19.1796306661987;
+        Thu, 03 Dec 2026 06:04:21 -0800 (PST)
+Received: from [127.0.1.1] (M106072044160.v4.enabler.ne.jp. [106.72.44.160])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce0ea3d3402sm7873077a12.14.2026.12.03.06.04.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 06:04:21 -0800 (PST)
+From: Krzysztof =?utf-8?q?Wo=C5=9B?= <krzysztof.wos@gmail.com>
+To:
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] KVM: x86/mmu: Zap collapsible SPTEs on ranges with active
+ invalidations
+Date: Thu, 03 Dec 2026 13:51:59 +0000
+Message-ID: <179630591906.459399.8619305795048760319@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -70,150 +96,137 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ygQGZQA3242SdhFrYrvpAA--.57140S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxXr4kCr4UXF4xurWUAF17trb_yoW7JrWfpa
-	n8Arn8Grs7Gay3XrWSvF17JF4fX3WkWrW5Cw1xXrW8ArW3KF40kr1DKa1Yga4fXFy3XF15
-	AFn2qryrGw47ZFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBGb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
-	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXw
-	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
-	M4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW5Xw
-	CF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j
-	6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_GFv_WrylIxkGc2Ij64
-	vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_
-	Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0x
-	vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jUEfOUUUUU=
-X-CM-SenderInfo: fzn1wj2s6ptxtovo32xlqjx3vdohv3gofq/
 
-Hi,
+Fall back to zapping a collapsible non-leaf TDP MMU SPTE in
+recover_huge_pages_range() instead of promoting it in place when an
+in-progress mmu_notifier invalidation overlaps the candidate hugepage
+range [iter.gfn, iter.gfn + KVM_PAGES_PER_HPAGE(iter.level)).
 
-This series adds initial support for the Rockchip RK3588 SoC and the
-Radxa ROCK 5B board. It supports booting Linux through U-Boot SPL,
-TF-A BL31 and U-Boot from SPI NOR flash, as well as direct kernel boot.
+Under host_pfn_mapping_level()'s documented contract in
+arch/x86/kvm/mmu/mmu.c, installing a new mapping from the returned host
+mapping level requires holding mmu_lock and ensuring no mmu_notifier
+invalidation is in progress for the target range (or already holding a
+valid mapping covering the entire range).  By contrast, using the host
+mapping level solely to decide whether to zap an entry is safe even
+during an invalidation.
 
-The implementation includes the eight Cortex-A55/A76 CPUs, GICv3,
-architectural timers, SRAM, UARTs, and the Rockchip SPI flash controller.
-It also models the CRU, GRF, OTP, HPTIMER and CPU power control needed
-by the boot software.
+Because tdp_mmu_make_huge_spte() synthesizes a huge SPTE as soon as any
+single child leaf SPTE in the range is shadow-present, having a present
+non-leaf parent SPTE does not guarantee the absence of an active
+sub-range invalidation on sibling GFNs within that hugepage.  If
+kvm_mmu_notifier_invalidate_range_start() zapped a 4 KiB sub-range and
+released mmu_lock while mmu_invalidate_in_progress remains elevated and
+before the primary MMU updates or splits the host mapping, in-place
+promotion can transiently reinstall a huge SPTE over the invalidated
+sub-range.  For non-THP huge mappings where no subsequent full-PMD
+invalidation fires from __split_huge_pmd(), that stale mapping is not
+re-zapped before invalidate_range_end().
 
-Patches 1-5 extend DW8250 and ARM SMC support and add the XTX XT25F128
-flash device. Patches 6-17 add the RK3588 SoC, its devices and the ROCK
-5B board. Patches 18-20 add GRF, CPU power control and firmware boot
-support. Patches 21-22 add functional tests and documentation.
+Factor the locked [start, end) invalidation-overlap check out of
+mmu_invalidate_retry_gfn() into kvm_mmu_invalidate_range_in_progress()
+in include/linux/kvm_host.h.  When an active invalidation overlaps
+[iter.gfn, iter.gfn + KVM_PAGES_PER_HPAGE(iter.level)) in
+recover_huge_pages_range(), fall back to zapping the collapsible
+non-leaf SPTE (SHADOW_NONPRESENT_VALUE) instead of promoting in place so
+host_pfn_mapping_level()'s contract is honored without leaving pages
+permanently fragmented at 4 KiB after the one-shot dirty-log disable
+pass.
 
-Both boot paths have been tested with Linux 6.12.4, with U-Boot 2025.01
-and TF-A v2.12.0 used for the firmware boot path. The included functional
-tests cover booting to a Buildroot shell and reboot on both paths, and
-poweroff with direct kernel boot.
-
-Comments and suggestions are welcome.
-
-Thanks,
-Yifan
-
-Changes in v3:
-- Address UART feedback and correct the "Non-secure" spelling.
-- Add BL31 boot support with PMU CPU power control and CRU reset support.
-- Add GRF support and initialize firmware RAM information from -m to fix
-  U-Boot always reporting 512 MiB.
-- Rebase onto upstream master at fbb87b0d358a.
-
+Fixes: 13e2e4f62a4b ("KVM: x86/mmu: Recover TDP MMU huge page mappings in-place instead of zapping")
+Signed-off-by: Krzysztof Woś <krzysztof.wos@gmail.com>
+---
 Changes in v2:
-- Reuse the common UART LSR/FCR definitions in patch 1, as suggested
-  by Kuan-Wei Chiu.
-- Rebase onto upstream master at 9751c6235807.
+- Fall back to zapping the collapsible non-leaf SPTE instead of skipping
+  with continue when an invalidation overlaps the hugepage range,
+  avoiding leaving unaffected pages in a merged invalidation bounding
+  box fragmented at 4 KiB.
+- Factor kvm_mmu_invalidate_range_in_progress() into
+  include/linux/kvm_host.h and reuse it in mmu_invalidate_retry_gfn().
+- Clarify commit message regarding __split_huge_pmd()'s nested full-PMD
+  invalidation on THPs versus transient re-installation and non-THP
+  sub-range invalidations.
+- Link to v1: https://lore.kernel.org/kvm/179628525375.378593.18062933948337352088@gmail.com/
 
-v2:
-https://lore.kernel.org/qemu-devel/cover.1795893747.git.w-yf22@mails.tsinghua.edu.cn/
-v1:
-https://www.mail-archive.com/qemu-devel@nongnu.org/msg1243890.html
+Build-tested on x86_64 (GCC 15.2.0) with W=1, CONFIG_WERROR=y,
+CONFIG_KVM_WERROR=y, CONFIG_KVM_INTEL=m, CONFIG_KVM_AMD=m,
+CONFIG_KVM_SMM=y, CONFIG_KVM_XEN=y, and CONFIG_PROVE_LOCKING=y.
 
-Chao Liu (20):
-  hw/char/dw8250: implement the UART status register
-  hw/char/dw8250: expose the baudbase property
-  target/arm: report SMCCC v1.1 support
-  target/arm: allow machines to handle SMC calls
-  hw/block/m25p80: add the XTX XT25F128 SPI NOR flash
-  hw/arm: add the Rockchip RK3588 SoC
-  hw/timer: add Rockchip HPTIMER boot control
-  hw/arm/rk3588: add the unimplemented device map
-  hw/arm/rk3588: add the GICv3 interrupt controller
-  hw/arm/rk3588: add the UARTs
-  hw/misc: add the RK3588 clock and reset unit
-  hw/misc: add the RK3588 OTP controller
-  hw/ssi: add the Rockchip SPI flash controller
-  hw/misc: add RK3588 SCMI server
-  hw/arm/rk3588: wire up the SCMI server
-  hw/arm: add Radxa ROCK 5B board
-  hw/arm/rock-5b: connect the XTX XT25F128 SPI NOR flash
-  hw/arm/rock-5b: add firmware booting
-  tests/functional: add ROCK 5B boot tests
-  docs/system/arm: document the Radxa ROCK 5B machine
+Base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
-Yifan Wang (2):
-  hw/misc: add RK3588 general register files
-  hw/misc: add RK3588 CPU power control
+ arch/x86/kvm/mmu/tdp_mmu.c | 18 ++++++++++++++++++
+ include/linux/kvm_host.h   | 23 ++++++++++++++++-------
+ 2 files changed, 34 insertions(+), 7 deletions(-)
 
- MAINTAINERS                              |  23 +
- docs/system/arm/rock-5b.rst              |  90 ++++
- docs/system/target-arm.rst               |   1 +
- hw/arm/Kconfig                           |  16 +
- hw/arm/meson.build                       |   3 +
- hw/arm/rk3588.c                          | 500 +++++++++++++++++++
- hw/arm/rock-5b.c                         | 439 +++++++++++++++++
- hw/block/m25p80.c                        |  20 +
- hw/char/dw8250.c                         |  37 ++
- hw/char/serial.c                         |  21 -
- hw/misc/meson.build                      |   7 +
- hw/misc/rk3588-grf.c                     | 282 +++++++++++
- hw/misc/rk3588-pmu.c                     | 394 +++++++++++++++
- hw/misc/rk3588-scmci.c                   | 589 +++++++++++++++++++++++
- hw/misc/rockchip_cru.c                   | 250 ++++++++++
- hw/misc/rockchip_otp.c                   | 146 ++++++
- hw/ssi/Kconfig                           |   5 +
- hw/ssi/meson.build                       |   1 +
- hw/ssi/rockchip_sfc.c                    | 439 +++++++++++++++++
- hw/timer/meson.build                     |   1 +
- hw/timer/rockchip-hptimer.c              | 115 +++++
- include/hw/arm/arm-smc.h                 |  31 ++
- include/hw/arm/rk3588.h                  |  65 +++
- include/hw/char/serial.h                 |  25 +
- include/hw/misc/rk3588-grf.h             |  22 +
- include/hw/misc/rk3588-pmu.h             |  18 +
- include/hw/misc/rk3588-scmci.h           |  25 +
- include/hw/timer/rockchip-hptimer.h      |  20 +
- target/arm/helper.c                      |  80 +++
- target/arm/internals.h                   |   3 +
- target/arm/kvm-consts.h                  |   5 +
- target/arm/tcg/psci.c                    |  15 +
- tests/functional/aarch64/meson.build     |   2 +
- tests/functional/aarch64/test_rock_5b.py | 123 +++++
- 34 files changed, 3792 insertions(+), 21 deletions(-)
- create mode 100644 docs/system/arm/rock-5b.rst
- create mode 100644 hw/arm/rk3588.c
- create mode 100644 hw/arm/rock-5b.c
- create mode 100644 hw/misc/rk3588-grf.c
- create mode 100644 hw/misc/rk3588-pmu.c
- create mode 100644 hw/misc/rk3588-scmci.c
- create mode 100644 hw/misc/rockchip_cru.c
- create mode 100644 hw/misc/rockchip_otp.c
- create mode 100644 hw/ssi/rockchip_sfc.c
- create mode 100644 hw/timer/rockchip-hptimer.c
- create mode 100644 include/hw/arm/arm-smc.h
- create mode 100644 include/hw/arm/rk3588.h
- create mode 100644 include/hw/misc/rk3588-grf.h
- create mode 100644 include/hw/misc/rk3588-pmu.h
- create mode 100644 include/hw/misc/rk3588-scmci.h
- create mode 100644 include/hw/timer/rockchip-hptimer.h
- create mode 100755 tests/functional/aarch64/test_rock_5b.py
-
-
-base-commit: fbb87b0d358a3e8ab11d59bcdf80ac34c97f6e3e
--- 
-2.53.0
-
+diff --git a/arch/x86/kvm/mmu/tdp_mmu.c b/arch/x86/kvm/mmu/tdp_mmu.c
+index 44dad106f..af05a91b6 100644
+--- a/arch/x86/kvm/mmu/tdp_mmu.c
++++ b/arch/x86/kvm/mmu/tdp_mmu.c
+@@ -1800,6 +1800,24 @@ static void recover_huge_pages_range(struct kvm *kvm,
+ 		if (max_mapping_level < iter.level)
+ 			continue;
+ 
++		/*
++		 * If an in-progress mmu_notifier invalidation overlaps the
++		 * hugepage range, a subset of child SPTEs may have been zapped
++		 * while the host mapping is still huge, making in-place
++		 * promotion unsafe.  Fall back to zapping the collapsible
++		 * non-leaf SPTE, which obeys host_pfn_mapping_level()'s
++		 * contract and lets subsequent faults rebuild a huge SPTE once
++		 * the invalidation completes.
++		 */
++		if (kvm_mmu_invalidate_range_in_progress(kvm, iter.gfn,
++				iter.gfn + KVM_PAGES_PER_HPAGE(iter.level))) {
++			if (tdp_mmu_set_spte_atomic(kvm, &iter, SHADOW_NONPRESENT_VALUE))
++				goto retry;
++
++			flush = true;
++			continue;
++		}
++
+ 		r = tdp_mmu_make_huge_spte(kvm, &iter, &huge_spte);
+ 		if (r == -EAGAIN)
+ 			goto retry;
+diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
+index fe300a22a..e41136ae1 100644
+--- a/include/linux/kvm_host.h
++++ b/include/linux/kvm_host.h
+@@ -2196,9 +2196,8 @@ static inline int mmu_invalidate_retry(struct kvm *kvm, unsigned long mmu_seq)
+ 	return 0;
+ }
+ 
+-static inline int mmu_invalidate_retry_gfn(struct kvm *kvm,
+-					   unsigned long mmu_seq,
+-					   gfn_t gfn)
++static inline bool kvm_mmu_invalidate_range_in_progress(struct kvm *kvm,
++							gfn_t start, gfn_t end)
+ {
+ 	lockdep_assert_held(&kvm->mmu_lock);
+ 	/*
+@@ -2214,13 +2213,23 @@ static inline int mmu_invalidate_retry_gfn(struct kvm *kvm,
+ 		 */
+ 		if (WARN_ON_ONCE(kvm->mmu_invalidate_range_start == INVALID_GPA ||
+ 				 kvm->mmu_invalidate_range_end == INVALID_GPA))
+-			return 1;
++			return true;
+ 
+-		if (gfn >= kvm->mmu_invalidate_range_start &&
+-		    gfn < kvm->mmu_invalidate_range_end)
+-			return 1;
++		if (start < kvm->mmu_invalidate_range_end &&
++		    end > kvm->mmu_invalidate_range_start)
++			return true;
+ 	}
+ 
++	return false;
++}
++
++static inline int mmu_invalidate_retry_gfn(struct kvm *kvm,
++					   unsigned long mmu_seq,
++					   gfn_t gfn)
++{
++	if (kvm_mmu_invalidate_range_in_progress(kvm, gfn, gfn + 1))
++		return 1;
++
+ 	if (kvm->mmu_invalidate_seq != mmu_seq)
+ 		return 1;
+ 	return 0;
