@@ -1,171 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.70.18
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796265189;
-	b=pYWQZZOt1QP2wTl6dST/x83w63cvtukBk812bRqTJJ0tcKRMJ5AFqzPdPAkgp+4yhLcB
-	 rd14in4Qn+gU8pJP2HsJMBRZ2avhwPtbXS7RqmeQuq95I78+swIjEF/T7kb/6G6da49J9
-	 ioLT7cjW8B49/+yxcN5McPGnkzoL8JKNc6cjwWk/HRal3Bp7psyn4hVqZ3BoQ/LZ39eDy
-	 i6ntqt4WiIpmnZzZppdcWVS/FrMiflJp4R6ntrzkMwI79R3jJAklMX5vWsAgyDSxMx7ev
-	 JivgUq2p0YJsZz/6DqoeQa45dG4tEVAdSES/V7HH+m/l37B6yojvD47AM7DRvktSoYg==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265189;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 Authentication-Results-Original:x-ms-traffictypediagnostic:
-	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 x-checkrecipientrouted:nodisclaimer:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=KkGZRvEJNtJgZiLEKdTK/EPtCqoTM9X6nlQKTMvtazs=;
-	b=q/lMq58x4tYVAOzPA9rHtq/YqDRP7olX4Rr01wQ0KipHvz6XrSzfCQavUz6iCi73+36E
-	 gJhT3DaDYRQDxBOlyiuoRxUnFYEOY9BZgEwjeqz1fYxGBEv1t4VoDciHwKyUmNGF2IGLT
-	 Tl9ChFHZnp1KfyjNIB9PEVkC650loZu7zmkVeT2AutYyyO4hu3qhgXRBMix9oK1Psyyo0
-	 KtQ1Jee78A9m6j9ML9Sit5HlrGRTLprSxLsetRgabkp/bM79P+OIRKJk7m2xx1G6JoxDd
-	 5UJe0fuz6sKHm99xzTcyjAvi/3nV0aSk2YeFlH1ioUhbmOv7XvtsCXThu9IIZrTUGkg==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=NMy5QUmI;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=NMy5QUmI;
-	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.70.18
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011018.outbound.protection.outlook.com [52.101.70.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796266161;
+	b=Rui98GFVgUNoeh6JjnwQIfC4tBKHg/Ju+dZOx9iIvbaEn6OZGwXsPhgVksYdWn4ZDwPe
+	 Yd0nVtyJN/Cn8SbiGBfD+Tc55gVQZlaYaehE0ecyGAOlhPLSKagjBUWz32pQGvs8wR+vd
+	 YEE79mbkZS0/DYNWid5Dji9NwqGOEX/zumrFZaMeU8+A8BohrNzkdqMCGkByI8Wfqe038
+	 G3flQ8yv5m0wsTUjZ9pxj00bQkTMu+zvQh46b2ZWx+D1GBjDOWW5kr8+gBCahMzzuH2+e
+	 tqcpcbMxFoE+/mK+REvZ0otQ4786XjvRPRyet8pGbSbTUpSp5SCtSdQyZXXtueDSFHA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796266161;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=l7SzNh44PtZsQ+0ceUZal5J8f8kASFQytejGVdT25Uw=;
+	b=JlGyy+OCobdyDGJNQp6nKHUEKipoK3TURNvCUhH0SYwvrh6tJzyH4VHxgaepj6aDkxlX
+	 3BC8NajZv2Bipl3cWCmJNp54KYOb0M0sS10DOBR+Q3U9n4e1ffrOuPkTM9CWV4jV1rWcj
+	 5lw7jZVnRdU49kJVDgipFIjL7ux8hOBe3N2UTZ1/M4w0XMV70OIzoITNpJD3Gebk08SkC
+	 9hnP9RgICe58XU1DGmY4sny4YjlZHQ+4FRDzEECqeC+9wtSNAYguy3sfcHzkU7Koliuua
+	 bk3fN/vIuLgrPrLgrdCxws7oBWsao/I/qHiB28733vnVfbUve+MO8bAvUi5rmXbtVJw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b71GFWml;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B23D3606A322;
-	Thu,  3 Dec 2026 02:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B23D3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F313E606A322;
+	Thu,  3 Dec 2026 02:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F313E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=NMy5QUmI;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=NMy5QUmI
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=AAFrWoq0NtKSAIUeOWwS/VVc9/rBvM3bTIVMiCIIZ3R0v/b0UBSzrYN6PY+Fd/iklLglxFaR5SnMvD/hBsIi2fbLVbv2B3sl65aP6qHXwqI5hawFD9NrTkY3Bt6tdZDznN8BWwssRl3do8y+SabgBW0J9N6GA2TFHdv5my8Gjp+1wv/FHb8n3aR2Wa/40JPQ1b6MRnYd4Nrtfugklv3ppQfmSRH3TpX/21SRSl3Ft0iL2764cVAe5zsndDGRwH6WpyORTxo6fp3Qg42Gi1aqc2lWrWgc2mwb+hv8T4MsIo2ZvRL1PjPsnQUuhvZBV4U4S3/lN2NVHk4zx4q8+LWc3w==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KkGZRvEJNtJgZiLEKdTK/EPtCqoTM9X6nlQKTMvtazs=;
- b=CiM2hijrlIRgltnzqvB/QbwdwLRMBqjjJnkgeH8tVyFaMIq0e+G0/jFp5tIbT0NI+6vqVmJqdTczK80KwnHdn1lPlytwXsufj83NUnFBSrqM6+FJ2GsbcGdip9mrcEQZfmoy5zbEr+FTTdwVbBmlflyEho0pA3Ob+tnQCcX+1YCxF5DX9Wrndlo4ZGDtx89BMExyawVdHlXHk8/AwjyEnCMotJSrMnvs7d2grfsKi8dXdDhUEqmuJPsid1Gw2qPR9wNa+6oy+2UdxoCKqy71h5Ap2sUJkg/lchJtjGCq7Fk+sayEwc7JIL36LMO2QIIZvxEGI3Q/Jpu6Ckl62ZWMyQ==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=kernel.org smtp.mailfrom=arm.com; dmarc=pass
- (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
- (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KkGZRvEJNtJgZiLEKdTK/EPtCqoTM9X6nlQKTMvtazs=;
- b=NMy5QUmIbcpJUV+VVvGdcdUZKBKJSGi2rFU3N/gdAGyZ0D24zGO56xRzX85VgEaJ4vNfTvn6faBWulSzpPmYeGg1Qwz22REakLIig6F/YvAyJYnD5FUkbN47Wfomfo3lsfA7spXirV4che1Z2keID201gjP+rJZRbk7mNlLa1aA=
-Received: from AM6PR08CA0030.eurprd08.prod.outlook.com (2603:10a6:20b:c0::32)
- by FRWPR08MB11635.eurprd08.prod.outlook.com (2603:10a6:d10:1b2::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 02:33:01 +0000
-Received: from AM7PEPF00000052.EURPRD83.prod.outlook.com
- (2603:10a6:20b:c0:cafe::7a) by AM6PR08CA0030.outlook.office365.com
- (2603:10a6:20b:c0::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Thu, 3
- Dec 2026 02:33:01 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- AM7PEPF00000052.mail.protection.outlook.com (10.167.242.38) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.2
- via Frontend Transport; Thu, 3 Dec 2026 02:33:01 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DIesBmBbrAtwxapXW+jVJCtaqZFi0oBFph6vlTLNXW1vgPNe9yo4XvJYnJeJY4fuzCxh2KnqilRp5O3lK/GrKqDuCVYskVw1tg8Sp8EVW6Xsbo0dMMMDI6OdVGyhYC1l+BXEdTfavAwyKprW304+tVDBGh0Vb6TmhbgCPCS68CENtO2JXyHLOsLGI8KBNVks6DglhNfPY0c5x54nQvUpX0+qwu1DyMV5JUyq7F1nP4EOYAiW6AcS+05bohFqiX5p03Oh7KLw11fTAJxvvh9/k7rihEz1MgksKYHsgdAYfDEhPfy336fYq9tTt2aPOrQpHk44vxoJlYRGbE5iEUTjoA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KkGZRvEJNtJgZiLEKdTK/EPtCqoTM9X6nlQKTMvtazs=;
- b=doGjqcjAyn0doX+R0f1OwErkQ7WICBNwGugOOEvcB2Q+vISVPHqFCg3W44yFGyKv15GpetRpf8QYVTH7OVGjR+WoXWQnNa4DnA5estVFKN5q43ajF6bW7f4kalKNLiNJ8qYcMMYxycAcdgg+okx/CSQI/mlKF4NYOpEH1mfFQot7UjJTe21WTsD9ivqsHKN/3GrxSsTCTQgPMIMGGlhl+S7Jf3DEC6QqHIIjrqw1BFZvkBFb8xuLzkf18WmVPlGMhwp1iIwCyJ2pufLOkd60rGbhEaMqZMRsgQzrYZvJf1RLMlAPDbEeUzzv9KAEDlNrLxq/h+FS2sFjWnezB+jFpA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KkGZRvEJNtJgZiLEKdTK/EPtCqoTM9X6nlQKTMvtazs=;
- b=NMy5QUmIbcpJUV+VVvGdcdUZKBKJSGi2rFU3N/gdAGyZ0D24zGO56xRzX85VgEaJ4vNfTvn6faBWulSzpPmYeGg1Qwz22REakLIig6F/YvAyJYnD5FUkbN47Wfomfo3lsfA7spXirV4che1Z2keID201gjP+rJZRbk7mNlLa1aA=
-Received: from PAVPR08MB9795.eurprd08.prod.outlook.com (2603:10a6:102:31f::12)
- by DBBPR08MB5963.eurprd08.prod.outlook.com with HTTP via P2P; Thu, 3 Dec 2026
- 02:32:24 +0000
-Received: from PAVPR08MB9795.eurprd08.prod.outlook.com
- ([fe80::eb6a:cdda:3446:e445]) by PAVPR08MB9795.eurprd08.prod.outlook.com
- ([fe80::eb6a:cdda:3446:e445%7]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 02:32:23 +0000
-From: Justin He <Justin.He@arm.com>
-To: Marc Zyngier <maz@kernel.org>
-CC: "oupton@kernel.org" <oupton@kernel.org>, "fuad.tabba@linux.dev"
-	<fuad.tabba@linux.dev>, Joey Gouly <Joey.Gouly@arm.com>,
-	"seiden@linux.ibm.com" <seiden@linux.ibm.com>, Suzuki Poulose
-	<Suzuki.Poulose@arm.com>, "yuzenghui@huawei.com" <yuzenghui@huawei.com>,
-	Catalin Marinas <Catalin.Marinas@arm.com>, "will@kernel.org"
-	<will@kernel.org>, Mark Rutland <Mark.Rutland@arm.com>, "pbonzini@redhat.com"
-	<pbonzini@redhat.com>, "seanjc@google.com" <seanjc@google.com>,
-	"shuah@kernel.org" <shuah@kernel.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev"
-	<kvmarm@lists.linux.dev>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v3 4/4] KVM: arm64: nv: Allow the L1 VNCR page in
- cacheable PFNMAP memory
-Thread-Topic: [PATCH v3 4/4] KVM: arm64: nv: Allow the L1 VNCR page in
- cacheable PFNMAP memory
-Thread-Index: AQHdftYDeaL6AOLYt0icg7bKk+vqX7dJ1k+AgADCsgA=
-Date: Thu, 3 Dec 2026 02:32:23 +0000
-Message-ID:
- <PAVPR08MB9795C05106A4324E4B27C193F74B2@PAVPR08MB9795.eurprd08.prod.outlook.com>
-References: <20261128011447.3588988-1-justin.he@arm.com>
-	<20261128011447.3588988-5-justin.he@arm.com> <86a4mnycqc.wl-maz@kernel.org>
-In-Reply-To: <86a4mnycqc.wl-maz@kernel.org>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic:
-	PAVPR08MB9795:EE_|DBBPR08MB5963:EE_|AM7PEPF00000052:EE_|FRWPR08MB11635:EE_
-client-request-id: 73bdf59c-064e-4727-b856-fd48359a4c17
-request-id: 66b67f31-cf7b-4144-0d84-08df50e5a9c6
-X-MS-Office365-Filtering-Correlation-Id: ffd34f74-745b-40c1-f379-08df50e5c031
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261022075727099003|261102123227099003|261022105027099003|261028144727099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|38070700021;
-X-Microsoft-Antispam-Message-Info-Original:
- 5N4zhdQCCdAwdN8upFncQsvRsfzGnVF2usISAfqlYb3pgozt4bg/SJN+wl55aUulyAYcOkd4hlJVwnAivE6zQJ9Y2yQVFBeQuIRctKrlcUCo1XI4oqttjJDbpW+62ew88/mM09UEM7ItLurBXXXEYPCTT0yTGSMVuHLxgQfW97uzD2JpFsKiDD/0qDpQ3Yt60CyToJ/Lb1yYrRq50AM85QASnNDi4SpaybXpgEsrs6aDFf312x5xiEkj4pxTHjwSIk5MXQ9obbNDzK9q8GoiTosVpDps4Crn2lA2N7TEXcCIs/5wX2K1xL/sg6zbkr2xl4z4REFFJL4sIt2Ag7F7S0LJVZQc9yBQf/DfV3UAwGerlF7lbxM9x6P1fdkNLyI3aSZoQnCmZo3oAikyrJXR2Y9dk95Ejxrlp45pt+is90KvzC/3F7zVzrJCan6TA7PfwjNAmaxAtpU86+SPOUN9qDDDmkqksrm6r/LjE9SWKfhnsMyhm+ee3HmVY/IFBuDcML1H6ie5lvF2UneoJd370kWrLGFMkgPpxagU/WmtJJuE14YStKsp0hdg/MEgth4Mmvxp9lqRzr0+JNj6dDVCuqAvFw5ldMhRsR2XdWm3Q+z4gXU49JtFGrIDtu9qt8VWlhRTIW3xS2ZIp0FuBngzMcp7g+hxooHdJWz5AiurFjTOF0gjV0WI3GYPKdSdEMqnt85C1WbPdUQW27/U9ux2WFlwClDUM2CWaVDOeyB3APo=
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261022075727099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(38070700021);DIR:OUT;SFP:1101;
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b71GFWml
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796266160; x=1827802160;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=l7SzNh44PtZsQ+0ceUZal5J8f8kASFQytejGVdT25Uw=;
+  b=b71GFWmlwny2DXX9PBW67CD4v8MWHZYg7orEnqziCx3SuUl6y68Ub/oA
+   mEXyMk5U1sEtNZumWSMuXtcSRZcnhpraGQf5YfaY/L2ocxVqPuuALHvvq
+   yqRnWa98SRy5qW6GEv+J1T9T78M6AJy9Kym2wyhROQaxbKRKwLWm6kxB7
+   4JV2MyH4mN8FU8+tdxDDo7cFCmX7kxY/H3mPTQYvUaymg5fS2VjXWEonQ
+   bjz8h/3JQ6GtQVHXvehvAVkU+fvmDHFvuy+B78qfvqz7Cqzqw/DIT9GPb
+   NZjiIDV4ZJdHj2itrWmuVa6a7bgFBb42an3dc6vPUcje7jPjuCMHtFRqX
+   g==;
+X-CSE-ConnectionGUID: JUPBkWYzRDCh4I30KOJ/QA==
+X-CSE-MsgGUID: GHRmIdWBQ5uJ63rGkpoUaw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5106975"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5106975"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:49:20 -0800
+X-CSE-ConnectionGUID: rD3fU+baTOmvF76Bj07axw==
+X-CSE-MsgGUID: BdnIc+u2RWSun+stYnEvJQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13627738"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:49:11 -0800
+Message-ID: <a2173358-0a3f-4327-9dfb-89caeaf08440@linux.intel.com>
+Date: Thu, 3 Dec 2026 10:49:08 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -175,174 +72,255 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
- EziHZRHX4yX54PW+qlHEW5GKsgOSNk0yojLm+bd66lCVnK1XVx1++TOrDJLlo1vac2uSMvvS/tgYN7KewNRV7crpWgbbyoK4Z8ed/+xemt4sKL+VMclrK9OFsNcuotwxl6WF//CZFeA6NAlvfWM1eRkk1x64je0uzbuRGdsJ136HvyLaSEmW3GxtKSl7aMPpoPqhIgXvDGc7pheTnFWkBafKWP4VGtXRXuXXT3l1SPPhwv3MlbxsPE/rt0d8G+NkKJO7hRrKxSOMBEOIQBQ7WG1WG+2Lj3spj4zkkc4rKp5NIsqLq8CZSRG/v7h0m209rJ4HcZJMqveyebhhjJTikw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR08MB5963
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- AM7PEPF00000052.EURPRD83.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	66b67f31-cf7b-4144-0d84-08df50e5a9c6
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|1800799024|35042699022|376014|36860700016|23010399003|14060799003|82310400026|22082099003|56012099006|10067099003|261022105027099003|261021121427099003|261102123227099003|261021123027099003|261028144727099003|261026140227099003|261022075727099003|261026121527099003|261009223027099003|18002099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	aq5eT9z7Ih/o2wTCDqaXeI12FQux3drDCllkJTuSgA1SRJ74dsOcYgRT3KM/jC0QTrUvo5Ox+x+6lgCpVcdxm/wpNiEMAKjO5AOfmtC7u37cb9nb7TbReFHnep2yuH27CsbZHKjqOEhmTj4hiCaQvVUxaPUmR4nqiVMwFq37K02R7NuaPRPK6yHzGvVb7fsQNs+1QXcg/NVkqXvLNqSn4igYUI4/Z0ZyaoImBh9At5W1mPIbOZVYUaxI/edu26ruwRMVdZNbXgKXSoUpSmnCCLZGJknB8a3lNp7Ii+jE8hu1Hej5kXfWWT76zJnaZMyANfCca3vlD3H+C9ndB0II+nH/2DtEhHwa8956a4rYq7GJTmVR+Z4n3KHZgiDTRtKKfRcmf1Ja+i/U2GtOYNq5Q1dzo720EUuK6IfNneqNZlwJCGS4wZcKUGc30gJSsJ1vYgso0TsQMvlkt7P1i+SciikJ+5SIhqBEJHEb146HHyQ2NmPq2TIZho6rYfhddwV/jIXEdevuTqFBsb+EALRNcvDda322I3X67uRTOfr0MGW1LlbH4/5JO3Nk2wo9FLvHnV/SertHQc50bPih5RqM8XVm66lSBudTTdAocLj4053wkgDxUDQZRvKPVWRXoez0zZvdOsafY28pjqhYzy78/8/PDqdQqIZl2LVuyeUg5jMwc0Q2qAv8NwXSHSvxqcrCRRRIXgnrUsWk97AObeOoEw==
-X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(35042699022)(376014)(36860700016)(23010399003)(14060799003)(82310400026)(22082099003)(56012099006)(10067099003)(261022105027099003)(261021121427099003)(261102123227099003)(261021123027099003)(261028144727099003)(261026140227099003)(261022075727099003)(261026121527099003)(261009223027099003)(18002099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	9CZGSKiRZXfvRoLYyP2VXyJCI3UjOBl2HTx/UQxv8vGfXB/1pdI5meHobRFDv/hfpbeQNLNW19yVk85NNtvwBVkF0W5mf18lcqphr8t1TPUmUz/xQqSLt5KjoyF++puDT2Dmqkcx7oRN2YF2Y8hpQMygIGviDMAODGcGRZBKfG7sF23+HZf9n8A0uetQHu52iHyA5DbrA+XrNmZeYkQ6XFK1bLBNuo4HbgnCvIkrp77wQGIfV4jpQftJUf6c+GtpOFoIK0QpjYKdcsm++GLYUqY1O4bz80XYConINldtzTqjS3NRB0QS0irPfvYGze9Po0XH+reVc6ibihNOql+h0Y9e4rwLJbuqhbWW4/IDG2bk4WX/tf2339DJn81RlubCsM7LRdP6JeZLqbPmQ5F2iVpAApzMBaAi9iVEEJvkheJeSuQCnc6bnjt/0skvczdT
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 02:33:01.1079
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ffd34f74-745b-40c1-f379-08df50e5c031
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	AM7PEPF00000052.EURPRD83.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FRWPR08MB11635
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
+ Alexey Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+ patches@lists.linux.dev
+Subject: Re: [PATCH v10 10/18] PCI/TSM: Add helpers to prevent disconnect
+ while in use
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-11-aneesh.kumar@kernel.org>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261125081121.379481-11-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
+> Add PCI TEE Security Manager (TSM) helpers that prevent PF0 disconnect
+> while a function is in use. Validate the function's TSM association and
+> increment PF0's dsm_context_users count on get. Find PF0 through the
+> same function and decrement the count on put. Reject disconnect with
+> -EBUSY until all users have released it.
+> 
+> The caller must prevent removal of the function between get and put, for
+> example by keeping its VFIO device open. No per-call allocation is
+> needed.
+> 
+> Cc: Bjorn Helgaas <bhelgaas@google.com>
+> Cc: linux-pci@vger.kernel.org
+> Cc: Alexey Kardashevskiy <aik@amd.com>
+> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> Cc: Lukas Wunner <lukas@wunner.de>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   Documentation/ABI/testing/sysfs-bus-pci |  1 +
+>   drivers/pci/tsm.c                       | 79 ++++++++++++++++++++++---
+>   include/linux/pci-tsm.h                 | 14 +++++
+>   3 files changed, 85 insertions(+), 9 deletions(-)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-bus-pci b/Documentation/ABI/testing/sysfs-bus-pci
+> index be9126e56894..2906257eb610 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-pci
+> +++ b/Documentation/ABI/testing/sysfs-bus-pci
+> @@ -660,6 +660,7 @@ Contact:	linux-coco@lists.linux.dev
+>   Description:
+>   		(WO) Write the name of the TSM device that was specified
+>   		to 'connect' to teardown the connection.
+> +		The write fails with EBUSY if the TSM is in use.
 
-Hi Marc,
-> -----Original Message-----
-[...]
->=20
-> Same as for patch #1: these two paragraphs are better kept either in
-> the cover letter. Keep the commit message on point.
->=20
+"In use" is vague for an ABI document. Something like "while any
+function managed by this DSM is assigned to a TVM" would tell userspace
+what to undo before retrying.
 
-Agreed, I will move both test descriptions to the cover letter in v4.
+>   
+>   What:		/sys/bus/pci/devices/.../tsm/dsm
+>   Contact:	linux-coco@lists.linux.dev
+> diff --git a/drivers/pci/tsm.c b/drivers/pci/tsm.c
+> index 1423c64dc9c8..73f16a9a78ef 100644
+> --- a/drivers/pci/tsm.c
+> +++ b/drivers/pci/tsm.c
+> @@ -292,6 +292,51 @@ static int remove_fn(struct pci_dev *pdev, void *data)
+>   	return 0;
+>   }
+>   
+> +/**
+> + * pci_tsm_context_get() - Prevent disconnect of a device's PF0 TSM connection
+> + * @pdev: PCI function whose PF0 TSM connection must remain active
+> + * @tsm_dev: TSM that must manage the device's connection
+> + *
+> + * Verify that @pdev is connected to @tsm_dev and increment the DSM user count.
+> + * Each successful call requires a matching pci_tsm_context_put() for @pdev.
+> + * The caller must prevent removal of @pdev until that put, for example by
+> + * keeping the VFIO device open.
+> + *
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+> +int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+> +{
+> +	struct pci_tsm_pf0 *pf0;
+> +
+> +	guard(rwsem_read)(&pci_tsm_rwsem);
+> +	if (!pdev->tsm || !is_link_tsm(pdev->tsm->tsm_dev))
+> +		return -EOPNOTSUPP;
+> +
+> +	/* The device must be connected to the TSM requested by the caller. */
+> +	if (pdev->tsm->tsm_dev != tsm_dev)
+> +		return -EXDEV;
+> +
+> +	pf0 = to_pci_tsm_pf0(pdev->tsm);
+> +	guard(mutex)(&pf0->lock);
+> +	pf0->dsm_context_users++;
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(pci_tsm_context_get);
+> +
+> +void pci_tsm_context_put(struct pci_dev *pdev)
+> +{
+> +	struct pci_tsm_pf0 *pf0;
+> +
+> +	down_read(&pci_tsm_rwsem);
+> +	pf0 = to_pci_tsm_pf0(pdev->tsm);
+> +	mutex_lock(&pf0->lock);
+> +	if (!WARN_ON(!pf0->dsm_context_users))
+> +		pf0->dsm_context_users--;
+> +	mutex_unlock(&pf0->lock);
+> +	up_read(&pci_tsm_rwsem);
+> +}
+> +EXPORT_SYMBOL_GPL(pci_tsm_context_put);
+> +
+>   /*
+>    * Note, this helper only returns an error code and takes an argument for
+>    * compatibility with the pci_walk_bus() callback prototype. pci_tsm_unbind()
+> @@ -381,7 +426,7 @@ static void pci_tsm_unbind_all(struct pci_dev *pdev)
+>   	__pci_tsm_unbind(pdev, NULL);
+>   }
+>   
+> -static void __pci_tsm_disconnect(struct pci_dev *pdev)
+> +static int __pci_tsm_disconnect(struct pci_dev *pdev)
+>   {
+>   	struct pci_tsm_pf0 *tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
+>   	const struct pci_tsm_ops *ops = to_pci_tsm_ops(pdev->tsm);
+> @@ -392,18 +437,29 @@ static void __pci_tsm_disconnect(struct pci_dev *pdev)
+>   	pci_tsm_unbind_all(pdev);
+>   
+>   	/*
+> -	 * disconnect() is uninterruptible as it may be called for device
+> -	 * teardown
+> +	 * Refuse to disconnect the link until all contexts have been released.
+> +	 *
+> +	 * disconnect() is uninterruptible as it may also be called for device
+> +	 * teardown.
+>   	 */
+>   	guard(mutex)(&tsm_pf0->lock);
+> +	if (tsm_pf0->dsm_context_users)
+> +		return -EBUSY;
+> +
+>   	pci_tsm_walk_fns_reverse(pdev, remove_fn, NULL);
+>   	ops->disconnect(pdev);
+> +	return 0;
+>   }
+>   
+> -static void pci_tsm_disconnect(struct pci_dev *pdev)
+> +static int pci_tsm_disconnect(struct pci_dev *pdev)
+>   {
+> -	__pci_tsm_disconnect(pdev);
+> +	int ret = __pci_tsm_disconnect(pdev);
+> +
+> +	if (ret)
+> +		return ret;
+> +
+>   	tsm_remove(pdev->tsm);
+> +	return 0;
+>   }
+>   
+>   static ssize_t disconnect_store(struct device *dev,
+> @@ -425,7 +481,10 @@ static ssize_t disconnect_store(struct device *dev,
+>   	if (!sysfs_streq(buf, dev_name(&tsm_dev->dev)))
+>   		return -EINVAL;
+>   
+> -	pci_tsm_disconnect(pdev);
+> +	rc = pci_tsm_disconnect(pdev);
+> +	if (rc)
+> +		return rc;
+> +
+>   	return len;
+>   }
+>   static DEVICE_ATTR_WO(disconnect);
+> @@ -768,10 +827,12 @@ static void __pci_tsm_destroy(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+>   	else if (tsm_dev != tsm->tsm_dev)
+>   		return;
+>   
+> -	if (is_link_tsm(tsm_dev) && is_pci_tsm_pf0(pdev))
+> -		pci_tsm_disconnect(pdev);
+> -	else
+> +	if (is_link_tsm(tsm_dev) && is_pci_tsm_pf0(pdev)) {
+> +		if (pci_tsm_disconnect(pdev))
+> +			pci_warn(pdev, "TSM connection is still in use\n");
 
-> >
-> > Signed-off-by: Jia He <justin.he@arm.com>
-> > ---
-> >  arch/arm64/include/asm/kvm_mmu.h |  2 ++
-> >  arch/arm64/kvm/mmu.c             |  2 +-
-> >  arch/arm64/kvm/nested.c          | 38 +++++++++++++++++++++++++++-----
-> >  3 files changed, 35 insertions(+), 7 deletions(-)
-> >
-> > diff --git a/arch/arm64/include/asm/kvm_mmu.h
-> b/arch/arm64/include/asm/kvm_mmu.h
-> > index 32392abf2e21..e59c6603b137 100644
-> > --- a/arch/arm64/include/asm/kvm_mmu.h
-> > +++ b/arch/arm64/include/asm/kvm_mmu.h
-> > @@ -385,6 +385,8 @@ static inline void kvm_fault_unlock(struct kvm *kvm=
-)
-> >  		read_unlock(&kvm->mmu_lock);
-> >  }
-> >
-> > +bool kvm_vma_is_cacheable(struct vm_area_struct *vma);
-> > +
-> >  /*
-> >   * ARM64 KVM relies on a simple conversion from physaddr to a kernel
-> >   * virtual address (KVA) when it does cache maintenance as the CMO
-> > diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> > index 1db10d8d6db7..cbd563ba4dd9 100644
-> > --- a/arch/arm64/kvm/mmu.c
-> > +++ b/arch/arm64/kvm/mmu.c
-> > @@ -1639,7 +1639,7 @@ static bool kvm_vma_mte_allowed(struct
-> vm_area_struct *vma)
-> >  	return vma->vm_flags & VM_MTE_ALLOWED;
-> >  }
-> >
-> > -static bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
-> > +bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
-> >  {
-> >  	switch (FIELD_GET(PTE_ATTRINDX_MASK, pgprot_val(vma-
-> >vm_page_prot))) {
-> >  	case MT_NORMAL_NC:
-> > diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> > index 523d71d4df13..d3b77ed53ef6 100644
-> > --- a/arch/arm64/kvm/nested.c
-> > +++ b/arch/arm64/kvm/nested.c
-> > @@ -1553,6 +1553,37 @@ static u64 read_vncr_el2(struct kvm_vcpu *vcpu)
-> >  	return (u64)sign_extend64(__vcpu_sys_reg(vcpu, VNCR_EL2), 48);
-> >  }
-> >
-> > +/*
-> > + * Allow a non-memory PFN only if it comes from a cacheable VM_PFNMAP
-> or
-> > + * VM_MIXEDMAP VMA and the system supports cacheable PFNMAP at
-> stage-2. The
-> > + * VMA is looked up after the PFN has been faulted in: the caller must=
- check
-> > + * mmu_invalidate_retry() against a sequence count sampled before the
-> > + * fault-in.
-> > + */
->=20
-> This applies to normal mapping as well, doesn't it? We already have
-> the non-gmem path doing VMA lookups, so this seems rather superfluous.
-> Unless this is covering something else?
->=20
+This will cause leaks and use-after-free. A warning is not a good
+solution for such BUSY case in a cannot-fail path.
 
-Yes, this adds a second VMA lookup for PFNMAP. The existing lookup
-in hva_to_pfn_remapped() doesn't expose the VMA attributes to
-kvm_translate_vncr(), so the patch looks up vm_page_prot again.
-PFNs in the linear map bypass this lookup.
+> +	} else {
+>   		pci_tsm_fn_exit(pdev);
+> +	}
+>   }
+>   
+>   void pci_tsm_destroy(struct pci_dev *pdev)
+> diff --git a/include/linux/pci-tsm.h b/include/linux/pci-tsm.h
+> index 6fe3d0ea875f..38b03d71e3f3 100644
+> --- a/include/linux/pci-tsm.h
+> +++ b/include/linux/pci-tsm.h
+> @@ -110,11 +110,13 @@ struct pci_tsm {
+>    * struct pci_tsm_pf0 - Physical Function 0 TDISP link context
+>    * @base_tsm: generic core "tsm" context
+>    * @lock: mutual exclustion for pci_tsm_ops invocation
+> + * @dsm_context_users: users preventing DSM disconnect
+>    * @doe_mb: PCIe Data Object Exchange mailbox
+>    */
+>   struct pci_tsm_pf0 {
+>   	struct pci_tsm base_tsm;
+>   	struct mutex lock;
+> +	unsigned int dsm_context_users;
+>   	struct pci_doe_mb *doe_mb;
+>   };
+>   
+> @@ -165,6 +167,8 @@ int pci_tsm_bind(struct pci_dev *pdev, struct kvm *kvm, u32 tdi_id);
+>   void pci_tsm_unbind(struct pci_dev *pdev);
+>   void pci_tsm_tdi_constructor(struct pci_dev *pdev, struct pci_tdi *tdi,
+>   			     struct kvm *kvm, u32 tdi_id);
+> +int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev);
+> +void pci_tsm_context_put(struct pci_dev *pdev);
+>   #else
+>   static inline int pci_tsm_register(struct tsm_dev *tsm_dev)
+>   {
+> @@ -180,5 +184,15 @@ static inline int pci_tsm_bind(struct pci_dev *pdev, struct kvm *kvm, u64 tdi_id
+>   static inline void pci_tsm_unbind(struct pci_dev *pdev)
+>   {
+>   }
+> +static inline int
+> +pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline void pci_tsm_context_put(struct pci_dev *pdev)
+> +{
+> +}
+> +
+>   #endif
+>   #endif /*__PCI_TSM_H */
 
-I'd prefer to keep this local to arm64 for v4 to stay aligned
-with the stage-2 fault path, unless you'd rather extend the
-generic fault-in interface to reuse the existing lookup.
-
-I also reproduced a spurious SEA when replacing PFNMAP with shmem
-using MAP_FIXED. In v4, both PFN fault-in errors and cacheability
-failures are checked after mmu_invalidate_retry() under mmu_lock,
-before SEA injection. If an invalidation is detected, KVM retries
-instead.
-
-> > +static bool vncr_pfn_is_cacheable(struct kvm_memory_slot *memslot, gfn=
-_t
-> gfn,
-> > +				  kvm_pfn_t pfn)
-> > +{
-> > +	struct vm_area_struct *vma;
-> > +	unsigned long hva;
-> > +	bool ret =3D false;
-> > +
-> > +	if (pfn_is_map_memory(pfn))
-> > +		return true;
-> > +
-> > +	if (!kvm_supports_cacheable_pfnmap())
-> > +		return false;
-> > +
-> > +	hva =3D gfn_to_hva_memslot_prot(memslot, gfn, NULL);
-> > +
-> > +	mmap_read_lock(current->mm);
-> > +	vma =3D vma_lookup(current->mm, hva);
-> > +	if (vma && (vma->vm_flags & (VM_PFNMAP | VM_MIXEDMAP)))
-> > +		ret =3D kvm_vma_is_cacheable(vma);
-> > +	mmap_read_unlock(current->mm);
-> > +
-> > +	return ret;
-> > +}
-> > +
-> >  static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
-> >  {
-> >  	struct kvm_memory_slot *memslot;
-> > @@ -1625,12 +1656,7 @@ static int kvm_translate_vncr(struct kvm_vcpu
-> *vcpu, bool *is_gmem)
-> >  		writable =3D !(memslot->flags & KVM_MEM_READONLY);
-> >  	}
-> >
-> > -	/*
-> > -	 * FIXME: This check is too restrictive as KVM allows cacheable memor=
-y
-> > -	 * attributes for PFNMAP VMAs that have cacheable attributes in host
-> > -	 * stage-1.
-> > -	 */
-> > -	if (!pfn_is_map_memory(pfn)) {
-> > +	if (!vncr_pfn_is_cacheable(memslot, gfn, pfn)) {
-> >  		kvm_release_faultin_page(vcpu->kvm, page, true, false);
-> >  		fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
-> >  		return -EINVAL;
->=20
-> Otherwise looks OK to me.
->=20
-Thanks for the review.
-
-Best Regards,
-Jia He (Justin)
-
+Thanks,
+baolu
