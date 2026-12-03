@@ -1,68 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262269;
-	b=geKB6jNGI3PFe3ISdJ3k+gz0dgM7YfLDx/NnWpJsjRdab1n84h0Ck92LWT3yI+Qp0apA
-	 Z+1nmNYvoTgEH1+i+E2fUoIlx4wFpKCagBYfKIE5MOQh3aPIQPPgy2bbjeCCKmyDjD8Wc
-	 gm+QNR7r+BfUzmlZ++2vQJ8lBbzX1z34JhZ9ZJSynMZ9fSdH7pKs8Ye/sBNdK13fANoT8
-	 g/eRtCfDqJ7DhhKzLqeeHYH02+fWc/qGdoiW8UNLdIOWghHQCLp1H/EVDTFCdbkjowute
-	 zIX16A0F8yubZBV6j4WNQbr0KqhuxfBVqQtOT3aKzEoHOnA6ma2/NTzIe/vgZge1hBA==
+	t=1796263642;
+	b=N2kMqh8bCRCgbRvPdQ9y2yzqjEZDwPtp3kpsFjk42dBQmZ+UCoTHva5BodlNONcCItcZ
+	 j6Ekhguz+FC3Sdob3GFw29zpTsIxLyrN2CaNtxoURltSKcjY35KUpIjyDLfV34Z/humgp
+	 fErq0JshXaitgAs4gOhGgM5UsKVKczO7jEAyrYE8SR3A40f6uTdVHlg6i6md4wLw0DAks
+	 6Cl4zQlYjUVqLpmqLcAeedbivQsqMPRM3PZcljaG239RqZnVa2xD1n5nhVSJVGDL9J6OH
+	 HzXFKzFlYdm3MyscoZo4R7JSvl8HCQPwyW5wStVDcNFnOLIeNsyLouexOegdELrHPgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262269;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=fTYzFaWPKY75wIwh5mpMyUxrjzaS7mRxSt1UwABQoD4=;
-	b=2WufkiJdW2j7XdVEiGrbwBnsngZ6vYtryZ2JE84dbQGGc+1F7y7i2RA1TUKdyaWNcz+3
-	 h/Xl2TmRueQaczQM76JleowVcYDFALjZ/ig0Lbwg6vQdvcgKAiHg1W6aGcpdjCIASXMMZ
-	 KC3+uFEuWsaztF1j/15VNfHdChJtiPz4+PDrtRf4T9rtCx3+SM5HNsX4OIDMrXvikrzK9
-	 vl3s4pW4ieCErIkmhU2vQNuUg3xBu95hgGiip0/mm1wrcfG6P4jaJKd0NfNJS97TXtPrv
-	 cbTmd0AOLQ/Can7N/UhYTgcc/qgwCHnTH0iN7512EpyhEldAJ/ipnTgQEvoFawdTanQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263642;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=Wne3VlxtMwZkz7vTK/F2dcAhFR8ooFECygAhI9FBa7o=;
+	b=MuODJQgSreS7TswSKQ9ey1fHvC+ET0jzO1/NRmeycMY3X4nYarloROpkC5Lyydenq8KT
+	 BZQ48UVMV0qFgNgK6k2EBWDHoJOsCtf8DdnDH5ZppyPY8j64j4En0hsDT2ZseNshmXoQC
+	 tvCAFxVW2Ro6gKGRwpP7plNDCz/Lly8go2AYrv3Ep+BNG5j7cDG24nVRoz5EEyDhgXfyx
+	 ua2fEfDH70LDb8xl3pJBwT+VuC3TddBrFDpncIRF16v/5u+n0caGt1grcrp/U6Ulmd1+3
+	 6The3nxgGnTmehFXh56t2B8L+tCnjo0u1203y7To1AC3Be636H3wcoi13D6URgMFAqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T9EvDdau;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dCizOYU0;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5C9606A332;
-	Thu,  3 Dec 2026 01:44:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A5C9606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EBF606A322;
+	Thu,  3 Dec 2026 02:07:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76EBF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T9EvDdau
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796262269; x=1827798269;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=fTYzFaWPKY75wIwh5mpMyUxrjzaS7mRxSt1UwABQoD4=;
-  b=T9EvDdauiKy76rqY69TCqSI91kkwdK/v06EaWPM1KbIXkQnEIm8fIiM2
-   GfyCVKD+U1/marDQtFdxNnaWDQ5Ll359tXektj2qdiDIIu9Gy3dJpbgl+
-   +R7lKse9dQxEcegqBJ4PX83xjqtqD8/R6l7fFB+m4WuGKfyjcdZnpMT51
-   hbTk4OM7vhUF68TOTimwe/XxR3WzMYQcQvtWSKO/6RnMqvW00Y0p1EC6H
-   BwO5WOwAjQOdQhyBlcqLut6re/5vYWFKqNm5jlaAkLavgW/ov7L5d2AWw
-   40P6Yy67Th4jsclZEHKsf5oeo8G8KDH1pTSj5Oc4J9QYLey/yD7Tg9TnZ
-   g==;
-X-CSE-ConnectionGUID: JyEKdfcvSXaQD0fzcd87xA==
-X-CSE-MsgGUID: Ey67E7p8SQ2/HAR9eIw+Cw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5065958"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5065958"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 17:44:28 -0800
-X-CSE-ConnectionGUID: FVdBKBjESnatx5foSOggsw==
-X-CSE-MsgGUID: vXsPFyJEQjusYVk3jRTV3A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="14202114"
-Received: from unknown (HELO [10.238.2.182]) ([10.238.2.182])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 17:44:23 -0800
-Message-ID: <286d72f3-941f-4f39-a9ab-6903fa2762f9@linux.intel.com>
-Date: Thu, 3 Dec 2026 09:44:21 +0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dCizOYU0
+Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B305jK0457815;
+	Wed, 2 Dec 2026 18:06:55 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=Wne3VlxtMwZ
+	kz7vTK/F2dcAhFR8ooFECygAhI9FBa7o=; b=dCizOYU0/ky1arrV3jPhMCszBCH
+	6/PSlm7T11mHMvUlPTsMkLvmqrXiXV92RNk6qrbjyBd+ofVaUAOOtSQgSxgKsk0v
+	tY/RHt7ribUzVTO/EgKoSQ2fJ155bt0lZp1w09kL3PoyrUkDeRLzjp24XqJ7vwQE
+	rBmKw7iQLCoD86gEg5aNt8fAsA6RXagk5hdwBNtKESAwmBsGfT2oFbllaRi8Z3qH
+	vjobtAjYYYhxokZTeKYSnxNM0pje51PDk+F7OFNoRyRbDxH9z0ubWqZ9ntqglNq9
+	0K5NYIAezJ5yMd0r0nAoE73/RLT/wA/qF/t9eirBStcHg2EZkuR98LSBH6A==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jawbv8paq-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 02 Dec 2026 18:06:55 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 3 Dec
+ 2026 02:06:54 +0000
+Date: Wed, 2 Dec 2026 18:06:54 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Stefano Garzarella <sgarzare@redhat.com>
+CC: "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        "Jonathan
+ Corbet" <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        "Stefan
+ Hajnoczi" <stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        "Jason Wang" <jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v8 0/7] vsock: assign the guest vsock device to
+ a network namespace
+Message-ID: <axDOvpwmS+mR6cyd@devvm29614.prn0.facebook.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <axBfZ6dAEoqFJVBY@sgarzare-redhat>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,78 +98,107 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 22/26] KVM: x86/pmu: Put the mediated PMU context
- lazily on slowpath VM-Exits
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Sean Christopherson <seanjc@google.com>,
- Peter Zijlstra <peterz@infradead.org>, Paolo Bonzini <pbonzini@redhat.com>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Kan Liang <kan.liang@linux.intel.com>,
- Mingwei Zhang <mizhang@google.com>, Jim Mattson <jmattson@google.com>,
- Zide Chen <zide.chen@intel.com>, linux-perf-users@vger.kernel.org,
- kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261124002303.1785363-1-yosry@kernel.org>
- <20261124002303.1785363-23-yosry@kernel.org>
- <996526e8-97e3-4161-8e83-f10af12b9530@linux.intel.com>
- <CAO9r8zOeqNw-ihCVPxj+JwRYmZ1MBBSVCVC1JLPWOr9PEbwWmg@mail.gmail.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <CAO9r8zOeqNw-ihCVPxj+JwRYmZ1MBBSVCVC1JLPWOr9PEbwWmg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <axBfZ6dAEoqFJVBY@sgarzare-redhat>
+X-Proofpoint-GUID: ZqlOkgbuGX5ZzKUWKH7pg_Q1xz5c-gTi
+X-Proofpoint-ORIG-GUID: ZqlOkgbuGX5ZzKUWKH7pg_Q1xz5c-gTi
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAwOCBTYWx0ZWRfXywZJfbBDeQwj
+ z2YCJfESWZSXf3wXhr+uK2T/h92kLT9SxfZ82Gjc5Im0Saf3JqKs/7yy21TpgwLrCJTpG2N8W3g
+ /UPXp4DIvJtTGdrj/SCeMJChM+WJhog=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAwOCBTYWx0ZWRfX2gqIgyUQJGX+
+ Vgpcd/2Q4XxJDWBmS0JgbMYJu4yjDiN47/OQuLxfZGYrAGL/R/ygdberywrCKSgYUG90pg8F9rG
+ kjAt1pjZqPQSm8K/R7LhFv2/7eU/Uf4bFXgNKMQmDZ+NP2SXHcnkWtgJuk8owDTFiHgCFF/HhHC
+ bqDxttEFS/VzsHLl21+GsZc2BNd+cSu/0q6fFY+qFy6GLavPtSwlCnkXPqV6xfL277Ehl9+pPLY
+ 7uMwQaYyZgbfNhz1neFtpiJy7Tbf8VGNVWftArAkuO0LjcKDJ1GoMrwkE3lolTA05qqRzxF8Jal
+ WlJcqIsccBGkt8Kj+UtdR5xeuVrriXXlaaov3C2NX2NnjtHwW9PZDNIpiqO2faAqnIqQuo4sdBT
+ COF3NbAzBqNpIiwDK9K+hBK8sgVJujmEkDPpxZ09JXL523eggz91V6vt9v10iUzYy/b+wZsqzVT
+ IRHPTrIaax9TEfwz+eg==
+X-Authority-Analysis: v=2.4 cv=Ao97T+9P c=1 sm=1 tr=0 ts=6b10cebf cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=20KFwNOVAAAA:8 a=FX3rGARlmeLr0HBe6AcA:9 a=CjuIK1q_8ugA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_07,2026-12-02_07,2025-10-01_01
 
+On Wed, Dec 02, 2026 at 07:15:14PM +0100, Stefano Garzarella wrote:
+> On Mon, Nov 30, 2026 at 05:06:48PM -0800, Bobby Eshleman wrote:
+> > vsock network namespaces let a host put each VM in a namespace of its
+> > own. A guest has no equivalent yet. It has a single G2H device that
+> > cannot be assigned to a network namespace.
+> > 
+> > This series lets a guest move that device into a network namespace. A
+> > new generic netlink family, "vsock", supports the command
+> > VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
+> > by fd or PID, or else to the namespace the request was sent from. The
+> > namespace's existing ns_mode then decides who may use it: a "global"
+> > namespace shares the device with every other global namespace, and a
+> > "local" namespace keeps the host connection to itself. The device starts
+> > out in the initial namespace, so until the command is issued global
+> > namespaces see no change, and local namespaces still cannot use it.
+> > There is no explicit unassign as assigning the device back to the
+> > initial namespace is equivalent.
+> > 
+> > The command requires CAP_NET_ADMIN in the initial user namespace, so
+> > that an unprivileged user namespace cannot claim the device.
+> > 
+> > Connections that can no longer reach the device after a move are reset,
+> > so that a namespace which has lost access cannot keep using a socket it
+> > opened while it still had access. They are reset the same way as when
+> > the device is removed, so to the old namespace a move looks like an
+> > unplug. The assignment holds a reference on the namespace, so deleting
+> > that namespace does not move the device; only another assignment does.
+> > 
+> > Because a move looks like an unplug, swept sockets share two known
+> > issues with unplug and replug: connect() can fail with ECONNRESET and
+> > leave the socket SS_CONNECTED, and shutdown() and credit updates can
+> > still be sent once the device is reachable again. These will be
+> > addressed in a separate series.
+> > 
+> > A socket swept while connect() sleeps hits the same connect() vs reset
+> > race as on unplug, which is fixed separately in net. This series builds
+> > and applies without it:
+> > https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
+> > 
+> > Transports opt in through a new netns_assign_allow flag. Only
+> > virtio-vsock sets it here, because it is the only guest transport
+> > that I am able to test against.
+> > 
+> > Based off of Stefano's original series:
+> > https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
+> > 
+> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
+> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
+> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+> > ---
+> > Changes in v8:
+> > - When the device moves to a netns that can no longer reach it, model
+> >  the behavior after a device unplug instead of a peer RST. This
+> >  simplifies the code by reusing vsock_for_each_connected_socket() and
+> >  dropping the lock_sock() sweep, vsock_g2h_assign_mutex and the
+> >  SOCK_DONE/peer_shutdown/TCP_CLOSING juggling
+> > - Drop cancel_pkt() of swept sockets, so purged skbs no longer leave
+> >  vvs->bytes_unsent elevated (Sashiko)
+> > - Swept sockets now behave as after an unplug: recv() returns -ENOTCONN
+> >  rather than EOF, and SIOCINQ may report bytes that recv() can no longer
+> >  read (fixing that requires recvmsg() to drain regardless of socket
+> >  state)
+> > - Fix stale comments
+> > - Rebased to latest net-next, the tap netns fix is now merged
+> > - Link to v7: https://lore.kernel.org/r/20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com
+> > 
+> 
+> Aaaaa, I tried spending time today to review this, but I failed, sorry :-(
+> 
+> FYI I'll be travelling till Dec 8, so on Dec 9 this will be my priority.
+> 
+> Sorry about that!
+> Stefano
 
-On 12/3/2026 5:04 AM, Yosry Ahmed wrote:
-> On Wed, Dec 2, 2026 at 1:32 AM Mi, Dapeng <dapeng1.mi@linux.intel.com> wrote:
->>
->> On 11/24/2026 8:22 AM, Yosry Ahmed wrote:
->>> Instead of putting the guest's mediated PMU context on every slowpath
->>> VM-Exit, only put it on slowpath VM-Exits if perf has events conflicting
->>> with the mediated PMU, i.e. events on mediated-capable PMUs or on PMUs
->>> that deliver interrupts like guest PMIs.  Otherwise, leave the guest
->>> context loaded while handling slowpath VM-Exits, and put it when the
->>> vCPU is put (including when the vCPU task is scheduled out), or when
->>> perf reclaims the mediated PMU before accessing it for the host.
->>>
->>> Saving and restoring the guest's PMU state on every slowpath VM-Exit is
->>> expensive.  Below is the throughput (median of 10 x 5s runs) of a CPUID
->>> loop in a guest and of netperf TCP_RR between two guests, on AMD Turin
->>> and Intel Granite Rapids, with a mediated PMU before (eager) and after
->>> (lazy) this change, and without a vPMU.  The rows are without perf
->>> events (idle), and with perf events in the guest, in the host, or both:
->>>
->>>                           Turin                   Granite Rapids
->>>                  eager     lazy   no vPMU     eager     lazy   no vPMU
->>>   CPUID/s:
->>>     idle        547.8K  1688.6K  1816.5K     687.9K  1386.2K  1352.5K
->>>     guest perf  483.2K  1484.8K        -     631.6K  1266.7K        -
->>>     host perf   342.1K   352.5K        -     418.4K   411.4K        -
->>>     both        339.9K   338.4K        -     403.4K   396.2K        -
->>>   TCP_RR/s:
->>>     idle         43.4K    49.9K    50.4K      12.1K    13.7K    13.8K
->>>     guest perf   42.5K    50.0K        -      12.0K    13.7K        -
->>>     host perf    39.5K    40.1K        -      11.8K    12.0K        -
->>>     both         39.7K    40.0K        -      11.8K    12.0K        -
->> The improvement looks promising. The perfmon v6 introduces more PMU MSRs,
->> the lazy PMU context switch would contribute more improvement if v6 is
->> supported.
-> Thank you!
->
->> BTW, is there some performance data for some typical user workloads besides
->> these micro benchmarks? Thanks.
-> Did you have something specific in mind? I used netperf and CPUID
-> benchmark mostly because I know they generate a lot of VM-Exits, but I
-> am happy to (try to) run other workloads as well.
+No worries, safe travels!
 
-We usually run some CPU intensive benchmarks, like Geekbench, or heavier
-SPEC CPU (which are closer to the real CPU workloads) , to measure the CPU
-performance. According what I know, most of workloads won't generate so
-much VM-EXITs as these micro-benchmarks do, so the improvement may not be
-so significant on real workloads.
-
-
+Best,
+Bobby
