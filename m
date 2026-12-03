@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267299;
-	b=wuRd5q0qQedETDBBtG+Vd97rzD1KWRRDb9xT8qYW6phZzMwyDechLKAlH0XqQPbDIeTs
-	 KaQIiU5T9WP2x8dOUgeKEkb76tb4KZTz65+iFmMria4TISMclD7EZGE2hDt+se2+u9o+f
-	 IdiHMc+fDNBvMfZHZOyvdQmy7gYVTjwkxqc0aI/oonC188w5a1bsBq11551DJ7uuZtmFj
-	 gZgm6ZHSX6bgobgJJipwKEnCTY4FtWs/Kr9US0dGZEn/iGbRCJ5slcVmHUX2ioFQWgG5x
-	 grJ1qWQnG6SCRQ4z8qntPjuFCja6o/todSTUINWR6djIJzmERZz+65Gh5anvmy/JKEg==
+	t=1796267331;
+	b=r8oK7CDT5wXOftstogTJpqSW3xCN/HJnAnvUUmFjW82AbfQ5BixP4+FFNVWQmGrlgPWZ
+	 oLTfrhtDE6Z3DrQFH50E3mOL4M+vkox+1NtSNbWL1wsP2HHDS2IPSni3J/xYC6aTnXTX7
+	 2AfpE4fRGMF0cGAukNl307lUcjNR2teVrTjYQDDomw8i5j8Qn7086taBfGc9/3sOchMxA
+	 ykWdUy0baYh9Zsxy6jQctyiZDzjEpILA9gohLqdS6nHIkEm/9cLfpgKKtxAVy66ek56mT
+	 ydfwP8iVnkq1Ks9GPoCcqhB3VEFJkyy3ieL0JyLOjiYfioAWxvqSY2zeHf8jO38K8Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267331;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LaEDHbErgQyO5xt/ghM6rod0t4aSz0wtjLnweXf9Nfs=;
-	b=1x1DP87y1XJJdqEG5bnHXhLerFm2aYjeDJ3WV9BbkejqCLsaFax/8nszp4VfNIaGQBQj
-	 FRnUe/D5G8UX5t7pAflxPmkMi9M5k3ZXjGn5xJS86WjFsX26gK9HCnEYlHrmPhKywj4Eo
-	 bG9QoZWjiKgPtOe6ot8i74rC+QE7hvyr7vWiR3FfVILSGWRfGpldqpTcKuy7mlYgBDg3Q
-	 qbsXwjixko5ufOkJSelNSR/XZ40rbgGtL45krKcQpHLtujeiVaBCJzVJsesqGaeeuf6Y3
-	 fjKL8r8DfMAz3N6+XuRyipX3mWIe//UzailQsF8Dhs9juGHeYi0zb5XhTqHg++vOGWA==
+	bh=vqCW5PUMNPKnrfzbhTX1NX9dQ8LnbNoQF9yInqnjMwg=;
+	b=nJztgeAjN0d2E8y2b1kzDnqWFs9EPg59x+Duaw0xRha804wR7/Mfa1Q8qV2At0ZKxoDc
+	 yYin1ucKVjJZnwJt7f9gMcb5am7ngyGhCGEu1UhPJ4YeE9Bh2xkMhr2h9oPXxAb7VXMyu
+	 MNk/ug9dvX6Xgl7aeC0n48e7HOtG2Gt34W2ry/ENo11+StTaW9g9iBkDxpnRcuK25fHyl
+	 yZFGoLmKgyIYAMmNYcUfAwbA2xaIYQ7CtM+TvthuchkhMZSJuloVX9byJPXmSZRG8Ba62
+	 gi1h3W6SgMpybXlCXbt+9SaAo44ycc90HNtB5iFTudmU8Wbc3Mxqli2ejqYPAMvs6wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onS1O7XP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6lbVcqo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BC1606A32C
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 03:08:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13839606A32F
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 03:08:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onS1O7XP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E28541F00896
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 03:08:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6lbVcqo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B959E1F00919
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 03:08:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796267298;
-	bh=LaEDHbErgQyO5xt/ghM6rod0t4aSz0wtjLnweXf9Nfs=;
+	s=k20260515; t=1796267330;
+	bh=vqCW5PUMNPKnrfzbhTX1NX9dQ8LnbNoQF9yInqnjMwg=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=onS1O7XPpFDBAJiH3Q11/COCWQ0fmi9SCMl2cgPtOT8kxO7lbh8x5pDUgAuJSmGWt
-	 9+FQTAZb4bQHRgmnLpLYKzCJ2gHJR3YCnD/+yFRpqEcYHmehSDF89w5G7qskeSwqPV
-	 0HPoTjWUgew7e41wXQk1TYbrwf01YYsY9je6MPL36sjTBHRLOe2DY7pzqz03nm70by
-	 gOJjFGw4i/BnTk8mAQEOYmcQ8AV/5xICHK5tZcyPW7CwXeskjBaI/w4FYdzEmnLTva
-	 KDKjvEE43dX3h0DRLDV5/nPulMEdylbimzOSPfoIP9DhyMbfhW6s5okANG3XQRsMLr
-	 sbD9CHDQ4WZ1w==
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5118deebcfso2083486566b.1
-        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 19:08:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFimGHQrEfH37pFwPmTkf2Qh/Ungn7iIgZP7mgl8o5pBXcZlzI87VNzIb1pj9cUcmy5/Y0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8nGOUcs6MkJLyNjjED8gLezoydIUfD9xh9DZstRBKr9uISx8r5
-	V4QDLf0ipNx1/ajwtAn0EHspqx8TCweBOzVLd+PUVJB3GWoet97bSeXAdFQr3XGMjReM2OiYRd2
-	92bEb/EL/iUbz1/HKKs6/c0Ruv6AuFs0=
-X-Received: by 2002:a17:906:4194:20b0:c4d:31ad:f641 with SMTP id
- a640c23a62f3a-c513a47d3e3mr2664422566b.3.1796267297599; Wed, 02 Dec 2026
- 19:08:17 -0800 (PST)
+	b=K6lbVcqo3NxuXmeR8Vcd1i/TuP0kdLCdyStxebA4dTgU9H/6Ofp7F7kPgZWYmeG91
+	 sKgOE5Vn3CU4Mox45h8Bps7eA5yTpBIirxeDlO+45G3pLB59k3O+EioTd7fSzTfScB
+	 58oOcRTR9IwsDAR9rjHCmqzA0NBXft3oq9Invl4f+jZh4Vf2FAE9MGTqlv4VM7tBtL
+	 Nivm2PRStgwPZ5/UETgKydcdo+fqej/oomri9rFuuOzGEz45ZNR8UAFQMc/7cpXgaM
+	 ZsoluLhmtI2mmGShL1DExvGYyBRob4xIWRlaQi7C0xtqjcbSTzEoO+EvL2U3WqFID0
+	 4SdRa0DUHNprA==
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso19587660a12.3
+        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 19:08:50 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGKk1CTzBsLUsbQzA5nDRTVGx1MGbOL3VmFW8Y6NXVn5UkMmszIm2OxW7TpF47x0HoykHY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8r3E8aiA2IkREyVAJW4KF8fcHxOQZsiDCV511TK+oDfj7IhpZG
+	a2JlERbGLhaXPZNsbwoqLcA5qpVAOGCnHssg1A1b9DJwUUE5gDQVzQ/bGrDz8sH0UhAxqcE8Ugq
+	3NyZ35Bjo8hiljlf1LB25e+P9qYU38ag=
+X-Received: by 2002:a05:6402:270d:b0:6bc:a422:faaf with SMTP id
+ 4fb4d7f45d1cf-6bca422fdb9mr46812a12.16.1796267329315; Wed, 02 Dec 2026
+ 19:08:49 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,71 +59,72 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261115151204.82817-1-zenghui.yu@linux.dev> <d08f20ee-f34a-3b7d-7ad3-0b3879de4278@loongson.cn>
-In-Reply-To: <d08f20ee-f34a-3b7d-7ad3-0b3879de4278@loongson.cn>
+References: <20261126050352.1957454-1-gokul02k@gmail.com> <b5d4b059-6561-a68c-e00d-247566a081f8@loongson.cn>
+In-Reply-To: <b5d4b059-6561-a68c-e00d-247566a081f8@loongson.cn>
 From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 3 Dec 2026 11:08:06 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H492HO=bAyhTuMhKuXwObZ9uRTyEU7QLf1orOQYZw1mqA@mail.gmail.com>
-X-Gm-Features: Aa3M54rBJPSQzlHQay1Yeu65QV8H5T7CMcC6Bo_77Rln9rndeCvPEMOHKcVSkLU
-Message-ID: <CAAhV-H492HO=bAyhTuMhKuXwObZ9uRTyEU7QLf1orOQYZw1mqA@mail.gmail.com>
-Subject: Re: [PATCH] LoongArch: KVM: Remove unused macros and declaration
+Date: Thu, 3 Dec 2026 11:08:39 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H6MGz2WeXFER4eT5oa1Hccgn1fXboNq_cJrnVVyVJBNeA@mail.gmail.com>
+X-Gm-Features: Aa3M54rr9cAKZnzsza_1cJGeelV5NFXwAlYbG-i8Xumcnnwpf_wTWC5XLFyFC20
+Message-ID: <CAAhV-H6MGz2WeXFER4eT5oa1Hccgn1fXboNq_cJrnVVyVJBNeA@mail.gmail.com>
+Subject: Re: [PATCH v2 0/2] KVM: LoongArch: selftests: MAINTAINERS coverage
+ and a VM leak
 To: Bibo Mao <maobibo@loongson.cn>
-Cc: Zenghui Yu <zenghui.yu@linux.dev>, kvm@vger.kernel.org, loongarch@lists.linux.dev, 
-	zhaotianrui@loongson.cn
+Cc: Gokul K <gokul02k@gmail.com>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Shuah Khan <shuah@kernel.org>, kvm@vger.kernel.org, 
+	loongarch@lists.linux.dev, linux-kselftest@vger.kernel.org, 
+	Sean Christopherson <seanjc@google.com>, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
+On Fri, Nov 27, 2026 at 9:12=E2=80=AFAM Bibo Mao <maobibo@loongson.cn> wrot=
+e:
+>
+> On 2026/11/26 =E4=B8=8B=E5=8D=881:03, Gokul K wrote:
+> > Two small fixes to the LoongArch KVM selftests. Patch 2 frees the VM on
+> > the PMU test's skip path. Patch 1 came out of routing it:
+> > get_maintainer.pl did not name the LoongArch KVM maintainers for
+> > tools/testing/selftests/kvm/loongarch/, because the MAINTAINERS entry
+> > does not cover that directory, so this series would otherwise have
+> > gone to Paolo, Sean and Shuah only.
+> >
+> > Based on loongarch-kvm in linux-loongson.git.
+> >
+> > Patch 2's hunk sits next to the one in "KVM: selftests: Convert comma
+> > to semicolon" [1], which is not applied yet. They do not overlap and
+> > apply in either order.
+> >
+> > Compile-tested only. Patch 2 builds: tools/testing/selftests/kvm/loonga=
+rch/
+> > pmu_test links for loongarch64 with a GCC 15.2.1 cross compiler, using
+> > glibc from Debian's loong64 port as the sysroot. The binary was not run=
+.
+> > Patch 2 changes the PMU-not-enabled skip path, which only runs on a
+> > LoongArch host whose VM config leaves the PMU off.
+> >
+> > Changes in v2:
+> > - 1/2: also drop the lib/loongarch/ line, which */loongarch/ already
+> >    covers, so the entry matches the other arches (Zenghui Yu)
+> > - 2/2: unchanged
+> >
+> > v1: https://lore.kernel.org/all/20261123100701.1679376-1-gokul02k@gmail=
+.com/
+> >
+> > [1] https://lore.kernel.org/all/20260428053204.1018608-1-nichen@iscas.a=
+c.cn/
+> >
+> > Gokul K (2):
+> >    MAINTAINERS: Add the LoongArch KVM selftests directory
+> >    KVM: LoongArch: selftests: Free the VM when the PMU test skips
+> >
+> >   MAINTAINERS                                      | 2 +-
+> >   tools/testing/selftests/kvm/loongarch/pmu_test.c | 3 ++-
+> >   2 files changed, 3 insertions(+), 2 deletions(-)
+> >
+> For this series.
+> Reviewed-by: Bibo Mao <maobibo@loongson.cn>
 Applied, thanks.
 
 Huacai
 
-On Mon, Nov 23, 2026 at 9:25=E2=80=AFAM Bibo Mao <maobibo@loongson.cn> wrot=
-e:
->
-> Hi Zenghui,
->
-> Thanks for the fix.
->
-> Reviewed-by: Bibo Mao <maobibo@loongson.cn>
->
-> On 2026/11/15 =E4=B8=8B=E5=8D=8811:12, Zenghui Yu wrote:
-> > The KVM_LOONGSON_IRQ_* macros and kvm_restore_fcsr() declaration are ne=
-ver
-> > used anywhere, drop them.
-> >
-> > Signed-off-by: Zenghui Yu <zenghui.yu@linux.dev>
-> > ---
-> >   arch/loongarch/include/asm/kvm_vcpu.h | 9 ---------
-> >   1 file changed, 9 deletions(-)
-> >
-> > diff --git a/arch/loongarch/include/asm/kvm_vcpu.h b/arch/loongarch/inc=
-lude/asm/kvm_vcpu.h
-> > index a70a32103523..439731f715aa 100644
-> > --- a/arch/loongarch/include/asm/kvm_vcpu.h
-> > +++ b/arch/loongarch/include/asm/kvm_vcpu.h
-> > @@ -44,14 +44,6 @@
-> >
-> >   #define MNSEC_PER_SEC                       (NSEC_PER_SEC >> 20)
-> >
-> > -/* KVM_IRQ_LINE irq field index values */
-> > -#define KVM_LOONGSON_IRQ_TYPE_SHIFT  24
-> > -#define KVM_LOONGSON_IRQ_TYPE_MASK   0xff
-> > -#define KVM_LOONGSON_IRQ_VCPU_SHIFT  16
-> > -#define KVM_LOONGSON_IRQ_VCPU_MASK   0xff
-> > -#define KVM_LOONGSON_IRQ_NUM_SHIFT   0
-> > -#define KVM_LOONGSON_IRQ_NUM_MASK    0xffff
-> > -
-> >   typedef union loongarch_instruction  larch_inst;
-> >   typedef int (*exit_handle_fn)(struct kvm_vcpu *, int);
-> >
-> > @@ -70,7 +62,6 @@ void kvm_own_fpu(struct kvm_vcpu *vcpu);
-> >   void kvm_lose_fpu(struct kvm_vcpu *vcpu);
-> >   void kvm_save_fpu(struct loongarch_fpu *fpu);
-> >   void kvm_restore_fpu(struct loongarch_fpu *fpu);
-> > -void kvm_restore_fcsr(struct loongarch_fpu *fpu);
-> >
-> >   #ifdef CONFIG_CPU_HAS_LSX
-> >   int kvm_own_lsx(struct kvm_vcpu *vcpu);
-> >
 >
 >
