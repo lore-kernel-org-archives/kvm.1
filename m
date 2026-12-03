@@ -1,104 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291753;
-	b=GMXdA0Aq53X6ef5D4SyLaJYev86cFxfGKaNs1L0MEc4NSU273Wf64FcAmSZhE1S0XTBq
-	 kVHSJg8/n/hWJ+AWzQEIhe5dc4ictscq4e7eZRtgRuQoJ6hh8W6CiDrbakwMBs4eLcfLe
-	 c+zm1HCP0u8aadJgweIhKbCus0VmbISJ7oyX5s54Duegeni89aoawp9MUPPY2GrrKFt97
-	 p8VbAGzA0euYzShxwvMUMp8Z7oOFzgOo+SnqRy0limYJBkds6kfYYDDVkBM8Rrqp5hx0l
-	 CPhSp84J73fgZJRLc4uOkgK3IUw45GS3bbSVzr4ef657ohg3dluN09EJ02mEUxO9w/w==
+	t=1796291838;
+	b=Y1kPq4ihQyn+pqI6VU48+i/2R0ohIBtGZ9w763ivJ0d9UPAEpHLxZywPwDueR8VF+Ns6
+	 D2RYDdzWS1JwoMdDHE3HpK/CKbvRKHS/nHXo0SeitYFLIwE0QH1KKpjS/YQ5raul0/5gs
+	 JQE/RkoJELdC4cmPrOdJqGZ5AF3uKBOyRAhcQnckpCk0MfXWR2mYdbqVPnyQaRMgyGO9x
+	 oeVNxQ/XHM665kFY5mIFsWGcSjSNVQdUcPDHZ4FITHk8qRLvxsjSiZjcxtEFSbr74Mjqg
+	 cK8YTBNbAgsEedr1+hdrc6dicPFHCfej6HZdRunQ3hwfzSjpVkFzQx8uTKd9MoY0eYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291753;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=7S7tjXZPSP7NRlGak6elqregkz8cr1qJkoi4/Ls5pJo=;
-	b=AzgEjmaMnHuiOtLp0Y2cZyjSnVMzl5XWXgv/SJT3AMUCr/yR9LcO78tLSPe3ADKRCUSO
-	 A5JR+RlnauV9t7m15jrDMvG17IfqrDlUlL8gZDxi2dwXox54GRTpw+UCzymuBZ8U4NS82
-	 VQ3Zr57UZVrb/dlYjSaUggeKbo9ww80LBsISlaNRy2tTD3V09kM/6u3npBr5tvKOxlV9R
-	 tF5XvQzJFUVI7uM15cOvH65qwZ8AsRmGHOatkZFDGkHM/cfjZ5jgsu/HwS/Tso6O93nh7
-	 9DwsswrT/3c2y0N2iHS8pvajBcWa4il7EXIlk4X5SAicwpl04DmmToWBrrv/Lf15ISA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291838;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ypJZoOu8wLlZ+rpWzs0vN1erMiXaYKsPQJN/kY2HRH4=;
+	b=mX/B6KkSEQ9+ZefvmxDrY/Hvg6K9xpSBH8jDoU4aXYRAmYm7PWONROITKSwhmaF25qOe
+	 GaGqD/iefmwsAAH3Y8jfezHrJwMdB1J7vNteml2rTSUxRZiGbtyaotGlT6RVqZYZW76Xs
+	 C3egbY98Bqgkte7htRIl5bDq5FOL/pFxELFimTJKY/YljHMC+P4QdGA+lCPObeUIp+5s0
+	 3sRfQ0CZELaGSQFOEyrGu6FxvV27GPjqYAij3qG/asF7+lc7KIr4Tak3+i6Fjovu62pkO
+	 ByBT0P+GgB+luS2apuS3M+3X2ZiU4FEUfy/1G5+nW6VndMa9g9zLCh9ytX7Dkg3p5zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ouHog2lb;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q01vjFCB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EFA1606A32D
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 09:55:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EFA1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D86606A322;
+	Thu,  3 Dec 2026 09:57:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ouHog2lb
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48e09aa5264so8133403f8f.2
-        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 01:55:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796291751; x=1796896551; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7S7tjXZPSP7NRlGak6elqregkz8cr1qJkoi4/Ls5pJo=;
-        b=ouHog2lbXJYRXIcUv2prirNWkJMLYN7T/Ydb67cq/6YQndAr1pQMZ0zCrwC9zZm1x+
-         YW7w6t6TikOvkkUtR8SSVVLvK35tadKSVnx5ck6p+EKRFcto25Q70YmYcIOW/xaQpcI0
-         hLHI+pcObpn+U9IsCZSp8NoG6k+wLvWIw+0UhRcRfKOs6rujb4uH8CHWGGgMBO4P/b93
-         x1hzc0K5ZAm7CJlH8VtQTK9FOeN/LPBz2jez7FUt2vvRpQ4xjajg171SlH1QO0dPpe/S
-         5F0pD+raa1frlTT28qQXseSZ7yc+zmlW+4Ief8gPTGmhKE6+fnSoqS9M4DwWuvouR3PB
-         5HOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796291751; x=1796896551;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7S7tjXZPSP7NRlGak6elqregkz8cr1qJkoi4/Ls5pJo=;
-        b=gDOH9rK0rhGFeD8kZTRI9MMSqhwCrhQLZCub2mf1CujRqLLvkyB13O4Tq40GpA4+dw
-         mpmQRwWDLZmXZ6o/POPqolTpZBDfox1jvqYHRRssLL3vtsIU/W8E2mKE47Mz8ZnA678t
-         Ea8qwFjw+dr7yCjvAuC2fnFRtN6QMUEp1SHVYq3nuCJVxUaPCGrSSHT2kbknXsykeDHS
-         F7couuPgo/gWOhNlSfP0OqsvXB6PXzGZk0blfRk97JjzPYYAo80/D0/lwt1BP8mabv9Q
-         YquUjsikYlz/NdCVQproDHrSQcj8Q3pZTZIkd4icJNNR3SpxmBxY0faNf+zJGM4bFICx
-         gcsQ==
-X-Forwarded-Encrypted: i=1; AL+hErE9lwcVtCtxTvhJ8Ho5+Ik2mIbW+N9a/0FB0tDPxmTpDJ1vIcZAnHBYxUwh5TzJ2MXJ2LM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9im5GgLrkg2ErMbvy5d8d1wXC9astnKD/LmuS5nnj7TEusoI4+
-	MEuDtLNjSLgOHJ3qVvulho7BLOSSGgSiNeMPHQLi0yz4hlPun+G5ps2NWcjg/gDzl94=
-X-Gm-Gg: AZFdTZfyFXHnJiMsfYBZEo5Pz/UkvpQ2gBPtISvbmUOBklvZfsMOk68wOyifFyXqOSN
-	raHMXP1ZOva556T2IkXd87xkw90PxFaF6j3Bcg4ZELdoQYxiEgH1DVRB5iwZ9GV+YF5CdhmmVKp
-	M+c6+3zqMvK4POqPOHcRoRZkBg8BUVs8vD2bAECZkHkxYcHbeqU8X8Zm+x4kizC5rCHcjsYLRB7
-	dwV0QyRvSPlzFR+IG7ThVVlZNPrEM+HGmhwdW3W42o/YZ2mk+nstg9KAFL6GI1qPGy2BemFpUOJ
-	6M4iPhdI3P/o0RKRvdIabQVkyhobQFwJv6dIoVMC5orZG3uZ+44+51zTeYVYUalhj0EujIf7Kj1
-	x7c2xl8pMxZsjo2+DlJVTqFNfFPzOtKjiBX9wlKBnkrx/Jmf/Sq2h0Wtt9CKafM8fUURAkk3FkI
-	4IF3rOVhfeewgyrPEO6mbD2bHy0km1TTG+cU1a/faL+I/uTTtIoYsXk+8xN3ojBPhO+34yGsrLe
-	Q0iRz04eddnFqTQLJ8d5uxQkpDHTFsd+YAaxUV5Jf3TBzUrHBqY9qGJuwMW19LB0cjIJF9Q8U6Q
-	RhFVMgS1rOylrHa+/pfDlGKSM0vQg4Yde71eEkI=
-X-Received: by 2002:a05:6000:220a:b0:4a2:edb3:5d45 with SMTP id ffacd0b85a97d-4abb4b84c8amr81099475f8f.41.1796291750816;
-        Thu, 03 Dec 2026 01:55:50 -0800 (PST)
-Received: from localhost ([140.209.217.212])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61f558sm84856908f8f.58.2026.12.03.01.55.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 01:55:50 -0800 (PST)
-Date: Thu, 3 Dec 2026 10:55:46 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
- and generated files
-Message-ID: <axE8PdRhtkdYjn4B@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-9-jiri@resnulli.us>
- <20261202201130.GA1083313@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q01vjFCB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA0251F00893;
+	Thu,  3 Dec 2026 09:57:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796291838;
+	bh=ypJZoOu8wLlZ+rpWzs0vN1erMiXaYKsPQJN/kY2HRH4=;
+	h=From:To:Cc:Subject:Date;
+	b=Q01vjFCBm038CV1CGceu4sytRs5qrUe5nWWaEtV27t3MVC6qKJOEKiz4lkFbLCg2Q
+	 2xKaUULPVM54eMt2WFEINpxnWK9bwO7Wrb1OurD2N/rM5o0tJbecAjtf6V8WXkTl1p
+	 S8sWpJKg6GAII/+p+13UO+RzVreKjduEG/CO5UIiGEtHzuB+yPLnF1HhB6AFgwIVQu
+	 Wy/mEUoxROWidI0Rm3MZ0Q6sOC09Xkkdjn/LfahXEhTqu7YvEgRiEKWmj7ZaiwIYKc
+	 cLfkmJeHmQCXCtjNYJvmS3msHgVj74/0YaLaefkqLMVqpenoQ0yUUyhZ0vqCR4j/VH
+	 Sc8uXEAYv7rFg==
+From: Arnd Bergmann <arnd@kernel.org>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Will Deacon <will@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	apais@microsoft.com,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	hargar@linux.microsoft.com,
+	Joey Gouly <joey.gouly@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Navneet Singh <navneetsingh@microsoft.com>,
+	Oliver Upton <oupton@kernel.org>,
+	rlmenge@gmail.com,
+	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Sven Schnelle <sven@linux.ibm.com>,
+	Yicong Yang <yangyicong@hisilicon.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Zhou Wang <wangzhou1@hisilicon.com>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/4] st64bv0 support in iommu-sva
+Date: Thu,  3 Dec 2026 10:56:59 +0100
+Message-ID: <20261203095703.655796-1-arnd@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -108,40 +77,90 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202201130.GA1083313@nvidia.com>
+Content-Transfer-Encoding: 8bit
 
-Wed, Dec 02, 2026 at 09:11:30PM +0100, jgg@nvidia.com wrote:
->On Fri, Nov 13, 2026 at 05:08:37PM +0100, Jiri Pirko wrote:
->
->> +records:
->> +  # Fills ctlv-attestation's device-info.
->> +  device-info:
->
->I feel like this should have some more syntax around it, this is not
->introducing a new record, but it is hooking an extension point set
->somewhere else. Without knowing about that there is no way to
->understand what is happening just from this text.
->
->Maybe it should be in an 'extensions' section for more clarity?
->
->I'm also wondering about the symbol namespaces, how does that work?
->
->Like this is in the tdx yaml, so how does it know to look in the
->attestation yaml for this? Are the names system wide global or just
->global to all inheriting yamls?
->
->It seems like this could be regreful down the road, maybe names should
->be fully qualified for extensions:
->
->extensions:
->   attestation.device-info:
->        mrconfigid: binary(48)
->
->?
+From: Arnd Bergmann <arnd@arndb.de>
 
-Yeah, I was thinking about marking the "extension" somehow as well. I
-just didn't find any need other than making it obvious to the reader,
-which may be enough reason at the end :)
-Will think about that.
+This is an updated set of patches to enable ls64_accdata with the
+st64bv0 instruction in Linux, based on additional review from
+Catalin and remaining sashiko-bot replies.
+
+The only remaining issue I'm aware of is the error code reported
+by the signal handler. I used a hardcoded '0' here instead of
+reporting reporting the esr value, which is consistent with
+most other trap handlers. If we determine that reporting esr
+is both safe to do here and desired, a follow-up patch can
+change this for all the traps that have the same behavior.
+
+Changes since v2:
+
+ - split out kvm context save/restore change
+ - turn off fine grained traps for ACCDATA_EL1
+ - fix thread switch by moving ACCDATA_EL1 access to __switch_to
+ - report invalid access consistently as SIGBUS when
+   ls64_accdata is supported by CPU
+
+Changes since v1:
+
+ - fix SCTLR_USER_MASK and reset feature on fork/exec
+ - add a testcase for the HWCAP
+ - fix compilation with old assembler version
+ - enable HCRX_EL2_EnAS0 when booting in EL2
+ - restore ACCDATA_EL1 in cpu_resume
+ - context-switch host ACCDATA when entering KVM guest
+
+     Arnd
+
+
+Arnd Bergmann (4):
+  arm64: kvm: save and restore ACCDATA_EL1 if used by host
+  arm64: dynamically enable st64bv0 for SVA
+  arm64: add HWCAP3_LS64_ACCDATA
+  kselftest/arm64: Add HWCAP test for FEAT_LS64_ACCDATA
+
+ Documentation/arch/arm64/elf_hwcaps.rst    | 11 ++++
+ arch/arm64/Kconfig                         | 13 +++++
+ arch/arm64/include/asm/cpufeature.h        |  5 ++
+ arch/arm64/include/asm/el2_setup.h         | 12 +++++
+ arch/arm64/include/asm/exception.h         |  1 +
+ arch/arm64/include/asm/processor.h         |  2 +-
+ arch/arm64/include/asm/sysreg.h            |  2 -
+ arch/arm64/include/uapi/asm/hwcap.h        |  1 +
+ arch/arm64/kernel/cpufeature.c             |  1 +
+ arch/arm64/kernel/cpuinfo.c                |  1 +
+ arch/arm64/kernel/entry-common.c           | 11 ++++
+ arch/arm64/kernel/process.c                | 42 +++++++++++++++
+ arch/arm64/kernel/suspend.c                | 19 +++++++
+ arch/arm64/kernel/traps.c                  | 63 ++++++++++++++++++++++
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h |  8 ++-
+ arch/arm64/tools/sysreg                    |  5 ++
+ tools/testing/selftests/arm64/abi/hwcap.c  | 50 +++++++++++++++++
+ 17 files changed, 242 insertions(+), 5 deletions(-)
+
+-- 
+2.53.0
+
+Cc: apais@microsoft.com
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: hargar@linux.microsoft.com
+Cc: Joey Gouly <joey.gouly@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Navneet Singh <navneetsingh@microsoft.com>
+Cc: Oliver Upton <oupton@kernel.org>
+Cc: rlmenge@gmail.com
+Cc: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Cc: Steffen Eiden <seiden@linux.ibm.com>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>
+Cc: Sven Schnelle <sven@linux.ibm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: Yicong Yang <yangyicong@hisilicon.com>
+Cc: Zenghui Yu <yuzenghui@huawei.com>
+Cc: Zhou Wang <wangzhou1@hisilicon.com>
+Cc: kvmarm@lists.linux.dev
+Cc: kvm@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+
