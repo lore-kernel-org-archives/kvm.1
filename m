@@ -1,127 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300090;
-	b=Ol5YgJ+iupIlZHo/NGjryHEUBAgirCDnBqjttpdq+e+RxaF4jIbwMgiaFFzybI4eY6al
-	 uCO3WwQ8fzEe6j7obPn83EfaOboYB0bTj/yLNLJ1ozXcrqN41QYr3zx8Y48hiSk/9JJBD
-	 ecJZFCHdnX7HkSnTpNdxRTU91bZaaVGzmfcjpiZ9/utumPVafLvj1Kbyx8QTeMCc1uWCl
-	 3EKhPbPTh0vCR9VcriXsWWx/3o1Zg5oO1vwTTMfmpJuzZYdRFSONQYkzTEIgZRKU0HHnk
-	 q886aqNzqXq63i1sArFenxSa9BGVhdxmEset4Q6JvO//Rb+mig49mE0CEiUWhCBeO7w==
+	t=1796301245;
+	b=49qBi5D1iBRJ1XrifjXrD8RR63FPxZKEzkFK9Qn+hC/P/C4FNlhccwlOIkkm3glQzQ2X
+	 CKcnhldr4AnY7bcQSPZuTyAa5tETvTRMMLxapJIhUJLoW5Yu+XKwtcD5ImkBoNl/8hyji
+	 6fcnwx7vE5HnfsU6bIv/y4yWX5cY3kF6pNWJwyUPrvgpq6YY64UoZjKG9q9RoQSusQ80U
+	 mBnCzNzm/vKDz+ZS44yfg+MMZoJVOBUfYKpEpireY2BU8uRblss9phdWOfwOZgB6N6QSK
+	 NsjzegQ5JKcWa91WygpO8OhvXQyBqJNHHwaUwoZUNH5y3qB6/DZrnt6d84zpuJkpsQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300090;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
-	b=aReVapAzx1Q1E2EBDTW5BwrkufbwUo59TRymt+rOY5FfdV9h6Rnlvmc4VYvI7+QtfJf7
-	 AYQTb5vMr8YsnhEViSsaarB+LG63jtOtpU0o/qmSiJgSnRuTL8rG4iACHb3YekwOhVjgb
-	 io8lQo//wENstWocEnFVKz/emhN4nLlqZb3l/Q/TJWsCkI3V/X50dNz95sip1n2KcMNGo
-	 fUxiBKxZJkw83FxxV/Mm4sR8LlJFF4AHu4gnowMduDdvu1tlmPvabQNO2NYvGT1GTyJrv
-	 AzvodKi4LstOpmCXTyldNvsiF7UODTqNwwWR+epSeywdp+3uTpWMn400RdEI5SYIx8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301245;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=r+W0iJS7z9ZEXny32/4HZxGFrhbWCWiIeUj9yoml83A=;
+	b=iYK4IeZ72tKIqO9uckrJrd3dU38B1io1n1etemHNnQnA6MNeAj0Ef3qQc94XRcHT4AxH
+	 sZdGars3JfCO2P+LlIkg2kV5wnK8p6OIDxONBV2OOYwXUNvkcpYy8h6Ja/h68P0kmzby8
+	 EiAlzi3Mrn3McIdErLtcrMsPIk7f3Jxn0VKC1AFdKwZRLEa18bsgj460CJLc0JUG17J5v
+	 I34l+OU5oi+DBrNl8RoRY3ljuwvA3x96QUAdEBnZR6VfFaqjZWrmDKQldeln6AtdOYbTP
+	 ACP+3FyBIQjBkUjM0inYz/Qm/BRrtV5X6lGcJxVD87+EUwIWRwjuu+Ri0r4er/8Oa4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UWt4Gad6;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70EDB606AC3C;
-	Thu,  3 Dec 2026 12:14:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 709B7606A322;
+	Thu,  3 Dec 2026 12:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 709B7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGSG9w7D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C867C1F00899;
-	Thu,  3 Dec 2026 12:14:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300090;
-	bh=SKJQ25KgDLBcAyryyEWKt4HPXvdRs4rPO2oql4xB6pU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oGSG9w7D+iHWFb62p4+tsbB7+//alskas6yMUxYhO9yNwB1518jN0Ip80rstTs01L
-	 YppfoHT4s8dNT9aJ4jzw2Ilyc6Z60mXHTnhs8KxzaIfJc9C8qY0c9f1IuojkA/r8Rm
-	 9IfXrmXposY6Xc1CWVCoQkqxeWQfnhmyxVwS1Sb0/TExXe40BQxpt8Uqn799+c//C/
-	 mGEYliORk1wWLkDCDtjKIuuPfAabkScJK8mA9ErAryXiwidhgQYnFek6V08l5l38Zl
-	 rEfVFCe2uh2JuY+0duQKjwIkXQ5nb2tf6CuIVyn1n8wNpDfzr0c5At290bWvMwQ+i1
-	 O+ezW6p9n3vFg==
-Date: Thu, 3 Dec 2026 14:14:45 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Eric Curtin <eric.curtin@docker.com>,
-	Eric Curtin <ericcurtin17@gmail.com>, linux-kernel@vger.kernel.org,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Vladimir Oltean <vladimir.oltean@nxp.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Yixun Lan <dlan@kernel.org>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Russell King <linux@armlinux.org.uk>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Chen Wang <chen.wang@linux.dev>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	Gary Yang <gary.yang@cixtech.com>,
-	Fugang Duan <fugang.duan@cixtech.com>,
-	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org,
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
-	rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev,
-	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org,
-	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org,
-	llvm@lists.linux.dev, linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
-Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
- selection on arm64
-Message-ID: <20261203121445.GQ31440@unreal>
-References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
- <aw_jWZ_swp33wzh7@gremlin>
- <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
- <axAo7QTXweUmrJry@gremlin>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UWt4Gad6
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYv6D3166129;
+	Thu, 3 Dec 2026 12:33:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=r+W0iJ
+	S7z9ZEXny32/4HZxGFrhbWCWiIeUj9yoml83A=; b=UWt4Gad6T++P8EUFLjuvdK
+	QjrcRLmytFKEuq4R5XiySP/1VF/d8TCZgIGvWpXyMhk7vDlHsF8IqviKw4Mjiuj9
+	OBNPsDhQdI7RnGVdNgddrsCB8e/HqtEpZ9Yp8UeEAaUG7kTcKu6sX0WD91c1h/YN
+	6flfa6YL/h4+37teQPqo7cw711ITCM37WnvCgWY9C/dlBe3Crp4xXFuMQ3cpBVI/
+	Kkc7XflFQvLxbFEWzdjC2gQaadqhNnZ5r7OUjU3PhnL2ji8rg0QbuUXHyfOEeG9U
+	Zn0QzNCXv1rMMpbOLSatdiuLcm9NgXzbLoOAxYGIVnYvey1l0Ob2YjA324XUrkGA
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pkuewf4-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 12:33:32 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJFjU3433119;
+	Thu, 3 Dec 2026 12:33:31 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq8dwe-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 12:33:31 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (smtpav07.fra02v.mail.ibm.com [10.20.54.106])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3CXRIm54067630
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 12:33:28 GMT
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D100D20043;
+	Thu,  3 Dec 2026 12:33:27 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 50A8620040;
+	Thu,  3 Dec 2026 12:33:27 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav07.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Thu,  3 Dec 2026 12:33:27 +0000 (GMT)
+Message-ID: <d1f58d1b-1c5c-49d1-a59d-1f7efa839e30@linux.ibm.com>
+Date: Thu, 3 Dec 2026 13:33:27 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -131,18 +85,124 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axAo7QTXweUmrJry@gremlin>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 08/25] KVM: s390: arm64: Prepare for sharing arm64 SVE
+ and ftr-reg code
+To: Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
+        Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+        Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas
+ <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev
+ <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Friedrich Welter <fritz@linux.ibm.com>,
+        Gautam Gala <ggala@linux.ibm.com>,
+        Hariharan Mari <hari55@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Nico Boehr <nrb@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+ <20261127-sysreg-v4-8-a6318d18aab5@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261127-sysreg-v4-8-a6318d18aab5@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b11619c cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
+ a=lJjG-OZhVx6VIE4jegAA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfX9flwWqKXvoGI
+ sAijSTSUbKAGRIovOaJ5qNoDaGAFfVaWhWIPLWMlVmQZCuqiIL8E/YGeATzo8FFgrTbNTunbNuq
+ /XBbrL+h5+8banv8m41SK4u+X3+7A41/lRgsKy5yoD1jRiv6UrK86hb+1iwOrNRSZrjcsh6lmx4
+ 7zF+H+jrKW7jshLtXZlq9RF3lOPN95w59FIzZYdlfyXIM1EcqLCtUptU9W75wcsiaUcG/eplliY
+ VKmGbo90Aw2E4ReO/3b55PNU7cJ9D8o4QYGFqkW+uBRXtKpSp8Z5Q84ssfSEnFZA9LT4zQ0NgNM
+ kapOFfC+vzF5is1gqBopc4T1LpIH+nwCVyKmNCdxdmQ3otCd3z9DL79NNTLSyOHVS5qRmtChgFV
+ ZaEe/bP+uJOYL19d1e3UoOY33h6GcsaYyp7c9G/dO16CnVj26Z1dwVzye+YieMSzGgWJILPM/Md
+ cnV0f4rzRCfsOiirwXQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfX6o1k8iGZTHwV
+ 22/WBUT/HsVP0Ed16M6xHTmluR1FZA5PUnsNxg7pAvVwEavd/w/CES/Xt/ppYeZjpQB+HDT66MV
+ fSCaut2zwToTUXflhLylLKGwuiWA0rU=
+X-Proofpoint-ORIG-GUID: 8LSTeWwNBX8EtpYFTX7Vj2gV-WTZPCqT
+X-Proofpoint-GUID: 8LSTeWwNBX8EtpYFTX7Vj2gV-WTZPCqT
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
+ suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030048
 
-On Wed, Dec 02, 2026 at 02:20:20PM +0000, Lorenzo Stoakes (ARM) wrote:
-> Nacked-by: Lorenzo Stoakes <ljs@kernel.org>
-
-I didn't expect anything else after that "<... 12 MiB of text ...>" line.
-
-Thanks
-
+Am 27.11.26 um 15:22 schrieb Steffen Eiden:
+> Add required SVE and feature-register definitions to the arm64 on s390
+> host code. The definitions are required to be able to build shared SVE
+> related code.
 > 
-> --
-> Cheers, Lorenzo
+> Co-developed-by: Andreas Grapentin <gra@linux.ibm.com>
+> Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
+> Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+
+Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+
+
+> ---
+>   arch/s390/kvm/arm64/arm.c   | 2 ++
+>   arch/s390/kvm/arm64/guest.c | 6 ++++++
+>   2 files changed, 8 insertions(+)
 > 
+> diff --git a/arch/s390/kvm/arm64/arm.c b/arch/s390/kvm/arm64/arm.c
+> index bd9d85235f43..29d3add0bbda 100644
+> --- a/arch/s390/kvm/arm64/arm.c
+> +++ b/arch/s390/kvm/arm64/arm.c
+> @@ -8,6 +8,7 @@
+>   #include <linux/kvm_host.h>
+>   #include <linux/cleanup.h>
+>   #include <linux/fpu.h>
+> +#include <linux/bitfield.h>
+>   
+>   #include <asm/access-regs.h>
+>   
+> @@ -24,6 +25,7 @@
+>   #include "trace.h"
+>   
+>   static unsigned long system_supported_vcpu_features(struct kvm_vcpu *vcpu);
+> +#define read_sanitised_ftr_reg(_id) 0
+>   
+>   #define __INCL_GEN_ARM_FILE
+>   #include "generated/arm.inc"
+> diff --git a/arch/s390/kvm/arm64/guest.c b/arch/s390/kvm/arm64/guest.c
+> index 4ea6fe2c270d..8b5ee9e79a4f 100644
+> --- a/arch/s390/kvm/arm64/guest.c
+> +++ b/arch/s390/kvm/arm64/guest.c
+> @@ -5,6 +5,12 @@
+>   #include <arm64/kvm_emulate.h>
+>   #include <arm64/kvm_nested.h>
+>   
+> +#define SVE_VQ_MIN	__SVE_VQ_MIN
+> +#define SVE_NUM_ZREGS	KVM_ARM64_SVE_NUM_ZREGS
+> +#define SVE_NUM_PREGS	KVM_ARM64_SVE_NUM_PREGS
+> +
+> +#define vcpu_sve_slices(_vcpu) 1
+> +
+>   #define __INCL_GEN_ARM_FILE
+>   #include "generated/guest.inc"
+>   #undef __INCL_GEN_ARM_FILE
+> 
+
