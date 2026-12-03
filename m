@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796266654;
-	b=qRFDble6lwHfhLp4pLVIZ4wp+7hEYrMcQKaui8StXCO2281hOJ6wY9LjlKpOtQoxk0le
-	 K8T2hohCzLXy5+ucYN6uksn+kM5wHivWRNuj8VkVLn0M+DkkWkhtl46uCx7EKzbAbJP+V
-	 iZax+6UjJwxMtVxgZ5QMWYF+8Zj0ru0dGjsLdobsAMbHbqU2B/5pt5Q2O2C3+SlCMW0CK
-	 1oV+zoikS+tW1zcmtFnNR8UEsKh4FuUIWMteA2NMx7Y4yb7j1KuXLlPSwtzOEdJMk6nHT
-	 6KXuUuhWdJRNsNUKfXfhE1pjl+VHHz15+AHnpGMq5WBn1a9OA78YXgh7Qq686Bj/OzQ==
+	t=1796267299;
+	b=wuRd5q0qQedETDBBtG+Vd97rzD1KWRRDb9xT8qYW6phZzMwyDechLKAlH0XqQPbDIeTs
+	 KaQIiU5T9WP2x8dOUgeKEkb76tb4KZTz65+iFmMria4TISMclD7EZGE2hDt+se2+u9o+f
+	 IdiHMc+fDNBvMfZHZOyvdQmy7gYVTjwkxqc0aI/oonC188w5a1bsBq11551DJ7uuZtmFj
+	 gZgm6ZHSX6bgobgJJipwKEnCTY4FtWs/Kr9US0dGZEn/iGbRCJ5slcVmHUX2ioFQWgG5x
+	 grJ1qWQnG6SCRQ4z8qntPjuFCja6o/todSTUINWR6djIJzmERZz+65Gh5anvmy/JKEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796266654;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=EWGb/8efUNMN1xcj1wPKrJj6e4WHXpWyfP+rqLyHfyE=;
-	b=4qNJ58M39pG16mxKyvbUQInfEk/cn3TAL+j53VQP4uxEbxoCU2Ox66eAU42z8pzU0AdK
-	 P6ivnrocdSpJpYbA9OAdYYRXp3lee+P7eMp14fcvwwAkV1vNeXRTv/co8HeHxt2zAanwQ
-	 L1Otjf7Y4zkCmKEuLeQDGn+53TQwSz3zfCxSxEtWm0qG+7K0ECOyunP3BBt0Ie5+wfhF+
-	 Nas8L1v+p2GoGn0462YTkgXRlXGG62gzn1qAwRq3r/kL7r0LWRMOy2fnPzPQ0u/iKzCko
-	 LaxIISRJDxG1ckgUSunAbL2kaZTdkiKY7BDhcDd3VzKi7sTR+BTYy3Se59zh1Czylog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267299;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=LaEDHbErgQyO5xt/ghM6rod0t4aSz0wtjLnweXf9Nfs=;
+	b=1x1DP87y1XJJdqEG5bnHXhLerFm2aYjeDJ3WV9BbkejqCLsaFax/8nszp4VfNIaGQBQj
+	 FRnUe/D5G8UX5t7pAflxPmkMi9M5k3ZXjGn5xJS86WjFsX26gK9HCnEYlHrmPhKywj4Eo
+	 bG9QoZWjiKgPtOe6ot8i74rC+QE7hvyr7vWiR3FfVILSGWRfGpldqpTcKuy7mlYgBDg3Q
+	 qbsXwjixko5ufOkJSelNSR/XZ40rbgGtL45krKcQpHLtujeiVaBCJzVJsesqGaeeuf6Y3
+	 fjKL8r8DfMAz3N6+XuRyipX3mWIe//UzailQsF8Dhs9juGHeYi0zb5XhTqHg++vOGWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cpfuR2um;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onS1O7XP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97D6606A322;
-	Thu,  3 Dec 2026 02:57:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C97D6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BC1606A32C
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 03:08:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cpfuR2um
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796266654; x=1827802654;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=EWGb/8efUNMN1xcj1wPKrJj6e4WHXpWyfP+rqLyHfyE=;
-  b=cpfuR2umxIuPCrg2HiotoxK8Xq36HP7b9Y9dTIG/bCFwXPEhqSX0sW8C
-   DRjgIopM8EUiQgwcwiM+7nnSU/7lC6GleHA6oLZPL8EJ250QPRJQSlpoB
-   sPf4Iqr+pNwWDJycQxNMiaOsouKCtlwhs4acVvZzGcs7ILTe6y4FNCo7q
-   Oqe3Mg+SbSidEobYZMFlMcrlgfOX+7WabbHsmsFSuFJ31UHam9V86QZUs
-   7yfsrCpGf+GyrYEJk5KxpO50yIGtlcEBrvzZW7+X9FbWWWqpPOg3Iiv5X
-   8F+hIh1RSJBZSutIc3L7TbQl5zNrAJBgZd0BCsfN6IfNWN9FGIRtsyVl+
-   Q==;
-X-CSE-ConnectionGUID: ZdjX+oLxT+efHeXEQa5sMQ==
-X-CSE-MsgGUID: bwt1LzLpS1e+U/JtFKDhCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5214904"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5214904"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:57:33 -0800
-X-CSE-ConnectionGUID: Dii6s5EMSV6uKGCaFmJCoA==
-X-CSE-MsgGUID: CukwQSrQQGmDakeWyuslQQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13628549"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:57:25 -0800
-Message-ID: <602f368d-6b4f-4502-bd17-124e1cb2ff7a@linux.intel.com>
-Date: Thu, 3 Dec 2026 10:57:22 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onS1O7XP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E28541F00896
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 03:08:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796267298;
+	bh=LaEDHbErgQyO5xt/ghM6rod0t4aSz0wtjLnweXf9Nfs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=onS1O7XPpFDBAJiH3Q11/COCWQ0fmi9SCMl2cgPtOT8kxO7lbh8x5pDUgAuJSmGWt
+	 9+FQTAZb4bQHRgmnLpLYKzCJ2gHJR3YCnD/+yFRpqEcYHmehSDF89w5G7qskeSwqPV
+	 0HPoTjWUgew7e41wXQk1TYbrwf01YYsY9je6MPL36sjTBHRLOe2DY7pzqz03nm70by
+	 gOJjFGw4i/BnTk8mAQEOYmcQ8AV/5xICHK5tZcyPW7CwXeskjBaI/w4FYdzEmnLTva
+	 KDKjvEE43dX3h0DRLDV5/nPulMEdylbimzOSPfoIP9DhyMbfhW6s5okANG3XQRsMLr
+	 sbD9CHDQ4WZ1w==
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5118deebcfso2083486566b.1
+        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 19:08:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFimGHQrEfH37pFwPmTkf2Qh/Ungn7iIgZP7mgl8o5pBXcZlzI87VNzIb1pj9cUcmy5/Y0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8nGOUcs6MkJLyNjjED8gLezoydIUfD9xh9DZstRBKr9uISx8r5
+	V4QDLf0ipNx1/ajwtAn0EHspqx8TCweBOzVLd+PUVJB3GWoet97bSeXAdFQr3XGMjReM2OiYRd2
+	92bEb/EL/iUbz1/HKKs6/c0Ruv6AuFs0=
+X-Received: by 2002:a17:906:4194:20b0:c4d:31ad:f641 with SMTP id
+ a640c23a62f3a-c513a47d3e3mr2664422566b.3.1796267297599; Wed, 02 Dec 2026
+ 19:08:17 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,54 +59,71 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
- Alexey Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
- Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
- Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- Samuel Ortiz <sameo@rivosinc.com>,
- Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
- Steven Price <steven.price@arm.com>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>,
- Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
- Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
- iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
- patches@lists.linux.dev
-Subject: Re: [PATCH v10 11/18] PCI/TSM: Remove the legacy bind and unbind
- interface
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-12-aneesh.kumar@kernel.org>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261125081121.379481-12-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261115151204.82817-1-zenghui.yu@linux.dev> <d08f20ee-f34a-3b7d-7ad3-0b3879de4278@loongson.cn>
+In-Reply-To: <d08f20ee-f34a-3b7d-7ad3-0b3879de4278@loongson.cn>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Thu, 3 Dec 2026 11:08:06 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H492HO=bAyhTuMhKuXwObZ9uRTyEU7QLf1orOQYZw1mqA@mail.gmail.com>
+X-Gm-Features: Aa3M54rBJPSQzlHQay1Yeu65QV8H5T7CMcC6Bo_77Rln9rndeCvPEMOHKcVSkLU
+Message-ID: <CAAhV-H492HO=bAyhTuMhKuXwObZ9uRTyEU7QLf1orOQYZw1mqA@mail.gmail.com>
+Subject: Re: [PATCH] LoongArch: KVM: Remove unused macros and declaration
+To: Bibo Mao <maobibo@loongson.cn>
+Cc: Zenghui Yu <zenghui.yu@linux.dev>, kvm@vger.kernel.org, loongarch@lists.linux.dev, 
+	zhaotianrui@loongson.cn
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
-> Remove pci_tsm_bind(), pci_tsm_unbind(), their callbacks and the pci_tdi
-> structure. Device security state will be managed through vIOMMU
-> operations.
-> 
-> Remove the bound sysfs attribute and its ABI documentation, since they
-> report state maintained by the removed interface.
-> 
-> Signed-off-by: Aneesh Kumar K.V (Arm)<aneesh.kumar@kernel.org>
-> ---
->   Documentation/ABI/testing/sysfs-bus-pci |  14 ---
->   drivers/pci/tsm.c                       | 150 +-----------------------
->   include/linux/pci-tsm.h                 |  34 +-----
->   3 files changed, 2 insertions(+), 196 deletions(-)
+Applied, thanks.
 
-Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
+Huacai
+
+On Mon, Nov 23, 2026 at 9:25=E2=80=AFAM Bibo Mao <maobibo@loongson.cn> wrot=
+e:
+>
+> Hi Zenghui,
+>
+> Thanks for the fix.
+>
+> Reviewed-by: Bibo Mao <maobibo@loongson.cn>
+>
+> On 2026/11/15 =E4=B8=8B=E5=8D=8811:12, Zenghui Yu wrote:
+> > The KVM_LOONGSON_IRQ_* macros and kvm_restore_fcsr() declaration are ne=
+ver
+> > used anywhere, drop them.
+> >
+> > Signed-off-by: Zenghui Yu <zenghui.yu@linux.dev>
+> > ---
+> >   arch/loongarch/include/asm/kvm_vcpu.h | 9 ---------
+> >   1 file changed, 9 deletions(-)
+> >
+> > diff --git a/arch/loongarch/include/asm/kvm_vcpu.h b/arch/loongarch/inc=
+lude/asm/kvm_vcpu.h
+> > index a70a32103523..439731f715aa 100644
+> > --- a/arch/loongarch/include/asm/kvm_vcpu.h
+> > +++ b/arch/loongarch/include/asm/kvm_vcpu.h
+> > @@ -44,14 +44,6 @@
+> >
+> >   #define MNSEC_PER_SEC                       (NSEC_PER_SEC >> 20)
+> >
+> > -/* KVM_IRQ_LINE irq field index values */
+> > -#define KVM_LOONGSON_IRQ_TYPE_SHIFT  24
+> > -#define KVM_LOONGSON_IRQ_TYPE_MASK   0xff
+> > -#define KVM_LOONGSON_IRQ_VCPU_SHIFT  16
+> > -#define KVM_LOONGSON_IRQ_VCPU_MASK   0xff
+> > -#define KVM_LOONGSON_IRQ_NUM_SHIFT   0
+> > -#define KVM_LOONGSON_IRQ_NUM_MASK    0xffff
+> > -
+> >   typedef union loongarch_instruction  larch_inst;
+> >   typedef int (*exit_handle_fn)(struct kvm_vcpu *, int);
+> >
+> > @@ -70,7 +62,6 @@ void kvm_own_fpu(struct kvm_vcpu *vcpu);
+> >   void kvm_lose_fpu(struct kvm_vcpu *vcpu);
+> >   void kvm_save_fpu(struct loongarch_fpu *fpu);
+> >   void kvm_restore_fpu(struct loongarch_fpu *fpu);
+> > -void kvm_restore_fcsr(struct loongarch_fpu *fpu);
+> >
+> >   #ifdef CONFIG_CPU_HAS_LSX
+> >   int kvm_own_lsx(struct kvm_vcpu *vcpu);
+> >
+>
+>
