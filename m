@@ -1,76 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291351;
-	b=Gshytn/QSQrYIGvzRhaXoDvB3RgIbQcnQU1OUdeg8qmdq3SQqNCEinYlMzV8BUnVr5V6
-	 hY9498hRy0FhEpGUCjmE32rIIQBYnbL/crPTYjR8cPE+ZTsy88cmLarnzCTsGEVLcOGwi
-	 9d3uLhS6GOs+Jx6UOAD7ZRCfnjiYT1IZ8VJcJOsuXj9NGcD3MU5CIPjiTfiUlXmh8+iqp
-	 lFFNU7t0zmnrtsJivyQDY8NqvcLhxQahpIhtLT3FqX9N4VTp7iIpxBqmaaG7BHweOLnCD
-	 VdqGKPts6g4Y7YxmdfmicgJbTkpUXZX8eFqDJUlFLPngfe5JybZipcbpEEZUcB4sKBg==
+	t=1796291372;
+	b=G+wwD5Bri1iDfrI/0LAFo+TGOy7YIuMfnVc5eOAJNMCNfFyvomkCStU9Lyzas23+JmWA
+	 QfLP4O5Sb7fDNP6RAFQlHYyPPHnjrHWkfNjtBvEir/87/6DR3fwyo3bF7hs9UtjKPBvvF
+	 gwCB6VOaGPiTJbvH7PuVZIpexjhaam4RQTm0+frDuZiDSxgN23JqkqV/qZwaMujtyKevD
+	 y339OklfnDPhpPN3l5mCXJaXK01kEjbs0e3ByhrEyeOU7NSEqNBNyeFLUHAvovMqit29f
+	 GVh1RSMGMJg38PJeZ1yYZ8RTTdk6TGcz7xmf8RflN0jLrSHOQV00PxgN7ZCTOwYPFzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291351;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Gbpo4qlEcBob5WP42bH6hbkmRCzWCvzfh8xeT3k8AFk=;
-	b=GoqAzbmIquxijIpGoxNRbs80R7fpO9E5/IItCTUuItSjKMboiXxsOIwvun5JF+/tSEVb
-	 KVH6nxfrGbNcyrt93HE1eI3NZT+xoN9VgmXsZwfyLt+e8AuCGO2BPd2LE4+JwxP7aRjq4
-	 MPA7tGSyUnSDzx7N8fZRWqm5rig3Hf/yKG6MyLY4n7aMyx77bQTQP7dIp6oRjv5u4puZC
-	 g7rDLub238zPo2X5ZIH6nLJ0cbuoR2AHfGZziYvjGE6q0rPrjtMpUhaX1iVSmUYXIvRM4
-	 +4khRq+Z6rSGOiNOXCG7CIxQMgSXuOmY3JVFs8Tkhb8WCkK1AvRIx1lTWpR6Eig6lYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291372;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Way86jP4lR4PqSUqTd6tFERn325RzJ0/3PLYAmESSkA=;
+	b=so0t9oOO+NvciAGjJZev3V/wM+uaCQ34yMXL9NKmk81gph35J+NF/MPSHO+yIY58tHax
+	 Xq9k+NkjNIif9LC7mxvnm+9gIi/5Ecuudet0NaZZtANR0eXLvvTEGXGdGz85OBAknRXOD
+	 WIcPVrPJ7DrYUfNBa4HlYKN/avYrEKUyfNr+7EHLhs3Mfx81miBPbEG5F+pO4qS0hUUn2
+	 gUGTv+lbnzuq4ZJg/+gDSmZea35V3JxZK79XPAC2Aq4MFz3TXZ9STL7o5hrbV6GDHEema
+	 BnAinqMn5bHJ5jReE0TMyy7cSghkEjcX1MPHz8eIkil6KFOx+byVTOlN0ft7Ojo1ZmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PsvZsIgx;
-	arc=none smtp.remote-ip=95.215.58.74
-Received: from mta1.migadu.com (out-74.mta1.migadu.com [95.215.58.74])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D78C606A322
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 09:49:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D78C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XrSbkuFw;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8AF70606A337
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 09:49:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF70606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PsvZsIgx
-X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vrYV5DQ7tsnw0vLtPcYxuHuhbGVkTJVRvuNwC6nVEG4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796291348; v=1; x=1796896148;
- b=PsvZsIgxF5iJKZwXessxqNJlAZMv+snZoTCIpf0Uk2N8xCjLTW6baJsGk3VY1K1jajK0sJC1
- DuA+0CoP6M5kN3BYjJM28GbbIRaJ/63G+POJk0f15n8WXDBx0QUPXwmIfVyRoIP8QOk/QKJQsOo
- tIj0UFotbCSU9ucIEWPNMMbo=
-X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fd58b580e0409e48;
-	Thu, 03 Dec 2026 09:49:08 +0000
-X-Mizu-Trace-ID: fd58b580e0409e48
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Vincent Donnefort <vdonnefort@google.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Quentin Perret <qperret@google.com>,
-	Martijn Bogaard <martijnbogaard@google.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Fuad Tabba <tabba@google.com>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] KVM: arm64: Check PGD alignment when creating a pVM
-Date: Thu,  3 Dec 2026 09:49:05 +0000
-Message-ID: <20261203094907.3727339-1-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <axB8ptdWt6bzPQ7t@google.com>
-References: <20261105075606.367005-1-fuad.tabba@linux.dev> <20261105075606.367005-2-fuad.tabba@linux.dev> <axB8ptdWt6bzPQ7t@google.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XrSbkuFw
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F1AF2152B;
+	Thu,  3 Dec 2026 01:49:27 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 85DCA3F7D8;
+	Thu,  3 Dec 2026 01:49:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796291370; bh=7CFrI1zyonbrDaLkPR0Pxm1nXSqmX2Ok3y4ICcWb1RI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=XrSbkuFwG1yb4Qgsb26491ye1v+dQSZKf6QzjX8t2Rvc/wgb4TaAk1nvshiHdahuE
+	 blWNoUVvSwTNzoZBMmbHFYOiM+hfSyqLf981+hry+u4myyV1EEPeSzSG1unTMA7DBJ
+	 nlsBMzGWwA+zzLTQuVnxuLOL8HxwqhH14wTrTda8=
+Message-ID: <3bf953e1-04b7-4eba-81e8-5fe042a68e2e@arm.com>
+Date: Thu, 3 Dec 2026 09:49:21 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -80,52 +53,234 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 07/11] KVM: arm64: CCA: Add Realm RTT mapping and
+ invalidation helpers
+To: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261130142534.219108-1-steven.price@arm.com>
+ <20261130142534.219108-8-steven.price@arm.com>
+ <sashiko-outbox-241438@kernel.org>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <sashiko-outbox-241438@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Vincent,
+On 30/11/2026 14:53, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] KVM: arm64: cca: stale err_level and KVM_BUG_ON() on OOM in
+>   private unmap
+> --
+> 
+> commit ecf125967f6f8c4f0a2799914ef908db3d675dea
+> Author: Steven Price <steven.price@arm.com>
+> 
+> KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
+> 
+> This commit adds RMI Realm Translation Table (RTT) creation and shared/private
+> range unmap helpers for CCA Realm stage-2 memory operations.
+> 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index 140c7f9ab2c20..4690df0a5d29a 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+> 
+> [ ... ]
+> 
+>> @@ -166,6 +286,198 @@ void kvm_realm_unmap_stage2_all(struct kvm *kvm)
+>>  	realm->stage2_unmapped = true;
+>>  }
+>>  
+>> +static bool realm_unmap_cache_topup(struct kvm *kvm,
+>> +				    struct kvm_mmu_memory_cache *mc, int needed)
+>> +{
+>> +	int ret;
+>> +
+>> +	if (kvm_mmu_memory_cache_nr_free_objects(mc) >= needed)
+>> +		return false;
+>> +
+>> +	lockdep_assert_held_write(&kvm->mmu_lock);
+>> +	write_unlock(&kvm->mmu_lock);
+>> +	ret = __kvm_mmu_topup_memory_cache(mc, KVM_PGTABLE_LAST_LEVEL, needed);
+>> +	write_lock(&kvm->mmu_lock);
+>> +
+>> +	return !ret;
+>> +}
+>> +
+>> +static void realm_unmap_shared_range(struct kvm *kvm,
+>> +				     unsigned long start,
+>> +				     unsigned long end,
+>> +				     bool may_block,
+>> +				     struct kvm_mmu_memory_cache *mc)
+>> +{
+> 
+> [ ... ]
+> 
+>> +			ret = realm_create_rtt_levels(realm, addr, err_level,
+>> +						      level, mc);
+>> +			if (!ret) {
+>> +				/* Retry with the RTT levels in place. */
+>> +				next_addr = addr;
+>> +				break;
+>> +			}
+>> +			WARN_ON(ret != -ENOMEM);
+>> +
+>> +			/* Splitting failed; unmap the entire existing block. */
+>> +			next_addr = ALIGN_DOWN(addr, kvm_granule_size(err_level));
+>> +			end = max(end, next_addr + kvm_granule_size(err_level));
+>> +			break;
+>> +		}
+>> +		default:
+>> +			WARN_ON(1);
+>> +			return;
+>> +		}
+>> +
+>> +		if (may_block)
+>> +			cond_resched_rwlock_write(&kvm->mmu_lock);
+>> +	}
+>> +}
+>> +
+>> +static void realm_unmap_private_range(struct kvm *kvm,
+>> +				      unsigned long start,
+>> +				      unsigned long end,
+>> +				      bool may_block,
+>> +				      struct kvm_mmu_memory_cache *mc)
+>> +{
+> 
+> [ ... ]
+> 
+>> +		case RMI_ERROR_RTT: {
+>> +			int err_level = RMI_RESULT_DATA_LEVEL(ret);
+>> +			int level = find_map_level(realm, addr, end);
+>> +
+>> +			if (WARN_ON(err_level < realm->start_level ||
+>> +				    err_level > KVM_PGTABLE_LAST_LEVEL))
+>> +				return;
+>> +
+>> +			if (err_level >= level) {
+>> +				/* Nothing present, so skip this RTT entry. */
+>> +				next_addr = ALIGN(addr + 1,
+>> +						  kvm_granule_size(err_level));
+>> +				break;
+>> +			}
+>> +
+>> +			if (may_block && realm_unmap_cache_topup(kvm, mc,
+>> +								 level - err_level)) {
+>> +				next_addr = addr;
+>> +				break;
+>> +			}
+>> +
+>> +			ret = realm_create_rtt_levels(realm, addr, err_level,
+>> +						      level, mc);
+>> +			if (!ret) {
+>> +				next_addr = addr;
+>> +				break;
+>> +			}
+>> +
+>> +			/* A failed split cannot leave the backing pages mapped. */
+>> +			KVM_BUG_ON(1, kvm);
+>> +			next_addr = ALIGN_DOWN(addr, kvm_granule_size(err_level));
+>> +			end = max(end, next_addr + kvm_granule_size(err_level));
+>> +			break;
+> 
+> [Severity: Medium]
+> Does an allocation failure during an RTT split in realm_unmap_private_range()
+> cause a stale err_level to be used and trigger a host kernel warning via
+> KVM_BUG_ON(1, kvm)?
+> 
+> When realm_unmap_cache_topup() needs to allocate objects, it drops and
+> re-acquires kvm->mmu_lock around __kvm_mmu_topup_memory_cache(), which uses
+> GFP_KERNEL_ACCOUNT.  If that allocation fails (for example under a memory
+> cgroup limit), realm_unmap_cache_topup() returns false even though
+> kvm->mmu_lock was released, so realm_unmap_private_range() proceeds directly
+> to realm_create_rtt_levels() with the pre-unlock err_level instead of
+> retrying rmi_rtt_data_unmap().
+> 
+> If realm_create_rtt_levels() then fails with -ENOMEM, KVM_BUG_ON(1, kvm)
+> emits a host WARN_ON_ONCE() splat on a __GFP_ACCOUNT allocation failure
+> instead of warning only when ret != -ENOMEM and marking the VM dead with
+> kvm_vm_dead(kvm).
+> 
+> Also, if realm_create_rtt_levels() creates an intermediate RTT level before
+> failing at a deeper level during a multi-level split, the fallback in both
+> realm_unmap_private_range() and realm_unmap_shared_range() widens next_addr
+> and end using kvm_granule_size(err_level) rather than the granule size of
+> the last level reached.
+> 
 
-On Wed, 02 Dec 2026 20:16:38 +0000, Vincent Donnefort <vdonnefort@google.com> wrote:
-[...]
-> > diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
-[...]
-> > @@ -186,7 +186,7 @@ static void *guest_s2_zalloc_pages_exact(size_t size)
-> >  {
-> >  	void *addr = hyp_alloc_pages(&current_vm->pool, get_order(size));
-> >
-> > -	WARN_ON(size != (PAGE_SIZE << get_order(size)));
-> > +	WARN_ON(!addr || size != (PAGE_SIZE << get_order(size)));
->
-> Instead of adding to the WARN_ON, perhaps we could
->
-> if (!addr)
->     return NULL;
+I can see Sashiko is going to keep complaining about this...
 
-Will do.
+While I don't agree this is actually a problem, I don't really like the 
+return value from realm_unmap_cache_topup(). So I propose the following 
+diff (on top of this patch) which adds a "lock_dropped" output flag and 
+retries the walk in that case. This also adds a "try_topup" flag so we 
+don't get stuck in an infinite loop if the memory isn't available.
 
-[...]
-> > diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
-[...]
-> > @@ -924,6 +924,10 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
-> >
-> >  	vm_size = pkvm_get_hyp_vm_size(nr_vcpus);
-> >  	pgd_size = kvm_pgtable_stage2_pgd_size(host_mmu.arch.mmu.vtcr);
-> > +	if (!IS_ALIGNED((unsigned long)pgd_hva, pgd_size)) {
-> > +		ret = -EINVAL;
-> > +		goto err_unpin_kvm;
-> > +	}
->
-> With this, map_donated_memory_noclear() is really just calling
-> __pkvm_host_donate_hyp(). Could we remove it?
->
-> Also, I wonder if it isn't better to first have
->
-> pgd = kern_hyp_va(pgd_hva);
-> if (!IS_ALIGNED(pgd....))
->
-> to avoid casting a __kern annotated variable?
+----8<-----
+diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+index 1345e35ea206..fc55bc25b762 100644
+--- a/arch/arm64/kvm/rmi.c
++++ b/arch/arm64/kvm/rmi.c
+@@ -331,20 +331,23 @@ void kvm_realm_unmap_stage2_all(struct kvm *kvm)
+ 	realm->stage2_unmapped = true;
+ }
+ 
+-static bool realm_unmap_cache_topup(struct kvm *kvm,
+-				    struct kvm_mmu_memory_cache *mc, int needed)
++static int realm_unmap_cache_topup(struct kvm *kvm,
++				   struct kvm_mmu_memory_cache *mc,
++				   unsigned int needed, bool *lock_dropped)
+ {
+ 	int ret;
+ 
++	*lock_dropped = false;
+ 	if (kvm_mmu_memory_cache_nr_free_objects(mc) >= needed)
+-		return false;
++		return 0;
+ 
+ 	lockdep_assert_held_write(&kvm->mmu_lock);
+ 	write_unlock(&kvm->mmu_lock);
+ 	ret = __kvm_mmu_topup_memory_cache(mc, KVM_PGTABLE_LAST_LEVEL, needed);
+ 	write_lock(&kvm->mmu_lock);
+ 
+-	return !ret;
++	*lock_dropped = true;
++	return ret;
+ }
+ 
+ static void realm_unmap_shared_range(struct kvm *kvm,
+@@ -542,6 +545,7 @@ static void realm_unmap_private_range(struct kvm *kvm,
+ 	struct realm *realm = &kvm->arch.realm;
+ 	unsigned long rd = realm->rd_phys;
+ 	unsigned long next_addr, addr;
++	bool try_topup = may_block;
+ 	long ret;
+ 
+ 	for (addr = start; addr < end; addr = next_addr) {
+@@ -575,10 +579,18 @@ static void realm_unmap_private_range(struct kvm *kvm,
+ 				break;
+ 			}
+ 
+-			if (may_block && realm_unmap_cache_topup(kvm, mc,
+-								 level - err_level)) {
+-				next_addr = addr;
+-				break;
++			if (try_topup) {
++				bool lock_dropped;
++
++				if (realm_unmap_cache_topup(kvm, mc,
++							    level - err_level,
++							    &lock_dropped))
++					try_topup = false;
++				if (lock_dropped) {
++					/* Retry the RTT walk with mmu_lock held. */
++					next_addr = addr;
++					break;
++				}
+ 			}
+ 
+ 			ret = realm_create_rtt_levels(realm, addr, err_level,
 
-Sure, I'll add a patch after this one in v3 that removes the helper and
-checks the translated pointer, to keep the fix small.
-
-Cheers,
-/fuad
