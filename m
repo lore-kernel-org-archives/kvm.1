@@ -1,102 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796315266;
-	b=tzhr7XIh6F7WkwGzJw4bWhV67STkD1PTbosI+hXZ/zzcMo6LM2Nph1xBr8D+QAyW7AKU
-	 7s7+4zHyyms56EiTfKChMrLKUXdcFg0D/WHxfHZO2TBgUB33xhr8dy2zYE2JMmXIzAjvF
-	 MgCUpIsgyaKX+qegz8Gih/Xspyv+32GkHexggsXGWqF6VOBoj8i8QCROnTg4rd8m0nMdf
-	 fRTsozZi+8yNJewo+JNXxnDlCQmRyqQyHy1jhbPHqtVF5H4/BD5ZODmL6B/KqF4vmxB/Q
-	 tGrRio315oEXPPmRNSprUVsSoEkwGhB2pSO32KNMdtIFzbrj0um0uHkDl7pova9ciWQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315266;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
-	b=wuwVpq8oLD5t9DDcUa3CKR17KNxSF2lTYO1kw/V4VCXkq5OtX8CYpuE2oTgmIQJEIhS/
-	 mHQFNwXgQ2CrqU4vIVHlEFjnRHs7HE0LQ3CUra+nIYZ0P//IwHpfbwUO92N4Pps4otkIQ
-	 4r+oo/Pa4g8/eyk9iDooZ+mCMvbtRFAGfgnaKMD2qWScxl2giK13I7JrOl6VMBFqHRWji
-	 aH0IBgbhCCa7X0KDaompxQOq6P+i0M7buP0BuKgXIXI4uP3M7kWbLuVc4VMBv2mgWwYdn
-	 CtmeRfM4hoKXupDLDVF0Vc66gG+M/0Z6puq8H0Bka0Ex/1nmuzLfJgHpd7A56FtB/Ww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ALFooOBV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796315592;
+	b=nsTaHqZB+TiCKWnzPCUAETPf9lwE4vGvNN/wIxFA1e8KJam2U5WPN1ZRgkHz06TU7QWU
+	 bLXl/E0AeUGRWM76xv3ay1vy0QnSMG9w8IbFYnyqxxjsm7B0+2KIpyIvuDHHNmzfopVdd
+	 h8PfDBUQT+1tcEMlW5LPOaw4DKYp9hXl0Kb0uhSpHjmFYbUrGpGuk6FZntKOyZZ7Wegjx
+	 +zgkQ2wSSdbmtizYvjPdJbqcU6LZMCQ9nJ5DLHeMhgENq0idvrFp60c4WYxyl2zTIX3jE
+	 uEliETr4QdcCA//eLtFNh7bc8q1vARzxyrnKfNtv5ngoG7d8U0VrdCYC45fqXRqF5Ng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315592;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=o1+uvADwOJYPvJf0h74q6/kSK0kg0dmdrTu02IKfuOQ=;
+	b=xP2Enc2OwKbumfMrP+H91AhDQ0MQpJt+h9D5TrCs7iWhXrw4OiQKECHmHkgV0/jGok81
+	 pwNNpmtjR0VzLIp8wwxe55F+L0pO9+KVjaWvFO9bsZ7i5Q7WKVZ15kGkKG35pm9060HpV
+	 2360oT9Zl/8zW8izZgqNGyoH5BJgVJLfhVV6ylwbttkcQEMhwJGysmYHK8iryVqDszMKQ
+	 ukINvYWcQGfK7miwNko4FwxI+l600V1cRNAtI7PQJmaq29KBIa5jkl9xW6CJKR1RaVedf
+	 cJOAi9IVa8xwqiP2LPouFtR852mIqvjjkOmZ0decECeBRgXkr4VDCb2XzNB7fKXyJCw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=HLMKzbQx;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F009606A332
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 16:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F009606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D08DA606A32C;
+	Thu,  3 Dec 2026 16:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D08DA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ALFooOBV
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c525912ac21so10368866b.0
-        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 08:27:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796315265; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BO5dUTOb76EfOV7NrHnXBnmeYaklic/OVbOax0lroQIKve9+yeizN+ddy3KW+aJSTA
-         ZJzqS7luOaak4rUgfgWAQi/JWb3IDepi6uBTKJXxOw+rguaHQix539SEqjKBIXJg5Ccq
-         vlr0t3gt7vKunsbx1o5Ff080tU8EsTRsbaKGMt7kAW2HtIsJsY3LxNNXGiBwKrwev3AA
-         SUkEr7qd7GK5X1gRaog17fYSWtxc1y5lvd937doy++wd77sRBsNKApE2tNPr/QLjrh4c
-         B8l6ryftfX2oWmK6/XFBc673VBVHUlSfqqE/pJKje9onJ9HfI6shY06Kb2FrIZzA+qlB
-         ABUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
-        fh=IHT2S+ZzVSGXTPmwm2i2ensJoxGLN54fhBfF3Zit9ok=;
-        b=Wk18T9rzce10Fum2UI6ADEgEPTAQf3A3S3DtLiWE8CxgAee6u3954rSnm0+nAflUeD
-         dAu6nPNFHgO8rrISZhCyTlnkQewuDcA8RlHQDN2xWEmESxbI6WqlTW1DHcK8kLVuCoXb
-         OlzeXwzUolHRWxorwHbG+KqJZFadxePlhXxvjzFThXyzCWrhVLpNfWlPWcio1ddPuCpf
-         H5okjKhVGPeD1fAEZC5uCPS9iA+6OfymODuLCUfDOwAzhnks1h70N9ipl8Ct5/DkRLcA
-         63ZNTJZVrlAtC9yPrIFpQCqjS6VpS47FItc9RCIuRcT+atPE1w+vzeOSbQcDNcnEuDTu
-         Qh8Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796315265; x=1796920065; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
-        b=ALFooOBVP/Ot6LK9cIoK2rW/c29DtFbd6tZuzJyKCJKXKBGBo1PSrhzh/y/+ypONKf
-         mFOZW22t5dOAHVQhk4ietTqVUQXWWEluNmkspRIdbt4AD2R1aSyNz6mLb3HXno34xJxe
-         UfpPAiWfZ3sciLgJP//Bj+N2JJ8QsfHALwVEraYenNIS0ZGubsbXE4JI2uXePPufGOCf
-         OFP8flq0ruIJp5PPq9r/i0QHxg7YycfGHKoAUj9gWE172RndIrGcUhnIgpx369ltIAlF
-         tNsdgFMoZ1Hd03H7tx6iBEU4XvLT3Z/VMc2CYPR74+3pQi5EsW8/TVUF2p59lIrs+AA1
-         K2YQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796315265; x=1796920065;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
-        b=T9PpeonV3jKjrXm+PGaVP2ZV8YCjzhs9Xkb3IZ3hwmOZOXpgl/b37N4WB0wMSoXj/T
-         4zG58yszDdGeY3PU+0GFGGOrBSYSnwq1ABwDn60MSIG4BbOGLjVW5dyg9264HRs3DLRU
-         nmQ9QEG/9xo5Oc6g3Z1i5tRo7Tkoo9emSKtL1Xm9SKHnxPlU+zn3tKrY7VkWOuEv+HGq
-         Q54ZMo9gXjBXQxlEVpeG+MtTv8AgyatB3aaJTRhvjpXzTMxWT4oZfXfiyYfPGbag2GLn
-         8ZAwnvddtstvpPrAleQviUjmraGJtWUM4UnHEX9ZTMGlk+oNFpwBVMLFvrHbEAwbHt1E
-         uM7w==
-X-Forwarded-Encrypted: i=1; AL+hErE30hQFkJQb7MdejJHmD8++OYGQp/nwxZ2ypAI5y89ohmTgjz7/D0LV/Hq3BsUHqCEKSi0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+qhJk3o6em3OaJ0ntl43rsrwuTC6Lx2TnMlWAGySPB4hyAIfN1
-	F7CXDJ1L9+63/HJJ65Mpv+zNjSgj01skI6HKybokVqloraB3NPiKsVkh9+iXsS3zO+4hR15DH5T
-	TJl8fdqmhoGoBMBiRyWBr08tgAoJitl1a9yFobXnZ
-X-Gm-Gg: AZFdTZfdjGoABZ6LiRMIABKzLDfOE0+wOTXPCMK25OsP2z8tx+1oRP1ZYsEy3gADk6w
-	NaVmV6S85uOGTBdJggQUaKLKPVNCokVxno+nVjkyuwRHQafziR8e9PbCYA2IKEmd4vRmaqzEm94
-	4JnqGIfbVVcktrsDv18jrwVONFVTx/UtjxiS46Eo+FpDttk8277W8t03BSuv62gr4PxsLFgMnMd
-	wKw5DZeE3yH5hAuLeeGXG2nUvgflchj8PrUWKr99AYpDPBggM+6EUix9zZ552ukKAwOe+nvttqx
-	pipkI0PzU5Xtgyffg7jpOH4JpvWhjpHKx5b3ku2oNvBl/qzvu/H1/KDIrjFQCeq0vIV+pq8sjZH
-	BvGRWkimHgY/qzFUc7SperpGAsu/hXUsz6kZOtShRkR2z0GVBkksXHCCzQk22ybYCl5KcK+T270
-	1xFuTHOIITnVIE9Eg6goaUOGxZrijXs9/yZsSwiYcdZbnyHu/603vieLRt4ry1142WVboshYJ7E
-	zAbs6c9Ri0=
-X-Received: by 2002:a17:907:1c9c:b0:c49:df95:fd0 with SMTP id
- a640c23a62f3a-c519ac70721mr2620749566b.48.1796315264219; Thu, 03 Dec 2026
- 08:27:44 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=HLMKzbQx
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZ9k3-00192E-3y; Thu, 03 Dec 2026 17:33:07 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From; bh=o1+uvADwOJYPvJf0h74q6/kSK0kg0dmdrTu02IKfuOQ=
+	; b=HLMKzbQx80oaVskSyL+OsoxQzChvnGCe1XLZxmnOuuG+vp0K4N1f7sQB81rF/5YdP/kRHNQty
+	byu2yOPedJ72UUtOdAlSxS0hStIaB2Z/YW6rpQRBU1vJT+p+IlweoXMzAR6/5ExS0IosxSLkwDqRy
+	2nVA87+Zf+vp2bFD1A7SEOTLgXXpfc1fO5wvxDRpySqoabCYV2pqH6xQW29155WkAj7LruXDcLmww
+	YUW08NEHlm25Nf3WT5PjoLq7wcRR6eipSQWrJQKz1f2Y19EoedESdBg1FDkjsHBEQWB1TJNK0FgGm
+	svUpYy96StNdeHuY1Lg7qoHVhS4SsLw+/SAL7g==;
+Received: from [10.9.9.73] (helo=submission02.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZ9jx-0005S6-8N; Thu, 03 Dec 2026 17:33:01 +0100
+Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xZ9jc-000rIn-3Y;
+	Thu, 03 Dec 2026 17:32:40 +0100
+From: Michal Luczaj <mhal@rbox.co>
+Subject: [PATCH net-next RFC 0/5] vsock: constify transports
+Date: Thu, 03 Dec 2026 17:32:16 +0100
+Message-Id: <20261203-vsock-constify-transports-v1-0-ed0c08ca9e0c@rbox.co>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -106,79 +67,78 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-11-jthoughton@google.com> <sashiko-outbox-244732@kernel.org>
-In-Reply-To: <sashiko-outbox-244732@kernel.org>
-From: James Houghton <jthoughton@google.com>
-Date: Thu, 3 Dec 2026 11:27:07 -0500
-X-Gm-Features: Aa3M54q5v25iyqE6HGG_Z5FXsu61Sks3hdjSG-mR1ZsGJbbu9E94uOG1_ZtVkVg
-Message-ID: <CADrL8HVa6Xiae3+qgJ2qQ-m-JrEwY36RPzqiVMngtSpQjZxsDg@mail.gmail.com>
-Subject: Re: [PATCH v2 10/12] uaccess: Refuse and warn in access_ok() when
- current->mm is NULL
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQrCMBAAv1L27EITaRCvgg/wKh7SuNFF2JTdU
+ Cqlf2/0OAwzKxgpk8G5W0FpZuMiDdyhg/SO8iLkZ2PwvQ+9cwFnK+mDqYhVzl+sGsWmotXQhXz
+ MA/nTGEdo/aSUefm/7yBUUWipP3G7XuCxbTuykVGDfAAAAA==
+X-Change-ID: 20260116-vsock-constify-transports-16f3f5e28bab
+To: Stefan Hajnoczi <stefanha@redhat.com>, 
+ Stefano Garzarella <sgarzare@redhat.com>, 
+ Bobby Eshleman <bobbyeshleman@meta.com>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Bryan Tan <bryan-bt.tan@broadcom.com>, 
+ Vishnu Dasa <vishnu.dasa@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Dexuan Cui <decui@microsoft.com>
+Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-hyperv@vger.kernel.org, Michal Luczaj <mhal@rbox.co>
+X-Mailer: b4 0.15.2
 
-On Tue, Dec 1, 2026 at 9:53=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] perf: arm_brbe: false WARN and broken filtering in
->   filter_branch_privilege()
-> --
->
-> commit c51cfe7734b475135fde7076d5f8a8f55775551a
-> Author: James Houghton <jthoughton@google.com>
->
-> uaccess: Refuse and warn in access_ok() when current->mm is NULL
->
-> This commit adds uaccess_without_mm() and updates access_ok() (and x86's
-> clear_user()) to warn and fail when current->mm is NULL.
->
-> > diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/=
-uaccess.h
-> > index 9f5bd9c69c249..6ce7d0fe3bf9c 100644
-> > --- a/arch/arm64/include/asm/uaccess.h
-> > +++ b/arch/arm64/include/asm/uaccess.h
-> > @@ -17,6 +17,7 @@
-> >  #include <linux/bitops.h>
-> >  #include <linux/kasan-checks.h>
-> >  #include <linux/string.h>
-> > +#include <linux/uaccess_mm.h>
-> >
-> >  #include <asm/asm-extable.h>
-> >  #include <asm/cpufeature.h>
-> > @@ -37,6 +38,9 @@ static inline int __access_ok(const void __user *ptr,=
- unsigned long size);
-> >   */
-> >  static inline int access_ok(const void __user *addr, unsigned long siz=
-e)
-> >  {
-> > +     if (uaccess_without_mm())
-> > +             return 0;
->
-> [Severity: Medium]
-> Does this cause a false WARN_ON_ONCE(!current->mm) and break branch
-> privilege filtering in arm_brbe's filter_branch_privilege() when a PMU
-> interrupt fires while current->mm is NULL?
+Hardening in the spirit of commit 56130915bbe3 ("VSOCK: constify
+vsock_transport structure"), which constified the only vsock transport of
+its time, but then effectively got reverted in commit c0cfa2d8a788 ("vsock:
+add multi-transports support").
 
-This is right. I'll most likely go back to the v1 approach for this
-series, so this won't be an issue. :)
+virtio_transport structs are immutable, move them to RO memory. No
+functional change. Value added: less .data, fewer options to take over
+function pointers [1].
+
+File sizes are essentially unchanged (deltas -8 to +64 bytes, <= +0.01%).
+Sizes of .text and .bss are unchanged, only movement being few hundred
+bytes of the transport structs relocating from .data to .rodata:
+
+                                      .rodata  .data
+vsock.ko                              0        0
+vsock_loopback.ko                     +384     -384
+vmw_vsock_virtio_transport.ko         +384     -384
+vmw_vsock_virtio_transport_common.ko  0        0
+vmw_vsock_vmci_transport.ko           +352     -352
+hv_sock.ko                            +352     -352
+vhost_vsock.ko                        +384     -384
+
+[1] https://www.kernel.org/doc/html/v7.4-rc5/security/self-protection.html#function-pointers-and-sensitive-variables-must-not-be-writable
+
+---
+Michal Luczaj (5):
+      vsock/virtio: constify loopback_transport
+      vsock/virtio: constify virtio_transport
+      vsock/virtio: constify vhost_transport
+      vsock/vmci: constify vmci_transport
+      vsock/hyperv: constify hvs_transport
+
+ drivers/vhost/vsock.c                   | 2 +-
+ include/linux/virtio_vsock.h            | 2 +-
+ include/net/af_vsock.h                  | 2 +-
+ net/vmw_vsock/af_vsock.c                | 2 +-
+ net/vmw_vsock/hyperv_transport.c        | 2 +-
+ net/vmw_vsock/virtio_transport.c        | 4 ++--
+ net/vmw_vsock/virtio_transport_common.c | 4 ++--
+ net/vmw_vsock/vmci_transport.c          | 4 ++--
+ net/vmw_vsock/vsock_loopback.c          | 2 +-
+ 9 files changed, 12 insertions(+), 12 deletions(-)
+---
+base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
+change-id: 20260116-vsock-constify-transports-16f3f5e28bab
+
+Best regards,
+--  
+Michal Luczaj <mhal@rbox.co>
+
