@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796341789;
-	b=DG+BcslH1orUWthtO3J1pcHTVQqQ59iFhNalgzEXyOqKkU1A6Sdk5VYBm5qzus2gW3MC
-	 j7NGu6FBwZn2lp5qjOwxz1pD7EjWYTm8IfSNdhycVCWgPJ6qPLIp2d3C8Zb5wq6kLWqEO
-	 ptHAHhe0Dk9QTGHIXylcnATNhdJ5SbDBIOsYVBTa9ZzNUww8qSDoMgMpy3c1duMUJ3GiV
-	 3fj8xUosElH9KlbvvRxzdhpYRyz1H/NGJMqP1P0WAKqeMDphYd9LQGlCYWtu/1BZ4gKrI
-	 1cJl+9f+FC3Tjs87D5x8ytqDPww0sS8BChUZx3PdDf+MLseP3e9b6f9/6W6vPANwQhA==
+	t=1796341799;
+	b=E7UW7jYBAzYiL1+0q+5XwB6Rm7mM7VwPjIfi3DiMbYQP+pBImrxfOA4SlhHv/5oyCPOS
+	 /rbHif+dvqVxCcSQNRaOMwaynh9sa9Uq3U2d9nBV3Q0uyaEOVM3AB0aorNELqvM/7gpO3
+	 qS5++17Qaty74mbfw5sTalhdDfcroBJhOtXphvMRQdBqevDT2tYRWfpqoDCNVY2jmjZpD
+	 y1z9IuHMLBuhTF0Z235LtDHYNLejXxgPWMJPjcjnq0gAEFLYH/ji852DUGuhDqO3lIpmA
+	 148P2R/SDcMm9YGzNjM5y6cz/BzHZGo5WqsntdWjlPAlrj752Ir69tv3fjYK4vDHZEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796341789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796341799;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=vsWndIqQ9Iczf4uwRJDLQDPAd6NbAdx17m6QLvo0bz4=;
-	b=KSxulPaZ8ia8JoVitfhs5Vs5Sk3ThcUpmb2e7Q/vPwCDunsm9EpS4+GDrgdmrmdvYp17
-	 7JOIk89K6p+528Etj+7+n4c5sGWW6VNfG7DmRm4mAV0xFGFCAuK8+9nRIS6woe91TGW7D
-	 FfC7/xhieZdpPsknxbBgjNDNm6+Y/Glwh/sqgRxVUH/qE+tXCrTSKE52qjhKQGNJXpawf
-	 lyI77U/3TAamoh14a7hNgWUozkawcy4I5Q74eWz82Ayfc5oTU7RATYEtv+YKWDYUqLmG3
-	 UYbUysvtxlBpPNVkn5g54ECgewh5Z2IAog0YjbE6Ae9Go0npmFJf01CZud7N0n1yb+Q==
+	bh=VbMwgSeYtYUMWTHzNNSsnWVugYi+ITwYfadXiDUSKs0=;
+	b=lFvetCCpwL5KxqMo6oQ9lMKlc/GeZIDt3wZdtius9ACZ+MGRfEoy7uieAbHpkDfrCxkK
+	 F8C6c/OFD3+3qIdg8AhQthsxXaHYWc6vOeQ7qu0uJSf5xKY+yMGEGzwcNOBsQsP9vLYAK
+	 nl/a1txbK+U0cS5tH5cwwUWDSJMjk+yZ60XgJM0XWa+W6NtIHKEg1tgj83noYulyDoS/V
+	 R1C7+F9XY5o57q3cpi/JFt2QIbEx7/ata7DmJxvrJ/4BbkwD6zqmXYTgvJ9TQ+ENBd2pI
+	 uUFcHosPLrSciMBV26ZPRHVEJ83a+QftfTsUP5J66pvAUlT3LMgNMaIRV3ohhTXFJDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=reusswig.codes;
 	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=DUuUSOgl;
-	arc=none smtp.remote-ip=185.70.43.172
-Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=Q7z09JyG;
+	arc=none smtp.remote-ip=185.70.43.170
+Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17475606A330;
-	Thu,  3 Dec 2026 23:49:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17475606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DB4606A6B9
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 23:49:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04DB4606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=DUuUSOgl
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=Q7z09JyG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1796341784; x=1796600984;
-	bh=vsWndIqQ9Iczf4uwRJDLQDPAd6NbAdx17m6QLvo0bz4=;
+	s=protonmail3; t=1796341791; x=1796600991;
+	bh=VbMwgSeYtYUMWTHzNNSsnWVugYi+ITwYfadXiDUSKs0=;
 	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=DUuUSOglt0NbTc3E3NBvgNbwLExtrmM78B9oxQ1TW1uK91mpx1zatZNwxVV9gdCdP
-	 Y3az+Jw+AFGKyRmm06Rk5pDhrqELX1G3JB6x/T6wm47j6JkYV8F7q3DBu8hEDLJqSB
-	 peRA5yzOmJlGyExMTPemvyczKJMUct6OSwpvDMRItdYIUp1NjgheqDnd5WRKMJR6OY
-	 FothgTSkUhENFghTNCs2J0bNEexba3CCCUN2Yu58+RmfM8HixLokUl07SHc2SZO/MD
-	 WWj7tzug0Zxv69ejWUHatCGF0wBBR6T9p9XFEg7cbla/wpwCy43obahPgscrYQD6S+
-	 Yh7/IT5g8Wjxg==
-X-Pm-Submission-Id: 4jgWZF5M7Sz2ScNb
+	b=Q7z09JyGZtQXOJuts1D6frWB31obgSQarxv/OiV9CBZ7suGu1lgJXinVv6CoQVFnx
+	 dMt++RRsUF/tIqNLUcPyHudaw/++/RrSGDc0F6+K0YOBfTC8k/dCvu52pSpwAtS3Yu
+	 IiYsymHU6uOGZ5ZdIUby03/cYAzQwUjxhZmKpp2V4AcgZoxHl2I9OvGvf9vG2Fngm7
+	 iNDVLPpJtSYeEEtA7l9zYpSewFmx0BRih9qRF522YqoHxR6uatrGmUeqB2744Ev+yG
+	 8TRfn4DYwnWI7OpIpI2dXHNFcvRQrMF6l8TMD8wKF9M/kS2+PTBK+k2pTXvW84uvYf
+	 DpoLriqnuZ80A==
+X-Pm-Submission-Id: 4jgWZP2yFGz2ScNx
 From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Fri, 04 Dec 2026 00:49:14 +0100
-Subject: [PATCH 01/10] KVM: nVMX: Allow CET entry/exit controls with
- enlightened VMCS
+Date: Fri, 04 Dec 2026 00:49:20 +0100
+Subject: [PATCH 07/10] KVM: selftests: Add helpers for nested EPT
+ shadow-stack and MBEC tests
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-nested-sss-v1-1-57de06f58b2b@reusswig.codes>
+Message-Id: <20261204-nested-sss-v1-7-57de06f58b2b@reusswig.codes>
 References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes>
 In-Reply-To: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes>
 To: Sean Christopherson <seanjc@google.com>, 
@@ -78,197 +78,150 @@ Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Panayotis Katsaloulis <panayotis@panayotis.com>, 
  =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7962; i=dennis@reusswig.codes;
- h=from:subject:message-id; bh=MyKlpgUuwLA6OnJ9oUUUAsNYYt0kvoCXT6oyIcZaCps=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrEgAIxWwcC1l4/0+mqhbiJH3+pPJeBC+QihuZd
- MS5aot3wW2JAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCaxIACAAKCRBgbnKEZUxr
- ggQuD/9lJiN0CtO20uPi2mJ4oo1jrZtUtwlTp8DqSK0Avb0Hd6zGvPfhQRCpZUWlsGWghRJQjtn
- zxVzrvPM+DMizMm929c03TQtWMS+2J/17Rc8wpURbqZDZ/3Hctvj/MXRTZc5vY4SDwoqlt/A+GX
- FD98weJQlIUjmT8YvsEgqdMy1XnAfxyY/5zPHQBMyfcCuhXwGTHU4OtT/sPl0jGMe6BAOfjhgx4
- lSsobIJTQcA5gNa99BalI64rnmGa0/G3vrS8Cno8hLp7JHkigAeDwcWZAh1QFrxxzz8iUljC4+f
- cdg0yzskQ0UIvw/zObIhp8F7+zrJjPS4JRJQG1TLWqN50ASgRQXr2Q34IrsdPgsIQ2EbpREmQm9
- eAZzGtXWuMaWY2zu1kqt76Q9Rie1y7SMdcBcTcrKH5rQTKOSeT3AwhUaZO4rUBduyi44qgzX7Xc
- dAcGgkuBTz0XgNYDuCbJuEiYpIi1CAaOAqZ1tbvFnUgoiCtAd+o+vKijDCKB9uF+Xm/r/dol3I5
- 2Tnuc9QP6UT2QDwLkJieFH1PH1agqjkFWnMPr7slThizOHif90eV/rY1D/yEklU23t+RcBLEa8R
- ySCdRLWcEfJmKzlbTcSzTgf/FMF9Q8J3L0Wp9WyvlPrY9uZ1IqhVEdr57Jczu00peCUuT1FsGtG
- 6zmioBeJ7BL9Ijg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4941; i=dennis@reusswig.codes;
+ h=from:subject:message-id; bh=b4jMVSWLj1lkvjoKp+ybbrJcS4+AViY0HIDpKQi5+BQ=;
+ b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrEgAPcw8iNvSBr99RtIic8/wH2HH8TGV7srlNV
+ vXCunNBgdqJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCaxIADwAKCRBgbnKEZUxr
+ gl6yD/4/FaUq/fZ25h3Ekc3s3/M0Dyb+oVE10vSGa0/UkvyL0EMJKMv0XSGkUBjjMTSLqE0ypz0
+ 28pu5bQ8L5bwC21IjFpnATMI0RKw8WG0edIR9H7R4nrcb6iLoUOh+YqgOcIKrayTbouumg3cnvr
+ rT+N1kBX3JBgYCn0GgbDkIheQjHfjbzgtbvg15XvQEElvotk1SqFjnpyQRzR7gvzmGVVu1fTaey
+ q/DePm2EDpOAeHgTQ1a+ARnRvbHHhLTIbTXKl50G+a4HBT6tNdfGY3sda1TtZEDGcZXP5ftjkIr
+ 2RCkiPzu7+arVMJG9I6EW2rxprEtM9OYPB0kQtRM+OL8r8siggJSdkoouI98yrs/L8JYPzk1Se1
+ 6v8D/3ntjBlyt+A9VbcR4syYojWdsVHI4RD+Xb5Bj90q2aLi+TCK74ikuEmtqT2ZlEmGA6+YtVc
+ FiOTpWRGsnyOpeJlfDJ8Mw1Oz4YW59cSVIZK3fl/QHpgf5jYMxXKKEinm4vgSSUIJBAdX67ODxr
+ J5sKqfZ/omz8/D2u2ip+zofCcdr8mePOwLqAg6pOHTfhpVc/PBZL5e/D36+2deNkcKWAZ6hGdDl
+ qpSJWAwcYfW59LeFkx0FACXKvOPbAEEnNtKrOQ+R7odcg1yct5Po2xE8ifmkg1QyYTtefQc+fPo
+ Ne9W/UERdhwliSQ==
 X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
  fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-Since commit 55a71224bd90 ("KVM: nVMX: allow MBEC with EVMCS"), L1 is
-offered mode-based execute control also when it uses the enlightened
-VMCS.  Windows Hyper-V then enables CET for its guests and needs the
-VM-entry and VM-exit controls that load CET state.  With eVMCS,
-nested_evmcs_filter_control_msr() hides them from L1, because they are
-missing from EVMCS1_SUPPORTED_VMENTRY_CTRL and
-EVMCS1_SUPPORTED_VMEXIT_CTRL, and the CET fields of the eVMCS are
-neither in vmcs_field_to_evmcs_1[] nor copied to and from vmcs12.
+Add __tdp_get_pte() to look up the EPT entry of an L2 GPA, and the VMX
+definitions the following tests use: the CET VMCS fields and VM-entry
+and VM-exit controls, mode-based execute control, the EPT capabilities
+for advanced VM-exit information and supervisor shadow-stack control,
+X86_CR4_CET and the EPT violation exit qualification bits for user
+execute, shadow-stack access and supervisor shadow-stack page.
 
-Add the CET fields (GUEST_S_CET, GUEST_SSP, GUEST_INTR_SSP_TABLE,
-HOST_S_CET, HOST_SSP, HOST_INTR_SSP_TABLE) to the field table, using
-the clean-field groups of the entries that were commented out, copy
-them in copy_enlightened_to_vmcs12() and the guest fields back in
-copy_vmcs12_to_enlightened(), and allow the two controls.
-
-This alone does not make Windows boot: Hyper-V also needs supervisor
-shadow-stack control for nested EPT, which is added later in this
-series.
-
-Fixes: 55a71224bd90 ("KVM: nVMX: allow MBEC with EVMCS")
-Reported-by: Panayotis Katsaloulis <panayotis@panayotis.com>
-Closes: https://lore.kernel.org/kvm/58dcd595e3187d335e103a042d196cb7@panayotis.com/
 Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
 ---
- arch/x86/kvm/vmx/hyperv_evmcs.c | 24 ++++++++++++------------
- arch/x86/kvm/vmx/hyperv_evmcs.h |  6 ++++--
- arch/x86/kvm/vmx/nested.c       | 31 +++++++++++++------------------
- 3 files changed, 29 insertions(+), 32 deletions(-)
+ tools/testing/selftests/kvm/include/x86/processor.h |  5 +++++
+ tools/testing/selftests/kvm/include/x86/vmx.h       | 11 +++++++++++
+ tools/testing/selftests/kvm/lib/x86/processor.c     |  9 ++++++---
+ 3 files changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/kvm/vmx/hyperv_evmcs.c b/arch/x86/kvm/vmx/hyperv_evmcs.c
-index cc728c9a3de5..f00e4edf1e6c 100644
---- a/arch/x86/kvm/vmx/hyperv_evmcs.c
-+++ b/arch/x86/kvm/vmx/hyperv_evmcs.c
-@@ -128,23 +128,23 @@ const struct evmcs_field vmcs_field_to_evmcs_1[] = {
- 		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_CONTROL_GRP2),
- 	EVMCS1_FIELD(TSC_MULTIPLIER, tsc_multiplier,
- 		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_CONTROL_GRP2),
-+	EVMCS1_FIELD(GUEST_S_CET, guest_ia32_s_cet,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
-+	EVMCS1_FIELD(GUEST_SSP, guest_ssp,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_BASIC),
-+	EVMCS1_FIELD(GUEST_INTR_SSP_TABLE, guest_ia32_int_ssp_table_addr,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
-+	EVMCS1_FIELD(HOST_S_CET, host_ia32_s_cet,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
-+	EVMCS1_FIELD(HOST_SSP, host_ssp,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
-+	EVMCS1_FIELD(HOST_INTR_SSP_TABLE, host_ia32_int_ssp_table_addr,
-+		     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
- 	/*
- 	 * Not used by KVM:
- 	 *
--	 * EVMCS1_FIELD(0x00006828, guest_ia32_s_cet,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
--	 * EVMCS1_FIELD(0x0000682A, guest_ssp,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_BASIC),
--	 * EVMCS1_FIELD(0x0000682C, guest_ia32_int_ssp_table_addr,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
- 	 * EVMCS1_FIELD(0x00002816, guest_ia32_lbr_ctl,
- 	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_GUEST_GRP1),
--	 * EVMCS1_FIELD(0x00006C18, host_ia32_s_cet,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
--	 * EVMCS1_FIELD(0x00006C1A, host_ssp,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
--	 * EVMCS1_FIELD(0x00006C1C, host_ia32_int_ssp_table_addr,
--	 *	     HV_VMX_ENLIGHTENED_CLEAN_FIELD_HOST_GRP1),
- 	 */
+diff --git a/tools/testing/selftests/kvm/include/x86/processor.h b/tools/testing/selftests/kvm/include/x86/processor.h
+index 3e4351ccb359..79f399a40333 100644
+--- a/tools/testing/selftests/kvm/include/x86/processor.h
++++ b/tools/testing/selftests/kvm/include/x86/processor.h
+@@ -93,6 +93,7 @@ const char *ex_str(int vector);
+ #define X86_CR4_SMEP		(1ul << 20)
+ #define X86_CR4_SMAP		(1ul << 21)
+ #define X86_CR4_PKE		(1ul << 22)
++#define X86_CR4_CET		(1ul << 23)
  
- 	/* 64 bit read only */
-diff --git a/arch/x86/kvm/vmx/hyperv_evmcs.h b/arch/x86/kvm/vmx/hyperv_evmcs.h
-index 052b62b8ed8e..a6e9210e4fa5 100644
---- a/arch/x86/kvm/vmx/hyperv_evmcs.h
-+++ b/arch/x86/kvm/vmx/hyperv_evmcs.h
-@@ -104,7 +104,8 @@
- 	 VM_EXIT_LOAD_IA32_EFER |					\
- 	 VM_EXIT_CLEAR_BNDCFGS |					\
- 	 VM_EXIT_PT_CONCEAL_PIP |					\
--	 VM_EXIT_CLEAR_IA32_RTIT_CTL)
-+	 VM_EXIT_CLEAR_IA32_RTIT_CTL |					\
-+	 VM_EXIT_LOAD_CET_STATE)
+ struct xstate_header {
+ 	u64				xstate_bv;
+@@ -1641,6 +1642,7 @@ void tdp_map(struct kvm_vm *vm, gpa_t l2_gpa, gpa_t gpa, u64 size);
+ void tdp_identity_map_default_memslots(struct kvm_vm *vm);
+ void tdp_identity_map_1g(struct kvm_vm *vm,  u64 addr, u64 size);
+ u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa);
++u64 *__tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa, int level);
  
- #define EVMCS1_SUPPORTED_VMENTRY_CTRL					\
- 	(VM_ENTRY_ALWAYSON_WITHOUT_TRUE_MSR |				\
-@@ -115,7 +116,8 @@
- 	 VM_ENTRY_LOAD_IA32_EFER |					\
- 	 VM_ENTRY_LOAD_BNDCFGS |					\
- 	 VM_ENTRY_PT_CONCEAL_PIP |					\
--	 VM_ENTRY_LOAD_IA32_RTIT_CTL)
-+	 VM_ENTRY_LOAD_IA32_RTIT_CTL |					\
-+	 VM_ENTRY_LOAD_CET_STATE)
+ /*
+  * Basic CPU control in CR0
+@@ -1685,8 +1687,11 @@ u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa);
+ #define EPT_VIOLATION_PROT_READ		BIT(3)
+ #define EPT_VIOLATION_PROT_WRITE	BIT(4)
+ #define EPT_VIOLATION_PROT_EXEC		BIT(5)
++#define EPT_VIOLATION_PROT_USER_EXEC	BIT(6)
+ #define EPT_VIOLATION_GVA_IS_VALID	BIT(7)
+ #define EPT_VIOLATION_GVA_TRANSLATED	BIT(8)
++#define EPT_VIOLATION_SHADOW_STACK	BIT(13)
++#define EPT_VIOLATION_SSS_PAGE		BIT(14)
  
- #define EVMCS1_SUPPORTED_VMFUNC (0)
+ bool sys_clocksource_is_based_on_tsc(void);
  
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index 1a98f28651f7..a7c8bbdfe4ca 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -1758,10 +1758,7 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
- 		vmcs12->guest_rflags = evmcs->guest_rflags;
- 		vmcs12->guest_interruptibility_info =
- 			evmcs->guest_interruptibility_info;
--		/*
--		 * Not present in struct vmcs12:
--		 * vmcs12->guest_ssp = evmcs->guest_ssp;
--		 */
-+		vmcs12->guest_ssp = evmcs->guest_ssp;
- 	}
+diff --git a/tools/testing/selftests/kvm/include/x86/vmx.h b/tools/testing/selftests/kvm/include/x86/vmx.h
+index 8fd97434eee5..3cf3766f335c 100644
+--- a/tools/testing/selftests/kvm/include/x86/vmx.h
++++ b/tools/testing/selftests/kvm/include/x86/vmx.h
+@@ -61,6 +61,7 @@
+ #define SECONDARY_EXEC_ENABLE_PML		0x00020000
+ #define SECONDARY_EPT_VE			0x00040000
+ #define SECONDARY_ENABLE_XSAV_RESTORE		0x00100000
++#define SECONDARY_EXEC_MODE_BASED_EPT_EXEC	0x00400000
+ #define SECONDARY_EXEC_TSC_SCALING		0x02000000
  
- 	if (unlikely(!(hv_clean_fields &
-@@ -1809,12 +1806,9 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
- 		vmcs12->host_gs_selector = evmcs->host_gs_selector;
- 		vmcs12->host_tr_selector = evmcs->host_tr_selector;
- 		vmcs12->host_ia32_perf_global_ctrl = evmcs->host_ia32_perf_global_ctrl;
--		/*
--		 * Not present in struct vmcs12:
--		 * vmcs12->host_ia32_s_cet = evmcs->host_ia32_s_cet;
--		 * vmcs12->host_ssp = evmcs->host_ssp;
--		 * vmcs12->host_ia32_int_ssp_table_addr = evmcs->host_ia32_int_ssp_table_addr;
--		 */
-+		vmcs12->host_s_cet = evmcs->host_ia32_s_cet;
-+		vmcs12->host_ssp = evmcs->host_ssp;
-+		vmcs12->host_ssp_tbl = evmcs->host_ia32_int_ssp_table_addr;
- 	}
+ #define PIN_BASED_EXT_INTR_MASK			0x00000001
+@@ -80,6 +81,7 @@
+ #define VM_EXIT_SAVE_IA32_EFER			0x00100000
+ #define VM_EXIT_LOAD_IA32_EFER			0x00200000
+ #define VM_EXIT_SAVE_VMX_PREEMPTION_TIMER	0x00400000
++#define VM_EXIT_LOAD_CET_STATE			0x10000000
  
- 	if (unlikely(!(hv_clean_fields &
-@@ -1932,11 +1926,11 @@ static void copy_enlightened_to_vmcs12(struct vcpu_vmx *vmx, u32 hv_clean_fields
- 		vmcs12->guest_activity_state = evmcs->guest_activity_state;
- 		vmcs12->guest_sysenter_cs = evmcs->guest_sysenter_cs;
- 		vmcs12->guest_ia32_perf_global_ctrl = evmcs->guest_ia32_perf_global_ctrl;
-+		vmcs12->guest_s_cet = evmcs->guest_ia32_s_cet;
-+		vmcs12->guest_ssp_tbl = evmcs->guest_ia32_int_ssp_table_addr;
- 		/*
- 		 * Not present in struct vmcs12:
--		 * vmcs12->guest_ia32_s_cet = evmcs->guest_ia32_s_cet;
- 		 * vmcs12->guest_ia32_lbr_ctl = evmcs->guest_ia32_lbr_ctl;
--		 * vmcs12->guest_ia32_int_ssp_table_addr = evmcs->guest_ia32_int_ssp_table_addr;
- 		 */
- 	}
+ #define VM_EXIT_ALWAYSON_WITHOUT_TRUE_MSR	0x00036dff
  
-@@ -2046,6 +2040,9 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
- 	 * evmcs->vm_entry_msr_load_count = vmcs12->vm_entry_msr_load_count;
- 	 * evmcs->guest_ia32_perf_global_ctrl = vmcs12->guest_ia32_perf_global_ctrl;
- 	 * evmcs->host_ia32_perf_global_ctrl = vmcs12->host_ia32_perf_global_ctrl;
-+	 * evmcs->host_ia32_s_cet = vmcs12->host_s_cet;
-+	 * evmcs->host_ssp = vmcs12->host_ssp;
-+	 * evmcs->host_ia32_int_ssp_table_addr = vmcs12->host_ssp_tbl;
- 	 * evmcs->encls_exiting_bitmap = vmcs12->encls_exiting_bitmap;
- 	 * evmcs->tsc_multiplier = vmcs12->tsc_multiplier;
- 	 *
-@@ -2054,13 +2051,7 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
- 	 * evmcs->exit_io_instruction_esi = vmcs12->exit_io_instruction_esi;
- 	 * evmcs->exit_io_instruction_edi = vmcs12->exit_io_instruction_edi;
- 	 * evmcs->exit_io_instruction_eip = vmcs12->exit_io_instruction_eip;
--	 * evmcs->host_ia32_s_cet = vmcs12->host_ia32_s_cet;
--	 * evmcs->host_ssp = vmcs12->host_ssp;
--	 * evmcs->host_ia32_int_ssp_table_addr = vmcs12->host_ia32_int_ssp_table_addr;
--	 * evmcs->guest_ia32_s_cet = vmcs12->guest_ia32_s_cet;
- 	 * evmcs->guest_ia32_lbr_ctl = vmcs12->guest_ia32_lbr_ctl;
--	 * evmcs->guest_ia32_int_ssp_table_addr = vmcs12->guest_ia32_int_ssp_table_addr;
--	 * evmcs->guest_ssp = vmcs12->guest_ssp;
- 	 */
+@@ -90,6 +92,7 @@
+ #define VM_ENTRY_LOAD_IA32_PERF_GLOBAL_CTRL	0x00002000
+ #define VM_ENTRY_LOAD_IA32_PAT			0x00004000
+ #define VM_ENTRY_LOAD_IA32_EFER			0x00008000
++#define VM_ENTRY_LOAD_CET_STATE			0x00100000
  
- 	evmcs->guest_es_selector = vmcs12->guest_es_selector;
-@@ -2154,6 +2145,10 @@ static void copy_vmcs12_to_enlightened(struct vcpu_vmx *vmx)
+ #define VM_ENTRY_ALWAYSON_WITHOUT_TRUE_MSR	0x000011ff
  
- 	evmcs->guest_bndcfgs = vmcs12->guest_bndcfgs;
+@@ -98,6 +101,8 @@
  
-+	evmcs->guest_ia32_s_cet = vmcs12->guest_s_cet;
-+	evmcs->guest_ssp = vmcs12->guest_ssp;
-+	evmcs->guest_ia32_int_ssp_table_addr = vmcs12->guest_ssp_tbl;
+ #define VMX_EPT_VPID_CAP_1G_PAGES		0x00020000
+ #define VMX_EPT_VPID_CAP_AD_BITS		0x00200000
++#define VMX_EPT_VPID_CAP_ADVANCED_VMEXIT_INFO	0x00400000
++#define VMX_EPT_VPID_CAP_SSS			0x00800000
+ 
+ #define EXIT_REASON_FAILED_VMENTRY	0x80000000
+ 
+@@ -270,6 +275,9 @@ enum vmcs_field {
+ 	GUEST_PENDING_DBG_EXCEPTIONS	= 0x00006822,
+ 	GUEST_SYSENTER_ESP		= 0x00006824,
+ 	GUEST_SYSENTER_EIP		= 0x00006826,
++	GUEST_S_CET = 0x00006828,
++	GUEST_SSP = 0x0000682a,
++	GUEST_INTR_SSP_TABLE = 0x0000682c,
+ 	HOST_CR0			= 0x00006c00,
+ 	HOST_CR3			= 0x00006c02,
+ 	HOST_CR4			= 0x00006c04,
+@@ -282,6 +290,9 @@ enum vmcs_field {
+ 	HOST_IA32_SYSENTER_EIP		= 0x00006c12,
+ 	HOST_RSP			= 0x00006c14,
+ 	HOST_RIP			= 0x00006c16,
++	HOST_S_CET = 0x00006c18,
++	HOST_SSP = 0x00006c1a,
++	HOST_INTR_SSP_TABLE = 0x00006c1c,
+ };
+ 
+ struct vmx_msr_entry {
+diff --git a/tools/testing/selftests/kvm/lib/x86/processor.c b/tools/testing/selftests/kvm/lib/x86/processor.c
+index ee8a1715d844..fdf39dcea3c3 100644
+--- a/tools/testing/selftests/kvm/lib/x86/processor.c
++++ b/tools/testing/selftests/kvm/lib/x86/processor.c
+@@ -389,13 +389,16 @@ static u64 *__vm_get_page_table_entry(struct kvm_vm *vm,
+ 	return virt_get_pte(vm, mmu, pte, gva, PG_LEVEL_4K);
+ }
+ 
+-u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa)
++u64 *__tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa, int level)
+ {
+-	int level = PG_LEVEL_4K;
+-
+ 	return __vm_get_page_table_entry(vm, &vm->stage2_mmu, l2_gpa, &level);
+ }
+ 
++u64 *tdp_get_pte(struct kvm_vm *vm, u64 l2_gpa)
++{
++	return __tdp_get_pte(vm, l2_gpa, PG_LEVEL_4K);
++}
 +
- 	return;
- #else /* CONFIG_KVM_HYPERV */
- 	KVM_BUG_ON(1, vmx->vcpu.kvm);
+ u64 *vm_get_pte(struct kvm_vm *vm, gva_t gva)
+ {
+ 	int level = PG_LEVEL_4K;
 
 -- 
 2.53.0
