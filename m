@@ -1,97 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796277954;
-	b=mV/RvwOKpo8nXwmDFM3T0TnCyGB0QUWT2dv0lMz2NBGrLCpXqQCaCq+BvzsqN3FhUwa0
-	 QDM3HYL9uQ6UNSsZRGrhW1YkpBfCGv2XLKIpuLYUXPHYgQLSYRy/2mq40RvB0vrCBZocV
-	 BnQX+ZVNfgvYV6IekUMVdaG1j0Eop0U18c4xtAVbHNV2bM2pJHk9i1jtfogJfzTOjIpqJ
-	 QrN/A/ZfoBLK8HUNhedfI1wcxjjGm6DALmmQc9D/oOtk1A2XhxaB0Bq35jTJEyHTdczNH
-	 czq1XBCRyP24hyabNYMxWmSibxwzpoqktOuu/Hsiu/hh9rdLlAZiG6fOFpF4pnlFsPg==
+	t=1796278218;
+	b=3gr26iEi0QW55B+l5x9O4oy9oqVP7RPKYi0q+E2diHK2rPzPdyiUgpnjD/BRiJnlgm7j
+	 /9nLKFV49T5GEcHrhICgeQmRZwT62u19xQF/79aeAK+2imCuGFqtq0L73AWivXV5w/e9I
+	 JoDtIiv4WioUMiqsjzpQZtras/4Wo5pJ0lvs95+xON7ofOtkvmCQzIjLkxJLZpenTwe1a
+	 jPbh0YfVkTS6lG3zJkcgnBRaQVml0+vXFfZhXerkWNrdBlk9uhVd0naeZj/+Hed/y76Ga
+	 49g1b0qXSd45BYTsBhJ9JKrjNQJbNlYM/SoAC1yXq7+h51O34CKkYzfQ4EchZMxoZYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796277954;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=I9spDgEve2x5rP/EG0vnilQwRYBOFhECe3ymMgDubvE=;
-	b=hMkegu6p6yOLBRi74cBvO9dRwvusVzaXFZBktDza66djSnFGgfgXnxGRn0+zd1bDOlMF
-	 p68SixFZqpKoOy4V99y7gwj+kejaJamvi6M12/fm8IhLE6eGE1+q9b55lWGDwfXBpz4lo
-	 qk9o5bsL3UjH9U+5tTEo3LirJBnqsMzOu/DYAAV4k7VY+QXg6IJmVN7vYK/L+NpxbZahF
-	 +C+i/XP/+0bBjrJH4bT1A1/LlYPyxfUIZsCEhvqjA67uA4ZWk5AaAKaFHaatD5EBm+aAO
-	 uMfbX+LOdbm4IVWNxIdwUfWafZRSOZNL7AzR8gbIqJGkhAmYg4QYbKEkZmw5pS097dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278218;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=wg/HdvlufaQfXcIT5NPa6us7e4zWHkjmsMZR9FCR3Yo=;
+	b=5mt6RL/B3R7Kx/TZCfka/SaDumrvdRrRhGXoyQIpGY78HVh6IZEUqO1q4LQnyYkO/wzo
+	 nb5IVjTYYxlv7jIGfZBzXzol9yq8f84nO650Fyk9YmTh8b1itM+yezZzq48Toof0uh/u8
+	 8fXavY5t1pSuO3hBuk999WJeAYSJ2vGfv6ghOhvXIoL2fy83EVPge/J/PwW6n1i6BEJUa
+	 8V/81SOV6dvzbw+XYb5CTBCTatKgwYRuUmDp1PQMJABe18pPx+LQ7V54QnHRygzLXdHiF
+	 1YHrjHF1FNGNdiF1rE22StPqtMR1kbJOvzDcCm9dxvaeT6Z+AFT8rpVgwSfTF5RQJ0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SF/FApa7";
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B8pojtkt;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D982606A32C
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 06:05:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D982606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD4E606A322;
+	Thu,  3 Dec 2026 06:10:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DD4E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SF/FApa7
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-36a6ce64b95so4727227eec.1
-        for <kvm@vger.kernel.org>; Wed, 02 Dec 2026 22:05:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B8pojtkt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796277953; x=1796882753; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I9spDgEve2x5rP/EG0vnilQwRYBOFhECe3ymMgDubvE=;
-        b=SF/FApa73cuctte1jIwhRzU+1taHXpyhci8y9oKU35XQtlt4Y/CF2ycaezEHBaKKcQ
-         p/zCxRt8HbEiPgHKYGLVK+v4pNTl31cfG1G81ZwMPxP7S6wZJaPch0F8omRIy0BtvDJE
-         y3qt/iuJbHiefjNImtJKasLw6s+fAuVBRC52MiQxlt0i5rd5k/xrIfCxXkzq+xTODliz
-         LVIJBbC8ycJDfKxTKndPdmxMltmIcBAJF7OfkOzPxrn2swRADIQSdpNn3jWbHhCOzwm9
-         SD/zcg0KiKQ7wuAit50CUacjLvXKb1TjCFBbS+/9CDk4h4fjZG3nTnEbswBLXIkyoy7P
-         w+zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796277953; x=1796882753;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I9spDgEve2x5rP/EG0vnilQwRYBOFhECe3ymMgDubvE=;
-        b=dhuwWCSzpy+U2YQdqFzcp2IUvIbb6+2ZBS35GBuSU7/rRfFFNE/9/Nd7I+u0BZGib0
-         pEQzi/Rb0HSfFwIkQQUYQyR8BgwD+17HMfVIF2CqaG2sn3T+WaNsMoFo73eGJHN4PS88
-         sviOrAmKDfzLIf4iX0hLWD+PnFo07ogwG7kC4vO7n2/P33pl0vNGtTdBKTPt8YS7f/60
-         jQqGFAsR72/1VV04Fou4peWRLbG2xCVYkfhMm8GSnhf8pEfOaEsmUffvd6EsA6OnbDXs
-         YQ5nanpzGpeBfDjJ7/rW7/dAP+m6gxeiax3XghBRW2VA/s/54QwUd6XOHE0qaxBKzQEd
-         OFAw==
-X-Forwarded-Encrypted: i=1; AL+hErEozEY0SLLbSqKyE78vGYiIVdMYMThOxcxzPPGWH7dszwt+qZdGOX/1sjjxS8sQps+0CQA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zmdUeHeE99dUmSAfQJtjfwO33nAK8ki/OgzFPZBnqQYx42CgL
-	IDwaoMLYNy+qkvnLf8/WBfrzKS6aVjE+YQECfoPrJ+8w7xUP+9pbiECv
-X-Gm-Gg: AZFdTZc+PHj4msfbeAAfP1zqsd0hGAVXgucfZeoyMj89bT33mVGBrpDQL8sGktFI8m1
-	vUoh6vplo/jsgjPEw9MtI7EYOJvRcdj4iRPNvNbD18GV4ecmSEAMEsgipKrCi5FCApwVSo5RlWb
-	1/M60Lcn9IhGd4XjNdf/UMcFvZlHwhE2zOU6WDju/xtD+b8f9WiV65F7gBalAy+0ec6SSYLf/PV
-	OkU1d3D6z+u8ybWJuHgGZ1F966v677DXPhwp51TwQsOjvW6LspAgeO6HQHABkXD3Lespw8mJahf
-	uPK+nZMuquXXeaQHgoDqMHvA2JcVH2zoQwh3MqK85cP6wckhl/9hKD7h4Vz8RWy+B6CLtI5KN6A
-	Fjnw0mQKYqh0up4GMMsV+yRnKEMzBtOa36xhIhatsx5sVWlsVNnfiMlkUUPtxQNqFJeBKHe8oaa
-	KrqFgjRDlOy87iBOCsNRZF5R44UiMpGiQnE18GHzg7h7kwn9KlcHqEh6zl+6WY7zSvkpLwAVAkJ
-	+4vCgmd/d77EkkOwfrk+1QgZCqLQSoYzXVLR7IwMaVYa21p2bBFjDuGNKKK7vegBOEmPXwxJn9b
-	XPaSwX1UmLA42bdbtBr47BJXkjyngt2tvLk+5TOHVh2WL9IYkjvM/n+S00B9m2prdLYWIwGS5Ko
-	b0HE25kQ=
-X-Received: by 2002:a05:701b:4516:10b0:1b1:251f:d732 with SMTP id a92af1059eb24-1b5568e1e20mr39853317c88.31.1796277953277;
-        Wed, 02 Dec 2026 22:05:53 -0800 (PST)
-Received: from zihui.lxd ([137.132.218.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c1142sm96061209c88.2.2026.12.02.22.05.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:05:52 -0800 (PST)
-From: Zihui Guo <youzih27@gmail.com>
-To: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: Chao Gao <chao.gao@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] KVM: nVMX: Check the event injected into the HLT state on nested VM-Enter
-Date: Thu,  3 Dec 2026 06:05:49 +0000
-Message-ID: <20261203060549.39268-1-youzih27@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-247213@kernel.org>
-References: <sashiko-outbox-247213@kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796278217; x=1827814217;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=wg/HdvlufaQfXcIT5NPa6us7e4zWHkjmsMZR9FCR3Yo=;
+  b=B8pojtkt0jJFaiWwidZosMn1s0eFje+Jv6rbDpZsTbK3P3USujYD5Kvz
+   yMkCimBDzm4AUpvL9xRao7nmEeFGijwoSDMgkNdQGtW0aY1vNXwFqFAnf
+   wXIZSGD8RVxh74SzX8womR5g3FJ4g9kddpS+B/qbCNsSnaI2J8WZ4tAug
+   I/bAi21rX4ETYA4NDNuBl+FOp1yJ4rVXUkvmk+jbmXnte7HQC8ekI1jX/
+   PV/lluqJVYK/V3GHZFo86maaQ0VWcJ0RS854pSbiudopqsQS/c0NExz/l
+   WDFsdLEq0xs+dJEObyq4f9nGcoLEHj13j0ljk+oQL+CtwAe4YAvjTo8nr
+   Q==;
+X-CSE-ConnectionGUID: 8wZFqvnZSo6aHt6LNXpY8w==
+X-CSE-MsgGUID: pxWMEzYDRBeJ0S9wJKGFBQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5192237"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5192237"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 22:10:16 -0800
+X-CSE-ConnectionGUID: QhzT+9YyQdqZ/Ry2Uypxlg==
+X-CSE-MsgGUID: 6Kd0dzRySbWvMxuYup3W2A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13863883"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 22:10:09 -0800
+Message-ID: <35260315-ca61-43be-b092-b5f3cef78f5f@linux.intel.com>
+Date: Thu, 3 Dec 2026 14:10:06 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -101,13 +72,210 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
+ Alexey Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+ patches@lists.linux.dev
+Subject: Re: [PATCH v10 15/18] iommufd/viommu: Allow PCI TSM backends to
+ provide vIOMMU operations
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-16-aneesh.kumar@kernel.org>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261125081121.379481-16-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Right. vm_entry_intr_info_field keeps its valid bit until the next
-nested VM-Exit, so with this patch KVM_SET_NESTED_STATE rejects the
-saved state of an L2 that executed HLT after L1 injected a #PF. v2 will
-check the injected event only when a nested run is pending, as is done
-for the guest's IA32_EFER.
+On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
+> Allow VIOMMU_ALLOC to use the TSM lookup helpers and query its vIOMMU
+> operations before falling back to the physical IOMMU driver.
+> 
+> Add the PCI TSM viommu_get_ops callback and tsm_viommu_get_ops() helper
+> to query operations for a requested vIOMMU type.
+> 
+> Add a TSM backing tag and store iommu_dev and tsm_dev in a union.
+
+[...]
+
+> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
+> index dab499d24c45..909ef86f39a9 100644
+> --- a/drivers/iommu/iommufd/viommu.c
+> +++ b/drivers/iommu/iommufd/viommu.c
+> @@ -15,6 +15,10 @@ void iommufd_viommu_destroy(struct iommufd_object *obj)
+>   
+>   	if (viommu->ops && viommu->ops->destroy)
+>   		viommu->ops->destroy(viommu);
+> +
+> +	if (viommu->backing == IOMMUFD_VIOMMU_BACKING_TSM)
+> +		tsm_put_device(viommu->tsm_dev);
+> +
+>   	refcount_dec(&viommu->hwpt->common.obj.users);
+>   	if (viommu->kvm_file)
+>   		fput(viommu->kvm_file);
+> @@ -32,7 +36,7 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>   	struct iommufd_hwpt_paging *hwpt_paging;
+>   	struct iommufd_viommu *viommu;
+>   	struct iommufd_device *idev;
+> -	struct iommu_device *iommu_dev;
+> +	struct iommu_device *iommu_dev = NULL;
+>   	const struct iommufd_viommu_ops *ops;
+>   	size_t viommu_size;
+>   	int rc;
+> @@ -44,20 +48,38 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>   	if (IS_ERR(idev))
+>   		return PTR_ERR(idev);
+>   
+> -	iommu_dev = iommufd_device_get_iommu_dev(idev);
+> -	if (!iommu_dev) {
+> -		rc = -EOPNOTSUPP;
+> +	struct tsm_dev *tsm_dev __free(tsm_put_device) = tsm_get_device(idev->dev);
+
+cleanup.h asks that goto-based unwinding and __free() not be mixed in
+the same function.
+
+> +	if (IS_ERR(tsm_dev)) {
+> +		rc = PTR_ERR(tsm_dev);
+>   		goto out_put_idev;
+>   	}
+> -	if (!iommu_dev->ops->get_viommu_ops) {
+> -		rc = -EOPNOTSUPP;
+> +
+> +	if (tsm_dev)
+> +		ops = tsm_viommu_get_ops(tsm_dev, idev->dev, cmd->type);
+> +	else
+> +		ops = NULL;
+> +
+> +	if (IS_ERR(ops)) {
+> +		rc = PTR_ERR(ops);
+>   		goto out_put_idev;
+>   	}
+
+tsm_viommu_get_ops() returns ops or NULL, and it never returns an error
+pointer itself, but above caller only checks IS_ERR(ops).
+
+> -	ops = iommu_dev->ops->get_viommu_ops(idev->dev, cmd->type);
+> +
+>   	if (!ops) {
+> -		rc = -EOPNOTSUPP;
+> -		goto out_put_idev;
+> +		tsm_put_device(no_free_ptr(tsm_dev));
+> +
+> +		iommu_dev = iommufd_device_get_iommu_dev(idev);
+> +		if (!iommu_dev || !iommu_dev->ops->get_viommu_ops) {
+> +			rc = -EOPNOTSUPP;
+> +			goto out_put_idev;
+> +		}
+> +
+> +		ops = iommu_dev->ops->get_viommu_ops(idev->dev, cmd->type);
+> +		if (!ops) {
+> +			rc = -EOPNOTSUPP;
+> +			goto out_put_idev;
+> +		}
+>   	}
+> +
+>   	/*
+>   	 * It is a driver bug to omit the required operations or provide a size
+>   	 * smaller than the core vIOMMU structure.
+> @@ -100,13 +122,19 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>   	refcount_inc(&viommu->hwpt->common.obj.users);
+>   	INIT_LIST_HEAD(&viommu->veventqs);
+>   	init_rwsem(&viommu->veventqs_rwsem);
+> -	/*
+> -	 * It is the most likely case that a physical IOMMU is unpluggable. A
+> -	 * pluggable IOMMU instance (if exists) is responsible for refcounting
+> -	 * on its own.
+> -	 */
+> -	viommu->backing = IOMMUFD_VIOMMU_BACKING_IOMMU;
+> -	viommu->iommu_dev = iommu_dev;
+> +
+> +	if (tsm_dev) {
+> +		viommu->backing = IOMMUFD_VIOMMU_BACKING_TSM;
+> +		viommu->tsm_dev = no_free_ptr(tsm_dev);
+> +	} else {
+> +		/*
+> +		 * It is the most likely case that a physical IOMMU is unpluggable.
+> +		 * A pluggable IOMMU instance (if exists) is responsible for
+> +		 * refcounting on its own.
+> +		 */
+> +		viommu->backing = IOMMUFD_VIOMMU_BACKING_IOMMU;
+> +		viommu->iommu_dev = iommu_dev;
+> +	}
+>   
+>   	rc = ops->viommu_init(viommu, idev->dev,
+>   			      hwpt_paging->common.domain,
+
+[...]
+
+> diff --git a/include/linux/pci-tsm.h b/include/linux/pci-tsm.h
+> index 6e31faa2c36c..44895c585d75 100644
+> --- a/include/linux/pci-tsm.h
+> +++ b/include/linux/pci-tsm.h
+> @@ -3,7 +3,9 @@
+>   #define __PCI_TSM_H
+>   #include <linux/mutex.h>
+>   #include <linux/pci.h>
+> +#include <uapi/linux/iommufd.h>
+>   
+> +struct iommufd_viommu_ops;
+>   struct module;
+>   struct pci_tsm;
+>   struct tsm_dev;
+> @@ -16,14 +18,23 @@ struct tsm_dev;
+>    * @devsec_ops: Lock, unlock, and interrogate the security state of the
+>    *		function via the platform TSM (typically virtual function
+>    *		operations).
+> + * @viommu_get_ops: Return operations for a supported TSM-owned vIOMMU type,
+> + *		  or NULL if unsupported
+>    * @owner: Module implementing the PCI TSM operations
+>    *
+> + * The vIOMMU owner holds a TSM device reference and pins the backend module
+> + * before querying @viommu_get_ops, releasing both after vIOMMU destruction.
+> + * A backend providing this callback must not unregister its TSM while the
+> + * module is pinned.
+
+As mentioned on previous patch, a caller can't enforce this: tsm
+unregister happens on driver unbind or device removal, not on module
+unload. It appears that only tsm core can enfore this.
+
+> + *
+>    * This operations are mutually exclusive either a tsm_dev instance
+>    * manages physical link properties or it manages function security
+>    * states like TDISP lock/unlock.
+>    */
+>   struct pci_tsm_ops {
+>   	struct module *owner;
+> +	const struct iommufd_viommu_ops *(*viommu_get_ops)(
+> +		struct device *dev, enum iommu_viommu_type type);
+
+This is a host operation, so it would better sit inside link_ops than at
+the top level?
+
+>   
+>   	/*
+>   	 * struct pci_tsm_link_ops - Manage physical link and the TSM/DSM session
+
+[...]
 
 Thanks,
-Zihui
+baolu
