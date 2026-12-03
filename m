@@ -1,110 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796339203;
-	b=ycgE8kNF/WxU0xRGnBvQUlTFIIxdqvO1lynEs15RBJUkdiihHsvBhd8BDtcNOyHXq24G
-	 W2AvU2ld34NPkYcOMeFdE9dZyqf7ccjzDPj79vGcLDLg5d15h5QeTJjD4YTGy3g1uI3ZI
-	 I9jeAlM+1e2bqW66bCkjpL19mqE5jKF/kcIq2hQUa+tEshv9kmjqoJh/BgxgeKRi6wo1u
-	 ElTGgW3Mlr9LCzvO7IzudP+J8uciIp7w48RcUZLodi2qCHrSvFEDs5OYV4FSlYD1NR5Dw
-	 Psrhn2N1v/VuBQ3j2sWLZT76H9KFbtbXqttyQqjCRwoTI0cfwNbHOW1zrChuNg846JA==
+	t=1796339645;
+	b=XC3VxB0F3rirVozKckMZE6z3IHg2YUItkjc29dR1kN2lT8mo78+512uzoDjKiAun6Cis
+	 Gt4gFEe3+Ff/nnUlJiuc0Cm9ZokRaMyAHruiPn2GdFLz7bUMuyIHR8cBtArciBhHS9HOa
+	 MXA7gM2ITVQ4c5V7JS7rPGQlsCGkafy0U3fTnsMtRkvaLccHHfxfKvYBAggUuwhb2+wwk
+	 z38FLEKc/aKObKB7UbxDb4xr0bvw+aUmAg6M8KLib2rxZ29ZOmTWD9X78xuyDTD6KXoh2
+	 MVicC4TRwkHJhhnAXDkpxSsuCHRML7udlRetVgouBER96xfSF5cJoZcWvKpmmRdcuXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796339203;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4v9OWbBjTUaS2BZvbVfJFKZBak9zZR/PJ07soMX8pDU=;
-	b=xx/X/x1a2jcykb+3BB52MAYTiwUY9+LKqHSLnta37vne993g0ZJjD0dNqSWTcZCj+GIc
-	 dUqaeH7P9S9EewKkgAZu2YMeQglVNxyZEvGSLBeyRvvmr1o+cDxbT4sDyZOTqCBhyoI4+
-	 0B0IhPcJBhow4LXKknNXqlk31YEijkCCHFUTGSHflB4muncCHR+XYWxFgyXr79GHsTbx/
-	 ckF4IdSMTGP6iOjYwlRNYQVIJ7TAjgjF1BwiZz17XOJQkU4+E7ehALyR3H+UlpyicL+kn
-	 DvhRZVE72o3TNpT/FR5ntuuexrkjnrdmYLwuiUR8GA0y5SZcsFwa5csqU9JeuqcYFrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796339645;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=jJsjjiJEiiFzGWz6XInFb5LIcDQDUG02I/hp+GUzd3c=;
+	b=pgkwaq8sy7YYUABsZVwbroX7xvt3XcBwyTJNAc2uaYhRdZhYqfhw2tIr+8PH3jX3o/48
+	 e32mjc3s+ECnLEkCwKicrY+JFrE7zdyJnhYaO9qLb/ELSRQMzvnqa0pQJWvNfuS35C44f
+	 n1JpVmxnAPw+kJNmVTKghc5WJpF/n45i+4gMNaCK4Fam1bUOzcksoybJJwN3MxJ2ihmbQ
+	 pglRQjncCpDbp3KBzZY+9N8QIVfw8srZqohjF+TooXd1uZ2D3Ww7nh/FK6dwUeLJpagsH
+	 RGq3pqfcu9sVMsHRhkzZVvjVJpVa1GqQmV7RxOC6z0l5EqnmQrbn4CvywyiAlDt5UYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GTQLHL78;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jWiNNz5N;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lkZl69Ky;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4405A606A322
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 23:06:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4405A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E39606A322
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 23:14:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GTQLHL78;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jWiNNz5N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796339202;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4v9OWbBjTUaS2BZvbVfJFKZBak9zZR/PJ07soMX8pDU=;
-	b=GTQLHL78ipwfXNfZQkCgRmFaifgdRFObD/NNx1zgzPHDQm2SjpaSMJQ9rWYnr1Cp2k0ry7
-	H7Vu+NWwUNBijmLyT7OuulKhziZKPQPp+wd55TpQAvJNeOmoUJqBSfhp6ELmWh+GGcTHmx
-	dQu+X04ne0s/alKm0l1ClkMY2QHKx6k=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-613-XwZ_mCcyPwanepK0tx0TGg-1; Thu, 3 Dec 2026 23:06:40 +0000
-X-MC-Unique: XwZ_mCcyPwanepK0tx0TGg-1
-X-Mimecast-MFC-AGG-ID: XwZ_mCcyPwanepK0tx0TGg_1796339199
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4bbc86e1eb0so260887f8f.0
-        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 15:06:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796339199; x=1796943999; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4v9OWbBjTUaS2BZvbVfJFKZBak9zZR/PJ07soMX8pDU=;
-        b=jWiNNz5NXlzXiL0iNMEtm1CQuaWZAY8ULTO/tluFqazJRA8nsV8pJhNlb/uAVyW8qx
-         fEtPURgtHDYXMp4XzKSLmyhqCTTVVZ2nyKMHO3l8L7fmm7BQSIibRp+MFLk9xGZo/1ee
-         85IZKZ52zzfR7euScdssiDx6eEx8doTR1wf7ZaLS/EPSL9l0Qzgkke6GmmOHFIWHkeNm
-         wCsAPcxOyH4nFoV0RvzYJKZWfzUdpeb93DA7Dr1RHY6XMwjb69Um5RkRXWjOe0RbKZi3
-         Gj5QUKUQJMrXTBN4Jt+ybveKcm+WHJhWktolzTAhaPHBsLKKEsVLWTsa9YgGL+5VPMbg
-         t+Ig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796339199; x=1796943999;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4v9OWbBjTUaS2BZvbVfJFKZBak9zZR/PJ07soMX8pDU=;
-        b=bmubI957TRfpgxQlVGxwXQ+ByQ99gMtTNnG48YctXnooxxYZ2ArBI8kYqVA8gk+aqc
-         O8c72hHZ6wdP9yJijmPCtlyoSJB+I+sYGT8E+oKJVipklacoJeCZ6XRixAzdQx8CGhzl
-         xh/LUih60Tfi8twHwJxWTe/xT/3Dx/+rYys532jTDN4dkV1XOkQ3Shj9ZiQPLNplXoBk
-         GOYGzVfT4/Si9FLxgIzoqLcAIoLXkaOTj30hSsmHQILrppUjqgB17Lfu58mZoVH6rXQu
-         IzrP73AhsCwp7WkNYQXdD+mcuptPeH2M0/py5TMuZBK20kc3fBxlQ3g6AqAziF8ZU/ZH
-         4cGQ==
-X-Forwarded-Encrypted: i=1; AL+hErEGCPH8EbmbwwEb4ZoitulLUknVncTSGogg4zRzi/XfHOtYaAULwISfhSZc6M5VOGalvPg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8iat+rhAa7GS9FODerJujYPO5XpRttWx0zQoWC9NhH9LkasQdy
-	cHVVoQ9MiMK/GNmEljZUFK8KXclYaHtlY59rVoEC64icnq1W02NAP/agvQy9irGnb9mwmYTis2g
-	anugiKlsYoYZziOpSoZUPQ/B7F52J1ZQNFftvZj8n45iJ6mC3isGkSg==
-X-Gm-Gg: AZFdTZfgUki5IeqIYgK0Okh2jGcTLiDYmNLr14St5BLEyMUya+eS2d38sSdY7iqpuN2
-	c4KJUnDzD+y6io0WOKq3zjQvG2XDgPTDdFL1V8Gy8ECuXE+szNvsiaxHQ9FVg4QheSeuEj7Oycs
-	Jj+KBGMrt9E8CcWZv9mg/ZJvxTz9yxG2QQa+IzaBHm27eMFIi+vznLR2RJ2gz261xW6YmFJNHoc
-	zMRa7SdyqklxGLCceX+A7KfujDlnj+ScPifKWz2dawxxO4dXqAoM+BMd4ayNRj2JRTg1qoVmNOz
-	DYmHLdm+tIxkYvpjPMNheK4BBCaqMrQxC6bLJhwWBq5Di63Wb2nbxqu4hzh+BNMVAiWPp1NA8Hx
-	IipVfOFOK//8DaMOtGbemlBmiE9NE3KbZ78OzsZBD9A==
-X-Received: by 2002:a05:6000:2085:b0:4ce:a6cc:18d2 with SMTP id ffacd0b85a97d-4d1e89e596amr532575f8f.10.1796339198925;
-        Thu, 03 Dec 2026 15:06:38 -0800 (PST)
-X-Received: by 2002:a05:6000:2085:b0:4ce:a6cc:18d2 with SMTP id ffacd0b85a97d-4d1e89e596amr532548f8f.10.1796339198387;
-        Thu, 03 Dec 2026 15:06:38 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8aadsm1933584f8f.18.2026.12.03.15.06.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 15:06:37 -0800 (PST)
-Date: Thu, 3 Dec 2026 18:06:34 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Alex Williamson <alex@shazbot.org>
-Cc: linux-kernel@vger.kernel.org, kvm@vger.kernel.org
-Subject: Re: [PATCH v3] vfio/pci: expose ACPI _ROM through a device region
-Message-ID: <20261203173520-mutt-send-email-mst@kernel.org>
-References: <147be6bed8795824d27429a8c717e2d1d08ad89f.1796307888.git.mst@redhat.com>
- <20261203145709.29c06f89@shazbot.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lkZl69Ky
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5B71F000C2;
+	Thu,  3 Dec 2026 23:14:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796339645;
+	bh=jJsjjiJEiiFzGWz6XInFb5LIcDQDUG02I/hp+GUzd3c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lkZl69KycIpIJbGEM7GzPNhFEOfIwmvEj2VY+XsqO5WIVhC1GcEs0vr/EmESK5fgZ
+	 bTNM4PtSVeUVEvNX9dB+IDdAukp26YsbAc3QaBPcA9DOSVDJO8uV0bP6nJ9P8tAG/O
+	 eXMEzpd8QvaDhrWiGMxrvwTjIhAwNy/PbhsinL2BbdIJTkFV5HJj+l6X7SpNlebdSe
+	 ZDsh4cxGC/rKoCqxo/n4FOhXzra3G/5mklJ16QHK9oOlL8ueizdkL1qyJ2J1RxG5DD
+	 omA78TGn6J3Ka38WJAiyd5fI3EJyE4FyyP/jAa52xLXAsa2A2scwnSmfVh/pzH4qSq
+	 rMRYZHWlCmCDw==
+Message-ID: <sashiko-outbox-248780@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 2/2] vfio: selftests: Find devices that have VFIO
+ selftest drivers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Josh Hilke" <jrhilke@google.com>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261203230106.32033-3-jrhilke@google.com>
+References: <20261203230106.32033-1-jrhilke@google.com>
+ <20261203230106.32033-3-jrhilke@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 23:14:04 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -113,103 +60,91 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203145709.29c06f89@shazbot.org>
 
-On Thu, Dec 03, 2026 at 02:57:09PM -0700, Alex Williamson wrote:
-> On Thu, 3 Dec 2026 09:35:01 -0500
-> "Michael S. Tsirkin" <mst@redhat.com> wrote:
-> > +void vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev)
-> > +{
-> > +	acpi_handle handle = ACPI_HANDLE(&vdev->pdev->dev);
-> > +	union acpi_object args[] = {
-> > +		{ .integer = { .type = ACPI_TYPE_INTEGER } },
-> > +		{ .integer = { .type = ACPI_TYPE_INTEGER, .value = SZ_4K } },
-> > +	};
-> > +	struct acpi_object_list params = { ARRAY_SIZE(args), args };
-> > +	size_t size = 0, capacity = 0;
-> > +	void *rom = NULL;
-> > +	acpi_handle method;
-> > +	int ret = -EIO;
-> > +
-> > +	if (!handle || ACPI_FAILURE(acpi_get_handle(handle, "_ROM", &method)))
-> > +		return;
-> > +
-> > +	/*
-> > +	 * Some firmware requires 4 KiB-aligned requests. Snapshot the image
-> > +	 * at open so reads never invoke AML and the size and contents agree.
-> > +	 */
-> 
-> Can you cite some firmware that has this requirement?  I don't want to
-> come back to this in the future without an example of firmware that
-> imposes this requirement.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] vfio: selftests: main() does not reject unexpected positional
+  arguments
+- [Low] vfio: selftests: unchecked sysfs reads reuse stale IDs in
+  scan_devices()
+- [Low] vfio: selftests: unquoted command substitution when sourcing
+  lib.sh
+--
 
-Yes, it's in nouveau history:
+commit 5433f70e41c5fa212afb1ca8022908cf6396102c
+Author: Josh Hilke <jrhilke@google.com>
 
-In 2012 Ben Skeggs changed the initial ACPI ROM header probe
-from _ROM(0, 3) to _ROM(0, 4096) for firmware compatibility.
+vfio: selftests: Find devices that have VFIO selftest drivers
 
-https://github.com/torvalds/linux/commit/d1626a965141
+This commit adds list_supported_devices.sh to scan /sys/bus/pci/devices for
+devices supported by VFIO selftest drivers, installs it via the VFIO
+selftests Makefile, and documents it in vfio-selftests.rst.
 
+> diff --git a/tools/testing/selftests/vfio/scripts/list_supported_devices.=
+sh b/tools/testing/selftests/vfio/scripts/list_supported_devices.sh
+> new file mode 100755
+> index 0000000000000..3a3ae152dfcec
+> --- /dev/null
+> +++ b/tools/testing/selftests/vfio/scripts/list_supported_devices.sh
+> @@ -0,0 +1,310 @@
+> +#!/bin/bash
+> +# SPDX-License-Identifier: GPL-2.0-or-later
+> +
+> +source $(dirname -- "${BASH_SOURCE[0]}")/lib.sh
 
+[Severity: Low]
+Should this command substitution be quoted as
+source "$(dirname -- "${BASH_SOURCE[0]}")/lib.sh"?
 
-> That alone also doesn't feel like it justifies allocating up to 16MB of
-> kernel memory and holding it for the whole user session.
+When the script lives in a path containing whitespace or glob characters,
+word splitting or pathname expansion causes source to fail or load the wrong
+file.  Because set -e is not enabled, execution continues and
+format_device_line() calls the undefined get_driver helper, misreporting
+bound devices as unbound.
 
-16M of virtually contiguos memory a problem?
+[ ... ]
 
-Well I started with reading exactly what userspace requested.  I then
-got a comment that userspace reading byte by byte will invoke 4K ACPI
-calls per page. So now I am caching it all.  It is simple, at least.
+> +	for bdf in $(ls /sys/bus/pci/devices); do
+> +		read -r vendor < "/sys/bus/pci/devices/${bdf}/vendor"
+> +		read -r device < "/sys/bus/pci/devices/${bdf}/device"
+> +		printf -v id "%04x:%04x" "${vendor}" "${device}"
 
->  We can
-> perform reads with 4K alignment and return short reads to get the user
-> onto the alignment we require.
-> 
-> Sashiko notes a couple issues, particularly in this method of sizing
-> the ROM.  Why shouldn't we walk the ROM image chain read through _ROM
-> to determine the size, save only that size in the init phase, then do
-> aligned reads (if necessary), on demand as the user accesses?
+[Severity: Low]
+Can scan_devices() report a removed PCI device using the previous device's
+vendor and device IDs?
 
-I don't mind, but didn't you worry about malformed firmware earlier?
-Something about firmware burners?
+If a device such as an SR-IOV VF disappears mid-scan, the unchecked input
+redirection fails before read runs.  vendor and device then keep the prior
+iteration's values, causing the vanished BDF to be falsely reported even in
+-q output.
 
+Checking the redirections with 2>/dev/null || continue avoids reusing stale
+IDs.  Similarly, is_nv_gpu() performs an unchecked read on
+/sys/bus/pci/devices/${bdf}/class that emits a raw shell error if the device
+vanishes mid-scan.
 
-> Aside from the alignment, and the device specific region proposed here,
-> I basically proposed those mechanics in
-> https://lore.kernel.org/all/20261015112719.20d08b4c@shazbot.org/
+[ ... ]
 
-You actually complained about "letting the user so easily
-monopolize the ACPI interpreter lock". If we invoke ACPI
-in response to userspace system calls we do exactly that.
-Confused.
+> +	while getopts "qah" opt; do
+> +		case "${opt}" in
+> +			q) quiet=3D"true" ;;
+> +			a) all=3D"true" ;;
+> +			h) usage; exit 0 ;;
+> +			\?) usage; exit 1 ;;
+> +		esac
+> +	done
+> +
+> +	if [ "${all}" ] && [ -z "${quiet}" ]; then
 
-> Architecturally I'm fine with the device specific region approach.
-> 
-> > diff --git a/include/uapi/linux/vfio.h b/include/uapi/linux/vfio.h
-> > index e41437fa17ad0..0d77f860020e9 100644
-> > --- a/include/uapi/linux/vfio.h
-> > +++ b/include/uapi/linux/vfio.h
-> > @@ -345,6 +345,15 @@ struct vfio_region_info_cap_type {
-> >  #define VFIO_REGION_TYPE_GFX                    (1)
-> >  #define VFIO_REGION_TYPE_CCW			(2)
-> >  #define VFIO_REGION_TYPE_MIGRATION_DEPRECATED   (3)
-> > +#define VFIO_REGION_TYPE_ACPI			(4)
-> > +
-> > +/* sub-types for VFIO_REGION_TYPE_ACPI */
-> > +/*
-> > + * The device firmware's ACPI _ROM image, when available. The region size is
-> > + * the exact image length in bytes. This region supports read() and pread()
-> > + * only. It is independent of the PCI expansion ROM region.
-> > + */
-> > +#define VFIO_REGION_SUBTYPE_ACPI_ROM		(1)
-> >  
-> >  /* sub-types for VFIO_REGION_TYPE_PCI_* */
-> >
-> 
-> Note that the sub-type definitions are in the same order as the types
-> are defined.  This jumps the line.  Thanks,
-> 
-> Alex
+[Severity: Low]
+Does main() silently ignore unexpected positional arguments and any flags
+that follow them?
+
+getopts stops parsing at the first non-option argument, so invoking the
+script with a BDF like "0000:00:04.0 -q" discards both arguments and prints
+verbose output with exit status 0 instead of failing with usage().  Running
+shift $((OPTIND - 1)) and rejecting $# -ne 0 would catch stray arguments.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203230106.3203=
+3-1-jrhilke@google.com?part=3D2
