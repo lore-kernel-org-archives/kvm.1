@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.84
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291351;
-	b=lUkz4T2Z1WZnbeof0kC4bjSOYSY8HrY32hLSV1shpnjftLbPB3wA5dfwwHgL4PMFtuiy
-	 Y6VOppQ2f1IkdVXFcWxpuef+xrbSWtplDhFtI9ThYHQwb/IJMgDmuMXBkA8lMA7oaxcb6
-	 ccBu1oxSpZQDKLe7TdEt5M3Y8rRZ1ymu6pf5GZM9u0kQqT/mYmIZqvWoj6KwgGrHU0/Zv
-	 oSbTR1hIZHb3MEhlDQ2ULgyajKFjj8jy2xthZO4is8g32cv7qtg7uxUsPDEm58oRIHTwI
-	 xlHB/8rC+1FpuaQ7M/CPQjZoeFT18ZKS2cWUfWr2GJ3nyGaG7SpiJtZxmkmSw7bSX9A==
+	t=1796291352;
+	b=5D5zKh+2zxTydqflejnGO/poBBNsgregKUbDDH7+VCLnqsnCpbJ2B5XmuyDEYEn7Dt7P
+	 a6Xf4AZwQUov7uSoJLkqH+hXpVd6mxEesRZH1Q/T9R06psLgFiFKz3LvXM2bvJmRxWf5h
+	 wx+tlWJtdaMP0QkurErjSKwKzUlTpQ5lLcI+LPkHVdxGD8YVw3BQCjX03sCrsAt+qoLPv
+	 ej1/+w+ddoyFNwDvqImKbwrcJYF8SIcFnM4WoVl60QFfdLUr3ZFpeyM9tQxE2MwNFG8kL
+	 w+5F7NdNzF+Sazkxsd7SNXQAFK8Hf8yKvlDMqbJPLvgWAo+jmAV7qMh55g0o2SToEhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291352;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Q3UO5LdwxnkGQb1fXTIojVDvBCSdBDqCm+wdaI9m8I0=;
-	b=ATbRnEw0b4H2QfGYUl4dK5O/E9r6JMI+U+qSsLbaPwS94e5RasgcJzr9Q0FY+9DoCc9c
-	 7Lhp6/vYfqLzuog33W92ocCVCGh2NC7bNPPogp8wKJCPPPxOtOKuCDTKNsjrXO73pUsEG
-	 GSN7XzNsnnZjYMzYKOwrQHJBdgQc8jNu8RDjrmr9JhkAthO1i56NbiCRAf/so2/AUR62N
-	 hfAcL38aJONPUdrhlqs86f8686vqGP/+jclqFn5Amw0cDTnsjonqRqCcXvBx84I5KL9vR
-	 vzwSlZBglR/vBIVADRlLsUh2tl8QHJ3ryUlJfJIXty5j48ilaBomqa+V61AgDjs/yIQ==
+	bh=u490cTr5Id65plRkz5xZWMe78dJ5ZXYDrJsQXdTDzAU=;
+	b=3TgxVgtapPBlztOW3zM1/LlHboeX0UCyWgCHzeDj6b5UWmiPYueKkrVAvsMteKNmO1ig
+	 f2vKmyF0nGI6/HFX7xTg6ncDANqIyM0MfFI0yxSZ0Ys3RYxua0aFjdthC6JUeuu4sCZri
+	 bVaoixpcIP2CRp4ORJft8NufN5eJ/njt/988BO6jxGKXlQRSpxYbwerVCWsPcMxKZC9+K
+	 E4LQQ0DuiN5djadnXKNXIkYyu0y/+IHAfwDcB5TGCqchQPFgjqUVXp7W3Z1SurXLupSFN
+	 MYgAkkjgzeknCcBs6AeNy2LtVY7PnQF/lNE+IEG+409MAHXQ0Riz7hWy3Uu1mDpZW+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rcYJ4QhB;
-	arc=none smtp.remote-ip=95.215.58.76
-Received: from mta1.migadu.com (out-76.mta1.migadu.com [95.215.58.76])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=v7XhRmLB;
+	arc=none smtp.remote-ip=95.215.58.84
+Received: from mta1.migadu.com (out-84.mta1.migadu.com [95.215.58.84])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 084FC606A32F
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 09:49:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 084FC606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE30606A687
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 09:49:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE30606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rcYJ4QhB
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=v7XhRmLB
 X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Q3UO5LdwxnkGQb1fXTIojVDvBCSdBDqCm+wdaI9m8I0=;
+DKIM-Signature: a=rsa-sha256; bh=uf/POZZBhIX3YAvmRCVmfYQXq98lDHaBD+H96Kcgcnc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796291349; v=1; x=1796896149;
- b=rcYJ4QhB25gU8utWJSS2ItnA1GEyyCjHhLV72vn8YJbdROSYl3fE7Lu5P6qgITxvxrJTi68D
- X0q93cts90tsP/yQ61u4oZUN2bbsz8+3fuMKg1f1T11GYJrI4rvAq+FW276drCM4Ps/micMzpL0
- E04keRj19IWKt9nYxqfwLDLg=
+ t=1796291350; v=1; x=1796896150;
+ b=v7XhRmLBywEB++PAy2i45kmQftf8olFU0n8QNFf+UAone4ajaVts4I14vfuKQjZhbD7CLg6R
+ K2iUh7mQK4gR6yjJv4/IdczVh+mXJhkCDa2c/ken3FQCj/7MoaV8RioW0HYlCkik55cluX4myvX
+ dUgfBns8gCeEczIFLPtS1NSY=
 X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 83b484a540f0c530;
+Received: by smtp.migadu.com with ESMTPS id b50b207df6d13058;
 	Thu, 03 Dec 2026 09:49:09 +0000
-X-Mizu-Trace-ID: 83b484a540f0c530
+X-Mizu-Trace-ID: b50b207df6d13058
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Vincent Donnefort <vdonnefort@google.com>
@@ -65,12 +65,12 @@ Cc: Marc Zyngier <maz@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] KVM: arm64: Align the pKVM selftest VM's stage-2 PGD
-Date: Thu,  3 Dec 2026 09:49:06 +0000
-Message-ID: <20261203094907.3727339-2-fuad.tabba@linux.dev>
+Subject: Re: [PATCH v2 3/3] KVM: arm64: Honour the requested IPA size under pKVM
+Date: Thu,  3 Dec 2026 09:49:07 +0000
+Message-ID: <20261203094907.3727339-3-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <axB-9fPGRG6W-XeZ@google.com>
-References: <20261105075606.367005-1-fuad.tabba@linux.dev> <20261105075606.367005-3-fuad.tabba@linux.dev> <axB-9fPGRG6W-XeZ@google.com>
+In-Reply-To: <axCCwQqUs0TEN7MS@google.com>
+References: <20261105075606.367005-1-fuad.tabba@linux.dev> <20261105075606.367005-4-fuad.tabba@linux.dev> <axCCwQqUs0TEN7MS@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -84,14 +84,24 @@ Content-Transfer-Encoding: 8bit
 
 Hi Vincent,
 
-On Wed, 02 Dec 2026 20:26:29 +0000, Vincent Donnefort <vdonnefort@google.com> wrote:
+On Wed, 02 Dec 2026 20:42:41 +0000, Vincent Donnefort <vdonnefort@google.com> wrote:
 [...]
-> I believe the patch from the THPs series where I make this selftest an HVC and
-> allocate that memory with __get_free_pages() [1] fixes this issue.
+> > diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+[...]
+> > @@ -30,6 +30,8 @@ unsigned long __icache_flags;
+> >  /* Used by kvm_get_vttbr(). */
+> >  unsigned int kvm_arm_vmid_bits;
+> >
+> > +u32 kvm_ipa_limit;
 >
-> If this one doesn't get backported, perhaps this isn't necessary?
+> Nit: I think we have __ro_after_init in the hypervisor.
 
-The fix doesn't have to be backported. I'll drop this patch in v3.
+Will do.
+
+[...]
+> Reviewed-by: Vincent Donnefort <vdonnefort@google.com>
+
+Thanks!
 
 Cheers,
 /fuad
