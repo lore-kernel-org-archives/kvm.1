@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290517;
-	b=CiJJIweuFxGHpsqtsimx+31obgFLF57sXBXsMi7rqGY2ExP5A+aC7ZNe98d32PkhqpSm
-	 eOR05UFpnwkTn5NCa9XXkOWzMp9dUNdruLTNXoDkzv7JL8COcUKQ4QLCaXMag94/Zn41/
-	 TdlTx8OKK7e65PNO6hIX6M5udqO2q/CzqVEb/rrZ99RrY/Np4QHRRnOphlDnhyvZlcD+V
-	 rWoWPwEjya3cMJZyuKF11t+fh7lQDtKJUmxcnU73lzivwKlTCpkcDs/SPjFQX758ItKcT
-	 0TT7xljQN0pA4rsuE+ZJ703ElQCRxmU86bLE/TlDi7QOHlNydmbqPJs/PmS+bEY38ow==
+	t=1796290566;
+	b=dreZo8Xl0dWNZGi/M6kIfeImmoeqJDfOa2T14f2g7722PJUWBKjBQP3dEY/oxGF7aoqW
+	 Or1/YrofmuNMlwhLkHChb7IYrzjYlA2waasfVaq85iOnoHt9tamWDsVufO5wK49dOmkHC
+	 vK+XGgPT6HKnnxh8qAKbf6zFySyJDL3NsapqH20Go2OLsYWAUbchRGMtBcyji1Iy4MyAM
+	 OTKRRQqKnz3+2IEbBH3XxrH0qcj58gtZZ2pCTjbeyv8hkL/H5r85RbOhMrqxKlcr4aX+W
+	 /wD+tmeBnZDrBqcDa/sqh6OCefmWIWVCGbu0Ou3qc1eXlSNKzWizqM+ZDuGLW/oyEfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290517;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=f6Bi94iHSpY43NKxJBWB7ugf7Lud6Xe52ubv/NSSr9s=;
-	b=PF5dxaYH90HPFC6WB2uhgoU5dzG48TCDGu+1pJbSRC9w51efmhlW4OL7J38zlTFYwUgs
-	 oeXpHAITuPqAER+0QtH6XY8HSYMVdVI099NzPU9bVPlHPIKRONQgB5as+OO2oyjTM3CsJ
-	 YjxHDCtAicutSZLzXol73KUNQ6nyTAZyJW6HSEYHS+AIA4TvOTuayIokEpP/RojWQpAm0
-	 3cAhEXJ5NR3qZzK1/rAtpPuxU1AaX+lLq6YVPdBCCUPMsujjvS+AA3SfJhz05w82yJr54
-	 TcWHNeYWe6D0U9Xh4UDb6Med5mrswnsivy9kj3pA1Kpstxqmk0zW9sHkwkydgFtrTog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290566;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=L66Fe0WHiHa7QR5gMz3B1ZQMDN4OTGgU+stWV53c1D4=;
+	b=gSmEUxKx9TqoGGe86upGFoDxQbQ4T8nF1Y26bsx8GbqO6qKzhfv8vdtk0hVn3jU36hPA
+	 xlv0d+lYtoYO/2mssFCiBT+bEODFEJxc9EnzWjhsTzTpChZJhtwE61JmUYo2VkwwQlmFm
+	 uRlgJSLfEjQZkKenJqVtofBl9eTJiUco6ZUKsCkdzRQvxnMhaFXWsQKOPaFiGX9k7u41R
+	 RdC5nT0gcLztm4qkkXuJzzoG0v+IFFk+E/ML5GI7mNWAF0v3NlkySfAOVcLbzM5x2SpHW
+	 PtNO39AMWtxz4jS5YaoozbobWeFimGqasJeH6Gfno3zY/sWO5yF6Wrh1ubPpVRO4dlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vgu5FXrr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E423D606A335
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 09:35:16 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Rv4cUHQG;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 432E6606A32F
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 09:36:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 432E6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vgu5FXrr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE0AB1F000C1;
-	Thu,  3 Dec 2026 09:35:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796290516;
-	bh=f6Bi94iHSpY43NKxJBWB7ugf7Lud6Xe52ubv/NSSr9s=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Vgu5FXrrb1kjzUoHVUCWYrDV2L2aTPFnik8tcjcOsTZcFy+9TMK9X+Mxnn3QIUw30
-	 Om5CJMT3J8eY4/Sxpt2JK6cpGYsx8YSHzUE8aLfDwlO7Qty+9HkR7fIXYGSAd1zTzV
-	 23r8rFPunz2n8btGB9eGs0JDUA3MXbeBm4iB9qB6wPsqxkIOe2C+97zsdthoFaQG9w
-	 +9aIKGV6xvLoV5O+kaL+Eow9oyGmaMEMq6UbwcZiZvupSHYuUa08fbUyv+DQzV3mc8
-	 huPuEI5JJIO1BZFHJayRmbm5MubpWpOeqw3d4VYSTgHOtGDH911lMbIfdl+fGZqC6t
-	 gFMDvgbUcz3rQ==
-Message-ID: <sashiko-outbox-247465@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] KVM: x86/xen: defer timer event delivery on PREEMPT_RT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yang Luohan" <ylh440104@gmail.com>, kvm@vger.kernel.org
-In-Reply-To: <179628948570.2061.8987479680072097733@gmail.com>
-References: <179628948570.2061.8987479680072097733@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 09:35:16 +0000
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Rv4cUHQG
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C5B5B1516;
+	Thu,  3 Dec 2026 01:36:01 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 60AD83F7D8;
+	Thu,  3 Dec 2026 01:36:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796290564; bh=TJxqXTl7QvEDJ+zr+OtqVx1Pnnrr4zCfgOUElnPC6Kc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Rv4cUHQGFK7wIDqVVWuxUVg+4qrRJXqpDyAhf/uMF0acmUeYiTvLbmhWfSYuS7asU
+	 e5JTYT4HNsx+JQR2sVp90bet4/YPq8dPeApS9QRUrfSCnVLzeynGxHReayB+MuS12I
+	 DhDaPtzOALLFMxz6dVmDvciaBcpkbRIREZ8SoqsE=
+Message-ID: <eccd164c-ebd8-4667-b56c-ab3f40485557@arm.com>
+Date: Thu, 3 Dec 2026 09:35:57 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -57,44 +52,136 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+To: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261130142534.219108-1-steven.price@arm.com>
+ <20261130142534.219108-11-steven.price@arm.com>
+ <sashiko-outbox-241452@kernel.org>
+Content-Language: en-GB
+From: Steven Price <steven.price@arm.com>
+In-Reply-To: <sashiko-outbox-241452@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: x86/xen: missing Fixes trailer for commit 77c9b9dea4fb
---
+On 30/11/2026 14:58, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] KVM: arm64: block mapping over child RTT fails in
+>   realm_map_unprotected()
+> --
+> 
+> commit 23c673437d9940025385704ad240e79450d0dcaa
+> Author: Steven Price <steven.price@arm.com>
+> 
+> KVM: arm64: CCA: Support runtime faulting of memory
+> 
+> This commit adds runtime stage-2 fault handling for Realm VMs, mapping
+> private guest_memfd pages into the protected IPA range via the RMM and
+> shared guest_memfd or userspace-backed memslot pages into the unprotected
+> IPA range.
+> 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index 4690df0a5d29a..ce1e7f9a8011c 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+>> @@ -478,6 +478,273 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
+>>  	}
+>>  }
+>>  
+>> +static unsigned long addr_range_desc(struct realm *realm,
+>> +				     unsigned long ipa, unsigned long phys,
+>> +				     unsigned long size, unsigned long state)
+>> +{
+>> +	unsigned long count = 1;
+>> +	unsigned long out;
+>> +	int rmi_size;
+>> +
+>> +	for (rmi_size = KVM_PGTABLE_LAST_LEVEL - realm->start_level;
+>> +	     rmi_size >= 0; rmi_size--) {
+>> +		unsigned long entry_size = rmi_addr_block_size_to_bytes(rmi_size);
+>> +
+>> +		if (size >= entry_size && IS_ALIGNED(ipa, entry_size) &&
+>> +		    IS_ALIGNED(phys, entry_size))
+>> +			break;
+>> +	}
+> 
+> [ ... ]
+> 
+>> +static int realm_map_unprotected(struct kvm *kvm,
+>> +				 unsigned long ipa,
+>> +				 kvm_pfn_t pfn,
+>> +				 unsigned long size,
+>> +				 enum kvm_pgtable_prot prot,
+>> +				 struct kvm_mmu_memory_cache *memcache,
+>> +				 phys_addr_t *mapped_top)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	while (ipa < ipa_top) {
+>> +		unsigned long range_desc = addr_range_desc(realm, ipa, phys,
+>> +							   ipa_top - ipa,
+>> +							   RMI_OP_MEM_UNDELEGATED);
+>> +		unsigned long call_top = ipa + RMI_ADDR_RANGE_COUNT(range_desc) *
+>> +			rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(range_desc));
+>> +		unsigned long out_top;
+>> +
+>> +		ret = rmi_rtt_unprot_map(rd, ipa, call_top, flags, range_desc,
+>> +					 &out_top);
+>> +		if (ret < 0)
+>> +			return ret;
+>> +
+>> +		if (ret) {
+>> +			/* Create missing RTTs and retry */
+>> +			int level = RMI_RESULT_DATA_LEVEL(ret);
+>> +			int req_level = KVM_PGTABLE_LAST_LEVEL -
+>> +				RMI_ADDR_RANGE_BLOCK_SIZE(range_desc);
+>> +
+>> +			if (RMI_RESULT_STATUS(ret) == RMI_BLOCKED)
+>> +				return -EAGAIN;
+>> +			if (RMI_RESULT_STATUS(ret) != RMI_ERROR_RTT ||
+>> +			    ++retries > KVM_PGTABLE_LAST_LEVEL + 2 ||
+>> +			    level < realm->start_level)
+>> +				return -ENXIO;
+>> +
+>> +			/* Replace an existing mapping to update its permissions. */
+>> +			if (level >= req_level) {
+>> +				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
+>> +							 memcache);
+>> +				continue;
+>> +			}
+> 
+> [Severity: High]
+> Can realm_map_unprotected() fail with -ENXIO when installing a block
+> mapping over an IPA range that already has a deeper child RTT table?
+> 
+> When realm_s2_fault_map() promotes mapping_size to PMD_SIZE for a THP
+> (for example, on a write fault or after khugepaged collapse in a 2MB
+> range where a 4KB page was previously faulted in), addr_range_desc()
+> selects a block mapping at req_level = 2.  Because a level 3 RTT table
+> already exists, rmi_rtt_unprot_map() fails with RMI_ERROR_RTT and returns
+> level >= req_level.
+> 
+> realm_unmap_shared_range() only calls rmi_rtt_unprot_unmap() to clear
+> leaf entries and does not destroy or fold the empty child RTT table.
+> Each retry therefore attempts the same level 2 block mapping over the
+> still-present table entry until retries exceeds KVM_PGTABLE_LAST_LEVEL + 2
+> and KVM_RUN fails with -ENXIO.
+> 
 
-commit 21cb04c9f920ff2e2b8066f225f0bcf72b648f06
-Author: Yang Luohan <ylh440104@gmail.com>
+This has been raised internally to get some clarification on. The
+intention is that rmi_rtt_unprot_map() would not fail in this case (it
+would instead map the entries at level 3). There's an RMM patch to align
+with this behaviour here:
 
-> KVM: x86/xen: defer timer event delivery on PREEMPT_RT
->
-> xen_timer_callback() runs from an hrtimer, so it executes with interrupts
-> disabled. It calls kvm_xen_set_evtchn_fast(), which acquires gpc->lock wi=
-th
-> read_lock_irqsave(). On PREEMPT_RT rwlock_t is a sleeping lock, and taking
-> it in that context reports:
->
->   BUG: sleeping function called from invalid context at
->        kernel/locking/spinlock_rt.c:248
->   in_atomic(): 1, irqs_disabled(): 1
->   kvm_xen_set_evtchn_fast
->   xen_timer_callback
->
-> The callback already handles -EWOULDBLOCK by recording the pending timer
-> and raising KVM_REQ_UNBLOCK, and the delivery is then completed from
-> vCPU context by kvm_xen_inject_timer_irqs(). On PREEMPT_RT, skip the
-> fast path and let that deferred path run instead of taking a sleeping
-> lock from hardirq context.
->
-> Signed-off-by: Yang Luohan <ylh440104@gmail.com>
+https://review.trustedfirmware.org/c/TF-RMM/tf-rmm/+/57412
 
-[Severity: Low]
-This fixes a sleeping-in-invalid-context bug on PREEMPT_RT introduced
-when xen_timer_callback() started calling kvm_xen_set_evtchn_fast().
-Should this include:
+Thanks,
+Steve
 
-  Fixes: 77c9b9dea4fb ("KVM: x86/xen: Use fast path for Xen timer delivery")
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179628948570.2061.8=
-987479680072097733@gmail.com?part=3D1
