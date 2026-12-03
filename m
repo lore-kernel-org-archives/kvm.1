@@ -1,116 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297828;
-	b=jVbR7W1/H9wSox/jN29yHfpFCeICQXHEfnHXR5x2xUEl4MxVEzRw75sCpHydx9w9cgN8
-	 cWsXx1WHPmW0Geu7CWsDamfA1wnLZpFUwPkckhSqTWmkqCbNShqsbgJ/cB1bSYcu6E08Q
-	 bGXCbLFgeZfqQ/kNlZrFVnnkIoXQ7g/H/FFoG0EGi9NduOz5Vu88VBsgebGQ88/2U922f
-	 qaeCeKk1y/6i5bH2E2uszYz4SSKfOgWoOg8BACk3uhX/dhyjvdnqdhHxpjg6HNUxFzQBb
-	 Hq2ne4kxT6LTfUn2K3j7DlR1RN+wwHJxIfvShV1f+FNE2Rrfv/5pqpZqSmVuu02Csyg==
+	t=1796297995;
+	b=RCul0N6hWjUyTmST4ckqruojjm+wGI6BDGpt87DC/ppq9zDXZYfFFpGn0CJ6N2SRwYZ9
+	 url/lryknNzIMrG7ZIJO0jX2NZ4BzMe1VHTnllIytY2IRD14/WwE08uMXUas/+6RxILGr
+	 fJXvR/Mfq9WSEqHUKyc6rFaLnCRFl9ntb13Lob5FfPhizpJnhp8zLKrajynvqDecBOZ3B
+	 pD3h9079GPHpHzSNAZpO1t5+v1PURexC5QCpOauml+OBs3hLlwwu9o2Eoideu64ctWclS
+	 wsIb9vAEW55Gjwd8So8K9gerrTINFvLVNhiyP9gtiHw0gh7HW5Tvs2jXNXojDOz5GdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297828;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
-	b=C/5s62A2g4dwI+yNppH906vYkMh7UNxZSZNVgNgCgQRJSKAU2wQ+esTI3jQhL19DaU9h
-	 vBqmWZRhs17hfi5WASMVNIVeRQ1zp4eyqZs8zNB/W4Pd0nCzR99REvE/YEPd8f5ahEEGs
-	 1CNZi7jUUzICwGtReZMWKcAuhC9nYR7V7Pc4egj5aRq6G4k2Sqyse7iA+551FcFW5SvUI
-	 d3T9ljH9EbZuldrrziu5ypRYozv/eQoc5LgXRMMWhUy1L41rJgfNkGXTcf2gomteZ1hRA
-	 rmCbjgWosr2ZERX29bd0hpBfQmY0U7xi+DGe232gtuec+vcoNLuRHKllWkrY30WYrXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297995;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=xKY6jLNI33M6TxGEBy5DjbkMQ3GksfDJXMFRtepgHCk=;
+	b=CJrhwDq5JPK/OZiRLY9zABcj3bkN4MbNHLUcvbW/WyhQ6bZfuNiY2P7QHEZUyuCkf8WW
+	 MljyOjbiBymLscEOgKpxGPs/kFHb7wrUwDV6LB67LPvGMhX3OLmj5MxQNlTz9O2NZLUsb
+	 KrudD42U4K1RO/LuyJYLXAoiW7KLpC2LA6jNm8dwmd8+LoMAADzwG1RZn/GMWr4Mi2Vki
+	 WfJRZRlES3LglupMo6ANNDZ9rAqcNkRLXTIk3c8cb6AZtcNS1bpMd1THMwrx6lnr5rJRV
+	 ih4nvcFBi5fDSTp6AAEsHfK4jiZg6tWSdDxOMOa0qJEbS8Pzl69NPqy/4FMwUT1Q6XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTh08kdd;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SZHW0gMF;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=a79Ilxnq;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15265606A322
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 11:37:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15265606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B5F6606A322;
+	Thu,  3 Dec 2026 11:39:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B5F6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTh08kdd;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SZHW0gMF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796297827;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
-	b=RTh08kddMvRlvhX31hsUvy4WlwNxGzwZR8s6u71+KDJU2uY0dk8ONdVXoFIJEj5U9oOwnM
-	7ScP9T/Q2Yr6RfrfCBOvebFcZ4QMafZz2lYvFEuIvOFVd/hJJuD9eBXQKhOD7mLKuGxVeJ
-	COQgVj1yNGO2wOiHksiflmBjdEnvfFA=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-349-aCEOpSimOwSISmFu5prv7g-1; Thu, 3 Dec 2026 11:37:05 +0000
-X-MC-Unique: aCEOpSimOwSISmFu5prv7g-1
-X-Mimecast-MFC-AGG-ID: aCEOpSimOwSISmFu5prv7g_1796297824
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4b764ffc014so118409345e9.0
-        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 03:37:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796297824; x=1796902624; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
-        b=SZHW0gMFSgw7TrjR/jbUALryKGNFuLcH1gafVqChzsRoS032GTr6qaTzlLkbhSQQDZ
-         5Ed7m1lYWd6EzrMo2kQcoA2od3+45vhsA2OeyfYjl6wFknv6w1OLbMhRvjuI4xrmNfSD
-         wrkl/U7/JZvH4jbO3h6BQ9Yq8ueHNR+rb42BLOAFiORf0ckUdJweY//rFbNYxjBa0Mtd
-         aggt5oCz21RrraUxz4Vu1s7qFk0CjW9jMfN0ndjb7v8dgx5CFKr/xefbR5xFcVOXflCc
-         K5yypjwxcEj3A4ACqceMPBK4AgzZEbyWHQQVEzVAvVNmsHq7OUbAmgZ6FIxXZ0vvfc1j
-         OQ7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796297824; x=1796902624;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
-        b=L+sxQD0Lq7O7RnoeEh89NHPemzJWE0gu/8y3Y5jDlM6aqdpSRGWW+RnDxrxgQnAL93
-         JO1jnvR/FaMsQnXdRbuYgQlFoTzfS4vLYVr/t/J5tZmoId5OG6FF0byKCa5y4HQ6BSzP
-         6+anK2Ov+XnMA1cgDB2N5uCItMpv/Y5vvi3wnyE+X+aSj6avyEUKM65wsahKXfQxiiAT
-         eFkZTrIRAqZYGfOcbL2EPK0nMF0W1L013i8rCOP2rcuWifPyRPjTP+BIznzfqh+sGRyl
-         iq+Nd6R+gqr/oYzLszFPs+4LTJmwrtzLEk1Aich/mVmXfE+rLroTix/ABee8vFcpxim9
-         vffQ==
-X-Forwarded-Encrypted: i=1; AL+hErFIE06yL7yMQ7qvbK6Rg1Oe9b496iu45miYWRHx37cnMSdPsSHllHthDge+K8//COjcMWQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/NqqRCO8fnPXQgoRrhae1ChYL8lVqIdDtcfMAHCnKzHGdOfzoZ
-	p1GpzYyAvOuBA80E4m4/K4/JGomOznXDWxz+GJEiQsB9HyegfeYE5fqAIYEsM3croQqjqKNZfle
-	Q+F6BLSb2dtOHHEymNvRZJ3tHGju5Xtewl0FFMV5Qq7VxO1/G7hS3SQ==
-X-Gm-Gg: AZFdTZfAbuar+fwdTYl++KJglO8A+tENFPPagJg9eHW8P3R62zJLMQLoSSCOYy7IhkF
-	cjPm122xNDTxt5nQDymmR9t3nBKWxQRU2Qk9Cz9XA7BBa1LIDciNfhR5D4ncJFa9hcoGMSHF2zt
-	7mgfHxHmUyIdgshT2IJS6tD2DJ3wrnSYfWrtFdGHwj7zx5uTE5YO7D2vqAtVd8tuW7LllC4q5L+
-	8jiYBUJVfrimAfiDIgAmjktWbBQxdbc5y9Q4pX5czpjAPUwG+81tjYhaHL3HkrlFwgGIcH21paE
-	2PBrZScijb3V2vDQGR0yyF1am91NztOJ/nwa6Gt674ELbOkKztbGlLfb8NPQRmMVVAhoHjF2DL4
-	ZGUnCun9XTEESHtd7GSylxcGuNW2J7jeUErwrT0iLuA==
-X-Received: by 2002:adf:ee47:0:b0:4aa:5396:a792 with SMTP id ffacd0b85a97d-4abb514608bmr65859515f8f.23.1796297824056;
-        Thu, 03 Dec 2026 03:37:04 -0800 (PST)
-X-Received: by 2002:adf:ee47:0:b0:4aa:5396:a792 with SMTP id ffacd0b85a97d-4abb514608bmr65859464f8f.23.1796297823555;
-        Thu, 03 Dec 2026 03:37:03 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b33a596f9csm49534321f8f.12.2026.12.03.03.37.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:37:02 -0800 (PST)
-Date: Thu, 3 Dec 2026 06:37:00 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Dongli Zhang <dongli.zhang@oracle.com>
-Cc: fadouse@pm.me, Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>,
-	Fang Xieyan <fangxy@xiaopeng.com>, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] vhost: mask the in-order used-ring log cursor
-Message-ID: <20261203063642-mutt-send-email-mst@kernel.org>
-References: <20261122-b4-06-vhost-in-order-log-oob-v1-35efdba8fbab-v1-1-fc1253d60351@pm.me>
- <20261203035348-mutt-send-email-mst@kernel.org>
- <7b0f7feb-75d0-4041-9660-3b53b6c177ec@oracle.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=a79Ilxnq
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYclq3301691;
+	Thu, 3 Dec 2026 11:39:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=xKY6jL
+	NI33M6TxGEBy5DjbkMQ3GksfDJXMFRtepgHCk=; b=a79Ilxnq5o7l1qSLpBIPBX
+	iNLk97MfkidYAyor773bXSZFKoMzpwLNNjGNH/XteLJRg5WtXUkfTLIDNqnY0fU5
+	Nv9f4jl5RVxEspHs5Y9pFTBQ5GLDXDgpHCwmjOd1XgtWCG3d7GUGdbyO7p/TjLKH
+	TxxolUu8TbpSqq4kAidKf2mUzXg30pMcdfjaslbPtlLwPfWtgA/vIuB+3sV5t6V1
+	qCRtjwY1G/9DzTYCeDRWtDHv/DGRdO7/TsvIOS7Z4DBcVuBVyQIav90ZsxrYNEIW
+	0FpsS8MdeRDCyYn3j4VTBuqTBvXclKsiZ9MIpYG/WsmvZMBGtMqvcUj3G8Xnn+rA
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf46q2b-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 11:39:46 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJImA3433194;
+	Thu, 3 Dec 2026 11:39:46 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq87kg-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 11:39:46 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3BdgYR52167128
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 11:39:42 GMT
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3BE2920043;
+	Thu,  3 Dec 2026 11:39:42 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E7F6C20040;
+	Thu,  3 Dec 2026 11:39:41 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Thu,  3 Dec 2026 11:39:41 +0000 (GMT)
+Message-ID: <5fea9fa3-d440-4a24-b322-2488b9c58d8a@linux.ibm.com>
+Date: Thu, 3 Dec 2026 12:39:41 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -120,24 +85,71 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7b0f7feb-75d0-4041-9660-3b53b6c177ec@oracle.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] s390/uvdevice: Fix typos
+To: Timo Keller <tkeller@linux.ibm.com>,
+        Janosch Frank
+ <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev
+ <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Steffen Eiden <seiden@linux.ibm.com>,
+        Christoph Schlameuss <schlameuss@linux.ibm.com>
+Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, stable@vger.kernel.org
+References: <20261203-uv-fixes-v1-0-3c605396591e@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261203-uv-fixes-v1-0-3c605396591e@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0NiBTYWx0ZWRfXzq4rszpkOTsf
+ Roi28hP4Pq8wkMa9u9bkVFTPYfARwd9EczsgGpIbWXMnrtCpWq2fHHpLjbdQe9yErgCNQ68iarx
+ eWsCWOLtKGNM0DP64yuQiueuY9Vp7bc=
+X-Proofpoint-ORIG-GUID: leyvUGEuwthhRKc-PUXa_Hx20STejPR8
+X-Proofpoint-GUID: leyvUGEuwthhRKc-PUXa_Hx20STejPR8
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b115502 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
+ a=_qLU6l25BG9bupwblJYA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0NiBTYWx0ZWRfX8bAAFSTWXgLo
+ HHWxnB1hrazDaH6nu32CX9wFHnToPomOeQ0GU2IlOuij0SJwuavTwJ10f6rBw2AhZhIrWDxaovG
+ Ir3QqB51GNPnf/vOjorLjagH8ib4WznnEc7rlgA/jGyQbcJjvn1qyCM7hwibcjM+l7j9NwrviE1
+ 8jcokQI2ZM2S9WWHEx3LSnQpWnQoPz3rrKDrSIMWLCqcBL8z4dDV4ZFgl5LcUyK5LCFS/KbVcSf
+ KNEYjBEGed6cZGtsbKPPJg8Du22NsPKAbFErJkcmY8qITXWVsd2vT8IeiagG7vdSQvK3qbLRNU/
+ NmjkcBIunWuqwZvQpJiB05PFfD0EiYzEWkrBFhelThfqpHtWw292REqsqTHGCCMjDe6+xI1QPUQ
+ r2IMg/Qz3MFEMcR16pp6cZdioTLoikQTmFRAJUKcC6eWBo+Q4ahwGxp6Nn/VmMjyudBO4dN4wh7
+ Z40Kyz3FUzbBzwpzSpw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030046
 
-On Thu, Dec 03, 2026 at 12:59:58AM -0800, Dongli Zhang wrote:
-> > vhost: reject used ring batches larger than the ring
-> > 
-> > 
-> > is in stable now, and seems to be the most comprehensive way to address
-> > this class of issues.
-> > 
-> You meant mainline tree instead of stable?
+Am 03.12.26 um 10:02 schrieb Timo Keller:
+> UVIO_SUPP_UDEV_INFO referred to UVIO_IOCTL_UDEV_INFO_NR, which does not
+> exist. Rename it to the existing UVIO_IOCTL_UVDEV_INFO_NR.
 > 
-> Thank you very much!
+> UVIO_IOCTL_RETR_SECRET_NR wrongly referred to BIT_UVC_CMD_RETR_ATTEST.
+> Rename it to BIT_UVC_CMD_RETR_SECRET.
 > 
-> Dongli Zhang
-
-No, I mean stable.
-
--- 
-MST
+> Signed-off-by: Timo Keller <tkeller@linux.ibm.com>
+> ---
+> Timo Keller (2):
+>        s390/uvdevice: Fix UVC bit for retrieve secret ioctl
+>        s390/uvdevice: Fix UVIO_SUPP_UDEV_INFO definition
+> 
+>   arch/s390/include/uapi/asm/uvdevice.h | 2 +-
+>   drivers/s390/char/uvdevice.c          | 2 +-
+>   2 files changed, 2 insertions(+), 2 deletions(-)
+> ---
+> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+> change-id: 20261203-uv-fixes-401cfd30f3a0
+Thanks, applied.
