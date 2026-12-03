@@ -1,68 +1,193 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278243;
-	b=XJ3pKwvnfqgs2/0aE3Nl1vGfLmRO28+bon1SswEW2kmwxCXCOCuHCU9JKAmG6RVWUqyH
-	 39V2ed1gg9kPHD4BemFRTbbspUef4+/glNss1brSMaXXg/LrZQmPMa9Xfi+E9Lvxzs+Wh
-	 XWhD7k+IwDsUMaV0V5LwHzh8g/ntwr8eAxMygDigCyLNzCEq71tI5L5nyxTAkN7Wo8b+R
-	 Uv4ID8vyVMUIebgpsnMRG/ypoqYweb/ZWAFGLyzDn3ZE5AlrRCKAxHxrIsyduMRFpoq+M
-	 fxHOm5kH52JaIZVZ3HwxdzIlO3dNtHsnPWL3OO3/xsOWUNFbxyGS18yE6FwjNHatISA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278243;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796278381;
+	b=yzMtHZ7QrhmEjBa7UZBBSRdnJe/PQGjjzZB0rt7tWkOO5hGhBIvJrhRG2EXz6NJhy0fj
+	 YAzrQyKF+JkIMa9knoq+LRVoklcx/9gxTasxT/bCv/SzS29lMbQBJuQ/CmPPsaPHnG8td
+	 sd7HzpkbdN67zAJ8U/YN2OQMvi/C8/i8gGJ9DGYyQCxcbr+ROD4Hl0jfmPuKgEFW76qTL
+	 1+mP3b/6MjdmKwqo+jMRKjNY51c3ztdm4M7pCaGlKWdFko2pz79zOeC9tnY1HNYDK5ScB
+	 01DiGu83TeWyoIvOjXXxdZePPFR6/pvQRufwdqYuFkBx619is/C8GPVgYRKMeJtElag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278381;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=eyGdi5gd9AfAcIH4i0zwn7FzvgvL2WWyIer8IVaNhws=;
-	b=T4BC55KaE/YOF4FxphGuabdteoBaIwy5N4M8VPWpNNKLQX3vRdDRCR/PGZNGtP+ypP21
-	 VGYW8RrsWgS8Tch9qS2Yhwgd6SvGexmgF/FzdszC6OhABbOHGf2l3wl1qcBeXqrT06wW9
-	 H+baUidLcdGQq7wL3H3rgCgq8q2dSEBaT5bIt6hRPps3V/6JSj2XY5YOL3ubwzgj0Wqxm
-	 9DSWtbV7WzkELFiJ53P83Tv1D/T3JpRZHzwn9pDFyM5hMRbdRn+3pcDQkL1nvDMO/3EPN
-	 MVFKqo0sUTadRrSnokbHELx0a5BS6TU9fqBQqF4Lz2PAlZLjsFJ92VJgHKCP3icxKjg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ajPT2QQe;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=ArHLiMzp6u6aZ/O8z+hXw2LcJYU+9fhgQYvjK2lFjKs=;
+	b=fe6TQtX6V+l0lCAoLkpos/W9aKbkLC9Ayi34A5BTYZEehSv3tBk6HyqjfwbSp/5CGBE7
+	 cjWRdUKF4TYCcG/pQBKQswntdKdsqF8+zxIBUQTJJboNlKFfQj57vQNbDuXrBj6XGRI3H
+	 6tA6irgyb6F2DaUoGVHjfK4PgyuCmlWkLZxi2qF8Bs7c8KhFhBf4yV2cHWcWL/djnL4XY
+	 4g7oJccR57pfew2P3+3v+Gj7kmLGPFrS2VEZCdQjwajiUXcv8GEAIxjY2AYsIfUMhx24g
+	 wpQMHrHkohmyFPNseRk+8XHXlWQYko1wz8rjGp1yV9RupXRV7O+H8cG/rEoi3Zwg4oA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="VoUr/AXv";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4934606A32C;
-	Thu,  3 Dec 2026 06:10:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4934606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 690F5606A330;
+	Thu,  3 Dec 2026 06:13:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 690F5606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ajPT2QQe
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VoUr/AXv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796278243; x=1827814243;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=eyGdi5gd9AfAcIH4i0zwn7FzvgvL2WWyIer8IVaNhws=;
-  b=ajPT2QQeYX9cU6pcycLCEfuMi7puSI3psDMr5cIoDnZfrfGYoizn1gMq
-   eyFvvLTf2TWf51zBMP2CtK7fVp5P7karp+ki9jT05ITw45ysF3V2H+I3a
-   HOcySUnDENVDW6uuVf7r+OBrAcZvYEFD0jVY+vk5eT7IaL7dM2eVJaZ/N
-   gIQjX5F60nOf3nN50u31Kc6XPy5qDTSKQAioZaXwEaM0HB6gLshP6XqlI
-   ap1Yk3jupKmuc0+ddrUh1fmbhrZXB9kJu7VMbiojdNWPtZ/xWiu7m314D
-   MxdT0Ez/5Ya7Bix+LflJq9M0m9DNnNKCYOwvSLnEActIbr8RfMnd6uom6
+  t=1796278381; x=1827814381;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=ArHLiMzp6u6aZ/O8z+hXw2LcJYU+9fhgQYvjK2lFjKs=;
+  b=VoUr/AXv6QDLWm+mKA43/HuwqhtqB8378BgKBWAtKyVqt7aIRhEbg9og
+   ZTQphq87cYhWyW7j01JcENbup54WLj0C/5Q1PfwRHSSSypIbdiEmXPiS6
+   Tqkj7on1o57aAUt3MumcaFGJuIbsDA0TEe+1UAlkzdQRiIavYgHiX3AZ5
+   PXx9Zr2cJUUvJaFmkLDNdLOxdC6SR490nNK3Mdguc8aG1I8k0C3MarX5l
+   VsRfSaXAkliXemuQMjfpN39mfUS+DCFRCLVCW06k7s2qpZPdI3sHz6Fll
+   JR/Wed0ayIydZ0uE1XWxpKX12qE+PkmLwHpWBlsonH8+s6FTeglS5wpSh
    g==;
-X-CSE-ConnectionGUID: fckkiSoPS4CcVeAC0U1Z2Q==
-X-CSE-MsgGUID: ObMGSPLZR/y4osxRE6rRIw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5193743"
+X-CSE-ConnectionGUID: zepI79NtQYO3y5/HnXeJBw==
+X-CSE-MsgGUID: yi7DQRfwRc2xkWaobzcF/A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5231427"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5193743"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 22:10:39 -0800
-X-CSE-ConnectionGUID: 9gbB8oQPSzaLMb1/NaS0Aw==
-X-CSE-MsgGUID: s8l4NJ6VQ3677beamPT5zw==
+   d="scan'208";a="5231427"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 22:12:28 -0800
+X-CSE-ConnectionGUID: eNVk4KwTRVe7TdTl6uJiMw==
+X-CSE-MsgGUID: xrUF56+BSgq1uhQxtl6Ibw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5201362"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 22:10:35 -0800
-Message-ID: <2bbac6e8-880a-401e-a2b1-74e1030a265b@linux.intel.com>
-Date: Thu, 3 Dec 2026 14:10:32 +0800
+   d="scan'208";a="15376953"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 22:12:28 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 22:12:27 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 22:12:27 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.58) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 22:12:25 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yahlcEFrorhC0h3Y3xcdT379UsKSXgen9sfB0msNDGQfpLLeYrRB32FOtX9toti9op8++nRlKTasMqYlzaONcAhVcBjhaac72DFA11IxDfTQbnAJYrP0JAYi9dwcm+GCVvYoxAFgVCBzzJTeCpQIuEvK5hFKmbcn6dhPjOIsKyAFfVah31bt1gaQlC7+lCjBwMW65LTD+W+ALPgSUc2TJM7iyup+xrxqwHx59NF0UyP2+w+eaC/y/GHUgF2sWOYSWRKDbogmC2b6k/WZ22VhXw2/hPHDFyWBQhQrWic1J3w+YgvWROlxxM5EUtl1fHQcdz0d4Ub77ZyBPgJU6WG/NA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ArHLiMzp6u6aZ/O8z+hXw2LcJYU+9fhgQYvjK2lFjKs=;
+ b=Qys9zBR+0mFtFSGeFnIH0wOO+xuc+3FAvOvdRweWLwO5dAc51pSahXd11OgxPEOxU2IvdXZPHY2xiNPDzgkiRPJPC2m4LmmkYvaWlzxGWihkJqjjD6Ybh3ejYADa4+Zdl2gQoJZophapgQaxlCNIHupg1gL9h+fJS/bT6lo0wFmpUJXkEb8kJkOpeE0758ttEI3mHOzXskb4bH3rheWzpgtlaPt8Vcm//GIQwjSDErr0lbS4WTqgZsRMAduSPEYDbAxXgPsypEaUCtabq6TSnE7pQEFBGp9EkkBMU/BymWx/NZztITeYlRnaF9IKpsRM6dG+91XR+pagk1MPYPcMxg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from SA2PR11MB4844.namprd11.prod.outlook.com (2603:10b6:806:f9::6)
+ by PH7PR11MB8527.namprd11.prod.outlook.com (2603:10b6:510:2ff::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 06:12:16 +0000
+Received: from SA2PR11MB4844.namprd11.prod.outlook.com
+ ([fe80::61e5:7b38:b8a4:1abb]) by SA2PR11MB4844.namprd11.prod.outlook.com
+ ([fe80::61e5:7b38:b8a4:1abb%7]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 06:12:16 +0000
+From: "Tian, Kevin" <kevin.tian@intel.com>
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>
+CC: Alex Williamson <alex@shazbot.org>, Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, Catalin Marinas
+	<catalin.marinas@arm.com>, Jacob Pan <jacob.pan@linux.microsoft.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Jonathan Cameron
+	<jic23@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, Krishna Reddy
+	<vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>, Nicolin Chen
+	<nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>, Samuel Ortiz
+	<sameo@rivosinc.com>, Shameer Kolothum
+	<shameerali.kolothum.thodi@huawei.com>, Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Suzuki K Poulose
+	<suzuki.poulose@arm.com>, Thierry Reding <thierry.reding@kernel.org>, "Vasant
+ Hegde" <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
+	<yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
+	<herbert@gondor.apana.org.au>, Jonathan Cameron
+	<jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>, "iommu@lists.linux.dev"
+	<iommu@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-pci@vger.kernel.org"
+	<linux-pci@vger.kernel.org>, "linux-tegra@vger.kernel.org"
+	<linux-tegra@vger.kernel.org>, "patches@lists.linux.dev"
+	<patches@lists.linux.dev>
+Subject: RE: [PATCH v10 10/18] PCI/TSM: Add helpers to prevent disconnect
+ while in use
+Thread-Topic: [PATCH v10 10/18] PCI/TSM: Add helpers to prevent disconnect
+ while in use
+Thread-Index: AQHdfLTz4/8cIrMqe0ikgu4oq2dpNLdK3y+A
+Date: Thu, 3 Dec 2026 06:12:15 +0000
+Message-ID: <SA2PR11MB4844865AF97FF7F85B5F6D928C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-11-aneesh.kumar@kernel.org>
+In-Reply-To: <20261125081121.379481-11-aneesh.kumar@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SA2PR11MB4844:EE_|PH7PR11MB8527:EE_
+x-ms-office365-filtering-correlation-id: 6dfddff9-74e4-418d-e5ca-08df510460cb
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|22082099003|38070700021|10067099003|56012099006|261026121527099003|11063799006|18002099003|4143699003;
+x-microsoft-antispam-message-info: MrIN7QG6N/eqjRN5GqbygXKiAhYlHW3dLDGW1BYO7+C+TviOAZPshEdfgYdL6qe4wVcI3EXHtlN5K4GVaVq7MxzA1+dFmJ1DMXX5uAAgrY8jeezcXO8XHbqOe90IQsnlREHbKP1X48332r34wyOYGmV+zAAmsIIs2UJ7AnjCUyG08Xmecgy/DJaYtjo1/O4OuXYsK+JZYKZB7S5GrBwfpCQMoNDv9aTMoa7tD9CFAdRNNKoBLxyPu/VFoG1JDw5ltxUAEsbAQDSm4M7M55uqC+iKaqIF+0tV57rSdXA/0IUNYoyfWD1yLYyUsJ94SA4jUqElUzC5RVBpJrRX7h5hNBhSW9a8Q98bZ6HsIvmXJs3onqrusqDUPj+ToguJptmpgxqSQdn3GXhjhYbgaEmKGR6jd3je0VFD2D7r5q7jyH21oh+HXkTvcRcK3gZLJDa9kyDhbGtAs/K+QJIgr3mEdhC/ICjDXOoN97FkRCr48BmivNMUh6xsRZtMEwmq2Av0PVyD31/QjYKqM/Q5Gl41jhZFKk/E39pTRGcdTj4x6tkCcHw9Renq85lXvON/GzZ0q06Hz5Vdo72SYqSegq4T/YRfWc1I5GGozP/r6NEVBm5mUTxl5JIDOhc4PxY74tSjlTFs8i9e3eu9+3S2ZIGZXJah1TuR/nQ7O+FpbcvbAGirnY6EqrFf3MM+gtxG70iCt8Bj/Y66Oj9jbZcIlvceekSfa4NN8JJuNJLlSRa3nzQ=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA2PR11MB4844.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(22082099003)(38070700021)(10067099003)(56012099006)(261026121527099003)(11063799006)(18002099003)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?YAT6rc7vnu34EE8wGuzmYys5ljwBwm/ekVplyWh0xeIwvF3UkNWGb5NBXs2I?=
+ =?us-ascii?Q?TpgMb8wRDzeW5O6NWP6suKRyXt6fqGrkZqys9+ccJ0spw4IQzqhsXbApIewS?=
+ =?us-ascii?Q?lh/Fy+Jj0wgPA/+pYDOcJfIIbmV/ArK9Z2H34WCclpm9jyt0Gv1mz4YtqBMn?=
+ =?us-ascii?Q?+A54SxD849ZYUZW+vNmiv64ZKVARcy8pHLVDuNtZMKpYY8/m15MYUBE8yNov?=
+ =?us-ascii?Q?Ky8K7BEo3/wqXDtvYwh+qOAAtkeA3o/ye6aNxSFtwhignbF4ICY79ezehFxP?=
+ =?us-ascii?Q?da9jxHtygfQ40Be3T4iYOU87TRWssJUtDmanb8jYSu5JL/k7Xzrdu/ZQ876g?=
+ =?us-ascii?Q?gE7ynl6ITq0NKozyDicgqLbHCB5q2i01UhPWz0tu3K5Lqh7PDFecw5CG/Opw?=
+ =?us-ascii?Q?eERuNYkEvYJOhOmWA2aUM6AYpxVB3xYQTtM1TsTzwUlyiZuNhD2dX33jEx9U?=
+ =?us-ascii?Q?mbeHk+dybxZ84WfoPoxxhLX+4hpY28XunT1OIvnQOSyHMqEg3T8tdPbUDQh4?=
+ =?us-ascii?Q?hi4XIRPiwzQmGOv7oR0lEa1Ia+InlSzQDGr9jGwTJ5Xghts4xgeTU+hQJ6uL?=
+ =?us-ascii?Q?5eeHlMX/Tm6qrMB11LYjr/8VuY7lhUaEpnrrxKnRwS5UiabhPOtY3Kkise1c?=
+ =?us-ascii?Q?piUzxQt6DkSH0pwqTHjvqKIgdp1+GvZwOvPI8ayIkxRNHvb66FbUR9oLJlIG?=
+ =?us-ascii?Q?QaQVkidMPVcpmMfsqnx23zLX19smWYsDdVL11ROSVmiCFdXuS7XGGkFaLRQf?=
+ =?us-ascii?Q?mERskhG4FyruJ/M5GWWMt2rCwlxwxkf4+JXFnmpjwR3tTdSM2M8DtUCxAsaD?=
+ =?us-ascii?Q?8H6a8yBhkeTcA6pxlvoIHzvePll32RwX7d63NUB6Mi8QXhxr+if298F3p4UF?=
+ =?us-ascii?Q?fuWcTNUpxTDf+kMcNY5cednLkX9oWg0HwIrXCHyi1uiefPNNmS33Y0svOvaZ?=
+ =?us-ascii?Q?2Q0ikz929qQ5CXb5mfs0DmDfKU47zlDnVBPFfqtlrhN1lQ1K4FdMTlq2yVxH?=
+ =?us-ascii?Q?9TAW/NDOjFwskxZU0u13rTgRsfqdnNaTcBDiacZKELXUhVydSxuyOnyx2cB0?=
+ =?us-ascii?Q?ZnFU5Clvdy0ojgZ9EZRYm35aWLCRvptjKl9cb4OzS099VmsmfLIWi0SqB0Pz?=
+ =?us-ascii?Q?8B8qXwmQR4/z+4cuJjPEpoZ06fwXKIkwLpTX+5XT//+6NvkCdLMsEcI2lfEC?=
+ =?us-ascii?Q?CSChiXaklhAguHzII2S13K9Oyln1oO0I5uAJmSHudVKxOZxEHGXjhbunCMfD?=
+ =?us-ascii?Q?t8w/KL9M6oOX27u8bzLBJ9tuyA4Av4FTvMAlg0P6mAT52pj1nXwChK1uinps?=
+ =?us-ascii?Q?r41gd+Jqah1xBmMuznwnAFd/tcFfqhc5e+h32lvcTjmHdMcqnLbxh8mDo3sK?=
+ =?us-ascii?Q?lw8o0Yhy2XjZ6xJGruJ0MX1BdMra0lZg0YwmE/tpmBpYZOI1smgzZQ1K2hn+?=
+ =?us-ascii?Q?yRQsjL6oGJ1RVNb0Oace2ZL6uj6xmN+foEpx2gaj6mhH3c0NphauI07ciqVb?=
+ =?us-ascii?Q?JFOsGKCZkLMpywtmwBN5hite+3nPLZWkmN/BknjOY2n+1cEsHueCzsIcylxL?=
+ =?us-ascii?Q?dzcMlJFIO9D9itAsYBcwIbgR9DfOYGjeNZQHE07LLXpAsuF3IdJDJhPqAUHk?=
+ =?us-ascii?Q?0Dh2JzrhSE/3zT7+mnmYQzltGOt8FQfa2lYYK7bnWhqNEC+htxFZiTFclD4v?=
+ =?us-ascii?Q?eNa3HUPtvp1uleoShXFAMrICcO5X4K3y61iQkc2eGwj+C/BQ?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,178 +197,41 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
- to guest LVTPC
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Sean Christopherson <seanjc@google.com>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>,
- x86@kernel.org, Mingwei Zhang <mizhang@google.com>,
- linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261201171413.2289887-1-yosry@kernel.org>
- <20261201171413.2289887-3-yosry@kernel.org>
- <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal>
- <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
- <aw9w9k2viyG573Km@seanjc-mac.roam.internal>
- <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
- <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
- <0f15903d-8354-496e-8d03-3ea3e15e38df@linux.intel.com>
- <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
- <a46e2a28-74ef-4cde-bbd9-24b35e328d07@linux.intel.com>
- <CAO9r8zMnKaxY3LMfC6J13HBRFOvyf6p8t-yuC6j6K=sV+vc9tw@mail.gmail.com>
- <57f648a3-3b15-4c6f-bb7f-9a219c41ad9a@linux.intel.com>
- <CAO9r8zNC7+6jcBZDTVfM91-HLb0q=7t2a7whLOYB4WmTTtPCKA@mail.gmail.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <CAO9r8zNC7+6jcBZDTVfM91-HLb0q=7t2a7whLOYB4WmTTtPCKA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked: JxnKpXXz6+asMcmPW00lVoMk6dfoNRSXpeCPCCpBpFwuiUIy5oNcnpinrqwqqtSxVSS1W8q7kJA/Oq7VaUz/+b93UiE6n8dTMlvD/z+FPTnQxg7lO5wplo9WhiyTeEePzHH1e41vqcuTK18F35oQO/YDr5HuUh3/meE4Ulj1VEbzaR+6mewhGmDmw4x4KRunM5OpQEjwjUqx7rkszbj4a1S/20SXoJYtsq0FiJpugigL8G9YV0S/v/+YWyAvbzbbPlvFS2tIPsJSfeDok9VH3zqgvV67XjIjvcsbYh3grctc1cUvvPaoCMf2n/E4U7Ay80VKHjRR5pdpr5TTcFSofQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SA2PR11MB4844.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6dfddff9-74e4-418d-e5ca-08df510460cb
+X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 06:12:15.4960
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: rcK4FBzBaBPfXofELWKNUpuOPWvJ8360nPzj2KyuepF0MKQ2oFT2Ra9Is/8MLpiDpXu5i6MLvImWVQyuKWQDJw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB8527
+X-OriginatorOrg: intel.com
 
+> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> Sent: Wednesday, November 25, 2026 4:11 PM
+>=20
+> Add PCI TEE Security Manager (TSM) helpers that prevent PF0 disconnect
+> while a function is in use. Validate the function's TSM association and
+> increment PF0's dsm_context_users count on get. Find PF0 through the
+> same function and decrement the count on put. Reject disconnect with
+> -EBUSY until all users have released it.
 
-On 12/3/2026 9:44 AM, Yosry Ahmed wrote:
-> On Wed, Dec 2, 2026 at 5:09 PM Mi, Dapeng <dapeng1.mi@linux.intel.com> wrote:
->>
->> On 12/3/2026 5:04 AM, Yosry Ahmed wrote:
->>>>>> IMO, making active_events really track active events could be the simplest
->>>>>> and straightforward way to fix this issue.
->>>>> Taking a closer look, I don't think this is viable:
->>>>> - active_events is global, not per-CPU.
->>>> Yes, but we can extend the active_events to per-cpu, PMI is per-cpu, right?
->>> Maybe? I didn't take a closer look to check how straightforward it might be.
->>>
->>>>> - If active_events tracks currently scheduled events (which is what we
->>>>> need here AFAICT), bailing in the NMI handler can miss a PMI if a PMI
->>>>> was in-flight or delayed when the event is scheduled out.
->>>> Generally the GLOBAL_CTRL is cleared in the entire schedule_in or
->>>> schedule_out process until the scheduling finishes, this would prevent the
->>>> PMI is triggered again in the event scheduling in theory.
->>> Hmm yeah if we always disable the PMU first (and account for NMI delays).
->>>
->>>>> - active_events is not necessarily 0 while the guest mediated PMU
->>>>> context is loaded. Other PMUs like Intel PT/BTS could have active
->>>>> events AFAICT.
->>>> Yes, Intel PT is an issue. The simplest way to fix the issue is to disallow
->>>> PT and mediated vPMU to work in coexistence.
->>> That was also a sticking point in the dynamic PMU context switching
->>> RFC, Intel PT and BTS use the same PMI vector but are not mediated (so
->>> are not scheduled out).
->> Yes, that's what I'm concerning. PT and BTS shares same PMI with PMU, while
->> currently we only disable the PMU instead of all including PT and BTS. If
->> PT and BTS are not disabled, is it safe enough to switch the PMI vector?
-> I am not sure, but I think that's a separate issue. In the dynamic PMU
-> context switching series, I flag Intel PT and BTS as USES_MEDIATED_PMI
-> PMUs, and put the guest vPMU context on slowpath VM-Exit if any events
-> in those PMUs are active, to keep the status quo (which is probably
-> broken). If we can make Intel PT/BTS mutually exclusive with guest
-> vPMU contexts that would simplify things, but I think that's a
-> different issue to be tackled separately.
->
->>> I think changing the semantics of active_events or adding mutual
->>> exclusion between Intel PT/BTS and the mediated vPMU is a larger lift
->>> that can be explored separately.
->> I agree. The fix for active_events can be done as a separate patchset, it's
->> more complicated than I initially thought.
->>
->>
->>>> An alternative way is to move perf_load_guest_lvtpc() into
->>>> perf_load_guest_context(), call perf_load_guest_context() between the
->>>> disabling perf contexts and enabling perf contexts. Actually it goes back
->>>> our previous implementation.
->>> I think this works as an alternative to this patch, although it still
->>> doesn't guarantee PERF_GLOBAL_CTRL being 0 when LVTPC is switched
->>> AFAICT. I think perf_ctx_disable() may not clear PERF_GLOBAL_CTRL if
->>> there are no core PMU events being scheduled out. Also,
->>> perf_ctx_enable() will re-enable PERF_GLOBAL_CTRL before returning
->>> anyway, so KVM still needs to clear it afterwards. So it doesn't buy
->>> us much compared to this patch, does it?
->> Did I miss something? perf_ctx_disable() would always call
->> x86_pmu_disable() to disable the whole PMU if it's not skipped, it doesn't
->> check if there are active events.
-> for_each_epc() only iterates PMUs in ctx->pmu_ctx_list. If no CPU-wide
-> core PMU event was ever created on this CPU and the vCPU task has no
-> task-bound core events, the core PMU won't be in pmu_ctx_list, so
-> perf_ctx_disable() won't call x86_pmu_disable() even if a previous
-> task-bound event left PERF_GLOBAL_CTRL non-zero, right?
+'context' is confusing here. what about 'link_users" as the real purpose
+is to reject link disconnect when the count is positive?
 
-Ok, I just ignored that core PMU ctx could be added into pmu_ctx_list only
-when core events are created. Thanks.
+then the related helpers can be renamed:
 
+pci_tsm_context_get/put() -> pci_tsm_link_get/put()
 
->
->> From my point of view,  the inside of perf_load_guest_context() may be the
->> best place to call perf_load_guest_lvtpc() to switch the PMI vector,
->> especially considering if we also need to disable PT and BTS PMU before
->> switching the PMI vector.
-> If we disable PT/BTS before switching the PMI vector I imagine we will
-> schedule them out like core PMU events, so it shouldn't matter if we
-> switch the PMI vector within perf_load_guest_context() or after it.
+>=20
+> The caller must prevent removal of the function between get and put, for
+> example by keeping its VFIO device open. No per-call allocation is
+> needed.
 
-Yeah.
+closing the VFIO device doesn't remove the pci device.
 
+not sure what 'per-call allocation' means here.
 
->
->> But as you mentioned, Peter didn't like it. perf_load_guest_context() is
->> perf/core scope function which shared by all architectures, while
->> perf_load_guest_lvtpc() is a x86 specific function. It makes sense that
->> Peter doesn't want they are mixed together.
->>
->>
->>> Additionally, we'd need to restore the arch hook which I think Peter
->>> didn't like in previous implementations:
->>> https://lore.kernel.org/all/20250815113951.GC4067720@noisy.programming.kicks-ass.net/
->>>
->>>> I'm fine with either way.
->>> I think out of all the options I prefer this patch because it's a much
->>> smaller change and is more stable-friendly. I am also fine with moving
->>> perf_load_guest_lvtpc() into perf_load_guest_context() if others are
->>> okay with it.
->> The reason that I don't like current implementation is that the PMU is not
->> fully disabled before switching the PMI vector. Although all host events
->> are scheduled out, it doesn't mean all PMU functionalities are disabled,
->> like the PERF_METRICS. PERF_METRICS has no an extra independent MSR to
->> manage the enabling, which is different with other counters. If
->> PERF_METRICS is not disabled in the GLOBAL_CTRL, a PERF_METRICS overflow
->> PMI could be triggered during the PMI vector switching, it could be unsafe.
-> Can PERF_METRICS PMIs be triggered if fixed counter 3 is disabled?
-> IIUC fixed counter 3 should be disabled when host events are scheduled
-> out in perf_load_guest_context().
-
-Indeed. But PERF_METRICS has much gray areas which are not all described on
-SDM.  Not sure some hidden issues could be triggered. Maybe I worried too
-much. 
-
->
->> As the change log says, we could move the clearing of GLOBAL_CTRL into
->> perf_load_guest_context() and put it before the vector switching, which
->> looks better than current implementation.
-> The changelog suggested moving clearing PERF_GLOBAL_CTRL into
-> perf_load_guest_lvtpc(), which semantically isn't a great spot, but it
-> should work. It would be more intrusive as perf has no vendor callback
-> to just clear PERF_GLOBAL_CTRL, and x86_pmu_disable_all() might be too
-> big of a hammer.
->
-> Moving it into perf_load_guest_context() would be more tricky because
-> it's arch-neutral. I guess if we go back to adding an arch hook in
-> perf_load_guest_context(), then we can move both
-> perf_load_guest_lvtpc() and clearing GLOBAL_CTRL there (with vendor
-> hooks to clear the MSR). That may be more fitting semantically, but
-> would also be a heavier lift.
-
-OK, I'm fine with current fix then, let's see Peter/Sean's idea on this.
-
-Thanks.
-
-
->
->> If we want to ensure the 100% safe, we may also need to disable PT and BTS
->> along with the PMU before the vector switching.
-> As I mentioned above, this should be a separate problem to tackle.
->
-> Thanks for the feedback!
