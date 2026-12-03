@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309770;
-	b=0OwJlAwc2z+udR0rQfMLcPlTZgAlHVmLpqOMR7MV/+7neIJ/AxEJzMDN6mfnZ5fI6TJS
-	 dSMGudp5yYKMpkgmMJYvVCjDCRRf0cW9CVE9CB1mHC3f0hBntXHlyOKUMAe42McroXg5E
-	 6sP1/76EhsUF41kgM8qwgH8wv7mUW7F/xk67+0WElOjVwFk51c3JfpgQNcFnOcSpZFFB8
-	 Lpc2bt9YhzQwEFBjBtDa+B38w+H1Q9BJLs0t3NFiMwlDaDTf7vJ3+sgO/OlRlziUjrc9w
-	 qvnOvsbryp3YJRMPUvEl0Vqm/8hgEN356z3GekiajE+MpJWEv7WdRvEkkeq0T6lBE/w==
+	t=1796310135;
+	b=RWz26s3SEzOW5FzrLBBS91s+zRxTmzCCiqTHDftEPtLM6UPgN//8Y6iz5LO/FGj74mrG
+	 aSluiLWR8QIP6rBRLWuuLEVu/nmxLXx9yBvKFaSqNSS1Oy8S3Dlymf+3qlJulhiUxdTH1
+	 vSzXgTIVyk1Oh6tdMRVTHLsuo4RGbA/g/2jCPTkAWo2W4amiElQSVjZzyp+RdRts3264U
+	 QMxG3t1pfbutHrMZn+x/58YhU9fmjZ6+GeRYBzbbqTb0wgRmzxzrcl/T4+gju0vyENAZM
+	 5GG3/iTkEHfIB1rdN9cU9ljUnM6O7BRkpdn4hMK6Aj+nc4HmpIvYvFS725xO3ZxP40Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309770;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4r4bszyx3l6aMSl/4YaSmc8cy7qgv0wFmPnI0PHP+7c=;
-	b=IdHnJ/57twhFUWE9dc2+ckyqfJKcZoZWQH1hnG9usLMDRlbvqByFvQC1JVaq4RbRLfmA
-	 PgjMRP8udvcsXkKhzEq3J2EhNvdHietbXhixHCASnVA1TDF4d6Wy35L3deae3pp76t68B
-	 jiEMZGapFei6QEkTB8pV2tLNMp7Gnx+Aw0JY1eZ5ZRvUX9hLHC9SOmmg1ziyja702jrR6
-	 Cpn8an3ZD4iH9OB7kE+1BhRa3OJDDg0FO/WnECzJM7XPUsMaJkuyzFsFde+NfZvV/UtSE
-	 TTLmydPWQlrlyvWG4f87ULUebQf+XuyjTR9m15YuVXZZiB9ppE0UqlCSs12JKQsGvtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310135;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Y1vPUUhHdd8h3T9efWf3in9xbht389fucPQBuI1od0k=;
+	b=ynWPlnLCmmMOVWgIU21Uo6RgF1tKlm7jQRkxmsYJetG6iKOVcdAlEDawKo/ep3eJY5dC
+	 gDqC8ozmfar2mzPAc0Fu90zyzezUoXKWK/njU3GfA/Q7e5n7z66XcIvdqsiswNb4hQ/Hc
+	 SzDznw/xfRTQ9DQcqWz2PEQLdwJHRKTbOcj7PKHFL407d59H1T0/Ga655hUl+ef2bnMz6
+	 Kgu6m4SlT7SUqImvrK5LHkK8YrY1v0OugCDv/OAmCkTiAyG59c3+qAQvh0lOaXKKJW/Sb
+	 MqZXJV+yBIQOz2GiHtoZgNzUHdZq5xq3tiWEvtkL+Fyoi3eQ2v9x8WUX/VRDNlO8LpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3TtmfY6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MXKr234R;
+	arc=none smtp.remote-ip=115.124.30.98
+Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25809606A33F
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 14:56:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE64606A336;
+	Thu,  3 Dec 2026 15:02:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BE64606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3TtmfY6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A09B1F000C1;
-	Thu,  3 Dec 2026 14:56:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796309769;
-	bh=4r4bszyx3l6aMSl/4YaSmc8cy7qgv0wFmPnI0PHP+7c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d3TtmfY6bjk3tUnE47QliYm4/vMvWtV1WhIaYsHbuZpnh7Ap2X5p7Pi8s/DcxrGzy
-	 K8QATC7yfSEeeny/0GlTvzMZ7XMhbMVIXAPhwdGINMHnsRHgnYZajzzaHN4BQU1a1g
-	 FwrYdB6yctRYs2eIfTufMoIdGD+lZCxOi0/iB514PfLZKoAuS5zsjd8ACeQXxJE5Li
-	 C/do+2bAk1T6A5nTFM5rpa1jAOZOchzBjsN1Nuoxv8qGMEqssQQox4oWKIp0TXkVMY
-	 pDIHkAN0PqR4jz4K6GNj05rHoi3fla/podzfkO3o4awORHLAYNSX059m2SzSSBPeWk
-	 2JFC1Z4umCi0g==
-Message-ID: <sashiko-outbox-248032@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] vfio/pci: expose ACPI _ROM through a device region
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <147be6bed8795824d27429a8c717e2d1d08ad89f.1796307888.git.mst@redhat.com>
-References: <147be6bed8795824d27429a8c717e2d1d08ad89f.1796307888.git.mst@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:56:08 +0000
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MXKr234R
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796310127; h=Message-ID:Date:MIME-Version:Subject:From:To:Content-Type;
+	bh=Y1vPUUhHdd8h3T9efWf3in9xbht389fucPQBuI1od0k=;
+	b=MXKr234Rp178UTri1GrhcZn6bWw5i58vqDTDvTrIIf0m7QMVMqaapY1EYRRza+Ubgsn0HIgjpcbNcEJLuDapFpIOUk/Dl8rDGhAfWtJYuM68KYHrtU0mtX735rRXYp3gLTnkLZEg4h2/OBwuXQDOGSXcNFaF2hNhewx/kB+4a2s=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XGEYkgy_1796310125;
+Received: from 30.221.134.218(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGEYkgy_1796310125 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 23:02:06 +0800
+Message-ID: <3e4145db-15e7-4165-bfec-28d2dc95563b@linux.alibaba.com>
+Date: Thu, 3 Dec 2026 23:02:04 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,130 +52,143 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 0/3] iommufd: Recommended reservations query and opt-in
+ IOAS reservation
+From: "guanghuifeng@linux.alibaba.com" <guanghuifeng@linux.alibaba.com>
+To: jgg@nvidia.com
+Cc: alex@shazbot.org, iommu@lists.linux.dev, jgg@ziepe.ca, joro@8bytes.org,
+ kevin.tian@intel.com, kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ robin.murphy@arm.com, will@kernel.org
+References: <179502940167.3851267.4719665473088413793.b4-review@b4>
+ <20261119070905.1336240-1-guanghuifeng@linux.alibaba.com>
+In-Reply-To: <20261119070905.1336240-1-guanghuifeng@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] vfio/pci: vfio_pci_register_acpi_rom() assumes short-read EOF
-  on ACPI _ROM
-- [Medium] vfio/pci: vfio_pci_register_acpi_rom() omits
-  GFP_KERNEL_ACCOUNT and trim
---
+Hi Jason
 
-commit adf1c581f5c9628496bf91c04bf27018695d4a66
-Author: Michael S. Tsirkin <mst@redhat.com>
+A gentle reminder on this series. v7, sent on Nov 19, addressed the
+ >= ULONG_MAX bounds check you pointed out in your review of v6.
 
-vfio/pci: expose ACPI _ROM through a device region
+Please let me know if anything else is needed --
+further changes, more information, or a RESEND -- and I'll follow up
+promptly.
 
-This commit adds a new VFIO_REGION_TYPE_ACPI region type with a
-VFIO_REGION_SUBTYPE_ACPI_ROM subtype, snapshots the ACPI _ROM image at
-device open, and exposes it as a read-only VFIO device region.
+Thank you very much for all the review so far.
 
-> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci=
-_rdwr.c
-> index df88480876815..71ddf8f500508 100644
-> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
-> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-> @@ -198,6 +201,118 @@ ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core=
-_device *vdev, bool test_mem,
+Best regards
+Guanghui Feng
 
-[ ... ]
 
-> +void vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev)
-> +{
 
-[ ... ]
 
-> +	for (;;) {
-> +		struct acpi_buffer result =3D { ACPI_ALLOCATE_BUFFER, NULL };
-> +		union acpi_object *obj;
-> +		size_t len;
-> +
-> +		args[0].integer.value =3D size;
-> +		if (ACPI_FAILURE(acpi_evaluate_object_typed(method, NULL, &params,
-> +							    &result, ACPI_TYPE_BUFFER)))
-> +			break;
-> +
-> +		obj =3D result.pointer;
-> +		len =3D obj->buffer.length;
-> +		if (len > SZ_4K || len > VFIO_PCI_ACPI_ROM_MAX - size) {
-> +			ret =3D -EFBIG;
-> +			kfree(obj);
-> +			break;
-> +		}
-> +		if (size + len > capacity) {
-> +			void *new_rom;
-> +
-> +			capacity =3D max_t(size_t, SZ_4K, capacity * 2);
-> +			new_rom =3D kvrealloc(rom, capacity, GFP_KERNEL);
-> +			if (!new_rom) {
-> +				ret =3D -ENOMEM;
-> +				kfree(obj);
-> +				break;
-> +			}
-> +			rom =3D new_rom;
-> +		}
+在 2026/11/19 15:09, Guanghui Feng 写道:
+> This series lets userspace learn which IOVA ranges the kernel
+> recommends avoiding for a device, and optionally feed them back so
+> the IOAS allocator enforces them.
+> 
+> The motivating case is a PCI device behind a PCIe switch: DMA using
+> IOVAs that fall inside the host bridge MMIO windows may be misrouted
+> as peer-to-peer traffic instead of reaching the root complex for IOMMU
+> translation.  The DMA IOVA layer already avoids these windows
+> internally, but passthrough userspace had no way to learn about them.
+> Per commit cd2c9fcf5c66 ("iommu/dma: Move PCI window region reservation back into dma specific path.")
+> this information must not be forced through the IOMMU reserved-region
+> API, so the series is fully opt-in:
+> 
+>    Patch 1 adds iommu_for_each_pci_mmio_window(), a callback-based
+>    iterator in the IOMMU core, and refactors dma-iommu.c to share it.
+> 
+>    Patch 2 adds IOMMU_GET_RECOMMENDED_RESERVATIONS, a per-device query
+>    returning recommended ranges (currently PCI host bridge MMIO
+>    windows) as struct iommu_iova_range entries.  Advisory only.
+> 
+>    Patch 3 adds IOMMU_IOAS_RESERVE_IOVAS, letting userspace send
+>    chosen ranges back in to restrict the IOAS allocator: reserved
+>    ranges disappear from IOMMU_IOAS_IOVA_RANGES and are rejected by
+>    mapping.  Overlapping reservations are permitted, so the same
+>    ranges recommended for several devices behind one host bridge can
+>    each be reserved independently.
+> 
+> Typical flow: bind device -> query recommendations -> reserve chosen
+> ranges -> map.  Userspace that ignores the new ioctls sees no
+> behaviour change.
+> 
+> [1] https://lore.kernel.org/all/20260921115513.GK11599@ziepe.ca/
+> [2] https://lore.kernel.org/all/20261027182947.GI1685504@ziepe.ca/
+> [3] https://lore.kernel.org/all/20261027183418.GJ1685504@ziepe.ca/
+> 
+> v6: https://lore.kernel.org/all/20261028090453.2392991-1-guanghuifeng@linux.alibaba.com/
+> v5: https://lore.kernel.org/all/20261028071906.2325378-1-guanghuifeng@linux.alibaba.com/
+> v4: https://lore.kernel.org/all/20261025133000.205508-1-guanghuifeng@linux.alibaba.com/
+> v3: https://lore.kernel.org/all/20261004162213.3787623-1-guanghuifeng@linux.alibaba.com/
+> v2: https://lore.kernel.org/all/20260921103922.1113752-1-guanghuifeng@linux.alibaba.com/
+> v1: https://lore.kernel.org/all/20260921070234.897736-1-guanghuifeng@linux.alibaba.com/
+> 
+> Changes since v6:
+> - Patch 3: use > ULONG_MAX instead of >= ULONG_MAX for the range
+>    bounds check.  struct iommu_iova_range is an inclusive [start, last]
+>    interval and ULONG_MAX is a valid upper bound (iopt_table_add_domain()
+>    reserves up to ULONG_MAX), so >= wrongly rejected ranges ending at
+>    ULONG_MAX.  Per Jason's review of v6.
+> 
+> Changes since v5:
+> - Patch 3: reject ranges with start or last >= ULONG_MAX with
+>    -EOVERFLOW, matching the existing checks in IOMMU_IOAS_MAP/UNMAP/
+>    COPY; on 32-bit kernels such ranges would be silently truncated
+>    when passed to iopt_reserve_iova(), and a wrapped pair could even
+>    insert an inverted node into the reserved interval tree (reported
+>    by the Sashiko AI review of v5).
+> - Patch 3: drop the iommufd_ucmd_respond() call - all fields of
+>    struct iommu_ioas_reserve_iovas are inputs and the handler never
+>    modifies them, matching iommufd_ioas_allow_iovas() which also
+>    returns directly (reported by the Sashiko AI review of v5).
+> 
+> Changes since v4 (all per Jason's review [2][3]):
+> - Patch 1: drop the single-pointer wrapper struct in dma-iommu.c and
+>    pass the iova_domain directly as callback data.
+> - Patch 1: drop the typedef kdoc and trim the iterator kdoc to the
+>    essential description.
+> - Patch 1: WARN_ON(!bridge) instead of a silent check; inline the
+>    start/end temporaries.
+> - Patch 2: reuse struct iommu_iova_range instead of adding a new
+>    per-window struct.
+> - Patch 2: rename away from PCI-specific naming: the interface is now
+>    IOMMU_GET_RECOMMENDED_RESERVATIONS reporting recommended reserved
+>    regions, with PCI host bridge MMIO windows as the first source.
+> - Patch 3 (new): add IOMMU_IOAS_RESERVE_IOVAS so userspace can send
+>    the ranges back in to create a restriction for the allocator, as
+>    requested in [3].  The NULL-owner cleanup in iopt_destroy_table()
+>    is no longer conditional on CONFIG_IOMMUFD_TEST since production
+>    userspace can now create such reservations.
+> 
+> Changes since v3:
+> - Helper redesigned as a callback iterator shared with dma-iommu.c
+>    (v4 changes).
+> 
+> Changes since v2:
+> - Redesign from forced reservation to opt-in query (v3 changes).
+> 
+> The suggested removal of the now-redundant IOMMU_TEST_OP_ADD_RESERVED
+> selftest op (switching the selftests to IOMMU_IOAS_RESERVE_IOVAS for
+> coverage) will follow as a separate patch.
+> 
+> Guanghui Feng (3):
+>    iommu: Add iommu_for_each_pci_mmio_window() iterator
+>    iommufd: Add IOMMU_GET_RECOMMENDED_RESERVATIONS ioctl
+>    iommufd: Add IOMMU_IOAS_RESERVE_IOVAS ioctl
+> 
+>   drivers/iommu/dma-iommu.c               | 22 +++++---
+>   drivers/iommu/iommu-priv.h              | 17 ++++++
+>   drivers/iommu/iommu.c                   | 37 +++++++++++++
+>   drivers/iommu/iommufd/device.c          | 65 ++++++++++++++++++++++
+>   drivers/iommu/iommufd/io_pagetable.c    |  7 ++-
+>   drivers/iommu/iommufd/ioas.c            | 51 +++++++++++++++++
+>   drivers/iommu/iommufd/iommufd_private.h |  2 +
+>   drivers/iommu/iommufd/main.c            |  7 +++
+>   include/uapi/linux/iommufd.h            | 73 +++++++++++++++++++++++++
+>   9 files changed, 271 insertions(+), 10 deletions(-)
+> 
 
-[Severity: Medium]
-Should this allocation use GFP_KERNEL_ACCOUNT and be trimmed to size once
-probing completes?
-
-The cached ROM buffer can reach 16 MiB and stays pinned for the lifetime
-of the open device.  Using GFP_KERNEL leaves it outside the opening
-process's memcg accounting, unlike other per-open allocations such as
-vfio_pci_core_register_dev_region() and vfio_pci_ioeventfd().
-
-Because capacity doubles and is never shrunk back to size, an image just
-over a power-of-two boundary also keeps nearly twice as much kernel
-memory allocated while the device remains open.
-
-> +		if (len)
-> +			memcpy(rom + size, obj->buffer.pointer, len);
-> +		kfree(obj);
-> +		size +=3D len;
-> +
-> +		if (len < SZ_4K) {
-> +			if (!size)
-> +				return;
-> +
-> +			ret =3D vfio_pci_core_register_dev_region(vdev,
-> +					VFIO_REGION_TYPE_ACPI,
-> +					VFIO_REGION_SUBTYPE_ACPI_ROM,
-> +					&vfio_pci_acpi_rom_ops, size,
-> +					VFIO_REGION_INFO_FLAG_READ, rom);
-> +			if (!ret)
-> +				return;
-> +			break;
-> +		}
-> +	}
-> +
-> +	pci_dbg(vdev->pdev, "ACPI _ROM region unavailable (%d)\n", ret);
-> +	kvfree(rom);
-
-[Severity: High]
-Can this loop discard valid 4 KiB-aligned ROMs by relying on a short read
-to detect EOF?
-
-GPU option ROM images are routinely exact multiples of 4 KiB, so every
-valid chunk returns SZ_4K and the loop probes _ROM at offset =3D=3D rom_siz=
-e.
-ACPI _ROM does not guarantee a short or zero-length buffer past EOF.
-
-On fixed-size DSDT buffers or OperationRegions, that out-of-bounds probe
-can fail with an AML error such as AE_AML_BUFFER_LIMIT or return a
-non-Buffer, breaking straight to kvfree(rom) and discarding the ROM.
-
-Conversely, firmware that returns 4 KiB zero-padded or clamped buffers
-past EOF never hits len < SZ_4K, runs 4096 AML evaluations up to 16 MiB,
-and fails with -EFBIG; if it returns trailing non-ROM bytes before a
-short read, the region size also exceeds the actual image length.
-
-Aborting with -EFBIG when len > SZ_4K also differs from existing in-tree
-ACPI _ROM readers in nouveau and amdgpu, which clamp the length to SZ_4K.
-
-Parsing the PCI Expansion ROM headers to determine the exact image
-length, similar to pci_get_rom_size() or nouveau's shadow_image(), would
-avoid probing blindly past EOF.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/147be6bed8795824d27=
-429a8c717e2d1d08ad89f.1796307888.git.mst@redhat.com?part=3D1
