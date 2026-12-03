@@ -1,78 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796260268;
-	b=BHxHSNjm28U5xyzKwH3kjA4+0eHmbXUiceij+xZQlsX5uALbwST2FihzeoVVHA5N1Dhp
-	 Tr5XIZy+Hdb65dtPksLiNyP3KbieOAmj4n+DvhLQvfByaD3DYpj5Vzo03TSySlWgO4NaL
-	 jxVvVitW/MVWNn6Z/xhsvzWz9Qqx/g0lzmFC8MTGTbH1iR8cP8r1BR5KdL52jlGccU6tC
-	 yqiZmtKgPeoGkAeVwHC0HWMVNz4yGH+0GZ+SaGoCTRWl3yQEAy42pWJLkHIH3hFPkLWsx
-	 pTxg/4s1k4RLPzSkwRxLRIsLstXLYfsRVDSx9kCtWJiW0CARSGZvhmocGogxn5cE2Eg==
+	t=1796261129;
+	b=EY0cwNuG0LnDLqTC4YEdZD6q2tdeJ6F1k8+oARjdtYzvrwMhdYtDE9quYWmhsWOkWib1
+	 iu1aPg/lFTxwsfZAQhYx/iJvVny1YbZwvU6AQ8csvjCVmZZxpRz6nJcIjGKC4nhLWo/Xq
+	 yY3YHWf3ChT384ks3sEFQxNVVhCPGFWKk3klbUAdPNU47d7GpuM+MkMO44gRxRcytc33r
+	 6IiCUjeCP4LsPbhhs2PUy6Oftfz4PbuhxKqfFuCoif7jz/PdkwqncN9ZcuFf5n2A8HBIX
+	 OTSK1kkh9fHFKx2hK+JNq5oc+9eOgHEWngSf8d7tkSTf/CAziXfC2NTVTnlVlhkKPBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796260268;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=O71O3/7kVwrypvhob9HTDM0860zKVLIXWypzNBkj0hw=;
-	b=KdR/EKBE+cGb37NHQNI8eu6DMXGHfgCVBvEZc++9TjkhquZ1SS3yAIe/EmqdqE8OZM2H
-	 vN0Hu76sLK1s9Vn5mDX/3KzLlRmzdAj+d4sqD4B2tnV2oSzetmiX2a8AucXawwLwrNQjZ
-	 nDPeNZ165ikfo7zbAgb5qxSmmorGlv4Zfx/QcMY/k9hHn5ZVLeXcx2WvOMkEzKkSu+ZrV
-	 pnRDTGmMHskSNjJQTAn8QMaYQPMnDzwt7sukhbHqUeI9mB+O5q4Aty5RHRCA5TI04SbIm
-	 3wZRWpQMFj5WjOvo+YroMsnDeArlfFq0Y51sZpjDuzvNFiyl3DxiRxcuoOj4UOvAlYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796261129;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=8b78VdK4Bnuupr/NU8LIyb8kfcj3W3wApevE8xVNPy8=;
+	b=wibDg/KUfov5ZoUtu1LyrMGqR/NrY9nbfacdJceI31kDcmhsKGbAbYdEP3x0VpuMDesi
+	 45ABoosolbF32h02CwUh3p+MS7reeYEzi8JsZ0p81XuK0Q/9g3jrkTKXaDn5co7MTIdTS
+	 lwjtIVbK6qTCiFVI3wc7aWlDvnNcle/8BVYobxq/SmoKrVFXi32Qd1RsrH/KEvOVVf9IH
+	 72/mwSHXkBr3elG76VCK9D6sVbiY1wpdWfr1gk7g4lGWmMcJjoGUJcXcNVElWo3Vyt4AK
+	 OuqyFwIG+lZ65FZh1cP2Xfz3gQHGf2/TFzYCUT9qjln7zlKw81wAMyO/6N4iTDaMRfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="UlZ/bCqh";
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8EA0C606A322;
-	Thu,  3 Dec 2026 01:11:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EA0C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wz319NpZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330F7606A322;
+	Thu,  3 Dec 2026 01:25:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UlZ/bCqh
-Received: from localhost (unknown [4.194.122.162])
-	by linux.microsoft.com (Postfix) with ESMTPSA id CDF3C20B7166;
-	Wed,  2 Dec 2026 17:10:52 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com CDF3C20B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796260265;
-	bh=O71O3/7kVwrypvhob9HTDM0860zKVLIXWypzNBkj0hw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=UlZ/bCqh0b37etmY4ZcXCh6ATiUju1Vzrb43vw8hrZfp6JQP/vf+r8SB9S5NVrevF
-	 fP0I4hM5DRkCYw3iZeeEFInH159xgW9rSQgq4U9mI+w+IuW3SJO7axJd06A5c9mTxT
-	 HW4S2jH2SeEAB9kvlpJkhzDarj+qlgmlJzTpO8b8=
-Date: Wed, 2 Dec 2026 17:10:49 -0800
-From: Jacob Pan <jacob.pan@linux.microsoft.com>
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>, Alexey
- Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>, Catalin
- Marinas <catalin.marinas@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg
- Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>, Jonathan
- Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>, Krishna
- Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>, Nicolin Chen
- <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>, Samuel Ortiz
- <sameo@rivosinc.com>, Shameer Kolothum
- <shameerali.kolothum.thodi@huawei.com>, Steven Price
- <steven.price@arm.com>, Suravee Suthikulpanit
- <suravee.suthikulpanit@amd.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>, Vasant Hegde
- <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
- <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
- <herbert@gondor.apana.org.au>, Jonathan Cameron
- <jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
- kvm@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org,
- linux-tegra@vger.kernel.org, patches@lists.linux.dev,
- jacob.pan@linux.microsoft.com
-Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
- backing with a tag
-Message-ID: <20261202171049.00005214@linux.microsoft.com>
-In-Reply-To: <20261125081121.379481-15-aneesh.kumar@kernel.org>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
-	<20261125081121.379481-15-aneesh.kumar@kernel.org>
-Organization: LSG
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wz319NpZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B834F1F00893;
+	Thu,  3 Dec 2026 01:25:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796261128;
+	bh=8b78VdK4Bnuupr/NU8LIyb8kfcj3W3wApevE8xVNPy8=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=Wz319NpZ94NRxSBZwZ5QYnc+MeKwLUlsumJQvdzgqw3mMllWcga3i5tklYP2ymdB6
+	 e4Tn9Cqt8p8BvEbsyxRwNrIe2GjU6+bpNNEvsqXU4GKdXOd2v/EQ40FP/nfzSZOtfV
+	 Jsn1gbnMah2Z3M2DCQSGpZtQbRsM82gYhaDzCZfeaCxaTbKXZzv7zXx/j183krD0s6
+	 v/DiMrF+sd9N3VHr1IuEzkB3wBtrMmRS6Gmh+lXhY7NmqyqaUYyJJ9WvRZoJNhBnz4
+	 l+y1qUcAZ7BPrXnZ04OXw2WgoKDloiz7e0S1Sl90IW88F56q9VD/gBmlf4VIItE4eb
+	 r6YpFNh9fzYWg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE9BD3808236;
+	Thu,  3 Dec 2026 01:25:28 +0000 (UTC)
+Subject: Re: [GIT PULL] vhost: bugfix
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <20261202195035-mutt-send-email-mst@kernel.org>
+References: <20261202195035-mutt-send-email-mst@kernel.org>
+X-PR-Tracked-List-Id: <kvm.vger.kernel.org>
+X-PR-Tracked-Message-Id: <20261202195035-mutt-send-email-mst@kernel.org>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
+X-PR-Tracked-Commit-Id: 700737df3b825a1b9d0724acfc62b177f1e723df
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+Message-Id: <179626112733.2281765.456190996727071486.pr-tracker-bot@kernel.org>
+Date: Thu, 03 Dec 2026 01:25:27 +0000
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, kvm@vger.kernel.org, virtualization@lists.linux-foundation.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, bioloidgp@gmail.com, eperezma@redhat.com, fadouse@pm.me, jasowangio@gmail.com, minki@morningstarsec.dev, mst@redhat.com, stable@vger.kernel.org
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -81,111 +67,16 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-Hi Aneesh,
+The pull request you sent on Wed, 2 Dec 2026 19:50:35 -0500:
 
-On Wed, 25 Nov 2026 13:41:17 +0530
-"Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org> wrote:
+> https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
 
-> When allocating a vDEVICE or nested HWPT, IOMMUFD checks that the
-> device and its vIOMMU use the same physical IOMMU.
-> 
-> The next patch adds vIOMMUs implemented by a TSM. These store a TSM
-> pointer instead of a physical IOMMU pointer, so the same comparison
-> cannot be used.
-> 
-> Add a backing field to identify vIOMMUs that use a physical IOMMU, and
-> perform the comparison only for those vIOMMUs. All existing vIOMMUs
-> select that value, so their behavior is unchanged.
-> 
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->  drivers/iommu/iommufd/hw_pagetable.c | 10 ++++++----
->  drivers/iommu/iommufd/viommu.c       | 11 +++++++----
->  include/linux/iommufd.h              |  5 +++++
->  3 files changed, 18 insertions(+), 8 deletions(-)
-> 
-> diff --git a/drivers/iommu/iommufd/hw_pagetable.c
-> b/drivers/iommu/iommufd/hw_pagetable.c index
-> ae62db50885c..859eadf05f1d 100644 ---
-> a/drivers/iommu/iommufd/hw_pagetable.c +++
-> b/drivers/iommu/iommufd/hw_pagetable.c @@ -404,10 +404,12 @@ int
-> iommufd_hwpt_alloc(struct iommufd_ucmd *ucmd) struct iommufd_viommu
-> *viommu; 
->  		viommu = container_of(pt_obj, struct iommufd_viommu,
-> obj);
-> -		iommu_dev = iommufd_device_get_iommu_dev(idev);
-> -		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
-> -			rc = -EINVAL;
-> -			goto out_unlock;
-> +		if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU)
-> {
-> +			iommu_dev =
-> iommufd_device_get_iommu_dev(idev);
-> +			if (!iommu_dev || viommu->iommu_dev !=
-> iommu_dev) {
-> +				rc = -EINVAL;
-> +				goto out_unlock;
-> +			}
->  		}
->  		hwpt_nested = iommufd_viommu_alloc_hwpt_nested(
->  			viommu, cmd->flags, &user_data);
-> diff --git a/drivers/iommu/iommufd/viommu.c
-> b/drivers/iommu/iommufd/viommu.c index 472381b96a8e..dab499d24c45
-> 100644 --- a/drivers/iommu/iommufd/viommu.c
-> +++ b/drivers/iommu/iommufd/viommu.c
-> @@ -105,6 +105,7 @@ int iommufd_viommu_alloc_ioctl(struct
-> iommufd_ucmd *ucmd)
->  	 * pluggable IOMMU instance (if exists) is responsible for
-> refcounting
->  	 * on its own.
->  	 */
-> +	viommu->backing = IOMMUFD_VIOMMU_BACKING_IOMMU;
->  	viommu->iommu_dev = iommu_dev;
->  
->  	rc = ops->viommu_init(viommu, idev->dev,
-> @@ -218,10 +219,12 @@ int iommufd_vdevice_alloc_ioctl(struct
-> iommufd_ucmd *ucmd) goto out_put_idev;
->  	}
->  
-> -	iommu_dev = iommufd_device_get_iommu_dev(idev);
-> -	if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
-> -		rc = -EINVAL;
-> -		goto out_put_idev;
-> +	if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU) {
-> +		iommu_dev = iommufd_device_get_iommu_dev(idev);
-> +		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
-> +			rc = -EINVAL;
-> +			goto out_put_idev;
-> +		}
->  	}
->  
->  	mutex_lock(&idev->igroup->lock);
-> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
-> index 5f5c67b24134..192d46b8ccfd 100644
-> --- a/include/linux/iommufd.h
-> +++ b/include/linux/iommufd.h
-> @@ -98,9 +98,14 @@ void iommufd_access_detach(struct iommufd_access
-> *access); 
->  void iommufd_ctx_get(struct iommufd_ctx *ictx);
->  
-> +enum iommufd_viommu_backing {
-> +	IOMMUFD_VIOMMU_BACKING_IOMMU,
-> +};
-> +
->  struct iommufd_viommu {
->  	struct iommufd_object obj;
->  	struct iommufd_ctx *ictx;
-> +	enum iommufd_viommu_backing backing;
->  	struct iommu_device *iommu_dev;
->  	struct iommufd_hwpt_paging *hwpt;
->  	struct file *kvm_file;
-Reviewed-by: Jacob Pan <jacob.pan@linux.microsoft.com>
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
-FYI, for MSHV/hypervisor external attachment viommu usage, I am
-considering a hypervisor-managed backing which does not require
-viommu->iommu_dev.
+Thank you!
 
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
