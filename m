@@ -1,71 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301925;
-	b=udyU4+luvMv2thsEys/ZTxVgmI+CAqYyA4IVNKzoOKvbYgP4yHU95a3yGv1z+Zzo7b5/
-	 RTk9NUD9q4fwEdLjh45SeA+IKwt77kiEL9rr8COPSI8nC87MlX26uSb9L9mTsFTvORyyY
-	 bPMpbShNE9mKvBvfAv1VZVMZhWAq1Kxr6Ou1DWXPIRXp+oTIQNm4/wwerAFLHIp3CyKVn
-	 rE4nBtmFC4AWJdeQb09byv3aPZrSccTB9oMfo/fPPGc5SakKCf8MAVRcfRbPHFnJgaRQI
-	 +vW5ysuO3APaf7faIaYlPYG1mYtvnuszbfYAHFR0riHiO5tETFQKoLAdydy6CQqcGsA==
+	t=1796303216;
+	b=z1L9r+GP7lWIzskO+TRbSPlh7cPnoVI3dr+jFN9rDtaHlGj60ZY3YtkV2o2gdOiVlyAh
+	 dIfnPh7WP2H/xNP1Vg+n8CTTDyJBh9uAKHylQ3iJPznV3hdKpYa0VpLDIVzVXE9oPBUaI
+	 or2c9CEfDP3mpxlqk3iR0soyR/kgqbL8P0+CkWFLKS4fh71I8b1Y3sC2SAu0hGIo5nZSL
+	 h+OLNJYIbITvAR/xSpZRcewbDbsTlHI8UWG27dSpm4VJ6yoTZtZeeSeJkJPpSU8xJaaf7
+	 qbcE5GF/xRF3/R3HZbfxTxePqoy6SFLwo6pNIdwhukMeqm3GuInAqb7Qyzxyg6xWWIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301925;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pKk1XVgmk9vIW0iTsEm53dtzUw8709IuvTBFyyMPX8U=;
-	b=2hjei8o5pKBOGiu704hcYlJPduntk/YmeOOswxvhu2i7p8fRNnDODGkiZeQ+j9RD3naA
-	 6O3R3EetK53ZsuQs2X9v00qV4M4Aej9K55E/ehz8dx57L0Ypf4OWh4vGTAG5mAQvr0pZ5
-	 G+3Q7S2Hz5ISNao79DPaCMVhCzlk3kIYTw3+Ou9CkwAXsoFvNHE8aYX9tOX4HD3ec+lAf
-	 nh0OUbXn+Dnwv2QQ2yNjk7AXPdtiNfxezy/gKBXAX2mx3Cj6vkK7Qe/8Sx8DmWVM4w293
-	 tgLXujum2jFg2L9BiXoUnPcRKQoVJ+PU8yPG1R0Mb3ojmn6qkVLb7BBE7UNh9qE3U7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303216;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=SZlCXqeNGWTfrAK8hXmJO8teqLNglhwE7R8tktu7Y+A=;
+	b=o1piNAyQMYK8ipJsB03K94aJ5XqRy/YNu0nWQ2cfm3DLVak8RZ0BDQ4aHra6j3lRGal8
+	 LzN5Bwdz+8Ku+YryF1Zu9WRKKD62RRIMuvmItZjQZUqkDMwIdX/n7QSfprEbV88SCjnBz
+	 i8oXhzwhumo/EUk11bF+HEkDmtlNl/J1E2sUSe7OLIEwrCXUFq9fpCCJ92bkk5PYOouMs
+	 m/rcdLjy0ntp5JsGkkxQeo9TgNKxBFFLQPsAF54RESjrYZgb51kqO2UcFbDmYWdRWqvWD
+	 1vRnEPmBCd6nVxLLhQWGb85nxWgKb2CvNlP0YuW4kNpHgTqgGJpxFjWKhTZFxrJ00Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fvggTUFO;
-	arc=none smtp.remote-ip=91.218.175.39
-Received: from mta0.migadu.com (out-39.mta0.migadu.com [91.218.175.39])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DjVBsy7C;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D32F606A322
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 12:45:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D32F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E4BE606A32C;
+	Thu,  3 Dec 2026 13:06:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E4BE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fvggTUFO
-X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=B+cPR/2sVbD37kbRk83OR1MXOX5BdhhaSzQ5eN041lI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796301921; v=1; x=1796906721;
- b=fvggTUFOcvJfHRxKlv+T1zreu+wd7YU0QtNy1TCm2p/TnDklbrCkY/3a9g1R6yiArS810oWw
- YxJMMF73F7Pxm81OFs77pq/JWFO/UwmUsHikXROfIkz9nrz3iBWGMtZWwxIVHPZWiFWOcb3SxJd
- mEwQ6E2lLNBOLRJa2vDDbW1Q=
-X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0a6a2adc80783ff9;
-	Thu, 03 Dec 2026 12:45:20 +0000
-X-Mizu-Trace-ID: 0a6a2adc80783ff9
-X-Migadu-Flow: FLOW_OUT
-From: Tao Cui <cui.tao@linux.dev>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Stefano Garzarella <sgarzare@redhat.com>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	Mike Christie <michael.christie@oracle.com>,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-mm@kvack.org,
-	cuitao@kylinos.cn,
-	cui.tao@linux.dev
-Subject: [PATCH v4] vhost: account the per-device kernel allocations to memcg
-Date: Thu,  3 Dec 2026 20:45:04 +0800
-Message-ID: <20261203124505.2613641-1-cui.tao@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261203120106.2607381-1-cui.tao@linux.dev>
-References: <20261203120106.2607381-1-cui.tao@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DjVBsy7C
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYviT3132126;
+	Thu, 3 Dec 2026 13:06:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=SZlCXq
+	eNGWTfrAK8hXmJO8teqLNglhwE7R8tktu7Y+A=; b=DjVBsy7CnT++cFMNVS3tm6
+	DwhmT2vosTmyaGNQjeqIeAe5s4xzbWfMq8weFpONsExFAg6PvzUx70rFz44lFrvi
+	LamtkUlGHLSvwZPxby7krI1KpNqWkR8sFaeB1jkcBtZWnrih/iQdPN8VnapdGtef
+	Ix9beEKgKAoXG9KUwDUdLl1IzBlnV87NCjDr8NammsP5vLhyBbebyyT0GiU5hJ6R
+	63ZZ0H7j8WNZqGEMVr3m9aFW+n954wwRf/b4SPl+buyuXQ6wVdEYs3Zx2ZdqZekh
+	ABNDjhJ3qlNzIcPRPgTTea/3Cx2G2W7KV+jzdbK/qlFFK2MoIjUx3SVjoPmmtsBw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jan7uvyqe-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 13:06:50 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJKJj289311;
+	Thu, 3 Dec 2026 13:06:50 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1gux5-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 13:06:50 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3D6kmD56295914
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 13:06:46 GMT
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4D2832004B;
+	Thu,  3 Dec 2026 13:06:46 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 22D7F20040;
+	Thu,  3 Dec 2026 13:06:46 +0000 (GMT)
+Received: from osiris (unknown [9.68.29.29])
+	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Thu,  3 Dec 2026 13:06:46 +0000 (GMT)
+Date: Thu, 3 Dec 2026 14:06:44 +0100
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-s390@vger.kernel.org,
+        Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>
+Subject: Re: [PATCH v4 10/25] KVM: arm64: Share system register code with s390
+Message-ID: <20261203130644.97472-A-seiden@linux.ibm.com>
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+ <20261127-sysreg-v4-10-a6318d18aab5@linux.ibm.com>
+ <sashiko-outbox-237571@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -75,315 +96,91 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-237571@kernel.org>
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=Vvy2kO2n c=1 sm=1 tr=0 ts=6b11696b cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=c92rfblmAAAA:8 a=VnNF1IyMAAAA:8 a=eeWqwkmxeoLAeJay37IA:9 a=3ZKOabzyN94A:10
+ a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-GUID: K2gRX-WFqfYum8EvwOvm5JgG2TwMJlwE
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1MiBTYWx0ZWRfX5j2AaNM88cL5
+ 2YYyzCIqAloyZGWkcD6kPdZ0OGYfwVY4YW9i4SLHNd3O0yQEHnC87wVfEnkoiIWvsLqcVC28PxS
+ cywJ39cpXFwt6Ac8ZKD7MubqQWUBYMg=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1MiBTYWx0ZWRfX4yJtIdMAdf+o
+ 535QlSQRD+ZZWYH1qA2wZSrVYswyTmDYhsQnajeO6721jsNSvz5QO7TfKk3EtSBVbsTsqYZg8HB
+ lOs/5GdGmBdUYgGKFHL65RKi8ggvswZwg1t+mpfAhgL5cGVTDPL4dYB8PiK//tclJydY0FqyC1v
+ ysI+S70CQJ9wMrgzQWdTLCI/fagiLp+nuGj8giLgwvmnTZuMkn8AOrrjjzXC3FGiVkNPuJc1fez
+ ymgzg2nKC0TL97Dnt5zV+pS5UgaTFoxRkwl8tpCWnMUVzvkfCL88/4SHGqgbpV8UCvZ6jBrfrjn
+ S8/WyRFYvd7ZMOiLwkv3YyG4Aj4N++WXShsiTajKvyDRH/nQshdOT1BeCmZjaxZOwhdveda0hLr
+ CHkCnV9HaFumHVGjqVu11UghZuBD/S97cSONlpdHoxdqazc3cjvP9cGsT9jdt0PMWj+RcsvR6Wn
+ DHvuii2YPK4FIu6EvEA==
+X-Proofpoint-ORIG-GUID: K2gRX-WFqfYum8EvwOvm5JgG2TwMJlwE
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 adultscore=0 priorityscore=1501 spamscore=0 impostorscore=0
+ phishscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030052
 
-From: Tao Cui <cuitao@kylinos.cn>
+On Fri, Nov 27, 2026 at 02:36:02PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] KVM: arm64: piecemeal sys_regs.c sharing and mixed PAuth/SVE
+>   changes
+> --
+> 
+> commit 674857ecf2e2398c1a40ecd629858a2ef61bc1be
+> Author: Steffen Eiden <seiden@linux.ibm.com>
+> 
+> KVM: arm64: Share system register code with s390
+> 
+> This commit wraps selected system register helpers, pointer authentication
+> checks, and SVE register definitions in ARM64_S390_COMMON guards so they
+> can be compiled into the s390 KVM implementation for arm64 guests.
+> 
 
-Everything except the worker struct is allocated with plain GFP:
-the per-vq iovec and log arrays at VHOST_SET_OWNER, the memory table
-at VHOST_SET_MEM_TABLE whose size follows the user supplied region
-count, the pending message nodes, the vhost_net/vhost_vsock device
-structs with their fallback to vmalloc, the vhost-scsi device struct
-and its vq arrays at open, the per-vq tag bitmap and command pools
-sized by max_cmds and inline_sg_cnt, the target array at
-VHOST_SCSI_SET_ENDPOINT, the vhost-vdpa device struct and vq array,
-the per-asid allocations, the mapping file, and the GET_CONFIG buffer
-sized by config.len.  The worker has been accounted since the
-vhost_task conversion.
+...
 
-A container that can open /dev/vhost-net, /dev/vhost-vsock,
-/dev/vhost-scsi or /dev/vhost-vdpa, which device plugins hand out
-with passthrough, holds roughly 150KB of resident kernel memory per
-device after SET_OWNER, and a vhost-scsi device holds a few hundred
-KB more once its per-vq command pools are built.  Charge the rest the
-same way the worker already is.  Per-command allocations in the
-request path, the per-entry IOTLB map nodes, and vhost_iotlb_alloc(),
-which drivers/vdpa also calls, stay uncharged.
+> 
+> [Severity: Medium]
+> As reported by Marc Zyngier on v2 [1], why does this patch slice
+> arch/arm64/kvm/sys_regs.c into nine scattered ARM64_S390_COMMON blocks
+> instead of sharing the file and sys_reg_descs as a whole through state
+> access indirection?
+>
 
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
-Acked-by: Bobby Eshleman <bobbyeshleman@meta.com>
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
----
-Changes in v4:
-- rebased on vhost.git
+Sharing the table is not possible at this point in time. s390 does not
+have all the required infrastructure available. But we will be able to
+share this in the future. 
 
-Changes in v3:
-- extend the accounting to the vhost-scsi and vhost-vdpa backends,
-  whose allocations follow the same per-device pattern, per Stefano's
-  review on v2
-- rebased on next-20261202; the net/vsock/vhost.c hunks are identical
-  to v2, carrying Michael's and Bobby's acks from the earlier versions
-Link to v2: https://lore.kernel.org/r/20261120054517.526275-1-cui.tao@linux.dev
 
-Changes in v2:
-- rebased on next-20261118, where the vq->nheads allocation now uses
-  kmalloc_objs(); the flag addition follows the new form.  No
-  functional change.  Carries Michael's Acked-by from v1.
-Link to v1: https://lore.kernel.org/r/20261106131829.3228926-4-cui.tao@linux.dev
----
- drivers/vhost/net.c   | 14 ++++++++------
- drivers/vhost/scsi.c  | 23 +++++++++++++----------
- drivers/vhost/vdpa.c  | 14 ++++++++------
- drivers/vhost/vhost.c | 16 ++++++++++------
- drivers/vhost/vsock.c |  5 +++--
- 5 files changed, 42 insertions(+), 30 deletions(-)
+> Leaving sys_reg_descs, kvm_reset_sys_regs(), kvm_handle_sys_reg(),
+> arm64_check_features(), and finalize_sys_regs() outside the shared sections
+> causes commit "KVM: s390: arm64: Implement arm system register managing
+> infrastructure" to duplicate the architectural system register table and
+> core handling logic in arch/s390/kvm/arm64/sys_regs.c.
+>
 
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 4b325e771645..79e3cb641891 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -249,7 +249,7 @@ vhost_net_ubuf_alloc(struct vhost_virtqueue *vq, bool zcopy)
- 	/* No zero copy backend? Nothing to count. */
- 	if (!zcopy)
- 		return NULL;
--	ubufs = kmalloc_obj(*ubufs);
-+	ubufs = kmalloc_obj(*ubufs, GFP_KERNEL_ACCOUNT);
- 	if (!ubufs)
- 		return ERR_PTR(-ENOMEM);
- 	atomic_set(&ubufs->refcount, 1);
-@@ -302,7 +302,8 @@ static int vhost_net_set_ubuf_info(struct vhost_net *n)
- 		if (!zcopy)
- 			continue;
- 		n->vqs[i].ubuf_info =
--			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV);
-+			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV,
-+				     GFP_KERNEL_ACCOUNT);
- 		if  (!n->vqs[i].ubuf_info)
- 			goto err;
- 	}
-@@ -1344,17 +1345,18 @@ static int vhost_net_open(struct inode *inode, struct file *f)
- 	struct xdp_buff *xdp;
- 	int i;
- 
--	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
-+	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
-+			 __GFP_ACCOUNT);
- 	if (!n)
- 		return -ENOMEM;
--	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX);
-+	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX, GFP_KERNEL_ACCOUNT);
- 	if (!vqs) {
- 		kvfree(n);
- 		return -ENOMEM;
- 	}
- 
- 	queue = kmalloc_array(VHOST_NET_BATCH, sizeof(void *),
--			      GFP_KERNEL);
-+			      GFP_KERNEL_ACCOUNT);
- 	if (!queue) {
- 		kfree(vqs);
- 		kvfree(n);
-@@ -1362,7 +1364,7 @@ static int vhost_net_open(struct inode *inode, struct file *f)
- 	}
- 	n->vqs[VHOST_NET_VQ_RX].rxq.queue = queue;
- 
--	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH);
-+	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH, GFP_KERNEL_ACCOUNT);
- 	if (!xdp) {
- 		kfree(vqs);
- 		kvfree(n);
-diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
-index 8beeff06a7a7..ca1bbb95f4a5 100644
---- a/drivers/vhost/scsi.c
-+++ b/drivers/vhost/scsi.c
-@@ -2020,18 +2020,19 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_virtqueue *vq, int max_cmds)
- 	if (svq->scsi_cmds)
- 		return 0;
- 
--	if (sbitmap_init_node(&svq->scsi_tags, max_cmds, -1, GFP_KERNEL,
-+	if (sbitmap_init_node(&svq->scsi_tags, max_cmds, -1, GFP_KERNEL_ACCOUNT,
- 			      NUMA_NO_NODE, false, true))
- 		return -ENOMEM;
- 	svq->max_cmds = max_cmds;
- 
--	svq->scsi_cmds = kzalloc_objs(*tv_cmd, max_cmds);
-+	svq->scsi_cmds = kzalloc_objs(*tv_cmd, max_cmds, GFP_KERNEL_ACCOUNT);
- 	if (!svq->scsi_cmds) {
- 		sbitmap_free(&svq->scsi_tags);
- 		return -ENOMEM;
- 	}
- 
--	svq->upages = kzalloc_objs(struct page *, VHOST_SCSI_PREALLOC_UPAGES);
-+	svq->upages = kzalloc_objs(struct page *, VHOST_SCSI_PREALLOC_UPAGES,
-+				   GFP_KERNEL_ACCOUNT);
- 	if (!svq->upages)
- 		goto out;
- 
-@@ -2040,7 +2041,8 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_virtqueue *vq, int max_cmds)
- 
- 		if (vs->inline_sg_cnt) {
- 			tv_cmd->sgl = kzalloc_objs(struct scatterlist,
--						   vs->inline_sg_cnt);
-+						   vs->inline_sg_cnt,
-+						   GFP_KERNEL_ACCOUNT);
- 			if (!tv_cmd->sgl) {
- 				pr_err("Unable to allocate tv_cmd->sgl\n");
- 				goto out;
-@@ -2050,7 +2052,8 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_virtqueue *vq, int max_cmds)
- 		if (vhost_has_feature(vq, VIRTIO_SCSI_F_T10_PI) &&
- 		    vs->inline_sg_cnt) {
- 			tv_cmd->prot_sgl = kzalloc_objs(struct scatterlist,
--							vs->inline_sg_cnt);
-+							vs->inline_sg_cnt,
-+							GFP_KERNEL_ACCOUNT);
- 			if (!tv_cmd->prot_sgl) {
- 				pr_err("Unable to allocate tv_cmd->prot_sgl\n");
- 				goto out;
-@@ -2101,7 +2104,7 @@ vhost_scsi_set_endpoint(struct vhost_scsi *vs,
- 	}
- 
- 	len = sizeof(vs_tpg[0]) * VHOST_SCSI_MAX_TARGET;
--	vs_tpg = kzalloc(len, GFP_KERNEL);
-+	vs_tpg = kzalloc(len, GFP_KERNEL_ACCOUNT);
- 	if (!vs_tpg) {
- 		ret = -ENOMEM;
- 		goto out;
-@@ -2380,7 +2383,7 @@ static int vhost_scsi_open(struct inode *inode, struct file *f)
- 	struct vhost_virtqueue **vqs;
- 	int r = -ENOMEM, i, nvqs;
- 
--	vs = kvzalloc_obj(*vs);
-+	vs = kvzalloc_obj(*vs, GFP_KERNEL_ACCOUNT);
- 	if (!vs)
- 		goto err_vs;
- 	vs->inline_sg_cnt = vhost_scsi_inline_sg_cnt;
-@@ -2389,15 +2392,15 @@ static int vhost_scsi_open(struct inode *inode, struct file *f)
- 	nvqs += VHOST_SCSI_VQ_IO;
- 
- 	vs->old_inflight = kmalloc_objs(*vs->old_inflight, nvqs,
--					GFP_KERNEL | __GFP_ZERO);
-+					GFP_KERNEL_ACCOUNT | __GFP_ZERO);
- 	if (!vs->old_inflight)
- 		goto err_inflight;
- 
--	vs->vqs = kvzalloc_objs(*vs->vqs, nvqs);
-+	vs->vqs = kvzalloc_objs(*vs->vqs, nvqs, GFP_KERNEL_ACCOUNT);
- 	if (!vs->vqs)
- 		goto err_vqs;
- 
--	vqs = kmalloc_objs(*vqs, nvqs);
-+	vqs = kmalloc_objs(*vqs, nvqs, GFP_KERNEL_ACCOUNT);
- 	if (!vqs)
- 		goto err_local_vqs;
- 
-diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-index ac67e7eef7b1..9f2f98f8374f 100644
---- a/drivers/vhost/vdpa.c
-+++ b/drivers/vhost/vdpa.c
-@@ -120,7 +120,7 @@ static struct vhost_vdpa_as *vhost_vdpa_alloc_as(struct vhost_vdpa *v, u32 asid)
- 	if (max_iotlb_entries <= 0)
- 		return NULL;
- 
--	as = kmalloc_obj(*as);
-+	as = kmalloc_obj(*as, GFP_KERNEL_ACCOUNT);
- 	if (!as)
- 		return NULL;
- 
-@@ -385,7 +385,7 @@ static long vhost_vdpa_get_config(struct vhost_vdpa *v,
- 		return -EFAULT;
- 	if (vhost_vdpa_config_validate(v, &config))
- 		return -EINVAL;
--	buf = kvzalloc(config.len, GFP_KERNEL);
-+	buf = kvzalloc(config.len, GFP_KERNEL_ACCOUNT);
- 	if (!buf)
- 		return -ENOMEM;
- 
-@@ -1162,7 +1162,7 @@ static int vhost_vdpa_va_map(struct vhost_vdpa *v,
- 			!(vma->vm_flags & (VM_IO | VM_PFNMAP))))
- 			goto next;
- 
--		map_file = kzalloc_obj(*map_file);
-+		map_file = kzalloc_obj(*map_file, GFP_KERNEL_ACCOUNT);
- 		if (!map_file) {
- 			ret = -ENOMEM;
- 			break;
-@@ -1524,7 +1524,7 @@ static int vhost_vdpa_open(struct inode *inode, struct file *filep)
- 	if (r)
- 		goto err;
- 
--	vqs = kmalloc_objs(*vqs, nvqs);
-+	vqs = kmalloc_objs(*vqs, nvqs, GFP_KERNEL_ACCOUNT);
- 	if (!vqs) {
- 		r = -ENOMEM;
- 		goto err;
-@@ -1691,7 +1691,8 @@ static int vhost_vdpa_probe(struct vdpa_device *vdpa)
- 	    (vdpa->ngroups > 1 || vdpa->nas > 1))
- 		return -EOPNOTSUPP;
- 
--	v = kzalloc_obj(*v, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
-+	v = kzalloc_obj(*v, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
-+			__GFP_ACCOUNT);
- 	if (!v)
- 		return -ENOMEM;
- 
-@@ -1713,7 +1714,8 @@ static int vhost_vdpa_probe(struct vdpa_device *vdpa)
- 	v->dev.release = vhost_vdpa_release_dev;
- 	v->dev.parent = &vdpa->dev;
- 	v->dev.devt = MKDEV(MAJOR(vhost_vdpa_major), minor);
--	v->vqs = kmalloc_objs(struct vhost_virtqueue, v->nvqs);
-+	v->vqs = kmalloc_objs(struct vhost_virtqueue, v->nvqs,
-+			      GFP_KERNEL_ACCOUNT);
- 	if (!v->vqs) {
- 		r = -ENOMEM;
- 		goto err;
-diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index a00151932e4e..662db163d4a9 100644
---- a/drivers/vhost/vhost.c
-+++ b/drivers/vhost/vhost.c
-@@ -526,11 +526,14 @@ static long vhost_dev_alloc_iovecs(struct vhost_dev *dev)
- 
- 	for (i = 0; i < dev->nvqs; ++i) {
- 		vq = dev->vqs[i];
--		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV);
--		vq->log = kmalloc_objs(*vq->log, dev->iov_limit);
--		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit);
-+		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV,
-+					    GFP_KERNEL_ACCOUNT);
-+		vq->log = kmalloc_objs(*vq->log, dev->iov_limit,
-+				       GFP_KERNEL_ACCOUNT);
-+		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit,
-+					 GFP_KERNEL_ACCOUNT);
- 		vq->nheads = kmalloc_array(dev->iov_limit, sizeof(*vq->nheads),
--					   GFP_KERNEL);
-+					   GFP_KERNEL_ACCOUNT);
- 		if (!vq->indirect || !vq->log || !vq->heads || !vq->nheads)
- 			goto err_nomem;
- 	}
-@@ -2053,7 +2056,8 @@ static long vhost_set_memory(struct vhost_dev *d, struct vhost_memory __user *m)
- 		return -E2BIG;
- 	if (max_iotlb_entries <= 0)
- 		return -EINVAL;
--	newmem = kvzalloc_flex(*newmem, regions, mem.nregions);
-+	newmem = kvzalloc_flex(*newmem, regions, mem.nregions,
-+			       GFP_KERNEL_ACCOUNT);
- 	if (!newmem)
- 		return -ENOMEM;
- 
-@@ -3424,7 +3428,7 @@ EXPORT_SYMBOL_GPL(vhost_disable_notify);
- struct vhost_msg_node *vhost_new_msg(struct vhost_virtqueue *vq, int type)
- {
- 	/* Make sure all padding within the structure is initialized. */
--	struct vhost_msg_node *node = kzalloc_obj(*node);
-+	struct vhost_msg_node *node = kzalloc_obj(*node, GFP_KERNEL_ACCOUNT);
- 	if (!node)
- 		return NULL;
- 
-diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-index 0cb87971d749..600daeb05e7b 100644
---- a/drivers/vhost/vsock.c
-+++ b/drivers/vhost/vsock.c
-@@ -721,11 +721,12 @@ static int vhost_vsock_dev_open(struct inode *inode, struct file *file)
- 	/* This struct is large and allocation could fail, fall back to vmalloc
- 	 * if there is no other way.
- 	 */
--	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
-+	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
-+			     __GFP_ACCOUNT);
- 	if (!vsock)
- 		return -ENOMEM;
- 
--	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs));
-+	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs), GFP_KERNEL_ACCOUNT);
- 	if (!vqs) {
- 		ret = -ENOMEM;
- 		goto out;
+Some of this core handling logic needs to refer to s390 logic or we do
+not have the proper infrastructure in place.
+
+> In addition, bundling kvm_has_full_ptr_auth() in arch/arm64/kvm/arm.c and
+> SVE helpers in arch/arm64/kvm/guest.c into this commit mixes unrelated
+> pointer authentication and SVE changes (including moving ARM64_S390_COMMON
+> markers added earlier in commit "KVM: arm64: Share arm64 code with s390")
+> with system register sharing.
+
+This would add more sharing commit churn than required.
+
+> 
+> [1] https://lore.kernel.org/r/87o6ehmkzz.wl-maz@kernel.org
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com?part=10
