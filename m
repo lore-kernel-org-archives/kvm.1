@@ -1,121 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796273828;
-	b=bjXyLL0Udnhll/YU5Ox+9PvGH2r2hQxs2pcfpaATDm13BGy9HwYgI8pPLWzFPVMdsNnl
-	 qQrVzEiQLrMsISxqEz26rmJEdzprzNKGN89l2z1iuzJ3jb2VesUyz52AmEAThIVNtpmEX
-	 76KAwyeQTk/IPVUehDS0YG1Uw+rmFgXw40mE6prit+D6kBFUxfzH+AShDnyqd/7FWsKbS
-	 BBtGKreaLOW6tfNZGuQTxGHTELCJBfdmo6sT4JtGLXRUFIxaQ3FYzpXfAVhsgIJA2IRfr
-	 kyXm2Bv6kSTcSMZkTtRUTQJv1JAwrjXeUaGDaIav5QMqPoLktSvdsIY27Werd5rXegQ==
+	t=1796273835;
+	b=DyPATqMqMyiLrJ3qys1gwXC4/31YVGIIqIyf2P8oGL/Did7dTWn6ee98ki0qWfjepxU+
+	 XD740a02tIZHeIlNHWcP5aAn/r59mjpgnAbDarcxjFCrMMsbX0fGsXa1r2q94zDMX7JMc
+	 LBFWVoGIcszImy97puZdHjhDvIOzmyg86mfNzZu2peExUSttcvfYkUIVdQbPkFlgrjRcD
+	 QU3nU7jkIGo4FzwN0PCFTfGIncbUE76HH/0FYc47gG9DQNO3qhOy3D1L6JcJX9P06VJw9
+	 Rpmxgf6GCTGtXcpCVbfD2TLwSHFU8s/fdbX2CKv9Lvs3HpCEFYETj6FLjXU68930epw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796273828;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/ee0NbN0CyR8s8W4Z+2KW7K1YLcNWn1Su+XCsumkDJ0=;
-	b=y1J2sHJYcJpWe4geN2mfj0EucYHn6TWclYJLHz4vO6TJRb5kKeyswrT0IdnjwdoxSamB
-	 4mNwSUsn3tm58C+VrDqU0t/g0B7gRTPWxrATmiftUEAnWDoI0ZPPoQ95FmCZLACfmzE80
-	 GP4aR6f1Bn+ZDpIIMoLpmm6VNe8ik/o5Xi7JCoO7BK3MYr9UZV1F6N/gSPYBSkaU/RnDL
-	 M3UmagOOY++FEAjogQrnhQJ20j1WmZX4NwhHnSegaE6E9Dvh9jmSe3BO1hCU4DlULlE7Z
-	 2Ihmi95D0EFJj8wGI7JPAWAWRXaV01BlLNWlcJa+nnu2SyWYsNk9l3F1f5P+f2HvveQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796273835;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=pSs9AjqN7jP+RG/2D2s8sfE64bURdsZp/Yz1Yc/FWzA=;
+	b=drM2/AEAQF9L6RB/j+pCHbvp3pmVPU0zW3zHobyN83ailM1xK5Cx6zjlgO3bIThI18Oc
+	 xFhH3gFq9bzkACyCEGx0E/+PMDHi2bmTyoUIHuMFVhKHrkg2UOmKoK86BB13ahqBg86B8
+	 H7YfBNgfRApflZquK+NwGYzorojCfh+YmmiZuKFRKqhhK0t0Vbta17MS1Mj7gjJyCbUTn
+	 /UfFnF10FQFLsrAIvCzWZp7PFi1jiQ2PaQXocsPT9a8HhQGH9f3zt9Peal0AYMknyAp8E
+	 J3VAKtD0zFtjJL6nI6wXM3yMbXcbEH7fk9dkLUMwQExnY5myvM2J5/MhXlBIALlzLyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=gX3QO62V;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=GTYtkF7K;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=CJeBtLZK;
+	arc=none smtp.remote-ip=113.46.200.216
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00623606A336
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 04:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00623606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B19606A322;
+	Thu,  3 Dec 2026 04:57:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B19606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=gX3QO62V;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=GTYtkF7K
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 16153140012D
-	for <kvm@vger.kernel.org>; Wed,  2 Dec 2026 23:57:06 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Wed, 02 Dec 2026 23:57:06 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796273826;
-	 x=1796360226; bh=/ee0NbN0CyR8s8W4Z+2KW7K1YLcNWn1Su+XCsumkDJ0=; b=
-	gX3QO62Ve0SCZ1EfVm42HH1ib/vSNuw32MPDnEVjFk6eH+yvlYk6gw8lcNNI2v3R
-	9JrMDhaSknRzPeX07a/j3RKGuvmDlACS07sEfQCjlRc1XBzvR9DZq3ckRAxNq705
-	lDtv80D4a3HDJsXSgk0LSYHu25F+8Fp1w1RYD8JuIhCbyFcYgeN4BhZ9THDwyhMm
-	3uDUQ85UWIBx0VOu7PmfEXBYYDVU7FoPhOKySUPTlZSb6WL2vrVKqHJGZMVD7p4K
-	UV4X+DkZdqPbHG1ViLdSS+DnkTfYCd3SfGQ+fch6mBKshZWI+80YJUS8wFMji6Qa
-	mRj7RVnxvKnqPifqd8BTSQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796273826; x=
-	1796360226; bh=/ee0NbN0CyR8s8W4Z+2KW7K1YLcNWn1Su+XCsumkDJ0=; b=G
-	TYtkF7KghTBfiiPDzAzfFuMvm+drcQzGh/YLzkzOX77P/fphWfi8NgQftQAnm572
-	AsDvsUFYkHSFIK26lUkI76QpRAgSQ1/omL9nIK6m5SKhuIibzrrPUJKEUqxilGiX
-	TPrt34BaL02dpXjzA+hwqeWFyaxfu97QwSxBbC/KNKJycfYczv0hZmax8/49xbjj
-	lO4PXpc2IK7VnQ22b90nvYT26odzufmH2eph2fjv+vHK8FP/u9s5kiaNcmqkm3Um
-	6rwFT5ahaGEOk4TLEhz4dr4mBiYx9GMhAMw+bdUc19P020kkHb6g1iwGiwFI/Ai4
-	cHKWa3qucASbdVvd15y2A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796273826; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:c7vp3HBDcwWw97rfV2Qg0KcuEmk730BWg3Ez19xLWlFm9+X
-	Coktwk6f9gU/BWWHvX/LRBqsvsOYRJz0h/K9Lx8E14A4QebHAYn+4Q3K3VAAOSPM
-	fNGY97Mph/Zvg9SzkvWSNizWDD25YhYHgtUJP4dvzQjZ10kE5GOyYPLaHioNXBbt
-	LWqWd0RUx9bzSE6NKZVUhWIq8WNk1S1MrZeJQIyzKdp7mOk6lhX/uleneu0TuPme
-	nd5KQSmAqIptgcH4PB/ae6T8uvynaNPJowNoVwivrA6Hn/oRw/0shP8XaiquHuwX
-	bF1gBiHnDNJvmFcp5OTsNf+zG7E4llr92n8+g0A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:QmdtRiHfuiN+RPaEOqP6Vl+xan/pX6S6QYZ/I5/s8es=:JMrxIaCvFmu8jgFr8Wytj6Ud7ftmMUiQF1Kk6Gw2mwg=;
-X-ME-Sender: <xms:ofYQa29TIXNGdT54ayzv3lZlgQxX7yKP_4WCTqXMZfjEt3cgBHPupg>
-    <xme:ofYQa3auKbHb4grguQFIQxuSB5K5bs_XZlt1nPLHN-AgWYBUKDG34-w8XCPJGLnUv
-    TcQ0PFJNbJj6azkejwoTkJ1lk0IXqwoWmNtx01MyymmjzowSc-xuA>
-X-ME-Received: <xmr:ofYQa6Mg-lEcxZWHcMSb8lhCPcvqzPtTRjQNSnO8XZnU3qn8FeJL9zRaAT5gOg>
-X-ME-Proxy-Cause: dmFkZTGqlOccz0niDn3sCDPxEeiaIFHoIGnseGoo8rsQPm+hrBpExZ+N+89iw3jJqISkRu
-    Fi4mWfsodoG60bmEI+hhcq7up3mF5L8Lb/M2XcPA/mgvUetNPinQIdG6CRqQ4Isl9mrHW4
-    tjiqEaWH7VRDJH5qgFW37is7JMwSYUulgGT/6HuriudXyh1U1dQycw5b2XPMh6LpkkwXGc
-    kY5s7CBF1d+D6mL61cc0IpRTQTvN+Vx/dP/icgf8mKQsfDQKWyfoYOOLSXYRIh5OC4ELR1
-    I73UNaMZb4w2hUq8MEm1o4VU2AG1c+NJpr8G/pYnC4/MVlWtHieqQPD8BzAn9ZgNdPGWVN
-    ds6ZoO/YGYW/0v1HVIfRjaT3c/HCf/yAEMShv8iWM0ElKkcfoQrCnNC/anrHA2hc+tOX0x
-    ffYXUnJOmBH8oVmQ/qPe1rkrrAG/w1vN8IcN6I8GnOaHdlGS7PT5G2oXtGVF8thc9bvStZ
-    7xjlu0od4oUzfK2fqbETRFy+RQJnDEU80nnEwlMu6m3wSbPmFjrbm1OAL7Z1t/f+SXKRGD
-    aujMJO+aTEXQFy1JQhRe7dqP5stvGki5NOqWiW0aprLTk8fSR4S028cXp9EpyjQL3TNEj0
-    InTt+Yq+yN3nUhkn0SEVZSBA3nvM9cGZLRDVpBZz9Y3owHgD9CLIZHqgAxJw
-X-ME-Proxy: <xmx:ofYQazC3Y2OTIBbxhRr1vOD8xH2Vr21ftorIL6GXEdaQQHnlc5Bn2w>
-    <xmx:ofYQaxJ7JNwATIBZ28g6yVoCpIQmDVDxrZm3UpMJx94kty8fv2IpfQ>
-    <xmx:ofYQa8ONGyFxm2X8JEAICBnFaqYVsgqMVZFwz4E5rCd4ZGk66YA5dg>
-    <xmx:ofYQa_5LaTezQGpqdt7XKQoGk11fwBbhihSwVqLjwVXS36MZNbWVpw>
-    <xmx:ovYQawd76b6jgNm-zECK_ehQANEUnvogrl5kjx4gqInFAgEfGpi89AWv>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 23:57:05 -0500 (EST)
-Date: Wed, 2 Dec 2026 21:57:03 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: <mhonap@nvidia.com>
-Cc: <ankita@nvidia.com>, <icheng@nvidia.com>, <kjaju@nvidia.com>,
- <kvm@vger.kernel.org>, <linux-cxl@vger.kernel.org>, alex@shazbot.org
-Subject: Re: [PATCH 1/1] vfio/pci: Refuse peer-to-peer mapping of dma-bufs
- that are not BAR memory
-Message-ID: <20261202215703.116ce5b4@shazbot.org>
-In-Reply-To: <20261202091834.1677881-1-mhonap@nvidia.com>
-References: <20261202091834.1677881-1-mhonap@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=CJeBtLZK
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=pSs9AjqN7jP+RG/2D2s8sfE64bURdsZp/Yz1Yc/FWzA=;
+	b=CJeBtLZKT/jh7jJmdgTNJgMsYwHtHFfet+PE/emFqOFDfheZjLYJCsZ9ckrQ5vLxRjqBIud3J
+	rk20moiSiU0Xj8FtPPy18yGVm6um8GmUSB1B8ZBV1Q2kzNaYFTX+BSP8l2Y1QojkBOiuynQfTcR
+	KHHSJL1wy4m7c4DHsGrgy2M=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jg2Q56rM1z1T4Fl;
+	Thu,  3 Dec 2026 12:55:57 +0800 (CST)
+Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
+	by mail.maildlp.com (Postfix) with ESMTPS id D8AC84056E;
+	Thu,  3 Dec 2026 12:56:58 +0800 (CST)
+Received: from [10.67.120.103] (10.67.120.103) by
+ kwepemr100010.china.huawei.com (7.202.195.125) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Thu, 3 Dec 2026 12:56:57 +0800
+Message-ID: <0a0952f9-30b3-4799-b3fc-fb871a7f40d8@huawei.com>
+Date: Thu, 3 Dec 2026 12:56:57 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -125,98 +62,186 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 13/15] KVM: arm64: Add HDBSS buffer size ioctl for
+ dirty-bitmap mode
+To: Leonardo Bras <leo.bras@arm.com>
+CC: <maz@kernel.org>, <oupton@kernel.org>, <catalin.marinas@arm.com>,
+	<will@kernel.org>, <corbet@lwn.net>, <pbonzini@redhat.com>,
+	<yuzenghui@huawei.com>, <wangzhou1@hisilicon.com>, <yangjinqian1@huawei.com>,
+	<caijian11@h-partners.com>, <liuyonglong@huawei.com>,
+	<tangchengchang@huawei.com>, <yezhenyu2@huawei.com>, <yubihong@huawei.com>,
+	<linuxarm@huawei.com>, <joey.gouly@arm.com>, <kvmarm@lists.linux.dev>,
+	<kvm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <seiden@linux.ibm.com>,
+	<suzuki.poulose@arm.com>, <fuad.tabba@linux.dev>, <mark.rutland@arm.com>,
+	<seanjc@google.com>, <rdunlap@infradead.org>, <linux-doc@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <skhan@linuxfoundation.org>
+References: <20260929103655.85107-1-zhengtian10@huawei.com>
+ <20260929103655.85107-14-zhengtian10@huawei.com> <auioRICO9Frhk-zT@LeoBrasDK>
+ <5a096cca-713a-4449-83dc-c763dc06c085@huawei.com>
+ <au30PSHX_UBIIx_Y@LeoBrasDK>
+From: Tian Zheng <zhengtian10@huawei.com>
+In-Reply-To: <au30PSHX_UBIIx_Y@LeoBrasDK>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemr100010.china.huawei.com (7.202.195.125)
 
-On Wed, 2 Dec 2026 14:48:34 +0530
-<mhonap@nvidia.com> wrote:
 
-> From: Manish Honap <mhonap@nvidia.com>
+
+On 11/6/2026 11:37 PM, Leonardo Bras wrote:
+> On Fri, Nov 06, 2026 at 06:27:27PM +0800, Tian Zheng wrote:
+>>
+>>
+>> On 11/2/2026 11:12 PM, Leonardo Bras wrote:
+>>> On Tue, Sep 29, 2026 at 06:36:53PM +0800, Tian Zheng wrote:
+>>>> In dirty-bitmap mode, a larger HDBSS buffer lets the guest dirty more
+>>>> pages between VM exits, at the cost of memory. The default of one page
+>>>> per vCPU is a reasonable starting point, so allow userspace to opt
+>>>> into a larger buffer via KVM_CAP_ARM_HDBSS_BUFFER_SIZE.
+>>>>
+>>>> The size is specified in bytes through KVM_ENABLE_CAP and must be a
+>>>> power of two in [PAGE_SIZE, SZ_2M]: the upper bound is the largest
+>>>> HDBSSBR_EL2.SZ encoding, and the power-of-two requirement matches the
+>>>> buddy allocator. It must be set before any vCPU is created: -EINVAL
+>>>> after vCPUs exist, -EBUSY if already set.
+>>>>
+>>>> The capability is rejected in dirty-ring mode, where the size is
+>>>> pinned by kvm_arch_dirty_ring_size_updated().
+>>>>
+>>>> KVM_CHECK_EXTENSION returns the configured size for a VM, or SZ_2M
+>>>> when queried globally with a NULL kvm.
+>>>>
+>>>> Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
+>>>> ---
+>>>>    arch/arm64/kvm/arm.c     | 34 ++++++++++++++++++++++++++++++++++
+>>>>    include/uapi/linux/kvm.h |  1 +
+>>>>    2 files changed, 35 insertions(+)
+>>>>
+>>>> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+>>>> index 5a7046acb62e..eadbf3a88d31 100644
+>>>> --- a/arch/arm64/kvm/arm.c
+>>>> +++ b/arch/arm64/kvm/arm.c
+>>>> @@ -19,6 +19,7 @@
+>>>>    #include <linux/kvm.h>
+>>>>    #include <linux/kvm_irqfd.h>
+>>>>    #include <linux/irqbypass.h>
+>>>> +#include <linux/log2.h>
+>>>>    #include <linux/sched/stat.h>
+>>>>    #include <linux/psci.h>
+>>>>    #include <trace/events/kvm.h>
+>>>> @@ -203,6 +204,31 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
+>>>>    		r = 0;
+>>>>    		set_bit(KVM_ARCH_FLAG_EXIT_SEA, &kvm->arch.flags);
+>>>>    		break;
+>>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE: {
+>>>> +		u64 size = cap->args[0];
+>>>> +
+>>>> +		if (!system_supports_hdbss())
+>>>> +			break;
+>>>> +		if (kvm->dirty_ring_size)
+>>>> +			break;
+>>>> +		if (size < KVM_ARM_HDBSS_DEFAULT_SIZE ||
+>>>> +		    size > KVM_ARM_HDBSS_MAX_SIZE)
+>>>> +			break;
+>>>> +		if (!is_power_of_2(size))
+>>>> +			break;
+>>>> +
+>>>> +		mutex_lock(&kvm->lock);
+>>>> +		if (kvm->created_vcpus) {
+>>>> +			r = -EINVAL;
+>>>> +		} else if (kvm->arch.hdbss_buffer_size) {
+>>>> +			r = -EBUSY;
+>>>> +		} else {
+>>>> +			kvm->arch.hdbss_buffer_size = size;
+>>>> +			r = 0;
+>>>> +		}
+>>>> +		mutex_unlock(&kvm->lock);
+>>>> +		break;
+>>>> +	}
+>>>>    	default:
+>>>>    		break;
+>>>>    	}
+>>>> @@ -500,6 +526,14 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+>>>>    		else
+>>>>    			r = KVM_ARM_EAGER_SPLIT_CHUNK_SIZE_DEFAULT;
+>>>>    		break;
+>>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE:
+>>>> +		if (!system_supports_hdbss())
+>>>> +			r = 0;
+>>>> +		else if (kvm)
+>>>> +			r = kvm->arch.hdbss_buffer_size ?: KVM_ARM_HDBSS_DEFAULT_SIZE;
+>>>
+>>> This whole thing of allowing hdbss_buf_size to be set only once makes
+>>> everything more complex. Why do we have this limitation again?
+>>>
+
+Hi Leo,
+
+I'll drop the -EBUSY gate on hdbss_buffer_size:
+
+```
++		} else if (kvm->arch.hdbss_buffer_size) {
++			r = -EBUSY;
+```
+
+On the ioctl design itself, I have two points: one on freeing the 
+buffers, one on when the size can change.
+
+**when to free the buffers:**
+
+I will free at vCPU destroy only, which means the buffers live from the
+first enable until the vCPU is destroyed.
+
+The alternative is freeing at disable, but the RELOAD request we send
+when disabling only guarantees that every vCPU has left the guest; the
+flush runs after the request IPI is acknowledged, so freeing right after
+the request returns would race an in-flight drain. Moving the drain
+ahead of the request-ack point would mean draining with interrupts
+disabled, which is milliseconds on a full buffer. So vCPU destroy is the
+simplest correct point.
+
+>>> I mean, if we want to restrict size changes after the first hdbss buffer
+>>> gets allocated, it makes sense, other than that, I would like to understand
+>>> the reason for that.
+>>>
+
+Based on the above freeing design, the second point is about when 
+userspace is allowed to use this ioctl to configure the size.
+
+We adopt lazy allocation to save memory, which means the buffers are
+allocated at the first dirty-logging enable and freed only at vCPU
+destroy, so a VM that never migrates never allocates them. Given that,
+the remaining question is **when the size can be changed** (there are three
+methods):
+
+- Allow changes only before the first vCPU is created. The size is a 
+setup parameter: no extra state, no races.
+
+- Allow changes any time before the first HDBSS enable. This needs a 
+flag recording that the first enable happened, and the ioctl has to take 
+the memslot lock to serialize against a concurrent enable.
+
+- Allow changes any time HDBSS is off, even after an enable. This means 
+freeing the old buffers from the ioctl: serialize against concurrent 
+enables, drain in-flight exit-path drains, then free and let the next 
+enable allocate at the new size.
+
+I think the first two are reasonable. I'd also like to hear your opinion 
+on this, and I'd really appreciate a reply whenever you get a chance.
+
+>>> Thanks!
+>>> Leo
+>>
+>> Hi Leo,
+>>
+>> You're right, I re-examined the whole flow and the "set once"
+>> restriction isn't actually needed. I'll remove it.
+>>
 > 
-> vfio-cxl will export the HDM memory of a CXL device as a dma-buf. That
-> memory is not inside a BAR, but each dma-buf carries a struct
-> p2pdma_provider, and these exist only per BAR. vfio-cxl uses the one of
-> BAR0, as nvgrace-gpu already does for its device memory.
-> 
-> The bus_offset of a p2pdmap_provider is valid only for addresses
-> inside its BAR. When an importer maps such a dma-buf on the
-> PCI_P2PDMA_MAP_BUS_ADDR path, pci_p2pdma_bus_addr_map() adds the
-> bus_offset of BAR0 to the physical address of the memory. The peer gets
-> a bus address that does not fall into BAR decode range.
-> 
-> Mark a dma-buf whose p2pdma_provider is not the one of its region index,
-> and fail vfio_pci_dma_buf_map() for it with -EOPNOTSUPP. The host bridge
-> path does not use bus_offset, but vfio-pci cannot tell which path an
-> importer will take, since pci_p2pdma_map_type() is not exported. So
-> refuse both.
+> Awesome, thanks!
+> Leo
 
-So we're misappropriating a PCI BAR for the coherent memory range so we
-can invent a p2pdma provider that then fails because the BAR bus_offset
-is irrelevant and the coherent memory doesn't fall within the decoder
-anyway.  And we want to fix this by adding another layer that detects
-whether the provider is bogus.  Ugly.
-
-How about just letting .get_dmabuf_phys set provider to NULL and fail
-in vfio_pci_dma_buf_map(), before hitting the WARN_ON in
-dma_buf_phys_vec_to_sgt()?
-
-This patch is also not being very forthcoming that it's actually fixing
-the same bug in nvgrace-gpu.  We don't need vfio-cxl to justify this,
-it's already broken for nvgrace-gpu.
-
-Skip the misappropriated BAR0 provider in nvgrace-gpu, add the
-'if (!priv->provider)' test in vfio_pci_dma_buf_map(), and add a Fixes:
-tag.
-
-> Testing:
->  - Series applies cleanly to v7.4-rc4 (b6a9fa34ce41)
->  - Tested with a passthrough guest on VR-NVL72 system with running
->    CUDA/UVM workloads in guest.
->  - Ran a host function profile of above run to confirm dma-buf
->    exports through vfio_pci_core_feature_dma_buf()
->  - No vfio selftests, kmemleak or sparse were run.
-
-This belongs below the --- separator.  Thanks,
-
-Alex
-
-> Reported-by: Richard Cheng <icheng@nvidia.com>
-> Link: https://lore.kernel.org/all/aquaxVHh2O8SUCvj@MWDK4CY14F/
-> Signed-off-by: Manish Honap <mhonap@nvidia.com>
-> ---
->  drivers/vfio/pci/vfio_pci_dmabuf.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/drivers/vfio/pci/vfio_pci_dmabuf.c b/drivers/vfio/pci/vfio_pci_dmabuf.c
-> index c16f460c01d6..7d1d34029b95 100644
-> --- a/drivers/vfio/pci/vfio_pci_dmabuf.c
-> +++ b/drivers/vfio/pci/vfio_pci_dmabuf.c
-> @@ -20,6 +20,7 @@ struct vfio_pci_dma_buf {
->  	struct kref kref;
->  	struct completion comp;
->  	u8 revoked : 1;
-> +	u8 no_peer2peer : 1;
->  };
->  
->  static int vfio_pci_dma_buf_attach(struct dma_buf *dmabuf,
-> @@ -59,6 +60,9 @@ vfio_pci_dma_buf_map(struct dma_buf_attachment *attachment,
->  	if (priv->revoked)
->  		return ERR_PTR(-ENODEV);
->  
-> +	if (priv->no_peer2peer)
-> +		return ERR_PTR(-EOPNOTSUPP);
-> +
->  	ret = dma_buf_phys_vec_to_sgt(attachment, priv->provider,
->  				      priv->phys_vec, priv->nr_ranges,
->  				      priv->size, dir);
-> @@ -281,6 +285,9 @@ int vfio_pci_core_feature_dma_buf(struct vfio_pci_core_device *vdev, u32 flags,
->  	if (ret)
->  		goto err_free_phys;
->  
-> +	priv->no_peer2peer = priv->provider !=
-> +		pcim_p2pdma_provider(vdev->pdev, get_dma_buf.region_index);
-> +
->  	kfree(dma_ranges);
->  	dma_ranges = NULL;
->  
-
+Thanks,
+Tian
