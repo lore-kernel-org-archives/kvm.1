@@ -1,101 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305285;
-	b=xCcsJF48Kx8llwh0/1st9XZsW439mb2s3HAI6uafVgow2R1y4aGxj889/r1LHs2vGo1/
-	 NekbIHVGk2bB0nC3X2ZiHllHsbH40hyTQBtZkNkdQwsb8rSGrhp91jfk76ZyhS+ovVyE4
-	 62IFhngFgVLt0kS75feoLqKTNZBz7gAG8F8eSG6q3CLzuTXUD0pLA2hwUhuFAr8Bs2+vv
-	 D2ze1DS5xVy2FAUWx+HfaTTh/LXGvQ7oBbxh5ltvGmoXynWGJ9W4Gn286XOqQtkEmKNIl
-	 zswYLJNESeFG8Ipi+tX/wfg5BPkKwhrBW0v16n9RRdhLv1WYdZAlpamtuIzroW4YohA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305285;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=hm8MWCZFYBj3BJqp6PN49dq5QWddoiG9eoCDC5px6M0=;
-	b=FP9Ej0YbhGS/Q5E5Pew0YrrILCDn7UtvgZtWNV+XC0iU4Ib/PAgJ65vkoJ/qV/tjqObE
-	 oU6n9XED+Wrc1R9LbQh3i9cBhRj1Pi6KOEBmiz99bWfcbfn7sXqFX7PGKox7eInKpLBX4
-	 tpw0LiYTC4ZMf88pqU1K559dNJuAGj97E1nt+W4EQz77RXOvJDnlxT1bzki+4jTUJvbN2
-	 RsPAww2A5qTZ3vNZy1syw7TuSiW0OQwxOMZDVQrRlGWsA5aEgT7ggjhyy2Q/L25AQN26n
-	 HFhz63rjc45rat9Zk1PobJ1kN4RqEkf1rykIHJ43mvMfsm3eHSNAVCym6nD5xnVG+mw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WBx8dnZ9;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.40
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796305437;
+	b=LRhmlOGjJZGRi+TRf7hoXdV1TEbBv2kM4gLzicNmupjbS6qdVSzYclgW/FapA7npTmOx
+	 ah31BLlxz5hMDqhXOYFoPBcK97qPdzyM3LJtk7TaRytC7nioKnJK1MQ1RUX4Nlpmqz9Xn
+	 xaP/T4bjrJo5lGxLCCcEr+c+NPREgqHI2IdIXVKmbtK5huTx5qIzmFAqnZUKUuac+PvAX
+	 4yZ+vm03XRkWbePjXuNxJaU3hjrDX/genbYcJJtHdljLCL/Uz/v+65tu5Xw6IuFVosU2J
+	 cGtJhfaum+GaHb+nXT0q+I0yHLk7K5u5wHWAFL7FeL/1he8du5pRGV9+yXiRcuPPVGA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305437;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=nd8GVx/QMPrAt+6/9TP1dnha0+lRyCJVurZfT7/HT94=;
+	b=sMCbwHlHqfDEl/yVl40bN6WjgYsThgqEpVlEhn5981s1k0VSAU/ptRuTX4d2v4f40RmK
+	 ONi4p3TpBam4z9pBtfTMAXDbQVSlz99xOf6DPjABjayUm6FaVjFm8HWnJ/C1EktBTsO8f
+	 fW9TGgW6izyabK7NX2AHbfi9WMx+WvxIxg03yjk20+Pq+WPYAY2AN+7xMkmtd8zUNq8vq
+	 VeG2T+DCWd4+yY/pJFYL6BhC8BzFFs6hluWDW773N9T2SPEpQYPs3JxJwpQw2vIo2hw02
+	 sHsd+cjnz8Hzgx9QNcP7YAIQambe8naCeSU4dJCymUZUVOzA+CBHHLmk6ZZp5yG7UHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qCYDyIGD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.40
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012040.outbound.protection.outlook.com [40.107.200.40])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90268606A68A
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 13:41:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90268606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08CE606A322;
+	Thu,  3 Dec 2026 13:43:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C08CE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WBx8dnZ9
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38699cf08dfso19948445eec.1
-        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 05:41:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796305285; x=1796910085; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hm8MWCZFYBj3BJqp6PN49dq5QWddoiG9eoCDC5px6M0=;
-        b=WBx8dnZ9JB4m79ArElxTIutGREwxW4UAkcxhcwd2UcZHK85BjL9tfXNWCEBH3ZRoOD
-         UOGn50pfZ540buhqq9CnieuAIUodce6tKjlD5OmVgk2E7XOkibPmbj/frAMYkuQ9+J46
-         Kwy4FwaX00tQXPz5tfhMNVaaeYw885mr6EBgL7CZtlWoq9XzAUInbkoR6zQTSHBNGDO5
-         fpkOkXNLtztg4YR54LTCNAbDigJ0PQpE/nKY5rxC0TmYlH2uW5mfD6GMzzMHSlilt8Lr
-         LZ15FzoueU9SVTC+Q02wsxKodAWQQ83e8qIp/gXdIxk3HWpB5WEGM2Ie4Vg/TRBCz1wp
-         BbyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796305285; x=1796910085;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hm8MWCZFYBj3BJqp6PN49dq5QWddoiG9eoCDC5px6M0=;
-        b=gdLvSULwojdwQrXv+HXoDFVj8Aba/WpUD+2XwRgnp8dyNBBthm5JAMoKcOJwM+DSH7
-         wSZrjrlWriUNHiKT6eQPVbJdwGDfiN327VWZ4YVY1X24w8YeKR6a5HouEHRoUvDm+M1i
-         SxM4Xmt1Oy0ZnPhSeQWUpipo6LYscKKFOdJsjmU8AJnFkYmZDclRovLM93xftJND7wgX
-         /oT+EdCa7qU9Y8C8ZOowdlr5MImNRSaCqz6zpjXntqatl07TWn48H6C3zZiV3tHk8H5J
-         tG74DAe06muZCcXbzwVe9PaH+3VdK5vM2QVgLYcNKzvp4pHzeHETlG3W1Rg+O1ok16zL
-         i8eg==
-X-Forwarded-Encrypted: i=1; AL+hErEFZMh1D/i3RvW7f7q3Y/+5v7JazBzRrYC79k3QxHtN+3rgeFdDUu8dxEMJnHTVAPG+tO4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+M2HOr/dn5d1CYPzW7d5mlrKufLEW7BsQMOePOPjHVHy0SDaO1
-	p43272+nqKTLsGGEpxFDjvW7Yp7nVe/b35cCjyieCpCLbyQ+q1/7ePEB
-X-Gm-Gg: AZFdTZfoccbl84qbyC3RpMzWtx5M/xCwkGvagPfL0mmcEwnChDbTD8z9DfGlnUqGSs9
-	63i3tvsUkqsBI6VTZGF1nFRE6FU1HFqI/f6mq7ler3D3i9I0pZHsbWleB4JohQjcdj/Rjjg7WNb
-	9YweDGRR5FQQ2+SqfkW9/S2h7q7iZ0awG3/Op5i77gsrzuknE0zfy2MiklUZQy8kUykJQsQQi4R
-	8+Pd/o2qig3Fdi2t8MrOei1XMFrz8bNgZ2L7L3wJOWAFt1C9f9XBXUn000oRpjVuoabyNTSL5Y1
-	Uk0oX1TItq6XrDBW5uG2LCcdeMcXKh56X6I8Y2hdV3mTivVpFJ/Y+GlnXmMMCck9Fcoi0CZ7HEn
-	9u3TXUWv4W3PSmCVUwmB5GwdaQCfpXYmeUaznY83qUClsjEfNar9SVVzgolrDzOYVksHV8i00Fi
-	spdTzbgcZC3IP1RVmjNe99zDL2VVU9xQfUVZHzmUi1Z5prWcWt2HsggE2XK0spVrWFvFzsrhyb4
-	6FPuvHMhia3NFaZRI9CtsgY1vJxp4XvfDFZGU92+uRKvb4RJ9jiQU4qvCDEJG5AWGucj82pz4jD
-	vbtyGLVbWRoj6qMiqv2mW93PDYbM4HhBiALSLgKrLHX8NbHGRnnJjUf6RULfn5eqaSgpqZ77WKP
-	K2ZAy7Erkywq4qQChAxuD9MaW5U/bk9YkNuGm0nNWcf2WMYdC6HY=
-X-Received: by 2002:a05:7301:5f14:b0:387:403e:860b with SMTP id 5a478bee46e88-387403e8e3amr3297236eec.36.1796305284565;
-        Thu, 03 Dec 2026 05:41:24 -0800 (PST)
-Received: from [127.0.1.1] (M106072044160.v4.enabler.ne.jp. [106.72.44.160])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aa203267sm89309842eec.0.2026.12.03.05.41.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:41:23 -0800 (PST)
-From: Krzysztof =?utf-8?q?Wo=C5=9B?= <krzysztof.wos@gmail.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>, Michael S. Tsirkin <mst@redhat.com>,
- Bobby Eshleman <bobbyeshleman@meta.com>, Jason Wang <jasowangio@gmail.com>,
- Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
- virtualization@lists.linux.dev, netdev@vger.kernel.org, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject:
- Re: [PATCH] vhost/vsock: wait for RCU grace period before rehashing guest_cid
-Date: Thu, 03 Dec 2026 12:13:52 +0000
-Message-ID: <179630003262.439139.12879743486189024236@gmail.com>
-In-Reply-To: <axFG8LeimFx1Zrk9@sgarzare-redhat>
-References: <179627895906.335073.17960904565008606745@gmail.com>
- <axFG8LeimFx1Zrk9@sgarzare-redhat>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qCYDyIGD
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tV8helC/cVEgIQgVA8amEcCEgoVvHIKv6vnjyvlUrt0qS/PrxGJdGX8MkC85FD1GT2+a/bmyS7iDtB0N0wQYsU7chkpXLLlT2PwaCKVcV3IRQoIdC6yAXe+D1wBf6Saa83JrHA1+o5Ydn8Rsg/Wv5QYh8DOY/GHyGyDDm9sE47erKNS+AbIvHFFaaOS1e4+pZ0mKIqdsKVSbJcbRcSJQGFcmxsDxBNLzM8w4DFvAWT0JTIhZ/HzbaCbzc61zp18SWglMCtDC7p2EvH3YxkK85tvcXNIEGV5DlYjVHn8sDZxsNHozHamSLQhucrnPRF2JA3uVLM95rArkuBkdQp/4vg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nd8GVx/QMPrAt+6/9TP1dnha0+lRyCJVurZfT7/HT94=;
+ b=GPGdbHQNAnDULwMfmkC6JnnUJN1bmR1KbFfj5eDbxN/w9+f30TT5JJrXMInZ1IxnmtWLDh9Lh/5U/pGXEK705R/QwOYsFTE/wvX7BX8XxMgHuoTJGAeNMhIvXVTvBdOnQg3JRbroa027S97osyeAPepP3vIb9J79Ua9alMHyCkb9LpjGjJioSCyWzfZIt2mBGdpyo/mCDPG31RHJijHabRKQunBcEnweGYOjgBwPkZIiMgRDvm9rDKFrXERjDhG3PV1hPPrnPW+4vSW6dYZrXE/pSKTO3hU5dqbzN4iocUxwnoeBZ+WaQ7BuIsNRrRcIfvZJ9SXw3xb4pziR/cWb9A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nd8GVx/QMPrAt+6/9TP1dnha0+lRyCJVurZfT7/HT94=;
+ b=qCYDyIGDaCVAXJU7jJgHzW+1MzJNJzowgAUwOff7rFmZ0hZO4yjXz8FVxYROzIcooPNBC1DibafHSboXyUnh/fQauSZgVAN/50drpN0+frsR4vkELA4cTorfbty5jWQt6ovYRPQ3W5I12wIX762mJRhYUjVBjgnUUUBizO5ysQjc5Ldt0r/wqXD5KfMe2BA/OFZlmuHsLi/+/H5mr1L0PhoTyjiVijUH3d6xGYmDoZMp8ihdduzlY9xzIWmzedxox4CqhAT4XtlP2FbRbMetw+6wAsg6xW4edGX1k0YAuRYmE6AYYQczzFSS1c4R4WjsOKMHhWLiZSm1gc4LVowRHg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by SJ0PR12MB6879.namprd12.prod.outlook.com
+ (2603:10b6:a03:484::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Thu, 3 Dec
+ 2026 13:43:46 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 13:43:46 +0000
+Date: Thu, 3 Dec 2026 09:43:44 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de,
+	ksinyuk@kernel.org, rodrigo.vivi@intel.com, cedric.xing@intel.com,
+	sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@hansenpartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
+ core
+Message-ID: <20261203134344.GJ868208@nvidia.com>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us>
+ <179573913907.519186.16798649738277789303.b4-review@b4>
+ <aw2B8Bz6hClyrtUY@FV6GYCPJ69>
+ <20261130203738.GC114472@nvidia.com>
+ <axE8zBsGqfXQjBtA@FV6GYCPJ69>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axE8zBsGqfXQjBtA@FV6GYCPJ69>
+X-ClientProxiedBy: BY1P220CA0042.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:59e::17) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -105,57 +113,96 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|SJ0PR12MB6879:EE_
+X-MS-Office365-Filtering-Correlation-Id: 95f974fd-5b8f-4acb-323f-08df5143741f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|11063799006|4143699003|6133799003|18002099003|22082099003|10067099003|56012099006|261021121427099003|261026121527099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	3ld0DpAav+F/WaTbfTfF5v5o4ERBaW1VEv5b6iyHxaBFeMPfqCMsGq0Rd8BELJ31BZ6gXbEK2QsVnwXKNk2h4UN4upyoPrLaLBgeAt4AEjUGKEkHUQ3QY6GSSuaMhK6B514F23EBMNjW+/eMgje14ibnlHGElvJfSA25yy/3W9NW3sHOjuvIDTy66QNMshOOcQ0c/yAWx4g4ePcuSu48rolbh1Fj4nSZDCBlikKcEWO14PrNoxIYOTX1+7it+k/Fhjc5FDqL/I4w3UZIxvlykW6f3M5/E1WDsFAAo6XZqXOutweXMLpNM0KO4rrMED0aVl6b4rBJKYnuktGX/xFA+bH1OfoSR2IjO8hKDEWOANoZ9ydPTM1JRYBWQeDcm+RTxEW9p7P0+9zyIL5Qu0SXWszVXoEwwJNoBLC1dr9dBHZVYBrhyapLBxTEQ5Y/gJf8sXhfE/h97fNA0ggz7TLTjEMZN6MkVJ4LVfXvjUtnrRlo6NhwWXlgi4mqU50biBCICw63Bh4WXNzWhDzdOz+WysUAMfPZMcT8GKZm92Y2HHRJvVkuMPVnj0odRyEr/QDsShbjTdza0YBxv9V3oowWHZriHvqCYVF2G4glOWr4D3S8+ZTkkTf8zOLbo2kC3Vb3M7aic6MdYIn2NJy5P1lp8DBYFQY8MQYwKuI4js/NQZc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(11063799006)(4143699003)(6133799003)(18002099003)(22082099003)(10067099003)(56012099006)(261021121427099003)(261026121527099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?F07rOeuVrnaR/OOZPlD9MJfcoAix+ZrqmQrxWE5o+rqdU8QcCOT8tvAk4OfW?=
+ =?us-ascii?Q?43LwS00qfgN8H4AkTbrSnLgzUD11+ZLCR5D/LnNHiJ8E9TKesarrA0hbLhwb?=
+ =?us-ascii?Q?Q7AK21tRFFg53dKQ/l6IlGZ06krNOlJMoCGRdOEcBEJ+MzpPvQkydUX38uqx?=
+ =?us-ascii?Q?mF5ywQKohF2I2AEjliBQ1op1Sgp4P96R4A1R7tpRBvCDGE0hxg0Lsc+xDGNz?=
+ =?us-ascii?Q?ZUIsyuMGJQ7FjdKw+wVeHUMn8gQZzmVczKIh/JHtms8G9eEkUeMlrbE9py7n?=
+ =?us-ascii?Q?9mTfU7GvtTG6yabVvgIwcqrJKSFLst2TTyuqBauU/boxW61SV+4JTJJT8o5Y?=
+ =?us-ascii?Q?iLtucNhmZm0skRAR9t7LtaWekMYRFIXwowSJfHpiAhAsQxkazB3mNrTmVdN3?=
+ =?us-ascii?Q?FaYCB81z9swD9to0P2ZRZMF0NA+U0l6zy5C1Hx6xQaKSXy5WXHL+9qkGrLKH?=
+ =?us-ascii?Q?NURbZfIWMnKTLoEjgAFnNgRd1WRbmBsKi2bJUVV+bwdEn+Htg9xsTA3Yu3kg?=
+ =?us-ascii?Q?2XILtyXT1PST+DHmYeUAnk5C1dX1SjtjUa4Vl2Od8mu7zVYJCwqs73/4DoTq?=
+ =?us-ascii?Q?rTGuPJgLr5X9jaGPJBYxWGZZ7uZ+LRVVzHUUZTh2z0ek5n20DarJGwLAa13p?=
+ =?us-ascii?Q?Q8cJxAoUziwKmhZpf0v2LLGH/vbgebxcu2A6JjEWWzX5nSqVjwh6gV23OaIL?=
+ =?us-ascii?Q?ty8mzpemiM5iSdWhM3EIh90Q6sL8rSnlC4rDhbXshbV71uiPnv6++C0A0zXc?=
+ =?us-ascii?Q?kRT3IPvEx1mzX8q0FMQsP4PWUMLxNlK0l8IcfrBeTRzlPArtGI/ak6qxuVuj?=
+ =?us-ascii?Q?asUMtCsGsm77ZnWF6veP89V8AOsCW/nSBlSJ3hlYJ/8vLNsvP25YvaiJPcTK?=
+ =?us-ascii?Q?aIlSXPjPbjN6xR8ZeOrqr1ov+ANeA5/KbbkoCxplnbup44CNUdIWBH6ru7Dw?=
+ =?us-ascii?Q?fVMktZJPpfkPBMeRWvM33BaWD29CYq+7MoWbmdCBI6voJyVGRLKv1qAnUCGm?=
+ =?us-ascii?Q?s8UY14xysZya3JIxERjn/CQRaAz6VrpjdXW+G4vOe3BTeYRi+rArNgLxlQ5N?=
+ =?us-ascii?Q?reD9yQAnD/tEdvanMq7jn2wTKPYzUOcxsSReibtI0eW9l39Jm0L8imZ+Nmnf?=
+ =?us-ascii?Q?MKlRNFwbjeuE46eQReuPI4V9mFzn+nd1+gTAjkf2nEyLqdSkGWlLibSSAbvZ?=
+ =?us-ascii?Q?ROVQHt7FX9HjpuBZ7416+dxz0apiMbRh3HaIiXrf+iTR68Pz49QhFanOJda5?=
+ =?us-ascii?Q?RH8iVEuJbtbD/ZyhmqyEQ0ygHnmQVRd5bIHIWLUW+GGaLvWR9w16sG7RGEtj?=
+ =?us-ascii?Q?lHHr0h11FGp7qAaPr1WGENglmQRS5f2bztF77yMM2DKVhIYO0/NituLOnYWA?=
+ =?us-ascii?Q?qAxo5isMw6ssW+Ku/TGsp8kajaKO6LhDUPJL3h/ch4dnmevehkjv6m0tknGD?=
+ =?us-ascii?Q?eq7W7xujIiNIxsZeMKcdFwKBOHBhoYuskVd9aIS7sdGL/056qZCBLLtk9SWe?=
+ =?us-ascii?Q?PzbrObzGu/2IcIKIqXFQjWZfizcJ4lgQ3yMjK/EfvzzMEJv+0ufkJa+S59mE?=
+ =?us-ascii?Q?sOP6ZjwmXNd9BQZULFELz/YqRgVeK84CfyuB8266/HLTJWqZt1MdjyHhMjOc?=
+ =?us-ascii?Q?8S6zaIkBxZj+gbupNojvBgz1Lc+mhABr52T00YMbHtX7bYdeO5+c0LcWLdv7?=
+ =?us-ascii?Q?fRjJbIrhLd7pXNt+/+IM36fyQoZDC51kpB2K98hD/5kXXp3R3LyI3rjPz0GC?=
+ =?us-ascii?Q?Z0Nk0kH6/Q=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 95f974fd-5b8f-4acb-323f-08df5143741f
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 13:43:46.3795
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ivWjcf0WD8Kobmt6WrO711bJC2PdJUq+pwMnh4lvSteVFOAFH+tSubK4JDl/SZDA
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6879
 
-On Thu, Dec 03, 2026 at 11:43:29AM +0100, Stefano Garzarella wrote:
-> 1 commit for all of those fixes?
->
-> BTW it seems your LLMs are founding the same issue in the last weeks,
-> so, please, before posting a patch, can you check if there are patches
-> fixing the same issue?
->
-> Please test those patches already posted, and comment on them if you
-> think they are not complete.
+On Thu, Dec 03, 2026 at 11:16:43AM +0100, Jiri Pirko wrote:
+> Mon, Nov 30, 2026 at 09:37:38PM +0100, jgg@nvidia.com wrote:
+> >On Mon, Nov 30, 2026 at 03:19:54PM +0100, Jiri Pirko wrote:
+> >
+> >> After IMA is work will be posted, I'll look at finding the instance
+> >> through the class device instead, so there is one ID and no limit on the
+> >> endpoints of a parent.
+> >
+> >Yeah that makes more sense and more broadly we should have some string
+> >based way to identify the ROT for IMA to use, somehow. I don't know
+> >what that will look like but it can come in a later series.
+> 
+> For IMA, I have following identification in mind for now:
+> 
+> kernel parameter:
+> 
+>   ima_attestation=<family>:<mr-name>
+>   ima_attestation=<bus>/<dev>:<mr-name>
 
-Hi Stefano,
+We probably want an option to select a "pcr policy", which defines
+both a ROT to host them and the way the PCRs should be assigned in the
+system. Overall, in a way that effects all the kernel users and is
+visible to userspace too.
 
-My sincere apologies for the duplicate submission and for bundling
-multiple changes into a single commit. This is one of my first kernel
-submissions: I checked torvalds/linux HEAD (d06ce6f1eb5e) without
-checking net-next and lore.kernel.org/netdev first, and I should also
-have split distinct changes into separate commits. Going forward I will
-always check net-next and lore/Patchwork before posting.
+Like tpm-non-drtm and tpm-drtm both specify the ROT and the MR # to
+use.
 
-Please drop/ignore this patch in Patchwork in favor of Nguyen Dinh Phi's
-merged net-next commit c68d8b4cb2e7 ("vhost/vsock: annotate lockless
-accesses to guest_cid") and Bilal Hashim's v2 thread
-(179614298864.2872.3567081270371906851@126.com).
+Most liekyl bus/dev is not that useful because we probably won't see
+two ROTs of the same type in real systems.
 
-Looking through Bilal's v2 and Michael's hlist_nulls follow-up there,
-two small notes in case they help that discussion:
+In practical cases this would be selecting between FIRME and (firt)
+TPM, as an example on ARM systems.
 
-1. On Michael's question whether synchronize_rcu() runs on every VM
-   boot: on initial VM boot vsock->guest_cid is 0 (kzalloc'd in
-   vhost_vsock_dev_open()), so synchronize_rcu() is skipped and only
-   triggers if user space calls VHOST_VSOCK_SET_GUEST_CID again to
-   reassign an already-configured fd. Still, holding global
-   vhost_vsock_mutex across synchronize_rcu() blocks unrelated VMs'
-   vhost_vsock_dev_release() and SET_GUEST_CID calls during that grace
-   period, and leaving vsock->guest_cid non-zero across synchronize_rcu()
-   lets vhost_vsock_handle_tx_kick() keep accepting TX packets with the
-   unlinked CID until guest_cid is updated.
+It probably makes sense to offer a fixed MR option somehow, maybe that
+is defining some policy on the command line instead of subsystem by
+subsystem, I don't know.
 
-2. On Michael's hlist_nulls sketch: get_nulls_value(node) != bucket
-   catches cross-bucket moves at end-of-chain, without needing
-   synchronize_rcu(), if other == vsock returns early. One subtlety is
-   same-bucket CID reassignment (e.g. CID 3 -> 259, both hashing to the
-   same 8-bit bucket): if two instances in the same bucket are
-   repeatedly re-added at head via hlist_nulls_add_head_rcu() without a
-   grace period, a concurrent RCU reader positioned on them can bounce
-   between the two nodes without reaching the nulls marker. Also,
-   hlist_nulls_add_head_rcu() updates n->next via WRITE_ONCE() before
-   publishing head->first, so rehashing an existing live node (unlike a
-   freshly allocated SLAB_TYPESAFE_BY_RCU node) needs smp_wmb() between
-   updating guest_cid and overwriting n->next.
-
-Thanks, and sorry again for the noise,
-Krzysztof Woś
+Jason
