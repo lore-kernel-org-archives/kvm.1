@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289762;
-	b=aqLYbIDGpLsihrdAM9uYcyCetha9yi5EG/mig0SQtgQg9065cLkb2jloSbRoBa6vE+B5
-	 4TZRkBJSSbsQLKbvqNcGIIXcTabyo9JohLP4tiJo6Qu8pkDRbtxnaQGzMYFxQaVUAnc7h
-	 4v5zx50mO31bqNKGWY3BsvnEVMBxUIZpuwxl4XSh72Xc77Ikn97LYMT+a7qnHJ3be5tHv
-	 2BR7OCrVBBCibi7HRxdACDpfpA4qjpxoDP5F+TBqoE9o3sf7qrqy2qsGwFhsVOrt03zt7
-	 P8mUfdeFmuZqo3l7+fpkouZvKzi2npZDPEvU6fVyuiOJCbJi9nx3spukE6HQu4XOvnw==
+	t=1796289871;
+	b=uFjvqgHSaJ20zuGQAXDzCLgdbbG4V/CexxCdHqCQOUXIEewp+75MpT13wdCRrOQrrle4
+	 ABY7Bl03DACjsrMtVKuY193k285X5bxaZKAmIIf7XAsQezsUt+vxfmutBIUgkq4bseTWG
+	 07bAJvvivMJCqmC/hPfsq3xKk9CQuJ2qkpqbcLNYtug0LaLRJGjdUwopO2AqJNcGHaWAK
+	 IF0NAafuYRyIdoT+aFZnONRRRruePB8iXGHgD8DcdTsJM1H9zWi5YomaDqC7tXVpfIRYi
+	 TXbUrepM6yAJbS+KEITgtg2b//JSV9T5dYAzRE2Yg96ka4maaOQytH6QbJ5qdDFxg2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289762;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=HqFw8OMrCh3Ew4IHcBmFINRQmJoAGjgNDMXdutHnu4A=;
-	b=RDsK+NdlURE40gLkwaWG/FLUyeip4M0GG06YqzqJuln0t3mLvJhYNEsEDqBjtBLKE4k8
-	 nKlHqK5S6iUQjJpwkva4SBvdxXM7tIBnZg7bKAfOrVPDQZdIJY/MvZMg1xY0vuED0gDfD
-	 aBkDt1DFqvAm+DtaiMGpZSM8g99WovGRKZGFW167+onzz0I3ms1QkpieZyLu8E9mq2qh8
-	 UR8krRl7xOVD9UwQud0l5o3R8mpMvPzwZKm1vJv/mzYWPRy16qjzaNDB5TmYtZqg7gAVo
-	 1qMTfAf+aMXYMdgLNWrd4CaPAcmle0gc3iqo+34qWUB3sBlsZ5WbH2TDB2iRszILxdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289871;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=KFWjxDQvLyGcYgiE5mQdQgKWG3HqTZy8mO/CbAnZQfc=;
+	b=aOMy4b7XwkrH4cuvGajaTQlmFyPcIjLlIawLGqwCUB5zuhbkr/IHBDeHV2oq6tllE8xI
+	 ILcKb/BCX0Emfap/1sdbt8PijYgWyytHeMSPZyYYL7q4Vj29JHz8e0mozED+nCafS6bEc
+	 ZkvHH/M5aHCjyq1Tt54xdXJfXkbAahgjvch6/GWE+k4medFkl78+qCuhi3iGPcU9VDMF3
+	 IVMoF22HtlTKxZUExJkY642eMgQNvhbIJe1oCTfnxuijrTV3haZU6n0/vH1eN+BA7uQh9
+	 oH0z/4xm/WbYD1Vbj0pnAU0Mo5Lel+oqWOYgMKHrpAq4d2ueewtIEVFqZDGc6Nzog+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8yw6fMk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43407606A32C
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 09:22:42 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lK46zaho;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60622606A32F;
+	Thu,  3 Dec 2026 09:24:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60622606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q8yw6fMk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 041B71F00896;
-	Thu,  3 Dec 2026 09:22:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796289762;
-	bh=HqFw8OMrCh3Ew4IHcBmFINRQmJoAGjgNDMXdutHnu4A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q8yw6fMkyGfSKXhrJtY42PUvyIHBOQGtQdoE7pSetkuRdApuYJtqFTOdGKxQr9PoK
-	 XbdLjm0JKhuxgmv8B93LxZT7+xuQM/5tDe2QaYpzhQndvo/yBSGutjIuBm/DasK9vV
-	 I00M1jc7C5rpkI44wTYoHDyJv/tuYxjlQw928xMHwKETPDRM83OsWIFQJqMfC3Vn0p
-	 U2yjifmdgP2wFAO93gjKvAZZh4Pe26glIz8LhILdeY0v22n4/ibyRDcfd3kExI0yfP
-	 MnzEB84BWO4uH7njtM4Ndl3LypXGZkwD8nnPtwSUEpnzTq9XKt/v0JOTuDK6UOKxC8
-	 ObpvOMwJy+NCw==
-Message-ID: <sashiko-outbox-247451@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] KVM: x86/mmu: Skip hugepage recovery on ranges with
- active invalidations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?S3J6eXN6dG9mIFdvxZs=?= <krzysztof.wos@gmail.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <179628525375.378593.18062933948337352088@gmail.com>
-References: <179628525375.378593.18062933948337352088@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 09:22:41 +0000
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lK46zaho
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4D77B1516;
+	Thu,  3 Dec 2026 01:24:27 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 910AD3F7D8;
+	Thu,  3 Dec 2026 01:24:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796289870; bh=Rc/FwDt4eRZx+5f4aR/vcMVgyfDlmaJ5X7bvd1juEvc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=lK46zahogXSxXKWMBXLmg1QYjA1A3/3kBaP+LzzyfoLZHr+S2KrStG0F7Zc1gZU6h
+	 CYXcxsDWknRnaSvi04JSlKYkFbe51V8QtaDWDw/Iy39WHZaxDpzCzyrjI96ArymcMg
+	 Idgx1Woy98ppjUa8DDqqwHA65PISk+VB3pGxyhWo=
+Message-ID: <89d7e4e1-cf29-456a-af25-c78484bb15e4@arm.com>
+Date: Thu, 3 Dec 2026 09:24:20 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,125 +52,70 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 00/11] KVM: arm64: CCA: Prepare Realm memory management
+To: Kohei Enju <enju.kohei@fujitsu.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+ Alexandru Elisei <alexandru.elisei@arm.com>,
+ Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
+ linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>
+References: <20261130142534.219108-1-steven.price@arm.com>
+ <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] KVM: x86/mmu: skipping hugepage recovery leaves pages
-  permanently fragmented
-- [Low] KVM: x86/mmu: Commit message overstates 2 MiB THP stale SPTE
-  persistence
-- [Low] KVM: x86/mmu: tdp_mmu_invalidate_in_progress() duplicates core
-  range check
---
+On 02/12/2026 04:45, Kohei Enju wrote:
+> On 11/30 14:25, Steven Price wrote:
+>> This series adds the memory management plumbing for CCA, building on the
+>> basic RMM support [1]. Thanks to everyone who reviewed and tested the
+>> earlier versions.
+>>
+>> The patches introduce internal Realm VM state, prepare Realm stage-2
+>> setup and teardown, and provide RTT mapping and invalidation helpers.
+>> Realm memslots are restricted to the lower half of the IPA space because
+>> the protected and shared halves alias each other. The final patch
+>> connects the helpers to KVM's stage-2 MMU operations.
+>>
+>> This is the memory management portion of the larger Realm host series.
+>> Realm descriptor creation, REC entry and exit, activation, and the new
+>> uAPI follow in the integration stack. This series alone does not enable
+>> Realm creation.
+>>
+>> The integration branch [2] includes Realm creation, REC entry and exit,
+>> and the remaining host support on top of this series. The MM branch [3]
+>> contains just this series.
+> 
+> Hi Steve,
+> 
+> I've tested the v5 integration branch on our real hardware, and I
+> haven't seen any issues so far.
+> 
+> For the series:
+> Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
 
-commit 108097c7b14815cdf087cf02d4ef5a7591086b62
-Author: Krzysztof Wo=C5=9B <krzysztof.wos@gmail.com>
+Thanks!
 
-KVM: x86/mmu: Skip hugepage recovery on ranges with active invalidations
+> I'd also like to review the series if time permits, but unfortunately
+> I've only had enough bandwidth for testing so far :D
 
-This commit adds a check in recover_huge_pages_range() to skip promoting
-non-leaf TDP MMU SPTEs whose hugepage GFN range overlaps an in-progress
-mmu_notifier invalidation.
+No worries - having someone test this on real hardware is very valuable.
 
-> Because tdp_mmu_make_huge_spte() succeeds as soon as any single child
-> leaf SPTE in the range is shadow-present, having a shadow-present
-> non-leaf parent SPTE does not guarantee the absence of an active
-> sub-range invalidation on another GFN within that hugepage.  If the
-> primary MMU runs kvm_mmu_notifier_invalidate_range_start() on a 4 KiB
-> sub-range of a 2 MiB THP (zapping that 4 KiB SPTE and releasing mmu_lock
-> while mmu_invalidate_in_progress remains non-zero and before the host
-> PMD is split or cleared) concurrently with disabling dirty logging,
-> recover_huge_pages_range() can still observe PG_LEVEL_2M from
-> host_pfn_mapping_level(), synthesize a 2 MiB leaf SPTE from a surviving
-> sibling 4 KiB SPTE, and install a stale present mapping covering the
-> invalidated sub-range that persists past invalidate_range_end().
+Thanks,
+Steve
 
-[Severity: Low]
-Is the claim that a 4 KiB THP sub-range invalidation leaves a stale 2 MiB
-SPTE persisting past invalidate_range_end() accurate?
-
-Before splitting a 2 MiB THP for a sub-range operation (e.g. zap_pmd_range(=
-)),
-__split_huge_pmd() issues a nested mmu_notifier_invalidate_range_start() for
-the full 2 MiB range, which zaps any 2 MiB SPTE installed in the interim
-before the PMD is split and before the outer invalidate_range_end() finishe=
-s.
-
-The code change still avoids transiently violating host_pfn_mapping_level()=
-'s
-contract, so rewording this paragraph would avoid overstating the issue as a
-persistent stale mapping.
-
-> diff --git a/arch/x86/kvm/mmu/tdp_mmu.c b/arch/x86/kvm/mmu/tdp_mmu.c
-> index 44dad106fad19..ce496e3d31e37 100644
-> --- a/arch/x86/kvm/mmu/tdp_mmu.c
-> +++ b/arch/x86/kvm/mmu/tdp_mmu.c
-> @@ -1750,6 +1750,22 @@ static int tdp_mmu_make_huge_spte(struct kvm *kvm,
->  	return -ENOENT;
->  }
-> =20
-> +static bool tdp_mmu_invalidate_in_progress(struct kvm *kvm,
-> +					   gfn_t start, gfn_t end)
-> +{
-> +	lockdep_assert_held(&kvm->mmu_lock);
-> +
-> +	if (likely(!kvm->mmu_invalidate_in_progress))
-> +		return false;
-> +
-> +	if (WARN_ON_ONCE(kvm->mmu_invalidate_range_start =3D=3D INVALID_GPA ||
-> +			 kvm->mmu_invalidate_range_end =3D=3D INVALID_GPA))
-> +		return true;
-> +
-> +	return start < kvm->mmu_invalidate_range_end &&
-> +	       end > kvm->mmu_invalidate_range_start;
-> +}
-
-[Severity: Low]
-Can this range-overlap check be factored into a generic helper in
-include/linux/kvm_host.h instead of duplicating it here?
-
-tdp_mmu_invalidate_in_progress() has no x86 or TDP-MMU specifics and
-duplicates the range and INVALID_GPA checks in mmu_invalidate_retry_gfn().
-No other arch/ code reads mmu_invalidate_range_start/end directly, so shari=
-ng
-a core helper keeps those invariants from drifting.
-
-[ ... ]
-
-> @@ -1796,6 +1812,16 @@ static void recover_huge_pages_range(struct kvm *k=
-vm,
->  		if (iter.gfn < start || iter.gfn >=3D end)
->  			continue;
-> =20
-> +		/*
-> +		 * Do not promote to a huge SPTE if an in-progress mmu_notifier
-> +		 * invalidation overlaps the hugepage range, as only a subset of
-> +		 * child SPTEs may have been zapped while the host mapping is
-> +		 * still huge, violating host_pfn_mapping_level()'s contract.
-> +		 */
-> +		if (tdp_mmu_invalidate_in_progress(kvm, iter.gfn,
-> +						   iter.gfn + KVM_PAGES_PER_HPAGE(iter.level)))
-> +			continue;
-
-[Severity: Medium]
-Does skipping with continue here leave unaffected hugepages permanently
-fragmented as 4 KiB SPTEs?
-
-recover_huge_pages_range() is a one-shot pass called only when disabling
-dirty logging (kvm_mmu_slot_apply_flags() -> kvm_mmu_recover_huge_pages()),
-so skipped non-leaf SPTEs are never revisited.
-
-Because kvm_mmu_invalidate_range_add() merges concurrent invalidations into=
- a
-single min(start)..max(end) bounding box until all of them finish, two
-distant invalidations during a recovery walk can skip large regions of
-unaffected memory, leaving them fragmented until another dirty-log cycle.
-
-When tdp_mmu_invalidate_in_progress() is true, falling back to zapping
-collapsible non-leaf SPTEs, as before 13e2e4f62a4b ("KVM: x86/mmu: Recover
-TDP MMU huge page mappings in-place instead of zapping"), obeys
-host_pfn_mapping_level()'s contract and lets later faults rebuild hugepages.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179628525375.378593=
-.18062933948337352088@gmail.com?part=3D1
