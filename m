@@ -1,89 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314540;
-	b=pKt+0DAW/urtTA5rx+Gx+cl5l2/F0XQXZPHRDSY2e2b5ArUu7mKu2PusU+EBkTKVIM6/
-	 Yi8mOoueABnZGQ6LaQ3sr59VxMYNcRTmYqOt3obxzb7aktWFIEXkGR03pRxAP2fZnuO9q
-	 b001+QqWTy5232eboKRU4qmBvx9XeZre6fUALeotZJoTZ8ZknleZuy/HMxz9p+c1qZP+1
-	 sq5HJ7h7EgF0OggUJgrqRqXx9k9uawxk7NAhBywuNy3JgpvvM0jsvwVg59DhLxwv26/+9
-	 CTrTadcS7Yz3r1b6kqe7D9Lp1SVmeRlk2ozBaXwFkrpMH8UJuXIVuM8CsTzTtd+I+RQ==
+	t=1796314958;
+	b=inBilZmHbTWBbgDruHAcPjN5Has2ZGr0wWNxsV2F30MIgqA1YYS2b593no1tTtZfOiDI
+	 2ID/R/5oadgDVdW3VvlKgG2nI9m4ADAY3ovO9GUtxL/lpKOIwYxqkjzVOde/n4Rco0PHO
+	 JBhpAUvztM3++2uhciyrEzTASZfiScVj2qPrUH/6ll4NGqSkJYyt/0uvi80q/FCgTOEBJ
+	 Sdp29r3mbZ6m1/OeJYyZC/6HabMjcNTsdX4txOgiFlO57hgwN8hrHOqLoc245Ri/XATNq
+	 ELXQdau2IRHCWZ2JS4GFramAS1WPj24ZK/Y7YvMcHDSC7eROXXsU0NOw0Ljba5y+++Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314540;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=OdqaHeFPv0UfoKb6V2Ej/gK56kVcgSiQcMXHWARJg70=;
-	b=j3qY6X5KcuHpcwxTDbZbi8b2xKb4RW14ETaDEn2YSXOhuZWuQrzi2VcRI7+jIllCVqTM
-	 A+zxXSFfzJdp7SaFHkeNBb8lVJEIfmOrW+fozj2IfpOC8fzzHA5K5r9dlp2SemSHG49hG
-	 R/zS77N/vtaQbURTn/XvTdBgO+ahSVdeMavwuzVNy+aTZprEJ7tq+/ARRVK7mWXT0PdnX
-	 Cx/pjsMcE5pQSCDmoaEYXWMyaSGz1H11LS6PKp2HsicTF7QZfJpU8ar5KZosBgVhT9mav
-	 Bk2cDZzEIxAW6oIYeqUDMQXXc9z+9v121FlVNQcq9+iO7bjfOE9ywmZi6x3Fq6ZDutA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314958;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rSqrIgaUQuXo3fQQbkB49qFiUsv3luc4MsqREUVeq94=;
+	b=O7LJ344+m5B5nX2mqRMoMyu1x4WjFxuMpUzMOD8o4rHAkQJegCBNyVOatlJ3U0/tj9bm
+	 S6bSnOxfH2rzTayx2hMe5RnEH5aGFJIHIhZ7z3x3FLdgJsL37dW3p8D+Y3GhQq6jIDpOy
+	 mW/RhtNhuQfI5msoHmbDYT9k7wj2ksQ887uA9PhhN6IftuQMtYDF+f6S3fh2sVsGgzjr5
+	 MIaAuCU2TqxUKFg9io7ucY0Lr6ZgXcAjo9DuVprWMC9eb6SIlFHVOXQQdVkBDPdYUznZP
+	 eg0tUmF62teItCcP4asMSbdXxFq4sNbAkw/YKKTEhbgxkRagVJzmIt/af+6J+mvdUiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="Vc26N/IS";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EX9tYXIg;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC5E606A6A4;
-	Thu,  3 Dec 2026 16:15:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BC5E606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5130A606A32C
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 16:22:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5130A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Vc26N/IS
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3G4ij02575095;
-	Thu, 3 Dec 2026 16:15:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=OdqaHeFPv0UfoKb6V
-	2Ej/gK56kVcgSiQcMXHWARJg70=; b=Vc26N/IS84rUboMQU1CY+XVJ99sdmdZjL
-	XtyWUNNLsjhm8zk95tv9GCSnbGhpOffatvkUds4maplx2Pi/BrN9KL83S/fBZZPX
-	HGTzdHQgDfvb5c2vMTYaPsNnNUhjEg7J40+ZI1UVm8cIVA4Igi1a4iE+aUVRfqzU
-	N+Xmnw6HTUZFXBCwgGz+3/bofh6F2V0GvMUhMLVzWK7eKOezxSk8eCYQQQEjmK+z
-	Vy112YeKpAnbayu0AtXvZGxR6GwZI0tPh7sHKvuc0wjDk49tucBrmjgOcaSgL0C9
-	GMWgvxH3fCADq91AO0tqUxPJs2wl/PQlG/a95ICLt32v8/qs1SlQQ==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchyvjn-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 16:15:33 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3Fp3EQ771729;
-	Thu, 3 Dec 2026 16:15:32 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb7h98xuc-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 16:15:32 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3GFSh550790810
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 16:15:29 GMT
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A42822005A;
-	Thu,  3 Dec 2026 16:15:28 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8293120063;
-	Thu,  3 Dec 2026 16:15:28 +0000 (GMT)
-Received: from p-imbrenda.ehn-de.ibm.com (unknown [9.68.31.243])
-	by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Thu,  3 Dec 2026 16:15:28 +0000 (GMT)
-From: Claudio Imbrenda <imbrenda@linux.ibm.com>
-To: kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, borntraeger@de.ibm.com, frankja@linux.ibm.com,
-        david@kernel.org, nrb@linux.ibm.com, schlameuss@linux.ibm.com,
-        gra@linux.ibm.com, seiden@linux.ibm.com
-Subject: [PATCH v3 08/12] KVM: s390: Fix *_test_and_clear_softdirty() functions
-Date: Thu,  3 Dec 2026 17:15:23 +0100
-Message-ID: <20261203161527.188235-9-imbrenda@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EX9tYXIg
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-386ab9ab619so22027308eec.1
+        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 08:22:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796314956; x=1796919756; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rSqrIgaUQuXo3fQQbkB49qFiUsv3luc4MsqREUVeq94=;
+        b=EX9tYXIgkLa9p4+FT6P0HKUPoFqWRlGuGWLcfqXlUoj4QCJxuu5EAFG1h8JCZ+K0/u
+         njfsQ+YAmbyOv7NyKGffhHyXzDPbXgYyRlkIUDfvtZhyP8kWfyGiFuJjV75o+bH8pbpW
+         wo28BYKQTInVnBH+6psUJJuY4fyHrqVK8dTbYGOD1kU0NZU6eurZrFoAFyA/xmbhCmLG
+         LPv7YaWRBbaxxq1+M6JCu8rb0srhUsHIUYpqQSeq91Pv+sXrNMjdhy+L4YVHUcnEtsIz
+         XMmLDAJmnWCBTrV2+ohjDYWl/pxtCXd5Tp/VUckbb8i02vT4iSeZ/2iZxkGmWidRknE9
+         HwEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796314956; x=1796919756;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rSqrIgaUQuXo3fQQbkB49qFiUsv3luc4MsqREUVeq94=;
+        b=1Dw1t86ZB/beH+UYVNr8RKMxqwk25DwiTI75Tftmv1oODluhfFRFXVpc9cV2qghZBm
+         DBe0ko7IWoIMlBdy2Q50Yq0ip8fyCKKmKAXOWUXOH26KfqsLWxSuXn8XcubhpimbUZAc
+         7veQUolfaPCdEkoTE1N4/VrId5vVTh5E1+mF4EqJCupa17Ay1lWEkjL1MCS8J+Kv1RHv
+         lPPLU52YbUy/LNFJ+IR/xD8K4mEYaj1LDGB+oGEILsuJLchE9Aq6HbXP9Ffm/gMB5f26
+         LATsMXErwEaWsR1Z8okx4m0rhXX6ucpJeUP3BJQETwkVh63DsmMSNQJMHlsVi0VyR130
+         +CHA==
+X-Gm-Message-State: APuU4Z+S+eJHDJMLO58bNcAvY1qQZuKlScw+8Acha+MDZVxpCxWQ2OTs
+	FEhNWz+xq1/doXdxqVlpn+lp3ZEvPveWJ9jc+lgQQUCWnwst+nEQQXzo
+X-Gm-Gg: AZFdTZecEXIi9NqaqRnEHRkDbxfz3VQhN7T7RhxrXmdJoyyj4ItEqTFaTwVEFhEkedc
+	KUG5Ew9glujPRNshjLYJkAUCYNB2sz9IoMwi4jzAkmiHCYkL4z8mX+L7dh+19HAKdtdk2TK8HNR
+	ui1Qy6Wxf+v4LKbpJh8VfGtDAO26FAaZM88E3N8SL+2jLgrQn04CGdZfYKACc+TcR4Sszf/GX+O
+	CFmUQ52PDe+fpE65/G/uCd4YeMp5igdNtfFT46oNiomYll/dTWUv+CbnUbxZpH4tAt3GGNnniQI
+	+K0lZU4Gezgt7zEwQM5L+yH3rKHcr5pzfnneZmnN129AVobmxgtxnYZXHHdr4kJSPC/zLjmCJ5N
+	WJvIaoRX+Qr8f9bUs6fv6rjpOLYaxIDdxNhK7znZ/i/XFXrOtDxsYMS/LMQIlmVKAl+hskKogMv
+	D9fwrcXnqjMakpfLeDxMH1Q/tjMd5yX4Jvl1tXfwfoHYHk7qC6FmJZ2nrooJ05GlNc/Vh0fB74A
+	8WpnbryZGSYeL1SGp67Eu0j+guWCgQdN/Y7Nim9TY1EaENKyAGgVJjP0ovEK8ebQrJ/4VYafyIO
+	6OV9n7TUiIgA0/GfL+s1JwtpPuJtxTPSfsYxg5GQ
+X-Received: by 2002:a05:7300:6703:b0:387:4409:ac6 with SMTP id 5a478bee46e88-38744090d28mr2693057eec.35.1796314956139;
+        Thu, 03 Dec 2026 08:22:36 -0800 (PST)
+Received: from fedora ([2409:4070:8e95:7706:a0da:ff07:8e64:44dc])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3866f299d0bsm115614113eec.19.2026.12.03.08.22.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 08:22:35 -0800 (PST)
+From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
+X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowang@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
+	syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Subject: [PATCH v2] vhost_task: avoid hanging in vhost_task_stop() when worker is frozen
+Date: Thu,  3 Dec 2026 21:51:42 +0530
+Message-ID: <20261203162142.787153-1-K.Prabhakarr84@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203161527.188235-1-imbrenda@linux.ibm.com>
-References: <20261203161527.188235-1-imbrenda@linux.ibm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -94,104 +101,128 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2NCBTYWx0ZWRfX2cyPTkFsNYH0
- TeZNQBsceZXC0JIaUkyKiVDUiL1NUDUJsV2QKghkUg8mblMiXIAjD537gv8ITxYmtHIk6uwUAq/
- dCUhPFx6N6zSjVLpkVPhWK9ekuB1/kfxaPGdmMDar54fsZhwUENo+B0wBv3gxI9+I/6IVGLL7fX
- T9W6RjcHHxIHHHhiESFait0CP9UCB7MvCyJAWeVHmddhLudxQ52JpxgAEBn3mKxUY17cC9KoloG
- HKhJtFDH3GEa9gatzFAtJGA7K7mCRr9byNjPXjnKSCSkVAnIXc9tJA3pEseyrKVgYzUWswT8YmE
- c0Xn+NxSRatnmDZGx0Ehkfceb412Lcgjshw6hn0ldF3cs/nEO8dRDTknnQ+i89nEMMfYmrMNixT
- KOxq+DBwvBjPDDTIaCF4aRMjqKEc19X564uqHjOtszd/w4kQyExWOJuB4Qzn3e+qPpCsA9qTeeA
- 96ZvsDlKMMluuvPmdHQ==
-X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b1195a5 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=976DjLjq2lOgM8JfavkA:9
-X-Proofpoint-ORIG-GUID: B6XnrlB2L9qHtwt_5Z_IdGhWJRDFwz83
-X-Proofpoint-GUID: B6XnrlB2L9qHtwt_5Z_IdGhWJRDFwz83
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2NCBTYWx0ZWRfXwsNM1njE5ECb
- 7eqpaosUHi9Xw4iectkkn7xcFzTVlmFypXtLv3ZP1EtluzLKqaIiLz0x8pI0MsKXGzU+oy7RTm+
- 2wBp3gLejIDcWleY6qGRxwx7ehPfi4k=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
- adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030064
 
-Do not skip non-present entries, as they can be soft-dirty, and need to
-be accounted as such.
+vhost_task_stop() currently waits for the worker thread to exit by calling
+wait_for_completion(&vtsk->exited). But, vhost_task workers run as
+PF_USER_WORKER threads and call get_signal() when a signal or freeze
+request is pending.
 
-Check for the invalid bit together with the protected bit when
-determining whether to skip an entry.
+This causes an indefinite hang in the following scenarios:
+1. A process holding a vhost_task worker (for example, KVM's
+   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
+   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
+2. Another unfrozen process closes the last reference to the VM/device and
+   calls vhost_task_stop().
+3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
+   get_signal() immediately loops back into the freeze/stop trap without
+   returning to vhost_task_fn().
+4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
+   forever in D state.
 
-Do not set the protected bit if the invalid bit is still set; the
-invalid bit is enough.
+Fix this strictly in the signal_pending() slow path by adding a single
+internal state bit, VHOST_TASK_FLAGS_IN_SIGNAL, serialized under the
+existing exit_mutex:
 
-Fixes: a2c17f9270cc ("KVM: s390: New gmap code")
-Cc: stable@vger.kernel.org
-Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+- Before entering get_signal(), vhost_task_fn() acquires exit_mutex. If
+  VHOST_TASK_FLAGS_STOP is already set, it breaks out and exits via the
+  normal completion path without entering get_signal(); otherwise it sets
+  VHOST_TASK_FLAGS_IN_SIGNAL and releases exit_mutex.
+- In vhost_task_stop(), while holding exit_mutex to set
+  VHOST_TASK_FLAGS_STOP, check VHOST_TASK_FLAGS_IN_SIGNAL. If set, the
+  worker is guaranteed to be inside get_signal() (not running vtsk->fn()),
+  so return immediately and transfer vtsk cleanup ownership to the worker.
+- When the worker later returns from get_signal() (after thaw, SIGCONT, or
+  SIGKILL), it re-acquires exit_mutex. If VHOST_TASK_FLAGS_STOP is set, it
+  releases vtsk->task, frees vtsk, and calls do_exit(0) directly without
+  invoking vtsk->fn() or handle_sigkill(). Otherwise it clears
+  VHOST_TASK_FLAGS_IN_SIGNAL and continues normally.
+
+Because VHOST_TASK_FLAGS_IN_SIGNAL and VHOST_TASK_FLAGS_STOP are paired
+under exit_mutex, exactly one side frees vtsk, and the worker can never
+access vtsk->data after vhost_task_stop() returns. The !signal_pending()
+hot path and non-frozen teardown remain completely unchanged.
+
+Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
+Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
+Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
 ---
- arch/s390/kvm/gmap/gmap.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+Changes in v2:
+- Removed per-iteration exit_mutex locking in vhost_task_fn() and
+  refcount_t on struct vhost_task per Michael S. Tsirkin's feedback.
+- Restricted synchronization to the signal_pending() slow path using
+  VHOST_TASK_FLAGS_IN_SIGNAL under the existing exit_mutex.
 
-diff --git a/arch/s390/kvm/gmap/gmap.c b/arch/s390/kvm/gmap/gmap.c
-index ca196a474f83..3d381f63e4e8 100644
---- a/arch/s390/kvm/gmap/gmap.c
-+++ b/arch/s390/kvm/gmap/gmap.c
-@@ -584,8 +584,9 @@ static union pgste __pte_test_and_clear_softdirty(union pte *ptep, union pgste p
- 						  struct gmap *gmap)
+Tested with the syzbot cgroup v1 reproducer, custom cgroup v2 and SIGSTOP
+(SIGCONT/SIGKILL) reproducers, and a 50-iteration race loop under KASAN,
+Lockdep, and KCSAN with no vhost_task warnings or leaked worker threads.
+
+ kernel/vhost_task.c | 30 +++++++++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
+index 3717885a5..4fd38e092 100644
+--- a/kernel/vhost_task.c
++++ b/kernel/vhost_task.c
+@@ -11,6 +11,7 @@
+ enum vhost_task_flags {
+ 	VHOST_TASK_FLAGS_STOP,
+ 	VHOST_TASK_FLAGS_KILLED,
++	VHOST_TASK_FLAGS_IN_SIGNAL,
+ };
+ 
+ struct vhost_task {
+@@ -33,8 +34,29 @@ static int vhost_task_fn(void *data)
+ 
+ 		if (signal_pending(current)) {
+ 			struct ksignal ksig;
++			bool dead;
+ 
+-			if (get_signal(&ksig))
++			mutex_lock(&vtsk->exit_mutex);
++			if (test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
++				mutex_unlock(&vtsk->exit_mutex);
++				break;
++			}
++			set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
++			mutex_unlock(&vtsk->exit_mutex);
++
++			dead = get_signal(&ksig);
++
++			mutex_lock(&vtsk->exit_mutex);
++			if (test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
++				mutex_unlock(&vtsk->exit_mutex);
++				put_task_struct(vtsk->task);
++				kfree(vtsk);
++				do_exit(0);
++			}
++			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
++			mutex_unlock(&vtsk->exit_mutex);
++
++			if (dead)
+ 				break;
+ 		}
+ 
+@@ -88,13 +110,19 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
+  */
+ void vhost_task_stop(struct vhost_task *vtsk)
  {
- 	union pte pte = READ_ONCE(*ptep);
-+	bool zero = pgste.zero;
- 
--	if (!pte.s.pr || (pte.h.p && !pte.s.sd))
-+	if ((pte.h.p || pte.h.i) && !pte.s.sd)
- 		return pgste;
- 
- 	/*
-@@ -593,9 +594,11 @@ static union pgste __pte_test_and_clear_softdirty(union pte *ptep, union pgste p
- 	 * running, do not reset the protection, leave it marked as dirty.
- 	 */
- 	if (!pgste.prefix_notif || gmap_mkold_prefix(gmap, gfn, gfn + 1)) {
--		pte.h.p = 1;
-+		if (!pte.h.i)
-+			pte.h.p = 1;
- 		pte.s.sd = 0;
- 		pgste = gmap_ptep_xchg(gmap, ptep, pte, pgste, gfn);
-+		pgste.zero = zero;
++	bool in_signal = false;
++
+ 	mutex_lock(&vtsk->exit_mutex);
+ 	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
+ 		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
++		in_signal = test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+ 		vhost_task_wake(vtsk);
  	}
+ 	mutex_unlock(&vtsk->exit_mutex);
  
- 	mark_page_dirty(gmap->kvm, gfn);
-@@ -625,9 +628,9 @@ static long _crste_test_and_clear_softdirty(union crste *table, gfn_t gfn, gfn_t
- 		return 1;
- 	do {
- 		crste = READ_ONCE(*table);
--		if (!crste.h.fc)
-+		if (!crste.h.fc && !crste.h.i)
- 			return 0;
--		if (crste.h.p && !crste.s.fc1.sd)
-+		if ((crste.h.p || crste.h.i) && !crste.s.fc1.sd)
- 			return 0;
- 
- 		/*
-@@ -635,10 +638,11 @@ static long _crste_test_and_clear_softdirty(union crste *table, gfn_t gfn, gfn_t
- 		 * currently running, do not reset the protection, leave it marked as
- 		 * dirty.
- 		 */
--		if (crste.s.fc1.prefix_notif && !gmap_mkold_prefix(gmap, gfn, end))
-+		if (crste.h.fc && crste.s.fc1.prefix_notif && !gmap_mkold_prefix(gmap, gfn, end))
- 			break;
- 		new = crste;
--		new.h.p = 1;
-+		if (!crste.h.i)
-+			new.h.p = 1;
- 		new.s.fc1.sd = 0;
- 	} while (!gmap_crstep_xchg_atomic(gmap, table, crste, new, gfn));
- 
++	if (in_signal)
++		return;
++
+ 	/*
+ 	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
+ 	 * freeing it below.
 -- 
 2.56.1
 
