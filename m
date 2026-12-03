@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796320626;
-	b=BG420+PgnbvIKa23Qt4VojjKU7BQIlh0htp1ws6IcgcQdMw/jg2NZiYIOZb4rZiA6Bnu
-	 +vgTOxkM5LFfVZAcgS5KAKD6+mjJxI8Ee5Wb69EYJEOEZH0kwaxnrdqfU0clTt+ollEP7
-	 M6fb8Bza6HvcfzgSvVupj/dI1ktMo3Wi9Bt4vYBEM13JPuApXQ61KyD4FUT8MQGGfzrHP
-	 zgCLerHYXo9g9/AIq30nAYyFCYrDAFmsH5d/u8+zJyi/sz0t73D9MOqBgpIE7bw7fMv+J
-	 vgObQyIWtyV+JTfDgQO1JskA9j/a4+zYhzwIAjAxUHZgSCbvo8psi752n/mBHpsfaJA==
+	t=1796321062;
+	b=ESttyMdLNjXfgC5OMXienVPT6cqRgRePmJpQll8Vqt9rm5gtkvob57PdlS8KLqHKj4jB
+	 kRoGzVhVv6kuA2YZSjb9rgAA8e28FPaN1fZCBHi+AlwCJPvbBU+abIkCdCPVQAzFUsf3n
+	 y4sni8UmisrXYXlcOSQZIwQ/zx0WS2rDn1HiqxwQ4BEXbXSEQ+YhURqv5KCMOaMAFWU/f
+	 aHi6mMz4S0LfKnyMFI4NrKKHoJOMnfQv+bJYd3oVFm1As3SNEbgLgvbKCg65X72O8T5Wi
+	 /HEQh9CEC+C4lKbEgvQWymkySqYLjQgjro09zvLoKinn/ZSBPKn8MPC0ALS5EKaYyDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796320626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321062;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=PAf0gr3zUwk1aupGHBPyeeZuoyboJ7xhCcnIiUVngRE=;
-	b=ucwg1nIh14Zom6ZdaqamJCQ1/Q+LWewixRIf1kRwdJLR0nlXeHEM+aFtKYmi8X31FCW2
-	 wovgqIa2n1nwRErnPHQWk4sylTzV4spLzqpeghEZt2AcYaxfhlz6Z/tMvo91glPW0+dkf
-	 y2rqV8oKiNZhcxTcA5r8yR2hSPLXrZ1sjBVjxEIc1+DBPgaO8o2ZmvikPyR+YphXBecMs
-	 XXagko88Mm5NOfMdFGI3ngL2dPgFi7vbuYbl/zuTT4MirwOv/pnB05CDHYeXwmUIp3DrP
-	 eZiQbXIY+XOkFPmEXHIdNVO64pjvE1hbC9lreuuIfH9N0I65ydipeSUzCEQZ/rAbPEg==
+	bh=4NkMpE4EsdIALEanEYXGo2qCFOG/bW7hjBojMCscQnE=;
+	b=vuftX2zFE3AlZNz9Ji6F3hCj+0Z/SodYgAs8xFBzeJ80q2rcCBI5xBbWl3UWHYaaFwW5
+	 CgtiaLFe98a+Ji0KsgI9Z7yYMI/Sb0Rw4HjzpABgsSXwH3s7UsE8g/KHDweK4uuTmJw8Z
+	 Zn5a3ol9pHJ6wG0n3zHYt0UpO70naC6H6ZbQx3poygZENH1EBzphEFedy2LmCFVhbzLQR
+	 IA9yAkZiCUe9K6I78/OzCnPDezhbVCuLb62AL3w0cL+xkX2UuJQD9mA4jNvW+W3HKusb9
+	 mwl3QS3a9MZg2TJ85W0o/HX9ebZk4PwcNEmmJqOgd+hXPDPnlQgnK1UCPex3jE65VfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cNCTJ3KQ;
-	arc=none smtp.remote-ip=209.85.210.199
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mH1HQgqT;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07047606A322
-	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 17:57:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07047606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F5E606A337
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 18:04:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F5E606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cNCTJ3KQ
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8b7cc3f8a4aso49312b3a.3
-        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 09:57:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mH1HQgqT
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4b76a2b95so116055a91.1
+        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 10:04:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796320625; x=1796925425; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796321061; x=1796925861; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PAf0gr3zUwk1aupGHBPyeeZuoyboJ7xhCcnIiUVngRE=;
-        b=cNCTJ3KQi2livyNvmwe/zEug/uvVESfAx6+SKZ+J+CFNPgp4QVcxOtNiBvdmIA5OUq
-         rJGX+3b6T97DrIRqunqOQN+Ku74F3YWnM8KkuvK7tqOKtTcDWgcT8uoFp7NlredoxMi4
-         ulFLxqDxJ7oQIV7aL1vrG73830USOB3nGs8AuZMCvU0Jpxr/PjmRq7mgNuXy0CPpUiL3
-         JlGdttwIwGuyfVA0/tMYmEve8o61zzIAcVHp3Pmu1aTuixUurihO/kN+NtSBj/WHroUK
-         N75C4LBjbMt3xdfXPRcnj3yG1bXgLyhFXGS/oU5vTKE4WF+VOrDoj0BgjkqJILKyT/xF
-         Syow==
+        bh=4NkMpE4EsdIALEanEYXGo2qCFOG/bW7hjBojMCscQnE=;
+        b=mH1HQgqTO0UTqqBgK0V82ykGUt3L4Nc7rIyh+vAPGl/6MoPSgdRdYRas1vHqTFjAuO
+         0sZKX0HHgEYW5nxFPDaOweXi2mM+MwArwo1jEgGygbnQ8j0DKYRAT9a0ZfkLfkJLPNbQ
+         yxZk0+rTtv75rKaq3iMaUyss8OFhLDi1TbZWTlOpG2oDBG2FCEXa6V0KCQ9Xmr+3meai
+         5RjH67+JkM0plQKXytlH6xZcrPK1fmXltg9iWKlZ+TQy505WpTl6EHnsB7WyiFWL1+0e
+         B1Jq1s03hTzodwhUjolJso1hST6YTuEOFwV80x8ocsVji1SFmP7OknGeWnlwB5RBCtR6
+         vwkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796320625; x=1796925425;
+        d=1e100.net; s=20260707; t=1796321061; x=1796925861;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PAf0gr3zUwk1aupGHBPyeeZuoyboJ7xhCcnIiUVngRE=;
-        b=wUCoPPzqlwle1MjgLlGfGd4PtuuwfNvHcW3xT0VsbY7Wk5zcj1H9hBAv3oaYB6Aaf/
-         mclrDACINrDf3Tv6qwPrtzx2kGxA1PSpe3eOhMJTzPbnvv9l2zXoubJdQHlheZBjT2r2
-         JzWGB6ITf/mVMgO8fPS1L0WMk3L+LR7MoSnD8zCaJW90NSoX8beEU4cpc7q2r7OytCWe
-         syggEG7NfD7mAWZVUcLTfEZNCOha0pgs1ixA9ETAzH5+QX0bWpRmSRv562IStHf+GzYc
-         NOXFhPQJUmcneus9kAWXKduhsAwfaqGB7SAtucjcBuwlav0ORr5FcYCqCTw0nbbeS+Kw
-         5zpQ==
-X-Forwarded-Encrypted: i=1; AL+hErFXB29xkC+egStzz5qvk2+WyYXbB5NENl5GGPpPsVEnwqgZ3rem8qnmBMDfHpPkVRtICsM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lUz/qMLApBFs1/9q5Z9J+Ud7ZqZ5qmS13hlB3uLmQqS7xX1ms
-	oFA0DZ9AIN8IaLlIoe79w6fm2BXfa6ict7Yv/4zIWTyFL520XpT08Xe0evupu7S5QBFtnYhKf35
-	2NiE26Q==
-X-Received: from pfbkh9.prod.google.com ([2002:a05:6a00:9449:b0:8a5:a56c:9408])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:14c3:b0:8bb:1a7b:bb8
- with SMTP id d2e1a72fcca58-8c8792b690fmr42464588b3a.3.1796320624876; Thu, 03
- Dec 2026 09:57:04 -0800 (PST)
-Date: Thu, 3 Dec 2026 09:57:04 -0800
-In-Reply-To: <OS3PR01MB1025187BCC2CA35B063090CCFE7462@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+        bh=4NkMpE4EsdIALEanEYXGo2qCFOG/bW7hjBojMCscQnE=;
+        b=NwtaD3zwAjcEjWD8+2EgXZAXrpVDMYPMkqLherwitRXv3NYZUdX4tbE8UZYFpJQlJm
+         xxrzB8kwjF3lNvwl6tvyUZF+fddbYxNyo740GRFYOHRUpr3s6T0rD7Nf/TInMYJO2mQa
+         +lnostf+v0m20wbCwOB+BcvKK8IeL7WjdpAA62WqsyQ69Wmq04wcWF6eFgqvKlAnR8Yl
+         kqVWyYJ6lM6H2YTBA1JuGeTz9sd5zDFVVBABDLb7YSLjA5tgPpNfORMRAmSAU4HomWhW
+         MSFI5Bm4zG+QcENLF5mki7GiTh0L1YJI7jiQs96vSKLo3na9T57LYeqVcMx4jDXhg2D6
+         VzdQ==
+X-Forwarded-Encrypted: i=1; AL+hErG/aErUC+qG+QQRuoR37X3DvVAUszQeC2tNAKEmy03CfjUpBiFnvI6VWeZEjCygTT+eFvs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8EH/ztHT0Dnvw18mQlCORu4I7soHoTYIcn8smKpc1NmM2BXvJA
+	j5LvBLQ/Pdtk45R2x1JcVV3e09vMH4Hgp8ql3xFoHaibiTUT2cK78/44Ore9yH9kcUxfwa7sa1V
+	RRR8LfQ==
+X-Received: from pjqa9.prod.google.com ([2002:a17:90a:a509:b0:3b5:d945:5cfc])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90a:e705:b0:3a5:147a:3b63
+ with SMTP id 98e67ed59e1d1-3b41c7e11bemr43543060a91.8.1796321061333; Thu, 03
+ Dec 2026 10:04:21 -0800 (PST)
+Date: Thu, 3 Dec 2026 10:04:20 -0800
+In-Reply-To: <b065dcf1-9dd2-4198-8864-d4aaacf58229@tum.de>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -78,63 +78,38 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261120-gmem-fix-gmem-max-mapping-level-v1-1-108788914fe8@google.com>
- <OS3PR01MB1025187BCC2CA35B063090CCFE7462@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Message-ID: <axGtcHcmMbT1EXdD@seanjc-mac.roam.internal>
-Subject: Re: [PATCH] KVM: x86/mmu: Prevent hugepage recovery on
- non-guest_memfd private GFNs
+References: <20261118133741.1185904-1-manuel.andreas@tum.de>
+ <CAO9r8zO480eWUqDA6a-4P_tKv2D9Bd5tKNdG79uUBAVtmT15aw@mail.gmail.com>
+ <3aa3966f-3fc5-423e-b44f-007a5db2acc7@tum.de> <CAO9r8zPvuiwH2o5CL3bvuKUeiNkedYmrOmpk99+LTKLegf70Yg@mail.gmail.com>
+ <845e14de-092e-41ad-9a45-203c79b9189d@tum.de> <CAO9r8zM6bZrx1KZLvnG0kqsFcnYtWbaN2Wh=K_F6a5U5xp2HVQ@mail.gmail.com>
+ <b065dcf1-9dd2-4198-8864-d4aaacf58229@tum.de>
+Message-ID: <axGvJDhE_S8Jpvbg@seanjc-mac.roam.internal>
+Subject: Re: [PATCH] KVM: nSVM: Reject EVENTINJ of #BR/#OF into a 64-bit L2
 From: Sean Christopherson <seanjc@google.com>
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: Ackerley Tng <ackerleytng@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H. Peter Anvin" <hpa@zytor.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	David Hildenbrand <david@kernel.org>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+To: Manuel Andreas <manuel.andreas@tum.de>
+Cc: Yosry Ahmed <yosry@kernel.org>, kvm@vger.kernel.org, pbonzini@redhat.com
 Content-Type: text/plain; charset="us-ascii"
 
-On Sun, Nov 22, 2026, Jiaming Fan wrote:
-> On Fri, Nov 20, 2026, Ackerley Tng wrote:
-> > +		/*
-> > +		 * is_private (set in VM attributes) should never have been used
-> > +		 * with a non-guest_memfd memslot. Return PG_LEVEL_4K to prevent
-> > +		 * hugepage recovery.
-> > +		 */
+On Wed, Dec 02, 2026, Manuel Andreas wrote:
+> > I agree that missing consistency checks often lead to problems and that KVM
+> > should generally not rely on hardware to do the consistency checks. But
+> > it's a tradeoff given the complexity/subtlety of this.
+
+Agreed.  And AMD has made it abundantly clear that all bets are off with respect
+to ordering if VMRUN exits with SVM_EXIT_ERR.  If there's a real world impact due
+to this flaw, we can reconsider, but as-is IMO the complexity and fragility isn't
+worth being technically correct.
+
+https://lore.kernel.org/all/a523c8930e82f897d6fdfb4f05a283a6e2649414.1794244450.git.prsampat@amd.com
+
+> > It's ultimately up to Sean/Paolo whether it's worth the complexity or
+> > not. It seems a bit too much to be worth it imo.
+> Then I'll wait and see if they even deem this worth their time :) thanks!
 > 
-> Hi Ackerley,
-> 
-> This comment feels a bit odd to me. KVM does allow marking a GFN private
-> when its memslot has no guest_memfd, since PRIVATE attributes are per VM,
-> not per memslot.
-
-100% agreed.  And FWIW, I don't love the code, but I also can't come up with a
-more elegant solution.  To address both to some degree, I'll squash the below.
-That way it's more obvious how/why we can end up with a private GFN without an
-associated gmem slot, and it makes me dislike the one-off check a bit less.
-
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 8848ebd9feac..408187ccfdc8 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -3489,14 +3489,10 @@ int kvm_mmu_max_mapping_level(struct kvm *kvm, struct kvm_page_fault *fault,
- 	} else {
- 		max_level = PG_LEVEL_NUM;
- 		is_private = kvm_is_private_gfn(kvm, gfn);
--
--		/*
--		 * is_private (set in VM attributes) should never have been used
--		 * with a non-guest_memfd memslot. Return PG_LEVEL_4K to prevent
--		 * hugepage recovery.
--		 */
--		if (is_private && !kvm_slot_has_gmem(slot))
-+		if (is_private && !kvm_slot_has_gmem(slot)) {
-+			WARN_ON_ONCE(gmem_in_place_conversion);
- 			return PG_LEVEL_4K;
-+		}
- 	}
-
- 	max_level = min(max_level, max_huge_page_level);
-
-> I could reproduce the WARN with a KVM_X86_SW_PROTECTED_VM on AMD (nested,
-> not TDX), and it's gone with this patch.
-> 
-> Tested-by: Jiaming Fan <fan.jiaming@hotmail.com>
+> > If we are worried about an invalid vmcb12, we can filter out injected
+> > #BR/#OF on 64-bit. This won't honor the consistency check, so it's
+> > arguably a regression from an architectural pov, but it protects KVM
+> > from the failed VMRUN. I am not sure if that's better than the
+> > proposal here or the status quo, I am just thinking out loud :)
+> IMO that would be misguided, since a failed VMRUN itself isn't ever a problem,
+> so really architectural correctness should be the priority. 
