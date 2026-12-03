@@ -1,81 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317586;
-	b=rJH7DJhE/kFYTD7xNlN+FUpAJVUgUMvvOlRqtt0UqAQghwA6x3aet/VKNG5s81m28Kb+
-	 aNq6BWiDRFSnTjPauWCKDbzVYVjdeDakvNeR4iqwzwKSA4iqBy4mQzhzyn9YNxc2TlZwR
-	 mTKudp9T9RTAUa9jO/qkTiGSy1pd47cVx73p811PYB//lN7ZxgXb2ZXZFhUx6yuNNoSo9
-	 witybdblI3UUlkRAlIHc2GJc+yfo4n8dJEHyVW583xsP8qC2Sg/OgF+zO6KGrrz6nVwnZ
-	 Q0490jyMqGAbmUxyZLKzwbM4IejFOltvoO9Q8OIMQ9IF/ISSaVJm8PHh9niQS8Oa67w==
+	t=1796317636;
+	b=AXl+4ZwpP2oCqYz3YglMN/iqidocFpEFUlx+IJOt2Kc7xTu1yRnBcP0dQosji1i3WbgA
+	 BeUhgh0b7DNlv4NohcElfBNYgkGwMux9fkMV7tolM4UC4T2x82yKH0CNMSTF6pP7SEADS
+	 x+nSmsbC7tzECogHkrXepDxduYutUsOOk8MVWHpsDRlROlm0T1nGgi0hXQNfNJLcdYPp/
+	 6DpfDmatbw/MP8cCsrQ86n/1v1UnaaIGR/RFvDqBMFSSXz1ybSSktTOJguhzq4RelTb6p
+	 kOc6TBp/1Ba6IxfTzqZ6HfdI+QmHSFJZk+vD09kL4HZtMaNiGNFcAJg3ff9Bh6ewTNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317586;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Nqbgyd0bqrJRRwQ/8XmFhph5ke7tRJ9ZlmC8ShGLpS0=;
-	b=kKqAwO2vxUKbcl8mI397ABd46Pxg8fyTLeccSYF6G2TcM65DPVSHie2vuOMrQAuGgzFs
-	 TfowBllqfMg18e3yZu8okspJYttFYrgoluFM0n0YujipKPFjBhUBjiVMtsUE0+M5mCRpo
-	 0q/ShYPPqwLtV26dbDGBgR/l3c0F1etxpuSxBg9ND4yAfd0YxdWzLCebU9wWPNyBn5TY3
-	 YITTbB8ImlOWocNQhIeIJjQfDaK6BHPOm+KXS5eLMkCPpaIAk/ORRCq3lI167nmN5hwoy
-	 v8UWZ1JT5+xi7Xsv+bbMJSndjAaeDO51F3g/3UDRQ9ymWg0vlkJeJ3IgyQrSkzYuW9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317636;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=596hK28DmbBls523ydZWgrstwXbDi9GrjnOYfZvYyNU=;
+	b=RTp9qtYpSNPwRUOzyw8X6AgPJX0wTtgjd6/cPS+VCsrudTZvWTqvoN55hi5oRYUMbXd4
+	 u6BJKPEcFKDn4ZTkHrmkvg+ktXYVr5qgWUjU1Cua+OAKx/acmR7TYFX6CZktVnklA+nVt
+	 b+/CXRPtrflqJorq3NoK1M0NrUMQBAKzL4drhSyvKA7sEyUMaAb43Yk7D1j2WuDWYGtY0
+	 YxJlmei3jNDCUi+j1ilY3B+rG0T+yhS0bag06+7PppfXbHeTymo6wlRuITb1ew94Y8plF
+	 nMUiPLAB0aX9hfELwVjtHU633FRc7kCpXdBCjUyN/NhnF/a0uSNufMsZ3/KBvKSqeng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=svxPEduh;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f8Tbvjjn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57562606A322;
-	Thu,  3 Dec 2026 17:06:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57562606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A283A606A33A;
+	Thu,  3 Dec 2026 17:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=svxPEduh
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3G4Yr13981898;
-	Thu, 3 Dec 2026 17:06:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=Nqbgyd
-	0bqrJRRwQ/8XmFhph5ke7tRJ9ZlmC8ShGLpS0=; b=svxPEduhfFtVjr9TMyVNyA
-	lSSj1oEZL4fj6SgZg7e08FAKwf8e9LK1L7zO7pgCq/26Y+jAtP6OqrniI0uxbVmC
-	2jgxeLANnnQ1SUnW+HpkvOExkuRYoVCsnWIrsFq9P7FisXwFzZIJrjdeL7ugaeb3
-	EvXkrTTGV5Rb7WfNak6x/G/SOSzLPWOkoAg9llL9myz9IidTAT8NGkDpXbrxN5H/
-	Y3jU7ITxNIKuAYigXVZYmmXnXKNnafMSDPtNpDE//mRLw2tNoUM1MXiN+5PRS+0N
-	FQ4ohN4jWxyypvHVxIjU9W2vMvPMwJNLtjQJT5Ab3GYQgh4FxPRPZKPJ3u/Q4HKQ
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf484xa-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 17:06:24 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3Fp7U7771790;
-	Thu, 3 Dec 2026 17:06:23 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb7h9970m-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 17:06:23 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3H6MNO30671520
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 17:06:22 GMT
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 578CD5806A;
-	Thu,  3 Dec 2026 17:06:22 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6F16158068;
-	Thu,  3 Dec 2026 17:06:21 +0000 (GMT)
-Received: from [9.61.141.27] (unknown [9.61.141.27])
-	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu,  3 Dec 2026 17:06:21 +0000 (GMT)
-Message-ID: <6fcbafbb-995e-4623-9cdd-c6378039101a@linux.ibm.com>
-Date: Thu, 3 Dec 2026 12:06:21 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f8Tbvjjn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B21FB1F00898;
+	Thu,  3 Dec 2026 17:07:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796317635;
+	bh=596hK28DmbBls523ydZWgrstwXbDi9GrjnOYfZvYyNU=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=f8TbvjjnsA+wEKpVXmDE21lGSaTo0Dvc+AgloAiM9dfHT9Kj2+ou01DVjvC1n8JOl
+	 lRkr7a7FC+a4capRGIa9kEmJbO3k4qB69u3FolnGqDSncSXLBllikOiO0eN4XWAw7b
+	 P+wP8iKpBCOmc9PcgqLTGrVRYCaFFDUuYXtfotVLQUl8L7GgkuqPlYKNBKjWrUBltV
+	 sssceLK3k7/5713HdIJ7G4D3r/ijNuADyqTj5Pjjv5eAVqrCUoFFY4j7T6gH+yb0L8
+	 qq6bS/0RpLZk3mh6SaKOsEdhwaaRebFz9InXUHc9ld83pZfD5anq4U518RJrUvT8A9
+	 189VpadIpEmpw==
+Message-ID: <7dd16b92-612e-4d90-a705-f2b5e918845c@kernel.org>
+Date: Thu, 3 Dec 2026 18:07:01 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -86,115 +52,138 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] s390/vfio-ap: Unregister the debug area on init failure
-To: Haoxiang Li <haoxiang_li2024@163.com>, pasic@linux.ibm.com,
-        jjherne@linux.ibm.com, freude@linux.ibm.com, dengler@linux.ibm.com,
-        hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
-        borntraeger@linux.ibm.com, svens@linux.ibm.com, mjrosato@linux.ibm.com
-Cc: linux-s390@vger.kernel.org, kvm@vger.kernel.org
-References: <20261203161237.1025099-1-haoxiang_li2024@163.com>
+Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct map
+ 1G page support
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+To: Dave Hansen <dave.hansen@intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: sashiko-reviews@lists.linux.dev, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org, kvm@vger.kernel.org,
+ Sohil Mehta <sohil.mehta@intel.com>
+References: <sashiko-outbox-243896@kernel.org>
+ <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
+ <aw9DMRzXjaJmTGQQ@e129823.arm.com>
+ <36d2dc8f-0bba-40e3-9d69-d0d3feb9e77e@intel.com>
+ <axB5fhoV2W9lZmZy@e129823.arm.com>
+ <23c24c39-0fc9-4d56-a762-29fe3421552f@intel.com>
+ <axCX__5GSm1nGo5t@e129823.arm.com>
+ <737e6641-12fa-41b8-a87a-e64032483ced@intel.com>
+ <9854d654-b076-4627-81f0-1c594f140a4c@kernel.org>
+ <e571530b-afe0-4706-b94c-ca9e64c70c74@kernel.org>
+ <axEzokrHgG-UP5Qi@e129823.arm.com>
+ <97de3320-c9ef-4658-a358-d330ee6909d7@intel.com>
+ <58e73673-d5f8-4eec-ac5a-3b8f0b562073@kernel.org>
 Content-Language: en-US
-From: Anthony Krowiak <akrowiak@linux.ibm.com>
-In-Reply-To: <20261203161237.1025099-1-haoxiang_li2024@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <58e73673-d5f8-4eec-ac5a-3b8f0b562073@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2OCBTYWx0ZWRfX8YDpexrQIFRP
- cdUSQdBUiKqhRTIs0k8GzKpIQ2k6lfIcyI1xEgVTeqY+Us0OHZI1iFQ3OQ1hm+LQZKQkB3hJd9C
- VV9ohP0f//UimGoEgaQYiAk7wHop3jI=
-X-Proofpoint-ORIG-GUID: azvc5MRAQ8pwIlnsi6CD3LKxGbb9DKpe
-X-Proofpoint-GUID: lzucFrL1aw20ZV9ubi_LZ7CCmNOrlt--
-X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b11a190 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=Byx-y9mGAAAA:8
- a=vzZDoVSaex-pGUTn8yUA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2OCBTYWx0ZWRfX3z6nkUDWSGif
- bMqn9TuHsJYZw0j3ZRyEyTDBKUPXrk9wLeNTuRHeUej6vcjXgmZKtVcb3GGnk8WwpNWdhnrU7fy
- 4lFa9aRK4iIIiL2O5vJeWjUSUgaRkCiWk7dGOuCEbN5Aq/pTxfNZT/dNILTM6nQyn6Penu97Gvh
- C6beC/JTT6B+g6tO+DjRqn1+CAoCKsoYkfZEqQqF4Ge3WMHwsq9xNc7TVUExqtXL3RW+0Yn8fZb
- /6hpkTEmrgCMkFEVy2tEnGx+JUyAXD903H+gOELKfNbM3XDy8268Pt5IM6FRRfFer5MfYC+H+9+
- 4peqbFTimpfe6hHzNkBmKwilQCdiQTOt5GGUEmPZDhyu8MbwzGVUPMhCbJtofJ9GbYL4Y5rJKSb
- M68ysIxsRUZtAkrdBzJreLTj9Rh3Q75e1HVkB8zDlYeX7cXBHuJjdpcKM/QV8swu3Gxtig0PyD+
- GPUmH5mYL47VvndPWTQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030068
 
-
-
-On 12/3/26 11:12 AM, Haoxiang Li wrote:
-> vfio_ap_dbf_info_init() registers a debug area via debug_register().
-> However, vfio_ap_init() does not unregister it if any subsequent
-> initialization step fails, leaving the debug area registered.
+On 12/3/26 18:04, David Hildenbrand (Arm) wrote:
+> On 12/3/26 17:56, Dave Hansen wrote:
+>> On 12/3/26 01:17, Yeoreum Yun wrote:
+>>> So for the Dave's question whether we *need* this fix. I think yes we
+>>> need it since commit d367cef0a7f0, seems only handle for first 1GB not
+>>> later 1GB area.
+>>
+>> Hi.
+>>
+>> So, Sashiko is good at finding bugs in code that's _around_ the patches
+>> that it is reviewing. I think that's what's going on here. It found a
+>> real x86 bug that we should fix.
+>>
+>> But the thing I'm asking is if that bug fix should be a part of *this*
+>> 20-patch series. Does the bug that Sashiko found actually stop this
+>> series from working in some way? If so, the fix should be a part of this
+>> series.
+>>
+>> If it doesn't actually impair this series, then I was thinking we should
+>> just take the bug, fix it in a separate patch, and send it upstream
+>> separately. Then you can just ignore it.
+>>
+>> It's looking to me like you should just ignore it, and let us fix it
+>> over on the x86 side.
+>>
+>> What do you think?
 > 
-> Fix this by calling debug_unregister() after unwinding the resources
-> acquired during initialization.
-
-Why not just move the vfio_ap_dbf_info_init() call to the end of the
-function? That would eliminate the need for the goto's
-
+> From what I udnerstand, it's a preexisting issue, but we now make it easier to
+> trigger to the point that we likely do care about fixing it first.
 > 
-> Fixes: a084c44eaa6a ("s390-vfio-ap: introduces s390 kernel debug feature for vfio_ap device driver")
-> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
-> ---
->   drivers/s390/crypto/vfio_ap_drv.c | 30 +++++++++++++++++-------------
->   1 file changed, 17 insertions(+), 13 deletions(-)
-> 
-> diff --git a/drivers/s390/crypto/vfio_ap_drv.c b/drivers/s390/crypto/vfio_ap_drv.c
-> index 8e69ed286bb9..9236c77e6a4c 100644
-> --- a/drivers/s390/crypto/vfio_ap_drv.c
-> +++ b/drivers/s390/crypto/vfio_ap_drv.c
-> @@ -173,28 +173,32 @@ static int __init vfio_ap_init(void)
->   		return ret;
->   
->   	/* If there are no AP instructions, there is nothing to pass through. */
-> -	if (!ap_instructions_available())
-> -		return -ENODEV;
-> +	if (!ap_instructions_available()) {
-> +		ret = -ENODEV;
-> +		goto err_debug;
-> +	}
->   
->   	ret = vfio_ap_matrix_dev_create();
->   	if (ret)
-> -		return ret;
-> +		goto err_debug;
->   
->   	ret = ap_driver_register(&vfio_ap_drv, THIS_MODULE, VFIO_AP_DRV_NAME);
-> -	if (ret) {
-> -		vfio_ap_matrix_dev_destroy();
-> -		return ret;
-> -	}
-> +	if (ret)
-> +		goto err_matrix;
->   
->   	ret = vfio_ap_mdev_register();
-> -	if (ret) {
-> -		ap_driver_unregister(&vfio_ap_drv);
-> -		vfio_ap_matrix_dev_destroy();
-> -
-> -		return ret;
-> -	}
-> +	if (ret)
-> +		goto err_ap_driver;
->   
->   	return 0;
-> +
-> +err_ap_driver:
-> +	ap_driver_unregister(&vfio_ap_drv);
-> +err_matrix:
-> +	vfio_ap_matrix_dev_destroy();
-> +err_debug:
-> +	debug_unregister(vfio_ap_dbf_info);
-> +	return ret;
->   }
->   
->   static void __exit vfio_ap_exit(void)
 
+To be precise, it did trigger on CPUs without support for 1G pages. Now it would
+trigger for:
+
+* nogbpages,
+* debug_pagealloc=on
+* CONFIG_X86_DIRECT_GBPAGES=n
+
+Your call as an x86 maintainer whether that's acceptable :)
+
+-- 
+Cheers,
+
+David
