@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293390;
-	b=Qhndx/PQE+oJUXaC5I2QqUnEjY6VMveaCaxclqJPtjUv6jut3MaeAPLZqwcT+YN4S2J6
-	 wE1IQSvhPGFBHEEk40ej2tOK3kTuHwK5l/PFmCTxJVm2APs8zLxfIvtWw7UCS0awVCQtN
-	 OZL/AWfE9x48yHUr/nWYgoQN+FzMdQf9RsOu6zHpDKeh0Xc33wfwP8PS5EUTzHxoFC40p
-	 bnDpmVafkc5YlrMPmdhVNYq/o9PllHw0/6gc5YlSZPzVIhdoQrdsLBJFLYTBjn5zXDCTt
-	 mtriabO1DKp3J2OVeUZCv1aP/M6M0pT3XGsmwNkdV2pKaShVluf4OxZNV3+yaY5VUwA==
+	t=1796293570;
+	b=k9iK7rlw2gVMZwdpvRfOKX9WsW6h/zfSXJEheQl7Nk/QrqUw1R/5/H+dTu02UzeP2Lvb
+	 YQATtlTBuLs9hf00QilSQ7BD0W9UcTCpLEN69fxcxDgcyVwQqPqy4moq/hJZEDJrP2qsz
+	 QXtgp+9kN3V2pVweI/7syzTmcBDn3I9O5/6VJ5tJMQoLYqxNh9MapV4zdLbdX5wNEdEqm
+	 SyGrsgmYWbKaL0N6VNbU149Rx88uzd5FmlGxw8CZ6mIM8vqaR3toNRww6rvNLLvMnRIZE
+	 9XRNnUD7KHloqch6aGLTfX42z1KKKqb2QVsOk14Hdr/z6Nf1G1sfXyW1muzYW4cCGJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293390;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=RU484H9OqMJ7VhvtMCgvWDMS19FgKB4zQYXWFcIj7/U=;
-	b=TYoLp8oPlOEDcafLek8EaFhRYP3Hayjw0vG0m3qDNCWvMN+bF6tLCWlVH+gGQCjUzaIv
-	 mu65YwB1AJDpUQ9X7K68TTUwQd2JikfeJgu01fPxhus0L9w0tvY0p/vQRAFZCELFA2E0F
-	 hN1rsgy+y3iCfQusFQDNMiW1Jo45qFMZhUzszwne0JDsoEZWjEKh7x/8Uj0xYcta6urkk
-	 krsxw0RUJyiAX7e97jDM9OQ5d35D2xLbBqwWfOdMHl1jI6UEvMaJlm0cqMyGpi1J17vDR
-	 GD+/aAr1e5G6RJl9b+xdkzkjIl9I8wrL2ZTBw6HkrAhi0INFSEHMVSfJz9Mc0fa71+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293570;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=gpIaJHF8XD9hdKChaXj0zK70ZDMVRXidPN1pO4bGqCg=;
+	b=NSV9xmOen/hNKsjVbXtpc+S/wbEFyum6A05c3D05mf85UVOD5tG9FrGj3LB6ptkckEyC
+	 AthqkmJ+7TJXQ05JPDrVPuMZhEg1yVLjybwyl6aKis0e83dyLPIhxKjkhIifmM294DEjW
+	 uwNDC1+IhrwOU7q0qlTx76JLDwKQge0mZxyg7m9WFUSx09Mvpu1tkkytXRD9g5I7D+tIR
+	 pkHFmEOaZ+YIePFdaGlgC1gDcg+ACV3rSbr3oUiHMRskxKFV29wQp6Z9M9KesZsk+GMZz
+	 b+pIEHmdzDBj6pMbU3okugZ7blaTr1lsT/RcZ0z8ybnEbaD1jlmArWgVkPu7mTjoXsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KFu3zwZ2;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+zEfPTb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C72606A32D;
-	Thu,  3 Dec 2026 10:23:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4C72606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD99A606A322;
+	Thu,  3 Dec 2026 10:26:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KFu3zwZ2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796293386; x=1827829386;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=RU484H9OqMJ7VhvtMCgvWDMS19FgKB4zQYXWFcIj7/U=;
-  b=KFu3zwZ2dwXFlHZFgTY88w8REkzYDzJgjOcnD84MSBB7mKpKC6WDXxpe
-   LduLqGopELGpzsBr+tVt/ILb5wMBV9Pw0Lysq7Gl63WOa91Ec2UZ4rEd0
-   N6ntIUCHuM+mCk02gKI2mS3xcdZY31TPWJ5wiUYLde/gF7RONJI5TTaKn
-   rCWWE1xELUFLdL/2KnuPFZI3P7zmqu1xecSZ71VlGV011nG5lx/WtlTYT
-   gBo0NhQZ0oCQoNjkxvwUVXQn+jz7XcgUHWH1+1a9TchZuczupq8cixzeC
-   WZcjZ9q/cjbUx7ye+nckSR2V/wrVJGu5cFoRP6W3Zwl8VMgTypebWekU0
-   w==;
-X-CSE-ConnectionGUID: ObDHSyPcRIWoE6M2PO9Dew==
-X-CSE-MsgGUID: ce37GLcuRDGTU39YIPSbrQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5159028"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5159028"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:23:05 -0800
-X-CSE-ConnectionGUID: PRpF4Uz8Qgq3NZNNhcLNSw==
-X-CSE-MsgGUID: lBVzgC4WR9GGrJVU2Q+6bQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13756114"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa002.jf.intel.com with ESMTP; 03 Dec 2026 02:23:02 -0800
-Date: Thu, 3 Dec 2026 18:11:58 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Chao Gao <chao.gao@intel.com>
-Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"Xu, Yilun" <yilun.xu@intel.com>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
-	"Peng, Chao P" <chao.p.peng@intel.com>,
-	"bp@alien8.de" <bp@alien8.de>,
-	"mingo@redhat.com" <mingo@redhat.com>,
-	"x86@kernel.org" <x86@kernel.org>,
-	"tglx@kernel.org" <tglx@kernel.org>,
-	"Tian, Kevin" <kevin.tian@intel.com>,
-	"hpa@zytor.com" <hpa@zytor.com>, "kas@kernel.org" <kas@kernel.org>
-Subject: Re: [RFC PATCH 1/7] coco/tdx-host: Create metadata for an SPDM
- session
-Message-ID: <axFAbrSUlLR27uVF@yilunxu-OptiPlex-7050>
-References: <20261116111037.3478844-1-chao.gao@intel.com>
- <20261116111037.3478844-2-chao.gao@intel.com>
- <ae111331c1b71ffdc1875ae25f8079e7c4bebd69.camel@intel.com>
- <awzkWJ3aM6buVQm1@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+zEfPTb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 370081F00896;
+	Thu,  3 Dec 2026 10:26:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796293570;
+	bh=gpIaJHF8XD9hdKChaXj0zK70ZDMVRXidPN1pO4bGqCg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=M+zEfPTbhQpnjA6s7WqSuWa1spTdZODPJ5rnSWx0FE3FkprIlwTRHMiKIrWbkqVSe
+	 9KtoZzQU1fgnG8gBBOuSdUIJbniB0KMULqsOsyrn/hdS5wMgPC4hXB6BKdt4aaue9R
+	 YQB2uIhwPGutCOiHjJVXQtykgpMNDlGrxf9iZ4IrkcQmq+8Q5LQ+oJ3aJ1at5esysX
+	 Ynfnc/1pdz6PlJ6peWnXgj0mb5GHaNzHNAWBEhtWl1nUPxFJvIRcnWHrDiAIpCvAIe
+	 GYw3dGWWPyWrAossQdjgbkvW1ASvV54JJHtzlTDmBM/zKpHjcQCfXnUA/b7we934ko
+	 yMp8TJs7GIfdw==
+Message-ID: <sashiko-outbox-247571@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/4] arm64: dynamically enable st64bv0 for SVA
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arnd Bergmann" <arnd@kernel.org>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261203095703.655796-3-arnd@kernel.org>
+References: <20261203095703.655796-1-arnd@kernel.org>
+ <20261203095703.655796-3-arnd@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 10:26:09 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -93,89 +60,196 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awzkWJ3aM6buVQm1@intel.com>
 
-On Mon, Nov 30, 2026 at 10:50:00AM +0800, Chao Gao wrote:
-> On Sat, Nov 21, 2026 at 10:05:50AM +0800, Edgecombe, Rick P wrote:
-> >On Mon, 2026-11-16 at 03:10 -0800, Chao Gao wrote:
-> >> The TDX module talks to the device over a Security Protocol and Data
-> >> Model (SPDM) session. It needs host memory for each session's metadata,
-> >> and reports the number of pages required in its global metadata.
-> >
-> >Since we usually talk about metadata and mean the global metadata, we will
-> >probably need to explain what session metadata is. Is it just data?
-> 
-> Yes. It is used to keep the TDX module's own state for one SPDM
-> session, for example, the session keys.
-> 
-> >> 
-> >> When setting up an SPDM session, allocate the memory and hand it to the
-> >> TDX module with TDH.SPDM.CREATE. Keep the returned session ID for later
-> >> SEAMCALLs.
-> >> 
-> >
-> >This is getting to be a pretty familiar concept. TDX needs per-something scoped
-> >memory. Give it to the TDX module per some seamcall. Can we make it sounds
-> >especially ordinary and then just call out any thing that is different?
-> 
-> How about:
-> 
->   To set up link encryption, the TDX module talks to the device over
->   a Security Protocol and Data Model (SPDM) session.
-> 
->   An SPDM session is an object like a TD or a vCPU.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Critical] arm64: NULL pointer dereference in
+  ls64_accdata_thread_switch() on task exit
+- [Medium] arm64: do_el0_other() drops esr_context on SIGILL by passing
+  0 for esr
+- [Low] KVM: arm64: unnecessary host ACCDATA_EL1 save/restore in
+  ctxt_has_accdata()
+- [Low] arm64: missing FEAT_LS64_ACCDATA EL2 boot requirements in
+  booting.rst
+- [Low] arm64: missing SIGBUS description in force_signal_inject()
+--
 
-This sentence alone is quite confusing.
+commit 0483e6ecd8d45bd772eb519deb0c8760bf621a7c
+Author: Arnd Bergmann <arnd@arndb.de>
 
->   They are managed
->   by the TDX module in the same way.
+arm64: dynamically enable st64bv0 for SVA
 
-How about:
+This commit adds CONFIG_ARM64_LS64_ACCDATA to enable EL0 st64bv0 on
+demand via do_el0_other() when a process has an IOMMU SVA PASID, and
+manages SCTLR_EL1.EnAS0 and ACCDATA_EL1 across fork, exec, context
+switch, and suspend.
 
-    The TDX module manages an SPDM session in the same way as a TD or a
-    vCPU.
+> diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+> index f28c54007cf9f..c4f555e04348a 100644
+> --- a/arch/arm64/Kconfig
+> +++ b/arch/arm64/Kconfig
+> @@ -2309,6 +2309,19 @@ config ARM64_EPAN
+> =20
+>  	  The feature is detected at runtime, and will remain disabled
+>  	  if the cpu does not implement the feature.
+> +
+> +config ARM64_LS64_ACCDATA
+> +	bool "Enable support for 64-byte EL0 stores with status (LS64_ACCDATA)"
+> +	depends on IOMMU_SVA
+> +	default y
 
-> Each has SEAMCALLs to create and
->   delete it, and the TDX module keeps its state for the object in
->   memory provided by the host.
-> 
->   Allocate the memory when setting up a session and give it to the
->   TDX module. Get it back when tearing the session down.
-> 
->   Creating a session returns a session ID, which later SEAMCALLs use
->   to identify the session. Store it.
-> 
+[Severity: Low]
+Does enabling CONFIG_ARM64_LS64_ACCDATA cause unnecessary host
+ACCDATA_EL1 save/restore in KVM when a guest does not use the feature?
 
-[...]
+In commit "arm64: kvm: save and restore ACCDATA_EL1 if used by host",
+ctxt_has_accdata() returns IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) early
+for host contexts before checking the guest's feature set.  As a result,
+KVM saves and restores SYS_ACCDATA_EL1 on every VHE vcpu_load/vcpu_put
+and nVHE VM-entry/exit even when the guest does not expose
+FEAT_LS64_ACCDATA and traps any access.
 
-> >> +#define TDISP_FUNC_ID_SEG_VALID		BIT(24)
-> >> +
-> >> +static inline u32 tdisp_func_id(struct pci_dev *pdev)
-> >> +{
-> >> +	u32 func_id;
-> >> +
-> >> +	func_id = FIELD_PREP(TDISP_FUNC_ID_SEGMENT, pci_domain_nr(pdev->bus));
-> >> +	if (func_id)
-> >> +		func_id |= TDISP_FUNC_ID_SEG_VALID;
-> >> +	func_id |= FIELD_PREP(TDISP_FUNC_ID,
-> >> +			      PCI_DEVID(pdev->bus->number, pdev->devfn));
-> >> +
-> >> +	return func_id;
-> >> +}
-> >
-> >Is this TDISP specific encoding or a TDX-TDISP specific encoding? I think TDISP.
-> >There isn't a more general place to put it?
-> 
-> TDISP defines it. There is no TDISP header for such definitions yet.
-> AMD passes the segment and the BDF to its firmware separately. So it
-> looks like TDX is the first user of this encoding. I will add a
-> pci-tdisp.h for it.
+Returning false only when !ctxt_is_guest(ctxt) &&
+!IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) and falling through to
+kvm_has_feat() would avoid those redundant host register accesses.
 
-BTW: another patch [*] also adds standard TDISP definitions (device
-interface report) in drivers/pci/tsm.c, also suggest gather them in
-pci-tdisp.h?
+[ ... ]
 
-[*] https://lore.kernel.org/all/20261105152909.53452-2-ankita@nvidia.com/
+> diff --git a/arch/arm64/include/asm/el2_setup.h b/arch/arm64/include/asm/=
+el2_setup.h
+> index 12a5001812911..fd6e06bdacfb4 100644
+> --- a/arch/arm64/include/asm/el2_setup.h
+> +++ b/arch/arm64/include/asm/el2_setup.h
+> @@ -93,6 +93,9 @@
+>  	cmp	x1, #ID_AA64ISAR1_EL1_LS64_LS64_V
+>  	b.lt	.Lset_hcrx_\@
+>  	orr	x0, x0, #HCRX_EL2_EnASR
+> +	cmp	x1, #ID_AA64ISAR1_EL1_LS64_LS64_ACCDATA
+> +	b.lt	.Lset_hcrx_\@
+> +	orr	x0, x0, #HCRX_EL2_EnAS0
+> =20
+>  .Lset_hcrx_\@:
+>  	msr_s	SYS_HCRX_EL2, x0
+
+[ ... ]
+
+> @@ -394,6 +397,15 @@
+>  	orr	x0, x0, #HFGRTR_EL2_nGCS_EL0_MASK
+> =20
+>  .Lskip_gce_fgt_\@:
+> +	mrs_s	x1, SYS_ID_AA64ISAR1_EL1
+> +	ubfx	x1, x1, #ID_AA64ISAR1_EL1_LS64_SHIFT, #4
+> +	cmp	x1, #ID_AA64ISAR1_EL1_LS64_LS64_ACCDATA
+> +	b.lt	.Lskip_ls64_accdata_\@
+> +
+> +	/* Disable traps of access to ACCDATA_EL1 register */
+> +	orr	x0, x0, #HFGRTR_EL2_nACCDATA_EL1
+> +
+> +.Lskip_ls64_accdata_\@:
+
+[Severity: Low]
+As reported by Catalin Marinas on v2 [1], should
+Documentation/arch/arm64/booting.rst also document the EL2 requirements
+for FEAT_LS64_ACCDATA when the kernel is entered at EL1?
+
+booting.rst already documents HCRX_EL2.EnALS and HCRX_EL2.EnASR for
+FEAT_LS64 and FEAT_LS64_V, but omits HCRX_EL2.EnAS0 (bit 0) and
+HFGRTR_EL2.nACCDATA_EL1 / HFGWTR_EL2.nACCDATA_EL1 (bit 50).  Without
+this, firmware or hypervisors entering Linux at EL1 may leave these
+traps enabled.
+
+[ ... ]
+
+> diff --git a/arch/arm64/kernel/process.c b/arch/arm64/kernel/process.c
+> index 42b15b0c069ff..9063218f20f0a 100644
+> --- a/arch/arm64/kernel/process.c
+> +++ b/arch/arm64/kernel/process.c
+
+[ ... ]
+
+> +/* switch PASID if new task has enabled st64bv0 */
+> +static void ls64_accdata_thread_switch(struct task_struct *next)
+> +{
+> +	u32 pasid;
+> +
+> +	if (!(next->thread.sctlr_user & SCTLR_EL1_EnAS0))
+> +		return;
+> +
+> +	pasid =3D mm_get_enqcmd_pasid(next->mm);
+> +	if (pasid !=3D IOMMU_PASID_INVALID)
+> +		write_sysreg_s(pasid, SYS_ACCDATA_EL1);
+> +}
+
+[Severity: Critical]
+Can ls64_accdata_thread_switch() cause a NULL pointer dereference on
+next->mm when an exiting task is scheduled back in?
+
+SCTLR_EL1_EnAS0 is not cleared on task exit, so it stays set after
+do_exit() -> exit_mm() clears current->mm during sleepable teardown
+like exit_files().  When the task is rescheduled, __switch_to() passes
+NULL to mm_get_enqcmd_pasid(), which dereferences mm->iommu_mm.
+
+ls64_accdata_suspend_exit() in arch/arm64/kernel/suspend.c also passes
+current->mm without a NULL check and writes SYS_ACCDATA_EL1 without
+checking for IOMMU_PASID_INVALID.
+
+Guarding next->mm (and clearing SCTLR_EL1_EnAS0 in deactivate_mm()),
+along with checking current->mm and IOMMU_PASID_INVALID in
+ls64_accdata_suspend_exit(), would prevent the crash.
+
+[ ... ]
+
+> diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
+> index d6391ab20db38..2ba9344c35606 100644
+> --- a/arch/arm64/kernel/traps.c
+> +++ b/arch/arm64/kernel/traps.c
+
+[ ... ]
+
+> +void do_el0_other(struct pt_regs *regs, unsigned long esr)
+> +{
+> +	switch (ESR_ELx_ISS(esr)) {
+> +	case ESR_ELx_ISS_OTHER_ST64BV0:
+> +		if (!system_supports_ls64_accdata())
+> +			break;
+> +
+> +		if (try_enable_st64bv0())
+> +			return;
+> +
+> +		force_signal_inject(SIGBUS, BUS_OBJERR, regs->pc, 0);
+> +		return;
+
+[Severity: Low]
+Does force_signal_inject() have a description for SIGBUS?
+
+Its switch statement only handles SIGILL and SIGSEGV, so an unhandled
+SIGBUS from st64bv0 falls through to default and logs "unknown or
+unrecoverable error" when show_unhandled_signals is enabled.  Adding a
+SIGBUS case to force_signal_inject() would fix the log message.
+
+> +
+> +	case ESR_ELx_ISS_OTHER_ST64BV:
+> +	case ESR_ELx_ISS_OTHER_LDST64B:
+> +	default:
+> +		break;
+> +	}
+> +
+> +	/* Treat all other "other" trapping instructions as illegal opcode */
+> +	force_signal_inject(SIGILL, ILL_ILLOPC, regs->pc, 0);
+> +}
+
+[Severity: Medium]
+As reported by Catalin Marinas on v2 [1], does passing 0 instead of esr
+here drop struct esr_context from the SIGILL signal frame?
+
+Previously, unhandled ESR_ELx_EC_OTHER traps fell through to
+bad_el0_sync(regs, 0, esr), which saved esr in
+current->thread.fault_code so setup_sigframe() included esr_context.
+Passing esr as the fourth argument or reusing bad_el0_sync() would
+preserve the existing userspace behavior.
+
+[1] https://lore.kernel.org/r/aw2xOFFqAXsx_Nqd@arm.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203095703.6557=
+96-1-arnd@kernel.org?part=3D2
