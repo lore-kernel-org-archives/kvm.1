@@ -1,82 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288592;
-	b=A0gg9nXxg/cwFOEOi/I++cQ3UYPqjGkyG2V0W0+BhLiWn8hlALjKdC3ivUjY0kcSlMVO
-	 KhFj/gCSY2q4vNo+3OCBMcF41clfugIH1uAOd9cEX+N6LVTtHAiyjQUa5NViavZ8JmCeH
-	 mA0OmW7ePcY2QZhIshVcBokyNUB7FeKSH9H+HrypHztB6WN1mqJXUx44dUnx5xxITdXOZ
-	 1+eskOmE1KlDcXnIrWJjbKXorKh0hSXjRwzARuVcpm34UZz1Zu+mqHhYD68F/irGXrxLt
-	 OyPvKhkvcKiiBybt5pWl7x+sakxz8GyDW1GRFHJ31Df3PnCBDI8iNkgWaeR+n28cAfQ==
+	t=1796289280;
+	b=m9DjkvaeZ32hWuD2KRtcKcvQa0daE7MjvghU2hdkzcArcb3yzK6qhZ5NpLXwrlcmDIwy
+	 FXzII07jlnDu6HpkXnmFKbQp7odYRG7lAkomZUgUlDYa7dFuObhbziDfInjjaz8jioPas
+	 dWkoP6ePH0H5E8VVKRqierLUG67X2Mf5/PWG/1Pn+eaJNnA3w7yAo5sciD412vtR6hE8z
+	 bp0V/IKmTJTwBRy4hszbGhH8kLrZXpbuoUdDiDkswWzu0R5qv8iuO2ZkGxrD7DVhvuAYN
+	 ZQNgg/T2H5BP0+NUACrXbYqWAFxKaQm4Rhlac8STisI5669Qp9CCOGEtMG4itmDQuYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288592;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=CbQB0SyTrlxnMAFBIizsuojnzhFgWsH8fl28IP7blq4=;
-	b=AzAzJ7az3tHBBWfjmRojibSCIJimiV5PCaKyzlC7pkiktk1BKd0TsR06XweUYKP2fWR8
-	 Dw2My9KXE1wJmATzYKBcnyiNX89rc9yZCHa7FVOlBGMPV7ueqAtjndN9C5ZiQhJlMdPhP
-	 0ehGTt632S0MqvxL1bjB7XGbmehdZgcvzI1pQG71S70upzBupShl+rVttIZKn3oQ/nbeo
-	 p19LPd5nU+782fyu/zX8tI2SfHaf493M78uddqldNP1wPcfAA5uy548MZfavsuxXfax/b
-	 +FJufU+Z6HxGwX28JYa1pMBGb6r+BLzmuu//nZpmLEx+O7Th0rLkWs8U3q/v7oUq0Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289280;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=KfBIwEW3tUEBIz0d8pZR/bFuXAm36Cc2Xf61TVbEKt0=;
+	b=CLg6PZo8xI90eTvHQb2LYp+GcBwgLIjkCB7XRv941G33lhxZaJ5IhqF/Ao9k/IL4+kM/
+	 b08ZVqKpyJOnvja/msfm54GjhqSyScECMfyIiIjNMyfF5Af23IWI8Tu6tLTxxNhJplz54
+	 tm3nA3M+QoLEwxeTxZ4a4PipxJyS+YyK+qwJguzwew7KsLtIdIEjA1JuErVZceRwevl2Y
+	 HZAp8uA/VNLcZgU5kVWCxKZ9zyjlYgnhJkBX4xpF5HMSmSykG9ES/xoqio1jF1HVhhncq
+	 3NbI7JC67UoTQ5Yud/LuZ8E2mBpIeYVacTaaDeyCo3X22V7U1w0phzHqMnn2CcYH85Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ptMLsLDz;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=mhVlXtGq;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFD5606A69B;
-	Thu,  3 Dec 2026 09:03:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FFD5606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB18606A32F
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 09:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB18606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ptMLsLDz
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B374bQn2738922;
-	Thu, 3 Dec 2026 09:03:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=CbQB0S
-	yTrlxnMAFBIizsuojnzhFgWsH8fl28IP7blq4=; b=ptMLsLDzImktJ+F7f/6FI/
-	RI76spQUd+phGDlNYftsu4iu0+wA/zXJx4228SoaeJETInHUejZHNscnDXtMRpO9
-	LLEnAjvaYFPMERe+0etvmNusOj7LBVaGqE21jtMW7OJNLx2K4N4gRz6TGFVsWGkG
-	M+xM2AWR0AMPeQSYDB0aq1tw7kwe7v2TmLxjCu8wVsJuVMpQapWeXb3icztScgt+
-	4ZeZZDDpjMppOMF9AhvSTuZgJ2Dib/UbbvvrIQ1RMziqyyhuIIYgp4ja9VDzxX2U
-	nRhUKg8KWKW7C9yQUfxHj9Tt/6VqJuANovpr0zhzRPNFPgv/HA4UR2ZZX0sKaELQ
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp662a6-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 09:03:07 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B38qRgi190915;
-	Thu, 3 Dec 2026 09:03:06 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1g1ak-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 09:03:06 +0000 (GMT)
-Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3933Tc45220318
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 09:03:03 GMT
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F2FC12004B;
-	Thu,  3 Dec 2026 09:03:02 +0000 (GMT)
-Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C23C32004D;
-	Thu,  3 Dec 2026 09:03:02 +0000 (GMT)
-Received: from localhost.localdomain (unknown [9.68.30.136])
-	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Thu,  3 Dec 2026 09:03:02 +0000 (GMT)
-From: Timo Keller <tkeller@linux.ibm.com>
-Date: Thu, 03 Dec 2026 10:02:43 +0100
-Subject: [PATCH 2/2] s390/uvdevice: Fix UVIO_SUPP_UDEV_INFO definition
+	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=mhVlXtGq
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-49d05d51553so95954005e9.2
+        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 01:14:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796289277; x=1796894077; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KfBIwEW3tUEBIz0d8pZR/bFuXAm36Cc2Xf61TVbEKt0=;
+        b=mhVlXtGqhynYs5bLxb5YXrj2YnKU2CiZV/tn1+NUaLyhlBmHQgihasyuJxklz4eXJU
+         wmQOL33+WmOdEJiQQsLs3W2v+L7hONVwiDCEmL/4SKkI98WkKmHPXA91TDFby01t/42n
+         WJMKPdMcV9zxAsCyJT/YAzzkQaP4PVdboAIH1X1fAeqIBonILHR/jjFJHaNoEM84AAoX
+         lW9EAJWLQQXBmfQ7ZbQ6vOUf8HzjevSpmpiQJ/iZ9o4HZ2a9RODNq2OF49QZXxcdHhzB
+         tSZxu0Qxt5WLSuE2r0e0UNAw2FzQo7mm92Tw/LLWJtMaeGsCnCOWH40LzD5vp75R1FFR
+         C73w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796289277; x=1796894077;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KfBIwEW3tUEBIz0d8pZR/bFuXAm36Cc2Xf61TVbEKt0=;
+        b=bkWE16mVo7jfgow87rh2aWpaKbO73oVgR6LpwZFKdVfk/5z9G1i9FhwL2vAN4LgDhB
+         +57N3zJRSf+VYhWetojyx1ks8tzdt6wjLXfo0vr+rF7mJeHgpX0K7rhnarbIoszFwVcK
+         0x1JmoHu5JuhmcSII99Ak54hMEhqcmSWUI7n7tt0paTsih+ISqdAhML1U/JjL7jliy5Y
+         B2uCZItF1CgHn+XM1bMPqUnGPqS48RO+CoCipyDx6OHREXppBu464kxM35HIPkF2NfBc
+         bRdIsRUNVPeP0Rbf5rfTP8bTdwZHFU0l8dsGkl4y+I8rQu1/MlLMblVO+nKE1bnsQQzB
+         M79w==
+X-Forwarded-Encrypted: i=1; AL+hErGsWKGMFOecwQ4o6DDagfiqzvaWZD+eGvxj3T1NA99sgHmfpix4pnxmVq51KSLAJnhuhjA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z++SMbrDGyrWTkocfm2Jyk1+/bxd9Mby+NVLK68qwj+Q1AVKr+a
+	xBo4JFX0b0xckACHvBINwBWWELwXA4kMetWsU5Gf5uqdUVEvmznan3Dm4Y1xaRyoS4E=
+X-Gm-Gg: AZFdTZeyyoPUue5aIWJg2nBPT3EnN84ZPiHmqbO/8YXdQgoN4DpGf42wPuwbg+p5oB9
+	IK7sdXdNO1Qzvkl5los9KUO50cIH/Mp7iSUCp/F4sOoj4dt7Ms2hsF3ZBGQevUaZ632nDRAjRIC
+	Lkz0vKv68QMCYKCwNXZfbwWL8hrQ0Ym8rqW8mw5PenH7nRbgdIlXVGIfw/ka4vibAWVofqUuyEJ
+	s7eGh/lTCf0AoVn1QhxDq1flA5/UAUuxINvztoakSTl60qeoejk9XF/5U9NsdhyLL4VG2lwZ90i
+	7lueeFfvVMBTekxEY+heUbbQe1T89ewTzcPo0R9hte1vFSmT/DSXJqyh1r5qgDnzT3HFTnKFbDJ
+	9+rkOLAfg3qGVT2lSJps71uYtvv7wEgT9hPIFD+0+F3XlhLMtYLjqMERbkJU/rYXUe/6myCdNp7
+	ulB++KM6oiGuyUXgRwMhRhbqIvAzWm1E7GhTfTiuUvNvId7rbLDjZdiqSG4i/88H2jHJOjGlCNv
+	XQCZ583cND74KvQzXm3326e4q+0jLV6opIkaUS6efeQs0L8xvOWHweK/7CeAvEWuo768P9hIiU9
+	KYhnDtWbNd/bYxP7JDmM5cgToOUer8xjihf/kzg=
+X-Received: by 2002:a05:600c:3555:b0:4a1:9663:7639 with SMTP id 5b1f17b1804b1-4bb8882907fmr876442805e9.34.1796289277416;
+        Thu, 03 Dec 2026 01:14:37 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792besm56091625e9.4.2026.12.03.01.14.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:14:36 -0800 (PST)
+Date: Thu, 3 Dec 2026 10:14:32 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axErfyEaDkjcK5ri@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <aw16t1hwXcT89wRd@FV6GYCPJ69>
+ <20261130203538.GB114472@nvidia.com>
+ <axAlm15gTqRk45XI@FV6GYCPJ69>
+ <20261202150802.GC868208@nvidia.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -86,80 +112,103 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-uv-fixes-v1-2-3c605396591e@linux.ibm.com>
-References: <20261203-uv-fixes-v1-0-3c605396591e@linux.ibm.com>
-In-Reply-To: <20261203-uv-fixes-v1-0-3c605396591e@linux.ibm.com>
-To: Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Steffen Eiden <seiden@linux.ibm.com>,
-        Christoph Schlameuss <schlameuss@linux.ibm.com>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org,
-        Timo Keller <tkeller@linux.ibm.com>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: vyXJauvfVQJshjpKldXwjQx8dqrATF34
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAzNCBTYWx0ZWRfX06+r6P79dp1T
- xxHfD/8amFbOawG7B1B57gzqQ06echpqafeW+RZDHKtYXV+YJD2WDJwq/Cb+bNSvSEPLOvPIM9M
- dBpt36gO/fAyLoh30dRqwF8Xo89vWus=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAzNCBTYWx0ZWRfX6ZUr7/WK2GjQ
- 6MYnRYBbSmNzz9Kr6VD0quQ+kyTVPtz6ndU/M0BKqqGr5G25JpAGQzs31/+nUoYtQ+wE+i4K0sW
- b+GMKK+U8HZ7V+57tr9aihf2DeGX1LkvKnvDXBqX4EHNeXEhnkP4dxlones/02U/CxwOQNcQC+0
- gZNX3XVVoDRPI1gopSsUfl+2k8krwjSfNHVRRW92uGc9WYqCDSJkpxliNUQiFPeD74oDWFWzBvL
- J/AfFE6wBQH74ZB2ZZeA6fGB3oB81iJ6ZcPklKMRy81ke8ugY/EgR1j7FTaaj6tvwxZDub7+yvE
- iaMh8SQz+g7IVdRo0FLBU+3ZeKzYR2JZtONfypMjaQVWQh16Gy4mjiF8sXs9KpjEddxgyzil3Gw
- p385SxO0+BL1nfTWwgL6gWKA9fnbIog5/fZQKJnnBWBiFUXQjhxQ4ekz83wj8Hp1tPCUbQpnKl3
- +NUN+XNclQHTBIoe/aQ==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b11304b cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=TQAtvpFcW2UqlAi4zJgA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: vyXJauvfVQJshjpKldXwjQx8dqrATF34
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1011 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030034
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202150802.GC868208@nvidia.com>
 
-UVIO_SUPP_UDEV_INFO refers to UVIO_IOCTL_UDEV_INFO_NR, which does not
-exist. The enum value is named UVIO_IOCTL_UVDEV_INFO_NR. The macro is
-not used in the kernel, so the typo went unnoticed, but any userspace
-using it fails to compile.
+Wed, Dec 02, 2026 at 04:08:02PM +0100, jgg@nvidia.com wrote:
+>On Wed, Dec 02, 2026 at 03:55:52PM +0100, Jiri Pirko wrote:
+>> You are right that my listing does not say enough, though. The PSP's
+>> report differs by format, but the SVSM's two reports have the same
+>> class and the same format. I would let a report name the object it
+>> binds:
+>> 
+>>   id  class       format                  binds
+>>   0   signed      snp-report
+>>   1   signed      snp-svsm-report         2
+>>   2   auxiliary   svsm-services-manifest
+>>   3   signed      snp-svsm-report         4
+>>   4   auxiliary   tpm-ek-public
+>>   5   cert-chain  snp-cert-table
+>
+>Did we gain class recently?
 
-Use the correct enum value.
+It is in this RFC v2:
+evidence-class:
+    # Made by evidence-get over its challenge, and signed by the root of
+    # trust.
+    - signed
+    # The platform's log of what firmware and the boot chain measured into
+    # the MRs. Later extends, through mr-extend or otherwise, are not in it.
+    - event-log
 
-Fixes: ea9d97163523 ("s390/uvdevice: Add info IOCTL")
-Cc: <stable@vger.kernel.org> # 6.5+
-Signed-off-by: Timo Keller <tkeller@linux.ibm.com>
----
- arch/s390/include/uapi/asm/uvdevice.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/s390/include/uapi/asm/uvdevice.h b/arch/s390/include/uapi/asm/uvdevice.h
-index 4947f26ad9fb..d3cf0aa9fef9 100644
---- a/arch/s390/include/uapi/asm/uvdevice.h
-+++ b/arch/s390/include/uapi/asm/uvdevice.h
-@@ -96,7 +96,7 @@ enum UVIO_IOCTL_NR {
- #define UVIO_IOCTL_RETR_SECRET		UVIO_IOCTL(UVIO_IOCTL_RETR_SECRET_NR)
- 
- #define UVIO_SUPP_CALL(nr)		(1ULL << (nr))
--#define UVIO_SUPP_UDEV_INFO		UVIO_SUPP_CALL(UVIO_IOCTL_UDEV_INFO_NR)
-+#define UVIO_SUPP_UDEV_INFO		UVIO_SUPP_CALL(UVIO_IOCTL_UVDEV_INFO_NR)
- #define UVIO_SUPP_ATT			UVIO_SUPP_CALL(UVIO_IOCTL_ATT_NR)
- #define UVIO_SUPP_ADD_SECRET		UVIO_SUPP_CALL(UVIO_IOCTL_ADD_SECRET_NR)
- #define UVIO_SUPP_LIST_SECRETS		UVIO_SUPP_CALL(UVIO_IOCTL_LIST_SECRETS_NR)
+>
+>If the tpm-ek isn't signed I wonder why it should come out here?
 
--- 
-2.56.1
+It is what the report signs, one step removed. REPORT_DATA of the
+SVSM's report is SHA-512(challenge || manifest), and for the vTPM
+service the manifest is the EK's public area. The verifier cannot
+recompute REPORT_DATA without those bytes, so the report does not
+verify without them. They are also the point of that report: it
+tells the verifier which EK the attested SVSM stands behind.
+configfs-tsm hands them out as manifestblob for the same reason.
 
+So it is unsigned evidence that one signed object covers, and
+"binds" says which one. tpm-ek-public was a poor placeholder, it is
+the vTPM service's manifest.
+
+
+>
+>> >That seems OK, as long as we can manage that code wise. The reason I
+>> >suggested offering a default is so the driver can have some kind of
+>> >natural order defining all the evidence it supports and not contort
+>> >itself into a specific ordering to make id 0 something particular.
+>> 
+>> Code wise it is the order of the provider's object table, nothing
+>> more. The rule is "the first signed object whose format you know",
+>> not "ID 0", so a provider only has to put its signed objects in
+>> order of preference among themselves and is free with the rest. If
+>> some provider cannot live with that, a flag on one object can be
+>> added then. But is it needed?
+>
+>I'm worried things like AMD want the snp-report to be the default
+>unless snp-svsm-report is available. That isn't quite so easy to
+>express in a static const array..
+
+It is not a static array any more in my working branch. Now a provider
+adds each object by a call before it registers the device:
+
+  attestation_evidence_object_add(att, &props, &ops, priv);
+
+and the order of the calls is the order of the listing. The SNP
+provider probes for the SVSM first and adds the reports in the order
+that fits what it found..
+
+
+>
+>> >That sounds aweful, I suppose the issue is DRTM/IMA may not have the
+>> >loadable modules for every algorithm till after the initrd starts.
+>> >
+>> >But how does the verifier make any sense of this when there is a gap
+>> >in the extension? Does the TCG log include the hash algorithms that
+>> >succeeded?
+>> 
+>> The verifier replays each bank on its own. An extend entry of the
+>> journal carries the digests of exactly the banks it extended, so a
+>> bank's replay takes the entries that name it and skips the others.
+>> A bank that was left out of an extension therefore has no gap in
+>> its own sequence, it just has fewer entries than another bank.
+>> 
+>> Sergii, feel free to jump in here as this was your suggestion. Thanks!
+>
+>DRTM would be using the kernel interface so it is a bit different
+>
+>But OK, just make the comment clear.
+
+Done.
+
+Thanks!
+
+>
+>Jason
