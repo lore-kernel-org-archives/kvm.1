@@ -1,62 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325061;
-	b=mtJDrNg+NoSppcl2z1gV0zmGHsTJU7L31gLysXN9i8oU57uE7cdNsvMGb+lB4KlCSLAk
-	 bmj7/BVnrRiltCTIZNkNGajcjop3L5M6jA4Zc+8Tumd89yXPGhmfV1Z7iB4XtxB2gGcE6
-	 2oX+KgVIuRslf7CVNa+sIrAOcezCpaMNHyHAlubxKmtE4xDNsGfhSrW2r4lqBDWWNKlC9
-	 Oyj56n7KZeLIOHe4FuTTF/ZoTL4rKLp1YODlGEUDlXKRPLjgd4qIDcK6WGz3u5Mf+C8eu
-	 cAjSYAcGKLb5uaMw2oEXRLxxAEsU3LQKMwg1pjJiu1PgaUVvs3NwWKyUivhnmohU5Sg==
+	t=1796325182;
+	b=N51gjCoc5cTZLoD/pEcEL7qWBbqTQ7hyXZK9iLZaJtJ+tTdOuLw+h6fnUT17nXhCUikx
+	 yFdHSKiGLnssOUJsk9Iz9fU4fkIQWsBaRMj1QB9CpCsX4P0E4I/ThYRo5ictrZzgeZZkx
+	 vjHP+BqUdBQEhaiLK+FLENSosWAMWJpBdZEq5ecWXVydolcpfayZnzUBr2t7JJEm9y6q4
+	 OuNMN+f6L6yYe5IzxAUAajUho+JOnfyH4OnowDQsONdZkgJrsT2t9ED81FdceRyaFs65l
+	 6Flh26EktJ4366LKzNhAmp5rP2gx+iObt9AW76uNPReGy8vzpE58pWsX6aEvQMHbQvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325061;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5Fi8o/sViJo9u2mx8ebMOii5FCB1Nt69GA3vZALNt5I=;
-	b=ia1SM/xH5WeZKVCCWXVJDQpOUn0veNOeeeMooZJG4werXD0eKYOD+aHIYWvwxPuiCHZy
-	 5eWPc9sUGWu7X1y1l4ym2ws6KNBIZTqZrDfP+cNoEnRxejNlIRERAYdByuXXPzLf2UMbB
-	 E74SauATk7CTClmQ5k1/4nW5JMYxkZthalpdbh97+AU04oY4sefcIGarUtR/zTkQOhH/h
-	 g21kb60lYg35GitU9QP7MeoMDZdWlYHRmmPO+lcLXNeB/sk4ERqdfYPtrSiuBrO9BbF2h
-	 umpgFnmtIgEJchjXyBmn9lL8OZlxOGBXDjNAKBtiUtKiqalEefFBVzxkUavkgRGUi3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325182;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=i2EQog5sPZ6g9oNWZvlHBsTV6LY5BF0gV3A/lAVIiMo=;
+	b=r3SiMWjA/JsdABUJjhm1qZJ5wJKMbE3DUtTqmWxwZgo370A2w0lxaPPRGXZhgAHPdsRY
+	 F+XO0gb+Av12s3co53mae1YeDg8hC/2y8LhR9wuxnynMP/G1LtGMd+c/sUKHgxqcJvRn4
+	 zMPrP78/Qr3rj4VpU/wkv8wBNCyCNVS0RNZD2NAwVBsTp6F6hAHhnp20SPf5Qp8avqu3Y
+	 FL8Tet2agOKr5Hca3POd57Pq00ReBWH1lAMcSvkzLNLT/hIyUost76Vx25sbGfAjDM/x9
+	 y3uNJYNAfC218FIvaDKtwKWv2Byojxaf198jSSYUmQ43SWXWxV8z3Q7s7YEWJz7ltnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ej/7ZKwm";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XD85l2+I;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B4C60A2604;
-	Thu,  3 Dec 2026 19:11:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A2960A2613
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 19:13:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87A2960A2613
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ej/7ZKwm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCD1A1F000C2;
-	Thu,  3 Dec 2026 19:10:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325060;
-	bh=5Fi8o/sViJo9u2mx8ebMOii5FCB1Nt69GA3vZALNt5I=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ej/7ZKwm8wwhjklGWY7qo0RD+VdXvzdaSlmJezv5Das+1JrvP3GPJjHXP0U+DV5Oi
-	 vk3BMvN/Xlz9J/Elklkw+b4Ru4SN/KaOHntHVfyJfZLZ81pUl+IwVPW4xBvR8H/x8F
-	 J98N9FeLiWwk8Rd+7gYs6YHyJfyodxeRs/Xq7N1ybZBlyP9cQ/mNZTqzEf7Xs4cHU2
-	 6Ic4yM0In+kGdJkAfpOIQMKIP7qF+FjGu/GupVk8wF06GLSRxANHZc6d6Hj2bLqM7K
-	 gSS/uaH4ILUinwTaVC/cYxHoPv+Z+WrMEaImauRo65eprWORmF9WDkV6tS/KxZM7mf
-	 WnZ0ayaDa50ew==
-Subject: Re: [PATCH net] vsock/virtio: wait for EOM before reporting SEQPACKET
- readable
-From: netdev-bot+sashiko@kernel.org
-To: bugs@stellman-greene.com
-Cc: stefanha@redhat.com, sgarzare@redhat.com, bobbyeshleman@meta.com,
- mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
- xuanzhuo@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 19:10:59 +0000
-Message-ID: <179632505944.3146.4004115120950433578@kernel.org>
-In-Reply-To: <20261202181307.73934-1-bugs@stellman-greene.com>
-References: <20261202181307.73934-1-bugs@stellman-greene.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XD85l2+I
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4fb73e868aaso193015b6e.0
+        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 11:13:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796325181; x=1796929981; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i2EQog5sPZ6g9oNWZvlHBsTV6LY5BF0gV3A/lAVIiMo=;
+        b=XD85l2+IuevETWJaBS/cQ912KhT2GjDyWehMb0nglPH49FC2Y0DXMwaKtmLLanqP/c
+         qp/A/7BJyIlUTwCiPrVEP1+nw3QUgezvchbaGK5tIjlUrVmQunS/oEQVC1zaGs4DVips
+         T1nBZtZv6kGHWEeofbC1Q2mPZca8Y1jmN/r33HtIgiy/n9+qMI1EZx64gVO8vMdpnhUs
+         Iy57JQP7ErrzH4cXy/FVCmLIu58UMV2lFp+WHpKZdSZqOX9zo8q0TZZSXAzq2kGZ+ovf
+         4XvgRUssIJSAnSrEcHLr0xC4z1xCf87jdQqxxGa/5noP6NfDJz5saLI5K5/C1mPQNG2r
+         QMXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796325181; x=1796929981;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i2EQog5sPZ6g9oNWZvlHBsTV6LY5BF0gV3A/lAVIiMo=;
+        b=l7RSSXi3tIOW7YYNRAGNrBA8aeAkDhwnB0p2jXVdSB+rRnRubxrTyjXL78/uzCUWWn
+         N+oejptbiS9s+rAGydVpg26rzmbHJuYYPaQIglvqzy7F066Jde9lMQ+d4yJ/H870qE+t
+         yGw/n8iicXutXy57+odFXfboFwaZzzkJyoLyTnB9SUfVXW+eseKAwAFgk1SVFQ9tRl9Z
+         E2AJIZW4qvj0A3bOfWaIgNWRMtLidFKTd8zKByO144IiLf3HDSTOb4M4GMF4N4NcABJX
+         4qS8/3zF7iGO60oexYP5HzFz99pF1CO/m0KchoC9/or4gOLQdDBWnt+LIVrvpM936fT2
+         UDKw==
+X-Forwarded-Encrypted: i=1; AL+hErHNFcjlswwBCyX6HrLWsPK3YwY8D02TpeJoSRpph7rKU4RLsgAJi1Oxt0jFgoU+uBao11s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Z5WDi2s6NUn/3RhUXyVEJr5Iqy1nx+BIKNFEqvtIxQ2ZA13IC
+	lV5L+6bO6nmce54F0tLMTYCA1DKTVP1ld6StVqG6d8jwxMLMxqJtaYZ4wz+oCgDJEQiurazuD/M
+	iezb5o53p88JVnaBjLT/qJ09cDw==
+X-Received: from ilbdx21-n2.prod.google.com ([2002:a05:6e02:4215:20b0:53a:fdcd:cad6])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:250c:b0:6cd:3fdc:5ff9 with SMTP id 006d021491bc7-71b395c5a83mr31735502eaf.74.1796325181179;
+ Thu, 03 Dec 2026 11:13:01 -0800 (PST)
+Date: Thu,  3 Dec 2026 19:13:00 +0000
+In-Reply-To: <aw9wtWT-fnfK8UDP@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -65,97 +78,40 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261119185215.632334-1-coltonlewis@google.com>
+ <20261119185215.632334-16-coltonlewis@google.com> <aw9wtWT-fnfK8UDP@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203191300.2262975-1-coltonlewis@google.com>
+Subject: Re: [PATCH v10 15/33] KVM: arm64: Construct mdcr_el2 in a local
+ variable in kvm_arm_setup_mdcr_el2()
+From: Colton Lewis <coltonlewis@google.com>
+To: Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Oliver Upton <oupton@kernel.org> writes:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+> On Thu, Nov 19, 2026 at 06:51:57PM +0000, Colton Lewis wrote:
+>> Construct the new MDCR_EL2 value in a local variable before writing it
+>> once to vcpu->arch.mdcr_el2. This avoids exposing intermediate states in
+>> vcpu->arch.mdcr_el2 to interrupt or NMI handlers that may inspect it,
+>> and simplifies upcoming Partitioned PMU modifications to MDCR_EL2.
+>
+> Is this actually necessary? The number of PMCs is fixed for the lifetime
+> of the VM.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch changes when poll() reports a SEQPACKET socket
-  readable, but it does not change when sleeping pollers are woken.
-
---
-
-vsock/virtio: wait for EOM before reporting SEQPACKET readable
-
-For SEQPACKET sockets, this patch changes virtio_transport_notify_poll_in()
-to use the completed-message count (msg_count) instead of comparing queued
-bytes with the SO_RCVLOWAT target. As a result, poll() and epoll no longer
-report a socket readable when only part of a message has arrived.
-
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> index 1e762a480df49..d659986bb48b0 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-> @@ -1107,7 +1107,11 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
->  				size_t target,
->  				bool *data_ready_now)
->  {
-> -	*data_ready_now = vsock_stream_has_data(vsk) >= target;
-> +	/* A SEQPACKET message is readable only after its EOM packet arrives. */
-> +	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
-> +		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
-
-[Severity: Medium]
-This changes when poll() reports a SEQPACKET socket readable. Should the
-wakeup side change as well?
-
-For virtio, vhost and loopback, the RX wakeup comes from
-virtio_transport_recv_connected() calling vsock_data_ready(). That happens
-after virtio_transport_recv_enqueue() has done msg_count++ for an EOM packet.
-vsock_data_ready() still uses the byte count and rcvlowat test:
-
-net/vmw_vsock/af_vsock.c:vsock_data_ready() {
-	...
-	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
-	    sock_flag(sk, SOCK_DONE))
-		sk->sk_data_ready(sk);
-}
-
-So msg_count can go from 0 to 1, which makes poll() readable under the new
-rule, without any wakeup being sent. A couple of ways this can happen:
-
-  - Userspace sets SO_RCVLOWAT to, say, 4096 on a SEQPACKET socket and
-    sleeps in poll(), select() or epoll_wait(). The peer then sends a
-    complete 100 byte message. poll() with a zero timeout now returns
-    EPOLLIN, but rx_bytes is 100, which is less than 4096. The sleeping
-    waiter is not woken until its timeout expires, more data arrives, or
-    the peer shuts down. Edge-triggered epoll never sees the transition.
-
-  - With the default rcvlowat of 1, a peer sends a zero-length OP_RW
-    packet with VIRTIO_VSOCK_SEQ_EOM into an empty queue. msg_count is
-    incremented and rx_bytes stays at 0, so poll() reports readable but
-    no wakeup is sent. Linux senders skip zero-length OP_RW packets in
-    virtio_transport_send_pkt_info(), so this needs a non-Linux or
-    modified peer.
-
-Before this patch, poll readiness and the wakeup used the same
-rx_bytes >= rcvlowat test, so they always agreed.
-
-The commit message says:
-
-  "SO_RCVLOWAT no longer affects SEQPACKET poll."
-
-Isn't that only true for a non-sleeping poll? A sleeping poller is still
-woken based on SO_RCVLOWAT.
-
-Would it make sense to make vsock_data_ready() SEQPACKET-aware too? For
-example, it could use the existing vsock_connectible_has_data() helper,
-which already returns seqpacket_has_data() for SOCK_SEQPACKET. Another
-option is to always wake for SEQPACKET once a message is complete.
-
-> +	else
-> +		*data_ready_now = vsock_stream_has_data(vsk) >= target;
->  
->  	return 0;
->  }
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202181307.73934-1-bugs%40stellman-greene.com
+It's not necessary. Sashiko suggested it initially but it's not needed
+since patch 16 changed to local_daif_save() anyway.
