@@ -1,56 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796331318;
-	b=erSY5uHPUIXQlG/FLUb/akP8ENiKbDitGzurdDDV7g0hyL9KfbZudbDGlrFcAAnT4s5/
-	 QTp+RCcVmBwDutzgCUVHA8Yw2tLFIJxrY6wWZ/WVS9I+isR6NTunnmKXE14TV/PQH8aWk
-	 6WDLg12VxdHKH1WwwcMbEqlnIY8ZUE/bl0TzLiiryJTPoMmHSu6JoFVpdR351aOl1Xrf6
-	 HF9/BmjvU5KtXOVDj3QFnyTYgHkCAcIRXML4wsmgYtm9a8zJ2xdYuxxrVlzJdsg9Qw4Mv
-	 ZLWRhBNNJNRbFZMpaJ7UjiuDd2s2kVRbnRjPho5ck62FPGabievXZzGqKlRnerdgfAQ==
+	t=1796331335;
+	b=QeuNRjuJDsf6A3bznX4Ah5lOLeDzy8Z6w2Rp9RPjXgl3cn4v9yhh240rknmb1iaR5Rdg
+	 ELk2Ksmb1ISUwFOfgQ5+ZLwTOrbsAr8BM/dgiUoBw3Yn23WnRbMXLEaY/91E9S25BkT7L
+	 w+D+sVRxen0gY6rpJrwAunTgT/DNr0JFUpF9FcILqdCjQuZ3kOWZtppyVAp7n2sB0W283
+	 7L0KZ4xEfaQyuvYPGqL8dlKQXOdokPC8a6MROiAfhQ2obG5Gt/nyvNob6TPlNavhWw6vn
+	 cjcwMaU6mbcrWvrPe1WDXCV7NPP8P02Uq7exRvEa/q6+60aJQ9M06247sPwb4k7ZZGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331318;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QHjYQ2C08ht6g5TdedWQBHiD71GrIQuuo87AlCrXG+U=;
-	b=w+BQI4VVy+B3elMnnrOkPGRhdoC+ADzZTYIZfQTw1SBunbQNTU3rBr8rXqTYhFT4OhyA
-	 RSlOp8eOOryW+xWs+HHK3zyyXzs1E/tvaeYAwm4Pm7aDdSvcZa0i9GQw10okdm9G0cEez
-	 Ynnbl1ho3B2pbgJLbGE+GjF/TtcxZ1xDKN8CVLQPWlbSsxrL+TPCorkwQgasygwtaioow
-	 lgVepFCvJyAmEOfp0Y0YPlhRuMlHp71N6qKVP03yaqFI+f9USSRM/NlndlJNkCWwSAFjl
-	 Dd4d6Jz/bWSZT7IAyoZDf0pD6uzwbPXqoNs97YOnor+NCg0v2+lWiSlTo/yn8Rj0A9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331335;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=XZtTlfw0rALJofiiUPh4A+ZLzY0STGCtZAE5oCo7kdc=;
+	b=rB2zN8d8oKHeaIHH9LeDgGKeIvilOEFuwrwSzD2SIXgl7zLUqQ4E+l1kIkGoSqoxK7xD
+	 c5xNJt0OBhfxwIVOJj+TAeYknILn44dZzV532ANaj1QI+W/DuOwob+JKsfGj1SwPEvEfu
+	 UBupDSm04gDm9/l1UCUPrGt7IBSs5TU+gnlMUl9grrApH62gp0k+Nr+voY6h9eUdhi19H
+	 V8eGhMUK/zqZIKHCBA9eaA4XX/DckH8PZFkI0mP6nJ+x+Gf8WXYTYuOFaZ/WYhyZHNOD7
+	 aXPgTJDd691ygiQbo5+lE86W9kksbCEHVKffr30zSrIuCWbPC9K3KY4K+v2eofhRxrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfTnp4X2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=RjYiSuyM;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ItPRGJ0I;
+	arc=none smtp.remote-ip=202.12.124.154
+Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE35606A332;
-	Thu,  3 Dec 2026 20:55:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF73606A682
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 20:55:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFF73606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfTnp4X2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786111F000C2;
-	Thu,  3 Dec 2026 20:55:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796331317;
-	bh=QHjYQ2C08ht6g5TdedWQBHiD71GrIQuuo87AlCrXG+U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CfTnp4X2xVhAlEGKJopg93Cq9VfSjQSQLXbZwctlVj2oVIKBQcMEqSKg9B8Wrruqt
-	 6aNass5WA5gvc6ph6/+qgBCohPt9LPvKysGbM72eeW/uJXB/VGRs9rZnee9lTy5RxD
-	 4Aw6/P4ucx4crPWZYeeLcD8MyPPfSo3F9SZ7VfIZSVU/+eBtof67rNpOOh2Ca7i0o9
-	 UcDBRHC+9dmK3XBNB7P73Vx+Kexv3CIAHvmoYGZXv5wyCchZlzRNudDYPu8m7ZTRMz
-	 XVGuBF4jhd9Q9fn2U2sWedXO5ufRLpIbJUfGqcoswGzuj3YFFeEnTqFK8bfwiX8YaW
-	 GAnQZX9CHUz/A==
-Date: Thu, 3 Dec 2026 20:55:16 +0000
-From: Yosry Ahmed <yosry@kernel.org>
-To: Yosry Ahmed <yosry.ahmed@linux.dev>
-Cc: Sean Christopherson <seanjc@google.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Jim Mattson <jmattson@google.com>, David Kaplan <david.kaplan@amd.com>
-Subject: Re: [PATCH 1/2] KVM: x86: Defer IBPBs for vCPU and nested
- transitions until core run loop
-Message-ID: <axHR-j8zG8dx4zAf@google.com>
-References: <20260128013432.3250805-1-seanjc@google.com>
- <20260128013432.3250805-2-seanjc@google.com>
- <lgsgu5rxioy3zt67i6envq45mdvg2y3kxh26aw6qsqeqogbyho@al24pkui5lt2>
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=RjYiSuyM;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=ItPRGJ0I
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id F17FC7A0141
+	for <kvm@vger.kernel.org>; Thu,  3 Dec 2026 15:55:32 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Thu, 03 Dec 2026 15:55:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796331332;
+	 x=1796417732; bh=XZtTlfw0rALJofiiUPh4A+ZLzY0STGCtZAE5oCo7kdc=; b=
+	RjYiSuyM7WqfcneRXgvWnqyEgMoNz1zi477Cgdacc+8eyC7ehOvVUENOQAjIfsiq
+	MMYD2FDv2sU7Fy3flqcDUaadaptenxTEsSJJEiPb9csdenPS1b7ttmcmUCFqrwLT
+	6g5QYlmJXg40UVqmgdov5Oas2F94n0u7WK2zoKqDx0Y5X4JrluSh8wMjdJ8AIkUr
+	iUqBITdEddkSk5NJoLqbBfx+v9MKjdEtn4SLZPf+IQ5nbkjYItU6v2PvKi9JHRo9
+	oBamLQ23AeOjeBtfhquBjgXRylP9oS2VujFyHS4eSNVYXUHjWX2tCZWC5SJEeLU/
+	dV6nErdhfR7c8Qs++gnOaA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796331332; x=
+	1796417732; bh=XZtTlfw0rALJofiiUPh4A+ZLzY0STGCtZAE5oCo7kdc=; b=I
+	tPRGJ0I+hhZ2WiuqhK6u7oUKWekBdamQ1FNPcelp3z15uIB9aoF+DgnTb+jp/HkH
+	P+xNLCaVxI9ckgfjIvvW7R8AKpDgVmRa0GlouIzTPRva5aHIDfs+GNEDt1TrBbVJ
+	Twtdal/7ZZUJFRrIeJHD/+OySwWgk2ZMc9g8F2Ve4J/jeWXjnV8hXf8FiGPnMnq4
+	5sBZQcw7e+G8e7DZtvjIf2rvrazJsqTKiLPxZ/OJwTyDFB+1gRoT3Y6L+BgU2yjA
+	xcNu8epEY0nxaKGl2D0BK6C0ta931JeLxbfBeUQmU0T91KIpyw25onm1f43tWPZZ
+	tT7jUARjTAbGhvr0cBlNA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796331332; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:d/i3uAs8cKg+nRGmGOFbk7mIjy4FEtVRLHkJ3Swks15aX2T
+	+6ByOOIGLmi/wND8vyT9s01F8KtE8+WXXvEwRxLKtzFLTXT0P7ngaRqhtZiuCZ5W
+	8YCdEaAjzSOKHHvrxHvSwKxZqncunQOuG0hQGQsawosA+5+5n3B3my0nEh5Eu49N
+	mOrfUD4qFL/27ZtU9hQYOt1x1k5wZEXCyeAnK9Odn60CFJx78HfCJepSQI8tYeoR
+	IZBj81EHaJAMCQd94gP5htrvwUEZikYn+kvYECUglGPTDJxi4yC0YNrCE21sEtkO
+	eFYSwKn1b+uaLwDJLhQkPxa7YuIMf9KcH40Ucgg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:QglkG2M004vlCgWks8qFlgl8y2t/ELqCwg+/9OPvTxU=:0k1MLkfIgEOHmCiXhiUl6bp8qVk3dE7nt52PM0FjepY=;
+X-ME-Sender: <xms:Q9cRa3LwIwLQ8izutnApUO5-mO5HczWCDb3h0eEWJmewprxwq9KLZA>
+    <xme:Q9cRa706G0c3PTTROv-ylmzYPpe8oE1QWRJdBnmUaL7tr5xCG_og_I6KAMNqU1zom
+    PiK_RkHDiFyrlvs0y4fXBJ55n_Li_yT3Y-mbCaLea2x3F-XKScxrxE>
+X-ME-Received: <xmr:Q9cRa96kThFEWl1S00z8ai_6f7XFzXqt32bnvWtHBAMLr-yLD_jANGQ6b2yWeA>
+X-ME-Proxy-Cause: dmFkZTF/CsyjeaDabj6XXlTRfqMvZeHAJB1LjZI6Tq2/z/0c+t7p945IB8XFAbLhLWa3GI
+    2veYifFIoAwK0566voAGTXXPbZAaPqBfGygppjumxGDDSv/KY9tMC0J7VFg+y+UrA09FGo
+    FVso++GXmoAswexL2UU5u07n30eanUKFBHOUjtCzl4BtqybPhIGqFVyYMgBDgl3TPKekXE
+    EuZghyp5lVcmHkSNf0UOs0I8gDHEJTyO/KUSBUFLRGkHVZyzwcLmtMvtktYH3Fb8fKXetP
+    PosCKleljG4PnGD0n3zgu+mhoBan4hfvgwR6s6g9pAZ8pGAXQmelri8z4QCyQTJU0IXwXZ
+    +jkxFdV5zO5FxI1BSB2H6qe+ZLGK62xQ0+TWU9ZYtFo3XtEsd8huL0bzHOEGSrdUo07c1s
+    LJXt2QCwa8+fWDNck1PJqAZ8vzL/HzoXvFNt8Iza8mlxnZGYJYpiWijX3HOBP8o2/Owe6d
+    IFRApJ+DZJVlnjihcWCvoww+pmquTJMrjMNNFSlgE4O71ylW2cMOFnEciS4ftLfbkn9eNA
+    UjcEw9daBy6Rtro3t2PT/bt/vOcjVvwNWirllhc2ZYj41s/SXu3JK7glKKXZR9COwMAYJS
+    QId+rEWFU7djAV3fb3SdW64OUSkjB64jOPLMCyGrKsvX3ddVFAMSHrz4nOuQ
+X-ME-Proxy: <xmx:Q9cRa08GkdnGLsw5N3BlYl8fjrtIEBofUfHALivvTuj0kBORvXRMAg>
+    <xmx:Q9cRa0UFGbWCb7j-EhP-_vXDLzVmkK1JPjAvYkc5gauitLSr4bxRWA>
+    <xmx:Q9cRa3o3aNYrulvl5Ak-Qos5QGt8CHoHFfcMqJ3e-EkplMoQ5QW53w>
+    <xmx:Q9cRa-n4O3BH3b9qOR2zDympYdoOF00x5BG-Og7s-as6rgetAyIazg>
+    <xmx:RNcRa3tZ_H5n96CzjWIxkDPBw-nCLwUfoLccCoX9mPt18RsyyOG3MG74>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 15:55:31 -0500 (EST)
+Date: Thu, 3 Dec 2026 13:55:29 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: <mhonap@nvidia.com>
+Cc: <ankita@nvidia.com>, <satyanarayana.k.v.p@intel.com>,
+ <kjaju@nvidia.com>, <kvm@vger.kernel.org>, <linux-cxl@vger.kernel.org>,
+ alex@shazbot.org
+Subject: Re: [PATCH 1/2] vfio/pci: Find the start of an abutting extended
+ capability
+Message-ID: <20261203135529.2f28ff30@shazbot.org>
+In-Reply-To: <20261202091105.1674275-2-mhonap@nvidia.com>
+References: <20261202091105.1674275-1-mhonap@nvidia.com>
+	<20261202091105.1674275-2-mhonap@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,110 +127,93 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <lgsgu5rxioy3zt67i6envq45mdvg2y3kxh26aw6qsqeqogbyho@al24pkui5lt2>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-> > diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-> > index 8acfdfc583a1..e5ae655702b4 100644
-> > --- a/arch/x86/kvm/x86.c
-> > +++ b/arch/x86/kvm/x86.c
-> > @@ -5187,7 +5187,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
-> >  		 * is handled on the nested VM-Exit path.
-> >  		 */
-> >  		if (static_branch_likely(&switch_vcpu_ibpb))
-> > -			indirect_branch_prediction_barrier();
-> > +			vcpu->arch.need_ibpb = true;
+On Wed, 2 Dec 2026 14:41:04 +0530
+<mhonap@nvidia.com> wrote:
+
+> From: Manish Honap <mhonap@nvidia.com>
 > 
-> This means that if we run vCPU A on a pCPU, then load vCPU B without
-> running it, we won't do an IBPB. At least not until vCPU B (or any vCPU)
-> actually runs on the pCPU.
+> vfio_find_cap_start() walks through pci_config_map while the bytes hold
+> same capability ID. When two DVSEC's are back-to-back, we cannot
+> correctly tell what is the start of second capability. Due to this
+> the offset into the second capability resolves to the start of first
+> capability.
+
+Yes, but what issue results from that?  AIUI, it breaks virtualization
+of the next cap offset, so we don't provide the capability chain we
+intended to.  Config space outside a capability has direct access, and
+so does the DVSEC capability, so the bug is that we've jumped from the
+virtualized to the physical capability chain.
+ 
+> For above case, walk the extended vconfig capability chain for
+> determining the correct start of the abutting capabilities.
 > 
-> My question would be, is it possible for training done by vCPU A to lead
-> KVM into leaking some of vCPU B's state after loading it, even without
-> actually running vCPU B?
+> Standard capabilities keep the walk back through the map.
 
-Revisiting this (I may or may not have been bribed), and asking an LLM
-to verify if the scenario I came up with is legit, the findings were
-interesting:
+Why, it has the same problem and we're even ignoring the comment that
+raises this exact question.  Standard config space has fewer options
+where a capability can have multiple instances, but the vendor specific
+capability is at least one that could generate the same issue.
 
+Needs a Fixes: tag, probably pointing back to the original XXX comment
+below 89e1f7d4c66d.
+
+> Signed-off-by: Manish Honap <mhonap@nvidia.com>
+> ---
+>  drivers/vfio/pci/vfio_pci_config.c | 21 +++++++++++++++++++++
+>  1 file changed, 21 insertions(+)
 > 
-> Basically this scenario (all on the same pCPU):
-> 
-> 1. Malicious vCPU A runs and injects branch predictor entries.
-> 
-> 2. KVM loads vCPU B to perform some action without actually running
->    vCPU B. The training from (1) leaks some of vCPU B's state into the
->    microarchitectural state.
+> diff --git a/drivers/vfio/pci/vfio_pci_config.c b/drivers/vfio/pci/vfio_pci_config.c
+> index 9914f3ac69ae..dd0b899fbdfd 100644
+> --- a/drivers/vfio/pci/vfio_pci_config.c
+> +++ b/drivers/vfio/pci/vfio_pci_config.c
+> @@ -1129,6 +1129,23 @@ int __init vfio_pci_init_perm_bits(void)
+>  	return ret;
+>  }
+>  
+> +static int vfio_find_ecap_start(struct vfio_pci_core_device *vdev, int pos)
+> +{
+> +	struct pci_dev *pdev = vdev->pdev;
+> +	int loops = (pdev->cfg_size - PCI_CFG_SPACE_SIZE) / PCI_CAP_SIZEOF;
+> +	int epos = PCI_CFG_SPACE_SIZE, start = PCI_CFG_SPACE_SIZE;
+> +
+> +	while (loops-- && epos >= PCI_CFG_SPACE_SIZE) {
+> +		u32 header = le32_to_cpu(*(__le32 *)&vdev->vconfig[epos]);
+> +
+> +		if (epos <= pos && epos > start)
+> +			start = epos;
+> +		epos = PCI_EXT_CAP_NEXT(header);
+> +	}
+> +
+> +	return start;
+> +}
+> +
+>  static int vfio_find_cap_start(struct vfio_pci_core_device *vdev, int pos)
+>  {
+>  	u8 cap;
+> @@ -1139,6 +1156,10 @@ static int vfio_find_cap_start(struct vfio_pci_core_device *vdev, int pos)
+>  	if (cap == PCI_CAP_ID_BASIC)
+>  		return 0;
+>  
+> +	/* Abutting DVSECs share one map ID */
 
-According to the LLM, this step is a guest->host attack which should be
-mitigated by guest->host mitigations (IBRS/retpoline/...), so this
-scenario isn't feasible.
+Any abutting capability shares the same ID in the map.  Don't focus on
+only the capability you're tripping on.
 
-> 
-> 3. Malicious vCPU A runs again and extracts the leaked data.
+> +	if (pos >= PCI_CFG_SPACE_SIZE)
+> +		return vfio_find_ecap_start(vdev, pos);
+> +
+>  	/* XXX Can we have to abutting capabilities of the same type? */
+>  	while (pos - 1 >= base && vdev->pci_config_map[pos - 1] == cap)
+>  		pos--;
 
-> >  		per_cpu(last_vcpu, cpu) = vcpu;
+Address this with a standard capability version of the same.  The loop
+can then go away.
 
-However, I think updating the tracking here is a problem.
+It might also be worth adding a WARN_ON_ONCE(cap >= PCI_CAP_ID_INVALID_VIRT)
+prior to either since those dummy IDs live outside capability chains.
+Thanks,
 
-The following scenario is possible AFAICT:
-1. vCPU#A runs on pCPU#1
-	last_vcpu[pCPU#1] = vCPU#A
-
-2. vCPU#B is loaded on pCPU#1, but doesn't actually VM-Enter
-	last_vcpu[pCPU#1] updated to vCPU#B
-	vCPU#B->need_ibpb = true
-
-3. vCPU#B is migrated to pCPU#2 and does VM-Enter
-	last_vcpu[pCPU#2] updated to vCPU#B
-	vCPU#B->need_ibpb = false
-
-4. vCPU#B is migrated back to pCPU#1 and does VM-Enter
-	last_vcpu[pCPU#1] already vCPU#B
-	vCPU#B->need_ibpb = false
-
-So vCPU#B ends up running on pCPU#1 after vCPU#A without an IBPB. This
-is because the tracking is updated before the IBPB is actually executed,
-and the vCPU can be migrated in between.
-
-Maybe move some/all of the tracking to vcpu_enter_guest()? Not sure.
-
-> >  	}
-> >  
-> > @@ -11315,6 +11315,11 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
-> >  		kvm_make_request(KVM_REQ_EVENT, vcpu);
-> >  	}
-> >  
-> > +	if (unlikely(vcpu->arch.need_ibpb)) {
-> > +		indirect_branch_prediction_barrier();
-> > +		vcpu->arch.need_ibpb = false;
-> > +	}
-> > +
-> >  	fpregs_assert_state_consistent();
-> >  	if (test_thread_flag(TIF_NEED_FPU_LOAD))
-> >  		switch_fpu_return();
-> > diff --git a/arch/x86/kvm/x86.h b/arch/x86/kvm/x86.h
-> > index 70e81f008030..6708142d051d 100644
-> > --- a/arch/x86/kvm/x86.h
-> > +++ b/arch/x86/kvm/x86.h
-> > @@ -169,7 +169,7 @@ static inline void kvm_nested_vmexit_handle_ibrs(struct kvm_vcpu *vcpu)
-> >  
-> >  	if (guest_cpu_cap_has(vcpu, X86_FEATURE_SPEC_CTRL) ||
-> >  	    guest_cpu_cap_has(vcpu, X86_FEATURE_AMD_IBRS))
-> > -		indirect_branch_prediction_barrier();
-> > +		vcpu->arch.need_ibpb = true;
-> 
-> I think the same question more-or-less applies here, could an L2 guest
-> lead KVM to leak some of L1's state before L1 is actually run? Although
-> in this case it could be harder for any leaked state to survive KVM
-> running L1 and then going back to L2.
-
-According to the LLM, this would also be a guest->host attack, but the
-same per-vCPU vs per-CPU tracking problem exists. For example:
-
-- L2 runs on pCPU#1.
-- nested VM-Exit, need_ibpb = true
-- vCPU migrates to pCPU#2.
-- L1 runs, clears need_ibpb, executes IBPB on pCPU#2.
-- L1 migrates back to pCPU#1.
+Alex
