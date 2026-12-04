@@ -1,105 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383201;
-	b=AhanBnOgksMWB5DBPQouCoHU0q9qtRNrX9bHbZYuvKapJh6fNy/5MrUgJTpX5jNyWk1Z
-	 WC5FZrOst0JPN5nVhtoLaEeETcHAx8j0RZBR8+q/Df3XkX2YEMJbD6hrLUK6IChOo0/fG
-	 EjimCa30945rtERcY9cqnHtbKYfLecj+8eF/vUDYWPHzSN326AuqLweJ5HqCDul/xn6/Y
-	 o0BPv70r6szDFiIMJVUT64T5lQYjNzaLUFKZ/KKOfrpHtKGdpEaxQvBNjo/cMPgmdRe6f
-	 6/kmuymRjTieEkeO5ZjMsOzWhKS4Dpmn52AqbzaEw+LCHqA9zqaZneQinqelFeAb+SA==
+	t=1796383261;
+	b=wsjPQiZEWSxiR/HhGbkO9et7bHtBoGPsB8rhiGjqwma3pf0K9iR+gYOD7oefrIFEEpNf
+	 pWbV8/266UwrhePe4sE9x0VhNjiWoLdyO6t1Jqs3MLq5jpzoXdu+fQgj/cQsw8M26hymd
+	 zJLbA5IxleheDGLEeoy1+Cum+8+D5CvdI9NGLl74PHeNyL6kOZZf+kY5XC77pYBpSUhtJ
+	 xNBXauYTLrd42jKL/eOscjiCYq1FpvxEeT7OzP7WGC4oS6X02NI7EzmR7NOVaL2kJk8i8
+	 sVhcvKKeRx7nJFmLopT/xAQl+ea5y/x56FyZNoSBqdugJC0kJ+TRsGXqzpHCR5KAtKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383201;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=5NtCpcRa4klxB3mQGO+r5hOluFBGpS5EotPZDQnu0zs=;
-	b=hJ3TDGOk/O17XuOLze8hkeXbZ3f4OgYBmEGcrs+4Gi/OmsC0A84iGX6ioNXAh7BrZ4AK
-	 bJO4Nw//epCZuSU+SmRlxiYs8DgW5tJI5InkYVhxYFi+jUYmJoPspd6FmaV1hXVahu58q
-	 h56B1nfoSJSgwojEpY/7i8WjMzLWzwDL3ut9Ltjrdk5E+T4MKvQb4ijeIfOSTuiOs90XX
-	 EGp6356zkwFwOMNUBJePYZ8rHmHsbgzjweyZ/psa8R+vFDIkjRBqGNxXhTqFYEu2rh74k
-	 z5nqQncYezQENPPR207ay9kX8EWaDkLzULjhrDmW+7a4aGcVOGg4Khb9WQN5Uh3h5dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383261;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=c8oAURR92OLNeT0zHFYfziPHMtRKindWwZuBd6OZ8io=;
+	b=jovsJ7UeSDMggQrq+5DeI1QcKDbsCZnhKffjTr66PWNsKPEjpSMpBj4tqWF3VLfWNBKh
+	 T1gwsNKBIVBnOOMAK1s8xyDUt948HZczrJoITx4EmAYIO2MJn33l23n44l9gI3+U5OQGY
+	 OK+5pp95DQIyrlwbAnilWsBKajb5THZUPRb7pGE8YMH73+6rdEzt1IFFV5Sp8WvnsiapK
+	 DbggYBltMFRkFwRNbweIpkx2nxxs8IugXVbi6MfDBv166haW/MqsvvAnFMwz9sM3XcS5M
+	 eLzvyyP+3HrJhl2tL54MERRFaNsmdDvOSC0HGoN4W62zoWUiM6Cwv5FoUKN12KZ5rEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Pmqr0COz;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=DU7y75Wm;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tcgBjSZg;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E902606A32C
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 11:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E902606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD982606A330;
+	Fri,  4 Dec 2026 11:21:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD982606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Pmqr0COz;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=DU7y75Wm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796383199;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=5NtCpcRa4klxB3mQGO+r5hOluFBGpS5EotPZDQnu0zs=;
-	b=Pmqr0COzssjZ0nix2/qswOOmRarnjcPTEc0yt48CLAbu0Dzo/nkJFFY8awcCGt9LNAq3WV
-	Bw30TFZ+Ai4LaG5bFnywJRdJo9N0kKPsYzWfdJcn7GdGzjdazsIO5VmlWchgWnzorbPEk0
-	kYHNkFv2sz2AYqIxlIt+gaa3vAeXKyo=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-482-C6Krp6MAOU2iiVmrs9snww-1; Fri, 4 Dec 2026 11:19:58 +0000
-X-MC-Unique: C6Krp6MAOU2iiVmrs9snww-1
-X-Mimecast-MFC-AGG-ID: C6Krp6MAOU2iiVmrs9snww_1796383197
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-48e00f3929bso1226892f8f.0
-        for <kvm@vger.kernel.org>; Fri, 04 Dec 2026 03:19:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796383197; x=1796987997; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5NtCpcRa4klxB3mQGO+r5hOluFBGpS5EotPZDQnu0zs=;
-        b=DU7y75WmPywX0E9fjvHWk1LGaINafJGpO7sNLbdUiZpQskxKAy9upe1svtOzGz5rkm
-         4atqncVeHlLwvp15aQbSbqzvg+hfCp+DA/a5Yh+6QhR8P4wodkoyLnC1uXhAnBqtN/NF
-         k4JS+sfGYXTXCuu9CCtKA1qZYmB8KcpdraQIgbOtHt4td1lRRT0cv43QjRtPVMC839pE
-         P7cG5a9XtKSraTJOSc0kAkxKfBSyKaCL4Zm1ag6fbHm4jy+SliFdJ+tQH7VUnzJbl8cV
-         9B10IlgULHGMOPDltm73XfB4CXGbU5mXJqfy1NIssqaV6spZPz3nn7I7qFzl6IdkmW+3
-         tJ8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383197; x=1796987997;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5NtCpcRa4klxB3mQGO+r5hOluFBGpS5EotPZDQnu0zs=;
-        b=UzsrCSfHW9wMLSzndZmSoo7ijZUPPOD9bwAmDd4ozjRenTsK8sxd3q+1cEK60qjYQW
-         7DxRa6G3nkcwTqtRXeNL7bc3jQysM9rrusLd2qVV/0tCVmC0SldPcZmXnoFclQPznVS1
-         rbDEBd5JcaCEjNCqYHarm0bTn8fBHW+IYhShSJuLEY3g/s8FHml1pnBjB5NoUW1055mU
-         KTxGR5eNfIgGy0s7fxPuOM15qPm7FtS2GAQcd4kJuj0FDJw6gkuCM0riYga3fJXhakZX
-         I4C0ihglupNkswrhQ1MOD2scPENQsuEAy4ddr5Vxol2FNwcOe5SpNQy98o8pk4f8snZW
-         A35Q==
-X-Gm-Message-State: APuU4Z942nxSmkvBJi8eb2T0WMLGjagNbQ2Mf5laNSGG6QUv0xn+fV2r
-	EKIcFYAQNbVva5Zvr9gAUygz0uzJFkN0R0n7Egrs+3hFRXVP3tXcNcfXuijaAkPJOjdZ+oh8zmJ
-	GmJLuuxUEvgnhJgYcnI+VKmilafJSd35/groglGcq+lueAQOoKjfX8hHXjvn9TQ==
-X-Gm-Gg: AZFdTZeBGh0sOPyzscW9gj4ivZsM4yUQE3uI1uD2OukXMMCE2WL9JjMHWBDFTNheg0q
-	zVzG3jcGT9qH/96FiQTZWqvgrAolu/GW7jwhswhFjeLlqzDqZlrcIp+h0zowL55AxAb4KOptN42
-	TvbA00OSDQs9OZ0QEngWtdVitAf+mBFKT/7eRu7E6qxEI20zNg3TnrWHuhrs9H8t3qmATi9AM2o
-	eE76VxW0MsaY+l3rVUNh/Pxb4rzIDLagQLOmklZyWRhBPxuWfgs3YgOViFAwvox4iSKxREh5SaG
-	yiorixrdmTrSH4vHlKpVl2t2twhHLWCPpWhNTf6Q1IKlCsHsr0hNQnz8ia2t+lsMoOvHBK2WdCQ
-	1htj1sJQHlcAMb0wMZoPna0/+w599BVwzMqJsfNfnCQ==
-X-Received: by 2002:a05:600c:1da5:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bbeb6edf23mr36415655e9.2.1796383196795;
-        Fri, 04 Dec 2026 03:19:56 -0800 (PST)
-X-Received: by 2002:a05:600c:1da5:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bbeb6edf23mr36415145e9.2.1796383196293;
-        Fri, 04 Dec 2026 03:19:56 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea0a642asm28139165e9.0.2026.12.04.03.19.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:19:55 -0800 (PST)
-Date: Fri, 4 Dec 2026 06:19:54 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Alex Williamson <alex@shazbot.org>
-Cc: kvm@vger.kernel.org
-Subject: [PATCH v7] vfio/pci: expose ACPI _ROM through a device region
-Message-ID: <e0ca997750e9064ac6e17e2a7cbe957afed27ab1.1796383014.git.mst@redhat.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tcgBjSZg
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45Yx4Q1275860;
+	Fri, 4 Dec 2026 11:20:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=c8oAUR
+	R92OLNeT0zHFYfziPHMtRKindWwZuBd6OZ8io=; b=tcgBjSZgquLrlXUUYcpJLv
+	CFBmVOpez7cTmIdk62tHHC0d2ShasKqMWFRi3HzVZlk7InuA6os8etjldlnvZpY1
+	ob5iEamyzxwUCqVGUO9n83YsaHlahWjFDEsIYBzdc9tr8hz+tuEtZNKyTvfSWYTH
+	CwrXvbYA7pSXjHUTz8Wlc8c5Yism8I3/nvqNrDFKxH15fp380mkXBfgLUafKvPVB
+	vBQ4wgoJFwxNWFqypLVSoMfXkrbqooUsooEVlsL3w6X1xy6b72ekT7zsj7+xAkvw
+	a73wkwqwRG8rEPkQqefEA1OfKJNVYKTCKhctqjtg3Q+SURE2xRRWa00IKIiC/erw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg16mb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 11:20:36 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJJi41936692;
+	Fri, 4 Dec 2026 11:20:35 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1n2wd-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 11:20:35 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4BKQ9547448474
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 11:20:26 GMT
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C714D2004B;
+	Fri,  4 Dec 2026 11:20:26 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 38F3E20040;
+	Fri,  4 Dec 2026 11:20:26 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 11:20:26 +0000 (GMT)
+Message-ID: <3b865c31-1659-4d88-9d01-4de049b15643@linux.ibm.com>
+Date: Fri, 4 Dec 2026 12:20:25 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -109,211 +85,126 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: (subset) [PATCH v4 00/25] KVM: s390: arm64: System Registers
+To: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu
+ <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>,
+        Janosch Frank
+ <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev
+ <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Friedrich Welter <fritz@linux.ibm.com>,
+        Gautam Gala <ggala@linux.ibm.com>,
+        Hariharan Mari <hari55@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Nico Boehr <nrb@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>,
+        Steffen Eiden <seiden@linux.ibm.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org,
+        Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+        Jens Remus <jremus@linux.ibm.com>
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+ <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <179633874508.2758552.6348810893886804231.b4-ty@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: VKqmQ6FLcH-KWvWSMLamNQXwqR7vDmwG
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfXzhyOO/m1nKGX
+ a5HIL+5vtx6LeH2Xu38wq/Xgosj8Xt6witMjDfj3jD1vU5nSSI+EJemw39slmRPbl1MEPAT/esy
+ AsyZK5vvv5AmAUIVZpVGfmOfGaV/LVs=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA0NCBTYWx0ZWRfX/ELnmbRU9dFt
+ 0t44l6U/MCqFGKkZzUR3VzzwwLXgCBklGBuqyVP6JeL8IY6mDbSxndMPSC6W+853TRSvW8LUvx0
+ T2hMVELzOYs9SQcfEFbCPfiIzFyDWvuSnwgCCxyFU4gH19QYdX9hChKsnfpQXiRXQtuOBl36ooD
+ xMKY4l6j24NruyrisOl+bJWBGqZ34L2zwT485KtOuQyhHo2QL+4vHLJ29Zr+c/zxUR3lYFxZlg9
+ wFiUkc8eYRl+MtNnyLUl+bFfwCirsGaL7lKqGrxyJtA/eGIcoTz4ywobujgnsYUkCL1Ds8UPDpL
+ TAwSB+8nabqXiYzv0Zkktz8+PK17XejkJw2/IBDlkNMBbS5L6cNbutuJnDiDDoH92cC0QEkWfJ5
+ uRuOimrJOYm0dpuqAnsWvAJ2hZwVP4n9Uo4nTPKICbcTC9g1lOith5P3Honwgd4WVCRRL9Rhrwb
+ g0Rat8UGrZsywAu8TLA==
+X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12a204 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
+ a=mCFHImWRfcHgqQ9J_wkA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: VKqmQ6FLcH-KWvWSMLamNQXwqR7vDmwG
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040044
 
-Some GPUs provide their option ROM through the ACPI _ROM method.
-According to the spec, _ROM, if present, must supercede the
-PCI ROM BAR, but VFIO currently provides no means to access its
-contents.
+Am 04.12.26 um 00:05 schrieb Oliver Upton:
+> On Fri, 27 Nov 2026 15:22:03 +0100, Steffen Eiden wrote:
+>> Add system register handling for KVM/arm64 on s390. Share KVM/arm64
+>> code, introduce ARM guest management functions for s390 hosts, and
+>> implement host system register & exception handling.
+>>
+>> This is the second series on the way to arm64 guests on s390. The first
+>> series laid the KVM foundation (basic module, vCPU run, simple page
+>> faults) and is included in v7.4. This series builds the system register
+>> layer on top and closes the biggest of the remaining gaps towards a
+>> functional guest support.
+>>
+>> [...]
+> 
+> Next time around, can you please base your patches an rc tag? That's
+> usually how we handle patches in the kvmarm tree.
+> 
+> Christian, I've pushed a topic branch out for everything going
+> through kvmarm for you to take into s390. Let me know if you need
+> anything else from my end.
 
-Let's report it through a new VFIO_REGION_TYPE_ACPI subtype:
-VFIO_REGION_SUBTYPE_ACPI_ROM.
+No that is perfect, thank you.
 
-Note that _ROM size is not provided by the firmware and has to be parsed
-from the image. Let's leave this to userspace.
+> 
+> git://git.kernel.org/pub/scm/linux/kernel/git/oupton/linux.git kvm-arm64/sysregs-s390
 
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
----
+will merge into kvms390/next as soon as the question below is settled.
 
-Apologies for spamming, v6 was just completely broken.
+> 
+> Applied to next, thanks!
+> 
+> [01/25] KVM: arm64: Route VM ID register accesses through helpers
+>          https://git.kernel.org/kvmarm/kvmarm/c/41787ce90104
+> [02/25] KVM: arm64: Refactor idreg caching into dedicated structure
+>          https://git.kernel.org/kvmarm/kvmarm/c/47c2f45631cc
+> [03/25] KVM: arm64: Extract number of sys_reg_desc into a constant
+>          https://git.kernel.org/kvmarm/kvmarm/c/b82cf2ec0c50
+> [04/25] arm64: sysreg: Convert OSLSR to automatic register generation
+>          https://git.kernel.org/kvmarm/kvmarm/c/4441f11a5ae9
+> [05/25] arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
+>          https://git.kernel.org/kvmarm/kvmarm/c/49a53572b2c5
+> [06/25] arm64: Prepare headers for sysreg sharing with s390
+>          https://git.kernel.org/kvmarm/kvmarm/c/40e9057890e3
 
-Changes from v6:
-	Declare params after args.
-	Handle offsets >=4GB.
+Regarding Marc's comment. Are you going to respin or just provide an on top
+fix?
 
-Changes from v3:
-	Drop rom cache and size heuristics, userspace can handle them.
-	Document source of 4k alignment information.
-Changes from v2:
-        Leave ROM BAR alone to avoid a risk of regressions.
-
-
- drivers/vfio/pci/vfio_pci_core.c |  1 +
- drivers/vfio/pci/vfio_pci_priv.h |  9 ++++
- drivers/vfio/pci/vfio_pci_rdwr.c | 89 ++++++++++++++++++++++++++++++++
- include/uapi/linux/vfio.h        |  9 ++++
- 4 files changed, 108 insertions(+)
-
-diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
-index 511dcb49d2f6..8b43b5148f18 100644
---- a/drivers/vfio/pci/vfio_pci_core.c
-+++ b/drivers/vfio/pci/vfio_pci_core.c
-@@ -831,6 +831,7 @@ EXPORT_SYMBOL_GPL(vfio_pci_core_close_device);
- 
- void vfio_pci_core_finish_enable(struct vfio_pci_core_device *vdev)
- {
-+	vfio_pci_register_acpi_rom(vdev);
- 	vfio_pci_probe_mmaps(vdev);
- #if IS_ENABLED(CONFIG_EEH)
- 	eeh_dev_open(vdev->pdev);
-diff --git a/drivers/vfio/pci/vfio_pci_priv.h b/drivers/vfio/pci/vfio_pci_priv.h
-index 4e7162234a2e..1af780d7f1f3 100644
---- a/drivers/vfio/pci/vfio_pci_priv.h
-+++ b/drivers/vfio/pci/vfio_pci_priv.h
-@@ -44,6 +44,15 @@ ssize_t vfio_pci_config_rw_single(struct vfio_pci_core_device *vdev,
- ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
- 			size_t count, loff_t *ppos, bool iswrite);
- 
-+#ifdef CONFIG_ACPI
-+void vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev);
-+#else
-+static inline void
-+vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev)
-+{
-+}
-+#endif
-+
- #ifdef CONFIG_VFIO_PCI_VGA
- ssize_t vfio_pci_vga_rw(struct vfio_pci_core_device *vdev, char __user *buf,
- 			size_t count, loff_t *ppos, bool iswrite);
-diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
-index df8848087681..35be5a8bc39a 100644
---- a/drivers/vfio/pci/vfio_pci_rdwr.c
-+++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-@@ -10,8 +10,11 @@
-  * Author: Tom Lyon, pugs@cisco.com
-  */
- 
-+#include <linux/acpi.h>
- #include <linux/fs.h>
- #include <linux/pci.h>
-+#include <linux/sizes.h>
-+#include <linux/slab.h>
- #include <linux/uaccess.h>
- #include <linux/io.h>
- #include <linux/vfio.h>
-@@ -198,6 +201,92 @@ ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
- }
- EXPORT_SYMBOL_GPL(vfio_pci_core_do_io_rw);
- 
-+#ifdef CONFIG_ACPI
-+static ssize_t vfio_pci_acpi_rom_rw(struct vfio_pci_core_device *vdev,
-+				    char __user *buf, size_t count,
-+				    loff_t *ppos, bool iswrite)
-+{
-+	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
-+	struct vfio_pci_region *region = &vdev->region[index - VFIO_PCI_NUM_REGIONS];
-+	u64 pos = *ppos & VFIO_PCI_OFFSET_MASK;
-+	struct acpi_buffer result = { ACPI_ALLOCATE_BUFFER, NULL };
-+	union acpi_object *obj;
-+	size_t available;
-+	/*
-+	 * ACPI limits requests to 4K, and some FW seems to only handle
-+	 * full 4K aligned blocks. See
-+	 * ad4a36263535 ("drm/nouveau/bios: split out shadow methods").
-+	 * and
-+	 * d1626a965141 ("drm/nouveau/bios: fetch full 4KiB block to determine ACPI ROM image size").
-+	 */
-+	size_t skip = pos % SZ_4K;
-+	union acpi_object args[] = {
-+		{ .integer = { .type = ACPI_TYPE_INTEGER, .value = pos - skip } },
-+		{ .integer = { .type = ACPI_TYPE_INTEGER, .value = SZ_4K } },
-+	};
-+	struct acpi_object_list params = { ARRAY_SIZE(args), args };
-+
-+	if (iswrite)
-+		return -EINVAL;
-+
-+	if (!count)
-+		return 0;
-+
-+	/*
-+	 * A 32-bit AML interpreter cannot handle larger offsets, and ROMs
-+	 * larger than 4G are unlikely. Truncate at the 4G boundary.
-+	 */
-+	if (pos > U32_MAX)
-+		return 0;
-+
-+	if (ACPI_FAILURE(acpi_evaluate_object_typed(region->data, NULL, &params,
-+						    &result, ACPI_TYPE_BUFFER)))
-+		return -EIO;
-+
-+	obj = result.pointer;
-+	available = min_t(size_t, obj->buffer.length, SZ_4K);
-+	if (skip >= available) {
-+		kfree(obj);
-+		return 0;
-+	}
-+
-+	count = min(count, available - skip);
-+	count -= copy_to_user(buf, obj->buffer.pointer + skip, count);
-+	kfree(obj);
-+	if (!count)
-+		return -EFAULT;
-+
-+	*ppos += count;
-+	return count;
-+}
-+
-+static void vfio_pci_acpi_rom_release(struct vfio_pci_core_device *vdev,
-+				      struct vfio_pci_region *region)
-+{
-+}
-+
-+static const struct vfio_pci_regops vfio_pci_acpi_rom_ops = {
-+	.rw = vfio_pci_acpi_rom_rw,
-+	.release = vfio_pci_acpi_rom_release,
-+};
-+
-+void vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev)
-+{
-+	acpi_handle handle = ACPI_HANDLE(&vdev->pdev->dev), method;
-+	int ret;
-+
-+	if (!handle || ACPI_FAILURE(acpi_get_handle(handle, "_ROM", &method)))
-+		return;
-+
-+	ret = vfio_pci_core_register_dev_region(vdev, VFIO_REGION_TYPE_ACPI,
-+						VFIO_REGION_SUBTYPE_ACPI_ROM,
-+						&vfio_pci_acpi_rom_ops, 0,
-+						VFIO_REGION_INFO_FLAG_READ, method);
-+	if (ret)
-+		pci_info(vdev->pdev, "ACPI _ROM region unavailable (%d)\n", ret);
-+}
-+#endif /* CONFIG_ACPI */
-+
- ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
- 			size_t count, loff_t *ppos, bool iswrite)
- {
-diff --git a/include/uapi/linux/vfio.h b/include/uapi/linux/vfio.h
-index e41437fa17ad..6e81844d47ad 100644
---- a/include/uapi/linux/vfio.h
-+++ b/include/uapi/linux/vfio.h
-@@ -345,6 +345,7 @@ struct vfio_region_info_cap_type {
- #define VFIO_REGION_TYPE_GFX                    (1)
- #define VFIO_REGION_TYPE_CCW			(2)
- #define VFIO_REGION_TYPE_MIGRATION_DEPRECATED   (3)
-+#define VFIO_REGION_TYPE_ACPI			(4)
- 
- /* sub-types for VFIO_REGION_TYPE_PCI_* */
- 
-@@ -428,6 +429,14 @@ struct vfio_region_gfx_edid {
- /* sub-types for VFIO_REGION_TYPE_MIGRATION */
- #define VFIO_REGION_SUBTYPE_MIGRATION_DEPRECATED (1)
- 
-+/* sub-types for VFIO_REGION_TYPE_ACPI */
-+/*
-+ * Read-only PCI expansion ROM from the device firmware's ACPI _ROM method.
-+ * Size is always zero for this subtype. Userspace can parse the ROM image
-+ * to determine its size.
-+ */
-+#define VFIO_REGION_SUBTYPE_ACPI_ROM		(1)
-+
- struct vfio_device_migration_info {
- 	__u32 device_state;         /* VFIO device state */
- #define VFIO_DEVICE_STATE_V1_STOP      (0)
-
-base-commit: 0b75cdfe60c4db031d8a6dcdf5c7ceafcfe5fa02
--- 
-MST
+> [07/25] arm64: Share system register related headers and functions with s390
+>          https://git.kernel.org/kvmarm/kvmarm/c/c84b5a5230eb
+> [08/25] KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
+>          https://git.kernel.org/kvmarm/kvmarm/c/f93928782085
+> [09/25] KVM: arm64: Prepare sys_regs.c for sharing with s390
+>          https://git.kernel.org/kvmarm/kvmarm/c/a6593a50c287
+> [10/25] KVM: arm64: Share system register code with s390
+>          https://git.kernel.org/kvmarm/kvmarm/c/150b1095045a
+> 
