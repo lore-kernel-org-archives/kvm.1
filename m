@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411222;
-	b=UKog7Rz8UDn6Uw1bSsw+VlwVOZyt/x5cVelUm/s+SxDR7qQAma9ndNrBXfmogzHwBZfS
-	 4TzDNmFPzLgZqIEorDbalxbcJKyCGHPxCX0pZJlCC66zRIQey6YPQphsIuiwEU7xk0RIN
-	 FcgjaScXx4wkHT6BBXjq+Y97WRUuiEf5jf45MuVn9N9/73Hpd9+uBjOH50gNWzeHUNEEC
-	 LAfzrxa1e0zkD1JYoqZ6e4kPEmI7C7YfS5W0HB0xKKSk1/c/4GRCFkGp4yJHT5MCz9XQf
-	 xew2M17XlsFCK9I/QTeYitCGKsIHM+mCxOS4WLbj6FOpq7uWtSzw6Bds4O8uZqdNWuA==
+	t=1796411232;
+	b=ePje1yYRoRMWDPVR10Ej1zLEWD8h+QkeGnkUBDlhNCWnd/xn/6ajxtsYZ31WSYjCdICd
+	 1WvkynTa2WZ4WUMpb7p2cVfWq49/8/agNvCWNnYwhPhDyoVYJCJoqy3Q9WEAa71P3jd1W
+	 RhVxsK4g6VoAbPGL3Ea3klvlHT9LNkYErumH2mKh6fC8MYaRhvbz7QIKLxgx9OPEFkDoH
+	 Q4GhtBSOP5MOwjAfSLnEaD5FvD2YRmV6/77pUStUQIXFUfk1ft1HftrMD0gRtDmjhcKt/
+	 Jrij1GzVcHo6kr4ejyXGhXmJ7ocyZkwLi7BfTQuq/V1a15hesjPyhisDdbApTanfbgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411222;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KrTODhfQaaQ8t330V4DLGmmgzLD21Ef6nUb3UIfSPXM=;
-	b=KeGWfIf8E44dMPMjn+a57MWMd+EDu+lvnSpz3no0pmGK/QnaeQSgJnclM5sOoaL3sm35
-	 tWMObkTEAqp2npSU28TSimW42+X+fNqDdG0bLlum5QnfI1st1IImJfAiXd6+AU976KelB
-	 SUhKSJCznXZYVeJNrQtwR5+CCJpDelwfpK3Qo9EySzN6tWX4ZSVq2A1EdMgX4vkndK5Mx
-	 dRWSbtgEszV3ihaKVfCNhlTwlpwg7lMaLdP814G2iUm+Vj5xJmMIrDCLJeroO0RFl+7c/
-	 L92uxPvsPwhV85zhCrk2HPCRSAjkgi9JIOucpttlvLoxJTuuc+oLqiABqBNLeqkZPtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411232;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=vwtEX2mOdM9akFIcVEoanHjL2OaUYWqL0x99XLD6lWI=;
+	b=jlCUEh/rHW+8GSUN0mgbRLda0Wqf+cNkLJ9ASlaa+e6vQ4BqC++WqYDDuaAPGVMEGOzX
+	 eQ6tun71YpMX5GWcjIkh9sUjKQ8o5ULzBWD7zQZXuWqf1Fm0YvKWvLjBZagp4Y1C13hR+
+	 Bxr2EBbaESmQF7KNOAD2xYkaAfmWf+NzmfdGUN0yojzHLd2nqLWSIhyQs9g7bxlzSEdFk
+	 Ju8sEGPMqgFLdU7aAuAQs5JsVXynw3qbnJW+PLYQ/Ep5Bq48LX6usFHh9t9JeXOaVpohj
+	 +Eek/TciZ2Q6KPzs3MOATEHfFpFHC70iWB/Qa21zNEYUAXBzvrKSVAbsEJL4csesPag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=M7NFtcnX;
-	arc=none smtp.remote-ip=185.226.149.37
-Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MVv+0Vw/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E2E606A32D;
-	Fri,  4 Dec 2026 19:07:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3E2E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812A4606A33C
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 19:07:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=M7NFtcnX
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xZYcL-004wOn-LI; Fri, 04 Dec 2026 20:06:49 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=KrTODhfQaaQ8t330V4DLGmmgzLD21Ef6nUb3UIfSPXM=; b=M7NFtcnX5zRechfJrQg6ORNk9q
-	A7ktlJTXR6pjzXyw/Qfebq0YceaiAzDpGD4DJ/BiL10Ls/GaKlyZ3lz/w66mfLhTjMsA9/Nf528Ye
-	cEZzFwRTdrLyTeTQSSZtdHmRHW6K9Kn7KoPIV13C+YvC/qO+pw1M+OkAal+ZqAVhKeLDTwKR7bwxH
-	CO2dgspRw9p+va692MAWWb+LOd9JwV8Ne9vbEpnBABsxvXel3kIoAIz7s1xaYMp/Vlx4TlprTQo2y
-	wu+lM+l8f5bH1pt+8rcIAKr91/7o+lAk6LwhzHAq14x8Tx+gwld8Y0tIy7a0exwXHYWZ0TKD3zrTh
-	Yf5YIeqQ==;
-Received: from [10.9.9.74] (helo=submission03.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xZYcA-0008FK-Kc; Fri, 04 Dec 2026 20:06:38 +0100
-Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xZYc9-0044Vm-TQ;
-	Fri, 04 Dec 2026 20:06:38 +0100
-Message-ID: <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
-Date: Fri, 4 Dec 2026 20:06:36 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MVv+0Vw/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AE121F00A06;
+	Fri,  4 Dec 2026 19:07:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796411232;
+	bh=vwtEX2mOdM9akFIcVEoanHjL2OaUYWqL0x99XLD6lWI=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=MVv+0Vw/iUzXXrnh3JAE1sliLgxPxXcIMpFdY9ImRXOHf2EFo5PK5Z3ny77e92SGM
+	 twgrdgo49DCub65W6NXp39Rw2XI8VIdBXaJKBhtZvj5UAqF33XpO0BlCeGmELwi0V4
+	 TjnYMFzl7ZsNp282ZwezFgtwcXxtt8pkNEAS94H2IVWOyhOZBn7TY4cg12y3hTBsWS
+	 M67MzTfpftEm2wkkBLVFQhfkonQpyH+yxCJZoFOrgqEXQ51jarIzpy8ztIOsVTk2Zo
+	 bOAZ3gB6q+mxKDC3itylJo8YWJjh6h8EbpwbhQxU516t6bG5W1srvWvfqOpwajPT30
+	 GaPW50BoVW+Jw==
+Message-ID: <sashiko-outbox-250498@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 05/17] RISC-V: KVM: Flush TLBs *before* dropping
+ mmu_lock, e.g. when yielding
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Paolo Bonzini" <pbonzini@redhat.com>, kvm@vger.kernel.org
+In-Reply-To: <20261204175930.2154542-6-pbonzini@redhat.com>
+References: <20261204175930.2154542-1-pbonzini@redhat.com>
+ <20261204175930.2154542-6-pbonzini@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 19:07:11 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -65,67 +59,60 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
- network namespace
-To: Bobby Eshleman <bobbyeshleman@meta.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
- <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
- Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>
-Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
- jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/1/26 02:06, Bobby Eshleman wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] kvm/riscv: kvm_riscv_gstage_unmap_range() does not advance
+  start after flush
+--
 
->  bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
->  {
-> -	return vsock_net_mode_global(vsk);
-> +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
->  }
+commit ccd2570d983889b3cd09f172411aa813f45757db
+Author: Kyle Zeng <kylebot@openai.com>
 
-> @@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
->  	struct virtio_vsock *vsock;
->  	bool seqpacket_allow;
->  
-> -	if (!vsock_net_mode_global(vsk))
-> +	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
->  		return false;
+RISC-V: KVM: Flush TLBs *before* dropping mmu_lock, e.g. when yielding
 
-I was comparing this with other transports and noticed
+This commit flushes remote TLBs before dropping mmu_lock when yielding in
+kvm_riscv_gstage_unmap_range(), and moves the remote TLB flush inside
+mmu_lock in kvm_arch_flush_shadow_memslot().
 
-static bool vsock_loopback_stream_allow(struct vsock_sock *vsk, u32 cid,
-					u32 port)
-{
-	return true;
-}
+Link: https://patch.msgid.link/20261119172647.64295-2-seanjc@google.com
 
-static bool
-vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
-{
-	return vsock_net_mode_global(vsk);
-}
+> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+> index e5002cb9cbef1..30acca91bdbe8 100644
+> --- a/arch/riscv/kvm/gstage.c
+> +++ b/arch/riscv/kvm/gstage.c
+> @@ -449,8 +449,15 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage =
+*gstage,
+>  		 * If the range is too large, release the kvm->mmu_lock
+>  		 * to prevent starvation and lockup detector warnings.
+>  		 */
+> -		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < e=
+nd)
+> +		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < e=
+nd &&
+> +		    (need_resched() || rwlock_needbreak(&gstage->kvm->mmu_lock))) {
+> +			if (flush) {
+> +				kvm_flush_remote_tlbs_range(gstage->kvm, start >> PAGE_SHIFT,
+> +							    (addr - start) >> PAGE_SHIFT);
+> +				flush =3D false;
+> +			}
+>  			cond_resched_rwlock_write(&gstage->kvm->mmu_lock);
+> +		}
 
-If I'm not mistaken, local-mode same-ns loopback stream is allowed, but
-seqpacket is not. Just checking, was this the intention?
+[Severity: Medium]
+Should start be advanced to addr after flushing here?
 
-thanks,
-Michal
+When kvm_unmap_gfn_range() yields multiple times over a large range, leaving
+start unchanged re-flushes the cumulative [start, addr) range on each yield.
+
+In kvm_riscv_local_hfence_gvma_vmid_gpa(), that repeats per-page flushes for
+already-invalidated pages and, once (addr - start) exceeds PTRS_PER_PTE
+pages (2 MiB on RV64), permanently falls back to
+kvm_riscv_local_hfence_gvma_vmid_all() on every subsequent yield.
+
+mmu_split_huge_pages() advances last_flush_gfn after each pre-yield flush to
+avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204175930.2154=
+542-1-pbonzini@redhat.com?part=3D5
