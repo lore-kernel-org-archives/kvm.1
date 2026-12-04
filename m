@@ -1,107 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796378463;
-	b=Uw8z8d9xWB3yI5HAg5GqWwZ3SV40BzXIc8lhgqFr76sh39hglsh8n5p9tuttgGtkj5Ud
-	 8MrXkq4I8RYxpRilvMHsnlRlTJiNVo4v6OfS4C4LcA/M0kMmDvt613hp9cixR6lmGtNkU
-	 VdPK6ag9dKntNFPkf9oGsOK/JTAYeJgbsZjZv9dsQ67Mj73xA0iuWZwk/iZ2T4uNYVroP
-	 MkK4Yzoqxn5xweDOX3Yqc3QulPOxvFHlh3nfBVUW51fejzQ//ztZ24hTk6OtHtxMMJs9o
-	 6qNAZ3Y+Hspb5/2vJTeXss5U+QmlBmXSFWApp2Wltkbscu5cISBWfxaaLPtI5gC4M/A==
+	t=1796379600;
+	b=u1rW41JZGdbO5gMSJr2om0agwoW3qjAKGDcAJG+z6jJ/NLm+h4QN0XfFUgl41n0W2ygU
+	 sGU8Th3GxmZ614WEsvH0KraH4/sNIV4TXwk6FMobbzer7qyduMTMLoQIVX/JsybOQ9CAV
+	 L9xHsr8O3td/WknfNdr7jsMpC48GNgh02NXx5bvQp4dLVvHfp60QVqCuwXDrOp4ny4gdO
+	 a8AHKehF907JQ0SwQwPXNBJ9BrHw7iuDlvzE8MTJwdvVI8KX3/Xdy4yO8B4l+Goy2eOy6
+	 LX3CjPAdp3c/aNmoFO/OqGP0xj6KoD90eixIMzOotXP7bkymZPo0aJE+i3OiDSEGFCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378463;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=d+4yefzow9AlwLC+AUrkNApULUL1hV+o3e5WfzSNlmo=;
-	b=Hr56QYhfnUovGuJUmkH8WXdPQKjjvqPBqZUmrRU7HYHZOjscGHkHr4Kk3/OqIm79xUTH
-	 cvPgOkgWWSprUp1ovcval8DjHWCbnTAz+2FezjVIqE8YR6d4r4qdet34Qt1bAQvCpLGTA
-	 IrOKfBeq75i+BIzjwdk/RiqiG4PqG+CrwLpsZa6Evfbpg3rrpeLauqMff7sKxocuzZU+E
-	 ZY0AkK4qlKtPxfIXq/7dt6AZ5aSLSmTXQzTJzFd83TfpK2q3IvzgzxboRczRrLGrnSE/p
-	 hxwH1V4w0j84ff42IafEAYKSTCZANUMQDMA2ZgadWvXISOOx/LnFcmcZFk2peqnxWSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379600;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=+1P8PNMqu+2VnAwy27Co65lHjerkhqWcV4roBQDT18w=;
+	b=UkSuHRfONeloHwXHD9tyzN9uguqgWq7+iroBob7/+E8TaHGh18OsqHnwwmCPiMVLqdZZ
+	 7L7+FuWu5oPJ2nEXSp4gyHLt8nYNjqiDYIuhZcWM/G+9CWG70xOrxQbtCcBgde5vSJruo
+	 SwQFgv1fGtNXAC0bzl8x6TpE3pOPYAM7sCE0h9NZ9dZlpi1l/+1V/bHWbGV7emOAhdFki
+	 HcBPmmkQFVWbYEFx4s2Ky6XbwTrF8oUelJ6Ug6cyEEKpadVyQ9yVPcWEDbkOrC7rZqPH8
+	 9f8CIHA2hyLidyYDwL0s+CVAiyc8AGXSNH3B1BtfLQFAprm+SbiUzNP96P70pwN3bow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b="oJL/m7M/";
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iH1puVxk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29462606A32D
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 10:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29462606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E26A6606A322
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 10:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=oJL/m7M/
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so684153f8f.0
-        for <kvm@vger.kernel.org>; Fri, 04 Dec 2026 02:01:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796378461; x=1796983261; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d+4yefzow9AlwLC+AUrkNApULUL1hV+o3e5WfzSNlmo=;
-        b=oJL/m7M//MZcyzAqtbywd9zfmVkPt1ZFqyPpekOJPCUBPgaDp/kIKDIDyvu4JZ0lso
-         FZjE3Nce//GkExhS3aM1wL5IdEumakOyqBZZeO65y+Tnl5rv/Wm+GJgqAhVHVCfjY42u
-         NvgVZ36LBMPavNtBSXHDJITkHH6IhINo4FwJ5Ll6YrNYtqUdSlpnJWJY/4qD3eEaxOOi
-         /3/hNjm2ttvZdqcpGWAg+q1AHu9hFKNHRXVr0ZVCDaWwRlEj5G2ofCC+4jj72v6PhGPo
-         hw+SukaxArkLK+s6PxZpqd4BGQZCbOcq/kTT446uGFrpW7Ju4rul/TYH5R38xaC11LE1
-         /0EA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796378461; x=1796983261;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d+4yefzow9AlwLC+AUrkNApULUL1hV+o3e5WfzSNlmo=;
-        b=x0yY5tMoMb8L687I2vcx81SnHv/tHmrKazCy1VgGW4vVQ3m+F1uVg0W8V4ZsDoC178
-         8YnDi1BhGIbfOX9o0fCv6tcBi7uaButHXSpuPF1gGEQBmAAttl0uenriLAG3KP46Xz7d
-         JxAPRJEGCPhdBANn7mZFUt46ZK2bv6cwtPsz8QH8GT1tyG6Ih3GbTtgto1zyvyvfAleB
-         hEG2zpv0Mh27Se56AIHSB2Fx662dr3WF8ZFrV9qyIwSGC6mDC15qoGRMwJLrPSWrbxAB
-         OcwP3hWI5ohZiHq/LunqGLJ15F0sN//4aBrlE/MPP4Ta3u/WSyoGjrMuW95GI90+nlG4
-         Wrvg==
-X-Forwarded-Encrypted: i=1; AL+hErH13dT2e5A3hbeb757MFN9fLcLQzosuhCKRGjDfJGaULEDXLlsFPzVKwVF9A34s6aJe9fM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Fuzr/cn9607d4zMrNHR543TcR3hvNmquE2njHsr7Mi1ICVXAD
-	lTS9je08VmcFHkgokvZTm0IVRvrQHV4bGqaExLP1uKQGISs60Mq4TMf4yxWg2vhHP+I=
-X-Gm-Gg: AZFdTZfSVlnrnf29SIK4eY6DiK+sFLV6+1ry+LJbXT1c/caaw2QTLWkcwrIDNlX6JYR
-	Cx52UbSPPYr0BXx0JjgERosWSdGQpp5WuWhQHa5H+Db8yI2+01KliUA3EbweeYQ2GBwNpuD6tp8
-	ephlWeCqxS2xnpPb+ODz13cqJ51ZCkWCIRShxNQPAxOOyG95SWaxUoOWJ+uY00xnyHLpVpA9Lwe
-	h1s95B2zlTJa7nNNpn5IxMTv0G+VQOnu7p8h06ZneaGzxFVtoW+4VR3i5I4HKxsM2Mb6EzIfx23
-	vthweEFOmE5wxX/rVJIwCesJUwVoCET9V8pwNSsIbVuWMXTCUOZjw8LKxuWob5I5lAlM8cuDiy7
-	Bpp4La0F02enShfDKLxavdXHLsc4Y2xZoyVdi83CbVMwbV8XDaXkyJG7KxgEN1pUM995nLkOpI3
-	ULhbJtaawrRk8JO8TlFdqWk/T3aLHZVkdiu3OcaYL+r2OSzFLV5fy66na9gcouN+2yRKLrcNRml
-	sci7/aXlMgTb3KPkKT26iQazIJMP/fciQ+2QqwmLv88ddUvXwhwJKr/BG6jFZg14RQ6QlSWbAfB
-	U0nDQIgM6f10a5EjetbTUfJuqY9rTSQcrfGE3ug=
-X-Received: by 2002:a5d:5f04:0:b0:485:8cc8:1f5f with SMTP id ffacd0b85a97d-4d1ebd95e7amr2696600f8f.42.1796378456449;
-        Fri, 04 Dec 2026 02:00:56 -0800 (PST)
-Received: from localhost ([140.209.217.211])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41e06sm4503366f8f.24.2026.12.04.02.00.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:00:56 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:00:51 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <axKOsolwxcVp0oxE@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
- <20261130202539.GA114472@nvidia.com>
- <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iH1puVxk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 451B21F00936;
+	Fri,  4 Dec 2026 10:19:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796379599;
+	bh=+1P8PNMqu+2VnAwy27Co65lHjerkhqWcV4roBQDT18w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iH1puVxkxRmA4CGLcqAIz5GaaR7kEbnz2VI1pgaZlGg/HXNn8E5EygDRu/isjhSJk
+	 CmekOKvFRDzIYFk08z4/U9IIa8duilXilyzdTkNn4x+ZOn+3h00bAo348XCHmqURNm
+	 wdCLTHgw2ZNPhoTHc+3MGNYi6FdsskCOdarHPDASM/57LZGVP5NWVYIBzKpBG3EOeq
+	 ES/kBy490gjna6v+DdYs7Puu0YbXe3jxfVDviMbNaSmz8e1/aZoT/cRO9JqVU7JMcl
+	 xNXfqVTil98bfdGKIooW8+wu4E5wr5vNmXnvfikt+4DStqmUZcTEa2jLh69Ml3EwIj
+	 W/iSIa34ozTkw==
+Message-ID: <sashiko-outbox-249587@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6] vfio/pci: expose ACPI _ROM through a device region
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <fc3a67c19998f3fbfcfa3511a87a56f07697c9a1.1796376699.git.mst@redhat.com>
+References: <fc3a67c19998f3fbfcfa3511a87a56f07697c9a1.1796376699.git.mst@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 10:19:57 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -110,45 +58,114 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
 
-Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
->Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
->>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] vfio/pci: use of undeclared args in vfio_pci_acpi_rom_rw()
+  breaks build
+- [Low] vfio/pci: unbounded pos in vfio_pci_acpi_rom_rw() wraps on
+  32-bit ACPI _ROM
+--
 
-[..]
+commit 89f4506412531a6bddab13afe01a5db3c586ee11
+Author: Michael S. Tsirkin <mst@redhat.com>
 
->>> >The comment should be improved to define what consitutes a 'format'. I
->>> >was advocating that the format should define enough to check the
->>> >signature and the challenge universally.
->>> >
->>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
->>> >
->>> >Poking at the IETF RFCs with AI a bit I think it should be described
->>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
->>> >challenge and uses the CWT packaging which defines how the signature
->>> >is placed.
->>> >
->>> >I think ARM uses this format too, IDK what AMD uses.
->>> >
->>> >The EAT itself should have information inside that describes the
->>> >"tdx-quote-1.0" idea, so we don't need it externally.
->>> 
->>> Perhaps we need 2 attributes, "evidence-packaging" and
->>> "evidence-format"? This is a bit unclear to me to be honest.
->>
->>I think for now we can just have the packaging, the "CWT EAT". It is
->>supposed to be self describing so userspace should be able to
->>understand what it is after looking inside it.
->
->Okay.
+vfio/pci: expose ACPI _ROM through a device region
 
-Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
-find this anywhere. Could someone from Intel jump in and point me to
-where this is claimed? Peter?
+This commit exposes a PCI device's ACPI _ROM method through a new
+read-only VFIO device region (VFIO_REGION_TYPE_ACPI /
+VFIO_REGION_SUBTYPE_ACPI_ROM) so userspace can read the option ROM
+contents.
 
+> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci=
+_rdwr.c
+> index df88480876815..f9c225b0bc72e 100644
+> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
+> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
 
-[..]
+[ ... ]
+
+> @@ -198,6 +201,85 @@ ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_=
+device *vdev, bool test_mem,
+>  }
+>  EXPORT_SYMBOL_GPL(vfio_pci_core_do_io_rw);
+> =20
+> +#ifdef CONFIG_ACPI
+> +static ssize_t vfio_pci_acpi_rom_rw(struct vfio_pci_core_device *vdev,
+> +				    char __user *buf, size_t count,
+> +				    loff_t *ppos, bool iswrite)
+> +{
+> +	unsigned int index =3D VFIO_PCI_OFFSET_TO_INDEX(*ppos);
+> +	struct vfio_pci_region *region =3D &vdev->region[index - VFIO_PCI_NUM_R=
+EGIONS];
+> +	u64 pos =3D *ppos & VFIO_PCI_OFFSET_MASK;
+> +	struct acpi_object_list params =3D { ARRAY_SIZE(args), args };
+> +	struct acpi_buffer result =3D { ACPI_ALLOCATE_BUFFER, NULL };
+> +	union acpi_object *obj;
+> +	size_t available;
+> +	/*
+> +	 * ACPI limits requests to 4K, and some FW seems to only handle
+> +	 * full 4K aligned blocks. See
+> +	 * ad4a36263535 ("drm/nouveau/bios: split out shadow methods").
+> +	 * and
+> +	 * d1626a965141 ("drm/nouveau/bios: fetch full 4KiB block to determine =
+ACPI ROM image size").
+> +	 */
+> +	size_t skip =3D pos % SZ_4K;
+> +	union acpi_object args[] =3D {
+> +		{ .integer =3D { .type =3D ACPI_TYPE_INTEGER, .value =3D pos - skip } =
+},
+> +		{ .integer =3D { .type =3D ACPI_TYPE_INTEGER, .value =3D SZ_4K } },
+> +	};
+
+[Severity: High]
+Does this compile with CONFIG_ACPI enabled?  params references args and
+ARRAY_SIZE(args) before args[] is declared.  Moving params after args[]
+would fix the build failure.
+
+> +
+> +	if (iswrite)
+> +		return -EINVAL;
+> +
+> +	if (!count)
+> +		return 0;
+> +
+> +	if (ACPI_FAILURE(acpi_evaluate_object_typed(region->data, NULL, &params,
+> +						    &result, ACPI_TYPE_BUFFER)))
+> +		return -EIO;
+> +
+> +	obj =3D result.pointer;
+> +	available =3D min_t(size_t, obj->buffer.length, SZ_4K);
+> +	if (skip >=3D available) {
+> +		kfree(obj);
+> +		return 0;
+> +	}
+> +
+> +	count =3D min(count, available - skip);
+> +	count -=3D copy_to_user(buf, obj->buffer.pointer + skip, count);
+> +	kfree(obj);
+> +	if (!count)
+> +		return -EFAULT;
+> +
+> +	*ppos +=3D count;
+> +	return count;
+> +}
+
+[Severity: Low]
+Should pos be bounded before passing it to ACPI _ROM?  Because
+VFIO_PCI_OFFSET_MASK allows 40-bit offsets up to 1 TiB, a read at an
+offset >=3D 4 GiB passes a value above U32_MAX as Arg0.
+
+ACPICA truncates values above U32_MAX to 32 bits on 32-bit DSDT tables
+in acpi_ex_truncate_for32bit_table(), and casts buffer field offsets to
+u32 in acpi_ds_init_buffer_field().  An out-of-range read can therefore
+wrap modulo 4 GiB and alias offset 0 instead of returning 0 or -EINVAL.
+
+In addition, adding count to *ppos in the final 4 KiB of the 40-bit
+offset range can carry into VFIO_PCI_OFFSET_SHIFT, though this is
+currently harmless because ACPI _ROM is registered last.  Rejecting
+offsets above U32_MAX (or capping below 4 GiB) avoids both issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/fc3a67c19998f3fbfcf=
+a3511a87a56f07697c9a1.1796376699.git.mst@redhat.com?part=3D1
