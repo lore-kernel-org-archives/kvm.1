@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399314;
-	b=Gszdy30WgXqjTtsJvp4Yw2jf/KoRK7Zyv5kSMpT2CQb4u7oMaa3xo919Z+6soCDmeSK7
-	 +xT5gAYQEibWvwLRvGhIGVo5PeqYdMkY6BiFkTon6z/qzjYvB3s0jOXXLpBLPDdA/AieW
-	 iUsvkRj5uiuxhaH0mliS54ttpOIb9J9eK6/6ZPDvjiNmuoMHJn2SAxlXP0oU1inVyyQX9
-	 1oqAcwrEnSw+JQUw4oHKTfG1hgPkRgdVoPqlhP7CtFgN34xTQPSc1gRqrUTECZWMH3JRS
-	 NbHatiKR4TWgb54enoTGw4ggGSGHm7MU5Ok6/hrWYZkUKVVEF/ccJT4A1EGbXe437FQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399314;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=uBj7eCGjGn4//xa74lcHI8qOMbRpdBp8T15iAtz9J1Q=;
-	b=FPfSGVEFZSJv9nntJ1Nt5bMiDlksjSnfqPCJv7VCv4zo1VdY9L2zjjJspEZVvALz2qv3
-	 3Pe5gEUYL9/Jif07Uhjoi/3oZCFSn3T8gEnZbMZGovWSu0nhgcK+kE8pwIJC+BqjrmTmf
-	 GIPIDm/FIkqOifxS8Tc646+VVvyfgp+uSoIcHjTgPDvOKKI7C8o97ChM24xRZxZx1fKAQ
-	 yonyeKYhbleDq34sz9+AWLW8DuApXYRVf9BHh9Vx026zWDbxWxJGBZLdc6LigJ1uAH2DI
-	 0Csg52iT5HH/Seu4esVTAtKQWIu8c6W5gcsrcZ5z6eUN7NKxeoqGDKx9a2pEuMYettA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=bVDuWreM;
-	arc=none smtp.remote-ip=207.54.90.48
-Received: from esa2.hc1455-7.c3s2.iphmx.com (esa2.hc1455-7.c3s2.iphmx.com [207.54.90.48])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.27
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796399662;
+	b=ni2NjJ3IIxl94kyJaykq/cmkvoRSCZbGejx+dCXmm2Q7nQcjJeqxTgLQ6l4pr6RKfJas
+	 AE4u8OnSzURGs9FdBSxLFyn7Ra2r43azCZWJy/qMQ63scjcpLd05C4eN+TDyMhv6afZD2
+	 pYoM1ny80Xy0oEzFah1Gae8yZ21adRkxhTFqQofDSbyGn5i3m1GM48FtGwBbmxYhy747N
+	 z1ZjjIvdZMmAkGeQWT3yxQO5Ra8KB27hiLdOyHAWY+piNdyEU74jPaX7F8dMK0dKYhyPc
+	 mmREZ4uVghbe/p12OMRlb3433MuNs8hsqHAOc/R34t1gibm/MTcQUnoq4NpHec6i9qw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399662;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZmW1jUVL9KAcuCzZBmB3QtAbFzCFBBymeSCOdfSi5wc=;
+	b=GG2lOenOAfv/2IsMF/3yvMBuPua81EsON25F6IdYGg8YrfNcPVWwGqjySD1iuCPFSQDg
+	 T9YzXRT/juUNQRcjVRSjph8NC9aZ7KZpGJ4lBvMTS8rVMTYYhwCx9b/H9ICReqCpBpq6E
+	 nJHM8nxlETJ3KESWaz/NgssESyO85AcNtk6xT8w8Ir3UXOu58hKXX/2qhuOwzgzswAwrV
+	 61+g7GrwyAgFxnJBNcRIBd/7EQcr1625Pno/ECGfMig0fM3yNDEZLGCJxfSqQWiQx4EVw
+	 iU+JzIdlTebz/HGs9B8YAVXm7Io/o4VmXkaEey6jJJ0s1Owy00VgrLBy3m6u7EZs4Mg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b="C/La9LV+";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.27
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011027.outbound.protection.outlook.com [52.103.66.27])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED48606A32D;
-	Fri,  4 Dec 2026 15:48:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ED48606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5225A606A332
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 15:54:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5225A606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=bVDuWreM
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1796399314; x=1827935314;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=x/mbMM4zy9J3i/xOWcX1iY/yojhmM5HRT8QuRTUG21U=;
-  b=bVDuWreMuQS/DFqmCG6dj3+t1GHOLWIa8Gt6uo/MIrqhp2jMwCC0HTOK
-   GzpeOVaSVypb/3U5StHFMvgjlLF+tP/D6NImVU+FPH17HuYo0fAcHG5hH
-   w3v9FhXRFvc5DK43tXJC9SPDRgQY9tkon/gUxq6VBxl+EMMyuvGRZh0sl
-   +KoE9q4T2YhbgYxBJRRBTuZ2ns41xtSYw/EC3uyXor8qqE5cploMARGSQ
-   lSPeLDQRBPopl16AmU5y/8BLXkeBEYNrf4QfMIST1RVpKmG5d4V1Ief89
-   oIJeyYa32i7Ip3IAE1nFCMkt64JbpPg6nbUo7zmfWwYoBxQeEfibjuVcZ
-   Q==;
-X-CSE-ConnectionGUID: tRciJxqvTGSQlOsZBLn0ew==
-X-CSE-MsgGUID: Hc8PdwbeTuKiJDHcijoPMA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="264262138"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794841200"; 
-   d="scan'208";a="264262138"
-Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
-  by esa2.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 00:48:32 +0900
-Received: from az2nlsmgm2.o.css.fujitsu.com (unknown [10.150.26.202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 6553F42A303;
-	Fri,  4 Dec 2026 15:48:31 +0000 (UTC)
-Received: from az2nlsmom4.fujitsu.com (unknown [10.150.26.201])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2nlsmgm2.o.css.fujitsu.com (Postfix) with ESMTPS id 2088D1C00950;
-	Fri,  4 Dec 2026 15:48:31 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.9.23.61])
-	by az2nlsmom4.fujitsu.com (Postfix) with SMTP id DD31A202D4C8;
-	Fri,  4 Dec 2026 15:48:22 +0000 (UTC)
-Date: Sat, 5 Dec 2026 00:48:13 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
-	Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Fuad Tabba <fuad.tabba@linux.dev>
-Subject: Re: [PATCH v6 07/11] KVM: arm64: CCA: Restrict Realm memslots to the
- lower IPA half
-Message-ID: <axLf1Jx68TI9KPga@FCCLS0092175.localdomain>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-8-steven.price@arm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=C/La9LV+
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aGMh6bajjOMN8+OdIHmqZVWHf2JAadhGaNT0CAnlaCVMCPjOviJ0OZs0ntl7IDuU6IS7yYoTgoUhDjs2UxxhMCeiLbb6OZh21JiEvp7oDSqEBeDYLKDl/evjuuADv8m69mMn2YhHxlR3H5wi+99BuNMlAnO5FdoaiFxXgqblWFdck5uBo1Gxg4qoXN7zeR/rEVe5beMZzT/o0m5eUYq0FJxNbhfPrgrkvXSbVw8l953NkHS2DnsVldXwlfg+ZBwxb+wPMQbggUkOe37Z+636OXzI6h18MYLKjiTj0iOdwbmpsFgb5/8oRyD6G0u8+dFoVdlhY6qk//zIf8anT+gKsg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZmW1jUVL9KAcuCzZBmB3QtAbFzCFBBymeSCOdfSi5wc=;
+ b=Moje7k9hQ3NFxf2vSZQbz00kHfEir/zrnw+6q2JsdaA68CGqax9wIE2oGulw/kIa0iG4/1cUNRRctaHv2DJN5mO09bsDqw0tbjX2J16MI2u8qAQ8wtekzHk/YT1sT4ZlO8YSPqvDnuykgghptC/MYS29Wy8pPeZLvkpZBew64er1eeyhHebCPO5bf5jesE4cZC/o/5RYprOQfD/C7R7YLWmZVMpOu3Xyt8YLyg8YbzBchy0yI7wm8Jco11p4hOB/XmBuqaEHG8W9ebEbf6zqdsVUbireeCY/BLC3ikWm/QSXCqTUnLBzGKYd9nUtuxc/vbiKTi2asckLT6Iabon3tg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZmW1jUVL9KAcuCzZBmB3QtAbFzCFBBymeSCOdfSi5wc=;
+ b=C/La9LV+5ejk2r62bEOrIhhnmmyvyri5eakVeoC6ZvcrSKS+1dLfBuVYuAkwqDHoX3LgNwN4P37/KfNqBc8NMqNoJDULwEEqZuuF0r7iwO3g1gO0m6nVkkFOdyseG+TqdxjhbF2h9yWt1PEgbf/rGIldTcZ6kTJ1Ji1wk/BvtJo4f6+t7qQr5zMoMMQA5LnLRuTA6rWERXfTBilHAx1NBVi2MRYRYa7gCVJy04ye8YpL+IioIJWlzlpPAQa67HK00ntB1wRew1AS5F1Ifb4ftZFElWXJgKr1h5h3KRdLBc0SMXJZ5A5sbJPYtboZrZcOaMaRzNYSYLi6jDkXIBBnNQ==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by TY3PR01MB10093.jpnprd01.prod.outlook.com (2603:1096:400:1dd::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 15:54:19 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 15:54:18 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: =?us-ascii?Q?Re:_[PATCH_v2]_vhost=5Ftask:_avoid_hanging_in_vhos?=
+	=?us-ascii?Q?t=5Ftask=5Fstop()_when_worker_is_frozen?=
+Message-ID:
+ <OS3PR01MB10251E244CB22801F00AA0942E74A2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: "Prabhakar Reddy K" <k.prabhakarr84@gmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+	"Jason Wang" <jasowang@gmail.com>, "=?utf-8?Q?Eugenio_P=C3=A9rez?="
+	<eperezma@redhat.com>, 
+	<virtualization@lists.linux.dev>, <kvm@vger.kernel.org>
+In-Reply-To: <20261203162142.787153-1-K.Prabhakarr84@gmail.com>
+References: <20261203162142.787153-1-K.Prabhakarr84@gmail.com>
+Date: Fri, 4 Dec 2026 15:54:14 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TP0P295CA0029.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:5::9)
+ To OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <8369b9eb-a791-47cd-a6f2-bc22fd5afb69@milk.local>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -97,87 +97,136 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261204115725.45272-8-steven.price@arm.com>
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY3PR01MB10093:EE_
+X-MS-Office365-Filtering-Correlation-Id: 107ae591-6c20-4813-9680-08df521edac4
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|23021999003|15080799012|8022599003|24121999003|22091999003|25031999004|55001999006|24021099003|19110799012|8060799015|25010399006|6090799003|5072599009|12091999003|3071699003|3412199025|440099028;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?TGRBcVlBVFBpTmxQN0RpVSsvR2dSb0FNb20vSlNwT1krZE1pTU15M2x5WVkx?=
+ =?utf-8?B?eTYyVmZsTHQ2R3ZTZzNmSG91UXZwK1p5QjJWbUptOUF6SW41aXVzNEFiQTRS?=
+ =?utf-8?B?QThnc29VRGRQUnJGdUhBVWkvZ25qeWR4R1N0OXQ2U0Y0T25vUmJEYVQ0K3pR?=
+ =?utf-8?B?RFJ6SFJmNUVyUk9CNTNaWmFZT3lTNytVelh0S09LSzg0UXNPS2g5SXN4N3Rr?=
+ =?utf-8?B?YkFnNU9pcUVIR2E1d01pS3FuaXRYY3QyUnFwRFl3RXpacXZZbUo2TTZ1UVlT?=
+ =?utf-8?B?dmxkSk9BSjJRSTVxMGEzY3RwTEN3dzlTS3U2VlErTUVzKzdSb1RQWEY3LzR5?=
+ =?utf-8?B?T21UMnRWT0N3V0QrMS9DTnJRREJVSkZ3cGNiNFNnQnAwVVY0N0Q0UjRNUnZG?=
+ =?utf-8?B?aHFYbW9SNkZucHh5WlRyMk1Wb1hkVlBvOHB0ZnhkM200MFdSTWs4UExhbFFj?=
+ =?utf-8?B?b0JKdXFiQ0JKc0t5bGZPdlRxRXJ4OHhHNEJxYWJUWUN6OXcxQUlycjcxZ0Fx?=
+ =?utf-8?B?RVdhR2t3bFZGbzVZZ0Z5T0pCM3pUTWVQYVgzMWxPWWxtUUNHWU04MmhlVEp3?=
+ =?utf-8?B?TTU3SS9iVFkwTjRYczVaZEE5YVpyTVhrNGtVdU9vOFRva3BtQnM1T2RpbTlw?=
+ =?utf-8?B?OTFkaVhYYmp2L1VrekgzRGNJR240dXFYNmo3WGFMQnhaKytwaklqM3licHBw?=
+ =?utf-8?B?Nk5razY3TGZheWdrS2lyMTdWMGJ1L3ZmNFFRWnA0czZ4VWI5T0FiNHRBTENO?=
+ =?utf-8?B?aDloTjR4SDBxeDg2dU9nQjN5SlBZeERjWUlJNFJleGxuaFVUY0FTbmdPa0RS?=
+ =?utf-8?B?ZFdnUzQyUVpWdHpxSnZsMm4veGRoSWoxWFd0WENrVk5zZFRXZmlwb1F2Mjd0?=
+ =?utf-8?B?WStSTXNIdzVIT0VtdXlnd3RvZTc1NFVNaE9KZ01mQTJMLzJPOHhIMENQTmJ1?=
+ =?utf-8?B?MkFIZENKa1JXSEw4K2taS29VN0l1SlBwVDljVnFUU0lFSzljSlNXVTB1WnZk?=
+ =?utf-8?B?U3o3Qmw3bjh3QlkxeVI1dWVDeWdvUDBSaXRiT1UzMmpMa1lkcW93Y2ppM3hY?=
+ =?utf-8?B?SmZ1M0hTNWZPc2EvaHErcWtIdEN2UWVXNHFOalNzYW5zc1R1RC9IUEl0cmxR?=
+ =?utf-8?B?Zk5iWTQrTzA3amFXM3ZMVC94WlBKaGNWQ1lLMVZYdUgzSnZzbGh0THhRNWl3?=
+ =?utf-8?B?QzhUdTBxY2JNRHJpeTg1MGF5WDMvUkkzM2hubGVvT1UwdXE4YzF2MlpuMmlm?=
+ =?utf-8?B?YzhHNmZRdzJ5dG9lNjZsQTFKYXQ1N1JWM3YvSmNsN280WlpkRGozMDdoSVRk?=
+ =?utf-8?B?azlvc05kT0dnbEw5bE92SkszWVphN2hsL2dhOTJ5SEcyalkzMURGR0I2NzJ2?=
+ =?utf-8?B?ZWFYQitPRW9lRGh6Q3ZrR1hpT2pYL2NxamVPL0VZdVRmZDAwcERZVlJ6M3Ns?=
+ =?utf-8?B?bXNoUjZpWEZpRzExc1dKZUxvYVlKWDlQVHFEayt4VFR5Mk1PYWVCazM3b1RI?=
+ =?utf-8?Q?FQZ7/3sfFcZNtnElBCnvmJAlRv4?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?eUt0VHJ1Nm5kbFM0M2FkK2lPNVBRVXpGV2srNUJSVVlCTVFOa3BnMEtJd3JV?=
+ =?utf-8?B?ZVU1Y1hzZDc3RkFQUzR4S3BwNzB0VTRabmxTSnhkSHhWUERhaVc4bzFHVUlG?=
+ =?utf-8?B?MjRpYlRjSXV6blo0aFFwZFBaaEU0YzAybXZVTVZhbEZJclRlUGJ1dERsRVZ0?=
+ =?utf-8?B?UVBGL2RYMlloaG02YzRxdERjeDNWbFRiZGltekRiS1NTc2ZpejZFRjZlbmJC?=
+ =?utf-8?B?UWMwZWpZUkY1c0J1cmVSdk5nUGJUdTFtNmNSMFFHaFZpTDZ0OW1jOVRsM0dF?=
+ =?utf-8?B?TnZ3RmRoVTg3RU4veUIxdzZHVnAwditnSkRUeXhhcVBBNmFzUUQ0NjNhQUF6?=
+ =?utf-8?B?L0paek9tWU82aTg4ZGRrMkRjeDNDeGhpOUxDRU1TMWtpZUtGbEVLd1d1TjNs?=
+ =?utf-8?B?bU5qeWt0a2xFQWdFV2JUbzlBWjkzNDdqSGxsYm5TZ0NyL3VYZjlOVlJ5WCtB?=
+ =?utf-8?B?MDJtMFlncFR0bFI3T2dSTk9XbmREcnk5NFB2dlBzSFNkeFM3eUs2bkx3MnNv?=
+ =?utf-8?B?Ym5rRnN6VkNYOU9qSUgzUlJHa0RKU0dKamQ3WUU1dWRlUVhkM2RWU3YycnMz?=
+ =?utf-8?B?MGU5RFFFZWxvWUlHTlRuUWFCa3NXbmNMbDlkR1RrV1hramN2bGdzUmoza0pE?=
+ =?utf-8?B?VTBJeVMwd3VSUUNZYVhXUnM4dm51K1E3SzRWVEV5UE4zRGpZWERVV2pVMXBF?=
+ =?utf-8?B?RTNLQ1Jxb0ZURGFHc3RTTkh4NUNtbHN3RlhoUTZjUCs3Zm9NYy9WQVNySkJo?=
+ =?utf-8?B?bEVDN3VVZXhnQ3dLTDE5YSt4V3IwU3ZLUDZVZHVmVFc4WGE3VFYwK1MrZmc3?=
+ =?utf-8?B?a3VPWVVHcjJaZkRrUXVueXh3cGw2T0VGa0xkTm1JTnkzVDZPRkRzbjdXMURp?=
+ =?utf-8?B?alU0VzVPQnJ1dnRZN2FzdHdiZnVidHlyYjZXSUdENkJnMjl5RWNubThIRnB0?=
+ =?utf-8?B?c0NXR2VWRFc0M1dVRnNHV053QWIyaWx1NXNWRk01cVlqMEFXbjJIMlF2cFJt?=
+ =?utf-8?B?Q3lOMEFxSlp3dytqMXdxdkVWd2w0akZJR3hwTDdZUnB5MzkrV3NaU3B1RUpi?=
+ =?utf-8?B?cW5ISmlQVGN1dmczTWlOb0RlSXpGdG9id05yUWJrZjdycUZNZDZJNndvYXVr?=
+ =?utf-8?B?MEFoQ0VEUmhqWXNWMHg1bGM2SWViVFZWeUd3S1YrZjVKUnEyUzBWb0puNmVm?=
+ =?utf-8?B?TkwyVHA1eFBlWFVxaTFMVytvcEVYZFdaaTBHdnlQMWtEVkt6Qmd3N1VmeHl4?=
+ =?utf-8?B?c3pOMldqcE9VY3FFazYxemljVzd5WnU1Mmd1WGNMZmNFU3lIQldONjVOOTFS?=
+ =?utf-8?B?bFdKeEQ0VSt6N2NVWEhGY2FNbWUrQ0FFNkM3ay9XNGo0a3haUDdqZ1F0ZFkr?=
+ =?utf-8?B?RXRMa3BBUytCM2V6bzAwZWl1N3NhTG1lZkxRT1d6Y1hZK2JyYnc0S00yejdV?=
+ =?utf-8?B?Nk9EVlFEYXM0U3hSNXlVT1BHYmoreklhUllESGZuSzY2RElXSC90VDZSZmpV?=
+ =?utf-8?B?Mklmbmp2dmR0ZEpHMHZCdFVoUG9JRFdzR01EdUpxdU40U2U4ZnBJWVp1ZmJ4?=
+ =?utf-8?B?TFlzdThVdVJ5MVhNSHV2RVpHNkVTdnhBNjB4RHpHRm5TYUZRTkVybEg2SVJW?=
+ =?utf-8?B?U28yOS9MeFQvWDJjMHpMTHNJMUVYbVBHeGlxTFJBeGFTT3lCbXA1S09IdU10?=
+ =?utf-8?B?aENjSk5xWnZaM3R3b1RWOTJhenZydFFuQmVIWDd6WWd5T0xGWTF2M0dWNTll?=
+ =?utf-8?B?bys5WnNPL3R3NUR1UDBubjAwQTZsSmtobjBpeW9PNXBXeFVyTzUwbXFNaUpS?=
+ =?utf-8?B?UFY3ZEtGekpIaTZHYmpjNEJidW9EdGt3TGR6Rkp6djhZZmZIYWlSWVN0MDhq?=
+ =?utf-8?Q?qfJapdxSn7ALA?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 107ae591-6c20-4813-9680-08df521edac4
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 15:54:18.8823
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY3PR01MB10093
 
-On 12/04 11:57, Steven Price wrote:
-> From: Suzuki K Poulose <suzuki.poulose@arm.com>
-> 
-> The upper half of a Realm's IPA space aliases its lower, protected
-> half. Restrict memslots to the lower half so a memslot cannot be
-> created in the shared alias.
-> 
-> Keep the existing post-creation move/delete restriction scoped to
-> pKVM. Protected VMs, including Realms, continue to reject dirty
-> logging and read-only memslots.
-> 
-> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-> 
-> ---
-> Changes since v4:
-> - Remove the Realm guest_memfd memslot change restriction; private
->   Realm faults now validate guest_memfd backing and attributes.
-> - Split out private-memory support and drop the unused early
->   memslot validation hook.
-> 
-> Changes since v3:
-> - Explain the arm64-wide in-place conversion effect and keep the
->   general IPA limit comment.
-> 
-> Changes since v1:
-> - Preserve private mappings if KVM invalidates a Realm guest_memfd
->   slot before the prepare hook rejects its deletion.
-> ---
->  arch/arm64/kvm/mmu.c | 13 ++++++++++---
->  1 file changed, 10 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 37adc20f0042..ce7cea447f58 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -2860,11 +2860,13 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
->  				   enum kvm_mr_change change)
->  {
->  	hva_t hva, reg_end;
-> +	gfn_t ipa_limit;
->  	int ret = 0;
->  
->  	if (kvm_vm_is_protected(kvm)) {
->  		/* Cannot modify memslots once a pVM has run. */
-> -		if (pkvm_hyp_vm_is_created(kvm) &&
-> +		if (kvm->arch.vm_flavor == VM_PROTECTED_PKVM &&
-> +		    pkvm_hyp_vm_is_created(kvm) &&
->  		    (change == KVM_MR_DELETE || change == KVM_MR_MOVE)) {
->  			return -EPERM;
->  		}
-> @@ -2881,9 +2883,14 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
->  
->  	/*
->  	 * Prevent userspace from creating a memory region outside of the IPA
-> -	 * space addressable by the KVM guest IPA space.
-> +	 * space addressable by the KVM guest IPA space. Realm shared IPAs alias
-> +	 * the corresponding private IPAs, so Realm memslots must reside entirely
-> +	 * in the lower half of that space.
->  	 */
-> -	if ((new->base_gfn + new->npages) > (kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT))
-> +	ipa_limit = kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT;
+On Thu, Dec 03, 2026 at 09:51:42PM +0530, Prabhakar Reddy K wrote:
+[...]
+> +			dead = get_signal(&ksig);
+> +
+> +			mutex_lock(&vtsk->exit_mutex);
+> +			if (test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
+> +				mutex_unlock(&vtsk->exit_mutex);
+> +				put_task_struct(vtsk->task);
+> +				kfree(vtsk);
+> +				do_exit(0);
+> +			}
 
-Not a big deal, but if you resend this series, how about renaming
-ipa_limit to gfn_limit? The current name is a bit confusing to me
-because the value is GFNs rather than bytes.
+Hmm... this looks like the classic mutex_unlock() UAF trap.
 
-Thanks,
-Kohei
+Acquiring a mutex doesn't mean the previous owner is done with
+mutex_unlock(). It may still be touching the mutex itself, as
+documented in mutex_unlock()'s kernel-doc.
 
-> +	if (kvm_vm_is_realm(kvm))
-> +		ipa_limit >>= 1;
-> +	if (new->base_gfn + new->npages > ipa_limit)
->  		return -EFAULT;
->  
->  	/*
-> -- 
-> 2.43.0
-> 
+I think we can get there like this:
+
+  vhost_task_stop()                     vhost_task_fn()
+  -----------------                     ---------------
+                                        get_signal() returns (thaw)
+  mutex_lock(exit_mutex)
+  set STOP, sees IN_SIGNAL
+  <preempted>
+                                        mutex_lock(exit_mutex)
+                                          owner not running: queued, sleeps
+  vhost_task_wake()                       (woken, not yet running)
+  mutex_unlock(exit_mutex)
+    __mutex_unlock_slowpath()
+      release owner (WAITERS set)
+      <interrupt>
+                                          runs, takes the lock
+                                        sees STOP
+                                        mutex_unlock(exit_mutex)
+                                        kfree(vtsk)
+      raw_spin_lock(&lock->wait_lock)   <-- UAF
+
+Managed to hit this under QEMU + KASAN on vhost-scsi
+(VHOST_NEW_WORKER, SIGSTOP, then SIGCONT + VHOST_FREE_WORKER
+from a CLONE_VM child), with a few msleep()/mdelay()s to
+force the above ordering.
+
+  BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x76/0xe0
+   __mutex_unlock_slowpath.isra.0+0x110/0x580
+   mutex_unlock+0xc2/0xd0
+   vhost_task_stop+0x157/0x1e0
+   vhost_worker_destroy+0xac/0x100
+   ...
+  Freed by task 110:
+   kfree+0x17c/0x460
+   vhost_task_fn+0x504/0x600
+
