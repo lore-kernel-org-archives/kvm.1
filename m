@@ -1,55 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350536;
-	b=mtqKFaoqVwDx8U1BujHxVtIJpMkgjLadN7ArZqSlXpY9Ubn2POkmLNEVQz+l6grlaYio
-	 V9FCL/QqOLgb4REaALwY4LEooMLD0FnRUlaiVbMiNuwb5hICSQwbdfE0BEsbyFItKo+pE
-	 POIfgtmcCJaRJ1llrDOrv6T9alXWu3x5BUCCqFcUC8Y1TMty88386rI/G/b3enRfl6KKS
-	 DD1GgWPJdOvvZYYFSaCzAnqIGzUPzgIstqfk4RJ1Adb4WoeA1OBdOuz9qG8T+HA6w+qBv
-	 DhVaV4lnFjIMHYvalg6/mn2tGuQJ0a1IKhscrQcxyTW/MT8Lywr0OXupLhSqSqrL1BA==
+	t=1796351773;
+	b=ajxNvgNsy4JfkIWdzB4xIq9Jr7WmguAHu3FE1fS9eSsJpKeCcLllyLM+YErRmCgQtdEr
+	 I2WlwhCE8Y1NjD88EuC9Hdk/mEtYwj+xV1Oz44fXZl9xQ7zXd5XVaiY7AtVfyKbaFNTGE
+	 C5AzsdH2WCSGzNlEQcBd1jAAog4qYAXlgKsXXvb5CwYTFiAJh8g67mQT9ZMwmLxhygI7x
+	 z0COM9j+UeBI39VoqrkGWmel1X8tNAI/c4oMFi7R/d/70WGo7TPWifTDwJFtZ62fMWiOx
+	 z+P2oJX9sDGQi1hsLVAJEUwX2nwXU/2IGz3PKmrL56bwW6dB4+wSwa46PiR/KCgZT9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350536;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=8/ssy5T0xm8aBYhNArQGPiwzhZnUbUKkSyKA+7dFMB4=;
-	b=HzXdo4WVPYrWgK0/TrogLlwhsc0xAbuAU0R1JS8YsX2sjr9fWp6FOE2+7fqRneCmY9M1
-	 24losbFwjcALiQlom/sVRLMLTzJZdiU6g+j2aUriytTbTNhQqEy5vwV1FLlgZdhl7j3xg
-	 VrromQrS42D49r3i/GaraTiMkj+BMnT+3TBnWrdbbNN6dpVByTa6lf1CAYLOE3G/RDgCx
-	 5JzmuJiYnYGlBj0JiKee8LMFQ+RuoBs3iQe/430A2a6vK28tkF9dr/8QzuFez3bWy3SfQ
-	 i0PKknFQOWdR/2W4f0A3Gj/2hCOYwKxhZHivkUBnQY+90ooG3eL/Lggji8CxxxTZk5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351773;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=VMSvcaWZ588mFrN3Z3tOP+znB5stkmTcrb84RaOms9E=;
+	b=49KQCHf8UGYZA2we/Z8tumbJ8LTq2/yZ/NoV4vAKtpEx4nvXP4YslGvB560ryps+5VbC
+	 qUKmcFVdj9zPVqg5U4B6KLIhVnBfzax15WlXHumhOyPgZqoO74guyOfDIMzQwziw4mXSn
+	 utuMPUxsKir8ZdAMTM7se5dvZw4E1vpu1lrKA+jrjiLsLIxe43fil6O2thmh7XZE3WS5Q
+	 QwPwEk+hyeb4HFqayQBlb88505M8VGBW/FnEIZzhYH3Jw65kf6HMnPBWNq2xJ6Hm9PCi3
+	 RCjolmp+ve6jQlpaLDNt0NncjYmwhqA3UYSdE1NVpZlcLY54viHaoaQtBk3oBj30f5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3d2Nw6y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OL7WyQq7;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8547B606A681
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 02:15:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD0E606A32C;
+	Fri,  4 Dec 2026 02:36:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD0E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3d2Nw6y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 014AC1F000C2;
-	Fri,  4 Dec 2026 02:15:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796350536;
-	bh=8/ssy5T0xm8aBYhNArQGPiwzhZnUbUKkSyKA+7dFMB4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F3d2Nw6yUXXp8a1ib6oNsi5vsX3zMZcgmcSSM9H2/Eag7HH/YefLm3jnslwtp3YWF
-	 XMGFVTO7aZtP8i2B387QbUkfE1uahkMBj7Pyt+9km7KbWdI4dUG9JFffnbu3eAfjAl
-	 rF/vJLHx4Mixr0LUlg6WHY4bxyyZVKPNwnMWETRghkegQhzGr2h7G6H3LXhkVO+RWw
-	 wDdrHVaOsgSEo1v2H33fojVMwU8fhr6QTeug441cBS8nYsOxCRDHL2epI3m6bLf2zy
-	 J/S5ByWkVItFc5G3srW1iAAyqxeN6HdTTxNk52tSE8LweF1L6ImAW0QzMjwSRiywlz
-	 LspRh7qKyplkg==
-Message-ID: <sashiko-outbox-248959@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Josh Hilke" <jrhilke@google.com>
-Cc: linux-nvme@lists.infradead.org, kvm@vger.kernel.org
-In-Reply-To: <20261204015203.318020-1-jrhilke@google.com>
-References: <20261204015203.318020-1-jrhilke@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 02:15:35 +0000
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OL7WyQq7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=VM
+	SvcaWZ588mFrN3Z3tOP+znB5stkmTcrb84RaOms9E=; b=OL7WyQq7p9UPojahUL
+	rEvS62pC3rEeYNkygevtPDzZmIrX9BLFdm2Q7F5eYVZrG4n7b9yZD82IJ9ILTxFB
+	oXKCEoPukvuZ9ZpMDERwYbh1/Jmtgt2NAGZgySjgcn1NTZ1IMO7bzZS63Ezi8Ehc
+	Pmnr1uh529qQ5QIQXvByeEtLk=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3VyDbJhJr00m3MQ--.23147S2;
+	Fri, 04 Dec 2026 10:35:08 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	kvm@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	linux-watchdog@vger.kernel.org
+Subject: [PATCH] powerpc/booke: use IS_ENABLED(CONFIG_BOOKE_WDT) for WatchdogException
+Date: Fri,  4 Dec 2026 10:35:05 +0800
+Message-ID: <179635170533.74470.14039483594135636314@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,112 +67,110 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3VyDbJhJr00m3MQ--.23147S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCr4xWFW7ZF13Kr13WrW7urg_yoWrZry8pr
+	1vkF90yw10gF10va47tF1kXrWfGw4kJr12ga1kA395ZF1aqr9FqrnYyF9rXryqgrWrWa1F
+	vFnYy34Iyw1fCwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRCJPtUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Rwg6GsSJtwTkQAA34
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] vfio: selftests: unconditional VFIO_DEVICE_RESET in
-  nvme_recover()
-- [Low] vfio: selftests: unaligned on-disk hdr->size aborts
-  nvme_claim_scratch()
-- [Low] vfio: selftests: nvme_wait_rdy() ignores NVME_REG_CRTO ready
-  timeout
---
+A modular Book E watchdog driver can enable watchdog interrupts, but the
+exception vectors and kernel handler currently depend on the built-in
+spelling of the driver option.
 
-commit 005bfc827495371f40d3d04303df45747c89d721
-Author: Josh Hilke <jrhilke@google.com>
+Include the matching exception handling for module configurations too.
+Keep the vector, C handler and KVM dispatch guards consistent.
 
-vfio: selftests: Add NVMe driver
+The issue was found by our static-analysis tool and manually reviewed.
 
-This commit adds an NVMe driver to the VFIO selftests library,
-implementing memcpy through logical blocks of the first active namespace
-(with a 4 KiB scratch header to avoid overwriting existing data) and
-MSI-X signaling via flush commands.
+Fixes: 609af38f8fc0 ("powerpc/booke64: Critical and machine check exception support")
+Fixes: 6328e593c3df ("booke/bookehv: Add host crit-watchdog exception support")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+The patch was prepared with Gemini and revised with Codex assistance
+(Assisted-by: gpt 5).
 
-> diff --git a/tools/testing/selftests/vfio/lib/drivers/nvme/nvme.c b/tools=
-/testing/selftests/vfio/lib/drivers/nvme/nvme.c
-> new file mode 100644
-> index 0000000000000..4ae07c2c9a301
-> --- /dev/null
-> +++ b/tools/testing/selftests/vfio/lib/drivers/nvme/nvme.c
+Built the PowerPC watchdog exception paths with Clang 18.1.3 and
+BOOKE_WDT=m. On 44x, traps.o and head_44x.o gained WatchdogException; on
+85xx the change was visible in traps.o, kvm/booke.o and the preprocessed
+head_85xx.s; on 64e it was visible in traps.o and exceptions-64e.o. It
+was absent in those checks before the patch. No watchdog interrupt was
+triggered.
 
-[ ... ]
+ arch/powerpc/kernel/exceptions-64e.S | 2 +-
+ arch/powerpc/kernel/head_44x.S       | 2 +-
+ arch/powerpc/kernel/head_85xx.S      | 2 +-
+ arch/powerpc/kernel/traps.c          | 2 +-
+ arch/powerpc/kvm/booke.c             | 2 +-
+ 5 files changed, 5 insertions(+), 5 deletions(-)
 
-> +static int nvme_wait_rdy(struct vfio_pci_device *device, bool rdy)
-> +{
-> +	void *bar0 =3D device->bars[0].vaddr;
-> +	int timeout_ms;
-> +	u32 csts;
-> +	u64 cap;
-> +
-> +	cap =3D readq(bar0 + NVME_REG_CAP);
-> +	timeout_ms =3D max(NVME_TIMEOUT_MS,
-> +			 NVME_CAP_TIMEOUT(cap) * NVME_CAP_TIMEOUT_UNIT_MS);
+diff --git a/arch/powerpc/kernel/exceptions-64e.S b/arch/powerpc/kernel/exceptions-64e.S
+index 63f6b9f513a43c6c07078918af141bd9b55f19b8..4a47ad68e825a35a4f2cd1d1e5eecfcd6cb5358f 100644
+--- a/arch/powerpc/kernel/exceptions-64e.S
++++ b/arch/powerpc/kernel/exceptions-64e.S
+@@ -648,7 +648,7 @@ END_FTR_SECTION_IFSET(CPU_FTR_ALTIVEC)
+ 	bl	special_reg_save
+ 	CHECK_NAPPING();
+ 	addi	r3,r1,STACK_INT_FRAME_REGS
+-#ifdef CONFIG_BOOKE_WDT
++#if IS_ENABLED(CONFIG_BOOKE_WDT)
+ 	bl	WatchdogException
+ #else
+ 	bl	unknown_nmi_exception
+diff --git a/arch/powerpc/kernel/head_44x.S b/arch/powerpc/kernel/head_44x.S
+index 25642e802ed3da4397ce18537e828d0149bc0d69..3b3c4837bb74140fc010dbd5882a462252adab33 100644
+--- a/arch/powerpc/kernel/head_44x.S
++++ b/arch/powerpc/kernel/head_44x.S
+@@ -294,7 +294,7 @@ interrupt_base:
+ 
+ 	/* Watchdog Timer Interrupt */
+ 	/* TODO: Add watchdog support */
+-#ifdef CONFIG_BOOKE_WDT
++#if IS_ENABLED(CONFIG_BOOKE_WDT)
+ 	CRITICAL_EXCEPTION(0x1020, WATCHDOG, WatchdogTimer, WatchdogException)
+ #else
+ 	CRITICAL_EXCEPTION(0x1020, WATCHDOG, WatchdogTimer, unknown_exception)
+diff --git a/arch/powerpc/kernel/head_85xx.S b/arch/powerpc/kernel/head_85xx.S
+index 8867596d35adc8197f07bb04971c16aa8f6485a2..8e17c8642b2f549e58a0c0121b855e49b6ce44f7 100644
+--- a/arch/powerpc/kernel/head_85xx.S
++++ b/arch/powerpc/kernel/head_85xx.S
+@@ -404,7 +404,7 @@ interrupt_base:
+ 	EXCEPTION(0x3100, FIT, FixedIntervalTimer, unknown_exception)
+ 
+ 	/* Watchdog Timer Interrupt */
+-#ifdef CONFIG_BOOKE_WDT
++#if IS_ENABLED(CONFIG_BOOKE_WDT)
+ 	CRITICAL_EXCEPTION(0x3200, WATCHDOG, WatchdogTimer, WatchdogException)
+ #else
+ 	CRITICAL_EXCEPTION(0x3200, WATCHDOG, WatchdogTimer, unknown_exception)
+diff --git a/arch/powerpc/kernel/traps.c b/arch/powerpc/kernel/traps.c
+index 3a8f5416e3f6e1edbb654a763dc82060682549ae..bc780c7c198d8541a9fffc4158b142082dc3a71e 100644
+--- a/arch/powerpc/kernel/traps.c
++++ b/arch/powerpc/kernel/traps.c
+@@ -2240,7 +2240,7 @@ void __noreturn unrecoverable_exception(struct pt_regs *regs)
+ 		;
+ }
+ 
+-#ifdef CONFIG_BOOKE_WDT
++#if IS_ENABLED(CONFIG_BOOKE_WDT)
+ DEFINE_INTERRUPT_HANDLER_NMI(WatchdogException)
+ {
+ 	printk (KERN_EMERG "PowerPC Book-E Watchdog Exception\n");
+diff --git a/arch/powerpc/kvm/booke.c b/arch/powerpc/kvm/booke.c
+index bda86a076f7217e785c566d3f625fa41f86c650c..46cedbfe5268e5e62f91c1c6e2d923e29510061b 100644
+--- a/arch/powerpc/kvm/booke.c
++++ b/arch/powerpc/kvm/booke.c
+@@ -960,7 +960,7 @@ static void kvmppc_restart_interrupt(struct kvm_vcpu *vcpu,
+ 		break;
+ 	case BOOKE_INTERRUPT_WATCHDOG:
+ 		kvmppc_fill_pt_regs(&regs);
+-#ifdef CONFIG_BOOKE_WDT
++#if IS_ENABLED(CONFIG_BOOKE_WDT)
+ 		WatchdogException(&regs);
+ #else
+ 		unknown_exception(&regs);
 
-[Severity: Low]
-Should nvme_wait_rdy() also check NVME_REG_CRTO when rdy is true and the
-controller advertises NVME_CAP_CRMS_CRWMS?
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
-nvme_enable_ctrl() enables the controller with CC.CRIME clear, while
-CAP.TO saturates at 127.5 seconds.  On an NVMe 2.0+ controller taking
-longer to assert CSTS.RDY (e.g. via kvm/irq_test.c with no outer timeout),
-nvme_wait_rdy() times out early and fails the assertion.
-
-Using max(CAP.TO, NVME_CRTO_CRWMT(crto)) when NVME_CAP_CRMS_CRWMS is set
-matches drivers/nvme/host/core.c.
-
-[ ... ]
-
-> +static void nvme_recover(struct vfio_pci_device *device)
-> +{
-> +	nvme_disable_ctrl(device);
-> +	vfio_pci_device_reset(device);
-> +	vfio_pci_msix_reenable(device, 0, device->driver.msi + 1);
-> +	nvme_enable_ctrl(device);
-> +	nvme_create_io_queues(device);
-> +}
-
-[Severity: Low]
-Can vfio_pci_device_reset() abort the test here if the NVMe function does
-not advertise VFIO_DEVICE_FLAGS_RESET?
-
-nvme_probe() binds without checking VFIO_DEVICE_FLAGS_RESET.  When
-vdev->reset_works is false, VFIO_DEVICE_RESET returns -EINVAL and
-vfio_pci_device_reset() aborts on any failed memcpy, including the
-unmapped-IOVA tests.
-
-Checking VFIO_DEVICE_FLAGS_RESET in nvme_probe(), or gating
-vfio_pci_device_reset() and vfio_pci_msix_reenable() on it in
-nvme_recover(), would avoid this abort.
-
-[ ... ]
-
-> +	if (!memcmp(hdr->magic, NVME_SCRATCH_MAGIC, sizeof(NVME_SCRATCH_MAGIC))=
-) {
-> +		if (le64_to_cpu(hdr->size) >=3D max_size)
-> +			return;
-> +
-> +		start =3D NVME_SCRATCH_HDR_SIZE + le64_to_cpu(hdr->size);
-> +	}
-> +
-> +	chunk =3D min_t(u64, NVME_SCRATCH_CHUNK, max_size);
-> +	end =3D NVME_SCRATCH_HDR_SIZE + max_size;
-> +	for (offset =3D start; offset < end; offset +=3D size) {
-> +		size =3D min_t(u64, end - offset, chunk);
-> +
-> +		ret =3D nvme_scratch_rw(device, nvme_cmd_read, offset, size);
-
-[Severity: Low]
-Can an unaligned on-disk hdr->size cause nvme_claim_scratch() to abort in
-nvme_prep_rw_cmd()?
-
-If a small backing image was claimed with 512-byte logical blocks at a
-non-4-KiB-aligned size and is later grown and attached with 4 KiB blocks,
-start is not aligned to 1ULL << state->lba_shift, tripping the
-IS_ALIGNED() assertion in nvme_prep_rw_cmd().
-
-Checking IS_ALIGNED(le64_to_cpu(hdr->size), 1ULL << state->lba_shift) or
-rounding start down to an LBA boundary would handle this cleanly.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204015203.3180=
-20-1-jrhilke@google.com?part=3D1
