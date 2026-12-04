@@ -1,81 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796399216;
-	b=FjPt7nuvahOFBqf/PBO84IMWqMynKRfWbKoaP9YmJmEi/8E8E/OjujOknUTolsMcAVrw
-	 6EOLNKLEgxCNlUfUhOfO6oHFJnK0/PHSLcSksStCGPHG8Ek4v7Gpzm4AxzRzmvXCM4TAV
-	 IIfhWMQ4N1Ag3YJOQDbakto8wvQBhVOvabXG738hxpagaLQc5lmPRyIpxiYmpq8MU0MGO
-	 MhFTE5LXh0UItIn2l7eGVVw1WGIA8TkSpy8Jt7g06k6a2X/++DQOjtmpPXoL74rsRbOs3
-	 EPy35+NX/sIHlZbZ5WAwmoDNqQtPmNy+QH73A/rXbcxu3ushFcxkKhG4+shlZHufUwg==
+	t=1796399314;
+	b=Gszdy30WgXqjTtsJvp4Yw2jf/KoRK7Zyv5kSMpT2CQb4u7oMaa3xo919Z+6soCDmeSK7
+	 +xT5gAYQEibWvwLRvGhIGVo5PeqYdMkY6BiFkTon6z/qzjYvB3s0jOXXLpBLPDdA/AieW
+	 iUsvkRj5uiuxhaH0mliS54ttpOIb9J9eK6/6ZPDvjiNmuoMHJn2SAxlXP0oU1inVyyQX9
+	 1oqAcwrEnSw+JQUw4oHKTfG1hgPkRgdVoPqlhP7CtFgN34xTQPSc1gRqrUTECZWMH3JRS
+	 NbHatiKR4TWgb54enoTGw4ggGSGHm7MU5Ok6/hrWYZkUKVVEF/ccJT4A1EGbXe437FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399216;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=L4gKUuhHxaaxdnxjYjlnEYMUZV7P3mKUfeti5W/z73w=;
-	b=RsWp/CUR7J89W9r1xGnsatvtEoJR1yaj5v7ztcPq3f4iudrROLemj2kdkYVPBBHQu4LJ
-	 VijbLgzMjFsafByCkqgBU86NonQC5qikJoVV80LKREchcB8NGfAVIiVxwdNa9dRMymPs1
-	 v2DyeZji4EiCyQTfFYJYjQoi+hfpI+nfJ18vyZ6ocqjeC5YnSAdfuj3jlOMl0XxenBbNl
-	 WHT1ljXjNd8Mg/46I0VN+FuU+wZqp0lU3/LOoo54nlQlf7vn5/DDaN81YDBvfKW1O9MoL
-	 E9nJGVjFE0VixVwNBLwJP/lwzKnAFbut228yUnkPnr5PU0A28XccRnfBY/+XJ/9vxOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399314;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=uBj7eCGjGn4//xa74lcHI8qOMbRpdBp8T15iAtz9J1Q=;
+	b=FPfSGVEFZSJv9nntJ1Nt5bMiDlksjSnfqPCJv7VCv4zo1VdY9L2zjjJspEZVvALz2qv3
+	 3Pe5gEUYL9/Jif07Uhjoi/3oZCFSn3T8gEnZbMZGovWSu0nhgcK+kE8pwIJC+BqjrmTmf
+	 GIPIDm/FIkqOifxS8Tc646+VVvyfgp+uSoIcHjTgPDvOKKI7C8o97ChM24xRZxZx1fKAQ
+	 yonyeKYhbleDq34sz9+AWLW8DuApXYRVf9BHh9Vx026zWDbxWxJGBZLdc6LigJ1uAH2DI
+	 0Csg52iT5HH/Seu4esVTAtKQWIu8c6W5gcsrcZ5z6eUN7NKxeoqGDKx9a2pEuMYettA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=de.ibm.com;
-	spf=pass smtp.mailfrom=de.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="MIp/Aar9";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=bVDuWreM;
+	arc=none smtp.remote-ip=207.54.90.48
+Received: from esa2.hc1455-7.c3s2.iphmx.com (esa2.hc1455-7.c3s2.iphmx.com [207.54.90.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A11CC606A32C;
-	Fri,  4 Dec 2026 15:46:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A11CC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=de.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=de.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED48606A32D;
+	Fri,  4 Dec 2026 15:48:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ED48606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MIp/Aar9
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYpUu2385447;
-	Fri, 4 Dec 2026 15:46:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=L4gKUu
-	hHxaaxdnxjYjlnEYMUZV7P3mKUfeti5W/z73w=; b=MIp/Aar9RgJo2SFe59D6Nb
-	zHLPuIRPoxHPIvMV5gY2HuprN7ZMpQs9961HBy5nwhoOa4m+izfd3qbFfRUX2jGG
-	aarUOz/f1wOukqKeKXB4EmJEvQRi++uVN1ZpUuI2+pVRKBpFa+alwvlE5CKQGAv9
-	CEUMLZk12cbPt/BPFv7M/NqNyDTyVKwLcZhL5KWV48UVKxQaIGVziaccj0C4b1kB
-	tnETm0Kg+MWEntiJvnadt7CbaBBSCJqC2EtWHurUxo4hWCXwEsY+vwvoPW2eZhTN
-	zrIeml79BpXjexkXwVzEjZSpkjX2qA2t7uk1DRF5mgXsePu0EAWdDwLm+zvhM0gw
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgetmet-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 15:46:53 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYVgT3669981;
-	Fri, 4 Dec 2026 15:46:52 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa6q88-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 15:46:52 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4FkpP954657534
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 15:46:51 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 481E55805B;
-	Fri,  4 Dec 2026 15:46:51 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 875E158058;
-	Fri,  4 Dec 2026 15:46:49 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 15:46:49 +0000 (GMT)
-Message-ID: <1c04321a-1aa9-44dc-9172-3c6fd33d38bd@de.ibm.com>
-Date: Fri, 4 Dec 2026 16:46:48 +0100
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=bVDuWreM
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1796399314; x=1827935314;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=x/mbMM4zy9J3i/xOWcX1iY/yojhmM5HRT8QuRTUG21U=;
+  b=bVDuWreMuQS/DFqmCG6dj3+t1GHOLWIa8Gt6uo/MIrqhp2jMwCC0HTOK
+   GzpeOVaSVypb/3U5StHFMvgjlLF+tP/D6NImVU+FPH17HuYo0fAcHG5hH
+   w3v9FhXRFvc5DK43tXJC9SPDRgQY9tkon/gUxq6VBxl+EMMyuvGRZh0sl
+   +KoE9q4T2YhbgYxBJRRBTuZ2ns41xtSYw/EC3uyXor8qqE5cploMARGSQ
+   lSPeLDQRBPopl16AmU5y/8BLXkeBEYNrf4QfMIST1RVpKmG5d4V1Ief89
+   oIJeyYa32i7Ip3IAE1nFCMkt64JbpPg6nbUo7zmfWwYoBxQeEfibjuVcZ
+   Q==;
+X-CSE-ConnectionGUID: tRciJxqvTGSQlOsZBLn0ew==
+X-CSE-MsgGUID: Hc8PdwbeTuKiJDHcijoPMA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="264262138"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794841200"; 
+   d="scan'208";a="264262138"
+Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
+  by esa2.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 00:48:32 +0900
+Received: from az2nlsmgm2.o.css.fujitsu.com (unknown [10.150.26.202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 6553F42A303;
+	Fri,  4 Dec 2026 15:48:31 +0000 (UTC)
+Received: from az2nlsmom4.fujitsu.com (unknown [10.150.26.201])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2nlsmgm2.o.css.fujitsu.com (Postfix) with ESMTPS id 2088D1C00950;
+	Fri,  4 Dec 2026 15:48:31 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.9.23.61])
+	by az2nlsmom4.fujitsu.com (Postfix) with SMTP id DD31A202D4C8;
+	Fri,  4 Dec 2026 15:48:22 +0000 (UTC)
+Date: Sat, 5 Dec 2026 00:48:13 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
+	Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Fuad Tabba <fuad.tabba@linux.dev>
+Subject: Re: [PATCH v6 07/11] KVM: arm64: CCA: Restrict Realm memslots to the
+ lower IPA half
+Message-ID: <axLf1Jx68TI9KPga@FCCLS0092175.localdomain>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-8-steven.price@arm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -85,93 +97,87 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 00/12] KVM: s390: More fixes
-To: Claudio Imbrenda <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
-        nrb@linux.ibm.com, schlameuss@linux.ibm.com, gra@linux.ibm.com,
-        seiden@linux.ibm.com
-References: <20261203161527.188235-1-imbrenda@linux.ibm.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@de.ibm.com>
-In-Reply-To: <20261203161527.188235-1-imbrenda@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2MiBTYWx0ZWRfXwvNFmH8SIhY+
- cXij32DntBjJBCEEGTkI6iJN2j/ct16vk3PpgWx8GveGzMpLtuz8E8yDSddhFuvqPaFNursOZY1
- xTvkl8TudfCZ/pNAMEwqzrjDY1O8M2QSzh9+Zek822kbfla4MnFuZKAHIjmGiBzcydBjx2BaKLq
- wFU9yqtrkH5YLwjGYO+CouwSCZD3qULRIveHbaf1cS2kEZKvMifQuZWDdrZ8/X8DFQUHLRM+dUg
- USwM2uHGQ+MhvYQbf3pogDmm+fZ8Jf7H9Jw4IonLOft7wTHGjz1yX/7R39dHJ/lWisQ1qP6vjgW
- mxodjNmiq7e7pTk1nv3yPCuaFZoM71wKh+m0T1QXPMJd086jTVmaf84B+nOYsHWyUhPdGE6rOuO
- 094JIaJLdP9i9kUDFxm3RCpfHMMxkjl5diqphrr5HXwDLw/JtmJgNEcnavk3yLReWb73sJJVvIt
- ajZGILF7wg86n++XEVQ==
-X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b12e06d cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=vrYgqepHZn6Xc8yZMmgA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: B1pkBvlP5EMdgMVa53B_4GWPx2oid8lP
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2MiBTYWx0ZWRfX2rIGwt4BfBRf
- bUFfWAyMg4HQMBiiw6VaxNph4OFugpDT66/8GNkMRsmFNSOSC3qOrYxM4K1Cnq74aHTcqXlqnkH
- Lxv4q7RQoAYFMpUan5fzpVtfj6e9ig4=
-X-Proofpoint-ORIG-GUID: B1pkBvlP5EMdgMVa53B_4GWPx2oid8lP
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
- priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040062
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261204115725.45272-8-steven.price@arm.com>
 
-Am 03.12.26 um 17:15 schrieb Claudio Imbrenda:
-> Fix a bunch of gmap bugs. Several patches concern proper handling of
-> the soft-dirty bit for migration.
+On 12/04 11:57, Steven Price wrote:
+> From: Suzuki K Poulose <suzuki.poulose@arm.com>
 > 
-> v2->v3:
-> * Fix comment in patch 3
-> * Do not skip marking dirty an unused page in patch 8
-> * Use WRITE_ONCE instad of normal assignments in patch 9
-> * Minor fixes in the patch descriptions
+> The upper half of a Realm's IPA space aliases its lower, protected
+> half. Restrict memslots to the lower half so a memslot cannot be
+> created in the shared alias.
 > 
-> v1->v2:
-> * Inject interrupts in the wrong order instead of dropping them
->    altogether if the queue is full
-> * Remove the handling of cmma page faults; will be dealt with in the
->    next series
-> * Do not drop the zero bit from PGSTEs when testing for soft-dirty
-> * Fix some typos
-> * Destroy shadow gmaps when removing memslots (thanks Christian)
+> Keep the existing post-creation move/delete restriction scoped to
+> pKVM. Protected VMs, including Realms, continue to reject dirty
+> logging and read-only memslots.
 > 
+> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 > 
-> Christian Borntraeger (1):
->    KVM: s390: vsie: Drop shadow gmaps when a memslot is deleted or moved
+> ---
+> Changes since v4:
+> - Remove the Realm guest_memfd memslot change restriction; private
+>   Realm faults now validate guest_memfd backing and attributes.
+> - Split out private-memory support and drop the unused early
+>   memslot validation hook.
 > 
-> Claudio Imbrenda (11):
->    KVM: s390: ucontrol: Do not mask -ENOMEM when translating
->    KVM: s390: Fix potential leak in kvm_s390_get_io_int()
->    KVM: s390: Small miscellaneous CMMA fixes
->    KVM: s390: Fix dat_entry_walk() with DAT_WALK_CONTINUE
->    KVM: s390: Fix soft-dirty handling in _gmap_link()
->    KVM: s390: Fix race in gmap_clear_young_pte()
->    KVM: s390: Properly adjust page size before calling _gmap_link()
->    KVM: s390: Fix *_test_and_clear_softdirty() functions
->    KVM: s390: Do not unnecessarily drop the soft-dirty bit
->    KVM: s390: Disallow 2G pages for guests up to 2G
->    KVM: s390: vsie: Fix improper shadowing of non-present host ptes
+> Changes since v3:
+> - Explain the arm64-wide in-place conversion effect and keep the
+>   general IPA limit comment.
 > 
->   arch/s390/kvm/gmap/dat.c       |   2 +-
->   arch/s390/kvm/gmap/gmap.c      | 203 ++++++++++++++++++++++++++-------
->   arch/s390/kvm/gmap/gmap.h      |   1 +
->   arch/s390/kvm/gmap/kvm_mmu.c   |  10 +-
->   arch/s390/kvm/s390/gaccess.c   |   3 +-
->   arch/s390/kvm/s390/interrupt.c |  17 ++-
->   arch/s390/kvm/s390/priv.c      |  14 +--
->   arch/s390/kvm/s390/s390.c      |  18 ++-
->   8 files changed, 208 insertions(+), 60 deletions(-)
+> Changes since v1:
+> - Preserve private mappings if KVM invalidates a Realm guest_memfd
+>   slot before the prepare hook rejects its deletion.
+> ---
+>  arch/arm64/kvm/mmu.c | 13 ++++++++++---
+>  1 file changed, 10 insertions(+), 3 deletions(-)
 > 
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 37adc20f0042..ce7cea447f58 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -2860,11 +2860,13 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
+>  				   enum kvm_mr_change change)
+>  {
+>  	hva_t hva, reg_end;
+> +	gfn_t ipa_limit;
+>  	int ret = 0;
+>  
+>  	if (kvm_vm_is_protected(kvm)) {
+>  		/* Cannot modify memslots once a pVM has run. */
+> -		if (pkvm_hyp_vm_is_created(kvm) &&
+> +		if (kvm->arch.vm_flavor == VM_PROTECTED_PKVM &&
+> +		    pkvm_hyp_vm_is_created(kvm) &&
+>  		    (change == KVM_MR_DELETE || change == KVM_MR_MOVE)) {
+>  			return -EPERM;
+>  		}
+> @@ -2881,9 +2883,14 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
+>  
+>  	/*
+>  	 * Prevent userspace from creating a memory region outside of the IPA
+> -	 * space addressable by the KVM guest IPA space.
+> +	 * space addressable by the KVM guest IPA space. Realm shared IPAs alias
+> +	 * the corresponding private IPAs, so Realm memslots must reside entirely
+> +	 * in the lower half of that space.
+>  	 */
+> -	if ((new->base_gfn + new->npages) > (kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT))
+> +	ipa_limit = kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT;
 
+Not a big deal, but if you resend this series, how about renaming
+ipa_limit to gfn_limit? The current name is a bit confusing to me
+because the value is GFNs rather than bytes.
 
-So I added that to kvms390/master to get it some coverage.
+Thanks,
+Kohei
+
+> +	if (kvm_vm_is_realm(kvm))
+> +		ipa_limit >>= 1;
+> +	if (new->base_gfn + new->npages > ipa_limit)
+>  		return -EFAULT;
+>  
+>  	/*
+> -- 
+> 2.43.0
+> 
