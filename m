@@ -1,109 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398874;
-	b=1hTaPl4VRVQ3SwDmHs8OKouJlR7dxsebRJ6nk1M6upocuU4FMrTJgTL2WVrQ4cZFkgWv
-	 ad0zoZNHgG5mLFZoI/BriJuIh35w4NQtsxm49bECUpxRFEze/pcAWlwl80hyRNHuiJS49
-	 UuShlUY9yMndHmcSeRNYWHvg0wpLq1aaDqRL3qst3tc+KWUWBkCKXuY9on5S+9+0MSlCJ
-	 laNATsS/5b1a7GMYWLUSQZpJ/GFmKPJROZvJ67xxYbNlL2XGyFr3wDPglgF9PolMKopz2
-	 7g8YYvO+EaqnlEitaV2lyKbU4uN/LbykftyfcgL7Ng4wnakqqbPKMxR+AatbnvlACnw==
+	t=1796399216;
+	b=FjPt7nuvahOFBqf/PBO84IMWqMynKRfWbKoaP9YmJmEi/8E8E/OjujOknUTolsMcAVrw
+	 6EOLNKLEgxCNlUfUhOfO6oHFJnK0/PHSLcSksStCGPHG8Ek4v7Gpzm4AxzRzmvXCM4TAV
+	 IIfhWMQ4N1Ag3YJOQDbakto8wvQBhVOvabXG738hxpagaLQc5lmPRyIpxiYmpq8MU0MGO
+	 MhFTE5LXh0UItIn2l7eGVVw1WGIA8TkSpy8Jt7g06k6a2X/++DQOjtmpPXoL74rsRbOs3
+	 EPy35+NX/sIHlZbZ5WAwmoDNqQtPmNy+QH73A/rXbcxu3ushFcxkKhG4+shlZHufUwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398874;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=H6NG4Foj8kc7Ov7DUajSKtv9BZYAj8+48iNj98LZtVE=;
-	b=4DByHTevjOIWaM6RlV0Kn2yfM/F6jAJWOo4+NJQ30xAmKexDoPwMyWbE/viB0+2qDiW9
-	 8q354+hjpxuRiNhOs4IH1hLV7Kr9r+Irf1G9mvpqZE0nQVLXYwSQlRFkMoT777TNCEnx4
-	 qTS6lToyoObuQcBbkZ9RBF0By7zC55P3YxAkjGR7lURqrhnrzVn+ktAvZN6YeTBimFBWP
-	 KeL/gmHPXREEquhCVPL03NJmYMWZixuHcTmBrXTdUAagVZEm5FmBW1WCLSzSZJXBShpRA
-	 rNdJnbL7IHT4hkYPacI4VQTTgtuBE13wO/VjiMKR0WC2EJuGg00lbBpU1co3pfkP+gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399216;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=L4gKUuhHxaaxdnxjYjlnEYMUZV7P3mKUfeti5W/z73w=;
+	b=RsWp/CUR7J89W9r1xGnsatvtEoJR1yaj5v7ztcPq3f4iudrROLemj2kdkYVPBBHQu4LJ
+	 VijbLgzMjFsafByCkqgBU86NonQC5qikJoVV80LKREchcB8NGfAVIiVxwdNa9dRMymPs1
+	 v2DyeZji4EiCyQTfFYJYjQoi+hfpI+nfJ18vyZ6ocqjeC5YnSAdfuj3jlOMl0XxenBbNl
+	 WHT1ljXjNd8Mg/46I0VN+FuU+wZqp0lU3/LOoo54nlQlf7vn5/DDaN81YDBvfKW1O9MoL
+	 E9nJGVjFE0VixVwNBLwJP/lwzKnAFbut228yUnkPnr5PU0A28XccRnfBY/+XJ/9vxOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BMnThW3m;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="cST/pgKV";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=de.ibm.com;
+	spf=pass smtp.mailfrom=de.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="MIp/Aar9";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 217FD606A322
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 15:41:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 217FD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A11CC606A32C;
+	Fri,  4 Dec 2026 15:46:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A11CC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=de.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=de.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BMnThW3m;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cST/pgKV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796398873;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=H6NG4Foj8kc7Ov7DUajSKtv9BZYAj8+48iNj98LZtVE=;
-	b=BMnThW3mS60NYGEbTHazWjLwwnbT+/uJehASPBRwP6FxI18moG5LP/v6Y3H4YhigE774kE
-	9qCPWSB4tXwozLpbgP7GUx/hkl1s5ndg1dkfn7zOu6GI5+ncYAR3JrFzXVigaGVnsAgKGf
-	gKp3D8CCextP/yQHi/aJyN6HAw4PoXY=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-529-3UIva7DBPMydVyF3K-Jb8w-1; Fri, 4 Dec 2026 15:41:11 +0000
-X-MC-Unique: 3UIva7DBPMydVyF3K-Jb8w-1
-X-Mimecast-MFC-AGG-ID: 3UIva7DBPMydVyF3K-Jb8w_1796398870
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4a82fb7e71eso545165f8f.0
-        for <kvm@vger.kernel.org>; Fri, 04 Dec 2026 07:41:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796398870; x=1797003670; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=H6NG4Foj8kc7Ov7DUajSKtv9BZYAj8+48iNj98LZtVE=;
-        b=cST/pgKVtTHeMgf+m4ohfpz+bhENTXSC8jbCvT8GEq9fGJZaAIICLns4tqL0RK/YoY
-         ezEp1ywsChlH1CfiF/zDjvvO955uWzbZPg6cmGje0Hx/fAyslo/uKAL1Zf6h+h1xoZTX
-         mT36Uk3exSRHfnwMOkLmSfp4fWmBw5UhVhKuyIdaBsVzvPINZBlZR4b9bJC6/ojI4KGV
-         9kQCJ0BoGC7kI5T/irINY3Rg9YXUlXrJNfnJIOBfPyBH/MvqFzshJqIEB/veQ/XlIcT4
-         GeYCbIVIe4i0UANMs8lqKZUpQWhi7PKdMDDKDctznY091vd6eF3/ndRnXRwAgjUI9pHZ
-         qqTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796398870; x=1797003670;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H6NG4Foj8kc7Ov7DUajSKtv9BZYAj8+48iNj98LZtVE=;
-        b=0BTG86e3gvrDs4+9npsx1rX20ILVpfM+kX42PUcdUIKHfb25j5BDz/wp9+GY89XMDf
-         s3eZbL09hygtOkFfNXH1X5R/YnDL3aCv/g3jacNIBb3ttNNnTMcJWA3fuN+xK1RqaJyW
-         ueqC5U82IqxG5Qk6hCobwpxoZmAOLsFCBs4AESKPtIW1rvotZ7Ex27QWQZNvj1zkWhBM
-         6FURnFSdzhhOChPHWhq3qViCZpmSf4ptGbEDsq5ukGe6w1npYVtxxlk6KTEHcK7y/Mux
-         GUsYgwBA3CI+Yazt41UrsI2LZ9OgFPpZIbyoCfU8yfl5Z4c5iT4KuFuPzC6nkKIWICZ/
-         bTXg==
-X-Gm-Message-State: AB4q+uGxJYS6W9zrIYiSR0XOTrEQrzBmx4Dznfr3UYFex5UqaImNFXia
-	JBMwYSCZ6ZOcSZ5+5/LU0Aoy7DqtP2DXkn3KbbExaOfUW7EXmpIwkKL/FA12PNgwkjt4fAVbHSB
-	spDYNqQLx69XaG2t5aF1gp5KGrLxlrecKPg/tPfLV2XABPiVnfNmhhZMr39JCKg==
-X-Gm-Gg: AZFdTZeZGG6MdL3vlF9fNakg2DdbmvJcwfOicMrSNEeU2YHbwF27ggpDFbZY6lbdaYE
-	MSKra9THTqvEIijc14f4vwegRM9VjbJnUONeI80xhyEPLJfvSKc0I36TpUsJ+7lay9HC4GnxstB
-	gBXkebMGe3feDcXTpL4jgogF8jsGu5P2RacBz5QkXubu6xx+yxMNJpfXmSi7rVw+d9KGg92l1bb
-	IHb9LUNxsPxCgw0auOeoGV8FswpgbqrD8m0OZBQKbwrUCG7oUftKGzQQPDP8qELpxvuN6cLl4W4
-	5v7Y0KkWqbPKQVhAfKRDqSYSQpienfcHsydo8FuyYZkU2lGuJraUQxmCe9oDwdTqApM6Qvc5ZqM
-	1D3lq9aJplIaHBMOU+1+vwlEBEGzuSCd0hXEFy13mMg==
-X-Received: by 2002:a05:6000:24c5:b0:4af:e519:cccc with SMTP id ffacd0b85a97d-4d1e8fa5813mr4857129f8f.12.1796398869670;
-        Fri, 04 Dec 2026 07:41:09 -0800 (PST)
-X-Received: by 2002:a05:6000:24c5:b0:4af:e519:cccc with SMTP id ffacd0b85a97d-4d1e8fa5813mr4857068f8f.12.1796398869059;
-        Fri, 04 Dec 2026 07:41:09 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e29b89dsm6851977f8f.8.2026.12.04.07.41.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 07:41:08 -0800 (PST)
-Date: Fri, 4 Dec 2026 10:41:06 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Alex Williamson <alex@shazbot.org>
-Cc: kvm@vger.kernel.org
-Subject: Re: [PATCH v7] vfio/pci: expose ACPI _ROM through a device region
-Message-ID: <20261204102624-mutt-send-email-mst@kernel.org>
-References: <e0ca997750e9064ac6e17e2a7cbe957afed27ab1.1796383014.git.mst@redhat.com>
- <20261204080333.58dfbe2c@shazbot.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MIp/Aar9
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYpUu2385447;
+	Fri, 4 Dec 2026 15:46:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=L4gKUu
+	hHxaaxdnxjYjlnEYMUZV7P3mKUfeti5W/z73w=; b=MIp/Aar9RgJo2SFe59D6Nb
+	zHLPuIRPoxHPIvMV5gY2HuprN7ZMpQs9961HBy5nwhoOa4m+izfd3qbFfRUX2jGG
+	aarUOz/f1wOukqKeKXB4EmJEvQRi++uVN1ZpUuI2+pVRKBpFa+alwvlE5CKQGAv9
+	CEUMLZk12cbPt/BPFv7M/NqNyDTyVKwLcZhL5KWV48UVKxQaIGVziaccj0C4b1kB
+	tnETm0Kg+MWEntiJvnadt7CbaBBSCJqC2EtWHurUxo4hWCXwEsY+vwvoPW2eZhTN
+	zrIeml79BpXjexkXwVzEjZSpkjX2qA2t7uk1DRF5mgXsePu0EAWdDwLm+zvhM0gw
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgetmet-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 15:46:53 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYVgT3669981;
+	Fri, 4 Dec 2026 15:46:52 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jb2wa6q88-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 15:46:52 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4FkpP954657534
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 15:46:51 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 481E55805B;
+	Fri,  4 Dec 2026 15:46:51 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 875E158058;
+	Fri,  4 Dec 2026 15:46:49 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 15:46:49 +0000 (GMT)
+Message-ID: <1c04321a-1aa9-44dc-9172-3c6fd33d38bd@de.ibm.com>
+Date: Fri, 4 Dec 2026 16:46:48 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -113,41 +85,93 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204080333.58dfbe2c@shazbot.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/12] KVM: s390: More fixes
+To: Claudio Imbrenda <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
+        nrb@linux.ibm.com, schlameuss@linux.ibm.com, gra@linux.ibm.com,
+        seiden@linux.ibm.com
+References: <20261203161527.188235-1-imbrenda@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@de.ibm.com>
+In-Reply-To: <20261203161527.188235-1-imbrenda@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2MiBTYWx0ZWRfXwvNFmH8SIhY+
+ cXij32DntBjJBCEEGTkI6iJN2j/ct16vk3PpgWx8GveGzMpLtuz8E8yDSddhFuvqPaFNursOZY1
+ xTvkl8TudfCZ/pNAMEwqzrjDY1O8M2QSzh9+Zek822kbfla4MnFuZKAHIjmGiBzcydBjx2BaKLq
+ wFU9yqtrkH5YLwjGYO+CouwSCZD3qULRIveHbaf1cS2kEZKvMifQuZWDdrZ8/X8DFQUHLRM+dUg
+ USwM2uHGQ+MhvYQbf3pogDmm+fZ8Jf7H9Jw4IonLOft7wTHGjz1yX/7R39dHJ/lWisQ1qP6vjgW
+ mxodjNmiq7e7pTk1nv3yPCuaFZoM71wKh+m0T1QXPMJd086jTVmaf84B+nOYsHWyUhPdGE6rOuO
+ 094JIaJLdP9i9kUDFxm3RCpfHMMxkjl5diqphrr5HXwDLw/JtmJgNEcnavk3yLReWb73sJJVvIt
+ ajZGILF7wg86n++XEVQ==
+X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b12e06d cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=vrYgqepHZn6Xc8yZMmgA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: B1pkBvlP5EMdgMVa53B_4GWPx2oid8lP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2MiBTYWx0ZWRfX2rIGwt4BfBRf
+ bUFfWAyMg4HQMBiiw6VaxNph4OFugpDT66/8GNkMRsmFNSOSC3qOrYxM4K1Cnq74aHTcqXlqnkH
+ Lxv4q7RQoAYFMpUan5fzpVtfj6e9ig4=
+X-Proofpoint-ORIG-GUID: B1pkBvlP5EMdgMVa53B_4GWPx2oid8lP
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040062
 
-On Fri, Dec 04, 2026 at 08:03:33AM -0700, Alex Williamson wrote:
-> On Fri, 4 Dec 2026 06:19:54 -0500
-> "Michael S. Tsirkin" <mst@redhat.com> wrote:
+Am 03.12.26 um 17:15 schrieb Claudio Imbrenda:
+> Fix a bunch of gmap bugs. Several patches concern proper handling of
+> the soft-dirty bit for migration.
 > 
-> > Some GPUs provide their option ROM through the ACPI _ROM method.
-> > According to the spec, _ROM, if present, must supercede the
-> > PCI ROM BAR, but VFIO currently provides no means to access its
-> > contents.
-> > 
-> > Let's report it through a new VFIO_REGION_TYPE_ACPI subtype:
-> > VFIO_REGION_SUBTYPE_ACPI_ROM.
-> > 
-> > Note that _ROM size is not provided by the firmware and has to be parsed
-> > from the image. Let's leave this to userspace.
+> v2->v3:
+> * Fix comment in patch 3
+> * Do not skip marking dirty an unused page in patch 8
+> * Use WRITE_ONCE instad of normal assignments in patch 9
+> * Minor fixes in the patch descriptions
 > 
-> Nak.  This doesn't align with existing semantics that define other zero
-> sized regions as not present.  It also makes it non-deterministic which
-> region a user is trying to access based on offset.  The fixed region
-> spacing is implementation, not API.  The API is to use region offset
-> and size from the region-info ioctl.  We'll eventually be more densely
-> packing regions to account for BARs and device memory that exceed the
-> current 40 bit segmentation.  Thanks,
+> v1->v2:
+> * Inject interrupts in the wrong order instead of dropping them
+>    altogether if the queue is full
+> * Remove the handling of cmma page faults; will be dealt with in the
+>    next series
+> * Do not drop the zero bit from PGSTEs when testing for soft-dirty
+> * Fix some typos
+> * Destroy shadow gmaps when removing memslots (thanks Christian)
 > 
-> Alex
+> 
+> Christian Borntraeger (1):
+>    KVM: s390: vsie: Drop shadow gmaps when a memslot is deleted or moved
+> 
+> Claudio Imbrenda (11):
+>    KVM: s390: ucontrol: Do not mask -ENOMEM when translating
+>    KVM: s390: Fix potential leak in kvm_s390_get_io_int()
+>    KVM: s390: Small miscellaneous CMMA fixes
+>    KVM: s390: Fix dat_entry_walk() with DAT_WALK_CONTINUE
+>    KVM: s390: Fix soft-dirty handling in _gmap_link()
+>    KVM: s390: Fix race in gmap_clear_young_pte()
+>    KVM: s390: Properly adjust page size before calling _gmap_link()
+>    KVM: s390: Fix *_test_and_clear_softdirty() functions
+>    KVM: s390: Do not unnecessarily drop the soft-dirty bit
+>    KVM: s390: Disallow 2G pages for guests up to 2G
+>    KVM: s390: vsie: Fix improper shadowing of non-present host ptes
+> 
+>   arch/s390/kvm/gmap/dat.c       |   2 +-
+>   arch/s390/kvm/gmap/gmap.c      | 203 ++++++++++++++++++++++++++-------
+>   arch/s390/kvm/gmap/gmap.h      |   1 +
+>   arch/s390/kvm/gmap/kvm_mmu.c   |  10 +-
+>   arch/s390/kvm/s390/gaccess.c   |   3 +-
+>   arch/s390/kvm/s390/interrupt.c |  17 ++-
+>   arch/s390/kvm/s390/priv.c      |  14 +--
+>   arch/s390/kvm/s390/s390.c      |  18 ++-
+>   8 files changed, 208 insertions(+), 60 deletions(-)
+> 
 
-Well exactly. And _ROM is not in device memory at all. It's offset is
-wholly artificial. Isn't it? So wouldn't packing a zero sized one be
-easier, going forward?
 
-I don't insist, I can code up the parser, just making sure you are sure
-this is what you want.
-
--- 
-MST
+So I added that to kvms390/master to get it some coverage.
