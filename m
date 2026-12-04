@@ -1,57 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408462;
-	b=ldjv2dQ6fnpUISxL5nNAohQ5x071Vpdp1nyDBEPp7Ji0Nlagohwl3wgdyFgNbfHi1DMG
-	 2J1enopvM9YkwXE5fLjPyplgWP+SsN3HbEaWf4BAtTSkl3njDy+wFmemK/RzBO1aAzi3G
-	 IjurQE4a7YEjvQDuqkFqVCvYKH+1gzn/bXIfjzvZIgmSBfCA5zeRiWGKjK9eWaEV2YzHk
-	 w6aPPB+HpQyIRHTHDfM3ROD6LtOTc/lO7obgtc6SzRsfqzD6e9akqF9X6QoQw3l1/CvGv
-	 ANqZ18VrVInCTvY7hR/Vc6Do8WQ8nKswkgkk8lvLTO/CNYbkIB9cb60oIiEdiQS9h6Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408462;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Uh8XfIKKoYq5hbxPPFW6ylHxt/R1pld5Md8Et11PGSE=;
-	b=yZaUUvVlkvjlEPK9+I589nh3EASVd9nA+dFMClxhtTotwtLyeubME4mhcyxCzdk/8AaR
-	 j5vQXVyvYBwxR6+w9ZfivHgdePyBlG2W2U4IlCRDzzWjYfJOKBU4J9/uSifWt1FDDqtW9
-	 7LlB2dQspUyg7mHNqlMcAvXdwsg8s6yewhmrD2S688InDUw72ZO59IdNJgC3wh7QbDe6s
-	 KGr987oibicgKQMIkvIWHjY2kPR7FpdjBG7D5EoLtZTwxK3yvkrJyXk53lcxUAqivC1iY
-	 Rz+sZYNegRmafcmhz9LR9SHZI1QY3rWMOOAwIEM406mH3Y4KpQ6ghyQnELXspAyUfTQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgbGMSHa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796408511;
+	b=vxCzdWyYlVUMrv0GxqBQ8KZumoImMY4DtacfeIhUttSMv61YtJVNUvgV2xLPGlDj4iwi
+	 xqUfvRcYQVO17ETeOEZPOvNmLlXKrF45Zxkv7GgNozk9/wM3TNK73SieU5bM8D01UXUDi
+	 NLJPoxbcIj8wDPuT2WgMHb2U0+pH57PHku6JGZ+sNCxL/93ylG9SFqMLl0IlWfPouNzR0
+	 KilCXERLiMkggfztKoNf2MNnmOz1XSaxvCMGFiU6bQA4TWABXOMONKtbmo6C5Kzeaelyq
+	 43j7jhsSFa2a86GT2b98qwSC68qrgi7QLUNGisDyfg1VCv6C3JChjlQrZ58HF+BPFUg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408511;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=vWCUBXW6ML23tI+/yIkR5eW2w2iNpmV3aJkjtNiBqbY=;
+	b=urn1wZ9Iu3t69Z8/YyP/fTI4NRa9CfUkT6tHS6BzrKnXWDZHC7rBjhVyZouQZ+HbuOiQ
+	 RvmD65TTNKmHxEftUfIdXwVRVVq2YqQBUxiqZMYGqxE3O52c+ZEAH+f/NI59OwIkuUODR
+	 CaKg/uAENeGnrtFWTygE6h48JR23DsUJSv5dZZQmf7+o4cCyTexDU6WtNpkUl0uup3Hpb
+	 j3O0NvTmv0NtwyuXOKxGzZYcYaC6nTo0rDRhjhCsRjURoYe612UYFtJCqTVACRbx4A3DB
+	 isaxZbBFWuLgclWh+UhE7Xc/28fQ5u1sNjm+ZBgYK82rzHEXP1A9tHrvVu7KwFKeoOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XImPWgWB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB9B606A32C;
-	Fri,  4 Dec 2026 18:21:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3271C606A33D;
+	Fri,  4 Dec 2026 18:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3271C606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgbGMSHa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90161F00936;
-	Fri,  4 Dec 2026 18:21:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408462;
-	bh=Uh8XfIKKoYq5hbxPPFW6ylHxt/R1pld5Md8Et11PGSE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cgbGMSHa+fhw3Q20RhUzlQEaVtvW6sLOT0OZkN0+BOyZ0EmwClxRK8c43EwDH/hjN
-	 LIc2ZvjQu+gnp9tKMShNbAWf5+h9aJ6al18qdy+ECx/DBCHR5jwFjdVAN8y3zVERqc
-	 ipZtEMimXvaGA1foVwY207vnSWZW+3VP8EaP0uZafDo3Whu3gP7ERN7VA/JKrw9Slb
-	 0Hi33Tqkj3Zg74VHmyFPhIMrW9riVi0/IDiOFlnl7qv8iiC7be6cGSSEf+hF1TmMxO
-	 C0cIKpB+DWn+HfdS2K856rmy6ZJ6+YNr1pyUFsk0/GlyRrZEgFUQyLxYAwuwx/6yjE
-	 UwqHJXpBINTQQ==
-Message-ID: <sashiko-outbox-250407@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] KVM: arm64: vgic: Linearise AP list pruning process
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Paolo Bonzini" <pbonzini@redhat.com>, kvm@vger.kernel.org
-Cc: kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261204175740.2153746-5-pbonzini@redhat.com>
-References: <20261204175740.2153746-1-pbonzini@redhat.com>
- <20261204175740.2153746-5-pbonzini@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:21:01 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XImPWgWB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796408511; x=1827944511;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=vWCUBXW6ML23tI+/yIkR5eW2w2iNpmV3aJkjtNiBqbY=;
+  b=XImPWgWBfzSaZNpAkH48928DUFWOwj89npKZrwHuGsvRvWnNLNqkCezG
+   eUy5t9IY1zN31CdypX7q8UwuRJiwxUD8f71uUtxi08QW3m5Ontnj7EDkA
+   YKLdcYoZk6f9DFe7TsuF7L8Pq+EnHfVNwWPgHzPQpN7wdxoWMn9hXXW9h
+   jePdQwEU/8MjtdsQbYXhYuRQhmkobReFqgi2FAk4506RQ2J8+UYhqZDtl
+   k4m8oOC6jbVx6awNvEPt5uLvtuMsIBiCiFiugRuyIRFUtoD4mXx1SkNCp
+   H7mHJGv8RsT73EEIpeN7Yg74JCeVHeu8aqgsWTGhxsNX5TS21+LJpTPyn
+   A==;
+X-CSE-ConnectionGUID: jj455vX5SlK2/Q/wVG3EbQ==
+X-CSE-MsgGUID: 7mQaykftSEivowip7GtfxA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5284238"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5284238"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:21:50 -0800
+X-CSE-ConnectionGUID: JO4/oNiSR/yqRyQydPRzpw==
+X-CSE-MsgGUID: hW9tmhWUSXKu0oM1yCB5PA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="13962555"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 10:21:49 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 10:21:48 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 10:21:48 -0800
+Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.27) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 10:21:48 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KZzD7PwWslvZQq3lIJn5HuMBo17kJl1vuwRv88xD/yUVatXCPLM3cvIfDKQ9+Rskrf7EZoLLqtEKXUyqH/v8JerjKWKI3hW7WNvCbDtyzMcQFx7sKkPwY4qX/S9+azH+xOfVPXQfgZJGGqOg5V2tWVef1lntL8DmfoPEbY6MERgakxIVySitngf7y4Jl5DupxKxFysCfNKVC00ucD++/QBKHBi6roLO77Nl7sovQcuXxdYIEiT0UAb8Dv0WCsfYKPUeIKKpYIbqrlFtK/rQiWAINyXq/0UF3XXXwByYI2dR/VGeZlRZIqr8bPo4JcYSc8cOR/+8N5A9q5mGM69qYEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vWCUBXW6ML23tI+/yIkR5eW2w2iNpmV3aJkjtNiBqbY=;
+ b=IAruzAzaFkIA2fYFlvpmyhPMMmEI/Nhzm9ByswBrVF3mCAEOMQ5CsuzxL1+jjOXcsLHhpxfM2JiwR8uZxbG5WRIfluPhA1b2CJWgrPrm7H6gG6UixpYWxdEeiiYDLi7Djd/h3gBJyl3GxvDaoF99t+A6Zr9phH3Jk8sZzsMt6QrTsHVVL9OGJVajzwEz86IUdcjkRoSJGcXMSeZs3mQ6+gdeqgyLPXnFJ+bfWS2i+1liR7RxmbHo8aoQTXDZ6WgjMDNq14tB/wj1OnVrlgHN44GGWTsduTMVI4UrysmxZX2T7kP62DhPqU36K9l4g5qjQ6jUHdzuMIf7bh/RH/VApg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8) by SJ2PR11MB8345.namprd11.prod.outlook.com
+ (2603:10b6:a03:53c::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 18:21:43 +0000
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd%3]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 18:21:43 +0000
+From: Peter Fang <peter.fang@intel.com>
+To: Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau
+	<kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, "Sean
+ Christopherson" <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+CC: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, <x86@kernel.org>, "H. Peter Anvin"
+	<hpa@zytor.com>, <linux-kernel@vger.kernel.org>,
+	<linux-coco@lists.linux.dev>, <kvm@vger.kernel.org>, Xu Yilun
+	<yilun.xu@linux.intel.com>, Jason Gunthorpe <jgg@nvidia.com>, Tony Lindgren
+	<tony.lindgren@linux.intel.com>, Chao Gao <chao.gao@intel.com>, Xiaoyao Li
+	<xiaoyao.li@intel.com>, Binbin Wu <binbin.wu@linux.intel.com>, Sohil Mehta
+	<sohil.mehta@intel.com>, Adrian Hunter <adrian.hunter@intel.com>, "Kishen
+ Maloor" <kishen.maloor@intel.com>, Nikolay Borisov <nik.borisov@suse.com>,
+	Elena Reshetova <elena.reshetova@intel.com>, Peter Fang
+	<peter.fang@intel.com>
+Subject: [PATCH v3 2/8] x86/virt/tdx: Add interface to check quoting capabilities
+Date: Fri,  4 Dec 2026 10:18:23 -0800
+Message-ID: <20261204182022.324230-3-peter.fang@intel.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261204182022.324230-1-peter.fang@intel.com>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SJ0PR13CA0236.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c1::31) To CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,180 +142,198 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|SJ2PR11MB8345:EE_
+X-MS-Office365-Filtering-Correlation-Id: e53aa38b-bcce-4ef2-dc8a-08df523372f4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|7416014|376014|23010399003|18002099003|22082099003|10067099003|56012099006|261102124527099003|261021123027099003|261102123227099003|261021121427099003|261022075727099003|261026121527099003|261102130727099003|261009223027099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: p9t3pnQr2aOT5aCnsCFtg/hy++Yl0Z3kzDAiI2MseqLna9FxoYQrR3MFVMyOZ1QUAHFfY5PvOlgf9xFQ4oyleyrBCzTFF1/rde4VMy4okJJEhjgxIVxZ4wXKElv03AR3yfjvZL0NgQVrylAlbp6nkX7VNRe1BTQaERQi7ny3ElnYBLDHbP5pnx6a40r+yM9dHO3ZrB7o8EmR6b4Ugm6B+u3lsA6rBmhpfignNqE1VRTUFNfHxX01dRZF/3dO3wwaBt9+h8Y5IVH5q1FzxMA7B9U+ch2WVetOU5pti7HKNbs27W+wbt9L6x9dRCK9QOaSIVW9fd5mJN+Q0w60H5hAAmnd6q/eCZUVf1S3bX7DowvGsh9JmtjDkxa/Kw0coiRMTCOyathy0R9v5cRADC+Ll4KJNNQSFPrmoELL7/FDzPwY2PYzBxLu6H2424GLmS4Mjl5k88jyqI/LYupz3Gx/Ncf8f51Qs/pTQCVPWTAVnmPMvcIRX8B3L62zdpNs2pyJd7buBf8bZMpBsCuMCny/JLn9DR7aY+sgS3Q/JzVEG/k08wuC6aOjAN9TApG6dZiEqop2TeEoqbGC600YlL6ZKZNAknPDFPpSXj3FH0ofpkNYW/wYEC7Z7o0tl6QFLLOnWZBRK6h8xSGPLt8Y0x0H6S29wNaYakVHXT1r8H8D6Vw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(23010399003)(18002099003)(22082099003)(10067099003)(56012099006)(261102124527099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022075727099003)(261026121527099003)(261102130727099003)(261009223027099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?2zIaOJxJZFr0cvQOVkD74NIamaPWmGdPgtolGASCYDWie5NAd5A9ltGH6y4X?=
+ =?us-ascii?Q?GOlrlzE6S5oHcahlx/V0tIoUZ5TJw7mVk2wQ8cA3mNP4tmf72bsFFFx8zAJJ?=
+ =?us-ascii?Q?cwLJAi6IlroOVqgIjORaOh6PyZ6w+YwNWQsX517wG0a7anmumyyL5/CSf7dr?=
+ =?us-ascii?Q?kSyT9X1zizrZW2ZKF7rCpox4rTEq24RuiwhhjhZv3kRfF/1gaD+1qTAY7b2p?=
+ =?us-ascii?Q?rQQU9oqDigbv0Z8pxS2BoP03VIZ5kWsjht1zmM8+8AwyNcMljHXQATCJ0RAx?=
+ =?us-ascii?Q?2UhQuzMpLReDF2bgi8uvp601mnrARVxEVl920XoK934TZ9+5y7cKQ/Z5ZYu9?=
+ =?us-ascii?Q?RGh93l0URvsjtPNc8c8R/RV3Xuwro6PHscepwHUl3tna+ukNOdHh9AJH6X/z?=
+ =?us-ascii?Q?AU2uts3IMlxWCxJ0t1ttBO0h84v9rzVY/cVACO9t/5Oy1Aa/FRlXQESWlCIz?=
+ =?us-ascii?Q?/b/A8488DG4w7da9/58GTMcZ01WvnIm/VFlWfDKC/vZkJRsguVE/Yrz4j7/H?=
+ =?us-ascii?Q?yUmlPUAVdDW2AGYT6HnJjQkSj4FE5S7MIS174x1AwF+L8AcXoER/TKYJbWQ0?=
+ =?us-ascii?Q?ZPr4yG5Oud4ocgEWddsIMGO2llld/5MFkcGjZN+tHeWatIoSy7wYXr4EiInC?=
+ =?us-ascii?Q?GONV5CEpFUm/Raj51i3uUMxqeOeG2uIsK2EZSuyUQh+u40y6pNfLI+PxlX/G?=
+ =?us-ascii?Q?ryl+8A0Gx2cdHeXQQ/FE5Qea1W+3ZUqaqbq5gvqb8dSKiv5ZTzK8kDDE//EC?=
+ =?us-ascii?Q?RChFllhxQ74T3FyHXsGLZa/hVybc8ezwoP2SKrSXpSVhl9LOO7Fyk3TeyBz9?=
+ =?us-ascii?Q?Itjf9D/a4Kxgnr7FZmrxkAvXjP6inUMdaBWSomCQoDn5ZZA+4ksdIfbJWJI0?=
+ =?us-ascii?Q?R/rW+y8wj9X2IF0MEWiZXMZ0c7WaKnggTM1dLM55CKtF8eJrG/IS1r0iXC5D?=
+ =?us-ascii?Q?Ncd2cnFYgXS9ikd/1ZuUb1ET8f+/auO5nEWwAwiEztp1MTdrZQ9Mk5d8xSzC?=
+ =?us-ascii?Q?/TOaNGhV93SZ3TD7UyABS29GPU4UbT8TFFPHti2dR8SYw+lGS3jq3OvyfKAV?=
+ =?us-ascii?Q?w189OQc58H0sFp3Qt6zUfIJWQIa9uMbdt0WbVxne/KvLd+iOb/CFVdatTasT?=
+ =?us-ascii?Q?LB3KPHizjoZxy6TGL/3J5/55i8XlgkNBpZaE2MXN7O2iNAqx6pRkQOvGVDLb?=
+ =?us-ascii?Q?VzI41WtfRRia8TvtVk2nc9XAHyCARSEINIT5DtdBkSkfQG9AiAMZhkbeJEax?=
+ =?us-ascii?Q?VMpzR3VOyothPK/CmiBLh5zNP0CUtoTmrlIdakSQAujXU2rosECcxT+ZigDa?=
+ =?us-ascii?Q?Z0Bt3NWx+fvFWE400/xHXoeOw6HalbDIZpATjhJ/j3LRNFG+SWhuIBPoK8XX?=
+ =?us-ascii?Q?i1GycRSkREgwcjuyVlAZbniV7exV0DM3mO3ejAbuTj/KpT0DntCW0smnlWY3?=
+ =?us-ascii?Q?owoPctgM9tJM1see6kYXqzh+oxoWZmuxnoscP5awR4tMuQMS1cNLskwUbcc0?=
+ =?us-ascii?Q?BstZNwc01UgN7PnCw2fzMn0Gk/2Ysl5dqEgppGALlQ9pyRWbF3daebzWo2T7?=
+ =?us-ascii?Q?jiCy7B+yyXoLXeyZE1xzTVM2dqEfPIDh7Ix0gRT17h6EI0uHbsMM/oY9dS+N?=
+ =?us-ascii?Q?ZCP2ep9o+CscdOpHU32xfyqGuBgzSVlEV+eIp5xwc/jdRiOOsYwaonOrEyCI?=
+ =?us-ascii?Q?nJAvpck+vuNqTB2b01zvJF6bEzy77nSGl2aEI4eDhGfnDT+aNyIGszMOkrCM?=
+ =?us-ascii?Q?gCDDtyavMQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: l2YWkHLEIxSFJzWnJ+AUYzH0p/ZtdpGyW+PrRbAXonBM5nYG8gwLLjSR+OnDsu9MRgJYagUVw2L36LZ40dRvAnAnCYu5nAHkuSnkEyWXRjVrL3mCzj3e7wybJQid6m3yZC2qRq3hyYaeyvs+yKyDPEyrSXVP7nRkt1LAvMnrRrVvWWfg/eFxb7as80QHqQDbGwrkn0/K+8gFKkP2DraExxwtENS85PJgC55JYeYlkOQxKP8KC13nwHABSxPrS9ZZ7JLSyDbtshwjL/Gd10oSM5vEYaiJDKOpiSKnXg4s0bkAtHc2y3fi73VfTiSVQ1Pce2Ev5DTlXnAwf1XB45b/jg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: e53aa38b-bcce-4ef2-dc8a-08df523372f4
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:21:43.6646
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3Me7lyMccyYcg53kX7u8K9NyiYgyh0gOqz+0Iz4gIepQGIgnJni2b6RD6f7oOyFEopcnJ32OXCQxag+1ltM4uA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR11MB8345
+X-OriginatorOrg: intel.com
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] KVM: arm64: vgic: O(N * V) culling_list scan in
-  vgic_prune_ap_list()
-- [High] KVM: arm64: vgic: unbounded retry livelock in
-  vgic_prune_ap_list()
-- [Medium] KVM: arm64: vgic: unconditional bitmap scans per exit in
-  vgic_prune_ap_list()
-- [Medium] KVM: arm64: vgic: O(N) kvm_get_vcpu_by_id() lookup in
-  vgic_prune_ap_list()
-- [Low] KVM: arm64: vgic: missing Fixes trailer for vgic_prune_ap_list()
-  DoS fix
---
+KVM will need to know the TDX module's quoting capabilities so it can
+expose the feature to userspace and manage the Quote requests.
 
-commit b2eeef66270a88825d1c1ca4b6594220f852f430
-Author: Marc Zyngier <maz@kernel.org>
+To support concurrent requests, tell KVM how many quoting sessions and
+threads the TDX module supports. A "session" saves the state of a Quote
+request inside the TDX module, and a "thread" runs a request on a
+logical CPU. Also, tell KVM how big a Quote can be.
 
-> KVM: arm64: vgic: Linearise AP list pruning process
->
-> The algorithm used to prune IRQs sitting in the AP list has a quadratic
-> complexity, as any concurrent change in the list results in a restart of
-> the processing. The locking is also rather complicated, as we have to
-> take the locks for both source and target vcpus, plus the per-irq lock.
->
-> While this has served us well so far, people are finding new and amusing
-> ways to abuse the locking and perform a DoS on the host. Not fun.
->
-> Instead, switch to a linear approach where potentially moved IRQs are
-> taken off the AP list and then dispatched onto their new targets. This
-> simplifies the locking (only one vcpu lock at any given time), and only
-> the interrupts that have been changed during that process are evaluated
-> again. This allows the pruning process to converge much quicker.
->
-> Signed-off-by: Marc Zyngier <maz@kernel.org>
-> Reviewed-by: Oliver Upton <oupton@kernel.org>
-> Cc: stable@vger.kernel.org
+Signed-off-by: Peter Fang <peter.fang@intel.com>
+---
+v3:
+ - Redesign the interface. Use the add-on feature bit instead of the
+   original static Quote buffer check, and also read the quoting
+   metadata fields.
+ - Drop Tony's Reviewed-by, as the code changed substantially.
+---
+ arch/x86/include/asm/tdx.h                  |  3 +++
+ arch/x86/include/asm/tdx_global_metadata.h  |  5 ++++
+ arch/x86/virt/vmx/tdx/tdx.c                 | 27 ++++++++++++++++++++-
+ arch/x86/virt/vmx/tdx/tdx_global_metadata.c | 26 ++++++++++++++++++++
+ 4 files changed, 60 insertions(+), 1 deletion(-)
 
-[Severity: Low]
-This fixes a host DoS in vgic_prune_ap_list() and is tagged for stable.
-Should this include:
+diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
+index 22946d910a6f2..d5997475e51b5 100644
+--- a/arch/x86/include/asm/tdx.h
++++ b/arch/x86/include/asm/tdx.h
+@@ -38,6 +38,7 @@
+ #define TDX_FEATURES0_NO_RBP_MOD	BIT_ULL(18)
+ #define TDX_FEATURES0_DYNAMIC_PAMT	BIT_ULL(36)
+ #define TDX_FEATURES0_EXT		BIT_ULL(39)
++#define TDX_FEATURES0_QUOTE		BIT_ULL(50)
+ 
+ #ifndef __ASSEMBLER__
+ 
+@@ -202,6 +203,8 @@ u64 tdh_mem_page_remove(struct tdx_td *td, u64 gpa, enum pg_level level, u64 *ex
+ u64 tdh_phymem_cache_wb(bool resume);
+ u64 tdh_phymem_page_wbinvd_tdr(struct tdx_td *td);
+ u64 tdh_phymem_page_wbinvd_hkid(u64 hkid, kvm_pfn_t pfn);
++bool tdx_quoting_enabled(u32 *max_quote_size, u16 *num_sessions,
++			 u16 *num_threads);
+ int tdx_quote_generate(struct tdx_td *td, u16 session_id,
+ 		       struct page *report_page, u64 report_size,
+ 		       struct page **quote_pages, u64 quote_buf_size,
+diff --git a/arch/x86/include/asm/tdx_global_metadata.h b/arch/x86/include/asm/tdx_global_metadata.h
+index f18e63b671c29..08b4364567b2e 100644
+--- a/arch/x86/include/asm/tdx_global_metadata.h
++++ b/arch/x86/include/asm/tdx_global_metadata.h
+@@ -59,4 +59,9 @@ struct tdx_sys_info {
+ 	struct tdx_sys_info_td_conf td_conf;
+ };
+ 
++struct tdx_sys_info_quote {
++	u32 max_quote_size;
++	u16 num_sessions;
++	u16 num_threads;
++};
+ #endif
+diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
+index 39f280190b73d..c958fdac3c2a6 100644
+--- a/arch/x86/virt/vmx/tdx/tdx.c
++++ b/arch/x86/virt/vmx/tdx/tdx.c
+@@ -1036,7 +1036,7 @@ static __init int construct_tdmrs(struct list_head *tmb_list,
+ /* List kernel-supported add-on features0 bits here */
+ #define TDX_KERNEL_SUPPORTED_ADDON_FEATURES0	(0)
+ 
+-static __init u64 get_tdx_usable_addon_features0(void)
++static u64 get_tdx_usable_addon_features0(void)
+ {
+ 	/*
+ 	 * The kernel doesn't yet support TDX module extensions with DPAMT.
+@@ -2529,6 +2529,31 @@ void tdx_free_control_page(struct page *page)
+ }
+ EXPORT_SYMBOL_FOR_KVM(tdx_free_control_page);
+ 
++/*
++ * Read the TDX module's quoting capabilities.
++ */
++bool tdx_quoting_enabled(u32 *max_quote_size, u16 *num_sessions,
++			 u16 *num_threads)
++{
++	struct tdx_sys_info_quote sysinfo_quote;
++	int ret;
++
++	/* All usable add-on features are enabled at TDX init. */
++	if (!(get_tdx_usable_addon_features0() & TDX_FEATURES0_QUOTE))
++		return false;
++
++	ret = get_tdx_sys_info_quote(&sysinfo_quote);
++	if (ret)
++		return false;
++
++	*max_quote_size = sysinfo_quote.max_quote_size;
++	*num_sessions = sysinfo_quote.num_sessions;
++	*num_threads = sysinfo_quote.num_threads;
++
++	return true;
++}
++EXPORT_SYMBOL_FOR_KVM(tdx_quoting_enabled);
++
+ static u64 tdx_quote_get(struct tdx_td *td, u16 session_id,
+ 			 struct page *report_page, u64 report_size,
+ 			 u64 *quote_hpa_list, u64 quote_buf_size,
+diff --git a/arch/x86/virt/vmx/tdx/tdx_global_metadata.c b/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
+index 9ab4d021017f9..1acac59a50345 100644
+--- a/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
++++ b/arch/x86/virt/vmx/tdx/tdx_global_metadata.c
+@@ -139,6 +139,32 @@ static __init int get_tdx_sys_info_ext(struct tdx_sys_info_ext *sysinfo_ext)
+ 	return 0;
+ }
+ 
++static int get_tdx_sys_info_quote(struct tdx_sys_info_quote *sysinfo_quote)
++{
++	int ret;
++	u64 val;
++
++	ret = read_sys_metadata_field(0x2300000200000002, &val);
++	if (ret)
++		return ret;
++
++	sysinfo_quote->max_quote_size = val;
++
++	ret = read_sys_metadata_field(0x2300000100000005, &val);
++	if (ret)
++		return ret;
++
++	sysinfo_quote->num_sessions = val;
++
++	ret = read_sys_metadata_field(0x2300000100000006, &val);
++	if (ret)
++		return ret;
++
++	sysinfo_quote->num_threads = val;
++
++	return 0;
++}
++
+ static __init int get_tdx_sys_info(struct tdx_sys_info *sysinfo)
+ {
+ 	int ret = 0;
+-- 
+2.53.0
 
-  Fixes: 0919e84c0fc1 ("KVM: arm/arm64: vgic-new: Add IRQ sync/flush framew=
-ork")
-
-> diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
-> index bea848c93a990..a7e3e1a8a64f1 100644
-> --- a/arch/arm64/kvm/vgic/vgic.c
-> +++ b/arch/arm64/kvm/vgic/vgic.c
-
-[ ... ]
-
-> @@ -765,109 +788,83 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsi=
-gned int intid, void *owner)
->  static void vgic_prune_ap_list(struct kvm_vcpu *vcpu)
->  {
->  	struct vgic_cpu *vgic_cpu =3D &vcpu->arch.vgic_cpu;
-> +	DECLARE_BITMAP(pend_map, VGIC_V3_MAX_CPUS) =3D {};
-> +	DECLARE_BITMAP(kick_map, VGIC_V3_MAX_CPUS) =3D {};
-
-[Severity: Medium]
-Does this add unnecessary work to every VM exit when no IRQs migrate?
-
-kvm_vgic_sync_hwstate() calls vgic_prune_ap_list() on every non-nested
-GICv2/GICv3 VM exit with IRQs disabled.  Zeroing both 512-bit bitmaps on
-the stack and unconditionally running bitmap_empty() and both
-for_each_set_bit() loops executes 128 bytes of stack zeroing and three
-out-of-line 512-bit scans on every exit even when culling_list is empty.
-
-Guarding the bitmap initialization and dispatch/kick loops with
-!list_empty(&culling_list) would keep this off the common exit path.
-
-[ ... ]
-
-> +	for_each_set_bit(i, pend_map, VGIC_V3_MAX_CPUS) {
-> +		struct kvm_vcpu *target =3D kvm_get_vcpu_by_id(vcpu->kvm, i);
-
-[Severity: Medium]
-Can kvm_get_vcpu_by_id() fall back to a linear O(N) xarray walk here (and
-again in the kick_map loop) with IRQs disabled when userspace creates vCPUs
-with sparse or out-of-order vcpu_ids?
-
-Since pend_map and kick_map are local to vgic_prune_ap_list(), indexing
-them by dense vcpu->vcpu_idx would allow O(1) kvm_get_vcpu() lookups and
-bounding the bitmap scans by atomic_read(&vcpu->kvm->online_vcpus) instead
-of VGIC_V3_MAX_CPUS.
-
-[ ... ]
-
-> +		guard(raw_spinlock)(&target->arch.vgic_cpu.ap_list_lock);
-> =20
-> -		raw_spin_lock(&irq->irq_lock);
-> -		raw_spin_unlock(&vcpuB->arch.vgic_cpu.ap_list_lock);
-> -		raw_spin_unlock(&vcpuA->arch.vgic_cpu.ap_list_lock);
-> +		list_for_each_entry_safe(irq, tmp, &culling_list, ap_list) {
-> +			guard(raw_spinlock)(&irq->irq_lock);
-
-[Severity: High]
-Can scanning the entire remaining culling_list for each set bit in pend_map
-still perform O(N * V) work with hard IRQs disabled and stall remote vCPUs
-on ap_list_lock?
-
-An unprivileged guest with vITS can queue up to 57,344 pending LPIs
-(INTERRUPT_ID_BITS_ITS is 16) on one vCPU, then retarget one IRQ to each of
-vCPUs 0..V-2 and the rest to vCPU V-1 (up to 512 vCPUs).  Nearly all N IRQs
-stay on culling_list across every lower-ID iteration, causing ~29M raw
-spinlock acquisitions with hard IRQs disabled and risking host hard lockups
-or RCU stalls while holding each target's ap_list_lock across unrelated
-IRQs.
-
-Even with M evenly distributed migrating IRQs, this regresses baseline's
-O(M) migration cost to O(M * V).  In addition, the outer loop has no early
-list_empty(&culling_list) break, so if earlier iterations cull the
-remaining IRQs it still looks up and locks ap_list_lock for every remaining
-stale bit in pend_map.
-
-[ ... ]
-
-> +			/* Catch a potential affinity change */
-> +			if (irq_target !=3D target) {
-> +				__set_bit(irq_target->vcpu_id, pend_map);
-> +				continue;
-> +			}
-
-[ ... ]
-
-> +		__clear_bit(i, pend_map);
->  	}
-> =20
-> +	/* Leftovers? Same player shoot again! */
-> +	if (unlikely(!list_empty(&culling_list)))
-> +		goto retry;
-
-[Severity: High]
-Can a multi-vCPU guest livelock the host CPU here indefinitely with hard
-IRQs disabled?
-
-Because irq->irq_lock is dropped between target passes and
-vgic_mmio_write_irouter() only takes irq->irq_lock to update
-irq->target_vcpu, another vCPU can keep flipping an IRQ's target ahead of
-the current pass:
-
-CPU0                              CPU1
-kvm_vgic_sync_hwstate()
-  vgic_prune_ap_list()
-    target =3D vcpu0 (pend_map: 0)
-                                  vgic_mmio_write_irouter()
-                                    lock(&irq->irq_lock)
-                                    irq->target_vcpu =3D vcpu1
-                                    unlock(&irq->irq_lock)
-    lock(&irq->irq_lock)
-    irq_target !=3D vcpu0
-      __set_bit(1, pend_map)
-    unlock(&irq->irq_lock)
-    __clear_bit(0, pend_map)
-    target =3D vcpu1 (pend_map: 1)
-                                  vgic_mmio_write_irouter()
-                                    lock(&irq->irq_lock)
-                                    irq->target_vcpu =3D vcpu0
-                                    unlock(&irq->irq_lock)
-    lock(&irq->irq_lock)
-    irq_target !=3D vcpu1
-      __set_bit(0, pend_map)
-    unlock(&irq->irq_lock)
-    __clear_bit(1, pend_map)
-  goto retry;                     <-- livelocks with IRQs disabled
-
-Since kvm_arch_vcpu_ioctl_run() calls kvm_vgic_sync_hwstate() with hard
-IRQs disabled and vcpu->mode still IN_GUEST_MODE, this blocks host
-interrupts and cross-CPU IPIs (such as kvm_flush_remote_tlbs()) and can
-trigger hard lockups or RCU stalls.  Bounding the retries and falling back
-(for example, returning stubborn IRQs to the source vCPU's ap_list) would
-prevent the livelock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204175740.2153=
-746-1-pbonzini@redhat.com?part=3D4
