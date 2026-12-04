@@ -1,122 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373337;
-	b=AyI0tecSPFaWeYbeuVBu5dBXAj8/cAoOVkPlZByFP7dEvlbUntZREOf2gA9WAdyWjLoH
-	 yJPtJdt0NERvEE/xQ2dYL3PWf7XvdWrEzsEcCqr/K2G0Sr6ZjHYs9i+sMJurpvWJ/DxlR
-	 e9Ju6TTut3c+OXw3kl65p5JWZNLUa21xeMKfYPaRmyZ2i8eelTWJaPqbUhz/cTZseAPwc
-	 A4OWsmMzBTbnSsd5lxS3mY5KeMTo7S7mQV3km+LuihL2BBWFZJfQHTD7baDhbv2Dj7vmf
-	 pMfzvwbdEA2Zhd5ChC7n1L/QM6zDDf06oQYgRgix87fRkkPGxlMKfJG97znSEg6YPVQ==
+	t=1796374097;
+	b=Sj4UXR0st5Ah3+UbseRZHB/IHyEIdwuX73TfMAwYdMBS3fKeXk/XiLe3yjoEpAkMZO/E
+	 CMLfCab2Uk2KFk/j9s8VtXz3GysZB6flLon8lVLA2dMfMLjHa/5qjSMeIn/ALVHaM8cfw
+	 m529AGA9eEMUzIc95SGbyTT0OpAZK9pu0wY9uVYcUdyGTmXAwfPwiyp1UYj7aI4lgbLaG
+	 IeDuuM6j35/A3j3Ui9A7blKa8EWsN9HiSesRTuDbsORfdKOxAdJA7fZ/mEHSw+//Mr20H
+	 Yo/nRijLn79on/HXPA569l5VJxY1SZXfuh2GLj7KyO9EQ9uqTJg/d+dH0zZ5h9X1MuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374097;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=thcBWwRRTIKagPwJRD+ckK7HTj44hTrhHEkxFx6BRew=;
-	b=tH7SzIEDLZJCYE5sun0csyTlw9GPVUb7klXR/t/5+nPNtkUtd8nsJdQFWzQ9QUwXmHj5
-	 n9pSJnA0jqPg0U0kQquxAd38KUFUBM9KLt+Xx8oPykUrXaGUDnVLl5rlvrP75CYgznF9l
-	 t6JM6foohtYTBFUKIIulXM0V2y5mgkhGgXtT6REdIJcQPHvwg+iZllLeUGpsz5vx1Zf8t
-	 P9NZho3NqFcLX08g65sYQzuHH1AE6DKEBU4VMETg9NQWZqDnT3AVGJWmBN8uEyH+TBAGy
-	 J3cKkaKWjDNea6T/Cymt8aQr6AOy14atH90d7CdOoVG9cGMewxMiKQrB1dcIqPoKU4g==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=KHQKVs8Dmd6T9olc3xYyL8pxqerAAqj+0VSRLpfJqR0=;
+	b=ehrWa/jc4hXPacEQjt5Zt7bNnsCzCoO7SxnaOXy0mWmAMA1wXBpvSh6asO8zqFaB5t+V
+	 81BqMD0VIbAciPYZ67unpIKuugUKumUkvgg6wGCcbcKrUuuCeHbjep9FOvlNA8gnDC6L7
+	 TTtW/k3xo71aoFVCXiDOgbhg2BzFKA1I896IuhD5WsbVlcGUj6hPPtkofFA0Udr38B1R3
+	 Kq1qViy3Irk3KZTbfVDwAQBGow9Ed6khKFnv3OvLgWQx6+CuCzzBDeoh5epNkimKxlQNs
+	 D2U9px4rhdG7iU+B/EHkVZacJ+7w27DMSQBpV/8L5bDkP2coVotepFCCxKRLmBlnXoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rQwv14u6;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=BBYCZKXH;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED8FB606A322
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 08:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED8FB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB4D606A687
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 08:48:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AB4D606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rQwv14u6
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so382122f8f.3
-        for <kvm@vger.kernel.org>; Fri, 04 Dec 2026 00:35:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=BBYCZKXH
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492f0a1b685so595252f8f.0
+        for <kvm@vger.kernel.org>; Fri, 04 Dec 2026 00:48:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796373335; x=1796978135; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=thcBWwRRTIKagPwJRD+ckK7HTj44hTrhHEkxFx6BRew=;
-        b=rQwv14u6RjyJBomI4FH3qLIF6GCHgBbZY08Y/ppYfPaMOAojSNFduEIQd+ZPWFTwSW
-         qtJpsrnWvcSMWOX6QUFS79kZ3ud5bmew9NMIjtInjhBfLD1/37yncHKoeIUqSe96/oFO
-         BIL363XodZ2Q8xB4j0iygoEFahITtKrvs4a0KrvXYo7/Yx66gXPKCZrP+AcLYbU0jArk
-         eA6mdgxBOum4rKfjgCsDtOHxDpLaColcf37zWI7Uowry7xqLXdCJGYjzTnIjY03GAC47
-         MXPwSesslmOAN/zWUxcaojjzehPsu8NuFVZaWEKowGQ8mK8s+LLpJf0WDQ0MoeM9PglN
-         9Rqg==
+        d=pereq.eu; s=google; t=1796374095; x=1796978895; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KHQKVs8Dmd6T9olc3xYyL8pxqerAAqj+0VSRLpfJqR0=;
+        b=BBYCZKXHGuQSmV7N5cY7UJmWoeoV0MI7K9Cd0juweEbFOwiA1nF9QDmr8GWoyqlaj1
+         stR1FAVSYKc6dzv0xFFHCme4Z36OGFME1PXjbhiBWQ1SqvDHVxWN+lAWi9/PpyyVXroD
+         1t8KIsh/5ZbCQSeejv9mWljLV/eDgOh13RfsadeRyo4pV1fUOVCPvCFEAZCm+984x6cN
+         pyaE74fqvDIkIDuabBmd7fCqnFvKVE5b8JQbVTfUHwqr0McLbMwcdwAuRGlDOhpzCeQo
+         gYklJ2/c0nnNvYEiXg6DDMIlirHULFxmDEK4ePNJRRwPdlkKrSpW8sQtloHDaW4meeqs
+         MNDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373335; x=1796978135;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=thcBWwRRTIKagPwJRD+ckK7HTj44hTrhHEkxFx6BRew=;
-        b=L4Ujodig+trwX4aEiUq5xRZUm8J3VjJZ7/qNEjogoIoTrhheJPy/aD8jSefeczLQB0
-         1iFWmTtUK0+jjOrUdiS6JpoHyHr4mYLxiUpiwll8X9iHqsm8A+tOQcoHOY6Nao33ByR4
-         LVQX8eQ+BbDpAg0pL/AW4mCUHgMQQ/px7129oISOH1BVyFErzIlv6fO0o7+4UgBV2Zrb
-         oZ7+6XvcJmLpY9s2bYcAXA70BX5O4h8O2PXvmMYfzGHs46qkeLIOFdBtDl+fWplGIZOU
-         Uq4bXQUmvaAH/9i/jl40DHy2YRX48wyksRrA/tpYTWuQfQnr/EeyvqD8KeNf9FSj7zMf
-         wI+Q==
-X-Forwarded-Encrypted: i=1; AL+hErF4BI3GfXYWxk6s9gEyNi9AQxIjDQI1xEDfKraQmwAokEAzaX0XpQWZT5iScs4CatT0FrU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8vExQyU7ob1BKQzzMloM3CVQUXeffppaQw5nGG8shbCqeAYoWF
-	G4LPFe2XGbJjd1q3RRhrfOxiqzkKiyPy5fmH+fOXasrKSvMlDtbHnhDV
-X-Gm-Gg: AZFdTZfg7r/X4KlEYPiIK9GgkY+Eim2Fk/6TJUdrG281TlKvJb6KcHU74B+HfytOl9z
-	UszuPVONg6yKu+zVUHvxYe49aQVdCbdvwhisLOAyhQElGElMVdlLBrxos8fcWUD5ulpe2bcjmUa
-	tFEGsyDInJrVsLNYum1x0wPdyVg9Z5HEHt5QC8C/GoBm56/g0b3+FbU0gUFQsnoKv011Z+GKExM
-	tx/Y8vgJ5qQ8HSKP6PBzwQApsc90Ek5Xoxy6Zee8Ysoh1nn9ZtzRuyyCmsq39yPy1lJ8XmpJuVX
-	jSHF2ViIj1FNd3u8Tzw19NYQqolSesZhYjjFIEOcxTfPferYQYYLsDPVoVHLjQAy5bCIhLUbmB9
-	qtd3sw1+zkgZUm66IpBtcIjdRdQu3NlbD4qONkFvol+LLXtdG2Fx93U+wcjdoH1YF3pY+DuJ7J9
-	oolpvgsDz50BxPc0xrish7urVH6cOFYzDrwEfn1LcjG7/A3oSMAazBTgbmKJ5CT/f24BqVff5K+
-	OxmlVtbi9z6vFbMcJWr7oHzYSgnfh0ds7YlUW2r5zfSjB8IIVzWeuEKkUzw+kin4LPwL8RU8Agh
-	TPr4Omgrjzo4NTAPvmwIy6sns8UYkyrw
-X-Received: by 2002:a05:6000:2313:b0:4a7:ed95:7c9f with SMTP id ffacd0b85a97d-4d1e909a62bmr2115554f8f.22.1796373335067;
-        Fri, 04 Dec 2026 00:35:35 -0800 (PST)
-Received: from [10.245.244.227] ([134.191.227.48])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb80sm3889971f8f.36.2026.12.04.00.35.31
+        d=1e100.net; s=20260707; t=1796374095; x=1796978895;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=KHQKVs8Dmd6T9olc3xYyL8pxqerAAqj+0VSRLpfJqR0=;
+        b=BppVOh9nOv3fyfnjj+NutUyk48gXDMGyFZqhDq0s1spVCkLoaWEkWi0YtEK8LkX6Mb
+         lBr8XN2/NMIiujGfUNsaI4yPC7DUUjI/v0cOm84zhjpTtskr6aqTrQwgkMh4WEn3Bt2f
+         9gI8Kr5No5TKI4BEYdCAEV3VgkPMEsnusoyhjoiK1oZ2uMBWSMCF+FPTFEf4pY+BemU2
+         Q28ZuQ9e9wUMy4JkKKzvpEgafWZP27DbuqWXOW5R3P9Wq5Nxflv4ECHupYgq+/tgHRfo
+         HL4pwI31v2BlZj+9W3PmptcS37iJRTkf4YJNjWOVk1e82ylpgYAKeQNM7QxDjqVLUfFQ
+         09Zg==
+X-Forwarded-Encrypted: i=1; AL+hErHhrDG2w57nxUpocuQXpV122L4hQdKe3ne6qZevJqP/Lif6Cw6MSb7YrKObHkMVZu9QcC0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4VJgrXmlKdMAByqilXY0BHwSAx8u+Nq4fy4pnLe37oPGbQHtt
+	R4f6I52w86h5TYh1YSyd1vrSBXkxLKrEt2ueYnyCFimDZVEuCXO6I001imaPTmrXtJg=
+X-Gm-Gg: AZFdTZde0GLry6E7XRbqSb/NpGmD/ilYbo69WLwhaT0oihNDIb+WNbwj+WGCjxa3Id1
+	J47W28F+uiY+zUpgemqtQpS17JYZXubZFCK8Lkn+jzckATGJXjmCzcWFArhXm+mo/xCI9B5hrbf
+	4Lfe4lElIl7dhL+Nh6GWRaHoVC+jKSeBEmO4voTqCplbbu8RieJFDjxmwulLjjjEFB4OyDpFnAw
+	K7STjO2HHz+sIWKU2B4K0uSGPVLaajgZAhJmkIdDEDN+Ux5EexoBFS50Ia+90WOMD65ipMt0U90
+	4xOLbOJHXfOoi+zJS/+HNCldsvWnL33UFUFsYOMHtwwnCxWGQyiESwkNdr88HDjxcPum0FGNc7G
+	UUCyIUfAkA22EEcg5VoHkS8hA332LSL33XdKK0ZxwV5yhKTNhEZgPquZYpzPa7U6YhQ1pD9VHG6
+	X6CVTDfJqplDKH/xghp0jWw0qRMxaJTIvyqMJw9AKqvcKk5or3fUrEd8iYoEYi746GrAR5r6mP4
+	XtnLzIaH/8DfGgelKiWlrIjrAI5LmjTuvXR3cn0aAlHUgp9v6d3FN8a8VL7hNTIXZGeZCvhsGMg
+	pstAdPGrQRg9eoVmVs0=
+X-Received: by 2002:a05:6000:387:b0:48f:d7cd:a5af with SMTP id ffacd0b85a97d-4d1dcb0ce87mr2644412f8f.0.1796374094905;
+        Fri, 04 Dec 2026 00:48:14 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d168a63852sm4003744f8f.0.2026.12.04.00.48.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:35:34 -0800 (PST)
-Message-ID: <624484155e54df363cf6e537a060fa860edbc231.camel@gmail.com>
-Subject: Re: Negotiation Model
-From: Artem Bityutskiy <dedekind1@gmail.com>
-To: "Serge Hallyn (AMD)" <sergeh@kernel.org>
-Cc: Mathias Brossard <Mathias.Brossard@arm.com>, Peter Xu
- <peterx@redhat.com>,  Tony Lindgren <tony.lindgren@linux.intel.com>, Kishen
- Maloor <kishen.maloor@intel.com>, "Serge E. Hallyn"	 <serge@hallyn.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson	
- <seanjc@google.com>, Fabiano Rosas <farosas@suse.de>, Jon Grimm	
- <Jon.Grimm@amd.com>, Pankaj Gupta <pankaj.gupta@amd.com>, Tom Lendacky	
- <thomas.lendacky@amd.com>, Marc Zyngier <maz@kernel.org>, Oliver Upton	
- <oliver.upton@linux.dev>, Steven Price <Steven.Price@arm.com>, Anup Patel	
- <anup@brainfault.org>, Samuel Ortiz <sameo@rivosinc.com>, Jakub
- =?UTF-8?Q?R=C5=AF=C5=BEi=C4=8Dka?=	 <jakub.ruzicka@matfyz.cz>,
- =?ISO-8859-1?Q?J=F6rg_R=F6del?= <joro@8bytes.org>,  Vishal Annapurve
- <vannapurve@google.com>, Elena Reshetova <elena.reshetova@intel.com>, Kai
- Huang <kai.huang@intel.com>,  Mika Westerberg
- <mika.westerberg@linux.intel.com>, Peter Fang <peter.fang@intel.com>, Rick
- Edgecombe	 <rick.p.edgecombe@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
- Xu Yilun	 <yilun.xu@linux.intel.com>, "kvm@vger.kernel.org"
- <kvm@vger.kernel.org>,  "David.Kaplan@amd.com"	 <David.Kaplan@amd.com>,
- "tycho@kernel.org" <tycho@kernel.org>, "Adam, Mahmoud"	
- <Mahmoud.Adam@amd.com>, Daniil Egranov <Daniil.Egranov@arm.com>
-Date: Fri, 04 Dec 2026 10:35:30 +0200
-In-Reply-To: <axGe_H1hn8hzPAGW@shallyn-amd>
-References: <auyx8C67zCnbPpuL@hallyn.com>
-	 <c77156d1-5a47-4a93-a18b-392081fad3ff@intel.com>
-	 <avF6DcmdoGeWeRxg@tlindgre-MOBL1> <avJGEYIohYUN9l10@shallyn-amd>
-	 <avKolvbIuZj-aLD-@tlindgre-MOBL1>
-	 <av8F-DwJnTkSeYsz@zhexu-thinkpadt14gen5.rmtcaon.csb>
-	 <av8tLIFEpHgluthp@shallyn-amd>
-	 <av8xlXjzeRvz2Exu@zhexu-thinkpadt14gen5.rmtcaon.csb>
-	 <DU2PR08MB725581B0CF281FA12E2DFE0686792@DU2PR08MB7255.eurprd08.prod.outlook.com>
-	 <a51133c7f35e3b4a9f838678919f763b1fadee7e.camel@gmail.com>
-	 <axGe_H1hn8hzPAGW@shallyn-amd>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+        Fri, 04 Dec 2026 00:48:14 -0800 (PST)
+From: Dan Carpenter <dan@pereq.eu>
+Subject: [PATCH v4 0/9] KVM: arm64: Fix kvm_reset_vcpu() and SError
+ handling for nested virt
+Date: Fri, 04 Dec 2026 11:48:04 +0300
+Message-Id: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -126,91 +92,89 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22MQQqDMBQFryJ/3UCSStVepRRJ4rOmlCj5KoJ49
+ ybt1uU85s1OjOjBdC92ilg9+zEkKC8FucGEF4TvEpOW+qa0vIpuXOwHLTaHaU5yu5bC1nUDWfW
+ qUYrSc4ro/farPp5/5sW+4eacyoY1DGGjCW7I02k0KXQcX8vrhkSiAAAA
+X-Change-ID: 20261203-double_exception_v4-b889e07f1911
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Marcelo Tosatti <mtosatti@redhat.com>, 
+ Rusty Russell <rusty@rustcorp.com.au>, James Morse <james.morse@arm.com>, 
+ Eric Auger <eric.auger@redhat.com>, Sebastian Ott <sebott@redhat.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
+Cc: Karthik Bhargavan <karthik@pereq.eu>, 
+ =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
+ linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Dan Carpenter <dan@pereq.eu>, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-On Thu, 2026-12-03 at 10:55 -0600, Serge Hallyn (AMD) wrote:
-> On Wed, Dec 02, 2026 at 03:31:52PM +0200, Artem Bityutskiy wrote:
->=20
-> > - Direct negotiation: the platform security component (e.g. the TDX
-> >   module) negotiates with its peer itself. QEMU drives it with
-> >   KVM_MIGRATE_NEGOTIATE, relays opaque blobs between the source and
-> >   destination, and provides an attestation quote when asked.
-> >=20
-> > - Agent negotiation: negotiation agents on the source and destination
-> >   negotiate with each other, then install the migration keys into the
-> >   platform security component. QEMU of the migrated guest does not
-> >   take part and does not call KVM_MIGRATE_NEGOTIATE.
->=20
-> Oh.  FWIW I had assumed that for agent negotiation, qemu would still driv=
-e
-> the negotiation over its migration buffer using KVM_MIGRATE_NEGOTIATE
-> steps, and the hypervisor through the platform would communicate with
-> the agent.  Guess that's kind of silly.  But it was a simple way to
-> allow the qemu buffer to be used for it, so the MAs dont' have to
-> initiate their own connection.
+Our formal proof work at Pereq found a way to trigger a WARN() by
+injecting two SErrors.  That single patch evolved into 8 fixes and
+a self test.
 
-Hmm, actually there are 2 separate aspects here.
+Changes in v4:
+  Remove a pointless comment from patch 3.
+  Add Steffen's R-b tag to patches, 3 and 4.
+  Fix a Sashiko bug in the selftest.
 
-1. Do agents have their own network, or does their negotiation traffic
-   go via the QEMU handshake transport? I assumed the former, but
-   indeed the latter should be possible too.
+Changes in v3:
+  PATCH 1: KVM: arm64: nv: Use a vcpu request to reprogram the PMU
+  This is a new patch.  Sashiko found a sleeping in atomic bug.  Move
+  kvm_pmu_nested_transition() to a vCPU request to fix this as Oliver
+  Upton suggested.
 
-2. Whether agent negotiation is initiated via KVM_MIGRATE_NEGOTIATE.
-   If agents are separate VMs, the role of KVM would be just to relay
-   the "negotiate now" request from QEMU to the agent VM. Unless this
-   is absolutely required by the security model (which does not seem
-   to be the case), I'd say KVM does not need to be involved.
+  PATCH 3: KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1 when resetting a vcpu
+  Do this in kvm_reset_vcpu_core() which is the shared helper with s390
+  as Suzuki Poulose suggested.
 
+  PATCH 6: KVM: arm64: nv: Replace a pending SError when injecting a new one
+  Improve the commit message as Oliver requested
 
->=20
-> > # The negotiation phase model
-> >=20
-> > ## Direct negotiation
-> >=20
-> > QEMU calls KVM_MIGRATE_NEGOTIATE in a loop on both the source and the
-> > destination. Each call returns what QEMU should do next:
-> >=20
-> > - send this blob to the peer
-> > - provide an attestation quote
-> > - done.
->=20
-> And "cancel/reject" ?
+Changes in v2:
+  Added 7 new bug fixes and a selftest.
+- Link to v2: https://lore.kernel.org/all/20261125-double_exception-v2-0-224689d8a764@pereq.eu/
 
-Indeed.
+Included in v1:
+  [PATCH v2 7/8] KVM: arm64: nv: Re-inject a stored SError after the exit is handled
+- Link to v1: https://patch.msgid.link/20261123-double_exception-v1-1-cd82b59a232d@pereq.eu
 
-So first of all, the secure platform can reject migration for many
-reasons, like a failed migration policy check, or a bad attestation
-quote. I guess this is the reject: the ioctl (e.g.
-KVM_MIGRATE_NEGOTIATE) returns a generic error code + a platform
-specific status.
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+---
+Dan Carpenter (9):
+      KVM: arm64: nv: Use a vcpu request to reprogram the PMU
+      KVM: arm64: Drop an incomplete MMIO access when resetting a vcpu
+      KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1 when resetting a vcpu
+      KVM: arm64: Discard a pending SError when resetting a vcpu
+      KVM: arm64: nv: Discard nested SError in kvm_reset_vcpu()
+      KVM: arm64: nv: Replace a pending SError when injecting a new one
+      KVM: arm64: nv: Don't deliver a pending SError to the wrong guest
+      KVM: arm64: nv: Re-inject a stored SError after the exit is handled
+      KVM: arm64: selftests: Test that a vcpu reset clears the vcpu's state
 
-And second, QEMU/VMM may decide to cancel, and that's the
-KVM_MIGRATE_ABORT ioctl. I see it as a generic abort ioctl, which knows
-how to abort on this specific platform, and at the current stage of
-migration.
+ arch/arm64/include/asm/kvm_emulate.h           |   8 +
+ arch/arm64/include/asm/kvm_host.h              |   1 +
+ arch/arm64/kvm/arm.c                           |   4 +
+ arch/arm64/kvm/emulate-nested.c                |  18 ++-
+ arch/arm64/kvm/inject_fault.c                  |  10 ++
+ arch/arm64/kvm/nested.c                        |  16 +-
+ arch/arm64/kvm/reset.c                         |   5 +
+ tools/testing/selftests/kvm/Makefile.kvm       |   1 +
+ tools/testing/selftests/kvm/arm64/vcpu_reset.c | 211 +++++++++++++++++++++++++
+ 9 files changed, 262 insertions(+), 12 deletions(-)
+---
+base-commit: adcad7f4e6332cff3d6d7165f41584899f598534
+change-id: 20261203-double_exception_v4-b889e07f1911
 
-In the TDX case, an abort during the negotiation phase requires the
-TDH.MIG.SETUP.ABORT seamcall.
+Best regards,
+--  
+Dan Carpenter <dan@pereq.eu>
 
-But a late abort, after the source generated the start token, requires
-an abort token from the destination. AMD ARG seems to have the same
-concept.
-
-I assume the same KVM_MIGRATE_ABORT ioctl can work for all situations.
-It can return a "deliver me the abort token" exit code on the source,
-and it can be used to request the abort token on the destination. I need
-to think it through more carefully, but this is the high-level vision.
-
-> > The QEMU<->agent API is not part of the KVM uAPI.
->=20
-> So, if every platform is going to have such an API, do we want to
-> have a separate conversation on qemu-devel about a platform agnostic
-> API for that?
-
-Yeah, it probably belongs to qemu-devel, not here. I did not really think
-about the agent negotiation scenario in detail, because we were not plannin=
-g
-to implement the MigTD support. But I am open to a discussion on this too.
-
-Thanks!
-
-Artem.
