@@ -1,58 +1,167 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380625;
-	b=pTtN4nqqzayUzHRWff65mVTg1HY9Mc7O6OCQ7LptvpML+TVYuZmFVF4KXw2jJbn4/Lwc
-	 FR5Hv7gnhsf7gpCQa6KvNghW/+X23ZT/k5E/bqUItDo8EODXNlszdoqSw1jh4rO37tFxt
-	 jHoDzDCbQtgpJXhNifjJMVNSGL151bgXcu4pbUPsiEEAsCAb9DwGjDYoW6rhuMFSP2Wge
-	 vcIMN8cPCqSJVK5oUsm7j5a8pEnJmQb+eh2U5mQ+5eASMgKPz/BaYQVk+DsfOki+lNJOl
-	 cSA+udxCh8gw47JYc/izWPVApDMRieqbVqeVDXXrF8uMI8utnDeRLa1dqwp8fEveCrw==
+	t=1796381272;
+	b=foNtS2YKAKLsU7J7NvHsQQFqP3Amvg9vztmbUz0Qx5T/FOlsFa8Oc3ff3Lb6yX1U/yNa
+	 oo35NjBny4Q/5sa+3ds94qxQx4T1Lti6wCb3GnEtzJ0uVCnGf62sQTfieJfzkKzyit2Kd
+	 7sYcrI6h72mdDHXfIdnjGDemxElhFRGMHfuCnQ/aj/4/oRDjmBoE+Lc6qyk9uBsibKSxZ
+	 I3X82SCjHBF5PyQAPCIQhlxQgQ4DB0WRs+B5tdPDZ4dXo03YPmYxbtx2f9v6BDxXLM3l7
+	 KodvFZipWtz4kxuKINE7KZ+YnUhvHJz1t7hmMd2gSpDH+Icu/eVwWB68T6ud7D+1CzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380625;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=i/5wZNMzuPxe85xTnon0P2+KZ+5Mia0rw55oHrRE8Qg=;
-	b=ZS6N4+m+eeGA7fPxkbeLRcTZdxvu99Jxq8ogHVnXAwZ2mqguAmtJ23rA0YJ+zRO76IeI
-	 hly2xy/PdYORmkJyV6apLeS6oekbTJCuEZix2uJ4GViWIW6X4/1Kq0zX9TA4VqpcuEQHx
-	 +t4bZZ9NSb9eUIRZd8AGJG5i/JQZiN+HEAVANxrBHUIm8h9CEpqVCFHUlyLuUUErXh2cD
-	 1titqNWs1ly3QvujoyS52p7EOpSlESNVwrEeLX+kzxXJx/cprc7w6k7ZA8LoglbGjE2lo
-	 +n51Xim5ce4TIrXWIJkzwNYPJdaYiZWmARHmqXKxXBOvxXuhjF6EbcNqRjKGQSa4Nqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381272;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+	b=DFg2iVb6ekGvHhA30Y6GY3lbUc8kXs6Yr7SA/FGT83lD5mrhl1DNdfLLGoQf/7IQJAJ1
+	 GXvJPuXgCuXabAwO/sFR4W2KXA/d+zkBejqLneHqp9ZH3QwII6bAM5FX8rZJez7/cw0j/
+	 ptOxb9untL7fnGyq0LqevW3B3ly7hurjP+Wa3an01vcbmXTx1Dd9pZl3Kh+iXvUNBA+Vd
+	 OOfsp6JCmmr2vXX1wel0wjGINGV6ka9DqKhsWBGJXsoZsNZvlDUW3W+vj11TCzOvIhWxx
+	 KVv5E6qOfKyTDnIyN7bYHIQvkwGXMCLYyMdem0M8OrBnPjns6sCTT4uAiYXwVAmz1GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=K6zRj1XZ;
-	arc=none smtp.remote-ip=113.46.200.224
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JGeWTBTf;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C823606A685;
-	Fri,  4 Dec 2026 10:37:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C823606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE4E606A684
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 10:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE4E606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=K6zRj1XZ
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=i/5wZNMzuPxe85xTnon0P2+KZ+5Mia0rw55oHrRE8Qg=;
-	b=K6zRj1XZHQ7ejtIMPco6MTGfRG8pmcrBjcshyXZTs8YGbzYWRljB0wkHtoj3Kp2VVIs74rqZ0
-	3TaPwRiCSr81z4L0sV1VG+6sW4ZVACu+qQtT6Q1xOMyh60NZrhMk+uc2Z9X5ezcumJKx526k2+U
-	z7JfXoC+5VUH4sNfPLpNn9w=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jgnwQ6Nnqz1cyPW;
-	Fri,  4 Dec 2026 18:36:22 +0800 (CST)
-Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
-	by mail.maildlp.com (Postfix) with ESMTPS id A20F140563;
-	Fri,  4 Dec 2026 18:36:52 +0800 (CST)
-Received: from [10.67.120.103] (10.67.120.103) by
- kwepemr100010.china.huawei.com (7.202.195.125) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Fri, 4 Dec 2026 18:36:51 +0800
-Message-ID: <0777b67f-d58d-4d23-9fd8-18785cab7c8b@huawei.com>
-Date: Fri, 4 Dec 2026 18:36:51 +0800
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JGeWTBTf
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so7448305e9.2
+        for <kvm@vger.kernel.org>; Fri, 04 Dec 2026 02:47:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796381270; x=1796986070; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=JGeWTBTfu3LFOEvNJzVqs+cF30lzlt8D6O4uBJ/HAaK/Tu9QPpi9C/7Q3Iymz/rZ+g
+         g/ywmGlP+5dNjRQN8D0qlF+3kk9oQ89mmOcQBBYk+bycj7LBu/49e15XXPswuOg0Q7kU
+         xDZMJsVQOcaTV/dSfkUKzSEZVdq9id82wV14PFB7Yv00QxPHCD+sK6pWJGUdB0thD9AU
+         Rd4+7seEN7ab95qbr4MgFZ0n9/Pgk+wI2lK2sDGvNdroPPwy6TE8Rhi0EYptC0qt0i40
+         eGqxwSlmsOnz99tKhoel7cHw6ZV4d4+p6Q6AMdPXQ4AaJIWZWj8W04m3nWrB12xibDIP
+         Wh3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381270; x=1796986070;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=FI+8mXKobJnWowz+i2DRXPmhLrG1z/aGA0sHb5H/9YwQreOOKD4HaOBD92ys56TWPT
+         QGzGZ1mKU2NMeJmq8pmQE1PYcOzn+nnrSGTtbHeNcNPe/afPARl4iDOw6E/8O3pw8bF3
+         Qcj4wc+IcFD3b7J1n5aKQjYGt/pVhPKAL0y5W96xZ3FmykahoELIXpKdou9Zyax5/BQ3
+         F5rQrXdG/qRQPjlcshvZJQ6ZTfKlk1ffovqrutfcHtFvWsmwko5+o4Sw2CRSV5E1erUw
+         PyzA7IDKkZu2vxv4y4xdlJg68LKVt+L7ggKkdXNrKG9Q+gvvJSK4auxQNOUM6zTcRR2g
+         aesA==
+X-Forwarded-Encrypted: i=1; AL+hErEQiq1MBYg1/hq+3sk8l2veV9Bb4QCl/c0vMfd9GxGJhKM4Is/vd1yjxLGkNRDGMP4o1hY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8j0KhkH3JdJRHgqFy/shi1VRaP+PBCWNjc/NXOoVwLPloq24l6
+	gjI+0RQlOlzKaWRKVCl1n8uPonueuXCqz7aUWEijbF2PFiTD3+Z3uTKzYFYhv1Wxgxs=
+X-Gm-Gg: AZFdTZdv0VKDOFjz8XHbJH0zD6sZQpV5WWtyl63WrHCayvVXwRZWCyhTQkYnT5IU9Z/
+	ViMcIH+/XW0PXoNqjk9A3F7/2GSsZonXPIQOdt0C7aYouoGgbUhQuMUWhskahFyKZrWwb4MByqk
+	CjTsS5IF+cejNLKa7K+nRXjJlRxSTgZ70rgQiiB/KwNixHckBE8+mml5tydgcJzocrn8BSOHhT4
+	5zGAGjWyxIfKOY+Y2WDMOZrUbrfPoupTyYUr/Z4ntKctzZZ+totF9ERiTE14tFE5zYqoBbkDMx8
+	AH51Z1KyCBKObinCLZERZm7c/9EnCzGMyjmLliFR3pcMBVZozoe8Cv4bj2bSY2+KZfAqVGVi1ZU
+	EFoFSi7wEOb4HzUpuJjaydECL77dflAa1abgQAgNbkAmRxC0vLjsT+B7pEhoiqmyFLQFtB0WbBW
+	/jxh4vad05G6R9D8KDUoaBXnNxKFi1gKe4mtQlt22KXS8I2t7YSyiRWjBeRahrGAb3K8Dzksiyf
+	3e/klAxmohx+7FZfJDRHd2itexDDnlMTaB14pESQTgmj/KqHo/8+CWc2bugx0yc3Hl6OuO+QMYy
+	WliKD54JK3EFzoo3MCMZnjUpannPmYoxocEeMUsGNLgjt6F2PWTexiBltfNiU7gNHudRcwAL/ZZ
+	2KUIK4YVLTgPlXNiv
+X-Received: by 2002:a05:600c:3543:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bbeb8bd0cdmr29810665e9.27.1796381270223;
+        Fri, 04 Dec 2026 02:47:50 -0800 (PST)
+Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe0030c6fsm161027025e9.2.2026.12.04.02.47.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:47:49 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Gary Guo <gary@garyguo.net>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Michael Kelley <mhklinux@outlook.com>,
+	linux-doc@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-remoteproc@vger.kernel.org,
+	Eric Farman <farman@linux.ibm.com>,
+	Matthew Rosato <mjrosato@linux.ibm.com>,
+	Halil Pasic <pasic@linux.ibm.com>,
+	Vineeth Vijayan <vneethv@linux.ibm.com>,
+	Peter Oberparleiter <oberpar@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tony Krowiak <akrowiak@linux.ibm.com>,
+	Jason Herne <jjherne@linux.ibm.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>,
+	linux-s390@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	Longfang Liu <liulongfang@huawei.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Julian Ruess <julianr@linux.ibm.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	Brett Creeley <brett.creeley@amd.com>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	=?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Simon Song <xinmengs@nvidia.com>,
+	qat-linux@intel.com,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	linux-hyperv@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>
+Subject: [PATCH v3 00/11] driver core: Disable driver overriding by default
+Date: Fri,  4 Dec 2026 11:47:18 +0100
+Message-ID: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,403 +171,138 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 11/15] KVM: arm64: Reserve dirty ring space for the
- HDBSS buffer
-To: Leonardo Bras <leo.bras@arm.com>
-CC: <maz@kernel.org>, <oupton@kernel.org>, <catalin.marinas@arm.com>,
-	<will@kernel.org>, <corbet@lwn.net>, <pbonzini@redhat.com>,
-	<yuzenghui@huawei.com>, <wangzhou1@hisilicon.com>, <yangjinqian1@huawei.com>,
-	<caijian11@h-partners.com>, <liuyonglong@huawei.com>,
-	<tangchengchang@huawei.com>, <yezhenyu2@huawei.com>, <yubihong@huawei.com>,
-	<linuxarm@huawei.com>, <joey.gouly@arm.com>, <kvmarm@lists.linux.dev>,
-	<kvm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <seiden@linux.ibm.com>,
-	<suzuki.poulose@arm.com>, <fuad.tabba@linux.dev>, <mark.rutland@arm.com>,
-	<seanjc@google.com>, <rdunlap@infradead.org>, <linux-doc@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <skhan@linuxfoundation.org>
-References: <auikG0clmr19sAjh@LeoBrasDK>
- <afcbf19b-bd13-4afc-ab56-8bc50c793e50@huawei.com>
- <au30DqzWIFny1tpr@LeoBrasDK>
- <d81243e3-d790-4ee8-9b28-36d35591ee77@huawei.com>
- <avIOZTvQF-1sxs2p@LeoBrasDK>
- <90775cb3-84ab-4690-a252-1ac41488118f@huawei.com>
- <avMSw3LLDIFT3kSR@LeoBrasDK>
- <fee835a5-a027-4b68-b933-6f8e81987bce@huawei.com>
- <avXak02I6i0tLLN9@LeoBrasDK>
- <a6e3857c-54fa-4aaa-8d0f-b00380c8ae4d@huawei.com>
- <axGOdB0ZfoJEZsvD@LeoBrasDK>
-From: Tian Zheng <zhengtian10@huawei.com>
-In-Reply-To: <axGOdB0ZfoJEZsvD@LeoBrasDK>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemr100010.china.huawei.com (7.202.195.125)
+Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5845; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=mSUwsHvk2u1tJS27kNQtvYwzwwFTooCcu/2NkCLXvhQ=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEpo2vSulTT6uvAyyLtkTkoZyYdpGbpSoZg3Zp wRrnaWuVI6JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaNgAKCRCPgPtYfRL+ TidDCAChxb8s0BfLmRTSfuKAJO1OErZKC0AVjWY1mcE1PjVnPiuHTNP+Y7QU+lTiPwLZd68L7vD 1gVNO92UM2lBe5O7eAV+cZAr9YutFTC8r0HBeo+4n5R2E9vXIktNeziPpA/XoRmkpBmp3rUC9vV 7WJBb6j4g2Z0HEsvYi/mMkSbRMC0LolDZC97ubEcWo15im/KreqnPOy6bAh1KBEbXDDpdK8abjU 1RSBs2RZoNJ5qlGVwxCd4gJG05Ur9f2XdFwXr57x4ipisiadGE7zOwMvsWxnZ6gDv+rSnFrgL8y uGMrUEoz2x2+gsBV44wNT0WlgwTSDtriOC4HwGyVg3GqFBmn
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
+Content-Transfer-Encoding: 8bit
+
+Hello,
+
+here comes v3 of this series, compared to v2[1] the following things
+changed:
+
+ - reshuffled the series to have patches which I consider adequately
+   acked by maintainers to be picked up (that is patch #2 (spi) for
+   sure, I'd say #3-#5 (remoteproc, s390/*) are fine, too).
+
+ - Added a patch by Peter Oberparleiter that was created in reply to
+   v2's patch #4
+
+ - Dropped a =1 in patch #1's commit log that I failed to adapt for the
+   changed parameter usage, thanks to Michael Kelley.
+
+As before this series closes the possibility for root-triggered oopses
+which happen for many drivers when bound to devices they don't match to
+without the driver_override mechanism. With this series drivers must
+explicitly allow matching devices using driver_override. If a driver is
+missed, this can be easily addressed by setting the new driver flag (as
+done in patches #2 and later) and for end-users there is a kernel
+parameter that can be set without source changes to restore the current
+behaviour (with a taint however).
+
+Danilo Krummrich wrote that he expects a stable branch won't be needed
+and just taking the whole patch set via driver-core should be fine. I'd
+give him the responsibility to judge if the patches without maintainer
+feedback should be picked, too. If you're such a maintainer, an ack
+would be helpful for sure. That would be:
+
+- patch #6: PCI: Allow untainted driver_override for PCI stub drivers
+  Bjorn Helgaas <bhelgaas@google.com>
+
+- patch #7: vfio: Allow untainted use of driver_override
+  Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
+  given he is the author of the patch)
+
+- patch #8: uio: Allow untainted use of driver_override
+  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+- patch #9: clk: imx: scu: Allow untainted use of driver_override
+  Stephen Boyd <sboyd@kernel.org>
+  Brian Masney <bmasney+clk@redhat.com>
+  Jerome Brunet <jbrunet+clk@baylibre.com>
+
+- patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  Srinivas Kandagatla <srini@kernel.org>
+
+- patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
+  Liam Girdwood <lgirdwood@gmail.com>
+  Mark Brown <broonie@kernel.org>
+  Jaroslav Kysela <perex@perex.cz> (?)
+  Takashi Iwai <tiwai@suse.com> (?)
+  
+Gary Guo mentioned an alternative for some busses in
+https://lore.kernel.org/lkml/DN4RPY231N71.1XDIB9HKGBU0O@garyguo.net . I
+didn't check/understood his proposal in detail, but I think for all the
+busses that don't have their own override management the approach from
+this patch set is the way to go. For the busses mentioned by Gary (CDX,
+PCI, s390/css, s390/ap, spi, and vdpa) the special handling can be
+discussed separately. 
+@Gary: Please speak up if I misjudged that and this series needs
+adaption.
+
+Best regards
+Uwe
+
+[1] https:/lore.kernel.org/lkml/cover.1795171088.git.u.kleine-koenig@baylibre.com
 
 
+Alex Williamson (3):
+  s390/vfio: Allow untainted use of driver_override
+  PCI: Allow untainted driver_override for PCI stub drivers
+  vfio: Allow untainted use of driver_override
 
-On 12/3/2026 11:44 PM, Leonardo Bras wrote:
-> On Thu, Dec 03, 2026 at 04:35:12PM +0800, Tian Zheng wrote:
->>
->>
->> On 11/12/2026 11:26 PM, Leonardo Bras wrote:
->>> On Thu, Nov 12, 2026 at 09:15:02PM +0800, Tian Zheng wrote:
->>>>
->>>>
->>>> On 11/10/2026 8:49 PM, Leonardo Bras wrote:
->>>>> On Tue, Nov 10, 2026 at 04:54:30PM +0800, Tian Zheng wrote:
->>>>>>
->>>>>>
->>>>>> On 11/10/2026 2:18 AM, Leonardo Bras wrote:
->>>>>>> On Mon, Nov 09, 2026 at 12:00:52PM +0800, Tian Zheng wrote:
->>>>>>>>
->>>>>>>>
->>>>>>>> On 11/6/2026 11:36 PM, Leonardo Bras wrote:
->>>>>>>>> On Fri, Nov 06, 2026 at 06:36:04PM +0800, Tian Zheng wrote:
->>>>>>>>>>
->>>>>>>>>>
->>>>>>>>>> On 11/2/2026 10:54 PM, Leonardo Bras wrote:
->>>>>>>>>>> On Tue, Sep 29, 2026 at 06:36:51PM +0800, Tian Zheng wrote:
->>>>>>>>>>>> The dirty ring reserves room for CPU-side dirty buffers via
->>>>>>>>>>>> kvm_cpu_dirty_log_size(). Report the HDBSS buffer entry count
->>>>>>>>>>>> through it, so a full buffer flush always fits in the ring.
->>>>>>>>>>>>
->>>>>>>>>>>> Pin the HDBSS buffer size to PAGE_SIZE when dirty-ring is enabled,
->>>>>>>>>>>> via kvm_arch_dirty_ring_size_updated(): a larger buffer only
->>>>>>>>>>>> shrinks the soft_limit and forces more frequent userspace drains.
->>>>>>>>>>>>
->>>>>>>>>>>> Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
->>>>>>>>>>>> ---
->>>>>>>>>>>>        arch/arm64/kvm/arm.c | 8 ++++++++
->>>>>>>>>>>>        arch/arm64/kvm/mmu.c | 8 ++++++++
->>>>>>>>>>>>        2 files changed, 16 insertions(+)
->>>>>>>>>>>>
->>>>>>>>>>>> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
->>>>>>>>>>>> index 9d7bdece149a..5a7046acb62e 100644
->>>>>>>>>>>> --- a/arch/arm64/kvm/arm.c
->>>>>>>>>>>> +++ b/arch/arm64/kvm/arm.c
->>>>>>>>>>>> @@ -215,6 +215,14 @@ static int kvm_arm_default_max_vcpus(void)
->>>>>>>>>>>>        	return vgic_present ? kvm_vgic_get_max_vcpus() : KVM_MAX_VCPUS;
->>>>>>>>>>>>        }
->>>>>>>>>>>>
->>>>>>>>>>>> +void kvm_arch_dirty_ring_size_updated(struct kvm *kvm)
->>>>>>>>>>>> +{
->>>>>>>>>>>> +	if (!system_supports_hdbss())
->>>>>>>>>>>> +		return;
->>>>>>>>>>>> +
->>>>>>>>>>>> +	kvm->arch.hdbss_buffer_size = KVM_ARM_HDBSS_DEFAULT_SIZE;
->>>>>>>>>>>> +}
->>>>>>>>>>>> +
->>>>>>>>>>>
->>>>>>>>>>> On the same subject as a previous patch:
->>>>>>>>>>> I don't think this is the best approach, on top of adding a new weak
->>>>>>>>>>> function to take care.
->>>>>>>>>>>
->>>>>>>>>>> Maybe during the dirty-ring allocation, on vcpu creation, we could take
->>>>>>>>>>> into account the requested dirty-ring size, and just allocate the HDBSS
->>>>>>>>>>> buffer taking that into account. That would make it simpler, don't you
->>>>>>>>>>> agree?
->>>>>>>>>>>
->>>>>>>>>>> Thanks!
->>>>>>>>>>> Leo
->>>>>>>>>>
->>>>>>>>>> Hi Leo,
->>>>>>>>>>
->>>>>>>>>> The "set once" guard we're discussing comes from the patch that adds the
->>>>>>>>>> ioctl, and it isn't really needed. We discussed this earlier [1]: we can
->>>>>>>>>> just initialize hdbss_buffer_size to PAGE_SIZE at VM creation and let
->>>>>>>>>> the ring reservation use it directly. **That also means
->>>>>>>>>> kvm_arch_dirty_ring_size_updated() can be removed.** Thanks for your
->>>>>>>>>> suggestion.
->>>>>>>>>
->>>>>>>>> :)
->>>>>>>>>
->>>>>>>>>>
->>>>>>>>>> As for why PAGE_SIZE is the right value in ring mode: the HDBSS buffer
->>>>>>>>>> is flushed on every VM exit, so a larger buffer doesn't reduce the flush
->>>>>>>>>> frequency. It only inflates the ring reservation (64 + size/
->>>>>>>>>> sizeof(u64)), which shrinks the soft_limit and forces more frequent
->>>>>>>>>> exits to userspace for the ring to be drained. Draining the dirty ring
->>>>>>>>>> from QEMU is more expensive than draining the HDBSS buffer from the
->>>>>>>>>> kernel, so the smallest buffer gives the best performance. In this mode,
->>>>>>>>>> a larger buffer provides no benefit to users.
->>>>>>>>>
->>>>>>>>> Humm, if properly dimensioned larger buffers would be benefitial for
->>>>>>>>> memory-intensive workloads, unless they are guest_exiting for other
->>>>>>>>> reasons in the meantime.
->>>>>>>>>
->>>>>>>>
->>>>>>>> Agreed, and the workload I tested is on the "unless" side. The guest
->>>>>>>> exits constantly for other reasons, so the larger buffer never got a
->>>>>>>> chance to pay off, and only cost ring capacity.
->>>>>>>>
->>>>>>>>>>
->>>>>>>>>> In my tests, I also saw performance degrade when more space is reserved.
->>>>>>>>>>
->>>>>>>>>
->>>>>>>>> Humm, what kind of workloads did you test?
->>>>>>>>> Did you have the chance to monitor what were the reasons for VM exiting?
->>>>>>>>>
->>>>>>>>
->>>>>>>> For the workload question, it's a Redis server in the guest under redis-
->>>>>>>> benchmark (SET-only, 2KB values, 1M keys, 100M requests). The traffic is
->>>>>>>> network-driven, so the guest exits constantly to service requests. The
->>>>>>>> HDBSS buffer only accumulates entries between two exits and is flushed
->>>>>>>> on every exit, so it rarely fills regardless of size. A larger buffer
->>>>>>>> only inflated the ring reservation, which shrinks the soft_limit and
->>>>>>>> makes the ring-full exit and userspace drain fire more often.
->>>>>>>>
->>>>>>>>> I am not saying this is mandatory for the HDBSS implementation, but the
->>>>>>>>> whole idea of letting the user choose their own HDBSS buffer size is
->>>>>>>>> because different workloads may benefit from different buffer sizes: if a
->>>>>>>>> VM writes a lot to new memory, and exits very little for other reasons,
->>>>>>>>> then a larger buffer will cause the VM to guest_exit much less often.
->>>>>>>>>
->>>>>>>>> Does that make sense?
->>>>>>>>>
->>>>>>>>> Thanks!
->>>>>>>>> Leo
->>>>>>>>
->>>>>>>> It does make sense. That's exactly the workload where a larger buffer
->>>>>>>> pays off, and the next version no longer gets in its way. The two ioctls
->>>>>>>> are no longer mutually exclusive.
->>>>>>>>
->>>>>>>> The only coupling left is the reservation. hdbss_buffer_size starts at
->>>>>>>> SZ_4K at VM creation, so a ring enabled right away reserves for the
->>>>>>>> default buffer (64 + 512 entries), and the minimum ring size accepted is
->>>>>>>> unchanged from v5. KVM_CAP_ARM_HDBSS_BUFFER_SIZE is the gate. When the
->>>>>>>> ring is already enabled, a size is accepted only if its reservation
->>>>>>>> still fits in the ring, otherwise -EINVAL. In the other order, ring-
->>>>>>>> enable validation rejects a ring too small for the configured size.
->>>>>>>
->>>>>>> I don't think this is needed. If using dirtyring, we don't need to allow
->>>>>>> user to set hdbss size: HDBSS size should be sized according to the
->>>>>>> dirty-ring dimensions, that are set by userspace before the first vcpu is
->>>>>>> created.
->>>>>>>
->>>>>>>
->>>>>>>> So SZ_4K is just the conservative default for guests that exit often.
->>>>>>>> Anything larger, within what the ring can reserve, is up to the user.
->>>>>>>>
->>>>>>>> Does this work for you?
->>>>>>>
->>>>>>> I still think we should do PAGE_SIZE for dirty-bitmap. Dirty ring should do
->>>>>>> based on the dirty-ring size, and maybe review the use of reserved
->>>>>>> entries, or it's accounting.
->>>>>>>
->>>>>>> What do you think?
->>>>>>>
->>>>>>> Thanks!
->>>>>>> Leo
->>>>>>
->>>>>> Hi Leo,
->>>>>>
->>>>>> Thanks for your review. It does make sense!
->>>>>>
->>>>>> I agree that dirty-bitmap mode will keep PAGE_SIZE as the default, and
->>>>>> in that mode the ioctl stays available for a larger buffer.
->>>>>>
->>>>>> In ring mode we will drop the ioctl, the two remain mutually exclusive,
->>>>>> and the buffer will be derived from the ring size userspace configured
->>>>>> before the first vCPU is created:
->>>>>>
->>>>>> ```
->>>>>> hdbss_buffer = clamp_t(unsigned long,
->>>>>>                           rounddown_pow_of_two(ring_size / 16),
->>>>>>                           SZ_4K, KVM_ARM_HDBSS_MAX_SIZE);
->>>>>> ```
->>>>>>
->>>>>
->>>>> Are you allocating 1/16th of the ring size in bytes as an hdbss buffer?
->>>>> That's confusing. I recommend we rather have something like:
->>>>>
->>>>> ring_entries = ring_size / sizeof(struct kvm_dirty_gfn);
->>>>> hdbss_entries = ring_entries / 2; // Or any number we decide to use here.
->>>>> hdbss_buf_size = hdbss_entries * sizeof(hdbss_buf_entry);
->>>>>
->>>>> Then we do
->>>>> hdbss_buf_size = clamp_t(unsigned long,
->>>>>                             rounddown_pow_of_two(hdbss_buf_size),
->>>>>                             SZ_4K, KVM_ARM_HDBSS_MAX_SIZE);
->>>>>
->>>>> So it's clear what is what here.
->>>>> Just dividing by 16 above can be confusing to whoever is reading the code.
->>>>>
->>>>>
->>>>>> A buffer entry is 8 bytes and a ring entry is 16 bytes, so:
->>>>>>
->>>>>> ```
->>>>>> buffer entries = buffer_size / 8
->>>>>> ring entries   = ring_size / 16
->>>>>> ```
->>>>>
->>>>> Remember to use the sizeof instead of fixed numbers.
->>>>>
->>>>>>
->>>>>> This means ring_size / 16 reserves at most one eighth of the ring
->>>>>> entries for the HDBSS buffer. That keeps the usable ring above 85% while
->>>>>> the buffer still grows with the configured ring size, and the result is
->>>>>> independent of the kernel page size, with SZ_4K as the only minimum.
->>>>>
->>>>> Yeah, remember that if you are dealing with the ringbuffer like this, an
->>>>> user can request a 4k ringbuffer and we just won't be able to use hdbss, as
->>>>> it means 4k/16 entries, and hdbss has the minimum of 4k/8.
->>>>>
->>>>> As I mentioned, maybe this approach of reserved entries is not the right
->>>>> way of dealing with it in arm64.
->>>>>
->>>>>>
->>>>>> One eighth is the ratio that looks reasonable to me so far. What do you
->>>>>> think?
->>>>>>
->>>>>
->>>>> I see no reason why it could not be higher than that. It all depends on how
->>>>> you want to deal with the full buffer in the future patchset. If hdbss
->>>>> buffer is full, it has to exit and drain to the dirtyring. The guarantee
->>>>> you seek with reserved entries is that all hdbss entries fit in the
->>>>> dirty-ring.
->>>>>
->>>>> As long as the user is required to drain entries until the dirty-ring is
->>>>> not 'full' anymore, we could easily work with dirty-ring having twice as
->>>>> many entries as the hdbss buffer.
->>>>>
->>>>> How does it sound?
->>>>>
->>>>> Thanks!
->>>>> Leo
->>>>
->>>> Hi Leo,
->>>>
->>>> Thanks for the suggestion.
->>>>
->>>> For the next version I'll still go with the reservation scheme. It's the
->>>> safest approach I can think of. The guarantee I want is that a full
->>>> buffer flush always fits in the ring by construction, without depending
->>>> on how quickly userspace drains it.
->>>
->>> Of course, it should never depend on how quickly userspace drains the ring.
->>> My point is that reserved entries is not the only option that satisfies
->>> that.
->>>
->>
->> Hi Leo,
->>
->> You're right, the reservation isn't the only one. The other approach is
->> option 3 below, which I've also implemented and tested, but it has a
->> side effect that I'll explain.
->>
->>>>
->>>> I'll also switch to sizeof(struct kvm_dirty_gfn) and
->>>> sizeof(hdbss_buf_entry) instead of the hardcoded 16 and 8, and size the
->>>> HDBSS buffer at half the ring entries as you suggested.
->>>>
->>>> On the 4K ring case: HDBSS can't fit there. One option is to just not
->>>> enable HDBSS in that scenario, but I'll start with returning -EINVAL for
->>>> now. I'm happy to switch to the other option if you think that's better.
->>>>
->>>
->>> Return -EINVAL meaning what? userspace can't set the dirty-ring to 4k? that
->>> could break a lot of users.
->>>
->>
->> Yes, that's what it means.
->>
->>> Disabling HDBSS for that range could be the solution, but then we
->>> would have HDBSS being used for dirty-rings above some size, which could be
->>> kind of odd in the code, and possibly lead to trouble in the future.
->>>
->>> That's one of the reasons I mentioned reserved entries may not be the best
->>> solution for us.
->>>
->>> Thanks!
->>> Leo
->>
->> I've adapted all three dirty ring options:
->>
->> 1. Keep the reservation, and reject 4KB and 8KB ring sizes on any page
->> size.
->>
->> 2. Keep the reservation, accept those sizes but leave HDBSS disabled for
->> them, so those users simply don't get HDBSS.
->>
->> 3. Fully decouple the ring size from the HDBSS buffer size, so userspace
->> can configure any buffer size. The problem here is that disabling
->> logging triggers KVM_RESET_DIRTY_RINGS, and with the two decoupled
->> there's no way to guarantee the last HDBSS flush has completed.
->> Userspace would have to loop on the ioctl until the buffer is fully
->> drained.
->>
->> I think option 3 is the least acceptable of the three. For the next
->> version I'd keep option 1: rejecting those two small ring sizes seems
->> like a minor restriction compared to the alternatives.
->>
-> 
-> 
-> Hi Tian,
-> 
-> I would say 1 is not accetpable also.
-> Imagine you manage your VMs, and your setup uses dirty-ring with 4k for
-> migrating your guests, as that makes sense for you. Now you update your
-> kernel and that same configuration that just worked now returns error.
-> I.e. this breaks a legit use case.
-> 
-> 2 is kind of weird, because you have the feature working for just a range
-> of ring sizes, so performance should be wildly different between those.
-> It's not a bad solution, but could be weird for people debugging it.
-> 
-> About 3, what you mean by disabling logging?
-> IIRC when user disables logging, they don't care about tracking anymore, so
-> we could just discard everything from both buffers.
-> 
-> I think you mean when user pauses the VM and ask for the remaining dirty
-> pages, it that it? (like in the end of a VM live migration)
-> If that's the case, I think I see your point, as the dirty-ring could be
-> full, while there are still entries in the HDBSS buffer, and there would be
-> no way of signaling that with the current API, as any current userspace
-> VMM does not expect a second buffer to exist.
-> 
-> And therefore 3 does not work properly.
-> 
-> That's an 4th approach:
-> 
-> One thing we can do is set a offset in HDBSSPROD_EL2 on start, so we can
-> have a smaller size of HDBSS: we still use the 4k area in HDBSS, but just
-> a fraction of it is touched by HDBSS:
-> 
-> Let's say the ring buffer is 4k, it means 256 entries:
-> - Allocate 4k area (page or fraction of page),
-> - Configure HDBSSBR_EL2.SZ to 0 (SZ_4K) - (Would be 512 entries)
-> - Configure HDBSSPROD_EL2.index to 256.
-> - Enter guest
-> 
-> Guest starts dirtying. When it dirties the page number 256, index will be
-> 512, and guest will fault, and exit. That's when we transfer entries from
-> HDBSS buffer to the dirty ring.
-> 
-> Every time we flush all entries to the dirty-ring, we reset the
-> HDBSSPROD_EL2 index, right? Usually it's to zero, but at this moment we can
-> reset it to X again, and it will always be full with 512-X entries.
-> (X=256 in our example)
-> 
-> (We could even set X so 256-X fits tightly the current space available in
-> the dirty-ring, for instance).
-> 
-> That approach would take care of the issue when stopping the VM for a final
-> sweep, using the reserved entries approach.
-> 
-> Thoughts?
-> 
-> Thanks!
-> Leo
+Peter Oberparleiter (1):
+  s390/cio: Allow untainted use of driver_override
 
-Hi Leo,
+Uwe Kleine-König (7):
+  driver core: Disable driver overriding by default
+  spi: spidev: Allow untainted use of driver_override
+  remoteproc: Allow untainted use of driver_override
+  uio: Allow untainted use of driver_override
+  clk: imx: scu: Allow untainted use of driver_override
+  slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  ASoC: samsung: i2s: Allow untainted use of driver_override
 
-Thank you for this! Great idea. I'll take it for v6, and I've added a
-Suggested-by: for you in the commit message. This also gives us a way to
-handle the 4K/8K ring case without disabling HDBSS, which is better than
-what I proposed earlier.
+ .../admin-guide/kernel-parameters.txt         |  6 +++
+ Documentation/admin-guide/tainted-kernels.rst | 54 ++++++++++---------
+ drivers/base/bus.c                            | 51 ++++++++++++++++++
+ drivers/clk/imx/clk-scu.c                     |  1 +
+ drivers/pci/pci-pf-stub.c                     |  1 +
+ drivers/pci/pci-stub.c                        |  1 +
+ drivers/rpmsg/rpmsg_ctrl.c                    |  1 +
+ drivers/rpmsg/rpmsg_ns.c                      |  5 +-
+ drivers/s390/cio/device.c                     |  1 +
+ drivers/s390/cio/vfio_ccw_drv.c               |  1 +
+ drivers/s390/crypto/vfio_ap_drv.c             |  1 +
+ drivers/slimbus/qcom-ngd-ctrl.c               |  1 +
+ drivers/spi/spidev.c                          |  1 +
+ drivers/uio/uio_dmem_genirq.c                 |  1 +
+ drivers/uio/uio_hv_generic.c                  |  1 +
+ drivers/uio/uio_pci_generic.c                 |  1 +
+ drivers/uio/uio_pdrv_genirq.c                 |  1 +
+ drivers/vfio/cdx/main.c                       |  1 +
+ drivers/vfio/fsl-mc/vfio_fsl_mc.c             |  1 +
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    |  3 +-
+ drivers/vfio/pci/ism/main.c                   |  3 +-
+ drivers/vfio/pci/mlx5/main.c                  |  3 +-
+ drivers/vfio/pci/nvgrace-gpu/main.c           |  3 +-
+ drivers/vfio/pci/pds/pci_drv.c                |  3 +-
+ drivers/vfio/pci/qat/main.c                   |  3 +-
+ drivers/vfio/pci/vfio_pci.c                   |  3 +-
+ drivers/vfio/pci/virtio/main.c                |  3 +-
+ drivers/vfio/pci/xe/main.c                    |  3 +-
+ drivers/vfio/platform/vfio_amba.c             |  1 +
+ drivers/vfio/platform/vfio_platform.c         |  1 +
+ include/linux/device.h                        | 19 +------
+ include/linux/device/driver.h                 |  2 +
+ include/linux/panic.h                         |  3 +-
+ include/trace/events/module.h                 |  3 +-
+ kernel/panic.c                                |  3 +-
+ sound/soc/samsung/i2s.c                       |  1 +
+ tools/debugging/kernel-chktaint               |  9 ++++
+ 37 files changed, 145 insertions(+), 55 deletions(-)
 
-Thanks for all the time you spent on this.
 
-Thanks!
-Tian
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+-- 
+2.47.3
