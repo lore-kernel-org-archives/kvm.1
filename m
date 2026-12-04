@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796410213;
-	b=bCA9pGtGoummwKpQxaRYLHQHkdRplHPDHpSt6qWjTRqc3MkXVPO6ur86Xa9jizC6wZAr
-	 fAUH+JTM43H7O+QIaEQaSKNg7oIwDjyMNrBESCQ9dC+BcCqY6mwxrSHZdwKiEERCZ1QDY
-	 XZZm5ianSMfWr0ZEXZgiMQKNmblxBOlhdDpxuib0Bt/dfP0JScEvxtM2Z93VL8IrhXHY5
-	 nUPmxduzPnoFEH/mH1tiGLySDIirwF6x57Ta2J9P/6j3YLxH1UJJPik7UvIAbtx+ZacXf
-	 nGJPTTOebJlMPd/iZ0lEP5AAbq+TgdSL7OMwAf7Qwmj/W5qzPOZNu8aLdybwYTpDx7A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410213;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=j/XnJUPrKg2HyP+BTc1c5O3jUrtQz9GBDsfh0aJG2zE=;
-	b=4jR8xVImZ/82z6aFMwakkpyg+v0ypgjb3IykPNZSDTOgCgclLCg1AlMeeoeDv+Xx0+KM
-	 yolUnmSRGy6Mq/MUyVjeyC3YiKY60mt/6LQTtK5UIqSULj+RvKDoVOEl8D2R3Cj5x6tNH
-	 0+QvGfyxXaVhS8BA9MlJJqq4Iys2gMnVjYUQoKgG1lhckLP+GMfVHLA5HpUIZWNorZ/s2
-	 6Q+gZ+/c3WwAl1CBqMD5cqANO9OtXsvM6w8qdgpmKgRvl3SAlVAd3Lrk9r3ly+471oCVq
-	 7AuGTB8WfBMPot6ys91lhB3a3WOHe5ruT9FmndfPjBLZs/gyGGI6LT0nMrE6z4YoUUQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OBWnbI2u;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.30
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011030.outbound.protection.outlook.com [40.93.194.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796410301;
+	b=4jdFiK9mLHLH4qRXCQE2SLX/K6O8OsCNYkFkkQ+vz/ExqpCA7uVj7fcYsvZB0JlG5ueO
+	 LaPazr04c4JLPw0bDXnGUjEPMgE6K84Z2F3frjf4xmyhg6TC9xlkyAzJN3JyDjIqssXF3
+	 hck5R2M8fT5IDhHf2yYUQeaWbOSzsqW0oTSe2vlqFonu4I0FrwQ1OX9uNmc35Nhy2Brr7
+	 BujT5MBQoLj8fMclgl9SX4bm2qC1CXVzKOelS0Jt9iZE9Qvze5hXndVEkxjkocMJ1+45A
+	 PFPPNZGszVjITUdl49jovYtmj5lls9dYQaEewY8XAs/hsQ6BSlr9Qv1uxQvMZyjKqiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410301;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=QnUaErIlRbg6P9o83vzOijM6Wx7SMU0IlTzR7L9T/50=;
+	b=MHMaQtXZJNSMDLt+Jk/dP/Im1DQEZP5bTYeYA8Ydy5xnydOI48VXZtot60ZwMjXSsFkd
+	 UR3t69Fzfp3++9L5gwSjUHIpXSstkr3iaCt30AopGUoLh/vfdJ7VNUOmJTvoi2NKNaL9Z
+	 u34tWKrYDcN/7IRV6pDnI2f2bKw5YEAAR3Oq+8kLaGqnCWrhhGWjWFhhAWGh6BNe8dRJw
+	 lcO0SKZqFGvtVpovO5LmwVOcQlQpmu5kNMXaEJ7cPXPcQUVXc1rnBaGZtVl8zz0CsY+ca
+	 c9crnWogFnT/1BtrnZTqPMIuUqd28kMtbmeKpnOBC3HDSB/9S9AWTr90C9tQXACCT6A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nK1GHG1n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38763606A322;
-	Fri,  4 Dec 2026 18:50:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38763606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB92F606A33C
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 18:51:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OBWnbI2u
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qHDh7OC7Sw9DAVQ3XCT0DJj438mfOPONQp1a8qcch9SfBuYkFEtJrQD8cpXAMnDIrUMOoWSycXCvzSuEzE7mU8Blpf5i2x1AaT0YCE6US/8HRdTcej63SPEhvXcbSIJMaPeKSkKjpkl0uRSfI3No/2wTpIMDWTOpAFJ9PFIEd+Xxq6hXUmDOYYMmt2rwpCYVUrIi5dBkELOyAiC5PDeYCJlNPqjMS1SC9vLNwulteJ4NxNXSLxWkeD+9gp1bhW+SjaaSlVezjT0YihwXv1CPBuPvSPIbzu1+LxUQtNr7SQSUqLLHKHBPR/JOM2NxQshAnCvMiA839s/Js/dCIKNLtw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=j/XnJUPrKg2HyP+BTc1c5O3jUrtQz9GBDsfh0aJG2zE=;
- b=hc5fGd905U0ilnvEcInUiL96CrNKUEh/sjbrZ0UQFX/ssp53N1Epl33SPfMTa8x9UF4y6fJbXCtJT4S12EYN2KZKQ/l2+42erX7M1D12bQFd05DQy4PorhnddafGX8tUdMvZJZ5pAtLYG0FefCqmbHbvE3UEavadrvY3pbXfwewPd7X2/pwklNByh34dmaAN872vE6AZ1jNpZSXbmFk2IMlvffGAvjw9nGGImcNAvk25cYJQw0JQGFbp8ofNI430lUU7MdwMMY07glXzGMBL+3kNyh2vmftx/1ybZCcY/PkQEQGQHblZt/uwPFo8bBa33S03JyXEfbNH/HlutjPDgw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=j/XnJUPrKg2HyP+BTc1c5O3jUrtQz9GBDsfh0aJG2zE=;
- b=OBWnbI2uAwt3z0fhnVwj2TLBKuafR8P/OgIU65QfVLYMvg256PNuNdEQu0PZVeeBKMcG4s3lJmNrWMILZZRTqdKRj8Dy84PdkQ9BoQ2dRBXg/l2gQgsRiOT8YQAPwjuFQ7Jy55OkY/WnBZpDF0as9/PqHRrFiJumrkkWsV7XvqdVXuX9jIC8umat4f0FvTtLzKnaiqm1wdGfhouViEMxuXQzuDc18Z5kaQIoukCbloUJA9lI2B0VY2/Bn7KSmN/vbUGcJLPYh60OBMvaT4BnbcU51X1uBH6kY3MxVZrRI9/c4EfbDQ3uk+1eddW/lfB35GHaL2khXFuW5eh0nf3KOA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by CY3PR12MB9577.namprd12.prod.outlook.com
- (2603:10b6:930:109::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 18:50:07 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
- 18:50:07 +0000
-Date: Fri, 4 Dec 2026 14:50:06 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
-Cc: "Fang, Peter" <peter.fang@intel.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"Hunter, Adrian" <adrian.hunter@intel.com>,
-	"Reshetova, Elena" <elena.reshetova@intel.com>,
-	"kas@kernel.org" <kas@kernel.org>,
-	"seanjc@google.com" <seanjc@google.com>,
-	"mingo@redhat.com" <mingo@redhat.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"pbonzini@redhat.com" <pbonzini@redhat.com>,
-	"tony.lindgren@linux.intel.com" <tony.lindgren@linux.intel.com>,
-	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
-	"nik.borisov@suse.com" <nik.borisov@suse.com>,
-	"hpa@zytor.com" <hpa@zytor.com>,
-	"tglx@kernel.org" <tglx@kernel.org>,
-	"Mehta, Sohil" <sohil.mehta@intel.com>,
-	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
-	"Maloor, Kishen" <kishen.maloor@intel.com>,
-	"yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
-	"x86@kernel.org" <x86@kernel.org>
-Subject: Re: [PATCH v3 0/8] Enable DICE-based TDX quoting
-Message-ID: <20261204185006.GH1691862@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nK1GHG1n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B3B51F00AC3;
+	Fri,  4 Dec 2026 18:51:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796410300;
+	bh=QnUaErIlRbg6P9o83vzOijM6Wx7SMU0IlTzR7L9T/50=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nK1GHG1n4WQX85IDzZjZjLmSYTpW1vie5++5EfAezHtE+99muI/1sjFCYx/TWbpkt
+	 beTiVCZaCfXrGKuXtQLpnZalcBrX1p0qLorc1xGhlL6h0u4sAvqId+AYXzgKRpFbpg
+	 PYI2l8VTQD1Pl4EpII2qUxzXujy02d/wJYOfyrryAmhshQECmN8Qds+VWcVmGzF40v
+	 PrRuoT+A3deg9D9oCCcwWeW3j2/6R/rNMg2OY3p0gqAyzS3h+3ZU7p1vzJSXh4JFbp
+	 nUGeEu1/DgOTgKyfRrXNNJfFHq5YM6xP9kYOQ3Gvs9oTgggBzmvsB947IoX2IL+gxr
+	 skfaCzTlPnvhw==
+Message-ID: <sashiko-outbox-250459@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
+ quoting
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Peter Fang" <peter.fang@intel.com>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261204182022.324230-5-peter.fang@intel.com>
 References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204184007.GF1691862@nvidia.com>
- <e289c7d89ddd45a267e83bf2212c22aadf98a9d7.camel@intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e289c7d89ddd45a267e83bf2212c22aadf98a9d7.camel@intel.com>
-X-ClientProxiedBy: IA1P220CA0026.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:208:460::11) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+ <20261204182022.324230-5-peter.fang@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 18:51:40 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -116,82 +60,229 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CY3PR12MB9577:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6b065935-0d4e-4623-d0e8-08df52376a92
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|11063799006|4143699003|18002099003|22082099003|56012099006|261026140227099003|10067099003|261022105027099003|261022075727099003|261026121527099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	ImeAaeHOBncF58J9/o56gDQPhLQOZOiebDFxqkGpvdLdUe0uObZovJD6b7hvBGpL6+IdLywwbzY3N56aZPapiJEt+cp9urV8gZxTnzdC/SI02tvk4fzZZXhjtQVh+DtE6GM2SoWL8SHhrhzC4KBRdUxXxbG8ipALGH/5yEgn1SwyXDuGYxw3HppxVceS5IwF5vrPOPQdXXa1peLcjOv7WcG+lSloTo9mjDn+9iRoKSMfiAxM+q7N9qB6UKSIYlFnY1BblmVWls7xlN50HouW93Qz8CM0H7TtP14etK0WYMi3K87tKcWnnNBoXLqlav58lDJe/qe43sgMYnO0bvnw0VRPzWFrSipuSeahtEqE4S4TdNaRBUYjZnHdcZqCHtJxkFOmY7BhQv4tqtnwHnBrbzX//VQfVO5Ew1EK7Lp6xcsNux8LNwFKJ+I8jQLI0yAdc2MheRLGK3dCO9Q1F8auWqmE6rtE8yw9vwwuTlpglIqsU/gaOGvZ62+uq0CbGE0B2wVcCzYrtfim6HeHfFs/gfGNmNBa0eVzGIoueUKa1OzZ7f+1zgep/clDC9kIo4vrCMU/Toq8TW3UVEhJO5a4xxj+KlrcJszBgc4BXpjZkivQVsrtgJnqBTxjTrIBYJxbY8K8O9q5m8kQSqRQwH3Mfw6AOJAWWA46P0GS5CP/4UY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(56012099006)(261026140227099003)(10067099003)(261022105027099003)(261022075727099003)(261026121527099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?uwWYv7wMQgGxKHmYhcSpZA22iP4SDA1FrkWo/0GgbJ4UbIrkFCd2Ho/ROVm3?=
- =?us-ascii?Q?MhdVSlEm5SucLLEYj4KOO+8B76sIOBQ8gfcJ4jJzC7PM8skFR41LSt4GYoFp?=
- =?us-ascii?Q?gLMrCzTTiZ7lapeKDhshz0nJB2ADCBW83Ii9HZKtos0MizBC3aVx+qI/A2Ux?=
- =?us-ascii?Q?//6NPo7YQs0mas5rl05dhMktEY/9fzVnB9zVb2sN7C6U0+dNrlxL3TnbfTrC?=
- =?us-ascii?Q?ioIxHrIS0uxQ7myxzJ91YYxAHI4GgUOm/2U4aQULtdL/nsMidp16RdEXDVe1?=
- =?us-ascii?Q?zSKwVvJHrfPk5HyW6GQhWKvdvuROY+SpvpDJoSNRLcSMZDwqJMN8mSJDeIpg?=
- =?us-ascii?Q?g/ZQQwGNRRGbB+hM2EZKzTWdJnk6s1qeDBY1qXZZTqnGrKwN733OhQjh9Ao4?=
- =?us-ascii?Q?BvT+U7i9D2DuoQCmi/sUnUbjnEBmXJFZ7WjcPxsqQZxl/W/63m7hJ25vgWFB?=
- =?us-ascii?Q?SMbRLTNTIBIuiyMg+hyJRqK0zyKqyrTjqxZboixFuZQUpbuZsKqHCll/GUoW?=
- =?us-ascii?Q?xKk9eAh2WCkgLS26WyBpZ6PIEWg+g6W2VWMdDVgR20spqyXKilBMN7WBG7OW?=
- =?us-ascii?Q?Q6m+/nyNWUrDqsf14bUWY2v+1OauikHMvDnk041tr8Gj2WJ/j7lzFnRrrxYK?=
- =?us-ascii?Q?51tVplp9GopX0zkW6mbNZRzpdL8DYji/eq1GbvxNgBTYp9rEpPOeBvAkYVq/?=
- =?us-ascii?Q?ZTTz2nh3zIFAH8TI88bQY2j9a9eHaiHD2jwCbZqHs/3WdoNsqDC3g8WLiS++?=
- =?us-ascii?Q?lvo5Q2N7N16vJo33Q3lfONZ3lYPNkDjjnAdb/EqD77Xeb7iHl/qNu9kzOwfO?=
- =?us-ascii?Q?6KogcsKYZpOc9kFxHU6QGhv7jE6XW9NwV/apahgNne0vEKNktCEVv3rzJOwb?=
- =?us-ascii?Q?kN4Puday+881nj4LVlAvcpgpyyNF0agktDpV6gICzmAe6rfDt9N6NsooHGOn?=
- =?us-ascii?Q?/zVGz+LzD82RNhKtToMSwJE/JfRnyJuN7kRWeIK4Olhj7i2Dr9zVUPUntJHk?=
- =?us-ascii?Q?pet6b2SGz38KKaZs7crqde1W93Q9wECPlyebmWZGX/zVW9hNPFaFPoIV80ls?=
- =?us-ascii?Q?STEScBupjtfICQQ/kP0XcXA2sciEmv2mIKIzpDMH8P+fgtIS6Wp2uWvY0v9v?=
- =?us-ascii?Q?RBJ0ncsmmkE1slUlUP6GNfUahlnRtUnWtkzQO7JZzwEQmvjyTr6c5LVxETyx?=
- =?us-ascii?Q?gMj0Mrjdyq8Coo2ZF7D+r1sbTwD0Bti4n1/Dlr6Mn+pdECGc/gLSqcnav4W8?=
- =?us-ascii?Q?DGsIL8rTS8WNKH0LbQSCdVWLRlKkGYD+BNncKHLTMfYHMiYlp6FFVspn5E8Q?=
- =?us-ascii?Q?pLhqplJB1FklFmwwyNQ0D7ooYk24GgzV4LvWqfX+Lgkbht4UnmQh1gPqQ1CX?=
- =?us-ascii?Q?ti+hOu9EWsEtSg4q40y3xelqyg5NOfFWsGltyATibXYjO0kv9FzmBmvDEC90?=
- =?us-ascii?Q?0WgIjGmPPwd6XAxLgzwGM10CKeKu9R5X5ZRz6kP9F8hUksZF539uX/nQD+0C?=
- =?us-ascii?Q?Ek0Bn451RYlOiidkPDpMS/pQvi71qwHs3NeO1AG8fOt6uj3/GHN1a1CnPR76?=
- =?us-ascii?Q?3DbwUWljq671yb86/Y2ut/48daEf/2Qnx+0hcmExEfh8w4YZ+AOYcNNNYW0B?=
- =?us-ascii?Q?K13eDK/EwxUnht29Pg8KiZN4CUklMOFCsa2zxrPsFSjC6q1KVM29JRbaDMBg?=
- =?us-ascii?Q?jWHm2mCQU0gbppA1gGANHJYVddXwlm0ZlyM/94eBjXPxyBpJ?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6b065935-0d4e-4623-d0e8-08df52376a92
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:50:07.5347
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: AIkZgOSOLbnJOwDanFtX30L5HzcRbcjHvLteZOIDop7p1VCef7K/nksA+W8WQqND
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9577
 
-On Fri, Dec 04, 2026 at 06:47:52PM +0000, Edgecombe, Rick P wrote:
-> On Fri, 2026-12-04 at 14:40 -0400, Jason Gunthorpe wrote:
-> > On Fri, Dec 04, 2026 at 10:18:21AM -0800, Peter Fang wrote:
-> > 
-> > > Sean suggested doing all of this quoting in the guest, with a new
-> > > TDCALL. After some discussion [4] and a follow-up PUCK call on 9/23, the
-> > > consensus was to go back to the host-based design and rely on the
-> > > current GetQuote flow. Quotes signed directly by the S3M are out of
-> > > scope for this series.
-> > 
-> > This would certainly match what the other architectures are doing,
-> > maybe explain a bit more why Intel has to be so much more complicated?
-> 
-> Heh, which complication in particular are you referring to here?
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] KVM: TDX: unzeroed report page and zero report_size in
+  tdx_td_get_quote()
+- [Medium] KVM: TDX: contiguous kmalloc_objs() for quote_pages in
+  tdx_td_get_quote()
+- [Medium] KVM: TDX: pin_user_pages_fast() errors overwritten in
+  tdx_td_get_quote()
+- [Medium] KVM: TDX: clean quote pages dirtied on ida_alloc_range()
+  failure
+- [Medium] x86/virt/tdx: uninitialized HPA list memory read in
+  tdx_quote_generate()
+- [Low] KVM: TDX: unmarked race on kvm_tdx->state in tdx_td_get_quote()
+--
 
-Well this entire 8 part series, a related VMM series to N VMMs, and a
-VMM/host API to carry it.
+commit 526e1862a4da2b03176c7fc18e3c7f4437ef1528
+Author: Peter Fang <peter.fang@intel.com>
 
-Vs.. None of that, like everyone else.
+KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for quoting
 
-Naively the guest can call into TDX module just fine, so it is worth
-explaining why all this is needed, at least a little bit.
+This commit adds the KVM_TDX_GET_QUOTE VM sub-ioctl so userspace can
+request a DICE-based Quote directly from the TDX module for a finalized
+TD.  It serializes quoting per TD with a mutex, limits concurrent
+sessions across TDs using an IDA bounded by num_present_cpus(), and pins
+the userspace quote buffer with GUP.
 
-Jason
+Link: https://lore.kernel.org/all/20260211001712.1531955-1-sathyanarayanan.=
+kuppuswamy@linux.intel.com/ # [1]
+
+> diff --git a/arch/x86/kvm/vmx/tdx.c b/arch/x86/kvm/vmx/tdx.c
+> index 4ccb41f002dff..704a267e9f8be 100644
+> --- a/arch/x86/kvm/vmx/tdx.c
+> +++ b/arch/x86/kvm/vmx/tdx.c
+
+[ ... ]
+
+> @@ -2363,6 +2367,146 @@ static int tdx_get_capabilities(struct kvm_tdx_cm=
+d *cmd)
+>  	return ret;
+>  }
+> =20
+> +/*
+> + * No need to take tdx_vm_state_guard here. Quoting takes TD locks as sh=
+ared, so
+> + * it doesn't run up against any other runtime SEAMCALLs.
+> + */
+> +static int tdx_td_get_quote(struct kvm *kvm, struct kvm_tdx_cmd *cmd)
+> +{
+
+[ ... ]
+
+> +	if (kvm_tdx->state !=3D TD_STATE_RUNNABLE)
+> +		return -EINVAL;
+
+[Severity: Low]
+Can this unmarked read of kvm_tdx->state trigger KCSAN data-race reports?
+
+Because KVM_TDX_GET_QUOTE bypasses tdx_vm_state_guard, a concurrent thread
+running KVM_TDX_INIT_VM (tdx_td_init()) or KVM_TDX_FINALIZE_VM
+(tdx_td_finalize()) on the same VM fd can write kvm_tdx->state at the same
+time.  The VFS file-reference ordering only synchronizes sequential ioctls,
+not concurrent ones.
+
+Pairing READ_ONCE(kvm_tdx->state) here with WRITE_ONCE() on the state
+transitions avoids the data race.
+
+[ ... ]
+
+> +	/* The TDX-Module takes the report in a single 4K page */
+> +	if (!PAGE_ALIGNED(gq.report_uaddr) || gq.report_size > PAGE_SIZE) {
+> +		ret =3D -EINVAL;
+> +		goto out_unlock;
+> +	}
+> +
+> +	report =3D kmalloc(PAGE_SIZE, GFP_KERNEL);
+> +	if (!report) {
+> +		ret =3D -ENOMEM;
+> +		goto out_unlock;
+> +	}
+> +
+> +	if (copy_from_user(report, u64_to_user_ptr(gq.report_uaddr),
+> +			   gq.report_size)) {
+> +		ret =3D -EFAULT;
+> +		goto out_free_report;
+> +	}
+
+[Severity: Medium]
+Does this pass uninitialized kernel slab memory in the tail of report to
+the TDX module?
+
+For a standard 1024-byte TDREPORT, copy_from_user() leaves the remaining
+3072 bytes of the kmalloc() page uninitialized when virt_to_page(report) is
+handed to tdx_quote_generate().
+
+Also, gq.report_size =3D=3D 0 is not rejected here (unlike !gq.quote_buf_si=
+ze
+below), so report_uaddr =3D=3D 0 with report_size =3D=3D 0 bypasses
+copy_from_user() and proceeds to pin pages, take a quoting session, run
+TDH.QUOTE.GET on an uninitialized page, and dirty the quote buffer.
+
+Rejecting !gq.report_size with -EINVAL and allocating report with
+kzalloc(PAGE_SIZE, GFP_KERNEL) addresses both issues.
+
+[ ... ]
+
+> +	num_quote_pages =3D PFN_UP(gq.quote_buf_size);
+> +
+> +	quote_pages =3D kmalloc_objs(*quote_pages, num_quote_pages);
+> +	if (!quote_pages) {
+> +		ret =3D -ENOMEM;
+> +		goto out_free_report;
+> +	}
+
+[Severity: Medium]
+Should quote_pages use kvmalloc_objs() and kvfree() instead of
+kmalloc_objs()?
+
+DICE quotes can reach several megabytes (for example, a 16-32 MB quote
+needs a 32-64 KB order-3 or order-4 physically contiguous array), which can
+cause direct reclaim stalls or spurious -ENOMEM failures on fragmented TDX
+hosts.  quote_pages is only iterated in software, so physical contiguity is
+unnecessary (compare sev_pin_memory() in arch/x86/kvm/svm/sev.c).
+
+> +
+> +	ret =3D pin_user_pages_fast(gq.quote_buf_uaddr, num_quote_pages,
+> +				  FOLL_WRITE, quote_pages);
+> +	if (ret !=3D num_quote_pages) {
+> +		if (ret > 0)
+> +			unpin_user_pages(quote_pages, ret);
+> +		ret =3D -ENOMEM;
+> +		goto out_free_quote;
+> +	}
+
+[Severity: Medium]
+Should this preserve negative error codes from pin_user_pages_fast()
+instead of unconditionally returning -ENOMEM?
+
+When userspace passes an unmapped, read-only, or wrapping quote_buf_uaddr,
+pin_user_pages_fast() returns -EFAULT or -EOVERFLOW (or a short count on a
+partial failure), which is overwritten with -ENOMEM here.  Setting
+ret =3D ret < 0 ? ret : -EFAULT preserves the underlying error and matches
+copy_from_user() and put_user() in this function.
+
+> +
+> +	/*
+> +	 * There is a 1:1 mapping between a quoting session in use and a
+> +	 * quoting thread in the TDX-Module. Since KVM guarantees there are at
+> +	 * least as many threads as logical CPUs, limit the number of sessions
+> +	 * to the same number to ensure there is always a free thread. Using
+> +	 * the module's own limit would make the ABI unpredictable.
+> +	 *
+> +	 * In a typical setup where TDs aren't oversubscribed, there is always a
+> +	 * free session since each TD runs at most one session at a time.
+> +	 * Otherwise, let userspace handle -EBUSY when sessions run out.
+> +	 */
+> +	session_id =3D ida_alloc_range(&tdx_quoting_ida, 0,
+> +				     num_present_cpus() - 1, GFP_KERNEL);
+> +	if (session_id =3D=3D -ENOSPC)
+> +		session_id =3D -EBUSY;
+> +	if (session_id < 0) {
+> +		ret =3D session_id;
+> +		goto out_unpin_quote;
+> +	}
+> +
+> +	ret =3D tdx_quote_generate(&kvm_tdx->td, session_id, virt_to_page(repor=
+t),
+> +				 gq.report_size, quote_pages, gq.quote_buf_size,
+> +				 &quote_size, &cmd->hw_error);
+
+[Severity: Medium]
+Does tdx_quote_generate() read uninitialized slab memory on every call?
+
+In commit "x86/virt/tdx: Add interface to generate a Quote",
+tdx_quote_generate() allocates node_head and each chained new_node with
+kmalloc(PAGE_SIZE, GFP_KERNEL), only writing node_entry[HPAS_PER_NODE - 1]
+when allocating a subsequent node:
+
+arch/x86/virt/vmx/tdx/tdx.c:tdx_quote_generate() {
+    ...
+	node_head =3D kmalloc(PAGE_SIZE, GFP_KERNEL);
+    ...
+out_free_nodes:
+	for (int i =3D 0; i < num_nodes; i++) {
+		node_entry =3D node_head;
+		node_head =3D __va(node_head[HPAS_PER_NODE - 1]);
+		kfree(node_entry);
+	}
+}
+
+On the final cleanup iteration (and on mid-loop allocation failure),
+out_free_nodes unconditionally passes the never-written terminal
+next-pointer slot to __va(), triggering KMSAN uninitialized-value reports.
+The unused trailing HPA slots and terminal next pointer in the final node
+are also passed uninitialized to TDH.QUOTE.GET.
+
+Allocating the HPA list nodes with kzalloc(PAGE_SIZE, GFP_KERNEL) and only
+reading the next pointer when i + 1 < num_nodes fixes both issues.
+
+> +
+> +	ida_free(&tdx_quoting_ida, session_id);
+> +
+> +out_unpin_quote:
+> +	/*
+> +	 * The TDX-Module bypasses the kernel's page tables when writing the
+> +	 * quote. Mark the pages dirty so reclaim doesn't drop them silently.
+> +	 */
+> +	unpin_user_pages_dirty_lock(quote_pages, num_quote_pages, true);
+
+[Severity: Medium]
+Should this avoid dirtying quote_pages when ida_alloc_range() fails?
+
+When TDs are oversubscribed and ida_alloc_range() returns -ENOSPC
+(converted to -EBUSY), the jump to out_unpin_quote passes make_dirty =3D tr=
+ue
+even though tdx_quote_generate() never ran.  That acquires folio_lock() and
+marks dirty every clean folio in the multi-megabyte buffer on every -EBUSY
+retry, causing unnecessary contention and writeback on file-backed
+mappings.
+
+Allocating the session ID before pinning quote_pages, or unpinning without
+dirtying when tdx_quote_generate() was not called, avoids this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204182022.3242=
+30-1-peter.fang@intel.com?part=3D4
