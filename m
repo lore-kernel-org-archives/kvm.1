@@ -1,77 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407082;
-	b=B5faOPllSVIbIL9vT2zfIp+DIQRT/XYYe1wdC9Mk7Cf02ZfCIIcVJP/qXwVe/ZKuoNPS
-	 i44U2kpN85LoVwtzVHXFHhi+LGMVx4zrk5m6HyLv+0zbSCqgQPiYJPcidJpQlGKAt6NWD
-	 HDRncLT/tW6rzAHDzFZ3K6GzOaOSJy68hZAmZKJm/02MPelyHsGAPUteMjgsV/R4r+6da
-	 pqK7lYm0f6waIy/g74b6xKqDKxPiGXVVFkI2fIyVvV6jZdJZ/62hqyEf6v8sZ2DFH5kSl
-	 bu9D+izAXztzLt1Lyl2Os+kiIW6dMzQvG840zLVtKiChaogoUwb9dUt1CtD3nT4IEYg==
+	t=1796407179;
+	b=Y3NaE9f+dmTihJMvjm9JLuvbQ/ruo1aXU6pRZ+GODqyRsKLjDkdB4YHTeM3u37tSlHDZ
+	 LhG6udyItY3duLGvdJEGDnl7z1H9gr+Or80tLAf7wo/SoGVVz2kqdoEddDaMeIPaR4hS1
+	 r6z5IuWOXWsrfdGaSsicUmY1flH3ZOb8WwuTqVkxpVrsns2oPnDlYcsA01qzmu7zg/Fub
+	 +ZaUaZFF5//zcZGzpO5dCTzJven54JtURIry/LRI14R3LCS1ChBzkEgxipwIJTDQtokBq
+	 zEMuxtQF3rWH1UQf5v2Oxm9TZLZJSgqk6uVdE8f3K+p9NGw+ZpLhuStS+TUsAysT06g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407179;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=tpCDLXD/O3EwEXqDFVdsklW4pz1SJs2KbPATwGGrUOM=;
-	b=ECFfdNSaMD/ebPmm4pPJ+JY2F49qsJFWzrY/X2mSCjEhd9x3tlq+mJmNOss0d5nooHXE
-	 8JyAFHnCXVvcUepSCtMihKz1iV43VZchytr+FujBlQlfLpWxgIZIXVBCSJu/uBxb/7sjN
-	 p6Qez4S2um1BpqsIfaVJLLVrKUFtkHinzZp9y5HjqCTKeNv/3NTAfu+COrMRbsTl2ycBj
-	 FjPMujPbVpHjxiyxAp1hnI84kJlqrxRTZarrp9oviSeJDFFRwJfTdPWFVbEPhCdRtb/Lv
-	 0LERDneqsuMGoTRyvt2sOsUdSnSc39DM7HtsaHX+VnsHDPuXtC+yBGpy9BI2lKxLm/w==
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=Ega1mAyiw7VityeDSjbea0yNAU1zTBHB9tFwMzmWN4g=;
+	b=xbiwn/kyeXHweTuOdUnOZP5VUpIAZNTMrZj5F2CYtg1OUFGf7VmxWjnt0VQrNyq5ZJjY
+	 6A0v9lMJjUX0ZXekDOtNEn37jFpnwNPVpl9Q9pcUC8ezEkIljEG2IEWLR49pJG8J0eE68
+	 96qFTnxRCMZynJykC7T6W84clMsLnmfnVki1K50MFQ90Kh3+meCnmseW9OAujo+H/u3ZL
+	 +kBRf9FdtNdMz2pV9O5dcweTtemD8RkGUu009THpc8RT4EsU+K6ZiOdzEVJFKrjgOs3Y/
+	 UCIBG1fReLjMIiPvOA10cdfz5Rvq5kVuPrDh9596wCiB6vWggGzXcg1GA1tgwPmQgGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="I5z/0XpI";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Lhp0GTcN;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD872606A695
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 17:58:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD872606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120C3606A322
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 17:59:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 120C3606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=I5z/0XpI
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Lhp0GTcN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407081;
+	s=mimecast20190719; t=1796407179;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=tpCDLXD/O3EwEXqDFVdsklW4pz1SJs2KbPATwGGrUOM=;
-	b=I5z/0XpIlYhnwlViwpAdBRT/L5hSRuGueC/hSSaQMdyiUihZFCmLK6zijUM0dFOkyH/ztf
-	OdQQ5GllLr/HfvjX5cVjLkJKIqqOeAOIBKiEs22wYsCFRorTFnOpEoEe0QQRVJZwUpjZPM
-	QqFwm1NT3WSY8a28HgaLyA8Q9Rge1PY=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	 to:to:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Ega1mAyiw7VityeDSjbea0yNAU1zTBHB9tFwMzmWN4g=;
+	b=Lhp0GTcN0hIDZHqau+7EF9fFn/aY7pSHvJiq5Dx5e1VvweDT8j/HM6A4twBidcYVoejes1
+	4QiFOKhP5kUjMEMHr07P/ihqCl4n4nTOVa6X4WCe8NxOU/gCoaeYr59uTkyzF2wAOQUvNJ
+	aaqyFDAGZLKif3MJGMO1aVHkyAqzLr4=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-22-Zpoov0mSPuqlkOA0wdtciA-1; Fri,
- 4 Dec 2026 17:57:54 +0000
-X-MC-Unique: Zpoov0mSPuqlkOA0wdtciA-1
-X-Mimecast-MFC-AGG-ID: Zpoov0mSPuqlkOA0wdtciA_1796407073
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-1-UW8l_pOwP1SpiGuWtSaScw-1; Fri, 4
+ Dec 2026 17:59:34 +0000
+X-MC-Unique: UW8l_pOwP1SpiGuWtSaScw-1
+X-Mimecast-MFC-AGG-ID: UW8l_pOwP1SpiGuWtSaScw_1796407173
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6726D18AE6E7;
-	Fri,  4 Dec 2026 17:57:53 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 56387196B7B0;
+	Fri,  4 Dec 2026 17:59:33 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8F1F718019CB;
-	Fri,  4 Dec 2026 17:57:51 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7C578BBA;
+	Fri,  4 Dec 2026 17:59:31 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
-Cc: maz@kernel.org,
-	oupton@kernel.org,
-	kvmarm@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH 4/4] KVM: arm64: vgic: Linearise AP list pruning process
-Date: Fri,  4 Dec 2026 18:57:40 +0100
-Message-ID: <20261204175740.2153746-5-pbonzini@redhat.com>
-In-Reply-To: <20261204175740.2153746-1-pbonzini@redhat.com>
-References: <20261204175740.2153746-1-pbonzini@redhat.com>
+Subject: [PATCH 00/17] Fixes for various (mostly x86) KVM vulnerabilities
+Date: Fri,  4 Dec 2026 18:59:13 +0100
+Message-ID: <20261204175930.2154542-1-pbonzini@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -82,250 +74,76 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-From: Marc Zyngier <maz@kernel.org>
+Loongarch:
+- Flush TLBs *before* dropping mmu_lock
 
-The algorithm used to prune IRQs sitting in the AP list has a quadratic
-complexity, as any concurrent change in the list results in a restart of
-the processing. The locking is also rather complicated, as we have to
-take the locks for both source and target vcpus, plus the per-irq lock.
+RISC-V:
+- Flush TLBs *before* dropping mmu_lock
 
-While this has served us well so far, people are finding new and amusing
-ways to abuse the locking and perform a DoS on the host. Not fun.
+x86:
+- Flush TLB *before* dropping mmu_lock, and flush them entirely
+- Flush TLBs if child SPTE is zapped when splitting a huge SPTE
+- Pin kvm->mm prior to borrowing mm when setting event channel
+- Disable hypervisor (VMX Preemption) timer if TSC deadline wraps
+- Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC
+- Ensure guest FPU is resident in hardware when updating actual XFD MSR
+- Ensure pCPU is valid before sending IPI to deliver posted IRQ
 
-Instead, switch to a linear approach where potentially moved IRQs are
-taken off the AP list and then dispatched onto their new targets. This
-simplifies the locking (only one vcpu lock at any given time), and only
-the interrupts that have been changed during that process are evaluated
-again. This allows the pruning process to converge much quicker.
+Generic:
+- Invalidate all GFN=>PFN caches when VM and/or its process is dying
 
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Reviewed-by: Oliver Upton <oupton@kernel.org>
-Cc: stable@vger.kernel.org
----
- arch/arm64/kvm/vgic/vgic.c | 175 ++++++++++++++++++-------------------
- 1 file changed, 87 insertions(+), 88 deletions(-)
+Paolo
 
-diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
-index bea848c93a99..a7e3e1a8a64f 100644
---- a/arch/arm64/kvm/vgic/vgic.c
-+++ b/arch/arm64/kvm/vgic/vgic.c
-@@ -754,6 +754,29 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
- 	return ret;
- }
- 
-+/*
-+ * This helper checks the target *and* does the laundry, nuking the irq off
-+ * the ap_list when necessary, and doing the refcount drop on LPIs. -ENOENT
-+ * is returned when LPI release is warranted.
-+ */
-+static struct kvm_vcpu *vgic_predict_target(struct kvm *kvm, struct vgic_irq *irq)
-+{
-+	struct kvm_vcpu *target;
-+
-+	lockdep_assert_held(&irq->irq_lock);
-+
-+	target = vgic_target_oracle(irq);
-+	if (!target) {
-+		list_del(&irq->ap_list);
-+		irq->vcpu = NULL;
-+
-+		if (vgic_put_irq_norelease(kvm, irq))
-+			target = ERR_PTR(-ENOENT);
-+	}
-+
-+	return target;
-+}
-+
- /**
-  * vgic_prune_ap_list - Remove non-relevant interrupts from the list
-  *
-@@ -765,109 +788,83 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
- static void vgic_prune_ap_list(struct kvm_vcpu *vcpu)
- {
- 	struct vgic_cpu *vgic_cpu = &vcpu->arch.vgic_cpu;
-+	DECLARE_BITMAP(pend_map, VGIC_V3_MAX_CPUS) = {};
-+	DECLARE_BITMAP(kick_map, VGIC_V3_MAX_CPUS) = {};
-+	struct kvm_vcpu *irq_target;
- 	struct vgic_irq *irq, *tmp;
- 	bool deleted_lpis = false;
-+	LIST_HEAD(culling_list);
-+	int i;
- 
- 	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
- 
--retry:
- 	raw_spin_lock(&vgic_cpu->ap_list_lock);
- 
- 	list_for_each_entry_safe(irq, tmp, &vgic_cpu->ap_list_head, ap_list) {
--		struct kvm_vcpu *target_vcpu, *vcpuA, *vcpuB;
--		bool target_vcpu_needs_kick = false;
--
--		raw_spin_lock(&irq->irq_lock);
--
-+		guard(raw_spinlock)(&irq->irq_lock);
- 		BUG_ON(vcpu != irq->vcpu);
- 
--		target_vcpu = vgic_target_oracle(irq);
--
--		if (!target_vcpu) {
--			/*
--			 * We don't need to process this interrupt any
--			 * further, move it off the list.
--			 */
--			list_del(&irq->ap_list);
--			irq->vcpu = NULL;
--			raw_spin_unlock(&irq->irq_lock);
--
--			/*
--			 * This vgic_put_irq call matches the
--			 * vgic_get_irq_ref in vgic_queue_irq_unlock,
--			 * where we added the LPI to the ap_list. As
--			 * we remove the irq from the list, we drop
--			 * also drop the refcount.
--			 */
--			deleted_lpis |= vgic_put_irq_norelease(vcpu->kvm, irq);
--			continue;
--		}
--
--		if (target_vcpu == vcpu) {
--			/* We're on the right CPU */
--			raw_spin_unlock(&irq->irq_lock);
-+		/*
-+		 * We skip the processing of an irq in a few cases:
-+		 * - the irq is on the correct target: nothing to do.
-+		 * - the target is NULL: vgic_predict_target() will have
-+		 *   culled the irq from the ap_list.
-+		 * - we get an error back: the LPI has been deleted.
-+		 */
-+		irq_target = vgic_predict_target(vcpu->kvm, irq);
-+		if (irq_target == vcpu || IS_ERR_OR_NULL(irq_target)) {
-+			deleted_lpis |= IS_ERR(irq_target);
- 			continue;
- 		}
- 
- 		/*
--		 * This interrupt looks like it has to be migrated,
--		 * make sure it is kept alive while locks are dropped.
-+		 * Snapshot the vcpus to visit (more may be added later),
-+		 * and move the IRQ onto the culling list.
- 		 */
--		vgic_get_irq_ref(irq);
--
--		raw_spin_unlock(&irq->irq_lock);
--		raw_spin_unlock(&vgic_cpu->ap_list_lock);
--
--		/*
--		 * Ensure locking order by always locking the smallest
--		 * ID first.
--		 */
--		if (vcpu->vcpu_id < target_vcpu->vcpu_id) {
--			vcpuA = vcpu;
--			vcpuB = target_vcpu;
--		} else {
--			vcpuA = target_vcpu;
--			vcpuB = vcpu;
--		}
--
--		raw_spin_lock(&vcpuA->arch.vgic_cpu.ap_list_lock);
--		raw_spin_lock_nested(&vcpuB->arch.vgic_cpu.ap_list_lock,
--				      SINGLE_DEPTH_NESTING);
--		raw_spin_lock(&irq->irq_lock);
--
--		/*
--		 * If the interrupt is still ours and its affinity has
--		 * been preserved, move it around. Otherwise, it means
--		 * things have changed while the interrupt was unlocked
--		 * (it may even have been taken off the list with its
--		 * affinity left untouched), and we need to replay this.
--		 *
--		 * In all cases, we cannot trust the list not to have
--		 * changed, so we restart from the beginning.
--		 */
--		if (irq->vcpu == vcpu && target_vcpu == vgic_target_oracle(irq)) {
--			struct vgic_cpu *new_cpu = &target_vcpu->arch.vgic_cpu;
--
--			list_del(&irq->ap_list);
--			irq->vcpu = target_vcpu;
--			list_add_tail(&irq->ap_list, &new_cpu->ap_list_head);
--			target_vcpu_needs_kick = true;
--		}
--
--		raw_spin_unlock(&irq->irq_lock);
--		raw_spin_unlock(&vcpuB->arch.vgic_cpu.ap_list_lock);
--		raw_spin_unlock(&vcpuA->arch.vgic_cpu.ap_list_lock);
--
--		deleted_lpis |= vgic_put_irq_norelease(vcpu->kvm, irq);
--
--		if (target_vcpu_needs_kick) {
--			kvm_make_request(KVM_REQ_IRQ_PENDING, target_vcpu);
--			kvm_vcpu_kick(target_vcpu);
--		}
--
--		goto retry;
-+		__set_bit(irq_target->vcpu_id, pend_map);
-+		list_move_tail(&irq->ap_list, &culling_list);
- 	}
- 
-+	raw_spin_unlock(&vgic_cpu->ap_list_lock);
-+
-+retry:
-+	BUG_ON(bitmap_empty(pend_map, VGIC_V3_MAX_CPUS) != list_empty(&culling_list));
-+
-+	for_each_set_bit(i, pend_map, VGIC_V3_MAX_CPUS) {
-+		struct kvm_vcpu *target = kvm_get_vcpu_by_id(vcpu->kvm, i);
-+
-+		guard(raw_spinlock)(&target->arch.vgic_cpu.ap_list_lock);
-+
-+		list_for_each_entry_safe(irq, tmp, &culling_list, ap_list) {
-+			guard(raw_spinlock)(&irq->irq_lock);
-+
-+			/*
-+			 * Check again, now that we hold all the locks.  If
-+			 * the irq has been moved again, leave it for later.
-+			 */
-+			irq_target = vgic_predict_target(vcpu->kvm, irq);
-+			if (IS_ERR_OR_NULL(irq_target)) {
-+				deleted_lpis |= IS_ERR(irq_target);
-+				continue;
-+			}
-+			/* Catch a potential affinity change */
-+			if (irq_target != target) {
-+				__set_bit(irq_target->vcpu_id, pend_map);
-+				continue;
-+			}
-+
-+			irq->vcpu = target;
-+			list_move_tail(&irq->ap_list, &target->arch.vgic_cpu.ap_list_head);
-+			__set_bit(target->vcpu_id, kick_map);
-+		}
-+
-+		__clear_bit(i, pend_map);
-+	}
-+
-+	/* Leftovers? Same player shoot again! */
-+	if (unlikely(!list_empty(&culling_list)))
-+		goto retry;
-+
- 	/*
- 	 * Fix the last_lr_irq refcount which was obtained while
- 	 * populating the LRs. This can also result in the LPI being
-@@ -879,10 +876,12 @@ static void vgic_prune_ap_list(struct kvm_vcpu *vcpu)
- 		*host_data_ptr(last_lr_irq) = NULL;
- 	}
- 
--	raw_spin_unlock(&vgic_cpu->ap_list_lock);
--
- 	if (unlikely(deleted_lpis))
- 		vgic_release_deleted_lpis(vcpu->kvm);
-+
-+	for_each_set_bit(i, kick_map, VGIC_V3_MAX_CPUS)
-+		kvm_make_request_and_kick(KVM_REQ_IRQ_PENDING,
-+					  kvm_get_vcpu_by_id(vcpu->kvm, i));
- }
- 
- static void vgic_fold_state(struct kvm_vcpu *vcpu)
+Kyle Zeng (3):
+  RISC-V: KVM: Flush TLBs *before* dropping mmu_lock, e.g. when yielding
+  LoongArch: KVM: Flush TLBs *before* dropping mmu_lock
+  KVM: x86/mmu: Flush all TLB entries, not a precise range, when
+    yielding
+
+Sean Christopherson (14):
+  KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge
+    SPTE
+  KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes() out
+    of __rmap_add()
+  KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC deadline
+    wraps
+  KVM: x86: Reset local APIC timer metadata on RESET, INIT, and
+    KVM_SET_LAPIC
+  KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may
+    block/yield
+  KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event
+    channel
+  KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release()
+  KVM: WARN if there are in-flight memslot updates when a VM's process
+    exits
+  KVM: Set mn_active_invalidate_count when the VM's mm is released
+  KVM: Invalidate all GFN=>PFN caches when VM and/or its process is
+    dying
+  x86/fpu: Bail early from guest XFD update if XFD isn't supported
+  x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU isn't
+    in-use
+  x86/fpu: Ensure guest FPU is resident in hardware when updating actual
+    XFD MSR
+  KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted
+    IRQ
+
+ arch/loongarch/kvm/mmu.c   | 12 +++----
+ arch/riscv/kvm/gstage.c    |  9 ++++-
+ arch/riscv/kvm/mmu.c       |  2 +-
+ arch/x86/kernel/fpu/core.c | 37 ++++++++++++++-------
+ arch/x86/kvm/lapic.c       | 67 ++++++++++++++++++++++++++------------
+ arch/x86/kvm/mmu/mmu.c     | 49 ++++++++++++++++++++++------
+ arch/x86/kvm/vmx/common.h  |  5 +--
+ arch/x86/kvm/vmx/tdx.c     |  4 +--
+ arch/x86/kvm/x86.c         |  2 +-
+ arch/x86/kvm/xen.c         |  7 +++-
+ virt/kvm/kvm_main.c        | 61 +++++++++++++++++++++-------------
+ virt/kvm/kvm_mm.h          |  2 ++
+ virt/kvm/pfncache.c        | 12 +++++++
+ 13 files changed, 190 insertions(+), 79 deletions(-)
+
 -- 
 2.56.1
 
