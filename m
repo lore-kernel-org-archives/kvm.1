@@ -1,77 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796407076;
-	b=pZdFEUA0GSWIQx7HIUoIT5Qsqs7D8PRc7e2KuyrrbSRg9BxcbTXmd1LPnzkrGM+WwDpa
-	 PLCLB5DdEod9qX68e3hzlPn6wdhtDdO1GLA2AuSUoXfgFUS8CPcg2OzHGSmgqUP0W+MKI
-	 Dr9k4BkTja+Qd1CJDFh1tXkAvDq4d7xwKzy8JoEHBbet4RxcLUB9/H3QsjTWdUkVxRZiF
-	 PWPo6UdF0oolAop/XHiMQgD7WH0cb3g60z6bxMWEThwMxidBif5anozE+VyX/kR/ZhbCt
-	 CU2vUolT5fCb19IzoTywsIumpBpXADs0fhdZlWvwAHDwC68a29AtkfjrjwFxY218DBQ==
+	b=tSmGXrWu30v5+GkxLTEJuBKhuqI6u/96rpZVLpigWxq1rmbANeJOI3mSJW+4CUKmozzZ
+	 dCjYWV07iadsploFQ7irTdesR2qjJeIi6do5mcd91SHBC/+GQxDBBQwmuIZOQEdhnz8G8
+	 zwXyIpfVow0na8q6B6jB4je4+McGY9JDKOH3omnzP7/DqngGR8RxojWiFNxXPASr6HmDa
+	 r8IdYIJ/3Lqs1KDV780n4Qga11DxvT1JL/EsiDDH0Kq2wETMn51WK0je9OTxpNbi9xA6v
+	 I3wRQcYXDVw3MGK7tdJ+f88x0ZOHnlpteEW9xquB44K5ttU7neBsElAOCL+sXW9wK5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796407076;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=hWD6ozejMibxBp6fs5duUwgjd+jklAi06bO0er+/82c=;
-	b=bBDRWDo6I4fQ3KZfZncHA9aW/SQIpPz58IwkyZeTa5G9elly1eEx4CaBG7hR8+mh6tgO
-	 TZCWp6Q+GZNY9LsO7T6G/eE9oSAOSaFBW05/BLUbUlAtCpDDgLwcuawE4MFdFqTZl8cl3
-	 ksiE9Z6zNGNVrdlmxNRNe3HF1iwIo9xXsxq0zSH6JCTrb6U/rsBuQ3z5C//4oGPcx91Zx
-	 aEWanOBKVF4FhMa67UpgPJNd6BnrGboeF4P2Pp1WQiIKqSnq5koQxf6pESsvlDS6nVKOK
-	 2nFKy+yYWOWTc7HDtllUjp+VNVva9FUu30Wk4S0D7DkivEqzxJFF6U+t5r3fu0m62YA==
+	bh=18Yf1SUpFg0kumF1G0j4agFxxBXr6DJ8rxBC7P3Soto=;
+	b=pb6vJFYl7r4En1SHKLn0NLFFs3SmjdjJtPZRbnYD+kGoP4S1TzONriwkk2sh6O9DTqj4
+	 d2HN/n6flkOONHHZ39ZUqgQaGUKREjmAi2yiZXNi2kILs4TiaGq3z4BkhcrW4xqtyKu4N
+	 XV1jFxVV0es/xekAjjdZ8Vrlw1P6u6YdRQ57m/sSTMzov4fBssj8KtoKZOQl07cgoYfuC
+	 +cWYEIk5VTlDETLmZ8iCmYXkrNgTMfsByY02h7jNQWehZGvAztIuEUCb53zSnXfUlD3Jt
+	 6WEMf13XnNO2JGr7z88AgttI86g4Ufb7YYNJ4fjsBDrhxwKOG1A5ttVT0YBGZMaw0TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X3GQ9ifk;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e8oiDELN;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43978606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63FE0606A33B
 	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 17:57:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43978606A335
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63FE0606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X3GQ9ifk
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e8oiDELN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
 	s=mimecast20190719; t=1796407076;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=hWD6ozejMibxBp6fs5duUwgjd+jklAi06bO0er+/82c=;
-	b=X3GQ9ifkI2fis/J49wBUdD2ZxgN9SMX19yDd1wAKTpzMOGGhpATsuEoigtzvRD2c6RhEeM
-	aCEpKOTVUxiElnTlCgxzKWZV9CU0LpUhe6XxzDDzUmfuCqTHpC6cANylp1E4mEXf90tK8O
-	cd8b+HFnGsbbOZn4h0q2alU5M1wbSO8=
+	bh=18Yf1SUpFg0kumF1G0j4agFxxBXr6DJ8rxBC7P3Soto=;
+	b=e8oiDELNIY8Xqt593OyJifZZU3vzV5i5ZD1mglWN5Jh0+A6V5GQPsq8zLUEgdrQWnhXU2t
+	XQCSyPmGE70CoCE2ldbnOnmizWyW0f4+3cwhLKZWp04b/+zygLEI30h6fwcoYpGhNp1/5R
+	q+DXuYI/SfUFd81XuMX4JUFgVA6JuvM=
 Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-171-AdaQwniaNCaiiCBb6YUs2Q-1; Fri,
- 4 Dec 2026 17:57:50 +0000
-X-MC-Unique: AdaQwniaNCaiiCBb6YUs2Q-1
-X-Mimecast-MFC-AGG-ID: AdaQwniaNCaiiCBb6YUs2Q_1796407068
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-501-zvmDJuZbOFKa69v4FPJ4tw-1; Fri,
+ 4 Dec 2026 17:57:52 +0000
+X-MC-Unique: zvmDJuZbOFKa69v4FPJ4tw-1
+X-Mimecast-MFC-AGG-ID: zvmDJuZbOFKa69v4FPJ4tw_1796407071
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7903D196B7B0;
-	Fri,  4 Dec 2026 17:57:48 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 30C9F1939013;
+	Fri,  4 Dec 2026 17:57:51 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 545FE18019F4;
-	Fri,  4 Dec 2026 17:57:46 +0000 (UTC)
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D8AAA18019CE;
+	Fri,  4 Dec 2026 17:57:48 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
 Cc: maz@kernel.org,
 	oupton@kernel.org,
 	kvmarm@lists.linux.dev,
+	Raghavendra Rao Ananta <rananta@google.com>,
 	Stefan Teodorescu <fane@google.com>,
 	stable@vger.kernel.org,
 	Damiano Melotti <melotti@google.com>
-Subject: [PATCH 2/4] irqchip/gic-v4: Contain VMAPTI vINTID to the expected boundaries
-Date: Fri,  4 Dec 2026 18:57:38 +0100
-Message-ID: <20261204175740.2153746-3-pbonzini@redhat.com>
+Subject: [PATCH 3/4] KVM: arm64: vgic-its: Add signal checks in scan_its_table()
+Date: Fri,  4 Dec 2026 18:57:39 +0100
+Message-ID: <20261204175740.2153746-4-pbonzini@redhat.com>
 In-Reply-To: <20261204175740.2153746-1-pbonzini@redhat.com>
 References: <20261204175740.2153746-1-pbonzini@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
@@ -86,37 +87,52 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-From: Marc Zyngier <maz@kernel.org>
+From: Raghavendra Rao Ananta <rananta@google.com>
 
-Do not blindly trust the vINTID field coming from KVM, and reject
-anything that is out of the boundaries that the hardware ITS is
-configured to support. These LPIs can still be injected as purely
-virtual interrupt.
+During ITS table restore (KVM_DEV_ARM_ITS_RESTORE_TABLES), scan_its_table()
+walks guest RAM to restore Device Table Entries (DTEs) and Interrupt
+Translation Tables (ITTs) while holding kvm->lock, all vCPU mutexes,
+kvm->arch.config_lock, and its->its_lock.
 
-Fixes: d011e4e654d7f ("irqchip/gic-v3-its: Add VLPI map/unmap operations")
+Because a guest can plant valid DTEs with num_eventid_bits = 16 (size = 15,
+or 65,536 EventIDs per device) pointing to zeroed/sparse ITT memory
+(!lpi_id), vgic_its_restore_ite() returns +1 for each unmapped entry. This
+forces scan_its_table() to scan up to 65,536 entries per device (up to
+4.30B reads for a 1-level flat table or 21.48B reads for a 2-level indirect
+table).
+
+Because scan_its_table() lacks signal checks, executing
+KVM_DEV_ARM_ITS_RESTORE_TABLES monopolizes the host CPU in kernel
+space for tens to hundreds of seconds.
+
+Fix this by checking signal_pending(current) at the start of the
+scan_its_table() loop to allow immediate cancellation (-EINTR) if a VMM
+timeout or termination signal arrives.
+
+Fixes: 920a7a8fa92a ("KVM: arm64: vgic-its: Add infrastructure for table lookup")
 Reported-by: Stefan Teodorescu <fane@google.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Raghavendra Rao Ananta <rananta@google.com>
 Signed-off-by: Damiano Melotti <melotti@google.com>
 Signed-off-by: Marc Zyngier <maz@kernel.org>
 ---
- drivers/irqchip/irq-gic-v3-its.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/arm64/kvm/vgic/vgic-its.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
-index 282e4bafb084..0bb7a37f2b83 100644
---- a/drivers/irqchip/irq-gic-v3-its.c
-+++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -1922,7 +1922,8 @@ static int its_vlpi_map(struct irq_data *d, struct its_cmd_info *info)
- 	struct its_device *its_dev = irq_data_get_irq_chip_data(d);
- 	u32 event = its_get_event_id(d);
+diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
+index 82f7d052efcb..9c81a8656e94 100644
+--- a/arch/arm64/kvm/vgic/vgic-its.c
++++ b/arch/arm64/kvm/vgic/vgic-its.c
+@@ -2171,6 +2171,9 @@ static int scan_its_table(struct vgic_its *its, gpa_t base, int size, u32 esz,
+ 		int next_offset;
+ 		size_t byte_offset;
  
--	if (!info->map)
-+	if (!info->map || info->map->vintid < 8192 ||
-+	    info->map->vintid >= BIT_ULL(LPI_NRBITS))
- 		return -EINVAL;
- 
- 	if (!its_dev->event_map.vm) {
++		if (signal_pending(current))
++			return -EINTR;
++
+ 		ret = kvm_read_guest_lock(kvm, gpa, entry, esz);
+ 		if (ret)
+ 			return ret;
 -- 
 2.56.1
 
