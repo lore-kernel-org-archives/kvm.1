@@ -1,57 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385332;
-	b=eCi/ehW9M5KTufqn96lLLZxZZGoHLL3iQpOsJd+ewBkxZ+DFYU8vcTl8QThNZs24mCAp
-	 83aF6n73CgQVHwiKLhAzHFymaVFgLAHY6ldW6eLCe8JhDUiMJiHpVQsG6jMvShgKxf95E
-	 bvb47k5OU+M+VW2qVnQLRgjgK/w068PYpk/g43uN1wVLUQD8xo+3wGqG+kQpnObOFMhux
-	 xiqylbzNgDqyvv7Oh/GztWqd5u7kpP+H0k909XJ/8msPn5mij/oL1p5ZgegUxk2nc3Ify
-	 nmmOveIrHiX4piPnMr80z2bX3oQtJl9eu7VCSAZy5LkwHraY+RvTH0mxTLPr1N/ybeQ==
+	t=1796385359;
+	b=PbSYLJ/I5D7nWgDSZN0jdaTcc0TXgvOf/i232A87tBfkE0c39brj93/CQb/vzawVnoD8
+	 KuB568j0VY8NscOxnrpL0TxAodCTWHqkluF1vRG278qcMclN1/I6srVzzn/wIadDKJHVa
+	 P1PmYmgfPICAlIkI1Pi3/cYFTAMFKtbgqAUsc/WaXOS17GG9tXKUAUwTfiHTj2K7jHaiT
+	 cfpMLx5V500eXaPBT7dbQTo2MCoYm5s7iAFRtaxg8mU14aWsG481rv5bBWYN/Kve6aVOA
+	 QkhHeZQjEodNIwssgrz6Q+0zb2LssnINORcVodzjBoEa+JGsdqVjTwEztLukpMqrv7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385332;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385359;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BOjp7HBXyx1PH2QzxjIHk7Awjdh0SXw1a++NhQitgh0=;
-	b=i9Ya99lM2CW7qB9yD4bMb6YJIJ4A4jblCDjI2zfZ6AeTfRtlm5g2JbeboHUiZ/hNi194
-	 Kp+jsiYwS9wE0IRsQeTUdE80rgrBR+eo8/oQ2Gk4TJovwLWGgyOlWLiSgtoTNLN+a8zjG
-	 WdhFR9bCs8r6+6EBZU2jXdpgEfcrl1pEjn3krsjklNvmGcISuFAyZ9o0egnmeEpyL/pOG
-	 1+m0aLfzX2GZfoDmVenzu1k1OlhujESerVE32Op+YAYm5CevkVNQK34F7KUi1EusNJP3x
-	 kw/c5E/BUmia0n14VOvLYP6AXhoRgbAnc/CcFVkBShnLIfQLmbts3++XPaVUwHbnPfg==
+	bh=w6T17EY4/v2a0meF++X2rSBodoIMKDQUxWVfvR+F9eY=;
+	b=Aj1dwfzxAwCufJOvpBz6+KlmWVk7cVxa4I/ofeV7V5oH8rsjP/aJheeuxSwyACOwTAHr
+	 Lqh5gx29KZ3FL4kQ21FP3TW2c/4gByNd7i+03IqM2Bd35BXA3NEXeYC1ai//SQ/6/nau2
+	 +0bC/eDFphdG+3Yy31yEsBkjU+W+NMv7Ifutvpqmh+AFTFyF++pQNSGL/4JKJWPcEREHK
+	 VIIHunhXMHk2DEVSkGVObifKyT72z9/03toFRnml2dHQf6gw3xtEqf4r+VLFI1qH50ase
+	 3vnhri2cRDWIsoIwjoj/CqDNtfvg+02LR1M3luBgQkiSgylCzRzwCvmjdBcgNApX2gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=jE8y4mda;
-	arc=none smtp.remote-ip=109.224.244.29
-Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SKs6MF4E;
+	arc=none smtp.remote-ip=91.218.175.163
+Received: from mta0.migadu.com (out-163.mta0.migadu.com [91.218.175.163])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C298606A322
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 11:55:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C298606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756C5606A322
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 11:55:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 756C5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=jE8y4mda
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796385329; x=1796644529;
-	bh=BOjp7HBXyx1PH2QzxjIHk7Awjdh0SXw1a++NhQitgh0=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=jE8y4mdakRQS5LG5y8Fo9jFTFo3FVT6KGJX61guI4COYae3K4V43QGSJx10lOPH+b
-	 1QRSG3bSlnrVZZ6zIOC1Y44IiQJcKuNKY0yuhk7ZEk+gGVC+2mwYQlsQIYKlzbfk4J
-	 /sqIsqqpETp1IvRiU0oXSD3LKrh3+UAp/Dx2e0dEXZkZoQaxnKM7UWZ0JtJCE/LpyR
-	 t1VzalYPvYnccofuGdADXBW1825B3aNy4dwfCNumHXt3zWH4mpoPhB3KjBzsSq4DBz
-	 IwDMC+OVlo/QFqsO7znN9zZgYZeCbUEH/rGN3uPpV4n8TiufGJFu1FnogbhUjo+S8d
-	 V93lYoEvS6Zpg==
-Date: Fri, 04 Dec 2026 11:55:25 +0000
-To: Paolo Bonzini <pbonzini@redhat.com>
-From: "Shu Takahashi (Velcore Consulting Inc.)" <kq5y@proton.me>
-Cc: Sean Christopherson <seanjc@google.com>, James Houghton <jthoughton@google.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>
-Subject: [PATCH v2] KVM: Account dirty ring backing pages to the active memcg
-Message-ID: <20261204115520.59518-1-kq5y@proton.me>
-Feedback-ID: 166749768:user:proton
-X-Pm-Message-ID: 73cab485dcab0334cab877c53c107684917e9c61
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SKs6MF4E
+X-Envelope-To: kvm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GeTGjX8tWuLSN60WtbShk+a41qFM1jXEsffHeA+0v9A=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796385355; v=1; x=1796990155;
+ b=SKs6MF4E+zlYW2rat2lsY+quLHlu8tMe8z9EysBZbUqRz75U0XNO8o6p69z7x25h402MpYG8
+ HtibO5lhZLpe1RWF9c9U9PEOdNaD0L8qd2z7FLCVL+0uGgR8TRzfx+WvBsPRyiSl6u0FmrykZr0
+ mcGoS5AGYi+qMUr8hz9WGIMw=
+X-Envelope-To: kvm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 704f6e2a017e20a4;
+	Fri, 04 Dec 2026 11:55:55 +0000
+X-Mizu-Trace-ID: 704f6e2a017e20a4
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: sashiko-bot@kernel.org
+Cc: kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	Oliver Upton <oupton@kernel.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH 2/2] KVM: arm64: selftests: Test PMU counter overflow in vpmu_counter_access
+Date: Fri,  4 Dec 2026 11:55:54 +0000
+Message-ID: <20261204115554.2926710-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-249654@kernel.org>
+References: <20261204104911.2797512-1-fuad.tabba@linux.dev> <20261204104911.2797512-3-fuad.tabba@linux.dev> <sashiko-outbox-249654@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,57 +69,38 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-From: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
+On Fri, 04 Dec 2026 11:06:30 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] kvm/arm64: missing CPU pinning in run_overflow_test() breaks
+>   big.LITTLE
 
-KVM allocates each vCPU dirty ring with vzalloc(), which uses
-GFP_KERNEL without __GFP_ACCOUNT.  Unlike other long-lived KVM
-resources, the ring backing pages are therefore not charged to the
-active memory cgroup.
+Known issue, James's patch [1] fixes it.
 
-Use __vmalloc() with GFP_KERNEL_ACCOUNT and retain __GFP_ZERO to
-preserve the ring initialization semantics.  This keeps the vmalloc
-address required by kvm_dirty_ring_get_page() while accounting the
-backing pages to the active memory cgroup.
+> - [Low] KVM: arm64: selftests: missing ARMV8_PMU_INCLUDE_EL2 on CHAIN
+>   counter
 
-OpenAI Codex was used for source analysis, reproducer development, and
-preparation of this patch and changelog.  The change was built for arm64
-without new diagnostics, passed scripts/checkpatch.pl, and was tested by
-comparing dirty-ring allocation before and after the change.
+The count is UNPREDICTABLE without it. The fix below (tested) applies on
+top of this patch. I'll include it if I respin, or feel free to fold it
+in when applying (whichever is easier).
 
-Fixes: fb04a1eddb1a65b6588a021bdc132270d5ae48bb ("KVM: X86: Implement ring-=
-based dirty memory tracking")
-Signed-off-by: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
-Reviewed-by: James Houghton <jthoughton@google.com>
----
-Changes in v2:
-- Preserve the full author attribution with an in-body From header.
-- Add James Houghton's Reviewed-by tag.
-- No code changes.
+diff --git a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
+index 57e2f39863767..7d1cd4acdcb9b 100644
+--- a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
++++ b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
+@@ -715,7 +715,7 @@ static void test_chained_counter_overflow(enum overflow_wait wait)
+ 	int i;
+ 
+ 	write_pmevtypern(0, ARMV8_PMU_INCLUDE_EL2 | ARMV8_PMUV3_PERFCTR_CPU_CYCLES);
+-	write_pmevtypern(1, ARMV8_PMUV3_PERFCTR_CHAIN);
++	write_pmevtypern(1, ARMV8_PMU_INCLUDE_EL2 | ARMV8_PMUV3_PERFCTR_CHAIN);
+ 
+ 	for (i = 0; i < NR_OVERFLOWS; i++) {
+ 		overflow_stop(CHAIN_LOW | CHAIN_HIGH);
 
-Link: https://lore.kernel.org/kvm/20261202091824.25209-1-kq5y@proton.me/
+Cheers,
+/fuad
 
- virt/kvm/dirty_ring.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/virt/kvm/dirty_ring.c b/virt/kvm/dirty_ring.c
-index 572b854ed..d9949f264 100644
---- a/virt/kvm/dirty_ring.c
-+++ b/virt/kvm/dirty_ring.c
-@@ -75,7 +75,7 @@ static void kvm_reset_dirty_gfn(struct kvm *kvm, u32 slot=
-, u64 offset, u64 mask)
- int kvm_dirty_ring_alloc(struct kvm *kvm, struct kvm_dirty_ring *ring,
- =09=09=09 int index, u32 size)
- {
--=09ring->dirty_gfns =3D vzalloc(size);
-+=09ring->dirty_gfns =3D __vmalloc(size, GFP_KERNEL_ACCOUNT | __GFP_ZERO);
- =09if (!ring->dirty_gfns)
- =09=09return -ENOMEM;
-=20
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
---=20
-2.56.0
-
-
+[1] https://lore.kernel.org/all/20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org/
