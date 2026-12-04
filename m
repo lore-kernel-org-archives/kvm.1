@@ -1,97 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389261;
-	b=tVIBiYM3ltjyOoxk31xAs5ExO0NR0qw6lcKkd9/BYoqpIl7g4LbVGcSx2V5UuRTpswdT
-	 zleSG2fxk3jhUfZs6lbeEPhmbVBk/7CGR1bxLQs6FEoj3bCJWdWTt6UclquqOmIY/C++H
-	 NXdkX5O7T3ni2QczvuVbFCdbU6CM33NvvCug3A0uDxLGuH8q8eGoXxvhXsaxDTvwIKfwo
-	 7H46Go7BhJcRKQeT91E82jcambCYS9/T98FWzL3d8nTz36SMM6uE7AkEHRoS36Xd1CYIt
-	 mtZtjvfigiNPl8JJQlaJP9l81amdd9CP4VIiUNHayRF4A31+n5AoHl/bq1SyOQSdKZw==
+	t=1796389453;
+	b=uhpmK2PPVaM0IIzjqCqVrHekI9ZcIWzPFr2n4LTuJYZtiJ8XOOYYBaHqtgZq0yyOrWCz
+	 FtaajZ6ey92XYuj/zskezitQfosfpxrynq54ZPAvr3SvKBu+Oq58mNOZ1DQL6TDT0rKtf
+	 dx/hrfnUbBzQWxo3j/QHVPDrsNyKi+Rzn+0khgiJ0U/Fd7smIjfKnpQaRrLWdWTI96Khe
+	 yQd13jwW3tnjaCLGw8JiaezfH6MueqDfXWsjOk2joyPB3iWwUGtp4MWWGDTAtJkHsu4Gr
+	 SmBBIoc0ZuszmqeHjcj5xtZWtrnqKEddRAu/XYcQu8JeZkAPBR/NJdpEQt6Y1h8Y1nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389261;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=pWNsHIY1lG6U6jss7FvjXEnX2SNSOxOoDyY34PTaF4Q=;
-	b=STHt0QGE1UIF8iYWvEJHeuN2xHGSaFDUL7m/v1oaWdiXGjhCTpI3hDfMpRdX1Se2je+8
-	 8k2itPWNyorOCeopIWyL3aNziSCQnZxEYqBu+tVtfyUUaCiyLiW9V1y9wcAjOtKrtbJuo
-	 E3v/WE2z2eTxHKSslb3xH9NDToSrWZGlK6lhjgwg++1Pg5jaPwbBaXkSCGhcp5dXPzXB5
-	 jbPe8KQlvXU547SCMmhfqgxNfuyFCAGg++XvzA5LmRs70dhb08A7nOOKqZ7cRvcsd2AAg
-	 vArXNypxd09kB56tM1PhFUM35af6Ui9/RhlUvjPX/MYw0t16SDIE7IY3SJRmJLjPc7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389453;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=6yiXoWZ84BA5z//Jxt+lSlpDGtM7jIjILO6JvEq+AAA=;
+	b=atYGGB1x8CjjTVSTt6OLQL+5fCsU6Zyfn5zIqvdCZ5Ep2kChuuQvwQZgOGi4EAUfhL8h
+	 mGtMEbsBcFniw/8x/hVC3UjovZgiNpJJhLBg/TUY8o6s49J2OZB4Cq/e4gYnmy1VOl9Id
+	 WR+ewgvtm4hH7ZBlp0Gj32JPyUx/sv7bnirJsRdZhHdDH0sYa7HT7Q0nYvMjrDJIVrVMi
+	 ltJIlq/KzZD4xLgIAq5csSjt6KNuZTH0L0DgyZZ9oE1oezuiqDOm6y4c/DX9Dh1JynynS
+	 mMFmFJeSOQQeq0GFELYv5Vx1dObUAddisjasd1tlVEO99B4lQo4a1Xj2C/t3WbaYMQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rd70gApt;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iDZ2h/zj";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB3A606A32D;
-	Fri,  4 Dec 2026 13:01:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BB3A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B83606A322;
+	Fri,  4 Dec 2026 13:04:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rd70gApt
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ2JQ2003204;
-	Fri, 4 Dec 2026 12:59:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=pWNsHIY1lG6U6jss7
-	FvjXEnX2SNSOxOoDyY34PTaF4Q=; b=rd70gAptEpZ8cyXpj48iO6dYccArYFjx0
-	J4NfmmzocJ9OoFD57KTZY9pPOdB9M17JzKEi3ZALBtY6lVX3+TuYpcBeg/tjBFPu
-	5Z2KwnrRHYw4yJuwnt9cs5UPrfhJAhKLjS48VyfmXrPEowtmQRMXWr8/+Kerdb68
-	GnwUt6tICcSUeLrAW2jM+DE3vSQfj96LnlE+5BR7Ex17ihciAEFipxezsiAAwJvt
-	xp82uL9iRkfRZ2L1Us+BssffLLW36tM0oR+AIonTmsjc15yIusC6dBQLyUeQWOCm
-	O56TABcl71B5TZpyOUXCQ8Rkkv2w+Qu+o4CPAPY5CvWi8Gyuu25YA==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg1kuh-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 12:59:51 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJIJ62050949;
-	Fri, 4 Dec 2026 12:59:51 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb7h9cwkf-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 12:59:50 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4CxlUB45613452
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 12:59:47 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 11DA020043;
-	Fri,  4 Dec 2026 12:59:47 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 965EB20040;
-	Fri,  4 Dec 2026 12:59:46 +0000 (GMT)
-Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 12:59:46 +0000 (GMT)
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev,
-        joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
-        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-        gra@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com,
-        imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com,
-        gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com,
-        fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com,
-        brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com,
-        arnd@arndb.de, pbonzini@redhat.com
-Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
-Subject: [PATCH] arm64: Remove unused gicv5 include
-Date: Fri,  4 Dec 2026 13:59:45 +0100
-Message-ID: <20261204125945.4088167-1-seiden@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
-References: <20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDZ2h/zj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61FC91F00897;
+	Fri,  4 Dec 2026 13:04:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796389453;
+	bh=6yiXoWZ84BA5z//Jxt+lSlpDGtM7jIjILO6JvEq+AAA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=iDZ2h/zjszKzMak3WfBBjHDEbqKE4GvWV8beX7ea0kmAUpjSUivQHR+rT+jthoQRp
+	 TWrrP5xRi/HcFBpsFpgKl/qkpnZDrSe0SrFUtgH0Kg+Vr4JB+bbLe+SthQHVhf2JN6
+	 Enxh4o0LlU+cH45roKl8pPhly3iLiw8rWTyt9Ia2iHJUQFhxFNV3x/LNtu602nyAp4
+	 AQALpefUIpzuO6pxge2zdLC0pY+bM+4e9ukiul7dGdCRErKA/c8tFFqr2cCq0MFHa4
+	 PIMgvy8X9vaS7ywy/Gpb0OF81pxodU1RLn6roJFHSYOzCLPFzs973WC/nKQKaGKLBD
+	 VugTAmJpJF0Nw==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de,
+	ksinyuk@kernel.org, rodrigo.vivi@intel.com,
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@HansenPartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 11/15] ctlv: Add operation dispatch
+In-Reply-To: <20261113155515.2510194-12-jiri@resnulli.us>
+References: <20261113155515.2510194-1-jiri@resnulli.us>
+ <20261113155515.2510194-12-jiri@resnulli.us>
+Date: Fri, 04 Dec 2026 18:33:58 +0530
+Message-ID: <yq5azeul19kx.fsf@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -101,69 +72,101 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: -_OuRuB4twJoh3f4VIOWHoYrgkI2L3mA
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX5eh1AxXjjiSW
- ZSxBVovIylbqoVfS54uGrABk0EHR6ckgXB5y/2CrgIstTzj7H2PrrDcELbg3t+lMu13LU59RCS1
- lpqC8ZTO200rNNd0XKikdl4SsNP/RaQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX/+E3sL4NPXBy
- w95/YSVLBINec3q/sE2anImFgqHd2s+zdLGHSgVmsf95tE6V4c8WRO4deiE88/OANsRqlv7XsAC
- VIBEJz8xAfw8vUO4RVb+atw0JgJBpyhRcGd5HjWNTG5f8gINIedtHfbHC51a5x4JPAWnVr+WsIN
- +r03xhSnYmS1h8GAP2tCBuot+Y5cAHo2IiAjl7KfKPjnl57xXWW6K7YxB3v95wnSkB0EXge2m2e
- 1V2gH2WxHqJMM6d+j7edowYVE0p14A2c+ozvi/3zjGikLvM1dsHJCdxfgajlvv+1lGh6xIGniik
- Aom1Dz9x26D8kknVSZCVHuDz0Tiy1As1auVGsnwa3mtzZStW7r/EDImkWVQ75IQNZt7AkfFG5rA
- kOc/TgSJW/MHc6l2x0XwSHVnw9qOfJJFCNAWRwvbH5Ukv9G6U/SYMejt5AT9AyW91ucXs3a61Cs
- H4Qlt7SoSJElJTOPDxg==
-X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12b947 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=00yBYZWjQOwLG7g3P7QA:9
-X-Proofpoint-GUID: -_OuRuB4twJoh3f4VIOWHoYrgkI2L3mA
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040050
+Content-Type: text/plain
 
-The removed include was not used anyways and hinders s390 to include
-this header.
+Jiri Pirko <jiri@resnulli.us> writes:
 
-Suggested-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
----
+> From: Jiri Pirko <jiri@nvidia.com>
 
-Fixing up the picked patch [1] as per Marcs suggestion.
+ [ ... 1027 lines skipped ... ] 
 
-based on kvm-arm64/sysregs-s390
+> +/**
+> + * ctlv_ext_fill - Delegate an extension-point output record.
+> + * @ctx: operation context
+> + * @request: validated request root
+> + * @record: output record selected by the generated helper
+> + *
+> + * Return: filling callback result, or 0 for an unfilled point.
+> + */
+> +int ctlv_ext_fill(struct ctlv_op_ctx *ctx, const struct ctlv_cursor *request,
+> +		  struct ctlv_cursor *record)
+> +{
+> +	const struct ctlv_schema_tree *tree;
+> +	u32 index;
+> +
+> +	if (WARN_ON_ONCE(!record->tree))
+> +		return -EINVAL;
+> +	tree = record->tree;
+> +
+> +	for (index = 0; index < tree->ext_schemas_count; index++) {
+> +		const struct ctlv_ext_schema *ext_schema = &tree->ext_schemas[index];
+> +		const struct ctlv_cursor *filled_request = request;
+> +		const struct ctlv_ext_fill_schema *fill_schema;
+> +		const struct ctlv_ext_ops *ext_ops;
+> +		struct ctlv_cursor filled;
+> +		int ret;
+> +
+> +		if (ext_schema->node != record->node)
+> +			continue;
+> +		ext_ops = ctlv_ext_ops_find(ctx->ctlv, ext_schema);
+> +		if (!ext_ops || !ext_ops->fill)
+> +			continue;
+> +
+> +		if (request) {
+> +			fill_schema = ctlv_schema_fill(ctx->family, ext_schema->family_id,
+> +						       ext_schema->ext_id);
+> +			if (WARN_ON_ONCE(!fill_schema))
+> +				return -EINVAL;
+> +			filled = *request;
+> +			if (ctlv_message_input_rebind(&filled, &fill_schema->members, 0))
+> +				filled_request = &filled;
+> +			else
+> +				filled_request = NULL;
+> +		}
+> +
+> +		ret = ext_ops->fill(ctx->ctlv, ctx, filled_request, record);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(ctlv_ext_fill, "CTLV");
+> +
 
-	Steffen
-[1] https://lore.kernel.org/all/20261127-sysreg-v4-6-a6318d18aab5@linux.ibm.com
----
- include/kvm/arm_arch_timer.h | 5 -----
- 1 file changed, 5 deletions(-)
+Could we also add a helper here to select the child family's schema when
+decoding a request extension record?
 
-diff --git a/include/kvm/arm_arch_timer.h b/include/kvm/arm_arch_timer.h
-index dcffad87b88f..6d8aa34ba78e 100644
---- a/include/kvm/arm_arch_timer.h
-+++ b/include/kvm/arm_arch_timer.h
-@@ -10,11 +10,6 @@
- #include <linux/clocksource.h>
- #include <linux/hrtimer.h>
- 
--/* no GICv5 for s390 */
--#ifndef __s390__
--#include <linux/irqchip/arm-gic-v5.h>
--#endif /* !__s390__ */
--
- enum kvm_arch_timers {
- 	TIMER_PTIMER,
- 	TIMER_VTIMER,
--- 
-2.56.1
+I am using this for the SPDM changes, which extend the common
+evidence-get request with device-session-id fields.
 
+  evidence-get:
+    type: action
+    request:
+    .....
+      # Optional family-specific collection parameters.
+      parameters?: extension evidence-parameters
+    reply:
+      # Optional family-specific evidence result metadata.
+      details?: extension evidence-details
+
+and in ctlv-attestation-spdm.yaml
+
+  evidence-parameters:
+    # Connection or lock device session ID this collection belongs to.
+    device-session-id: uint
+    # Identity slot; captured host evidence requires the selected identity.
+    slot?: uint(..7)
+
+  # Fills the common evidence-details reply extension after bundle delivery.
+  evidence-details:
+    # Connection or lock device session ID of the delivered bundle.
+    device-session-id: uint
+
+When evidence-get selects the parameters record, its cursor still uses
+the common attestation schema. That schema does not define the SPDM
+fields inside the record.
+
+Reading those fields therefore triggers WARN_ON_ONCE() in
+ctlv_message_input_slot()
+
+-aneesh
