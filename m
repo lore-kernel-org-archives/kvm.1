@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382391;
-	b=DiGOIjK5CdkUr6BzpDcQNU7AoZ4k84ND2z9D+8kXP0Hz7rCiks3/JG8OCLJDvkVv6dGY
-	 JXOFyJdgVuSRnFI/xjLVO7fkE6Qqlem9UlB+Qem9gEFpqcjhkvUh3VTxHbf+RU4dZp2my
-	 +5oWjOB8zuSSlmzyLXiKV1r6CRvX7GVQS8keO8lGdPzL2v/xDBzam6Zte8/DPkAFQlRjL
-	 GEzmi53fA2F2bPBeZenLlOMsOAuGcQF+AQfZYCRbsK/CSHMmZti7/l3SZNbS/khlyncXN
-	 tF+99zW5A9TcVKOsN85uMPhCP9CDdSMkUUaMjn0gsGVKcwYOUInlMjxOD0nC5lFvN0g==
+	t=1796382673;
+	b=V2Y8sCzw2NrGLblSxtTkapLuxvKTRD8MPJEbFcCEePfO0i4E9aEv09Dv5kp6oQI1p7Bv
+	 M1+xksBjZY/Uty0Dd79pxj9ytt044cB+0VUU6XIEKrQcrExkyVXSFIbu20d+h3v0NbW1m
+	 vLJmy2YpYeZsjFCsYolG3tAVI6Mdl79Me/JvO8OQ9nPl96BEURoxB3h/Sw+iUQol9JzDi
+	 CliyiezIjKZGa+/w+X/WYV7J15Z7oT/iLIn7ZUixkJBwEsXHRnkIE2wIxfh2R+9Qc9mOj
+	 JLc4zLkk6i+qJ9YTNoK1i8AAiO+kO2HGQy4vZ55p3Ft1Fqf4U4RbOCre/tRT+VVL1ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382391;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382673;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=RssDnw7PLCRbe4Ug0eWuFV5/GBml70oVX+vWd04eD3I=;
-	b=Rl7jM6dquVXN+qY39n6F++i4p3VM+j7cPrCI5qOD1Ckc598p3gqOF0gczEjyqtJqeJuj
-	 I/DDbm58f4BjsJxWGxxo+U9gytRt6rcMlz52ouabk24co9i++GjVNAdmrZfZYfnl9olEt
-	 im4BVV615tt1iPVwCrJAsxkfYHzLELwPjiG720ZvlpwCWmWX7VYRuJinrGe+lIoITWc+/
-	 dDvMULZdcpmXHoy5TLbiWUQEUcLQaIm3CkqSsTmmMs1hMNLEU9NWWsCSk7gi1+htpMfDi
-	 50UjPFgkAf57JzAxFTuQEwfcbQcUtTOBBX/O4PQiTSzqU5RZ8xWb26oWt5vWMqA8khw==
+	bh=YoPaaGMQPcNsBy+o9kaBC4TBz6DnhxGJqSJOyENlrHw=;
+	b=0f3OPSx/t3ENaEIjYQ9fusEqzyXfP1w+rUTONGfioSIR4uS0zPP68yr38C9rXShMwOA9
+	 jPrxqY2NpP1Dyrw1OWwBZciOutb02fK6QHWWi3IPjaHGAAVbxQjeIBoAPtwXyqMDMyiO6
+	 FAG2syS07itj3Dn+TZulV+tVyrUz8NNbDSuI3zlOkTxwJDZtSiAa5MD4i5ndkFUPUy++g
+	 Qn89oAfBtbq4WBL1Wf2tfVMzeI9rOZcDoOyTCwy0kmjDQvcVzWaH6uKsgz1IzFJYhv6oy
+	 d44fkM3gdvUkeLeg/5qONfeubG+vlPbn36R6RYaGV0SYYNG7JrNLG8TX4zrUvJnoyfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOQdeIEU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jP7z0Nba;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4155606A330;
-	Fri,  4 Dec 2026 11:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0BE606A322
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 11:11:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOQdeIEU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89DB51F000CE;
-	Fri,  4 Dec 2026 11:06:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jP7z0Nba
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F911F000C2;
+	Fri,  4 Dec 2026 11:11:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796382390;
-	bh=RssDnw7PLCRbe4Ug0eWuFV5/GBml70oVX+vWd04eD3I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZOQdeIEURZhZIVE7Z/2FKwSv++y3PGeBFWngf1kEJ2SsUHpqoobS8MgUB8FD83wpW
-	 C71xr/pu0866L3oBAxfMp78L9S1GI28QI6o9HHtrkDxX9ObEJGaJvAhn3E/nvF2tYa
-	 s0uJnyz3SC/Ek+EMYhMdxU+73V/GmWmCUN6GEvVv50ymx1gqXnng/w5j3aqyJ2yLh1
-	 b0D1nzRcf3pLy7rC+Tonjr9pSiTq8/uA7nGEXyUPC8G0TfrkP2kfzQQbNgUqKSo/zr
-	 S2uKWLpyp2GsRmhXBxwP1U22SRsZWWnuQ9QU+lx1jTlrHq7MzI/bchbOMuLx4OE7vx
-	 rdHV2F2dowpsw==
-Message-ID: <sashiko-outbox-249654@kernel.org>
+	s=k20260515; t=1796382672;
+	bh=YoPaaGMQPcNsBy+o9kaBC4TBz6DnhxGJqSJOyENlrHw=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=jP7z0NbarXeZ3WM6XNXNROBuAx/vc3sV3HuLheps1N+m8PNj6fdGC/KR6wzz4g1fB
+	 qapG0QYde7denxk+nnpQWLxTKe2N1mE73YwrWk/ScNbWzG5mCegTk+Tjq74wVC89TF
+	 C4GFosAoPnILciGCwDutQ+b7xhsWwbaNj0QJO/WJkCWUKDEZWsWx9PW55sBcqYT36O
+	 t5uun1GzIuE2mhb4ITjAKHVkYFZ03LQxZl3bKmcbS57Rpz/YxxCAoT0iX+rZgXxY6v
+	 ED/oDAmACV8bEUjMLyIIAOI9a+Uzfg3bUhWsF1cI5o/NHD23CDYJJgUdWfbnKbzOIw
+	 w9jh96J5wgS5A==
+Message-ID: <sashiko-outbox-249660@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] KVM: arm64: selftests: Test PMU counter overflow in
- vpmu_counter_access
+Subject: Re: [PATCH v4 1/2] x86/virt/seamldr: Support large TDX module
+ binaries
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fuad Tabba" <fuad.tabba@linux.dev>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261204104911.2797512-3-fuad.tabba@linux.dev>
-References: <20261204104911.2797512-1-fuad.tabba@linux.dev>
- <20261204104911.2797512-3-fuad.tabba@linux.dev>
+To: "Chao Gao" <chao.gao@intel.com>, kvm@vger.kernel.org
+In-Reply-To: <20261204105951.1811487-2-chao.gao@intel.com>
+References: <20261204105951.1811487-1-chao.gao@intel.com>
+ <20261204105951.1811487-2-chao.gao@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 11:06:30 +0000
+Date: Fri, 04 Dec 2026 11:11:12 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,95 +60,51 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] kvm/arm64: missing CPU pinning in run_overflow_test() breaks
-  big.LITTLE
-- [Low] KVM: arm64: selftests: missing ARMV8_PMU_INCLUDE_EL2 on CHAIN
-  counter
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] x86/virt/seamldr: costly order-4 kzalloc_obj() in
+  seamldr_install_module()
 --
 
-commit edb981028c9723f221e3d9e0fdc640b53ad0edc4
-Author: Fuad Tabba <fuad.tabba@linux.dev>
+commit 3d3e8627ca619b4725aef21c808f3c7dcc4e909c
+Author: Chao Gao <chao.gao@intel.com>
 
-KVM: arm64: selftests: Test PMU counter overflow in vpmu_counter_access
+x86/virt/seamldr: Support large TDX module binaries
 
-This commit extends vpmu_counter_access to test PMU cycle counter and chain=
-ed
-event counter overflows, checking overflow status and interrupt delivery bo=
-th
-when the guest waits quietly and when it traps in a loop.
+This commit extends struct seamldr_params to 16 pages using P-SEAMLDR's
+chained page-list layout so the kernel can load TDX modules larger than
+2MB.
 
-> diff --git a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c b/to=
-ols/testing/selftests/kvm/arm64/vpmu_counter_access.c
-> index 22223395969e0..57e2f39863767 100644
-> --- a/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-> +++ b/tools/testing/selftests/kvm/arm64/vpmu_counter_access.c
-
-[ ... ]
-
-> @@ -596,6 +603,209 @@ static void run_error_test(u64 pmcr_n)
-
-[ ... ]
-
-> +static void test_chained_counter_overflow(enum overflow_wait wait)
-> +{
-> +	u64 high;
-> +	int i;
-> +
-> +	write_pmevtypern(0, ARMV8_PMU_INCLUDE_EL2 | ARMV8_PMUV3_PERFCTR_CPU_CYC=
-LES);
-> +	write_pmevtypern(1, ARMV8_PMUV3_PERFCTR_CHAIN);
-
-[Severity: Low]
-Should PMEVTYPER1_EL0 also include ARMV8_PMU_INCLUDE_EL2 for the CHAIN even=
-t?
-
-On NV-capable hosts the guest runs at EL2, where ARMv8 PMUv3 applies the
-PMEVTYPER<n>_EL0 filtering bits (including NSH) to chained odd counters too.
-drivers/perf/arm_pmuv3.c:armv8pmu_write_event_type() sets
-ARMV8_PMUV3_PERFCTR_CHAIN | ARMV8_PMU_INCLUDE_EL2 for this reason.
-
-This only passes today because kvm_pmu_counter_increment() skips EL filteri=
-ng
-on CHAIN events, so the test will fail if KVM enforces architectural filter=
-ing
-or backs the counter directly in hardware.
-
-[ ... ]
-
-> +static void run_overflow_test(void)
-> +{
-> +	struct kvm_vcpu *vcpu;
-> +	struct ucall uc;
-> +
-> +	create_vpmu_vm(guest_overflow_code);
-> +	vcpu =3D vpmu_vm.vcpu;
-> +	vm_install_exception_handler(vpmu_vm.vm, VECTOR_IRQ_CURRENT, guest_irq_=
-handler);
-> +	vcpu_device_attr_set(vcpu, KVM_ARM_VCPU_PMU_V3_CTRL, KVM_ARM_VCPU_PMU_V=
-3_INIT, NULL);
+> diff --git a/arch/x86/virt/vmx/tdx/seamldr.c b/arch/x86/virt/vmx/tdx/seam=
+ldr.c
+> index b1137ca6150d4..5678309624ab9 100644
+> --- a/arch/x86/virt/vmx/tdx/seamldr.c
+> +++ b/arch/x86/virt/vmx/tdx/seamldr.c
+> @@ -24,7 +24,23 @@
+>  #define P_SEAMLDR_INFO			0x8000000000000000
+>  #define P_SEAMLDR_INSTALL		0x8000000000000001
+> =20
+> -#define SEAMLDR_MAX_NR_MODULE_PAGES	496
+> +/*
+> + * The number of pages in 'struct seamldr_params'. The value is arbitrary
+> + * and can be increased to fit larger modules.
+> + */
+> +#define SEAMLDR_PARAMS_NR_PAGES		16
 
 [Severity: Medium]
-Can run_overflow_test() fail with a timeout on heterogeneous (big.LITTLE)
-arm64 hosts when the vCPU thread migrates across PMU clusters?
+Can setting SEAMLDR_PARAMS_NR_PAGES to 16 cause kzalloc_obj(*params) in
+seamldr_install_module() to fail under memory fragmentation?
 
-create_vpmu_vm() relies on kvm_arm_set_default_pmu() ->
-kvm_pmu_probe_armpmu(), which binds the VM to whichever arm_pmu covers the
-current CPU at vCPU init time without restricting kvm->arch.supported_cpus.
+Growing struct seamldr_params from 4KB to 64KB turns every runtime module
+update into an order-4 GFP_KERNEL allocation, above PAGE_ALLOC_COSTLY_ORDER
+(order 3).  On a long-running TDX host fragmented by unmovable guest TD
+private memory, this triggers direct compaction and fails with -ENOMEM.
 
-If the scheduler later migrates the spinning vCPU thread to a CPU outside t=
-hat
-PMU's supported_cpus mask, armpmu_filter() and armpmu_add() stop scheduling
-the guest's perf event, so the counter stops advancing and wait_for_overflo=
-w()
-times out.
-
-Pinning the thread with pin_self_to_any_cpu() before create_vpmu_vm() (or
-configuring KVM_ARM_VCPU_PMU_V3_SET_PMU with matching CPU affinity) keeps t=
-he
-vCPU on the bound PMU's cluster.
+tdx_fw_write() maps -ENOMEM to FW_UPLOAD_ERR_FW_INVALID, blocking live TDX
+module updates even for small modules that previously needed one page.
+Since P-SEAMLDR chains 4KB pages by physical address, using kvzalloc_obj()
+with slow_virt_to_phys() instead of __pa() would avoid order-4 allocations.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204104911.2797=
-512-1-fuad.tabba@linux.dev?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204105951.1811=
+487-1-chao.gao@intel.com?part=3D1
