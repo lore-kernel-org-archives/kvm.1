@@ -1,56 +1,93 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796382673;
-	b=V2Y8sCzw2NrGLblSxtTkapLuxvKTRD8MPJEbFcCEePfO0i4E9aEv09Dv5kp6oQI1p7Bv
-	 M1+xksBjZY/Uty0Dd79pxj9ytt044cB+0VUU6XIEKrQcrExkyVXSFIbu20d+h3v0NbW1m
-	 vLJmy2YpYeZsjFCsYolG3tAVI6Mdl79Me/JvO8OQ9nPl96BEURoxB3h/Sw+iUQol9JzDi
-	 CliyiezIjKZGa+/w+X/WYV7J15Z7oT/iLIn7ZUixkJBwEsXHRnkIE2wIxfh2R+9Qc9mOj
-	 JLc4zLkk6i+qJ9YTNoK1i8AAiO+kO2HGQy4vZ55p3Ft1Fqf4U4RbOCre/tRT+VVL1ig==
+	t=1796382916;
+	b=K2CRVw9kTxJ/2MDKvljs9WKnymFjA2A110G4V8P+ulYyCWPNAz5PAD8asgkZgOP1vRvh
+	 cM21+/9vVtuzykf0uCWNg4wQE9RpD3TAByR/1wV36aqm5rCENQKJ4++1Q+HLnXlw+9Swe
+	 2Nm90/nNQvjQS5gUMNgIx2cjVLUBJ+9xOfznX15db8AvcTmwIyGDCAsA3CCEuatGJ0HsT
+	 OsVsfxcvP23yOyCwZ8CBa259RH5AZtY3DFJmsfAftgTEeVRFeLK2b6JecMAYNWWwViDIu
+	 Cs6ZX/aghebIQM+FPa66COXumce4Ja+JuUAGA8ZUN9CK0j6RZYuqorQluyx3/x7+zjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796382673;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YoPaaGMQPcNsBy+o9kaBC4TBz6DnhxGJqSJOyENlrHw=;
-	b=0f3OPSx/t3ENaEIjYQ9fusEqzyXfP1w+rUTONGfioSIR4uS0zPP68yr38C9rXShMwOA9
-	 jPrxqY2NpP1Dyrw1OWwBZciOutb02fK6QHWWi3IPjaHGAAVbxQjeIBoAPtwXyqMDMyiO6
-	 FAG2syS07itj3Dn+TZulV+tVyrUz8NNbDSuI3zlOkTxwJDZtSiAa5MD4i5ndkFUPUy++g
-	 Qn89oAfBtbq4WBL1Wf2tfVMzeI9rOZcDoOyTCwy0kmjDQvcVzWaH6uKsgz1IzFJYhv6oy
-	 d44fkM3gdvUkeLeg/5qONfeubG+vlPbn36R6RYaGV0SYYNG7JrNLG8TX4zrUvJnoyfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796382916;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=BuePg9zv12bSOKYz6A+lyx7s70bQrjJeI9WfQHVbNLc=;
+	b=B1gJehqGQ55tHUSEf/Qy/7mVFVeQFwsVr5A8mbbYfhAb4fpuz0X/MTWCs/UZxeAXpAbG
+	 +d3VHhewomVFK2GfJ1p7LgkDNAsNmYD+1FRwWHG1syDqIllgwEkPilFvYyt50rNuyAz83
+	 eRUkqn37kRygd8he5wZpQ2Wbs7iz5AoD4igm2bY7d03QiUhZE+gSQRKTbELi60hUYl3if
+	 2iTpMakdYCOt71CTpuzYGKaHsJceNjy8HjX+txyJjkfmm6gDYwBckv4tokIi4XLvhEYPR
+	 umQbiBsdiDrFj4BKX6c9gz79u9HARVqnM+rIkWedf4U/P0g9UyqzWfU1f8PHp1L7Z5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jP7z0Nba;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mmp0aqGs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0BE606A322
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 11:11:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95702606A32D;
+	Fri,  4 Dec 2026 11:15:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jP7z0Nba
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F911F000C2;
-	Fri,  4 Dec 2026 11:11:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mmp0aqGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697DD1F000C2;
+	Fri,  4 Dec 2026 11:15:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796382672;
-	bh=YoPaaGMQPcNsBy+o9kaBC4TBz6DnhxGJqSJOyENlrHw=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=jP7z0NbarXeZ3WM6XNXNROBuAx/vc3sV3HuLheps1N+m8PNj6fdGC/KR6wzz4g1fB
-	 qapG0QYde7denxk+nnpQWLxTKe2N1mE73YwrWk/ScNbWzG5mCegTk+Tjq74wVC89TF
-	 C4GFosAoPnILciGCwDutQ+b7xhsWwbaNj0QJO/WJkCWUKDEZWsWx9PW55sBcqYT36O
-	 t5uun1GzIuE2mhb4ITjAKHVkYFZ03LQxZl3bKmcbS57Rpz/YxxCAoT0iX+rZgXxY6v
-	 ED/oDAmACV8bEUjMLyIIAOI9a+Uzfg3bUhWsF1cI5o/NHD23CDYJJgUdWfbnKbzOIw
-	 w9jh96J5wgS5A==
-Message-ID: <sashiko-outbox-249660@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/2] x86/virt/seamldr: Support large TDX module
- binaries
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chao Gao" <chao.gao@intel.com>, kvm@vger.kernel.org
-In-Reply-To: <20261204105951.1811487-2-chao.gao@intel.com>
-References: <20261204105951.1811487-1-chao.gao@intel.com>
- <20261204105951.1811487-2-chao.gao@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 11:11:12 +0000
+	s=k20260515; t=1796382916;
+	bh=BuePg9zv12bSOKYz6A+lyx7s70bQrjJeI9WfQHVbNLc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Mmp0aqGsSqRwJ/T9exQZ1XRX074SaRVp9uVMgYtXj4g5ES6nbTavfERgcv5Pzr83z
+	 YOc3azCu2Cj4MCuo2vh1j0zeacKnzmwyCt+Nffw7F/LWDqa/1o2guzPrw59oLuLTz1
+	 HVHAb1OoyBF4j/5GbCes4fc9gydpTPKEgVGV0yPW+G8MNExY9WiuI3wumskE1J83Pd
+	 EtYg2hVReLrGN07BSwWxHg84DU9kYuFs0n/uwl9A73PDSBGTcBI4ZpmmQyxWET8MOC
+	 nbYxqk3tEWbMV5vcDk/1GZbBPfk5QW5whHG7fsNKma6j0Fk20eHaIGWlHS4aVdpxBE
+	 1SK1V3ZDWt3Tg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xZRFy-000000074ek-18iZ;
+	Fri, 04 Dec 2026 11:15:14 +0000
+Date: Fri, 04 Dec 2026 11:15:13 +0000
+Message-ID: <86y0a5wb3y.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Steffen Eiden <seiden@linux.ibm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Andreas Grapentin <gra@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	David Hildenbrand <david@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Friedrich Welter <fritz@linux.ibm.com>,
+	Gautam Gala <ggala@linux.ibm.com>,
+	Hariharan Mari <hari55@linux.ibm.com>,
+	Hendrik Brueckner <brueckner@linux.ibm.com>,
+	Nico Boehr <nrb@linux.ibm.com>,
+	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org
+Subject: Re: [PATCH 01/12] arm64: Prepare for sharing with s390
+In-Reply-To: <20261202-smccc-v1-1-48340e2737b6@linux.ibm.com>
+References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
+	<20261202-smccc-v1-1-48340e2737b6@linux.ibm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,52 +96,52 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: seiden@linux.ibm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, gra@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com, fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com, brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com, arnd@arndb.de, pbonzini@redhat.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-s390@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] x86/virt/seamldr: costly order-4 kzalloc_obj() in
-  seamldr_install_module()
---
+On Wed, 02 Dec 2026 14:11:39 +0000,
+Steffen Eiden <seiden@linux.ibm.com> wrote:
+> 
+> Add s390 guards for arm headers which reside in include/kvm. This allows
+> s390 to use headers placed in its arch include/arm64/ .
 
-commit 3d3e8627ca619b4725aef21c808f3c7dcc4e909c
-Author: Chao Gao <chao.gao@intel.com>
+As I said in my reply to another patch, this isn't an acceptable
+outcome. If you are taking the full include file, you take it all,
+without s390 stuff in it.
 
-x86/virt/seamldr: Support large TDX module binaries
+> diff --git a/include/kvm/arm_hypercalls.h b/include/kvm/arm_hypercalls.h
+> index 2df152207ccd..5ce4c2d43f9a 100644
+> --- a/include/kvm/arm_hypercalls.h
+> +++ b/include/kvm/arm_hypercalls.h
+> @@ -4,7 +4,10 @@
+>  #ifndef __KVM_ARM_HYPERCALLS_H
+>  #define __KVM_ARM_HYPERCALLS_H>
+>
+> +/* s390 provides its own header view */
+> +#ifndef __s390__
+>  #include <asm/kvm_emulate.h>
+> +#endif // !__s390__
+>
+>  int kvm_smccc_call_handler(struct kvm_vcpu *vcpu);
+ 
+The real question really is: why can't this directly target your own
+version of kvm_emulate.h? My hunch is that the problem is in the
+generated path:
 
-This commit extends struct seamldr_params to 16 pages using P-SEAMLDR's
-chained page-list layout so the kernel can load TDX modules larger than
-2MB.
+$ find . -name kvm_emulate.h | grep arm64
+./arch/s390/include/arm64/kvm_emulate.h
+./arch/arm64/include/asm/kvm_emulate.h
 
-> diff --git a/arch/x86/virt/vmx/tdx/seamldr.c b/arch/x86/virt/vmx/tdx/seam=
-ldr.c
-> index b1137ca6150d4..5678309624ab9 100644
-> --- a/arch/x86/virt/vmx/tdx/seamldr.c
-> +++ b/arch/x86/virt/vmx/tdx/seamldr.c
-> @@ -24,7 +24,23 @@
->  #define P_SEAMLDR_INFO			0x8000000000000000
->  #define P_SEAMLDR_INSTALL		0x8000000000000001
-> =20
-> -#define SEAMLDR_MAX_NR_MODULE_PAGES	496
-> +/*
-> + * The number of pages in 'struct seamldr_params'. The value is arbitrary
-> + * and can be increased to fit larger modules.
-> + */
-> +#define SEAMLDR_PARAMS_NR_PAGES		16
+Shouldn't the s390 path be arch/s390/include/arm64/asm/kvm_emulate.h
+so that <asm/kvm_emulate.h> reaches the correct file?
 
-[Severity: Medium]
-Can setting SEAMLDR_PARAMS_NR_PAGES to 16 cause kzalloc_obj(*params) in
-seamldr_install_module() to fail under memory fragmentation?
+Thanks,
 
-Growing struct seamldr_params from 4KB to 64KB turns every runtime module
-update into an order-4 GFP_KERNEL allocation, above PAGE_ALLOC_COSTLY_ORDER
-(order 3).  On a long-running TDX host fragmented by unmovable guest TD
-private memory, this triggers direct compaction and fails with -ENOMEM.
+	M.
 
-tdx_fw_write() maps -ENOMEM to FW_UPLOAD_ERR_FW_INVALID, blocking live TDX
-module updates even for small modules that previously needed one page.
-Since P-SEAMLDR chains 4KB pages by physical address, using kvzalloc_obj()
-with slow_virt_to_phys() instead of __pa() would avoid order-4 allocations.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204105951.1811=
-487-1-chao.gao@intel.com?part=3D1
+-- 
+Without deviation from the norm, progress is not possible.
