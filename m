@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408630;
-	b=wjQde8pqnsWEFh997EKa5JG+wzVMtyxyVuZ+jWhu9M/lpo3xOpP1h1qnPRpo/b/Hg3RH
-	 SV5XrUF9xklKkrRR8TTfU0tC2syb7L2m4Vbo7Lq/J096eYo7C/c6+UO553W4eH1J2K37k
-	 DeJSwjuYE23m7WmGQ695TcFN6GfXC1HWi5rZDCgxKaD3twrXfvARd7CbBmSIe2DRtYIhg
-	 xDWDzbdWxkDZm7TE+1uUIB8pU2dFKDEeMZaPqsxY7Y4tt+eenwxEFH6E3FVkgrNZWVK1t
-	 pMd5cCaR/VZ7A4tE/f297mkiYhuHIGMINRb+9BzbIgbNtaPsn5gMmb41gqBBgxRjEBQ==
+	t=1796409374;
+	b=aDI1dH6RqqcmwMiquoE4vrtvATRIbldy1doOkcavYeC1hqbmms2ULwiwiYgoxf4W19wh
+	 KzfrTx4jnNo92KrzJMjc9XYJUPg3Olzp4rMqeB3BFrLjfpKl1ix2/2jhapOZsFBZDjTe/
+	 DWOVxUd/KkFSAl+eV92+bjtZ+A0ByQiwTzyKoCXG9zauzxE5/ICIwDTKLVr4UdroNSQee
+	 uvoBN1jvzq05IQTJrsRmqj8tC+o8a0G7nxXNVdDHTMSr2VB6dVXTlFVtDDjFFxrb7UNt0
+	 PyttpGAX1rwQtoAEDg61jAwSowP1HkV6U2NPVoNUoHRq4RSAnBFgZQYm5MXHZ/Dbh7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409374;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=16dS5XtYPzESY7AnbpjUWU3ms0dy5N+B8Jrr7cIagt4=;
-	b=Ngsu1nxr1g6xBPJd5GHFleZhAfL96vpwTssveqNnUx1BnxdL8/1oAgtr7+eKeeLMHmr9
-	 eAiEM2aZpZT/eBgkJdyB0QQrrA5TJXynyuYcjM9rB6wqbOth5cmAd+GsWSj4cAJRptiIb
-	 WlaYBho8Ub8O/9RbR1hhRomSQOf7+sDsW6fmifEAZTJFr1pZSYn+vDLEMh5HDCpPa2hSz
-	 5ZkmXAjf6m9KXpdMnB0UoEJLVYRooops4KV14JaELfbyGpncf+idyK1edZJoq2vnVWYiy
-	 mnPgXXAaCAsIoegr7kHYUvO5RQKnb58y1zJZVRLgrbFzue1REzKpDjZ69VuG7HRV7rA==
+	bh=Nf7d2PdozoTvDVTZ6yqYhLs6uqNF5Ubpyk6AvauH+A0=;
+	b=tDrFDVdl5GrDeQWysl1feT7Jn7pQGsvQIkIIR/IA1oZOTO7p2/n3rH3vlOnFSmv8wIu/
+	 hIaPpedkiQ3GPB7deV4xVr06ZecTTSL0yCeFnxF5cO+iU2E0SOZ6mATAoBuUBkM8WPo5L
+	 X789GAzSYh66xU3TaAU29CHxiGtdd3jbU91boOcaBhpaPGG/70DO8hjWh319yAPeYOuWd
+	 CFeGs57AqCurRxXrKMC/69r8cRTCjxCZu7jO4Mbbc5pcUfLzs67CheOnCD9Wf2R59ANIv
+	 57sKFEE0K03jzXMKrN5lbtlV5NYIpdvNFX2EFlW5d7Zv+QI+x5f1RelbcBathbUSZFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSRKwn+q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NGPXtp/8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B9E606A322;
-	Fri,  4 Dec 2026 18:23:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ADE2606A322
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 18:36:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSRKwn+q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF9D51F0093B;
-	Fri,  4 Dec 2026 18:23:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGPXtp/8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE9961F00936;
+	Fri,  4 Dec 2026 18:36:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408630;
-	bh=16dS5XtYPzESY7AnbpjUWU3ms0dy5N+B8Jrr7cIagt4=;
+	s=k20260515; t=1796409374;
+	bh=Nf7d2PdozoTvDVTZ6yqYhLs6uqNF5Ubpyk6AvauH+A0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TSRKwn+qYliC8YGJNGvzqF45fv+c/M6doOzcAac5V2ngSjfdah4LBaeuft1tHASM1
-	 IU7bXqemMiC+fAeR8spyYI1bak07OBm0MbcQPSujNC7+fdv1cC82QFFb7NpRZzM+iF
-	 bRuFIkjasq0ihoCxM89s3L1ijepqGmGe3YyALtH9fdaXC5isp6/B6Bc2MDc7I2v/hY
-	 BEjWD7EP6W2CnKT5YYf10w88Zp/oJLP5hs86Rw6gNz/ouGnVZkjDr8TjlUgMYR5P8a
-	 mY/pNQayPFoN9xi9RTe1R8iqWb/hs2VWv2Dl7pHt2j6rhIW3l3bi6tWnrz4BgMltXD
-	 7urY3/V+iXFzg==
-Message-ID: <sashiko-outbox-250414@kernel.org>
+	b=NGPXtp/8N+HPpckY0bYzbcIzGq6GgZ0plyCkF7pA5hVWeUMyJLKvhyHbKp3h2FISx
+	 CX4ss+3Fu7frt+F+2aSBe+sRSh/ZEeEtdJlJKPCSvwkONw2OIz6PNIgcEdCHE/1nXF
+	 AmLpLcnR2Pir0fxmY0pPYfF0XQTJsu80EpndLjWOYfPsr7lvc3t/ecR5vH4gtCz96d
+	 v/dYG4yup97IY0sFRe+A8hpDEJdDHL2DEWIXrfOZGZj/Rz7VdFvASDd7cOQQ5Yq54B
+	 +aADpgyRpsGOS7EAM793cawbMgNz7VF99xhLJmt6KrkEb+k43QF3mVmrzxsHUtKJjI
+	 fhCOSYtlVorPQ==
+Message-ID: <sashiko-outbox-250433@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/4] KVM: arm64: vgic-its: Add signal checks in
- scan_its_table()
+Subject: Re: [PATCH v3 1/8] x86/virt/tdx: Add interface to generate a Quote
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Paolo Bonzini" <pbonzini@redhat.com>, kvm@vger.kernel.org
-Cc: kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261204175740.2153746-4-pbonzini@redhat.com>
-References: <20261204175740.2153746-1-pbonzini@redhat.com>
- <20261204175740.2153746-4-pbonzini@redhat.com>
+To: "Peter Fang" <peter.fang@intel.com>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261204182022.324230-2-peter.fang@intel.com>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-2-peter.fang@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:23:49 +0000
+Date: Fri, 04 Dec 2026 18:36:13 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -64,60 +62,124 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] KVM: arm64: scan_its_table() returns raw -EINTR on
-  signal_pending()
-- [Low] KVM: arm64: vgic-its: document -EINTR for
-  KVM_DEV_ARM_ITS_RESTORE_TABLES
+- [Medium] x86/virt/tdx: uninit HPA list nodes and tail read in
+  tdx_quote_generate()
+- [Medium] x86/virt/tdx: missing cond_resched() in tdx_quote_get() retry
+  loop
 --
 
-commit c47af74ba02a050024193468999b27c29d77d85d
-Author: Raghavendra Rao Ananta <rananta@google.com>
+commit 822505db95798a7ae7ce913170aae5958aefcee1
+Author: Peter Fang <peter.fang@intel.com>
 
-KVM: arm64: vgic-its: Add signal checks in scan_its_table()
+x86/virt/tdx: Add interface to generate a Quote
 
-This commit adds a signal_pending() check to the scan_its_table() loop so
-KVM_DEV_ARM_ITS_RESTORE_TABLES returns -EINTR when a signal is pending.
+This commit adds tdx_quote_generate() and a TDH.QUOTE.GET SEAMCALL wrapper =
+so
+KVM can request a signed TDX Quote using caller-provided host pages.
 
-> diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-it=
-s.c
-> index 82f7d052efcb3..9c81a8656e943 100644
-> --- a/arch/arm64/kvm/vgic/vgic-its.c
-> +++ b/arch/arm64/kvm/vgic/vgic-its.c
-> @@ -2171,6 +2171,9 @@ static int scan_its_table(struct vgic_its *its, gpa=
-_t base, int size, u32 esz,
->  		int next_offset;
->  		size_t byte_offset;
+> diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
+> index dbe17a136dced..39f280190b73d 100644
+> --- a/arch/x86/virt/vmx/tdx/tdx.c
+> +++ b/arch/x86/virt/vmx/tdx/tdx.c
+> @@ -2529,6 +2529,102 @@ void tdx_free_control_page(struct page *page)
+>  }
+>  EXPORT_SYMBOL_FOR_KVM(tdx_free_control_page);
 > =20
-> +		if (signal_pending(current))
-> +			return -EINTR;
-> +
->  		ret =3D kvm_read_guest_lock(kvm, gpa, entry, esz);
->  		if (ret)
->  			return ret;
+> +static u64 tdx_quote_get(struct tdx_td *td, u16 session_id,
+> +			 struct page *report_page, u64 report_size,
+> +			 u64 *quote_hpa_list, u64 quote_buf_size,
+> +			 u64 *quote_size)
+> +{
+
+[ ... ]
+
+> +	do {
+> +		r =3D seamcall_ret(TDH_QUOTE_GET, &args);
+> +	} while (r =3D=3D TDX_INTERRUPTED_RESUMABLE);
 
 [Severity: Medium]
-Can returning raw -EINTR on signal_pending(current) cause spurious
-KVM_DEV_ARM_ITS_RESTORE_TABLES failures?
+Should this retry loop call cond_resched()?
 
-signal_pending() also triggers on TIF_NOTIFY_SIGNAL task_work (such as
-io_uring) and SA_RESTART signals.  Because arch_do_signal_or_restart() only
-restarts -ERESTART* codes, raw -EINTR reaches userspace and aborts restore
-in VMMs that do not expect or retry -EINTR on this one-shot ioctl.
+seamcall_ret() only calls preempt_enable(), which does not reschedule on
+CONFIG_PREEMPT_NONE or CONFIG_PREEMPT_VOLUNTARY kernels.  In sleepable
+runtime context, spinning across TDX_INTERRUPTED_RESUMABLE retries can star=
+ve
+other tasks and delay RCU quiescent states, unlike init_tdmr().
 
-Switching to -ERESTARTSYS or retrying in userspace is also not idempotent:
-vgic_v3_lpi_sync_pending_status() clears pending bits in guest GICR_PENDBAS=
-ER
-RAM during restore, and rollback via its_free_ite() -> vgic_put_irq() frees
-unqueued disabled LPIs, silently losing those pending interrupts on retry.
+[ ... ]
 
-Checking fatal_signal_pending(current) instead avoids both spurious
-interruptions and non-idempotent retries.
+> +int tdx_quote_generate(struct tdx_td *td, u16 session_id,
+> +		       struct page *report_page, u64 report_size,
+> +		       struct page **quote_pages, u64 quote_buf_size,
+> +		       u64 *quote_size, u64 *seamcall_err)
+> +{
+> +	int num_quote_pages, num_nodes, ret =3D 0;
+> +	u64 *node_head, *node_entry;
+> +	u64 r;
+> +
+> +	/*
+> +	 * Pass the quote buffer to the TDX module as an HPA linked list. Each
+> +	 * node holds 4KB page HPAs and the last entry points to the next node.
+> +	 */
+> +	node_head =3D kmalloc(PAGE_SIZE, GFP_KERNEL);
+> +	if (!node_head)
+> +		return -ENOMEM;
+> +
+> +	node_entry =3D node_head;
+> +	num_quote_pages =3D PFN_UP(quote_buf_size);
+> +	num_nodes =3D 1;
+> +
+> +	/* Populate the linked list. Allocate new nodes as needed. */
+> +	for (int i =3D 0, pages =3D 0; pages < num_quote_pages;
+> +	     i =3D (i + 1) % HPAS_PER_NODE) {
+> +		if (i =3D=3D HPAS_PER_NODE - 1) {
+> +			u64 *new_node =3D kmalloc(PAGE_SIZE, GFP_KERNEL);
+> +
+> +			if (!new_node) {
+> +				ret =3D -ENOMEM;
+> +				goto out_free_nodes;
+> +			}
+> +
+> +			/* Write the 'next' pointer. */
+> +			node_entry[i] =3D __pa(new_node);
+> +			node_entry =3D new_node;
+> +			num_nodes++;
+> +			continue;
+> +		}
+> +
+> +		node_entry[i] =3D page_to_phys(quote_pages[pages]);
+> +		pages++;
+> +	}
+> +
+> +	r =3D tdx_quote_get(td, session_id, report_page, report_size, node_head,
+> +			  quote_buf_size, quote_size);
+> +
+> +	*seamcall_err =3D r;
+> +
+> +	if (r !=3D TDX_SUCCESS)
+> +		ret =3D -EIO;
+> +
+> +out_free_nodes:
+> +	for (int i =3D 0; i < num_nodes; i++) {
+> +		node_entry =3D node_head;
+> +		node_head =3D __va(node_head[HPAS_PER_NODE - 1]);
+> +		kfree(node_entry);
+> +	}
 
-[Severity: Low]
-Should Documentation/virt/kvm/devices/arm-vgic-its.rst be updated to list
--EINTR in the KVM_DEV_ARM_VGIC_GRP_CTRL Errors table if this ioctl can now
-return -EINTR to userspace?
+[Severity: Medium]
+Can node_head and new_node pass uninitialized slab memory to TDH_QUOTE_GET
+and read an uninitialized next pointer in out_free_nodes?
+
+Both allocations use kmalloc() instead of kzalloc(), and the loop only sets
+entries for pages < num_quote_pages and the next pointer when chaining a new
+node.  Unused trailing HPA slots and the final node's next pointer remain
+uninitialized, which can cause TDH_QUOTE_GET to fail or walk bad addresses.
+
+The final iteration of out_free_nodes also unconditionally reads
+node_head[HPAS_PER_NODE - 1] on every call, including -ENOMEM, triggering an
+uninitialized heap read.  Allocating nodes with kzalloc() and skipping the
+next-pointer read on the last node avoids both issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204175740.2153=
-746-1-pbonzini@redhat.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204182022.3242=
+30-1-peter.fang@intel.com?part=3D1
