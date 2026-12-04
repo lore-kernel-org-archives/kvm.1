@@ -1,107 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796393464;
-	b=NRLaeSeGP5gwpSgUYie1YCaSypDnFqHUNNwRx9ZLZfc65YapM3wxkgoEKYGTsM0jH80v
-	 jWMXPxfN6ACbnNWAQcvPCoA89+Zgj699bGspgXcif0RjOcb+aUCltX4shY2O4ADd9k5gP
-	 c9GcAiElGs28KQCPz7TmpJTDGiUGgG0QjHQCGXPcAMc2+/JjofCeMHUzvh0iD4Qg1CcM3
-	 EWnk/IISAeRjK6PthlRKWScYVUHkDM19AAjISo2THj+IP1rSoBerPtnMtM2UddMj1ZonR
-	 NQ0JGJgOzNYG+U8MCl/sZNzRLT5Mvbro4FUfrOGH832hGWmCZVbfoP4pRyv7wkfmtRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393464;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=i31nnfv7G7MUlgTzyEb3ytRga74YOt1/Df06VDRASj4=;
-	b=Ez5bM+p5/2/rsLIUU1J9TbPa+si3PS+GwDuVhwCNM8vDlqzkAu1iqewEHt4QPE1+fIWJ
-	 8tGORJn7aUDF0uaPiuDtm/zFPhkmrZEWGifr0Yo93mnpHwKz1aY20rXukIKZ/9YDdkigr
-	 9hWyt3lpOElgzKN0ZQ8WbhP09P43MSAb9PoGZuMIya75WdlOGNOgs4rS4pxHRSv7KEqjO
-	 rroig78l1Ael7iNm+Jc+zC9xVoeVj/eWBs8vkZKz2A55USwYGrWShdKArNqRV+pOTVK9+
-	 O8arkubGajwT86hfg8BEjJiv4txeHE2eMLgX7qkD7gDzzt/3qJGVKn7htTtnr1yA4UA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZmEhmr5J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.11
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012011.outbound.protection.outlook.com [40.107.209.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796393476;
+	b=Ok5jJqwD22jooTFSpl63WFNuwTtoXjep52I67UI0a+Xzk5bp4HaKF/RmdTD8UTdIFGaK
+	 9B9JJKaxOYpAPHsd3snhR8zSAykyi5hZ7rJ+FArp1h1KuecZ+KarXqSYxjhVRyVVUDJfT
+	 3yhjRruU5COUmrvevToPVJLu54KBP/QA9PqVpJ0pLGZh0ci7yTnXnKfdLLVMv5ara7WfI
+	 P2ATvhUQZL+9ffjqyiOsE/cnfg2+LaH5KQLYHhcdfxLJC4knqPk99Y8yiV8bgA6+6EkY7
+	 cPP/azn9gFPVP+Vmi0b0/Et+ftkktllWCtuVtZ2ZrAUSqnhP3//dTvLHxo141VBMIVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393476;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Wv4NZZLLvzye+jVEZQzUtxnC4Z12cd56xRZpWSFqiFQ=;
+	b=ad1nVJcLVwDWrwzDcoxRxlWG1sq3AxbtlmYQFA2o5XNoRn/KY/0XZ2qB/YstvdZJg0Vs
+	 yvyRTJ5A9CO7JAts0tcUPAp8XdWFrxQPOkjymHRGKNA4F+BFLhVZi5YuCdpArp7BR/Jp+
+	 V5WmGBSUCmks382BR7qQx1vtltcbIzwlZS37Z+uxsfRjZ9HFPDTsT9UF30GEBeMN5z81l
+	 zvnWThFVYeN4Z4zULilo9il3NhxWQgx3BTF88wohQERh23350DfPwZwx/CL2TGQMevjYw
+	 pwLf+5VCeJQNxN0Gtgb/Jxpr33ny8bVnPdfif5VMhRgttHKWnzrDz+EQ/VNMNrqDAew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHMj2SCU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B561D606A322;
-	Fri,  4 Dec 2026 14:11:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B561D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE29606A683
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 14:11:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZmEhmr5J
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QLXaFqLED598DPgtVXKxXo6/6J5fZlloou/12Ee/lQduSEI0ieZpjCJCemjuwCnpIkKbbLguo930lcxBdWZdr0dhJ8hTVvgqWak33qYBqx5Bni0hjI2md9subopB0L+3yYOS+iXOIvA7MEqjf9I05ll+iDKifi9Z46P/nlkUAC9EMdGUPJlz9nagChFOFZnRnluRUrsXS+/MNPuwqSG12hVU6YDa0vf5kPBEuwwpwxnqEfB0fcdjOliDGqE7S6HPVveTmuS0x8m3FZc9eN3ktiwPzvsGdLD3OJBLKxJKjm1b0n0uFIaBX/6AJa/ek8KpbraObnc+cGjxu0enUAHHuQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=i31nnfv7G7MUlgTzyEb3ytRga74YOt1/Df06VDRASj4=;
- b=vfow1RKAEg/YiCA2Or9R5V7+JYnsXOi2fL2Fpo5o1I/qhhI4ByRVMfqhgArFoSfuSJGGtgamZoINMZabPyFWGvFzuymxKVtJxsmrNrG+3cUh+S/apK3v39sld4vL5R4vxHXQ7vbMimD4B3FZA/k9HQ+7UbKDcAPjvZ2j9cJwphdpn4FHmO1qDcc9wfZhNjgR0SAJUkXoY8f28iaMSn2vslqRFQ5cfqK1kT9qWFV6gDIjjTr4RtOJvHdYZ5Zbf1mB+rN+to8u93RhaiYITc6TfwvbSFRUCjLZ/9JSM0KjRb0VC7XnmZvTGtHFDdmOj2ZhIQJLW8H5681JXIxOezHqQw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=i31nnfv7G7MUlgTzyEb3ytRga74YOt1/Df06VDRASj4=;
- b=ZmEhmr5Jl86hpjZWipQYU3yAr3YPHXI9evCb+v5ha8t/AimCeYRCOfUMq+JZYfmdsMlJ3IoRW3lRnImppkYHdAwGd5BdjB/GiyTyCfK98hU3yy6aEffO4hNolYD3yHNSd0FD28lg/c4Kl9t9ZYDMQNcrbKv0N5qjwZ0/Jy0IwLLw2Ms/EajnAc2U1Zg5R0rkF/1cmaHlkw86Z6PmccKe5qKCzftkob2bkKnwF7f3qOe3uT77sELVqbstsxR7tZ6H2LjoJ1BZfK4FCgr2qBkiKq5kW7ng4m+NBDa2Pwi+DgBHVSSFQB+NmfnOqIREWXee3SDUrxMsKUk+B+zZOr7RQg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by MN2PR12MB4079.namprd12.prod.outlook.com
- (2603:10b6:208:1d5::17) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 14:11:00 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
- 14:11:00 +0000
-Date: Fri, 4 Dec 2026 10:10:58 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Alexey Kardashevskiy <aik@amd.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
-	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
-	Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm 1/4] attestation: Start the new subsystem using
- tsm_report and mr
-Message-ID: <20261204141058.GC1691862@nvidia.com>
-References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
- <1-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com>
- <20261203110136.GP31440@unreal>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203110136.GP31440@unreal>
-X-ClientProxiedBy: YT3PR01CA0115.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:85::26) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHMj2SCU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A1301F00931;
+	Fri,  4 Dec 2026 14:11:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393476;
+	bh=Wv4NZZLLvzye+jVEZQzUtxnC4Z12cd56xRZpWSFqiFQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IHMj2SCUVXByfkx7upb7bdOE1kyNreqZn6Nr9arTlLL68BngvA3Q3NZH59VifhUK9
+	 jpUGzbrsOVVkq6wEnAHS0ktLwlKKqggYBDrZhqjIixedz6gr5m1QrLqU8R6EVSpWMx
+	 BvrrEq4sTs5T2SieqLuOORwPOYh74lhHwTHKKkiOS8kAEbyRPQ8Qohb5IIlqo6glCH
+	 Y6HZCGz10rtSaw854ikkJoQKd3u8gtpsD7ZMBCHenzpf8TUfaiFmDOKcOH2ZwvW9Xa
+	 2uRQz3oZYjqUMZU6rICNTgvrUJV3ox+HLue5QioQkr7r4Hcqub0eSqpscUjxQ4d5VI
+	 XObo8o5QtpStw==
+Message-ID: <sashiko-outbox-249935@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] KVM: selftests: riscv: Add G-stage binary stats
+ test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Bingyu.Xian <shanbeeyoo@gmail.com>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261204132651.413976-3-shanbeeyoo@gmail.com>
+References: <20261204132651.413976-1-shanbeeyoo@gmail.com>
+ <20261204132651.413976-3-shanbeeyoo@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 14:11:16 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -110,77 +60,135 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MN2PR12MB4079:EE_
-X-MS-Office365-Filtering-Correlation-Id: 337d498e-613b-480e-4a39-08df52106c52
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|7416014|376014|23010399003|11063799006|4143699003|22082099003|18002099003|261022075727099003|10067099003|56012099006|261028144727099003|261026121527099003|261022105027099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	HoZAPH8LUCiRQkgkjAWlYJ9vag270uK8Jw+y5VEpnD41xRY693AKjJ3+feCY2m2MYtXsWEyoYKgMZLSf0zIFmP2OcKZrWTrO7e7MPiq/Y4BcbIkaJ4xk0pOM6QNFuQFkZwWR8G2Exedzrall2MwJBq/JognPh+vkBQHIEBkAaoqiAYGTF2cyFg8RPzMziAflnYOGT3x8DbvMjg08r0U2Beg8d6EG1ZyOEhvDVVWhHGyaDaRqEcBKXsvg0gBDkrCxcFack3sMDZAtJlsFl6xCP/oP4qbGoCmZCRVhdpGHbuszwCTFLKRGKB5mtZ2CGXWelvJyXE7wJT/D6qpBxUiBnkiRRHwrF0TJJrJMTbYhglf3LFRjf1Whut5/S9hzTJrVh/+VV1LKkpxTNjkTh6CNYV/HF0UTBAG5Z/i1dxmVlQJ8I8eRYPZrjdkDF7ESv9ThH2Jx3TYKgg4+1yeVciztdVQdbi1MMd4ORljgs5mQwKyyAIf3lHpzhKUl+7ZmRjX34Pgymn+NVHiTMRGH/qGEkxnch4o9dWNsDfMEZqbJVmJ8JgHShBoI6mtdPUk3C3xvoIG/kGv3/lsDunP/KdUbqoyBFExls8BWRHhaoAXS2ou/0iLtid5AtERnfzkVKdhhynh63Yj40EJBrQoChtV3mo741L8o1Le4X2umJq6YxRY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(23010399003)(11063799006)(4143699003)(22082099003)(18002099003)(261022075727099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261022105027099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?eZlkMONZFw3IgKfj1OVEw3q724YaxF68YahOKiqnbIIDeyV35kMfvEjGIGmt?=
- =?us-ascii?Q?xoCdY/perxWBrOEIk5pE2ulJyoJMrET9/DEYhhmG2S3c8eEt7o0ubHEnBPDz?=
- =?us-ascii?Q?SFOYZ76299zRYp3RtqH8NwhMvX0/ExzWOpPR88StrWoVhUm2yVl8m7YMbqU5?=
- =?us-ascii?Q?1qAVHzaWVbPdXcnMZfkj3Ii4EkAoygmgC2DdSvGawZMMo2fos4AVhJ0v8pEl?=
- =?us-ascii?Q?BVahbWzqnPHsJ2RF/llqgor5ubPVozP6ci2Y1mrDSKOhbVyGHXum8oSFjstA?=
- =?us-ascii?Q?KCk0Q2lEEEHWFmK0NThDv4VP6zBOl1bZjdePmrnC5OcEiRkKCO0j9RN3Ej4U?=
- =?us-ascii?Q?8GDCW3W25tZhKXosu/NrEx96a2JDkcm7kFmO3PiW0ZGWA65/VkNt6geYI4yV?=
- =?us-ascii?Q?bT7LxVROgBaVzFFvV6RMtrbG+q4QrcqceE43XFbsw/FRKODaTai3nflVDalG?=
- =?us-ascii?Q?Gvs0iV5bh3HWNWpWVxioYWzXKGXvWCf4vz+a7N9XIctvXShATpA7jQANIUSR?=
- =?us-ascii?Q?d8CM7hXRO78PdnumjIBhuJQWVMbOFFGbVq79uDonSnyW4t5XuMGIOR8pRxS5?=
- =?us-ascii?Q?A/kFhpx711J3FGXFmOjCFpKFm2UZkj20eLYaau1pWNpz95Oqs3Wcz2gZrPc9?=
- =?us-ascii?Q?nu1sN7rYmAUV1svO9bYE2ePkanFzkgj3ETUH6BhUunDfFrpZNvhQCFtLkgkc?=
- =?us-ascii?Q?iE5/TqsdI9Wmqu6CEM8pZoJSx2inpdRIrJNmpmr6+T/C+XhLBLZuWWv9/WcH?=
- =?us-ascii?Q?o3atnUYe8hku1vg2HTDwA1XeYViRMzSPu3rGFBCxbnxsxz6eHtmv0EvxBfN1?=
- =?us-ascii?Q?FLXRpSHRPk/wqG39/6QAbeJpiqdw6vZ8rFbnaCB6wqhNg9ncoojYMmN+WrcW?=
- =?us-ascii?Q?1zCff6pHW08+3AkJwsT8GiQNY4Bd2Dg7ty45GsFwh1lTNbwO1o3LHvUUC95X?=
- =?us-ascii?Q?9WRrUg/L1MrxLPoMyvj3CPVu5DuC/R3e970dVgKWVErzCd+P9epXu5NXPY1O?=
- =?us-ascii?Q?tfoYi5eDpURDAV7qskOFpfNDOPUufdiDDUXFyx7B8ucM5UGEDrgvwRTYv9tY?=
- =?us-ascii?Q?g6hZ7ZCEvGl0ao2DfOUQ5pXrtGq3b+DeSAFXdKwITWc+VUc9VMO49m0rniwX?=
- =?us-ascii?Q?DPkdoIsQ6P7Tov+YiUD/7OzcXtD/AiEE+IDyseUTyNLU4dJDsPKuFB0kuS7+?=
- =?us-ascii?Q?Nl69JG8AF2VcErXby/L4guyHwP9J9h0XK4W64/gMPojJDxGU2IW4VP+NW/XJ?=
- =?us-ascii?Q?Vwr0LKCo54Pm9zfa4jlacVz21WuYoCEG2P5WOfXSngofRopJDWifM7dna0gD?=
- =?us-ascii?Q?xAe4akI4ddrVb4CceQFk7YMnJBBBsyW9Uph9WyfmMUCeOTMD7SHv8U67yZb5?=
- =?us-ascii?Q?O1Y9r661YWGjYyIOpnnoIs9XHRKcIw2F3EsMM1saO2cRL3tOFXJ3vtwTMblG?=
- =?us-ascii?Q?D4ZdcOcaPOHSmUHGve0/Cq0DF//0xmvBvZWVn0hnjDdq7nGbipSbCCHaJ6v5?=
- =?us-ascii?Q?rvVmhW1m4XjTru2JFyT9LwiZroki50nrR1GHq76QdlA5Y8u5UgmNoKIGHaBr?=
- =?us-ascii?Q?6+NdOi2+Ojf58kKk7RxNbSwG+q5/dZ/MJt4RGFA7TdgNDXvKS+nZPAu9/S/y?=
- =?us-ascii?Q?JCAnsVRRxZ3i6Pwnmuo+HVngVNyqVpGKZpDtxrSspjeHGX6CNKSe7NFjqANN?=
- =?us-ascii?Q?PGgEOkqVWX2bGaMXCJ65Fq0rNah7PLiR1ID1l6ijfY9hvEx9?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 337d498e-613b-480e-4a39-08df52106c52
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 14:11:00.1496
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Ixqht6nvSKolzxsyCeLUjB2szhHKftP2SMV23N5SA5gi9neo5f++JB4ldrTjqk4F
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4079
 
-On Thu, Dec 03, 2026 at 01:01:36PM +0200, Leon Romanovsky wrote:
-> On Mon, Nov 30, 2026 at 08:52:21PM -0400, Jason Gunthorpe wrote:
-> > @@ -0,0 +1,17 @@
-> > +# SPDX-License-Identifier: GPL-2.0-only
-> > +
-> > +menuconfig ATTESTATION
-> > +	tristate "Attestation and root of trust devices"
-> 
-> I wonder if you really want this subsystem to be built as module. Why
-> not to declare as bool?
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] KVM: selftests: unconditional THP memslot aborts in
+  test_2m_split_lifecycle()
+- [Medium] KVM: selftests: silent skip and mid-plan exit in
+  test_2m_split_lifecycle()
+- [Low] KVM: selftests: missing EINTR/EAGAIN retry in pre_fault_range()
+--
 
-When we get a kapi the in-kernel users can depend on it and then it
-can naturally be forced to non-modular. IMA and DRTM will both by
-non-modular users.
+commit 6f758d9d5cfa8b40a68012d23780e14dac6f19ba
+Author: Bingyu.Xian <shanbeeyoo@gmail.com>
 
-ATM we don't have that and all the existing is non-modular so this
-seems OK.
+KVM: selftests: riscv: Add G-stage binary stats test
 
-Jason
+This commit adds a RISC-V KVM selftest that checks per-VM G-stage binary
+stats (pgtable_pages, pages_4k, pages_2m, pages_1g) across 4K pre-faulting,
+dirty-log write-protection, 2M THP splitting, and memslot removal.
+
+> diff --git a/tools/testing/selftests/kvm/riscv/gstage_stats_test.c b/tool=
+s/testing/selftests/kvm/riscv/gstage_stats_test.c
+> new file mode 100644
+> index 0000000000000..1b74edd501625
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/riscv/gstage_stats_test.c
+> @@ -0,0 +1,158 @@
+
+[ ... ]
+
+> +static void pre_fault_range(struct kvm_vcpu *vcpu, u64 gpa, u64 size)
+> +{
+> +	struct kvm_pre_fault_memory range =3D {
+> +		.gpa =3D gpa,
+> +		.size =3D size,
+> +		.flags =3D 0,
+> +	};
+> +
+> +	while (range.size) {
+> +		int ret =3D __vcpu_ioctl(vcpu, KVM_PRE_FAULT_MEMORY, &range);
+> +
+> +		TEST_ASSERT(!ret, "KVM_PRE_FAULT_MEMORY failed: %d (gpa=3D0x%llx, rem=
+=3D0x%llx)",
+> +			    ret, (unsigned long long)range.gpa,
+> +			    (unsigned long long)range.size);
+> +	}
+> +}
+
+[Severity: Low]
+Should pre_fault_range() retry KVM_PRE_FAULT_MEMORY on EINTR and EAGAIN?
+
+kvm_vcpu_pre_fault_memory() returns -EINTR when a signal is pending before
+any page is mapped, and the UAPI also allows EAGAIN on transient races.
+Failing immediately causes spurious test failures, and the TEST_ASSERT
+message also omits errno from its diagnostic.
+
+[ ... ]
+
+> +static void test_2m_split_lifecycle(void)
+> +{
+> +	struct kvm_vm *vm;
+> +	struct kvm_vcpu *vcpu;
+> +	u64 pgtable_before_split, pages_2m_mapped, pages_4k_mapped;
+> +	void *hva;
+> +
+> +	vm =3D vm_create_barebones();
+> +	vcpu =3D __vm_vcpu_add(vm, 0);
+> +
+> +	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS_THP, TEST_HUGE_GPA,
+> +				    TEST_HUGE_SLOT, TEST_NR_2M_PAGES, 0);
+> +	hva =3D addr_gpa2hva(vm, TEST_HUGE_GPA);
+> +	madvise(hva, SZ_2M, MADV_HUGEPAGE);
+
+[Severity: Medium]
+Can vm_userspace_mem_region_add() with VM_MEM_SRC_ANONYMOUS_THP abort on
+kernels built without CONFIG_TRANSPARENT_HUGEPAGE?
+
+vm_mem_add() resolves VM_MEM_SRC_ANONYMOUS_THP via get_backing_src_pagesz()
+-> get_trans_hugepagesz(), which runs TEST_ASSERT(thp_configured(), ...)
+before the 4K fallback branch can execute.  Checking thp_configured() first
+and skipping with ksft_test_result_skip() or falling back to
+VM_MEM_SRC_ANONYMOUS avoids breaking make run_tests on !THP kernels.
+
+Also, vm_mem_add() already calls and checks madvise(..., MADV_HUGEPAGE)
+for VM_MEM_SRC_ANONYMOUS_THP when THP is configured, so the unchecked
+madvise() call here is redundant.
+
+[ ... ]
+
+> +	if (pages_2m_mapped =3D=3D 1) {
+> +		TEST_ASSERT_EQ(pages_4k_mapped, 0);
+> +
+> +		if (get_kvm_param_bool("eager_page_split")) {
+> +			/* Enabling dirty logging eagerly splits the 2M leaf into 512 4K leav=
+es. */
+> +			vm_mem_region_set_flags(vm, TEST_HUGE_SLOT, KVM_MEM_LOG_DIRTY_PAGES);
+> +			TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
+> +			TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_2M_PAGES);
+> +			TEST_ASSERT_EQ(vm_get_stat(vm, pgtable_pages), pgtable_before_split +=
+ 1);
+> +		}
+> +
+> +		vm_mem_region_delete(vm, TEST_HUGE_SLOT);
+> +		TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
+> +		TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
+> +		ksft_test_result_pass("2m_thp_and_dirty_log_split\n");
+> +	} else {
+> +		TEST_ASSERT_EQ(pages_2m_mapped, 0);
+> +		TEST_ASSERT_EQ(pages_4k_mapped, TEST_NR_2M_PAGES);
+> +
+> +		vm_mem_region_delete(vm, TEST_HUGE_SLOT);
+> +		TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
+> +		ksft_test_result_pass("2m_slot_4k_fallback_and_unmap\n");
+> +	}
+
+[Severity: Medium]
+Does this branch report a false pass when eager_page_split is disabled or
+when 2M THP backing is unavailable?
+
+When eager_page_split is false, the dirty-log split assertions are skipped
+but ksft_test_result_pass("2m_thp_and_dirty_log_split\n") is still emitted.
+When pages_2m_mapped is 0, 2M mapping and splitting are never exercised yet
+the test reports a pass under a different name instead of calling
+ksft_test_result_skip() with a reason.
+
+In addition, get_kvm_param_bool("eager_page_split") calls
+open_path_or_exit(), which invokes ksft_exit_skip() on ENOENT or EACCES.
+Calling it after ksft_set_plan(2) and test_4k_lifecycle() exits mid-plan
+without freeing vm.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204132651.4139=
+76-1-shanbeeyoo@gmail.com?part=3D2
