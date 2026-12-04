@@ -1,74 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416163;
-	b=U7dZvV9OkupbrzDE3JQA8aoDor6Dc+g8uM6fPO+ZrH+RPmGyzJDtWY95WO+iTlyhuHIj
-	 JkaVsvpnMbYEKZ2gXkx0J9PmqT51bVoAWuWFa5nCfgOIrHgfGoQDxwzjLjQyFJpWLH9tP
-	 dEntEL/FwnZRQZYMsGDtZ0v+zt/xb0t6usgHlI33uQAohlK/dYNRA6A6Qk1e3MmMErEU2
-	 dz5fTOwaj9qSO+7EyX8lEc+qJPjBWwI/vuEiPBcUIPJP1dicBsVvEUZFYUiQ7O8NIZzU3
-	 NPx2Sks59kaw7hDjQxsPx1V3Y9bQtut/NymwYHbS9LKhBCCY7eud5S/WXB+LEMqTNfg==
+	t=1796416489;
+	b=TN1MSSZURUZ18/j+9bsUapak2UenYqLdRmurfxABUz5Ai9q9BjUwOA65dOtr54Vjyf+H
+	 IpXPlVX+KXdJ9AJqBnJVTVhSVAPYBa4mJzemGbYCDPlrZx5Ut3PDeEjklEBs/H7dlCCxO
+	 nsL/m02OVvbs2aJnwjrtfcsbPAGDaZ8GVtp+QqQ+E1q8WD3bbDkJQx67WLFrF+wQYeG9t
+	 yAEUJaRLRrd8z3QZx4dvPRv/Jx0p0K2w3E04+0VTSJ4YdMDJc5ZIReNIQiKMgBfWFK53h
+	 3KvryBypsGm3blvp0ui2tdXHNBaXlURhrPvSe9RNc3/Ebyk9bdEYRGU86jImcD0VGnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416163;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=IBGRTcXBR6IOOcUbmti6LjCz2aePe6Q8Ej9fmL0SlQo=;
-	b=BMmsAoBp20+OSMDmu5PytxOVrYqOLMJP/A8AcUHgYVpLun9PHi8WP8Wpgu6O1VBJVx1s
-	 1ia16c0+ByDk10lF/eyNLslI9ag4P2U0AM8Aptuom2qhRoULWOjrICBv5Elabac9WRmqE
-	 q2V3NH6l7VzT6FZNlQITAJ8YaAO6rGEHoPxtYUagKbIrulDYvCUWbrtAlf+aqbMHRW52t
-	 FjUhvtUNYXzdwBfJ9ansMOcUdNYGu0/qIDG3Oy6TBrUkR918U7qEpI9Fs515J44fNmWtg
-	 CCTs73nHRi1kq+ddgIfLJ/hSxhJVLNr3L8TeNhFmtXbqooLQajvyfGPEA24k1N0vqhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796416489;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
+	 In-Reply-To;
+	bh=WMJn1RLL8V1/kZEcKQDEQ+Xzx/9rMEnx5fwAFhS2fp8=;
+	b=AWLum2C+mMHZ+hLqqiLEomFd/UMlq5iT14c2SqBZwNu/S4Skeg8lvdmzeXKsq5Xs5TEJ
+	 SQszAdcIPsDZ/lVqv8zXrmdtjnk9Y3qGEDpiAEPtuvjWynE0Kz8VibKagIb+Ky/u0NrE/
+	 C8suEFMbQukV8534S670YU3d+y7c/gMXMf8LW/GFDuHekn2W2w01lOuK6SroB86k69K/j
+	 tifzdl3G3wCm6YeqLh2cQx4+k9E+C30n61LRM3PF1SmPlQqSdau9wqXG99R1Fs2aQuNVl
+	 VO4K0h1Pn/R91BvNC1+OQ4pWi4UadFr/exLuu5t9tAMHciOgH7T1hHZUvgxiy0nJ/aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cM25gXUG;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MRn5AJh0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0B0606A32C
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 20:29:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF0B0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF24606A322;
+	Fri,  4 Dec 2026 20:34:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cM25gXUG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796416162;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IBGRTcXBR6IOOcUbmti6LjCz2aePe6Q8Ej9fmL0SlQo=;
-	b=cM25gXUGaw5C19xeXJ26stNIaDQVjBk1Pzkk8hfIPYyQsVoLJYpsCOBdNky68oUTHX5JEu
-	Elb+l413n/5ZHgzqGR/io2GaoeY1ZN0hr9UqU/Lyc3/KywY1bQWL96FEo4sV3kW/AUo5h6
-	sT2ZMLNwhGzDxdh/nKRyOSm/gEQm7ww=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-640-eTEuaJa8NT-kTjDxfb-MIQ-1; Fri,
- 4 Dec 2026 20:29:18 +0000
-X-MC-Unique: eTEuaJa8NT-kTjDxfb-MIQ-1
-X-Mimecast-MFC-AGG-ID: eTEuaJa8NT-kTjDxfb-MIQ_1796416157
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A920C18B5F88;
-	Fri,  4 Dec 2026 20:29:17 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8F37FBBD;
-	Fri,  4 Dec 2026 20:29:16 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: Paolo Bonzini <pbonzini@redhat.com>
-Cc: linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org
-Subject: Re: [PATCH 6.1.y 00/24] Fixes for various (mostly x86) KVM vulnerabilities
-Date: Fri,  4 Dec 2026 21:29:15 +0100
-Message-ID: <20261204202915.2226192-1-pbonzini@redhat.com>
-In-Reply-To: <20261204180423.2168641-1-pbonzini@redhat.com>
-References: <20261204180423.2168641-1-pbonzini@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MRn5AJh0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 961D71F00936;
+	Fri,  4 Dec 2026 20:34:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796416489;
+	bh=WMJn1RLL8V1/kZEcKQDEQ+Xzx/9rMEnx5fwAFhS2fp8=;
+	h=Date:Cc:To:From:Subject:References:In-Reply-To;
+	b=MRn5AJh0wy85bA2YuhtW9FDxyZAymQbUGus/p2V2s46FZCgyozgUzEts4M1vU9Xbs
+	 hV1GbJ/++zLSemB7LGxq+DepHRp+0QwuX1zYiKuJlQ+l2sMCQ5B3m14LpDERL7piW8
+	 XZFInGHYsZ7gHzYz4rYUygaQJmOWdfWLbbOiIhEpzPDJnIAwU1rMHthZ46taSe0hTM
+	 +UsuEi9qOYqxtYEfop2uAmq0lPQRz8RUVD2kDaSOgwVuXu6FBqeSwmREFu5hPl4leZ
+	 qBDaXCB8Z2iUDospmwIeVqD78kLhDeY20qYL6w9dgX9dRkI7k7Cn92iaLFXr/pbJhv
+	 OXJfdr9RA+0cQ==
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,106 +48,199 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 21:34:39 +0100
+Message-Id: <DNC8HTLDBCMJ.10K09HGVNY1IZ@kernel.org>
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
+ <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, <xinmengs@nvidia.com>
+To: "Alok Kumar" <alkumar@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v6 20/34] gpu: nova-core: vgpu: add VRAM slot pool
+References: <cover.1796191007.git.alkumar@nvidia.com>
+ <626c495fc37f20e1543cc04ce5daad049e5b7484.1796191007.git.alkumar@nvidia.com>
+In-Reply-To: <626c495fc37f20e1543cc04ce5daad049e5b7484.1796191007.git.alkumar@nvidia.com>
 
-I didn't mean to send this, as it was prepared but (clearly) not tested.
-Too many branches to send out...
+On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
+> +const VRAM_SLOT_MIN_ALIGN: u64 =3D u64::SZ_4K;
+> +// `VRAM_SLOT_MIN_ALIGN` is used for alignment.
+> +static_assert!(VRAM_SLOT_MIN_ALIGN.is_power_of_two());
+> +
+> +/// Describes the VRAM layout used by vGPU instances.
+> +#[derive(Clone, Copy, PartialEq)]
 
-I do intend to test and re-post it, but it will take a few days as there
-is a public holiday early next week.
+Please avoid Clone and Copy for this, if we need to make it accessible
+VgpuVramSlotPool can provide it via borrow.
 
-On Fri, 04 Dec 2026 19:03:59 +0100, Paolo Bonzini wrote:
-> Loongarch:
-> - Flush TLBs *before* dropping mmu_lock
->
-> RISC-V:
-> - Flush TLBs *before* dropping mmu_lock
->
-> x86:
-> - Flush TLB *before* dropping mmu_lock, and flush them entirely
-> - Flush TLBs if child SPTE is zapped when splitting a huge SPTE
-> - Pin kvm->mm prior to borrowing mm when setting event channel
-> - Disable hypervisor (VMX Preemption) timer if TSC deadline wraps
-> - Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC
-> - Ensure guest FPU is resident in hardware when updating actual XFD MSR
-> - Ensure pCPU is valid before sending IPI to deliver posted IRQ
->
-> Generic:
-> - Invalidate all GFN=>PFN caches when VM and/or its process is dying
->
-> Paolo
->
-> Hou Wenlong (3):
->   KVM: x86/mmu: Move round_gfn_for_level() helper into mmu_internal.h
->   KVM: x86/mmu: Fix wrong gfn range of tlb flushing in
->     kvm_set_pte_rmapp()
->   KVM: x86/mmu: Fix wrong start gfn of tlb flushing with range
->
-> Jun Miao (1):
->   KVM: Fix comments that refer to the non-existent
->     install_new_memslots()
->
-> Kyle Zeng (1):
->   KVM: x86/mmu: Flush all TLB entries, not a precise range, when
->     yielding
->
-> Peter Zijlstra (1):
->   ptrace: Convert ptrace_attach() to use lock guards
->
-> Sean Christopherson (18):
->   KVM: x86: Grab lapic_timer in a local variable to cleanup periodic
->     code
->   KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge
->     SPTE
->   KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes() out
->     of __rmap_add()
->   KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC deadline
->     wraps
->   KVM: x86: Reset local APIC timer metadata on RESET, INIT, and
->     KVM_SET_LAPIC
->   KVM: VMX: Retry APIC-access page reload if invalidation is in-progress
->   KVM: x86: Use standard mmu_notifier invalidate hooks for APIC access
->     page
->   KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may
->     block/yield
->   KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event
->     channel
->   KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release()
->   KVM: WARN if there are dangling MMU invalidations at VM destruction
->   KVM: WARN if there are in-flight memslot updates when a VM's process
->     exits
->   KVM: Set mn_active_invalidate_count when the VM's mm is released
->   KVM: Invalidate all GFN=>PFN caches when VM and/or its process is
->     dying
->   x86/fpu: Bail early from guest XFD update if XFD isn't supported
->   x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU isn't
->     in-use
->   x86/fpu: Ensure guest FPU is resident in hardware when updating actual
->     XFD MSR
->   KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted
->     IRQ
->
->  Documentation/virt/kvm/locking.rst |   2 +-
->  arch/x86/kernel/fpu/core.c         |  37 ++++---
->  arch/x86/kvm/lapic.c               |  79 ++++++++++-----
->  arch/x86/kvm/mmu/mmu.c             |  75 ++++++++++----
->  arch/x86/kvm/mmu/mmu_internal.h    |  14 +++
->  arch/x86/kvm/mmu/paging_tmpl.h     |   5 +-
->  arch/x86/kvm/mmu/tdp_iter.c        |  11 +--
->  arch/x86/kvm/vmx/vmx.c             |  53 ++++++++--
->  arch/x86/kvm/x86.c                 |  16 +--
->  arch/x86/kvm/xen.c                 |   7 +-
->  include/linux/kvm_host.h           |   7 +-
->  include/linux/sched/task.h         |   2 +
->  include/linux/spinlock.h           |  26 +++++
->  kernel/ptrace.c                    | 154 ++++++++++++++---------------
->  virt/kvm/kvm_main.c                |  78 +++++++++------
->  virt/kvm/kvm_mm.h                  |   2 +
->  virt/kvm/pfncache.c                |  12 +++
->  17 files changed, 374 insertions(+), 206 deletions(-)
->
-> -- 
-> 2.56.1
+> +pub(super) struct VgpuVramLayout {
+> +    // Firmware ID of the vGPU type this layout was built for.
+> +    type_id: u32,
+> +    // Maximum number of slots with this layout.
+> +    max_slots: u32,
+> +    // Size of the framebuffer for a vGPU instance.
+> +    fb_size: u64,
+> +    // Size of heap for a vGPU instance.
+> +    heap_size: u64,
+> +    // Alignment of the framebuffer for vGPU instances.
+> +    fb_align: u64,
+> +}
+> +
+> +#[expect(dead_code)]
+> +impl VgpuVramLayout {
+> +    pub(super) fn new(
+> +        type_id: u32,
+> +        max_slots: u32,
+> +        fb_size: u64,
+> +        heap_size: u64,
+> +        fb_align: u64,
+> +    ) -> Result<Self> {
+> +        if max_slots =3D=3D 0 || fb_size =3D=3D 0 || heap_size =3D=3D 0 =
+{
+> +            return Err(EINVAL);
+> +        }
+> +
+> +        let fb_align =3D core::cmp::max(fb_align, VRAM_SLOT_MIN_ALIGN);
+> +
+> +        if !fb_align.is_power_of_two()
+> +            || !fb_size.is_multiple_of(fb_align)
+> +            || !heap_size.is_multiple_of(VRAM_SLOT_MIN_ALIGN)
+> +        {
+> +            return Err(EINVAL);
+> +        }
+> +
+> +        Ok(Self {
+> +            type_id,
+> +            max_slots,
+> +            fb_size,
+> +            heap_size,
+> +            fb_align,
+> +        })
+> +    }
+> +
+> +    pub(super) fn max_slots(&self) -> u32 {
+> +        self.max_slots
+> +    }
+> +}
+> +
+> +/// A description of a VRAM slot.
+> +///
+> +/// All device accesses and mappings of its regions must end before drop=
+ping the slot.
+> +#[must_use]
+> +#[expect(dead_code)]
+> +pub(super) struct VgpuVramSlot<'pool> {
+> +    /// Framebuffer VRAM region.
+> +    pub(super) fbmem: VramRegion<'pool>,
+> +    /// Management heap VRAM region.
+> +    pub(super) mgmt_heap: VramRegion<'pool>,
+> +    /// Index of this slot.
+> +    pub(super) index: u32,
+> +}
+> +
+> +/// A pool of VRAM slots, split according to a [`VgpuVramLayout`].
+> +#[pin_data]
+> +pub(super) struct VgpuVramSlotPool {
+> +    #[pin]
+> +    backing: VramBlock,
+> +    layout: VgpuVramLayout,
+> +    fb_region_size: u64,
+> +}
+> +
+> +#[expect(dead_code)]
+> +impl VgpuVramSlotPool {
+> +    /// Reserve the VRAM for all possible slots of `layout`, and returns=
+ a [`VgpuVramSlotPool`] that
+> +    /// can provide these slots.
+> +    pub(super) fn new(mm: &GpuMm<'_>, layout: VgpuVramLayout) -> Result<=
+impl PinInit<Self, Error>> {
+
+Please make this return impl PinInit<Self, Error> without the additional Re=
+sult.
+
+> +        let max_slots =3D u64::from(layout.max_slots);
+> +        // Keep guest VRAM slots contiguous so each starts at `fb_align`=
+;
+> +        // interleaving page-aligned heaps could misalign later slots.
+> +        let fb_region_size =3D layout.fb_size.checked_mul(max_slots).ok_=
+or(EINVAL)?;
+> +        let heap_region_size =3D layout.heap_size.checked_mul(max_slots)=
+.ok_or(EINVAL)?;
+> +        let pool_size =3D fb_region_size.checked_add(heap_region_size).o=
+k_or(EINVAL)?;
+> +
+> +        let backing =3D mm.alloc_vram_range(0..pool_size, cv!(VRAM_SLOT_=
+MIN_ALIGN))?;
+> +        Ok(try_pin_init!(Self {
+> +            backing <- backing,
+> +            layout,
+> +            fb_region_size,
+> +            _: {
+> +                if !backing.range().start.is_multiple_of(layout.fb_align=
+) {
+> +                    Err::<(), Error>(EINVAL)?;
+> +                }
+> +            },
+> +        }))
+> +    }
+> +
+> +    pub(super) fn max_slots(&self) -> u32 {
+> +        self.layout.max_slots()
+> +    }
+> +
+> +    /// Returns `true` if `layout` is identical to the layout used by th=
+is pool.
+> +    pub(super) fn matches_layout(&self, layout: VgpuVramLayout) -> bool =
+{
+> +        self.layout =3D=3D layout
+> +    }
+> +
+> +    /// Returns the VRAM slot corresponding to `index`, or `EINVAL` if `=
+index` is not a valid slot
+> +    /// index for the pool's layout.
+> +    pub(super) fn slot(&self, index: u32) -> Result<VgpuVramSlot<'_>> {
+> +        if index >=3D self.layout.max_slots {
+> +            return Err(EINVAL);
+> +        }
+> +
+> +        let fb_size =3D self.layout.fb_size;
+> +        let fb_offset =3D fb_size.checked_mul(index.into()).ok_or(EINVAL=
+)?;
+> +        let fb_end =3D fb_offset.checked_add(fb_size).ok_or(EINVAL)?;
+> +
+> +        let heap_size =3D self.layout.heap_size;
+> +        let heap_slot_offset =3D heap_size.checked_mul(index.into()).ok_=
+or(EINVAL)?;
+> +        let heap_offset =3D self
+> +            .fb_region_size
+> +            .checked_add(heap_slot_offset)
+> +            .ok_or(EINVAL)?;
+> +        let heap_end =3D heap_offset.checked_add(heap_size).ok_or(EINVAL=
+)?;
+> +
+> +        let fbmem =3D self.backing.region(fb_offset..fb_end)?;
+> +        let mgmt_heap =3D self.backing.region(heap_offset..heap_end)?;
+> +
+> +        Ok(VgpuVramSlot {
+> +            fbmem,
+> +            mgmt_heap,
+> +            index,
+> +        })
+> +    }
+> +}
 
