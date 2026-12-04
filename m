@@ -1,145 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796362965;
-	b=gd2ZRD5RY1FXh/FP/wlixdWEDY/9CRbJG/mJ2jfBmYR4FllAoig6q/TG3NrFaTsT6Vvl
-	 ZzL9nP8v8dPRenbJ0nFq6KyKkpGRhzzToK7iBSwzJlRvj8WRI9Qxmq+kdSNICwtC4Ke0d
-	 utiXuThYU9YTIPkYC7hGgHg1HyjFJvoO5lqVrP56cm8raW9pRdx5yklDMbMYI+6jJ2gbD
-	 haxINSImBsOMo/wvCeSlVsfZz4JhdIQbDfRtQKUzSxnKD3QnyDMgKMfPbG19YuPQfOhND
-	 yGOGi4TVKRsB6aYzjLAhnhKAAHNWVArxPpeYqQNGZH4oDL/D/ZhjQIJfpWmJOuQPJow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362965;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796364893;
+	b=J6wwi6EsjjrW99qLVyfsUwwLZx1zwQGoLet9z6eFAtlmNNZuR1XT6iwmCv12ZvVd5Yhq
+	 lLQ/Zxd/N2WVzXoWKP/T1yMXlZJLWzK2o6if+buBRls504Gs1Iya45PawACgNQOhl7T0k
+	 TnJNTJAz8TJEuHJBEbswmxI0guWsXq2i2VwJEano9lnHde+6Zi/qMNUD7jVbrcwCbHPTr
+	 uUexIo0tClQn7TW2/EUoj2dGOY/180r7FZws2/08Ue+3FunvfNMKLuWMwotMTM9YpFUXT
+	 tieXsFC5Qhj7lCwhJsfjIcWI6EPwdr5QHVhBA3QBfbSFd4634mt7/eZLv5sn4AzINnw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364893;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:
-	 Content-Language:From:To:CC:References:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=zgi/AfyTYRvgickhIzKC/UdVIIzcljMOCPxtZDK8qgQ=;
-	b=2RIV5KIZAgmDNkc1ob6DmvHeecXjsQ7j5HKvAzX4RtSw3HQet2l3jLbbIcUeGCjz4Tg0
-	 BPuEUBb2a8vlQBuStDjLIzW95qu4EyoQl5mO8yIGOFCQfIj1CpIxSrZIwfkou8vA/FAK7
-	 FPcDuWgWREb5JJjzalUjtMDecPeck4CdfnsodDHqsUxdO6Lc7fmA8Xjhk9SbWX4ZlGe8m
-	 zdg6nhODUgrQSw9xozpoAJbD1JmDHYrUgEo60Syvh0Vcd+kcZeEK5eQAEIFxJUWdJ+pgv
-	 kmo762gIFp9YaOL/i/9JqTrbkPWR3tIHjcEV6Odyri5s1I4rEv3JZ+nzkp9ug0zOumg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XrMMfTux;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=s0DqOntq+n0Sn2QcaRxPvlQDBwzMtiCfbWD+VLSGsAU=;
+	b=i4ptsoHgaKDxFm10Xwe13+MZyZndNwwcG8jvkxBV/kIpPJKG22sgxT+yopKECyy5T+36
+	 kmDG6eJ3KpWhn1eoktDsO5A7kJ1Hy+eT/7V7floafjbPyr6Y/YJgYjAeIFSvenziouG3t
+	 yHhJmCVw1+H2x9S8ajTHvphF5uSIg6dixW8mbW/EMbSkCZs6mrWnnH80LoMlYG65kmn9U
+	 /LHqmv0P52KRUgUI5ABIInPgdE8vnahFUsz/lUfrbCCxoh/ZshSy7FWqDlXoEqMmxwvDy
+	 jwNV688yBSCRm7hP7v3LiaWJ9nhTntNtznh3na5D9VrWz/JjqYEPn769ECNo0X/QbBw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="HhVdXQ/n";
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE909606A32D;
-	Fri,  4 Dec 2026 05:42:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE909606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C0C2606A32C;
+	Fri,  4 Dec 2026 06:14:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C0C2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XrMMfTux
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HhVdXQ/n
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796362965; x=1827898965;
-  h=message-id:date:subject:from:to:cc:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=zgi/AfyTYRvgickhIzKC/UdVIIzcljMOCPxtZDK8qgQ=;
-  b=XrMMfTuxzGjPL2wHsIHVfyOafQ/96sIWYVFGUjfbhMw7IyEoTXrUw97+
-   +f2SFYUwOOdyEDxi8lv70AcUpQbFzN6+vMOtGLuShMS03SKayj2j+f9lV
-   JjN7puzArWtJ8tmnKVGdEsyApbt4Du8PgnLGX3EfcqCKj2NIpE6rRneqQ
-   EaCdYQOHM2pPed6FQwORAgGy9uCtljQOellRLHp+epJ4X/+SAQGjAhByd
-   FfE4MeoNWXlTV3dBwVG+gUTWo2HbVrCDV4QMlUAMs7k9wNvt2/gkIfZqR
-   aeOxe1xAMTF3TUYOxYwk/k62YpzVni+tDGaiBUpRabWz6Uib6Lbzu8Lp/
-   w==;
-X-CSE-ConnectionGUID: xgQ5HLl1TgKgX0sytHQVUg==
-X-CSE-MsgGUID: IHwCVhKaRMq+dUr4ucZ8nw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5252965"
+  t=1796364892; x=1827900892;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=s0DqOntq+n0Sn2QcaRxPvlQDBwzMtiCfbWD+VLSGsAU=;
+  b=HhVdXQ/nktRBfNmPlZHRzFtSjFJgan1DB9fU5te4U0HwXEjDp4bD95X1
+   CFMRmLu84+rbHsN9vQpvBNN3xT+W17hPd6AlnAX0GLzEUhgUbJ/9JAp6b
+   bXT1qovLX+6k9Si4kFzn4yzAWQFkBepraBUPqqP4+e6q1dj1rObT6Ek+J
+   1AHjfLycnHQ8ZzGzsph1JxxT3XOmk6YH12yfPWwgKR4n8e7mdTGve8v4U
+   +fg5AM3D3Z/PxFCt8N586lB6wnOrftKBYRvuF18wui6wDAnkHY9mlXdLG
+   Vjb4QRmwpLThYIBCCYChDf8zKVVmuUGl193TPDG+uKapsmq/qpGZ5FcIv
+   A==;
+X-CSE-ConnectionGUID: yVziuXyITwObUiBc1vinsA==
+X-CSE-MsgGUID: YOnjKUwsT3qw0gzBlZrj1g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5318680"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5252965"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 21:42:45 -0800
-X-CSE-ConnectionGUID: gEP46SjXSP+zUbOniQRPAA==
-X-CSE-MsgGUID: D7kMniqQQvysYO1WRuwq3A==
+   d="scan'208";a="5318680"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:14:37 -0800
+X-CSE-ConnectionGUID: d8dI6a/IThqkiJgVYUlR0A==
+X-CSE-MsgGUID: Bke2pgccTOa8CkpNR0LwDg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13856439"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 21:42:45 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 21:42:43 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 21:42:43 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.47)
- by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 21:42:43 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XPXz+QiH63Xvb4iV/Y6r5qnBqb+Ix3L1ZW311p7cee3CKcJMyldAuyrShU159VAkOL0E5U0z7H8g9YhB8lgJhRwxQyfrzkt+9QK/O0RoJax5spu9iDGJoGiXtbIDi9SbKclNH2I2+diQdNeDidmraN2VqHX4hGKT1f2733hNSErdOiVM+WI0rJG2YiKadGgb7aN2bSnz3AfJiEpyCMFnpenLGfGu5SVCSYhuBYzI3M0SGqKaqyQZR1HjI4oCh/JbnwVw9xoL012YSmYx4M4ya9o5kXXrJTkQleBy3jwTogmVhBq91ODqCjBGrBg2pwTHjnTT8BL+dGxIUHQKb0ngjA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zgi/AfyTYRvgickhIzKC/UdVIIzcljMOCPxtZDK8qgQ=;
- b=kkiRXuhxGAlLuyYpY/GQfkA7Xy6W2yQUeM4tl3UTQgBll0HGYmSKj7DSSlTO3A0h9VlrYyURo9sX4pz/F93JA5sJFKRrhVemBhVtx1FyYsm9BSkiWoeSD3opBGHnXGef19dm0GWaJxF2PIVv3dDg6sDh0J6HE6MJnHpPPrBcHx8nkOdExJREoTWjR79sztn72bL9hrK9dlGKoBsZwUZ327UhtNYQT8alXLdKV/jaXHvpwQDs7zydlsOUUPpmTsmdMhxStrgr5EvWcmXSQw02WxbT999VGFl74XghrdiOHLWtZ+7S7gwA5Vm3RumzJYw9Oa/t0Q2DwIToozLkr4o7Ng==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CY8PR11MB7846.namprd11.prod.outlook.com (2603:10b6:930:79::14)
- by PH3PPF1BAF94C4A.namprd11.prod.outlook.com (2603:10b6:518:1::d0d) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 05:42:36 +0000
-Received: from CY8PR11MB7846.namprd11.prod.outlook.com
- ([fe80::cae0:d05c:b2fc:c395]) by CY8PR11MB7846.namprd11.prod.outlook.com
- ([fe80::cae0:d05c:b2fc:c395%7]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 05:42:36 +0000
-Message-ID: <e3ec0472-3d65-4d3e-9050-2a5aaa4e7267@intel.com>
-Date: Thu, 3 Dec 2026 21:42:31 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [EXTERNAL] [PATCH v10 00/28] KVM: Enable FRED support with KVM
- VMX
-Content-Language: en-US
-From: Sohil Mehta <sohil.mehta@intel.com>
-To: David Woodhouse <dwmw2@infradead.org>, Shivansh Dhiman
-	<shivansh.dhiman@amd.com>
-CC: Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson
-	<seanjc@google.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
-	<skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
-	<mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
-	<dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>, Xin Li
-	<xin@zytor.com>, Andy Lutomirski <luto@kernel.org>, Peter Zijlstra
-	<peterz@infradead.org>, Tom Lendacky <thomas.lendacky@amd.com>, "Nikunj A
- Dadhania" <nikunj@amd.com>, Chao Gao <chao.gao@intel.com>, Binbin Wu
-	<binbin.wu@linux.intel.com>, Zhao Liu <zhao1.liu@intel.com>, Yosry Ahmed
-	<yosry@kernel.org>, David Matlack <dmatlack@google.com>,
-	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <kvm@vger.kernel.org>, <x86@kernel.org>,
-	Andrew Cooper <andrew.cooper3@citrix.com>
-References: <20260911213659.2025974-1-sohil.mehta@intel.com>
- <fcfea4a5e25a9f828de317cc2c0b133eabd91745.camel@infradead.org>
- <a41db4e4-b341-4db3-82a8-df307c2ef8f7@intel.com>
-In-Reply-To: <a41db4e4-b341-4db3-82a8-df307c2ef8f7@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: PH8P222CA0006.NAMP222.PROD.OUTLOOK.COM
- (2603:10b6:510:2d7::22) To CY8PR11MB7846.namprd11.prod.outlook.com
- (2603:10b6:930:79::14)
+   d="scan'208";a="5490509"
+Received: from blu2-desk.sh.intel.com (HELO [10.239.156.26]) ([10.239.156.26])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:14:33 -0800
+Message-ID: <9fbbfe18-485d-418d-87c4-57f6d4b2d582@linux.intel.com>
+Date: Fri, 4 Dec 2026 14:14:30 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -149,105 +72,579 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PR11MB7846:EE_|PH3PPF1BAF94C4A:EE_
-X-MS-Office365-Filtering-Correlation-Id: c41cffb2-c4b0-4ca4-ce27-08df51c96667
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|4143699003|11063799006|22082099003|18002099003|10067099003|56012099006|261026121527099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: RGj0D46QIemxmugu8BxX4UgY5i4UUkPsy6kL4SG3aX1HJ85owih/vGB8UdgGI/+Lr8at7AqTl2QILtuwzopYjFCxzPp0E74kgiq94MHFYRlo58fduqL1ObQmbXEP1QzpF7tJuiaHNRU7hTUbSE4ycQpk62ClUY2yiQodLPAvugqaWWyDErPQSKLmwW3vhQe1P2ZKW4j1IMBl0TW4kQnI9nGZhBDqidEtrfJ/CpHWvNMqDSNQW20AZYzpf+fIukTcUulmRVcJTA3BDgzEcWrgldBKdvrFnyZG55pwvOHt1+lI8hN7dQzHQqvViKRWLhYXCs6v4gLcyAEs7tQSQkwWLPCf8j1y8vmsPneuCt2+H9ty+YOweEoqsC+5IA0ecxIHn3e7NF+mE4491m3rEq0+gKtXoCQoIRJOiuKpETfFcEzIoiGNWXideT7zmxWvsyHjlAOlwiz5XQBRBXR3FvK9hQ9HljzycTTJpQR5FtPC69l1yLK6ebCZ1bIJmd5ARZdERqoLoWc0hug03zzhvh2HoI/GcNDuKQHPCjIxFfSOAH+6QAoynwFe9VLzypn0m3FmCjK4uQAaw68sbopL9G9pxltOQsyqlPKOMpNhtRXd3pR/g+YCqDd9s61ml8HnksoY
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY8PR11MB7846.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(4143699003)(11063799006)(22082099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Z2JSV2dXYjNlL2xYUDNVRVRBZUYrRlR1ekRMcmdXb3M5NmdRU1NZdnpXRE1C?=
- =?utf-8?B?TG5sNGtCS0NHNkQxRGd0K0k0T2o2czQ2SlpWc2pUcTVrMUhyMDl6MnZJMzg0?=
- =?utf-8?B?ay9yYjZUWVJBOEpHc0MwaFBzMXZJUm1XSHR3ajBSTDk1a0l5NVpLNGg2U214?=
- =?utf-8?B?UFBhTmN1SHRGK2hiZzllV1JHclNPTjZkR1BDZU1TaVR4TVF3WE4rL1dMZVpz?=
- =?utf-8?B?dHVxOXpkZC9PRC93UitXWnpMZmlvRmVxMHEwcnZmUWxNdUlPNGYxK01xcjNC?=
- =?utf-8?B?LzJXQnI2M1AwZmtaWHBHekdmZk9wMHN1ZC85SXhIOWszNy9IT2Y3c0pUYXBa?=
- =?utf-8?B?VXlLZ0lCcFZ3V21RTzJVREJVUWo0aWYxTFVBUVpSSGRZU3lDSmNESWZWMElB?=
- =?utf-8?B?d2pheVRHOTdGVS9FaTN3SUN4U2tVY2lUdEFZZjZwNjQrWUlQZG55eHpib3lJ?=
- =?utf-8?B?QnlpVmltY2JjVnpwOGkyU1RraSs3V25TYWVnekl0VVhDbXVqM0oyN05CR3Bo?=
- =?utf-8?B?UElBRjYvbldUTkU0d3VoVUduT3dIanBHNElvWWVMSlhwTlBKK2ZhZHVveVUr?=
- =?utf-8?B?U1N3bmpUR0JTN3pGd0dxdUVmbUNrTS84TTNkK01LM1BKS0dveVJVTldmYXM1?=
- =?utf-8?B?a3kvOW9zU1F3d3M1eWNueG5VQU81WG1OdzdJZmhqbjNSMmRzUVdmR2lYWUZX?=
- =?utf-8?B?RjFBYnNCRHl4S24ycGdka0dlYXBpU2lSSEFkcUhSQUtDNVA1WDN0NG1NeGt4?=
- =?utf-8?B?NG5LdVNVa3dQZGdxY0tGcTRIejFDbEl4ZjFBcDJWUjg4dFhOWUZDcTVHUUNu?=
- =?utf-8?B?WTNhS2MrbWJ6RkNjNGd6QWlaMjBnZUNnakVhcDd2ZjdRU25PMnFqTlIvUnNC?=
- =?utf-8?B?Tng0L242WTFjQWtpekdCbWJIMlpjd3UzVktsUnJxYk4rR1BlVWgyVk1URy9Z?=
- =?utf-8?B?RVBxb3RWYkRZb0QycWZPSW5mR0tXMmZ6UEhSOUlKbVo4cVA3WUl2YkZybC9s?=
- =?utf-8?B?djV5bkQweEpsT3ZwZGZzeW9OUjRYKzNEM3lTVVRyT0J6L1ErK2R4M1hVbXlC?=
- =?utf-8?B?RDNvWFFSVG1zUXBFaFRXc1NiSnViQlQ2QXRCcDBlZkExTzltdzJhcmxpbEs5?=
- =?utf-8?B?aGFzY0wvZDZaQnF3NUw0Z1BnelV2VG9IRFptTTV5enhrNUJWOGw5Y1dsZ0RO?=
- =?utf-8?B?L1VwKy9SUHdkRk5UMVl6Z1FiblBQaEVDZ0xuYmpZd1ZxTTRpQTdLQmpRVDRY?=
- =?utf-8?B?bUZMenpvdGFoQnVRaDhPZ0h5L0hnSzRBRnptU3pJOWlnUlg3WTBOdDR5enBL?=
- =?utf-8?B?aytQZHJJMnBuOXBvUk9udnNwWmhYNzMvMWRqeGlRV1JSUlF2Rm9FRnY3YjFV?=
- =?utf-8?B?SUh5OFF2Y0Nhd0lvdTVDN3QyNWRwaEpkamZXWGhXOUc3OXJxT003b21Hd2xw?=
- =?utf-8?B?WFIrVUgrWTZiM1NxT3IxRXlrRTVwOEJvWEJUbEZJaktMZGFEZjRYeERqdnA3?=
- =?utf-8?B?OFNWWktEU3lhdnE2SW1OV3YyakdzUk1obC80TmJSOG1GMGFURWtwbW43OVFB?=
- =?utf-8?B?YlprNTRLdmgwYWxkRkdUOEg3dVZwbGVpckliTkI3WUhwY1FBM3JTZHh3a3pj?=
- =?utf-8?B?SzJhRnBtVUdVTGIybEQ5OFRvNHJ0bkVXU3VxZysrQmlmaC80RC9iWXBpOGJC?=
- =?utf-8?B?WWcybTgzb3YyK0tFc24zSk5YTDBSYnNkbXVPd1RrUURkMGlhV0xvMHVVNlNB?=
- =?utf-8?B?eVNnOUtYMlhFZnVldVhOSlA1aUYzbmhZdUJLUkRjWkMxdG5FTGN5Q1FlS3hv?=
- =?utf-8?B?YnVzMFNqUUxtUW1DS0F0c3VCV1NxdGlvNUNTYVlYUVJMK3BhRE9iSUp2aHll?=
- =?utf-8?B?OE9IRmlodkFxWXYyNjYzYWpNbUhBc3NQNWMrbnE2UERvYVozS3pidm9zREdQ?=
- =?utf-8?B?TzYzNjZFYlVaOGFmdk1Fc09yR2hMalZaZnJrbTJ0MEltUzVpbDVBSjkxN0My?=
- =?utf-8?B?K0p0cTFQWmNLdnBiR1k4STdZdjUvVFVPdG05MThwYmlqU0w2VEFLaHdZdnNN?=
- =?utf-8?B?Y1Z6eTFrY2NNQjFmNGxpdUYrd0xmQ1JrUlVaZll0ckNVb1JOSitVUmg3VnFR?=
- =?utf-8?B?c3EvQmhzR21uWjFLYjBNRUFQUW1Qc3pQalNTaGpWTlZxS3RLZ0UvY0psUXdn?=
- =?utf-8?B?L0tuSHRkRlB6WHRtSEZVWW1KditXbXZMMjNJZ1EycklveTU1enNGeE5wYSta?=
- =?utf-8?B?SzRHWVEzMlBhZmR1TUh3Uk1qeXhPeFBXaU9aNTU1YlZReVdjOWlMUEpwTWpP?=
- =?utf-8?B?Q0pRNGE0d0hwdkR4VzlSTFBtcEltRzByZ3E1SjgraDIzUEhjclBFUT09?=
-X-Exchange-RoutingPolicyChecked: Hy/jRD918DFZKr1fntXua3lpkqvBJTcz/3/vN2J6scYNMFOszSLxyrrBY9KE4hIH1w6z1BP5husKSWLGVqn18UcHlMS2sHSa5kobr8ntgocQXDJHqqxiKZQv38HKtVpoA5tJl8GYSj9OerxhvyrujfsvytTNFk8xvtMmObQSCFSmVL4xnlVh9qNFJ8R0UBNlqRJ5ifcCGTIUt6RZbXvf3/dUAXlMJ3sg+ifDcawZekBqqqc9okWEMtxjbXfKUXRVoiReMcDTKcRrHsJWNWJex9CCGkPLv27Gr/9e3RGh4HZqFg1SFKyqgzq19immZE++4AY83MwahiyuFyNLe1ZaWg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: c41cffb2-c4b0-4ca4-ce27-08df51c96667
-X-MS-Exchange-CrossTenant-AuthSource: CY8PR11MB7846.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 05:42:35.9786
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: TvRtiNj341Z+hdPyrAIIRuL3go8X/TL7CpuVn7MbgnIICLiONa0/tyYHpFQ8qNxROfT0pSUNIyDdK+gV7oC7cw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3PPF1BAF94C4A
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 06/18] iommu: Implement device and IOMMU HW
+ preservation
+To: Samiullah Khawaja <skhawaja@google.com>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ David Woodhouse <dwmw2@infradead.org>
+Cc: Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
+ Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ David Matlack <dmatlack@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>,
+ Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>,
+ John Starks <dev@jstarks.net>
+References: <20261123044949.3610702-1-skhawaja@google.com>
+ <20261123044949.3610702-7-skhawaja@google.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261123044949.3610702-7-skhawaja@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 11/30/2026 10:16 PM, Sohil Mehta wrote:
-> Hi David,
+On 11/23/26 12:49, Samiullah Khawaja wrote:
+> Add IOMMU ops to preserve/unpreserve the device state handled by the
+> IOMMU driver. This is IOMMU specific state of the device that needs to
+> be preserved for liveupdate. These ops can be implemented by the IOMMU
+> drivers that support preservation of devices that have their IOMMU
+> domains preserved. During device preservation the state of the
+> associated IOMMU is also preserved as dependency.
 > 
->>> Opens
->>> -----
->>> INT1 event type: David Woodhouse shared a selftest which shows [2] KVM
->>> re-injects an intercepted ICEBP (INT1) #DB as a hardware exception, so a
->>> FRED guest reads event type 3 instead of 5. IIUC, the issue is not FRED
->>> specific but it becomes visible due to FRED. Is that understanding
->>> correct? Also, I am unsure of where the fix should reside or if a
->>> generic fix is already in the works. Any insights here would be helpful.
->>
->> That's my understanding too, yes. It doesn't *matter* what type it's
->> re-injected as, until the guest has FRED support and can actually see
->> the difference.
->>
->> So while the issue is pre-existing, it's only actually a *bug* in KVM
->> once your series lands. So I think you need to plumb the event type
->> through the KVM exception queue as an explicit field.
-> 
+> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
 
-I posted the patches at
-https://lore.kernel.org/lkml/20261202080224.4165883-1-sohil.mehta@intel.com/
+[...]
 
-David, whenever you get a chance can you please take a look at the
-series. Is the event type plumbing through the exception queue in line
-with your expectation?
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index 8da858154949..f8837ab1b526 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
+> @@ -18,6 +18,7 @@
+>   #include <linux/errno.h>
+>   #include <linux/host1x_context_bus.h>
+>   #include <linux/iommu.h>
+> +#include <linux/iommu-liveupdate.h>
+>   #include <linux/iommufd.h>
+>   #include <linux/idr.h>
+>   #include <linux/err.h>
+> @@ -71,6 +72,10 @@ struct iommu_group {
+>   	 */
+>   	unsigned int recovery_cnt;
+>   	void *owner;
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +	/* Group is reserved for a device with live update state */
+> +	bool liveupdate_reserved;
+> +#endif
+>   };
+>   
+>   struct group_device {
+> @@ -624,6 +629,19 @@ static struct iommu_domain *pasid_array_entry_to_domain(void *entry)
+>   
+>   DEFINE_MUTEX(iommu_probe_device_lock);
+>   
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +static bool iommu_group_liveupdate_reserved(struct iommu_group *group)
+> +{
+> +	lockdep_assert_held(&group->mutex);
+> +	return group->liveupdate_reserved;
+> +}
+> +#else
+> +static inline bool iommu_group_liveupdate_reserved(struct iommu_group *group)
+> +{
+> +	return false;
+> +}
+> +#endif
+> +
+>   static int __iommu_probe_device(struct device *dev, struct list_head *group_list)
+>   {
+>   	struct iommu_group *group;
+> @@ -661,6 +679,11 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+>   		goto err_put_group;
+>   	}
+>   
+> +	if (iommu_group_liveupdate_reserved(group)) {
+> +		ret = -EBUSY;
+> +		goto err_free_gdev;
+> +	}
+> +
+>   	/*
+>   	 * The gdev must be in the list before calling
+>   	 * iommu_setup_default_domain()
+> @@ -697,6 +720,7 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+>   
+>   err_remove_gdev:
+>   	list_del(&gdev->list);
+> +err_free_gdev:
+>   	__iommu_group_free_device(group, gdev);
+>   err_put_group:
+>   	iommu_deinit_device(dev);
+> @@ -3545,6 +3569,40 @@ bool iommu_group_dma_owner_claimed(struct iommu_group *group)
+>   }
+>   EXPORT_SYMBOL_GPL(iommu_group_dma_owner_claimed);
+>   
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +/**
+> + * iommu_group_reserve_liveupdate() - Reserve a group for live update
+> + * @group: The group.
+> + *
+> + * No other device can be added to a reserved group.
+> + *
+> + * Return: 0 on success, -EBUSY if the group is already reserved, or
+> + * -EOPNOTSUPP if the group doesn't have exactly one device.
+> + */
+> +int iommu_group_reserve_liveupdate(struct iommu_group *group)
+> +{
+> +	guard(mutex)(&group->mutex);
+> +	if (group->liveupdate_reserved)
+> +		return -EBUSY;
+> +
+> +	if (!list_is_singular(&group->devices))
+> +		return -EOPNOTSUPP;
+> +
+> +	group->liveupdate_reserved = true;
+> +	return 0;
+> +}
 
-Shivansh, you asked for a generic solution for the INT1 event type issue
-in the v3 SVM series [1]. Would the first patch work in that regard?
+The preservation only blocks new devices from joining the group. What
+happens if the preserved device is released, for example by a surprise
+hot-unplug? It appears that the device is gone but its device_ser entry
+stays live, the iommu_ser refcount is leaked.
 
-[1]:
-https://lore.kernel.org/all/20260925114017.2208531-1-shivansh.dhiman@amd.com/
+Is this guaranteed not to happen because vfio keeps the device open? If
+so, perhaps add a WARN_ON() in the release path when the device
+still has preserved state?
 
-> 
-> I am working on a couple of patches (and selftests) that track the event
-> type of a queued exception and use it to requeue and re-inject as an
-> ICEBP. I'll send it out in a day or two. If it looks sane, the FRED
-> patches can then build on top of those.
+> +
+> +/**
+> + * iommu_group_unreserve_liveupdate() - Drop the live update reservation
+> + * @group: The group.
+> + */
+> +void iommu_group_unreserve_liveupdate(struct iommu_group *group)
+> +{
+> +	guard(mutex)(&group->mutex);
+> +	group->liveupdate_reserved = false;
+> +}
+> +#endif
+> +
+>   static void iommu_remove_dev_pasid(struct device *dev, ioasid_t pasid,
+>   				   struct iommu_domain *domain)
+>   {
+> diff --git a/drivers/iommu/liveupdate.c b/drivers/iommu/liveupdate.c
+> index a98f16d11727..06234f9c604b 100644
+> --- a/drivers/iommu/liveupdate.c
+> +++ b/drivers/iommu/liveupdate.c
+> @@ -43,6 +43,9 @@
+>   #include <linux/kexec_handover.h>
+>   #include <linux/kho_block.h>
+>   #include <linux/liveupdate.h>
+> +#include <linux/pci.h>
+> +
+> +#include "iommu-priv.h"
+>   
+>   /**
+>    * struct iommu_ser_set - Set of serialized objects of one type
+> @@ -358,3 +361,185 @@ void iommu_unpreserve_domain(struct iommu_domain *domain)
+>   	liveupdate_flb_put_outgoing(&iommu_flb);
+>   }
+>   EXPORT_SYMBOL_GPL(iommu_unpreserve_domain);
+> +
+> +static int iommu_preserve_locked(struct iommu_device *iommu,
+> +				 struct iommu_flb_obj *flb_obj)
+> +{
+> +	struct iommu_hw_ser *iommu_hw_ser;
+> +	int ret;
+> +
+> +	if (!iommu->ops->preserve || !iommu->ops->unpreserve)
+> +		return -EOPNOTSUPP;
 
+
+nit: The only caller has already checked these ops. The same for
+WARN_ON_ONCE() in iommu_unpreserve_locked(). Both can be dropped.
+
+> +
+> +	lockdep_assert_held(&flb_obj->lock);
+> +	if (iommu->iommu_ser) {
+> +		iommu->iommu_ser->hdr.ref_count++;
+> +		return 0;
+> +	}
+> +
+> +	iommu_hw_ser = iommu_ser_set_alloc(&flb_obj->iommu_set);
+> +	if (IS_ERR(iommu_hw_ser))
+> +		return PTR_ERR(iommu_hw_ser);
+> +
+> +	ret = iommu->ops->preserve(iommu, iommu_hw_ser);
+> +	if (ret) {
+> +		iommu_hw_ser->hdr.flags |= IOMMU_SER_FLAG_DELETED;
+> +		return ret;
+> +	}
+> +
+> +	iommu->iommu_ser = iommu_hw_ser;
+> +	return ret;
+> +}
+> +
+> +static void iommu_unpreserve_locked(struct iommu_device *iommu,
+> +				    struct iommu_flb_obj *flb_obj)
+> +{
+> +	struct iommu_hw_ser *iommu_hw_ser = iommu->iommu_ser;
+> +
+> +	lockdep_assert_held(&flb_obj->lock);
+> +	if (WARN_ON(!iommu_hw_ser))
+> +		return;
+> +
+> +	if (WARN_ON_ONCE(!iommu->ops->preserve ||
+> +			 !iommu->ops->unpreserve))
+> +		return;
+> +
+> +	iommu_hw_ser->hdr.ref_count--;
+> +	if (iommu_hw_ser->hdr.ref_count)
+> +		return;
+> +
+> +	iommu->iommu_ser = NULL;
+> +	iommu->ops->unpreserve(iommu, iommu_hw_ser);
+> +	iommu_hw_ser->hdr.flags |= IOMMU_SER_FLAG_DELETED;
+> +}
+> +
+> +/**
+> + * iommu_preserve_device() - Preserve device state across live update
+> + * @domain: Associated IOMMU domain
+> + * @dev: Device to preserve
+> + * @dma_owner_token: Token to identify DMA owner of this device
+> + *
+> + * Return: 0 on success, or negative error code.
+> + */
+> +int iommu_preserve_device(struct iommu_domain *domain,
+> +			  struct device *dev, u64 dma_owner_token)
+> +{
+> +	struct iommu_device_ser *device_ser;
+> +	struct iommu_flb_obj *flb_obj;
+> +	struct dev_iommu *iommu;
+> +	struct pci_dev *pdev;
+> +	int ret;
+> +
+> +	if (!dev_is_pci(dev))
+> +		return -EOPNOTSUPP;
+> +
+> +	if (!iommu_group_dma_owner_claimed(dev->iommu_group))
+> +		return -EINVAL;
+> +
+> +	if (iommu_get_domain_for_dev(dev) != domain)
+> +		return -EINVAL;
+
+It's better to check dma ownership and domain with group->mutex locked.
+Perhaps move them to iommu_group_reserve_liveupdate()?
+
+> +
+> +	pdev = to_pci_dev(dev);
+> +	iommu = dev->iommu;
+> +	if (!iommu->iommu_dev->ops->preserve_device ||
+> +	    !iommu->iommu_dev->ops->unpreserve_device ||
+> +	    !iommu->iommu_dev->ops->preserve ||
+> +	    !iommu->iommu_dev->ops->unpreserve)
+> +		return -EOPNOTSUPP;
+
+nit: how aobut
+
+	const struct iommu_ops *ops = dev_iommu_ops(dev);
+	if (!ops->preserve_device || !ops->unpreserve_device ||
+	    !ops->preserve || !ops->unpreserve)
+		return -EOPNOTSUPP;
+
+?
+
+> +
+> +	ret = iommu_group_reserve_liveupdate(dev->iommu_group);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = liveupdate_flb_get_outgoing(&iommu_flb, (void **)&flb_obj);
+> +	if (ret)
+> +		goto out_unreserve;
+> +
+> +	mutex_lock(&flb_obj->lock);
+> +	if (!domain->domain_ser) {
+> +		ret = -EINVAL;
+> +		goto out_unlock;
+> +	}
+> +
+> +	device_ser = iommu_ser_set_alloc(&flb_obj->device_set);
+> +	if (IS_ERR(device_ser)) {
+> +		ret = PTR_ERR(device_ser);
+> +		goto out_unlock;
+> +	}
+> +
+> +	ret = iommu_preserve_locked(iommu->iommu_dev, flb_obj);
+> +	if (ret) {
+> +		device_ser->hdr.flags |= IOMMU_SER_FLAG_DELETED;
+> +		goto out_unlock;
+> +	}
+> +
+> +	device_ser->attachment.domain_phys = virt_to_phys(domain->domain_ser);
+> +	device_ser->iommu_phys = virt_to_phys(iommu->iommu_dev->iommu_ser);
+> +	device_ser->devid = pci_dev_id(pdev);
+> +	device_ser->pci_domain_nr = pci_domain_nr(pdev->bus);
+> +	device_ser->dma_owner_token = dma_owner_token;
+> +
+> +	ret = iommu->iommu_dev->ops->preserve_device(dev, device_ser);
+> +	if (ret) {
+> +		device_ser->hdr.flags |= IOMMU_SER_FLAG_DELETED;
+> +		iommu_unpreserve_locked(iommu->iommu_dev, flb_obj);
+> +		goto out_unlock;
+> +	}
+> +
+> +	WRITE_ONCE(dev->iommu->device_ser, device_ser);
+> +
+> +out_unlock:
+> +	mutex_unlock(&flb_obj->lock);
+> +	liveupdate_flb_put_outgoing(&iommu_flb);
+> +out_unreserve:
+> +	if (ret)
+> +		iommu_group_unreserve_liveupdate(dev->iommu_group);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_preserve_device);
+> +
+> +/**
+> + * iommu_unpreserve_device() - Unpreserve device state
+> + * @dev: Device to unpreserve
+> + */
+> +void iommu_unpreserve_device(struct device *dev)
+> +{
+> +	struct iommu_device_ser *iommu_device_ser;
+> +	struct iommu_flb_obj *flb_obj;
+> +	struct dev_iommu *iommu;
+> +	int ret;
+> +
+> +	if (!dev_is_pci(dev))
+> +		return;
+> +
+> +	if (!iommu_group_dma_owner_claimed(dev->iommu_group))
+> +		return;
+
+Nit: iommu_unpreserve_device() is supposed to be called in
+preserve_device failure path or after a successful perserve_device().
+
+How could above checks be true? If these ever trigger, the preserved
+state leaks silently and the group stays reserved forever.Perhaps drop
+these checks, or at least make it a WARN_ON()?
+
+> +
+> +	iommu = dev->iommu;
+> +	if (WARN_ON(!iommu->iommu_dev->ops->unpreserve_device ||
+> +		    !iommu->iommu_dev->ops->unpreserve))
+> +		return;
+> +
+> +	ret = liveupdate_flb_get_outgoing(&iommu_flb, (void **)&flb_obj);
+> +	if (WARN_ON(ret))
+> +		return;
+> +
+> +	mutex_lock(&flb_obj->lock);
+> +	iommu_device_ser = dev_iommu_preserved_state(dev);
+> +	if (WARN_ON(!iommu_device_ser)) {
+> +		ret = -ENOENT;
+> +		goto out_unlock;
+> +	}
+> +
+> +	iommu_device_ser->hdr.flags |= IOMMU_SER_FLAG_DELETED;
+> +	iommu->iommu_dev->ops->unpreserve_device(dev, iommu_device_ser);
+
+Nit: the driver callback gets an entry that is already marked DELETED.
+Call ->unpreserve_device() first and then set the flag, the same order
+as in iommu_unpreserve_locked().
+
+> +	WRITE_ONCE(dev->iommu->device_ser, NULL);
+> +
+> +	iommu_unpreserve_locked(iommu->iommu_dev, flb_obj);
+> +out_unlock:
+> +	mutex_unlock(&flb_obj->lock);
+> +	liveupdate_flb_put_outgoing(&iommu_flb);
+> +	if (!ret)
+> +		iommu_group_unreserve_liveupdate(dev->iommu_group);
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_unpreserve_device);
+> diff --git a/include/linux/iommu-liveupdate.h b/include/linux/iommu-liveupdate.h
+> index caa9778eee2d..2d49885b9fcd 100644
+> --- a/include/linux/iommu-liveupdate.h
+> +++ b/include/linux/iommu-liveupdate.h
+> @@ -8,6 +8,7 @@
+>   #ifndef _LINUX_IOMMU_LIVEUPDATE_H
+>   #define _LINUX_IOMMU_LIVEUPDATE_H
+>   
+> +#include <linux/device.h>
+>   #include <linux/iommu.h>
+>   #include <linux/liveupdate.h>
+>   #include <linux/kho/abi/iommu.h>
+> @@ -15,8 +16,58 @@
+>   #ifdef CONFIG_IOMMU_LIVEUPDATE
+>   int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler);
+>   void iommu_liveupdate_unregister_flb(struct liveupdate_file_handler *handler);
+> +
+> +/**
+> + * dev_iommu_has_preserved_state() - Check if a device has live update state
+> + * @dev: Target device
+> + *
+> + * Unlike dev_iommu_preserved_state() and dev_iommu_restored_state(), this does
+> + * not dereference the serialized state, so it is safe to call without holding
+> + * a reference on the live update FLB.
+> + *
+> + * Return: true if @dev has preserved (outgoing) or restored (incoming) state.
+> + */
+> +static inline bool dev_iommu_has_preserved_state(struct device *dev)
+> +{
+> +	return dev->iommu && READ_ONCE(dev->iommu->device_ser);
+> +}
+
+Is this used anywhere? I couldn't find a caller in the tree. Clean it
+up?
+
+> +
+> +/**
+> + * dev_iommu_preserved_state() - Get preserved state of a device
+> + * @dev: Target device
+> + *
+> + * Return: Pointer to preserved device state, or NULL if not preserved.
+> + */
+> +static inline void *dev_iommu_preserved_state(struct device *dev)
+> +{
+> +	struct iommu_device_ser *ser;
+> +
+> +	if (!dev->iommu)
+> +		return NULL;
+> +
+> +	ser = READ_ONCE(dev->iommu->device_ser);
+> +	if (ser && !(ser->hdr.flags & IOMMU_SER_FLAG_INCOMING))
+> +		return ser;
+> +
+> +	return NULL;
+> +}
+
+nit: why not returning "struct iommu_device_ser *" instead of "void *"?
+
+> +
+>   int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser);
+>   void iommu_unpreserve_domain(struct iommu_domain *domain);
+> +int iommu_preserve_device(struct iommu_domain *domain,
+> +			  struct device *dev, u64 dma_owner_token);
+> +void iommu_unpreserve_device(struct device *dev);
+> +
+> +/**
+> + * iommu_preserved_state() - Get preserved state of an IOMMU instance
+> + * @iommu: IOMMU hardware instance
+> + *
+> + * Return: Pointer to preserved state, or NULL if not preserved.
+> + */
+> +static inline void *iommu_preserved_state(struct iommu_device *iommu)
+> +{
+> +	return iommu->iommu_ser;
+> +}
+
+READ_ONCE()/WRITE_ONCE() used for dev->iommu->device_ser, but not here.
+Please handle it consistently.
+
+>   #else
+>   static inline int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler)
+>   {
+> @@ -27,6 +78,16 @@ static inline void iommu_liveupdate_unregister_flb(struct liveupdate_file_handle
+>   {
+>   }
+>   
+> +static inline bool dev_iommu_has_preserved_state(struct device *dev)
+> +{
+> +	return false;
+> +}
+> +
+> +static inline void *dev_iommu_preserved_state(struct device *dev)
+> +{
+> +	return NULL;
+> +}
+> +
+>   static inline int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser)
+>   {
+>   	return -EOPNOTSUPP;
+> @@ -35,5 +96,20 @@ static inline int iommu_preserve_domain(struct iommu_domain *domain, struct iomm
+>   static inline void iommu_unpreserve_domain(struct iommu_domain *domain)
+>   {
+>   }
+> +
+> +static inline int iommu_preserve_device(struct iommu_domain *domain,
+> +					struct device *dev, u64 dma_owner_token)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline void iommu_unpreserve_device(struct device *dev)
+> +{
+> +}
+> +
+> +static inline void *iommu_preserved_state(struct iommu_device *iommu)
+> +{
+> +	return NULL;
+> +}
+>   #endif
+>   #endif /* _LINUX_IOMMU_LIVEUPDATE_H */
+> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
+> index 77f78c88c627..c44f7d1c8498 100644
+> --- a/include/linux/iommu.h
+> +++ b/include/linux/iommu.h
+> @@ -684,6 +684,10 @@ __iommu_copy_struct_to_user(const struct iommu_user_data *dst_data,
+>    *               resources shared/passed to user space IOMMU instance. Associate
+>    *               it with a nesting @parent_domain. It is required for driver to
+>    *               set @viommu->ops pointing to its own viommu_ops
+> + * @preserve_device: Preserve state of a device for liveupdate.
+> + * @unpreserve_device: Unpreserve state that was preserved earlier.
+> + * @preserve: Preserve state of iommu translation hardware for liveupdate.
+> + * @unpreserve: Unpreserve state of iommu that was preserved earlier.
+>    * @owner: Driver module providing these ops
+>    * @identity_domain: An always available, always attachable identity
+>    *                   translation.
+> @@ -740,6 +744,13 @@ struct iommu_ops {
+>   			   struct iommu_domain *parent_domain,
+>   			   const struct iommu_user_data *user_data);
+>   
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +	int (*preserve_device)(struct device *dev, struct iommu_device_ser *device_ser);
+> +	void (*unpreserve_device)(struct device *dev, struct iommu_device_ser *device_ser);
+> +	int (*preserve)(struct iommu_device *iommu, struct iommu_hw_ser *iommu_ser);
+> +	void (*unpreserve)(struct iommu_device *iommu, struct iommu_hw_ser *iommu_ser);
+> +#endif
+
+nit: How about preserve_iommu/unpreserve_iommu, to match
+preserve_device/unpreserve_device?
+
+> +
+>   	const struct iommu_domain_ops *default_domain_ops;
+>   	struct module *owner;
+>   	struct iommu_domain *identity_domain;
+> @@ -829,6 +840,7 @@ struct iommu_domain_ops {
+>    * @singleton_group: Used internally for drivers that have only one group
+>    * @max_pasids: number of supported PASIDs
+>    * @ready: set once iommu_device_register() has completed successfully
+> + * @iommu_ser: preserved iommu state of outgoing kernel for liveupdate.
+>    */
+>   struct iommu_device {
+>   	struct list_head list;
+> @@ -838,6 +850,10 @@ struct iommu_device {
+>   	struct iommu_group *singleton_group;
+>   	u32 max_pasids;
+>   	bool ready;
+> +
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +	struct iommu_hw_ser *iommu_ser;
+> +#endif
+>   };
+>   
+>   /**
+> @@ -877,6 +893,8 @@ struct iommu_fault_param {
+>    * @pci_32bit_workaround: Limit DMA allocations to 32-bit IOVAs
+>    * @require_direct: device requires IOMMU_RESV_DIRECT regions
+>    * @shadow_on_flush: IOTLB flushes are used to sync shadow tables
+> + * @device_ser: preserved (outgoing) or restored (incoming) liveupdate state
+> + *		of this device
+>    *
+>    * TODO: migrate other per device data pointers under iommu_dev_data, e.g.
+>    *	struct iommu_group	*iommu_group;
+> @@ -892,6 +910,9 @@ struct dev_iommu {
+>   	u32				pci_32bit_workaround:1;
+>   	u32				require_direct:1;
+>   	u32				shadow_on_flush:1;
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +	struct iommu_device_ser		*device_ser;
+> +#endif
+>   };
+>   
+>   int iommu_device_register(struct iommu_device *iommu,
+
+Thanks,
+baolu
