@@ -1,76 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393676;
-	b=dNjxJVyiBRu729+UUrT+OO8/HIG71CEFOiHpKBruQPZ2vEDoSWqwrj+qR19zk6i6qtsR
-	 f8gGyNyfoemjesENSjvOK/rlD++LZwvtv+RLx5x/fMTDNRoJBYWUMJlYwxhmCcGoTrHyx
-	 5ygAzy2zaZ8kARLRIrHfJIsi9abqMadQgQs1NzZX6WYRWHcBpodZduXdG05sEwdyE4HV4
-	 eemKSTGI7UlsgfF7B/AtUmrg1sApxexmHAKeMb6kilp76ngxf0L0kG43ytTcc2XERaq2k
-	 SRuf+YldxU0VYLsehn/bIjZAAXVM7CJmIDEOLANtShtfMIT4etK9huLb3qOvfY1qjSQ==
+	t=1796393786;
+	b=PQ9E1udLtzz51+h69OjHgGD8dYNbE/ez+dxFkqHhT7vAKgK4G+YV7nu0j0xkJ4OlOyL4
+	 2yFiJes+O7odTfnrDmmeG+25pwE4RltwVjUfWzKXHMd2Zyad3sxZHx3TdmYrHbOz6xt30
+	 ns/ddIaZ/s16ObJwq4LxAbvkU7DCZRsMwuxJ3PQLNFad53gw25MPYM9wd9P5Yih3lGy9E
+	 W3YNA3ro7NwzJuFWB0K+6p3xT5RdX9FK82h+XNu1jkYRW7vBHCubgfdY/aguuRgiX5N0L
+	 IDBcrMqROxSjaFsC82fzzfgiBY9nO7aFk3CrQB73KYyJAKCpSIEouy1nGb94j+moHIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393676;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4cdBOjU+MMbOqqVSAKFdDrDLgwwUGL4edbDZOZF5tUc=;
-	b=QaTN0Uk0h9m2VF27L/e+X/iYN7cw8SeEb835hNJH1IwyniWg1ixH3egRw4kltoV7Q4ba
-	 0RzkgLcExQq3jCOTwZJ1Dpf3GeHsQK9VPqlOhKIyCKO2oPVrxU6zoPBF2RcEkiAU4563B
-	 o8e6UwBU0r4f1uR6OEfstjFUVu2dDuH5K3SyU7PljCsbHxcs6AghqUKIdHchpkgdwoxIt
-	 WjaQMvtvZgdLswmAElJS9Dw6rcp/u1tGQdf5Y7WGVFX+vfjS4Esy5ydNbeoqsoKaGESFj
-	 tJ6nuPQ1FHkPn0YVoiCg8gy9CS4cBaurlHq7rRcnnjuLk36PtHjcSy1uoVMfL3o95Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393786;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=MoskJ3/3xZ0vElvlqAb6PUYNsYoFoPFCZG5BYBP+nFY=;
+	b=ZkZmLW4VF19XbUje0M0kw2VMhCKLCS88GIbdOhtR+DHvLJ8O4rf39ZgB4bYxTtR/ROdi
+	 WntUa4JzWds37CPZ2yomcdeyXyz8Bfw/s+/xmMgVroeO4JKAteotYYf3RgJ/j5gNq7EHa
+	 3tcAyi+tD6ZdOaABQlrBPkGxWXffemkzKtX/tdpJ19rBKrBljhSYFgmcUDnKsTYwTWHHQ
+	 i8ZeOZb84rk4Yp0i+1mfjgep5FEjChg8n4c3qQuSwoFNzsVacudci6ex68xBRmp4LKqg0
+	 9pXJDbvEypQcdSTSCjONmALSD72pTwa4mTbAh/0QSlDN+ZXTHdnCaOrhYqEUiEs17Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJUInjuN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UImCzTh9;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22A7606A322;
-	Fri,  4 Dec 2026 14:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90AFD606A32D;
+	Fri,  4 Dec 2026 14:16:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90AFD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJUInjuN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E41B1F000C2;
-	Fri,  4 Dec 2026 14:14:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796393675;
-	bh=4cdBOjU+MMbOqqVSAKFdDrDLgwwUGL4edbDZOZF5tUc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LJUInjuNMDTyaEE79LTgPL9k9Y1J92iy0jdgAmuWZczVkIA7MB8lbzOTqWOl2x0aR
-	 DB2KAFJgBPXvJ9Wuld8y2DxCVSt7CczdUsoTKrVbF7yIy+tWdJ5pNl+qYWsY1kpPuB
-	 2snr6ceCMU/0Hop5DShezXvK1TI8TvxSO8s+4VAzfA5vgnwAFDQmF40sXwOsLt3nWe
-	 YZNRBiDfKK2GaPq9BunPJM+XJJV0Qo2K+GgOZYPzFnWRBKi62E909QDuFNhIwICOl/
-	 Ij9zU7KuxpXA3QUg29ZPnMF6L0d5nsOOqURp9MHNJ3YcUDhsbWIlfNFGpzIBt6vPNL
-	 buebCnqCDX9Ug==
-Date: Fri, 4 Dec 2026 14:14:27 +0000
-From: Will Deacon <will@kernel.org>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Jean-Philippe Brucker <jpb@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Joerg Roedel <jroedel@suse.de>,
-	Srinath Mannam <srinath.mannam@broadcom.com>,
-	Oza Pawandeep <quic_poza@quicinc.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Alex Williamson <alex@shazbot.org>, iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
-	devicetree@vger.kernel.org, kvm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Subject: Re: [PATCH v8 4/4] iommu/of: Add support for "iommu-ranges" on a
- device node
-Message-ID: <axLKw7wKrpuBUx4A@willie-the-truck>
-References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
- <20261120-add_iommu_ranges-v8-4-d90486973b73@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UImCzTh9
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BYaAf2008461;
+	Fri, 4 Dec 2026 14:16:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=MoskJ3
+	/3xZ0vElvlqAb6PUYNsYoFoPFCZG5BYBP+nFY=; b=UImCzTh9r0m58giaHDjCfh
+	frsTw85GhqtCH6m44MZWcCDr8WnRZWCunLlrqlv7xLtRVbApp8TnSHbyydresJbG
+	oC/yIiQzi+U0eCiL+9LA1wv6iRMn4uDHWoE7HnpdRhXJiZZr7RyiySigO2HECjgw
+	LUemO9T+Xu2k1UyiGfMK1hMTmkCb+CHhz6Bl/FBUS6o3f53it22LaqYUeIJGMpiI
+	rjAtLqS+jK/p+6BTN8040SYgRaVb3FXBWgfqESv3zPlMd1uFe/Oc5hZiqzAfQgFK
+	rq2JdyBQ2hoTZXMMR3rLjG1SEnarYPwF6s1YFp0YWZLiA1vu4svAnpyl6Njaq77Q
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqget7js-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 14:16:23 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJJeN1936692;
+	Fri, 4 Dec 2026 14:16:22 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1nwnc-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 14:16:22 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4EGLnp29032986
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 14:16:22 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D392558051;
+	Fri,  4 Dec 2026 14:16:21 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 476A95805C;
+	Fri,  4 Dec 2026 14:16:19 +0000 (GMT)
+Received: from p-imbrenda (unknown [9.68.31.243])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 14:16:19 +0000 (GMT)
+Date: Fri, 4 Dec 2026 15:16:16 +0100
+From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+To: Janosch Frank <frankja@linux.ibm.com>
+Cc: Andreas Grapentin <gra@linux.ibm.com>,
+        Christian Borntraeger
+ <borntraeger@linux.ibm.com>,
+        KVM <kvm@vger.kernel.org>, linux-s390
+ <linux-s390@vger.kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily
+ Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>
+Subject: Re: [PATCH 0/2] KVM: s390: fix longstanding s390 debug feature bug
+Message-ID: <20261204151616.609e3fb7@p-imbrenda>
+In-Reply-To: <83b2ae51-f59b-42a4-9bd7-c5f6aefb90ff@linux.ibm.com>
+References: <20261204091131.150681-1-borntraeger@linux.ibm.com>
+	<20261204134927.06e4013f@p-imbrenda>
+	<6a2f1a6b-2b4b-401d-8f1e-83ca6341da81@linux.ibm.com>
+	<axK8odywEmjnAzk6@li-d8547bcc-2d90-11b2-a85c-a70f2a37009a.ibm.com>
+	<83b2ae51-f59b-42a4-9bd7-c5f6aefb90ff@linux.ibm.com>
+Organization: IBM
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -80,156 +107,97 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120-add_iommu_ranges-v8-4-d90486973b73@oss.qualcomm.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfX31JeTtLzG9BN
+ IXUI1UyEp3sfx9DW7XCnL3IfixMdFaHSnUhHwJGulzjR5Bg2EmBhexe7uosaHjzdSZEe1ASQTRZ
+ Jk9Rhm1AvAw6ILAH0nfEaHXWguguwYLoAoMWyn05I/F/dFrGyYg2XIsZbqryeTOLXPOZIqVX6nl
+ PQXviPos37YBDclDoFLoMFMjS2Ht2a8tIJ+IBm3cn9S27xAlC02Uh6UmRb6Oq/YEy6TVq8dyWL4
+ M6Bp6A5vp3SOdAv5okKIohHYsgOv67N8OIg7VgATcH+AAAlCxBHsSd7K/nYKB1I812CGZd62S+l
+ 1Jsm6is2B2YPKLXjfhcgrCbONDEuDS74QfuOQHKRM119k1oPlk/k9H+2FPO/Dz1TdmBrO3V509k
+ wDGHbCL7vTxBAUagzcqGScXaGSy1bz8fE50lEd/OdhvNedbVUNGPd2XNJ3g/k+3d/xqRw+NNzWI
+ PR7TQdx9FN9O0g1sW6w==
+X-Authority-Analysis: v=2.4 cv=Au17T+9P c=1 sm=1 tr=0 ts=6b12cb37 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=h6yyfECXyu_KQ17qSXYA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-GUID: 7Ig2csEl745Hiw47Gr6TOPh8M1V9B0Bl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfXz5wCddXY5m+Y
+ MgfgY8Am7UjMRzdK20gsEb+63vjgPaYFklz2gHQC59UhA/JpBDyJwT1Uuo2By5yedZcjgtAxSpl
+ aztBxaPzQCTLRpByeop1Tkz/W+IWqKY=
+X-Proofpoint-ORIG-GUID: 7Ig2csEl745Hiw47Gr6TOPh8M1V9B0Bl
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
+ priorityscore=1501 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040056
 
-On Fri, Nov 20, 2026 at 04:05:16PM +0530, Vikash Garodia wrote:
-> Reserving an IOVA address using "iommu-addresses" requires it to be
-> placed in the reserved-memory node. But when "iommu-addresses" is the
-> only property being described and there is no backing "reg" (i.e. no
-> actual reserved system memory), it does not really belong under
-> /reserved-memory. A device IOVA range is specific to its own address
-> space, and does not describe the system physical memory to make it
-> qualify under reserved-memory. Given this, place "iommu-addresses"
-> inside reserved-memory only when it is paired with a "reg", otherwise,
-> define it within the device own node. It was discussed here:
-> https://lore.kernel.org/all/662f7093-fb0a-4564-9ca0-98e03e68ba9a@kernel.org
+On Fri, 4 Dec 2026 14:50:51 +0100
+Janosch Frank <frankja@linux.ibm.com> wrote:
 
-nit: Move this to a Link: tag
-
-> Existing "iommu-addresses" property expects a phandle, which does
-> not make sense when the property is defined within the device node.
-> "iommu-ranges" was introduced to specify the device specific IOVA ranges
-> when there is no backing "reg".
+> On 12/4/26 2:22 PM, Andreas Grapentin wrote:
+> > On Dec 04 26, Christian Borntraeger wrote:  
+> >>
+> >>
+> >> Am 04.12.26 um 13:49 schrieb Claudio Imbrenda:  
+> >>> On Fri,  4 Dec 2026 10:11:29 +0100
+> >>> Christian Borntraeger <borntraeger@linux.ibm.com> wrote:
+> >>>  
+> >>>> There is a longstanding bug in s390 kvm that was already fixed by
+> >>>> the arm on s390 variant.
+> >>>>
+> >>>> If a process creates 2 VMs the s390 debug feature does not work:
+> >>>> 	debugfs: 'kvm-<pid>' already exists in 's390dbf'
+> >>>> Fix this for s390 and change the arm64 variant to match the numbering.
+> >>>>
+> >>>> Christian Borntraeger (2):
+> >>>>     KVM: s390: Use a unique s390dbf name per VM
+> >>>>     KVM: s390: arm64: Use a sequence number in the s390dbf name
+> >>>>
+> >>>>    arch/s390/kvm/arm64/arm.c | 3 ++-
+> >>>>    arch/s390/kvm/s390/s390.c | 6 ++++--
+> >>>>    2 files changed, 6 insertions(+), 3 deletions(-)
+> >>>>  
+> >>>
+> >>> I don't like that the counters are global, and not per-pid. Apart from
+> >>> the fact that it doesn't look nice, it also means that it can overflow
+> >>> "easily" (think of a system that spawns lots of very short lived
+> >>> micro-vms all the time).
+> >>>
+> >>> can you make it an atomic64_t? (and then also increase the size of the
+> >>> buffer). That way still won't look nice, but at least we can
+> >>> exclude overflows.
+> >>>
+> >>> otherwise make the counter per-pid, but that sounds unnecessarily
+> >>> complicated.  
+> >>
+> >> agreed. Lets improve that.
+> >> I also dont think the s390/arm variant (getrandom) is ideal.
+> >> The fd number would be ideal but not available. Let me have a look.  
+> > 
+> > Two ideas that come to mind:
+> > 
+> > Assuming the case that a process spawns multiple VMs that attempt to
+> > create colliding debugfs endpoints is a rare exception, then you could
+> > add a slow path that queries existing entries in the debugfs and
+> > increments until it finds a "free" spot.
+> > 
+> > Alternatively, you could encode (a hash of) the address of struct kvm
+> > into the node name. The tuple of pid and struct kvm address should avoid
+> > virtually all of the possible collisions.
+> >   
+> If they try to do that then they deserve the error return code that we 
+> send them back when the names collide... This is not about safety.
 > 
-> Suggested-by: Rob Herring <robh@kernel.org>
-> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
-> Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-> ---
->  drivers/iommu/of_iommu.c | 107 +++++++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 107 insertions(+)
-> 
-> diff --git a/drivers/iommu/of_iommu.c b/drivers/iommu/of_iommu.c
-> index 6675fc900e6c2d55b34c61dc9effaeb48e24f18f..2ee5490ba3572cd9f2d2b7655cbe93055ac87d03 100644
-> --- a/drivers/iommu/of_iommu.c
-> +++ b/drivers/iommu/of_iommu.c
-> @@ -190,6 +190,111 @@ iommu_resv_region_get_type(struct device *dev,
->  	return IOMMU_RESV_RESERVED;
->  }
->  
-> +/**
-> + * of_iommu_derive_resv_regions - derive reserved regions which
-> + *                                are outside of iommu-ranges
-> + * @dev: device for which to get reserved regions
-> + * @list: reserved region list
-> + *
-> + * A device can describe its own usable IOVA ranges directly on its node
-> + * via "iommu-ranges". Everything not under those ranges is derived
-> + * as a reserved region so the IOMMU allocator won't use it. Entries may
-> + * appear in any order in the property.
-> + */
-> +static void of_iommu_derive_resv_regions(struct device *dev, struct list_head *list)
-> +{
-> +	struct of_iommu_range {
-> +		struct list_head node;
-> +		phys_addr_t start;
-> +		phys_addr_t end;
-> +	} *pos, *new, *next_range;
-> +	int size, prot = IOMMU_READ | IOMMU_WRITE;
-> +	struct iommu_resv_region *region;
-> +	const __be32 *maps, *end;
-> +	struct list_head *prev;
-> +	phys_addr_t next = 0;
-> +	LIST_HEAD(ranges);
-> +
-> +	maps = of_get_property(dev->of_node, "iommu-ranges", &size);
-> +	if (!maps)
-> +		return;
-> +
-> +	end = maps + size / sizeof(__be32);
-> +
-> +	while (maps < end) {
-> +		phys_addr_t iova, iova_end;
+> We need to make sure that a legitimate user won't receive the error.
+> Not sure why anyone would need 64 bits worth of VMs in a single pid though.
 
-I must say, the types and naming seem like a bit of a mess for the IOVA
-stuff. I'll reply on the first patch, because that's really confusing
-in this area.
+the problem is that the counters are not per-pid, they are global
 
-> +		resource_size_t length;
-> +
-> +		maps = of_translate_dma_region(dev->of_node, maps, &iova, &length);
-> +		if (!maps) {
-> +			dev_err(dev, "%pOF: failed to parse iommu-ranges\n",
-> +				dev->of_node);
-> +			goto exit;
-> +		}
-> +
-> +		if (!length)
-> +			continue;
-> +
-> +		iova_end = iova + length - 1;
-> +
-> +		if (iova_end < iova) {
-> +			dev_err(dev, "%pOF: iommu-ranges overflows address space\n",
-> +				dev->of_node);
-> +			goto exit;
-> +		}
-> +
-> +		prev = &ranges;
-> +		list_for_each_entry(pos, &ranges, node) {
-> +			if (pos->start > iova)
-> +				break;
-> +			prev = &pos->node;
-> +		}
-> +
-> +		new = kmalloc_obj(*new);
-> +		if (!new)
-> +			goto exit;
-> +
-> +		new->start = iova;
-> +		new->end = iova_end;
-> +		list_add(&new->node, prev);
-> +	}
-> +
-> +	if (list_empty(&ranges))
-> +		return;
-> +
-> +	if (of_dma_is_coherent(dev->of_node))
-> +		prot |= IOMMU_CACHE;
-
-Why do we care about 'prot' at all for IOMMU_RESV_RESERVED regions? This
-is just about the IOVA allocation, so I think we should just pass 0 for
-the prot.
-
-> +	list_for_each_entry_safe(pos, next_range, &ranges, node) {
-> +		if (pos->start > next) {
-> +			region = iommu_alloc_resv_region(next, pos->start - next, prot,
-> +							 IOMMU_RESV_RESERVED, GFP_KERNEL);
-> +			if (region)
-> +				list_add_tail(&region->list, list);
-> +		}
-> +
-> +		if (pos->end >= PHYS_ADDR_MAX - 1)
-> +			goto exit;
-> +
-> +		if (pos->end >= next)
-> +			next = pos->end + 1;
-> +
-> +		list_del(&pos->node);
-> +		kfree(pos);
-> +	}
-> +
-> +	region = iommu_alloc_resv_region(next, PHYS_ADDR_MAX - next,
-> +					 prot, IOMMU_RESV_RESERVED, GFP_KERNEL);
-> +	if (region)
-> +		list_add_tail(&region->list, list);
-
-Does the list of regions ever get checked for consistency? For example,
-if we have overlapping regions, or if somebody tries to reserve the
-MSI_IOVA_BASE etc?
-
-Will
+if they were per-pid I would agree with you
