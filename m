@@ -1,121 +1,119 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796426173;
-	b=1PJ+qoVHNZbv8PrnThUqjfSegvdWvF+CbdxXrB+tyzqquPh6LUSX7q8jmM8CVGrPRPid
-	 mvk6jHEcSJ8nG5VbTNzBh3mwAUTWI1y4U7uH3ykWsjxFtynraNXVzIvzpOKv0Wtgtpgb2
-	 nKHOp+FbOU/hfYSJBptPn6A77J90t2XCImtseo89TAmcMp5FirVLhp2aVHk6WzgkTDSOr
-	 nENfOka+1hma4HgzE5pvhTqcngWfIQruvXLGw9QPjex9KPypi/dGtEsn3ECrtx2wxan/2
-	 h6WIpiCbKiWCW9fb03T1oy5JWRxVvjRfbrYxtKVdQFNyhdJN4QbabeBp07nqQp7FTnQ==
+	t=1796426178;
+	b=lGiB2QYpXvWsApFK7Qj4wzIZDS8TZxAMbsuSepE9FPuOB1jP4qGrn6zwejPuzMgoWpGS
+	 2gPQvwslX6ZVJo+jLg55XK+JR3IBe5yAmy3PTU0pyfefv0S9UZwXI6CrzE0grY3o5PQY1
+	 2PGcWxpfrlScc0Xo4XB3kiOflM80O0P5NWMYXDd5jPgEIom4S9XSZErM5lCtO1occbEuT
+	 UzijExrOvYAPc06e+IFTFKQv+N33wETxZ0vnv9n3aBLoXZvpGc0a9+TKI8PmPvGgaF1cl
+	 PXNxlW2VFV1/cYVlkBYaLmvRXIU3DbZGsEsMiM/u/ReyLp39EF6KmlFsGnXbXQyI5Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796426173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796426178;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
 	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=uA5NmM+vzKMPhOn+jSeeidOvVvl5Zo/UkVJz+x8U/AM=;
-	b=35xmsbscabaWUqEzODLNusCZff4VS3yn3oqUmY5LJaEzG91PfiB5U9z8qIHPv3XJfoge
-	 8bJULJRgoBJzy3VyUwLHWRzeW+LlRY69tOb9MNN8JC1WoYeT1CUIeIhCyeVo0vzLMjtL+
-	 m2YiYcuUJvmMYkZMUF6cCQVNh8OKNdjN1wArF+hjemeHQ5aDMt7iKrLmCYm1xDWr2TfEp
-	 Rjw2oPTCPIsLocOa31aMN4mSUU5t36CrAjQgTqwkQi8h9BcYtyDc8SQFsUox4yNl5i+9H
-	 cjs88b7Enmt2+EmU+zbgK1TOsoaT0Xm9BqCqaqPeGb8E4aw4Cs1VGJ9jto2kuLWLzxw==
+	bh=5ypdouTZ+LSRjXoyBwYoapDQcUrK7hy8qU15jLqiieY=;
+	b=MDyMccqsp+zdEYjO8drarVjPFy2kVi6W6QgA357nLKex4XOR9LrlzEMyxzNEgBWYbOeh
+	 zOGMBIiLM0y8bCRqC6+r05iYFQNNYTk/8P9S/D7x5p9gZPCfzS+484h8bPVoFqTq1KXPO
+	 tuvy7UuuEyXm0bZMViz0ANAgqtfYNsoCf/aUyjkTJKyUX7Uzr76lknEh0/Idw3qIzvK2Y
+	 KxxVP1BlTBPSs7g7ACnTUdk4tqEWxJ4C5uib9awJ1Vk7ULDxjvG4UZbR0LUrnli56ndzN
+	 kUToVRfgT1NwuIV6MmY45odLec/QRJ8FloA4lTAX+zfZhhgEWrRD+6luBMJDlfeQvVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=shazbot.org;
 	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=C0aEPt8F;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Vg3vUqM5;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=Wmyz4+kU;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ctu6w49t;
 	arc=none smtp.remote-ip=202.12.124.144
 Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3913D606A330
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 23:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3913D606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB209606A32C
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 23:16:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB209606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=C0aEPt8F;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Vg3vUqM5
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfout.stl.internal (Postfix) with ESMTP id B20961D000F7
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 18:16:12 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-11.internal (MEProxy); Fri, 04 Dec 2026 18:16:12 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=Wmyz4+kU;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ctu6w49t
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.stl.internal (Postfix) with ESMTP id 222271D0003E
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 18:16:17 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-01.internal (MEProxy); Fri, 04 Dec 2026 18:16:17 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
 	cc:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796426171;
-	 x=1796512571; bh=uA5NmM+vzKMPhOn+jSeeidOvVvl5Zo/UkVJz+x8U/AM=; b=
-	C0aEPt8FdaY1U5RZdTI9uFbJvelH1k7EnuG1D2oDvOYBFVP7m9/FvQDqTV7P9Ugc
-	VMI8zZb9aLKpnhgbLaW5c8J02YXj7vt9YxjbKeZCOIAAiScOA2lGI5mMbfPkZqVQ
-	LvLB4gMI28fvgnvLhe11gmIqUEABEDtoZFcPss1at/6p1TeRpJQiIKxzx6cl/vdI
-	2+bJEs1pZGnTAxl/6dc1TZuMYoskReqcNZleRi/QIyhpPqI8bNaaBJlPpYKAbVGR
-	h8qO6yzq9Wu/vG28/mQ4het7AmgifdpPfMKVpuGoYr/NRzp/dabC0TTdKCs7iX24
-	wr01iBt6F8g+HwUpunYybA==
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796426176;
+	 x=1796512576; bh=5ypdouTZ+LSRjXoyBwYoapDQcUrK7hy8qU15jLqiieY=; b=
+	Wmyz4+kUp8vkrLzOt0MkhS1YkSLjb6Gs+KiKr/3AMXf/8NVZE0XBP61AAfFQGcZP
+	WngJknJhJfwpLAgKPwY+tgyK6eNoT63K9fIRVS2j16/iPe/GpXaTS89Us1V4R5Rm
+	O34DezgmrGBOEsBGg9+oZbhep5Cs4VtiSzMQr6FumDwBlXV+6rV6R4vGYmIdNwA5
+	CCJaax5wfu6dxzaW0YYyNG9rB8ca2N8rhQCTK5emhn8qLMAwIViin7rNVRGFcvxF
+	PYsqV5C/qLUI51Q79sluy3lUA2VkD2mI5xg7S0J36Ra9Pgh0Ztzw0h6WV8m/OraS
+	GjJ/8lRtUlN0lu2GWFr8nw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796426171; x=
-	1796512571; bh=uA5NmM+vzKMPhOn+jSeeidOvVvl5Zo/UkVJz+x8U/AM=; b=V
-	g3vUqM5hiELfs8jL13NNHDZONhjEdnJa4bd01YVRSVyIiCLwFu3980Yty7S4CV64
-	6TxtswwojX8Tj67SYI5zHXPxBPdfNV8xbCz3Icy4D+xahUycDHvSLZ97Jyjf1H+O
-	QZpl2Xpv/pLl/kjyxMOkI5nGf52jlXu6ZzC4N4+T3c77NRCr+jkSoSt+dB5bgy1/
-	do+tpV2zJzsqNae2a94OeV1k/XOigE1pGD2QAI6aWvLYCGnlD968THfUcJ18cmRG
-	BYUL8WkcCgvapdq0Grv9NKJYqLMljoIXfWU96R1DFNFQUGKP5TqX2nJ2ZTKZw/p6
-	HxDWos1qEaMLvyW+SeYCQ==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796426176; x=
+	1796512576; bh=5ypdouTZ+LSRjXoyBwYoapDQcUrK7hy8qU15jLqiieY=; b=C
+	tu6w49tsL/vFBH8VUzWfveGaujPiu3L8ypJmj5KPb2rbbhT+BLGuPdLy4A5JnAtV
+	Y0Y3h1kQFAfs/6/jBxBR0fZI02ckgAXqN0JcRPrZUvmenv1FFom76KFOjlQ1z6gg
+	tcSUMgjtE7rJMEd0JgMPTtM35c/Pw585EUh0FyN+R22wOZD175CDjzgrDFUIHDGO
+	vmS24QNPbyQvTyw3JvOeuc61LU+pWixFggvWignywtafOGKIbkHJg6h7mnFc/DSH
+	pev3/BAiQFi56dkcdLDy392kLSZ06AkFXfoheTCaPw+vGEwIbZGkZvdo6qcroH/J
+	o2APQesB+8WTD/9H+UQBQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796426171; d=shazbot.org;
+DKIM2-Signature: i=1; m=1; t=1796426176; d=shazbot.org;
 	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:DdIR6bXCuXqURwsztbEN9SHx0peAT5lnD1F7bFe5b3HynMv
-	TvcyidPQd2fR7c85W6I2xoXWMG40cYnyqufKQ8IPEX8UaPHJIhbAULxmrbCO2m4D
-	nRUxJsLj6Mr0pcDX3uvP4quTf+7NF/dIgPOrJAAg4fy/RN5+jnnQV8+f25FnUS8C
-	bCaUW3I6ldpPxzNUAzqDuoIO7cJqsE2WjQ8c/Kk+Z/wdy1Nk+dmulHjy7n6q6ZmB
-	MxMPvDfhWIunPNdnO89zW4pu6rffBaMdIxV7sirfCjk8OiKgzNbPWercpFMq2Oq1
-	F5+pUmG6FFI01W9JbZtSYXIUpJ1YSetUvvHMXiQ==;
+	s=fm3:rsa-sha256:BEEE7+A/Lulvk7CIXUOKCIUbBgpaX0Zj4ny8vNJqBNvOuHj
+	LqJeSgZNNTJG77oizI2I0qak5r7HjiMbJn61auhq00lscs9UTrxXiP/Fj3Vlwjj5
+	sW+vAXtycg/6utMKN2utsH/ZQP1EeS3Y2KRGDz1NJNZVVsjoSE0ShcxkqWmICBer
+	MI5cXDBSPb49J+TDnZwM9+PlM9eTw6/JB8h4TShNk/Yvz2GAKY5h8LUhin7DOg0h
+	1qiXqeDT7WHEaG1tLKDo6pMMY2KFOU0D0SFwZl8ic1wqtoTSLx8oQRXuVwoat1ym
+	VOIDokneTJaMO0f9Sl8lr7VBfHGvbT6MpiaqiCg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:I4LFFp94kEHtD0fz2V243qdeAtCskYZaoWr7xh1xSa8=:igQj4USZ4sIJtGH2gU3zyI5ErNTcmSAEvc6uSJw0kt8=;
-X-ME-Sender: <xms:u0kTa4hZeS4IMIiOYnc8OilsHtwAEbE-hULQ3CWWUEB5KirOQ8PEIQ>
-    <xme:u0kTa7BsZL42P2DMek0wJCM4occriUhswhJ5cUfsUifLBaklP0zMjBMlIQ5F2ggyO
-    PoeShWnIB2J-jBEBROq4murqtZjlXNhwQgqZixx4v4vo81DWlO3vQ8>
-X-ME-Received: <xmr:u0kTa2v15kTpnBfkk15V23iDDiAG0mjezMZZ-ANDgfRFR3Z0XG_sk46skIvIrg>
-X-ME-Proxy-Cause: dmFkZTFTvEzo3MlaiMrDb+d5fRuylaiuZAWHE68zyXCxSNntPY1Mt6g99DBvdlXdJxFoiX
-    I3qocK1osTA7QVNwBe2e5/D1RfqAfHYxQxwg0QC95PDPy9OGcCCQt2O8/+/6fFyjUQKE8U
-    Rcoy50PvVSPV3spsP16U9AfEV3g12X14OjMG7HrVAShCfGQXpaBBM9Hu/LXEo85QQsT1SV
-    lujb/RVBOZNyv6gBKsVZSFZkmVTgxyJ6m7Avriuv2qpE+VJFDDm0BZl19NhqXU3AmfcP1P
-    88MWt6ekw8G8T5soLgkCtzyk+r3pdVgRMlCcFwxFmHHAIrvyxVbnfO3pK6blwLOQH5AQQQ
-    bhvlLJfKeNtXTyM+rSwtRf4AamjQorOJ5+DSKRM7xC5OoDw7J+EvtrAhPnRs9jNfSc2O2U
-    q4UofGb8uuiH5+GsAz59TG0TMK3fLOP6xqrX5UdvWC0Ry663gCdcXnNb4yRVejN4xM/qHj
-    MwTbSBBQ6bzsQ5GyPeiwrmmp7KOyrJSWr59d96GIPy+v6nhGFDzATEfQkb3geXvHPWldDD
-    b8pL/+ZnCVDGlvwu3DemYq0Xi7QE+dhn1UqDnUTCRg2fum1bswCSFepzwFytqi+Ly5RpwE
-    hM76Sfs/8q/ROB14Ljth7A36LS7OD9d3zFemidx+dum5meEdBG6Eq79z9NdQ
-X-ME-Proxy: <xmx:u0kTa3eeMMBuAWEjXpvsrukgXMY3pO94T1Z_o-b5W67yNMYU7JUWDA>
-    <xmx:u0kTaz-ziU0dVSU973ZKbnY17S2Sq5efiIlm3x2aaOhij1FzZNESUw>
-    <xmx:u0kTayTMc83Zm8zhHhWZyc4ACzwblZz5Xck219k3onQ9T9aMahmSuQ>
-    <xmx:u0kTa0oYBHTiylStvS3THZz1PmzKav4SdV_0B3jGLd3L3l2ZkDWgew>
-    <xmx:u0kTaxgSOFCi9WMrzr6f62bs_nrFhixf9_Vrik1L8MiOPkHR1s5JYMSr>
+Message-Instance: m=1; h=sha256:OzYlxMwYeloW0g+sX5i164NUsRcJtHps9VzH8jSL7aM=:RrrQUECoSB+myE3KZ0drtVlWO+qqRZSSk8hTjISadkc=;
+X-ME-Sender: <xms:wEkTa6dT2w6_afOihO1g1SvypY-_lv16kroHE9BAbeOqi5kO3RFfjw>
+    <xme:wEkTa_r1FJ8XuV5d58-XE2-xitlfkDZZ9zLguB76sqDk1YOX_GKrXkwtaaWCszSNb
+    9jGUj55cq2L5XCkqCMApGLrQAqQuIWhrLSYG5urABv6bTe6J17qzr8>
+X-ME-Received: <xmr:wEkTa_BqTqc8fiyOnXmsbUbZBTRenWVSdhmaEQdnZZcX4ajBwCLD5HtQ4gt7rQ>
+X-ME-Proxy-Cause: dmFkZTGF/oYsCRwH6AKqsZ0DQ6mO3nQzrmD+L4t57MYj9gf5s+7tmyCbj3s8ZQHC4mWA8w
+    BYr9MXKAEzs6MNQsqP3yxnHTX5vRX0MzbcMI/3F1zN9xc1aTltMKV9tHlUYtqpDfDOWJ3I
+    v251dHuBl7b2W9pDbyIVNTakNw9zTPhuucOwZFqBKb4EvkLEN+ooeyR4rSCniv03+15Ikd
+    pMzeSBPNHVUPhdXUMOQsjToWHex0mrBQalMxSwN16Y4VgnfCukTcFf6uJ28Jfm9k88d7z0
+    OpFF7aXuxuZZ+ZAZYjL/B8nA4ckIUv96SJNG7RCE7NB7SuYbQ8zdPXFK+BRUh8TiC9KFVN
+    Aa0wgTP20wxGN29weVyueebAnxeeBctrhHU+jplec6CgiIQuFt0q6SwOuIZncVTwg13F++
+    JgtqE6Fs/Hf4oAwKkoyuVHiSgnWb1B/skmqCdQ9+WFpwGWVQPvBKIAshZITMgRMi7j5azh
+    atyOgZvif2oskd3Sjc4dwXNyVQP+thzS+s2HYN8IusMmnJPRpaLPs6BBLMFwrWZk9kaZ00
+    ccHLZuGRr4dcfhRt1FjPT1YlC3MfE52zMmbkPjSt7G8Joszf9nHNBytIGW4iRMrotCRlbA
+    LrpkzsYTDmBE/kf0Tkec1QvpTi98buRpcrmqd9dL9MEqp9afT+C71PsEmR5A
+X-ME-Proxy: <xmx:wEkTa8YO5ID121wxkYxG5X1-ZAv9r5Ip8SzuMMxM0IG1iFF3d7aV1Q>
+    <xmx:wEkTay7B-ruxC_1z7YXzIDOhqmZjK35PNvmPak1gNicUROXxKAlqdg>
+    <xmx:wEkTa9a-XNMVhRqaIkVva86B29dAhWctOVv49SJRDTEVexRTui6e_g>
+    <xmx:wEkTaxhCTwgVSBAXSs9GVVuBMg4EQX6oNvsInkj9nTua9UONs8jSpQ>
+    <xmx:wEkTa4B-zKBR93zmVtppaPwcBAOf4pxg1G7X8qO8YdeX2Ir2P1tRY6SX>
 Feedback-ID: i03f14258:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 18:16:10 -0500 (EST)
-Date: Fri, 4 Dec 2026 16:16:08 -0700
+ 4 Dec 2026 18:16:16 -0500 (EST)
+Date: Fri, 4 Dec 2026 16:16:04 -0700
 From: Alex Williamson <alex@shazbot.org>
-To: Qican Ma <goonsomeway@gmail.com>
-Cc: yishaih@nvidia.com, jgg@ziepe.ca, skolothumtho@nvidia.com,
- kevin.tian@intel.com, kvm@vger.kernel.org, virtualization@lists.linux.dev,
- alex@shazbot.org
-Subject: Re: [PATCH v2] vfio/virtio: read migration buffers and f_pos under
- migf->lock
-Message-ID: <20261204161608.3c07f7c0@shazbot.org>
-In-Reply-To: <179550684893.38679.618538654837589800@gmail.com>
-References: <179550684893.38679.618538654837589800@gmail.com>
+To: Jeff Barnes <jeffbarnes@linux.microsoft.com>
+Cc: kvm@vger.kernel.org, stable@vger.kernel.org, alex@shazbot.org
+Subject: Re: [PATCH] vfio/container: hold group_lock across backend ioctl
+ passthrough
+Message-ID: <20261204161604.738e53ec@shazbot.org>
+In-Reply-To: <20261123211025.485602-1-jeffbarnes@linux.microsoft.com>
+References: <20261123211025.485602-1-jeffbarnes@linux.microsoft.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -129,72 +127,58 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 24 Nov 2026 15:54:08 +0800
-Qican Ma <goonsomeway@gmail.com> wrote:
+On Mon, 23 Nov 2026 16:10:25 -0500
+Jeff Barnes <jeffbarnes@linux.microsoft.com> wrote:
 
-> virtiovf_resume_write() reads migf->buf and migf->buf_header and checks
-> filp->f_pos against vhca_buf->start_pos before taking state_mutex and
-> migf->lock. Because virtiovf_pci_resume_device_data() opens the file via
-> stream_open(), FMODE_ATOMIC_POS is cleared and concurrent writes through
-> duplicated file descriptors are not serialized by f_pos_lock. A racing
-> writer in VIRTIOVF_LOAD_STATE_PREP_HEADER_DATA can free and reallocate
-> migf->buf_header under migf->lock while another writer still holds the
-> stale pointer captured before the lock.
+> vfio_fops_unl_ioctl() forwards unrecognized ioctls to the IOMMU backend
+> by reading container->iommu_driver and container->iommu_data and calling
+> driver->ops->ioctl() without holding container->group_lock.
 > 
-> Move the buffer pointer reads and start_pos check under migf->lock after
-> checking VIRTIOVF_MIGF_STATE_ERROR.
+> When the last group is detached, vfio_group_detach_container() takes
+> group_lock for write, releases the backend and clears both pointers.
+> An ioctl running concurrently on the container fd can therefore use
+> backend state that is being torn down. With the Type1 backend, a
+> VFIO_IOMMU_GET_INFO racing with the last group detach walks iommu->
+> iova_list while vfio_iommu_type1_release() frees it, and faults on a
+> poisoned list pointer (dead000000000100).
 > 
-> Found with an LLM-assisted code review tool and verified by inspection on
-> v7.4-rc4 (b6a9fa34ce4). Build-tested only due to lack of virtio VF
-> live-migration hardware.
+> The other container entry points that use the backend, namely
+> VFIO_CHECK_EXTENSION and VFIO_SET_IOMMU, already take group_lock.
+> Do the same for the passthrough path and hold it for read across the
+> backend call. This is consistent with the existing lock order, as
+> backends only take their own locks (e.g. iommu->lock) below group_lock.
 > 
-> Fixes: 0bbc82e4ec79 ("vfio/virtio: Add support for the basic live migration functionality")
+> This patch was developed with the assistance of GitHub Copilot CLI
+> (Claude Sonnet 5.5), which helped analyze the race, draft the fix and
+> this description, and build-check the result. The author reviewed the
+> change and tested it on a downstream 6.6 kernel.
+> 
+> Fixes: cba3345cc494 ("vfio: VFIO core")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Qican Ma <goonsomeway@gmail.com>
+> Signed-off-by: Jeff Barnes <jeffbarnes@linux.microsoft.com>
 > ---
-> v2: resend via direct SMTP without line-wrapping corruption in the diff.
+>  drivers/vfio/container.c | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
->  drivers/vfio/pci/virtio/migrate.c | 13 +++++++++----
->  1 file changed, 9 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/vfio/pci/virtio/migrate.c b/drivers/vfio/pci/virtio/migrate.c
-> index 4b1e5502f0a..5e47f349511 100644
-> --- a/drivers/vfio/pci/virtio/migrate.c
-> +++ b/drivers/vfio/pci/virtio/migrate.c
-> @@ -918,8 +918,8 @@ static ssize_t virtiovf_resume_write(struct file *filp, const char __user *buf,
->  				     size_t len, loff_t *pos)
->  {
->  	struct virtiovf_migration_file *migf = filp->private_data;
-> -	struct virtiovf_data_buffer *vhca_buf = migf->buf;
-> -	struct virtiovf_data_buffer *vhca_buf_header = migf->buf_header;
-> +	struct virtiovf_data_buffer *vhca_buf;
-> +	struct virtiovf_data_buffer *vhca_buf_header;
->  	unsigned int orig_length;
->  	bool has_work = false;
->  	ssize_t done = 0;
-> @@ -929,8 +929,6 @@ static ssize_t virtiovf_resume_write(struct file *filp, const char __user *buf,
->  		return -ESPIPE;
+> diff --git a/drivers/vfio/container.c b/drivers/vfio/container.c
+> index 003281dbf8bc..38ef3b3dd0de 100644
+> --- a/drivers/vfio/container.c
+> +++ b/drivers/vfio/container.c
+> @@ -346,11 +346,14 @@ static long vfio_fops_unl_ioctl(struct file *filep,
+>  		ret = vfio_ioctl_set_iommu(container, arg);
+>  		break;
+>  	default:
+> +		/* Keep the backend alive until the ioctl completes. */
+> +		down_read(&container->group_lock);
+>  		driver = container->iommu_driver;
+>  		data = container->iommu_data;
 >  
->  	pos = &filp->f_pos;
-> -	if (*pos < vhca_buf->start_pos)
-> -		return -EINVAL;
->  
->  	mutex_lock(&migf->virtvdev->state_mutex);
->  	mutex_lock(&migf->lock);
-> @@ -939,6 +937,13 @@ static ssize_t virtiovf_resume_write(struct file *filp, const char __user *buf,
->  		goto out_unlock;
+>  		if (driver) /* passthrough all unrecognized ioctls */
+>  			ret = driver->ops->ioctl(data, cmd, arg);
+> +		up_read(&container->group_lock);
 >  	}
 >  
-> +	vhca_buf = migf->buf;
-> +	vhca_buf_header = migf->buf_header;
-> +	if (*pos < vhca_buf->start_pos) {
-> +		done = -EINVAL;
-> +		goto out_unlock;
-> +	}
-> +
->  	while (len || has_work) {
->  		has_work = false;
->  		switch (migf->load_state) {
+>  	return ret;
 
 Applied to vfio next branch for v7.5.  Thanks,
 
