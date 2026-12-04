@@ -1,139 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796427480;
-	b=UpKLDW9CM4Bpw85coEZfHFqYl4PhQUFX/TD8oAbxIzW8NMrcSWExj0p31hzVdxIHnZV5
-	 nidqGn859DggxoUAQxxR4Me1ztPLBcliigbRenheuHxHpK5W4oEX4yS71+kmJYlqotBot
-	 F7l4COLCe9SPg3OPVVmtJvs3VOLyeh8vXW9wUNMIeVv9wG1N+8OlrUHBBXQQH3EjvxnWC
-	 rZHthpdDBdZr37pfzQMh1eKO8SSQjKQXik44Xus5vo+OYGpCg2QON7lq+LZXBsmWeSvTK
-	 xaSFm96EKwMhfuj7mVLk64Epi7tX1X4qvqAoCcQwS5umfdhTzKf8txmTTxduYxz+KNQ==
+	t=1796427831;
+	b=Bw6M1IZAuzcTLbMXqiJXzmHCcCrSalycqhSExdtdelIsRrIUSoqX35uJYYSayufFjqPK
+	 Jwi3cjTFU6VBD/Lmd3HfCi8hD2RNju3A6OqMXYIkS0GAKwBRvOIfM+uaaL2BIqUw+nrSr
+	 nStV97O5D80zyeB/J+k2ykNU6Q29cdgolcosrUqv3dbmWVDuEfkVniKEGNADlN9dslGL7
+	 YIba8xzRIHkzYqiTzIUoFItQeNlqbIQGvJFiZNNbZA7tdYo2O4nBWJqvpTxrTFFIndPOC
+	 BB+jBgZ17emMxGcU1V1WIhSiYTVcXcYuAdn0sTvSj4VDjxFabEaEhC+nL2GYRsL0zXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796427480;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FKlSmXc3gJQRUZFCes3fgIzBkY3XFmv1bV0VGUoVqbM=;
-	b=xsiIL5NbUnbtn1AUBor6WMhrYm5DVRTxzZe4BYP31EVS3v8Q2TrJFY2SR9AqLSEEWGBb
-	 dAkWP3+sppFg5mpwmRFYmejFKTxnQaNreKGLkm7PURU/Jmjuvd9D3a2FUk0gt1XDVIPal
-	 Sn11Jz0Uj7ZDAGcyPk41Je/hrZvlvNPTFOGmtXJwRQlerNkVLCaf/yFAicpOj7APUsqLI
-	 aSdKSC4s5ASuBeCwDIgoAu+WQTF/UbEtY6ZN/fYqySLOfY0Ut68nm7Grl5TuOt48FEVPn
-	 M+QOXozBG8Aqd72nNPLnzdW8gwR9LRrcT2eZGYSk4rEpNvlX7ApUxD9oyxBYh6lVZng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796427831;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=yPzgusQjVzta0dRqhbbcS1XjdXnerpIlSQSct1M4Bbk=;
+	b=R16GlsNZEri3s2q0vPjXikcD5lo30QaeWjZp755+s/hA2hb7KNVKXLBe6Qafcs9e7mXj
+	 pCAvvz3IkYTibwgbEyas5++IMMbqJXdrB0qJYiWuSD6fKcvRUX2+RS9jY8cAx5KkxpWIU
+	 faaaVBx9XsInXQ9M6gvelXCgDeTbZVqn5o9sUTbITvhS/66/7mGxXOtJDlgMJH2PzDEWi
+	 NIP+Dock8LkHe0yV8OdTO8a90wUUGjwejFbpdy5T13VE05azF0gN6+gz0UBel0TqfX4HN
+	 UC49biFc6L+RJBA/sOpOf9twgowx9AjWw+7lPdkM3QM9qE8m11VL4cA8X5NNNJK7EGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=itWHIf3K;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pvVhnmvS;
-	arc=none smtp.remote-ip=202.12.124.138
-Received: from flow-b3-smtp.messagingengine.com (flow-b3-smtp.messagingengine.com [202.12.124.138])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clJZ9fSp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B0E606A32C
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 23:37:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B0E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C9B8606A322;
+	Fri,  4 Dec 2026 23:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=itWHIf3K;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pvVhnmvS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=clJZ9fSp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 333AC1F00A07;
+	Fri,  4 Dec 2026 23:43:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796427830;
+	bh=yPzgusQjVzta0dRqhbbcS1XjdXnerpIlSQSct1M4Bbk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=clJZ9fSpLw4G+4+CySai7m6dUOVVG/7ERf/3jc7YIFzOhV9lODdvcrPjoj+PRHb+D
+	 o1hJoSRwGadoreumY0YirXpp+S2AsW3HCrh6QDibSWPXRYEt5gnIVQ/qcClZABLdGm
+	 rT0tlRjIrsQL5K0tdolG98A0iBAZRoETcF0w3OjebGhl2cd1GsOUr5xfbB57QkTqlq
+	 BazKTRYoPwdiB0z7q1SvdFDy4b1l0/myD8h4lp61MY1TVi4ZZKSakGONX93xlgXrPG
+	 xClFOww/ZTmLIdIpMrjzklPnckpPKLpDjJXROx1eGsfUD/TxwoQw8OvjCtbc7OZek9
+	 XshdsbNkyIXxw==
 Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailflow.stl.internal (Postfix) with ESMTP id 575EB13004F4
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 18:37:59 -0500 (EST)
+	by mailfauth.ams.internal (Postfix) with ESMTP id 75DF2198003A;
+	Fri,  4 Dec 2026 18:43:45 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Fri, 04 Dec 2026 18:37:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796427478;
-	 x=1796434678; bh=FKlSmXc3gJQRUZFCes3fgIzBkY3XFmv1bV0VGUoVqbM=; b=
-	itWHIf3KSf/KNNXoOSUZaATOEbyMlhn7hjDgK0dlGdlb09rt2Y4Jl/IMAKNrAj5X
-	IQN0cH9tsacRJTz2lpdMRfikohMlhZVq7gE1U+epsafDgg0K1ZTfX3TLG+HV/V/I
-	5umImN8ssnkwQP4na6lpZnE+2j11+BHGPAc5maz46DCC4yEm4rCCv5RNH8BTFQyy
-	97PZbyaeBXdtJVCQJYtqKB53uhWdgUhqbjQY/No/YWyEUOFCOMnB0yZzhgLY7DiA
-	b9XI04dwz++DZBsHjENEM+HOBJvsd2z84ek7mjp2+hDo9HK4ZlvG3oZhc6+nnm+r
-	6Ahj8rKMZlGpb3XXOpS4eA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796427478; x=
-	1796434678; bh=FKlSmXc3gJQRUZFCes3fgIzBkY3XFmv1bV0VGUoVqbM=; b=p
-	vVhnmvSDM+MpTAMkZ6oo/ExgmZjxrGT02abu3BIueojsE/+BVRqMi7olRvf+ZRCe
-	CDkgeBC24HksS9iudwqokVwqIwBCVfKw0euYf/XanJS2LC3M/GzXcslWFuQzf8c3
-	M8oaDNH0UoO6hqsY7l1hn6PeXf/qTbcOk6Zf9g0l36kJiX9OmfmlmdNU+twDS4Fy
-	bxGF3071AHN1dhVN7PLBhTKi1NLCK9n4ZgS1Fqi1W+L+466y731sRrcdUv3rn/l4
-	Nwdf3BEkA+VOnWmRbWBZZruMu84djXXc/JZhAHQX8P3HPzYAqspeFT6woKR2iFQ3
-	GWQaP3VfioEdgdBnPldAw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796427478; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:bOIqVHsxHJkwT6NVYZxAqplOS2069Ps+PQUfsT8YjN5uC3F
-	oe9pdub3ss7eMKJAo2XFDR8DUiEMcZ72GkFUJCdX16dMwAKfszI5Vs0yB9xUPECH
-	vt7CVBao+gzfVJNl8hYVYZ8ibACaXFt7KwsNV4etxUeVm6ldVJcYUm4zc4xJx52J
-	y6oPyS1K62GTzEJyPoMYHuvj95O+acChQ5CmUSwVsr8zvP8ZbyTJuNwhIu/kLAhM
-	Udx4/f27aJUTWwQL0omcFuR1wwpy5D3QBq1EhSXKKgOH4b6dYcRkfeLxZ3UjehlX
-	vlEw46tGvGPI08qQlTnkmFhALWvRe/VfNCOVGuA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:98YG/fG62j6HECiiAku0UZ7BBzE2KGrPPy5yUbCXFxM=:Mr+CintTRC7OkVNZVwU29XsB2S61VxhN7bd7fIH8m/I=;
-X-ME-Sender: <xms:1k4Tayx5ZcuOwP1iyZCloYmqHRXeNXzrl4cRxDZAnUcq6L325hkz7w>
-    <xme:1k4Ta4ceiJFX1QTYezuEJGzRP0U4NE7EkELHMwsZY9TlDg9wkSRCAlZbw_5abdce1
-    CaaQxhTuajpnczHcAuiv-SoM3IHmrDIawzt0ysfuuwdnL7KDsE1oGnA>
-X-ME-Received: <xmr:1k4Ta49nuAFxpGXwaMh0sXXrKbbhzPi91MOEWZ0hC_Jkcbfu9fNdinczTBRWYA>
-X-ME-Proxy-Cause: dmFkZTFS2qnVtvFrbz2gEnYNW/9FdFahgXkakY4kU3y+ydv8jEsiOIkrwchPVeLIOVCQSj
-    tYJSEwmoY+WSZnveAM9zJOezqvFYZp8Dlr/QUyRE72MbdMo6xqFyifh6PK3U0LggxUJtqd
-    HRwk8cOHXcaXr1UFyAFovqgC7hNabVIQA27I6HjOJc3L/nI/Lm9cE8ajQrSph/CXDcrjE6
-    7k8H8fKgzyVigSQsOGo3mxhXxhapyMHqT9LAR1HDa/zFinWKuCqKTN2JTI5x/KRj6hVtJw
-    TZHkKVGVZfj0qr9Zl8NUJlp0pkmNYtbTX7Ht9MOqgqC93GVe+PQp/lqU35YeH6gLXvG9aK
-    YRUmngdtcIX9swB/Iy3/2RKET7RJQIvAQZmu+aETWCKb/LKtHizZvYHg8nbYWQd4qIfZqg
-    uAYw5KTj9pidiYC+jc6mC0JVAvX9lEXHNWxJ70afrLCLgMxUXTs0OBCUW4Y0eBcWfsZhZx
-    fyMYTWN+HTfEGF0UrR27nN7li/XjhP0YamV6qfckDTwJBTNKjpwb+/bLXNoC0fv/OOOctS
-    K/jA8j2liGgY6tc4XXouxY3ZX7baPGTdWhOqKYqxOFcYXmyYLHGOTPWc4NUKDvLo4LCnYH
-    DHjAfzzQqKJg90zkQyt/1WZsgp/4XC0FQSkmjd1JpYUjuidusIZBDofRnByw
-X-ME-Proxy: <xmx:1k4Ta5EawOfajchyvuJ8yZESqpkByaufJOEVqgRuisjN7FpYtMpZMw>
-    <xmx:1k4Ta4TbjCFeUS6PuUHD_BMTLOZJUlSOYIx20A9fHU6d-H8kpf5QuA>
-    <xmx:1k4Ta9AYwcOXbjcQ82nA5GOJym6wLnNhzAbb22dU6EMjoBWcyYvf_Q>
-    <xmx:1k4Ta6jvSesD_1vS0WA1YdwC4lXunjDa_yR8UgSUpJALuwJFgz4EtA>
-    <xmx:1k4Ta0VSZwOEUS2BwQu3EcCkaqlRlZ0Hs5Z4woY3idI5uqKr4QWraNKj>
-Feedback-ID: i03f14258:Fastmail
+  by phl-compute-06.internal (MEProxy); Fri, 04 Dec 2026 18:43:47 -0500
+X-ME-Sender: <xms:MFATax7LVmSxQujIq7conQsTV7K_QjnT_4gL9P4qMdOHqnNuBGe9DA>
+    <xme:MFATa2bHEK9OhhMSifwvJl6-FZU4un_IMjNBOc6E8zaAscqbNCuk4hTTPvP1829kT
+    sQZqvDEIf82ZxFuW2Jw5z-Y1hliy1NDNa6ThKelmX1tZo4VFmRskXp3>
+X-ME-Received: <xmr:MFATa-ig9mwdXL-ifvFVZ7jIh4yRww0_OM4aeiadOeBA1gXT4rw68o9jv44>
+X-ME-Proxy-Cause: dmFkZTFR+DrRz9SNbG47QEaCbskSLlLvwpFfzEjp5dnirigkeEQ04QFynNmk+gym2s797Z
+    36ubvwNvuf9Q3oVRW2PvPt4mkNQmHBW0CnJSMg3CCSRzQA4Si0IeeOFKyOFzykGC2hnN7k
+    USgajxd4P/zlqJAsm1490pa5jc39hJJzfhjCgaZFMwtT4dlENrK6WRbgeSPvBlaOrhGYsI
+    RIAp7mxR67Y1haQdE+goDdm5iv1SWsb8K0Apl80uqKrfoIhBD9b6tQNedX0lO9XrFuIdLr
+    vAwoXvrbjXYwxIFVH86O1nG+D0bQChYOLj/LoYvPGsSJs3XYeYXUZfQ17jEcrUENWRbCkK
+    Oo5LDvF8q5Rw/SwBi9M/FYzAiR4XzXFQY8SMwgE0d8u6ArOgrOfSkuDcCXVs31Jx1/mZ21
+    7h5r6p5wS74XADEQhNNjMeZNU+Y3LSdW3r6vPj4pNlQ2pZLNJ4J+lDwkh+0MVcc9RHb8C0
+    UEDjOixwIqAm/wwhNntiqoc6Irpps06IlIBxZXebZ3dZ4GIU+wQ/53T3MI/0huXBroDnqq
+    l5PAmFIiLUJ2O2rn6NaAZ63TkI8m+JeQnWMS6jlSDRDE/yNKNm9LPzdlyPAHrpEsaJaTGB
+    JnYTZezwdxlo4iI5z+y6tRM4pnuuVURuGntWdYpITrrdMpG6A4s0CPjef54A
+X-ME-Proxy: <xmx:MFATa4P8I8_9HlwvAgxqsp-MYVhp_KOPZ3mjYmwQ8wWSiFamfWophw>
+    <xmx:MFATawMXoudGNIb5s4Fp8JxXQNav-3-WlGc_ZxaubixKQTHnZx_9CQ>
+    <xmx:MFATa4LRl06JJWKaW75x3lvcqfT9Js0U3zCs4idPo-v9mqWSGikqgA>
+    <xmx:MFATa3vqcaGn42EEwFQAsILeBuVRHzU5AGT3Oyq3vmYlC1KyW46V6A>
+    <xmx:MVATayHc2mXk8YG4ftK2LgzlVVdpSXKhv02InNuS4L1iloXK_ndbEyEs>
+Feedback-ID: i10464835:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 18:37:54 -0500 (EST)
-Date: Fri, 4 Dec 2026 16:37:53 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: "Danilo Krummrich" <dakr@kernel.org>
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Manish Honap"
- <mhonap@nvidia.com>, alex@shazbot.org
-Subject: Re: [PATCH v5 2/2] vfio/nova-vgpu: add the Rust VFIO variant driver
-Message-ID: <20261204163753.4b4a9df8@shazbot.org>
-In-Reply-To: <DNCC79MFJ5XJ.1SSP2B0CI7AYK@kernel.org>
-References: <20261204144900.286240-1-xinmengs@nvidia.com>
-	<20261204144900.286240-3-xinmengs@nvidia.com>
-	<20261204161200.59447621@shazbot.org>
-	<DNCC79MFJ5XJ.1SSP2B0CI7AYK@kernel.org>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+ 4 Dec 2026 18:43:44 -0500 (EST)
+Date: Fri, 4 Dec 2026 15:43:42 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Moe Mahhouk <moe@flashbots.net>
+Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Erdem Aktas <erdemaktas@google.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, Dan Williams <djbw@kernel.org>, 
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>, Jun Miao <jun.miao@intel.com>, 
+	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 2/2] virt: tdx-guest: Poll Quote status every 10 ms
+Message-ID: <axNQHWNIVO4Xe8Eh@shutemov.name>
+References: <20261125-tdx-guest-quote-poll-v4-0-d89f26854b88@flashbots.net>
+ <20261125-tdx-guest-quote-poll-v4-2-d89f26854b88@flashbots.net>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -143,22 +90,33 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-tdx-guest-quote-poll-v4-2-d89f26854b88@flashbots.net>
 
-On Sat, 05 Dec 2026 00:28:56 +0100
-"Danilo Krummrich" <dakr@kernel.org> wrote:
-
-> On Sat Dec 5, 2026 at 12:12 AM CET, Alex Williamson wrote:
-> > Why do we require VFIO_PCI_CORE is builtin?  This is not really an
-> > acceptable requirement.  
+On Wed, Nov 25, 2026 at 02:11:51PM +0000, Moe Mahhouk wrote:
+> wait_for_quote_completion() checks the status of a GetQuote request
+> once and then sleeps for a full second before each further check. The
+> VMM has rarely completed the request at the first check, so every Quote
+> request takes at least one second, however quickly the host answers.
 > 
-> This requirement does not come from the driver, but from the VFIO Rust core
-> code. It is an existing build system limitation that exists for all subsystems
-> that have Rust code in the kernel.
+> With a local Quote Generation Service the VMM completes the request in
+> a few milliseconds. On an Emerald Rapids host (KVM, QEMU 11.1, Intel
+> QGS), back-to-back Quote requests through configfs-tsm took 1021-1024 ms
+> each; with this change they take 14-21 ms (median 16 ms) at HZ=250.
+> Since quote_lock serializes requests, the one-second floor also caps a
+> TD at about one Quote per second, which hurts users that bind a fresh
+> Quote to every connection, such as attested TLS.
+> 
+> Recheck the status every 10 ms instead. msleep_interruptible() rounds
+> up to whole jiffies and adds one, so at HZ=250 a step takes 16 ms. The
+> sleep stays interruptible, and the timeout becomes a deadline in
+> jiffies.
+> 
+> Suggested-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
+> Signed-off-by: Moe Mahhouk <moe@flashbots.net>
 
-Suggestions for where we can make a RUST_VFIO_PCI_ABSTRACTIONS Kconfig
-that depends on VFIO_PCI_CORE=y, allowing NOVA_VGPU_VFIO_PCI to depend
-on that and moving the requirement into Rust space?  Thanks,
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-Alex
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
