@@ -1,58 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388052;
-	b=sHV3JwNoh3eggNDDm8cD/+vEY0TgNqCNZAknIcbG2ABZ61nliphuxtWvDhjqAvv3uwiz
-	 Z9IZDfrnM+XmXKN8L00Y6IUvnEdLMPS5HbP40mjNScyu0tmICjUged0MNsQ3h2BpqE7o9
-	 m5ZDOr2rx9wDwHfgz8oQ1fZZYdqgLd77NOJop0MJ2Ge3sSBHSE4pw+8H8WqAK3KOqwwaR
-	 ZefLaLO929+2pQnkwmVlVt3aqtqNYoddZ+uCQkmHg+8k3yiI1gkuW5mZL9hGCv7a9NmBf
-	 rA4JFOCe6SXD9r7I2iR3dfY67nwlylgpZuS3L/o98kX5XrGE2piMIbSklsdpMRmPm+Q==
+	t=1796388192;
+	b=xi15P/EV+dRXdZj7ZcpfLxDDs0EIvSWjtG+VekcGpF2X0Fasa1wnevurf9jmdzngfat3
+	 7omyp0dQagdDTP8v0004+67X/K/h9qscQEswztlcLX0aNBU01jPJmzQ7iFgBTo5DdRsFd
+	 xcersbdyPT0R5ZWczLu0HBr0Z69iLOWLu2onzpH03N337QYQ//u9SailEIKVWyCRoKjxa
+	 1f7DNkHyaH3Z15a14ZVtNWZKOMVWzU9CWJqn4rfbS4eFaTcei/1hgTnr2Gc9nwxA8CRwc
+	 JBoQ2lZI8mEbptI0tumLzBsjwCwA7v8PNyfH0rBLCj0F61M+LZJ74HYms2GHJ5u2LFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388052;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=PoUzVEKrZxUzftdV5r8wtHIcXzt4P/bPv3pfYLBU84A=;
-	b=StfyHawhlvrGSniBsEY2ZnrQNaUQLJlcPsuP7e+IX6H93y2Zq/6D3wLz3CD8A0HX0jJ8
-	 GCNYsd5cO62CvsVI8VWZ98aRkTWcVWFLltwnfqHVqrBiGyX0D2GZw5yKU4tUpU88SJwJg
-	 cxzo4nJFJnqxwQ7FbdS9CmNKO4VIKEoA4keaWAhA1VFlX+qM663DybBG8GREKyMXH+ilQ
-	 ZdPf7aabPXeKm3Z6VqYoQNgx9yCN/5jpS50JsOBGCMDoltNQJCr7jeaIDsuCYd0QaDi8N
-	 fGuNzqjYrfmdSQQl79V7CO6glKm+xJOM48JXF9zHyi3nnps6vulWQJ8WwJSjQdYpEuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388192;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=jvtPSg6K9XWotSTOcs+uaTWe/+c8Jvbx3z61w1m55g4=;
+	b=htlQnh8xLhfQ8/hnjS11Nw2sA/6HxWMon+xcMfWXizz0k+2kmswpRb79OlB0Pp7Cbrho
+	 coGSooloZo2Vnbmo2CUZrQU1SxFuv1P8yARhsygtfkyGvFn7MQ5WvINksH94u2u8VMA5X
+	 +KdTFUUU/DCkEM7zRMrZScyeekCmRJTHZCY8GjoERX/MzQx0fKtt5y/wL2AYMh4PNmebn
+	 S7QhnL28UAzLOU6IP3asQAkCaZgDpoCLpd3dHDLK5HpTHqCKfV4t9CiijtqdXjYjgErNr
+	 5oggKnXIsaa6IkYON+YVLQN2CrATfmJaOBaImne4T44b3zCkXxG6mSboSyCFMqOTGMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSoe13JF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pr5v+Cxb;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 242C5606A322;
-	Fri,  4 Dec 2026 12:40:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19BD1606A32C;
+	Fri,  4 Dec 2026 12:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19BD1606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSoe13JF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48DBF1F00934;
-	Fri,  4 Dec 2026 12:40:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388051;
-	bh=PoUzVEKrZxUzftdV5r8wtHIcXzt4P/bPv3pfYLBU84A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SSoe13JFxdgInrdpxrf1Q9httmUuWYJavHgTOCiEwFLnLBlugPLiewt7+wfiEaS9p
-	 YKA9tgLflvVyWW8GMoFy2HXd6Qm13dnK+alSVjsk7c2Uz9oVJvie7SsBBcjCnNP+ik
-	 xyycRRNVWm7JsNVuGGStPqpuw6wcNXZrH6tNV6RlrtPIuRSaHP/nq7ImJd3zRqhNbJ
-	 1QVkCqTJZl/0v6Hz3Ab+cSMp6wUa+t1qj/ejYiwmK4WZV2p4Atlmeye9t5dRft60mo
-	 vqegTSPgFelbE/D4fvlWNUSUHUiMEYAN3KKsh+HZ0HWJ0WXCasAghPjVUPcJ4a3/nz
-	 nLAy78PCtCccg==
-Message-ID: <sashiko-outbox-249824@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 04/10] s390/irq: Add kvm_exit callback for arm-on-s390
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andreas Grapentin" <gra@linux.ibm.com>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261204-host-irq-v1-4-a8387ee8a380@linux.ibm.com>
-References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
- <20261204-host-irq-v1-4-a8387ee8a380@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:40:49 +0000
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pr5v+Cxb
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ8h42141383;
+	Fri, 4 Dec 2026 12:42:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=jvtPSg6K9XWotSTOc
+	s+uaTWe/+c8Jvbx3z61w1m55g4=; b=pr5v+Cxb/15CvZ5lVOrvkfY7itFjrGTVc
+	ERQntPAYFX6xIMHhn80tvHjDuYxUL5uelcAznoGG10GAa7MrS3qEA1O99KTy9C73
+	vczV81W32iOcVkkvR/8hVaEgIwbgktRSEYBUzkvsJBjUMaEp67ykBHlSU+8JsBax
+	xEj2zQUHW4iSHysJuukBhBxtGTF03ZzXuwmtb95gpH5vI1FZfZUDAEIP9jbDjxun
+	jZQj40cn4DLoYQjaNDNNipfrsA98VVvEMluJI4xdtjbFwFNOOHjwOMQ485/kNUln
+	8sy9tvrcw8dAgyMuWkLLEV+x8KqwjWjyyqQtENd1syg9EP5ZchW2g==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgc1meq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 12:42:44 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJVB4890294;
+	Fri, 4 Dec 2026 12:42:43 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jbjn9tahg-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 12:42:43 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (smtpav07.fra02v.mail.ibm.com [10.20.54.106])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4CgeAa50397642
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 12:42:40 GMT
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id EBDC82004B;
+	Fri,  4 Dec 2026 12:42:39 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 66E9020043;
+	Fri,  4 Dec 2026 12:42:39 +0000 (GMT)
+Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
+	by smtpav07.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 12:42:39 +0000 (GMT)
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev,
+        joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
+        catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+        gra@linux.ibm.com, borntraeger@linux.ibm.com, frankja@linux.ibm.com,
+        imbrenda@linux.ibm.com, david@kernel.org, hca@linux.ibm.com,
+        gor@linux.ibm.com, agordeev@linux.ibm.com, svens@linux.ibm.com,
+        fritz@linux.ibm.com, ggala@linux.ibm.com, hari55@linux.ibm.com,
+        brueckner@linux.ibm.com, nrb@linux.ibm.com, Ulrich.Weigand@de.ibm.com,
+        arnd@arndb.de, pbonzini@redhat.com
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
+Subject: [PATCH v5] KVM: s390: arm64: Integrate system registers into the host
+Date: Fri,  4 Dec 2026 13:42:37 +0100
+Message-ID: <20261204124237.4004092-1-seiden@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127-sysreg-v4-19-a6318d18aab5@linux.ibm.com>
+References: <20261127-sysreg-v4-19-a6318d18aab5@linux.ibm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,70 +100,354 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: JGTCt5AbkC7ooxL-EJLmO9k-__xRcEIS
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfXwZFnwXDPMVZr
+ EZYSfHEdgBXcK6lbYacwghh1JXx2vwGzPz3oZklzFFWXaMdDqAU1nwsm8FPsvjLi1XBYCKUd3Uf
+ aM8m5zXHfoIHcK+HGDyj3BKbtcNGZM+TLLYHGpI2UJa+E4CWXaLwvNxHFQcuM0WbHhuG81I3QUk
+ Cu3/wY1cqZrWT/GX7n2yELg7GaL0peK1WOAMiMfNu1pAfjFAzKn7XNuPK6ACws1RHWe4i7JVmQt
+ vnkYpf1HnoaQV04jqLN312TaCMlLwB7v5srb6o23FsWIUzQffXUH1/1bXUIFgEliwmI6pAmybzV
+ HTvOS7soeQLpCn6Z28VD2bNmSSD34ljdmaPFinYyp9prdDqPTfMWhbFFETzbX1lXEZvMRJ9QMDk
+ NZacSsXURz2KY7U8yYslWkoaTp2uTkIz7sJS/OQEBI5JlKaY1FKVcGhAPyAnvgNCHi2T4rQoRH7
+ qCrfcsd8TMM2KlDeyUA==
+X-Authority-Analysis: v=2.4 cv=A435rKWG c=1 sm=1 tr=0 ts=6b12b544 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=b3p-ZM3YpJXu3peOHSwA:9
+X-Proofpoint-GUID: JGTCt5AbkC7ooxL-EJLmO9k-__xRcEIS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfXwTX61ka4ILPR
+ 3kez8r0OOBxxDBmnuiOYa0WVTVXPT4tEbHcEF+IQtVy/UFcgSRBcvz2qP1oAnMN6ehiUTkpFgBP
+ IOTy8nBYnaZi0yPggXw8S6ALLFqRBlE=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 bulkscore=0 adultscore=0 impostorscore=0 spamscore=0
+ suspectscore=0 clxscore=1015 priorityscore=1501 phishscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040050
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] s390/irq: unchecked NULL callback call in do_io_irq() and
-  do_ext_irq()
---
+Integrate the previously established system register managing
+infrastructure into the host. Initialize system registers during vcpu
+init. Finalize system registers on PID change, Initialize sysreg table
+on kvm init, report availability to userspace and let userspace
+read&modify guest system register.
 
-commit e528519193b93752293d4af6e726617d00f21faf
-Author: Sven Schnelle <svens@linux.ibm.com>
+Co-developed-by: Andreas Grapentin <gra@linux.ibm.com>
+Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
+Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+---
+One minor cleanup:
 
-s390/irq: Add kvm_exit callback for arm-on-s390
+v5: do not write the gpto to the sae_block during userspace CNT{V,P}CT
+    (it is written at on vcpu_load anyways)
 
-This commit tracks SAE guest execution in thread_info.guest, redirects
-host external and I/O interrupts during SAE to sae_exit, and invokes a
-new kvm_s390_arm64_vcpu_exit callback from do_io_irq() and do_ext_irq().
+	Steffen
+---
+ arch/s390/include/arm64/kvm_emulate.h |  2 ++
+ arch/s390/kvm/arm64/arm.c             | 35 ++++++++++++++++++++++
+ arch/s390/kvm/arm64/guest.c           | 12 +++++---
+ arch/s390/kvm/arm64/handle_exit.c     |  1 +
+ arch/s390/kvm/arm64/reset.c           | 43 +++++++++++++++++++++++++++
+ arch/s390/kvm/arm64/sys_regs.c        |  8 ++---
+ 6 files changed, 91 insertions(+), 10 deletions(-)
 
-> diff --git a/arch/s390/kernel/irq.c b/arch/s390/kernel/irq.c
-> index 8f21bea349a65..4cc30ae637943 100644
-> --- a/arch/s390/kernel/irq.c
-> +++ b/arch/s390/kernel/irq.c
-> @@ -142,6 +142,9 @@ static int irq_pending(struct pt_regs *regs)
->  	return CC_TRANSFORM(cc);
->  }
-> =20
-> +void (*kvm_s390_arm64_vcpu_exit)(unsigned long vcpu);
-> +EXPORT_SYMBOL_FOR_MODULES(kvm_s390_arm64_vcpu_exit, "kvm_arm64");
-> +
->  void noinstr do_io_irq(struct pt_regs *regs)
->  {
->  	struct pt_regs *old_regs;
-> @@ -163,6 +166,9 @@ void noinstr do_io_irq(struct pt_regs *regs)
->  			current->thread.last_break =3D regs->last_break;
->  	}
-> =20
-> +	if (test_pt_regs_flag(regs, PIF_GUEST_SAE))
-> +		kvm_s390_arm64_vcpu_exit(regs->sae_vcpu);
-> +
->  	if (from_idle)
->  		account_idle_time_irq();
-> =20
-> @@ -204,6 +210,9 @@ void noinstr do_ext_irq(struct pt_regs *regs)
->  			current->thread.last_break =3D regs->last_break;
->  	}
-> =20
-> +	if (test_pt_regs_flag(regs, PIF_GUEST_SAE))
-> +		kvm_s390_arm64_vcpu_exit(regs->sae_vcpu);
-> +
->  	regs->int_code =3D get_lowcore()->ext_int_code_addr;
->  	regs->int_parm =3D get_lowcore()->ext_params;
->  	regs->int_parm_long =3D get_lowcore()->ext_params2;
+diff --git a/arch/s390/include/arm64/kvm_emulate.h b/arch/s390/include/arm64/kvm_emulate.h
+index 416c4f96db05..dbaef40a2ac7 100644
+--- a/arch/s390/include/arm64/kvm_emulate.h
++++ b/arch/s390/include/arm64/kvm_emulate.h
+@@ -125,6 +125,8 @@ static inline void kvm_reset_fpsimd(struct kvm_vcpu *vcpu)
+ 	vcpu->arch.sae_block.fpcr = 0;
+ }
+ 
++void vcpu_reset_hcrx(struct kvm_vcpu *vcpu);
++
+ #include <arm64/kvm_emulate-gen.h>
+ 
+ #endif /* __S390_ARM64_KVM_EMULATE_H__ */
+diff --git a/arch/s390/kvm/arm64/arm.c b/arch/s390/kvm/arm64/arm.c
+index ba6235629c7d..fb9c747de64c 100644
+--- a/arch/s390/kvm/arm64/arm.c
++++ b/arch/s390/kvm/arm64/arm.c
+@@ -15,6 +15,7 @@
+ 
+ #include <arm64/kvm_emulate.h>
+ #include <arm64/sysreg.h>
++#include <arm64/sys_regs.h>
+ 
+ #include <gmap.h>
+ #include <kvm_mmu.h>
+@@ -50,6 +51,7 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+ 		break;
+ 	case KVM_CAP_IOEVENTFD:
+ 	case KVM_CAP_PRE_FAULT_MEMORY:
++	case KVM_CAP_ONE_REG:
+ 		ret = 1;
+ 		break;
+ 	default:
+@@ -136,6 +138,8 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
+ 		goto out_err;
+ 	kvm->arch.mem_limit = kvm->arch.guest_phys_size;
+ 
++	kvm->arch.epd = ptff_qagto(0);
++
+ 	VM_EVENT(kvm, 3, "vm created with type %lu", type);
+ 	return 0;
+ 
+@@ -193,6 +197,7 @@ int kvm_arch_vcpu_create(struct kvm_vcpu *vcpu)
+ 	sae_block->mso = 0L;
+ 	sae_block->msl = vcpu->kvm->arch.mem_limit - 1;
+ 	sae_block->save_area = virt_to_phys(save_area);
++	sae_block->gpto = vcpu->kvm->arch.epd;
+ 
+ 	VM_EVENT(vcpu->kvm, 3,
+ 		 "create cpu %d at 0x%p, sae block at 0x%p, satellite at 0x%p",
+@@ -207,6 +212,7 @@ void kvm_arch_vcpu_postcreate(struct kvm_vcpu *vcpu)
+ 
+ void kvm_arch_vcpu_destroy(struct kvm_vcpu *vcpu)
+ {
++	kfree(vcpu->arch.ccsidr);
+ 	kvm_s390_free_mmu_cache(vcpu->arch.mc);
+ 
+ 	VCPU_EVENT(vcpu, 3, "%s", "free cpu");
+@@ -218,6 +224,8 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+ 	vcpu->cpu = cpu;
+ 
+ 	lasrm(&vcpu->arch.save_area);
++
++	vcpu->arch.sae_block.gpto = vcpu->kvm->arch.epd;
+ }
+ 
+ void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
+@@ -261,6 +269,7 @@ bool kvm_arch_vcpu_in_kernel(struct kvm_vcpu *vcpu)
+ int kvm_arch_vcpu_run_pid_change(struct kvm_vcpu *vcpu)
+ {
+ 	struct kvm *kvm = vcpu->kvm;
++	int ret;
+ 
+ 	if (!kvm_vcpu_initialized(vcpu))
+ 		return -ENOEXEC;
+@@ -271,6 +280,16 @@ int kvm_arch_vcpu_run_pid_change(struct kvm_vcpu *vcpu)
+ 	if (likely(READ_ONCE(vcpu->pid)))
+ 		return 0;
+ 
++	ret = kvm_vcpu_finalize_sys_regs(vcpu);
++	if (ret)
++		return ret;
++
++	/*
++	 * This needs to happen after any restriction has been applied
++	 * to the feature set.
++	 */
++	vcpu_reset_hcrx(vcpu);
++
+ 	scoped_guard(mutex, &kvm->arch.config_lock)
+ 		set_bit(KVM_ARCH_FLAG_HAS_RAN_ONCE, &kvm->arch.flags);
+ 
+@@ -477,9 +496,17 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 		trace_kvm_entry(*vcpu_pc(vcpu));
+ 
+ 		adjust_pc(vcpu);
++		vcpu_write_host_sys_reg(vcpu, vcpu->arch.hcr_el2, SYS_HCR_EL2);
++		vcpu_write_host_sys_reg(vcpu, vcpu->arch.hcrx_el2, SYS_HCRX_EL2);
++		vcpu_write_host_sys_reg(vcpu, vcpu->arch.mpidr, SYS_VMPIDR_EL2);
++		_vcpu_write_sys_reg(vcpu, vcpu->arch.ctxt.elr_el1, SYS_ELR_EL1);
++		_vcpu_write_sys_reg(vcpu, vcpu->arch.ctxt.spsr_el1, SYS_SPSR_EL1);
+ 
+ 		arm_vcpu_enter_exit(virt_to_phys(&vcpu->arch.sae_block));
+ 
++		vcpu->arch.ctxt.elr_el1 = _vcpu_read_sys_reg(vcpu, SYS_ELR_EL1);
++		vcpu->arch.ctxt.spsr_el1 = _vcpu_read_sys_reg(vcpu, SYS_SPSR_EL1);
++
+ 		vcpu->mode = OUTSIDE_GUEST_MODE;
+ 		vcpu->stat.exits++;
+ 
+@@ -762,11 +789,19 @@ static bool __init machine_supports_arm64_kvm(void)
+ 
+ static int __init kvm_s390_arm64_init(void)
+ {
++	int ret;
++
+ 	if (!machine_supports_arm64_kvm())
+ 		return -ENODEV;
+ 
+ 	kvm_init_qaaf();
+ 
++	ret = kvm_sys_reg_table_init();
++	if (ret) {
++		kvm_info("Error initializing system register tables\n");
++		return ret;
++	}
++
+ 	return kvm_init(sizeof(struct kvm_vcpu), 0, THIS_MODULE);
+ }
+ 
+diff --git a/arch/s390/kvm/arm64/guest.c b/arch/s390/kvm/arm64/guest.c
+index 8b5ee9e79a4f..047460975936 100644
+--- a/arch/s390/kvm/arm64/guest.c
++++ b/arch/s390/kvm/arm64/guest.c
+@@ -4,6 +4,7 @@
+ 
+ #include <arm64/kvm_emulate.h>
+ #include <arm64/kvm_nested.h>
++#include <arm64/sys_regs.h>
+ 
+ #define SVE_VQ_MIN	__SVE_VQ_MIN
+ #define SVE_NUM_ZREGS	KVM_ARM64_SVE_NUM_ZREGS
+@@ -60,12 +61,15 @@ int kvm_arm_copy_reg_indices(struct kvm_vcpu *vcpu, u64 __user *uindices)
+ 		return ret;
+ 	uindices += ret;
+ 
+-	return 0;
++	return kvm_arm_copy_sys_reg_indices(vcpu, uindices);
+ }
+ 
+ unsigned long kvm_arm_num_regs(struct kvm_vcpu *vcpu)
+ {
+-	return num_core_regs(vcpu);
++	unsigned long num = num_core_regs(vcpu);
++
++	num += kvm_arm_num_sys_reg_descs(vcpu);
++	return num;
+ }
+ 
+ int kvm_arm_get_reg(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg)
+@@ -78,7 +82,7 @@ int kvm_arm_get_reg(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg)
+ 	case KVM_REG_ARM_CORE:
+ 		return get_core_reg(vcpu, reg);
+ 	default:
+-		return -EINVAL;
++		return kvm_arm_sys_reg_get_reg(vcpu, reg);
+ 	}
+ }
+ 
+@@ -92,7 +96,7 @@ int kvm_arm_set_reg(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg)
+ 	case KVM_REG_ARM_CORE:
+ 		return set_core_reg(vcpu, reg);
+ 	default:
+-		return -EINVAL;
++		return kvm_arm_sys_reg_set_reg(vcpu, reg);
+ 	}
+ }
+ 
+diff --git a/arch/s390/kvm/arm64/handle_exit.c b/arch/s390/kvm/arm64/handle_exit.c
+index e0c7773c2165..1653163ed6d6 100644
+--- a/arch/s390/kvm/arm64/handle_exit.c
++++ b/arch/s390/kvm/arm64/handle_exit.c
+@@ -62,6 +62,7 @@ static int kvm_handle_unknown_ec(struct kvm_vcpu *vcpu)
+ static exit_handle_fn arm_exit_handlers[] = {
+ 	[0 ... ESR_ELx_EC_MAX]	= kvm_handle_unknown_ec,
+ 	[ESR_ELx_EC_HVC64]	= handle_hvc,
++	[ESR_ELx_EC_SYS64]	= kvm_handle_sys_reg,
+ 	[ESR_ELx_EC_IABT_LOW]	= kvm_handle_guest_abort,
+ 	[ESR_ELx_EC_DABT_LOW]	= kvm_handle_guest_abort,
+ };
+diff --git a/arch/s390/kvm/arm64/reset.c b/arch/s390/kvm/arm64/reset.c
+index e4cdce1dbf9d..9fba709975e2 100644
+--- a/arch/s390/kvm/arm64/reset.c
++++ b/arch/s390/kvm/arm64/reset.c
+@@ -5,6 +5,10 @@
+ 
+ #include <arm64/kvm_emulate.h>
+ #include <arm64/kvm_nested.h>
++#include <arm64/sys_regs.h>
++#include <arm64/sysreg.h>
++
++#include <clocksource/arm_arch_timer.h>
+ 
+ bool kvm_arm_vcpu_is_finalized(struct kvm_vcpu *vcpu)
+ {
+@@ -21,6 +25,40 @@ static inline void vcpu_reset_hcr(struct kvm_vcpu *vcpu)
+ 			      HCR_EL2_TIDCP | HCR_EL2_TLOR;
+ }
+ 
++void vcpu_reset_hcrx(struct kvm_vcpu *vcpu)
++{
++	vcpu->arch.hcrx_el2 = 0;
++
++	if (kvm_has_feat(vcpu->kvm, ID_AA64ISAR2_EL1, MOPS, IMP))
++		vcpu->arch.hcrx_el2 = HCRX_EL2_MSCEn;
++}
++
++static inline void vcpu_reset_cptr(struct kvm_vcpu *vcpu)
++{
++	u64 cptr;
++
++	/* we unconditionally have E2H, so disable traps to EL2 for FP and SVE, if enabled */
++	cptr = CPACR_EL1_FPEN;
++	if (vcpu_has_sve(vcpu))
++		cptr |= CPACR_EL1_ZEN;
++	vcpu_write_host_sys_reg(vcpu, cptr, SYS_CPTR_EL2);
++}
++
++static inline void vcpu_reset_cnthctl(struct kvm_vcpu *vcpu)
++{
++	u64 cnthctl;
++
++	/* we unconditionally have E2H, so disable traps to EL2 for physical timer registers */
++	cnthctl = (CNTHCTL_EL1PCEN | CNTHCTL_EL1PCTEN) << 10;
++	vcpu_write_host_sys_reg(vcpu, cnthctl, SYS_CNTHCTL_EL2);
++}
++
++static inline void vcpu_reset_icc(struct kvm_vcpu *vcpu)
++{
++	/* ensure ICC_SRE_EL2.Enable = 1 so ICC_SRE_EL1 is handled in hardware */
++	vcpu_write_host_sys_reg(vcpu, 0xf, SYS_ICC_SRE_EL2);
++}
++
+ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
+ {
+ 	struct vcpu_reset_state reset_state;
+@@ -43,9 +81,14 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
+ 		vcpu_put(vcpu);
+ 
+ 	kvm_reset_vcpu_core(vcpu);
++	kvm_reset_sys_regs(vcpu);
+ 
+ 	/* Reset special registers */
+ 	vcpu_reset_hcr(vcpu);
++	vcpu_reset_hcrx(vcpu);
++	vcpu_reset_cptr(vcpu);
++	vcpu_reset_cnthctl(vcpu);
++	vcpu_reset_icc(vcpu);
+ 
+ 	if (reset_state.reset) {
+ 		*vcpu_pc(vcpu) = reset_state.pc;
+diff --git a/arch/s390/kvm/arm64/sys_regs.c b/arch/s390/kvm/arm64/sys_regs.c
+index a939aa05a89a..c26bbe73009f 100644
+--- a/arch/s390/kvm/arm64/sys_regs.c
++++ b/arch/s390/kvm/arm64/sys_regs.c
+@@ -416,8 +416,6 @@ static int arch_timer_set_user(struct kvm_vcpu *vcpu,
+ 			       const struct sys_reg_desc *rd,
+ 			       u64 val)
+ {
+-	u64 gpto;
+-
+ 	switch (reg_to_encoding(rd)) {
+ 	case SYS_CNTV_CTL_EL0:
+ 	case SYS_CNTP_CTL_EL0:
+@@ -426,9 +424,7 @@ static int arch_timer_set_user(struct kvm_vcpu *vcpu,
+ 	/* PTFF knows only one SAE guest counter offset */
+ 	case SYS_CNTVCT_EL0:
+ 	case SYS_CNTPCT_EL0:
+-		gpto = ptff_qagto(val);
+-		vcpu->arch.sae_block.gpto = gpto;
+-		vcpu->kvm->arch.epd = gpto;
++		vcpu->kvm->arch.epd = ptff_qagto(val);
+ 		return 0;
+ 	}
+ 
+@@ -444,7 +440,7 @@ static int arch_timer_get_user(struct kvm_vcpu *vcpu,
+ 	/* PTFF knows only one SAE guest counter offset */
+ 	case SYS_CNTVCT_EL0:
+ 	case SYS_CNTPCT_EL0:
+-		*val = ptff_qagpt(vcpu->arch.sae_block.gpto);
++		*val = ptff_qagpt(vcpu->kvm->arch.epd);
+ 		break;
+ 	default:
+ 		*val = __vcpu_sys_reg(vcpu, rd->reg);
+-- 
+2.56.1
 
-[Severity: Medium]
-Can do_io_irq() and do_ext_irq() call kvm_s390_arm64_vcpu_exit while it
-is still NULL at this commit?
-
-arm_vcpu_enter_exit() already invokes sae(), and this patch sets
-TI_GUEST_SAE and _PIF_GUEST_SAE before anything assigns
-kvm_s390_arm64_vcpu_exit.  A host timer or I/O interrupt during SAE
-execution will dereference NULL in hardirq context and break git bisect.
-
-Commit "KVM: s390: arm64: Enable host irq" registers the callback later
-in the series, so checking kvm_s390_arm64_vcpu_exit for NULL here would
-keep this commit bisectable.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-host-irq-v=
-1-0-a8387ee8a380@linux.ibm.com?part=3D4
