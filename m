@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375941;
-	b=GL8zWG3FeHJXhCTuCfL59ciYVHhCZ4cY3zLVMbtp1b5WzJ43j4BqfpoD7Mh7jE0gYhEV
-	 uXjO4mqCRvypQgnn3BssPnpKTHhZ+2yuw0lkz2r3ALHaLGcqgREB5LuAfmt4Y24oUTshR
-	 +Co6/OXNvpnQ6+EwCZYMafuTbYuV93OmIzOqTcW/KQwgVUAey9m7JgGbstEVDFz9dGcXv
-	 oTkgwJeKuxnUPp/5jOiyil+esjbKmlJYJLq0sN5ZOG6ura8x0HpAwGQNZdjBelnN+nwkp
-	 pLN8bpqt7QxLhcilYvLDU9PGnraklLpTRew3DfyvmufiM5+Ihud+x5btcSKMTVK+UZQ==
+	t=1796376027;
+	b=TvnvqOtx5q3o7jVl+iXlJG+yVX6XF4goxhcmbHF8AehI0hj63g3Wt9l5IJ4V0JCLzfw4
+	 DTcc3or8Lo5ZXSdThsgMZGpZTt8g92r9Albor8V+OYwxCzly/KgkIUFnttMrI0zt5vFtf
+	 uwLsZkE8ZPGOUQxgPcIRGvNgrkmncUWlwarnJJtPiiUVaVnBTjEdmZD7E4IlxBgga1q7Q
+	 f2t1VpFxmXM/vNS7KqpLPSx1LZWvYGrtu2lc/QIDvy0wR6/kWmnGON5BsXXPr5S1DDtbM
+	 OiFeKyiqdOztOZaNFdd8LKSUYWiw70ZBIvWeQOGy+KdJ99s43sv+ds0W+5mxxDSVCtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376027;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4BApwrkg3rYHo6/hX4izbRzAR9JBSaQCXXuPIQw52us=;
-	b=NTbLCWtW6nHPHKrv16E0n5Wx+IX+f9awakrYyzWwgZ+ks6CXYoB69RLDB3hxNZFarqAz
-	 l8UxvQsbJPyoh/HRuylA/LkdzHePwjnXr/PB+mj+3haHqO17Iqcf+ARnM67GuZweuJ6zD
-	 u6VPVith7tSUPbjbyCZk9nRouKko58/QKFrX1/vjVOohRPs5OVf3pLPoHiUkJq1dHdA3E
-	 0dHqyQfy1i3JodL/3p41KJM3TbsQpJis5DGBNWkEbUolyhq4OqRNCKqcWf2ovaDfbQACP
-	 NqnTkCMNhGCzN2NE+E4kRe1WmE2WiWIaFmkGpN9x5uwUKsuhYdEd2+/BTN7ermkkEGg==
+	bh=EanHPpxQ+78v6Sme5pSdWIM3LCZC80mmrrkA0mTrxYE=;
+	b=bCIqrKhHlnvFp5CjvhWIUrNS1Fji1f8xp75coWKeqgc5intfuUh2gkDIuBgDY3vL+tpG
+	 HBnkkYZCKsetJdu0buPNOZqvb72dAbZHivijI1ZJVkqDzeDIxtzi9KG0TSYfYIk8oH0Jk
+	 PDw7jhMAUVHn6tBbTA4vkZT9//jXo8Dq5fQMF6Xa0k67PGWceiE3s9RQZ6Mir6ZR5JFv5
+	 aVgsACvOr23277yBNtb4JqLMNRVVs98s9hgk68gLdyMoELw5M6z69S6aMjEAdYPfKdGsB
+	 dfjPggldNiB+E4yBFYmLUBkJIEbue8fj1MNasd2ED+b9TPdDQ4SU1D19K0CXc3aw97A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g19ELyyy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yj9BydX2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B58606A322;
-	Fri,  4 Dec 2026 09:19:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE4C606A322;
+	Fri,  4 Dec 2026 09:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g19ELyyy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 781E81F000CE;
-	Fri,  4 Dec 2026 09:19:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yj9BydX2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C5D71F000C2;
+	Fri,  4 Dec 2026 09:20:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796375940;
-	bh=4BApwrkg3rYHo6/hX4izbRzAR9JBSaQCXXuPIQw52us=;
+	s=k20260515; t=1796376026;
+	bh=EanHPpxQ+78v6Sme5pSdWIM3LCZC80mmrrkA0mTrxYE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g19ELyyyrCKRVawquiHpddTNT8RN4bRRbkJGW0s34TJ0P0FBtMF1khaXeo8VN5eFt
-	 HQfBPaScm9/6UlE/svb3gl1MVkkHnaQ07ai+1TScp+cAwmdJJKb5omy8JrK16uK5tW
-	 Xda3ZoOQtf1Lks7ball/r3JmXeF35T2jXPWjMIhJgb2lqTSjpJhVSVq4j9PsXc17VL
-	 58dCSpgv1St1H/N/bATj4XN+4w26IUtdOyr/hocng2DfHX+fXLcyH41zTHU6WfUOVB
-	 VWMcJKNr44Ckfds6++3QnS21l/S2HjGSoQLIAThvyDjV8IglNsI3hfYI1QU/f4bBAv
-	 I8nUrM1oZRvig==
-Message-ID: <sashiko-outbox-249484@kernel.org>
+	b=Yj9BydX2hRJB1kzsY8lcC0e2eZ3qFR30PwKrxV1PmPTmNLPilv1B6Je4vekhkYM7n
+	 44yoyBswdIR5rq1N/K3DDEV7cLFyRuVaM2wnszhw3i2BrKJiiuy7cD0LxkUV6PfztM
+	 O9WMkQ1FWQ49H6XTazfa0lGYqdHYLNCmU8SxC91CxXaE8Cc5S+ODtI5Dqh2gM+SS17
+	 oX1jGVRr8ayVa7DBtfiPhYOaUH6zRL16BKvNvp6Uu7I43xIcTPWy1vN4Y6ScsITf4h
+	 nuHabnefgFZ1PKMSB+ZkT2Oa/JdVAGMwezkYq76Fg/FTcLBbMOU49FicJnrMcu/5qU
+	 c4Jp9bozaMf1g==
+Message-ID: <sashiko-outbox-249490@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] KVM: s390: arm64: Use a sequence number in the
- s390dbf name
+Subject: Re: [PATCH v4 9/9] KVM: arm64: selftests: Test that a vcpu reset
+ clears the vcpu's state
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Borntraeger" <borntraeger@linux.ibm.com>
-Cc: KVM <kvm@vger.kernel.org>, linux-s390 <linux-s390@vger.kernel.org>, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>
-In-Reply-To: <20261204091131.150681-3-borntraeger@linux.ibm.com>
-References: <20261204091131.150681-1-borntraeger@linux.ibm.com>
- <20261204091131.150681-3-borntraeger@linux.ibm.com>
+To: "Dan Carpenter" <dan@pereq.eu>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261204-double_exception_v4-v4-9-523921511673@pereq.eu>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+ <20261204-double_exception_v4-v4-9-523921511673@pereq.eu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 09:19:00 +0000
+Date: Fri, 04 Dec 2026 09:20:24 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -63,31 +62,108 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: s390: arm64: missing Fixes trailer for kvm_arch_init_vm()
-  dbf naming fix
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] kvm/arm64: main() silently omits EL2 subtest instead of
+  reporting a TAP skip
+- [Low] kvm/arm64: unpinned vCPU resets in test_reset() can fail on
+  big.LITTLE CPUs
+- [Low] kvm/arm64: assert_reg_eq() truncates >8-byte registers in
+  failure output
 --
 
-commit 273944c4d557f17d2e09e91c6c7ba23952b5c156
-Author: Christian Borntraeger <borntraeger@linux.ibm.com>
+commit 864ec7b1b20682adde35519d9d1591ff55326655
+Author: Dan Carpenter <dan@pereq.eu>
 
-> KVM: s390: arm64: Use a sequence number in the s390dbf name
->
-> The per-VM s390dbf area is named "kvm-arm64-<pid>-<random>". Two VMs of
-> the same process can still get the same random number, and debugfs then
-> fails to create the second directory.
->
-> Use the new s390 scheme.
->
-> Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+KVM: arm64: selftests: Test that a vcpu reset clears the vcpu's state
+
+This commit adds an arm64 KVM selftest that dirties vCPU state, runs
+KVM_ARM_VCPU_INIT, and compares the resulting registers against a freshly
+initialized vCPU both with and without EL2.
+
+> diff --git a/tools/testing/selftests/kvm/arm64/vcpu_reset.c b/tools/testi=
+ng/selftests/kvm/arm64/vcpu_reset.c
+> new file mode 100644
+> index 0000000000000..dcf5215df8655
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/arm64/vcpu_reset.c
+
+[ ... ]
+
+> +static void assert_reg_eq(u64 id, const u8 *got, const u8 *want, const c=
+har *what)
+> +{
+> +	u64 size =3D KVM_REG_SIZE(id);
+> +	u64 g =3D 0, w =3D 0;
+> +
+> +	if (!memcmp(got, want, size))
+> +		return;
+> +
+> +	memcpy(&g, got, size < 8 ? size : 8);
+> +	memcpy(&w, want, size < 8 ? size : 8);
+> +	TEST_FAIL("Register 0x%llx is 0x%lx after the reset, %s 0x%lx",
+> +		  (unsigned long long)id, (unsigned long)g, what, (unsigned long)w);
+> +}
 
 [Severity: Low]
-This fixes a debugfs directory name collision in kvm_arch_init_vm().
-Should this include:
+Will assert_reg_eq() print misleading values when a register wider than 8
+bytes mismatches?
 
-  Fixes: 90246e7d1476 ("KVM: s390: arm64: Implement vm/vcpu create destroy")
+On arm64, KVM_GET_REG_LIST includes 128-bit FP/SIMD vector registers.
+memcmp() checks all size bytes, but memcpy() only copies the low 8 bytes
+into g and w, so a mismatch in the upper bytes prints identical got and
+expected values.
+
+[ ... ]
+
+> +	ref_vm =3D create_vcpu(el2, &ref);
+> +	vcpu_ioctl(ref, KVM_ARM_VCPU_INIT, &ref->init);
+> +	vcpu_run_complete_io(ref);
+> +	get_regs(ref, &new);
+
+[ ... ]
+
+> +	vcpu_ioctl(vcpu, KVM_ARM_VCPU_INIT, &vcpu->init);
+
+[Severity: Low]
+Can test_reset() fail spuriously on heterogeneous (big.LITTLE) systems if
+the test thread migrates between cores between these two KVM_ARM_VCPU_INIT
+calls?
+
+In arch/arm64/kvm/sys_regs.c, reset_actlr() and reset_amair_el1() initialize
+ACTLR_EL1 and AMAIR_EL1 directly from the current physical CPU's registers.
+Pinning the test thread to a single CPU (for example with
+sched_setaffinity()) would avoid spurious mismatches in assert_reg_eq().
+
+[ ... ]
+
+> +int main(void)
+> +{
+> +	bool el2 =3D test_supports_el2();
+> +
+> +	ksft_print_header();
+> +	ksft_set_plan(el2 ? 2 : 1);
+> +
+> +	test_reset(false);
+> +	ksft_test_result_pass("reset without EL2\n");
+> +
+> +	if (el2) {
+> +		test_reset(true);
+> +		ksft_test_result_pass("reset with EL2\n");
+> +	}
+> +
+> +	ksft_finished();
+> +}
+
+[Severity: Low]
+Should main() report a TAP skip instead of shrinking the plan when
+test_supports_el2() returns false?
+
+Right now the EL2 subtest is silently omitted without a skip reason.
+Keeping ksft_set_plan(2) and calling ksft_test_result_skip() with a reason
+in an else branch reports the missing prerequisite while still exiting with
+KSFT_PASS.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204091131.1506=
-81-1-borntraeger@linux.ibm.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-double_exc=
+eption_v4-v4-0-523921511673@pereq.eu?part=3D9
