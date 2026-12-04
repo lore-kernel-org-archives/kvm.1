@@ -1,121 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402329;
-	b=kTmsbS64ai1JwaQ1KMKZ3e0PPStub1dW/pUF8w9CZtCcYoTX9UskG6S68awIQdxuu5cF
-	 BRHA2KcOpO7yQL2QFyZl2RNbnS1HyFJq7yN1IiOzjCZACqualPLiOH/hFiUZE/1XN91Ts
-	 Xfn5GUMmSmKQz3jSy/ZmxCUnTm2pI1wYIXbWaPA094gmSBQYLHzzMpngmohAVl6c6kDk/
-	 TWw3fnCAAGh5lc/1eBe+6cN35oXRu/f2DoiUqB97dAbj/1vT4yw0bf67tYNNHpM8VQzT0
-	 40unlTy+qxh/Odijvn2cPR6GjVfrBi5QGh13Re3GaWhCLpOwCEJXAXIW1NWwC0NwapA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402329;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rPs4nyhhfSnmGqp//gcZk3XatUnxrv2C8fRT+3pRn7c=;
-	b=KG+paTe/wjFZPF5tA8czxIYDqsBswBI/R/IvyMHqGATz7PRXU+riYa0Jc3tugQXjyhdN
-	 P0bGWS7UR1OCviR4gU/Ktw/a1qIXxer2FrWZg4OCEbaKujJXUZpHJrxd0bX7IFo5dEoGO
-	 mExTD4j6sT97IkN6rWd/fopeqCOBIWspep4IOJHSWksIOrm2xeUgIYU37jgRd3SuuB16q
-	 QS4BTfC9Vhn7WrdxK6EoYwQ6Ah4J8w8SbwsZLZaJf9RaauI31NRgJeyU+HpMUlC0rWm+C
-	 /Si71Nrvz8DTtniFceBycf6IIlboJ6BpgU8qzNM+mwrNYUZJXgHRGEwQGT8mvwazTpw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=gG+G3O9Q;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=tweSCvVY;
-	arc=none smtp.remote-ip=202.12.124.153
-Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796402789;
+	b=WP8uo5P2xU+6umq+P5XGRDblUpvCUewK+beC3wY7NYPd1Os/wj436Ai7O6mLAQPjA+Pn
+	 mqhsMZUxUc2szkxdldgzHOBevTtDYxp0lYHkY4uTUjbIMduJ3TSOCTm49wuyORbepG/T/
+	 7jWVkGFIhqVH9gnDQ7n2A4L/R4a7ZjfmqaRUlAitFSAPimDkjkiArZwtEomGfFs8uQJ5J
+	 I0jcYPwBviLCqwTgvQkemRrQMguahKzmAwuq8U6OId5zEVjVbJunBAbJj+crUmyQzejzY
+	 oC/jz3bgfaygqr9gt1hHdUSl6CU+IaGkBNKAiVdRDNHmQIWiJ44X+2yMRjW6jVPviMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402789;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Date:From:To:CC:Subject:Message-ID:In-Reply-To:
+	 References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-NV-OnPremToCloud:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=IT6V7j4eQfiUQs5ltl+EdoISwg3XkscHoL4IA+/pVo8=;
+	b=o5J3HphwnDXWXg+ukK0qLV3gfUn3VkRZBI8l47LO3QqXqpPZRkN/NkK/eksfr3pq9uwe
+	 1/wOVEPMrtOypcNn1h4XsTwD2bKPQcx2HodOn7D5qRkTS7Qc+MOTEdsWkZ0YncGiY/juI
+	 LbkQSzLXisWus4FvJE61BM382L6cFh5KOYosk2ITnGI1QS9wG8anZhlYw3uVCsCOA6znf
+	 xKoHcyKahgxRMgzMkMzGeXfNPzBL4IAlnfEKMdWkij8JfWIrsXNBPXwLTDHCLviA8I+DT
+	 6KYUaaQc6+oifb28TbMMsFm6TWaUiIagAwhqGa5ffDhPca25th5B/vVWEbmuu7hmIvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sTc4VT0S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.16
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013016.outbound.protection.outlook.com [40.93.196.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788C0606A322
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 16:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 788C0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 659EB606A322;
+	Fri,  4 Dec 2026 16:46:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 659EB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=gG+G3O9Q;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=tweSCvVY
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id DCC277A0119
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 11:38:47 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Fri, 04 Dec 2026 11:38:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796402327;
-	 x=1796488727; bh=rPs4nyhhfSnmGqp//gcZk3XatUnxrv2C8fRT+3pRn7c=; b=
-	gG+G3O9Qh5LOycs+iD9CNXUPxDOyaLKFOla/yjIS4BwbZr/ErWczPaay/aWa5UTW
-	ibb7O+w+kDOB7LQxKKS0ysPyeOrwxTzb0ztFKRCOpffoZTFF+Qcr7KrHNH0Yj90y
-	QnIe5UGFmdRDv+nyi270Y7dNuoxQtMbq38jCKgvk8Y5mbjrYmunC0y5zvPfHnOIg
-	gTboIo1TEcYYy5fLvzDEQAxxa9IAAivzFiCc9JZ0/wFwrZH8e81JO2Vl2NO9iSHj
-	PgbWT0vTdoxR8td03mKm7moA2eZY+w6AdpFAZSLviPuUOvbgX+RjjK7EIPd9lmVT
-	GqoF8u9LFHG+jlJcYUtqkQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796402327; x=
-	1796488727; bh=rPs4nyhhfSnmGqp//gcZk3XatUnxrv2C8fRT+3pRn7c=; b=t
-	weSCvVY5MGi+gD405fDJXXTD04B4hz2MiZ3jPYFyLvvPTW1bb7cx50zXKZkq3I+z
-	lGvpqqfR+G6TKPIN5NNEC/f6mumx9QgSQLig3Dekn68ZaQCjV4VT0kiS6Qi05qZv
-	2Lilij6AUodVaqwQdWOSdMqH9YWvraRU3D1MJNopgZvHG7VsdnUyIZOtrUO0PycU
-	XCWIxKve8HSNOXph7H4sBRvqmsih7cBRgAxlsKpRdWAnOEAiOEt0+ZG2ePZXs5ku
-	OORkR2Z0IkiGb7jNWhixHjDhp9MZGbcbkN5Y0OKPX37wOiIdT89MCYE6gzPgoRQ4
-	i3ZBvj75HP7rLEGEUGM0A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796402327; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:AX7G+qooUqFZ7ggpG9BRzkMOSTbuSnTzOPMIEcy+bF4FbT6
-	nD2eiBf5g1yG7ak0bfqDrl2IlVEE+XzuFF/cwVLkdMEV/V+WXjrg3QOJcr/7buDD
-	mHDgIiYPtssxaaFs79F4yVmveZIj4hWr23G38AOooATVYiiZ2DumRL3e1NUxNLWi
-	/YQLBc0d8AfRzZKoMK00NsLi3vxLCoLCFBSqXWHa5ccR/kbQuo9mDgRRGcCcM2RG
-	yiYx/0X6G1JBpWgWjp/hg+bOMJIBl04UIp+AwlQzTDJXkWnn+VwlS800CNCX1bxz
-	d7BrUS++NWUELZwm5umioFW88SWVctJley1ciZw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:VzQpxDEi8wREVG8p9Sc4AlzHsDJqQOOuX9Uqc/LrwAE=:T61zr66qEjywhpeSIwVJg7eKbjLDAhc3hoLIZnNSA6o=;
-X-ME-Sender: <xms:l-wSa3deIkmOSqhwVC9_wTkNdwpsRBgYjSHdiUuacCbUCfNyd80PZg>
-    <xme:l-wSa0oaB_4hb1bellmDbLfQzlDcYW9ycx42mrve8fNku-qddQK3D334WI40MNBDL
-    0u-ppY1WID8eaAPymYddGN0-kz_0HeyQTHweKGYVSxbNoRBdfW_>
-X-ME-Received: <xmr:l-wSa961WickGDPzjHykEoxAPrriGhcC0TmxER5ixRY-GgBY9j3LT3VTwSlNbg>
-X-ME-Proxy-Cause: dmFkZTFw/C6EtJ8tLglVc31arjJhoOJGvJEBLBVMM+k1yERS47Cx7Ta4aPv8NydJzqRf8b
-    umuSCiPRB26Z+3vTxkzho5YpYDCb2/VUurg2ezFLJ68kVYL2ObBa06ODr1O0mkjxTxkW+M
-    VgAul9LIIesvN17YqrhVvnzO4hgbrBJjQuntfYox7XKDJfhj5oJlj0t9y0jFPWyoeKf8Mr
-    2FcJCwr/0zXhtRvAuCDwqdDU5XV/2jtvAIYiFNwcjfd8+70zWysM+xFaDi29ngEolWf9i2
-    QWbUPMuzrcCX2NnLxrYcuap4KqtywOG0CYO0ILEWfrDLq0Wyen+HECLGzkCCuJSMN0RSD7
-    JpBUCAlta6kP0GXxjec9eLlNv79xBagbFT7jxuzUtA2SCjfcEmzmdTaRTtyK2S58jZ3mtl
-    9XW1TgSD9BiaO2dMrXcLdyNyR2aq6I4S7agQAqcUGRrI/50DZc4FMIyj7RtDawL1fEWtXe
-    MRUmGCb4EvVApatuMt1980Kof9v3DKh/OjthSnr4JKD6uCYs2g7/kOMqojUuu4PVy3Ojm1
-    2Oa82x4yAxbwCqSaUqQZYoTL+u/ZML85Sl6lVZ+toJ5iTm2a17RWcR3vMMpbKyca/XGUAE
-    YXQKZO4d9U6aGNuQdOrRMydUfEF+no7/d3X4qtuwr0lBFvrZ2fgQ7/UHhCug
-X-ME-Proxy: <xmx:l-wSaypnd1a4IUrh9LQfQVoyc_SdToGm9WdfdCoqf28wez-Ca3aeHw>
-    <xmx:l-wSa3gkoAjdSvmJmjcuvPpPnykgIWul9IP3dnuym5_6UL9k8ikLEA>
-    <xmx:l-wSa0LYJEY6zyYaZ7-Tz-uZxRH4iTXjJWdUox7Ky4mDcbzkRr6jpg>
-    <xmx:l-wSa_Bppv5UPtycqMvNB4W8rdJ6MDlmXInHDuLXpK3tj8dg0JRH2A>
-    <xmx:l-wSawTrDhyRCBaWwnS6LsyoKUCsyRhH5bNN9mohTa9gwLlG6xj2LXH7>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 11:38:46 -0500 (EST)
-Date: Fri, 4 Dec 2026 09:38:44 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: kvm@vger.kernel.org, alex@shazbot.org
-Subject: Re: [PATCH v7] vfio/pci: expose ACPI _ROM through a device region
-Message-ID: <20261204093844.101c3a52@shazbot.org>
-In-Reply-To: <20261204102624-mutt-send-email-mst@kernel.org>
-References: <e0ca997750e9064ac6e17e2a7cbe957afed27ab1.1796383014.git.mst@redhat.com>
-	<20261204080333.58dfbe2c@shazbot.org>
-	<20261204102624-mutt-send-email-mst@kernel.org>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sTc4VT0S
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XXgjB0t9/vyi+xPrUs3/DXhaBLx9BgpYc1udjJxercmvv/CSULhPJa4YsW8iHFjrYozGWfGwepGIti9cSeyF6EBF1DTKs8HG2fz7hAixwK+93HD5/vB8EjJx5c3sOCMY9Ifb7FRENLBVwsIj7bACkiYt7DlH5dPf/0ylxBEgeuTSTcsHZrEHOHuvUVSt3W/W89pxo9BODx0vodSfmB2mTm8/dOVzhE8IfV9lrS+0aXhc6a5RjezvhMVJSGhJ0aFkxvpgYJY+R8ByXggCBDzgm6uTVf5BGQTqJCjgvhNizmKETXnWhFDsntswhEAClTHmZ+l28PgdppxkoYEco21KDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=IT6V7j4eQfiUQs5ltl+EdoISwg3XkscHoL4IA+/pVo8=;
+ b=iXTmgslYwI33S9nupHv1mw+XhK3QvBd+aXKTYA5dDjzuUWpvumWkiDyl3ph0t7tztVQ3rDLFQ4dCBoH/m56xaOVnS/2tUpW9unR2e4f74139IPijOjwEJHEIIYm2eXq6EqgUr0Le2v2UDi93f49rxnS2kT4BRhP9Yoe7d2myghGEO8DFpYLFNNHTuQb69MkqvmWOQd8P3tTJOIoMW12ygvknCk0BK7kpqC1EV+No9YFbLvsHBtgrKYfaVZKE0cxzfHTli8BlUu3CX7PG8WsUqxFupfIorvDFqaWBSvpUzPp+T3vZ1mj5oOu7U+/tm+6q59e5F1AdAeLb9UDwiHmhDA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=posteo.de smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=IT6V7j4eQfiUQs5ltl+EdoISwg3XkscHoL4IA+/pVo8=;
+ b=sTc4VT0SfOaeH0z6mGPMFBJq1UL0usZA6do+oPxL6n1jkWUNz8XDIq4kKFldTXXv6dDNvkdQ0fF7gv5BI/AqpXh/k1ch3MldPd+eW7+dZzTwC1jzMDRT4ELZ0q3lx1w4YQP+wU82smGGDdGakyzOFfZdTZZrFtp3IyRwPUArRXBTp4d+ZOTmqfTKXhIVx08fSrLTrVig+Ypi3+9LwUsadkmuHHpHrBvPfQGJ3IpJwn/GjDtyy8v5T6M4mzE+cahFhEzGvZWGtizTOULNn2VCUj6fb8zxnnBK0LJxzeTOxZSaYDA0srzzFVE2Nc3RxpQD7jRKQUI6o5bRmVKNifLjgA==
+Received: from CH0PR03CA0287.namprd03.prod.outlook.com (2603:10b6:610:e6::22)
+ by CYYPR12MB8655.namprd12.prod.outlook.com (2603:10b6:930:c4::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 16:46:21 +0000
+Received: from DM3PEPF000265BE.namprd04.prod.outlook.com
+ (2603:10b6:610:e6:cafe::a3) by CH0PR03CA0287.outlook.office365.com
+ (2603:10b6:610:e6::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 16:46:21 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ DM3PEPF000265BE.mail.protection.outlook.com (10.167.23.251) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 16:46:19 +0000
+Received: from rnnvmail202.nvidia.com (10.129.68.7) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 08:45:56 -0800
+Received: from rnnvmail204.nvidia.com (10.129.68.6) by rnnvmail202.nvidia.com
+ (10.129.68.7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 08:45:55 -0800
+Received: from inno-dell (10.127.8.12) by mail.nvidia.com (10.129.68.6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
+ Transport; Fri, 4 Dec 2026 08:45:43 -0800
+Date: Fri, 4 Dec 2026 18:45:34 +0200
+From: Zhi Wang <zhiw@nvidia.com>
+To: Simon Song <xinmengs@nvidia.com>
+CC: Alok Kumar <alkumar@nvidia.com>, <dakr@kernel.org>, <acourbot@nvidia.com>,
+	<kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+	<nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, <alex@shazbot.org>,
+	<jgg@nvidia.com>, <yishaih@nvidia.com>, <skolothumtho@nvidia.com>,
+	<kevin.tian@intel.com>, <airlied@gmail.com>, <simona@ffwll.ch>,
+	<ojeda@kernel.org>, <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>,
+	<gary@garyguo.net>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
+	<a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
+	<markus.probst@posteo.de>, <jhubbard@nvidia.com>, <apopple@nvidia.com>,
+	<joelagnelf@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
+	<smitra@nvidia.com>, <kjaju@nvidia.com>, <ankita@nvidia.com>,
+	<aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
+	<daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+	<jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+	<dri-devel@lists.freedesktop.org>, <peter@colberg.org>
+Subject: Re: [PATCH v6 05/34] gpu: nova-core: gsp: decode the FIFO engine
+ table
+Message-ID: <20261204184526.1ffb8210@inno-dell>
+In-Reply-To: <acc245fb-6fcf-4222-a30a-557a3d6601bc@nvidia.com>
+References: <cover.1796191007.git.alkumar@nvidia.com>
+	<9a5586440943cfea24d87f251c1990515ffc1703.1796191007.git.alkumar@nvidia.com>
+	<acc245fb-6fcf-4222-a30a-557a3d6601bc@nvidia.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -125,61 +132,170 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="US-ASCII"
 Content-Transfer-Encoding: 7bit
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM3PEPF000265BE:EE_|CYYPR12MB8655:EE_
+X-MS-Office365-Filtering-Correlation-Id: 969eec02-e710-46bb-53f0-08df52261f58
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|7416014|376014|36860700016|23010399003|1800799024|4143699003|11063799006|261009223027099003|3023799007|22082099003|18002099003|56012099006|261026121527099003|261102123227099003|261022105027099003|261028144727099003|261026140227099003|261021121427099003|10067099003|261021135927099003;
+X-Microsoft-Antispam-Message-Info:
+	a+wUH+K8+KQLml0mt8KMm7mImySPu7gPfG2KNRlz/289NmNH6HRnfn2UNhEEY91+BcWYYxfhfXwFgcG0DxwWheEBIP3qipWJO6PR4wwAWZy2rHzrHzcUo4R6ahzUbLv/3f3A0oSn/lTjsmK1EuwPdLNQGev0c7btzamq0N9D8Hzc9sEltbSWROJAfLcEbXohFkHVsTMpmG66tmuqEqjH5EysDKlu7K/AVyXvn7kXkENemBaG7WnPbS3ngeT6y2zELqZlbpDVY64bHL6CFUT3uH41CrmCNXY7S0iCeuAdQeIZtNVRYrh2vcVKlru3ypM4EXOkoTrswTww8juscHtwzqe1ZKAvn0UV5D4IOcwfSD9tsinAjaqXV3OCEu/5D5kEsUSncS6eLwCkMNmVFVcxPeDcLPCYGzjBAH1m83q17itMuHlE+eou8C5eeN9Diwcq6PaND1l2jCeKLGjEH5yAm5OVF94hIjUJPNmcB5oii3ywKVEylvCU7ZKSLVvgfh+FklyGGGELxuKtsfBeuy8HeGVTI+Qs9jAniRt7ZGHvuVL4JMjCwwf4/cWqHaXmaMXhACXitPnVpp++4Fu/EDZxLgBgxxoEzCwXJBYcNCqapyqgf+uhCl4ZOt1W85UKxRmoVNvwZdB7TabrKtsESzBcTXlbR372tfe/T5MaR+SmCnjdWoSUt02CIGJdWzZOhZvzrJqXZV9q4YBwKWzRtGRdkA==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(7416014)(376014)(36860700016)(23010399003)(1800799024)(4143699003)(11063799006)(261009223027099003)(3023799007)(22082099003)(18002099003)(56012099006)(261026121527099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021121427099003)(10067099003)(261021135927099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	NTDplJropiAqw6XwYYSOA3FuzX9yAV0WJrcsaeFlscAyYSqm9Eixs7H7yuPCAdLu+Rtf33Y8AylUDXXVGgdYW7rkoqMrrBXWIBuI3tDtJkxG8v2e+AYkMJqSaecUfBM4QPw1F0j5WKcggvqsWsV2WKeXK6yraZ+zURYtJIFs1w1xKBqt4EuVU10SicE+Jyw5jHgBt/UEsvlNVVUnXJvxWFGrE4m/VIOGHkVWD4MW2tWkk0DzT9u0NrGgb9O5OSaNSt0vbEAfACJHEyL87lvF6SA0FiEEur8xvNLP1EROfXdAy7XD6TKoxrAnziYAMKk/JwYGfXZ0dCuBdZi2yK4XJCfeRLXmY6fbGVjTJ8GG2SJMAsM3eFCrAiKuwuiYb+KGBcxyjQTAu88pf22S5JOpVn69wqTC4L9Tb1E/JQ5TWHvWkfOsdK4cAfg2TwltTsvx
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:46:19.6975
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 969eec02-e710-46bb-53f0-08df52261f58
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DM3PEPF000265BE.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8655
 
-On Fri, 4 Dec 2026 10:41:06 -0500
-"Michael S. Tsirkin" <mst@redhat.com> wrote:
+On Fri, 4 Dec 2026 11:32:41 -0500
+Simon Song <xinmengs@nvidia.com> wrote:
 
-> On Fri, Dec 04, 2026 at 08:03:33AM -0700, Alex Williamson wrote:
-> > On Fri, 4 Dec 2026 06:19:54 -0500
-> > "Michael S. Tsirkin" <mst@redhat.com> wrote:
-> >   
-> > > Some GPUs provide their option ROM through the ACPI _ROM method.
-> > > According to the spec, _ROM, if present, must supercede the
-> > > PCI ROM BAR, but VFIO currently provides no means to access its
-> > > contents.
-> > > 
-> > > Let's report it through a new VFIO_REGION_TYPE_ACPI subtype:
-> > > VFIO_REGION_SUBTYPE_ACPI_ROM.
-> > > 
-> > > Note that _ROM size is not provided by the firmware and has to be parsed
-> > > from the image. Let's leave this to userspace.  
-> > 
-> > Nak.  This doesn't align with existing semantics that define other zero
-> > sized regions as not present.  It also makes it non-deterministic which
-> > region a user is trying to access based on offset.  The fixed region
-> > spacing is implementation, not API.  The API is to use region offset
-> > and size from the region-info ioctl.  We'll eventually be more densely
-> > packing regions to account for BARs and device memory that exceed the
-> > current 40 bit segmentation.  Thanks,
-> > 
-> > Alex  
+> On 12/2/2026 3:28 AM, Alok Kumar wrote:
+> [...]
+> >  // Decode:
+> >  
+> > +const MAX_FIFO_ENGINES: usize = 256;
+> > +
+> > +/// Bit mask for `NVGMC_SC_ENGINE_FLAGS_IS_HOST_DRIVEN`.
+> > +const ENGINE_FLAGS_IS_HOST_DRIVEN: u32 = 1 << 0;
+> > +
+> > +/// Host-driven GMC engine IDs in hardware FIFO order, including
+> > any repeated IDs. +///
+> > +/// # Invariants
+> > +///
+> > +/// `count` is at most [`MAX_FIFO_ENGINES`]. The first `count`
+> > slots are the retained engine IDs. +#[derive(Copy, Clone)]
+> > +pub(crate) struct FifoEngineList {
+> > +    gmc_ids: [u32; MAX_FIFO_ENGINES],
+> > +    count: usize,
+> > +}
 > 
-> Well exactly. And _ROM is not in device memory at all. It's offset is
-> wholly artificial. Isn't it? So wouldn't packing a zero sized one be
-> easier, going forward?
+> with MAX_FIFO_ENGINES increased to 256, and FifoEngineList
+> implemented with Copy, it could overflow the stack, could we consider
+> moving this to heap, similar to what's done in openRM?
 > 
-> I don't insist, I can code up the parser, just making sure you are sure
-> this is what you want.
 
-Maybe there's a gap that isn't clear; all regions are offsets into the
-device fd.  All region offsets are arbitrary.  We provide introspection
-via the region-info ioctl.
+We can also latch this const from the bindings if there is one, suppose
+this value ties to the return of a specific version of GSP-RM.
 
-The "push the problem to the user" solution here only works when each
-region is sufficiently large and evenly segmented that we can use fixed
-bits in the offset to determine the region handler.  Aside from
-breaking existing semantics of regions with zero size, this breaks down
-when we want to densely pack regions and we need to know how much space
-each region requires to lay out the offset to region handler mappings.
+> something like this:
+> 
+> --- a/drivers/gpu/nova-core/gsp/fw/commands.rs
+> +++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+> @@ -331,19 +331,21 @@
+>  /// Host-driven GMC engine IDs in hardware FIFO order, including any
+> repeated IDs. ///
+> -/// # Invariants
+> -///
+> -/// `count` is at most [`MAX_FIFO_ENGINES`]. The first `count` slots
+> are the retained engine IDs. -#[derive(Copy, Clone)]
+> +/// The IDs are kept on the heap, so that the list can be moved
+> without copying them. pub(crate) struct FifoEngineList {
+> -    gmc_ids: [u32; MAX_FIFO_ENGINES],
+> -    count: usize,
+> +    gmc_ids: KVec<u32>,
+>  }
+> 
+>  impl FifoEngineList {
+>      pub(crate) fn gmc_ids(&self) -> &[u32] {
+> -        // PANIC: The type invariant bounds `count` by the array
+> capacity.
+> -        &self.gmc_ids[..self.count]
+> +        &self.gmc_ids
+> +    }
+> +
+> +    /// Returns a copy of the list.
+> +    pub(crate) fn try_clone(&self) -> Result<Self> {
+> +        let mut gmc_ids = KVec::with_capacity(self.gmc_ids.len(),
+> GFP_KERNEL)?;
+> +        gmc_ids.extend_from_slice(&self.gmc_ids, GFP_KERNEL)?;
+> +        Ok(Self { gmc_ids })
+>      }
+>  }
+> @@ -450,12 +452,8 @@
+>      /// Returns the host-driven engines in their firmware FIFO order.
+> -    pub(crate) fn fifo_engine_list(&self) -> FifoEngineList {
+> -        // INVARIANT: The list starts empty and appends at most one
+> ID per supported input slot.
+> -        let mut fifo_engine_list = FifoEngineList {
+> -            gmc_ids: [0; MAX_FIFO_ENGINES],
+> -            count: 0,
+> -        };
+> +    pub(crate) fn fifo_engine_list(&self) -> Result<FifoEngineList> {
+> +        let mut gmc_ids = KVec::new();
+>          for (&gmc_id, &flags) in self
+>              .fifo_engine_gmc_ids
+>              .iter()
+> @@ -463,13 +461,10 @@
+>              if flags & ENGINE_FLAGS_IS_HOST_DRIVEN != 0 {
+> -                // PANIC: At most one slot is filled per input, and
+> the input has at most
+> -                // MAX_FIFO_ENGINES entries, so the next retained ID
+> always fits.
+> -                fifo_engine_list.gmc_ids[fifo_engine_list.count] =
+> gmc_id;
+> -                fifo_engine_list.count += 1;
+> +                gmc_ids.push(gmc_id, GFP_KERNEL)?;
+>              }
+>          }
+> -        fifo_engine_list
+> +        Ok(FifoEngineList { gmc_ids })
+>      }
+> 
+> --- a/drivers/gpu/nova-core/gsp/commands.rs
+> +++ b/drivers/gpu/nova-core/gsp/commands.rs
+> @@ -70,8 +70,8 @@
+>      /// Returns the host-driven engines in their firmware FIFO order.
+> -    pub(crate) fn fifo_engine_list(&self) -> FifoEngineList {
+> -        self.fifo_engine_list
+> +    pub(crate) fn fifo_engine_list(&self) -> &FifoEngineList {
+> +        &self.fifo_engine_list
+>      }
+> 
+> --- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
+> +++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+> @@ -172,7 +172,7 @@
+> -            fifo_engine_list: reply.fifo_engine_list(),
+> +            fifo_engine_list: reply.fifo_engine_list()?,
+> 
+> --- a/drivers/gpu/nova-core/vgpu.rs
+> +++ b/drivers/gpu/nova-core/vgpu.rs
+> @@ -164,10 +164,10 @@
+> -    ) -> impl PinInit<Self> + use<'gpu> {
+> -        let fifo_engine_list = info.fifo_engine_list();
+> +    ) -> Result<impl PinInit<Self> + use<'gpu>> {
+> +        let fifo_engine_list = info.fifo_engine_list().try_clone()?;
+>          let vmmu_segment_size = info.vmmu_segment_size;
+> -        pin_init!(Self {
+> +        Ok(pin_init!(Self {
+> @@ -180,7 +180,7 @@
+>                  fifo_engine_list,
+>              }),
+> -        })
+> +        }))
+> 
+> --- a/drivers/gpu/nova-core/gpu.rs
+> +++ b/drivers/gpu/nova-core/gpu.rs
+> @@ -634,7 +634,7 @@
+>                              &gsp_resources.boot_result.static_info,
+>                              TOTAL_CHANNELS,
+> -                        ),
+> +                        )?,
+>                          GFP_KERNEL,
+>                                       
 
-Therefore, we eventually need to do the same ROM image sizing
-internally, and an interim solution like this requires that the
-algorithm is compatible with whatever results the user got from their
-own algorithm previously.  I don't want to support that.
-
-The ROM image walk internally to generate a cached size is really the
-same approach I've been endorsing since my v1 reply.  Thanks,
-
-Alex
