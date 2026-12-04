@@ -1,109 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796377976;
-	b=iO/fONKbx8KPDgQKKTmH98kaIgyzBhj8KwTQ47o1WuFyXgb9E+dJJWueogPxtD8SJw1Z
-	 9sVORO2STcpOf+sFKfi7GVLwd63+Hk5OlrS0Xy4zQd9Xg7ZsviVSssFEcrh5wjV2YdaTl
-	 4KqxhCJNUKtl/JAvuwb6xOT2n6K1qqn50YP/ZFtzgijxqBdtb94+zfeWu1JHD+qeQWBfY
-	 dOnQpAbcU5dI167tDkecbXXvtAMhIcffFVy/CXmey4ZAQGVw7wl+aNJLzxhSnwqwZfgcY
-	 /ZnNPnmbYYDh8AA1Ckwmxi01NEKBqhyZbmmrwwtdFmFK6m4fc92FL3Sdl3FimPFW/iA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796377976;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=QaFHL4I8a0RkpJ9nGmj786STb04GEBwxVYNV4qfp7H4=;
-	b=o2fj2Sy1Yr7as68LCymWkJlc0JlK9elh7Mo9gorS0PQ/HsvLNnXlJBS8S+HFxMjoGZoI
-	 MnT5pGGV0YAzfU1UVPv7xnT8Rlz7RMWXZ6YSuursExVAjFS6jOB9w0HgN4m1R0y2AT6Bv
-	 IjQRqcUS+auiCLjSS9MR/752DUkPXU2Kbk49FXcSf7b6L2jGSMaeBN/8Jv3CM2pEPXlXU
-	 Jqx6mlOhSNolSNZJwXP/WNcKkkJQyjcRuKAN5jO7ssuQQ05QxJReSj3ODAfFeJ0uyFE1m
-	 nLPDxmcGBeFfoERsvjVvlDkT+Rl8Ln7L2VpCIcPrb5qamzwh9QVy7f7uwyO5e2iZcDg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=c6y8R9Ow;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.71
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012071.outbound.protection.outlook.com [52.101.48.71])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796378139;
+	b=KG2dQkVQx39fP3Pmy380RFTn29vQVKsUID2BQRpVJyCLBuF0rQW1D4bDKegzVuxc4u2B
+	 SmZFmtNrm1S/lEZ++Jhc/6NycNSNMMH9ZGUL+7laVxibJ0afJ/Ds3IgVXIdnY4O4JVR+v
+	 QsKpgSTDNDFM1gu8Kv8PcGwFtyAYyh6vLYTuO1Ma8E4ipcZJEh+in45ThkN/kLcGUHXSA
+	 sb/Qxfo28AE4a8a8cFmoX1gjesg7R3VDNgzxTqdB0zZu1RS18Jw8dtjuN8KTB0FnJuOM0
+	 a4Z9i/QlO4X6fGVAqdmBXGEcRaZC9+0bQ00Cv3Q/D3Lzw56tF42a0BCY+2Y/3ha3rvg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378139;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=24PcBuKL6ATPDVw+t9jrj79/i2BQnuh/8U/u6OZtilw=;
+	b=EY5PZuXbz8QwF2z72qUV8Gwgn5BuewvaJOkjRP+iKnt0pDlSY5ty3ECeboZ/+rxX0X1a
+	 DHALL1KoeGAgBX6naWcd7VaK2gmeV9nbn+ZpRnNhJA2s/YCGpQ7riEGNfDMV39CC4R2N6
+	 TRGrQTEgh1o8fnDN0acXAwOIevvCkPTCGb9H74OBigd/8B8cLqrs0Y9Z0iMJWDd3xuPb+
+	 ndPhuGRuiIhnXTmcNUqOiyUpgqy6qi8kpi40BEMyAAz96T8dUI8hPNdGYVC6I4J2BzH0n
+	 q8z8rRPfuT099YSk3e1PhfS6ZUhzYuHc85+sf3uYR/lOra8Khww6XlGwg5ttOjFFbyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=B2sY6RFF;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ILJnQm+f;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B488A606A322;
-	Fri,  4 Dec 2026 09:52:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B488A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C7C606A322
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 09:55:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78C7C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=c6y8R9Ow
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dR/yNyepmRwuVx6WVX+/ZtRQtLZhVQF4QmknW+Tt4QXZPYnexrOLk4/FKbEld1CdcTpbyzZjlvN0aKiG0WpI42Q3YKSS++2Mo+TOmlF6acMYUJbNR7WbpzREKziff6Pgtzi5J33Tw653ROpv1lzMgN+HetZvvC7lzSE5OcQwN5/NikkCRSmhOEyHfEH85WoK7ruojpzh5DCq+6DNUKOvovmVr277phbivKyYZHCsIxTaibC+xB38YRcHHj2cHUvYiv5trUx7JFzUHezPMqaHLYmtQtB01MeUvY5HOc+kW+9bJHzaXCAs1ivwxcQBE1XdWtuLOJ0SIH43ujMhA00vzA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QaFHL4I8a0RkpJ9nGmj786STb04GEBwxVYNV4qfp7H4=;
- b=hQj5KAh68tvBrCfcmLg+YEYuvsCRQk/qqZcFbv2+KTZtObV3Sem+xRub/mspqiYM6OYlcOrOx82xOZwzjxDohcWZgG6XlYl//yjhQZ+Rm+m4Kz/mah851rBlqFCPb/+5CTtE7ilHCldQfcgWxhYHkiBX1l7fka/J7r4AazLbTxDdLF/04xhGl4pfdkWSan50jnuFQbZmyqiVs6T5ncNwbPV4horZSyBJ8QVU6wT1NIS4hJtBGjW1obKRIXU8gHsK9ufSHo312Ka3mhtBnZBaNQIwEbAa5SSo1CSvr5eVdvnKO/fD4T56EyfWFuoOpcShla5gW2B1h0Tmm3g+ahnjHg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QaFHL4I8a0RkpJ9nGmj786STb04GEBwxVYNV4qfp7H4=;
- b=c6y8R9OwxvUOz1yPj5OZwNbMkmsHr5LnpanKRJ8K8StIlKjv8r4Nel70YNE1HM4U+//gEZqNEqJCGiORvcAEbhErzLTCfOsJ7ZzEAIMjFntcFOSfRMXD7YlHZJM6f1zL5nG0oCYqB/PwqGptUKz9pkbwGO7foX4C6VgdAU3UqREdBROD2xN6tBKAeMcmUmgxfjAcScxcZCmWbSbDTu0ZA4kzlyoTpsveBLUanORf4oTfBl3F3ECqgx91w4E6XC2AMxN1PR5S3iMYu91IJ0v7Urffsk7EE93iqsDJvOtf9iasAsjHwan/NLaVAz4vyx3UeSH+lPDF9Gr8aZ2F/S85+w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4SPRMB0040.namprd12.prod.outlook.com (2603:10b6:303:186::22)
- by SAVPR12MB999169.namprd12.prod.outlook.com (2603:10b6:806:4e5::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Fri, 4 Dec
- 2026 09:52:52 +0000
-Received: from MW4SPRMB0040.namprd12.prod.outlook.com
- ([fe80::c804:9fea:ed28:49ac]) by MW4SPRMB0040.namprd12.prod.outlook.com
- ([fe80::c804:9fea:ed28:49ac%4]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
- 09:52:52 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 18:52:49 +0900
-Message-Id: <DNBUUEOL0DGA.1L1458F3FII5R@nvidia.com>
-Cc: <dakr@kernel.org>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
- <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: Re: [PATCH 1/1] gpu: nova-core: send GPU timeout defaults in
- GSP_INIT
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>
-References: <20261117061053.915254-1-alkumar@nvidia.com>
- <20261117061053.915254-2-alkumar@nvidia.com>
-In-Reply-To: <20261117061053.915254-2-alkumar@nvidia.com>
-X-ClientProxiedBy: TYCP286CA0196.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:385::7) To MW4SPRMB0040.namprd12.prod.outlook.com
- (2603:10b6:303:186::22)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=B2sY6RFF;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ILJnQm+f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796378137;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=24PcBuKL6ATPDVw+t9jrj79/i2BQnuh/8U/u6OZtilw=;
+	b=B2sY6RFFwevQLMI04BUmNUGzr64mlI2I4rYmcghI/jrjDDNtjO1aPtws4e6xrs/qE1OrcK
+	YEetMU/yMwYstNhjrCA2EI4kPHDkfMc0KChTagiUvhnu3Fofqc8+iLL3sC4FuSzm8V0oE0
+	gydrvqHyGfwPongs2qnQGuOl4e+ok64=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-280-DpXj_5ODO2GI-iHPUaauQA-1; Fri, 4 Dec 2026 09:55:35 +0000
+X-MC-Unique: DpXj_5ODO2GI-iHPUaauQA-1
+X-Mimecast-MFC-AGG-ID: DpXj_5ODO2GI-iHPUaauQA_1796378134
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4a68703d177so399130f8f.2
+        for <kvm@vger.kernel.org>; Fri, 04 Dec 2026 01:55:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796378134; x=1796982934; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=24PcBuKL6ATPDVw+t9jrj79/i2BQnuh/8U/u6OZtilw=;
+        b=ILJnQm+fY0trmaRPkyud5FV50hHWx5Yved2/RkmYOJUw60X2r1WKyf8iVIUpLj9IY7
+         bGlSS24wiTa6MybyiYhLwxOW3P9HzGoI4qpl89qx8a/YuQxl8CcO2W4g/6TyjAw9TFpk
+         R/M7K96BAy9eu9dk6yEh8CkHs+HtHoaVw8+uFBr3mfJgHWTOtA4EzBriikTkmlz9j5D/
+         +xNf41DkeWvXsop33V5FWx9TyBOV9GEarSeV4YvSmX8MkuDxVzQOhFShZouC5eXHsNMG
+         plVSupTPviWekrL0B8NZ26bAojCWRrJtHS13+1Kdyv0njBQ6xiz4O5LO+ttP+XjFkjII
+         a1LA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796378134; x=1796982934;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=24PcBuKL6ATPDVw+t9jrj79/i2BQnuh/8U/u6OZtilw=;
+        b=oAy39Eq4hZWqMLbT0j8JtHvI4iaF8cDFE7LzcCLdG5M9uLD1LExTC1GZh90aelf08m
+         IslWLHHE+w5kqjdxZxcLgNHD2585U3n6aor7kly5pA+42fMsgap0B3iYXIPNSSFcITVm
+         EGx3wHSteFW6kk0kIVstBclVCfpXGm2O7NreKTQ++x75KSzNH+/pqRp3fYuqWpKq9cq1
+         GsNxCii4rzjZp+n1QMARK9dxb4RSA8X36fWhw4vIVo1OpQP31Qqi0vtkoXwmDI6cLkjo
+         yQMnUabNSE9PnecamYILH6Sb7y07Eq1QsPSLwkSpaxYIMAALlUkuu4iIx61gqaaVWXi0
+         qnYg==
+X-Gm-Message-State: APuU4Z+dXuCIrHdQ1k6xAXna2w/PkV1VLMCPNJAnOGpW4xFW4RuiusLK
+	5mRYoPfZUuV0d7a/yjnBgtRgKLJgL5f/vzgoAZnmljsBzNspLx6DoaUVysADHVgrHYyagyW3UzO
+	0uvKXVvYxPnRap9mDpkFur6SqgN+/cgTSVpNFEVToLpYGEYh6WKCMLavsYZ9WWg==
+X-Gm-Gg: AZFdTZcZWWcddAf4iLyI9du8qSIupou7EyKwbpMu5IfbtBt/tXNCKUtQlPQgcUQJgOn
+	OLxtM2CXTK6RSVF17r9vxER/PIgutJXPxcTlhQSkdZZpCSn0nfFCsM+MsaEcjY5hQ5FZm5B4h3q
+	sUX0JBOjN3GFmUyhYMhRxsQPo1u07TrSlfGd/INZKTMKRwDy1qjEjLZM9aCszOZCIv1P25Y7fJc
+	lciNN9nVFXrGQGBNqrQXr6YUWpqkg6TEQPyGGfF45nMExOZx59phcyEcwvBl1/6ym9ncGeJw82J
+	cGiS8N3z57OF2iZoJSGvQNaKAp3hf/Imf6dfMEcXf+0XYI6tPQy+H8saBK3YXhF5DE5fZ5zR1BD
+	Eqaa5zTiJ9RBAEsirV5HWjiTOc3lXjZSFMtC1XZ1TzQ==
+X-Received: by 2002:a05:6000:2903:b0:4c7:d3ec:39a2 with SMTP id ffacd0b85a97d-4d1e236050bmr3057307f8f.7.1796378134042;
+        Fri, 04 Dec 2026 01:55:34 -0800 (PST)
+X-Received: by 2002:a05:6000:2903:b0:4c7:d3ec:39a2 with SMTP id ffacd0b85a97d-4d1e236050bmr3057250f8f.7.1796378133439;
+        Fri, 04 Dec 2026 01:55:33 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17340187dsm4666372f8f.27.2026.12.04.01.55.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 01:55:32 -0800 (PST)
+Date: Fri, 4 Dec 2026 04:55:31 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Alex Williamson <alex@shazbot.org>
+Cc: kvm@vger.kernel.org
+Subject: [PATCH v6] vfio/pci: expose ACPI _ROM through a device region
+Message-ID: <fc3a67c19998f3fbfcfa3511a87a56f07697c9a1.1796376699.git.mst@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -113,84 +109,198 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4SPRMB0040:EE_|SAVPR12MB999169:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1d90d980-25ae-4f0f-eff7-08df51ec5cef
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|7416014|1800799024|23010399003|10070799003|10067099003|261021121427099003|56012099006|261102123227099003|22082099003|18002099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	Z5gLCAq6v0pTdGK19HxF+iZwO35RMrN4qDXESiEUEbKw/qaLj4kXx7n3Dsd5fp6uQLpn/0vEX3hGcqA8H4WkrNZ9NSjWI/7eoa5dCLm0ozVdOqQfwZKIeTkzzdpAmOd6O0gmyi+KFitqrkosCWG8mz+XpiSh9fVquc8Gylb5nznm3PFJEi5Huv5B/NxXalwSOF1MFT5tbyWJRynN97GgaEXUuCV7N52OR7cZTNkO5Y7lxYR1DwUfpgsfFtpUmt9vHxqqJ+4XIVnyd2o9lM+5TH52Ug+sdGCN67I6LgtRiSs+OrLpjrkanulChFjibc20Up8MmEb1T+Kc3DDphZ+e9ERM+hYyFtBSSh+vzqynjhVgvfuBvgd0YDhplEUQJhEr30yuh+TYCB+onC3ovIAQQBjxhPLRz6M5K/5n0bnvILMzOanRGwYJFU2+lOYLBMoioG7amYAEnaGMQ9VmzvxIZ2VcPBtDUcqHKNshvpP87R4nOZNjBm60TWxMtJGLG/YXzartRQMzWMfgVbINMNJyLVBw0NlsZ/LEGcqtXOkTe+8inqz1zk6THz5DJkq7oHEx7+G+1kXq+Jn1JIKHES7OFgjtAz/Wvl0Fw5CmxtOP7h7RZ+0K/bUfIzMv4bbKuGz+c/H63BUDGg16xZNwQzzKu9OJdXKDWw+F3ADihI/gTco=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4SPRMB0040.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(7416014)(1800799024)(23010399003)(10070799003)(10067099003)(261021121427099003)(56012099006)(261102123227099003)(22082099003)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WU1PZklUZUxUeGVmeWM4dTVpOTJDNStXdzV4bFR0Sms1SWsxblNJSjZjYlpz?=
- =?utf-8?B?bHpvUlZiVXQzNTBSaHBlUlkyUE5uU1ZjOWxVZ3VYM3dsRTd5bWxjd3ViVVBP?=
- =?utf-8?B?ZFcvZi8rWmZCdkN3NHVtVEJNUGs2QklIc2QvOGljTW0xRTIrVklzcW5aMGZx?=
- =?utf-8?B?TWxPK1AvMUJ1VmlQWjNXK04rUy95UXhkcXRwUEw2cXRkREZLU3dQV3VTR2ZQ?=
- =?utf-8?B?VStSRjNPblZMYXppWTVSYTlIWmU5V3NDdjErb2M2VCszVC92bWl5Zzk2dFRT?=
- =?utf-8?B?ZUZrUWFteTZQT2hBMEdmd25aOTVoajBnMzRqbmMxcVFvWW9oVFFrY0ZTL1RS?=
- =?utf-8?B?NHIyWlJWVEo1aDJIRUI2eW1EdXorUS9yeXc5ek1Va3Q1SzdWdzJOOTlqbXQ3?=
- =?utf-8?B?YjFnQnpObkwzUGQ1WDVFNlpjWG0vTW9zYlJGV05UUjJGVVdzZE5aNm8yUmY4?=
- =?utf-8?B?MDBsanJIZFN6eTI4UkJTd1JUV1RVSjVzYVQvYjhQR2txb2Z1TTVOUVB1TXI4?=
- =?utf-8?B?dWlKMkk0M1FLaDlnY3NLMndEZU9UYW43Q1dHMmlCbWYwcUQ3TUlacjhTaVFQ?=
- =?utf-8?B?TkR0Y2hKVWVNUkN3SG9tZXBsb0xQbW10NERiMmFSMXNsVlFHUWd3RVZGeU5j?=
- =?utf-8?B?a0RoQ1lMMEVKb3lIZVFzL0RmTCs5cU5PUGJaKzA0dkJ3b2crbFprU3VFZUVm?=
- =?utf-8?B?eWh0WllyTitlQkUybHQvTWZudmN1VmxTdGtYL2xSNjRZSjE1SVZ3RUdyZUdQ?=
- =?utf-8?B?aXRGQ092RWNSdW5mK3B1SnEvazFOdWFEYkNHNTFLL2JCUTNoL3BYSzdUektw?=
- =?utf-8?B?RnB5RUpneHlSNzNjVS81ZlVJWFBrMVUzWmgwVUpzKzVjalFLN2FReHMxckVY?=
- =?utf-8?B?b2s1cmRjTGU5ZGw0elo5VzdaZFpQTUg1bVhqb29vZjRGd2xIZ1VSTWFpVllj?=
- =?utf-8?B?WFFndEhSc2dZTXpjYy9DN0xSWmNOQVIxZWl1Qkdkcm9Nby9UTGMrVEdpWkFm?=
- =?utf-8?B?UmlhMGdwaHhyUDNiVGwvOWNEakNnNGNsYjByOGI1ZitaZDlBQW9HTU5LOVJ0?=
- =?utf-8?B?Sm5TTzU2czM2eEczcDJwNXZNMXkxWmhHM3hhd2NuellUelpOQjgySWh1TkNC?=
- =?utf-8?B?bFJjaUJBbGNEbkhUQndtUW1ZTkJZR0FzYTFaR3FoajF5WitsdzNaQ0hQZzlx?=
- =?utf-8?B?bmNIS1pzd3JwRXVpUk9ka2dieVNDVmtoNFNpQUh4Z1lIODZZV05icGdOSWt4?=
- =?utf-8?B?UXUzUjBtME82OHNyaDIwYjl5U2M2N3JVRlJZMlpFUXo4dGRpandHV3dmamxB?=
- =?utf-8?B?THlnT0lDNStjK3ZSTW5IeXNtT0ttd0xoN1hCUXJsdE5GNjJpY1VYMC9SN3NY?=
- =?utf-8?B?a0FuSDNzeE91Qy9YeHNxRi9NcGhMVGlmWmVTb254TFpTTmhvMTRRUklQQnJC?=
- =?utf-8?B?d1hSenk3SkZ0VFRMb0pYQkVaamowWHlpRWZaYms0VnM5Rll3RUpIcWQ3MGw0?=
- =?utf-8?B?WTdGY2UveGp6ellmckZmZ1ArOHRjRUhvNjY1TVNrVSsxRmZyNEhETDlGdkFB?=
- =?utf-8?B?OFR5b0IzRW1GbWlJYk1FUk9EMXEzamk5bnY1UTRvMWtrR2pTZGxoWmJkcy80?=
- =?utf-8?B?MGErOEl2YU1telpGclU4Z29OeVd5M0dOQzRMZnd3L2JTUGppQWowSVVhK0U3?=
- =?utf-8?B?Mjh1NjZRUG1sWk9ub2hDTzlhUTFicWV4RkdLQkpKOXh5Y0VoTGxCbGRnNTF4?=
- =?utf-8?B?ZTkwcnJzSG9yaUlzNWZKV0F4dlpHblBqVCtZYjYvWjhaL2l0eXdldXlTYWVV?=
- =?utf-8?B?Q2ltQzVtSGgxWmlEc1EvYm16UWt0ajFxSkt1TlNSZy9ZTTNRREZpWHBCZjlk?=
- =?utf-8?B?NWloQVJFUEd5Y3FxeG5iSUJqSFhhaVNlUE5QeFdtR29ZOWdBOFpCNWJKdmJn?=
- =?utf-8?B?Q0JFS1RqMis0WjBuejVTdWVPUVVqN1Q1YUtrMituOXlCVm5RUHpXZVJweFdu?=
- =?utf-8?B?dk1NSk5pQVB4V0dLUlhqblhUdmVMVlZ3YklTdXpMalBiaWlQcUNkUlRNWkhQ?=
- =?utf-8?B?anI1NnlheEhMWmY1WmZVbU1PaE9SNmJZNWxvMVZnNEJNR3FlTk1hOFNaaWZi?=
- =?utf-8?B?SDdFUVVUTVo2R203OTN5dG8vZkRmV0o1MnpjWXZtQUN0MGpFcFF4SHpGclB1?=
- =?utf-8?B?cHNoV3ZOTUEwQjkzUUtWb1QrcTMwaDhJdzZySEtZT2RHejlIMktwd2tzNy8r?=
- =?utf-8?B?UHpxS2pySy9nT3VVb3J2M1hweU5xZTZmOUVLVWhTYjlGdXd4WmNKWTg2WFEv?=
- =?utf-8?B?YS9pczZSbnVhS2luN1d5NXY4WFlUSnY0VWdvQW1aWTloT0pSZTVJVTJJaWVp?=
- =?utf-8?Q?uvv5mf2k6i7nKmdBxnFtSn5+bEFf22AiBHP0IifOWuKe+?=
-X-MS-Exchange-AntiSpam-MessageData-1: nIYv4EPYuNh1iw==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1d90d980-25ae-4f0f-eff7-08df51ec5cef
-X-MS-Exchange-CrossTenant-AuthSource: MW4SPRMB0040.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:52:52.5063
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: B2fUHlzV5QWP/iRQqMB44NbEUJ6K35YPiTZRFVfQuJj3q/UeskgANPVWJSRMf10iC01KfNjQpurbnqAS1gye/g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAVPR12MB999169
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Tue Nov 17, 2026 at 3:10 PM JST, Alok Kumar wrote:
-> GSP firmware requires a nonzero vGPU timeout in GSP_INIT.
->
-> Populate the NVKV keys as u32 values:
->
->   0xA0: vGPU timeout,          1,800,000 us
->   0xA1: graphics-mode timeout, 4,000,000 us
->   0xA2: compute-mode timeout,  30,000,000 us
->
-> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+Some GPUs provide their option ROM through the ACPI _ROM method.
+According to the spec, _ROM, if present, must supercede the
+PCI ROM BAR, but VFIO currently provides no means to access its
+contents.
 
-Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
+Let's report it through a new VFIO_REGION_TYPE_ACPI subtype:
+VFIO_REGION_SUBTYPE_ACPI_ROM.
 
-Thanks, I'll take this as part of the r000 switch series to make sure it
-lands before the switch takes place.
+Note that _ROM size is not provided by the firmware and has to be parsed
+from the image. Let's leave this to userspace.
+
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+---
+
+Changes from v3:
+	Drop rom cache and size heuristics, userspace can handle them.
+	Document source of 4k alignment information.
+Changes from v2:
+        Leave ROM BAR alone to avoid a risk of regressions.
+
+
+ drivers/vfio/pci/vfio_pci_core.c |  1 +
+ drivers/vfio/pci/vfio_pci_priv.h |  9 ++++
+ drivers/vfio/pci/vfio_pci_rdwr.c | 81 ++++++++++++++++++++++++++++++++
+ include/uapi/linux/vfio.h        |  9 ++++
+ 4 files changed, 100 insertions(+)
+
+diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
+index 511dcb49d2f6..8b43b5148f18 100644
+--- a/drivers/vfio/pci/vfio_pci_core.c
++++ b/drivers/vfio/pci/vfio_pci_core.c
+@@ -831,6 +831,7 @@ EXPORT_SYMBOL_GPL(vfio_pci_core_close_device);
+ 
+ void vfio_pci_core_finish_enable(struct vfio_pci_core_device *vdev)
+ {
++	vfio_pci_register_acpi_rom(vdev);
+ 	vfio_pci_probe_mmaps(vdev);
+ #if IS_ENABLED(CONFIG_EEH)
+ 	eeh_dev_open(vdev->pdev);
+diff --git a/drivers/vfio/pci/vfio_pci_priv.h b/drivers/vfio/pci/vfio_pci_priv.h
+index 4e7162234a2e..1af780d7f1f3 100644
+--- a/drivers/vfio/pci/vfio_pci_priv.h
++++ b/drivers/vfio/pci/vfio_pci_priv.h
+@@ -44,6 +44,15 @@ ssize_t vfio_pci_config_rw_single(struct vfio_pci_core_device *vdev,
+ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 			size_t count, loff_t *ppos, bool iswrite);
+ 
++#ifdef CONFIG_ACPI
++void vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev);
++#else
++static inline void
++vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev)
++{
++}
++#endif
++
+ #ifdef CONFIG_VFIO_PCI_VGA
+ ssize_t vfio_pci_vga_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 			size_t count, loff_t *ppos, bool iswrite);
+diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
+index df8848087681..b1489c5178c4 100644
+--- a/drivers/vfio/pci/vfio_pci_rdwr.c
++++ b/drivers/vfio/pci/vfio_pci_rdwr.c
+@@ -10,8 +10,11 @@
+  * Author: Tom Lyon, pugs@cisco.com
+  */
+ 
++#include <linux/acpi.h>
+ #include <linux/fs.h>
+ #include <linux/pci.h>
++#include <linux/sizes.h>
++#include <linux/slab.h>
+ #include <linux/uaccess.h>
+ #include <linux/io.h>
+ #include <linux/vfio.h>
+@@ -198,6 +201,85 @@ ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
+ }
+ EXPORT_SYMBOL_GPL(vfio_pci_core_do_io_rw);
+ 
++#ifdef CONFIG_ACPI
++static ssize_t vfio_pci_acpi_rom_rw(struct vfio_pci_core_device *vdev,
++				    char __user *buf, size_t count,
++				    loff_t *ppos, bool iswrite)
++{
++	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
++	struct vfio_pci_region *region = &vdev->region[index - VFIO_PCI_NUM_REGIONS];
++	u64 pos = *ppos & VFIO_PCI_OFFSET_MASK;
++	struct acpi_object_list params = { ARRAY_SIZE(args), args };
++	struct acpi_buffer result = { ACPI_ALLOCATE_BUFFER, NULL };
++	union acpi_object *obj;
++	size_t available;
++	/*
++	 * ACPI limits requests to 4K, and some FW seems to only handle
++	 * full 4K aligned blocks. See
++	 * ad4a36263535 ("drm/nouveau/bios: split out shadow methods").
++	 * and
++	 * d1626a965141 ("drm/nouveau/bios: fetch full 4KiB block to determine ACPI ROM image size").
++	 */
++	size_t skip = pos % SZ_4K;
++	union acpi_object args[] = {
++		{ .integer = { .type = ACPI_TYPE_INTEGER, .value = pos - skip } },
++		{ .integer = { .type = ACPI_TYPE_INTEGER, .value = SZ_4K } },
++	};
++
++	if (iswrite)
++		return -EINVAL;
++
++	if (!count)
++		return 0;
++
++	if (ACPI_FAILURE(acpi_evaluate_object_typed(region->data, NULL, &params,
++						    &result, ACPI_TYPE_BUFFER)))
++		return -EIO;
++
++	obj = result.pointer;
++	available = min_t(size_t, obj->buffer.length, SZ_4K);
++	if (skip >= available) {
++		kfree(obj);
++		return 0;
++	}
++
++	count = min(count, available - skip);
++	count -= copy_to_user(buf, obj->buffer.pointer + skip, count);
++	kfree(obj);
++	if (!count)
++		return -EFAULT;
++
++	*ppos += count;
++	return count;
++}
++
++static void vfio_pci_acpi_rom_release(struct vfio_pci_core_device *vdev,
++				      struct vfio_pci_region *region)
++{
++}
++
++static const struct vfio_pci_regops vfio_pci_acpi_rom_ops = {
++	.rw = vfio_pci_acpi_rom_rw,
++	.release = vfio_pci_acpi_rom_release,
++};
++
++void vfio_pci_register_acpi_rom(struct vfio_pci_core_device *vdev)
++{
++	acpi_handle handle = ACPI_HANDLE(&vdev->pdev->dev), method;
++	int ret;
++
++	if (!handle || ACPI_FAILURE(acpi_get_handle(handle, "_ROM", &method)))
++		return;
++
++	ret = vfio_pci_core_register_dev_region(vdev, VFIO_REGION_TYPE_ACPI,
++						VFIO_REGION_SUBTYPE_ACPI_ROM,
++						&vfio_pci_acpi_rom_ops, 0,
++						VFIO_REGION_INFO_FLAG_READ, method);
++	if (ret)
++		pci_info(vdev->pdev, "ACPI _ROM region unavailable (%d)\n", ret);
++}
++#endif /* CONFIG_ACPI */
++
+ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 			size_t count, loff_t *ppos, bool iswrite)
+ {
+diff --git a/include/uapi/linux/vfio.h b/include/uapi/linux/vfio.h
+index e41437fa17ad..6e81844d47ad 100644
+--- a/include/uapi/linux/vfio.h
++++ b/include/uapi/linux/vfio.h
+@@ -345,6 +345,7 @@ struct vfio_region_info_cap_type {
+ #define VFIO_REGION_TYPE_GFX                    (1)
+ #define VFIO_REGION_TYPE_CCW			(2)
+ #define VFIO_REGION_TYPE_MIGRATION_DEPRECATED   (3)
++#define VFIO_REGION_TYPE_ACPI			(4)
+ 
+ /* sub-types for VFIO_REGION_TYPE_PCI_* */
+ 
+@@ -428,6 +429,14 @@ struct vfio_region_gfx_edid {
+ /* sub-types for VFIO_REGION_TYPE_MIGRATION */
+ #define VFIO_REGION_SUBTYPE_MIGRATION_DEPRECATED (1)
+ 
++/* sub-types for VFIO_REGION_TYPE_ACPI */
++/*
++ * Read-only PCI expansion ROM from the device firmware's ACPI _ROM method.
++ * Size is always zero for this subtype. Userspace can parse the ROM image
++ * to determine its size.
++ */
++#define VFIO_REGION_SUBTYPE_ACPI_ROM		(1)
++
+ struct vfio_device_migration_info {
+ 	__u32 device_state;         /* VFIO device state */
+ #define VFIO_DEVICE_STATE_V1_STOP      (0)
+
+base-commit: 0b75cdfe60c4db031d8a6dcdf5c7ceafcfe5fa02
+-- 
+MST
