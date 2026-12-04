@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409841;
-	b=De3ypKpQovGEs5sR6BavrLK0ehKs71dnQ5RhMTQ6Qbk5wDR5g7v3oyNox/H9rG9Gl7GC
-	 xjzGBn7T5ctdbARyj23CyKi6Pu7Tvcz8LbNkXeV9SFJ+AW7OgFDxjrMM2AcHFVUxws0Cn
-	 1ua3pZlpJwwd+4T/2bytyTqB8PpNQ5pkwYIGHX9UtoFgpzQeII55Vb2BkSpcQFa/9MBMn
-	 BYlZVN8B+vQ/Z/wnXfbmQiTFPfn9fdbAmComeOhpMW8y+OQKO/RB+Am/LCQ5R6NB05bTo
-	 C8mBFUvhOr/2O6xSu1VsbCmKTWki2DMT7O3whPUcM4eVk//tM/wyGcpMBvpMiNIvi7g==
+	t=1796409858;
+	b=mteDJR77H74bkheeDoNNM6uNdOiSRKZWmuZQLxB5my/hhvoc13+cGbWmy/j2f4uNxcXv
+	 f/XnevD2c7dO+lZkb4ffwNnuij7Y1PBAV1OMs9f1vS+NcQ6SMLiefZJzgHQsQenfbZW5H
+	 BbFIIWGjfuxPgZHXjUxCI1/TQ5MRRhzgWPcpuMwvfe5CgDdykY01e9Q2IXlkWBvXFXSae
+	 w0ao2JNKBG2pdes6XpVttwzrEyAo6VRoLS5v+JkIkWgdmV7DJcXByZ+2PaybSXNtpqm7R
+	 3d3MqMra71LwsA9ver/ItzJPtOjE3vApcbVJ7VsCgs/jwAqOR+TZNRXVMhuqnWz8JRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409841;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=L9JxHoS7GtghiarRLv73GtFq8rwcfgh6jnHHaB3aNZY=;
-	b=WFbwG2cAaLIZeGycNZYAANasFo6LnG2eBnZHKQrDdbBPp+B5Tv4PqwMyv62oWh/nvrsq
-	 KqKaQNGGSLB9oy6JW/TOBdN43jklZVHy4LHMRxjxCFb/8zrCp4UqdxiqhydanddZtZ+Qn
-	 fEnORqhk1eCWBBJAdZc/VOSkbFPp4VV55OCqgoX4HMapM6Isxv4NL0GQnCzZ/AfIjmS+8
-	 GLGYlJxfeEN47oERlB1L80SRvoQlab15dPV0bYmQFEOVZuIyW3aMXSSXg4BOUujVXIhfA
-	 k1kFFyPsBW0yKgxHWnOiaR4a/maH+dfdlmOku3zHJX4IGcOJ5dBvOW9pk/zcHcpsnSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409858;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:To:From:Subject:Cc:References:
+	 In-Reply-To;
+	bh=oeiZL8a/UN08JsRX8IyJzObjoLaVaSGKVZCbpwxXQek=;
+	b=deP29pdZRIVe6m7laXb9C+5Zy28OTjHA/HMLOlEdf6X2OP39WUbnO7RY84FznYs1HkOY
+	 eNiH4Jg9Dqie3foaq5BlktQrXxAmnuaf4Q9BclIQsGQen9f7NHyBWLva6UcCxOibXlq+T
+	 AqFbQ4xjYbA33TWhXLWeLdjadbOQoxzQjoBoavHakZYuJTTLEakArdyklKRuTj2vRsqUA
+	 eFZlWcYnFn3rKWCFaDEAEX4I9niJpHdO/Yf+ndUkoK8Hh9DmUjp9LGCmc4jOkzT3R97yA
+	 elzXN9JVZMCtgJl40R6e7UPn1qiJcm8rRRpIC3StXReIYfRRr9XiPiytjFqxdDAcMug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzGKmhWJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bI6I4KmD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF49606A322
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 18:44:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2608606A335;
+	Fri,  4 Dec 2026 18:44:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzGKmhWJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 477261F0093B;
-	Fri,  4 Dec 2026 18:44:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bI6I4KmD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26D0C1F00936;
+	Fri,  4 Dec 2026 18:44:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796409841;
-	bh=L9JxHoS7GtghiarRLv73GtFq8rwcfgh6jnHHaB3aNZY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EzGKmhWJ5APXairwgom76APKFB9YzLmqFyIn+XPKdGvkS5MTox3DB4BeRX93ZxHnk
-	 QiS6xbs5M6MAUv+4BqTR/P3tzNa8o5dLLvpiy4PqEyaHsPQ8CD2eceJzYszGcYpEno
-	 l8pQvvx9kb3U8LBTRqdOaAZHEzq/JyQxYM/mMu8ndUgrNYfQ7b1qQYw9upMPDa+0o+
-	 C3SdeRwd+l7ZU1dzLb12SpVC3o3n1pHilxrxU4QUJ/+58JpTPfxpd5P2yu7Dx0TYtz
-	 s9G5QBPSM7hKXEPyWSQXNFGBCswlloLGZfD3BDEQaqDGLm5mh3lFJrYgsgcnaJlRxM
-	 +9Zp1IahATDMg==
-Message-ID: <sashiko-outbox-250449@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/8] x86/virt/tdx: Add interface to check quoting
- capabilities
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peter Fang" <peter.fang@intel.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261204182022.324230-3-peter.fang@intel.com>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-3-peter.fang@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:44:00 +0000
+	s=k20260515; t=1796409858;
+	bh=oeiZL8a/UN08JsRX8IyJzObjoLaVaSGKVZCbpwxXQek=;
+	h=Date:To:From:Subject:Cc:References:In-Reply-To;
+	b=bI6I4KmDcXw3A62XVLRhRnB6ghi/ppKmoqFpsPHhozRQ5vBF39SIyyXPMBGxXVYnH
+	 vdLFknkUhQiXfn7s1rTQZKP68INMGYI2UsM2AN6yCm42+Sw27t14wZ4T+wwds43MyX
+	 XtA/OI/jQoKYhpH6muklMniJW54DvpGFbZgWKmQNLQ+7epxf2s2GY/y7jGOAUPcbAE
+	 Af5yArh1NIlFP18iG5APQgvLQhF1Wns4+79RY2MlQy7ZXeBDbEs7EkEg618DP4ais3
+	 vnVKfd1M329DuBKqyojWUD/DX0Ne7hU+gV/7yCEgDRjhbCvG9De8+RwNP5qlTDzuMC
+	 9lR5QsSa0DGvA==
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,88 +48,49 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 19:44:07 +0100
+Message-Id: <DNC6571ZT5GE.3D620E6K1XA57@kernel.org>
+To: "Alok Kumar" <alkumar@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v6 10/34] gpu: nova-core: mm: borrow BarUser for
+ temporary BAR1 access
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
+ <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, <xinmengs@nvidia.com>
+References: <cover.1796191007.git.alkumar@nvidia.com>
+ <2f385cfe3a2188184c2a5434677258aec394ca36.1796191007.git.alkumar@nvidia.com>
+In-Reply-To: <2f385cfe3a2188184c2a5434677258aec394ca36.1796191007.git.alkumar@nvidia.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] x86/virt/tdx: tdx_quoting_enabled() omits
-  tdx_module_state.initialized check
-- [Low] x86/virt/tdx: tdx_quoting_enabled() unpacks struct
-  tdx_sys_info_quote fields
---
-
-commit e4978984b33087f0b69c4ea714b47633406601de
-Author: Peter Fang <peter.fang@intel.com>
-
-x86/virt/tdx: Add interface to check quoting capabilities
-
-This commit adds tdx_quoting_enabled() and a global metadata helper to
-expose the TDX module's quoting capabilities (maximum quote size, number
-of sessions, and number of threads) to KVM.
-
-[ ... ]
-
-> diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-> index 39f280190b73d..c958fdac3c2a6 100644
-> --- a/arch/x86/virt/vmx/tdx/tdx.c
-> +++ b/arch/x86/virt/vmx/tdx/tdx.c
-
-[ ... ]
-
-> @@ -2529,6 +2529,31 @@ void tdx_free_control_page(struct page *page)
+On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
+> @@ -85,14 +85,14 @@ pub(crate) fn map(
+>  /// Access object for a mapped BAR1 region.
+>  ///
+>  /// Borrows the [`BarUser`] managing the mapping for the lifetime of the=
+ access object.
+> -pub(crate) struct BarUserAccess<'a> {
+> -    bar_user: &'a BarUser<'a>,
+> +pub(crate) struct BarUserAccess<'access, 'gpu> {
+> +    bar_user: &'access BarUser<'gpu>,
+>      /// Cleared only after PTE invalidation and its TLB flush succeed.
+>      mapped: Option<MappedRange>,
 >  }
->  EXPORT_SYMBOL_FOR_KVM(tdx_free_control_page);
-> =20
-> +/*
-> + * Read the TDX module's quoting capabilities.
-> + */
-> +bool tdx_quoting_enabled(u32 *max_quote_size, u16 *num_sessions,
-> +			 u16 *num_threads)
-> +{
-> +	struct tdx_sys_info_quote sysinfo_quote;
-> +	int ret;
-> +
-> +	/* All usable add-on features are enabled at TDX init. */
-> +	if (!(get_tdx_usable_addon_features0() & TDX_FEATURES0_QUOTE))
-> +		return false;
-> +
-> +	ret =3D get_tdx_sys_info_quote(&sysinfo_quote);
-> +	if (ret)
-> +		return false;
 
-[Severity: Medium]
-Should tdx_quoting_enabled() check tdx_module_state.initialized before
-reading tdx_sysinfo and issuing TDH.SYS.RD?
-
-During a runtime TDX module update, tdx_module_shutdown() clears
-tdx_module_state.initialized without clearing tdx_sysinfo.  If
-tdx_module_run_update() fails in reinit_tdx_module_extensions(),
-tdx_module_state.initialized stays false while KVM stays active.
-
-When TDH.SYS.RD still succeeds in that state, tdx_quoting_enabled() falsely
-returns true even though the quoting extension is uninitialized.  When
-TDH.SYS.RD fails, read_sys_metadata_field() logs three unratelimited
-pr_err() lines via seamcall_prerr_ret() on each call.
-
-Checking !tdx_module_state.initialized at the start of tdx_quoting_enabled(=
-),
-matching tdx_get_sysinfo(), avoids both.
-
-> +	*max_quote_size =3D sysinfo_quote.max_quote_size;
-> +	*num_sessions =3D sysinfo_quote.num_sessions;
-> +	*num_threads =3D sysinfo_quote.num_threads;
-> +
-> +	return true;
-> +}
-
-[Severity: Low]
-Could tdx_quoting_enabled() take a struct tdx_sys_info_quote * directly
-instead of three separate output pointers?
-
-struct tdx_sys_info_quote is already exposed via asm/tdx_global_metadata.h
-(included by asm/tdx.h) with these exact fields.  Passing two adjacent u16 *
-pointers (num_sessions and num_threads) makes argument-order swaps compile
-without warning and forces callers to declare unused local variables.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204182022.3242=
-30-1-peter.fang@intel.com?part=3D2
+BarUser is covariant in its lifetime, so this can coerce to
+&'access BarUser<'access>. So this should just remain BarUserAccess<'a>.
