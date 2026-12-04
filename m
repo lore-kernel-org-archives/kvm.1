@@ -1,73 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796407198;
-	b=t8BYgQYKAXfb5fcGsCE5qtHIS/YgANbX8A7BOQzkFLeyawpUv11RnwwI+6oHpESDwXei
-	 x39IigpHHiWzdXTqpUSZYw7jioD4cGRb5nJThjTHuOyR3EHp2bC73aUhhXhcncVrp172f
-	 AFQxqlE6my27/unrvxTxv8bBQ6DS6CE75oVtSyN4xtYTh+AY5uLtUFizpctnwp4k1SYjs
-	 HQzkd8BFfjskjRvCR6QrTigtoPlKd3ldse6Jv+lrMHYyqHrFntRMkrmWXyDOrSFAAnx91
-	 mosZ8l06+Sv5C4v/2fHQ0OZA5nYsF7JLJPiokjjAd/ylAhYsHV8A7169ZdGnyMhMzyQ==
+	b=UmuL463jBBEqQs3GMxbONsHiz15Q84rpEEGQR0DvSwBPWPitcGdkx8OkqdM56fHDMFBx
+	 WyWGtKJciiDqevUbjiElDsmmDOsEILmRaWkhDVrjZpfCmWxQJAeSEf24tjMfTBO8kDD4E
+	 n0s9Tp8BOE0vmtqN6/UuVb+lVnrD029fUNGOknVU/5CkicS1vrlUIf8bI3BlnZBRMl3mN
+	 qUE6q0ezsCgO44FnOP0yKyxCjx6lY+0MO0caMdOebbkejByqOgZKsUvap6X9+nw1eXHtH
+	 9itkVgA03moDW8nuVjRgSOa6me5nEOGwUVgJ80t3KO+78KP4T2BMaXBhGj3I3M3m1mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796407198;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=iYMhI+0oJRnvD5s2BpLQqkD0Pw0n94CjmmS7/MsZNIc=;
-	b=KKGpNeRqqm0Rc8UyIV6iOkK4f5q2h4HmjOFMTAdlWgkFn2nKi4b3tAR9PfluWrNh4C33
-	 dvsi5JimOJtlv5hvdwPFRMAZGNrrE22tTkMy0hFBgOleVhCu+c2c8+mH+VNhqEl6jdKo/
-	 OitJfF4g47zaICClkQmHORTAnKhYt41rYxmxeH/bLyLJKEDYRg0tZm4eSkbZl0PxNxl6G
-	 9XwI6/XKfFqr6KYLZo0Q87bSaoDVFkaZ2DIMgyzO42wQ01jM3DTfCYIjfPSB0Qwu7SBbf
-	 1bQUTTAgjn+re26GmXerHIYycU5c35Wo2fIPmb0xSjUmBNGByqdoCUWJ5k+YJp6Js/g==
+	bh=SKMaMvyjE22tds+MGR+f7h/E0JerFpDIvf6u5sCk3wY=;
+	b=EmBRlMJXeuz2gksaaUZcu8WFP21SYe4KyYVIce31zxFKjz9k7iBpoqr2CqS4hgepxEjE
+	 0Xd/c34k3jrAJOpXQcDAj1o1v1CL1+CLYbsLytrPQORYdMBoA/UpSAeUf5WBfiGOpfpre
+	 NRGmBxFZ9mKFJXihKKMtCfiq0JOXJ7wKD/lHm+QybFdQVJ5bj5O4e77HNXGKTGNAE+JoO
+	 B1GTbzSq0otVITY9JhEMtDxBv72M4r1yEJ7eRgqLPMgWtwz/qOUR2RLqzeF9ah90nF2LY
+	 biz0wwMbnCtX6cxegSr238pqxJISDLGGVdUALnGLoty26n6Jsc3xZH0LYmkIAoJgCPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Yh9/Me+C";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dd8QoL8F;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B75FD606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3411606A688
 	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 17:59:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B75FD606A682
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3411606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Yh9/Me+C
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dd8QoL8F
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407197;
+	s=mimecast20190719; t=1796407198;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=iYMhI+0oJRnvD5s2BpLQqkD0Pw0n94CjmmS7/MsZNIc=;
-	b=Yh9/Me+CA2qHwLHIGcpzD1w+3+AIc/eDVVhBaHAg9xS+Zg2JdptRL3WfSx3xmJMeL3LqdM
-	vnyZA9MhwaRNG8xrWBSop2eeoNiIP9+9v6jn0+cWAEJlr3biy6I153bvXprxQX1sGp0zTu
-	SwvIfoMqVpLMxQ8c9zodFvCVAavEDEI=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+	bh=SKMaMvyjE22tds+MGR+f7h/E0JerFpDIvf6u5sCk3wY=;
+	b=dd8QoL8FIo841qM/7YQavew3tGRtdKQft9R3Rq3zISiDr2VKIDGgs8FtWyXz1okymRaGvd
+	k8sMQ7jn2+avH8BHEnPG9js7jQwLf6fvWWMGRJVjh2L7NyjcFH0UeovFp3sl3cQ4AeDSCn
+	FuINXE7ZAjIft+RNvTreR9Dn9OD7hrs=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-401-FK_L8IdIMtijxRXMgG03PQ-1; Fri,
- 4 Dec 2026 17:59:54 +0000
-X-MC-Unique: FK_L8IdIMtijxRXMgG03PQ-1
-X-Mimecast-MFC-AGG-ID: FK_L8IdIMtijxRXMgG03PQ_1796407193
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-516-eNBQ2PIxMLWtjc5IDen8pQ-1; Fri,
+ 4 Dec 2026 17:59:53 +0000
+X-MC-Unique: eNBQ2PIxMLWtjc5IDen8pQ-1
+X-Mimecast-MFC-AGG-ID: eNBQ2PIxMLWtjc5IDen8pQ_1796407191
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A689E193901B;
-	Fri,  4 Dec 2026 17:59:53 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C8E5418A9C79;
+	Fri,  4 Dec 2026 17:59:51 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 35F07BAC;
-	Fri,  4 Dec 2026 17:59:52 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 548E3BB9;
+	Fri,  4 Dec 2026 17:59:50 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
 Cc: Sean Christopherson <seanjc@google.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 10/17] KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release()
-Date: Fri,  4 Dec 2026 18:59:23 +0100
-Message-ID: <20261204175930.2154542-11-pbonzini@redhat.com>
+	stable@vger.kernel.org,
+	Sashiko Bot <sashiko-bot@kernel.org>
+Subject: [PATCH 09/17] KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event channel
+Date: Fri,  4 Dec 2026 18:59:22 +0100
+Message-ID: <20261204175930.2154542-10-pbonzini@redhat.com>
 In-Reply-To: <20261204175930.2154542-1-pbonzini@redhat.com>
 References: <20261204175930.2154542-1-pbonzini@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
@@ -84,50 +85,51 @@ X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
 From: Sean Christopherson <seanjc@google.com>
 
-Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release() now that all
-all architectures use the generic mmu_notifier, i.e. all flow through
-.release() when the VM and/or process is dying.  This will allow setting
-mn_active_invalidate_count and _leaving_ it set when all SPTEs are zapped,
-without having to worry about hypothetical scenarios where future KVM could
-invoke kvm_flush_shadow_all() prior to the VM/process dying.
+When setting a Xen event channel from a kthread, get a reference to the
+VM's mm prior to borrowing the mm, and bail with -EFAULT if the mm is dead
+or dying.  The VM's irqfds are deactivated only when the VM itself is dying,
+i.e. the worker can trigger event channel writes if the VM's process exits
+before the VM itself is destroyed.
 
-No functional change intended.
+Note, there's no need to use mmput_async(), as kvm_xen_set_evtchn() borrows
+an mm if and only if it's already running in a workqueue.
 
+Fixes: 14243b387137 ("KVM: x86/xen: Add KVM_IRQ_ROUTING_XEN_EVTCHN and event channel delivery")
 Cc: stable@vger.kernel.org
+Reported-by: Sashiko Bot <sashiko-bot@kernel.org>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261120195742.55768-3-seanjc@google.com
+Link: https://patch.msgid.link/20261120195742.55768-2-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- virt/kvm/kvm_main.c | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ arch/x86/kvm/xen.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 83e727bf6452..4f62287d4dd9 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -346,12 +346,6 @@ void kvm_flush_remote_tlbs_memslot(struct kvm *kvm,
- 	kvm_flush_remote_tlbs_range(kvm, memslot->base_gfn, memslot->npages);
+diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
+index 6aa00f746cba..0e8ca3e4681c 100644
+--- a/arch/x86/kvm/xen.c
++++ b/arch/x86/kvm/xen.c
+@@ -1984,6 +1984,9 @@ static int kvm_xen_set_evtchn(struct kvm_xen_evtchn *xe, struct kvm *kvm)
+ 		if (WARN_ON_ONCE(current->mm))
+ 			return -EINVAL;
+ 
++		if (!mmget_not_zero(kvm->mm))
++			return -EFAULT;
++
+ 		kthread_use_mm(kvm->mm);
+ 		mm_borrowed = true;
+ 	}
+@@ -2015,8 +2018,10 @@ static int kvm_xen_set_evtchn(struct kvm_xen_evtchn *xe, struct kvm *kvm)
+ 		srcu_read_unlock(&kvm->srcu, idx);
+ 	} while(!rc);
+ 
+-	if (mm_borrowed)
++	if (mm_borrowed) {
+ 		kthread_unuse_mm(kvm->mm);
++		mmput(kvm->mm);
++	}
+ 
+ 	return rc;
  }
- 
--static void kvm_flush_shadow_all(struct kvm *kvm)
--{
--	kvm_arch_flush_shadow_all(kvm);
--	kvm_arch_guest_memory_reclaimed(kvm);
--}
--
- #ifdef KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE
- static inline void *mmu_memory_cache_alloc_obj(struct kvm_mmu_memory_cache *mc,
- 					       gfp_t gfp_flags)
-@@ -889,7 +883,8 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
- 	int idx;
- 
- 	idx = srcu_read_lock(&kvm->srcu);
--	kvm_flush_shadow_all(kvm);
-+	kvm_arch_flush_shadow_all(kvm);
-+	kvm_arch_guest_memory_reclaimed(kvm);
- 	srcu_read_unlock(&kvm->srcu, idx);
- }
- 
 -- 
 2.56.1
 
