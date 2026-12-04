@@ -1,110 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380364;
-	b=Jw9DENTgzhUHamLPhtoaQw7idn7kukQ/l/QBJKGNU15UpEqVtzmGxNNLY4GekfnFxW/v
-	 tOk1DWTZ3Bs5/zvPdPJXGoUxdmENOU/8ypKuYSHUfcz28qN49jTcOL0pw4c5kcX2KmQ4P
-	 a3Uovu9drqPZzvP/ukJ9b+/XF1ydURTNNixFfy3UM8VN4TkUjiiRCsLTJfx0vSG0JhpNI
-	 7Y2slG5E/3v0pbaJ5kPir5+9Gl60kMyl1NZ/WPV2yLPpTV2xQr7GCg59Wum33SlxFyX9o
-	 5n81yyqNE7rvj2zo0cAOAVw2VhGIvE+67i/uGbn/qzX24al6jQQOcNQmRG5KuxHkLZQ==
+	t=1796380625;
+	b=pTtN4nqqzayUzHRWff65mVTg1HY9Mc7O6OCQ7LptvpML+TVYuZmFVF4KXw2jJbn4/Lwc
+	 FR5Hv7gnhsf7gpCQa6KvNghW/+X23ZT/k5E/bqUItDo8EODXNlszdoqSw1jh4rO37tFxt
+	 jHoDzDCbQtgpJXhNifjJMVNSGL151bgXcu4pbUPsiEEAsCAb9DwGjDYoW6rhuMFSP2Wge
+	 vcIMN8cPCqSJVK5oUsm7j5a8pEnJmQb+eh2U5mQ+5eASMgKPz/BaYQVk+DsfOki+lNJOl
+	 cSA+udxCh8gw47JYc/izWPVApDMRieqbVqeVDXXrF8uMI8utnDeRLa1dqwp8fEveCrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380364;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=UwAFvs99O8iz3W0CS6HOfcFLoG794hw/nAu91DOWv/8=;
-	b=o0z4xl+xc8WKrXbBgvdWKKtcAgdxljBrwCHWBZqkBDpjGZDeWpRYaiKsc2NkddOATrA2
-	 +jycD4p5NT6Ulo6d6fVN8GutqeugMYpNiKnCNXsjdYQ6rluFrvKYE+vx2Q/lYwl6RrFbc
-	 A9xZH0pdCXfChnBkQ4qrlpwveD27gXD7DAZCMN/yLffvEhdTqWvCp4E9Lb7nyiLx+LFTc
-	 yR2+29HLxA8aGPiGRIzEO6OvG9VvGcT4e2rlDxCA/Nwl+zFmODKpDlFgkv96XPtVddmam
-	 3uk819X8S3gUfNrQe6DtDW4MFbWU2NMBzOXO+FVvUxgkN2GkARyJHGEnDj4ArIvwoXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380625;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=i/5wZNMzuPxe85xTnon0P2+KZ+5Mia0rw55oHrRE8Qg=;
+	b=ZS6N4+m+eeGA7fPxkbeLRcTZdxvu99Jxq8ogHVnXAwZ2mqguAmtJ23rA0YJ+zRO76IeI
+	 hly2xy/PdYORmkJyV6apLeS6oekbTJCuEZix2uJ4GViWIW6X4/1Kq0zX9TA4VqpcuEQHx
+	 +t4bZZ9NSb9eUIRZd8AGJG5i/JQZiN+HEAVANxrBHUIm8h9CEpqVCFHUlyLuUUErXh2cD
+	 1titqNWs1ly3QvujoyS52p7EOpSlESNVwrEeLX+kzxXJx/cprc7w6k7ZA8LoglbGjE2lo
+	 +n51Xim5ce4TIrXWIJkzwNYPJdaYiZWmARHmqXKxXBOvxXuhjF6EbcNqRjKGQSa4Nqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZAyKBkJO;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="YAqBp0w/";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=K6zRj1XZ;
+	arc=none smtp.remote-ip=113.46.200.224
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A15606A333
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 10:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A15606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C823606A685;
+	Fri,  4 Dec 2026 10:37:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C823606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZAyKBkJO;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=YAqBp0w/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796380364;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UwAFvs99O8iz3W0CS6HOfcFLoG794hw/nAu91DOWv/8=;
-	b=ZAyKBkJOGQeAWVJ0n32CIKXPEEIBBpiv0ZocOJ28kE+PLj8ysXO+ZAOIDhHb/xrfvBS5UQ
-	yvcrd0a+dL4OMX5SaSrY5+u6C17ymIyjnOdCLT98D92I1/Blp3Neb8YGGoBUQcSIp3ZUDe
-	ICR7k1JINBb3txyG6wIjRpOLSGOIVgE=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-627-tM3yHAIxPmyNTT-MuRVQzQ-1; Fri, 4 Dec 2026 10:32:41 +0000
-X-MC-Unique: tM3yHAIxPmyNTT-MuRVQzQ-1
-X-Mimecast-MFC-AGG-ID: tM3yHAIxPmyNTT-MuRVQzQ_1796380360
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb6bbc025aso7139995e9.3
-        for <kvm@vger.kernel.org>; Fri, 04 Dec 2026 02:32:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796380360; x=1796985160; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UwAFvs99O8iz3W0CS6HOfcFLoG794hw/nAu91DOWv/8=;
-        b=YAqBp0w/WDNAAD5JhgTdfTQd47q0Zs2u8skIeyVdOBvXtlC+atqR5LQA3oSra+3vWO
-         C8T7ctXlkh3+1QIf4MO6ONvZgOe34jTGVxbdRKBXD+s/o4wRGHkmdFPuf/OH3HGYtcvO
-         Ahb36ufjgCrkMFGM0VFezHSCRTDqFw80T17vVKgbE4RmdPREWR4Uo6piG6TYKDy7GrHt
-         PuES+fuUk+NdszzZYJaqvU88tDoQQ1OuEl1zUxeuwuFa9nk0CFHJ5nlReZ7PRLws9MSR
-         bsyM1gs4g7ADhW52IN2/rO9dlzxBgNEvNEbirRYwk2O+IYTTM/ARDL7YGwJUFVQbIlJp
-         cXeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380360; x=1796985160;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=UwAFvs99O8iz3W0CS6HOfcFLoG794hw/nAu91DOWv/8=;
-        b=s5a1KikO+njaQUlZQaCfTcWoG8YB1Q+649ytlwc2aDWb2UYtYyhzlCg9367KOcGQIm
-         2x/J6cUaVdPcfoKSgNHyFKjw8LKEr21GwWYGZRnD84nkMdfEdnZrtQSl6BG6ASHDrAz4
-         Fg4tTijTptBeWhEkKlng8ouXQSAkjamrfF1WUPEsFOp7T3qx8oh5r/W2GaPydLH9/TqK
-         3TEZR1lBhKhNBfWtBbR5wrtwVqPUrHjWMwAD97BxXvyI480AtWVxPZl8rfxlWV/6hV5R
-         UmRASvdvmbGOJn2NNMX+Bl2S4egUz0GVQ2X3JPrT2DSwM8UO9ucejK0wSrgonjXnBR42
-         F0uQ==
-X-Gm-Message-State: APuU4Z8yF820+tuExlVqjZbvV4YMnqzpNgfHoxYesrCCmSI5Ox/nEW1I
-	U9bEHeCR4AR1rqBBs2/SpEMadfT97Qv2o4KFE7WQgiwHRCroE8mYbjKfySIkqMzvyyE/zvGi3q3
-	Ozbg97LV4TUtVnv0GJta4gkBa1F0ad9w5k7yKguZnJbFxBCX0FXelyVklFYjzlA==
-X-Gm-Gg: AZFdTZeL/E1x5KzTlkvV8ptgne15RAjofOCD15qcLQ8qYxQ/iBELEt4gCXR7/5yysBn
-	edqlHALdYVUUhkhEDr8BahXleB/EOtJOYpMlr7LqJ5a5/oMSXnA3VuKT6a9HPOv55YKDQYSi81C
-	tFi1mUjwPJARCaO2dr8d4eTNHZw+HmYt6HzSJqCsKx/dG3/Z7xOowvuCV+sGbJhxvxHMnLJRJah
-	9pi613IQLBETi3q+qG56EHn7a6cr6U/+k6xUg/LKs+hhgh7SkX632N2sULPmBBWZzxJEXBusHK0
-	sl9DHA0+uBpOJ6tMWAxOyvx9HkeHfSdtQRJbAFM6zC/rW062Z3axgcKK9pBMNxy8Eh5ASgktkpO
-	tIQ0hXqj4Fc+1TnDspAxFOxV3dzoSTaIoyZAx9ahs1Q==
-X-Received: by 2002:a05:600d:12:b0:4a1:f720:74cd with SMTP id 5b1f17b1804b1-4bbeb8dd849mr22138045e9.24.1796380359828;
-        Fri, 04 Dec 2026 02:32:39 -0800 (PST)
-X-Received: by 2002:a05:600d:12:b0:4a1:f720:74cd with SMTP id 5b1f17b1804b1-4bbeb8dd849mr22137555e9.24.1796380359256;
-        Fri, 04 Dec 2026 02:32:39 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea298de4sm34975165e9.1.2026.12.04.02.32.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:32:38 -0800 (PST)
-Date: Fri, 4 Dec 2026 05:32:36 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvm@vger.kernel.org
-Subject: Re: [PATCH v6] vfio/pci: expose ACPI _ROM through a device region
-Message-ID: <20261204053151-mutt-send-email-mst@kernel.org>
-References: <fc3a67c19998f3fbfcfa3511a87a56f07697c9a1.1796376699.git.mst@redhat.com>
- <sashiko-outbox-249587@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=K6zRj1XZ
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=i/5wZNMzuPxe85xTnon0P2+KZ+5Mia0rw55oHrRE8Qg=;
+	b=K6zRj1XZHQ7ejtIMPco6MTGfRG8pmcrBjcshyXZTs8YGbzYWRljB0wkHtoj3Kp2VVIs74rqZ0
+	3TaPwRiCSr81z4L0sV1VG+6sW4ZVACu+qQtT6Q1xOMyh60NZrhMk+uc2Z9X5ezcumJKx526k2+U
+	z7JfXoC+5VUH4sNfPLpNn9w=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jgnwQ6Nnqz1cyPW;
+	Fri,  4 Dec 2026 18:36:22 +0800 (CST)
+Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
+	by mail.maildlp.com (Postfix) with ESMTPS id A20F140563;
+	Fri,  4 Dec 2026 18:36:52 +0800 (CST)
+Received: from [10.67.120.103] (10.67.120.103) by
+ kwepemr100010.china.huawei.com (7.202.195.125) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Fri, 4 Dec 2026 18:36:51 +0800
+Message-ID: <0777b67f-d58d-4d23-9fd8-18785cab7c8b@huawei.com>
+Date: Fri, 4 Dec 2026 18:36:51 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -114,118 +62,403 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-249587@kernel.org>
-
-On Fri, Dec 04, 2026 at 10:19:57AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] vfio/pci: use of undeclared args in vfio_pci_acpi_rom_rw()
->   breaks build
-> - [Low] vfio/pci: unbounded pos in vfio_pci_acpi_rom_rw() wraps on
->   32-bit ACPI _ROM
-> --
-> 
-> commit 89f4506412531a6bddab13afe01a5db3c586ee11
-> Author: Michael S. Tsirkin <mst@redhat.com>
-> 
-> vfio/pci: expose ACPI _ROM through a device region
-> 
-> This commit exposes a PCI device's ACPI _ROM method through a new
-> read-only VFIO device region (VFIO_REGION_TYPE_ACPI /
-> VFIO_REGION_SUBTYPE_ACPI_ROM) so userspace can read the option ROM
-> contents.
-> 
-> > diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
-> > index df88480876815..f9c225b0bc72e 100644
-> > --- a/drivers/vfio/pci/vfio_pci_rdwr.c
-> > +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-> 
-> [ ... ]
-> 
-> > @@ -198,6 +201,85 @@ ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
-> >  }
-> >  EXPORT_SYMBOL_GPL(vfio_pci_core_do_io_rw);
-> >  
-> > +#ifdef CONFIG_ACPI
-> > +static ssize_t vfio_pci_acpi_rom_rw(struct vfio_pci_core_device *vdev,
-> > +				    char __user *buf, size_t count,
-> > +				    loff_t *ppos, bool iswrite)
-> > +{
-> > +	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
-> > +	struct vfio_pci_region *region = &vdev->region[index - VFIO_PCI_NUM_REGIONS];
-> > +	u64 pos = *ppos & VFIO_PCI_OFFSET_MASK;
-> > +	struct acpi_object_list params = { ARRAY_SIZE(args), args };
-> > +	struct acpi_buffer result = { ACPI_ALLOCATE_BUFFER, NULL };
-> > +	union acpi_object *obj;
-> > +	size_t available;
-> > +	/*
-> > +	 * ACPI limits requests to 4K, and some FW seems to only handle
-> > +	 * full 4K aligned blocks. See
-> > +	 * ad4a36263535 ("drm/nouveau/bios: split out shadow methods").
-> > +	 * and
-> > +	 * d1626a965141 ("drm/nouveau/bios: fetch full 4KiB block to determine ACPI ROM image size").
-> > +	 */
-> > +	size_t skip = pos % SZ_4K;
-> > +	union acpi_object args[] = {
-> > +		{ .integer = { .type = ACPI_TYPE_INTEGER, .value = pos - skip } },
-> > +		{ .integer = { .type = ACPI_TYPE_INTEGER, .value = SZ_4K } },
-> > +	};
-> 
-> [Severity: High]
-> Does this compile with CONFIG_ACPI enabled?  params references args and
-> ARRAY_SIZE(args) before args[] is declared.  Moving params after args[]
-> would fix the build failure.
-
-Ugh. Should teach me not to try hand editing the patch right before
-sending( 
-Pls ignore will retest and resend.
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 11/15] KVM: arm64: Reserve dirty ring space for the
+ HDBSS buffer
+To: Leonardo Bras <leo.bras@arm.com>
+CC: <maz@kernel.org>, <oupton@kernel.org>, <catalin.marinas@arm.com>,
+	<will@kernel.org>, <corbet@lwn.net>, <pbonzini@redhat.com>,
+	<yuzenghui@huawei.com>, <wangzhou1@hisilicon.com>, <yangjinqian1@huawei.com>,
+	<caijian11@h-partners.com>, <liuyonglong@huawei.com>,
+	<tangchengchang@huawei.com>, <yezhenyu2@huawei.com>, <yubihong@huawei.com>,
+	<linuxarm@huawei.com>, <joey.gouly@arm.com>, <kvmarm@lists.linux.dev>,
+	<kvm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <seiden@linux.ibm.com>,
+	<suzuki.poulose@arm.com>, <fuad.tabba@linux.dev>, <mark.rutland@arm.com>,
+	<seanjc@google.com>, <rdunlap@infradead.org>, <linux-doc@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <skhan@linuxfoundation.org>
+References: <auikG0clmr19sAjh@LeoBrasDK>
+ <afcbf19b-bd13-4afc-ab56-8bc50c793e50@huawei.com>
+ <au30DqzWIFny1tpr@LeoBrasDK>
+ <d81243e3-d790-4ee8-9b28-36d35591ee77@huawei.com>
+ <avIOZTvQF-1sxs2p@LeoBrasDK>
+ <90775cb3-84ab-4690-a252-1ac41488118f@huawei.com>
+ <avMSw3LLDIFT3kSR@LeoBrasDK>
+ <fee835a5-a027-4b68-b933-6f8e81987bce@huawei.com>
+ <avXak02I6i0tLLN9@LeoBrasDK>
+ <a6e3857c-54fa-4aaa-8d0f-b00380c8ae4d@huawei.com>
+ <axGOdB0ZfoJEZsvD@LeoBrasDK>
+From: Tian Zheng <zhengtian10@huawei.com>
+In-Reply-To: <axGOdB0ZfoJEZsvD@LeoBrasDK>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemr100010.china.huawei.com (7.202.195.125)
 
 
-> > +
-> > +	if (iswrite)
-> > +		return -EINVAL;
-> > +
-> > +	if (!count)
-> > +		return 0;
-> > +
-> > +	if (ACPI_FAILURE(acpi_evaluate_object_typed(region->data, NULL, &params,
-> > +						    &result, ACPI_TYPE_BUFFER)))
-> > +		return -EIO;
-> > +
-> > +	obj = result.pointer;
-> > +	available = min_t(size_t, obj->buffer.length, SZ_4K);
-> > +	if (skip >= available) {
-> > +		kfree(obj);
-> > +		return 0;
-> > +	}
-> > +
-> > +	count = min(count, available - skip);
-> > +	count -= copy_to_user(buf, obj->buffer.pointer + skip, count);
-> > +	kfree(obj);
-> > +	if (!count)
-> > +		return -EFAULT;
-> > +
-> > +	*ppos += count;
-> > +	return count;
-> > +}
+
+On 12/3/2026 11:44 PM, Leonardo Bras wrote:
+> On Thu, Dec 03, 2026 at 04:35:12PM +0800, Tian Zheng wrote:
+>>
+>>
+>> On 11/12/2026 11:26 PM, Leonardo Bras wrote:
+>>> On Thu, Nov 12, 2026 at 09:15:02PM +0800, Tian Zheng wrote:
+>>>>
+>>>>
+>>>> On 11/10/2026 8:49 PM, Leonardo Bras wrote:
+>>>>> On Tue, Nov 10, 2026 at 04:54:30PM +0800, Tian Zheng wrote:
+>>>>>>
+>>>>>>
+>>>>>> On 11/10/2026 2:18 AM, Leonardo Bras wrote:
+>>>>>>> On Mon, Nov 09, 2026 at 12:00:52PM +0800, Tian Zheng wrote:
+>>>>>>>>
+>>>>>>>>
+>>>>>>>> On 11/6/2026 11:36 PM, Leonardo Bras wrote:
+>>>>>>>>> On Fri, Nov 06, 2026 at 06:36:04PM +0800, Tian Zheng wrote:
+>>>>>>>>>>
+>>>>>>>>>>
+>>>>>>>>>> On 11/2/2026 10:54 PM, Leonardo Bras wrote:
+>>>>>>>>>>> On Tue, Sep 29, 2026 at 06:36:51PM +0800, Tian Zheng wrote:
+>>>>>>>>>>>> The dirty ring reserves room for CPU-side dirty buffers via
+>>>>>>>>>>>> kvm_cpu_dirty_log_size(). Report the HDBSS buffer entry count
+>>>>>>>>>>>> through it, so a full buffer flush always fits in the ring.
+>>>>>>>>>>>>
+>>>>>>>>>>>> Pin the HDBSS buffer size to PAGE_SIZE when dirty-ring is enabled,
+>>>>>>>>>>>> via kvm_arch_dirty_ring_size_updated(): a larger buffer only
+>>>>>>>>>>>> shrinks the soft_limit and forces more frequent userspace drains.
+>>>>>>>>>>>>
+>>>>>>>>>>>> Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
+>>>>>>>>>>>> ---
+>>>>>>>>>>>>        arch/arm64/kvm/arm.c | 8 ++++++++
+>>>>>>>>>>>>        arch/arm64/kvm/mmu.c | 8 ++++++++
+>>>>>>>>>>>>        2 files changed, 16 insertions(+)
+>>>>>>>>>>>>
+>>>>>>>>>>>> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+>>>>>>>>>>>> index 9d7bdece149a..5a7046acb62e 100644
+>>>>>>>>>>>> --- a/arch/arm64/kvm/arm.c
+>>>>>>>>>>>> +++ b/arch/arm64/kvm/arm.c
+>>>>>>>>>>>> @@ -215,6 +215,14 @@ static int kvm_arm_default_max_vcpus(void)
+>>>>>>>>>>>>        	return vgic_present ? kvm_vgic_get_max_vcpus() : KVM_MAX_VCPUS;
+>>>>>>>>>>>>        }
+>>>>>>>>>>>>
+>>>>>>>>>>>> +void kvm_arch_dirty_ring_size_updated(struct kvm *kvm)
+>>>>>>>>>>>> +{
+>>>>>>>>>>>> +	if (!system_supports_hdbss())
+>>>>>>>>>>>> +		return;
+>>>>>>>>>>>> +
+>>>>>>>>>>>> +	kvm->arch.hdbss_buffer_size = KVM_ARM_HDBSS_DEFAULT_SIZE;
+>>>>>>>>>>>> +}
+>>>>>>>>>>>> +
+>>>>>>>>>>>
+>>>>>>>>>>> On the same subject as a previous patch:
+>>>>>>>>>>> I don't think this is the best approach, on top of adding a new weak
+>>>>>>>>>>> function to take care.
+>>>>>>>>>>>
+>>>>>>>>>>> Maybe during the dirty-ring allocation, on vcpu creation, we could take
+>>>>>>>>>>> into account the requested dirty-ring size, and just allocate the HDBSS
+>>>>>>>>>>> buffer taking that into account. That would make it simpler, don't you
+>>>>>>>>>>> agree?
+>>>>>>>>>>>
+>>>>>>>>>>> Thanks!
+>>>>>>>>>>> Leo
+>>>>>>>>>>
+>>>>>>>>>> Hi Leo,
+>>>>>>>>>>
+>>>>>>>>>> The "set once" guard we're discussing comes from the patch that adds the
+>>>>>>>>>> ioctl, and it isn't really needed. We discussed this earlier [1]: we can
+>>>>>>>>>> just initialize hdbss_buffer_size to PAGE_SIZE at VM creation and let
+>>>>>>>>>> the ring reservation use it directly. **That also means
+>>>>>>>>>> kvm_arch_dirty_ring_size_updated() can be removed.** Thanks for your
+>>>>>>>>>> suggestion.
+>>>>>>>>>
+>>>>>>>>> :)
+>>>>>>>>>
+>>>>>>>>>>
+>>>>>>>>>> As for why PAGE_SIZE is the right value in ring mode: the HDBSS buffer
+>>>>>>>>>> is flushed on every VM exit, so a larger buffer doesn't reduce the flush
+>>>>>>>>>> frequency. It only inflates the ring reservation (64 + size/
+>>>>>>>>>> sizeof(u64)), which shrinks the soft_limit and forces more frequent
+>>>>>>>>>> exits to userspace for the ring to be drained. Draining the dirty ring
+>>>>>>>>>> from QEMU is more expensive than draining the HDBSS buffer from the
+>>>>>>>>>> kernel, so the smallest buffer gives the best performance. In this mode,
+>>>>>>>>>> a larger buffer provides no benefit to users.
+>>>>>>>>>
+>>>>>>>>> Humm, if properly dimensioned larger buffers would be benefitial for
+>>>>>>>>> memory-intensive workloads, unless they are guest_exiting for other
+>>>>>>>>> reasons in the meantime.
+>>>>>>>>>
+>>>>>>>>
+>>>>>>>> Agreed, and the workload I tested is on the "unless" side. The guest
+>>>>>>>> exits constantly for other reasons, so the larger buffer never got a
+>>>>>>>> chance to pay off, and only cost ring capacity.
+>>>>>>>>
+>>>>>>>>>>
+>>>>>>>>>> In my tests, I also saw performance degrade when more space is reserved.
+>>>>>>>>>>
+>>>>>>>>>
+>>>>>>>>> Humm, what kind of workloads did you test?
+>>>>>>>>> Did you have the chance to monitor what were the reasons for VM exiting?
+>>>>>>>>>
+>>>>>>>>
+>>>>>>>> For the workload question, it's a Redis server in the guest under redis-
+>>>>>>>> benchmark (SET-only, 2KB values, 1M keys, 100M requests). The traffic is
+>>>>>>>> network-driven, so the guest exits constantly to service requests. The
+>>>>>>>> HDBSS buffer only accumulates entries between two exits and is flushed
+>>>>>>>> on every exit, so it rarely fills regardless of size. A larger buffer
+>>>>>>>> only inflated the ring reservation, which shrinks the soft_limit and
+>>>>>>>> makes the ring-full exit and userspace drain fire more often.
+>>>>>>>>
+>>>>>>>>> I am not saying this is mandatory for the HDBSS implementation, but the
+>>>>>>>>> whole idea of letting the user choose their own HDBSS buffer size is
+>>>>>>>>> because different workloads may benefit from different buffer sizes: if a
+>>>>>>>>> VM writes a lot to new memory, and exits very little for other reasons,
+>>>>>>>>> then a larger buffer will cause the VM to guest_exit much less often.
+>>>>>>>>>
+>>>>>>>>> Does that make sense?
+>>>>>>>>>
+>>>>>>>>> Thanks!
+>>>>>>>>> Leo
+>>>>>>>>
+>>>>>>>> It does make sense. That's exactly the workload where a larger buffer
+>>>>>>>> pays off, and the next version no longer gets in its way. The two ioctls
+>>>>>>>> are no longer mutually exclusive.
+>>>>>>>>
+>>>>>>>> The only coupling left is the reservation. hdbss_buffer_size starts at
+>>>>>>>> SZ_4K at VM creation, so a ring enabled right away reserves for the
+>>>>>>>> default buffer (64 + 512 entries), and the minimum ring size accepted is
+>>>>>>>> unchanged from v5. KVM_CAP_ARM_HDBSS_BUFFER_SIZE is the gate. When the
+>>>>>>>> ring is already enabled, a size is accepted only if its reservation
+>>>>>>>> still fits in the ring, otherwise -EINVAL. In the other order, ring-
+>>>>>>>> enable validation rejects a ring too small for the configured size.
+>>>>>>>
+>>>>>>> I don't think this is needed. If using dirtyring, we don't need to allow
+>>>>>>> user to set hdbss size: HDBSS size should be sized according to the
+>>>>>>> dirty-ring dimensions, that are set by userspace before the first vcpu is
+>>>>>>> created.
+>>>>>>>
+>>>>>>>
+>>>>>>>> So SZ_4K is just the conservative default for guests that exit often.
+>>>>>>>> Anything larger, within what the ring can reserve, is up to the user.
+>>>>>>>>
+>>>>>>>> Does this work for you?
+>>>>>>>
+>>>>>>> I still think we should do PAGE_SIZE for dirty-bitmap. Dirty ring should do
+>>>>>>> based on the dirty-ring size, and maybe review the use of reserved
+>>>>>>> entries, or it's accounting.
+>>>>>>>
+>>>>>>> What do you think?
+>>>>>>>
+>>>>>>> Thanks!
+>>>>>>> Leo
+>>>>>>
+>>>>>> Hi Leo,
+>>>>>>
+>>>>>> Thanks for your review. It does make sense!
+>>>>>>
+>>>>>> I agree that dirty-bitmap mode will keep PAGE_SIZE as the default, and
+>>>>>> in that mode the ioctl stays available for a larger buffer.
+>>>>>>
+>>>>>> In ring mode we will drop the ioctl, the two remain mutually exclusive,
+>>>>>> and the buffer will be derived from the ring size userspace configured
+>>>>>> before the first vCPU is created:
+>>>>>>
+>>>>>> ```
+>>>>>> hdbss_buffer = clamp_t(unsigned long,
+>>>>>>                           rounddown_pow_of_two(ring_size / 16),
+>>>>>>                           SZ_4K, KVM_ARM_HDBSS_MAX_SIZE);
+>>>>>> ```
+>>>>>>
+>>>>>
+>>>>> Are you allocating 1/16th of the ring size in bytes as an hdbss buffer?
+>>>>> That's confusing. I recommend we rather have something like:
+>>>>>
+>>>>> ring_entries = ring_size / sizeof(struct kvm_dirty_gfn);
+>>>>> hdbss_entries = ring_entries / 2; // Or any number we decide to use here.
+>>>>> hdbss_buf_size = hdbss_entries * sizeof(hdbss_buf_entry);
+>>>>>
+>>>>> Then we do
+>>>>> hdbss_buf_size = clamp_t(unsigned long,
+>>>>>                             rounddown_pow_of_two(hdbss_buf_size),
+>>>>>                             SZ_4K, KVM_ARM_HDBSS_MAX_SIZE);
+>>>>>
+>>>>> So it's clear what is what here.
+>>>>> Just dividing by 16 above can be confusing to whoever is reading the code.
+>>>>>
+>>>>>
+>>>>>> A buffer entry is 8 bytes and a ring entry is 16 bytes, so:
+>>>>>>
+>>>>>> ```
+>>>>>> buffer entries = buffer_size / 8
+>>>>>> ring entries   = ring_size / 16
+>>>>>> ```
+>>>>>
+>>>>> Remember to use the sizeof instead of fixed numbers.
+>>>>>
+>>>>>>
+>>>>>> This means ring_size / 16 reserves at most one eighth of the ring
+>>>>>> entries for the HDBSS buffer. That keeps the usable ring above 85% while
+>>>>>> the buffer still grows with the configured ring size, and the result is
+>>>>>> independent of the kernel page size, with SZ_4K as the only minimum.
+>>>>>
+>>>>> Yeah, remember that if you are dealing with the ringbuffer like this, an
+>>>>> user can request a 4k ringbuffer and we just won't be able to use hdbss, as
+>>>>> it means 4k/16 entries, and hdbss has the minimum of 4k/8.
+>>>>>
+>>>>> As I mentioned, maybe this approach of reserved entries is not the right
+>>>>> way of dealing with it in arm64.
+>>>>>
+>>>>>>
+>>>>>> One eighth is the ratio that looks reasonable to me so far. What do you
+>>>>>> think?
+>>>>>>
+>>>>>
+>>>>> I see no reason why it could not be higher than that. It all depends on how
+>>>>> you want to deal with the full buffer in the future patchset. If hdbss
+>>>>> buffer is full, it has to exit and drain to the dirtyring. The guarantee
+>>>>> you seek with reserved entries is that all hdbss entries fit in the
+>>>>> dirty-ring.
+>>>>>
+>>>>> As long as the user is required to drain entries until the dirty-ring is
+>>>>> not 'full' anymore, we could easily work with dirty-ring having twice as
+>>>>> many entries as the hdbss buffer.
+>>>>>
+>>>>> How does it sound?
+>>>>>
+>>>>> Thanks!
+>>>>> Leo
+>>>>
+>>>> Hi Leo,
+>>>>
+>>>> Thanks for the suggestion.
+>>>>
+>>>> For the next version I'll still go with the reservation scheme. It's the
+>>>> safest approach I can think of. The guarantee I want is that a full
+>>>> buffer flush always fits in the ring by construction, without depending
+>>>> on how quickly userspace drains it.
+>>>
+>>> Of course, it should never depend on how quickly userspace drains the ring.
+>>> My point is that reserved entries is not the only option that satisfies
+>>> that.
+>>>
+>>
+>> Hi Leo,
+>>
+>> You're right, the reservation isn't the only one. The other approach is
+>> option 3 below, which I've also implemented and tested, but it has a
+>> side effect that I'll explain.
+>>
+>>>>
+>>>> I'll also switch to sizeof(struct kvm_dirty_gfn) and
+>>>> sizeof(hdbss_buf_entry) instead of the hardcoded 16 and 8, and size the
+>>>> HDBSS buffer at half the ring entries as you suggested.
+>>>>
+>>>> On the 4K ring case: HDBSS can't fit there. One option is to just not
+>>>> enable HDBSS in that scenario, but I'll start with returning -EINVAL for
+>>>> now. I'm happy to switch to the other option if you think that's better.
+>>>>
+>>>
+>>> Return -EINVAL meaning what? userspace can't set the dirty-ring to 4k? that
+>>> could break a lot of users.
+>>>
+>>
+>> Yes, that's what it means.
+>>
+>>> Disabling HDBSS for that range could be the solution, but then we
+>>> would have HDBSS being used for dirty-rings above some size, which could be
+>>> kind of odd in the code, and possibly lead to trouble in the future.
+>>>
+>>> That's one of the reasons I mentioned reserved entries may not be the best
+>>> solution for us.
+>>>
+>>> Thanks!
+>>> Leo
+>>
+>> I've adapted all three dirty ring options:
+>>
+>> 1. Keep the reservation, and reject 4KB and 8KB ring sizes on any page
+>> size.
+>>
+>> 2. Keep the reservation, accept those sizes but leave HDBSS disabled for
+>> them, so those users simply don't get HDBSS.
+>>
+>> 3. Fully decouple the ring size from the HDBSS buffer size, so userspace
+>> can configure any buffer size. The problem here is that disabling
+>> logging triggers KVM_RESET_DIRTY_RINGS, and with the two decoupled
+>> there's no way to guarantee the last HDBSS flush has completed.
+>> Userspace would have to loop on the ioctl until the buffer is fully
+>> drained.
+>>
+>> I think option 3 is the least acceptable of the three. For the next
+>> version I'd keep option 1: rejecting those two small ring sizes seems
+>> like a minor restriction compared to the alternatives.
+>>
 > 
-> [Severity: Low]
-> Should pos be bounded before passing it to ACPI _ROM?  Because
-> VFIO_PCI_OFFSET_MASK allows 40-bit offsets up to 1 TiB, a read at an
-> offset >= 4 GiB passes a value above U32_MAX as Arg0.
 > 
-> ACPICA truncates values above U32_MAX to 32 bits on 32-bit DSDT tables
-> in acpi_ex_truncate_for32bit_table(), and casts buffer field offsets to
-> u32 in acpi_ds_init_buffer_field().  An out-of-range read can therefore
-> wrap modulo 4 GiB and alias offset 0 instead of returning 0 or -EINVAL.
+> Hi Tian,
 > 
-> In addition, adding count to *ppos in the final 4 KiB of the 40-bit
-> offset range can carry into VFIO_PCI_OFFSET_SHIFT, though this is
-> currently harmless because ACPI _ROM is registered last.  Rejecting
-> offsets above U32_MAX (or capping below 4 GiB) avoids both issues.
+> I would say 1 is not accetpable also.
+> Imagine you manage your VMs, and your setup uses dirty-ring with 4k for
+> migrating your guests, as that makes sense for you. Now you update your
+> kernel and that same configuration that just worked now returns error.
+> I.e. this breaks a legit use case.
 > 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/fc3a67c19998f3fbfcfa3511a87a56f07697c9a1.1796376699.git.mst@redhat.com?part=1
+> 2 is kind of weird, because you have the feature working for just a range
+> of ring sizes, so performance should be wildly different between those.
+> It's not a bad solution, but could be weird for people debugging it.
+> 
+> About 3, what you mean by disabling logging?
+> IIRC when user disables logging, they don't care about tracking anymore, so
+> we could just discard everything from both buffers.
+> 
+> I think you mean when user pauses the VM and ask for the remaining dirty
+> pages, it that it? (like in the end of a VM live migration)
+> If that's the case, I think I see your point, as the dirty-ring could be
+> full, while there are still entries in the HDBSS buffer, and there would be
+> no way of signaling that with the current API, as any current userspace
+> VMM does not expect a second buffer to exist.
+> 
+> And therefore 3 does not work properly.
+> 
+> That's an 4th approach:
+> 
+> One thing we can do is set a offset in HDBSSPROD_EL2 on start, so we can
+> have a smaller size of HDBSS: we still use the 4k area in HDBSS, but just
+> a fraction of it is touched by HDBSS:
+> 
+> Let's say the ring buffer is 4k, it means 256 entries:
+> - Allocate 4k area (page or fraction of page),
+> - Configure HDBSSBR_EL2.SZ to 0 (SZ_4K) - (Would be 512 entries)
+> - Configure HDBSSPROD_EL2.index to 256.
+> - Enter guest
+> 
+> Guest starts dirtying. When it dirties the page number 256, index will be
+> 512, and guest will fault, and exit. That's when we transfer entries from
+> HDBSS buffer to the dirty ring.
+> 
+> Every time we flush all entries to the dirty-ring, we reset the
+> HDBSSPROD_EL2 index, right? Usually it's to zero, but at this moment we can
+> reset it to X again, and it will always be full with 512-X entries.
+> (X=256 in our example)
+> 
+> (We could even set X so 256-X fits tightly the current space available in
+> the dirty-ring, for instance).
+> 
+> That approach would take care of the issue when stopping the VM for a final
+> sweep, using the reserved entries approach.
+> 
+> Thoughts?
+> 
+> Thanks!
+> Leo
+
+Hi Leo,
+
+Thank you for this! Great idea. I'll take it for v6, and I've added a
+Suggested-by: for you in the commit message. This also gives us a way to
+handle the 4K/8K ring case without disabling HDBSS, which is better than
+what I proposed earlier.
+
+Thanks for all the time you spent on this.
+
+Thanks!
+Tian
