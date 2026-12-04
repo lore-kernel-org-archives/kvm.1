@@ -1,45 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409858;
-	b=mteDJR77H74bkheeDoNNM6uNdOiSRKZWmuZQLxB5my/hhvoc13+cGbWmy/j2f4uNxcXv
-	 f/XnevD2c7dO+lZkb4ffwNnuij7Y1PBAV1OMs9f1vS+NcQ6SMLiefZJzgHQsQenfbZW5H
-	 BbFIIWGjfuxPgZHXjUxCI1/TQ5MRRhzgWPcpuMwvfe5CgDdykY01e9Q2IXlkWBvXFXSae
-	 w0ao2JNKBG2pdes6XpVttwzrEyAo6VRoLS5v+JkIkWgdmV7DJcXByZ+2PaybSXNtpqm7R
-	 3d3MqMra71LwsA9ver/ItzJPtOjE3vApcbVJ7VsCgs/jwAqOR+TZNRXVMhuqnWz8JRQ==
+	t=1796409898;
+	b=RMJ1N4qHBxwCEwhhC3oqKKN9PXLMf/ZZswmcJ1U8Xy8XWFjpCrfAPjLTkiKJD1r9AyX9
+	 oHMoSeRyC1lUcC6nCccu5zAvR16kvy6KVAa9Zvaeudm2COhJw7jqVg/tXCTIhPdQZbM/Y
+	 8ZVzkInSX1q+Kom6iV5zpV2QJGqQJz/EvIRm2UDpnePgnrqDja7z5DtiHIzlV1HvZ0mwr
+	 I5JZMQm7vHlJzlq0o2Wim2WZilIYD/McfmRTFemATGBHS6Sc4SZiG+g55zJ4ug0rZBoVK
+	 gl3mM4mefSHrMmc1Q+G51VLHV6iRS0S+ZDMtRa5c53JTnh+Jx3iNpPnMmQX2boDetWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409858;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:From:Subject:Cc:References:
-	 In-Reply-To;
-	bh=oeiZL8a/UN08JsRX8IyJzObjoLaVaSGKVZCbpwxXQek=;
-	b=deP29pdZRIVe6m7laXb9C+5Zy28OTjHA/HMLOlEdf6X2OP39WUbnO7RY84FznYs1HkOY
-	 eNiH4Jg9Dqie3foaq5BlktQrXxAmnuaf4Q9BclIQsGQen9f7NHyBWLva6UcCxOibXlq+T
-	 AqFbQ4xjYbA33TWhXLWeLdjadbOQoxzQjoBoavHakZYuJTTLEakArdyklKRuTj2vRsqUA
-	 eFZlWcYnFn3rKWCFaDEAEX4I9niJpHdO/Yf+ndUkoK8Hh9DmUjp9LGCmc4jOkzT3R97yA
-	 elzXN9JVZMCtgJl40R6e7UPn1qiJcm8rRRpIC3StXReIYfRRr9XiPiytjFqxdDAcMug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409898;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=VBYvX64swVapAyiODJH+b4Ai6+sf2xSA8EhTPXSGHaw=;
+	b=yJHEhG+n8XeX/CveEo/GMNL0lWj3n4MDy7jGkLY59UJeqd4iZ37hR/B7E+HqCa+v61SB
+	 LsESKNbPjFb5fXenNfYs/fvSM837/YhPWnCffUNqhBh3jMAzketsf8Hj5gJsYiXqY5pkd
+	 OiKm45fGu8q5NTSoIQIvU502l1bc5ilEvNZtnwoymkoroHz9GCHeKVRL5UDwUuo1B6x7Y
+	 u9hLVOUfOPUWeRDOaq5lbOBrAGMaSB2wDZbJO3RavqZ+FI+2vnuZIGUPt9OXXWzmQELZe
+	 VWuiQYH0dmsdYGMdBc/nYhUa9Ugky/G1351aucqBxFU/ytpl7EzbzdAUu6Wgi39bUVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bI6I4KmD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cze3RKOP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2608606A335;
-	Fri,  4 Dec 2026 18:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5F5606A334
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 18:44:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bI6I4KmD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26D0C1F00936;
-	Fri,  4 Dec 2026 18:44:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cze3RKOP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3421F00936;
+	Fri,  4 Dec 2026 18:44:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796409858;
-	bh=oeiZL8a/UN08JsRX8IyJzObjoLaVaSGKVZCbpwxXQek=;
-	h=Date:To:From:Subject:Cc:References:In-Reply-To;
-	b=bI6I4KmDcXw3A62XVLRhRnB6ghi/ppKmoqFpsPHhozRQ5vBF39SIyyXPMBGxXVYnH
-	 vdLFknkUhQiXfn7s1rTQZKP68INMGYI2UsM2AN6yCm42+Sw27t14wZ4T+wwds43MyX
-	 XtA/OI/jQoKYhpH6muklMniJW54DvpGFbZgWKmQNLQ+7epxf2s2GY/y7jGOAUPcbAE
-	 Af5yArh1NIlFP18iG5APQgvLQhF1Wns4+79RY2MlQy7ZXeBDbEs7EkEg618DP4ais3
-	 vnVKfd1M329DuBKqyojWUD/DX0Ne7hU+gV/7yCEgDRjhbCvG9De8+RwNP5qlTDzuMC
-	 9lR5QsSa0DGvA==
+	s=k20260515; t=1796409897;
+	bh=VBYvX64swVapAyiODJH+b4Ai6+sf2xSA8EhTPXSGHaw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Cze3RKOPT3arpTxO43DTqlVY7YDvgAzlCBRsqPndt8NyX2wS4mqvwcnaTcNgC6hmC
+	 4YqFa0BuXnk2SyHfRVyH2bCDU3b/qkmv8drAK4i7NfNCdRiKgw515fVfWeWK2NA0Yb
+	 MxemsopclrAEqjvzng9Xkpwwh02FFgM6xmzugbXKyV4kgCx6Zhoa5KAU9G4oWD7P+t
+	 yX+lmZhB0ReRNOYQ6iojDrH2q/dJGZ0ZFefsS+5UPcLVFbmzYSlUZO9O7urlhMqs0j
+	 JMrxlrC9ocUcSynX6P8A3919buoRm/CSTiqEsM00SItDFC042HZGlQbOVME/dY5Ejk
+	 BKkRzUB+V4sfg==
+Message-ID: <sashiko-outbox-250452@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/8] KVM: TDX: Require at least one quoting session
+ and thread per CPU
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Peter Fang" <peter.fang@intel.com>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261204182022.324230-4-peter.fang@intel.com>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-4-peter.fang@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 18:44:57 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -48,49 +60,69 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 19:44:07 +0100
-Message-Id: <DNC6571ZT5GE.3D620E6K1XA57@kernel.org>
-To: "Alok Kumar" <alkumar@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 10/34] gpu: nova-core: mm: borrow BarUser for
- temporary BAR1 access
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
- <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, <xinmengs@nvidia.com>
-References: <cover.1796191007.git.alkumar@nvidia.com>
- <2f385cfe3a2188184c2a5434677258aec394ca36.1796191007.git.alkumar@nvidia.com>
-In-Reply-To: <2f385cfe3a2188184c2a5434677258aec394ca36.1796191007.git.alkumar@nvidia.com>
 
-On Wed Dec 2, 2026 at 9:28 AM CET, Alok Kumar wrote:
-> @@ -85,14 +85,14 @@ pub(crate) fn map(
->  /// Access object for a mapped BAR1 region.
->  ///
->  /// Borrows the [`BarUser`] managing the mapping for the lifetime of the=
- access object.
-> -pub(crate) struct BarUserAccess<'a> {
-> -    bar_user: &'a BarUser<'a>,
-> +pub(crate) struct BarUserAccess<'access, 'gpu> {
-> +    bar_user: &'access BarUser<'gpu>,
->      /// Cleared only after PTE invalidation and its TLB flush succeed.
->      mapped: Option<MappedRange>,
->  }
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: TDX: quoting checks return -EINVAL and abort kvm-intel
+  load
+--
 
-BarUser is covariant in its lifetime, so this can coerce to
-&'access BarUser<'access>. So this should just remain BarUserAccess<'a>.
+commit ad2ff9af18e518d36b330f0d2e71d20814ddc017
+Author: Peter Fang <peter.fang@intel.com>
+
+KVM: TDX: Require at least one quoting session and thread per CPU
+
+This commit checks that the TDX-Module provides at least as many quoting
+sessions and threads as present logical CPUs when quoting is enabled,
+returning -EINVAL from __tdx_hardware_setup() if either count is too
+small.
+
+Link: https://lore.kernel.org/all/arRXqpG_4hCrhQLM@intel.com/ # [1]
+Link: https://lore.kernel.org/all/DS4PPFA84FA90FC58F88D79B0EF19B34596E7832@=
+DS4PPFA84FA90FC.namprd11.prod.outlook.com/ # [2]
+
+> diff --git a/arch/x86/kvm/vmx/tdx.c b/arch/x86/kvm/vmx/tdx.c
+> index 8a593159c9b7c..4ccb41f002dff 100644
+> --- a/arch/x86/kvm/vmx/tdx.c
+> +++ b/arch/x86/kvm/vmx/tdx.c
+
+[ ... ]
+
+> @@ -3500,6 +3502,26 @@ static int __init __tdx_hardware_setup(void)
+>  		return -EINVAL;
+>  	}
+> =20
+> +	/*
+> +	 * KVM only allows one quoting session per TD. Make sure a free session
+> +	 * is always available as long as there is no oversubscription of TDs,
+> +	 * i.e. no more TDs than logical CPUs, and that a quoting thread can
+> +	 * always be scheduled on any logical CPU.
+> +	 */
+> +	if (tdx_quoting_enabled(&quoting_max_size, &quoting_sessions,
+> +				&quoting_threads)) {
+> +		if (quoting_sessions < num_present_cpus()) {
+> +			pr_err("Disable TDX: QUOTING_NUM_SESSIONS (%u) smaller than number of=
+ logical CPUs (%u).\n",
+> +			       quoting_sessions, num_present_cpus());
+> +			return -EINVAL;
+> +		}
+> +		if (quoting_threads < num_present_cpus()) {
+> +			pr_err("Disable TDX: QUOTING_NUM_THREADS (%u) smaller than number of =
+logical CPUs (%u).\n",
+> +			       quoting_threads, num_present_cpus());
+> +			return -EINVAL;
+> +		}
+> +	}
+
+[Severity: Medium]
+Does returning -EINVAL here abort kvm-intel loading instead of only
+disabling TDX?
+
+In tdx_hardware_setup(), only -ENODEV from __tdx_hardware_setup() jumps
+to success_disable_tdx to clear enable_tdx and return 0.  Any other
+error propagates through vt_hardware_setup() -> kvm_x86_vendor_init()
+and fails kvm-intel loading, breaking regular VMX guests as well.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204182022.3242=
+30-1-peter.fang@intel.com?part=3D3
