@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381834;
-	b=WcMNd4R6i4aFLjVRU8Uc0YQ97UqA6l8DqQqaQsRqN6YDjI/lUJ0B8tP5Q2wpJFJFUNZz
-	 XhX6wWZ5NQNxvK3KFDLJwTXvafmFfj2A5mrYSrXtiCAB+dDK6stqpdkiXBSKnWkhJKub6
-	 pBEwdTYZSkgg/31s/Q+4xCiKI4YWDxSpLgr5pvKxDGwa8mDfbFdekTOjD/tZ7fiRuEzvF
-	 hPRKtvcaMsmlicYBJRXLwsbNYIDvaXIgtTHotA5Pz/elY4hvo5TCNWHQxY6VenL1LRqXd
-	 G/RtLNB6Wr1afMGVOo++p51BIoA+6PizvENIXu5duV+mO3GOq+JypSkUJZAVNUHZTEg==
+	t=1796381885;
+	b=otcyRadEWWVRGZfkK9SADDXO0Ut31Xkss+Z+7S+kWnqNsY0ReqjkTr4HTuwBJSFGTnX7
+	 m+OL/qgtOhM3SOQ+Ia5vOEOcx4oDBrGmhQFwiluG1asSp5LlekWCP3R+PgH4F8SPPAJ8k
+	 5nCpy9E8OCHWjB5+QIQ+y8PnR46m06xHyT1/xQ0x4jperQEhciF1CSMIFRGBMwUvLsh4v
+	 gSF6tI0FbEpaOaGeEvRQeTJOJfT5Cx939FPDdcLfGwDow/Fp4oXVa/GTW24JDn8H/Dalj
+	 owXL6YD9t+IpF69HmIsOhMxUZ4V3LXUhLyTfILlDhnV45eL7n3UlyXGbxfd3ECopSVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381834;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pUjCHc0L/85u2zL8LLqMgzIGFwarfoh1LjTla5onZV8=;
-	b=ndC+l2bWLIDmUlv2z+KrPcUwp4/8qB9RBho+yn8LqUW+XpqBSleXjCpLJaVwzrC1+50C
-	 82vJr1765OBEdsB7decJgo0/xiOhSMeE1VY8otSTS7lTJefWsNDmyBsYalF0RnvazGKDY
-	 YeeuOO/JiISluWDBbV5MAeGBnQQxezq8R/+I09629D16RLitlxBgQqc0PELdNX6V5QZae
-	 1Mgmlax9s6SGz0yFH97oZpKWOlS2tMWxZ576EHhq9Ng4X9g13DtJqi1pTkEKJRZsvhJ6k
-	 1w45QHqhCqEqt8tdHA29vZyNsZDvwfFJxVYo6CsZk91dOgbwLrgk0Zwdoi7hUyZMl9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381885;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=+3TtBkhRwmY/3k1Si9GcTJrV5Wwb64OGVK04uCgH/Ro=;
+	b=hMlhQ8T0ZrCgLiC9L8xwhEOjS67Ji9xNqwQwVSyjhtd/h+TZtQxgwN368wtUjG1nmFKl
+	 X4AsSbjpyPzOgAapggqEButb0pLPK/HauaJjcWbrgFALjfEWkhxUcBb5SVXFHNUkApHbH
+	 dnrxTwwwyCAiZYYP3hwEjPzMnm5RhzdSUws22pSrvF7n5Cgl6mF9tp3EO1N0b3oxGG9zm
+	 Z8Ld2lAUWASOXi1khudacGiVEbqdbAps90av6OzmM7ayqj3w3goltrPlpZJLG7RJesAco
+	 xjVkdGBdLjqibvnsc3Rf/TmS4iMjqRu4ygy1jwMNIoSTxDR+byk3NRUDD87sQinbVsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WLyOrrES;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Mve4yxZz;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8E0F606A682;
-	Fri,  4 Dec 2026 10:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8E0F606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3770D606A322;
+	Fri,  4 Dec 2026 10:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3770D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WLyOrrES
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796381834; x=1827917834;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=pUjCHc0L/85u2zL8LLqMgzIGFwarfoh1LjTla5onZV8=;
-  b=WLyOrrESiiQjMbcHyL66U8GNTYhnWOohf3kdeGs11kAZMNaYBptZBofY
-   ZkW3j6durejut8XRIX1KV4jW85J3TY7DsN6rhimpOJITcDN0vklD9oRMr
-   sgGkhUARWxXWOSHIC7+od5h8IRTWDqqnukFjLf0LVbsP7mgbD2d5RlJy1
-   6XPyrcLml3Ks/HGsImC2Y3fItZPlNC5sm4LYsBzZoaJyRqV0T5dPCNJcj
-   LTs2RexnBgHOvm7D5/7ff/CtevuIlEnxYuYBq522zTu4SYLy9cur3htBM
-   Rg6HK3UY4C0M7ybphs9QEoMiX/uUmFfIJ7ZonPB49xtviwIvqdNXDcyI0
-   g==;
-X-CSE-ConnectionGUID: rutaovSGTGquc9454fRYNw==
-X-CSE-MsgGUID: d7UfM+DVRLOjNAwYWiblkw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5244599"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5244599"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 02:57:13 -0800
-X-CSE-ConnectionGUID: OYGp3NVPTuKZB9ZpV7iXYg==
-X-CSE-MsgGUID: AJC4QI05QdG1DK9DHDvj1g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="15701109"
-Received: from 984fee019967.jf.intel.com ([10.23.153.244])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 02:57:13 -0800
-From: Chao Gao <chao.gao@intel.com>
-To: linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev,
-	kvm@vger.kernel.org
-Cc: yilun.xu@intel.com,
-	arjan.van.de.ven@intel.com,
-	binbin.wu@linux.intel.com,
-	Chao Gao <chao.gao@intel.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>
-Subject: [PATCH v4 2/2] x86/virt/seamldr: Support multiple sigstruct pages
-Date: Fri,  4 Dec 2026 02:59:48 -0800
-Message-ID: <20261204105951.1811487-3-chao.gao@intel.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261204105951.1811487-1-chao.gao@intel.com>
-References: <20261204105951.1811487-1-chao.gao@intel.com>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Mve4yxZz
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=+3TtBkhRwmY/3k1Si9GcTJrV5Wwb64OGVK04uCgH/Ro=;
+	b=Mve4yxZzbjLjlN5lRzMTPOti8RgCIk4mjMHi/TWROPkGlt28W4sADu0zEygl1L5Cw4sP4OnL6
+	u8uziHe4pL+ZV1NZb/eM5GX4+qamR2irI9PByyXhQByZvVlMOO+EXszSIorNZEpFoq5r3+RUQEi
+	e22IADrs27notxT50p3OM2M=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jgpMk0ZX2zRhSV;
+	Fri,  4 Dec 2026 18:56:34 +0800 (CST)
+Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
+	by mail.maildlp.com (Postfix) with ESMTPS id 1356740579;
+	Fri,  4 Dec 2026 18:58:00 +0800 (CST)
+Received: from [10.67.120.103] (10.67.120.103) by
+ kwepemr100010.china.huawei.com (7.202.195.125) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.45; Fri, 4 Dec 2026 18:57:58 +0800
+Message-ID: <ca41596c-5784-4321-8673-748b83a0204e@huawei.com>
+Date: Fri, 4 Dec 2026 18:57:58 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -92,88 +62,294 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 13/15] KVM: arm64: Add HDBSS buffer size ioctl for
+ dirty-bitmap mode
+To: Leonardo Bras <leo.bras@arm.com>
+CC: <maz@kernel.org>, <oupton@kernel.org>, <catalin.marinas@arm.com>,
+	<will@kernel.org>, <corbet@lwn.net>, <pbonzini@redhat.com>,
+	<yuzenghui@huawei.com>, <wangzhou1@hisilicon.com>, <yangjinqian1@huawei.com>,
+	<caijian11@h-partners.com>, <liuyonglong@huawei.com>,
+	<tangchengchang@huawei.com>, <yezhenyu2@huawei.com>, <yubihong@huawei.com>,
+	<linuxarm@huawei.com>, <joey.gouly@arm.com>, <kvmarm@lists.linux.dev>,
+	<kvm@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <seiden@linux.ibm.com>,
+	<suzuki.poulose@arm.com>, <fuad.tabba@linux.dev>, <mark.rutland@arm.com>,
+	<seanjc@google.com>, <rdunlap@infradead.org>, <linux-doc@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <skhan@linuxfoundation.org>
+References: <20260929103655.85107-1-zhengtian10@huawei.com>
+ <20260929103655.85107-14-zhengtian10@huawei.com> <auioRICO9Frhk-zT@LeoBrasDK>
+ <5a096cca-713a-4449-83dc-c763dc06c085@huawei.com>
+ <au30PSHX_UBIIx_Y@LeoBrasDK>
+ <0a0952f9-30b3-4799-b3fc-fb871a7f40d8@huawei.com>
+ <axGay9W103SJXo7S@LeoBrasDK>
+From: Tian Zheng <zhengtian10@huawei.com>
+In-Reply-To: <axGay9W103SJXo7S@LeoBrasDK>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemr100010.china.huawei.com (7.202.195.125)
 
-TDX module sigstructs are limited to 4KB. Each update image carries a
-sigstruct, which is handed to P-SEAMLDR in 'struct seamldr_params'
-along with the module binary. The structure has room for the physical
-address of only one sigstruct page.
 
-TDX modules are moving to a post-quantum signature algorithm. Its
-signatures are far larger than the ones in use today, so the sigstruct
-no longer fits in 4KB.
 
-The P-SEAMLDR ABI was extended to take up to four sigstruct pages. The
-physical addresses of the three added pages follow the existing one, in
-space that was reserved. Setting the 'version' field of the structure
-to 1 tells P-SEAMLDR that the added addresses are in use.
+On 12/4/2026 12:37 AM, Leonardo Bras wrote:
+> On Thu, Dec 03, 2026 at 12:56:57PM +0800, Tian Zheng wrote:
+>>
+>>
+>> On 11/6/2026 11:37 PM, Leonardo Bras wrote:
+>>> On Fri, Nov 06, 2026 at 06:27:27PM +0800, Tian Zheng wrote:
+>>>>
+>>>>
+>>>> On 11/2/2026 11:12 PM, Leonardo Bras wrote:
+>>>>> On Tue, Sep 29, 2026 at 06:36:53PM +0800, Tian Zheng wrote:
+>>>>>> In dirty-bitmap mode, a larger HDBSS buffer lets the guest dirty more
+>>>>>> pages between VM exits, at the cost of memory. The default of one page
+>>>>>> per vCPU is a reasonable starting point, so allow userspace to opt
+>>>>>> into a larger buffer via KVM_CAP_ARM_HDBSS_BUFFER_SIZE.
+>>>>>>
+>>>>>> The size is specified in bytes through KVM_ENABLE_CAP and must be a
+>>>>>> power of two in [PAGE_SIZE, SZ_2M]: the upper bound is the largest
+>>>>>> HDBSSBR_EL2.SZ encoding, and the power-of-two requirement matches the
+>>>>>> buddy allocator. It must be set before any vCPU is created: -EINVAL
+>>>>>> after vCPUs exist, -EBUSY if already set.
+>>>>>>
+>>>>>> The capability is rejected in dirty-ring mode, where the size is
+>>>>>> pinned by kvm_arch_dirty_ring_size_updated().
+>>>>>>
+>>>>>> KVM_CHECK_EXTENSION returns the configured size for a VM, or SZ_2M
+>>>>>> when queried globally with a NULL kvm.
+>>>>>>
+>>>>>> Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
+>>>>>> ---
+>>>>>>     arch/arm64/kvm/arm.c     | 34 ++++++++++++++++++++++++++++++++++
+>>>>>>     include/uapi/linux/kvm.h |  1 +
+>>>>>>     2 files changed, 35 insertions(+)
+>>>>>>
+>>>>>> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+>>>>>> index 5a7046acb62e..eadbf3a88d31 100644
+>>>>>> --- a/arch/arm64/kvm/arm.c
+>>>>>> +++ b/arch/arm64/kvm/arm.c
+>>>>>> @@ -19,6 +19,7 @@
+>>>>>>     #include <linux/kvm.h>
+>>>>>>     #include <linux/kvm_irqfd.h>
+>>>>>>     #include <linux/irqbypass.h>
+>>>>>> +#include <linux/log2.h>
+>>>>>>     #include <linux/sched/stat.h>
+>>>>>>     #include <linux/psci.h>
+>>>>>>     #include <trace/events/kvm.h>
+>>>>>> @@ -203,6 +204,31 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
+>>>>>>     		r = 0;
+>>>>>>     		set_bit(KVM_ARCH_FLAG_EXIT_SEA, &kvm->arch.flags);
+>>>>>>     		break;
+>>>>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE: {
+>>>>>> +		u64 size = cap->args[0];
+>>>>>> +
+>>>>>> +		if (!system_supports_hdbss())
+>>>>>> +			break;
+>>>>>> +		if (kvm->dirty_ring_size)
+>>>>>> +			break;
+>>>>>> +		if (size < KVM_ARM_HDBSS_DEFAULT_SIZE ||
+>>>>>> +		    size > KVM_ARM_HDBSS_MAX_SIZE)
+>>>>>> +			break;
+>>>>>> +		if (!is_power_of_2(size))
+>>>>>> +			break;
+>>>>>> +
+>>>>>> +		mutex_lock(&kvm->lock);
+>>>>>> +		if (kvm->created_vcpus) {
+>>>>>> +			r = -EINVAL;
+>>>>>> +		} else if (kvm->arch.hdbss_buffer_size) {
+>>>>>> +			r = -EBUSY;
+>>>>>> +		} else {
+>>>>>> +			kvm->arch.hdbss_buffer_size = size;
+>>>>>> +			r = 0;
+>>>>>> +		}
+>>>>>> +		mutex_unlock(&kvm->lock);
+>>>>>> +		break;
+>>>>>> +	}
+>>>>>>     	default:
+>>>>>>     		break;
+>>>>>>     	}
+>>>>>> @@ -500,6 +526,14 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+>>>>>>     		else
+>>>>>>     			r = KVM_ARM_EAGER_SPLIT_CHUNK_SIZE_DEFAULT;
+>>>>>>     		break;
+>>>>>> +	case KVM_CAP_ARM_HDBSS_BUFFER_SIZE:
+>>>>>> +		if (!system_supports_hdbss())
+>>>>>> +			r = 0;
+>>>>>> +		else if (kvm)
+>>>>>> +			r = kvm->arch.hdbss_buffer_size ?: KVM_ARM_HDBSS_DEFAULT_SIZE;
+>>>>>
+>>>>> This whole thing of allowing hdbss_buf_size to be set only once makes
+>>>>> everything more complex. Why do we have this limitation again?
+>>>>>
+>>
+>> Hi Leo,
+>>
+>> I'll drop the -EBUSY gate on hdbss_buffer_size:
+>>
+>> ```
+>> +		} else if (kvm->arch.hdbss_buffer_size) {
+>> +			r = -EBUSY;
+>> ```
+>>
+>> On the ioctl design itself, I have two points: one on freeing the buffers,
+>> one on when the size can change.
+>>
+>> **when to free the buffers:**
+>>
+>> I will free at vCPU destroy only, which means the buffers live from the
+>> first enable until the vCPU is destroyed.
+> 
+> If that's the case, changing buffer size should return error after the
+> buffer is allocated, if the set value != from current.
+> 
 
-Grow sigstruct_pages_pa_list[] to four entries to match. In anticipation
-of this change, the list is already filled in a loop, so filling the
-new entries needs no new code.
+Yes.
 
-Use version 1 only when the sigstruct spans more than one page. Old
-P-SEAMLDRs reject version 1, so this keeps today's modules working on
-them.
+>>
+>> The alternative is freeing at disable, but the RELOAD request we send
+>> when disabling only guarantees that every vCPU has left the guest; the
+>> flush runs after the request IPI is acknowledged, so freeing right after
+>> the request returns would race an in-flight drain.
+> 
+> Wait.. reading your current patchset: when you receive the request, you
+> leave the guest and drain the HDBSS buffer. Then you reload stage2 to get
+> the updated VTCR_EL2. I don't see the in-flight drain happening here.
+> 
+> Could you please ellaborate?
+> 
 
-P-SEAMLDR enumerates its support for version 1 with a feature bit. Do
-not query it. Userspace selects the update image and is responsible
-for ensuring the module is compatible with P-SEAMLDR.
+You're right that the drain completes before the RELOAD is processed. 
+The problem is that the disable path doesn't wait for the RELOAD to be 
+processed. kvm_make_all_cpus_request() returns at the IPI ack, which is 
+before the drain, so free happens while the drain is still in flight.
 
-Signed-off-by: Chao Gao <chao.gao@intel.com>
----
-v4:
- - Describe where the added sigstruct page addresses go in the
-   structure and what version 1 tells P-SEAMLDR
- - Mention that P-SEAMLDR enumerates version 1 with a feature bit
+```
+CPU 0                                CPU 3 (vCPU-1, in guest)
+----------------------------------   ------------------------------
+HDBSS off (shared VTCR)
+kick all vCPUs and wait
 
-v3:
- - Explain why sigstruct filling code is a loop already [Rick]
- - Drop the boilerplate AI usage note [Dave]
+                                      IPI arrives -> exits guest
+                                      IRQs re-enabled
+                                      ack_kick() runs here
+(1) wait returns <------------------
 
-v2:
- - drop macros for versions to keep the diff minimal
- - explain why the sigstruct filling code needs no change
----
- arch/x86/virt/vmx/tdx/seamldr.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+free the HDBSS buffers
+(2) frees the pages                  drain the HDBSS buffer
+     ^ CPU 3 still reading -> UAF       (2) still running...
 
-diff --git a/arch/x86/virt/vmx/tdx/seamldr.c b/arch/x86/virt/vmx/tdx/seamldr.c
-index 5678309624ab..497d83cc3432 100644
---- a/arch/x86/virt/vmx/tdx/seamldr.c
-+++ b/arch/x86/virt/vmx/tdx/seamldr.c
-@@ -41,7 +41,7 @@
- #define SEAMLDR_MAX_NR_MODULE_PAGES \
- 	(SEAMLDR_NR_PA_ENTRIES_FIRST_PAGE + \
- 	 (SEAMLDR_PARAMS_NR_PAGES - 1) * SEAMLDR_NR_PA_ENTRIES_CHAINED_PAGE)
--#define SEAMLDR_MAX_NR_SIG_PAGES	1
-+#define SEAMLDR_MAX_NR_SIG_PAGES	4
- 
- /*
-  * The seamldr_params "scenario" field specifies the operation mode:
-@@ -62,7 +62,7 @@ struct seamldr_params {
- 	u32	version;
- 	u32	scenario;
- 	u64	sigstruct_pages_pa_list[SEAMLDR_MAX_NR_SIG_PAGES];
--	u8	reserved[104];
-+	u8	reserved[80];
- 	u64	module_nr_pages;
- 	u64	module_pages_pa_list[SEAMLDR_NR_PA_ENTRIES_FIRST_PAGE];
- 	u64	next_pa; /* Points to chained_pages[0]. */
-@@ -207,6 +207,13 @@ static void populate_seamldr_params(struct seamldr_params *params,
- 				    const u8 *mod, u32 mod_nr_pages)
- {
- 	params->version		= 0;
-+	/*
-+	 * Use version 1 only for multi-page sigstructs, to stay
-+	 * compatible with old P-SEAMLDRs that lack version 1 support.
-+	 */
-+	if (sig_nr_pages > 1)
-+		params->version	= 1;
-+
- 	params->scenario	= SEAMLDR_SCENARIO_UPDATE;
- 	params->module_nr_pages	= mod_nr_pages;
- 
--- 
-2.52.0
+                                      ...
+                                      process the request, reload
+                                      VTCR_EL2 (3) only here
+
+                                      enter guest
+```
+
+Which will cause UAF if we do so without a lock.
+
+>> Moving the drain
+>> ahead of the request-ack point would mean draining with interrupts
+>> disabled, which is milliseconds on a full buffer. So vCPU destroy is the
+>> simplest correct point.
+>>
+>>>>> I mean, if we want to restrict size changes after the first hdbss buffer
+>>>>> gets allocated, it makes sense, other than that, I would like to understand
+>>>>> the reason for that.
+>>>>>
+>>
+>> Based on the above freeing design, the second point is about when userspace
+>> is allowed to use this ioctl to configure the size.
+>>
+>> We adopt lazy allocation to save memory, which means the buffers are
+>> allocated at the first dirty-logging enable and freed only at vCPU
+>> destroy, so a VM that never migrates never allocates them. Given that,
+>> the remaining question is **when the size can be changed** (there are three
+>> methods):
+>>
+>> - Allow changes only before the first vCPU is created. The size is a setup
+>> parameter: no extra state, no races.
+>>
+>> - Allow changes any time before the first HDBSS enable. This needs a flag
+>> recording that the first enable happened, and the ioctl has to take the
+>> memslot lock to serialize against a concurrent enable.
+> 
+> If you always allocate the buffers for every vcpu at once, you can only
+> check if one of the vcpus has a non-NULL buffer. No need to have a
+> 'enabled' flag.
+> 
+
+Sure. If we end up going with option 2, we don't need a flag.
+
+>>
+>> - Allow changes any time HDBSS is off, even after an enable. This means
+>> freeing the old buffers from the ioctl: serialize against concurrent
+>> enables, drain in-flight exit-path drains, then free and let the next enable
+>> allocate at the new size.
+> 
+> If we opt to free buffers when we disable dirty-tracking, we could only
+> check if there is a buffer already, and then deny in this case.
+> 
+
+About this problem, please see my analysis below.
+
+>>
+>> I think the first two are reasonable. I'd also like to hear your opinion on
+>> this, and I'd really appreciate a reply whenever you get a chance.
+>>
+> 
+> I still did not get what is preventing us to free the buffer in dirty-track
+> disable. It should all be already flushed by the time we RELOAD_STAGE2.
+> 
+> (If the race is about actually freeing the buffer (not draining), we could
+> do that in the RELOAD_STAGE2, but I don't think it's needed.)
+> 
+> Thanks!
+> Leo
+
+If we want to avoid UAF, we should lock and wait for all vcpus finish 
+drain. The request wait only guarantees the IPI was acked, not that the 
+drain finished:
+
+```
+CPU 0 (disabling HDBSS)              CPU 3 (vCPU-1, in guest)
+       ----------------------------      -----------------------------
+
+       HDBSS off (shared VTCR)            running guest
+       kick all vCPUs, wait for           IPI arrives -> exits guest
+       the IPIs to be acked               mode = OUTSIDE_GUEST_MODE
+
+                                          [IRQs still off]
+                                          if (HDBSS has entries)
+                                              enter kvm->srcu       (1)
+                                          local_irq_enable()
+                                            IPI acknowledged  ----> wait 
+returns
+                                          drain the HDBSS buffer
+                                              (2) inside kvm->srcu
+                                          ...
+                                          leave kvm->srcu     ----> sync 
+done
+                                          process RELOAD,
+                                          VTCR_EL2 updated
+
+       synchronize_srcu(&kvm->srcu)
+       [waits for the last (2) to leave]
+       free the HDBSS buffers
+       (3) no readers left
+```
+
+So the UAF can be resolved, but only by adding synchronize_srcu() to the 
+disable path and moving the drain inside the SRCU section.
+
+So here are the three size-change options and how each would be implemented:
+
+1. Only before the first vCPU is created.
+2. Before the first HDBSS enable.
+3. Any time HDBSS is off.(Need lock)
+
+Is this explanation clear? And which of the three would you prefer?
+
+Thanks,
+Tian
 
