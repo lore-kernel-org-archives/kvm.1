@@ -1,68 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372647;
-	b=jSGLzg/QQ9sIrjoM/rbHLuVl1vfUv/U6A2zTX5CwIfwFhRgs3ay3HSs56wkZhSnzIidf
-	 euyr6AMsH1jeJouIUtMWwGlBdNCPRdUrkw+AxclL4OpTovBEli5qZ3ZyuNYL23B8kaZke
-	 o67RiXmcPMaEfp0G0gcb2igXZ9NlLtiER7m7Y6jpqmqpEPp+GoUNH9t93y1JF/O4z2mBZ
-	 2h1OO29txFtVgSyA4erVNmIgHs8gtMcCx/TuGcEVM0hxRZvblD94YC333lMD1ynlVM4is
-	 do2M2NbDFUe81oiN92L/2lRGBxAOMrnrqVH8LSL/fArwyMUqt/KOC3+kgo0Dz1C3AFQ==
+	t=1796372700;
+	b=LslySqKJRSvnpJob81+vRSm27sux5BrsWNbrdE6lCP8PPOi31heZOP8luK7u5aHY4d75
+	 qGOcEgnJLbZv8b+RPmNj1Vp0PvdW1Jp7acbB2Y2LwPwKUPFk81U6/4DjwlLDktRb8gEx2
+	 Eeg3pjf3JvIkQOCnv2xwUgKvcwMaMeXvT+68vxQc9lfHvmxpm7qBoL2euGk0g8xNl6gN8
+	 VpPxuiV2wAFeucoAWlqUjhaWg6QU1BuABiQ9kQh+7rFyLXQcROmL2sDbggIeRCkgrWP22
+	 trTbaOsaIdEngtWbOp8uzUnXSf3e7JoOVBNWHRPxntvqOajlMrwZA/DOzrTSgZZqOqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372647;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=OH/N8l4Sbw1FnAuOO1ph7BkCdKAgu8ip0aYy/L97KII=;
-	b=3MC7Zp/l644Lqo0J92AWXYuyQdjeZ+68PVBabaFHRd5aRMEoVtIOJQimfAYfY4xg8pSe
-	 /KRyUT8WdysoVuGpZaeWSkhxS2rbaHBK6xR6Mq0/xLpMGFH4FKT2Tzlx5M7j0HGjl+Fep
-	 BKn53gsWruVrbpgLlrZfpFbknd4eE7pN8i7tjwriUxqMLvf8nTpcMD7EWQaocLz92bgbr
-	 bs5B2NWytRR6UoPc1ZL6KrJNG6oqxEiH25nPTBIZO65O3otrBAZazZprQKdcHsKauN/RC
-	 yhfpNbmjGDdeH5Zl4U1vFWtqUJ96vnFaK9Fkjrx5kfQPq6rj/5qMtcrRYVvkbfgAeRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372700;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=QvD8Jmu/7dLMoygeRKws2oALq0UvGQA7ditlQLsdyJM=;
+	b=XjBD/buOQVj/qvrCK5Fhd4cdXJg6neJ+IzSZm5bjxFf4u/mlcogOJDFd3F4GxM/u39+/
+	 OQGl8kRnAFt89ob/Gjq8lpIfUiCgXppNmuJXwOaBG5N/UNTcDhkXDTDKjiJ4MiOJF+PF7
+	 6IBO6fNUYngvRTcDjRhH8xUbRnaw9YRKDMH7VBqyLpd+OlUlsr+utDm/GntsEJWN6vbjz
+	 hhtpf1jCilVm8lNwpXA93wLt5xm9J80/lm4+XgYmwMc5lxsm+xGk9ESzmNERsgaOHqm0I
+	 Xd8qIbjE69nFIkjyjBiWu7ZkDnDBXSAyKbeawBlxE4MN+sxi5uptsqkz+gPpvqzUygA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzfFZU1q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F122E606A33F;
-	Fri,  4 Dec 2026 08:24:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzfFZU1q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F52A1F000C2;
-	Fri,  4 Dec 2026 08:23:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796372646;
-	bh=OH/N8l4Sbw1FnAuOO1ph7BkCdKAgu8ip0aYy/L97KII=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=ZzfFZU1q7IgV+ZNGaF4E5SqLgcvKi1LPgcD3+ewZqEju3bk+xqOkrsBCEB4Ba9uY+
-	 GjIA9ZrpWfx8fhBcBCJS/OrD35M7BnyEmFFFIEXmEQo0bqVXdW/DGkTkrKb96Lz2tH
-	 qCvHiMHPp7MpL448nQC2le7bnWCOoVaoc8GYWcS62Zzs/F47N8qWtwueBRIEGo7wjh
-	 811A7P2Wlg12dHn8fC8M7rWKUzRw6cZrLRUJY5cQbTuQUyu5C1CXEFE4RuljA1HcBK
-	 5cVfGu2mbnfp0+NtvrO6ZxRLrRVDVjhWZtb5XNOxUuN1zu2OSg7xiwngqiZhcxCQEd
-	 IrRGe1JcKY0rw==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de,
-	ksinyuk@kernel.org, rodrigo.vivi@intel.com,
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
-	James.Bottomley@HansenPartnership.com, aik@amd.com,
-	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
-	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
-	suzuki.poulose@arm.com, kas@kernel.org,
-	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
-	dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 15/15] tools/ctlv: Add ctlvctl
-In-Reply-To: <20261113155515.2510194-16-jiri@resnulli.us>
-References: <20261113155515.2510194-1-jiri@resnulli.us>
- <20261113155515.2510194-16-jiri@resnulli.us>
-Date: Fri, 04 Dec 2026 13:53:52 +0530
-Message-ID: <yq5atskt1mjr.fsf@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A86606A322;
+	Fri,  4 Dec 2026 08:25:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39A86606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id BDA6C68B05; Fri,  4 Dec 2026 09:24:56 +0100 (CET)
+Date: Fri, 4 Dec 2026 09:24:56 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Josh Hilke <jrhilke@google.com>
+Cc: David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>,
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	linux-nvme@lists.infradead.org, kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
+Message-ID: <20261204082456.GA17602@lst.de>
+References: <20261204015203.318020-1-jrhilke@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,61 +51,18 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204015203.318020-1-jrhilke@google.com>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Jiri Pirko <jiri@resnulli.us> writes:
+On Fri, Dec 04, 2026 at 01:52:03AM +0000, Josh Hilke wrote:
+> Add a VFIO selftest driver for NVMe controllers. It binds to any PCI
+> function with the NVMe PCI class code 01:08:02, so vfio_pci_driver_test
+> can run on the NVMe SSDs that are common in servers, and on the nvme
+> device that QEMU emulates.
 
-> From: Jiri Pirko <jiri@nvidia.com>
->
-> Add a command-line client that discovers and queries any CTLV device,
-> with optional names from a specification directory.
->
+Err, what?  I really don't think the kernel tree is the place for
+userland nvme drivers.  Use one of the existing well-tested ones like
+SPDK to write your tests, please.
 
- [ ... 182 lines skipped ... ] 
-
-> +In JSON, a blob is ``{"file": "<path>"}``, passed as ``va`` memory. An input
-> +blob holds the file. An output blob is written to the file whole, so give it
-> +the ``"length"`` the operation writes; without one it starts at a byte and
-> +grows to each ``required-length`` the operation fails with, the operation
-> +being retried. An ``inout`` blob is read from the file and written back.
-> +
-
- [ ... 1376 lines skipped ... ] 
-
-> +/* The device does not say how much it wrote, so a file gets the whole blob. */
-> +static int blobs_save(const struct blob_files *blobs)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i = 0; i < blobs->count; i++) {
-> +		const struct blob_file *blob = &blobs->files[i];
-> +		FILE *file;
-> +		int ret = 0;
-> +
-> +		if (blob->node->blob_direction == CTLV_BLOB_DIRECTION_INPUT)
-> +			continue;
-> +		file = fopen(blob->path, "we");
-> +		if (!file)
-> +			ret = -errno;
-> +		else if (fwrite(blob->data, 1, blob->len, file) != blob->len)
->
-
-Should we limit this write to the length returned by evidence-get? IIUC,
-blob->len is the output buffer capacity, while evidence-get reports the
-actual evidence length in results.length. That can be smaller than
-blob->len
-
-> +			ret = errno ? -errno : -EIO;
-> +		if (file && fclose(file) && !ret)
-> +			ret = errno ? -errno : -EIO;
-> +		if (ret) {
-> +			fprintf(stderr, "%s: %s: %s\n", prog, blob->path,
-> +				strerror(-ret));
-> +			return ret;
-> +		}
-> +	}
-> +	return 0;
-> +}
-> +
-
--aneesh
