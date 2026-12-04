@@ -1,70 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375582;
-	b=4hWHMJ/KKL1bvI14wmAjFYz1+CUnNmKNuEGe5Wrc6nLnljp9yfoIixf863UCFJBQJf29
-	 yBoeHB0Bp+i5QFyx6vs2P7rru55qKz2en89f/9AmLmxz9ykw6ZsIvb+LzoOVIhiE0EQuU
-	 rdFIjPfSxreo63qou6jIDb+3d2Q17dObsqCfdFs+UX22Zanv6K0Y1IYl0Cc1PTz23bC38
-	 0HSylOv0Pjq7GidXP9LkqFBmIVrt+wFC9qCrbcatCVEyIMrDxSxQgKi+NpM+8eyCqsKYq
-	 gUGclFLh7R+Mmpu4FWmkaVcrj0B5IErkV4LMu3mYYuwUnURErTjyphvFCp+t9d9d47w==
+	t=1796375837;
+	b=eUmfQL6XYkovgrV8JL1bBN0UmFsE8B+fKCYftB9x4oW0jOEOO2SEgXHLFyJ6uituJOmi
+	 1RKizqp0yHyzKv7n4GCJ6TbvS4BAOW2YDMTWr3jduZrNZYPWnsF7uVnIzKijSfbkT7VNC
+	 6Xh57oT7n8G5Xbu7A2aGDLay0SOOAZuBqmI+LFctbGyhZWBdHzYWjsdsv54gmpVFN2WLL
+	 bYz9rOLQfKPDfp7DIWGi2gYveRlYE2gc91GK21L7Hwpo1LyqlmM5l4DTnobM66r9a2+t7
+	 2slcKKr1rzN5xWzuzSN5mZXbsDD5M7C77U+aHRz2hT8AdR1MsK5nuq60rrHFdNzjNGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375582;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=jkHZ2kGmH9kBK2QtRz+HkS/Aftjez+xWOa1/5M3dtxU=;
-	b=Zr5+rQYjxH6Jm1VD+IuyLcGgQh2oZaZhwQ5Ss21/cbUwIQicSt+i8FotnVUVsw8zsYoF
-	 XA/6/CdPLQqZzPEaGDMGKGcavqWM0O3IPE7eq7tTUKrztnviEp3rMRvmn5vhKgfkWB68O
-	 aDz71YAIWyiXFboUfg6lccV/iOY/ggcKFhaf+QhjostOlPGJzbLt60FwOLtEN91NT0NxE
-	 BqCqKrbguT/HFdEEaqgfP3pcBqIMk8c+OYZf+CpeKy8WdGOv2w5GzaP3Nk906xaMVu5fj
-	 WHNjamrqQPIgL3PIKWOQAEEPjWJrSgkzHX9uujyXc5SpkhG9n5sy+pXyuZJBOlqpdzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375837;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=jWo2mg/uTN+o+O9uDoGTKXn4YDQUKAWwwL8V5bsNY9c=;
+	b=oW/zRz/VJdMnuQ+gOFQugNqaOKtSSpeKOkOrfkUMhu0Aj8ZfZGFZHLbwwGE2gUA7SV+e
+	 tZPZ2KhabEWs6oGf71WU8a0oJoqmWFACm7c3WnR7dXjl0ZgeWHk3irp8NdBu5F7S2BchL
+	 CpCCAnkQkctpRUWQ1Z7J6HdX5Psl1z5/XIXWDdz2EFZj8bwEd/myqx6NNqT4jPdZUhERx
+	 Tpf82GRbyK05sa0th1GdroygfApZyD/n/6RhtE545le5dovNUjvltGaT1XqvUiKB1XoCv
+	 Z0ErYKQ7VV3kdy6zrlJVXWUJY/sKyB78KVCW+nl+g9LPAvfj2NrWpFcVjtN+CnPYD+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW+ByYUq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTlvJewB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8D9606A332;
-	Fri,  4 Dec 2026 09:13:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8600E606A322;
+	Fri,  4 Dec 2026 09:17:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FW+ByYUq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 786E51F000C2;
-	Fri,  4 Dec 2026 09:13:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTlvJewB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E93CC1F000CE;
+	Fri,  4 Dec 2026 09:17:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796375581;
-	bh=jkHZ2kGmH9kBK2QtRz+HkS/Aftjez+xWOa1/5M3dtxU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=FW+ByYUqezi5K1nAq5PoTh/kj3yzttjmB0Zil/FpsvFX7k1AfoEytprf8Th5eD1ZU
-	 PnKDl0DCM8G6O2ajNh21IqLsKea0RlOY2F8ZvKhlBBhM/GXoJhOuX1MPd3G+pnfMIp
-	 16bKoqb0o35zea/NJIyq6fkVVPF0EI5mnvRZTk88TjmU4N9yfNxtqQ1AmeEoDPv8Rk
-	 98C6tT8w/6hMnndG/ngkeTPM5Jy0o044nSxXQ/xn/hEkB72wL4qHFrfZiqbKBTQz3e
-	 eaLtxjWORMh/OJ3WH/u/rGX5mnAM0nCiphTjOCY55hZqBZkHLcR4BqDshlhFIK59/A
-	 lNrOVkgLrW4Vw==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xZPLf-000000071C4-1VTz;
-	Fri, 04 Dec 2026 09:12:59 +0000
-Date: Fri, 04 Dec 2026 09:12:59 +0000
-Message-ID: <861p7xxvc4.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Justin He <Justin.He@arm.com>
-Cc: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
-	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
-	"kvm@vger.kernel.org"
-	<kvm@vger.kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Subject: Re: [PATCH v4 3/4] KVM: arm64: selftests: Add a test for VNCR_EL2 translation faults
-In-Reply-To: <AS2PR08MB9786DCE4869ADC9C8A88AAADF74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261203105805.165749-1-justin.he@arm.com>
-	<20261203105805.165749-4-justin.he@arm.com>
-	<sashiko-outbox-247660@kernel.org>
-	<AS2PR08MB9786DCE4869ADC9C8A88AAADF74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1796375837;
+	bh=jWo2mg/uTN+o+O9uDoGTKXn4YDQUKAWwwL8V5bsNY9c=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HTlvJewBaPNkfVkWnWXFyywflDi08lIR1xjTaUCcKmzZ4+XRZCr78dt1cI8/fsc5b
+	 mr3wc920YHz2wBY9PEFrmea6Vq79uSSNYgmJcJ3/Z2IveJv7QBRVymnGv8oSZAAR3H
+	 wysPJmCEXvflw7ALx7gZKDaeNZoI81PsymMv5W59XGR/QUtfa6BdGp/o6VwcBR8x4S
+	 p4PGJgBuxWQbyT0Y5B93vqGkqq6LAuXmsoYqXnYJeuNatNmCVOZYh0nmkzoq91PX6j
+	 oU5FjO9VNa+JwVN+DEV3vxoygVISid67NpI2PT2RjfDTIHqHnNtrYqPh4lYKBGaO4N
+	 tz+7D3TWeIBkA==
+Message-ID: <sashiko-outbox-249482@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 7/9] KVM: arm64: nv: Don't deliver a pending SError
+ to the wrong guest
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dan Carpenter" <dan@pereq.eu>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261204-double_exception_v4-v4-7-523921511673@pereq.eu>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+ <20261204-double_exception_v4-v4-7-523921511673@pereq.eu>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 09:17:16 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -73,51 +61,74 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: Justin.He@arm.com, sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org, oupton@kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Fri, 04 Dec 2026 01:46:35 +0000,
-Justin He <Justin.He@arm.com> wrote:
-> 
-> 
-> 
-> > -----Original Message-----
-> > From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>
-> > Sent: Thursday, December 3, 2026 7:17 PM
-> > To: Justin He <Justin.He@arm.com>
-> > Cc: kvmarm@lists.linux.dev; kvm@vger.kernel.org; Oliver Upton
-> > <oupton@kernel.org>; Marc Zyngier <maz@kernel.org>
-> > Subject: Re: [PATCH v4 3/4] KVM: arm64: selftests: Add a test for VNCR_EL2
-> > translation faults
-> >
-> > Thank you for your contribution! Sashiko AI review found 4 potential
-> > issues to consider:
-> > - [Medium] KVM: arm64: selftests: missing vGICv3 and NV=0 check via
-> >   test_supports_el2()
-> > - [Low] KVM: arm64: selftests: vcpu_get_stat() in TEST_ASSERT() can
-> >   clobber errno
-> > - [Low] KVM: arm64: selftests: nv_vncr_abort omits kselftest TAP
-> >   reporting wrappers
-> > - [Low] KVM: arm64: selftests: empty sigalrm_handler() mishandles EINTR
-> >   and timeout
-> > --
-> 
-> All four points make sense to me. I will address them
-> in v5 by switching to test_supports_el2(), saving errno before reading
-> vcpu_get_stat(), tracking SIGALRM with a flag and setitimer() while
-> retrying on unrelated EINTR, and reporting results with the kselftest
-> TAP helpers.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: arm64: non-atomic hcr_el2 RMW in kvm_nested_stash_serror()
+  races
+--
 
-Whilst you're revisiting this, please move tests at the end of the
-series.
+commit 9a7da4512bb06d4ccc09ceb91f2bedac7608acb2
+Author: Dan Carpenter <dan@pereq.eu>
 
-Thanks,
+KVM: arm64: nv: Don't deliver a pending SError to the wrong guest
 
-	M.
+This commit adds kvm_nested_stash_serror() to clear HCR_EL2_VSE and set
+NESTED_SERROR_PENDING when switching between L1 and L2 in
+kvm_emulate_nested_eret() and kvm_inject_nested().
 
--- 
-Without deviation from the norm, progress is not possible.
+> diff --git a/arch/arm64/kvm/emulate-nested.c b/arch/arm64/kvm/emulate-nes=
+ted.c
+> index ee71dfc4b8617..d1446081fbbf9 100644
+> --- a/arch/arm64/kvm/emulate-nested.c
+> +++ b/arch/arm64/kvm/emulate-nested.c
+> @@ -2792,6 +2792,18 @@ static u64 kvm_check_illegal_exception_return(stru=
+ct kvm_vcpu *vcpu, u64 spsr)
+>  	return spsr;
+>  }
+> =20
+> +/*
+> + * HCR_EL2.VSE was set for the context we are leaving.  Store the SError
+> + * instead, so that kvm_nested_flush_hwstate() routes it in the new cont=
+ext.
+> + */
+> +static void kvm_nested_stash_serror(struct kvm_vcpu *vcpu)
+> +{
+> +	if (*vcpu_hcr(vcpu) & HCR_EL2_VSE) {
+> +		*vcpu_hcr(vcpu) &=3D ~HCR_EL2_VSE;
+> +		vcpu_set_flag(vcpu, NESTED_SERROR_PENDING);
+> +	}
+> +}
+
+[Severity: Low]
+Can the non-atomic read-modify-write on *vcpu_hcr(vcpu) race with
+vcpu_interrupt_line()?
+
+Before an in-kernel vGIC is created on a nested-virt vCPU, one thread can
+reach kvm_nested_stash_serror() under vcpu->mutex via KVM_SET_VCPU_EVENTS
+(kvm_inject_sea_dabt() -> kvm_inject_nested()).
+
+Concurrently, another thread can call KVM_IRQ_LINE with
+KVM_ARM_IRQ_TYPE_CPU, which does not take vcpu->mutex and updates
+HCR_EL2_VI or HCR_EL2_VF atomically in the same word via
+vcpu_interrupt_line():
+
+CPU0                                   CPU1
+kvm_arm_vcpu_set_events()
+  ...
+  kvm_nested_stash_serror()
+    load *vcpu_hcr(vcpu)
+                                       kvm_vm_ioctl_irq_line()
+                                         vcpu_interrupt_line()
+                                           test_and_set_bit(VI, hcr)
+    store (*vcpu_hcr(vcpu) & ~VSE)     <-- VI update lost
+
+This is a data race that can lose a concurrent set of HCR_EL2_VI or
+HCR_EL2_VF, or overwrite a concurrent clear with a stale 1.
+
+Using test_and_clear_bit(__ffs(HCR_EL2_VSE), vcpu_hcr(vcpu)) would avoid
+the non-atomic read-modify-write here.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-double_exc=
+eption_v4-v4-0-523921511673@pereq.eu?part=3D7
