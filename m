@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408554;
-	b=D0dZe4K0/HHHwaE2vc51oXZqPl1oheTAwFudn8vOUVCKVHYdlUWfNZkrufo/L7bq5/Qe
-	 eWpNqKtIg+T1xmU5URCJIBEAz+g9uR9GSu1jNV0IEidBq+2bO0XDg/CdrDqI3wZZmKxF2
-	 UuuP/uEFnLeTM2t4L7Y24Ny/Dn1TNwMN8oBb34/qWg76CMFZMYs8ceSXd4VNzJbBKMEEQ
-	 gq1DqUpxjbPQaIpYgeVD8qMO2m+tUcULKwdwshDYIKcyqob2V8HYIF1M3axArfUQ4WPfR
-	 J/jRvAfjVDeHjcs+UKUdraZswYsqPPEomHFovVc6DiXKHDUb1GNg3SVp4p8G0RvRkjA==
+	t=1796408630;
+	b=wjQde8pqnsWEFh997EKa5JG+wzVMtyxyVuZ+jWhu9M/lpo3xOpP1h1qnPRpo/b/Hg3RH
+	 SV5XrUF9xklKkrRR8TTfU0tC2syb7L2m4Vbo7Lq/J096eYo7C/c6+UO553W4eH1J2K37k
+	 DeJSwjuYE23m7WmGQ695TcFN6GfXC1HWi5rZDCgxKaD3twrXfvARd7CbBmSIe2DRtYIhg
+	 xDWDzbdWxkDZm7TE+1uUIB8pU2dFKDEeMZaPqsxY7Y4tt+eenwxEFH6E3FVkgrNZWVK1t
+	 pMd5cCaR/VZ7A4tE/f297mkiYhuHIGMINRb+9BzbIgbNtaPsn5gMmb41gqBBgxRjEBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408554;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408630;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=nAz1N9kgqca/OS31det9oIvzr6DEd3Cg8f7bNaAe6ek=;
-	b=AzNyUUaaIJhBpzIyodXtupdRw8X8pYIpWqByGm/xMULTAQVDxWO5hkd2sqFPXXNw+ZCu
-	 aJsBtgQqmMXmXXH/ddL9VDoJe3e4p3Oq4ooUaK+6jh6JxuWWpy8fOCPcrVejlZyS9E3+0
-	 Z09k0/mVaVXUbI7ao/Yuh9e+3Eevwc4400Tif/gMaOQ/kgd1mchvANrSTLsJAYjMFly1p
-	 tB3NISSk9nsfh3q5o17f7tK0acUpnXeglKygXZ2qyhg4CDVUh9DSBhXc52+dEdeKyL7WD
-	 N6cBXaNJ7xjJj1tlqMYCPxP9UQ8LC+h8ZrZzuHoRWlj64XdnvoRJ9DyWbWI++TdkMZA==
+	bh=16dS5XtYPzESY7AnbpjUWU3ms0dy5N+B8Jrr7cIagt4=;
+	b=Ngsu1nxr1g6xBPJd5GHFleZhAfL96vpwTssveqNnUx1BnxdL8/1oAgtr7+eKeeLMHmr9
+	 eAiEM2aZpZT/eBgkJdyB0QQrrA5TJXynyuYcjM9rB6wqbOth5cmAd+GsWSj4cAJRptiIb
+	 WlaYBho8Ub8O/9RbR1hhRomSQOf7+sDsW6fmifEAZTJFr1pZSYn+vDLEMh5HDCpPa2hSz
+	 5ZkmXAjf6m9KXpdMnB0UoEJLVYRooops4KV14JaELfbyGpncf+idyK1edZJoq2vnVWYiy
+	 mnPgXXAaCAsIoegr7kHYUvO5RQKnb58y1zJZVRLgrbFzue1REzKpDjZ69VuG7HRV7rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1KdszBw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSRKwn+q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F35606A322
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 18:22:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B9E606A322;
+	Fri,  4 Dec 2026 18:23:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1KdszBw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A86231F0093B;
-	Fri,  4 Dec 2026 18:22:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSRKwn+q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF9D51F0093B;
+	Fri,  4 Dec 2026 18:23:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408553;
-	bh=nAz1N9kgqca/OS31det9oIvzr6DEd3Cg8f7bNaAe6ek=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=F1KdszBw0ezGz+Yg4GnQwjARNrcnj6RUYjDFfZmLlmN3MWErLNQIq/Ufdguym12m0
-	 fKFhrRMrGgJ5WaO5rYkWzcvlUduP7cgVPRHaBAQWmH6MMs67AWgimyPq57unIed7vx
-	 UPXbseEkOsukauc03QnvE1G6fLLfe9inMXOUbG+aZ1BQe5anXRTSBEIyFSiq3H0WYh
-	 sUaGKOrN7xNDRHzdG/O4VkQ8MsFL8IJ7nIFuF/IyMZsCFzphODzs/KeZhiTrhiO1RM
-	 9JPTeIkunBIv9lx0BOFTJAYhC1Ypk9tQzO+i+VCZsPQvZlqmrNHIgstSpuXWSmMmZi
-	 MkcNPSkhvhFDA==
-Message-ID: <sashiko-outbox-250411@kernel.org>
+	s=k20260515; t=1796408630;
+	bh=16dS5XtYPzESY7AnbpjUWU3ms0dy5N+B8Jrr7cIagt4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TSRKwn+qYliC8YGJNGvzqF45fv+c/M6doOzcAac5V2ngSjfdah4LBaeuft1tHASM1
+	 IU7bXqemMiC+fAeR8spyYI1bak07OBm0MbcQPSujNC7+fdv1cC82QFFb7NpRZzM+iF
+	 bRuFIkjasq0ihoCxM89s3L1ijepqGmGe3YyALtH9fdaXC5isp6/B6Bc2MDc7I2v/hY
+	 BEjWD7EP6W2CnKT5YYf10w88Zp/oJLP5hs86Rw6gNz/ouGnVZkjDr8TjlUgMYR5P8a
+	 mY/pNQayPFoN9xi9RTe1R8iqWb/hs2VWv2Dl7pHt2j6rhIW3l3bi6tWnrz4BgMltXD
+	 7urY3/V+iXFzg==
+Message-ID: <sashiko-outbox-250414@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.1.y 03/24] KVM: x86/mmu: Move round_gfn_for_level()
- helper into mmu_internal.h
+Subject: Re: [PATCH 3/4] KVM: arm64: vgic-its: Add signal checks in
+ scan_its_table()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Paolo Bonzini" <pbonzini@redhat.com>, kvm@vger.kernel.org
-In-Reply-To: <20261204180423.2168641-4-pbonzini@redhat.com>
-References: <20261204180423.2168641-1-pbonzini@redhat.com>
- <20261204180423.2168641-4-pbonzini@redhat.com>
+Cc: kvmarm@lists.linux.dev, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261204175740.2153746-4-pbonzini@redhat.com>
+References: <20261204175740.2153746-1-pbonzini@redhat.com>
+ <20261204175740.2153746-4-pbonzini@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:22:33 +0000
+Date: Fri, 04 Dec 2026 18:23:49 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,61 +64,60 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] kvm/x86: kvm_tdp_page_fault() reads zero-initialized fault->gfn
-- [High] kvm: kvm_tdp_page_fault() reads zeroed fault->gfn before it is
-  set
+- [Medium] KVM: arm64: scan_its_table() returns raw -EINTR on
+  signal_pending()
+- [Low] KVM: arm64: vgic-its: document -EINTR for
+  KVM_DEV_ARM_ITS_RESTORE_TABLES
 --
 
-commit 73752e956b3b2e05f08dc7c1a2dd6aeb316925fe
-Author: Hou Wenlong <houwenlong.hwl@antgroup.com>
+commit c47af74ba02a050024193468999b27c29d77d85d
+Author: Raghavendra Rao Ananta <rananta@google.com>
 
-KVM: x86/mmu: Move round_gfn_for_level() helper into mmu_internal.h
+KVM: arm64: vgic-its: Add signal checks in scan_its_table()
 
-This commit moves round_gfn_for_level() from tdp_iter.c to mmu_internal.h
-as gfn_round_for_level() and converts other call sites to use it.
+This commit adds a signal_pending() check to the scan_its_table() loop so
+KVM_DEV_ARM_ITS_RESTORE_TABLES returns -EINTR when a signal is pending.
 
-Link: https://lore.kernel.org/r/415c64782f27444898db650e21cf28eeb6441dfa.16=
-65214747.git.houwenlong.hwl@antgroup.com
-
-> diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-> index 0a1318eee1ef8..72a61480890e6 100644
-> --- a/arch/x86/kvm/mmu/mmu.c
-> +++ b/arch/x86/kvm/mmu/mmu.c
-
-[ ... ]
-
-> @@ -4375,7 +4375,8 @@ int kvm_tdp_page_fault(struct kvm_vcpu *vcpu, struc=
-t kvm_page_fault *fault)
->  	if (shadow_memtype_mask && kvm_arch_has_noncoherent_dma(vcpu->kvm)) {
->  		for ( ; fault->max_level > PG_LEVEL_4K; --fault->max_level) {
->  			int page_num =3D KVM_PAGES_PER_HPAGE(fault->max_level);
-> -			gfn_t base =3D (fault->addr >> PAGE_SHIFT) & ~(page_num - 1);
-> +			gfn_t base =3D gfn_round_for_level(fault->gfn,
-> +							 fault->max_level);
+> diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-it=
+s.c
+> index 82f7d052efcb3..9c81a8656e943 100644
+> --- a/arch/arm64/kvm/vgic/vgic-its.c
+> +++ b/arch/arm64/kvm/vgic/vgic-its.c
+> @@ -2171,6 +2171,9 @@ static int scan_its_table(struct vgic_its *its, gpa=
+_t base, int size, u32 esz,
+>  		int next_offset;
+>  		size_t byte_offset;
 > =20
->  			if (kvm_mtrr_check_gfn_range_consistency(vcpu, base, page_num))
->  				break;
+> +		if (signal_pending(current))
+> +			return -EINTR;
+> +
+>  		ret =3D kvm_read_guest_lock(kvm, gpa, entry, esz);
+>  		if (ret)
+>  			return ret;
 
-[Severity: High]
-Is fault->gfn initialized yet when kvm_tdp_page_fault() runs?
+[Severity: Medium]
+Can returning raw -EINTR on signal_pending(current) cause spurious
+KVM_DEV_ARM_ITS_RESTORE_TABLES failures?
 
-In this tree, kvm_mmu_do_page_fault() leaves fault.gfn zero-initialized
-and direct_page_fault() only sets it later from fault->addr.  As a result,
-base is always 0 and kvm_mtrr_check_gfn_range_consistency() always checks
-guest MTRRs at GFN 0 instead of the faulting GPA.
+signal_pending() also triggers on TIF_NOTIFY_SIGNAL task_work (such as
+io_uring) and SA_RESTART signals.  Because arch_do_signal_or_restart() only
+restarts -ERESTART* codes, raw -EINTR reaches userspace and aborts restore
+in VMMs that do not expect or retry -EINTR on this one-shot ioctl.
 
-On Intel EPT VMs with non-coherent DMA, if guest low memory has uniform
-MTRRs while a faulting hugepage spans mixed memory types, KVM fails to
-restrict fault->max_level and maps the range as a single hugepage, risking
-DMA cache-coherency corruption.
+Switching to -ERESTARTSYS or retrying in userspace is also not idempotent:
+vgic_v3_lpi_sync_pending_status() clears pending bits in guest GICR_PENDBAS=
+ER
+RAM during restore, and rollback via its_free_ite() -> vgic_put_irq() frees
+unqueued disabled LPIs, silently losing those pending interrupts on retry.
 
-Conversely, when legacy fixed MTRRs in the first 1 MiB are mixed, every
-TDP fault across the guest is demoted to 4 KiB pages.
+Checking fatal_signal_pending(current) instead avoids both spurious
+interruptions and non-idempotent retries.
 
-Passing fault->addr >> PAGE_SHIFT to gfn_round_for_level() here (or
-backporting the commit that initializes fault.gfn in
-kvm_mmu_do_page_fault()) would avoid this regression.
+[Severity: Low]
+Should Documentation/virt/kvm/devices/arm-vgic-its.rst be updated to list
+-EINTR in the KVM_DEV_ARM_VGIC_GRP_CTRL Errors table if this ioctl can now
+return -EINTR to userspace?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204180423.2168=
-641-1-pbonzini@redhat.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204175740.2153=
+746-1-pbonzini@redhat.com?part=3D3
