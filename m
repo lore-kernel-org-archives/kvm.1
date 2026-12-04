@@ -1,107 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390874;
-	b=XdE5KpgXWhztiqs1P+uz4HkJ3ZBx+Nfo2jgC04z4esjLdCAkn9F4UbqGj7fDQ37yIM6q
-	 EDjkJNY/eZfKO9OCvPkM/z+iuxCyfGHAaaKwFIrEUjBkREMUAoncgHKqFveJTTEa9d4k/
-	 8YmvKAD89ci9rbaPNqGbBW8uVQpspZBbseEI8bZbR7yLriHGfRXvTSLdGrF2tGkd6aRA/
-	 JqaPLqKeQpaqxWa4KmNs6HnkpGDVYVn540Z0UlEB9HwRSeKlXzNFc+A5z0AtvbklL9FP3
-	 2YzXinELN+yuEJITnfMtGW1+fhTn/wvO4jtButVRXKYwez3jIFzdC+ByMBwk/NlTZWw==
+	t=1796391837;
+	b=aPao0Xhcr6ntAovndGjCpvsom9bNszL0elYcN+LSPORH0kAFB2f6xQpeDA1EJuvNFO7u
+	 QT8KlS+rf5Zha5SwZnQMCX/1t2WsfksOvxxwTKYDkMtl/1WyXLC/bML4TaMICEOV2hp2W
+	 Z8TL++usIP57GV05fT8ATj1Kikx38mgfjYcJqCeJQuRgryW6BdtkWZjZQD4/in0pbtshT
+	 NCjF8jOrafejOUIpmF11Nz34I8QbOuaMFDypvPLH3afrAFAXxdET1ekrG90GbOJvsGAM6
+	 IkOeqxqSSy9OWwAs8qZl8abAeBgyOoG7boDlkn/vUbFacwIQA+wnsoKjEOG5ZYb3SCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390874;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=;
-	b=jfdquzN8T19CnjLg8sTfUjC+PjciZtC/2/GfEAXcl3taiJF7MWhMab2CQpQxbP3N1iIf
-	 5k0unJ5A7BoHpRpXxHwICJg2xXMMPzKgnY1C83bypkaVgJW0fzkTnbcuhS8prO6IM0jA1
-	 GSAGacQKtAAIB4s44DUMuhF8vF4og4fiqsxbnSW5hX3Ps2jr5tatwnL5vX/b09DNnVLYt
-	 Gp+c721pISLQ+qekCj216reN59rradc4T6wH77TSNXcBLYsTK4WR/hNdXvYEFvU+07C//
-	 WnrzCMNYE0BtZZI1OFfFfJC6cLlDTo6VQyaRi6NHMYQrme3megsatvJeLC9roWs6cCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391837;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=1UB7Ftn3n9IDdYAlOxYYuCJy7JJI4LDK0syGboHhoMU=;
+	b=41o4RyfFNbS9sKkme7SMWlhUGumKjwMboIrTzIgW/uRYcUOWW2F/xZo+WaCDkFGQ1LUI
+	 jqts3pVWqmylJzACYLOaVAwV3DwU4UQVoTeHjDAj+37mWGGEUCg7m5fdNqdScm5VgE+2h
+	 m5KLODo+pCtJgHmyv/3p8qRCD7JG0IpNRUMtI7gsN97bpzj4QWTaOqo5PtbqgHoqvBbLR
+	 0xxSsXjoIC572nopXQT3pUJXnA0wbXC6gs53dVZfpXMhyt0wZ5SNFDoT4fSR6qHFJFwE7
+	 6xRyu9/age34IFByA90n53JIygnHGfPeRRuauRdmimJ0yDnxxMTfsv5tKOYL3OZRRqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rXh1z/4x";
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="Njb3BG/B";
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D43606A32D
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 13:27:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D43606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C1A0606A322;
+	Fri,  4 Dec 2026 13:43:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C1A0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rXh1z/4x
-Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3b3fa8df5c4so424092a91.0
-        for <kvm@vger.kernel.org>; Fri, 04 Dec 2026 05:27:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390873; x=1796995673; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=;
-        b=rXh1z/4xBFEu8xY6Y3sz6/+Sch48bjosQzBvzq+L+6rJO4V5vhzi16PizE6q46OV4n
-         bP0y3LpqBqqoum5arQgOd8RKIllBf23XEh5uzIVHAyvv0ysmENXfE11E9HBpkSOP1cgF
-         2sgFG8njFRtuSuc/SLaY8hOMi+CrPuPi8dofzHX661YA5NKMSvyRq080sR0BaQAAX5ob
-         bYMRCb4CE68W77pLE4QVBQ/gF/aDiX7TQXSmUQpBFLJo5g8onKig3dTBnOjIHA5Lk63y
-         M+QcKz8laXwy/K6I7Pcx3lFXra1QsBcWD8agkeHv6Ch/iWuHvlbMa7NP0ZsTerLz/wAf
-         9ZqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390873; x=1796995673;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=;
-        b=ACyGSwQ7w4jyadE8QUswtotfXSCFuFwRtJ6hZPl97jFVslk/ClZCkjX0FMCB5ecAEv
-         t7tA9MhUopqHMxUJ5mLmhtpMqEH5Pl+iZFCmLUM+IenFbs7RXS0Nne82Onz+m+Lv+xN7
-         e9Z7PChNhr1on5yynb5p2SFDdALZKcYUlnmyVMYTFmcZyT3Nk0JPQ8uCf983NANlLZqs
-         e2Du6QMNdbyaEWjEsDhWDUU10Kew+RD4ZMPZacIy5IxidAsv/J8AX295L9iHEmb8+m8T
-         NToCYLnpOuHUQUsG3DpWwTpus8E1KhgwpUgj4C0/bAtGerngChiVjSMCTFf1z6h4TtPs
-         eFbA==
-X-Forwarded-Encrypted: i=1; AL+hErEZ8HcJwSna3+wP4NeTfBBFgmW/EFUVVpAr/B27+M5qoWWbeI5QLf+XqNcfl99TTviJZ34=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8Cht+O1jVVL2DY9HbDLF4DBbXlmyPGXP9D+2GC02+ElnVpGTO
-	sDrAGYpabqI8siz7EL1OQTaXYZ6mZVisywiRVhlMlhOKMkpy+61JstLA
-X-Gm-Gg: AZFdTZeWCsp7upfyaeFVWFrJA6AQHvSsgjJUnkN8rU/vM9fu4YEjZOi0AxH6zifkH/R
-	GOEvjfUPRD/LiHGT2h0JX9hofhkgo43+byHwF/u9JtW0e0uTLzf4OvSu9BdQ5T1kYz9PHytLtBm
-	zEtden1Njp3rtaM1dWM5eJCHFRyAOewpjHzeST4mFHrC0jZKGKWkPcysGXdZDYEohN6yWlReHDM
-	yEx0P+BVByElLsIZFN6XfmDoC0ejCYp3AT7hve83d1TheIXrcQcv3Lqla+Q/ehUIwBCCkrwZ6ov
-	SRMq4n/X6HnNvggBzihKYngKor62wpnbplafnD6MWK+J6rY3f9GwXyBEDQ0uXtPuX2vfhSPs/Mg
-	CAZRULf7AS+9VsxEmlHcKPG2Fam4r2326drwpY3Jt0tJowh672yayCbwVoxn6oUdJV/SaHmZUH0
-	y5KL9QChwidoQA6pyx6HG0D/KtRVt/xwhJE61rch1K/SCeYdiJPqmuVmAucOx/GtkyHuDvf9TD7
-	tvM1BGfeCvXk86/Maqa1iWqBBmDSFt2ZGKE7QBga1rLexcolcFUR5F5ReYnztLFa7qV2mn3RLaz
-	xpn+qVfGqI/d1ef1nOjMSHpfS48sTeTb7A==
-X-Received: by 2002:a17:90b:580b:b0:3ac:95d7:2fa5 with SMTP id 98e67ed59e1d1-3b5e0695f7emr1816217a91.44.1796390872969;
-        Fri, 04 Dec 2026 05:27:52 -0800 (PST)
-Received: from [127.0.1.1] ([2401:c080:1400:1cd5:5400:7ff:fe1a:9a4c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54888sm3991646a91.11.2026.12.04.05.27.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:27:52 -0800 (PST)
-From: "Bingyu.Xian" <shanbeeyoo@gmail.com>
-To: Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>
-Cc: Andrew Jones <andrew.jones@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Shuah Khan <shuah@kernel.org>,
-	Quan Zhou <zhouquan@iscas.ac.cn>,
-	"Bingyu . Xian" <shanbeeyoo@gmail.com>,
-	kvm-riscv@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] KVM: selftests: riscv: Add G-stage binary stats test
-Date: Fri,  4 Dec 2026 21:26:51 +0800
-Message-Id: <20261204132651.413976-3-shanbeeyoo@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204132651.413976-1-shanbeeyoo@gmail.com>
-References: <20261204132651.413976-1-shanbeeyoo@gmail.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Njb3BG/B
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BZ29Z2002570;
+	Fri, 4 Dec 2026 13:43:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=1UB7Ft
+	n3n9IDdYAlOxYYuCJy7JJI4LDK0syGboHhoMU=; b=Njb3BG/BBUO7U2hlIHjdaM
+	UERKKYto1dRjX3DRWInUQE64Nt1+Np5q9xRAbDR+SgIPcyHsDOIIHYrqdQccXBDP
+	7RLiVOX+IvBcTppAFWSQ8ub/px+BmXk11JFkLI4Q79yXO6EnVH7YRj4LgjOhNrcu
+	bnvybNhk4Q5lpab9+j+TloDic6qHK2uf2XrEtv7SY40VFLcOz3CmpiayFTs8ajjr
+	3cbA3UAQUC1Qls16yRYf+r0Yhwr0UVT/KGNS4dcBHFBd1BYvr5xe+iAnRSbHo4p3
+	bilekcI3pjOrWqEYmJfv+KP0lQcWRn8BJ6sCja1YEpljg6p+EXh8eWnE3+SUnAOQ
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgg1yw3-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 13:43:26 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJNBn3120332;
+	Fri, 4 Dec 2026 13:43:25 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jbnggj81n-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 13:43:25 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4DhHQE56164778
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 13:43:17 GMT
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id EC5F62004B;
+	Fri,  4 Dec 2026 13:43:16 +0000 (GMT)
+Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4A72620040;
+	Fri,  4 Dec 2026 13:43:16 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 13:43:16 +0000 (GMT)
+Message-ID: <af65e242-baf4-4a1c-96ff-e76a85a4898c@linux.ibm.com>
+Date: Fri, 4 Dec 2026 14:43:15 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -111,201 +85,312 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/25] KVM: s390: arm64: System Registers
+To: Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
+        Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+        Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas
+ <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev
+ <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Friedrich Welter <fritz@linux.ibm.com>,
+        Gautam Gala <ggala@linux.ibm.com>,
+        Hariharan Mari <hari55@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Nico Boehr <nrb@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org,
+        Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+        Jens Remus <jremus@linux.ibm.com>
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: YpJQp-iyK9eFfgfCk21RwLErm9c6p-cm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1NCBTYWx0ZWRfX0tuWGoBCvEiL
+ 4xCN7rCKZI7MQZiOlqSLDtTmsXKqMbdCSkpxkLOrZsaxYAZ3Dl4qQ/BJwAwPJQZ0cy+wlM+teLr
+ 4pKSDrL0aR6/8mo/jzDFR3EtJgPFziM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1NCBTYWx0ZWRfX2eVw7Z/O/5yM
+ 59j8BAv+cwGnkc0mOUO42MeS+dKNpXCB8onVGIZett+jtTYd7UreWq//lgY4PFiwDyiPCU3xH/S
+ VyiJmwdmAnK1jh091MDMj+D4S30oEdZkaewMsrDSLpRoA/qsVWYeH3vLj488uQgjDuJIiZxO1X2
+ f/OfWZYE1TLSMcWREA1H9qnsX7lHc2RIyhhfZ7gCiufuwNI39eKCXFXQJa/VCLES602w1ER666t
+ vjig8icgZo6J9AD8sLPqZcTixj/ZtdVVI/0BSSMFRYarsK0TYeqJIKBnYOtuQAwvXqCrrvI17qo
+ CLlXDwP22UUkbgqeUtBcDn0MqHTLZ32AX9F7YX4mL4buvEZ2CLQlJE/eekyrCR9rmNQP7+LpOG8
+ IhHXUpDVVtrNkEh6EW8325JjnSSfBy1wnjIAteNzbsNFyUgUjjmd9JuQXDltkNN3fGfqmMAfKuc
+ 7+eNMry8NNLVi1YDnrw==
+X-Authority-Analysis: v=2.4 cv=PaJqFShd c=1 sm=1 tr=0 ts=6b12c37e cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=PY6uMlIniNe_lD44Dn4A:9 a=tp4kGABQoYN-z-1a:21
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: YpJQp-iyK9eFfgfCk21RwLErm9c6p-cm
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ malwarescore=0 phishscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040054
 
-Add a RISC-V KVM selftest exercising the per-VM G-stage binary stats
-counters (pgtable_pages, pages_4k, pages_2m, pages_1g) across initial
-VM creation, 4K pre-faulting, dirty-log write-protection, 2M THP eager
-splitting when enabled and backed by transparent huge pages, and
-memslot removal.
+Am 27.11.26 um 15:22 schrieb Steffen Eiden:
+> Add system register handling for KVM/arm64 on s390. Share KVM/arm64
+> code, introduce ARM guest management functions for s390 hosts, and
+> implement host system register & exception handling.
+> 
+> This is the second series on the way to arm64 guests on s390. The first
+> series laid the KVM foundation (basic module, vCPU run, simple page
+> faults) and is included in v7.4. This series builds the system register
+> layer on top and closes the biggest of the remaining gaps towards a
+> functional guest support.
+> 
+> On top of master this series requires one patch[1] not yet merged in
+> order to build clean.
+> 
+> The series applies without those patches on master but the build will
+> fail or trigger warnings w/o those patches.
+> 
+> Regarding merging:
+> 
+> Patches 1-10 can/should go via the KVM/arm64 tree. Note that PATCH 8 is
+> an s390 patch but is is required so be at this position. Otherwise, s390
+> will not compile when patch 10 is applied until patch 18. And I cannot
+> palce it before as the patch needs some stuff from the just shared
+> headers in PATCH 07.
+> 
+> Patches 11-25 can then be picked by KVM/s390. Those require the
+> perquisite patch [1] mentioned above.
+> 
+> A branch  with the prerequisite and this series is available at
+> kernel.org [2]. Another series may be added on top to that branch soon.
+> 
+> Changes in detail:
+> 
+> arm64:
+> 
+> Refactor the id register fields in arch_vcpu into a dedicated structure
+> such that it can be reused by s390. Refactor detection of the number of
+> sysregs. Mark sysreg related code as shared.
+> 
+> A few code pieces are moved inside arm headers/code to reduce the amount
+> of shared sections. This adds a bit of churn in the diff but reduces the
+> shared marker __churn__ at the end.
+> 
+> The shared regions deliberately contain more code and more headers than
+> s390 currently needs. Larger contiguous regions mean less churn whenever
+> the surrounding arm64 code changes. Some of this code will be used by
+> later series anyways. Some of the shared code will probably never be
+> reused by s390 at all. I trust the compiler to remove it. The reduced
+> churn outweighs this drawback. Since unused function checking is
+> disabled for shared code [3], sharing more than required does not
+> introduce warnings once everything is merged.
+> 
+> s390:
+> 
+> Add s390 instruction support for ARM guest management: easr/sasr for
+> system register access, QAAF for feature queries, and ptff extensions
+> for guest time handling.
+> 
+> Implement complete sysreg handling for s390 including feature
+> sanitisation, register enumeration and access, exception injection, and
+> finalized page fault handling. For now s390 maintains its own sysreg
+> table but I intend to share the table with arm as soon as possible.
+> 
+> Emulation:
+> 
+> Guest accesses to ID registers are trapped and served from a sanitized
+> copy of the QAAF query results, using the ID register sanitisation and
+> finalisation infrastructure shared with arm64. Userspace sees and
+> controls guest ID registers with the usual semantics. After the first
+> vCPU run the values are final. All other system registers live in the
+> SAE save area and are accessed by the host via EASR/SASR, either on
+> guest traps or through the one-reg/two-reg UAPI. The save area itself is
+> initialized from the QAAF-provided initial save area.
+> 
+> Exception handling:
+> 
+> Unsupported or invalid guest actions now raise proper arm64 exceptions
+> instead of failing exits. Page faults beyond the guest's address limits
+> are injected as address size faults or synchronous external aborts,
+> mirroring arm64's kvm_handle_guest_abort() injected faults re-enter the
+> guest with the pending exception instead of exiting to userspace.
+> 
+> Features and userspace:
+> 
+> SVE is offered to guests at 128-bit vector length, backed by s390's
+> Vector Extension. Pointer authentication is passed through where
+> hardware support exists. The AEF capabilities are reported under
+> /sys/firmware/aef/, including the raw QAAF query results.
+> 
+> 	Steffen
+> 
+> [1] https://lore.kernel.org/all/20261105-insn-v2-1-ff27987aa212@linux.ibm.com
+> [2] https://git.kernel.org/pub/scm/linux/kernel/git/kvms390/linux.git/log/?h=sae
+> 
+> ---
+> Changes in v4:
+> arm64:
+> - split up id register refactroing into two: defineing helpers, then
+>    creating the new struct (marc)
+> - New patch "arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds"
+>    to fix the arm64 (compat) vDSO build, which dies on -Wundef/-Werror
+>    when the sharing marker is unset.
+> - OSLSR conversion: also update the tools copy of sysreg.h
+> 
+> s390:
+> - The guest PT offset (EPD) is now tracked per-VM instead of per-vcpu.
+> - vcpu_reset_hcrx() is now non-static, runs after the feature set has
+>    been restricted (vcpu run pid change), and sets HCRX_EL2_MSCEn
+>    unconditionally, depending on MOPS
+> - Feature sanitisation: ARM64_HAS_HCR_NV1 no longer probes
+>    ID_AA64MMFR4_EL1.E2H0 and reports false, matching the other
+>    non-emulatable capabilities.
+> - AEF sysfs: dropped the redundant sae_avail/ptff_avail/edat2_avail
+>    attributes
+> - Authorship fixes: range-check asm macro patch is solely authored by
+>    Jens Remus. SVE patch authorship now credits Friedrich Welter.
+> - more smaller issues resolved
+> 
+> - Collected Reviewed-by tags from Joey Goulyand rebased onto master
+> - Link to v3: https://lore.kernel.org/r/20261106-sysreg-v3-0-75e95980fb10@linux.ibm.com
+> 
+> Changes in v3:
+> - rebase into 7.4-rc2 (including the first batch of arm on s390 patches)
+> - guard style changed from `#ifdef ARM64_S390_COMMON` to `#if ARM64_S390_COMMON == 1`
+> - Improve and clarify commit messages
+>   arm64:
+> - generate OSLSR definitions
+> - consolidate more shared sections by:
+>    - moving some code in beforehand
+>    - deliberately adding more code/header than required.
+>      due to [3] there will not be any unused warnings when merged.
+> - reduce sharing churn
+> 
+> s390
+> - streamline sasr/easr instruction generation and use
+> - aef_info() aggregate removed; new minimal aef_usable()/aef_gisrsa() API
+> - qaaf enum numbering reorganized, on reserved field was incorrectly
+>    identified as a register.
+> - aef.c no longer aggregates or gates on CONFIG_KVM_S390_ARM64.
+> - spectre.c stubs replaced with real queries of sanitized ID regs.
+> - Many new sys_reg_descs entries
+> - QAAF init save area: save area now memcpy'd from cached aef_gisrsa()
+>    instead of kvm_vcpu_init_save_area()
+> - improved pagefault handling
+> - reworked SVE helpers
+> - fixed various smaller bugs
+> - Link to v2: https://lore.kernel.org/all/20260831145536.913567-1-seiden@linux.ibm.com/
+> 
+> Changes in v2:
+> - rework the entire sharing code concept to use marker instead of moving
+>    code.
+> 
+> ---
+> Friedrich Welter (1):
+>        KVM: s390: arm64: Implement SVE for arm guests
+> 
+> Jens Remus (1):
+>        s390: Add range check asm macro
+> 
+> Steffen Eiden (23):
+>        KVM: arm64: Route VM ID register accesses through helpers
+>        KVM: arm64: Refactor idreg caching into dedicated structure
+>        KVM: arm64: Extract number of sys_reg_desc into a constant
+>        arm64: sysreg: Convert OSLSR to automatic register generation
+>        arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
+>        arm64: Prepare headers for sysreg sharing with s390
+>        arm64: Share system register related headers and functions with s390
+>        KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
+>        KVM: arm64: Prepare sys_regs.c for sharing with s390
+>        KVM: arm64: Share system register code with s390
+>        s390: tools: Share arm64/kvm headers
+>        s390: Read/write ARM system registers
+>        s390: Query arm guest time
+>        KVM: s390: arm64: Query Available Arm features
+>        KVM: s390: arm64: Verify machine feature set before loading
+>        KVM: s390: arm64: Implement feature sanitisation
+>        KVM: s390: arm64: Implement arm system register managing infrastructure
+>        KVM: s390: arm64: Integrate system registers into the host
+>        KVM: s390: arm64: Use QAAF init save area
+>        KVM: s390: arm64: Implement exception injection
+>        KVM: s390: arm64: Finalize page fault handling
+>        KVM: s390: arm64: Promote PTRAUTH capability
+>        s390: Report AEF features to sysfs
+> 
+>   Documentation/ABI/testing/sysfs-firmware-aef |  51 ++
+>   arch/arm64/include/asm/cache.h               |   3 +
+>   arch/arm64/include/asm/cputype.h             |   3 +
+>   arch/arm64/include/asm/kvm_emulate.h         |   5 +-
+>   arch/arm64/include/asm/kvm_host.h            | 101 +++-
+>   arch/arm64/include/asm/spectre.h             |  13 +-
+>   arch/arm64/include/asm/sysreg.h              |  12 +-
+>   arch/arm64/kernel/vdso32/Makefile            |   2 +
+>   arch/arm64/kvm/arm.c                         |   3 +
+>   arch/arm64/kvm/config.c                      |  12 +-
+>   arch/arm64/kvm/guest.c                       |  11 +-
+>   arch/arm64/kvm/hyp/nvhe/pkvm.c               |  10 +-
+>   arch/arm64/kvm/hyp/nvhe/sys_regs.c           |   5 +-
+>   arch/arm64/kvm/sys_regs.c                    | 113 ++--
+>   arch/arm64/kvm/sys_regs.h                    |   1 +
+>   arch/arm64/tools/sysreg                      |  14 +
+>   arch/s390/include/arm64/kvm_emulate.h        |   2 +
+>   arch/s390/include/arm64/kvm_hyp.h            |  18 +
+>   arch/s390/include/arm64/kvm_nested.h         |   5 +
+>   arch/s390/include/arm64/sys_regs.h           |   9 +
+>   arch/s390/include/asm/aef.h                  |  12 +
+>   arch/s390/include/asm/insn-common-asm.h      |  28 +
+>   arch/s390/include/asm/kvm_host_arm64.h       | 238 +++++++-
+>   arch/s390/include/asm/kvm_host_arm64_types.h | 115 ++++
+>   arch/s390/include/asm/sae-asm.h              |  45 ++
+>   arch/s390/include/asm/sae.h                  |  93 +++
+>   arch/s390/include/asm/timex.h                |  53 ++
+>   arch/s390/kernel/Makefile                    |   2 +-
+>   arch/s390/kernel/aef.c                       | 192 +++++++
+>   arch/s390/kernel/dis.c                       |   1 +
+>   arch/s390/kvm/arm64/Makefile                 |   7 +-
+>   arch/s390/kvm/arm64/Makefile.gen             |   3 +-
+>   arch/s390/kvm/arm64/arm.c                    | 107 +++-
+>   arch/s390/kvm/arm64/exception.c              | 109 ++++
+>   arch/s390/kvm/arm64/feature.c                | 178 ++++++
+>   arch/s390/kvm/arm64/feature.h                |  97 ++++
+>   arch/s390/kvm/arm64/guest.c                  | 268 ++++++++-
+>   arch/s390/kvm/arm64/handle_exit.c            |   1 +
+>   arch/s390/kvm/arm64/inject_fault.c           |  65 ++-
+>   arch/s390/kvm/arm64/mmu.c                    |  74 ++-
+>   arch/s390/kvm/arm64/qaaf.c                   |  85 +++
+>   arch/s390/kvm/arm64/qaaf.h                   |  12 +
+>   arch/s390/kvm/arm64/reset.c                  |  72 +++
+>   arch/s390/kvm/arm64/spectre.c                |  51 ++
+>   arch/s390/kvm/arm64/sys_regs.c               | 831 +++++++++++++++++++++++++++
+>   arch/s390/kvm/arm64/trace.h                  |  50 ++
+>   arch/s390/tools/Makefile.arm64h              |  11 +-
+>   arch/s390/tools/opcodes.txt                  |   3 +
+>   include/kvm/arm_arch_timer.h                 |   3 +
+>   tools/arch/arm64/include/asm/sysreg.h        |  12 +-
+>   50 files changed, 3052 insertions(+), 159 deletions(-)
+> 
+> base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+> change-id: 20261106-sysreg-d6adf0cd34d4
+> prerequisite-message-id: 20261105-insn-v2-1-ff27987aa212@linux.ibm.com
+> prerequisite-patch-id: ed28ef94c9056cb81bb738f1b54745d012cb613f
 
-Assisted-by: YuanSheng: deepseek-v4-pro
-Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Bingyu.Xian <shanbeeyoo@gmail.com>
----
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/riscv/gstage_stats_test.c   | 158 ++++++++++++++++++
- 2 files changed, 159 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/riscv/gstage_stats_test.c
-
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 283c59d76..878384476 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -236,6 +236,7 @@ TEST_GEN_PROGS_s390 += s390/irq_injection
- TEST_GEN_PROGS_riscv = $(TEST_GEN_PROGS_COMMON)
- TEST_GEN_PROGS_riscv += riscv/sbi_pmu_test
- TEST_GEN_PROGS_riscv += riscv/ebreak_test
-+TEST_GEN_PROGS_riscv += riscv/gstage_stats_test
- TEST_GEN_PROGS_riscv += access_tracking_perf_test
- TEST_GEN_PROGS_riscv += arch_timer
- TEST_GEN_PROGS_riscv += coalesced_io_test
-diff --git a/tools/testing/selftests/kvm/riscv/gstage_stats_test.c b/tools/testing/selftests/kvm/riscv/gstage_stats_test.c
-new file mode 100644
-index 000000000..1b74edd50
---- /dev/null
-+++ b/tools/testing/selftests/kvm/riscv/gstage_stats_test.c
-@@ -0,0 +1,158 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * RISC-V KVM G-stage binary stats test.
-+ *
-+ * Verify that per-VM G-stage page table and leaf mapping statistics
-+ * (pgtable_pages, pages_4k, pages_2m, pages_1g) stay accurate across
-+ * 4K mapping, write-protection, huge-page splitting, and memslot removal.
-+ */
-+#include <stdint.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
-+
-+#include "kvm_util.h"
-+#include "kselftest.h"
-+#include "test_util.h"
-+
-+#define TEST_SLOT		1
-+#define TEST_GPA		0x10000000ULL
-+#define TEST_NR_4K_PAGES	16
-+
-+#define TEST_HUGE_SLOT		2
-+#define TEST_HUGE_GPA		0x20000000ULL
-+#define SZ_2M			(2ULL * 1024 * 1024)
-+#define TEST_NR_2M_PAGES	(SZ_2M / 4096)
-+
-+static void pre_fault_range(struct kvm_vcpu *vcpu, u64 gpa, u64 size)
-+{
-+	struct kvm_pre_fault_memory range = {
-+		.gpa = gpa,
-+		.size = size,
-+		.flags = 0,
-+	};
-+
-+	while (range.size) {
-+		int ret = __vcpu_ioctl(vcpu, KVM_PRE_FAULT_MEMORY, &range);
-+
-+		TEST_ASSERT(!ret, "KVM_PRE_FAULT_MEMORY failed: %d (gpa=0x%llx, rem=0x%llx)",
-+			    ret, (unsigned long long)range.gpa,
-+			    (unsigned long long)range.size);
-+	}
-+}
-+
-+static void test_4k_lifecycle(void)
-+{
-+	struct kvm_vm *vm;
-+	struct kvm_vcpu *vcpu;
-+	u64 pgtable_init, pgtable_mapped;
-+	u64 expected_root_pages = 16384 / getpagesize();
-+	void *hva;
-+
-+	vm = vm_create_barebones();
-+	vcpu = __vm_vcpu_add(vm, 0);
-+
-+	pgtable_init = vm_get_stat(vm, pgtable_pages);
-+	TEST_ASSERT_EQ(pgtable_init, expected_root_pages);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
-+
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, TEST_GPA,
-+				    TEST_SLOT, TEST_NR_4K_PAGES, 0);
-+	hva = addr_gpa2hva(vm, TEST_GPA);
-+	memset(hva, 0x5a, TEST_NR_4K_PAGES * 4096);
-+
-+	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
-+
-+	pgtable_mapped = vm_get_stat(vm, pgtable_pages);
-+	TEST_ASSERT(pgtable_mapped > pgtable_init,
-+		    "Expected pgtable_pages (%llu) > initial (%llu)",
-+		    (unsigned long long)pgtable_mapped,
-+		    (unsigned long long)pgtable_init);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
-+
-+	/* Re-faulting and write-protecting must not drift leaf counts. */
-+	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+
-+	vm_mem_region_set_flags(vm, TEST_SLOT, KVM_MEM_LOG_DIRTY_PAGES);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+
-+	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+
-+	vm_mem_region_delete(vm, TEST_SLOT);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
-+
-+	kvm_vm_free(vm);
-+	ksft_test_result_pass("4k_mapping_and_unmap\n");
-+}
-+
-+static void test_2m_split_lifecycle(void)
-+{
-+	struct kvm_vm *vm;
-+	struct kvm_vcpu *vcpu;
-+	u64 pgtable_before_split, pages_2m_mapped, pages_4k_mapped;
-+	void *hva;
-+
-+	vm = vm_create_barebones();
-+	vcpu = __vm_vcpu_add(vm, 0);
-+
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS_THP, TEST_HUGE_GPA,
-+				    TEST_HUGE_SLOT, TEST_NR_2M_PAGES, 0);
-+	hva = addr_gpa2hva(vm, TEST_HUGE_GPA);
-+	madvise(hva, SZ_2M, MADV_HUGEPAGE);
-+	memset(hva, 0xa5, SZ_2M);
-+
-+	pre_fault_range(vcpu, TEST_HUGE_GPA, SZ_2M);
-+
-+	pages_2m_mapped = vm_get_stat(vm, pages_2m);
-+	pages_4k_mapped = vm_get_stat(vm, pages_4k);
-+	pgtable_before_split = vm_get_stat(vm, pgtable_pages);
-+
-+	if (pages_2m_mapped == 1) {
-+		TEST_ASSERT_EQ(pages_4k_mapped, 0);
-+
-+		if (get_kvm_param_bool("eager_page_split")) {
-+			/* Enabling dirty logging eagerly splits the 2M leaf into 512 4K leaves. */
-+			vm_mem_region_set_flags(vm, TEST_HUGE_SLOT, KVM_MEM_LOG_DIRTY_PAGES);
-+			TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+			TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_2M_PAGES);
-+			TEST_ASSERT_EQ(vm_get_stat(vm, pgtable_pages), pgtable_before_split + 1);
-+		}
-+
-+		vm_mem_region_delete(vm, TEST_HUGE_SLOT);
-+		TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+		TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+		ksft_test_result_pass("2m_thp_and_dirty_log_split\n");
-+	} else {
-+		TEST_ASSERT_EQ(pages_2m_mapped, 0);
-+		TEST_ASSERT_EQ(pages_4k_mapped, TEST_NR_2M_PAGES);
-+
-+		vm_mem_region_delete(vm, TEST_HUGE_SLOT);
-+		TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+		ksft_test_result_pass("2m_slot_4k_fallback_and_unmap\n");
-+	}
-+
-+	kvm_vm_free(vm);
-+}
-+
-+int main(void)
-+{
-+	ksft_print_header();
-+
-+	TEST_REQUIRE(kvm_has_cap(KVM_CAP_BINARY_STATS_FD));
-+	TEST_REQUIRE(kvm_has_cap(KVM_CAP_PRE_FAULT_MEMORY));
-+
-+	ksft_set_plan(2);
-+
-+	test_4k_lifecycle();
-+	test_2m_split_lifecycle();
-+
-+	ksft_finished();
-+}
--- 
-2.34.1
-
-
+So I queued 11-25 (with 18 and 19 as v5) plus the kerneldoc fixup from Heiko
+to kvms390/next.
