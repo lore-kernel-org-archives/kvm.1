@@ -1,74 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407198;
-	b=UmuL463jBBEqQs3GMxbONsHiz15Q84rpEEGQR0DvSwBPWPitcGdkx8OkqdM56fHDMFBx
-	 WyWGtKJciiDqevUbjiElDsmmDOsEILmRaWkhDVrjZpfCmWxQJAeSEf24tjMfTBO8kDD4E
-	 n0s9Tp8BOE0vmtqN6/UuVb+lVnrD029fUNGOknVU/5CkicS1vrlUIf8bI3BlnZBRMl3mN
-	 qUE6q0ezsCgO44FnOP0yKyxCjx6lY+0MO0caMdOebbkejByqOgZKsUvap6X9+nw1eXHtH
-	 9itkVgA03moDW8nuVjRgSOa6me5nEOGwUVgJ80t3KO+78KP4T2BMaXBhGj3I3M3m1mw==
+	t=1796407203;
+	b=GA9H+ofIB+PcZcd/OLMnLYpLcxIaAcPm8SGO/tl6Vrk8mu2rzxiq+wSeSiEPHcspMDPJ
+	 xIQ7NJTi+QsX5XzD7yeNIaDFWeGsm0eUBXRc0nzWNzK9VMMJuL67RwhL2VfQaCFpCWIHw
+	 vZOsSbTEiVHBWjE2ZFxkTtevCUt/Z5wcAdC6moUdiAW7Yc321E7blnxaVeYToEgrMvdgl
+	 QkQ424Bnlcx8iwQ8ekcQMQ990vT9Gnic31JwOnRU+tpsPeKXh082dAdtJa16T0pzqbqUk
+	 xuG1gw+IwhunMiwthy4XpRFiI9jRdLeMhGuLFRm8ZKMQtUqe7eRBziG+awtUEVcFpVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407203;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=SKMaMvyjE22tds+MGR+f7h/E0JerFpDIvf6u5sCk3wY=;
-	b=EmBRlMJXeuz2gksaaUZcu8WFP21SYe4KyYVIce31zxFKjz9k7iBpoqr2CqS4hgepxEjE
-	 0Xd/c34k3jrAJOpXQcDAj1o1v1CL1+CLYbsLytrPQORYdMBoA/UpSAeUf5WBfiGOpfpre
-	 NRGmBxFZ9mKFJXihKKMtCfiq0JOXJ7wKD/lHm+QybFdQVJ5bj5O4e77HNXGKTGNAE+JoO
-	 B1GTbzSq0otVITY9JhEMtDxBv72M4r1yEJ7eRgqLPMgWtwz/qOUR2RLqzeF9ah90nF2LY
-	 biz0wwMbnCtX6cxegSr238pqxJISDLGGVdUALnGLoty26n6Jsc3xZH0LYmkIAoJgCPQ==
+	bh=osJCEkzqNxoNru4IBmhS6DCAi7mbwCRqmtspPv99dY0=;
+	b=GkzaZHwhhUL5GuQiHOl3QvTQwyKstG0UZ9APK0wD8wbO3m9wZTKqhELh1/L/6WQWJawg
+	 vSYtlnMFZMoltvkI96N9ZLPl7PWdYZuntl/iY2Avv2lvyGcCxhKeWKcqyBqYbcrY+vjmH
+	 ZkrbsPXxAMauz0PmAvkQkJixjvj+/0I9PqDSiXwHO0xGdvFPeSoslZn7cSs+zY4H/L/7x
+	 U7MMrsMO48RKAiJVz3SQWyjqcAIGQ/Q227LJen2ObT95ceI4EERDwtilmJB5Iw7wStoOk
+	 LUQ5arO2DI+UC0WV37JlwGGnuVnGFDIFT+9wfYdPBtkTTwC1d8r2Ql2YOOPXRKW8hew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dd8QoL8F;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g0TxHh8a;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3411606A688
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 17:59:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3411606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E636606A693
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 18:00:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E636606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dd8QoL8F
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g0TxHh8a
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407198;
+	s=mimecast20190719; t=1796407202;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=SKMaMvyjE22tds+MGR+f7h/E0JerFpDIvf6u5sCk3wY=;
-	b=dd8QoL8FIo841qM/7YQavew3tGRtdKQft9R3Rq3zISiDr2VKIDGgs8FtWyXz1okymRaGvd
-	k8sMQ7jn2+avH8BHEnPG9js7jQwLf6fvWWMGRJVjh2L7NyjcFH0UeovFp3sl3cQ4AeDSCn
-	FuINXE7ZAjIft+RNvTreR9Dn9OD7hrs=
+	bh=osJCEkzqNxoNru4IBmhS6DCAi7mbwCRqmtspPv99dY0=;
+	b=g0TxHh8aezdojfoEKtErGjCxUXrBhTYgmUPsfBegl0f5y2hU7pvamqg0771KKO2VRWFBKa
+	jdRCODjizBvhKF82xUsOWlq3Esk4AXqtIcdMfR+TcE3PkOf+/mh2fytyemk24aaMhwQsXY
+	E8gOM1TWcZw8DyfTIEs8I8398L95hb4=
 Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-516-eNBQ2PIxMLWtjc5IDen8pQ-1; Fri,
- 4 Dec 2026 17:59:53 +0000
-X-MC-Unique: eNBQ2PIxMLWtjc5IDen8pQ-1
-X-Mimecast-MFC-AGG-ID: eNBQ2PIxMLWtjc5IDen8pQ_1796407191
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-456-Tp_u9mQPNTCW-mvYwVPmqA-1; Fri,
+ 4 Dec 2026 17:59:57 +0000
+X-MC-Unique: Tp_u9mQPNTCW-mvYwVPmqA-1
+X-Mimecast-MFC-AGG-ID: Tp_u9mQPNTCW-mvYwVPmqA_1796407195
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C8E5418A9C79;
-	Fri,  4 Dec 2026 17:59:51 +0000 (UTC)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2BBA01909059;
+	Fri,  4 Dec 2026 17:59:55 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 548E3BB9;
-	Fri,  4 Dec 2026 17:59:50 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id DBA47BAC;
+	Fri,  4 Dec 2026 17:59:53 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
 Cc: Sean Christopherson <seanjc@google.com>,
-	stable@vger.kernel.org,
-	Sashiko Bot <sashiko-bot@kernel.org>
-Subject: [PATCH 09/17] KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event channel
-Date: Fri,  4 Dec 2026 18:59:22 +0100
-Message-ID: <20261204175930.2154542-10-pbonzini@redhat.com>
+	stable@vger.kernel.org
+Subject: [PATCH 11/17] KVM: WARN if there are in-flight memslot updates when a VM's process exits
+Date: Fri,  4 Dec 2026 18:59:24 +0100
+Message-ID: <20261204175930.2154542-12-pbonzini@redhat.com>
 In-Reply-To: <20261204175930.2154542-1-pbonzini@redhat.com>
 References: <20261204175930.2154542-1-pbonzini@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
@@ -85,51 +84,56 @@ X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
 From: Sean Christopherson <seanjc@google.com>
 
-When setting a Xen event channel from a kthread, get a reference to the
-VM's mm prior to borrowing the mm, and bail with -EFAULT if the mm is dead
-or dying.  The VM's irqfds are deactivated only when the VM itself is dying,
-i.e. the worker can trigger event channel writes if the VM's process exits
-before the VM itself is destroyed.
+Move the sanity check on there being no outstanding memslot updates from VM
+destruction to kvm_mmu_notifier_release(), i.e. WARN if there are
+outstanding memslot updates when the VM is dying *or* the owning process is
+exiting.  KVM subtly already guarantees (and relies on!) memslot updates to
+be mutually exclusive with the mm dying.
 
-Note, there's no need to use mmput_async(), as kvm_xen_set_evtchn() borrows
-an mm if and only if it's already running in a workqueue.
+If KVM unregistered its mmu_notifier between .invalidate_range_start() and
+.invalidate_range_end(), then the invalidate count would be left elevated
+until the VM is destroyed, but if there were an outstanding memslot update,
+it would be impossible for the VM to be destroyed.
 
-Fixes: 14243b387137 ("KVM: x86/xen: Add KVM_IRQ_ROUTING_XEN_EVTCHN and event channel delivery")
+Opportunistically change the WARNs to WARN_ON_ONCE() so that a KVM bug
+doesn't unintentionally DoS the host due to spamming dmesg (hanging a task
+is bad enough).
+
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko Bot <sashiko-bot@kernel.org>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261120195742.55768-2-seanjc@google.com
+Link: https://patch.msgid.link/20261120195742.55768-4-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- arch/x86/kvm/xen.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ virt/kvm/kvm_main.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
-index 6aa00f746cba..0e8ca3e4681c 100644
---- a/arch/x86/kvm/xen.c
-+++ b/arch/x86/kvm/xen.c
-@@ -1984,6 +1984,9 @@ static int kvm_xen_set_evtchn(struct kvm_xen_evtchn *xe, struct kvm *kvm)
- 		if (WARN_ON_ONCE(current->mm))
- 			return -EINVAL;
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index 4f62287d4dd9..4592d2f45758 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -882,6 +882,14 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
+ 	struct kvm *kvm = mmu_notifier_to_kvm(mn);
+ 	int idx;
  
-+		if (!mmget_not_zero(kvm->mm))
-+			return -EFAULT;
++	/*
++	 * No threads can be waiting in kvm_swap_active_memslots() as KVM only
++	 * allows KVM_SET_USER_MEMORY_REGION{,2} in process context, and only
++	 * from the process that created the VM, i.e. to @mm.  If @mm is dying,
++	 * then there can't possibly be outstanding memslot updates.
++	 */
++	WARN_ON_ONCE(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
 +
- 		kthread_use_mm(kvm->mm);
- 		mm_borrowed = true;
- 	}
-@@ -2015,8 +2018,10 @@ static int kvm_xen_set_evtchn(struct kvm_xen_evtchn *xe, struct kvm *kvm)
- 		srcu_read_unlock(&kvm->srcu, idx);
- 	} while(!rc);
- 
--	if (mm_borrowed)
-+	if (mm_borrowed) {
- 		kthread_unuse_mm(kvm->mm);
-+		mmput(kvm->mm);
-+	}
- 
- 	return rc;
- }
+ 	idx = srcu_read_lock(&kvm->srcu);
+ 	kvm_arch_flush_shadow_all(kvm);
+ 	kvm_arch_guest_memory_reclaimed(kvm);
+@@ -1299,7 +1307,6 @@ static void kvm_destroy_vm(struct kvm *kvm)
+ 	 * notifier between a start() and end(), then there shouldn't be any
+ 	 * in-progress invalidations.
+ 	 */
+-	WARN_ON(rcuwait_active(&kvm->mn_memslots_update_rcuwait));
+ 	if (kvm->mn_active_invalidate_count)
+ 		kvm->mn_active_invalidate_count = 0;
+ 	else
 -- 
 2.56.1
 
