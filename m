@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388271;
-	b=zif6Pxwcq93nlrliA479nc01XOZMuZ2gScdHogThsJ7/TzM1YQ3qdQ4+8zHxsaPpQY22
-	 ZUeqNYPAqOTxy4hmgECy8beV1afrr8GJ3V6X1d3vD6PnmhACCrVkvjhOASD9VO83Y00na
-	 2Q1o+lYg518HMtRyoMg9IGSjufoYHzSTO8O/rRsxdfE985SfdcWeJppgJyVnvczlr2RpD
-	 +p06Cil64R5yqquo4jWfp98mOJm0TeT/CPeclPTpcZQ8bxMFvaV++NJA2VjHhaizl7QEp
-	 U8/0QhjWMxpw/78ylbzwM6KkIF/C9Qkx0SO2uOmIPaKNEilOC7lE7Bn0H6UT/WWEuKA==
+	t=1796388578;
+	b=gkNzMcGH5biF71z8Y6SxEBR413QuvjsumFh9axadUZ/6lAVugOOyrxOOLrF96NATUlpZ
+	 qXiCbQAwKRLFsKILSmHhmNUhKn7HzkR83iOXjvc8K9TLjTE/qkd01eMSSEhPVbS+C2H5d
+	 O48RAwPuosXAYqU5fhVpb+HHj0Ux9XXJzkXv9GEV7ReLa5GWkhO2u9taGyEpeMw8WANQP
+	 W52TdkNVEeW+VrJrHRNzbpl5/vkzSw2sOqBHJ5wrbn9vH0pz9BEMgMNQi3Bbm8qXvwOKo
+	 QAXUrpiCfpZofg9p+pVRtqY1AwNBYf6yUDU62FYzDrelLY5aBpCedaCAMM9CeYlLqJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388271;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=BkeLkWJi/NrSA0XapUGrBN0ccX5US1SFVCUkOML6ExM=;
-	b=f5PLEdFFv+dFjBNEMkoowJlEPGwS9p654lo/+25lvi/owHF4f7VSDqtMiVMHv4GD5cKb
-	 WZpFV1axeA4EZIkR3JHz+V9EVmjV12kQ6bXuvhXr7ZtzJWsva/Abx7O046wZmtuC5pS4b
-	 nevZUIGqvDLIxBhyxQFvxysa/9UbUr9FFxno1p+3X3h5FdP8Wl7Q81mXN9ApJl3bDRGwP
-	 rHredIovw3Eo8Lx+p8uHJKzz+OQPvAfmRxJllCgV4MDbAHQ58lXMiitfHoDGmDweM5yNV
-	 06p6+XJGskIezs1hMbA2pVpRSXMjR5vyJAb5mypcqeRhAEZab2xJedW+VGOEZ8cm48g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388578;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=gMnfROf2cy9uLGynhzDzBI7M1RZh6z2SnJzsG1vYyNc=;
+	b=VaYHvYXS1c8UfU4YVsUbwVNAjDCAmSxYiLdPmBOqqTNp/O0/iqoN3o7XMXI8BevGeudK
+	 ZU6rREbyb0t8uq4z7yhEYFA0Ybcy8yHHVzKyRuNJOh3OhTDFjCfS22PFaMdvI/i9CgLkk
+	 GMuH/bd8cKvI9I0tGHOibwhh3KQbSvo1sCi6vCODxDdTI5kWma7Vix8orrNJ7NYtlaTUA
+	 xq5njQDrSUiu7jiOZlFtJOVRkFCu5Dou4v6xxFy9/TNXZ6Tq8SfY0plMIdHTcTnmNKwOH
+	 jfz9HqoS3evZiE9qqsY0VDjMAL07B2BzrYafrgYZC3hXGNX6XN4tEdf3dhXTBSCY8MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJGVTpY7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETVkNVCU;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A502606A338;
-	Fri,  4 Dec 2026 12:44:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717A0606A322;
+	Fri,  4 Dec 2026 12:49:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 717A0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJGVTpY7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA9E41F000CE;
-	Fri,  4 Dec 2026 12:44:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388271;
-	bh=BkeLkWJi/NrSA0XapUGrBN0ccX5US1SFVCUkOML6ExM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NJGVTpY7EkhRA1sp4hUInPH+rV2/wyZEMYQr4111s6Ae/N4+S+JCfRDa+h6NLk8sT
-	 o+mC/Q239972zjeNTZk3hj7iRVMfs8vgcGRsz3HEh6zM23+hiCghDWRkD0Bn1sYHH/
-	 BQNjgzsRLTuF9W0TD6bTd3Ao+Jek2jdRXWI3ZPS0O79VUe50FZueZqFS+X9kfTKsF1
-	 wYxlRIPZbNw4N0HsOmNdLfwqjXLho1LS6ueKnQlnusuK2PpvUF4LUNeepWhJfQJ/9D
-	 lnSKZAa5QwRDDl5Vl1M5u4XMDzjhUSPgp+pZXNs4MFtam7bzf53AcDMokmx7kCU3PE
-	 YYJ9pYoKGC5aA==
-Message-ID: <sashiko-outbox-249829@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
- operations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Steven Price" <steven.price@arm.com>, kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261204115725.45272-12-steven.price@arm.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-12-steven.price@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:44:30 +0000
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ETVkNVCU
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BYk6M1973906;
+	Fri, 4 Dec 2026 12:49:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=gMnfRO
+	f2cy9uLGynhzDzBI7M1RZh6z2SnJzsG1vYyNc=; b=ETVkNVCUkPfqOo7iN7GUJi
+	xUMimllQF9XFDPZj31KWeeq2BG1urebq5PnNiut6XcwdTvgsdb7S9QQynmYQmX8g
+	ynMYqa+0M6Phw3gnRX2zYiA5hBb7Hy/LuM4BPfh/tRI37OmECv2Y+uaakpLS9pb3
+	Nw1sbcq5YEy6ZyQ0n7M8Bdo4glpsEtCq9HV10e/hQH1gBKe5oftqV9PEWdQV+qQA
+	tRaPIocnNY8RhgdqNBE5VlyclBXKvWvxXX7Ae1pRGzwB5QA6Jcn2tfMGfQRw0uqB
+	MSX/kLmdmHTy6J2Wb4WE21uiWwRw+aRDKPOCH+qvoD+r9oKpxEmywB99XR1HrdTA
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqghhje5-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 12:49:35 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJO1j1297674;
+	Fri, 4 Dec 2026 12:49:35 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajsjtxv-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 12:49:34 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4CnUZh36045058
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 12:49:31 GMT
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id CDB5B20043;
+	Fri,  4 Dec 2026 12:49:30 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9D77A20040;
+	Fri,  4 Dec 2026 12:49:30 +0000 (GMT)
+Received: from p-imbrenda (unknown [9.68.31.243])
+	by smtpav04.fra02v.mail.ibm.com (Postfix) with SMTP;
+	Fri,  4 Dec 2026 12:49:30 +0000 (GMT)
+Date: Fri, 4 Dec 2026 13:49:27 +0100
+From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+To: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Janosch Frank <frankja@linux.ibm.com>, KVM <kvm@vger.kernel.org>,
+        linux-s390 <linux-s390@vger.kernel.org>,
+        Heiko Carstens
+ <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev
+ <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        David
+ Hildenbrand <david@kernel.org>,
+        Steffen Eiden <seiden@linux.ibm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>, Marc Zyngier <maz@kernel.org>
+Subject: Re: [PATCH 0/2] KVM: s390: fix longstanding s390 debug feature bug
+Message-ID: <20261204134927.06e4013f@p-imbrenda>
+In-Reply-To: <20261204091131.150681-1-borntraeger@linux.ibm.com>
+References: <20261204091131.150681-1-borntraeger@linux.ibm.com>
+Organization: IBM
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,206 +103,64 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: krqPbw3XyWZ7j2DKxBrE69TuR5vq527d
+X-Proofpoint-GUID: krqPbw3XyWZ7j2DKxBrE69TuR5vq527d
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfXyWMo1pd7XOkO
+ XetaOegDHb4Xz2Jfq3EslSgCfrjL6cmLRdH5W5z8Wsz0wznz12tRs+nkdGrygJFtvQsMwlOEXsK
+ Cwckl9spyG5LywbafxxiRVM1WKxQoVCvDgrWBZtckFO+XQze/QP0xTuYmFTX9AfdpH+j90L9Uu1
+ 9+xqowqW4312i/vMA980MiETPT86ZKJPI7CzwEYU3XqctpuNuKNia2GajpxpG1YXzbr43NAZGHO
+ OIjy+97UM2Ir0bxoY//t0iweRM1OJQPoaD5VVxkn39v6DwnQ0vE2gx5Y9cna56JumGpNpIXmzn6
+ wWjY5sbiHs3hccEhvo+1xtMJxv57+JApzIJmEV+HALpsNGgZANIJKCwNvKQC0jfWpJrP0UwAZBF
+ PQ/bIEFZgAZKor1u7OA5uIeVhGD3k9amSEwqmeznTy35EjiIgKGCP531U5r8FpfZS3vsBzQKtEq
+ W5mhBHWX2CPloy+vt7w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MCBTYWx0ZWRfX4tjByYCtjPx6
+ ymUsrCO47re4qYxdOPNDXE+wYXmMQSwpBcYc48PMAJnqDKEr7scu+WG07j6HsfZNXLyFD0CZsaM
+ LqdcSH98tmYKXgI4qiGV6ln2bZ6TeV0=
+X-Authority-Analysis: v=2.4 cv=Uc7E26SN c=1 sm=1 tr=0 ts=6b12b6df cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8
+ a=MlPGCG4oUpKzS8rON5UA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
+ phishscore=0 malwarescore=0 suspectscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040050
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Critical] KVM: arm64: kvm_realm_unmap_stage2_all() omits shared
-  mappings on mm release
-- [High] KVM: arm64: realm stage-2 unmap aborts early on RMI_BLOCKED or
-  undelegate
-- [Low] KVM: arm64: handle_access_fault() unguarded for VM_REALM stage-2
-  walk
-- [Low] KVM: arm64: realm_map_unprotected() retries block map without
-  RTT destroy
-- [Low] KVM: arm64: realm unmap allocates RTT levels on RMI_ERROR_RTT
-  err_level
---
+On Fri,  4 Dec 2026 10:11:29 +0100
+Christian Borntraeger <borntraeger@linux.ibm.com> wrote:
 
-commit 0969bc581a2fdc2d828121e71b83004a225097a1
-Author: Suzuki K Poulose <suzuki.poulose@arm.com>
+> There is a longstanding bug in s390 kvm that was already fixed by
+> the arm on s390 variant.
+> 
+> If a process creates 2 VMs the s390 debug feature does not work:
+> 	debugfs: 'kvm-<pid>' already exists in 's390dbf'
+> Fix this for s390 and change the arm64 variant to match the numbering.
+> 
+> Christian Borntraeger (2):
+>   KVM: s390: Use a unique s390dbf name per VM
+>   KVM: s390: arm64: Use a sequence number in the s390dbf name
+> 
+>  arch/s390/kvm/arm64/arm.c | 3 ++-
+>  arch/s390/kvm/s390/s390.c | 6 ++++--
+>  2 files changed, 6 insertions(+), 3 deletions(-)
+> 
 
-KVM: arm64: CCA: Add Realm stage-2 MMU operations
+I don't like that the counters are global, and not per-pid. Apart from
+the fact that it doesn't look nice, it also means that it can overflow
+"easily" (think of a system that spawns lots of very short lived
+micro-vms all the time).
 
-This commit defines realm_vm_s2_ops and registers it for VM_REALM, wiring
-Realm stage-2 unmapping, fault handling, TLB flushing, and root PGD teardown
-into the arm64 VM stage-2 operations table.
+can you make it an atomic64_t? (and then also increase the size of the
+buffer). That way still won't look nice, but at least we can
+exclude overflows.
 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index ee81d147336c2..8a4b4cfe1b4a6 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-
-[ ... ]
-
-> @@ -353,6 +366,15 @@ static void no_stage2_unmap_range(struct kvm_s2_mmu =
-*mmu,
->  {
->  }
-> =20
-> +static void realm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
-> +				     phys_addr_t start, u64 size, bool may_block,
-> +				     enum kvm_gfn_range_filter filter)
-> +{
-> +	struct kvm *kvm =3D kvm_s2_mmu_to_kvm(mmu);
-> +
-> +	kvm_realm_unmap_range_filter(kvm, start, size, may_block, filter);
-> +}
-> +
-
-[Severity: High]
-Can realm_stage2_unmap_range() leave part of the requested range mapped when
-an RMI call returns RMI_BLOCKED?
-
-rmi_smccc_invoke() only retries RMI_BLOCKED RMM_BLOCKED_RETRY_COUNT (2) tim=
-es
-and expects callers to reissue if needed.  Unlike realm_map_protected() and
-realm_map_unprotected(), neither realm_unmap_shared_range() nor
-realm_unmap_private_range() handles RMI_BLOCKED; both hit the default case
-with WARN_ON(1) and return early, abandoning the rest of the range.
-
-In realm_unmap_private_range(), a non-zero return from undelegate_range_des=
-c()
-(including RMI_BLOCKED from rmi_undelegate_range()) also logs WARN_ON(ret) =
-and
-returns immediately without undelegating the rest of out_range or unmapping
-the remaining IPAs.
-
-Because vm_stage2_unmap_range() returns void, callers such as MMU notifier
-invalidations assume the whole range is gone.  Leaving shared mappings live
-after Linux frees the backing pages allows guest-to-host physical memory
-use-after-free, while leaving private granules mapped or delegated in Realm
-PAS causes host Granule Protection Faults once Linux reuses them.
-
-[Severity: Low]
-This question rests on an RMM architectural detail that could not be confir=
-med
-from the kernel source: do SMC_RMI_RTT_UNPROT_UNMAP and SMC_RMI_RTT_DATA_UN=
-MAP
-return RMI_ERROR_RTT with err_level < level when walking an unassigned RTT
-entry above the target page level (no child RTT exists), or do they return
-RMI_SUCCESS for unassigned entries and only return RMI_ERROR_RTT for mapped
-blocks that need splitting?
-
-If they return RMI_ERROR_RTT for unassigned entries, unmapping a 4KB page in
-an unpopulated 1GB or 2MB region (for example via madvise(MADV_DONTNEED) or
-FALLOC_FL_PUNCH_HOLE) fails the err_level >=3D level check in both
-realm_unmap_shared_range() and realm_unmap_private_range().  Both then call
-realm_create_rtt_levels() to allocate and delegate new child RTT pages for
-untouched memory, and realm_unmap_private_range() triggers KVM_BUG_ON(1, kv=
-m)
-if that allocation fails.
-
-[ ... ]
-
-> @@ -2478,7 +2511,7 @@ static int kvm_vm_mem_abort(const struct kvm_s2_fau=
-lt_desc *s2fd)
->  		return user_mem_abort(s2fd, NULL, kvm_s2_fault_map);
->  }
-> =20
-> -static int __maybe_unused realm_mem_abort(const struct kvm_s2_fault_desc=
- *s2fd)
-> +static int realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
->  {
->  	struct kvm *kvm =3D s2fd->vcpu->kvm;
-> =20
-
-[Severity: Low]
-This question rests on an RMM architectural detail that could not be confir=
-med
-from the kernel source: does SMC_RMI_RTT_UNPROT_MAP reject a 2MB block
-descriptor (block_size =3D=3D 1, req_level =3D=3D 2) with RMI_ERROR_RTT at =
-level >=3D 2
-when the L2 RTT entry is a table pointing to an existing empty L3 RTT, rath=
-er
-than replacing or folding the L3 RTT?
-
-If it does, upgrading a previously 4KB-faulted shared userspace region to a
-2MB transparent huge page via realm_s2_fault_map() -> realm_map_ipa() ->
-realm_map_unprotected() will fail.  Since realm_unmap_shared_range() never
-folds or destroys child L3 RTTs, realm_map_unprotected() will unmap the ran=
-ge
-on level >=3D req_level and retry the same 2MB block mapping until retries =
-are
-exhausted and KVM_RUN returns -ENXIO.
-
-[ ... ]
-
-> @@ -3357,6 +3390,16 @@ static const struct kvm_vm_s2_ops kvm_default_vm_s=
-2_ops =3D {
->  	.vm_mem_abort			=3D kvm_vm_mem_abort,
->  };
-> =20
-> +static const struct kvm_vm_s2_ops realm_vm_s2_ops =3D {
-> +	.vm_stage2_destroy		=3D realm_stage2_destroy,
-> +	.vm_flush_remote_tlbs		=3D realm_flush_remote_tlbs,
-> +	.vm_flush_remote_tlbs_range	=3D realm_flush_remote_tlbs_range,
-> +	.vm_age_gfn			=3D no_age_gfn,
-> +	.vm_test_age_gfn		=3D no_age_gfn,
-> +	.vm_stage2_unmap_range		=3D realm_stage2_unmap_range,
-> +	.vm_mem_abort			=3D realm_mem_abort,
-> +};
-> +
->  #define KVM_VM_S2_OPS(flavor, ops)		\
->  		[(flavor)] =3D &(ops)
-> =20
-> @@ -3365,7 +3408,7 @@ static const struct kvm_vm_s2_ops *arm64_vm_s2_ops[=
-] =3D {
->  	KVM_VM_S2_OPS(VM_NVHE, kvm_default_vm_s2_ops),
->  	KVM_VM_S2_OPS(VM_PKVM, pkvm_vm_s2_ops),
->  	KVM_VM_S2_OPS(VM_PROTECTED_PKVM, protected_pkvm_vm_s2_ops),
-> -	[VM_REALM] =3D NULL,
-> +	KVM_VM_S2_OPS(VM_REALM, realm_vm_s2_ops),
->  };
-
-[Severity: Critical]
-Does registering realm_mem_abort() leave unprotected shared stage-2 mappings
-live across kvm_mmu_notifier_release()?
-
-realm_mem_abort() allows a Realm guest to install unpinned userspace-backed
-shared mappings via user_mem_abort() -> realm_s2_fault_map(), which releases
-its page reference immediately and relies on MMU notifiers to tear down all
-stage-2 mappings before host pages are freed.  During exit_mmap(),
-mn_hlist_release() invokes kvm_mmu_notifier_release() ->
-kvm_uninit_stage2_mmu() -> kvm_realm_uninit_stage2() ->
-kvm_realm_unmap_stage2_all() and unlinks the notifier before unmap_vmas()
-frees the mm pages without calling invalidate_range_start().
-
-arch/arm64/kvm/rmi.c:kvm_realm_unmap_stage2_all() {
-    ...
-	write_lock(&kvm->mmu_lock);
-	kvm_realm_unmap_range_filter(kvm, 0,
-				     BIT(realm->ia_bits - 1), true,
-				     KVM_FILTER_PRIVATE);
-	write_unlock(&kvm->mmu_lock);
-    ...
-}
-
-Because kvm_realm_unmap_stage2_all() omits KVM_FILTER_SHARED, shared RTT
-entries remain live after exit_mmap() returns those physical pages to the
-kernel allocator.  If another process holds the VM or vCPU fd, a Realm vCPU
-can read and write reallocated host RAM (guest-to-host physical memory
-use-after-free).  Passing KVM_FILTER_PRIVATE | KVM_FILTER_SHARED in
-kvm_realm_unmap_stage2_all() would tear down shared mappings before the pag=
-es
-are freed.
-
-[Severity: Low]
-This question rests on an architecture detail that could not be confirmed f=
-rom
-the kernel source: can a Realm REC exit ever report a stage-2 access flag
-fault FSC in ESR that reaches kvm_handle_guest_abort() (for example on a
-shared IPA)?
-
-If it can, kvm_handle_guest_abort() handles esr_fsc_is_access_flag_fault(es=
-r)
-via handle_access_fault() before dispatching to vm_mem_abort().  Unlike
-protected pKVM, which guards pkvm_pgtable_stage2_mkyoung() with
-WARN_ON(kvm_vm_is_protected(...)), is_protected_kvm_enabled() is false for
-VM_REALM, so handle_access_fault() calls kvm_pgtable_stage2_mkyoung() direc=
-tly
-on mmu->pgt, walking the RMM-delegated root RTT pages from the host and
-triggering a Granule Protection Fault.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204115725.4527=
-2-1-steven.price@arm.com?part=3D11
+otherwise make the counter per-pid, but that sounds unnecessarily
+complicated.
