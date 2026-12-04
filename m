@@ -1,81 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396083;
-	b=n5mSQV2FI+YfJ5Lnc0USK2PJmEbZdqY2NE0h5Q/CUoaWRmacrOCaqVkJtw5aLd0tJr7U
-	 ZOhOElDa3hl5FMb8mWKhG0QyGMeltOgRNJsEHpp8lr6WCojhr86NH9tUrV0k8kahIj2wI
-	 lXgiojegvjYJIGYi10Y8eJSno+42im35QhYe7YCrpmAYgQYwj98qUkxFJGH8xy1OHkJsB
-	 D+R8mofKWc7wINpmKQ7TlQIbcaCmc21UZ9V7iMhGtC0TGvh9wEH8HfL4S1cfCye3Lolgy
-	 A8S7WfwL+Ixtgwdwbh6IONGdfYWUovzllRS1ibtITCU83eNkptiG17EbGUxrD0jBKDw==
+	t=1796396619;
+	b=KLz/VSqVvwqgSQy8EPxjjt9RILB1i7e2b/GJd4xKN8759N2TjczCdVKM7+IN22F3XCrO
+	 rV9dAA8qe4OO+4UUNsmUJ1wdSARC46BKXsJMxUNua+VnNhmX4Hqoxqk+SC0hQRe7Z9Epr
+	 ACUwJjf+Nm8favNbsOHehlaJKH/HMVIaWvy5qTQAZ4QRrWi/prhLI7QeZSIeNnkf7tC8C
+	 WiG88lhUQDppDK48ne2d5v//qOtq085tViqNuFnOM5ErInNqs02VPg7fMM/QqWhYt4K0v
+	 q1bVFZorGjtosm/xGweBcYlUA6fIdRaPz+g8xILK+B6KfCQwIOsenFheUim+CBU2N8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396083;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Wp3nhi1/yrciMFxcGNg1N7RXXb+cyFkQsFooC45+PKE=;
-	b=VziSXbVtwNGQ/oyC8D6qFiMPZ6SBDGNLt4KohWDgE1At49UUSZxxP1TSwzGce6TMbqh2
-	 VMqPHQMqz++1F/psfVd7mv4H+6o9ZSZ23rRSgaHHX9Ua9NTKf0s2YbU2ZDDbjkTf6rcY+
-	 IU8Gz8pXGYl8CJ/cQ4YXhcZ3xv/wc6jM7Imy7ER+iR3uaw7HxJapGCkeR4EhcshFY9YQA
-	 8Cp/r/MnuC6riIgvoiJEAxjpJrsQPpq2XoHAH7pYf7CBdeu4bAgpwP1uKbs91lL5vineZ
-	 KA5eA0dSpROVj/UIHa+YMEC42HokqXpyYy0/dWFL5Wgu3blAIw39LCldB61I3ZgzAlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396619;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=BfHNonSiQ7PSPL6TY2lcZtD3RYgUN16QWyXuWOjyv0Y=;
+	b=t4nlasGXfvPY9mPcwBnP8oj+hJb1o8veN9IsB96O9nmsuYZv+vpv49hwjheZ0VgJzECU
+	 KXznbWPCQfT8wY8OisfBK0u77hZilF9pJH8YHUJIm2gO81HwBQ81MiYh7tiU7dE1eBit0
+	 pLGGwcZh7+tQw2OmDPjAQ7C/jTkdzkhMuc/2WzSyH92fzUxC87zFG6N9aRyLDzF6RGVJh
+	 JL3IyNCWUDaF7kXUn6nJVmsiBsnLCRIuRYDVI5X0TBanweAaVpXhuqUCrANVMiRqrqtwG
+	 oKRJvvN6/qlOKeVoZ2z3B1fNfxoQRZ6RA0n+hSqRMur5gXiBQc++O5hHdddeubpcftA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UO6Hlliu;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=MzQIQmV6;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vsCnYs6I;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A154606A32C;
-	Fri,  4 Dec 2026 14:54:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A154606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B6E0606A322
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 15:03:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B6E0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UO6Hlliu
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYk8L1102875;
-	Fri, 4 Dec 2026 14:54:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=Wp3nhi
-	1/yrciMFxcGNg1N7RXXb+cyFkQsFooC45+PKE=; b=UO6Hlliu21ibMSOjAYbQnF
-	Dsey+NUcyR2irG1CTb/E8PEQCtLDaCz+CI26jGRAw2gFhuHIt6SLoF4Bh6UAJky4
-	tw6Y2iWfK/7OLlI/o0LdnlCLthe7vLZED80C1p170Ql2mrh7Wg6sQh/limZR4Upl
-	XibNEZhAXzqFb8qWMrSP0WEuarTY/OUbYmmkmqSDCGQwfrOf/vLAv3UUmlyW06f/
-	R5VcjEXiu9v2KeGBzMwXzjpXGKFuXt3B9Vrfj+Lfzi57qjWny5m6o1xEfN4W7j9c
-	NvO/yPbzh3IOw62i7owRcughimzLvaXjcb4UJtaOptAwHoRiOyEWH6RyB135koTQ
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqght8jw-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 14:54:38 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EYQqc2168987;
-	Fri, 4 Dec 2026 14:54:37 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1p0y5-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 14:54:37 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4Esan127329034
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 14:54:37 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D9CF55803F;
-	Fri,  4 Dec 2026 14:54:36 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A51C858061;
-	Fri,  4 Dec 2026 14:54:35 +0000 (GMT)
-Received: from [9.61.248.30] (unknown [9.61.248.30])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Fri,  4 Dec 2026 14:54:35 +0000 (GMT)
-Message-ID: <b4b317e3-6e77-4729-8c11-2882e9898afd@linux.ibm.com>
-Date: Fri, 4 Dec 2026 09:54:34 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=MzQIQmV6;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vsCnYs6I
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.stl.internal (Postfix) with ESMTP id 7DDA51D001B9
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 10:03:37 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Fri, 04 Dec 2026 10:03:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796396617;
+	 x=1796483017; bh=BfHNonSiQ7PSPL6TY2lcZtD3RYgUN16QWyXuWOjyv0Y=; b=
+	MzQIQmV6MotNhevuLMfOoZCWd19RLpBYE7z0IeT8RBASRKo7fwu3f2WzITTAIwQU
+	XyDc/qIruFiPyKBDc6IjkB51ayAgoU/OgsxekSv1mbuoW6szH+pp9lUds0nUct6r
+	Xmdk2Ir1XZ09IL8UYwJf+NZoG3QTR6jR+TBDduoiuV+km69UVESOsmXmkvfNNE/h
+	RJwO/c2yKshwGXsms0ybWK9YTA69W1pFZ5QSSctbWb4vwAoTl/9JVmmAmKjp1Th3
+	jzIAx2aSkEZ3Yla87YAAXobZ7JvYpHG9b5E5xSlRPKa/3YuL/VsOZSTyV0f85uxF
+	ckbPT4XbPSdmVigtEuHpLg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796396617; x=
+	1796483017; bh=BfHNonSiQ7PSPL6TY2lcZtD3RYgUN16QWyXuWOjyv0Y=; b=v
+	sCnYs6I8Zvw687AC6uCkv8nmmD4Fwx7/6fuM6cswF6UOA6ccAEsneEP790Vfr816
+	nV6QjQl52wiTfxFU7JqlG9azlYJgyP0mDnsQX/T0Z723c2jalXMXzeeEuJytsDBh
+	QYNb0WhmdRqRy//B3/NzW8iJIl1T6r02T0Vy3ZIOL8eajAf6pVNCM1lLLmp8kTev
+	6YGpYNeRlGPsPZYqHiciyZ68CJSfiQJXoAzXlnkJoLg6DBFtJOVpWPa7ncdr5k6v
+	H0sDeSN+vDlDG/gQCOAh83SwDLobP1azPyQmFbTPXZm+CyVVYMAeEWOOBUIApuIH
+	BgR2fz6h/GqvdTLFLEHUA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796396617; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:NJMNp8E98IEur8hzeyF22pI9pRudobT1LgdF87HLLxx7Iyy
+	SQOqEf+e55TuQ0kPOY5VsblWzUkd+hJidJ/tSiCgC4SJ2C1oD/QwBKqMJDbbORQD
+	2Kt0Va9TEgzCuBbEqJJZ0SUiJup/De/JEa/h6iCiKJfJlm44J47O8I8NtvMX6CZY
+	09h25E30gzUqVpyboTSI5gT2Y20DzMaGizSLFIiKBaD1jKRpNzqLaP4s5x42evgE
+	DJvhgxfKe986MT6kIQ3H4jjf/DsFit0EDL5SUvZoNWqC+3FvHX8j3Il5vZjUsWGy
+	ApsoghTo75fius08NuVVYp90u8w1OQJsgtd5jYg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:INH3bd1JmKCpqrPzVzCadIbB8H0GyikrxJwAfeyQo+I=:AZ7vUIDUyOEbUuwLLV2VLL19Dt+YcnWdUjGEJODh9+o=;
+X-ME-Sender: <xms:SdYSa5n30VYorvG37aM8szg-jZxDvDPyNYVSNqFr680veoZ5VfUMgg>
+    <xme:SdYSa8TZtzyQYZ5eDUnMY4Sy3gFOMKne-umJvSG7Wh10xPmIByfhZtqzH27cV-iGP
+    OnWcDnqqlelVyc7kR7Qmjm4AzUobHCzsI4O6f3vjveJLZ1al82Q1vs>
+X-ME-Received: <xmr:SdYSa9DYG_VXYTSWfg7Z7FWbeCUaWI8jp2rZ9aJ0Bz4mtjMIQnkHiRlf_GwDnA>
+X-ME-Proxy-Cause: dmFkZTFwG+8j3TnIXxZr2bcD8V7G7RR60PJlmbQ8QJBMe+1qvhSe6qCX9VyBPzmDmUCoth
+    kUoTk2orPZyse/1/mUKmC5urqWC+D7C+oPfFa5DK+tAqOVwnF24QVLxDXH8ZzqBn2i/X/S
+    r53J+KqD899d8eVpp2er6DYudaavD4tuvjBMCsRocZT4UkhdbVNqNghGR/oXcIpxv4AKkJ
+    UsAnzyb5ICYk+M7O0jdFCIH+TZScHIv8n6eeR1+wmoE+0i3GGcOl07Go1BrD4o5WHisClT
+    CipS7G2Qo3lDkGR78utGwVhzo2JCfeGJjTFR6XCV8m5Sc4Z6GpYA2+8ELr+J7r5QmdlTYx
+    22P/wkDLQ6jqTXtvOo832/fw2hxsh4uy/rd8Sea18gwWhlojFxZmogOnhLMdqYhB1C8VcU
+    bkA39jQCBigHWhn+sAWRHqaBVevI8Rvt8H4stlfN/yzXU+ph2G//FCzHGB7rgavPBfjYcB
+    1vv3DG/c1hz6NAWlpQivlVbaP0N2PXXkGFQzm35s8G4Fu+D//0+7A2kVPwmQpfLXY89L4f
+    w0x0VjobXcYjsvvOmIbPCyl+P3K7HS4Pcnl6Nk8FLWgrG3xXPB7bvwTnXvBXhpquC2RLlM
+    PDEZcdwV4kJbEmZfOEDj65v1INTNHuc30+vhvtpk7PsGSD02K/+mginhz71Q
+X-ME-Proxy: <xmx:SdYSazS0MIrkiAhp13tntsWP9vjhAFLNbNG-pgK7Lwln0w3QUUjUdQ>
+    <xmx:SdYSa7rt9DpEqtwiSsPUyubnujNzCoIhv9ttiNLR_rGpnlsXv5HUUw>
+    <xmx:SdYSa1zV56X1h0cyKaQIcjhW12zsieatV-22dKoGIEpt_l6j6AsVTA>
+    <xmx:SdYSawKKCdT0VAXu9RDA_UXvVdgaCU9g4FZbfrte2ZKZbI7uo5zCPQ>
+    <xmx:SdYSa17m2tYa2-dzLpCi4A0Uszoo0Hekv7fJQ7KU7T-VGRkcO1cYxO7n>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 10:03:36 -0500 (EST)
+Date: Fri, 4 Dec 2026 08:03:33 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: kvm@vger.kernel.org, alex@shazbot.org
+Subject: Re: [PATCH v7] vfio/pci: expose ACPI _ROM through a device region
+Message-ID: <20261204080333.58dfbe2c@shazbot.org>
+In-Reply-To: <e0ca997750e9064ac6e17e2a7cbe957afed27ab1.1796383014.git.mst@redhat.com>
+References: <e0ca997750e9064ac6e17e2a7cbe957afed27ab1.1796383014.git.mst@redhat.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -85,101 +123,29 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v13 0/5] vfio-pci/zdev: Improved zPCI Function Measurement
- Support
-To: Alexander Gordeev <agordeev@linux.ibm.com>,
-        Alex Williamson <alex@shazbot.org>
-Cc: linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org,
-        kvm@vger.kernel.org, hca@linux.ibm.com, gor@linux.ibm.com,
-        borntraeger@linux.ibm.com, svens@linux.ibm.com, schnelle@linux.ibm.com,
-        mjrosato@linux.ibm.com, alifm@linux.ibm.com, farman@linux.ibm.com,
-        gbayer@linux.ibm.com, pasic@linux.ibm.com, frankja@linux.ibm.com,
-        imbrenda@linux.ibm.com
-References: <20261111162758.9792-1-oelghoul@linux.ibm.com>
- <05ba9f68-58b7-4629-9a9b-cb87fcd7eb99-agordeev@linux.ibm.com>
-Content-Language: en-US
-From: Omar Elghoul <oelghoul@linux.ibm.com>
-In-Reply-To: <05ba9f68-58b7-4629-9a9b-cb87fcd7eb99-agordeev@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=eYyo7LEH c=1 sm=1 tr=0 ts=6b12d42e cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=cbKOdZmnChJNCRQJi7YA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1OCBTYWx0ZWRfX1nR5DkVpus1D
- FV+L/WKN1mLHMYsGd8fuMuLetnPehZ/DQaSwkavbpb6bZZlXuriTomFDbPVdPnqnlCu9O9WxuQy
- oHARhGEw/CjPRy7jDkfphLP8Jd0t50U=
-X-Proofpoint-ORIG-GUID: zuWg8CR6YC3aQ4rrMYr6AOO0a_UaXga-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1OCBTYWx0ZWRfX7kZeReDqTkb6
- FEb8v9OpCM1LXTb16Lg94MC8HWP18z8bQRPwwHZPVJkwcon2DwP1OJu5YAxFpYbUcRmQdETHClU
- HNcJuaddRr+EdNykdGepJgMh5blppNLyYCVBlUaoxBxw7Z28BVw1HvpGUTQ7ZSnLSGoP2nmJ5Hy
- Dz/qNVly+HZoB0Kb0XNHwB19vNSTHg9czt2JTVOtXqCq9vXIv5FfdTK9uunKnGZHUeQ6Zv3LtNk
- NZil1hT5aJXztvnkMOmyLvYqhaZLLBaWFN4dDhLrqia2aL9NjxvKY0joqy7ik8+SXOix7inVqV9
- Iy7rn9l7yyKCuYPDIJCRqHfTRET6664pWQ54EVvipUqhDHbpGbLo5mQKOIUZOMlykNXdXDnIvao
- nZ/jXbMYvQxbdg5p9MndCo7lHl+tmibGFvWhPKSuy7J/+n5o/7vZZvoA2TjwhHHxfZclMecfWvE
- 0rX/zEy3GnBQHfkEfOg==
-X-Proofpoint-GUID: zuWg8CR6YC3aQ4rrMYr6AOO0a_UaXga-
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0
- adultscore=0 impostorscore=0 priorityscore=1501 phishscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040058
 
-Polite ping, seems like this fell off the radar :) Thanks!
+On Fri, 4 Dec 2026 06:19:54 -0500
+"Michael S. Tsirkin" <mst@redhat.com> wrote:
 
-On 11/19/26 11:29 AM, Alexander Gordeev wrote:
-> On Wed, Nov 11, 2026 at 11:27:53AM -0500, Omar Elghoul wrote:
->> This patch series improves support for function measurement for zPCI
->> passthrough devices on s390.
-> ...
->> Motivation
->> ==========
->> The firmware on s390x machines allows for tracking a variety of statistics
->> relating to zPCI devices in a function measurement block (FMB). However,
->> the kernel currently lacks a structured mechanism of sharing this
->> information with userspace, beyond /sys/kernel/debug/pci/ID/statistics.
->> This can lead to shortcomings when running a guest on KVM with PCI
->> passthrough devices, as QEMU is unable to provide an accurate FMB snapshot
->> to the guest.
->>
->> Proposal
->> ========
->> We propose adding a new VFIO device feature to zPCI passthrough devices,
->> allowing userspace programs to read the latest FMB snapshot as it is
->> written by the firmware. We ensure that function measurement enablement is
->> preserved across device resets on the host. Furthermore, we guard against
->> host tampering with the FMB via sysfs when the zPCI device is in
->> passthrough to protect the VM's state.
->>
->> I'd appreciate some feedback on these patches.
->>
->> Thanks in advance.
->>
->> Omar Elghoul (5):
->>    s390/pci: Hold fmb_lock when enabling or disabling PCI devices
->>    s390/pci: Improve function measurement state management
->>    s390/pci: Improve FMB memory management
->>    s390/pci: Fence FMB enable/disable via debugfs for passthrough devices
->>    vfio-pci/zdev: Add VFIO FMB device features
->>
->>   arch/s390/include/asm/pci.h      |   8 +-
->>   arch/s390/pci/pci.c              | 123 +++++++++++++++++++++++--------
->>   arch/s390/pci/pci_debug.c        |  15 +++-
->>   drivers/vfio/pci/vfio_pci_core.c |   4 +
->>   drivers/vfio/pci/vfio_pci_priv.h |  18 +++++
->>   drivers/vfio/pci/vfio_pci_zdev.c |  64 ++++++++++++++++
->>   include/uapi/linux/vfio.h        |  30 ++++++++
->>   7 files changed, 226 insertions(+), 36 deletions(-)
+> Some GPUs provide their option ROM through the ACPI _ROM method.
+> According to the spec, _ROM, if present, must supercede the
+> PCI ROM BAR, but VFIO currently provides no means to access its
+> contents.
 > 
-> Applied and put on a branch, as agreed:
+> Let's report it through a new VFIO_REGION_TYPE_ACPI subtype:
+> VFIO_REGION_SUBTYPE_ACPI_ROM.
 > 
-> git://git.kernel.org/pub/scm/linux/kernel/git/s390/linux.git zpci-meas-enh
-> 
-> Thanks!
+> Note that _ROM size is not provided by the firmware and has to be parsed
+> from the image. Let's leave this to userspace.
 
+Nak.  This doesn't align with existing semantics that define other zero
+sized regions as not present.  It also makes it non-deterministic which
+region a user is trying to access based on offset.  The fixed region
+spacing is implementation, not API.  The API is to use region offset
+and size from the region-info ioctl.  We'll eventually be more densely
+packing regions to account for BARs and device memory that exceed the
+current 40 bit segmentation.  Thanks,
+
+Alex
