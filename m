@@ -1,49 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.37.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401640;
-	b=UyvaAR/GwmRVW5AfQUfzQAIUkqTNwkMu8SN/GVnFjL+AY4Kwp98gnTpSYhGITExBEcJG
-	 tWfk6zdR9EryEpRmAxDYrD672ki2jw9MZuFemxzBJWgGRNtLrWTnKN+Yg7u0/4XEBYiMB
-	 B3RJIYc2W+Gv/sj/A+kK5QnbeXrHBkcKFOTNhtn+cup+AhtxAYXwMS3P9mYpvLxm/6Gcp
-	 6EFRtOtMeM2YSla3uqAPbxD0fyvfdts/xqJvnrNcYOo0P77OrocZeecuNq4JFwqyR4uFq
-	 bfEwojboClgMJ8smAcseLILCMX7baD1eSDNZm4dfZes9k3t0MOmyMgspyAMM1ko33gQ==
+	t=1796401847;
+	b=r9MDliQRC/rP8OtXP29da9VwbH2DuuobSfv2HPIZwWsghe0SqCoYojivpIRuOHJauWP7
+	 IeBm8Mp/FCsNsVNaiExpZ6ETiFzmx8CH1L3ZAxXfolg5WkKZvAaDNQ80OMrZDxwJpPQaK
+	 wu05qtuawxjVfmoLEkmu+TYfHIJExfxPw6mASbFLXMtL33nmMMtLJrb98vbGg3CNxkMti
+	 LhfbQzemzvrfZsmJk9P7kfLsK7OqQ6jHwUwiUibqxLkm33pZpXMVZ7ZtD8lWBWFK0d8mZ
+	 /oJrOOf4EFq5k9vyPiUYiBWS3GgijrG2V1Ux/3FHAd+OoWX4NEEJ94ruIl9JsdVx3dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401640;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=i/9YEwST45KQ05CZZ+BLweR5RihfZcu2sozw+aMPwpc=;
-	b=3aTGZHl9RrO+5MqVkMb58pEnmnIPbUC7Th+3l1kR0c8p7SPw2avHL50kR24sfPEsncDl
-	 RIU4Vd0KUHIBclIK4U8CRnz3AgSPmRgBbBRq3CBC0fkFtTJxMc37u74ObLbiOs+BGxyi6
-	 fiwtT23qbO6/oUE6CBsgYlRMJZC7I41XfDisnHl9YRZBa0YfjkBtrGCJQ4T9Kaa3sxJi3
-	 LX2SYYoJDzQN2OuMuAsCBYSSBxB3ueA+bggfTyfkoSThlYacwHzSFX18PJzy9rHzibbAm
-	 tMSWsNp5Pd4pST725Y9Tdqzkz0EeR30zCHjuyss4jjCY0b4dwMLO1c0eCIZZMb4MLSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401847;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=UqgY/S/CII1hYd7eTHXkxoUDpPi6QdSqNRpJEbDwAmI=;
+	b=xq7BIq9OoRoN9soa3NaykeDRqujCM3z0SolxZdD9sF4MC/i+u5pBHRuQOrpjVpX7UfHY
+	 VP0uv/Jt/+SfXT11D/Vh+gDjS5e2Xnir/4A7Ak5ZbisODf7WQgMUXrL6oaqillah4UtTn
+	 n3zNaAD7s5yUq6KDZ8fQ3XZ7v6A+0VTtq98dGfKNipaU3EQtCqPKOgBiPwH4IYTMAJSqV
+	 Bu1lmWkee8fHBRk6GZPbosTFCpUUd6vQS3oEMD+qO0+cf41a7pSV89DZX4AeDP2yjfmmx
+	 G99EEAEV0llV4XFLD4VP8URo0grtlYPxEtqlRdmu79AsFzqZiGvoHwJGBND/5S1lHSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ulIgPPQK;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12C60606A330;
-	Fri,  4 Dec 2026 16:27:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C60606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=Kdym1gtu;
+	arc=none smtp.remote-ip=139.138.37.100
+Received: from esa12.hc1455-7.c3s2.iphmx.com (esa12.hc1455-7.c3s2.iphmx.com [139.138.37.100])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B02A6606A32C;
+	Fri,  4 Dec 2026 16:30:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B02A6606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ulIgPPQK
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9A26D1655;
-	Fri,  4 Dec 2026 08:27:15 -0800 (PST)
-Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 054103F632;
-	Fri,  4 Dec 2026 08:27:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796401638; bh=x/WwFhKGLt9StA7BXi+eB0kzYkqBLFnTN3Gs9WJwgaU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ulIgPPQKy6IlapkdPQW6uy5A7P9xRdGga+pwhv3ZXSOp2+sujf2cWGFisEz5IQweX
-	 TTJ3SwQdaAeW/9sHZ1l68zYCIzwdlnyodmRRHS+M6/jJdNRhpyEynVLwdd8LgEx5Gu
-	 R8C9JIGo7wbHyI8aBOR6caWQmiO4GLVOAY9N628M=
-Message-ID: <e0a8752b-fbd4-43ba-9a6e-9cb1734a6365@arm.com>
-Date: Fri, 4 Dec 2026 16:27:07 +0000
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=Kdym1gtu
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1796401847; x=1827937847;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=O9VCqfnqp1KR49/0ycSlL/UoyB79FAbUzfF8e5jGYow=;
+  b=Kdym1gtuwqWoC/II7QLprH4M7qGTMR8p6rTFl6lUmIBGDqIaW8Kx/BH1
+   s8DMfiXSSr0xScQ3eBs7CCHmkybSUgwGQI1f0ytnO+/o6AEKgEgPPcZbm
+   oOLkIrUwztvBvOvmRKD5tgiSUzIjewysfQO/h8KEy+gNuzfy3zonXaGPi
+   gt023HEJWkfiuLwSNYZ1RpelhJYBtbbFJTJrhf/Jdb5B2wLRhyP4j3lhM
+   DJlA18v/G+dhsdTiYZxt9HOjfB4eyVOuz8brlV0Bk4M3/GHdbUqTQlNkt
+   YGVYciAyqYExzwPfnywsTtyH4/XNKBXkaHj7QCt48NswPzHaF5l9Dl7zq
+   g==;
+X-CSE-ConnectionGUID: MOE0jlHlSLG3giNqVK60FA==
+X-CSE-MsgGUID: dwtEjjFeTVqpyso5rVgJmQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="242004326"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794841200"; 
+   d="scan'208";a="242004326"
+Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
+  by esa12.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:30:39 +0900
+Received: from az2uksmgm4.o.css.fujitsu.com (unknown [10.151.22.201])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 3847CC01ACA;
+	Fri,  4 Dec 2026 16:30:39 +0000 (UTC)
+Received: from az2uksmom2.o.css.fujitsu.com (unknown [10.151.22.203])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2uksmgm4.o.css.fujitsu.com (Postfix) with ESMTPS id E13E6140060C;
+	Fri,  4 Dec 2026 16:30:38 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.9.23.61])
+	by az2uksmom2.o.css.fujitsu.com (Postfix) with SMTP id 2319B14063A9;
+	Fri,  4 Dec 2026 16:30:30 +0000 (UTC)
+Date: Sat, 5 Dec 2026 01:30:22 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
+	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
+Subject: Re: [PATCH v6 00/11] KVM: arm64: CCA: Prepare Realm memory management
+Message-ID: <axLnQQFSSNMOM03U@FCCLS0092175.localdomain>
+References: <20261204115725.45272-1-steven.price@arm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,118 +94,39 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 07/11] KVM: arm64: CCA: Restrict Realm memslots to the
- lower IPA half
-To: Kohei Enju <enju.kohei@fujitsu.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-8-steven.price@arm.com>
- <axLf1Jx68TI9KPga@FCCLS0092175.localdomain>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <axLf1Jx68TI9KPga@FCCLS0092175.localdomain>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261204115725.45272-1-steven.price@arm.com>
 
-On 04/12/2026 15:48, Kohei Enju wrote:
-> On 12/04 11:57, Steven Price wrote:
->> From: Suzuki K Poulose <suzuki.poulose@arm.com>
->>
->> The upper half of a Realm's IPA space aliases its lower, protected
->> half. Restrict memslots to the lower half so a memslot cannot be
->> created in the shared alias.
->>
->> Keep the existing post-creation move/delete restriction scoped to
->> pKVM. Protected VMs, including Realms, continue to reject dirty
->> logging and read-only memslots.
->>
->> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
->> Signed-off-by: Steven Price <steven.price@arm.com>
->> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
->>
->> ---
->> Changes since v4:
->> - Remove the Realm guest_memfd memslot change restriction; private
->>   Realm faults now validate guest_memfd backing and attributes.
->> - Split out private-memory support and drop the unused early
->>   memslot validation hook.
->>
->> Changes since v3:
->> - Explain the arm64-wide in-place conversion effect and keep the
->>   general IPA limit comment.
->>
->> Changes since v1:
->> - Preserve private mappings if KVM invalidates a Realm guest_memfd
->>   slot before the prepare hook rejects its deletion.
->> ---
->>  arch/arm64/kvm/mmu.c | 13 ++++++++++---
->>  1 file changed, 10 insertions(+), 3 deletions(-)
->>
->> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
->> index 37adc20f0042..ce7cea447f58 100644
->> --- a/arch/arm64/kvm/mmu.c
->> +++ b/arch/arm64/kvm/mmu.c
->> @@ -2860,11 +2860,13 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
->>  				   enum kvm_mr_change change)
->>  {
->>  	hva_t hva, reg_end;
->> +	gfn_t ipa_limit;
->>  	int ret = 0;
->>  
->>  	if (kvm_vm_is_protected(kvm)) {
->>  		/* Cannot modify memslots once a pVM has run. */
->> -		if (pkvm_hyp_vm_is_created(kvm) &&
->> +		if (kvm->arch.vm_flavor == VM_PROTECTED_PKVM &&
->> +		    pkvm_hyp_vm_is_created(kvm) &&
->>  		    (change == KVM_MR_DELETE || change == KVM_MR_MOVE)) {
->>  			return -EPERM;
->>  		}
->> @@ -2881,9 +2883,14 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
->>  
->>  	/*
->>  	 * Prevent userspace from creating a memory region outside of the IPA
->> -	 * space addressable by the KVM guest IPA space.
->> +	 * space addressable by the KVM guest IPA space. Realm shared IPAs alias
->> +	 * the corresponding private IPAs, so Realm memslots must reside entirely
->> +	 * in the lower half of that space.
->>  	 */
->> -	if ((new->base_gfn + new->npages) > (kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT))
->> +	ipa_limit = kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT;
+On 12/04 11:57, Steven Price wrote:
+> This series adds the memory management plumbing for CCA, building on the
+> basic RMM support [1]. Thanks to everyone who reviewed and tested the
+> earlier versions.
 > 
-> Not a big deal, but if you resend this series, how about renaming
-> ipa_limit to gfn_limit? The current name is a bit confusing to me
-> because the value is GFNs rather than bytes.
+> The patches introduce internal Realm VM state, prepare Realm stage-2
+> setup and teardown, and provide RTT mapping and invalidation helpers.
+> Realm memslots are restricted to the lower half of the IPA space because
+> the protected and shared halves alias each other. The final patch
+> connects the helpers to KVM's stage-2 MMU operations.
+> 
+> This is the memory management portion of the larger Realm host series.
+> Realm descriptor creation, REC entry and exit, activation, and the new
+> uAPI follow in the integration stack. This series alone does not enable
+> Realm creation.
+> 
+> The integration branch [2] includes Realm creation, REC entry and exit,
+> and the remaining host support on top of this series. The MM branch [3]
+> contains just this series.
 
-Yes sure - that makes sense.
+Hi Steve,
+
+As usual, I've tested the v6 integration branch on our FUJITSU-MONAKA
+hardware and confirmed that a Realm VM booted successfully. I also
+tested it by building the Linux kernel inside the VM. No issues observed
+so far.
+
+For the series:
+Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
 
 Thanks,
-Steve
-
-> Thanks,
-> Kohei
-> 
->> +	if (kvm_vm_is_realm(kvm))
->> +		ipa_limit >>= 1;
->> +	if (new->base_gfn + new->npages > ipa_limit)
->>  		return -EFAULT;
->>  
->>  	/*
->> -- 
->> 2.43.0
->>
-
+Kohei
