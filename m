@@ -1,70 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374954;
-	b=JIMCSuyMnqGSiZdty4hUyqe6ynlmWi+Ikt96G+yr4ejJsoD391afJn8YIHdV/pKOwLVW
-	 bczK5T31qHvIdO7ZUMxjauR5ru5VZzfDK7yzSHXSVORUwbJz5hn7/zJSkMMgrAnCIXpbM
-	 1103MGyhXF90butPoy+RQi0l5LiN0t9hToSSVhw5LJ5RuFliZeFQuGAAXyw0k7z5mX7aE
-	 M0hbtvXlH3exPq5dcSAVtqfr2zXuRIeLeBH/gTcsHvgvyQj7ob4koNMSI/DjyGdO3SAOW
-	 MG5BBEVyeFFBFONQSh0R9VxLdSEaje0lzEnmLkDVZ+IOlPEyPtGhv1t0A7NM1vksRCg==
+	t=1796375012;
+	b=giPR5A/Eziyh1NrLmSP4Qfp2LUoqY8AQgepqzaEeQl/Sgnk4VBSjYG2W0jAQaAxLfjDu
+	 ZRRDhRiJTcTdxNHIgYCvDrLxH7h1+acRpKu8C4zfGcbrfCUWNIZAXR7BaBhcb2cWzuAY6
+	 +710Cj5LQqJwM6AQQ8CyBgEy6BjVXBhyswdIng4f+Sd7iONalyTKk9e0R9rG9rxDnoiAw
+	 QDzda1DAU1qjhvC8gWjmsjXlAilq4m4rV+vC4nRNX/S48JJC7inaES9OYqyoQBTfrOp4Q
+	 VefDwURcZyOdUb+/TchCCN7DBL3OS7Y9WWTm7L0J8HeVpoQN8w0c66ZA1TIWdw2iyFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374954;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
-	 X-SRS-Rewrite;
-	bh=KVQnYnM4WqSsk0Fr7xVNZb0qbL1l0RnIENpePJFOn6Q=;
-	b=1R682wUI3tJa5BUgBIbQJYRpTx68BaZPZLttwlQlpcTpIExQXOCI9FRq8ZNuvK4oxvFA
-	 QvMFm3NxPuEcZHahmzGsXE/Vc3z47bD5mM2EoanQnvcosyS4TDLY1NHJfj2t3GBEmQL3+
-	 dUqHMlqzF5qeeDAlmfiHi0U7Vd8ANc4Fq+uWFMzQ/e5C8QPdzA+dQxDcTDaUeIVgT6hFr
-	 wgHdzr/fyFj0Ipl+eWt8qVdtN/hc9s+wvvd19WGxAqy1g6PssDz+RkpNQqVefPiGR+BqT
-	 XvR6EcHb/uAejda6mih1YKeDsowMss6wXVdVT4cWZte7aDote4jLqYTkkuL9FNrFWrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375012;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=4u6ucQSH+MLHCuxEbvKs1PrZug/4KPacvgI2JuANeNQ=;
+	b=de3rm6/Og2O/6vOtp20mTZD0C7O0XXoqRmzdg9N9rHMqP9lJK4qXImnIR0wJFONcvLLc
+	 tWK3l35S2Kb21XXbvnzn9fPA0u+B5Kc3BHIGnM99D7Z9y/W8zIG2soXrkUDeRbBMOifGU
+	 +XAuGKPeIpBJOVmWUZK5Y/nB9XGkjlo7LX+d0P50yNclzTsGLqgjwipCTbWJqWLLrwC1S
+	 wQD5qhHKC9xT3d9gT0mgQdLF+H5WVOdrwgepHCRLiDig5hARmumcB43RJCBeXQGtwe9M9
+	 9HuLVMQG+N7mBN8nNYsaHEBP7Hq2YvNICgT5iSnOI5/7EJxyOdSocamT/wL8R3Dez9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=PGNNu4X6;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGuyGuiU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 884CF606A339;
-	Fri,  4 Dec 2026 09:02:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 884CF606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37223606A322;
+	Fri,  4 Dec 2026 09:03:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=PGNNu4X6
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=KVQnYnM4WqSsk0Fr7xVNZb0qbL1l0RnIENpePJFOn6Q=; b=PGNNu4X63HG+kom3/HQ7dkDfVO
-	tVtAJzNwAUycGMCcHnJjcpESCh0qwxm8eZXa8OybCUYQ8kcEL+vsbufxvrGcUsd7ZQ55tkGBQp7hu
-	Aq18/4GxLvrZgL6PjgsqHzpnOXdVHF5uJl5C5wzPyUmuE0Ahm3cznV/uVns/S4SBAA6TuXOt/qb0s
-	VbQZDVaFFzy9/wivjY7ke/UveghqJ1fEhMsIJrnqXHLyzRr6RHQ5UZYFlLYMfd5WMd4fL7DebO9Tb
-	k+cXrU1UU+WeNKiPkCdaWWWujbz0Pk0jJd95RlEFU1yhHHz+PtSotZAL8JENulEKxCcH+N7XqvMfz
-	ER05qk+Q==;
-Received: from 54-240-197-226.amazon.com ([54.240.197.226] helo=iad53-en-acc-sw5.amazon.com)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZPBS-00000005Z5I-0Asm;
-	Fri, 04 Dec 2026 09:02:26 +0000
-Message-ID: <e2db600539bdae5945d65a789f77b1939fea4030.camel@infradead.org>
-Subject: Re: [PATCH v2] KVM: x86/xen: defer timer event delivery on
- PREEMPT_RT
-From: David Woodhouse <dwmw2@infradead.org>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Yang Luohan <ylh440104@gmail.com>, kvm@vger.kernel.org, Paul Durrant
-	 <paul@xen.org>, Paolo Bonzini <pbonzini@redhat.com>, 
-	linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 09:02:24 +0000
-In-Reply-To: <axHaOLEwAl6W4pXK@seanjc-mac.roam.internal>
-References: <179628948570.2061.8987479680072097733@gmail.com>
-	 <179629562424.2309.16534864585011503528@gmail.com>
-	 <axGHMlz7L4FQ_pi9@seanjc-mac.roam.internal>
-	 <e63ba19b03e90323daeac45fcfec23460e11261b.camel@infradead.org>
-	 <axHaOLEwAl6W4pXK@seanjc-mac.roam.internal>
-Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-Kmo9KFIYj0YIDHIDVysU"
-User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGuyGuiU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8B6A1F0092C;
+	Fri,  4 Dec 2026 09:03:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796375011;
+	bh=4u6ucQSH+MLHCuxEbvKs1PrZug/4KPacvgI2JuANeNQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NGuyGuiU4bLNDxMbMKQovKXkknuS9DCTQhvvrcgL837kezjnlZvF/TiWKeTfx7YWs
+	 QDj8hEbn+/70QEN7HOfx0Ym5Is/lkWmNFwji2oNAKI7G6oiNAXA81Vb0W3zWuaVemo
+	 Z/niKOUM9SCu109p0YdAwHyEx6GX5SU4A7exc393+QTf6fpGRJpnvBQ2P5ci9WVmCd
+	 JAY+qpvfoREPaXHdI4FQJXHsXWYKv0zhP4fsdiUj4UDxMY5QbbmbFkEuA3Tcx0mz6w
+	 P80xu/1jtrn/gy4eYoO+kic1t9Q8FXenktkYRSJGNIwIRQ6vmBLGBjCib1vDVeHGG9
+	 6h7MzCS2NpGTg==
+Message-ID: <sashiko-outbox-249458@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 5/9] KVM: arm64: nv: Discard nested SError in
+ kvm_reset_vcpu()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dan Carpenter" <dan@pereq.eu>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261204-double_exception_v4-v4-5-523921511673@pereq.eu>
+References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
+ <20261204-double_exception_v4-v4-5-523921511673@pereq.eu>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 09:03:31 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -73,148 +61,52 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: arm64: non-atomic hcr_el2 RMW in kvm_reset_vcpu() races
+  with IRQ line
+--
 
---=-Kmo9KFIYj0YIDHIDVysU
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+commit 5201009befa259c3dab07b05344d615312140b11
+Author: Dan Carpenter <dan@pereq.eu>
 
-On Thu, 2026-12-03 at 13:08 -0800, Sean Christopherson wrote:
-> On Thu, Dec 03, 2026, David Woodhouse wrote:
-> > On Thu, 2026-12-03 at 07:13 -0800, Sean Christopherson wrote:
-> > > https://lore.kernel.org/all/20261105020104.2507083-9-dwmw2@infradead.=
-org
-> >=20
-> > We said you'd pick up patches 1-9 of that series as-is, and I'd keep on
-> > with refining the nested stuff in the latter half of the series later,
-> > yes?
->=20
-> Yep, I'm trying to get there.
+KVM: arm64: nv: Discard nested SError in kvm_reset_vcpu()
 
-Ack, thanks. I guess the one thing that might tweak my series slightly
-is the outcome of the TLB flush thing =E2=80=94 are you still planning to d=
-o
-that first? Got something I can rebase onto?
+This commit clears the NESTED_SERROR_PENDING flag in kvm_reset_vcpu() so
+that pending nested SErrors are discarded on vCPU reset.
 
-https://lore.kernel.org/all/ccaa2d3b80a798e1513956fa436742c1e0fb50fe.camel@=
-infradead.org/
+> diff --git a/arch/arm64/kvm/reset.c b/arch/arm64/kvm/reset.c
+> index 4b1917b48edcb..1899d927164c1 100644
+> --- a/arch/arm64/kvm/reset.c
+> +++ b/arch/arm64/kvm/reset.c
+> @@ -206,6 +206,7 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
+> =20
+>  	/* Discard a pending SError */
+>  	vcpu->arch.hcr_el2 &=3D ~HCR_EL2_VSE;
+> +	vcpu_clear_flag(vcpu, NESTED_SERROR_PENDING);
 
---=-Kmo9KFIYj0YIDHIDVysU
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Transfer-Encoding: base64
+[Severity: Medium]
+Can the non-atomic update to vcpu->arch.hcr_el2 (from commit "KVM: arm64:
+Discard a pending SError when resetting a vcpu") lose a concurrent virtual
+IRQ or FIQ line transition?
 
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
-ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
-AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
-BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
-MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
-AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
-DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
-q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
-S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
-Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
-72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
-CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
-mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
-h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
-CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
-GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
-v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
-MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
-CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
-b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
-Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
-A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
-vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
-0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
-jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
-FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
-HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
-IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
-MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
-MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
-sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
-tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
-EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
-6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
-ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
-bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
-Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
-02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
-sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
-ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
-JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
-LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
-BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
-LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
-hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
-SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
-c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
-RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
-AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
-EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
-ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
-+3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
-+icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
-McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
-LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
-nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
-gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
-Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
-CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
-QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
-Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
-SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
-YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
-kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
-pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
-v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
-vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
-PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
-REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
-lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
-aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
-D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
-bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
-MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
-oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
-TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
-bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
-BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
-MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
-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
-lGY9EzcvYaVNiyD6NG3tmpwAAAAAAAA=
+For a VM without an in-kernel irqchip, KVM_IRQ_LINE runs without
+vcpu->mutex and calls vcpu_interrupt_line(), which atomically sets or
+clears HCR_EL2_VI or HCR_EL2_VF in vcpu->arch.hcr_el2:
 
+CPU0                              CPU1
+kvm_reset_vcpu()                  kvm_vm_ioctl(KVM_IRQ_LINE)
+  /* holds vcpu->mutex */           kvm_vm_ioctl_irq_line()
+  load vcpu->arch.hcr_el2             vcpu_interrupt_line()
+                                        test_and_set_bit(VI, hcr)
+  store hcr_el2 & ~HCR_EL2_VSE  <-- overwrites HCR_EL2_VI
 
---=-Kmo9KFIYj0YIDHIDVysU--
+When that happens, the concurrent interrupt line update is silently
+overwritten, leaving the guest with a missed or stuck virtual interrupt.
+Using clear_bit(__ffs(HCR_EL2_VSE), vcpu_hcr(vcpu)) would avoid this data
+race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-double_exc=
+eption_v4-v4-0-523921511673@pereq.eu?part=3D5
