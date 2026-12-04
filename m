@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342811;
-	b=ex8lS731Fw2ojylKEvzNJ6ocVbqcU8XH0GkLlqBeGPJ8FMGi+DgPdqCIr3krtXlNhaWJ
-	 kgA+/JW7Sy9tbJPILe1cpiFNJCCSGKS4hOZUCHJY4+yeA3szE7nl0cjl9sxrghtMtj/5l
-	 t4WT8PcAkGhQO+3Ww2BB3mcOCWpTblcXBTZ4VKxocA2KnQQCHx4f9KiJdBERdBJbGJvCt
-	 EBHIm5cqsqP9s5qhs+9LeD16j9+ZyVGhPKoftOyq7dOe6khYWL1AGB+sOY+5tes8txu0u
-	 4jldi3Krb4uLMg8aNphQCytAEUkPidC3KqtY89je/qQ9B65Ew1p58LEOPpoBVNyGKFQ==
+	t=1796342873;
+	b=MCjtmOUanPbmwMQXL0599YPdE5fdjYa+BRe74SgMabur8tPO/lvGdTAVirt6rhR674DM
+	 1CCQkfPUqmBsSBolsoODHI7z7Havxd69lTYEhbukOntIh+ZKa2oxpAQpdPH22INf6Jqcn
+	 qVurc68ln0ZLk8qjLmLvATSMJKWU+UrxrILGzAQmtY3O4xfMQ7mxtF3UWOSeWUBDQT7kV
+	 5jqtPCs3lIa/+MvqUoispQtPj1zkkWIE2OIKAeaj+CUZP6j3pDdFS+9ttfb/xqfNEC62b
+	 rGwG1LtMHm/DKik58f5BZTfF03WAX/ZV4tHPrJh+D5JptIi7DJD9FB+ppPrkRWvL+ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342811;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=nvtxFvxGLUYldheWbK1oY7P3P908+HEPQG5nyQ0i4VI=;
-	b=sCC/+2quVoCUMl4DX/Pasxtpxd0Sd4J64L5GdHs8TlVeNZVHj5XzO83tFpV2VF8xLczp
-	 WfRIKKK1M9T8Vi3gb8BNzbAyQ6/FSTdZJaHLfVkhhI2ufpZL8cP9qRVLfrPlKYMRhhGPw
-	 K/7wYe1rQf/XBbNG27f2XptiBOD/Vc4haFy9udMWPfwc2Urqgu3f8oGhap5h7aI6elsJx
-	 myYSEmfx+e4jXwstLHjKjmTS5IA9G8eTM2gu0YlNk4RjRb4b8eKWflQ9/AWPo1c9ifner
-	 AU28X9jv7WWyakyDV/tRBx3Vs86Fo/yIjN4bSRxq3lrWeURXlTejX3Nr7MEWQuP0Lfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342873;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=jbSpFvPPp2JsM9goAwvndSJZEsgtRclRv3z4kxF2QwE=;
+	b=zBVk4l5O4dDtI9KIpA2P7FtdDhJeZPP39zdtRb6wL5LON4TWjinSqFq/A30L0MpRjPF2
+	 FZfN2GGyI93/hr8x6kj6MHjXfmTKq//H0PL7yRlaYBK1hCd4d2nCYvpvFLPtvz+L2XVBx
+	 mhfF2YRu/4SSO7VKqvvWituT1hf+2I4XW8+srgfP0Bt0W32mBM5GIfMyeZZoXSnuCCuuu
+	 IWQE2d1GUTNmHJnGszrJlxA+cr+tHhpMbc5K/IEyg4MU7qOrgd0QsDzE5eVAYxgYzirs5
+	 RP0id5VpJYNPKkhB4q4JRlkZNvIzAFrEho6R9RK1gN/ElMO+ihANNj0JMH3QaYioYnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=reusswig.codes;
-	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=Wkc1TtVd;
-	arc=none smtp.remote-ip=185.70.43.172
-Received: from mail-43172.protonmail.ch (mail-43172.protonmail.ch [185.70.43.172])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLuoiH2Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F309A606A322
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 00:06:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F309A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B86C606A322
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 00:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=Wkc1TtVd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1796342809; x=1796602009;
-	bh=nvtxFvxGLUYldheWbK1oY7P3P908+HEPQG5nyQ0i4VI=;
-	h=From:Date:Subject:Message-Id:To:Cc:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Wkc1TtVddUGcsfZhwYpSEjjzmGkEO0d7Fs0USF4woqnE9oj5yWxihCNvrOTq4Gg+a
-	 sPw23RIyyaxDzR8SofXu96ns/gsdpJXKOOUOy8Nik2k4cd/4UA8EfTf8WMmwbcrQyd
-	 i/AsLIAPvNTJtZ93nK1W2repcsdsid9ZYD/61PJLmnuEAO6bBvFGOu+O8mzopk4iyg
-	 V2BDbI5MrhAurS1OqUGp3yPU50QWaWf3XG+R7ueEus/JcWsjfrBiFZ0bIdbcyWQj/R
-	 x0fR+xh1NerwcB1N+QezNVoZIfQtnZGvsrXVKwwUg9NURe6Nom1zpbzas6I3cUhsPa
-	 8B8JLomr5xcDg==
-X-Pm-Submission-Id: 4jgWxw73rwz2ScNB
-From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Fri, 04 Dec 2026 01:06:37 +0100
-Subject: [PATCH] target/i386: Add vmx-ept-sss feature for supervisor
- shadow-stack control
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLuoiH2Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECFBA1F00897;
+	Fri,  4 Dec 2026 00:07:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796342873;
+	bh=jbSpFvPPp2JsM9goAwvndSJZEsgtRclRv3z4kxF2QwE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GLuoiH2ZW9zvI38h7/NhZabXcxbLn0DFSKrRHfDa9gJ6tv2TSRX3ZAL3yrdzPQR+R
+	 wyqJx01dRknCUzyLuSRIN6dWWmlg+Olx7QuaS0ULwHU/b4mNN0FCeBIeHyEhZ8onOq
+	 SOuIWQsGCH4oEwxiKhpf/xND6oXib4xxGI2hSVQssaii9kNEKoy9eNVYcTzBMmQWLX
+	 uZjDyox/TUflJskb/Ega6/6JE70dMkGh4W+DV94d4WPFdCeE8xL34nbA7V2vKZ6yKW
+	 HWTEGwVQ1tBg6tJCJvF2gc2QC+A2bqrrTET7sQXtsOLdmL8bXPRS6jXLRJFud93mQG
+	 375LTPeZ242wA==
+Message-ID: <sashiko-outbox-248803@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 09/10] KVM: selftests: Add nested EPT mode-based execute
+ control test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?RGVubmlzIFJldcOfd2ln?= <dennis@reusswig.codes>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261204-nested-sss-v1-9-57de06f58b2b@reusswig.codes>
+References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes>
+ <20261204-nested-sss-v1-9-57de06f58b2b@reusswig.codes>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 00:07:52 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,114 +60,102 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-vmx-ept-sss-v1-1-5059141bd197@reusswig.codes>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwMT3bLcCt3UghLd4uJiXZNUQ4s0S0sjMwtjMyWgjoKi1LTMCrBp0bG
- 1tQBIl8LZXQAAAA==
-X-Change-ID: 20261204-vmx-ept-sss-4e18f9926836
-To: qemu-devel@nongnu.org
-Cc: kvm@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, 
- Zhao Liu <zhao1.liu@intel.com>, 
- =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3672; i=dennis@reusswig.codes;
- h=from:subject:message-id; bh=ho/hyPkfiDwT2cf5CilY3oxz+cSGRfM9Uoql5fkUHjg=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrEgQUCsIWtxzq2Qao5ZjetNqMGUew29ZbwWQRs
- OgoWYl389yJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCaxIEFAAKCRBgbnKEZUxr
- gjbtD/9/vvPd9x2L2daJ4Xw6bj4gczU4hb3i9CzZqZIa5J2bX5swXGGPq31PX7z4N/TjancxJ1b
- bij7r8i3gX4VjYye09LakMDsOAIIflDGJ/jTZFOli6E+pOb5OgZgqaaWhebSYvoX+c2oFdSFFOT
- LUSchGgkF2qsk2+bPM3Cd3xrPc75ZweC9mLPhvhAzjp/7qL+yFvvQxMGIjwAtKt6ajTPiwiFQ/M
- jKYHZUkYr0XB/0ZbGKKgVK1teErC8kSTOpeZSeT+IVcafO/W8igTTVYG7r19KDbcW9QEZVRMzdN
- VwqBNcRSfGznLL374OWEcXg/jS6BxW7k5KvpNSIOLjyndmwpOFdbMeF0wPWs/uQY6V5yXltDBFv
- hYKn/vfl85WJRmqT1dRsO5vHTQjXOWWlV7ROc4I8anTxmvJPdhe0400iQcuFDecuHIDkLOklciL
- gP/F+nRdenHrYHO0MfCtzbX3ClrtrZOS7iGDDF2u3nMNBKV3JgKxg2JkxeRRm3rbxt8ayBiRis3
- efHAUneG3tYQ6r8DQ8ilOFZRGS+cNvUy1HLfE/O3++mXAMYLITj1A5nVzbkfpYn2btktALp4okN
- 1ikVjKVO0wcKTcntzTlK3Y8UjmLtLNc0OQIHLwlZIsWZPlco8l77Z8OnD3G14JNwvxvkKo3sjkP
- vJdBCDrXHAgov1w==
-X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
- fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-IA32_VMX_EPT_VPID_CAP bit 23 reports supervisor shadow-stack control
-for EPT (EPTP bit 7, EPT entry bit 60).  QEMU does not name the bit, so
-it is dropped from the VMX capabilities of the guest even when KVM
-supports it for nested guests.  Name it "vmx-ept-sss" so that
-"-cpu host" passes it through, and drop it when the guest has no
-shadow stacks (cet-ss=off).
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] KVM: selftests: vmx_nested_mbec_test omits user-mode linear
+  address fetches
+- [Low] KVM: selftests: vmx_nested_mbec_test lacks kselftest TAP and
+  skip reporting
+--
 
-Windows with Hyper-V/VBS appears to enable CET for its guests only
-when it is offered MBEC, and with CET it does not boot unless this bit
-is set.  KVM support for supervisor shadow-stack control in nested EPT
-is posted at
-https://lore.kernel.org/r/20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes
+commit d5eb6cc0d63627ad6ee5a99f17c015398b86328a
+Author: Dennis Reu=C3=9Fwig <dennis@reusswig.codes>
 
-Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
----
-This depends on the KVM series linked above, which makes KVM offer the
-capability to L1; without it the new property stays off.  It is meant
-for the next development cycle, and I am happy to resend once the KVM
-part is merged.
+KVM: selftests: Add nested EPT mode-based execute control test
 
-Named CPU models are not changed.  The current versions of
-SapphireRapids, GraniteRapids, SierraForest, ClearwaterForest and
-DiamondRapids combine vmx-mbec with cet-ss, so they would need new
-versions with vmx-ept-sss; I can send that as a follow-up once the KVM
-part is merged.
+This commit adds a KVM x86 selftest that runs an L2 guest under L1 EPT
+entries with varying supervisor and user execute permissions, with and
+without mode-based execute control enabled, and checks the resulting
+instruction fetches and EPT violation exit qualifications.
 
-Tested on an Intel Core i7-13700K with the KVM series, on top of QEMU
-v11.2.0-rc3.  "-cpu host" reports vmx-ept-sss=on, "-cpu
-host,cet-ss=off" reports it off, and Windows 11 with VBS and HVCI boots
-with MBEC exposed to L1.  With QEMU 11.1.4, which drops the bit, the
-same guest fails to boot on the patched kernel.
----
- target/i386/cpu.c | 6 +++++-
- target/i386/cpu.h | 1 +
- 2 files changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/tools/testing/selftests/kvm/x86/vmx_nested_mbec_test.c b/too=
+ls/testing/selftests/kvm/x86/vmx_nested_mbec_test.c
+> new file mode 100644
+> index 0000000000000..652b685466d57
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/x86/vmx_nested_mbec_test.c
 
-diff --git a/target/i386/cpu.c b/target/i386/cpu.c
-index 40974bee26..ecec5c72d0 100644
---- a/target/i386/cpu.c
-+++ b/target/i386/cpu.c
-@@ -1753,7 +1753,7 @@ FeatureWordInfo feature_word_info[FEATURE_WORDS] = {
-             NULL, NULL, NULL, NULL,
-             NULL, NULL, NULL, NULL,
-             "vmx-ept-2mb", "vmx-ept-1gb", NULL, NULL,
--            "vmx-invept", "vmx-eptad", "vmx-ept-advanced-exitinfo", NULL,
-+            "vmx-invept", "vmx-eptad", "vmx-ept-advanced-exitinfo", "vmx-ept-sss",
-             NULL, "vmx-invept-single-context", "vmx-invept-all-context", NULL,
-             NULL, NULL, NULL, NULL,
-             "vmx-invvpid", NULL, NULL, NULL,
-@@ -2051,6 +2051,10 @@ static FeatureDep feature_dependencies[] = {
-         .from = { FEAT_7_1_EAX,             CPUID_7_1_EAX_FRED },
-         .to = { FEAT_VMX_ENTRY_CTLS,        VMX_VM_ENTRY_LOAD_IA32_FRED },
-     },
-+    {
-+        .from = { FEAT_7_0_ECX,             CPUID_7_0_ECX_CET_SHSTK },
-+        .to = { FEAT_VMX_EPT_VPID_CAPS,     MSR_VMX_EPT_SSS },
-+    },
- };
- 
- typedef struct X86RegisterInfo32 {
-diff --git a/target/i386/cpu.h b/target/i386/cpu.h
-index 3945e90371..03d8971691 100644
---- a/target/i386/cpu.h
-+++ b/target/i386/cpu.h
-@@ -1374,6 +1374,7 @@ uint64_t x86_cpu_get_supported_feature_word(X86CPU *cpu, FeatureWord w);
- #define MSR_VMX_EPT_INVEPT                           (1ULL << 20)
- #define MSR_VMX_EPT_AD_BITS                          (1ULL << 21)
- #define MSR_VMX_EPT_ADVANCED_VMEXIT_INFO             (1ULL << 22)
-+#define MSR_VMX_EPT_SSS                              (1ULL << 23)
- #define MSR_VMX_EPT_INVEPT_SINGLE_CONTEXT            (1ULL << 25)
- #define MSR_VMX_EPT_INVEPT_ALL_CONTEXT               (1ULL << 26)
- #define MSR_VMX_EPT_INVVPID                          (1ULL << 32)
+[ ... ]
 
----
-base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
-change-id: 20261204-vmx-ept-sss-4e18f9926836
+> +static void run_test(const struct mbec_test *t)
+> +{
 
-Best regards,
--- 
-Dennis Reußwig <dennis@reusswig.codes>
+[ ... ]
 
+> +	/* A supervisor, executable mapping of the code page in L2's page table=
+s. */
+> +	code_gpa =3D vm_phy_page_alloc(vm, MEM_REGION_DATA);
+> +	*(u8 *)addr_gpa2hva(vm, code_gpa) =3D 0xc3;	/* RET */
+> +	virt_pg_map(vm, CODE_GVA, CODE_L2_GPA);
+
+[Severity: Medium]
+Should this test also exercise user-mode linear address fetches?
+
+virt_pg_map() leaves PTE_USER_MASK clear at every L2 paging level, so
+CODE_GVA is always a supervisor-mode linear address.  Across tests[],
+the fetch succeeds iff xs is set, and the only difference with mbec
+enabled is EPT_VIOLATION_PROT_USER_EXEC on one case.
+
+As a result, the test still passes if KVM fails to enable MBEC in
+vmcs02, fails to translate EPT_VIOLATION_GVA_USER to PFERR_USER_MASK in
+__vt_handle_ept_violation(), or never selects ~xu in
+__update_permission_bitmask().
+
+Since kvm_get_default_cr4() leaves X86_CR4_SMEP clear, setting
+PTE_USER_MASK on all L2 paging levels for CODE_GVA would let L2 at
+CPL 0 test user-mode linear address fetches without switching to
+ring 3.
+
+[ ... ]
+
+> +int main(int argc, char *argv[])
+> +{
+> +	bool has_mbec;
+> +	int i;
+> +
+> +	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_VMX));
+> +	TEST_REQUIRE(kvm_cpu_has_ept());
+> +
+> +	has_mbec =3D kvm_cpu_has_secondary_exec_control(SECONDARY_EXEC_MODE_BAS=
+ED_EPT_EXEC);
+> +	if (!has_mbec)
+> +		pr_info("MBEC not offered to L1, running only the cases without MBEC\n=
+");
+> +
+> +	for (i =3D 0; i < ARRAY_SIZE(tests); i++) {
+> +		if (tests[i].mbec && !has_mbec)
+> +			continue;
+> +		run_test(&tests[i]);
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Could this report subtest results through kselftest.h instead of
+pr_info() and a bare return 0?
+
+When MBEC is not offered to L1 (such as on CPUs without MBEC or with
+kvm_intel.mbec=3D0), all four MBEC cases are silently skipped and make
+run_tests records an unconditional pass with no TAP skip status or
+reason.
+
+Using the kselftest.h wrappers already pulled in by test_util.h
+(ksft_print_header(), ksft_set_plan(), ksft_test_result_pass(),
+ksft_test_result_skip(), and ksft_finished()) would emit structured
+pass and skip results for each subtest.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-nested-sss=
+-v1-0-57de06f58b2b@reusswig.codes?part=3D9
