@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401404;
-	b=ZEgFsfaHF1o6j57VuqvIOWjPsblABYcfldqfl8ir4bW+CQQqn5qtgZuNPov0SJ11NfwH
-	 7xYSULXxgTtRnVNDlgllLsSmfdT5JnLWPC7b0yyMkFD0u7YxXAsp8KGQ4O1D3Wq+sRqkx
-	 ubQQnUNFSCzP9ArjealAPSXPMDj+5cGPukg1pcZ4/YYKjewK2ukmSE7ku+tTDSsn3zaw0
-	 mjBQ2vGb5Au8AlJf8IJ0aj+QFReMcX7Kmro9EJRcOIBdFfM8Y1XsLo+1Vdr/BjG4CptTG
-	 jTFjwvzl9cTLrv3X8zibRhqDic2XotL7OPv4RN5YfFkCMtQ/zS5fwLpgDHmu9+24L1A==
+	t=1796401634;
+	b=DbMmSraoTLQ/h4gpuf99OkWZgjgf+IsLiDEd3z9DsqB9Jgzj5J5GdaSNZqWek43i3HgM
+	 U5Z6WjhmomsEvAy+X/HTxsvzTTziGvdzQSiqIgeBfUPdtFJGLh032kFRSmq1Pr6QYAXZy
+	 ma3J4UM0pNugCnaEzG5PZTMCDPKi/EzAwcuja+RT3eFF2PxNkz+UXUrKPOKP74KgsSXYB
+	 K67jRpXoTu86CxXKJmDzTaOA0+cy68WpXYK0QRM/QU0fiWUR8s8fflG6AufUeepVX0lAb
+	 z8EFUdnK06fVzdKWl6P9+gCiUpHVk2ewu5cWuIW15BJfQkgrvpjsc+iYjl9R3i6CEBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401404;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=clXYic2kO+NOE0xJGyDP6VUSFlidr8MSxm4QgELu9P4=;
-	b=kUz8QIbrhrmsIMPXtbpcnSuw+gpdtEGj6cSYMgvZ3byCK2AVnFqr6UvAwPfepoRVJz+X
-	 I49YLRcIGOdSosp4oWquzEN8slZ4WKslT56200tGH3lcXXyq0l3y98FI3R6CKhIn7ZXxH
-	 fu/llOhJsuQ+ZsxzZD7QVi/4Y35pT+nhdtCz6WWfqMrfIMqG2uaVo7F9J9dvvmA2OpYmB
-	 qFEST1rbysu4uhaOIWAnuK+08WfGkIX9I1fK1K806gopnaxdBP1BjqwEdBbq76uuy+rtq
-	 A+nMqXNf3R7DaRlj+StuolJV7IPrjvqhStxoccJ63JqYkWl7Q6HEseM93y780ozc+Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401634;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=DjXJ3/qEEERMPMMoHNamA/MlHqd/eYLRLyVdZEI0CEw=;
+	b=2GjaazJFSISKF6K4aj+cJyi1h3DORYFA7fTsG6PEKh4NchdQsvFCTCZmoVWr1pTcymGf
+	 0A0uIYHMfFgwqj1l/bZxfypBBI0Mp1xVsSn/Ig7NWGAN9VR65f7ZiwsM06VsK4h5gEtaY
+	 A9KSLzAOaSIzQ9gywY0uWgb7BdMT5bPE7opW0KzN5qp/RgxEeyDfJumpSHupkWLNHOV+M
+	 Bl7xXijArz3iD+NdtrneG5Ps3fKhjqeVfMisdrMN3U/DGNjpTMZYn0AkmuE1owKXJ+3du
+	 /QplLsr55BlLrwy/hh5ZJSnM41C4Zvh+4f6Iwx8XLLayzaf17yZ27bNj4j9yLiq650Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzHuA4hO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F6E606A32F;
-	Fri,  4 Dec 2026 16:23:24 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WVMDpbK2;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C3CA1606A322;
+	Fri,  4 Dec 2026 16:27:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3CA1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzHuA4hO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029D11F00897;
-	Fri,  4 Dec 2026 16:23:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401404;
-	bh=clXYic2kO+NOE0xJGyDP6VUSFlidr8MSxm4QgELu9P4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lzHuA4hOeSAkjBGAwrmvLP0sDUwmkrKS19JM1IlyL7YmASwxt9bDiwV8aY6o2EolP
-	 lZVcCntZMr9vq4kjRPwTBZIHTltu+e5ewAScSpDz2cowu2oSivpN4ufDMXO6ltfCFi
-	 KNYAe3yYjA9Bc+cdgnncJQVCnZL9bLgExCaopUmpKclATUR8m1rimG3x6cN+7cEJ2+
-	 BUXIglczaRpCfX8IK1DE557WdwVpx3Ve1rFOGh+qIl0m8VP1J+WXPLIY1WH1rA+d1C
-	 zyFIyWyxTL/E3DcdU2GxvkBsQF4cDNMoTvXbdwrgI7QMHw1o0xGWpgTGSkQ2J+VolU
-	 GSS0CSLwncwuw==
-Message-ID: <sashiko-outbox-250179@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] vhost_task: avoid hanging in vhost_task_stop() when
- worker is frozen
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Prabhakar Reddy K" <k.prabhakarr84@gmail.com>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261203162142.787153-1-K.Prabhakarr84@gmail.com>
-References: <20261203162142.787153-1-K.Prabhakarr84@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 16:23:23 +0000
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WVMDpbK2
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C910614BF;
+	Fri,  4 Dec 2026 08:27:09 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D6E443F632;
+	Fri,  4 Dec 2026 08:27:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796401632; bh=2WIAmtMGnudIuR7/aICmZbndOp5ZCdtE1ltOF8aHMfk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=WVMDpbK2xFjfSth6Mg0/vnD7d+YmrimlD0FpBgsWoGcja0qYcdawsnPzNAednNHU2
+	 bRHEL192qS4aeYfW1mz1qMyRUQ3UMNaGibEwy0MirpJ+skyi5xGR6azYUXv/nyw83q
+	 KJcRxVvoVUXGEtU/YxOpvedYJ7zKTKE2gQHO/X/Q=
+Message-ID: <43120ed4-55de-459d-b860-7e57ac0c3fd5@arm.com>
+Date: Fri, 4 Dec 2026 16:27:04 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,115 +52,109 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+To: Kohei Enju <enju.kohei@fujitsu.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+ Alexandru Elisei <alexandru.elisei@arm.com>,
+ Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
+ linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-11-steven.price@arm.com>
+ <axLa231LNq3xPN1Z@FCCLS0092175.localdomain>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <axLa231LNq3xPN1Z@FCCLS0092175.localdomain>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Critical] vhost_task: use-after-free of exit_mutex in
-  vhost_task_stop()
---
+On 04/12/2026 15:32, Kohei Enju wrote:
+> On 12/04 11:57, Steven Price wrote:
+>> At runtime, if the realm guest accesses an IPA without a stage-2
+>> mapping, then KVM fixes up the stage-2 mapping for the backing memory.
+>>
+>> For memory in the lower (protected) region of IPA, verify that the
+>> corresponding guest_memfd page is private before delegating to the RMM.
+>> The RMM then maps the delegated page into the Realm.
+>>
+>> For memory in the upper (shared) IPA region, map the backing page as
+>> non-secure memory. Check that a guest_memfd page is shared when the
+>> fault uses guest_memfd; ordinary userspace-backed memslots can only be
+>> mapped at unprotected IPAs and follow the normal user memory fault path.
+>>
+>> If the fault IPA and guest_memfd attributes disagree then exit to
+>> userspace with KVM_EXIT_MEMORY_FAULT so the VMM can perform the required
+>> conversion. If a shared IPA has no memslot, KVM follows the existing
+>> MMIO or abort-injection path. The latter can result in injecting a SEA
+>> to the guest.
+>>
+>> Realm faults may need to create RTTs, including when updating a
+>> mapping after a permission fault. Take the write side of mmu_lock
+>> and top up the MMU cache for these faults. Do not pre-fault Realm
+>> memory.
+> 
+> Hello Steve,
+> 
+> Not a review comment, but just a question for clarification.
+> 
+> My understanding is that this series and the following ones aim to
+> provide basic CCA/KVM functionality, leaving out optional features for
+> the initial upstream support.
+> 
+> I've been looking into supporting pre-faulting for CCA/KVM in the
+> future, and I'm not aware of any architectural blockers.
+> 
+> Are you aware of any potential blockers or limitations that might
+> prevent us from supporting pre-faulting in the future, or is it simply
+> being left out for now as an *optional* feature, as I assume?
 
-commit a9ac04900e51413d1a9f43439c5bba0416f4c933
-Author: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
+(I assume you mean stage-2 pre-faulting - i.e. populating the guest's
+IPA-to-PA translations with KVM_PRE_FAULT_MEMORY, pre-faulting the
+guest_memfd itself isn't specific to CCA.)
 
-vhost_task: avoid hanging in vhost_task_stop() when worker is frozen
+There's nothing architectural preventing pre-faulting. The host is free
+to proactively map the protected memory into the guest before the first
+fault.
 
-This commit adds a VHOST_TASK_FLAGS_IN_SIGNAL flag under exit_mutex so
-vhost_task_stop() can return without waiting on vtsk->exited when the worker
-is inside get_signal(), transferring cleanup of vtsk to the worker.
+My reasons for leaving it out now are:
 
-> diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
-> index 3717885a5992a..4fd38e0924842 100644
-> --- a/kernel/vhost_task.c
-> +++ b/kernel/vhost_task.c
+ * It's obviously an "optional" feature - and I'm trying to focus on
+getting enough support to boot a guest before looking at more features.
 
-[ ... ]
+ * As a feature it could hide bugs - faulting is the more complex path,
+so I've wanted to focus testing on that path rather than the pre-fault
+path which is naturally less racy.
 
-> @@ -33,8 +34,29 @@ static int vhost_task_fn(void *data)
-> =20
->  		if (signal_pending(current)) {
->  			struct ksignal ksig;
-> +			bool dead;
-> =20
-> -			if (get_signal(&ksig))
-> +			mutex_lock(&vtsk->exit_mutex);
-> +			if (test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
-> +				mutex_unlock(&vtsk->exit_mutex);
-> +				break;
-> +			}
-> +			set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
-> +			mutex_unlock(&vtsk->exit_mutex);
-> +
-> +			dead =3D get_signal(&ksig);
-> +
-> +			mutex_lock(&vtsk->exit_mutex);
-> +			if (test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
-> +				mutex_unlock(&vtsk->exit_mutex);
-> +				put_task_struct(vtsk->task);
-> +				kfree(vtsk);
-> +				do_exit(0);
-> +			}
-> +			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
-> +			mutex_unlock(&vtsk->exit_mutex);
-> +
-> +			if (dead)
->  				break;
->  		}
-> =20
-> @@ -88,13 +110,19 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
->   */
->  void vhost_task_stop(struct vhost_task *vtsk)
->  {
-> +	bool in_signal =3D false;
-> +
->  	mutex_lock(&vtsk->exit_mutex);
->  	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
->  		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
-> +		in_signal =3D test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
->  		vhost_task_wake(vtsk);
->  	}
->  	mutex_unlock(&vtsk->exit_mutex);
-> =20
-> +	if (in_signal)
-> +		return;
+ * It's a performance feature and I'm currently doing most of my testing
+on a model. So I've no way of meaningfully telling whether it's actually
+useful in reality. Although my suspicion is that it could turn out to be
+important.
 
-[Severity: Critical]
-Can this cause a use-after-free of vtsk->exit_mutex in vhost_task_stop()?
+Note that KVM_PRE_FAULT_MEMORY is a VCPU ioctl, but the RMI API executes
+it on the realm descriptor - so I'm not sure how much benefit there
+would be to running multiple in parallel.
 
-Unlike spinlocks, a mutex must stay alive until mutex_unlock() returns, so
-mutex_unlock() cannot hand off kfree(vtsk) ownership to another task.
+My assumption is that KVM_PRE_FAULT_MEMORY would be treated as a "first
+VCPU run" and would trigger the realm setup (kvm_activate_realm()), but
+that's certainly an area of uAPI that needs nailing down.
 
-When vhost_task_fn() returns from get_signal() (for example on SIGKILL or
-SIGCONT) and contends on vtsk->exit_mutex while vhost_task_stop() holds it,
-__mutex_unlock_slowpath() clears lock->owner before acquiring
-lock->wait_lock:
+Let me know if you do come up with an implementation - hopefully it
+won't be too long before we move on past the basic functionality.
 
-CPU0 (vhost_task_stop)            CPU1 (vhost_task_fn)
-mutex_lock(&vtsk->exit_mutex)
-  set VHOST_TASK_FLAGS_STOP
-  in_signal =3D true
-  vhost_task_wake(vtsk)
-                                  get_signal() returns
-                                  mutex_lock(&vtsk->exit_mutex)
-                                    sets MUTEX_FLAG_WAITERS
-mutex_unlock(&vtsk->exit_mutex)
-  __mutex_unlock_slowpath()
-    clears lock->owner
-                                    __mutex_trylock() succeeds
-                                  mutex_unlock(&vtsk->exit_mutex)
-                                  kfree(vtsk)
-    raw_spin_lock(&lock->wait_lock)
-      <-- use-after-free
+Thanks,
+Steve
 
-The worker can acquire and unlock exit_mutex and free vtsk before
-__mutex_unlock_slowpath() finishes, leaving vhost_task_stop() to access
-lock->wait_lock and lock->first_waiter in freed slab memory and risk slab
-corruption or a kernel crash.
-
-Keeping vtsk alive until both mutex_unlock() calls return (for example with=
- a
-refcount_t dropped after unlocking), or using a spinlock_t for the handoff
-instead of a mutex, would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203162142.7871=
-53-1-K.Prabhakarr84@gmail.com?part=3D1
