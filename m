@@ -1,69 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407179;
-	b=Y3NaE9f+dmTihJMvjm9JLuvbQ/ruo1aXU6pRZ+GODqyRsKLjDkdB4YHTeM3u37tSlHDZ
-	 LhG6udyItY3duLGvdJEGDnl7z1H9gr+Or80tLAf7wo/SoGVVz2kqdoEddDaMeIPaR4hS1
-	 r6z5IuWOXWsrfdGaSsicUmY1flH3ZOb8WwuTqVkxpVrsns2oPnDlYcsA01qzmu7zg/Fub
-	 +ZaUaZFF5//zcZGzpO5dCTzJven54JtURIry/LRI14R3LCS1ChBzkEgxipwIJTDQtokBq
-	 zEMuxtQF3rWH1UQf5v2Oxm9TZLZJSgqk6uVdE8f3K+p9NGw+ZpLhuStS+TUsAysT06g==
+	t=1796407182;
+	b=gNlWZvTammEEQs6TSmPagqPn1QQK+iLqsPeGgAUd7zzwu5puptVFsFxYu9Q/MqXD08gv
+	 +HGLEjWxc6UmUErJvwD8RJDAjELjWkRxCRJu7KwfTTkuu5WHEfOeY/1O6N6aP1S3kca5L
+	 2Ift8xGocuFSjKE52iBEGfvCWq60pw/w9o26FuRlK9qIDS9A4syx8uYsYMOdE9YSL0a3D
+	 wfgAFRiYyVSsyTGQCINp6vFNaY2UAOTC9tbF+9NJj/5qzr3TbzNVlsvu7P9h/biqgn/sN
+	 68cPEgRiT6lVvw9M5plufPtp+akfhjtkol3DLtn78/Mft1HvJvSIEVrhDKNYxYIIulg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407182;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=Ega1mAyiw7VityeDSjbea0yNAU1zTBHB9tFwMzmWN4g=;
-	b=xbiwn/kyeXHweTuOdUnOZP5VUpIAZNTMrZj5F2CYtg1OUFGf7VmxWjnt0VQrNyq5ZJjY
-	 6A0v9lMJjUX0ZXekDOtNEn37jFpnwNPVpl9Q9pcUC8ezEkIljEG2IEWLR49pJG8J0eE68
-	 96qFTnxRCMZynJykC7T6W84clMsLnmfnVki1K50MFQ90Kh3+meCnmseW9OAujo+H/u3ZL
-	 +kBRf9FdtNdMz2pV9O5dcweTtemD8RkGUu009THpc8RT4EsU+K6ZiOdzEVJFKrjgOs3Y/
-	 UCIBG1fReLjMIiPvOA10cdfz5Rvq5kVuPrDh9596wCiB6vWggGzXcg1GA1tgwPmQgGQ==
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=PlC74ktF8iO2gWkKM2FnYeWAkOU2donVcPXqUJFf3EE=;
+	b=TIljgcQDgK/+MYWEenaZI6zOGj3hXOi5jupBoA7CJDLweysHO5ujvh4SLcjTlih/wiQw
+	 GnbGA2osUZw1J8dMLlPiqmWdZLJKCRlfmydyVSNovYmB9lU2Bu76o3pcMB4uuV+wUQv65
+	 ywX9ah013zhCQgHOklS3X0AJO3ENrD3T8QXjz8nnd+BUQnGy6jxgfVK5jJtKcR9UjvnAt
+	 h1Xuu3i//zVoxRNvFIk7+jd+J5+ZZuqRIJo2vRhUbwrASmRIbaQ4PiXQpJhl2prKkLQBs
+	 ZDWHD4TEzL2zXyXmyb0jKqHc/WbQnFXMPmVl3foRs1b+gSk1XPN2y80nXwavduTpP2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Lhp0GTcN;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PAVESEUO;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120C3606A322
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 17:59:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 120C3606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D30F2606A335
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 17:59:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D30F2606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Lhp0GTcN
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PAVESEUO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407179;
+	s=mimecast20190719; t=1796407181;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=Ega1mAyiw7VityeDSjbea0yNAU1zTBHB9tFwMzmWN4g=;
-	b=Lhp0GTcN0hIDZHqau+7EF9fFn/aY7pSHvJiq5Dx5e1VvweDT8j/HM6A4twBidcYVoejes1
-	4QiFOKhP5kUjMEMHr07P/ihqCl4n4nTOVa6X4WCe8NxOU/gCoaeYr59uTkyzF2wAOQUvNJ
-	aaqyFDAGZLKif3MJGMO1aVHkyAqzLr4=
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=PlC74ktF8iO2gWkKM2FnYeWAkOU2donVcPXqUJFf3EE=;
+	b=PAVESEUO9+HANeZiKrOOGwaKkWy37vHf8+d3b7n4f2aQHBpmpUhkob+CDFrkNikVEeZwC/
+	hDslCdvSey2wMBPuA5XdHpC44muEYVlZylowDRpXTNGDO/8iLcbxYGhKDn18hcF8Fz1eOX
+	tTQtoznHCJJdarpr6L8R8gXjiPFSJwE=
 Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-1-UW8l_pOwP1SpiGuWtSaScw-1; Fri, 4
- Dec 2026 17:59:34 +0000
-X-MC-Unique: UW8l_pOwP1SpiGuWtSaScw-1
-X-Mimecast-MFC-AGG-ID: UW8l_pOwP1SpiGuWtSaScw_1796407173
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-139-yGB6AAOPPBOqrvubjv7B5g-1; Fri,
+ 4 Dec 2026 17:59:36 +0000
+X-MC-Unique: yGB6AAOPPBOqrvubjv7B5g-1
+X-Mimecast-MFC-AGG-ID: yGB6AAOPPBOqrvubjv7B5g_1796407175
 Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 56387196B7B0;
-	Fri,  4 Dec 2026 17:59:33 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 63D0119670CD;
+	Fri,  4 Dec 2026 17:59:35 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7C578BBA;
-	Fri,  4 Dec 2026 17:59:31 +0000 (UTC)
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B52F8BB9;
+	Fri,  4 Dec 2026 17:59:33 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
-Subject: [PATCH 00/17] Fixes for various (mostly x86) KVM vulnerabilities
-Date: Fri,  4 Dec 2026 18:59:13 +0100
-Message-ID: <20261204175930.2154542-1-pbonzini@redhat.com>
+Cc: Sean Christopherson <seanjc@google.com>,
+	stable@vger.kernel.org,
+	Chris Mason <mason@kernel.org>,
+	Stefan Teodorescu <fane@google.com>
+Subject: [PATCH 01/17] KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge SPTE
+Date: Fri,  4 Dec 2026 18:59:14 +0100
+Message-ID: <20261204175930.2154542-2-pbonzini@redhat.com>
+In-Reply-To: <20261204175930.2154542-1-pbonzini@redhat.com>
+References: <20261204175930.2154542-1-pbonzini@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -76,74 +84,94 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-Loongarch:
-- Flush TLBs *before* dropping mmu_lock
+From: Sean Christopherson <seanjc@google.com>
 
-RISC-V:
-- Flush TLBs *before* dropping mmu_lock
+Queue a TLB flush when eagerly splitting a huge SPTE and adding a child
+SPTE to the rmap fails due to hitting the recycle threshold.  If adding to
+the rmap fails, __rmap_add() zaps the entire list of rmaps, including the
+recently-added child SPTE.  Eliding the flush in that case is unsafe as the
+huge SPTE is still PRESENT, after the TLB flush  performed by __rmap_add(),
+i.e. can be (re)cached by running vCPUs.
 
-x86:
-- Flush TLB *before* dropping mmu_lock, and flush them entirely
-- Flush TLBs if child SPTE is zapped when splitting a huge SPTE
-- Pin kvm->mm prior to borrowing mm when setting event channel
-- Disable hypervisor (VMX Preemption) timer if TSC deadline wraps
-- Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC
-- Ensure guest FPU is resident in hardware when updating actual XFD MSR
-- Ensure pCPU is valid before sending IPI to deliver posted IRQ
+Push the TLB flush out from __rmap_add() to its two callers by returning a
+bool to indicate that a TLB flush is needed.  Return "TLB flush needed"
+instead of success/failuire so that a feature cleanup can simply return the
+result of kvm_zap_all_rmap_sptes() (which *should* always be true; if there
+isn't at least one rmap entry, then things have really gone sideways).
 
-Generic:
-- Invalidate all GFN=>PFN caches when VM and/or its process is dying
+Fixes: 0378739401cf ("KVM: x86/mmu: Avoid unnecessary flush on eager page split")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Reported-by: Stefan Teodorescu <fane@google.com>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261113155010.442816-2-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+---
+ arch/x86/kvm/mmu/mmu.c | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-Paolo
-
-Kyle Zeng (3):
-  RISC-V: KVM: Flush TLBs *before* dropping mmu_lock, e.g. when yielding
-  LoongArch: KVM: Flush TLBs *before* dropping mmu_lock
-  KVM: x86/mmu: Flush all TLB entries, not a precise range, when
-    yielding
-
-Sean Christopherson (14):
-  KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge
-    SPTE
-  KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes() out
-    of __rmap_add()
-  KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC deadline
-    wraps
-  KVM: x86: Reset local APIC timer metadata on RESET, INIT, and
-    KVM_SET_LAPIC
-  KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may
-    block/yield
-  KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event
-    channel
-  KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release()
-  KVM: WARN if there are in-flight memslot updates when a VM's process
-    exits
-  KVM: Set mn_active_invalidate_count when the VM's mm is released
-  KVM: Invalidate all GFN=>PFN caches when VM and/or its process is
-    dying
-  x86/fpu: Bail early from guest XFD update if XFD isn't supported
-  x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU isn't
-    in-use
-  x86/fpu: Ensure guest FPU is resident in hardware when updating actual
-    XFD MSR
-  KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted
-    IRQ
-
- arch/loongarch/kvm/mmu.c   | 12 +++----
- arch/riscv/kvm/gstage.c    |  9 ++++-
- arch/riscv/kvm/mmu.c       |  2 +-
- arch/x86/kernel/fpu/core.c | 37 ++++++++++++++-------
- arch/x86/kvm/lapic.c       | 67 ++++++++++++++++++++++++++------------
- arch/x86/kvm/mmu/mmu.c     | 49 ++++++++++++++++++++++------
- arch/x86/kvm/vmx/common.h  |  5 +--
- arch/x86/kvm/vmx/tdx.c     |  4 +--
- arch/x86/kvm/x86.c         |  2 +-
- arch/x86/kvm/xen.c         |  7 +++-
- virt/kvm/kvm_main.c        | 61 +++++++++++++++++++++-------------
- virt/kvm/kvm_mm.h          |  2 ++
- virt/kvm/pfncache.c        | 12 +++++++
- 13 files changed, 190 insertions(+), 79 deletions(-)
-
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index b122061b1fab..1fae6743aacd 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -1736,7 +1736,7 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ 
+ #define RMAP_RECYCLE_THRESHOLD 1000
+ 
+-static void __rmap_add(struct kvm *kvm,
++static bool __rmap_add(struct kvm *kvm,
+ 		       struct kvm_mmu_memory_cache *cache,
+ 		       const struct kvm_memory_slot *slot,
+ 		       u64 *spte, gfn_t gfn, unsigned int access)
+@@ -1756,8 +1756,9 @@ static void __rmap_add(struct kvm *kvm,
+ 		kvm->stat.max_mmu_rmap_size = rmap_count;
+ 	if (rmap_count > RMAP_RECYCLE_THRESHOLD) {
+ 		kvm_zap_all_rmap_sptes(kvm, rmap_head);
+-		kvm_flush_remote_tlbs_gfn(kvm, gfn, sp->role.level);
++		return true;
+ 	}
++	return false;
+ }
+ 
+ static void rmap_add(struct kvm_vcpu *vcpu, const struct kvm_memory_slot *slot,
+@@ -1765,7 +1766,9 @@ static void rmap_add(struct kvm_vcpu *vcpu, const struct kvm_memory_slot *slot,
+ {
+ 	struct kvm_mmu_memory_cache *cache = &vcpu->arch.mmu_pte_list_desc_cache;
+ 
+-	__rmap_add(vcpu->kvm, cache, slot, spte, gfn, access);
++	if (__rmap_add(vcpu->kvm, cache, slot, spte, gfn, access))
++		kvm_flush_remote_tlbs_gfn(vcpu->kvm, gfn,
++					  sptep_to_sp(spte)->role.level);
+ }
+ 
+ static bool kvm_rmap_age_gfn_range(struct kvm *kvm,
+@@ -7372,7 +7375,7 @@ static void shadow_mmu_split_huge_page(struct kvm *kvm,
+ 		 *
+ 		 * However, if a given SPTE points to a lower level page table,
+ 		 * that lower level page table may only be partially populated.
+-		 * Installing such SPTEs would effectively unmap a potion of the
++		 * Installing such SPTEs would effectively unmap a portion of the
+ 		 * huge page. Unmapping guest memory always requires a TLB flush
+ 		 * since a subsequent operation on the unmapped regions would
+ 		 * fail to detect the need to flush.
+@@ -7384,7 +7387,15 @@ static void shadow_mmu_split_huge_page(struct kvm *kvm,
+ 
+ 		spte = make_small_spte(kvm, huge_spte, sp->role, index);
+ 		mmu_spte_set(sptep, spte);
+-		__rmap_add(kvm, cache, slot, sptep, gfn, sp->role.access);
++
++		/*
++		 * Queue a TLB flush if adding the SPTE to the rmap zapped the
++		 * child SPTE that was just added.  In that case, replacing the
++		 * huge SPTE with a shadow page will effectively unmap guest
++		 * memory (see above), as the huge SPTE is still PRESENT and
++		 * can be (re)cached in the TLB before it is replaced.
++		 */
++		flush |= __rmap_add(kvm, cache, slot, sptep, gfn, sp->role.access);
+ 	}
+ 
+ 	__link_shadow_page(kvm, cache, huge_sptep, sp, flush);
 -- 
 2.56.1
+
 
