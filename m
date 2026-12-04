@@ -1,81 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796389698;
-	b=dFrya1++vmq2uOMkkYqdcZJdtLjicruYl2SPvE8qTrL0rdE6zPAOtDuhFTnJVIQAn35P
-	 MaFIZqPyW8maDpl5VauVq+SM4AnulfFrlr+LFx9ARM1FMVoQkUZjg7p3Npa1X3b+j9vMg
-	 JduiyPEWpUDSvLo5T2WeysgRoRyIF9b2De0N8hWpOLqM1qPRGr/NeP4y9vz5koVZzGOBq
-	 cRXG16wDagREJ1Wnpy74Ies6th2Ee1XbqvpjIM2sfHgwCcY08oPPBe3zh2Th7lry+iipr
-	 gvA3o4KE42aUOe3BEHuV21zxlmpR09e4uVoisqjfkeQT4akf/FSB3jDy5JK/8oK6ltQ==
+	t=1796389883;
+	b=ZlZGRJhnlmsijhRLahcFK1b9IBy9WMsUneACXAW77Q8WqA9AXsmUtIJ+uphw4gk/QB+/
+	 NghaPVJTEJNOkV3crI4HTSlpzD2z9nwv0GgIxKxgKWyWjqxgidVDIMFtv8txM9BlhNdEG
+	 jovW8OEOe86RwGlOKtQWnqw+ThNcEmYOmjVMPNouMykNhXfp1mk/fJ07BeOTUlyPGxMpq
+	 17mZxVBZpaV3mSJxBRRLP5mQSSU3utwd685IKaJlSCkw+enhHs84Wg7vCspKGrqj4fN/d
+	 HvI5yGiZhkbsifWPYecQkxSSFszQjAlYbtZPDli3FOSfbsmN43lx/nBDkdpCQgIOE8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796389698;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=IIHf8FtBZEymPprgnNmCJ0txk/ysgSGxtpg9BEl6CLE=;
-	b=Z7Q2z0Q3rxHi19w4FAA1UfHWC5z4p78pRmN7h6KV4xkEf54bmGAAdkmTkCRcOAHJM1BQ
-	 hfEK+6kPn6tCcNkUfxlzDmkiLaMGp18Uh9SCG5bnVY0/gbznRJphaeOB/yoiv7ti1hkJ5
-	 lQN/isYfO9h9SI9i9YoTlNsU3g7ckqfmsH7z1YuaW3UF7r3F+ch7FH3B9kO65gCoDZjPU
-	 9fCdRPwi4HIUihZ1DvJgs33uD5ajkjTClQ/IZoYumzEy8AJSTZnX1mmiO6ntjBiNf0QpP
-	 5E1ZNx+9/yjmYw3ubIr/7S1rajfYpLa0OZwbiI36kvHmphl8BLmLrXtRkodQekZNL5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389883;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=XLpODxub8deDJvTLTGDHL7oo9k5AA3DkAo1rygjHESo=;
+	b=eaVgW2i1Hnk58PfryBVb9sAwWOrHl/hoTqV+tKh2shbIHcZQU6bfl6f9005OOwQxzL+J
+	 qNy4J2/6ZU63H9WcEip0VjZvW587B9OyVQHu4DX7XM06evjpXOCqiEKTsiHu9ZSPfH9e2
+	 DXtHTr1eEcEjFvlddAlHyRTk3OdvLAmOcgewn6vU/vp8/NpnZjNuq9mNuJ31QqjWxzOBy
+	 L/x+ATZsJaYcuYdJRxLEFW8RbLtfhx+0z468WNEv0g8Geb3T57VWvEukGt/o7nCuo+Lz9
+	 9EmYzBwsOaHiiugA/wlUYocddpcLYID78MnNNorUukt1SlZ1U7YeVfQOJWjELl9scCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HjFs0qsQ;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w6LuF6dg;
+	arc=none smtp.remote-ip=95.215.58.36
+Received: from mta1.migadu.com (out-36.mta1.migadu.com [95.215.58.36])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E727606A322;
-	Fri,  4 Dec 2026 13:08:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E727606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01843606A33D
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 13:11:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01843606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HjFs0qsQ
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BYaLN366787;
-	Fri, 4 Dec 2026 13:08:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=IIHf8F
-	tBZEymPprgnNmCJ0txk/ysgSGxtpg9BEl6CLE=; b=HjFs0qsQ4R4f9gl0x9LbXE
-	yuhCP0rzmtWdXUrpcBkIPGXOk0W1pf2OajbCKzpmqhyWe+GvNipcu/6V61qYqmiW
-	+yTg/4626V7ZK1Pbj4uQKKPr3BgGgSjC6FSdE8mKg45dRCYi2wWzotK9LfjNqjyd
-	fsPRPPEI/B+MsUDMtUIdzBKr7+gMaqgBb2GL+L/uAdjQhlaSrOoUhNguplVQ6KvU
-	pM93n7oPfWP+2CFUhIqpsO8rJxmlLkjSCPmTzD84eQzBNRW+w2Y5k9wG1eaGqHq3
-	2sCd03djf6wV4y2vu4sjvlAh3rdgje27ra4/hdNE2MRwpq9Hl0n5ocv02bNBuk+g
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgcsrdr-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 13:08:14 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJJ5x1936687;
-	Fri, 4 Dec 2026 13:08:14 GMT
-Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1ngk2-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 13:08:14 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
-	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4D8A8v51904800
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 13:08:10 GMT
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3881520040;
-	Fri,  4 Dec 2026 13:08:10 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DE93520043;
-	Fri,  4 Dec 2026 13:08:09 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 13:08:09 +0000 (GMT)
-Message-ID: <6a2f1a6b-2b4b-401d-8f1e-83ca6341da81@linux.ibm.com>
-Date: Fri, 4 Dec 2026 14:08:09 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w6LuF6dg
+X-Envelope-To: kvm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=fGCcfr2MmNTQH1tJdOsnZpFbuvJwhokqWtvqGvVprBM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796389881; v=1; x=1796994681;
+ b=w6LuF6dgnQsNE7wB5yaYinUYIBEy0JFd37aDScvRtwcZuA8MHrscJDZjUY1F79YpxoxTww+0
+ Xd+xguDFURR/WRWebB1UwqzPqSbt8fP6T5MgVvmWJYGKz7HV8g+f7+pp84KLefqGozMQG1c5t3Z
+ iKAYcVBXYYdSaJCDpf5H8/w8=
+X-Envelope-To: kvm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 76027139cea0be8f;
+	Fri, 04 Dec 2026 13:11:21 +0000
+X-Mizu-Trace-ID: 76027139cea0be8f
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso6396e87.1
+        for <kvm@vger.kernel.org>; Fri, 04 Dec 2026 05:11:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG0iJniKtgkwKnZWTFpSAhAbiuAFnMimvm7Mw3C4g7iSVZECMh1RfBrKc+DpDKsce1YaHw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Ga1uSy5t3TkiU0Zay8iEB1QYQ+QsD/0AY2h38Lph92noQn6j3
+	P76TCBVXUr2dHk1sywCRcBtXUjrvEelRNQx6IhHrpwfoXn7+z2jjOkJ378SrC6S9qZaThSPycXP
+	zMxy01hQp4jqMQyWAP7O7BQXB3uI+iwDTNOIykqg8
+X-Received: by 2002:a05:6512:3ca7:b0:5c1:4bd2:df42 with SMTP id
+ 2adb3069b0e04-5c3853721e4mr81999e87.12.1796389880016; Fri, 04 Dec 2026
+ 05:11:20 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -85,90 +66,45 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] KVM: s390: fix longstanding s390 debug feature bug
-To: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Cc: Janosch Frank <frankja@linux.ibm.com>, KVM <kvm@vger.kernel.org>,
-        linux-s390 <linux-s390@vger.kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev
- <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Steffen Eiden <seiden@linux.ibm.com>,
-        Andreas Grapentin <gra@linux.ibm.com>, Marc Zyngier <maz@kernel.org>
-References: <20261204091131.150681-1-borntraeger@linux.ibm.com>
- <20261204134927.06e4013f@p-imbrenda>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261204134927.06e4013f@p-imbrenda>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: OV0Mdh_9Tpx0OBd2yObXoEKbN7v7MkmC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MiBTYWx0ZWRfX8VeXWTJkggJD
- FEYw/MIqREMRQtFUEtkbtu/dbXKDAqnHtAaMTAZjPYQrr7fGMxApjRW4ETaJv9hFzX71K0C1RNK
- 4yQPypFSBba676b9jPdNUvUHa78SQp/AD03zQgPUGmMIL+E1hx658EowNKtjTQZKRPbE5Sf7L3d
- oRgPKBzGK9id1UPp9CTZ7vCGZYUEun108Fg0ck569XfqamxGPhf/VLdYeMQMTSSgu4KKPBQpQCP
- ToB+tbfeQQrtlw3eKWY6dfx6hGZzxWKoMyUnaCbxy7WsZaXXrGBP5Up7HDH3asBLB2p+555pdvc
- 1P54wHelaflMwQ2V6O5G7P36LJrnVeN5dQrfnRaGKkyja5+sI0ux1bimi9BRijG59reiyfsOASt
- BEl+rW+cgMSioGpU8IEXCoCnYP5uNH/u55ScAqAaJ+l7XQkjj8F20gBtSCMHwiHj2frucJbZhdh
- hpb+2rauGzfUVf+NR4A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MiBTYWx0ZWRfX+mCvesy98EYP
- 2RYpBxONB4gP02R2QXZXUIcxfoRPtr5CzbrQlcWaViRQTWskHUJ/n95MLVlW/zBzVmWrZoSUNCm
- V8Eqjo0ya9FZgu3AEpMTdMOe6lFLE8s=
-X-Authority-Analysis: v=2.4 cv=AdkkjHXG c=1 sm=1 tr=0 ts=6b12bb3e cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=iCZM7eRDGPf_3oN6tEwA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: OV0Mdh_9Tpx0OBd2yObXoEKbN7v7MkmC
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
- suspectscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040052
+References: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
+In-Reply-To: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Fri, 4 Dec 2026 13:10:43 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTzc_jW==ohAmGCt4kmrOf7dNc=SRhdD_KJankubgT-PEA@mail.gmail.com>
+X-Gm-Features: Aa3M54oOlvjyX_6YimEqw110pXHtJsxhj58J0L4xE4wVuC-7MRa3LKOjiZw2Q20
+Message-ID: <CA+EHjTzc_jW==ohAmGCt4kmrOf7dNc=SRhdD_KJankubgT-PEA@mail.gmail.com>
+Subject: Re: [PATCH] KVM: arm64: selftests: Pin vpmu_counter_access to one CPU
+To: James Clark <james.clark@linaro.org>
+Cc: Leo Yan <leo.yan@arm.com>, Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
+	Colton Lewis <coltonlewis@google.com>, linux-arm-kernel@lists.infradead.org, 
+	kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On Wed, 25 Nov 2026 at 15:36, James Clark <james.clark@linaro.org> wrote:
+>
+> The vpmu_counter_access test reads the maximum PMCR_EL0.N from one VM
+> and then creates new VMs for each number of counters up to that limit.
+> If the test migrates between CPU types the limit may not be valid for
+> the new VM which causes:
+>
+>   ==== Test Assertion Failure ====
+>     arm64/vpmu_counter_access.c:483: !ret
+>     pid=9165 tid=9165 errno=22 - Invalid argument
+>   ...
+>     KVM_SET_DEVICE_ATTR failed, rc: -1 errno: 22 (Invalid argument)
+>
+> For example on a Radxa Orion O6 with 20 counters on the big cores and 6
+> on the little cores, this happens on most runs.
+>
+> Fix it by pinning the test to the CPU that it starts on before any VMs
+> are created.
+>
+> Signed-off-by: James Clark <james.clark@linaro.org>
 
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-Am 04.12.26 um 13:49 schrieb Claudio Imbrenda:
-> On Fri,  4 Dec 2026 10:11:29 +0100
-> Christian Borntraeger <borntraeger@linux.ibm.com> wrote:
-> 
->> There is a longstanding bug in s390 kvm that was already fixed by
->> the arm on s390 variant.
->>
->> If a process creates 2 VMs the s390 debug feature does not work:
->> 	debugfs: 'kvm-<pid>' already exists in 's390dbf'
->> Fix this for s390 and change the arm64 variant to match the numbering.
->>
->> Christian Borntraeger (2):
->>    KVM: s390: Use a unique s390dbf name per VM
->>    KVM: s390: arm64: Use a sequence number in the s390dbf name
->>
->>   arch/s390/kvm/arm64/arm.c | 3 ++-
->>   arch/s390/kvm/s390/s390.c | 6 ++++--
->>   2 files changed, 6 insertions(+), 3 deletions(-)
->>
-> 
-> I don't like that the counters are global, and not per-pid. Apart from
-> the fact that it doesn't look nice, it also means that it can overflow
-> "easily" (think of a system that spawns lots of very short lived
-> micro-vms all the time).
-> 
-> can you make it an atomic64_t? (and then also increase the size of the
-> buffer). That way still won't look nice, but at least we can
-> exclude overflows.
-> 
-> otherwise make the counter per-pid, but that sounds unnecessarily
-> complicated.
-
-agreed. Lets improve that.
-I also dont think the s390/arm variant (getrandom) is ideal.
-The fd number would be ideal but not available. Let me have a look.
-
-
+Cheers,
+/fuad
