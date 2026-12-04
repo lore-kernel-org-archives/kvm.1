@@ -1,73 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796407478;
-	b=xYUxQjkxrRA9KkHq2OE/RdULvfI9DTVb76qAidpXxo9kB0ZQe8zhpie0W/XwJX88yDKY
-	 XPsC2bZma+Z/GoWbSsM2hQCrf4Afgkz88+Ra0X/dPp+4mZL7kNqFiHdIdhCzYtknQqL3c
-	 fV+FP+ltGSl6duTEf9P6z09wbevANTyguSeL3QmBAnm7xRKjVFJgGZzIlsPz7SlBReadv
-	 Ya/LLwsEqi3Sh6bPsDpY3HPD9xvyibLMhH3Cqvm7C9hO8qFtPdZzMnOrNAQu0Whgr2VoA
-	 NEWakx0ipsD67+61OFWOg2Q5/45suIUhLLgkLySyik351OoQcSyUxkMVcJSjRrcts1g==
+	t=1796407474;
+	b=rEVjeNuxlqcEZAgUHdGz5ALv2Ji1qhlG+cfqcz+h30t0xNHWCgtrZQF0ezJdePW5uM3E
+	 Tomh2d1NnLQCfgNOkyzNPT5cvuiOFpzzMYQx67z9qQ0fRHyS/pwwjQX9dn9PYVm7B5HSL
+	 037XmtoZ/YjBiY/XmqsK8Cx2KwapS98H8g0R4EVrFPCoLByUq/sLjnxYAtBNBNV3esvaW
+	 zdnlYs9uOedexHjZcwA8S/g08zk+1HrTOd24rPRKaWrgZ8MeIC7sQ9oxiaNI66suKP84h
+	 rn415SC/0nbHeo0qDNI2meECQNh0s18T+JQVJXhoGP+J/I40k1CAEugc97BlKWUtpvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796407478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796407474;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=DNDr5k0LjB4ecLeNiScZW+WqFodwz4/0nQHsEfOzwc4=;
-	b=iYVG7nK2tDwqlu9XCrqnNjVMSMj1tDBYL9Yst6FEXmANE+5qjiJYQg1zzULK4jiMuf6y
-	 qxxIZ2dxXWJ2rBz5BBiaV9bZ1/iUYBKed0E0va7bnMK7LinUiqvcbTARd79ct+7dwR9Ig
-	 ULDJrrwqC8m1VAX83tHgesvH6TRB+rsqmJrUV7k01ca+zMQ5z1yIzatxtRj9CSOpGU4W3
-	 kmxF+QumzxgzYaJ7EBmA4zo/MsTQbHze9V2eK/I/sETKpTp8KH/Wx79Mc5swoyVcB8ZOl
-	 wwFQq4bW5tXTSttTsfOFwzzfGsIBteT9p82mzEcANxgN0m+qyrlKB7j+3UcWESVzxrA==
+	bh=tNcttMAeNDhhios1s6wTW6NkBAxnUEG6ZYcbuqXCEL4=;
+	b=mXLyQPBL1GS8KTrsqjBaJK4wyLOM0XssHA2urfJ1qzmckvshFFtaO8+0bLKdP7V2CUJ0
+	 VGWN4hfREtUJiUnghp+GN7waZCZyuY83/Rt7px/fcRvbNa0qpV1N2IWA3Jly1My9tqcXw
+	 ILZhcHdnlRsdmNnjFnFsB0BsSki2C3jmjkWpN7fGOaI2PhR/JkJ9ykeVCp2eMThbPtKze
+	 Y4TOl2FPoCdn4Ud4pcOx+99uZIAZ5TxMvEVCvf1TqX3Kjm216pBnJcs3HTyIJdOYoozPt
+	 wts18lsJ/eU94akg70ZmuUllUrfOft5eI435uWwYIbdlmuxi5Scyt7YUIlpe09M6QCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MoZuj9H+;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IPolrY5P;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E07606BB50
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 18:04:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E07606BB50
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66CE9606F934
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 18:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66CE9606F934
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MoZuj9H+
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IPolrY5P
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796407477;
+	s=mimecast20190719; t=1796407473;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=DNDr5k0LjB4ecLeNiScZW+WqFodwz4/0nQHsEfOzwc4=;
-	b=MoZuj9H+3V+BpFaJUImh0wxUj/cW5dad1GQN2PGqFSbxTkoDRB7ZSNBuAoC1vMFXNyAAi6
-	OIrdImGFOiy3eBqtWL6iu2QsuOEt2+Ry/QZYNcZfvTNlltYPdp/OL01Pd/qxxNIQ7cMubx
-	G5oCTjm8n5Ob71P+m/grqB7OWdwmNKc=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=tNcttMAeNDhhios1s6wTW6NkBAxnUEG6ZYcbuqXCEL4=;
+	b=IPolrY5P3QpJdgaSHv5lTkbw4TvPB11idQeq1ow3FQvBGHWdcoB5CMid9nzMrK2JY4NsN4
+	L67pVpbv5yPde9wiwP9B35sFeZF8e39fCwQ6wBJApvSElR1cta8muew0CNWxyE+PNSa5Qh
+	X1Ye1l62RSg/GgH1kLlteUVEW+iB6Zg=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-651-9yl9QECrMgSYfbu-B8jZZw-1; Fri,
- 4 Dec 2026 18:04:33 +0000
-X-MC-Unique: 9yl9QECrMgSYfbu-B8jZZw-1
-X-Mimecast-MFC-AGG-ID: 9yl9QECrMgSYfbu-B8jZZw_1796407472
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-471-3iOebmPLPue1FLa8QCYphg-1; Fri,
+ 4 Dec 2026 18:04:28 +0000
+X-MC-Unique: 3iOebmPLPue1FLa8QCYphg-1
+X-Mimecast-MFC-AGG-ID: 3iOebmPLPue1FLa8QCYphg_1796407467
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 9AD1B18F5F39;
-	Fri,  4 Dec 2026 18:04:32 +0000 (UTC)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 67360188C349;
+	Fri,  4 Dec 2026 18:04:27 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 2128B3003EA7;
-	Fri,  4 Dec 2026 18:04:30 +0000 (UTC)
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id BE3613003EA8;
+	Fri,  4 Dec 2026 18:04:25 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	kvm@vger.kernel.org
-Cc: Hou Wenlong <houwenlong.hwl@antgroup.com>,
-	Sean Christopherson <seanjc@google.com>
-Subject: [PATCH 6.1.y 04/24] KVM: x86/mmu: Fix wrong gfn range of tlb flushing in kvm_set_pte_rmapp()
-Date: Fri,  4 Dec 2026 19:04:03 +0100
-Message-ID: <20261204180423.2168641-5-pbonzini@redhat.com>
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y 01/24] ptrace: Convert ptrace_attach() to use lock guards
+Date: Fri,  4 Dec 2026 19:04:00 +0100
+Message-ID: <20261204180423.2168641-2-pbonzini@redhat.com>
 In-Reply-To: <20261204180423.2168641-1-pbonzini@redhat.com>
 References: <20261204180423.2168641-1-pbonzini@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
@@ -82,65 +83,257 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-From: Hou Wenlong <houwenlong.hwl@antgroup.com>
+From: Peter Zijlstra <peterz@infradead.org>
 
-[ Upstream commit 9ffe9265375cbaf6c01647e31ae9fee8595b698c ]
+[ Upstream commit 5431fdd2c181dd2eac218e45b44deb2925fa48f0 ]
 
-When the spte of hupe page is dropped in kvm_set_pte_rmapp(), the whole
-gfn range covered by the spte should be flushed. However,
-rmap_walk_init_level() doesn't align down the gfn for new level like tdp
-iterator does, then the gfn used in kvm_set_pte_rmapp() is not the base
-gfn of huge page. And the size of gfn range is wrong too for huge page.
-Use the base gfn of huge page and the size of huge page for flushing
-tlbs for huge page. Also introduce a helper function to flush the given
-page (huge or not) of guest memory, which would help prevent future
-buggy use of kvm_flush_remote_tlbs_with_address() in such case.
+Created as testing for the conditional guard infrastructure.
+Specifically this makes use of the following form:
 
-Fixes: c3134ce240eed ("KVM: Replace old tlb flush function with new one to flush a specified range.")
-Signed-off-by: Hou Wenlong <houwenlong.hwl@antgroup.com>
-Link: https://lore.kernel.org/r/0ce24d7078fa5f1f8d64b0c59826c50f32f8065e.1665214747.git.houwenlong.hwl@antgroup.com
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+  scoped_cond_guard (mutex_intr, return -ERESTARTNOINTR,
+		     &task->signal->cred_guard_mutex) {
+    ...
+  }
+  ...
+  return 0;
+
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Link: https://lkml.kernel.org/r/20231102110706.568467727%40infradead.org
+Stable-dep-of: 60a1969fae62 ("ALSA: seq: Serialize UMP output teardown with event_input")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/mmu/mmu.c          | 2 +-
- arch/x86/kvm/mmu/mmu_internal.h | 9 +++++++++
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ include/linux/sched/task.h |   2 +
+ include/linux/spinlock.h   |  26 +++++++
+ kernel/ptrace.c            | 154 ++++++++++++++++++-------------------
+ 3 files changed, 102 insertions(+), 80 deletions(-)
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 72a61480890e..ba21f01f1d4b 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -1436,7 +1436,7 @@ static bool kvm_set_pte_rmap(struct kvm *kvm, struct kvm_rmap_head *rmap_head,
- 	}
+diff --git a/include/linux/sched/task.h b/include/linux/sched/task.h
+index 00135a8d5773..490a954f96b2 100644
+--- a/include/linux/sched/task.h
++++ b/include/linux/sched/task.h
+@@ -211,4 +211,6 @@ static inline void task_unlock(struct task_struct *p)
+ 	spin_unlock(&p->alloc_lock);
+ }
  
- 	if (need_flush && kvm_available_flush_tlb_with_range()) {
--		kvm_flush_remote_tlbs_with_address(kvm, gfn, 1);
-+		kvm_flush_remote_tlbs_gfn(kvm, gfn, level);
- 		return false;
- 	}
++DEFINE_GUARD(task_lock, struct task_struct *, task_lock(_T), task_unlock(_T))
++
+ #endif /* _LINUX_SCHED_TASK_H */
+diff --git a/include/linux/spinlock.h b/include/linux/spinlock.h
+index 6a4c7cee005c..8ee78d57e294 100644
+--- a/include/linux/spinlock.h
++++ b/include/linux/spinlock.h
+@@ -539,5 +539,31 @@ DEFINE_LOCK_GUARD_1(spinlock_irqsave, spinlock_t,
+ DEFINE_LOCK_GUARD_1_COND(spinlock_irqsave, _try,
+ 			 spin_trylock_irqsave(_T->lock, _T->flags))
  
-diff --git a/arch/x86/kvm/mmu/mmu_internal.h b/arch/x86/kvm/mmu/mmu_internal.h
-index 6d631af0b383..1165b5e431a5 100644
---- a/arch/x86/kvm/mmu/mmu_internal.h
-+++ b/arch/x86/kvm/mmu/mmu_internal.h
-@@ -167,8 +167,17 @@ void kvm_mmu_gfn_allow_lpage(const struct kvm_memory_slot *slot, gfn_t gfn);
- bool kvm_mmu_slot_gfn_write_protect(struct kvm *kvm,
- 				    struct kvm_memory_slot *slot, u64 gfn,
- 				    int min_level);
++DEFINE_LOCK_GUARD_1(read_lock, rwlock_t,
++		    read_lock(_T->lock),
++		    read_unlock(_T->lock))
 +
- void kvm_flush_remote_tlbs_with_address(struct kvm *kvm,
- 					u64 start_gfn, u64 pages);
++DEFINE_LOCK_GUARD_1(read_lock_irq, rwlock_t,
++		    read_lock_irq(_T->lock),
++		    read_unlock_irq(_T->lock))
 +
-+/* Flush the given page (huge or not) of guest memory. */
-+static inline void kvm_flush_remote_tlbs_gfn(struct kvm *kvm, gfn_t gfn, int level)
-+{
-+	kvm_flush_remote_tlbs_with_address(kvm, gfn_round_for_level(gfn, level),
-+					   KVM_PAGES_PER_HPAGE(level));
++DEFINE_LOCK_GUARD_1(read_lock_irqsave, rwlock_t,
++		    read_lock_irqsave(_T->lock, _T->flags),
++		    read_unlock_irqrestore(_T->lock, _T->flags),
++		    unsigned long flags)
++
++DEFINE_LOCK_GUARD_1(write_lock, rwlock_t,
++		    write_lock(_T->lock),
++		    write_unlock(_T->lock))
++
++DEFINE_LOCK_GUARD_1(write_lock_irq, rwlock_t,
++		    write_lock_irq(_T->lock),
++		    write_unlock_irq(_T->lock))
++
++DEFINE_LOCK_GUARD_1(write_lock_irqsave, rwlock_t,
++		    write_lock_irqsave(_T->lock, _T->flags),
++		    write_unlock_irqrestore(_T->lock, _T->flags),
++		    unsigned long flags)
++
+ #undef __LINUX_INSIDE_SPINLOCK_H
+ #endif /* __LINUX_SPINLOCK_H */
+diff --git a/kernel/ptrace.c b/kernel/ptrace.c
+index 435848809ebc..2dac1cb42833 100644
+--- a/kernel/ptrace.c
++++ b/kernel/ptrace.c
+@@ -395,71 +395,9 @@ static int check_ptrace_options(unsigned long data)
+ 	return 0;
+ }
+ 
+-static int ptrace_attach(struct task_struct *task, long request,
+-			 unsigned long addr,
+-			 unsigned long flags)
++static inline void ptrace_set_stopped(struct task_struct *task)
+ {
+-	bool seize = (request == PTRACE_SEIZE);
+-	int retval;
+-
+-	retval = -EIO;
+-	if (seize) {
+-		if (addr != 0)
+-			goto out;
+-		/*
+-		 * This duplicates the check in check_ptrace_options() because
+-		 * ptrace_attach() and ptrace_setoptions() have historically
+-		 * used different error codes for unknown ptrace options.
+-		 */
+-		if (flags & ~(unsigned long)PTRACE_O_MASK)
+-			goto out;
+-		retval = check_ptrace_options(flags);
+-		if (retval)
+-			return retval;
+-		flags = PT_PTRACED | PT_SEIZED | (flags << PT_OPT_FLAG_SHIFT);
+-	} else {
+-		flags = PT_PTRACED;
+-	}
+-
+-	audit_ptrace(task);
+-
+-	retval = -EPERM;
+-	if (unlikely(task->flags & PF_KTHREAD))
+-		goto out;
+-	if (same_thread_group(task, current))
+-		goto out;
+-
+-	/*
+-	 * Protect exec's credential calculations against our interference;
+-	 * SUID, SGID and LSM creds get determined differently
+-	 * under ptrace.
+-	 */
+-	retval = -ERESTARTNOINTR;
+-	if (mutex_lock_interruptible(&task->signal->cred_guard_mutex))
+-		goto out;
+-
+-	task_lock(task);
+-	retval = __ptrace_may_access(task, PTRACE_MODE_ATTACH_REALCREDS);
+-	task_unlock(task);
+-	if (retval)
+-		goto unlock_creds;
+-
+-	write_lock_irq(&tasklist_lock);
+-	retval = -EPERM;
+-	if (unlikely(task->exit_state))
+-		goto unlock_tasklist;
+-	if (task->ptrace)
+-		goto unlock_tasklist;
+-
+-	task->ptrace = flags;
+-
+-	ptrace_link(task, current);
+-
+-	/* SEIZE doesn't trap tracee on attach */
+-	if (!seize)
+-		send_sig_info(SIGSTOP, SEND_SIG_PRIV, task);
+-
+-	spin_lock(&task->sighand->siglock);
++	guard(spinlock)(&task->sighand->siglock);
+ 
+ 	/*
+ 	 * If the task is already STOPPED, set JOBCTL_TRAP_STOP and
+@@ -483,28 +421,84 @@ static int ptrace_attach(struct task_struct *task, long request,
+ 		task->jobctl &= ~JOBCTL_STOPPED;
+ 		signal_wake_up_state(task, __TASK_STOPPED);
+ 	}
 +}
-+
- unsigned int pte_list_count(struct kvm_rmap_head *rmap_head);
  
- extern int nx_huge_pages;
+-	spin_unlock(&task->sighand->siglock);
++static int ptrace_attach(struct task_struct *task, long request,
++			 unsigned long addr,
++			 unsigned long flags)
++{
++	bool seize = (request == PTRACE_SEIZE);
++	int retval;
+ 
+-	retval = 0;
+-unlock_tasklist:
+-	write_unlock_irq(&tasklist_lock);
+-unlock_creds:
+-	mutex_unlock(&task->signal->cred_guard_mutex);
+-out:
+-	if (!retval) {
++	if (seize) {
++		if (addr != 0)
++			return -EIO;
+ 		/*
+-		 * We do not bother to change retval or clear JOBCTL_TRAPPING
+-		 * if wait_on_bit() was interrupted by SIGKILL. The tracer will
+-		 * not return to user-mode, it will exit and clear this bit in
+-		 * __ptrace_unlink() if it wasn't already cleared by the tracee;
+-		 * and until then nobody can ptrace this task.
++		 * This duplicates the check in check_ptrace_options() because
++		 * ptrace_attach() and ptrace_setoptions() have historically
++		 * used different error codes for unknown ptrace options.
+ 		 */
+-		wait_on_bit(&task->jobctl, JOBCTL_TRAPPING_BIT, TASK_KILLABLE);
+-		proc_ptrace_connector(task, PTRACE_ATTACH);
++		if (flags & ~(unsigned long)PTRACE_O_MASK)
++			return -EIO;
++
++		retval = check_ptrace_options(flags);
++		if (retval)
++			return retval;
++		flags = PT_PTRACED | PT_SEIZED | (flags << PT_OPT_FLAG_SHIFT);
++	} else {
++		flags = PT_PTRACED;
+ 	}
+ 
+-	return retval;
++	audit_ptrace(task);
++
++	if (unlikely(task->flags & PF_KTHREAD))
++		return -EPERM;
++	if (same_thread_group(task, current))
++		return -EPERM;
++
++	/*
++	 * Protect exec's credential calculations against our interference;
++	 * SUID, SGID and LSM creds get determined differently
++	 * under ptrace.
++	 */
++	scoped_cond_guard (mutex_intr, return -ERESTARTNOINTR,
++			   &task->signal->cred_guard_mutex) {
++
++		scoped_guard (task_lock, task) {
++			retval = __ptrace_may_access(task, PTRACE_MODE_ATTACH_REALCREDS);
++			if (retval)
++				return retval;
++		}
++
++		scoped_guard (write_lock_irq, &tasklist_lock) {
++			if (unlikely(task->exit_state))
++				return -EPERM;
++			if (task->ptrace)
++				return -EPERM;
++
++			task->ptrace = flags;
++
++			ptrace_link(task, current);
++
++			/* SEIZE doesn't trap tracee on attach */
++			if (!seize)
++				send_sig_info(SIGSTOP, SEND_SIG_PRIV, task);
++
++			ptrace_set_stopped(task);
++		}
++	}
++
++	/*
++	 * We do not bother to change retval or clear JOBCTL_TRAPPING
++	 * if wait_on_bit() was interrupted by SIGKILL. The tracer will
++	 * not return to user-mode, it will exit and clear this bit in
++	 * __ptrace_unlink() if it wasn't already cleared by the tracee;
++	 * and until then nobody can ptrace this task.
++	 */
++	wait_on_bit(&task->jobctl, JOBCTL_TRAPPING_BIT, TASK_KILLABLE);
++	proc_ptrace_connector(task, PTRACE_ATTACH);
++
++	return 0;
+ }
+ 
+ /**
 -- 
 2.56.1
 
