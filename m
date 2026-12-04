@@ -1,111 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.58
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796368959;
-	b=WpcH49cnyvwl/A2Cd9CsrteBPTcGRaCKCeeGiEJ2VPc6axASAsgwxZSOefX7Ti1qyJNX
-	 nIOSlPcNOd1OMvDa8/0FATUpJbAUSrRu7JxL9EyllzluXD4Y7dUEdUfOSp7nD0s2Ddk9l
-	 mEAB0w/p7puyqZd07MmLt+gX8tacgGs/aMTm/jIWqNUm5QdqnqAkK8lrr8j/cDxwGj0zB
-	 anl7/IeWUwW6ldPp0ntJwauR98C2+eJKO3wr28D7wPHx6ZDGw3SdHYGbZx6GXHSKjF+zR
-	 QoEOfqdGz16LQtzORxHA128fNAF0pogi4xJePFzmO4GANhZn3/Ko6PNiWrtTdABjIlA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368959;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dtDgcx3Jc9VvFka4iEKIf+ib5N90b5JDrE80k6iyWPw=;
-	b=ycrBDTiJr0Xmv2NI106dfaz4y6pBTUj+Kc3TQ+RyI55e4bAokPNXeJhzae0J+6QWepIa
-	 hrMYDwAQ7YFaV/Js3S5Hk1Po771bqrNqfyKWUlM3IxzXxsCjg7qw8vvNtpJ7Ia/LzMaQo
-	 cY58JzUG32bSNAzJozSZa6IB1V5gNPeVBAWI7dJ9RAG8RUT4QAKFyI4v0E79RdD1yjshm
-	 0X3troWPjYgXvJUCU1CsRDOnTQrn4X6EvhJ2DWvh73FNGzdL8VZkE+FtufA4io5kRI1HP
-	 C6+THG8Gs9jWU/sWykNfheD2RHZevSsaHNdTSN04XUswGpj616KMzFMyZ3doJjHfncA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=c7YboQKO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.58
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010058.outbound.protection.outlook.com [52.101.85.58])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796369607;
+	b=IehkqqhwV7YYhCpvIwTykNtRJqStm6hqWhaMf5RLUrVVySAKkfGooCSfFlR73pEVpH6i
+	 vxljqzjIb2GE+JPsVOZclGR5eItVhrDUDfr5bArOaL2tnE/ZXdvq0M4Woqbm2Xw2U7Trx
+	 aBbpfM+NZNtTSAesNPNu97ezRvLWzsgaEloTSN+p82857d+TdwKQ1DOq//CigApxNKrr4
+	 FWny76rNnD0BHrAu6XD8eG73uHM+t6HDLnzbRPgWxtiu3sWaVuRa3NM8vlDbBWNRTrLFB
+	 k0758GM7vWWFg66yDYMQzkkoY4lpqaxkA2rZ8+iAsdrXS75+13cGTxUBpit2l+R1qfQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369607;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=VYsm+3SvCezoE4tqN0Vq+GAZfuf6hGmnlWq1UyEkrug=;
+	b=GwSrarlRVBIaBH7KN17Wc7lzKaLXN8YJWp8NxuWizJAzQiG+IwrB7ssZA8wt02jOS0wr
+	 I5yX9EaBI70Mt/2LqSbG7CHi8RijYC8GB6rmn/DoK4VMxGRE6/iFb66+lIYyOYAwwJINF
+	 t/L7qhvo7X7w05gOmVxLVIEcwGJfPAWZnq/nt/IoVwnPj22XW98ohJJuVHHKeRTJfAK9d
+	 uEa1tVF5Sai+NQk6LL05nKVeIXC0HZzlPw0Cnb9KS3+8VUEDbyh6DYKXvGYtOF13aeScB
+	 bfZKHmHs3ZvTFDA6I5vTyhNYhabxAFXMXlTXFr1PQTDb+Qs0pA67hXr/x4ZJhvjx1sQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="eWh5cd/L";
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D232C606A322;
-	Fri,  4 Dec 2026 07:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D232C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BDD606A32C;
+	Fri,  4 Dec 2026 07:33:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86BDD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=c7YboQKO
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kLM9N3V6aFuHoTS52gEEzXipCIHVXMpMZEOWT4yBXIPMiu43Rm+haQ2hRZCiA2zZUWEkWA99epNokHgd27uuC20Jka6/cxT1iMzEWm50ls5y4XxDCmbvjjt346NG5G4qJfBuQgZkZxFX8Pu08057CIDdDuhNrIffHcmJwaegk0G1mmTSy23iIyVBvd1pNH7Sdj9AFt0DOY2SMg7XmsyNzSG69h2XX0BVHc3MVssamIDFNzSEX5t45Amd8thmhHnsyVhB7EPLnMOCLB8mE/DTsp1f0ZltQNktcRDpcG7OnbcFspsHePrbKlwNxnJ9jeZne7Ci84OKeBFvk2mVf5IUxA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dtDgcx3Jc9VvFka4iEKIf+ib5N90b5JDrE80k6iyWPw=;
- b=sBfibs02CIuY8zQtsgZGtCza8i43eskuHu5EFcDGOVMVw5mUMQRVnQXyO9dNAvjZE0+ZRAQbny7Rayt1Y/3104l3TTSNXFs7mfVFeZTk1mbYYcq2KkN83vpSj5GCyxTzVxzB0BY5QnNvfmFhoLI+G0NHcld9q6oWCOdE7ctT551enFI8C3GPKSk7Kp3yPA0aFKWtoi+AL9jqlICj72sv0JKOzLMIraP+SN2dsmv09viC9Nv+XSyDfOM2DEnlFzwx4qzqPlhYa2TZuRTk1fZRq+BN2YKoQiCGgvY8diGho5bAHoHWwdOuJv1NuNDGhUZfx4FNkTEpQUIo4TdzwlC1MQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dtDgcx3Jc9VvFka4iEKIf+ib5N90b5JDrE80k6iyWPw=;
- b=c7YboQKOKP5YMq8/GAE1kG8zDLLkH0JvqiTKwG8PilPXu3/nsZTF4FkzNu18Lobc1dRDIYTUbmXW7rZjpQcS/EcQkx/d0f/KqhhHovkKIXOTILJMk8VNp1rIV31KCJJ5YapDYUuF+Eg0aDtgBRdZtOtGvnGbCc2EVsUGfnFPVTHDmipZEwQT2tJXV2ajbumrP/oPqVGt/pqdkLO6Jzxj1dJLR0y0pXLUCqeFLN7IbL3ceQUbTvTuuDxyJrYPKkOLuk3Y5e6ZfG2042Xs0n+wpB1LMibS+1t6hQqOX1DUhVYXfnvxcKQ2akJlwpWMHUgKa6pjhgHQTF2/PnlvyAi0GA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- DS0PR12MB7745.namprd12.prod.outlook.com (2603:10b6:8:13c::8) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.13; Fri, 4 Dec 2026 07:22:32 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 07:22:32 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 16:22:25 +0900
-Message-Id: <DNBRN8VK3XL4.2HDDF2HUT7UTP@nvidia.com>
-Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
- <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
- <tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
- <apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
- <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
- <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
- <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
- <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>,
- <xinmengs@nvidia.com>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH 1/1] gpu: nova-core: send GPU timeout defaults in
- GSP_INIT
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>, <dakr@kernel.org>,
- <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261117061053.915254-1-alkumar@nvidia.com>
- <20261117061053.915254-2-alkumar@nvidia.com>
-In-Reply-To: <20261117061053.915254-2-alkumar@nvidia.com>
-X-ClientProxiedBy: JK5P305CA0016.IDNP305.PROD.OUTLOOK.COM
- (2603:1096:180:9::29) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eWh5cd/L
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796369606; x=1827905606;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=VYsm+3SvCezoE4tqN0Vq+GAZfuf6hGmnlWq1UyEkrug=;
+  b=eWh5cd/LHHDZ0BQhSJWPdQ9E6caV2ZTCLFs10lwkfO9LBRHMhi594qP3
+   rh7Y7AOBvSnC1ouRNac7baSzFyIw2BR8jFo9DvevN3/YGVyrQrZH0D8p4
+   bg2CZ51hTylqJ1lPkJOmJBJWUBFFwW5LONHF38HLYV5QVRB3biscS8DA6
+   dO2cm4f2W/dOE7Yo2M3ZwV3ly4QZ8KsibTpk64Y0ER7J4/os0wkufELev
+   tLAlm4CLgfB0B7fqAIDeZ/e35aYWqhIbVijM7fyLC9XYfZX5fpP0HaybT
+   3QOpJO5NfizW5hJKUivOEYlKQBAfOZU+qJJYWZwqirW7SqXNViT502VCb
+   w==;
+X-CSE-ConnectionGUID: P02Acaq8Qx+XDDvbjrNTuQ==
+X-CSE-MsgGUID: T6ASpoF4QKq/9VfdbUbvhw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5207045"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5207045"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 23:33:25 -0800
+X-CSE-ConnectionGUID: cxd73/kNRYGb5JvtYeGCtQ==
+X-CSE-MsgGUID: zKOKLsWkSFacyiEYg/d0GQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14272760"
+Received: from blu2-desk.sh.intel.com (HELO [10.239.156.26]) ([10.239.156.26])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 23:33:20 -0800
+Message-ID: <7465e210-295a-431e-8621-9a93b22c0a24@linux.intel.com>
+Date: Fri, 4 Dec 2026 15:33:17 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -115,83 +72,367 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|DS0PR12MB7745:EE_
-X-MS-Office365-Filtering-Correlation-Id: c84ce6c8-419c-4454-c321-08df51d75c24
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|1800799024|366016|376014|7416014|23010399003|11063799006|4143699003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	6LH/Bq4lwtlsHs3j12kXQpcpYN8pObF4rTFoZQLsCsKAvu84cxA0ucfibuF/Cfwh+AnBojGJB9lLljaKwA/NaFvw+QuJzKVGWd72Z0j7jrQH0W5FnjyKkQ3MN4I4KwOWkFGfbfZewjEMPm1xJIT0aAuJQtAfdvEDaUIVci/6xHDOrV4uz0RYWTex7haV2iDtzH1InOgVdomch7yfNDMoMoIK3XeqK2PTBqdc0LFhGC3zQ5L1hubPFLirvn5+/M5j+78L/zxb9s+jGmSd5nPL5A2p9khj18NpUfo9LH7H4l5G7+wjXrDhG9a50HFGyqyDRMMQdPH8JBJu3qopz6BX89ZXU2Fu4PG//QFEQou7SYpsqcwwIQ7JQfjmUrpTZwTsY3tvRacipio0w+Am/jYVU0IVInjpS8jGv+MhthuLbIDtFbaRanPnD+EbOPx8DaezHjYMp5rwfKbuGChvxJZXuPITWko2cIgC4npbS73SQxlL8LJshO98LY2eK5yXBKJGblR/o0HVqLrP8p3vps5TGkwyrCeTwCOBNcgfGZnMh+rO/Iu1g9c7D6I1E/0qcdb8u3pY+/O3E12TsvXWfi6u4cQqMoJzipdORFiOHt5+5C7NHN0GI4FtU1xUO+T7quQ0wRKy1xc2NpuYLNbAaxI+AoDm1WlfoltS0kt7Nz+tbJw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(366016)(376014)(7416014)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dGltUjA4Tnh0Q2ZDakg5SVFMVm5kcTE0cVlQSk8wNU5oMkxMb0tsMDc4RkNt?=
- =?utf-8?B?cDFFRkJHRzhFU3dtSGVhTmJUbHlteUxlOU9reWVta25rbjlVcFNEajAwU2pB?=
- =?utf-8?B?NEtQMXhTVTZXU2tKSzM4Nms0eHJvdENxSzE4WnU4eCtRc2NUOGdxUVVCa3Ux?=
- =?utf-8?B?WHdWNkNldDFDaFVuTmN4a3RMdXc4Q3RqdlNwYWl5YlNmMG93Yy9WcVpOOVhO?=
- =?utf-8?B?UjBGWUFkMjlKS3RwNHlNV2ZlQ2s2dmxCMHVGQ0h2c29QVEdYdTgzZE1DdmRt?=
- =?utf-8?B?MEZZNnN4M2x4cWhtc1pZMHZjUGRwUG43NkNqZXZna1hGWUF6dzBKZHVLK1pP?=
- =?utf-8?B?WDhweDhJelIwejBPc3FRdXhGZXl0QXkxOTNaa1dEUlJEdERseUQ2V1doVm5s?=
- =?utf-8?B?aUxkOXliNGs5Mks3VGlkeW5JdmpHVXo3TENGOTZqQ0dCck01eDhNL0JVN0Fl?=
- =?utf-8?B?VXdmczllazIrUVZFYTJXT01KaExhOVVMU2J1VUhBalN4YnJSRUVVWlJxeTFk?=
- =?utf-8?B?MzFvVGFHSitGZ0Yva3QzSVplYklvWHRHZUZaRmFyNC9HZkgzeTlzYTFOc0lR?=
- =?utf-8?B?UjlaS2V0WitwMlZvSi9ZOVJ6SVhwdnVGbHhybUhDbjlXVzY4MDhFK3h6WjY4?=
- =?utf-8?B?NHQ0b3JMT0JvNER5REFLeGk4QkpoaXFsSTdhVE14di9MZlUvd0RrMTExR0Yv?=
- =?utf-8?B?K29uK09NNGc4SWNLajZvTmVneVV5cDRCRG1hOUZqOUQ5THU4b1lzRStSZjFx?=
- =?utf-8?B?ZTRyQjZKY2NtWmgxUDNJdmxQTTRZcXF2VmlWRGlJbERTYVU1cU9mOHYxOGF6?=
- =?utf-8?B?QmxNS1lVKzk5UFhWNTlPZlhoYVBKLytuN2JCRUlQVmhySTVjbmh1MERyZnhG?=
- =?utf-8?B?VVIzRWdieGVhZ2laaXNFOEZjVzZlTUUwY0ZidnNqbzJFc244N3IwL3RpUi85?=
- =?utf-8?B?YW1LZkxBbVJQNlZvaFFjTjlvS291cGI2bmFGTXM1TVJob1o3YTdQejhXYkRL?=
- =?utf-8?B?MnhuVUpSQm44YWFnYWpYUG1JVENSTThxcnF3NEkzSTdWMjdYbmdmUWEyZUdS?=
- =?utf-8?B?QjFYTWRsWVk1ZmdxUXVWbUNkb2ZjR21ibnVaZnlJK0dLWCthQitKeEJmVGR3?=
- =?utf-8?B?VUFFdmFWK0FqbG1RcW1RbjgreHpEbWlISElaQTB4ZXJteXdrS1gyNEg0SUdW?=
- =?utf-8?B?cm12MkI4QTRVdmppajArL3hnaDNyWVpBcUszckgvQkpReWdGRnRoeldjK240?=
- =?utf-8?B?b0Y2blcrQkJKTlFjVnRNZE1QYmhKN296cDJndXI4VjJwMVFnakJiNWpYOVVS?=
- =?utf-8?B?bUs4Z2F2MlA1SVpVUnU2L2VsSGo5Y0F2eGl6NGtGdlFQVmVxRWQvckFVQTlG?=
- =?utf-8?B?NXU1TmJaQkRnYnd0QlRCbHJzcTJ3Vm5KM3dYZTVjV0NmNWZING9HK2V3TkRE?=
- =?utf-8?B?ZEdTMkIrMS9oSCt4TS8vRHpkUVpIRlRlaDI5OUxnc1ZjVEJ2R285VWpwdnUr?=
- =?utf-8?B?R2dLbzhMRWVaVEtKekVKd2NVNnp1RWR1SGw4NDFRK1BVbUQ0R1Bpbzk1bVBy?=
- =?utf-8?B?Rk9yZkxGcTZrU0JwMW41OEhudkZtdlNiL1RoWDczWCs0WExxck11UUZVM0py?=
- =?utf-8?B?V25LTGxaM2JBTktOWGVZZW5RbmJKc0tOQnA0Z0piNi9OcUFLMzloYitvUmJG?=
- =?utf-8?B?K0pXdEgyUTN4d3YyMXBHeGhPOTJOQ0FTcXpFZ3Z0MmU4dm9PS3lmck9jOUpK?=
- =?utf-8?B?T25MVWVMdDl2NmNNMCtKanB6NkRJZmd2Z1BmdzVQQ0xQaENyWnJQWkQ2dlBX?=
- =?utf-8?B?VE9heitVSkluSzBDczZHaEJEWFEvRTkyWFJaNVQzL1pwU21IZXFwT2tTcDky?=
- =?utf-8?B?cm5Oa0lhNTBWOWQ0d25rVndJTzhPYjZiRCtTcWdzSjNMN1ZiSi96SUhXcWxH?=
- =?utf-8?B?TUFFczNWNHB4L3FDcmdPUmtsMEw5SEJiQUsyZFR5ZGFqa2FKZ3NVazY0Uitm?=
- =?utf-8?B?dkc0UXhsQzlDRmNwY3hoRDRGK3gwOGMybDlsVlBIL3hqMnpYcWR0Y2pMYTRy?=
- =?utf-8?B?RXYzbTlMQ0VQbjNOUkNjN0hYVEQyYXRuOVZHT1IxeldKWE1HNnUxSHNEdDhO?=
- =?utf-8?B?WGFnV0UxbGljK3VGMzhNVk5CUkFuTWRDY1gvcW11N1FNZUgzK1JNTW1rcExV?=
- =?utf-8?B?SHhmSFZWWms5YWcvUytNVmx1WmJ0U3pMOEFpbk9CWVU3U3BOb2cvVDFsVExq?=
- =?utf-8?B?M2tYS01YMy9NQzA3SHBRb3BzWGh6UXlkY2VaNFdZUERFVEhjTmxUZjlGMFEz?=
- =?utf-8?B?NkJLb2xnL3ozTXlBMS9Bb015RXlxR2VhMjF0NGtzbW1jNTk1ZjRHQ0VMb1pu?=
- =?utf-8?Q?5kJIT8u/fMjoWTw4pqp1UsAO3x41GQi0aSoqqHsOR3ZD4?=
-X-MS-Exchange-AntiSpam-MessageData-1: 9DT6JLbN8VdVjA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c84ce6c8-419c-4454-c321-08df51d75c24
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 07:22:31.8727
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3KBWYeyWSdGKy0VHasSzK7N2/VZidUtZFh2x14F5DfCs9TNlug46nnUZ+se7oZxj2riQ+4Lc9DTQL/tmwZappg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7745
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 14/18] iommu/vt-d: Handle reattach of the restored
+ domain
+To: Samiullah Khawaja <skhawaja@google.com>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ David Woodhouse <dwmw2@infradead.org>
+Cc: Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
+ Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ David Matlack <dmatlack@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>,
+ Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>,
+ John Starks <dev@jstarks.net>
+References: <20261123044949.3610702-1-skhawaja@google.com>
+ <20261123044949.3610702-15-skhawaja@google.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261123044949.3610702-15-skhawaja@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue Nov 17, 2026 at 3:10 PM JST, Alok Kumar wrote:
-> GSP firmware requires a nonzero vGPU timeout in GSP_INIT.
->
-> Populate the NVKV keys as u32 values:
->
->   0xA0: vGPU timeout,          1,800,000 us
->   0xA1: graphics-mode timeout, 4,000,000 us
->   0xA2: compute-mode timeout,  30,000,000 us
->
-> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+On 11/23/26 12:49, Samiullah Khawaja wrote:
+> Reattach the restored domain to the preserved device using restored
+> domain ID. While reattaching do not setup the context and PASID entries
+> as those are preserved during liveupdate.
+> 
+> Note that in this phase nothing clears IOMMU_SER_FLAG_INCOMING of the
+> restored domain or the restored state of the device, so the restored
+> domain cannot be replaced yet. Replacing it is left to a later phase.
+> 
+> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
 > ---
+>   drivers/iommu/intel/iommu.c      |  36 ++++++-
+>   drivers/iommu/intel/iommu.h      |  20 ++++
+>   drivers/iommu/intel/liveupdate.c | 170 +++++++++++++++++++++++++++++++
+>   3 files changed, 224 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+> index a487b6ca0415..3b31d0962e33 100644
+> --- a/drivers/iommu/intel/iommu.c
+> +++ b/drivers/iommu/intel/iommu.c
+> @@ -3174,6 +3174,25 @@ intel_iommu_domain_alloc_second_stage(struct device *dev,
+>   	return &dmar_domain->domain;
+>   }
+>   
+> +/*
+> + * A restored device translates through the preserved page table, so use the
+> + * stage of its preserved RID_PASID entry. The stage allocators reject flags
+> + * that the stage doesn't support.
+> + */
+> +static struct iommu_domain *
+> +intel_iommu_domain_alloc_restored(struct device *dev, struct intel_iommu *iommu,
+> +				  u32 flags)
+> +{
+> +	switch (intel_iommu_restored_pgtt(dev)) {
+> +	case PASID_ENTRY_PGTT_FL_ONLY:
+> +		return intel_iommu_domain_alloc_first_stage(dev, iommu, flags);
+> +	case PASID_ENTRY_PGTT_SL_ONLY:
+> +		return intel_iommu_domain_alloc_second_stage(dev, iommu, flags);
+> +	default:
+> +		return ERR_PTR(-EINVAL);
+> +	}
+> +}
+> +
+>   static struct iommu_domain *
+>   intel_iommu_domain_alloc_paging_flags(struct device *dev, u32 flags,
+>   				      const struct iommu_user_data *user_data)
+> @@ -3185,6 +3204,9 @@ intel_iommu_domain_alloc_paging_flags(struct device *dev, u32 flags,
+>   	if (user_data)
+>   		return ERR_PTR(-EOPNOTSUPP);
+>   
+> +	if (dev_iommu_restored_state(dev))
+> +		return intel_iommu_domain_alloc_restored(dev, iommu, flags);
 
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+Hmm, this check is based on the device's state, not on the caller's
+intent. Could the restore path in iommu core tell the driver explicitly
+(through a @flags bit) that it is allocating the restored domain? Add a
+attribute for this domain, ...
 
+> +
+>   	/* Prefer first stage if possible by default. */
+>   	domain = intel_iommu_domain_alloc_first_stage(dev, iommu, flags);
+>   	if (domain != ERR_PTR(-EOPNOTSUPP))
+> @@ -3325,6 +3347,9 @@ static int intel_iommu_attach_device(struct iommu_domain *domain,
+>   {
+>   	int ret;
+>   
+> +	if (dev_iommu_restored_state(dev))
+> +		return intel_iommu_attach_restored_device(domain, dev);
+
+... and, here check the domain attribute instead.
+
+> +
+>   	device_block_translation(dev);
+>   
+>   	ret = paging_domain_compatible(domain, dev);
+> @@ -3568,16 +3593,23 @@ static void intel_iommu_release_device(struct device *dev)
+>   		info->pasid_enabled = 0;
+>   	}
+>   
+> +	if (dev_iommu_restored_state(dev))
+> +		intel_iommu_detach_restored_device(dev);
+ > +>   	mutex_lock(&iommu->iopf_lock);
+>   	if (dev_is_pci(dev) && pci_ats_supported(to_pci_dev(dev)))
+>   		device_rbtree_remove(info);
+>   	mutex_unlock(&iommu->iopf_lock);
+>   
+> -	if (sm_supported(iommu) && !dev_is_real_dma_subdevice(dev) &&
+> +	if (!dev_iommu_restored_state(dev) && sm_supported(iommu) &&
+> +	    !dev_is_real_dma_subdevice(dev) &&
+>   	    !context_copied(iommu, info->bus, info->devfn))
+>   		intel_pasid_teardown_sm_context(dev);
+>   
+> -	intel_pasid_free_table(dev);
+> +	if (!dev_iommu_restored_state(dev))
+> +		intel_pasid_free_table(dev);
+> +	else
+> +		kfree(info->pasid_table);
+
+Nit: dev_iommu_restored_state() is now evaluated three times in this
+function. Read it once into a local variable?
+
+>   	intel_iommu_debugfs_remove_dev(info);
+>   	kfree(info);
+>   }
+> diff --git a/drivers/iommu/intel/iommu.h b/drivers/iommu/intel/iommu.h
+> index 633747672c22..7e397eed391a 100644
+> --- a/drivers/iommu/intel/iommu.h
+> +++ b/drivers/iommu/intel/iommu.h
+> @@ -1322,6 +1322,10 @@ void intel_iommu_shutdown_preserved(struct dmar_drhd_unit *drhd);
+>   void intel_iommu_liveupdate_restore_root_table(struct intel_iommu *iommu,
+>   					       struct iommu_hw_ser *iommu_ser);
+>   void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu);
+> +int intel_iommu_attach_restored_device(struct iommu_domain *domain,
+> +				       struct device *dev);
+> +int intel_iommu_detach_restored_device(struct device *dev);
+> +u16 intel_iommu_restored_pgtt(struct device *dev);
+>   #else
+>   static inline void intel_iommu_shutdown_preserved(struct dmar_drhd_unit *drhd)
+>   {
+> @@ -1335,6 +1339,22 @@ static inline void intel_iommu_liveupdate_restore_root_table(struct intel_iommu
+>   static inline void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu)
+>   {
+>   }
+> +
+> +static inline int intel_iommu_attach_restored_device(struct iommu_domain *domain,
+> +						     struct device *dev)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline int intel_iommu_detach_restored_device(struct device *dev)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline u16 intel_iommu_restored_pgtt(struct device *dev)
+> +{
+> +	return 0;
+> +}
+>   #endif
+>   
+>   #ifdef CONFIG_INTEL_IOMMU_SVM
+> diff --git a/drivers/iommu/intel/liveupdate.c b/drivers/iommu/intel/liveupdate.c
+> index 34651698b8e9..f907e52576e5 100644
+> --- a/drivers/iommu/intel/liveupdate.c
+> +++ b/drivers/iommu/intel/liveupdate.c
+> @@ -444,6 +444,176 @@ void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu)
+>   		      iommu->name);
+>   }
+>   
+> +static void domain_detach_restored_iommu(struct dmar_domain *domain,
+> +					 struct intel_iommu *iommu)
+> +{
+> +	struct iommu_domain_info *info;
+> +
+> +	/*
+> +	 * Unlike domain_detach_iommu(), the restored domain ID is not freed
+> +	 * here. A restored device can be removed and probed again while its
+> +	 * preserved context and PASID entries still use this domain ID, so it
+> +	 * stays reserved. Once iommufd reclaims the restored domain, the
+> +	 * normal detach path frees it.
+> +	 */
+> +	guard(mutex)(&iommu->did_lock);
+> +	info = xa_load(&domain->iommu_array, iommu->seq_id);
+> +	if (--info->refcnt == 0) {
+> +		xa_erase(&domain->iommu_array, iommu->seq_id);
+> +		kfree(info);
+> +	}
+> +}
+> +
+> +static int domain_attach_restored_iommu(struct dmar_domain *domain,
+> +					struct intel_iommu *iommu,
+> +					struct iommu_device_ser *device_ser)
+> +{
+> +	struct iommu_domain_info *info, *curr;
+> +	struct iommu_domain_ser *domain_ser;
+> +	struct iommu_hw_ser *iommu_hw_ser;
+> +	int restored_did;
+> +	int ret;
+> +
+> +	if (!iommu_domain_restored_state(&domain->domain))
+> +		return -EINVAL;
+> +
+> +	if (!device_ser->attachment.domain_phys ||
+> +	    !device_ser->iommu_phys)
+> +		return -EINVAL;
+> +
+> +	domain_ser = phys_to_virt(device_ser->attachment.domain_phys);
+> +	if (domain_ser->restored_domain != &domain->domain)
+> +		return -EINVAL;
+> +
+> +	iommu_hw_ser = phys_to_virt(device_ser->iommu_phys);
+> +	if (iommu_hw_ser->type != IOMMU_SER_TYPE_INTEL ||
+> +	    iommu_hw_ser->intel.phys_addr != iommu->reg_phys)
+> +		return -EINVAL;
+> +
+> +	restored_did = device_ser->attachment.attachment_id;
+> +	if (!ida_exists(&iommu->domain_ida, restored_did))
+> +		return -EINVAL;
+> +
+> +	info = kzalloc_obj(*info);
+> +	if (!info)
+> +		return -ENOMEM;
+> +
+> +	guard(mutex)(&iommu->did_lock);
+> +	curr = xa_load(&domain->iommu_array, iommu->seq_id);
+> +	if (curr) {
+> +		kfree(info);
+> +		if (WARN_ON(curr->did != restored_did))
+> +			return -EINVAL;
+> +
+> +		curr->refcnt++;
+> +		return 0;
+> +	}
+> +
+> +	info->refcnt	= 1;
+> +	info->did	= restored_did;
+> +	info->iommu	= iommu;
+> +	curr = xa_cmpxchg(&domain->iommu_array, iommu->seq_id,
+> +			  NULL, info, GFP_KERNEL);
+> +	if (curr) {
+> +		ret = xa_err(curr) ? : -EBUSY;
+> +		goto err_unlock;
+> +	}
+> +
+> +	return 0;
+> +
+> +err_unlock:
+> +	kfree(info);
+> +	return ret;
+
+nit: cleanup.h asks no mix of goto-type unwind and guard(). Just kfree()
+and return inline.
+
+> +}
+> +
+> +/**
+> + * intel_iommu_attach_restored_device() - Restore device domain attachment after live update
+> + * @domain: Restored domain
+> + * @dev: Restored device
+> + *
+> + * Return: 0 on success, or negative error code.
+> + */
+> +int intel_iommu_attach_restored_device(struct iommu_domain *domain,
+> +				       struct device *dev)
+> +{
+> +	struct iommu_device_ser *device_ser = dev_iommu_restored_state(dev);
+> +	struct device_domain_info *info = dev_iommu_priv_get(dev);
+> +	struct dmar_domain *dmar_domain = to_dmar_domain(domain);
+> +	struct intel_iommu *iommu = info->iommu;
+> +	unsigned long flags;
+> +	int ret;
+> +
+> +	if (!device_ser)
+> +		return -EINVAL;
+> +
+> +	ret = domain_attach_restored_iommu(dmar_domain, iommu, device_ser);
+> +	if (ret)
+> +		return ret;
+> +
+> +	info->domain = dmar_domain;
+> +	info->domain_attached = true;
+> +	spin_lock_irqsave(&dmar_domain->lock, flags);
+> +	list_add(&info->link, &dmar_domain->devices);
+> +	spin_unlock_irqrestore(&dmar_domain->lock, flags);
+> +
+> +	return 0;
+> +}
+> +
+> +int intel_iommu_detach_restored_device(struct device *dev)
+> +{
+> +	struct device_domain_info *info = dev_iommu_priv_get(dev);
+> +	struct intel_iommu *iommu = info->iommu;
+> +	struct iommu_domain *domain;
+> +	unsigned long flags;
+> +
+> +	if (!info->domain_attached || !info->domain)
+> +		return -EINVAL;
+> +
+> +	domain = &info->domain->domain;
+> +	if (!iommu_domain_restored_state(domain))
+> +		return -EINVAL;
+> +
+> +	info->domain_attached = false;
+> +
+> +	spin_lock_irqsave(&info->domain->lock, flags);
+> +	list_del(&info->link);
+> +	spin_unlock_irqrestore(&info->domain->lock, flags);
+> +
+> +	domain_detach_restored_iommu(info->domain, iommu);
+> +	info->domain = NULL;
+> +
+> +	return 0;
+> +}
+> +
+> +/**
+> + * intel_iommu_restored_pgtt() - Get the translation type of a restored device
+> + * @dev: Restored device
+> + *
+> + * Return: PGTT of the preserved RID_PASID entry of @dev, or 0 if the entry is
+> + * not present. Without a preserved PASID table the IOMMU is in legacy mode,
+> + * which only supports second stage, so PASID_ENTRY_PGTT_SL_ONLY is returned.
+> + */
+> +u16 intel_iommu_restored_pgtt(struct device *dev)
+> +{
+> +	struct iommu_device_ser *ser = dev_iommu_restored_state(dev);
+> +	struct pasid_entry *table, *pte;
+> +	struct pasid_dir_entry *dir;
+> +
+> +	if (!ser->intel.pasid_table)
+> +		return PASID_ENTRY_PGTT_SL_ONLY;
+
+Legacy vs. scalable mode should be decided with sm_supported(iommu), not
+by whether a PASID table was preserved. In scalable mode, a restored
+device without a preserved PASID table is an error, but here it is
+silently treated as second stage.
+
+The PASID table has already been restored into info->pasid_table in
+intel_iommu_probe_device(). It's simpler to look up the RID_PASID entry
+through that instead of parsing the serialized physical address again.
+
+> +
+> +	dir = phys_to_virt(ser->intel.pasid_table);
+> +	table = get_pasid_table_from_pde(&dir[IOMMU_NO_PASID >> PASID_PDE_SHIFT]);
+> +	if (!table)
+> +		return 0;
+> +
+> +	pte = &table[IOMMU_NO_PASID & PASID_PTE_MASK];
+> +	if (!pasid_pte_is_present(pte))
+> +		return 0;
+> +
+> +	return pasid_pte_get_pgtt(pte);
+> +}
+> +
+>   enum pasid_lu_op {
+>   	PASID_LU_OP_PRESERVE = 1,
+>   	PASID_LU_OP_UNPRESERVE,
+
+Thanks,
+baolu
