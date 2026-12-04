@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796375837;
-	b=eUmfQL6XYkovgrV8JL1bBN0UmFsE8B+fKCYftB9x4oW0jOEOO2SEgXHLFyJ6uituJOmi
-	 1RKizqp0yHyzKv7n4GCJ6TbvS4BAOW2YDMTWr3jduZrNZYPWnsF7uVnIzKijSfbkT7VNC
-	 6Xh57oT7n8G5Xbu7A2aGDLay0SOOAZuBqmI+LFctbGyhZWBdHzYWjsdsv54gmpVFN2WLL
-	 bYz9rOLQfKPDfp7DIWGi2gYveRlYE2gc91GK21L7Hwpo1LyqlmM5l4DTnobM66r9a2+t7
-	 2slcKKr1rzN5xWzuzSN5mZXbsDD5M7C77U+aHRz2hT8AdR1MsK5nuq60rrHFdNzjNGQ==
+	t=1796375941;
+	b=GL8zWG3FeHJXhCTuCfL59ciYVHhCZ4cY3zLVMbtp1b5WzJ43j4BqfpoD7Mh7jE0gYhEV
+	 uXjO4mqCRvypQgnn3BssPnpKTHhZ+2yuw0lkz2r3ALHaLGcqgREB5LuAfmt4Y24oUTshR
+	 +Co6/OXNvpnQ6+EwCZYMafuTbYuV93OmIzOqTcW/KQwgVUAey9m7JgGbstEVDFz9dGcXv
+	 oTkgwJeKuxnUPp/5jOiyil+esjbKmlJYJLq0sN5ZOG6ura8x0HpAwGQNZdjBelnN+nwkp
+	 pLN8bpqt7QxLhcilYvLDU9PGnraklLpTRew3DfyvmufiM5+Ihud+x5btcSKMTVK+UZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796375837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375941;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jWo2mg/uTN+o+O9uDoGTKXn4YDQUKAWwwL8V5bsNY9c=;
-	b=oW/zRz/VJdMnuQ+gOFQugNqaOKtSSpeKOkOrfkUMhu0Aj8ZfZGFZHLbwwGE2gUA7SV+e
-	 tZPZ2KhabEWs6oGf71WU8a0oJoqmWFACm7c3WnR7dXjl0ZgeWHk3irp8NdBu5F7S2BchL
-	 CpCCAnkQkctpRUWQ1Z7J6HdX5Psl1z5/XIXWDdz2EFZj8bwEd/myqx6NNqT4jPdZUhERx
-	 Tpf82GRbyK05sa0th1GdroygfApZyD/n/6RhtE545le5dovNUjvltGaT1XqvUiKB1XoCv
-	 Z0ErYKQ7VV3kdy6zrlJVXWUJY/sKyB78KVCW+nl+g9LPAvfj2NrWpFcVjtN+CnPYD+Q==
+	bh=4BApwrkg3rYHo6/hX4izbRzAR9JBSaQCXXuPIQw52us=;
+	b=NTbLCWtW6nHPHKrv16E0n5Wx+IX+f9awakrYyzWwgZ+ks6CXYoB69RLDB3hxNZFarqAz
+	 l8UxvQsbJPyoh/HRuylA/LkdzHePwjnXr/PB+mj+3haHqO17Iqcf+ARnM67GuZweuJ6zD
+	 u6VPVith7tSUPbjbyCZk9nRouKko58/QKFrX1/vjVOohRPs5OVf3pLPoHiUkJq1dHdA3E
+	 0dHqyQfy1i3JodL/3p41KJM3TbsQpJis5DGBNWkEbUolyhq4OqRNCKqcWf2ovaDfbQACP
+	 NqnTkCMNhGCzN2NE+E4kRe1WmE2WiWIaFmkGpN9x5uwUKsuhYdEd2+/BTN7ermkkEGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTlvJewB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g19ELyyy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8600E606A322;
-	Fri,  4 Dec 2026 09:17:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B58606A322;
+	Fri,  4 Dec 2026 09:19:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTlvJewB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E93CC1F000CE;
-	Fri,  4 Dec 2026 09:17:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g19ELyyy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 781E81F000CE;
+	Fri,  4 Dec 2026 09:19:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796375837;
-	bh=jWo2mg/uTN+o+O9uDoGTKXn4YDQUKAWwwL8V5bsNY9c=;
+	s=k20260515; t=1796375940;
+	bh=4BApwrkg3rYHo6/hX4izbRzAR9JBSaQCXXuPIQw52us=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HTlvJewBaPNkfVkWnWXFyywflDi08lIR1xjTaUCcKmzZ4+XRZCr78dt1cI8/fsc5b
-	 mr3wc920YHz2wBY9PEFrmea6Vq79uSSNYgmJcJ3/Z2IveJv7QBRVymnGv8oSZAAR3H
-	 wysPJmCEXvflw7ALx7gZKDaeNZoI81PsymMv5W59XGR/QUtfa6BdGp/o6VwcBR8x4S
-	 p4PGJgBuxWQbyT0Y5B93vqGkqq6LAuXmsoYqXnYJeuNatNmCVOZYh0nmkzoq91PX6j
-	 oU5FjO9VNa+JwVN+DEV3vxoygVISid67NpI2PT2RjfDTIHqHnNtrYqPh4lYKBGaO4N
-	 tz+7D3TWeIBkA==
-Message-ID: <sashiko-outbox-249482@kernel.org>
+	b=g19ELyyyrCKRVawquiHpddTNT8RN4bRRbkJGW0s34TJ0P0FBtMF1khaXeo8VN5eFt
+	 HQfBPaScm9/6UlE/svb3gl1MVkkHnaQ07ai+1TScp+cAwmdJJKb5omy8JrK16uK5tW
+	 Xda3ZoOQtf1Lks7ball/r3JmXeF35T2jXPWjMIhJgb2lqTSjpJhVSVq4j9PsXc17VL
+	 58dCSpgv1St1H/N/bATj4XN+4w26IUtdOyr/hocng2DfHX+fXLcyH41zTHU6WfUOVB
+	 VWMcJKNr44Ckfds6++3QnS21l/S2HjGSoQLIAThvyDjV8IglNsI3hfYI1QU/f4bBAv
+	 I8nUrM1oZRvig==
+Message-ID: <sashiko-outbox-249484@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 7/9] KVM: arm64: nv: Don't deliver a pending SError
- to the wrong guest
+Subject: Re: [PATCH 2/2] KVM: s390: arm64: Use a sequence number in the
+ s390dbf name
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dan Carpenter" <dan@pereq.eu>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261204-double_exception_v4-v4-7-523921511673@pereq.eu>
-References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
- <20261204-double_exception_v4-v4-7-523921511673@pereq.eu>
+To: "Christian Borntraeger" <borntraeger@linux.ibm.com>
+Cc: KVM <kvm@vger.kernel.org>, linux-s390 <linux-s390@vger.kernel.org>, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>
+In-Reply-To: <20261204091131.150681-3-borntraeger@linux.ibm.com>
+References: <20261204091131.150681-1-borntraeger@linux.ibm.com>
+ <20261204091131.150681-3-borntraeger@linux.ibm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 09:17:16 +0000
+Date: Fri, 04 Dec 2026 09:19:00 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -64,71 +65,29 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] KVM: arm64: non-atomic hcr_el2 RMW in kvm_nested_stash_serror()
-  races
+- [Low] KVM: s390: arm64: missing Fixes trailer for kvm_arch_init_vm()
+  dbf naming fix
 --
 
-commit 9a7da4512bb06d4ccc09ceb91f2bedac7608acb2
-Author: Dan Carpenter <dan@pereq.eu>
+commit 273944c4d557f17d2e09e91c6c7ba23952b5c156
+Author: Christian Borntraeger <borntraeger@linux.ibm.com>
 
-KVM: arm64: nv: Don't deliver a pending SError to the wrong guest
-
-This commit adds kvm_nested_stash_serror() to clear HCR_EL2_VSE and set
-NESTED_SERROR_PENDING when switching between L1 and L2 in
-kvm_emulate_nested_eret() and kvm_inject_nested().
-
-> diff --git a/arch/arm64/kvm/emulate-nested.c b/arch/arm64/kvm/emulate-nes=
-ted.c
-> index ee71dfc4b8617..d1446081fbbf9 100644
-> --- a/arch/arm64/kvm/emulate-nested.c
-> +++ b/arch/arm64/kvm/emulate-nested.c
-> @@ -2792,6 +2792,18 @@ static u64 kvm_check_illegal_exception_return(stru=
-ct kvm_vcpu *vcpu, u64 spsr)
->  	return spsr;
->  }
-> =20
-> +/*
-> + * HCR_EL2.VSE was set for the context we are leaving.  Store the SError
-> + * instead, so that kvm_nested_flush_hwstate() routes it in the new cont=
-ext.
-> + */
-> +static void kvm_nested_stash_serror(struct kvm_vcpu *vcpu)
-> +{
-> +	if (*vcpu_hcr(vcpu) & HCR_EL2_VSE) {
-> +		*vcpu_hcr(vcpu) &=3D ~HCR_EL2_VSE;
-> +		vcpu_set_flag(vcpu, NESTED_SERROR_PENDING);
-> +	}
-> +}
+> KVM: s390: arm64: Use a sequence number in the s390dbf name
+>
+> The per-VM s390dbf area is named "kvm-arm64-<pid>-<random>". Two VMs of
+> the same process can still get the same random number, and debugfs then
+> fails to create the second directory.
+>
+> Use the new s390 scheme.
+>
+> Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 
 [Severity: Low]
-Can the non-atomic read-modify-write on *vcpu_hcr(vcpu) race with
-vcpu_interrupt_line()?
+This fixes a debugfs directory name collision in kvm_arch_init_vm().
+Should this include:
 
-Before an in-kernel vGIC is created on a nested-virt vCPU, one thread can
-reach kvm_nested_stash_serror() under vcpu->mutex via KVM_SET_VCPU_EVENTS
-(kvm_inject_sea_dabt() -> kvm_inject_nested()).
-
-Concurrently, another thread can call KVM_IRQ_LINE with
-KVM_ARM_IRQ_TYPE_CPU, which does not take vcpu->mutex and updates
-HCR_EL2_VI or HCR_EL2_VF atomically in the same word via
-vcpu_interrupt_line():
-
-CPU0                                   CPU1
-kvm_arm_vcpu_set_events()
-  ...
-  kvm_nested_stash_serror()
-    load *vcpu_hcr(vcpu)
-                                       kvm_vm_ioctl_irq_line()
-                                         vcpu_interrupt_line()
-                                           test_and_set_bit(VI, hcr)
-    store (*vcpu_hcr(vcpu) & ~VSE)     <-- VI update lost
-
-This is a data race that can lose a concurrent set of HCR_EL2_VI or
-HCR_EL2_VF, or overwrite a concurrent clear with a stale 1.
-
-Using test_and_clear_bit(__ffs(HCR_EL2_VSE), vcpu_hcr(vcpu)) would avoid
-the non-atomic read-modify-write here.
+  Fixes: 90246e7d1476 ("KVM: s390: arm64: Implement vm/vcpu create destroy")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-double_exc=
-eption_v4-v4-0-523921511673@pereq.eu?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204091131.1506=
+81-1-borntraeger@linux.ibm.com?part=3D2
