@@ -1,68 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796392082;
-	b=iME8+JQWOk9OXPeyG/WhEf+fYgU61Xt1Zbf2pXB3nb7xC9MgybkyQhoRWGstTp/Ur8BZ
-	 U8XTy2x6Zd0tEM9mVaRPFh5JqpFRAR8BdlKy3sUWHNzswl9CBacxw4f4rKSpBjaaV1AnR
-	 Zmh0W6kg4JslO/YZq/KYvLLIC5VscQkgoOHVpbMMv2IYQbq0hd9gmnEN0PwJMpGe5pA5z
-	 NLQelSrbeeNolDVuXDPoeIM0++hLQEyhdn7yy7DUK4w/ngV68phbMYBdh4ZoPcR23Eea/
-	 l/eZpSFo87oeRdKKE2ABpGzlduVeDF30WxpaJUFWBrzaT2PzltYxOXQvCGIvm9siFxA==
+	t=1796392264;
+	b=Oh8bUdhwKE3isMM4ZIRERHt7MAP+ZtrnGg+Wh7XDpzcA2920yamZAbyqsVwdSM9MQGMm
+	 Ey/DNDAYLFkVbZYz07oy+kCITSSuUPuhvQK1aMIYCleAX+sGLVkZpc0aj9E1rGlVrbhHX
+	 wcgrdQ+xclZNK2OJmGjv42VCyvEEQYJPnAt0Jxz2kUpUBHLfD8rSOzsPFaIJysvoLXbuQ
+	 XL9U7nLoJrJyStOdy75aS3g62oQjScc8EoKTPHqmxWRkh3qhUoCu6DyIHlzYBOzD/JgX6
+	 0k2v+jz06QEcvd0TGoZuCZhVGPu0w8Sr/jfObxVDfCmwxGEGFtRmY3YzNAVq8KeDLAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796392082;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=P8PDqzE7ZY9zEwalpuQO19HEXTUQX6FF8NdixerEAF8=;
-	b=TTUrYB15airZmwtK29Q+Ou7rE1gojsENh/DfVChK2jab8nSsrEqI9vy4JFO2N3oFI14/
-	 c8P6nn/a3KwQ8JzHb3/NxwPLB9i8yivGRyQXTsVRCUYxfoDN+jNIWO3psCV0N87J4x5lq
-	 pO8VCtUzJzzyU+xWX1lzEtG8z6PbgXU9ZI+dCSJ6RQIvxGYZfz6zlb7wFMLwF8L7D01XP
-	 b4zCN8KL7UwAEOWSL2+OtXXUkVMuHQskU1AgXuzA0t/kaeigDfCMXlsJpFZmMFN+60zTe
-	 +eGN5ovDypetxKuG/cz9L8H6mRXanAwlMTbc80J5HtpyTUNsJFqqNRWqFjb7q57IAmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392264;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=+cQ/xKintnkDIy8F/okQ3lNQVzl4ivSWueRMSfenuL8=;
+	b=AS58vNDItOERUyz53Wfqhf4vGPISiNlaHbVvkt7wBRHtuElaN+mjU9GsxI2fTBQ/vl6G
+	 +v+G9rgQ5X1H2JmWo0sLddn3JGa4dG31l76xtP9rXqixFpY0oLAcQ4y3PQBXTkEMKsT1u
+	 /saxe7cD8x3Y98qnmF6dXQ7zKuYtkBipSp1qqGb19zEUaf4Zue9riJVfT83tBXyLkA+oS
+	 M+f7Hd28wDmUDi6CyVax78jDRaiT6YMNZe7/w4cw8l+wKZ/Hqkp/ShvCfYZRdNMAPXxF7
+	 0Tjta/i4lPqcXHhwcDI+n4e2Wyt5bCI8cVhSLgbTJT0Gy36HaVxeszKniLJo37yol9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HNuA2a6X;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kd9fK4Ac;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45227606A32C;
-	Fri,  4 Dec 2026 13:48:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45227606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08247606A322;
+	Fri,  4 Dec 2026 13:51:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08247606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HNuA2a6X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796392081; x=1827928081;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=P8PDqzE7ZY9zEwalpuQO19HEXTUQX6FF8NdixerEAF8=;
-  b=HNuA2a6XIDWTTa5tlVtjs2Ps81U+jKPtK2PKvDf+xf6bEOrLVlH4Ud6z
-   VSu7dHp7RDg/FXnlFMeccXiN7QXO5at4w2xNxvE/5EMA4QUiO7kw00kGI
-   uLVeIWvkm6uJ4JeksWbW18UybTYBRVjd92mGsWgr8CotbfRDJ4Phfb3Te
-   PNGrkGWALOaDSvyAxjsBLqRHg4so8W+b2RFdmR8yU+B9SrGtJZlYy95sn
-   bDWNSMdw7QShpzvQaPHbql+6zqRVn0PKHcJXF9En46SZuuWBbIpavpZmv
-   Icx/jB9BhZ2ofCY/Pz5Dkbbl3GYYiv/QC0lU60OJJmVBgsxWHcHi0qdB+
-   A==;
-X-CSE-ConnectionGUID: RE5JHo0OSrC0n/8V5s6/Kg==
-X-CSE-MsgGUID: sanep3qeTjOj1oEvfUv8TQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5390661"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5390661"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:48:00 -0800
-X-CSE-ConnectionGUID: kwVZYd/CSOqoo7cGOCgw7w==
-X-CSE-MsgGUID: ovEz0xO6R8WwPxd1LaFUlg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14138523"
-Received: from blu2-mobl.ccr.corp.intel.com (HELO [10.124.249.52]) ([10.124.249.52])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 05:47:55 -0800
-Message-ID: <13a27f99-5ac4-4e46-9d40-944800125f4f@linux.intel.com>
-Date: Fri, 4 Dec 2026 21:47:52 +0800
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kd9fK4Ac
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BYnaH367059;
+	Fri, 4 Dec 2026 13:50:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=+cQ/xK
+	intnkDIy8F/okQ3lNQVzl4ivSWueRMSfenuL8=; b=kd9fK4Ac7KMNhWSUTiykWO
+	jRfogc5P3Jel63sxYubVnkKLu4BEWtlB5DHRNQDvyCK34lqYh2dK/gU/nXEbvlE6
+	LnEnyxE3+arHD18VibfOm6p2Bwo7CuzK2iXQn1icQjPqRsex+g8ooxmaVRhTvCSM
+	yiDp+fAilUwryEtmv49omB0jpCfbo1FZQUu6Pv3eO7Y+LBjAD+dzKJcCL4P/cphG
+	pasdMPyJRC5KpPstTjYMMiOP6byEOuoXfpMoktbi1Q6m340NsZRjD4q7bU8qDUDQ
+	0bomWKlIr9GEOl893rdo5W4D11RVy4Ay7j0l5UTuiuhaKfp2upr4/hVouFt8mfcw
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgct3t4-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 13:50:56 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJVad890272;
+	Fri, 4 Dec 2026 13:50:55 GMT
+Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jbjn9trnx-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 13:50:55 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
+	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4DoqEA48693504
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 13:50:52 GMT
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E902220043;
+	Fri,  4 Dec 2026 13:50:51 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 98C2820040;
+	Fri,  4 Dec 2026 13:50:51 +0000 (GMT)
+Received: from [9.87.141.67] (unknown [9.87.141.67])
+	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Fri,  4 Dec 2026 13:50:51 +0000 (GMT)
+Message-ID: <83b2ae51-f59b-42a4-9bd7-c5f6aefb90ff@linux.ibm.com>
+Date: Fri, 4 Dec 2026 14:50:51 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -73,527 +86,150 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, YiFei Zhu <zhuyifei@google.com>,
- Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
- Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
- Pratyush Yadav <pratyush@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- David Matlack <dmatlack@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>,
- Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>,
- John Starks <dev@jstarks.net>
-Subject: Re: [PATCH v8 16/18] iommufd: Persist iommu hardware pagetables for
- live update
-To: Samiullah Khawaja <skhawaja@google.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- David Woodhouse <dwmw2@infradead.org>
-References: <20261123044949.3610702-1-skhawaja@google.com>
- <20261123044949.3610702-17-skhawaja@google.com>
+Subject: Re: [PATCH 0/2] KVM: s390: fix longstanding s390 debug feature bug
+To: Andreas Grapentin <gra@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Claudio Imbrenda <imbrenda@linux.ibm.com>, KVM <kvm@vger.kernel.org>,
+        linux-s390 <linux-s390@vger.kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev
+ <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>
+References: <20261204091131.150681-1-borntraeger@linux.ibm.com>
+ <20261204134927.06e4013f@p-imbrenda>
+ <6a2f1a6b-2b4b-401d-8f1e-83ca6341da81@linux.ibm.com>
+ <axK8odywEmjnAzk6@li-d8547bcc-2d90-11b2-a85c-a70f2a37009a.ibm.com>
 Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261123044949.3610702-17-skhawaja@google.com>
+From: Janosch Frank <frankja@linux.ibm.com>
+Autocrypt: addr=frankja@linux.ibm.com; keydata=
+ xsFNBFubpD4BEADX0uhkRhkj2AVn7kI4IuPY3A8xKat0ihuPDXbynUC77mNox7yvK3X5QBO6
+ qLqYr+qrG3buymJJRD9xkp4mqgasHdB5WR9MhXWKH08EvtvAMkEJLnqxgbqf8td3pCQ2cEpv
+ 15mH49iKSmlTcJ+PvJpGZcq/jE42u9/0YFHhozm8GfQdb9SOI/wBSsOqcXcLTUeAvbdqSBZe
+ zuMRBivJQQI1esD9HuADmxdE7c4AeMlap9MvxvUtWk4ZJ/1Z3swMVCGzZb2Xg/9jZpLsyQzb
+ lDbbTlEeyBACeED7DYLZI3d0SFKeJZ1SUyMmSOcr9zeSh4S4h4w8xgDDGmeDVygBQZa1HaoL
+ Esb8Y4avOYIgYDhgkCh0nol7XQ5i/yKLtnNThubAcxNyryw1xSstnKlxPRoxtqTsxMAiSekk
+ 0m3WJwvwd1s878HrQNK0orWd8BzzlSswzjNfQYLF466JOjHPWFOok9pzRs+ucrs6MUwDJj0S
+ cITWU9Rxb04XyigY4XmZ8dywaxwi2ZVTEg+MD+sPmRrTw+5F+sU83cUstuymF3w1GmyofgsU
+ Z+/ldjToHnq21MNa1wx0lCEipCCyE/8K9B9bg9pUwy5lfx7yORP3JuAUfCYb8DVSHWBPHKNj
+ HTOLb2g2UT65AjZEQE95U2AY9iYm5usMqaWD39pAHfhC09/7NQARAQABzSVKYW5vc2NoIEZy
+ YW5rIDxmcmFua2phQGxpbnV4LmlibS5jb20+wsF3BBMBCAAhBQJbm6Q+AhsjBQsJCAcCBhUI
+ CQoLAgQWAgMBAh4BAheAAAoJEONU5rjiOLn4p9gQALjkdj5euJVI2nNT3/IAxAhQSmRhPEt0
+ AmnCYnuTcHRWPujNr5kqgtyER9+EMQ0ZkX44JU2q7OWxTdSNSAN/5Z7qmOR9JySvDOf4d3mS
+ bMB5zxL9d8SbnSs1uW96H9ZBTlTQnmLfsiM9TetAjSrR8nUmjGhe2YUhJLR1v1LguME+YseT
+ eXnLzIzqqpu311/eYiiIGcmaOjPCE+vFjcXL5oLnGUE73qSYiujwhfPCCUK0850o1fUAYq5p
+ CNBCoKT4OddZR+0itKc/cT6NwEDwdokeg0+rAhxb4Rv5oFO70lziBplEjOxu3dqgIKbHbjza
+ EXTb+mr7VI9O4tTdqrwJo2q9zLqqOfDBi7NDvZFLzaCewhbdEpDYVu6/WxprAY94hY3F4trT
+ rQMHJKQENtF6ZTQc9fcT5I3gAmP+OEvDE5hcTALpWm6Z6SzxO7gEYCnF+qGXqp8sJVrweMub
+ UscyLqHoqdZC2UG4LQ1OJ97nzDpIRe0g6oJ9ZIYHKmfw5jjwH6rASTld5MFWajWdNsqK15k/
+ RZnHAGICKVIBOBsq26m4EsBlfCdt3b/6emuBjUXR1pyjHMz2awWzCq6/6OWs5eANZ0sdosNq
+ dq2v0ULYTazJz2rlCXV89qRa7ukkNwdBSZNEwsD4eEMicj1LSrqWDZMAALw50L4jxaMD7lPL
+ jJbazsFNBFubpD4BEADAcUTRqXF/aY53OSH7IwIK9lFKxIm0IoFkOEh7LMfp7FGzaP7ANrZd
+ cIzhZi38xyOkcaFY+npGEWvko7rlIAn0JpBO4x3hfhmhBD/WSY8LQIFQNNjEm3vzrMo7b9Jb
+ JAqQxfbURY3Dql3GUzeWTG9uaJ00u+EEPlY8zcVShDltIl5PLih20e8xgTnNzx5c110lQSu0
+ iZv2lAE6DM+2bJQTsMSYiwKlwTuv9LI9Chnoo6+tsN55NqyMxYqJgElk3VzlTXSr3+rtSCwf
+ tq2cinETbzxc1XuhIX6pu/aCGnNfuEkM34b7G1D6CPzDMqokNFbyoO6DQ1+fW6c5gctXg/lZ
+ 602iEl4C4rgcr3+EpfoPUWzKeM8JXv5Kpq4YDxhvbitr8Dm8gr38+UKFZKlWLlwhQ56r/zAU
+ v6LIsm11GmFs2/cmgD1bqBTNHHcTWwWtRTLgmnqJbVisMJuYJt4KNPqphTWsPY8SEtbufIlY
+ HXOJ2lqUzOReTrie2u0qcSvGAbSfec9apTFl2Xko/ddqPcZMpKhBiXmY8tJzSPk3+G4tqur4
+ 6TYAm5ouitJsgAR61Cu7s+PNuq/pTLDhK+6/Njmc94NGBcRA4qTuysEGE79vYWP2oIAU4Fv6
+ gqaWHZ4MEI2XTqH8wiwzPdCQPYsSE0fXWiYu7ObeErT6iLSTZGx4rQARAQABwsFfBBgBCAAJ
+ BQJbm6Q+AhsMAAoJEONU5rjiOLn4DDEP/RuyckW65SZcPG4cMfNgWxZF8rVjeVl/9PBfy01K
+ 8R0hajU40bWtXSMiby7j0/dMjz99jN6L+AJHJvrLz4qYRzn2Ys843W+RfXj62Zde4YNBE5SL
+ jJweRCbMWKaJLj6499fctxTyeb9+AMLQS4yRSwHuAZLmAb5AyCW1gBcTWZb8ON5BmWnRqeGm
+ IgC1EvCnHy++aBnHTn0m+zV89BhTLTUal35tcjUFwluBY39R2ux/HNlBO1GY3Z+WYXhBvq7q
+ katThLjaQSmnOrMhzqYmdShP1leFTVbzXUUIYv/GbynO/YrL2gaQpaP1bEUEi8lUAfXJbEWG
+ dnHFkciryi092E8/9j89DJg4mmZqOau7TtUxjRMlBcIliXkzSLUk+QvD4LK1kWievJse4mte
+ FBdkWHfP4BH/+8DxapRcG1UAheSnSRQ5LiO50annOB7oXF+vgKIaie2TBfZxQNGAs3RQ+bga
+ DchCqFm5adiSP5+OT4NjkKUeGpBe/aRyQSle/RropTgCi85pje/juYEn2P9UAgkfBJrOHvQ9
+ Z+2Sva8FRd61NJLkCJ4LFumRn9wQlX2icFbi8UDV3do0hXJRRYTWCxrHscMhkrFWLhYiPF4i
+ phX7UNdOWBQ90qpHyAxHmDazdo27gEjfvsgYMdveKknEOTEb5phwxWgg7BcIDoJf9UMC
+In-Reply-To: <axK8odywEmjnAzk6@li-d8547bcc-2d90-11b2-a85c-a70f2a37009a.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: c5GIyDVLvlsNgjfeTu1CSzPweN3wPsU0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1NCBTYWx0ZWRfX7NiwkmZiOgem
+ C3VwsSoAJXrNe3ksle8mLnUXaPU3tRHOLPls8X6ev7LAXAbJgOG3N2Y5Vm0LtxeZkaxdCrKB9cp
+ UoW9JASm31P8vNaPob0wAzDre1LDeXFPsQ/rue+1eA47C8zS2dOr6N/Zo/z8xAHLervhTkxNAFI
+ hOqraSwdztovWagDzKUEeqVBIJDyWd1/9aAj6cypTTaAFkueBBCxjqiUYcXg4/yt4Np9V+YSrrJ
+ T5D+M3RltBdUOgph/JQS3PZvuOGfR5tRtK4XfPpsExvUkoCfEzR+B0BWX65BFeVZ4KMO8l/jxq+
+ 9fn/kLj2t4WTNB6W4TpI9XDTBkK7RhYXTXWKYExM8vn7nM/heJPHzgMT8zhrJOiYpgf8ZLv1M4a
+ +wgepwQnUHyEqwS3D1aoTNoiBX6y7PDHscU2KJpdqHsCc4gcAHeWnCNxYvS0IwJiVNLsuABaBAG
+ 5vo9x5B2d30MkQvvAIg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1NCBTYWx0ZWRfXyYVGda6a99xU
+ f/qWQpc9brjhNwm1eRHjSlIqkOnJJv22svA1lcJy5MmF08Fxh/Qkv+cb58ce9xBLQqFcCyFpvUl
+ MdYh4cG58pEPrLfCHcf5Y8InkBGL9AE=
+X-Authority-Analysis: v=2.4 cv=AdkkjHXG c=1 sm=1 tr=0 ts=6b12c540 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=eeHnmbCmIF-bEHx9eE4A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: c5GIyDVLvlsNgjfeTu1CSzPweN3wPsU0
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
+ suspectscore=0 clxscore=1015 impostorscore=0 spamscore=0 phishscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040054
 
-On 11/23/2026 12:49 PM, Samiullah Khawaja wrote:
-> From: YiFei Zhu <zhuyifei@google.com>
+On 12/4/26 2:22 PM, Andreas Grapentin wrote:
+> On Dec 04 26, Christian Borntraeger wrote:
+>>
+>>
+>> Am 04.12.26 um 13:49 schrieb Claudio Imbrenda:
+>>> On Fri,  4 Dec 2026 10:11:29 +0100
+>>> Christian Borntraeger <borntraeger@linux.ibm.com> wrote:
+>>>
+>>>> There is a longstanding bug in s390 kvm that was already fixed by
+>>>> the arm on s390 variant.
+>>>>
+>>>> If a process creates 2 VMs the s390 debug feature does not work:
+>>>> 	debugfs: 'kvm-<pid>' already exists in 's390dbf'
+>>>> Fix this for s390 and change the arm64 variant to match the numbering.
+>>>>
+>>>> Christian Borntraeger (2):
+>>>>     KVM: s390: Use a unique s390dbf name per VM
+>>>>     KVM: s390: arm64: Use a sequence number in the s390dbf name
+>>>>
+>>>>    arch/s390/kvm/arm64/arm.c | 3 ++-
+>>>>    arch/s390/kvm/s390/s390.c | 6 ++++--
+>>>>    2 files changed, 6 insertions(+), 3 deletions(-)
+>>>>
+>>>
+>>> I don't like that the counters are global, and not per-pid. Apart from
+>>> the fact that it doesn't look nice, it also means that it can overflow
+>>> "easily" (think of a system that spawns lots of very short lived
+>>> micro-vms all the time).
+>>>
+>>> can you make it an atomic64_t? (and then also increase the size of the
+>>> buffer). That way still won't look nice, but at least we can
+>>> exclude overflows.
+>>>
+>>> otherwise make the counter per-pid, but that sounds unnecessarily
+>>> complicated.
+>>
+>> agreed. Lets improve that.
+>> I also dont think the s390/arm variant (getrandom) is ideal.
+>> The fd number would be ideal but not available. Let me have a look.
 > 
-> Register iommufd with the LUO framework and implement the preserve and
-> unpreserve ops to save marked HWPTs.
+> Two ideas that come to mind:
 > 
-> To make sure mappings do not change during preserved state, add a
-> liveupdate_immutable flag to IOAS. When an HWPT is preserved, its IOAS
-
-The "liveupdate_immutable flag" is out of date. The code uses
-iopt->num_preserved_domains instead. Please update it.
-
-> is marked immutable and any map/unmap attempts will fail with -EBUSY.
-> This is synchronized using the domains_rwsem to prevent races with
-> concurrent mapping operations.
+> Assuming the case that a process spawns multiple VMs that attempt to
+> create colliding debugfs endpoints is a rare exception, then you could
+> add a slow path that queries existing entries in the debugfs and
+> increments until it finds a "free" spot.
 > 
-> The preserve callback iterates over the marked HWPTs, verifies that the
-> backing memory pages are preserved, and calls iommu_preserve_domain() to
-> preserve the associated IOMMU domain.
+> Alternatively, you could encode (a hash of) the address of struct kvm
+> into the node name. The tuple of pid and struct kvm address should avoid
+> virtually all of the possible collisions.
 > 
-> Signed-off-by: YiFei Zhu <zhuyifei@google.com>
-> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
-> ---
->   MAINTAINERS                             |   1 +
->   drivers/iommu/iommufd/io_pagetable.c    |  24 ++
->   drivers/iommu/iommufd/iommufd_private.h |  16 ++
->   drivers/iommu/iommufd/liveupdate.c      | 344 ++++++++++++++++++++++++
->   drivers/iommu/iommufd/main.c            |  10 +-
->   include/linux/kho/abi/iommufd.h         |  56 ++++
->   6 files changed, 450 insertions(+), 1 deletion(-)
->   create mode 100644 include/linux/kho/abi/iommufd.h
-> 
+If they try to do that then they deserve the error return code that we 
+send them back when the names collide... This is not about safety.
 
-[...]
-
-> diff --git a/drivers/iommu/iommufd/io_pagetable.c b/drivers/iommu/iommufd/io_pagetable.c
-> index 5ac736cf5bb5..01d0613ad617 100644
-> --- a/drivers/iommu/iommufd/io_pagetable.c
-> +++ b/drivers/iommu/iommufd/io_pagetable.c
-> @@ -30,6 +30,19 @@ struct iopt_pages_list {
->   	unsigned long length;
->   };
->   
-> +static inline bool iopt_liveupdate_immutable(const struct io_pagetable *iopt)
-> +{
-> +	bool immutable = false;
-> +
-> +	lockdep_assert_held(&iopt->domains_rwsem);
-> +
-> +#ifdef CONFIG_IOMMU_LIVEUPDATE
-> +	/* iopt becomes immutable once liveupdate preservation starts */
-> +	immutable = iopt->num_preserved_domains;
-> +#endif
-> +	return immutable;
-> +}
-
-Nit: drop the "inline" in a .c file.
-
-> +
->   struct iopt_area *iopt_area_contig_init(struct iopt_area_contig_iter *iter,
->   					struct io_pagetable *iopt,
->   					unsigned long iova,
-> @@ -384,6 +397,11 @@ int iopt_map_pages(struct io_pagetable *iopt, struct list_head *pages_list,
->   		return rc;
->   
->   	down_read(&iopt->domains_rwsem);
-> +	if (iopt_liveupdate_immutable(iopt)) {
-> +		rc = -EBUSY;
-> +		goto out_unlock_domains;
-> +	}
-> +
->   	rc = iopt_fill_domains_pages(pages_list);
->   	if (rc)
->   		goto out_unlock_domains;
-> @@ -758,6 +776,12 @@ static int iopt_unmap_iova_range(struct io_pagetable *iopt, unsigned long start,
->   again:
->   	down_read(&iopt->domains_rwsem);
->   	down_write(&iopt->iova_rwsem);
-> +
-> +	if (iopt_liveupdate_immutable(iopt)) {
-> +		rc = -EBUSY;
-> +		goto out_unlock_iova;
-> +	}
-> +
->   	while ((area = iopt_area_iter_first(iopt, start, last))) {
->   		unsigned long area_last = iopt_area_last_iova(area);
->   		unsigned long area_first = iopt_area_iova(area);
-
-[...]
-
-> diff --git a/drivers/iommu/iommufd/liveupdate.c b/drivers/iommu/iommufd/liveupdate.c
-> index 9d73917157cd..21a6efafb960 100644
-> --- a/drivers/iommu/iommufd/liveupdate.c
-> +++ b/drivers/iommu/iommufd/liveupdate.c
-> @@ -9,9 +9,28 @@
->   
->   #include <linux/file.h>
->   #include <linux/iommufd.h>
-> +#include <linux/kexec_handover.h>
-> +#include <linux/kho/abi/iommufd.h>
->   #include <linux/liveupdate.h>
-> +#include <linux/iommu-liveupdate.h>
-> +#include <linux/mm.h>
-> +#include <linux/pci.h>
-
-Nit: keep the includes sorted. Also, nothing in this file seems to use
-linux/pci.h.
-
->   
->   #include "iommufd_private.h"
-> +#include "io_pagetable.h"
-> +
-> +static u32 iopt_inc_num_preserved_domains(struct io_pagetable *iopt)
-> +{
-> +	guard(rwsem_write)(&iopt->domains_rwsem);
-> +	return ++iopt->num_preserved_domains;
-> +}
-> +
-> +static void iopt_dec_num_preserved_domains(struct io_pagetable *iopt)
-> +{
-> +	guard(rwsem_write)(&iopt->domains_rwsem);
-> +	if (!WARN_ON(!iopt->num_preserved_domains))
-> +		iopt->num_preserved_domains--;
-> +}
->   
->   int iommufd_hwpt_liveupdate_mark_preserve(struct iommufd_ucmd *ucmd)
->   {
-> @@ -40,6 +59,12 @@ int iommufd_hwpt_liveupdate_mark_preserve(struct iommufd_ucmd *ucmd)
->   		goto out_unlock;
->   	}
->   
-> +	/* The token of a preserved HWPT can't change. */
-> +	if (hwpt->liveupdate_preserved) {
-> +		rc = -EBUSY;
-> +		goto out_unlock;
-> +	}
-> +
->   	xa_for_each_marked(&ictx->objects, index, obj, IOMMUFD_OBJ_LIVEUPDATE_MARK) {
->   		struct iommufd_hwpt_paging *hwpt_marked;
->   
-> @@ -73,3 +98,322 @@ int iommufd_hwpt_liveupdate_mark_preserve(struct iommufd_ucmd *ucmd)
->   	iommufd_put_object(ictx, &hwpt->common.obj);
->   	return rc;
->   }
-> +
-> +static int iopt_area_validate_file_pages(struct iopt_area *area)
-> +{
-> +	unsigned long last_index = iopt_area_last_index(area);
-> +	unsigned long index = iopt_area_index(area);
-> +	unsigned int page_offset = area->page_offset;
-> +	struct iopt_pages *pages = area->pages;
-> +	unsigned long iova = iopt_area_iova(area);
-> +
-> +	guard(mutex)(&pages->mutex);
-> +	if (WARN_ON(!area->storage_domain))
-> +		return -EINVAL;
-> +
-> +	/*
-> +	 * Walk the domain one page at a time instead of jumping ahead by the
-> +	 * folio size. When filling a domain, iommufd reuses pages that are
-> +	 * already pinned (by an access or another domain), so if the memfd
-> +	 * was punched in between, an old page from a different folio can sit
-> +	 * in the middle of a folio range. batch_from_domain() walks the domain
-> +	 * the same way.
-> +	 */
-> +	while (index <= last_index) {
-> +		phys_addr_t phys = iommu_iova_to_phys(area->storage_domain, iova);
-> +		struct folio *folio;
-> +
-> +		if (!phys)
-> +			return -EINVAL;
-> +
-> +		folio = page_folio(pfn_to_page(PHYS_PFN(phys - page_offset)));
-> +		if (folio->mapping != pages->file->f_mapping)
-> +			return -EINVAL;
-> +
-> +		iova += PAGE_SIZE - page_offset;
-> +		page_offset = 0;
-> +		index++;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int iopt_validate_preserved_memory(struct io_pagetable *iopt,
-> +					  struct liveupdate_session *s)
-> +{
-> +	struct iopt_area *area;
-> +	int ret = 0;
-> +
-> +	down_read(&iopt->iova_rwsem);
-> +	for (area = iopt_area_iter_first(iopt, 0, ULONG_MAX); area;
-> +	     area = iopt_area_iter_next(area, 0, ULONG_MAX)) {
-> +		struct iopt_pages *pages = area->pages;
-> +
-> +		if (!pages)
-> +			continue;
-> +
-> +		/* Only allow file based mapping */
-> +		if (pages->type != IOPT_ADDRESS_FILE) {
-> +			ret = -EINVAL;
-> +			break;
-> +		}
-> +
-> +		/* Make sure that the file was preserved. */
-> +		ret = liveupdate_get_token_outgoing(s, pages->file, NULL);
-> +		if (ret)
-> +			break;
-> +
-> +		/*
-> +		 * Make sure the mapped pages are still associated with the
-> +		 * preserved memfd.
-> +		 */
-> +		ret = iopt_area_validate_file_pages(area);
-> +		if (ret)
-> +			break;
-> +	}
-> +	up_read(&iopt->iova_rwsem);
-> +
-> +	return ret;
-> +}
-> +
-> +static int iommufd_preserve_hwpt(struct iommufd_hwpt_paging *hwpt,
-> +				 struct iommufd_hwpt_ser *hwpt_ser,
-> +				 struct liveupdate_session *session)
-> +{
-> +	struct iommu_domain_ser *domain_ser;
-> +	int rc;
-> +
-> +	/*
-> +	 * Make IOAS immutable so the DMA mappings do not change while
-> +	 * the HWPT is preserved. Since one IOAS can have multiple
-> +	 * HWPTs, if an error occurs this call needs to make the IOAS
-> +	 * mutable again if it was the one that made it immutable.
-> +	 */
-> +	if (iopt_inc_num_preserved_domains(&hwpt->ioas->iopt) == 1) {
-> +		rc = iopt_validate_preserved_memory(&hwpt->ioas->iopt, session);
-> +		if (rc)
-> +			goto err;
-> +	}
-> +
-> +	hwpt_ser->size = sizeof(*hwpt_ser);
-> +	hwpt_ser->token = hwpt->liveupdate_token;
-> +
-> +	rc = iommu_preserve_domain(hwpt->common.domain, &domain_ser);
-> +	if (rc < 0)
-> +		goto err;
-> +
-> +	hwpt_ser->domain_ser_phys = virt_to_phys(domain_ser);
-> +	return 0;
-> +
-> +err:
-> +	iopt_dec_num_preserved_domains(&hwpt->ioas->iopt);
-> +	return rc;
-> +}
-> +
-> +static void _iommufd_unpreserve(struct iommufd_ctx *ictx,
-> +				struct iommufd_ser *ser)
-> +{
-> +	struct iommufd_hwpt_paging *hwpt;
-> +	struct iommufd_object *obj;
-> +	unsigned long index;
-> +
-> +	xa_lock(&ictx->objects);
-> +	xa_for_each_marked(&ictx->objects, index, obj, IOMMUFD_OBJ_LIVEUPDATE_MARK) {
-> +		if (obj->type != IOMMUFD_OBJ_HWPT_PAGING)
-> +			continue;
-> +
-> +		hwpt = to_hwpt_paging(container_of(obj, struct iommufd_hw_pagetable, obj));
-> +		if (!hwpt->liveupdate_preserved)
-> +			continue;
-> +
-> +		xa_unlock(&ictx->objects);
-> +
-> +		iommu_unpreserve_domain(hwpt->common.domain);
-> +		iopt_dec_num_preserved_domains(&hwpt->ioas->iopt);
-> +
-> +		hwpt->liveupdate_preserved = false;
-> +		iommufd_put_object(ictx, obj);
-> +
-> +		xa_lock(&ictx->objects);
-> +	}
-> +	xa_unlock(&ictx->objects);
-> +
-> +	kho_unpreserve_free(ser);
-> +}
-> +
-> +static int iommufd_liveupdate_preserve(struct liveupdate_file_op_args *args)
-> +{
-> +	struct iommufd_ctx *ictx;
-> +	struct iommufd_hwpt_paging *hwpt;
-> +	struct iommufd_ser *iommufd_ser;
-> +	struct iommufd_object *obj;
-> +	unsigned int num_hwpts;
-> +	unsigned long index;
-> +	unsigned int i;
-> +	void *mem;
-> +	int rc;
-> +
-> +	ictx = iommufd_ctx_from_file(args->file);
-> +	if (IS_ERR(ictx))
-> +		return PTR_ERR(ictx);
-> +
-> +	mutex_lock(&ictx->liveupdate_mutex);
-> +
-> +	/* Count the number of HWPTs to preserve */
-> +	num_hwpts = 0;
-> +	xa_lock(&ictx->objects);
-> +	xa_for_each_marked(&ictx->objects, index, obj, IOMMUFD_OBJ_LIVEUPDATE_MARK) {
-> +		if (obj->type != IOMMUFD_OBJ_HWPT_PAGING)
-> +			continue;
-> +
-> +		hwpt = to_hwpt_paging(container_of(obj, struct iommufd_hw_pagetable, obj));
-> +		if (!hwpt->common.domain) {
-> +			rc = -EINVAL;
-> +			xa_unlock(&ictx->objects);
-> +			goto out_unlock;
-> +		}
-> +		num_hwpts++;
-> +	}
-> +	xa_unlock(&ictx->objects);
-> +
-> +	mem = kho_alloc_preserve(struct_size(iommufd_ser,
-> +					     hwpt_array, num_hwpts));
-> +	if (IS_ERR(mem)) {
-> +		rc = PTR_ERR(mem);
-> +		goto out_unlock;
-> +	}
-> +
-> +	iommufd_ser = mem;
-> +	iommufd_ser->size = sizeof(*iommufd_ser);
-> +
-> +	/* Preserve HWPTs */
-> +	i = 0;
-> +	xa_lock(&ictx->objects);
-> +	xa_for_each_marked(&ictx->objects, index, obj, IOMMUFD_OBJ_LIVEUPDATE_MARK) {
-> +		if (obj->type != IOMMUFD_OBJ_HWPT_PAGING)
-> +			continue;
-> +
-> +		if (!iommufd_lock_obj(obj)) {
-> +			rc = -ENOENT;
-> +			xa_unlock(&ictx->objects);
-> +			goto out_unpreserve;
-> +		}
-
-iommufd_lock_obj() increments both users and wait_cnt, and this
-reference is held until unpreserve. Is the intent to keep the
-hwpt_paging object from being destroyed for as long as it stays
-preserved? If so, this conflicts with the comment in
-iommufd_object_remove():
-
-         /*
-          * The purpose of the wait_cnt is to ensure deterministic 
-destruction
-          * of objects used by external drivers and destroyed by this 
-function.
-          * Incrementing this wait_cnt should either be short lived, such as
-          * during ioctl execution, or be revoked and blocked during
-          * pre_destroy(), such as vdev holding the idev's refcount.
-          */
-         if (flags & REMOVE_WAIT) {
-                 ret = iommufd_object_dec_wait(ictx, to_destroy);
-                 if (ret) {
-                         /*
-                          * We have a bug. Put back the callers 
-reference and
-                          * defer cleaning this object until close.
-                          */
-                         refcount_dec(&to_destroy->users);
-                         return ret;
-                 }
-                 zerod_wait_cnt = true;
-         }
-
-Would holding a users reference alone be sufficient? Otherwise, need an
-update on the wait_cnt comment to describe this new usage.
-
-> +
-> +		/*
-> +		 * HWPT is locked so it will not be destroyed. The xarray lock
-> +		 * can be released here before preserving the HWPT.
-> +		 */
-> +		xa_unlock(&ictx->objects);
-> +		hwpt = to_hwpt_paging(container_of(obj, struct iommufd_hw_pagetable, obj));
-> +		rc = iommufd_preserve_hwpt(hwpt, &iommufd_ser->hwpt_array[i++], args->session);
-> +		if (rc) {
-> +			iommufd_put_object(ictx, obj);
-> +			goto out_unpreserve;
-> +		}
-> +
-> +		/*
-> +		 * Mark the HWPT as successfully preserved. This is distinct
-> +		 * from IOMMUFD_OBJ_LIVEUPDATE_MARK, which only indicates the
-> +		 * userspace intent to preserve.
-> +		 */
-> +		hwpt->liveupdate_preserved = true;
-> +		xa_lock(&ictx->objects);
-> +	}
-> +	xa_unlock(&ictx->objects);
-> +
-> +	/* Store the actual number of HWPTs that are preserved */
-> +	iommufd_ser->num_hwpts = i;
-> +
-> +	args->serialized_data = virt_to_phys(iommufd_ser);
-> +	mutex_unlock(&ictx->liveupdate_mutex);
-> +	iommufd_ctx_put(ictx);
-> +	return 0;
-> +
-> +out_unpreserve:
-> +	_iommufd_unpreserve(ictx, iommufd_ser);
-> +out_unlock:
-> +	mutex_unlock(&ictx->liveupdate_mutex);
-> +	iommufd_ctx_put(ictx);
-> +	return rc;
-> +}
-> +
-> +static void iommufd_liveupdate_unpreserve(struct liveupdate_file_op_args *args)
-> +{
-> +	struct iommufd_ctx *ictx;
-> +
-> +	ictx = iommufd_ctx_from_file(args->file);
-> +	if (WARN_ON(IS_ERR(ictx)))
-> +		return;
-> +
-> +	mutex_lock(&ictx->liveupdate_mutex);
-> +	_iommufd_unpreserve(ictx, phys_to_virt(args->serialized_data));
-> +	mutex_unlock(&ictx->liveupdate_mutex);
-> +
-> +	iommufd_ctx_put(ictx);
-> +}
-> +
-> +static int iommufd_liveupdate_retrieve(struct liveupdate_file_op_args *args)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +
-> +static bool iommufd_liveupdate_can_finish(struct liveupdate_file_op_args *args)
-> +{
-> +	return false;
-> +}
-> +
-> +static void iommufd_liveupdate_finish(struct liveupdate_file_op_args *args)
-> +{
-> +}
-> +
-> +static bool iommufd_liveupdate_can_preserve(struct liveupdate_file_handler *handler,
-> +					    struct file *file)
-> +{
-> +	struct iommufd_ctx *ictx = iommufd_ctx_from_file(file);
-> +
-> +	if (IS_ERR(ictx))
-> +		return false;
-> +
-> +	iommufd_ctx_put(ictx);
-> +	return true;
-> +}
-> +
-> +static struct liveupdate_file_ops iommufd_ser_file_ops = {
-> +	.can_preserve = iommufd_liveupdate_can_preserve,
-> +	.preserve = iommufd_liveupdate_preserve,
-> +	.unpreserve = iommufd_liveupdate_unpreserve,
-> +	.retrieve = iommufd_liveupdate_retrieve,
-> +	.can_finish = iommufd_liveupdate_can_finish,
-> +	.finish = iommufd_liveupdate_finish,
-> +	.owner = THIS_MODULE,
-> +};
-> +
-> +static struct liveupdate_file_handler iommufd_ser_handler = {
-> +	.compatible = IOMMUFD_LUO_COMPATIBLE,
-> +	.ops = &iommufd_ser_file_ops,
-> +};
-> +
-> +int iommufd_liveupdate_register(void)
-> +{
-> +	int ret;
-> +
-> +	ret = liveupdate_register_file_handler(&iommufd_ser_handler);
-> +	if (ret)
-> +		goto out;
-> +
-> +	ret = iommu_liveupdate_register_flb(&iommufd_ser_handler);
-> +	if (ret)
-> +		liveupdate_unregister_file_handler(&iommufd_ser_handler);
-> +
-> +out:
-> +	if (ret == -EOPNOTSUPP)
-> +		return 0;
-> +
-> +	return ret;
-> +}
-> +
-> +void iommufd_liveupdate_unregister(void)
-> +{
-> +	iommu_liveupdate_unregister_flb(&iommufd_ser_handler);
-> +	liveupdate_unregister_file_handler(&iommufd_ser_handler);
-> +}
-[...]
-
-Thanks,
-baolu
+We need to make sure that a legitimate user won't receive the error.
+Not sure why anyone would need 64 bits worth of VMs in a single pid though.
