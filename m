@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342451;
-	b=B0vHOdlVM3gxHJkWyZErZgxaZaVigI9+76fUprtHXOzlCMQ1kjjRxMz+qd9fWO0VTmA0
-	 2btCMOpDKTcam2kdUFisSTfT4Jbwd29XM84QNN6fG2T3tNe+tcjS/TPt8lPmvaNblGpLo
-	 EtSt6Xn7IQTMnyLmGi27SuxXzQ2AgS8RwN8SLXeeontcJvtr984FSekcuP49Dgp2gJlj4
-	 TbMqUWnjOX+uv+3q3xSksbuIrl732Ifa6O+OUOtOqJW2BG7s+D6oAySKaWl+XZMerAoSK
-	 InuhZVgO9GH9Ogao4Ky0EjxL9E8npbMM9IFZvnaoJXIdRxLjykva+RapZbgQThSsUTQ==
+	t=1796342499;
+	b=IPN5HcKUCIMU63VJIBCP/wYIZiUEELQAYOgF0Fw+afopbOyol8in1vpKaub/3a3NJaL6
+	 4MRJco7x1e3yCp9Rj0ODXB+rkZLp3fx06vbD9LsXG8UuDmF6iYOIL2zAhfo+YHdB2Ybtv
+	 SM6xPUd1ZKFbj1vjpXqun8T6eBkDkdKizfbwatqjIaNF4PR8dlCJ2iBx4O8iT3kwENkRF
+	 KdcmMQ/0m/ONpRxGZpWt6hmuKWKK9OGkuCmpsfJhwrslfCwzj6R/8yVO4jqEukeFD1JBe
+	 s0jlC4DJHBulnkVe8oAS4deZly8iDGXU24wxb2sNagRPSAuV5oAIF6L8lAJmfwGkn7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342451;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6wKt+gWVS/FwZMv5/yhYm5EIVzEyq5De4iNeCIA+TvY=;
-	b=vSpO4xU6vnzJhCYQzUYbz0m+CCyMKx2BLk5A9GBimC3W0ZAhMeKU0U9er6dZO43VooRS
-	 Y5vTwSVFUdG/TfxpiHgrjc6DPlVQaGgYj2nP0XvhjbgAxuGauXUo5bOeh8Nlu55PAEIDN
-	 DDlX3AaJKghoFkb/KZG0nAdLMsT+hx2Lsee5FMlaMwbUBamSM6RlZjALVhukbkllHaTq0
-	 yh8bR9VJSt6PptLohhhsA893c3fFAZjudjLZ9yV8zGXe/NgPnYwsstTs934f5Ctp0XoII
-	 4vdTfMJj42ky+RUotq4/cwGvGuBuIQjcrYf6xWcZZTi1Vq+p5gp07Y0GQ0hZ0dzvexw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342499;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=adDoBtInp0AosEDoTt96Ae3G7Xs4sMIjyIwAqDFYJNM=;
+	b=VtiM0bgxu9Ynh9k3/nEqicQmxvN5QqJkTlz5WP6xbGWCoD92ZUCg1VS6My/7crYg1nfz
+	 Eh+f3Sqgijmh4kGIPFoEJN1wciVJxf9Pt6E4sQcYsfM8/n1DUCrX9auRIs/EncsBSyKBO
+	 G5/8WwY1Nin1B46SRCGkv2ZzhiGbx/XiJylFvJUTzYAChATQfT8PNZuOUg7pE17DVUVe6
+	 GXQT2AGCD7pwALEnVUKI0DjvTWmIKm+qsXkNRrtEeRNFFLlZ5UsbkoHZOz41gHA3WYVTd
+	 4HEiPW32xjj6WtkMOuRfatwIiEeYGVTSOb2kkCHYPKtiJh6YdPuM+RHc2e8mLbNVJmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2tkUMBn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFS0leRY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56198606A322
-	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 00:00:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6793606A32C
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 00:01:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2tkUMBn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBFE41F000C2;
-	Fri,  4 Dec 2026 00:00:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFS0leRY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 653D41F00897
+	for <kvm@vger.kernel.org>; Fri,  4 Dec 2026 00:01:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796342451;
-	bh=6wKt+gWVS/FwZMv5/yhYm5EIVzEyq5De4iNeCIA+TvY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I2tkUMBnviqQOOBY/Xt6yPaS+1EbrkEseSagTkNuZNXE+fO/hm3tfk3n0kAqAMqEa
-	 KTJKh8uKNLC6dp33z83ERTFnjbVN3K/HDAEZUpm6eNsuoYfcrk+I80YSN6FPdUKsjF
-	 /HWiWuI8Xkvjvpu+dHejvn+qWLq/uInunBEBsQ+rYQ8t6JK+ulYZUs/eXps9KuiW6G
-	 EyxXjJP9EVXBzK04KacJbcZjFdx3io/XQDGnliUt8zB7qL67ur3V3RGUWf8HFK9jQ2
-	 L2wYMR+3Qq2YinLWaq+g+3FUXuR5Lub2/OP7fOSWaI9kwHdUIemjE9KN4DUUpI9V7k
-	 fQHp2Q0Ht7itA==
-Message-ID: <sashiko-outbox-248798@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/10] KVM: selftests: Add nested EPT supervisor
- shadow-stack test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?RGVubmlzIFJldcOfd2ln?= <dennis@reusswig.codes>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261204-nested-sss-v1-8-57de06f58b2b@reusswig.codes>
-References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes>
- <20261204-nested-sss-v1-8-57de06f58b2b@reusswig.codes>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 00:00:50 +0000
+	s=k20260515; t=1796342499;
+	bh=adDoBtInp0AosEDoTt96Ae3G7Xs4sMIjyIwAqDFYJNM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fFS0leRY1iQ1zkugVL3DwcWxfpCIWaJn9rNs5Bqj2QwwzfJdLFfrY2m/fewtbLCi/
+	 QLPthkM5VpfdVh7ujIuUWXYVJpjkMFNDUaz+jd2LEHkpBM2Uxuc5WrOJKSGWMkmsnY
+	 Z0WQhDY8CapNqj5b78dNENpUoX9Ur0zrBK3nQd5tkyjJxFP+5MGVep/waSSt0f3uWt
+	 euXIp4OFGR+ZY2AIpliSt8Q4a/pE6Y3YU6jvmM87R+u75GPHNbh9B50ES4ds++cgFU
+	 zDrTBNpcRgsFoId0k4HjpMdqKUvafPi3z1JCDTyuUozGg3U9qbA6aaTBPJUezxVCXG
+	 a+kMDqT8vV4ww==
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5118deebcfso71368666b.1
+        for <kvm@vger.kernel.org>; Thu, 03 Dec 2026 16:01:39 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEOKNKWnptkNSGIVR4GLO8ZrWneUZNLk/7ejK0n40O2zvrTKOncE2Pc51Duy+tw6Fls/eA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9e11+rBETG66mGIg/tkKU3IJxZx3OK4P0T05jDNajyNJ4q8UWV
+	EbzuQ38ZEvFw5FD26HyRGj5zqwO2BcqKnUVAOnzQQsSg59SicmUR4E/yEwKUuQXe7UYwJ9l0Yf1
+	lKJ2Gw78FNSqExEE8qdAaDDtqV5UJu0M=
+X-Received: by 2002:a17:907:3c82:b0:c52:4c56:bb56 with SMTP id
+ a640c23a62f3a-c5262242d39mr11843966b.29.1796342498326; Thu, 03 Dec 2026
+ 16:01:38 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,67 +58,60 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261013231728.883001-1-yosry@kernel.org>
+In-Reply-To: <20261013231728.883001-1-yosry@kernel.org>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Thu, 3 Dec 2026 16:01:27 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOnLJdXtCmMaft40W-RrO9ZrOQmpQEPVUoAjbEDhxAwvg@mail.gmail.com>
+X-Gm-Features: Aa3M54pQFycAsJppJe4M7YlfGtxVbpCim59GAaZSUZQsGOm1HWVs9rqPommFZvo
+Message-ID: <CAO9r8zOnLJdXtCmMaft40W-RrO9ZrOQmpQEPVUoAjbEDhxAwvg@mail.gmail.com>
+Subject: Re: [PATCH 0/4] KVM: x86/mmu: Don't sync cached roots created for a
+ different MMU context
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: selftests: report results via kselftest.h in main() and
-  run_test()
---
+On Tue, Oct 13, 2026 at 4:17=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wrot=
+e:
+>
+> When invalidating an address, KVM walks and syncs cached roots using the
+> current MMU context, but cached roots may have been created for a
+> different context after a nested transition.  With TDP disabled, this
+> lets a guest trigger a BUG_ON() and crash the host (see patch 3 for
+> details).
+>
+> Patch 1 downgrades the BUG_ON() to a WARN_ON_ONCE(), patch 2 is prep
+> work, patch 3 is the fix, and patch 4 drops a TODO that isn't worth
+> pursuing.
+>
+> Sashiko flagged the issue while reviewing the INVLPGA emulation patch in
+> my nested SVM TLB series [1].  The host crash is easy to reproduce with a=
+n
+> AI-generated repro (with TDP disabled), and no longer triggers with this
+> series.
+>
+> [1] https://lore.kernel.org/kvm/sashiko-outbox-163479@kernel.org/
+>
+> Yosry Ahmed (4):
+>   KVM: x86/mmu: WARN, don't BUG, when walking a cached root with a PAE
+>     MMU
+>   KVM: x86/mmu: Drop for_each_shadow_entry_using_root()
+>   KVM: x86/mmu: Don't sync cached roots created for a different MMU
+>     context
+>   KVM: nVMX: Drop the TODO to sync only the affected SPTEs for INVVPID
 
-commit da1c3dab9ca5b6b5323764b1720e87df6b6df5b9
-Author: Dennis Reu=C3=9Fwig <dennis@reusswig.codes>
+Do I need to send a new version for this?
 
-KVM: selftests: Add nested EPT supervisor shadow-stack test
-
-This commit adds a KVM x86 selftest that runs an L2 guest with supervisor
-shadow stacks enabled across different L1 EPT permissions and verifies that
-accesses succeed or trigger the expected EPT violations.
-
-> diff --git a/tools/testing/selftests/kvm/x86/vmx_nested_sss_test.c b/tool=
-s/testing/selftests/kvm/x86/vmx_nested_sss_test.c
-> new file mode 100644
-> index 0000000000000..a685fba0af7f7
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/x86/vmx_nested_sss_test.c
-> @@ -0,0 +1,213 @@
-
-[ ... ]
-
-> +static void run_test(const struct sss_test *t)
-> +{
-
-[ ... ]
-
-> +	pr_info("%s\n", t->name);
-
-[ ... ]
-
-> +int main(int argc, char *argv[])
-> +{
-> +	int i;
-> +
-> +	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_VMX));
-> +	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_SHSTK));
-> +	TEST_REQUIRE(kvm_cpu_has_ept());
-> +	TEST_REQUIRE(kvm_get_feature_msr(MSR_IA32_VMX_EPT_VPID_CAP) &
-> +		     VMX_EPT_VPID_CAP_SSS);
-> +
-> +	for (i =3D 0; i < ARRAY_SIZE(tests); i++)
-> +		run_test(&tests[i]);
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should this test report its subtest results through kselftest.h instead of
-pr_info() and a bare return 0 from main()?
-
-Calling ksft_print_header(), ksft_set_plan(ARRAY_SIZE(tests)),
-ksft_test_result_pass() for each subtest in run_test(), and ksft_finished()
-at the end of main() lets the kselftest runner track each subtest outcome
-individually, matching other multi-case x86 KVM selftests such as
-svm_nested_efer_test.c and apic_id_routing_test.c.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-nested-sss=
--v1-0-57de06f58b2b@reusswig.codes?part=3D8
+>
+>  arch/x86/kvm/mmu/mmu.c    | 76 ++++++++++++++++++++++++++++-----------
+>  arch/x86/kvm/vmx/nested.c |  2 --
+>  2 files changed, 55 insertions(+), 23 deletions(-)
+>
+>
+> base-commit: 6bd2905303c58679e303941b7d8ae8c074cd95ce
+> --
+> 2.56.0.385.gd3acb90ef8-goog
+>
