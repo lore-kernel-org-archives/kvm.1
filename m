@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.3
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796510113;
-	b=oB3oEkG7RuIbeA6XMDxfx9dvv6IgrVl1GhKaFCGozJ3EqZiCH7Xdbk6Jun/f7Sth7nKq
-	 pDmq0vmwub3rmiHT7sv5uCkq/JQmy15X2tZ9G3S5fTr3jugcb82/4r/MQDjaihXN6r3V6
-	 UVlerYFwSxW+G9WhXnApT4hbjsklWllTdCWNZMrwJxta5Xhw3cZz1HDfzpTyxZUyX3UkQ
-	 nB5gWdMjoeCkat4BGJB67BFTF4VY6RQNaFbpKWnjT2aVe9bzWW08vjKe8Hc/QC5z6GG/a
-	 F6sJfWTVSQeuPsqFCqsd0tJGCqFxyd6Pn/+XPXmW+jb3cbTezu0aiunXeFsJV6ZWtBg==
+	t=1796510123;
+	b=ltV2GnGAyq1Fo2ZpMuN9jiNpzRofv76w+E/CgCORqI17uWmItzDGMEiklTRi0xvOkmsm
+	 clhsthSY72dpVvKPwqT1/qZE1YclyXVKNb1eG2j7W55iMiKK6RNE+WbNqZceQeMH8nFGp
+	 rd6L4Q310iCvQH6mTOq4bGfGyQDgxeCzqSwWBaGhLK3ZLpPdSEe0/NbwtgY6vOG010IbH
+	 EkK/lWjowM7PMs5gs05ukTAlTeewetzNgSejIPl4ZTLY2vUiLLaF75p/r97h5rKle1xwu
+	 bUeq6/08lldiponTZDEguTKcTJGd3m0BPcpI/kvSsk6BuyZG5aKkHrVbGsSinRFqP7Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796510113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796510123;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
@@ -26,52 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=79AeaQ8WmVSoiTWl9LiVFFbF6yko5tjPOMRQ5OeEapw=;
-	b=1Z9qt13eylCpUiE3Dh3bPadcWI/rM3m/BqsB9pY/YG48S1M0w9mZMVeqb5+/610pvzBG
-	 +xeKfypR0PAyCBBxC28a5Y0vrT4rWptmSpN2wb0tXok8hwEMKI+jR73UZggNLzllkBVVx
-	 mAev1AWyw/onLt1SETavHJyWnzDE+dwCnQagwQrPAQ4lA/eJEyALs40CYZhrGQ5wbDzp9
-	 Y9toQauS7DhjHCgv4nHLVrSqXcGoZnyZFwedKFn2OXB/lPlU6JdCmdLeJd96avHcuT6/E
-	 Q3c5WjUG86Pae/b7gerCWxXTNL9RgMzwCvMYTjUKIu7XTHlkBHKRhwQ4Mf9LDM9KbHg==
+	bh=ydrMlikItDsOpDU4cpJmhHCsJHfRzy/yndb9zPT9do8=;
+	b=WquQ6lSAi0tFK/x0NfevAfbyGcLjWDuZkZFhme+J8bHxADZDRrt1jwckBqZtsYNMeKZ8
+	 +vvVo7n/IWtp6wHRc2Vv5k23ZdpEWNXDshNL4opek9iqqsmU1zMNpjk3BZ3XlXfjfFGuJ
+	 mrgnyqR5smfrxu+PVo87C9E/6M7q/6ZlMv1CPbWfqLTRslysSOkXvXBXLOfN1RuNjW2Ib
+	 jr2r6kY525Z+8gvdhLDYmoyRF511IPbPwErk/jdCD0WXO9Xnk/lZIiqA575NT+WvQecU8
+	 qT0Og/Drb2MjugUfBgOjO4MPIhRDBPn0ujDf1lPCg3UeUzAbS6t45eNkcFGeIGQQgMg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Rz8d68aR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.3
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010003.outbound.protection.outlook.com [52.101.193.3])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Oy72JJ4S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.53
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013053.outbound.protection.outlook.com [40.93.196.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F7B606A31F;
-	Sat,  5 Dec 2026 22:35:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92F7B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74889606A31F;
+	Sat,  5 Dec 2026 22:35:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74889606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Rz8d68aR
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Oy72JJ4S
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bm7U69H/GG2UrpdUEhfuFvcuPspdwsSGuZzSw39vpzJ9FQy09zmf87ow2BI+y3lucFFQ2+TDsLI8+j1QwjqRlNKvvYzTRVkD2+Hj/Imh1Qld6Xi+8NIIbeOSzJkPbzMB9hgEHi2GT0AIlXBuYrjdcbIPTyIvBRH8WM/i8U2ERbUaEiLFRaTcXzaXdnEGJkrbygdQlRbNLGYq1k5Hq3YyXkp5c8CzA1UC0ybbcidQOTRZFZTsr2DKYIuPmq3VVnBk6FWLfZw2DsLt7IDgYQEwA/xCNw1xRAx30rVg3QXw0cJ+4wUeGj/X7TuDx54hBI8IYUz6TAOTMWr2uxxfeapg2A==
+ b=DzzHj3o/VFt2Nj6KOzOcFGI8QRmDFPPmHmcTde8z5ona+SUjTjSIwarLixkuJQltSnGEinGn7wJyBp1M6+jUa55ySDln4gfICRak8kvNvmlBqQzvl6v/IJRbLoG/+mZV4ixIR5kx2FhClP22LEnMP2rSn6WGohZnF2bDI7R0XhtFYXE+Jb9dPUCzO3PuS1rPL+E2GNn4lJFdie2ThgIai/IoeXvnK/vo9t+d+Ziw4sQ2OaxL+slx4qk9A5KwbTXQ4X1lSS+yrHtljzPAKeGoZo9SEjU3y+i8/m2SG+c2utA6hFc/nUbtkascnCMDIUTS+P6CKokEe7xCmwDsSH3pUw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=79AeaQ8WmVSoiTWl9LiVFFbF6yko5tjPOMRQ5OeEapw=;
- b=G5LODBNmGmftGeGRBTGX0PkCrYkVY+oF1xrSoFypIxxn4ypY3wEYAVNOqbMQoAH5B+STKmIqkjqP8CPoOP1Iq745juEa2FZAaOolUxaQsqgv7c4lndAEbXnbDMZSv32WbeQMvmiVGeRaAjK8fUUTOoJ9qmVd7akPu+4/Kp4oVLWo5+Qx820WjgMdWHPynAGGRPH+Jtbt257WilCKYkkpA8p4r383iBjLjtZYnQFVnUvWv678hvNCGWJJl60319o5mKC9shFqByfBdZYQg60B4nyDqt2+6lODJ/N4LE6+HDcg6R1deRFwYNVmdz5q2bjRuyoqf1q0AnR0P6o7ZN1N3Q==
+ bh=ydrMlikItDsOpDU4cpJmhHCsJHfRzy/yndb9zPT9do8=;
+ b=fmqfv8QI8jem1IiK+je5M7raDk55gxaH9o7nJKMBT9a4UV+F6cJb1R8M0MqHhp1aAPe/A3GKdAN8WP9PmshPJQz1IqSCGMmJmCWEmUWOKRPGlYtgk2BVyngzk7EqQKqMOno9OCzwOPxNdyaJ4EvSg6yxIOk+yDtE2tacyNfEwV6TNOjisM96VObXB35NRHlzac8y3ohwKCfpmBTp76iIFu8QjPinrCqgkf+ZZVf4UOQl/qBg6BUyqkVOqoNf7hFUWfUbMaxSD0AzX0yHwcPLosv6NZ8LCn60Xblos2jlvAmPopvNEWkjlb39mbq120Kq598S1U87CXitWLIxjOUyKg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=79AeaQ8WmVSoiTWl9LiVFFbF6yko5tjPOMRQ5OeEapw=;
- b=Rz8d68aRGq2zFIsvoVC5uuh+V/YPGNjLCdjIaEr16mfh4dxgdwhok/lBGcx9qJ/Je4K4Axb+sIFg/VHNTkPA+mFHqD3u5OKWpbGRbfb1rQjvzjkmlNkS5E8ix+UvpauSCuK8Ly9yfbh85sfiE5RE/ujWK2d25LIN2Ko18rjO3bE=
-Received: from BYAPR01CA0051.prod.exchangelabs.com (2603:10b6:a03:94::15) by
- CY8PR12MB7097.namprd12.prod.outlook.com (2603:10b6:930:51::17) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.13; Sat, 5 Dec 2026 22:35:07 +0000
-Received: from SJ1PEPF000037AD.namprd03.prod.outlook.com
- (2603:10b6:a03:94:cafe::3a) by BYAPR01CA0051.outlook.office365.com
- (2603:10b6:a03:94::15) with Microsoft SMTP Server (version=TLS1_3,
+ bh=ydrMlikItDsOpDU4cpJmhHCsJHfRzy/yndb9zPT9do8=;
+ b=Oy72JJ4ShtSANIw+wQuy2eAQFVmzlvHvJNgSf2Yqujwv7JFGiElJ+x7gvA/o6KV8G0kR4UxyrdYdRJiFXnt7d9ekD/+/ZYpbGK8nArDvn76rZsDAvdrokUbhTN9Q3Dp9GtLZSTPA4oXcDyNvEDDEJxdjcXnXOLTlP8mPvmQK21w=
+Received: from BN0PR04CA0041.namprd04.prod.outlook.com (2603:10b6:408:e8::16)
+ by PH8PR12MB6865.namprd12.prod.outlook.com (2603:10b6:510:1c8::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Sat, 5 Dec
+ 2026 22:35:18 +0000
+Received: from LV8PEPF0000005B.namprd02.prod.outlook.com
+ (2603:10b6:408:e8:cafe::3) by BN0PR04CA0041.outlook.office365.com
+ (2603:10b6:408:e8::16) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Sat, 5
- Dec 2026 22:35:07 +0000
+ Dec 2026 22:35:18 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -79,13 +80,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ1PEPF000037AD.mail.protection.outlook.com (10.167.244.180) with Microsoft
+ LV8PEPF0000005B.mail.protection.outlook.com (10.167.245.136) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Sat, 5 Dec 2026 22:35:07 +0000
+ 15.21.709.6 via Frontend Transport; Sat, 5 Dec 2026 22:35:17 +0000
 Received: from speedway8455host.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sat, 5 Dec
- 2026 16:35:06 -0600
+ 2026 16:35:17 -0600
 From: "Pratik R. Sampat" <prsampat@amd.com>
 To: <x86@kernel.org>, <kvm@vger.kernel.org>, <linux-doc@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>
@@ -94,10 +95,12 @@ CC: <tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
 	<wei.liu@kernel.org>, <seanjc@google.com>, <pbonzini@redhat.com>,
 	<thomas.lendacky@amd.com>, <kim.phillips@amd.com>, <nikunj@amd.com>,
 	<michael.roth@amd.com>, <ashish.kalra@amd.com>, <prsampat@amd.com>
-Subject: [Patch v6 0/3] Host support for SMT and Enhanced SMT Protection
-Date: Sat, 5 Dec 2026 22:34:57 +0000
-Message-ID: <cover.1796503783.git.prsampat@amd.com>
+Subject: [Patch v6 1/3] KVM: SVM: Re-queue events that were never injected
+Date: Sat, 5 Dec 2026 22:34:58 +0000
+Message-ID: <d9dbf6391daef316ece8230ce836b8b1f1c6ec03.1796503783.git.prsampat@amd.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796503783.git.prsampat@amd.com>
+References: <cover.1796503783.git.prsampat@amd.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -113,189 +116,142 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037AD:EE_|CY8PR12MB7097:EE_
-X-MS-Office365-Filtering-Correlation-Id: 72abf8f4-42b5-47c8-42ad-08df53200376
+X-MS-TrafficTypeDiagnostic: LV8PEPF0000005B:EE_|PH8PR12MB6865:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0c980f1e-6fde-470f-6bbd-08df532009d5
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|7416014|376014|1800799024|11063799006|6133799003|18002099003|3023799007|13003099007|260925021911599003|260925022911599003|10067099003|260925021311599003|56012099006|261022075727099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003;
+	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|376014|1800799024|7416014|11063799006|6133799003|261009223027099003|18002099003|22082099003|56012099006|261102123227099003|261022105027099003|261021123027099003|261022075727099003|261021121427099003|261028144727099003|261026140227099003|261026121527099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	1x2/m8FI6WaUXaGT/zBEI7h+TZSXc0iqxZCNyRNM25G1tCo79BSMco3chZFPF6Y8QtygMyjrp5cLCx1gwTg2+qw90lkos+ZFhFPqHiWKvcXYG9nRX4fwN4NIGchuNKEqR4vPHs1f6ezsiTu5LO9ZfO7+svmOFjGRO8R5iw/fC79kBX824luoKqzhjz548OXZI8asA6um1uqzdNOqIxeIYeAvzeR0b+9Lpj18JVHHSH7JzMErRBouqxl91nG4+LstPzfE/ztl3W2xsJyR9cenRHn20SwqV5N1M4T8s42RkbuRGILxXfxqXNJmwxr3IgbwU7cPBfZawoZacBxCq+JQDVypYkjhL+2pDG6RI3EcBvBYCx6PtkrQUDQodefttDxNSTAgeV6/yKq8XyYKWYlfrD5dnnhg/FHXyUQWz9QMPyrnwXcYKnTNlkgDmjoxTBIZP5yl7WT9V1DLaK8Ql3VgX1p0OWX4WjR2dVY4ZX9RNUn4o1M1NNqpbHeu+87pOZSXo07W3PAQ6Kj/mIdtLcqlyuiOcU7qEAQIljneBC5po9qcHejiQgy+T+ila2rl3Yi/Vf3StCaG2R73LiPnYN1oauVazrTA1ke1nukgb/o6huDjea5kMyezVCDiKyofEjjMy8feBgAkm4UEV5zNn3xW8w==
+	qDyqmXhQ+RhLk7r0fsaBIXKkXHmqgH4mrcdXjSWFrqwipiwctfuJvGuI8O7iZbC0k+3BcpNnQs3sk5CIIG+nM0zkRncwHoJHfLAA9MZj03YSjEe/aJZuIxlCYdEVyyRjGxplbXRveiB24ixxcaTc4pLTbLcJ1P4GdgPu69iv8Wts/zSoEH+v6ri2t/VXy+PczxBSuEl7V1o1LjgWBHJt9RbhdVcj8mosW6/wmz8OWKipKjW/RD3iJZkgsfgCGwIQxOA+AdsNzalTiIRCauco00uKOt0fM+a+0HPnD9DMgopzjqNXnEOI35Gm6TmoTLzgkD+l8UigVk5dUd9UqPz8HabrYJ4oslAzvL9dJK2Lc0h/7n2a4oduqi2Ie3MVOGlBS3lO9YFqDWjGHlcRGuvqrhS8IJd8e491BkSvlVfjCgdSopv/wGBzXPEcYvQXmq2guZRnUWLMgXtam2j/4hhZQ1p58j57tc+Zx/Qb+KtATeO02eG+WJ7YBYt11KJIbEB2WKoSQMXElDr8tgS9RNk0GSbBm6hb49rkMTIkMZPJUT0dZPvFEcfw2fKzlcEnYFdDt+DbXHchsI58CJ2QbpqIT+Gh4XhlgL4CfqgjGAJTi+WXKzYG3GoWOIQFhKro1WXVzRdCKb61ti4NxnX27w2CrHTeHZ4d7+7k4D3g+9G3wI/jx5tCGhZT9Uhf+kgP/pUIaseI6Psmfi4MVJtOpF6COA==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(7416014)(376014)(1800799024)(11063799006)(6133799003)(18002099003)(3023799007)(13003099007)(260925021911599003)(260925022911599003)(10067099003)(260925021311599003)(56012099006)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(376014)(1800799024)(7416014)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261022105027099003)(261021123027099003)(261022075727099003)(261021121427099003)(261028144727099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	B4rnKVeTmUL74zV+5Es8UvsmNnjzME7RCWX5f073ZRQ31axUy8kQVuO0xR2nLs/K2+SwfgQWQ78CrzDgsEEg4/j6Y/ZhOrxNQO7aIcoE2PyD5SkEtqrXirzhk0UR78yOn6qqUtNWuHbCC7MtnvX5xSC3kacO9JjuLVLlNwXbv/pQ+JpFJ8wGdQ6zMGPACuAqPD23Mdxqi7k8blBpKzKjzMRuaUkRube+GYWo4dayMB7yNa2z/aTet5HEt0zVAnY7CHALHCzkVmbmYnNr51fNOhpqjnQe8blbVQnNMmRenIKcPh8xYMQwc9chIj2ZhZUn+N30LrvXSF8lsrGDm83DhxI3jS5KLGi2xMJRSCaqGuQrN67Ye7o8eDuqyIrqvzX3xYpXMXBKrOIrrP7q1LGoWGpObvmJ3iEa3s5j2DnzFWC5d6szUlzi/slejCpHLyF7
+	MifzgkyT+x3v0jvvbTSmv65e/IGo6h3+/5fsTUiUZwTTi4vN/aRKSYV1vN6N+Mc250Sole4rSOKCMqmCkwjzlblJFgQKWXrKrlA+zim93e9UuhnuTCaDIxRLODF/Bx0kQ2QB/ETswW4G3jCLECgGiO+y2Mlla0HGDUFXEa5R2VmtwLU3rSQIalkivq3oO4oxpMKrN7sAq0T7mh7V3prW/YziKl9GMlLoUgDfM9c7LqEu+JsIRlpDevEI5lqX9OF2dTcIR2SHtSZawSABqlEahqNU+b1PVpEDiAn5GreRnxM/cCPEsbg49fzhzah4dfcvCfGbfcOxGjA9xGGIOCucMi/tLobccwwZhLtPYTceg7O3g6eECQ+UqTkOM+4825FKVvdYOFAivUOJyq3rfZ4irqvqWQMEzoCqlQzBgGdd6OPmEbccFMMBRezd9JdNDuNo
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 22:35:07.0760
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 22:35:17.8513
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 72abf8f4-42b5-47c8-42ad-08df53200376
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0c980f1e-6fde-470f-6bbd-08df532009d5
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037AD.namprd03.prod.outlook.com
+	LV8PEPF0000005B.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7097
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6865
 
-SMT Protection (SMTP) and Enhanced SMT Protection (ESMTP) let an
-SEV-SNP VM control what may run on the SMT sibling of a thread that is
-executing one of its vCPUs.  This mitigates the side-channel risk of
-sharing core resources with untrusted host threads or with another
-guest.
+When injecting an event into the guest via the event_inj field, a
+non-zero event_inj value on #VMEXIT means that the hardware was not able
+to inject the event into the guest.  This used to only occur for the
+VMEXIT_INVALID intercept code, which was a fatal error and resulted in
+the guest being torn down.
 
-SMTP (Zen 4 and later) requires every sibling thread on the physical
-core to be idle in host mode while the vCPU is in guest mode, which
-gives up half of every core the VM runs on.
+SMT protection (SMTP) and Enhanced SMT Protection (ESMTP) invalidates
+that assumption.  When enabled, VMRUN doesn't enter guest mode
+immediately; it stalls at a synchronization point until every sibling
+thread is either idle or has executed VMRUN for a legal sibling vCPU.
+If a timeout / illegal sibling exit / interrupt arrives while VMRUN is
+stalled, VMRUN can now terminate with the corresponding #VMEXIT
+intercept code, without entering guest mode, and thus without injecting
+the event.
 
-ESMTP (Zen 5 and later) relaxes that: a sibling may also run a vCPU
-the guest has declared a legal sibling.  A legal sibling is another
-ESMTP vCPU of the same guest (matching ASID) with the same
-VCPU_SIBLING_MASK and the same VCPU_ID outside that mask.
+For example, on a 2-way SMT core running vCPU0 on thread 0 and vCPU1 on
+thread 1:
+  Thread 0 (vCPU0)                         Thread 1 (vCPU1)
+  ----------------                         ----------------
+  Interrupt A injected to the guest             in host
+  VMRUN                                           |
+    |                                             |
+    v                                             |
+  Stall waiting for sibling                       |
+    |                                             |
+    |  host INTR arrives on thread 0              |
+    |  while it waits                             |
+    |                                             |
+    v                                             |
+  #VMEXIT                                         v
+  Interrupt B injected to the guest              idle
+  VMRUN
 
-Unlike core scheduling, where co-residency is a host kernel policy
-expressed with cookies, both features are enforced by hardware.  For
-ESMTP the policy lives in the VMSA.  The host is not trusted to keep
-its own kernel, userspace, or interrupt-handling work off a sibling
-thread while a protected vCPU is in guest mode.
+In this case injecting interrupt B clobbers the last event. Interrupt A
+is never delivered and lost forever.
 
-Series
-----------
-Patch 1 is a prerequisite.  KVM has assumed that a #VMEXIT with
-EVENTINJ still valid only happens on VMEXIT_INVALID, after which the
-guest is torn down.  With SMTP and ESMTP, VMRUN can end with an
-ordinary exit code without entering guest mode, so the staged event
-was never delivered.  Detect that in svm_complete_interrupts() and
-requeue the event instead of dropping it.
+Therefore, in preparation for [E]SMTP support, accommodate for
+potentially lost interrupts by detecting an undelivered injected event
+and re-queuing it so as not to lose the event.
 
-Patch 2 adds SMTP: the CPUID feature bit, IDLE_WAKEUP_ICR, retrying
-VMRUN on VMEXIT_IDLE_REQUIRED, and advertising SVM_SEV_FEAT_SMTP
-through KVM_X86_SEV_VMSA_FEATURES so userspace can request it with
-KVM_SEV_INIT2.  IDLE_WAKEUP_ICR is programmed on each CPU when
-virtualization is enabled on it.
+svm_cancel_injection() already recovers a staged event this way and
+becomes redundant, so fold it in.
 
-Patch 3 adds ESMTP on top: the scattered CPUID bit, the VMCB timeout
-field, retrying the three new exits, populating VCPU_ID and
-VCPU_SIBLING_MASK in the launch VMSAs KVM builds, KVM fully sets
-VCPU_SIBLING_MASK, as the guest does for its APs, so every vCPU of the
-guest may be co-resident with any other.
+Reviewed-by: Tom Lendacky <thomas.lendacky@amd.com>
+Signed-off-by: Pratik R. Sampat <prsampat@amd.com>
+---
+v5..v6:
+* Massage commit message to include SMT protection case
+---
+ arch/x86/kvm/svm/svm.c | 33 +++++++++++++++++++++++++++++----
+ 1 file changed, 29 insertions(+), 4 deletions(-)
 
-Merging
--------
-Following the discussion on v4, guest and host support are now split
-into separate series to untangle x86 and KVM. Since the guest series
-from v5 is now pushed to tip, this series adds the KVM host side.
-
-  8509996df261 ("x86/sev: Add Enhanced SMT Protection fields to the VMSA")
-  0d4aa2a4f846 ("x86/sev: Add guest support for Enhanced SMT Protection")
-
-SMTP needs no guest changes.
-
-Testing
--------
-It is tested with the v5 guest patches and patched OVMF [1] and
-QEMU [2] builds. Launch an SEV-SNP guest with ESMTP enabled on the
-sev-snp-guest object:
-
-For SMTP:
-  -object sev-snp-guest,id=sev0,cbitpos=51,reduced-phys-bits=1,smtp=on
-
-Or,
-
-For ESMTP:
-  -object sev-snp-guest,id=sev0,cbitpos=51,reduced-phys-bits=1,esmtp=on
-
-SMTP and ESMTP are mutually exclusive.
-
-The guest reports the feature in dmesg among the SNP feature names:
-
-  # dmesg | grep -i SEV
-  ... SEV-SNP ... SMTProt ...
-Or,
-  ... SEV-SNP ... ESMTProt ...
-
-To check the sibling behaviour on an SMT=2 host:
-
-* Identify a sibling pair X and Y on the host:
-    cat /sys/devices/system/cpu/cpuX/topology/thread_siblings_list
-* Pin two of the guest's vCPUs to X and Y.
-* Load both vCPUs in the guest, e.g. stress-ng --cpu 2.
-  * With SMTP: host CPUs should show 50% guest utilization each, since
-    the two vCPUs cannot run together at once and one sibling thread
-    must idle when the other runs.
-  * With ESMTP: Both host CPUs should show 100% guest utilization, since
-    the two vCPUs are legal siblings.
-* Start a host task on one of the pair, e.g. taskset -c X stress-ng
-  --cpu 1.  CPU X's time should now be split between host and guest.
-  * With SMTP: guest utilization on CPU Y should remain relatively
-    unchanged since it already must remain idle regardless of what runs
-    on CPU X.
-  * With ESMTP: guest utilization on CPU Y should drop, since the vCPU
-    on Y cannot enter guest mode while the host task runs on X.
-
-Based on tip/master.
-
-v6:
-* Host support only.  Guest support was split out in v5 and is in tip.
-* New patch 2: host support for regular SMT Protection. SMTP is less
-  flexible than ESMTP, since it keeps the sibling idle instead of
-  allowing a legal sibling vCPU, but ESMTP needs Zen 5 or later while
-  SMTP is available from Zen 4.
-* Move IDLE_WAKEUP_ICR programming which is used by both SMTP and ESMTP
-  to the former patch. Since functionally the patch remains the,
-  retaining reviewed-by's.
-* Patch 1: update the commit message and comment to cover SMTP as well
-  as ESMTP.
-* Patch 3: reject KVM_SEV_INIT2 requests that set both SMTP and ESMTP,
-  now that KVM can advertise both.
-
-v5: https://lore.kernel.org/kvm/cover.1794935627.git.prsampat@amd.com/
-* Split guest and host support into separate series, per Sean and
-  Boris [4]. This series carries guest support only.
-* New patch 1: move the VCPU_ID/VCPU_SIBLING_MASK VMSA definitions out
-  of the KVM host patch so that the guest side builds on its own.
-  Retaining Tom's reviewed-by since it is functionally unchanged.
-* Drop the sibling-mask comments from patches 2 and 3 - Boris
-* Rebase onto tip/master.
-
-v4: https://lore.kernel.org/all/cover.1794244450.git.prsampat@amd.com/
-* Fix conflict of reserved bits introduced by PML support in
-  vmcb_control_area
-
-v3: https://lore.kernel.org/kvm/cover.1792184487.git.prsampat@amd.com
-* Collected Reviewed-by tags - Tom
-* Use sev_status to determine SNP support for guest as well - Tom
-* Not syncing the tools/ copy of msr-index.h, since several bits apart
-  from ESMTP differ and the perf tooling maintainers usually sync it.
-  Happy to add a sync patch if needed.
-
-v2: https://lore.kernel.org/kvm/cover.1791302373.git.prsampat@amd.com/
-* Populate the ESMTP VMSA fields for Hyper-V AP bring-up - Sashiko
-* Add ESMTP to SNP_FEATURES_IMPL and SNP_FEATURES_IMPL_REQ - local
-  Sashiko instance
-
-v1: https://lore.kernel.org/kvm/cover.1789399214.git.prsampat@amd.com
-
-[1]: https://github.com/tianocore/edk2/pull/13128
-[2]: https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg01488.html
-[3]: https://lore.kernel.org/all/avc-5lkQhoR6US9o@google.com/
-
-Pratik R. Sampat (3):
-  KVM: SVM: Re-queue events that were never injected
-  KVM: SVM: Add host support for SMT Protection
-  KVM: SVM: Add host support for Enhanced SMT Protection
-
- .../admin-guide/kernel-parameters.txt         | 19 ++++++
- arch/x86/include/asm/cpufeatures.h            |  2 +
- arch/x86/include/asm/msr-index.h              |  1 +
- arch/x86/include/asm/svm.h                    |  5 +-
- arch/x86/include/uapi/asm/svm.h               | 11 +++-
- arch/x86/kernel/cpu/scattered.c               |  1 +
- arch/x86/kvm/svm/sev.c                        | 58 ++++++++++++++++++-
- arch/x86/kvm/svm/svm.c                        | 42 ++++++++++++--
- arch/x86/kvm/svm/svm.h                        |  2 +
- 9 files changed, 134 insertions(+), 7 deletions(-)
-
+diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+index 47987f5ce095..8dbbc6beb74a 100644
+--- a/arch/x86/kvm/svm/svm.c
++++ b/arch/x86/kvm/svm/svm.c
+@@ -4482,6 +4482,7 @@ static void svm_complete_interrupts(struct kvm_vcpu *vcpu)
+ 	struct vcpu_svm *svm = to_svm(vcpu);
+ 	u8 vector;
+ 	int type;
++	struct vmcb_control_area *control = &svm->vmcb->control;
+ 	u32 exitintinfo = svm->vmcb->control.exit_int_info;
+ 	bool nmi_l1_to_l2 = svm->nmi_l1_to_l2;
+ 	bool soft_int_injected = svm->soft_int_injected;
+@@ -4489,6 +4490,27 @@ static void svm_complete_interrupts(struct kvm_vcpu *vcpu)
+ 	svm->nmi_l1_to_l2 = false;
+ 	svm->soft_int_injected = false;
+ 
++	/*
++	 * Hardware clears EVENTINJ field when it injects an event.
++	 * A non-empty EVENTINJ on #VMEXIT means the vCPU never entered guest
++	 * mode, and thus that the event was never delivered.  Migrate the event
++	 * to EXITINTINFO so that it's requeued instead of being dropped.
++	 *
++	 * An undelivered event doesn't imply a fatal VMEXIT_INVALID. With
++	 * SMT Protection and Enhanced SMT Protection, VMRUN may exit with an
++	 * ordinary #VMEXIT without having injected that event into the guest.
++	 *
++	 * Clobbering EXITINTINFO is safe precisely because the vCPU never
++	 * entered guest mode.
++	 */
++	if (control->event_inj) {
++		control->exit_int_info = control->event_inj;
++		control->exit_int_info_err = control->event_inj_err;
++		control->event_inj = 0;
++
++		exitintinfo = control->exit_int_info;
++	}
++
+ 	/*
+ 	 * If we've made progress since setting awaiting_iret_completion, we've
+ 	 * executed an IRET and can allow NMI injection.
+@@ -4552,11 +4574,14 @@ static void svm_complete_interrupts(struct kvm_vcpu *vcpu)
+ static void svm_cancel_injection(struct kvm_vcpu *vcpu)
+ {
+ 	struct vcpu_svm *svm = to_svm(vcpu);
+-	struct vmcb_control_area *control = &svm->vmcb->control;
+ 
+-	control->exit_int_info = control->event_inj;
+-	control->exit_int_info_err = control->event_inj_err;
+-	control->event_inj = 0;
++	/*
++	 * EXITINTINFO is stale as it holds the event from the previous #VMEXIT
++	 * (or from the last time the current VMCB was run).  Invalidate it so
++	 * that svm_complete_interrupts() requeues if and only if KVM staged an
++	 * event in EVENTINJ.
++	 */
++	svm->vmcb->control.exit_int_info = 0;
+ 	svm_complete_interrupts(vcpu);
+ }
+ 
 -- 
 2.43.0
 
