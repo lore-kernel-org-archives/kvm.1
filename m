@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796442095;
-	b=Waj2AZ8qBfM9dA9WQlxOki2E6ADISUiYUZTvPiZC/qulfLqP/UUjcWOkvYVJSzRdGDHh
-	 nEaNkygcETihnZpOfgdzHTDiYsqABCxBJdxZMxHzeUF9Gd84Xe+b5FaYYGyK7E01jEQpS
-	 Ahv0xTvDbsJLEgVSajUYGRuKrZOCvyd5sbXi0JckQz/6V7hdXl8GllN52t05TL6BYxPfQ
-	 /p6OPYc2mkO/s0VBl6B48f5ooUtp3fA0IpZWk7wolFfjl6z8cj63N0saj3MLmLkrNv9oQ
-	 UWWdzh/HRQRuxZA/6jQXgQEI1u9eZxtOnRqS80nC4AOvuvf4urfRNqJdHqSDBPAqyrA==
+	t=1796444178;
+	b=NF+q7iIxVJo4nSzqLR53Ygh6vTzJ7L+/v5JZ0zallnD85sN3A3MTtu09uPPLtB/tErHN
+	 Zzgm7Vkk73BqrRbccihFgAbOxivOurQqADkeXnaQ/LNkgrmddsxD8Ter3YBJPb/UnyMse
+	 IlONUW0YEKZcSIn0lBAO0vCcsH9VGGA8ZaFzK7NO0T5qbqVqh0D0rba4TapvjLjtu2Vl7
+	 Pb2hG3ZwxKXY7TshTC8roo1JDK/FKIxHNwN5QE9xIuS4DmKhwWkWn5ARiU2wI006UUuYP
+	 LBMzeaIWVMUK/VBEZ1/RcrhkcZ5jh0A9KmtyN+I9uloU2M395hyr73u+Fuw/YH2owMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796442095;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=iBp95Wrn/HvnhvME6Ef8uxBpTbwqDQJrhacO34XSGAM=;
-	b=XwFIck8vUy503gKeV1qgnBCD4dj+ZHZfo7JtxOCB6RQTj/YylJU0+1l1t1RpdyT7zIGv
-	 6UdCsmyVWv/1fgCYJTXRMWQhpmOeHRG1yhKhFKvKMWHIhhI55ZGQWCTJ9mitIR9xJSKPr
-	 MFjMNmnTdgvstN2Q8PDPyTD3wyBObxceCENOFWv5qrut6TUBuyJs5OtBjjhrYkXUz7/6J
-	 aQL2cX6THdzWcSptF6P9sqk5UMyPE25H34NPvhMd31NOoWEMxaxZ70ko5hiMw/iZxwfzB
-	 ccxUR0lvRTuZB5aI8zqZpRGhRbNG9zBhdjMKrBPjCLkVN+YLJ1vGLMGk8j6vjqaOO4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796444178;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=OyzWvy4k8XLm81UqqRprCPv0bZ+XCYJYG5/mgUA4al4=;
+	b=luVP1B8vhRHKZ+oXmo793cpR6SjTeb2S1/0xR6l+5TUbAhNMClLCoNqc0QZ1ZPhxbDqz
+	 KgERX4QrJ93Uum9//oSv3iyAI879ZsfrFEF9j+x5LY7Y7njw3xGxt80Y3Z6Q9v86+UzDT
+	 CZ3ehqq7n3kySXyjQ18rkhXpcb7YpQ1x7UTW1a/g49TXvRj/GCz2n9jxE1up2lAgsAPHJ
+	 k6l+J2eQao4gdAF3yZOVqF7oj+sJAA+wlkvb4HTfQCol7ZZi6ULPifmdFX5Kt95JiZMEg
+	 Lel8fJTzgx32wijgWSe8bfN2S0pelhK1BejN+eqv9DLJLSLdcuQR5gYP5NOSbN9taNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YLcUvmZI;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mfw0omiy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E733606A322
-	for <kvm@vger.kernel.org>; Sat,  5 Dec 2026 03:41:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E733606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D9B606A330
+	for <kvm@vger.kernel.org>; Sat,  5 Dec 2026 04:16:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YLcUvmZI
-Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f066a193bbso12061775ad.0
-        for <kvm@vger.kernel.org>; Fri, 04 Dec 2026 19:41:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796442094; x=1797046894; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iBp95Wrn/HvnhvME6Ef8uxBpTbwqDQJrhacO34XSGAM=;
-        b=YLcUvmZIo9Pm4qOP6OxbqsEvI8dlciUQH3amQex45uh6VLTbm2VDUA8yYSM5Bb26Co
-         +jM0KrIIi7zIzAFgefbzgt2L5AAh7kO25bkpT0XduXNmS0LUEobf4aUVo9RTW2zwH4sA
-         PK4wbE7DnqgkvmXtJhZtvR04Xr1ZRglpYPi1ORDqWdH2zIJpvKviM8isen0scgdFTs/X
-         wLICP/1oYe90QDyurKR/sRTMJgsEju8uwzcNe/W4POrNd8YjlJlYev9K6PV+zZtpsPZu
-         D5N+uSG86uaP+xrDV0SSEqp2WHUC8bpWQE8RzCRu2MnSH8p9z1MeVwQvuA0+SSEiyAXd
-         Iz6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796442094; x=1797046894;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iBp95Wrn/HvnhvME6Ef8uxBpTbwqDQJrhacO34XSGAM=;
-        b=2logOdsPgxzKfGDriSahgSSX4M59222U3q7M8kWc7drhntLRVwE7cPzvDtvOQvXMkj
-         hbC7dh4Ten7ONhzUnJc6k2i+zPL23SVtf8VaeCJLl4IjxicplJpKFT3fyW/ucOmi9y+I
-         4VWWRWyVGLXgvePx7bjPzX10gZWU1hQ73zizmBJ0dI6g37/SunFlu61eXut4wAZhSH7H
-         FyTbhT8vaYgdRHFnw059CjuRCnxcnVeY9g9+cn++wqpVH503uj+blwYnkJLjGl4DT1cw
-         GSNNHTMepa50Q2o4Lq31ZUf9TP0Zg83SQrwgXc+F7lfzl2ckr+telTcnK43XAobYS4kG
-         RwrA==
-X-Gm-Message-State: APuU4Z99McRQOJGjG6LOpDkdVRA8U9U09rX3Lt+G6i1VOMD6nWKUJcv5
-	pLJgdIFdlKo0oRrD8mWXbzjbe5HwHpdhf1GuFku4SRMT4elUU0ueFI/kzgftzwZrXIHSy2vN
-X-Gm-Gg: AZFdTZeuq1u+7ETCSAeFIIBS2YwcKE+Gp6ZDd4khuJhxEAai9gGYcYzmj3IQcU5r3hD
-	cyG8Re9WucxbUwj7UF43E1izDI+80cqccfeoBRurirnzuSTQvEcPNzce5CT4Za7rQzKqgXzV3LM
-	BvXSaE6SbnxG8VmJoxUN85gKXoM9e0ahXzjQBKfBFQDqfaAq2FdwlktHHFLngdA8fTkSHvoWs07
-	Z9WrZMiWZBCBrcobeTjlMsw8+CrNRd6X4+M3R3wVJWgWCkUR9lpZZsIJp0TmzfnRxTXo95pj/Ui
-	zXHwychtNHf4L6CX2M31OE7E7F7lhsu0qfSDcv1JjdevRXsWihDTP2YUQ44mQhoaIUvMYGMfUXw
-	Hz/Go262iVs6DTDHKmrWy83zcINm2itN/dHcWePTFPuxSKqd5i/bbCJuD3glojAsQvIBdlCDZI5
-	lrb7AALibEPlt71PNaknAANkzralisFsV+SwzjKob1E4AgEaimUdQAXQ2WdLGIA3CjyKxh/guwL
-	TeHnUA+dzIVihwfzexPc1p3JSDipiu0QD+EpPdKc9V3WOtovOO44kLXLJvPGpqg2YLJJroaoLsH
-	LmT4pq2ecr8HKf/dW8JkRmPsJu0QfEdkpsGGRva2r6PXPMTsHV4=
-X-Received: by 2002:a17:903:4b4b:b0:2ef:f37c:723 with SMTP id d9443c01a7336-2f1ba135b65mr34302165ad.9.1796442094365;
-        Fri, 04 Dec 2026 19:41:34 -0800 (PST)
-Received: from eurus-Lenovo-Legion-Y70002021 ([36.112.3.114])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793f035sm21791135ad.45.2026.12.04.19.41.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 19:41:34 -0800 (PST)
-From: Wang Jiayue <akaieurus@gmail.com>
-To: seanjc@google.com,
-	pbonzini@redhat.com
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mfw0omiy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DAF1F00936;
+	Sat,  5 Dec 2026 04:16:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796444177;
+	bh=OyzWvy4k8XLm81UqqRprCPv0bZ+XCYJYG5/mgUA4al4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Mfw0omiyHOddlhzoIq2Jdkt4czA0C/3Dod6rGk+O69Te/qDhAZxyWvRQxSbWfIOLo
+	 I98Z+8CZeELg3dkEEIzA84RG/i+k6ZpKrlTQA7/R5HTvfJ2sx1ylD6XcGglHB692Ys
+	 bMpFUujxSeAr4Uq3w8Bh9iTkqJFzcs1OlhQnJcrF8EwMOYwOFfnjGDZ4ZmwgUFvgWT
+	 GerutBsGwOiiPhZpxe9rBIlK4U9EeQlGMFhS+L6DW/juAVfJo27/ka4PdOuoL/2G6K
+	 YdsCV3G+XSiyWGBF8RBee4TUen8s1YQ8xluNK4w3BHodqHz8/hyn0mjVXiEEFvyCmx
+	 pKXHXCy86Ashw==
+Message-ID: <sashiko-outbox-251062@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] KVM: x86/mmu: Check GPA bounds for 4-level TDP roots
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Wang Jiayue" <akaieurus@gmail.com>
 Cc: kvm@vger.kernel.org
-Subject: [PATCH] KVM: x86/mmu: Check GPA bounds for 4-level TDP roots
-Date: Sat,  5 Dec 2026 11:41:25 +0800
-Message-ID: <20261205034125.682290-1-akaieurus@gmail.com>
-X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205034125.682290-1-akaieurus@gmail.com>
+References: <20261205034125.682290-1-akaieurus@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 04:16:17 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -91,77 +58,98 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Check the GPA before walking a 4-level TDP root, including when
-looking up an MMIO SPTE. Memslot lookup uses the full GFN, while the
-SPTE walk uses only the address bits covered by the root. An
-out-of-range fault can therefore resolve to an unrelated SPTE.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] KVM: x86/mmu: skip of private/protected checks in
+  kvm_mmu_do_page_fault()
+- [Low] kvm: x86/mmu: commit message omits trigger context and link to
+  Fixes commit
+--
 
-Reject out-of-range prefaults with -EOPNOTSUPP. For guest faults,
-emulate only shared accesses without a memslot. Return -EFAULT with
-KVM_EXIT_MEMORY_FAULT for other out-of-range guest faults.
+commit ee3d26fb92d3c5226d597ac7d5e6d4211015ddc4
+Author: Wang Jiayue <akaieurus@gmail.com>
 
-Fixes: 10c30de01921 ("kvm: mmu: Use fast PF path for access tracking of huge pages when possible")
-Signed-off-by: Wang Jiayue <akaieurus@gmail.com>
----
- arch/x86/kvm/mmu/mmu.c | 26 +++++++++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+> KVM: x86/mmu: Check GPA bounds for 4-level TDP roots
+>
+> Check the GPA before walking a 4-level TDP root, including when
+> looking up an MMIO SPTE. Memslot lookup uses the full GFN, while the
+> SPTE walk uses only the address bits covered by the root. An
+> out-of-range fault can therefore resolve to an unrelated SPTE.
+>
+> Reject out-of-range prefaults with -EOPNOTSUPP. For guest faults,
+> emulate only shared accesses without a memslot. Return -EFAULT with
+> KVM_EXIT_MEMORY_FAULT for other out-of-range guest faults.
+>
+> Fixes: 10c30de01921 ("kvm: mmu: Use fast PF path for access tracking of h=
+uge pages when possible")
+> Signed-off-by: Wang Jiayue <akaieurus@gmail.com>
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 2571dae03bdd..9fe2dde17951 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -5049,6 +5049,13 @@ static int kvm_tdp_page_fault(struct kvm_vcpu *vcpu, struct kvm_page_fault *faul
- 	return direct_page_fault(vcpu, fault);
- }
- 
-+static bool kvm_tdp_gpa_exceeds_root(struct kvm_mmu *mmu, gpa_t gpa)
-+{
-+	return (gpa >> SPTE_LEVEL_SHIFT(PT64_ROOT_4LEVEL + 1)) &&
-+	       mmu->root_role.level == PT64_ROOT_4LEVEL &&
-+	       mmu->page_fault == kvm_tdp_page_fault;
-+}
-+
- static int kvm_mmu_do_page_fault(struct kvm_vcpu *vcpu, gpa_t cr2_or_gpa,
- 				 u64 err, bool prefetch, int *emulation_type,
- 				 u8 *level)
-@@ -5083,6 +5090,21 @@ static int kvm_mmu_do_page_fault(struct kvm_vcpu *vcpu, gpa_t cr2_or_gpa,
- 		 */
- 		fault.gfn = gpa_to_gfn(fault.addr) & ~kvm_gfn_direct_bits(vcpu->kvm);
- 		fault.slot = kvm_vcpu_gfn_to_memslot(vcpu, fault.gfn);
-+
-+		/*
-+		 * Don't walk the root for an out-of-range GPA.  SPTE indexing
-+		 * drops the upper bits, but memslot lookup doesn't, so the
-+		 * walk would operate on SPTEs for a different GFN.
-+		 */
-+		if (unlikely(kvm_tdp_gpa_exceeds_root(vcpu->arch.mmu, fault.addr))) {
-+			if (fault.prefetch)
-+				return -EOPNOTSUPP;
-+			if (!fault.slot && !fault.is_private)
-+				return RET_PF_EMULATE;
-+
-+			kvm_mmu_prepare_memory_fault_exit(vcpu, &fault);
-+			return -EFAULT;
-+		}
- 	}
- 
- 	/*
-@@ -6689,7 +6711,9 @@ int noinline kvm_mmu_page_fault(struct kvm_vcpu *vcpu, gpa_t cr2_or_gpa, u64 err
- 		if (KVM_BUG_ON(error_code & PFERR_PRIVATE_ACCESS, vcpu->kvm))
- 			return -EIO;
- 
--		r = handle_mmio_page_fault(vcpu, cr2_or_gpa, direct);
-+		/* Don't let the MMIO lookup walk an aliased SPTE. */
-+		if (!kvm_tdp_gpa_exceeds_root(vcpu->arch.mmu, cr2_or_gpa))
-+			r = handle_mmio_page_fault(vcpu, cr2_or_gpa, direct);
- 		if (r == RET_PF_EMULATE)
- 			goto emulate;
- 	}
+[Severity: Low]
+Does the commit message explain how this relates to 10c30de01921 ("kvm: mmu:
+Use fast PF path for access tracking of huge pages when possible"), or how =
+an
+out-of-range GPA reaches a 4-level TDP root?
 
-base-commit: 4c9f462c7094c480144c98a942af7e935fa87a6a
--- 
-2.53.0
+10c30de01921 only added kvm_slot_dirty_track_enabled(fault->slot) in
+fast_page_fault(), turning an aliased noslot write fault on a huge SPTE into
+a NULL pointer dereference, which isn't mentioned here.
 
+The underlying 4-level TDP aliasing in kvm_mmu_do_page_fault() and
+handle_mmio_page_fault() also predates 10c30de01921, going back to
+d468d94b7baf ("KVM: x86: Dynamically calculate TDP level from max level and
+MAXPHYADDR") or fb72d1674d86 ("KVM: MMU: add TDP support to the KVM MMU").
+
+Explaining how out-of-range faults reach a 4-level TDP root (e.g. a host wi=
+th
+>48-bit MAXPHYADDR using 4-level TDP, or KVM_PRE_FAULT_MEMORY) and clarifyi=
+ng
+the Fixes tag would help review and backport triage.
+
+> diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+> index 2571dae03bdd3..9fe2dde179513 100644
+> --- a/arch/x86/kvm/mmu/mmu.c
+> +++ b/arch/x86/kvm/mmu/mmu.c
+
+[ ... ]
+
+> @@ -5083,6 +5090,21 @@ static int kvm_mmu_do_page_fault(struct kvm_vcpu *=
+vcpu, gpa_t cr2_or_gpa,
+>  		 */
+>  		fault.gfn =3D gpa_to_gfn(fault.addr) & ~kvm_gfn_direct_bits(vcpu->kvm);
+>  		fault.slot =3D kvm_vcpu_gfn_to_memslot(vcpu, fault.gfn);
+> +
+> +		/*
+> +		 * Don't walk the root for an out-of-range GPA.  SPTE indexing
+> +		 * drops the upper bits, but memslot lookup doesn't, so the
+> +		 * walk would operate on SPTEs for a different GFN.
+> +		 */
+> +		if (unlikely(kvm_tdp_gpa_exceeds_root(vcpu->arch.mmu, fault.addr))) {
+> +			if (fault.prefetch)
+> +				return -EOPNOTSUPP;
+> +			if (!fault.slot && !fault.is_private)
+> +				return RET_PF_EMULATE;
+> +
+> +			kvm_mmu_prepare_memory_fault_exit(vcpu, &fault);
+> +			return -EFAULT;
+> +		}
+>  	}
+
+[Severity: Medium]
+Can returning RET_PF_EMULATE here livelock confidential guests and bypass
+kvm_is_private_gfn() checks?
+
+For SEV-ES/SEV-SNP and TDX guests, x86_emulate_instruction() calls
+svm_check_emulate_instruction() or vt_check_emulate_instruction(), which
+return X86EMUL_RETRY_INSTR.  With no MMIO SPTE installed, the vCPU re-enters
+at the same RIP in an infinite VM-exit loop instead of exiting to userspace.
+
+This also skips the fault->is_private !=3D kvm_is_private_gfn() check in
+kvm_mmu_faultin_pfn().  A shared fault on an unmapped out-of-range GFN mark=
+ed
+private via KVM_SET_MEMORY_ATTRIBUTES (or a PFERR_RSVD_MASK fault in
+KVM_X86_SW_PROTECTED_VM) emulates MMIO instead of KVM_EXIT_MEMORY_FAULT.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205034125.6822=
+90-1-akaieurus@gmail.com?part=3D1
