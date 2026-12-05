@@ -1,116 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.0
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796428272;
-	b=uWDpsMhxapa8Fg8ZVRKOSrYUDDowrkQJ/Lstk90r9EKitCCZ2DAVnVlxrRai/lwq5z17
-	 OpGhVv9jaM+wc9Vx9zTC6Ia1TzlddZkURm7/jy08eE+8p2qKLe3mUnfsG7AfwqAGPyRcp
-	 x6gtYYLHcY4pEPg4WqzyhiuHaPU6awrIs5Ef7xgEjRBC+OQY6kx/2UovDbt7U4Sx16HM2
-	 aV2cbvIuehpOHO9gkUfZxMagwHTc1V4ceLFCoESUmmgIS0LCGG7r8LpuYCf7dOcvjMj+7
-	 nUFSGEeZ1nlE21bIWrbJCzBgIFE32GzTIdctyZpWXZRbqaNZjNNUoXjWcemkJonsuhQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428272;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Xs7s2KTraqcngk+A9FHGyYxA7gKdN9nIWSo4oip80JU=;
-	b=Y35o/jnvlND89+W8i3uE3ruLf+b9D7iClBpUenlNMDYGuJ3rX1e3KRL0tx4Gc0usKbFD
-	 +PJ9vxkGn8uyqKcK6Rog1AQbgs2twy1kzAu6S4z+leEtqcBprL+LaLwJScZDOi497fmzW
-	 WIeBni3Z2chnhzezi2Gwjvf1Vvp6OVGOU59Egc/2NZjO3anmUpGBCOsS6kUPRMqrF8WqT
-	 o0Q/B0YEinBwMihiuWlRp8tDUlM8l2ygBNIPgx6Rw1BWIfyyzJHxGRol4Qia+XZfljlmV
-	 HEdwslD+X349u9ekTAFzKHuVarKj22OQMFrsdXR0ZOO0x0J2Hpx8Qvwzn0Zhc3BLk+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=H8heymrT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.0
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011000.outbound.protection.outlook.com [52.101.52.0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796429021;
+	b=rgT5QBCTpvBYejDg6y617QR4Bo2zBHrDdPZpv5B0Iw6+l5ORPeq30I1YvC5JfM08ylHD
+	 tef+QcgI9P+fKsKEGV1YPhM2R1NYTHZJXm0fmmrrWlR57fTad/O89pey8k0iJYj4MA7wv
+	 JlapLlVer7ghb2d1Lpz222503cG1WllNGMjZUNqMTCKQKVsRZcCtKZ5T8CqCl4XPRnwE2
+	 OaCWFUcTqnqcQfQ/Nm4uk51DrckNZ+upPVU85BJPhQnoWk+y29ntk23h9WG5ivS8+igup
+	 Y0QiB1pxD1V39WOkP02eThZazsG2D7PD439KFiZnjnlwF0lgLJVB8hTx89ZPvC+g9ww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796429021;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=IRKs5pmGyqeiZwMAHUnhYrUvclnRdP3yxiAyU9RG7BE=;
+	b=kLo9XB57w5kUiBI2Z6MsxS3mqeL6IAq/sfYi25qzQuoMdbcS4gyIZPXpplQUvi2QkX6x
+	 M0jhXDG92TP4AuGRrAxoW9bYw8xBNT2a7PkavPilzmK1dctSDcMh7XeWJP0+1jaKOpxQS
+	 RixSLl7SPxFkOG2Ga313BV9k31XxvnIuXtlTTjMxFhK/li2NCgMtd+gsVNpmpDcJPhgRJ
+	 26jRoDPtDiQUB9QFzsxV/RKSFRRDBgiIaUTF0SESrzs8Ai9W2EZcj+wSJXuZ3fudePVHl
+	 fwDFtUX/HRxflqMpkwqO4Wl15NTfXd7RTKmPwumCDZ9igU+BOohnOvv9FAkOf0kGHYQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AQPl1Vae;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1121B606A322;
-	Fri,  4 Dec 2026 23:51:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1121B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A62606A32C
+	for <kvm@vger.kernel.org>; Sat,  5 Dec 2026 00:03:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35A62606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=H8heymrT
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wt98kvmGRtZ04ePb/36gyguFcDgsxy5RXj14xRkEbk18XNhAMY18v3ZMEEh8ocB2G0YMbQi6Vfb+jr4oHFKCqMV6VjOELgIa5KqKttriCNaRs411qssVRiN0WKBa5n4UHGDB5HBZuuKk3OmLeNyAU/I5CtsRsgsONYeEO8x9rVzjiuzIg4WnhvzHTwi+CGNkHKPFIruV29uVlxXfc8dyQS7sJdUpv7XF0C1ZDD+93JXXLf0d92vWayM10vKkjjAKrMdeyExMTPFqAZPImrU8ULRwUcm1JXD8nBLRxuEgV/0y/ozpPcr38TKUr3kXnX6+VruA/BwyzlFU5UjAbf2hxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Xs7s2KTraqcngk+A9FHGyYxA7gKdN9nIWSo4oip80JU=;
- b=ot6hn+pDtfjlUHSmhq31Ght0qOnSOVKESRSTE4KP+nLnLCijlX5B4dMfahecIkAYKsAf8D49SmLPQSvCr51NfhcMra2XWqhxoCMemB2h1NiA87/f7BWh2BsQnyRYWN1E6pc0A4gbqMSXAtt4OlUdFOcM5mEY4TwXkxYFAILzPz3PghpoN686BJMrm2XNzoQ4wqBUgCDpACiDen2RfKxsglCn6I2xxrtPGcCzAIwIc2HT95bgaf9hrKNH0TuzskfncHJYzpssJHOhi//kDzacQ7WWXZRE1bAUv0z1LLAa+KXM6lAfhzSzWYiP8dtPU5ESN1MvwMmrquCOKdMHzXX4Pw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Xs7s2KTraqcngk+A9FHGyYxA7gKdN9nIWSo4oip80JU=;
- b=H8heymrTnfruFJaBhbunGRa75MHwtBsnhbn1Mo8AEDZGvL7Q2n1mjheToUauN28ldSbQaaTW5VCd+rM/A8hUg1EPzKbdfiBcuVCYZ8v91duMWAW66wiB7Bf88MYWoEjJV0boz34stzh/h1r2QdtVMUcI2lZF3NTfzajkOWU812+i/wSrciNbke2iQMx/ICxrVlS1xs8OQAI8Ks5ZI4DHvMiYWZ1wPX4VbmNeopsA4KA1tiwZUAQ1KpWIgZemhXxZXhIT/MGbcW/FnSfD37xbBtCezBtZw434KEcJebvttO+LNkXEDSig59gecPa0OQDLqm+8sKgROwudJtS7b5TCrw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by CY5PR12MB6550.namprd12.prod.outlook.com
- (2603:10b6:930:42::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
- 2026 23:51:07 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.010; Fri, 4 Dec 2026
- 23:51:07 +0000
-Date: Fri, 4 Dec 2026 19:51:05 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
-Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"Hunter, Adrian" <adrian.hunter@intel.com>,
-	"Reshetova, Elena" <elena.reshetova@intel.com>,
-	"kas@kernel.org" <kas@kernel.org>,
-	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
-	"seanjc@google.com" <seanjc@google.com>,
-	"pbonzini@redhat.com" <pbonzini@redhat.com>,
-	"mingo@redhat.com" <mingo@redhat.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"nik.borisov@suse.com" <nik.borisov@suse.com>,
-	"hpa@zytor.com" <hpa@zytor.com>,
-	"tglx@kernel.org" <tglx@kernel.org>,
-	"Fang, Peter" <peter.fang@intel.com>,
-	"Gao, Chao" <chao.gao@intel.com>,
-	"tony.lindgren@linux.intel.com" <tony.lindgren@linux.intel.com>,
-	"Mehta, Sohil" <sohil.mehta@intel.com>,
-	"bp@alien8.de" <bp@alien8.de>,
-	"Maloor, Kishen" <kishen.maloor@intel.com>,
-	"yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
-	"x86@kernel.org" <x86@kernel.org>
-Subject: Re: [PATCH v3 0/8] Enable DICE-based TDX quoting
-Message-ID: <20261204235105.GI1691862@nvidia.com>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204184007.GF1691862@nvidia.com>
- <e289c7d89ddd45a267e83bf2212c22aadf98a9d7.camel@intel.com>
- <20261204185006.GH1691862@nvidia.com>
- <ea6e38329928876e0c2d7a78991a8d4f69431ad8.camel@intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ea6e38329928876e0c2d7a78991a8d4f69431ad8.camel@intel.com>
-X-ClientProxiedBy: SJ0PR05CA0116.namprd05.prod.outlook.com
- (2603:10b6:a03:334::31) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AQPl1Vae
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f048bc09d7so20105ad.0
+        for <kvm@vger.kernel.org>; Fri, 04 Dec 2026 16:03:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796429019; x=1797033819; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IRKs5pmGyqeiZwMAHUnhYrUvclnRdP3yxiAyU9RG7BE=;
+        b=AQPl1Vaem1emaPip1QlAAfAbH2SbmDjTHfjABw//w24yIte1MIsX6jHNKToObNsdFl
+         0zgl6zIhyNYE4L+OKv0yv1Qss+pKxz6k62vlzUewZ3ry85rql2j89qlRGxhjJP9Fjhwv
+         qX5jPY0tmN0oq9SBfe9/oBnaBiFq2GgIzIdS4V5QE8rl1ZYSDvztLJvDv/ul5gdKIxzD
+         B658UqHpH6zBlhaqKXEmPrSAn8ei8txuoUZzzNIeU3PQWL/gKM/fY/rJf5CDwRMcymiK
+         l+cxDqcuClw8N3RLthdKiukkXxzwhfeIXa+yvxNPnuIkx9XnFfx/+k1WNiswKJ0Ni1TN
+         egzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796429019; x=1797033819;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IRKs5pmGyqeiZwMAHUnhYrUvclnRdP3yxiAyU9RG7BE=;
+        b=pBw9OBlGatkTPHxCuXpxx7+jMANWvYxEqchN+WRThjDpmy6qAbQ1hZJI46SolV7nMZ
+         7KXFwBm2ZLXge6hG8ykhCYqtIItNvF+XqrgaIDuLBa5IpDhj3AtcCA81BMw8y6hr0Jtj
+         7cP1a1EQuTMOEhoknDzlWmBRk6N0jKchhmXJp4t8TvyPc+P/F7zOdAfYg2vTSCRw9U7p
+         U4LksZkxjwC/Sn+Rc6eVpPyl2ttuAwlS1IahcX6+MtYENqiGmQp0ub/Zjt8DERwGFof7
+         +UszFFhnwjVwASP1yi3AQmHF1r/mrWXxGlDwbQFszP1GQJYxesE4OUpY9TpdGW8YNrY1
+         iTJQ==
+X-Forwarded-Encrypted: i=1; AL+hErHkodW3uUGIyBtJAhpyGLx3SKbM35VbyS8rworxKCxFuER22JzrzAEYx/qWGBOHj/paGj4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/B6xbmSbFGkjZhkMlOg3UlGSUMF5VMZ1uBBD8m+Us1Rv/C4BO
+	44RD9OPjqltM0Q+b3tBa4P3tKHRydQOv3k0C8Zrjz6Ggr+2agpccfidNdNC5sJPf/g==
+X-Gm-Gg: AZFdTZepPQ6iwRMxpuY4wSQ6O9fwWhSOjzML0yHTMJYJv2dc8NMis8ZNOeOGm1Bz7ck
+	12gKCWxhne/a00vVqMJZA00G3WfGbYK7Lh/SjM9A1eTs4ukkDCsy5XMFU/wGbXZMXEyFHEMJsqP
+	BIeghh4AjOXt3T0Z7BvD25Vl0b852Z4NZNtO+h7hJGC8vnq5omuCEFIthRGBnkrdTofWVSkjugn
+	5B6tmIHCocea3I75F+HwrYsO6tBQDHtFRIiy7FsVnPC7KnqwZ8r2612hOFdV9xuFH45EyeBKFKn
+	PX0B5WX2NliKZdGLNBd8eYeJHHWNM3Pt0a2DLEi3p7LkFFtiNNux2ae5E9o3uxvg/IxrTFgAPqg
+	E7gGeO6waVjxCl51fUWf4EFudvsxqQ13X7M5xu34B9hxyxiE1wYpfhx3I0jA+pxz3sSGkjSQQZg
+	LwKysd1SzSTPdUNV9I92w70RTh7GXdCMmVurC0BiQJHLBKO1+Tx0y/uCz/yu2FlgVk1T+jJnpQ7
+	uhodbhhcMLeT7RX+jvKNNs4lM2VSHyljucJv3tbyTfhawQeoKME1BralnhVBfEtcC9UK4oTSKGB
+	1BkIc3xE+Eg+xNf4rkmNB+wb1MB9Gg/GyhJoZlI92pnzIUepy07CGoq7lqG4yprlPJgD9RBXoKP
+	KdkGWFtqeMMUZPFHzEAUw
+X-Received: by 2002:a17:903:320b:b0:2ef:ff51:d7de with SMTP id d9443c01a7336-2f1eca57922mr842135ad.10.1796429018649;
+        Fri, 04 Dec 2026 16:03:38 -0800 (PST)
+Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm6356203a91.0.2026.12.04.16.03.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 16:03:36 -0800 (PST)
+Date: Sat, 5 Dec 2026 00:03:32 +0000
+From: Samiullah Khawaja <skhawaja@google.com>
+To: Baolu Lu <baolu.lu@linux.intel.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, David Woodhouse <dwmw2@infradead.org>, 
+	Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>, 
+	Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, David Matlack <dmatlack@google.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Pranjal Shrivastava <praan@google.com>, 
+	Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
+	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
+Subject: Re: [PATCH v8 11/18] iommu/vt-d: Restore IOMMU state and reclaimed
+ domain ids
+Message-ID: <axM-d7f6i0WhQgk_@google.com>
+References: <20261123044949.3610702-1-skhawaja@google.com>
+ <20261123044949.3610702-12-skhawaja@google.com>
+ <8f1bb7da-9cca-422c-b046-b053c92ec9c5@linux.intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -120,90 +107,430 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CY5PR12MB6550:EE_
-X-MS-Office365-Filtering-Correlation-Id: f5a0ce37-362e-4f63-1380-08df52617747
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|11063799006|4143699003|261009223027099003|18002099003|22082099003|261021121427099003|261021123027099003|10067099003|261028144727099003|261102123227099003|261026121527099003|261022075727099003|261026140227099003|56012099006|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	iyXstEqzMctL3SEto2dZ+9Qs4nVKLpev+uMKQiJuMXoCaY2nr4GDaFu/5oe0/87TW+AwGWce/Y1HKPdvMS3EP2lUSewSRDTSCsHPJf24XdSVqTeoHmLZmwA1BnjlrLCZ/4NMkKaGCLvdCZUJ4mYhBPVrOmq+zMwxET25GGzn0tc6VNQrnVg05xP5aHTTnzhvr/DNVO0dTGPSu+WvsVS1GlP70Oxb8Nix9vfg8IyTwJOkdkAFPPxe/o30X/CnoOGGFDWPRgtQDZjAGoEWKgFGRqmeW2FZn026AyJd24BqmY7NuTKkJCv9vbhQAJa1NPGSjZBj+VmB5/vRmh8fv5KqloJfghbcPmSB/THixExnXoSlrYvYN21nCv53lmtJGX0dCMq1V0XSkPe0oyy3MvcYUMv3aLkYuJ/9VVuWWwHC1DstEFQQIX3u6cBhZaNJEOmAWfs9BA3qYm9HRZj/3MqBj6hd3fmjaCmJjPPtIbxPwNYUrnUhkZPSVw5huZbQ2XjKCXGz25o0W/JMNTl5LWviPV6P3iFlB8QagJk5Qxem9B+KBXMKTDNiNTdMqNq2sd5c9DnbwrUu26LeRH/gPNGqxTU+/kSAd+8iTpaYGAtMxa7MPIqZa6eJOHOX1vDdhqPZjMzJZQON5rChXwOTtan5Mj9lLyKp1OLxiS34VsNgdUE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(261021121427099003)(261021123027099003)(10067099003)(261028144727099003)(261102123227099003)(261026121527099003)(261022075727099003)(261026140227099003)(56012099006)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Vf4p7+W/LRPpPzk7bbAdXde/oyVxL84aOc2Us3EDUq4iAQk+fK3N4vCqHpfd?=
- =?us-ascii?Q?uZpceopJVduW/jaIENRFCY+JaADTKRkp8rzhI7womKn/asTU+NlfBGz9RAe5?=
- =?us-ascii?Q?zADUcibHvMmdR7q5LxExkbM8oxA0DvvwKM/V6g+KEDT1yh8X0IxClv0f0BfV?=
- =?us-ascii?Q?yO6ALpGntdqzFX0A1RfCtKIQHEydPVNlw55J/83taokwb8mZDc1vGDgEuE/f?=
- =?us-ascii?Q?YblHORO6NWQFy9VdIC6XmDtsJmCdZ6WLpzOpvoX2nHKTNO2/reZypX5tBqN8?=
- =?us-ascii?Q?1Te/M/Sw4E1Ewt2uJ52PK8T0SQNTAMsn/01qqiFmOQ0VTHno23wvUoXAdG3k?=
- =?us-ascii?Q?brVo7Vk4IolanxNXYRBVK45+uAhc92kVte9gJfGPN7tbivR7Ult3e9X7YisL?=
- =?us-ascii?Q?3z95swqUY6HbOXKZNIF8QCMFUqMhKuEnfBTJRP1W86SA1B0rvIPYZYbr1gEp?=
- =?us-ascii?Q?+mv4NSsohpxIaknAS+W/OFWFNjZVPSgCvEP57fRTxEBhf9OX+T3Kekk07tO2?=
- =?us-ascii?Q?1l69Glt3eRbVA0REzpi3V7+ygkz0JZuzOpqeWphSYJx5dxA3BOCz3O9tflV6?=
- =?us-ascii?Q?lFDEcnmK/GETpQRMJ08xnKzbk2FMu3BhUnz5iPzhoHo3gM0S22zjvWgoDOs8?=
- =?us-ascii?Q?ktMfo0AsX/tpWE0EhgVGgey+6FP/bomO7ngGr1MRSSH6EwClm7KJY8mvBz6n?=
- =?us-ascii?Q?3CkcrsMd2AIVC/IOvcjFUbHY/Z4BNx5Jk/i7QXLBmllfYcHUYTyZ53xtkBAa?=
- =?us-ascii?Q?sZCurrteBs1SkjdbVSiyjd3CZhwWFPIbJTKiKNzRhljT3GPxy9w6ANsk22ay?=
- =?us-ascii?Q?S16TYao/pZL5cXHd5ek3tqu1sqS3FXZoOVOByGLF5XXdSwQ96HBZn6VOAUtv?=
- =?us-ascii?Q?cqO3z2NH0A5ZFzZUHWsc4Ibfd6kbpb4TUAzLlnwBRZETjFJiL3GkGz4jX9Xy?=
- =?us-ascii?Q?On4DyFJJ9fMXO6onOfXZaorpPM3aDTPzDiLzIoTRx+vcuAvax8uLJSGUZquY?=
- =?us-ascii?Q?j9zNDdadGPLA4OycZhB4WWU9CnEEgNGR0k9t6Ugm2SpOEm986o94r437Pg9W?=
- =?us-ascii?Q?+6xZcdJNBK8EbgTZKQOQfm6cqMt//vV8Uy3OQxlmqiJ4MmwyXY+iVvOnG9/b?=
- =?us-ascii?Q?wxoWWPHL+Zf6HRV6At3PH3W369H0WoeVrKpuBlrQFM683Gh54z7JN12iDdDC?=
- =?us-ascii?Q?WvCjRRROPdgpxd1Xohloh1hSoOAnAecb3+yp+yuoNprLgB2OrT1vhOJB6Ac2?=
- =?us-ascii?Q?JFt4NFLGC9yb4WyY+/yp3mpbSGm+cLmSctMKvAecxIHRfRYC+QL4YG6/e3+t?=
- =?us-ascii?Q?pzDhnJrPtWZpDkRPkvEwY9YQcRoPaZnUGLulUdw/p28KFCVS8gHQVwdPicRe?=
- =?us-ascii?Q?TEu90INC9LvAht+qVtaZSFgG/Xp/LOFFUIQ26U3J2b8OMjz51bYOoWl3IlSK?=
- =?us-ascii?Q?PnRAUN5vxxrrss1u/u5G8gVRe+X8RkhguorVCyPgw/2MoIW5VI1i8fBgxZES?=
- =?us-ascii?Q?PxgL0Bg2U3/+pqKhRmgOpUiixbDhhKEU7eiHIdnR7URsrTbPSSzwuQ6RdPtx?=
- =?us-ascii?Q?uCPzmTgGK12csFa35h4izPZv4pz5N7/S5UBF9RJeGcsyS34boAn89T8yfr/R?=
- =?us-ascii?Q?3qkH2KYv5WWynOFJcuREEY6unv/hVUp1DJT9KBTmgv8/BNXg3sjMBHQtMKPJ?=
- =?us-ascii?Q?TeL47xlfavTEP8j7brCNr4zdWg5GZi1IpS6fGI28Ww5oRxq/?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f5a0ce37-362e-4f63-1380-08df52617747
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 23:51:07.7477
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: TO4KYhW8/gVOv5Rqiy+Az5vw3mHG7bYDsqlxMG5ubG1swuu0ExtopH/ye2nUB2X/
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6550
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <8f1bb7da-9cca-422c-b046-b053c92ec9c5@linux.intel.com>
 
-> > Well this entire 8 part series, a related VMM series to N VMMs, and a
-> > VMM/host API to carry it.
-> > 
-> > Vs.. None of that, like everyone else.
-> > 
-> > Naively the guest can call into TDX module just fine, so it is worth
-> > explaining why all this is needed, at least a little bit.
-> 
-> There is a lot of history on this already, as Peter linked. Here was an earlier
-> writeup on that direction that might be a good jumping off point:
-> https://lore.kernel.org/kvm/24a751d16ba0dc37aa7774df5739f39734cf9aca.camel@intel.com/
+On Fri, Dec 04, 2026 at 02:55:01PM +0800, Baolu Lu wrote:
+>On 11/23/26 12:49, Samiullah Khawaja wrote:
+>>During boot fetch the preserved state of IOMMU unit and if found then
+>>restore the state.
+>>
+>>- Reuse the root_table that was preserved in the previous kernel.
+>>- Reclaim the domain ids of the preserved domains for each preserved
+>>   devices so these are not acquired by another domain.
+>
+>The commit message is out of date. This change also forces the iommu on
+>when preserved state exists, rejects hot-plug of a restored unit and
+>panics on any restore failure. Please add these changes and the reasons
+>for them.
+>
+>Nit: "reclaimed domain ids" in the subject should be "reclaim domain
+>IDs", and "for each preserved devices" should be "for each preserved
+>device".
 
-Ugh yikes, so lots of messy things in TDX design :\
+Will update.
+>
+>>
+>>Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
+>>---
+>>  drivers/iommu/intel/iommu.c      |  86 ++++++++++++++++---
+>>  drivers/iommu/intel/iommu.h      |  14 ++++
+>>  drivers/iommu/intel/liveupdate.c | 139 +++++++++++++++++++++++++++++++
+>>  3 files changed, 226 insertions(+), 13 deletions(-)
+>>
+>>diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+>>index 6c86c155d12b..691bfe34e575 100644
+>>--- a/drivers/iommu/intel/iommu.c
+>>+++ b/drivers/iommu/intel/iommu.c
+>>@@ -987,6 +987,8 @@ static void iommu_disable_translation(struct intel_iommu *iommu)
+>>  static void release_dmar_iommu(struct intel_iommu *iommu)
+>>  {
+>>+	intel_iommu_handle_drhd_restore_failure(iommu);
+>
+>The name is misleading. This function doesn't handle anything, it just
+>panics if the iommu has retored state. Perhaps rename it something like
+>intel_iommu_assert_not_restored()?
 
-> SNP obviously has a much different model on the platform. I guess you are
-> thinking about ARM? TBH I don't know how their attestation works. If it is
-> different it would be useful to know why.
+Yes, this is much better. Will update.
+>
+>>+
+>>  	/*
+>>  	 * All iommu domains must have been detached from the devices,
+>>  	 * hence there should be no domain IDs in use.
+>>@@ -1452,7 +1454,7 @@ static void intel_iommu_init_qi(struct intel_iommu *iommu)
+>>   * Returns 0 when the ID is reserved, was already reserved, or cannot be
+>>   * re-assigned, and a negative errno for a genuine allocation failure.
+>>   */
+>>-static int reserve_domain_id(struct intel_iommu *iommu, int did)
+>>+int reserve_domain_id(struct intel_iommu *iommu, int did)
+>>  {
+>>  	int ret;
+>>@@ -1743,12 +1745,16 @@ static int copy_translation_tables(struct intel_iommu *iommu)
+>>  static int __init init_dmars(void)
+>>  {
+>>+	struct iommu_hw_ser *iommu_ser;
+>>  	struct dmar_drhd_unit *drhd;
+>>  	struct intel_iommu *iommu;
+>>  	int ret;
+>>  	for_each_iommu(iommu, drhd) {
+>>+		iommu_ser = iommu_get_restored_state(iommu->reg_phys,
+>>+						     IOMMU_SER_TYPE_INTEL);
+>
+>iommu_get_restored_state() is called for the same iommu in five places
+>in iommu.c. How aobut look it up once here and cache it in struct
+>intel_iommu, and use the cached value in all the other places?
 
-RMM in general allows the guest to be interrupted at any time, and
-when the guest calls for any operation via a RSI that operation runs
-in a vCPU context and it too can be interrupted. So the RMM has the
-ability to suspend itself and return to kvm to process the interrupt
-in the middle of its signature operation without causing any issues.
+Hmm.. yes I think that can be done. But we only want to keep that set
+during early boot during iommu init. We can actually use the "iommu_ser"
+in struct iommu_device for this and unset it for the iommus when the
+init is done.
+>
+>>  		if (drhd->ignored) {
+>>+			intel_iommu_handle_drhd_restore_failure(iommu);
+>>  			iommu_disable_translation(iommu);
+>>  			continue;
+>>  		}
+>>@@ -1766,7 +1772,9 @@ static int __init init_dmars(void)
+>>  		}
+>>  		intel_iommu_init_qi(iommu);
+>>-		init_translation_status(iommu);
+>>+
+>>+		if (!iommu_ser)
+>>+			init_translation_status(iommu);
+>>  		if (translation_pre_enabled(iommu) && !is_kdump_kernel()) {
+>>  			iommu_disable_translation(iommu);
+>>@@ -1775,14 +1783,18 @@ static int __init init_dmars(void)
+>>  				iommu->name);
+>>  		}
+>>-		/*
+>>-		 * TBD:
+>>-		 * we could share the same root & context tables
+>>-		 * among all IOMMU's. Need to Split it later.
+>>-		 */
+>>-		ret = iommu_alloc_root_entry(iommu);
+>>-		if (ret)
+>>-			goto free_iommu;
+>>+		if (iommu_ser) {
+>>+			intel_iommu_liveupdate_restore_root_table(iommu, iommu_ser);
+>
+>The check that the hardware still matches the preserved state (TES,
+>RTADDR, SMT) runs here. How about run the sanity checks first, right
+>after above lookup, so that on a mismatch we panic before changing
+>anything.
 
-So never get the mess the above thread is exploring, there is no need
-for dedicated context slots, it just rides on the existing vCPU
-context.
+Sounds good. I can wrap the lookup, the sanity check and the iommu_ser
+caching into one function intel_iommu_liveupdate_restore() that is
+implemented in liveupdate.c. This can call iommu_get_restored_state()
+internally.
+>
+>>+		} else {
+>>+			/*
+>>+			 * TBD:
+>>+			 * we could share the same root & context tables
+>>+			 * among all IOMMU's. Need to Split it later.
+>>+			 */
+>>+			ret = iommu_alloc_root_entry(iommu);
+>>+			if (ret)
+>>+				goto free_iommu;
+>>+		}
+>>  		if (translation_pre_enabled(iommu)) {
+>>  			pr_info("Translation already enabled - trying to copy translation structures\n");
+>>@@ -1818,7 +1830,11 @@ static int __init init_dmars(void)
+>>  	 */
+>>  	for_each_active_iommu(iommu, drhd) {
+>>  		iommu_flush_write_buffer(iommu);
+>>-		iommu_set_root_entry(iommu);
+>>+
+>>+		iommu_ser = iommu_get_restored_state(iommu->reg_phys,
+>>+						     IOMMU_SER_TYPE_INTEL);
+>>+		if (!iommu_ser)
+>>+			iommu_set_root_entry(iommu);
+>>  	}
+>>  	check_tylersburg_isoch();
+>>@@ -2247,6 +2263,15 @@ static int intel_iommu_add(struct dmar_drhd_unit *dmaru)
+>>  	struct intel_iommu *iommu = dmaru->iommu;
+>>  	int ret;
+>>+	/*
+>>+	 * Hot-add of an IOMMU with preserved state is not supported. A
+>>+	 * preserved IOMMU is restored during boot, so it should never get
+>>+	 * here.
+>>+	 */
+>>+	if (WARN_ON(iommu_get_restored_state(iommu->reg_phys,
+>>+					     IOMMU_SER_TYPE_INTEL)))
+>>+		return -EBUSY;
+>>+
+>>  	/*
+>>  	 * Disable translation if already enabled prior to OS handover.
+>>  	 */
+>>@@ -2689,6 +2714,33 @@ static __init void tboot_force_iommu(void)
+>>  	no_iommu = 0;
+>>  }
+>>+/*
+>>+ * Devices preserved across a live update keep doing DMA through the preserved
+>>+ * translation tables, so the IOMMUs can't be turned off. Force them on if the
+>>+ * previous kernel preserved any IOMMU state.
+>>+ */
+>>+static void __init liveupdate_force_iommu(void)
+>>+{
+>>+	struct dmar_drhd_unit *drhd;
+>>+
+>>+	if (dmar_policy_on())
+>>+		return;
+>>+
+>>+	for_each_drhd_unit(drhd) {
+>>+		if (!iommu_get_restored_state(drhd->reg_base_addr,
+>>+					      IOMMU_SER_TYPE_INTEL))
+>>+			continue;
+>>+
+>>+		pr_warn("Forcing Intel-IOMMU to enabled for live update\n");
+>>+
+>>+		/* No concurrent access to dmar_policy at this point. */
+>>+		dmar_policy = DMAR_FORCE_ON;
+>
+>This skips the precedence rules in dmar_can_force_on(). In particular,
+>it overrides DMAR_FW_OFF, which no force_on may override. Please add a
+>DMAR_FORCEON_LIVEUPDATE level to dmar_can_force_on(), document where it
+>sits in the precedence, and panic if it can't be honored.
 
-I wonder how the nonce is securely transfered from the guest to the
-TDX module? I suppose it must get loaded into per-vm private memory
-and then read out when the host works on the signing...
+See below.
+>
+>>+		no_iommu = 0;
+>>+		pci_request_acs();
+>
+>pci_request_acs() here comes too late for devices that have already been
+>enumerated.
 
-Jason
+Hmm.. the ACS configuration of the preserved devices should also be
+preserved and pci_enable_acs() is called during driver probe so most
+devices will get it.
+
+But this is still inconsistent and it can miss the non-preserved
+devices/bridges that are probed before this point.
+
+Doing the force on properly needs the check in dmar_required(), so
+pci_request_acs() is called early like it is done for tboot and platform
+opt-in. That would require changing the point at which the KHO/LUO data
+is available during boot. Basically this:
+
+https://lore.kernel.org/all/20261005064018.1558-3-Ankit.Soni@amd.com/
+
+I think we can panic here if preserved state is found and the IOMMU is
+not enabled, instead of doing force_on, and add separate patches later
+to add force on logic once the KHO/LUO stuff is moved early. This way
+the pci_request_acs() will be done at the right time also.
+
+Note that doing a check here and doing a panic() is not too late as the
+ACS configuration of the preserved devices (including their parent
+bridges) is also preserved and the IOMMU state is also intact at this
+point.
+>
+>>+		return;
+>>+	}
+>>+}
+>>+
+>>  int __init intel_iommu_init(void)
+>>  {
+>>  	int ret = -ENODEV;
+>>@@ -2716,6 +2768,8 @@ int __init intel_iommu_init(void)
+>>  		goto out_free_dmar;
+>>  	}
+>>+	liveupdate_force_iommu();
+>>+
+>>  	up_write(&dmar_global_lock);
+>>  	/*
+>>@@ -2797,7 +2851,8 @@ int __init intel_iommu_init(void)
+>>  		 * to avoid unnecessary lock order splat.
+>>  		 */
+>>  		up_read(&dmar_global_lock);
+>>-		iommu_device_register(&iommu->iommu, &intel_iommu_ops, NULL);
+>>+		if (iommu_device_register(&iommu->iommu, &intel_iommu_ops, NULL))
+>>+			intel_iommu_handle_drhd_restore_failure(iommu);
+>>  		down_read(&dmar_global_lock);
+>>  		iommu_pmu_register(iommu);
+>>@@ -2808,7 +2863,12 @@ int __init intel_iommu_init(void)
+>>  	/* Finally, we enable the DMA remapping hardware. */
+>>  	for_each_iommu(iommu, drhd) {
+>>-		if (!drhd->ignored && !translation_pre_enabled(iommu))
+>>+		/*
+>>+		 * The translation of a restored IOMMU was never disabled, so
+>>+		 * don't touch its GCMD register.
+>>+		 */
+>>+		if (!drhd->ignored && !translation_pre_enabled(iommu) &&
+>>+		    !iommu_get_restored_state(iommu->reg_phys, IOMMU_SER_TYPE_INTEL))
+>>  			iommu_enable_translation(iommu);
+>>  		iommu_disable_protect_mem_regions(iommu);
+>
+>[...]
+>
+>>diff --git a/drivers/iommu/intel/liveupdate.c b/drivers/iommu/intel/liveupdate.c
+>>index c0c121bc3ea5..d43947879e78 100644
+>>--- a/drivers/iommu/intel/liveupdate.c
+>>+++ b/drivers/iommu/intel/liveupdate.c
+>>@@ -304,6 +304,145 @@ static int preserve_iommu_context_tables(struct device_domain_info *info)
+>>  	return 0;
+>>  }
+>>+static int restore_context_table(struct intel_iommu *iommu,
+>>+				 struct iommu_hw_ser *ser,
+>>+				 u8 bus, u8 devfn, u64 root_val)
+>>+{
+>>+	bool present = root_val & 1;
+>>+
+>>+	/*
+>>+	 * The root entries of unpreserved context tables are cleared during
+>>+	 * shutdown, so the preserved bitmap must match the present bits.
+>>+	 */
+>>+	if (is_context_table_preserved(iommu, ser, bus, devfn) != present)
+>>+		return -EINVAL;
+>>+
+>>+	if (present)
+>>+		iommu_restore_pages(root_val & VTD_PAGE_MASK);
+>>+
+>>+	return 0;
+>>+}
+>>+
+>>+static int restore_iommu_context(struct intel_iommu *iommu,
+>>+				 struct iommu_hw_ser *ser)
+>>+{
+>>+	struct root_entry *root;
+>>+	int ret;
+>>+	int i;
+>>+
+>>+	for (i = 0; i < ROOT_ENTRY_NR; i++) {
+>>+		root = &iommu->root_entry[i];
+>>+
+>>+		ret = restore_context_table(iommu, ser, i, 0, root->lo);
+>>+		if (ret)
+>>+			return ret;
+>>+
+>>+		if (!sm_supported(iommu))
+>>+			continue;
+>>+
+>>+		ret = restore_context_table(iommu, ser, i, 0x80, root->hi);
+>>+		if (ret)
+>>+			return ret;
+>>+	}
+>>+
+>>+	return 0;
+>>+}
+>>+
+>>+static int _restore_used_domain_ids(struct iommu_device_ser *ser, void *arg)
+>>+{
+>>+	int id = ser->attachment.attachment_id;
+>>+	struct iommu_hw_ser *iommu_hw_ser;
+>>+	struct intel_iommu *iommu = arg;
+>>+
+>>+	if (WARN_ON(!ser->iommu_phys))
+>>+		return 0;
+>>+
+>>+	iommu_hw_ser = phys_to_virt(ser->iommu_phys);
+>>+	if (iommu_hw_ser->type != IOMMU_SER_TYPE_INTEL)
+>>+		return 0;
+>>+
+>>+	/* Only allocate domain ID from associated IOMMU HW unit */
+>>+	if (iommu_hw_ser->intel.phys_addr != iommu->reg_phys)
+>>+		return 0;
+>>+
+>>+	/* An out of range domain ID means the preserved state is corrupt. */
+>>+	if (id < 0 || id >= iommu->max_domain_id)
+>>+		return -EINVAL;
+>>+
+>>+	return reserve_domain_id(iommu, id);
+>>+}
+>>+
+>>+/**
+>>+ * intel_iommu_liveupdate_restore_root_table() - Restore root table and reclaim domain IDs
+>>+ * @iommu: Target IOMMU
+>>+ * @iommu_ser: Serialized IOMMU hardware state from previous kernel
+>>+ *
+>>+ * Restores the preserved root table and context tables for the IOMMU hardware
+>>+ * instance across Live Update, and reclaims all domain IDs previously allocated
+>>+ * to preserved devices so they are not reused.
+>>+ *
+>>+ * The preserved devices keep doing DMA through the preserved translation
+>>+ * tables, so a failure to restore them is fatal.
+>>+ */
+>>+void intel_iommu_liveupdate_restore_root_table(struct intel_iommu *iommu,
+>>+					       struct iommu_hw_ser *iommu_ser)
+>
+>The name is not accurate because this function also restores the context
+>tables and reclaims domain IDs.
+>
+>How about intel_iommu_liveupdate_restore()?
+
+As you suggested above and in my reply, I can move the sanity checks and
+other initialization like reclaiming domain ids to a separate function
+intel_iommu_liveupdate_restore(). And this function can continue to
+restore only root table and context tables?
+
+Or this function can be renamed and called earlier in the lookup loop,
+but that means the root_entry will be set earlier and that is
+inconsistent.
+>
+>>+{
+>>+	u64 rtaddr;
+>>+	u32 gsts;
+>>+	int ret;
+>>+
+>>+	/*
+>>+	 * The kernel command line might have changed across kexec, e.g.
+>>+	 * intel_iommu=sm_off, so make sure the preserved tables are in the
+>>+	 * format this kernel is going to use.
+>>+	 */
+>>+	if (iommu_ser->intel.sm_enabled != sm_supported(iommu))
+>>+		panic("%s: preserved scalable mode %u does not match current %u\n",
+>>+		      iommu->name, iommu_ser->intel.sm_enabled,
+>>+		      sm_supported(iommu));
+>>+
+>>+	/*
+>>+	 * The preserved devices are still translated by the hardware, so it
+>>+	 * must be using the preserved root table.
+>>+	 */
+>>+	gsts = readl(iommu->reg + DMAR_GSTS_REG);
+>>+	rtaddr = readq(iommu->reg + DMAR_RTADDR_REG);
+>>+	if (!(gsts & DMA_GSTS_TES) ||
+>>+	    (rtaddr & VTD_PAGE_MASK) != iommu_ser->intel.root_table ||
+>>+	    !!(rtaddr & DMA_RTADDR_SMT) != !!iommu_ser->intel.sm_enabled)
+>>+		panic("%s: hardware state does not match preserved state (GSTS 0x%x, RTADDR 0x%llx)\n",
+>>+		      iommu->name, gsts, rtaddr);
+>>+
+>>+	iommu_restore_pages(iommu_ser->intel.root_table);
+>>+	iommu->root_entry = phys_to_virt(iommu_ser->intel.root_table);
+>>+
+>>+	ret = restore_iommu_context(iommu, iommu_ser);
+>>+	if (ret)
+>>+		panic("%s: failed to restore preserved context tables\n",
+>>+		      iommu->name);
+>>+
+>>+	ret = iommu_for_each_restored_device(_restore_used_domain_ids, iommu);
+>>+	if (ret)
+>>+		panic("%s: failed to reclaim preserved domain IDs: %d\n",
+>>+		      iommu->name, ret);
+>>+}
+>>+
+>>+/**
+>>+ * intel_iommu_handle_drhd_restore_failure() - Handle DRHD restore failure
+>>+ * @iommu: Target IOMMU
+>>+ */
+>>+void intel_iommu_handle_drhd_restore_failure(struct intel_iommu *iommu)
+>>+{
+>>+	/*
+>>+	 * The preserved devices keep doing DMA through the preserved
+>>+	 * translation tables, so a failure to restore and register the IOMMU
+>>+	 * is fatal.
+>>+	 */
+>>+	if (iommu_get_restored_state(iommu->reg_phys, IOMMU_SER_TYPE_INTEL))
+>>+		panic("%s: failed to restore IOMMU with preserved state\n",
+>>+		      iommu->name);
+>>+}
+>>+
+>>  /**
+>>   * intel_iommu_preserve_device() - Intel IOMMU callback to preserve device state
+>>   * @dev: Target device
+>
+>Thanks,
+>baolu
+>
+
+Thanks,
+Sami
