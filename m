@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796432252;
-	b=I2kCEfjyZquo0BW49LFKGHcFXvV1YrpnmOQeqge0987SlLlNbfqPJ6D6pGp1Y8zNfxSq
-	 uVqDLJAlVgXizGwzrcYpWM7la5pl/UXcZnxVZ7zAQ4ISgilGc6EbhTSm+GEH2fhDHCd7b
-	 cCfiVjERdI0fynXBDAuhpmW91yBfvh9hTbNeSJ/0irOTrkKEI743ab+7GE6BXWd7YlybM
-	 CR/BC07WTNO14EcMpaz3jzsRgVZZqQJj0xU6TzYJjUpt+TQXDnjNCDzwRdHkGYwxw0lpS
-	 tRscuSFMxyC2r2F1hWwJHjC+XzQMeKgao1WHHC8UdYugUwqCw/iKZpJAN59ypUKKtHQ==
+	t=1796433077;
+	b=P05TL2cNK56EyGgu69MHIGkWqJM6M6XcZ9FJOqMO3plmJcAyTzQsf5of/BipV2LPWe7z
+	 fYcnWmWVO0GbGXIs36VfJHHOMlPCWY+/CJ8RWiWfZvPAmXkJ1pL+3if3Ad8nhBH3foc6f
+	 EirRddCPaJqnjmjXK/ERqhk+2bBfHILpWFw6UjQUAT9GE9hXCFMPLVC5zYyEsbOkSw/XA
+	 Jr+GoUwuGlXILhxKAMMIcKpjPAI8P+6dVJFtM+GNUxy5zlxZxMM4ZdNpbWuwA6L+LAgpc
+	 k+uQLZZ9LrmQ/1wYHhpwHaKbehWq3P4G3+3brbHzIdyUkwRWZx/9snd/9rbEPlBSRMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796432252;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=vjOpzSnzQwMHUsjdKc2JIzpMK6K54zZba8TdZLy8IN8=;
-	b=hrxdnZ9FUGDji3GRVc3WEFIRoLMu9Q27vLCr6Urgy6p5iBJ19Y7gLpWXlX5kXdGNXAl/
-	 fvQWgtWRtT3QbtxTtt/yn3xbynvmEXlKTXXIGbNiKyde92kpcjrRkVqk9SvC4IU4x0Id7
-	 sNB+S4xuepN0gaU4+E0nVHGBV0ooFCoM2jCsnCY5ucA5fvcJPngWt5CxjTLvslVWO+Qm7
-	 E0CUvCx1tbeO16WEEvlmo+LEMZ7Rn2fqZ+atQS8Q/nuvy6unt8A7ZSnL8X1e9+97pehVQ
-	 slNEJLRIMrr9RtFsieHOqV+rK6bhCLWPoW+aOWp1CCdyu4yef5aw5HhCqoZLhxYIL1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433077;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Hmf1PZFkJvHtrkyr90G6AopcYUsc93tjhSR2k8w0RHI=;
+	b=Bg4D30Pn9dkxr476xnpA7NoEX7N8l9h4kjWLBjMHEmgKhB5QrefT2mE2iH1mm1wR6441
+	 jrFzILISMKIzycfHJBnvTHy1k8Blc+3+TgOjjrMxadGQbuDt61OsZ20s7k7R51aAZBg4P
+	 g9PJPyI27isGswKFb37mNxCq28TQet3sv7hgVOmIn1Tdz9bkso+NH0OzhmPd/HFCBU7WI
+	 ZXJ1xcK20QI0YqkFpdJtuhai+euOXgvwaP3fJqmwGh2Go1GtSIHCCGKTKgT8iG/6g2BDc
+	 ibbLZunQxSQw2ZEzfk+TXfPyda2ZxWZVGK+51kxaT3zEzgPFgWvHTX6W8UMmsI8dz5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fEPcHg1/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="own/X2bY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC5A606A322
-	for <kvm@vger.kernel.org>; Sat,  5 Dec 2026 00:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD50E606A686;
+	Sat,  5 Dec 2026 01:11:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEPcHg1/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBFC41F00936;
-	Sat,  5 Dec 2026 00:57:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=own/X2bY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FCA51F00A10;
+	Sat,  5 Dec 2026 01:11:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796432251;
-	bh=vjOpzSnzQwMHUsjdKc2JIzpMK6K54zZba8TdZLy8IN8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fEPcHg1/Nt0IRPxUaTdSiWuDlbD96N7pnHCpYq+trg9C1KoudOhiVr+ixy2hcYnJM
-	 ox3IVTXI11yyfx/PreLjiPZhYfEQSapSnIm1scqAox7kdHhqYFAz1j5q0remlGLfeT
-	 bHw24RPZcZ8qfyjmNRSjkvy5tHLKnyOW1zbvDNh3oXgz+WRp/aB1UB+8EuiaLo+Lql
-	 2qMCQ/n5bFsuxQyGXAY/f6eizqZSxVmTyQdOomAdrvFOsoNbDL+YOoONlwz+bBx00x
-	 +orG9Ph1vYHwI0zaEYuqD+x8wrra7aahb13dBQDtH9hPsHGCQRkK674fs1BKkkw58v
-	 +IT/sJulIsU5g==
-Message-ID: <sashiko-outbox-250861@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 9/9] KVM: selftests: TDX: Add TDX CPUID leaf 0x1
- test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lisa Wang" <wyihan@google.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261205-tdx-selftests-ii-v1-9-dd9f6b6fe20c@google.com>
-References: <20261205-tdx-selftests-ii-v1-0-dd9f6b6fe20c@google.com>
- <20261205-tdx-selftests-ii-v1-9-dd9f6b6fe20c@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 00:57:31 +0000
+	s=k20260515; t=1796433077;
+	bh=Hmf1PZFkJvHtrkyr90G6AopcYUsc93tjhSR2k8w0RHI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=own/X2bYvpjALfpm1EaEmE1LVwAaqpk+aYqlnRARTJnwRlihoMNhZ09q4vhgs4v2T
+	 jfUneSVtNLz/DVODqhAnADjZwYGEQriCzFij/6+I7fAUDI5IVgspHG1SK1u5MrNaR8
+	 jE+cBRbSGYpcxwhmphwBMYO+YMAYrGKaiUINlxcMft/1hY+Hv10vx+xXJuA2finTF1
+	 JVq+vgxmk5+iq45FiPBMmNt6+AK5ww95lDEeaaMgkOYhKGVyDiPvYNfI1VG9HkR7og
+	 1eHscFah61OzIKZ4d3M1GBnu2kD1zwLYkgg/nuHDVutdjVHOpR9EETk24F4OO+08Ry
+	 Eicf6Ujhd0DNg==
+From: Yosry Ahmed <yosry@kernel.org>
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yosry Ahmed <yosry@kernel.org>
+Subject: [PATCH 3/3] KVM: nSVM: Explicitly initialize misc_ctl2 in vmcb02
+Date: Sat,  5 Dec 2026 01:11:07 +0000
+Message-ID: <20261205011107.2050815-4-yosry@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261205011107.2050815-1-yosry@kernel.org>
+References: <20261205011107.2050815-1-yosry@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,53 +59,43 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] kvm: verify_td_cpuid() only tests vcpu->id 0 via single-vCPU
-  TDX_TEST()
---
+misc_ctl2 is currently not fully initialized on nested VMRUN when
+preparing vmcb02. nested_vmcb02_prepare_control() sets
+ENABLE_V_VMLOAD_VMSAVE if L1 enables VLS (and is allowed to), but it
+never clears the bit. Instead, it relies on
+nested_vmcb02_recalc_intercepts() setting VMSAVE/VMLOAD intercepts
+otherwise, which renders enabling VLS ineffective.
 
-commit 351b7289ac815b3b7bcacb25440b065cf62ca0fc
-Author: Sagi Shahar <sagis@google.com>
+The only other bit that KVM ever sets is ENABLE_V_LBR, and it relies on
+svm_update_lbrv() to explicitly set it or clear it after vmcb02 is set
+up.
 
-KVM: selftests: TDX: Add TDX CPUID leaf 0x1 test
+Explicitly clear misc_ctl2 when preparing vmcb02 for better hygiene, and
+to harden against accidentally leaving bits set across different nested
+VMRUNs when they shouldn't be.
 
-This commit adds a TDX selftest that runs CPUID leaf 0x1 inside a TD
-guest to check KVM's TDX CPUID/XFAM setup and vCPU ID initialization,
-along with FMA and AVX feature definitions in processor.h.
+Suggested-by: Sean Christopherson <seanjc@google.com>
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+---
+ arch/x86/kvm/svm/nested.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> diff --git a/tools/testing/selftests/kvm/x86/tdx_vm_test.c b/tools/testin=
-g/selftests/kvm/x86/tdx_vm_test.c
-> index 80d1cb1f8d1ac..5de0ffccf0753 100644
-> --- a/tools/testing/selftests/kvm/x86/tdx_vm_test.c
-> +++ b/tools/testing/selftests/kvm/x86/tdx_vm_test.c
-> @@ -255,6 +255,51 @@ TDX_TEST(verify_td_mmio_read, guest_mmio_read)
-[ ... ]
-> +TDX_TEST(verify_td_cpuid, guest_code_cpuid)
-> +{
-[ ... ]
-> +	/*
-> +	 * Verify KVM's TDX CPUID/XFAM setup (KVM_TDX_INIT_VM) and vCPU ID
-> +	 * initialization (KVM_TDX_INIT_VCPU) through guest CPUID leaf 0x1.
-> +	 */
-> +	TEST_ASSERT_EQ(eax, supported_entry->eax);
-> +	TEST_ASSERT_EQ(guest_max_addressable_ids, supported_max_addressable_ids=
-);
-> +	TEST_ASSERT_EQ(guest_initial_apic_id, vcpu->id);
+diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
+index 44afa4068e05b..c4ac245a49cf8 100644
+--- a/arch/x86/kvm/svm/nested.c
++++ b/arch/x86/kvm/svm/nested.c
+@@ -990,7 +990,7 @@ static void nested_vmcb02_prepare_control(struct vcpu_svm *svm)
+ 	}
+ 
+ 	/* SVM_MISC2_ENABLE_V_LBR is controlled by svm_update_lbrv() */
+-
++	vmcb02->control.misc_ctl2 = 0;
+ 	if (!nested_vmcb_needs_vls_intercept(svm))
+ 		vmcb02->control.misc_ctl2 |= SVM_MISC2_ENABLE_V_VMLOAD_VMSAVE;
+ 
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-[Severity: Low]
-Can this assertion catch broken vCPU ID propagation in KVM_TDX_INIT_VCPU
-when vcpu->id is always 0?
-
-TDX_TEST() uses vm_create_shape_with_one_vcpu(), which always creates a
-single vCPU with ID 0.  Comparing guest_initial_apic_id against vcpu->id
-then passes even if tdx_td_vcpu_init() fails to propagate a non-zero ID
-to tdh_vp_init() or EBX[31:24] is zeroed.
-
-Using __vm_create_with_vcpus() to create a multi-vCPU TD would exercise
-at least one non-zero vCPU ID.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-tdx-selfte=
-sts-ii-v1-0-dd9f6b6fe20c@google.com?part=3D9
