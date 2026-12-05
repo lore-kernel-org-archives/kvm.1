@@ -1,86 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796496483;
-	b=ARk4DblBel3MhvATlt43yfK1yAn0bIHkIwxy6bpfy3teS5W9woIS7YiumZquPhqY6yC2
-	 dKodF/Hc576A4w36Has2Gq/eMbdJ+TdiTS4qlgoz2KI7x8/XtUXUqYhB2BhQcBb7+RTTF
-	 qSfhUD6iSQFznu1Kyh2Un8fik/42C4Oa9YuRlN6ku/ge8qByDtZEPfJBdmNkp/B9gse8J
-	 9wuX+saZRRDoX1Kjg5waJZMcuXAyjDXQIxNpUMQ7BD2FSs2e2QXWDoZ+4RjdijmAT4C3n
-	 n+n8qmcFzZANytk7YkLTHVRCbJH0BYBFBUg0Dx2/y9kOy7TNKL8nvglh4RBZPXAoNrg==
+	t=1796498135;
+	b=gNLGnx6G3ziqq6tTZy/ME3Xv2hyGzBAEYrPjm9ajYBCgczj9KO8L0D1OZE13kwqSP4BF
+	 zv8g2whFJNlcBtHAE2TYc/O/+LZnF/hNCGCXQRvUc5hruSJZKJnznkJoosvdZccQMNpP6
+	 1veIQgemoukDIDx3YGxdWAzLU10GbZznO/xHbBA4X+tgPXNH3KU1EbninoEOIF7ubQjqj
+	 7eH4knW0zamSZ5m/fdHVO3yyLJJ2APzHrO1FyPKPMVcfy6hbIcvkfSEB/OSImB0zrlvdN
+	 tKPLDGX7NgK0Cm9Wll+Efq4xSgTqCRTiYsg34/T3MFM7tbfXRJfRPdvFI3C4DnHfrfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796496483;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=xS2WkNF2hv8vx4PFs6yyeS0duTzW+OAeesO88YIjNz4=;
-	b=TZEVSDgDelWrPEYieCJxAUfCqSXXDGUK5KfgrM6uyt9wPNV85jJ3/nhMN4Psl7cV0QHW
-	 JIY/VurRc7n6Eo2eXFr1kRCM49Pyivt84K1cOdfo8a3HmwLh3i4c3zXX9EZS6cO2IetCu
-	 EmKM7ZVto3oo4NJxRus5XDWbBVLE3xVgrh5TAt+487vS2wFBNrD3vZiewhkQH5xST0m9X
-	 li1zCqgFxkft3Jk4Qg9aRqV5zlk1ZrEUNFofcmgZuTQZzpZlzPTxYoobA6aIZ0M07giVp
-	 oXE0foPDJhGe4+Q5UCz+sRxwmOA22OtWKXPfxfuhtWZLgp/BuVzI0qqaGiUAkbSVIPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796498135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=thK8TVOYYzIRnvy4/7VE/qTnZzz/KoC5fz0bKP51/mc=;
+	b=CHqBob3IUCNKZi0PysiucXMqT5z4s8wsUo8Ynb7HFK/WrEOTj7dLDGXi8qldhDuKEyH3
+	 7lFitgjt25HFuzJjMeo3N0y+yZBKRLkoYmYrDW/JcH+5oFLHB+EbtPp7I8V3yhlqezt3J
+	 B1d3rxINrqxgxuXkNLcwqa9TJAT4Pi8lfN0PYYyVGjpY4vgAbYC05BjOolOFPYMYo5r4V
+	 jiM09u4THmnqrhO8M8wOwV1v+0OJu0uYzHzgxqUiXmS9jdle/gIaarQr6ik8ukPcJ4HFE
+	 nO5uQ8aklI37Jyv9XkKgQPXA30V6P681Vq8xGCFW1kBaIskTtRwMG0yWe2G8eJuz1Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BNryDbGm;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CtAAFQp2;
+	arc=none smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1364606A68C
-	for <kvm@vger.kernel.org>; Sat,  5 Dec 2026 18:48:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1364606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D94D1606A322
+	for <kvm@vger.kernel.org>; Sat,  5 Dec 2026 19:15:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D94D1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BNryDbGm
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
-	by cmsmtp with ESMTPS
-	id ZtR5xRX9CAR1iZunixI31D; Sat, 05 Dec 2026 18:48:02 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ZunhxsfCudTimZunhxFa3y; Sat, 05 Dec 2026 18:48:01 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b145c62
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=Byx-y9mGAAAA:8
- a=_jlGtV7tAAAA:8 a=m3osoO5VrD3k2lni5h4A:9 a=CjuIK1q_8ugA:10
- a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=xS2WkNF2hv8vx4PFs6yyeS0duTzW+OAeesO88YIjNz4=; b=BNryDbGmDSuvlRq5tJau/722G+
-	JbrOABcb0AwZ3UL5knyQVehAYkHLLg4LznghMYH7nQ2YMNlsOX1RLJz7s1Rq5V33d7aLzX9ZKbEqG
-	FVs5o+uoD+pV+R1l16ZoU3o7IBmCvbBSQeS9Ycjk6nNqBDlQIOkECq9ddy7WKVOy6v6QzLw+MfCQz
-	WVNtbjc6U4lj4Lbbj4DxtRZzcmAnSMt9NiN+JSNjA5beKH5xyblEdV34fZRe6FiblfGWCiAWqQ+8h
-	qQDvcjon8/VVtVC0dAfCoJF6HTE/GlCG9ubyevwejkbVKR4MfN8gDT2hWbO3hGLjE1m8x0E+8yxp+
-	TFWOtrfA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:36842 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xZunh-000000012if-09qG;
-	Sun, 06 Dec 2026 00:18:01 +0530
-Date: Sat, 5 Dec 2026 10:48:00 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH] powerpc/booke: use IS_ENABLED(CONFIG_BOOKE_WDT) for
- WatchdogException
-Message-ID: <3ba22852-d883-4110-b33d-9a09a36b6656@roeck-us.net>
-References: <179635170533.74470.14039483594135636314@163.com>
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CtAAFQp2
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-9215934a14cso23182386d6.0
+        for <kvm@vger.kernel.org>; Sat, 05 Dec 2026 11:15:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796498134; x=1797102934; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=thK8TVOYYzIRnvy4/7VE/qTnZzz/KoC5fz0bKP51/mc=;
+        b=CtAAFQp2shGtukPK+F1U4P72+X1stTC/BlU0E+mLPsK2/JYu9IFG1YjoQbTKf5XZ90
+         M2vMB32Dbz1e9/8VsTvjJE0/Jo45mdapf9cFhq9cmOVPQT6jqfYEH1JizurJADdVPr5k
+         3NTfW2kzp8YD8HUkQEY5ZS5hBbramj0OutaSk70XCYmdRAZIfmOPTKMznvh3qAKIflKL
+         pHbzmbGpeJUJqpHeIYh2A7EekHeF/CtH0ADn/a5GogFK27bea+/8Okd7yJ7K3TpHXDkt
+         jMaPy2Ilk5Fe7SuOQYXa7CWf9n4vKvqobT1yAJ2Lz6nliuuHAPlnFqcdzCwCLXrDodLZ
+         PL5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796498134; x=1797102934;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=thK8TVOYYzIRnvy4/7VE/qTnZzz/KoC5fz0bKP51/mc=;
+        b=LwmY7pNVXX+4I1LNcdIn6hOr6S3gzWNZkbRvRc7SDF2ObuyYVQOvGam4lUiwMsAnCa
+         HLV9DJEnaOAUr0X4FivozZGCJaz3ZZvVimJF99E/csE3Q8s6xKLEI9Jl/6X57fNVYYQq
+         J/5ke4gKjpgoVdopA0sBbHTC2DsLGl47O8g7lGD3bCxKZYVZAOWyYjoeDlwJ7yZbcpzQ
+         a+0/OQf2IqcV0nbeR0mUhA2OUCfUDLRnISwJNx0wDF65gQMNnd1U1KYj8ce/PGVVXSoX
+         1fX42yh/fUPThv1lYZgyUpnrjxp5ch43Pbkvo2aFWVpq8IGxjqTURwaNlnflkLOMAGmZ
+         8NNg==
+X-Forwarded-Encrypted: i=1; AL+hErGjGlGDHnWGn2e4akImITC0yOgfq/LClKuusfzuOTlVvqG8XcH34g9nVSHKbAfURThmHo0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEimqz+XhJBsT2fMPH6JtyMnIXUSAe0L50TSp2MJfKI2zTpzGBq
+	nvxM7lWsGTMXSHG9Fe9JZ8k2BK4kLe4E4NeCuftHFGjP8eLzkW759CULgv7aonI/v0+WgXsDTSm
+	8JgpGbqw=
+X-Gm-Gg: AZFdTZcDc9+1Kqs5gXGscTxT55e+pmKkeR1cTtmXs0+Bf3r2OIm3jYvFaaLu/GMvVpl
+	8RQjPPXQLz3DZNUsHkCY332KSZk6d74adGHVaTrXprdpEHk6OCN0i3cq8Y22ZeQpwA7ivwmr9aH
+	FRploexu8kOZSL/SP/7Bl8sJUbPvtVD37yayH2pKzsTKvqaRb7PGqy8ZXAriqnP1XELqiBHkLBp
+	5elKuyX3Z4QmQrR1AkWgGzCiRz4gyK2TJWUsBsRlzRKXsXM6duE7VTBuicceoYWmAzuCncgsQXc
+	F0i4IINaePPLuwa9g8OYsOWKeOhgZRKphGFzZjy2XmSDt9C82TMLMmmbxAbu8AYhqDCUVIPjyqL
+	1SoIhOfGvS17NyO/Q1X/Mc1rkjyqa4ni1bt0Wprg85VvXLai2ss8OVj79iqAf0/H26+f+Oj2SGd
+	0Xez/OzM412mxrub8FRfkr57HE48goY2w3Pir+rgJPupl+fbJL0jcaAJs55JtYEgGfpnjMhFmUK
+	au4/T9FpxDsO+qekRrWxF7+T60j6Z/XybCmjMib6pJuz3CH/JpvTksgMdssmWwezKscw3d710Fu
+	R+iAKwctKimQoAPEvXEhRpvU3mSwv3+CKJkWVKEkRwKZhpN/7LfZdg8At3Vr69N2ATKsTmMBrY8
+	/dg==
+X-Received: by 2002:a05:6214:3384:b0:921:5577:a429 with SMTP id 6a1803df08f44-921e23bb82amr86255136d6.6.1796498133884;
+        Sat, 05 Dec 2026 11:15:33 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:89b9:99c1:9dee:bcf1])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05627e3sm50250686d6.8.2026.12.05.11.15.33
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 05 Dec 2026 11:15:33 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Stefano Garzarella <sgarzare@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>
+Cc: Bobby Eshleman <bobbyeshleman@meta.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v3] vsock: wait for EOM before reporting SEQPACKET readable
+Date: Sat,  5 Dec 2026 14:15:32 -0500
+Message-ID: <20261205191532.24016-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -90,139 +110,79 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179635170533.74470.14039483594135636314@163.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xZunh-000000012if-09qG
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:36842
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 42
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfMfuHVO+zCWwp01pX43SJHOLviVGk+b8NU25ZFjTY83kCcLVZaUT3WprHXC6RWeIUxVSGAtV98inew7LXlxFJZqaK6TCei0XWnU605lGUen9F+THTaZ+
- cyQ8zhKXHDrAGrpxnDzjpcvYo/06YI6M5PQxQDFWPLXurKb/YLGi8AisRkFC8ji9lDxWVeiRcFkUVzP/Gt8KiqS365TRPg7yNuQ=
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 10:35:05AM +0800, Pengpeng Hou wrote:
-> A modular Book E watchdog driver can enable watchdog interrupts, but the
-> exception vectors and kernel handler currently depend on the built-in
-> spelling of the driver option.
-> 
-> Include the matching exception handling for module configurations too.
-> Keep the vector, C handler and KVM dispatch guards consistent.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: 609af38f8fc0 ("powerpc/booke64: Critical and machine check exception support")
-> Fixes: 6328e593c3df ("booke/bookehv: Add host crit-watchdog exception support")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-I previously had applied this patch to the watchdog tree,
-for some reason not realizing that it idesn't even touch watchdog code.
-So I dropped it; it will have to be applied through a Powerpc tree.
-Sorry for the confusion.
+For SOCK_SEQPACKET, virtio_transport_notify_poll_in() checks the number
+of queued bytes, so poll and epoll report the socket readable before the
+packet carrying EOM has arrived, while a nonblocking recv still fails
+with -EAGAIN. vsock_data_ready() also compares queued bytes with
+SO_RCVLOWAT, so a complete message shorter than SO_RCVLOWAT does not
+wake blocked poll or epoll waiters. Check for a complete message in
+notify_poll_in() for SEQPACKET, and apply SO_RCVLOWAT in
+vsock_data_ready() only to SOCK_STREAM, so SO_RCVLOWAT no longer affects
+SEQPACKET readiness and each SEQPACKET packet carrying data still
+triggers a data-ready callback.
 
-For the record:
+The issue was found by Claude Opus 5 running Quality Playbook, an
+LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex), this changelog with
+OpenAI GPT-6 (Codex) and Claude Opus 5.5, and both were reviewed by me.
 
-Acked-by: Guenter Roeck <linux@roeck-us.net>
+Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+v3: Keep a data-ready callback for each packet carrying data, since v2
+broke BPF sockmap verdicts on a two-fragment message, and use Bobby
+Eshleman's form for the threshold.
+v2: https://lore.kernel.org/all/20261203184926.10262-1-bugs@stellman-greene.com/
+v1: https://lore.kernel.org/all/20261202181307.73934-1-bugs@stellman-greene.com/
 
-Thanks,
-Guenter
+Tested on net 90ae4042bd9f in arm64 QEMU with KASAN and vsock
+loopback: with a test-only delay before EOM, poll/epoll reported
+readable while recv returned -EAGAIN on plain net but not on v3; a
+26-byte message under SO_RCVLOWAT=4096 woke poll/epoll only on v3; a
+BPF sockmap verdict saw both fragments on plain net and v3 but one on
+v2; vsock_test passed.
 
-> ---
-> The patch was prepared with Gemini and revised with Codex assistance
-> (Assisted-by: gpt 5).
-> 
-> Built the PowerPC watchdog exception paths with Clang 18.1.3 and
-> BOOKE_WDT=m. On 44x, traps.o and head_44x.o gained WatchdogException; on
-> 85xx the change was visible in traps.o, kvm/booke.o and the preprocessed
-> head_85xx.s; on 64e it was visible in traps.o and exceptions-64e.o. It
-> was absent in those checks before the patch. No watchdog interrupt was
-> triggered.
-> 
->  arch/powerpc/kernel/exceptions-64e.S | 2 +-
->  arch/powerpc/kernel/head_44x.S       | 2 +-
->  arch/powerpc/kernel/head_85xx.S      | 2 +-
->  arch/powerpc/kernel/traps.c          | 2 +-
->  arch/powerpc/kvm/booke.c             | 2 +-
->  5 files changed, 5 insertions(+), 5 deletions(-)
-> 
-> 
-> base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-> 
-> diff --git a/arch/powerpc/kernel/exceptions-64e.S b/arch/powerpc/kernel/exceptions-64e.S
-> index 63f6b9f513a43c6c07078918af141bd9b55f19b8..4a47ad68e825a35a4f2cd1d1e5eecfcd6cb5358f 100644
-> --- a/arch/powerpc/kernel/exceptions-64e.S
-> +++ b/arch/powerpc/kernel/exceptions-64e.S
-> @@ -648,7 +648,7 @@ END_FTR_SECTION_IFSET(CPU_FTR_ALTIVEC)
->  	bl	special_reg_save
->  	CHECK_NAPPING();
->  	addi	r3,r1,STACK_INT_FRAME_REGS
-> -#ifdef CONFIG_BOOKE_WDT
-> +#if IS_ENABLED(CONFIG_BOOKE_WDT)
->  	bl	WatchdogException
->  #else
->  	bl	unknown_nmi_exception
-> diff --git a/arch/powerpc/kernel/head_44x.S b/arch/powerpc/kernel/head_44x.S
-> index 25642e802ed3da4397ce18537e828d0149bc0d69..3b3c4837bb74140fc010dbd5882a462252adab33 100644
-> --- a/arch/powerpc/kernel/head_44x.S
-> +++ b/arch/powerpc/kernel/head_44x.S
-> @@ -294,7 +294,7 @@ interrupt_base:
->  
->  	/* Watchdog Timer Interrupt */
->  	/* TODO: Add watchdog support */
-> -#ifdef CONFIG_BOOKE_WDT
-> +#if IS_ENABLED(CONFIG_BOOKE_WDT)
->  	CRITICAL_EXCEPTION(0x1020, WATCHDOG, WatchdogTimer, WatchdogException)
->  #else
->  	CRITICAL_EXCEPTION(0x1020, WATCHDOG, WatchdogTimer, unknown_exception)
-> diff --git a/arch/powerpc/kernel/head_85xx.S b/arch/powerpc/kernel/head_85xx.S
-> index 8867596d35adc8197f07bb04971c16aa8f6485a2..8e17c8642b2f549e58a0c0121b855e49b6ce44f7 100644
-> --- a/arch/powerpc/kernel/head_85xx.S
-> +++ b/arch/powerpc/kernel/head_85xx.S
-> @@ -404,7 +404,7 @@ interrupt_base:
->  	EXCEPTION(0x3100, FIT, FixedIntervalTimer, unknown_exception)
->  
->  	/* Watchdog Timer Interrupt */
-> -#ifdef CONFIG_BOOKE_WDT
-> +#if IS_ENABLED(CONFIG_BOOKE_WDT)
->  	CRITICAL_EXCEPTION(0x3200, WATCHDOG, WatchdogTimer, WatchdogException)
->  #else
->  	CRITICAL_EXCEPTION(0x3200, WATCHDOG, WatchdogTimer, unknown_exception)
-> diff --git a/arch/powerpc/kernel/traps.c b/arch/powerpc/kernel/traps.c
-> index 3a8f5416e3f6e1edbb654a763dc82060682549ae..bc780c7c198d8541a9fffc4158b142082dc3a71e 100644
-> --- a/arch/powerpc/kernel/traps.c
-> +++ b/arch/powerpc/kernel/traps.c
-> @@ -2240,7 +2240,7 @@ void __noreturn unrecoverable_exception(struct pt_regs *regs)
->  		;
->  }
->  
-> -#ifdef CONFIG_BOOKE_WDT
-> +#if IS_ENABLED(CONFIG_BOOKE_WDT)
->  DEFINE_INTERRUPT_HANDLER_NMI(WatchdogException)
->  {
->  	printk (KERN_EMERG "PowerPC Book-E Watchdog Exception\n");
-> diff --git a/arch/powerpc/kvm/booke.c b/arch/powerpc/kvm/booke.c
-> index bda86a076f7217e785c566d3f625fa41f86c650c..46cedbfe5268e5e62f91c1c6e2d923e29510061b 100644
-> --- a/arch/powerpc/kvm/booke.c
-> +++ b/arch/powerpc/kvm/booke.c
-> @@ -960,7 +960,7 @@ static void kvmppc_restart_interrupt(struct kvm_vcpu *vcpu,
->  		break;
->  	case BOOKE_INTERRUPT_WATCHDOG:
->  		kvmppc_fill_pt_regs(&regs);
-> -#ifdef CONFIG_BOOKE_WDT
-> +#if IS_ENABLED(CONFIG_BOOKE_WDT)
->  		WatchdogException(&regs);
->  #else
->  		unknown_exception(&regs);
+A reproducer is available on request.
+ net/vmw_vsock/af_vsock.c                | 6 +++++-
+ net/vmw_vsock/virtio_transport_common.c | 5 ++++-
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 1d7d53542724..8f3daee52d45 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -1118,8 +1118,12 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
+ void vsock_data_ready(struct sock *sk)
+ {
+ 	struct vsock_sock *vsk = vsock_sk(sk);
++	int target = 1;
+ 
+-	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
++	if (sk->sk_type == SOCK_STREAM)
++		target = sk->sk_rcvlowat;
++
++	if (vsock_stream_has_data(vsk) >= target ||
+ 	    sock_flag(sk, SOCK_DONE))
+ 		sk->sk_data_ready(sk);
+ }
+diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+index 1e762a480df4..7baab79d5808 100644
+--- a/net/vmw_vsock/virtio_transport_common.c
++++ b/net/vmw_vsock/virtio_transport_common.c
+@@ -1107,7 +1107,10 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
+ 				size_t target,
+ 				bool *data_ready_now)
+ {
+-	*data_ready_now = vsock_stream_has_data(vsk) >= target;
++	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
++		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
++	else
++		*data_ready_now = vsock_stream_has_data(vsk) >= target;
+ 
+ 	return 0;
+ }
