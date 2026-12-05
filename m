@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796510655;
-	b=L2/h5maMlrtUzwN1wit1Fzo8skz1YHT46/TxKMmJDmNa/DExALEMr7QV/dyy6OZQ6JT7
-	 yTy4x+MKTUaZ+S2j52kkvHLZIq8PQl3/AfkgMjNL1tvGxOimkVre4rjMDxsDB+0pXkfPn
-	 pcs5N0aqVqSpBMkDP1eHZ9TT3r7JY15vqMEE7pL4qHFxL1wwiI7mj22G7jvDLWzyK6/tc
-	 K1kPC9ThisF+H/Ou/YqZ+S9esfwhbxBpJenMWP7vXfGAWYTa3qxX6WXM4i5hBGIkE7c6r
-	 3cEPEhqXLQlKJF/WZfZKcKyVuuUubk5RP+md1LMzxoH7mRp0cIM5oja2lNs+7opxgWQ==
+	t=1796511568;
+	b=RWyiR1Qq3qS3RZlvP+Go9Vcu0Uj6yYat+W/ZwgWVitCOk26FbbNePn3skfNwg78MrZ7Q
+	 Vm6UZnwMaX1e4LYqG/ZtuT2eoVJPkl67+1ur92audNZuMPLCMF0doOeQ8hekS28F0HVlg
+	 tOYhuZu+LafOJ+7S5lNHfc88OjbTKh5vZ3weKnKCL8DgdJYxwKMw4N9RWqXglH/ZoWv3j
+	 uvplctz+Spx8xBLEKb27zpl/REaIc2APxg1cN/cz9/mXMkmjGIePcAFBiAnAApxApLrvA
+	 AkR80Atr1uK4R6z5yIsly3xuszHgSd9Co6Awflx7pN48OAWjHXCYydqM04ryBmfGchA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796510655;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=F/WSWS2lO35sN9tv8zFVE5OUYqd0Ven07uO1BrrKOxA=;
-	b=AJXGI3hXAZNVBogEvbZyhqdmyslDsuDrC72hjaL2jNlm5lE0BQqHI+RGQ/ItRvKUlHuY
-	 ROl3MPiPIOt01p5SoVIK3nbmEVqz++NHdOG0xaesflX76B07XnJJOxhnc0PEPceoaI325
-	 Wm52w3j6hdN6qzguYqmEdgM76ZbdRU2XnYtdtGKnwqJmupjQSeDTAarQnSGS6fP1s/oUv
-	 Aphh8T+TQq6TddIxTMXCeAQewWKc3KjeJDSA1/JA70URXQOdcpneOp8x3YNf2bDT9VzLW
-	 izcNNio2x/FC+xDv1Ux9QTV7MuYxMEcE7hsccs6mc8YJ0H4d9eQ6TZMlzI+2tMSG/PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796511568;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=PdbTn9zVPGtoVAR7aKUt2UIGjvhrnpSFT1ZBVr2Pdwg=;
+	b=3AwTOYP7faXSbcYID/cke5Pb3Z9fAR4TLinFpmolsqg/PGH7gV/E1Lr7mIZyJEMfmnK3
+	 8lnnc5rgooOWZNj1knUjX/F398eDDaKgoNFCu+CqDLhCn4UM4rWR+R36vnPTKBpqJZd9A
+	 ZFbuov0NTie6Ir/mUSdTPtU6Lej9ZbO37YjVVmZPmYwZvPcLKq7K1Ta70D+Co5Sqsdg7M
+	 cYgSJzKIrtBWCNwkL0UEQzDaYNkkpv86mCQXwZ/kq47yM/VG0apUyY+1yTyhnIelEPEFU
+	 7nQ3DnMLaoFDMKXRcF6XuUvbgcrlvMGxHHQHD0PWMnIit2M6AsOPmTr2L6Fziy+lOdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsKr3P3e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEYfjq9G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0ABC606A31F;
-	Sat,  5 Dec 2026 22:44:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE35F606A322
+	for <kvm@vger.kernel.org>; Sat,  5 Dec 2026 22:59:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VsKr3P3e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61041F0092B;
-	Sat,  5 Dec 2026 22:44:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEYfjq9G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FB591F0092B;
+	Sat,  5 Dec 2026 22:59:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796510655;
-	bh=F/WSWS2lO35sN9tv8zFVE5OUYqd0Ven07uO1BrrKOxA=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=VsKr3P3eNOZ6UKuEgmPCCmCtFXvK/BO5lDcIRYsDxYcjA7JzyTId3CYnMWy9F4lSC
-	 q82PMvwcUJKOfcPzvrRxRqic+idMr3nLyZb4VAs//Ba+GdgU6qU0dm/YrGZjj2bQdx
-	 WEc7gaIgwULEamiL+zRv/Dl0v/8YdD6Dr+zXl3/tQLWSodSqKr1LW1GhV1pfrFHP9L
-	 qqJtum9vXyIsVVu5HEfDxXiPg8VQ04l0mYC2CeOCwQkofPetWNMwTYYKjp47A8x5Lt
-	 4ncmtH/Xs6C/PqwKMpMmFEj1S9K7voFcVvsnsmAwYSNFFHREjY9LMsi4fZOZre8efy
-	 wPqperwMnWxYQ==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Paolo Bonzini <pbonzini@redhat.com>, linux-kernel@vger.kernel.org,
- kvm@vger.kernel.org
-Cc: maz@kernel.org, oupton@kernel.org, kvmarm@lists.linux.dev, Raghavendra
- Rao Ananta <rananta@google.com>, Stefan Teodorescu <fane@google.com>,
- stable@vger.kernel.org, Damiano Melotti <melotti@google.com>
-Subject: Re: [PATCH 1/4] KVM: arm64: vgic-its: Bound PINTID during ITE table
- restore
-In-Reply-To: <20261204175740.2153746-2-pbonzini@redhat.com>
-References: <20261204175740.2153746-1-pbonzini@redhat.com>
- <20261204175740.2153746-2-pbonzini@redhat.com>
-Date: Sat, 05 Dec 2026 23:44:12 +0100
-Message-ID: <87o6azl54z.ffs@fw13>
+	s=k20260515; t=1796511568;
+	bh=PdbTn9zVPGtoVAR7aKUt2UIGjvhrnpSFT1ZBVr2Pdwg=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=iEYfjq9GmMmMNjqP/bKBnpV4yCSz1dLywWnZSY8y7j1izXvNLAeraQngnOiI/9p2G
+	 2uwsgqqnaKPfoA0BtpQ+uLYHwoglXHyD3ExAyRZ+TGb7Z2erOy9rZN/0eGBOGAWt1g
+	 AtALuwuwjnG4jsw7D6cSosHwvdCqGerUnrAtPBjyiCl3+1QCab5UFPnWiEkS2ZM5r/
+	 4YczS2gcNzCVMkVy+SyahK+O4p6rj+gB1N6Eyv25rbI12/p0YuCop9RWbjaZ1dFHrP
+	 srYDbt3BwsvdqYelP2u50esEITbuEzuSRIMFUJlLHq9N26stHOblT16PAguyissFFS
+	 qYVuscjGegweQ==
+Message-ID: <sashiko-outbox-251973@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [Patch v6 1/3] KVM: SVM: Re-queue events that were never
+ injected
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Pratik R. Sampat" <prsampat@amd.com>, kvm@vger.kernel.org
+In-Reply-To: <d9dbf6391daef316ece8230ce836b8b1f1c6ec03.1796503783.git.prsampat@amd.com>
+References: <cover.1796503783.git.prsampat@amd.com>
+ <d9dbf6391daef316ece8230ce836b8b1f1c6ec03.1796503783.git.prsampat@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 22:59:28 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,29 +59,105 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
 
-On Fri, Dec 04 2026 at 18:57, Paolo Bonzini wrote:
-> From: Raghavendra Rao Ananta <rananta@google.com>
-> Fix this by validating the upper bound of lpi_id against max_lpis_propbaser()
-> in vgic_its_restore_ite(), mirroring the check in vgic_its_cmd_handle_mapi().
->
-> Fixes: eff484e0298d ("KVM: arm64: vgic-its: ITT save and restore")
-> Reported-by: Stefan Teodorescu <fane@google.com>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Raghavendra Rao Ananta <rananta@google.com>
-> Signed-off-by: Damiano Melotti <melotti@google.com>
-> Signed-off-by: Marc Zyngier <maz@kernel.org>
-> ---
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] KVM: SVM: force_immediate_exit self-IPI aborts stalled ESMTP
+  VMRUN in a loop
+- [Low] KVM: SVM: svm_complete_interrupts() clobbers VMCB exit_int_info
+  and event_inj
+- [Low] KVM: SVM: inaccurate EVENTINJ clear comment in
+  svm_complete_interrupts()
+--
 
-Seriously?
+commit 9b4d36c2e80540d699ee7d2ba230910d0fc05661
+Author: Pratik R. Sampat <prsampat@amd.com>
 
-You are around long enough that you should know by now that you have to
-add your own Signed-off-by on any patch you transport.
+KVM: SVM: Re-queue events that were never injected
 
-Can you get your act together after all those years perhaps?
+This commit updates svm_complete_interrupts() to migrate a non-zero
+control->event_inj into control->exit_int_info so undelivered events are
+re-queued on pre-entry #VMEXITs, and folds svm_cancel_injection() into it.
 
-Thanks,
+> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+> index 2dd05cd6b7571..1d45bcc04112c 100644
+> --- a/arch/x86/kvm/svm/svm.c
+> +++ b/arch/x86/kvm/svm/svm.c
 
-        tglx
+[ ... ]
+
+> @@ -4489,6 +4490,27 @@ static void svm_complete_interrupts(struct kvm_vcp=
+u *vcpu)
+>  	svm->nmi_l1_to_l2 =3D false;
+>  	svm->soft_int_injected =3D false;
+> =20
+> +	/*
+> +	 * Hardware clears EVENTINJ field when it injects an event.
+> +	 * A non-empty EVENTINJ on #VMEXIT means the vCPU never entered guest
+> +	 * mode, and thus that the event was never delivered.  Migrate the event
+> +	 * to EXITINTINFO so that it's requeued instead of being dropped.
+
+[Severity: Low]
+As reported by Sean Christopherson on v1 [1], is this comment accurate about
+when hardware clears EVENTINJ?
+
+Per the AMD APM and commit 69b721a86d0d ("KVM: nSVM: Clear EVENTINJ fields =
+in
+vmcb12 on nested #VMEXIT"), hardware clears EVENTINJ unconditionally on
+#VMEXIT out of guest mode, not when it injects an event; pre-entry exits
+leave EVENTINJ intact.
+
+> +	 *
+> +	 * An undelivered event doesn't imply a fatal VMEXIT_INVALID. With
+> +	 * SMT Protection and Enhanced SMT Protection, VMRUN may exit with an
+> +	 * ordinary #VMEXIT without having injected that event into the guest.
+> +	 *
+> +	 * Clobbering EXITINTINFO is safe precisely because the vCPU never
+> +	 * entered guest mode.
+> +	 */
+> +	if (control->event_inj) {
+> +		control->exit_int_info =3D control->event_inj;
+> +		control->exit_int_info_err =3D control->event_inj_err;
+> +		control->event_inj =3D 0;
+> +
+> +		exitintinfo =3D control->exit_int_info;
+> +	}
+
+[Severity: Low]
+Does overwriting control->exit_int_info, control->exit_int_info_err, and
+control->event_inj in place corrupt the VMCB fields before svm_handle_exit()
+runs?
+
+On a failed VMRUN (SVM_EXIT_ERR), dump_vmcb() then logs event_inj as 0 and
+reports the staged event under exit_int_info, obscuring VMRUN failure
+diagnosis.  svm_get_exit_info() also reports the synthetic exit_int_info to
+downstream callers such as trace_kvm_nested_vmexit().
+
+Passing local exitintinfo and exitintinfo_err values to a helper, similar to
+__vmx_complete_interrupts(), would avoid mutating the VMCB fields.
+
+[Severity: Medium]
+As reported by Sean Christopherson on v1 [2], how is
+KVM_RUN_FORCE_IMMEDIATE_EXIT supposed to work with ESMTP?
+
+On an SEV-SNP guest (where AVIC is inhibited), two pending injectable events
+make kvm_check_and_inject_events() set *req_immediate_exit, so svm_vcpu_run=
+()
+sends a physical self-IPI via smp_send_reschedule() before VMRUN.
+
+With ESMTP enabled, that pending self-IPI immediately aborts a stalled VMRUN
+with SVM_EXIT_INTR before guest entry.  svm_complete_interrupts() then
+requeues control->event_inj and raises KVM_REQ_EVENT, so every retry queues
+another self-IPI.
+
+The vCPU can never wait at the ESMTP synchronization point for its sibling:
+it spins firing self-IPIs while the sibling is in host mode, and if both
+siblings have KVM_RUN_FORCE_IMMEDIATE_EXIT set, they livelock in repeated
+SVM_EXIT_INTR exits.
+
+[1] https://lore.kernel.org/r/arFYHRzNFT886BME@google.com
+[2] https://lore.kernel.org/r/arEuMojZa_kv9VXA@google.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796503783.gi=
+t.prsampat@amd.com?part=3D1
