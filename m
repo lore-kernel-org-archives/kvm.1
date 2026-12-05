@@ -1,106 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796498135;
-	b=gNLGnx6G3ziqq6tTZy/ME3Xv2hyGzBAEYrPjm9ajYBCgczj9KO8L0D1OZE13kwqSP4BF
-	 zv8g2whFJNlcBtHAE2TYc/O/+LZnF/hNCGCXQRvUc5hruSJZKJnznkJoosvdZccQMNpP6
-	 1veIQgemoukDIDx3YGxdWAzLU10GbZznO/xHbBA4X+tgPXNH3KU1EbninoEOIF7ubQjqj
-	 7eH4knW0zamSZ5m/fdHVO3yyLJJ2APzHrO1FyPKPMVcfy6hbIcvkfSEB/OSImB0zrlvdN
-	 tKPLDGX7NgK0Cm9Wll+Efq4xSgTqCRTiYsg34/T3MFM7tbfXRJfRPdvFI3C4DnHfrfA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796498135;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=thK8TVOYYzIRnvy4/7VE/qTnZzz/KoC5fz0bKP51/mc=;
-	b=CHqBob3IUCNKZi0PysiucXMqT5z4s8wsUo8Ynb7HFK/WrEOTj7dLDGXi8qldhDuKEyH3
-	 7lFitgjt25HFuzJjMeo3N0y+yZBKRLkoYmYrDW/JcH+5oFLHB+EbtPp7I8V3yhlqezt3J
-	 B1d3rxINrqxgxuXkNLcwqa9TJAT4Pi8lfN0PYYyVGjpY4vgAbYC05BjOolOFPYMYo5r4V
-	 jiM09u4THmnqrhO8M8wOwV1v+0OJu0uYzHzgxqUiXmS9jdle/gIaarQr6ik8ukPcJ4HFE
-	 nO5uQ8aklI37Jyv9XkKgQPXA30V6P681Vq8xGCFW1kBaIskTtRwMG0yWe2G8eJuz1Rg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CtAAFQp2;
-	arc=none smtp.remote-ip=209.85.219.41
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796506794;
+	b=UQewtsdaRI2PNZ4lhopt3NIptQ19353467C86gW98vTjYoL2l9tJS0Wp+/e8l4mz2a7o
+	 ZJTbl8H1547brs4c6ZKq/ceM40BjeMcQhKDcgHLeCBzDo9hbRALi58KmvqotpD7tl/Kyl
+	 OyvsGSiC8Pru5xcTbnfwG8G2joU9QrZbfZUkyvqlux1kas/b1IAxQnYAuiUHh642cq/4s
+	 ITcVk3witx/HhFX9Im4ZRSGtdsB/PIzkvlChbyXWqd/SJ3kiM2IYZquMqgy02fJQPHPX6
+	 0OLBFrmQPOQ91oNYwIIlnDx2AMVpKRaBjXQsIqe2ByEyVFE2WGgE8efeRt8JlIpFDLg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796506794;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=TmnaNP6boAXwrjw4EHYYMYzS/v7AsOzv/WLCW67uhQ8=;
+	b=LF6H81HmjCsWpx7+yIT0VTFgTxf3TVSP6neTX+PbmzwkdSCj3q0SB/8DwkuTjhcKDbR7
+	 M9KPMz6hkFMeay3jyMRbCzocBCmY+21grQqBFKdPwGuF4aOv7kriIUWWAYHa5SUIWgmhe
+	 t5X0hHvNx+UXyeCxVuUPcEUclQ5Z6Y9XNaiH2hDRdR1CHq9AXiCnn6zptylpief0A4dRK
+	 G04M2VkjuVufC9X5GcnhWu55tAOV18TD0ii8lT5F62U0MsTO0sVjbxfmZ0/mYbzn8dxCb
+	 DSJzmlsM8NiOaFRhqGjPj7bYKnEYE8khxnP4uFnP3h6LCeTt9wB1NNWJt2oxzItQNLA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wgSLaEKp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.3
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013003.outbound.protection.outlook.com [40.93.201.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D94D1606A322
-	for <kvm@vger.kernel.org>; Sat,  5 Dec 2026 19:15:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D94D1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCB0A606A31F
+	for <kvm@vger.kernel.org>; Sat,  5 Dec 2026 21:39:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCB0A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CtAAFQp2
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-9215934a14cso23182386d6.0
-        for <kvm@vger.kernel.org>; Sat, 05 Dec 2026 11:15:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796498134; x=1797102934; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=thK8TVOYYzIRnvy4/7VE/qTnZzz/KoC5fz0bKP51/mc=;
-        b=CtAAFQp2shGtukPK+F1U4P72+X1stTC/BlU0E+mLPsK2/JYu9IFG1YjoQbTKf5XZ90
-         M2vMB32Dbz1e9/8VsTvjJE0/Jo45mdapf9cFhq9cmOVPQT6jqfYEH1JizurJADdVPr5k
-         3NTfW2kzp8YD8HUkQEY5ZS5hBbramj0OutaSk70XCYmdRAZIfmOPTKMznvh3qAKIflKL
-         pHbzmbGpeJUJqpHeIYh2A7EekHeF/CtH0ADn/a5GogFK27bea+/8Okd7yJ7K3TpHXDkt
-         jMaPy2Ilk5Fe7SuOQYXa7CWf9n4vKvqobT1yAJ2Lz6nliuuHAPlnFqcdzCwCLXrDodLZ
-         PL5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796498134; x=1797102934;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=thK8TVOYYzIRnvy4/7VE/qTnZzz/KoC5fz0bKP51/mc=;
-        b=LwmY7pNVXX+4I1LNcdIn6hOr6S3gzWNZkbRvRc7SDF2ObuyYVQOvGam4lUiwMsAnCa
-         HLV9DJEnaOAUr0X4FivozZGCJaz3ZZvVimJF99E/csE3Q8s6xKLEI9Jl/6X57fNVYYQq
-         J/5ke4gKjpgoVdopA0sBbHTC2DsLGl47O8g7lGD3bCxKZYVZAOWyYjoeDlwJ7yZbcpzQ
-         a+0/OQf2IqcV0nbeR0mUhA2OUCfUDLRnISwJNx0wDF65gQMNnd1U1KYj8ce/PGVVXSoX
-         1fX42yh/fUPThv1lYZgyUpnrjxp5ch43Pbkvo2aFWVpq8IGxjqTURwaNlnflkLOMAGmZ
-         8NNg==
-X-Forwarded-Encrypted: i=1; AL+hErGjGlGDHnWGn2e4akImITC0yOgfq/LClKuusfzuOTlVvqG8XcH34g9nVSHKbAfURThmHo0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEimqz+XhJBsT2fMPH6JtyMnIXUSAe0L50TSp2MJfKI2zTpzGBq
-	nvxM7lWsGTMXSHG9Fe9JZ8k2BK4kLe4E4NeCuftHFGjP8eLzkW759CULgv7aonI/v0+WgXsDTSm
-	8JgpGbqw=
-X-Gm-Gg: AZFdTZcDc9+1Kqs5gXGscTxT55e+pmKkeR1cTtmXs0+Bf3r2OIm3jYvFaaLu/GMvVpl
-	8RQjPPXQLz3DZNUsHkCY332KSZk6d74adGHVaTrXprdpEHk6OCN0i3cq8Y22ZeQpwA7ivwmr9aH
-	FRploexu8kOZSL/SP/7Bl8sJUbPvtVD37yayH2pKzsTKvqaRb7PGqy8ZXAriqnP1XELqiBHkLBp
-	5elKuyX3Z4QmQrR1AkWgGzCiRz4gyK2TJWUsBsRlzRKXsXM6duE7VTBuicceoYWmAzuCncgsQXc
-	F0i4IINaePPLuwa9g8OYsOWKeOhgZRKphGFzZjy2XmSDt9C82TMLMmmbxAbu8AYhqDCUVIPjyqL
-	1SoIhOfGvS17NyO/Q1X/Mc1rkjyqa4ni1bt0Wprg85VvXLai2ss8OVj79iqAf0/H26+f+Oj2SGd
-	0Xez/OzM412mxrub8FRfkr57HE48goY2w3Pir+rgJPupl+fbJL0jcaAJs55JtYEgGfpnjMhFmUK
-	au4/T9FpxDsO+qekRrWxF7+T60j6Z/XybCmjMib6pJuz3CH/JpvTksgMdssmWwezKscw3d710Fu
-	R+iAKwctKimQoAPEvXEhRpvU3mSwv3+CKJkWVKEkRwKZhpN/7LfZdg8At3Vr69N2ATKsTmMBrY8
-	/dg==
-X-Received: by 2002:a05:6214:3384:b0:921:5577:a429 with SMTP id 6a1803df08f44-921e23bb82amr86255136d6.6.1796498133884;
-        Sat, 05 Dec 2026 11:15:33 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:89b9:99c1:9dee:bcf1])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05627e3sm50250686d6.8.2026.12.05.11.15.33
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 05 Dec 2026 11:15:33 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Stefano Garzarella <sgarzare@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>
-Cc: Bobby Eshleman <bobbyeshleman@meta.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3] vsock: wait for EOM before reporting SEQPACKET readable
-Date: Sat,  5 Dec 2026 14:15:32 -0500
-Message-ID: <20261205191532.24016-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wgSLaEKp
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=itsM4029kVlYITVTg6OolEbnwIfsajZaXKSgJFao+vhy/dJZUcAzJDOS12HAbzxH5ffHYFfKZ5S0MnRmuTKK88l2AFGN9Z5jhz9/O5Gnr/4Ru78cHItl+lLMTZR8hIUoykyOXNDPX0WHYX9jse2xMHtUwIZ89O0jvxH/Igyg3mS/UXiq36gZnL6NJYyhmBKqiCBuTEPHSuMb1zBA0h0UGkV0WTZUzk7pne7GFTlDO/k8oG0IPV8e3Q1rCQKPz9GqhfZ3SvkNC2EQi+DQqVgNNPalQc9Gn7S1ob/OXv7AbCEodT8NWXyBqh0tBiSPR1ycLV4iSWkz8pNfrYTJqh5RLw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TmnaNP6boAXwrjw4EHYYMYzS/v7AsOzv/WLCW67uhQ8=;
+ b=QTG1SN8tb74YOwVmwJ06rovYsejT12PZLS9D1aDKzUgiOrs11dVvQi07DEl559cLrcJmSGsIkmq/lC6RGxrqigrgYnenDRmjRDfy0fou/3P0Vi7XBO1jBiXzfPpHV4qOy4YLQwZ2nY7kLrrA/JStlZ/ZK+xMKZvoUiALV9aDfhub2GpnJBHUDme00F9Vacw0N/AWOhseDrmyY0tl+MgmLt5EHy1/bnauEs5tNhMYhXwNGhUeBxAEj8npVKD4i95lXHEYJiOQR7yOHl1rCiIb59DwS/74p1ijMV1O6LOoMYCBb8G7iWxGvzG/bxxGzCTYPbLr6Jgxd6yU07JQICeFmw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=nongnu.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TmnaNP6boAXwrjw4EHYYMYzS/v7AsOzv/WLCW67uhQ8=;
+ b=wgSLaEKpPHwupigjO599e3YfBF7n1DGlybKgqiMbgupoagdxmWoDvHOytczawqGy9AyB/MgEcfAf77cTZ9XlJ9Rv9p3ufpmQ0/viSdUcIGgyqKVE2763AMLeFJY2EXNm1i8lf6uUIRyn8ZROnQ0itKsSn1O42xyrQnmw9P93jDM=
+Received: from BN9PR03CA0610.namprd03.prod.outlook.com (2603:10b6:408:106::15)
+ by BY5PR12MB4306.namprd12.prod.outlook.com (2603:10b6:a03:206::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
+ 2026 21:39:48 +0000
+Received: from BN2PEPF0000A994.namprd04.prod.outlook.com
+ (2603:10b6:408:106:cafe::85) by BN9PR03CA0610.outlook.office365.com
+ (2603:10b6:408:106::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Sat, 5
+ Dec 2026 21:39:47 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BN2PEPF0000A994.mail.protection.outlook.com (10.167.248.136) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Sat, 5 Dec 2026 21:39:47 +0000
+Received: from speedway8455host.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sat, 5 Dec
+ 2026 15:39:47 -0600
+From: "Pratik R. Sampat" <prsampat@amd.com>
+To: <qemu-devel@nongnu.org>
+CC: <kvm@vger.kernel.org>, <michael.roth@amd.com>, <thomas.lendacky@amd.com>,
+	<ashish.kalra@amd.com>, <pbonzini@redhat.com>, <prsampat@amd.com>
+Subject: [Patch v2 0/4] i386/sev: SMT Protection for SEV-SNP guests
+Date: Sat, 5 Dec 2026 21:39:37 +0000
+Message-ID: <cover.1796503814.git.prsampat@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -111,78 +105,92 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN2PEPF0000A994:EE_|BY5PR12MB4306:EE_
+X-MS-Office365-Filtering-Correlation-Id: f8bbf750-43e8-4dee-da78-08df531848e5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|18002099003|261102123227099003|10067099003|260925021311599003|56012099006|260925022911599003|261028144727099003|261026140227099003|261021123027099003|261022075727099003|261021121427099003|260925021911599003|261022105027099003|261009223027099003|11063799006|6133799003|13003099007;
+X-Microsoft-Antispam-Message-Info:
+	FZ1bqqIM+Hr2MXxspWimz3F706E8cgCdtlvwvpuHkytSvjk0kKHQWcblPUcuEpR95H+En0aIvsC/zWYd7dwwYJAppOsZcc2ettLK4zdxCOZ3tZqAe7Rq7RhQIK4aCQAHOl3DbQ21N77GevXSIFhugdfKT1TARuvBNPTQT70f/E/F2AqVIsVWnMYF42MRxWBneWPDoGmcgj3GpX/i5Nqgt0NYegbo18rrv/GDILRpt0q2Rjlc08jB37znYDGh8EIA/6tQYV6WFn5YyigrMRJ3iyTXYOqK8kyNbNupdOETgWEU2DJCsZXnaAHabTXfyy+2VFJNoEJWLi9GIugHAwxWNhV5NBDFLBL2GG+nj4J1pHrVXNJs14y75hV7OkDVIDJ7SQxP1eXvzaBP6kSjTIwYq6MbjwzK7OV/LhSLimTEClNIlj+E4HarHzGY3vnkzN/HLa6es5FLozBsWbNUaZiP3aQvY10KTlVoCg00d98aJyR6H6v1ccLnYHHLuvZPMGc44H3SKm3GtLT73q1ro3EMHtuKlKD/6h6J4jVT1qki8QMcw3mRhiLONfCUeqKYun7mLb8rs6wbwB7+f5LZ/mazDQku5fhbMhAMxwzNfOldRn5b0mBPzA8YmUTVQQ2PYIdpHYYpQoSmrvfbZJg5hue4CA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(18002099003)(261102123227099003)(10067099003)(260925021311599003)(56012099006)(260925022911599003)(261028144727099003)(261026140227099003)(261021123027099003)(261022075727099003)(261021121427099003)(260925021911599003)(261022105027099003)(261009223027099003)(11063799006)(6133799003)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	lQTxIoJGNOl/kuu/o7IKm/hX0jT08SRKiaG/V+Co5sHjUli5XnLyEXtiTr3xFPlODlU6+4d+Vy/2ooHvL+bz9fBi4YY6bFWmWLbfvbhR3jnRvpxK2YDnIE1MuM0/zDLe55ahQ8+u5nemGPgisiHVSG5NznM0M4LHC/ypxKtmedXww48ZdSR9DqGTEsQ553pYAPYyf115jE990B8RGk6IfAU7Ui2FCHd07mVUHggUxI9GxFUgbbYBADDN8zPvIgI35ekQSHKlGiUrQtByRkDiiCPiRJcK60gkV+7eSjc799iu9gKBsUdqSJvwaQ7aNEew9yFOmGz4EP4rSAlX3nMaKA57iomrtQlcBNR/JUtDaYEhy+vCioLIKU3LKyzogqYmN1KzygvP3veIxpLTlGmOGXgczIiMRuN0vvcJDcRlUUdcP/U4j3+dvqXgyYvGxM3/
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 21:39:47.6819
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f8bbf750-43e8-4dee-da78-08df531848e5
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN2PEPF0000A994.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4306
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+SMT Protection (SMTP) protects an SEV-SNP guest on Zen 4+ systems from
+sibling side channels by requiring that, while one of its vCPUs is in
+guest mode, every SMT sibling thread on that physical core is HLT idle
+in host mode.
 
-For SOCK_SEQPACKET, virtio_transport_notify_poll_in() checks the number
-of queued bytes, so poll and epoll report the socket readable before the
-packet carrying EOM has arrived, while a nonblocking recv still fails
-with -EAGAIN. vsock_data_ready() also compares queued bytes with
-SO_RCVLOWAT, so a complete message shorter than SO_RCVLOWAT does not
-wake blocked poll or epoll waiters. Check for a complete message in
-notify_poll_in() for SEQPACKET, and apply SO_RCVLOWAT in
-vsock_data_ready() only to SOCK_STREAM, so SO_RCVLOWAT no longer affects
-SEQPACKET readiness and each SEQPACKET packet carrying data still
-triggers a data-ready callback.
+Enhanced SMT Protection (ESMTP) is an SEV-SNP feature on Zen5+ systems
+that lets a guest constrain what runs on the sibling thread of the core
+its vCPUs execute on. Each vCPU's VMSA carries a VCPU_ID and a
+VCPU_SIBLING_MASK, and hardware admits a VMRUN only when the sibling
+thread is idle in host mode or is running a vCPU that the mask permits.
 
-The issue was found by Claude Opus 5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex), this changelog with
-OpenAI GPT-6 (Codex) and Claude Opus 5.5, and both were reviewed by me.
+This series adds support to opt-in for [E]SMTP from KVM and engages core
+scheduling onto the vCPUs to either mint new cookies for each vCPU for
+SMTP or to bundle trusted siblings in one group for ESMTP.
 
-Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-v3: Keep a data-ready callback for each packet carrying data, since v2
-broke BPF sockmap verdicts on a two-fragment message, and use Bobby
-Eshleman's form for the threshold.
-v2: https://lore.kernel.org/all/20261203184926.10262-1-bugs@stellman-greene.com/
-v1: https://lore.kernel.org/all/20261202181307.73934-1-bugs@stellman-greene.com/
+Usage
+-----
+Requires patched Linux and edk2 builds. Launch an SEV-SNP guest with
+[E]SMTP enabled on the sev-snp-guest object:
 
-Tested on net 90ae4042bd9f in arm64 QEMU with KASAN and vsock
-loopback: with a test-only delay before EOM, poll/epoll reported
-readable while recv returned -EAGAIN on plain net but not on v3; a
-26-byte message under SO_RCVLOWAT=4096 woke poll/epoll only on v3; a
-BPF sockmap verdict saw both fragments on plain net and v3 but one on
-v2; vsock_test passed.
+  -object sev-snp-guest,id=sev0,cbitpos=51,reduced-phys-bits=1,smtp=on
 
-A reproducer is available on request.
- net/vmw_vsock/af_vsock.c                | 6 +++++-
- net/vmw_vsock/virtio_transport_common.c | 5 ++++-
- 2 files changed, 9 insertions(+), 2 deletions(-)
+Or,
 
-diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-index 1d7d53542724..8f3daee52d45 100644
---- a/net/vmw_vsock/af_vsock.c
-+++ b/net/vmw_vsock/af_vsock.c
-@@ -1118,8 +1118,12 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
- void vsock_data_ready(struct sock *sk)
- {
- 	struct vsock_sock *vsk = vsock_sk(sk);
-+	int target = 1;
- 
--	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
-+	if (sk->sk_type == SOCK_STREAM)
-+		target = sk->sk_rcvlowat;
-+
-+	if (vsock_stream_has_data(vsk) >= target ||
- 	    sock_flag(sk, SOCK_DONE))
- 		sk->sk_data_ready(sk);
- }
-diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index 1e762a480df4..7baab79d5808 100644
---- a/net/vmw_vsock/virtio_transport_common.c
-+++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -1107,7 +1107,10 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
- 				size_t target,
- 				bool *data_ready_now)
- {
--	*data_ready_now = vsock_stream_has_data(vsk) >= target;
-+	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
-+		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
-+	else
-+		*data_ready_now = vsock_stream_has_data(vsk) >= target;
- 
- 	return 0;
- }
+  -object sev-snp-guest,id=sev0,cbitpos=51,reduced-phys-bits=1,esmtp=on
+
+SMTP and ESMTP are mutually exclusive.
+
+Both SMTP and ESMTP are opt-in because they carry a performance cost as
+VMRUN stalls until the sibling runs work from a trusted vCPU or is in
+idle.
+
+The guest reports the feature in dmesg among the SNP feature names:
+
+  # dmesg | grep -i SEV
+  ... SEV-SNP ... SMTProt ...
+Or,
+  ... SEV-SNP ... ESMTProt ...
+
+v1..v2:
+* Added in SMT protection to support older class EPYC systems
+* Rebased with qemu master
+
+v1: https://lore.kernel.org/kvm/cover.1794935627.git.prsampat@amd.com/
+
+Pratik R. Sampat (4):
+  i386/sev: Introduce SMT Protection for SEV-SNP
+  i386/sev: Introduce Enhanced SMT Protection for SEV-SNP
+  i386/sev: Add core scheduling for SMT Protection
+  i386/sev: Add core scheduling for Enhanced SMT Protection
+
+ qapi/qom.json     |  16 ++++++-
+ target/i386/sev.c | 113 ++++++++++++++++++++++++++++++++++++++++++++++
+ target/i386/sev.h |   2 +
+ 3 files changed, 130 insertions(+), 1 deletion(-)
+
+-- 
+2.43.0
+
