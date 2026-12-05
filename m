@@ -1,163 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=40.107.130.50
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796436882;
-	b=BI07kRK3XLcD1T/FQuoBftwXHJdahKzzM6wVpLG+PZP3UO7gYJjM9Hhb1Wh8wBmb6pPV
-	 C/Jr3ke7ZPV2l/4t/ym7ZrA//023RsVGti6qv8lZOmVMgQAUqPjaUYyxeiRgwJXsv2t2X
-	 QZsOX52OFqN+nZxa+w5HwBPAqaOr8Zyi+0+hyJHd1t47x+jTP21kVN9cEnCdoBMf4WrkY
-	 eWLPuq0pfjT9RyJg/Lg56kC6aAVwMvEL7gl6YaNCn47AR8qkpT1GVnBh9O/COxfQTQhmR
-	 9hHTQ1Uu030sc0cy2DfByVqnuHWgwJGklK2V/GE7pqVJVuqCVDl3lh/pA5RsoUWSUYw==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796436882;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 Authentication-Results-Original:x-ms-traffictypediagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:x-checkrecipientrouted:
-	 nodisclaimer:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6DtScXM5R9ruOtzy5jlsXXap6IR+4w7/Jg7i2djh5SI=;
-	b=QElDwFhnk9aFIUmXS04oNNfvg3wXQ0KfYYYxAfPIL8Wk2Y6sflPNBq0wCXJJ9NPYRrkA
-	 ZQgaidFvJTTOBlvmF/dbk+pBmkSHHa4Xwrqi7MAJ6hX9L4RmHqosNDItoRWXEHGP1DCeS
-	 oBdu6xhkGLgFN1Fr7CGLKGIa3gNKTHg86CO4Kr6GBC6EkYqogTFNWiPP02oKo+7qSf+2O
-	 rliRGJR1wL6aI6R+ZITSKDo3Y7voIzrUeY0JHozskvVbyIyYrZ4vnLzKbl2WdUfgB2ZD7
-	 i4JGEj0E0JhuAKjvs8sIIRTE64PcTEy7Tlalhh+tpPQXbZIlld4bKKExK4RL+cQQFEw==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=MdQzdY6y;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=MdQzdY6y;
-	arc=pass header.oldest-pass=2 smtp.remote-ip=40.107.130.50
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011050.outbound.protection.outlook.com [40.107.130.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796437162;
+	b=G3jL1bp3RX/QCYHONf0AN5+n6BZqMKmSbR+HTBCn8jmNhl2ByPoFAU2KYzkyHfNtRSsq
+	 s1SGr4WcdjJt9pfbm+Hn6IByXcfxVA8vjTBLf4Ydo4ReAdGxf60W64BZcU/BEZ8rSLNh0
+	 lZ3ARYeKDS16jMzaXIki1AV49CVr9MIWyuwuRP5SMSGHCSRjcN8eM9g1lxO9qb2oZOxyi
+	 uHCRRkatCziZcwdR43OLYKLgazPByJhiF4yWXqgt5DYyhHdLHqEauU8Ds8wqMDXc1lVHe
+	 +omH6yk/WSbGUi+78FXhBtfrtYavklEc7P/vLLnwGscdlYo/c+v3+8e9J/EJi9rex2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796437162;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=UY3qG8kqyjzA7t1TzFuHyYfrY+nuIR9b+vDT/giNllA=;
+	b=x2/kvUfughGiXXGcmMgd5JjNHGTZhSDMXlSE4AKB74wFt6Kf+bOt2CHHcCcuc37i4VCm
+	 qUtlx4oLi0PCCE5LprB8bhoMXd27F+Nbr7s1IFaxS/d7t9PhJt+DsGVbrevTkVidgTySZ
+	 xEi3p/jl5wofP/k57lDI/IJDz3vsx0u+Lmo4Yeu0DEKfy7/Kft2Lhiw2GO+6MhLaTctdk
+	 nxEcZu5CMyD8Qfer0FSCwv0ZuxteeJEJXTEhzUkEGsgewv9bo4Luaan0ShsLJa6UcmW1R
+	 xUxp721Nnn1vkIkLneXNAqXWBG9gq/TteCWIxk6/8TuruSzQlx76kTNoT1GvSPKqMrw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqJYJ7CL;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB93606A32C
-	for <kvm@vger.kernel.org>; Sat,  5 Dec 2026 02:14:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDB93606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88632606A32F;
+	Sat,  5 Dec 2026 02:19:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88632606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=MdQzdY6y;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=MdQzdY6y
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=SCec9pAnBPU9kQAHi6BUyShTzLTRxMIJQC6AwB4VXXDOnyg7ReYk/GxbpmzANQbbqYza8E9w1ioIVEIYLzI+1ynBuZN3e1VyjVlkk+2K3ie/1Gnf2qhCuYKw60b5FuHQ/tscdMQM2ays9Rw2KCCoP4CEPEbY91RDn0NU2QvSSTw21no54zYFMp07+AAvoJrf8RHWrAyGYR7SLR/1Z8XrQajeMGmghnUnVtmK10v1ZDmxAZsl5Hd/ai7zbqu9VT54T3oO5q+kR+oDiIGEcQJfpFO0lUnv8VZfFdk3foNLqhHThJvs+8nj7r4+ow4Ghtwp/B0+IuAd/0w4pXEhf/jilw==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6DtScXM5R9ruOtzy5jlsXXap6IR+4w7/Jg7i2djh5SI=;
- b=esd4Z9u/+XGxKnftrX8gblq2OWSCYmV+PFOrViDpbh4hjIm97wJe0ptZhlHa4aGhSjP66nTUhGWH1ivhJMaeYhtMM9LbEUCKXrmLCdTlCJh4medqgKhkTQc/n9c1xtBbO825Z1kLBqbN9+XyKSzL/yEDxWaD1dDgK28jN8CadU6Y3BdtrvBWwy/wFGRIpng2dN/r8WmX6jdSyAHxlHBvqvEjBgFKbKGgxxtA0SIYEOsUxMQ3as9mZ48V5yjHKhbu88yubByvfap484ygwR7/DoKZOPtDmPA1RdNLyc5nsG6zwIgNvHw6o6UVAYqY62yJf85xAsQ+OtO+gvRtXPJV5w==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=arm.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
- dkim=pass (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6DtScXM5R9ruOtzy5jlsXXap6IR+4w7/Jg7i2djh5SI=;
- b=MdQzdY6yMQkZHuhSEC/vgWlkdsW3BV9K2j/VB/hOtkAp1AMIntvA2kyctd/5nkfezvtrVzoHh0zpM5e1FJPd0gL4rq03taWa8wevLz+hBd0DNfunzJXd3lXzu4szeFAycxiln2xgsx587SUCmuljSiw4ZpMxVQ0oEtoQjMtEu+k=
-Received: from PAZP264CA0095.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:1fb::19)
- by MMZPR08MB788820.eurprd08.prod.outlook.com (2603:10a6:190:52::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
- 2026 02:14:36 +0000
-Received: from MI3PEPF00008552.eurprd05.prod.outlook.com
- (2603:10a6:102:1fb:cafe::3e) by PAZP264CA0095.outlook.office365.com
- (2603:10a6:102:1fb::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Sat, 5
- Dec 2026 02:14:36 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- MI3PEPF00008552.mail.protection.outlook.com (10.167.240.6) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Sat, 5 Dec 2026 02:14:35 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xbupyNH0LV2dGYt+2NfK51JoUkrCHPQRBt+sAzbbKwSbpSLhLRGWapNMj6j/VV5d7VMHsitsayoUP6fe0JWYma5LroyKemMvm7KpfjXegFtRyG8uT/e5TdxYYNFVjq8NF+7zFGQgmt7oaqCVHAgofHQIVykCKIxmgFW9gh+BxQt23/wgVlt3fjxbBXUCTiymmBCfwMx7MS2jfardkjsxASzQ2kATXDI/m5UkQiAWsOfqVsS3duPiE7h7KpBf/s9/6Y1uxpk4LuwVjtbG417sL4gdKXPSVfkydhlz/24TCFCI1aEs6muqg+ARu0PmkJmiVq7PfZ0FDtw7ZzgCcbmSnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6DtScXM5R9ruOtzy5jlsXXap6IR+4w7/Jg7i2djh5SI=;
- b=lVXRuy7WIKDLhVNABq3/67oLcqeunaBScUSMpTMVJJCE5A7w9ItXQnrw/TR9iNYIF/qljOzKVU7ElupJsnsbm4aPoHrXm54mn0RiwUkGNT1x0Av+qFOrecWUboLVEDdHB9HFLXvN9Y1BJwo08IyeECYWmN/LruLIEWomWjlFLkrBjbEEfzP7gfzSFCFEIAlRd3CkRLTxdzmIgfLOJ164naWhHf/HD+1yV/UwSGzv6+ZDHZ/l9UcBgIWmrdfEoue9kV3UNZ6wbEhlEtbz9Mia2VWl+LacQWbOiAIBLi/h5cDMVTSQAxJXQ8u2GhWKpzw1Zk53wQTLL55XsX4N1oZECQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6DtScXM5R9ruOtzy5jlsXXap6IR+4w7/Jg7i2djh5SI=;
- b=MdQzdY6yMQkZHuhSEC/vgWlkdsW3BV9K2j/VB/hOtkAp1AMIntvA2kyctd/5nkfezvtrVzoHh0zpM5e1FJPd0gL4rq03taWa8wevLz+hBd0DNfunzJXd3lXzu4szeFAycxiln2xgsx587SUCmuljSiw4ZpMxVQ0oEtoQjMtEu+k=
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
- by MI9PR08MB328067.eurprd08.prod.outlook.com (2603:10a6:290:d4::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
- 2026 02:14:03 +0000
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0688.011; Sat, 5 Dec 2026
- 02:14:03 +0000
-From: Justin He <Justin.He@arm.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-CC: "kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>, "kvm@vger.kernel.org"
-	<kvm@vger.kernel.org>, Oliver Upton <oupton@kernel.org>, Marc Zyngier
-	<maz@kernel.org>, nd <nd@arm.com>
-Subject: RE: [PATCH v2 2/2] KVM: selftests: arm64: Test KVM_PRE_FAULT_MEMORY
- before first KVM_RUN
-Thread-Topic: [PATCH v2 2/2] KVM: selftests: arm64: Test KVM_PRE_FAULT_MEMORY
- before first KVM_RUN
-Thread-Index: AQHdg884jMcXN/f3BkuV0XghEc3fbrdMmyiAgAEZf9A=
-Date: Sat, 5 Dec 2026 02:14:02 +0000
-Message-ID:
- <AS2PR08MB9786393CC22AA395179EB3B9F7492@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261204090914.459990-1-justin.he@arm.com>
- <20261204090914.459990-3-justin.he@arm.com>
- <sashiko-outbox-249501@kernel.org>
-In-Reply-To: <sashiko-outbox-249501@kernel.org>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic:
-	AS2PR08MB9786:EE_|MI9PR08MB328067:EE_|MI3PEPF00008552:EE_|MMZPR08MB788820:EE_
-X-MS-Office365-Filtering-Correlation-Id: d37fcfdb-5e80-4ab3-2c9b-08df52758202
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|4143699003|11063799006|18002099003|22082099003|10067099003|261021121427099003|261102123227099003|56012099006|261028144727099003|261022075727099003|261022105027099003|261026140227099003|38070700021;
-X-Microsoft-Antispam-Message-Info-Original:
- 1cTNhOxmuUQIG/nOzsVc3oYzaWHfxagqR9e4TRHXbp2HRriA97Y/0Qlo9c4ROfYYlWvMOx+ushigC9se+YqtH83abO33bt3xiRGRurhiPucGOU64YvWrduVxrvlPmoXq2wYzio41VNGcGgp2xXS3eieeSA6DZ0jMnOZ69ECDldlSAa++Yocf1sDHAMOaPl6oPeFJW8VgTXMR/D8GRh8G/BB4uGulIy+yqoMD6GYH8q/3DObO9d4yzVjzZk1Zlchu7CiL0DqRxp8gkcAH+0OKC9HVgcxhF46LtYoYW4wnSZTjzowUHsMCeDP7YYwmIxLRgtiORAZy3UwLvuy8YnnQ8C+pmlo3NdOQl2PlVfk8vQSs15359fQAPKxbzA54VeVmUygMEVpH1b8NlzMvLZ3YelesQ49lh5rQMcJD0DLP97hCLRNjvuZXpMIS3BHltgYdgvxOHY66DIG7AFKJ1AvqYgNACJsiFbbcuJkMhEvAz9epAGx4XPftRglK4CmkKE48fW5qHdBibPK74VqS1BDGwd2Hz+RkGJBKnPsE1b7l2a42NjtPI6SFxebRivXN2pw4DzLwvcFz7LILIXWq9af0I0vAZSySx/W5M1E+QuDwyEUbEqhDklnlUEk7PB2K/p3Hx0tPjPDJON5OK6WpG0AEhlS9BpdMOxf1EHaj/E9Yoj435Cb3kzqN+SRSONbBqbG+xzBei6Q25RNlyR6tajHJ3Gf9t4EpIEJE1zWUsFnQG9Q=
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS2PR08MB9786.eurprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(4143699003)(11063799006)(18002099003)(22082099003)(10067099003)(261021121427099003)(261102123227099003)(56012099006)(261028144727099003)(261022075727099003)(261022105027099003)(261026140227099003)(38070700021);DIR:OUT;SFP:1101;
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqJYJ7CL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796437161; x=1827973161;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=UY3qG8kqyjzA7t1TzFuHyYfrY+nuIR9b+vDT/giNllA=;
+  b=XqJYJ7CLBdexmNz679JygaHKeAaVhhivbFn8q5tnglgZoh+N5l6hACZX
+   cFik9VTDxMBlo5s1bkSI+xTdyKEKXySXpw+fLfvM80asTV3hLaTPeEX43
+   E5n7ek3AEoHXJi4Powf0O7l/Dp0+5EfJt+55MVClqz7aPom1nPRYPhT5K
+   kk+qkDGnx4ewviTT1o1fj4lWvQ4ImhwJQod8TQYeOWsSJlf4zd8BPUujp
+   Cmh2zNWbzQYuXMxFlmjhiC+W1OhW+qVMZcfVEgb1nyTurenv+OXvXr7EL
+   c+IBfXzqKEh2Z/5WlXDLXdEfL9xTjy2kPU3q7YgKr2ynmvg9KQJrkbHMp
+   g==;
+X-CSE-ConnectionGUID: GCp75II8Qgya8lB1Ntp/Qw==
+X-CSE-MsgGUID: ef2rlACVRTqFIetQdarAsA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5406670"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5406670"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:19:20 -0800
+X-CSE-ConnectionGUID: X0aeOggARhOUy0+2EkbrFQ==
+X-CSE-MsgGUID: yi5f4g+CR067Hk1QRKni7Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14476874"
+Received: from blu2-mobl.ccr.corp.intel.com (HELO [10.124.249.52]) ([10.124.249.52])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:19:16 -0800
+Message-ID: <ba6e9695-51ae-4b9b-a10f-1257d69bb569@linux.intel.com>
+Date: Sat, 5 Dec 2026 10:19:13 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -167,48 +72,316 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
- d5aEiegVp7sQ2ZOtjrWUhzXtR36lUWTsYMY/xCcfbrIgFTH3Xlj+gVYzekr9ojuRdJ73ttEz5NT8xHj49aJ6fW7jjK+lh0+7mBesiWSUrSoyXX9fahOJVSE5vHexjszpm5zMppXaaxnG1PAzqWkW9ZGEsim1/+WM1x5shMuy7WX6xxCAvss+vlmc+LqIyeOmiwoF9IL2RG5NunkSYGW7lmnBXwckLoFLwNUz/NKq5mjz64nCMNi3o/48RItb0bF/FJ/Q+LspAvVLoEkWmUmw+1yWPuVOBD2kc2iqLmAYskM9ofB5TEaKFOCLsbGJPrXcSIUcc+Wa6yBu5S4shaX+Jw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR08MB328067
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- MI3PEPF00008552.eurprd05.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	1a91d1d2-2b10-4f56-8af8-08df52756ea2
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|14060799003|82310400026|35042699022|36860700016|23010399003|11063799006|4143699003|18002099003|22082099003|56012099006|10067099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|261021121427099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	KFCbYFJq1Lew3dz+hQP/t9YRDxExkG9GEkdOL7d0glx0G/umQIyq/nDOgaY18TBCFJBAEIwQcSD6a0gB0k8PgnWZjaitMbrKiKVxOokWPvsP0HgZ0DtjsuAE48sLjQa5daakMPcrYC1Y3eY+0QXAw2vuxOdFRNTDuDwhrmpe/ivCnKjcaIhPSjyy8qd4oQGqSPxncYOULnO3DXA46b7vXQel1IENpSFlpSKaMBClfEOUtiS7rX2UmkoGPy9DKkJNOl9KUEzJ3z8544CPtZFG2dXB1bYoyQ+3tXEc4vbOM/SRjbfPsPRCWfP3JKaXT78+M6tN8FYcth3EdBxhJmDZYpnN8yn8c/as4r4Swau15huJDmzE0vpTQC/lve+RqZU391/5UmlJeUssHuCY4VgTsBx9c/kBOpB/98DL1eyTHyRMinT3Lvb103RhRUAPo76nNJAgyrxc1wJ7rw/MrE2pM9ivoyYqvfu3I0a0DLRvXdFovFaDnQPTKx+476LIZ1RI0PyguyIO9+3H5yW45aCbd6V/CnGKuLSxV8Djzo9Gv2AN4EdAV+w4mzuU63cEjp1fZFwkEmTzsmWvgTJiiQbLPwYvW88kSYyiGNCkzapdoDCb9eLXprB522cGZtpEDLDJ7Q3ZzwgcFHRx27Pvbyyw843HuzsS5zQnFI8IW2v3oRn7/EWfltplAPWAU/bCdOJ/8A+zVAsPsrQyKLM/dfMWDA==
-X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(14060799003)(82310400026)(35042699022)(36860700016)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(56012099006)(10067099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	HQKzusENO2nuf6Kvu4lusVcwj1CG1nAdiAd9W13gG0nxTNqYh8Hd5v/QWcVSBzh6Ekqw6aOVx0ulMvUynSgnalJ09MfHsmbg3KDNviP1MY2N0ZIWszc5FLdkFIvi8UbH6NWHgMCywKP/Cw7V2I6SueOBg5dmdGU1tIDSVyl4E1QHC4v42PjHL+9d1OwvtLYDNjpK+OtYCF5Hr47DL8PtTylR777r6TGh2BkH2FFAGlnABdORNFwLCCJDY45hc3URvD972RpAWN3xwRAjVPaU6HRfRb7TAQlCB3EaNfq2SfPAArDw0kabW+MmnH9XhfGw8xHEOS2S/ApCCrmRVp2DSN9pHexyCiHC7nG80RpzjeoBcwYhfwxoSIrZCIVtcgYPVZGYF/egG8NQJUwJLwfUR2Yo0aR0OkEBP2/h6s8NPe6+0PYpoPPxPVLzIjxJ5Yjw
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 02:14:35.4003
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d37fcfdb-5e80-4ab3-2c9b-08df52758202
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MI3PEPF00008552.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MMZPR08MB788820
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Pranjal Shrivastava <praan@google.com>,
+ Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
+ Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+ Pratyush Yadav <pratyush@kernel.org>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>,
+ David Matlack <dmatlack@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Vipin Sharma
+ <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>,
+ Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
+Subject: Re: [PATCH v8 17/18] iommufd: Add APIs to preserve/unpreserve a vfio
+ cdev
+To: Samiullah Khawaja <skhawaja@google.com>, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ David Woodhouse <dwmw2@infradead.org>
+References: <20261123044949.3610702-1-skhawaja@google.com>
+ <20261123044949.3610702-18-skhawaja@google.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261123044949.3610702-18-skhawaja@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogc2FzaGlrby1ib3RAa2Vy
-bmVsLm9yZyA8c2FzaGlrby1ib3RAa2VybmVsLm9yZz4NCj4gU2VudDogRnJpZGF5LCBEZWNlbWJl
-ciA0LCAyMDI2IDU6MjUgUE0NCj4gVG86IEp1c3RpbiBIZSA8SnVzdGluLkhlQGFybS5jb20+DQo+
-IENjOiBrdm1hcm1AbGlzdHMubGludXguZGV2OyBrdm1Admdlci5rZXJuZWwub3JnOyBPbGl2ZXIg
-VXB0b24NCj4gPG91cHRvbkBrZXJuZWwub3JnPjsgTWFyYyBaeW5naWVyIDxtYXpAa2VybmVsLm9y
-Zz4NCj4gU3ViamVjdDogUmU6IFtQQVRDSCB2MiAyLzJdIEtWTTogc2VsZnRlc3RzOiBhcm02NDog
-VGVzdA0KPiBLVk1fUFJFX0ZBVUxUX01FTU9SWSBiZWZvcmUgZmlyc3QgS1ZNX1JVTg0KPiANCj4g
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwNCj4gaXNzdWUgdG8gY29uc2lkZXI6DQo+IC0gW01lZGl1bV0gS1ZNOiBzZWxm
-dGVzdHM6IHRlc3RfcHJlX2ZpcnN0X3J1bl9lbDEoKSB1c2VzIGd1ZXN0IHBhZ2Ugc2l6ZQ0KPiAg
-IGZvciBwcmUtZmF1bHQNCg0KSSByZXByb2R1Y2VkIHRoZSAtRUlOVkFMIGZhaWx1cmUgb24gYSA2
-NCBLaUIgaG9zdCBrZXJuZWwNCndpdGggdjIsIGFuZCBjb25maXJtZWQgdGhhdCBzd2l0Y2hpbmcg
-dGVzdF9wcmVfZmlyc3RfcnVuX2VsMSgpIHRvIHVzZQ0KZ2V0cGFnZXNpemUoKSBwYXNzZXMgb24g
-Ym90aCA0IEtpQiBhbmQgNjQgS2lCIGhvc3Qga2VybmVscy4gSSdsbA0KaW5jbHVkZSB0aGlzIGZp
-eCBpbiB2My4NCg0KX19fwqANCkJlc3QgUmVnYXJkcywNCkppYSBIZSAoSnVzdGluKQ0KDQo=
+On 11/23/2026 12:49 PM, Samiullah Khawaja wrote:
+> Add APIs that can be used to preserve and unpreserve a vfio cdev. Use
+> the APIs exported by the IOMMU core to preserve/unpreserve device.
+> 
+> The LUO token of the preserved iommufd is fetched and returned back to
+> the caller as that can be used during restore to get the restored
+> iommufd.
+> 
+> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
+> Reviewed-by: Pranjal Shrivastava <praan@google.com>
+> ---
+>   drivers/iommu/iommufd/device.c          | 154 ++++++++++++++++++++++++
+>   drivers/iommu/iommufd/iommufd_private.h |   3 +
+>   drivers/iommu/iommufd/liveupdate.c      |  26 ++++
+>   include/linux/iommufd.h                 |  27 +++++
+>   4 files changed, 210 insertions(+)
+> 
+> diff --git a/drivers/iommu/iommufd/device.c b/drivers/iommu/iommufd/device.c
+> index 1b0bdf57ac8a..ebfc96445f71 100644
+> --- a/drivers/iommu/iommufd/device.c
+> +++ b/drivers/iommu/iommufd/device.c
+> @@ -2,6 +2,7 @@
+>   /* Copyright (c) 2021-2022, NVIDIA CORPORATION & AFFILIATES
+>    */
+>   #include <linux/iommu.h>
+> +#include <linux/iommu-liveupdate.h>
+>   #include <linux/iommufd.h>
+>   #include <linux/pci-ats.h>
+>   #include <linux/slab.h>
+> @@ -686,6 +687,10 @@ int iommufd_hw_pagetable_attach(struct iommufd_hw_pagetable *hwpt,
+>   	int rc;
+>   
+>   	mutex_lock(&igroup->lock);
+> +	if (iommufd_device_is_preserved(idev)) {
+> +		rc = -EBUSY;
+> +		goto err_unlock;
+> +	}
+>   
+>   	attach = xa_cmpxchg(&igroup->pasid_attach, pasid, NULL,
+>   			    XA_ZERO_ENTRY, GFP_KERNEL);
+> @@ -869,6 +874,10 @@ iommufd_device_do_replace(struct iommufd_device *idev, ioasid_t pasid,
+>   	int rc;
+>   
+>   	mutex_lock(&igroup->lock);
+> +	if (iommufd_device_is_preserved(idev)) {
+> +		rc = -EBUSY;
+> +		goto err_unlock;
+> +	}
+>   
+>   	attach = xa_load(&igroup->pasid_attach, pasid);
+>   	if (!attach) {
+> @@ -1135,6 +1144,9 @@ void iommufd_device_detach(struct iommufd_device *idev, ioasid_t pasid)
+>   {
+>   	struct iommufd_hw_pagetable *hwpt;
+>   
+> +	if (pasid == IOMMU_NO_PASID)
+> +		iommufd_device_unpreserve(idev);
+
+Could you add a comment explaining why detaching IOMMU_NO_PASID silently
+unpreserves the device?
+
+> +
+>   	hwpt = iommufd_hw_pagetable_detach(idev, pasid);
+
+This also races with iommufd_device_preserve(). igroup->lock is dropped
+between iommufd_device_unpreserve() and iommufd_hw_pagetable_detach(),
+so a concurrent iommufd_device_preserve() can slip into that window, see
+the device still attached, and succeed. The device then ends up detached
+while still marked as preserved.
+
+>   	if (!hwpt)
+>   		return;
+> @@ -1749,3 +1761,145 @@ int iommufd_get_hw_info(struct iommufd_ucmd *ucmd)
+>   	iommufd_put_object(ucmd->ictx, &idev->obj);
+>   	return rc;
+>   }
+> +
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +static bool _iommufd_device_has_pasid_attachments(struct iommufd_device *idev)
+> +{
+> +	struct iommufd_group *igroup = idev->igroup;
+> +	unsigned long start = IOMMU_NO_PASID;
+> +
+> +	if (xa_find_after(&igroup->pasid_attach, &start, UINT_MAX, XA_PRESENT))
+> +		return true;
+> +
+> +	return false;
+
+Nit: this can simply be
+
+         return xa_find_after(...) != NULL;
+
+?
+
+Also, how about dropping the leading underscore. There is no non-
+underscore version of this helper.
+
+> +}
+> +
+> +/**
+> + * iommufd_device_preserve() - Preserve an iommufd device across live update
+> + * @s: Live update session
+> + * @idev: Target iommufd device
+> + * @iommufd_tokenp: Pointer to store outgoing iommufd token
+> + *
+> + * Return: 0 on success, or negative error code.
+> + */
+> +int iommufd_device_preserve(struct liveupdate_session *s,
+> +			    struct iommufd_device *idev,
+> +			    u64 *iommufd_tokenp)
+> +{
+> +	struct iommufd_hwpt_paging *hwpt_paging;
+> +	struct iommufd_hw_pagetable *hwpt;
+> +	struct iommufd_attach *attach;
+> +	struct iommufd_group *igroup;
+> +	int ret;
+> +
+> +	if (!idev)
+> +		return -EINVAL;
+> +
+> +	if (iommufd_device_is_noiommu(idev))
+> +		return -EOPNOTSUPP;
+> +
+> +	igroup = idev->igroup;
+> +	mutex_lock(&igroup->lock);
+> +	if (idev->liveupdate_preserved) {
+> +		ret = -EBUSY;
+> +		goto out;
+> +	}
+> +
+> +	if (_iommufd_device_has_pasid_attachments(idev)) {
+> +		ret = -EOPNOTSUPP;
+> +		goto out;
+> +	}
+> +
+> +	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
+> +	if (!attach) {
+> +		ret = -ENOENT;
+> +		goto out;
+> +	}
+> +
+> +	if (!xa_load(&attach->device_array, idev->obj.id)) {
+> +		ret = -ENOENT;
+> +		goto out;
+> +	}
+> +
+> +	hwpt = attach->hwpt;
+> +	if (!hwpt_is_paging(hwpt)) {
+> +		ret = -EOPNOTSUPP;
+> +		goto out;
+> +	}
+> +
+> +	hwpt_paging = to_hwpt_paging(hwpt);
+> +	ret = liveupdate_get_token_outgoing(s, idev->ictx->file, iommufd_tokenp);
+> +	if (ret)
+> +		goto out;
+> +
+> +	if (!hwpt_paging->liveupdate_preserved) {
+> +		ret = -EINVAL;
+> +		goto out;
+> +	}
+> +
+> +	ret = iommu_preserve_device(hwpt_paging->common.domain,
+> +				    idev->dev,
+> +				    *iommufd_tokenp);
+> +
+> +	if (!ret)
+> +		idev->liveupdate_preserved = true;
+> +out:
+> +	mutex_unlock(&igroup->lock);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(iommufd_device_preserve, "IOMMUFD");
+> +
+> +/**
+> + * iommufd_device_unpreserve() - Unpreserve an iommufd device
+> + * @idev: Target iommufd device
+> + */
+> +void iommufd_device_unpreserve(struct iommufd_device *idev)
+> +{
+> +	struct iommufd_hwpt_paging *hwpt_paging;
+> +	struct iommufd_hw_pagetable *hwpt;
+> +	struct iommufd_attach *attach;
+> +	struct iommufd_group *igroup;
+> +
+> +	if (!idev)
+> +		return;
+> +
+> +	igroup = idev->igroup;
+> +	mutex_lock(&igroup->lock);
+> +	if (!idev->liveupdate_preserved)
+> +		goto out;
+> +
+> +	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
+> +	if (!attach) {
+> +		WARN(1, "IOMMU_NO_PASID attachment not found");
+> +		goto out;
+> +	}
+> +
+> +	hwpt = attach->hwpt;
+> +	if (WARN(!hwpt_is_paging(hwpt), "Attached HWPT is not a paging HWPT"))
+> +		goto out;
+> +
+> +	hwpt_paging = to_hwpt_paging(hwpt);
+> +	if (!hwpt_paging->liveupdate_preserved) {
+> +		WARN(1, "Attached domain is not preserved");
+> +		goto out;
+> +	}
+> +
+> +	iommu_unpreserve_device(idev->dev);
+> +	idev->liveupdate_preserved = false;
+> +out:
+> +	mutex_unlock(&igroup->lock);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(iommufd_device_unpreserve, "IOMMUFD");
+> +
+> +/**
+> + * iommufd_device_is_preserved() - Check if an iommufd device is preserved
+> + * @idev: Target iommufd device
+> + *
+> + * Return: true if preserved, false otherwise.
+> + */
+> +bool iommufd_device_is_preserved(struct iommufd_device *idev)
+> +{
+> +	return idev && idev->liveupdate_preserved;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(iommufd_device_is_preserved, "IOMMUFD");
+> +#endif
+
+[...]
+
+> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
+> index 3087f5b2def8..1ad2a21cfcdf 100644
+> --- a/include/linux/iommufd.h
+> +++ b/include/linux/iommufd.h
+> @@ -9,6 +9,7 @@
+>   #include <linux/err.h>
+>   #include <linux/errno.h>
+>   #include <linux/iommu.h>
+> +#include <linux/liveupdate.h>
+
+Nit: Would a forward declaration of "struct liveupdate_session;" be
+enough here? There seems to be no need to pull liveupdate.h into every
+user of linux/iommufd.h.
+
+>   #include <linux/refcount.h>
+>   #include <linux/types.h>
+>   #include <linux/xarray.h>
+> @@ -215,6 +216,14 @@ int iommufd_access_rw(struct iommufd_access *access, unsigned long iova,
+>   int iommufd_vfio_compat_ioas_get_id(struct iommufd_ctx *ictx, u32 *out_ioas_id);
+>   int iommufd_vfio_compat_ioas_create(struct iommufd_ctx *ictx);
+>   int iommufd_vfio_compat_set_no_iommu(struct iommufd_ctx *ictx);
+> +
+> +#ifdef CONFIG_IOMMU_LIVEUPDATE
+> +int iommufd_device_preserve(struct liveupdate_session *s,
+> +			    struct iommufd_device *idev,
+> +			    u64 *iommufd_tokenp);
+> +void iommufd_device_unpreserve(struct iommufd_device *idev);
+> +bool iommufd_device_is_preserved(struct iommufd_device *idev);
+> +#endif
+>   #else /* !CONFIG_IOMMUFD */
+>   static inline struct iommufd_ctx *iommufd_ctx_from_file(struct file *file)
+>   {
+> @@ -399,4 +408,22 @@ static inline void iommufd_viommu_destroy_mmap(struct iommufd_viommu *viommu,
+>   {
+>   	_iommufd_destroy_mmap(viommu->ictx, &viommu->obj, offset);
+>   }
+> +
+> +#if !IS_ENABLED(CONFIG_IOMMU_LIVEUPDATE) || !IS_ENABLED(CONFIG_IOMMUFD)
+> +static inline int iommufd_device_preserve(struct liveupdate_session *s,
+> +					  struct iommufd_device *idev,
+> +					  u64 *iommufd_tokenp)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline void iommufd_device_unpreserve(struct iommufd_device *idev)
+> +{
+> +}
+> +
+> +static inline bool iommufd_device_is_preserved(struct iommufd_device *idev)
+> +{
+> +	return false;
+> +}
+> +#endif
+>   #endif
+
+Thanks,
+baolu
