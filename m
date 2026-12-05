@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.9
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796510123;
-	b=ltV2GnGAyq1Fo2ZpMuN9jiNpzRofv76w+E/CgCORqI17uWmItzDGMEiklTRi0xvOkmsm
-	 clhsthSY72dpVvKPwqT1/qZE1YclyXVKNb1eG2j7W55iMiKK6RNE+WbNqZceQeMH8nFGp
-	 rd6L4Q310iCvQH6mTOq4bGfGyQDgxeCzqSwWBaGhLK3ZLpPdSEe0/NbwtgY6vOG010IbH
-	 EkK/lWjowM7PMs5gs05ukTAlTeewetzNgSejIPl4ZTLY2vUiLLaF75p/r97h5rKle1xwu
-	 bUeq6/08lldiponTZDEguTKcTJGd3m0BPcpI/kvSsk6BuyZG5aKkHrVbGsSinRFqP7Q==
+	t=1796510144;
+	b=xHcOWr8wVtrjxqv5nme1ZP4MMeyWpJt4zI4UJHVlNBhVczrX/xHIlTGzmDQZpvZSM7Gj
+	 yfUQbIq8XCPs3hIdegQCl2VpexGlefsomZgN1wXrxLAydW7httJC6bp6sdpUndHO/o15R
+	 GYcRWw+76tsamx/tfImjghQ2b0KrjhrhtkLELyJ+gvtUc5WW3H2Qb1Ecg/FTlyY2/6ry9
+	 Sk/F7R8n7kQAuN1b1y+5fiv4R121vysPAV2YDE/ivSo0HvYpoSpQ990BgzMeZERM/6HNN
+	 gzdTh5ifEnbjzovzv1Z2nDSTNYeEinvgrgD4OL6hD2SPbTPFENNxQWaV2U67+p1No+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796510123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796510144;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ydrMlikItDsOpDU4cpJmhHCsJHfRzy/yndb9zPT9do8=;
-	b=WquQ6lSAi0tFK/x0NfevAfbyGcLjWDuZkZFhme+J8bHxADZDRrt1jwckBqZtsYNMeKZ8
-	 +vvVo7n/IWtp6wHRc2Vv5k23ZdpEWNXDshNL4opek9iqqsmU1zMNpjk3BZ3XlXfjfFGuJ
-	 mrgnyqR5smfrxu+PVo87C9E/6M7q/6ZlMv1CPbWfqLTRslysSOkXvXBXLOfN1RuNjW2Ib
-	 jr2r6kY525Z+8gvdhLDYmoyRF511IPbPwErk/jdCD0WXO9Xnk/lZIiqA575NT+WvQecU8
-	 qT0Og/Drb2MjugUfBgOjO4MPIhRDBPn0ujDf1lPCg3UeUzAbS6t45eNkcFGeIGQQgMg==
+	bh=6tg5QmpuL9auyHklc8wiMThVgdeUwNRqgJ65RarkqRs=;
+	b=L0U+Qy0NCBXJ8PwSBcE59KGFRsryDFQNQ+3d7GAp965eLzp309Tg8OrDA1TMy2A83KPA
+	 eMEYRq0w791K/E5ie0MtoHyfIlbJm3bDB+LbrMIFuaJd6VraRaRg8IhIWQ1pHiZOsFxr4
+	 /UjIPQ/0w9E6XV92E9HXQts7HJrUPwLDWQtZ1fhocoJXolvIQzavNHG2jyYM075LjYeoW
+	 h+BbU/ArdKFPxuIOJkBb8X8j/G5XQjCmbOlqKhnmKZFDaMYbNjBfmHGED4b8q9TzPCwDA
+	 JtQvcw7Cz78InUBGbZ2EJq2x7rorTm7XqwI3zvn2XHHEuipjY8pV9ZXEhrp9ZhC+WBg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Oy72JJ4S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.53
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013053.outbound.protection.outlook.com [40.93.196.53])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Xq+2SfAJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.9
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013009.outbound.protection.outlook.com [40.107.201.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74889606A31F;
-	Sat,  5 Dec 2026 22:35:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74889606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B7EA606A336;
+	Sat,  5 Dec 2026 22:35:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B7EA606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Oy72JJ4S
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Xq+2SfAJ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DzzHj3o/VFt2Nj6KOzOcFGI8QRmDFPPmHmcTde8z5ona+SUjTjSIwarLixkuJQltSnGEinGn7wJyBp1M6+jUa55ySDln4gfICRak8kvNvmlBqQzvl6v/IJRbLoG/+mZV4ixIR5kx2FhClP22LEnMP2rSn6WGohZnF2bDI7R0XhtFYXE+Jb9dPUCzO3PuS1rPL+E2GNn4lJFdie2ThgIai/IoeXvnK/vo9t+d+Ziw4sQ2OaxL+slx4qk9A5KwbTXQ4X1lSS+yrHtljzPAKeGoZo9SEjU3y+i8/m2SG+c2utA6hFc/nUbtkascnCMDIUTS+P6CKokEe7xCmwDsSH3pUw==
+ b=hmCm314ChdI/2aj03pWSsi/uRWFQAQxyLTc8+geHtd1N3qNVSFwXjSs0iAuwR7jnksakDg7GUKdzRFafHsLV4UTNFAdRdZFNpezYYcWBKaHFDD7CIZ3GdwtRgwb9P5B8mLU47leZGRVeiT9nu1ZKUVgUk/YFMjd0yeoL3WjwCeLAy8R95jlYW4VO5GRQjzGw0khC9On//+J+pRcd+zZXL4uDboUMPt7oe1dtSdpbffIPTObP3MyVMkE3cZLzW//T7v+ZfgQjtSN2hANFzjSy2NBsO77KcqfKa+X8JDfwwSYu8PS9xoH94OydCs1Sy9WSx1+M4nDgFA7DIHMsMnSBUw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ydrMlikItDsOpDU4cpJmhHCsJHfRzy/yndb9zPT9do8=;
- b=fmqfv8QI8jem1IiK+je5M7raDk55gxaH9o7nJKMBT9a4UV+F6cJb1R8M0MqHhp1aAPe/A3GKdAN8WP9PmshPJQz1IqSCGMmJmCWEmUWOKRPGlYtgk2BVyngzk7EqQKqMOno9OCzwOPxNdyaJ4EvSg6yxIOk+yDtE2tacyNfEwV6TNOjisM96VObXB35NRHlzac8y3ohwKCfpmBTp76iIFu8QjPinrCqgkf+ZZVf4UOQl/qBg6BUyqkVOqoNf7hFUWfUbMaxSD0AzX0yHwcPLosv6NZ8LCn60Xblos2jlvAmPopvNEWkjlb39mbq120Kq598S1U87CXitWLIxjOUyKg==
+ bh=6tg5QmpuL9auyHklc8wiMThVgdeUwNRqgJ65RarkqRs=;
+ b=s2v5tRI1XxJlY+oewhh0MhygdN4jb0ePLN0zZUGoCaSHZOQ56yPuRFbu/UU7/F0q/5jqWy15mrsqolV2ksMKL8bIX4HTSW8W6ujxT8212EDnDh8GvHxSXN3CQB3Pqcvo97IsUUqlX8kIhAuk4PLNhHkTm6nX6LgKCzWo82BT0r5y/HgIIzucRmXsW0UWey/+9ioOx2gQzWzL5sDh3x4LKxtmNOQ2T97itgaZMDApeotpnjgUP+XQqEOCHfxtNj32f9uoJZkb9UX6IuGbVkmP0g6kDCzWR9R4aMO4c14rqs+5mSzz3LglyUwHOCYhdUuuCxvBEyMkHE+0wpot0/45yA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ydrMlikItDsOpDU4cpJmhHCsJHfRzy/yndb9zPT9do8=;
- b=Oy72JJ4ShtSANIw+wQuy2eAQFVmzlvHvJNgSf2Yqujwv7JFGiElJ+x7gvA/o6KV8G0kR4UxyrdYdRJiFXnt7d9ekD/+/ZYpbGK8nArDvn76rZsDAvdrokUbhTN9Q3Dp9GtLZSTPA4oXcDyNvEDDEJxdjcXnXOLTlP8mPvmQK21w=
-Received: from BN0PR04CA0041.namprd04.prod.outlook.com (2603:10b6:408:e8::16)
- by PH8PR12MB6865.namprd12.prod.outlook.com (2603:10b6:510:1c8::15) with
+ bh=6tg5QmpuL9auyHklc8wiMThVgdeUwNRqgJ65RarkqRs=;
+ b=Xq+2SfAJJQS6U/6o4ahxGbmfk4CS9sDViBEbCXFGPG9FMArgXdsSbAnG5NfPMjNyZrBR9NVZKep1aS7c5bKCTatwRHc5TlMgkjzJAaqmjY6ZJZKciWOHAZWT5IPfyDplWER3bU3z4gWuVGkMiG9aN6kxvh/BsBtznOXMPC+OaVw=
+Received: from BN0PR02CA0040.namprd02.prod.outlook.com (2603:10b6:408:e5::15)
+ by IA4PR12MB480337.namprd12.prod.outlook.com (2603:10b6:207:105::17) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Sat, 5 Dec
- 2026 22:35:18 +0000
-Received: from LV8PEPF0000005B.namprd02.prod.outlook.com
- (2603:10b6:408:e8:cafe::3) by BN0PR04CA0041.outlook.office365.com
- (2603:10b6:408:e8::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
+ 2026 22:35:40 +0000
+Received: from LV8PEPF00000060.namprd02.prod.outlook.com
+ (2603:10b6:408:e5:cafe::88) by BN0PR02CA0040.outlook.office365.com
+ (2603:10b6:408:e5::15) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Sat, 5
- Dec 2026 22:35:18 +0000
+ Dec 2026 22:35:40 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,13 +80,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- LV8PEPF0000005B.mail.protection.outlook.com (10.167.245.136) with Microsoft
+ LV8PEPF00000060.mail.protection.outlook.com (10.167.245.139) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Sat, 5 Dec 2026 22:35:17 +0000
+ 15.21.709.6 via Frontend Transport; Sat, 5 Dec 2026 22:35:40 +0000
 Received: from speedway8455host.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sat, 5 Dec
- 2026 16:35:17 -0600
+ 2026 16:35:39 -0600
 From: "Pratik R. Sampat" <prsampat@amd.com>
 To: <x86@kernel.org>, <kvm@vger.kernel.org>, <linux-doc@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>
@@ -95,9 +95,9 @@ CC: <tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
 	<wei.liu@kernel.org>, <seanjc@google.com>, <pbonzini@redhat.com>,
 	<thomas.lendacky@amd.com>, <kim.phillips@amd.com>, <nikunj@amd.com>,
 	<michael.roth@amd.com>, <ashish.kalra@amd.com>, <prsampat@amd.com>
-Subject: [Patch v6 1/3] KVM: SVM: Re-queue events that were never injected
-Date: Sat, 5 Dec 2026 22:34:58 +0000
-Message-ID: <d9dbf6391daef316ece8230ce836b8b1f1c6ec03.1796503783.git.prsampat@amd.com>
+Subject: [Patch v6 3/3] KVM: SVM: Add host support for Enhanced SMT Protection
+Date: Sat, 5 Dec 2026 22:35:00 +0000
+Message-ID: <faf50c7c33e58394b725c5528961dae8335c9536.1796503783.git.prsampat@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796503783.git.prsampat@amd.com>
 References: <cover.1796503783.git.prsampat@amd.com>
@@ -116,142 +116,283 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PEPF0000005B:EE_|PH8PR12MB6865:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0c980f1e-6fde-470f-6bbd-08df532009d5
+X-MS-TrafficTypeDiagnostic: LV8PEPF00000060:EE_|IA4PR12MB480337:EE_
+X-MS-Office365-Filtering-Correlation-Id: 491eb577-43e1-49f0-653d-08df5320170a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|376014|1800799024|7416014|11063799006|6133799003|261009223027099003|18002099003|22082099003|56012099006|261102123227099003|261022105027099003|261021123027099003|261022075727099003|261021121427099003|261028144727099003|261026140227099003|261026121527099003|10067099003;
+	BCL:0;ARA:13230040|82310400026|36860700016|7416014|376014|23010399003|1800799024|10067099003|56012099006|261009223027099003|11063799006|3023799007|261022075727099003|261022105027099003|261026140227099003|261021121427099003|261021123027099003|261028144727099003|261026121527099003|261102123227099003|6133799003|22082099003|18002099003;
 X-Microsoft-Antispam-Message-Info:
-	qDyqmXhQ+RhLk7r0fsaBIXKkXHmqgH4mrcdXjSWFrqwipiwctfuJvGuI8O7iZbC0k+3BcpNnQs3sk5CIIG+nM0zkRncwHoJHfLAA9MZj03YSjEe/aJZuIxlCYdEVyyRjGxplbXRveiB24ixxcaTc4pLTbLcJ1P4GdgPu69iv8Wts/zSoEH+v6ri2t/VXy+PczxBSuEl7V1o1LjgWBHJt9RbhdVcj8mosW6/wmz8OWKipKjW/RD3iJZkgsfgCGwIQxOA+AdsNzalTiIRCauco00uKOt0fM+a+0HPnD9DMgopzjqNXnEOI35Gm6TmoTLzgkD+l8UigVk5dUd9UqPz8HabrYJ4oslAzvL9dJK2Lc0h/7n2a4oduqi2Ie3MVOGlBS3lO9YFqDWjGHlcRGuvqrhS8IJd8e491BkSvlVfjCgdSopv/wGBzXPEcYvQXmq2guZRnUWLMgXtam2j/4hhZQ1p58j57tc+Zx/Qb+KtATeO02eG+WJ7YBYt11KJIbEB2WKoSQMXElDr8tgS9RNk0GSbBm6hb49rkMTIkMZPJUT0dZPvFEcfw2fKzlcEnYFdDt+DbXHchsI58CJ2QbpqIT+Gh4XhlgL4CfqgjGAJTi+WXKzYG3GoWOIQFhKro1WXVzRdCKb61ti4NxnX27w2CrHTeHZ4d7+7k4D3g+9G3wI/jx5tCGhZT9Uhf+kgP/pUIaseI6Psmfi4MVJtOpF6COA==
+	cD0c6wT5ZD9gJwN/raj/9ZCymIH9TNEkqRst8ogb7OBm4HKV+3jcP0qgcboc3Dbjm9egGUjsiWjxxP7eCUcJf51TMjWYTrcX9V5Gzu1yr5S5Q44YQIoChmbaqCZX4f4NGP9WBUBcmmOLdj+IIWEM5yz6EVqUrMISLafkrbF04ynGzKNTVoH+i9Wy97vONUOqZ1FKmQOtbf3xyo1qjgX9FAJknCcTpr510Sw2ngq82Qk017n6zw0uFJSXu8B4Qy20YqJ03NGuNFwWiMQi7H2QTTcCBISMCpSc+tqbDojdENF1ghS3RMwtD4i30rWHyvnZX7xwPMwCFPYsjIqSSsnQ+HjWFkTW3p+boq8ApeQxhcf+T1R4oKiv6WdWQZ0PEE5GX+M1skJobRLVdEM0WmZN5cBq/31tuzsPCt3Qjp+YnG2hyN1Wr/w81/xioLib5dZdrCXbMVMxpKXFGYFOGk6ui/sQKrBFLzUFCQqqmToQc3UR002zKsa2OGxLxZ1i4KK1LhFl3Gn4W08De5md7dOmKosCTLHydux5IIscXtkvFZHoL+saL//sTDMbrseISB9Xa11Ib9shiv6P356Ro3EBDvCQah+8Fg+gxC96DHGgEk69rhDnXVgMjuBsJWnPbY1HasMzOYsWVtXTk9pt+qqAhlUFKTt8VQB8niNfpqfhMUmFHvz5l0U1TF2i6GQuUlwld3XEbNcJoE8ucQXOhR51Jw==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(376014)(1800799024)(7416014)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261022105027099003)(261021123027099003)(261022075727099003)(261021121427099003)(261028144727099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(7416014)(376014)(23010399003)(1800799024)(10067099003)(56012099006)(261009223027099003)(11063799006)(3023799007)(261022075727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261021123027099003)(261028144727099003)(261026121527099003)(261102123227099003)(6133799003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	MifzgkyT+x3v0jvvbTSmv65e/IGo6h3+/5fsTUiUZwTTi4vN/aRKSYV1vN6N+Mc250Sole4rSOKCMqmCkwjzlblJFgQKWXrKrlA+zim93e9UuhnuTCaDIxRLODF/Bx0kQ2QB/ETswW4G3jCLECgGiO+y2Mlla0HGDUFXEa5R2VmtwLU3rSQIalkivq3oO4oxpMKrN7sAq0T7mh7V3prW/YziKl9GMlLoUgDfM9c7LqEu+JsIRlpDevEI5lqX9OF2dTcIR2SHtSZawSABqlEahqNU+b1PVpEDiAn5GreRnxM/cCPEsbg49fzhzah4dfcvCfGbfcOxGjA9xGGIOCucMi/tLobccwwZhLtPYTceg7O3g6eECQ+UqTkOM+4825FKVvdYOFAivUOJyq3rfZ4irqvqWQMEzoCqlQzBgGdd6OPmEbccFMMBRezd9JdNDuNo
+	Qa4d4WOZ5DFByWW/859zavGRtnxlWi/kCTk5caYeVTaE/soQ0Cfpr7FlKk2y/03LHC7rMVSKZS01r3cEdWgpYJKgfs7cwadE3xObzFWy3ZzvlVtEwKnW7jbo/c4BtnuumcH89S07VXMuSm0sI5rG6yX8zZxuYrKCxzKHdjNJSrIQPXgLYYAmRDNFFJXaq63jyOT/5lrgFI/VWKKNg3oCQgNSsRlbNQtefaTXbC2T3xQOtXdUW82SjWHWQ2jhuraSlxjJGw997LjBPnx7Kx1yVAGP65eUD31rXS8qUPYLthepk5uyqSql+1yVVKvhPhC+YYt+oKMjySg44iTB05g8OkcF2k0NMRH87bXmYwZQK0EFx/i9qio4ChD6d+rFkaDQIjcYj6CqK6bKGmEh1ExMhUv0MDRN+EtDM+bo+bhYefLB/gSlXyMm7FB/Mr3jHrNV
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 22:35:17.8513
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 22:35:40.0051
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0c980f1e-6fde-470f-6bbd-08df532009d5
+X-MS-Exchange-CrossTenant-Network-Message-Id: 491eb577-43e1-49f0-653d-08df5320170a
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	LV8PEPF0000005B.namprd02.prod.outlook.com
+	LV8PEPF00000060.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6865
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB480337
 
-When injecting an event into the guest via the event_inj field, a
-non-zero event_inj value on #VMEXIT means that the hardware was not able
-to inject the event into the guest.  This used to only occur for the
-VMEXIT_INVALID intercept code, which was a fatal error and resulted in
-the guest being torn down.
+Enhanced SMT Protection (ESMTP) protects an SEV-SNP guest for ZEN 5+
+systems from SMT side channels by requiring that, while a vCPU is in
+guest mode, its SMT sibling thread is either idle in host mode or
+executing a vCPU the guest has declared to be a legal sibling. A legal
+sibling is another ESMTP vCPU of the same guest that carries the same
+VCPU_SIBLING_MASK and agrees on VCPU_ID outside that mask.
 
-SMT protection (SMTP) and Enhanced SMT Protection (ESMTP) invalidates
-that assumption.  When enabled, VMRUN doesn't enter guest mode
-immediately; it stalls at a synchronization point until every sibling
-thread is either idle or has executed VMRUN for a legal sibling vCPU.
-If a timeout / illegal sibling exit / interrupt arrives while VMRUN is
-stalled, VMRUN can now terminate with the corresponding #VMEXIT
-intercept code, without entering guest mode, and thus without injecting
-the event.
+Hardware enforces this at VMRUN, which no longer enters guest mode right
+away but stalls until the condition holds. Three new exits report that it
+could not be met, all of them non-fatal:
 
-For example, on a 2-way SMT core running vCPU0 on thread 0 and vCPU1 on
-thread 1:
-  Thread 0 (vCPU0)                         Thread 1 (vCPU1)
-  ----------------                         ----------------
-  Interrupt A injected to the guest             in host
-  VMRUN                                           |
-    |                                             |
-    v                                             |
-  Stall waiting for sibling                       |
-    |                                             |
-    |  host INTR arrives on thread 0              |
-    |  while it waits                             |
-    |                                             |
-    v                                             |
-  #VMEXIT                                         v
-  Interrupt B injected to the guest              idle
-  VMRUN
+ESMTP_ILLSIB: a sibling thread is running a vCPU that is not a legal
+sibling of this one.
 
-In this case injecting interrupt B clobbers the last event. Interrupt A
-is never delivered and lost forever.
+ESMTP_TIMEOUT: the stall exceeded the timeout programmed in the VMCB. The
+timer bounds how long VMRUN waits for the core to settle. A module
+parameter exposes an interface to program this timer.
 
-Therefore, in preparation for [E]SMTP support, accommodate for
-potentially lost interrupts by detecting an undelivered injected event
-and re-queuing it so as not to lose the event.
+ESMTP_RETRY: If DBREQ is detected, VMRUN exits. ESMTP_RETRY indicates an
+internal event and the hypervisor should execute a VMRUN.
 
-svm_cancel_injection() already recovers a staged event this way and
-becomes redundant, so fold it in.
+ESMTP synchronizes exits as well: when one thread leaves guest mode,
+hardware kicks any sibling that is still running guest code by writing
+the IDLE_WAKEUP_ICR MSR value to the APIC ICR. Program IDLE_WAKEUP_ICR
+when ESMTP is supported, as is already done for SMT Protection.
+
+ESMTP and SMT Protection are mutually exclusive, and VMRUN fails with
+VMEXIT_INVALID if both are set, so reject KVM_SEV_INIT2 requests that
+ask for both.
+
+Refer to the AMD64 APM Vol 2, section "AMD64 Enhanced SMT Protection".
 
 Reviewed-by: Tom Lendacky <thomas.lendacky@amd.com>
+Acked-by: Borislav Petkov (AMD) <bp@alien8.de> # non-virtualization changes
 Signed-off-by: Pratik R. Sampat <prsampat@amd.com>
 ---
 v5..v6:
-* Massage commit message to include SMT protection case
+* Move IDLE_WAKEUP_ICR programming to patch 2 since SMT protection also
+  depends on it
 ---
- arch/x86/kvm/svm/svm.c | 33 +++++++++++++++++++++++++++++----
- 1 file changed, 29 insertions(+), 4 deletions(-)
+ .../admin-guide/kernel-parameters.txt         | 19 +++++++++++
+ arch/x86/include/asm/cpufeatures.h            |  1 +
+ arch/x86/include/asm/svm.h                    |  4 ++-
+ arch/x86/include/uapi/asm/svm.h               |  9 +++++-
+ arch/x86/kernel/cpu/scattered.c               |  1 +
+ arch/x86/kvm/svm/sev.c                        | 32 +++++++++++++++++--
+ arch/x86/kvm/svm/svm.c                        |  6 +++-
+ 7 files changed, 67 insertions(+), 5 deletions(-)
 
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index 47987f5ce095..8dbbc6beb74a 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -4482,6 +4482,7 @@ static void svm_complete_interrupts(struct kvm_vcpu *vcpu)
- 	struct vcpu_svm *svm = to_svm(vcpu);
- 	u8 vector;
- 	int type;
-+	struct vmcb_control_area *control = &svm->vmcb->control;
- 	u32 exitintinfo = svm->vmcb->control.exit_int_info;
- 	bool nmi_l1_to_l2 = svm->nmi_l1_to_l2;
- 	bool soft_int_injected = svm->soft_int_injected;
-@@ -4489,6 +4490,27 @@ static void svm_complete_interrupts(struct kvm_vcpu *vcpu)
- 	svm->nmi_l1_to_l2 = false;
- 	svm->soft_int_injected = false;
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 515028e4ac46..2d9b3cbe32b9 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -3260,6 +3260,25 @@ Kernel parameters
+ 			max_snp_asid == min_sev_asid-1, will effectively make
+ 			SEV-ES unusable.
  
-+	/*
-+	 * Hardware clears EVENTINJ field when it injects an event.
-+	 * A non-empty EVENTINJ on #VMEXIT means the vCPU never entered guest
-+	 * mode, and thus that the event was never delivered.  Migrate the event
-+	 * to EXITINTINFO so that it's requeued instead of being dropped.
-+	 *
-+	 * An undelivered event doesn't imply a fatal VMEXIT_INVALID. With
-+	 * SMT Protection and Enhanced SMT Protection, VMRUN may exit with an
-+	 * ordinary #VMEXIT without having injected that event into the guest.
-+	 *
-+	 * Clobbering EXITINTINFO is safe precisely because the vCPU never
-+	 * entered guest mode.
-+	 */
-+	if (control->event_inj) {
-+		control->exit_int_info = control->event_inj;
-+		control->exit_int_info_err = control->event_inj_err;
-+		control->event_inj = 0;
++	kvm-amd.esmtp_timeout_ns=
++			[KVM,AMD] Enhanced SMT Protection (ESMTP) VMRUN
++			timeout, in nanoseconds, for SEV-SNP guests that enable
++			ESMTP.  When an ESMTP vCPU executes VMRUN, hardware
++			waits for every sibling thread to either be idle or
++			run a legal sibling vCPU of the same guest before
++			entering guest mode.  If the wait exceeds this timeout,
++			VMRUN exits with VMEXIT_ESMTP_TIMEOUT and KVM retries
++			the VMRUN.
 +
-+		exitintinfo = control->exit_int_info;
++			The value is converted to TSC cycles and programmed
++			into the VMCB when a vCPU is initialized, so changing
++			it at runtime only affects vCPUs that are created or
++			reset afterwards.
++
++			Default is 0, which disables the timeout, i.e. VMRUN
++			waits until the sibling condition is met or a physical
++			interrupt arrives.
++
+ 	kvm-arm.mode=
+ 			[KVM,ARM,EARLY] Select one of KVM/arm64's modes of
+ 			operation.
+diff --git a/arch/x86/include/asm/cpufeatures.h b/arch/x86/include/asm/cpufeatures.h
+index 4840e90ba3c4..359bbcf3b61e 100644
+--- a/arch/x86/include/asm/cpufeatures.h
++++ b/arch/x86/include/asm/cpufeatures.h
+@@ -537,6 +537,7 @@
+ 						      * and purposes if CLEAR_CPU_BUF_VM is set).
+ 						      */
+ #define X86_FEATURE_X2AVIC_EXT		(21*32+20) /* AMD SVM x2AVIC support for 4k vCPUs */
++#define X86_FEATURE_AMD_ESMTP		(21*32+21) /* AMD Enhanced SMT Protection */
+ 
+ /*
+  * BUG word(s)
+diff --git a/arch/x86/include/asm/svm.h b/arch/x86/include/asm/svm.h
+index a2331f5e533c..84122c7e7c50 100644
+--- a/arch/x86/include/asm/svm.h
++++ b/arch/x86/include/asm/svm.h
+@@ -165,7 +165,8 @@ struct __attribute__ ((__packed__)) vmcb_control_area {
+ 	u8 reserved_9[22];
+ 	u64 allowed_sev_features;	/* Offset 0x138 */
+ 	u64 guest_sev_features;		/* Offset 0x140 */
+-	u8 reserved_10[128];
++	u64 esmtp_timeout;		/* Offset 0x148 */
++	u8 reserved_10[120];
+ 	u64 pml_addr;			/* Offset 0x1c8 */
+ 	u16 pml_index;			/* Offset 0x1d0 */
+ 	u8 reserved_11[526];
+@@ -315,6 +316,7 @@ static_assert((X2AVIC_4K_MAX_PHYSICAL_ID & AVIC_PHYSICAL_MAX_INDEX_MASK) == X2AV
+ #define SVM_SEV_FEAT_DEBUG_SWAP				BIT(5)
+ #define SVM_SEV_FEAT_SECURE_TSC				BIT(9)
+ #define SVM_SEV_FEAT_SMTP				BIT(15)
++#define SVM_SEV_FEAT_ESMTP				BIT(17)
+ 
+ #define VMCB_ALLOWED_SEV_FEATURES_VALID			BIT_ULL(63)
+ 
+diff --git a/arch/x86/include/uapi/asm/svm.h b/arch/x86/include/uapi/asm/svm.h
+index f9f972177b08..66faf87fb5c2 100644
+--- a/arch/x86/include/uapi/asm/svm.h
++++ b/arch/x86/include/uapi/asm/svm.h
+@@ -137,6 +137,10 @@
+ 
+ #define SVM_EXIT_ERR           -1ull
+ #define SVM_EXIT_IDLE_REQUIRED -3ull	/* SMT Protection: sibling not idle */
++/* Enhanced SMT Protection VM exits taken during VMRUN sibling sync */
++#define SVM_EXIT_ESMTP_ILLSIB  -5ull	/* Illegal ESMTP sibling */
++#define SVM_EXIT_ESMTP_TIMEOUT -6ull	/* ESMTP_TIMEOUT expired */
++#define SVM_EXIT_ESMTP_RETRY   -7ull	/* Internal event; retry VMRUN */
+ 
+ #define SVM_EXIT_REASONS \
+ 	{ SVM_EXIT_READ_CR0,    "read_cr0" }, \
+@@ -250,7 +254,10 @@
+ 	{ SVM_VMGEXIT_AP_CREATION,	"vmgexit_ap_creation" }, \
+ 	{ SVM_VMGEXIT_HV_FEATURES,	"vmgexit_hypervisor_feature" }, \
+ 	{ SVM_EXIT_ERR,         "invalid_guest_state" }, \
+-	{ SVM_EXIT_IDLE_REQUIRED,	"idle_required" }
++	{ SVM_EXIT_IDLE_REQUIRED,	"idle_required" }, \
++	{ SVM_EXIT_ESMTP_ILLSIB,	"esmtp_illsib" }, \
++	{ SVM_EXIT_ESMTP_TIMEOUT,	"esmtp_timeout" }, \
++	{ SVM_EXIT_ESMTP_RETRY,		"esmtp_retry" }
+ 
+ 
+ #endif /* _UAPI__SVM_H */
+diff --git a/arch/x86/kernel/cpu/scattered.c b/arch/x86/kernel/cpu/scattered.c
+index c990245d29d6..6d0cf3bee31b 100644
+--- a/arch/x86/kernel/cpu/scattered.c
++++ b/arch/x86/kernel/cpu/scattered.c
+@@ -71,6 +71,7 @@ static const struct cpuid_bit cpuid_bits[] = {
+ 	{ X86_FEATURE_AMD_LBR_V2,		CPUID_EAX,  1, 0x80000022, 0 },
+ 	{ X86_FEATURE_AMD_LBR_PMC_FREEZE,	CPUID_EAX,  2, 0x80000022, 0 },
+ 	{ X86_FEATURE_RMPOPT,			CPUID_EDX,  0, 0x80000025, 0 },
++	{ X86_FEATURE_AMD_ESMTP,		CPUID_EDX,  1, 0x80000025, 0 },
+ 	{ X86_FEATURE_AMD_HTR_CORES,		CPUID_EAX, 30, 0x80000026, 0 },
+ 	{ 0, 0, 0, 0, 0 }
+ };
+diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+index ad802211ec4f..915acb2c973e 100644
+--- a/arch/x86/kvm/svm/sev.c
++++ b/arch/x86/kvm/svm/sev.c
+@@ -67,6 +67,11 @@ module_param_named(sev_snp, sev_snp_enabled, bool, 0444);
+ static unsigned int __ro_after_init nr_ciphertext_hiding_asids;
+ module_param_named(ciphertext_hiding_asids, nr_ciphertext_hiding_asids, uint, 0444);
+ 
++static unsigned int esmtp_timeout_ns;
++module_param(esmtp_timeout_ns, uint, 0644);
++MODULE_PARM_DESC(esmtp_timeout_ns,
++		 "ESMTP VMRUN sibling-wait timeout in nanoseconds (default: 0, timer disabled)");
++
+ #define AP_RESET_HOLD_NONE		0
+ #define AP_RESET_HOLD_NAE_EVENT		1
+ #define AP_RESET_HOLD_MSR_PROTO		2
+@@ -520,11 +525,17 @@ static int __sev_guest_init(struct kvm *kvm, struct kvm_sev_cmd *argp,
+ 		return -EINVAL;
+ 
+ 	if (!snp_active)
+-		valid_vmsa_features &= ~(SVM_SEV_FEAT_SECURE_TSC | SVM_SEV_FEAT_SMTP);
++		valid_vmsa_features &= ~(SVM_SEV_FEAT_SECURE_TSC |
++					 SVM_SEV_FEAT_ESMTP | SVM_SEV_FEAT_SMTP);
+ 
+ 	if (data->vmsa_features & ~valid_vmsa_features)
+ 		return -EINVAL;
+ 
++	/* VMRUN fails with VMEXIT_INVALID if both are set. */
++	if ((data->vmsa_features & SVM_SEV_FEAT_SMTP) &&
++	    (data->vmsa_features & SVM_SEV_FEAT_ESMTP))
++		return -EINVAL;
++
+ 	if (data->ghcb_version > GHCB_VERSION_MAX || (!es_active && data->ghcb_version))
+ 		return -EINVAL;
+ 
+@@ -1035,6 +1046,15 @@ static int sev_es_sync_vmsa(struct vcpu_svm *svm)
+ 
+ 	save->sev_features = sev->vmsa_features;
+ 
++	if (sev->vmsa_features & SVM_SEV_FEAT_ESMTP) {
++		save->vcpu_id = vcpu->vcpu_id;
++		/*
++		 * All vCPUs of a guest are put into one group and can be run
++		 * co-resident on the sibling thread of the same core.
++		 */
++		save->vcpu_sibling_mask = U32_MAX;
 +	}
 +
  	/*
- 	 * If we've made progress since setting awaiting_iret_completion, we've
- 	 * executed an IRET and can allow NMI injection.
-@@ -4552,11 +4574,14 @@ static void svm_complete_interrupts(struct kvm_vcpu *vcpu)
- static void svm_cancel_injection(struct kvm_vcpu *vcpu)
- {
- 	struct vcpu_svm *svm = to_svm(vcpu);
--	struct vmcb_control_area *control = &svm->vmcb->control;
+ 	 * Skip FPU and AVX setup with KVM_SEV_ES_INIT to avoid
+ 	 * breaking older measurements.
+@@ -3286,6 +3306,9 @@ void __init sev_hardware_setup(void)
  
--	control->exit_int_info = control->event_inj;
--	control->exit_int_info_err = control->event_inj_err;
--	control->event_inj = 0;
-+	/*
-+	 * EXITINTINFO is stale as it holds the event from the previous #VMEXIT
-+	 * (or from the last time the current VMCB was run).  Invalidate it so
-+	 * that svm_complete_interrupts() requeues if and only if KVM staged an
-+	 * event in EVENTINJ.
-+	 */
-+	svm->vmcb->control.exit_int_info = 0;
- 	svm_complete_interrupts(vcpu);
+ 	if (sev_snp_enabled && cpu_feature_enabled(X86_FEATURE_SMT_PROT))
+ 		sev_supported_vmsa_features |= SVM_SEV_FEAT_SMTP;
++
++	if (sev_snp_enabled && cpu_feature_enabled(X86_FEATURE_AMD_ESMTP))
++		sev_supported_vmsa_features |= SVM_SEV_FEAT_ESMTP;
  }
  
+ void sev_hardware_unsetup(void)
+@@ -3322,7 +3345,8 @@ void sev_enable_idle_wakeup_icr(void)
+ 	unsigned int cpu, sibling, shift;
+ 	u32 core;
+ 
+-	if (!(sev_supported_vmsa_features & SVM_SEV_FEAT_SMTP))
++	if (!(sev_supported_vmsa_features &
++	      (SVM_SEV_FEAT_SMTP | SVM_SEV_FEAT_ESMTP)))
+ 		return;
+ 
+ 	cpu = raw_smp_processor_id();
+@@ -4865,6 +4889,10 @@ static void sev_es_init_vmcb(struct vcpu_svm *svm, bool init_event)
+ 		svm->vmcb->control.allowed_sev_features = sev->vmsa_features |
+ 							  VMCB_ALLOWED_SEV_FEATURES_VALID;
+ 
++	if (sev->vmsa_features & SVM_SEV_FEAT_ESMTP)
++		svm->vmcb->control.esmtp_timeout = mul_u64_u32_div(esmtp_timeout_ns,
++								   tsc_khz, 1000000);
++
+ 	/* Can't intercept CR register access, HV can't modify CR registers */
+ 	svm_clr_intercept(svm, INTERCEPT_CR0_READ);
+ 	svm_clr_intercept(svm, INTERCEPT_CR4_READ);
+diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+index 7183c33a51ed..2556dd4b961f 100644
+--- a/arch/x86/kvm/svm/svm.c
++++ b/arch/x86/kvm/svm/svm.c
+@@ -3872,8 +3872,12 @@ static int svm_handle_exit(struct kvm_vcpu *vcpu, fastpath_t exit_fastpath)
+ 		return 0;
+ 	}
+ 
+-	if (svm->vmcb->control.exit_code == SVM_EXIT_IDLE_REQUIRED)
++	if (svm->vmcb->control.exit_code == SVM_EXIT_IDLE_REQUIRED ||
++	    svm->vmcb->control.exit_code == SVM_EXIT_ESMTP_RETRY ||
++	    svm->vmcb->control.exit_code == SVM_EXIT_ESMTP_ILLSIB ||
++	    svm->vmcb->control.exit_code == SVM_EXIT_ESMTP_TIMEOUT) {
+ 		return 1;
++	}
+ 
+ 	if (exit_fastpath != EXIT_FASTPATH_NONE)
+ 		return 1;
 -- 
 2.43.0
 
