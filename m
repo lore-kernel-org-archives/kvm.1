@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796437162;
-	b=G3jL1bp3RX/QCYHONf0AN5+n6BZqMKmSbR+HTBCn8jmNhl2ByPoFAU2KYzkyHfNtRSsq
-	 s1SGr4WcdjJt9pfbm+Hn6IByXcfxVA8vjTBLf4Ydo4ReAdGxf60W64BZcU/BEZ8rSLNh0
-	 lZ3ARYeKDS16jMzaXIki1AV49CVr9MIWyuwuRP5SMSGHCSRjcN8eM9g1lxO9qb2oZOxyi
-	 uHCRRkatCziZcwdR43OLYKLgazPByJhiF4yWXqgt5DYyhHdLHqEauU8Ds8wqMDXc1lVHe
-	 +omH6yk/WSbGUi+78FXhBtfrtYavklEc7P/vLLnwGscdlYo/c+v3+8e9J/EJi9rex2Q==
+	t=1796438709;
+	b=cbs4kOsfmW1eL8MeyOAAOzMwzafSylRAn6zDc5U5PjA5EP2qv30pJKHrV/TJAN4PVShD
+	 bvAMFafX6ugpLOBU7ZLQVr6QtyXCm+q2PI1usT8fm+C78oybG3Po14Ks2bZlkm0ERxpPk
+	 4+ayKOML8PbTLqkFHOrMTqq6afr53g79Av27qW2M04RZgaydCffh9HuQ6rzFuyXxQPwNO
+	 LPfmecLF6t9E14ePelJfqF9hH2J4MC1UMy4WWOBcjIZxRR6ztNh4Y2Pbtk2mTb6hoCueJ
+	 9uUxM3eHpsFbvgIRBJ1ruQVguFCwzwyXzbNsinUhjEKRFcIKI/33K7+biEANr2rhldA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796437162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796438709;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=UY3qG8kqyjzA7t1TzFuHyYfrY+nuIR9b+vDT/giNllA=;
-	b=x2/kvUfughGiXXGcmMgd5JjNHGTZhSDMXlSE4AKB74wFt6Kf+bOt2CHHcCcuc37i4VCm
-	 qUtlx4oLi0PCCE5LprB8bhoMXd27F+Nbr7s1IFaxS/d7t9PhJt+DsGVbrevTkVidgTySZ
-	 xEi3p/jl5wofP/k57lDI/IJDz3vsx0u+Lmo4Yeu0DEKfy7/Kft2Lhiw2GO+6MhLaTctdk
-	 nxEcZu5CMyD8Qfer0FSCwv0ZuxteeJEJXTEhzUkEGsgewv9bo4Luaan0ShsLJa6UcmW1R
-	 xUxp721Nnn1vkIkLneXNAqXWBG9gq/TteCWIxk6/8TuruSzQlx76kTNoT1GvSPKqMrw==
+	bh=wl0RFGWQBqrq/9YnYHADJdMb+NjBZ08aq21j10URN9E=;
+	b=WpviZjSdbboIb9ikeDVICIcp+eeveMLcDLudAyebu1LqwOcJlB0I3jF5+voH2HP2rR16
+	 jhgFHOFQjtQCL/3FbW/PA1VAhBJIPo28iIOw47UoSAlB8r6Uwjvnu6W3nPtwY1SASnXiB
+	 Xjv6mo5vTGKniPPf8oVu+75HqeH91wFN6RUbV49ka6mjWQEXabjkKtHCI09edaAbbIjQI
+	 Y28qg+Pzxix6s9ZuEtrOH2apbncTUCHjFoDsyyUYHqWzKhuIvTwIjKwZkTKG0ivCY1xax
+	 3u30XbcmP/QPuFgQj+X6ighh9vJj5pndpQ2yj2bccR1lQsr3r++u6t0HcPpUu6t/rBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqJYJ7CL;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=APPC9eql;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88632606A32F;
-	Sat,  5 Dec 2026 02:19:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88632606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6B55606A332;
+	Sat,  5 Dec 2026 02:45:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6B55606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqJYJ7CL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=APPC9eql
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796437161; x=1827973161;
+  t=1796438708; x=1827974708;
   h=message-id:date:mime-version:cc:subject:to:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=UY3qG8kqyjzA7t1TzFuHyYfrY+nuIR9b+vDT/giNllA=;
-  b=XqJYJ7CLBdexmNz679JygaHKeAaVhhivbFn8q5tnglgZoh+N5l6hACZX
-   cFik9VTDxMBlo5s1bkSI+xTdyKEKXySXpw+fLfvM80asTV3hLaTPeEX43
-   E5n7ek3AEoHXJi4Powf0O7l/Dp0+5EfJt+55MVClqz7aPom1nPRYPhT5K
-   kk+qkDGnx4ewviTT1o1fj4lWvQ4ImhwJQod8TQYeOWsSJlf4zd8BPUujp
-   Cmh2zNWbzQYuXMxFlmjhiC+W1OhW+qVMZcfVEgb1nyTurenv+OXvXr7EL
-   c+IBfXzqKEh2Z/5WlXDLXdEfL9xTjy2kPU3q7YgKr2ynmvg9KQJrkbHMp
+  bh=Hy2JQ9lBYAaJKh/BEHw87afY8ns5uIw1c+9eIistQ3o=;
+  b=APPC9eqlHbb4cvo89vQe9FtDpkujY73BmAzRR/le3ffKSQ+oLpp/1HYl
+   EwDA+H9emEerbJg08tkJob+6/M8Sz1qhM7Jup6ji76BVC9FFsWorGKvnq
+   UeQduay5qFUi732GR5Iz80bcT720JBHTgtKBIlY8keie/IUHzLft+fnIa
+   N3WFPcz8pnpRrl4nJiArkGNWCMdjL0VS23UPdyaRDPcIIbP3OKehELQ9R
+   jyF5MC1OdlcXTi3yalbDoWICPBorLszX7s/QFEFkHqh0eny6Mv9OfHPC0
+   +DG/e9ygaQ3siIfI/uzb4US9idqoz2UBeoxn3bs5ecuIZkDAWwgEDco9H
    g==;
-X-CSE-ConnectionGUID: GCp75II8Qgya8lB1Ntp/Qw==
-X-CSE-MsgGUID: ef2rlACVRTqFIetQdarAsA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5406670"
+X-CSE-ConnectionGUID: T9PLuU4MTNCxbKLEj7J2sA==
+X-CSE-MsgGUID: T1i9j189TcODQ/atmVGe4Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="23932"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5406670"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:19:20 -0800
-X-CSE-ConnectionGUID: X0aeOggARhOUy0+2EkbrFQ==
-X-CSE-MsgGUID: yi5f4g+CR067Hk1QRKni7Q==
+   d="scan'208";a="23932"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:45:07 -0800
+X-CSE-ConnectionGUID: Rl+FBrYLRratLLCuX4K13Q==
+X-CSE-MsgGUID: Csu7gzCfTs+GCKNccPBT7g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14476874"
+   d="scan'208";a="14040628"
 Received: from blu2-mobl.ccr.corp.intel.com (HELO [10.124.249.52]) ([10.124.249.52])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:19:16 -0800
-Message-ID: <ba6e9695-51ae-4b9b-a10f-1257d69bb569@linux.intel.com>
-Date: Sat, 5 Dec 2026 10:19:13 +0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 18:45:03 -0800
+Message-ID: <833ec35b-e7c1-473c-a7b2-14ebda1f6aa5@linux.intel.com>
+Date: Sat, 5 Dec 2026 10:45:00 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -73,315 +73,116 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Pranjal Shrivastava <praan@google.com>,
- Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
- Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+Cc: baolu.lu@linux.intel.com, Joerg Roedel <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ David Woodhouse <dwmw2@infradead.org>, Robin Murphy <robin.murphy@arm.com>,
+ Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>,
+ Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
  Pratyush Yadav <pratyush@kernel.org>,
  Pasha Tatashin <pasha.tatashin@soleen.com>,
  David Matlack <dmatlack@google.com>,
- Andrew Morton <akpm@linux-foundation.org>, Vipin Sharma
- <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>,
- Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
-Subject: Re: [PATCH v8 17/18] iommufd: Add APIs to preserve/unpreserve a vfio
- cdev
-To: Samiullah Khawaja <skhawaja@google.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- David Woodhouse <dwmw2@infradead.org>
+ Andrew Morton <akpm@linux-foundation.org>,
+ Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>,
+ Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>,
+ John Starks <dev@jstarks.net>
+Subject: Re: [PATCH v8 11/18] iommu/vt-d: Restore IOMMU state and reclaimed
+ domain ids
+To: Samiullah Khawaja <skhawaja@google.com>
 References: <20261123044949.3610702-1-skhawaja@google.com>
- <20261123044949.3610702-18-skhawaja@google.com>
+ <20261123044949.3610702-12-skhawaja@google.com>
+ <8f1bb7da-9cca-422c-b046-b053c92ec9c5@linux.intel.com>
+ <axM-d7f6i0WhQgk_@google.com>
 Content-Language: en-US
 From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261123044949.3610702-18-skhawaja@google.com>
+In-Reply-To: <axM-d7f6i0WhQgk_@google.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/23/2026 12:49 PM, Samiullah Khawaja wrote:
-> Add APIs that can be used to preserve and unpreserve a vfio cdev. Use
-> the APIs exported by the IOMMU core to preserve/unpreserve device.
+On 12/5/2026 8:03 AM, Samiullah Khawaja wrote:
+>>> @@ -2247,6 +2263,15 @@ static int intel_iommu_add(struct 
+>>> dmar_drhd_unit *dmaru)
+>>>      struct intel_iommu *iommu = dmaru->iommu;
+>>>      int ret;
+>>> +    /*
+>>> +     * Hot-add of an IOMMU with preserved state is not supported. A
+>>> +     * preserved IOMMU is restored during boot, so it should never get
+>>> +     * here.
+>>> +     */
+>>> +    if (WARN_ON(iommu_get_restored_state(iommu->reg_phys,
+>>> +                         IOMMU_SER_TYPE_INTEL)))
+>>> +        return -EBUSY;
+>>> +
+>>>      /*
+>>>       * Disable translation if already enabled prior to OS handover.
+>>>       */
+>>> @@ -2689,6 +2714,33 @@ static __init void tboot_force_iommu(void)
+>>>      no_iommu = 0;
+>>>  }
+>>> +/*
+>>> + * Devices preserved across a live update keep doing DMA through the 
+>>> preserved
+>>> + * translation tables, so the IOMMUs can't be turned off. Force them 
+>>> on if the
+>>> + * previous kernel preserved any IOMMU state.
+>>> + */
+>>> +static void __init liveupdate_force_iommu(void)
+>>> +{
+>>> +    struct dmar_drhd_unit *drhd;
+>>> +
+>>> +    if (dmar_policy_on())
+>>> +        return;
+>>> +
+>>> +    for_each_drhd_unit(drhd) {
+>>> +        if (!iommu_get_restored_state(drhd->reg_base_addr,
+>>> +                          IOMMU_SER_TYPE_INTEL))
+>>> +            continue;
+>>> +
+>>> +        pr_warn("Forcing Intel-IOMMU to enabled for live update\n");
+>>> +
+>>> +        /* No concurrent access to dmar_policy at this point. */
+>>> +        dmar_policy = DMAR_FORCE_ON;
+>>
+>> This skips the precedence rules in dmar_can_force_on(). In particular,
+>> it overrides DMAR_FW_OFF, which no force_on may override. Please add a
+>> DMAR_FORCEON_LIVEUPDATE level to dmar_can_force_on(), document where it
+>> sits in the precedence, and panic if it can't be honored.
 > 
-> The LUO token of the preserved iommufd is fetched and returned back to
-> the caller as that can be used during restore to get the restored
-> iommufd.
+> See below.
+>>
+>>> +        no_iommu = 0;
+>>> +        pci_request_acs();
+>>
+>> pci_request_acs() here comes too late for devices that have already been
+>> enumerated.
 > 
-> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
-> Reviewed-by: Pranjal Shrivastava <praan@google.com>
-> ---
->   drivers/iommu/iommufd/device.c          | 154 ++++++++++++++++++++++++
->   drivers/iommu/iommufd/iommufd_private.h |   3 +
->   drivers/iommu/iommufd/liveupdate.c      |  26 ++++
->   include/linux/iommufd.h                 |  27 +++++
->   4 files changed, 210 insertions(+)
+> Hmm.. the ACS configuration of the preserved devices should also be
+> preserved and pci_enable_acs() is called during driver probe so most
+> devices will get it.
 > 
-> diff --git a/drivers/iommu/iommufd/device.c b/drivers/iommu/iommufd/device.c
-> index 1b0bdf57ac8a..ebfc96445f71 100644
-> --- a/drivers/iommu/iommufd/device.c
-> +++ b/drivers/iommu/iommufd/device.c
-> @@ -2,6 +2,7 @@
->   /* Copyright (c) 2021-2022, NVIDIA CORPORATION & AFFILIATES
->    */
->   #include <linux/iommu.h>
-> +#include <linux/iommu-liveupdate.h>
->   #include <linux/iommufd.h>
->   #include <linux/pci-ats.h>
->   #include <linux/slab.h>
-> @@ -686,6 +687,10 @@ int iommufd_hw_pagetable_attach(struct iommufd_hw_pagetable *hwpt,
->   	int rc;
->   
->   	mutex_lock(&igroup->lock);
-> +	if (iommufd_device_is_preserved(idev)) {
-> +		rc = -EBUSY;
-> +		goto err_unlock;
-> +	}
->   
->   	attach = xa_cmpxchg(&igroup->pasid_attach, pasid, NULL,
->   			    XA_ZERO_ENTRY, GFP_KERNEL);
-> @@ -869,6 +874,10 @@ iommufd_device_do_replace(struct iommufd_device *idev, ioasid_t pasid,
->   	int rc;
->   
->   	mutex_lock(&igroup->lock);
-> +	if (iommufd_device_is_preserved(idev)) {
-> +		rc = -EBUSY;
-> +		goto err_unlock;
-> +	}
->   
->   	attach = xa_load(&igroup->pasid_attach, pasid);
->   	if (!attach) {
-> @@ -1135,6 +1144,9 @@ void iommufd_device_detach(struct iommufd_device *idev, ioasid_t pasid)
->   {
->   	struct iommufd_hw_pagetable *hwpt;
->   
-> +	if (pasid == IOMMU_NO_PASID)
-> +		iommufd_device_unpreserve(idev);
+> But this is still inconsistent and it can miss the non-preserved
+> devices/bridges that are probed before this point.
+> 
+> Doing the force on properly needs the check in dmar_required(), so
+> pci_request_acs() is called early like it is done for tboot and platform
+> opt-in. That would require changing the point at which the KHO/LUO data
+> is available during boot. Basically this:
+> 
+> https://lore.kernel.org/all/20261005064018.1558-3-Ankit.Soni@amd.com/
+> 
+> I think we can panic here if preserved state is found and the IOMMU is
+> not enabled, instead of doing force_on, and add separate patches later
 
-Could you add a comment explaining why detaching IOMMU_NO_PASID silently
-unpreserves the device?
+Sounds good to me. We only need to support it if a real use case arises
+in the future.
 
-> +
->   	hwpt = iommufd_hw_pagetable_detach(idev, pasid);
-
-This also races with iommufd_device_preserve(). igroup->lock is dropped
-between iommufd_device_unpreserve() and iommufd_hw_pagetable_detach(),
-so a concurrent iommufd_device_preserve() can slip into that window, see
-the device still attached, and succeed. The device then ends up detached
-while still marked as preserved.
-
->   	if (!hwpt)
->   		return;
-> @@ -1749,3 +1761,145 @@ int iommufd_get_hw_info(struct iommufd_ucmd *ucmd)
->   	iommufd_put_object(ucmd->ictx, &idev->obj);
->   	return rc;
->   }
-> +
-> +#ifdef CONFIG_IOMMU_LIVEUPDATE
-> +static bool _iommufd_device_has_pasid_attachments(struct iommufd_device *idev)
-> +{
-> +	struct iommufd_group *igroup = idev->igroup;
-> +	unsigned long start = IOMMU_NO_PASID;
-> +
-> +	if (xa_find_after(&igroup->pasid_attach, &start, UINT_MAX, XA_PRESENT))
-> +		return true;
-> +
-> +	return false;
-
-Nit: this can simply be
-
-         return xa_find_after(...) != NULL;
-
-?
-
-Also, how about dropping the leading underscore. There is no non-
-underscore version of this helper.
-
-> +}
-> +
-> +/**
-> + * iommufd_device_preserve() - Preserve an iommufd device across live update
-> + * @s: Live update session
-> + * @idev: Target iommufd device
-> + * @iommufd_tokenp: Pointer to store outgoing iommufd token
-> + *
-> + * Return: 0 on success, or negative error code.
-> + */
-> +int iommufd_device_preserve(struct liveupdate_session *s,
-> +			    struct iommufd_device *idev,
-> +			    u64 *iommufd_tokenp)
-> +{
-> +	struct iommufd_hwpt_paging *hwpt_paging;
-> +	struct iommufd_hw_pagetable *hwpt;
-> +	struct iommufd_attach *attach;
-> +	struct iommufd_group *igroup;
-> +	int ret;
-> +
-> +	if (!idev)
-> +		return -EINVAL;
-> +
-> +	if (iommufd_device_is_noiommu(idev))
-> +		return -EOPNOTSUPP;
-> +
-> +	igroup = idev->igroup;
-> +	mutex_lock(&igroup->lock);
-> +	if (idev->liveupdate_preserved) {
-> +		ret = -EBUSY;
-> +		goto out;
-> +	}
-> +
-> +	if (_iommufd_device_has_pasid_attachments(idev)) {
-> +		ret = -EOPNOTSUPP;
-> +		goto out;
-> +	}
-> +
-> +	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
-> +	if (!attach) {
-> +		ret = -ENOENT;
-> +		goto out;
-> +	}
-> +
-> +	if (!xa_load(&attach->device_array, idev->obj.id)) {
-> +		ret = -ENOENT;
-> +		goto out;
-> +	}
-> +
-> +	hwpt = attach->hwpt;
-> +	if (!hwpt_is_paging(hwpt)) {
-> +		ret = -EOPNOTSUPP;
-> +		goto out;
-> +	}
-> +
-> +	hwpt_paging = to_hwpt_paging(hwpt);
-> +	ret = liveupdate_get_token_outgoing(s, idev->ictx->file, iommufd_tokenp);
-> +	if (ret)
-> +		goto out;
-> +
-> +	if (!hwpt_paging->liveupdate_preserved) {
-> +		ret = -EINVAL;
-> +		goto out;
-> +	}
-> +
-> +	ret = iommu_preserve_device(hwpt_paging->common.domain,
-> +				    idev->dev,
-> +				    *iommufd_tokenp);
-> +
-> +	if (!ret)
-> +		idev->liveupdate_preserved = true;
-> +out:
-> +	mutex_unlock(&igroup->lock);
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_NS_GPL(iommufd_device_preserve, "IOMMUFD");
-> +
-> +/**
-> + * iommufd_device_unpreserve() - Unpreserve an iommufd device
-> + * @idev: Target iommufd device
-> + */
-> +void iommufd_device_unpreserve(struct iommufd_device *idev)
-> +{
-> +	struct iommufd_hwpt_paging *hwpt_paging;
-> +	struct iommufd_hw_pagetable *hwpt;
-> +	struct iommufd_attach *attach;
-> +	struct iommufd_group *igroup;
-> +
-> +	if (!idev)
-> +		return;
-> +
-> +	igroup = idev->igroup;
-> +	mutex_lock(&igroup->lock);
-> +	if (!idev->liveupdate_preserved)
-> +		goto out;
-> +
-> +	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
-> +	if (!attach) {
-> +		WARN(1, "IOMMU_NO_PASID attachment not found");
-> +		goto out;
-> +	}
-> +
-> +	hwpt = attach->hwpt;
-> +	if (WARN(!hwpt_is_paging(hwpt), "Attached HWPT is not a paging HWPT"))
-> +		goto out;
-> +
-> +	hwpt_paging = to_hwpt_paging(hwpt);
-> +	if (!hwpt_paging->liveupdate_preserved) {
-> +		WARN(1, "Attached domain is not preserved");
-> +		goto out;
-> +	}
-> +
-> +	iommu_unpreserve_device(idev->dev);
-> +	idev->liveupdate_preserved = false;
-> +out:
-> +	mutex_unlock(&igroup->lock);
-> +}
-> +EXPORT_SYMBOL_NS_GPL(iommufd_device_unpreserve, "IOMMUFD");
-> +
-> +/**
-> + * iommufd_device_is_preserved() - Check if an iommufd device is preserved
-> + * @idev: Target iommufd device
-> + *
-> + * Return: true if preserved, false otherwise.
-> + */
-> +bool iommufd_device_is_preserved(struct iommufd_device *idev)
-> +{
-> +	return idev && idev->liveupdate_preserved;
-> +}
-> +EXPORT_SYMBOL_NS_GPL(iommufd_device_is_preserved, "IOMMUFD");
-> +#endif
-
-[...]
-
-> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
-> index 3087f5b2def8..1ad2a21cfcdf 100644
-> --- a/include/linux/iommufd.h
-> +++ b/include/linux/iommufd.h
-> @@ -9,6 +9,7 @@
->   #include <linux/err.h>
->   #include <linux/errno.h>
->   #include <linux/iommu.h>
-> +#include <linux/liveupdate.h>
-
-Nit: Would a forward declaration of "struct liveupdate_session;" be
-enough here? There seems to be no need to pull liveupdate.h into every
-user of linux/iommufd.h.
-
->   #include <linux/refcount.h>
->   #include <linux/types.h>
->   #include <linux/xarray.h>
-> @@ -215,6 +216,14 @@ int iommufd_access_rw(struct iommufd_access *access, unsigned long iova,
->   int iommufd_vfio_compat_ioas_get_id(struct iommufd_ctx *ictx, u32 *out_ioas_id);
->   int iommufd_vfio_compat_ioas_create(struct iommufd_ctx *ictx);
->   int iommufd_vfio_compat_set_no_iommu(struct iommufd_ctx *ictx);
-> +
-> +#ifdef CONFIG_IOMMU_LIVEUPDATE
-> +int iommufd_device_preserve(struct liveupdate_session *s,
-> +			    struct iommufd_device *idev,
-> +			    u64 *iommufd_tokenp);
-> +void iommufd_device_unpreserve(struct iommufd_device *idev);
-> +bool iommufd_device_is_preserved(struct iommufd_device *idev);
-> +#endif
->   #else /* !CONFIG_IOMMUFD */
->   static inline struct iommufd_ctx *iommufd_ctx_from_file(struct file *file)
->   {
-> @@ -399,4 +408,22 @@ static inline void iommufd_viommu_destroy_mmap(struct iommufd_viommu *viommu,
->   {
->   	_iommufd_destroy_mmap(viommu->ictx, &viommu->obj, offset);
->   }
-> +
-> +#if !IS_ENABLED(CONFIG_IOMMU_LIVEUPDATE) || !IS_ENABLED(CONFIG_IOMMUFD)
-> +static inline int iommufd_device_preserve(struct liveupdate_session *s,
-> +					  struct iommufd_device *idev,
-> +					  u64 *iommufd_tokenp)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +
-> +static inline void iommufd_device_unpreserve(struct iommufd_device *idev)
-> +{
-> +}
-> +
-> +static inline bool iommufd_device_is_preserved(struct iommufd_device *idev)
-> +{
-> +	return false;
-> +}
-> +#endif
->   #endif
+> to add force on logic once the KHO/LUO stuff is moved early. This way
+> the pci_request_acs() will be done at the right time also.
+> 
+> Note that doing a check here and doing a panic() is not too late as the
+> ACS configuration of the preserved devices (including their parent
+> bridges) is also preserved and the IOMMU state is also intact at this
+> point.
 
 Thanks,
 baolu
