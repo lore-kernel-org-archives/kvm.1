@@ -1,57 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796444349;
-	b=D5oSHpQtScB/kvJNuyGtlIabHdCt5bIVW6ktVITGEtMq5f3jC7EScASUfubBMUa3HR42
-	 BxkNFJ12AkUUwuJmJLnb9GgL2KPnd8z/47gXu+PXK/64ecC+rF3mc94NpSHYRKp+5/IdX
-	 ZbqeT5mUerMkUDajyPScGV6LoSVmwDwgCW1cDE8mIUX1QvL9dekqdz3ObleheErUBpVcA
-	 pO0/00hGprnbeh40gyNGEyUbsMQPHf2N4RMXmfYr4S6qiSRDP7UujwPmOqiy/i22/pT6B
-	 /kfrp2pFy686CN2w2Rqis5FhmyxoW4bvetu0mck5EEVzTNor6RqTXgxp+QVil/BYU6g==
+	t=1796463126;
+	b=Y+WMjErovjbYrjbXd45iI7/rpAmhVrWJ/JdiMVHVwSyNyHIz4vxJUFeIWX9bWy8v3ZbD
+	 Kvo8hvbHGBwsoResZCg3qKFJjbbBKezRe5IaSk2AkYvjTSYoespMHPMH3we43Ztv6/Gs/
+	 D74hhiX+6nq1sTTwJdJnEbaGvlMI0nA4o42/D9Zc4LS2ToeAHXGQM6j/dgF2Js8TkDVGc
+	 Oa2hmdO8cJRw+5YpT13xCnZQ/+sF6ZmLnubtWsu6tupBcdpaCT0PbOamz+Ov+Mg2z3iw/
+	 dFDRr23LzI5dgRG8NuGQagoucxgB+l4dU7r4apDhL7wxdqR9+E4hZI6nwmrOxbLVTXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796444349;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ubHTIA9N/LVhQPbOV6G5tFcQIXFefjc4FKNbPaVmoP0=;
-	b=1VLf9/yuLO829Gb4uVHgBu6VHamu3Hu0NgxNbFesZgFG5H42jid+xOAfEFA6SfXTuMY2
-	 SkiJjVpzclTvVunCMNTM/yEstRcHzmVirDJS42pas/rTjUb2dPkehP3fgr+ckmBmJo/C1
-	 jfDTOKthLH10WrIw7t2R2eK+nVRqsifUILLIu1y9v+COkbYIyG09ykgARBFBwG1yy7fFg
-	 Nnnnyphf7q/jvPch32c8pJj7k2Kxuw78H34XS78wdc/oAfj94w7tVZiWWjgluUsKVnvmT
-	 E3yrfve+QBZbcz26QIpxD+UOGKPVmMmTc5gbevEliLAye6uY9+FbuGSf9BWonuWZw/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796463126;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=vovwhRlEjAhID8KRM+YtWJfW+57rJ+lIYcv2uajAgac=;
+	b=UeawJMV/uOb7P76ZLKGShNo2pCJcUCizZ5tuLf4tf8KAsCmAffNh4C1nngubosSzDQHN
+	 7kVcbAQjQorNf8cFDLY009mbi17sHN8ShMGujNUdS6HglnGEPWg6fcYi3gSI7N7bWW3fc
+	 OiyzXvLSrUbtqM2YHelpyP9hRYsLOsPRPcpchtBmPIC+TS3iZSrXGRAopPc6M1bmqz6lB
+	 P3CpNBdNe/SBW34fd3JOZR40UPc9m4nIvd8nbdrBHGOJBhAbZvoVnEdV2jB2ANO7T2m6o
+	 WOz0CoD9yxJjDeiO9NQgWlShcJW5wehvY/32miiIDMogxUK1PdvJtLg7nf7sEMwBlxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVJgmE86;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQgD8Ew1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49591606A333;
-	Sat,  5 Dec 2026 04:19:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D5E606A322;
+	Sat,  5 Dec 2026 09:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVJgmE86
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89D9E1F00936;
-	Sat,  5 Dec 2026 04:19:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQgD8Ew1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A70D1F00936;
+	Sat,  5 Dec 2026 09:32:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796444349;
-	bh=ubHTIA9N/LVhQPbOV6G5tFcQIXFefjc4FKNbPaVmoP0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AVJgmE86hXL3r5cXw8qX2p9Ly5ly73La5Zr7qhMKtygnNOdtqWoQLSNFgNKdEAywx
-	 WJkdQqXIvWlueDIfKBCijd5RYvuvLRYG5XVIilNN6eDXzJ38WD69W8vOrOOjn82TaC
-	 421+sunUd7mALzdFfsXT4epYUuZ7yJ1iFJXVmMYZokeCqmAAGls4P4X6YvGi23TQbg
-	 ruWVXMpTi9v7B4YJJ1mqhg2B/LbDeVKsy4jVi8kK60ctCAcBbnJ0oSPGT5NcRqBDgW
-	 y89rLEu5zWovhZK8WBwUQTo0cJ5s5VtXDEsCR3qJ+XvUCn43ieovIKblOLCKfaCu3b
-	 KruDuE/6dieeg==
-Message-ID: <sashiko-outbox-251066@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Simon Song" <xinmengs@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, jhubbard@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, "Liam
- R. Howlett" <liam@infradead.org>, linux-mm@kvack.org, "Lorenzo Stoakes" <ljs@kernel.org>
-In-Reply-To: <20261204041727.4021092-5-xinmengs@nvidia.com>
-References: <20261204041727.4021092-1-xinmengs@nvidia.com>
- <20261204041727.4021092-5-xinmengs@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 04:19:07 +0000
+	s=k20260515; t=1796463126;
+	bh=vovwhRlEjAhID8KRM+YtWJfW+57rJ+lIYcv2uajAgac=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=YQgD8Ew12RSt8S8mEVQ7ACiYtUFJq3lzVAGW9ZDLo7dY2FfIJZ4IrLWIjmbdQuibA
+	 1dn0CuWVUaQpOsRXD4f/XXBfAh44gezBoDdMywsDjSNlHq2ncZJKhRl+xTpUAYSQIb
+	 iJMkfFl3DhBztPOngot3PA82BtgcDUCZRMaVJ9ZLmRH57IAmWQ6Xpbye5A/KyZWT7s
+	 x160hlNINy3IBBANdEl4cwylg+MvPt/6CHxIfejd/VnR6LGPioxl02q00kCJgAVz8b
+	 IgzFlY8Ot3NSV8Rw2cYhM0oHBbPnz8QJivWfblhOuVqNm4W1z+5oXB+nxGmUdaqdXW
+	 1DtYP5mI+XD4Q==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xZm7g-00000007Ta6-2mpk;
+	Sat, 05 Dec 2026 09:32:04 +0000
+Date: Sat, 05 Dec 2026 09:32:04 +0000
+Message-ID: <86se0cvzsb.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
+	"kvm@vger.kernel.org"
+	<kvm@vger.kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	nd <nd@arm.com>
+Subject: Re: [PATCH v4 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
+In-Reply-To: <AS2PR08MB9786838D0866B12FABFBFB2BF7492@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261203105805.165749-1-justin.he@arm.com>
+	<20261203105805.165749-5-justin.he@arm.com>
+	<sashiko-outbox-247659@kernel.org>
+	<AS2PR08MB97869313823395285097E872F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	<86zeulwdgn.wl-maz@kernel.org>
+	<AS2PR08MB9786C24D66FE66C1F5CEF850F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	<86v759vwh4.wl-maz@kernel.org>
+	<AS2PR08MB9786838D0866B12FABFBFB2BF7492@AS2PR08MB9786.eurprd08.prod.outlook.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,73 +78,57 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org, oupton@kernel.org, nd@arm.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] rust: vfio: missing #[inline] on small and forwarding methods in
-  vfio::pci
-- [Low] rust: vfio: build_ops!() duplicates
-  as_char_ptr_in_const_context()
---
+On Sat, 05 Dec 2026 01:32:34 +0000,
+Justin He <Justin.He@arm.com> wrote:
+> 
+> > -----Original Message-----
+> > From: Marc Zyngier <maz@kernel.org>
+> [...]
+> > > Fair point. The goal is strictly cacheable memory outside the linear
+> > > map that the guest uses as RAM, not device MMIO, and I agree that
+> > > getting a device mapping wrong on the EL2 fixmap path is not
+> > > acceptable.
+> > >
+> > > Let's drop patch 4 from this series so patches 1-3 (the fixmap offset
+> > > fix, the AF update SEA fix, and the selftest) can move forward on
+> > > their own. I'll send v5 with just those three patches if you agree.
+> > 
+> > I can take those first three patches right as they are, no need to resend.
+> > 
+> > > If we revisit non-linear-map cacheable RAM for VNCR later, would you
+> > > prefer an explicit opt-in from the backing memory (similar to
+> > > VM_MTE_ALLOWED) to rule out arbitrary devices, or should VNCR stay
+> > > restricted to memory with a linear map / struct page?
+> > 
+> > The issue is to distinguish RAM from devices when the only thing we
+> > have for that purpose is a userspace PTE and no notion of which is
+> > what. Do you see any reliable way to distinguish those? They are both
+> > flagged PTE_SPECIAL, but that's about it.
+> > 
+> > I'm not sure what a new flag gives us, to be honest. Ideally, what I'd
+> > really want is a PTE bit saying "this is memory" or "this is a
+> > device".  But we only have the attributes for this, and I'm worried
+> > this is not enough...
+> 
+> Makes sense, thanks!
+> Since I'd also like to fold in the small selftest fixes Sashiko pointed
+> out on patch 3 (test_supports_el2(), preserving errno, and SIGALRM
+> handling), I'm inclined to send a quick 3-patch v5 with just patches 1-3.
+> Unless you think those fixes aren't worth a respin on their own?
 
-commit fc553fbc4c9de5d8211c3a1d37c9e87f322da8bb
-Author: Danilo Krummrich <dakr@kernel.org>
+Sure, do a v5. There are so many broken things at the moment that it
+really doesn't matter much.
 
-rust: vfio: add PCI variant driver abstractions
+Thanks,
 
-This commit adds Rust abstractions for VFIO PCI variant drivers in
-rust/kernel/vfio/pci.rs, along with PCI device and error-result helpers in
-rust/kernel/pci.rs.
+	M.
 
-> diff --git a/rust/kernel/vfio/pci.rs b/rust/kernel/vfio/pci.rs
-> new file mode 100644
-> index 0000000000000..728baf0c1ce93
-> --- /dev/null
-> +++ b/rust/kernel/vfio/pci.rs
-> @@ -0,0 +1,880 @@
-
-[ ... ]
-
-> +    pub fn with_temporary<R>(
-> +        &mut self,
-> +        operation: impl FnOnce(&mut Position<'_>) -> Result<R>,
-> +    ) -> Result<R> {
-> +        let mut next =3D *self.raw;
-> +        let result =3D operation(&mut Position { raw: &mut next })?;
-> +        *self.raw =3D next;
-> +        Ok(result)
-> +    }
-
-[Severity: Low]
-Should Position::with_temporary() and the other small or forwarding
-methods in vfio::pci be marked #[inline]?
-
-In the kernel crate, small helpers and thin wrappers around C bindings
-normally carry #[inline] (as Position::region_index() and
-Device::core_mmap() already do) so they can be inlined across crates into
-variant drivers.
-
-This also applies to Device::set_device_id(), Device::core_ioctl(),
-Device::core_read(), Device::core_write(), Device::core_get_region_info(),
-Registration::reset_prepare(), Registration::reset_done(), and
-Registration::error_detected().
-
-[ ... ]
-
-> +macro_rules! build_ops {
-> +    ($T:ty) =3D> {
-> +        bindings::vfio_device_ops {
-> +            #[allow(clippy::disallowed_methods)]
-> +            name: <$T>::NAME.as_ptr().cast_mut().cast(),
-
-[Severity: Low]
-Can this use crate::str::as_char_ptr_in_const_context(<$T>::NAME).cast_mut()
-instead of duplicating the cast with #[allow(clippy::disallowed_methods)]?
-
-rust/kernel/str.rs already provides as_char_ptr_in_const_context() for
-const-context vtable initializers, as used by other subsystems in the
-kernel crate.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204041727.4021=
-092-1-xinmengs@nvidia.com?part=3D4
+-- 
+Without deviation from the norm, progress is not possible.
