@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597327;
-	b=q2jiHrD/xiQTYoSJ9OeAaPng45IW7AKJWP00cxh1+2OGddlhA6lhLvM3il3Z7/LLZcjq
-	 JfIXw60oJClFH3lDgHP/jGEp/NFG/0pKcC0Z0OjjwG6JehPBycYCA+KqGB60dJIblnLPA
-	 GXVywlnwwJ5v2+Fzo6qvnpVDySuQJ82CDmV2TDR1Gx1p99cwnqN6gnBwHoIQQ8u9s/Kv3
-	 K3Q+jK69ddhRKR+fIUt+Lc1vOlgEOlx7wzgOKwlOC3fy/zOXh1JVWTKV79YplPonTwd90
-	 y8NoJA8293qY9uRGf4/FebT8C+zuSxZ44EG8yWtY9s63a9ccLapHICimj++NkBJsczA==
+	t=1796597471;
+	b=Rg+HJO/ADEjUiH96xTU0X2txDyBclmrHe11pt+xO0pYKpVTDe72ltrqNBBF7yaSoa1ZO
+	 LfyDwVx004qW1s2WFsLkhvYbuhnBw5bpxVOS7SRt+G4nPGJ/hLxfcwVwHsrJ6Uv3gkccs
+	 GwSXqyzwT8sIaPi2aQj3YcFc6mbMQzXGkvB3kAdrJMaMoi5pfmNClx1DWLh/bNVvwN/EM
+	 DeOIog9y23gf+lcK1QT5UuPzM/Kr0s1oCj8++pwgdWmr1PbbEmtPtvGvWuDADsEvq+oJl
+	 NxuQqpntlosdwgWOrd/bb3iuJ7RdZRHmEoYWO3U7d25QILH5mHz342DDz/DU79ntIGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597327;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Xo4GxFq3DirFw6teVjTTdhmp7tH5e/soGxkxeLH+pck=;
-	b=htT+CPiMwptFD4n/OWfsp8o7Iax1NWUvhGw19jqMfZxRt8S1FcQM5Pam6Cixrbl+1HP1
-	 Wg/GclAgsYEvHojRneeQ9OyJIUPnEmYmOe81CkmHRNcwHCJsywuniaBU8TbA7rXEMfsxC
-	 9/PO1upeTpYNwEK4YyBUezmYTgwkq6sXbYNYJsxo8LjSmQfCWxORi46JiJXUQBQw2XuFi
-	 CHoXNjEKLNvXSrhoPJM7DRiwt9um4G4htrwLebjF7Q/bq7vgRCUFCqfYLPwCz6TCx2LCE
-	 w6UFNbvSaCEKBAc2/Hrfqgy6A4NCWG1sccHXnP/t6t/Dj4h3Z/V5Urdz6h77EzKUtEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597471;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=TP9ak1KYdIMtwilYrc1MXHp8hnk08n4hVs83/L/eYBY=;
+	b=ak/8ikyThGOM7yzZwjxrc+73GnZh2yDOn6+zv4dCNFlkks7wANM5AVufxi32xJHyQJj6
+	 Ir291g5Jfi0GFcBoamHp8v9QlArP5nFYYrS18jgsy4X2iBitVZe2sxgeczQPjA2zhxfnA
+	 Yfd6EEAE8JZhUMfF3yxu5C6sZcjesUWUNIT/S38bcZHozKsZ4DCIyfE/9Oc8KI1oWBSjP
+	 rokrb3bJLP6g7u6c2ETB+E4zvwAxDgcKkL2PtxGUI8+/NNa/oYZ+Qyzi3QWG1TL1V/Nm0
+	 jH+Rrsn2UeamHma4W+7qKgLTRliUDoE8eKNv+OB6KiuFacg/+SkFsBT3XnL6Aatwtlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Es8hpCc8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJbZn9Lj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBABA606A33A
-	for <kvm@vger.kernel.org>; Sun,  6 Dec 2026 22:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6EE606A33B;
+	Sun,  6 Dec 2026 22:51:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Es8hpCc8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62E6C1F00A11;
-	Sun,  6 Dec 2026 22:48:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJbZn9Lj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261371F00A07;
+	Sun,  6 Dec 2026 22:51:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796597327;
-	bh=Xo4GxFq3DirFw6teVjTTdhmp7tH5e/soGxkxeLH+pck=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Es8hpCc8w3brnbJc9LtxLGnXDHPu+5m9Oc7B59wx0J6YVpRBbWFlCM36fQoxNEEtR
-	 S6gqXdBaPaYjyRjd4l+t9lTQK1tQKPoeAOYM8BiLspmGgD3yBKJ4gSud4WeZgq59o6
-	 9TBUHeHoyNCum21F+3YWnB3MBpEafbeT2PK4c566TVdwGqsz+m1hwVagSjyGx/btJ5
-	 go4V4brywb5xTm9gXvS4DEDTa6Xa8NSI2M9utMs9D/z0K1LaN+3Z6qdbrMs58AH6PF
-	 g1GNNee7/Fnyxzk7ACwxJt1UOTz45h0hGlOwv27vevji2DUA3GiKOPKYl2jaIWDjbU
-	 ffyxa6eUSRpsg==
-Message-ID: <sashiko-outbox-252974@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 10/10] KVM: selftests: Check VMX capabilities for CET
- in L2 with MBEC
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?RGVubmlzIFJldcOfd2ln?= <dennis@reusswig.codes>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261206-nested-sss-v2-10-851d1ce6f418@reusswig.codes>
-References: <20261206-nested-sss-v2-0-851d1ce6f418@reusswig.codes>
- <20261206-nested-sss-v2-10-851d1ce6f418@reusswig.codes>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 22:48:47 +0000
+	s=k20260515; t=1796597471;
+	bh=TP9ak1KYdIMtwilYrc1MXHp8hnk08n4hVs83/L/eYBY=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=QJbZn9LjTczj8B6WXrksjXvb18JbnkMGczgf/t0h1Z5u8LwDpLJZwPnHmnNbfDGnP
+	 2ASQQO9umC3dPXqAXNvSrAawJYNgngqyHAihGfB738yha0DrafWEu8cJ0k2byWgMRj
+	 wZ+J9m4Z9GoGrl2RNxxdeSifK73r37pE4B/hyMBwaQuLsIrUEwRTZgH6CHlDiuShbA
+	 zq0VAD5GL/7I4Sm7jFA7nD+siaBBZ37/y42QJ0VeasJAfowrseefO5s+O4skrZBxuC
+	 p2gayZKXJudyxyKj8zcWSVKVeMdqKTDzyMF1FvkvpVd/O3TiV5bJdiwSKa03CoAu6l
+	 szXWnNMCU0rsg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB403808236;
+	Sun,  6 Dec 2026 22:51:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,142 +52,50 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179659746964.2792667.16917927532621101099.git-patchwork-notify@kernel.org>
+Date: Sun, 06 Dec 2026 22:51:09 +0000
+References: <20261130105008-mutt-send-email-mst@kernel.org>
+In-Reply-To: <20261130105008-mutt-send-email-mst@kernel.org>
+To: Michael S. Tsirkin <mst@redhat.com>
+Cc: torvalds@linux-foundation.org, kvm@vger.kernel.org,
+ virtualization@lists.linux-foundation.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, david@kernel.org, elb12345@hotmail.co.uk,
+ eperezma@redhat.com, francesco@valla.it, gubin@cmss.chinamobile.com,
+ jasowangio@gmail.com, jhubbard@nvidia.com, karthiproffesional@gmail.com,
+ michael.christie@oracle.com, oss.patchbox@gmail.com, sashiko-bot@kernel.org,
+ shakeel.butt@linux.dev, shunsheng1218@gmail.com, stjepan.poljak@gmail.com,
+ syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com,
+ u.kleine-koenig@baylibre.com, virtualization@lists.linux.dev,
+ yigejiang86@gmail.com, zhaimingbing@cmss.chinamobile.com,
+ zhaoguohan@kylinos.cn
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] KVM: selftests: ksft_finished() exits KSFT_PASS when all
-  subtests skip
-- [Medium] KVM: selftests: guest_code() guest-MSR guards mask
-  regressions as PASS
-- [Low] KVM: selftests: host_expectations() hardcodes /dev/cpu/0/msr
-- [Low] KVM: selftests: silent skip of EPT SSS check in
-  vmx_nested_cet_caps_test
---
+Hello:
 
-commit dca9bc6c92896bd4761576496bcf18de2e48c5e1
-Author: Dennis Reu=C3=9Fwig <dennis@reusswig.codes>
+This pull request was applied to bpf/bpf.git (master)
+by Linus Torvalds <torvalds@linux-foundation.org>:
 
-KVM: selftests: Check VMX capabilities for CET in L2 with MBEC
+On Mon, 30 Nov 2026 10:50:08 -0500 you wrote:
+> Sadly, a bunch of issues still left. Working on testing and merging.
+> Notably vduse is still borken, and v3 of a fix just landed in my
+> inbox today (/facepalm). Doesn't seem prudent to rush it in, though.
+> 
+> 
+> The following changes since commit 5570a998b884c988dbe105430d7e2d8e9411e37e:
+> 
+> [...]
 
-This commit adds a KVM x86 selftest checking that L1 sees the VMX
-capabilities needed to run L2 guests with CET when MBEC is offered, both
-with and without enlightened VMCS.
+Here is the summary with links:
+  - [GIT,PULL] vhost,virtio: fixes, tests
+    https://git.kernel.org/bpf/bpf/c/d06ce6f1eb5e
 
-> diff --git a/tools/testing/selftests/kvm/x86/vmx_nested_cet_caps_test.c b=
-/tools/testing/selftests/kvm/x86/vmx_nested_cet_caps_test.c
-> new file mode 100644
-> index 0000000000000..67e6f8f6ba8d2
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/x86/vmx_nested_cet_caps_test.c
-> @@ -0,0 +1,140 @@
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[ ... ]
 
-> +static void guest_code(u64 expect_cet_ctls, u64 expect_sss)
-> +{
-> +	u64 ctls2 =3D rdmsr(MSR_IA32_VMX_PROCBASED_CTLS2);
-> +	u64 ept_cap =3D rdmsr(MSR_IA32_VMX_EPT_VPID_CAP);
-> +	u64 exit_ctls =3D rdmsr(MSR_IA32_VMX_TRUE_EXIT_CTLS);
-> +	u64 entry_ctls =3D rdmsr(MSR_IA32_VMX_TRUE_ENTRY_CTLS);
-> +
-> +	/* Without MBEC, Hyper-V does not enable CET and nothing is required. */
-> +	if (!((ctls2 >> 32) & SECONDARY_EXEC_MODE_BASED_EPT_EXEC))
-> +		GUEST_DONE();
-> +
-> +	if (expect_cet_ctls) {
-> +		__GUEST_ASSERT((exit_ctls >> 32) & VM_EXIT_LOAD_CET_STATE,
-> +			       "MBEC offered but the VM-exit control to load CET state is not=
-, exit controls 0x%lx",
-> +			       exit_ctls);
-> +		__GUEST_ASSERT((entry_ctls >> 32) & VM_ENTRY_LOAD_CET_STATE,
-> +			       "MBEC offered but the VM-entry control to load CET state is no=
-t, entry controls 0x%lx",
-> +			       entry_ctls);
-> +	}
-> +
-> +	/* Supervisor shadow-stack control needs advanced VM-exit information. =
-*/
-> +	if (expect_sss && (ept_cap & VMX_EPT_VPID_CAP_ADVANCED_VMEXIT_INFO))
-> +		__GUEST_ASSERT(ept_cap & VMX_EPT_VPID_CAP_SSS,
-> +			       "MBEC offered but supervisor shadow-stack control is not, EPT =
-capabilities 0x%lx",
-> +			       ept_cap);
-> +
-> +	GUEST_DONE();
-> +}
-
-[Severity: Medium]
-Can these guest-MSR guards mask KVM regressions as a pass?
-
-main() already checks SECONDARY_EXEC_MODE_BASED_EPT_EXEC via
-TEST_REQUIRE(), and EVMCS1_SUPPORTED_2NDEXEC includes it.  Returning
-GUEST_DONE() when L1 does not see MBEC makes main() report pass even if
-KVM stops exposing MBEC to L1, such as under eVMCS.
-
-Similarly, host_expectations() already requires
-VMX_EPT_VPID_CAP_ADVANCED_VMEXIT_INFO on the host, and
-nested_vmx_setup_secondary_ctls() clears VMX_EPT_SSS_BIT if it is absent
-from L1.  Gating on the guest-read bit masks that failure mode as a pass.
-
-[ ... ]
-
-> +static bool host_expectations(u64 *expect_cet_ctls, u64 *expect_sss)
-> +{
-> +	u64 ept_cap, exit_ctls, entry_ctls;
-> +	bool ok;
-> +	int fd;
-> +
-> +	fd =3D open("/dev/cpu/0/msr", O_RDONLY);
-> +	if (fd < 0)
-> +		return false;
-
-[Severity: Low]
-Will opening /dev/cpu/0/msr fail unnecessarily when CPU 0 is offline?
-
-msr_open() returns -ENXIO for an offline CPU.  Selecting an online CPU
-with pin_self_to_any_cpu() or sched_getcpu() and formatting
-/dev/cpu/%d/msr, as aperfmperf_test.c does, avoids skipping on hosts with
-CPU 0 offlined.
-
-[ ... ]
-
-> +	ksft_print_header();
-> +	ksft_set_plan(2);
-> +
-> +	if (!host_expectations(&expect_cet_ctls, &expect_sss)) {
-> +		ksft_test_result_skip("without eVMCS: %s\n", no_host_caps);
-> +		ksft_test_result_skip("with eVMCS: %s\n", no_host_caps);
-> +		ksft_finished();
-> +	}
-
-[Severity: Medium]
-Does calling ksft_finished() after skipping both planned subtests exit
-with KSFT_PASS (0) instead of KSFT_SKIP (4)?
-
-ksft_finished() counts ksft_xskip toward ksft_plan, so when the host MSRs
-cannot be read (e.g. without CONFIG_X86_MSR) the binary exits 0 and
-runner.sh reports the test as passed.  Checking host_expectations() before
-ksft_print_header() with __TEST_REQUIRE() would exit with KSFT_SKIP.
-
-> +
-> +	run_test(false, expect_cet_ctls, expect_sss);
-> +	ksft_test_result_pass("VMX capabilities for CET with MBEC, without eVMC=
-S\n");
-> +
-> +	if (kvm_has_cap(KVM_CAP_HYPERV_ENLIGHTENED_VMCS)) {
-> +		run_test(true, expect_cet_ctls, expect_sss);
-> +		ksft_test_result_pass("VMX capabilities for CET with MBEC, with eVMCS\=
-n");
-
-[Severity: Low]
-Does this silently skip the EPT supervisor shadow-stack check when the
-host lacks VMX_EPT_VPID_CAP_SSS?
-
-When the host has MBEC and SHSTK but not VMX_EPT_VPID_CAP_SSS,
-host_expectations() sets expect_sss to 0 and main() still reports both
-subtests as passed with no skip reason.  Splitting the CET controls and
-EPT SSS checks into separate subtests would avoid a silent skip.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206-nested-sss=
--v2-0-851d1ce6f418@reusswig.codes?part=3D10
