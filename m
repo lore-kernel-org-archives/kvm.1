@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796595727;
-	b=FrjZKi8PYfgcSUnScDpNCUxs1N+cjnf8rY4Lve9MsotZHR1IWb2DOykOHRr1dQ/rIP+M
-	 a9FMjWChTh3pHeXrD3ux4bSk8Cqs1WDbmxmPT0pJuUAmD5iXRjXRyOoLNoeYD94ldGezv
-	 Mo0A+6yaItwRai7CWJHaiROc4P/0DMT3yv8296n/tqQGo2WH9STUiO8ylxkyAuCN0/3ii
-	 aqx6gNsoZhK18iRJg3EqNLTLqgJsqz+C0rw6B0oPdhuulcXwr9LKAtB4/6F7mb6wjTlY3
-	 cLAad5pC4gicnc1LlMgy8Z2+vWev+bvxKW89dX/iGNzihV9ogWO7nCRo+vJ8czsmE+A==
+	t=1796595729;
+	b=WyBgA97KW1CDPu9Pahj8uy1tZt6hg62QvQZDN71+w3hkFbuV5o/oy0JfPfGsGbvspAPY
+	 +t2xrmQG+iW6QWnjcunSeyefzIZfSch9ocvM73gY3k5ICx/zf9C8/TqmvkkEQopMXhC5M
+	 VjSXGyjzGBavO+1TelvSe27KyOtkJYBoJYdL6H5l4kJh5dXEJRU4DZUG0cgUqpAY5fzb+
+	 LP1Uo59/lu+0/B7Egk1Vwbtri+S+LDOWsqqjEjIR4DUetcd/0d/eRz/BMl+6l+AJ653F7
+	 Z0+IrqFD5MJFs6rlE8cqeZQruO5tn24uvmUy9a1Tfc/poconYxHOHwoxmQBkYZfQ+Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796595727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796595729;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=81mM7Msrwduma831qYPIZ56qKds5eI0PjmdC25wWJRI=;
-	b=nBrHRmDWf/xeVzEq2xu8TI0EDP42wfMvaUWFOXknMRXpAtTxpcL9zye/wRWX3fwojsVo
-	 sutuIG2B3f76qsCboN8YjOyONYBrz4psPo6528xUg5jbAQzGIZ0Fwg6bwwmQ0D4C9Ffln
-	 lgue/LFmRIzPP8CdboWTsAKEGHEI0BFb4q9CaCV2LJUg1ZKMAEHD98kzxLYrjMSYQZec9
-	 JlVMOCQqGe/WxszQlAhDmS6XBJJEVhFP2HZnbIOOrUu58+zhiX9nb+CKfN+JUFf8dEMmk
-	 fP8xXmh5hMIdVdWo2jGM3hEh+nV5e+zufzOfrWWKtr8D96pQQa9bZJ7Yu+oMsCloGjw==
+	bh=s8nzsRnR0LjtiY5jPxFrLZ6df+eN1JVEpi3LDF0dTRw=;
+	b=AUdQQb7PuKl+0oZ8/BGtZ4XSCbZXUphJfNwswp3J6h3Ei4qcQ+cY3GSCloBC6iDW7Asn
+	 IAG7r8sgZ3tI/MlNqcMAT/xkGIWY2cQOqhQ73UQYN7x7FNuOCAEuNU1N6t4xcdIIoDIdq
+	 SA+9iYDl4EBZvwIhre3r3qrZzq5NINvmpuVGgzElWsPQD2+aQ1DyJ7j2DTDv0UzwTZwAS
+	 sLqf3VWihtIsBMJQyRhUvn4yZeVPI2bZbW7eoCiXZSJrh2zIAD+ktsu/zmo1S2YYiAMbt
+	 w2QX+FRQAgOt0S5vTSSirfmrkY/CGc0TVi9482/cQ+D3QRo6JH+hFxOw1F0zMKrc/Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=reusswig.codes;
 	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=rFfBhqrw;
-	arc=none smtp.remote-ip=185.70.43.171
-Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
+	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=F778uLkx;
+	arc=none smtp.remote-ip=109.224.244.106
+Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47201606A339;
-	Sun,  6 Dec 2026 22:22:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47201606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EA8606A326;
+	Sun,  6 Dec 2026 22:22:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55EA8606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=rFfBhqrw
+	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=F778uLkx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1796595723; x=1796854923;
-	bh=81mM7Msrwduma831qYPIZ56qKds5eI0PjmdC25wWJRI=;
+	s=protonmail3; t=1796595724; x=1796854924;
+	bh=s8nzsRnR0LjtiY5jPxFrLZ6df+eN1JVEpi3LDF0dTRw=;
 	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=rFfBhqrwyAUOIUcJKZWJVu154Vu/Jdzq4/4HkKfPOMYRM8Ds1vknoRaD2kPNux5u9
-	 K5ACV0oDqE86pYgyERckWSv/zrEgAjx8Qu368LRLQCQZlQxgfDReLDvb8ehFVpaltN
-	 994IbnhrcJErwLv85sYX1D/at52vHY14hi1yOuKGgIbWZ45x88sEQaEM1RiRHh8WFq
-	 8Z01nRbNSODD+G+Le7DCR4CF58timt8jHmvhP85XgQHZaOojNtkaq4qcce2X/R58w4
-	 qDbEB6gNh4tRPAF0/yoREXxfcEn/Moz7k2edjrAqq/sJ6d6vQSA7AB/uYIyRIYEFlW
-	 c2lFG2NGD6gwg==
-X-Pm-Submission-Id: 4jjKTb5L8Zz2ScNj
+	b=F778uLkxB66ZZArLcnfpKli5HPG7sgfDsjY9Xn6KCPwT6moBwRqAsb/47rnWA4hYG
+	 ykr79IbMjBU9Kst1B5TZddJkGTRG3speqlNxMWMgIgMjmm02OMqiCjSAxgkCibWr+7
+	 f0P3hdfP2oLRIkY7m69VmAN0yjRKrbafMazc5x5N5WZk20kolxiz1RDy3kRrabL5hL
+	 6ouPfD+letnsxzmHfCRwsJ6loEoeOo/4nhaR+o5RJRAEBGi6Kjht8z0s7K9qAHAXvS
+	 mE3AcbHuUArUOTKS83qxFEVlsPCYUJ1GZU+iBpOZCN2MEVAlHTtVVHzDhwKs9tFKXZ
+	 R2GBAFuY1F7nA==
+X-Pm-Submission-Id: 4jjKTg5PBdz2ScNx
 From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Sun, 06 Dec 2026 23:21:18 +0100
-Subject: [PATCH v2 04/10] KVM: x86/mmu: Handle the EPT supervisor
- shadow-stack bit like a write bit
+Date: Sun, 06 Dec 2026 23:21:19 +0100
+Subject: [PATCH v2 05/10] KVM: nVMX: Shadow supervisor shadow-stack control
+ of nested EPT
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261206-nested-sss-v2-4-851d1ce6f418@reusswig.codes>
+Message-Id: <20261206-nested-sss-v2-5-851d1ce6f418@reusswig.codes>
 References: <20261206-nested-sss-v2-0-851d1ce6f418@reusswig.codes>
 In-Reply-To: <20261206-nested-sss-v2-0-851d1ce6f418@reusswig.codes>
 To: Sean Christopherson <seanjc@google.com>, 
@@ -78,341 +78,526 @@ Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
  Panayotis Katsaloulis <panayotis@panayotis.com>, 
  =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13900;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=21321;
  i=dennis@reusswig.codes; h=from:subject:message-id;
- bh=l/oDS6tzFcEU6R1JHYscrOyw8OXRocwDJ3WSYPVU7Gc=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrFd/rEP++T79tAbQXF1BmtF8I4MIEl99gD2Zba
- lb60p1XML+JAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCaxXf6wAKCRBgbnKEZUxr
- gvspEACBBLdxqsBrtAjbStKZvDbnOfteXtf4A5qOBXvGdsozV0Xi7mZTAoO/Au/LEzH/0Vi1rCa
- crL9DSi7spFZJJ5DSUeQU/bQVOzdsNxWwREGu5y7TBu/teMImzbaXvK8x5XkyV5IFB4uEHtnjE4
- myAaWsJ/fzCtK8Mt73GIfR+c+0dL7oKjKyP7kHoajSGc2SNw8YnXYMyQJTvt8AkfEo8esQyFahj
- GPaiRDJmij9RZ1pB44caRlZGmQhl6HvYn48CjX6YWC7oD27Fo2zGhhwY4CvLnF9tQzqaWoel4xW
- ppI5MJPEhpK+twjGH8amkEY5eNWwpX35Bx4t6Y+u9hy/+tUcX6zKKFbf74advYKTjIXZwpbZlHB
- LGE5gnUhzkn05TxKFiSn9czrktgOo9PeKpavMVw3OpZ0C2waG4d9Co9VCgxj/JOlbeozRD7FLAI
- DGAj7BxPJIK6qE6rWBBXqwnsx34T03gIZ4EqmIK1QToiIQCN+d0oaXikp5Ik8QTJISla0FFOIc/
- kRGSMTCW8WF1lbBJGQeQe2A3ozEIX88W0leqUU16fsfqOmCuMSuqtGQL+vxKlxoSwHligQhAUWl
- NZEImQoI2M9jV9b5jNYUJSBsI+2YngLOp4UgAld8lRm0udfC61QfUKITK2FNNssrlHuU6nQWcia
- Yzal0e2YDPkfD3g==
+ bh=yO43DTtSLg7KpJcb4IhgCOoWVufkPlclGGuWv/4K7F4=;
+ b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrFd/stqA3NXT4hny3uWG80qHUX11q2PM/nZILd
+ fQkf7Ij0RGJAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCaxXf7AAKCRBgbnKEZUxr
+ gqdWD/91keK+UTvaocfBJTeTK+nIPDeZHnuxmlhnLW3sefhQx55xxvI3ey4OK4wUtDXZlaGX4c5
+ EpCLLK8MjQIIwcEHZzigT3pWhGa8ruiUXi4EExzQeHeDFy+vO8LVusmRTparWLnciiur10QGvlc
+ nZJA6HkX2CCAe3nDFOydawZxdeHQyx9RSSFfyQamJ6Bl8kWhz/hGi0RsrWLPzu8VclZb/Iq8R02
+ r5owakF16KiOOJt+UFP5hM4zMTxfwlkkOGhmQ8VU4pA+R03H58aOtmiTT1Bmp5S9B6eIr6B6i2n
+ LQbz7OESJGq/yy2DO79Y830AddtUm4plteoo1I9SWMqisBysh/A1Afd4h+idZU66HNMifZUjs/1
+ dBsIohx9UxlN76vUX2FD8ysY3UMPUIeizaT+q4l6QowrHGu5eHAAy6YBI3xBkIwxziL4ULVPBNY
+ X0gn2AQUMzVyZm0XCG0E9XM/az8yXvJKGpdiEHAp84vUyQ49WFXJcm0jK1Auy5KUO7mwrt0xFqm
+ 8jWw4StDawFKnf6c+CVd7NHOurQUwcVYbocwTMFhWTiVTvJ3BvXjO8e3G0UZVnaBw1hZsAuxJ+N
+ ctRrlbJ1RbmBCAl2eVAG/YwVpTgI15j2vt8qO40bpWPYSYZCNs+jdmbx2LQHSRzts4DkNnzu70R
+ Vf9oWrdcB90oCqw==
 X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
  fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-With supervisor shadow-stack control (EPTP bit 7), bit 60 of an EPT
-leaf allows supervisor shadow-stack accesses, including shadow-stack
-writes, even if the write bit of the leaf is clear (SDM Vol. 3C,
-31.3.3.2).  An SPTE with bit 60 set therefore lets the guest write the
-page, and the MMU must handle the bit like the writable bit:
+If bit 7 of L1's EPTP is set, supervisor shadow-stack accesses of L2
+are allowed if every entry of the walk is readable, every non-leaf
+entry is writable and the leaf sets bit 60; the write bit of the leaf
+does not matter (SDM Vol. 3C, 31.3.3.2).  User shadow-stack accesses
+and the accesses to the guest paging structures follow the normal
+rules.
 
-- make_spte() grants it only where writes are allowed, unsyncs the
-  shadowed page tables, sets the Dirty bit and marks the page dirty in
-  the dirty log;
-- spte_write_protect() and write-protection based dirty logging clear
-  it, and losing it requires a TLB flush;
-- spte_needs_atomic_update() covers such SPTEs without the Dirty bit,
-  and prefetch looks up the memslot for dirty logging.
+Implement this in the nested EPT MMU:
 
-Dirty logging clears the writable bit without flushing TLBs before it
-drops mmu_lock; write-protection for shadow paging then still flushes,
-because the SPTE keeps MMU-writable.  Bit 60 needs the same: add the
-software bit MMU-SSS (bit 59, ignored by the CPU in EPT leaves), set it
-together with bit 60, clear it only when write-protecting for shadow
-paging, and flush when it goes away.  As for the writable bit, only
-losing MMU-SSS requires a flush; when dirty logging clears bit 60
-alone, the caller flushes the memslot.  MMU-writable itself cannot be
-used for this, because fast_page_fault() makes SPTEs with MMU-writable
-writable, while bit 60 does not allow ordinary writes.
+- add role.ept_sss, so that shadow pages for EPTP bit 7 set and clear
+  are not shared, and set bit 7 in the EPTP of such roots so that the
+  CPU enforces bit 60 of the shadow SPTEs;
+- add role.sss_access for direct shadow pages, which shadow L1 huge
+  pages with smaller pages: role.access cannot hold the bit 60 grant,
+  and without the new bit the shadow pages of two huge pages that
+  differ only in bit 60 would be shared;
+- in FNAME(walk_addr_generic), check supervisor shadow-stack accesses
+  against bit 60 and set the Dirty flag for them like for writes, and
+  pass the permission to the SPTEs in FNAME(fetch),
+  FNAME(prefetch_gpte) and FNAME(sync_spte), the latter two using the
+  EPTP bit 7 setting of the shadow page rather than of the active root;
+- fault in supervisor shadow-stack accesses like writes, also when they
+  only read (RET): bit 60 is granted only for writable host pages, so a
+  read fault on a read-only host page (zero page, KSM, CoW) would
+  otherwise repeat forever;
+- report bit 13 (shadow-stack access) and bit 14 (bit 60 of the leaf)
+  in the exit qualification of EPT violations reflected to L1.
 
-This uses one of the last free SPTE bits: after the A/D tracking type
-moved to bits 56-57, only bits 58 and 61 stay unused.  Like
-MMU-writable (bit 55), bit 59 overlaps the MMIO generation bits; that
-is fine because MMIO SPTEs are never shadow-present.
+The role grows to 23 bits.  Update the comment that bounds the number
+of shadow pages per gfn: it was already one bit low (21 - 2 - 2 - 2 =
+15, not 14) and named execonly, which is in the extended role; it is
+now a bit less than 2^17.
 
-The new ACC_EPT_SSS_MASK carries the permission from the guest walker
-to make_spte() and in shadowed_translation[].  It is never part of
-role.access or of the permission bitmasks.
-
-Nothing sets ACC_EPT_SSS_MASK yet; nested EPT supervisor shadow-stack
-control does in the next patch.
+L1 cannot set EPTP bit 7 yet, because nested_vmx_check_eptp() rejects
+it; the next patch allows it.
 
 Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
 ---
-checkpatch --strict suggests BIT_ULL() for the (1ull << n) definitions that
-this patch and the next two add to arch/x86/include/asm/vmx.h; they follow
-the style of the neighbouring EPT definitions.
----
- arch/x86/include/asm/vmx.h |  1 +
- arch/x86/kvm/mmu.h         |  6 +++++
- arch/x86/kvm/mmu/mmu.c     | 22 +++++++++++-------
- arch/x86/kvm/mmu/spte.c    | 34 +++++++++++++++++++--------
- arch/x86/kvm/mmu/spte.h    | 58 +++++++++++++++++++++++++++++++++++++++++++---
- 5 files changed, 100 insertions(+), 21 deletions(-)
+ Documentation/virt/kvm/x86/mmu.rst |  9 ++++
+ arch/x86/include/asm/kvm_host.h    | 34 ++++++++++----
+ arch/x86/include/asm/vmx.h         |  2 +
+ arch/x86/kvm/mmu.h                 |  2 +-
+ arch/x86/kvm/mmu/mmu.c             | 48 +++++++++++++++----
+ arch/x86/kvm/mmu/paging_tmpl.h     | 96 +++++++++++++++++++++++++++++++++++---
+ arch/x86/kvm/vmx/nested.c          |  1 +
+ arch/x86/kvm/vmx/vmx.c             |  4 ++
+ 8 files changed, 172 insertions(+), 24 deletions(-)
 
+diff --git a/Documentation/virt/kvm/x86/mmu.rst b/Documentation/virt/kvm/x86/mmu.rst
+index 666aa179601a..6025b9e784e3 100644
+--- a/Documentation/virt/kvm/x86/mmu.rst
++++ b/Documentation/virt/kvm/x86/mmu.rst
+@@ -206,6 +206,15 @@ Shadow pages contain the following information:
+     The page is not backed by a guest page table, but its first entry
+     points to one.  This is set if NPT uses 5-level page tables (host
+     CR4.LA57=1) and is shadowing L1's 4-level NPT (L1 CR4.LA57=0).
++  role.ept_sss:
++    Is 1 if the page shadows L1 EPT with supervisor shadow-stack control
++    (EPTP bit 7).  Bit 60 of a leaf SPTE then grants L2 supervisor
++    shadow-stack accesses, and KVM treats it like a write permission.
++  role.sss_access:
++    Only for direct pages with role.ept_sss=1: is 1 if the guest huge page
++    that the page shadows grants supervisor shadow-stack accesses (bit 60).
++    Together with role.access it keeps pages for huge pages with and without
++    bit 60 apart.
+   mmu_valid_gen:
+     The MMU generation of this page, used to fast zap of all MMU pages within a
+     VM without blocking vCPUs too long. Specifically, KVM updates the per-VM
+diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
+index 3efef3415f8e..e45490b313c2 100644
+--- a/arch/x86/include/asm/kvm_host.h
++++ b/arch/x86/include/asm/kvm_host.h
+@@ -319,26 +319,27 @@ extern struct kvm_host_values kvm_host;
+  * the number of unique SPs that can theoretically be created is 2^n, where n
+  * is the number of bits that are used to compute the role.
+  *
+- * But, even though there are 21 bits in the mask below, not all combinations
++ * But, even though there are 23 bits in the mask below, not all combinations
+  * of modes and flags are possible:
+  *
+  *   - invalid shadow pages are not accounted, mirror pages are not shadowed,
+- *     so the bits are effectively 19.
++ *     so the bits are effectively 21.
+  *
+  *   - quadrant will only be used if has_4_byte_gpte=1 (non-PAE paging);
+- *     execonly and ad_disabled are only used for nested EPT which has
+- *     has_4_byte_gpte=0.  Therefore, 2 bits are always unused.
++ *     ad_disabled, ept_sss and sss_access are only used for nested EPT which
++ *     has has_4_byte_gpte=0.  Therefore, 2 bits are always unused.
+  *
+  *   - the 4 bits of level are effectively limited to the values 2/3/4/5,
+  *     as 4k SPs are not tracked (allowed to go unsync).  In addition non-PAE
+  *     paging has exactly one upper level, making level completely redundant
+  *     when has_4_byte_gpte=1.
+  *
+- *   - on top of this, smap_andnot_wp is only set if cr0_wp=0,
+- *     therefore these two bits only give rise to 3 possibilities.
++ *   - on top of this, smap_andnot_wp is only set if cr0_wp=0, and sss_access
++ *     is only set if direct=1 and ept_sss=1, so these bits give rise to fewer
++ *     combinations than their number suggests.
+  *
+  * Therefore, the maximum number of possible upper-level shadow pages for a
+- * single gfn is a bit less than 2^14.
++ * single gfn is a bit less than 2^17.
+  */
+ union kvm_mmu_page_role {
+ 	u32 word;
+@@ -366,7 +367,24 @@ union kvm_mmu_page_role {
+ 		 */
+ 		unsigned cr4_smep:1;
+ 
+-		unsigned:3;
++		/*
++		 * Nested EPT with supervisor shadow-stack control (EPTP bit 7).
++		 * EPT bit 60 of a leaf SPTE grants supervisor shadow-stack
++		 * accesses only if the EPTP sets bit 7, so SPTEs built for one
++		 * setting are not valid for the other.
++		 */
++		unsigned ept_sss:1;
++
++		/*
++		 * Direct SPs of nested EPT with EPTP bit 7 only: the guest huge
++		 * page that the SP shadows grants supervisor shadow-stack
++		 * accesses (EPT bit 60).  role.access cannot hold that grant, so
++		 * without this bit SPs for leaves with and without bit 60 would
++		 * be shared.
++		 */
++		unsigned sss_access:1;
++
++		unsigned:1;
+ 
+ 		/*
+ 		 * This is left at the top of the word so that
 diff --git a/arch/x86/include/asm/vmx.h b/arch/x86/include/asm/vmx.h
-index 20e2ad19d65b..79646365369f 100644
+index 79646365369f..df6feba112f7 100644
 --- a/arch/x86/include/asm/vmx.h
 +++ b/arch/x86/include/asm/vmx.h
-@@ -570,6 +570,7 @@ enum vmcs_field {
- #define VMX_EPT_ACCESS_BIT			(1ull << 8)
- #define VMX_EPT_DIRTY_BIT			(1ull << 9)
- #define VMX_EPT_SUPPRESS_VE_BIT			(1ull << 63)
-+#define VMX_EPT_SSS_MASK			(1ull << 60)
+@@ -559,6 +559,7 @@ enum vmcs_field {
+ #define VMX_EPTP_PWL_4				0x18ull
+ #define VMX_EPTP_PWL_5				0x20ull
+ #define VMX_EPTP_AD_ENABLE_BIT			(1ull << 6)
++#define VMX_EPTP_SSS_BIT			(1ull << 7)
+ /* The EPTP memtype is encoded in bits 2:0, i.e. doesn't need to be shifted. */
+ #define VMX_EPTP_MT_MASK			0x7ull
+ #define VMX_EPTP_MT_WB				X86_MEMTYPE_WB
+@@ -632,6 +633,7 @@ enum vm_entry_failure_code {
+ #define EPT_VIOLATION_GVA_WRITABLE	BIT(10)
+ #define EPT_VIOLATION_GVA_NX		BIT(11)
+ #define EPT_VIOLATION_SHADOW_STACK	BIT(13)
++#define EPT_VIOLATION_SSS_PAGE		BIT(14)
  
- #define VMX_EPT_RWX_MASK                        (VMX_EPT_READABLE_MASK |       \
- 						 VMX_EPT_WRITABLE_MASK |       \
+ #define EPT_VIOLATION_RWX_TO_PROT(__epte) (((__epte) & VMX_EPT_RWX_MASK) << 3)
+ #define EPT_VIOLATION_USER_EXEC_TO_PROT(__epte) (((__epte) & VMX_EPT_USER_EXECUTABLE_MASK) >> 4)
 diff --git a/arch/x86/kvm/mmu.h b/arch/x86/kvm/mmu.h
-index dda237a1ebd9..a07c7a585879 100644
+index a07c7a585879..9816458f84c1 100644
 --- a/arch/x86/kvm/mmu.h
 +++ b/arch/x86/kvm/mmu.h
-@@ -56,6 +56,12 @@ extern bool __read_mostly eager_page_split;
- #define ACC_USER_EXEC_MASK ACC_USER_MASK /* EPT only */
- #define ACC_EXEC_MASK    8
- #define ACC_ALL          (ACC_EXEC_MASK | ACC_WRITE_MASK | ACC_USER_MASK | ACC_READ_MASK)
-+/*
-+ * Nested EPT only: the leaf grants supervisor shadow-stack accesses (EPT bit
-+ * 60 with EPTP bit 7 set).  Passed with the access of a leaf SPTE and stored
-+ * with it, but never part of role.access or of the permission bitmasks.
-+ */
-+#define ACC_EPT_SSS_MASK 16
+@@ -151,7 +151,7 @@ void kvm_init_shadow_npt_mmu(struct kvm_vcpu *vcpu, unsigned long cr4,
+ 			     u64 efer, gpa_t nested_cr3, u64 misc_ctl);
+ void kvm_init_shadow_ept_mmu(struct kvm_vcpu *vcpu, bool execonly,
+ 			     int huge_page_level, bool accessed_dirty,
+-			     bool mbec, gpa_t new_eptp);
++			     bool mbec, bool sss, gpa_t new_eptp);
  
- #define KVM_MMU_CR4_ROLE_BITS (X86_CR4_PSE | X86_CR4_PAE | X86_CR4_LA57 | \
- 			       X86_CR4_SMEP | X86_CR4_SMAP | X86_CR4_PKE)
+ int kvm_mmu_page_fault(struct kvm_vcpu *vcpu, gpa_t cr2_or_gpa, u64 error_code,
+ 		       void *insn, int insn_len);
 diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index f89e9f8a6cc2..e89d930e8444 100644
+index e89d930e8444..f7757deef3a4 100644
 --- a/arch/x86/kvm/mmu/mmu.c
 +++ b/arch/x86/kvm/mmu/mmu.c
-@@ -672,7 +672,7 @@ static gfn_t kvm_mmu_page_get_gfn(struct kvm_mmu_page *sp, int index)
- static u32 kvm_mmu_page_get_access(struct kvm_mmu_page *sp, int index)
- {
- 	if (sp->shadowed_translation)
--		return sp->shadowed_translation[index] & ACC_ALL;
-+		return sp->shadowed_translation[index] & (ACC_ALL | ACC_EPT_SSS_MASK);
- 
- 	/*
- 	 * For direct MMUs (e.g. TDP or non-paging guests) or passthrough SPs,
-@@ -1377,13 +1377,13 @@ static bool spte_write_protect(u64 *sptep, bool pt_protect)
- {
- 	u64 spte = *sptep;
- 
--	if (!is_writable_pte(spte) &&
--	    !(pt_protect && is_mmu_writable_spte(spte)))
-+	if (!is_writable_pte(spte) && !is_sss_spte(spte) &&
-+	    !(pt_protect && (is_mmu_writable_spte(spte) || is_mmu_sss_spte(spte))))
- 		return false;
- 
- 	if (pt_protect)
--		spte &= ~shadow_mmu_writable_mask;
--	spte = spte & ~PT_WRITABLE_MASK;
-+		spte &= ~(shadow_mmu_writable_mask | EPT_SPTE_MMU_SSS);
-+	spte &= ~(PT_WRITABLE_MASK | VMX_EPT_SSS_MASK);
- 
- 	return mmu_spte_update(sptep, spte);
- }
-@@ -1424,11 +1424,16 @@ static bool __rmap_clear_dirty(struct kvm *kvm, struct kvm_rmap_head *rmap_head,
- 	bool flush = false;
- 
- 	for_each_rmap_spte(rmap_head, &iter, sptep) {
--		if (spte_ad_need_write_protect(*sptep))
-+		if (spte_ad_need_write_protect(*sptep)) {
- 			flush |= test_and_clear_bit(PT_WRITABLE_SHIFT,
- 						    (unsigned long *)sptep);
--		else
-+			/* Bit 60 is set only under mmu_lock, a plain read is enough. */
-+			if (is_sss_spte(*sptep))
-+				flush |= test_and_clear_bit(SPTE_EPT_SSS_SHIFT,
-+							    (unsigned long *)sptep);
-+		} else {
- 			flush |= spte_clear_dirty(sptep);
-+		}
- 	}
- 
- 	return flush;
-@@ -3245,7 +3250,8 @@ static bool kvm_mmu_prefetch_sptes(struct kvm_vcpu *vcpu, gfn_t gfn, u64 *sptep,
- 	if (WARN_ON_ONCE(nr_pages > PTE_PREFETCH_NUM))
- 		return false;
- 
--	slot = gfn_to_memslot_dirty_bitmap(vcpu, gfn, access & ACC_WRITE_MASK);
-+	slot = gfn_to_memslot_dirty_bitmap(vcpu, gfn,
-+					   access & (ACC_WRITE_MASK | ACC_EPT_SSS_MASK));
- 	if (!slot)
- 		return false;
- 
-diff --git a/arch/x86/kvm/mmu/spte.c b/arch/x86/kvm/mmu/spte.c
-index 5fc27e9733b3..5cb6953a040f 100644
---- a/arch/x86/kvm/mmu/spte.c
-+++ b/arch/x86/kvm/mmu/spte.c
-@@ -180,9 +180,11 @@ bool spte_needs_atomic_update(u64 spte)
- 	 * Dirty and Accessed bits can be set by the CPU.  Ignore the Accessed
- 	 * bit, as KVM tolerates false negatives/positives, e.g. KVM doesn't
- 	 * invalidate TLBs when aging SPTEs, and so it's safe to clobber the
--	 * Accessed bit (and rare in practice).
-+	 * Accessed bit (and rare in practice).  Shadow-stack writes through a
-+	 * supervisor shadow-stack SPTE also set the Dirty bit.
- 	 */
--	return is_writable_pte(spte) && !(spte & shadow_dirty_mask);
-+	return (is_writable_pte(spte) || is_sss_spte(spte)) &&
-+	       !(spte & shadow_dirty_mask);
+@@ -246,6 +246,25 @@ static inline bool has_pferr_fetch(struct kvm_pagewalk *w)
+ 	return w->cpu_role.ext.has_pferr_fetch;
  }
  
- bool make_spte(struct kvm_vcpu *vcpu, struct kvm_mmu_page *sp,
-@@ -249,14 +251,18 @@ bool make_spte(struct kvm_vcpu *vcpu, struct kvm_mmu_page *sp,
- 	if (host_writable)
- 		spte |= shadow_host_writable_mask;
- 	else
--		pte_access &= ~ACC_WRITE_MASK;
-+		pte_access &= ~(ACC_WRITE_MASK | ACC_EPT_SSS_MASK);
- 
- 	if (shadow_me_value && !kvm_is_mmio_pfn(pfn, &is_host_mmio))
- 		spte |= shadow_me_value;
- 
- 	spte |= (u64)pfn << PAGE_SHIFT;
- 
--	if (pte_access & ACC_WRITE_MASK) {
-+	/*
-+	 * A supervisor shadow-stack SPTE lets L2 write the page with shadow-stack
-+	 * accesses, so it is subject to the same rules as a writable SPTE.
-+	 */
-+	if (pte_access & (ACC_WRITE_MASK | ACC_EPT_SSS_MASK)) {
- 		/*
- 		 * Unsync shadow pages that are reachable by the new, writable
- 		 * SPTE.  Write-protect the SPTE if the page can't be unsync'd,
-@@ -270,12 +276,19 @@ bool make_spte(struct kvm_vcpu *vcpu, struct kvm_mmu_page *sp,
- 		 * changing PFNs without first zapping the old SPTE, which is
- 		 * guaranteed by both the shadow MMU and the TDP MMU.
- 		 */
--		if ((!is_last_spte(old_spte, level) || !is_writable_pte(old_spte)) &&
--		    mmu_try_to_unsync_pages(vcpu->kvm, slot, gfn, synchronizing, prefetch))
-+		if ((!is_last_spte(old_spte, level) ||
-+		     !(is_writable_pte(old_spte) ||
-+		       (is_shadow_present_pte(old_spte) && is_sss_spte(old_spte)))) &&
-+		    mmu_try_to_unsync_pages(vcpu->kvm, slot, gfn, synchronizing, prefetch)) {
- 			wrprot = true;
--		else
--			spte |= PT_WRITABLE_MASK | shadow_mmu_writable_mask |
--				shadow_dirty_mask;
-+		} else {
-+			if (pte_access & ACC_WRITE_MASK)
-+				spte |= PT_WRITABLE_MASK | shadow_mmu_writable_mask;
-+			if (pte_access & ACC_EPT_SSS_MASK)
-+				spte |= VMX_EPT_SSS_MASK | EPT_SPTE_MMU_SSS;
-+
-+			spte |= shadow_dirty_mask;
-+		}
- 	}
- 
- 	if (prefetch && !synchronizing)
-@@ -290,7 +303,8 @@ bool make_spte(struct kvm_vcpu *vcpu, struct kvm_mmu_page *sp,
- 	 * Unlike folios, memslots can be safely marked dirty out of mmu_lock,
- 	 * i.e. in the fast page fault handler.
- 	 */
--	if ((spte & PT_WRITABLE_MASK) && kvm_slot_dirty_track_enabled(slot)) {
-+	if ((spte & (PT_WRITABLE_MASK | VMX_EPT_SSS_MASK)) &&
-+	    kvm_slot_dirty_track_enabled(slot)) {
- 		/* Enforced by kvm_mmu_hugepage_adjust. */
- 		WARN_ON_ONCE(level > PG_LEVEL_4K);
- 		mark_page_dirty_in_slot(vcpu->kvm, slot, gfn);
-diff --git a/arch/x86/kvm/mmu/spte.h b/arch/x86/kvm/mmu/spte.h
-index 237a0484367a..7a6f2379331c 100644
---- a/arch/x86/kvm/mmu/spte.h
-+++ b/arch/x86/kvm/mmu/spte.h
-@@ -23,8 +23,10 @@
-  * - bits 53 (EPT only): host writable
-  * - bits 55 (EPT only): MMU-writable
-  * - bits 56-57: type of A/D tracking
-- * - bits 58-61: unused; bit 60 is the EPT supervisor shadow-stack page bit
-- *   when EPTP[7] is set, so it must not be used for software state
-+ * - bits 58, 61: unused
-+ * - bit 59 (EPT only): MMU-SSS, see is_mmu_sss_spte()
-+ * - bit 60: the EPT supervisor shadow-stack page bit when EPTP[7] is set, so
-+ *   it must not be used for software state
-  * - bits 62 (EPT only): saved XU bit for disabled AD
-  */
- 
-@@ -97,6 +99,16 @@ static_assert(!(EPT_SPTE_MMU_WRITABLE & SPTE_TDP_AD_MASK));
- static_assert(!(EPT_SPTE_HOST_WRITABLE & SHADOW_ACC_TRACK_SAVED_MASK));
- static_assert(!(EPT_SPTE_MMU_WRITABLE & SHADOW_ACC_TRACK_SAVED_MASK));
- 
-+/* Bit 60 is the EPT supervisor shadow-stack bit, see is_sss_spte(). */
-+static_assert(!(VMX_EPT_SSS_MASK & (SPTE_TDP_AD_MASK | SHADOW_ACC_TRACK_SAVED_MASK |
-+				    EPT_SPTE_HOST_WRITABLE | EPT_SPTE_MMU_WRITABLE)));
-+
-+/* Bit 59 is the software MMU-SSS bit, see is_mmu_sss_spte(). */
-+#define EPT_SPTE_MMU_SSS		BIT_ULL(59)
-+static_assert(!(EPT_SPTE_MMU_SSS & (SPTE_TDP_AD_MASK | SHADOW_ACC_TRACK_SAVED_MASK |
-+				    EPT_SPTE_HOST_WRITABLE | EPT_SPTE_MMU_WRITABLE |
-+				    VMX_EPT_SSS_MASK)));
-+
- /* Defined only to keep the above static asserts readable. */
- #undef SHADOW_ACC_TRACK_SAVED_MASK
- 
-@@ -480,6 +492,17 @@ static inline void check_spte_writable_invariants(u64 spte)
- 	else
- 		WARN_ONCE(is_writable_pte(spte),
- 			  KBUILD_MODNAME ": Writable SPTE is not MMU-writable: %llx", spte);
-+
-+	/* Bits 59 and 60 hold the MMIO generation in non-present SPTEs. */
-+	if (!is_shadow_present_pte(spte))
-+		return;
-+
-+	if (spte & EPT_SPTE_MMU_SSS)
-+		WARN_ONCE(!(spte & shadow_host_writable_mask),
-+			  KBUILD_MODNAME ": MMU-SSS SPTE is not Host-writable: %llx", spte);
-+	else
-+		WARN_ONCE(spte & VMX_EPT_SSS_MASK,
-+			  KBUILD_MODNAME ": SSS SPTE is not MMU-SSS: %llx", spte);
- }
- 
- static inline bool is_mmu_writable_spte(u64 spte)
-@@ -487,6 +510,33 @@ static inline bool is_mmu_writable_spte(u64 spte)
- 	return spte & shadow_mmu_writable_mask;
- }
- 
-+/*
-+ * Bit 60 of a shadow-present SPTE is set only by nested EPT with supervisor
-+ * shadow-stack control, where it lets L2 write supervisor shadow stacks even
-+ * if PT_WRITABLE_MASK is clear.  KVM must treat it like a write permission:
-+ * grant it only where writes are allowed and drop it when write-protecting.
-+ */
-+#define SPTE_EPT_SSS_SHIFT 60
-+static_assert(BIT_ULL(SPTE_EPT_SSS_SHIFT) == VMX_EPT_SSS_MASK);
-+
-+static inline bool is_sss_spte(u64 spte)
++static inline bool is_ept_sss(struct kvm_pagewalk *w)
 +{
-+	return spte & VMX_EPT_SSS_MASK;
++	return w->cpu_role.base.ept_sss;
 +}
 +
 +/*
-+ * MMU-SSS is to bit 60 what MMU-writable is to the writable bit: it is set
-+ * together with bit 60 and cleared only when KVM write-protects the SPTE for
-+ * shadow paging, with a TLB flush.  Dirty logging clears bit 60 but keeps
-+ * MMU-SSS and defers its flush, so write-protecting for shadow paging must
-+ * flush if MMU-SSS is set, even if bit 60 is already clear.  Unlike
-+ * MMU-writable, it never lets fast_page_fault() restore any permission.
++ * With supervisor shadow-stack control (nested EPT with EPTP bit 7), bit 60
++ * lets supervisor shadow-stack accesses write the page even if they only read
++ * it (e.g. RET), and KVM grants bit 60 only for writable host pages.  Fault
++ * such accesses in like writes, so that a read-only host page (zero page,
++ * KSM, CoW) is broken instead of faulting forever.  The error code itself is
++ * not changed, as it describes the access to L1.
 + */
-+static inline bool is_mmu_sss_spte(u64 spte)
++static bool is_sss_access_write(struct kvm_vcpu *vcpu, u64 err)
 +{
-+	return spte & EPT_SPTE_MMU_SSS;
++	return is_ept_sss(vcpu->arch.mmu->w) && (err & PFERR_SS_MASK) &&
++	       !(err & (PFERR_USER_MASK | PFERR_GUEST_PAGE_MASK));
++}
++
+ static inline bool is_cr0_pg(struct kvm_pagewalk *w)
+ {
+         return w->cpu_role.base.level > 0;
+@@ -663,6 +682,15 @@ static gfn_t kvm_mmu_page_get_gfn(struct kvm_mmu_page *sp, int index)
+ 	return sp->gfn + (index << ((sp->role.level - 1) * SPTE_LEVEL_BITS));
+ }
+ 
++/*
++ * The guest access permissions of a direct SP: role.access, plus the
++ * supervisor shadow-stack grant of nested EPT, which role.access cannot hold.
++ */
++static unsigned int kvm_mmu_role_access(union kvm_mmu_page_role role)
++{
++	return role.access | (role.sss_access ? ACC_EPT_SSS_MASK : 0);
 +}
 +
  /*
-  * Returns true if the access indicated by @fault is forbidden by the existing
-  * SPTE protections.
-@@ -531,6 +581,7 @@ static inline bool spte_permission_fault(struct kvm_mmu *mmu, u64 spte,
-  * flushes TLBs based on whether or not dirty bitmap/ring entries were reaped,
-  * not whether or not SPTEs were modified, i.e. only the write-tracking case
-  * needs to flush at the time the SPTEs is modified, before dropping mmu_lock.
-+ * MMU-SSS and the EPT supervisor shadow-stack bit work the same way.
-  *
-  * Don't flush if the Accessed bit is cleared, as access tracking tolerates
-  * false negatives, e.g. KVM x86 omits TLB flushes even when aging SPTEs for a
-@@ -548,7 +599,8 @@ static inline bool spte_permission_fault(struct kvm_mmu *mmu, u64 spte,
-  */
- static inline bool leaf_spte_change_needs_tlb_flush(u64 old_spte, u64 new_spte)
- {
--	return is_mmu_writable_spte(old_spte) && !is_mmu_writable_spte(new_spte);
-+	return (is_mmu_writable_spte(old_spte) && !is_mmu_writable_spte(new_spte)) ||
-+	       (is_mmu_sss_spte(old_spte) && !is_mmu_sss_spte(new_spte));
+  * For leaf SPTEs, fetch the *guest* access permissions being shadowed. Note
+  * that the SPTE itself may have a more constrained access permissions that
+@@ -684,9 +712,9 @@ static u32 kvm_mmu_page_get_access(struct kvm_mmu_page *sp, int index)
+ 	 * permissions being shadowed are the access permissions of the huge
+ 	 * page.
+ 	 *
+-	 * In both cases, sp->role.access contains the correct access bits.
++	 * In both cases, kvm_mmu_role_access() returns the correct access bits.
+ 	 */
+-	return sp->role.access;
++	return kvm_mmu_role_access(sp->role);
  }
  
- static inline u64 get_mmio_spte_generation(u64 spte)
+ static void kvm_mmu_page_set_translation(struct kvm_mmu_page *sp, int index,
+@@ -2511,7 +2539,8 @@ static union kvm_mmu_page_role kvm_mmu_child_role(u64 *sptep, bool direct,
+ 
+ 	role = parent_sp->role;
+ 	role.level--;
+-	role.access = access;
++	role.access = access & ACC_ALL;
++	role.sss_access = direct && (access & ACC_EPT_SSS_MASK);
+ 	role.direct = direct;
+ 	role.passthrough = 0;
+ 
+@@ -2716,7 +2745,7 @@ static void validate_direct_spte(struct kvm_vcpu *vcpu, u64 *sptep,
+ 		 * a new sp with the correct access.
+ 		 */
+ 		child = spte_to_child_sp(*sptep);
+-		if (child->role.access == direct_access)
++		if (kvm_mmu_role_access(child->role) == direct_access)
+ 			return;
+ 
+ 		drop_parent_pte(vcpu->kvm, child, sptep);
+@@ -3283,7 +3312,7 @@ static bool direct_pte_prefetch_many(struct kvm_vcpu *vcpu,
+ 				     u64 *start, u64 *end)
+ {
+ 	gfn_t gfn = kvm_mmu_page_get_gfn(sp, spte_index(start));
+-	unsigned int access = sp->role.access;
++	unsigned int access = kvm_mmu_role_access(sp->role);
+ 
+ 	return kvm_mmu_prefetch_sptes(vcpu, gfn, start, end - start, access);
+ }
+@@ -5059,7 +5088,7 @@ static int kvm_mmu_do_page_fault(struct kvm_vcpu *vcpu, gpa_t cr2_or_gpa,
+ 		.addr = cr2_or_gpa,
+ 		.error_code = err,
+ 		.exec = err & PFERR_FETCH_MASK,
+-		.write = err & PFERR_WRITE_MASK,
++		.write = (err & PFERR_WRITE_MASK) || is_sss_access_write(vcpu, err),
+ 		.present = err & PFERR_PRESENT_MASK,
+ 		.rsvd = err & PFERR_RSVD_MASK,
+ 		.user = err & PFERR_USER_MASK,
+@@ -6214,7 +6243,7 @@ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_init_shadow_npt_mmu);
+ 
+ static union kvm_cpu_role
+ kvm_calc_shadow_ept_root_page_role(struct kvm_vcpu *vcpu, bool accessed_dirty,
+-				   bool execonly, u8 level, bool mbec)
++				   bool execonly, u8 level, bool mbec, bool sss)
+ {
+ 	union kvm_cpu_role role = {0};
+ 
+@@ -6225,6 +6254,7 @@ kvm_calc_shadow_ept_root_page_role(struct kvm_vcpu *vcpu, bool accessed_dirty,
+ 	WARN_ON_ONCE(is_smm(vcpu));
+ 	role.base.level = level;
+ 	role.base.cr4_smep = mbec;
++	role.base.ept_sss = sss;
+ 	role.base.has_4_byte_gpte = false;
+ 	role.base.direct = false;
+ 	role.base.ad_disabled = !accessed_dirty;
+@@ -6240,13 +6270,13 @@ kvm_calc_shadow_ept_root_page_role(struct kvm_vcpu *vcpu, bool accessed_dirty,
+ 
+ void kvm_init_shadow_ept_mmu(struct kvm_vcpu *vcpu, bool execonly,
+ 			     int huge_page_level, bool accessed_dirty,
+-			     bool mbec, gpa_t new_eptp)
++			     bool mbec, bool sss, gpa_t new_eptp)
+ {
+ 	struct kvm_mmu *context = &vcpu->arch.guest_mmu;
+ 	u8 level = vmx_eptp_page_walk_level(new_eptp);
+ 	union kvm_cpu_role new_mode =
+ 		kvm_calc_shadow_ept_root_page_role(vcpu, accessed_dirty,
+-						   execonly, level, mbec);
++						   execonly, level, mbec, sss);
+ 
+ 	struct kvm_pagewalk *ngpa_walk = &vcpu->arch.ngpa_walk;
+ 
+diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmpl.h
+index 939a10fc1110..fa197f4486cd 100644
+--- a/arch/x86/kvm/mmu/paging_tmpl.h
++++ b/arch/x86/kvm/mmu/paging_tmpl.h
+@@ -88,6 +88,8 @@ struct guest_walker {
+ 	bool pte_writable[PT_MAX_FULL_LEVELS];
+ 	unsigned int pt_access[PT_MAX_FULL_LEVELS];
+ 	unsigned int pte_access;
++	/* ACC_EPT_SSS_MASK if the leaf grants supervisor shadow-stack accesses. */
++	unsigned int sss_access;
+ 	gfn_t gfn;
+ 	struct x86_exception fault;
+ };
+@@ -124,6 +126,58 @@ static inline void FNAME(protect_clean_gpte)(struct kvm_pagewalk *w, unsigned *a
+ 	*access &= mask;
+ }
+ 
++/*
++ * Supervisor shadow-stack accesses through nested EPT with EPTP bit 7 set are
++ * governed by bit 60 of the leaf instead of its write bit: the access is
++ * allowed if the leaf sets bit 60, every entry is readable and every non-leaf
++ * entry is writable (SDM Vol. 3C 31.3.3.2).  User shadow-stack accesses keep
++ * the normal rules.  For EPT, PFERR_USER_MASK reports a user-mode linear
++ * address (advanced VM-exit information).  The CPU also reports the guest
++ * paging-structure accesses of a shadow-stack access as shadow-stack
++ * accesses; those are ordinary reads and writes of the paging structure.
++ */
++static inline bool FNAME(is_sss_access)(struct kvm_pagewalk *w, u64 access)
++{
++#if PTTYPE == PTTYPE_EPT
++	return is_ept_sss(w) && (access & PFERR_SS_MASK) &&
++	       !(access & (PFERR_USER_MASK | PFERR_GUEST_PAGE_MASK));
++#else
++	return false;
++#endif
++}
++
++/*
++ * Return ACC_EPT_SSS_MASK if @gpte grants supervisor shadow-stack accesses.
++ * @ept_sss says whether the EPTP that the walk or shadow page belongs to sets
++ * bit 7; shadow pages of cached roots may differ from the active EPTP.
++ * @pt_access holds the ACC_* permissions of the non-leaf entries above it.
++ * Bit 60 also allows shadow-stack writes, so it is withheld from leaves whose
++ * Dirty flag is clear unless @dirty: the first shadow-stack access then
++ * faults and the walker sets the Dirty flag, as for writes.
++ */
++static inline unsigned int FNAME(gpte_sss_access)(struct kvm_pagewalk *w,
++						  bool ept_sss,
++						  unsigned int pt_access,
++						  pt_element_t gpte, bool dirty)
++{
++#if PTTYPE == PTTYPE_EPT
++	if (!ept_sss || !(gpte & VMX_EPT_SSS_MASK) ||
++	    !(gpte & VMX_EPT_READABLE_MASK))
++		return 0;
++
++	if ((pt_access & (ACC_READ_MASK | ACC_WRITE_MASK)) !=
++	    (ACC_READ_MASK | ACC_WRITE_MASK))
++		return 0;
++
++	if (!dirty && PT_HAVE_ACCESSED_DIRTY(w) && !(gpte & PT_GUEST_DIRTY_MASK))
++		return 0;
++
++	return ACC_EPT_SSS_MASK;
++#else
++	return 0;
++#endif
++}
++
+ static inline int FNAME(is_present_gpte)(struct kvm_pagewalk *w,
+ 					 unsigned long pte)
+ {
+@@ -329,6 +383,12 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
+ 	u64 walk_nx_mask = 0;
+ 	const int write_fault = access & PFERR_WRITE_MASK;
+ 	const int fetch_fault = access & PFERR_FETCH_MASK;
++	/*
++	 * Supervisor shadow-stack accesses under EPTP bit 7 can write the page,
++	 * so they set the Dirty flag even when they only read the shadow stack.
++	 */
++	const bool sss_fault = FNAME(is_sss_access)(w, access);
++	const bool dirty_fault = write_fault || sss_fault;
+ 	/*
+ 	 * Note! Track the error_code that's common to legacy shadow paging
+ 	 * and NPT shadow paging as a u16 to guard against unintentionally
+@@ -452,7 +512,13 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
+ 
+ 	/* Convert to ACC_*_MASK flags for struct guest_walker.  */
+ 	walker->pte_access = FNAME(gpte_access)(pte_access ^ walk_nx_mask);
+-	errcode = permission_fault(vcpu, w, walker->pte_access, pte_pkey, access);
++	walker->sss_access = FNAME(gpte_sss_access)(w, is_ept_sss(w),
++						    walker->pt_access[walker->level - 1],
++						    pte, true);
++	if (sss_fault)
++		errcode = walker->sss_access ? 0 : PFERR_PRESENT_MASK;
++	else
++		errcode = permission_fault(vcpu, w, walker->pte_access, pte_pkey, access);
+ 	if (unlikely(errcode))
+ 		goto error;
+ 
+@@ -472,9 +538,12 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
+ 
+ 	walker->gfn = real_gpa >> PAGE_SHIFT;
+ 
+-	if (!write_fault)
++	if (!dirty_fault) {
+ 		FNAME(protect_clean_gpte)(w, &walker->pte_access, pte);
+-	else
++		walker->sss_access = FNAME(gpte_sss_access)(w, is_ept_sss(w),
++							    walker->pt_access[walker->level - 1],
++							    pte, false);
++	} else {
+ 		/*
+ 		 * On a write fault, fold the dirty bit into accessed_dirty.
+ 		 * For modes without A/D bits support accessed_dirty will be
+@@ -482,10 +551,11 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
+ 		 */
+ 		accessed_dirty &= pte >>
+ 			(PT_GUEST_DIRTY_SHIFT - PT_GUEST_ACCESSED_SHIFT);
++	}
+ 
+ 	if (unlikely(!accessed_dirty)) {
+ 		ret = FNAME(update_accessed_dirty_bits)(vcpu, w, walker,
+-							addr, write_fault);
++							addr, dirty_fault);
+ 		if (unlikely(ret < 0))
+ 			goto error;
+ 		else if (ret) {
+@@ -556,6 +626,14 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
+ 		if (is_cr4_smep(w))
+ 			walker->fault.exit_qualification |=
+ 				EPT_VIOLATION_USER_EXEC_TO_PROT(pte_access);
++		if (access & PFERR_SS_MASK)
++			walker->fault.exit_qualification |= EPT_VIOLATION_SHADOW_STACK;
++		/*
++		 * Bit 14 mirrors bit 60 of the leaf; it is undefined if the walk
++		 * stopped earlier, so report the last entry read either way.
++		 */
++		if (is_ept_sss(w) && (pte & VMX_EPT_SSS_MASK))
++			walker->fault.exit_qualification |= EPT_VIOLATION_SSS_PAGE;
+ 	}
+ #endif
+ 	walker->fault.address = addr;
+@@ -591,6 +669,8 @@ FNAME(prefetch_gpte)(struct kvm_vcpu *vcpu, struct kvm_mmu_page *sp,
+ 	gfn = gpte_to_gfn(gpte);
+ 	pte_access = sp->role.access & FNAME(gpte_access)(gpte);
+ 	FNAME(protect_clean_gpte)(vcpu->arch.mmu->w, &pte_access, gpte);
++	pte_access |= FNAME(gpte_sss_access)(vcpu->arch.mmu->w, sp->role.ept_sss,
++					     sp->role.access, gpte, false);
+ 
+ 	return kvm_mmu_prefetch_sptes(vcpu, gfn, spte, 1, pte_access);
+ }
+@@ -671,7 +751,8 @@ static int FNAME(fetch)(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault,
+ 	gfn_t base_gfn = fault->gfn;
+ 
+ 	WARN_ON_ONCE(gw->gfn != base_gfn);
+-	direct_access = gw->pte_access;
++	/* The supervisor shadow-stack grant must be part of the direct SP role. */
++	direct_access = gw->pte_access | gw->sss_access;
+ 
+ 	top_level = vcpu->arch.mmu->w->cpu_role.base.level;
+ 	if (top_level == PT32E_ROOT_LEVEL)
+@@ -789,7 +870,8 @@ static int FNAME(fetch)(struct kvm_vcpu *vcpu, struct kvm_page_fault *fault,
+ 	if (KVM_BUG_ON(it.level != fault->goal_level, vcpu->kvm))
+ 		return -EIO;
+ 
+-	ret = mmu_set_spte(vcpu, fault->slot, it.sptep, gw->pte_access,
++	ret = mmu_set_spte(vcpu, fault->slot, it.sptep,
++			   gw->pte_access | gw->sss_access,
+ 			   base_gfn, fault->pfn, fault);
+ 	if (ret == RET_PF_SPURIOUS)
+ 		return ret;
+@@ -973,6 +1055,8 @@ static int FNAME(sync_spte)(struct kvm_vcpu *vcpu, struct kvm_mmu_page *sp, int
+ 	pte_access = sp->role.access;
+ 	pte_access &= FNAME(gpte_access)(gpte);
+ 	FNAME(protect_clean_gpte)(vcpu->arch.mmu->w, &pte_access, gpte);
++	pte_access |= FNAME(gpte_sss_access)(vcpu->arch.mmu->w, sp->role.ept_sss,
++					     sp->role.access, gpte, false);
+ 
+ 	if (sync_mmio_spte(vcpu, &sp->spt[i], gfn, pte_access))
+ 		return 0;
+diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+index a7c8bbdfe4ca..dc7199855497 100644
+--- a/arch/x86/kvm/vmx/nested.c
++++ b/arch/x86/kvm/vmx/nested.c
+@@ -519,6 +519,7 @@ static void nested_ept_new_eptp(struct kvm_vcpu *vcpu)
+ 	kvm_init_shadow_ept_mmu(vcpu, execonly, ept_lpage_level,
+ 				nested_ept_ad_enabled(vcpu),
+ 				nested_ept_mbec_enabled(vcpu),
++				nested_ept_get_eptp(vcpu) & VMX_EPTP_SSS_BIT,
+ 				nested_ept_get_eptp(vcpu));
+ }
+ 
+diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+index 68fa251dda60..57aa8b3be509 100644
+--- a/arch/x86/kvm/vmx/vmx.c
++++ b/arch/x86/kvm/vmx/vmx.c
+@@ -3361,6 +3361,10 @@ static u64 construct_eptp(hpa_t root_hpa)
+ 	if (enable_ept_ad_bits && !root->role.ad_disabled)
+ 		eptp |= VMX_EPTP_AD_ENABLE_BIT;
+ 
++	/* Only nested EPT roots for an L1 EPTP with bit 7 set. */
++	if (root->role.ept_sss)
++		eptp |= VMX_EPTP_SSS_BIT;
++
+ 	return eptp;
+ }
+ 
 
 -- 
 2.53.0
