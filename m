@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796564989;
-	b=CEhPfz+y4jD1eTSDH87m4RWyZOLjmXHdgMU7J6qMZdGPABJYHCSXi5BENj60z4gbfENI
-	 wrPlQBb+tUU4WBI6bYF5gxljduU9kM5AabO+nsZ3x3J3GtrixqNKjHyE7EIeVEHZDMbzR
-	 sjpEtEQ8kJM9PYurzaZIWSo1Ujg+Yasms50/+00GElu8I83iEvfeXGO6Ck+g+TwaAg2jT
-	 trv9hJJwYOHvzTjfNCm/9Ae52SvJ29M2EvEf3rtn8nfDE+0pgrdoZmsovOkOl0ot9u+oP
-	 ZWHt6Mli1OpsfpOihkNkCIy8rdEdeNaQ1nNiNjgPrtKT9Tji9bm6/sZVjNd+hU0M4Lg==
+	t=1796565252;
+	b=vTPL6+U0ch1bVKvBu9yp4+H7om+Gc83K4qVbryRhXsnSIUF8GDUZzdWL6DYUF8LECL4P
+	 XVjv7RY+LCw3c+hkV/QKaKnsgnuxuWuzRSy2zKwJUsZX/FvbExH4ebTxrUjh7eKUwbDwe
+	 S7ZGKfJa543F0hahW2lZSXdH/1Y5w2DlXdQFT8dpP4tVotEIfD2XLlIE/4e3MZ97i0MnS
+	 jskdK4iljoZe/qT2PC3IKKZLFB/7Y9m4gXqbZFjJM+pBR8o1htKa37Su47Dz/kDxMcGCy
+	 7Mya6HD5Vgs01eA9IlsE3Zg6jMVndjdjapa66xwhwzTmuZkoWjsjZo4NyuFIsEVBElg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796564989;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=EkRvl4voEwnEJ8kB4wQvR5LHzv45QfhyafRW83L5Zoc=;
-	b=ipe5cAKvKYfhH7MzPN21O6GVp7CvDwNXCmMMTb4kL4Wae5zTbtW2MbRuQb/4zYItwIm1
-	 3SmY4reQtXvHFMVvd+i3r8ydFn2VAFtoAT/5hNr84vJo/oarUTJ4sESO3t+JzzTz/wsIv
-	 B3OulpxE4f00dRAm5yOxr+sX9J8nRatjEc5nVgbnuiQaaMOiDyvFvGm364gu2iijRyLUH
-	 DcRQc/IrtX+miVkIub9BP0Mvxl/Lph6e6vPwCbbLYO7sKzO+WVsiaGWYFN/AYErgD+0Rl
-	 tblg6qne1Qzy4Dk62TgfSWnKSwn0kNs5BtANRGROPMZMgL11rJTnJqteqsvw+Wo60SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565252;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=y45O7ejyAMyUoxJsbIjHjcu+tluEAW8T/+lF/jkYQVI=;
+	b=P2zFcrZZIVBw52EFTYhNhh+1apISqXUXfb7geAr2bz7mKhQvxRFdkOseEVCDy3MDh1Rp
+	 6ZookY1K5sYIHfjZVjk82bcqx/vDVu7ENuk6iw/cNk89JrjROmGVpaTTRquxMIPgIhbFr
+	 e/WKqxsrIed8+UlJY0U+0N5PUeEQ/04VwW+pfQ8HxZ5+dq5fYKtFjxfVRrr8Y7UKotMlp
+	 8WWFsESX9OovOyd16tYAQBF03llA73z7GkbU1jexei6JL0umtZOgRuoAS95K6GFg1f3de
+	 NYk9t76MLc455xUXS+5xm/zQYZ1f25cdrdQEZmb9im4q0dR1g9jr5/qtoNejyz3uG6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxLRuEa+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E847606A335
-	for <kvm@vger.kernel.org>; Sun,  6 Dec 2026 13:49:49 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="s/c5env4";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AC8E2606A33F;
+	Sun,  6 Dec 2026 13:54:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC8E2606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxLRuEa+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC0A31F0093B;
-	Sun,  6 Dec 2026 13:49:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796564989;
-	bh=EkRvl4voEwnEJ8kB4wQvR5LHzv45QfhyafRW83L5Zoc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MxLRuEa++9Fnh8fuDxuCvcQEVxjOWFHowKFY9UpYQxYQB7Jg/vbdMUAkoPdBoM74e
-	 PM+HJIRtkfxSE/FyzuR7L+4Lg/DhphGR1yvWrE/P6t6uilIqspqSUQCFj2/wIs6tZS
-	 Dx2pIz/ldVYWviXwbPFZJRMo5Pi4kmqkk70pJVoM3RF/Pgmn7IBzcwI5MP/f2q70bZ
-	 k9k9nGTlb83na4QTfJS00Yk8o3zge0Y7A/8CMfzCWgtrlwR6ipeCHulvQkb1WEPAuj
-	 WJQclOIMOGNcRdg1vggAe9TAykB3kdvPfwxawYYGr3vPQUckc+t+Emtd+Jph9lzl/J
-	 F5jXBz/5pMmMg==
-Message-ID: <sashiko-outbox-252460@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] RISC-V: KVM: Flush TLBs before dropping mmu_lock
- when yielding
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anup Patel" <anup.patel@oss.qualcomm.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261206132617.1644596-1-anup.patel@oss.qualcomm.com>
-References: <20261206132617.1644596-1-anup.patel@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 13:49:48 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=s/c5env4
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DAF2A1477;
+	Sun,  6 Dec 2026 05:54:06 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id A6FB63F632;
+	Sun,  6 Dec 2026 05:54:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796565249; bh=avwWOl3KKAt0cGJEpF6DcEOFS2HJ0VtIbul6fWqufYY=;
+	h=From:To:Cc:Subject:Date:From;
+	b=s/c5env4OzMfWXrDahASMPUrf6Lbl80NCw9+9hwjWRFBHEawRuTiO0zV7aPuN0L0q
+	 7y5dV6sZs+NTCKOL/8niZ36rBdH9UscO1jfa2g2oCmNa7PS8joENyvVkQchiz5qxkq
+	 JOJGV+fTa3XdkGdaf7c0VB/l/YZO2xI4hhj2maSw=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Radu Rendec <radu@rendec.net>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Ricardo Koller <ricarkol@google.com>,
+	Andrew Jones <andrew.jones@linux.dev>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 00/10] KVM: arm64: GICv4.1 vSGI error handling and VGIC state fixes
+Date: Sun,  6 Dec 2026 13:53:44 +0000
+Message-Id: <20261206135354.1519499-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,60 +75,86 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: riscv: kvm_riscv_gstage_unmap_range() re-flushes from
-  start on yield
---
+This series fixes GICv4.1 vSGI error handling and VGIC state
+synchronisation bugs.
 
-commit 6023e1b516b9a431eaa208c54d199fa78cc3d1e1
-Author: Kyle Zeng <kylebot@openai.com>
+Patches 1-4 handle ITS and redistributor failures in the vSGI code.
+Previously, KVM ignored failed pending queries and only logged command
+queue errors, including failures to clear pending state when moving a
+vSGI to SW. On failure, KVM now keeps interrupt state consistent and
+marks the VM dead.
 
-RISC-V: KVM: Flush TLBs before dropping mmu_lock when yielding
+Patches 5-7 fix missed or unwanted interrupts when enabling the
+distributor or switching vSGIs between HW and SW, for both guest writes
+and userspace restore:
 
-This commit flushes stage-2 TLBs before dropping mmu_lock when yielding
-in kvm_riscv_gstage_unmap_range(), and moves the TLB flushes inside
-mmu_lock in kvm_riscv_mmu_iounmap() and kvm_arch_flush_shadow_memslot().
+- Patch 5: interrupts made pending while the distributor is disabled
+  were not delivered after re-enabling it.
+- Patch 6: SGI enable/disable writes from the guest or userspace did
+  not reach the ITS for direct vSGIs.
+- Patch 7: userspace writes to GICD_CTLR did not switch vSGIs between
+  HW and SW (depends on patch 6 because userspace restores GICD_CTLR
+  before the SGI enable bits).
 
-> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
-> index 241f4c19ca181..8e011fe74977a 100644
-> --- a/arch/riscv/kvm/gstage.c
-> +++ b/arch/riscv/kvm/gstage.c
-> @@ -480,8 +480,15 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage =
-*gstage,
->  		 * If the range is too large, release the kvm->mmu_lock
->  		 * to prevent starvation and lockup detector warnings.
->  		 */
-> -		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < e=
-nd)
-> +		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < e=
-nd &&
-> +		    (need_resched() || rwlock_needbreak(&gstage->kvm->mmu_lock))) {
-> +			if (flush) {
-> +				kvm_flush_remote_tlbs_range(gstage->kvm, start >> PAGE_SHIFT,
-> +							    (addr - start) >> PAGE_SHIFT);
-> +				flush =3D false;
-> +			}
->  			cond_resched_rwlock_write(&gstage->kvm->mmu_lock);
-> +		}
+Patches 8-10 update the KVM selftests: patch 8 fixes GIC write-one
+register helpers in the selftest library, and patches 9 and 10 add
+selftests for the fixes above.
 
-[Severity: Medium]
-Should start be advanced to addr after kvm_flush_remote_tlbs_range()?
+Patch 2 touches drivers/irqchip and is needed by the following KVM
+patches. I'd suggest taking the whole series through the kvmarm tree,
+with an ack from the irqchip side.
 
-Because start stays at its initial value, each subsequent yield during a
-large blockable unmap (such as kvm_unmap_gfn_range()) re-flushes the
-cumulative range from start, re-issuing per-page fences for pages that
-were already flushed.
+Testing (on GIC-700 / GICv4.1):
 
-Once (addr - start) exceeds PTRS_PER_PTE pages (2 MB on RV64),
-kvm_riscv_local_hfence_gvma_vmid_gpa() falls back to
-kvm_riscv_local_hfence_gvma_vmid_all(), turning every remaining yield into
-a full-VMID TLB shootdown across all vCPUs.
+- Existing and new vgic selftests plus guest boot and vSGI traffic pass.
+- vgic_dist_reenable fails without patch 5 (SPI, vtimer PPI, and LPI
+  are not delivered).
+- vgic_sgi_restore fails without patch 6 or 7: without patch 6 the
+  guest takes a disabled SGI in enable-warm and enable-guest (and in
+  enable-cold with patch 7 applied). Patch 8 was verified separately.
+- Patches 1-4 and patch 6's error paths were tested with local fault
+  injection failing the Nth pending query, activation, pending
+  transfer, or VSGI command on a 4-vCPU VM (triggered by userspace
+  GICD_CTLR write or guest toggle under concurrent SGI traffic).
+  Without patch 4 or patch 6's error handling, the guest takes an SGI
+  twice after switching to SW or takes a disabled SGI. With them, the
+  userspace write or KVM_RUN returns -EIO, the VM is marked dead, and
+  no warnings or leaked IRQs occur.
 
-Updating start =3D addr after flushing, as mmu_split_huge_pages() does with
-last_flush_gfn, avoids re-flushing already-flushed GPAs.
+Jia He (10):
+  KVM: arm64: Preserve vSGI state when pending queries fail
+  irqchip/gic-v3-its: Propagate vSGI command queue failures
+  KVM: arm64: Stop vSGI enablement on state transfer errors
+  KVM: arm64: Check clearing the pending state of vSGIs moved to SW
+  KVM: arm64: vgic: Queue pending interrupts when the distributor is
+    enabled
+  KVM: arm64: vgic: Pass the enable state of HW SGIs to the ITS
+  KVM: arm64: Synchronize vSGI state when restoring GICD_CTLR
+  KVM: arm64: selftests: Avoid read-modify-write for GIC write-one
+    registers
+  KVM: arm64: selftests: Add vgic_dist_reenable test
+  KVM: arm64: selftests: Check SGI delivery after VGIC restore
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206132617.1644=
-596-1-anup.patel@oss.qualcomm.com?part=3D1
+ arch/arm64/kvm/vgic/vgic-mmio-v2.c            |   4 +-
+ arch/arm64/kvm/vgic/vgic-mmio-v3.c            |  36 ++-
+ arch/arm64/kvm/vgic/vgic-mmio.c               |  69 ++--
+ arch/arm64/kvm/vgic/vgic-v4.c                 |  71 ++--
+ arch/arm64/kvm/vgic/vgic.c                    |  38 +++
+ arch/arm64/kvm/vgic/vgic.h                    |   3 +-
+ drivers/irqchip/irq-gic-v3-its.c              |  26 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |   2 +
+ .../selftests/kvm/arm64/vgic_dist_reenable.c  | 228 +++++++++++++
+ .../selftests/kvm/arm64/vgic_sgi_restore.c    | 306 ++++++++++++++++++
+ .../testing/selftests/kvm/lib/arm64/gic_v3.c  |  14 +-
+ 11 files changed, 740 insertions(+), 57 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/vgic_dist_reenable.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/vgic_sgi_restore.c
+
+
+base-commit: eedaa7d61f1ec8ae053a9ece0d553785350ac486
+-- 
+2.34.1
+
