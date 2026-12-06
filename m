@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796586193;
-	b=eFgIvuIiGSD/KQRmWnK8hvVOhWk+1FNb2W1LejH1OM+tNXKS66pM9EjPFTWZzbX7+pbI
-	 A6Hxqvq3FU2LGlNxGtLMDPUA5I/+HbH2/AuGJSeC+aRR6C/ZsDXAeoH0NXsYH+7lHYKGy
-	 ra0bc20ocw0MC5BGjrF9HF7qn/sZtwVdWQPWB0b5CW+md2eIzsOtGj9HYepNJ1qvo8Vy5
-	 RuFicof7sfZmtvWAsaHLXJNk7wxz0ZLjFh6V+s6FvxYDJAvLHL/31BbKkk/KJCNBUCFR0
-	 X6xu/y+Fhaf+kbBBhexe2BSzIOGhpN2mLOQOCxZkHvITw8M++q6F6fFOskWokqrEfbA==
+	t=1796591489;
+	b=UViAyXydmGSISkMkcwHtkDrSV5IMHB2isRtW2z7cEBDVN1KFagDiioN7UMjZi1SKmFHi
+	 qJJEFKT/WtCZ98cRxHjydf1ytVVQFnZOH4rC52ZHJB2ZHWKwA2pMZkfD6N+mYBKoB2nbV
+	 tDBQ9ZOVO7k4E6CzS02fWRaMywfayMU/2v6Vb22JYW56FlWraTqSpXKgtLE4Z6mv58S1z
+	 0DNu7V2bV0CS++2EBnrXTVnF+5CGAhOWJaqCtTX0GW2p6tysTnQzNsoFccDVMp74/WUPW
+	 pTK1cji9rdWMksu7/192u+569e8GcPLvkrT3Sf2g3SHGXt86WKaiTb4lhmttdC7lmwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796586193;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zmWhMX7JCZEZIVAVGFtRHBud167jFr+8H2HCda/hxpI=;
-	b=ZYFMBdXgOQCCIgq1S9sH2lBn6Eb4NveLMg31kki00gqtTXwMPTViifbo3RfsgbTJ+mb/
-	 pu9I6mbbnG1XeKDWqVU3D2Og1jTH8zQMxrgO2JpLFgumQubATg8+J6dAB3MeOwvzwfkMD
-	 RQwbeQnL0c96M+u8O6PdX5tUNcxd0zVmgeV8clNvmOPJXzZhmViMc4tBCPVYE4UcIg+bx
-	 cOaWWSPea+0iZhvjfz/p0AMErXxhhM5KkkpqGTlNwgKCczc6oVpC/kNq/mCIMQD0PjKvu
-	 +pmN6v9Slrynf/W+TFpKNbhAgxGa6lYq/f4ue7/Xr3l3f9/YO1JUXggeSs4LIqdru2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796591489;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WxWoA4qV4xMyV9or0ZFOy9bPmTcHljfmOhG7G9UNphY=;
+	b=LyfWEk+2J2mEU6fydzXTE6QQXHJyUCUmvJXMXm4Em8CDjNsFq058BGxAq43VlzF09GG+
+	 XdG71O4q+NHqUCXTvKoijU6F6oCSMCMzrrie1a/69/qumxz0HksfNiZ8N4QdgH9DZogTq
+	 CSXr9xxKGdCG6ECj6hFtndBdCEhFY5JW8B0mtsuiJhaXySDcmi4tuW1Q8cNqGiYulGSJK
+	 pQYjDHkBRRkwG9eUkYQTdBO+BZ3M845CKnpxeiquBjOAbwUxTWegtrrjHApOROnFKgrIB
+	 ACdb7r+8po7ED/zEJDtGTcoWh7Vw5fHwjzOq0vyYkt4FqQiotbNq9ERoidOOFNikD6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dsrX2+b9;
-	arc=none smtp.remote-ip=95.215.58.141
-Received: from mta1.migadu.com (out-141.mta1.migadu.com [95.215.58.141])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cidEQ8b1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E3B606A31F
-	for <kvm@vger.kernel.org>; Sun,  6 Dec 2026 19:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58E3B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 61231606A321;
+	Sun,  6 Dec 2026 21:11:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dsrX2+b9
-X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hoa31iTimBgSuDb0VHnPwxH4MQ+hyFHTuWV7yvPE7qo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796586190; v=1; x=1797190990;
- b=dsrX2+b9voHN2XcPzSe0F1PLpitSAKmrddRYgkNoOQLaJW8EsbK+3aMAaUj64rkHLNOPFAOR
- A+c7cr/bcHfAIqiHe0Pd9J2H4UIahu50OfF5yaJ6xl0eu8+ZdBzxdbLACpWP7KlcJj/+etUg2KL
- Jq6dU/WEmxdGHE+KJE5I2tyE=
-X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 513319e8ed59d540;
-	Sun, 06 Dec 2026 19:43:10 +0000
-X-Mizu-Trace-ID: 513319e8ed59d540
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <c4ed0d78-a2f3-44fe-a509-ff405950621e@linux.dev>
-Date: Sun, 6 Dec 2026 20:43:07 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cidEQ8b1
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7F2A11F0093B;
+	Sun,  6 Dec 2026 21:11:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796591489;
+	bh=WxWoA4qV4xMyV9or0ZFOy9bPmTcHljfmOhG7G9UNphY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cidEQ8b1Hb7/WKV1o7qhU2WR1ssRuyATLHA/RP1d/M2zvpc6ikN0QZk6wcyhdruOr
+	 507IBX5+XxvmWGNtg8OGV6cOsLKN6H6WTinMRStANVyoW3JgOH3Ev/XeTW+Sk7Kv+E
+	 4DR5G3oSgzJUeOmwQymagfwR8HXe4WW8WzTjp4pXjESQeMeCOrLB33ksLoTC5C+q3n
+	 8lGLBZNTDUtjPkU64Mg2RLHtH7eo7vNOruHQCtBWIHF1hDhI4qULcPnSa8Bd9wnqdI
+	 GYz2Mh8jqlLuD9v7cHFQ+c+M5ktxkfvLxSMmUDk2Y5uV+6xR/wObIATPtTnVXhNCEJ
+	 myTXtxN2X9ZlA==
+Date: Sun, 6 Dec 2026 23:11:25 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org, jgg@ziepe.ca, david.quigley@intel.com,
+	lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com,
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@hansenpartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <axXPfQwlEwKsXy0-@kernel.org>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,119 +69,92 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] RISC-V: KVM: Use cond_resched_rwlock_write() in
- kvm_riscv_gstage_unmap_all()
-To: Anup Patel <anup.patel@oss.qualcomm.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
- Atish Patra <atish.patra@linux.dev>, Andrew Jones <andrew.jones@linux.dev>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Anup Patel <anup@brainfault.org>,
- kvm@vger.kernel.org, kvm-riscv@lists.infradead.org,
- linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
- Can Qi <qican5708@163.com>
-References: <20261206132617.1644596-1-anup.patel@oss.qualcomm.com>
- <20261206132617.1644596-2-anup.patel@oss.qualcomm.com>
-Content-Language: en-US
-From: Clement Leger <clement.leger@linux.dev>
-In-Reply-To: <20261206132617.1644596-2-anup.patel@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261113160838.2512652-1-jiri@resnulli.us>
 
-
-
-On 12/6/26 14:26, Anup Patel wrote:
-> The kvm_riscv_gstage_unmap_all() may take longer time when clearing a
-> large G-stage page table so allow kvm_riscv_gstage_unmap_all() to drop
-> mmu_lock and yield (just like kvm_riscv_gstage_unmap_range()).
+On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
+> From: Jiri Pirko <jiri@nvidia.com>
 > 
-> Fixes: e9bf49bbc422 ("RISC-V: KVM: Fix G-stage page table memory leak on VM destroy")
-> Co-developed-by: Can Qi <qican5708@163.com>
-> Signed-off-by: Can Qi <qican5708@163.com>
-> Signed-off-by: Anup Patel <anup.patel@oss.qualcomm.com>
-> ---
->   arch/riscv/include/asm/kvm_gstage.h |  2 +-
->   arch/riscv/kvm/gstage.c             | 13 +++++++++++--
->   arch/riscv/kvm/mmu.c                |  5 ++---
->   3 files changed, 14 insertions(+), 6 deletions(-)
-> 
-> diff --git a/arch/riscv/include/asm/kvm_gstage.h b/arch/riscv/include/asm/kvm_gstage.h
-> index bff1c3812188..bbac2628993d 100644
-> --- a/arch/riscv/include/asm/kvm_gstage.h
-> +++ b/arch/riscv/include/asm/kvm_gstage.h
-> @@ -83,7 +83,7 @@ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
->   bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
->   				  gpa_t start, gpa_t size, bool may_block);
->   
-> -bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage);
-> +bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage, bool may_block);
->   
->   bool kvm_riscv_gstage_wp_range(struct kvm_gstage *gstage, gpa_t start, gpa_t end);
->   bool kvm_riscv_gstage_age_range(struct kvm_gstage *gstage, gpa_t start,
-> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
-> index 8e011fe74977..bdba5e606eca 100644
-> --- a/arch/riscv/kvm/gstage.c
-> +++ b/arch/riscv/kvm/gstage.c
-> @@ -499,7 +499,7 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
->    * kvm_riscv_gstage_unmap_range() only clears leaf PTEs and leaves the
->    * page tables in place, so it cannot be used to tear down a G-stage.
->    */
-> -bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage)
-> +bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage, bool may_block)
->   {
->   	u32 level = gstage->pgd_levels - 1;
->   	pte_t *pgd = (pte_t *)gstage->pgd;
-> @@ -509,9 +509,18 @@ bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage)
->   	if (gstage_level_to_page_size(gstage, level, &page_size))
->   		return false;
->   
-> -	for (i = 0; i < kvm_riscv_gstage_pgd_size / sizeof(pte_t); i++)
-> +	for (i = 0; i < kvm_riscv_gstage_pgd_size / sizeof(pte_t); i++) {
->   		flush |= kvm_riscv_gstage_op_pte(gstage, i * page_size, &pgd[i],
->   						 level, GSTAGE_OP_CLEAR);
-> +		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block &&
-> +		    (need_resched() || rwlock_needbreak(&gstage->kvm->mmu_lock))) {
-> +			if (flush) {
-> +				kvm_flush_remote_tlbs(gstage->kvm);
-> +				flush = false;
-> +			}
-> +			cond_resched_rwlock_write(&gstage->kvm->mmu_lock);
-> +		}
-> +	}
->   
->   	return flush;
->   }
-> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
-> index aa42876ce487..899ce33541b8 100644
-> --- a/arch/riscv/kvm/mmu.c
-> +++ b/arch/riscv/kvm/mmu.c
-> @@ -838,7 +838,7 @@ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
->   	write_lock(&kvm->mmu_lock);
->   	if (kvm->arch.pgd) {
->   		kvm_riscv_gstage_init(&gstage, kvm);
-> -		flush = kvm_riscv_gstage_unmap_all(&gstage);
-> +		flush = kvm_riscv_gstage_unmap_all(&gstage, true);
->   		pgd = READ_ONCE(kvm->arch.pgd);
->   		/*
->   		 * Keep pgd_levels unchanged for lockless walkers that already
-> @@ -847,10 +847,9 @@ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
->   		WRITE_ONCE(kvm->arch.pgd, NULL);
->   		kvm->arch.pgd_phys = 0;
->   	}
-> -	write_unlock(&kvm->mmu_lock);
-> -
->   	if (flush)
->   		kvm_flush_remote_tlbs(kvm);
-> +	write_unlock(&kvm->mmu_lock);
->   
->   	if (pgd)
->   		call_rcu(&virt_to_page(pgd)->rcu_head, kvm_riscv_mmu_free_pgd_rcu);
+> Linux has several attestation interfaces, each tied to one technology.
+> Extending a measurement takes device-specific flows for TPM, CCA, TDX
+> and SEV, none of them discoverable, and requesting a signed quote takes
+> another set, SPDM included. A new root of trust has no logical home
+> short of squeezing it into tsm_report and tsm_mr: tsm_report covers
+> reports alone, the MRs went to tsm_mr, and SPDM fits neither.
 
-Hi Anup,
+Here's my initial thoughts on TPM2. I considered this additionally from
+SGX perspective too but that hits the wall: the trust boundary i.e.,
+kernel TCB is untrusted in the enclave threat model.
 
-LGTM,
+This one possible breakdown for ctlv-attestation-tpm2.
 
-Reviewed-by: Clément Léger <clement.leger@linux.dev>
+Protocol
+========
 
-Thanks,
+/dev/attestation/* should be auth and policy session free and statelss
+meaning operations such as TPM2_Quote, TPM2_ReadPublic, TPM2_PCR_Extend
+but not operations such as TPM2_Create, TPM2_EvictControl an
+TPM2_ActivateCrendetial.
 
-Clément
+Signing
+=======
+
+TPM2 has no implicit quote key and EKs cannot sign (they can only bless
+AKs).
+
+Using pre-provisioned empty-auth persistent siging keys (i.e., AK/IAK's
+blessed by an EK) is what I see as the only possible option.
+
+Evidence 
+========
+
+Initial right of the bat specs:
+
+- signed: TPM2_Quote over active PCRs/banks, and bound to its signing
+  key object.
+- auxiliary: signing key TPM2B_PUBLIC.
+- event-log: firmware TCG2 log (base spec should use a generic TCG2
+  name rather than 'ccel').
+- cert-chain: EK X.509 certs from TCG NV indices.
+
+E.g., in this laptop:
+
+	$ tpm2sh memory
+	HANDLE     CLASS      DETAILS
+	01c00002   nv-index   rsa-2048:sha256
+	01c0000a   nv-index   ecc-nist-p256:sha256
+
+	$ tpm2sh memory 01c0000a | openssl x509 -text -noout | head
+	Certificate:
+	    Data:
+		Version: 3 (0x2)
+		Serial Number: 1298017026 (0x4d5e2b02)
+		Signature Algorithm: ecdsa-with-SHA256
+		Issuer: C=DE, O=Infineon Technologies AG, OU=OPTIGA(TM), CN=Infineon OPTIGA(TM) TPM 2.0 ECC CA 042
+		Validity
+		    Not Before: Sep 16 22:18:38 2020 GMT
+		    Not After : Sep 16 22:18:38 2035 GMT
+		Subject:
+
+The drawback: while I think certs at NV indexes are common, they are not
+unconditionally there. However where I've seen them being loss, is
+mostly gaming desktop PCs, and I see this like a data center feature for
+the most part. So would not think this as a show stopper either.
+
+Measurement registers
+=====================
+
+Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
+when the current locality is not allowed to extend a register.
+
+Open questions
+==============
+
+device-get assumes the list of evidence objects is fixed for the
+lifetime of the device, whereas user space may make an attestation key
+persistent with TPM2_EvictControl after boot.
+
+Should a provider be able to update its evidence objects dynamically?
+
+Br, Jarkko
