@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796566635;
-	b=QFNJq0e6opH9STj30+H2A8/g+VxbvkmP0I767Au9HbTrXDihWXQAqgpcLBoUvQbbms28
-	 4BZcRfRyKDYd11Nr+ZnmfAfln98ggAbcG5X3tm/POU0W0ObnFm03Dla8PGaKgbt7uoF0w
-	 YyAP6w4x6CsHWULz3jwNljtVKLUs1d5CzTHeUNqx11nBQck+GfxOvXCxPphl93Boryjag
-	 gnlVJ0Emtvp3bZsEWW8eNzxwBZR89MHm8tSoihYqlkHM2/7oYjwVHSRoNr9j5oFp2dK6A
-	 vUFyNQNvdk6Wbuj0wLQL1uDUwCW0qNfoQdJm3/qKUxWKVNfi/HL2Z0Q7R88Yi3MmMAQ==
+	t=1796566988;
+	b=ohzCqp1jKQ65iCe94K6pgnffuPmeEyGEmpP0FpsI+5MmRQwqP3oHlEJCHnDk4zzyVbAz
+	 g+DuhiAOSeDA5J/mlkVcyHcyurComJImBmbHhHnUTV+S0XDjn/zTGiYrtnmVdRS9gqElN
+	 kiaUz8sGR/d7NkU8J8scHxP6e1bSTvx0Qa86iLUyZDiZn0AF38SLpzPDt4nh/t9xnHImt
+	 gCTDmqCXf8NTtbQO4hrB5ZBkvP9wqgyY5tMX0pHBvzFVwWBSa4km/GhmaQIdQEYEUF+v+
+	 5B+CVcZBZBqnyU+35wzPFBAGJJbtGThMFEXuaprRw2Y6J9udUvhJnXUH7ib+T2QBAQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796566635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796566988;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=j+CvaIjuIo5KNQRSpcMXGtFYAkVy05n7b1awvFNXEyc=;
-	b=ojFXr5r/ee5UpHXx+VAUY6k3M9xb2cZIbNgS17xfTDruw+/jN9YAmuVz3rXqJYdWPZXP
-	 W4aHFePeV+53ojPZs7sTAkkJ4nbfIVueD90QHypX7sZ0ezS903SKDElde2Yqcd66y0UK/
-	 ZvCtM+BZRsrQbTy8csrFEruBGdBPgDITmvlGlyT8IBEkb8BYJ34K8G7lqLPHB2DMrnxwH
-	 MyiMPHVGqPt/qb3GtgsBU5YSDg+P0425HDmJR/l+NVorsuov+pEf2yFoHqrX74SsKWjdJ
-	 ea+I0gTDcOgyTAtW3JwxVvvA+eB1RDrGnShZNzJV7NgC2y2tUPSjqJGpbyqjumrWMaw==
+	bh=UE2FtZOzg8qe9Y1mhLzRIpfdm03oKd+grTkSXwvgJO0=;
+	b=CEOD2smqEN40eBMPmdqbfQjc3q5g66Br9P6MQIVHGSJnTdKGgHQXIcdjx7byFJYcWA3B
+	 Xa62mRUlqD9KAbUaW9C0xz0hG8GZvlZ46oQY1FDi0vkR7qAFRXb2F10TkFS+VLojfPdU7
+	 a3z1lAS1rdz9awf1ewo3VGSiBHy1t3cyx+xK4Dlzc9L/D+Z0Yh8qJ0F6f/svDI1C01fTJ
+	 MnPAgWoue9CwsmaEZXl4Xjwv/nQh4GO7Liz1K9r1k3JyzvDsQwzKGaqx1R4/7eji43mw3
+	 NeaxHC8XzdNhebX9J6IyJ9Wz+FGKuScRoKX5W6BZTiEdDVoeu8etX0a8cT/rxBEZGLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mvz7YxSC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Libpets2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4655E606A31F;
-	Sun,  6 Dec 2026 14:17:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5959B606A31F;
+	Sun,  6 Dec 2026 14:23:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mvz7YxSC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE6DD1F0092B;
-	Sun,  6 Dec 2026 14:17:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Libpets2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC4A71F0092B;
+	Sun,  6 Dec 2026 14:23:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796566635;
-	bh=j+CvaIjuIo5KNQRSpcMXGtFYAkVy05n7b1awvFNXEyc=;
+	s=k20260515; t=1796566988;
+	bh=UE2FtZOzg8qe9Y1mhLzRIpfdm03oKd+grTkSXwvgJO0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Mvz7YxSCPK8PnkSSOUKb77EqQdKfzVbvaweURXvK+bgcZYh2VMunifbpdFJdsJMPw
-	 OTgBTuuO5YCRHgTlO5Z5VJCkdH32sha3U4HG/jTpVwU5HvKu+X9EW2XFXmYEP/d2ch
-	 B/UOmDu6zTosV0yCfI8ZzC+0ey2YXY8hm1lH/xRXl0Zd/MCaQqHDDvVwbHwOtX6rGv
-	 X8t0jMILJ/LfrOkz/Kf2ssqq02se3x9s5zY/DYP5ltbF7Xf3bC3CcE6+NH1rZimxMV
-	 7rXSw8NlmlgwspRHii0g/zPEyOBlUjlQMWN0TaRBWSzdqt9wxNPHjIXWosF0Hlpx7m
-	 laTAAldxlL5Vg==
-Message-ID: <sashiko-outbox-252477@kernel.org>
+	b=Libpets2aZndpCfsVEM1YWL+1bqxe0SzRyhPx9EKj1wtz417uigLJbdOWqvg4JYdA
+	 2IyOW1Ns88zSjla0zJ4eztmUNh/VtApl+6mVivJr09OhEG7Crl/B3cMktxuoVCfhoV
+	 iVGRHNRemTio9flep0YEA1PavfuMAu71gUzF1i/Z6yoyRuez/KkeVUxeFT0zSiFyUf
+	 roXTI4FY7myjkBygPXewiSrW5Piz38vfe5FDO6QM7DfRNSHE/xIWmjiJwomenGgxkU
+	 sP92ZltvdO6O+OcOBp8qLzduVq2p0nW8coetCW7ygXgm5mo3O6eDfl4EK5gh6ja1hd
+	 xypUqAXnzak9Q==
+Message-ID: <sashiko-outbox-252480@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 07/10] KVM: arm64: Synchronize vSGI state when restoring
- GICD_CTLR
+Subject: Re: [PATCH 05/10] KVM: arm64: vgic: Queue pending interrupts when
+ the distributor is enabled
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jia He" <justin.he@arm.com>
 Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
  Zyngier" <maz@kernel.org>
-In-Reply-To: <20261206135354.1519499-8-justin.he@arm.com>
+In-Reply-To: <20261206135354.1519499-6-justin.he@arm.com>
 References: <20261206135354.1519499-1-justin.he@arm.com>
- <20261206135354.1519499-8-justin.he@arm.com>
+ <20261206135354.1519499-6-justin.he@arm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 14:17:14 +0000
+Date: Sun, 06 Dec 2026 14:23:07 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,149 +62,113 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] KVM: arm64: eager vgic_v4_configure_vsgis() amplifies ITS
-  restore commands
-- [Medium] KVM: arm64: vgic_v3_map_resources() ignores
-  vgic_v4_configure_vsgis() error
+- [Medium] KVM: arm64: vgic: vgic_queue_pending_irqs() queues LPIs with
+  EnableLPIs clear
+- [Medium] KVM: arm64: vgic: vgic_queue_pending_irq() skips mapped level
+  IRQ resampling
+- [Low] KVM: arm64: vgic: missing Fixes trailer on bug-fix commit
 --
 
-commit daa800de3d86d8c43f48f1209071a9a59ac9ec3b
+commit 65ab59e09b2b4294329c8275c907d3ffb182de7d
 Author: Jia He <justin.he@arm.com>
 
-KVM: arm64: Synchronize vSGI state when restoring GICD_CTLR
+> KVM: arm64: vgic: Queue pending interrupts when the distributor is enabled
+>
+> While the distributor is disabled, vgic_target_oracle() returns NULL,
+> so vgic_queue_irq_unlock() does not put pending interrupts on any
+> ap_list. Enabling the distributor later only kicks vCPUs and never
+> re-queues them.
+>
+> A level interrupt whose line stays high is then never delivered because
+> vgic_validate_injection() drops repeated injections. The virtual timer
+> PPI similarly stays active on the host and stops firing until
+> reprogrammed, and an LPI stays pending until another MSI arrives.
+>
+> When the distributor transitions from disabled to enabled (via a guest
+> or userspace write), walk private interrupts, SPIs, and LPIs and queue
+> any pending ones. vgic_queue_irq_unlock() skips already-queued,
+> disabled, or non-pending interrupts and kicks the target vCPU. LPIs are
+> looked up with vgic_get_irq() to avoid racing with teardown.
+>
+> Signed-off-by: Jia He <justin.he@arm.com>
 
-This commit moves the GICD_CTLR nASSGIreq switch and distributor-enable
-queueing into a shared helper called by both guest and userspace writes,
-queues pending SGIs when switching back to SW, and returns -EIO from
-vgic_v4_configure_vsgis() on failure.
+[Severity: Low]
+This looks like a bug fix for interrupts latched while the distributor is
+disabled.  Should this include Fixes: tags, such as:
 
-> diff --git a/arch/arm64/kvm/vgic/vgic-mmio-v3.c b/arch/arm64/kvm/vgic/vgi=
-c-mmio-v3.c
-> index f97bf8fc3a79d..66d7dc71d7c75 100644
-> --- a/arch/arm64/kvm/vgic/vgic-mmio-v3.c
-> +++ b/arch/arm64/kvm/vgic/vgic-mmio-v3.c
-
-[ ... ]
-
-> @@ -205,6 +224,7 @@ static int vgic_mmio_uaccess_write_v3_misc(struct kvm=
-_vcpu *vcpu,
->  		}
->  	case GICD_CTLR: {
->  		bool was_enabled =3D dist->enabled;
-> +		bool was_hwsgi =3D dist->nassgireq;
-> =20
->  		/* Not a GICv4.1? No HW SGIs */
->  		if (!vgic_supports_direct_sgis(vcpu->kvm))
-> @@ -212,10 +232,7 @@ static int vgic_mmio_uaccess_write_v3_misc(struct kv=
-m_vcpu *vcpu,
-> =20
->  		dist->enabled =3D val & GICD_CTLR_ENABLE_SS_G1;
->  		dist->nassgireq =3D val & GICD_CTLR_nASSGIreq;
-> -
-> -		if (!was_enabled && dist->enabled)
-> -			vgic_queue_pending_irqs(vcpu->kvm);
-> -		return 0;
-> +		return vgic_v3_ctlr_updated(vcpu->kvm, was_enabled, was_hwsgi);
->  	}
->  	}
-
-[Severity: Medium]
-Does calling vgic_v4_configure_vsgis() immediately on a fresh VM
-(!dist->ready) multiply the synchronous ITS commands needed during
-live-migration restore?
-
-When userspace restores GICD_CTLR with GICD_CTLR_nASSGIreq set before the
-redistributor registers, vgic_v4_enable_vsgis() now runs against
-reset-default SGI state (up to 32*N its_send_single_vcommand() round-trips)
-and sets irq->hw =3D true.  Each subsequent redistributor write then hits t=
-he
-HW SGI path in vgic_mmio_write_group(), vgic_mmio_write_priority(),
-vgic_v3_uaccess_write_pending(), and the enable handlers, issuing synchrono=
-us
-VSGI + VSYNC commands under its->lock and busy-waiting with IRQs disabled
-under irq->irq_lock.
-
-For a fresh N-vCPU restore, this expands synchronous ITS round-trips from at
-most 32*N to 80*N-112*N, inflating live-migration downtime and host ITS
-contention, while vgic_v3_map_resources() still runs
-vgic_v4_configure_vsgis() on first KVM_RUN.
-
-Deferring vgic_v4_configure_vsgis() while !dist->ready keeps fresh restores
-to a single batched pass on first KVM_RUN while still synchronizing
-immediately on reset or in-place restore.
-
-> diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
-> index b2fd23366aff9..d9b3ea783bbd7 100644
-> --- a/arch/arm64/kvm/vgic/vgic-v4.c
-> +++ b/arch/arm64/kvm/vgic/vgic-v4.c
+  Fixes: 81eeb95ddbab ("KVM: arm/arm64: vgic-new: Implement virtual IRQ inj=
+ection")
+  Fixes: 2b0cda878965 ("KVM: arm/arm64: vgic-new: Add CTLR, TYPER and IIDR =
+handlers")
+  Fixes: fd59ed3be17e ("KVM: arm/arm64: vgic-new: Add GICv3 CTLR, IIDR, TYP=
+ER handlers")
 
 [ ... ]
 
-> @@ -206,12 +211,12 @@ static int vgic_v4_disable_vsgis(struct kvm_vcpu *v=
-cpu)
->  	return 0;
+> diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
+> index bea848c93a990..ff84bf7a0a07b 100644
+> --- a/arch/arm64/kvm/vgic/vgic.c
+> +++ b/arch/arm64/kvm/vgic/vgic.c
+> @@ -1288,6 +1288,44 @@ int kvm_vgic_vcpu_pending_irq(struct kvm_vcpu *vcp=
+u)
+>  	return pending;
 >  }
 > =20
-> -void vgic_v4_configure_vsgis(struct kvm *kvm)
-> +int vgic_v4_configure_vsgis(struct kvm *kvm)
->  {
->  	struct vgic_dist *dist =3D &kvm->arch.vgic;
->  	struct kvm_vcpu *vcpu;
->  	unsigned long i;
-> -	int ret;
-> +	int ret =3D 0;
-> =20
->  	lockdep_assert_held(&kvm->arch.config_lock);
-> =20
-> @@ -225,11 +230,14 @@ void vgic_v4_configure_vsgis(struct kvm *kvm)
->  		if (ret) {
->  			/* There is no way back from a partial switch */
->  			kvm_vm_dead(kvm);
-> +			ret =3D -EIO;
->  			break;
->  		}
->  	}
-> =20
->  	kvm_arm_resume_guest(kvm);
+> +static void vgic_queue_pending_irq(struct kvm *kvm, struct vgic_irq *irq)
+> +{
+> +	unsigned long flags;
 > +
-> +	return ret;
->  }
+> +	raw_spin_lock_irqsave(&irq->irq_lock, flags);
+> +	vgic_queue_irq_unlock(kvm, irq, flags);
+> +	vgic_put_irq(kvm, irq);
+> +}
 
 [Severity: Medium]
-Should vgic_v3_map_resources() drop its call to vgic_v4_configure_vsgis(),
-or at least check and propagate its return value?
+Can this deliver a spurious interrupt for a mapped level-triggered IRQ
+whose physical line dropped while the distributor was disabled?
 
-vgic_v3_map_resources() in arch/arm64/kvm/vgic/vgic-v3.c still calls
-vgic_v4_configure_vsgis(kvm) and ignores the new -EIO return.  Because
-kvm_vcpu_ioctl() checks vm_dead before taking vcpu->mutex, a first KVM_RUN
-racing with a failing userspace GICD_CTLR restore can proceed into
-vgic_v3_map_resources() on the dead, partially switched VM:
+If a directly mapped virtual timer PPI fires while dist->enabled is false,
+irq->line_level is set to true without placing the IRQ on ap_list_head.
+If the guest then masks or reprograms the timer before enabling the
+distributor, irq->line_level stays stale and a spurious IRQ is injected.
 
-CPU0                              CPU1
-vgic_v3_attr_regs_access()
-  lock(&vcpu->mutex)
-  vgic_v4_configure_vsgis()       kvm_vcpu_ioctl(KVM_RUN)
-                                    if (kvm->vm_dead) /* false */
-                                    mutex_lock_killable(&vcpu->mutex)
-    kvm_vm_dead(kvm)
-    return -EIO
-  unlock(&vcpu->mutex)
-                                  kvm_arch_vcpu_run_pid_change()
-                                    kvm_vgic_map_resources()
-                                      vgic_v3_map_resources()
-                                        vgic_v4_configure_vsgis()
-                                          <-- ignores -EIO, returns 0
+vgic_mmio_write_senable() handles vgic_irq_is_mapped_level() by resampling
+the physical line and clearing physical active state if the line dropped.
+Since kvm_arch_timer_get_input_level() uses kvm_get_running_vcpu(), doing
+this across all vCPUs would need target-vCPU-aware sampling.
 
-vgic_v3_map_resources() then re-issues failing ITS commands on the dead VM
-and returns 0, letting kvm_vgic_map_resources() register dist_iodev and set
-dist->ready =3D true before check_vcpu_requests() catches KVM_REQ_VM_DEAD. =
- If
-userspace GICD_CTLR writes synchronize eagerly, the call in
-vgic_v3_map_resources() is also redundant on healthy VMs (unless deferred
-while !dist->ready, in which case its return value should be propagated).
+[ ... ]
+
+> +	xa_for_each(&dist->lpi_xa, intid, lpi) {
+> +		irq =3D vgic_get_irq(kvm, intid);
+> +		if (irq)
+> +			vgic_queue_pending_irq(kvm, irq);
+> +	}
+> +}
+
+[Severity: Medium]
+Will this queue and inject LPIs onto a vCPU whose GICR_CTLR.EnableLPIs is
+clear?
+
+When an MSI latches irq->pending_latch =3D true while dist->enabled is
+false, the LPI is not placed on ap_list_head.  If the guest then clears
+GICR_CTLR.EnableLPIs via vgic_mmio_write_v3r_ctlr(),
+vgic_flush_pending_lpis() only walks ap_list_head and leaves
+irq->pending_latch set.
+
+Enabling the distributor later runs this loop, and vgic_target_oracle()
+only checks dist->enabled, not vgic_lpis_enabled(irq->target_vcpu).  The
+LPI is then queued and delivered to a redistributor with LPIs disabled, or
+replayed after LPIs are re-enabled.
+
+Because vgic_mmio_write_v3r_ctlr() does not hold kvm->arch.config_lock, a
+concurrent GICR_CTLR disable can also race with this loop and leave an LPI
+queued on the paused vCPU.  Checking vgic_lpis_enabled(irq->target_vcpu)
+for LPIs in vgic_target_oracle() and clearing unqueued pending_latch in
+vgic_flush_pending_lpis() would close both paths.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206135354.1519=
-499-1-justin.he@arm.com?part=3D7
+499-1-justin.he@arm.com?part=3D5
