@@ -1,69 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796559579;
-	b=GkOXIjK3JsAYIYUu6oSjuzDy2/Iix6guPuh+kYCtgjkVAk1YOkZFQIdvw6nGuptvfjVe
-	 k2/HjPS0rSjX7rAue2FhxpTdEwypbs3fMAW6y6+dmEiNTN5KXM2NlCYbvflmmGakVfzyz
-	 lVRZsesfcaljjNB3zoXTTcFb+G+lKsYjfhOhAUWDVC83L66MSCq/09rp1JDdKgNawCDHN
-	 3r8YzwihIsHcNDRLwlIBn6dBuM29r32S6t3vRlmue6rAdDGslemV+kLxkLxMHwomE+kmg
-	 usmFC65UBim4gFML8RffRva3H1BO0XRaeDw/WU9mda+OOiQjLqQKZcBfQp+YF8uaHug==
+	t=1796559970;
+	b=xAC3VRqabhvS1rkuUh8Q4+AXez4n1nfZB0I1rxwO/j7gi+kTCB4xKygbNgYGHoG2Os/3
+	 Eno8Q3andqIQGBrIHyVsrebQzhFRlummh45T2JzXH+F62Q55Q2AUAeVZe32vvpZgM7MPe
+	 VprimU9YbSttCCj1AtjhCz1hBefyJqWX24e5Ygerf3+KfK3b5HLl35MZaoQy3riwRJv2t
+	 nr2E3XMUihEdYQaWCM7bERk7+puI/x4Pt9JNM3fs1iQGsOuX/9bvdM5JuQ7m+Lw5oFqNI
+	 MUJs8n62kMTsVeBH03Q4K4Ez8pBdFIH2qMOw7z3xoKTgxYAvyQ/vqEKs/cD5VGkaDJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796559579;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=bMLL0DCg9Y+GbBlPcooBX2rG6tGy+kE6d9hr/p6f23I=;
-	b=yytlUCDm0lBDnYK1YenPinUkMFU9shPQ+xgbL/zl1fB+BSH3Ps4ZpX5Q0Vy5WI459/l4
-	 ig//t+JmpuMhtN6h8odWMXBSlM7NVS/8hZIqAT2bK3FQUaa2a6PQNUhxf+AiH1fzc8dsn
-	 GcybV81j95en6bTIdbURvrbHXF+G4P6StttqA6H6M5JrjJSYISOKUwKMO86KOC0UjlCzw
-	 v5SqcAHviTXvSDf1qXmZ0L5Sa4EaB07+dhzLWgfq8qwAqLX9quFg5Ci758XRC7cUZdAHF
-	 FPQqiCm3YxmZaZQW9+R+RSht0v68P0CacltvkHo2G9cXuEXFGzDDSdWJ7rDaX0HnPyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796559970;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=SJUqbV5DArTOekg79H10P4BpTnzVLd6amw7q7LbJSEg=;
+	b=wL6axu9JGcXCStjIsu6aVOdkWcz+MD41yQeYagdoNfDaeIuR+/9+r0jUb34J3jkuvhr7
+	 NYdMDPR9bBCQuGrkP8F0OevLC0/F0+8wvKLV5KeQt8NebGNB8P6J3eQ1bKHAkpK0FTl4V
+	 s4aej0iJJeLYHNgQFG6NoWxJfGZFiF/xB8NqxI56gXCy2ZTlVMipIzQLJsxMX8gDqIpvw
+	 SIWdr9tLj9qFigBqxCEp34dUo3FiwLDr7nxnBUeqP5H7oj0tGbpC6REGUc3GvmyzZ9oGG
+	 YgG4EQWyJatK0TMWMx/2U9YbG+lJrBY829pMW8MOMR2rLcN1lh6du06Che1SQShRyjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpMA1w8R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+PKcfgK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A62606A31F;
-	Sun,  6 Dec 2026 12:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68D50606A322;
+	Sun,  6 Dec 2026 12:26:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpMA1w8R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCD371F00A07;
-	Sun,  6 Dec 2026 12:19:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+PKcfgK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41EAB1F0093B;
+	Sun,  6 Dec 2026 12:26:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796559579;
-	bh=bMLL0DCg9Y+GbBlPcooBX2rG6tGy+kE6d9hr/p6f23I=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=gpMA1w8R7DBPnDTKMGqNSiqKMfQOljqXav5QeVqus7POPx+Cwx6PeSBQwiSyLaIUg
-	 A6DT85PbjVREL0ivQofoB7rZ0W9EbF2DDh+H9NZUdHJxYZGiS7Zt4eivnHgDH4ud3c
-	 Eyf2j/gX7MfjNwMl280zpbjGkfeIDtTOaaq5OKLyKoxEaP0yMoFdhask4R6u69Yh/C
-	 gJFPUlEO6OxLlLztKWjhBLb1ccW0h/HqWSaipOaWo4vpNTLXa/49RiLL7J3VyAe3Rc
-	 EdfPwiPhwrssbrMFQ38Jf/5uNIYpe7qklq6jrg0OicsuCuHpLS3xiINJofb0KKyDGa
-	 FYs1K5x8Y2G5g==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
-	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
-	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
-	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
-	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
-	dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance core
-In-Reply-To: <20261204172102.GJ1074888@ziepe.ca>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-4-jiri@resnulli.us> <yq5awlpp1nre.fsf@kernel.org>
- <20261204172102.GJ1074888@ziepe.ca>
-Date: Sun, 06 Dec 2026 17:49:25 +0530
-Message-ID: <yq5aqzfuzjn6.fsf@kernel.org>
+	s=k20260515; t=1796559970;
+	bh=SJUqbV5DArTOekg79H10P4BpTnzVLd6amw7q7LbJSEg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=i+PKcfgKqmp+37aGSySlO7TWgTV73Lj7YKmqeWyFg7igWoBPodng99QVPu+I2YOOj
+	 0DeA8uhBhP3yhp3Kona4R+a7w+3YHcuroI9e0YfKjOe8uCSwgPUs6UHgArQ2PP50Ev
+	 bgJrWIuMIPcywP6muM0tPZhMkCXkw9bED9Go1kYXgJeZX+oaBWkDCEHhncggAwp5Po
+	 LIKzMGPSgzNmmjejD9OelntO+kZe5FUH6uVhwjLQbpOu4kXSDWbD6Yur4P8uCEV/Bq
+	 LCbVKcHXrckMHf27SxOE5IoXadY/7lKSq0deNH5A9IprroktrOCSTZl6X0L/T93mtz
+	 L7oKQvxEhc0Eg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaBJg-00000007kYW-0K10;
+	Sun, 06 Dec 2026 12:26:08 +0000
+From: Marc Zyngier <maz@kernel.org>
+To: Leo Yan <leo.yan@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Colton Lewis <coltonlewis@google.com>,
+	James Clark <james.clark@linaro.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: selftests: Pin vpmu_counter_access to one CPU
+Date: Sun,  6 Dec 2026 12:26:03 +0000
+Message-ID: <179655995034.1548505.4202642118016071567.b4-ty@b4>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
+References: <20261125-james-kvm-pin-pmu-test-v1-1-c3ce989233fb@linaro.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -73,67 +79,36 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: leo.yan@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, coltonlewis@google.com, james.clark@linaro.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Jason Gunthorpe <jgg@ziepe.ca> writes:
+On Wed, 25 Nov 2026 15:36:03 +0000, James Clark wrote:
+> The vpmu_counter_access test reads the maximum PMCR_EL0.N from one VM
+> and then creates new VMs for each number of counters up to that limit.
+> If the test migrates between CPU types the limit may not be valid for
+> the new VM which causes:
+> 
+>   ==== Test Assertion Failure ====
+>     arm64/vpmu_counter_access.c:483: !ret
+>     pid=9165 tid=9165 errno=22 - Invalid argument
+>   ...
+>     KVM_SET_DEVICE_ATTR failed, rc: -1 errno: 22 (Invalid argument)
+> 
+> [...]
 
-> On Fri, Dec 04, 2026 at 01:27:41PM +0530, Aneesh Kumar K.V wrote:
->> Could we also avoid taking ctlv->registration_lock in ctlv_device_add()
->> and ctlv_publish()? TSM drivers may call attestation_register() while
->> holding their own locks. For CCA, registration holds pci_tsm_rwsem, so
->> taking registration_lock here introduces this dependency:
->> 
->>     pci_tsm_rwsem -> ctlv->registration_lock
->> 
->> CTLV operations hold registration_lock while invoking callbacks, and
->> those callbacks may need to acquire pci_tsm_rwsem, creating the reverse
->> dependency.
->> 
->> I think we should preserve this lock ordering:
->> 
->>     ctlv->registration_lock -> pci_tsm_rwsem
->> 
->> and avoid taking registration_lock during ctlv_publish() and
->> ctlv_device_add().
->
-> That doesn't seem like tsm is using its locks right. Lets not create
-> another rtnl_lock :\
->
+Applied to fixes, thanks!
+
+[1/1] KVM: arm64: selftests: Pin vpmu_counter_access to one CPU
+      commit: 2d81a318a2b6862cd9901f05c24d199e906d9487
+
+Cheers,
+
+	M.
+-- 
+Without deviation from the norm, progress is not possible.
 
 
-I have been reworking the TSM locking. The simplified scheme removes
-pci_tsm_rwsem and separates association lookup from operation state:
-
-  - pci_dev::tsm_lock protects lookup/replacement of pci_dev::tsm and
-    taking an association reference.
-
-  - pci_tsm::lock is a per-association mutex protecting connection and
-    session state, including disconnecting and the usage counts.
-
-  - arm_rmm_pdev::lock protects the firmware PDEV state and shared
-    communication buffers.
-
-Connect still holds pci_tsm::lock while running the backend connect
-callback and registering attestation. This serializes connect against
-disconnect and operations on the newly installed association.
-Attestation registration calls attestation_register(), which in turn
-calls ctlv_device_add() and ctlv_publish().
-
-Later, SPDM start, evidence acceptance, and end run with
-ctlv::registration_lock held for read. For the CCA host, these take:
-
-    ctlv::registration_lock (read)
-      -> attestation_dev::lock
-        -> pci_tsm::lock
-          -> arm_rmm_pdev::lock
-
-pci_tsm::lock is needed here to serialize session transitions against
-disconnect. In particular, start must check the connection state and
-take a connection_users reference under that mutex.
-
-Taking registration_lock during registration would still reverse the
-lock order above:
-
-    pci_tsm::lock -> ctlv::registration_lock
-
--aneesh
