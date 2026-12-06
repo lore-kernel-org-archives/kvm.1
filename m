@@ -1,132 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796579574;
-	b=D4Nj9YyPYZAQl38OZItxh1iAl8v8N1LUE6MoqvLQx+OL92NVlrsZRj6UnQ2j/Jl4U8b9
-	 aSEMuU3BMvEiK/EgmkATYit2HnwXtpiRvgMmdUkiKyuZj+2JSpJmxKDje+ki+tgN2ihAM
-	 mb3bcycBGQcHstsXjRAIo3K3dii4PQan5tWARfIjpsk/Jzqj30lu3NA5msDjrKewsNgGe
-	 Y0sREVvrenSFo6JeOuEPMFaTAjhvbhtPC2zqZSjbhkMgrAPKZ7sk4ja9X45rbmx7X96N4
-	 RSlCuHLEichQHqeAKG+UG9YL3y1IP1NrY7K3L4QqbJ+tynvdcmn/H5226Z4PPHHtbWQ==
+	t=1796580222;
+	b=Q8z5OTBI8NQcXfhEsztDPujt+UkscTag+thUZcDjmx0yx4KCLAhSecyswhUn0/3SNoTi
+	 /UsbVmwxLILQLmVHG8rkaOjPU2XSd+lCr2adSuVVqEAnyL7Wt1di05hasIshsUvrWjCRz
+	 yXdVLFmHkG4ndVdTF35/Q/rIqBQWxZR/xFkTXTh8/x/hkTDF8nvXs8tKUrk6n/A80JzId
+	 yQHCRkc15VuXto63mTmvoG2yTHZP3wU9ZGs3sTrcUkMpT/tpLD7C2zKOKe/DroGmsl3HP
+	 IPfo55m48ry9WAIdfUbzCncwhnmmxDHhGgzSE1eyMsrYn2FWlFuJE8qx881d5lgOkow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796579574;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
-	b=RX1cw3YxqMca3Ph2a6AydSDMb1RHoe9QCORnvsUdnplAhJpCsrtuie4GnOmIl+fzuN/3
-	 dSYvRxcxK8buuBrsUJV2XqU2eV9a6ITIjd2/9twPabElsFKvEXI4oEQY+yT6yVyZNc0Jv
-	 SYF8w3I903qrZ+Q6UavzY2Yk0oSLWHqklhuh01/j/kGxitnzqQGwj49HYvFmk9b3Xi5jl
-	 DQ2+FnUHg8lbm9Lvc2P6ovRlXGDSZ5HfVbVScnI4UgzFwotHAi0COTQJPqrfmj9Rypvbo
-	 waSW1VgIXT6ngvi9k4xN30WfTAy8cazOTFvIWuNSQUhPqKNczR9PZ3g+uk/WWSgOnuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796580222;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=Xp+XQC2TpiS1jVj1ygJM79Vwxpf/7rsGdSk0Rena3zE=;
+	b=Utl02fU+1237YRbEPwubjOjOc1/IBqkxEb4dskteUR9ojP0g2pinMBxJWoyTuBKVhEpt
+	 GxASZO2bIbJBEsNgW0USNUwiViRF3wnogvZbOZGKxKa2fYtnCzZHSQg+5ANXKtpMEw6fY
+	 3j3SvbbhoGcL++oRfK/iggVCzYyXDES7Nhqdy33OWt7xJS99pSSbmg0v3+Y/urMIvi9rG
+	 C2vurBP4qROkiuV84QRjzRdEVxXl6GenwL1q1YV6qRV2oJ4Fe0YM+xSFqwp00jELDT+5O
+	 fdJKMvW/41Pw4UfB9Kf0dtL+ZmFt/VL+J26thwqlP99Ixcd2g+A3YiB1QVX2kgvrvqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqCawPj4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0B1606A31F;
-	Sun,  6 Dec 2026 17:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F6E606A31F;
+	Sun,  6 Dec 2026 18:03:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9hd5fW0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F2F1F0093B;
-	Sun,  6 Dec 2026 17:52:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqCawPj4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 270431F0093B;
+	Sun,  6 Dec 2026 18:03:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796579573;
-	bh=L4yCxeNs4lYeTURo7G3TkjmRoE6TrWOWh8muLGMfhe0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y9hd5fW0B//1VLuwDDBU7Q7B5dTaNW1+vlczwnoYVIDfxQjZeStJYPkhtormeHDfo
-	 2RdbDAwQAFnbIdyAkP0XLYHQCIjJbNyjCHcU4yxPwD9a56PfGcfFA8WiFFKbKZ8OYV
-	 rIXh4Ia6Ss0WbHRrYjPISglTuVP1xAHsH5SnCTBrgKJ85FYryfYemH76uu9D/8aFOM
-	 EPHFKnB84asGNLQVujXbeuACBIGhtOYVvMh8ELlZRXCxw6LRLRB3g7S2O+McOpMLit
-	 Kl4DNP3Qx45ELzKxPzvc6QocrUAgxYc73dMssSfwlybWpljNg4zUS4bZp0ScsIIUzi
-	 cFitDdbObGoEw==
-From: Danilo Krummrich <dakr@kernel.org>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Gary Guo <gary@garyguo.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Michael Kelley <mhklinux@outlook.com>,
-	linux-doc@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	linux-remoteproc@vger.kernel.org,
-	Eric Farman <farman@linux.ibm.com>,
-	Matthew Rosato <mjrosato@linux.ibm.com>,
-	Halil Pasic <pasic@linux.ibm.com>,
-	Vineeth Vijayan <vneethv@linux.ibm.com>,
-	Peter Oberparleiter <oberpar@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Tony Krowiak <akrowiak@linux.ibm.com>,
-	Jason Herne <jjherne@linux.ibm.com>,
-	Harald Freudenberger <freude@linux.ibm.com>,
-	Holger Dengler <dengler@linux.ibm.com>,
-	linux-s390@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Ioana Ciornei <ioana.ciornei@nxp.com>,
-	Longfang Liu <liulongfang@huawei.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Julian Ruess <julianr@linux.ibm.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	Brett Creeley <brett.creeley@amd.com>,
-	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
-	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Mostafa Saleh <smostafa@google.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Simon Song <xinmengs@nvidia.com>,
-	qat-linux@intel.com,
-	virtualization@lists.linux.dev,
-	intel-xe@lists.freedesktop.org,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	linux-hyperv@vger.kernel.org,
-	Abel Vesa <abelvesa@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	linux-clk@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>
-Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by default
-Date: Sun,  6 Dec 2026 18:52:33 +0100
-Message-ID: <20261206175233.600437-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-X-Patch-Reply: applied
+	s=k20260515; t=1796580222;
+	bh=Xp+XQC2TpiS1jVj1ygJM79Vwxpf/7rsGdSk0Rena3zE=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=CqCawPj46B49zEOw/KUVgXse6lpT8jSkOJ8yHlAs+7ydhBeqBNEuXdzMdhORPqJPU
+	 Nyr7Hpt5y2CWM7jKvTm9NP8f+OCZpnv+coC9q5uIiadDiVIXUIWXsP3K0iFKaOlia/
+	 MuudnigRJ0N31rHHH25kw+XvSokYHp6PSzepTsTkzuKadsVH6vw0eQhX0iI4gRwO8K
+	 z8vpAWgXb+h3xcY9RVYdGPcgVavADwEbmU1Perxx8VWKAXJm2nLKz3ECZDHnHRy9bA
+	 m3o1pYflERr3kpZUffYdM2MK+BrCLlcTd+IvHMqwshPq9uWqW+pcvibkniREkrSg/q
+	 wju/hoaegMAGg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance core
+In-Reply-To: <yq5aqzfuzjn6.fsf@kernel.org>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us> <yq5awlpp1nre.fsf@kernel.org>
+ <20261204172102.GJ1074888@ziepe.ca> <yq5aqzfuzjn6.fsf@kernel.org>
+Date: Sun, 06 Dec 2026 23:33:27 +0530
+Message-ID: <yq5aik169ths.fsf@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -136,45 +73,114 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-On Fri,  4 Dec 2026 11:47:18 +0100, Uwe Kleine-König wrote:
-> [PATCH v3 00/11] driver core: Disable driver overriding by default
+Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
 
-Applied, thanks!
+> Jason Gunthorpe <jgg@ziepe.ca> writes:
+>
+>> On Fri, Dec 04, 2026 at 01:27:41PM +0530, Aneesh Kumar K.V wrote:
+>>> Could we also avoid taking ctlv->registration_lock in ctlv_device_add()
+>>> and ctlv_publish()? TSM drivers may call attestation_register() while
+>>> holding their own locks. For CCA, registration holds pci_tsm_rwsem, so
+>>> taking registration_lock here introduces this dependency:
+>>> 
+>>>     pci_tsm_rwsem -> ctlv->registration_lock
+>>> 
+>>> CTLV operations hold registration_lock while invoking callbacks, and
+>>> those callbacks may need to acquire pci_tsm_rwsem, creating the reverse
+>>> dependency.
+>>> 
+>>> I think we should preserve this lock ordering:
+>>> 
+>>>     ctlv->registration_lock -> pci_tsm_rwsem
+>>> 
+>>> and avoid taking registration_lock during ctlv_publish() and
+>>> ctlv_device_add().
+>>
+>> That doesn't seem like tsm is using its locks right. Lets not create
+>> another rtnl_lock :\
+>>
+>
+>
+> I have been reworking the TSM locking. The simplified scheme removes
+> pci_tsm_rwsem and separates association lookup from operation state:
+>
+>   - pci_dev::tsm_lock protects lookup/replacement of pci_dev::tsm and
+>     taking an association reference.
+>
+>   - pci_tsm::lock is a per-association mutex protecting connection and
+>     session state, including disconnecting and the usage counts.
+>
+>   - arm_rmm_pdev::lock protects the firmware PDEV state and shared
+>     communication buffers.
+>
+> Connect still holds pci_tsm::lock while running the backend connect
+> callback and registering attestation. This serializes connect against
+> disconnect and operations on the newly installed association.
+> Attestation registration calls attestation_register(), which in turn
+> calls ctlv_device_add() and ctlv_publish().
+>
+> Later, SPDM start, evidence acceptance, and end run with
+> ctlv::registration_lock held for read. For the CCA host, these take:
+>
+>     ctlv::registration_lock (read)
+>       -> attestation_dev::lock
+>         -> pci_tsm::lock
+>           -> arm_rmm_pdev::lock
+>
+> pci_tsm::lock is needed here to serialize session transitions against
+> disconnect. In particular, start must check the connection state and
+> take a connection_users reference under that mutex.
+>
+> Taking registration_lock during registration would still reverse the
+> lock order above:
+>
+>     pci_tsm::lock -> ctlv::registration_lock
+>
 
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+Looking at pci_tsm_connect() again, perhaps we can avoid holding
+pci_tsm::lock across attestation registration by reusing
+connection_users. I added connection_users to prevent disconnect while
+an attestation fd is open or a device session is active (between
+spdm-start and spdm-end). I am not sure how clean this approach is, but
+it would keep the locking change within PCI/TSM.
 
-[1/11] driver core: Disable driver overriding by default
-      commit: 9472d33e3998
+After the backend connect callback succeeds, we can take a temporary
+connection_users reference under pci_tsm::lock, drop the mutex, and
+invoke the register_attestation callback.
 
-      [ Fix minor checkpatch.pl warning. - Danilo ]
+Something like:
 
-[2/11] spi: spidev: Allow untainted use of driver_override
-      commit: 86906ece7c8c
-[3/11] remoteproc: Allow untainted use of driver_override
-      commit: 0593bda788bb
-[4/11] s390/vfio: Allow untainted use of driver_override
-      commit: 590d09489cb3
-[5/11] s390/cio: Allow untainted use of driver_override
-      commit: d3793d6151b5
-[6/11] PCI: Allow untainted driver_override for PCI stub drivers
-      commit: 843169b87ed0
-[7/11] vfio: Allow untainted use of driver_override
-      commit: 17e95515140c
-[8/11] uio: Allow untainted use of driver_override
-      commit: f171b3002c24
-[9/11] clk: imx: scu: Allow untainted use of driver_override
-      commit: 253a46337e85
-[10/11] slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
-      commit: bb17fcdd19af
-[11/11] ASoC: samsung: i2s: Allow untainted use of driver_override
-      commit: e573003a3710
+static int pci_tsm_register_attestation(struct pci_tsm *tsm)
+{
+	struct pci_tsm_connection *connection = pci_tsm_connection(tsm);
+	const struct pci_tsm_ops *ops = to_pci_tsm_ops(tsm);
+	int ret;
 
-The patches will appear in the next linux-next integration (typically within 24
-hours on weekdays).
+	lockdep_assert_held(&tsm->lock);
+	if (!ops->register_attestation)
+		return 0;
 
-The patches are in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
+	/* Prevent disconnect while registration takes CTLV locks. */
+	ret = pci_tsm_connection_get(tsm);
+	if (ret)
+		return ret;
+
+	mutex_unlock(&tsm->lock);
+	ret = ops->register_attestation(tsm);
+	mutex_lock(&tsm->lock);
+	if (!ret)
+		connection->attestation_registered = true;
+
+	pci_tsm_connection_put(tsm);
+	return ret;
+}
+
+
+This removes the pci_tsm::lock -> ctlv::registration_lock dependency
+from attestation registration, allowing us to retain the existing CTLV
+registration locking.
+
+-aneesh
+
