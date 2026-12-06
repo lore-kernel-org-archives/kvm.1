@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796565312;
-	b=ZQz+kFYuaVmO8Sp3ek3c1v08sg/qSzpCgIe2NB2jvoGAA2K+BSVbj4LnlR5zqUhhVEQa
-	 WShYmn2ZE2IoPR8zMNwYdPzIlnF/GiguscuzIhz/p6aD8hoDMUgka4ZKjT5aUq7pJHFnm
-	 cUYjzCt3TExRW5eOy7oF7EaMTJjfsFpt8hhaONU9pYnGIjBVKKlQCX/BFgCP3ZEudAHjX
-	 ezRl8iAxxHz9MmVwsGoomDY2k8RjUlMmEo2MtPk7iOxzBpKg6kWbBLq90xQix74Mc8uho
-	 9AL724xvskoEs+wh3LLg5/uAxVZcDp0xvuEDknHqqN1jB48B7fLDD3xSSKLOnBkl0vg==
+	t=1796565320;
+	b=i29zev0PLjwP+PWCGd00NcVqZEYlJjjuFAiCCjqkV9p795QkBUpeq6kFc2QUxH2v7osR
+	 fkvDAibxlrANn9uFhITtYB0uSojhZlXQN4jKgDO/kaObXK2g9bG2quyUtsSmpTjDIBO8A
+	 VnmPdH8Ffk6qOgDLX+NIdXesmdGyc9yGAADpVUAWNpNoru7/fedJqqBPO4R8qh3U8gVtD
+	 b3tYjHd+ckBo4BZfViXVM4UEuG9VOnoe5EpdsZA8bAfxIR2Dkb8Itw1n/oKMgWU/AOdE0
+	 ZaoVnd47QGejK1J5J4+u8w8CQMSudCHqi+RJm10reJJQn2g2UGGbSqQ5iqits8gfPtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796565312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565320;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HehcinmwokjLGL5SeokYfcT8yNk/DRbXWSsE9KJ2Rag=;
-	b=BLHaVijHIrf+vX74SGKNaqJnFw1/ZYWNdygblUzF72AyTPE8Ig77eyBpwMDyt8BrP5CY
-	 y3iXGBiOoYPicwxFQ/vaSZIc+wZUMqKSZD3fJVxAsOYq3vtq0tFMilP7cdkTIsfj/X0Xs
-	 rhOoBeNyPy5rw7NCFpzkqdWX+CoHfaFytiH5tci2zqaybrc7a4w8yK5ZJeCGbEqgr/qQX
-	 xbmKztRXaXzsZHo6fSjPfKl3/SM73aAGUNffyOBFGqUzyigciGOX56ciUot97tpG5ORaW
-	 Y/f7i1nI+xZr9sVwy2IviVWn2hWB0kEu5qI3/0AL6nRIe+9DiCebUUaJUifGKzniPCQ==
+	bh=ErwJw6Qu7XMCT81SnUn8QPaGvcJBHTBoPmMTfFxbObY=;
+	b=lBhaLPUKeLzIkkc67FRa+EkLPyQmrCRPKnTSdXwW0wDVRvokeoWgiy8pABc0xIqlvPUe
+	 XvZvsXFuQbm7PBYdbM9ohaBpE6Xtu5tFXrzXqYEd2UArZIqxaXADGnwvjEaO/n0i/5AmV
+	 rq9RMOBcFVE2j9R05yQ+hU6kgt53abkX2LDdSj5VrkVMq48FHoYF1MijMnfYKPqsTPasE
+	 zoRuUsg3reMBYd5YP9K9SEe0sagzz+4Uk7MZ14TxstXsQhl+cTnI/cwiMJUpDHxfJslLA
+	 Rxb8OpU73DFn6t1RHp2z9UNWExIc+l/VMYi+Oaw/BLM2/0NYjKs5tyoGThK7A3ylnOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=m876vYj4;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=giQ3ZtEr;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 530B7606A321;
-	Sun,  6 Dec 2026 13:55:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 530B7606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6D04606A322;
+	Sun,  6 Dec 2026 13:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6D04606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=m876vYj4
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=giQ3ZtEr
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C63ED1477;
-	Sun,  6 Dec 2026 05:55:08 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 883891477;
+	Sun,  6 Dec 2026 05:55:16 -0800 (PST)
 Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 95FFA3F632;
-	Sun,  6 Dec 2026 05:55:04 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 567E63F632;
+	Sun,  6 Dec 2026 05:55:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796565311; bh=fBRT07Gw/OnyK/OVp+dFEPt4xmD8zxXuZewnU3pUfYc=;
+	t=1796565319; bh=inTQ6eGh15JlqK5QvhYmUfzRjfSVnb9sLksVN/PILUc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=m876vYj46H+pKPEutHkDEzVSO6nyIJKaau3ct5XBL/VoA/kLuPEzpLxJN/c7GhgzP
-	 +CBEBWIGpP/6bnkYHfF5ldtOJ+u4/yF5ahhp3+yOAUecc9l2hiItdWYdIK262hxLb5
-	 PocLbxcNOLw91rFG33YYD7RKYlM9GdH9NedMVH4Q=
+	b=giQ3ZtEreAQ6oeKzjFtC1EVWvhA0t0jvtWkCUrxXVoeKN7oVs3NeZKJZ1Wt3RkVfe
+	 7p1eFPy2GQRF/AsR05DCve1Jby0fa6HZiGyEP7ZcLL0KIhYIS4p7lzDX5ziGGvfWOf
+	 pwHSHdzcCjkF3DKS+rxn4Tb6cJSr6ywwprBJRzp0=
 From: Jia He <justin.he@arm.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>,
@@ -64,9 +64,9 @@ Cc: nd@arm.com,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 08/10] KVM: arm64: selftests: Avoid read-modify-write for GIC write-one registers
-Date: Sun,  6 Dec 2026 13:53:52 +0000
-Message-Id: <20261206135354.1519499-9-justin.he@arm.com>
+Subject: [PATCH 09/10] KVM: arm64: selftests: Add vgic_dist_reenable test
+Date: Sun,  6 Dec 2026 13:53:53 +0000
+Message-Id: <20261206135354.1519499-10-justin.he@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261206135354.1519499-1-justin.he@arm.com>
 References: <20261206135354.1519499-1-justin.he@arm.com>
@@ -81,61 +81,264 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The GICv3 field accessor in the selftest library does a
-read-modify-write, which breaks write-one-to-set and write-one-to-clear
-registers. For example, disabling SGI1 while SGI2 is enabled reads both
-bits from ICENABLER0 and writes both back, disabling SGI2 as well.
+Add a selftest checking that interrupts made pending while
+GICD_CTLR.EnableGrp1 is clear are delivered once the distributor is
+re-enabled. Covers a level SPI (KVM_IRQ_LINE), the virtual timer
+(HW-mapped PPI), and an LPI (KVM_SIGNAL_MSI).
 
-Write only the requested bits for enable, pending, and active set/clear
-registers, keeping read-modify-write for priority and trigger
-configuration. Check the base register offset before adding the
-per-INTID offset so SPI registers are covered too.
-
-Fixes: 745068367ccb ("KVM: selftests: aarch64: Add function for accessing GICv3 dist and redist registers")
 Signed-off-by: Jia He <justin.he@arm.com>
 ---
- tools/testing/selftests/kvm/lib/arm64/gic_v3.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/arm64/vgic_dist_reenable.c  | 228 ++++++++++++++++++
+ 2 files changed, 229 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/arm64/vgic_dist_reenable.c
 
-diff --git a/tools/testing/selftests/kvm/lib/arm64/gic_v3.c b/tools/testing/selftests/kvm/lib/arm64/gic_v3.c
-index a99a53accfe9..fc9d2a354748 100644
---- a/tools/testing/selftests/kvm/lib/arm64/gic_v3.c
-+++ b/tools/testing/selftests/kvm/lib/arm64/gic_v3.c
-@@ -173,6 +173,7 @@ static void gicv3_access_reg(u32 intid, u64 offset,
- 	enum gicv3_intid_range intid_range = get_intid_range(intid);
- 	u32 fields_per_reg, index, mask, shift;
- 	u32 cpu_or_dist;
-+	bool write_one;
- 
- 	GUEST_ASSERT(bits_per_field <= reg_bits);
- 	GUEST_ASSERT(!write || *val < (1U << bits_per_field));
-@@ -182,6 +183,11 @@ static void gicv3_access_reg(u32 intid, u64 offset,
- 	 */
- 	GUEST_ASSERT(reg_bits == 32);
- 
-+	/* Writing back the other bits of a W1S/W1C register would change them */
-+	write_one = offset == GICD_ISENABLER || offset == GICD_ICENABLER ||
-+		    offset == GICD_ISPENDR || offset == GICD_ICPENDR ||
-+		    offset == GICD_ISACTIVER || offset == GICD_ICACTIVER;
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+index 17a4256e9081..b51cdf07cb9c 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -194,6 +194,7 @@ TEST_GEN_PROGS_arm64 += arm64/set_id_regs
+ TEST_GEN_PROGS_arm64 += arm64/smccc_filter
+ TEST_GEN_PROGS_arm64 += arm64/stage2_block_transitions
+ TEST_GEN_PROGS_arm64 += arm64/vcpu_width_config
++TEST_GEN_PROGS_arm64 += arm64/vgic_dist_reenable
+ TEST_GEN_PROGS_arm64 += arm64/vgic_init
+ TEST_GEN_PROGS_arm64 += arm64/vgic_irq
+ TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
+diff --git a/tools/testing/selftests/kvm/arm64/vgic_dist_reenable.c b/tools/testing/selftests/kvm/arm64/vgic_dist_reenable.c
+new file mode 100644
+index 000000000000..c3a05cc9c007
+--- /dev/null
++++ b/tools/testing/selftests/kvm/arm64/vgic_dist_reenable.c
+@@ -0,0 +1,228 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * vgic_dist_reenable - check that interrupts made pending while the
++ * distributor is disabled are taken once the guest enables it again.
++ *
++ * Each interrupt becomes pending with GICD_CTLR.EnableGrp1 clear: a level SPI
++ * driven by userspace with KVM_IRQ_LINE, which stays high, the virtual timer,
++ * which is a HW-mapped PPI, and an LPI signalled with KVM_SIGNAL_MSI.
++ */
++#include <linux/sizes.h>
++#include "kvm_util.h"
++#include "processor.h"
++#include "arch_timer.h"
++#include "gic.h"
++#include "gic_v3.h"
++#include "gic_v3_its.h"
++#include "vgic.h"
++#include "ucall.h"
 +
- 	fields_per_reg = reg_bits / bits_per_field;
- 	index = intid % fields_per_reg;
- 	shift = index * bits_per_field;
-@@ -192,8 +198,12 @@ static void gicv3_access_reg(u32 intid, u64 offset,
- 
- 	cpu_or_dist = (intid_range == SPI_RANGE) ? DIST_BIT : cpu;
- 
--	if (write)
--		gicv3_setl_fields(cpu_or_dist, offset, mask, *val << shift);
-+	if (write) {
-+		if (write_one)
-+			gicv3_reg_writel(cpu_or_dist, offset, *val << shift);
-+		else
-+			gicv3_setl_fields(cpu_or_dist, offset, mask, *val << shift);
++#define SPI_ID		(MIN_SPI + 3)
++#define LPI_ID		8192
++#define WAIT_MS		100
++#define TEST_MEMSLOT	1
++
++enum { SYNC_SPI_RAISE = 1, SYNC_SPI_LOWER, SYNC_LPI };
++
++static unsigned int spi_irqs, timer_irqs, lpi_irqs;
++static u32 vtimer_irq;
++
++static struct {
++	gpa_t	device_table;
++	gpa_t	collection_table;
++	gpa_t	cmdq;
++	void	*cmdq_va;
++	gpa_t	itt;
++	gpa_t	prop_table;
++	gpa_t	pend_table;
++} its_data;
++
++static void guest_irq(struct ex_regs *regs)
++{
++	unsigned int intid = gic_get_and_ack_irq();
++
++	if (intid == IAR_SPURIOUS)
++		return;
++
++	if (intid == SPI_ID) {
++		/* Still high until userspace lowers it */
++		gic_irq_disable(SPI_ID);
++		WRITE_ONCE(spi_irqs, spi_irqs + 1);
++	} else if (intid == vtimer_irq) {
++		timer_set_ctl(VIRTUAL, CTL_IMASK);
++		WRITE_ONCE(timer_irqs, timer_irqs + 1);
++	} else if (intid == LPI_ID) {
++		WRITE_ONCE(lpi_irqs, lpi_irqs + 1);
++	} else {
++		GUEST_FAIL("unexpected IRQ %u", intid);
 +	}
- 	*val = gicv3_getl_fields(cpu_or_dist, offset, mask) >> shift;
- }
- 
++	gic_set_eoi(intid);
++}
++
++static void dist_set(u32 ctlr)
++{
++	writel(ctlr, GICD_BASE_GVA + GICD_CTLR);
++	while (readl(GICD_BASE_GVA + GICD_CTLR) & GICD_CTLR_RWP)
++		cpu_relax();
++}
++
++static void spin_ms(unsigned int ms)
++{
++	u64 end = timer_get_cntct(VIRTUAL) + msec_to_cycles(ms);
++
++	while (timer_get_cntct(VIRTUAL) < end)
++		cpu_relax();
++}
++
++static void wait_for(unsigned int *count)
++{
++	u64 end = timer_get_cntct(VIRTUAL) + msec_to_cycles(WAIT_MS);
++
++	while (!READ_ONCE(*count) && timer_get_cntct(VIRTUAL) < end)
++		cpu_relax();
++}
++
++/* Map event 0 of device 0 to LPI_ID on vCPU 0 */
++static void guest_setup_lpi(void)
++{
++	gic_rdist_enable_lpis(its_data.prop_table, SZ_64K, its_data.pend_table);
++	its_init(its_data.collection_table, SZ_64K, its_data.device_table, SZ_64K,
++		 its_data.cmdq, SZ_64K);
++	its_send_mapc_cmd(its_data.cmdq_va, 0, 0, true);
++	its_send_mapd_cmd(its_data.cmdq_va, 0, its_data.itt, SZ_64K, true);
++	its_send_mapti_cmd(its_data.cmdq_va, 0, 0, 0, LPI_ID);
++	its_send_invall_cmd(its_data.cmdq_va, 0);
++	its_send_sync_cmd(its_data.cmdq_va, 0);
++}
++
++static void guest_code(void)
++{
++	u32 ctlr;
++
++	gic_init(GIC_V3, 1);
++	guest_setup_lpi();
++	ctlr = readl(GICD_BASE_GVA + GICD_CTLR);
++	gic_irq_enable(SPI_ID);
++	gic_irq_enable(vtimer_irq);
++
++	/* SPI: raised by userspace while the distributor is off */
++	local_irq_disable();
++	dist_set(0);
++	GUEST_SYNC(SYNC_SPI_RAISE);
++	dist_set(ctlr);
++	local_irq_enable();
++	wait_for(&spi_irqs);
++	GUEST_SYNC(SYNC_SPI_LOWER);
++
++	/* vtimer: expires while the distributor is off */
++	local_irq_disable();
++	dist_set(0);
++	timer_set_cval(VIRTUAL, timer_get_cntct(VIRTUAL) + msec_to_cycles(1));
++	timer_set_ctl(VIRTUAL, CTL_ENABLE);
++	while (!(timer_get_ctl(VIRTUAL) & CTL_ISTATUS))
++		cpu_relax();
++	/* Let the host observe the expiry before the distributor comes back */
++	spin_ms(5);
++	dist_set(ctlr);
++	local_irq_enable();
++	wait_for(&timer_irqs);
++
++	/* LPI: an MSI is sent while the distributor is off */
++	local_irq_disable();
++	dist_set(0);
++	GUEST_SYNC(SYNC_LPI);
++	dist_set(ctlr);
++	local_irq_enable();
++	wait_for(&lpi_irqs);
++
++	__GUEST_ASSERT(spi_irqs == 1 && timer_irqs == 1 && lpi_irqs == 1,
++		       "raised while the distributor was disabled: SPI %u IRQs, vtimer %u IRQs, LPI %u IRQs",
++		       spi_irqs, timer_irqs, lpi_irqs);
++
++	GUEST_DONE();
++}
++
++static void setup_its_data(struct kvm_vm *vm)
++{
++	size_t pages_64k = vm_calc_num_guest_pages(vm->mode, SZ_64K);
++	/* Device, collection and LPI property tables, command queue, ITT, LPI pending table */
++	size_t sz = 6 * SZ_64K;
++	gpa_t base = ((vm_compute_max_gfn(vm) + 1) * vm->page_size) - sz;
++	u8 *prop;
++
++	vm_override_mem_region(vm, MEM_REGION_TEST_EXTRA, VM_MEM_SRC_ANONYMOUS,
++			       base, TEST_MEMSLOT, sz / vm->page_size);
++
++	its_data.device_table = vm_phy_pages_alloc(vm, pages_64k, MEM_REGION_TEST_EXTRA);
++	its_data.collection_table = vm_phy_pages_alloc(vm, pages_64k, MEM_REGION_TEST_EXTRA);
++	its_data.cmdq = vm_phy_pages_alloc(vm, pages_64k, MEM_REGION_TEST_EXTRA);
++	virt_map(vm, its_data.cmdq, its_data.cmdq, pages_64k);
++	its_data.cmdq_va = (void *)its_data.cmdq;
++	its_data.itt = vm_phy_pages_alloc(vm, pages_64k, MEM_REGION_TEST_EXTRA);
++	its_data.prop_table = vm_phy_pages_alloc(vm, pages_64k, MEM_REGION_TEST_EXTRA);
++	its_data.pend_table = vm_phy_pages_alloc(vm, pages_64k, MEM_REGION_TEST_EXTRA);
++
++	prop = addr_gpa2hva(vm, its_data.prop_table);
++	prop[LPI_ID - 8192] = 0xa0 | LPI_PROP_GROUP1 | LPI_PROP_ENABLED;
++
++	sync_global_to_guest(vm, its_data);
++}
++
++static void signal_lpi(struct kvm_vm *vm)
++{
++	gpa_t db = GITS_BASE_GPA + GITS_TRANSLATER;
++	struct kvm_msi msi = {
++		.address_lo	= db,
++		.address_hi	= db >> 32,
++		.data		= 0,
++		.devid		= 0,
++		.flags		= KVM_MSI_VALID_DEVID,
++	};
++
++	/* 1 means the MSI was translated by the ITS */
++	TEST_ASSERT(__vm_ioctl(vm, KVM_SIGNAL_MSI, &msi) == 1,
++		    "KVM_SIGNAL_MSI failed");
++}
++
++int main(void)
++{
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	struct ucall uc;
++	int its_fd;
++
++	TEST_REQUIRE(kvm_supports_vgic_v3());
++
++	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
++	vm_init_descriptor_tables(vm);
++	vcpu_init_descriptor_tables(vcpu);
++	vm_install_exception_handler(vm, VECTOR_IRQ_CURRENT, guest_irq);
++	vtimer_irq = vcpu_get_vtimer_irq(vcpu);
++	sync_global_to_guest(vm, vtimer_irq);
++	its_fd = vgic_its_setup(vm);
++	setup_its_data(vm);
++
++	for (;;) {
++		vcpu_run(vcpu);
++		TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_MMIO);
++		switch (get_ucall(vcpu, &uc)) {
++		case UCALL_SYNC:
++			if (uc.args[1] == SYNC_LPI)
++				signal_lpi(vm);
++			else
++				kvm_arm_irq_line(vm, SPI_ID,
++						 uc.args[1] == SYNC_SPI_RAISE);
++			break;
++		case UCALL_ABORT:
++			REPORT_GUEST_ASSERT(uc);
++			break;
++		case UCALL_DONE:
++			pr_info("PASS: SPI, vtimer and LPI made pending while the distributor was disabled were delivered\n");
++			close(its_fd);
++			kvm_vm_free(vm);
++			return 0;
++		default:
++			TEST_FAIL("unexpected ucall %lu", uc.cmd);
++		}
++	}
++}
 -- 
 2.34.1
 
