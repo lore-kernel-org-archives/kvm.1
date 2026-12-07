@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679511;
-	b=sxBqSjKXA9dgPpQos41D2ChkGmlYHWAmQs2BmYOt98qvMiSPA9BdvsJRyLKef+KeX320
-	 zd/muEHHpk/cz1IW166L+v/iAopPMQh8IMof9MzSyJTsbUYJD0ou041ZYT+JlgZ7889lJ
-	 otGEUgKgz18gc8tEMh3S2aUDw+dcLFauFLS089UM/qXOWyohxiYsJclcysQPhbla03vXW
-	 9E9JVsVSyBQRaW1Y6g3UsFTNu9WCEr8k5/xK+tAzOMxQXvhiWKihzdpdF2maXfUmts3hx
-	 OTSaVhwsnDbtxT//ii/5gaanyfuICqDYsfszvx6bSAKW3FH6S426uJt1XVeotrcZO1w==
+	t=1796679840;
+	b=nqGHsgGmJNzlpPoHdo9tosT1a/ufsJ6JyYvG37wXPXL06VEKLJh2HXcgLIgAHx+GxYm4
+	 4nWgy0jr1KbTYfjWR2uwptCG3QiAwZ1LAEwPm9pX92XPhYyXiF54IKJlxG4kgQvU2rR6i
+	 4lmozR2wFau0VLyD4zRS4GkmV0wWzwjM/DsRtjuRIejDGZ5RaMBNPeU0l6xz/cv9O/b5r
+	 HMDfHS1SlCovjJvcV32XR7s0KWFMsaP6+t1NKMV2TNnANM8ejaGCDIjKUW5GdunzsOI7K
+	 RVxwLa55w7SjJTEUqwIvt/gkOKBgKaSvEVzXr9fCpD5tuTDmjIBVMtO41WQczBW6Hpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679840;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=s2QULc0YPQcbb4hZzDY0BMS4D6DSVpDnGbflTotpY7g=;
-	b=3dBpzu433qO9JVpd1jfmQ5xfR+PV0DyxaN55Xi95yOkp6g1i16uO2sXUYy43GTf9Gnvq
-	 PfAs41Jdk7IZRQZMBMIGYtQ+RtwrRdA6olLQqnILsRz/1JcXY7lNjBLShx6DNlfrFIxo7
-	 WOkhUhv0U2gE+UUl/5WUPnXMUQm9QCeLTNowROHFbnfhGoE4VMQvzv5z+tpCvaQJB6ZBZ
-	 1EZPz5TC9JrqPpJ+pz0Y1O2/sowSjf0/h75snO0oLtH3ca9i7Vt1uYQYHLsTuajc3twG6
-	 308ONyFTaM02dgcrZtG7eewa5tUqTlI3xJKRHQfwEGRDOfFHpVCK6umof60UVI7gKIw==
+	bh=21osHmgM7NxPWNDbR2RDGUTPQ7OwTzUJnzdZzW8y8Yg=;
+	b=IeYhCotGD8Pz+WbLW/h7cqkqLNu0pm2wPguHQoAaok0EwcPZRC5B7ZZLKcXzr3St61Od
+	 sEig6+hKESHB6FCOdHfCgZLKOTkFFTZt3EZY+xG7ZjsUZylSkHBb8n/v4lwoLatrxN/96
+	 mUpBtN/WW1rukUuwAq6rNM7lUC4jOtN+lddG9e/1xZ7kPtTvzYmqFkCYmY64Qb14hu6Td
+	 iXoDFdJzEXVP9R4BuJvN2SeANcq7x4ujf09Qgtxx3ygWRP3pJF8XTRywTc/yI4EoVqYvL
+	 l3A8aW2KiRlZQjwglze7I/ApGWBxiGdtXmccnY4jFWmv/0XeW07kC8nHJ4uQNutGLXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BML+cQiK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TlxYz/GU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47688606A33A;
-	Mon,  7 Dec 2026 21:38:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CF8606A31C
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 21:44:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BML+cQiK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 060CC1F00936;
-	Mon,  7 Dec 2026 21:38:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TlxYz/GU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FC6A1F0093B;
+	Mon,  7 Dec 2026 21:44:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796679510;
-	bh=s2QULc0YPQcbb4hZzDY0BMS4D6DSVpDnGbflTotpY7g=;
+	s=k20260515; t=1796679840;
+	bh=21osHmgM7NxPWNDbR2RDGUTPQ7OwTzUJnzdZzW8y8Yg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BML+cQiKpOSIsmfHuqJ8ZkpdIQO72uBsyVETOUxGMgk+ulWEtKady6CxEm5OLCbwm
-	 eGo+lPZB8YbDhbhg45SfvnAXTNM3xl+HJ7pzgwy8ME8ubkunPebScoZDGeIUIqTADp
-	 s8n/beU9/BbDpKP9Ku8FyG8f3SpmX+CPekN52gyH5p2cbuAq/0n2nifQihGFidNPbo
-	 jF//qd3Cp0jitCvzIbRwN6gdtlaKvfv2mbVAPBJB0UA59OVzBWj6ZCgXagv4xcZ7yW
-	 z4Q5c+fo9t56kuXpdphBwutIsrdD/t30fT4Xm24M51SgHRQRSakNkxEAIgYKTqOydC
-	 B2vL9opps+Bww==
-Message-ID: <sashiko-outbox-255185@kernel.org>
+	b=TlxYz/GUF6f84vGXB7W5eyFgUV73vBLWoEhqYBnTct6QWfO19rpn78puYZNTQMCZS
+	 /qUwIUzXscwB/tXIV3wkzIIOJTmBYijRsZtwmPuu+8hllA3Uhtyh5J/vnMVsSGGBbG
+	 x+tPHCasdLyXdBS0uhitpWJUinCpOscdBneQ2SXXWena+HlQ85nuTEeq1c6HnTy7Fh
+	 OJTP3ZCvwbwuLaMjqMiF+81I5LNlANDVB68muir6QDZV9CuZLXxrz5vYEm3i2S1mx1
+	 NQWTB1/PWrYnctG1IZgnge1+0XA4R0/YBEZYTBeid1joaIfe2cuXnBearUMtivVPD0
+	 dga6RBogIK7zw==
+Message-ID: <sashiko-outbox-255200@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 14/34] gpu: nova-core: mm: add SharedGpuMm
+Subject: Re: [PATCH v4 33/33] iommu: remove iova_to_phys from domain_ops and
+ io_pgtable_ops
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <7163e0b8f8fe10158742f7c217fc3609f5e4b62d.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <7163e0b8f8fe10158742f7c217fc3609f5e4b62d.1796642647.git.alkumar@nvidia.com>
+To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
+Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
+In-Reply-To: <20261207115651.989223-34-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-34-guanghuifeng@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:38:28 +0000
+Date: Mon, 07 Dec 2026 21:43:59 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,116 +62,112 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] gpu: nova-core: BarMapping remains invariant due to
-  ScopeGuard fn pointer
-- [Medium] gpu: nova-core: coarse SharedGpuMm lock violates DMA fence
-  reclaim rules
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] iommu: 32-bit size_t truncation in generic_pt
+  iova_to_phys_length()
 --
 
-commit 9527f5329ebdb4fbb881856654c94d8fac5b85f8
-Author: Alexandre Courbot <acourbot@nvidia.com>
+commit eac7c3c66e751d399c0a08a8e6a513d87e8d34f4
+Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
-gpu: nova-core: mm: add SharedGpuMm
+iommu: remove iova_to_phys from domain_ops and io_pgtable_ops
 
-This commit introduces SharedGpuMm to wrap Mutex<GpuMm> behind an
-existential lifetime so it stays covariant, and updates BarMapping to
-use it.
+This commit removes the deprecated iova_to_phys callback from struct
+iommu_domain_ops and struct io_pgtable_ops, drops the legacy fallback
+path in iommu_iova_to_phys_length(), and removes the per-format
+DOMAIN_NS(iova_to_phys) wrapper from generic_pt.
 
-> diff --git a/drivers/gpu/nova-core/mm.rs b/drivers/gpu/nova-core/mm.rs
-> index 7183bdf8bbdf0..680f3d9321d9a 100644
-> --- a/drivers/gpu/nova-core/mm.rs
-> +++ b/drivers/gpu/nova-core/mm.rs
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index 1d3570a773284..2f2a8b39c5902 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
 
 [ ... ]
 
-> @@ -126,6 +128,33 @@ pub(crate) fn tlb(&self) -> &Tlb<'gpu> {
->      }
->  }
+> @@ -2609,37 +2610,22 @@ phys_addr_t iommu_iova_to_phys_length(struct iomm=
+u_domain *domain,
+>  		return iova;
+>  	}
 > =20
-> +/// A [`GpuMm`] shared between several users, serialized by a mutex.
-> +#[pin_data]
-> +pub(crate) struct SharedGpuMm<'gpu>
-> +where
-> +    // Hide the mutex's invariant resource lifetime so `SharedGpuMm` rem=
-ains covariant.
-> +    exists<'res>: 'gpu,
-> +{
-> +    #[pin]
-> +    #[uses('res: invariant)]
-> +    inner: Mutex<GpuMm<'res>>,
-> +}
+> -	if (domain->ops->iova_to_phys_length) {
+> -		size_t raw_len =3D 0;
+> -
+> -		phys =3D domain->ops->iova_to_phys_length(domain, iova,
+> -							last_iova,
+> -							mapped_length ? &raw_len :
+> -								NULL);
+> -		if (phys =3D=3D PHYS_ADDR_MAX)
+> -			return PHYS_ADDR_MAX;
+> -		if (!mapped_length)
+> -			return phys;
+> -		/*
+> -		 * Commit the length only after success: the callback may
+> -		 * have written a non-zero length before failing, the
+> -		 * public interface guarantees *mapped_length is 0 on
+> -		 * failure.
+> -		 */
+> -		len =3D raw_len;
+> -	} else if (domain->ops->iova_to_phys) {
+> -		/* Legacy drivers can only translate a single entry */
+> -		phys =3D domain->ops->iova_to_phys(domain, iova);
+> -		if (!phys)
+> -			return PHYS_ADDR_MAX;
+> -		len =3D PAGE_SIZE;
+> -		if (mapped_length)
+> -			*mapped_length =3D len;
+> -		else
+> -			return phys;
+> -	} else {
+> +	if (!domain->ops->iova_to_phys_length)
+>  		return PHYS_ADDR_MAX;
+> -	}
 > +
-> +impl<'gpu> SharedGpuMm<'gpu> {
-> +    /// Creates a pin-initializer sharing `mm`.
-> +    #[expect(dead_code)]
-> +    pub(crate) fn new(mm: GpuMm<'gpu>) -> impl PinInit<Self> + 'gpu {
-> +        pin_init!(Self {
-> +            inner <- new_mutex!(mm, "nova-core::gpu-mm"),
-> +        })
-> +    }
-> +
-> +    /// Runs `f` with the memory manager locked.
-> +    pub(crate) fn with_locked<R>(&self, f: impl FnOnce(&mut GpuMm<'_>) -=
-> R) -> R {
-> +        self.with_inner(|inner| f(&mut inner.lock()))
-> +    }
-> +}
+> +	phys =3D domain->ops->iova_to_phys_length(domain, iova, last_iova,
+> +						mapped_length ? &raw_len : NULL);
+> +	if (phys =3D=3D PHYS_ADDR_MAX)
+> +		return PHYS_ADDR_MAX;
+> +	if (!mapped_length)
+> +		return phys;
+> +	/*
+> +	 * Commit the length only after success: the callback may
+> +	 * have written a non-zero length before failing, the
+> +	 * public interface guarantees *mapped_length is 0 on
+> +	 * failure.
+> +	 */
+> +	len =3D raw_len;
+> =20
+>  	if (WARN_ON_ONCE(!len))
+>  		return PHYS_ADDR_MAX;
 
 [Severity: Medium]
-As reported by Danilo Krummrich on v5 [1], does wrapping the entire
-GpuMm in a single mutex violate DMA fence reclaim rules?
+Can DOMAIN_NS(iova_to_phys_length)() truncate a 4 GiB contiguous mapping
+to 0 on 32-bit kernels?
 
-GpuBuddy and Tlb already have internal mutexes, and Tlb's lock is
-documented as part of the DMA fence signalling critical path that must
-never be held across reclaimable allocations.
+On 32-bit kernels using a generic_pt format with a 64-bit pt_vaddr_t
+(such as vtdss, x86_64, amdv1, or bcm2712), a 4 GiB physically
+contiguous mapping starting at iova 0 advances data.seg_end to
+0x100000000ULL:
 
-With SharedGpuMm, callers such as BarMapping::new() -> BarUser::map() ->
-Vmm::prepare_map() hold SharedGpuMm::inner across GFP_KERNEL allocations.
-This will deadlock with memory reclaim calling dma_fence_wait() once
-fence signalling uses Pramin or Tlb, and serializes GpuBuddy-only callers.
+drivers/iommu/generic_pt/iommu_pt.h:DOMAIN_NS(iova_to_phys_length)() {
+	...
+	if (mapped_length) {
+		size_t maxlen =3D iommu_iova_range_len(iova, last_iova);
 
-Synchronizing Pramin directly (or rebasing onto the granular inner
-GpuMm locking in drm-rust-next) avoids coupling GpuBuddy and Tlb to a
-coarse lock.
+		*mapped_length =3D min_t(size_t, (size_t)(data.seg_end - iova),
+				       maxlen);
+	}
+	...
+}
 
-> diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core=
-/mm/bar_user.rs
-> index 8f665fb674e14..4b5b8a6bee3a1 100644
-> --- a/drivers/gpu/nova-core/mm/bar_user.rs
-> +++ b/drivers/gpu/nova-core/mm/bar_user.rs
+Casting (data.seg_end - iova) to 32-bit size_t before clamping truncates
+0x100000000ULL to 0.  iommu_iova_to_phys_length() then hits
+WARN_ON_ONCE(!len) and returns PHYS_ADDR_MAX, causing vfio_unmap_unpin()
+to skip the first page, leaving a stale DMA mapping and leaking memory.
 
-[ ... ]
-
-> @@ -177,7 +178,7 @@ fn drop(&mut self) {
->  /// Resources required to access and tear down one BAR1 mapping.
->  struct BarMappingResources<'res, 'reg> {
->      access: BarUserAccess<'res>,
-> -    mm: &'res Mutex<GpuMm<'res>>,
-> +    mm: &'res SharedGpuMm<'res>,
->      region: VramRegion<'reg>,
->  }
-
-[Severity: Medium]
-Does BarMapping<'res, 'reg> still end up invariant in both 'res and
-'reg despite switching BarMappingResources::mm to SharedGpuMm?
-
-BarMapping stores ScopeGuard<BarMappingResources<'res, 'reg>,
-fn(BarMappingResources<'res, 'reg>)>.  Because ScopeGuard<T, F> is
-covariant in both T and F, the function pointer puts 'res and 'reg in
-contravariant position alongside the covariant T, making it invariant.
-
-Callers therefore still cannot shorten either lifetime or store
-BarMapping covariantly in a pin_data self-referential struct.
-
-Using a higher-ranked function pointer for<'a, 'b>
-fn(BarMappingResources<'a, 'b>) with a late-bound unmap_on_drop
-function, or replacing ScopeGuard with Option<BarMappingResources> and
-a Drop implementation, would preserve covariance.
-
-[1] https://lore.kernel.org/r/DN5GUG9ZOIR0.1MSRUTV4H8B67@kernel.org
+Comparing in pt_vaddr_t via min_t(pt_vaddr_t, data.seg_end - iova,
+maxlen) would preserve the saturation to maxlen.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D14
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
+23-1-guanghuifeng@linux.alibaba.com?part=3D33
