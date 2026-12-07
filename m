@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668897;
-	b=S3Ur1O+V4qis+67x+tkFq4EUZh8VukxTZycDdL+AZkfrubdXWrNSKWrSHwtiGl43Xi4B
-	 TCnsaFxdE4wcdAGwl4Ok6B7hPa25utBks2qmqKNEnyZQw+sNToOyolP2912wEGqtWrRKD
-	 k76TanLMyyFJnRiqsqGrBcekD1tCRFjHowjZBYpvP2hsG63ueo38NiTZfTO34UxeOrHLz
-	 VB0ITG/Xgx6xavVhnOjHwVawhMOiwQciFatO1zA/ABkJQVkzUTu6umw+dKy+PCfgbayut
-	 +OeJJtOsnmq2jgWkop5WZm69ecPLKMe2yhUANZsW4gc/KTEVJ6/sjbqeChuWjrGf+rQ==
+	t=1796669784;
+	b=TGolVVxGZLkFYH/7WF5GNgsipX7jAWPW79j77Or4x6dO/tHIahl1FeEIgvZ7t/LNWOnv
+	 SS2zrdkkqwju51BoQ5yoyJYSsiFge8u1of8nU1TIw2Mq5pcR9ue5uOYiHyhqa5cf/D041
+	 /fhcgJZI5cRILZur7rFLWarY4IEt0EWo9xJTu0faExLoxrt3DUnSwtZE/pCytc7xmHOkV
+	 fX3lSmyjHT1zBQxZ5eIiI6eEaVIcRVn4PRhB9K16dbyanwm/0HUAHQUwiR1P2ZO0YeHsK
+	 k9nvrfOsNS593jqnToXv0jHWe2Xxoaztz7v1aPhNxB2SXdhh6Y3tHtfAUiCzH+3HITA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669784;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=uzrepS+zp1nvewlN7aqzJpPXLLP6GTW45xx669j7C8o=;
-	b=FtGa9WFI2Fr4RgvOg848IstJJL/hVsg15yW+x+R2ar9913YMJqZZTsN4/isVB1Llw9X4
-	 wpdH9QqNPPvNs6ZQ/Xh5bMW2F67CEVmaZLpNtazNXs6frRGqvm1/h/pt8JjpLKy0rCRmw
-	 y0BMPCCZxH8yJHFufzcrxnNiNvUw+15GNiyrwPiantrd5WKUn0s/Yf+VQ8hZ6CjRw51pu
-	 Te+bnARXBIlhQR1uqImNT/ZjROt/JOjufYJdOrbeaLEgLrZdWaVoKqY4O3I4//GBlooES
-	 n22lsakrZkaVsHwpBtIkLV07+VZrnZ/JrN8Gasn88vRj7MnSlTvtYpTA16AJktTVGig==
+	bh=2GM3MaKaWauN72PmIr/HiOxNhlaz9jL9ZGohN+XXAmI=;
+	b=E4gEckKLCwofAHy1BaTDGSEkXeBeuN7bFWMdK5+pefatQXh0bT95JE1E4+C8+TaFwqYT
+	 o330yhPuVGdefeJiAIxQEv/tIzSru8RKuVZ05jLc7Vv9udCX+FSuh3KnlD2LDv7N7GiVd
+	 C2sM5XG8gGwx6MrO4bR+r8SXNRHiXZsZQIKnYIQ72xqsKFjKbOSw3A559BW65iXs0kpx6
+	 gNoBAwcbNexfs87aQ2pYdIUk8adHjZNOVi5hqvF8mgA5xYCQPQ7oTKmutHy1omRhYgCFl
+	 2tEX2qgGJnGClLPf/wYypTuYwO1vcHmaqqcOoU1KxGFzrDRN8aRmURvehcbvc6sX7nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cL0MZsZT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LDh8NW/v";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63F3D606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 18:41:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97BD6606A31D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 18:56:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cL0MZsZT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 228891F00A1F;
-	Mon,  7 Dec 2026 18:41:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDh8NW/v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FBBD1F0093B;
+	Mon,  7 Dec 2026 18:56:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668897;
-	bh=uzrepS+zp1nvewlN7aqzJpPXLLP6GTW45xx669j7C8o=;
+	s=k20260515; t=1796669784;
+	bh=2GM3MaKaWauN72PmIr/HiOxNhlaz9jL9ZGohN+XXAmI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cL0MZsZTaF1Z29pHoojGLLAEtLlXg88tPDlSpU3tk0WJg6A0hDCRpkRVm80aDUETn
-	 XjXsTnLqXUf27NcuD2HI4sUdkxuWGU1ZBlgsvjKoMUJNRnTPoTmn7umjUgquK+Yp4l
-	 5iydDTHM7Xc+3r178pTo6Hqt9tJKjjEBgcKOYFnK0xlGIL5A+0xTnlvdTzq0z5je/s
-	 +g2zTX5F7gssuog+XvBa2WnSmKBABF6rCdtFQxZ44EToJgzr99iUiTkd30aTqkBhoC
-	 ES+pnpAA53EwShoSQJE97n3c8qdy0CtfehUlbtrMZ8cYhDn+i6EUDgYqTM5XxmZ+kn
-	 SajBTmJSY3lSQ==
-Message-ID: <sashiko-outbox-254760@kernel.org>
+	b=LDh8NW/vUm2/fJwlAIsRxKSU9lMeQ9sHARE0j07Vr3fOOxA0SSF7ocTR5Uz+X+8Ms
+	 54fbqkWpGUSSRV3LLn1YHACRnvZZeeyuHmVdz0jqRLkp0GPpMmzq5GKZjcsJxC+k4+
+	 zhOx6ICcExv8HakAtuyXT7VCIKHkzjYJlQZBZ8QelTPvnaBo5MExug30viITdYbykS
+	 0N0TKGcxVuFKPBtAJVJwkBVdB62+Y5zSGD491P9Us9XISAERPhTUTfOt1S6ToeyJ1y
+	 4WVnobfD6xjujOOakAmbDACSDqWm3sASc0aMO+PkUt5w6KvIgEUx2GucRhOyJ0ZNF/
+	 AhpTaojO3uE6Q==
+Message-ID: <sashiko-outbox-254802@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] KVM: x86/mmu: Document that skipping roots when zapping
- children is functionally necessary
+Subject: Re: [PATCH v4 21/33] iommu/tegra-smmu: implement
+ iova_to_phys_length
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sean Christopherson" <seanjc@google.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261207172004.23429-1-seanjc@google.com>
-References: <20261207172004.23429-1-seanjc@google.com>
+To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
+Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
+In-Reply-To: <20261207115651.989223-22-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-22-guanghuifeng@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 18:41:36 +0000
+Date: Mon, 07 Dec 2026 18:56:23 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,46 +64,71 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] KVM: x86/mmu: mmu_page_zap_pte() comment misstates 0/1 return
-  value
+- [Medium] iommu/tegra-smmu: length wraparound in
+  tegra_smmu_iova_to_phys_length()
 --
 
-commit 708f4790914ce0cfcdb906174a22bd56eefd5e64
-Author: Sean Christopherson <seanjc@google.com>
+commit 3afa0624f5ea670306a5b701c4789cf467273113
+Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
-KVM: x86/mmu: Document that skipping roots when zapping children is functio=
-nally necessary
+iommu/tegra-smmu: implement iova_to_phys_length
 
-This commit updates the comments in mmu_page_zap_pte() to describe what its
-return value tracks and to explain why active roots must be skipped when
-recursively zapping nested TDP child shadow pages.
+This commit replaces tegra_smmu_iova_to_phys() with
+tegra_smmu_iova_to_phys_length() to return the mapped contiguous length
+clamped to last_iova and PHYS_ADDR_MAX on translation failure.
 
-> diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-> index b122061b1faba..3a8506e49286c 100644
-> --- a/arch/x86/kvm/mmu/mmu.c
-> +++ b/arch/x86/kvm/mmu/mmu.c
-> @@ -2719,7 +2719,7 @@ static void validate_direct_spte(struct kvm_vcpu *v=
-cpu, u64 *sptep,
->  	}
+> diff --git a/drivers/iommu/tegra-smmu.c b/drivers/iommu/tegra-smmu.c
+> index c7e407d741577..8c0a73bb5dec7 100644
+> --- a/drivers/iommu/tegra-smmu.c
+> +++ b/drivers/iommu/tegra-smmu.c
+> @@ -803,21 +803,33 @@ static size_t tegra_smmu_unmap(struct iommu_domain =
+*domain, unsigned long iova,
+>  	return size;
 >  }
 > =20
-> -/* Returns the number of zapped non-leaf child shadow pages. */
-> +/* Returns the number of child shadow pages that were added to invalid_l=
-ist. */
->  static int mmu_page_zap_pte(struct kvm *kvm, struct kvm_mmu_page *sp,
->  			    u64 *spte, struct list_head *invalid_list)
+> -static phys_addr_t tegra_smmu_iova_to_phys(struct iommu_domain *domain,
+> -					   dma_addr_t iova)
+> +static phys_addr_t tegra_smmu_iova_to_phys_length(struct iommu_domain *d=
+omain,
+> +						  dma_addr_t iova,
+> +						  dma_addr_t last_iova,
+> +						  size_t *mapped_length)
 >  {
+>  	struct tegra_smmu_as *as =3D to_smmu_as(domain);
+>  	unsigned long pfn;
+> +	unsigned long offset =3D SMMU_OFFSET_IN_PAGE(iova);
+>  	dma_addr_t pte_dma;
+>  	u32 *pte;
+> =20
+>  	pte =3D tegra_smmu_pte_lookup(as, iova, &pte_dma);
+>  	if (!pte || !*pte)
+> -		return 0;
+> +		return PHYS_ADDR_MAX;
+> =20
+>  	pfn =3D *pte & as->smmu->pfn_mask;
+> =20
+> -	return SMMU_PFN_PHYS(pfn) + SMMU_OFFSET_IN_PAGE(iova);
+> +	/*
+> +	 * The reported length is measured from @iova to the end of the
+> +	 * page, clamped to @last_iova.
+> +	 */
+> +	if (mapped_length)
+> +		*mapped_length =3D min_t(size_t,
+> +				       SZ_4K - offset,
+> +				       last_iova - iova + 1);
 
-[Severity: Low]
-Does mmu_page_zap_pte() actually return the number of child shadow pages
-added to invalid_list, or only a 0/1 boolean?
+[Severity: Medium]
+Can last_iova - iova + 1 wrap or truncate to 0 here?
 
-Its only non-zero return path returns the result of
-kvm_mmu_prepare_zap_page(), whose return type is bool and truncates
-nr_zapped from __kvm_mmu_prepare_zap_page() to 1.  When a non-leaf nested
-TDP child shadow page has orphaned descendants, multiple pages are added to
-invalid_list, yet mmu_page_zap_pte() still returns 1 instead of the count.
+tegra_smmu_domain_alloc_paging() configures the aperture as [0, 0xffffffff],
+so a full-aperture query with iova =3D 0 and last_iova =3D 0xffffffff produ=
+ces 0
+after the size_t cast on 32-bit Tegra builds.  iommu_iova_to_phys_length()
+then hits WARN_ON_ONCE(!len) and fails the translation with PHYS_ADDR_MAX.
+
+Using iommu_iova_range_len(iova, last_iova) instead of last_iova - iova + 1
+avoids the overflow and truncation.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207172004.2342=
-9-1-seanjc@google.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
+23-1-guanghuifeng@linux.alibaba.com?part=3D21
