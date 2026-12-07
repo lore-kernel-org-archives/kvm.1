@@ -1,124 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651952;
-	b=jIyfmYJXuOJiicFhpqM5ltg3SSrD42QUhEOxSzoMGy+aUPiXkMv0JFiboLaabPg/ON8N
-	 spo3C+vhOwX0iaNKJrQOiQaozS97mOiPdt+1XVSxScuHaNJb9PN4SmFZpHnlNXQxJbwBU
-	 jUaEY0PwGcMuPuUvUVf0Yi5MEO2Ocxdzbx6kkhKBFu0m7s9q+z0AydnQCr9vbyaALN094
-	 xwEwpkVfL/k0W4Ykh5uiNAzW84gTsPLI/G4kwdzmFlcxgexLjO7Zpby4HxUK5uRGL/zAn
-	 Ciw2QfrBgaLlgibcKUxNXqOlUOIn3b5ovQkf5fJIoZqLwQHKWUL4TW1m0kCNFos4s5w==
+	t=1796651990;
+	b=XXpc+Gcfo/KHExqGUeWLo4pSuq92iH6TL5Hzp2u1NMGUCoJ+MlXRBj5W0DQxRDuyl6Lx
+	 IpYsRxL0a3MpWpKymfF/l+UBa8iQNUpeumlKNtpNbe6knI/BrKxrJEy8q28bRLsX8zEte
+	 axsDQ2uDwJHLE0lZ5qjU1Gybb7vUpoIjRAs4nstgnPuzug6GZkpPuqAgQZOfMPcWVKNNw
+	 pc/810h2qTO1B3wDiIriN/HlaPQuuhXqdy3Jh1MgMnHvk8yW20JY/bvu7tZz0xSCthmJV
+	 T8Qe53Q1ARc3KtqN3EeAGyRK4ixWg1ESy8V11i1N+7zG0t8rBJm6T8ohMM4HyTxcKzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651952;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rXfpR7ISsKELxFJmpBBRrzfGQjsTAmJSx0jOfuXNGCM=;
-	b=PLVQ+yi6qUHpOWqe+bFbjucxEnddGtwp3LN67236mLPSQsek/t26CnJmphzZyp0NE0KJ
-	 VjJvoEXjsm8Wg0S7A7khm+WkjACCr0BZ+vjvK2Gq6pP/QikI06q5NUBAALBGWtMT2JyjH
-	 dCp316NtoSKqlqgmT8oEJ/OpXOmzQ8Ej3JoSpGJYwpx1iQhcbTOFoDv0/CSG4gYWN9YxZ
-	 RdtwygGbOdHtepk9SgnQd/y9zK1aQk0sKNXxx5er7FP99U+8dli7nyfZh5FkWbpwtSCC+
-	 dwk/YuTg36rfK1NHEbbSZ+V8hrew8rO/ZXtswjlKGeHls17wQumRL8pVmW3XYtkmD5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651990;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=QGYnnk/mULz7ou8uaKoBGYaFlAg7dNtt0A3/rH/gxww=;
+	b=QMnw3sHFKj/1stsyvvOtUwIZb4VP2jA53liRQKaeDt+UVX6oMQFyWh4wIjGeZoT7bV6c
+	 z3WnQ82A/tzHIfQFeozHtnhjfDt2eEOXUrndrrohMCOKIt4PI2QCJ8PwyKL0UuChUZzGS
+	 ne5y27C0/r+wQvzrV0NAWqjccSUehj0smd0yD2fUMvYrwA51AanzciQa5jrKs9VDzFLuH
+	 RHol630Xt18oi6Gp8jmZQPDpAmN+gAY9ivZ470f+K2zSleTpcUQJyePu4uF7oZcEfA2lf
+	 jOrTcT9dsYiQrosCLYx2FRPOMdYbiINkVQ6z187jZBH/oD4/1UkOaNsop+zHlNQg5dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iu7RkeAT;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Gvy6SR+B;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IuNQWQEp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E66B4606A322
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 13:59:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E66B4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B48606A31F;
+	Mon,  7 Dec 2026 13:59:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iu7RkeAT;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Gvy6SR+B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796651951;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rXfpR7ISsKELxFJmpBBRrzfGQjsTAmJSx0jOfuXNGCM=;
-	b=iu7RkeATWLr2sR9v/y2VwlEbXaQMn/fFONIZ+XXO7+nZMoYmLa1cg+uafvOeDIp9BtOh7t
-	liQEQ/LBfnslzcH/j7TrgOj7su1NnDhSAlzOu+1vcpLbn8tkJ8bn3UMGg+k5ZD1F7XJQ5P
-	hFzueA5/d3t+rH8zkG1AOEiYsPaKuV0=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-465-dXLIZTT1OO6UXCWsA2s5IA-1; Mon, 7 Dec 2026 13:59:09 +0000
-X-MC-Unique: dXLIZTT1OO6UXCWsA2s5IA-1
-X-Mimecast-MFC-AGG-ID: dXLIZTT1OO6UXCWsA2s5IA_1796651948
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-48df02b91f9so2918731f8f.1
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 05:59:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796651948; x=1797256748; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rXfpR7ISsKELxFJmpBBRrzfGQjsTAmJSx0jOfuXNGCM=;
-        b=Gvy6SR+B2YDd1fHfCB6OJl/D4zKMIq8hERoHldw9wWdUw4nLM1jOi1V+WvSQN4aOe9
-         hRma1iYlLGasdA16rsnv/Upx+vFZA7vkaDBCWec7v0+t3FMNwl8tnvkPh2cgyNmZiMnU
-         GPUlANIr8LWXyjG9un9Vn2MRlemIpEVfE1aBBsjMImpyZA3pA+N4bP1d/AENec3bRhCg
-         5aeQkfDbf0mGK7KElpqt6LQhnDrsljVRem8ciC2cKDEKdW2LgImSbxdyqW6zFHblSH/N
-         2oI8q7qQAiuNTw/qwBKyDCQF85mqyPX4KUN1WFDjroB/byjlHXSgu5qwAqw6ZPc/G4we
-         ZedQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796651948; x=1797256748;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rXfpR7ISsKELxFJmpBBRrzfGQjsTAmJSx0jOfuXNGCM=;
-        b=RseAevtQZ6jmJDNRNddDqfp/n5DTL/ZMb6l0hnGSo6aw2X+8r81kCIiG1a1DBO+UBc
-         eEH3In1aTrXurokpiZPFaDJ1fSpRRi+lZOX09g6L17c0B/GGd3iOmG78I6vKt1Lk/Htu
-         lQX/2ldGr65tyNt6Ot5XE6Kc4z001VVevtSGRa+NqF/2W9lH7t10yHzgLc2JU6XgE9qf
-         JZ2IBbGL3bvivvXDC1pVGec2Tiz7tAOis/Po2zNKK0Z53poKtwbeluTNDM1lDHDsJsKj
-         UKVyYT1yONP3HekIZrJElQUdyY8iRGW4KIGtPsTYj7gHWpCG0sir6jeq/4dYg8hxZWuW
-         2Wgw==
-X-Forwarded-Encrypted: i=1; AL+hErFlwwH+PMk10cvXzdt6X7uFNViKPkbJbPEg9Ps8VfaR2tcw//guoXyqh7q7+IaYVRaGCYw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNXBEDIikKkLqrkzOXLToBTPActweQ42IlPaJfD9n68DncD1dP
-	5hTjRTdtDlb5DkZlCMjs1P+SvXftpzUqZZli0QJKqhGS1IBhHqzAeX51eNIC5A3Eq+1e6vbK9Sy
-	o43qzc2zi5XvrXl5F3tT5VxToBfk5cMZ9lfmzSbbnSMdgqdTUUC2W+Q==
-X-Gm-Gg: AZFdTZcwDAdPdsBJQ0csc/EVSHILRIHMkob2lWPPcNSn0j8/Wy3PX4Hf29ptI8hKGsd
-	gq4DpPHFTPWWhBlQObChk+OihMocnYisJIGgEwFWjHd4gmeXHet/Rc6CU5nbwJsqk4uK7otjlcp
-	YuOI5RrNqdla9B74UpfUjAvaqtci2bVI/VgGG6NOB+J31lrrSTtLoLhWXCJDcWpRn9Krvp29tpn
-	AAsbEmIZMRjlkRiJ11Oy+d7ajQL/sWyF0kBP3MiAHk2/zuaqeIUGCfjYopiU8DNFjNaCLqcr5QM
-	fASqZ8RiZPjIyuLqSCVmyttbnoPTe5Zdyl2XwyVlyv1tLug8B4WSUUVkSvYXpGhYpK6QRR0d05h
-	eEjEAcHC63mPE000OIkZtsJbNmeLPBXuch6EGnRt4
-X-Received: by 2002:a05:6000:18a6:b0:492:b1c5:6db6 with SMTP id ffacd0b85a97d-4d1e8dbce01mr26783511f8f.6.1796651947672;
-        Mon, 07 Dec 2026 05:59:07 -0800 (PST)
-X-Received: by 2002:a05:6000:18a6:b0:492:b1c5:6db6 with SMTP id ffacd0b85a97d-4d1e8dbce01mr26783410f8f.6.1796651946993;
-        Mon, 07 Dec 2026 05:59:06 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2f5494205sm17025430f8f.6.2026.12.07.05.59.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:59:06 -0800 (PST)
-Date: Mon, 7 Dec 2026 08:59:02 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Yunjian Wang <wangyunjian@huawei.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, netdev@vger.kernel.org,
-	bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/2] vhost_net: do not spin on TX errors that a retry
- cannot fix
-Message-ID: <20261207085801-mutt-send-email-mst@kernel.org>
-References: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IuNQWQEp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7D91F00936;
+	Mon,  7 Dec 2026 13:59:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651990;
+	bh=QGYnnk/mULz7ou8uaKoBGYaFlAg7dNtt0A3/rH/gxww=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IuNQWQEp/7YknRT6WZ8aelJV9oxyQ5ZMPuDOYlo4WYxQPOhxDbpBn6Nf1G+u/Zytg
+	 o9/g6zDEje4HHWLCrLmwKT0bsieS69CRl1JZm9wdE6Lp+zs4ZrZnjcXMuWm+EixyOx
+	 ikBZrQVPRUvR38w7lwf/ShBH0CVxK7TdiEZuXrVZVwUa1rqPvwJp62cQRXFDyY9Aox
+	 srplNtsasii0hqMBPMilHICfEZPvqrbxvtFeCTAjCg46e2+u200KjX+igE0rJRkehs
+	 2NghdYNCdETjve/1dCd2HH7FC6zB1Ag1A4YMRvH4zevwSQ3Ej6/Y8EfUYIiqIYtbHe
+	 agy1gP2vs6FBw==
+Message-ID: <sashiko-outbox-254191@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] KVM: s390: arm64: Make __ctxt_sys_reg not evaluate to
+ NULL
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andreas Grapentin" <gra@linux.ibm.com>
+Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261207-ctxt_fix-v1-1-4d72aad0c127@linux.ibm.com>
+References: <20261207-ctxt_fix-v1-1-4d72aad0c127@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 13:59:49 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -127,47 +61,66 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com>
 
-On Sun, Dec 06, 2026 at 05:26:34AM -0800, Haishuang Yan wrote:
-> When sendmsg() or vhost_net_build_xdp() fails with an error that a retry
-> cannot fix, vhost_net puts the descriptor back and the worker retries the
-> same packet at once. The TX queue stops and the worker uses a full CPU.
-> 
-> Patch 1 drops the packet on -ENOMEM/-ENOBUFS from sendmsg() (e.g. an 8MB
-> frame on tun). Patch 2 drops packets with a bad virtio-net header in the
-> XDP batch path.
-> 
-> Trade-off of patch 1: a transient allocation failure now drops the packet
-> instead of retrying. With 10% of order >= 3 allocations failing in the
-> vhost worker, a guest TCP stream went from 104 to 42 Gbit/s; at 1% there
-> was no throughput loss, only some retransmits. I can add a bounded retry
-> instead if preferred.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: s390: arm64: __ctxt_sys_reg() aliases spsr_abt and masks
+  -EINVAL
+--
 
-So we are trading a ton of performance for ... what exactly?
+commit 39fde125579531771eedb15eea88f63e03ba4486
+Author: Andreas Grapentin <gra@linux.ibm.com>
 
-You send a ton of bad packets, break your networking. Why is this an issue?
+KVM: s390: arm64: Make __ctxt_sys_reg not evaluate to NULL
 
+This commit changes the s390 __ctxt_sys_reg() stub in
+arch/s390/include/asm/kvm_host_arm64.h from NULL to (&(ctx)->spsr_abt).
 
-> Tested on x86_64 with a program that drives /dev/vhost-net and queues a
-> bad packet followed by a good one: before, the queue is stuck; after,
-> both packets complete.
-> 
-> The issues were found with the help of an AI coding assistant.
-> 
-> Haishuang Yan (2):
->   vhost_net: drop TX packets that tun cannot allocate
->   vhost_net: drop TX packets with a bad header in the XDP batch path
-> 
->  drivers/vhost/net.c | 17 +++++++++++------
->  1 file changed, 11 insertions(+), 6 deletions(-)
-> 
-> 
-> base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
-> -- 
-> 2.43.0
-> 
-> 
+> diff --git a/arch/s390/include/asm/kvm_host_arm64.h b/arch/s390/include/a=
+sm/kvm_host_arm64.h
+> index 3e69724f17c90..38d5080974193 100644
+> --- a/arch/s390/include/asm/kvm_host_arm64.h
+> +++ b/arch/s390/include/asm/kvm_host_arm64.h
+> @@ -28,7 +28,7 @@ enum vcpu_sysreg;
+>  #define KVM_IRQCHIP_NUM_PINS 1
+>  #define irqchip_in_kernel(_k) false
+> =20
+> -#define __ctxt_sys_reg(ctx, reg) NULL
+> +#define __ctxt_sys_reg(ctx, reg) (&(ctx)->spsr_abt)
+>  struct kvm_cpu_context {
+>  	/*
+>  	 * These are just for 32 bit, which we don't have, making them RES0.
+
+[Severity: Medium]
+Does pointing __ctxt_sys_reg() at spsr_abt alias elr_el1,
+spsr[KVM_SPSR_EL1], and spsr[KVM_SPSR_ABT] to the same userspace-visible
+field?
+
+spsr_abt is exposed to userspace via core_reg_addr() (extracted from
+arch/arm64/kvm/guest.c into arch/s390/kvm/arm64/generated/guest.inc) and
+reset in kvm_reset_vcpu_core():
+
+arch/arm64/kvm/guest.c:core_reg_addr() {
+    ...
+	case KVM_REG_ARM_CORE_REG(elr_el1):
+		return __ctxt_sys_reg(&vcpu->arch.ctxt, ELR_EL1);
+
+	case KVM_REG_ARM_CORE_REG(spsr[KVM_SPSR_EL1]):
+		return __ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
+
+	case KVM_REG_ARM_CORE_REG(spsr[KVM_SPSR_ABT]):
+		return &vcpu->arch.ctxt.spsr_abt;
+    ...
+}
+
+Previously, get_core_reg() and set_core_reg() checked for a NULL return
+from core_reg_addr() and rejected the unbacked elr_el1 and
+spsr[KVM_SPSR_EL1] registers with -EINVAL.
+
+With this change, KVM_GET_ONE_REG and KVM_SET_ONE_REG return 0 for those
+registers instead, and writing any of elr_el1, spsr[KVM_SPSR_EL1], or
+spsr[KVM_SPSR_ABT] silently overwrites the other two.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-ctxt_fix-v=
+1-1-4d72aad0c127@linux.ibm.com?part=3D1
