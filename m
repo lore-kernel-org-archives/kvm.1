@@ -1,96 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663218;
-	b=KJt54+vnpi3d2eK/QDt1GXBDcLXHoA2tWd9s+837tV/LmRHkuvkOqu4fQq3rB9FeRPdx
-	 1XxCIu8CtwLF87VaBZKpAdhg6Ovsfquo43p3ZCl4HjolX+/kgqqx0fevMX/njo1doUtWT
-	 CxJ2PmF6WKEHr0GXVMNEacERB5WaYkjjxI8NQ9zvLDueWAr3XUJ+77oeMfnuJHM4zygNE
-	 4KKpiBNHCPZRHfuAu0wxv5v5HlXXlKsip/KpMjEsAena35mnZE1EA2wKkAlRAd4aqmx/I
-	 A79ouFcGI9ylkZjYNz/N4G9oOFGhmdGJvqI+0B8HusRUjMffBNEzGQiJahxT8l8+j6Q==
+	t=1796663394;
+	b=pgcmLBiJOMhKU8Cq9ycUXqrsDGPlxba2aPGwrX67/LiVYfUW7sln/gNMqUiYll6om2kc
+	 ByjSiELiixZGOnFW3e6z8+HUPsfKy6Hx70TaVhdose5ql0c9DGgimWG5KJqrDdfCMPiBH
+	 1beVVA5eyHezs/xCvQrxDYfDkvGVVIRO1xOWOv3/T8qHGJZbnnjCnLJyBfAZJ8ALY6WeT
+	 nohd661r4eW1BUoe4WR/iqpfDP5ZMyTF8dkA72icOEYvO6iFTw/ZSK56pbsYkCI56iljD
+	 b9zCRSwHFWYfAY87z8ycIA9D8FQD3rAip4ci+acmE580Kxfz1mAlvapIs3arxUSDwnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663218;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=y2aKPemrH47IwxSFRpjbfH9Dn6HJ9zgnvwspSkG8s3w=;
-	b=Kiil5/3d1YN+l3Mw1a+vOT2CqCo6M0YumG+Oahspd+kpbiujPsp1Wvm0ZUCUWHSxypje
-	 JFHjIhm+kaZjR190EEJRYGDyGHMqcCrG2+6UbG7b9wKVoA3LnEvq0t5s2nZlri+jeYfmw
-	 xIDQaUDWrQGcjI2KPf45xcg7X/euoTj+d6ZQDKc7aptXfF4WB+ulviM57ps4p67Aiye5b
-	 uU80WhcELFKDBCCJjHpFYaPGIcrvIm6AegZUSbsn8AyqK6+Jn1rqj2UqH56H78k+Pq5oa
-	 uYLOARRyUTBQnRAxfDgq59V+KDFQCny5ltMlsQMrS6xWHT3whhEcwdChSY/IRO85AEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663394;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=g/Q6DGja4Gw71g8dAzXGfdNnQQbefqq0+mDQycRjF0w=;
+	b=wQcL2DVtSPWlwduOAUw2ZPVxExtMpRA3eWkekTVrHgabj7ArvZvckfphNJToHe2+CUWN
+	 7Elv0Jdy8wWPXBZhDTaLiNrdfJvKYShnDxqTt9Pbd7ONxXo28twuU3/fzdehjPHVMhWHW
+	 dZErx0V4JKMKu11T3YmY1SeBIRv0SlzFLj1geGQ7Bgau7z+++MDe5PpA0iuWJoS4r7kyP
+	 fk+KQ9GESwsxpf8U+L9wndlsvVc/4CbXmiA6SMbbxGhn5+31xQhriq7iBu/iiAgKCWHDd
+	 IoxpIo8n58j6Esy/O5RbLPLnSsm7Ggq4LOcPRH97ptbpQSR2cmgbYzrMuwbMCWFYQ+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uckm52Rb;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=oY62tWbW;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8D5606A31F
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 17:06:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B8D5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EB1606A31D;
+	Mon,  7 Dec 2026 17:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EB1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uckm52Rb
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so1692666a12.0
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 09:06:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796663217; x=1797268017; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=y2aKPemrH47IwxSFRpjbfH9Dn6HJ9zgnvwspSkG8s3w=;
-        b=Uckm52RbdIT8U0EclnhGnqW6dB1m+xEUQH4NX2NiWrhk/+TT3VMtIIfJwAq/u5heZH
-         ras2mIPCmIhXO0/AVV1ysNbYSw59S86IEp4+F8/K3G7gBFn80Z7hhHwgXLU/v4o/A10J
-         p5aAa6WcpzBjVOhOYonM1kIK8A6qonqkSRPLbPDuul+bwIQOCuKbYYxglolYJlnc66Gy
-         DbtSj9ZpxyKdKncGgXA6tlIeW4A4nKXhnL4NVQ/JreRCdOi7J+gZq2pffcZ4TWLculsW
-         5t1KpKwpokrj+2i+pJnZZxkpJnhB7Wmj55EMti4365RpFZNOXvyavnkva1Qpy2kXlh51
-         oYCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663217; x=1797268017;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y2aKPemrH47IwxSFRpjbfH9Dn6HJ9zgnvwspSkG8s3w=;
-        b=vYfpa9e06aCck16clCX3W52qhOlaymFnGU9YbulYlswckUyinDeH6aQdPofNwPgBFx
-         bRnmWe0ICi0RsDPoPhJbv2FznxHcZpFub65y6XKFkEIUzKgeHd6bxmaFRP9yu1LeuDeZ
-         Hwsqk0lKJbc5iPOol9037W6/8o/sRcz+0Nmjyd7aR++ZiRhfdrwRh7bpqylqgxEnLNI/
-         2MnSPJ+0k19D1eUaWfQpChZ+uaw7md0oYbQd3IzcMHWNa9mL5W9CptKn0H71s3UIp2Ke
-         Oxr2jeaPnRyTc1VEoBBOkPLClwSOhB2M4zF/1cQG4uiiAerJJ0ZSWPchV0vNEmuXPaC5
-         ShhQ==
-X-Forwarded-Encrypted: i=1; AL+hErEGFx9sQeV8Su2KbMMqt6bt9H3JZsw/0Ame+Wr6DHQ0HPWFHOmM6bN/cN72bx5XRnfx8As=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9DNNx3FxeemgEzwUMcvWXWfQtUw+P156DB5FmQFyH7ShLjLvxG
-	z0bXLZCjBTQf/5K437dGxfeGJl6CenbKwOPLeZB/gYta+RwIF5ra8OK/
-X-Gm-Gg: AZFdTZed3Jz2/h9Jg5fdAPZHfYqP7sMjxaF34dj6bX1ddAda+FWzr3KW19Qw3r9vOAG
-	B4GPcs+jGvwQI2vitKEHr19hVzUybjm+ydH8TP8Ks2QxpXEHyRyVPMGMC54GrTNEJxx7D3JxZeO
-	bJEZieZysIF94+8itIj1hU53x9JdyzlhvgRWqEA9xgt7U53PctJTagelhIwsca4QdZmiyVSxXzk
-	he8ja0b+8z0kdwNFD6MMDsuU5jaK+ehIYvqTp7jiJD8SOkkq9Dat4p9RJa+iXio4LsPP9AO6Y1i
-	mkZWSisOl09gqvTYyaXCWHuogpYxmrZCiZmHb40kU8d/qSh5sDvbC3JnpL+YJYlA+H3UmUSai5K
-	21PR2A+agEDiPTXnW60MPrtQe7kGWVzy2NH6JfQqpBXekDv0FlNNbqROriybnBPkx60zhYB+VAN
-	hP6tEIs4n7xsIQJHkouG5geM3crcpOh+45Th94Y+ZMf8hEFASvPKGBtHjw14w/s42odFTkntuWS
-	540ttOI+C2PyBF/Y327v+5P4OvJpOjPh+Aem71ZK0yFvXLGsoTrKaMlr6CYSasdo4+nOAdeCvia
-	HRxBo5gaJwdjnum7x8YxrSkbUB4s2iIoX2KIwj+1gKSc
-X-Received: by 2002:a05:6a21:4801:b0:3eb:a628:10ae with SMTP id adf61e73a8af0-4156174183amr10578601637.28.1796663217238;
-        Mon, 07 Dec 2026 09:06:57 -0800 (PST)
-Received: from localhost ([2a03:2880:ff:8::])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce15ab37929sm1046856a12.25.2026.12.07.09.06.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:06:56 -0800 (PST)
-Date: Mon, 7 Dec 2026 09:06:55 -0800
-From: Bobby Eshleman <bobbyeshleman@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Stellman <bugs@stellman-greene.com>,
-	virtualization@lists.linux.dev, kvm@vger.kernel.org,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH net v3] vsock: wait for EOM before reporting SEQPACKET
- readable
-Message-ID: <axbnr+VfpaY1iolK@devvm29614.prn0.facebook.com>
-References: <20261205191532.24016-1-bugs@stellman-greene.com>
- <sashiko-outbox-252763@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=oY62tWbW
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GUh4f2799063;
+	Mon, 7 Dec 2026 17:09:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=g/Q6DGja4Gw71g8dAzXGfdNnQQbefqq0+mDQycRjF
+	0w=; b=oY62tWbWUD5ccMbIXE7/vaEJ6kEXXklUDXDztO5wEG4EcyaZfduCnkk3C
+	bn8D/3igZrjcyRdhP+QhVHucXoOvNT0SceorsNtEtxmEO23RyY2bVADEcmulspDV
+	f3O5o6y7Ghzoh2NvPDi2McdepkdM8LmwGYXFRMugXuWXV0Owuo0z8B2zXBA8G71F
+	o3BnFrxCvJuafay8JG6ZiVjiCf6WQcrEVF+9aVscFerPXfjLqn9GgoeLnMpCxECC
+	Wuf3mSK7XNiz7lTGl90DnF8lgmJKVSojKw5FZYvSijyFBUax8nmMG2VxYFm2euyb
+	bi5qTwGDioMWyZO3MpAG0RkUlFK3g==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca4322ew-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 17:09:51 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GYKBZ2805572;
+	Mon, 7 Dec 2026 17:09:50 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxnvtg-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 17:09:50 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7H9ncs14811826
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 17:09:49 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 41B9D58061;
+	Mon,  7 Dec 2026 17:09:49 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 78BE958059;
+	Mon,  7 Dec 2026 17:09:47 +0000 (GMT)
+Received: from p-imbrenda.ehn-de.ibm.com (unknown [9.68.31.243])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 17:09:47 +0000 (GMT)
+From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+To: kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, borntraeger@de.ibm.com, frankja@linux.ibm.com,
+        david@kernel.org, nrb@linux.ibm.com, gra@linux.ibm.com,
+        seiden@linux.ibm.com
+Subject: [PATCH v3 0/5] KVM: s390: Even more fixes for 7.4
+Date: Mon,  7 Dec 2026 18:09:41 +0100
+Message-ID: <20261207170946.56593-1-imbrenda@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -100,67 +90,72 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-252763@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfX4cVo8uNb37yD
+ 57nsauYPh78iRnolrfEd5MV/CjSgd46W7Q3y3483TtLpByWFtianKjOFnReL1GadDoKSsAP2HiC
+ 6wFemchyVE826j9PHAnFXNy0n7yOG7lNTaL6n07t+nq/OOH+m8lSMPYWPhMGYgk/rBezdNupjWk
+ xzwoivQUxEfv9sRFaIbhgHLFvVFn0uM2WqzBf9CYZdJXH0O35mrv4VZseVzIAI1iwQRDvXggRWV
+ PlNU6GjEEN6LHHVGNIw5N7LnZWEURcXuQv42eoiHHqH2XObnLqBzq03VwZ5ik7MRIKYkMQzvo4X
+ e5f85Clnxpr63H04d9M6wa0rkZAWQc3bc9INlIdWhXWWMlAdN4A9QDZDUp93aA6PJmnZQPJAd9G
+ vPDX26khC/w3zXK6F2e3gdumG2qiC2XSvKoZjUJ0MQzxxFG5g/9r3Fi1y9COvUoP6VHinSHZa0O
+ ZUXFy9O78/DuwahedFA==
+X-Proofpoint-GUID: FgyNhCJaHu7qXagDJOQSrxWAIw4-gvnJ
+X-Proofpoint-ORIG-GUID: FgyNhCJaHu7qXagDJOQSrxWAIw4-gvnJ
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b16e85f cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=qfrWjopoPeESiLT6X8EA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA1NyBTYWx0ZWRfX83EUNTJ8IIHP
+ s1EUnY/KZnOHh0UpgVXsz8n+H+5eTPpr42AfFjUmeUTZg3OXwOt7/ETI0frZNhv87/yJvvVQHEb
+ ZV/UfTxJTnZ+OMIiiUs3lGOuuc+OVQA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070057
 
-On Sun, Dec 06, 2026 at 07:15:44PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] vsock: vsock_data_ready() misses wakeups for 0-byte SEQPACKET
->   EOM messages
-> --
-> 
-> commit 106a183aabbee899c69c3b97218d21d217c3c87e
-> Author: Andrew Stellman <astellman@stellman-greene.com>
-> 
-> vsock: wait for EOM before reporting SEQPACKET readable
-> 
-> This commit changes virtio_transport_notify_poll_in() to check for a
-> complete message via virtio_transport_seqpacket_has_data() for
-> SOCK_SEQPACKET, and restricts the SO_RCVLOWAT check in vsock_data_ready()
-> to SOCK_STREAM sockets.
-> 
-> > diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-> > index 1d7d53542724f..8f3daee52d45a 100644
-> > --- a/net/vmw_vsock/af_vsock.c
-> > +++ b/net/vmw_vsock/af_vsock.c
-> > @@ -1118,8 +1118,12 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
-> >  void vsock_data_ready(struct sock *sk)
-> >  {
-> >  	struct vsock_sock *vsk = vsock_sk(sk);
-> > +	int target = 1;
-> >  
-> > -	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
-> > +	if (sk->sk_type == SOCK_STREAM)
-> > +		target = sk->sk_rcvlowat;
-> > +
-> > +	if (vsock_stream_has_data(vsk) >= target ||
-> >  	    sock_flag(sk, SOCK_DONE))
-> >  		sk->sk_data_ready(sk);
-> >  }
-> 
-> [Severity: Medium]
-> Can vsock_data_ready() miss wakeups for a zero-length SOCK_SEQPACKET
-> message?
-> 
-> A peer such as a guest over vhost-vsock can send a zero-length
-> VIRTIO_VSOCK_OP_RW packet with VIRTIO_VSOCK_SEQ_EOM on an empty receive
-> queue.  virtio_transport_recv_enqueue() queues the skb and increments
-> vvs->msg_count while leaving vvs->rx_bytes at 0.
-> 
-> virtio_transport_notify_poll_in() now reports readable because
-> vvs->msg_count is non-zero, while vsock_stream_has_data() returns 0.
-> vsock_data_ready() then skips sk->sk_data_ready(sk), leaving blocked
-> poll/epoll waiters asleep until another packet or disconnect arrives.
-> 
-> Also checking vsock_connectible_has_data(vsk) > 0 for SOCK_SEQPACKET in
-> vsock_data_ready() would wake waiters on zero-length EOM messages while
-> keeping per-fragment callbacks for packets that carry data.
+Builds on top of my previous series "KVM: s390: More fixes"
 
-Unfortunately, I think Sashiko is right here. I think a Linux guest
-won't send a zero-length message, but technically the spec does allow it
-AFAICT. Since it is a small change, I think its worth doing now.
+When the guest is using CMMA, only allocate the pte tables, do not
+fault-in the memory at the first fault in the segment (1M block).
+This fix was postponed from the previous series because it was not
+ready.
 
-Best,
-Bobby
+Fix a few other small but important issues, including some races and
+stray bits in page tables that were not ignored as they should have.
+
+
+I am afraid this might not even be the last series of fixes for 7.4.
+
+v2->v3:
+* Fix handling of storage keys in patch 1
+
+v1->v2:
+* Perform top-up of the mmu cache before attempting to allocate the
+  page table for a cmm first fault
+* Explicitly compare the table type with TABLE_TYPE_REGION3
+* Minor improvements in patch descriptions.
+
+
+Claudio Imbrenda (5):
+  KVM: s390: Only allocate page table when cmma is enabled
+  KVM: s390: Fix race in handle_essa()
+  KVM: s390: Fix race in _do_shadow_crste()
+  KVM: s390: Fix _crste_fc1()
+  KVM: s390: Fix dat_split_crste()
+
+ arch/s390/kvm/gmap/dat.c     |  1 +
+ arch/s390/kvm/gmap/dat.h     |  5 ++++-
+ arch/s390/kvm/gmap/faultin.c | 27 +++++++++++++++++++++++++--
+ arch/s390/kvm/s390/gaccess.c |  2 ++
+ arch/s390/kvm/s390/priv.c    | 34 ++++++++++++++++++----------------
+ arch/s390/kvm/s390/s390.c    |  1 +
+ 6 files changed, 51 insertions(+), 19 deletions(-)
+
+-- 
+2.56.1
+
