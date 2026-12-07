@@ -1,49 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647119;
-	b=4XVA991pPISdjCv6LhoU0ih/HoYFcRyCnid5P5deq+L9lc6DH8OmWZwx9sgumhE48H0X
-	 HUHrDYQ/nBteSxPHcEng4JBzKpYLRAOnh2TN0vn0NOZDN4eoO+VT38Pr5CU73ucf1jDWI
-	 yFP/NdNOgOamf9a44Uz3ML8Xmg+D4abENHt6V6ILNgf/QBzTl6AX5OPjdDw/cH8ChOu/r
-	 Pab/mDMsksb8ha2srcbdJpxVFLiIm0aIJsDY+9kYN3R6wcdlTRW5DOBFRZshSaKEbYjtw
-	 lZfCe/CIfmUYDSXnTvSQBiKbdY6ZGceXRWd4nIa2PsT837GEyBVYbDFwtWRFJnWz7lg==
+	t=1796647352;
+	b=KxvCeaeD8crvD/cODzNzfgaRkbBUCXz0ciK+2Rwf7Fpy3/9Rp3LbQ+OGk0oo4lQN8jCX
+	 jJAiSNuN6mY879TyAsnWcegu/rHQpoNaNUlT7hLo/BFNKsyABkYjgLdVS+ABisUC8HN35
+	 97yrZxf3m8A2yh3NydHjaKeoHroZxUkvW4Wdcd9RYP6kN+SJwOLrFqddArDfuETHwcFqx
+	 Qv/NZFlZrXE4kC2cfpQOLtO6gjKutpTVPs8imDkTS/+OofFSM0uoQHFZUwe3NEKIzO6xJ
+	 3ZotiD81PMSdOCZTIU0oLbdfg+nG4boIvL9kKE/HtSg7oo3eEoajEXPEPgVk3A6UffQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647119;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=NNY/PqlbB3IpaM2p5RXSTEmg5D5rRcfvGEpgiAXQHIU=;
-	b=FzBQ0yYyyuF62OopMYWKo6azzMwnXgmLcxDEMMKh17+Umc4lLEk5d5dJjvz0tyIvoIis
-	 XkVkr/jb+3qNrHBGGRqEjozSg5V5pGua04ArMzdgkvrfBlr1GdmEOnaaxIG6qK2O9v0mq
-	 wR5GTxrlLbJjMUr3lLB7M8ufH/XX8hpozB7iN1oWyxnGio51bsVzsYInrcwtC92w3834C
-	 +Kil5njgAEPSFXZVHPNH2HPAfwrbHCCXOXozzaDKvB2FJqHUpYRKgm9SrrU0m0JpTTCHj
-	 f0Ix4FNSfYOrd+ruwn7I+C6eMgNdEsMc5XlcbvZ/b6umP2/x5Ls8bxzqP2+ygEQynTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647352;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-SA-Exim-Connect-IP:
+	 X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=4BDS3eH438yvFZcdhSsWpFCcCiqE6fuzZGx4mNiVRHU=;
+	b=fvcgfTzlEk70HJMIMFalukKbyaKEPbTZzCCWxoQU8zu/B6Sl+BaOkrTUNK9qLeGdS+iK
+	 1JMACLUeTElHcUDbmcHIvjGt39hE41TmxKLbMECwyrkEq4iT2+RetVkz35mcnl1c26K3c
+	 BE131L/vWqlnDpvIm/f+uKvsDhC6aJWZnPfN0tkFVOObDftGpTugi2TLXXRUhdfoTGi+X
+	 Gq2tLhBnGLqpsaY0RCu//DNXyW9BuII64OGaEiA1mv4IkJYMlz/vD7U+64SgvWSXfkxLL
+	 sUgK/LZQoio43ELhqxaGBmId4ACsieBpwbckPsTfjutkrRCHIxO/dCQTilCiuYI1H8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=LUJ+vKXc;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1CF5B606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 12:38:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CF5B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fu4uO8K5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D74A606A31F;
+	Mon,  7 Dec 2026 12:42:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=LUJ+vKXc
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BD7AF1476;
-	Mon,  7 Dec 2026 04:38:25 -0800 (PST)
-Received: from [10.57.32.129] (unknown [10.57.32.129])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 253A73F7B4;
-	Mon,  7 Dec 2026 04:38:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796647108; bh=fpPaOITc9SYMFS1067p7ArtC+mNshxxyzLGkjB3inr4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=LUJ+vKXcH3vYkVKD5tRv9MceKCnlzAZVgP8vZ+zNwC/Jqi7Y7RXzb5nrVRfvV32eu
-	 idblJpt9nMMra6J92efP3lUQCNOsHmlecEJE0xD7doBjxt4+e1I1XTDz1SzPdRXDUn
-	 e7YvxdBaFycWcYIMACIhOXmDva1s+m0iGgC3i3O4=
-Message-ID: <d72ed6bd-d638-465a-a4b5-8fbaefe5e69b@arm.com>
-Date: Mon, 7 Dec 2026 12:38:24 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fu4uO8K5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3A281F00936;
+	Mon,  7 Dec 2026 12:42:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796647351;
+	bh=4BDS3eH438yvFZcdhSsWpFCcCiqE6fuzZGx4mNiVRHU=;
+	h=From:To:Cc:Subject:Date;
+	b=fu4uO8K53hUJWPo1+2toui2wOu35+gQagJe1L1XdlDI0+EAsH28bDzjzJovUOBKhM
+	 HG7gpFL1csYlw2VIoxKwOJAwZAXdRkWRKTrMsd5WnvfkyNMgBCaZHU+QYs/EbD0aKE
+	 uH0nMrxlH+ee/eqMbYf1iPLevsqRDBIB3SO4LxmdWs5EYJZQeIEQgGGTsYeVxo4Uvt
+	 9TtBCbN2Etf02/0xnT+w2WBKnUrPI7RnFeTgkwu1FgbgGlVpDCXm1RiqopE/RXuZdN
+	 WmcTA3b/uMvhdu/OjEaFks0FwI5xfCOa14i4FXVfdH1fygbjPsW3osNnmVKnseVbpI
+	 zN5NkokxpVggQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xaY33-000000088n6-3h3h;
+	Mon, 07 Dec 2026 12:42:30 +0000
+From: Marc Zyngier <maz@kernel.org>
+To: kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org
+Cc: Steffen Eiden <seiden@linux.ibm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Dan Carpenter <dan@pereq.eu>,
+	stable@vger.kernel.org
+Subject: [PATCH] KVM: arm64: Fix fault reporting when the walk configuration is invalid
+Date: Mon,  7 Dec 2026 12:42:27 +0000
+Message-ID: <20261207124227.1569755-1-maz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,212 +71,42 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 05/11] KVM: arm64: CCA: Add Realm RTT mapping and
- invalidation helpers
-To: Suzuki K Poulose <suzuki.poulose@arm.com>,
- sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-6-steven.price@arm.com>
- <sashiko-outbox-249790@kernel.org>
- <7a6b288f-e9e8-43da-ae35-5b7f9cd7e282@arm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <7a6b288f-e9e8-43da-ae35-5b7f9cd7e282@arm.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev, dan@pereq.eu, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On 05/12/2026 11:51, Suzuki K Poulose wrote:
-> On 04/12/2026 12:28, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 4 potential
->> issues to consider:
->> - [Medium] KVM: arm64: early return on undelegate error abandons private
->>    unmap range
->> - [Medium] KVM: arm64: KVM_BUG_ON() warns on -ENOMEM in
->>    realm_unmap_private_range()
->> - [Medium] KVM: arm64: unhandled RMI_BLOCKED in Realm RTT unmap and
->>    create helpers
->> - [Low] KVM: arm64: try_topup never resets on address advance in private
->>    unmap
->> -- 
->>
->> commit 6a6c7236f977c112e6be13a65e7a962486113d13
->> Author: Steven Price <steven.price@arm.com>
->>
->> KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
->>
->> This commit adds the RMI Realm Translation Table (RTT) creation and
->> unmapping helpers for CCA Realm stage-2 memory operations, and moves
->> rmi_addr_block_size_to_bytes() into include/linux/arm-rmi-cmds.h.
->>
->>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->>> index 6a8bff1d8d467..ee16f5364b9aa 100644
->>> --- a/arch/arm64/kvm/rmi.c
->>> +++ b/arch/arm64/kvm/rmi.c
->>> @@ -16,6 +16,337 @@ u32 kvm_rmm_ipa_limit(void)
->>
->> [ ... ]
->>
->>> +static void realm_unmap_shared_range(struct kvm *kvm,
->>> +                     unsigned long start,
->>> +                     unsigned long end,
->>> +                     bool may_block,
->>> +                     struct kvm_mmu_memory_cache *mc)
->>> +{
->>
->> [ ... ]
->>
->>> +        ret = rmi_rtt_unprot_unmap(rd, addr, end, RMI_ADDR_TYPE_NONE,
->>> +                       0, &next_addr, NULL, NULL);
->>> +        if (WARN_ON(ret < 0))
->>> +            return;
->>> +
->>> +        switch (RMI_RESULT_STATUS(ret)) {
->>
->> [ ... ]
->>
->>> +        default:
->>> +            WARN_ON(1);
->>> +            return;
->>> +        }
->>
->> [Severity: Medium]
->> Can an RMI_BLOCKED return from rmi_rtt_unprot_unmap() abort shared
->> unmapping mid-range?
->>
->> rmi_smccc_invoke() only retries RMI_BLOCKED twice before returning it
->> for the caller to handle.  Hitting default here returns early from a
->> void invalidation callback, so callers such as MMU notifiers or
->> kvm_gmem_punch_hole() can reclaim or free host pages while the Realm
->> still has live unprotected stage-2 mappings to them (use-after-free).
->>
->> realm_unmap_private_range() has the same early return on RMI_BLOCKED,
->> leaving still-mapped, still-delegated granules to be freed back to the
->> host allocator.  realm_create_rtt_levels() also warns and turns
->> RMI_BLOCKED into -ENXIO instead of retrying or returning -EAGAIN,
->> which triggers KVM_BUG_ON() in realm_unmap_private_range().
-> 
-> We serialize the unmap requests using the write_lock, we so don't end
-> up in RMI_BLOCKED with another thread draining the TLBs.
-> 
->>
->> [ ... ]
->>
->>> +static void realm_unmap_private_range(struct kvm *kvm,
->>> +                      unsigned long start,
->>> +                      unsigned long end,
->>> +                      bool may_block,
->>> +                      struct kvm_mmu_memory_cache *mc)
->>> +{
->>> +    struct realm *realm = &kvm->arch.realm;
->>> +    unsigned long rd = realm->rd_phys;
->>> +    unsigned long next_addr, addr;
->>> +    bool try_topup = may_block;
->>> +    long ret;
->>> +
->>> +    for (addr = start; addr < end; addr = next_addr) {
->>> +        unsigned long out_range;
->>> +        unsigned long flags = RMI_ADDR_TYPE_SINGLE;
->>> +        /* TODO: Optimise using RMI_ADDR_TYPE_LIST */
->>> +
->>> +        ret = rmi_rtt_data_unmap(rd, addr, end, flags, 0,
->>> +                     &next_addr, &out_range, NULL);
->>> +        if (WARN_ON(ret < 0))
->>> +            return;
->>> +
->>> +        switch (RMI_RESULT_STATUS(ret)) {
->>> +        case RMI_SUCCESS:
->>> +            ret = undelegate_range_desc(out_range);
->>> +            if (WARN_ON(ret))
->>> +                return;
->>> +            break;
->>
->> [Severity: Medium]
->> Does returning here on an undelegate_range_desc() failure abandon
->> unmapping and undelegating [next_addr, end)?
->>
->> Because kvm_realm_unmap_range_filter() returns void, callers such as
->> kvm_gmem_punch_hole() still truncate and free the remaining backing
->> pages back to the host allocator.  Leaving [next_addr, end) mapped in
->> a runnable Realm and still delegated risks guest use-after-free and
->> host Granule Protection Faults.
-> 
-> Sure, I think we could try to complete the range. But failure to
-> undelegate a set of pages we got from the RMM would still bite us back.
+In all cases where the parameters defining a walk are invalid, the
+reported fault is at level 0, and just 0. The start level is never used.
 
-Yes I guess dropping the return makes sense - we can continue the unmap
-which at least allows us to tear down the realm. But the memory that
-cannot be undelegated is still lost.
+Fix the nonsense introduced by dabf9f73fed86 ("KVM: arm64: Report faults
+from S1 walk setup at the expected start level") and stick to 0.
 
->>
->> Continuing the loop after WARN_ON(ret) would leak only the failed
->> range (as rmi_sro_free() does) while still unmapping the rest.  The
->> other early returns in realm_unmap_private_range() also exit without
->> marking the VM bugged via KVM_BUG_ON(1, kvm).
->>
->> [ ... ]
->>
->>> +            if (try_topup) {
->>> +                bool lock_dropped;
->>> +
->>> +                if (realm_unmap_cache_topup(kvm, mc,
->>> +                                level - err_level,
->>> +                                &lock_dropped))
->>> +                    try_topup = false;
->>> +                if (lock_dropped) {
->>> +                    /* Retry the RTT walk with mmu_lock held. */
->>> +                    next_addr = addr;
->>> +                    break;
->>> +                }
->>> +            }
->>
->> [Severity: Low]
->> Should try_topup be reset to may_block whenever addr advances?
->>
->> Once realm_unmap_cache_topup() fails for one address, try_topup stays
->> false for the rest of the range.  If the loop moves on (for instance
->> after a concurrent split/unmap while mmu_lock was dropped, or via the
->> atomic fallback), later splits in the same call skip sleepable topups
->> and rely only on GFP_ATOMIC, making a failed split and KVM_BUG_ON()
->> more likely.
+Reported-by: Dan Carpenter <dan@pereq.eu>
+Link: https://lore.kernel.org/r/awk7z5-ZlzQDqfcz@stanley.mountain
+Fixes: dabf9f73fed86 ("KVM: arm64: Report faults from S1 walk setup at the expected start level")
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+Cc: stable@vger.kernel.org
+---
+ arch/arm64/kvm/at.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-It's pretty minor - if we're short on memory then it seems unlike that
-the situation is going to improve (we're not freeing memory in this
-loop). But there's no harm retrying if we've made progress, so I guess
-why not?
-
->>> +
->>> +            ret = realm_create_rtt_levels(realm, addr, err_level,
->>> +                              level, mc);
->>> +            if (!ret) {
->>> +                next_addr = addr;
->>> +                break;
->>> +            }
->>> +
->>> +            /* A failed split cannot leave the backing pages mapped. */
->>> +            KVM_BUG_ON(1, kvm);
->>
->> [Severity: Medium]
->> Can this KVM_BUG_ON(1, kvm) trigger a host WARN_ON_ONCE() on -ENOMEM?
->>
->> When realm_create_rtt_levels() fails with -ENOMEM (from a GFP_ATOMIC
->> allocation failure or rmi_delegate_page() failure in
->> alloc_delegated_granule()), KVM_BUG_ON() emits a WARN_ON_ONCE(),
->> tainting the kernel and panicking hosts with panic_on_warn=1 on an
->> out-of-memory condition rather than a kernel bug.
->>
->> Unlike realm_unmap_shared_range(), which uses WARN_ON(ret != -ENOMEM),
->> this warns unconditionally.  Using kvm_vm_dead(kvm) on -ENOMEM and
->> reserving KVM_BUG_ON() for ret != -ENOMEM would still kill the VM
->> without firing a warning on allocation failure.
-> 
-> Yes, this is critical, because for private ranges we can't leave things
-> mapped and that is in turn creating issues in the host, as the pages are
-> delegated. So, KVM_BUG_ON() is justified, unlike the shared range
-
-Agreed.
-
-Thanks,
-Steve
+diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
+index 30d8f062b2c29..9884c4afa36cb 100644
+--- a/arch/arm64/kvm/at.c
++++ b/arch/arm64/kvm/at.c
+@@ -422,8 +422,8 @@ static int setup_s1_walk(struct kvm_vcpu *vcpu, struct s1_walk_info *wi,
+ 	return -EFAULT;
+ 
+ transfault:
+-	/* Translation Fault on start level */
+-	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(wi->sl), false);
++	/* Translation Fault on level 0 */
++	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(0), false);
+ 	return -EFAULT;
+ }
+ 
+-- 
+2.47.3
 
