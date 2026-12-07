@@ -1,45 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657114;
-	b=hbBL0kbKUbxrScjOTUsmclLzNrmUoOLRypfozzPXbi/QhzN1TbtH6F6FqKrFJGKIleWC
-	 IHaFhbMENBD5bONUZBYa89cGx/IwwHUrFBWA4EqMx+T8FsktD9PGCUGMNYUQestsDrkCM
-	 m4UPK+JW+uNq+EbEHYTw4fVN6NfctK8wOxJerlZKHdcZzJP3DvDTL68zET4Qta6HvHOS+
-	 syUC5xvDGdyS06vWyxhUZGF9X7sYNrGHyUyjdHwka9XaBcSY7PJJELd4ELvnPkrPkWX9P
-	 8RrVYauhOHVGAR4U78YOn9KNNffanO6EsO0gfTaxG9V4QnxxFUdRg1jL9wSCaTcF/XA==
+	t=1796657388;
+	b=ncvftYD5DjfR0H/uS//l+uYXA5QU2EW4hKvq56b4kATxDGvJhEvl0UI3f3MmVIUUf6AS
+	 6DbbPJE3pb0ByhNQAhRY9LzX3tBD9HmSGZ+JPn69Ab3zgi0SCqHuiBWSUmyOvjHwW3d/2
+	 Rvq7B5+VJ5OfnxFjuX/9AiZo8CnknZ7iahbSZF7zCvYp+Ii5PG+UaD2iiPsnHRnCZkB7q
+	 GObPN6loKIqLgOfHKJo8jvcICIMo23aAT31FKnFFy/8bWpzuFZfFGXWbilNShlLWtc1ML
+	 aT2l8LKkxnOFbc67+DIboZ+LvF1Uqyrxb1cg8Zxumv/bLcNir3QJWffdByFYeVBs7TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657114;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=bF23IFBUQFUe/nk7wX8WhFvN4gX49fVXrsgwcxwBhLw=;
-	b=qvMt3sDe9Q4NRagCi46Ef8Sh2OGiZGXX6Km++nlTtiuSh73zbIYrAfO2Bf07cRTe5Z9F
-	 Ze0Qje3/NJ3QqzAFWXveoUrfPm7tsF/xWUMLvslGLiIsfw8206g4V1QkLJJrh8X7XAR1L
-	 pCFl6gc27n8zwz9m+eZ0zowfs4IB9BUp89434QdMAsrq2V9EqeVWVMVgImG/R9R8+T1SI
-	 Y0EpYk45u4ypxO2bX5k87RwtVnGI9DuiO1PbawOxm+MFZSqYHti9i4hbYjX95D6lC+3ia
-	 x4wPUBwCWqM2bumjKPuIs8ybtvdIfJd9FQFPAarHVJXXMeau3SV/m5xgYY2oweHTEoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657388;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=/8EBCASedHSTRHYGSOESV8S3wqVIYfosMZo9fhjIkWA=;
+	b=eK1TMunNgXJ5D5J2yo627T7cMxq/viy28pEuVAXRm3yZduqlSeUX9KJ4nJiK2nqHsyGK
+	 viMpGy0q5Dm8unuMjVpcitRShyOXc2QkZOB+TXngHeZ2Jt8zjoS/WM/w7WpUH34ml8fum
+	 DoggLwqQDXzkdq65DcTZhXyp6rIiHNXYLzfVIbzwyC101PvTS5u8FaXE4m/zWuF7l7MBj
+	 buYoiDvNDtBLx3Xz1dmJ2XEkZn4nFGPrgiOUJD8j0EFPR+32qCs+Wf48YBWNNnHFhSbot
+	 E3bGPseKM5t/hKVm+X5m4zJJzF7rpxNH11W5KrzjoTPDHv/aAUl6DfXXLAIA71BFbpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYXZ9SiL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75EBA606A680;
-	Mon,  7 Dec 2026 15:25:14 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oIT83Sd5;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41B9D606A68A
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 15:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B9D606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYXZ9SiL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9637A1F00936;
-	Mon,  7 Dec 2026 15:25:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657114;
-	bh=bF23IFBUQFUe/nk7wX8WhFvN4gX49fVXrsgwcxwBhLw=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=IYXZ9SiLa8pFTWZLYs6VkcX7SctHLREU7gtr9gzBpZCG6VqmRH/4WqcbQY2BO1+Um
-	 v47O3IatloOAtCFCG6a2eYX/KLB6DxpF3InNUS+N0tBAoC/ZqNN+4GA9q1wGVNEG3Z
-	 IyLRtGMOP+GVxJidR+uztCOiBr/8SBvxS0qrtkYZEcd4haHCrRX8NC45a9ViTNozPt
-	 xhQRktErED7cXuUZ48xzBik7C45Z48QTT1frqgW6mSGTBcWZIFGr3qy4hKCn/2QpZd
-	 QO+ieoeA4Pskgl5lY5SxGf6zzW8xrTx7EImfHKgQT++YSBPGy3dGCPM6ZdTPJ4zoak
-	 FM40exHirz1GA==
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oIT83Sd5
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 67A981476;
+	Mon,  7 Dec 2026 07:29:39 -0800 (PST)
+Received: from [10.57.32.129] (unknown [10.57.32.129])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E591D3F632;
+	Mon,  7 Dec 2026 07:29:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796657382; bh=0zapI7SSm4NUfNN7p/Me0OyJ03sl8O9rva5AD9OXsFA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=oIT83Sd5tD/uup3z6OptwL0mKgSZqLEFXKquFRg68a56JMSQMVXfoWHKCk5VqoeLQ
+	 Bw194WWHsu4+5pH40AskpembgajvPeuwdTq7aP3dV74OORz8okhcRWKLWm2vbkBPHV
+	 NVEZpdS0tj5aMFzNZpSHrAPuJIOxziaK72qHqkBo=
+Message-ID: <bbc2bf27-2b5a-4e18-a650-6339d50f51d6@arm.com>
+Date: Mon, 7 Dec 2026 15:29:39 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -48,115 +52,233 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+To: Suzuki K Poulose <suzuki.poulose@arm.com>,
+ sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-11-steven.price@arm.com>
+ <sashiko-outbox-249818@kernel.org>
+ <a6757903-f03c-42d9-aeca-1b59965dc3a6@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <a6757903-f03c-42d9-aeca-1b59965dc3a6@arm.com>
 Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 16:25:03 +0100
-Message-Id: <DNELSF4CEQ1J.QYFLGJI7NZE9@kernel.org>
-Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-To: "Simon Song" <xinmengs@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261204041727.4021092-1-xinmengs@nvidia.com>
- <20261204041727.4021092-5-xinmengs@nvidia.com>
-In-Reply-To: <20261204041727.4021092-5-xinmengs@nvidia.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri Dec 4, 2026 at 5:17 AM CET, Simon Song wrote:
-> diff --git a/rust/kernel/pci.rs b/rust/kernel/pci.rs
-> index 078da469d98a..ae701027b101 100644
-> --- a/rust/kernel/pci.rs
-> +++ b/rust/kernel/pci.rs
-> @@ -459,6 +459,19 @@ pub enum ErsResult {
->  }
-> =20
->  impl ErsResult {
-> +    #[cfg_attr(not(CONFIG_VFIO_PCI_CORE =3D "y"), expect(dead_code))]
-> +    #[inline]
-> +    pub(crate) fn from_raw(result: bindings::pci_ers_result_t) -> Option=
-<Self> {
-> +        match result {
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_NONE =3D> Some(Self:=
-:None),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_CAN_RECOVER =3D> Som=
-e(Self::CanRecover),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_NEED_RESET =3D> Some=
-(Self::NeedReset),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_DISCONNECT =3D> Some=
-(Self::Disconnect),
-> +            bindings::pci_ers_result_PCI_ERS_RESULT_RECOVERED =3D> Some(=
-Self::Recovered),
-> +            _ =3D> None,
-> +        }
-> +    }
-> +
+On 06/12/2026 23:29, Suzuki K Poulose wrote:
+> On 04/12/2026 12:39, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 5 potential
+>> issues to consider:
+>> - [Medium] KVM: arm64: realm_mem_abort() returns -EINVAL without
+>>    KVM_EXIT_MEMORY_FAULT
+>> - [Medium] KVM: arm64: realm_map_protected() ignores
+>>    rmi_delegate_range() errors
+>> - [Medium] KVM: arm64: realm_map_protected() leaves failed undelegate
+>>    page unpinned
+>> - [Low] KVM: arm64: commit message describes changes moved to preceding
+>>    commit
+>> - [Low] KVM: arm64: does realm_s2_fault_map() omit needed
+>>    sanitise_mte_tags()?
+>> -- 
+>>
+>> commit b74285b1140496ce40baae3d7c0ccb94905144dd
+>> Author: Steven Price <steven.price@arm.com>
+>>
+>> KVM: arm64: CCA: Support runtime faulting of memory
+>>
+>> This commit adds runtime stage-2 fault handling for Realm guests,
+>> introducing private guest_memfd and shared memory mapping helpers in
+>> mmu.c and rmi.c along with IPA-to-GPA conversion helpers.
+>>
+>>> Realm faults may need to create RTTs, including when updating a
+>>> mapping after a permission fault. Take the write side of mmu_lock
+>>> and top up the MMU cache for these faults. Do not pre-fault Realm
+>>> memory.
+>>>
+>>> The lock helpers are in a header compiled by nVHE too. Make
+>>> kvm_vm_hyp_is_distrusting() available there for the lock choice.
+>>
+>> [Severity: Low]
+>> These two paragraphs appear to be stale after the v5 split into commit
+>> "KVM: arm64: Select protected VM behaviour by VM flavour".  That
+>> preceding
+>> patch already moves kvm_vm_hyp_is_distrusting() for nVHE, updates
+>> kvm_fault_lock(), tops up the memcache on permission faults, and disables
+>> pre-faulting, while this commit only adds a comment line in
+>> user_mem_abort().
 
-This should be a separate patch.
+Yes - looks like I forgot to update that. Sorry about that.
 
-Also, please just make the function public and document that it should only=
- be
-used from PCI and VFIO core code. Once we have the new build system pub(cra=
-te)
-won't work for this anymore.
+>>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>>> index a1ae89ce37074..ee81d147336c2 100644
+>>> --- a/arch/arm64/kvm/mmu.c
+>>> +++ b/arch/arm64/kvm/mmu.c
+>>
+>> [ ... ]
+>>
+>>> @@ -2297,8 +2364,63 @@ static int kvm_s2_fault_map(const struct
+>>> kvm_s2_fault_desc *s2fd,
+>>>       return ret;
+>>>   }
+>>>   +static int realm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+>>> +                  const struct kvm_s2_fault_vma_info *s2vi,
+>>> +                  enum kvm_pgtable_prot prot,
+>>> +                  void *memcache,
+>>> +                  struct kvm_s2_fault_result *result)
+>>> +{
+>>
+>> [ ... ]
+>>
+>>> +    map_start = ALIGN_DOWN(s2fd->fault_ipa, mapping_size);
+>>> +    ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, mapping_size,
+>>> +                prot, memcache, &mapped_top);
+>>
+>> [Severity: Low]
+>> This question rests on an RMM/RME architecture detail that could not be
+>> confirmed from the kernel source: can a Realm guest on an MTE-capable
+>> host
+>> observe MTE allocation tags on unprotected Normal Cacheable
+>> (MT_S2_FWB_NORMAL) stage-2 mappings?
+> 
+> No, RMM disables MTE for Realms by setting ﻿HCR_EL2.ATA = 0, preventing
+> allocation tags and tag checks.
+> 
+>>
+>> If so, realm_s2_fault_map() omits sanitise_mte_tags() before mapping
+>> cacheable userspace pages into a shared IPA (and
+>> kvm_vm_ioctl_enable_cap()
+>> does not reject KVM_CAP_ARM_MTE for Realms), which would expose stale
+>> host
+>> allocation tags to the guest.  If the RMM unconditionally prevents Realm
+>> access to MTE tags, a short comment here would clarify the invariant.
+>>
+>> [ ... ]
+>>
+>>> +static int __maybe_unused realm_mem_abort(const struct
+>>> kvm_s2_fault_desc *s2fd)
+>>> +{
+>>> +    struct kvm *kvm = s2fd->vcpu->kvm;
+>>> +
+>>> +    VM_WARN_ON_ONCE(kvm_s2_fault_is_perm(s2fd) &&
+>>> +            !esr_abt_is_write_fault(s2fd->esr) &&
+>>> +            !kvm_s2_fault_is_exec(s2fd));
+>>> +
+>>> +    if (kvm_realm_is_private_address(&kvm->arch.realm, s2fd-
+>>> >fault_ipa) &&
+>>> +        !kvm_slot_has_gmem(s2fd->memslot))
+>>> +        return -EINVAL;
+>>
+>> [Severity: Medium]
+>> Should a private-IPA fault on a non-guest_memfd memslot prepare a
+>> KVM_EXIT_MEMORY_FAULT exit and return -EFAULT instead of -EINVAL?
+> 
+> No, we cannot support a private fault IPA without guest memfd. A page
+> backing the private ipa is delegated to Realm world and that could
+> be disastrous for a host, if the VMM can map the page. We shouldn't
+> be hitting this and this is not something the VMM should be able
+> to fix.
+> 
+>>
+>> Per Documentation/virt/kvm/api.rst, userspace must treat
+>> kvm_run.exit_reason as undefined when KVM_RUN returns anything other than
+>> -EFAULT or -EHWPOISON, so returning -EINVAL leaves the VMM without the
+>> faulting GPA, size, or KVM_MEMORY_EXIT_FLAG_PRIVATE metadata.  Both
+>> realm_gmem_abort() on attribute mismatch and x86
+>> kvm_mmu_faultin_pfn_gmem()
+>> prepare KVM_EXIT_MEMORY_FAULT and return -EFAULT here.
+>>
+>>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>>> index f176ea9184d7c..d48481a33f8f7 100644
+>>> --- a/arch/arm64/kvm/rmi.c
+>>> +++ b/arch/arm64/kvm/rmi.c
+>>
+>> [ ... ]
+>>
+>>> +static int realm_map_protected(struct kvm *kvm,
+>>> +                   unsigned long ipa,
+>>> +                   kvm_pfn_t pfn,
+>>> +                   unsigned long map_size,
+>>> +                   struct kvm_mmu_memory_cache *memcache,
+>>> +                   phys_addr_t *mapped_top)
+>>> +{
+>>
+>> [ ... ]
+>>
+>>> +    if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
+>>> +        if (delegated_phys == phys) {
+>>> +            /*
+>>> +             * It's likely we raced with another VCPU on the same
+>>> +             * fault. Assume the other VCPU has handled the fault
+>>> +             * and return to the guest.
+>>> +             */
+>>> +            return 0;
+>>> +        }
+>>> +        /* Partial delegation - map as much as we can */
+>>> +        map_size = delegated_phys - phys;
+>>> +    }
+>>
+>> [Severity: Medium]
+>> Can discarding the return value of rmi_delegate_range() here trap the
+>> vCPU
+>> in an infinite stage-2 fault loop?
+>>
+>> If a previous fault delegated the page, failed in rmi_rtt_data_map() (for
+>> example returning -EAGAIN on an IRQ), and then failed to undelegate it in
+>> err_undelegate, the guest_memfd page stays delegated while the IPA
+>> remains
+>> unmapped.  On the next fault, rmi_delegate_range() fails with
+>> delegated_phys == phys and realm_map_protected() returns 0 without
+>> checking
+>> the error or verifying the mapping, so the guest re-enters and faults on
+>> the same IPA indefinitely.
+> 
+> This is a valid point, we should try to do the mapping even if the
+> delegate_range failed.
 
->      fn as_raw(self) -> bindings::pci_ers_result_t {
->          match self {
->              Self::None =3D> bindings::pci_ers_result_PCI_ERS_RESULT_NONE=
-,
-> @@ -813,6 +826,32 @@ pub fn domain_nr(&self) -> u32 {
->          // handle.
->          domain_nr as u32
->      }
-> +
-> +    /// Returns whether the bound driver manages DMA ownership.
-> +    #[inline]
-> +    pub fn driver_has_managed_dma(&self) -> bool {
-> +        // SAFETY: The bound context keeps `dev.driver` valid and unchan=
-ged.
-> +        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-> +
-> +        // SAFETY: The driver of a PCI device is embedded in a `struct p=
-ci_driver`.
-> +        let driver =3D unsafe { crate::container_of!(driver, bindings::p=
-ci_driver, driver) };
-> +
-> +        // SAFETY: `driver` is valid and `driver_managed_dma` is immutab=
-le while registered.
-> +        unsafe { (*driver).driver_managed_dma }
-> +    }
-> +
-> +    /// Returns whether the bound driver provides an SR-IOV configuratio=
-n callback.
-> +    #[inline]
-> +    pub fn driver_has_sriov_configure(&self) -> bool {
-> +        // SAFETY: The bound context keeps `dev.driver` valid and unchan=
-ged.
-> +        let driver =3D unsafe { (*self.as_ref().as_raw()).driver };
-> +
-> +        // SAFETY: The driver of a PCI device is embedded in a `struct p=
-ci_driver`.
-> +        let driver =3D unsafe { crate::container_of!(driver, bindings::p=
-ci_driver, driver) };
-> +
-> +        // SAFETY: `driver` is valid and `sriov_configure` is immutable =
-while registered.
-> +        unsafe { (*driver).sriov_configure }.is_some()
-> +    }
->  }
+Good point, we now have the requirement that a repeated RMI_RTT_DATA_MAP
+should succeed. So in the racing with another VCPU case we can just
+repeat the map and it should complete successfully. And that also
+handles the (much less likely) case here where the undelegate has failed.
 
-This should also be a seaparet patch.
+>>
+>> [ ... ]
+>>
+>>> +err_undelegate:
+>>> +    /*
+>>> +     * Keep completed mappings: unmapping them would destroy their
+>>> RIPAS.
+>>> +     * A range which cannot be undelegated remains owned by the RMM.
+>>> +     */
+>>> +    WARN_ON(rmi_undelegate_range(phys, ipa_top - ipa));
+>>> +    return ret < 0 ? ret : -ENXIO;
+>>> +}
+>>
+>> [Severity: Medium]
+>> If rmi_undelegate_range() fails here, does the still-delegated page risk
+>> being freed back to the normal-world allocator?
+>>
+>> kvm_gmem_get_pfn() drops its temporary folio reference before
+>> returning to
+>> realm_gmem_abort(), so only the guest_memfd page cache holds a
+>> reference to
+>> the page.  When userspace later punches a hole or closes the guest_memfd
+>> inode, realm_unmap_private_range() finds no RTT entry to undelegate
+>> and the
+>> still-delegated page is returned to the buddy allocator, where normal-
+>> world
+>> access triggers a Granule Protection Fault.  Pinning the folio on
+>> undelegation failure (matching rmi_free_delegated_page() leaking
+>> undelegatable pages) would prevent it from being freed while owned by the
+>> RMM.
+> 
+> Ack, this is a valid suggestion too.
+
+Ack, I'll add pinning on the error path.
+
+Thanks,
+Steve
+
