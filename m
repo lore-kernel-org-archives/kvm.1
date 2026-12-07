@@ -1,57 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663751;
-	b=vv7sjUucihtRC/xbeO7MYmRwnADMkaX2lVUz06jzQ/DxqKmD51yTxfnApMC08VelBaRl
-	 beHL8ZTHpFFSstwOtZAYtt8xrTpMWDEdrW5jv+T3P3kcRr/1eVgtl7QfkTUqu5zvb+ty8
-	 dSxhY5BknVg0DU+hj6dVDU3KnYA95H8xUQeWPyg/Jkz3hZydsmBS+HPOqSzKw2Z0ZXuPn
-	 R2dKuR4JBfgIlP+wU05R2HiM8kEANrgDvx9/0sly1ciWqoZq7ayycon1q42nT/yDbbpTL
-	 xAJQ1G1/D61S4E09sA58NFewbx2MyNcuYSGI9oC6dQVmfHeA3pHW7pm/tjeVIzQP17g==
+	t=1796664007;
+	b=vXg8Dqzmvp4HOCNRzCtGUW1CVI7Ujj1lvDnnUaEhyPD9oQSistRfUP5tswd1xtHtFXWb
+	 4+VxtrzklQy7R+zjs8cQu331DOfHNQ4ahA2El8JmbZrN0j2R2mkSdL4sjIbgLOMJ7UEBa
+	 H5e3LBZOLCx3yWqf4xIASVrUSTvJ6UD1w9iVTKtaI+YFfamsJ4MKD2413LbphrSMDG9HQ
+	 q6Z/moTzQ9q1KKwmLUpw/R4AjYlmDh6XPlfE8P9t0O0rDupNeEM7GeFP16lMvtvEjgszr
+	 /hOpIyEkR8KusYUmUnz0kLP14HbwfjmYSFGXmFWjLCjqVgUKjxZk7ddfcDJg5Y+phfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663751;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Wu/9ZiCOl55+vKvE/vErswzqgWdw568/pwAVZ9rYRQQ=;
-	b=UfIe9RcWjH3E41RIzEZiCW0mX9hT3UofvDNqSDLIBCCwUUahS3z82EnE96fzY5jse+Vb
-	 4Gb1Zy8vRTrHUMO5CAkhbiHOzUL53Mww9Cb8JXT0gbJpWRBsBfTc/66ks2SRy6SiThgVA
-	 5eWwtjUZqtZz/MEvHnQTZY9cLdPyFqVGKrwrw/H2kzU1A3/t1rbB5KmW16nvqQbGVF0QK
-	 R7hQQofyp+xlOxu0y2YqiZ2cztgwdQ3sVpEmHUfIuZ2Mbzc3HiBkrxaxKAp9JfC6Jw21L
-	 J/Z6q2YqzS3dF+kvlIMcdaL18pjV2Yo0/aEJym5hd3uoU9eHPPSxMkPWqna4yg56dcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664007;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Reply-To:Date:Mime-Version:X-Mailer:
+	 Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FS4lZaDhsj9snV6izXayBFt39k52D76zDB7CLIsg7eo=;
+	b=DYxyhvC00tEStmn2MNiycsP/aTI0557EinzsoorpqquHbiXJmZ8KStqB0hwPBW6HUTLJ
+	 sFBHlsFNd8Vn77qJeXd4pGl5KBUurIKdT8Xpit9diEbxuXgEYj7v87Erp8eaboVHNFVBy
+	 8BQwDPFah45Yaz7E1zKcTOiMblVj3yRjHMG4HB05wPXKCVv91OJVj3nwUjHMklWpXp8C1
+	 HMjEfcoTjqI+tf730w3i5Ulei+Dd7x62yvagkR1cYX/lWLty9cF6pNSOmUN6XMqR5f38l
+	 Xb5N0JIBJAAworldNM+g9z2uMhJfnJ8Oq4pCiTTptIHn5gpMGaIR84wXEp20QxnKy7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mv9IgkDz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CBhss8EU;
+	arc=none smtp.remote-ip=209.85.214.197
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD6A606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 17:15:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F05606A33C
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 17:20:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3F05606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mv9IgkDz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABFAA1F0093B;
-	Mon,  7 Dec 2026 17:15:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796663750;
-	bh=Wu/9ZiCOl55+vKvE/vErswzqgWdw568/pwAVZ9rYRQQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mv9IgkDznrw8Tw0d9ZGgj2abhsIRRRpSJ8GM60SVL5ia+oKMZE6H84EjyJkWbC86q
-	 ecDmn33plBUCjA8VIlGAlZZgeNTH7QtMxpMInz9NywxB6J14oT3jyAu12jUvBiZk6b
-	 4DkZmLMVWg8Zc4OB78kAasLF6TyA03TqUU5Z7VQdq3+tC2iddAgNqWbqRLfeBoo5XL
-	 3Htxyako+k6KofcfWTx66IG1LBoSSTx4tsy94RUy/UU3fPYhxn2IrPQ1Wk//xDRDOE
-	 mfoZjS8LkxaPptTLt1uQk3gkSScgTo62M4S03HTCdqnDN580glikNmwukdXt7q1kCS
-	 R5m3iYgtB6iXg==
-Message-ID: <sashiko-outbox-254574@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 16/33] iommu/omap: implement iova_to_phys_length
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-17-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-17-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:15:50 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CBhss8EU
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f045e399acso35645475ad.2
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 09:20:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796664006; x=1797268806; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :reply-to:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FS4lZaDhsj9snV6izXayBFt39k52D76zDB7CLIsg7eo=;
+        b=CBhss8EUPP44yD1/kn4Ac0BzomC/SRaaut/XPfch0tJlnnratqkOEzH8f/sznb9pE0
+         bEcgAOMRhz1cSHo5aQgBHye973XAxifXaikqKf8YKlvL1DdnJd7rW8j5BNQ8ajp8U4oo
+         FCbCxVP/0ALAHaLkUh5yr/qs3FqdH9L3NpuBGyCYjp4QSYdnppullRPM9LHEYTkiwPXZ
+         dypbHvgkL7IUx2GncTSl8K/DRoWfYtdIN5TloT/4cJw+W+TO9klVjcPT8aCBCe/2MKDn
+         4aCUQM6g6coI8jwQ6y0ct0VynRE00a5MO1sG/rvKIKPNkkqqbzRa4QvZNWoty3BfBf6/
+         RSig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796664006; x=1797268806;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :reply-to:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FS4lZaDhsj9snV6izXayBFt39k52D76zDB7CLIsg7eo=;
+        b=RGhHeaT4RnJKJOt0ykGpdg6WI/SzBr54dYo6YHIkVt6rwr8Ojo9KV94Mjqcpy6bAJw
+         SL8aUhdT/pwD8lzTCgGajpbV6VkEy54t6rqbKNgugYS9so12gvPv+85kziRoEUtxJOF6
+         n2on3Vsq57OJQCyW/Ji3zuPBC7zOeCKMZnASK9k6M7mpORlz8+swhYGR+WVPWvi+FPj4
+         P2t7LVKB37KeYHoUsfC5cfKdSjtBGCxCKeVKVYQdAdxnHjO0eNWAakOC8cwxf1XLKG1B
+         bpy0HXajSSU7GkBQ0nxwEz51Xl8PbbcVMZQw1RHHzs21kMXgiS91smFELa3esW8ExcL5
+         fdtA==
+X-Gm-Message-State: AB4q+uG6mTE/C0h5dQIurC+nttZ0e91ZYngCOpgj5crOmHg+onbspc6n
+	4mIbSECWzajkO5FrlUX+BdVQDyiGkcVmrGCQVI/dzEO1KNvogiWRlp3YzrYRxjEtg8x4Nhh1IcX
+	fayGHZw==
+X-Received: from plha14.prod.google.com ([2002:a17:902:ecce:b0:2e9:84f0:65ba])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:dacf:b0:2d7:107c:917b
+ with SMTP id d9443c01a7336-2f1b9bec464mr112179905ad.0.1796664005728; Mon, 07
+ Dec 2026 09:20:05 -0800 (PST)
+Reply-To: Sean Christopherson <seanjc@google.com>
+Date: Mon,  7 Dec 2026 09:20:04 -0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,103 +75,56 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261207172004.23429-1-seanjc@google.com>
+Subject: [PATCH] KVM: x86/mmu: Document that skipping roots when zapping
+ children is functionally necessary
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] iommu/omap: length overflow/truncation in
-  omap_iommu_iova_to_phys_length()
-- [Low] iommu/omap: spurious bogus pte/pgd error logs on unmapped zero
-  entries
---
+Expand mmu_page_zap_pte()'s comment about recursive zapping to explain that
+skipping roots isn't just a performance optimization, it's functionally
+necessary since roots aren't accounted for in the return value.  Update the
+comment about said return value to more explicitly describe what it tracks.
 
-commit c82460bfad8a32a26950b9c71194c39cabcd7cf1
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+No functional change intended.
 
-iommu/omap: implement iova_to_phys_length
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+---
+ arch/x86/kvm/mmu/mmu.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-This commit replaces omap_iommu_iova_to_phys() with
-omap_iommu_iova_to_phys_length(), returning the contiguous length within
-the translating page-table entry clamped to last_iova and PHYS_ADDR_MAX on
-translation failure.
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index b122061b1fab..3a8506e49286 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -2719,7 +2719,7 @@ static void validate_direct_spte(struct kvm_vcpu *vcpu, u64 *sptep,
+ 	}
+ }
+ 
+-/* Returns the number of zapped non-leaf child shadow pages. */
++/* Returns the number of child shadow pages that were added to invalid_list. */
+ static int mmu_page_zap_pte(struct kvm *kvm, struct kvm_mmu_page *sp,
+ 			    u64 *spte, struct list_head *invalid_list)
+ {
+@@ -2738,6 +2738,12 @@ static int mmu_page_zap_pte(struct kvm *kvm, struct kvm_mmu_page *sp,
+ 			 * Recursively zap nested TDP SPs, parentless SPs are
+ 			 * unlikely to be used again in the near future.  This
+ 			 * avoids retaining a large number of stale nested SPs.
++			 *
++			 * Don't zap active roots as they are obviously in use,
++			 * and doing so would create an unstable list without
++			 * communicating that to the caller (the root would be
++			 * deleted from the list of active pages, but not added
++			 * to invalid_list).
+ 			 */
+ 			if (tdp_enabled && invalid_list &&
+ 			    child->role.guest_mode &&
 
-> diff --git a/drivers/iommu/omap-iommu.c b/drivers/iommu/omap-iommu.c
-> index 8231d7d6bb6a9..28b938486860f 100644
-> --- a/drivers/iommu/omap-iommu.c
-> +++ b/drivers/iommu/omap-iommu.c
+base-commit: 73babb8397f9ace7df58c591966e11d176edb5d3
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-[ ... ]
-
-> @@ -1609,23 +1612,36 @@ static phys_addr_t omap_iommu_iova_to_phys(struct=
- iommu_domain *domain,
->  	iopgtable_lookup_entry(oiommu, da, &pgd, &pte);
-> =20
->  	if (pte) {
-> -		if (iopte_is_small(*pte))
-> +		if (iopte_is_small(*pte)) {
->  			ret =3D omap_iommu_translate(*pte, da, IOPTE_MASK);
-> -		else if (iopte_is_large(*pte))
-> +			entry_size =3D IOPTE_SIZE;
-> +		} else if (iopte_is_large(*pte)) {
->  			ret =3D omap_iommu_translate(*pte, da, IOLARGE_MASK);
-> -		else
-> -			dev_err(dev, "bogus pte 0x%x, da 0x%llx", *pte,
-> -				(unsigned long long)da);
-> +			entry_size =3D IOLARGE_SIZE;
-> +		} else
-> +			dev_err_ratelimited(dev, "bogus pte 0x%x, da 0x%llx",
-> +					    *pte, (unsigned long long)da);
->  	} else {
-> -		if (iopgd_is_section(*pgd))
-> +		if (iopgd_is_section(*pgd)) {
->  			ret =3D omap_iommu_translate(*pgd, da, IOSECTION_MASK);
-> -		else if (iopgd_is_super(*pgd))
-> +			entry_size =3D IOSECTION_SIZE;
-> +		} else if (iopgd_is_super(*pgd)) {
->  			ret =3D omap_iommu_translate(*pgd, da, IOSUPER_MASK);
-> -		else
-> -			dev_err(dev, "bogus pgd 0x%x, da 0x%llx", *pgd,
-> -				(unsigned long long)da);
-> +			entry_size =3D IOSUPER_SIZE;
-> +		} else
-> +			dev_err_ratelimited(dev, "bogus pgd 0x%x, da 0x%llx",
-> +					    *pgd, (unsigned long long)da);
->  	}
-
-[Severity: Low]
-Can these else branches log spurious errors on normal unmapped entries?
-
-Unmapped OMAP page-table slots are zero, so querying past the end of a
-mapping in iommu_iova_to_phys_length() hits these paths and emits bogus
-pte/pgd error messages even though PHYS_ADDR_MAX is the expected stop
-condition.  Guarding the logs with if (*pte) and if (*pgd) would restrict
-them to corrupt non-zero descriptors.
-
-Also, the switch from dev_err() to dev_err_ratelimited() is not mentioned
-in the commit message.
-
-> =20
-> +	/*
-> +	 * The reported length is measured from @da to the end of the entry
-> +	 * that translates it, clamped to @last_iova.
-> +	 */
-> +	if (mapped_length && entry_size)
-> +		*mapped_length =3D min_t(size_t,
-> +				       entry_size - (da & (entry_size - 1)),
-> +				       last_iova - da + 1);
-
-[Severity: Medium]
-Can last_iova - da + 1 wrap or truncate to 0 here on 32-bit ARM?
-
-omap_iommu_domain_alloc_paging() advertises the full 32-bit aperture
-[0, 0xffffffff].  When da is 0 and last_iova is 0xffffffff,
-last_iova - da + 1 wraps to 0 with 32-bit dma_addr_t, and min_t(size_t,
-...) truncates 0x100000000ULL to 0 on ARM32 LPAE where size_t is 32 bits.
-
-Setting *mapped_length to 0 causes iommu_iova_to_phys_length() to trigger
-WARN_ON_ONCE(!len) and turn a valid translation into a PHYS_ADDR_MAX
-failure.  Using iommu_iova_range_len(da, last_iova) avoids the overflow
-and truncation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D16
