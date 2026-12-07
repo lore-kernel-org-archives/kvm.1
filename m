@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681941;
-	b=w6jUlYUhyhag013Ipi/wxZEGhk2+Ox6fm70obwEoD2UDx3sIoG0HEnLgk4M/ZwdTAOnF
-	 tBqtkB1Rmg86AZ6QburjIWun9rAudX3gjV+V03dQMr9Nhtg9BhLK0x9068FGRWXoiFPgi
-	 GMv09QzxR0mawPDUPBus23F2zNlMNs5wp3XVGnUlAXuV07ppWDSEQr2dNHk/h+ipbGUqN
-	 TdA9QAU7yRqXy8UqtlKenESuS+v6cg2O2UkMJWaqeeH/d0oub2cm/PV4NU/x0GAiPklbV
-	 VI3YWr3WRUFAc4Liw2zxPh29ULoqCP0Vpuv5ka9gymY/OQ8bnSlmApqgckC00NDBNKg==
+	t=1796682109;
+	b=mFk91MT1/0/cwrfOW1O8csD8HHOTm3KOX+75UNtfXJevdPUQxCcbUnkHBRsgU3Eo8nn6
+	 Hvr84CnP8kTwyLj0Xtxkoh6bHx8aRho1QyTzBrho1avAmAqVm159oBa95nOqReJtjD68r
+	 21MzGWtHOjoWEXW12dVpxzbLfQN4DzkmEhKXBll7g8mDUTc1WemSN3C+L3Y3kR4Qiy3gw
+	 nuJsn3RXS/Q6ljlge4oUankFTFOKqmbpbHt0/I8fUZSG1+Mo7u5M19G0KglMh2eqDcnIr
+	 PRxFUPP8UnSn/qk4Bq+N3RkRqTl8NHmfSuhlva+cl+YYEduDMd7tr2M5U4wN9mUbFCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681941;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=6Q6cQBvzm73zY52wnb87BCfjZ458QaXsakZzrhX24Hk=;
-	b=5kmWTcynCgv8mbKzr7dxkxi88N6GOeZjBILf5+vYVwf0bWnNVHEuYMdi4yJ4YKkRnfZy
-	 xz3ku0bQtFNABezHXGz34kf2zAzs91VOZiszVaeRiIAvhVpZJxYe0qwig0PWjlup6wUDn
-	 0c4DFaumSRUBPjYJ72wlB7P5zW3qC5d/6MsiLPdIJdK9MxiUUWbnN2qbFnJiNvo0zX7rq
-	 U4/FZMAswir3y1JHOpqXoIWrqpb1shbF5fp/mYIikTuxL/0OJgOaOvLT6f6m1iH28yMXy
-	 zdpKwrj7zp2HHEYI+zZegcWzKE7jLcHY2ThJWmSlu7qFysTE7/9G3XYXDaGcjFbDqSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682109;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=WZ874SvvbFyYAW0m7Uf5gHpobo0HMNSAqQxAIZB7Bpc=;
+	b=VTwYyoFQCzT5xCam7VG/AkNxHtE/eWw60hi82B56Ztabc+i//wkw6k5WJTGyt2YWBATp
+	 bibgXuQwcphEd+Bubb8khMv2GzyMeQK5WyXj8zF/8xtSVFfpV7xiXZurIqgNSlkC1yOJJ
+	 6xWhaex+Z2SQrOOwbl3TKXhgG6j6tKHGCy9V1GdpkJipxUT41i5PLz6BOyBLndMtT2Mpy
+	 0oGLYUS9Mne3quhQaCDo+o6g8QOTUCulSN1zfCfqXFYca9WpUhkJBs3IkampDkGB8cKHY
+	 I4ZsqYp0yl5K90Zv1WD9m/85MOFEqL0u/8NM1PaB7yca58hMoMBIBJuif5FnO1TgKmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k4BLtIIU;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ3fCBWw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 692A8606A32D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 22:19:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 692A8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718F7606A690;
+	Mon,  7 Dec 2026 22:21:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k4BLtIIU
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f03a137f6aso36856745ad.3
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 14:19:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796681940; x=1797286740; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6Q6cQBvzm73zY52wnb87BCfjZ458QaXsakZzrhX24Hk=;
-        b=k4BLtIIUBNdqYGJpC8hgF9VTmrl0ugmFLVUo8fVaoasD4m5A5L3mIFs6khxZjX07Yy
-         ddbWAr6HEJ/yRb46g8DaZoB8tiJXg/Pp7w4Imw8sMSJvznKD7N8NiARVi68wbuHb1bHD
-         ukWc/VdRQTAh3v6zCtYY3i+8VehrdiqSWviOlYakDovmLVhy5cXewpBYNkyRMJBiF6Ez
-         73q0oEbmJFCuP6yPESEIRLfQQ1flOhk3KNGFyeERwpBW+m8aPBaDcafi0X/bljgMimTr
-         3ARi8fSGYOfL4xwArigdD0J14c/FSy6DHoyHF/u5CcJqwn33rxP2Ax480fS6QJ+04yHE
-         yfqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681940; x=1797286740;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6Q6cQBvzm73zY52wnb87BCfjZ458QaXsakZzrhX24Hk=;
-        b=LUFUGInkzSudn2Q9hbiaT1Hpb/u8+6pPLaK+5dYzyzdTqI0o+FRJuLnSnqf8jprQZS
-         szvrmidoedmhE5MT8VCeJM29+xAXDl+kTJNEo3euLqiKgNr7HCvPSBfrdCNS6Eseqqvs
-         g9WLmKlu+5FMzYOystjzBnS0CgLLRMFPZ72EoBX2kym4CnmBeze+aVy0QiuFOL5Gbx69
-         cjIrkT1DOQtmi/kXtFdzbl7mXca1HEwB1tcmKAMRdKaSAVjwqPVq2bk4SRLl0zX6N5J8
-         uw8Q7hRqIh7IAM8Wg1DjSpIjkPCsdipRbk2E50CF8AChfpJkBKPeyi4cYZQbOBX3aUbB
-         VeyQ==
-X-Forwarded-Encrypted: i=1; AL+hErH1b9l9lEA9LUQ7DKz+Qy6oqlVvapGwPadJwZbXoEBSgyNyFodyh4C3FBdnBtP2YePFKNg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUaRtadGepsUzjPxFlqgdtF3LUJaYvuDJ8vGgOW0IOvjqzL8FA
-	68zXKh5S74Pas6+WN40jjYSdVAXubZFn+14GPsq2iEL2no4SIgJUd3Q2ppRe3pQCwOBItoRSI+P
-	nW5QHeg==
-X-Received: from plrj13.prod.google.com ([2002:a17:903:28d:b0:2f3:fc8b:61df])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:f641:b0:2ec:ff7f:6f1
- with SMTP id d9443c01a7336-2f1ba12d050mr123936715ad.11.1796681939673; Mon, 07
- Dec 2026 14:18:59 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:11:45 -0800
-In-Reply-To: <20261118233719.2101265-1-jmattson@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ3fCBWw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 238151F00A06;
+	Mon,  7 Dec 2026 22:21:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796682109;
+	bh=WZ874SvvbFyYAW0m7Uf5gHpobo0HMNSAqQxAIZB7Bpc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MQ3fCBWw2ZyGM/v39BnC3ft2UbJu36tyfwZpLkSwu5nWhUQhx2Bzrzi7KYDnWhHBC
+	 5R1esospnkDM3gyZ9fFxbq5Ay/qFlZROBpXDs+xuh2wmGfL86r+46pN9nz8ES3WU9k
+	 Rc/XWDXEbURqxT4BYO6ZTGDMzbUAQ770NTINmPmIZ8FlcLwrPh3snwe3csa8ZsYByx
+	 SwQl8cWMAAiFy6+BAqIHEF2ROcPVVNYmY1cMoKN1A4GcbZwXy99Y6544b5oA7RHIah
+	 cFy0zLKZj/54BL6eiLlWod/DFw4ayY72yoYMuCgfZ+0EgaQEMvNOIlPRpWjHstHENQ
+	 XdC48pM/OMORA==
+Message-ID: <sashiko-outbox-255271@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 19/34] gpu: nova-core: gsp: factor out NVKV payload
+ conversion
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <6b06563ca0ad147daa5e47bc6eb5c7a6336aae04.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <6b06563ca0ad147daa5e47bc6eb5c7a6336aae04.1796642647.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 22:21:46 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -78,38 +60,110 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261118233719.2101265-1-jmattson@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <179668132622.59621.14625856521787082113.b4-ty@b4>
-Subject: Re: [PATCH] KVM: SVM: Set V_IGN_TPR when enabling a dummy V_IRQ for
- an IRQ window
-From: Sean Christopherson <seanjc@google.com>
-To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>
-Cc: Yosry Ahmed <yosry@kernel.org>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
 
-On Wed, 18 Nov 2026 15:37:19 -0800, Jim Mattson wrote:
-> Per the APM, the processor takes a virtual INTR interrupt only if
-> V_INTR_PRIO is *strictly* greater than V_TPR, unless V_IGN_TPR is set to
-> bypass the priority comparison.
-> 
-> In svm_set_vintr(), KVM injects a dummy V_IRQ with V_INTR_PRIO=0xf to
-> trigger #VMEXIT(VINTR) as soon as an interrupt window opens, but it does
-> not set V_IGN_TPR.  If V_TPR is 0xf when the window opens--e.g. when
-> CR8=0xf (in L1, or in L2 with V_INTR_MASKING=0) while a TPR-independent
-> ExtINT or userspace IRQ-window request is pending, or in L2 with
-> V_INTR_MASKING=1, INTERCEPT_INTR=0, and vmcb12.int_ctl.V_TPR=0xf--the
-> priority comparison (0xf > 0xf) fails, and hardware masks the dummy
-> V_IRQ indefinitely (also stranding any VM-wide AVIC IRQ-window inhibit).
-> 
-> [...]
-
-Applied to kvm-x86 svm, thanks!
-
-[1/1] KVM: SVM: Set V_IGN_TPR when enabling a dummy V_IRQ for an IRQ window
-      https://github.com/kvm-x86/linux/commit/985f2fff3ee5
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] gpu: nova-core: nvkv_words() takes raw slices instead of
+  MessagePayload
 --
-https://github.com/kvm-x86/linux/tree/next
+
+commit 90f643c0ec6a05176d6731ea09e2780e0962ff18
+Author: Zhi Wang <zhiw@nvidia.com>
+
+gpu: nova-core: gsp: factor out NVKV payload conversion
+
+This commit extracts the NVKV byte-to-word conversion helper nvkv_words()
+into the gsp::nvkv module, makes gsp::nvkv pub(crate), and updates
+GspStaticInfo::read() to use it.
+
+> diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova=
+-core/gsp/commands/gmc.rs
+> index 6174e9bd1f063..01d83bb66da1e 100644
+> --- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
+> +++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+
+[ ... ]
+
+> @@ -146,16 +147,7 @@ impl MessageFromGsp for GspStaticInfo {
+>      fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
+>          let bytes =3D payload.flush_into_kvec(GFP_KERNEL)?;
+> =20
+> -        let chunks =3D bytes.chunks_exact(size_of::<u64>());
+> -        if !chunks.remainder().is_empty() {
+> -            return Err(EINVAL);
+> -        }
+> -        let mut words =3D KVVec::with_capacity(chunks.len(), GFP_KERNEL)=
+?;
+> -        for chunk in chunks {
+> -            // `chunks_exact` yields slices of exactly `size_of::<u64>()=
+` bytes.
+> -            let word =3D chunk.try_into().map_err(|_| EINVAL)?;
+> -            words.push(u64::from_le_bytes(word), GFP_KERNEL)?;
+> -        }
+> +        let words =3D nvkv_words(&bytes, &[])?;
+> =20
+>          let decoder =3D Decoder::new(&words, UnknownKeyPolicy::Ignore);
+>          let mut schema =3D KBox::init(GspInitResponseSchema::init(), GFP=
+_KERNEL)?;
+> diff --git a/drivers/gpu/nova-core/gsp/nvkv.rs b/drivers/gpu/nova-core/gs=
+p/nvkv.rs
+> index f81a9e60d89cd..5887a61af02af 100644
+> --- a/drivers/gpu/nova-core/gsp/nvkv.rs
+> +++ b/drivers/gpu/nova-core/gsp/nvkv.rs
+> @@ -20,11 +20,40 @@
+>  use kernel::{
+>      alloc::ArrayVec,
+>      bitfield,
+> -    num::Bounded, //
+> +    num::Bounded,
+> +    prelude::*, //
+>  };
+> =20
+>  use crate::bounded_enum;
+> =20
+> +use crate::sbuffer::SBufferIter;
+> +
+> +/// Joins the two halves of a wrapped payload into the `u64` words an NV=
+KV stream is made of.
+> +///
+> +/// # Errors
+> +///
+> +/// - `EINVAL` if the combined length is not a whole number of words.
+> +/// - `ENOMEM` if the buffer cannot be allocated.
+> +pub(crate) fn nvkv_words(payload_0: &[u8], payload_1: &[u8]) -> Result<K=
+VVec<u64>> {
+> +    const WORD_SIZE: usize =3D size_of::<u64>();
+> +
+> +    // Each byte slice is at most `isize::MAX` bytes, so their sum fits =
+in `usize`.
+> +    let len =3D payload_0.len() + payload_1.len();
+> +    if len % WORD_SIZE !=3D 0 {
+> +        return Err(EINVAL);
+> +    }
+> +
+> +    let mut words =3D KVVec::with_capacity(len / WORD_SIZE, GFP_KERNEL)?;
+> +    let mut bytes =3D SBufferIter::new_reader([payload_0, payload_1]);
+> +    for _ in 0..len / WORD_SIZE {
+> +        let mut word =3D [0u8; WORD_SIZE];
+> +        bytes.read_exact(&mut word)?;
+> +        words.push(u64::from_le_bytes(word), GFP_KERNEL)?;
+> +    }
+> +
+> +    Ok(words)
+> +}
+
+[Severity: Low]
+Should nvkv_words() take &mut MessagePayload (or a generic &mut SBufferIter)
+directly instead of raw (&[u8], &[u8]) slices?
+
+MessagePayload is already a two-slice SBufferIter, and nvkv_words() wraps
+its arguments right back into one.  Taking raw slices forces callers like
+GspStaticInfo::read() to flatten payload into a temporary KVec via
+flush_into_kvec() and pass &[], causing an extra allocation and double copy.
+
+Accepting &mut MessagePayload (or &mut SBufferIter) directly and reading
+8-byte words until empty would avoid the intermediate allocation and copy.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D19
