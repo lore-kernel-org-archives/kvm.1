@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796651729;
-	b=MpIc6v8/c+nswPUjSRbPwFWKQx4J/TC621579Bjh8RbxvuCTnQ0dES4J4GbWufrzp9t0
-	 qsfIsGO4zNVniL3TNFeDz9lRvt1fpRMXpt/ZvWlIJLMORLDLaFsWoWIqievPlR9Gugl/P
-	 2mCqjMpKw1MuktclBHUt9bea4jOcsF9N6JWbOJ3O4WC8uzDPqJ2a1Tvc1PByIB1Sg24cP
-	 vOo0SOgFUh8DZtledlL6ItCj5cjJoSe+lYYtuaNzq7a6a+lmuG8BELzKDAf/pxXXcMQd1
-	 2g7OyE8SPw5Jm/av5yiCij/wQYs14IAcn1qfcshX/xq5gwF4POyNLyalWHdJ7XN07HA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651729;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=enFHZG4lPIWwRKNztFwvwtTa1z0eAIK6rTKDfQZZKTw=;
-	b=nxfFGDn0KRo0QNsg/bgz9LHoB7sMKDSNdykoqe16GkV0Fquk3vCBqgd3OWxe4+ZM5QQX
-	 P0kChrh7v2K1M8M4Sg2KndIRoH14pyDu1EfWeStxariT1PvoC06pmXSOetD/vme84TKTQ
-	 Vr1gnT0b7BjL3/TtRuXwGM8flOHqZutDy84OW+SPpsB+PXLAVnMYj0hR82i/1lLVM7CAk
-	 qdjkjWds5k2ZcBsihNJ0HXwLfy0bLBScQruElRCFFdznJj+sXhwTYr9YM1y95xvMvwkd1
-	 Fr0dzutYpKHZKhlNR0Wr6/7mZxIEFAjwwz9qCHEn2Tp4VxQ7c2D+/6ZUFKOHfIEO8TA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kLIcLbyw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.9
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012009.outbound.protection.outlook.com [40.107.209.9])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796651803;
+	b=iSNoygQQLhQ/cumAHY7/a6OvrV5gh7KnG4T/s9/RoDfDA/p/Fk6zWvw5sjw9x1G+P8f5
+	 wg6CKe9vAC5TAreO1DNxwHgZ6XMCUHPHw5BW5mozP4GL1czUIg/Pn+dfkEznvmNoIWQiN
+	 5HDGXh/1hJ65+DfVosIN978GtTyhsLdtWUzhlwSB0XVVW3qS3e4C7RnS6tTp5zE6zfOmW
+	 /P2aZ3Z/nKed/T3nvm+2TSvnrQKlNXp+pCeJVqgM78ACs7ZZ3PBrapiJeH8hMF263j7F+
+	 wazx7VgW8sKDKET5i8pRxOvORxJ80WFhLR/TV/YzyYUn7gJBjOM0uM8j4LAqxTQdYpQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651803;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=5H7QTm49rKS308rXfyumHrq9FNJZ8zwBukFYC7psamA=;
+	b=tdZ9AzzjJ8+sgkcNssPTHyv6AWHslT7ihEJtxyNiCiU6oGA1JVBMTCFbXdMym0gZlfUx
+	 MFJ2jFtyT/0pWMhrn9AsRoAXrvAZcZzcSVUAVxyjiUJkGhpeT0eAX64u8fUml9l/CNvcz
+	 cUwL5QmNDVdEx6dfgHytpGDXHq9LH5wJU/G1BU+a90l5wv9vBWW9tnUl/p99Q6/sYbCci
+	 ZogY/sVSbyckMv7GMwNoY2eEgxSG2/Iq+YmF3PYFTUU+3uLWOpPTmKF+99840tr0+zWik
+	 ubx+t6ffqDuN7Fx2G3p9sj/f6qhRHKfFcqLMfZU3oysbSpY0HeImcbZA0+sIENhGVMA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jw9e4QJk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AAA4606A31F;
-	Mon,  7 Dec 2026 13:55:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AAA4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1683606A326;
+	Mon,  7 Dec 2026 13:56:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kLIcLbyw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sXPA2wtQTsA8MMHM3e33MZ4DJHbBXC3Ab+2oSawbtzYQt5bFuMPjXKNobee1tkwp/Iuv4pDR+cG7NJaPngEU1nAMSYPKhzYtOETJ6DI4eNq7rvjkNG5NmUCD2+2sO4F4jwGHWPDPrx2cFdG3uvw+6e8HkGI04cW+XOh294RQsI+FQCkSokhH/+PEMxnDXjrs7ztDNpUiisdazyG/1wx5Qkx02lybIBkrYNV66nZQ8DYWR0JKwr3gIDcVzQTt4aCrI3MIlQDPytOWbvTPdsU3DdapQ9D8UTlT5mbRwrjhmBuzxOrlaG8WG7bB/a1RnkrvDXa4cfn9HT4QO6nh5KVmvQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=enFHZG4lPIWwRKNztFwvwtTa1z0eAIK6rTKDfQZZKTw=;
- b=MseDIQCkqhd8ElaEdWvvN3dGF8BliUHEiZkniQVyJOsMk36qMyhCUrbzT0B86wMWnWHecYI6A6k3DxJuT5AGRNsX+NpVmDAXTVOIf5qIeEUN26IB712vm/1cdCI62cjnIxbUMujZenXViGtsE1nVBGU+xozwfuygMlHU7t3n6eh19O+/1ckR0dEXpU57LgnruVtdWGmyr7IWFnXpQL9PEkI1Fogg2kiKktF27s4s47GUQimVxvgDl58uwpTDYTMc9BqaEgFk3tmGfdLZ+wJTdsay8MurT9324kd8VIng63d8qKe2C2clAGR1HNLRD9oS1HWooL2lFT2ihKosbHpOdA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=enFHZG4lPIWwRKNztFwvwtTa1z0eAIK6rTKDfQZZKTw=;
- b=kLIcLbywF4osmdsOguVhUqSwBeISKzP1AQ7IBRh2x+tt//CDEZuk5EbafeRfKQTG2+hieHOfSRN4zZtU1pqqZuXL5al5A2nKwHhXGvwHhynepn6S+VtTInaVnldzDNh7cP9EmToo3DxNIo4C87UKT2g+Fw8qrsQjhPEV7wJf3nG/Gd65FBufTa1NbbUQTOFUeurf+qcI7Rufayso1xJSx6ctChnFRmOEhOWMvs0IQd9VxCTE6ZwQT68CQakm9PUM2BEAas3yQD0uABmnMMeFgOj4o8HLgEhd9Y9zSw3GvK8PMmiyVARb24XGaZd22IsTL3gEDq6/RgCKsF7VviM10g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by SJ2PR12MB7962.namprd12.prod.outlook.com
- (2603:10b6:a03:4c2::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 13:55:23 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 13:55:23 +0000
-Date: Mon, 7 Dec 2026 09:55:22 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: Peter Fang <peter.fang@intel.com>, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
-	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
-	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
-	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
-	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
-	dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org,
-	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <20261207135522.GA4186851@nvidia.com>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
- <20261130202539.GA114472@nvidia.com>
- <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
- <axKOsolwxcVp0oxE@FV6GYCPJ69>
- <axL5AoaIN8KYeaT8@intel.com>
- <axa5KNdTgiGop9RV@FV6GYCPJ69>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axa5KNdTgiGop9RV@FV6GYCPJ69>
-X-ClientProxiedBy: YT4PR01CA0349.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:fc::24) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jw9e4QJk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67AFB1F00936;
+	Mon,  7 Dec 2026 13:56:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796651803;
+	bh=5H7QTm49rKS308rXfyumHrq9FNJZ8zwBukFYC7psamA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Jw9e4QJkcnNxws4N5kRxIMu86pKrEqDU4EKC+CyalTzA3NIpKcIbwgAH2LYQ1U5xA
+	 egcbLojaCUnCd3UIccoXFxE5uRgavy96UHCv43Nf5xB99Muc8K7eU5n+m+F5qJpXUt
+	 6ZQ7e2kSc7cpUHwqGdIDXNEegiZ1FgjkEhBt6sAxBLm0Pb5j2oyh5bvKHxy9CPlWjx
+	 ceb4XpcZMVrQbGFuZS/KkZyWbQtFrQ1qX8FvtQvCQOKkGRemB7CDTneWQUMaChGpUn
+	 awCFkcIAig1xCNzt2KOU44GPI6FWi+6oja3F4ueANS0m/WADWtNUjDzFsqyEvZhaSD
+	 H58Qu8pBVYWzg==
+Message-ID: <sashiko-outbox-254185@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v23 07/14] PCI/TPH: Add pcie_tph_set_st_entries() batch
+ ST entry programming helper
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chengwen Feng" <fengchengwen@huawei.com>
+Cc: kvm@vger.kernel.org, linux-pci@vger.kernel.org
+In-Reply-To: <20261207114818.44003-8-fengchengwen@huawei.com>
+References: <20261207114818.44003-1-fengchengwen@huawei.com>
+ <20261207114818.44003-8-fengchengwen@huawei.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 13:56:43 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -116,116 +60,155 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|SJ2PR12MB7962:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1f6e25be-c8f2-4484-36c1-08df5469bcfa
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|4143699003|11063799006|6133799003|18002099003|22082099003|56012099006|261022105027099003|261102123227099003|261022115727099003|261022075727099003|261022113327099003|261021130227099003|261021123027099003|261026121527099003|261021121427099003|261028144727099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	BORBiykUTCEG3EX2cdg5eOmmiVsV5eMp8BXr5hQSjTTxeMATRay1pNm39J6dryHT0yUr+rj+tBX9A64JTIfr7HvrYACsM9o4WImARQm+hZrqh+bMIxSzot2pWUZjKv/f2uga3gr6R968DrsIL7Bb0mrVPKk39qo7dntWJRJa11alS/F2ET/jjb7nM8uz9XQvOz484A152zSmiKlb9w4KDpZAZUWqM2CYgRR+Pn+4FwJzGegGnVyjN6pbxIE+tI7m7sjinziHtOZ0Mj42kDWz1JW+vIA/OQccEM82D9e/WCCPXEZ6YCmg7KqKMepCpQtjZP0TA0HPOoNglcoRhdGuTUWmePQd9hkPXgdxa/szuDH/5miHVoyWQx6pWllK4nUhG58PtHUuEgj068Q75NZff4qPJGQ1VF1n9Kau7onNea7250r4Ol3CuBo7gwhFyZ/PjOdqVC7rOTRCLXOYjEdicVd/L4oafURDkEDRVDnrUZJs1wrpqDkdsDDLWLcjVKnWUSvIFWlIY+i2qSe+EXZJXXBAVbgd2GWVbSVIFUMhKJAcaUByUCULQW1HuuVn6UfgeTs6V5s9VH3m7IzEtt8fbRh8d9a60ykHQ2tioopx3zg+tTc58l5DXy0dMzvm2qsnjYWPK8gTFhNdJkwjLs2o+tEew0vP/eumF4zLLODKNiM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(56012099006)(261022105027099003)(261102123227099003)(261022115727099003)(261022075727099003)(261022113327099003)(261021130227099003)(261021123027099003)(261026121527099003)(261021121427099003)(261028144727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?CkvNqi0Y7W/Sj3K/yYIzhM7MKt61y7GVIKqdJ32Er/gETd/hFkoryF4gFyvJ?=
- =?us-ascii?Q?oXZSFlzRcz5ShRxq6SwgzqN/wiNRORfZvARBIwO3m1d797aS9Pf+qaqlXCrH?=
- =?us-ascii?Q?GCI9bSJ927ZMQ7+A5pwbMlgBACt38XK2/BK5M42o8nzEUu34e29B9XfAg4uv?=
- =?us-ascii?Q?18lynmxSZtSJVme+BRDspV13aIlvrE+HNbhyA6v3CqqDsNA4XDXJUVRogTSh?=
- =?us-ascii?Q?ZU/0ZDLjlcJk3h9AUQLyl5wDRv9YIlrR2lCgujp6K+Wdv34T/M+48I+eQ99f?=
- =?us-ascii?Q?P9Wp+vrm6rF+DpOFLnl9XQzRWYSx84s9jfvTCX+pOMLOovwsYJ8Hsu/aNwno?=
- =?us-ascii?Q?C3ZXd+W9OvMEuBqdsF6tRMuvsLH77oUa4QytFgVLstOo8qO5aikEEFDZhXw/?=
- =?us-ascii?Q?Ve/vMQ70q36iNTyrJFmau4W9BeFJm9x6gPL0hXKMz8WopyWH+fchjcKXLai8?=
- =?us-ascii?Q?/YGnnzFBesnec5Lh6jBIEpvT0oHE08sUHzJaS0sk8zXbUcrT2GbdAjhmXd9r?=
- =?us-ascii?Q?rBhyyR8dHjEquU9ayAhYef6BHy1nh0pKJDXt5To144HYbJzrNB3HBZTTWt/L?=
- =?us-ascii?Q?/EvNLUy9bHCx5MV2rocpknLxDk0K0AWSpxd1pYS3Yol7hgeTgYK27ANHnSiJ?=
- =?us-ascii?Q?8ASaBf1tYfCy9+T7P/6H/BA+zNXVt1cKHBaM54L83GfRxxHQCl8Y9/16UiiM?=
- =?us-ascii?Q?j0cVjvEJt3oHTMkY5Otkyo35Z58wjNnmOhJ92xaepwfdV+WGkNjpwVzRmMtH?=
- =?us-ascii?Q?Y7elvFLHVk00yw1TitCrQ/oeuZFmSbvKsScbyYEs7FhTUZQyqNMl4r3Jrfj4?=
- =?us-ascii?Q?P4d6yFcXoUFuFI+Ci4dcjmV/jVVhWIsCr9i84kxadq6nKTxlMfd2xc7RAVz6?=
- =?us-ascii?Q?n+xF8b4rG3vBKXyDAdrCG3LstUp6aK6jNzyvEtgh7kNrQ9wJz9lkbc6Zxi96?=
- =?us-ascii?Q?qSGdRBezSslelvmgtxGvT2oJ4dQXo4FdM6APSqrXZmYLexHY9Ez1Ols7ry5I?=
- =?us-ascii?Q?WNfptpo5zIqNDxpJSRsqZ0et2ep3OQYb23Ii5gTjqFBqjrjF3f2594GYre4z?=
- =?us-ascii?Q?73coQm2BLB1J4p0ugu9u+RvExucCD7VlMctJzf4NNaoixIJtBlPkjnnMQDdi?=
- =?us-ascii?Q?Q8KFfY0mGFXs4XoSPht1o7B3p9dHTv7y7SRoM8+k4P0rERf3gMRZkL0OrMC2?=
- =?us-ascii?Q?ghwHcpmgURQs6hZoWXiHdmCxgKYGo4UGKGTkumL1nVnOli2mshpbir0LJE7Q?=
- =?us-ascii?Q?s8ptePRzgQBR3D4LP4rJfIwwcW5siLqEtuDs15akb+opDgsaZ94h3peCGXQR?=
- =?us-ascii?Q?jjeLXNeMFEgEdZVGMFZ0haEqUNXhYNP/FGpBgtgiOfjWFh9EZJ978q7eMl0r?=
- =?us-ascii?Q?vBTfAvl21UzyGJrO80OFUeTvv6eJd6zjeGRqzKC1gS7pPFKjMmQp5WNNtTY5?=
- =?us-ascii?Q?Hy0fvh7QRUgJ6Lc+Kp+flFA9zYd4vFsQuBem+xpZRjccP/ITStGfzdMsrBTT?=
- =?us-ascii?Q?hmzWSNZ+G4VgC45D8gNun0O8Un+bnONJeqo5I0nray4X8HhPhFrW8Ih6N8vk?=
- =?us-ascii?Q?kU9G7KGmCnowDHtH3O31fb0D8f1Ikg2Zr9JhUv6JFYtoECcmxA/UB4nKBJSI?=
- =?us-ascii?Q?ZyPmlDUR5vzjoKg5xS8BbB0XCTyUVvHmZkdr4pfHFM/mA5YZwU6ik6NtYlG9?=
- =?us-ascii?Q?NHp2L5Vscy46k3ifW4qIFtpzeVvlHCwSC0kD2jZrBl1nISQx?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1f6e25be-c8f2-4484-36c1-08df5469bcfa
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:55:23.0651
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: shLQDJ9R+WVO89TG+ngs65VN/Z+3chim7CUmpVAnX2xTHBe5TVRrL2odHkCEavsU
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB7962
 
-On Mon, Dec 07, 2026 at 02:49:22PM +0100, Jiri Pirko wrote:
-> Fri, Dec 04, 2026 at 06:31:46PM +0100, peter.fang@intel.com wrote:
-> >On Fri, Dec 04, 2026 at 11:00:51AM +0100, Jiri Pirko wrote:
-> >> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
-> >> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
-> >> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
-> >> 
-> >> [..]
-> >> 
-> >> >>> >The comment should be improved to define what consitutes a 'format'. I
-> >> >>> >was advocating that the format should define enough to check the
-> >> >>> >signature and the challenge universally.
-> >> >>> >
-> >> >>> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
-> >> >>> >
-> >> >>> >Poking at the IETF RFCs with AI a bit I think it should be described
-> >> >>> >as "CWT EAT" in this language. The EAT RFC defines the location of the
-> >> >>> >challenge and uses the CWT packaging which defines how the signature
-> >> >>> >is placed.
-> >> >>> >
-> >> >>> >I think ARM uses this format too, IDK what AMD uses.
-> >> >>> >
-> >> >>> >The EAT itself should have information inside that describes the
-> >> >>> >"tdx-quote-1.0" idea, so we don't need it externally.
-> >> >>> 
-> >> >>> Perhaps we need 2 attributes, "evidence-packaging" and
-> >> >>> "evidence-format"? This is a bit unclear to me to be honest.
-> >> >>
-> >> >>I think for now we can just have the packaging, the "CWT EAT". It is
-> >> >>supposed to be self describing so userspace should be able to
-> >> >>understand what it is after looking inside it.
-> >> >
-> >> >Okay.
-> >> 
-> >> Actually, how do you know that quote-dice is "CWT EAT"? I wasn't able to
-> >> find this anywhere. Could someone from Intel jump in and point me to
-> >> where this is claimed? Peter?
-> >
-> >Hi Jiri,
-> >
-> >The public documentation is not out yet. Intel should publish something
-> >in the near future. The DICE-based quotes will be in the CWT EAT format,
-> >but I think the exact details are still in the works.
-> 
-> Okay, thanks for confirmation. I will make this a generic cwt-eat format
-> then.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] PCI/TPH: pcie_tph_set_st_entries() repeats PCI_TPH_CAP reads
+  per entry
+- [Medium] PCI/TPH: pcie_tph_set_st_entries() drops PCIBIOS error codes
+  to -EINVAL
+- [Low] PCI/TPH: pcie_tph_set_st_entries() logs ST table for invalid
+  table loc
+- [Low] PCI/TPH: missing locking and context docs for
+  pcie_tph_set_st_entries()
+--
 
-But just to be really clear, use of the cwt-eat format would require
-that the eat be self-describing, ideally in a consistent way.
+commit 776b2a74699b44047872e032f91ff9b56a463ffa
+Author: Chengwen Feng <fengchengwen@huawei.com>
 
-IIRC there is a standard locator in the EAT that you should be using.
+PCI/TPH: Add pcie_tph_set_st_entries() batch ST entry programming helper
 
-I'd really be happy to see drivers come with dumps of what are in
-their tokens before we allow them to use these generic
-interfaces. Just so we know it is being done properly. Maybe that is
-too much of a dream..
+This commit adds pcie_tph_set_st_entries() to write a contiguous range of
+Steering Tag table entries while disabling and re-enabling TPH requests once
+per batch, and turns pcie_tph_set_st_entry() into a wrapper around it.
 
-Jason
+> diff --git a/drivers/pci/tph.c b/drivers/pci/tph.c
+> index c2ef795f45962..da5459a504780 100644
+> --- a/drivers/pci/tph.c
+> +++ b/drivers/pci/tph.c
+> @@ -311,21 +311,24 @@ int pcie_tph_get_cpu_st(struct pci_dev *pdev, enum =
+tph_mem_type mem_type,
+>  EXPORT_SYMBOL(pcie_tph_get_cpu_st);
+> =20
+>  /**
+> - * pcie_tph_set_st_entry() - Set Steering Tag in the ST table entry
+> + * pcie_tph_set_st_entries - Batch set Steering Tag entries in the ST ta=
+ble
+>   * @pdev: PCI device
+> - * @index: ST table entry index
+> - * @tag: Steering Tag to be written
+> + * @start: starting ST table index
+> + * @count: number of contiguous entries to write
+> + * @tags: array of u16 tag values to program
+>   *
+> - * Figure out the proper location of ST table, either in the MSI-X table=
+ or
+> - * in the TPH Extended Capability space, and write the Steering Tag into
+> - * the ST entry pointed by index.
+> + * Disables TPH request while programming @count contiguous Steering Tag
+> + * entries starting at @start, then re-enables TPH request upon completi=
+on.
+> + * On any write failure, pcie_disable_tph() is called to disable TPH on
+> + * the device and a negative error is returned.
+>   *
+> - * Return: 0 if success, otherwise negative value (-errno)
+> + * Return: 0 on success, or negative errno on failure
+>   */
+
+[Severity: Low]
+Should the kernel-doc for pcie_tph_set_st_entries() document its locking and
+context requirements?
+
+Because the disable, write loop, and re-enable sequence on PCI_TPH_CTRL is
+unlocked, callers must serialize concurrent TPH operations on the same pdev.
+
+When the ST table is in MSI-X space, pci_msix_write_tph_tag() also takes
+msi_descs_lock (dev->msi.data->mutex), so this function may sleep and must =
+be
+called from process context.
+
+[ ... ]
+
+> @@ -344,30 +350,47 @@ int pcie_tph_set_st_entry(struct pci_dev *pdev, uns=
+igned int index, u16 tag)
+>  	set_ctrl_reg_req_en(pdev, PCI_TPH_REQ_DISABLE);
+> =20
+>  	loc =3D pcie_tph_get_st_table_loc(pdev);
+> -
+> -	switch (loc) {
+> -	case PCI_TPH_LOC_MSIX:
+> -		err =3D pci_msix_write_tph_tag(pdev, index, tag);
+> -		break;
+> -	case PCI_TPH_LOC_CAP:
+> -		err =3D write_tag_to_st_table(pdev, index, tag);
+> -		break;
+> -	default:
+> -		err =3D -EINVAL;
+> -	}
+> -
+> -	if (err) {
+> -		pcie_disable_tph(pdev);
+> -		return err;
+> +	for (i =3D 0; i < count; i++) {
+> +		switch (loc) {
+> +		case PCI_TPH_LOC_MSIX:
+> +			err =3D pci_msix_write_tph_tag(pdev, start + i, tags[i]);
+> +			break;
+> +		case PCI_TPH_LOC_CAP:
+> +			err =3D write_tag_to_st_table(pdev, start + i, tags[i]);
+> +			break;
+> +		default:
+> +			err =3D -EINVAL;
+> +		}
+
+[Severity: Medium]
+Does calling write_tag_to_st_table() inside the loop undermine the batch
+performance goal for PCI_TPH_LOC_CAP devices?
+
+On each iteration, write_tag_to_st_table() calls pcie_tph_get_st_table_size=
+(),
+which calls pcie_tph_get_st_table_loc() and reads PCI_TPH_CAP a second time.
+That adds two redundant config reads per entry (each taking global pci_lock=
+ on
+architectures without CONFIG_PCI_LOCKLESS_CONFIG) while TPH remains disable=
+d.
+
+Checking loc and bounds only after disabling TPH also disables TPH and can
+partially overwrite entries before failing on an invalid loc or out-of-range
+batch.  Validating loc and reading st_table_size once before disabling TPH,=
+ as
+pci_restore_tph_state() does, would avoid both issues.
+
+> +		if (err !=3D 0) {
+> +			pci_err(pdev, "failed to set steering tag: %s table, index=3D%u, tags=
+=3D%u, ret=3D%d\n",
+> +				(loc =3D=3D PCI_TPH_LOC_MSIX) ? "MSI-X" : "ST",
+> +				start + i, tags[i], err);
+
+[Severity: Low]
+Will this message misreport an invalid table location as "ST table"?
+
+When pcie_tph_get_st_table_loc() returns PCI_TPH_LOC_NONE or a reserved val=
+ue
+(such as 0x600 on a link-down config read), the default branch sets err to
+-EINVAL and the ternary logs "ST" even though loc is not PCI_TPH_LOC_CAP.
+
+> +			pcie_disable_tph(pdev);
+> +			return err > 0 ? -EINVAL : err;
+> +		}
+
+[Severity: Medium]
+Can this drop specific PCI config-space write errors to -EINVAL?
+
+write_tag_to_st_table() returns the raw positive PCIBIOS_* code from
+pci_write_config_word() (for example PCIBIOS_DEVICE_NOT_FOUND on surprise
+removal).  The pci_err() above logs that untranslated positive integer in
+ret=3D%d, and the return statement then collapses it to -EINVAL.
+
+Converting the error with pcibios_err_to_errno() in write_tag_to_st_table()
+would preserve -ENODEV/-EIO/-EFAULT and keep the logged ret consistent with
+the returned errno.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207114818.4400=
+3-1-fengchengwen@huawei.com?part=3D7
