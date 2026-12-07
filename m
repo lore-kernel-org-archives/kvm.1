@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660821;
-	b=Z7FACsVZoGn2ptO5GZJdzkad0H/5hYPVS2xyWC137Hh8OXtEn6FF3LdV137/30GIBxUs
-	 n/Uxkv5GjnQ5NyfysWgeX7J5z5WgiLHpZStOO79O4tNsyfrBNm1Z7dtTxu6L3fX7gC0Fy
-	 AN7MC6ZKxjqQdVT9rsClNtjI7M3hrkUgWwB0buAuhTpAmtdtIe4WvUrDMUFAQaXnY2S+E
-	 dDZlgQgk5nnU8hJKat/GpNRn9hAT9azGl5t20GszDbNgs/C6C3KmVp84qVm+MCVuwQwCq
-	 b1xub49ONV+BxaKz/BEmIcTnzNScxuNCfOhq15e9F3OFN8Mfpj50+CfbKCNtFYFEbGg==
+	t=1796660902;
+	b=dPYiLKZn1EZNteEAdS+2OHYAnEAcIfYGrIS43sloB2imEUZiHP5/ilSsd2NdLm5pR7Gd
+	 gDl8UCxIfHS2J1Xdvy39AOZ70en85H43xlfD0lKorLClryT/xw7zemUy8UvlxdvWpAd1u
+	 e0dcBgviWEMfj7HvyYfNF9LeVr9ejx1sjFnIbmu5Dm7PdohVDAEab+ATq0+/INgQjHzUx
+	 JVUiYKiROHXpF6P+kjXOfZpy/TVIZ7F9idvMUHF1AVK4A6GHQcLNUgw0iASKUnZjplJqg
+	 0J83LVaBRr9NTIpQMfuCC3V9PR7YiUvnDBcVBJ5YSIsk0coZHdHCPL9HWZyuMynO9Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660902;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0+MDG5K/bt3J7uOlc9KXwZ4/xVz+6lHJR+xmdGtGf/s=;
-	b=SxIM1Ww4Wxh0xn98Im1ihVFpP1CFzp+XooA3JW9eOxi0d/V7PgVK/cU7eFZX33zkKWZI
-	 YaC3QrD30ZaRJn68eLt0XavAVuKpo6w2F46O30I7qJdenUuInAdgUrbZwbq3gumZqPTFq
-	 kneKklr5Ad+LuO2tyilC9ebMURsw3Unr5sWUajzek+6lVqPJGGrg7Ik0Xbh3eMPfcboR4
-	 8DEyHsBkjXQGWNcQvdSLF6Bo0LgVr/67OslAUOl7Hkv1YWDPrpTv54H4Re7lBpUYgsRls
-	 +xN81/xUjJbEnRNMp+d93v0jjkoZ99ue/OV48xz5xKEU/MNznRNnFsDWaiGnWHzmXow==
+	bh=CBll9PqSB9m1xjV/n56jGVSuXI0HPYx2m4PFbT0Eo5s=;
+	b=V+sHz2zN37mtUrEYQGCmZJz/PUcWmetZyZIKqMEJBLsyjMgidF7H9vldLpsOONaFFMgm
+	 UHNExnvCyhG/RFBDIMfwOaGPQpRiTi8Nj/MsYmN+pfz+aMCTv3lVyfJBb4zhps9EiGIML
+	 vjqfvW4Tfs4b4Oxfn3kG/o02zTjttTNV1qSrZFj1vDKAcCUvr+sxoqMJmJ2fdZgdbyIPa
+	 I4fh0qOCAHEJsx4FyucZohohUm/FySOBxswl7Or7IyPx3HU2v+ARFq0U2+NB5S5XHct7h
+	 14IV2vJ+YzuFg3K8+kKzGSvM5Dib46Of3on6uagje07IAd/D1pAmjVkxGyO5/gwydRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NM3xI6ji;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHnq4mvM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9717C606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 16:27:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F6A2606A31D;
+	Mon,  7 Dec 2026 16:28:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NM3xI6ji
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4870A1F00936;
-	Mon,  7 Dec 2026 16:27:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHnq4mvM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E76971F00936;
+	Mon,  7 Dec 2026 16:28:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660821;
-	bh=0+MDG5K/bt3J7uOlc9KXwZ4/xVz+6lHJR+xmdGtGf/s=;
+	s=k20260515; t=1796660902;
+	bh=CBll9PqSB9m1xjV/n56jGVSuXI0HPYx2m4PFbT0Eo5s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NM3xI6jiwM4LtJIu1e8qX5ihV9oXqfp/q+/T89orAnPhn08gl412JpTpucUFVSj4u
-	 mAFkQh8dx5hhwBDyhEkCFNWKY7wV2dYoGg8+MbajbFlsiEN6U8wR0EmZsZ7G3oNNqu
-	 4mtv6N2aooA4RokBlz675JRKZT0EmjPzsZoiIa2Svc7dpyLpLv9V42DUIflvQdX109
-	 eKpbpbzMUnqL/DN6h1dy67ojppgz8bseOE5xSAaslDqknYFf8QmGL+ld0Sjw5Cp/9E
-	 cwZr6zvcn/NRdWBgqbgW8mvrhNugApOTco3UEqsaTkpj1UTOz1yIAt+s0oWkJ6/tj2
-	 g/xzsyhA5MzaA==
-Message-ID: <sashiko-outbox-254469@kernel.org>
+	b=SHnq4mvMXR4Fj6hwgne/hicqMivLpWfRTwM1vLCyvOjv6T69YB/ZL6qh1kYyzzBso
+	 jmmACGRCrfbhpJbtcZ2DaZRck4ditVUXUofK+BwvOsBxtncXm60+CvxQPNz4N0JMtB
+	 MsYT9r3XWN+94rieg7HgBWqC9my+Fo1wxz4G1FB4nv7jq8iN3O1HB4yBgbTHAAvWsM
+	 I4WslM4mo11dhfQzEtUo/TikwcSSODuQb8kxubVjY+ofoFAl/Z9JwaNaayvfKA95+I
+	 iWZ4VFHNnP9AKnC1P3CiiXKAeWmtAoMqF6P1wI0HQSJCIr8u7W6x7QpFgFQxXYE1TF
+	 oE6U1OW7SEiwA==
+Message-ID: <sashiko-outbox-254471@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 14/33] iommu/msm: implement iova_to_phys_length
+Subject: Re: [PATCH v23 14/14] vfio/pci: Expose per-device TPH state via
+ debugfs
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-15-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-15-guanghuifeng@linux.alibaba.com>
+To: "Chengwen Feng" <fengchengwen@huawei.com>
+Cc: kvm@vger.kernel.org, linux-pci@vger.kernel.org
+In-Reply-To: <20261207114818.44003-15-fengchengwen@huawei.com>
+References: <20261207114818.44003-1-fengchengwen@huawei.com>
+ <20261207114818.44003-15-fengchengwen@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:27:00 +0000
+Date: Mon, 07 Dec 2026 16:28:21 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,63 +61,116 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] iommu/msm: 32-bit overflow/truncation in
-  msm_iommu_iova_to_phys_length()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] vfio/pci: unsynchronized reads of tph_vcap and tph_opt_in in
+  debugfs
+- [Low] vfio/pci: stale tph_vcap left exposed in debugfs after open
+  failure
+- [Low] vfio/pci: missing ABI docs and stale comment for pci/tph debugfs
+  file
 --
 
-commit f861e609047b692a36f35d888facb049eeb4a9d9
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+commit 5450fbd7d00787b340bcf740f37bacd1aa9e62e1
+Author: Chengwen Feng <fengchengwen@huawei.com>
 
-iommu/msm: implement iova_to_phys_length
+vfio/pci: Expose per-device TPH state via debugfs
 
-This commit replaces msm_iommu_iova_to_phys() with
-msm_iommu_iova_to_phys_length() to report the contiguous length within the
-current supersection or 4K page clamped to last_iova, returning
-PHYS_ADDR_MAX on translation failure.
+This commit adds a read-only "tph" debugfs file under each VFIO PCI
+device's pci directory to report the effective tph_policy, virtualized TPH
+capability value, and opt-in state, and updates the debugfs init comment.
 
-> diff --git a/drivers/iommu/msm_iommu.c b/drivers/iommu/msm_iommu.c
-> index d79d5ff2a5517..abe9d4b6dbc70 100644
-> --- a/drivers/iommu/msm_iommu.c
-> +++ b/drivers/iommu/msm_iommu.c
-
-[ ... ]
-
-> @@ -558,13 +563,23 @@ static phys_addr_t msm_iommu_iova_to_phys(struct io=
-mmu_domain *domain,
->  	par =3D GET_PAR(iommu->base, master->num);
+> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci=
+_core.c
+> index 86c3f6ba5970f..5063dc69057d5 100644
+> --- a/drivers/vfio/pci/vfio_pci_core.c
+> +++ b/drivers/vfio/pci/vfio_pci_core.c
+> @@ -130,10 +130,20 @@ static int vfio_pci_core_debugfs_disable_idle_d3(st=
+ruct seq_file *seq,
+>  	return 0;
+>  }
 > =20
->  	/* We are dealing with a supersection */
-> -	if (GET_NOFAULT_SS(iommu->base, master->num))
-> +	if (GET_NOFAULT_SS(iommu->base, master->num)) {
->  		ret =3D (par & 0xFF000000) | (va & 0x00FFFFFF);
-> -	else	/* Upper 20 bits from PAR, lower 12 from VA */
-> +		if (mapped_length)
-> +			*mapped_length =3D min_t(size_t,
-> +					 SZ_16M - (va & (SZ_16M - 1)),
-> +					 last_iova - va + 1);
-> +	} else {
-> +		/* Upper 20 bits from PAR, lower 12 from VA */
->  		ret =3D (par & 0xFFFFF000) | (va & 0x00000FFF);
-> +		if (mapped_length)
-> +			*mapped_length =3D min_t(size_t,
-> +					 SZ_4K - (va & (SZ_4K - 1)),
-> +					 last_iova - va + 1);
-> +	}
+> +static int vfio_pci_core_debugfs_tph(struct seq_file *seq,
+> +					    void *data)
+> +{
+> +	struct vfio_pci_core_device *vdev =3D vfio_pci_core_debugfs_private(seq=
+);
+> +
+> +	seq_printf(seq, "policy=3D%u cap-virt=3D0x%x opt-in=3D%u\n",
+> +		vdev->tph_policy, vdev->tph_vcap, vdev->tph_opt_in);
+> +	return 0;
+> +}
 
-[Severity: Medium]
-Can last_iova - va + 1 overflow or truncate to 0 in size_t here?
+[Severity: Low]
+Can reading pci/tph race with updates to vdev->tph_vcap and
+vdev->tph_opt_in?
 
-MSM_IOMMU only builds on 32-bit ARM where size_t is 32 bits, while the
-domain aperture spans 0 to 0xFFFFFFFF.  For a full-aperture lookup
-(va =3D 0, last_iova =3D 0xFFFFFFFF), last_iova - va + 1 wraps or truncates
-to 0 in min_t(size_t, ...), setting *mapped_length to 0.
+Unlike vdev->tph_policy, which is latched once at init, vdev->tph_vcap and
+vdev->tph_opt_in are updated at runtime during open and close under
+dev_set->lock (vfio_tph_vcap_rewrite(), vfio_pci_tph_dev_init(), and
+vfio_pci_tph_dev_deinit()) and unlocked in vfio_pci_core_feature_tph().
 
-iommu_iova_to_phys_length() then hits WARN_ON_ONCE(!len) and fails the
-valid translation with PHYS_ADDR_MAX.  iommu_iova_range_len(va, last_iova)
-avoids this by saturating the inclusive range length at SIZE_MAX.
+CPU0                              CPU1
+vfio_pci_core_debugfs_tph()
+  read vdev->tph_opt_in (1)
+                                  vfio_pci_tph_dev_deinit()
+                                    vdev->tph_opt_in =3D 0;
+                                    vdev->tph_vcap =3D 0;
+  read vdev->tph_vcap (0)  <-- data race, inconsistent snapshot
+
+Because vfio_pci_core_debugfs_tph() performs plain unlocked loads,
+concurrent reads trigger KCSAN data races and can report an inconsistent
+snapshot such as cap-virt=3D0x0 with opt-in=3D1 during teardown.
+
+[Severity: Low]
+Can vfio_pci_core_debugfs_tph() expose a stale non-zero vdev->tph_vcap
+after a failed device open?
+
+During vfio_pci_core_enable(), vfio_config_init() populates vdev->tph_vcap
+via vfio_tph_vcap_rewrite().  If a later extended capability fails in
+vfio_ecap_init() or vfio_pci_tph_dev_init() fails, error unwind skips
+vfio_pci_tph_dev_deinit() and leaves vdev->tph_vcap non-zero.
+
+Because pci/tph remains readable while the device is closed, it will
+report that stale cap-virt value instead of 0x0.  Resetting vdev->tph_vcap
+to 0 on the error path in vfio_config_init() and in vfio_config_free()
+would prevent this.
+
+>  /*
+> - * disable_idle_d3 and nointxmask are writable module parameters latched
+> - * per device at init, so a device's effective value can differ from the
+> - * current parameter setting.  Expose the per-device (read-only) values
+> + * disable_idle_d3, nointxmask and tph_policy are writable module parame=
+ters
+> + * latched per device at init, so a device's effective value can differ =
+from
+> + * the current parameter setting.  Expose the per-device (read-only) val=
+ues
+>   * here for visibility; read-only parameters can't drift and are omitted.
+>   */
+>  static void vfio_pci_core_debugfs_init(struct vfio_pci_core_device *vdev)
+> @@ -149,6 +159,8 @@ static void vfio_pci_core_debugfs_init(struct vfio_pc=
+i_core_device *vdev)
+>  				    vfio_pci_core_debugfs_nointxmask);
+>  	debugfs_create_devm_seqfile(dev, "disable_idle_d3", pci_dir,
+>  				    vfio_pci_core_debugfs_disable_idle_d3);
+> +	debugfs_create_devm_seqfile(dev, "tph", pci_dir,
+> +				    vfio_pci_core_debugfs_tph);
+>  }
+
+[Severity: Low]
+Should the new /sys/kernel/debug/vfio/<device>/pci/tph file be documented
+in Documentation/ABI/testing/debugfs-vfio?
+
+The sibling pci/nointxmask and pci/disable_idle_d3 files were documented
+there in 586a989d8b0d ("vfio/pci: Expose latched module parameter policy
+in debugfs"), and pci/tph uses a custom multi-field format whose numeric
+policy values and field semantics are not described anywhere.
+
+Also, the comment above vfio_pci_core_debugfs_init() still only describes
+latched module parameters and omits the per-session runtime state
+(tph_vcap and tph_opt_in) exposed by pci/tph.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D14
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207114818.4400=
+3-1-fengchengwen@huawei.com?part=3D14
