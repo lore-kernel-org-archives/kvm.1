@@ -1,57 +1,205 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796622081;
-	b=2XcsGCMNjRFPHxhaDqJzV5MDdVEBJQObauAnJcroSxHvnOJ5h42rLS1PPgWtV0V7UXIR
-	 xp8iXgSVRonJNblMVLikKjC0A8R/LiNDoXb8IzoaD1viK+1C1m6YYT03uZW8srpijpnwX
-	 aMTd/Ui+K1qiUyvPZYAu9ePXoTjLEoRoWQQJlp9I9EK2YFiFj5zTn6AFoYpCnCgioi4Cz
-	 E/sLccBL2OMLjByl+kI5oeMdK0TXJ5aCyMIUvVp9uIXtfih4KbsrfxgOXn5UqjlVILJPa
-	 kQOugf3kObPEmjoJwApUg/afd8rsrvarXEC3eXg2SFnIvYF5lYsI+Yx15AQK56p5CEA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796622081;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=QYlfU3ytD4Kh0xcX215mRRg3oPyP4IwX3jHSBpGgDrQ=;
-	b=cOaAJdAWB6O/ck7401orw3FYR1/2kY2XDZgPfGS51p0H7XJKT/ao1jxtHkYvcyRkOyyn
-	 lkW929tGRLR6gyqZK22Kq0Zqv9ZPN8LH9iGa2RY2t5DJfo5TRH6UJA/v0dZZvPMwhjyZF
-	 Tv1ZT/35l4MgexYPj75N926Vwd7w+IPP5fnedw55bjF3XDV154rGE8A+a+IRr2/1gVdtK
-	 NvUKut5m7aIDkYRH5t7cf1yw/9eqRyUBx/RdC2i+q+cVb/9q3ZveB++Ww0a7VkrDhToCQ
-	 4QdGbkJ+cyUpsEnMZlDki047v9ejmvawTABczlXa6j9yHmNkqik3JdndWGA/ELhDkoQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfZ+6Pss;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796622470;
+	b=y+GpTrlT3Z+z6eq06MN5vkmyi9AOptYcgmBvAOAGwkavVLEjT2zOc+fai7WvEbyoyF3D
+	 yUF66fQCOdVQjNIL3vqjbks5yE8ps0JsJ8c8mjne5gIGIwYetF/azQNPdvdWaBb5tziCP
+	 WMtBTXWHrofWwwkIjZjhQOU8BlWEQq6LZi2MVZJ32ATXupnET50hoTIB2pNJvg0zxmUjv
+	 +7V/rWLPp5EhXS67wH277Kxhyk1ddEPYOLXAzEjn+c0RmvnyhMAd4TW+LNt8duJplItnu
+	 kTQKIbUz/mut4jjFgmBH6TycAsafnp50tk5UxkxXp/LP7nI6jnY8DtHar77jDsGJ0Kw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622470;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=CeOoiQQI89PSj3q2MlX6E4bx5fW1SHbNHP2Y9uIo1Qk=;
+	b=5XdKV1dHUyodyr+cTMKB8P0Zl5g+Mv3VPQB3iQ15KaD8rSFEJIjiKl2mPVHDwHNBEtyS
+	 JNiwOaBg4lHdLGjrpwPNNPf8V01YJtnWWA4MHbWuPJkguWcIezWUsbsfuL316Z9yEwXkz
+	 aO2BujPpYSgM0UVrFI2/AcS7B8ElDk6Ea+w8n+blCfpEy0wLPmMXDIQMtPEtkRsQCXNVX
+	 TRf1h7og3oZGxxRnQh1n3TlxFCBd581GFPk4H+E7tBOYDhby6J11AkZkMwQ03RM6ED4vT
+	 Kack5N0BnVKDO1OTv8FJ+TQ7uVAXPa9QFSMT35qEOfyRT1gi32ebLxYl9lYNLB0KPDg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bLgpknR9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D05606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 05:41:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E73606A31F;
+	Mon,  7 Dec 2026 05:47:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E73606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfZ+6Pss
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E3FF1F00936;
-	Mon,  7 Dec 2026 05:41:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796622080;
-	bh=QYlfU3ytD4Kh0xcX215mRRg3oPyP4IwX3jHSBpGgDrQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HfZ+6PssBv8DekXdjRb1TR8/d4TUU3ErAI6eotDmLYigrZnNXaNeY6rX6Twm9PvjA
-	 yIZWhL0cqqT6eYrz41ZTs7jlN/TiBVCD6SnD6ltEzhZnDkvcbmMeDZRe45n5ldNa1a
-	 mki+YaS7UF++BT8iI39AT4WECH51k9fMEGcp3BOqux+/Xe4PMltnLuWvTgiAKuCz3u
-	 FXrAB7kG3atYNB+NBIP4VJoIqnw7IV6qz27oIHka5zzPLN96A5QXo2HPCztyhkYqy8
-	 6bypmuAtQYb6MwepQx1I900EeklLyJ+rwEHVq/4N43gWeMCES1pwLVOPWgK04BLvjQ
-	 BmCrtgIX/1Zbg==
-Message-ID: <sashiko-outbox-253371@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v5 8/8] KVM: SVM: Enable Restricted Injection for an
- SEV-SNP guest
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Melody Wang" <huibo.wang@amd.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <bc0064a430e360c06643586724098275f5bec394.1794171754.git.huibo.wang@amd.com>
-References: <cover.1794171754.git.huibo.wang@amd.com>
- <bc0064a430e360c06643586724098275f5bec394.1794171754.git.huibo.wang@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:41:19 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bLgpknR9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796622470; x=1828158470;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=CeOoiQQI89PSj3q2MlX6E4bx5fW1SHbNHP2Y9uIo1Qk=;
+  b=bLgpknR9cYwFdzyhp4GDpx/wtC3cjahalGk7+lfezOQaYGpHQSz7EhPX
+   VT4FezV6hwxRoCVMSFgt5PeJLxLkzurIq9Akz1xm4DOIyWkvEyO/RLbp3
+   l828fda32V+Oq3bfMhOAPQX9I0xeSD73kif0BJ138xWbeoo/xIzff/kr1
+   6S8Og0NNNbg+7ibwc+Xj8+ZP1shYphlH9haWc7/Wu3JK9Iv5e7ne8d3Os
+   ZBczHTIEbfb0AdpH3ZWfX57PZ9Dd4Rh/kAmDwYl6NuqXRedYxjj5pV2kU
+   z8xQji8xCrR3pJQV+B0dkN8/pO2ioaNbFZr0QMC8iYQ5XWIV4QmaJZsSr
+   Q==;
+X-CSE-ConnectionGUID: ySn5ga/bRKW3Vfib7EzBng==
+X-CSE-MsgGUID: 1/+bxKAkQwecsDmnXEwnbg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5444929"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5444929"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 21:47:49 -0800
+X-CSE-ConnectionGUID: BNEc2OkDQte5OQJcKR2Uzw==
+X-CSE-MsgGUID: FcRYMxRAS/y/fj2jj9FqwA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="16241977"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 21:47:48 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 6 Dec 2026 21:47:47 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Sun, 6 Dec 2026 21:47:47 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.42) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 6 Dec 2026 21:47:47 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DhR7jS1A6atKRKiQLoYKAXUucZcG0fK6KyDqnSzZXITIQ/U6JrP66gOdonUtdPlbIUrLMoY6xYkNlbUKxABll+8nS93XOa+F4aW9r8MeabMlTXg2c1yRAVP7eH20eG0PHBggpgCrt3vy9fNEcbZn8zbXhq8cywSEDbZ3sISEtLEm1k7GLqmkNIKWuXzUSfY3dbn6OVsgyuFpptRGu3CaPdLw3b0GjzaAdRPS+/+uwjjYXkLhUcHEKxa/eCN+OmTVB7R4GV7Rjemj3nAHQPyWDLvHPETJq0iUDItyTdu2b/iGyuQ7iwxkbtPPnTfXDIWKCU8UwvgmLyAtOEnY15EGeg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=CeOoiQQI89PSj3q2MlX6E4bx5fW1SHbNHP2Y9uIo1Qk=;
+ b=yBqtZtE2wa47zkk4WWBPwIuSQkoUriVoOnisPDRdRueyn//udkXqu32osAKEu3gLI7wHrz7TEn7eWvab2R4/MJJTCQS6tdZYrhUHRuGTb0cOy2/UOZ9fNSGZPfIg8bMWf2qnKrYg7H70HdsAPKTZ1njHkKd6uqmPYVan0f8PoVEb7RK99cfC3mYOHMtUwdJam+ESroJYsgUBjOgECLlVEFZU69tFDFKd8QACNnIKe+Qxj1rD//4rKOlfcV1YO9nZKFKoll5/gQkSEdnzs3Mb15bRdg3P6qj2r3l/+2o+XcFWdNIDP5JI7Gqoh2YgOPJIyAV0i6ncnJfREthzgYFMJg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
+ by SJ5PPF5DFCDEDFC.namprd11.prod.outlook.com (2603:10b6:a0f:fc02::82e) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 7 Dec
+ 2026 05:47:44 +0000
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
+ 05:47:44 +0000
+From: "Tian, Kevin" <kevin.tian@intel.com>
+To: Aneesh Kumar K.V <aneesh.kumar@kernel.org>, "linux-coco@lists.linux.dev"
+	<linux-coco@lists.linux.dev>
+CC: Alex Williamson <alex@shazbot.org>, Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, Catalin Marinas
+	<catalin.marinas@arm.com>, Jacob Pan <jacob.pan@linux.microsoft.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Jonathan Cameron
+	<jic23@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, Krishna Reddy
+	<vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>, Nicolin Chen
+	<nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>, Samuel Ortiz
+	<sameo@rivosinc.com>, Shameer Kolothum
+	<shameerali.kolothum.thodi@huawei.com>, Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Suzuki K Poulose
+	<suzuki.poulose@arm.com>, Thierry Reding <thierry.reding@kernel.org>, "Vasant
+ Hegde" <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
+	<yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
+	<herbert@gondor.apana.org.au>, Jonathan Cameron
+	<jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>, "iommu@lists.linux.dev"
+	<iommu@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-pci@vger.kernel.org"
+	<linux-pci@vger.kernel.org>, "linux-tegra@vger.kernel.org"
+	<linux-tegra@vger.kernel.org>, "patches@lists.linux.dev"
+	<patches@lists.linux.dev>
+Subject: RE: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU backing
+ with a tag
+Thread-Topic: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
+ backing with a tag
+Thread-Index: AQHdfLUlCtOGZZzz9EaVDDeUKDc1pbdK4cdAgAGk/QCABJsQQA==
+Date: Mon, 7 Dec 2026 05:47:44 +0000
+Message-ID: <CO1PR11MB4835E28E0DD69128E26D11BC8C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-15-aneesh.kumar@kernel.org>
+ <CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <yq5azeul1pfl.fsf@kernel.org>
+In-Reply-To: <yq5azeul1pfl.fsf@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|SJ5PPF5DFCDEDFC:EE_
+x-ms-office365-filtering-correlation-id: 41151188-1b78-4b02-d67c-08df54259d6f
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|11063799006|4143699003|18002099003|22082099003|10067099003|56012099006|261022105027099003|261022075727099003|261026121527099003|261028144727099003|261026140227099003|261009223027099003|38070700021;
+x-microsoft-antispam-message-info: cP7hhMMqOGgTUjUR+AdZ5W1OLGAcR+AP5Ou7rTFwXJRGGRndTIyOOtvWHE+ZDk1mOi2Di4c1g1g+Z4cXXiYGWU1tOZPietV+DDxQOBpQBp3QuiefzJ6DPl5yLHRyfbionzAZ/2BHAA4aF4IMqUafALv0aLgU+/pLVrK9dpGRGidt9ZIIm/IsABLp/eg1b4/LPL6PgvfpavLJFQGdrY98/X0VnkA7tYG2fU19xfKTmf1K5f4UIu3I28TWSgbo8Cw1vZF4YuXmh4ODnJ0MiFlqYhAxdfcpwEvu6seAJRF1eOpLZ+gZFxlAbABMwHwOupNy8AcShFOV4lYmZovGAIoj1EDak+O75Zzsu+iZofh1qLWhfj1FU7vaI2k6pgfaSiwyNN+PzIb+tKVNaJJMTzd3/i4TQKNeEv44U4eYYI4xK885d2fNb9ZB9bIzPxt99JULwko9JooT6h25T9jWUe6iR8C9PzGJ8SyeadYMLNRr6+7T6ila9q9OAE0Y1bGblZfGWlXi4MUJJ655yGjAe+rkThaY7k4oDP7ifYGCwLY3q/WXtUfhQSkCEY8RQR0KdIeDkyOnae28wlakzIhU8/USMoKRj3bl6NmM34CenWTDlBd12/v2VUDF9maZKErAWFyZHv4oS0J8NByVQHFtqLMLAM4qHMx/ysOvTzAlzy6/+LF4f577h2jAHHoEd7mJIyJD
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(11063799006)(4143699003)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261022075727099003)(261026121527099003)(261028144727099003)(261026140227099003)(261009223027099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?VVVIMmJnck1wWDU4aUxvUEV5ektTaXV2UjlSUkNVeld2ZnEwZktFOFdOajJz?=
+ =?utf-8?B?SXdROFFEd0VCR3hSL1Z5NDNCOFl0ZEQ4VHlOQVpDbldiMWVLVjJZaFZXLzd2?=
+ =?utf-8?B?cjNhY1EzSEJFUFN5TksvUGxlZzNGK05rUnBPUVkzTmZWUGh4NXB6eWd5Mjlo?=
+ =?utf-8?B?SlVQZVVUeEk5QlNJa2ZpNCsvbFpyUEZmaWlrWkdkVUY4bkI1L0I1c0w5TWI1?=
+ =?utf-8?B?REd4aXpzSlRZUFVwSkR0dDJWcVB0cVhWalprUk1pdFV4MU5LSzF2RXUzNStx?=
+ =?utf-8?B?UlhDajZhYSs4bS80dm9vaVdtN0thUytTMHZCYlIzM1Y4Ym04a3VnSUNaWWV4?=
+ =?utf-8?B?cEZPeS9Pelc1bFJtSjYyZllvSkhQWExOS1NyOG84dFZhQmFwSjUyMER3dzdy?=
+ =?utf-8?B?L3BQMmhtanU2SE01VzJVYStaMm9za09sRTRQNm5LQWNWTlJIYWZSUnRNeDhF?=
+ =?utf-8?B?bUNNQ2dKODNJck5lZGw0STlYTVBMZWU1cjRiZTJKdHZZWHNRczAyWEV5YmFQ?=
+ =?utf-8?B?S2tLTGpWMy9RcEZEaEVYUm5CaUNUM3lEaklPUm1XYlFEemxBb1p1emJVRG53?=
+ =?utf-8?B?UUhKRlk2bmVmOFJTZG9wdDlyMWZMVkZNdm1ScXFzdFJRV0lqVUZMbEhFZDlo?=
+ =?utf-8?B?Y011d3p2N3VpS2tUSTFQYzQzaXdWQzRhTEV4MnhmTWtPU3RSbTVlVjkrUlFp?=
+ =?utf-8?B?cnZjTzE2L2dKaGR5T2pDeWhhQmpGdzdWc25aTC9WMS81V0FQTG1IamMrQUtK?=
+ =?utf-8?B?QnErajhidndINzZVTmZDR2N2VzBGa0dUQ21yWm9RcTRwRmJmT2h1QUVKTHZ1?=
+ =?utf-8?B?cnpkekxQbWd0QjA3dFBlcnJoQ1lpZGFlRVlJY0N6R1ZYSC8rMDBrcEJibGla?=
+ =?utf-8?B?cHk3Y1QrckZBdG9JT2FhWFJINmVaQlVCWE9nNEtuUE1PcFFzSTBGNHBKOWZm?=
+ =?utf-8?B?dXE2RUhhdG16THRrTlVPcStrdDR3T2dsTXZDUDAyaklBa3RRVWNlUXFDakM0?=
+ =?utf-8?B?Z0h6TlRKbGhHa0puSUN0UGYrR3VndTJTbURRWFJTaGN0Y25kelVkcFJpWWoz?=
+ =?utf-8?B?WHA0OUVaYUFaY3FsODZBRmgzTFpUOTRua1JHUTRoemhxRnpaY2ZtYm9JYlRV?=
+ =?utf-8?B?Zlc1TG9RTWhmaE0ybDNhQzNwbWYrZHhJa2tmdFl1ZktGLytIQkoxL3BNQXlj?=
+ =?utf-8?B?Y29TcGR6alpPdXRuVFljSDA1bnpDS255T0FNTWM1c2pLSGxTS1dUQ25KYUhF?=
+ =?utf-8?B?cE1qbDVIUStScWIyOTFmcHlUTTNsZSsxMkE0elA0MTRVOFlpU0RkNUZLMUlm?=
+ =?utf-8?B?L01WOHFyeWo2cm4vTy9HT053RG9YZkZnOURSZjlpUGFQaEQrQ1lBdThhdlB2?=
+ =?utf-8?B?dDNLNUZQN2xrUXdtRTZhSzU2RlJyYWgxMHlFVk1mblpvcGpxQzZ0cFJSWFlD?=
+ =?utf-8?B?NE4wVU04Q2loSVJhTHJ1R2ROMnM3WHhOUXJQU2RGZTR5SlZWVHVYUXVjZHZa?=
+ =?utf-8?B?K0FKZUdUWkJNMGIzbnRpZGpES2p4ekNjUW4vNVBIK1l4RTJDamJnbDdHSEl3?=
+ =?utf-8?B?VzY2SUlEWTRrUFdweVNLZTkrNkZJTXFYTkdKdnp2SW9PNjJ5S1VQY3JlRzlh?=
+ =?utf-8?B?TG5oeSs3SGRTWDB0SjIwZmFwejM4ZHZTbExIMkFTV29BY2pnY3BKKzlIeXJW?=
+ =?utf-8?B?T3lLa0ppRmpLL05JUFNpTnRBOFVSWkl3czhGVGU2SmhNbm5DU0VvNjR3UWZ6?=
+ =?utf-8?B?ZDFBUkpKc215ZzZadFJXcFA4ZG1jSDlIdXVRU2E1YTVzd1pVV2xkV0JEVnE1?=
+ =?utf-8?B?QkUxWGlLZkowZjJnYWdUb1EwOTRmRzgzTjF0MlludElBeVl4UE1iNGJvRGVl?=
+ =?utf-8?B?bTNyUFUwaU13VFhrd2pEN1UzYjF6SmltVW1TMTExOElxdlRwSTFlMGpUN2xW?=
+ =?utf-8?B?SjNxaDJ6aklvdlZsMmgvYnkzL3V4REc2eUFnSWJTL0o1VzF1ZEFvNDd2WGUr?=
+ =?utf-8?B?Ty9LM2ZlL0k1YkVVbjN3UXhNSkNMTmNkdHNZa1I0TUVhQW1LN05xUHNsa2gw?=
+ =?utf-8?B?NmMzbzk4Sm5VZ0dQeG90WWJVVmsrNU83enVQNHM1WUpXaFJBSXNMVVBvS095?=
+ =?utf-8?B?UENxcHlST2RXV0pPdTRWTVFqQkNwUmNGN3h3K0haeGlyeDBvUjBDU2x1Q0pV?=
+ =?utf-8?B?dTUyUThybjZOUmh6K3BKUURsK2tpbFRUTzZUVElEVXB6RkdWRGY4cG1QRGZT?=
+ =?utf-8?B?WDBXbVovbHlJaHVwQXdBeS9tazJKS1dwSFNhK25UV3hLZStHN1dGWUNSZEhC?=
+ =?utf-8?B?MHFObEo5cG40MnUvdWVXaHZKS2lQZUpaNWZQemNKdEhCbTFFdGp0dz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,381 +208,87 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: jNgR/J+UPo5YknQGFWVn7jBawP1A9IbvFFPXCZqjPgrZIPT17lon2CUgCHNmr8hxd9ogx4WkbIKqBBx8HlPeZddg1yF1fPSdj1u2fEMDZEXwMxK/9thEOKBrc3Uk6Mu+++AupLsVsDm6BmDIIj8HACA1HZcionHQw1RPJSMYG+yzXD/wtj1oN6/Ovs86WK/BYsTdKDjB9vmcYqNxM6pitkbzz6WBnqwLx+b/yHlKg6CiDUDtrx1p3+VjLAXevMwkpMElJ9IDL2oOiquZQYGZFhcStiP2bxmr9/qXchhkm13bGzWXBHCuGBpNsehlKYRYzzuxfqbBC7sQNKh/h3tEjg==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 41151188-1b78-4b02-d67c-08df54259d6f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 05:47:44.1302
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: sEXThF6ecTlMvxnTtkcXSn9fVyURShJUrCyX+lY63ScSreLhuuUXEm6ghFW0KaKo0wbdDLMmRXs/UK9sVJvxOg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF5DFCDEDFC
+X-OriginatorOrg: intel.com
 
-Thank you for your contribution! Sashiko AI review found 19 potential
-issues to consider:
-- [Critical] KVM: x86: NULL pending dereference in
-  kvm_cpu_get_interrupt() with RinJ
-- [Critical] KVM: SVM: uninitialized stack kvm_host_map passed to
-  kvm_vcpu_map()
-- [Critical] KVM: SVM: sleeping kvm_vcpu_map() without SRCU in
-  svm_vcpu_run()
-- [High] KVM: x86: missing closing brace in __kvm_apic_has_interrupt()
-  breaks build
-- [High] KVM: SVM: syntax error in !CONFIG_KVM_AMD_SEV
-  sev_snp_update_ri_status()
-- [High] KVM: x86: __kvm_pic_read_irq() clears s->output unlocked when
-  ack is false
-- [High] KVM: SVM: uninitialized num_pending and NULL apic deref in RI
-  ack path
-- [High] KVM: SVM: sev_snp_cancel_injection() corrupts event_inj via
-  bitwise OR
-- [High] KVM: SVM: non-atomic RMWs on shared guest hvdb->events in
-  Restricted Injection
-- [High] KVM: SVM: sev_snp_blocked() treats already-pending equal IRQ as
-  unblocked
-- [High] KVM: SVM: busy-spin livelock in svm_hv_doorbell_has_events()
-- [High] KVM: SVM: guest-triggerable WARN_ON_ONCE in Restricted
-  Injection paths
-- [Medium] KVM: SVM: __sev_guest_init() allows Restricted Injection on
-  SEV-ES guests
-- [Medium] KVM: SVM: GHCB_HV_FT_SUPPORTED unconditionally advertises
-  Restricted Injection
-- [Medium] KVM: SVM: guest-triggerable WARN_ONCE on unmapped HVDB or
-  zero pending_events
-- [Medium] KVM: SVM: svm_enable_irq_window() arms V_IRQ under Restricted
-  Injection
-- [Medium] KVM: SVM: sev_snp_init_vmcb() disables vGIF per-VMCB while
-  checks use vgif
-- [Medium] KVM: SVM: HLT exits can be disabled for SEV-SNP Restricted
-  Injection
-- [Low] x86/sev: GHCB_HV_FT_SNP_RINJ combines two feature bits in one
-  flag macro
---
-
-commit eeefc6a1cbaa0353a9187c25d40cb2e250aa48f0
-Author: Melody Wang <huibo.wang@amd.com>
-
-KVM: SVM: Enable Restricted Injection for an SEV-SNP guest
-
-This commit defines X86_FEATURE_RESTRICTED_INJECTION and GHCB_HV_FT_SNP_RIN=
-J,
-advertises Restricted Injection in GHCB_HV_FT_SUPPORTED and
-sev_supported_vmsa_features, and clears V_NMI_ENABLE_MASK and
-V_GIF_ENABLE_MASK in the VMCB when Restricted Injection is enabled.
-
-> diff --git a/arch/x86/include/asm/sev-common.h b/arch/x86/include/asm/sev=
--common.h
-> index 01a6e4dbe4235..ee17a3541b55f 100644
-> --- a/arch/x86/include/asm/sev-common.h
-> +++ b/arch/x86/include/asm/sev-common.h
-> @@ -136,6 +136,7 @@ enum psc_op {
-> =20
->  #define GHCB_HV_FT_SNP			BIT_ULL(0)
->  #define GHCB_HV_FT_SNP_AP_CREATION	BIT_ULL(1)
-> +#define GHCB_HV_FT_SNP_RINJ		(BIT_ULL(2) | GHCB_HV_FT_SNP_AP_CREATION)
->  #define GHCB_HV_FT_SNP_MULTI_VMPL	BIT_ULL(5)
-
-[Severity: Low]
-Should GHCB_HV_FT_SNP_RINJ be just BIT_ULL(2) instead of combining it with
-GHCB_HV_FT_SNP_AP_CREATION?
-
-Sibling GHCB_HV_FT_* macros are single-bit flags tested with bitwise AND.
-Combining bit 1 and bit 2 makes (hv_features & GHCB_HV_FT_SNP_RINJ) evaluate
-to true whenever AP Creation is present without Restricted Injection, and
-clearing ~GHCB_HV_FT_SNP_RINJ also clears AP Creation.  GHCB_HV_FT_SUPPORTED
-already ORs GHCB_HV_FT_SNP_AP_CREATION explicitly.
-
-> diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> index e59458bc19c33..7d745ae9194bb 100644
-> --- a/arch/x86/kvm/svm/sev.c
-> +++ b/arch/x86/kvm/svm/sev.c
-> @@ -42,7 +42,9 @@
->  #define GHCB_VERSION_MAX	2ULL
->  #define GHCB_VERSION_MIN	1ULL
-> =20
-> -#define GHCB_HV_FT_SUPPORTED	(GHCB_HV_FT_SNP | GHCB_HV_FT_SNP_AP_CREATIO=
-N)
-> +#define GHCB_HV_FT_SUPPORTED	(GHCB_HV_FT_SNP |		\
-> +				 GHCB_HV_FT_SNP_AP_CREATION |	\
-> +				 GHCB_HV_FT_SNP_RINJ)
-
-[Severity: Medium]
-Should GHCB_HV_FT_SUPPORTED advertise GHCB_HV_FT_SNP_RINJ unconditionally?
-
-Both sev_handle_vmgexit_msr_protocol() (GHCB_MSR_HV_FT_REQ) and
-sev_handle_vmgexit() (SVM_VMGEXIT_HV_FEATURES) return this compile-time
-constant verbatim to any SEV-ES or SEV-SNP guest.  This advertises Restrict=
-ed
-Injection even on hosts without X86_FEATURE_RESTRICTED_INJECTION or SEV-SNP,
-and changes guest-visible GHCB feature bits by default for existing VMs.
-
-[ ... ]
-
-> @@ -3277,6 +3279,9 @@ void __init sev_hardware_setup(void)
-> =20
->  	if (sev_snp_enabled && tsc_khz && cpu_feature_enabled(X86_FEATURE_SNP_S=
-ECURE_TSC))
->  		sev_supported_vmsa_features |=3D SVM_SEV_FEAT_SECURE_TSC;
-> +
-> +	if (sev_snp_enabled && cpu_feature_enabled(X86_FEATURE_RESTRICTED_INJEC=
-TION))
-> +		sev_supported_vmsa_features |=3D SVM_SEV_FEAT_RESTRICTED_INJECTION;
->  }
-
-[Severity: Critical]
-Does enabling SVM_SEV_FEAT_RESTRICTED_INJECTION trigger a NULL pointer
-dereference in kvm_cpu_get_interrupt()?
-
-When svm_is_noack_required() returns true, kvm_cpu_get_interrupt() in
-arch/x86/kvm/irq.c sets ack =3D false and calls __kvm_cpu_get_interrupt(v, =
-0,
-ack) with a NULL pending pointer.  On the first IRQ check or injection in
-KVM_RUN, __kvm_apic_has_interrupt() in arch/x86/kvm/lapic.c and
-__kvm_pic_read_irq() in arch/x86/kvm/i8259.c unconditionally dereference
-pending when !ack, oopsing the host kernel.
-
-[Severity: Critical]
-Do the Restricted Injection doorbell helpers pass an uninitialized stack
-struct kvm_host_map to kvm_vcpu_map()?
-
-__kvm_vcpu_map() in virt/kvm/kvm_main.c checks if (WARN_ON_ONCE(map->hva))
-and calls kvm_vcpu_unmap(vcpu, map) before initializing map.  All seven
-callers in arch/x86/kvm/svm/sev.c (sev_snp_hv_doorbell_page(),
-__sev_snp_inject(), __sev_snp_reinject(), sev_snp_cancel_injection(),
-sev_snp_blocked(), sev_snp_update_ri_status(), and sev_snp_hvdb_has_events(=
-))
-leave hvdb_map uninitialized on the stack, so non-zero stack data in
-hvdb_map.hva passes wild pointers to kvm_vcpu_unmap().
-
-[Severity: Critical]
-Can sev_snp_update_ri_status() sleep in atomic context and look up memslots
-without kvm->srcu?
-
-vcpu_enter_guest() disables preemption and local IRQs and unlocks kvm->srcu
-before calling svm_vcpu_run(), which calls sev_snp_update_ri_status() on
-every VM-exit:
-
-vcpu_enter_guest() -> svm_vcpu_run() -> sev_snp_update_ri_status()
-  -> map_hvdb() -> __kvm_vcpu_map() -> kvm_vcpu_gfn_to_memslot() / kvm_foll=
-ow_pfn()
-  -> sev_snp_handle_ri_ack() -> kvm_lapic_set_eoi() -> kvm_ioapic_update_eo=
-i()
-
-__kvm_vcpu_map() and kvm_vcpu_unmap() access memslots without kvm->srcu
-(risking memslot use-after-free) and call sleeping hva_to_pfn(), while
-kvm_ioapic_update_eoi() and kvm_cpu_get_interrupt_noack() acquire
-non-IRQ-safe spinlocks (ioapic->lock, pic_lock) with IRQs disabled.
-Pinning and unpinning the doorbell page on every VM-exit instead of using a
-gfn_to_pfn_cache also adds hot-path overhead and spurious dirty logging.
-
-[Severity: High]
-Does __kvm_apic_has_interrupt() in arch/x86/kvm/lapic.c fail to build due to
-a missing closing brace?
-
-In commit "KVM: SVM: Inject #HV when Restricted Injection is active", the
-if (!ack) block is never closed, breaking all x86 KVM builds:
-
-arch/x86/kvm/lapic.c:__kvm_apic_has_interrupt() {
-...
-	if (!ack) {
-		*pending =3D apic_count_irr(apic);
-		return apic_search_irr(apic);
-
-	__apic_update_ppr(apic, &ppr);
-	return apic_has_interrupt_for_ppr(apic, ppr);
-}
-
-[Severity: High]
-Does the !CONFIG_KVM_AMD_SEV stub for sev_snp_update_ri_status() in
-arch/x86/kvm/svm/svm.h have a syntax error?
-
-The stub has a stray "i" before the function body
-(static inline void sev_snp_update_ri_status(struct kvm_vcpu *vcpu)i {};),
-breaking compilation whenever CONFIG_KVM_AMD is enabled without
-CONFIG_KVM_AMD_SEV.
-
-[Severity: High]
-Does __kvm_pic_read_irq() in arch/x86/kvm/i8259.c clear s->output outside
-pic_lock(s) even when ack is false?
-
-When called via kvm_pic_read_irq_noack(), pic_update_irq(s) is skipped, so
-clearing s->output =3D 0 at entry leaves s->output zeroed despite
-unacknowledged IRR entries.  This hides pending ExtINT interrupts from
-kvm_cpu_has_extint() and introduces a data race on s->output against
-concurrent pic_update_irq() writers.
-
-[Severity: High]
-Can sev_snp_update_ri_status() pass an uninitialized num_pending to
-sev_snp_handle_ri_ack(), and can sev_snp_handle_ri_ack() dereference a NULL
-vcpu->arch.apic?
-
-num_pending is uninitialized on the stack and left unwritten by
-kvm_cpu_get_interrupt_noack() when !lapic_in_kernel(vcpu) or on split-irqch=
-ip
-ExtINT paths.  If the uninitialized stack slot holds 1,
-sev_snp_handle_ri_ack() sets no_eoi_required =3D 1 and on a later VM-exit c=
-alls
-kvm_lapic_set_eoi(vcpu) without checking lapic_in_kernel(vcpu), causing a
-NULL pointer dereference in apic_set_eoi().
-
-[Severity: High]
-Can sev_snp_cancel_injection() corrupt vmcb->control.event_inj when multiple
-doorbell events are pending or only non-event bits are set?
-
-sev_snp_cancel_injection() checks hvdb->events.pending_events without
-READ_ONCE() and then uses three independent if statements to bitwise-OR
-vector | SVM_EVTINJ_TYPE_INTR, SVM_EVTINJ_TYPE_NMI, and
-MC_VECTOR | SVM_EVTINJ_TYPE_EXEPT into event_inj.  If multiple events are
-pending (such as an IRQ and an MCE), svm_complete_interrupts() receives a
-corrupted hybrid event and loses the MCE or NMI; if only no_further_signal =
-or
-reserved2 is set (or the guest clears events concurrently), event_inj remai=
-ns
-SVM_EVTINJ_VALID with vector 0 and queues a spurious vector-0 interrupt.
-
-[Severity: High]
-Do the non-atomic bitfield updates to guest-shared hvdb->events race with
-concurrent guest updates?
-
-vector, nmi, mce, reserved2, and no_further_signal share a single 16-bit
-pending_events word in guest-shared memory that the guest updates atomicall=
-y,
-while __sev_snp_inject(), prepare_hv_injection(), and
-sev_snp_cancel_injection() use plain C bitfield read-modify-writes:
-
-Host vCPU                         Guest vCPU
-__sev_snp_inject()
-  load pending_events
-                                  atomic clear vector / no_further_signal
-  store pending_events | mce      <-- lost update, clobbers guest clear
-
-sev_snp_blocked() also reads hvdb->events.vector three times without
-READ_ONCE().  Should host accesses snapshot with READ_ONCE() and update
-pending_events atomically?
-
-[Severity: High]
-Does sev_snp_blocked() treat an already-pending IRQ vector as unblocked?
-
-Under Restricted Injection, IRR is not acknowledged until the guest clears
-hvdb->events.vector, so kvm_cpu_get_interrupt(vcpu) returns the same pending
-vector V.  Because sev_snp_blocked() checks
-if (irq < hvdb->events.vector && hvdb->events.vector) with strict < instead
-of <=3D, V < V is false and KVM repeatedly re-injects vector V on every
-VM-entry.
-
-[Severity: High]
-Does svm_hv_doorbell_has_events() cause a 100% CPU busy-spin livelock
-whenever a Restricted Injection vCPU halts or blocks?
-
-svm_hv_doorbell_has_events() returns true if
-irqs_disabled() || state !=3D TASK_RUNNING.  Both handle_fastpath_hlt() (wh=
-ich
-runs with local IRQs disabled) and kvm_vcpu_block() (which sets
-TASK_INTERRUPTIBLE before calling kvm_vcpu_check_block()) hit that check
-unconditionally, so a halted vCPU either re-enters the guest immediately or
-exits kvm_vcpu_block() without ever calling schedule().
-
-In addition, svm_hv_doorbell_has_events() calls kvm_cpu_get_interrupt_noack=
-()
-(which can acquire non-IRQ-safe pic_lock()) before checking irqs_disabled(),
-and misses preempt_disable() contexts where sev_snp_hvdb_has_events() cannot
-sleep.
-
-[Severity: High]
-Can an SEV-SNP guest or unprivileged /dev/kvm userspace trigger
-WARN_ON_ONCE() / WARN_ONCE() splats in the Restricted Injection paths?
-
-In sev_snp_hv_ipi(), untrusted guest exit_info_1 is forwarded to
-kvm_xapic_x2apic_send_ipi() -> kvm_icr_to_lapic_irq() without clearing
-APIC_ICR_BUSY, so a guest issuing SVM_VMGEXIT_HV_IPI with bit 12 set trigge=
-rs
-WARN_ON_ONCE(icr_low & APIC_ICR_BUSY).  Unprivileged userspace can also
-trigger WARN_ONCE() in sev_snp_queue_exception() via KVM_SET_VCPU_EVENTS wi=
-th
-a vector other than MC_VECTOR or HV_VECTOR, and a guest with an unmapped HV=
-DB
-page or zeroed pending_events hits WARN_ONCE() / WARN_ON_ONCE() in
-sev_snp_hvdb_has_events(), __sev_snp_inject(), __sev_snp_reinject(), and
-sev_snp_cancel_injection(), panicking hosts with panic_on_warn=3D1.
-
-[Severity: Medium]
-Does __sev_guest_init() allow SVM_SEV_FEAT_RESTRICTED_INJECTION to be enabl=
-ed
-on non-SNP SEV-ES guests?
-
-Adding SVM_SEV_FEAT_RESTRICTED_INJECTION to sev_supported_vmsa_features
-exposes it to both SEV-ES and SEV-SNP guests because __sev_guest_init() only
-clears SVM_SEV_FEAT_SECURE_TSC when !snp_active.  Userspace can pass
-SVM_SEV_FEAT_RESTRICTED_INJECTION in KVM_SEV_INIT2 for a KVM_X86_SEV_ES_VM
-instead of getting -EINVAL, programming an invalid VMSA/VMCB configuration
-that fails VMRUN with VMEXIT_INVALID.
-
-[Severity: Medium]
-Should the guest-triggerable WARN_ONCE() and WARN_ON_ONCE() assertions on
-unmapped HVDB pages and zero pending_events be removed or converted to
-pr_warn_once()?
-
-hvdb_gpa starts as INVALID_PAGE and can be cleared at any time by the guest
-via SVM_VMGEXIT_HVDB_CLEAR, so halting without a mapped doorbell page hits
-WARN_ONCE() in sev_snp_hvdb_has_events() (and similarly in
-__sev_snp_inject() and __sev_snp_reinject()).  Concurrently zeroing
-pending_events in the shared doorbell page from another guest vCPU before
-cancellation also triggers WARN_ON_ONCE(svm->vmcb->control.event_inj) in
-sev_snp_cancel_injection().
-
-[Severity: Medium]
-Does svm_enable_irq_window() permanently latch V_IRQ_MASK, INTERCEPT_VINTR,
-and svm->avic_irq_window under Restricted Injection?
-
-Because svm_is_noack_required() leaves an injected IRQ in IRR,
-kvm_check_and_inject_events() always sees kvm_cpu_has_injectable_intr(vcpu)
-as true and calls svm_enable_irq_window(vcpu).  Unlike
-svm_enable_nmi_window(), svm_enable_irq_window() does not return early when
-Restricted Injection is active and arms V_IRQ_MASK via svm_set_vintr();
-because hardware ignores V_IRQ under Restricted Injection, VMEXIT_VINTR nev=
-er
-fires to clear those bits.
-
-[ ... ]
-
-> @@ -4877,10 +4882,22 @@ void sev_vcpu_after_set_cpuid(struct vcpu_svm *sv=
-m)
->  		vcpu->arch.reserved_gpa_bits &=3D ~(1UL << (best->ebx & 0x3f));
->  }
-> =20
-> +static void sev_snp_init_vmcb(struct vcpu_svm *svm)
-> +{
-> +	struct kvm_sev_info *sev =3D &to_kvm_svm(svm->vcpu.kvm)->sev_info;
-> +
-> +	/* V_NMI is not supported when Restricted Injection is enabled */
-> +	if (sev->vmsa_features & SVM_SEV_FEAT_RESTRICTED_INJECTION) {
-> +		svm->vmcb->control.int_ctl &=3D ~V_NMI_ENABLE_MASK;
-> +		svm->vmcb->control.int_ctl &=3D ~V_GIF_ENABLE_MASK;
-> +	}
-> +}
-
-[Severity: Medium]
-Does clearing V_GIF_ENABLE_MASK per-VMCB here break KVM's vGIF helpers that
-only check the global vgif parameter?
-
-Right after sev_init_vmcb(), init_vmcb() calls enable_gif(svm) ->
-get_vgif_vmcb(svm), which tests only global vgif rather than
-V_GIF_ENABLE_MASK, setting V_GIF_MASK in vmcb01 with V_GIF_ENABLE_MASK
-cleared and leaving svm->guest_gif false.  In addition, if EFER_SVME is set
-before VMSA encryption or KVM_SET_NESTED_STATE(KVM_STATE_NESTED_GIF_SET) is
-invoked, svm_recalc_instruction_intercepts() and svm_set_gif() clear
-INTERCEPT_CLGI and INTERCEPT_STGI while V_GIF_ENABLE_MASK is 0.
-
-Should vGIF checks inspect V_GIF_ENABLE_MASK per-VMCB like is_vnmi_enabled(=
-),
-and should the comment above also mention V_GIF?
-
-[Severity: Medium]
-Can a Restricted Injection vCPU hang in guest HLT if userspace enables
-KVM_X86_DISABLE_EXITS_HLT?
-
-Neither KVM_CAP_X86_DISABLE_EXITS, __sev_guest_init(), nor
-sev_snp_init_vmcb() rejects KVM_X86_DISABLE_EXITS_HLT or forces HLT
-interception when Restricted Injection is active, so init_vmcb() leaves both
-INTERCEPT_IDLE_HLT and INTERCEPT_HLT clear.  If KVM posts a #HV event with
-no_further_signal =3D 1 right before the guest executes HLT with RFLAGS.IF=
-=3D0,
-the guest cannot dispatch the maskable IRQ and halts in guest mode without a
-VM-exit, so svm_hv_doorbell_has_events() never runs and the vCPU stalls unt=
-il
-an unrelated physical interrupt arrives.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1794171754.gi=
-t.huibo.wang@amd.com?part=3D8
+PiBGcm9tOiBBbmVlc2ggS3VtYXIgSy5WIDxhbmVlc2gua3VtYXJAa2VybmVsLm9yZz4NCj4gU2Vu
+dDogRnJpZGF5LCBEZWNlbWJlciA0LCAyMDI2IDM6MjIgUE0NCj4gDQo+ICJUaWFuLCBLZXZpbiIg
+PGtldmluLnRpYW5AaW50ZWwuY29tPiB3cml0ZXM6DQo+IA0KPiA+PiBGcm9tOiBBbmVlc2ggS3Vt
+YXIgSy5WIChBcm0pIDxhbmVlc2gua3VtYXJAa2VybmVsLm9yZz4NCj4gPj4gU2VudDogV2VkbmVz
+ZGF5LCBOb3ZlbWJlciAyNSwgMjAyNiA0OjExIFBNDQo+ID4+DQo+ID4+IFdoZW4gYWxsb2NhdGlu
+ZyBhIHZERVZJQ0Ugb3IgbmVzdGVkIEhXUFQsIElPTU1VRkQgY2hlY2tzIHRoYXQgdGhlDQo+ID4+
+IGRldmljZQ0KPiA+PiBhbmQgaXRzIHZJT01NVSB1c2UgdGhlIHNhbWUgcGh5c2ljYWwgSU9NTVUu
+DQo+ID4+DQo+ID4+IFRoZSBuZXh0IHBhdGNoIGFkZHMgdklPTU1VcyBpbXBsZW1lbnRlZCBieSBh
+IFRTTS4gVGhlc2Ugc3RvcmUgYSBUU00NCj4gPj4gcG9pbnRlciBpbnN0ZWFkIG9mIGEgcGh5c2lj
+YWwgSU9NTVUgcG9pbnRlciwgc28gdGhlIHNhbWUgY29tcGFyaXNvbg0KPiA+PiBjYW5ub3QgYmUg
+dXNlZC4NCj4gPj4NCj4gPj4gQWRkIGEgYmFja2luZyBmaWVsZCB0byBpZGVudGlmeSB2SU9NTVVz
+IHRoYXQgdXNlIGEgcGh5c2ljYWwgSU9NTVUsIGFuZA0KPiA+PiBwZXJmb3JtIHRoZSBjb21wYXJp
+c29uIG9ubHkgZm9yIHRob3NlIHZJT01NVXMuIEFsbCBleGlzdGluZyB2SU9NTVVzDQo+ID4+IHNl
+bGVjdCB0aGF0IHZhbHVlLCBzbyB0aGVpciBiZWhhdmlvciBpcyB1bmNoYW5nZWQuDQo+ID4+DQo+
+ID4NCj4gPiBzb21ldGhpbmcgYmVoaW5kIHRoaXMgbmVlZHMgbW9yZSBjb25zaWRlcmF0aW9uLg0K
+PiA+DQo+ID4gY3VycmVudGx5IHRoZSB1YXBpIGRlc2NyaXB0aW9uIGluY2x1ZGVzIGJlbG93IGZv
+ciB2aW9tbXU6DQo+ID4NCj4gPiAqIEFsbG9jYXRlIGEgdmlydHVhbCBJT01NVSBvYmplY3QsIHJl
+cHJlc2VudGluZyB0aGUgdW5kZXJseWluZyBwaHlzaWNhbA0KPiBJT01NVSdzDQo+ID4gICogdmly
+dHVhbGl6YXRpb24gc3VwcG9ydCB0aGF0IGlzIGEgc2VjdXJpdHktaXNvbGF0ZWQgc2xpY2Ugb2Yg
+dGhlIHJlYWwgSU9NTVUNCj4gSFcNCj4gPg0KPiA+IGl0IGltcGxpZXMgdGhhdCBhbGwgdmRldmlj
+ZXMgYmVoaW5kIGEgdmlvbW11IG11c3QgYmVsb25nIHRvIGEgc2FtZSBwaHlzaWNhbA0KPiA+IGlv
+bW11LiBUaGlzIGlzIHRoZSByZWFzb24gd2h5IHdlIGhhdmUgInZpb21tdS0+aW9tbXVfZGV2ICE9
+DQo+IGlvbW11X2RldiAiDQo+ID4gY2hlY2sgdG9kYXkuDQo+ID4NCj4gPiB0aGlzIHBhdGNoIGFu
+ZCBuZXh0IGludGVuZCB0byBwdXQgdGhhdCBjb25zdHJhaW50IG9ubHkgb24gdGhlIGxlZ2FjeSB1
+c2FnZSwNCj4gPiBwcm9iYWJseSBiYXNlZCBvbiB0aGUgb2JzZXJ2YXRpb24gdGhhdCB0aGVyZSBp
+cyBvbmx5IG9uZSB0c20gaW4gYSBwbGF0Zm9ybQ0KPiA+IHNvIG9uZSB0c20gdmlvbW11IGNhbiBz
+dXBwb3J0IGFsbCBraW5kcyBvZiBkZXZpY2VzIGJlaGluZCBkaWZmZXJlbnQNCj4gcGh5c2ljYWwN
+Cj4gPiBJT01NVXMuDQo+ID4NCj4gPiBpdCdzIHByb2JhYmx5IHRydWUgZm9yIHRkeC4gSSBkaWRu
+J3Qgc2VlIGFuIG9idmlvdXMgZ2FwIG9uIHRoYXQgYXNzdW1wdGlvbi4NCj4gPg0KPiA+IGJ1dCBs
+b29raW5nIGF0IHlvdXIgY2NhIHJlcG8sIGNjYV92ZGV2aWNlX2luaXQoKSBoYXMgYW4gaW50ZXJu
+YWwgY2hlY2sgb24NCj4gPiAiIHBhcmFtcy5wc21tdV9waHlzICE9IHBzbW11LT5waHlzICIuIHNv
+IGl0IGFjdHVhbGx5IGhhcyB0aGUgc2FtZQ0KPiA+IGNvbnN0cmFpbnQsIGJ1dCB5b3UganVzdCBt
+b3ZlIHRoZSBjaGVjayBmcm9tIGlvbW11ZmQgY29yZSB0byB0aGUgdHNtDQo+ID4gZHJpdmVyIHdo
+aWNoIGRvZXNuJ3Qgc291bmQgY29ycmVjdC4NCj4gPg0KPiA+IG5vdCBzdXJlIGFib3V0IEFNRC4N
+Cj4gPg0KPiA+IFdlIGhhdmUgdHdvIG9wdGlvbnMgaGVyZS4gT25lIGlzIHRvIGluaGVyaXQgdGhl
+IGN1cnJlbnQgdWFwaSBkZWZpbml0aW9uDQo+ID4gZm9yIHRzbSB0aGVuIGFiYW5kb24gdGhpcyBw
+YXRjaC4gb3RoZXJ3aXNlIHRvIG5vdCBicmVhayB0aGUgZXhpc3RpbmcgdWFwaQ0KPiA+IHdlJ2Qg
+YmV0dGVyIGludHJvZHVjZSBhIG5ldyB2aW9tbXVfYWxsb2MgZmxhZyB0byBleHBsaWNpdGx5IG1h
+cmsgdGhlDQo+ID4gdmlvbW11IGFzIENDIHR5cGUgd2hpY2ggdGhlbiBjYW4gYmUgZGVmaW5lZCB3
+aXRoIGEgZGlmZmVyZW50IHNlbWFudGljcw0KPiA+IGZyb20gbGVnYWN5Lg0KPiA+DQo+ID4gYW4g
+ZXhwbGljaXQgZmxhZyBhbHNvIGNoYW5nZXMgdGhlIGZhbGxiYWNrIHNjaGVtZSB3aGVuIHNlbGVj
+dGluZyB0aGUNCj4gPiB2aW9tbXUgcHJvdmlkZXIsIGkuZS4gY2FsbGluZyB0c21fZ2V0X2Rldmlj
+ZSgpIG9ubHkgd2hlbiB0aGUgZmxhZyBpcyBzZXQNCj4gPiBpbnN0ZWFkIG9mIGNhbGxpbmcgaXQg
+aW4gYWxsIGNhc2VzLg0KPiANCj4gRm9yIFRTTS1iYWNrZWQgdklPTU1VcywgdGhlIGN1cnJlbnQg
+Y29kZSBsZWF2ZXMgZGV2aWNlIGNvbXBhdGliaWxpdHkNCj4gdmFsaWRhdGlvbiB0byB0aGUgVFNN
+IGJhY2tlbmQgcmF0aGVyIHRoYW4gcmVxdWlyaW5nIGEgcGh5c2ljYWwtSU9NTVUNCj4gYXNzb2Np
+YXRpb24gaW4gdGhlIElPTU1VRkQgY29yZS4gVGhpcyBmb2xsb3dzIHRoZSBlYXJsaWVyIGRpc2N1
+c3Npb246DQo+IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL2FsbC8yMDI2MDkyNDE5MjA1NC5HQTE2
+NDY1QHppZXBlLmNhLw0KPiANCj4gVGhlIFRTTSBkcml2ZXIgaW52b2x2ZXMgdGhlIHBoeXNpY2Fs
+IElPTU1VIGFzIG5lZWRlZC4gRm9yIGV4YW1wbGUsIENDQQ0KPiBjaGVja3MgYm90aCB0aGUgZGV2
+aWNl4oCZcyBUU00gYXNzb2NpYXRpb24gYW5kIGl0cyBwU01NVS4NCj4gDQo+IHdlIGNvdWxkIGdl
+bmVyYWxpemUgdGhpcyBieSBtb3ZpbmcgdGhlIHBoeXNpY2FsLUlPTU1VIGFzc29jaWF0aW9uIGNo
+ZWNrDQo+IGZyb20gaW9tbXVmZF92ZGV2aWNlX2FsbG9jX2lvY3RsKCkgaW50byB0aGUgZXhpc3Rp
+bmcgZHJpdmVyc+KAmQ0KPiB2ZGV2aWNlX2luaXQoKSBjYWxsYmFja3MuIFRob3NlIGRyaXZlcnMg
+d291bGQgcmV0YWluIHRoZWlyIGN1cnJlbnQgMToxDQo+IHJlc3RyaWN0aW9uLCB3aGlsZSBUU00g
+YmFja2VuZHMgd291bGQgZW5mb3JjZSB0aGVpciBvd24gY29tcGF0aWJpbGl0eQ0KPiByZXF1aXJl
+bWVudHMuDQo+IA0KPiBTb21ldGhpbmcgbGlrZQ0KPiANCj4gIHN0YXRpYyBpbnQgYXJtX3ZzbW11
+X3ZkZXZpY2VfaW5pdChzdHJ1Y3QgaW9tbXVmZF92ZGV2aWNlICp2ZGV2KQ0KPiAgew0KPiAgCXN0
+cnVjdCBkZXZpY2UgKmRldiA9IGlvbW11ZmRfdmRldmljZV90b19kZXZpY2UodmRldik7DQo+IC0J
+c3RydWN0IGFybV9zbW11X21hc3RlciAqbWFzdGVyID0gZGV2X2lvbW11X3ByaXZfZ2V0KGRldik7
+DQo+ICsJc3RydWN0IGFybV9zbW11X21hc3RlciAqbWFzdGVyOw0KPiArCWludCByZXQ7DQo+ICsN
+Cj4gKwlyZXQgPSBpb21tdWZkX3ZkZXZpY2VfdmFsaWRhdGVfaW9tbXUodmRldik7DQo+ICsJaWYg
+KHJldCkNCj4gKwkJcmV0dXJuIHJldDsNCj4gKw0KPiArCW1hc3RlciA9IGRldl9pb21tdV9wcml2
+X2dldChkZXYpOw0KPiANCj4gDQoNCkdlbmVyYWxpemF0aW9uIGlzIGZvciBkZWR1cCBpbnN0ZWFk
+IG9mIGFkZGluZyBkdXBsaWNhdGlvbnMuDQoNCmFzIGNoYXR0ZWQgd2l0aCBKYXNvbiBpdCdzIHNp
+bXBsZXIgdG8ga2VlcCB0aGUgMToxIHJlc3RyaWN0aW9uIGluIHRoZSBjb3JlLA0KaW5oZXJpdGVk
+IGJ5IGFsbCB2aW9tbXUgYmFja2VuZHMuDQoNCklmIHRoZXJlIGlzIGEgaGFyZCByZWFzb24gYnJl
+YWtpbmcgdGhhdCByZXN0cmljdGlvbiBmb3IgYSBuZXcgYmFja2VuZCwNCkknbSBpbmNsaW5lZCB0
+byBkZWZpbmluZyB0aGUgbmV3IHNlbWFudGljcyB2aWEgYSBuZXcgZmxhZyBpbnN0ZWFkIG9mDQps
+ZXR0aW5nIHVzZXJzcGFjZSB0cnktYW5kLWZpbmQuDQo=
