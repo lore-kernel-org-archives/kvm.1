@@ -1,75 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682694;
-	b=gEhv6qUdp/nIFUARpcKZSO2DuMGcqOquh/dSSEI+ZYOzotNjHrGn/pI6FbFs06FxuJZF
-	 27RFRD7HrrzCyDuD41lcxJZNOJ82rRnl7fQuRzOyXUBBGWS5azDBjrvCGFNQmu+fSlj8I
-	 yOsiCpMHhJ2qTRadtIsCK/Xy3PaFQ8mL2rMQqsmyil28EDc9ixNwGbGr5e4svAtc2TUPM
-	 pePqHSHiVzPD4nr8Ea735SB8iCE3NvkE+KyKOUy+2qQJlDgzc4HltXfQq93I89BzdxlCg
-	 6y8s671/fdaMdIJU7M8M1XxbEvZ699fFA2o9RJP0Q61iElSXZ/MiFrxCqzXNv3UtXkQ==
+	t=1796683211;
+	b=WYaDpFx44g3q4HLJ+SqI1mdhmV2NAO+sciLjQ4GALYkTH9InTrB5iOUJVmiQKaPGDx5X
+	 TGuNcIrMKKzQiswQSfXn9IsiizAtbGypGTwKIIOK5RWr064wvHOcldI53g0Qj9anYCt9b
+	 JHXuH1P79EQWmDbYHCL5SmJMZc/AhfMGRnqJcVlq9vO4Algr9KP13RVPUk+bpraCyPcUD
+	 jn4TMHhudAl+/iSO4nj4O8h8oxdwVpenOXwxyhlaI8yS7Ha7JECcPgQDN+S0/kb1cmVdi
+	 kVIPF8lxrX5fSSdLKuo7ztADUTTcNsfTcIUiRW+oSAcE+DUjr8FhBPmUfbEGnZSc0dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682694;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683211;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=gwEfdmABoZZwc6L4iJGgm4VefUtOX6X83asapFUKuz8=;
-	b=aBbgS2Ih67WgyL7xRPRnFRVWHbjw3UjLB5MSnYQ9O9J9or9P+n5hTn6u1eQPti5XaLeH
-	 Q/3Oo0FvQIXKFEp8tnBKulNCMlc49gu1FsRFNb05ufRWflHi0CKmTTZvKRF7DqQMpIFQo
-	 loQN8vpTs1aGccMfJPPVhS85LuXHfjqV0rOMYoFhLE+m79Z1oyn1/GiH6TaI1I93Q5iYv
-	 /p8L+3tXy3/0l9SxNqb8FSAzkl8H8bEyGmHu7AzArJxuQc23lRc7/FuYD4JJa7dkCAd0h
-	 DHgZxpRD0c9zCRZzLh3EtaZv0DbaCJ+sOgJyFKtdgRyEu2NKnySLqpAOQBOo1n79x8g==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=YGUsYnI6lbqCnN81y4GEmgME+9IRoXneYIHSkMJj0XY=;
+	b=Q30QISRYxKw/LfejR/d4qkPaKtAF/j+iNAkLK/BNc6L13mv0PWLIP5/yXh3D2q5ZKXYB
+	 rTXsce6kQmqAD1uDEWh/CDjRTDULKoiCLLK2tqN4LmBQ3I5Hl/d9sk3cGuzTdl6fA00wJ
+	 z4mqw+0Vcgvi/bBU3KB5XtqUzRVoEPkh3pBQ67g9kGWF+O+8J+skB8DozUyRQThfnecWB
+	 blto3bQ+9Pa8zziiaCpvjZ8H+1EWCO+WP5ebR2Q4s14wxjn2mAyctj6QNf+pKcOsXr8Br
+	 vd4BUsK/+DMmxXPEldtgdl/AlH0FiGm1CSRwK7fYwXBE+mrlrL+0TVhvEUGkArb+CjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lH75SHXJ;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="E/YEec3s";
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70ED1606A68E
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 22:31:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70ED1606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2823E606A330
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 22:40:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2823E606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lH75SHXJ
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b63224f15cso2962673a91.0
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 14:31:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E/YEec3s
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f040c6e0ceso36576195ad.1
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 14:40:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796682694; x=1797287494; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796683210; x=1797288010; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gwEfdmABoZZwc6L4iJGgm4VefUtOX6X83asapFUKuz8=;
-        b=lH75SHXJRbsDtxZjbtM7c6nqmkMXApJ1pqZYHNbsyG4kuDNUaOmWH8XvMqN99qThMh
-         lAZOX5wbc0WomnRCdAb3qj2J9EYbHlT5oRdS2BMzGl5F/aR6eGZeivIOCmETsi8hbySm
-         pZTd8Q5DX944MYuwC592Ar5HgihIDyXu/65qqYyI/0odfWb0BjK3Wb0kDG6FGHAapcvH
-         EX4HoqSF1yVmRhCJPudlc3SpoupSYwvV0oaWcpWQWWt6Gf8q1kOtsrDCdIsfzwF/UeyE
-         0RDnmrc3wa9//A2GUNOln9ec1lSd96pZT9ur0PO6qwPLXODAptvc4GAXdEOxbAr8sKyA
-         57Aw==
+        bh=YGUsYnI6lbqCnN81y4GEmgME+9IRoXneYIHSkMJj0XY=;
+        b=E/YEec3szkpjUiNaCrVoxBh7J1eFqi2wHyaXgB8KQIvS+58knbaadortLJ40UAP8w5
+         yIV5TqlkfjlkdjG9X4NPI4OjPUv6aU8hverywQkkgpXeaTTfYudPYh93TxFz13Dk5j5N
+         HDHZmJhrdJ5BTg2khBNmLAHkpmZf0vIj9ZOoIcwoPKNRtf3HQcKzTlfCK5hyxgu9z4nt
+         tKs2/W5ggaJ1GeLb3bipERiBRYll6Y7cGTKiBrTJcUzZ5xt/5X935y18K6GY/2UFWCvB
+         +z+5Z84HdLZj+rnyY5/sYndDBJAwk//ROWJM19eKcCqg3pexkSKc0gI5M19erC3TGk8D
+         R5+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796682694; x=1797287494;
+        d=1e100.net; s=20260707; t=1796683210; x=1797288010;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gwEfdmABoZZwc6L4iJGgm4VefUtOX6X83asapFUKuz8=;
-        b=VDsSodB4uoNDBdDnzz8Tk2dDuAa7R8bFazxudIyU8W4j1FMKi9UJNEAqtHsRvtkndF
-         YCu4yO88k7eX9uga82j0nbbPwlgRIcD9Rl2XKc98ks14bgydrIHbk4CfD9VSgWVpNAVk
-         m5L1uQhldRg3lshnpgsc7t0zn2Wtfvueyt4kv6bGpOxmUNQgQ4OU3qQbO8+GEDHcFPby
-         MCWIpztXZQ2bO1G1620nc978daZd4YoRCZOdaU7pmEqrKPQA+RI3vYSL6L4+pqznXo+d
-         4vLGkeQpffP7kFlRkpg5wKpTmQvEbdBkMYh8xcK4vo01vSWomWCM56Alq9HNDcvSFD5Q
-         Yvgg==
-X-Forwarded-Encrypted: i=1; AL+hErG7vXMkHVaEbEvWX9ZMcv/52C1bEa+FJVAFDQIP1aypCyqUppiqXlI99ryK8cXfpjwQ7pY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+Kz2msfbqQWWeYe/kdHJQ4oEw85ppwFjnqB6z4UPCjslgLgcI
-	Qnki2qNAXgL0lhZmYkyKZIpcSWS8enpjt3yV3+13mByhjibZ1J5DIvyZt+YD/GessienUyDKEl2
-	xO2J1IQ==
-X-Received: from pjne2.prod.google.com ([2002:a17:90a:8182:b0:3a5:f1d:43a6])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:2f84:b0:3b0:9e42:b67c
- with SMTP id 98e67ed59e1d1-3b5e069b2b6mr11777828a91.61.1796682693682; Mon, 07
- Dec 2026 14:31:33 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:11:57 -0800
-In-Reply-To: <20261028081658.1228484-1-binbin.wu@linux.intel.com>
+        bh=YGUsYnI6lbqCnN81y4GEmgME+9IRoXneYIHSkMJj0XY=;
+        b=uE/l5Ghxyf5iEwY5DN27DcgZdU132kxDctV7g9UyGjiNS35kHhXT4uJJ+SZ3pESP0V
+         SIT1yjy1Z/DRiyppsZX63LqiI9imf1t+D4qe2/YsXm02fvl//WGCMiF5ccd8s7n4/d4f
+         hQfFT5fcJgZPyBdoD4PFi3Kt6i8L3T5nFSsF+9v7Rn9PvMZtRLcoQmVcCUlEx3dsQFlS
+         KDsn7OIUaaif6Wl19mehtNfMgouq51+HX+H99w4dXxCl4yLTe0grnVHtvRlugtFu72FI
+         mLh2hKY4mvkC6qRXt8E2Y02WucWgWYG0J+cracRaUftlsgnQPmdYrYSapYrxTvVw8PHv
+         WehA==
+X-Gm-Message-State: AB4q+uFttU0RNCO6BXLCaQWyTcUTEQ28nBLuglJPCvF2U6rnIPj8EURn
+	Ptv8eHfxE33ZcPWv+8eLIiZEAjIuQWd4H0J1wILVr8xt2lALHtdFKxRjbAVSG4YHaVl1ROQ9O5p
+	TgR9fmw==
+X-Received: from pllq24.prod.google.com ([2002:a17:902:7898:b0:2ee:2d4e:e83b])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:f688:b0:2ef:e5a3:e5c2
+ with SMTP id d9443c01a7336-2f1b9d1b135mr116257135ad.0.1796683210367; Mon, 07
+ Dec 2026 14:40:10 -0800 (PST)
+Date: Mon, 7 Dec 2026 14:40:09 -0800
+In-Reply-To: <20261113181053.81779-1-dwmw2@infradead.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -79,41 +77,51 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261028081658.1228484-1-binbin.wu@linux.intel.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <179668144171.60654.5032182419150192690.b4-ty@b4>
-Subject: Re: [PATCH v6 0/4] KVM: TDX: Validate directly configurable CPUID bits
+References: <sashiko-outbox-209724@kernel.org> <20261113181053.81779-1-dwmw2@infradead.org>
+Message-ID: <axc1ydWTcYwCSDKn@seanjc-mac.roam.internal>
+Subject: Re: [PATCH] KVM: selftests: Make the x86 SSE register helpers volatile
 From: Sean Christopherson <seanjc@google.com>
-To: Sean Christopherson <seanjc@google.com>, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
-	Binbin Wu <binbin.wu@linux.intel.com>
-Cc: pbonzini@redhat.com, dave.hansen@linux.intel.com, 
-	andrew.cooper3@citrix.com, nik.borisov@suse.com, kas@kernel.org, 
-	rick.p.edgecombe@intel.com, xiaoyao.li@intel.com, chao.gao@intel.com, 
-	tony.lindgren@linux.intel.com, kishen.maloor@intel.com, dedekind1@gmail.com
-Content-Type: text/plain; charset="utf-8"
+To: David Woodhouse <dwmw2@infradead.org>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-hyperv@vger.kernel.org, 
+	Paolo Bonzini <pbonzini@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Sashiko <sashiko-bot@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
 
-On Wed, 28 Oct 2026 16:16:53 +0800, Binbin Wu wrote:
-> This is a quick respin of the TDX CPUID validation series (v5 [1]) to
-> address Rick's changelog comments [2] and to rebase on top of Sean's TDX
-> CPUID fixes series [3], which this series depends on.  Also, patch 4 now
-> ignores the index for non-indexed CPUID functions when looking up the
-> allowlist, as userspace isn't required to zero it.
+On Fri, Nov 13, 2026, David Woodhouse wrote:
+> From: David Woodhouse <dwmw@amazon.co.uk>
 > 
-> I think this version is in good shape.  If there are no further concerns,
-> I'd appreciate it if this could be considered for queueing.
+> read_sse_reg() and write_sse_reg() were borrowed from KVM's
+> _kvm_read_sse_reg() and _kvm_write_sse_reg(). The kernel is built
+> without SSE, so the compiler never uses the XMM registers itself and a
+> plain asm() is enough there. Selftest guest code is built with SSE, and
+> there the asm statements have to tell the compiler what they do.
 > 
-> [...]
+> read_sse_reg() has an output and is not volatile, so the compiler may
+> treat it as a pure computation and move it, for example ahead of the
+> hypercall whose XMM output it is meant to read. write_sse_reg() has no
+> outputs and is therefore implicitly volatile, but it doesn't declare the
+> register it overwrites, so a value the compiler was keeping there does
+> not survive.
+> 
+> Mark both volatile, and declare the register each write_sse_reg() case
+> writes as clobbered. A read_sse_reg() after __hyperv_hypercall() now
+> stays after it.
+> 
+> That still leaves the compiler free to use an XMM register for its own
+> code between a write_sse_reg() and the asm which consumes it.
+> hyperv_write_xmm_input() in the hyperv_ipi and hyperv_tlb_flush tests
+> relies on that not happening; GCC 11.5 at -O2 emits nothing there.
+> Closing that window entirely would mean passing the XMM values as
+> operands of the hypercall asm itself.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-209724@kernel.org/
+> Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+> ---
 
-Applied to kvm-x86 vmx, thanks!
+Applied to kvm-x86 selftests.  In the future, please don't post "new"
+patches/series In-Reply-To, it confuses the heck out of b4.
 
-[1/4] KVM: TDX: Track configurable CPUID bits allowed by KVM
-      https://github.com/kvm-x86/linux/commit/9bfd44e712a1
-[2/4] KVM: TDX: Add CORE_CAPABILITIES to the allowlist
-      https://github.com/kvm-x86/linux/commit/55bab3ad2ff0
-[3/4] KVM: TDX: Report only KVM-allowed CPUID bits in KVM_TDX_CAPABILITIES
-      https://github.com/kvm-x86/linux/commit/388881d55050
-[4/4] KVM: TDX: Validate userspace CPUID input for KVM_TDX_INIT_VM
-      https://github.com/kvm-x86/linux/commit/7bdbbe4fdda0
-
---
-https://github.com/kvm-x86/linux/tree/next
+[1/1] KVM: selftests: Make the x86 SSE register helpers volatile
+      https://github.com/kvm-x86/linux/commit/245825009940
