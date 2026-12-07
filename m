@@ -1,94 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644266;
-	b=bvjAGRf79FCIoSxx66lIv01b8GYLJr4W3qhswQisirK/wC7iMeYJFgkYCiJT2fiWRD98
-	 Pbzv687pvFkZUOxLSTsc91Wl64H4fuS+y+TewTS6rqJL3plx3BO6o9bYbwsGFXCwnccu6
-	 NPizmR1ZabtlDnjEvLsBadyCQRtvNf9vJyRJntgPONLYnF++xsAx3WnDjmsux1jR5A1IU
-	 jRqPTdxEi5GgTOpX73yWY4Ch5s09fZ/A4RaTVobD/thVThDpwcTi+K8Ef9CnoZkMBL58k
-	 xQU2VTmLlWibA7/g3/6HujTsWQgQf+LG1x+EPdQpxHuOhH093gQDKZ3t0hfMfqXh7xw==
+	t=1796644658;
+	b=Lrm919ojpHYjfoq/R8snzHFKW7ABHJz9kd+l5uyq/AFs7Hx4HVnPuaN2y5WtxFlYnmvQ
+	 3orsptfvNBdsKocpkBouF1Lj6wTC3hNAZnVoDLTezksqa0cWksJvEY6g1yQ1dbHeWGNhO
+	 z8EpnbY9eukPKnXcdHu6x7iM0kDiXUdlsVviX9NaX9Q0XnpPZ7vEkzTwXj27yakZ4NiVX
+	 37sdWBaijPM2AUMjkvzQRjQevwESpkXsCbP8Y9XRieIYNhVk0FFnnMfvIJ25zr7omMcP+
+	 RAadUt7s6/E5fGAmJ6FtOdmLiaTXXGGeietv8jTXBbtMDEowkmlFT2+g5Xh1jOAVWWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644266;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=/r9jUB/57txcMXQtB/BO6nKrFxOb9sj5vf9fq2M64Zc=;
-	b=fieK/7I9drTErRSZtAZ3vRP/uct0IXVW2H4EnNIuPnADomWeGQF1zud4E1tJfHqojnBd
-	 n3yI+DTFjRAmEscHAodQHznmhmbD62iWu1Z7yD0r3PloYF6+VgHmSERPBqJx/PvARV2Bx
-	 CpSvWbRQc+ntpUIE6RmLGvsfMFMmK8x3MoTptmnkeSA7ZomIU/zjpzmTqhf0MyCL+ih9s
-	 mlyoAo53EB7nNPQPH6YSu8/NTP86yBKV/+F5ltMAasGA7z9VTwVjK+ACJhUTIR5LHxtIo
-	 tZIpyQHCQLfYcZa+QNdfiR5KV5hnifElTmwnVt08r05iEPL5GqB3DarXkVS3P8+r6UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644658;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=TtgnK0oWYhqnep+ROG02B7V7r2NoZXjQlwp6mXdkCrs=;
+	b=yVIR+Wh3Jst72FJgNalExp/eddFd3b5AHW+98KLvQrNNG6asPH/KqtAhG8SG/o/7t5lp
+	 QnqDt1agTdq028nu3yYJcI7EQXRzoPjKv1NPxgWxl/ocpG0k01Y6Vi0mcXIV9naQvLIFQ
+	 GQRq3ZUv2LxGfVTFZA8xgzJBP0PN9kIj3taWAhZ+rNuRcN3z8Oj0Gbdj7cbi0lL1Fm3op
+	 W+CPkjIUtDKrIiXAgbyMFrW/EVtQE27POtWMvD5sf/D6hCLSCUc+QGtSE9jGZmYmo1h8g
+	 KpSo6DlMG93Aj4sIr1doVkJIUW4Kaz4I6LZ3Uo7H23tBm3/xC8qCG841Q+oZ2oSai1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=C17W+Sln;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BpvSY00E;
+	arc=none smtp.remote-ip=115.124.30.113
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92795606A31F;
-	Mon,  7 Dec 2026 11:51:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92795606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD630606A31D;
+	Mon,  7 Dec 2026 11:57:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD630606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=C17W+Sln
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUDfI1924292;
-	Mon, 7 Dec 2026 11:51:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=/r9jUB
-	/57txcMXQtB/BO6nKrFxOb9sj5vf9fq2M64Zc=; b=C17W+SlnsYlndVCL3hr7yG
-	S//hYwM0T4+V+Cjroouy/GdCwp+eBjnWVL3zicUduqrHg7Dip74uCdEw059/motU
-	i3d429SX6Vsbx6NXHFVdvaC55e/tDvwmg/pKVhLyfev9+FpLqMgArTFR9hRcwmRk
-	MVaFtY1enRD9NmtlN+FYkmEq5okRaZkkP+5NWlyp5loLnPMbi1TSpLVH/SwreIQX
-	EKOWrPzrmUV/i1/cguqQXgwvCXjegxp/nEEZr1W9pEny9BL+1ip1reDFqNA5h4qO
-	6NoisTd2UfWQFaVIiyumKhkhatvS436cPKcAr7xKnMtMMQscF4ibpKr+DqK8LUuA
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3rf1u-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 11:51:01 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYS3N1642077;
-	Mon, 7 Dec 2026 11:51:00 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavn0a5-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 11:51:00 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7Boxmt30409278
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 11:50:59 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6C1B05805A;
-	Mon,  7 Dec 2026 11:50:59 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7F0FE58056;
-	Mon,  7 Dec 2026 11:50:57 +0000 (GMT)
-Received: from li-d98989cc-2c66-11b2-a85c-93ab83b7dd53.ehn-de.ibm.com (unknown [9.68.16.159])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 11:50:57 +0000 (GMT)
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, KVM <kvm@vger.kernel.org>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>, linux-s390@vger.kernel.org,
-        Thanos Makatos <thanos.makatos@nutanix.com>,
-        Stefan Hajnoczi <stefanha@redhat.com>,
-        Halil Pasic <pasic@linux.ibm.com>
-Subject: [PATCH 2/2] KVM: selftests: Test ioeventfd posted writes with virtio-ccw notify on s390
-Date: Mon,  7 Dec 2026 12:50:49 +0100
-Message-ID: <20261207115051.152083-3-borntraeger@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207115051.152083-1-borntraeger@linux.ibm.com>
-References: <20261207115051.152083-1-borntraeger@linux.ibm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=BpvSY00E
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796644654; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=TtgnK0oWYhqnep+ROG02B7V7r2NoZXjQlwp6mXdkCrs=;
+	b=BpvSY00E71PY4RXTVAO2il3AT66WMH/svE43qBhr+ASj01R04q3RAN4s6ehmJCH965nRYMMyaB6T6I3DDCZWAojVBD4iwYPO15l9xBQraeuKd1X6773Y3UE68BuhgaYRuqO5kLYI6Vl4tgEKlnM7XnG0/i++FYY9J9Dcsq9k1gI=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVptLa_1796644611;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVptLa_1796644611 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 07 Dec 2026 19:57:31 +0800
+From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+To: guanghuifeng@linux.alibaba.com
+Cc: adrian.larumbe@collabora.com,
+	airlied@gmail.com,
+	alex@shazbot.org,
+	alikernel-developer@linux.alibaba.com,
+	baolu.lu@linux.intel.com,
+	boris.brezillon@collabora.com,
+	dri-devel@lists.freedesktop.org,
+	dwmw2@infradead.org,
+	iommu@lists.linux.dev,
+	jgg@ziepe.ca,
+	joro@8bytes.org,
+	kevin.tian@intel.com,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	liviu.dudau@arm.com,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	oliver.yang@linux.alibaba.com,
+	robh@kernel.org,
+	robin.murphy@arm.com,
+	shiyu.zsq@linux.alibaba.com,
+	steven.price@arm.com,
+	suravee.suthikulpanit@amd.com,
+	tzimmermann@suse.de,
+	wei.guo.simon@linux.alibaba.com,
+	will@kernel.org,
+	xlpang@linux.alibaba.com
+Subject: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient contiguous range queries
+Date: Mon,  7 Dec 2026 19:56:18 +0800
+Message-ID: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -98,484 +87,153 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzNSBTYWx0ZWRfX5G88TQxbIXb6
- PoiABzpZMeishddQKIX8vA3FgVMGlmrZ7aFRvPyy5WrQTu2Z7a4QFObBb3nkvSglSd+FSSMIrc3
- cuLXzhQDUUtu+WVfuc1kSU3lBuyQ4QcPhp77V1ZTH/myG4oGRXE5OYHqPuf+4qpffk6OM/ng5go
- bQM64eEUI0dLPAgGKkDiiziFAjNoR5AcaOI5+BtsezkmFSVOtS/GbjlftHbpBEjsRD0ubHjENh8
- LNoahH0knpj9D4He48YFaOtMhlYvfUGXocJ5hQFOueAet8Ok9ogx4/asEw1v4F+LEHKj4FLp5qt
- n5AXaHb+6VHS/JUpYnlxTPJ8TYvb5WMkjUx0eQaJA9y0+VI5DszTQ3ho206jwuNgLf5Db47gIY1
- lgTkVco3YB/pb9kJE91lYYzwycbu/h4mBnJgUsLGvevqWnLLxf/5oLRvoUzdoN/ZpZ0V4sJAuU2
- i1O9NcBFO+Jq8fSlOmA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzNSBTYWx0ZWRfX3viqDosJRrcA
- BJYzkpnOeg6FUJbLEAKU8xUyA7AQnzYr4whK9nfY20OX1NWcbehHSRED8+yNr4VhA8+YscF1L+C
- t2yE5EPPlHVCQ4nZ7Vl2eU05T9B09co=
-X-Proofpoint-GUID: rdWRkos7UhmPbGa4hR-TjUOD9ODONvxE
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b169da6 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=64Cc0HZtAAAA:8
- a=20KFwNOVAAAA:8 a=VnNF1IyMAAAA:8 a=juqgUWPOgo_194P63pwA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: n-4B22EMqBjVa9fhiWVICHEaVXWtWCjL
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070035
 
-s390 has no MMIO: a guest store to a GPA without a memslot results in an
-addressing exception for the guest and never reaches KVM_MMIO_BUS, so
-ioeventfd_posted_write_test fails on s390 at the first write:
+This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
+that returns both the physical address and the length of the maximal
+physically contiguous mapping starting at a given IOVA, bounded by a
+caller-supplied endpoint. This allows VFIO and iommufd to efficiently
+traverse large IOVA ranges by actual mapping granularity instead of
+fixed PAGE_SIZE steps.
 
-  ==== Test Assertion Failure ====
-    ioeventfd_posted_write_test.c:28: exit_reason == (2)
-    test_post_write_width at ioeventfd_posted_write_test.c:156
-    Wanted KVM exit reason: 2 (IO), got: 13 (S390_SIEIC)
+The core IOMMU layer accumulates across entries for drivers that only
+report single-entry lengths, so callers always get the maximal
+contiguous range from a single call.
 
-On s390, ioeventfds are triggered via KVM_VIRTIO_CCW_NOTIFY_BUS by the
-virtio-ccw notification hypercall (DIAGNOSE 0x500, subcode 3), with the
-subchannel id in gpr 2 as address and the 8-byte value from gpr 3 (the
-virtqueue index) as data.  That is the path QEMU uses for virtio-ccw
-ioeventfds, so test KVM_IOEVENTFD_FLAG_POST_WRITE through it:
+Key design decisions per review feedback:
+- New callback takes an inclusive last_iova endpoint parameter
+- Errors return PHYS_ADDR_MAX (not 0); iommu_iova_to_phys() wrapper
+  preserves the legacy 0-on-failure semantic
+- generic_pt walker stops at physical discontiguity (like unmap)
+- phys includes intra-granule offset; length measured from iova
+- iommufd uses batch_add_pfn_num() with u32 segment clamping
+- cond_resched() in the core accumulation loop
+- Zero-length from a backend is treated as a driver bug (fail closed)
 
-- add guest_io_write(), setup_io() and assert_unclaimed_io_write()
-  helpers: MMIO store, virt_map() and KVM_EXIT_MMIO everywhere else;
-  DIAGNOSE 0x500, KVM_CAP_S390_CSS_SUPPORT and a DIAGNOSE intercept to
-  userspace on s390
-- register the ioeventfds with KVM_IOEVENTFD_FLAG_VIRTIO_CCW_NOTIFY and
-  the subchannel id as address on s390
-- use an 8-byte value type on s390, as DIAGNOSE 0x500 always writes
-  8 bytes, and run only the 8-byte width test there
+Patches 01-05: Core API, io-pgtable backends, generic_pt
+Patches 06-23: Per-driver implementations (18 drivers)
+Patches 24-28: Caller conversions (vfio, iommufd, selftest, GPU)
+Patches 29-33: Remove deprecated wrappers and old ops members
 
-No change in what is tested on the other architectures.
-Testcase generated by LLM.
+Changes from v3:
+- API now takes last_iova endpoint (per JGG review)
+- Core accumulates across entries for non-iommupt drivers
+- generic_pt walk restructured to stop at discontiguity
+- phys carries intra-granule offset; length accounts for alignment
+- Added iommu_iova_range_len() helper for safe inclusive range calc
+- Zero-length backend response fails closed (no PAGE_SIZE fallback)
+- iommufd reader uses real area endpoint (iopt_area_index_to_iova_last)
+- iommufd reader normalizes PA by page_offset after translation
+- VFIO replay paths converted (no more open-coded merge loops)
+- iopt_get_phys() converted to single-call
+- arm-smmu hardware path reports SZ_4K remaining (not PAGE_SIZE)
+- mtk_iommu_v1 checks F_DESC_VALID before PA extraction
+- KUnit tests added (unaligned/discontig/clamp/unmapped)
+- IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST config split from IOMMUFD_TEST
+- generic_pt scan bounded by last_iova (endpoint early-stop)
+- BCM2712 top-level leaf no longer triggers false assertion
+- Legacy ops fallback in first commit for bisectability
+- commit messages updated to match actual implementation
 
-Fixes: 31b309f57767 ("KVM: selftests: Add testcases for ioeventfd posted writes")
-Cc: Thanos Makatos <thanos.makatos@nutanix.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>
-Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
----
- .../kvm/ioeventfd_posted_write_test.c         | 192 ++++++++++++------
- 1 file changed, 134 insertions(+), 58 deletions(-)
+Changes from v2:
+- generic_pt accumulates contiguous entries (per JGG)
+- vfio/iommufd split into independent patches
+- iommufd selftest, io-pgtable selftests, panfrost/panthor added
+- Old iova_to_phys removal patches appended (29-32)
 
-diff --git a/tools/testing/selftests/kvm/ioeventfd_posted_write_test.c b/tools/testing/selftests/kvm/ioeventfd_posted_write_test.c
-index c7733a9a83b9b..39702dec4d0dc 100644
---- a/tools/testing/selftests/kvm/ioeventfd_posted_write_test.c
-+++ b/tools/testing/selftests/kvm/ioeventfd_posted_write_test.c
-@@ -13,6 +13,10 @@
- #include "processor.h"
- #include "ucall_common.h"
- 
-+#ifdef __s390x__
-+#include <asm/virtio-ccw.h>
-+#endif
-+
- #define MMIO_GPA	(1UL << 30)
- #define PIO_PORT	0xe000
- #define TEST_VAL	0xDEADBEEFCAFEFEEDULL
-@@ -20,6 +24,79 @@
- #define NOMATCH_VAL	(MATCH_VAL + 1)
- #define POISON_VAL	0xFFFFFFFFU
- 
-+#ifdef __s390x__
-+/*
-+ * s390 has no MMIO.  ioeventfds are triggered by virtio-ccw notifications,
-+ * i.e. DIAGNOSE 0x500 with the subchannel id in gpr 2 as address and the
-+ * 8-byte value in gpr 3 (the virtqueue index for virtio-ccw) as data.
-+ */
-+#define IO_ADDR		0x00010000UL	/* subchannel id 0.0.0000 */
-+#define IO_FLAGS	KVM_IOEVENTFD_FLAG_VIRTIO_CCW_NOTIFY
-+typedef uint64_t io_val_t;
-+
-+static inline void guest_io_write(uint64_t val)
-+{
-+	register unsigned long r1 asm("1") = KVM_S390_VIRTIO_CCW_NOTIFY;
-+	register unsigned long r2 asm("2") = IO_ADDR;
-+	register unsigned long r3 asm("3") = val;
-+	register unsigned long r4 asm("4") = 0;	/* cookie */
-+
-+	asm volatile("diag 2,4,0x500"
-+		     : "+d" (r2)
-+		     : "d" (r1), "d" (r3), "d" (r4)
-+		     : "memory", "cc");
-+}
-+
-+static void setup_io(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
-+{
-+	/* DIAGNOSE 0x500 is only handled in the kernel with CSS support. */
-+	vcpu_enable_cap(vcpu, KVM_CAP_S390_CSS_SUPPORT, 0);
-+}
-+
-+/* A write no ioeventfd claimed exits to userspace as DIAGNOSE intercept. */
-+static void assert_unclaimed_io_write(struct kvm_vcpu *vcpu)
-+{
-+	struct kvm_run *run = vcpu->run;
-+
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_S390_SIEIC);
-+	TEST_ASSERT(run->s390_sieic.icptcode == 4 &&
-+		    run->s390_sieic.ipa == 0x8324 &&
-+		    (run->s390_sieic.ipb >> 16) == 0x500,
-+		    "expected DIAG 0x500 intercept, got icptcode %u ipa 0x%x ipb 0x%x",
-+		    run->s390_sieic.icptcode, run->s390_sieic.ipa,
-+		    run->s390_sieic.ipb);
-+	TEST_ASSERT(run->s.regs.gprs[2] == IO_ADDR,
-+		    "expected subchannel id 0x%lx, got 0x%llx",
-+		    IO_ADDR, run->s.regs.gprs[2]);
-+}
-+#else
-+#define IO_ADDR		MMIO_GPA
-+#define IO_FLAGS	0
-+typedef uint32_t io_val_t;
-+
-+static inline void guest_io_write(uint32_t val)
-+{
-+	*(volatile uint32_t *)MMIO_GPA = val;
-+}
-+
-+static void setup_io(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
-+{
-+	virt_map(vm, MMIO_GPA, MMIO_GPA, 1);
-+}
-+
-+/* A write no ioeventfd claimed exits to userspace as MMIO exit. */
-+static void assert_unclaimed_io_write(struct kvm_vcpu *vcpu)
-+{
-+	struct kvm_run *run = vcpu->run;
-+
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_MMIO);
-+	TEST_ASSERT(run->mmio.is_write, "expected MMIO write");
-+	TEST_ASSERT(run->mmio.phys_addr == MMIO_GPA,
-+		    "expected MMIO at 0x%lx, got 0x%llx",
-+		    MMIO_GPA, run->mmio.phys_addr);
-+}
-+#endif
-+
- static void assert_ucall(struct kvm_vcpu *vcpu, uint64_t expected_cmd,
-                          uint64_t expected_stage)
- {
-@@ -113,10 +190,19 @@ static void guest_code_w##suffix(void) {         \
- 	GUEST_DONE();                                \
- }
- 
-+#ifdef __s390x__
-+/* DIAGNOSE 0x500 always passes 8 bytes. */
-+static void guest_code_w8(void)
-+{
-+	guest_io_write(TEST_VAL);
-+	GUEST_DONE();
-+}
-+#else
- DEFINE_GUEST_WRITE_FN(1, uint8_t)
- DEFINE_GUEST_WRITE_FN(2, uint16_t)
- DEFINE_GUEST_WRITE_FN(4, uint32_t)
- DEFINE_GUEST_WRITE_FN(8, uint64_t)
-+#endif
- 
- /*
-  * Verify that ioeventfd_write copies exactly @width bytes to post_addr for
-@@ -137,15 +223,15 @@ static void test_post_write_width(int width, void (*guest_fn)(void))
- 	expected = 0;
- 
- 	vm = vm_create_with_one_vcpu(&vcpu, guest_fn);
--	virt_map(vm, MMIO_GPA, MMIO_GPA, 1);
-+	setup_io(vm, vcpu);
- 
- 	fd = kvm_new_eventfd();
- 
- 	ioeventfd = (struct kvm_ioeventfd) {
--		.addr = MMIO_GPA,
-+		.addr = IO_ADDR,
- 		.len = width,
- 		.fd = fd,
--		.flags = KVM_IOEVENTFD_FLAG_POST_WRITE,
-+		.flags = KVM_IOEVENTFD_FLAG_POST_WRITE | IO_FLAGS,
- 		.post_addr = (u64)&actual,
- 	};
- 
-@@ -168,9 +254,9 @@ static void test_post_write_width(int width, void (*guest_fn)(void))
- 
- static void guest_code_datamatch(void)
- {
--	*(volatile uint32_t *)MMIO_GPA = MATCH_VAL;
-+	guest_io_write(MATCH_VAL);
- 	GUEST_SYNC(1);
--	*(volatile uint32_t *)MMIO_GPA = NOMATCH_VAL;
-+	guest_io_write(NOMATCH_VAL);
- 	GUEST_SYNC(2);
- 	GUEST_DONE();
- }
-@@ -179,35 +265,33 @@ static void guest_code_datamatch(void)
-  * Test the interaction between DATAMATCH and POST_WRITE.  When both flags are
-  * set, ioeventfd_write should only fire (signal eventfd + copy value) when the
-  * written value matches datamatch.  A non-matching write must leave the eventfd
-- * unsignaled and post_addr untouched, and fall through to KVM_EXIT_MMIO.
-+ * unsignaled and post_addr untouched, and exit to userspace instead.
-  */
- static void test_post_write_datamatch(void)
- {
- 	struct kvm_ioeventfd ioeventfd;
- 	struct kvm_vcpu *vcpu;
--	struct kvm_run *run;
- 	struct kvm_vm *vm;
- 	struct pollfd pfd;
- 	uint64_t count;
--	uint32_t actual;
-+	io_val_t actual;
- 	int fd, ret;
- 
- 	actual = POISON_VAL;
- 
- 	vm = vm_create_with_one_vcpu(&vcpu, guest_code_datamatch);
--	virt_map(vm, MMIO_GPA, MMIO_GPA, 1);
--	run = vcpu->run;
-+	setup_io(vm, vcpu);
- 
- 	fd = kvm_new_eventfd();
- 	pfd = (struct pollfd){ .fd = fd, .events = POLLIN };
- 
- 	ioeventfd = (struct kvm_ioeventfd) {
- 		.datamatch = MATCH_VAL,
--		.addr = MMIO_GPA,
--		.len = 4,
-+		.addr = IO_ADDR,
-+		.len = sizeof(io_val_t),
- 		.fd = fd,
- 		.flags = KVM_IOEVENTFD_FLAG_POST_WRITE |
--			 KVM_IOEVENTFD_FLAG_DATAMATCH,
-+			 KVM_IOEVENTFD_FLAG_DATAMATCH | IO_FLAGS,
- 		.post_addr = (u64)&actual,
- 	};
- 
-@@ -228,22 +312,18 @@ static void test_post_write_datamatch(void)
- 
- 	/*
- 	 * Guest writes NOMATCH_VAL → ioeventfd_in_range() returns false, bus
--	 * returns -EOPNOTSUPP → KVM_EXIT_MMIO to userspace.
-+	 * returns -EOPNOTSUPP → exit to userspace.
- 	 */
- 	vcpu_run(vcpu);
--	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_MMIO);
--	TEST_ASSERT(run->mmio.is_write, "expected MMIO write");
--	TEST_ASSERT(run->mmio.phys_addr == MMIO_GPA,
--	            "expected MMIO at 0x%lx, got 0x%llx",
--	            MMIO_GPA, run->mmio.phys_addr);
-+	assert_unclaimed_io_write(vcpu);
- 
--	/* Re-enter: KVM completes the MMIO, guest runs to GUEST_SYNC(2). */
-+	/* Re-enter: the guest runs to GUEST_SYNC(2). */
- 	vcpu_run(vcpu);
- 	assert_ucall(vcpu, UCALL_SYNC, 2);
- 
- 	TEST_ASSERT(poll(&pfd, 1, 0) == 0,
- 	            "eventfd should not be signaled after non-matching write");
--	TEST_ASSERT_EQ(actual, (uint32_t)POISON_VAL);
-+	TEST_ASSERT_EQ(actual, (io_val_t)POISON_VAL);
- 
- 	vcpu_run(vcpu);
- 	assert_ucall(vcpu, UCALL_DONE, 0);
-@@ -254,45 +334,45 @@ static void test_post_write_datamatch(void)
- 
- static void guest_code_multi(void)
- {
--	*(volatile uint32_t *)MMIO_GPA = 0x11111111;
-+	guest_io_write(0x11111111);
- 	GUEST_SYNC(1);
--	*(volatile uint32_t *)MMIO_GPA = 0x22222222;
-+	guest_io_write(0x22222222);
- 	GUEST_SYNC(2);
--	*(volatile uint32_t *)MMIO_GPA = 0x33333333;
-+	guest_io_write(0x33333333);
- 	GUEST_SYNC(3);
- 	GUEST_DONE();
- }
- 
- /*
-- * Verify that post_addr is updated on every MMIO write, not just the first.
-+ * Verify that post_addr is updated on every write, not just the first.
-  * The guest writes three distinct values in sequence; the host checks after
-  * each one that post_addr holds the latest value and the eventfd is signaled
-  * each time.
-  */
- static void test_post_write_multi(void)
- {
--	static const uint32_t expected[] = {
-+	static const io_val_t expected[] = {
- 		0x11111111, 0x22222222, 0x33333333,
- 	};
- 	struct kvm_ioeventfd ioeventfd;
- 	struct kvm_vcpu *vcpu;
- 	struct kvm_vm *vm;
- 	uint64_t count;
--	uint32_t actual;
-+	io_val_t actual;
- 	int fd, ret, i;
- 
- 	actual = POISON_VAL;
- 
- 	vm = vm_create_with_one_vcpu(&vcpu, guest_code_multi);
--	virt_map(vm, MMIO_GPA, MMIO_GPA, 1);
-+	setup_io(vm, vcpu);
- 
- 	fd = kvm_new_eventfd();
- 
- 	ioeventfd = (struct kvm_ioeventfd) {
--		.addr = MMIO_GPA,
--		.len = 4,
-+		.addr = IO_ADDR,
-+		.len = sizeof(io_val_t),
- 		.fd = fd,
--		.flags = KVM_IOEVENTFD_FLAG_POST_WRITE,
-+		.flags = KVM_IOEVENTFD_FLAG_POST_WRITE | IO_FLAGS,
- 		.post_addr = (u64)&actual,
- 	};
- 
-@@ -316,15 +396,15 @@ static void test_post_write_multi(void)
- 
- static void guest_code_multi_nosync(void)
- {
--	*(volatile uint32_t *)MMIO_GPA = 0x11111111;
--	*(volatile uint32_t *)MMIO_GPA = 0x22222222;
--	*(volatile uint32_t *)MMIO_GPA = 0x33333333;
-+	guest_io_write(0x11111111);
-+	guest_io_write(0x22222222);
-+	guest_io_write(0x33333333);
- 	GUEST_DONE();
- }
- 
- /*
-  * Variant of the multi-write test where the guest performs three consecutive
-- * MMIO writes with no GUEST_SYNC in between.  All three are handled in-kernel
-+ * writes with no GUEST_SYNC in between.  All three are handled in-kernel
-  * by ioeventfd before the vCPU exits at GUEST_DONE.  Verify that:
-  *   - post_addr reflects the last written value (0x33333333).
-  *   - A single eventfd read() returns a counter of 3 (one signal per write).
-@@ -335,21 +415,21 @@ static void test_post_write_multi_nosync(void)
- 	struct kvm_vcpu *vcpu;
- 	struct kvm_vm *vm;
- 	uint64_t count;
--	uint32_t actual;
-+	io_val_t actual;
- 	int fd, ret;
- 
- 	actual = POISON_VAL;
- 
- 	vm = vm_create_with_one_vcpu(&vcpu, guest_code_multi_nosync);
--	virt_map(vm, MMIO_GPA, MMIO_GPA, 1);
-+	setup_io(vm, vcpu);
- 
- 	fd = kvm_new_eventfd();
- 
- 	ioeventfd = (struct kvm_ioeventfd) {
--		.addr = MMIO_GPA,
--		.len = 4,
-+		.addr = IO_ADDR,
-+		.len = sizeof(io_val_t),
- 		.fd = fd,
--		.flags = KVM_IOEVENTFD_FLAG_POST_WRITE,
-+		.flags = KVM_IOEVENTFD_FLAG_POST_WRITE | IO_FLAGS,
- 		.post_addr = (u64)&actual,
- 	};
- 
-@@ -363,7 +443,7 @@ static void test_post_write_multi_nosync(void)
- 	TEST_ASSERT(ret == sizeof(count),
- 		    "eventfd read failed: ret=%d errno=%d", ret, errno);
- 	TEST_ASSERT_EQ(count, (uint64_t)3);
--	TEST_ASSERT_EQ(actual, (uint32_t)0x33333333);
-+	TEST_ASSERT_EQ(actual, (io_val_t)0x33333333);
- 
- 	close(fd);
- 	kvm_vm_free(vm);
-@@ -371,9 +451,9 @@ static void test_post_write_multi_nosync(void)
- 
- static void guest_code_deassign(void)
- {
--	*(volatile uint32_t *)MMIO_GPA = MATCH_VAL;
-+	guest_io_write(MATCH_VAL);
- 	GUEST_SYNC(1);
--	*(volatile uint32_t *)MMIO_GPA = MATCH_VAL;
-+	guest_io_write(MATCH_VAL);
- 	GUEST_DONE();
- }
- 
-@@ -385,27 +465,25 @@ static void test_post_write_deassign(void)
- {
- 	struct kvm_ioeventfd ioeventfd;
- 	struct kvm_vcpu *vcpu;
--	struct kvm_run *run;
- 	struct kvm_vm *vm;
- 	struct pollfd pfd;
- 	uint64_t count;
--	uint32_t actual;
-+	io_val_t actual;
- 	int fd, ret;
- 
- 	actual = POISON_VAL;
- 
- 	vm = vm_create_with_one_vcpu(&vcpu, guest_code_deassign);
--	virt_map(vm, MMIO_GPA, MMIO_GPA, 1);
--	run = vcpu->run;
-+	setup_io(vm, vcpu);
- 
- 	fd = kvm_new_eventfd();
- 	pfd = (struct pollfd){ .fd = fd, .events = POLLIN };
- 
- 	ioeventfd = (struct kvm_ioeventfd) {
--		.addr = MMIO_GPA,
--		.len = 4,
-+		.addr = IO_ADDR,
-+		.len = sizeof(io_val_t),
- 		.fd = fd,
--		.flags = KVM_IOEVENTFD_FLAG_POST_WRITE,
-+		.flags = KVM_IOEVENTFD_FLAG_POST_WRITE | IO_FLAGS,
- 		.post_addr = (u64)&actual,
- 	};
- 
-@@ -430,22 +508,18 @@ static void test_post_write_deassign(void)
- 
- 	/*
- 	 * Guest writes MATCH_VAL again → no handler on the bus →
--	 * KVM_EXIT_MMIO to userspace.
-+	 * exit to userspace.
- 	 */
- 	vcpu_run(vcpu);
--	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_MMIO);
--	TEST_ASSERT(run->mmio.is_write, "expected MMIO write");
--	TEST_ASSERT(run->mmio.phys_addr == MMIO_GPA,
--	            "expected MMIO at 0x%lx, got 0x%llx",
--	            MMIO_GPA, run->mmio.phys_addr);
-+	assert_unclaimed_io_write(vcpu);
- 
--	/* Re-enter: KVM completes MMIO, guest runs to GUEST_DONE. */
-+	/* Re-enter: the guest runs to GUEST_DONE. */
- 	vcpu_run(vcpu);
- 	assert_ucall(vcpu, UCALL_DONE, 0);
- 
- 	TEST_ASSERT(poll(&pfd, 1, 0) == 0,
- 		    "eventfd should not be signaled after deassign");
--	TEST_ASSERT_EQ(actual, (uint32_t)POISON_VAL);
-+	TEST_ASSERT_EQ(actual, (io_val_t)POISON_VAL);
- 
- 	close(fd);
- 	kvm_vm_free(vm);
-@@ -596,9 +670,11 @@ int main(void)
- 
- 	test_post_write_negative();
- 
-+#ifndef __s390x__
- 	test_post_write_width(1, guest_code_w1);
- 	test_post_write_width(2, guest_code_w2);
- 	test_post_write_width(4, guest_code_w4);
-+#endif
- 	test_post_write_width(8, guest_code_w8);
- 
- 	test_post_write_datamatch();
+Changes from v1:
+- Error return changed from 0 to PHYS_ADDR_MAX
+- Invalid domain detection via ops (not domain->type)
+- iommu_iova_to_phys() becomes thin wrapper
+- generic_pt uses log2_to_int()
+- One patch per driver
+
+Test results (7.4.0-rc5+, x86_64, Intel VT-d):
+- KUnit iommufd_iova_to_phys_length: 4/4 pass
+- iommufd selftest: 246/246 pass (241 pass, 5 skip)
+- iommufd_fail_nth: 8/8 pass (fault injection active)
+- dmesg WARNING/BUG from IOMMU: 0
+- lockdep violations (PROVE_LOCKING=y): 0
+- checkpatch --strict: 0 errors, 0 warnings
+
+Link: https://lore.kernel.org/all/20260603151804.1963871-1-guanghuifeng@linux.alibaba.com/
+
+Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+
+Guanghui Feng (33):
+  iommu: introduce iova_to_phys_length in iommu_domain_ops
+  iommu/io-pgtable-arm: add iova_to_phys_length in io_pgtable_ops
+  iommu/io-pgtable-arm-v7s: add iova_to_phys_length in io_pgtable_ops
+  iommu/io-pgtable-dart: add iova_to_phys_length in io_pgtable_ops
+  iommu/generic_pt: implement iova_to_phys_length
+  iommu/arm-smmu-v3: implement iova_to_phys_length
+  iommu/arm-smmu: implement iova_to_phys_length
+  iommu/qcom_iommu: implement iova_to_phys_length
+  iommu/apple-dart: implement iova_to_phys_length
+  iommu/ipmmu-vmsa: implement iova_to_phys_length
+  iommu/mtk_iommu: implement iova_to_phys_length
+  iommu/exynos: implement iova_to_phys_length
+  iommu/fsl_pamu: implement iova_to_phys_length
+  iommu/msm: implement iova_to_phys_length
+  iommu/mtk_v1: implement iova_to_phys_length
+  iommu/omap: implement iova_to_phys_length
+  iommu/rockchip: implement iova_to_phys_length
+  iommu/s390: implement iova_to_phys_length
+  iommu/sprd: implement iova_to_phys_length
+  iommu/sun50i: implement iova_to_phys_length
+  iommu/tegra-smmu: implement iova_to_phys_length
+  iommu/virtio: implement iova_to_phys_length
+  iommu/vsi-iommu: implement iova_to_phys_length
+  vfio: use iova_to_phys_length for efficient unmap and replay
+  iommufd: use iova_to_phys_length for efficient unmap and phys lookup
+  iommufd/selftest: add kunit tests for iommu_iova_to_phys_length
+  drm/panfrost: switch to iova_to_phys_length
+  drm/panthor: switch to iova_to_phys_length
+  iommu/io-pgtable: selftests switch to iova_to_phys_length
+  iommu/io-pgtable-arm: remove deprecated iova_to_phys wrapper
+  iommu/io-pgtable-arm-v7s: remove deprecated iova_to_phys wrapper
+  iommu/io-pgtable-dart: remove deprecated iova_to_phys wrapper
+  iommu: remove iova_to_phys from domain_ops and io_pgtable_ops
+
+ drivers/gpu/drm/panfrost/panfrost_mmu.c       |   4 +-
+ drivers/gpu/drm/panthor/panthor_mmu.c         |   7 +-
+ drivers/iommu/apple-dart.c                    |  24 +-
+ drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   |   9 +-
+ .../iommu/arm/arm-smmu/arm-smmu-qcom-debug.c  |   4 +-
+ drivers/iommu/arm/arm-smmu/arm-smmu.c         |  38 ++-
+ drivers/iommu/arm/arm-smmu/qcom_iommu.c       |  12 +-
+ drivers/iommu/exynos-iommu.c                  |  27 +-
+ drivers/iommu/fsl_pamu_domain.c               |  30 ++-
+ drivers/iommu/generic_pt/iommu_pt.h           | 128 +++++++--
+ drivers/iommu/io-pgtable-arm-selftests.c      |  22 +-
+ drivers/iommu/io-pgtable-arm-v7s.c            |  40 ++-
+ drivers/iommu/io-pgtable-arm.c                |  26 +-
+ drivers/iommu/io-pgtable-dart.c               |  25 +-
+ drivers/iommu/iommu.c                         | 128 ++++++++-
+ drivers/iommu/iommufd/Kconfig                 |  13 +
+ drivers/iommu/iommufd/io_pagetable.c          |  51 ++--
+ drivers/iommu/iommufd/pages.c                 | 242 ++++++++++++++----
+ drivers/iommu/iommufd/selftest.c              | 183 ++++++++++++-
+ drivers/iommu/ipmmu-vmsa.c                    |  11 +-
+ drivers/iommu/msm_iommu.c                     |  33 ++-
+ drivers/iommu/mtk_iommu.c                     |  26 +-
+ drivers/iommu/mtk_iommu_v1.c                  |  23 +-
+ drivers/iommu/omap-iommu.c                    |  44 +++-
+ drivers/iommu/rockchip-iommu.c                |  19 +-
+ drivers/iommu/s390-iommu.c                    |  31 ++-
+ drivers/iommu/sprd-iommu.c                    |  27 +-
+ drivers/iommu/sun50i-iommu.c                  |  26 +-
+ drivers/iommu/tegra-smmu.c                    |  22 +-
+ drivers/iommu/virtio-iommu.c                  |  19 +-
+ drivers/iommu/vsi-iommu.c                     |  26 +-
+ drivers/vfio/vfio_iommu_type1.c               | 109 +++++---
+ include/linux/generic_pt/iommu.h              |  13 +-
+ include/linux/io-pgtable.h                    |  16 +-
+ include/linux/iommu.h                         |  58 ++++-
+ 35 files changed, 1218 insertions(+), 298 deletions(-)
+
+
+base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
 -- 
-2.56.1
+2.43.7
 
