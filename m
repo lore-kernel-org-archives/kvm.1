@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684090;
-	b=2jytaUSNgD7QcNxCR8NRkBygyryO1kjAEo2zflYXxTKLldGONwXfwLVRixZL3DSr3glU
-	 sQrsDId2bR8YjQfdXxRfI9YeyWynhrONklGoNrs3U4Ve+pcR90nd9ZG5VJqCdhgHi/257
-	 RD46PazfVKkOrIlcIV3WC49m3ONuQXmX7aJBFXjnSOidrtc50zbd1iD1Ov9Apl/q4aXb1
-	 D0tJhsCXL+1MzVLvbseB5L2a/LQsHOLx3iZY1cJudd49lRuylqqcq8cOaK2vnyTOxIPAe
-	 xI122pp/O5xE1xYttllcIlcaC0FR7e4SvG8jjRQbuWcrh4hWNOnLLJRJsj33gYqHn8g==
+	t=1796684823;
+	b=dnRnpoD+kqYgUryJQJnTtkeXWI7pT5cS3hB2lX7x76rVG3Wmh5Z8Yki1kBny1zRbW24Z
+	 uhf3GBNH44t+GILEunq/eepaSQsCBao0zpnEg4x1KhHjv6ntFVf3yBTg/FKN7icW91gJF
+	 cisRcp5HGW2botJLakGzLJXzbRe6ljXzNgCisSrJKrvNiqCrMU9k3AFUREqhwpzvg3w62
+	 kPy1hfFGLn/P4ze/VB77FJ4vsGDBFYV38WUG30xtDloEa12gWl5zKtfmhKKAuA8dKnDnf
+	 65E059qIUUfXyccA0GKHykMR/KDTUuucisKpy/75cRy7t8Hzo8+BqLb/PJMTZtYGQYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684090;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Hmf1PZFkJvHtrkyr90G6AopcYUsc93tjhSR2k8w0RHI=;
-	b=I86qrNTYvr+9g3odS15gc3H2nyq/jGOAWWBRftM+NGoCxiSKvB6iK3WutqEIKtO6VySP
-	 167Af8Ir3w6+r4Wxo7llb8tBZM4zSPgSOy1uKCey/O3BKGaUiGfcQuVTxSppG8z4Id/I4
-	 4KhOOoKTz0tiUAjAtH9R1g0nO4MT+yT8kDBGGyoSpRoiqF0n12/6VdUPtgWr9PRWWUl3y
-	 J/ZUd6fp6TqjBFGicCNjuze5U3CbQJFCNiyktWTa15yYHy/2nR+d9s5V10uNWRALLB0Bw
-	 1D9ggQ6Hph4FV5HCpgoZYOWuFDJgx4V6i6RcL7uZIU4mgJJR43iAdvLQ1yc3hGYRArQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796684823;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=GABBpojMYSBAGfWf0DjRpJQfwOVGAZYpYaTngc5/7k4=;
+	b=yP/ygvPmwP2+ALW40A3XlIFwvJpiGD7Xc5h8eGjpBkC+Jt3CIqtpQ6uca823xxhu/Glg
+	 8uxfexnhyCtjnKZUIqNvVaoOngYz/v27rXhpXnZt+pE3dgmljUU+Seh0qpO2hRXdzk6mm
+	 vwvD+IjTyLuD9eZk1s348Fe4p9cpKzrri/HXmBtGPDHI4h5wrXSpM2I5jlM2al+9Nrz44
+	 DdSFq5RoGNGbBJLj5j0mvKiAAfzFA1algYdFJpXqBtHS++1anK2BKv4dg4AZ6vk0j/8dP
+	 LadNp1ugLAv3ef9xfrXYjcC+fB+9U57I7q5Ib6XRzZ9D935cEmY1Vq92SqZVqYuM4hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+yca9bk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obTZo42A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41828606A698;
-	Mon,  7 Dec 2026 22:54:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14498606A32F;
+	Mon,  7 Dec 2026 23:07:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+yca9bk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9C11F00A11;
-	Mon,  7 Dec 2026 22:54:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obTZo42A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C403B1F00936;
+	Mon,  7 Dec 2026 23:07:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684090;
-	bh=Hmf1PZFkJvHtrkyr90G6AopcYUsc93tjhSR2k8w0RHI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K+yca9bkA97shFn1KeOG4ZVnUm9IwnTJgcMmQzFWzcTgpeTvFhWrdunr1cRGw+wCg
-	 hXX6jL5n0p3xpLH+IDQNhG5mKMGGeYeyJQSdS2OiqyV0F4h/NPITuVVAxmg1eNxN+7
-	 u7dZBpCDT4wGeYyO0mpv8RncZ6/s7PhFXw3st+RfTkLf43pQsDkX37w8fXy6EzFQgv
-	 72mPE6k/fJkLHXbRUcGg7BCfI+LT9bMlKhdIWJMdeSsFBtEXoMUSMPGka/GJ/GqKNp
-	 rrgOK8gcJlx/+QHCDLxKeTNwvlBwZePS7Vb0WUGzby8RM56WhdrsQGm9rvy2ms2UY8
-	 5Z3JeZZUz3nUA==
-From: Yosry Ahmed <yosry@kernel.org>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH v2 4/4] KVM: nSVM: Explicitly initialize misc_ctl2 in vmcb02
-Date: Mon,  7 Dec 2026 22:54:42 +0000
-Message-ID: <20261207225442.1954184-5-yosry@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261207225442.1954184-1-yosry@kernel.org>
-References: <20261207225442.1954184-1-yosry@kernel.org>
+	s=k20260515; t=1796684822;
+	bh=GABBpojMYSBAGfWf0DjRpJQfwOVGAZYpYaTngc5/7k4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=obTZo42AaapEh5ILrXBL56mNvwIu/Aej7UCyC0E1cG2HDDfHj8jzn4nK8VP5nxNAN
+	 PcSMtJAkkRVE4W0tbQyi2mZJDBUDE8PaWbNYInSGYt8SUrW8+giSP1J0SrPj18UJJY
+	 s12NgAwhV/BaCSilNra9+aZDY8+Fw9rlB3gFD+EIo639aRb2CQXbnMXx9JlNCzmuXC
+	 PioUWV6XFzCcBg2MWDPTL6Rx1Jjblg09B2uiCHmle2vNAYTUUEUa2EaBufmBhncs2u
+	 SzHo4L3ytY+N0LDSkcbq17Ow0GSINWuEb9vYYY9h70boXU9DpDx58LPdVNUXQnexuA
+	 PSud4EVFL2TEw==
+Message-ID: <sashiko-outbox-255356@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 21/34] gpu: nova-core: vgpu: query VF assignments and
+ properties
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <680d00238288b8929c924c267bf8cbc45b025b50.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <680d00238288b8929c924c267bf8cbc45b025b50.1796642647.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 23:07:00 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,43 +60,46 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-misc_ctl2 is currently not fully initialized on nested VMRUN when
-preparing vmcb02. nested_vmcb02_prepare_control() sets
-ENABLE_V_VMLOAD_VMSAVE if L1 enables VLS (and is allowed to), but it
-never clears the bit. Instead, it relies on
-nested_vmcb02_recalc_intercepts() setting VMSAVE/VMLOAD intercepts
-otherwise, which renders enabling VLS ineffective.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] gpu: nova-core: stray pub(crate) widening of gsp::fw::r000_00
+--
 
-The only other bit that KVM ever sets is ENABLE_V_LBR, and it relies on
-svm_update_lbrv() to explicitly set it or clear it after vmcb02 is set
-up.
+commit 3b5d14657231359e0b34fff72c48815f504060a5
+Author: Zhi Wang <zhiw@nvidia.com>
 
-Explicitly clear misc_ctl2 when preparing vmcb02 for better hygiene, and
-to harden against accidentally leaving bits set across different nested
-VMRUNs when they shouldn't be.
+gpu: nova-core: vgpu: query VF assignments and properties
 
-Suggested-by: Sean Christopherson <seanjc@google.com>
-Signed-off-by: Yosry Ahmed <yosry@kernel.org>
----
- arch/x86/kvm/svm/nested.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This commit adds firmware command helpers to query the vGPU type assigned
+to a VF by DBDF and to fetch and NVKV-decode the corresponding vGPU
+properties.
 
-diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-index 44afa4068e05b..c4ac245a49cf8 100644
---- a/arch/x86/kvm/svm/nested.c
-+++ b/arch/x86/kvm/svm/nested.c
-@@ -990,7 +990,7 @@ static void nested_vmcb02_prepare_control(struct vcpu_svm *svm)
- 	}
- 
- 	/* SVM_MISC2_ENABLE_V_LBR is controlled by svm_update_lbrv() */
--
-+	vmcb02->control.misc_ctl2 = 0;
- 	if (!nested_vmcb_needs_vls_intercept(svm))
- 		vmcb02->control.misc_ctl2 |= SVM_MISC2_ENABLE_V_VMLOAD_VMSAVE;
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+> diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/=
+fw.rs
+> index 7a2a45192c9a2..0ea27cb547b48 100644
+> --- a/drivers/gpu/nova-core/gsp/fw.rs
+> +++ b/drivers/gpu/nova-core/gsp/fw.rs
+> @@ -2,7 +2,7 @@
+>  // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & =
+AFFILIATES. All rights reserved.
+> =20
+>  pub(crate) mod commands;
+> -mod r000_00;
+> +pub(crate) mod r000_00;
+> =20
+>  // Alias to avoid repeating the version number with every use.
+>  use r000_00 as bindings;
 
+[Severity: Low]
+Is widening r000_00 to pub(crate) needed here?  No code outside
+drivers/gpu/nova-core/gsp/fw.rs references gsp::fw::r000_00, and gsp::fw
+itself remains private to crate::gsp so vgpu cannot access it anyway.
+
+drivers/gpu/nova-core/gsp/fw/r000_00.rs documents that the raw bindgen
+bindings must only be used through the parent gsp::fw module, so this
+looks like a stray change that breaks that encapsulation boundary.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D21
