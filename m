@@ -1,125 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671442;
-	b=Gds73cHuk77B0bkI3oFsHiqsWCc8E0KqsPe9T1qX1tBB2e8D4j2KbytpAA3rPcePVueF
-	 SJ7esat88WqLTfRM56IpY25r+4V+80U4mngFwyUeRlow87AVlvzzLSH0N5m7JtJPg1xp7
-	 IAngy6iqhb9/rxlK8BUyng8NRo5h1PQUs4GIgPtu5Wnc5oOAAiMRJzUNvzmvGwst92cqH
-	 VgEp9265uZum++kbO443LUxNMpY3mTeRR/VpiFAm3TQCtxsYlcv/ic6IJwf4LzodLRWYO
-	 1Nc1JtOQCm07GqqBdLgJMUqCTUS79SrR+OD+5ZYDSoSbXH7y28USp0Guwsph1IH8Rhg==
+	t=1796671733;
+	b=eP/lY1UF/jVr8Wy+Ja1uWommNyW76rhYSdmmGM2anftAHDzBPZt0DahG/7o3PFDEQ54F
+	 elNMF3a3Fg7bn05gg/VoRnhHvVd6psVHi3QJxn+eeO6IyjRDMgpjtz1BClQP5JFQX96kt
+	 whtHqdHncu/U51JWhSn+HuYk+QNHuVQFi5zD2p4r/azQoqqdrFR9Kz43cZPfg+iGY5PEj
+	 RZVOLHQuvYsNjaE/Cin5COwtV7axysNvTpFAZDMc+unphDN3ov7dybytvGYs334Vx8vU7
+	 54eBT+/Qn0PA6Oipnor71W4EJ5HFkAdd4k40sbWzy2kAI9HZr+XUgXoU6U9EgtGYm0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671442;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4vaLRE9AjOUqhooVLJPYeXCJHGkDyPO7xLMkAUoygGw=;
-	b=hfV8lfBLuVsbWt/7/IjaPfFfkV2iAiSqTu8JCOryOiI1BeaGK7mI0UtDJbG3+TlmhyhM
-	 9nuN4OQ+SYwzKc3U//da+h+40sxpp6A1E0ldmLH2byxwMSUklzm3QWvOI9UuUd2ICQvn4
-	 T+9Csa0xkxyYsu8L975scBrBLfVvV6K4USGi4onbj9BYGyqGLRoKDGw3UYeUm3HW5nWmc
-	 pxXgzBBBnXtGHVC/Q8BfaDXEvaD8ZYs3SiLkpI8uMWQe0/zAV32rWxJmIj/PqQDnDMaF2
-	 agagoqy6ADSecpFEPgNzYMoP0zA4cb/Bjj3dvTDg/xWKPCERsaJf/fLuVtKlt5nuZEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671733;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NkssO/Jjy2WZ2lXhvEBZ5uQ58PxYMZynPBoUvYDiEfo=;
+	b=baGrqZ/oIQU4mCkvQ5nHoH661JkBkpWd3o17V6RTQia1GQNjVLIlyMaQX2g9PP0x/XIw
+	 +b12BVuUlZ02b5y8kvwvPTaROFlftxQZnjJd6OUD4qZSUakHehYA2rallrPITfIaPKmAF
+	 +Gn3Rsri5H5eKL4XNIh1vmTJysgFahu/DMd2BGgzjBRa8+5l+3l360ODflsMX9659f4LA
+	 b4oUL0M5yReWi9qPtyxzkKGKJExFdbEqwMeSrwj6s5ovg+2a4MtuEwrbQw4YxSwvV6h+w
+	 ujcp8ME+fPPaosG8GjJY9zXCWGba1pOiyDDhrLzxOE9dOiiHe5+zkKZ5gpN3DHbX8Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=hn+KcTSS;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1m80Ayl6;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfzlprvH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC15606A32D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 19:24:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC15606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD09D606A334;
+	Mon,  7 Dec 2026 19:28:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=hn+KcTSS;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1m80Ayl6
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 901477A027C
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 14:24:00 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Mon, 07 Dec 2026 14:24:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796671439;
-	 x=1796757839; bh=4vaLRE9AjOUqhooVLJPYeXCJHGkDyPO7xLMkAUoygGw=; b=
-	hn+KcTSSSbnaCjAwzQ8qY3DMm9ZXFBuEnyM/jSK4/bdCCpCxvc1nggrqCHeC0YMU
-	djgQAY7Jo//sC/rrYPH6HY/bNnVfJcvk/S1BZ4HPT+dnFE+FM+gEsq1DTc3pYVBJ
-	CuzHINuJFBLNeFa+RpNtL1KVQxJU94XGx3sDwElkGeBrZIf/jrv5C6bZkvb9BKAR
-	WehOd36s00PYfL+JQtmVxbtpzQx0kArsxw0++g6bY8KTEAG6txd4ZDsObjMuXP//
-	Y0pdIkHKdCo+PbmHgpDPCb+4s/7dDCVvxsQloGMB8Pt2s6dWgpkoJ/EpBPuzsxNs
-	gO0qE4NLfo4ywf3I8Z09BA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796671439; x=
-	1796757839; bh=4vaLRE9AjOUqhooVLJPYeXCJHGkDyPO7xLMkAUoygGw=; b=1
-	m80Ayl6QCKusA+WpZPpL3/84YlnwjE5KO9fJ6HnDxETVPwwbxbCmMgNX5ltHmE8a
-	j3OPRBRYu1FXoKFZuRz1acwNaGGsGNaaPGYzvrkQkRlxpo4LMU3IXTshungrxbW4
-	/qztXsaaVnO7yXvzJo8aZ+iqv96iR34PtHUsbjq6lxa27vqZfuJb+WMgX0aEv+Vq
-	8Nd/osBJ2h07QQtXYf0dr2mIwM7eLiBRlwBlhSq3J8H3iNILn07Dr2w2FZoLNOiF
-	nVel4KuMcNZF7XURgvLllGlRj4g1mZbDWlRL0mJzv8yB8rgBqETn0YfLNRNAUVAK
-	itYQXv9SOaLP3KKjX0+qw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796671439; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:MPiMLzuzyX7NidrTfkZg5pSESxPtd7L1vll2W/DpsSZ28v0
-	Sr5+axpY13oDDoYc8tVG6OOj25+Pq7tVAU0JpYJN+7h1b8m9Yq4Kz7yelEB8fLHX
-	YfpMeyJukpFslh9eJ8wUsiGp0dnWQP4t4M+hsz/Gdrx5Jd5sK3J6PlUDS6SoUwnO
-	Pvgu7NWgUFLkjKA7vVEcMI6t7dtu25jz9ogkSJkRTrD9fYIWK0vq7eASsgSVGaIN
-	49QaO41prnO9PTH3Ynhr26s8cHNJ1VymMg8SAdeotXWu/3+nG/+cxnFBuWSrvK+F
-	4PrUQpqQVioNvRbkfnhI5jegweq33vGX6c5BLiw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:UgpkOGo5+qKNPrGxMG00j6XDJ3kIxGtvlXxq9IFuC5A=:B29TE8EUGaXJieq56hiDm+Nb3h6jD3A7uK5LOZDOQH8=;
-X-ME-Sender: <xms:zwcXazMFH43SHkr6HPXeq6OoCRFSdlkAXEacI4XP_WwBDf-8U1qrEg>
-    <xme:zwcXa2Ha4yTutJ4Dvw4h6YKz8I3sDmRpTxs-gP3fHEU1vks4fcTPpa9oV-s73sQEp
-    2eMuCAvAZaMBwEPiEgjJPOiPo7T3NRjQQbNShcVzIX7L75h8UV0F8Y>
-X-ME-Received: <xmr:zwcXaxwvPKQ6dhyFWsmgVsjND3AOfBxqgcaqGfDnusbUxB7GpOmpOTwyvjdyKA>
-X-ME-Proxy-Cause: dmFkZTFnHh8MGcTh2g2m2Syae7XqjCJzA3zKOLfoUBgKJcQpayYyy8uIoyOzhmk15yS/zQ
-    aMGXGxrZoXwlbuh+YJli79p2jl3n22jEKTP8pVWt+ZeVKgyAJx6CloSvoxZndsWBUP87ba
-    ua9ynj+0wx1QKOUMo795B5GmrN4IvPJJC/+Co2hySBnyCZzCPOmxHElflGYvZcQPK+se8F
-    wIChTLkgkUzTGiNowbSMQVyShVpVdS1pPnhzT0ckkSiqzygx6xdrfecOpAFJJ9RRGgZPhI
-    Z8IoDqSRvGAgUKlPgHiRBFSbSUpu47TNmCDMHPv6qVkqNbMGBrjCfCKi/s+p/WbEmoP5Oj
-    +9b7QjTyVtPiBWC3rcw8Cue2i6pIXpvBfCLznPe7S/LW0/Uuwn6iGYNYd0THyBMoBqYmhb
-    pkhMXAsriPZS9hKmFg3BlrCP3yGdhxEaKLqht2gMeE/o2AOEfYSWtjau6cuLoxwJxfmRLo
-    0Qb6lDYNKHr2u59soY7zU/kYOz4rJOuC4CHrKs95+4YB6pr6OcYgjE1ogKec5KMzC2qY9I
-    SXpXqEhN+wltvBz+XvSQz+HlcCyjHQjDBD6FI1FuOOMOdfXctOGJtI4DdRWH5FGtbz7LfB
-    jcpLYNmIXl/qXH6lftPVKg2J8+w+uGQ3Jd+DRf6mfMdHljmF/21Ys+ywCydA
-X-ME-Proxy: <xmx:zwcXa3q1LQiiT-83w46PAcAR_RMifRKgdBQ6lA-3RqSWRMjgvWcnlQ>
-    <xmx:zwcXa3kC6iEZEcI_QMm8pqFEJ4z3NpOxUZUn8bFSiAWZ34dirvu5Jg>
-    <xmx:zwcXaxVj1Uln6X8weHpfq9NBjpEv1fySI_xfK8LXsWuzBDSCPj73Mg>
-    <xmx:zwcXa7oYJk3dLlEJ2k9r3Wn6UCdZ8R7fM8t3NpRionFDoBbrpt_YIw>
-    <xmx:zwcXa_6A7KvA2g9YmGPw-0Y8yOmSR5qM9pE6tV8Hi4L3JadT5YDVsSOY>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 7 Dec 2026 14:23:58 -0500 (EST)
-Date: Mon, 7 Dec 2026 12:23:57 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: <mhonap@nvidia.com>
-Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>,
- <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
- <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>,
- alex@shazbot.org
-Subject: Re: [PATCH v2 3/9] vfio/nvgrace-gpu: Return 0 for a successful
- resmem access
-Message-ID: <20261207122357.10fa96d8@shazbot.org>
-In-Reply-To: <20261206123843.1727988-4-mhonap@nvidia.com>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
-	<20261206123843.1727988-4-mhonap@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AfzlprvH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5782D1F00936;
+	Mon,  7 Dec 2026 19:28:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796671733;
+	bh=NkssO/Jjy2WZ2lXhvEBZ5uQ58PxYMZynPBoUvYDiEfo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AfzlprvH9l1/O4QLxsaSHejUgABYUoQHqekWoioaQWWZ6RhHf44tPd4Maeb6UTylw
+	 27yJBOgzxP4EfyPhfJSWtiZaNNXXkZE2X3jFAJzci12F/0sECa4Fk0YTTyLMOfX2Vx
+	 vfAJKkgxoAB1fCT1HWv31tUW3pNoJKh5XlV5tiKNhIM98mPvcSTuYPs0iK5qXdnx9W
+	 es9ISF1W9yGeo1LbVdLXTyJ0f9CR/DJ106KJvujebqZCpt3er01oe7ZAQNxCSFqagt
+	 YUR6wUPuc6/iElKawmltKtk2RQ277OU9QilkWINy/nlTWzpaPtdn1RyCn+6V9op2uy
+	 SybMDarTGFhMg==
+Date: Mon, 7 Dec 2026 19:28:52 +0000
+From: Yosry Ahmed <yosry@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvm@vger.kernel.org
+Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
+ and VM migration
+Message-ID: <axcIqk9CxC1qPSmg@google.com>
+References: <20261207180843.920630-1-yosry@kernel.org>
+ <sashiko-outbox-254864@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -129,94 +57,80 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-254864@kernel.org>
 
-On Sun, 6 Dec 2026 18:08:37 +0530
-<mhonap@nvidia.com> wrote:
-
-> From: Manish Honap <mhonap@nvidia.com>
+On Mon, Dec 07, 2026 at 07:19:11PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] KVM: SEV: nested vmcb02 not cleared from sev_vmcbs[] in
+>   svm_free_nested()
+> - [Low] KVM: SEV: sev_free_vcpu() passes NULL vmcb01.ptr to tracking
+>   clear
+> --
 > 
-> For resmem, nvgrace_gpu_map_and_read() and nvgrace_gpu_map_and_write()
-> return the byte count from vfio_pci_core_do_io_rw(). Their callers
-> treat any nonzero value as an error, so a resmem access returns early,
-> without advancing *ppos and without the 0xff fill of a read past the
-> end of device memory.
+> commit 4de9d3fe808fa2c7c67492634f94f2823c8d12be
+> Author: Yosry Ahmed <yosry@kernel.org>
 > 
-> Return 0 on success, as the usemem path does.
-
-The scope of the issue isn't well positioned here, we can return short
-reads and writes and (depending on the caller) will continue at the
-next offset.  We're typically using QEMU, which exclusively uses
-pread() and pwrite(), where the positional update isn't used.  This fix
-is therefore limited to streaming use cases, ie. read() and write().
- 
-> Fixes: 701ab935859f ("vfio/nvgrace-gpu: Add vfio pci variant module for grace hopper")
-> Signed-off-by: Manish Honap <mhonap@nvidia.com>
-> ---
->  drivers/vfio/pci/nvgrace-gpu/main.c | 22 ++++++++++++++--------
->  1 file changed, 14 insertions(+), 8 deletions(-)
+> KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free and VM migration
 > 
-> diff --git a/drivers/vfio/pci/nvgrace-gpu/main.c b/drivers/vfio/pci/nvgrace-gpu/main.c
-> index 5ddec340b73b..40bdb83cd8e4 100644
-> --- a/drivers/vfio/pci/nvgrace-gpu/main.c
-> +++ b/drivers/vfio/pci/nvgrace-gpu/main.c
-> @@ -757,6 +757,7 @@ nvgrace_gpu_map_and_read(struct nvgrace_gpu_pci_core_device *nvdev,
->  {
->  	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
->  	u64 offset = *ppos & VFIO_PCI_OFFSET_MASK;
-> +	ssize_t done;
->  	int ret;
->  
->  	if (!mem_count)
-> @@ -784,10 +785,12 @@ nvgrace_gpu_map_and_read(struct nvgrace_gpu_pci_core_device *nvdev,
->  		 * BAR through PCI_COMMAND config space register. Pass
->  		 * test_mem flag as false.
->  		 */
-> -		ret = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
-> -					     nvdev->resmem.ioaddr,
-> -					     buf, offset, mem_count,
-> -					     0, 0, false, VFIO_PCI_IO_WIDTH_8);
-> +		done = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
-> +					      nvdev->resmem.ioaddr,
-> +					      buf, offset, mem_count,
-> +					      0, 0, false, VFIO_PCI_IO_WIDTH_8);
-> +		if (done < 0)
-> +			ret = done;
->  	}
->  
->  	return ret;
+> This commit extracts clearing per-CPU sev_vmcbs[] entries for an ASID into
+> a helper and calls it during vCPU teardown and SEV intra-host migration,
+> using READ_ONCE()/WRITE_ONCE() for concurrent accesses.
+> 
+> > diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+> > index f91a477fbbbbb..d71856b8d3235 100644
+> > --- a/arch/x86/kvm/svm/sev.c
+> > +++ b/arch/x86/kvm/svm/sev.c
+> 
+> [ ... ]
+> 
+> > @@ -3568,12 +3581,15 @@ void sev_es_unmap_ghcb(struct vcpu_svm *svm)
+> >  
+> >  void sev_free_vcpu(struct kvm_vcpu *vcpu)
+> >  {
+> > -	struct vcpu_svm *svm;
+> > +	struct vcpu_svm *svm = to_svm(vcpu);
+> >  
+> > -	if (!is_sev_es_guest(vcpu))
+> > +	if (!is_sev_guest(vcpu))
+> >  		return;
+> >  
+> > -	svm = to_svm(vcpu);
+> > +	__sev_clear_asid_vmcb_tracking(sev_get_asid(vcpu->kvm), svm->vmcb01.ptr);
+> 
+> [Severity: Medium]
+> Can this leave a dangling pointer to svm->nested.vmcb02.ptr in
+> sd->sev_vmcbs[asid]?
+> 
+> pre_sev_run() stores the active svm->vmcb, which is vmcb02.ptr when a
+> vanilla SEV vCPU runs a nested guest.  svm_free_nested() frees vmcb02.ptr
+> in svm_vcpu_free() before sev_free_vcpu() runs, and in svm_set_efer() when
+> EFER.SVME is cleared, without clearing sd->sev_vmcbs[asid].
+> 
+> If the freed page is reallocated as a VMCB for another vCPU using the same
+> ASID, pre_sev_run() could miss a TLB flush.  Clearing vmcb02.ptr from
+> sd->sev_vmcbs[asid] in svm_free_nested() before freeing the page when
+> is_sev_guest(&svm->vcpu) is true would cover both paths.
 
-There's a simpler fix for both:
+I don't think we should do the per-CPU loop from svm_free_nested(),
+because it is guest-triggerable. I can add another call here to
+__sev_clear_asid_vmcb_tracking() that passes in vmcb02 if it's
+allocated. Not that anyone cares.
 
-	return ret < 0 ? ret : 0;
+> 
+> [Severity: Low]
+> Does sev_free_vcpu() pass a NULL svm->vmcb01.ptr here on the
+> svm_vcpu_create() error path?
+> 
+> If avic_init_vcpu() or svm_vcpu_alloc_msrpm() fails before svm->vmcb01.ptr
+> is assigned, svm_vcpu_create() jumps to error_free_sev and calls
+> sev_free_vcpu() with svm->vmcb01.ptr still NULL.
+> 
+> __sev_clear_asid_vmcb_tracking() treats a NULL vmcb as a wildcard, so this
+> wipes sd->sev_vmcbs[asid] on all possible CPUs and forces unnecessary ASID
+> TLB flushes for other live vCPUs sharing the ASID.  Guarding the call with
+> if (svm->vmcb01.ptr) would avoid this.
 
-Thanks,
-Alex
-
-> @@ -900,6 +903,7 @@ nvgrace_gpu_map_and_write(struct nvgrace_gpu_pci_core_device *nvdev,
->  {
->  	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
->  	loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
-> +	ssize_t done;
->  	int ret;
->  
->  	if (!mem_count)
-> @@ -922,10 +926,12 @@ nvgrace_gpu_map_and_write(struct nvgrace_gpu_pci_core_device *nvdev,
->  		 * through PCI_COMMAND config space register. Pass test_mem
->  		 * flag as false.
->  		 */
-> -		ret = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
-> -					     nvdev->resmem.ioaddr,
-> -					     (char __user *)buf, pos, mem_count,
-> -					     0, 0, true, VFIO_PCI_IO_WIDTH_8);
-> +		done = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
-> +					      nvdev->resmem.ioaddr,
-> +					      (char __user *)buf, pos, mem_count,
-> +					      0, 0, true, VFIO_PCI_IO_WIDTH_8);
-> +		if (done < 0)
-> +			ret = done;
->  	}
->  
->  	return ret;
-
+I think it's fine if we just clear all VMCB pointers on vCPU creation failure.
