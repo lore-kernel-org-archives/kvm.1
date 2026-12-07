@@ -1,81 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649379;
-	b=LyKbomvDyILKUqnu1LvbDp1uV7EGab9Qdshihxroq9gelbiS0luTpxf5qDrrK63ZaHUX
-	 tNtaUX+iF74OHU2t0XOqRpJ4T/QT1rtCozk40sW+q/tJ8DwdyohJRKPzTJNqo/I5i9zjd
-	 MxETjAso0npoABK2E6fLgWiXgU6A6MQGu/JfT0/1DyejL7rW6fSztVPnpdQ1yikdogc/9
-	 GPKxtEDxo9WyrKstNC38r400j4GnBlVIdAuJliu+Ooe5um7URw4ggTN0/Vjz5miMfaG5O
-	 rBzl0CD5N+ZJrLAw8ZdLq75DJZC3UXYWzzSlL06jrg4oP9WAYKdSDVUJ7Whb1CDMIjw==
+	t=1796649383;
+	b=DL54PQzSurCTsl5KXG71cBVK6ZuiS6fa7I15yPn1mjwW9KQWUwI6Bt2sFYSalXjG/0Qf
+	 k0njO8ptCEcXNHdOVaYTVic2tV2gWGm1/gjXCf+1IL9erkYHxKq0Mz2eV2o0vCghab/Q/
+	 pJAQA/U9Rl6vCNBR31hs4FHZxyZ/tLVn1l6HqqBwh+ldBPfuS8YxvwLEbagDoq13yWNhB
+	 KF+aVbPm04f0nq0ZRN99r6V8srhkegolxB6kIas7FOkSVg740hqpzhQ2jbs7icTprTN4w
+	 yOudhGUYxBsXqbm9sc83RoMZYRWSoRjXKcxZzLg93xg3I+vxbYUKoBkP9rz1S8d9d/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649379;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=qapiaDLsjuhHzebpzgxkhB5ZbzWyX9ZpS25wLZa/ZQc=;
-	b=afZIhMPZ3eIbwsdlNhvQpT3xe3TuU7blwjix4P4LOJm/08X5iHVg1F7Lwb3LovHQ5EcX
-	 PVbykWRl5NzfoUsUaqbN4jnHuJsa+z/SEm92iVsAdaE6pH2laIQ9TxsOmmMOAz2aPkIED
-	 kUbl6UAFyLOExiBwrZt19sgQugxp6onz0sAv9CzFo9NEQ1vxWorZ3ekRBquHhcjf3n6ot
-	 mBQs/YZfjnJHMr/lYCom9dCeLQ3aNjTmnQ9TY51iwWVp9l5v2PmVHhI05DraON4sB8b54
-	 9EP7zoyuhl3oVCQIWIVIdPRDXy9akKoz59cuQbISKVT2q4KL+K1QjEstI5IqCMKskgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649383;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=yz2AIXbaXHV76ST4KcrvCQDksloRlfvK23Wb0L1oRaI=;
+	b=kQ/epGzoxZ8BGKRDNy/8u1ZJojGiSCb+BpneR9WzUaBW3/JCChp2iuDhOvpuLsAld2Og
+	 D395ZyFLwIWYRNoYmEJ12+zw/moMkvUFvMSPPxKG68R9yhPMC9Dsk7lJS4m2UjpTsUPL4
+	 lT84VLE9xaG4fZZOF9kJ0nxI7SRNavuejF13S/Dib3/a/sIqln6BA+fp4wifaLyqe/fzO
+	 LW/qtuT0lNCAX7VF06CDE/lF4AMmJla8giRLZ1RaXtDbTJCBSQk5TFfX6EuOGz/yS5jh8
+	 h0o/v0gNn63WfqXL5gRJTmlKDXouzecwF9C5A2L2tbUOuFSiR2Ab6ncPUkbPUPqY7ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=F2RLpYg3;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=hh3gQk4j;
+	arc=none smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AED7606A322;
-	Mon,  7 Dec 2026 13:16:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AED7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB6FD606A324
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 13:16:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB6FD606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=F2RLpYg3
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AULPR1912668;
-	Mon, 7 Dec 2026 13:16:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=qapiaD
-	LsjuhHzebpzgxkhB5ZbzWyX9ZpS25wLZa/ZQc=; b=F2RLpYg3mHx4qm5iAfD8Tx
-	VWj6oa6fhrZ7U9frhg8vYz9E5v8AYhNcxy5zHiEpKxL4+YNCFwrxGTzkl4qyO2Y7
-	nFlFN082HSVLCMgqp85hpTOfH+HjWcJ0sY3SY4rL/Wg8pDZwJerv3HTtRuL0cWNC
-	Wml0C8iy/WrIlGqxCiJNA9+h5CRDqui71TTvxFDiFoopD81pbrCAT7WvV51wKZ5y
-	pFxBGxUlxhWoprI7PXVtNHvSAS4tQdBI1p5InMIFjEFo9s4ghh5VHh2I0qZyNLjG
-	+4hr1msQw5sqi0YWwBApew7UPRm23twFhdPVFiwI245vEVlrHDlpQ8pgL59OIXrA
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s0nrq-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 13:16:16 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYFWK1641653;
-	Mon, 7 Dec 2026 13:16:16 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavn99b-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 13:16:15 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7DGEsm17629718
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 13:16:14 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 164BA58060;
-	Mon,  7 Dec 2026 13:16:14 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D67D35803F;
-	Mon,  7 Dec 2026 13:16:12 +0000 (GMT)
-Received: from [9.111.32.229] (unknown [9.111.32.229])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 13:16:12 +0000 (GMT)
-Message-ID: <22cf14c4-6cb4-430a-b712-1fc32b3f5ed2@linux.ibm.com>
-Date: Mon, 7 Dec 2026 14:16:12 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=hh3gQk4j
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso440107e87.1
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 05:16:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796649376; x=1797254176; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yz2AIXbaXHV76ST4KcrvCQDksloRlfvK23Wb0L1oRaI=;
+        b=hh3gQk4j4uhlCWdjsEyn+ws5HQSz29roGMgvrQ26JGZHJivInpT/lulAUuFXvxF9n8
+         VHXRrWp4q/Z+S6UiCaM3d0w2QS2bsK4dpAyL7U6O3KAiyVpVUTuG/HfTiP0w08nzPfv1
+         Js39E6hyEgcGL3ZastPBw02QzQddxe+0pwOggHRHza5ocQUtu6q8uwc24WfvAe+pm8m+
+         5Zt0yXahM4U878hR8aONA4tBqpPknk16OZelAz8I2Rna+6mQ/YIASAomGMPp/pJXg+t7
+         /R/LU7/A3QWdaCu2SuMrCIRaxWyvCXb5d8umnZkZnfRu09g4zyP7N9df7GDr761X7Jy7
+         EzHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796649376; x=1797254176;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yz2AIXbaXHV76ST4KcrvCQDksloRlfvK23Wb0L1oRaI=;
+        b=0th9/AHs84DwrKH6m4HuH2VFHHAeR0UBomuCfr8u0pI3So01OTiJLI83r23CqzNJQv
+         3hkT2T+7weokTe1dUBHJ7kJKnjzEQ0kdp8V1NpX97vcBmgLQ4NvMTlba3vA0XlP/zrhD
+         m5WetXKFukGP7Su6p1zUXWqPUNFG+YmLzTC+Go9kxk/dUuwNpu47GkrZZb1vZKJeze6Y
+         7UmEqsxNGGQS5e/OenzDBxH0HzdBAyR/tppdTgXbN33W/Mdijj6kZQSHT2tMBEGOKq4g
+         DJoqswucTsUxHcEstwGaJgHU0ju0ueeWavB+XVoR78Kp5g11DLugnD0lYI/V0LlCq3Dc
+         Omzw==
+X-Forwarded-Encrypted: i=1; AL+hErFboxscO78dUgdu8eNo0IvUr00H891PcyON0KZRFX657lZtqr1iu6Fjmr9L1Te3iPD2PBU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGy3o3CGYs1gFV5kvT4pCXzjmCz9+o9Hh0cniFz1gSVTfKbgIEi
+	ra4VjiUmY9TgchfrqPXvw1srPRIfomjMOP/2oBIF2brs40DfRZzSQ2ASnywcoJzJto0=
+X-Gm-Gg: AZFdTZdK2hQ1L6McfiPQ0vlA3pad5vekVNSpscBAWxO/eGSKrWzhxQn7C9V9icLz37r
+	F1gz9HPqSNExuHRiotO7MvVgo/CZkBM69LBE9T4s9vhfR/70A9pQ4TWQG1laYX+uZL/MR2HhUgI
+	cs3/FcwM+ky/1mScoKVDOxupmADZnCOnF9yq6ZKNDEVx8lZWwG0ArqBh7yjXe5oRknO/0+9wcAu
+	Ql/4f5+QUlZfsOHOqU0g4gjsM7okXZAZo6wF7JJlNY5bhHH1wpHF8GeCzV0I5QkLS5niYg7JOqA
+	LABE/WXxtXGQGarHn1Rq7NC0c0jlA0IpmGeEncRV9BGknVgyV/nAW7c4HIjUvJP3CXqisGsRW/4
+	m1lU1AAvsMv+Hd09pddiy11W/lJgPWuiV9PeDxCRQn17AboSErRLwMwSKSass6yMhq3My9FrH8H
+	1/OH45e5dPwr95T/0yiWibe6sb2WaLBWOWSs0N0xMfCX4ICthLTFxs8XUJQZrZ7QS/y9x6Fv2mM
+	8+G6mXkaXLa8E4e/R6PzpyRyGlHA/fE4mU17baQBebZMRidYc0LxHB+jG/9YkmSshQBoPowNOGi
+	ppESey0/WHd6hrbvMOHwVLiQpgiuyksbWXFW
+X-Received: by 2002:a05:6512:1243:b0:5c3:2502:b4e0 with SMTP id 2adb3069b0e04-5c3861d729amr2566458e87.59.1796649375851;
+        Mon, 07 Dec 2026 05:16:15 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c393ac6e14sm1655905e87.77.2026.12.07.05.16.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 05:16:15 -0800 (PST)
+Date: Mon, 7 Dec 2026 14:16:09 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <axat0UH0kEm5JNpL@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <axXPfQwlEwKsXy0-@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -85,161 +107,102 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/5] KVM: s390: Only allocate page table when cmma is
- enabled
-To: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, borntraeger@de.ibm.com,
-        david@kernel.org, nrb@linux.ibm.com, gra@linux.ibm.com,
-        seiden@linux.ibm.com
-References: <20261207115911.155224-1-imbrenda@linux.ibm.com>
- <20261207115911.155224-2-imbrenda@linux.ibm.com>
- <db12ba56-1e63-4d92-9cb5-d71d07c54bb2@linux.ibm.com>
- <20261207140210.19a8cac4@p-imbrenda>
-Content-Language: en-US
-From: Janosch Frank <frankja@linux.ibm.com>
-Autocrypt: addr=frankja@linux.ibm.com; keydata=
- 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
-In-Reply-To: <20261207140210.19a8cac4@p-imbrenda>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16b1a0 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
- a=VwQbUJbxAAAA:8 a=t1g-u_-ZrriC3Bs0gigA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: ooq24dpAQ_RK90MMdwJW3R5YJ82WQYzt
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX7xUP0+TuJCGV
- m/hM94ekmDawXMJN6pg6xk1q4rGG+leVtNBXKHTif19g7tDsuE01ghgIr54er78qB/x+NFJD14t
- BqVKG6uTRMVS5Nj07R5/gtg3laSyJV4PX4z5NYOADNzYCtbhrk5LQHGFLhyiLyUETF6+Z1roZMF
- EAwbY2J9jcLM3JJUyBKTM43SFEwhlO0Z12T5vMDABZA0lBWXtRZtE2hml/VoNT1qUT8Fw/DpxQB
- wgbf0gm4/yKxqm3Y6RsL20qRpLL3hskIPsstoEsU2qDQvkcRIOErKkb0B8Jfs0FiEfEZM8HKCDZ
- 1JNWJw87HENRpKrOz8XUcDdP1LlHO+xkRBhUQttjDg/L0/N2hUbMVUMNngQc8GvpIAOQmJwiG/F
- VlPuWjuaMKLTK7ThT7MKOg1XzLD+tzZfp24fCqmE/gp4C89y5rjH7RZ2Sfc5on0/x/tvE8jHSRm
- hkG/FyuBXYL6gpfO0aw==
-X-Proofpoint-ORIG-GUID: ooq24dpAQ_RK90MMdwJW3R5YJ82WQYzt
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX8Q8zniNRfI+q
- UElqhWvdttoW2De9lxBMUmVBJ207j7nb8jxuNwQ3eDdAK1XLXlXoQ7lj3dssCba8wcSCc4RVbQu
- 3Td92x3u3BDW6UbStpeHekXcWQmVuew=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 clxscore=1015 spamscore=0 malwarescore=0
- bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070041
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axXPfQwlEwKsXy0-@kernel.org>
 
-On 12/7/26 2:02 PM, Claudio Imbrenda wrote:
-> On Mon, 7 Dec 2026 13:55:17 +0100
-> Janosch Frank <frankja@linux.ibm.com> wrote:
-> 
->> On 12/7/26 12:59 PM, Claudio Imbrenda wrote:
->>> When a guest-originated page fault happens, if CMMA is enabled, and if
->>> the fault looks like it is the first fault in the segment, allocate
->>> only the page table, and do not attempt to also actually fault-in the
->>> memory. Whether the fault is the first one is determined by checking
->>> that the gmap tables have neither page tables nor large pages for the
->>> faulting address.
->>>
->>> For a CMMA-enabled guest, the first fault in a segment is almost surely
->>> caused by the guest running ESSA. Once the page table is in place, even
->>> if all the entries within are not present, ESSA will not cause any
->>> further page faults.
->>>
->>> If the origin of the fault was not ESSA, a new DAT fault will occur
->>> immediately, which will then go through the normal path (since the ptes
->>> are now reachable) and actually fault-in the memory.
->>>
->>> Without this fix, ESSA will cause a fault on the first page of each
->>> segment (1M block). If userspace is backing the guest with huge pages
->>> (hugetlbfs or THP), the page fault will be resolved by faulting in the
->>> whole huge page. The result is that, at guest startup, the whole guest
->>> memory is faulted in, since the guest will usually mark all of its
->>> memory at boot using ESSA.
->>>
->>> With this fix, no extra guest memory is allocated. This will also
->>> prevent the first page in each segment from being faulted in, regardless
->>> of hugepages.
->>>
->>> Fixes: e38c884df921 ("KVM: s390: Switch to new gmap")
->>> Cc: stable@vger.kernel.org
->>> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
->>> ---
->>>    arch/s390/kvm/gmap/dat.h     |  1 +
->>>    arch/s390/kvm/gmap/faultin.c | 24 ++++++++++++++++++++++--
->>>    arch/s390/kvm/s390/s390.c    |  1 +
->>>    3 files changed, 24 insertions(+), 2 deletions(-)
->>>
->>> diff --git a/arch/s390/kvm/gmap/dat.h b/arch/s390/kvm/gmap/dat.h
->>> index 79efc56710b7..d273956b3eb7 100644
->>> --- a/arch/s390/kvm/gmap/dat.h
->>> +++ b/arch/s390/kvm/gmap/dat.h
->>> @@ -522,6 +522,7 @@ struct guest_fault {
->>>    	bool attempt_pfault;	/* Attempt a pfault first */
->>>    	bool valid;		/* This entry contains valid data */
->>>    	bool crste_region3;     /* Whether crstep refers to a region3 entry */
->>> +	bool guest_originated;	/* Fault event actually generated by guest operation */
->>
->> Can we go with mem_access, is_access or something similar?
->>
->> bool is_access; /* Caused by r/w access, not management actions like
->> ESSA. */
->>
->> For me, access would be a read/write and essa is a management fault
->> (PFMF can be either depending on the selected function).
-> 
-> but ESSA will trigger it. the point of that flag is to check whether
-> the fault comes from the guest (actual fault while running the
-> guest), or from the host (i.e. ioctl or other faults generated while
-> interpreting instructions)
+Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
+>On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
+>> From: Jiri Pirko <jiri@nvidia.com>
+>> 
+>> Linux has several attestation interfaces, each tied to one technology.
+>> Extending a measurement takes device-specific flows for TPM, CCA, TDX
+>> and SEV, none of them discoverable, and requesting a signed quote takes
+>> another set, SPDM included. A new root of trust has no logical home
+>> short of squeezing it into tsm_report and tsm_mr: tsm_report covers
+>> reports alone, the MRs went to tsm_mr, and SPDM fits neither.
+>
+>Here's my initial thoughts on TPM2. I considered this additionally from
+>SGX perspective too but that hits the wall: the trust boundary i.e.,
+>kernel TCB is untrusted in the enclave threat model.
+>
+>This one possible breakdown for ctlv-attestation-tpm2.
+>
+>Protocol
+>========
+>
+>/dev/attestation/* should be auth and policy session free and statelss
+>meaning operations such as TPM2_Quote, TPM2_ReadPublic, TPM2_PCR_Extend
+>but not operations such as TPM2_Create, TPM2_EvictControl an
+>TPM2_ActivateCrendetial.
 
-In my mind I read this as an essa flag...
+Agreed, that is what I had in mind for TPM2 as well.
 
-The drawback is then that we'll get one more fault per 1MB if it was not 
-ESSA. That should be reasonable.
+>
+>Signing
+>=======
+>
+>TPM2 has no implicit quote key and EKs cannot sign (they can only bless
+>AKs).
+>
+>Using pre-provisioned empty-auth persistent siging keys (i.e., AK/IAK's
+>blessed by an EK) is what I see as the only possible option.
+>
+>Evidence 
+>========
+>
+>Initial right of the bat specs:
+>
+>- signed: TPM2_Quote over active PCRs/banks, and bound to its signing
+>  key object.
+>- auxiliary: signing key TPM2B_PUBLIC.
+>- event-log: firmware TCG2 log (base spec should use a generic TCG2
+>  name rather than 'ccel').
+>- cert-chain: EK X.509 certs from TCG NV indices.
+>
+>E.g., in this laptop:
+>
+>	$ tpm2sh memory
+>	HANDLE     CLASS      DETAILS
+>	01c00002   nv-index   rsa-2048:sha256
+>	01c0000a   nv-index   ecc-nist-p256:sha256
+>
+>	$ tpm2sh memory 01c0000a | openssl x509 -text -noout | head
+>	Certificate:
+>	    Data:
+>		Version: 3 (0x2)
+>		Serial Number: 1298017026 (0x4d5e2b02)
+>		Signature Algorithm: ecdsa-with-SHA256
+>		Issuer: C=DE, O=Infineon Technologies AG, OU=OPTIGA(TM), CN=Infineon OPTIGA(TM) TPM 2.0 ECC CA 042
+>		Validity
+>		    Not Before: Sep 16 22:18:38 2020 GMT
+>		    Not After : Sep 16 22:18:38 2035 GMT
+>		Subject:
+>
+>The drawback: while I think certs at NV indexes are common, they are not
+>unconditionally there. However where I've seen them being loss, is
+>mostly gaming desktop PCs, and I see this like a data center feature for
+>the most part. So would not think this as a show stopper either.
+>
+>Measurement registers
+>=====================
+>
+>Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
+>when the current locality is not allowed to extend a register.
 
-Why do you fence that between guest/host originated?
+Did you think about NV indexes measurements (TPM2_NV_Extend and
+TPM2_NV_Read)?
 
+
+>
+>Open questions
+>==============
+>
+>device-get assumes the list of evidence objects is fixed for the
+>lifetime of the device, whereas user space may make an attestation key
+>persistent with TPM2_EvictControl after boot.
+>
+>Should a provider be able to update its evidence objects dynamically?
+
+Yeah, this is changed in my working tree now. RFCv3 will have this
+dynamic.
