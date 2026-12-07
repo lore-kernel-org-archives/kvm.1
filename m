@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662323;
-	b=koI24zK3CWOD6qEj8pJhIuWKpEjpm5csn8eNS8wH6TiAV3e1PkKXK2/bwJDIjqW9yYV1
-	 3VnbRvN8BRHnsuNpftzwDFK53UIZ02IWM6Bi25lw3pkgSvLwQjPRGS8dz/xVQG1iD0v2J
-	 Jw0GwTQLpQ65yhCJwl3H0r+oEHo9fciOz5BVgxNfdSWaxBy7GBJ/thsh4AnFK93C3F7W4
-	 BOTAc+Rboio5DvNVVX/jOrj0YSqeqcd4aNXq3JWv4vxd8+y2km0cqNoQ57beMD7lUB67d
-	 wjsh+KujnyHdbw9w2Dvdy0eWniX6N83wGz/yDutf6vymDwDBzihQ/R1yWt9+yBcy3Uw==
+	t=1796663218;
+	b=KJt54+vnpi3d2eK/QDt1GXBDcLXHoA2tWd9s+837tV/LmRHkuvkOqu4fQq3rB9FeRPdx
+	 1XxCIu8CtwLF87VaBZKpAdhg6Ovsfquo43p3ZCl4HjolX+/kgqqx0fevMX/njo1doUtWT
+	 CxJ2PmF6WKEHr0GXVMNEacERB5WaYkjjxI8NQ9zvLDueWAr3XUJ+77oeMfnuJHM4zygNE
+	 4KKpiBNHCPZRHfuAu0wxv5v5HlXXlKsip/KpMjEsAena35mnZE1EA2wKkAlRAd4aqmx/I
+	 A79ouFcGI9ylkZjYNz/N4G9oOFGhmdGJvqI+0B8HusRUjMffBNEzGQiJahxT8l8+j6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662323;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4rwi+MxMfJ/a3Y0CuMXqOR3RieKAMj/cE44VN83fmdA=;
-	b=dOv/VLZEIqaq+O051R//DqbXOvynA+nR31om+9E5yQJHTDirBhxnRMIfsMBS68nxiCCK
-	 /htLhTzXjNARgw8SJsF+HP5HDSpUHbg8/0gvmgA6C9tNUoC9YM4K4GSDdG/Y0fD1RoHax
-	 9o3FZYnDI+FtaLKknR77VL7GQZo30a8ffMdEXqu/pBdLAOOOI6kD+yh663zN/lujP3iC+
-	 xbGrMoZUFyUbjbfnUy6FJJ9jzKvFUA0MXsKIeuBvUN6wCvBO5s+NflHaVZhnEw4L1Cm6V
-	 l2Ukxd/yoyMNadGk7cDOmB+iM4LJG0XH/CcvJtM6Ljkcdy3sy+W4J4ii27gVkrtY9+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663218;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=y2aKPemrH47IwxSFRpjbfH9Dn6HJ9zgnvwspSkG8s3w=;
+	b=Kiil5/3d1YN+l3Mw1a+vOT2CqCo6M0YumG+Oahspd+kpbiujPsp1Wvm0ZUCUWHSxypje
+	 JFHjIhm+kaZjR190EEJRYGDyGHMqcCrG2+6UbG7b9wKVoA3LnEvq0t5s2nZlri+jeYfmw
+	 xIDQaUDWrQGcjI2KPf45xcg7X/euoTj+d6ZQDKc7aptXfF4WB+ulviM57ps4p67Aiye5b
+	 uU80WhcELFKDBCCJjHpFYaPGIcrvIm6AegZUSbsn8AyqK6+Jn1rqj2UqH56H78k+Pq5oa
+	 uYLOARRyUTBQnRAxfDgq59V+KDFQCny5ltMlsQMrS6xWHT3whhEcwdChSY/IRO85AEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTsQsXiA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uckm52Rb;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A2A606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 16:52:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8D5606A31F
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 17:06:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B8D5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTsQsXiA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87B231F00A10;
-	Mon,  7 Dec 2026 16:52:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796662323;
-	bh=4rwi+MxMfJ/a3Y0CuMXqOR3RieKAMj/cE44VN83fmdA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WTsQsXiAlRgXYLfKvfXNKbGpP9IFssJqfU8QGADb0m2PUJ8jV0onlfrxxCIZmSQPk
-	 2rZe+jPgKvreShUNBDEI0zGgBijV1ZTe6EjX0FnlDOalYQN2T5rY8NNAIyKQX3W/xY
-	 GjtMBvdkiyre/MWMcv/CLjfxUF6KOsOL5bg76FXviwlneDP2em6sKbMcNokhKOL+KU
-	 0ZeW8w3tUY6CdIcGtENMlhuOSnHOqdl/bvGDEBnjMFxkUo/ralCgqJA7/NYeiaL3rp
-	 +d4UD+POdRNyDlZJP4Aeh4YrfyS+Wjva8MqMhkBxz7PIAb1Z1Ufgii05kyE2twod5k
-	 dz70yWFogiy3Q==
-Message-ID: <sashiko-outbox-254518@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 15/33] iommu/mtk_v1: implement iova_to_phys_length
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-16-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-16-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:52:03 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uckm52Rb
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so1692666a12.0
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 09:06:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796663217; x=1797268017; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=y2aKPemrH47IwxSFRpjbfH9Dn6HJ9zgnvwspSkG8s3w=;
+        b=Uckm52RbdIT8U0EclnhGnqW6dB1m+xEUQH4NX2NiWrhk/+TT3VMtIIfJwAq/u5heZH
+         ras2mIPCmIhXO0/AVV1ysNbYSw59S86IEp4+F8/K3G7gBFn80Z7hhHwgXLU/v4o/A10J
+         p5aAa6WcpzBjVOhOYonM1kIK8A6qonqkSRPLbPDuul+bwIQOCuKbYYxglolYJlnc66Gy
+         DbtSj9ZpxyKdKncGgXA6tlIeW4A4nKXhnL4NVQ/JreRCdOi7J+gZq2pffcZ4TWLculsW
+         5t1KpKwpokrj+2i+pJnZZxkpJnhB7Wmj55EMti4365RpFZNOXvyavnkva1Qpy2kXlh51
+         oYCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796663217; x=1797268017;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=y2aKPemrH47IwxSFRpjbfH9Dn6HJ9zgnvwspSkG8s3w=;
+        b=vYfpa9e06aCck16clCX3W52qhOlaymFnGU9YbulYlswckUyinDeH6aQdPofNwPgBFx
+         bRnmWe0ICi0RsDPoPhJbv2FznxHcZpFub65y6XKFkEIUzKgeHd6bxmaFRP9yu1LeuDeZ
+         Hwsqk0lKJbc5iPOol9037W6/8o/sRcz+0Nmjyd7aR++ZiRhfdrwRh7bpqylqgxEnLNI/
+         2MnSPJ+0k19D1eUaWfQpChZ+uaw7md0oYbQd3IzcMHWNa9mL5W9CptKn0H71s3UIp2Ke
+         Oxr2jeaPnRyTc1VEoBBOkPLClwSOhB2M4zF/1cQG4uiiAerJJ0ZSWPchV0vNEmuXPaC5
+         ShhQ==
+X-Forwarded-Encrypted: i=1; AL+hErEGFx9sQeV8Su2KbMMqt6bt9H3JZsw/0Ame+Wr6DHQ0HPWFHOmM6bN/cN72bx5XRnfx8As=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9DNNx3FxeemgEzwUMcvWXWfQtUw+P156DB5FmQFyH7ShLjLvxG
+	z0bXLZCjBTQf/5K437dGxfeGJl6CenbKwOPLeZB/gYta+RwIF5ra8OK/
+X-Gm-Gg: AZFdTZed3Jz2/h9Jg5fdAPZHfYqP7sMjxaF34dj6bX1ddAda+FWzr3KW19Qw3r9vOAG
+	B4GPcs+jGvwQI2vitKEHr19hVzUybjm+ydH8TP8Ks2QxpXEHyRyVPMGMC54GrTNEJxx7D3JxZeO
+	bJEZieZysIF94+8itIj1hU53x9JdyzlhvgRWqEA9xgt7U53PctJTagelhIwsca4QdZmiyVSxXzk
+	he8ja0b+8z0kdwNFD6MMDsuU5jaK+ehIYvqTp7jiJD8SOkkq9Dat4p9RJa+iXio4LsPP9AO6Y1i
+	mkZWSisOl09gqvTYyaXCWHuogpYxmrZCiZmHb40kU8d/qSh5sDvbC3JnpL+YJYlA+H3UmUSai5K
+	21PR2A+agEDiPTXnW60MPrtQe7kGWVzy2NH6JfQqpBXekDv0FlNNbqROriybnBPkx60zhYB+VAN
+	hP6tEIs4n7xsIQJHkouG5geM3crcpOh+45Th94Y+ZMf8hEFASvPKGBtHjw14w/s42odFTkntuWS
+	540ttOI+C2PyBF/Y327v+5P4OvJpOjPh+Aem71ZK0yFvXLGsoTrKaMlr6CYSasdo4+nOAdeCvia
+	HRxBo5gaJwdjnum7x8YxrSkbUB4s2iIoX2KIwj+1gKSc
+X-Received: by 2002:a05:6a21:4801:b0:3eb:a628:10ae with SMTP id adf61e73a8af0-4156174183amr10578601637.28.1796663217238;
+        Mon, 07 Dec 2026 09:06:57 -0800 (PST)
+Received: from localhost ([2a03:2880:ff:8::])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce15ab37929sm1046856a12.25.2026.12.07.09.06.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 09:06:56 -0800 (PST)
+Date: Mon, 7 Dec 2026 09:06:55 -0800
+From: Bobby Eshleman <bobbyeshleman@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Stellman <bugs@stellman-greene.com>,
+	virtualization@lists.linux.dev, kvm@vger.kernel.org,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Eugenio Perez <eperezma@redhat.com>
+Subject: Re: [PATCH net v3] vsock: wait for EOM before reporting SEQPACKET
+ readable
+Message-ID: <axbnr+VfpaY1iolK@devvm29614.prn0.facebook.com>
+References: <20261205191532.24016-1-bugs@stellman-greene.com>
+ <sashiko-outbox-252763@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,51 +99,68 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-252763@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] iommu/mtk_v1: overflow and truncation in
-  mtk_iommu_v1_iova_to_phys_length()
---
+On Sun, Dec 06, 2026 at 07:15:44PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] vsock: vsock_data_ready() misses wakeups for 0-byte SEQPACKET
+>   EOM messages
+> --
+> 
+> commit 106a183aabbee899c69c3b97218d21d217c3c87e
+> Author: Andrew Stellman <astellman@stellman-greene.com>
+> 
+> vsock: wait for EOM before reporting SEQPACKET readable
+> 
+> This commit changes virtio_transport_notify_poll_in() to check for a
+> complete message via virtio_transport_seqpacket_has_data() for
+> SOCK_SEQPACKET, and restricts the SO_RCVLOWAT check in vsock_data_ready()
+> to SOCK_STREAM sockets.
+> 
+> > diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+> > index 1d7d53542724f..8f3daee52d45a 100644
+> > --- a/net/vmw_vsock/af_vsock.c
+> > +++ b/net/vmw_vsock/af_vsock.c
+> > @@ -1118,8 +1118,12 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
+> >  void vsock_data_ready(struct sock *sk)
+> >  {
+> >  	struct vsock_sock *vsk = vsock_sk(sk);
+> > +	int target = 1;
+> >  
+> > -	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
+> > +	if (sk->sk_type == SOCK_STREAM)
+> > +		target = sk->sk_rcvlowat;
+> > +
+> > +	if (vsock_stream_has_data(vsk) >= target ||
+> >  	    sock_flag(sk, SOCK_DONE))
+> >  		sk->sk_data_ready(sk);
+> >  }
+> 
+> [Severity: Medium]
+> Can vsock_data_ready() miss wakeups for a zero-length SOCK_SEQPACKET
+> message?
+> 
+> A peer such as a guest over vhost-vsock can send a zero-length
+> VIRTIO_VSOCK_OP_RW packet with VIRTIO_VSOCK_SEQ_EOM on an empty receive
+> queue.  virtio_transport_recv_enqueue() queues the skb and increments
+> vvs->msg_count while leaving vvs->rx_bytes at 0.
+> 
+> virtio_transport_notify_poll_in() now reports readable because
+> vvs->msg_count is non-zero, while vsock_stream_has_data() returns 0.
+> vsock_data_ready() then skips sk->sk_data_ready(sk), leaving blocked
+> poll/epoll waiters asleep until another packet or disconnect arrives.
+> 
+> Also checking vsock_connectible_has_data(vsk) > 0 for SOCK_SEQPACKET in
+> vsock_data_ready() would wake waiters on zero-length EOM messages while
+> keeping per-fragment callbacks for packets that carry data.
 
-commit ecec7d485dc922132952f1ba8bc87f4c1df331ac
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Unfortunately, I think Sashiko is right here. I think a Linux guest
+won't send a zero-length message, but technically the spec does allow it
+AFAICT. Since it is a small change, I think its worth doing now.
 
-iommu/mtk_v1: implement iova_to_phys_length
-
-This commit replaces mtk_iommu_v1_iova_to_phys() with
-mtk_iommu_v1_iova_to_phys_length(), returning PHYS_ADDR_MAX on invalid
-descriptors, adding the page offset to the physical address, and reporting
-the remaining mapped length within the current page.
-
-> diff --git a/drivers/iommu/mtk_iommu_v1.c b/drivers/iommu/mtk_iommu_v1.c
-> index 66df5bb67a47e..9b04d1c6c3fe4 100644
-> --- a/drivers/iommu/mtk_iommu_v1.c
-> +++ b/drivers/iommu/mtk_iommu_v1.c
-[ ... ]
-> @@ -401,9 +404,25 @@ static phys_addr_t mtk_iommu_v1_iova_to_phys(struct =
-iommu_domain *domain, dma_ad
-[ ... ]
-> +	pa |=3D (iova & (MT2701_IOMMU_PAGE_SIZE - 1));
-> +	if (mapped_length)
-> +		*mapped_length =3D min_t(size_t,
-> +				MT2701_IOMMU_PAGE_SIZE -
-> +				(iova & (MT2701_IOMMU_PAGE_SIZE - 1)),
-> +				last_iova - iova + 1);
-
-[Severity: Medium]
-Can last_iova - iova + 1 wrap or truncate to 0 here?
-
-MT2701 is a 32-bit ARM platform covering the full 4 GiB IOVA space
-[0, 0xffffffff].  On a full-range query, last_iova - iova + 1 wraps to 0
-when dma_addr_t is 32-bit, or truncates to 0 via the size_t cast under
-CONFIG_ARM_LPAE.
-
-Returning *mapped_length =3D=3D 0 causes iommu_iova_to_phys_length() to hit
-WARN_ON_ONCE(!len) and fail a valid translation with PHYS_ADDR_MAX.
-Should this clamp with iommu_iova_range_len(iova, last_iova) instead,
-which saturates at SIZE_MAX?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D15
+Best,
+Bobby
