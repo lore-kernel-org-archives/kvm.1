@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681932;
-	b=enh0YmDREkSIQ9uNS739MOIKQngLjt/o9GQbF+Y19x+MsdjCuRv17eNlDXIHlc/D5BqY
-	 hBqQ5YRlojCo8q+GZeOlBdMg80Vl8dmdmwy67bqxt5rS7KVpbH9knl8oPfLnbVA4el8pz
-	 uqPaQyzW0adcOZdxXOZSSjyV4QDqQhPFZZihd8GIkP9onX9Da6f4XtCKVCPg4PTEVv30+
-	 pXTY0DbnckyTiChoqQF3tR7LIzb1Dhf1EDduTJzbnTYHqX8f8C9Tlb/uQJCQxO0FK9oAI
-	 O19xtiztVXu3jWrsfK0sn6flxqgQn7VQE9/rwEP6ju6dEdSpC5nlzlbqHMExbP0em9Q==
+	t=1796681935;
+	b=pvdhMmUZlIE/f2Duudqi/RWmq6ELIqs9WBpt+RcQJIJ+0u1C9Qd1K9fwaCmSM4IRvWPA
+	 kZa01RvpU+NyNRLEBQrastAooSmYdQzDjxYQRoKvxOXlWWYioLLeHodwMWRsIT4y06Yzp
+	 iwlcym98zkpAts5PfnKlp8BOScJ3BEByFHFlCFHwP1NQbxu0YOEkkD8565fijzat0OwxU
+	 COGOBjovpc/hlQuJY4+7aGS5ZyxS1tWuNQ2CqPy0MY6Xv19yD6rjKfZeoJLYNQIt2UfKb
+	 DXL9l19gGeJV7R16JZkNBY5AllZZUPIAcsfgYgwfx2zTtx2LPp37kIHkQgittfpRVRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681935;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=FX6vhVKTQ2g9Md5Nc9yplibx+os7mSVql4KiA4m/TwE=;
-	b=pdg26G+zJHSo6o4senv4HcosTvmAIpLmm8uhqs7oDoCoFoNQy5+hHTHULvoJHwviQKi6
-	 foV2bUtDM/duw1in/ZMWF+wP1gcGf+4LrYPNS2Z8ofbp+PvwV/VvsQIU2njnmfXdiQnIo
-	 evizx2GVWvtWl3m2sPaeD3+YU9D6kM/AOg4a/mLDNw2n/mh9wBaY39xA5XXFgAFRUYKu1
-	 vJE7IOrypXt3LCxSvv6e7vxfU+vWIhEOshxGvl3vscoX4k2o7LtW+I/o0n6ynT5jsEOrC
-	 J4XEvahuywNZ+g5tgsgIhFl9pxBj8Q57ylIuV8Rp5aFXbAVuCaqIN8YTtSK5EwQozGA==
+	bh=g4GTCogE5ZipLJZdRC6gSRtILXmYbiP3AKelEn/ZaI4=;
+	b=TL5bjfqESlipuWQ5a2c0Us5f3dM+JBd7TG5Y1eP/dxMgMO8ZEDZVE1ttXUzIzHAxXajG
+	 8MmRHh/tuIyFPWhsbAziqQC2v9V93ziZ4zqL02Pb/60XT6l4Fy3TBWuPcNLHzl6wjC+xA
+	 1x9yVq8vMbxSqfBvMYgQGDyERXUSWrPyrXwIyygpVqSWBHrenf1BuSSSUbv7VJCDL5WCE
+	 iE8HQW7uhTbYB9X3t6AKqCMgwyCbh3Y7tFwQ+qqXNaikX6c+xj0HNv8K5lpHeuH85O3ae
+	 EZz3WQH0DnmXFDir44PYjJI0wJjunQLDhpNgMTJbpPj+KnDGgSoV5r2vLLQzffMv64Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nuNMnh54;
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BGRGxM8x;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E533B606A333
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 22:18:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E533B606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 866DD606A32D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 22:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 866DD606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nuNMnh54
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdb8e8bccdeso79028a12.0
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 14:18:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BGRGxM8x
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so5038154a91.2
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 14:18:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796681931; x=1797286731; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796681935; x=1797286735; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FX6vhVKTQ2g9Md5Nc9yplibx+os7mSVql4KiA4m/TwE=;
-        b=nuNMnh54IsnUedTtqHVp3PWmioYuYE8UTrLrLTHLuqec4FHt02SJFA7BxjpmQ3DqoE
-         pf3fuOdmq8M61XVoVAE5RXx9EYQ7gsFA4OQS8xitHP60IT+l2awCvkZDT7qvsQZOV0si
-         wiVIFSZq32Up4fk1EcTRHR0lcSBLJbaLreaxJXNseODsMuEohmkjNadWTr7kUdHPluWS
-         ziHROjV6dVVP3T/BLPhmfnulRd5+8lam3G4BUfdGn+p4I5JFdEvzmuDN/8aBzB4c5ZZf
-         c+5Jr9rOIhvV3vf/pmFfoEA01WgN9UZfvhc27A0MG7nKiDBxvHtWeWcR0UmerhWh32tP
-         3yJg==
+        bh=g4GTCogE5ZipLJZdRC6gSRtILXmYbiP3AKelEn/ZaI4=;
+        b=BGRGxM8xcGR8GamxB8vMS4MOBoHul1Y7cbWbzyXmY8goeZJMVLfIPi6DaKcN/6VQhi
+         /kjZ+xTlBjiks7NAEDP/A8iukGvw7i1ttrZjjgMaDPmBirw35dLSW9AtefpP2SQhQ8RU
+         VhrbKfa1sekbs+52AUjADs5zri4juN8us0GRyHdZOrJf5yaB2HMjMEDh4FRsFdUcnAF0
+         zIUDTX7dbiUHAteqW2S/Y8IYYeo62F0B5ICih1y9UDDIN3UfUxOIMBY28PUYffdQ5c5c
+         oDBk3q6rHBnjwzmtogZju5V2+wjP7vTWHdt9gKUFgyf0sS+1b/Fmm9fW1G0bWTktMwgH
+         JchQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681931; x=1797286731;
+        d=1e100.net; s=20260707; t=1796681935; x=1797286735;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FX6vhVKTQ2g9Md5Nc9yplibx+os7mSVql4KiA4m/TwE=;
-        b=Uw8dnpJSUvZfPTO9Jtvu0wX5QLzjj9VrEEYzpPlcmQSyVA1Wo6MsWIaWRvkdwivQP+
-         uCxa7fDebsZVpRb+j1S4L5yO0IyP42nqXkrTbeixDEt5IPHhEv32O3Cj5vDysCkPzXqn
-         1dM+m4bFUHLo0UfPoD5Ni7xlyS/wQ5fnFYduuoQktcrovridnv6moAbzGsCv24FzBvHO
-         ++m7LLuGn+bum7PvRsBgYhZkD4LXi4A5nHos8qYAQLuhPXshClOlim+9ViT2vpIkNXq+
-         AwqUNRW0OMULFOrPPrRb3AhV6GhZI+DwbcmwBv+TxNw9rkvOCNDqP3zmqFM6iPe7/99S
-         9VsA==
-X-Forwarded-Encrypted: i=1; AL+hErHMjoXd2jhiE6poa2UAMSaczKbpEDiUgVdNMgsdC4W8Vq2I/8Qjg+Rsbs+NM8SCfAhpERg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/bW+39dEW0m8TQKHH6BRTHdoNZlH9gDyPNP+QBBzjli5Y8+Dw6
-	HIDQQSXUEf2h/S+7jsDQoSJm3SyvJvvBBCUv3YntTaKTeB7iQjtUVG83P3Dg6rnSsqR5uc9TGDx
-	7jHG8rw==
-X-Received: from pgjg7-n1.prod.google.com ([2002:a05:6a02:8147:10b0:cdb:928c:57fa])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a21:a87:b0:3fb:6e73:ce4e
- with SMTP id adf61e73a8af0-41561431985mr11900063637.23.1796681931034; Mon, 07
- Dec 2026 14:18:51 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:11:41 -0800
-In-Reply-To: <20261112190158.103091-1-jmattson@google.com>
+        bh=g4GTCogE5ZipLJZdRC6gSRtILXmYbiP3AKelEn/ZaI4=;
+        b=g/VGGbTaevlnzHhbypwOSmO6h4OFy8dUakG/tDByDtJOFvkwn5PUUMjju1kDzOAYJs
+         8zjcoK0EXw0nvgcFP6UEU2i9GkSkp2Si0Eyb4BCUrm5wMW33DksS+ld3zuyMXhP5FIlF
+         Z3wjxoX54BSfy1nlCENxQnTZwLvvbCwQAUS8r8Osex0hRdPWOaFZNw4vD4WFg1fQljsW
+         PPBmAMUUnO0uEAbQNp47vGKUbmMZgEzJy2bTX08TLZPJpCHJpgpOIuUNdMMoVopEPtio
+         rAV9Nq+31K8HJsccZGUQEvUrwkss4PIWHkLwU4W8WgdUI6BxNeivVo71dz/LLi+rYCX1
+         YHJw==
+X-Forwarded-Encrypted: i=1; AL+hErFm1YyL7SPPYfAE8Bn/epFgJZ5BtKfCe8019FoxZm99ooHPgRLVwxi9s+7wn7CbSHWoUeY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGC1oT2pZ/FTfuHsivYk9lsYkXMtZTgjOrt24Kbdd1Bu9pc9AoK
+	Z8WaKbBHJHavko5aFLT8WMs9VXmOKg95k02PG7yNpXyfKvOwaAgREjw9Vu4N9RC1fhVzn6Jyk4M
+	Hi7JveA==
+X-Received: from pfdr19.prod.google.com ([2002:aa7:8b93:0:b0:89e:21d4:190c])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3bcb:b0:3b5:dd3e:91a5
+ with SMTP id 98e67ed59e1d1-3b5e067ec1bmr10752601a91.33.1796681934720; Mon, 07
+ Dec 2026 14:18:54 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:43 -0800
+In-Reply-To: <20261112000200.3005587-1-jmattson@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -79,30 +79,30 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261112190158.103091-1-jmattson@google.com>
+References: <20261112000200.3005587-1-jmattson@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <179668145836.60961.406966801637201598.b4-ty@b4>
-Subject: Re: [PATCH] KVM: nSVM: Add CET shadow stack MSRs to merge_msrs[]
+Message-ID: <179668146203.61027.17213546914473919353.b4-ty@b4>
+Subject: Re: [PATCH] KVM: nSVM: Mark VMCB_CET dirty on active VMCB in svm_set_msr()
 From: Sean Christopherson <seanjc@google.com>
 To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
 	Jim Mattson <jmattson@google.com>
 Cc: Yosry Ahmed <yosry@kernel.org>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="utf-8"
 
-On Thu, 12 Nov 2026 11:01:58 -0800, Jim Mattson wrote:
-> When shadow stack is enabled for a vCPU, svm_recalc_msr_intercepts()
-> disables interception of MSR_IA32_U_CET, MSR_IA32_S_CET, and
-> MSR_IA32_PL{0..3}_SSP in vmcb01's MSRPM. However, because these MSRs are
-> missing from merge_msrs[] in nested_svm_init_msrpm_merge_offsets(),
-> their MSRPM bits are never merged into vmcb02's MSRPM, and L0 continues
-> to intercept L2 accesses to them even when L1 disables interception.
+On Wed, 11 Nov 2026 16:02:00 -0800, Jim Mattson wrote:
+> In svm_set_msr(), writes to MSR_IA32_S_CET, MSR_IA32_INT_SSP_TAB, and
+> MSR_KVM_INTERNAL_GUEST_SSP update svm->vmcb->save.{s_cet,isst_addr,ssp}
+> (which resolves to vmcb02->save when in guest mode), but mark VMCB_CET
+> dirty on svm->vmcb01.ptr instead of svm->vmcb.
+> 
+> A stale VMCB_CET clean bit may result in the loss of those MSR updates.
 > 
 > [...]
 
 Applied to kvm-x86 svm, thanks!
 
-[1/1] KVM: nSVM: Add CET shadow stack MSRs to merge_msrs[]
-      https://github.com/kvm-x86/linux/commit/1046a8f82f0f
+[1/1] KVM: nSVM: Mark VMCB_CET dirty on active VMCB in svm_set_msr()
+      https://github.com/kvm-x86/linux/commit/329e201ca10a
 
 --
 https://github.com/kvm-x86/linux/tree/next
