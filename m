@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681872;
-	b=KUJuYxQpJx0zZeykGzGmXIthHZlDiLOlOPPUcj1WhGZ9C4uKqHvtUdVVr4GRShQLAK9j
-	 YzhfuKDZMSraWNvyefYpQNzWiHZdCJ0GpDKughN2PFZRET8uy4qtjluoQbjMNQ/zCTOb2
-	 rpXfRR5u4zAEhHJTICPHpu1T1yJBASM4zavdP86VKQfDP9l9w2e4ACqdSyJF/NCG3Yz/W
-	 Bf3o0O08jMJLFRnfeHcsGceRs79B5gfylvouFa38VbuWbfBVC6gpHzoD250eWH8y9uE3J
-	 lBtf59coN+gziARTCXY23BsaZ6rBrgsvekDaAiyRrm+CSvSJ4dgTh3uZPU67RntP9/g==
+	t=1796681881;
+	b=x+3k9wDfmwdQ9VermaWnWK+TfWI6mbbWruFINVt0z/gr5aIDa1weo6Jnd28Sd6F3U7JM
+	 DA3eyNAaRTT/Ma2RDWm87msbkFEMfnWjqbc3f0dXXhsRExd1NclYvVFy45mXrpFKBv2Hr
+	 D4UC27A6nC1un04DEJYO+dgSEh6ALTQwk1P1z0lFcbhCaafZ6zU1Rt5ilR1neF+ql5l6N
+	 PzlsTowhLkzKLxBP1cmvNwWX8Ho5ltcgf3EdonLRR2uTscWNdV4gD563QohABWPZM1HNd
+	 YbWeOtLv1MKQEpsJQOAMNMIhKz/Xa1FUhAHcGQzAh5bcyZBdHk/NMg0USswuE406cbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681881;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eE4Z0FrfL3vTlzAkszagWKViMzDUIVER2tSg3yLRHBw=;
-	b=HO7V0hLNSS3Tp1Zt1xP2XBet//RvUzphtyIkTZ58ef+LG0MiA1tPvqnlKUZQJ96ae0Yq
-	 awBur/w7to4VURT65MRM7WPm/j7YO5yJEEP24yPVxBh5dD9hgLeGlkkSOWNPDC2OuxXga
-	 nV2K5fJHuTPYsoFTLrJZWPi7XkAH2QLr677Fvc2at2EDuGywdFz9zDPVBXIvqOgbQfjd9
-	 edyN7kcMqzw1haroG6YK+B33kjQgpm2qLZlUiULli6myolvh7mX7E/7KeXWurWWQ0Pfyk
-	 ZtzGPtXBI1ZTPsCjud2vdcHtRN4YYk4vP8nTJ18WNj1bSgw0NyehBkdqhlBSB1fmW+g==
+	 Content-Type;
+	bh=fclN4+/opQXgGoBKW1WR76Ah7pDT8JO4YpaHQH2Eswk=;
+	b=KV0hRxrh+RAKrkh8OR8BEClVV4X9Mg4q19cHYj3WVbdlGQWHZGLtRSDX9Te4K4Xp/CRq
+	 YRcuKPxzFMX43aUXBECeM+WK6mWjG4IG+4Cen3aYZoVfcWhD86moaivlzhEIikEvn5H25
+	 uOtL3vXoxa9AuQVhJHo0gQKa051LxtNaQ9N+U1By+WOf8nSyIO0et7Qrc/v078tYvhXbO
+	 7KFQIKy2If3h+fZ79pHJceKoBPeRLgQQQ6keTYMM8yxjdjfsbymXkelPY2XIvVze/FNsK
+	 7OKxhcwOuZBhAHbeJHxL8td15W5qvvlFoh41PsM0Vwmc6zaAD5A971yGI48hQzQii5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KwbNwpET;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KNJk6meK;
+	arc=none smtp.remote-ip=209.85.210.198
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9E5D606A333
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 22:17:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9E5D606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D11606A334
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 22:18:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7D11606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KwbNwpET
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b84b20cb30so299515a91.0
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 14:17:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KNJk6meK
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e3b16ae735so130194b3a.3
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 14:18:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796681871; x=1797286671; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=eE4Z0FrfL3vTlzAkszagWKViMzDUIVER2tSg3yLRHBw=;
-        b=KwbNwpET++Xe8j4tYc5ApGAP0R1WO9tX3cMk1vSzqkzA+ENh6MAzbaskaQucTEh14B
-         +kFsfYuJaAe4XoFjZr4lQ9AT7tzfUfm6yN7nvjScLNJOh9ZZPbNIybfipIUtdvLENBuS
-         PRTX5NyGXkoYBA5HX4RewOz9jHHQvLQv10i5+pDX9Oil4eLcyNCOYYwDFT6HfTZIEVv/
-         xn0u4y8NwQmBjfxHksY6/rd+w2dRErb+MXyYNNpv/0jqnnSrDt8rBP8XFuUL4BI3ZvWd
-         nmXZjv7S3u6A8IzoYs4MDa6hV/iLJAcubJU+FUViF7Zqyq9JNUPPN2xNGH805MC8bWso
-         X6zQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681871; x=1797286671;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796681880; x=1797286680; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eE4Z0FrfL3vTlzAkszagWKViMzDUIVER2tSg3yLRHBw=;
-        b=w/QrO5m5ver4fygyAiBUAT4+y28hao9GBVZd6e+mPmjJThiOVYVgiZ8QsVVNCUN44D
-         CzoNAErYiGEzkddfrrcOYjqnuxUzrTBcbZlUPur1uwNrgAFwz9nAGmgdzoOD0kZX/BJ8
-         1NhGZHNfejDC+AMNf+WZxjRiEkjTP/ogvt0H/0Lk/GcQo8AtSA3A4eQEN4zY1KWB9+Qp
-         W/rVXjWL6SffCrWuny1o+dUWwzfv4f+P9B6qzLODy9PHCnEBW5QFs921K/2XkS4gdVkK
-         d6V0yqXr7/cLcTYvjAi9iENWIKAEPRp6zE8tcmkTCcswyj4bB4MDHLFNcwtjeBZoPNit
-         dDrw==
-X-Forwarded-Encrypted: i=1; AL+hErG+Mlk4VtJm0HVnGrh7PzP0fuEwMYXQna1s5O84SCIOyiNYGy6pTZ17su+leSKO5rp/Mhc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkivLXZGYXPOBxs8nDXkT3MoCAEjYTGyGy24b4nIQDh4ahox0G
-	CA9wnGmLmGlK5Z1o2PMnSt2+1lfCcUZAhUkA+BYw+ZAQw4bupbJP7fHOaTa2lN0PlTz+KZ45BkT
-	JjMXYsg==
-X-Received: from pjwt1.prod.google.com ([2002:a17:90a:d141:b0:3b0:944b:61fe])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:248e:b0:3b7:e5d2:6378
- with SMTP id 98e67ed59e1d1-3b7e5d264fcmr3845023a91.29.1796681870979; Mon, 07
- Dec 2026 14:17:50 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:11:32 -0800
-In-Reply-To: <20261105020104.2507083-1-dwmw2@infradead.org>
+        bh=fclN4+/opQXgGoBKW1WR76Ah7pDT8JO4YpaHQH2Eswk=;
+        b=KNJk6meK6103dbq99noW7rX5MsDmRTwdFJY9gR4TUCX+pZAvJZq1oyV8VyotpBsyAQ
+         E4SHEE6B9fGZRRmC8033WI/rmWwI1zVe/UjF+77Fgbq36PggJV94ribuPXdkH9yHYW3q
+         tx5Gq2+67/ZBjOBHJKC7jI5ASDAw3IJIO0vbD3Clu0FoCNaWD4cHVXwfCvKyoryNLaPx
+         0ohopawxlmb5OZcRbzmZYjGGVicOIR+LxTldKO+goj55vQrkV9Fw15MMhRNqIyLDMhxI
+         Jhsp6jmLwRz5d/t8SfpJpFYSOjuOSnPB86SPtd3Q7umSCUG7M7o65zbeLCLJ8FH8CaUV
+         O3Eg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796681880; x=1797286680;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fclN4+/opQXgGoBKW1WR76Ah7pDT8JO4YpaHQH2Eswk=;
+        b=Wr0Stq+iXJ1CKpBudYffLus2n0Qt0WhB+kEU33LE7ueBFN+HIBJEEXdkIj8CMeZDSg
+         MAkDGmIiDydSy8hGVYYvgGQ2566n+IxMhRqrooyk4VeW5XLPwNwKbLDIZcIjzdWxnZI9
+         xbbYpndg+vodIYr9Jv7bT/Rd/7Ih9ot83nc5veQ9w8e1c4a100JM/WdLFg/7mnZmyd+x
+         4Yfyu9Stvz0Eg0HZFQyjJFl3RK/4WqPhR8mFXqOwy0uu+Kzll9Dq6lUOwxnIrG2Ub0VB
+         TvKcSEFQDQcd5CEcXqzBbFdpKQ9VmDY/XMlE4gmJBDTUXsOzV7SRn1sWCvoaysmyXg8X
+         wfdQ==
+X-Forwarded-Encrypted: i=1; AL+hErGvLtw5XkhTYP9SDl4VAwmgvnsIzN99+qETf8YzCnGH0iAlo11DwInfqXQe5//YEyBshlQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Nu/LOiZgT8+R8hHACnCNs03RCx3IPThFDWeDOSS9QohPb+Lmz
+	QMWJ0vkJ8HCVRyKlfWKGlibd1eDBvfXEPpaAURD8iRX8ODnLTk/qmP0Gy5PLf0eKC1fR4zavJq9
+	lkD8wmw==
+X-Received: from pfbit16.prod.google.com ([2002:a05:6a00:4590:b0:8dc:9e70:31e])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:1916:b0:8e0:71f4:6162
+ with SMTP id d2e1a72fcca58-8e071f467d3mr6244436b3a.53.1796681880132; Mon, 07
+ Dec 2026 14:18:00 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:34 -0800
+In-Reply-To: <20261123003350.198278-1-javid.rzyv@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -80,48 +79,37 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261105020104.2507083-1-dwmw2@infradead.org>
+References: <20261123003350.198278-1-javid.rzyv@gmail.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <179668083789.57053.17425982831334596424.b4-ty@b4>
-Subject: Re: [PATCH v2 00/20] KVM: Use atomic SRCU for gfn-to-pfn cache,
- reinstate guest mode for x86 nesting
+Message-ID: <179668117722.58530.6488393707711423243.b4-ty@b4>
+Subject: Re: [PATCH] KVM: selftests: Use __vmread() for the optional
+ HOST_IA32_PERF_GLOBAL_CTRL field
 From: Sean Christopherson <seanjc@google.com>
-To: Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org, 
-	David Woodhouse <dwmw2@infradead.org>
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	rcu@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
-	Paolo Bonzini <pbonzini@redhat.com>, Paul Durrant <paul@xen.org>, 
-	Vitaly Kuznetsov <vkuznets@redhat.com>, Fred Griffoul <fgriffo@amazon.co.uk>, 
-	"Paul E . McKenney" <paulmck@kernel.org>, Kunwu Chan <kunwu.chan@linux.dev>, 
-	Kunwu Chan <kunwu.chan@gmail.com>, 
-	syzbot+208f7f3e5f59c11aeb90@syzkaller.appspotmail.com, 
-	David Woodhouse <dwmw@amazon.co.uk>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Javid Rzayev <javid.rzyv@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, 05 Nov 2026 02:00:42 +0000, David Woodhouse wrote:
-> From: David Woodhouse <dwmw@amazon.co.uk>
->=20
-> Based on v7.4-rc1 (kvm/next doesn't have the atomic SRCU flavour yet),
-> this series:
->=20
->  =E2=80=A2 Converts the GPC to use atomic SRCU, ditching the rwlock which=
- was a
->    scaling and latency problem, and which PREEMPT_RT hated because it
->    turned the rwlock into a sleeping lock=C2=B9.
->=20
+On Mon, 23 Nov 2026 01:33:50 +0100, Javid Rzayev wrote:
+> The HOST_IA32_PERF_GLOBAL_CTRL VMCS field exists only if the CPU supports
+> the "load IA32_PERF_GLOBAL_CTRL" VM-exit control, which is not always the
+> case.  E.g. when running on an Intel VM in Google Cloud with nested
+> virtualization enabled and no vPMU, VMREAD of this field fails.
+> 
+> init_vmcs_guest_state() copies the field into GUEST_IA32_PERF_GLOBAL_CTRL.
+> The write already uses __vmwrite() because the field is optional, but the
+> read uses vmread(), which asserts on failure since commit 4e824a04d4fa
+> ("KVM: selftests: Always assert that vmreadz() succeeds").  As a result,
+> nested VMX tests (e.g. state_test, smm_test, nested_close_kvm_test) fail
+> with:
+> 
 > [...]
 
-Applied the selftest fix to kvm-x86 selftests (it was actively problematic =
-for
-my test environment, I just never mustered up the will to debug).  I'm hopi=
-ng
-to get to the atomic SRCU stuff next week.  If all of the AI datacenters go
-offline, I'll definitely get to it next week. :-D
+Applied to kvm-x86 selftests, thanks!
 
-[07/20] KVM: selftests: Actually deactivate the HVA-based shared_info cache=
- in xen_shinfo_test
-        https://github.com/kvm-x86/linux/commit/91ae78e7232a
+[1/1] KVM: selftests: Use __vmread() for the optional HOST_IA32_PERF_GLOBAL_CTRL field
+      https://github.com/kvm-x86/linux/commit/b4ba473adbc3
 
 --
 https://github.com/kvm-x86/linux/tree/next
