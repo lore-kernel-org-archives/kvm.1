@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673195;
-	b=pUGreTmf6KSRgxM5iuoc1Nd8EaChANPMAfFi4Nuu4FcE9Ugm/XNL8eF63/JS0vMuY7W4
-	 Wp9m8kjN0gdNUT5/1C3sf/9Iq8UIGj2m+wDiGxfvWwmCnSBtaZYGsdGegOgxwBUXFPjj7
-	 v9RqVnE+S75uj5w/CqXTXZNwCOoeW9EXzAFOMzveJQJx909AxKNw6JFIuXCNWl4RLbG1y
-	 D9eI89wEGw2CryZXDA71pFFd2Trv0MBLrA9yo+pcBjXzd1fBKNpizNRTFEg8REsTQ7AN4
-	 CqOWbNOkrOc1CHG8In8jISXalhgaLbBle5RZoukPs1Ij8tB3H1kH1FUqOZLXVZlIE+A==
+	t=1796674149;
+	b=kRxpPCsuIJx91dFoyq1MuKMp7GfJB+d2eBqPqvK7cMSyrpoITQeYnEvbwrAabGHSH+Tl
+	 /DxsYXrmD0PZ1tQrlzCtKssu2xCpOhzxfd+2ed0j/FM+tVBocCuUpZwCSl201PfGEtCqR
+	 YAXAaxV0JcQ7fltn2nlT3RKROUQOvuVlZ9zfAl/XoUMbIJT8FskfVmV7NHF6W60xPhjAF
+	 fUy5RftLK++GxbJUh15agvtyeyOoGzyHa7gmwrobrtINxDTOHmJI2nb9KSkdvg3VM3EK/
+	 mUpNATTE1i3UHaN+/JemRncjR7STLQRm+w9GMywfprCnbJvXrr9ofMHy3uFUvIrmVwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674149;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=kgxbMZ2blxn0+m3ffsYDD7BPk9kdYfyXAwCE7Dtrwms=;
-	b=2OnFtAI3EMntqqvM+2pAKiHG1WdvTP2PQBfB92daRCZHJfLXyogX1CqbCWGHJRxGHVBM
-	 MLP64raQSpxNiWi4sLTznZSx+h39xpV+i+Un9ijUkFFRinbsf3308KzAD+Iae/Iw5VcfS
-	 +KNlYMwcD/Qf8nGiSb0b5IJE4Q3FMAUcnizXO8FhOYNP257Wxk7cHeHV+WNvivr0T3CLa
-	 sgyuOGUHKHx3i6Dz/TA3FXjRKK7y+8l9jX5YB3a1zfIm2oFhAdOeelI0pDwrMgYPrLc60
-	 /wOwrfUKwF3RwEe5Og8Lad/rycrcBNSCLbzVmCKHiZDpRW21XMTxLyp6fGF16P+5alg==
+	bh=jGYEjXa0jco8we+woYB7ZJirllYqhuKTxna9xcME4ls=;
+	b=K90P9DXT4n8gGbmvUHuC5dY+AFhuvzSdxXC5I+4y1oh/OK3W3IEpt1s7he0nbU3zOXqo
+	 KCmxBjyuUa4K195xhhNGsNvcakL/+DDBb7zRc5QzRgMPq2dBheWiC6j3XDNhVxQc5xk7K
+	 wgYs9nbNS0CfADemo3LH+YfmMajZhfKWCxaxEn1CgCmiuoTx/NPg/ndGCPdFdq2rhXyob
+	 BIwN/V0npnjDiyNEUOFVdkK5QPijiOS9wBTq5AacV9jCtDhrj9yNhmAa9eTwKHb3sOf0n
+	 dtt+z8ZasdO6ESDddBCEORwYV90hVR2Ieuw+v+qnj4iJbBNTB3oCNwDiiyLuBxeHeRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9hX78Ia;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Grd2Okd4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B62E606A32D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 19:53:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F22B606A31D;
+	Mon,  7 Dec 2026 20:09:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9hX78Ia
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982731F00A04;
-	Mon,  7 Dec 2026 19:53:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Grd2Okd4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA2791F00936;
+	Mon,  7 Dec 2026 20:09:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673194;
-	bh=kgxbMZ2blxn0+m3ffsYDD7BPk9kdYfyXAwCE7Dtrwms=;
+	s=k20260515; t=1796674148;
+	bh=jGYEjXa0jco8we+woYB7ZJirllYqhuKTxna9xcME4ls=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=E9hX78Iab1gX2rQbzRe4GFnwDPYX6jwY1aCAYgvV43A1++cfY5mzeCLJ8aCLY7qyz
-	 mUliPXuqjQZ44gCYiBdKqKh4UBQGmbzKqksW+tg9kqupEvUXnJ+qoh+A7ErJACQcnC
-	 J82QUWjXUf3/3NfIyDArstLxi+GJtYPZ4Wbm1uenH0s7pc/0WICLtWv3IEZ/K1q+/V
-	 r9CZXLeMxzh6EuOTKo39pBcMpvx3lrbxuL3kVJVO20S04PuOKLQYf5qWU7vSpZNSNK
-	 0eFqNYnEHkJ08WjR/e6QZ8E248LRHkMsgyWdngIHcA040XK7oQemoJKW+a0GzbFpoU
-	 X/8wVhDDpUGIw==
-Message-ID: <sashiko-outbox-254943@kernel.org>
+	b=Grd2Okd4CW7eReMeNJ+K+Ee3tvPAnyolNV7223HkAaJaajwkjo9/uvoR9RirPPbQP
+	 FYdF8WVCt5F37ulYm6JqjgLaIzqL2PO054hN8ZLlWMAwyjzQAdxCX8vjyIBNu9etne
+	 H2FKn8EH3iZAQUFeT7bIfWXlxqBcC3eiDIuAQD078ltWISdTEtOuNu3C9mwrJKTO8y
+	 zj4WBSBExKIkTNpUrSC0mtVk6dWW55hFUfjNI0t2rrUl/ASeDBtfW6NHYUsFcjRy/T
+	 uWrD1c/OmOyRRCudj2d+VUBAJy0c+MFlktVXeBU0JbmuCazlc7hBmAKQ/W8nwsrU2P
+	 CEBjVjory1XcA==
+Message-ID: <sashiko-outbox-254977@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 24/33] vfio: use iova_to_phys_length for efficient
- unmap and replay
+Subject: Re: [PATCH v7 08/34] gpu: nova-core: mm: replace BarUserAccess
+ accessors with typed MMIO view
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-25-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-25-guanghuifeng@linux.alibaba.com>
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com, "Alexandre
+ Courbot" <gnurou@gmail.com>
+In-Reply-To: <d66142f9490422fdb22b6fe76ea946d930bf924c.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <d66142f9490422fdb22b6fe76ea946d930bf924c.1796642647.git.alkumar@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:53:14 +0000
+Date: Mon, 07 Dec 2026 20:09:06 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,128 +62,51 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] vfio/type1: redundant walk and scan on generic_pt via
-  iova_to_phys_length()
-- [Medium] vfio/type1: 4KB stride amplification in vfio_unmap_unpin()
-  and replay
-- [Low] vfio/type1: duplicated iommu_iova_to_phys_length() clamping
-  boilerplate
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] nova-core: BarUserAccess::view() uses doc(hidden) OffsetLoc
+  internal API
 --
 
-commit 7cf31d13d6d756b985eee7e233c759d8ce101798
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+commit 593055bbc6127076df6f1fdfd34c46038d279fb9
+Author: Alexandre Courbot <gnurou@gmail.com>
 
-vfio: use iova_to_phys_length for efficient unmap and replay
+gpu: nova-core: mm: replace BarUserAccess accessors with typed MMIO view
 
-This commit replaces the per-page iommu_iova_to_phys() merging loops in
-vfio_unmap_unpin() and vfio_iommu_replay() with
-iommu_iova_to_phys_length().
+This commit replaces the width-specific fallible accessors on BarUserAccess
+with a single view() method returning a typed Mmio view at a given offset
+within the mapping, and updates the BAR1 self-test to use it.
 
-> diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_ty=
-pe1.c
-> index f7addfbe1aab4..454465d2bac14 100644
-> --- a/drivers/vfio/vfio_iommu_type1.c
-> +++ b/drivers/vfio/vfio_iommu_type1.c
-> @@ -1181,26 +1181,36 @@ static long vfio_unmap_unpin(struct vfio_iommu *i=
-ommu, struct vfio_dma *dma,
-> =20
->  	iommu_iotlb_gather_init(&iotlb_gather);
->  	while (pos < dma->size) {
-> -		size_t unmapped, len;
-> -		phys_addr_t phys, next;
-> +		size_t unmapped, len =3D 0;
-> +		phys_addr_t phys;
->  		dma_addr_t iova =3D dma->iova + pos;
-> =20
-> -		phys =3D iommu_iova_to_phys(domain->domain, iova);
-> -		if (WARN_ON(!phys)) {
-> -			pos +=3D PAGE_SIZE;
-> -			continue;
-> -		}
-> -
->  		/*
->  		 * To optimize for fewer iommu_unmap() calls, each of which
->  		 * may require hardware cache flushing, try to find the
-> -		 * largest contiguous physical memory chunk to unmap.
-> +		 * largest contiguous physical memory chunk to unmap.  The
-> +		 * core reports both the physical address and the length of
-> +		 * the largest physically contiguous chunk starting at iova,
-> +		 * bounded by the end of the dma range, in a single page
-> +		 * table walk, so there is no need to open code the merging
-> +		 * of following pages here.
->  		 */
-> -		for (len =3D PAGE_SIZE; pos + len < dma->size; len +=3D PAGE_SIZE) {
-> -			next =3D iommu_iova_to_phys(domain->domain, iova + len);
-> -			if (next !=3D phys + len)
-> -				break;
-> +		phys =3D iommu_iova_to_phys_length(domain->domain, iova,
-> +						 dma->iova + dma->size - 1,
-> +						 &len);
+> diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core=
+/mm/bar_user.rs
+> index 2e8bd2a8ed911..f82372ccab6ea 100644
+> --- a/drivers/gpu/nova-core/mm/bar_user.rs
+> +++ b/drivers/gpu/nova-core/mm/bar_user.rs
 
-[Severity: Medium]
-Does this trigger a redundant page-table walk and leaf scan at every
-physical discontiguity on generic_pt IOMMUs?
+[ ... ]
 
-On generic_pt drivers (such as Intel VT-d and AMD IOMMU), the first call
-into __do_iova_to_phys_length() already scans sibling leaf PTEs and stops
-at the first physical discontiguity.  Back in iommu_iova_to_phys_length(),
-the loop cannot distinguish that from a leaf-table boundary, so while
-len < range_len it calls domain->ops->iova_to_phys_length() again with a
-non-NULL &next_len.
+> +    pub(crate) fn view<T>(&self, offset: usize) -> Result<Mmio<'_, T>> {
 
-That second walk scans all contiguous leaf PTEs of the next chunk (up to
-512 entries) only for iommu_iova_to_phys_length() to see
-next_phys !=3D phys + len and discard both results, after which the next
-VFIO iteration repeats the same walk and scan.  On fragmented 4KB
-mappings, vfio_unmap_unpin() and vfio_iommu_replay() still do two walks
-per page while doubling leaf PTE loads.
+[ ... ]
 
-[Severity: Medium]
-Can delegating the stride to iommu_iova_to_phys_length() cause a
-performance regression when the IOMMU page size is smaller than the host
-PAGE_SIZE?
-
-VFIO pins and maps at host PAGE_SIZE granularity even when
-vfio_update_pgsize_bitmap() accepts sub-PAGE_SIZE IOMMU pages, so the old
-loop stepped by PAGE_SIZE and needed one lookup per host page.
-iommu_iova_to_phys_length() advances by the driver's single-entry length
-instead, which is 4KB for arm_lpae_iova_to_phys_length() on 4KB-granule
-tables and hardcoded to SZ_4K in arm_smmu_iova_to_phys_length() for
-hardware ATOS translations.
-
-On a 64KB host kernel (CONFIG_ARM64_64K_PAGES), each 64KB host page now
-triggers 16 page-table walks (or 16 hardware ATOS MMIO translations,
-spinlock acquisitions, and runtime PM refcount cycles on arm-smmu)
-instead of one.
-
-> +		if (WARN_ON_ONCE(phys =3D=3D PHYS_ADDR_MAX)) {
-> +			/* Skip the failed page and keep cleaning the rest. */
-> +			pos +=3D PAGE_SIZE;
-> +			continue;
->  		}
-> +		/*
-> +		 * Keep the unmap length page aligned, as VFIO requires,
-> +		 * and never let a bogus length make the loop spin.
-> +		 */
-> +		if (WARN_ON_ONCE(!len || len < PAGE_SIZE))
-> +			len =3D PAGE_SIZE;
-> +		else
-> +			len &=3D PAGE_MASK;
+> +        // This also checks that the `T` is within BAR1 and properly ali=
+gned.
+> +        Ok(io_project!(self.bar_user.bar1, try: OffsetLoc::new(bar_offse=
+t)))
+>      }
 
 [Severity: Low]
-Could this lookup and length-clamping logic be extracted into a small
-static helper?
+Should BarUserAccess::view() rely on kernel::io::register::OffsetLoc
+directly?
 
-The same pattern is repeated in both loops of vfio_iommu_replay().  All
-three copies have a redundant zero check (!len || len < PAGE_SIZE is
-equivalent to len < PAGE_SIZE for unsigned size_t, and
-iommu_iova_to_phys_length() already warns and returns PHYS_ADDR_MAX on a
-zero length), and the two copies in vfio_iommu_replay() have already
-drifted by omitting WARN_ON_ONCE() when clamping a bogus sub-PAGE_SIZE
-length.
+OffsetLoc is marked #[doc(hidden)] in rust/kernel/io/register.rs as an
+internal helper for the register! macro rather than a public driver API.
+Using it here extends nova-core's dependence on undocumented kernel::io
+internals (also used in pramin.rs) that may change without notice.
+
+Consider exposing and documenting a public runtime-offset projection API in
+kernel::io instead, such as unhiding OffsetLoc or adding a public helper.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D24
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D8
