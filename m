@@ -1,81 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649633;
-	b=WajKPWmx+odCg2YIwwE68cKtF8+awQdwqidvNoYXbuT6d59tWgrHGyU8yBdYZpko3Lda
-	 NtbGZXsyEPVBSQAyPL1lhA3T3srYm4W8Sa6QH8CNkw25d25jXvEfhuCW81PBYT8na94nj
-	 efdCk+sGNBhrkx52TIyH5aP9ofc3U0h7UjPYMJsMyfexNXlK7HfREx4zGVtRyqPYwvn2j
-	 SJNo8ALsIMKrkgyWRtWa/69BO+PwvJmBUgFJaqRipHVlzbBOTfiTF+PkOQZKqqUHQaAkU
-	 qSSSu2xnFiSODrL6iHHNH77/DOfWY7IMENKXfD8uinOZ2A+ZfaG5kX7hDF5iqDszH1A==
+	t=1796649889;
+	b=0cR08ZCPFabUzztllptzWtO7tI2yV80ReiyTuavj8tSffHAGR9nynwDJgMOZRJf2Gy4A
+	 ECPaKfBrvvEUPi7SZRJ/JY/S8PEiDd59X7/+9ahCIi3Vzvuu2EuKh1pF4ef06VkipQEYu
+	 sE2jgt6NYdSMlG7EwguUuNCuiPNq3TWu9XYhzffA2OQEB78Ow/4Ln63hQkLcOzRJX6crO
+	 WJn6Z29N0cyLJPCTQ2SrrU0ji3wTGbnSGgNjpxxyN3YwyB/SzswXPACs9Oo32+155VPQt
+	 ReuJbYO6tIAw/PXG7nlcf7GTUROzZp0KYSr8dG95wL776BsfaKiua9TZE8VCZWyy/nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649889;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=NwASGB7N549eAGuqqD0kRQgQleQitVv19cjX8hJgrfQ=;
-	b=iJ3KQJLCAEcmwGKxVDr6iPsy2aXtMWwB8XuWl7/lGxzbYmTjgGcmkVV9x15N3c1hkVSG
-	 +aa8ymwAGPUbhWEPm7SmdsHjsKb/51QTeNCoVR7z4kkBhhAfa4gDiG8mzp2g7POo75gyD
-	 pUcVG0ZgbuglxqLKp7qkqxZDtwqU07XCKzozIC8ls8EWaN4g/ABCoB9WvKlsRh3HNFB31
-	 Ha1lY9B7Rsxbswx8oGIRFVAlyLFdx9DNOnUKWYUStZE7hZviiX9DabVZOxbQFNXaH7O7f
-	 dlAxMlI+sXMR2hHPgdALp6KyQa5Ddl9HB1/uRyDGqzlUPVgNQ1c2It6APwgYmKDgvBA==
+	bh=9MTU51bQwXY9fbOO9ajPGV0wLEA8JgzU9d/5thHO0F8=;
+	b=Sl3LBbyi6yioR78jwjdIQyTPU+1F5Ym391kmEI1UIlVZb2HQN5RUOLixSNfqwMoMl8uQ
+	 EefkhdSCAcTsZXfGaC+l1ZjM+Hka2BsiRfHiEo294OBXpC+k7AxSldMDaZsBH3tQUGZht
+	 joh7v4sbRgLlAKHrdTJoyPMDgjD+dTFcm9GKyB7aDHSO0I4Ex/yreAqcNtldIj6qcT7pJ
+	 ULIUtQHVDy9sW2vtOxX9y3FsEwu62ys3/FdWnJ++RWjbDwN/DYupzlDDf6cR07H4SzCU2
+	 2UGIFRcPuo+s8zWlTXdi+IrkJWit2I5VnvaWVpWYm1b/cCftKJ4Y9jXxrp35SiogAAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=N86Wb2WX;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jVNXNZZk;
 	arc=none smtp.remote-ip=148.163.156.1
 Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D29606A31D;
-	Mon,  7 Dec 2026 13:20:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8D29606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C3BF606A31D;
+	Mon,  7 Dec 2026 13:24:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C3BF606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=N86Wb2WX
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jVNXNZZk
 Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUHsh266184;
-	Mon, 7 Dec 2026 13:19:53 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUO4G266352;
+	Mon, 7 Dec 2026 13:24:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=NwASGB
-	7N549eAGuqqD0kRQgQleQitVv19cjX8hJgrfQ=; b=N86Wb2WXqMro1A8ULyiDma
-	5sBjxbfGoUxzwWPb4Jxs3xKDXA5lz5gP2u/D/mk+5GSTWUGXAahJSlGKN5xHcIqQ
-	U0Ksem5ygnAaeyJbi1sB7LPN0sARVKzU12jIV7QzQC2zz0KjbThD3vBVHOF6J6o5
-	aHMnt5MC3EArbql7OBXeLHTOB7HWeYmBfHrHu2EPST03neGF4Yro6C82nV/daxnl
-	vs/YcR98+hc1rlbMsXj7Sr5XsCKQt5ivo0AftAT13s+JPZVmIngRGpl6TT19iGWn
-	HxtCT+4Zt8q2RR19vdFMEJyKguc7j4sjmiT2OoVmD0PrxbU4CYMWKR3sN1sFIniA
+	:message-id:mime-version:references:subject:to; s=pp1; bh=9MTU51
+	bQwXY9fbOO9ajPGV0wLEA8JgzU9d/5thHO0F8=; b=jVNXNZZkcb76ZUzWm93tgf
+	lJj4MehLV/phE5r1U7v0XJsk23e/OGjDVeP0CVMSJ05RMKdxChbyqxrwXcO1bgRQ
+	E2L8OWoz0awz8QXlI1gpk5XhHeMwYbWnvD3KL4TbcJZHiRly0mEbRIgbLHBbd+Tx
+	rHQXtrZ9KQxpoS5RsPJ0MZMJd1EpNzFAfZ6v32Bx8eXaH3ZDwE1Hunt4mf5QP6gz
+	WY7Xo90V71hULMRvDf5oxiv9UayHTFTWQ0sh7XHEgiwAddGVZCpoZCOLBG0pFx42
+	zPzC9Z2SOjaDsV4cZk9lhFmsmNr53HIQtPUUQavLLGaN+DY4UUkh1H8QSQ+0nThg
 	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qgujn-1
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qgv29-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 13:19:52 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYF6b2395949;
-	Mon, 7 Dec 2026 13:19:51 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxmxf5-1
+	Mon, 07 Dec 2026 13:24:46 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYFnD1242985;
+	Mon, 7 Dec 2026 13:24:45 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5gw209-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 13:19:51 +0000 (GMT)
+	Mon, 07 Dec 2026 13:24:45 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7DJoEb23069184
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7DNogb61473256
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 13:19:50 GMT
+	Mon, 7 Dec 2026 13:23:51 GMT
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6ABCE58062;
-	Mon,  7 Dec 2026 13:19:50 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 781BD58066;
+	Mon,  7 Dec 2026 13:24:43 +0000 (GMT)
 Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 807F358052;
-	Mon,  7 Dec 2026 13:19:46 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 5BA5858062;
+	Mon,  7 Dec 2026 13:24:42 +0000 (GMT)
 Received: from [9.68.16.159] (unknown [9.68.16.159])
 	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 13:19:46 +0000 (GMT)
-Message-ID: <5da02bd9-dd69-4b98-97ec-0237c4b5072a@linux.ibm.com>
-Date: Mon, 7 Dec 2026 14:19:45 +0100
+	Mon,  7 Dec 2026 13:24:42 +0000 (GMT)
+Message-ID: <ffbcedf4-ba6d-4bd5-9ae5-1abec588793e@linux.ibm.com>
+Date: Mon, 7 Dec 2026 14:24:41 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -86,120 +86,126 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/9] KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1
- when resetting a vcpu
-To: Andreas Grapentin <gra@linux.ibm.com>,
-        Steffen Eiden <seiden@linux.ibm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Dan Carpenter <dan@pereq.eu>,
-        Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
-        Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        Catalin Marinas
- <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Marcelo Tosatti <mtosatti@redhat.com>,
-        Rusty Russell <rusty@rustcorp.com.au>,
-        James Morse <james.morse@arm.com>, Eric Auger <eric.auger@redhat.com>,
-        Sebastian Ott <sebott@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-        Sean Christopherson
- <seanjc@google.com>,
-        Shuah Khan <shuah@kernel.org>, Karthik Bhargavan <karthik@pereq.eu>,
-        =?UTF-8?Q?Cl=C3=A9ment_Blaudeau?=
- <clement@cryspen.com>,
-        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
- <20261204-double_exception_v4-v4-3-523921511673@pereq.eu>
- <86mrqiwryq.wl-maz@kernel.org> <20261207082527.20120-B-seiden@linux.ibm.com>
- <axaswi9Xw0Z4cQ9T@li-d8547bcc-2d90-11b2-a85c-a70f2a37009a.ibm.com>
+Subject: Re: [kvm-unit-tests PATCH 0/4] s390x: sae preparations
+To: Janosch Frank <frankja@linux.ibm.com>, kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, imbrenda@linux.ibm.com, thuth@redhat.com,
+        nrb@linux.ibm.com, marc@linux.ibm.com
+References: <20261207100640.826596-1-frankja@linux.ibm.com>
 Content-Language: en-US
 From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <axaswi9Xw0Z4cQ9T@li-d8547bcc-2d90-11b2-a85c-a70f2a37009a.ibm.com>
+In-Reply-To: <20261207100640.826596-1-frankja@linux.ibm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: X4uN3QI1Xf7q7sYvfcBt5pxWB8lUXDHF
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX3DaTnw1YswbD
- zkuvqGN91kgMdqDpSOpkQPYBmPQJpaaNfePVy+dUbOaymeq/kf7NlP3Yck3lRY790n4DDpM1XwN
- hk/BUhywzFfcMh6MWpM/eCFP38+o2MWd/srvE9VIMTRokXrJvnsIl1iGbFETLADc/zBiKz5CtAh
- 2DpJBDOM52WQLA1mFHI0Wbm6g2Ditim+Ehw3f0G1UtoNyMTa0pRBrxRXaYr8rRXu02JePDTkLoH
- 2uFz17V1f/v4BV4Mo078MxaYFNNQQcAKAkv5XouxoI8fQ8k8xxoo8wA+IxCh6itEfxtpukZNJ/r
- qsK0o+ew+/gqPAnACIgJ6rHZMCQhM6bR0UkCB9/o4OnyIR0fLQOAcQN+M+5JeFCNHMhrPukcY2H
- UPfFbYV2rzMKXQ9ftJphSPf9GDgAYN8WvF2M4xTKLJcCosxAiGx3WvHB0tOYpT0eQ3TwkQLvRUC
- kuNnOe+DO7XsSZy1nAg==
-X-Proofpoint-ORIG-GUID: 3ocFg_OqbWRyWRtaWK8EQtICZmnYZiYR
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX3XM0N513oQTo
- ePMH+ZcFgrWa7hhTBKoCxp31ulBT/WVrpBkfPN95h86zoG0eS8aINntlTyt8bb3LvX+6YxH1TkL
- Tj8BeUq7bzWE6KUuyQZZEi0tIF8B7t0=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b16b278 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+X-Proofpoint-GUID: EhqMAyfP-3yBTVC372qJuBP2vcYyy81o
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX+slxdOKeZxkw
+ ARblPdPMjqpgKcFje+/XUY+6xThfjY5CYbM2O2auT0ohM8h0gIA6f/aIdnqFZXwVOYwsdDrRmZL
+ Sf/tJWTIkTMrDBxps4BdZYw7pyIA+WfkoFf5KygzNN36JIdRawg1X7KV4nZrQJ96uotgEGr44xX
+ GSREiM9eC3EAxz5R8hu5rymYSGzW+Jb6ruqtjIiob+wMr1igWX1BzPeJV3vNEWsEIa5xyoQ7oW9
+ MaOJpehBX7cajW/YeeISPA+R0fm6OG+y8njPbtdwks1wESMz5N0jja1OKQngLgPucBn2paSELZS
+ l00xXfh5pu7i0avzZmAfJu8Ro2o2jWkZRR1KGTjuf6EngEg5PLav+cSJHzxJGhnODnFmMudGmn0
+ 6A9pdJ7l7d4AehRsMZXAdzK+VMDwVZpaB+b1souVa/9SKE7VXrZo375vpSb9k+2PZatSsUqGorE
+ c3lVCOTuZX0Z/1aJDRw==
+X-Proofpoint-ORIG-GUID: EhqMAyfP-3yBTVC372qJuBP2vcYyy81o
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX9FxQy3tYpuHY
+ e6avoR+YKVWIrznzIcQ2N/0RolbISj3afnFFz+AYzmCx4VjbcglBAoJMR5/+9dYjnbJADzlt20c
+ swb4TnCzjqT4ovCqEo8Wu0AFxq5di74=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b16b39e cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=9T-HPDOZAAAA:8
- a=y1GDkxjrC-iazfuBWpcA:9 a=QEXdDO2ut3YA:10 a=PONNgiUjRR_v8ZwuZ4b9:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=Ynt8pzqysc_desSTYsAA:9
+ a=QEXdDO2ut3YA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1011 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070041
 
-
-
-Am 07.12.26 um 14:04 schrieb Andreas Grapentin:
-> On Dec 07 26, Steffen Eiden wrote:
->> On Sun, Dec 06, 2026 at 11:47:57AM +0000, Marc Zyngier wrote:
->>> On Fri, 04 Dec 2026 08:48:07 +0000,
->>> Dan Carpenter <dan@pereq.eu> wrote:
->>>> diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
->>>> index 2d7c82cfb8a4..b66689818515 100644
->>>> --- a/arch/arm64/include/asm/kvm_emulate.h
->>>> +++ b/arch/arm64/include/asm/kvm_emulate.h
->>>> @@ -777,6 +777,8 @@ static inline void kvm_reset_fpsimd(struct kvm_vcpu *vcpu)
->>>>   /* Reset a vcpu's core registers. */
->>>>   static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
->>>>   {
->>>> +	u64 *elr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, ELR_EL1);
->>>> +	u64 *spsr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
->>>>   	u32 pstate;
->>>>   
->>>>   	if (vcpu_el1_is_32bit(vcpu))
->>>> @@ -790,6 +792,11 @@ static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
->>>>   	memset(vcpu_gp_regs(vcpu), 0, sizeof(vcpu_gp_regs(vcpu)));
->>>>   	*vcpu_pc(vcpu) = 0;
->>>>   	*vcpu_sp_el0(vcpu) = 0;
->>>> +	*vcpu_sp_el1(vcpu) = 0;
->>>> +	if (elr_el1)
->>>> +		*elr_el1 = 0;
->>>> +	if (spsr_el1)
->>>> +		*spsr_el1 = 0;
->>>
->>> I don't think we should be concerned with checking for NULL at all.
->>> ELR_EL1 and SPSR_EL1 must exist, always, and if that is an issue for
->>> S390, that's where it needs to be fixed.
->>>
->>> I'll drop that when applying the fixes.
->>
->> It will break executing s390 on 7.4 but not on 7.5, but not break
->> building. Those two registers are introduced on s390 side with the
->> sysreg series coming with 7.5.
->>
->> But TBH there will be no sane person running only the basic support
->> anyways. I can try to come up with a hack for 7.4 but I am not sure if
->> that is worth it if we overwrite this hack with the sysreg series for
->> 7.5 anyways.
+Am 07.12.26 um 11:06 schrieb Janosch Frank:
+> Preparations for supporting two flavors of virtualization: sie and
+> sae. Each snippet arch will get its own directory and library. Please
+> note that PV is s390x only, so there's no arch prefix for that.
 > 
-> I don't think it's sane for __ctxt_sys_reg to return NULL on s390. I'll
-> send a patch to address this on the s390 side.
+> In addition this patch set contains two build fixes that came up when
+> working on the build system in order to move the snippets.
 
-Yes, let try hard to make s390 behave well. (and yes things will become better the
-more we merge).
+On what tree does this apply?
 
 
-> Thanks for catching this!
+> 
+> Janosch Frank (4):
+>    configure: s390x: Fix out of tree snippet builds
+>    s390x: Fix loader script generation for OOT builds
+>    lib: s390x: Add sie into vm related names
+>    s390x: Move snippets into arch specific directory
+> 
+>   .gitignore                                    |   6 +-
+>   configure                                     |   2 +-
+>   lib/s390x/asm-offsets.c                       |  16 +-
+>   lib/s390x/interrupt.c                         |   4 +-
+>   lib/s390x/sie-icpt.c                          |   2 +-
+>   lib/s390x/sie-icpt.h                          |   2 +-
+>   lib/s390x/sie.c                               |  20 +-
+>   lib/s390x/sie.h                               |  38 ++--
+>   lib/s390x/snippet-exit.h                      |   8 +-
+>   lib/s390x/{snippet.h => snippet-s390x.h}      |  87 ++++-----
+>   lib/s390x/snippet.h                           | 183 ++----------------
+>   lib/s390x/uv.c                                |  10 +-
+>   lib/s390x/uv.h                                |  10 +-
+>   s390x/Makefile                                |  38 ++--
+>   s390x/mvpg-sie.c                              |  14 +-
+>   s390x/pv-diags.c                              |   8 +-
+>   s390x/pv-icptcode.c                           |  10 +-
+>   s390x/pv-ipl.c                                |   8 +-
+>   s390x/sie-dat.c                               |  16 +-
+>   s390x/sie.c                                   |   2 +-
+>   s390x/snippets/Makefile                       |  35 ----
+>   s390x/snippets/s390x/Makefile                 |  35 ++++
+>   s390x/snippets/{ => s390x}/asm/flat.lds.S     |   0
+>   s390x/snippets/{ => s390x}/asm/icpt-loop.S    |   0
+>   s390x/snippets/{ => s390x}/asm/loop.S         |   0
+>   s390x/snippets/{ => s390x}/asm/macros.S       |   0
+>   s390x/snippets/{ => s390x}/asm/pv-diag-288.S  |   0
+>   s390x/snippets/{ => s390x}/asm/pv-diag-308.S  |   0
+>   s390x/snippets/{ => s390x}/asm/pv-diag-500.S  |   0
+>   .../snippets/{ => s390x}/asm/pv-diag-yield.S  |   0
+>   s390x/snippets/{ => s390x}/asm/pv-icpt-112.S  |   0
+>   .../{ => s390x}/asm/pv-icpt-vir-timing.S      |   0
+>   s390x/snippets/{ => s390x}/c/cstart.S         |   0
+>   s390x/snippets/{ => s390x}/c/flat.lds.S       |   0
+>   s390x/snippets/{ => s390x}/c/mvpg-snippet.c   |   0
+>   s390x/snippets/{ => s390x}/c/sie-dat.c        |   0
+>   s390x/snippets/{ => s390x}/c/sie-dat.h        |   0
+>   s390x/snippets/{ => s390x}/c/spec_ex.c        |   0
+>   s390x/snippets/{ => s390x}/c/stfle.c          |   0
+>   s390x/snippets/{ => s390x}/lib/snippet-exit.h |   0
+>   s390x/spec_ex-sie.c                           |  14 +-
+>   s390x/stfle-sie.c                             |  14 +-
+>   s390x/uv-host.c                               |   2 +-
+>   43 files changed, 206 insertions(+), 378 deletions(-)
+>   copy lib/s390x/{snippet.h => snippet-s390x.h} (62%)
+>   delete mode 100644 s390x/snippets/Makefile
+>   create mode 100644 s390x/snippets/s390x/Makefile
+>   rename s390x/snippets/{ => s390x}/asm/flat.lds.S (100%)
+>   rename s390x/snippets/{ => s390x}/asm/icpt-loop.S (100%)
+>   rename s390x/snippets/{ => s390x}/asm/loop.S (100%)
+>   rename s390x/snippets/{ => s390x}/asm/macros.S (100%)
+>   rename s390x/snippets/{ => s390x}/asm/pv-diag-288.S (100%)
+>   rename s390x/snippets/{ => s390x}/asm/pv-diag-308.S (100%)
+>   rename s390x/snippets/{ => s390x}/asm/pv-diag-500.S (100%)
+>   rename s390x/snippets/{ => s390x}/asm/pv-diag-yield.S (100%)
+>   rename s390x/snippets/{ => s390x}/asm/pv-icpt-112.S (100%)
+>   rename s390x/snippets/{ => s390x}/asm/pv-icpt-vir-timing.S (100%)
+>   rename s390x/snippets/{ => s390x}/c/cstart.S (100%)
+>   rename s390x/snippets/{ => s390x}/c/flat.lds.S (100%)
+>   rename s390x/snippets/{ => s390x}/c/mvpg-snippet.c (100%)
+>   rename s390x/snippets/{ => s390x}/c/sie-dat.c (100%)
+>   rename s390x/snippets/{ => s390x}/c/sie-dat.h (100%)
+>   rename s390x/snippets/{ => s390x}/c/spec_ex.c (100%)
+>   rename s390x/snippets/{ => s390x}/c/stfle.c (100%)
+>   rename s390x/snippets/{ => s390x}/lib/snippet-exit.h (100%)
+> 
 
-Thank you.
