@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681923;
-	b=UmM+eausr6eJYhEpSrd8nTo7COgd3HyUnrEmjmOOfvJKDy8gqvnpFsNJx+fCBM7XqaGL
-	 01pFyd438gKQg6wqrjtLwiYlMp/boR6SAYHBnK6rEfHQvV8enBuCp6NZeTPguTXxQS1yE
-	 bkbNzBk4oPFwMkwi7xinSUBUxS4SoFQzgjnCzdOrYcx8Son/hqlOdT4mz/fE3Nb5kut5K
-	 HsCuFAVGlASMJoRB/i3RzOkGeqCuoAu7LyxGEE50WqZuwd+2oIYBh3sP8aHU8hNTljga8
-	 qEL3NG7Ud+XuhuznbH/CJxtsnh2mkbTz6wH8TwvPhy0LpvjEt1jmzVdmxMQsxDSsaug==
+	t=1796681928;
+	b=T011gzpLqoVi9X0IltenBk4CTrs5NBeDfFzPWLq6DGrjfgi2IAPgQFQosFSyeplH5QB7
+	 qtL2ZB+mhDSSZyITqLKOjcfcZtvarcJhQ1kZG9EIa/s0qOk2B5c9ySprwNiAlNIMGBv9t
+	 aALlU9UAnffnKWuzOY+vFjkvKtm11+WtShT9JAgp8veewBCOWIqJtJDdbCqRZp96vheiM
+	 lrQbSjqGNprsMPFOq0WVrRAdlPUyaBs2QToc5WqaoJHMI6PKjNW5Bp2ocxfpZAwJCXtJg
+	 zBTJHE9ToQA2s+adooayM6NnoFZ2D+rsugiV4p/EfNwd15TJaLi2nBU7G52u3kFLfMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681928;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=TUg0DtVTR/7lfW1W9C6MSXsIWaSw4FTdYA1VZVQmeQQ=;
-	b=LE08M/dZwbUpF8BXdmKYofgB9zH0GPhuAMur6HAMEIKSGb98fotGka4VeTU1hpI4m/p3
-	 LUnX9Utwhx/xHAu8ZLTtsRzPe+nHs41Cw1m1feVz1W5hlRr+rZQ5XhtHfTfdH/tsR31jb
-	 KJRag/hW92NPGbzWaA4F124rtgOK4p41GehDFvzOtzPdvYUSh6wsEfeE/STg1haO9jR54
-	 X/d4GCy77lDCW7OmM+boqQvHkD8R3iHtH6h1UC6kvOjzcUzgxiSKHmWS8Ywz1GtRoEMZ0
-	 oDKsLon41svhK2lQs0eNzBvxT6Igz2jBS7aBpKfK1/jpTPhA5wFXA8WsZnX0pUPdE9g==
+	bh=5v+DMrxjut9A+CxDf0FWvIIRj2jhXt4t2haW7xAqk9g=;
+	b=svAjkADBjC/JkVOYL6FB0KJBWkE1GhnwC/EXEkt9QC6qdy49AmBpblQ2gX3LvEDsScS9
+	 BzyLdzVGzdaGXKZq3higXyfZNF9q1kRtqP3VDyr89ClZUAlfBFB0nvgY5qEyp9wl0qyFm
+	 Hzo4u1jD2NmagcunGtfG6wQYUEjyzautVPz9sTA/nv0mh0nvI8k+0ThGCB5mDtwrgfDTm
+	 H6+EPXS3pjPN8JR2xDwGVp1odkEAgWbXMpGD2/vZp9wNUFzBMwQkxjZmyZiWmjql+my9w
+	 iBx0q8Ppn/K/OgUuw1gsb5av/dtuGXETE6zN7tI/YMbqI6sIc//wWPSyt80+fwDT4Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jaJloo6u;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XFqUcm4L;
 	arc=none smtp.remote-ip=209.85.216.71
 Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A701F606A32D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 22:18:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A701F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE183606A330
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 22:18:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE183606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jaJloo6u
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b45655b428so5384481a91.0
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 14:18:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XFqUcm4L
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b60de2726bso4006455a91.3
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 14:18:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796681922; x=1797286722; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796681927; x=1797286727; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TUg0DtVTR/7lfW1W9C6MSXsIWaSw4FTdYA1VZVQmeQQ=;
-        b=jaJloo6uK7OQYusOtIEF4vpQRKb1Qx+G2GFRJ+xFs0RA2oTO2JRNuzUfO1CAx3CHWU
-         1g2UOKNz0TW9vMyjxfKYA+yB2c9yk9De+PkSe3UbE7GbjcrnvWrwONpu9ztdoQNu7omt
-         hzUKJFgDvnC6W25WykEA3EOIykl9LbdgvWlzpobYSVF73FfJxe2Gad3XFXLs9cduji2F
-         Uw4MCes6ihWad04QTq90fYu10Vh0MPEk4bsotWsh6BK7QTu0EXdnpNzM5pPxtReWp4cg
-         DbjPZ/VDbes1y43MmoCX61DjjbAMECxcmbYNY+v/hx2jrZYjJI7tOxCdXHjFjZUd9VUj
-         UEsw==
+        bh=5v+DMrxjut9A+CxDf0FWvIIRj2jhXt4t2haW7xAqk9g=;
+        b=XFqUcm4LBLz9A9cIEuMxymNi8wDt3PC3vp2S8qgzPlVAYZKuHuKRQewfHm08dbIzs4
+         DTem9nlFI1pWgEbvqiW5OqA7VmCMK2Z8J/wDgcjBUYjO0V2//iyE60VTByLSbstgFoYK
+         VW8LTb/vMDzwgseK1ONYCvX3Qj+4D/VNO9ySxk/PzcieQz/xzqqVZx/E4GrOR9bsTHN0
+         Ajn0R2OzNhZCPmrmMUljsq0FGuyfDUGugCUb2oTiRysg6DEH7PBT3Hxf8//JX/BfnUl7
+         nniNKvtjQErSPyj/SV3FDB7jXI5fOnrq2y3hnjZb00V59MCHkSSAjwMNzXn5FlgNokTY
+         cJAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681922; x=1797286722;
+        d=1e100.net; s=20260707; t=1796681927; x=1797286727;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TUg0DtVTR/7lfW1W9C6MSXsIWaSw4FTdYA1VZVQmeQQ=;
-        b=Q0nwBUUI1Yetd1e/LWRFvtM+/0Z5UfLhc0hnEDVT13XZJf3ikP7/JBf4Udb3RMZSwp
-         p9gZwuULpSUhwZeM38ISzblv1vzZGsisUGDZZRriuaH43AS3YWTJAIyfT+SRV6FJcpUU
-         377ImL+URs1bDrys+FN2LqEKIzWDwxuv9pHyy+INWKQ1GutDHWs0ktus3BChscTfs48a
-         vFBI34gq74qwjKIBXG/d6A8ByGaq/IEOtw5ZCWHaXbmTSRIfhIETPVosFq5VzUea706h
-         XrjE+SsyNnjZtsdwEY0LkYoB2Ee68Dc8upRkDBRwMNrnzxt+bm/Y5ZAEeS05FEMJm0jv
-         z0MA==
-X-Gm-Message-State: AB4q+uG5xayc4gwZL+EMae6sfu0p+KW8Hfchjc0dsgHXXiXegDYIgUi5
-	jbUv2X7DXsISPdkHoOEwoX1IuDGVmr+zKghljLSsl5MQYRQ/HZcwv8kUTSbr7iRBFxzax8bjXNi
-	QDFkQ1A==
-X-Received: from pjyf14.prod.google.com ([2002:a17:90a:ec8e:b0:3b5:438e:68ed])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3c87:b0:3b1:3598:f881
- with SMTP id 98e67ed59e1d1-3b5e06a271bmr11862380a91.53.1796681921789; Mon, 07
- Dec 2026 14:18:41 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:11:37 -0800
-In-Reply-To: <20261117011513.39419-1-seanjc@google.com>
+        bh=5v+DMrxjut9A+CxDf0FWvIIRj2jhXt4t2haW7xAqk9g=;
+        b=y8KiRleLNX+v1gsQNbgqh8l7ii7UUfFy1Iv9z3eSTS9TqdDaoh8tNKJSHHzzRzg7M5
+         iFS/MKXJLTMHW7DOhD8dGJSgE19iQbbg+50+8ciLLKkitgUYmj1EMkP8PiHKgcCVkoEH
+         HZfxyKCSrti0b0SxrCyIHY1skvN9Cs6pc34SEmOxCnE8FDyxYL/XCHZehraWaBlAhQ41
+         EBAIU46d5gelYKkxZCvIE75X73bKtgbcA4yF9hFPdim5gcWFmmaV+Xv2Kvmq5Fta7rAN
+         ZigUSnnC9CsBHTxGy0EZq94aFqPZUzFlFpUKd45VFfFdr4td1cOyC6huRoD1BolVdWlj
+         ZJ/A==
+X-Gm-Message-State: AB4q+uHwhu6wDDUWxPdXVuGEByOpq4nf3tYHZS/vGFOriCofNUdXjvq/
+	ye+FTT1Evagz5+7eONpD/Vx5QTYRymEijK5XsZJa+DWJtQI2o0YzYn2jZkp80A0G/Grjod6RM+G
+	umgSmSw==
+X-Received: from pgba18-n1.prod.google.com ([2002:a05:6a02:6452:10b0:ce1:59a0:99af])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3bcb:b0:3b3:ab74:74f7
+ with SMTP id 98e67ed59e1d1-3b5e0680035mr10941433a91.39.1796681926789; Mon, 07
+ Dec 2026 14:18:46 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:39 -0800
+In-Reply-To: <20261120-gmem-selftests-fix-v3-0-d94ffe17ead6@amd.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,35 +77,44 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261117011513.39419-1-seanjc@google.com>
+References: <20261120-gmem-selftests-fix-v3-0-d94ffe17ead6@amd.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <179668120168.58728.15941311817711565882.b4-ty@b4>
-Subject: Re: [PATCH v4 0/2] KVM: Skip mmu_notifier invalidations for gmem-only slots
+Message-ID: <179668140213.60118.17453340561292247208.b4-ty@b4>
+Subject: Re: [PATCH RESEND v3 0/4] KVM: guest_memfd: fix NUMA selftests
 From: Sean Christopherson <seanjc@google.com>
-To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Sashiko Bot <sashiko-bot@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Naveen N Rao <naveen@kernel.org>, Alexandru Elisei <alexandru.elisei@arm.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	David Hildenbrand <david@kernel.org>, Shuah Khan <shuah@kernel.org>, Jim Mattson <jmattson@google.com>, 
+	Peter Shier <pshier@google.com>, Ricardo Koller <ricarkol@google.com>, 
+	Ackerley Tng <ackerleytng@google.com>, Fuad Tabba <fuad.tabba@linux.dev>, 
+	Steven Price <steven.price@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Shivank Garg <shivankg@amd.com>
+Cc: kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="utf-8"
 
-On Mon, 16 Nov 2026 17:15:11 -0800, Sean Christopherson wrote:
-> Fix a lurking bug where KVM incorrectly prefetches SPTEs for gmem-only memslots
-> using fast GUP, i.e. VMAs, and then skip mmu_notifier invalidations for
-> gmem-only memslots (because as the name suggests, KVM MMUs are supposed to
-> only get PFNs for gmem-only memslots straight from guest_memfd).
+On Fri, 20 Nov 2026 11:28:38 +0000, Shivank Garg wrote:
+> NUMA selftests in guest_memfd_test assumes that node 0 and 1 exist and
+> have memory. However, nodes can be sparse or memoryless which would
+> break this selftest.  Select the nodes from MPOL_F_MEMS_ALLOWED instead.
 > 
-> v4:
->  - Tack on a patch to disallow prefetching gmem-only memslots using a VMA.
->    [Sashiko, Lorenzo]
+> Based on kvm-x86/next.
+> 
+> Tested on bare metal and in QEMU. Without this series, the test fails
+> with EINVAL when node 0 or node 1 is not an allowed memory node. With it,
+> the test passes for any set of allowed NUMA nodes.
 > 
 > [...]
 
-Applied to kvm-x86 generic, thanks!
+Applied to kvm-x86 selftests, thanks!
 
-[1/2] KVM: Disallow prefetching PFNs (for SPTEs) via VMAs for gmem-only memslots
-      https://github.com/kvm-x86/linux/commit/0ef259b7e9eb
-[2/2] KVM: Skip gfn-based MMU notifier invalidations for guest_memfd-only memslots
-      https://github.com/kvm-x86/linux/commit/4ba92b68ed11
+[1/4] KVM: selftests: Prepare guest_memfd_test for arbitrary NUMA nodes
+      https://github.com/kvm-x86/linux/commit/c62152a5fd8c
+[2/4] KVM: selftests: Use an allowed memory node in test_mbind()
+      https://github.com/kvm-x86/linux/commit/1abe8c261b2a
+[3/4] KVM: selftests: Use allowed memory nodes in test_numa_allocation()
+      https://github.com/kvm-x86/linux/commit/68dde8b33934
+[4/4] KVM: selftests: Drop unused sysfs NUMA helpers
+      https://github.com/kvm-x86/linux/commit/0812ed85f541
 
 --
 https://github.com/kvm-x86/linux/tree/next
