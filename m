@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.94
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666485;
-	b=Bs8Y/9+bEqRe+sEhSxPivZ2XQNIuFmDO8a0UnwRyKjVfI+J5uPE8WD7sVocXaQ+lltUz
-	 ixxZF7cNCv8ZW36mlt38iowbMPT8vbvAELi31NTrIS4l7jq9wuBazXVfEigQKZxIDst/M
-	 IO13SsAz9cpnudcv78Qkm4+W/jUKK+d2WFxE9fIqiUwfB02YHH8VOq5cPKb6VeTcigq7u
-	 4E1SnEoT8pFnRI5oNInWsucFKBqZJGhwkQXI6RoNkPq9lSS9Rmhwqk47/3unMiz+/6FkG
-	 Q4NlxwBP42356ZWZ0HrRRX/UcGW+J2QLQ43yfZ2qWTh1YybTHLqi+cPjtrWjn1Ub6AQ==
+	t=1796666487;
+	b=RTQEjDHYCcRaf9zZRSELdgksJ6oYLs4eKAjMrzSQ91/sG0TgkHvkMSRGKJ3Y6UCceGTv
+	 lUAZZBzuqtdQUD1ZyW+gdM4hdWY+X4uqQsJijhLjf/4M/9Md0bd6TL/KWeJMoLwQHdPfU
+	 v5f2YPhDJSI+TM9uY3YCjF1co4Cjq+U6yJqPofZ4iUEWtoAyw9s55uFOZ7pTx7LUDF8Og
+	 gsfs9BxI2Ts+yuu1/V+W3GtKhwbIY2F3nQbQtLD9mFVhHO4gB391Z0ou+yz+zyW/sdNgZ
+	 FgeWQMtMlEjTqe3L30EK6hDebXsbggduiat04kpBBF8SRmdV6tKW3xv8wVkuWwVECwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666487;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=L54ZWFq2e0uSxp8FQGjI0kT5NAvvk4zVPe/ZjHpA6c0=;
-	b=2qtauJucweP6ElbrClZgS4c2meJ/oUsYw4NtAnoNoOw/4bv1+7M1fgMq+7VmrihYqDTl
-	 UevJ0ZIX9pau4b67aYlgwwsWDXGUv4x1ff8BiyIygtlLeSjrr+yBkA/s0/uXEUWh8yyQH
-	 ORxPo4AORoFgYpDfwCO/RX2qd5pzrUPc6BTi87xZOI6EbFOUPestKO0vwt8NM8iAotuz9
-	 BrYBrllD/93jTBSxmViroAH59R44XSy5Zpc62E71IZ07iekdKsi4dqwxn7ZwRLpMu9OWI
-	 bdQggU56i2/OD7+VMxZa4v06G92akaZLqKTqixS3cyI7JsWdX0/8yb6VsgIL7xtnqkw==
+	bh=9q+HOCDK+wNPL69OuE3Js/WK/TGTTCQJKHQK5KgzSjU=;
+	b=ewc/fnFocz0UlEObtw1Ri6l6NnY5a8xVQiABkJiFAcia4Lnlxfio2pcnioKz0M1cEy68
+	 ESs5vul4riIyfL9Gh4NdJbQVmH7+RVzZ0y5bRBz0hJt9jli4xAljN49SD+xVcTzwFtwcj
+	 JN2zP7FztHLyf3373hRTstxvZQF9+zXRveBWoUmaRDn2iIMWldJ4ZX/+r2aJGJ3MU6XhQ
+	 9s7YubMNapylyyzHmb16qqxb4tJnWupBpw6Mx8HMt7JNsFL8XLXhbi12kLNC4SCwxLJZ/
+	 +YRr/vN9FQQyEBizmzNeIVjcLAfZPThcpNVznhmrCr9wDgLzDVGUl96YWoQxOvQf3mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jeH59xAA;
-	arc=none smtp.remote-ip=95.215.58.89
-Received: from mta1.migadu.com (out-89.mta1.migadu.com [95.215.58.89])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fid7QPMm;
+	arc=none smtp.remote-ip=95.215.58.94
+Received: from mta1.migadu.com (out-94.mta1.migadu.com [95.215.58.94])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29278606A334
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 18:01:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29278606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E58606A68D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 18:01:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E58606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jeH59xAA
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fid7QPMm
 X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/CRv47YNUX8UHmGiFubdCdmE2botfquvIeCDimCPP7w=;
+DKIM-Signature: a=rsa-sha256; bh=Fhgui1dqYnlbKF/ecwjY0GBKPseX1W3H6Yx/P97D+hQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796666483; v=1; x=1797271283;
- b=jeH59xAAwA7fijlWorKn+dp0+hKqglTcYoj6udYFmghxzPypeH80dBh3fawFh1bSGzw1NDPH
- FfNkZyQ7jCa1RTiYuA3CK2zRgRJT+O4Tyya/0HCWg2srfKI70jTN4Vhs3UfGj8a55Y0w0ebi6db
- SRln+U3WnloWyTk5/TYN3E8Q=
+ t=1796666485; v=1; x=1797271285;
+ b=fid7QPMmsGEUSeoE0gSproc07rNsVCRAgv/XTeoCs4R/nDHwE7VGNOdTX08SL6tmkGZoK+Se
+ eVnYiUOZHx9mdMHs8TomG0wdaHmC77eAPP3sQgPw4houE5iSwCdZDsaaU63bQYTLS08bYbD3bjc
+ mV7vYz0R5LS40ChgKPjfysWo=
 X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d1bb3ee741edbe1a;
-	Mon, 07 Dec 2026 18:01:23 +0000
-X-Mizu-Trace-ID: d1bb3ee741edbe1a
+Received: by smtp.migadu.com with ESMTPS id 1386796c16d93f66;
+	Mon, 07 Dec 2026 18:01:25 +0000
+X-Mizu-Trace-ID: 1386796c16d93f66
 X-Migadu-Flow: FLOW_OUT
 From: Andrew Jones <andrew.jones@linux.dev>
 To: kvm@vger.kernel.org,
@@ -53,9 +53,9 @@ To: kvm@vger.kernel.org,
 Cc: wangxiang@iscas.ac.cn,
 	pbonzini@redhat.com,
 	thuth@redhat.com
-Subject: [kvm-unit-tests PATCH v4 08/11] riscv: efi: Allow ACPI boots
-Date: Mon,  7 Dec 2026 19:00:14 +0100
-Message-ID: <20261207180017.421875-9-andrew.jones@linux.dev>
+Subject: [kvm-unit-tests PATCH v4 09/11] riscv: Initialize ISA extensions for all harts at CPU setup
+Date: Mon,  7 Dec 2026 19:00:15 +0100
+Message-ID: <20261207180017.421875-10-andrew.jones@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207180017.421875-1-andrew.jones@linux.dev>
 References: <20261207180017.421875-1-andrew.jones@linux.dev>
@@ -72,42 +72,71 @@ Content-Transfer-Encoding: 8bit
 
 From: Xiang W <wangxiang@iscas.ac.cn>
 
-riscv/efi/run rejected EFI_USE_ACPI=y because CPU, timer and ISA
-discovery aborted without a DT. Those paths can now walk MADT and
-RHCT, so drop the early exit.
+Move isa_init() from thread_info_init() into cpu_set_fdt() and
+cpu_set_acpi().
 
-The existing runner already adds -machine acpi=off when
-EFI_USE_ACPI!=y. QEMU virt defaults to ACPI enabled, so no extra
-acpi=on flag is required. DT boots are unchanged: they still pass
-acpi=off.
-
-Tested with:
-
-  EFI_USE_ACPI=y EFI_UEFI=/path/to/RISCV_VIRT_CODE.fd \
-    ./riscv/efi/run riscv/riscv-brs.efi
+thread_info_init() only promotes sscratch to the current hart's
+thread_info. cpu_has_extension() reads cpus[].isa from the boot
+hart, including for secondaries that have not started yet, so ISA
+parsing has to happen while enumerating CPUs.
 
 Signed-off-by: Xiang W <wangxiang@iscas.ac.cn>
 Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
 ---
- riscv/efi/run | 5 -----
- 1 file changed, 5 deletions(-)
+ lib/riscv/processor.c |  1 -
+ lib/riscv/setup.c     | 13 +++++++++----
+ 2 files changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/riscv/efi/run b/riscv/efi/run
-index b9b75440c659..a53b3a2ccb81 100755
---- a/riscv/efi/run
-+++ b/riscv/efi/run
-@@ -39,11 +39,6 @@ if [ ! -f "$EFI_UEFI" ]; then
- 	exit 2
- fi
+diff --git a/lib/riscv/processor.c b/lib/riscv/processor.c
+index aa1ac417f1e9..4a520ef414ea 100644
+--- a/lib/riscv/processor.c
++++ b/lib/riscv/processor.c
+@@ -97,7 +97,6 @@ void thread_info_init(void)
+ 	unsigned long hartid = csr_read(CSR_SSCRATCH);
+ 	int cpu = hartid_to_cpu(hartid);
  
--if [ "$EFI_USE_ACPI" = "y" ]; then
--	echo "ACPI not available"
--	exit 2
--fi
--
- # Remove the TEST_CASE from $@
- shift 1
+-	isa_init(&cpus[cpu]);
+ 	csr_write(CSR_SSCRATCH, &cpus[cpu]);
+ }
  
+diff --git a/lib/riscv/setup.c b/lib/riscv/setup.c
+index 1dacdf519172..40e481ee3edb 100644
+--- a/lib/riscv/setup.c
++++ b/lib/riscv/setup.c
+@@ -17,6 +17,7 @@
+ #include <on-cpus.h>
+ #include <vmalloc.h>
+ #include <asm/csr.h>
++#include <asm/isa.h>
+ #include <asm/mmu.h>
+ #include <asm/page.h>
+ #include <asm/processor.h>
+@@ -61,10 +62,13 @@ static int cpu_set_acpi(struct acpi_subtable_header *header)
+ 	cpus[cpu].hartid = intc->hart_id;
+ 	cpus[cpu].uid = intc->uid;
+ 
+-	if (intc->flags & ACPI_MADT_ENABLED) {
+-		if (!sbi_hart_get_status(cpus[cpu].hartid).error)
+-			set_cpu_present(cpu, true);
+-	}
++	if (!(intc->flags & ACPI_MADT_ENABLED))
++		return 0;
++
++	isa_init(&cpus[cpu]);
++
++	if (!sbi_hart_get_status(cpus[cpu].hartid).error)
++		set_cpu_present(cpu, true);
+ 
+ 	return 0;
+ }
+@@ -78,6 +82,7 @@ static void cpu_set_fdt(int fdtnode __unused, u64 regval, void *info __unused)
+ 
+ 	cpus[cpu].cpu = cpu;
+ 	cpus[cpu].hartid = regval;
++	isa_init(&cpus[cpu]);
+ 
+ 	if (!sbi_hart_get_status(cpus[cpu].hartid).error)
+ 		set_cpu_present(cpu, true);
 -- 
 2.56.1
 
