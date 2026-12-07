@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647564;
-	b=TRYuqUbb10Ltb0xfOafgiwaYCwjRDcRZC78y3FNR81mLJOV5sPXuuaPWrbuwPACS4XpE
-	 kK9EvVwyKMfZ7w1qx7leQpkUdmUI74K34CUfjplI5V0e+HA9UkrO3FzwhUEsQgtj7kl8s
-	 DEMhwbh0GxgJ9S5SY9XV+Vd/z3jjxIbkRY5i6cHzCxEJUimdG7j8SLc+nf/tQAzSwQjHN
-	 SsF6gLLvyde6ltk+0GF31+cBkghzjVnpWaxkM5NOE441upxPzFyBfVq2CiX4bjL/iEUAL
-	 wyGnSgdRwVp95y5tx3A3HP6dwb4v0vFHqIKS8gPBG2CRwbHdSBLtXG9g83F9bfo4XIw==
+	t=1796648098;
+	b=bQAmZvOw9PtribQ95mdykWV/2zgP7RO1DnCsjL6+Ur6emlo2l5aPBgMsqOUSLxgniv9X
+	 XXkhMhYHYhrIEVaeF8hDgEDAftFkBX8BENaIv0YDfMySF9uhT2d1fPCWDZ+3wWXgeCAlA
+	 vYjnEBef3V+npSAdekGYWtCdHzsyI+CjxlkYJmmqpXhj81PGTC1UCF3bPvEAI0G59I2da
+	 Ld5pOFVUN8+syM/93GU9vc+GbvTHFOye1G2uD0js2XxPmladAc2PCStmkIMVxgnoO5Nij
+	 o6cHb5e3zYL5ELjAj7NVEQ1XfnFA4YRf3laFCCPnibzOcVmAlf5utACxLJdqbXcRYbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648098;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=H/tsVxBt9PBFppDspDplsWbKY3FkE8EOfnKxt4myEAY=;
-	b=3vNMCaR4Q+O+j4QrreLgS8gBMuWO2nzIMERw6uPGuV+o86ZnN9QApXn2i1SBVguo/GOk
-	 0DY05IGr2XkSLlPf4IVlip4sl275j+nzME00Q7qDmIHkhnOPBo7FbFb293ZfPquaF0bZp
-	 c5zT7xHcRR6mSU8V5pmAubN3hjaVWrG2Ereo9Pg4DhRiCQ/VgOxyLQS6F1MH1nAqKUZS/
-	 E0d5brTz1T48RbYXImhivuqQywp7LWZSWs4X1cIvw1pqy0kcaZhZybGzn4Lpi5fCAtzyl
-	 IqGjkQvpC6cItu3JeG9umvECsz10uYAsTdt8Sni/kncjTmRs0PPb4YCypYanpwBFp8Q==
+	bh=qYOJGyRN/vDfVv7J4i6We/AqKMi3sTuLgrHFlNvhNKo=;
+	b=WIH1xmassmIojxI6FWDgSm1RepfC3rskpYPGi9g/NNGM5ieVF6AUJmrOIK4jyDSrlphE
+	 GBk1zQrEc7F+17ZeGMx6QVwskPk13eF4nTkR/2HrWY2Jd6mcTlElB0F54tdIch9AY+TZ9
+	 uQbOtMQOMZZeKeV+RZ6EFaxQ1xmCRLxdBcL7QOmJ5G9T93ketZS5++rI/mm/Fa9MaWicS
+	 Wwpe4nZTJQ1HwUsfvF2VD6r62NrNWnht91KZo4e3C2QIoCb1cXqf2LJOjgtNK5cFj6XV3
+	 9CqvJMN0lfzxEjqW9FJ0w3q7LUghumjmzOmnFBBxejw4SBYvDobMti3eTPOXmnB2BYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZgoC2b4c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTmM2rtz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D29B606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 12:46:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F18606A32F;
+	Mon,  7 Dec 2026 12:54:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZgoC2b4c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55CDA1F00A07;
-	Mon,  7 Dec 2026 12:46:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTmM2rtz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C4FC1F0093B;
+	Mon,  7 Dec 2026 12:54:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796647564;
-	bh=H/tsVxBt9PBFppDspDplsWbKY3FkE8EOfnKxt4myEAY=;
+	s=k20260515; t=1796648098;
+	bh=qYOJGyRN/vDfVv7J4i6We/AqKMi3sTuLgrHFlNvhNKo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZgoC2b4c9ELRYRnJhywJfnbKTfCvyLBmgwFa2FfcmbtFIXuBwJ93fL5Z6DC0yN0S6
-	 mD5L+jGUu1RqJWQfivl8eOSHQ6SZk1PheKIh3mDcAObYEtsza0i1vZTHJ1MidjuiI5
-	 fqSTNcXAFXOrsk+S53xfFuPc31zzA9EodLJUxLuF6LlPKKq+3VdEE8apUvH5INNvSc
-	 H6jrLpnSh/lT9yJ+g+mIOn7rI0Xgl0Cb2OvKDXguJpBCPhdcCTLnGeNyRmsGIu8Tan
-	 yxEic6og9yg7ZHmKQ16VzN71JdKrvv8xyAtDCHuuPsOXgHp1SzA9vnrtwvbnJOiXvb
-	 AqZClZebDyhsA==
-Message-ID: <sashiko-outbox-254046@kernel.org>
+	b=QTmM2rtzT64Zsq6JDSnoHnuCdOHA/pYtd2QEIMIjAdij/WGNsoofHmyX57zatQO+V
+	 puIUEAERAjgUlrgu3evSN1peDbWnj5FE8AMBp2Pdm/bZGBb7zuYbPAXGC797o4I9fH
+	 sn3dx2LkOM0AZhMPIZS7dsIvo0BLtWwzKi0z9Enc+DwdWPwce/HQ2Fy/xrhA2eLZE/
+	 3YtGMgx4IZ1wpOe5o3Y/mIik2zRfiBvQYAymg83WFa08SehNk10Hiec85ME9POpP7q
+	 3GKZNWeMko2WppNoGZc5fVEpG7JAuQbLabvL1+PBo0xtGduYAEljmNjiIA+Ff5Fs0H
+	 WnQs3y834Rm5Q==
+Message-ID: <sashiko-outbox-254064@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] RISC-V: KVM: Flush TLBs before dropping mmu_lock
- when yielding
+Subject: Re: [PATCH v23 04/14] PCI/TPH: Refactor pcie_enable_tph and add
+ requester variant
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Anup Patel" <anup.patel@oss.qualcomm.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261207121017.2781650-1-anup.patel@oss.qualcomm.com>
-References: <20261207121017.2781650-1-anup.patel@oss.qualcomm.com>
+To: "Chengwen Feng" <fengchengwen@huawei.com>
+Cc: kvm@vger.kernel.org, linux-pci@vger.kernel.org
+In-Reply-To: <20261207114818.44003-5-fengchengwen@huawei.com>
+References: <20261207114818.44003-1-fengchengwen@huawei.com>
+ <20261207114818.44003-5-fengchengwen@huawei.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:46:03 +0000
+Date: Mon, 07 Dec 2026 12:54:57 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,81 +63,40 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] KVM: riscv: over-wide TLB flush from unclamped addr in
-  unmap_range()
+- [Low] PCI/TPH: undocumented mode type change on pcie_enable_tph() and
+  stale tph.rst
 --
 
-commit 7c5dd5f6c6f5cbe57dd4ecb0170d284191ead952
-Author: Kyle Zeng <kylebot@openai.com>
+commit 48e74ba3508f02ee53fe1bcb4c18017260fdae38
+Author: Chengwen Feng <fengchengwen@huawei.com>
 
-RISC-V: KVM: Flush TLBs before dropping mmu_lock when yielding
+PCI/TPH: Refactor pcie_enable_tph and add requester variant
 
-This commit adds flush_tlbs_range and yield callbacks to struct kvm_gstage
-so kvm_riscv_gstage_unmap_range() flushes pending TLB invalidations for the
-unmapped portion before dropping mmu_lock and yielding.
+This commit refactors pcie_enable_tph() into pcie_enable_tph_ext() with an
+explicit requester type argument and keeps pcie_enable_tph() as a wrapper
+using pdev->tph_max_type.
 
-> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
-> index 241f4c19ca181..c9641cf5d62eb 100644
-> --- a/arch/riscv/kvm/gstage.c
-> +++ b/arch/riscv/kvm/gstage.c
-> @@ -453,7 +453,7 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *=
-gstage,
->  	u32 ptep_level;
->  	bool found_leaf;
->  	unsigned long page_size;
-> -	gpa_t addr =3D start, end =3D start + size;
-> +	gpa_t fstart =3D start, addr =3D start, end =3D start + size;
->  	bool flush =3D false;
-> =20
->  	while (addr < end) {
-> @@ -480,8 +480,23 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage =
-*gstage,
->  		 * If the range is too large, release the kvm->mmu_lock
->  		 * to prevent starvation and lockup detector warnings.
->  		 */
-> -		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < e=
-nd)
-> -			cond_resched_rwlock_write(&gstage->kvm->mmu_lock);
-> +		if (gstage->flush_tlbs_range && gstage->yield && may_block &&
-> +		    addr < end && (need_resched() || rwlock_needbreak(&gstage->kvm->mm=
-u_lock))) {
-> +			if (flush) {
-> +				gstage->flush_tlbs_range(gstage->kvm, fstart >> PAGE_SHIFT,
-> +							 (addr - fstart) >> PAGE_SHIFT);
-> +				fstart =3D addr;
-> +				flush =3D false;
-> +			}
-> +			gstage->yield(gstage->kvm);
-> +		}
-> +	}
-> +
-> +	if (flush && gstage->flush_tlbs_range) {
-> +		gstage->flush_tlbs_range(gstage->kvm, fstart >> PAGE_SHIFT,
-> +					 (addr - fstart) >> PAGE_SHIFT);
-> +		fstart =3D addr;
-> +		flush =3D false;
->  	}
-> =20
->  	return flush;
+> diff --git a/include/linux/pci-tph.h b/include/linux/pci-tph.h
+> index 980124dcb0758..f021419251cce 100644
+> --- a/include/linux/pci-tph.h
+> +++ b/include/linux/pci-tph.h
+> @@ -29,7 +29,8 @@ int pcie_tph_get_cpu_st(struct pci_dev *dev,
+>  			enum tph_mem_type mem_type,
+>  			unsigned int cpu, u16 *tag);
+>  void pcie_disable_tph(struct pci_dev *pdev);
+> -int pcie_enable_tph(struct pci_dev *pdev, int mode);
+> +int pcie_enable_tph_ext(struct pci_dev *pdev, u8 mode, u8 req_type);
+> +int pcie_enable_tph(struct pci_dev *pdev, u8 mode);
 
-[Severity: Medium]
-Can the trailing flush_tlbs_range() call over-flush beyond end?
+[Severity: Low]
+Should this commit also update Documentation/PCI/tph.rst and note the
+parameter type change in the commit message?
 
-When kvm_riscv_gstage_get_leaf() finds a hole, addr advances with
-ALIGN(addr + 1, page_size), which can overshoot end to the next PMD or
-larger boundary.  For a small unmap that clears a leaf and then hits an
-empty PMD, (addr - fstart) >> PAGE_SHIFT exceeds PTRS_PER_PTE.
-
-In kvm_riscv_local_hfence_gvma_vmid_gpa(), that turns the targeted range
-flush into a full-VMID shootdown via kvm_riscv_local_hfence_gvma_vmid_all()
-(and under SBI NACL passes the inflated page count directly to the outer
-hypervisor).  Using min(addr, end) in the flush size avoids this.
-
-In the yield branch, fstart is also only updated when flush is true.
-Yielding after skipping an unmapped prefix leaves fstart at start, so a
-later flush spans the skipped hole; advancing fstart =3D addr
-unconditionally on yield avoids that.
+This changes pcie_enable_tph()'s mode parameter from int to u8 without
+mentioning it in the changelog.  Documentation/PCI/tph.rst still lists the
+old int mode prototype under Manage TPH and does not document the newly
+exported pcie_enable_tph_ext().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207121017.2781=
-650-1-anup.patel@oss.qualcomm.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207114818.4400=
+3-1-fengchengwen@huawei.com?part=3D4
