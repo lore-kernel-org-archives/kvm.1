@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796645669;
-	b=i0+gkQ6c/Y10xP3DDExDuStHXozjh4+GsDfMafVYLYFYPPnwY50mrJHYUAbyVby8iTQm
-	 8BXnTwV9Eubl9e2jhRtZNROQkAGTI6Kq2lQLVLJzfFXPsIH57G4pf7kvZaVQ/6fOMcX/J
-	 YrrOkdAvLDNQkxKPv1NXVh15CjlfgjEX1Yd+QNUPCHiaAvaVxLfUtKMgjTEZn5+ZFr8Tv
-	 3DhTCWPkHL9RSUAgfw/VQSWz432ep26b2DA9bAGqAaextB4ffFGKyIFN+OoOd4od/8NbY
-	 UaEPCF3bAbYGPFMgCKhVaDtt+TelpvrBu8OPfGK4FmXF4Du3hlJc/zbM9KKT5JWS7xQ==
+	t=1796645980;
+	b=DjBJul+7XzEWvo93Sg8uvqjQ20u04qhctiijMPUl4satmehjZrr+TvZyP4WOX5XxHL/1
+	 fgMz4+uNEsBLnGucC1jDJf3Ngb1Areg1c+9fRv6JOvLMRhBLjr9kNhOPmyO65U/S/nOja
+	 w4xKUJ1F4c8xB53r8RC7d/FDJoYjaVgMPodPba6cY/3x5RAGHhlg4qNszH2wsG+3SF56N
+	 jlXcqlxxrkGEFcIMkyt4nkAva3gn1Wyl9KRA4d0pCI6EF1EOLRytc7U/RutWm5VeUfoOw
+	 RiZROMCtnusSCFjHoeIm223ElYBpYAotgm9Iwwpt7C0/1nRdxjW+CYSWw6/X8AldUNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796645669;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 In-Reply-To:Date:Message-ID:References;
-	bh=qZ+X2jmIowWNMtZSgE9S0q+Z8tzcctOINv/OsoZM51o=;
-	b=Jxra9LCOUc/zNetavcbTEHK/YBJsYWFFEVHVkbQDs8ym10PaabVDvEcfaqVKN8Zq6YS/
-	 8U2u+zoxCuZ2jKSnBR1rB1z5UtsC7gRlPRFNnIucRW4oZJUZlrLP3ECbKrL60GDsn19mh
-	 CJ3ZuS4Z2iCp2nTugBb/FxSltxHi0LaEfZHJ9+xJafk+b/kB7+KVgDPUYG09ICyl8cWGr
-	 +CwjOjjZTl9OFNqUWJNnbadBQcZONcTu5Ql/UOfHPOrMxWHcG4L1wKNioJyInhNUf5SyA
-	 7fXlqebf9oNLOys+X2axG44R/tzj+jWfm7+4n9tNF+7Lq1pCzZBM6vXtrQwQnRFlV1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796645980;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=02L0iZSwW9anw0blonma/wPexWKDd/7NSQ6E9FR3zpA=;
+	b=zIYjFVRKRnl1RRRRnxfMcvzTfS94VnY02sBNMs/Io5ujG7OJXT/tZCHDgoQikDQFd+zS
+	 y/ppTqrJNAX+fi6KfaL73jU5+R/XzsglF3szL+1x+T3Yg3AnlPybQQV2H0DRodeqPGYU6
+	 XDmHokBKUv/jXSuLmiU1pf4E7vjgQucoWHN9lhgTvauu8azRmFvWMvM+H5FjQUuaV4WLV
+	 qui+a3jWh7K8Fs7j9DJ95+QOBFDE3YMu55KpD/S5nPWBw8qKXTS51u2oG3Z5IOX5VOYNN
+	 B4WE29jBzodbr48rU8wYPJvRft1kwM2Cm0JKm/myS6ZZkc0thFFoSpq3IA/6MG9a3mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z+LkCvNH;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUzYybln;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44609606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 12:14:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44609606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18738606A31D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 12:19:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z+LkCvNH
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-15ea896ddc8so4218853c88.0
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 04:14:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796645668; x=1797250468; darn=vger.kernel.org;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=qZ+X2jmIowWNMtZSgE9S0q+Z8tzcctOINv/OsoZM51o=;
-        b=z+LkCvNHrKJN0sDyXb8GRdRWyHQ45yhCYW1SDm4sMRD5DJxHQm8WPpcCDytO8+alh5
-         aETkBntyuSWmKVMdSkUB+F0Vf5TQe2fy1SAtqaAySRhkwKX3Yn02DiUKIAf7Xq4CFNZx
-         oQq7qRYEpRzZlpOmfmEPz9fBY71kdITG7XdPxkY6xfuBgJMJstw88kapDDexPwkD53uT
-         00m3V7LvyCihYCCSmQrmeCmLssXbNm0O+3rg/q31STUsRqBA/jOATzCHP9aQLONfzIL3
-         Q8oVykkUDR1UG7nslDiiz3TRMOBl2kNZpKtyJXwRsmQsPNqlak2U2CITNBuFkilDVKBn
-         RDow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796645668; x=1797250468;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qZ+X2jmIowWNMtZSgE9S0q+Z8tzcctOINv/OsoZM51o=;
-        b=1D1zH5kTSIyvLh3jkGNk/XLS3eYpTC2PGq+JxmxAgVakBNRrcAGTsD1AAlnQjlYjHN
-         Fl6RDwiifNrmvtdHmY4ZAUtB3Xvo7EbVoQlJ9plKRHkQyjVIV4L0qnmDCVRetV88Enc/
-         y0h3L6ilcUMA7WBOS5fSj/IjceCmpPmJPDg54xJL7ycQH6aw57gLOaOw+I9IbE4I5G6a
-         5XB/4q5OCAIhZrb7lCazx1jJczRo3iWtM1W5pgFPyx7mbUv7OGCTlyRInWjY0WfstqsL
-         GUjUClSwHCB85/xVuYCzdf0XYNADT4JUrj1Lq97AeLCk7SlJgqgg6G/1zFcVkYHVrhh7
-         30Mg==
-X-Gm-Message-State: AB4q+uGg5VgYOY+pt++NILZilmyNvgjzl5PpPBCS/FloR9Rm1Ydr3iMW
-	uJ0mf35dP1TragX+e5e6/+ud8yBESFiykDSyS7X4wW2y6njRl/GB07uE
-X-Gm-Gg: AZFdTZfmAw7F3cdocVkH3Rs+c/DhTDpORTwz5DRDP68+v4Eu38CsTKVj3NLzUSptxXu
-	157JLT6GntvhfP5NPKqdZ3clHPtoN4XIXieONVWKHtHITDaKaHhCIO++mtWDsA/mmuNLZS+tV6D
-	uhXZ3Y6oQFL2llxTXme3lwb1OURmy2zZWFWUXiOtuu/FcA1LueOlSX2fgsSwO9/bMwBYgtmHrFA
-	JnxgMmJySnYwm9/52HEND0Zq6Nj7f6IZYL72Wd4qTYg9vRl9j45u6FX7x/TMs8VUfZzf0TFjjc7
-	9bXNjejAxW66R484d+F9zcKLjSZY+59dUTxmImZw9KSDVKISEnVEDRyd62YcLyVaM6ZAutrUVCP
-	QwB7XeZIDQhwGx6wm1NA7e+iqTps4wrdHuP20u7Q27R1dW24i78miKuaSdqGUo/PaNRTm6whKaH
-	jOmrtCe4wl5CMMpP/XW8Y23nD/mSnV/5VVP+yVRExrNfOPXDZGzka4auO/BYg83qlUMNFNz30EV
-	41Gw8s9E+GXAASDIEByjcjqEF5IW7t8+gtxY7g43wxjYJkVi0+1rXBPDMMmbdZGqzZQKxU9x7q2
-	kL+PBQM1ur++cxq6I8XwkGKs/Ws=
-X-Received: by 2002:a05:693c:2183:b0:386:5adb:ac25 with SMTP id 5a478bee46e88-38752186620mr11304594eec.22.1796645668118;
-        Mon, 07 Dec 2026 04:14:28 -0800 (PST)
-Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm48051913eec.0.2026.12.07.04.14.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:14:27 -0800 (PST)
-From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: Haoxiang Li <haoxiang_li2024@163.com>, maddy@linux.ibm.com, npiggin@gmail.com, mpe@ellerman.id.au, chleroy@kernel.org, sshegde@linux.ibm.com, hollisb@us.ibm.com, avi@redhat.com, yu.liu@freescale.com
-Cc: kvm@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Haoxiang Li <haoxiang_li2024@163.com>
-Subject: Re: [PATCH] KVM: PPC: Fix a memory leak in kvmppc_e500_init()
-In-Reply-To: <20261202091701.9062-1-haoxiang_li2024@163.com>
-Date: Mon, 07 Dec 2026 17:43:38 +0530
-Message-ID: <zeuhuw3x.ritesh.list@gmail.com>
-References: <20261202091701.9062-1-haoxiang_li2024@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUzYybln
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD2701F00936;
+	Mon,  7 Dec 2026 12:19:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796645979;
+	bh=02L0iZSwW9anw0blonma/wPexWKDd/7NSQ6E9FR3zpA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hUzYyblnvQLkOc9O67d4meipK9eTxlheLu7iRFv6tfGeh5EEXEHu8SYVKbAhGPtm/
+	 NxyDew2kvPx+G5kk7/mWOoxyXfZDuvs2BZaQ+2CCSSnJoHnPj7017JRhWkhxPB2Xh/
+	 D3z9Uzohy1mw/D5VaSMrYJWgaQp8hsWm6n9ScaH+09GOkVruhPtXuMzXwJ0/b3CUlj
+	 jyA+h3kBTDrqWkP+bjeSBJfPu3ta1chmBXPeSHMFwJsqhBszFfxGl6xNJ153BmYQXX
+	 M+gqDiIU+8pIAapJSH02+nUTp1iTCOEvgQTDjpyXarOAOD11XVlNybbrmFkLSsXmnL
+	 Zk09q8AiLhKFw==
+Message-ID: <sashiko-outbox-253999@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 01/33] iommu: introduce iova_to_phys_length in
+ iommu_domain_ops
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
+Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
+In-Reply-To: <20261207115651.989223-2-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-2-guanghuifeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 12:19:38 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -92,20 +62,164 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Haoxiang Li <haoxiang_li2024@163.com> writes:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] iommu: iommu_iova_to_phys_length() re-walks ranges at every
+  discontiguity
+- [Medium] iommu: iommu_iova_range_len() gated by CONFIG_IOMMU_API
+  breaks build
+- [Low] iommu: undocumented sleep/atomic context rules for
+  iova_to_phys_length API
+--
 
-> kvmppc_booke_init() allocates pages for the Book E exception
-> handlers. If the kvm_init() call fails, kvmppc_e500_init()
-> returns without freeing those pages. Free the pages on this
-> error path.
->
-> Fixes: bc8080cbcc88 ("KVM: ppc: E500 core-specific code")
-> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
-> ---
->  arch/powerpc/kvm/e500.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+commit ed5b2748d58bc3e6c60deba878a5a790fcb5f2ca
+Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
-Nice catch! Looks good to me. Feel free to add:
+iommu: introduce iova_to_phys_length in iommu_domain_ops
 
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+This commit adds the iova_to_phys_length callback to struct
+iommu_domain_ops, introduces iommu_iova_to_phys_length() and
+iommu_iova_range_len(), and updates iommu_iova_to_phys() to use the new
+callback when available.
 
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index b486b8bbd1fcd..1d3570a773284 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
+
+[ ... ]
+
+> +	while (len < range_len) {
+> +		phys_addr_t next_phys;
+> +		size_t next_len =3D 0;
+> +		dma_addr_t next_iova =3D iova + len;
+> +
+> +		if (domain->ops->iova_to_phys_length) {
+> +			next_phys =3D domain->ops->iova_to_phys_length(domain,
+> +								     next_iova,
+> +								     last_iova,
+> +								     &next_len);
+> +			if (next_phys =3D=3D PHYS_ADDR_MAX)
+> +				break;
+> +		} else {
+> +			next_phys =3D domain->ops->iova_to_phys(domain,
+> +							     next_iova);
+> +			if (!next_phys)
+> +				break;
+> +			next_len =3D PAGE_SIZE;
+> +		}
+> +
+> +		if (phys > PHYS_ADDR_MAX - len || next_phys !=3D phys + len)
+> +			break;
+
+[Severity: Medium]
+Does this loop cause internally-accumulating drivers to walk every
+contiguous segment twice?
+
+Because iommu_iova_to_phys_length() cannot tell whether the driver
+callback already stopped at a physical discontiguity or only hit an entry
+or table boundary, it calls domain->ops->iova_to_phys_length() again with
+the full remaining last_iova and a non-NULL &next_len.  A backend that
+accumulates internally, such as generic_pt, then walks the entire next
+contiguous segment only for the next_phys !=3D phys + len check to discard
+both next_phys and next_len.
+
+When a caller like vfio_unmap_unpin() or batch_from_domain() advances to
+next_iova on its next iteration, that same segment is walked a second
+time, doubling page-table walk work on fragmented mappings.  Could the
+callback indicate whether it hit a discontiguity versus an entry or table
+boundary, or could the core distinguish accumulating callbacks from
+single-entry ones?
+
+> +		if (WARN_ON_ONCE(!next_len))
+> +			break;
+> +
+> +		len +=3D min(next_len, range_len - len);
+> +
+> +		cond_resched();
+> +	}
+> +
+> +	*mapped_length =3D min(len, range_len);
+> +	return phys;
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_iova_to_phys_length);
+> +
+> +phys_addr_t iommu_iova_to_phys(struct iommu_domain *domain, dma_addr_t i=
+ova)
+> +{
+> +	phys_addr_t phys;
+> +
+> +	if (domain->type =3D=3D IOMMU_DOMAIN_IDENTITY)
+> +		return iova;
+> +	if (domain->ops->iova_to_phys_length) {
+> +		phys =3D domain->ops->iova_to_phys_length(domain, iova, iova, NULL);
+> +		return (phys =3D=3D PHYS_ADDR_MAX) ? 0 : phys;
+> +	}
+
+[Severity: Low]
+Should iommu_iova_to_phys_length() document its sleepable context
+requirement and call might_sleep_if(mapped_length) on entry?
+
+Because cond_resched() only runs when the loop merges multiple entries,
+an atomic caller on an identity domain or single-entry range will miss
+CONFIG_DEBUG_ATOMIC_SLEEP checks until multi-entry accumulation runs.
+
+On the driver side, iommu_iova_to_phys() invokes
+ops->iova_to_phys_length() from atomic DMA sync paths such as
+iommu_dma_sync_single_for_cpu(), so the @iova_to_phys_length kernel-doc
+in include/linux/iommu.h should also note that driver callbacks must not
+sleep when mapped_length is NULL.
+
+> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
+> index ef5043752a365..1cc4b6a905fb1 100644
+> --- a/include/linux/iommu.h
+> +++ b/include/linux/iommu.h
+
+[ ... ]
+
+> @@ -959,6 +980,26 @@ extern ssize_t iommu_map_sg(struct iommu_domain *dom=
+ain, unsigned long iova,
+>  			    struct scatterlist *sg, unsigned int nents,
+>  			    int prot, gfp_t gfp);
+>  extern phys_addr_t iommu_iova_to_phys(struct iommu_domain *domain, dma_a=
+ddr_t iova);
+> +extern phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
+> +					     dma_addr_t iova,
+> +					     dma_addr_t last_iova,
+> +					     size_t *mapped_length);
+> +
+> +/**
+> + * iommu_iova_range_len() - Compute the length of an inclusive IOVA range
+> + * @iova: First IOVA of the range
+> + * @last_iova: Last IOVA (inclusive), must be >=3D @iova
+> + *
+> + * Returns the number of bytes in [iova, last_iova], saturating at SIZE_=
+MAX
+> + * to avoid wraparound when the range spans the entire address space.
+> + */
+> +static inline size_t iommu_iova_range_len(dma_addr_t iova, dma_addr_t la=
+st_iova)
+> +{
+> +	dma_addr_t distance =3D last_iova - iova;
+> +
+> +	return distance >=3D (dma_addr_t)SIZE_MAX ? SIZE_MAX : (size_t)(distanc=
+e + 1);
+> +}
+
+[Severity: Medium]
+Does defining iommu_iova_range_len() inside #ifdef CONFIG_IOMMU_API break
+builds with CONFIG_IOMMU_IO_PGTABLE_LPAE=3Dy and CONFIG_IOMMU_API=3Dn?
+
+CONFIG_IOMMU_IO_PGTABLE_LPAE (selected by DRM_PANFROST, DRM_PANTHOR, and
+DRM_TYR) compiles drivers/iommu/io-pgtable-arm.c without selecting
+CONFIG_IOMMU_API.  Once commit "iommu/io-pgtable-arm: add
+iova_to_phys_length in io_pgtable_ops" calls iommu_iova_range_len() from
+arm_lpae_iova_to_phys_length(), those configurations fail to build with
+an implicit function declaration.
+
+Since iommu_iova_range_len() is a self-contained arithmetic helper,
+moving it outside #ifdef CONFIG_IOMMU_API avoids the build failure.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
+23-1-guanghuifeng@linux.alibaba.com?part=3D1
