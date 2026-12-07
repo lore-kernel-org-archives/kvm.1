@@ -1,66 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644110;
-	b=3v4IiPdYn+uxD0D6XTlr9nw30w97Mnex7eTR8b7eKmAkzH/r+7CMpZLoyW7/LAr2DSfi
-	 SNcpAQNpnsYUnjfyS2Lk5CmUKTFFC10nnUboFIq75thcjjL8IROmFs6ym4ifetwX5eZYe
-	 zA9yfkyAbtdZ8FTE0J8d/gL7sc/al7v1aM3J1PRk0XlNoi+JA0PGEPA3/ItkBJOSNTS6D
-	 HVLKInsHR8yvigjpylWlyk+M+Y/QaIG0k44JYhZuGPZeDvHxB77YDwOQNigQ+xsisdmH1
-	 CwVqTUFQKSxaXXjwkwNqllRvw9sYvpSsuD4r4BeYL3j5HDt3xTlI3AYGcqUOfllKFgw==
+	t=1796644111;
+	b=NxWqY8Mu8L8xIUtxZtgrjTVAnJntEKqDwCFOokFL4wUkb//l6rZeJL+2WNakGsnfJy5A
+	 J0G/Hp0L+yepMKm4q8mZ9YmHLezg80QA0oKT25THGGNpQZDz0NRxkKRWNGBT9Q1vV/t5g
+	 8ajNyJZA/nVx0osm9BkKBFKJaeAsSKVQx9JfrIE9e6fejgFqgnALw5KPagwD7s6u+qIBQ
+	 5aC6lRrdXFvW3TSYKOkulDIcf42QBsz3B8WHxAGurHxxDsEvrySONoWVLTK763zDd13gV
+	 UKEVJgqk2otEou9k8RYguoHoyEKFr1dpSThfBZhHl2j6Ip2j8ZFYiGoKI974qLxMTWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644111;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=v1Acf2xPgeubjLhVu0rYZR/f6QzbmKyVdgOR/Gjn/GU=;
-	b=l5NUwJ4Ix9G+wvUUbjZ8yovJDAcDMh7afgX94nUCMhD9JK7q4RLZRJVpjSQbX1K6zDGg
-	 tVIKWZLe4TXbQdWOnC9ihiLRryrk+B1r22i23avX0kqiU7ny06Pi0EjPFGzQ6SAh708W8
-	 MLu5YQ1OymLCb/80I+qEBL9dRHkDNRZI+1QF/KzLBCESOTvn1hARIZS6D3ZmqFkABqY/w
-	 NsFaBePKuJ2YbhP8nHK1sn36zMi4FME43rI2UcwLvMTYCmLpkMSfJXPM/EM4bE2kzy4w5
-	 V/4xj9lr8OaBRx2XDiewgU/4gPuk693s9lFNjR6EDAC7xJc1eoJusE6g+5kHY+iwfpg==
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy;
+	bh=0EV4bGtToSnH1GbxVAZNrIfn223kamKyDKdsrBvCPXU=;
+	b=BBri7YbCpQkaAltWXCww1Yjx7hCZLPbQr+ory2KB5HPk9N+E/fRezxMMEZVoN8YEVI0K
+	 5OWY9PiILtaeEsORKYc5BdfPnSMruCrFgQgLhW6V36IeiqWMDV+2Tesf31iDLK4bj/6yj
+	 1BMiuXOkELphDwS2Wd37uHya3NXlE869DwAcrvrKmuh36FB1AdAXaouNCQPLgttYMkqhG
+	 dshpPh6QAeKKqjSE1aFfbI1xISZiyFJ3n/cnRo2SV0c0tT0bbD1mOA2kGOVVZo1jMwjQx
+	 dX+gvmZJq40dcrb3Zupg0pZyE7BvjJK2YzeX96qe6aB3t+hWqmbg6PyyLNWTWnEryXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=21g8I3B6;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=i65n6UX7;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03619606A321;
-	Mon,  7 Dec 2026 11:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03619606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A58606A33E;
+	Mon,  7 Dec 2026 11:48:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3A58606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=21g8I3B6
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=i65n6UX7
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=v1Acf2xPgeubjLhVu0rYZR/f6QzbmKyVdgOR/Gjn/GU=;
-	b=21g8I3B63guM0HSxM6ihsOV5JfTLjSLZnBdO1H/miScG+khRfL3pHMM7ds16VU7FJ4AsO6Z3j
-	+3RWDt8w7dlDnc1W4v/visuo/jte8mRbfAYfval+rjCSUkTk7o5bPVG2F3RWFAlGJ4RK0R9SkS+
-	RdAazvwzvx0i27hkwBvpbJ0=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jjgLN69qczLlTZ;
-	Mon,  7 Dec 2026 19:46:52 +0800 (CST)
+	bh=0EV4bGtToSnH1GbxVAZNrIfn223kamKyDKdsrBvCPXU=;
+	b=i65n6UX7CwD/n7UmvPnmkvrM6cUPU8hu7V14k9Ew8uUVvjTL6JQn8L8s0eAUdbhEn2sV9aH8q
+	F7YbtrSlKLtXOtj/4+7X3Zu4pdo9e6Hc+YzG33pv4yX4R/z4PTSRkpzDrO6otC6RZZ+SEyH8gEO
+	ba7dmDw8OG30ww/I9OZxirk=
+Received: from mail.maildlp.com (unknown [172.19.162.144])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jjgLS4mKqzRhsS;
+	Mon,  7 Dec 2026 19:46:56 +0800 (CST)
 Received: from kwepemo500009.china.huawei.com (unknown [7.202.194.199])
-	by mail.maildlp.com (Postfix) with ESMTPS id 2B6BC40586;
-	Mon,  7 Dec 2026 19:48:26 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 790614056D;
+	Mon,  7 Dec 2026 19:48:24 +0800 (CST)
 Received: from localhost.localdomain (10.50.163.32) by
  kwepemo500009.china.huawei.com (7.202.194.199) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 19:48:25 +0800
+ 15.2.2562.56; Mon, 7 Dec 2026 19:48:23 +0800
 From: Chengwen Feng <fengchengwen@huawei.com>
 To: <alex@shazbot.org>, <jgg@ziepe.ca>, <helgaas@kernel.org>
 CC: <wathsala.vithanage@arm.com>, <wei.huang2@amd.com>, <zhipingz@meta.com>,
 	<wangzhou1@hisilicon.com>, <wangyushan12@huawei.com>,
 	<liuyonglong@huawei.com>, <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>
-Subject: [PATCH v23 04/14] PCI/TPH: Refactor pcie_enable_tph and add requester variant
-Date: Mon, 7 Dec 2026 19:48:08 +0800
-Message-ID: <20261207114818.44003-5-fengchengwen@huawei.com>
+Subject: [PATCH v23 00/14] vfio/pci: Add PCIe TPH support
+Date: Mon, 7 Dec 2026 19:48:04 +0800
+Message-ID: <20261207114818.44003-1-fengchengwen@huawei.com>
 X-Mailer: git-send-email 2.17.1
-In-Reply-To: <20261207114818.44003-1-fengchengwen@huawei.com>
-References: <20261207114818.44003-1-fengchengwen@huawei.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -74,130 +72,166 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
  kwepemo500009.china.huawei.com (7.202.194.199)
 
-Refactor the core TPH enable logic by renaming the original function to
-pcie_enable_tph_ext(), which accepts an explicit requester type argument.
+This patchset enables userspace-configurable PCIe TPH support for VFIO in
+the device-to-host (D2H) scenario, bringing performance benefits for
+userspace workloads such as DPDK and SPDK.
 
-- Keep the original pcie_enable_tph() as a compatibility wrapper; it uses
-  the pre-cached tph_max_type negotiated capability automatically, so
-  existing drivers calling pcie_enable_tph() require no modification.
-- Export new pcie_enable_tph_ext() to support explicit requester type
-  selection, intended for use by the upcoming VFIO TPH series.
-- Add requester type validation to reject values out of hardware negotiated
-  range or invalid reserved types.
+The patchset is split into two logical parts:
+1. The first nine patches fix and refactor core PCI/TPH kernel code to
+   export the required helper interfaces.
+2. The second five patches implement the corresponding VFIO TPH
+   virtualization and uAPI step by step.
 
-Update pci-tph.h header and CONFIG_PCIE_TPH stub inline definitions
-to match the new function signatures.
 
-Signed-off-by: Chengwen Feng <fengchengwen@huawei.com>
----
- drivers/pci/tph.c       | 41 ++++++++++++++++++++++++++++++-----------
- include/linux/pci-tph.h |  8 ++++++--
- 2 files changed, 36 insertions(+), 13 deletions(-)
+Since TLP TPH ST values are not validated by the IOMMU like TLP address
+fields, there exists a risk of cross-tenant cache interference if an
+untrusted VM can program arbitrary ST tags. We introduce two-level
+security gating:
 
-diff --git a/drivers/pci/tph.c b/drivers/pci/tph.c
-index 58f7ba41e1f7..a5e0a92a18fa 100644
---- a/drivers/pci/tph.c
-+++ b/drivers/pci/tph.c
-@@ -366,21 +366,18 @@ void pcie_disable_tph(struct pci_dev *pdev)
- EXPORT_SYMBOL(pcie_disable_tph);
- 
- /**
-- * pcie_enable_tph - Enable TPH support for device using a specific ST mode
-+ * pcie_enable_tph_ext - Enable TPH support with specific ST mode and
-+ * requester type
-  * @pdev: PCI device
-- * @mode: ST mode to enable. Current supported modes include:
-- *
-- *   - PCI_TPH_ST_NS_MODE: NO ST Mode
-- *   - PCI_TPH_ST_IV_MODE: Interrupt Vector Mode
-- *   - PCI_TPH_ST_DS_MODE: Device Specific Mode
-+ * @mode: ST mode to enable: PCI_TPH_ST_(NS_MODE / IV_MODE / DS_MODE)
-+ * @req_type: Requester type to enable: PCI_TPH_REQ_(TPH_ONLY / EXT_TPH)
-  *
-- * Check whether the mode is actually supported by the device before enabling
-- * and return an error if not. Automatically uses the pre-cached tph_max_type
-- * value, the negotiated maximum requester type between device and root port.
-+ * Check whether the mode and requester type is actually supported by the
-+ * device before enabling and return an error if not.
-  *
-  * Return: 0 on success, otherwise negative value (-errno)
-  */
--int pcie_enable_tph(struct pci_dev *pdev, int mode)
-+int pcie_enable_tph_ext(struct pci_dev *pdev, u8 mode, u8 req_type)
- {
- 	u32 reg;
- 	u8 dev_modes;
-@@ -398,6 +395,11 @@ int pcie_enable_tph(struct pci_dev *pdev, int mode)
- 	if (pdev->tph_max_type == PCI_TPH_REQ_DISABLE)
- 		return -EINVAL;
- 
-+	/* Sanitize and check TPH requester type compatibility */
-+	if (req_type == PCI_TPH_REQ_DISABLE || req_type == 2 /* reserved */ ||
-+		req_type > pdev->tph_max_type)
-+		return -EINVAL;
-+
- 	/* Sanitize and check ST mode compatibility */
- 	mode &= PCI_TPH_CTRL_MODE_SEL_MASK;
- 	dev_modes = get_st_modes(pdev);
-@@ -406,7 +408,7 @@ int pcie_enable_tph(struct pci_dev *pdev, int mode)
- 
- 	pdev->tph_mode = mode;
- 
--	pdev->tph_req_type = pdev->tph_max_type;
-+	pdev->tph_req_type = req_type;
- 
- 	/* Write them into TPH control register */
- 	pci_read_config_dword(pdev, pdev->tph_cap + PCI_TPH_CTRL, &reg);
-@@ -420,6 +422,23 @@ int pcie_enable_tph(struct pci_dev *pdev, int mode)
- 
- 	return 0;
- }
-+EXPORT_SYMBOL(pcie_enable_tph_ext);
-+
-+/**
-+ * pcie_enable_tph - Enable TPH support for device using a specific ST mode
-+ * @pdev: PCI device
-+ * @mode: ST mode to enable: PCI_TPH_ST_(NS_MODE / IV_MODE / DS_MODE)
-+ *
-+ * Wrapper for pcie_enable_tph_ext(), automatically uses the pre-cached
-+ * tph_max_type value (negotiated maximum requester type between device and
-+ * root port).
-+ *
-+ * Return: 0 on success, otherwise negative value (-errno)
-+ */
-+int pcie_enable_tph(struct pci_dev *pdev, u8 mode)
-+{
-+	return pcie_enable_tph_ext(pdev, mode, pdev->tph_max_type);
-+}
- EXPORT_SYMBOL(pcie_enable_tph);
- 
- void pci_restore_tph_state(struct pci_dev *pdev)
-diff --git a/include/linux/pci-tph.h b/include/linux/pci-tph.h
-index 980124dcb075..f021419251cc 100644
---- a/include/linux/pci-tph.h
-+++ b/include/linux/pci-tph.h
-@@ -29,7 +29,8 @@ int pcie_tph_get_cpu_st(struct pci_dev *dev,
- 			enum tph_mem_type mem_type,
- 			unsigned int cpu, u16 *tag);
- void pcie_disable_tph(struct pci_dev *pdev);
--int pcie_enable_tph(struct pci_dev *pdev, int mode);
-+int pcie_enable_tph_ext(struct pci_dev *pdev, u8 mode, u8 req_type);
-+int pcie_enable_tph(struct pci_dev *pdev, u8 mode);
- u16 pcie_tph_get_st_table_size(struct pci_dev *pdev);
- u32 pcie_tph_get_st_table_loc(struct pci_dev *pdev);
- #else
-@@ -41,7 +42,10 @@ static inline int pcie_tph_get_cpu_st(struct pci_dev *dev,
- 				      unsigned int cpu, u16 *tag)
- { return -EINVAL; }
- static inline void pcie_disable_tph(struct pci_dev *pdev) { }
--static inline int pcie_enable_tph(struct pci_dev *pdev, int mode)
-+static inline int pcie_enable_tph_ext(struct pci_dev *pdev, u8 mode,
-+				      u8 req_type)
-+{ return -EINVAL; }
-+static inline int pcie_enable_tph(struct pci_dev *pdev, u8 mode)
- { return -EINVAL; }
- static inline u16 pcie_tph_get_st_table_size(struct pci_dev *pdev)
- { return 0; }
+The first is the VFIO-PCI module parameter tph_policy, defined as:
+   Global TPH policy level (0 = default No-ST):
+   0 = No-ST mode: ST programming unavailable
+   1 = Add IV-ST mode: ST programming supports NONE / CPU sources
+   2 = Add DS-ST mode: RESOLVE returns ST for CPU sources;
+                       ST programming supports NONE / CPU sources
+       Note: In this 'Add DS-ST mode', device-specific ST tables are not
+             preserved across PCI resets; userspace must re-establish ST
+             state after reset. The kernel cannot validate these ST
+             entries, so this mode is not recommended for general
+             virtualization use cases.
+
+Note: IV-ST mode is considered safe for VM use because the architected ST
+table is managed through the kernel VFIO uAPI, the hypervisor (e.g., QEMU)
+mediates guest configuration and validates ST sources, and when a target
+CPU transitions from online to offline, the kernel automatically clears
+all ST table entries mapped to that CPU, setting those ST values to zero.
+
+The second gate is per-device opt-in. TPH programming is only permitted
+after userspace successfully opts in via the VFIO TPH feature.
+
+
+Three VFIO device features are introduced in this series:
+1. VFIO_DEVICE_FEATURE_TPH: control and query VFIO TPH feature
+   capabilities.
+2. VFIO_DEVICE_FEATURE_TPH_PROGRAM: batch program architected steering tag
+   table entries.
+3. VFIO_DEVICE_FEATURE_TPH_RESOLVE: resolve TPH attributes for a given CPU
+   source.
+
+The intended userspace programming model is:
+1. Read the virtualized PCI TPH capability via VFIO config space access to
+   discover underlying hardware TPH support.
+2. Invoke VFIO_DEVICE_FEATURE_TPH SET to opt in and obtain TPH permission.
+3. Invoke VFIO_DEVICE_FEATURE_TPH GET to retrieve available TPH
+   capabilities; GET returns an error if opt-in has not been performed.
+4. Write the TPH control register through VFIO config space to activate
+   hardware TPH.
+5. Program architected ST table entries via
+   VFIO_DEVICE_FEATURE_TPH_PROGRAM if the device exposes an architected ST
+   table (for MSI-X located ST tables, target vectors must be allocated
+   via VFIO_DEVICE_SET_IRQS beforehand).
+6. Query the ST value for a given CPU ID via
+   VFIO_DEVICE_FEATURE_TPH_RESOLVE for DS-ST capable devices; userspace
+   may then configure the ST through device MMIO or firmware interfaces.
+
+
+Key implementation details for capability virtualization:
+1. The TPH capability register is virtualized according to the active
+   tph_policy:
+   a. No-ST policy: IV/DS mode bits, ST location and ST size fields are
+      masked. Only NO-ST capability is visible to userspace.
+   b. IV-ST policy: DS mode bits are masked. Userspace sees NO-ST and
+      IV-ST capabilities (if hardware supports IV-ST).
+   c. DS-ST policy: capability register is passed through unmodified.
+2. Capability bits returned by VFIO_DEVICE_FEATURE_TPH GET follow these
+   rules:
+   a. If virtualized TPH exposes an architected ST table:
+      VFIO_DEVICE_TPH_CAP_PROG_ST_NONE and VFIO_DEVICE_TPH_CAP_PROG_ST_CPU
+      are reported. These indicate userspace may use TPH_PROGRAM to update
+      ST entries.
+   b. If virtualized TPH supports DS mode:
+      VFIO_DEVICE_TPH_CAP_RESOLVE_CPU_ST is reported. This indicates
+      userspace can resolve CPU-ID associated ST values via TPH_RESOLVE.
+
+
+Future P2P / DMABUF extension:
+The uAPI is designed to easily extend to support device-to-device (P2P)
+and DMABUF-backed scenarios on top of Zhiping's P2P TPH patchset:
+1. Return VFIO_DEVICE_TPH_CAP_RESOLVE_DMABUF_PH in all tph_policy levels
+   in VFIO_DEVICE_FEATURE_TPH GET, so that userspace can resolve DMABUF's
+   TPH PH info.
+2. Return VFIO_DEVICE_TPH_CAP_PROG_ST_DMABUF if virtualized TPH has an
+   architected ST table, so that userspace can program ST entries
+   associated with DMABUF fds.
+3. Return VFIO_DEVICE_TPH_CAP_RESOLVE_DMABUF_ST if virtualized TPH
+   supports DS mode, so that userspace can retrieve ST values associated
+   with DMABUF fds.
+
+v23:
+- Fix Sashiko comments:
+  vfio/pci: Add nr_cpu_ids bounds check, D0/IV-mode checks, TPH-enable
+  ST table clearing, and deferred D3/suspended CPU-offline ST flushing
+- Add pcie_tph_get_enabled_mode() helper
+v22:
+- Rebase latest linux-next to resolve uAPI conflict
+- Reorder patch sequence: move core tph disable fixes ahead of vfio patches
+- Fix Sashiko comments:
+  - Fix TPH config write path: disable existing TPH before re-enable to
+    keep state coherent
+  - Fix cpuhp race/UAF: reorder TPH teardown before cpuhp removal
+  - Add cpu_online() check in ST resolve routine
+  - Gate IV/DS capability exposure on TPH _DSM presence; hide IV/DS when
+    DSM unavailable
+  - Fix kernel-doc and redundant check in pcie_tph_dsm_supported() helper
+v21:
+- Focus only device-to-host (D2H) scenario
+- Implement steering-tag to cpuid map to tracking cpu offline
+- Refactor the implementation
+v20:
+- Address almost all comments from Alex about v19, not within Alex's
+  scope:
+  - Drop LITERAL policy support
+  - uAPI changes: cap have been split into fine-grained
+  - TPH config access: still based on perm mechanism, but restrict the
+    readable and writable length
+  - Debugfs add more fields
+v19:
+- Address all comments from Alex
+  - Drop CPU-to-ST translation of PCI/TPH
+  - Re-implement vfio part, please refer:
+    https://lore.kernel.org/linux-pci/20260626092232.53ed3a7c@shazbot.org/
+- Add expose tph_policy via debugfs
+
+Chengwen Feng (14):
+  PCI/TPH: Fix pcie_tph_get_st_table_loc() field extraction
+  PCI/TPH: Fix tph_enabled concurrent update race by bitfield packing
+  PCI/TPH: Cache negotiated max requester type at probe time
+  PCI/TPH: Refactor pcie_enable_tph and add requester variant
+  PCI/TPH: Refactor pcie_tph_get_cpu_st & add requester variant
+  PCI/TPH: Add helpers to check standard and extended TPH support
+  PCI/TPH: Add pcie_tph_set_st_entries() batch ST entry programming
+    helper
+  PCI/TPH: Add pcie_tph_dsm_supported() helper to detect device TPH ST
+    _DSM
+  PCI/TPH: Add pcie_tph_get_enabled_mode() helper
+  vfio/pci: Reset PCIe TPH state on device open and close
+  vfio/pci: Add basic NO-ST TPH VFIO device feature support
+  vfio/pci: Add IV-ST TPH policy and TPH_PROGRAM batch programming
+    support
+  vfio/pci: Add DS-ST TPH policy and TPH_RESOLVE capability
+  vfio/pci: Expose per-device TPH state via debugfs
+
+ drivers/pci/tph.c                  | 240 ++++++++++----
+ drivers/vfio/pci/vfio_pci.c        |  24 ++
+ drivers/vfio/pci/vfio_pci_config.c | 223 ++++++++++++-
+ drivers/vfio/pci/vfio_pci_core.c   | 500 ++++++++++++++++++++++++++++-
+ drivers/vfio/pci/vfio_pci_priv.h   |   6 +
+ include/linux/pci-tph.h            |  69 +++-
+ include/linux/pci.h                |   6 +-
+ include/linux/vfio_pci_core.h      |  10 +
+ include/uapi/linux/vfio.h          | 136 ++++++++
+ 9 files changed, 1116 insertions(+), 98 deletions(-)
+
 -- 
 2.17.1
 
