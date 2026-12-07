@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660325;
-	b=XU8kEbfKXgcbmbGUxm2lBrlrmBaumGkwyIwexcwyGXSPwhEe3MmntsXQd94gqQ4g2z5U
-	 /5Km/EILWRlkg09vsDkNsH/nQeeqKCsUdxsztKTWrS0LyyaY0EVzqJz206jCvVU43xXfR
-	 OO9IGDdC7o3evQ1i0UmoZd8chZHlEhEPYgJTgRGJ42ELqkPtIFrMoT9y3xDEQqjZ3ZHhh
-	 aDk8mSWPcuG6Wb3odq4o5TyrLQea5bq+73kFZ2tcOpxt88NK1EjNlR1q6gNGZE+IZZPk3
-	 lDkMjYYQ5JNZKAoy4I35r3phXxak3HPu8gj9uBcMqBnv+OInGX2dPrpB3nrFAF+HPUA==
+	t=1796660821;
+	b=Z7FACsVZoGn2ptO5GZJdzkad0H/5hYPVS2xyWC137Hh8OXtEn6FF3LdV137/30GIBxUs
+	 n/Uxkv5GjnQ5NyfysWgeX7J5z5WgiLHpZStOO79O4tNsyfrBNm1Z7dtTxu6L3fX7gC0Fy
+	 AN7MC6ZKxjqQdVT9rsClNtjI7M3hrkUgWwB0buAuhTpAmtdtIe4WvUrDMUFAQaXnY2S+E
+	 dDZlgQgk5nnU8hJKat/GpNRn9hAT9azGl5t20GszDbNgs/C6C3KmVp84qVm+MCVuwQwCq
+	 b1xub49ONV+BxaKz/BEmIcTnzNScxuNCfOhq15e9F3OFN8Mfpj50+CfbKCNtFYFEbGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660821;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=mQFPwXSNk5VuI+ppfVyGSg2czj73+e0iDsuuRiZGP1E=;
-	b=13bmM4liOtQooi5gPTqYAFHc71VS0c9GVuCvWh/YGCfgrumnC0umldb+EOl0OkAcBMpn
-	 FFiLZGvS909W1B4sLcWFHtpt51np4kBcmxCglCSJy5meWGfzk0Bm1/TMS04xReVovrh9q
-	 Z0z50cSJtissdy1QLyaql4tb8sAmF0QGHZPcV0ndVniuzEPYHHcsELNnOTLYEkWRE28d4
-	 42kqKdaBj+tUdElNM5LEvUxCxqAfe0Vmbkc5t0ZYZT/qEGqvY+O5wPMdC21orJBwKlQkE
-	 WRgCxQJclStsdgp6/7Ka70244sVW+zzOQiEd7sfzPHg0sZ79ZiKjG71P1uHtO6hjLfw==
+	bh=0+MDG5K/bt3J7uOlc9KXwZ4/xVz+6lHJR+xmdGtGf/s=;
+	b=SxIM1Ww4Wxh0xn98Im1ihVFpP1CFzp+XooA3JW9eOxi0d/V7PgVK/cU7eFZX33zkKWZI
+	 YaC3QrD30ZaRJn68eLt0XavAVuKpo6w2F46O30I7qJdenUuInAdgUrbZwbq3gumZqPTFq
+	 kneKklr5Ad+LuO2tyilC9ebMURsw3Unr5sWUajzek+6lVqPJGGrg7Ik0Xbh3eMPfcboR4
+	 8DEyHsBkjXQGWNcQvdSLF6Bo0LgVr/67OslAUOl7Hkv1YWDPrpTv54H4Re7lBpUYgsRls
+	 +xN81/xUjJbEnRNMp+d93v0jjkoZ99ue/OV48xz5xKEU/MNznRNnFsDWaiGnWHzmXow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLK62k9P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NM3xI6ji;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA0F606A324;
-	Mon,  7 Dec 2026 16:18:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9717C606A31D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 16:27:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLK62k9P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCFE71F0093B;
-	Mon,  7 Dec 2026 16:18:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NM3xI6ji
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4870A1F00936;
+	Mon,  7 Dec 2026 16:27:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660325;
-	bh=mQFPwXSNk5VuI+ppfVyGSg2czj73+e0iDsuuRiZGP1E=;
+	s=k20260515; t=1796660821;
+	bh=0+MDG5K/bt3J7uOlc9KXwZ4/xVz+6lHJR+xmdGtGf/s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aLK62k9PuuRTQnfAFWSfrqiDNSDCgLGYzWycxx8tbe3p09wef4E2kq6u+R8iGqttI
-	 aBV4iXN4CiAFZkPJttvUI/ZOTnxDP4r33QOnCzaKgylIOoOc45h2dpGiPyq3Pby8wl
-	 FO9RDvm0nRgCzogWGH7RETuFNUQSnY1HepVIQuOMiFnZXb4YM2Rp1r6p0ef0OPk0Ol
-	 PrhDE1czEbZdxirI7x9N80OpcRzRWENsUALA37Kf6K9sEUwzb+WLw1EeRn9LDSsdvJ
-	 Bbpg2L4wUxjeDS872IgHE5GPBb6AcRU6cCc8gfoL+nS5CJ08M4u8D9fJgx5aNJ+rZj
-	 01XvGmfhE6trA==
-Message-ID: <sashiko-outbox-254454@kernel.org>
+	b=NM3xI6jiwM4LtJIu1e8qX5ihV9oXqfp/q+/T89orAnPhn08gl412JpTpucUFVSj4u
+	 mAFkQh8dx5hhwBDyhEkCFNWKY7wV2dYoGg8+MbajbFlsiEN6U8wR0EmZsZ7G3oNNqu
+	 4mtv6N2aooA4RokBlz675JRKZT0EmjPzsZoiIa2Svc7dpyLpLv9V42DUIflvQdX109
+	 eKpbpbzMUnqL/DN6h1dy67ojppgz8bseOE5xSAaslDqknYFf8QmGL+ld0Sjw5Cp/9E
+	 cwZr6zvcn/NRdWBgqbgW8mvrhNugApOTco3UEqsaTkpj1UTOz1yIAt+s0oWkJ6/tj2
+	 g/xzsyhA5MzaA==
+Message-ID: <sashiko-outbox-254469@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v23 13/14] vfio/pci: Add DS-ST TPH policy and
- TPH_RESOLVE capability
+Subject: Re: [PATCH v4 14/33] iommu/msm: implement iova_to_phys_length
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chengwen Feng" <fengchengwen@huawei.com>
-Cc: kvm@vger.kernel.org, linux-pci@vger.kernel.org
-In-Reply-To: <20261207114818.44003-14-fengchengwen@huawei.com>
-References: <20261207114818.44003-1-fengchengwen@huawei.com>
- <20261207114818.44003-14-fengchengwen@huawei.com>
+To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
+Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
+In-Reply-To: <20261207115651.989223-15-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-15-guanghuifeng@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:18:44 +0000
+Date: Mon, 07 Dec 2026 16:27:00 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,198 +61,63 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] vfio/pci: vfio_tph_config_write() disables TPH on MSI-X ST
-  table devices
-- [Medium] vfio/pci: vfio_tph_config_write() drops ST Mode Select when
-  TPH is disabled
-- [Medium] vfio/pci: resets re-enable PCI_TPH_CTRL in DS-ST mode after
-  ST wipe
-- [Medium] vfio/pci: TOCTOU race in vfio_pci_tph_cpuhp_offline() with
-  runtime resume
-- [Low] vfio/pci: unannotated data race on vdev->tph_opt_in across TPH
-  ioctls
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] iommu/msm: 32-bit overflow/truncation in
+  msm_iommu_iova_to_phys_length()
 --
 
-commit 1e255efe61323ed029cf830fd3e4371795446566
-Author: Chengwen Feng <fengchengwen@huawei.com>
+commit f861e609047b692a36f35d888facb049eeb4a9d9
+Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
-vfio/pci: Add DS-ST TPH policy and TPH_RESOLVE capability
+iommu/msm: implement iova_to_phys_length
 
-This commit adds the DS-ST TPH policy level, relaxes the TPH control
-register write check to permit DS-ST mode, and introduces the
-VFIO_DEVICE_FEATURE_TPH_RESOLVE feature for resolving CPU steering tags.
+This commit replaces msm_iommu_iova_to_phys() with
+msm_iommu_iova_to_phys_length() to report the contiguous length within the
+current supersection or 4K page clamped to last_iova, returning
+PHYS_ADDR_MAX on translation failure.
 
-> diff --git a/drivers/vfio/pci/vfio_pci.c b/drivers/vfio/pci/vfio_pci.c
-> index 664775bb35268..0369069e7f6a2 100644
-> --- a/drivers/vfio/pci/vfio_pci.c
-> +++ b/drivers/vfio/pci/vfio_pci.c
-
-[ ... ]
-
-> @@ -74,7 +74,14 @@ module_param_cb(tph_policy, &tph_param_ops, &tph_polic=
-y, 0644);
->  MODULE_PARM_DESC(tph_policy,
->  	"Global TPH policy level (0=3Ddefault No-ST):\n"
->  	"0 =3D No-ST mode: ST programming unavailable\n"
-> -	"1 =3D Add IV-ST mode: ST programming supports NONE/CPU sources\n");
-> +	"1 =3D Add IV-ST mode: ST programming supports NONE/CPU sources\n"
-> +	"2 =3D Add DS-ST mode: RESOLVE returns ST for CPU sources;\n"
-> +	"                    ST programming supports NONE/CPU sources\n"
-> +	"    Note: In this 'Add DS-ST mode', device-specific ST tables are\n"
-> +	"          not preserved across PCI resets, userspace must re-establish=
-\n"
-> +	"          ST state after reset. The kernel cannot validate these ST\n"
-> +	"          entries, so this mode is not recommended for general\n"
-> +	"          virtualization usecases.");
-
-[Severity: Medium]
-Does a runtime PCI reset or D3hot-to-D0 transition leave PCI_TPH_CTRL
-re-enabled in DS-ST mode after the device-specific ST table is wiped?
-
-Unlike vfio_pci_core_enable() and vfio_pci_core_disable(), runtime reset
-paths such as vfio_pci_ioctl_reset(), FLR handlers, hot reset, and
-vfio_pci_set_power_state() do not call pcie_disable_tph() before saving
-state and resetting the device.  pci_save_tph_state() and
-pci_restore_tph_state() then save and restore PCI_TPH_CTRL with TPH
-Requester Enable active in DS-ST mode against cleared ST entries, and
-userspace reprogramming those entries post-reset does so while TPH is
-still enabled.
-
-> diff --git a/drivers/vfio/pci/vfio_pci_config.c b/drivers/vfio/pci/vfio_p=
-ci_config.c
-> index 1bff03c4f5efd..a1c485ce3988c 100644
-> --- a/drivers/vfio/pci/vfio_pci_config.c
-> +++ b/drivers/vfio/pci/vfio_pci_config.c
-> @@ -1260,7 +1260,7 @@ static int vfio_tph_config_write(struct vfio_pci_co=
-re_device *vdev, int pos,
->  	cap =3D vdev->tph_vcap;
->  	mode =3D FIELD_GET(PCI_TPH_CTRL_MODE_SEL_MASK, new_ctrl);
->  	req =3D FIELD_GET(PCI_TPH_CTRL_REQ_EN_MASK, new_ctrl);
-> -	if (mode > PCI_TPH_ST_IV_MODE || !(cap & (1u << mode)) ||
-> +	if (mode > PCI_TPH_ST_DS_MODE || !(cap & (1u << mode)) ||
->  		req =3D=3D 0x2 /* reserved */ ||
->  		(req =3D=3D PCI_TPH_REQ_EXT_TPH && !(cap & PCI_TPH_CAP_EXT_TPH)))
->  		goto out; /* Drop invalid or unsupported write value. */
-
-[Severity: High]
-Can enabling DS-ST or IV-ST mode here immediately disable TPH on devices
-whose ST table is located in the MSI-X table?
-
-After pcie_enable_tph_ext() succeeds, vfio_tph_config_write()
-unconditionally calls vfio_tph_st_table_clear(vdev, true), which calls
-pcie_tph_set_st_entry(pdev, i, 0) for every index up to
-pci_msix_vec_count(pdev).  If MSI-X is not enabled (such as in a
-polling-mode userspace driver) or fewer than all hardware MSI-X vectors
-are allocated, pci_msix_write_tph_tag() returns -ENXIO.
-
-pcie_tph_set_st_entries() then logs an unratelimited pci_err() and calls
-pcie_disable_tph(pdev), turning TPH right back off in hardware while
-vfio_tph_config_write() still returns success.  The same failure also
-occurs on D0 return in vfio_pci_core_tph_flush_st() if TPH was enabled
-while in a non-D0 state.
-
-[Severity: Medium]
-Will vfio_tph_config_write() lose the ST Mode Select bits if userspace
-writes the mode while TPH Requester Enable is disabled?
-
-When req is PCI_TPH_REQ_DISABLE, vfio_tph_config_write() calls
-pcie_disable_tph(pdev), which returns early if already disabled or writes
-0 to the entire hardware PCI_TPH_CTRL register.  Because
-vfio_tph_config_read() reads hardware directly and vfio_tph_config_write()
-reloads vdev->vconfig from hardware before merging the write, a two-step
-or byte-wise sequence (setting mode first, then enabling REQ_EN) silently
-reverts to NO-ST mode.
-
-> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci=
-_core.c
-> index c576a8d5b1f7e..86c3f6ba5970f 100644
-> --- a/drivers/vfio/pci/vfio_pci_core.c
-> +++ b/drivers/vfio/pci/vfio_pci_core.c
-> @@ -1805,12 +1805,17 @@ static void vfio_pci_tph_dev_deinit(struct vfio_p=
-ci_core_device *vdev)
->  static u32 vfio_pci_tph_get_capability(struct vfio_pci_core_device *vdev)
->  {
->  	bool has_arch_st;
-> +	u32 cap =3D 0;
-> =20
->  	has_arch_st =3D vfio_pci_tph_has_architected_st(vdev);
-> -	if (!has_arch_st)
-> -		return 0;
-> +	if (has_arch_st)
-> +		cap |=3D VFIO_DEVICE_TPH_CAP_PROG_ST_NONE |
-> +		       VFIO_DEVICE_TPH_CAP_PROG_ST_CPU;
-> =20
-> -	return VFIO_DEVICE_TPH_CAP_PROG_ST_NONE | VFIO_DEVICE_TPH_CAP_PROG_ST_C=
-PU;
-> +	if (vdev->tph_vcap & PCI_TPH_CAP_ST_DS)
-> +		cap |=3D VFIO_DEVICE_TPH_CAP_RESOLVE_CPU_ST;
-> +
-> +	return cap;
->  }
-
-[Severity: Medium]
-In the CPU hotplug offline path introduced by commit "vfio/pci: Add IV-ST
-TPH policy and TPH_PROGRAM batch programming support", can
-vfio_pci_tph_cpuhp_offline() race with vfio_pci_core_runtime_resume() and
-leave a stale steering tag programmed in hardware?
-
-CPU0                              CPU1
-rpm_resume()
-  __update_runtime_status(
-      dev, RPM_RESUMING)
-  vfio_pci_core_runtime_resume()
-    down_write(&vdev->memory_lock)
-    vfio_pci_core_tph_flush_st()
-    up_write(&vdev->memory_lock)
-                                  vfio_pci_tph_cpuhp_offline()
-                                    pm_runtime_get_if_active() =3D=3D 0
-                                    down_write(&vdev->memory_lock)
-                                    tph_st_data[i] =3D NEED_CLEAR
-                                    up_write(&vdev->memory_lock)
-  __update_runtime_status(
-      dev, RPM_ACTIVE)            <-- deferred clear never flushed
-
-Because pm_runtime_get_if_active() returns 0 while runtime_status is still
-RPM_RESUMING, vfio_pci_tph_cpuhp_offline() takes the else branch and marks
-the entry with VFIO_TPH_ST_DATA_NEED_CLEAR instead of clearing it in
-hardware.  Since vfio_pci_core_tph_flush_st() already ran before
-rpm_resume() moved the device to RPM_ACTIVE, the offlined CPU's steering
-tag stays programmed in hardware indefinitely while the device remains in
-D0.
+> diff --git a/drivers/iommu/msm_iommu.c b/drivers/iommu/msm_iommu.c
+> index d79d5ff2a5517..abe9d4b6dbc70 100644
+> --- a/drivers/iommu/msm_iommu.c
+> +++ b/drivers/iommu/msm_iommu.c
 
 [ ... ]
 
-> @@ -2008,6 +2014,50 @@ static int vfio_pci_core_feature_tph_program(struc=
-t vfio_pci_core_device *vdev,
->  	return ret;
->  }
+> @@ -558,13 +563,23 @@ static phys_addr_t msm_iommu_iova_to_phys(struct io=
+mmu_domain *domain,
+>  	par =3D GET_PAR(iommu->base, master->num);
 > =20
-> +static int vfio_pci_core_feature_tph_resolve(struct vfio_pci_core_device=
- *vdev,
-> +			u32 flags,
-> +			struct vfio_device_feature_tph_resolve __user *arg,
-> +			size_t argsz)
-> +{
-> +	struct vfio_device_feature_tph_resolve resolve;
-> +	u32 user_flags, src_mask;
-> +	bool extended;
-> +	u16 tag =3D 0;
-> +	int ret;
-> +
-> +	if (!vdev->tph_opt_in || !(vdev->tph_vcap & PCI_TPH_CAP_ST_DS))
-> +		return -EOPNOTSUPP;
+>  	/* We are dealing with a supersection */
+> -	if (GET_NOFAULT_SS(iommu->base, master->num))
+> +	if (GET_NOFAULT_SS(iommu->base, master->num)) {
+>  		ret =3D (par & 0xFF000000) | (va & 0x00FFFFFF);
+> -	else	/* Upper 20 bits from PAR, lower 12 from VA */
+> +		if (mapped_length)
+> +			*mapped_length =3D min_t(size_t,
+> +					 SZ_16M - (va & (SZ_16M - 1)),
+> +					 last_iova - va + 1);
+> +	} else {
+> +		/* Upper 20 bits from PAR, lower 12 from VA */
+>  		ret =3D (par & 0xFFFFF000) | (va & 0x00000FFF);
+> +		if (mapped_length)
+> +			*mapped_length =3D min_t(size_t,
+> +					 SZ_4K - (va & (SZ_4K - 1)),
+> +					 last_iova - va + 1);
+> +	}
 
-[Severity: Low]
-Is there an unannotated data race on vdev->tph_opt_in here?
+[Severity: Medium]
+Can last_iova - va + 1 overflow or truncate to 0 in size_t here?
 
-vfio_device_fops_unl_ioctl() does not serialize concurrent
-VFIO_DEVICE_FEATURE ioctls on the same device fd, so this plain read can
-race with vdev->tph_opt_in =3D 1 in vfio_pci_core_feature_tph() and trigger
-KCSAN reports.  Using READ_ONCE() and WRITE_ONCE() across the tph_opt_in
-accesses would avoid the data race.
+MSM_IOMMU only builds on 32-bit ARM where size_t is 32 bits, while the
+domain aperture spans 0 to 0xFFFFFFFF.  For a full-aperture lookup
+(va =3D 0, last_iova =3D 0xFFFFFFFF), last_iova - va + 1 wraps or truncates
+to 0 in min_t(size_t, ...), setting *mapped_length to 0.
+
+iommu_iova_to_phys_length() then hits WARN_ON_ONCE(!len) and fails the
+valid translation with PHYS_ADDR_MAX.  iommu_iova_range_len(va, last_iova)
+avoids this by saturating the inclusive range length at SIZE_MAX.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207114818.4400=
-3-1-fengchengwen@huawei.com?part=3D13
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
+23-1-guanghuifeng@linux.alibaba.com?part=3D14
