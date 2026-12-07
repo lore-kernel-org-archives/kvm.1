@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671152;
-	b=hVHXbrDEa8M78OpPXPq9dvaEUC3aR0j3vL5n+JmMebRDi0FPAr1jRjhxF6AbBFQfTqOc
-	 mUwZ9AQGDy20cch/Sj0VGM3hheRPfzCQzD/voD78uZREhauHrdT0wAXvlm0Z5lUXR4ZzU
-	 +jTjnNFQhvMW95P3MO84RcgZ4zY62PqhVcEeWW+hF+W3ezeyCyCeZPypPzJXJrxU1Pdzy
-	 jS3bbFWAekTVhadXjB4Bwk432flR40KadhSTCjU0fP9R6Cc+gZZ7OAA0ECp9bvzVMJkEt
-	 zQZ5TprfySgyOtL0le5FW7nJJ4Js7DNh+Oj/bhHG2XZr0TVDLe1bAc3Fe+58pKAKw9A==
+	t=1796671173;
+	b=dr97pG6G0ufR4b1TNiau6/7MeJ8QiyZizGC1LotR0SVNoialhegegqV0hhq+EapLVtR7
+	 YZHsHbMn4uTawj4MN91luZU+SBSi/nJmMPG9trp0sgR2ETukwbOP9Az4AkmAJeg914xPw
+	 lX4g0e4xAJGsWXiAGpMoE/OjT/7NgURuJ2vk74z1Tjrio2LMGTdTveyIqvT6W6QqiofC5
+	 ap1jBagG3D4912aLtTEQBdYYrPmyey5+DBBFdsw2Vn1RHRALPPddgc7hM2B+uaSF1sQMZ
+	 sJLCApV1QGlaKPBn5U+CABTK3H6eEPOzaLi41Av7nRysazTCKFV2b3jaCTh6BpEKx+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671173;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=2fXE8bghgGuF7cBYLajcQs6jg6vNYWMVaH6Fl7wUvSE=;
-	b=PGQ/LLEjVF3tfiAXQSTXuwl79rttXAzU7d6St+vln2ZgDj03ETs2qkPASIwUQZ4ij2lc
-	 WzCJ4w/TmEddjbFotG3JF9N+EAkOkMVpGopcT502ukIavClSBHKYkpEF45a9+q6Fh9tVb
-	 12ShaTP5UV74rVrTQ1z2fjdOB93z57EaeR+8ESBt8etGRzpJdXV2pa8rqBG6Z6TL2lqJ2
-	 bLoC2CpjG1ycESmtZzN05UNrthUP6d1Xcf2gpWGqGUYmxz8IuMUvaoe8szu6fiq1JPse4
-	 F252JQRvMD+oMGmKt2wc57ENH3F3Nh5YxC/9ahzZG0OpBibCc08RMFY6V68kXwdVejA==
+	bh=al8RnApvZctO6yDkGeVUFi+g9uGqs2KT7BwgbCET00c=;
+	b=e3d7S1RubFRlU9BpFHk3I+APzB4OW5/BK/MQhR0gF5sAKmwKoRAOkp6I50RloQBir+dh
+	 s8plMjPAw0e7n7rKg5l/JIU2Y55WyfkErtjCUQl//4YgCGDS3U5I8SeVLXMvNOE+uNYzc
+	 NJpws8aiQ2o6cL+gC3qWn0lTANBoikxAI/HC8BtowXpFyXg5EAOOqrg+cjergUK0rMbKS
+	 Iha/ejireTi8xqFV9w8druVj7c3/hqbkw7BmIM90SKio7s5Jjsnnd4g7039eYptJ6gnFR
+	 tA29kFMEowkA4FZWy0V97XbRhsWo3nO3Hzcw2Y6U5VNgs+UrI4QxgMko6rfx6sR0CYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1vVA2lq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aAs2Hsfx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C898606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 19:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658DF606A31D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 19:19:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1vVA2lq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B288E1F0093B;
-	Mon,  7 Dec 2026 19:19:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aAs2Hsfx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26C3F1F00A10;
+	Mon,  7 Dec 2026 19:19:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671151;
-	bh=2fXE8bghgGuF7cBYLajcQs6jg6vNYWMVaH6Fl7wUvSE=;
+	s=k20260515; t=1796671173;
+	bh=al8RnApvZctO6yDkGeVUFi+g9uGqs2KT7BwgbCET00c=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L1vVA2lq7LKXsJqPhdo7mIxr8yzQmVAYfYGlzZBelaSzZhTV+jmMxuGFvu87wI0NY
-	 avRGmQAT/z6z0mt1rNfqXhEGHLzRF6VWiaLkibOHOMo/L0G4PL4FJ+Zbku0MDH88eJ
-	 gXzBdvnEitvOyhtuxqCreEdPCPFlc5urRDC6C8xTZqJvwXhgyTRtVHtl9EDQcVaWoT
-	 sjoXhRmbuKA0HZnujB6TlKLeagwDyzv6z28WJlTs3U2b2fAks2/G0GxGdtVBA1atyK
-	 /2Lezxmza1qUc+30dN4nwBry+mVh/sSyfpDtg5HEU44cd6gVGt5jGadNX0Fpar3sHQ
-	 9Wz0CAdqUfLbg==
-Message-ID: <sashiko-outbox-254864@kernel.org>
+	b=aAs2HsfxoXVQaGZZu3gHTAX1e/YAD5hrAR+KfPs9ewvHdxv4M+oQxzhoDmlk3HD2B
+	 G69EgKv91Dd4eYG4ca9qobDuc53syB9+hU3cyT+Iu89byzJmqEnJVPL40Bw65Y2y2I
+	 jl1JQs9yDbx8oc3G9nK0GVJTaKPzOoY2IMA7JfofTScPO7Te1RCDR2QUYyv4PEvHvK
+	 2mTr9mIJ71enrh6Hopm2mTEA2fmLGdAOginC9J+57Y0kHQcP3btNkqhPjWjFv9SHMy
+	 Ir7XdbYHqHaaOmFpwVHEDK2uOGNdTKz/gcHFDYMtd2LHO1uWO6zooTmb021G8VEV34
+	 J3WnD0uBYajKg==
+Message-ID: <sashiko-outbox-254866@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU
- free and VM migration
+Subject: Re: [PATCH v4 22/33] iommu/virtio: implement iova_to_phys_length
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yosry Ahmed" <yosry@kernel.org>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261207180843.920630-1-yosry@kernel.org>
-References: <20261207180843.920630-1-yosry@kernel.org>
+To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
+Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
+In-Reply-To: <20261207115651.989223-23-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-23-guanghuifeng@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:19:11 +0000
+Date: Mon, 07 Dec 2026 19:19:31 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,72 +61,71 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] KVM: SEV: nested vmcb02 not cleared from sev_vmcbs[] in
-  svm_free_nested()
-- [Low] KVM: SEV: sev_free_vcpu() passes NULL vmcb01.ptr to tracking
-  clear
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] iommu/virtio: range length overflow in
+  viommu_iova_to_phys_length()
 --
 
-commit 4de9d3fe808fa2c7c67492634f94f2823c8d12be
-Author: Yosry Ahmed <yosry@kernel.org>
+commit 9285b6fe3b3b4b70c9b19b4e2b21ed265b6897d4
+Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
-KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free and VM migration
+iommu/virtio: implement iova_to_phys_length
 
-This commit extracts clearing per-CPU sev_vmcbs[] entries for an ASID into
-a helper and calls it during vCPU teardown and SEV intra-host migration,
-using READ_ONCE()/WRITE_ONCE() for concurrent accesses.
+This commit converts the virtio-iommu driver from iova_to_phys to
+iova_to_phys_length, returning PHYS_ADDR_MAX on translation failure and
+reporting the contiguous mapped length clamped to last_iova.
 
-> diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> index f91a477fbbbbb..d71856b8d3235 100644
-> --- a/arch/x86/kvm/svm/sev.c
-> +++ b/arch/x86/kvm/svm/sev.c
-
-[ ... ]
-
-> @@ -3568,12 +3581,15 @@ void sev_es_unmap_ghcb(struct vcpu_svm *svm)
+> diff --git a/drivers/iommu/virtio-iommu.c b/drivers/iommu/virtio-iommu.c
+> index 7fde3ddf231af..00579e8a0b858 100644
+> --- a/drivers/iommu/virtio-iommu.c
+> +++ b/drivers/iommu/virtio-iommu.c
+> @@ -912,10 +912,12 @@ static size_t viommu_unmap_pages(struct iommu_domai=
+n *domain, unsigned long iova
+>  	return ret ? 0 : unmapped;
+>  }
 > =20
->  void sev_free_vcpu(struct kvm_vcpu *vcpu)
+> -static phys_addr_t viommu_iova_to_phys(struct iommu_domain *domain,
+> -				       dma_addr_t iova)
+> +static phys_addr_t viommu_iova_to_phys_length(struct iommu_domain *domai=
+n,
+> +					       dma_addr_t iova,
+> +					       dma_addr_t last_iova,
+> +					       size_t *mapped_length)
 >  {
-> -	struct vcpu_svm *svm;
-> +	struct vcpu_svm *svm =3D to_svm(vcpu);
-> =20
-> -	if (!is_sev_es_guest(vcpu))
-> +	if (!is_sev_guest(vcpu))
->  		return;
-> =20
-> -	svm =3D to_svm(vcpu);
-> +	__sev_clear_asid_vmcb_tracking(sev_get_asid(vcpu->kvm), svm->vmcb01.ptr=
-);
-
-[Severity: Medium]
-Can this leave a dangling pointer to svm->nested.vmcb02.ptr in
-sd->sev_vmcbs[asid]?
-
-pre_sev_run() stores the active svm->vmcb, which is vmcb02.ptr when a
-vanilla SEV vCPU runs a nested guest.  svm_free_nested() frees vmcb02.ptr
-in svm_vcpu_free() before sev_free_vcpu() runs, and in svm_set_efer() when
-EFER.SVME is cleared, without clearing sd->sev_vmcbs[asid].
-
-If the freed page is reallocated as a VMCB for another vCPU using the same
-ASID, pre_sev_run() could miss a TLB flush.  Clearing vmcb02.ptr from
-sd->sev_vmcbs[asid] in svm_free_nested() before freeing the page when
-is_sev_guest(&svm->vcpu) is true would cover both paths.
+> -	u64 paddr =3D 0;
+> +	u64 paddr =3D PHYS_ADDR_MAX;
+>  	unsigned long flags;
+>  	struct viommu_mapping *mapping;
+>  	struct interval_tree_node *node;
+> @@ -926,6 +928,15 @@ static phys_addr_t viommu_iova_to_phys(struct iommu_=
+domain *domain,
+>  	if (node) {
+>  		mapping =3D container_of(node, struct viommu_mapping, iova);
+>  		paddr =3D mapping->paddr + (iova - mapping->iova.start);
+> +
+> +		/*
+> +		 * The reported length is measured from @iova to the end of
+> +		 * the mapping, clamped to @last_iova.
+> +		 */
+> +		if (mapped_length)
+> +			*mapped_length =3D min_t(size_t,
+> +						 mapping->iova.last - iova + 1,
+> +						 last_iova - iova + 1);
 
 [Severity: Low]
-Does sev_free_vcpu() pass a NULL svm->vmcb01.ptr here on the
-svm_vcpu_create() error path?
+Can this overflow or truncate *mapped_length to 0?
 
-If avic_init_vcpu() or svm_vcpu_alloc_msrpm() fails before svm->vmcb01.ptr
-is assigned, svm_vcpu_create() jumps to error_free_sev and calls
-sev_free_vcpu() with svm->vmcb01.ptr still NULL.
+When iova is 0 and last_iova is ~(dma_addr_t)0, last_iova - iova + 1
+wraps around to 0.  On 32-bit x86 with CONFIG_X86_PAE, dma_addr_t is
+64-bit while size_t is 32-bit, so min_t(size_t, ...) also truncates any
+4 GiB multiple to 0 before comparing.
 
-__sev_clear_asid_vmcb_tracking() treats a NULL vmcb as a wildcard, so this
-wipes sd->sev_vmcbs[asid] on all possible CPUs and forces unnecessary ASID
-TLB flushes for other live vCPUs sharing the ASID.  Guarding the call with
-if (svm->vmcb01.ptr) would avoid this.
+In both cases, a zero *mapped_length triggers WARN_ON_ONCE(!len) in
+iommu_iova_to_phys_length() and fails a valid translation with
+PHYS_ADDR_MAX.  Using iommu_iova_range_len() for the range lengths
+avoids both issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207180843.9206=
-30-1-yosry@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
+23-1-guanghuifeng@linux.alibaba.com?part=3D22
