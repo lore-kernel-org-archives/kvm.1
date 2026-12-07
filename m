@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796674265;
-	b=xqyUofSJu5oAsM6uUII2Mji05jC65dZYCAKDZ3qh3v37QKGnHoz7g2Xi2Tkozi04pDI+
-	 x5ePP6Hpbad3Ku00/Bdng/0OMancgs0sjJRrh+i1ofO/QXWABzgO5K4ouDYf395+I7i8i
-	 a685cY7u5a/4jzbDZUK4kerHdqIJJA/iyXJt71YkI1fr/yAboDEUvpStGcq37exmSk7xD
-	 p7edczY/DRrSsMOcxKGufsq1I+rTZmc7ESPhB2hPjpT1BZFpi2SAJF/RWpam5TnboVLKB
-	 MlFVUjpFH0FcQOc23tQ8D4uBYWZV71ivlphZA/8jnOccdycRr5cdoU2IlU4ONWpJUww==
+	t=1796675044;
+	b=JgUIvejVvevmzxic7s1feW2e+dpyGkOLWCQW/UiewpJahn24i6ifN5TGseWIDpdvAuXP
+	 dT+U42Ybg2uQ0rx8sM88Fx/wznUDw159d8wBHOl+Suj6EdiIuGT4swODdvuAt1PPcDPwD
+	 5ir1cARJwaAg4sB2lVzK0sdVt7pzj0yEADwYgloJiK2nUwo+fKYii+Lyi9/7Nu9K0XXtr
+	 XJzTDxaen6iAGntWXt/TOVlu4upycgXPQoQVXquGvh3lMOUPMtbWxxfvNuKh6i+fnwiRu
+	 ofjzLWsp2EpPeWhZcGDCDdhEIs+gJqmpqb2sawqKryFqvWcwRB/3O4vFvyg2ro75pZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796674265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675044;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=5kfc85QuCSn4MLPeJ1677SYzCNsCW/Y33rBqn+zhR88=;
-	b=urpB3Zi8zCJjNK2Jc6HC7XC55RQaWQ7ggn4c0hGtE30j4hffKSvx4tykPSO5/GLuFOfa
-	 o1EFKDJI4TDC0gmZ+QH6vYuGXUYVKsDuGgD0PeOtHfOeYd4LUUjvyeFMwAFa4ZlxZprFe
-	 btnhgifPlzvG3Ja2uNCRhyHAhq/6BcT3EcYMRsTbW2EY0/ei/8xEewAS+hftMsIXsL49G
-	 v6sm5b6SN8ofj5veMOcafgRDhtpYqheaRgvrnn20NJOkYXkCRgO2gzVOJ2efx2Ln9Bwje
-	 MvoIB5Rkz27dJiLM5cXQ7VZ587jL2k7Uch7TwUJSJU3ksk9XdiMI7tBX1EeXpvo4sTA==
+	bh=P3cfeFv/Vw8OvhB+Tvk1xtqVoLwShkYC4VvICr3thOY=;
+	b=oT8AFCYkgKJRgcphS5xhCuQ2L3QOxyc3oStMmMJs5vzr4C05VGMeaknhn3FYvlZ47Np8
+	 pt1JSFHQcpN8WJSi8mMq+tCGSsT55BvES/SVlscOCbTLi7NWSfCkKY7rH/FRQUVi2IFks
+	 QLSeQ25Wm77rmpVhb+K5LuIIo+UWKr9Vbw5llWAJz1Z5pYh+N7K8AHXZgSxXly4B+InRL
+	 L6IjpHwWnF6sHAvCxd8exYfUwj7OLEDBEkFAgmmLXxTa2G1njmFkgLCdnzd7YSoxWaaJz
+	 p4hipcKvb8rFxtQjG7XLcXLIhak0DCzmEj48hPB0rjcIK36EdSDLsZ+CkwnoX3WrLrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eG9pA/zJ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDZQ3WOu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCEF606A685
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 20:11:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7807606A31C
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 20:24:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eG9pA/zJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D4681F00936;
-	Mon,  7 Dec 2026 20:11:05 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDZQ3WOu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534E71F0093B;
+	Mon,  7 Dec 2026 20:24:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796674265;
-	bh=5kfc85QuCSn4MLPeJ1677SYzCNsCW/Y33rBqn+zhR88=;
+	s=k20260515; t=1796675044;
+	bh=P3cfeFv/Vw8OvhB+Tvk1xtqVoLwShkYC4VvICr3thOY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eG9pA/zJ4zgiyETlnx4W/VN3z6VfuwO3Jx9fVZ7M3dgZQPxduz4GtvLpPt8mq9ycD
-	 dmH/Pe6leK679Fi9SvM3hyTiLKRG/sLYT10SGqkKoV1f1K/MzUu2A94izRVb0QfQHe
-	 Kt++ztssamDjGlpB/7ILrzkG5IFLlrTC1Iock5NnNXx42iZq/svl1wVBAuET6c5jiR
-	 JnS4A1Ag7cUz44v7eBx40Z5zRJYDP9WBh1OmruKYEhfQWti9IuVs/iW6kAnhNqJaZ1
-	 eTBLvjKGFdhBCbME2qSQerFGqJMLf68m7IYx9nQ5UkhiDXfuSYGH2CUS91RdmyUW9k
-	 V45IQ/OHPXMww==
-Message-ID: <sashiko-outbox-254981@kernel.org>
+	b=gDZQ3WOuQWFCEHkgIGzKFXKHuzeaYW1YC9Z2ILAvKgM1wmapT1uRif9nQgw0lTEqc
+	 9RlBbxQmGO5059l5o7T5w8mFXRVWKYVPODqknXot6I6cR/rpE1oP2r1DEhp18AapO7
+	 mPHkEvV/hnvpG/uCn3Gluqh48lG2End3f7CxZVoTlvKbveGA5tWW2gTA5nUxfRtyq9
+	 RbX98ps7argW7FhTge/lxiX+gPqnxAEeveSuFHkLO9kt6SowJC9TH736/R6UnkbrJx
+	 eV082F9pHFU0fkV40eP0QuNoQeksSF8a8qRXU6ZxtmlU9KAxIxYrWcu584c+nTx5TY
+	 pol54hUxlx0oA==
+Message-ID: <sashiko-outbox-255009@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 25/33] iommufd: use iova_to_phys_length for efficient
- unmap and phys lookup
+Subject: Re: [PATCH v4 26/33] iommufd/selftest: add kunit tests for
+ iommu_iova_to_phys_length
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
 Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-26-guanghuifeng@linux.alibaba.com>
+In-Reply-To: <20261207115651.989223-27-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
  <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-26-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-27-guanghuifeng@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 20:11:04 +0000
+Date: Mon, 07 Dec 2026 20:24:03 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,318 +62,140 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] iommufd: iopt_area_unpin_domain() queries already-unmapped
-  IOVAs on carry
-- [Medium] iommufd: batch_last_index underflow on empty-batch error in
-  unpin path
-- [Medium] iommufd: 2x page-table walks on 4K pages via
-  iommu_iova_to_phys_length()
-- [Medium] iommufd: batch_from_domain() walks and discards full spans at
-  full batches
-- [Low] iommufd: 32-bit batch->total_pfns overflow in
-  batch_from_domain() loop
-- [Low] iommufd: duplicated domain-lookup and unpin logic in pages.c
+- [Low] iommufd/selftest: iova_to_phys_length KUnit tests misplaced in
+  selftest.c
+- [Low] iommufd/selftest: unowned hardcoded PA corrupts
+  IOMMU_DEBUG_PAGEALLOC counts
+- [Low] iommufd/selftest: inaccurate WARN_ON comment in
+  mock_hw_queue_init_phys()
 --
 
-commit f22b3088c2774f72fb1543cba356d8aaff0be7d4
+commit 2d5eccf60c603e824c27dee6dc570a78fa04ef6c
 Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
-iommufd: use iova_to_phys_length for efficient unmap and phys lookup
+iommufd/selftest: add kunit tests for iommu_iova_to_phys_length
 
-This commit converts batch_from_domain(), raw_pages_from_domain(), and
-iopt_get_phys() to use iommu_iova_to_phys_length() so contiguous spans are
-resolved in a single lookup instead of per-page walks.  It also propagates
-translation failures as -ENOENT across the domain-reading and unpinning
-paths.
+This commit adds KUnit tests for iommu_iova_to_phys_length() in
+drivers/iommu/iommufd/selftest.c behind a new
+IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST Kconfig option, and updates a comment in
+mock_hw_queue_init_phys().
 
-> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
-> index fcdbde007a9ab..54802f7b794e8 100644
-> --- a/drivers/iommu/iommufd/pages.c
-> +++ b/drivers/iommu/iommufd/pages.c
-> @@ -403,69 +403,185 @@ static bool batch_add_pfn(struct pfn_batch *batch,=
- unsigned long pfn)
->   * Fill the batch with pfns from the domain. When the batch is full, or =
-it
->   * reaches last_index, the function will return. The caller should use
->   * batch->total_pfns to determine the starting point for the next iterat=
-ion.
-> + *
-> + * Returns 0 on success or -ENOENT if the domain cannot translate an iov=
-a.
->   */
-> -static void batch_from_domain(struct pfn_batch *batch,
-> -			      struct iommu_domain *domain,
-> -			      struct iopt_area *area, unsigned long start_index,
-> -			      unsigned long last_index)
-> +static int batch_from_domain(struct pfn_batch *batch,
-> +			     struct iommu_domain *domain,
-> +			     struct iopt_area *area,
-> +			     unsigned long start_index,
-> +			     unsigned long last_index)
->  {
-
-[ ... ]
-
-> +		phys =3D iommu_iova_to_phys_length(domain, iova,
-> +						 last_iova, &len);
-> +		if (WARN_ON_ONCE(phys =3D=3D PHYS_ADDR_MAX))
-> +			return -ENOENT;
-
-[Severity: Medium]
-Does calling iommu_iova_to_phys_length() in a loop double page-table walks
-for fragmented 4KB mappings?
-
-For every span that does not reach last_iova, iommu_iova_to_phys_length()
-probes iova + len to check whether the next page is physically contiguous:
-
-drivers/iommu/iommu.c:iommu_iova_to_phys_length() {
-    ...
-	while (len < range_len) {
-		...
-		if (domain->ops->iova_to_phys_length) {
-			next_phys =3D domain->ops->iova_to_phys_length(domain,
-								     next_iova,
-								     last_iova,
-								     &next_len);
-			if (next_phys =3D=3D PHYS_ADDR_MAX)
-				break;
-		} else {
-    ...
-		if (phys > PHYS_ADDR_MAX - len || next_phys !=3D phys + len)
-			break;
-    ...
-}
-
-When the next page is discontiguous, next_phys and next_len are discarded,
-and the loop here immediately translates that exact same iova again.  Across
-N non-contiguous 4KB pages, this turns N lookups into 2N - 1 walks (doubling
-multi-level page-table walks on io-pgtable-arm and generic_pt, and doubling
-mappings_lock acquisitions on virtio-iommu).  raw_pages_from_domain() has
-the same regression.
-
-[ ... ]
-
-> +		/*
-> +		 * The npfns counter in the batch is a u32, add the span in
-> +		 * segments when it is too large. When the batch is full the
-> +		 * caller will come back with a new batch.
-> +		 */
-> +		for (i =3D 0; i < npages;) {
-> +			u32 nr =3D min_t(unsigned long, npages - i, MAX_NPFNS);
+> diff --git a/drivers/iommu/iommufd/Kconfig b/drivers/iommu/iommufd/Kconfig
+> index 6c3bea83631b5..c8283067ce488 100644
+> --- a/drivers/iommu/iommufd/Kconfig
+> +++ b/drivers/iommu/iommufd/Kconfig
+> @@ -60,4 +60,17 @@ config IOMMUFD_TEST
+>  	help
+>  	  This is dangerous, do not enable unless running
+>  	  tools/testing/selftests/iommu
 > +
-> +			if (!batch_add_pfn_num(batch, PHYS_PFN(phys) + i, nr,
-> +					       BATCH_CPU_MEMORY))
-> +				return 0;
-> +			i +=3D nr;
-> +		}
+> +config IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST
+> +	bool "IOMMUFD iova_to_phys_length KUnit tests"
+> +	depends on IOMMUFD_TEST
+> +	depends on KUNIT=3Dy
+> +	default n
+> +	help
+> +	  Enable KUnit tests for the iova_to_phys_length API using the
+> +	  IOMMUFD mock domain, covering unaligned iova, truncation at a
+> +	  physical discontiguity, clamping to last_iova and unmapped iova.
+> +	  Requires KUNIT to be built-in.
+> +
+> +	  If unsure, say N.
+>  endif
 
 [Severity: Low]
-Can this splitting loop overflow the 32-bit batch->total_pfns counter?
+Should these tests live in drivers/iommu/generic_pt/kunit_iommu_pt.h
+under CONFIG_IOMMU_PT_KUNIT_TEST instead of drivers/iommu/iommufd/selftest.=
+c?
 
-struct pfn_batch defines total_pfns as an unsigned int (the same 32-bit
-maximum as MAX_NPFNS), and batch_add_pfn_num() adds nr to batch->total_pfns
-without checking for overflow.  Whenever npages exceeds MAX_NPFNS, adding a
-second segment into the same batch wraps batch->total_pfns modulo 2^32,
-corrupting index advancement in pfn_reader_next() and unmap/unpin bounds in
-iopt_area_unpin_domain().
+None of the four test cases exercise IOMMUFD paths; they only map, query,
+and unmap a generic_pt mock domain.  Making IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST
+a bool with depends on KUNIT=3Dy and default n prevents KUNIT_ALL_TESTS,
+kunit.py --alltests, and KUNIT=3Dm builds from running them.
 
-Also, when batch->end =3D=3D batch->array_size and batch->npfns[end - 1] is
-non-zero, passing nr > MAX_NPFNS - batch->npfns[end - 1] makes
-batch_add_pfn_num() return false immediately instead of partially filling
-the remaining space in the last slot.  Capping nr by
-UINT_MAX - batch->total_pfns (or widening total_pfns to unsigned long) would
-avoid the overflow.
+Extending IOMMU_PT_KUNIT_TEST instead would test iommu_iova_to_phys_length()
+across all enabled generic_pt formats (not just mock) and integrate with
+standard KUnit tooling without tying the tests to CONFIG_IOMMUFD_TEST.
 
-[ ... ]
-
-> +static int raw_pages_from_domain(struct iommu_domain *domain,
-> +				 struct iopt_area *area,
-> +				 unsigned long start_index,
-> +				 unsigned long last_index,
-> +				 struct page **out_pages)
->  {
-
-[ ... ]
-
-> +		for (i =3D 0; i < npages; i++)
-> +			*(out_pages++) =3D pfn_to_page(PHYS_PFN(phys) + i);
-> +
-> +		start_index +=3D npages;
-> +		iova +=3D npages * PAGE_SIZE - page_offset;
->  		page_offset =3D 0;
-> -		start_index++;
->  	}
-> -	return out_pages;
-> +	return 0;
->  }
+> diff --git a/drivers/iommu/iommufd/selftest.c b/drivers/iommu/iommufd/sel=
+ftest.c
+> index 7182759996d02..62191fdc61684 100644
+> --- a/drivers/iommu/iommufd/selftest.c
+> +++ b/drivers/iommu/iommufd/selftest.c
+> @@ -743,7 +743,7 @@ static int mock_hw_queue_init_phys(struct iommufd_hw_=
+queue *hw_queue, u32 index,
+> =20
+>  	/*
+>  	 * Test to catch a kernel bug if the core converted the physical address
+> -	 * incorrectly. Let mock_domain_iova_to_phys() WARN_ON if it fails.
+> +	 * incorrectly. Let iommu_iova_to_phys() WARN_ON if it fails.
+>  	 */
+>  	if (base_addr_pa !=3D iommu_iova_to_phys(&mock_viommu->s2_parent->domai=
+n,
+>  					       hw_queue->base_addr)) {
 
 [Severity: Low]
-This isn't a bug, but raw_pages_from_domain() duplicates the
-iommu_iova_to_phys_length() lookup, page_offset normalization, and npages
-stepping logic from batch_from_domain() almost verbatim, differing only in
-how each (pfn, npages) span is recorded.  The new if (rc) flush block at the
-end of iopt_area_unpin_domain() also duplicates the loop body's unmap,
-unpin, and carry tail.  Extracting a small shared helper for resolving the
-next contiguous CPU-page PFN span would keep both paths from diverging.
+Is this updated comment accurate?  Neither iommu_iova_to_phys() nor its
+generic_pt backend emits a WARN_ON() on translation failure; they return
+0 or PHYS_ADDR_MAX silently.  This unrelated comment change is also not
+mentioned in the commit message.
 
->  /* Continues reading a domain until we reach a discontinuity in the pfns=
-. */
-> -static void batch_from_domain_continue(struct pfn_batch *batch,
-> -				       struct iommu_domain *domain,
-> -				       struct iopt_area *area,
-> -				       unsigned long start_index,
-> -				       unsigned long last_index)
-> +static int batch_from_domain_continue(struct pfn_batch *batch,
-> +				      struct iommu_domain *domain,
-> +				      struct iopt_area *area,
-> +				      unsigned long start_index,
-> +				      unsigned long last_index)
->  {
->  	unsigned int array_size =3D batch->array_size;
-> +	int rc;
-> =20
->  	batch->array_size =3D batch->end;
-> -	batch_from_domain(batch, domain, area, start_index, last_index);
-> +	rc =3D batch_from_domain(batch, domain, area, start_index, last_index);
->  	batch->array_size =3D array_size;
-> +	return rc;
+[ ... ]
+
+> @@ -2270,3 +2270,182 @@ void iommufd_test_exit(void)
 >  }
-
-[Severity: Medium]
-Will batch_from_domain() now walk and discard entire contiguous physical
-spans at full-batch boundaries and in batch_from_domain_continue()?
-
-Previously, hitting a full batch or probing past a hole with
-batch->array_size =3D=3D batch->end did a single-page iommu_iova_to_phys() =
-call
-and exited immediately.  Now batch_from_domain() always passes a non-NULL
-&len to iommu_iova_to_phys_length(), walking the entire maximal contiguous
-span up to last_iova before batch_add_pfn_num() rejects it.
-
-Because batch_from_domain() does not stop once batch->end =3D=3D batch->arr=
-ay_size
-after consuming a maximal span, it walks and discards the next contiguous
-span; pfn_reader_next() then re-enters pfn_reader_fill_span() ->
-batch_from_domain() on the already-full batch to detect fullness, walking
-and discarding that same span a second time before the next
-pfn_reader_next() call walks it a third time.  Similarly,
-batch_from_domain_continue() walks the entire contiguous region inside a
-skipped access_itree span whenever last_index + 1 is discontiguous with the
-hole.  Stopping once batch->end =3D=3D batch->array_size after a maximal sp=
-an,
-and probing with mapped_length =3D=3D NULL first when entered with
-batch->end =3D=3D batch->array_size, would avoid these discarded walks.
-
-[ ... ]
-
-> @@ -1694,8 +1810,10 @@ iopt_area_unpin_domain(struct pfn_batch *batch, st=
-ruct iopt_area *area,
->  		       unsigned long *unmapped_end_index,
->  		       unsigned long real_last_index)
->  {
-> +	unsigned long batch_last_index;
-> +	int rc =3D 0;
-> +
->  	while (start_index <=3D last_index) {
-> -		unsigned long batch_last_index;
 > =20
->  		if (*unmapped_end_index <=3D last_index) {
->  			unsigned long start =3D
-> @@ -1706,9 +1824,11 @@ iopt_area_unpin_domain(struct pfn_batch *batch, st=
-ruct iopt_area *area,
->  				WARN_ON(*unmapped_end_index -
->  						batch->total_pfns !=3D
->  					start_index);
-> -			batch_from_domain(batch, domain, area, start,
-> -					  last_index);
-> +			rc =3D batch_from_domain(batch, domain, area, start,
-> +					       last_index);
->  			batch_last_index =3D start_index + batch->total_pfns - 1;
-> +			if (WARN_ON(rc))
-> +				break;
->  		} else {
->  			batch_last_index =3D last_index;
->  		}
-> @@ -1726,10 +1846,13 @@ iopt_area_unpin_domain(struct pfn_batch *batch, s=
-truct iopt_area *area,
->  		 * batch.
->  		 */
->  		if (batch_last_index =3D=3D last_index &&
-> -		    last_index !=3D real_last_index)
-> -			batch_from_domain_continue(batch, domain, area,
-> -						   last_index + 1,
-> -						   real_last_index);
-> +		    last_index !=3D real_last_index) {
-> +			rc =3D batch_from_domain_continue(batch, domain, area,
-> +							last_index + 1,
-> +							real_last_index);
-> +			if (WARN_ON(rc))
-> +				break;
-> +		}
-
-[Severity: Medium]
-Can batch_from_domain_continue() be called here on IOVAs that were already
-unmapped by an earlier carry?
-
-Suppose a physically contiguous area (for example, a 2MB hugepage covering
-indices [0, 15]) has two disjoint used spans in domains_itree or
-access_itree, leaving holes [0, 1] and [4, 5].  On hole [0, 1],
-batch_from_domain_continue() reads the contiguous remainder [2, 15], unmaps
-[0, 15], sets *unmapped_end_index =3D 16, and carries [2, 15].  After
-batch_skip_carry() skips [2, 3], hole [4, 5] enters with
-*unmapped_end_index =3D 16, takes the else branch (setting
-batch_last_index =3D 5), and still satisfies
-batch_last_index =3D=3D last_index && last_index !=3D real_last_index.
-
-Previously, querying index 6 silently returned 0 and failed to merge.  Now
-iommu_iova_to_phys_length() returns PHYS_ADDR_MAX, firing WARN_ON_ONCE() in
-batch_from_domain() and a repeatable WARN_ON(rc) here during normal
-unmap/unpin (panicking systems running with panic_on_warn=3D1).  Guarding t=
-his
-call with *unmapped_end_index <=3D batch_last_index avoids querying
-already-unmapped IOVAs.
+>  MODULE_IMPORT_NS("GENERIC_PT_IOMMU");
+> +
+> +#ifdef CONFIG_IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST
+> +#include <kunit/test.h>
+> +
+> +#define IOVA_TO_PHYS_LENGTH_IOVA	MOCK_APERTURE_START
+> +#define IOVA_TO_PHYS_LENGTH_PA		((phys_addr_t)0x10000000ULL)
 
 [ ... ]
 
-> +	if (rc) {
-> +		if (*unmapped_end_index <=3D batch_last_index) {
-> +			iopt_area_unmap_domain_range(area, domain,
-> +						     *unmapped_end_index,
-> +						     start_index +
-> +						     batch->total_pfns - 1);
-> +			*unmapped_end_index =3D start_index + batch->total_pfns;
-> +		}
+> +static void iova_to_phys_length_discontig_test(struct kunit *test)
+> +{
+> +	struct iova_to_phys_length_priv *priv =3D test->priv;
+> +	struct iommu_domain *domain =3D &priv->mock->domain;
+> +	dma_addr_t iova =3D IOVA_TO_PHYS_LENGTH_IOVA;
+> +	size_t len =3D 0;
+> +	phys_addr_t phys;
 > +
-> +		/* unpin must follow unmap */
-> +		batch_unpin(batch, pages, 0,
-> +			    batch_last_index - start_index + 1);
-> +		batch_clear_carry(batch,
-> +				  *unmapped_end_index - batch_last_index - 1);
-> +	}
+> +	KUNIT_ASSERT_EQ(test, iommu_map(domain, iova,
+> +					IOVA_TO_PHYS_LENGTH_PA, PAGE_SIZE,
+> +					IOMMU_READ | IOMMU_WRITE,
+> +					GFP_KERNEL),
+> +			0);
+> +	/* Leave a granule sized gap in the physical addresses. */
+> +	KUNIT_ASSERT_EQ(test, iommu_map(domain, iova + PAGE_SIZE,
+> +					IOVA_TO_PHYS_LENGTH_PA +
+> +						PAGE_SIZE + MOCK_PAGE_SIZE,
+> +					PAGE_SIZE, IOMMU_READ | IOMMU_WRITE,
+> +					GFP_KERNEL),
+> +			0);
 
-[Severity: Medium]
-Does batch_last_index underflow to ULONG_MAX if batch_from_domain() fails
-with an empty batch at start_index =3D=3D 0?
+[Severity: Low]
+Can mapping the hardcoded physical address IOVA_TO_PHYS_LENGTH_PA
+(0x10000000ULL) corrupt IOMMU_DEBUG_PAGEALLOC refcounts on live RAM pages?
 
-When batch_from_domain() returns -ENOENT with batch->total_pfns =3D=3D 0 and
-start_index =3D=3D 0, batch_last_index =3D start_index + batch->total_pfns =
-- 1
-underflows to ULONG_MAX.  The check *unmapped_end_index <=3D batch_last_ind=
-ex
-then evaluates true (0 <=3D ULONG_MAX) and calls
-iopt_area_unmap_domain_range(area, domain, 0, ULONG_MAX).
+iommu_map() calls iommu_map_nosync() -> iommu_debug_map(), which
+increments the page_ext refcount for online RAM pages in that range when
+iommu.debug_pagealloc=3D1 is enabled.  If the real owner frees those pages
+while mapped, __iommu_debug_check_unmapped() fires a spurious WARN_ON().
 
-In iopt_area_index_to_iova_last(), (ULONG_MAX + 1) * PAGE_SIZE wraps to 0,
-so when area->page_offset is non-zero the unmap length passed to
-iommu_unmap_nofail() wraps to (unsigned long)(-area->page_offset), unmapping
-unrelated IOVA ranges in the domain.  Even when start_index > 0 and
-*unmapped_end_index < start_index, this unmaps
-[*unmapped_end_index, start_index - 1] despite zero PFNs in the batch.
-Guarding this error flush on batch->total_pfns !=3D 0 prevents the underflow
-and invalid unmap.
+In addition, if the second iommu_map() in iova_to_phys_length_discontig_tes=
+t()
+fails, KUNIT_ASSERT_EQ() aborts before iommu_unmap() runs, and
+iova_to_phys_length_test_exit() destroys the domain directly via
+mock_domain_free(), permanently leaking the first mapping's debug refcount.
+
+Allocating backing pages owned by the test and registering an unmap
+cleanup with kunit_add_action_or_reset() would avoid both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D25
+23-1-guanghuifeng@linux.alibaba.com?part=3D26
