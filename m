@@ -1,69 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643879;
-	b=XBjKDOYAfgcX9DLyTJPbu04wmzpihNRuOBlsvBiccLyRVa0PlEbBSw/d4GrVaO9h2Sie
-	 Kxo5uAEQLaWYTw+4jRNBVR5qYRzM4HOLEr+LnX35SiUaYXFfxY5Lf5ryMniaEcbE1MwvM
-	 5aXh45b1GlfrpZCHb0X9bxWA9PNw9FrfKB7cEODMOosf/gSWDvPodpfKbcYS6Z4T6C4Mx
-	 K4zduuYJRN3yyeb5pGtxSRQ2a9kEOQOv0ZjDE/aBC0SU06qqA7nf0pCKRmcmQNmbaoyaG
-	 uRkQppB+yiAoKdAiACDc87HFrIAdEU/256gkIYyl0mSJks54uXYkeg+/n2NvJOy6dpg==
+	t=1796644110;
+	b=bBbeb94hxFDTlqzn4E81rx09qVlxk2/YDP535A115QAOqCrtAMZxRXAAftRGYowsTANn
+	 1y4pTravODppAUKI5YP4YwEKkRvkYBTG9eEuxVE4TtAZFpcJo0/si2vsKbqvT6k0xVhvg
+	 sBVPDl/SOPUtn0AiuH89uaPGSnJIXWNuWpEefo3PdrDg/4sc+8g49NZgZihH40bcitqNx
+	 OnDWutu4Bp4UYQ/6AnMrizvSQhPpMKZqiGB49ZEr4MuK2Js9kBmAF+EW+a+5sJLhG449V
+	 4b80rVQgpCFjDdAnThz50ZeZSoNsLP5W8pYAJIQUgJvyYxcEdlQho4hiOpPubTuiBXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643879;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=2mbWLDBfP9GU7YCE81czj0uITcHRCXLtAmMjwj7/u8M=;
-	b=g/J90i9mSvT+BRBFJSzvaDVTcriSheQMIGy7p6i460TR1WwUS0OdIkDSl7J5bxNTX14u
-	 RlzwiU52LUSv31UnPZxxMkHqv2VTxvVptftUwF53l4/q97om9emv/QOVPhWdaFgM1b2T6
-	 mfuGgZv/Cb3MHTebYzSu9IybZOXMAWaglAfIhZaaMZ0u2VZYOJJuuqlzmCS3B686klm/I
-	 MAm3+elUlRgwZxsnJURka6XJGX7Did7e6iHsJOxnR+nQSi48/QC3Fhucn19UfyddDffpR
-	 fLExApq8lcqZNl7E+JsZEmvKtyB394ZkBiDSkqNcO4rJXpBdxY4r3CVvUgFK6TXKPvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644110;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
+	bh=akwWTevsrZyHwadJKy3t5kqstgDX5+aGJHVYB4vBGIw=;
+	b=v4PmRQ91A2FZOLjMHzu3gYQW8H6NYBId9xZBfItA2qJqkTBIMkwvQxau7fONaa5wpACV
+	 Xcnvccso2t13lj3FX1TikzadXtsxg1jWZVPRG3JEykFah1jSUvf8qS8e7IfnzPs7BKKR3
+	 j6uMnaZkng44w8v3COpJutBZO+Q+zZeGOi4e+mVMrorsoHY/28vlcF2RmbESwUtz45J8E
+	 /P/uvunJTGRmt2RWN1Z8HhXzWfgmRveZEp10XS5ija79M8+MXsRs7yHoOUcM0w0OFPiED
+	 w2IIw5Rz6lSgPLVTd3tswdUoQYmBLlu2AzjHDKvP1/er0+kpQGJhrTz13g3apydZ1jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bHLV9uMC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=w0ksrWQG;
+	arc=none smtp.remote-ip=113.46.200.216
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11493606A31D;
-	Mon,  7 Dec 2026 11:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1BB606A31D;
+	Mon,  7 Dec 2026 11:48:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C1BB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bHLV9uMC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E12FA1F00936;
-	Mon,  7 Dec 2026 11:44:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796643878;
-	bh=2mbWLDBfP9GU7YCE81czj0uITcHRCXLtAmMjwj7/u8M=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bHLV9uMCnD+21j/BiEPorMXDoZSgywxbVzgGLuoqCbSWI+H++actI6tDs8KsyVfpz
-	 9FpadsaStyFAkAd2PVkxPDjZ8fx7fh7CXMFrZNE18D1CsMzr5MX4ui1x4lP40vQZ7q
-	 XMg6nIMFKr6kE103c4QGNhjgynx+ouxm4PbGbK3cvkRunhdPsPig7udaXEiUJGte5/
-	 uqBLUmpOMRzLzeHcAZgD45Z92t9fP/0o1KMUBUZQCLLbcbj8/4UbVV9YQCUIwzmEc8
-	 HZ8YKCphrE69hC2aRhPiQTcqjftYL777kdOuFz+tYwUZhVB6s/mK9aBHiUH79DV7Af
-	 oUxaddnj4ysgg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaX92-000000086b6-12CN;
-	Mon, 07 Dec 2026 11:44:36 +0000
-Date: Mon, 07 Dec 2026 11:44:35 +0000
-Message-ID: <86fqw9wc0s.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: kvmarm@lists.linux.dev,	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,	Joey Gouly <joey.gouly@arm.com>,	Suzuki K Poulose
- <suzuki.poulose@arm.com>,	Oliver Upton <oliver.upton@linux.dev>,	Zenghui Yu
- <yuzenghui@huawei.com>,	Karthik Bhargavan <karthik@pereq.eu>,
-	=?UTF-8?B?Q2zDqW1lbnQ=?= Blaudeau <clement@cryspen.com>
-Subject: Re: [PATCH v2 09/16] KVM: arm64: Report faults from S1 walk setup at the expected start level
-In-Reply-To: <awk7z5-ZlzQDqfcz@stanley.mountain>
-References: <20250915114451.660351-1-maz@kernel.org>
-	<20250915114451.660351-10-maz@kernel.org>
-	<awk7z5-ZlzQDqfcz@stanley.mountain>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=w0ksrWQG
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=akwWTevsrZyHwadJKy3t5kqstgDX5+aGJHVYB4vBGIw=;
+	b=w0ksrWQGgVpgm0KgN6QJ1emS68gvb04sBXv6WcWDZ2Cb4ve5x2EI1/3LYVTg2iA1ur47Ictfx
+	eCsvb7bPlLTWLXxh3zZsh16q94cTvB7SmQ0y9AaKEBRC+wc++HiY3+Xcaz3zHgJaK/ZjVheEAwW
+	8S/MdYXhQ8/HxfetYH7ASxg=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jjgLt1l2Mz1T4Lk;
+	Mon,  7 Dec 2026 19:47:18 +0800 (CST)
+Received: from kwepemo500009.china.huawei.com (unknown [7.202.194.199])
+	by mail.maildlp.com (Postfix) with ESMTPS id 526F72017D;
+	Mon,  7 Dec 2026 19:48:25 +0800 (CST)
+Received: from localhost.localdomain (10.50.163.32) by
+ kwepemo500009.china.huawei.com (7.202.194.199) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 19:48:24 +0800
+From: Chengwen Feng <fengchengwen@huawei.com>
+To: <alex@shazbot.org>, <jgg@ziepe.ca>, <helgaas@kernel.org>
+CC: <wathsala.vithanage@arm.com>, <wei.huang2@amd.com>, <zhipingz@meta.com>,
+	<wangzhou1@hisilicon.com>, <wangyushan12@huawei.com>,
+	<liuyonglong@huawei.com>, <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>
+Subject: [PATCH v23 02/14] PCI/TPH: Fix tph_enabled concurrent update race by bitfield packing
+Date: Mon, 7 Dec 2026 19:48:06 +0800
+Message-ID: <20261207114818.44003-3-fengchengwen@huawei.com>
+X-Mailer: git-send-email 2.17.1
+In-Reply-To: <20261207114818.44003-1-fengchengwen@huawei.com>
+References: <20261207114818.44003-1-fengchengwen@huawei.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,112 +69,45 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: dan@pereq.eu, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, joey.gouly@arm.com, suzuki.poulose@arm.com, oliver.upton@linux.dev, yuzenghui@huawei.com, karthik@pereq.eu, clement@cryspen.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ kwepemo500009.china.huawei.com (7.202.194.199)
 
-On Fri, 27 Nov 2026 08:14:07 +0000,
-Dan Carpenter <dan@pereq.eu> wrote:
-> 
-> Hi Marc,
-> 
-> On Mon, Sep 15, 2025 at 12:44:44PM +0100, Marc Zyngier wrote:
-> > Translation faults from TTBR must be reported on the start level,
-> > and not level-0. Enforcing this requires moving quite a lot of
-> > code around so that the start level can be computed early enough
-> > that it is usable.
-> > 
-> 
-> [ snip ]
-> 
-> > @@ -351,12 +351,17 @@ static int setup_s1_walk(struct kvm_vcpu *vcpu, struct s1_walk_info *wi,
-> >  
-> >  	return 0;
-> >  
-> > -addrsz:				/* Address Size Fault level 0 */
-> > +addrsz:
-> > +	/*
-> > +	 * Address Size Fault level 0 to indicate it comes from TTBR.
-> > +	 * yes, this is an oddity.
-> > +	 */
-> >  	fail_s1_walk(wr, ESR_ELx_FSC_ADDRSZ_L(0), false);
-> >  	return -EFAULT;
-> >  
-> > -transfault_l0:			/* Translation Fault level 0 */
-> > -	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(0), false);
-> > +transfault:
-> > +	/* Translation Fault on start level */
-> > +	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(wi->sl), false);
->                                              ^^^^^^
-> Switching this from 0 to wi->sl was obvoiusly done deliberately but Pereq
-> is trying to do formal verification based on reading the ARM docs and
-> matching it with the kernel and the AArch64.AArch64_S1Translate() pseudo
-> code uses a zero here.
+Split tph_enabled from shared pci_dev bitfield into spare bit of tph_cap's
+u16: tph_cap is immutable post-enumeration (15 bits for offset), remaining
+1 bit stores tph_enabled. Removes cross-bitfield concurrent write hazards
+highlighted by Sashiko after VFIO TPH exposure. No functional changes.
 
-One word of advise: you shouldn't blindly trust the pseudocode unless
-it completely aligns with what the text says (it doesn't always).
+Fixes: f69767a1ada3 ("PCI: Add TLP Processing Hints (TPH) support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chengwen Feng <fengchengwen@huawei.com>
+---
+ include/linux/pci.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> 
-> >  	return -EFAULT;
-> >  }
-> 
-> Part of the issue is that wi->sl can be totally bogus.
-> 
->    274          ia_bits = get_ia_size(wi);
->                                       ^^
-> ia_bits is based on wl->txsz
-> 
->    275  
->    276          /* AArch64.S1StartLevel() */
->    277          stride = wi->pgshift - 3;
->    278          wi->sl = 3 - (((ia_bits - 1) - wi->pgshift) / stride);
-> 
-> so wi->sl is based on ->txsx and the "- wi->pgshift" subtract can
-> underflow.  We check txsz if is invalid later "if (wi->txsz > 39)" etc
-> but we still end up using the original "wi->sl" invalid start level.
-> 
-> If we made invalid values of ->txsz use zero that would fix my test
-> cases but it still wouldn't match the doc.
-
-I really think you are correct here. I just went through all the
-references in the code, and in all cases the reported level is 0.
-This makes me wonder how this is supposed to work with LVA2 and a
-start-level equal to -1, but I can't say I care about LVA in
-general...
-
-The hack below should do the trick.
-
-My recollection is that this was introduced as part of the level
-reporting as part of a injecting an SEA on a failed S1PTW. But a
-failure can only happen if at least one memory access was performed,
-and if that's the case, then we've already been past the setup phase
-which doesn't perform any actual walk.
-
-In the end, this patch was complete nonsense, and I should have my
-head checked...
-
-Thanks,
-
-	M.
-
-diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
-index 30d8f062b2c29..9884c4afa36cb 100644
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -422,8 +422,8 @@ static int setup_s1_walk(struct kvm_vcpu *vcpu, struct s1_walk_info *wi,
- 	return -EFAULT;
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 8d983dcb1eba..2d113848c19e 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -480,7 +480,6 @@ struct pci_dev {
+ 	unsigned int	ats_enabled:1;		/* Address Translation Svc */
+ 	unsigned int	pasid_enabled:1;	/* Process Address Space ID */
+ 	unsigned int	pri_enabled:1;		/* Page Request Interface */
+-	unsigned int	tph_enabled:1;		/* TLP Processing Hints */
+ 	unsigned int	fm_enabled:1;		/* Flit Mode (segment captured) */
+ 	unsigned int	is_managed:1;		/* Managed via devres */
+ 	unsigned int	is_msi_managed:1;	/* MSI release via devres installed */
+@@ -605,7 +604,8 @@ struct pci_dev {
+ 	struct gpio_desc *wake;		/* WAKE# GPIO */
  
- transfault:
--	/* Translation Fault on start level */
--	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(wi->sl), false);
-+	/* Translation Fault on level 0 */
-+	fail_s1_walk(wr, ESR_ELx_FSC_FAULT_L(0), false);
- 	return -EFAULT;
- }
- 
-
+ #ifdef CONFIG_PCIE_TPH
+-	u16		tph_cap;	/* TPH capability offset */
++	u16		tph_cap:15;	/* TPH capability offset */
++	u16		tph_enabled:1;	/* Whether TPH is enabled */
+ 	u8		tph_mode;	/* TPH mode */
+ 	u8		tph_req_type;	/* TPH requester type */
+ #endif
 -- 
-Without deviation from the norm, progress is not possible.
+2.17.1
+
