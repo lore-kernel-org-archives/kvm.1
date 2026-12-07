@@ -1,57 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649281;
-	b=tEk+OGfclwff4NedXppEisyI+s0S7MPvbBUDCigzj3xW0TmBRoCAtQX0RfPqFIT7w4QN
-	 XG2hftPXBmh/JId1INikuVpGTzPyrNaqwtgY8Op2YVfZvhPSctx5B14OA71nshGJ5WCSq
-	 Kcq/n7ZmrEX7aI1j3ApWfnGd7Dtj0wpq+gJpEHzAIkklwzsJSrncakbo2EXD7q0YZAGJ3
-	 Nfh599MKlEMiQofkUIDCDq4AK3zCO2IOfvq1EBrvWt83gDrOYqQ+RB2ZohWEKtiGV6xR7
-	 XJC8mwDxlgDZ4y7Bf04RTWx5GL5MW6BTwWUaSyE3m7lWjvFjsZG/Ierdxz+qyP4L3Yg==
+	t=1796649280;
+	b=2w7E+MtnSs4cJ5pJvIYEBolQFNYOrNqo9oxS2YZuO7UaooFZMLpN+SavQ3Xps5t7hy0d
+	 s2HeFi/hifScF7Si+1IWqzKMPtYqFwkJu3PZxc9wBIwzKBdEbpH21TW53y+zmRCud4L7V
+	 ClNYqjF1a4UuRTlTwwQ1U5Gg2vk+nqxaUiR4MVnKfRaunfxu5tesVLJYIf3BWe7B4r9nn
+	 lYMrtNSPnBuA+EltJxzEfnc5fHDdXPBfMAf4/1S/A+jvDjmXAyZZ/rckAFiXRfR42xRt5
+	 e4CFc0awNKAWmVQuS2nYI6WxLX15vJpQLbslz4YBhxJrS0V1exKsi9V2fh2wuJmWpYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649281;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YbIzn8o8sdPDrdWm9lG8GN0H4Ef0UoaUCerWveMKJlk=;
-	b=x8wz/8wUbYGuSSNl4FYqAb33nHoYKYtrYdSvNG3EftuJDAJsBaBqtp/i3tC6MAqxHlq5
-	 RodB5xYkh35xInGjHLhlVTlZ36VyQ4WSi5Uf19twyCMhAf3upDo7Hj1hZBmkwdUnaFTRY
-	 ask+IET//tljDJnj4TPXEGroILlnR6rocFuu1t5Rjp13vl9bYusbg2D4xI80VnapkIW83
-	 RB7KIS36vwebT1/GbyOriX3/H9DevMXvV3MR9L9gy18dA5BiZvV0QzqCWoBU79tKaxmEi
-	 Eib2umQ/ULvGuemHOUo+OHmAsTR2uTBiLQ6MWlKDmojC27/6XYxZ+6xROyJgoJ3MFkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649280;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kBvlhAqdlUCll0k+LTiP2qfCmPPSqzCjLEUud9+2NDk=;
+	b=MaskL4ih+gLKV0dB6KYdk4jk+hzninJWZipwb2lQWWlHG91Axd3d1BtfGEhwu4jCWu+N
+	 ULWyJO3UcIT2Ds09wyp+iJtoisXMzJ0VsAF5zrOKPwZmZPqUa36hbrgSxdnHCu+Wh4loD
+	 eBfYaAKTfWXrubyFHjJhPdi/xbTeRQhCgYdjxCDwWiRr4BZesVQn+ZJZxtnQ0/gWP5L7A
+	 NUUNezi01Js8vHsbJ7Td7kuxKvOkZCHOrkGZBZvKRpEVhjhYpFazkNnTnqchXc4a8NggM
+	 MAwadKb9zz6naQW+TFIdzVr8PirqYd2qFV8+CW6MEEHmZbwfW8yKnDRwT1YDSxzMVhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kShtR7UC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HHNMbXtk;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE4D606A68D;
-	Mon,  7 Dec 2026 13:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F2EF606A335;
+	Mon,  7 Dec 2026 13:14:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F2EF606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kShtR7UC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADA081F00A17;
-	Mon,  7 Dec 2026 13:14:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649280;
-	bh=YbIzn8o8sdPDrdWm9lG8GN0H4Ef0UoaUCerWveMKJlk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kShtR7UCY3fHRUJ+0d7dliZ5WhN9qT7B89ZwUJamgWBbIvdSFthjzFDoC77DC8ymR
-	 pDYHHYFX5m0MTTbn7ldhXbPgMufZIQO1kFk81j9wzeCetcpMRKPRSjvjuKtoQysEcv
-	 s0npIfEu0OLYPwJ/QjnvtnQeVeE41VrnkAliM2khV5MnCijQ8N4DI7hTrNwOe44I2A
-	 ESxC7TQdvcivkzzfcH1y/XC43FqTDR7EhhKa9IJL92Dpxqki9PfGKbb7xXoKuac3p4
-	 1nuYL11BOZ05z5knuvxb4pp06lsqWMoCbwmISecRHvLVnT0xGW4H015MIr//2xzr6t
-	 iuoLXmSbi9Xnw==
-Message-ID: <sashiko-outbox-254110@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v23 05/14] PCI/TPH: Refactor pcie_tph_get_cpu_st & add
- requester variant
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chengwen Feng" <fengchengwen@huawei.com>
-Cc: kvm@vger.kernel.org, linux-pci@vger.kernel.org
-In-Reply-To: <20261207114818.44003-6-fengchengwen@huawei.com>
-References: <20261207114818.44003-1-fengchengwen@huawei.com>
- <20261207114818.44003-6-fengchengwen@huawei.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 13:14:40 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HHNMbXtk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796649272;
+	bh=ip7moL2X7SmIFsi3RP20glN6jCt0XqwcmkPgGs9AiU4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=HHNMbXtkOQGM93CNoLAs7IOqiK3ul8oVlDNHZ8xk0cQ4KUTn89/SHWpPvVB9NBKxG
+	 cBsMwtRFR7hdO/fb5mJ7n/v/XuqN/X5D8lc6LE1QzeabV7g2x7nAVqY85QSVVSMZfw
+	 30/nuNl79/aEQ5boQipCgHkQ3StaK0JpleZElWSDWZ1N3yJCTqxWhw4d1S1247SF0v
+	 RCVKYICVt2A6N+rXvYSDjtx14jFmh+2XvqPIhBXON1QCctTfyOxE90zkRDdI/Rd3XK
+	 cfw9qTxxztxSY2QxP6ytKcrjwezKoIBEGoT3ylwpxi1B9qiPDnpVxTjBKLlzjv/hQS
+	 M8m6wUOC+hqSg==
+Received: from fedora-25.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 03AF817E03F1;
+	Mon, 07 Dec 2026 14:14:30 +0100 (CET)
+Date: Mon, 7 Dec 2026 14:14:23 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
+ alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
+ dri-devel@lists.freedesktop.org, dwmw2@infradead.org,
+ iommu@lists.linux.dev, jgg@ziepe.ca, joro@8bytes.org, kevin.tian@intel.com,
+ kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, liviu.dudau@arm.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org,
+ oliver.yang@linux.alibaba.com, robh@kernel.org, robin.murphy@arm.com,
+ shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
+ suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
+ wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
+Subject: Re: [PATCH v4 27/33] drm/panfrost: switch to iova_to_phys_length
+Message-ID: <20261207141423.44f98a0e@fedora-25.home>
+In-Reply-To: <20261207115651.989223-28-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+	<20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+	<20261207115651.989223-28-guanghuifeng@linux.alibaba.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,108 +80,49 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] PCI/TPH: pcie_tph_get_cpu_st_ext() ignores pci_tph_disabled
-  (pci=3Dnotph)
-- [Medium] PCI/TPH: bitfield data race between tph_max_type reads and
-  tph_enabled writes
-- [Low] PCI/TPH: duplicated req_type validation with magic literal 2 in
-  tph.c
---
+On Mon,  7 Dec 2026 19:56:45 +0800
+Guanghui Feng <guanghuifeng@linux.alibaba.com> wrote:
 
-commit ee6c242c025ff6f4a4aa9c18ba07543fc1bdbeca
-Author: Chengwen Feng <fengchengwen@huawei.com>
+> Migrate panfrost_mmu to use ops->iova_to_phys_length(ops, iova, iova,
+> NULL) instead of the deprecated ops->iova_to_phys. Only the translation
+> is needed to check whether a heap BO still has a page mapped, so pass
+> NULL as mapped_length to skip the length accumulation.
+> 
+> The failure indication changed from a zero return to PHYS_ADDR_MAX, the
+> condition is updated accordingly.
+> 
+> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
-PCI/TPH: Refactor pcie_tph_get_cpu_st & add requester variant
+Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
 
-This commit adds pcie_tph_get_cpu_st_ext() with an explicit requester
-type parameter and turns pcie_tph_get_cpu_st() into a wrapper that passes
-pdev->tph_max_type.
+One formatting nit below.
 
-> diff --git a/drivers/pci/tph.c b/drivers/pci/tph.c
-> index a5e0a92a18fad..c2ef795f45962 100644
-> --- a/drivers/pci/tph.c
-> +++ b/drivers/pci/tph.c
+> ---
+>  drivers/gpu/drm/panfrost/panfrost_mmu.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/gpu/drm/panfrost/panfrost_mmu.c b/drivers/gpu/drm/panfrost/panfrost_mmu.c
+> index faa62643caf1..ce159ee3ef75 100644
+> --- a/drivers/gpu/drm/panfrost/panfrost_mmu.c
+> +++ b/drivers/gpu/drm/panfrost/panfrost_mmu.c
+> @@ -519,7 +519,9 @@ void panfrost_mmu_unmap(struct panfrost_gem_mapping *mapping)
+>  
+>  		if (bo->is_heap)
+>  			pgcount = 1;
+> -		if (!bo->is_heap || ops->iova_to_phys(ops, iova)) {
+> +		if (!bo->is_heap ||
+> +		    ops->iova_to_phys_length(ops, iova, iova,
+> +					     NULL) != PHYS_ADDR_MAX) {
 
-[ ... ]
+This fits in the 100-char-per-line limit, so let's not wrap it unnecessarily.
 
-> @@ -255,6 +257,10 @@ int pcie_tph_get_cpu_st(struct pci_dev *pdev, enum t=
-ph_mem_type mem_type,
->  	u32 cpu_uid;
->  	int ret;
-> =20
-> +	if (req_type =3D=3D PCI_TPH_REQ_DISABLE || req_type =3D=3D 2 /* reserve=
-d */ ||
-> +		req_type > pdev->tph_max_type)
-> +		return -EINVAL;
-> +
->  	ret =3D acpi_get_cpu_uid(cpu, &cpu_uid);
->  	if (ret !=3D 0)
->  		return ret;
+		    ops->iova_to_phys_length(ops, iova, iova, NULL) != PHYS_ADDR_MAX) {
 
-[Severity: Medium]
-Should pcie_tph_get_cpu_st_ext() check pci_tph_disabled and return -EINVAL
-when pci=3Dnotph is set?
+>  			unmapped_page = ops->unmap_pages(ops, iova, pgsize, pgcount, NULL);
+>  			WARN_ON(unmapped_page != pgsize * pgcount);
+>  		}
 
-pci_tph_init() populates pdev->tph_max_type without checking
-pci_tph_disabled, while pcie_enable_tph_ext() checks it explicitly.
-Before this change, that kept pdev->tph_req_type at PCI_TPH_REQ_DISABLE so
-pcie_tph_get_cpu_st() always returned a zero tag under pci=3Dnotph.
-
-Now both pcie_tph_get_cpu_st() and pcie_tph_get_cpu_st_ext() invoke
-tph_invoke_dsm() and return active Steering Tags even when booted with
-pci=3Dnotph to disable TPH system-wide.
-
-[Severity: Low]
-This isn't a bug, but this requester-type check duplicates the identical
-condition and magic literal 2 from pcie_enable_tph_ext().  Extracting a
-small helper that checks PCI_TPH_REQ_TPH_ONLY / PCI_TPH_REQ_EXT_TPH
-against pdev->tph_max_type would avoid the duplication.
-
-[ ... ]
-
-> +int pcie_tph_get_cpu_st(struct pci_dev *pdev, enum tph_mem_type mem_type,
-> +			unsigned int cpu, u16 *tag)
-> +{
-> +	return pcie_tph_get_cpu_st_ext(pdev, mem_type, pdev->tph_max_type,
-> +				       cpu, tag);
-> +}
->  EXPORT_SYMBOL(pcie_tph_get_cpu_st);
-
-[Severity: Medium]
-Can the lockless reads of pdev->tph_max_type here and in
-pcie_tph_get_cpu_st_ext() race with updates to pdev->tph_enabled?
-
-Both bitfields share the same u16 storage unit in struct pci_dev:
-
-include/linux/pci.h:struct pci_dev {
-    ...
-	u16		tph_cap:13;	/* TPH capability offset */
-	u16		tph_max_type:2; /* Negotiated max TPH requester type
-					   between device and root port */
-	u16		tph_enabled:1;	/* Whether TPH is enabled */
-    ...
-}
-
-Callers such as mlx5_st_alloc_index() call pcie_tph_get_cpu_st() without
-holding st->lock, while another thread can update pdev->tph_enabled via
-pcie_disable_tph() (or pcie_enable_tph_ext()):
-
-CPU0                              CPU1
-mlx5_st_alloc_index()             mlx5_st_alloc_index()
-  pcie_tph_get_cpu_st()             mutex_lock(&st->lock)
-                                    pcie_tph_set_st_entry()
-                                      pcie_disable_tph()
-    read pdev->tph_max_type             pdev->tph_enabled =3D 0  <-- data r=
-ace
-
-Because both fields occupy the same u16, the unmarked read-modify-write to
-tph_enabled races with the lockless read of tph_max_type, violating LKMM
-and triggering KCSAN data-race reports.  Moving tph_enabled out of the
-tph_cap / tph_max_type u16 bitfield would avoid the cross-field race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207114818.4400=
-3-1-fengchengwen@huawei.com?part=3D5
