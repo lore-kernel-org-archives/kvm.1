@@ -1,112 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660110;
-	b=vuh+Ssoat3l/MoRnsCkP8E6YQQcU4XAqq+T3E+OuyJSQj4bkq2uZ8Fz4qACFSXD1ydag
-	 gmxgm8TYvhl3xmPWWD+cznfUn9imko/xugaoY6Q1FpqAf2M0vObfscoMvmPAelyh9wyv0
-	 aj6CNBf1spaNypz2ofaNKzRIQZV8SjRgoTmyPHqoQ4+Q4bWy7eZYmWPwWTqCPqEilYki7
-	 Q8ThGSFdIkJnhl2HX0boDHh9ZVc1gRBlN4u1i4jNjF8xmpvn4fozv1GsM8hSpAJ/epGtU
-	 PnMz1vIgjVcd6qcnHYPwct4pa/G465lbk0pjFY1I329zcLZa3zJ5FzgxOPBQ7tSiqGQ==
+	t=1796660325;
+	b=XU8kEbfKXgcbmbGUxm2lBrlrmBaumGkwyIwexcwyGXSPwhEe3MmntsXQd94gqQ4g2z5U
+	 /5Km/EILWRlkg09vsDkNsH/nQeeqKCsUdxsztKTWrS0LyyaY0EVzqJz206jCvVU43xXfR
+	 OO9IGDdC7o3evQ1i0UmoZd8chZHlEhEPYgJTgRGJ42ELqkPtIFrMoT9y3xDEQqjZ3ZHhh
+	 aDk8mSWPcuG6Wb3odq4o5TyrLQea5bq+73kFZ2tcOpxt88NK1EjNlR1q6gNGZE+IZZPk3
+	 lDkMjYYQ5JNZKAoy4I35r3phXxak3HPu8gj9uBcMqBnv+OInGX2dPrpB3nrFAF+HPUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660110;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
-	b=vIX2drHSzd+EwTMjBQDHEfKSu9nYumIJhAiMpFja09mqSdzJzggm3QzkppUfV8UiU9o8
-	 DYr8NlnKBzz0SMAZKLdwfF1+SXNOI6KL3UYc6Txiw+TASBwGqGvdWIlL5AeqScZnTZUxl
-	 M/tJ1BRNHkGBYhVTky+aXm2p0j4I8Xj1WsMz5fakxkQGfqtKTVe6elrTGN5jWhjHuIpCO
-	 qAZUKR3oXVFc4zLYT178Ka8pCnJ34b+1jclWN14stsxDNrpIZvKk1C6waS3rKAuXzoX4e
-	 Mg76/MCdfV9vpv4Jec8joS/guqR57HP+BKt9EmlbRnNePfYs4WSEXmdewvFvU8BrtmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660325;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=mQFPwXSNk5VuI+ppfVyGSg2czj73+e0iDsuuRiZGP1E=;
+	b=13bmM4liOtQooi5gPTqYAFHc71VS0c9GVuCvWh/YGCfgrumnC0umldb+EOl0OkAcBMpn
+	 FFiLZGvS909W1B4sLcWFHtpt51np4kBcmxCglCSJy5meWGfzk0Bm1/TMS04xReVovrh9q
+	 Z0z50cSJtissdy1QLyaql4tb8sAmF0QGHZPcV0ndVniuzEPYHHcsELNnOTLYEkWRE28d4
+	 42kqKdaBj+tUdElNM5LEvUxCxqAfe0Vmbkc5t0ZYZT/qEGqvY+O5wPMdC21orJBwKlQkE
+	 WRgCxQJclStsdgp6/7Ka70244sVW+zzOQiEd7sfzPHg0sZ79ZiKjG71P1uHtO6hjLfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=BgP3+oP0;
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLK62k9P;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF17D606A683
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 16:15:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF17D606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA0F606A324;
+	Mon,  7 Dec 2026 16:18:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=BgP3+oP0
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-92123971d1bso33069456d6.1
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 08:15:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796660109; x=1797264909; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
-        b=BgP3+oP0GENjUqjqaTKc+skJI0UCg09bF5KXkKD6f+W2vjLklNYX8uNyVnWGz4gbgm
-         aL8b3qMMD36eGqe+ycz8y2YORra/B9nu+cMplJtQdTvaZSFjKpc/3PCrqxRaWOcPlF6v
-         5airbn5GjGnaKb/jAd7yyz/vTl2UXWATGWY1iRukwimTXeT0EODyGyi5Ze03vk9KQ2p+
-         abbkYhw9zOiqdc6JSSuOI7YBWBJJ6iamhd2DrOaSd0xlFTOLp7KKqeeZEV+zYv5kEJ5N
-         Px0clS+TBKOhPuWB0XYsM6TaNGlZ62ZOG8CnKAtuhYINKa5FGp0J+LkYIC5RZez71voy
-         mTUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796660109; x=1797264909;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
-        b=HTmswRCQ55om6kQI4XEw7nFW2zbtlxKowUn/pD/Fhql/ZWHQ8Ignqmxdm9imJG/jc5
-         sutazNMp/LmiHyQtGdHYaUAAMfPYEpul22lvqyL1Vu6xIdYbVB2Q1s/dLHJJ7PhcbpUt
-         siB0X/NFNEP9nBihc99MlwnkYQQn+OTZ8d3vRioBI/8dw+NGDN393+tjBeKD9CUUvJAi
-         Sx2D+47nmmDyq6j2yWcHd9OPp0NwhOh299kzOBHIMuXNDAOpOHMrzFQ5H8MPasFT56qZ
-         x4ZLdepb1zUmTrDV9Ydf+DFiz6vZOTRy8ruGlih2mqS7GcJUTUGkOqnZ3rqN05CDcWvi
-         veQQ==
-X-Forwarded-Encrypted: i=1; AL+hErHpFpIHkcXjXu/7Oq2IL2Ont4lugvPRBpdgq6YiZ27bopiN8R/qYIZ8z+Su0ap3USAYK5k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzYnddBWo9kYPgDbzK0IVJTpHJWVliBSdUrSx9Ynnr98fYgGBd
-	xqk/DI6p4O7fvCc89m2x8KpSV18uQHBywws81Va8eM2lnwceE9rPBwTl7jygShGPNxU=
-X-Gm-Gg: AZFdTZd3eXYCp7yrrMVjuxNEvAl3x2F6dWc2Gp9mrdYjWalvb+qw0WrbQr52rehuhXp
-	wApv3NTFgO9ax/Nb9Pt/B2FaVGi0zj/VGKNoSun1uLZFiDw3nQ8ZFpR3Xeyb7784Be7Z5DEu5IQ
-	9pPfM67TlwRCOTTHvm5yCBEUCfOXZ9NEWa/mGClH5keRB3lq20vP7utu+IybDzS/u+F29l/2dod
-	5E2Joe4RKvS+liddcigbiXUif4RyBuJrye9nu9DB/ke9Cf5r3iFQd3K8Af548W0LBYSmweBi5Ie
-	SfWCbCo5GR2u2ybZmPxTffSf1mvTG21TT+hirYaIcyN5sQQZ91uHMfhRdWVtX/iwCS094u0UGWZ
-	oidrpJ6WF2nb+9K/rGNhDEiw48GgfxwnXOTnupYIYK6BBKUgzDG9J/akryQb4LQvcresqtaOZLt
-	T2adhv1fn8mLaEZWB/UU3UezZBqN6KMWqB/LWZyMxQyXGphWLjDSrCuuSZ2ekbLyJjCBy7mspzY
-	ISQPohEoQ+NRe7viPhgScTKfPcrlPBlxAdXnLFeIPqWOvXyPQ7lw5dlUjPYris2mYCqjhYhtqXe
-	mgQSGd4v8iZ/b6RBWQJTQXg=
-X-Received: by 2002:ad4:5c4d:0:b0:921:de4a:f696 with SMTP id 6a1803df08f44-921e244f227mr169254056d6.10.1796660108438;
-        Mon, 07 Dec 2026 08:15:08 -0800 (PST)
-Received: from ziepe.ca ([130.41.10.206])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05a93b2sm91707636d6.38.2026.12.07.08.15.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:15:07 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xabMp-00000000M7u-1ILk;
-	Mon, 07 Dec 2026 12:15:07 -0400
-Date: Mon, 7 Dec 2026 12:15:07 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
-	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
-	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
-	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
-	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
-	dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <20261207161507.GP1074888@ziepe.ca>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <axXPfQwlEwKsXy0-@kernel.org>
- <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLK62k9P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCFE71F0093B;
+	Mon,  7 Dec 2026 16:18:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796660325;
+	bh=mQFPwXSNk5VuI+ppfVyGSg2czj73+e0iDsuuRiZGP1E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aLK62k9PuuRTQnfAFWSfrqiDNSDCgLGYzWycxx8tbe3p09wef4E2kq6u+R8iGqttI
+	 aBV4iXN4CiAFZkPJttvUI/ZOTnxDP4r33QOnCzaKgylIOoOc45h2dpGiPyq3Pby8wl
+	 FO9RDvm0nRgCzogWGH7RETuFNUQSnY1HepVIQuOMiFnZXb4YM2Rp1r6p0ef0OPk0Ol
+	 PrhDE1czEbZdxirI7x9N80OpcRzRWENsUALA37Kf6K9sEUwzb+WLw1EeRn9LDSsdvJ
+	 Bbpg2L4wUxjeDS872IgHE5GPBb6AcRU6cCc8gfoL+nS5CJ08M4u8D9fJgx5aNJ+rZj
+	 01XvGmfhE6trA==
+Message-ID: <sashiko-outbox-254454@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v23 13/14] vfio/pci: Add DS-ST TPH policy and
+ TPH_RESOLVE capability
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chengwen Feng" <fengchengwen@huawei.com>
+Cc: kvm@vger.kernel.org, linux-pci@vger.kernel.org
+In-Reply-To: <20261207114818.44003-14-fengchengwen@huawei.com>
+References: <20261207114818.44003-1-fengchengwen@huawei.com>
+ <20261207114818.44003-14-fengchengwen@huawei.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 16:18:44 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -115,28 +60,199 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
 
-On Mon, Dec 07, 2026 at 05:02:30PM +0100, Jiri Pirko wrote:
-> Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
-> >On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
-> >> From: Jiri Pirko <jiri@nvidia.com>
-> 
-> [..]
-> 
-> >- event-log: firmware TCG2 log (base spec should use a generic TCG2
-> >  name rather than 'ccel').
-> 
-> I renamed "ccel" format to "tcg-event-log"
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] vfio/pci: vfio_tph_config_write() disables TPH on MSI-X ST
+  table devices
+- [Medium] vfio/pci: vfio_tph_config_write() drops ST Mode Select when
+  TPH is disabled
+- [Medium] vfio/pci: resets re-enable PCI_TPH_CTRL in DS-ST mode after
+  ST wipe
+- [Medium] vfio/pci: TOCTOU race in vfio_pci_tph_cpuhp_offline() with
+  runtime resume
+- [Low] vfio/pci: unannotated data race on vdev->tph_opt_in across TPH
+  ioctls
+--
 
-I'm not sure this is fully best, tcg-event-log is a data format
+commit 1e255efe61323ed029cf830fd3e4371795446566
+Author: Chengwen Feng <fengchengwen@huawei.com>
 
-but ccel/acpi/dtrm are who created the log, and userspace does need to
-know that, I think.
+vfio/pci: Add DS-ST TPH policy and TPH_RESOLVE capability
 
-Maybe tcg-event-logs is a new class and the format is the ccel ?
+This commit adds the DS-ST TPH policy level, relaxes the TPH control
+register write check to permit DS-ST mode, and introduces the
+VFIO_DEVICE_FEATURE_TPH_RESOLVE feature for resolving CPU steering tags.
 
-Jason
+> diff --git a/drivers/vfio/pci/vfio_pci.c b/drivers/vfio/pci/vfio_pci.c
+> index 664775bb35268..0369069e7f6a2 100644
+> --- a/drivers/vfio/pci/vfio_pci.c
+> +++ b/drivers/vfio/pci/vfio_pci.c
+
+[ ... ]
+
+> @@ -74,7 +74,14 @@ module_param_cb(tph_policy, &tph_param_ops, &tph_polic=
+y, 0644);
+>  MODULE_PARM_DESC(tph_policy,
+>  	"Global TPH policy level (0=3Ddefault No-ST):\n"
+>  	"0 =3D No-ST mode: ST programming unavailable\n"
+> -	"1 =3D Add IV-ST mode: ST programming supports NONE/CPU sources\n");
+> +	"1 =3D Add IV-ST mode: ST programming supports NONE/CPU sources\n"
+> +	"2 =3D Add DS-ST mode: RESOLVE returns ST for CPU sources;\n"
+> +	"                    ST programming supports NONE/CPU sources\n"
+> +	"    Note: In this 'Add DS-ST mode', device-specific ST tables are\n"
+> +	"          not preserved across PCI resets, userspace must re-establish=
+\n"
+> +	"          ST state after reset. The kernel cannot validate these ST\n"
+> +	"          entries, so this mode is not recommended for general\n"
+> +	"          virtualization usecases.");
+
+[Severity: Medium]
+Does a runtime PCI reset or D3hot-to-D0 transition leave PCI_TPH_CTRL
+re-enabled in DS-ST mode after the device-specific ST table is wiped?
+
+Unlike vfio_pci_core_enable() and vfio_pci_core_disable(), runtime reset
+paths such as vfio_pci_ioctl_reset(), FLR handlers, hot reset, and
+vfio_pci_set_power_state() do not call pcie_disable_tph() before saving
+state and resetting the device.  pci_save_tph_state() and
+pci_restore_tph_state() then save and restore PCI_TPH_CTRL with TPH
+Requester Enable active in DS-ST mode against cleared ST entries, and
+userspace reprogramming those entries post-reset does so while TPH is
+still enabled.
+
+> diff --git a/drivers/vfio/pci/vfio_pci_config.c b/drivers/vfio/pci/vfio_p=
+ci_config.c
+> index 1bff03c4f5efd..a1c485ce3988c 100644
+> --- a/drivers/vfio/pci/vfio_pci_config.c
+> +++ b/drivers/vfio/pci/vfio_pci_config.c
+> @@ -1260,7 +1260,7 @@ static int vfio_tph_config_write(struct vfio_pci_co=
+re_device *vdev, int pos,
+>  	cap =3D vdev->tph_vcap;
+>  	mode =3D FIELD_GET(PCI_TPH_CTRL_MODE_SEL_MASK, new_ctrl);
+>  	req =3D FIELD_GET(PCI_TPH_CTRL_REQ_EN_MASK, new_ctrl);
+> -	if (mode > PCI_TPH_ST_IV_MODE || !(cap & (1u << mode)) ||
+> +	if (mode > PCI_TPH_ST_DS_MODE || !(cap & (1u << mode)) ||
+>  		req =3D=3D 0x2 /* reserved */ ||
+>  		(req =3D=3D PCI_TPH_REQ_EXT_TPH && !(cap & PCI_TPH_CAP_EXT_TPH)))
+>  		goto out; /* Drop invalid or unsupported write value. */
+
+[Severity: High]
+Can enabling DS-ST or IV-ST mode here immediately disable TPH on devices
+whose ST table is located in the MSI-X table?
+
+After pcie_enable_tph_ext() succeeds, vfio_tph_config_write()
+unconditionally calls vfio_tph_st_table_clear(vdev, true), which calls
+pcie_tph_set_st_entry(pdev, i, 0) for every index up to
+pci_msix_vec_count(pdev).  If MSI-X is not enabled (such as in a
+polling-mode userspace driver) or fewer than all hardware MSI-X vectors
+are allocated, pci_msix_write_tph_tag() returns -ENXIO.
+
+pcie_tph_set_st_entries() then logs an unratelimited pci_err() and calls
+pcie_disable_tph(pdev), turning TPH right back off in hardware while
+vfio_tph_config_write() still returns success.  The same failure also
+occurs on D0 return in vfio_pci_core_tph_flush_st() if TPH was enabled
+while in a non-D0 state.
+
+[Severity: Medium]
+Will vfio_tph_config_write() lose the ST Mode Select bits if userspace
+writes the mode while TPH Requester Enable is disabled?
+
+When req is PCI_TPH_REQ_DISABLE, vfio_tph_config_write() calls
+pcie_disable_tph(pdev), which returns early if already disabled or writes
+0 to the entire hardware PCI_TPH_CTRL register.  Because
+vfio_tph_config_read() reads hardware directly and vfio_tph_config_write()
+reloads vdev->vconfig from hardware before merging the write, a two-step
+or byte-wise sequence (setting mode first, then enabling REQ_EN) silently
+reverts to NO-ST mode.
+
+> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci=
+_core.c
+> index c576a8d5b1f7e..86c3f6ba5970f 100644
+> --- a/drivers/vfio/pci/vfio_pci_core.c
+> +++ b/drivers/vfio/pci/vfio_pci_core.c
+> @@ -1805,12 +1805,17 @@ static void vfio_pci_tph_dev_deinit(struct vfio_p=
+ci_core_device *vdev)
+>  static u32 vfio_pci_tph_get_capability(struct vfio_pci_core_device *vdev)
+>  {
+>  	bool has_arch_st;
+> +	u32 cap =3D 0;
+> =20
+>  	has_arch_st =3D vfio_pci_tph_has_architected_st(vdev);
+> -	if (!has_arch_st)
+> -		return 0;
+> +	if (has_arch_st)
+> +		cap |=3D VFIO_DEVICE_TPH_CAP_PROG_ST_NONE |
+> +		       VFIO_DEVICE_TPH_CAP_PROG_ST_CPU;
+> =20
+> -	return VFIO_DEVICE_TPH_CAP_PROG_ST_NONE | VFIO_DEVICE_TPH_CAP_PROG_ST_C=
+PU;
+> +	if (vdev->tph_vcap & PCI_TPH_CAP_ST_DS)
+> +		cap |=3D VFIO_DEVICE_TPH_CAP_RESOLVE_CPU_ST;
+> +
+> +	return cap;
+>  }
+
+[Severity: Medium]
+In the CPU hotplug offline path introduced by commit "vfio/pci: Add IV-ST
+TPH policy and TPH_PROGRAM batch programming support", can
+vfio_pci_tph_cpuhp_offline() race with vfio_pci_core_runtime_resume() and
+leave a stale steering tag programmed in hardware?
+
+CPU0                              CPU1
+rpm_resume()
+  __update_runtime_status(
+      dev, RPM_RESUMING)
+  vfio_pci_core_runtime_resume()
+    down_write(&vdev->memory_lock)
+    vfio_pci_core_tph_flush_st()
+    up_write(&vdev->memory_lock)
+                                  vfio_pci_tph_cpuhp_offline()
+                                    pm_runtime_get_if_active() =3D=3D 0
+                                    down_write(&vdev->memory_lock)
+                                    tph_st_data[i] =3D NEED_CLEAR
+                                    up_write(&vdev->memory_lock)
+  __update_runtime_status(
+      dev, RPM_ACTIVE)            <-- deferred clear never flushed
+
+Because pm_runtime_get_if_active() returns 0 while runtime_status is still
+RPM_RESUMING, vfio_pci_tph_cpuhp_offline() takes the else branch and marks
+the entry with VFIO_TPH_ST_DATA_NEED_CLEAR instead of clearing it in
+hardware.  Since vfio_pci_core_tph_flush_st() already ran before
+rpm_resume() moved the device to RPM_ACTIVE, the offlined CPU's steering
+tag stays programmed in hardware indefinitely while the device remains in
+D0.
+
+[ ... ]
+
+> @@ -2008,6 +2014,50 @@ static int vfio_pci_core_feature_tph_program(struc=
+t vfio_pci_core_device *vdev,
+>  	return ret;
+>  }
+> =20
+> +static int vfio_pci_core_feature_tph_resolve(struct vfio_pci_core_device=
+ *vdev,
+> +			u32 flags,
+> +			struct vfio_device_feature_tph_resolve __user *arg,
+> +			size_t argsz)
+> +{
+> +	struct vfio_device_feature_tph_resolve resolve;
+> +	u32 user_flags, src_mask;
+> +	bool extended;
+> +	u16 tag =3D 0;
+> +	int ret;
+> +
+> +	if (!vdev->tph_opt_in || !(vdev->tph_vcap & PCI_TPH_CAP_ST_DS))
+> +		return -EOPNOTSUPP;
+
+[Severity: Low]
+Is there an unannotated data race on vdev->tph_opt_in here?
+
+vfio_device_fops_unl_ioctl() does not serialize concurrent
+VFIO_DEVICE_FEATURE ioctls on the same device fd, so this plain read can
+race with vdev->tph_opt_in =3D 1 in vfio_pci_core_feature_tph() and trigger
+KCSAN reports.  Using READ_ONCE() and WRITE_ONCE() across the tph_opt_in
+accesses would avoid the data race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207114818.4400=
+3-1-fengchengwen@huawei.com?part=3D13
