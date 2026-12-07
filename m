@@ -1,150 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673184;
-	b=sRaTEHS9OyDYzbmyRn6Hb96trOnP3BnYGQyeC/IThzpT3tA2vRdHaSSjivwA/DysVEmk
-	 4OqxJsCeSR3AZerBQ2SJvJQ/fSlaQ1dwf6wb19RYvhT9vDCbPjBM8au8Ou4subr3zUJJ8
-	 Vx8hBUO9ZxGDkBjlLwo3vqQg31+MSle0LGPKcSc+oeVWmado64dIgPY5Wk6AqvPlHBw5D
-	 UUR8yUkaenHTrxC2hdiyJcNOSqYOBa53Va61Huv8HWIKPnQe4J0SvjNpHwS3MBby3iY7c
-	 DLQIDj8DQWEKWOgFDHrFzCEhNYvpnv3Z6eHOs1TRO69QFgaPN9d29pWEBV+5WKLhBVA==
+	t=1796673195;
+	b=pUGreTmf6KSRgxM5iuoc1Nd8EaChANPMAfFi4Nuu4FcE9Ugm/XNL8eF63/JS0vMuY7W4
+	 Wp9m8kjN0gdNUT5/1C3sf/9Iq8UIGj2m+wDiGxfvWwmCnSBtaZYGsdGegOgxwBUXFPjj7
+	 v9RqVnE+S75uj5w/CqXTXZNwCOoeW9EXzAFOMzveJQJx909AxKNw6JFIuXCNWl4RLbG1y
+	 D9eI89wEGw2CryZXDA71pFFd2Trv0MBLrA9yo+pcBjXzd1fBKNpizNRTFEg8REsTQ7AN4
+	 CqOWbNOkrOc1CHG8In8jISXalhgaLbBle5RZoukPs1Ij8tB3H1kH1FUqOZLXVZlIE+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673184;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=T/jEx7/CLLa2/odw7/F4jtcF5bnRDrf3YbToykZlW0E=;
-	b=U6qwjQT/FiRgKK3bsgEw2jTpptIyN0Sl+RrC9GexZ8TXbCJZ0NLuhvKDbt/SaRQHNch7
-	 cO8aJoY9WsF9ZFtqMizauCBZBDFoJF4/FD1TQItzo9f3NAWjcXViPYcqd3Sx387EQP0Ay
-	 x3rUY/FOFwE6+oz/KfIJSCxp9OTUiOg6q06xNTw/h7LrALE2TxZLZJHrfBN6slUa9xUWI
-	 EVbWvutN8yl2snxGyc7RwK5j+G5SbGphxHVcDzR8EG4Gcrz9b3N6eqNO44ELWLuGpCkwG
-	 w0mA0XAKXwcxDVNk/i9azbJo5dv2X8+Fa801ESnMG0DO462kQvA7xJ7W2IWURlm+oEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673195;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=kgxbMZ2blxn0+m3ffsYDD7BPk9kdYfyXAwCE7Dtrwms=;
+	b=2OnFtAI3EMntqqvM+2pAKiHG1WdvTP2PQBfB92daRCZHJfLXyogX1CqbCWGHJRxGHVBM
+	 MLP64raQSpxNiWi4sLTznZSx+h39xpV+i+Un9ijUkFFRinbsf3308KzAD+Iae/Iw5VcfS
+	 +KNlYMwcD/Qf8nGiSb0b5IJE4Q3FMAUcnizXO8FhOYNP257Wxk7cHeHV+WNvivr0T3CLa
+	 sgyuOGUHKHx3i6Dz/TA3FXjRKK7y+8l9jX5YB3a1zfIm2oFhAdOeelI0pDwrMgYPrLc60
+	 /wOwrfUKwF3RwEe5Og8Lad/rycrcBNSCLbzVmCKHiZDpRW21XMTxLyp6fGF16P+5alg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BIsd4VHL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ro0wdRpQ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9hX78Ia;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB4E4606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 19:53:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB4E4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B62E606A32D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 19:53:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BIsd4VHL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ro0wdRpQ
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7JWFFg472576
-	for <kvm@vger.kernel.org>; Mon, 7 Dec 2026 19:53:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	T/jEx7/CLLa2/odw7/F4jtcF5bnRDrf3YbToykZlW0E=; b=BIsd4VHLe4YZ7vwy
-	fFy13orJ+tjfml3NYGdljI+6WBszX5hiJIa3GSxjZT1JGy5N7yTe2Tu//Yd5VHGq
-	eBrcOtQg/LiztXEiDzVohqksonVA0rBIE4vyY/7yakUEepv0k06TLNEOEJbPKCLd
-	VNJRTIYK4MZwHn2IQF+nscVPrmFhqH4mt8Fzc99phXXa7KqRX/m6keb2KNTaOR9q
-	C8AyxUl5WOwIyy4OaajuXx7ys8t/GeZAtyTkpNAfxcFiAmmbj7Q4XRo/uOWLk3Jg
-	K+Gm9KDXPDY8wpaoemX11yAZDAD3bAbKBrjxGhQHZQbX8a22fsD04nfPukM0bUqm
-	vR07BQ==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdunh2cdt-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 19:53:02 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5ebd4f4so6984999c88.0
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 11:53:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796673182; x=1797277982; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=T/jEx7/CLLa2/odw7/F4jtcF5bnRDrf3YbToykZlW0E=;
-        b=Ro0wdRpQCMMUbxCH9mFle2IRhciG1UZL3AOuSqUHupG89/hM2n9s+AnPUGDpKOrXWd
-         gWuyzlbgvimlqto3TxDZQgry3JYk+RSbLE10TwL1KS/sG8k7go0IHD3a3JniCwQyJNwZ
-         Ph/TEfwo5BaNfBjJGHIJzfnfN+Gsg3JEm3UvHQP89LuBiMS18lOX/nR6qUQm0eLjY3VR
-         Dbobz20TNOZZqvVdgBCoFkqI+H/PDQ6F1IPC01Wn/vlMW+oeGgSIr3fCtqNwzPLmFFip
-         9BxX8mj4vM9Cp7+YtdpL3utTW1Gx0eQdftWMktZ9h0G4CKvGP19siEZ36Ps29hA6HaQf
-         3GYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796673182; x=1797277982;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T/jEx7/CLLa2/odw7/F4jtcF5bnRDrf3YbToykZlW0E=;
-        b=XqVjndry9qUzQyxTS7q60WoF5e0r0uXc3XFcciGB6ACjlSdaYMAm9HQ+hs4yUehrej
-         v+FppJylg55lGTkaVMsunwooDCfXOSfz6w8nHVNk4VWBX3aEbDxse3aZ5mzCtJdKOlh+
-         Cc/dN+2Kqh5WRmiluz5/OuylrdPjomKpQ/vfpxBrqKxRP80WW/NqNWsnFX4wIUc6Nqop
-         p2CXil7ZXT/obN4JQadWLq3G+rX76qG7PZbBJcCBB6q+fh/aglDxY3Hzoqeit7tVJpys
-         NrIqwjSGx1Gw2NcvLpJChq5zKykNqYOrR9jsHnlKogGRc3H/24R4w+gMyGJWTasolEIq
-         BHbA==
-X-Gm-Message-State: APuU4Z+uEH8WbFdDbdyrXb8F4OahKoRwHBzrDrsQOlYzpYBMXtUmmISZ
-	owUBA/BflRGu5Ec3iiRypi45plANcu9g9GgmYcfJb/jH1MNUwVXUezDz2z0eTsh4p0l20K9qRas
-	wGP4eVDDNp9mphrVGKBoNi1xdrqqsSAVA0LJC8/Tt5e34mJZOaRT1OFA=
-X-Gm-Gg: AZFdTZeisv8NAqJNaYIKgNCJRRMWtEzRQfh/f3m6EVjnt4pGrbPxbBupmWqJ2ggZjJN
-	mFNBq3qltBsZX9L4ZxXWaCVW+IwStBvYIS9TbXne1BAwcglvaEGeUrQyJpKesBHX6P+sU4gQ5Jf
-	iizwI4JphWYgGc+esdzqqpSEdM8YfbSrPaKrYdlf66qFKU+jX6oX+kB/e0jltKgBiYh9L7F53Z4
-	DuAXN+Er9oU4yNikhnCpFwqf3yBH19MacnRnra3apyLDwp2QyYOmzfp4cfc4BxlYBcWBZ/d2NDY
-	yf2QHHNbYFdHkQjhezEyuVMCDHfZW1U/6E56+V1YU+kJQyW6Oo/skTUCNAKDZrioFxlPuEE/+FE
-	VZpmv+FdihRGO6ANnjv8hyjFo5iPDOmW4c7HhxDN0t9oqBcMZJzD4YLDD2sBiHTDZPY/IAZqz
-X-Received: by 2002:a05:701b:220b:b0:144:fa57:c617 with SMTP id a92af1059eb24-1b5d710fcdemr10895494c88.34.1796673181639;
-        Mon, 07 Dec 2026 11:53:01 -0800 (PST)
-X-Received: by 2002:a05:701b:220b:b0:144:fa57:c617 with SMTP id a92af1059eb24-1b5d710fcdemr10895449c88.34.1796673180896;
-        Mon, 07 Dec 2026 11:53:00 -0800 (PST)
-Received: from localhost ([50.35.35.18])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d0e64sm36981763c88.2.2026.12.07.11.52.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:53:00 -0800 (PST)
-Date: Mon, 7 Dec 2026 11:52:51 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Steven Price <steven.price@arm.com>, WeiLin.Chang@arm.com
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
-        Suzuki K Poulose
- <suzuki.poulose@arm.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Marc
- Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>,
-        James Morse
- <james.morse@arm.com>,
-        Oliver Upton <oliver.upton@linux.dev>,
-        Zenghui Yu
- <yuzenghui@huawei.com>,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        Joey Gouly <joey.gouly@arm.com>,
-        Alexandru
- Elisei <alexandru.elisei@arm.com>,
-        Christoffer Dall
- <christoffer.dall@arm.com>,
-        Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
-        Ganapatrao Kulkarni
- <gankulkarni@os.amperecomputing.com>,
-        Gavin Shan <gshan@redhat.com>,
-        Shanker Donthineni <sdonthineni@nvidia.com>,
-        Alper Gun
- <alpergun@google.com>,
-        "Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-        Emi
- Kisanuki <fj0570is@fujitsu.com>,
-        Vishal Annapurve <vannapurve@google.com>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Kohei Enju
- <enju.kohei@fujitsu.com>, abhishek.gupta@oss.qualcomm.com,
-        Venkata Rao
- Kakani <venkata.kakani@oss.qualcomm.com>
-Subject: Re: [PATCH v6 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
- operations
-Message-ID: <20261207115251.00007d88@oss.qualcomm.com>
-In-Reply-To: <20261204115725.45272-12-steven.price@arm.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
-	<20261204115725.45272-12-steven.price@arm.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9hX78Ia
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982731F00A04;
+	Mon,  7 Dec 2026 19:53:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796673194;
+	bh=kgxbMZ2blxn0+m3ffsYDD7BPk9kdYfyXAwCE7Dtrwms=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E9hX78Iab1gX2rQbzRe4GFnwDPYX6jwY1aCAYgvV43A1++cfY5mzeCLJ8aCLY7qyz
+	 mUliPXuqjQZ44gCYiBdKqKh4UBQGmbzKqksW+tg9kqupEvUXnJ+qoh+A7ErJACQcnC
+	 J82QUWjXUf3/3NfIyDArstLxi+GJtYPZ4Wbm1uenH0s7pc/0WICLtWv3IEZ/K1q+/V
+	 r9CZXLeMxzh6EuOTKo39pBcMpvx3lrbxuL3kVJVO20S04PuOKLQYf5qWU7vSpZNSNK
+	 0eFqNYnEHkJ08WjR/e6QZ8E248LRHkMsgyWdngIHcA040XK7oQemoJKW+a0GzbFpoU
+	 X/8wVhDDpUGIw==
+Message-ID: <sashiko-outbox-254943@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 24/33] vfio: use iova_to_phys_length for efficient
+ unmap and replay
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
+Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
+In-Reply-To: <20261207115651.989223-25-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-25-guanghuifeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 19:53:14 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -153,69 +61,129 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 8HbKY5tgWu2YgIT-sYvMFfPKu3CLtFs6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2OSBTYWx0ZWRfX7wPCp+F2kUJQ
- qnSeJ8RkYlD6BIybsUyTUVyUg8HHp5GBoQzS/USIpXW7zpOk+lUvGLBNMjrLaVx8iRhdBp59KCd
- u8p+Dlv2hEo+T183Ovrr9Ns5n5CEeL8=
-X-Authority-Analysis: v=2.4 cv=QeTzLcbv c=1 sm=1 tr=0 ts=6b170e9e cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8 a=aDL7SARVeSkY3_eHlVQA:9 a=CjuIK1q_8ugA:10
- a=vr4QvYf-bLy2KjpDp97w:22 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2OSBTYWx0ZWRfXyB5yGW4pTh8N
- P016tchucIzxCqWl8eY/8sAeTJJdNn9ErifaeVfKuhY5A7gNcyGocUGXYx/eHgkZVMF0mwvwdHT
- M3o4xKLp+4xfeFikZKrSwvAsLFoLi3g3rIl9zv87Gs2L2kiwQ4kvNPewFrOvRpi3WsPaQcIVWBu
- cUTgj4KWLoYR/8U0UUl4s/wlon39zHHOzO7hTf5obaHsfdXXhUkQKpqbWwfy/oWFlovB4xHyXKX
- +moAIykjdjsKEb9cnpNdLLDXchQrrKv2XdDQo6cLhG8Z+zDBPfVPn1a98W6m/1lttv1yRYce/TD
- Q/TN1oB6mcarfU/i9LPYioiv15S82N0iDdpwIhi2ckLVz2fIMR4fSQtcwtcoNLA4QqrxKA8T/O8
- PQzR6pq9Ydh8PxTt+M89XbiCBl4fZ4Yz0sHLMsKGojralRB5mu65MNBx97/HWybyYzDXA0WXqfe
- DAiIxnGbZW1hhwzVfJQ==
-X-Proofpoint-ORIG-GUID: 8HbKY5tgWu2YgIT-sYvMFfPKu3CLtFs6
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
- priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070069
 
-On Fri,  4 Dec 2026 11:57:18 +0000
-Steven Price <steven.price@arm.com> wrote:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] vfio/type1: redundant walk and scan on generic_pt via
+  iova_to_phys_length()
+- [Medium] vfio/type1: 4KB stride amplification in vfio_unmap_unpin()
+  and replay
+- [Low] vfio/type1: duplicated iommu_iova_to_phys_length() clamping
+  boilerplate
+--
 
-> From: Suzuki K Poulose <suzuki.poulose@arm.com>
-> 
-> Register the Realm stage-2 MMU operations now that the RMM mapping
-> and unmapping helpers are available. Route unmapping through the
-> RMM, and use the Realm-specific fault handler for Realm memory faults.
-> 
-> The RMM handles TLB invalidation when stage-2 mappings change, so
-> the host has no separate TLB flush to perform. Realm stage-2 does
-> not support access flags, including for shared IPAs.
-> 
-> Realm teardown destroys non-root RTTs through RMI, so the Realm
-> stage-2 destruction callback frees only the root RTT pages.
-> 
-> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+commit 7cf31d13d6d756b985eee7e233c759d8ce101798
+Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
+vfio: use iova_to_phys_length for efficient unmap and replay
 
-Anyhow, I'd been meaning to find time to look at this set for a while
-but am glad to say it looks to be in a pretty good state.
+This commit replaces the per-page iommu_iova_to_phys() merging loops in
+vfio_unmap_unpin() and vfio_iommu_replay() with
+iommu_iova_to_phys_length().
 
-Hopefully others agree and next cycle we can all move on to the next one
-patch set.
+> diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_ty=
+pe1.c
+> index f7addfbe1aab4..454465d2bac14 100644
+> --- a/drivers/vfio/vfio_iommu_type1.c
+> +++ b/drivers/vfio/vfio_iommu_type1.c
+> @@ -1181,26 +1181,36 @@ static long vfio_unmap_unpin(struct vfio_iommu *i=
+ommu, struct vfio_dma *dma,
+> =20
+>  	iommu_iotlb_gather_init(&iotlb_gather);
+>  	while (pos < dma->size) {
+> -		size_t unmapped, len;
+> -		phys_addr_t phys, next;
+> +		size_t unmapped, len =3D 0;
+> +		phys_addr_t phys;
+>  		dma_addr_t iova =3D dma->iova + pos;
+> =20
+> -		phys =3D iommu_iova_to_phys(domain->domain, iova);
+> -		if (WARN_ON(!phys)) {
+> -			pos +=3D PAGE_SIZE;
+> -			continue;
+> -		}
+> -
+>  		/*
+>  		 * To optimize for fewer iommu_unmap() calls, each of which
+>  		 * may require hardware cache flushing, try to find the
+> -		 * largest contiguous physical memory chunk to unmap.
+> +		 * largest contiguous physical memory chunk to unmap.  The
+> +		 * core reports both the physical address and the length of
+> +		 * the largest physically contiguous chunk starting at iova,
+> +		 * bounded by the end of the dma range, in a single page
+> +		 * table walk, so there is no need to open code the merging
+> +		 * of following pages here.
+>  		 */
+> -		for (len =3D PAGE_SIZE; pos + len < dma->size; len +=3D PAGE_SIZE) {
+> -			next =3D iommu_iova_to_phys(domain->domain, iova + len);
+> -			if (next !=3D phys + len)
+> -				break;
+> +		phys =3D iommu_iova_to_phys_length(domain->domain, iova,
+> +						 dma->iova + dma->size - 1,
+> +						 &len);
 
-I checked with my colleagues earlier who confirmed we've been testing several
-versions of this series. Hopefully they should confirm with an appropriate
-tested-by tag. You can take this as an informal 'looks good' to us in
-the meantime!
+[Severity: Medium]
+Does this trigger a redundant page-table walk and leaf scan at every
+physical discontiguity on generic_pt IOMMUs?
 
-Jonathan
+On generic_pt drivers (such as Intel VT-d and AMD IOMMU), the first call
+into __do_iova_to_phys_length() already scans sibling leaf PTEs and stops
+at the first physical discontiguity.  Back in iommu_iova_to_phys_length(),
+the loop cannot distinguish that from a leaf-table boundary, so while
+len < range_len it calls domain->ops->iova_to_phys_length() again with a
+non-NULL &next_len.
 
+That second walk scans all contiguous leaf PTEs of the next chunk (up to
+512 entries) only for iommu_iova_to_phys_length() to see
+next_phys !=3D phys + len and discard both results, after which the next
+VFIO iteration repeats the same walk and scan.  On fragmented 4KB
+mappings, vfio_unmap_unpin() and vfio_iommu_replay() still do two walks
+per page while doubling leaf PTE loads.
+
+[Severity: Medium]
+Can delegating the stride to iommu_iova_to_phys_length() cause a
+performance regression when the IOMMU page size is smaller than the host
+PAGE_SIZE?
+
+VFIO pins and maps at host PAGE_SIZE granularity even when
+vfio_update_pgsize_bitmap() accepts sub-PAGE_SIZE IOMMU pages, so the old
+loop stepped by PAGE_SIZE and needed one lookup per host page.
+iommu_iova_to_phys_length() advances by the driver's single-entry length
+instead, which is 4KB for arm_lpae_iova_to_phys_length() on 4KB-granule
+tables and hardcoded to SZ_4K in arm_smmu_iova_to_phys_length() for
+hardware ATOS translations.
+
+On a 64KB host kernel (CONFIG_ARM64_64K_PAGES), each 64KB host page now
+triggers 16 page-table walks (or 16 hardware ATOS MMIO translations,
+spinlock acquisitions, and runtime PM refcount cycles on arm-smmu)
+instead of one.
+
+> +		if (WARN_ON_ONCE(phys =3D=3D PHYS_ADDR_MAX)) {
+> +			/* Skip the failed page and keep cleaning the rest. */
+> +			pos +=3D PAGE_SIZE;
+> +			continue;
+>  		}
+> +		/*
+> +		 * Keep the unmap length page aligned, as VFIO requires,
+> +		 * and never let a bogus length make the loop spin.
+> +		 */
+> +		if (WARN_ON_ONCE(!len || len < PAGE_SIZE))
+> +			len =3D PAGE_SIZE;
+> +		else
+> +			len &=3D PAGE_MASK;
+
+[Severity: Low]
+Could this lookup and length-clamping logic be extracted into a small
+static helper?
+
+The same pattern is repeated in both loops of vfio_iommu_replay().  All
+three copies have a redundant zero check (!len || len < PAGE_SIZE is
+equivalent to len < PAGE_SIZE for unsigned size_t, and
+iommu_iova_to_phys_length() already warns and returns PHYS_ADDR_MAX on a
+zero length), and the two copies in vfio_iommu_replay() have already
+drifted by omitting WARN_ON_ONCE() when clamping a bogus sub-PAGE_SIZE
+length.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
+23-1-guanghuifeng@linux.alibaba.com?part=3D24
