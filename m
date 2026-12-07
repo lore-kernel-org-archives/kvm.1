@@ -1,67 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655313;
-	b=OT170wk0z7Li2olDvPbdf+Yqj8yo78bESdYMu/XjksjDt+IyL3OmC02ZwJPnRlC1SM4S
-	 4+Vs7Xuczm5J6pr/h1WmnOu1xYgKjo44sDTtTIAdP8AdkWCAJBBMaRtK9NX+Oig1JfSho
-	 iIApX11BLa6lGvTLHQ6iTDQQM/VqRzhuYyomF86s/KDByD0PjITetSU9lRjp7K5aqA/b0
-	 RZ6AeJfpL0p9pFeH/0diXZNnDB/c7iMYnZ6DScMdfYzf+wC0f6V2ZV6ri18AdBTrXp6sG
-	 kx5AH8V+gMjMBhui5HElg6K5xbaEyVDLc6ytNzvsgT8ibHSUb4Y60wFp/0928pxu9EA==
+	t=1796655336;
+	b=YwjzUTnrS6ixf5P64XksFoK/kd1AeMkFKgz8EefIZf91S3I9apz2JRMcIRqeh9QPYvZV
+	 c9AwEb3CHyOa/QRY4rtCb6fEzhvDEHZVN2Pon01a+cacB9mOymNH/sdJvNf5S+5ZTE2H9
+	 xaZ1aa8QVkPEuieO/h/jwR1OxKH4DvNqGQoXM7S29uxF6gTvTYwhbDs4U1ml2qmj6+5ed
+	 a+tonddvBdoYlrLW5DS9Mim00G/RTqfzYfQHe7DinUDCN03cfUNsrQsF55gGL8PbPFen3
+	 OQ4a5ub8q22zixWOSRSQ5lFN3xFcfPIg5cgMbUDUJ3hb97Car+WAozskvdUx4dFcNLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655313;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bfd5+RCNmlhT2OplULpug3q6rl+zo8zajFCIxH4Pgw8=;
-	b=axyM/tFcuKVZVw96R6RGNP7x4hyd65Dl3OwR8D1vWM32CfYDIfnC+fwGrZyQZ4GrgN+y
-	 EGxkfQP2pB3MOw9JbC6qM5j/wy7psrn7J6jgPASmURmTtkTJWw/T24jnh9v4N5o0NJchh
-	 972Pt5qd5MWI3E8RkzmgPWaoT6ahGh5a3UGYxM4uTWYc8l8ipXWT6623pU0jERx3ymfcg
-	 rxwbiAE9QtRdz/FrfQdlnyCs4nsvpt5Cjy2Y5qjfce/RMNsfCtPYamZe3nbfjvaezJjTG
-	 lVj5FKQni2e3/+drw5c4hRexS7ATfB0cWbgGSoczYwBaROzEEN0Hsax+42UliK05+bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655336;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=fwU42RUPRrDC+S8SXdzaOHVielzyRLO/1+Wd7Pi/zOQ=;
+	b=QhPPX3YsL3ilhegeqFbcwg2sDXZOijN4+m2nGnMry7/K80XxNY/+v6IXIZLpuS/ihQUm
+	 xvTEo4//to7zW4RXmgDsQTG1HeiBqVqjf2QZiSmwIeVVCYcTYavfobFkbxNe7kB2nwSeK
+	 tm1VMZkFIvpPCm8R/HTvGXpxxB/2vBTZOobL6sXwbAZB0MueGRiN5qHikXROiYKp59bGR
+	 zweoHxtQ4+rE5m8Xspm5nQppqsBHwBNj4yvTsxeWLqBpQzAeYGthwx2aAFfOfPDU5fNZh
+	 523eCSOVC6hdzttzeoS82a8uzDaIZZFB4t8EOxjONaOjRis+ivbx9JRQyC03fZObpsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fr0Ga+X4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Uhz0yfeV;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aUcwYagJ;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 06D34606A6AC;
-	Mon,  7 Dec 2026 14:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202DB606A69F
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 14:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202DB606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fr0Ga+X4
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 02E3E1F00A1B;
-	Mon,  7 Dec 2026 14:55:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655312;
-	bh=bfd5+RCNmlhT2OplULpug3q6rl+zo8zajFCIxH4Pgw8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Fr0Ga+X45c4yJEsraMMzkOSVSl2oqBd4ZCzHY+bBZQupfjT5v2aezseUeP7ubPXg6
-	 FLaUxWicYKn+r+PRzP1/MjekiMudnQLT0xNElmiDmsyedRtIYR8uqliNiaF5thGfit
-	 syhhAfQr0X+rYUxMTwGhAXazUIOzZhzzbVAh7yM9oFKL+EXEcHW9ZAXN6LMGrxp3Dr
-	 hzJ8TAGI4sYQIHn+ATFD35qgBznBdVqoTuVmzkD1op4xrPMClCPU6cbrL71sexRxGc
-	 Z3wHjJKCpbPuHRckTl+xHaUpgWHKlpmrKtVy18pFdwW5lNUVhB9zvLaIoXw87yWN8T
-	 zbdOltAKyJKKA==
-Date: Mon, 7 Dec 2026 16:55:08 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
-	linux-doc@vger.kernel.org, jgg@ziepe.ca, david.quigley@intel.com,
-	lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com,
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
-	James.Bottomley@hansenpartnership.com, aik@amd.com,
-	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
-	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <axbIzMeH0MtO4SEt@kernel.org>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <axXPfQwlEwKsXy0-@kernel.org>
- <axat0UH0kEm5JNpL@FV6GYCPJ69>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Uhz0yfeV;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aUcwYagJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796655332;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fwU42RUPRrDC+S8SXdzaOHVielzyRLO/1+Wd7Pi/zOQ=;
+	b=Uhz0yfeVP1ZwDCYz/ycZ0HyLWFSdlRCRPVDFeOcvSwscA1IlMtkI+2W+Ldqxih9Y5AffDT
+	GxbqmNpygmOIzwnVglxBtnCEwFjvXIPl6bUfMxmn2QxzQM5LiQH+ThDvtFxTzd+oflJOTl
+	2crNlPUyFSMTZILDJ2xLjJLKM9enC2o=
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com
+ [74.125.82.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-12-y_fVx5OrO0aPrbIwKo7C4w-1; Mon, 7 Dec 2026 14:55:28 +0000
+X-MC-Unique: y_fVx5OrO0aPrbIwKo7C4w-1
+X-Mimecast-MFC-AGG-ID: y_fVx5OrO0aPrbIwKo7C4w_1796655328
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5e0a8cdso3287855c88.0
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 06:55:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796655328; x=1797260128; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fwU42RUPRrDC+S8SXdzaOHVielzyRLO/1+Wd7Pi/zOQ=;
+        b=aUcwYagJF4i9/dg9QK+eqfEHbdGi/NOvS+OVD696ZcI/Kup3GialkEiafFs7o6PpYY
+         DcffmCw7Z3MGawU/NCTcQf32WNkCByG1mGgP2cS7/ey7LTOA/ewOpuAg0zKnJBlY4Z8o
+         pABb8HJwPEWa6ISiBxahNYxFQHDkYZ2JVegPeh5yJhKEIuALggiJHAGf6+HWBH2O5mcJ
+         V1hOi6YaWUsZ9TlFUjkE10z19rpU2JZ0ecX3ULfOamyE3XwWYh+P9FgFZcGEwdHNL16a
+         CVwZbHMaq9bLS3jgry5827LJCcGllTp1WB8dMdofsdEvc5hC5XxizTn0SvUlTXOYzkmm
+         86mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796655328; x=1797260128;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fwU42RUPRrDC+S8SXdzaOHVielzyRLO/1+Wd7Pi/zOQ=;
+        b=RgJmpTVOrlvuIJzmzDf65jjhLHDH9wAZWm5Bjv2gqRE0WE8NHvdewOM5LoXzZQqpzN
+         hnFq9vuj0dzR+yt38FXK11qLCRkXWgWzQxzTwwKGHl72WHOJUu8JlxyD60Ie2S0yClzh
+         sXZvpVtXxcrOaWbElWF1y6V9kV9pfxPMUQsxMd8BJpX3T7Ab5tY0NcG6uIsVJUA70rmV
+         cL68mIocQzs7rI9/fWlJJBU7GPq4xJuRBtYQLeNaj5T0W4b3WdfVhHPLtXnBM4dl1oU9
+         jy/iFFnQwdvklPZSI6hn7zoMzwWAn+kSvZFGPIHzovWtt2B3eDFJReHzmW7hox1dNWtl
+         v0Ow==
+X-Forwarded-Encrypted: i=1; AL+hErH+yzXC19SyniPIFT+6EdEAZJ7QI54aGndsqg9yKHvtV+qEEN1JmT6Ot+x+cSI7+Wpthmo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94JqKF8iNQ/LHsMbsNyOE83TzMTANISfBpbX0M19EK9XIlGcg9
+	aOFbplwOjRGLFJFLOz6ehc6WNa3ywyfdZhDP6u4ccJy+xLEKhkiEXsh63vg9OpuC9MmNk9mzfxe
+	6D+y7cIsKmXOnql2UkkmHP8pubeqtVot5HJ7H3FU0tjE5dTpjOlvlxQ==
+X-Gm-Gg: AZFdTZcqVb+IJbZME6/TjThCtsaXEEQMNjapogNNYsxXwSS9YXh3hyLB1apDEKVYLqU
+	luLG9PkJNAB/IVm7Z3SEvZpLhovzVrSjZeWYZtSzUn8FVn/nhty+X8HmDNVCfzo9Be6YSPuoLPY
+	ltP0VgxkfV3z6dYa0GJ4GfBtDvLgqFfH4eTM4ThJcoJLKcyxTZxyHD5zHAYmT0xkq0TX90pCn2l
+	CHPAG29oAtcc2tHYkonSXrj7V7rouXxKYlATATEIgsuAedzALuWaAHu+UJs3hsLL5zYsq0Zhu3+
+	u4k2Xfb4xY0wb4Syq1jlekqGKdEQ6RxzFcI6Iu1Iz58ugjOnbJcEJXMK4mYDpz/BlfD/lZW8qsz
+	xtv8yPjZNhTr6DFsMjQ01pp9HhTawBVZ+EiSmQd1wMU0iGpShp3a0hboUoNYUA/fixlSjzRFPes
+	GQmQyK9h7W3Q==
+X-Received: by 2002:a05:701a:c9e2:20b0:1b5:bcb7:2176 with SMTP id a92af1059eb24-1b5d70de060mr10134055c88.16.1796655327462;
+        Mon, 07 Dec 2026 06:55:27 -0800 (PST)
+X-Received: by 2002:a05:701a:c9e2:20b0:1b5:bcb7:2176 with SMTP id a92af1059eb24-1b5d70de060mr10134028c88.16.1796655326903;
+        Mon, 07 Dec 2026 06:55:26 -0800 (PST)
+Received: from ani-lenovo.lan ([106.219.132.228])
+        by smtp.googlemail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm36750505c88.4.2026.12.07.06.55.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 06:55:26 -0800 (PST)
+From: Ani Sinha <anisinha@redhat.com>
+To: Paolo Bonzini <pbonzini@redhat.com>,
+	Marcelo Tosatti <mtosatti@redhat.com>,
+	Zhao Liu <zhao1.liu@intel.com>
+Cc: Ani Sinha <anisinha@redhat.com>,
+	qemu-trivial@nongnu.org,
+	kvm@vger.kernel.org,
+	qemu-devel@nongnu.org
+Subject: [PATCH 1/3] sev: cosmetic - add a comment explaining inspection of vm state
+Date: Mon,  7 Dec 2026 20:24:25 +0530
+Message-ID: <20261207145431.51847-2-anisinha@redhat.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261207145431.51847-1-anisinha@redhat.com>
+References: <20261207145431.51847-1-anisinha@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -71,96 +121,44 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axat0UH0kEm5JNpL@FV6GYCPJ69>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 02:16:09PM +0100, Jiri Pirko wrote:
-> Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
-> >On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
-> >> From: Jiri Pirko <jiri@nvidia.com>
-> >> 
-> >> Linux has several attestation interfaces, each tied to one technology.
-> >> Extending a measurement takes device-specific flows for TPM, CCA, TDX
-> >> and SEV, none of them discoverable, and requesting a signed quote takes
-> >> another set, SPDM included. A new root of trust has no logical home
-> >> short of squeezing it into tsm_report and tsm_mr: tsm_report covers
-> >> reports alone, the MRs went to tsm_mr, and SPDM fits neither.
-> >
-> >Here's my initial thoughts on TPM2. I considered this additionally from
-> >SGX perspective too but that hits the wall: the trust boundary i.e.,
-> >kernel TCB is untrusted in the enclave threat model.
-> >
-> >This one possible breakdown for ctlv-attestation-tpm2.
-> >
-> >Protocol
-> >========
-> >
-> >/dev/attestation/* should be auth and policy session free and statelss
-> >meaning operations such as TPM2_Quote, TPM2_ReadPublic, TPM2_PCR_Extend
-> >but not operations such as TPM2_Create, TPM2_EvictControl an
-> >TPM2_ActivateCrendetial.
-> 
-> Agreed, that is what I had in mind for TPM2 as well.
-> 
-> >
-> >Signing
-> >=======
-> >
-> >TPM2 has no implicit quote key and EKs cannot sign (they can only bless
-> >AKs).
-> >
-> >Using pre-provisioned empty-auth persistent siging keys (i.e., AK/IAK's
-> >blessed by an EK) is what I see as the only possible option.
-> >
-> >Evidence 
-> >========
-> >
-> >Initial right of the bat specs:
-> >
-> >- signed: TPM2_Quote over active PCRs/banks, and bound to its signing
-> >  key object.
-> >- auxiliary: signing key TPM2B_PUBLIC.
-> >- event-log: firmware TCG2 log (base spec should use a generic TCG2
-> >  name rather than 'ccel').
-> >- cert-chain: EK X.509 certs from TCG NV indices.
-> >
-> >E.g., in this laptop:
-> >
-> >	$ tpm2sh memory
-> >	HANDLE     CLASS      DETAILS
-> >	01c00002   nv-index   rsa-2048:sha256
-> >	01c0000a   nv-index   ecc-nist-p256:sha256
-> >
-> >	$ tpm2sh memory 01c0000a | openssl x509 -text -noout | head
-> >	Certificate:
-> >	    Data:
-> >		Version: 3 (0x2)
-> >		Serial Number: 1298017026 (0x4d5e2b02)
-> >		Signature Algorithm: ecdsa-with-SHA256
-> >		Issuer: C=DE, O=Infineon Technologies AG, OU=OPTIGA(TM), CN=Infineon OPTIGA(TM) TPM 2.0 ECC CA 042
-> >		Validity
-> >		    Not Before: Sep 16 22:18:38 2020 GMT
-> >		    Not After : Sep 16 22:18:38 2035 GMT
-> >		Subject:
-> >
-> >The drawback: while I think certs at NV indexes are common, they are not
-> >unconditionally there. However where I've seen them being loss, is
-> >mostly gaming desktop PCs, and I see this like a data center feature for
-> >the most part. So would not think this as a show stopper either.
-> >
-> >Measurement registers
-> >=====================
-> >
-> >Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
-> >when the current locality is not allowed to extend a register.
-> 
-> Did you think about NV indexes measurements (TPM2_NV_Extend and
-> TPM2_NV_Read)?
+A comment is added that helps to clarify why we are inspecting the guest state
+from a function that is called during the sev guest reset.
 
-Right of the bat I have to honestly say I did not properly consider
-this (dumped down my initial thoughts).
+CC: qemu-trivial@nongnu.org
+Signed-off-by: Ani Sinha <anisinha@redhat.com>
+---
+ target/i386/sev.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Let me think about it properly, I will get back on this.
+diff --git a/target/i386/sev.c b/target/i386/sev.c
+index 604c2255ac..aee771f692 100644
+--- a/target/i386/sev.c
++++ b/target/i386/sev.c
+@@ -2063,6 +2063,22 @@ static void sev_handle_reset(Object *obj, ResetType type)
+     SevCommonState *sev_common = SEV_COMMON(MACHINE(qdev_get_machine())->cgs);
+     SevCommonStateClass *klass = SEV_COMMON_GET_CLASS(sev_common);
+ 
++    /*
++     * This callback is meant to be executed only for sev-es and sev-snp
++     * guests that are being reset. When the confidential guest is
++     * first initialized, the reset callback is called from
++     * qemu_machine_creation_done() -> qdev_machine_creation_done() ->
++     * qemu_system_reset() -> pc_machine_reset() -> qemu_devices_reset()
++     * At that point, qmp_x_exit_preconfig() -> qmp_cont() -> vm_start()
++     * has not been called yet, so the state of the VM is not in running state
++     * yet.
++     * Therefore, this check makes sure that this function bails out in this
++     * case.
++     * launch_finish() in vm initialization case is called from
++     * qpm_cont() -> vm_start() -> vm_prepare_start() -> vm_state_notify()
++     * which calls handlers registered using qemu_add_vm_change_state_handler()
++     * including sev_vm_state_change().
++     */
+     if (!runstate_is_running()) {
+         return;
+     }
+-- 
+2.56.0
 
-Br, Jarkko
