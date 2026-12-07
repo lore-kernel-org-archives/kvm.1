@@ -1,54 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625933;
-	b=odrPq66zaA4lI95+39HxeW2liv0h+yF2nQ6lAGNDtqSh49nH3Z0HEwCNs7SIbhYAq0d8
-	 VTFEYyG4CRgS7hpetzz24IJFItuUi6Ut7ef7Z/qDp7mSu6L/czbKbdixbmJ5bGSk9YbJM
-	 Kk0CwIB68PMr7kvADGWIboqCtvMFkRpqsMjeo3CTtKat4dzxNjFayc1wdlj5PdynI+6fh
-	 l1eFoJZqEYbWyzrA4jnJ8mIl+NrDdvBNJsIB8sJd3Rvan2OQPgPlVxiERPx5E0vTfbugo
-	 F8ziK2+Ty360pGEnMDOtXNdRIzZEsZYSUoeqaUR/Dss6HcERlixPNctD0mwhZpgT9XQ==
+	t=1796626110;
+	b=PTHTcKyk7XpHo1eYZA+Yo60+seQzQ1Tty+o0kjG9GqjyidRS+VnHfWiOxvxFDVSIyAtv
+	 PWvPA4IxuTTsLujMtfX0Nsvd7DtluOhkQ9AbR6AZvM85cfNzt70wXFeq+m4xuZC7hrgcY
+	 q8Lz0AgQ5uLktGn5nMCxy3HIgbGvCCz16M/0QIMvDMWwvI51mbK5F9AGtCq3tpLCeF+zT
+	 du4RZEz+oPAAH6q9uoMiSSXEncQAGmh5jv1BYAEuMZOPU6RUCYp9EpB97PrJttVxylIoP
+	 yKOJLLdrAqH9Mvswpe67+MR3zxedXxYGTNgnMy5x60vPiX0INM/lUTOJaZ89IA+SyxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625933;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-FangMail-Miltered:X-FangMail-Envelope:X-FangMail-Bounce-Flag:
-	 X-FangMail-Outinfo:X-CLEAN:Message-Id:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=l1rLxWLK09lgkKDuRCAZ5Zm2hw8IWO8H6l1kexseZO4=;
-	b=QtOx4eVeqBEOUL+XbPi4T0Gc1ld40VbTECbSnPyVwGXViFy/ER4jo0M8gcALejvdUWLs
-	 jM2vCjKopLbeDk6Jlhasgq9XZfKkazfqzvG5v6hWABuDW23ZQqo/EUTBZ7svX8Z9fd9T9
-	 YqlxLm9quxmyLx3YuHV7UCu08ybxxuWTvAcLQIeS/ozcbFT64U4F90BtIlRi06COoAZGZ
-	 pEMc77prYeuFvDiWTRIqkmEZPgAq+ZK+bmKcubtxO2txkO9Lk87lK5he+J9F0TIanNTCk
-	 Z9AiCiEoQK1vqEC8rQjlf/ojLEGbC/PTHIn/Qo7c1xyp5npucUKbLyYtJxpjHw8zD1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626110;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=PfuNepdZF5pxmTL+vbNUZoGdk5NrekgYkj/znHLMbfI=;
+	b=j4lqc8dWOOLZTkhNSC2DbdJMhTM2TqD1LEc5/QK9Qhef0AOPtHqKiRQMDRGYgGFKDr60
+	 BuLcae8JKHtiDOLxLi6m9IRfcKhdO5U6lnfqbHEe0qhOJYZ0sM0dklkkLYahob4wkLLtw
+	 cXFLBRP2jctK7YWCW8wrFeiCY+uy/hKdThFvwOxSGWMvuHG01WVt5FtZlEqZDUuE4t01P
+	 aEJ3GbbgjJPD1bZoc8t/EdiVqLYJZwUVOYYp0PDIBW6q2/RoR9B9VkNdTsrH588an4QyA
+	 wy/Vdbn1QVuMVFTkvjcres7eBYsxogKtZj8iDauyJxIrYmwVtolRrkbpTwfLQSB2CHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=isoftstone.com;
-	spf=pass smtp.mailfrom=isoftstone.com;
-	arc=none smtp.remote-ip=219.143.121.9
-Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XkX3R3Iv;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B1EF606A31F;
-	Mon,  7 Dec 2026 06:45:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B1EF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
-Received: from ldzh.. (unknown [221.226.109.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jjXff068Pzc68;
-	Mon, 07 Dec 2026 14:45:29 +0800 (CST)
-From: Daolong Zhang <dlzhangak@isoftstone.com>
-To: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jan Kiszka <jan.kiszka@siemens.com>,
-	Daolong Zhang <dlzhangak@isoftstone.com>
-Subject: [PATCH v2] KVM: x86: Reject invalid DR7 values in KVM_SET_GUEST_DEBUG
-Date: Mon,  7 Dec 2026 14:45:29 +0800
-X-Mailer: git-send-email 2.48.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6D3606A31D;
+	Mon,  7 Dec 2026 06:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA6D3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=XkX3R3Iv
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B73U9ks1216451;
+	Mon, 7 Dec 2026 06:48:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=PfuNep
+	dZF5pxmTL+vbNUZoGdk5NrekgYkj/znHLMbfI=; b=XkX3R3Ivda7TlNeYZzrnbD
+	67KH5dDknt/stJEzsv9/9ViCZYB2aH0nCo3BXNcaYgyPhzUgmD8CFa4a+WnJO2hU
+	ZO5uvGpEW2+vPcEy5ARja0d+IVpcBepGm0qJzG0gLE0LLYeptvHce+LW4ubao0Dn
+	aH3WHAuNyLv8PRDp2x4LcIKaZ0Fko5t85RC8iKnILlK9+0ZTRDCHS3zspoqYtKo9
+	L4m1jNoEU0XaFTEguycA4L44MKEdtb6idF4TrWGwK6PGE5Jrlrg2eaGsveAFjQRz
+	JxTnZxut/D0cHspWBLi11xW3R8CnptuBnDUHPL4tUXKMDwMARm7uKkpZlnuVi5IQ
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca42yjtr-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 06:48:11 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B73Yb8x1945224;
+	Mon, 7 Dec 2026 06:48:10 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcymxkrcj-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 06:48:10 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B76m6al48955758
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 06:48:06 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 525A32004E;
+	Mon,  7 Dec 2026 06:48:06 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 76C0220043;
+	Mon,  7 Dec 2026 06:48:03 +0000 (GMT)
+Received: from [9.39.24.68] (unknown [9.39.24.68])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 06:48:03 +0000 (GMT)
+Message-ID: <ff840aed-35ff-483d-9eaa-62c9c6fd64d2@linux.ibm.com>
+Date: Mon, 7 Dec 2026 12:18:02 +0530
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,64 +85,66 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TLS: YES
-X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
-X-SOURCE-IP: 221.226.109.28 unknown Mon, 07 Dec 2026 14:45:30 +0800
-X-FangMail-Miltered: at fangwg01 with ID 6B165609.001 by FangMail milter!
-X-FangMail-Envelope: 1796625930/4jjXff068Pzc68/6B165609.001/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
-X-FangMail-Bounce-Flag: 1796625930.6B165609.001
-X-FangMail-Outinfo: 1796625930/6B165609.001/4jjXff068Pzc68/dlzhangak@isoftstone.com/1
-X-CLEAN: YES
-Message-Id: <1796625930.6B165609.001.4jjXff068Pzc68@fangwg01>
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B165609.001/4jjXff068Pzc68
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] powerpc/trace: Print hcall names instead of opcode
+To: Gautam Menghani <gautam@linux.ibm.com>, maddy@linux.ibm.com,
+        mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
+        ritesh.list@gmail.com, atrajeev@linux.ibm.com
+Cc: linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261203133921.1080661-1-gautam@linux.ibm.com>
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261203133921.1080661-1-gautam@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxNSBTYWx0ZWRfX5t1TM1lHjrhe
+ 27Yoqhv+HlEJA5e18mUaAR65lV8yioc4E8O8oiVTQu9l0yfx24Qc/LXJdiKhIaaEMz490E5l+fA
+ qh7j31Ny1mnXDXJrLxanWykrgyC4eKhITlzfKRhI3yaq1V8xoF2WzUCAqrmTP1N7XrjCf824loa
+ Qd64BV/zETLyrfxflN7LWHxr4asq/f5ihxEEu4WEqjsy2gNRLipbMzV4ctQ6zBB64Lo74ACE2UQ
+ tRJ6bD3xGMxGfLQsuvp9+4EXjaEO92cE2pWjzTrn33NOPKM+8uilC1W1ejKHJnOFXf9Fx4YwTKp
+ Q0rwkHAA6sRc4B1ADIHe4o+nziHhuqBc3/IprplBPierqzWAiIxsnRC4UFUSwaCQlyDVbWPkSuU
+ gQxzsHzJqaSZ5KvZDG8vBMyU9YZz8yXqFnX2Mz0JMhO42t9NdlK6aPHp+TAcaYlDiBlkHJSrcmx
+ coAaX7FK87kgylY31fQ==
+X-Proofpoint-GUID: SPu_eIpJUHDI2LFbnR6YaBSD1zZnH2J-
+X-Proofpoint-ORIG-GUID: MMe5x2BAmIgkLOom0qrsGE_uN1zCFSHo
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b1656ab cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
+ a=mHLjjSLm-yrrmZWMWi0A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxNSBTYWx0ZWRfXy36dZR/wk74A
+ ykZx4TAxMHnYzpFoscEXq14Nr76lNXojnllMmqdkFfdvTQUi81AOZjniPYlrDunj8rE8AOR+m26
+ Io3gF617Pnb8Ps4NSOrxXRIFG02Fe/Q=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070015
 
-When KVM_SET_GUEST_DEBUG is called with KVM_GUESTDBG_ENABLE and
-KVM_GUESTDBG_USE_HW_BP, kvm_arch_vcpu_ioctl_set_guest_debug() stores
-dbg->arch.debugreg[7] directly into vcpu->arch.guest_debug_dr7 and loads
-it into the VMCS/VMCB via kvm_update_dr7() without validating that the
-reserved upper 32 bits are zero.
 
-Unlike KVM_SET_DEBUGREGS, kvm_set_dr(), and nested VM-entry checks, all
-of which use kvm_dr7_valid(), KVM_SET_GUEST_DEBUG silently accepts a DR7
-value with bits 63:32 set.  On the next KVM_RUN, hardware rejects
-VM-entry with EXIT_REASON_INVALID_STATE on VMX (also invoking
-dump_vmcs()) or VMEXIT_INVALID on SVM, returning KVM_EXIT_FAIL_ENTRY to
-userspace.  Under nested VMX, leaving an invalid DR7 in vmcs01.GUEST_DR7
-can also trigger WARN_ON(kvm_set_dr(vcpu, 7, vmcs_readl(GUEST_DR7))) in
-nested_vmx_restore_host_state().
 
-Validate dbg->arch.debugreg[7] with kvm_dr7_valid() before loading the
-vCPU or queuing debug exceptions when both KVM_GUESTDBG_ENABLE and
-KVM_GUESTDBG_USE_HW_BP are set.
-
-Fixes: ae675ef01cd8 ("KVM: x86: Wire-up hardware breakpoints for guest debugging")
-Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
----
-v2:
-- Fix function name in commit message: nested_vmx_restore_host_state()
-  instead of load_vmcs12_host_state() (caught by Sashiko AI review).
-
- arch/x86/kvm/x86.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index afcac1042947..d57004f238a0 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -12562,6 +12562,11 @@ int kvm_arch_vcpu_ioctl_set_guest_debug(struct kvm_vcpu *vcpu,
- 	if (vcpu->arch.guest_state_protected)
- 		return -EINVAL;
- 
-+	if ((dbg->control & KVM_GUESTDBG_ENABLE) &&
-+	    (dbg->control & KVM_GUESTDBG_USE_HW_BP) &&
-+	    !kvm_dr7_valid(dbg->arch.debugreg[7]))
-+		return -EINVAL;
-+
- 	vcpu_load(vcpu);
- 
- 	if (dbg->control & (KVM_GUESTDBG_INJECT_DB | KVM_GUESTDBG_INJECT_BP)) {
--- 
-2.48.1
-
+On 12/3/26 7:09 PM, Gautam Menghani wrote:
+> The tracepoints for hcall entry/exit currently dump the numeric opcode,
+> which is hard to decipher.
+> 
+>   # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
+>   # perf script | head -n 2
+>   qemu 909223 [009] 410908.006287: powerpc:hcall_entry: opcode=1136
+>   qemu 909223 [009] 410908.006345: powerpc:hcall_entry: opcode=1148
+> 
+> Introduce a single mapping that can be used by powerpc:hcall_{entry/exit}
+> and kvm_hv:kvm_hcall_{enter/exit} tracepoints to print hcall names.
+> 
+>   # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
+>   # perf script | head -n 2
+>   swapper 0 [054] 921.499724: powerpc:hcall_entry: opcode=H_RTAS
+>   swapper 0 [054] 921.499742: powerpc:hcall_exit: opcode=H_RTAS retval=0
+> 
+> Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+Reviewed-by: Shrikanth Hegde <sshegde@linux.ibm.com>
