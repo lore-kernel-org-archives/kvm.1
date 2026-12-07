@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621132;
-	b=f752GPkarecx/Y5XWdR+hV0asx1shGZCK8h23Hcy196oeJqvxDGexpE9uRZmebJsjzBb
-	 ZTtxh3gPPNIEfzsta2mlpliIe7RMPmh3lGVvE6hYku9qvCt+rkICDo920DenoI36gqjJm
-	 0mQtg+DOYbSnC9KlrK+fOyTVUnWzaijWCdgb9C09T4AGbIKtEmLeb9ms1IT+IzZau3D2W
-	 tV+iov+s+7NzXH5A6vaHLAsIz4i0rY21w7QYeqzpiRHdny3ooAz9v/9GVM7sUQ5Jt+oPh
-	 5GnP8cFzJXWflQ341YP5XiXxVzke2vcrze3qC6Ne0o+HdDD8W8ILwZ8C1uSAHKKS+4A==
+	t=1796621288;
+	b=JBLB7xO4wsAsKwRiumMve8Co/X6CLL1Gl5JP4KdOPmeBOHK0YJIe3GH9WqshIxAhdzMK
+	 O9MCAgEFYMNAyIQPDWTzl0CvaLjcqYmiO0zD2GXaqefhuvNKODzQaubbXVzmCzJKugcOk
+	 Ila4TQSlkzVDh402Y2eQQmLmdBNRWm8pCl6+jLEyrUJa9q78gXS6/8NcSVP6zAKfYfx6k
+	 W5d1AYfYDjl//8vwhpA6UaTMhkjAYjgjT8FsXld/w76SFs0N3fmWF5IlBvjJzh4v+iwzd
+	 GLNYmzTcQGLb5VC9U1lf5BQ6/KPAjMNK4rw19aHz7/XNQaxgSdnEPBwXBEFUk35iDlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621288;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=klgE90dOBfnrZzD+VpDFP+BytDPSJURTB9JHp+SlYAY=;
-	b=NrKjIWauhAw7QHfVXsQKP5IsEm27FdNKNpgwpf6eNV1lmFFGvP2Ek34siORnaLi0VWug
-	 S1CtXV//UDEfmA+P8aqL8XdjeDASEd5QOeae4OTTBvRLkLPjZc7tf5Jcy5bchYh+jQ3w5
-	 n8sjJCvsMvMaDgNr9V2StHyvRTsaQQr1muZ07yd/zf5Xt6TJ0WaQrW+M/CXuSWrnEsipo
-	 Aw/kwd5lgHnMx2hi/FNoWKoixUapnKOnhF8XaRWjYhl/8CTPeJOB9/i0ZBFohYqgPJTrb
-	 L3xlxYeiHta0bdrhtxoOZ6InbJxkNNvS+NTWiY6783GPKksUCm+U/zy/SVb+EWozseA==
+	bh=Teqka5jiBIeU7aRpU5eiX/1vkF1agNYE4oBMD47TH5A=;
+	b=K/UYORJe2XvDzK3R/vsrwO18WsY6E3GQazYgpf35IwGji5VZDTO7nmKQWBANZIHnKlKz
+	 Lvr6ydi8Y3VHCt7Sfo6blek9G/KgB8/fDoP5WxdkzTHGDeSu7/CK7asL0UXQTRBWvGU8S
+	 rYRKDkEvtopbCdoi76luyQ5tqP5B5J8+A9/tGrDm6ZfybiSADl/zkp4Syey4H66eOJvdR
+	 +/s7oHj7Nk4lepRKxKoPDxYP0fVKKOuQgioJMSPlqbipgW5SKxGgoh2vJKHzjTQXGs581
+	 joiea+znfYS1J+XLdsmd6xPDO8urcBRRZcwD3YK12JRfza5EMiVWBz2Q0zNBoKk8OWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ac7/3KYj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADEVrO04;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 252C3606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 05:25:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A52606A32F
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 05:28:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ac7/3KYj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CD5D1F0093B;
-	Mon,  7 Dec 2026 05:25:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADEVrO04
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 834B21F00A07;
+	Mon,  7 Dec 2026 05:28:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796621131;
-	bh=klgE90dOBfnrZzD+VpDFP+BytDPSJURTB9JHp+SlYAY=;
+	s=k20260515; t=1796621288;
+	bh=Teqka5jiBIeU7aRpU5eiX/1vkF1agNYE4oBMD47TH5A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ac7/3KYj0VvjeU9wF+bSVMo5Z4CJ8ihQs8ZnXUtgxY6eA+leea8nYlcXV1MHdMz1r
-	 JUAQ3VDjtkqeaEfMdUa/R4n76OrDm40ZLrWg/tiALApU3p+04pmlt8zpg/+grn18z2
-	 GKyOoaTH2n2wdvEq1tsrMWZN0FKNIXJcBwujkeICyq6swMBWLsrGC7oYHxLTXc2BGl
-	 t9PABfmZVafsUtw9VVFdNjWI38Cm3gbiS+M7mA2CZEoMeTC+nsbJ81sj+Pj8v017Bd
-	 6vNp/Gquy6kGZEUGpLVi4omOQbzmjMrsW/rmYVVs/r9hAMdB8y/tteIZSUzBMoWrkp
-	 GaWfTTYfI5wPQ==
-Message-ID: <sashiko-outbox-253351@kernel.org>
+	b=ADEVrO04PMCzAAy4Rhmxg2+qjbKvaAKnkUw63VmsmtonISp/BgjRqR1sy+AVJIsp5
+	 OFA+Z+jcrva+df8WkeYOhoTQnOeI4VnUa5iZ8m/4WstXO75NSsugz/h/G7P31ZzaqF
+	 Wh/UQZDvResO1F/AiS8sjLqb5ovx6vbmc1ZxP48GQ8gfJ+rVkUx30WO9brqvilgH1h
+	 naXkapWiMU7n+/kwg80OMr9eH7GSag1DLpxmJuxnz3I4aV0JWBTHxRneOfF7dNhbxx
+	 KDob1bd2iOqhDPnINTH2245/pBK7WcKmoSOa4btjSAgVsKn/TEJNkvaw/mpM4TEM2P
+	 wFEgSNFKgjcng==
+Message-ID: <sashiko-outbox-253358@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v5 5/8] KVM: SVM: Inject MCEs when Restricted
- Injection is active
+Subject: Re: [RFC PATCH v5 6/8] KVM: SVM: Handle HLT intercept when
+ Restricted Injection is enabled.
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Melody Wang" <huibo.wang@amd.com>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <25119b0f9a4e7278d7bfe7cea64de114046ab5b0.1794171754.git.huibo.wang@amd.com>
+In-Reply-To: <20261207050113.623364-1-huibo.wang@amd.com>
 References: <cover.1794171754.git.huibo.wang@amd.com>
- <25119b0f9a4e7278d7bfe7cea64de114046ab5b0.1794171754.git.huibo.wang@amd.com>
+ <20261207050113.623364-1-huibo.wang@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 05:25:31 +0000
+Date: Mon, 07 Dec 2026 05:28:08 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,77 +61,95 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 17 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [Critical] kvm: NULL dereference in kvm_cpu_get_interrupt() with noack
-- [Critical] kvm: svm: uninitialized hvdb_map passed to map_hvdb() and
-  kvm_vcpu_map()
-- [Critical] KVM: SVM: sleeping kvm_vcpu_map() called in atomic context
-  via svm_vcpu_run()
-- [Critical] KVM: x86: NULL pointer dereference in
-  kvm_cpu_get_interrupt() with noack
-- [High] kvm: syntax errors in __kvm_apic_has_interrupt() and svm.h
-- [High] kvm: svm: sev_snp_cancel_injection() corrupts event_inj via
-  bitwise OR
-- [High] kvm: svm: sev_snp_queue_exception() leaves cancel_flag set
-  after MCE
-- [High] KVM: x86: missing closing brace in __kvm_apic_has_interrupt()
-  breaks build
-- [High] KVM: SVM: syntax error in sev_snp_update_ri_status() stub
-  breaks build
-- [High] KVM: x86: early exit on blocked MCE in
-  kvm_check_and_inject_events()
-- [Medium] kvm: svm: sev_snp_cancel_injection() queues spurious IRQ 0
-  via pending_events
-- [Medium] kvm: svm: uninitialized num_pending in
-  sev_snp_update_ri_status()
-- [Medium] kvm: svm: guest-drivable WARN_ON_ONCE and TOCTOU races on
-  hvdb->events
-- [Medium] KVM: VMX: vt_mce_allowed() returning 0 causes TDX event
-  starvation and spin
-- [Medium] KVM: SVM: userspace can trigger WARN_ONCE in SEV-SNP
-  exception injection
-- [Low] KVM: SVM: uninitialized blocked variable in sev_snp_blocked()
-- [Low] kvm/x86: mce_allowed hook hygiene, svm_mce_blocked() export, and
-  commit scope
+- [Critical] KVM: SVM: uninitialized kvm_host_map in
+  sev_snp_hvdb_has_events()
+- [Critical] KVM: SVM: svm_vcpu_run() calls map_hvdb() with IRQs off and
+  no SRCU
+- [Critical] KVM: SVM: kvm_vcpu_has_events() fallthrough causes NULL
+  deref
+- [High] KVM: SVM: infinite livelock in kvm_vcpu_block() on
+  non-TASK_RUNNING
+- [High] KVM: SVM: handle_fastpath_hlt() re-enters guest on
+  irqs_disabled()
+- [High] KVM: SVM: kvm_cpu_get_interrupt_noack() misuse in
+  svm_hv_doorbell_has_events()
+- [High] KVM: x86: syntax errors in lapic.c and svm.h break kernel build
+- [Medium] KVM: SVM: guest-triggerable WARN_ONCE() in
+  sev_snp_hvdb_has_events()
+- [Medium] KVM: SVM: writable map_hvdb() poll dirties page in
+  sev_snp_hvdb_has_events()
+- [Medium] KVM: SVM: missing HLT intercept enforcement for Restricted
+  Injection
 --
 
-commit cab9dcc74da0bf53ed874c8b047ee2fbec839644
+commit 7b27a6d6d2c8705c584b7f81d8dce218536877e2
 Author: Melody Wang <huibo.wang@amd.com>
 
-KVM: SVM: Inject MCEs when Restricted Injection is active
+KVM: SVM: Handle HLT intercept when Restricted Injection is enabled.
 
-This commit adds MCE injection support for SEV-SNP guests with Restricted
-Injection active by recording MCE events in the #HV doorbell page,
-propagating MCEs on injection cancellation, and adding a kvm_x86_ops
-mce_allowed() callback to gate MC_VECTOR injection in
-kvm_check_and_inject_events().
+This commit adds a hv_doorbell_has_events() callback to kvm_x86_ops and cal=
+ls
+it from kvm_vcpu_has_events() so that SVM checks pending vCPU events and the
+SEV-SNP Restricted Injection #HV doorbell page when evaluating HLT and vCPU
+runnability.
+
+> Intercept HLT when Restricted Injection is enabled, immediately re-enter
+> the guest if any pending events including the pending events in the HV
+> doorbell page exist.
+
+[Severity: Medium]
+Does this commit actually enforce HLT interception for Restricted Injection
+guests?  Neither this patch nor the rest of the series updates init_vmcb() =
+or
+KVM_CAP_X86_DISABLE_EXITS, so HLT remains unintercepted when userspace sets
+KVM_X86_DISABLE_EXITS_HLT, and init_vmcb() still selects INTERCEPT_IDLE_HLT
+on CPUs with X86_FEATURE_IDLE_HLT (which suppresses HLT exits whenever V_IRQ
+is set).  Because a Restricted Injection guest executes HLT with RFLAGS.IF=
+=3D0,
+an unintercepted HLT can hang the vCPU with events queued in the doorbell
+page.
+
+[ ... ]
 
 > diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> index 08d4b0b58aaa7..2f308f9ad622f 100644
+> index 2f308f9ad622f..b5e23f24dbaeb 100644
 > --- a/arch/x86/kvm/svm/sev.c
 > +++ b/arch/x86/kvm/svm/sev.c
-> @@ -5580,7 +5580,9 @@ static void __sev_snp_inject(enum inject_type type,=
- struct kvm_vcpu *vcpu)
->  		return;
->  	}
+> @@ -5763,3 +5763,22 @@ void sev_snp_update_ri_status(struct kvm_vcpu *vcp=
+u)
 > =20
-> -	if (type =3D=3D INJECT_NMI) {
-> +	if (type =3D=3D INJECT_MCE) {
-> +		hvdb->events.mce =3D 1;
-> +	} else if (type =3D=3D INJECT_NMI) {
->  		hvdb->events.nmi =3D 1;
->  	} else if (type =3D=3D INJECT_IRQ) {
->  		hvdb->events.vector =3D vcpu->arch.interrupt.nr;
+>  	unmap_hvdb(vcpu, &hvdb_map);
+>  }
 
 [Severity: Critical]
-Does __sev_snp_inject() pass an uninitialized struct kvm_host_map to
-map_hvdb()?
+While svm_hv_doorbell_has_events() guards against calling kvm_vcpu_map() wi=
+th
+IRQs disabled, isn't sev_snp_update_ri_status() already called from
+svm_vcpu_run() in that exact atomic context on every VM-Exit?
 
-__sev_snp_inject(), sev_snp_cancel_injection(), sev_snp_blocked(), and the
-other map_hvdb() callers declare hvdb_map on the stack without
-zero-initializing it, and map_hvdb() forwards it directly to
-kvm_vcpu_map() -> __kvm_vcpu_map():
+vcpu_enter_guest() disables preemption and local IRQs and unlocks kvm->srcu
+before invoking svm_vcpu_run(), which calls sev_snp_update_ri_status() ->
+map_hvdb() -> kvm_vcpu_map() (which can sleep in hva_to_pfn() and accesses
+memslots without kvm->srcu) and kvm_cpu_get_interrupt_noack() (which can
+acquire spin_lock(&s->lock) in pic_lock()).  This was introduced in commit
+"KVM: SVM: Inject #HV when Restricted Injection is active" and can trigger
+scheduling-while-atomic bugs or memslot use-after-free.
+
+> +
+> +bool sev_snp_hvdb_has_events(struct kvm_vcpu *vcpu)
+> +{
+> +	struct kvm_host_map hvdb_map;
+> +	struct hvdb *hvdb;
+> +	bool has_events;
+> +
+> +	hvdb =3D map_hvdb(vcpu, &hvdb_map);
+
+[Severity: Critical]
+Can passing an uninitialized hvdb_map to map_hvdb() crash the host kernel?
+
+__kvm_vcpu_map() checks map->hva before initializing any fields of map:
 
 virt/kvm/kvm_main.c:__kvm_vcpu_map() {
 	...
@@ -140,144 +158,155 @@ virt/kvm/kvm_main.c:__kvm_vcpu_map() {
 	...
 }
 
-When stack bytes backing hvdb_map.hva are non-zero on kernels without
-CONFIG_INIT_STACK_ALL_ZERO, kvm_vcpu_unmap() dereferences uninitialized
-stack pointers (page, hva, pinned_page), corrupting memory or crashing the
-host kernel.  Zero-initializing hvdb_map (or zeroing *map in map_hvdb())
-would avoid this.
+Without CONFIG_INIT_STACK_ALL_ZERO, stale stack bytes in hvdb_map.hva cause
+kvm_vcpu_unmap() to run kunmap(), memunmap(), and unpin_user_page() on
+uninitialized pointers, corrupting memory or crashing the host.  The other
+map_hvdb() callers in sev.c have the same issue; zero-initializing hvdb_map
+(e.g., =3D {}) would avoid it.
 
-[ ... ]
-
-> @@ -5617,6 +5619,11 @@ bool sev_snp_queue_exception(struct kvm_vcpu *vcpu)
->  	if (!sev_snp_is_rinj_active(vcpu))
->  		return false;
-> =20
-> +	if (vcpu->arch.exception.vector =3D=3D MC_VECTOR) {
-> +		__sev_snp_inject(INJECT_MCE, vcpu);
-> +		return true;
+> +	if (!hvdb) {
+> +		WARN_ONCE(1, "Restricted Injection enabled, hvdb page mapping failed\n=
+");
+> +		return false;
 > +	}
-> +
->  	/*
->  	 * Restricted Injection is enabled, only #HV is supported.
->  	 * If the vector is not HV_VECTOR, do not inject the exception,
-
-[Severity: High]
-Can sev_snp_queue_exception() leave svm->sev_es.cancel_flag set after an
-MCE injection is cancelled and re-injected?
-
-When a #HV carrying an MCE is cancelled before VMRUN,
-sev_snp_cancel_injection() sets svm->sev_es.cancel_flag =3D true and
-requeues MC_VECTOR.  On the next entry, sev_snp_queue_exception() calls
-__sev_snp_inject(INJECT_MCE, vcpu) directly without clearing cancel_flag,
-so the next unrelated NMI or IRQ hits sev_snp_inject() ->
-__sev_snp_reinject() and is silently dropped.
 
 [Severity: Medium]
-Can unprivileged userspace trigger WARN_ONCE() in __sev_snp_inject() or
-sev_snp_queue_exception() via KVM_SET_VCPU_EVENTS?
+Can an unprivileged guest trigger this WARN_ONCE()?  hvdb_gpa starts as
+INVALID_PAGE at vCPU reset and the guest can clear it at any time via
+SVM_VMGEXIT_HVDB_CLEAR, causing map_hvdb() to return NULL and panicking hos=
+ts
+with panic_on_warn=3D1.  Sibling helpers sev_snp_blocked() and
+sev_snp_update_ri_status() return quietly when !hvdb.
 
-kvm_vcpu_ioctl_x86_set_vcpu_events() allows setting exception.injected =3D 1
-with any vector on an SEV-SNP Restricted Injection vCPU, bypassing
-mce_allowed().  Queueing MC_VECTOR before an HVDB page is registered (or
-after SVM_VMGEXIT_HVDB_CLEAR) hits the hvdb mapping failure WARN_ONCE() in
-__sev_snp_inject(), and queueing any vector other than MC_VECTOR or
-HV_VECTOR hits the unsupported-vector WARN_ONCE() in
-sev_snp_queue_exception(), panicking hosts with panic_on_warn=3D1.
+> +
+> +	has_events =3D hvdb->events.vector || hvdb->events.nmi || hvdb->events.=
+mce;
+> +
+> +	unmap_hvdb(vcpu, &hvdb_map);
+> +
+> +	return has_events;
+> +}
+
+[Severity: Medium]
+Should this read-only check avoid mapping the doorbell page writable on eve=
+ry
+poll?  map_hvdb() uses kvm_vcpu_map() with writable =3D true, so unmap_hvdb=
+()
+marks the guest page dirty on every iteration of the kvm_vcpu_halt() polling
+loop (and falling through to sev_snp_blocked() repeats the cycle a second
+time per iteration), adding GUP/pin overhead and spuriously dirtying the pa=
+ge
+in the dirty bitmap or dirty ring.  Using a persistent gfn_to_pfn_cache (or
+at least kvm_vcpu_map_readonly()) would avoid this.
+
+> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+> index 08d421762cd4d..22fd08562ab1e 100644
+> --- a/arch/x86/kvm/svm/svm.c
+> +++ b/arch/x86/kvm/svm/svm.c
+> @@ -4120,6 +4120,49 @@ static int svm_mce_allowed(struct kvm_vcpu *vcpu)
+>  	return 1;
+>  }
+> =20
+> +static bool svm_hv_doorbell_has_events(struct kvm_vcpu *vcpu)
+> +{
+> +	unsigned int state;
+> +	int irq;
+> +	unsigned int num_pending =3D 0;
+> +
+> +	if (!sev_snp_is_rinj_active(vcpu))
+> +		return false;
+> +
+> +	/*
+> +	 * Evaluate vCPU events before the #HV doorbell page, as
+> +	 * kvm_vcpu_has_events() bypasses them under Restricted Injection.
+> +	 */
+> +	irq =3D kvm_cpu_get_interrupt_noack(vcpu, &num_pending);
+> +	if ((vcpu->arch.exception.pending && vcpu->arch.exception.vector =3D=3D=
+ MC_VECTOR) ||
+> +	     vcpu->arch.nmi_pending || irq >=3D 0)
+> +		return true;
+
+[Severity: High]
+Isn't calling kvm_cpu_get_interrupt_noack() destructive here?  Under a split
+irqchip, __kvm_cpu_get_extint() calls get_userspace_extint() regardless of
+ack, clearing pending_external_vector to -1 and permanently dropping pending
+userspace ExtINTs on a read-only check.
+
+With an in-kernel PIC, __kvm_pic_read_irq() clears s->output outside
+pic_lock() without calling pic_update_irq() when !ack, and acquires non-raw
+spin_lock(&s->lock) with IRQs disabled on the HLT fastpath (violating raw
+lock nesting and sleeping in atomic context on PREEMPT_RT).  Without an
+in-kernel LAPIC, __kvm_cpu_get_extint() hits WARN_ON(!lapic_in_kernel(v)).
+Finally, __kvm_apic_has_interrupt(..., false) ignores PPR masking, which can
+cause HLT wakeup spin loops when IRR holds a lower-priority interrupt.
+Using kvm_cpu_has_interrupt(vcpu) avoids all four issues.
 
 [ ... ]
 
-> @@ -5697,6 +5704,10 @@ void sev_snp_cancel_injection(struct kvm_vcpu *vcp=
-u)
->  	if (hvdb->events.nmi)
->  		svm->vmcb->control.event_inj |=3D SVM_EVTINJ_TYPE_NMI;
-> =20
-> +	if (hvdb->events.mce)
-> +		svm->vmcb->control.event_inj |=3D MC_VECTOR | SVM_EVTINJ_TYPE_EXEPT;
+> +	state =3D get_current_state();
+> +	if (irqs_disabled() || state !=3D TASK_RUNNING)
+> +		return true;
 > +
-> +
->  	hvdb->events.no_further_signal =3D 0;
->  	svm->sev_es.cancel_flag =3D true;
+> +	return sev_snp_hvdb_has_events(vcpu);
+> +}
 
 [Severity: High]
-Does bitwise-ORing vector, nmi, and mce into vmcb->control.event_inj
-corrupt the cancelled event?
+Won't returning true whenever state !=3D TASK_RUNNING cause an infinite
+livelock in kvm_vcpu_block()?
 
-event_inj holds a single 8-bit vector and 3-bit event type, so when an MCE
-is injected while an unacknowledged IRQ vector (for example 0x30) is still
-set in the doorbell page, event_inj becomes vector 0x32 with
-SVM_EVTINJ_TYPE_EXEPT.  svm_complete_interrupts() requeues that invalid
-vector, causing sev_snp_queue_exception() on the next entry to hit
-WARN_ONCE() and drop #HV re-injection; similarly, combining nmi and mce
-collapses the type to SVM_EVTINJ_TYPE_EXEPT and loses NMI tracking.
+kvm_vcpu_block() always sets TASK_INTERRUPTIBLE right before calling
+kvm_vcpu_check_block() -> kvm_arch_vcpu_runnable() -> kvm_vcpu_has_events().
+As a result, svm_hv_doorbell_has_events() always returns true there, breaki=
+ng
+out of the blocking loop without ever calling schedule() and inflating
+halt_poll_ns to max_halt_poll_ns.  After finish_rcuwait() restores
+TASK_RUNNING, vcpu_block() re-checks kvm_arch_vcpu_runnable(), sees false,
+leaves mp_state halted, and returns 1, spinning in vcpu_run() -> vcpu_block=
+()
+at 100% CPU.  Caching the doorbell page via gfn_to_pfn_cache (kvm_gpc_*)
+would allow checking it without sleeping.
 
-[Severity: Medium]
-Can sev_snp_cancel_injection() queue a spurious vector-0 interrupt when
-no_further_signal is set?
+[Severity: High]
+Does returning true when irqs_disabled() actually defer the check out of the
+HLT fastpath?
 
-struct hvdb_events aliases pending_events over vector, nmi, mce,
-reserved2, and no_further_signal, and prepare_hv_injection() sets
-no_further_signal =3D 1.  If vector, nmi, and mce are all 0 while
-no_further_signal or reserved2 is non-zero, the !hvdb->events.pending_events
-check does not bail out, leaving event_inj equal to SVM_EVTINJ_VALID
-(vector 0, SVM_EVTINJ_TYPE_INTR) and causing svm_complete_interrupts() to
-queue a bogus IRQ 0.
-
-[Severity: Medium]
-Can a concurrent guest vCPU writing to the shared HVDB page trigger
-WARN_ON_ONCE() and TOCTOU races in sev_snp_cancel_injection() and the
-other hvdb->events helpers?
-
-CPU0 (host)                       CPU1 (guest vCPU)
-sev_snp_cancel_injection()
-  event_inj !=3D 0
-                                  hvdb->events.pending_events =3D 0
-  if (!hvdb->events.pending_events)
-    WARN_ON_ONCE(event_inj)       <-- guest-triggerable WARN_ON_ONCE
-
-In addition, sev_snp_cancel_injection() and sev_snp_blocked() fetch
-hvdb->events fields multiple times without READ_ONCE(), so a guest
-clearing vector between checks can leave event_inj with vector 0.
-__sev_snp_inject(), prepare_hv_injection(), and sev_snp_cancel_injection()
-also perform non-atomic bitfield read-modify-writes on the shared 16-bit
-pending_events word, which can lose updates.
+When SVM_EXIT_HLT enters svm_exit_handlers_fastpath() -> handle_fastpath_hl=
+t()
+with local IRQs disabled, svm_hv_doorbell_has_events() returns true, so
+__kvm_emulate_halt() keeps mp_state as KVM_MP_STATE_RUNNABLE and
+handle_fastpath_hlt() returns EXIT_FASTPATH_REENTER_GUEST.  vcpu_enter_gues=
+t()
+then loops straight back to VMRUN without re-enabling IRQs, checking the
+doorbell page, or halting.  Returning EXIT_FASTPATH_NONE for SVM_EXIT_HLT
+when Restricted Injection is active (or reading the doorbell via a
+non-sleeping gfn_to_pfn_cache) would defer to the slow path properly.
 
 [ ... ]
 
-> @@ -5717,7 +5728,9 @@ bool sev_snp_blocked(enum inject_type type, struct =
-kvm_vcpu *vcpu)
->  		return true;
-> =20
->  	/* Indicate interrupts blocked based on guest acknowledgment */
-> -	if (type =3D=3D INJECT_NMI)
-> +	if (type =3D=3D INJECT_MCE)
-> +		blocked =3D hvdb->events.mce;
-> +	else if (type =3D=3D INJECT_NMI)
->  		blocked =3D hvdb->events.nmi;
->  	else if (type =3D=3D INJECT_IRQ) {
->  		irq =3D kvm_cpu_get_interrupt(vcpu);
+> diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
+> index f35819a87132b..fc7e34cb5e4fd 100644
+> --- a/arch/x86/kvm/svm/svm.h
+> +++ b/arch/x86/kvm/svm/svm.h
 
-[Severity: Critical]
-Does calling kvm_cpu_get_interrupt(vcpu) with Restricted Injection active
-cause a NULL pointer dereference?
+[ ... ]
 
-When svm_is_noack_required() returns true, kvm_cpu_get_interrupt() calls
-__kvm_cpu_get_interrupt(v, 0, false), passing NULL for pending.  Both
-__kvm_pic_read_irq() and __kvm_apic_has_interrupt() unconditionally write
-*pending when !ack, crashing the host kernel on the first IRQ check or
-injection.
+> @@ -1077,6 +1078,7 @@ static inline void sev_snp_cancel_injection(struct =
+kvm_vcpu *vcpu) {}
+>  static inline bool sev_snp_blocked(enum inject_type type, struct kvm_vcp=
+u *vcpu) { return false; }
+>  static inline void sev_snp_update_ri_status(struct kvm_vcpu *vcpu)i {};
+>  static inline void sev_snp_handle_ri_ack(struct kvm_vcpu *vcpu, struct h=
+vdb *hvdb, int num_pending) {};
+> +static inline bool sev_snp_hvdb_has_events(struct kvm_vcpu *vcpu) { retu=
+rn false; }
 
 [Severity: High]
-Do the syntax errors introduced earlier in commit "KVM: SVM: Inject #HV
-when Restricted Injection is active" break compilation?
-
-__kvm_apic_has_interrupt() in arch/x86/kvm/lapic.c is missing the closing
-brace on its if (!ack) block, breaking all x86 KVM builds, and the
-!CONFIG_KVM_AMD_SEV stub for sev_snp_update_ri_status() in
-arch/x86/kvm/svm/svm.h has a stray "i" token before "{}".
-
-[Severity: High]
-Is the closing brace missing on the if (!ack) block in
-__kvm_apic_has_interrupt()?
+There are two syntax errors introduced by commit "KVM: SVM: Inject #HV when
+Restricted Injection is active" that prevent this code from building: the
+stray "i" before "{}" in the sev_snp_update_ri_status() stub above breaks
+CONFIG_KVM_AMD_SEV=3Dn builds, and __kvm_apic_has_interrupt() (called via
+kvm_cpu_get_interrupt_noack()) is missing a closing brace on all x86 KVM
+builds:
 
 arch/x86/kvm/lapic.c:__kvm_apic_has_interrupt() {
 	...
@@ -289,169 +318,35 @@ arch/x86/kvm/lapic.c:__kvm_apic_has_interrupt() {
 	return apic_has_interrupt_for_ppr(apic, ppr);
 }
 
-Introduced in commit "KVM: SVM: Inject #HV when Restricted Injection is
-active", this leaves the function body unclosed and breaks every x86 KVM
-build.
-
-[Severity: Medium]
-Can sev_snp_update_ri_status() pass an uninitialized num_pending to
-sev_snp_handle_ri_ack()?
-
-sev_snp_update_ri_status() leaves num_pending uninitialized before calling
-kvm_cpu_get_interrupt_noack(vcpu, &num_pending), but
-__kvm_cpu_get_extint() (for split irqchip ExtINT or userspace LAPIC) and
-__kvm_apic_has_interrupt() (when LAPIC is absent or protected) can return
-without writing *pending.  sev_snp_handle_ri_ack() then branches on
-num_pending =3D=3D 1 to set or clear no_eoi_required.
-
-[Severity: Low]
-Can blocked be returned uninitialized in sev_snp_blocked()?
-
-blocked has no initializer and the if / else if chain has no else branch.
-Under Clang (-Wsometimes-uninitialized with -Wall) and GCC W=3D2
-(-Wmaybe-uninitialized), this warns and fails the build when CONFIG_WERROR
-or CONFIG_KVM_WERROR is enabled.
-
-> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-> index 22232b1a828c4..08d421762cd4d 100644
-> --- a/arch/x86/kvm/svm/svm.c
-> +++ b/arch/x86/kvm/svm/svm.c
-> @@ -4104,6 +4104,22 @@ static bool svm_is_noack_required(struct kvm_vcpu =
-*vcpu)
->  	return true;
->  }
-> =20
-> +bool svm_mce_blocked(struct kvm_vcpu *vcpu)
-> +{
-> +	if (sev_snp_is_rinj_active(vcpu))
-> +		return sev_snp_blocked(INJECT_MCE, vcpu);
-> +
-> +	return false;
-> +}
-
-[Severity: Critical]
-Does returning true from svm_is_noack_required() trigger a NULL pointer
-dereference in kvm_cpu_get_interrupt()?
-
-arch/x86/kvm/irq.c:kvm_cpu_get_interrupt() {
-	bool ack =3D kvm_x86_call(is_noack_required)(v) ? false : true;
-
-	return __kvm_cpu_get_interrupt(v, 0, ack);
-}
-
-Passing 0 for pending with ack =3D=3D false reaches __kvm_pic_read_irq() and
-__kvm_apic_has_interrupt(), both of which dereference *pending when !ack,
-deterministically oopsing the host kernel when Restricted Injection is
-active.
-
-[Severity: Critical]
-Does svm_vcpu_run() call sleepable kvm_vcpu_map() from atomic context
-without holding kvm->srcu?
-
-vcpu_enter_guest() disables preemption and local IRQs and drops kvm->srcu
-before invoking vcpu_run().  On every VM-Exit, svm_vcpu_run() calls
-sev_snp_update_ri_status() -> map_hvdb() -> kvm_vcpu_map() ->
-__kvm_vcpu_map(), which looks up SRCU-protected memslots without holding
-kvm->srcu and calls kvm_follow_pfn() -> hva_to_pfn() (calling
-might_sleep() and mmap_read_lock(current->mm)), followed by
-kvm_vcpu_unmap() -> kvm_vcpu_mark_page_dirty().
-
-> diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
-> index bbe0e42c0f5e6..f35819a87132b 100644
-> --- a/arch/x86/kvm/svm/svm.h
-> +++ b/arch/x86/kvm/svm/svm.h
-> @@ -827,6 +828,7 @@ void svm_set_cr4(struct kvm_vcpu *vcpu, unsigned long=
- cr4);
->  void disable_nmi_singlestep(struct vcpu_svm *svm);
->  bool svm_smi_blocked(struct kvm_vcpu *vcpu);
->  bool svm_nmi_blocked(struct kvm_vcpu *vcpu);
-> +bool svm_mce_blocked(struct kvm_vcpu *vcpu);
->  bool svm_interrupt_blocked(struct kvm_vcpu *vcpu);
-
-[Severity: High]
-Does the !CONFIG_KVM_AMD_SEV stub for sev_snp_update_ri_status() in this
-header fail to compile?
-
-arch/x86/kvm/svm/svm.h {
-	static inline void sev_snp_update_ri_status(struct kvm_vcpu *vcpu)i {};
-}
-
-The stray "i" before "{}" introduced in commit "KVM: SVM: Inject #HV when
-Restricted Injection is active" breaks compilation whenever
-CONFIG_KVM_AMD_SEV is disabled.
-
-> diff --git a/arch/x86/kvm/vmx/main.c b/arch/x86/kvm/vmx/main.c
-> index 4c52ab8d07869..e083e2965cd96 100644
-> --- a/arch/x86/kvm/vmx/main.c
-> +++ b/arch/x86/kvm/vmx/main.c
-> @@ -828,6 +828,15 @@ static void vt_cancel_hv_timer(struct kvm_vcpu *vcpu)
->  }
->  #endif
-> =20
-> +static int vt_mce_allowed(struct kvm_vcpu *vcpu)
-> +{
-> +	if (is_td_vcpu(vcpu))
-> +		return 0;
-> +
-> +	return vmx_mce_allowed(vcpu);
-> +}
-
-[Severity: Medium]
-Can returning 0 unconditionally from vt_mce_allowed() for TDX vCPUs cause
-permanent NMI/IRQ starvation and an infinite HLT busy-spin?
-
-If userspace queues a pending MC_VECTOR on a TDX vCPU via
-KVM_SET_VCPU_EVENTS with KVM_CAP_EXCEPTION_PAYLOAD enabled,
-kvm_check_and_inject_events() bails out before clearing exception.pending
-or injecting NMIs/IRQs.  Because neither tdx_vcpu_run() nor
-vt_cancel_injection() clears the exception queue, exception.pending stays
-true forever, starving all future NMIs/IRQs and making
-kvm_vcpu_has_events() return true permanently so the vCPU cannot halt.
+[ ... ]
 
 > diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-> index aad065d035fbb..652b7d68eff24 100644
+> index 652b7d68eff24..c6839bc9bf363 100644
 > --- a/arch/x86/kvm/x86.c
 > +++ b/arch/x86/kvm/x86.c
-> @@ -7673,6 +7673,12 @@ static int kvm_check_and_inject_events(struct kvm_=
-vcpu *vcpu,
->  			kvm_update_dr7(vcpu);
->  		}
+> @@ -8519,6 +8519,9 @@ static bool kvm_vcpu_running(struct kvm_vcpu *vcpu)
 > =20
-> +		if (vcpu->arch.exception.vector =3D=3D MC_VECTOR) {
-> +			r =3D static_call(kvm_x86_mce_allowed)(vcpu);
-> +			if (!r)
-> +				goto out;
-> +		}
+>  bool kvm_vcpu_has_events(struct kvm_vcpu *vcpu)
+>  {
+> +	if (kvm_x86_call(hv_doorbell_has_events)(vcpu))
+> +		return true;
 > +
->  		kvm_inject_exception(vcpu);
-> =20
->  		vcpu->arch.exception.pending =3D false;
 
-[Severity: High]
-Does jumping to out when mce_allowed() returns 0 silently drop the
-deferred MCE and break pending event handling?
+[Severity: Critical]
+Can falling through after svm_hv_doorbell_has_events() returns false cause a
+NULL pointer dereference?
 
-Jumping to out with r =3D=3D 0 returns from kvm_check_and_inject_events()
-without setting *req_immediate_exit while leaving exception.pending true
-and skipping SMI, NMI, and IRQ injection and window enabling.  On SVM,
-svm_complete_interrupts() unconditionally calls kvm_clear_exception_queue()
-on the next VM-Exit or cancelled entry, permanently discarding both the
-deferred MCE and any previously injected NMI or IRQ whose re-injection was
-skipped above because exception.pending was set.  On TDX, where
-vt_mce_allowed() always returns 0 and the exception queue is never
-cleared, exception.pending remains stuck true forever, starving NMIs/IRQs
-and causing a permanent HLT busy-spin via kvm_vcpu_has_events().
-
-[Severity: Low]
-This isn't a bug, but kvm_x86_call(mce_allowed)(vcpu) should be used here
-instead of calling static_call(kvm_x86_mce_allowed)(vcpu) directly to
-match the rest of arch/x86/kvm/.  In addition, svm_mce_blocked() has no
-callers outside arch/x86/kvm/svm/svm.c and can be static without a
-declaration in svm.h.  Making the hook an optional
-KVM_X86_OP_OPTIONAL_RET0 callback (such as mce_blocked) would also avoid
-the trivial VMX/TDX stubs, and the commit title and changelog should
-mention the core x86 and VMX/TDX changes alongside the SVM changes.
+When a Restricted Injection vCPU halts with no pending events in TASK_RUNNI=
+NG
+with IRQs enabled, kvm_vcpu_has_events() reaches kvm_is_interrupt_allowed()
+-> svm_interrupt_allowed() -> sev_snp_blocked(INJECT_IRQ, vcpu).
+sev_snp_blocked() maps the doorbell page a second time (without atomic or
+task-state guards) and calls kvm_cpu_get_interrupt(vcpu), which sees
+is_noack_required() =3D=3D true and calls __kvm_cpu_get_interrupt(v, 0, fal=
+se).
+Passing a NULL pending pointer causes __kvm_apic_has_interrupt() (or
+__kvm_pic_read_irq()) to dereference *pending and crash the host.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1794171754.gi=
-t.huibo.wang@amd.com?part=3D5
+t.huibo.wang@amd.com?part=3D6
