@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646189;
-	b=1hsF/fvunTPMnknrrnkabn15Ou4pwqTOhEMseJnNPY+1eVwrdONiwTYg5cQEXG9zLXbP
-	 5NgSeQJor0Yz8u6WJ/57p83s9JZ3Wu3D6mzSpkBJZi06K1Wb0X7ub1f3ANtamcwndbWwv
-	 euUAmlvaXaNMOt5RRN+09+US1xBnlfHzoH4BSCIUt5SPxPBnfyjevSDj6c2G7uUKYM1N9
-	 8gx6dvYqoLlj5y7P2iXvE09BWibdJSwpxPajnf4gazuoxljQxHLIVZrVx+MXG6gnXUp6R
-	 XXHmK9KCK0C9fbe5hqujEPoQfkg6vSm+549qMPmpTVvM52ugGyFJ6zFN8JxPYsaH7BA==
+	t=1796646522;
+	b=YkgWSO+70k/9vJ6fnpY+/MJcgJVYy9qmF4jvXmifZZOGGQXACREmQzE5vD67/ZwMccaz
+	 U/9PDicWknNiLLDdP+62Xkurr6raq1do6S7UZCVIl18vPWkjmtGeCOQ2oh5OiHXeC13oD
+	 nZpnKde0nxJGaacMzc6wIA+/hTpWyLJ9EQwPQIEZo3fgzxXF4e2wk/VKbY+b69tv+mhZn
+	 H+D9ElWzOxS9xC8Nzs0ha3RDbZXipwW6eJ98lRYAp2ATVVeRPyrGtduBpT1P6zN7WPDaC
+	 fiTJCidvGb29VnegjSrpmJ6PnQHnMtvIBWMuR2LhbZKbeiUVQsyt9x/T8ANmCWwMPzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646189;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=0rDhc6vg9Tqnke7sHI2hYZHCcp9XUjEIdr+NRqQtnWo=;
-	b=t7dAYEgTt/t7tCOzhP8OtwwBGRMdnXHjODOf4fXRVXl2fFmXlgMbceZq6jdgSO30C9oc
-	 eLmQNQpAZRfeABsEYjd6TfYuOCacgKb0Qtm6K7PxIHuXNY9j/NRxTnZoUUdt9pu6rAP07
-	 ZD/O7BFvQXnTVwSMaUIxlwSfI9NRDnZawDr3cS1LhcJ4yk06tfl02e3lg9nwjQ3JJK1lD
-	 7pFT6xTDPluhWhgG2PLnAleIXKv0LGUWLHRV+KaMQz7g7Je9cuSjQtZKZzKuX8STKpI1i
-	 B23pCRDUMIeP8zBWQEj7vSyYTAmSlex2TgIHFPpW3CEyrx4SMsmewqnR5mPlMIqFLIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646522;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References;
+	bh=Hb/7kHuQyx1+0hbWpnHolvWWvNankA+S6wp+kLPlKT4=;
+	b=RK0aNMQy0bGd9rZQe2RsmwLmthYg6Rk1Pv1G4vBe5QIWkKIf4sU62ztJfnPK6tB9mWs0
+	 UMEt5ByJHm6zCt+gt237RRHDI3xYFmudiEox2G6OKe4h/QFsut1czo7bWkNaWMGxZUj9z
+	 TIu8KKbcvHhEJR8EaSncRqMhiGfG1cCW7+yW0UfcACQtfwsxonLTfvoXO0NTZM6jklAJn
+	 /ClKRy4emwUdhfSGq1iBAAnyloX8t+djzT7cEwZFDH23nN+xeY/oGQhUiVFNXg/9nls7U
+	 rBjBVz5W9jrnIFy3piADg6+TsVz4mkhD+8cxH5FW92n/wR/R+evf3r/05fzxvMRBc1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODCgaTsC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="u/YgKX9B";
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5407C606A322;
-	Mon,  7 Dec 2026 12:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D48A5606A683
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 12:28:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D48A5606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODCgaTsC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E71491F00936;
-	Mon,  7 Dec 2026 12:23:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646189;
-	bh=0rDhc6vg9Tqnke7sHI2hYZHCcp9XUjEIdr+NRqQtnWo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ODCgaTsC5sYn6zBnpmNeIgskIx3T/KTgA0yG3CLS5rSmADKm2517DSTcvXcuElmEl
-	 TkA9WNgHC5YYtGtxu4Dob0ur8+SbPFMVMDD8Wr3nLxyP06V1YTWTkZ+ISs8ufOT/Ga
-	 TAtctz1VWpy4lKVp6X8oIebHkhRW6Ti0xyaTsd0OGtWvME2+qEhCQAni/apBQrh+I+
-	 prPAP0UdWgZfW/4DtmNu1wYgHCaB0SigdaZvBC8XDB5exXYxtLhO4NCgi4hkXrrhc6
-	 TNVqSgkZPpx3rGOUWMueNejoB68nsB5hAulkrNk9hy+ppZJQBOtLJ3++kddYeMZzTe
-	 2F0dyRUjw5AOw==
-Message-ID: <sashiko-outbox-254009@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v23 02/14] PCI/TPH: Fix tph_enabled concurrent update
- race by bitfield packing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chengwen Feng" <fengchengwen@huawei.com>
-Cc: kvm@vger.kernel.org, linux-pci@vger.kernel.org
-In-Reply-To: <20261207114818.44003-3-fengchengwen@huawei.com>
-References: <20261207114818.44003-1-fengchengwen@huawei.com>
- <20261207114818.44003-3-fengchengwen@huawei.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:23:08 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u/YgKX9B
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so3752618c88.0
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 04:28:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796646520; x=1797251320; darn=vger.kernel.org;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Hb/7kHuQyx1+0hbWpnHolvWWvNankA+S6wp+kLPlKT4=;
+        b=u/YgKX9BsPlO1/B8LN+++Nm1ikfFj7oAxp7jNCDAR+8x4nKkGJPOr5aKwnDsGIFzuw
+         dTTAQHQHVysZrbRoxD6VXGjheQM3HIj4U39p4HIb0XgmV0q86t7nZEyisWWQ42EWchl/
+         ndBFFiPjZlsHVYpok4SHeKzXb+dqWzneR3YC3VD33po5hWC1r7EtVCt2dRNbLKB5dBVz
+         GnaJ/1MTtjzx35IXXxxJfKMb2pbOeXcf6wxq0vVGP6SmxPpj5C4TCDIbghomI7eEVPnK
+         RhHUPhGMkEVwgCXW2zvMingWXAaZTxYNr+T+UbU4lSS0vfyX+zJ15nt754YRf4FL5n57
+         Z6sw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796646520; x=1797251320;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Hb/7kHuQyx1+0hbWpnHolvWWvNankA+S6wp+kLPlKT4=;
+        b=n7QNc/JA+Vv9YhymGDYAeg7ZQYJtc/I8gKcaoNQzJlYPn1hSBVOLWD3qBpDE7DDd5e
+         OSXen7+P02d7NXj3AV9EKo5dKClsaYbTuxq+7uPBrEQeYhktniHHNcIbE8Qq6hEZ788Q
+         kZJ2SSDLBOySD0vK/UA7R/MBtRfyyk7lS78Oj0gau8Dxa6Y5F5POhBm49TnLuNCITSlT
+         s+Iwqq3CUxDhHxvIAqZN5tQYChbfR6r+ucGDDIVqeJzCgxU7i8gvqB1Zd2rsKrCtBlLr
+         GdrKdNDqUwJgOrN3/WSPuqEjgl9FFcFbLW5q3O8BXXcyKZUXnnma/SOl/KL1Av0f+nwl
+         JqTw==
+X-Forwarded-Encrypted: i=1; AL+hErFVbB4bQGETXCF5HV9tNobeSzf25Myq1PJul6J/p4GYwMqE/QtjYYD+dtWWyRA3gWheYxU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8NFYSkscRqacGYi7RS3KdJiEjikvyWJS8f+ywmmHYg69y25fFu
+	S/BQWjCfgs4Jk7pnzCeap+x57uEqib0JddybdohwJbz7Q5wc7/f2ragr
+X-Gm-Gg: AZFdTZe+5FI+shtyovE2LNQ0gvQ6+pMWvdXAEJgWODQVmoTb5Js3jzSH4vyo5a0y/TM
+	QyJYMWHTaaNbKhjpEg5vFc4WIHxZWxYCEjTNxvymgK/dRS8qqel79Qsgfrxt1W0MPapUmMUb7YO
+	OVfcD2GI8QyWNB8i8Ql8w0EZxnmsaIC01cr4KJE21DdgWHy0z+A1I8dkSo/x2u0H8jDoBLLfGo/
+	ReoJlZSwwFyblkhdTOZKuhkx/1niiWYcpMW+yA0yPbcOQzp57beEua2rKmWFbKRoM/XW4fzYVax
+	S775o4vMLxu88wvKffLYW1YX9cbLeeQAvSdfGTocIYXzMkRtR7yrB5YC9yUY8ppWypcDAQF1jD/
+	Xb0vUaj2YZPUP+UeJZvR/vw3F4uJ6qCiGYUwdRf7TweVwTFKRwswjFZlXW8SB/QvbG8ZNConc1h
+	wEGY0U5TUFZ7SFsmXR0JEHi28JrwWME338KIDZfoIS0X76a4kahbkCoDsEFY4bzA8z6LLLWyx8t
+	lzd9C2/meDyRad+EjIZmsIEeRk4Y8oiZ1WVDypB0YBITapk8foIbyJqmJAy5SvvMtpW5VmWlYwu
+	aQYoWIjOXD7H6I3gy0XHgqDBB2I=
+X-Received: by 2002:a05:7022:1113:b0:15a:4155:3d9d with SMTP id a92af1059eb24-1b5d71202b6mr9852825c88.31.1796646519668;
+        Mon, 07 Dec 2026 04:28:39 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm39014313c88.8.2026.12.07.04.28.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 04:28:38 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: Pengpeng Hou <hppiscas@163.com>, Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, Pengpeng Hou <hppiscas@163.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH] powerpc/booke: use IS_ENABLED(CONFIG_BOOKE_WDT) for WatchdogException
+In-Reply-To: <179635170533.74470.14039483594135636314@163.com>
+Date: Mon, 07 Dec 2026 17:56:23 +0530
+Message-ID: <y0a1uvio.ritesh.list@gmail.com>
+References: <179635170533.74470.14039483594135636314@163.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,83 +93,43 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] PCI/TPH: shared u16 bitfield for tph_cap and tph_enabled
-  causes data race
-- [Low] PCI/TPH: imprecise commit subject and changelog omit concurrency
-  context
---
+Pengpeng Hou <hppiscas@163.com> writes:
 
-commit 8994443e4beb29ed5c07a216059028c154757e3c
-Author: Chengwen Feng <fengchengwen@huawei.com>
-
-> PCI/TPH: Fix tph_enabled concurrent update race by bitfield packing
+> A modular Book E watchdog driver can enable watchdog interrupts, but the
+> exception vectors and kernel handler currently depend on the built-in
+> spelling of the driver option.
 >
-> Split tph_enabled from shared pci_dev bitfield into spare bit of tph_cap's
-> u16: tph_cap is immutable post-enumeration (15 bits for offset), remaining
-> 1 bit stores tph_enabled. Removes cross-bitfield concurrent write hazards
-> highlighted by Sashiko after VFIO TPH exposure. No functional changes.
+> Include the matching exception handling for module configurations too.
+> Keep the vector, C handler and KVM dispatch guards consistent.
 >
-> Fixes: f69767a1ada3 ("PCI: Add TLP Processing Hints (TPH) support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chengwen Feng <fengchengwen@huawei.com>
 
-[Severity: Low]
-Does the subject overstate what this patch fixes?  Concurrent calls to
-pcie_enable_tph() and pcie_disable_tph() remain unsynchronized; the change
-only separates tph_enabled from unrelated flags in struct pci_dev's shared
-bitfield block.
+Agreed with the reasoning.
 
-The changelog would also be clearer if it described which unrelated flags
-can race with tph_enabled (such as block_cfg_access or rom_attr_enabled)
-instead of citing an external tool name.  It also omits noting that
-tph_enabled is moved under CONFIG_PCIE_TPH, which is safe because
-drivers/pci/tph.c is its only user.
 
-> diff --git a/include/linux/pci.h b/include/linux/pci.h
-> index 8d983dcb1eba5..2d113848c19e5 100644
-> --- a/include/linux/pci.h
-> +++ b/include/linux/pci.h
+> The issue was found by our static-analysis tool and manually reviewed.
+>
+> Fixes: 609af38f8fc0 ("powerpc/booke64: Critical and machine check exception support")
+> Fixes: 6328e593c3df ("booke/bookehv: Add host crit-watchdog exception support")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+> ---
+> The patch was prepared with Gemini and revised with Codex assistance
+> (Assisted-by: gpt 5).
+>
+> Built the PowerPC watchdog exception paths with Clang 18.1.3 and
+> BOOKE_WDT=m. On 44x, traps.o and head_44x.o gained WatchdogException; on
+> 85xx the change was visible in traps.o, kvm/booke.o and the preprocessed
+> head_85xx.s; on 64e it was visible in traps.o and exceptions-64e.o. It
+> was absent in those checks before the patch. No watchdog interrupt was
+> triggered.
+>
+>  arch/powerpc/kernel/exceptions-64e.S | 2 +-
+>  arch/powerpc/kernel/head_44x.S       | 2 +-
+>  arch/powerpc/kernel/head_85xx.S      | 2 +-
+>  arch/powerpc/kernel/traps.c          | 2 +-
+>  arch/powerpc/kvm/booke.c             | 2 +-
+>  5 files changed, 5 insertions(+), 5 deletions(-)
 
-[ ... ]
+The changes LGTM. Yes, it make sense for this go via powerpc tree.
 
-> @@ -605,7 +604,8 @@ struct pci_dev {
->  	struct gpio_desc *wake;		/* WAKE# GPIO */
-> =20
->  #ifdef CONFIG_PCIE_TPH
-> -	u16		tph_cap;	/* TPH capability offset */
-> +	u16		tph_cap:15;	/* TPH capability offset */
-> +	u16		tph_enabled:1;	/* Whether TPH is enabled */
->  	u8		tph_mode;	/* TPH mode */
->  	u8		tph_req_type;	/* TPH requester type */
->  #endif
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 
-[Severity: Medium]
-Does packing tph_enabled:1 into the same u16 as tph_cap:15 introduce a data
-race with lockless readers of pdev->tph_cap?
-
-Adjacent bitfields share one memory location, so updating pdev->tph_enabled
-in pcie_enable_tph() or pcie_disable_tph() performs a non-atomic
-read-modify-write of the shared u16 while readers like pci_save_tph_state()
-access pdev->tph_cap without holding driver TPH locks:
-
-CPU0                                CPU1
-mlx5_st_alloc_index()               pci_reset_function()
-  lock(&st->lock)                     pci_dev_save_and_disable()
-  pcie_tph_set_st_entry()               pci_save_state()
-    pcie_disable_tph()                    pci_save_tph_state()
-      pdev->tph_enabled =3D 0;                if (!pdev->tph_cap)
-      (RMW on shared u16)                   <-- data race on shared u16
-
-Under KCSAN this triggers data-race reports (and can panic under
-panic_on_warn), and using bitfields prevents annotating accesses with
-READ_ONCE() or WRITE_ONCE().
-
-Keeping tph_cap as a plain u16 and storing tph_enabled as a standalone bool
-avoids the shared storage unit with no struct pci_dev size increase on
-64-bit systems, where 4 bytes of padding already follow tph_req_type.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207114818.4400=
-3-1-fengchengwen@huawei.com?part=3D2
