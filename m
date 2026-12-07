@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644117;
-	b=RsRe241kpqbE5w9FjUVFvnamTgAkUw/HOAiCDn+nGKcMxsSwlLvJSMQ1PiiwjgFp0IRV
-	 cEri34pQ3+vmwQkvJcKjPKZwi19s2yaFZqTM91iVHmzwECEGu6kEK1ORxQ1273p3bQpbd
-	 ggvftH2em0ODe2LqNgDpoHZzOmCbnV3UgBnWm5yOpoHwh2QjcWM/me0UUvWdUG1kTZB2V
-	 egMpOpy8E6lgDjqnsYOJgshCgBjMzje6dOrdAmOJQhu6xxyEsu1hSeFp2x866C9hhduoC
-	 pXuiNRWcTWIn1uJPx3CGDbGAn3xrINHzmnVXkMfRSsllxIZj88xZH6H4j1AnfEJ/4XQ==
+	t=1796644119;
+	b=eU/IvAJVI0D6zdr3+hfre2XIcicENhgq7ZoPSlT7dc3hTccF8THCeG+Q+zIHvI6dcP6E
+	 L+yAY13qmk8lizTAq72opJ5cwgdfinS088x18oAQL6zNHnEy3HDD1GnQGSJh0qI40mhqV
+	 H2uYV6bIiI04zvsVQuhfOYqimEoNAXDvZJJUXDcPBCGUlBWqlpwXevNulFOfQ0xayP7Qu
+	 EAbevkbaXxHfg4zgDugz9oZKv7lFLk68Saaw/6NTFnYbi+iEu2Q9exRyMaHgzRIPm+Zfo
+	 8GCTme9WBUlFV4ze1MWWkvy6A5/yKm/ggoUhGkkZGLYJP4SFWKRACaMVXOEpCmLgS1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644119;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=c1ILTsC/pkNNediG0Jw6kwp9w6iv2q28b/hkvZhbxZ8=;
-	b=LCfShaooDZR0gkmkdu+uekW08wpvYPGIYzG2P2S3G/6OmSUV9poyi6ldUITdx6rCvcTe
-	 LZCW+UiGTflgC6WV1CDaITGXVROgGmU9M4N3sF/NofWMNStbae7v6Rtl1LTAZ0Kf8e7NS
-	 eDqH+3wZwOz/PIM713ySIFex/1x9nkDGknZn4nksMN063K1pYw9BcVJHz6tKQwhFPrE/2
-	 /KJHKqANA3rKRxDs8bBUpoArHtkcDHQfGPrw+3L9EiKtax5C11w0MHOix0g38tUwGCf7x
-	 1sXEtdBYAN34G4LVkIcw8peIlZeaOYor1fELUAe8ZEh04SzfgA2AHHWk/CrjtDz+Hqg==
+	bh=04C8IbCGTQhnirUrtkfw/rDhodPM+KuTtLq0NhkOSH8=;
+	b=kUVk8t2DUZOgqOM0mTB7JVrzuDE86E8nqI5+BPBjvPDhi0tOM1cvhdqw16L3F0NT/uPk
+	 t2GQz7XCuIYVrDQEtddb/qqaOqyBNq7JrOm3r12ljeEXDzLOjqALtYw0VyLWMEWUn49zN
+	 be8lWNpWDTRAM0RQQDVO6kbQYDbUiLsYpFG2waYpSYQM/pCXmD0ZJLdBVC5bNcBKXPxHy
+	 HDKvjHVAccT4qP/DdxCa4Q8TA3WZYpktT3Bi6LW0vsJwf8S7vGB4d63PLxSzh/N1qMtNX
+	 dH16yEKqQNnM3zZd3eKSbNWqg7CBMe4ezhXMUx9MNxvuExi/fvx9i+HrI3IFjMk8OBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=UgYnci6P;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=zNVP31y8;
 	arc=none smtp.remote-ip=113.46.200.225
 Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B3F606A336;
-	Mon,  7 Dec 2026 11:48:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B3F606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 780B2606A6BA;
+	Mon,  7 Dec 2026 11:48:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 780B2606A6BA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=UgYnci6P
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=zNVP31y8
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=c1ILTsC/pkNNediG0Jw6kwp9w6iv2q28b/hkvZhbxZ8=;
-	b=UgYnci6PzFOD3SlMl0eN4Ir/bgC1bT2bEzpmRAe12tY1yvJtHcNiR2FlxBE1Q1J1CsHw/WtHo
-	yyLFyzUZ3U6cd/cDnsCUIYJyrZGf8nUYOicVf9WEj4STY9qMozLkgPF72pWTVfiNDZkH9zTLMS6
-	tABpxgxd2C7kpOIEqPUqqjM=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jjgLY02qDz1K9VW;
-	Mon,  7 Dec 2026 19:47:01 +0800 (CST)
+	bh=04C8IbCGTQhnirUrtkfw/rDhodPM+KuTtLq0NhkOSH8=;
+	b=zNVP31y8pjab5QkIyYV2VFp8p4cpyswvUM0z7MGf0YdX3M7JVtdD3U3s0w802kgn0iqeKCY+J
+	Wp2UqmA7oNKS9AIwAnVBV+G8Iw+2sKDxGIMdE7DBNg6+IBRIp+6FtckSKuvjrz1HF7BS6affauH
+	jdIMjCRLhPZ9QV3ielt7D/U=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jjgLb2v1fz1K9Xh;
+	Mon,  7 Dec 2026 19:47:03 +0800 (CST)
 Received: from kwepemo500009.china.huawei.com (unknown [7.202.194.199])
-	by mail.maildlp.com (Postfix) with ESMTPS id C2D6940563;
-	Mon,  7 Dec 2026 19:48:27 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 3046940572;
+	Mon,  7 Dec 2026 19:48:30 +0800 (CST)
 Received: from localhost.localdomain (10.50.163.32) by
  kwepemo500009.china.huawei.com (7.202.194.199) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 19:48:27 +0800
+ 15.2.2562.56; Mon, 7 Dec 2026 19:48:29 +0800
 From: Chengwen Feng <fengchengwen@huawei.com>
 To: <alex@shazbot.org>, <jgg@ziepe.ca>, <helgaas@kernel.org>
 CC: <wathsala.vithanage@arm.com>, <wei.huang2@amd.com>, <zhipingz@meta.com>,
 	<wangzhou1@hisilicon.com>, <wangyushan12@huawei.com>,
 	<liuyonglong@huawei.com>, <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>
-Subject: [PATCH v23 08/14] PCI/TPH: Add pcie_tph_dsm_supported() helper to detect device TPH ST _DSM
-Date: Mon, 7 Dec 2026 19:48:12 +0800
-Message-ID: <20261207114818.44003-9-fengchengwen@huawei.com>
+Subject: [PATCH v23 14/14] vfio/pci: Expose per-device TPH state via debugfs
+Date: Mon, 7 Dec 2026 19:48:18 +0800
+Message-ID: <20261207114818.44003-15-fengchengwen@huawei.com>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20261207114818.44003-1-fengchengwen@huawei.com>
 References: <20261207114818.44003-1-fengchengwen@huawei.com>
@@ -74,78 +74,55 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
  kwepemo500009.china.huawei.com (7.202.194.199)
 
-Add new helper pcie_tph_dsm_supported() to check whether the root port
-of a given PCI device exposes the TPH ST ACPI _DSM method.
+Add read-only debugfs file "tph" to report per-device TPH runtime state:
+- effective tph_policy mode
+- virtual TPH capability value
+- tph_opt-in user enable state
 
-Wrap all ACPI logic under CONFIG_ACPI guard, return false directly
-when ACPI is disabled.
-
-This helper is prepared for follow-up VFIO TPH virtualization patches
-to uniformly judge platform CPU TPH resolving support.
+Align debugfs comments to include tph_policy and new tph debug entry.
 
 Signed-off-by: Chengwen Feng <fengchengwen@huawei.com>
 ---
- drivers/pci/tph.c       | 28 ++++++++++++++++++++++++++++
- include/linux/pci-tph.h |  3 +++
- 2 files changed, 31 insertions(+)
+ drivers/vfio/pci/vfio_pci_core.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/pci/tph.c b/drivers/pci/tph.c
-index da5459a50478..5bb2333ab7ee 100644
---- a/drivers/pci/tph.c
-+++ b/drivers/pci/tph.c
-@@ -591,3 +591,31 @@ void pci_tph_init(struct pci_dev *pdev)
- 	save_size = sizeof(u32) + num_entries * sizeof(u16);
- 	pci_add_ext_cap_save_buffer(pdev, PCI_EXT_CAP_ID_TPH, save_size);
+diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
+index 86c3f6ba5970..5063dc69057d 100644
+--- a/drivers/vfio/pci/vfio_pci_core.c
++++ b/drivers/vfio/pci/vfio_pci_core.c
+@@ -130,10 +130,20 @@ static int vfio_pci_core_debugfs_disable_idle_d3(struct seq_file *seq,
+ 	return 0;
  }
-+
-+/**
-+ * pcie_tph_dsm_supported - Check if root port exposes TPH ST _DSM
-+ * @pdev: target PCI device
-+ *
-+ * Return: true if root port of @pdev provides TPH ST DSM function,
-+ *	   false otherwise (ACPI disabled or DSM missing).
-+ */
-+bool pcie_tph_dsm_supported(struct pci_dev *pdev)
-+{
-+#ifdef CONFIG_ACPI
-+	struct pci_dev *rp = pcie_find_root_port(pdev);
-+	acpi_handle handle;
-+
-+	if (!rp || !rp->bus || !rp->bus->bridge)
-+		return false;
-+
-+	handle = ACPI_HANDLE(rp->bus->bridge);
-+	if (!handle)
-+		return false;
-+
-+	return acpi_check_dsm(handle, &pci_acpi_dsm_guid, 7,
-+			      BIT(TPH_ST_DSM_FUNC_INDEX));
-+#else
-+	return false;
-+#endif
-+}
-+EXPORT_SYMBOL(pcie_tph_dsm_supported);
-diff --git a/include/linux/pci-tph.h b/include/linux/pci-tph.h
-index 703876d35ebe..ace65be00bc8 100644
---- a/include/linux/pci-tph.h
-+++ b/include/linux/pci-tph.h
-@@ -54,6 +54,7 @@ int pcie_enable_tph_ext(struct pci_dev *pdev, u8 mode, u8 req_type);
- int pcie_enable_tph(struct pci_dev *pdev, u8 mode);
- u16 pcie_tph_get_st_table_size(struct pci_dev *pdev);
- u32 pcie_tph_get_st_table_loc(struct pci_dev *pdev);
-+bool pcie_tph_dsm_supported(struct pci_dev *pdev);
- #else
- static inline bool pcie_std_tph_supported(struct pci_dev *pdev)
- { return false; }
-@@ -85,6 +86,8 @@ static inline u16 pcie_tph_get_st_table_size(struct pci_dev *pdev)
- { return 0; }
- static inline u32 pcie_tph_get_st_table_loc(struct pci_dev *pdev)
- { return PCI_TPH_LOC_NONE; }
-+static inline bool pcie_tph_dsm_supported(struct pci_dev *pdev)
-+{ return false; }
- #endif
  
- #endif /* LINUX_PCI_TPH_H */
++static int vfio_pci_core_debugfs_tph(struct seq_file *seq,
++					    void *data)
++{
++	struct vfio_pci_core_device *vdev = vfio_pci_core_debugfs_private(seq);
++
++	seq_printf(seq, "policy=%u cap-virt=0x%x opt-in=%u\n",
++		vdev->tph_policy, vdev->tph_vcap, vdev->tph_opt_in);
++	return 0;
++}
++
+ /*
+- * disable_idle_d3 and nointxmask are writable module parameters latched
+- * per device at init, so a device's effective value can differ from the
+- * current parameter setting.  Expose the per-device (read-only) values
++ * disable_idle_d3, nointxmask and tph_policy are writable module parameters
++ * latched per device at init, so a device's effective value can differ from
++ * the current parameter setting.  Expose the per-device (read-only) values
+  * here for visibility; read-only parameters can't drift and are omitted.
+  */
+ static void vfio_pci_core_debugfs_init(struct vfio_pci_core_device *vdev)
+@@ -149,6 +159,8 @@ static void vfio_pci_core_debugfs_init(struct vfio_pci_core_device *vdev)
+ 				    vfio_pci_core_debugfs_nointxmask);
+ 	debugfs_create_devm_seqfile(dev, "disable_idle_d3", pci_dir,
+ 				    vfio_pci_core_debugfs_disable_idle_d3);
++	debugfs_create_devm_seqfile(dev, "tph", pci_dir,
++				    vfio_pci_core_debugfs_tph);
+ }
+ #else
+ static inline void vfio_pci_core_debugfs_init(struct vfio_pci_core_device *vdev)
 -- 
 2.17.1
 
