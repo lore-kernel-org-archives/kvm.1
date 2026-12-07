@@ -1,49 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661153;
-	b=IwBxb7hw4ZV/fyF8D8YmKG5jLriEcq9/H65UbMo75Nc9GlH2fuK1eAQDbmAZnRx8vArE
-	 caDGN7YuW9SIvF1bpC2wgMQquWDmSmCWL8B+bJCqGrD8Qz8TD9d8wSKF4AmgOUDXPtEZE
-	 Z1ljQdYZhp2pSqxbyc4JkdVurlZm3ctgNlQNVSftJe49baaYQoX/aTgT+SpOg0k28k6jO
-	 A0j2didrwFFLDUCAmU3SxSSqMiuUJrpCQ4P/HS55Hhtsm4o/DF0NfCjkH8ZBhRpatFfyv
-	 Z0wqGX8/ru5rZAC1G9ZukhtUZ30jzeDL88c/GrVAMa7JgVUQ+b+nJVLQKFCUL+bS71w==
+	t=1796662268;
+	b=1o5tJ3XE/zcnhKNI+PJXoPRGYxh836ftTAuGEDpsl7SnveCsRafcnqGVI7V+zHkJF2LN
+	 rEEpFqCMERCSMBfndTAMd7HTcnKhzmRjW34rPxRT83yYcrfg0hosDN/+x8yun4D3Ze8+a
+	 r1fnvvoSmBC+660Ihuu2Q+L017IarKlRkdTaRPxuSBNla66muTHs1rFH19QtJmjh5Pu5o
+	 AVxL6gLfcUuddqlxO7fB6Ou9Z+YrVZ/TdPPulquN9+22GHixHCm2nlZrph+aMq5uJOMfR
+	 UnZDQR5DXr19gIS579QgEqjXkgAuAimibqAQgLrXhwmHAI7COa1cP2t3fx3ydDr+rWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661153;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=bm+NI4rSI5KfDu3B35Bt2Ha9pZbSYjJIRsI3hp7Pncc=;
-	b=LD4mZcMTn/vg4JqUeXY7eBbctlRkkqrm+4yEjClS32MJceJpQ4kh5xZXXmGEDsE2bk2a
-	 Z579SEtnUM5l0AHl76m48qxG7VPsP2Dy1MC4Eabo7hd4xXqFn/ARqs8tUiOWtK4DVZMld
-	 zsjlvFhVkYBXPkg77WS93sSsxyURn0++HxAyckm07Ea7XmsBRV6psQpVE5gEgcw5CZtjP
-	 mEDWJiMFilLgCUiA8NTeQgAHYzzl2HxTd+V3ezemA/krYIRj5NPoXGwphoQxIgK8F2YEW
-	 5Nl3JSMOLW90zcg/OrGv9t62KT3WKwog54HG0JmQrqaHVgh1j0ZF9Sfv0n6gMtjtksw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662268;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZW5loNzZd949IcvCSmS1k7ssd1/7lFOx+cBOy46zbFw=;
+	b=yq/2hFftrOPqYZ0rmpTnAekFVTv7krCnZCUFA5bodSvSt1E9p76wlItPqiHHX44wd1Mb
+	 uHQync3aN/XMaaTg4XVPm0yrRLoJJRbIz6RfnnMzMHojpSNU0Fk8wi6k1Eii6pIgSMIrt
+	 xYhO3/bvh8IY+UiENfJtn8U8OtrQwiKkfyNE4iBli3wt7f/5cLTYkE0xbfONdgKeWUcCM
+	 ufqsjBscOjCKyjvPqeFIS8JlhIJUoJ2ovLVdcGWuOB4Fltb9TGFrIuXhKD/crHU+OlQKi
+	 /ibKDAkh+JurePxagfdonmiVkMwHvY0ElZRDkfkeiy9M2OXKUKKrAvOPCwaAeCT1b4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=txxZUVgK;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59A31606A321
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 16:32:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59A31606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5xNYGZh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 325B7606A31D;
+	Mon,  7 Dec 2026 16:51:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=txxZUVgK
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DE8001476;
-	Mon,  7 Dec 2026 08:32:27 -0800 (PST)
-Received: from [10.57.32.129] (unknown [10.57.32.129])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DFA283F632;
-	Mon,  7 Dec 2026 08:32:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796661150; bh=1si1LIiqNM+WHZ/6KZGCpYMW58vrIjOQkmS1Y0r1haM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=txxZUVgK2Kcbi16uFXG2JYVqmCb4cot6Qf8OVKQ3itqfTkVi4fkTSyc+XHpieX1n/
-	 eIaz08N+FPraW6nBBnIFehEb/6xL0Wm5B1VPxBJIyYRi9TMxHU6+P5JCui3KUoy4cA
-	 zwVgA+e+x7U4zvrr7W2U4h3JsaFnlB8A1OVwWA6c=
-Message-ID: <7fa7b843-9914-462d-8fdb-04c1784f12f6@arm.com>
-Date: Mon, 7 Dec 2026 16:32:28 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5xNYGZh
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 23C111F0093B;
+	Mon,  7 Dec 2026 16:51:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796662267;
+	bh=ZW5loNzZd949IcvCSmS1k7ssd1/7lFOx+cBOy46zbFw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=P5xNYGZhfCo2xx+sRVdC6ZbkqiOhg6qy0xdcrygvkcRF9qkOdANwhtB4/rkOGJJ0T
+	 V/Sy7vUupxTmLpSAZnMi07L+Zr9z+wZOUO2Udhlrn/laZ7N6nCqm7GlDEqm4nthLJN
+	 oz/7DXDX7q9a9rOg/sOha2hpaACzv6l42ViUumauv41+Y0kLvVU7piqVqST6JRJAij
+	 vNMDsDGx9oQWWM25rOxzaJ809kZzqmBTGZbno4DJnoJnFK9jdV74C+kSGGIJz7iwp0
+	 cyTTb1hC/2eTZ3sEzGvoL3WwNp9DnrA6+/hCgRRZbJnuGrwABaVDn1i+5+DzrVvcJT
+	 4VktXo+BdrVXQ==
+Date: Mon, 7 Dec 2026 18:51:03 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org, jgg@ziepe.ca, david.quigley@intel.com,
+	lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com,
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@hansenpartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <axbj97_FZcbX-e-l@kernel.org>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <axXPfQwlEwKsXy0-@kernel.org>
+ <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,65 +71,25 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 04/11] KVM: arm64: CCA: Add basic infrastructure for
- creating a realm
-To: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-5-steven.price@arm.com>
- <sashiko-outbox-249773@kernel.org>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <sashiko-outbox-249773@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
 
-On 04/12/2026 12:15, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] KVM: arm64: missing GFP_KERNEL_ACCOUNT for realm->sro in
->   kvm_init_realm()
-> --
+On Mon, Dec 07, 2026 at 05:02:30PM +0100, Jiri Pirko wrote:
+> Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
+> >On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
+> >> From: Jiri Pirko <jiri@nvidia.com>
 > 
-> commit c9247832a90b04b03d28464012e13d88047af6a2
-> Author: Steven Price <steven.price@arm.com>
+> [..]
 > 
-> KVM: arm64: CCA: Add basic infrastructure for creating a realm
+> >- event-log: firmware TCG2 log (base spec should use a generic TCG2
+> >  name rather than 'ccel').
 > 
-> This commit adds skeleton realm creation and teardown helpers along with
-> RMM IPA limit checking during stage-2 MMU initialization.
+> I renamed "ccel" format to "tcg-event-log"
 > 
->> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->> new file mode 100644
->> index 0000000000000..6a8bff1d8d467
->> --- /dev/null
->> +++ b/arch/arm64/kvm/rmi.c
-> 
-> [ ... ]
-> 
->> +int kvm_init_realm(struct kvm *kvm)
->> +{
->> +	struct realm *realm = &kvm->arch.realm;
->> +
->> +	realm->ia_bits = VTCR_EL2_IPA(kvm->arch.mmu.vtcr);
->> +	realm->start_level = 4 - VTCR_EL2_LVLS(kvm->arch.mmu.vtcr);
->> +	realm->sro = kmalloc_obj(*realm->sro);
->> +	if (!realm->sro)
->> +		return -ENOMEM;
-> 
-> [Severity: Low]
-> Should realm->sro be allocated with GFP_KERNEL_ACCOUNT?
-> 
-> kmalloc_obj(*realm->sro) defaults to GFP_KERNEL, so each Realm VM's
-> struct rmi_sro_state (over 2 KiB, backed by a 4 KiB slab object) bypasses
-> the memcg accounting used by sibling per-VM allocations on the
-> kvm_arch_init_vm() path, such as supported_cpus and pgt.
+> [..]
 > 
 
-Sashiko has a point - this isn't the only allocation like this, but I
-think it's worth switching these to GFP_KERNEL_ACCOUNT.
+Makes sense to me!
 
-Steve
-
+Br, Jarkko
