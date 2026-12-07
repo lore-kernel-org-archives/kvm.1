@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646751;
-	b=NvOL/UUG/JE7hb3qx+Z8vbnX2fZvg5mIbt1G/ecAcn916HXLB8/zhbFgF1IAh6J7ajGz
-	 xdpNyBYPmgo6mpPbsHy9fvK7f/4MVINxPoc0rRC4D0W0vA52QQeeU2vLmJJTVT7jkBzYm
-	 3kuBjTQt+WxLagyg2HTBm595kfSwohWC6Fv3c75yNJeW1d5kwk3bjPSWJBAuLI1Wvv9p5
-	 lS8S8G8rpAQYF3IjEdk+R5nd1NZjmfOS7XBuTlYpAiAAUWL+yC7Iglm+mpoHh6MGqJGKZ
-	 7MaHkeJ1b90Jm9yMn+Rr5SGSSWj6+7xRysl1QO9pPUo2lCY4ROHXDAYWP1M55DzFxew==
+	t=1796647084;
+	b=0oL8+QN/whUKi3JKg8egq+HdPv0/AkclOcsPrzoBzyXi0X4nDtUK8j8UlNbqPE3tRNNK
+	 I1BSa1uT9vZ3KZfDImSCWbDqevOIx8xA0p4RCjOY/WxjvCRu7jgTMNEKwXR5elBLkc0sE
+	 lvjauOYPB+V0BcosctYhtXUug6rBe5DjmQBVZ+n+njodORzZLxAxPX2FJK1TY0JTU0Jzj
+	 bRCMzvHIVYbIWq3PUd6bcUN8z9WhbW+y6e7I9xv03pf17hq7C5oCnce1sBITibzYrCdRl
+	 J6ggpvhg5R5g3LJwJ0CzHD4kiwSsLa9v6n+LLPlkaPiJANTZO9H/5sechGXdx8S2Cjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647084;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=NlKNzpfVCN/pjaIWq+eB+4eZ4GydbotulhXFzSWxwqQ=;
-	b=aoi1DLz/ISh3a7g3pNen/CXMNt/6TRRhkyyRVvJeQ12VAmHLQoVwN16z+l92IJ2iiYus
-	 0ZibJ32+1L7H7oET1N0wBiw7aoopIp1mVzOOWv9CdG8vwRMdOw3LH8qEcLBT00Me2EoCm
-	 +lvDz2PJMLU+sq1+9wmNb8PPVIhWyFDlpVdFQKboyKiD6xjHHuqJhufJDVn3Vi87pXXRa
-	 X2cRqIQkydAOD+zdSxIE8vdnkS97QUEhgrn8/vyy250KvQW1PenzFoQGcSBuZNynVGOOz
-	 7PZdk8nTxEInkkp/VaINdNOA9urKXJHY7EOq+K6efnOCDuVWbY5kiulTebHLj7iR2Kw==
+	bh=iI4a4ss7DjjGO6UBURPdzsYRrTlMQCYlpKKCs4Eizlk=;
+	b=AUnAm10kRsuDs90Z1C0zo5dctBzrOkA7Dy9HJQ7kZEqoB0sDk7nk7J3xRzoIUmXGA8ge
+	 xo2wrnp8o9srbRaelouzIGA6Kgw30FNAVkxTsgJEcjGQBZEF0lG90GPvscf3xRgWTBjyw
+	 tPMxHUHVrQlXqiV1FdMbUobU/s1tgwYUnw9mwualdlmJQ1cU1DuK9olaZclgmtjllbFJY
+	 PfSUigRkEY1p3/POpnRXdaNeKkcOsYMCM2lETFMQI8KhJYWB5sE9guJRtbUq4wej/v0X5
+	 viYpHJEribnOn54Tfn2Zra+8++F6QFldqC0D3ylc+bKsxeq4Qf47GWXvkHHowgsDCjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV3IpTHW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdkZ2045;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2DAD606A321;
-	Mon,  7 Dec 2026 12:32:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E0F606A31D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 12:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV3IpTHW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B99A1F00936;
-	Mon,  7 Dec 2026 12:32:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdkZ2045
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365111F00A07;
+	Mon,  7 Dec 2026 12:38:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646750;
-	bh=NlKNzpfVCN/pjaIWq+eB+4eZ4GydbotulhXFzSWxwqQ=;
+	s=k20260515; t=1796647084;
+	bh=iI4a4ss7DjjGO6UBURPdzsYRrTlMQCYlpKKCs4Eizlk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EV3IpTHWrzZj42NVe3+MQ4SrXk2e2xhJDRm3tGlRT4fhC37lWWOAx590gA1utIgLP
-	 Wzkkuc5cOnTp7jdmAGP9uLSk3XJqgBVtryZZqF8PNAtVmGgw0ft0aEXdZDdDRbtbuX
-	 xF6emfXOZ5b0nSDyKizXsqLL3kmWMH70HybL7kRvJ+1BneWPFbMBtz4RDpRU8vDU2r
-	 iKth+Qbl9piH+6IgrdgdF1Kq3LqASaE5sRaklXXpaju61m3HSL7RURPlhGYOf8WYbn
-	 NMdRzBZQJ/ENCdks6+0cjtOAWNbHsHEpy+dPP9irZIyeHRxYBtP3yrThtiMzAU7tcc
-	 ihEBRKhgTE9eA==
-Message-ID: <sashiko-outbox-254026@kernel.org>
+	b=jdkZ2045j/ligw1Z0p15lXHJuxltNqA7qmrWPLw35y07BswlZP+IuVKHsB91p+QEe
+	 cX67ROp3GIprCAqJEEHf1DhzrORd9W1f2iYK3BV6bZhqeuHiz+E/KFw4vbLflr9+qv
+	 1nSTXVRNXplB41ByDeepKUoOihHJQw6rAJuSqjSeCcCu3jkKwpXhlFWU5YTkWBwWJR
+	 T5ROxwfHbZ0HeEP5+8E5ICCIjGgY8rNe2YTtM/AXXBSYk+B/0prrD8ZeQypXp0VCD4
+	 FDD6CP9nKu5UTAL7RcD+QFgvUgQCu8LgviimFHka21etuh/3L3krQ++vb09OUP/pOv
+	 olfGrAxQmsvGA==
+Message-ID: <sashiko-outbox-254033@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/5] KVM: s390: Only allocate page table when cmma is
- enabled
+Subject: Re: [PATCH v4 02/33] iommu/io-pgtable-arm: add iova_to_phys_length
+ in io_pgtable_ops
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Claudio Imbrenda" <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261207115911.155224-2-imbrenda@linux.ibm.com>
-References: <20261207115911.155224-1-imbrenda@linux.ibm.com>
- <20261207115911.155224-2-imbrenda@linux.ibm.com>
+To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
+Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
+In-Reply-To: <20261207115651.989223-3-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-3-guanghuifeng@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:32:30 +0000
+Date: Mon, 07 Dec 2026 12:38:03 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -63,90 +62,110 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: s390: omitted DAT_WALK_USES_SKEYS in
-  kvm_s390_faultin_gfn()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] iommu/io-pgtable-arm: build failure with CONFIG_IOMMU_API=3Dn
+- [Low] iommu/io-pgtable: iova_to_phys_length() kernel-doc omits
+  single-entry rule
 --
 
-commit 5812112617dd8b97a2ef9b41da89b6f53278b024
-Author: Claudio Imbrenda <imbrenda@linux.ibm.com>
+commit a1d1c759bfbaaf7b1ee07ce25e0fbc26b1bd58ae
+Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
-KVM: s390: Only allocate page table when cmma is enabled
+iommu/io-pgtable-arm: add iova_to_phys_length in io_pgtable_ops
 
-For guest-originated faults on CMMA-enabled guests where no leaf table is
-present yet, this commit allocates only the page table via dat_entry_walk()
-instead of also faulting in the backing memory.
+This commit adds the iova_to_phys_length callback to struct io_pgtable_ops
+and implements it for the ARM LPAE page table format, turning
+arm_lpae_iova_to_phys() into a wrapper around it.
 
-> diff --git a/arch/s390/kvm/gmap/faultin.c b/arch/s390/kvm/gmap/faultin.c
-> index 2e93bd563d5c3..cc03b58f1c9db 100644
-> --- a/arch/s390/kvm/gmap/faultin.c
-> +++ b/arch/s390/kvm/gmap/faultin.c
+> diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-ar=
+m.c
+> index 476c0e25631af..efad2c873644a 100644
+> --- a/drivers/iommu/io-pgtable-arm.c
+> +++ b/drivers/iommu/io-pgtable-arm.c
 
 [ ... ]
 
-> @@ -67,6 +69,24 @@ int kvm_s390_faultin_gfn(struct kvm_vcpu *vcpu, struct=
- kvm *kvm, struct guest_fa
->  		mc =3D local_mc;
->  	}
+> @@ -776,16 +778,38 @@ static phys_addr_t arm_lpae_iova_to_phys(struct io_=
+pgtable_ops *ops,
+>  		.addr =3D iova,
+>  		.end =3D iova + 1,
+>  	};
+> +	size_t block_size;
+>  	int ret;
 > =20
+>  	ret =3D __arm_lpae_iopte_walk(data, &walk_data, data->pgd, data->start_=
+level);
+>  	if (ret)
+> -		return 0;
+> +		return PHYS_ADDR_MAX;
+> +
 > +	/*
-> +	 * For guest-originated faults when CMMA is active, if no leaf
-> +	 * tables were present, allocate the page table only, do not also
-> +	 * fault-in the memory.
+> +	 * The walk stops at the level of the entry translating @iova, its
+> +	 * block size is the mapping granularity. Only a single entry is
+> +	 * reported, the IOMMU core code continues to accumulate on top of
+> +	 * that.
 > +	 */
-> +	if (cmm_first_fault) {
-> +		rc =3D kvm_s390_mmu_cache_topup(mc);
-> +		if (rc)
-> +			return rc;
-> +		scoped_guard(read_lock, &kvm->mmu_lock) {
-> +			rc =3D dat_entry_walk(mc, f->gfn, kvm->arch.gmap->asce, DAT_WALK_ALLO=
-C,
-> +					    TABLE_TYPE_PAGE_TABLE, &f->crstep, &f->ptep);
-> +			if (!rc)
-> +				return 0;
-> +		}
+> +	block_size =3D ARM_LPAE_BLOCK_SIZE(d.lvl, data);
+> +	if (mapped_length) {
+> +		size_t len =3D block_size - (iova & (block_size - 1));
+> +
+> +		*mapped_length =3D min(len, iommu_iova_range_len(iova, last_iova));
 > +	}
 
-[Severity: Medium]
-Can this dat_entry_walk() call silently zero guest storage keys across a 1M
-segment when storage keys are enabled?
+[Severity: High]
+Does this break builds when CONFIG_IOMMU_IO_PGTABLE_LPAE=3Dy and
+CONFIG_IOMMU_API=3Dn?
 
-Because KVM_S390_VM_MEM_ENABLE_CMMA in kvm_s390_set_mem_control() does not
-reject enabling CMMA after KVM_CAP_S390_HPAGE_1M is already enabled, a VM
-can run with CMMA, 1M hugepages, and storage keys active at the same time.
+iommu_iova_range_len() is only defined under #ifdef CONFIG_IOMMU_API in
+include/linux/iommu.h, with no #else fallback.  IOMMU_IO_PGTABLE_LPAE does
+not select IOMMU_API (e.g., DRM_PANFROST enables it alone), so building
+io-pgtable-arm.c with CONFIG_IOMMU_API=3Dn fails with an undeclared functio=
+n.
 
-Here dat_entry_walk() runs under read_lock(&kvm->mmu_lock) without
-DAT_WALK_USES_SKEYS.  If it sees an empty segment entry and enters
-dat_split_ste(), the retry loop splits any concurrently installed aged 1M
-PMD (old.h.fc && old.h.i) even without DAT_WALK_SPLIT:
+Moving iommu_iova_range_len() outside the CONFIG_IOMMU_API guard in
+include/linux/iommu.h would avoid this.
 
-CPU0 (guest fault)                    CPU1 (non-guest fault / aging)
-kvm_s390_faultin_gfn()
-  read_lock(&kvm->mmu_lock)
-  dat_entry_walk(..., DAT_WALK_ALLOC)
-    entry.pmd.h.i && !entry.pmd.h.fc
-                                      kvm_s390_faultin_gfn_simple()
-                                        read_lock(&kvm->mmu_lock)
-                                        gmap_link() -> installs 1M PMD
-                                      dat_set_storage_key()
-                                      kvm_age_gfn()
-                                        read_lock(&kvm->mmu_lock)
-                                        gmap_clear_young_crste() (h.i=3D1)
-    dat_split_ste(..., uses_skeys=3D0)
-      old.h.fc && old.h.i
-      pgste_init.pcl =3D 0
-      dat_pmdp_xchg_atomic()          <-- drops storage keys for 1M segment
+[ ... ]
 
-With uses_skeys false, dat_split_ste() leaves pgste_init.pcl clear,
-initializes all 256 PGSTEs to zero, and returns without calling
-dat_save_storage_key_into_pgste().  Later dat_get_storage_key() reads return
-zero and subsequent fault-ins overwrite the hardware storage keys of all 256
-frames with zeros.
+> diff --git a/include/linux/io-pgtable.h b/include/linux/io-pgtable.h
+> index e19872e37e067..91eb3868d2d52 100644
+> --- a/include/linux/io-pgtable.h
+> +++ b/include/linux/io-pgtable.h
+> @@ -203,6 +203,16 @@ struct arm_lpae_io_pgtable_walk_data {
+>   * @map_pages:    Map a physically contiguous range of pages of the same=
+ size.
+>   * @unmap_pages:  Unmap a range of virtually contiguous pages of the sam=
+e size.
+>   * @iova_to_phys: Translate iova to physical address.
+> + * @iova_to_phys_length: Translate the iova range starting at @iova and =
+ending
+> + *			at @last_iova (inclusive) to a physical address, and
+> + *			optionally report the mapped length. Returns the physical
+> + *			address corresponding to @iova, including any offset of
+> + *			@iova within its mapping granularity, or PHYS_ADDR_MAX if
+> + *			the translation fails. When @mapped_length is non-NULL it
+> + *			is set to the number of bytes starting at @iova that map
+> + *			physically contiguously, up to the first physical
+> + *			discontiguity or @last_iova, whichever comes first. When
+> + *			@mapped_length is NULL only a single entry is translated.
 
-Passing DAT_WALK_USES_SKEYS when uses_skeys(kvm->arch.gmap) is true avoids
-losing the keys.
+[Severity: Low]
+Does this kernel-doc match what arm_lpae_iova_to_phys_length() actually
+guarantees?
+
+The comment promises the full contiguous length up to the first physical
+discontiguity or last_iova when mapped_length is non-NULL, but
+arm_lpae_iova_to_phys_length() only reports the remaining length of a
+single entry.
+
+Unlike iommu_domain_ops::iova_to_phys_length in include/linux/iommu.h,
+this omits the allowance to report only one entry and let the IOMMU core
+accumulate, which could mislead direct callers of struct io_pgtable_ops.
+
+It also leaves *mapped_length unspecified when PHYS_ADDR_MAX is returned,
+whereas arm_lpae_iova_to_phys_length() leaves *mapped_length untouched.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115911.1552=
-24-1-imbrenda@linux.ibm.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
+23-1-guanghuifeng@linux.alibaba.com?part=3D2
