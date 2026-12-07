@@ -1,49 +1,142 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671223;
-	b=WhUH4nn78N+EL9/2xr3oQX1QYM8Cth8SD5C46hv6lAboX1oRJyiyYaOtTqKxHnOQS+q4
-	 GWmC8qakPtvGbzPwv6Csj8G5FNHA9/n9zRRNMSXg+s2CoKOO3ZbcEQIVoM4OHM4dK3zMk
-	 UqxWrVNWWg1R4NnCgo3ZJ6/u2/CJyV1uQ1xKQBfuA4knTLbXACqFSncaUVG/pj2OSoIvH
-	 2Rf8KQAPw/WqT9gEF0U+BIbSw/bLyzyrm8XvSav9sAC2z9oIR7bvNNI/x61ksbJuOZbrl
-	 MqPU4XpxjcJhhHE9ey2Fqa0NQiNuMnMSgVG5KVZNPABLE3xxICaXXgyS1VpJqpWiEfg==
+	t=1796671334;
+	b=jVXrTLcpMBvG6hdukukHDIcuhSkihsCJ66qwvwQInFGhvXElywUifEezJqFYNEeAGZtU
+	 oBsvPh5a0ABquchIMl83O6THCraoyFw3DY5uJAfTEMg+tU388itDk2BKzzCKHOo0XYoJq
+	 jfCT/Y7wQI+iGGFMLj60sMA0Cuo8DGXg0t0aQw5DrZrZ4/aIY2680E4zwm2aSwivoAgv0
+	 Y5eYXywj5eleF1C4ImZ7T8glywIoNw4i1v5sQFoFAlHkz0n/HrSoqZPvVrfO/5fmE7S/T
+	 mv0BtdBEZ6mDbFnBKlXErH2IQz69akKihVjRmBmpqN9QMurMj3D/1RhSyhzTWEJyKjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671223;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=8F5ofoIr23qFV8dOKHnheE99WBcPRtkAPUv3+MEJwVs=;
-	b=vr05YUaDoHfbFn/1UdXMi0dsmTw65e5TP2KrIkVXAdGmXONjmi5rpfF9T9ijV8M5vP1t
-	 KBBQcZBRu5zlIUgAMJaynE8ak5A/5NNgzfbtt5NciHgm1hJX2qF5MxTKgfrx8zVaE7f+M
-	 wBzQiFb/dHmO6Zo8ghIyyb93SnaLvvT93v+0Nkv3OU9KP2TldwFvxG5OSfjbfw3KeQmOr
-	 WtT5/tVEpwqVV/djTbkTzoLeNDMM51s44mBIEYw4LsaAGUuUEzvYrOg5r4l7NOHIHLqPV
-	 GVBhmqGrJS6Ij5QXVhYrspMUK8tFMQcFiW1KLUsbU+roPa5w2KBAAGeKg1Csf8k9/rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671334;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LG7kKge1NBAdraTBUtzNg0CFwMVr24zHeAYT3M0Kkvc=;
+	b=4id2rDstSrFE5wN/4WSG6xvln7zPfcYwKSyon5n7e+JrAENWXFGzO22Un/wrmfCUeMiz
+	 m4L24jItuEx95fxOCMgLyK6zpGiEM/mStZ3GlYcrb+amIJAusqpHnaifYQ2VWjButrqLs
+	 xUMdrLFwcWnf4ZxZM4xuFMi9ZKAwqXycv+d4oIQRveX22gB9wh1TMhQFEPOwKaFDU9JrH
+	 l2Cd6+y9kvE8izell8uRdjPLF3R8V+2wKIpepNfJ0IOzQr9JociF1R17M+JMJOXNHUGvv
+	 KcIwjhikyXyPTNOjIo24qdAkFHSJ8SOWR+zIohI3V1zO80OQ7do5QsB7Os28g1/Bqqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Cgjyl91I;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31E65606A330;
-	Mon,  7 Dec 2026 19:20:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E65606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JepEfCYI;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XQmMB1Qp;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57232606A31D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 19:22:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57232606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Cgjyl91I
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6916D1476;
-	Mon,  7 Dec 2026 11:20:19 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 36D563F7B4;
-	Mon,  7 Dec 2026 11:20:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796671222; bh=C2Na7JjOtDkXuXgxagsvCTrPuMwv5KnjwkRVnil5V/c=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Cgjyl91IwrTxfxCDcQisaT3qsPLWtZhFVf6Fb0NcV4RKejqNIvxvqyVDESNIWfmcE
-	 HbcRzyTVo7bNUvItEPx9vrYxwM4mZDUmpIMh3kLNv8UCY2yUYQb/i212XRaW7H4eGU
-	 6heHTOzdwNETo+x+l3CN0BQYDUtgx+sbr32j6r8g=
-Message-ID: <745926e2-3a17-4695-9590-b1c94095f273@arm.com>
-Date: Mon, 7 Dec 2026 19:20:13 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JepEfCYI;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XQmMB1Qp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796671333;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LG7kKge1NBAdraTBUtzNg0CFwMVr24zHeAYT3M0Kkvc=;
+	b=JepEfCYIcoaf9XLVSldX8DOitTJEnvLSAVDBfGWzYoRA7YBBsjdlQM84jcwkuKbSi8Rhl7
+	xsDp25Hj3gE9VdRs2MK7j0YGasafNn7lUME8j+ELUZNfLW9TX7fcvcSxAWs6Dw35OyBj9W
+	ZzkghgYfUGJBaxWhAb+OuEhO6c7Pjds=
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
+ [209.85.160.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-652-Y5R3sTNROPum6im52TZVDg-1; Mon, 7 Dec 2026 19:22:11 +0000
+X-MC-Unique: Y5R3sTNROPum6im52TZVDg-1
+X-Mimecast-MFC-AGG-ID: Y5R3sTNROPum6im52TZVDg_1796671330
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55e2a69fd42so68510991cf.3
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 11:22:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796671330; x=1797276130; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LG7kKge1NBAdraTBUtzNg0CFwMVr24zHeAYT3M0Kkvc=;
+        b=XQmMB1Qp5zcZVteT+YdbvgHtWO/RY/Rg9G25qlhQbZXjiYXYISxcp6zM6LVMZAWXE4
+         TiH51TRFQvBuQMkTbkkCHuKlI+dJhxzVfsrqxC1oMHzvSBwLhW7TsdB2IW1vgJLa2Yyz
+         N+EKBmQVYdjctXXsYArXbI7tQMHcTVkRWwXs4mirTwIT0TawD0vTLjcoiFJ+jNGGYEUt
+         GyrK+YnA7GsCRJehnDgotXlr5V2Mtu1ptW8zRqT9ocBp6iz3NoZ0nwwGChR6mBK+5er+
+         62m1FV4wg0HBKpmcVbDqtqHiqb03TkKGR8lI2HF8wTVhp84LR6JDwIHxpFQTkGVqkYXn
+         a9ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796671330; x=1797276130;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LG7kKge1NBAdraTBUtzNg0CFwMVr24zHeAYT3M0Kkvc=;
+        b=zG5Tm8Hn0oAShL8QGkCSIw+zQ0FF5cCUU1UBs2G779KPzjQlsLZBaLMDiWrbeeITR4
+         lNpnsNT0ig/xeqz5ytZITb8LxT9zcWHMM5YRGD2ZZml8EKM82uLjX4A2ymN+bM4+P+8+
+         9ph9aEXrDrtUwZv1oE9fXDLIfKOZsu3FUURk7J44m1RvfAq9PgfEFS+uDSwNTkyYOmIC
+         MI8uWOAM83sSrcb+hNcOCWpf79xxYCK557Ivh9rIpaaTaRgekig1NqfSJrDO3AcyVUgm
+         kKtu1WC3NM3HN/0sFUENoDK6R2STArYcFbhawea2we3ro3kdzKUmPkSKCTsYzAp9U6ml
+         XTeg==
+X-Forwarded-Encrypted: i=1; AL+hErE44jX96UMffZR++1ptA74UXXUQfpbxrDzWPaoEelhpFwj1AlXX5zI/McdkEddKjl1QB18=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9T/2yoTCrOUVXnVQv+KuRsBpNe7hJAB2mLQyEZDwvqgZ2vcoQS
+	Qu2TQ9l4FoFftqB3HtEPp8TrjLiweFnfu1RZXje8Gv9RlMPTRNSdqeY08tCwVtIIUqv4XMWCGMy
+	y3dnh3OaAoj7eigVRKnzjFmdHmhJ98DDC6huxALprgQ9gkp9c1WAODw==
+X-Gm-Gg: AZFdTZeMNFg2Aj9nAb3LCZ7CdpPjVcVejG+DFWcFS2GbIuETclh5PmESFdX/vgwX4HZ
+	JXHciU1XGqY892Fb1FEHGwYn3IT4vuvQvxAlkXzR9kHi42kjxoADe8rZT0SqKUB6gBVRuT6tims
+	2uy4hTz3mKp2PsGkEv5vgOTN6tDpXGa8g8z68IMA5b9Ub8mPRXRk/wTtlOD5RKA0cx6/mfCba2q
+	dAtFhloRIImtW2D8nmL8zOSxPgaSIMfN/e3h1BqnHx8s0QYG3od7qk2Gteyy+rGwTJjgZd1/mzX
+	zointRF6yMx1SCfD87RVUT4tAd/88dCGP6ubMKMFXl4ie97QuLtcdffvlCGBGosm0Rh8zianjzD
+	AUcEJ7wfQQcdziEPP4xdaj6BYpVrVttzjTmbp7E8KV5c=
+X-Received: by 2002:a05:622a:647:b0:55c:ae0e:fc9d with SMTP id d75a77b69052e-55e38d685famr169775741cf.52.1796671330366;
+        Mon, 07 Dec 2026 11:22:10 -0800 (PST)
+X-Received: by 2002:a05:622a:647:b0:55c:ae0e:fc9d with SMTP id d75a77b69052e-55e38d685famr169775271cf.52.1796671329734;
+        Mon, 07 Dec 2026 11:22:09 -0800 (PST)
+Received: from localhost ([142.188.212.246])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e3664d9f2sm99504951cf.15.2026.12.07.11.22.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 11:22:08 -0800 (PST)
+Date: Mon, 7 Dec 2026 14:22:07 -0500
+From: Peter Xu <peterx@redhat.com>
+To: "Serge Hallyn (AMD)" <sergeh@kernel.org>
+Cc: Tony Lindgren <tony.lindgren@linux.intel.com>,
+	Kishen Maloor <kishen.maloor@intel.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Artem Bityutskiy <dedekind1@gmail.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Fabiano Rosas <farosas@suse.de>, Jon Grimm <Jon.Grimm@amd.com>,
+	Pankaj Gupta <pankaj.gupta@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oliver.upton@linux.dev>,
+	Steven Price <steven.price@arm.com>,
+	Anup Patel <anup@brainfault.org>, Samuel Ortiz <sameo@rivosinc.com>,
+	Jakub =?utf-8?B?UsWvxb5pxI1rYQ==?= <jakub.ruzicka@matfyz.cz>,
+	=?utf-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>,
+	Vishal Annapurve <vannapurve@google.com>,
+	Elena Reshetova <elena.reshetova@intel.com>,
+	Kai Huang <kai.huang@intel.com>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Peter Fang <peter.fang@intel.com>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Xiaoyao Li <xiaoyao.li@intel.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>, kvm@vger.kernel.org,
+	David.Kaplan@amd.com, Mathias.Brossard@arm.com, tycho@kernel.org,
+	"Adam, Mahmoud" <Mahmoud.Adam@amd.com>
+Subject: Re: TDX migration model
+Message-ID: <axcHXzfFlughh-Iw@zhexu-thinkpadt14gen5.rmtcaon.csb>
+References: <auyZnIfxMnxYD8rT@shallyn-amd>
+ <85f899cd277b2188cd4b33f8f21b206fa2ff6f6f.camel@gmail.com>
+ <auyx8C67zCnbPpuL@hallyn.com>
+ <c77156d1-5a47-4a93-a18b-392081fad3ff@intel.com>
+ <avF6DcmdoGeWeRxg@tlindgre-MOBL1>
+ <avJGEYIohYUN9l10@shallyn-amd>
+ <avKolvbIuZj-aLD-@tlindgre-MOBL1>
+ <av8F-DwJnTkSeYsz@zhexu-thinkpadt14gen5.rmtcaon.csb>
+ <av8tLIFEpHgluthp@shallyn-amd>
+ <av8xlXjzeRvz2Exu@zhexu-thinkpadt14gen5.rmtcaon.csb>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,172 +146,29 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 03/16] dma-shared-buf: Add dma_shared_buf_iommu_map()
-To: Alistair Popple <apopple@nvidia.com>,
- Karol Wachowski <karol.wachowski@linux.intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- Alex Williamson <alex@shazbot.org>, Kevin Tian <kevin.tian@intel.com>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-hardening@vger.kernel.org, kvm@vger.kernel.org, iommu@lists.linux.dev,
- Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>,
- Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com,
- Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling
- <felix.kuehling@amd.com>, jhubbard@nvidia.com,
- Karl Mehltretter <kmehltretter@gmail.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
-References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
- <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-3-b672717c7fc9@nvidia.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-3-b672717c7fc9@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <av8xlXjzeRvz2Exu@zhexu-thinkpadt14gen5.rmtcaon.csb>
 
-On 01/12/2026 7:06 am, Alistair Popple wrote:
-> dma_shared_buf_map() maps a dma_shared_buf for a device through the DMA
-> API. However a caller such as iommufd manages IOMMU domains itself and
-> has no device to map for. It needs the memory a dma_shared_buf describes
-> programmed into a domain at an IOVA of its choosing.
+On Thu, Nov 19, 2026 at 12:27:49PM -0500, Peter Xu wrote:
+> > Is there a draft repo/branch where we could look at the current state of
+> > the 'handshake' feature?
 > 
-> Add dma_shared_buf_iommu_map() to map a window of a dma_shared_buf into
-> an IOMMU domain. The window is mapped IOMMU_MMIO when the dma_shared_buf
-> has a p2pdma provider. Nothing is left mapped if it fails. There is no
-> matching unmap function as nothing is kept for the mapping, so the
-> caller undoes it with iommu_unmap().
+> Nop, I can copy you (if I'm gonna write it..) when sending, current plan is
+> before end of the year.
+> 
+> Hopefully it shouldn't be anything complex. My current expectation is the
+> migration thread should own the main iochannel (for bi-directional IOs) for
+> a short while because the handshake needs talks back and forth, and it
+> should forward the return path channel only until handshake done, then
+> it'll become almost outgoing traffic like before (unless there's a postcopy
+> afterwards).
 
-It would probably be worth making the guts of this into a general IOMMU 
-API function to map an array of phys_vec, much like iommu_map_sg(). We 
-already have a couple of other places that call iommu_map() in a loop 
-over an array of addresses that should be easy enough to convert to 
-phys_vecs to benefit.
+RFCv1 now sent on qemu list:
+
+https://lore.kernel.org/all/20261207191644.1521268-1-peterx@redhat.com/
 
 Thanks,
-Robin.
 
-> Signed-off-by: Alistair Popple <apopple@nvidia.com>
-> ---
->   drivers/dma-buf/dma-shared-buf.c | 71 ++++++++++++++++++++++++++++++++++++++++
->   include/linux/dma-shared-buf.h   |  4 +++
->   2 files changed, 75 insertions(+)
-> 
-> diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-shared-buf.c
-> index 75ab08828ee8..d5d179b771f2 100644
-> --- a/drivers/dma-buf/dma-shared-buf.c
-> +++ b/drivers/dma-buf/dma-shared-buf.c
-> @@ -4,6 +4,7 @@
->    * be mapped for whichever device needs to access it.
->    */
->   #include <linux/dma-shared-buf.h>
-> +#include <linux/iommu.h>
->   #include <linux/overflow.h>
->   #include <linux/pci-p2pdma.h>
->   #include <linux/slab.h>
-> @@ -136,3 +137,73 @@ void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
->   	}
->   	kvfree(addrs);
->   }
-> +
-> +/**
-> + * dma_shared_buf_iommu_map - Map a window of a dma_shared_buf into an IOMMU
-> + *                            domain
-> + * @shared_buf: The memory to map
-> + * @domain: The domain to program
-> + * @iova: Where in @domain the window starts
-> + * @offset: Where in @shared_buf the window starts
-> + * @size: Length of the window
-> + * @prot: IOMMU_READ/IOMMU_WRITE/... for the mapping. IOMMU_MMIO is added
-> + *        and IOMMU_CACHE removed when @shared_buf is MMIO.
-> + * @gfp: Allocation flags for the page tables
-> + *
-> + * For a caller managing an IOMMU domain itself rather than mapping for a
-> + * device. Nothing is left mapped on failure and nothing of @shared_buf is
-> + * referenced once this returns. The caller undoes the mapping with
-> + * iommu_unmap().
-> + *
-> + * Returns: 0 on success, -EINVAL if the window is outside @shared_buf, or the
-> + * error from iommu_map().
-> + */
-> +int dma_shared_buf_iommu_map(const struct dma_shared_buf *shared_buf,
-> +			     struct iommu_domain *domain, unsigned long iova,
-> +			     size_t offset, size_t size, int prot, gfp_t gfp)
-> +{
-> +	unsigned long start_iova = iova;
-> +	const struct phys_vec *vec;
-> +	size_t i;
-> +	int ret;
-> +
-> +	if (offset >= shared_buf->size || size > shared_buf->size - offset)
-> +		return -EINVAL;
-> +
-> +	if (shared_buf->provider) {
-> +		prot &= ~IOMMU_CACHE;
-> +		prot |= IOMMU_MMIO;
-> +	}
-> +
-> +	/* Seek to the range holding @offset, then map up to @size bytes */
-> +	for (i = 0, vec = shared_buf->ranges; i < shared_buf->nr_ranges;
-> +	     i++, vec++) {
-> +		size_t len;
-> +
-> +		if (offset >= vec->len) {
-> +			offset -= vec->len;
-> +			continue;
-> +		}
-> +		if (!size)
-> +			break;
-> +
-> +		len = min(size, vec->len - offset);
-> +		ret = iommu_map(domain, iova, vec->paddr + offset, len, prot,
-> +				gfp);
-> +		if (ret)
-> +			goto err_unmap;
-> +		iova += len;
-> +		size -= len;
-> +		offset = 0;
-> +	}
-> +	if (WARN_ON(size)) {
-> +		ret = -EINVAL;
-> +		goto err_unmap;
-> +	}
-> +	return 0;
-> +
-> +err_unmap:
-> +	if (iova != start_iova)
-> +		iommu_unmap(domain, start_iova, iova - start_iova);
-> +	return ret;
-> +}
-> diff --git a/include/linux/dma-shared-buf.h b/include/linux/dma-shared-buf.h
-> index 53f506e0cc85..2a3f6297d23f 100644
-> --- a/include/linux/dma-shared-buf.h
-> +++ b/include/linux/dma-shared-buf.h
-> @@ -9,6 +9,7 @@
->   #include <linux/dma-mapping.h>
->   #include <linux/types.h>
->   
-> +struct iommu_domain;
->   struct p2pdma_provider;
->   
->   /**
-> @@ -73,5 +74,8 @@ dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
->   		   enum dma_data_direction dir);
->   void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
->   			  enum dma_data_direction dir);
-> +int dma_shared_buf_iommu_map(const struct dma_shared_buf *shared_buf,
-> +			     struct iommu_domain *domain, unsigned long iova,
-> +			     size_t offset, size_t size, int prot, gfp_t gfp);
->   
->   #endif /* _LINUX_DMA_SHARED_BUF_H */
-> 
-
+-- 
+Peter Xu
