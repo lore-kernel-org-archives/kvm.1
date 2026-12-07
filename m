@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646522;
-	b=YkgWSO+70k/9vJ6fnpY+/MJcgJVYy9qmF4jvXmifZZOGGQXACREmQzE5vD67/ZwMccaz
-	 U/9PDicWknNiLLDdP+62Xkurr6raq1do6S7UZCVIl18vPWkjmtGeCOQ2oh5OiHXeC13oD
-	 nZpnKde0nxJGaacMzc6wIA+/hTpWyLJ9EQwPQIEZo3fgzxXF4e2wk/VKbY+b69tv+mhZn
-	 H+D9ElWzOxS9xC8Nzs0ha3RDbZXipwW6eJ98lRYAp2ATVVeRPyrGtduBpT1P6zN7WPDaC
-	 fiTJCidvGb29VnegjSrpmJ6PnQHnMtvIBWMuR2LhbZKbeiUVQsyt9x/T8ANmCWwMPzA==
+	t=1796646646;
+	b=AsYN2EInRBlnY2zL1Bb9f5u73flXIon+ZaZ3hFIyekOMRkmYBpGoObRffo3RM+hRz7js
+	 BdujQK5QimgpaQtimUAgUMB+Dxfcqo9bbvihGtVADHLWhNKI+NecdrTa7pgrfh8QC9T5C
+	 MDZDX2cYBJYZj4OEehsyaqX2+zin+3BzpEM9lEuQb0F1f/CzdiuR/TtNohbhzs6wp6ZDM
+	 jDwE/jWeUTH19G8l3viXqR/6SwaiOBuVu0yV8bSGWinc9iKPrH5ch2ddDySzC3yeQjE/P
+	 XE6z6B3jIoXm09XADHrS9OL5OCR3MomPKV55GsS7AuuAQVHH8IfoDtxBD3JTFiPhyFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646522;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References;
-	bh=Hb/7kHuQyx1+0hbWpnHolvWWvNankA+S6wp+kLPlKT4=;
-	b=RK0aNMQy0bGd9rZQe2RsmwLmthYg6Rk1Pv1G4vBe5QIWkKIf4sU62ztJfnPK6tB9mWs0
-	 UMEt5ByJHm6zCt+gt237RRHDI3xYFmudiEox2G6OKe4h/QFsut1czo7bWkNaWMGxZUj9z
-	 TIu8KKbcvHhEJR8EaSncRqMhiGfG1cCW7+yW0UfcACQtfwsxonLTfvoXO0NTZM6jklAJn
-	 /ClKRy4emwUdhfSGq1iBAAnyloX8t+djzT7cEwZFDH23nN+xeY/oGQhUiVFNXg/9nls7U
-	 rBjBVz5W9jrnIFy3piADg6+TsVz4mkhD+8cxH5FW92n/wR/R+evf3r/05fzxvMRBc1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796646646;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=TW8OwBIRMo3jHaDqZT3eXFPpQuZI8+27CGPU/w4UPSw=;
+	b=fKlTRWPuph1j6mZthth1SO3KHx0dHzC4OJm/6if9Dxmg7H1mMKVAoEjxbC8q0Rc+p72O
+	 L6dWYi1lHfBo7IZ5LD5xHNvfC1pg/z92iWo6zkaWxClX/IE6HSC3zWI63wQNqMVbl0GCf
+	 m8Mf32vaP1I77A4H8K0jRvu5On98VoccRce4DppRfYlrHhZBnjiJJtPkgiCfvxJuAPy2z
+	 KhYZ68OJYla0Zz3csNjtCAjwzXj6EDrqIRe9XDI83Y4vfrzQvwvdXeRlyY6yBGrnaM23R
+	 r/C9GFLY1KdL58elY7j+f7RnadzpHqz1FSS5LERvKPs2ifh5TM8IBTOcrAwP3eqGO+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="u/YgKX9B";
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.207
+Received: from mail-oi1-f207.google.com (mail-oi1-f207.google.com [209.85.167.207])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D48A5606A683
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 12:28:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D48A5606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u/YgKX9B
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so3752618c88.0
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 04:28:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796646520; x=1797251320; darn=vger.kernel.org;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Hb/7kHuQyx1+0hbWpnHolvWWvNankA+S6wp+kLPlKT4=;
-        b=u/YgKX9BsPlO1/B8LN+++Nm1ikfFj7oAxp7jNCDAR+8x4nKkGJPOr5aKwnDsGIFzuw
-         dTTAQHQHVysZrbRoxD6VXGjheQM3HIj4U39p4HIb0XgmV0q86t7nZEyisWWQ42EWchl/
-         ndBFFiPjZlsHVYpok4SHeKzXb+dqWzneR3YC3VD33po5hWC1r7EtVCt2dRNbLKB5dBVz
-         GnaJ/1MTtjzx35IXXxxJfKMb2pbOeXcf6wxq0vVGP6SmxPpj5C4TCDIbghomI7eEVPnK
-         RhHUPhGMkEVwgCXW2zvMingWXAaZTxYNr+T+UbU4lSS0vfyX+zJ15nt754YRf4FL5n57
-         Z6sw==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1405E606A326
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 12:30:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1405E606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f207.google.com with SMTP id 5614622812f47-4eb0b989f0eso3569889b6e.0
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 04:30:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796646520; x=1797251320;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796646645; x=1797251445;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Hb/7kHuQyx1+0hbWpnHolvWWvNankA+S6wp+kLPlKT4=;
-        b=n7QNc/JA+Vv9YhymGDYAeg7ZQYJtc/I8gKcaoNQzJlYPn1hSBVOLWD3qBpDE7DDd5e
-         OSXen7+P02d7NXj3AV9EKo5dKClsaYbTuxq+7uPBrEQeYhktniHHNcIbE8Qq6hEZ788Q
-         kZJ2SSDLBOySD0vK/UA7R/MBtRfyyk7lS78Oj0gau8Dxa6Y5F5POhBm49TnLuNCITSlT
-         s+Iwqq3CUxDhHxvIAqZN5tQYChbfR6r+ucGDDIVqeJzCgxU7i8gvqB1Zd2rsKrCtBlLr
-         GdrKdNDqUwJgOrN3/WSPuqEjgl9FFcFbLW5q3O8BXXcyKZUXnnma/SOl/KL1Av0f+nwl
-         JqTw==
-X-Forwarded-Encrypted: i=1; AL+hErFVbB4bQGETXCF5HV9tNobeSzf25Myq1PJul6J/p4GYwMqE/QtjYYD+dtWWyRA3gWheYxU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8NFYSkscRqacGYi7RS3KdJiEjikvyWJS8f+ywmmHYg69y25fFu
-	S/BQWjCfgs4Jk7pnzCeap+x57uEqib0JddybdohwJbz7Q5wc7/f2ragr
-X-Gm-Gg: AZFdTZe+5FI+shtyovE2LNQ0gvQ6+pMWvdXAEJgWODQVmoTb5Js3jzSH4vyo5a0y/TM
-	QyJYMWHTaaNbKhjpEg5vFc4WIHxZWxYCEjTNxvymgK/dRS8qqel79Qsgfrxt1W0MPapUmMUb7YO
-	OVfcD2GI8QyWNB8i8Ql8w0EZxnmsaIC01cr4KJE21DdgWHy0z+A1I8dkSo/x2u0H8jDoBLLfGo/
-	ReoJlZSwwFyblkhdTOZKuhkx/1niiWYcpMW+yA0yPbcOQzp57beEua2rKmWFbKRoM/XW4fzYVax
-	S775o4vMLxu88wvKffLYW1YX9cbLeeQAvSdfGTocIYXzMkRtR7yrB5YC9yUY8ppWypcDAQF1jD/
-	Xb0vUaj2YZPUP+UeJZvR/vw3F4uJ6qCiGYUwdRf7TweVwTFKRwswjFZlXW8SB/QvbG8ZNConc1h
-	wEGY0U5TUFZ7SFsmXR0JEHi28JrwWME338KIDZfoIS0X76a4kahbkCoDsEFY4bzA8z6LLLWyx8t
-	lzd9C2/meDyRad+EjIZmsIEeRk4Y8oiZ1WVDypB0YBITapk8foIbyJqmJAy5SvvMtpW5VmWlYwu
-	aQYoWIjOXD7H6I3gy0XHgqDBB2I=
-X-Received: by 2002:a05:7022:1113:b0:15a:4155:3d9d with SMTP id a92af1059eb24-1b5d71202b6mr9852825c88.31.1796646519668;
-        Mon, 07 Dec 2026 04:28:39 -0800 (PST)
-Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644109esm39014313c88.8.2026.12.07.04.28.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 04:28:38 -0800 (PST)
-From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: Pengpeng Hou <hppiscas@163.com>, Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, Pengpeng Hou <hppiscas@163.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH] powerpc/booke: use IS_ENABLED(CONFIG_BOOKE_WDT) for WatchdogException
-In-Reply-To: <179635170533.74470.14039483594135636314@163.com>
-Date: Mon, 07 Dec 2026 17:56:23 +0530
-Message-ID: <y0a1uvio.ritesh.list@gmail.com>
-References: <179635170533.74470.14039483594135636314@163.com>
+        bh=TW8OwBIRMo3jHaDqZT3eXFPpQuZI8+27CGPU/w4UPSw=;
+        b=wq2lMZ9pod1S5S5F/Z7MJeufaUMWQPeJxmcX4kAHqu9PUcV7/1m5Uxq4/rBoyQDn95
+         OXvv+u2iH/gq6Oa+9K8assf2QgDfB3vSq/uqpu9ZoYRZjSM1F7Nq0v0eEh8jbNLq1yF2
+         Cp+B89dTUYMl36p20Nnhy4KZ3x7aSwbm5vey/bgWuEWGN/Gn1/U+sEbZgGJKHGqef7GT
+         KoGVielT58bql8GH/ZfLqsIJ9JiaRFrdNX/RCsMOtaASNnZqUN/Kioue0IixOsvYyGxw
+         9Z4EWbNgyvVz08Gpz4iOoQjY24Q1mPatSNVHnyHhZ3E33MeiW0lZMvSme3q+I/+ReeXU
+         mDSg==
+X-Forwarded-Encrypted: i=1; AL+hErEiqxtwCZ1mq+u+bEPlte5Yebaa9BktKIle/mqZ2ID9nClmZ4N9/AI7JpFYHCOx1zdd3Nk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8InwkoI5O8rgme8FSzwsKo/tpMiWfaGdsEErcd5Xa+xvJ+oaII
+	dP7n4HXHzwgrxvWsaNUe1zrplbuEM2k9DLy2+XA8ePBAqmMbFATWEmKm23mcG7q0JrOvVqnpHQl
+	as8OxSF6GIThxPzaBNqmEXbfXCTQUGe/IOeDx1maPy657ch6R2Ncd1n475+I=
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -92,44 +57,145 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-Received: by 2002:a05:6808:150d:b0:568:195a:3bb0 with SMTP id
+ 5614622812f47-57f07c436eamr8989630b6e.23.1796646645055; Mon, 07 Dec 2026
+ 04:30:45 -0800 (PST)
+Date: Mon, 07 Dec 2026 04:30:45 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b16a6f5.fe9f304b.d2479.0198.GAE@google.com>
+Subject: [syzbot] [kvm?] [kvm-x86?] WARNING in do_syscall_64 (2)
+From: syzbot <syzbot+9163f51a35c2f0823135@syzkaller.appspotmail.com>
+To: bp@alien8.de, dave.hansen@linux.intel.com, dwmw@amazon.co.uk, 
+	hpa@zytor.com, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	luto@kernel.org, mingo@redhat.com, pbonzini@redhat.com, seanjc@google.com, 
+	syzkaller-bugs@googlegroups.com, tglx@kernel.org, x86@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Pengpeng Hou <hppiscas@163.com> writes:
+Hello,
 
-> A modular Book E watchdog driver can enable watchdog interrupts, but the
-> exception vectors and kernel handler currently depend on the built-in
-> spelling of the driver option.
->
-> Include the matching exception handling for module configurations too.
-> Keep the vector, C handler and KVM dispatch guards consistent.
->
+syzbot found the following issue on:
 
-Agreed with the reasoning.
+HEAD commit:    9437ee8b6cf6 Merge tag 'net-7.4-rc5' of git://git.kernel.o..
+git tree:       upstream
+console+strace: https://syzkaller.appspot.com/x/log.txt?x=16ffeb4d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=a8bb47198c4ead1
+dashboard link: https://syzkaller.appspot.com/bug?extid=9163f51a35c2f0823135
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1285dbbe580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=137ae2bd580000
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/7b24e324ca74/disk-9437ee8b.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/3f8bb1e2fb2c/vmlinux-9437ee8b.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/88c2abc84445/bzImage-9437ee8b.xz
+
+The issue was bisected by AI to:
+
+commit bbe17c625d6843e9cdf14d81fbece1b0f0c3fb2f
+Author: David Woodhouse <dwmw@amazon.co.uk>
+Date:   Wed Jan 11 18:06:49 2023 +0000
+
+    KVM: x86/xen: Fix potential deadlock in kvm_xen_update_runstate_guest()
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=3ddc3aaa-2303-45a1-9faf-ca70dfe8b870
+
+AI-generated root cause summary:
+In arch/x86/kvm/xen.c, kvm_xen_update_runstate_guest() pairs
+local_irq_save(flags) and read_trylock(&gpc1->lock) when atomic is true, but
+releases the lock with read_unlock_irqrestore(&gpc1->lock, flags) on all exit
+paths. On CONFIG_PREEMPT_RT=y kernels, rwlock_t is a sleeping rwbase_rt lock
+whose read_unlock_irqrestore() only calls rt_read_unlock() and does not call
+local_irq_restore(flags), leaving hardware IRQs disabled. When triggered via
+ioctl(KVM_XEN_VCPU_SET_ATTR) with RUNSTATE_runnable, the syscall reaches
+syscall_exit_to_user_mode_work() with IRQs still disabled, triggering the
+warning.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=9163f51a35c2f0823135
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+9163f51a35c2f0823135@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: bbe17c625d68 ("KVM: x86/xen: Fix potential deadlock in kvm_xen_update_runstate_guest()")
+
+------------[ cut here ]------------
+syscall 16 left IRQs disabled
+WARNING: ./include/linux/entry-common.h:292 at syscall_exit_to_user_mode_work include/linux/entry-common.h:292 [inline], CPU#1: syz-executor246/5621
+WARNING: ./include/linux/entry-common.h:292 at syscall_exit_to_user_mode include/linux/entry-common.h:341 [inline], CPU#1: syz-executor246/5621
+WARNING: ./include/linux/entry-common.h:292 at do_syscall_64+0x31b/0x540 arch/x86/entry/syscall_64.c:107, CPU#1: syz-executor246/5621
+Modules linked in:
+CPU: 1 UID: 0 PID: 5621 Comm: syz-executor246 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+RIP: 0010:syscall_exit_to_user_mode_work include/linux/entry-common.h:292 [inline]
+RIP: 0010:syscall_exit_to_user_mode include/linux/entry-common.h:341 [inline]
+RIP: 0010:do_syscall_64+0x31b/0x540 arch/x86/entry/syscall_64.c:107
+Code: 85 53 fd ff ff 90 0f 0b 90 e9 4a fd ff ff 90 0f 0b 90 e9 58 fd ff ff 90 0f 0b 90 e9 69 fd ff ff 48 63 f0 48 8d 3d 35 99 5e 05 <67> 48 0f b9 3a e8 9b 40 57 f6 fb e9 6b fe ff ff 4c 89 f7 48 89 c6
+RSP: 0018:ffffc90004af7ef0 EFLAGS: 00010046
+RAX: 0000000000000010 RBX: ffffc90004af7ef0 RCX: 0000000000000093
+RDX: 0000000000000000 RSI: 0000000000000010 RDI: ffffffff90d7ad00
+RBP: ffffc90004af7f38 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed10074ca00a R12: 0000000000000004
+R13: ffff888039fa1f40 R14: ffffc90004af7f48 R15: 0000000000000004
+FS:  0000555578203400(0000) GS:ffff8881247fb000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 000000000069a6c0 CR3: 0000000040752000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fd290f985c9
+Code: c0 79 93 eb d5 48 8d 7c 1d 00 eb 99 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffd90c4ae28 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: 0000000000000000 RBX: 0000000000000000 RCX: 00007fd290f985c9
+RDX: 0000200000000240 RSI: 000000004048aecb RDI: 0000000000000005
+RBP: 0000000000000001 R08: 0000000000000006 R09: 0000000000000006
+R10: 0000000000000006 R11: 0000000000000246 R12: 00007ffd90c4af98
+R13: 431bde82d7b634db R14: 00007fd29102bc40 R15: 0000000000000002
+ </TASK>
+----------------
+Code disassembly (best guess), 5 bytes skipped:
+   0:	90                   	nop
+   1:	0f 0b                	ud2
+   3:	90                   	nop
+   4:	e9 4a fd ff ff       	jmp    0xfffffd53
+   9:	90                   	nop
+   a:	0f 0b                	ud2
+   c:	90                   	nop
+   d:	e9 58 fd ff ff       	jmp    0xfffffd6a
+  12:	90                   	nop
+  13:	0f 0b                	ud2
+  15:	90                   	nop
+  16:	e9 69 fd ff ff       	jmp    0xfffffd84
+  1b:	48 63 f0             	movslq %eax,%rsi
+  1e:	48 8d 3d 35 99 5e 05 	lea    0x55e9935(%rip),%rdi        # 0x55e995a
+* 25:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
+  2a:	e8 9b 40 57 f6       	call   0xf65740ca
+  2f:	fb                   	sti
+  30:	e9 6b fe ff ff       	jmp    0xfffffea0
+  35:	4c 89 f7             	mov    %r14,%rdi
+  38:	48 89 c6             	mov    %rax,%rsi
 
 
-> The issue was found by our static-analysis tool and manually reviewed.
->
-> Fixes: 609af38f8fc0 ("powerpc/booke64: Critical and machine check exception support")
-> Fixes: 6328e593c3df ("booke/bookehv: Add host crit-watchdog exception support")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-> ---
-> The patch was prepared with Gemini and revised with Codex assistance
-> (Assisted-by: gpt 5).
->
-> Built the PowerPC watchdog exception paths with Clang 18.1.3 and
-> BOOKE_WDT=m. On 44x, traps.o and head_44x.o gained WatchdogException; on
-> 85xx the change was visible in traps.o, kvm/booke.o and the preprocessed
-> head_85xx.s; on 64e it was visible in traps.o and exceptions-64e.o. It
-> was absent in those checks before the patch. No watchdog interrupt was
-> triggered.
->
->  arch/powerpc/kernel/exceptions-64e.S | 2 +-
->  arch/powerpc/kernel/head_44x.S       | 2 +-
->  arch/powerpc/kernel/head_85xx.S      | 2 +-
->  arch/powerpc/kernel/traps.c          | 2 +-
->  arch/powerpc/kvm/booke.c             | 2 +-
->  5 files changed, 5 insertions(+), 5 deletions(-)
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-The changes LGTM. Yes, it make sense for this go via powerpc tree.
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
