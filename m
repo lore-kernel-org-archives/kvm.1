@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659170;
-	b=qDSci0H/bhR8FLpvXb9xhOXWOr6nsI6drH1iphT6gi6jBu8YEzCb5IdvC84quoJWEoZ2
-	 aL+jERQs0Svu0CNRIkEzcdEYkKN9Seka+Mz0yfekd6Mt56KUAnyG4Hx6eQ/y79Js+1Mck
-	 VEB1IUcjmss5lnoQAAD0yRnPFp8istOTDHag04mAQJYibPrUeUflRWAsmz/Cong69/AQI
-	 6Z5oiWq3h6/eDnJPieve1quROI/lXKLNwLmwTSqgxKFBkygmQgygrD+mYRjLEt11+mQs3
-	 eyfFzEY/m6OJy8FHwOrqnhdg3+Q/T9HTyUoIlJMuT1HaXJv1D0ZWDXSFZTQw5XjzCnA==
+	t=1796659289;
+	b=muRyBqOxBjsdw4P0isBu24tqj5K/QxCm33YaJNBl36SrLmNb81jmz4Oa3MPEkjxA2nQZ
+	 KOqcGMAgKkNF72Cc07U2hDEoHakhgsrtYtQFb9dcuSEM8shvPg/YJrCU2G15edtdEmK8N
+	 npuD8saik5voxzA1p1yjmnF55cEuqwkpfIk9c57kM19GdqLusVecen2DDLFc/oD8TEmVC
+	 oSp651jSQ6WuH8JYsFDxloHaKPSPTs4Kn3HTAQZUSN23y0qNRWhni3oULeLS/ctw1yPPR
+	 JDbYpJ3l6tYcpZhslBUddgl0jJtSXjDGXh6dulISZZN9OE99Tvg3gvN7Sq18eg0CPqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659170;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=9EigM9rLkk6pWRkg86DAomYFdozslhd3GLImxWZoW0I=;
-	b=bdwaTyCXOOcxprDSiph4ff6yFrjZLEaL6jhA6QKW1QEZ4wwx62ermuuGsRqmJDd8xtkd
-	 r9tDnnHo4qBBPC3/Ld/f7GhGCj1PiUL3mZ2K6B8wxl0BXXnwmqwfyq3WPzeFUFyay38Z7
-	 im4hNfqOESWld+QQZbBe4XvbSvKEVvxGda2XoOiOlJhCwzsUoaOUaJHAdTkb7tKXPrLS9
-	 nGi/syoLtW5T+Njpw/avBioIQxXj2vqgduQ+68E9RVzpuccKVsJHriJdAwCmncA036QRa
-	 wx5DhuEZxxNpUNAq+dgK26TLFOzc0ldsR8WIo7GymMI3dN3DsB8X7yec+t7HzyJueXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659289;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References;
+	bh=+NXRV7eu382mwUaXwQe9NdDSRiJ+U1ERVmVgCMg94rQ=;
+	b=YfxTqYcgMH8HovlFDhEfUHFv7Fea8YSBDug431/NUUL3+OUo7QFQAEBij5+wm/TsQbVf
+	 HLH80ONS7TbCjLkQN9FrHRyjQmibCasIUpfZkANSHzbW4Xz5rz5d6kbQWiccAxXUJeTyt
+	 VonSHsb4x7hXlIRaYHltLSidBKXEhhIlxIjw7bK2QhYwegPxgO8bb+UTfA8j4Aysqi9Kz
+	 dgrl8KmYjCzaQvvVl4sRaN0N9acaScQzfXx7m/LbtD/lTig7dAvTNNtburxIGouTJJfK7
+	 AX7dFV+5vmg2CvwtXjgkEGqmi9p8woKW0qiTFW9oMevCee/EHgHuDYjOOAA9gEIMLJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQdxR3a8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GjE3EkJ7;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4FE606A33C
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 15:59:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64185606A324
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 16:01:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64185606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQdxR3a8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B9B31F00A10;
-	Mon,  7 Dec 2026 15:59:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659170;
-	bh=9EigM9rLkk6pWRkg86DAomYFdozslhd3GLImxWZoW0I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aQdxR3a8kSF12trBS712TTQvEx58FdKqayO85V7Zs/xunW7htK87wV6H50teBzwn8
-	 IWsN839gEWqXGu4/ni7gTMdJOVYCv2qU7iea7tlG5n8NHxS9n63XHF6LZCyKQLMQvj
-	 60GVXXbGJzaIFb4U6KDZS/IjdO3lIl7mjv2kjsQeDVjSRiXguOjMLQb2U7VKKg+VT7
-	 aE/ii4/IE6frOiIB7je3NQU4F4CwJTiM/eXFfEwc1C0/2I4yTCGEhYsOcgEkkc6pnr
-	 fnn4izdb2TVSUDqN7bwC0FdVyRCnoaXDSankX8V3DdTWeC0+jGTnElapVrvkBZ7HLX
-	 /sPmWfnoQl2Rg==
-Message-ID: <sashiko-outbox-254416@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 12/33] iommu/exynos: implement iova_to_phys_length
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-13-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-13-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 15:59:30 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GjE3EkJ7
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387486ad5abso6102816eec.0
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 08:01:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796659288; x=1797264088; darn=vger.kernel.org;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=+NXRV7eu382mwUaXwQe9NdDSRiJ+U1ERVmVgCMg94rQ=;
+        b=GjE3EkJ7oRMAYv1wIyvXHkDSELJc9nyp+PTD/tyDZviOdLal62GqPlrfsXzCAic+Mm
+         sJnGYnYkm+8+KuKHeQ8VgklladHziMFTOzrX5rzdv6yRdw/YHeWs+LaOtUVHhZxFuwXA
+         GMFVF3FwukzY+Eocad423Sr4CA+sT+1PYzdXteGWq7I8SjcWSEfzrRK4y4XsnsJOxUJ8
+         5bpA8fLbt7ixdRqsPMNn9rLI5qELuavEnPst/etQPYZx26Kd+wpwpqtRKJbrxYTRReKm
+         bK5RANhAPtKg5MLPtZgCcxmJz5v7giFeXTN40e3Syjn54Vk147lNZEaJZmDTJXxJVc9T
+         mHTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796659288; x=1797264088;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+NXRV7eu382mwUaXwQe9NdDSRiJ+U1ERVmVgCMg94rQ=;
+        b=Wby3C1HZDcdRFqdo5PUPmy5ma16kHsVxRWtWpwqfKkygYuvdNphT54LJ8sD6Zuqk6l
+         IHQjj9aYb1UFMWItQgdpDuhC0f/bJyD7TgCkqdwMlCxLAMfTtoWqF1GgI9jn7H0mJfPT
+         DfvA74c9WVfQ9mmrC0l6Hzl+rf6DlXEBx9+V+6SrF08SuMZFGEzxC5r7Hbq5H57KKcNP
+         EEAz5z6j2JDgKeqc1Rv3IGDrHuvceNk9Z+PBiKlwBrbLLiY0pGJL8M6K06D4lZCaOcTm
+         KAEEwV+NntmgZWqy/5Bf9zAwc75dbp/PFSqyADGlZe2mhY/NBy+pZCTRaLULIHn+mjQv
+         NhXA==
+X-Forwarded-Encrypted: i=1; AL+hErEyYoEFgiQzQhX6RzjvQeLh8z4alC2xJSDB7Cfxz+oW3tKsweTSOVMjwKr/8MSFNJVXJJU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEt7mLe51ln1eXUi1OhdvOZzUYy3lwqaDWyZ7cBXGSn2FNmE9Ix
+	L5UxW/t8EMP2TC4oWRufhtJ1RVhxNpl+6vT70JgXQxd0c1RB+H3ruvBnSjVbJ+tx
+X-Gm-Gg: AZFdTZeBn5Nub3nTVekiskRXeodv6xZN5kOf1KDvY/I66n0EYOt2EWohKLrrXiOXDKA
+	GU00DFHXruO8aVHpd/EZwKfK3PG5ZcCiBz8GAgZwrM8k98Djray+8NQKJMtYusOdRU6xL2o0gJo
+	YUY/rV6Dt4IwfTpJRjp5R6TwQyydjVIrhOh4iuw60b8HFOh7xXLrMREkHH8/XYWvI6aYk3N1XaM
+	Z/TuHCLR7JdoMNW81o6aT0LGhUXNz+2eMqEnr2wW+wwn5eQfHVA0Y8W3Yi/jzEqtBC+t4ab++5v
+	gziLJcgpXxV+HLyehgyWrUMZukBONgGCd2vqz4iGpATqEib9zhT1QusDXIh7ymSnjFQjxQKsqDA
+	9wh0qhffSSuQiJI0/J0b+UGPm5LtPgThVI3p4ZEl7uZmIp9nV1uoLP2HC8oaC51RS1E26wn4v/l
+	d5Zrj3S6sVuz//aDnufb9ioi0Xn+37GaX6HBpA56HbhyQg1f1rDHCTXBUXMDhLbFyf5PVWx925d
+	Wxbxls1ZgEVJgs4ABTMpB44fX3sxnN2ChZyFI288kBE7qYw/nNFr/LY1jS0gOcEDGRaq1/yvxSq
+	PDHqfmDP+X5hymjupFH3k2zkqp0=
+X-Received: by 2002:a05:7300:430b:b0:386:b7d0:adb3 with SMTP id 5a478bee46e88-387521e1bcemr15389797eec.30.1796659288220;
+        Mon, 07 Dec 2026 08:01:28 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm66980268eec.10.2026.12.07.08.01.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:01:27 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: Gautam Menghani <gautam@linux.ibm.com>, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, sshegde@linux.ibm.com, atrajeev@linux.ibm.com
+Cc: linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] powerpc/trace: Print hcall names instead of opcode
+In-Reply-To: <20261203133921.1080661-1-gautam@linux.ibm.com>
+Date: Mon, 07 Dec 2026 21:30:16 +0530
+Message-ID: <qzftulm7.ritesh.list@gmail.com>
+References: <20261203133921.1080661-1-gautam@linux.ibm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,91 +93,34 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] iommu/exynos: overflow and truncation in
-  exynos_iommu_iova_to_phys_length()
---
+Gautam Menghani <gautam@linux.ibm.com> writes:
 
-commit df408a4bf89d7cfabd201e5fbc179502621b4a9d
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+> The tracepoints for hcall entry/exit currently dump the numeric opcode,
+> which is hard to decipher.
+>
+>  # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
+>  # perf script | head -n 2
+>  qemu 909223 [009] 410908.006287: powerpc:hcall_entry: opcode=1136
+>  qemu 909223 [009] 410908.006345: powerpc:hcall_entry: opcode=1148
+>
+> Introduce a single mapping that can be used by powerpc:hcall_{entry/exit}
+> and kvm_hv:kvm_hcall_{enter/exit} tracepoints to print hcall names.
+>
+>  # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
+>  # perf script | head -n 2
+>  swapper 0 [054] 921.499724: powerpc:hcall_entry: opcode=H_RTAS
+>  swapper 0 [054] 921.499742: powerpc:hcall_exit: opcode=H_RTAS retval=0
+>
+> Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
 
-iommu/exynos: implement iova_to_phys_length
 
-This commit replaces exynos_iommu_iova_to_phys() with
-exynos_iommu_iova_to_phys_length(), returning the contiguous mapped length
-from iova within the matching page table entry clamped to last_iova, and
-returning PHYS_ADDR_MAX on translation failure.
+Looks good to me. Please feel free to add:
 
-> diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
-> index 7c337ba96a011..24be962e4c446 100644
-> --- a/drivers/iommu/exynos-iommu.c
-> +++ b/drivers/iommu/exynos-iommu.c
-> @@ -1401,13 +1401,15 @@ static size_t exynos_iommu_unmap(struct iommu_dom=
-ain *iommu_domain,
->  	return 0;
->  }
-> =20
-> -static phys_addr_t exynos_iommu_iova_to_phys(struct iommu_domain *iommu_=
-domain,
-> -					  dma_addr_t iova)
-> +static phys_addr_t
-> +exynos_iommu_iova_to_phys_length(struct iommu_domain *iommu_domain,
-> +				    dma_addr_t iova, dma_addr_t last_iova,
-> +				    size_t *mapped_length)
->  {
->  	struct exynos_iommu_domain *domain =3D to_exynos_domain(iommu_domain);
->  	sysmmu_pte_t *entry;
->  	unsigned long flags;
-> -	phys_addr_t phys =3D 0;
-> +	phys_addr_t phys =3D PHYS_ADDR_MAX;
-> =20
->  	spin_lock_irqsave(&domain->pgtablelock, flags);
-> =20
-> @@ -1415,13 +1417,26 @@ static phys_addr_t exynos_iommu_iova_to_phys(stru=
-ct iommu_domain *iommu_domain,
-> =20
->  	if (lv1ent_section(entry)) {
->  		phys =3D section_phys(entry) + section_offs(iova);
-> +		if (mapped_length)
-> +			*mapped_length =3D min_t(size_t,
-> +					 SECT_SIZE - section_offs(iova),
-> +					 last_iova - iova + 1);
->  	} else if (lv1ent_page(entry)) {
->  		entry =3D page_entry(entry, iova);
-> =20
-> -		if (lv2ent_large(entry))
-> +		if (lv2ent_large(entry)) {
->  			phys =3D lpage_phys(entry) + lpage_offs(iova);
-> -		else if (lv2ent_small(entry))
-> +			if (mapped_length)
-> +				*mapped_length =3D min_t(size_t,
-> +						 LPAGE_SIZE - lpage_offs(iova),
-> +						 last_iova - iova + 1);
-> +		} else if (lv2ent_small(entry)) {
->  			phys =3D spage_phys(entry) + spage_offs(iova);
-> +			if (mapped_length)
-> +				*mapped_length =3D min_t(size_t,
-> +						 SPAGE_SIZE - spage_offs(iova),
-> +						 last_iova - iova + 1);
-> +		}
->  	}
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 
-[Severity: Medium]
-Can last_iova - iova + 1 overflow or truncate to 0 in all three mapping
-branches?
+> ---
+> v2:
+> 1. Use a macro with stringify preprocessor directive (Shrikanth)
 
-When iova is 0 and last_iova is ~(dma_addr_t)0, last_iova - iova + 1 wraps
-to 0.  On 32-bit ARM with CONFIG_ARCH_DMA_ADDR_T_64BIT, min_t(size_t, ...)
-also casts the 64-bit dma_addr_t result to 32-bit size_t before comparing,
-truncating [0, 0xffffffff] to 0 and narrowing larger ranges.
+That made it look cleaner.
 
-When *mapped_length is 0 on a valid translation, iommu_iova_to_phys_length()
-triggers WARN_ON_ONCE(!len) and fails the lookup with PHYS_ADDR_MAX.
-
-Using iommu_iova_range_len(iova, last_iova) avoids both the wraparound and
-the 64-to-32-bit truncation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D12
