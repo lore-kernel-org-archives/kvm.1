@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659853;
-	b=zGJbRi4jhXrNQdMZo+XqpLYX8x4z55wWW31IiB+EKHUECpKentrCnhgivR2S6XJmc/xy
-	 uMnb7KXYldUVmolXcSO0bm2ykhTzz1/2n0+IiGr2ta7MkOTZRcun1BUv4pC+PrgtlOBsR
-	 RIt+Btcm3pZyux8QZDzJy1XY1Wr92BAsZ6yZleYU2qjJKpbcNEYNjk7oc+E++pWnrWusg
-	 H+R22gbdFML/tN6xNi/pe7f7UAcMqqSj2flMKZQharPJDAUaWF1hZXm3RBzJ2diqq9Xsm
-	 KdFmvlc0luyWYy7MURiWEW1vaPgN8+1C8sv5LhWI1opl6XQOHSC4NAhOJ/QwIlPP5qA==
+	t=1796660110;
+	b=vuh+Ssoat3l/MoRnsCkP8E6YQQcU4XAqq+T3E+OuyJSQj4bkq2uZ8Fz4qACFSXD1ydag
+	 gmxgm8TYvhl3xmPWWD+cznfUn9imko/xugaoY6Q1FpqAf2M0vObfscoMvmPAelyh9wyv0
+	 aj6CNBf1spaNypz2ofaNKzRIQZV8SjRgoTmyPHqoQ4+Q4bWy7eZYmWPwWTqCPqEilYki7
+	 Q8ThGSFdIkJnhl2HX0boDHh9ZVc1gRBlN4u1i4jNjF8xmpvn4fozv1GsM8hSpAJ/epGtU
+	 PnMz1vIgjVcd6qcnHYPwct4pa/G465lbk0pjFY1I329zcLZa3zJ5FzgxOPBQ7tSiqGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659853;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=LqMBFkLHKAC6mKRXaRJmGe7rdp/i0YkyL95anRyJSTE=;
-	b=ePVq5+FTkqwf81grTNeTRr6v42NplpGNSwYNMeAst1OWPlNTkHWHMe4bILIBs/Y6PS4V
-	 THsoFsTmIsZb5ifuCM3LVFNpoiW2lSOtqgpfWlmQhub7jItA7XDaFXxhf9n5R/57ZO7tC
-	 0jzW6Xqv/g5804Y+YTnbP/4j3mSZ4kSsGLR+LFGb9t8VH5O8eSz9LComc/t6/+DMCzZ8v
-	 lksIEGyE17OysyBC9hCWc7TyCA3xL80xroxfmP9hL1wH6GPdxeIPtpmxrDNxKIEXbiCWr
-	 iTuCOwHJPVyxMbdsuJESp4zJgZbvHFGa9IPa/a/s+SwDjCTwrNP4EjPAucEDiJ2iU2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796660110;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
+	b=vIX2drHSzd+EwTMjBQDHEfKSu9nYumIJhAiMpFja09mqSdzJzggm3QzkppUfV8UiU9o8
+	 DYr8NlnKBzz0SMAZKLdwfF1+SXNOI6KL3UYc6Txiw+TASBwGqGvdWIlL5AeqScZnTZUxl
+	 M/tJ1BRNHkGBYhVTky+aXm2p0j4I8Xj1WsMz5fakxkQGfqtKTVe6elrTGN5jWhjHuIpCO
+	 qAZUKR3oXVFc4zLYT178Ka8pCnJ34b+1jclWN14stsxDNrpIZvKk1C6waS3rKAuXzoX4e
+	 Mg76/MCdfV9vpv4Jec8joS/guqR57HP+BKt9EmlbRnNePfYs4WSEXmdewvFvU8BrtmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVP9gwYo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=BgP3+oP0;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85ADD60A382A
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 16:10:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF17D606A683
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 16:15:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF17D606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVP9gwYo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9611F01D5E;
-	Mon,  7 Dec 2026 16:10:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659852;
-	bh=LqMBFkLHKAC6mKRXaRJmGe7rdp/i0YkyL95anRyJSTE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iVP9gwYooXf3boIfEeDGBD0b7JfAy5MrBCMGNx2dLjyCjJ5iAVfL14Afi8HwZ7Q/l
-	 2L+8NSMpuTtFZhwrO1NEwsKBozfPTbu7wsd7/aK3qmFczRtazE3Saz3TfkMxJhReh1
-	 mHRQt+dq2dfsN8zQwDx8amzeXOfNnjxaVg/FU9IMC1dKrfV8mB+qnJRy4FS5LojPFq
-	 5gfscDxE5Z4vidm3BaYYg/NQelLSo1arnpb9JExHMARH7QOumsxYVG0O4MKG/tup6H
-	 MZb7Q+DhWRdFjabR+OEPee87Aj6FTbYjXhbNZDk/T4Av19zolZ2tDAS0kLkfv8suYc
-	 8hiLEFD4NXvhw==
-Message-ID: <sashiko-outbox-254433@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 13/33] iommu/fsl_pamu: implement iova_to_phys_length
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-14-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-14-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:10:52 +0000
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=BgP3+oP0
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-92123971d1bso33069456d6.1
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 08:15:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796660109; x=1797264909; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
+        b=BgP3+oP0GENjUqjqaTKc+skJI0UCg09bF5KXkKD6f+W2vjLklNYX8uNyVnWGz4gbgm
+         aL8b3qMMD36eGqe+ycz8y2YORra/B9nu+cMplJtQdTvaZSFjKpc/3PCrqxRaWOcPlF6v
+         5airbn5GjGnaKb/jAd7yyz/vTl2UXWATGWY1iRukwimTXeT0EODyGyi5Ze03vk9KQ2p+
+         abbkYhw9zOiqdc6JSSuOI7YBWBJJ6iamhd2DrOaSd0xlFTOLp7KKqeeZEV+zYv5kEJ5N
+         Px0clS+TBKOhPuWB0XYsM6TaNGlZ62ZOG8CnKAtuhYINKa5FGp0J+LkYIC5RZez71voy
+         mTUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796660109; x=1797264909;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jKTLCgyPVw32WoQn1Ely4IIzoY6BHGBzLDBrAmNxTH8=;
+        b=HTmswRCQ55om6kQI4XEw7nFW2zbtlxKowUn/pD/Fhql/ZWHQ8Ignqmxdm9imJG/jc5
+         sutazNMp/LmiHyQtGdHYaUAAMfPYEpul22lvqyL1Vu6xIdYbVB2Q1s/dLHJJ7PhcbpUt
+         siB0X/NFNEP9nBihc99MlwnkYQQn+OTZ8d3vRioBI/8dw+NGDN393+tjBeKD9CUUvJAi
+         Sx2D+47nmmDyq6j2yWcHd9OPp0NwhOh299kzOBHIMuXNDAOpOHMrzFQ5H8MPasFT56qZ
+         x4ZLdepb1zUmTrDV9Ydf+DFiz6vZOTRy8ruGlih2mqS7GcJUTUGkOqnZ3rqN05CDcWvi
+         veQQ==
+X-Forwarded-Encrypted: i=1; AL+hErHpFpIHkcXjXu/7Oq2IL2Ont4lugvPRBpdgq6YiZ27bopiN8R/qYIZ8z+Su0ap3USAYK5k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzYnddBWo9kYPgDbzK0IVJTpHJWVliBSdUrSx9Ynnr98fYgGBd
+	xqk/DI6p4O7fvCc89m2x8KpSV18uQHBywws81Va8eM2lnwceE9rPBwTl7jygShGPNxU=
+X-Gm-Gg: AZFdTZd3eXYCp7yrrMVjuxNEvAl3x2F6dWc2Gp9mrdYjWalvb+qw0WrbQr52rehuhXp
+	wApv3NTFgO9ax/Nb9Pt/B2FaVGi0zj/VGKNoSun1uLZFiDw3nQ8ZFpR3Xeyb7784Be7Z5DEu5IQ
+	9pPfM67TlwRCOTTHvm5yCBEUCfOXZ9NEWa/mGClH5keRB3lq20vP7utu+IybDzS/u+F29l/2dod
+	5E2Joe4RKvS+liddcigbiXUif4RyBuJrye9nu9DB/ke9Cf5r3iFQd3K8Af548W0LBYSmweBi5Ie
+	SfWCbCo5GR2u2ybZmPxTffSf1mvTG21TT+hirYaIcyN5sQQZ91uHMfhRdWVtX/iwCS094u0UGWZ
+	oidrpJ6WF2nb+9K/rGNhDEiw48GgfxwnXOTnupYIYK6BBKUgzDG9J/akryQb4LQvcresqtaOZLt
+	T2adhv1fn8mLaEZWB/UU3UezZBqN6KMWqB/LWZyMxQyXGphWLjDSrCuuSZ2ekbLyJjCBy7mspzY
+	ISQPohEoQ+NRe7viPhgScTKfPcrlPBlxAdXnLFeIPqWOvXyPQ7lw5dlUjPYris2mYCqjhYhtqXe
+	mgQSGd4v8iZ/b6RBWQJTQXg=
+X-Received: by 2002:ad4:5c4d:0:b0:921:de4a:f696 with SMTP id 6a1803df08f44-921e244f227mr169254056d6.10.1796660108438;
+        Mon, 07 Dec 2026 08:15:08 -0800 (PST)
+Received: from ziepe.ca ([130.41.10.206])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05a93b2sm91707636d6.38.2026.12.07.08.15.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 08:15:07 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xabMp-00000000M7u-1ILk;
+	Mon, 07 Dec 2026 12:15:07 -0400
+Date: Mon, 7 Dec 2026 12:15:07 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <20261207161507.GP1074888@ziepe.ca>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <axXPfQwlEwKsXy0-@kernel.org>
+ <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,82 +115,28 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] iommu/fsl_pamu: u64 wraparound in
-  fsl_pamu_iova_to_phys_length()
---
+On Mon, Dec 07, 2026 at 05:02:30PM +0100, Jiri Pirko wrote:
+> Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
+> >On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
+> >> From: Jiri Pirko <jiri@nvidia.com>
+> 
+> [..]
+> 
+> >- event-log: firmware TCG2 log (base spec should use a generic TCG2
+> >  name rather than 'ccel').
+> 
+> I renamed "ccel" format to "tcg-event-log"
 
-commit a7d6a6af249a3ab94f477fb4f929d198792933ee
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+I'm not sure this is fully best, tcg-event-log is a data format
 
-iommu/fsl_pamu: implement iova_to_phys_length
+but ccel/acpi/dtrm are who created the log, and userspace does need to
+know that, I think.
 
-This commit replaces fsl_pamu_iova_to_phys() with
-fsl_pamu_iova_to_phys_length() in the FSL PAMU IOMMU driver, reporting the
-remaining contiguous bytes in the single identity-mapped aperture window
-clamped to last_iova.
+Maybe tcg-event-logs is a new class and the format is the ccel ?
 
-> diff --git a/drivers/iommu/fsl_pamu_domain.c b/drivers/iommu/fsl_pamu_dom=
-ain.c
-> index 9664ef9840d2c..70b6765167cb7 100644
-> --- a/drivers/iommu/fsl_pamu_domain.c
-> +++ b/drivers/iommu/fsl_pamu_domain.c
-> @@ -169,12 +169,34 @@ static void attach_device(struct fsl_dma_domain *dm=
-a_domain, int liodn, struct d
->  	spin_unlock_irqrestore(&device_domain_lock, flags);
->  }
-> =20
-> -static phys_addr_t fsl_pamu_iova_to_phys(struct iommu_domain *domain,
-> -					 dma_addr_t iova)
-> +static phys_addr_t fsl_pamu_iova_to_phys_length(struct iommu_domain *dom=
-ain,
-> +					   dma_addr_t iova,
-> +					   dma_addr_t last_iova,
-> +					   size_t *mapped_length)
->  {
->  	if (iova < domain->geometry.aperture_start ||
->  	    iova > domain->geometry.aperture_end)
-> -		return 0;
-> +		return PHYS_ADDR_MAX;
-> +
-> +	/*
-> +	 * PAMU configures exactly one Primary PAACE entry per LIODN with the
-> +	 * Multi-Window (MW) bit cleared and ATM =3D PAACE_ATM_WINDOW_XLATE,
-> +	 * WBAL/TWBAL =3D 0. That is, every LIODN is backed by a single hardware
-> +	 * mapping window of fixed size (1ULL << 36, i.e. 64GB, see
-> +	 * pamu_config_ppaace()) performing an identity translation. The driver
-> +	 * does not split this window into SPAACE sub-windows, so the entire
-> +	 * aperture is one PAACE "PTE" entry. The mapping is an identity
-> +	 * mapping, so the bytes starting at @iova are physically contiguous,
-> +	 * report the remaining bytes of the window, clamped to @last_iova.
-> +	 */
-> +	if (mapped_length) {
-> +		u64 remain =3D min_t(u64,
-> +				   domain->geometry.aperture_end - iova + 1,
-> +				   last_iova - iova + 1);
-> +
-> +		*mapped_length =3D (size_t)min_t(u64, remain, (u64)SIZE_MAX);
-> +	}
-> +
->  	return iova;
->  }
-
-[Severity: Medium]
-Can last_iova - iova + 1 wrap around to 0 when iova is 0 and last_iova is
-U64_MAX?
-
-fsl_pamu_domain_alloc() sets aperture_start to 0, so iova =3D 0 passes the
-bounds check, and dma_addr_t is 64-bit under CONFIG_FSL_PAMU.  When
-last_iova - iova + 1 overflows to 0, min_t() stores *mapped_length =3D 0
-while returning 0 as the physical address.
-
-iommu_iova_to_phys_length() then hits WARN_ON_ONCE(!len) and fails the
-translation with PHYS_ADDR_MAX.  Using
-iommu_iova_range_len(iova, min(domain->geometry.aperture_end, last_iova))
-avoids the overflow and handles the SIZE_MAX clamp.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D13
+Jason
