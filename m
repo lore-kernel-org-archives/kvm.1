@@ -1,207 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796630727;
-	b=5kDDeGcRHBHWrjWrIkC/L+amZJY95NAJmB2XTeE9AGq+OTfidGIq9QSeeaHuwJPw8oLl
-	 Dxg/PLqFDNAQ5z+/PULLBonE+0DpsgUJlAG82g9mYsNgsaAxkw2cLPoZj6+oytMe/9kx9
-	 UGN2jY5CYo8FWaOlvjjN25RCPokz1aqu3Obm/tOToGwqiClW7Os72G6LeCyrSsHsKkziW
-	 KZA8Azum0lTxdx9dOED5KNHq/FvUakN/k5a+S+U//gDpC0TLldIBffCfuk7vZ65P6sYm8
-	 hEwMMltr2ocktlFZjWQGld02Glz9W4t2UeT3Xco0jb8uX9OoxzG2Y31zCKmsCUpGxrQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630727;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=ny5keeBbR5XRJCbjEnkZSWkRygnbm9ShD1mkEmUQ4HI=;
-	b=Y7BRyT/rDGDVScss14b3pY9yseXiAxpVNKFeJWnu3owHLwEx+52Ke4ivDPktycyBrA9N
-	 7gJXHJwU+Tob5f6ZqswuXCpbSpfPSbHq+5C1727ZBxxx4h/Ld4O7+TBRisiMa+g7EnsUf
-	 ybNv5pDarEhrihlAvZa+vRMVV1at/+32bi6OiIyNEO/+fffV3fWGZr5UITxEeJty5ftMG
-	 nQOX9GbDz0eoF5tRFOfY25VbvOCXg53j3kEr1o2cf5ryVOh+q22Zkuqsp6M7kgbZOr7iK
-	 AwOlysSeik1gAThPXtOcwOx9o148H34HZGGuJ/Kze1GSk+p7VmFMxnSNjC+DfU0O7iA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gi1Lg8VY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796631426;
+	b=0XIzZGeSQhglaDfD2Fk5wFXdETbukIhlgutvf/xIH8i3EElOV8siRiMs6zpYA/HlI+l0
+	 bR26867p5zMnVuQueS5Vsz2z/A80BIAujiAt1vbj5MPKVlpYKF4OrgGTQpR4D10X4SDJ0
+	 YuvCsQEd98qMgSEz3zJ1TFXEYUW2uMiVNxN4wpmyDxr3rHbzWl5EbdWwDNteXIPoxrOrG
+	 H1WUc+SGQy/sbQIrm0C5MDciWKpiezYFzpj7RRb0NFm2dXNUmzPD+7CVTmZcdOAh51805
+	 K376BVIqJRa5naW/01fonmzMCcb+p8sSM1bbqKnJWBv/+8S4aw11zOHpk8AR5c1eJyQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631426;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Content-Type:Mime-Version:Subject:
+	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=P9C90PFkRWahNi6bbYfgz4r2uTL3ip+Do0SGaejlUgg=;
+	b=LVArvACAflquGTxaP1X4E3w5yQjyZ71vdezwYXRJi0+CWw4Q6NiP0VwkkFBO1SdfXtYg
+	 4qJSbpQYe72aPrmSNh5k2FekWAyF2wvS7BfsdcdxiURu1B2f3Zc4mT1jUpkML3OA4Lbd9
+	 z2Z6YnmxIySo4EJi2T1aIzLzCRUGXNejylc17JgjyJ+1MZeJgOcxsfc3RvWir5l5eNOsL
+	 an8V7qkPSgp73NHsk/g4WvBb2weenIbM5mBaig6FB6VcsJlhcmcVF9kCEPgk2HnEpFd4Q
+	 UjyJbmqwegbrgsy55SYl+xnSySHP1XAX//24YeCO86eVezKAtt6XHoaAmbULQp+g2Rw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MCZPhQH0;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A95E2606A31D;
-	Mon,  7 Dec 2026 08:05:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A95E2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F982606A31D;
+	Mon,  7 Dec 2026 08:17:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F982606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Gi1Lg8VY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796630726; x=1828166726;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=ny5keeBbR5XRJCbjEnkZSWkRygnbm9ShD1mkEmUQ4HI=;
-  b=Gi1Lg8VYlAgrSRXmCU8bPXakqD2BJHA91HXj+pz9uysyvwISY4ded69v
-   Yv19ySF4Vt5C0wQ5I+3eI+X0d5pLs/52d4DyIQ+20EiJnNdZTFcatK9u6
-   0E42BwXyETiNqGXKzHtRhs1IcQlwVxPKaMI2GKDDtElVO/6vzvgvwY8Sj
-   AzX9kdT3g7WuSMqV+kMoTujJ6zuRldNsYvlKUeTXZXO9HNai8WiCmEsAy
-   QXVrYWInKyRcoKKm2oH41WrthfXltVqBiqGUegS+odD3iqoN4v7mjS40U
-   z4GIYbcR8Onjd4UlwaoBdPp7ndWs2UidlL25kmnineEg3m1aUneT2T0uU
-   Q==;
-X-CSE-ConnectionGUID: Mp+9KQnoTK+/5G5huW0c1Q==
-X-CSE-MsgGUID: WLTgUxCBQlmn8pi15ltstA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="283252"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="283252"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:05:23 -0800
-X-CSE-ConnectionGUID: ZHokGxYyT4eYrR3vJzhB7w==
-X-CSE-MsgGUID: RnU3lVf7Rt+qzHUnxL+9Sg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14500797"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:05:22 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 00:05:22 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 00:05:22 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.18) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 00:05:21 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Iw4xTa4mtdDJCrqUoSj5HvCyMe3hQp4+94l7UgOcCvJuCyEV0ocgYB2OEwTxaT4RIGsv2naBQ613ju9UpQUzmZ7izPYDcaKhAumzJnhvbJgTLJ9tdX+e1NZHm/C0j1mAKi7m4bCSs+1K0xa/zrycT90fPJLD1kQtpqTvHC1/flb7w+iSDqKXIYwgcPMn/1YuTE2GHpZNF9JY5960+cqvPyQqcxIU3u/YZv5QVkYF9skCQ2aoyhiHuUpjl6GIdvSi6IoG+v8QkGP5JStND5szzOy3MlS/fGgOIlqgGH26Iz2xuhOQlIfMjzRt0mZ9O4pwhutryJZCWzWNqylkuv3qsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ny5keeBbR5XRJCbjEnkZSWkRygnbm9ShD1mkEmUQ4HI=;
- b=ptUMvc5O6ZNl7MUzsMZDWYOd1I+DomnUx6nUgl7b0ek2eoTdrtQDVUCFDnJ0fk590uWL4ZcpwuDIJvC9vG2qsc6u9gnNRpH0i/c8b+Uvyh5UmsiJpkF7pmJqg1cQPomiImTdVr1F7cBW3C02+dOBXU9ErASE0jJYYPdaeTGG6NMagO8SIA5AU+QDZy89D1+ZCs6+ae1IqOtSbgICQWk4/EXqVJoXLSHF73zFBzxVtBoGLUbiXBhd5+se2Zp9G8hVQyInuoIg1kCLyJTGUoelKUzGQ4++f9RN2z9q85clAZIHyqut+WU/TT/VxLy3KpaBJ0ANO4kUkjjrfvQ3TS1TtA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
- by BL1PR11MB5255.namprd11.prod.outlook.com (2603:10b6:208:31a::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 08:05:13 +0000
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
- 08:05:13 +0000
-From: "Tian, Kevin" <kevin.tian@intel.com>
-To: Aneesh Kumar K.V <aneesh.kumar@kernel.org>, "linux-coco@lists.linux.dev"
-	<linux-coco@lists.linux.dev>
-CC: Alex Williamson <alex@shazbot.org>, Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>, Catalin Marinas
-	<catalin.marinas@arm.com>, Jacob Pan <jacob.pan@linux.microsoft.com>, "Jason
- Gunthorpe" <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Jonathan Cameron
-	<jic23@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, Krishna Reddy
-	<vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>, Nicolin Chen
-	<nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>, Samuel Ortiz
-	<sameo@rivosinc.com>, Shameer Kolothum
-	<shameerali.kolothum.thodi@huawei.com>, Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Suzuki K Poulose
-	<suzuki.poulose@arm.com>, Thierry Reding <thierry.reding@kernel.org>, "Vasant
- Hegde" <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
-	<yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
-	<herbert@gondor.apana.org.au>, Jonathan Cameron
-	<jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>, "iommu@lists.linux.dev"
-	<iommu@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-pci@vger.kernel.org"
-	<linux-pci@vger.kernel.org>, "linux-tegra@vger.kernel.org"
-	<linux-tegra@vger.kernel.org>, "patches@lists.linux.dev"
-	<patches@lists.linux.dev>
-Subject: RE: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU backing
- with a tag
-Thread-Topic: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
- backing with a tag
-Thread-Index: AQHdfLUlCtOGZZzz9EaVDDeUKDc1pbdK4cdAgAGk/QCABJsQQIAAD4sAgAAWQlA=
-Date: Mon, 7 Dec 2026 08:05:13 +0000
-Message-ID: <CO1PR11MB4835213FB8A3A4FE1944ADE38C572@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-15-aneesh.kumar@kernel.org>
- <CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <yq5azeul1pfl.fsf@kernel.org>
- <CO1PR11MB4835E28E0DD69128E26D11BC8C572@CO1PR11MB4835.namprd11.prod.outlook.com>
- <yq5ay0a1bnqd.fsf@kernel.org>
-In-Reply-To: <yq5ay0a1bnqd.fsf@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|BL1PR11MB5255:EE_
-x-ms-office365-filtering-correlation-id: f5540066-d610-44fd-5109-08df5438d230
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|18002099003|22082099003|38070700021|10067099003|56012099006|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261021121427099003|261026121527099003|261026140227099003|261009223027099003|4143699003|11063799006|3023799007;
-x-microsoft-antispam-message-info: 81DIgoxGTkrNo/KvKw9GjJevZSS+oISluXs61IGSVEY2rPqEWdqgFCyVXyU7IsbbNNnWDOO2o0RIAKWlOHEZoJdp2BaVDkrcQCnJZlb7HNk0ZWOqzqrt03qeMbm86HCuFeesiwPs2ppje18Y2cfCq3IL2E9UdYHsTQcwJxaboqedKSq+joEW+mO07kKIXGZ2ZE37yzeeDhlhACML8LwdkOBDrNd6Zm/oXWy54mrfIajTa0iXqxWNBt5Af7LS2hC2k7JJvAkaL5glRKpsDq0MxKoNp+1vSB1eMYRn4jM+QG+2B1lrSZCZj+qyXjlXdpbdPV1cpY2Hf2AjOgJgKVxhn2suQncYQ9jbuP6Gh21/tCB9Q1w7Cfnd0Y0StV9dYeWaHnbSSis7KV3DP2Z7Z8xwOUkY04PM77Cp0O7Ux2rrSixLgJU067dMi3snJiPHwfcUHn+472FWvCtLp7QJyvWgk9+cynqBlbqzHsP/v8JIcKLcc0akvyAaKDs6uDw5TZ8ZwweK/6W+7QzijHi7tv6ZHGO1r/6AHKzJT4aTOQs3RZUEDeOkCQCtk2dle40OOIswxGo/C75MKkSS1bKsvDF5LR0pGOr8JBjS7e7N4mLAl6AGe6MBmZF+SGoc0hHo3K6MN8j0L6HlG3KGfFOnFoMd+/ux7m6Jk4e8u5pKrMBfYWQgpQWmkbQgskJ+Kcss5ERY
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026121527099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?VzhOekVoNm5lKy9mNDJaWVBhdks5SGJ5TjdjOWplMVplTGJLSlVlVDN0aHhZ?=
- =?utf-8?B?eXk0dHdLaTRaU0Q1Wmtsd3hsdFIzMms1b1Z3MXlMOUs4bW9qc0dzYmN5SUJB?=
- =?utf-8?B?dUxVL081bHpyMlJOVkdhb2xEcjlXczcyeFUyMSsrMGJCc1ZVb09ucWFqK0RU?=
- =?utf-8?B?d21VTnFKRHNvY3lrYXBVeG1qSVhNZEg5QW1BWS9CcHNkaUVGUERrTTVienJk?=
- =?utf-8?B?WG5zaGVuTTdhWjhuSUtkTEVGTHhPRTNwYW5VQm5XNEozc25YS2N3TUpwdlRQ?=
- =?utf-8?B?SVliOTdUQ3p6dWcvVVNLTm80VnhwVWhaVGR3Y0x3Q2ZxNmRVQTJvZTREVVRV?=
- =?utf-8?B?RzduKzdVU0VVaWhSaEFOSHpKYzNrWTdwWmpEQkxmeWxoOVQxMHY4cWRDeDNR?=
- =?utf-8?B?SlZldXhGYlYvb2U4RE5LdmNmRWlkK0xIb29UZUd2a1RTd0puTnhLZ3BKd0FZ?=
- =?utf-8?B?U0Y3VzJLMlJZQ0RhaGwzUXNFUW9QQnYyT2Y5cGc2dEsxdE9HWnRUYWlBOTNU?=
- =?utf-8?B?ZlNOc2J6YzBONTNTYWw5SjVVbkkxWHJOOGRuUHFEbW5aYk5XTktoZTlQbTRl?=
- =?utf-8?B?UmFkMFZhRm9xNHdzaEZYYmxRbGQvNkd1QmNVSUtldkxSanczbGZ3Z1VySTJD?=
- =?utf-8?B?ZXhlaUF2cXN4cHNSVmRFOUgvMjVZNzJVYUFiZTh2S3I4cVhFVHU3aS9mbW90?=
- =?utf-8?B?eWtxRnVBNXZyOHVGTlR0Qi9kYllQYUJWcVJib2kxVUlqblZPMHl4d0l2bHRQ?=
- =?utf-8?B?eEtNa0RTSVhZSGIzWW1jb0hCRzlJcHRlcG5PaUhkdnZiU3R6RWsyczJhOXlp?=
- =?utf-8?B?b1dOL1MyRVVBWXd4TTYrcDl4TnczejV0SVEvbUNPU1ExLzBkRFNOK3pkYWdz?=
- =?utf-8?B?eStlTWdIV3VwSlJpVE9FVlRHVU1wN2FEc3NrY0VFZ0JkblBreFlmQ3c4NWFy?=
- =?utf-8?B?MGRqRTNiZG4rMmdBOHcrU0YvVndWd1lIeVVuZDFkYmViZWhobGU1NmtYc2ZV?=
- =?utf-8?B?b01rRFpESTN2d0lrQXQ4UGQ3Z0JOOVdmWDNSZ0JpMXREdUJabmhTa2UzcXQz?=
- =?utf-8?B?REV2cUhLY1dOaldEcUE2blRzTDU0eEp3Z0tUL29CeUJKTFpzSE9jQmxDWHo3?=
- =?utf-8?B?YUp4WGVKT01WVmw3eW9qaGFKMVJBdFFXRXh5ZnYxTFNDWkNWTzlSdTgzVDhk?=
- =?utf-8?B?Z2l5VEdqclFQQzFrMFZ0VEZqMkRnZlJNQndQUmROV1RBK0c4S21MR3FRSlhQ?=
- =?utf-8?B?Z1ZJbnd1YVFXSm4zelc4UVZ1NHAxZVhqZEVnOTFWQzRvcTBxbzdqMEZSVlpi?=
- =?utf-8?B?K0JtKzJxcmxRa3BVMnE2WEJQeWhxbFVjMW85eVZrVGZRemJ5OE9UWENRVDhl?=
- =?utf-8?B?TG1WbTVKYmJwRm1RZ21Fc3d2SGRWMGZKU3RkYkg3RHREa05yVHFGL1dUSEZ0?=
- =?utf-8?B?TmR2M1k2ZVR5VndNTXdhNUdWaUdON2E4UDFhTVluKzR4bklPdmNiV0EvRVY1?=
- =?utf-8?B?WklhRUUycVNnRDdXY25hSXNhb0crQ1M4RzZCZ2Y4YUZBSElsNWFrL3BMdUR2?=
- =?utf-8?B?RFdoKzZscjQ1NG9oUFdpbENZU2dMbUZIcE1TeFVPS0NkVTlyQ1V5TEFvN1F4?=
- =?utf-8?B?RE1zMVN6TGk3STAwK0w0aEtPQ3JhVngxcWREWndXUFpDbk1EelJ1RkNybXd1?=
- =?utf-8?B?a1JmMzJxLzYvWVdIa2pJN2MreGIvTzgwUS8wSFRVUmgvSDl3RW9GTGNVREk4?=
- =?utf-8?B?TWF3N2llc3IwZzZrbWQ3Z0hjUmI4b1FURlh0TXBKL2hCeEVpckNoS1VIN0ov?=
- =?utf-8?B?cGpIcUcrcHBFenlobFRESk9nVDNXUE40Z0pzZTFVODAvR1hHNHVLdU1hYUdl?=
- =?utf-8?B?S0Q0OEFFakg1N0U5TlBsYUhxM0xCeUtwMGlrancwSWcrcFZ3UlpiQjN1Z3Bs?=
- =?utf-8?B?aHlabG40SXc4MW9IUG1tVXdTVTFSS1BuakhHcnk3SzdWS1Y3MFRjamYvbkFh?=
- =?utf-8?B?UGVJYzgxdzN3SjlqcXhlaW9TSHlaWFg5SW9JVDZlR1FhbHZmVFB5SUU1ZjJT?=
- =?utf-8?B?ZDdGVXdjMWJUVGJmaFhZYUpJdkJTMnJ3U1RsMjdVY1NhYi9Id0Nkb05PSG5T?=
- =?utf-8?B?YkM5clVyZmFjeW8wdkpTWGpBZnFxOGxsUkdPM1g0TXp5OHI5akJnZnczeUFC?=
- =?utf-8?B?MWplT2hFVGE2Uk9HbytmSllkUUdBRnhsQzB0Ykw1UU5zM3hJUWYrK0VFM3B6?=
- =?utf-8?B?MWpKQU02MWtKUGpvemdzWmNYcUNQTTFyQmxIQlFzcUFZTC9nd0w1L0w1NlZD?=
- =?utf-8?B?dmJxMDhKMGdZQS82ZUJCSHdxUGVRc0xMY0lmeEZkc3NKRjBrSTZ4dz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MCZPhQH0
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B770NNB209614;
+	Mon, 7 Dec 2026 08:16:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=P9C90P
+	FkRWahNi6bbYfgz4r2uTL3ip+Do0SGaejlUgg=; b=MCZPhQH0u7Rqq0AduAskAd
+	tzTkopjqspUHCW2XzNS1vsn6GLJdCBeaW5jdHG9jCK50PG6cbFtlQ8Fkvh9gusSO
+	NlbOOOxnEOkrMoGmdG+uRq00eNjJcxU8Pij9gaFNGID8Zcdt8xb7S9Tf4wTlxkAF
+	70tchLuV7kQ+/jzPi3szNu5cq7mjJu6hwhjHGg5YrjpEfMs7UiZ0nv44J/1dBAA1
+	hFFL7Uv125bR50nGeF5ilyvWNgYIbvvV4seHlX7slFCPKQIaJb4NirFENMrDtdi3
+	AJGT2l/TY3u4YjnCdvQn5/hpzTJapKdwf1T0YfvLt5er/IpFXNpRGFrixc/dr8pQ
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7cyw7-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 08:16:52 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76nMMw3554359;
+	Mon, 7 Dec 2026 08:16:52 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk4a36-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 08:16:52 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B78GoXo58327312
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 08:16:51 GMT
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id BACCE5806A;
+	Mon,  7 Dec 2026 08:16:50 +0000 (GMT)
+Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4994C58068;
+	Mon,  7 Dec 2026 08:16:46 +0000 (GMT)
+Received: from smtpclient.apple (unknown [9.124.213.170])
+	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 08:16:45 +0000 (GMT)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -210,111 +84,502 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: F8UUfZBzYRcBgvuRYe57py0XQb/mzU9HUwlpjMRzbuwYx0RYV8kOzs1l4dn9JaHo0utK/Rpl1aZzzXwCwk8NdYaiPKhpUv+icyZvXgs0a3YnsGasYk9emiHWcXPdS3okgHqAqYPLT8jNmshYRoR4PO8vWJROI4XR2wmYq3ibCdr1C/K8fUMBZ01jyrNP98UAJgCihq7tDMzvD1sQzA/plJU6F0dVH0MRNZXwnmwBfNt/NYzHrd8Ykw3W7ROGgkhxfDws2IqKy9q8T4IVSqPxxvDiPhSIcKxLCx4qxrM0pWriWaE6hOCXdEkHds5Npj6+JbVqTrXmfhpzenit6Ii7KA==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f5540066-d610-44fd-5109-08df5438d230
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 08:05:13.0701
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Z+D87CB2fvrw9dA87kAC1qb+U7jGSVc+4uS4qsxPNHXfhPf2Ptmcg++0MRRVYh9qi7dadOZAO4rufQgZdO+npg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR11MB5255
-X-OriginatorOrg: intel.com
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.300.41.1.7\))
+Subject: Re: [PATCH v2] powerpc/trace: Print hcall names instead of opcode
+From: Athira Rajeev <atrajeev@linux.ibm.com>
+In-Reply-To: <20261203133921.1080661-1-gautam@linux.ibm.com>
+Date: Mon, 7 Dec 2026 13:00:57 +0530
+Cc: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+        chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <475D1358-38C5-401C-B68F-7CE5568CACA7@linux.ibm.com>
+References: <20261203133921.1080661-1-gautam@linux.ibm.com>
+To: Gautam Menghani <gautam@linux.ibm.com>
+X-Mailer: Apple Mail (2.3864.300.41.1.7)
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfXzor4q/2DP4e3
+ 51aIeGxsBmp0qDCxIcwdl1as11/ORHRCk1l5J+wkfljLjytsI2Oi3iZPZ2U15xXXJ+XL1+AFuS/
+ Yfr9p//oYgK2y8t2lM82whRKJGuSvZsUv71OE94D++BqZY5+pHwHmgvIbq7M/3hDWY/Zu4wZwNu
+ Dq79hPkQ+azooXkT9wG+s2+eWgbUbbmz7NdwWNH3e8lmiKGh2msAXb8Gt7/CZWAmbf9+ZhKUyWe
+ V7qUyxngE3mTaRIzTzq9E1J36B3LSTeHlqBWuQCPlhOmdTgsoMp+2JFGVJC1Vr5XiROmFMxC4lS
+ VgS/y8QEuBYzyz5ork0z8U1tRx+Tlt1K0Q4O/d44/+1bJnkE5c79lPZXYSHrGCOydyKA+K/OWur
+ 1wkvWm8RHmQaPEoggoKDA5s9ea5JovJHYda5/K2kINm6B0kzSs4kMDMPNFS7uASaQSe0JCPzTaO
+ 3Y5B26E00kdswSqekuA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMSBTYWx0ZWRfX3BX30QpCEmxy
+ xpOkifTN0amWze5p+pd/KKYdZxA99+/9d0dMxQsus6S+b+LRnStiHY6F+ERXGOsIu5IRm8Q1hOp
+ 4cBzlyIxRUdf9qrFbSbzUTbjhEW1pDk=
+X-Proofpoint-GUID: tNNMK2r9ZRTdlVeYsDi5WeJapC6jlWMI
+X-Proofpoint-ORIG-GUID: ReT0qZuTchGEulGcUk357Pck6QuzL4GJ
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b166b75 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=mxeaDXhdVkarOkAMIpEA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070021
 
-PiBGcm9tOiBBbmVlc2ggS3VtYXIgSy5WIDxhbmVlc2gua3VtYXJAa2VybmVsLm9yZz4NCj4gU2Vu
-dDogTW9uZGF5LCBEZWNlbWJlciA3LCAyMDI2IDI6MzcgUE0NCj4gDQo+ICJUaWFuLCBLZXZpbiIg
-PGtldmluLnRpYW5AaW50ZWwuY29tPiB3cml0ZXM6DQo+IA0KPiA+PiBGcm9tOiBBbmVlc2ggS3Vt
-YXIgSy5WIDxhbmVlc2gua3VtYXJAa2VybmVsLm9yZz4NCj4gPj4gU2VudDogRnJpZGF5LCBEZWNl
-bWJlciA0LCAyMDI2IDM6MjIgUE0NCj4gPj4NCj4gPj4gIlRpYW4sIEtldmluIiA8a2V2aW4udGlh
-bkBpbnRlbC5jb20+IHdyaXRlczoNCj4gPj4NCj4gPj4gPj4gRnJvbTogQW5lZXNoIEt1bWFyIEsu
-ViAoQXJtKSA8YW5lZXNoLmt1bWFyQGtlcm5lbC5vcmc+DQo+ID4+ID4+IFNlbnQ6IFdlZG5lc2Rh
-eSwgTm92ZW1iZXIgMjUsIDIwMjYgNDoxMSBQTQ0KPiA+PiA+Pg0KPiA+PiA+PiBXaGVuIGFsbG9j
-YXRpbmcgYSB2REVWSUNFIG9yIG5lc3RlZCBIV1BULCBJT01NVUZEIGNoZWNrcyB0aGF0IHRoZQ0K
-PiA+PiA+PiBkZXZpY2UNCj4gPj4gPj4gYW5kIGl0cyB2SU9NTVUgdXNlIHRoZSBzYW1lIHBoeXNp
-Y2FsIElPTU1VLg0KPiA+PiA+Pg0KPiA+PiA+PiBUaGUgbmV4dCBwYXRjaCBhZGRzIHZJT01NVXMg
-aW1wbGVtZW50ZWQgYnkgYSBUU00uIFRoZXNlIHN0b3JlIGENCj4gVFNNDQo+ID4+ID4+IHBvaW50
-ZXIgaW5zdGVhZCBvZiBhIHBoeXNpY2FsIElPTU1VIHBvaW50ZXIsIHNvIHRoZSBzYW1lIGNvbXBh
-cmlzb24NCj4gPj4gPj4gY2Fubm90IGJlIHVzZWQuDQo+ID4+ID4+DQo+ID4+ID4+IEFkZCBhIGJh
-Y2tpbmcgZmllbGQgdG8gaWRlbnRpZnkgdklPTU1VcyB0aGF0IHVzZSBhIHBoeXNpY2FsIElPTU1V
-LA0KPiBhbmQNCj4gPj4gPj4gcGVyZm9ybSB0aGUgY29tcGFyaXNvbiBvbmx5IGZvciB0aG9zZSB2
-SU9NTVVzLiBBbGwgZXhpc3RpbmcNCj4gdklPTU1Vcw0KPiA+PiA+PiBzZWxlY3QgdGhhdCB2YWx1
-ZSwgc28gdGhlaXIgYmVoYXZpb3IgaXMgdW5jaGFuZ2VkLg0KPiA+PiA+Pg0KPiA+PiA+DQo+ID4+
-ID4gc29tZXRoaW5nIGJlaGluZCB0aGlzIG5lZWRzIG1vcmUgY29uc2lkZXJhdGlvbi4NCj4gPj4g
-Pg0KPiA+PiA+IGN1cnJlbnRseSB0aGUgdWFwaSBkZXNjcmlwdGlvbiBpbmNsdWRlcyBiZWxvdyBm
-b3IgdmlvbW11Og0KPiA+PiA+DQo+ID4+ID4gKiBBbGxvY2F0ZSBhIHZpcnR1YWwgSU9NTVUgb2Jq
-ZWN0LCByZXByZXNlbnRpbmcgdGhlIHVuZGVybHlpbmcgcGh5c2ljYWwNCj4gPj4gSU9NTVUncw0K
-PiA+PiA+ICAqIHZpcnR1YWxpemF0aW9uIHN1cHBvcnQgdGhhdCBpcyBhIHNlY3VyaXR5LWlzb2xh
-dGVkIHNsaWNlIG9mIHRoZSByZWFsDQo+IElPTU1VDQo+ID4+IEhXDQo+ID4+ID4NCj4gPj4gPiBp
-dCBpbXBsaWVzIHRoYXQgYWxsIHZkZXZpY2VzIGJlaGluZCBhIHZpb21tdSBtdXN0IGJlbG9uZyB0
-byBhIHNhbWUNCj4gcGh5c2ljYWwNCj4gPj4gPiBpb21tdS4gVGhpcyBpcyB0aGUgcmVhc29uIHdo
-eSB3ZSBoYXZlICJ2aW9tbXUtPmlvbW11X2RldiAhPQ0KPiA+PiBpb21tdV9kZXYgIg0KPiA+PiA+
-IGNoZWNrIHRvZGF5Lg0KPiA+PiA+DQo+ID4+ID4gdGhpcyBwYXRjaCBhbmQgbmV4dCBpbnRlbmQg
-dG8gcHV0IHRoYXQgY29uc3RyYWludCBvbmx5IG9uIHRoZSBsZWdhY3kNCj4gdXNhZ2UsDQo+ID4+
-ID4gcHJvYmFibHkgYmFzZWQgb24gdGhlIG9ic2VydmF0aW9uIHRoYXQgdGhlcmUgaXMgb25seSBv
-bmUgdHNtIGluIGENCj4gcGxhdGZvcm0NCj4gPj4gPiBzbyBvbmUgdHNtIHZpb21tdSBjYW4gc3Vw
-cG9ydCBhbGwga2luZHMgb2YgZGV2aWNlcyBiZWhpbmQgZGlmZmVyZW50DQo+ID4+IHBoeXNpY2Fs
-DQo+ID4+ID4gSU9NTVVzLg0KPiA+PiA+DQo+ID4+ID4gaXQncyBwcm9iYWJseSB0cnVlIGZvciB0
-ZHguIEkgZGlkbid0IHNlZSBhbiBvYnZpb3VzIGdhcCBvbiB0aGF0IGFzc3VtcHRpb24uDQo+ID4+
-ID4NCj4gPj4gPiBidXQgbG9va2luZyBhdCB5b3VyIGNjYSByZXBvLCBjY2FfdmRldmljZV9pbml0
-KCkgaGFzIGFuIGludGVybmFsIGNoZWNrIG9uDQo+ID4+ID4gIiBwYXJhbXMucHNtbXVfcGh5cyAh
-PSBwc21tdS0+cGh5cyAiLiBzbyBpdCBhY3R1YWxseSBoYXMgdGhlIHNhbWUNCj4gPj4gPiBjb25z
-dHJhaW50LCBidXQgeW91IGp1c3QgbW92ZSB0aGUgY2hlY2sgZnJvbSBpb21tdWZkIGNvcmUgdG8g
-dGhlIHRzbQ0KPiA+PiA+IGRyaXZlciB3aGljaCBkb2Vzbid0IHNvdW5kIGNvcnJlY3QuDQo+ID4+
-ID4NCj4gPj4gPiBub3Qgc3VyZSBhYm91dCBBTUQuDQo+ID4+ID4NCj4gPj4gPiBXZSBoYXZlIHR3
-byBvcHRpb25zIGhlcmUuIE9uZSBpcyB0byBpbmhlcml0IHRoZSBjdXJyZW50IHVhcGkgZGVmaW5p
-dGlvbg0KPiA+PiA+IGZvciB0c20gdGhlbiBhYmFuZG9uIHRoaXMgcGF0Y2guIG90aGVyd2lzZSB0
-byBub3QgYnJlYWsgdGhlIGV4aXN0aW5nDQo+IHVhcGkNCj4gPj4gPiB3ZSdkIGJldHRlciBpbnRy
-b2R1Y2UgYSBuZXcgdmlvbW11X2FsbG9jIGZsYWcgdG8gZXhwbGljaXRseSBtYXJrIHRoZQ0KPiA+
-PiA+IHZpb21tdSBhcyBDQyB0eXBlIHdoaWNoIHRoZW4gY2FuIGJlIGRlZmluZWQgd2l0aCBhIGRp
-ZmZlcmVudCBzZW1hbnRpY3MNCj4gPj4gPiBmcm9tIGxlZ2FjeS4NCj4gPj4gPg0KPiA+PiA+IGFu
-IGV4cGxpY2l0IGZsYWcgYWxzbyBjaGFuZ2VzIHRoZSBmYWxsYmFjayBzY2hlbWUgd2hlbiBzZWxl
-Y3RpbmcgdGhlDQo+ID4+ID4gdmlvbW11IHByb3ZpZGVyLCBpLmUuIGNhbGxpbmcgdHNtX2dldF9k
-ZXZpY2UoKSBvbmx5IHdoZW4gdGhlIGZsYWcgaXMgc2V0DQo+ID4+ID4gaW5zdGVhZCBvZiBjYWxs
-aW5nIGl0IGluIGFsbCBjYXNlcy4NCj4gPj4NCj4gPj4gRm9yIFRTTS1iYWNrZWQgdklPTU1Vcywg
-dGhlIGN1cnJlbnQgY29kZSBsZWF2ZXMgZGV2aWNlIGNvbXBhdGliaWxpdHkNCj4gPj4gdmFsaWRh
-dGlvbiB0byB0aGUgVFNNIGJhY2tlbmQgcmF0aGVyIHRoYW4gcmVxdWlyaW5nIGEgcGh5c2ljYWwt
-SU9NTVUNCj4gPj4gYXNzb2NpYXRpb24gaW4gdGhlIElPTU1VRkQgY29yZS4gVGhpcyBmb2xsb3dz
-IHRoZSBlYXJsaWVyIGRpc2N1c3Npb246DQo+ID4+IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL2Fs
-bC8yMDI2MDkyNDE5MjA1NC5HQTE2NDY1QHppZXBlLmNhLw0KPiA+Pg0KPiA+PiBUaGUgVFNNIGRy
-aXZlciBpbnZvbHZlcyB0aGUgcGh5c2ljYWwgSU9NTVUgYXMgbmVlZGVkLiBGb3IgZXhhbXBsZSwg
-Q0NBDQo+ID4+IGNoZWNrcyBib3RoIHRoZSBkZXZpY2XigJlzIFRTTSBhc3NvY2lhdGlvbiBhbmQg
-aXRzIHBTTU1VLg0KPiA+Pg0KPiA+PiB3ZSBjb3VsZCBnZW5lcmFsaXplIHRoaXMgYnkgbW92aW5n
-IHRoZSBwaHlzaWNhbC1JT01NVSBhc3NvY2lhdGlvbiBjaGVjaw0KPiA+PiBmcm9tIGlvbW11ZmRf
-dmRldmljZV9hbGxvY19pb2N0bCgpIGludG8gdGhlIGV4aXN0aW5nIGRyaXZlcnPigJkNCj4gPj4g
-dmRldmljZV9pbml0KCkgY2FsbGJhY2tzLiBUaG9zZSBkcml2ZXJzIHdvdWxkIHJldGFpbiB0aGVp
-ciBjdXJyZW50IDE6MQ0KPiA+PiByZXN0cmljdGlvbiwgd2hpbGUgVFNNIGJhY2tlbmRzIHdvdWxk
-IGVuZm9yY2UgdGhlaXIgb3duIGNvbXBhdGliaWxpdHkNCj4gPj4gcmVxdWlyZW1lbnRzLg0KPiA+
-Pg0KPiA+PiBTb21ldGhpbmcgbGlrZQ0KPiA+Pg0KPiA+PiAgc3RhdGljIGludCBhcm1fdnNtbXVf
-dmRldmljZV9pbml0KHN0cnVjdCBpb21tdWZkX3ZkZXZpY2UgKnZkZXYpDQo+ID4+ICB7DQo+ID4+
-ICAJc3RydWN0IGRldmljZSAqZGV2ID0gaW9tbXVmZF92ZGV2aWNlX3RvX2RldmljZSh2ZGV2KTsN
-Cj4gPj4gLQlzdHJ1Y3QgYXJtX3NtbXVfbWFzdGVyICptYXN0ZXIgPSBkZXZfaW9tbXVfcHJpdl9n
-ZXQoZGV2KTsNCj4gPj4gKwlzdHJ1Y3QgYXJtX3NtbXVfbWFzdGVyICptYXN0ZXI7DQo+ID4+ICsJ
-aW50IHJldDsNCj4gPj4gKw0KPiA+PiArCXJldCA9IGlvbW11ZmRfdmRldmljZV92YWxpZGF0ZV9p
-b21tdSh2ZGV2KTsNCj4gPj4gKwlpZiAocmV0KQ0KPiA+PiArCQlyZXR1cm4gcmV0Ow0KPiA+PiAr
-DQo+ID4+ICsJbWFzdGVyID0gZGV2X2lvbW11X3ByaXZfZ2V0KGRldik7DQo+ID4+DQo+ID4+DQo+
-ID4NCj4gPiBHZW5lcmFsaXphdGlvbiBpcyBmb3IgZGVkdXAgaW5zdGVhZCBvZiBhZGRpbmcgZHVw
-bGljYXRpb25zLg0KPiA+DQo+IA0KPiBCeSBnZW5lcmFsaXphdGlvbiwgSSBtZWFudCBoYXZpbmcg
-dmRldmljZV9pbml0KCkgcGVyZm9ybSB0aGUgbmVjZXNzYXJ5DQo+IGRldmljZSBjb21wYXRpYmls
-aXR5IHZhbGlkYXRpb24gZm9yIGVhY2ggYmFja2VuZCwgYXMgdGhlIFRTTSBiYWNrZW5kDQo+IGFs
-cmVhZHkgZG9lcy4NCj4gDQo+ID4NCj4gPiBhcyBjaGF0dGVkIHdpdGggSmFzb24gaXQncyBzaW1w
-bGVyIHRvIGtlZXAgdGhlIDE6MSByZXN0cmljdGlvbiBpbiB0aGUgY29yZSwNCj4gPiBpbmhlcml0
-ZWQgYnkgYWxsIHZpb21tdSBiYWNrZW5kcy4NCj4gPg0KPiANCj4gT0ssIEkgdGhvdWdodCB3ZSB3
-ZXJlIHN0aWxsIGxlYW5pbmcgdG93YXJkIGhhdmluZyBlYWNoIGJhY2tlbmQgdmFsaWRhdGUNCj4g
-ZGV2aWNlIGNvbXBhdGliaWxpdHkuIFRoZSBlYXJsaWVyIHJlcGx5IHN1Z2dlc3RlZCB0aGF0IGFw
-cHJvYWNoLg0KPiANCj4gIg0KPiBJdCBzaG91bGRuJ3QsIGlmIHRoZSB1c2VyIHJlcXVlc3RlcyBh
-IFRTTSBpb21tdSB0eXBlIHRoYXQgc2hvdWxkIGdvDQo+IGRpcmVjdGx5IHRvIHRoZSBUU00gZHJp
-dmVyLCBhbmQgdGhlIFRTTSBkcml2ZXIgc2hvdWxkIGludm9sdmUgaXRzDQo+IHBoeXNpY2FsIGlv
-bW11IGFzIG5lY2Vzc2FyeS4NCj4gIg0KPiANCj4gQ29uY2VwdHVhbGx5LCBhIFRTTS1wcm92aWRl
-ZCB2SU9NTVUgaXMgbWFuYWdlZCBieSB0aGUgVFNNIHJhdGhlciB0aGFuDQo+IHRoZSBob3N0IElP
-TU1VIGRyaXZlci4gV291bGRuJ3QgaXQgdGhlcmVmb3JlIGJlIGNvbmZ1c2luZyBmb3IgdGhlIGhv
-c3QNCj4ga2VybmVsIHRvIHBvcHVsYXRlIHZpb21tdS0+aW9tbXVfZGV2IGZvciBpdD8gRm9yIEND
-QSwgdGhlIFJNTSBtYW5hZ2VzDQo+IHRoZSBwcm90ZWN0ZWQgc3RhdGUsIHdoaWxlIHRoZSBUU00g
-ZHJpdmVyIG9idGFpbnMgdGhlIHBoeXNpY2FsIFNNTVUNCj4gaW5mb3JtYXRpb24gZnJvbSB0aGUg
-aG9zdC4NCj4gDQoNCklNSE8gdGhlIGlvbW11X2RldiBhc3NvY2lhdGlvbiBpcyBmaXhlZCBpbiBo
-YXJkd2FyZSwgbm8gbWF0dGVyIHdoaWNoDQpzb2Z0d2FyZSBjb21wb25lbnQgbWFuYWdlcyB0aGUg
-dklPTU1VLiBJdCdzIHNpbXBsZSB0byBmb2xsb3cgdGhlDQpjdXJyZW50IHVBUEkgZGVmaW5pdGlv
-biB0byBrZWVwIHRoZSAxOjEgcmVzdHJpY3Rpb24gaW4gdGhlIGNvcmUuIFRoZW4gdGhlIHRzbQ0K
-ZHJpdmVyIG1heSBhZGQgbW9yZSByZXN0cmljdGlvbnMgb24gdGhlaXIgb3duLg0K
+
+
+> On 3 Dec 2026, at 7:09=E2=80=AFPM, Gautam Menghani =
+<gautam@linux.ibm.com> wrote:
+>=20
+> The tracepoints for hcall entry/exit currently dump the numeric =
+opcode,
+> which is hard to decipher.
+>=20
+> # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
+> # perf script | head -n 2
+> qemu 909223 [009] 410908.006287: powerpc:hcall_entry: opcode=3D1136
+> qemu 909223 [009] 410908.006345: powerpc:hcall_entry: opcode=3D1148
+>=20
+> Introduce a single mapping that can be used by =
+powerpc:hcall_{entry/exit}
+> and kvm_hv:kvm_hcall_{enter/exit} tracepoints to print hcall names.
+>=20
+> # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
+> # perf script | head -n 2
+> swapper 0 [054] 921.499724: powerpc:hcall_entry: opcode=3DH_RTAS
+> swapper 0 [054] 921.499742: powerpc:hcall_exit: opcode=3DH_RTAS =
+retval=3D0
+>=20
+> Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+
+Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
+
+Thanks
+Athira
+> ---
+> v2:
+> 1. Use a macro with stringify preprocessor directive (Shrikanth)
+>=20
+> .../powerpc/include/asm/hcall_trace_symbols.h | 207 ++++++++++++++++++
+> arch/powerpc/include/asm/trace.h              |   9 +-
+> arch/powerpc/kvm/trace_hv.h                   | 139 +-----------
+> 3 files changed, 216 insertions(+), 139 deletions(-)
+> create mode 100644 arch/powerpc/include/asm/hcall_trace_symbols.h
+>=20
+> diff --git a/arch/powerpc/include/asm/hcall_trace_symbols.h =
+b/arch/powerpc/include/asm/hcall_trace_symbols.h
+> new file mode 100644
+> index 000000000000..b60d8a7724b5
+> --- /dev/null
+> +++ b/arch/powerpc/include/asm/hcall_trace_symbols.h
+> @@ -0,0 +1,207 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +#ifndef _ASM_POWERPC_HCALL_TRACE_SYMBOLS_H
+> +#define _ASM_POWERPC_HCALL_TRACE_SYMBOLS_H
+> +
+> +#include <asm/hvcall.h>
+> +
+> +#define HCALL_SYMBOL(name) { name, #name }
+> +
+> +#define HCALL_TRACE_SYMBOLS \
+> + HCALL_SYMBOL(H_REMOVE), \
+> + HCALL_SYMBOL(H_ENTER), \
+> + HCALL_SYMBOL(H_READ), \
+> + HCALL_SYMBOL(H_CLEAR_MOD), \
+> + HCALL_SYMBOL(H_CLEAR_REF), \
+> + HCALL_SYMBOL(H_PROTECT), \
+> + HCALL_SYMBOL(H_GET_TCE), \
+> + HCALL_SYMBOL(H_PUT_TCE), \
+> + HCALL_SYMBOL(H_SET_SPRG0), \
+> + HCALL_SYMBOL(H_SET_DABR), \
+> + HCALL_SYMBOL(H_PAGE_INIT), \
+> + HCALL_SYMBOL(H_SET_ASR), \
+> + HCALL_SYMBOL(H_ASR_ON), \
+> + HCALL_SYMBOL(H_ASR_OFF), \
+> + HCALL_SYMBOL(H_LOGICAL_CI_LOAD), \
+> + HCALL_SYMBOL(H_LOGICAL_CI_STORE), \
+> + HCALL_SYMBOL(H_LOGICAL_CACHE_LOAD), \
+> + HCALL_SYMBOL(H_LOGICAL_CACHE_STORE), \
+> + HCALL_SYMBOL(H_LOGICAL_ICBI), \
+> + HCALL_SYMBOL(H_LOGICAL_DCBF), \
+> + HCALL_SYMBOL(H_GET_TERM_CHAR), \
+> + HCALL_SYMBOL(H_PUT_TERM_CHAR), \
+> + HCALL_SYMBOL(H_REAL_TO_LOGICAL), \
+> + HCALL_SYMBOL(H_HYPERVISOR_DATA), \
+> + HCALL_SYMBOL(H_EOI), \
+> + HCALL_SYMBOL(H_CPPR), \
+> + HCALL_SYMBOL(H_IPI), \
+> + HCALL_SYMBOL(H_IPOLL), \
+> + HCALL_SYMBOL(H_XIRR), \
+> + HCALL_SYMBOL(H_MIGRATE_DMA), \
+> + HCALL_SYMBOL(H_PERFMON), \
+> + HCALL_SYMBOL(H_REGISTER_VPA), \
+> + HCALL_SYMBOL(H_CEDE), \
+> + HCALL_SYMBOL(H_CONFER), \
+> + HCALL_SYMBOL(H_PROD), \
+> + HCALL_SYMBOL(H_GET_PPP), \
+> + HCALL_SYMBOL(H_SET_PPP), \
+> + HCALL_SYMBOL(H_PURR), \
+> + HCALL_SYMBOL(H_PIC), \
+> + HCALL_SYMBOL(H_REG_CRQ), \
+> + HCALL_SYMBOL(H_FREE_CRQ), \
+> + HCALL_SYMBOL(H_VIO_SIGNAL), \
+> + HCALL_SYMBOL(H_SEND_CRQ), \
+> + HCALL_SYMBOL(H_COPY_RDMA), \
+> + HCALL_SYMBOL(H_REGISTER_LOGICAL_LAN), \
+> + HCALL_SYMBOL(H_FREE_LOGICAL_LAN), \
+> + HCALL_SYMBOL(H_ADD_LOGICAL_LAN_BUFFER), \
+> + HCALL_SYMBOL(H_SEND_LOGICAL_LAN), \
+> + HCALL_SYMBOL(H_BULK_REMOVE), \
+> + HCALL_SYMBOL(H_MULTICAST_CTRL), \
+> + HCALL_SYMBOL(H_SET_XDABR), \
+> + HCALL_SYMBOL(H_STUFF_TCE), \
+> + HCALL_SYMBOL(H_PUT_TCE_INDIRECT), \
+> + HCALL_SYMBOL(H_CHANGE_LOGICAL_LAN_MAC), \
+> + HCALL_SYMBOL(H_VTERM_PARTNER_INFO), \
+> + HCALL_SYMBOL(H_REGISTER_VTERM), \
+> + HCALL_SYMBOL(H_FREE_VTERM), \
+> + HCALL_SYMBOL(H_RESET_EVENTS), \
+> + HCALL_SYMBOL(H_ALLOC_RESOURCE), \
+> + HCALL_SYMBOL(H_FREE_RESOURCE), \
+> + HCALL_SYMBOL(H_MODIFY_QP), \
+> + HCALL_SYMBOL(H_QUERY_QP), \
+> + HCALL_SYMBOL(H_REREGISTER_PMR), \
+> + HCALL_SYMBOL(H_REGISTER_SMR), \
+> + HCALL_SYMBOL(H_QUERY_MR), \
+> + HCALL_SYMBOL(H_QUERY_MW), \
+> + HCALL_SYMBOL(H_QUERY_HCA), \
+> + HCALL_SYMBOL(H_QUERY_PORT), \
+> + HCALL_SYMBOL(H_MODIFY_PORT), \
+> + HCALL_SYMBOL(H_DEFINE_AQP1), \
+> + HCALL_SYMBOL(H_GET_TRACE_BUFFER), \
+> + HCALL_SYMBOL(H_DEFINE_AQP0), \
+> + HCALL_SYMBOL(H_RESIZE_MR), \
+> + HCALL_SYMBOL(H_ATTACH_MCQP), \
+> + HCALL_SYMBOL(H_DETACH_MCQP), \
+> + HCALL_SYMBOL(H_CREATE_RPT), \
+> + HCALL_SYMBOL(H_REMOVE_RPT), \
+> + HCALL_SYMBOL(H_REGISTER_RPAGES), \
+> + HCALL_SYMBOL(H_DISABLE_AND_GET), \
+> + HCALL_SYMBOL(H_ERROR_DATA), \
+> + HCALL_SYMBOL(H_GET_HCA_INFO), \
+> + HCALL_SYMBOL(H_GET_PERF_COUNT), \
+> + HCALL_SYMBOL(H_MANAGE_TRACE), \
+> + HCALL_SYMBOL(H_GET_CPU_CHARACTERISTICS), \
+> + HCALL_SYMBOL(H_FREE_LOGICAL_LAN_BUFFER), \
+> + HCALL_SYMBOL(H_POLL_PENDING), \
+> + HCALL_SYMBOL(H_QUERY_INT_STATE), \
+> + HCALL_SYMBOL(H_ILLAN_ATTRIBUTES), \
+> + HCALL_SYMBOL(H_ADD_LOGICAL_LAN_BUFFERS), \
+> + HCALL_SYMBOL(H_MODIFY_HEA_QP), \
+> + HCALL_SYMBOL(H_QUERY_HEA_QP), \
+> + HCALL_SYMBOL(H_QUERY_HEA), \
+> + HCALL_SYMBOL(H_QUERY_HEA_PORT), \
+> + HCALL_SYMBOL(H_MODIFY_HEA_PORT), \
+> + HCALL_SYMBOL(H_REG_BCMC), \
+> + HCALL_SYMBOL(H_DEREG_BCMC), \
+> + HCALL_SYMBOL(H_REGISTER_HEA_RPAGES), \
+> + HCALL_SYMBOL(H_DISABLE_AND_GET_HEA), \
+> + HCALL_SYMBOL(H_GET_HEA_INFO), \
+> + HCALL_SYMBOL(H_ALLOC_HEA_RESOURCE), \
+> + HCALL_SYMBOL(H_ADD_CONN), \
+> + HCALL_SYMBOL(H_DEL_CONN), \
+> + HCALL_SYMBOL(H_JOIN), \
+> + HCALL_SYMBOL(H_VASI_SIGNAL), \
+> + HCALL_SYMBOL(H_VASI_STATE), \
+> + HCALL_SYMBOL(H_VIOCTL), \
+> + HCALL_SYMBOL(H_ENABLE_CRQ), \
+> + HCALL_SYMBOL(H_GET_EM_PARMS), \
+> + HCALL_SYMBOL(H_SET_MPP), \
+> + HCALL_SYMBOL(H_GET_MPP), \
+> + HCALL_SYMBOL(H_REG_SUB_CRQ), \
+> + HCALL_SYMBOL(H_FREE_SUB_CRQ), \
+> + HCALL_SYMBOL(H_SEND_SUB_CRQ), \
+> + HCALL_SYMBOL(H_SEND_SUB_CRQ_INDIRECT), \
+> + HCALL_SYMBOL(H_HOME_NODE_ASSOCIATIVITY), \
+> + HCALL_SYMBOL(H_BEST_ENERGY), \
+> + HCALL_SYMBOL(H_XIRR_X), \
+> + HCALL_SYMBOL(H_RANDOM), \
+> + HCALL_SYMBOL(H_COP), \
+> + HCALL_SYMBOL(H_GET_MPP_X), \
+> + HCALL_SYMBOL(H_SET_MODE), \
+> + HCALL_SYMBOL(H_BLOCK_REMOVE), \
+> + HCALL_SYMBOL(H_CLEAR_HPT), \
+> + HCALL_SYMBOL(H_REQUEST_VMC), \
+> + HCALL_SYMBOL(H_RESIZE_HPT_PREPARE), \
+> + HCALL_SYMBOL(H_RESIZE_HPT_COMMIT), \
+> + HCALL_SYMBOL(H_REGISTER_PROC_TBL), \
+> + HCALL_SYMBOL(H_SIGNAL_SYS_RESET), \
+> + HCALL_SYMBOL(H_ALLOCATE_VAS_WINDOW), \
+> + HCALL_SYMBOL(H_MODIFY_VAS_WINDOW), \
+> + HCALL_SYMBOL(H_DEALLOCATE_VAS_WINDOW), \
+> + HCALL_SYMBOL(H_QUERY_VAS_WINDOW), \
+> + HCALL_SYMBOL(H_QUERY_VAS_CAPABILITIES), \
+> + HCALL_SYMBOL(H_QUERY_NX_CAPABILITIES), \
+> + HCALL_SYMBOL(H_GET_NX_FAULT), \
+> + HCALL_SYMBOL(H_INT_GET_SOURCE_INFO), \
+> + HCALL_SYMBOL(H_INT_SET_SOURCE_CONFIG), \
+> + HCALL_SYMBOL(H_INT_GET_SOURCE_CONFIG), \
+> + HCALL_SYMBOL(H_INT_GET_QUEUE_INFO), \
+> + HCALL_SYMBOL(H_INT_SET_QUEUE_CONFIG), \
+> + HCALL_SYMBOL(H_INT_GET_QUEUE_CONFIG), \
+> + HCALL_SYMBOL(H_INT_SET_OS_REPORTING_LINE), \
+> + HCALL_SYMBOL(H_INT_GET_OS_REPORTING_LINE), \
+> + HCALL_SYMBOL(H_INT_ESB), \
+> + HCALL_SYMBOL(H_INT_SYNC), \
+> + HCALL_SYMBOL(H_INT_RESET), \
+> + HCALL_SYMBOL(H_SCM_READ_METADATA), \
+> + HCALL_SYMBOL(H_SCM_WRITE_METADATA), \
+> + HCALL_SYMBOL(H_SCM_BIND_MEM), \
+> + HCALL_SYMBOL(H_SCM_UNBIND_MEM), \
+> + HCALL_SYMBOL(H_SCM_QUERY_BLOCK_MEM_BINDING), \
+> + HCALL_SYMBOL(H_SCM_QUERY_LOGICAL_MEM_BINDING), \
+> + HCALL_SYMBOL(H_SCM_UNBIND_ALL), \
+> + HCALL_SYMBOL(H_SCM_HEALTH), \
+> + HCALL_SYMBOL(H_SCM_PERFORMANCE_STATS), \
+> + HCALL_SYMBOL(H_PKS_GET_CONFIG), \
+> + HCALL_SYMBOL(H_PKS_SET_PASSWORD), \
+> + HCALL_SYMBOL(H_PKS_GEN_PASSWORD), \
+> + HCALL_SYMBOL(H_PKS_WRITE_OBJECT), \
+> + HCALL_SYMBOL(H_PKS_GEN_KEY), \
+> + HCALL_SYMBOL(H_PKS_READ_OBJECT), \
+> + HCALL_SYMBOL(H_PKS_REMOVE_OBJECT), \
+> + HCALL_SYMBOL(H_PKS_CONFIRM_OBJECT_FLUSHED), \
+> + HCALL_SYMBOL(H_RPT_INVALIDATE), \
+> + HCALL_SYMBOL(H_SCM_FLUSH), \
+> + HCALL_SYMBOL(H_GET_ENERGY_SCALE_INFO), \
+> + HCALL_SYMBOL(H_PKS_SIGNED_UPDATE), \
+> + HCALL_SYMBOL(H_HTM), \
+> + HCALL_SYMBOL(H_WATCHDOG), \
+> + HCALL_SYMBOL(H_GUEST_GET_CAPABILITIES), \
+> + HCALL_SYMBOL(H_GUEST_SET_CAPABILITIES), \
+> + HCALL_SYMBOL(H_GUEST_CREATE), \
+> + HCALL_SYMBOL(H_GUEST_CREATE_VCPU), \
+> + HCALL_SYMBOL(H_GUEST_GET_STATE), \
+> + HCALL_SYMBOL(H_GUEST_SET_STATE), \
+> + HCALL_SYMBOL(H_GUEST_RUN_VCPU), \
+> + HCALL_SYMBOL(H_GUEST_COPY_MEMORY), \
+> + HCALL_SYMBOL(H_GUEST_DELETE), \
+> + HCALL_SYMBOL(H_PKS_WRAP_OBJECT), \
+> + HCALL_SYMBOL(H_PKS_UNWRAP_OBJECT), \
+> + HCALL_SYMBOL(H_SVM_PAGE_IN), \
+> + HCALL_SYMBOL(H_SVM_PAGE_OUT), \
+> + HCALL_SYMBOL(H_SVM_INIT_START), \
+> + HCALL_SYMBOL(H_SVM_INIT_DONE), \
+> + HCALL_SYMBOL(H_SVM_INIT_ABORT), \
+> + HCALL_SYMBOL(H_RTAS), \
+> + HCALL_SYMBOL(H_LOGICAL_MEMOP), \
+> + HCALL_SYMBOL(H_CAS), \
+> + HCALL_SYMBOL(H_UPDATE_DT), \
+> + HCALL_SYMBOL(H_GET_24X7_CATALOG_PAGE), \
+> + HCALL_SYMBOL(H_GET_24X7_DATA), \
+> + HCALL_SYMBOL(H_GET_PERF_COUNTER_INFO), \
+> + HCALL_SYMBOL(H_SET_PARTITION_TABLE), \
+> + HCALL_SYMBOL(H_ENTER_NESTED), \
+> + HCALL_SYMBOL(H_TLB_INVALIDATE), \
+> + HCALL_SYMBOL(H_COPY_TOFROM_GUEST)
+> +
+> +#endif
+> diff --git a/arch/powerpc/include/asm/trace.h =
+b/arch/powerpc/include/asm/trace.h
+> index a7b69b25296b..3d0079455bc1 100644
+> --- a/arch/powerpc/include/asm/trace.h
+> +++ b/arch/powerpc/include/asm/trace.h
+> @@ -71,6 +71,8 @@ DEFINE_EVENT(ppc64_interrupt_class, doorbell_exit,
+> #endif
+>=20
+> #ifdef CONFIG_PPC_PSERIES
+> +#include <asm/hcall_trace_symbols.h>
+> +
+> extern int hcall_tracepoint_regfunc(void);
+> extern void hcall_tracepoint_unregfunc(void);
+>=20
+> @@ -90,7 +92,8 @@ TRACE_EVENT_FN_COND(hcall_entry,
+> __entry->opcode =3D opcode;
+> ),
+>=20
+> - TP_printk("opcode=3D%lu", __entry->opcode),
+> + TP_printk("opcode=3D%s",
+> +  __print_symbolic(__entry->opcode, HCALL_TRACE_SYMBOLS)),
+>=20
+> hcall_tracepoint_regfunc, hcall_tracepoint_unregfunc
+> );
+> @@ -113,7 +116,9 @@ TRACE_EVENT_FN_COND(hcall_exit,
+> __entry->retval =3D retval;
+> ),
+>=20
+> - TP_printk("opcode=3D%lu retval=3D%ld", __entry->opcode, =
+__entry->retval),
+> + TP_printk("opcode=3D%s retval=3D%ld",
+> +  __print_symbolic(__entry->opcode, HCALL_TRACE_SYMBOLS),
+> +  __entry->retval),
+>=20
+> hcall_tracepoint_regfunc, hcall_tracepoint_unregfunc
+> );
+> diff --git a/arch/powerpc/kvm/trace_hv.h b/arch/powerpc/kvm/trace_hv.h
+> index 35fccaa575cc..c9f460655fce 100644
+> --- a/arch/powerpc/kvm/trace_hv.h
+> +++ b/arch/powerpc/kvm/trace_hv.h
+> @@ -5,147 +5,12 @@
+> #include <linux/tracepoint.h>
+> #include "trace_book3s.h"
+> #include <asm/hvcall.h>
+> +#include <asm/hcall_trace_symbols.h>
+> #include <asm/kvm_asm.h>
+>=20
+> #undef TRACE_SYSTEM
+> #define TRACE_SYSTEM kvm_hv
+>=20
+> -#define kvm_trace_symbol_hcall \
+> - {H_REMOVE, "H_REMOVE"}, \
+> - {H_ENTER, "H_ENTER"}, \
+> - {H_READ, "H_READ"}, \
+> - {H_CLEAR_MOD, "H_CLEAR_MOD"}, \
+> - {H_CLEAR_REF, "H_CLEAR_REF"}, \
+> - {H_PROTECT, "H_PROTECT"}, \
+> - {H_GET_TCE, "H_GET_TCE"}, \
+> - {H_PUT_TCE, "H_PUT_TCE"}, \
+> - {H_SET_SPRG0, "H_SET_SPRG0"}, \
+> - {H_SET_DABR, "H_SET_DABR"}, \
+> - {H_PAGE_INIT, "H_PAGE_INIT"}, \
+> - {H_SET_ASR, "H_SET_ASR"}, \
+> - {H_ASR_ON, "H_ASR_ON"}, \
+> - {H_ASR_OFF, "H_ASR_OFF"}, \
+> - {H_LOGICAL_CI_LOAD, "H_LOGICAL_CI_LOAD"}, \
+> - {H_LOGICAL_CI_STORE, "H_LOGICAL_CI_STORE"}, \
+> - {H_LOGICAL_CACHE_LOAD, "H_LOGICAL_CACHE_LOAD"}, \
+> - {H_LOGICAL_CACHE_STORE, "H_LOGICAL_CACHE_STORE"}, \
+> - {H_LOGICAL_ICBI, "H_LOGICAL_ICBI"}, \
+> - {H_LOGICAL_DCBF, "H_LOGICAL_DCBF"}, \
+> - {H_GET_TERM_CHAR, "H_GET_TERM_CHAR"}, \
+> - {H_PUT_TERM_CHAR, "H_PUT_TERM_CHAR"}, \
+> - {H_REAL_TO_LOGICAL, "H_REAL_TO_LOGICAL"}, \
+> - {H_HYPERVISOR_DATA, "H_HYPERVISOR_DATA"}, \
+> - {H_EOI, "H_EOI"}, \
+> - {H_CPPR, "H_CPPR"}, \
+> - {H_IPI, "H_IPI"}, \
+> - {H_IPOLL, "H_IPOLL"}, \
+> - {H_XIRR, "H_XIRR"}, \
+> - {H_PERFMON, "H_PERFMON"}, \
+> - {H_MIGRATE_DMA, "H_MIGRATE_DMA"}, \
+> - {H_REGISTER_VPA, "H_REGISTER_VPA"}, \
+> - {H_CEDE, "H_CEDE"}, \
+> - {H_CONFER, "H_CONFER"}, \
+> - {H_PROD, "H_PROD"}, \
+> - {H_GET_PPP, "H_GET_PPP"}, \
+> - {H_SET_PPP, "H_SET_PPP"}, \
+> - {H_PURR, "H_PURR"}, \
+> - {H_PIC, "H_PIC"}, \
+> - {H_REG_CRQ, "H_REG_CRQ"}, \
+> - {H_FREE_CRQ, "H_FREE_CRQ"}, \
+> - {H_VIO_SIGNAL, "H_VIO_SIGNAL"}, \
+> - {H_SEND_CRQ, "H_SEND_CRQ"}, \
+> - {H_COPY_RDMA, "H_COPY_RDMA"}, \
+> - {H_REGISTER_LOGICAL_LAN, "H_REGISTER_LOGICAL_LAN"}, \
+> - {H_FREE_LOGICAL_LAN, "H_FREE_LOGICAL_LAN"}, \
+> - {H_ADD_LOGICAL_LAN_BUFFER, "H_ADD_LOGICAL_LAN_BUFFER"}, \
+> - {H_SEND_LOGICAL_LAN, "H_SEND_LOGICAL_LAN"}, \
+> - {H_BULK_REMOVE, "H_BULK_REMOVE"}, \
+> - {H_MULTICAST_CTRL, "H_MULTICAST_CTRL"}, \
+> - {H_SET_XDABR, "H_SET_XDABR"}, \
+> - {H_STUFF_TCE, "H_STUFF_TCE"}, \
+> - {H_PUT_TCE_INDIRECT, "H_PUT_TCE_INDIRECT"}, \
+> - {H_CHANGE_LOGICAL_LAN_MAC, "H_CHANGE_LOGICAL_LAN_MAC"}, \
+> - {H_VTERM_PARTNER_INFO, "H_VTERM_PARTNER_INFO"}, \
+> - {H_REGISTER_VTERM, "H_REGISTER_VTERM"}, \
+> - {H_FREE_VTERM, "H_FREE_VTERM"}, \
+> - {H_RESET_EVENTS, "H_RESET_EVENTS"}, \
+> - {H_ALLOC_RESOURCE, "H_ALLOC_RESOURCE"}, \
+> - {H_FREE_RESOURCE, "H_FREE_RESOURCE"}, \
+> - {H_MODIFY_QP, "H_MODIFY_QP"}, \
+> - {H_QUERY_QP, "H_QUERY_QP"}, \
+> - {H_REREGISTER_PMR, "H_REREGISTER_PMR"}, \
+> - {H_REGISTER_SMR, "H_REGISTER_SMR"}, \
+> - {H_QUERY_MR, "H_QUERY_MR"}, \
+> - {H_QUERY_MW, "H_QUERY_MW"}, \
+> - {H_QUERY_HCA, "H_QUERY_HCA"}, \
+> - {H_QUERY_PORT, "H_QUERY_PORT"}, \
+> - {H_MODIFY_PORT, "H_MODIFY_PORT"}, \
+> - {H_DEFINE_AQP1, "H_DEFINE_AQP1"}, \
+> - {H_GET_TRACE_BUFFER, "H_GET_TRACE_BUFFER"}, \
+> - {H_DEFINE_AQP0, "H_DEFINE_AQP0"}, \
+> - {H_RESIZE_MR, "H_RESIZE_MR"}, \
+> - {H_ATTACH_MCQP, "H_ATTACH_MCQP"}, \
+> - {H_DETACH_MCQP, "H_DETACH_MCQP"}, \
+> - {H_CREATE_RPT, "H_CREATE_RPT"}, \
+> - {H_REMOVE_RPT, "H_REMOVE_RPT"}, \
+> - {H_REGISTER_RPAGES, "H_REGISTER_RPAGES"}, \
+> - {H_DISABLE_AND_GET, "H_DISABLE_AND_GET"}, \
+> - {H_ERROR_DATA, "H_ERROR_DATA"}, \
+> - {H_GET_HCA_INFO, "H_GET_HCA_INFO"}, \
+> - {H_GET_PERF_COUNT, "H_GET_PERF_COUNT"}, \
+> - {H_MANAGE_TRACE, "H_MANAGE_TRACE"}, \
+> - {H_GET_CPU_CHARACTERISTICS, "H_GET_CPU_CHARACTERISTICS"}, \
+> - {H_FREE_LOGICAL_LAN_BUFFER, "H_FREE_LOGICAL_LAN_BUFFER"}, \
+> - {H_QUERY_INT_STATE, "H_QUERY_INT_STATE"}, \
+> - {H_POLL_PENDING, "H_POLL_PENDING"}, \
+> - {H_ILLAN_ATTRIBUTES, "H_ILLAN_ATTRIBUTES"}, \
+> - {H_MODIFY_HEA_QP, "H_MODIFY_HEA_QP"}, \
+> - {H_QUERY_HEA_QP, "H_QUERY_HEA_QP"}, \
+> - {H_QUERY_HEA, "H_QUERY_HEA"}, \
+> - {H_QUERY_HEA_PORT, "H_QUERY_HEA_PORT"}, \
+> - {H_MODIFY_HEA_PORT, "H_MODIFY_HEA_PORT"}, \
+> - {H_REG_BCMC, "H_REG_BCMC"}, \
+> - {H_DEREG_BCMC, "H_DEREG_BCMC"}, \
+> - {H_REGISTER_HEA_RPAGES, "H_REGISTER_HEA_RPAGES"}, \
+> - {H_DISABLE_AND_GET_HEA, "H_DISABLE_AND_GET_HEA"}, \
+> - {H_GET_HEA_INFO, "H_GET_HEA_INFO"}, \
+> - {H_ALLOC_HEA_RESOURCE, "H_ALLOC_HEA_RESOURCE"}, \
+> - {H_ADD_CONN, "H_ADD_CONN"}, \
+> - {H_DEL_CONN, "H_DEL_CONN"}, \
+> - {H_JOIN, "H_JOIN"}, \
+> - {H_VASI_STATE, "H_VASI_STATE"}, \
+> - {H_ENABLE_CRQ, "H_ENABLE_CRQ"}, \
+> - {H_GET_EM_PARMS, "H_GET_EM_PARMS"}, \
+> - {H_GET_ENERGY_SCALE_INFO, "H_GET_ENERGY_SCALE_INFO"}, \
+> - {H_SET_MPP, "H_SET_MPP"}, \
+> - {H_GET_MPP, "H_GET_MPP"}, \
+> - {H_HOME_NODE_ASSOCIATIVITY, "H_HOME_NODE_ASSOCIATIVITY"}, \
+> - {H_BEST_ENERGY, "H_BEST_ENERGY"}, \
+> - {H_XIRR_X, "H_XIRR_X"}, \
+> - {H_RANDOM, "H_RANDOM"}, \
+> - {H_COP, "H_COP"}, \
+> - {H_GET_MPP_X, "H_GET_MPP_X"}, \
+> - {H_SET_MODE, "H_SET_MODE"}, \
+> - {H_REGISTER_PROC_TBL, "H_REGISTER_PROC_TBL"}, \
+> - {H_QUERY_VAS_CAPABILITIES, "H_QUERY_VAS_CAPABILITIES"}, \
+> - {H_INT_GET_SOURCE_INFO, "H_INT_GET_SOURCE_INFO"}, \
+> - {H_INT_SET_SOURCE_CONFIG, "H_INT_SET_SOURCE_CONFIG"}, \
+> - {H_INT_GET_QUEUE_INFO, "H_INT_GET_QUEUE_INFO"}, \
+> - {H_INT_SET_QUEUE_CONFIG, "H_INT_SET_QUEUE_CONFIG"}, \
+> - {H_INT_ESB, "H_INT_ESB"}, \
+> - {H_INT_RESET, "H_INT_RESET"}, \
+> - {H_RPT_INVALIDATE, "H_RPT_INVALIDATE"}, \
+> - {H_RTAS, "H_RTAS"}, \
+> - {H_LOGICAL_MEMOP, "H_LOGICAL_MEMOP"}, \
+> - {H_CAS, "H_CAS"}, \
+> - {H_UPDATE_DT, "H_UPDATE_DT"}, \
+> - {H_GET_PERF_COUNTER_INFO, "H_GET_PERF_COUNTER_INFO"}, \
+> - {H_SET_PARTITION_TABLE, "H_SET_PARTITION_TABLE"}, \
+> - {H_ENTER_NESTED, "H_ENTER_NESTED"}, \
+> - {H_TLB_INVALIDATE, "H_TLB_INVALIDATE"}, \
+> - {H_COPY_TOFROM_GUEST, "H_COPY_TOFROM_GUEST"}
+> -
+> -
+> #define kvm_trace_symbol_kvmret \
+> {RESUME_GUEST, "RESUME_GUEST"}, \
+> {RESUME_GUEST_NV, "RESUME_GUEST_NV"}, \
+> @@ -374,7 +239,7 @@ TRACE_EVENT(kvm_hcall_enter,
+>=20
+> TP_printk("VCPU %d: hcall=3D%s GPR4-7=3D0x%lx,0x%lx,0x%lx,0x%lx",
+>   __entry->vcpu_id,
+> -   __print_symbolic(__entry->req, kvm_trace_symbol_hcall),
+> +   __print_symbolic(__entry->req, HCALL_TRACE_SYMBOLS),
+>   __entry->gpr4, __entry->gpr5, __entry->gpr6, __entry->gpr7)
+> );
+>=20
+> --=20
+> 2.56.0
+>=20
+
