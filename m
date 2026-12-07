@@ -1,122 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.3
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796666706;
-	b=jyYI0SrntHRNpm4Vlu2ynayln/z1TfXzc8H4cKNljDo2JB1f6yyTK2ZiNaw+BeOMaRi8
-	 qhF925O8hI23eHTzevB5gaalME+iQi547uxgRJtgBLH2mRsUzDLWVgzHAwS2TuyPvir+3
-	 5oQtzi28V645hirVh3zAufTCqypOpJmCulVyp4DSSMlYjDkRbA3ujyJgbFShx+soPv/di
-	 VGVhd2w/pn6RwjREH3+NbIfuwjX7IzJycDcFrdcQcSWM/oFpCT9Z/Nclm3Uh7iMNzKSSG
-	 AfbpEObN7xso3i1Jfw4bSwzfY38LVQSbc2c5s7NMmP9KuFV8YnR+VNQo7ayOivltHnw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666706;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=V+7VFLw2JZyu3GdFHwYOum5BgZRvN1bTODiO+f69GPs=;
-	b=cBXUbm5AJ7S3kDCPBr34adJxwXgBR3bY/unWmv6O/toIi3iiFtd8AXYEAySkAh6Wu6bO
-	 czqBdBchgIAM0CjTVqpiwSbNhOY5vHrgPb+c9xSx7k3ZksBGhNQ/MJMLJBfckc7Z2Acgb
-	 O+aELqax0uUpOimFPVZde9a7VotAYSswzhd3/WRK82dCgQfRfzeTJyqFJ5JJYcUGxmJr5
-	 q2vqvPbHcBecIwQqvseg6YQA8KlFqgll5qfRVP2nuop5IrVGWxRqr2j1TAtpIvWUkB4zR
-	 lq2xyMpH0ERoLPXUmyD+ryA4/bkimIuATaQKKqz2/ovy2DAVXseIQV0XyowG/BKiO5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PiQyCImk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.3
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012003.outbound.protection.outlook.com [52.101.53.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796666716;
+	b=v1CCE6i7o8/QGjMFSFHbrSfw7ErLwppb2d2G5raGMDOdGa7vmiDUL6bpM7llgJbjUmmj
+	 jo91/CL3w64t9J7+52vJ3ncTzJSoBGnbAjlgKUZPYcRIemIwLfKO09ynVEDX2cKjSxAoO
+	 7LBOYMLlm2uZDLAM6I3PqZ1GTpIdVl8U8nzn4EavfIU77t0mjpnUPpPZXo30oMBILM1j2
+	 c2OTEpuUdBnnePsMTCOABTA9etqmfPDsap44FQK4Fy2StMtCQ9GbAkrHuQypdMUf1nIip
+	 RwUAKV7zhZa34gLspojRBfBniVt1nqGZtLvt54sN4adY9B2Zjm7pG9s1YLjdkgB++0w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666716;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=gDlOrjHELMYtnw2kJfmZs5iR2qQQovmVl2uAHE0F6mU=;
+	b=UaJQIXaMElDlKSeo9YvSvdKOUfH/5d9ImZ319ItGE3GfzB2oKC7teroe72K2sE3WN1SR
+	 CPow2uFyN/UWz00rG6ry3bZif+yB3EnHKAqr5+Me21OdxIxIgkQgm8LaUZxZqA0Em+aiH
+	 X5RGLBgtz17QBj8KTBeLSTc2isa/10+16uLBI+SSptswASeQYBclgU3RJWXeHtDrZ8l0/
+	 DecsfzZsazPq3YB84YoDPMOBaAtc7q1sc5S44cLahqiC9i4KQ9hvcmyEBia/xNUy2JX+0
+	 9GsrfuSQoH0jLlJ+rMe+hHWa0ICLNPR1EASp3RhME9QNMTc/nfd2ERy5fWMZkTU3Gmg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YfGgg0mV;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RAdqn022;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C07606A330;
-	Mon,  7 Dec 2026 18:05:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08C07606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEAE0606A32D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 18:05:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEAE0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PiQyCImk
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gDS8vBFEN7goDFs0z3owcPjE7pcHMYc0KlcE6MpcfxtqpFMzILtTu/ONTasuYrXqKLgw0w40mQUmr330n1ntxUwuunPhcytziKv2rgyof7qMXghWDV35eIoXV8NZD4UDnJwZUmbkv5ipKjUtLyTO2aNQXCZoKTCbyxiHyN1R/RXaMlagvjDhwmzurEWok94BROPqS8KKxYuGtzNntG+I0y+CMFo+y+RKoywB7pvcjn6B8kgmADT2Dv58GQ7+IRR/zlK2hBeN6v7mGK9DJWgN43gs49xuVF3XN5a2HCZeyqkXNkBBMpfdPy9ujTZ7w5Aly4Tv95sZma+tr1ksJJWTSw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=V+7VFLw2JZyu3GdFHwYOum5BgZRvN1bTODiO+f69GPs=;
- b=uCPwJYLRwHyoEMvwlS3JG+akfEsy5jG4FtOaYZsFECKXMEap2NnkGuv9VxiCA3Ji34cPGuJjVxQB2f81nMDyfZhEdLVLzYrKfj79paxKXubB2NCZHDJtcU+vvnejMPhL4ma/n5T7QI1YbNvFTl8vUeQEZWl93dZ7rtNrR3ouDJjKNIfu4DSF6THacPc+zm2kGbZULXezn7sjtNrl69aeyKwFvfFj8O8ddWNDnt9x6suvGHckF5YNg5a4txJdv8I1IKEcyyhIti+9y+d+b4sNldK7PQjR7hrT10nju4kobC9Nnry0BILBh62sHZ296TMpNlB4esD0O1GOBY2M5rgMCw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=V+7VFLw2JZyu3GdFHwYOum5BgZRvN1bTODiO+f69GPs=;
- b=PiQyCImkapBdTq6qjHgWiQ18qW0CvmVrlhmZ/alfIvFtv++isMay5mGtyWspHn36mJJtdTou27dy8H8vNrWAi2OqcahLtxrASd8EBVrV5ZtARIwy1iCvhoOSsmYIuB7N4eZZ5skmiuUYNHvoEc1TElLsP4WlIo/0TMZ4Z8Z9J5eSX/ulSCZzHbZieMJQUwigo/VfMmV0mvBXFreHaF3JiEw+Dij9ppitAW7On+/aHanykLIiz5Wq++Sd6nFs5xI2DIdZ8jG8KPtMryS5RsAcf1/NqVUmcol2wctayHgO79u+LF3QC4N6v0Sph+lbJsQ8LPztla4tI47c7m6K9jXrzQ==
-Received: from CH3P221CA0007.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:1e7::9)
- by CY3PR12MB9605.namprd12.prod.outlook.com (2603:10b6:930:103::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 18:04:54 +0000
-Received: from DS4PEPF000001C5.namprd21.prod.outlook.com
- (2603:10b6:610:1e7:cafe::88) by CH3P221CA0007.outlook.office365.com
- (2603:10b6:610:1e7::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 18:04:51 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- DS4PEPF000001C5.mail.protection.outlook.com (10.167.23.171) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.2 via Frontend Transport; Mon, 7 Dec 2026 18:04:51 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 10:04:20 -0800
-Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 10:04:06 -0800
-From: Alok Kumar <alkumar@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
-	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v7 11/34] gpu: nova-core: mm: add VramBlock
-Date: Mon, 7 Dec 2026 23:30:50 +0530
-Message-ID: <ba3081453e4378d915135444e905d305323c4739.1796642647.git.alkumar@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YfGgg0mV;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RAdqn022
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GV2RK405507
+	for <kvm@vger.kernel.org>; Mon, 7 Dec 2026 18:05:15 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	gDlOrjHELMYtnw2kJfmZs5iR2qQQovmVl2uAHE0F6mU=; b=YfGgg0mVu0AImZKF
+	cuYkwmocV9PXGKEzrhoQlcdYUEJd3+lP0vHBl06ZMxNCdvqHZKhNigut7BueZjlo
+	O2fdyR7qn/hzerHkxUeIStWVsJzs5nx1hupGQDh2JHG3eSnolpEdVJyGXWU6pxT5
+	vBkPWt7N+GJEzvzYdTQf04JCHPRcwIOh14GxNnRON8H4v1M+iF08Vd16Xv8ChW+S
+	bMMZOs04gN84nfpZqm8V2hnVYXBMJeqES2mfmWBrwk8u/nT8ohcoUwEUZxrrKnOU
+	ru0j4fqNEx7mo7rsPww782asRffWtWXd0/NhL8xdcr17cSJtV7ay+LbFpLZMqVT7
+	Q8hfDw==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduew9uw9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 18:05:14 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38751f8cc15so9739969eec.1
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 10:05:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796666714; x=1797271514; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=gDlOrjHELMYtnw2kJfmZs5iR2qQQovmVl2uAHE0F6mU=;
+        b=RAdqn022MSTTegpkqUehhA9P22FjIDKKD0To0oci/sMtuV33k8WYVR4D2JqG3ZjaIg
+         ANp6XT+YfCVmZxBXPZFrXZrXgaSVrWihm342KzMCNppj4AD6byWEC819khxXEyDMtIbA
+         e8IDXAJYpzOakRF1GPfbrXmWbjfMUoOj+ynL0JfvWUF0DtOmvFuSlEekFoK64c/j1apH
+         EF9oHeghTrogV1KV+O6OBNKIBT1kj1Jh8B+IcKDN4QSuCV+NaV8N7XrIkMw2A9W2ISqX
+         84xu3xX/7Qm4RIThC92t3YiimEzpmF/DDqpB1r5Av4fOci5oPUDjuTeo4wI5jkmOWCod
+         jh1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796666714; x=1797271514;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gDlOrjHELMYtnw2kJfmZs5iR2qQQovmVl2uAHE0F6mU=;
+        b=ZoOnkqn/igEIouwc6VAE69OfmfGRMEa+wZUDZQDg8yW14f39Pram7040+QFuc2awR0
+         nErJ/9trsXaKqbpMZsKH60OR+QFWZuxkg2ScrJSw9D4LP7IScgbHzRvIKHUZVPsNvfi3
+         FezqWyh2ifENTm49mdQgkR6JVwQXIsGOl6naKIjIdApEx5KEO9JItDLsnb5OVoB+Zw/1
+         i1gS8fewwV/3hmGuixgAdR7ulTVUVYTm68r6o9/XKDc449DmwGR4nCnEImXEFFBgLpSz
+         o9QvLYwVw90CwgQ+cXBtejbh4E7plHVGH4KmOnFKRVpMhg7KMMh5+5z5zISKe7PNKCtr
+         v67Q==
+X-Gm-Message-State: AB4q+uGBo1N0asWrRDui5+lIVfwxOILxyNPonEX9lbdPOKWJ7iMh5jeG
+	Wikc04gw8IYSUmnahYt2TeI+ygrYUOiyUNpA8UCW6wW0jxF4HAE5fMt9YPyaN+wvS+X0NZdCqHe
+	ECxo5EVxpr61Kq3iGHweplgOJnBtC5akL96R1h3b4CtBVKJvZDcI0WSc=
+X-Gm-Gg: AZFdTZc3M4XQcSmSTTWVA/BfQ1HG4uPNTFaiyW5GJTItxSdKJTdoxvyk56ECQHfHLBr
+	ELwv0NQ7h94ac8hNoKrD9JytzqvMBRiQfJp8OBDtSTjPT6OQQNWoUzP69WrGcTMFtasPltJliBV
+	VvnFyL7x8e1gXkOsS0WwflV9KiDGL4oAXe+ZQ3aCOTa9PU7r+o+9gvkXZDvF9W/q2dLIN3YewL2
+	6MkeMK4nHLKVnLoRidx/CxFGcAIfsEeUXRyeRE5fzJ9ALW1ZsUDHxYAckXhDwqDUhjf0f+uBqhF
+	1ncdFT5aSXOfLOUXn+hMGgHDdhHLzky6T06oD9JSTEhBUrN4vtt5ReUyHplm9pBS9F248tEKjRR
+	hJTC8nYEC64ZQnCWsaqWKpdqVvjhLl8nBv7Gbd5KJxPusHdEU65RwtAEKstEV+fSdIQP7DZif
+X-Received: by 2002:a05:7300:d0b0:b0:35d:4185:5395 with SMTP id 5a478bee46e88-387521988bdmr10900300eec.16.1796666713907;
+        Mon, 07 Dec 2026 10:05:13 -0800 (PST)
+X-Received: by 2002:a05:7300:d0b0:b0:35d:4185:5395 with SMTP id 5a478bee46e88-387521988bdmr10900246eec.16.1796666713037;
+        Mon, 07 Dec 2026 10:05:13 -0800 (PST)
+Received: from localhost ([50.35.35.18])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm45060307eec.5.2026.12.07.10.05.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 10:05:12 -0800 (PST)
+Date: Mon, 7 Dec 2026 10:05:09 -0800
+From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+        Catalin Marinas
+ <catalin.marinas@arm.com>,
+        Marc Zyngier <maz@kernel.org>, Will Deacon
+ <will@kernel.org>,
+        James Morse <james.morse@arm.com>,
+        Oliver Upton
+ <oliver.upton@linux.dev>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        Joey Gouly <joey.gouly@arm.com>,
+        Alexandru
+ Elisei <alexandru.elisei@arm.com>,
+        Christoffer Dall
+ <christoffer.dall@arm.com>,
+        Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+        Ganapatrao Kulkarni
+ <gankulkarni@os.amperecomputing.com>,
+        Gavin Shan <gshan@redhat.com>,
+        Shanker Donthineni <sdonthineni@nvidia.com>,
+        Alper Gun
+ <alpergun@google.com>,
+        "Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+        Emi
+ Kisanuki <fj0570is@fujitsu.com>,
+        Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Kohei Enju
+ <enju.kohei@fujitsu.com>
+Subject: Re: [PATCH v6 04/11] KVM: arm64: CCA: Add basic infrastructure for
+ creating a realm
+Message-ID: <20261207100509.00005286@oss.qualcomm.com>
+In-Reply-To: <20261204115725.45272-5-steven.price@arm.com>
+References: <20261204115725.45272-1-steven.price@arm.com>
+	<20261204115725.45272-5-steven.price@arm.com>
+Organization: Qualcomm
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -126,176 +151,163 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PEPF000001C5:EE_|CY3PR12MB9605:EE_
-X-MS-Office365-Filtering-Correlation-Id: e244ac4b-32df-449c-a467-08df548c96f7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|7416014|376014|1800799024|23010399003|11063799006|6133799003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261022105027099003|261022113327099003|261026140227099003|261021121427099003|261026121527099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	pXcziW0QQzMYtrZS01gSIsxH5N+gjN1QfVfjFyJi5IbwXJzfF+EQ3+EDE8vgKGwZ/elltKZLteZkP4a/JfBlowweLewY5673+jgPVH5YCpBW9Kj0osyqJTKOVlXHTdJtBpuW/qGVZZ+1CvjjBh6svEd1L5DAlMFIhRPtMBuwU5kjwryafyDzqEyYzw4J6tvNLAQMC0bHbMQ7cd5z4hpc+jRIaUIy7CGqDE5EGHEWrLR+Sd1tnCRgWJqz3ZFIVNcKTak6sBuJcsM5qUZhJlA1jyckWaw1vl06jaV18zEjlRP7/bObGy3zqfJLQJXrQ/BCWtJkhR23//VQYC1C40OSArFNR5cRiksOaUVAjXClco6wyjFbHZy6UuTlXJ3n+tBqZk5eNjMRe5B8H5ehAXYZ08BWxbeWi2eTrwN7tx/BMaP8hN2qNCOJQH7wxlE0IGpkGfmV3sjbHHtZvP28mQobbGW1xKWaCdEgRzpcIg8QRFvzdqn5R6Zh5dRZC3xlv8M/IhJ/SMzOPAnbpHsKZKNrVvzwatMbmaxWSjFUts6ba8T1JFyoh11q89t6wu/+YH09LoA2JuLvubYpHBowUv6S/YsNyRvAWzZvkOt2nLj+nLb85Bbyy6zuUhpOQMxVp+Dwf5BgE82/awnHR65PYTDLcv+/sK3K/PtsL6tukyFeN5UcGGzi6PnyOvptcsTIWo8P/13yJYWpXor8pZDd3yHFZA==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(7416014)(376014)(1800799024)(23010399003)(11063799006)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261022113327099003)(261026140227099003)(261021121427099003)(261026121527099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	QolWPogmOdMzXq0qfHAfrw+B2wfBZEwFp0YISKJjAUuaSdIVqexj7GcUf5ro6TC/S2Xjqt2TE0/a70iHA48yda4d61uxIvB3BnRCHNmTLDqILCRhY4v8bmR0f9Ce6u1o54BTvrED8Urb6ELOWr6/oCRKNFPKf/ytxguW5hIt3R8Efua8KN+ZshPKrpRFP/18dgL70jUmWYlSpQV7J2qpxsqa0KNeSAr3xSE/qBt9fU/QoD6iUkphdlhtmxQRuxOc9mehUUsyUNQ2417knSvSUMBTmPgZPQOFXXeUGYvaEDKT/YkPIS0Y9qfmP1YoXsSEOdjIbSSteZrg6cXOW0Yxu0NYoNoyQ78X14HycQv3JGPDu0CvlQIY5eqQul/zakw1lLOiTHoSWR2iQurtdvWvvV6QCDcc7S1o1JOu/cXJioWe/YvSPvdJQIUu0SaU4BIy
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 18:04:51.3863
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e244ac4b-32df-449c-a467-08df548c96f7
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DS4PEPF000001C5.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9605
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2MSBTYWx0ZWRfX4HIheGuBQ7S6
+ ONdE3Sx3yq783earn19cF8wto7/5b8rar4HcO36d6JV84lk0r+56fIVMAJAc9qb7LQZpRj8ib7n
+ wVg4ZvgsIzfctVJJGe2Z/638YIyPPEuCUwDsOieULnNVtC7NSbPdpRG4TefZIMXAc/jH+wbdp68
+ fgwheeWX643QpnrG6E5I3xpZSA23WgJ7XTxILngMrCO9D5ga0n9m1bFv+TYx+y1qZmPEBrOFUUS
+ R5zkr1Ap6W3ehI1EyV47xgI4n9fepKOCSx30QDxNBraygnH5hmzD4ZFUZtkM2xRkghaDKZbfjCx
+ bKHhtCoJJsQrIscGbN3rLcvPAGf6ik4oqOUOeoirVQRr3H+PNL2RPzhq/AY0cTmfDkZblX4VRXP
+ I4XO5UJK7ysOhLILsZrj6IPEf5ne17OAMXmgG7W7kmN96m/uyg1LiuIFV1zHjwDvcxeWyNx/VpL
+ 655J4ANyQD+hsa5eKuQ==
+X-Proofpoint-ORIG-GUID: g98kAEqsUiOLSqNLAFdwSSOqRe0JaM38
+X-Proofpoint-GUID: g98kAEqsUiOLSqNLAFdwSSOqRe0JaM38
+X-Authority-Analysis: v=2.4 cv=EYhd0/mC c=1 sm=1 tr=0 ts=6b16f55a cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8 a=UJGvvl4IgURAWtrpaGgA:9 a=CjuIK1q_8ugA:10
+ a=PxkB5W3o20Ba91AHUih5:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2MSBTYWx0ZWRfXy2t7SCcn0QYm
+ DSEsltaNSekoKHJJ4WzJxxGRVUgDCEXkFqQXv3ffvqVRaTkht94cDv0FZjYMwtGIwI9xtDRYZqG
+ we8WO1owv7OGcMjdvUrYrOxTB8A7C7c=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 priorityscore=1501 adultscore=0 impostorscore=0
+ bulkscore=0 phishscore=0 malwarescore=0 clxscore=1015 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070061
 
-From: Zhi Wang <zhiw@nvidia.com>
+On Fri,  4 Dec 2026 11:57:11 +0000
+Steven Price <steven.price@arm.com> wrote:
 
-vGPU memory slots need allocations at fixed offsets within usable VRAM.
-Add GpuMm::alloc_vram_range and VramBlock to own these exact allocations
-and return their storage to the buddy allocator on drop.
+> Introduce the skeleton functions for creating and destroying a realm.
+> The requested IPA size is checked against both the KVM and RMM limits.
+> 
+> The actual work of constructing the realm will be added in future
+> patches.
+> 
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-Embed AllocatedBlocks directly as a pinned field of VramBlock and return
-a pinned initializer from alloc_vram_range. This lets a caller embed the
-reservation in its owning object without a separate allocation for the
-AllocatedBlocks wrapper.
+I wondered a bit on whether it would be cleaner to move this
+is_realm checks inside the calls and then call the create and destroy
+unconditionally.  However I see that pkvm is done how you have it here
+so for local consistency fair enough.
 
-Use the buddy allocator's range validation and retain the checks for
-absolute physical address overflow and alignment.
 
-Cc: Alistair Popple <apopple@nvidia.com>
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Alok Kumar <alkumar@nvidia.com>
----
- drivers/gpu/nova-core/mm.rs      | 11 +++++
- drivers/gpu/nova-core/mm/vram.rs | 82 ++++++++++++++++++++++++++++++++
- 2 files changed, 93 insertions(+)
- create mode 100644 drivers/gpu/nova-core/mm/vram.rs
+Another little wrapping comment to tidy up if you are doing another
+spin.
 
-diff --git a/drivers/gpu/nova-core/mm.rs b/drivers/gpu/nova-core/mm.rs
-index f53886f9ed91..7183bdf8bbdf 100644
---- a/drivers/gpu/nova-core/mm.rs
-+++ b/drivers/gpu/nova-core/mm.rs
-@@ -67,6 +67,8 @@ macro_rules! impl_pfn_bounded {
- mod regs;
- pub(super) mod tlb;
- pub(super) mod vmm;
-+#[expect(dead_code)]
-+pub(crate) mod vram;
- 
- /// GPU Memory Manager - owns all core MM components.
- ///
-@@ -99,6 +101,15 @@ pub(crate) fn new(
-         })
-     }
- 
-+    /// Creates an initializer for an exact byte range relative to the buddy allocator's base.
-+    pub(crate) fn alloc_vram_range(
-+        &self,
-+        range: ops::Range<u64>,
-+        align: Alignment,
-+    ) -> impl PinInit<vram::VramBlock, Error> {
-+        vram::VramBlock::new(self.buddy(), range, align)
-+    }
-+
-     /// Access the [`GpuBuddy`] allocator.
-     pub(crate) fn buddy(&self) -> &GpuBuddy {
-         &self.buddy
-diff --git a/drivers/gpu/nova-core/mm/vram.rs b/drivers/gpu/nova-core/mm/vram.rs
-new file mode 100644
-index 000000000000..70d2eea21817
---- /dev/null
-+++ b/drivers/gpu/nova-core/mm/vram.rs
-@@ -0,0 +1,82 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-+
-+//! VRAM allocation.
-+
-+use core::ops::Range;
-+
-+use kernel::{
-+    gpu::buddy::{
-+        AllocatedBlocks,
-+        GpuBuddy,
-+        GpuBuddyAllocFlags,
-+        GpuBuddyAllocMode, //
-+    },
-+    num::casts::FromSafeCast,
-+    prelude::*,
-+    ptr::Alignment, //
-+};
-+
-+use super::PAGE_SIZE;
-+
-+/// A physically contiguous VRAM allocation.
-+///
-+/// # Invariants
-+///
-+/// `range.start <= range.end`.
-+#[pin_data]
-+pub(crate) struct VramBlock {
-+    #[pin]
-+    _blocks: AllocatedBlocks,
-+    range: Range<u64>,
-+}
-+
-+impl VramBlock {
-+    /// Creates an initializer for an exact byte range relative to the buddy allocator's base.
-+    ///
-+    /// Range and alignment validation run when the initializer executes, before reserving VRAM.
-+    pub(crate) fn new(
-+        buddy: &GpuBuddy,
-+        range: Range<u64>,
-+        align: Alignment,
-+    ) -> impl PinInit<Self, Error> {
-+        const PAGE_SIZE_ALIGN: Alignment = Alignment::new::<PAGE_SIZE>();
-+
-+        let align = if align > PAGE_SIZE_ALIGN {
-+            align
-+        } else {
-+            PAGE_SIZE_ALIGN
-+        };
-+        let base = buddy.base_offset();
-+        // Preparing this initializer retains the allocator without reserving VRAM. Inverted
-+        // ranges use a zero size here and are rejected before the initializer can run.
-+        let blocks = buddy.alloc_blocks(
-+            GpuBuddyAllocMode::Range(range.clone()),
-+            range.end.saturating_sub(range.start),
-+            align,
-+            GpuBuddyAllocFlags::default(),
-+        );
-+
-+        pin_init::pin_init_scope(move || {
-+            if range.start > range.end {
-+                return Err(EINVAL);
-+            }
-+            let start = base.checked_add(range.start).ok_or(EOVERFLOW)?;
-+            let end = base.checked_add(range.end).ok_or(EOVERFLOW)?;
-+            if !start.is_multiple_of(u64::from_safe_cast(align.as_usize())) {
-+                return Err(EINVAL);
-+            }
-+
-+            Ok(try_pin_init!(Self {
-+                _blocks <- blocks,
-+                // INVARIANT: `range.start <= range.end` was checked above.
-+                range: start..end,
-+            }))
-+        })
-+    }
-+
-+    /// Returns the range covered by this VRAM block.
-+    pub(crate) const fn range(&self) -> &Range<u64> {
-+        &self.range
-+    }
-+}
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+
+> 
+> ---
+> Changes since v4:
+> - Simplify RD teardown now that a created Realm always has an RD.
+> 
+> Changes since v3:
+> - Use the preceding destruction dispatch instead of a temporary
+>   Realm-specific check in kvm_stage2_destroy().
+> 
+> Changes since v2:
+> - Move ARM_RMM_RMI selection and rmi.o build registration here.
+>   Store the RD physical address from the outset and free SRO state
+>   on Realm teardown errors.
+> 
+> Changes since v1:
+> - Cap the Realm IPA size at the smaller KVM and RMM limit, and record
+>   the selected IPA size when initializing Realm state.
+> ---
+>  arch/arm64/include/asm/kvm_rmi.h | 23 +++++++++++++
+>  arch/arm64/kvm/Kconfig           |  1 +
+>  arch/arm64/kvm/Makefile          |  2 +-
+>  arch/arm64/kvm/arm.c             |  9 +++++
+>  arch/arm64/kvm/mmu.c             |  7 +++-
+>  arch/arm64/kvm/rmi.c             | 58 ++++++++++++++++++++++++++++++++
+>  6 files changed, 98 insertions(+), 2 deletions(-)
+>  create mode 100644 arch/arm64/kvm/rmi.c
+> 
+> diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
+> index 67f16793b4d0..4ac1af622872 100644
+> --- a/arch/arm64/include/asm/kvm_rmi.h
+> +++ b/arch/arm64/include/asm/kvm_rmi.h
+> @@ -6,6 +6,9 @@
+>  #ifndef __ASM_KVM_RMI_H
+>  #define __ASM_KVM_RMI_H
+>  
+> +#include <linux/arm-smccc-rmi.h>
+> +#include <linux/kvm.h>
+> +
+>  /**
+>   * enum realm_state - State of a Realm
+>   *
+> @@ -50,10 +53,30 @@ enum realm_state {
+>  /**
+>   * struct realm - Additional per VM data for a Realm
+>   *
+> + * @rd_phys: Physical address of the RMM-managed Realm Descriptor (RD) granule
+> + * @sro: Preallocated SRO state context for Realm MMU operations
+>   * @state: The lifetime state machine for the realm
+> + * @ia_bits: Number of valid Input Address bits in the IPA
+> + * @start_level: Starting level of the Realm Translation Table
+>   */
+>  struct realm {
+> +	phys_addr_t rd_phys;
+> +	/*
+> +	 * Reused by RTT map/unmap SRO commands. Those commands are only
+> +	 * issued from Realm stage-2 map/unmap paths while kvm->mmu_lock is
+> +	 * held for write, including Realm fault handling where
+> +	 * kvm_fault_lock() takes the write side, so concurrent use is
+> +	 * serialized.
+
+Wrap comments all the way up to 80 chars.
+	 * Reused by RTT map/unmap SRO commands. Those commands are only issued
+	 * from Realm stage-2 map/unmap paths while kvm->mmu_lock is held for 
+	 * write, including Realm fault handling where kvm_fault_lock() takes
+	 * the write side, so concurrent use is serialized.
+
+Unless you are doing something clever wrt to later changes in this patch set to
+the same comments and churn reduction in which case this is fine.
+
+> +	 */
+> +	struct rmi_sro_state *sro;
+>  	enum realm_state state;
+> +	unsigned int ia_bits;
+> +	int start_level;
+>  };
+
+
+> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> index d79e5451923d..7c22d9474a38 100644
+> --- a/arch/arm64/kvm/arm.c
+> +++ b/arch/arm64/kvm/arm.c
+> @@ -300,6 +300,13 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
+>  
+>  	bitmap_zero(kvm->arch.vcpu_features, KVM_VCPU_MAX_FEATURES);
+>  
+> +	/* Initialise the realm bits after the generic bits are enabled */
+> +	if (kvm_vm_is_realm(kvm)) {
+
+Comment at top. Almost feels like it would be nicer to push the
+check into init_realm, but that would be inconsistent with how
+pkvm is done so fine as is.
+
+> +		ret = kvm_init_realm(kvm);
+> +		if (ret)
+> +			goto err_uninit_mmu;
+> +	}
+> +
+>  	return 0;
+>  
+>  err_uninit_mmu:
+> @@ -364,6 +371,8 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
+>  
+>  	kvm_destroy_nested(kvm);
+>  	kvm_arm_teardown_hypercalls(kvm);
+> +	if (kvm_vm_is_realm(kvm))
+> +		kvm_destroy_realm(kvm);
+>  }
