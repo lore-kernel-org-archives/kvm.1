@@ -1,57 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682109;
-	b=mFk91MT1/0/cwrfOW1O8csD8HHOTm3KOX+75UNtfXJevdPUQxCcbUnkHBRsgU3Eo8nn6
-	 Hvr84CnP8kTwyLj0Xtxkoh6bHx8aRho1QyTzBrho1avAmAqVm159oBa95nOqReJtjD68r
-	 21MzGWtHOjoWEXW12dVpxzbLfQN4DzkmEhKXBll7g8mDUTc1WemSN3C+L3Y3kR4Qiy3gw
-	 nuJsn3RXS/Q6ljlge4oUankFTFOKqmbpbHt0/I8fUZSG1+Mo7u5M19G0KglMh2eqDcnIr
-	 PRxFUPP8UnSn/qk4Bq+N3RkRqTl8NHmfSuhlva+cl+YYEduDMd7tr2M5U4wN9mUbFCQ==
+	t=1796682407;
+	b=3YO2RQ6tKab/5Ey6uwYslNp8197Q6+Xfob7YYJC7F1Pe/ieOI4dLCsCMOhnGIrBwcPhL
+	 KIEpF3vb+q2wlZ6T0X/WUGtCpp7VZ+G+Q3lx4GCtYYuGdJA9EdLXOWJ0dtGHm7DIilFCQ
+	 gJAHIGNa9tGOHiKsJZ00a+41OsfhYUc5NhrilAVv8X7Y75ex2RwcHP+Cr5ZQrvLcYHNwg
+	 dJL1k6BFjcDO7fLJk3uqKHRFRH+BC3T95/dMpK4b0bwodnIUWpReMAO46z/cb4GOIc8PG
+	 AdjTTol2VrFOFVVZsaeBcUoV4g0S0bxkFh2oyhhsgwpf+QYSmqTfJFd23kjrPvDg7HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682109;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=WZ874SvvbFyYAW0m7Uf5gHpobo0HMNSAqQxAIZB7Bpc=;
-	b=VTwYyoFQCzT5xCam7VG/AkNxHtE/eWw60hi82B56Ztabc+i//wkw6k5WJTGyt2YWBATp
-	 bibgXuQwcphEd+Bubb8khMv2GzyMeQK5WyXj8zF/8xtSVFfpV7xiXZurIqgNSlkC1yOJJ
-	 6xWhaex+Z2SQrOOwbl3TKXhgG6j6tKHGCy9V1GdpkJipxUT41i5PLz6BOyBLndMtT2Mpy
-	 0oGLYUS9Mne3quhQaCDo+o6g8QOTUCulSN1zfCfqXFYca9WpUhkJBs3IkampDkGB8cKHY
-	 I4ZsqYp0yl5K90Zv1WD9m/85MOFEqL0u/8NM1PaB7yca58hMoMBIBJuif5FnO1TgKmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682407;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=YOFZj2mXsTseo/SzHOXexr2D05pp4axkQYlsHZjmnVI=;
+	b=bL/X9MaQWujQ6Lwr9Oij2eR8fkS7egNNauepa7BBGvcKMb1QH59zG+cdfquLoaWrdgrF
+	 lKX/sYvbYXov8KrKzUG8Pmhwvh2wFqDQcg1jcYLdf2xco6dQZcFCuOl73NY6Xnm5I3Ya4
+	 2a1w5BAxefJ+kMZ3Aiy62gvC3TpeyLdxhKFKhpjPJcxC+07SJ6Njfqnnco1Y1Ruvy6jNX
+	 8kQ5wgzXzvfIko5nNvdo0y5CHQolS0Z+dfKrGN4KJt9+PvkRS9+ibuy5OIE67AtAJ1j8a
+	 8iMAuUojMT4yn6sXN7fg2qiEH8gRSvSMKcboBa6BpB0NQn51gTnRdF8dNvr75reC3FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ3fCBWw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 718F7606A690;
-	Mon,  7 Dec 2026 22:21:49 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fBmR0jE4;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD261606A68B;
+	Mon,  7 Dec 2026 22:26:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD261606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQ3fCBWw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 238151F00A06;
-	Mon,  7 Dec 2026 22:21:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796682109;
-	bh=WZ874SvvbFyYAW0m7Uf5gHpobo0HMNSAqQxAIZB7Bpc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MQ3fCBWw2ZyGM/v39BnC3ft2UbJu36tyfwZpLkSwu5nWhUQhx2Bzrzi7KYDnWhHBC
-	 5R1esospnkDM3gyZ9fFxbq5Ay/qFlZROBpXDs+xuh2wmGfL86r+46pN9nz8ES3WU9k
-	 Rc/XWDXEbURqxT4BYO6ZTGDMzbUAQ770NTINmPmIZ8FlcLwrPh3snwe3csa8ZsYByx
-	 SwQl8cWMAAiFy6+BAqIHEF2ROcPVVNYmY1cMoKN1A4GcbZwXy99Y6544b5oA7RHIah
-	 cFy0zLKZj/54BL6eiLlWod/DFw4ayY72yoYMuCgfZ+0EgaQEMvNOIlPRpWjHstHENQ
-	 XdC48pM/OMORA==
-Message-ID: <sashiko-outbox-255271@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 19/34] gpu: nova-core: gsp: factor out NVKV payload
- conversion
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <6b06563ca0ad147daa5e47bc6eb5c7a6336aae04.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <6b06563ca0ad147daa5e47bc6eb5c7a6336aae04.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 22:21:46 +0000
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fBmR0jE4
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 068B71476;
+	Mon,  7 Dec 2026 14:26:42 -0800 (PST)
+Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 73F343F86F;
+	Mon,  7 Dec 2026 14:26:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796682404; bh=fhxmc4qQUZ3hY4IFspHPFGI+rnc4+H/aNG2UmHkfBfI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=fBmR0jE4m71xO3fTec/CDpd2iZ/6jR1CR7JrFj1IxO+iPxPtxMRnPi9NjUp1klqjw
+	 akykb10PoIOJ5UIgF0zG3XkXpcEcLZ4kDtO9ocbM2rthsL2UHmhs2geLT39jir8auc
+	 3XxCLjY2QjGBUheUrIAz1GuN39c/7U6nxa8b8o6U=
+Date: Mon, 7 Dec 2026 22:26:25 +0000
+From: Wei-Lin Chang <weilin.chang@arm.com>
+To: Jia He <justin.he@arm.com>, Marc Zyngier <maz@kernel.org>, 
+	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>
+Cc: nd@arm.com, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, 
+	Shuah Khan <shuah@kernel.org>, Sascha Bischoff <Sascha.Bischoff@arm.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Dan Carpenter <dan@pereq.eu>, 
+	Yao Yuan <yaoyuan@linux.alibaba.com>, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v4 1/3] KVM: arm64: Initialise vCPU state before
+ vcpu_load() in KVM_SET_VCPU_EVENTS
+Message-ID: <afsrpuxcn2s2q3to4dlrrp54ecq5tcn43qdidrpovwsd4lvbvp@6z7gtrerpnpf>
+References: <20261207142851.3709151-1-justin.he@arm.com>
+ <20261207142851.3709151-2-justin.he@arm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,110 +69,67 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207142851.3709151-2-justin.he@arm.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] gpu: nova-core: nvkv_words() takes raw slices instead of
-  MessagePayload
---
+On Mon, Dec 07, 2026 at 02:28:49PM +0000, Jia He wrote:
+> KVM_SET_VCPU_EVENTS calls vcpu_load() before the first KVM_RUN, whereas
+> arm64 only initialises sysreg_masks, trap configuration, vncr_tlb,
+> nested vGIC state, timers and PMU on the first KVM_RUN in
+> kvm_arch_vcpu_run_pid_change().
+> 
+> Running vcpu_load() before then reads unsanitised guest sysregs and
+> touches uninitialised nested state. For instance, if userspace clears
+> ID_AA64MMFR4_EL1.NV_frac to 0 (so vncr_tlb is never allocated), sets
+> HCR_EL2.NV=1 at EL1 and calls KVM_SET_VCPU_EVENTS,
+> kvm_vcpu_load_hw_mmu() queues KVM_REQ_MAP_L1_VNCR_EL2. The first
+> KVM_RUN then dereferences a NULL vncr_tlb in kvm_map_l1_vncr() with
+> preemption disabled and kvm->mmu_lock held for read:
+> 
+>   [   73.636014] Unable to handle kernel NULL pointer dereference at virtual address 0000000000000078
+>   [   73.801972] pc : kvm_map_l1_vncr+0x48/0x2d0
+>   [   73.884820] Call trace:
+>   [   73.887253]  kvm_map_l1_vncr+0x48/0x2d0 (P)
+>   [   73.891422]  check_nested_vcpu_requests+0xb8/0x168
+>   [   73.896200]  check_vcpu_requests+0x2a0/0x428
+>   [   73.900458]  kvm_arch_vcpu_ioctl_run+0x2d8/0x6d8
+>   [   73.905062]  kvm_vcpu_ioctl+0x388/0xaf0
+> 
+> In addition, for nested vCPUs, KVM_SET_VCPU_EVENTS evaluates exception
+> routing against unfinalised sysreg masks if called before the first run.
+> 
+> Extract the one-time initialisation from kvm_arch_vcpu_run_pid_change()
+> into kvm_vcpu_first_run_init(), tracked by a dedicated VCPU_HAS_RUN_ONCE
+> flag rather than vcpu->pid (which is only set by KVM_RUN). All existing
+> vcpu_has_run_once() users check whether this one-time initialisation has
+> completed rather than relying on vcpu->pid.
+> 
+> In __kvm_arm_vcpu_set_events(), return 0 early when no exception is
+> pending, validate the input before running the one-time init, and only
+> run kvm_vcpu_first_run_init() and vcpu_load()/vcpu_put() for NV vCPUs.
+> Non-NV event injection does not switch EL1/EL2 contexts or need loaded
+> hardware state; for protected VMs, running kvm_vcpu_first_run_init()
+> early would call pkvm_create_hyp_vcpu() and make pkvm_filter_vcpu_ioctl()
+> reject subsequent KVM_SET_ONE_REG/KVM_GET_ONE_REG/KVM_ARM_VCPU_INIT
+> calls with -EPERM.
 
-commit 90f643c0ec6a05176d6731ea09e2780e0962ff18
-Author: Zhi Wang <zhiw@nvidia.com>
+Given that injecting an event is not something that makes much sense
+without having the state configured, how about we do the first run init
+and load/put both unconditionally? I'd say do it outside of
+__kvm_arm_vcpu_set_events().
 
-gpu: nova-core: gsp: factor out NVKV payload conversion
+This avoids all of the changes in __kvm_arm_vcpu_set_events() and makes
+the change simpler.
 
-This commit extracts the NVKV byte-to-word conversion helper nvkv_words()
-into the gsp::nvkv module, makes gsp::nvkv pub(crate), and updates
-GspStaticInfo::read() to use it.
+Thanks,
+Wei-Lin Chang
 
-> diff --git a/drivers/gpu/nova-core/gsp/commands/gmc.rs b/drivers/gpu/nova=
--core/gsp/commands/gmc.rs
-> index 6174e9bd1f063..01d83bb66da1e 100644
-> --- a/drivers/gpu/nova-core/gsp/commands/gmc.rs
-> +++ b/drivers/gpu/nova-core/gsp/commands/gmc.rs
+> 
+> Fixes: 5651590be08a ("KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
 
-[ ... ]
-
-> @@ -146,16 +147,7 @@ impl MessageFromGsp for GspStaticInfo {
->      fn read(payload: &mut MessagePayload<'_>) -> Result<Self> {
->          let bytes =3D payload.flush_into_kvec(GFP_KERNEL)?;
-> =20
-> -        let chunks =3D bytes.chunks_exact(size_of::<u64>());
-> -        if !chunks.remainder().is_empty() {
-> -            return Err(EINVAL);
-> -        }
-> -        let mut words =3D KVVec::with_capacity(chunks.len(), GFP_KERNEL)=
-?;
-> -        for chunk in chunks {
-> -            // `chunks_exact` yields slices of exactly `size_of::<u64>()=
-` bytes.
-> -            let word =3D chunk.try_into().map_err(|_| EINVAL)?;
-> -            words.push(u64::from_le_bytes(word), GFP_KERNEL)?;
-> -        }
-> +        let words =3D nvkv_words(&bytes, &[])?;
-> =20
->          let decoder =3D Decoder::new(&words, UnknownKeyPolicy::Ignore);
->          let mut schema =3D KBox::init(GspInitResponseSchema::init(), GFP=
-_KERNEL)?;
-> diff --git a/drivers/gpu/nova-core/gsp/nvkv.rs b/drivers/gpu/nova-core/gs=
-p/nvkv.rs
-> index f81a9e60d89cd..5887a61af02af 100644
-> --- a/drivers/gpu/nova-core/gsp/nvkv.rs
-> +++ b/drivers/gpu/nova-core/gsp/nvkv.rs
-> @@ -20,11 +20,40 @@
->  use kernel::{
->      alloc::ArrayVec,
->      bitfield,
-> -    num::Bounded, //
-> +    num::Bounded,
-> +    prelude::*, //
->  };
-> =20
->  use crate::bounded_enum;
-> =20
-> +use crate::sbuffer::SBufferIter;
-> +
-> +/// Joins the two halves of a wrapped payload into the `u64` words an NV=
-KV stream is made of.
-> +///
-> +/// # Errors
-> +///
-> +/// - `EINVAL` if the combined length is not a whole number of words.
-> +/// - `ENOMEM` if the buffer cannot be allocated.
-> +pub(crate) fn nvkv_words(payload_0: &[u8], payload_1: &[u8]) -> Result<K=
-VVec<u64>> {
-> +    const WORD_SIZE: usize =3D size_of::<u64>();
-> +
-> +    // Each byte slice is at most `isize::MAX` bytes, so their sum fits =
-in `usize`.
-> +    let len =3D payload_0.len() + payload_1.len();
-> +    if len % WORD_SIZE !=3D 0 {
-> +        return Err(EINVAL);
-> +    }
-> +
-> +    let mut words =3D KVVec::with_capacity(len / WORD_SIZE, GFP_KERNEL)?;
-> +    let mut bytes =3D SBufferIter::new_reader([payload_0, payload_1]);
-> +    for _ in 0..len / WORD_SIZE {
-> +        let mut word =3D [0u8; WORD_SIZE];
-> +        bytes.read_exact(&mut word)?;
-> +        words.push(u64::from_le_bytes(word), GFP_KERNEL)?;
-> +    }
-> +
-> +    Ok(words)
-> +}
-
-[Severity: Low]
-Should nvkv_words() take &mut MessagePayload (or a generic &mut SBufferIter)
-directly instead of raw (&[u8], &[u8]) slices?
-
-MessagePayload is already a two-slice SBufferIter, and nvkv_words() wraps
-its arguments right back into one.  Taking raw slices forces callers like
-GspStaticInfo::read() to flatten payload into a temporary KVec via
-flush_into_kvec() and pass &[], causing an extra allocation and double copy.
-
-Accepting &mut MessagePayload (or &mut SBufferIter) directly and reading
-8-byte words until empty would avoid the intermediate allocation and copy.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D19
+[...]
