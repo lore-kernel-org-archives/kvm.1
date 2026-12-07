@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644690;
-	b=2kvyl7Sck6kpq0tXUeh5nl9jmMhH1SDcUtM2fOU/AeVYWY9MiAQKN3cG2c6rXE/sNKCG
-	 EccDIxMQx/JDAjZtxC8I45rmcDTmBnwpbIvVY2l/VO21vtPKFImnWrsoeUKL7dznJSapo
-	 V46YEVQX9zg2ik3OvMaTnKhvPoMeKJfONKGAuSsrltdRYUx0qAjiAQq2QjheftHuI17Mj
-	 Z40KWmInwgMh+jdN0ou35oN1GS6LjsLgpVDeglQphI8aXwmIE3+0W4uW6ZZMmxAtBffRV
-	 zDJMM0EAoV2xZMjhAdKsrRAPyJ5zfdOL/blKWtvEZtbquK1/4vn2ljqOUgTbRj1haHQ==
+	t=1796644688;
+	b=pFuyAXU3H+soIQECCV19za/JaSsFhKY6Fi5MTUnIK9brJMvYH29GBXEhidpaeD0unw/V
+	 pmK22Ddy+rZIXaYdCQVuv2FfKTs1P9QfeYOjw+7ohXhzk44LEFn7YHPYzgrTf88XCtvv0
+	 PvMvJnuxVlMyTwOGDHtyTK7WI+t1RR0vK2M1bnbfiIr78BHmaeDl/x6XNxHpcy27GCqom
+	 TByOn46+I/chTZP2Icvre9JppWgycCcSLP9tokGNENFFb+NrLxTnyaTkz3g0lzY3ZNA95
+	 geajWSo3vsYi8ocuAuA+8WFQ1HDdMM2ecR/oAgu0XOjVdwxS3f09wVyFcc1n6fjq6kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644688;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IgxHzacdZ23l3JkXLgsiJHMZIoCYeZ8OmIm3fXqQuaw=;
-	b=OLmWMP/lAz8gZZXow7jc48Xmy7tK2/4R4Oa9Xyod0G9I5AwaVg49HzbHwBiBKTJ8/vy1
-	 +ezrsKx3lpwnbquMu62D28gEXJ8X/EI0flBLW12ov0ATDtqoqx/wKJcbdHoVHjYqnpDqD
-	 NiEEIEO1t614QCCOzC/KvFZmavXnnBf+XEsdE6qKB5Uysx0GOMMUBZ5aJSs0vMPRiB5qI
-	 TuP5FCl+z2aHTjdZDfc39q+kV4nlk1jvS9G9hwpFt1W8nfOnIw+6WVQprPzHtc5/pWwdI
-	 bcBCGaiGDtlupr6BGx7EMxzJnKTOwS7RE1H4Bbd9tjlZi+xVhph00nixtP+vmGyzZ9g==
+	bh=E/Gahve7c5/erO7fFbyMTx1vyj9NIE6638sUsqQgp0E=;
+	b=wUc/Ho2RYKUDeUuYnICCo62e/DIGK+aCcRSnXQPDjIhxvXDAtwhZEERBA/HItDoR8lo8
+	 rxKKZye/cWr14xgwDMJJDxrZBMaf58TOAi6kBUF6/CH9qB7gimtUXybCQN6m3AIAUQVrm
+	 pkgM/+LnumEZ+jJjXEO8SBgkX/dbL2CeIkokiQJCl0wFkT1XW+7DISmf+NQ+vg8VuMEHC
+	 EM+ZpFOYR3Q7+CymD58/cecfCAKFizaAoAwLkFgf734RpxfoTreX222UN7U3oFBgzePT4
+	 kwTSq3EWlsKA0N1mD6M/tnBM8C1q642KLi5TxDY82RNLDxikAanMjaP90tG5LpogcOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pNXY5K8a;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oeRluTC8;
+	arc=none smtp.remote-ip=115.124.30.100
+Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5155606E46E;
-	Mon,  7 Dec 2026 11:58:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5155606E46E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8111F606D9A2;
+	Mon,  7 Dec 2026 11:58:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8111F606D9A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pNXY5K8a
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oeRluTC8
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796644687; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=IgxHzacdZ23l3JkXLgsiJHMZIoCYeZ8OmIm3fXqQuaw=;
-	b=pNXY5K8aCD9WVRhvoQsrCRf3PjS5oIliZLEOlErtcjNbrwfA78ZohIRqvGtek4MBzRVfMCLkb3OqrwNYqZv5DzORKaX7LbHqdTsL5QmlVQMPcnvWNEm+OdqQzU0lbyaHD11ARG3mADT1wjoa9DDtxKoLtQPnUx3+bVicA40M78w=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R361e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpuMf_1796644681;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpuMf_1796644681 cluster:ay36)
+	t=1796644684; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=E/Gahve7c5/erO7fFbyMTx1vyj9NIE6638sUsqQgp0E=;
+	b=oeRluTC8gCPWV/huooH5hD0z7zNhZ1+fE+FIkiknrsWMUHgA52oobLA2lY8VEbpDC+XCEDi71Uzut7rn3oQxagjkzwGshzsbpR/A7KqjR/pe7iezyyGhSZ9862B9HYHqmo6W6WESJxsv6qv0LSEYF3nbnbv91GNL+wVdlYXtfWA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R301e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGVpuMK_1796644680;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XGVpuMK_1796644680 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Mon, 07 Dec 2026 19:58:02 +0800
+          Mon, 07 Dec 2026 19:58:01 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: guanghuifeng@linux.alibaba.com
 Cc: adrian.larumbe@collabora.com,
@@ -72,9 +72,9 @@ Cc: adrian.larumbe@collabora.com,
 	wei.guo.simon@linux.alibaba.com,
 	will@kernel.org,
 	xlpang@linux.alibaba.com
-Subject: [PATCH v4 30/33] iommu/io-pgtable-arm: remove deprecated iova_to_phys wrapper
-Date: Mon,  7 Dec 2026 19:56:48 +0800
-Message-ID: <20261207115651.989223-31-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH v4 29/33] iommu/io-pgtable: selftests switch to iova_to_phys_length
+Date: Mon,  7 Dec 2026 19:56:47 +0800
+Message-ID: <20261207115651.989223-30-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
 References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
@@ -90,43 +90,132 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Remove the iova_to_phys wrapper function and .iova_to_phys assignment
-from ARM LPAE io-pgtable, as all callers now use iova_to_phys_length.
+Migrate the io-pgtable selftests to use ops->iova_to_phys_length
+instead of the deprecated ops->iova_to_phys.
+
+Both the LPAE KUnit tests and the ARMv7s boot-time selftests only need
+a single-entry translation, so pass the iova itself as last_iova and
+NULL as mapped_length to skip the length accumulation. The failure
+indication changed from a zero return to PHYS_ADDR_MAX, the sanity
+checks are updated accordingly.
 
 Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- drivers/iommu/io-pgtable-arm.c | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ drivers/iommu/io-pgtable-arm-selftests.c | 22 ++++++++++++++++------
+ drivers/iommu/io-pgtable-arm-v7s.c       | 17 +++++++++++------
+ 2 files changed, 27 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-arm.c
-index efad2c873644..00b9a6b14eb8 100644
---- a/drivers/iommu/io-pgtable-arm.c
-+++ b/drivers/iommu/io-pgtable-arm.c
-@@ -802,14 +802,6 @@ static phys_addr_t arm_lpae_iova_to_phys_length(struct io_pgtable_ops *ops,
- 	return iopte_to_paddr(d.pte, data) | iova;
- }
+diff --git a/drivers/iommu/io-pgtable-arm-selftests.c b/drivers/iommu/io-pgtable-arm-selftests.c
+index 334e70350924..ec7d78d40d5c 100644
+--- a/drivers/iommu/io-pgtable-arm-selftests.c
++++ b/drivers/iommu/io-pgtable-arm-selftests.c
+@@ -72,13 +72,18 @@ static int arm_lpae_run_tests(struct kunit *test, struct io_pgtable_cfg *cfg)
+ 		 * Initial sanity checks.
+ 		 * Empty page tables shouldn't provide any translations.
+ 		 */
+-		if (ops->iova_to_phys(ops, 42))
++		if (ops->iova_to_phys_length(ops, 42, 42, NULL) !=
++		    PHYS_ADDR_MAX)
+ 			return __FAIL(test, i);
  
--static phys_addr_t arm_lpae_iova_to_phys(struct io_pgtable_ops *ops,
--					 unsigned long iova)
--{
--	phys_addr_t phys = arm_lpae_iova_to_phys_length(ops, iova, iova, NULL);
--
--	return (phys == PHYS_ADDR_MAX) ? 0 : phys;
--}
--
- static int visit_pgtable_walk(struct io_pgtable_walk_data *walk_data, int lvl,
- 			      arm_lpae_iopte *ptep, size_t size)
- {
-@@ -1005,8 +997,7 @@ arm_lpae_alloc_pgtable(struct io_pgtable_cfg *cfg)
- 	data->iop.ops = (struct io_pgtable_ops) {
- 		.map_pages	= arm_lpae_map_pages,
- 		.unmap_pages	= arm_lpae_unmap_pages,
--		.iova_to_phys	= arm_lpae_iova_to_phys,
--		.iova_to_phys_length = arm_lpae_iova_to_phys_length,
-+		.iova_to_phys_length	= arm_lpae_iova_to_phys_length,
- 		.read_and_clear_dirty = arm_lpae_read_and_clear_dirty,
- 		.pgtable_walk	= arm_lpae_pgtable_walk,
- 	};
+-		if (ops->iova_to_phys(ops, SZ_1G + 42))
++		if (ops->iova_to_phys_length(ops, SZ_1G + 42,
++					     SZ_1G + 42, NULL) !=
++		    PHYS_ADDR_MAX)
+ 			return __FAIL(test, i);
+ 
+-		if (ops->iova_to_phys(ops, SZ_2G + 42))
++		if (ops->iova_to_phys_length(ops, SZ_2G + 42,
++					     SZ_2G + 42, NULL) !=
++		    PHYS_ADDR_MAX)
+ 			return __FAIL(test, i);
+ 
+ 		/*
+@@ -100,7 +105,9 @@ static int arm_lpae_run_tests(struct kunit *test, struct io_pgtable_cfg *cfg)
+ 					    GFP_KERNEL, &mapped))
+ 				return __FAIL(test, i);
+ 
+-			if (ops->iova_to_phys(ops, iova + 42) != (iova + 42))
++			if (ops->iova_to_phys_length(ops, iova + 42,
++						     iova + 42,
++						     NULL) != (iova + 42))
+ 				return __FAIL(test, i);
+ 
+ 			iova += SZ_1G;
+@@ -114,7 +121,8 @@ static int arm_lpae_run_tests(struct kunit *test, struct io_pgtable_cfg *cfg)
+ 			if (ops->unmap_pages(ops, iova, size, 1, NULL) != size)
+ 				return __FAIL(test, i);
+ 
+-			if (ops->iova_to_phys(ops, iova + 42))
++			if (ops->iova_to_phys_length(ops, iova + 42, iova + 42,
++						     NULL) != PHYS_ADDR_MAX)
+ 				return __FAIL(test, i);
+ 
+ 			/* Remap full block */
+@@ -122,7 +130,9 @@ static int arm_lpae_run_tests(struct kunit *test, struct io_pgtable_cfg *cfg)
+ 					   IOMMU_WRITE, GFP_KERNEL, &mapped))
+ 				return __FAIL(test, i);
+ 
+-			if (ops->iova_to_phys(ops, iova + 42) != (iova + 42))
++			if (ops->iova_to_phys_length(ops, iova + 42,
++						     iova + 42,
++						     NULL) != (iova + 42))
+ 				return __FAIL(test, i);
+ 
+ 			iova += SZ_1G;
+diff --git a/drivers/iommu/io-pgtable-arm-v7s.c b/drivers/iommu/io-pgtable-arm-v7s.c
+index 749549fa162b..00f3c8f957ad 100644
+--- a/drivers/iommu/io-pgtable-arm-v7s.c
++++ b/drivers/iommu/io-pgtable-arm-v7s.c
+@@ -867,13 +867,15 @@ static int __init arm_v7s_do_selftests(void)
+ 	 * Initial sanity checks.
+ 	 * Empty page tables shouldn't provide any translations.
+ 	 */
+-	if (ops->iova_to_phys(ops, 42))
++	if (ops->iova_to_phys_length(ops, 42, 42, NULL) != PHYS_ADDR_MAX)
+ 		return __FAIL(ops);
+ 
+-	if (ops->iova_to_phys(ops, SZ_1G + 42))
++	if (ops->iova_to_phys_length(ops, SZ_1G + 42, SZ_1G + 42,
++				     NULL) != PHYS_ADDR_MAX)
+ 		return __FAIL(ops);
+ 
+-	if (ops->iova_to_phys(ops, SZ_2G + 42))
++	if (ops->iova_to_phys_length(ops, SZ_2G + 42, SZ_2G + 42,
++				     NULL) != PHYS_ADDR_MAX)
+ 		return __FAIL(ops);
+ 
+ 	/*
+@@ -894,7 +896,8 @@ static int __init arm_v7s_do_selftests(void)
+ 				    &mapped))
+ 			return __FAIL(ops);
+ 
+-		if (ops->iova_to_phys(ops, iova + 42) != (iova + 42))
++		if (ops->iova_to_phys_length(ops, iova + 42, iova + 42,
++					     NULL) != (iova + 42))
+ 			return __FAIL(ops);
+ 
+ 		iova += SZ_16M;
+@@ -908,7 +911,8 @@ static int __init arm_v7s_do_selftests(void)
+ 		if (ops->unmap_pages(ops, iova, size, 1, NULL) != size)
+ 			return __FAIL(ops);
+ 
+-		if (ops->iova_to_phys(ops, iova + 42))
++		if (ops->iova_to_phys_length(ops, iova + 42, iova + 42,
++					     NULL) != PHYS_ADDR_MAX)
+ 			return __FAIL(ops);
+ 
+ 		/* Remap full block */
+@@ -916,7 +920,8 @@ static int __init arm_v7s_do_selftests(void)
+ 				   GFP_KERNEL, &mapped))
+ 			return __FAIL(ops);
+ 
+-		if (ops->iova_to_phys(ops, iova + 42) != (iova + 42))
++		if (ops->iova_to_phys_length(ops, iova + 42, iova + 42,
++					     NULL) != (iova + 42))
+ 			return __FAIL(ops);
+ 
+ 		iova += SZ_16M;
 -- 
 2.43.7
 
