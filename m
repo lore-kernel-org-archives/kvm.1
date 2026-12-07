@@ -1,49 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796670171;
-	b=yOek0WHmM0ToZO7KQ93oIcp6TPLQq2KyRJBQBvOgKIoYf2DsYj/pKg2G+5XlRtb8ghR1
-	 B3JYIkEAU5IKpmVuOAwhM0TtY+M/6nJnEPvhVC5jFrVtmDsnFKGJlc2lW0ZSp7nIgZSPD
-	 FCrjDRZ+baaZMe+rHO2x7y7ghBiVXr5o5kbuGOG7A/ytvTLGmF3vDoTUgAu22hwfOpLJk
-	 rJsE1UWAUHTXGBdzMRPgcmiRHFoxpwzBun57VlnmFRXRmSHMRDjhXuXyHUySQu53Wx0ZF
-	 hO7orQiBU+DHgqi+Cw/KWuTc8TeMsc4EjQoCNm+D0HiGWS8tDVsatn9Zt1qgmsUPHLw==
+	t=1796670247;
+	b=x7WiDzZoicOQrlhT3WSI1ldiXwWoR12n2s5ihu3MFAtlczTG1B1rT1Y26c7Y4L0PR9oh
+	 Q/wqccwQ+xoreMUdZldiPSU8P+7/yxsTjIYlNQlifl0/FXpAIYzaPq5k6rvBtXC/emTqx
+	 wIArwFC1ywErpSluT9aVYzIUbPsgWKsezDdu+ezBoK1zFegV5rn0MkQnfjtVz1vGwqwGm
+	 DxGGmfsVI9pIjhnp6KlnNFngs2MmlW80VpzGn2YCSllxLwviTPs1lMzLv1yedt7ske91n
+	 3DLNKLOEHfo8JKayJHFhkuCsJK6FN0lvRCJEAouzch9kjdaHbmL4r9mmM6ondfdikBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670171;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=TSR687R+/Z02Sb1fqN+J6aNPgA0musY8c5osho0jNL0=;
-	b=vSA3M3JmpctlbG17CsfWAQXfPIQaiT0V9hG8EJjcc2809FsTAQjKOYUbE/7jp9ZelAmk
-	 ORZgUC/vR7MGOpfVgcR+kIu5ya/sUqHYduwEA5JBY8CdNJYaGM8vDUsg2lA1ZGwAhnjXq
-	 8eBXA4azFbQSG7nMeqx7bvaE95Qb72NvHUTfTM7o3woWKLWy3p7euEvINz2dewHmGRMe/
-	 LOV48x8fXWb9/61z9ZF8TKNfpk2RD7C32kxksHsQ/dTVgwsSwCEaOUOkzxHtZricpXk1g
-	 FPVUspasqh2VKbg+ZoPY9vyeaYDadwi5v+qYsK9k7AHjWWL0UY/eE1ZD7LvOxm/VfTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796670247;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=juLm9/hIHDs433KVyAL/OsiqvQiOAk1m3vcxNWY5H0E=;
+	b=blHKRyG/CcG7HCVsKUeOS8Jf5c9jK+yheWtoX7D+8EcD8yCYZhGBvmwyh/Ah2+i4HlTB
+	 OYm0c4VqNYjIZ4fgQ0APv7ddXaB7pqCVj9fXZJkwvzj+uqhN2e7a4NubQtEFt4FYVCLPd
+	 eZMR88BBKBS4YLtJ9UuSFVR/kQKS/7zqmiDi5b6SqKbqYrdm3CY3VmsxICl56nCi2f0Ot
+	 5kSTfCxZkCCRKWxgjXM+HJF0DgENPOZFc9WE+5JstoAv/zZcocjJ0wo6XLQplu5LilpPo
+	 YhY7FQC+n6pQI8bRfo2tN2wKt2bNted9ReUnZy03gi2v+WopwX5dLjrc8hV+ZEf1uqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ADC3cJLy;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2E89F606A31D;
-	Mon,  7 Dec 2026 19:02:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E89F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ORbrqkd0;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F9CeZVjI;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF9B606A330
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 19:04:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF9B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ADC3cJLy
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 73066143D;
-	Mon,  7 Dec 2026 11:02:46 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 116853F632;
-	Mon,  7 Dec 2026 11:02:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796670169; bh=YA5F2ruaarN8hKoipZj5/fenuUIN1oQ1ZIYkVs3wmr4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ADC3cJLyzEAf+CkP/0+BObvaDbJkBIq3g/ME05epTc2Yl99cw6Z7NKl+j6sR197Un
-	 easjeC4ZgaZ/HTARnXBDoKhj+r/y0kayn3sV2FcE64laCqJk1IC8rIz8O0uKnlnvj0
-	 Tc/gBZnzwNJtsHn31YgBH7hktv96ixjyV/WBHSRE=
-Message-ID: <9ba53be0-ea58-4bba-8b1c-d9b1b508f75c@arm.com>
-Date: Mon, 7 Dec 2026 19:02:19 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ORbrqkd0;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F9CeZVjI
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7J0mwQ308753
+	for <kvm@vger.kernel.org>; Mon, 7 Dec 2026 19:04:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	juLm9/hIHDs433KVyAL/OsiqvQiOAk1m3vcxNWY5H0E=; b=ORbrqkd0GVQbxGXg
+	2PMwxxfJOY7/jDPVS06E2Cca26QO6tSS8BD31TsVtT3Av0K85W219VjZ0IMb0D9I
+	hiGa/IBOmcF8y6DAROlLQ/123mLk6WdxTYhDQpfK8dtesKOHouwxrtbtWK9fdyKD
+	9qoJAdDyNa2XNIs6uwf/ilb2gY5ffonDAhyqzvxvQXoI/4Mqr+4/Q7DY8nNQMwql
+	xubIhhhQmjaCeOFgxHZTHR1GpQvIAACd3cI0Ig4Fre1Me4dmEDOGh5D5JqDd2DC4
+	7EawjkTUIki7to3URVJLYx4aHV9XmtFJMWsAKC0/su9dDgX0pemMNnhCFDiMEoFU
+	Wnl4HA==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw0e9qwe-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 19:04:05 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f17334f36fso35306445ad.3
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 11:04:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796670245; x=1797275045; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=juLm9/hIHDs433KVyAL/OsiqvQiOAk1m3vcxNWY5H0E=;
+        b=F9CeZVjII0h9HT6XWcIB/dvQO//yoo//AbH9dipeLHtQCBq+NF3abDBYsR71Db2NdX
+         UapzB6n8vztcDCV/IKY76pj37x6ClpFMEk822OZzD1lCmmIMR7ejMlrb3JhLLqIICK17
+         J+pdkWT9Ch3m7SRhNQrYJ6XomWMb8K1PcAzm79sc22EEC0c9gBuO1kcI52Hj61wSqEOo
+         2daEg1qu2ovAcO96SeqOp4Wwzw8YAPyp+HS04U5sFbFVNoRHUSXjm9qgGZQ3ifoWp0XV
+         OzvxqEPShTeOpSmGwzBq+EnZSPCru+D2xhlvIE19dVDuKwjJFRB9PYjVEgao5B/f23Zu
+         6r+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796670245; x=1797275045;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=juLm9/hIHDs433KVyAL/OsiqvQiOAk1m3vcxNWY5H0E=;
+        b=XMLbuTACxhddG52GDmdhcsXCmMyyBXFoELlCNxIGlEgP7YR3tSa3JNEW6hmJqLU+/h
+         vd/n1CHoVlOOLluSjJA+U0IIRuImVf10IX4eMIjSaNrqLsOPgsv0NDiqgZ74jpeBBUvA
+         aoWRsVVvQINYOYvq9AjHp9gUbx8F5UczN2UnM27vdXVgUOPuyl5v+za/NYx5gzLuDGFN
+         IVL36Ur+OXNb3ylFQPP459/niJCHhMnzQV4/FwmeYxF0uLZOoeT3rjQ4qwZoHCbQfZb7
+         8H+cFVk0oc5nJLoId21ijisIkBE3FR3o1XOhz6UCC8ToxBP8n1Jo0y/xUkZ9mrH6lfU+
+         0Hdg==
+X-Gm-Message-State: AB4q+uGMOYv8TZBCj8k5O8PDUAjvg1aQ7tgR5M86GX9AMoid1RM7cvE1
+	bb0ixxjoxhBp54rnYcKTQmEXm0RZkG9xuqgsUGfqiaNA3RtkfYBHiKSySdpnwH31sn6MtDZyBdH
+	I5BgPuOx/yU8vz4kOffFdk7k1zlbSxbf4X5XUQjpCBP+0Qvs31nMhZjk=
+X-Gm-Gg: AZFdTZfD2pkn50UtCviUpdgWEEJXTwoUgheKJGvNIOj9eDqjDqmouQySIoWOBU4UPHt
+	LcYEGhVexfuijiiw6O3NIi71JvrgD2lnMe+e1bn2yDHUZLucgQGqJEs7tiNKJAe98IFdz372ozq
+	lUeeL5yHZJGWK7SC9gjcA/zjed1UyMweFyqAtmKQc2n08M9Hz31WAlVxiXKSkrIkd3PODmhRuRH
+	1YvwymoKyTmMCyPG6iwvfE/zKSzzepWwdYEb7zM9ccS5apVtHo4F1AaAr1G9fY0T9p8lbG7MG3Y
+	UrLzPwVpKEaupZfS1kiBPhhkr9xQuU6iF4zO198xKi5IfWFiX+QZAZIdp+liojOdGqf1FFgb7Jk
+	unF9ms99VDyTtEbBJuRVkRLCbi3pTe6wUYvd5DAc+jdb5F5raJ8zGri2l5+Yztx6oW/B+wanV
+X-Received: by 2002:a17:902:e541:b0:2f1:9311:2da0 with SMTP id d9443c01a7336-2f1ba1a5ceamr102506965ad.65.1796670245094;
+        Mon, 07 Dec 2026 11:04:05 -0800 (PST)
+X-Received: by 2002:a17:902:e541:b0:2f1:9311:2da0 with SMTP id d9443c01a7336-2f1ba1a5ceamr102506575ad.65.1796670244390;
+        Mon, 07 Dec 2026 11:04:04 -0800 (PST)
+Received: from localhost ([50.35.35.18])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c609sm54856515ad.34.2026.12.07.11.04.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 11:04:03 -0800 (PST)
+Date: Mon, 7 Dec 2026 11:03:58 -0800
+From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+        Catalin Marinas
+ <catalin.marinas@arm.com>,
+        Marc Zyngier <maz@kernel.org>, Will Deacon
+ <will@kernel.org>,
+        James Morse <james.morse@arm.com>,
+        Oliver Upton
+ <oliver.upton@linux.dev>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        Joey Gouly <joey.gouly@arm.com>,
+        Alexandru
+ Elisei <alexandru.elisei@arm.com>,
+        Christoffer Dall
+ <christoffer.dall@arm.com>,
+        Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+        Ganapatrao Kulkarni
+ <gankulkarni@os.amperecomputing.com>,
+        Gavin Shan <gshan@redhat.com>,
+        Shanker Donthineni <sdonthineni@nvidia.com>,
+        Alper Gun
+ <alpergun@google.com>,
+        "Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+        Emi
+ Kisanuki <fj0570is@fujitsu.com>,
+        Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Kohei Enju
+ <enju.kohei@fujitsu.com>
+Subject: Re: [PATCH v6 06/11] KVM: arm64: CCA: Destroy RTTs
+Message-ID: <20261207110358.00003dbf@oss.qualcomm.com>
+In-Reply-To: <20261204115725.45272-7-steven.price@arm.com>
+References: <20261204115725.45272-1-steven.price@arm.com>
+	<20261204115725.45272-7-steven.price@arm.com>
+Organization: Qualcomm
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,336 +150,203 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 02/16] dma-shared-buf: Add struct dma_shared_buf
-To: Alistair Popple <apopple@nvidia.com>,
- Karol Wachowski <karol.wachowski@linux.intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- Alex Williamson <alex@shazbot.org>, Kevin Tian <kevin.tian@intel.com>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-hardening@vger.kernel.org, kvm@vger.kernel.org, iommu@lists.linux.dev,
- Alexey Kardashevskiy <aik@amd.com>, Mina Almasry <almasrymina@google.com>,
- Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com,
- Dongwon Kim <dongwon.kim@intel.com>, Felix Kuehling
- <felix.kuehling@amd.com>, jhubbard@nvidia.com,
- Karl Mehltretter <kmehltretter@gmail.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
-References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
- <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: BkiGIyVfmSnfuwD25Bo6tUQiPd0b2XeL
+X-Authority-Analysis: v=2.4 cv=GOSdgeNK c=1 sm=1 tr=0 ts=6b170325 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=7CQSdrXTAAAA:8 a=N_T-k97jLl5lk9PFsgIA:9 a=CjuIK1q_8ugA:10
+ a=324X-CrmTo6CU4MGRt3R:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2NSBTYWx0ZWRfX6Q59uee1Bu1x
+ XIpo8oOFjgqA7IDWZj6+i2eNl/xecoCZNWbuzx8hob4RwH2b0TsDIzHXqPhTuNN7yfoZ16beHYR
+ Q0mDz6UzPzVY34x0PhXtomEUgNR+SoiF44Esq9TMBEDFplDC06ZO168m3nNlsGirV0D9q4AX+45
+ pREeSX6dS+kU35EqdB5DV69j5fHOqhxIREP1Z36d4BFeKBd9yRdgDlImNerXOWWSfpMqPzgzAfF
+ l44XWpEkQ2hDfM9nbiYiJjbM5qZAsM0mQRxbL3algFXnLzYRobgFPV6ex9FpF9/giBJY6i+G9Nh
+ wIM/z/YsFfE3EzRigDfv8WLTy+Xz31DqDBdkQAMeEO+SuRVXfr6bxd02A4UeOvRo5VDuSEzZ9ct
+ ZdCZshCtXjvWi+uAcSQY9R5JHEhHtoVgU/ENqI+Mu1IBW9bMVbnheaT75Wk2kkx1rZQNl/pqemw
+ tCKE3lZTk01+pg3z9Gw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2NSBTYWx0ZWRfX+T5ITVKcSoW6
+ uVOngAKjsZDqoQw87d7dJC2oVuJ1fUyc75IPvIjBQ4T4ouGYpleEjN5f/LQ8vyTSisBkpSRnwoL
+ 5pR5VzZuwEMAleBRRtD0zoRi2KRe0uo=
+X-Proofpoint-GUID: BkiGIyVfmSnfuwD25Bo6tUQiPd0b2XeL
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015
+ lowpriorityscore=0 bulkscore=0 suspectscore=0 adultscore=0 phishscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070065
 
-On 01/12/2026 7:06 am, Alistair Popple wrote:
-> Currently the sg_table is used by dma-buf exporters to describe the
-> range of physical addresses to map to the DMA API. This is then passed
-> directly back to importers.
+On Fri,  4 Dec 2026 11:57:13 +0000
+Steven Price <steven.price@arm.com> wrote:
+
+> The RMM owns the stage 2 page tables for a realm, and KVM must request
+> that the RMM creates/destroys entries as necessary. The physical pages
+> to store the page tables are delegated to the realm as required, and can
+> be undelegated when no longer used.
 > 
-> This is problematic for a number of reasons. It exposes exporter side
-> information to importers and doesn't have the capability to describe
-> memory that isn't backed by struct page which is what MMIO such as PCI
-> BAR needs.
+> Creating new RTTs is the easy part, destroying them is a little more
+> tricky. The result of realm_rtt_destroy() can be used to effectively
+> walk the tree and destroy the entries (undelegating pages that were
+> given to the realm).
 > 
-> Add the dma-shared-buf as a library to handle this. A new type to
-> replace the exporter's sg_table, struct dma_shared_buf, is added
-> to describe a range of physical regions for mapping by the library.
-> dma_shared_buf_map() can then be used to map this for a particular
-> device.
+> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. Unmap
+> the protected IPA half, then use REALM_TERMINATE to move the Realm to
+> ZOMBIE. Destroy non-root RTTs before destroying the RD. Unprotected
+> entries are not live and need no explicit unmap. Undelegate the root
+> RTTs only after the RD has gone away.
 > 
-> The mapping function handles either direct P2P mappings using the PCI
-> peer-to-peer core if a p2pdma provider is listed, or system memory
-> otherwise. This allows dma-buf exporters to use common logic to
-> create mappings instead of open-coding it which is hard to get right,
-> especially for P2P cases with complex routing and IOMMU requirements.
+> Signed-off-by: Steven Price <steven.price@arm.com>
 > 
-> This is kept in a file of its own as none of it depends on a DMA-buf and
-> it could be a library elsewhere.
-> 
-> Signed-off-by: Alistair Popple <apopple@nvidia.com>
-> 
-> ---
-> 
-> This is supposed to be used as a library for dma-buf exporters/importers
-> so could be moved. I don't love the name so happy for suggestions or
-> alternatives.
-> ---
->   MAINTAINERS                      |   1 +
->   drivers/dma-buf/Makefile         |   3 +-
->   drivers/dma-buf/dma-shared-buf.c | 138 +++++++++++++++++++++++++++++++++++++++
->   include/linux/dma-shared-buf.h   |  77 ++++++++++++++++++++++
->   4 files changed, 218 insertions(+), 1 deletion(-)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 84cb98ef4c49..679986e43aca 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -7879,6 +7879,7 @@ F:	include/linux/*fence.h
->   F:	include/linux/dma-buf.h
->   F:	include/linux/dma-buf/
->   F:	include/linux/dma-resv.h
-> +F:	include/linux/dma-shared-buf.h
->   F:	rust/helpers/dma-resv.c
->   F:	rust/helpers/dma_fence.c
->   F:	rust/kernel/dma_buf/
-> diff --git a/drivers/dma-buf/Makefile b/drivers/dma-buf/Makefile
-> index 523731b0f83e..ea24bd1bd75c 100644
-> --- a/drivers/dma-buf/Makefile
-> +++ b/drivers/dma-buf/Makefile
-> @@ -1,6 +1,7 @@
->   # SPDX-License-Identifier: GPL-2.0-only
->   obj-y := dma-buf.o dma-fence.o dma-fence-array.o dma-fence-chain.o \
-> -	 dma-fence-unwrap.o dma-resv.o dma-buf-mapping.o dma-buf-io.o
-> +	 dma-fence-unwrap.o dma-resv.o dma-buf-mapping.o dma-buf-io.o \
-> +	 dma-shared-buf.o
->   obj-$(CONFIG_DMABUF_HEAPS)	+= dma-heap.o
->   obj-$(CONFIG_DMABUF_HEAPS)	+= heaps/
->   obj-$(CONFIG_SYNC_FILE)		+= sync_file.o
-> diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-shared-buf.c
-> new file mode 100644
-> index 000000000000..75ab08828ee8
-> --- /dev/null
-> +++ b/drivers/dma-buf/dma-shared-buf.c
-> @@ -0,0 +1,138 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * struct dma_shared_buf. Memory described by its owner as a list of ranges, to
-> + * be mapped for whichever device needs to access it.
-> + */
-> +#include <linux/dma-shared-buf.h>
-> +#include <linux/overflow.h>
-> +#include <linux/pci-p2pdma.h>
-> +#include <linux/slab.h>
+
+One of the corner cases below took more reasoning out than I think
+it needs to.  Maybe for that unaligned last chunk an early exit
+would be better than iterating off the end and relying on the final
+call being a noop.
+
+More than possible I'm missing something though!
+
+> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+> index ee16f5364b9a..f176ea9184d7 100644
+> --- a/arch/arm64/kvm/rmi.c
+> +++ b/arch/arm64/kvm/rmi.c
+
 > +
-> +/**
-> + * dma_shared_buf_map - Map a dma_shared_buf for a device
-> + * @dev: The device to map for
-> + * @shared_buf: The memory to map
-> + * @dir: Direction of the DMA transfer
-> + *
-> + * A dma_shared_buf with a p2pdma provider goes where the P2P core directs it.
-> + * Bus addresses need no mapping at all, otherwise it is mapped through the host
-> + * bridge like system memory with DMA_ATTR_MMIO. Either way the ranges are
-> + * linked into a single IOVA when @dev has one and mapped one by one otherwise,
-> + * so the result holds one DMA range or one per range of @shared_buf.
-> + *
-> + * Nothing of @shared_buf is referenced once this returns.
-> + *
-> + * Returns: the DMA addresses, to be released with dma_shared_buf_unmap(),
-> + * or a negative error value wrapped into a pointer.
-> + */
-> +struct dma_addr_list *
-> +dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
-> +		   enum dma_data_direction dir)
+>  static int realm_create_rtt_levels(struct realm *realm,
+>  				   unsigned long ipa,
+>  				   int level,
+> @@ -143,6 +167,125 @@ static int realm_create_rtt_levels(struct realm *realm,
+>  	return ret;
+>  }
+>  
+> +static int realm_destroy_rtt_level(struct realm *realm, int level,
+> +				   unsigned long start, unsigned long end)
 > +{
-> +	struct dma_addr_list *addrs;
-> +	size_t mapped = 0;
-> +	size_t i;
-> +	int ret;
+> +	ssize_t map_size;
+> +	unsigned long addr, next_addr;
 > +
-> +	if (WARN_ON(!shared_buf->nr_ranges || shared_buf->nr_ranges > UINT_MAX))
-> +		return ERR_PTR(-EINVAL);
+> +	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
+> +		return -EINVAL;
 > +
-> +	addrs = kvzalloc(struct_size(addrs, ranges, shared_buf->nr_ranges),
-> +			 GFP_KERNEL);
-> +	if (!addrs)
-> +		return ERR_PTR(-ENOMEM);
-> +	addrs->size = shared_buf->size;
-> +	addrs->nr_ranges = shared_buf->nr_ranges;
-> +	addrs->attrs = shared_buf->attrs;
+> +	map_size = kvm_granule_size(level - 1);
+> +	if (WARN_ON(!IS_ALIGNED(start, map_size)))
+> +		return -EINVAL;
 > +
-> +	if (shared_buf->provider) {
-> +		addrs->attrs |= DMA_ATTR_MMIO;
-> +		switch (pci_p2pdma_map_type(shared_buf->provider, dev)) {
-> +		case PCI_P2PDMA_MAP_BUS_ADDR:
-> +			for (i = 0; i < shared_buf->nr_ranges; i++) {
-> +				const struct phys_vec *vec =
-> +					&shared_buf->ranges[i];
+> +	for (addr = start; addr < end; addr = next_addr) {
+
+As previous up to you but you could do
+
+	for (unsigned long addr = start;
+
+> +		phys_addr_t rtt_granule;
+> +		long ret;
+> +		unsigned long align_addr = ALIGN(addr, map_size);
 > +
-> +				addrs->ranges[i].addr =
-> +					pci_p2pdma_bus_addr_map(shared_buf->provider,
-> +								vec->paddr);
-> +				addrs->ranges[i].len = vec->len;
+> +		next_addr = ALIGN(addr + 1, map_size);
+> +
+> +		if (next_addr > end || align_addr != addr) {
+> +			/*
+> +			 * The target range is smaller than what this level
+> +			 * covers, recurse deeper.
+> +			 */
+> +			ret = realm_destroy_rtt_level(realm,
+> +						      level + 1,
+> +						      addr,
+> +						      min(next_addr, end));
+> +			if (ret)
+> +				return ret;
+> +			continue;
+
+I'm a little confused by this path. If next_addr > end is the reason we entered
+here we destroy the next level, then when we continue here we set
+addr = next_addr and there for come here again but this time addr is past end
+as well which seems odd. Maybe if this is that end (rather than the start of
+the loop where align_addr != addr applies) a break is appropriate?
+
+I assume is functionally fine as is because that extra realm_destroy_rtt_level()
+call will just be a noop.
+
+> +		}
+> +
+> +		ret = realm_rtt_destroy(realm, addr, level,
+> +					&rtt_granule, &next_addr);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		switch (RMI_RESULT_STATUS(ret)) {
+> +		case RMI_SUCCESS:
+> +			free_rtt(rtt_granule);
+> +			break;
+> +		case RMI_ERROR_RTT:
+> +			if (next_addr > addr) {
+> +				/* Missing RTT, skip */
+> +				break;
 > +			}
-> +			addrs->bus_addr = true;
-> +			return addrs;
-> +		case PCI_P2PDMA_MAP_THRU_HOST_BRIDGE:
+> +			/*
+> +			 * We destroy the RTT range for the full IPA
+
+wrap to 80 chars.
+
+> +			 * space, after everything is unmapped. Also we
+> +			 * descend down only if we cannot destroy a
+> +			 * top level RTT. Thus RMM must be able to walk
+> +			 * to the requested level. e.g., a block mapping
+> +			 * exists at L1 or L2.
+> +			 */
+> +			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
+> +				return -EBUSY;
+> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
+> +				return -EBUSY;
+> +
+> +			/*
+> +			 * The table has active entries in it, recurse deeper
+> +			 * and destroy the RTTs.
+> +			 */
+> +			next_addr = ALIGN(addr + 1, map_size);
+> +			ret = realm_destroy_rtt_level(realm,
+> +						      level + 1,
+> +						      addr,
+> +						      next_addr);
+
+wrap to 80 chars.
+
+> +			if (ret)
+> +				return ret;
+> +			/*
+> +			 * Now that the child RTTs are destroyed,
+> +			 * retry at this level.
+> +			 */
+> +			next_addr = addr;
 > +			break;
 > +		default:
-> +			ret = -EINVAL;
-> +			goto err_free;
+> +			WARN_ON(1);
+> +			return -ENXIO;
 > +		}
 > +	}
 > +
-> +	if (dma_iova_try_alloc(dev, &addrs->state, 0, shared_buf->size)) {
-> +		for (i = 0; i < shared_buf->nr_ranges; i++) {
-> +			ret = dma_iova_link(dev, &addrs->state,
-> +					    shared_buf->ranges[i].paddr, mapped,
-> +					    shared_buf->ranges[i].len, dir,
-> +					    addrs->attrs);
-> +			if (ret)
-> +				goto err_iova;
-> +			mapped += shared_buf->ranges[i].len;
-> +		}
-> +		WARN_ON_ONCE(mapped != shared_buf->size);
-> +		ret = dma_iova_sync(dev, &addrs->state, 0, mapped);
-> +		if (ret)
-> +			goto err_iova;
-> +		addrs->ranges[0].addr = addrs->state.addr;
-> +		addrs->ranges[0].len = mapped;
-> +		addrs->nr_ranges = 1;
-> +		return addrs;
-> +	}
-> +
-> +	for (i = 0; i < shared_buf->nr_ranges; i++) {
-> +		dma_addr_t addr = dma_map_phys(dev, shared_buf->ranges[i].paddr,
-> +					       shared_buf->ranges[i].len, dir,
-> +					       addrs->attrs);
-> +
-> +		ret = dma_mapping_error(dev, addr);
-> +		if (ret)
-> +			goto err_unmap;
-> +		addrs->ranges[i].addr = addr;
-> +		addrs->ranges[i].len = shared_buf->ranges[i].len;
-> +	}
-> +	return addrs;
-> +
-> +err_unmap:
-> +	while (i--)
-> +		dma_unmap_phys(dev, addrs->ranges[i].addr, addrs->ranges[i].len,
-> +			       dir, addrs->attrs);
-> +	goto err_free;
-> +err_iova:
-> +	dma_iova_destroy(dev, &addrs->state, mapped, dir, addrs->attrs);
-> +err_free:
-> +	kvfree(addrs);
-> +	return ERR_PTR(ret);
+> +	return 0;
 > +}
 > +
-> +/**
-> + * dma_shared_buf_unmap - Unmap and free the result of dma_shared_buf_map()
-> + * @dev: The device the dma_shared_buf was mapped for
-> + * @addrs: The DMA addresses it was mapped to
-> + * @dir: The direction it was mapped with
-> + */
-> +void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
-> +			  enum dma_data_direction dir)
+> +static int realm_destroy_rtts(struct kvm *kvm)
 > +{
-> +	unsigned int i;
+> +	struct realm *realm = &kvm->arch.realm;
+> +	unsigned int ia_bits = realm->ia_bits;
 > +
-> +	if (addrs->bus_addr) {
-> +		; /* Bus addresses: nothing was mapped */
-> +	} else if (dma_use_iova(&addrs->state)) {
-> +		dma_iova_destroy(dev, &addrs->state, addrs->size, dir,
-> +				 addrs->attrs);
-> +	} else {
-> +		for (i = 0; i < addrs->nr_ranges; i++)
-> +			dma_unmap_phys(dev, addrs->ranges[i].addr,
-> +				       addrs->ranges[i].len, dir, addrs->attrs);
-> +	}
-> +	kvfree(addrs);
+> +	lockdep_assert_held(&kvm->arch.config_lock);
+> +	if (WARN_ON_ONCE(!realm->stage2_unmapped))
+> +		return -EINVAL;
+> +
+> +	/* Root RTTs remain until after the RD has been destroyed. */
+> +	return realm_destroy_rtt_level(realm, realm->start_level + 1,
+> +				       0, 1UL << ia_bits);
+
+You've used BIT() for this elsewhere. Why a bare shift for this one?
+
+
 > +}
-> diff --git a/include/linux/dma-shared-buf.h b/include/linux/dma-shared-buf.h
-> new file mode 100644
-> index 000000000000..53f506e0cc85
-> --- /dev/null
-> +++ b/include/linux/dma-shared-buf.h
-> @@ -0,0 +1,77 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * struct dma_shared_buf. Memory described by its owner as a list of ranges, to
-> + * be mapped for whichever device needs to access it.
-> + */
-> +#ifndef _LINUX_DMA_SHARED_BUF_H
-> +#define _LINUX_DMA_SHARED_BUF_H
-> +
-> +#include <linux/dma-mapping.h>
-> +#include <linux/types.h>
-> +
-> +struct p2pdma_provider;
-> +
-> +/**
-> + * struct dma_shared_buf - Memory to be DMA mapped, as described by its owner
-> + * @provider: The P2P provider of all of @ranges when they are MMIO, NULL for
-> + *            system memory
-> + * @attrs: DMA attributes to map with, eg. DMA_ATTR_SKIP_CPU_SYNC when the
-> + *         owner looks after CPU cache synchronisation itself. DMA_ATTR_MMIO
-> + *         is added when there is a @provider.
-> + * @size: Sum of the range lengths
-> + * @nr_ranges: Number of entries in @ranges
-> + * @ranges: The ranges, in order
-> + */
-> +struct dma_shared_buf {
-> +	struct p2pdma_provider *provider;
-> +	unsigned long attrs;
-> +	size_t size;
-> +	size_t nr_ranges;
-> +	struct phys_vec ranges[] __counted_by(nr_ranges);
-> +};
-> +
-> +/**
-> + * struct dma_addr_range - A run of addresses in a device's DMA address space
-> + * @addr: Start of the run
-> + * @len: Length of the run in bytes
-> + */
-> +struct dma_addr_range {
-> +	dma_addr_t addr;
-> +	size_t len;
-> +};
 
-We already have an identical struct dma_vec in dmaengine.h to complement 
-phys_vec; I think we could justify hoisting that to types.h next to 
-dma_addr_t itself to complete the symmetry.
-
-Thanks,
-Robin.
-
-> +/**
-> + * struct dma_addr_list - Memory as a list of ranges of a device's DMA address
-> + *                        space
-> + * @size: Sum of the range lengths
-> + * @nr_ranges: Number of entries in @ranges
-> + * @priv: For the owner of the list, which is whoever called
-> + *        dma_shared_buf_map() or built the list itself
-> + * @state: IOVA state when the list was linked into a single IOVA
-> + * @attrs: The DMA attributes the list was mapped with
-> + * @bus_addr: True when @ranges are PCI bus addresses, which needed no mapping
-> + * @ranges: The DMA addresses covering the memory in order. For a mapped
-> + *          dma_shared_buf that is one entry per range of it, or a single
-> + *          entry when it was linked into one IOVA.
-> + *
-> + * Returned by dma_shared_buf_map() and released by dma_shared_buf_unmap(),
-> + * which is all @state, @attrs and @bus_addr are for. Anyone the owner hands
-> + * the list to reads @size, @nr_ranges and @ranges and nothing else.
-> + */
-> +struct dma_addr_list {
-> +	size_t size;
-> +	unsigned int nr_ranges;
-> +	void *priv;
-> +	struct dma_iova_state state;
-> +	unsigned long attrs;
-> +	bool bus_addr;
-> +	struct dma_addr_range ranges[] __counted_by(nr_ranges);
-> +};
-> +
-> +struct dma_addr_list *
-> +dma_shared_buf_map(struct device *dev, const struct dma_shared_buf *shared_buf,
-> +		   enum dma_data_direction dir);
-> +void dma_shared_buf_unmap(struct device *dev, struct dma_addr_list *addrs,
-> +			  enum dma_data_direction dir);
-> +
-> +#endif /* _LINUX_DMA_SHARED_BUF_H */
-> 
 
