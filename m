@@ -1,74 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796686775;
-	b=FNh1yy7iDe0DiwP+o1l3Wkmhapg+7MUqdfOAGKcTMLZI752ecOZpXzj0TD8ApcZYp5UH
-	 SYV5YTJDh1VtuxuVkgZ7j3+smXW++toisuxq0w8e8Ts+GMlW48qu21tkBtlCk5kTR3sep
-	 6CqJztW1qmAHUE+D52STbTnoXLAIVHFtIBTnjEgjUEY9FclTM7AbCp0ce7IatR/BtFBmO
-	 6ZeIRD9eGcustVDcu0KK392N/F8+4P47Yzg2uiJzfrddoNbUzLNmGf+jGhkqJ6Wpq69Rr
-	 7kfiLM+Fea2GYFludeEixZDyeQmuJwKSsZp7T1dKseYgFgTlsWTEEkm3lkM8V+Y8LSA==
+	t=1796686811;
+	b=IOusW4l2I5isnDjjCD3RsyLiR5KiTMnqHJnq4IIYKosNPR2Gce0yttOahEKP+JjpSt9c
+	 94cykHs7iybCqtaVlZgwBm0yRjO9/+lQZJnLeoJ7PSxX9wvWRP2+2Qjq4sW7NCiPaYLHn
+	 YC5uJpNLD5hwoYuA7mk7SvQ9ctCwm3OAlSa0MU+3uAPbaWotZwWMgJEPife2e0524knSh
+	 RQySb5kl5ApsxneSfqs52kecoO8qQVzf/djuGkVUVdjDRfJsPne2eXILA5iTCR3V6Fh6L
+	 K7b4x0P1/r5yFdkoW4I9L3E1yYKx2PYBeYrW0/AHI22IGagilWwjMnAtM6B7OCjAMJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796686775;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=wJif+BycU61Guhn/lC+LPPpjPyV5kGbQV5Ap2cDRQeE=;
-	b=Ri6t7eru0FrfE3iCRKTsLd/Ik5nGGCgLkBbEMZupJ+iezjSvzyR74npNGiNhHY3rwhkZ
-	 vy229aJm/azyjG8gyZxLm1rLdB8lxvRaB8zSuqwPrhJAFGZ7ybINLVz9UoDW5pe8x2L4z
-	 pkeV5poO4/h0hPiW19boK4dkuBCYMTpKEE7+aMcM9u3GZLMhjGN3bg+deI33SuIP9hOYo
-	 PaN86rTg9ULyf+FDBT8g6o6F7UDLFIwNjDAc4frb7N/wzGWiQ+fp5LFdM5G11NwsLQlHd
-	 +ZDWbZ7grqsu9vSADv7o+VyT5XO7/A0yWYV/zoe8DKoMOKlT0D3ap54fleD0rx4wNLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796686811;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=DYS5avC2lkZkMiQzKtiF1bO7mNHMLdKaGE9GvJMfGqs=;
+	b=z8QARc+c9Cjh29yAN0H7syDglm8uasXIdQ7Tc4+yEqWE7jhNvp2HwQjQmjbL8MhX+QIc
+	 nZO/s5CMXZVApYCNuI8ztuLMcwAqW4L72rQjuitcu+eWUBgNa1WvY5zFCK2WQ1oF51SZH
+	 fL+SgVKPcF2XfWyBvIlypha2moeMevI7AeHmVrNzPczBns2Bv0pWGlrVjGJDkfTlWhSlB
+	 CAI/Z1drB6DfcdbKYVOt803V/poROD17+3/T/YeQx28C0kfr5pN4+LSB7oj8PacLOo5T1
+	 EptDZr9jkNhdoXrtQwapHyG+HIIEBzx5WAzQub7btX4eXZquqI/jNa7+LMlyPxbyBzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bXBdDd4z;
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCAKSUzr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB54E606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 23:39:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB54E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C2C606A31D;
+	Mon,  7 Dec 2026 23:40:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bXBdDd4z
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0717e54b0so39779845ad.0
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 15:39:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796686774; x=1797291574; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wJif+BycU61Guhn/lC+LPPpjPyV5kGbQV5Ap2cDRQeE=;
-        b=bXBdDd4zsdJDkTRcFVHLvuI/pPxxMKuB6tKIp5b31+reBR33/6EdPqNMEScr3a2aDQ
-         /med3AGSRd0pA4GudAjcbrU4bCnOootQ+6//3AUq8rL2bLLI+e+dJGJScZ1784zVY8bK
-         bxMQsWaV6FbaifAsmFeJkMiRj81UZLENAI0507E0H6+LxkbgmSBMXh/bTKAPlzkOuNLj
-         Ho3tSTIogRaeR5xtK4AWYhULr4XabAJU8aNdzrOn5ix2HLgT1Hc45oddbtLHXS8FeUPL
-         77IvHhBfCr6tE97FzQgMBj1uMAH8k4R5AMH2rCq2/TWFu2WOhqgnAxLSmgbm6DEjzp9J
-         5ngA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796686774; x=1797291574;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wJif+BycU61Guhn/lC+LPPpjPyV5kGbQV5Ap2cDRQeE=;
-        b=V8W1smmNr+HyQXXTbgPb1P7pRqkuFw7THyMjp+VeDIxztS5hTYmI0whBkPUXz0eJG2
-         cpIgJVRdfW1bWSpXDhFgpRO2uLYjyKM+8EMXKoCJXlCnmBtm/00CcmHRCoubCxJVVEZ+
-         RTPERF+KErPB5og6D+WGUvcQfOSb4/XjGW61ICsDE29hIccAejhU+kHLl1g1YklkcLVz
-         hy+NLTRcjN/6UlYv21JfyAitA6xyFSvyoDT7MP2jz8HJhlLgTRkKXFyuXZeAD15Q5Laa
-         JGBnfLvGlwqm9mEoDJQpdMwFyij6XqzgKk4AxNHdrLfkY8Mh58gFx/evDGNttrKkpuR2
-         X4Vw==
-X-Forwarded-Encrypted: i=1; AL+hErGfx8Gaw9CmfgdMIxrpVY13UVehkuQJiFMmukFDZuPepdonchxyLaE/03YxkvFUfHI9/fw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHdbVNblyFIQMv4rSgHx3js4q4czE2nL4IsC9KQQWMiRM2BxFL
-	MWnCMIjh1Mi//swsIwuWRTn9WLiBh+WnpC10ZB5xXuBBT4diMYh/BPVbBcuc1DdB3iqmw9nqVwb
-	WkCyCTg==
-X-Received: from plbjj10.prod.google.com ([2002:a17:903:48a:b0:2f0:3cba:8a51])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:da90:b0:2ed:69b:9e76
- with SMTP id d9443c01a7336-2f1ba17776bmr113890855ad.28.1796686773924; Mon, 07
- Dec 2026 15:39:33 -0800 (PST)
-Date: Mon, 7 Dec 2026 15:39:33 -0800
-In-Reply-To: <20261207115051.152083-1-borntraeger@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCAKSUzr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1811F00936;
+	Mon,  7 Dec 2026 23:40:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796686811;
+	bh=DYS5avC2lkZkMiQzKtiF1bO7mNHMLdKaGE9GvJMfGqs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VCAKSUzrAs2W0lobdqibOmvOrx6BC+xTZcUQeJGt+KfMbhNVOE8PxFlP4LMOzj2QN
+	 mheLKe0lDhb9x+gcpYxY6nioB7aSDkc2MgDUdLxor0IAryjrXwTXBkGSIRtd/unZpq
+	 woDV+rN0izoPQfI6s5BU+LIZ9oClQM4WD4uXUwkfmGimHhE3CyxrJpylVZm3+EJWDF
+	 iwe+fS5APs8ZoBq9ChBgjBN2mJMr1XPXm87rrDqMgIKK+bACXIsgtV1YqXUku8H/d6
+	 cTlNPBF2kPVQB19sPeTl/wdftsa7JeGv1pl8u/V6OKZ2Bqh9XA3hMuz3ShZ8YmJm0s
+	 SkhaPyl9ydEPQ==
+Message-ID: <sashiko-outbox-255402@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 22/34] gpu: nova-core: vgpu: add instance
+ create/destroy
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <3b2ede9618be9da90495a7455e93738fa2ff13ef.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <3b2ede9618be9da90495a7455e93738fa2ff13ef.1796642647.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 23:40:09 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,28 +60,108 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207115051.152083-1-borntraeger@linux.ibm.com>
-Message-ID: <axdDtfjUWevtCBtK@seanjc-mac.roam.internal>
-Subject: Re: [PATCH 0/2] fix new ioeventfd testcase for s390
-From: Sean Christopherson <seanjc@google.com>
-To: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, KVM <kvm@vger.kernel.org>, 
-	Janosch Frank <frankja@linux.ibm.com>, Claudio Imbrenda <imbrenda@linux.ibm.com>, 
-	linux-s390@vger.kernel.org, Thanos Makatos <thanos.makatos@nutanix.com>, 
-	Stefan Hajnoczi <stefanha@redhat.com>, Halil Pasic <pasic@linux.ibm.com>
-Content-Type: text/plain; charset="us-ascii"
 
-On Mon, Dec 07, 2026, Christian Borntraeger wrote:
-> Sean,
-> 
-> this was a new failure in CI for linux-next and here is a fix and an LLM
-> created s390 variant.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpu: nova-core: vgpu: VRAM pool retained on failed
+  create_instance()
+- [Low] nova-core: unnecessary SharedGpuMm wrapper around Gpu::mm
+--
 
-Ugh, my bad.  I looked at the KVM side of things because I was surprised that s390
-supported IOEVENTFD, but I completely spaced the selftest.
+commit 3e7281c7984339ccc3269267225b243db257af34
+Author: Zhi Wang <zhiw@nvidia.com>
 
-> The alternative would be to skip this test on s390 and write a separate
-> testcase for s390.
+gpu: nova-core: vgpu: add instance create/destroy
 
-If you're happy with it, I'll take these on top.  The #ifdefs aren't too bad.
+This commit adds vGPU instance creation and destruction, pairing a
+pinned VRAM slot pool with an instance registry that reserves channel
+IDs and VRAM slots while keeping the pool cached after the last instance
+is removed. It also wraps Gpu::mm in SharedGpuMm so VgpuManager can
+allocate VRAM pools through it.
+
+> diff --git a/drivers/gpu/nova-core/gpu.rs b/drivers/gpu/nova-core/gpu.rs
+> index 87a88ada9e9fd..ec8c4581007c3 100644
+> --- a/drivers/gpu/nova-core/gpu.rs
+> +++ b/drivers/gpu/nova-core/gpu.rs
+
+[ ... ]
+
+> @@ -405,7 +406,8 @@ pub(crate) struct Gpu<'gpu> {
+>      ///
+>      /// Must be kept declared *before* `gsp_resources`, so that its comp=
+onents are dropped while
+>      /// the GSP is still operational.
+> -    mm: GpuMm<'gpu>,
+> +    #[pin]
+> +    mm: SharedGpuMm<'gpu>,
+>      /// BAR1 user interface for CPU access to GPU virtual memory.
+>      #[pin]
+>      bar_user: BarUser<'gpu>,
+
+[Severity: Low]
+As reported by Danilo Krummrich on v6 [1], is wrapping Gpu::mm in
+SharedGpuMm needed here?
+
+In GpuMm, buddy and tlb are already internally synchronized and accessed
+through &self; only pramin requires &mut self, and its mutable state
+(window_range and the hardware window base register) does not carry 'gpu.
+Synchronizing Pramin internally would keep GpuMm covariant and shareable
+as &GpuMm, avoiding the coarse outer SharedGpuMm mutex that serializes
+VgpuInstancePool::new() buddy allocations with other GpuMm users.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/nova-core/vgpu/instance.rs b/drivers/gpu/nova-co=
+re/vgpu/instance.rs
+> new file mode 100644
+> index 0000000000000..06a952676cf99
+> --- /dev/null
+> +++ b/drivers/gpu/nova-core/vgpu/instance.rs
+
+[ ... ]
+
+> +        if replace {
+> +            // Release the old reservation only after all its borrowers =
+are gone.
+> +            self.pool =3D None;
+> +            self.pool =3D
+> +                Some(vgpu.mm.with_locked(|mm| {
+> +                    KBox::pin_init(VgpuInstancePool::new(mm, layout), GF=
+P_KERNEL)
+> +                })?);
+> +        }
+> +        self.pool
+> +            .as_mut()
+> +            .ok_or(EIO)?
+> +            .as_mut()
+> +            .with_project(|this| this.registry.create_instance(vgpu, inf=
+o))
+> +    }
+
+[Severity: Medium]
+Can VgpuInstances::create_instance() leave a newly allocated
+VgpuVramSlotPool pinned in self.pool when creating the first instance
+fails?
+
+When replace is true, self.pool is cleared and assigned the new pool
+before registry.create_instance() runs. If allocate_instance() then fails
+(for example with EINVAL when max_instance > total_channels, or ENOSPC in
+chid_pool.reserve_ids()), the error propagates without clearing self.pool,
+pinning the full-layout VramBlock indefinitely with zero active instances
+and having already evicted any previously cached pool.
+
+Also, InstanceRegistry::create_instance() calls
+self.instances.reserve(1, GFP_KERNEL) before allocate_instance() checks
+duplicate GFID/DBDF, max_instance, and channels_per_instance, so rejected
+calls can over-allocate capacity or return ENOMEM instead of EEXIST,
+ENOSPC, or EINVAL.
+
+Validating channels_per_instance before replacing the pool, keeping the
+new pool in a local variable until registry.create_instance() succeeds,
+and running the pure checks before reserve() would avoid both issues.
+
+[1] https://lore.kernel.org/r/DNCD8960M1ZK.P9ZOHXOW58O6@kernel.org
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D22
