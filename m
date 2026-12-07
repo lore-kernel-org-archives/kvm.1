@@ -1,58 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647084;
-	b=0oL8+QN/whUKi3JKg8egq+HdPv0/AkclOcsPrzoBzyXi0X4nDtUK8j8UlNbqPE3tRNNK
-	 I1BSa1uT9vZ3KZfDImSCWbDqevOIx8xA0p4RCjOY/WxjvCRu7jgTMNEKwXR5elBLkc0sE
-	 lvjauOYPB+V0BcosctYhtXUug6rBe5DjmQBVZ+n+njodORzZLxAxPX2FJK1TY0JTU0Jzj
-	 bRCMzvHIVYbIWq3PUd6bcUN8z9WhbW+y6e7I9xv03pf17hq7C5oCnce1sBITibzYrCdRl
-	 J6ggpvhg5R5g3LJwJ0CzHD4kiwSsLa9v6n+LLPlkaPiJANTZO9H/5sechGXdx8S2Cjg==
+	t=1796647112;
+	b=eEDa0J8ef6WxdRej+c83fsqYMV8bGj2p7LvgPUSbfx4nqdEqWJDQfFT6oA3pikDGLRpA
+	 GiGTMNDlQ9uMLUbXRTAvYeworhXX4kGPCUiOHm8Kq+yEf//WP5+RcNjQX7aKN3JIqmPpY
+	 Qa9MQPupApymO4eqjMEmQd1kx7mxb0jevhWd2CdAu7eSUwV92Vdo8Wpizf55wyn+djmj7
+	 9XyKDjdC4rpR92m5LjKuiRndqnLu4DtNA4Lh3mRJYxIs3QC3ylflNbrIpb83uFxPUmeEt
+	 0z4VjPTFhrgqBzw8frRtTjVB38lDsCycJaUaAwlMqHB9WRd721szRoEJHhVPDZxL53A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647084;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=iI4a4ss7DjjGO6UBURPdzsYRrTlMQCYlpKKCs4Eizlk=;
-	b=AUnAm10kRsuDs90Z1C0zo5dctBzrOkA7Dy9HJQ7kZEqoB0sDk7nk7J3xRzoIUmXGA8ge
-	 xo2wrnp8o9srbRaelouzIGA6Kgw30FNAVkxTsgJEcjGQBZEF0lG90GPvscf3xRgWTBjyw
-	 tPMxHUHVrQlXqiV1FdMbUobU/s1tgwYUnw9mwualdlmJQ1cU1DuK9olaZclgmtjllbFJY
-	 PfSUigRkEY1p3/POpnRXdaNeKkcOsYMCM2lETFMQI8KhJYWB5sE9guJRtbUq4wej/v0X5
-	 viYpHJEribnOn54Tfn2Zra+8++F6QFldqC0D3ylc+bKsxeq4Qf47GWXvkHHowgsDCjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647112;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=p2+iXmWSydRb7GNRMpUpceBGQm/gbL5+/D4g6SbI57E=;
+	b=GUZt6w21gIC1DuNDbDrlJwnKC+hMz7mjkuEy6AOG9Np2yeo51EHND9TnX2vWvLtxjezE
+	 fRg2syzo2mGM48XnHuzga4uI5N+s2WJ3wmDl2p/VbKtp2BnI8w3NED5CTv2n3DeZ4yqiF
+	 qQEv210W5xdJKYHAXGWKPMz4M7CnFuuV2kZjVPsJdsF99H2N2vtKTJCuj7gWuxRw2GUq+
+	 XDi6Kdj/7kf0N8ujDow1QJhxQGZoMNmt93p2WaEzvspe865DxMDDz04VzeyGZ/StCjwvg
+	 0FtP69HjWJf3G6dMbGJY6FfXvxuqHtaria0nn1C39TBWOfy2bp2WGt0mBUtwBOqBhPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdkZ2045;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E0F606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 12:38:04 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="h/6HR2pE";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C661606A31F
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 12:38:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C661606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdkZ2045
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365111F00A07;
-	Mon,  7 Dec 2026 12:38:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796647084;
-	bh=iI4a4ss7DjjGO6UBURPdzsYRrTlMQCYlpKKCs4Eizlk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jdkZ2045j/ligw1Z0p15lXHJuxltNqA7qmrWPLw35y07BswlZP+IuVKHsB91p+QEe
-	 cX67ROp3GIprCAqJEEHf1DhzrORd9W1f2iYK3BV6bZhqeuHiz+E/KFw4vbLflr9+qv
-	 1nSTXVRNXplB41ByDeepKUoOihHJQw6rAJuSqjSeCcCu3jkKwpXhlFWU5YTkWBwWJR
-	 T5ROxwfHbZ0HeEP5+8E5ICCIjGgY8rNe2YTtM/AXXBSYk+B/0prrD8ZeQypXp0VCD4
-	 FDD6CP9nKu5UTAL7RcD+QFgvUgQCu8LgviimFHka21etuh/3L3krQ++vb09OUP/pOv
-	 olfGrAxQmsvGA==
-Message-ID: <sashiko-outbox-254033@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 02/33] iommu/io-pgtable-arm: add iova_to_phys_length
- in io_pgtable_ops
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-3-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-3-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:38:03 +0000
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=h/6HR2pE
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BF4141575;
+	Mon,  7 Dec 2026 04:38:27 -0800 (PST)
+Received: from [10.57.32.129] (unknown [10.57.32.129])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EDF953F7B4;
+	Mon,  7 Dec 2026 04:38:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796647110; bh=mCd2lHsxA4SLMSpVwX3bZ5WJKkIFYA0AtZaXmeeY0Zo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=h/6HR2pE4w3CcLUqxNxwHswAzjW3sMUWT1fHxV3vYKTDygutB50H1XVvGwanLhVyp
+	 +FyqVSFDC05dOKge0MdaK0kFevcz+5/hP91Dm9t36E9tfHa7eK1FyDWHkfe1Km1T4W
+	 Pt4aBx1V8tiWcN+KG+b25JV0I9+EczAGIey/Onmk=
+Message-ID: <1aa18cca-4a77-4271-9340-4b3ee47cf417@arm.com>
+Date: Mon, 7 Dec 2026 12:38:25 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,111 +52,204 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 06/11] KVM: arm64: CCA: Destroy RTTs
+To: Suzuki K Poulose <suzuki.poulose@arm.com>,
+ sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>,
+ Fuad Tabba <tabba@google.com>, Kohei Enju <enju.kohei@fujitsu.com>,
+ Gavin Shan <gshan@redhat.com>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-7-steven.price@arm.com>
+ <sashiko-outbox-249789@kernel.org>
+ <4e43aa6d-13b5-4fa0-a591-227b9b6f569f@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <4e43aa6d-13b5-4fa0-a591-227b9b6f569f@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] iommu/io-pgtable-arm: build failure with CONFIG_IOMMU_API=3Dn
-- [Low] iommu/io-pgtable: iova_to_phys_length() kernel-doc omits
-  single-entry rule
---
+On 06/12/2026 23:04, Suzuki K Poulose wrote:
+> On 04/12/2026 12:28, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 3 potential
+>> issues to consider:
+>> - [Medium] KVM: arm64: kvm_destroy_realm() leaks mmu->pgt and
+>>    last_vcpu_ran on error
+>> - [Low] KVM: arm64: mix of guard(mutex) and goto cleanup in
+>>    kvm_destroy_realm()
+>> - [Low] KVM: arm64: mismatched RMI_SUCCESS check in realm_rtt_destroy()
+>> --
+>>
+>> commit 4cf622c6d71a9932890c5983b5d74291beb02ebe
+>> Author: Steven Price <steven.price@arm.com>
+>>
+>> KVM: arm64: CCA: Destroy RTTs
+>>
+>> This commit adds helpers to unmap a Realm's protected stage-2 range and
+>> recursively destroy non-root Realm Translation Tables (RTTs) during Realm
+>> teardown, deferring kvm_free_stage2_pgd() until after the RD is destroyed
+>> and the root RTTs are undelegated.
+>>
+>>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>>> index ee16f5364b9aa..f176ea9184d7c 100644
+>>> --- a/arch/arm64/kvm/rmi.c
+>>> +++ b/arch/arm64/kvm/rmi.c
+>>> @@ -102,6 +102,30 @@ static long realm_rtt_create(struct realm *realm,
+>>>       return rmi_rtt_create(realm->rd_phys, phys, addr, level);
+>>>   }
+>>>
+>>> +/*
+>>> + * realm_rtt_destroy - Destroy an RTT at @level for @addr.
+>>> + *
+>>> + * Returns - Result of the RMI_RTT_DESTROY call, and:
+>>> + * @rtt_granule:    RTT granule, if the RTT was destroyed.
+>>> + * @next_addr:        IPA corresponding to the next possible valid
+> entry we
+>>> + *            can target
+>>> + */
+>>> +static long realm_rtt_destroy(struct realm *realm, unsigned long addr,
+>>> +                  int level, phys_addr_t *rtt_granule,
+>>> +                  unsigned long *next_addr)
+>>> +{
+>>> +    unsigned long out_rtt;
+>>> +    long ret;
+>>> +
+>>> +    ret = rmi_rtt_destroy(realm->rd_phys, addr, level,
+>>> +                  &out_rtt, next_addr);
+>>> +
+>>> +    if (ret == RMI_SUCCESS)
+>>> +        *rtt_granule = out_rtt;
+>>> +
+>>> +    return ret;
+>>> +}
+>>
+>> [ ... ]
+>>
+>>> +    for (addr = start; addr < end; addr = next_addr) {
+>>> +        phys_addr_t rtt_granule;
+>>
+>> [ ... ]
+>>
+>>> +        ret = realm_rtt_destroy(realm, addr, level,
+>>> +                    &rtt_granule, &next_addr);
+>>> +        if (ret < 0)
+>>> +            return ret;
+>>> +
+>>> +        switch (RMI_RESULT_STATUS(ret)) {
+>>> +        case RMI_SUCCESS:
+>>> +            free_rtt(rtt_granule);
+>>> +            break;
+>>
+>> [Severity: Low]
+>> This question rests on an RMM ABI detail that could not be confirmed from
+>> the kernel source: can SMC_RMI_RTT_DESTROY return a non-negative
+> RmiResult
+>> with RMI_RESULT_STATUS(ret) == RMI_SUCCESS while any upper bits are
+>> non-zero?
+>>
+> 
+> This is not true. RMI_SUCCESS doesn't have associated code. See
+> RmiResult type encodings, Section B4.6.79, RMM-v2.0-beta4
+> 
+> 
+> 
+>> If so, rmi_rtt_destroy() sets *out_rtt (switching on
+> RMI_RESULT_STATUS(ret))
+>> and returns the raw result, but realm_rtt_destroy() skips assigning
+>> *rtt_granule because it tests ret == RMI_SUCCESS.
+> realm_destroy_rtt_level()
+>> then enters case RMI_SUCCESS and passes the uninitialized stack variable
+>> rtt_granule to free_rtt(), which can corrupt memory or crash during Realm
+>> teardown.  Checking RMI_RESULT_STATUS(ret) == RMI_SUCCESS in
+>> realm_rtt_destroy() would avoid depending on the upper bits being zero.
+>>
+>> [ ... ]
+>>
+>>> @@ -352,14 +495,32 @@ void kvm_destroy_realm(struct kvm *kvm)
+>>>       struct realm *realm = &kvm->arch.realm;
+>>>       size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
+>>>
+>>> +    /*
+>>> +     * Serialize final Realm destruction with Realm creation and
+> stage-2 unmapping,
+>>> +     * which also access Realm state under config_lock.
+>>> +     */
+>>> +    guard(mutex)(&kvm->arch.config_lock);
+>>> +
+>>>       if (!kvm_realm_is_created(kvm))
+>>>           goto out_free_sro;
+>>
+>> [Severity: Low]
+>> This isn't a bug, but kvm_destroy_realm() mixes guard(mutex) with
+>> goto out_free_sro cleanup.  Should it use explicit mutex_lock() and
+>> mutex_unlock() (or scope-based cleanup for realm->sro as well) instead of
+>> mixing the two styles?
+> Ack, this is a valid coding style issue.
 
-commit a1d1c759bfbaaf7b1ee07ce25e0fbc26b1bd58ae
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Sure, I'll swap guard() for explicit mutex operations. I don't think
+scope-based cleanup works with the below changes.
 
-iommu/io-pgtable-arm: add iova_to_phys_length in io_pgtable_ops
+>>
+>>>       kvm_set_realm_state(kvm, REALM_STATE_DYING);
+>>>
+>>> +    /*
+>>> +     * REALM_DESTROY requires the realm to be non-live: all RECs
+> must have
+>>> +     * been destroyed and the root RTTs must be empty. Unmap
+> protected IPAs
+>>> +     * and destroy any non-root RTTs before tearing down the RD. The
+> root
+>>> +     * RTT pages are still owned by the RMM at this point, so keep
+> the KVM
+>>> +     * pgtable alive until after REALM_DESTROY and undelegation.
+>>> +     */
+>>> +    kvm_realm_unmap_stage2_all(kvm);
+>>> +
+>>>       if (WARN_ON(rmi_realm_terminate(realm->rd_phys, realm->sro)))
+>>>           goto out_free_sro;
+>>>
+>>> +    if (WARN_ON(realm_destroy_rtts(kvm)))
+>>> +        goto out_free_sro;
+>>> +
+>>>       if (WARN_ON(rmi_realm_destroy(realm->rd_phys, realm->sro)))
+>>>           goto out_free_sro;
+>>>       rmi_free_delegated_page(realm->rd_phys);
+>>> @@ -370,6 +531,9 @@ void kvm_destroy_realm(struct kvm *kvm)
+>>>
+>>>       kvm_set_realm_state(kvm, REALM_STATE_DEAD);
+>>>
+>>> +    /* Now that the realm is destroyed, free the entry-level RTTs. */
+>>> +    kvm_free_stage2_pgd(&kvm->arch.mmu);
+>>> +
+>>>   out_free_sro:
+>>>       kfree(realm->sro);
+>>>       realm->sro = NULL;
+>>
+>> [Severity: Medium]
+>> Does jumping to out_free_sro on teardown errors leak mmu->pgt and
+>> mmu->last_vcpu_ran?
+>>
+>> Because kvm_uninit_stage2_mmu() skips kvm_free_stage2_pgd() for created
+>> Realms, kvm_destroy_realm() is the only path that frees the host-only
+>> allocations created in kvm_init_stage2_mmu().  When
+> rmi_realm_terminate(),
+>> realm_destroy_rtts(), rmi_realm_destroy(), or rmi_undelegate_range()
+> fails,
+>> skipping kvm_free_stage2_pgd() intentionally retains the still-delegated
+>> pgt->pgd pages, but it also permanently leaks the non-delegated mmu->pgt
+>> slab object and mmu->last_vcpu_ran per-CPU allocation.
+>>
+>> Separating freeing of the host-only mmu->pgt and mmu->last_vcpu_ran
+>> allocations from freeing the delegated pgt->pgd pages would avoid leaking
+>> them on error.
+> Maybe, we could hold extra refcount on the pgd pages and the rest should
+> work fine, freeing the non-delegated resources.
 
-This commit adds the iova_to_phys_length callback to struct io_pgtable_ops
-and implements it for the ARM LPAE page table format, turning
-arm_lpae_iova_to_phys() into a wrapper around it.
+Yes that should work. It's a "should never happen" path anyway, but it
+seems easy enough to restrict the leak to only the pages the RMM won't
+return.
 
-> diff --git a/drivers/iommu/io-pgtable-arm.c b/drivers/iommu/io-pgtable-ar=
-m.c
-> index 476c0e25631af..efad2c873644a 100644
-> --- a/drivers/iommu/io-pgtable-arm.c
-> +++ b/drivers/iommu/io-pgtable-arm.c
+Thanks,
+Steve
 
-[ ... ]
-
-> @@ -776,16 +778,38 @@ static phys_addr_t arm_lpae_iova_to_phys(struct io_=
-pgtable_ops *ops,
->  		.addr =3D iova,
->  		.end =3D iova + 1,
->  	};
-> +	size_t block_size;
->  	int ret;
-> =20
->  	ret =3D __arm_lpae_iopte_walk(data, &walk_data, data->pgd, data->start_=
-level);
->  	if (ret)
-> -		return 0;
-> +		return PHYS_ADDR_MAX;
-> +
-> +	/*
-> +	 * The walk stops at the level of the entry translating @iova, its
-> +	 * block size is the mapping granularity. Only a single entry is
-> +	 * reported, the IOMMU core code continues to accumulate on top of
-> +	 * that.
-> +	 */
-> +	block_size =3D ARM_LPAE_BLOCK_SIZE(d.lvl, data);
-> +	if (mapped_length) {
-> +		size_t len =3D block_size - (iova & (block_size - 1));
-> +
-> +		*mapped_length =3D min(len, iommu_iova_range_len(iova, last_iova));
-> +	}
-
-[Severity: High]
-Does this break builds when CONFIG_IOMMU_IO_PGTABLE_LPAE=3Dy and
-CONFIG_IOMMU_API=3Dn?
-
-iommu_iova_range_len() is only defined under #ifdef CONFIG_IOMMU_API in
-include/linux/iommu.h, with no #else fallback.  IOMMU_IO_PGTABLE_LPAE does
-not select IOMMU_API (e.g., DRM_PANFROST enables it alone), so building
-io-pgtable-arm.c with CONFIG_IOMMU_API=3Dn fails with an undeclared functio=
-n.
-
-Moving iommu_iova_range_len() outside the CONFIG_IOMMU_API guard in
-include/linux/iommu.h would avoid this.
-
-[ ... ]
-
-> diff --git a/include/linux/io-pgtable.h b/include/linux/io-pgtable.h
-> index e19872e37e067..91eb3868d2d52 100644
-> --- a/include/linux/io-pgtable.h
-> +++ b/include/linux/io-pgtable.h
-> @@ -203,6 +203,16 @@ struct arm_lpae_io_pgtable_walk_data {
->   * @map_pages:    Map a physically contiguous range of pages of the same=
- size.
->   * @unmap_pages:  Unmap a range of virtually contiguous pages of the sam=
-e size.
->   * @iova_to_phys: Translate iova to physical address.
-> + * @iova_to_phys_length: Translate the iova range starting at @iova and =
-ending
-> + *			at @last_iova (inclusive) to a physical address, and
-> + *			optionally report the mapped length. Returns the physical
-> + *			address corresponding to @iova, including any offset of
-> + *			@iova within its mapping granularity, or PHYS_ADDR_MAX if
-> + *			the translation fails. When @mapped_length is non-NULL it
-> + *			is set to the number of bytes starting at @iova that map
-> + *			physically contiguously, up to the first physical
-> + *			discontiguity or @last_iova, whichever comes first. When
-> + *			@mapped_length is NULL only a single entry is translated.
-
-[Severity: Low]
-Does this kernel-doc match what arm_lpae_iova_to_phys_length() actually
-guarantees?
-
-The comment promises the full contiguous length up to the first physical
-discontiguity or last_iova when mapped_length is non-NULL, but
-arm_lpae_iova_to_phys_length() only reports the remaining length of a
-single entry.
-
-Unlike iommu_domain_ops::iova_to_phys_length in include/linux/iommu.h,
-this omits the allowance to report only one entry and let the IOMMU core
-accumulate, which could mislead direct callers of struct io_pgtable_ops.
-
-It also leaves *mapped_length unspecified when PHYS_ADDR_MAX is returned,
-whereas arm_lpae_iova_to_phys_length() leaves *mapped_length untouched.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D2
