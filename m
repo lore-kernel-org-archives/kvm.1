@@ -1,64 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.247
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666490;
-	b=Y1VuPcHnzglRn1mShnweduS6MRCBGKx/ud7GmIoE91mXTsaOb7PwcbiRNVpr17AFn4y1
-	 7HKl9I+qBSYYvVfIi0AXXUI9qjFdsxhq3iMlREVpTrm/igp3A8f8rAn5Be4gdR3UYSAkq
-	 xSUlVSqCnkRWFCbilYbyXYKN2t+GQ1Tde94cjIKs5Bln3+kgZBaFDdTkD2G6VHv7cv6Ff
-	 x5qzorsTiLhNfnIHsg/k/9IStTnMH8zFbUrRJ0iS9FczEFHqvzP+wP+gxVIf2Rzk93cLT
-	 oLWM75LFaVFFJgl/yZ/czf7Ty+WIV6HLProRXU4mExJ1KKcIdXcsBQlzfgWnUyogBsg==
+	t=1796666522;
+	b=Rsauv/jFbbSyWHhy1a1+XasZtQNt7jF5OadaXfW+SUoSuD4yIUNFrRodbCAZ7MY+FIZX
+	 4HG57SHGhMXCVZBZthOLvsX0GbN6xi9x+4uMHi5iNn7ppiPnYaRR7w5R7J8GOeFBztsr6
+	 6wliSfd1mwLczBg2XG+BXXqJlYIulrO0CC/2KDxMoPBcJq7RxJ2V9Br/rYbHGrukGPl14
+	 AEqzC4pEPQGPrkfWkLh/cwsYMBvAF47qjtaiBXcGpSpPnvBykFiBem5IqfwDdZlIxWQHg
+	 z6bW2c3JMenIiv+XkLRxJO2Mj6qUUBayCYxsWvlBGAWfDuZ6IK4xfUclkeczbClqtzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666490;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Gk+k1S+7HJmS0v+Px8D592zmcTXh8lXG8InzYLVOVwE=;
-	b=orjoN7DeG4nnSslPLv2tvzmylW+pqU8zqTaSJvAr7uUJYJbTbLo2t3F/0yYaF+h3L3Qt
-	 oav1j7eqFa2J4sEix219NHXSGl+KyAudB1E+6NX8CvElNHFsqiNabduFjmU87vThxKD0b
-	 ZOnjEjEpVT2eEwaBgriXkWtFx48Ey6JbIMzTFkh0M/nUCHuLHsBdn82Yc0nkeEPZemkOd
-	 xu0Z8VGjVGx4PJ710SdU1jPL9yhWp7PfiBOOK/22kYi3mnYta1cCfnl85FoZTRlGUIA+L
-	 NyjkQ3uGw3cM+sJsZzOWg+qRipTueARxLJN1IWwKEQKPvL+gooHG6uRq66aM6FwyjpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666522;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Reply-To:Date:Mime-Version:X-Mailer:
+	 Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=dfWjgpEjU3cXwW081o2V6ly/lNw+5YLcRRGpYP4vQ9M=;
+	b=U68qPgRkyZYcnhWKsNMfT7bcEdxr//MN2ggcrcmN+lQx72OW9zv8ZKCCoWqmdxwAo4pV
+	 dU0poBf6hTo+Ts8PhzuRw+b4ynIu4Atrm+kUgKvQqvwchNPL+AGeOvAAXrWA+jf+KqtQJ
+	 QCeneB2OVo+fTpM3q0AkAh4aT77iUcaFWEXzVxcNi3dxnXwMSBbBQV0ZDrKm3JVu87dzd
+	 JihXfLiC3JGcsDMKtQKCk5QPikKe+HrZgf20sT0mGT3HR2CyMfdi/hXx93VNdMaUumf4D
+	 8jt9g5CpJ+MOiN/TX+M+uPsraskt7SNrz0wGVFxkIFTsf5HV08GtrherqQ4JjxbXGyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QkbBdn2r;
-	arc=none smtp.remote-ip=91.218.175.247
-Received: from mta0.migadu.com (out-247.mta0.migadu.com [91.218.175.247])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="L0/A/Q2F";
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40203606A68D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 18:01:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40203606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E121606A32D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 18:02:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E121606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QkbBdn2r
-X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=n4M4pnVTUp8wGjXRyECXChZ+MvFpXUPXKsW5FLyEct4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796666488; v=1; x=1797271288;
- b=QkbBdn2r6inezlxcRUMP8Pf5AVpiLAlyr2FLFQ8cDzv6WHz8fWSNbkwrG/47j3cH1KPH8rjr
- Aedv0ahrfCXlel/HUYsGp9RrqkAVbl8W+YbfyzJzb2mG9nzNJakFZ/pFifgEC4N5uA8rx9KmVsG
- V/eYURRSq3w0gmHWNuQJttZY=
-X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ebc2689831344090;
-	Mon, 07 Dec 2026 18:01:28 +0000
-X-Mizu-Trace-ID: ebc2689831344090
-X-Migadu-Flow: FLOW_OUT
-From: Andrew Jones <andrew.jones@linux.dev>
-To: kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org
-Cc: wangxiang@iscas.ac.cn,
-	pbonzini@redhat.com,
-	thuth@redhat.com
-Subject: [kvm-unit-tests PATCH v4 11/11] riscv: Add BRS SBI requirement tests
-Date: Mon,  7 Dec 2026 19:00:17 +0100
-Message-ID: <20261207180017.421875-12-andrew.jones@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207180017.421875-1-andrew.jones@linux.dev>
-References: <20261207180017.421875-1-andrew.jones@linux.dev>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L0/A/Q2F
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b45655b428so5158853a91.0
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 10:02:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796666521; x=1797271321; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :reply-to:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dfWjgpEjU3cXwW081o2V6ly/lNw+5YLcRRGpYP4vQ9M=;
+        b=L0/A/Q2FL1CGMm8yX2JWjNd7c91eCYAwa8lYG8TIfjELU2pS2Hc+L7bTRsrmAM3ybB
+         pm2gobGyHTd2Ilcxo4czAn7tFoH9e3QP9NSmcw7zDIiTwreyF9/HIGG/SNZVrFn1KV9t
+         IDDeljz7zhZToBwgJoJu8IkkGpAtDfNuT897SbTFoj7Rh/p6C+NUQQhih9wuWiDWUXE0
+         Og8H0Sr1JWLUEO1nsyfqBGLacE/9bWQUG8o8sEhp55moL0xxT1WUeA3PO7Szq7kW03fL
+         xLzMNNxqRK+geIBVwEVY/KoJ4JidWqoGHSBvKJdAj5Ha1xpFju2BMOskqNG7ZLl5/e0R
+         6TuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796666521; x=1797271321;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :reply-to:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=dfWjgpEjU3cXwW081o2V6ly/lNw+5YLcRRGpYP4vQ9M=;
+        b=RLhhTWmbgtzxrrT+TJh4AYQ7pJJy2Z8wtriVx+7wCIAEJi8VpUscRR12htDI/W69rd
+         1jYe2kuM59qv+zx3N+eoYk9Uummsbtb5GLzIizatmw/nxi9z0Xbstq8oYbQDSBaZb5jY
+         eOwPiYDA4KkbeoNhJUO8+iPn89Tx9qKOEUpSqhrYqmJIKoUujwwJy2lpEjaWSveTCS3r
+         A0VjQO2DTPuEDkltWV9O5zPAI9d+3+EZunq+pLiv9gPBYXsJnoXk4JIDhwb1d3i+eZeX
+         /eZ94C9rw02+zDm0gFOnWUE1ug9YUiS9r2nLh8FdFpSSIJqabfPdzIdbIFUwOmqlXbZc
+         kfag==
+X-Gm-Message-State: AB4q+uFI+4KmCGCoQmVS2hTSOYjrHfSYFOqbSSfIG46nJWpTAPLhQnVQ
+	UuEAdTxU/ZK8kdPHv+ZNcKnUB3q5EOW/tjFHWpF/8VX+1rgtXTIbdp4WYLV/9AJZnf6ZXNOZ8gI
+	AMeFm5w==
+X-Received: from pjyf11.prod.google.com ([2002:a17:90a:ec8b:b0:3b3:e838:829d])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:5868:b0:3b5:2cc8:23a0
+ with SMTP id 98e67ed59e1d1-3b5e069471dmr10940905a91.41.1796666521108; Mon, 07
+ Dec 2026 10:02:01 -0800 (PST)
+Reply-To: Sean Christopherson <seanjc@google.com>
+Date: Mon,  7 Dec 2026 10:01:59 -0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -67,319 +75,70 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261207180159.28152-1-seanjc@google.com>
+Subject: [PATCH] KVM: x86/mmu: Explicitly reject fast page faults if there's
+ no memslot
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ulfar Erlingsson <ulfar@google.com>, Stefan Teodorescu <fane@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Xiang W <wangxiang@iscas.ac.cn>
+Attempt to handle page faults in the lockless "fast" path if and only if
+the fault has a memslot, as restoring access tracked SPTEs (use when A/D
+bits are disabled) can hit a NULL pointer dereference if the stars align.
+KVM normally only attempts fast handling for PRESENT+!RESERVED+WRITE faults
+and so implicitly requires the fault to have a backing memslot, but when
+A/D bits are disabled, KVM attempts to handle any !PRESENT fault in the
+fast path.
 
-Add a riscv-brs unit test for the SBI rules in the RISC-V Boot and
-Runtime Services specification:
+The fast page fault handler explicitly checks that the found SPTE is a leaf,
+shadow-present SPTE, which prevents incorrectly fixing up an MMIO SPTE, but
+that doesn't strictly guarantee the fault itself has an associated memslot.
 
-  SBI_010  spec version must be v2.0 or later
-  SBI_020  HSM must be implemented
-  SBI_030  TIME is required unless Sstc is present
-  SBI_040  IPI is required unless IMSIC is present
-  SBI_050  RFENCE is required unless IMSIC is present
-  SBI_060  PMU is required unless Sscsrind and Ssccfg are all present
-  SBI_070  DBCN is required when ACPI SPCR Interface Type is 0x15
+If the fault races with userspace creating a new memslot, then it's a
+different vCPU to see and use the new memslot to install a shadow-present
+SPTE while the fast page fault is in-flight (because memslot updates are
+guarded by SRCU).  If all of that happens, the fault is a write fault,
+*and* the newly installed mapping is a huge SPTE, then KVM will hit a NULL
+pointer dereference when trying to query if the slot has dirty logging
+enabled.
 
-Parse the extra ISA names used as skip conditions, and add the RFNC
-and PMU extension IDs needed to probe those extensions.
+Explicitly check for a memslots for all faults, even though super strictly
+speaking the manual check is only needed for the !kvm_ad_enabled case, as
+the cost of the check is a single uop (e.g. fused CMP+Jcc) and should be
+well-predicted, i.e. it's cheap hardening for the fast page fault handler.
 
-Signed-off-by: Xiang W <wangxiang@iscas.ac.cn>
-Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
+Note, fast page faults already rely on kvm_mmu_do_page_fault() pre-filling
+fault->slot for direct MMUs (fast page faults aren't supported for indirect
+MMUs).
+
+Fixes: f160c7b7bb32 ("kvm: x86: mmu: Lockless access tracking for Intel CPUs without EPT A bits.")
+Cc: stable@vger.kernel.org
+Reported-by: Ulfar Erlingsson <ulfar@google.com>
+Cc: Stefan Teodorescu <fane@google.com>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
 ---
- lib/riscv/asm/isa.h |   3 +
- lib/riscv/asm/sbi.h |   8 +-
- lib/riscv/isa.c     |  12 ++-
- riscv/Makefile      |   1 +
- riscv/riscv-brs.c   | 192 ++++++++++++++++++++++++++++++++++++++++++++
- riscv/unittests.cfg |   4 +
- 6 files changed, 215 insertions(+), 5 deletions(-)
- create mode 100644 riscv/riscv-brs.c
+ arch/x86/kvm/mmu/mmu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/riscv/asm/isa.h b/lib/riscv/asm/isa.h
-index fb3af67d3aea..6516c86937af 100644
---- a/lib/riscv/asm/isa.h
-+++ b/lib/riscv/asm/isa.h
-@@ -13,6 +13,9 @@
-  * by name not tracked here with cpu_has_extension_name()
-  */
- enum {
-+	ISA_SSAIA,
-+	ISA_SSCCFG,
-+	ISA_SSCSRIND,
- 	ISA_SSTC,
- 	ISA_MAX,
- };
-diff --git a/lib/riscv/asm/sbi.h b/lib/riscv/asm/sbi.h
-index 289a6a248855..987ea1dec6ed 100644
---- a/lib/riscv/asm/sbi.h
-+++ b/lib/riscv/asm/sbi.h
-@@ -44,13 +44,15 @@
- enum sbi_ext_id {
- 	SBI_EXT_BASE = 0x10,
- 	SBI_EXT_TIME = 0x54494d45,
--	SBI_EXT_IPI = 0x735049,
--	SBI_EXT_HSM = 0x48534d,
-+	SBI_EXT_IPI  = 0x735049,
-+	SBI_EXT_RFNC = 0x52464E43,
-+	SBI_EXT_HSM  = 0x48534d,
- 	SBI_EXT_SRST = 0x53525354,
-+	SBI_EXT_PMU  = 0x504D55,
- 	SBI_EXT_DBCN = 0x4442434E,
- 	SBI_EXT_SUSP = 0x53555350,
- 	SBI_EXT_FWFT = 0x46574654,
--	SBI_EXT_SSE = 0x535345,
-+	SBI_EXT_SSE  = 0x535345,
- 	SBI_EXT_DBTR = 0x44425452,
- };
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index b122061b1fab..c5c1a2dd6c4e 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -3688,7 +3688,7 @@ static bool page_fault_can_be_fast(struct kvm *kvm, struct kvm_page_fault *fault
+ 	 * generation number.  Refreshing the MMIO generation needs to go down
+ 	 * the slow path.  Note, EPT Misconfigs do NOT set the PRESENT flag!
+ 	 */
+-	if (fault->rsvd)
++	if (fault->rsvd || !fault->slot)
+ 		return false;
  
-diff --git a/lib/riscv/isa.c b/lib/riscv/isa.c
-index f620827c9e6b..da5c3c64b235 100644
---- a/lib/riscv/isa.c
-+++ b/lib/riscv/isa.c
-@@ -40,8 +40,16 @@ static void isa_bit(const char *name, int len, void *data)
- {
- 	struct thread_info *info = (struct thread_info *)data;
- 
--	if (isa_match("sstc", name, len))
--		set_bit(ISA_SSTC, info->isa);
-+#define ISA_MATCH_AND_SET(ext) \
-+	if (isa_match(#ext, name, len)) \
-+		set_bit(ISA_##ext, info->isa)
-+
-+	ISA_MATCH_AND_SET(SSAIA);
-+	ISA_MATCH_AND_SET(SSCCFG);
-+	ISA_MATCH_AND_SET(SSCSRIND);
-+	ISA_MATCH_AND_SET(SSTC);
-+
-+#undef ISA_MATCH_AND_SET
- }
- 
- static void isa_parse(const char *isa_string, int len, struct isa_info *info)
-diff --git a/riscv/Makefile b/riscv/Makefile
-index f90992ab0b71..8b3bb99a2195 100644
---- a/riscv/Makefile
-+++ b/riscv/Makefile
-@@ -15,6 +15,7 @@ tests += $(TEST_DIR)/sbi.$(exe)
- tests += $(TEST_DIR)/selftest.$(exe)
- tests += $(TEST_DIR)/sieve.$(exe)
- tests += $(TEST_DIR)/isa-dbltrp.$(exe)
-+tests += $(TEST_DIR)/riscv-brs.$(exe)
- 
- all: $(tests)
- 
-diff --git a/riscv/riscv-brs.c b/riscv/riscv-brs.c
-new file mode 100644
-index 000000000000..8dd469d9d55b
---- /dev/null
-+++ b/riscv/riscv-brs.c
-@@ -0,0 +1,192 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * RISC-V BRS SBI requirement tests
-+ *
-+ * Copyright (C) 2026, Institute of Software, CAS., Xiang W <wangxiang@iscas.ac.cn>
-+ */
-+
-+#include <libcflat.h>
-+#include <devicetree.h>
-+#include <asm/sbi.h>
-+#include <asm/isa.h>
-+#include <asm/smp.h>
-+#include <acpi.h>
-+
-+static void check_sbi_010(void)
-+{
-+	struct sbiret ret;
-+	unsigned long major, minor;
-+
-+	report_prefix_push("SBI_010");
-+
-+	ret = sbi_get_spec_version();
-+	if (ret.error) {
-+		report_fail("sbi_get_spec_version failed with %ld", ret.error);
-+	} else {
-+		major = ret.value >> SBI_SPEC_VERSION_MAJOR_SHIFT;
-+		major = major & SBI_SPEC_VERSION_MAJOR_MASK;
-+		minor = ret.value & SBI_SPEC_VERSION_MINOR_MASK;
-+
-+		report(sbi_mk_version(major, minor) >= sbi_mk_version(2, 0),
-+			"SBI spec version is v2.0 or later (current %lu.%lu)", major, minor);
-+	}
-+
-+	report_prefix_pop();
-+}
-+
-+static void check_sbi_020(void)
-+{
-+	report_prefix_push("SBI_020");
-+	report(sbi_probe(SBI_EXT_HSM), "HSM extension is implemented");
-+	report_prefix_pop();
-+}
-+
-+static void check_sbi_030(void)
-+{
-+	int cpu;
-+	bool has = true;
-+
-+	report_prefix_push("SBI_030");
-+
-+	for_each_present_cpu(cpu) {
-+		if (!cpu_has_extension(cpu, ISA_SSTC)) {
-+			has = false;
-+			break;
-+		}
-+	}
-+
-+	if (has)
-+		report_skip("Sstc is present, TIME is not mandated");
-+	else
-+		report(sbi_probe(SBI_EXT_TIME), "TIME extension is implemented");
-+
-+	report_prefix_pop();
-+}
-+
-+static void check_sbi_040(void)
-+{
-+	int cpu;
-+	bool has = true;
-+
-+	report_prefix_push("SBI_040");
-+
-+	for_each_present_cpu(cpu) {
-+		if (!cpu_has_extension(cpu, ISA_SSAIA)) {
-+			has = false;
-+			break;
-+		}
-+		if (cpus[cpu].imsic_pa == INVALID_PHYS_ADDR) {
-+			has = false;
-+			break;
-+		}
-+	}
-+
-+	if (has)
-+		report_skip("IMSIC is present, IPI is not mandated");
-+	else
-+		report(sbi_probe(SBI_EXT_IPI), "IPI extension is implemented");
-+
-+	report_prefix_pop();
-+}
-+
-+static void check_sbi_050(void)
-+{
-+	int cpu;
-+	bool has = true;
-+
-+	report_prefix_push("SBI_050");
-+
-+	for_each_present_cpu(cpu) {
-+		if (!cpu_has_extension(cpu, ISA_SSAIA)) {
-+			has = false;
-+			break;
-+		}
-+		if (cpus[cpu].imsic_pa == INVALID_PHYS_ADDR) {
-+			has = false;
-+			break;
-+		}
-+	}
-+
-+	if (has)
-+		report_skip("IMSIC is present, RFENCE is not mandated");
-+	else
-+		report(sbi_probe(SBI_EXT_RFNC), "RFENCE extension is implemented");
-+
-+	report_prefix_pop();
-+}
-+
-+static void check_sbi_060(void)
-+{
-+	int cpu;
-+	bool has = true;
-+
-+	report_prefix_push("SBI_060");
-+
-+	for_each_present_cpu(cpu) {
-+		if (!cpu_has_extension(cpu, ISA_SSCSRIND)) {
-+			has = false;
-+			break;
-+		}
-+		if (!cpu_has_extension(cpu, ISA_SSCCFG)) {
-+			has = false;
-+			break;
-+		}
-+	}
-+
-+	if (has) {
-+		/*
-+		 * TODO: OE_SBI_060_010 also requires Smcsrind and Smcdeleg,
-+		 * but they are M-mode extensions and not present in the S-mode
-+		 * ISA string (DT or RHCT). Revisit if BRS clarifies how to detect them.
-+		 */
-+		report_skip("Sscsrind and Ssccfg are present, PMU is not mandated");
-+	} else {
-+		report(sbi_probe(SBI_EXT_PMU), "PMU extension is implemented");
-+	}
-+
-+	report_prefix_pop();
-+}
-+
-+static void check_sbi_070(void)
-+{
-+	report_prefix_push("SBI_070");
-+
-+	if (acpi_available()) {
-+#ifdef CONFIG_EFI
-+		struct spcr_descriptor *spcr;
-+
-+		spcr = find_acpi_table_addr(SPCR_SIGNATURE);
-+		if (spcr == NULL) {
-+			report_skip("SPCR is not present, DBCN is not mandated");
-+		} else {
-+			if (spcr->interface_type == 0x15) {
-+				report(sbi_probe(SBI_EXT_DBCN), "DBCN extension is implemented");
-+			} else {
-+				report_skip("SPCR interface type is %#x (not 0x15), DBCN is not mandated",
-+					    spcr->interface_type);
-+			}
-+		}
-+#else
-+		report_skip("ACPI not available, DBCN is not mandated");
-+#endif
-+	} else {
-+		report_skip("ACPI not available, DBCN is not mandated");
-+	}
-+
-+	report_prefix_pop();
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	report_prefix_push("riscv-brs");
-+
-+	check_sbi_010();
-+	check_sbi_020();
-+	check_sbi_030();
-+	check_sbi_040();
-+	check_sbi_050();
-+	check_sbi_060();
-+	check_sbi_070();
-+
-+	return report_summary();
-+}
-diff --git a/riscv/unittests.cfg b/riscv/unittests.cfg
-index 9e9f58d9c406..990f03db0385 100644
---- a/riscv/unittests.cfg
-+++ b/riscv/unittests.cfg
-@@ -22,3 +22,7 @@ groups = sbi
- [dbltrp]
- file = isa-dbltrp.flat
- groups = isa sbi
-+
-+[riscv-brs]
-+file = riscv-brs.flat
-+groups = riscv-brs nodefault
+ 	/*
+
+base-commit: 73babb8397f9ace7df58c591966e11d176edb5d3
 -- 
-2.56.1
+2.56.1.987.g2ec0ab4260-goog
 
