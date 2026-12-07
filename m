@@ -1,58 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648347;
-	b=jy8kYwjv7vxFHrb5rsGxNQpp9ZTFFZ7KxS12J4LXjdKt8GuuZu2mcZ3WRXmbWHosu6pX
-	 VTizY/bFTIKikD4xkAc0qRAWb8/5QzppRJDjN0sLIofZE2OYL/uOpq4zLmVrhHKfmfeG+
-	 yqKRGVZ5CzLYes8uwwCiorGYsQZgz2dy/kPfQGUf6kEMWdJwg4Ss0bnmCBbb8wIeJCmLR
-	 B7NdQhZHmyHaMwaROCHOqXE/H74UPMIIvS38SGa3k2Qx9L2Er20t4jQ6KJW7Pz9d4Im6q
-	 CW2CajAfzN2V6eQDcoVpovR1WACE6Yigzi/MWtYLYMyXR6Yj990mH+KFiTgTgXVS3Ag==
+	t=1796648546;
+	b=AkmfWkQiK16cmY+8whGnuFEc7Bhbaa+WwIKELeuvzhyX0+5ALX6OwsQhcG+FdxIoyalV
+	 B/0bjfjR7cufMApC+o4qaQrmiA/EDtZ347VXNLpWK5a50VE8YTPpOZkMu16XLO5/RUVeI
+	 QQ/kpNh5GVeVztW/6BfQjF6pQdaI3xFT8kavIvfilTSJX1IAuMb6IpAuqUEFgvLJFft6x
+	 77XPixYleFXtZPv1+WToQ3k0UNAY58856xpd1d8IZwSGHZ6fksXVukNWdL04ndwqhJjkz
+	 9nyAFwDERZsVqGixjJUGRVdzogfIXStG2EsC2F7CVNYEU3xF6P0GelbS4ASbZcuv9Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648347;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=xUHJ6paJ93LieVtkUzza5l3MyE+R5Cqv0BsFIsSsIXo=;
-	b=HRVumQ3BaLSfN3tMx09aFhkJAM7bZDNAFSK/0ec94ftxA0tDYt6xuat5RF4y7n1jyWjD
-	 G+AtkBGEDM+Su8syncaytWNV4FQPY/l7YH9o8XypB+r+zFR8+oIYzzLdEWqpRJryW4HRp
-	 8u9tksDJse3eZAISwHjNmUBHI8epTrmdLcgxsStqIUEx0tlPq4XB5xeeldF1Fnymo3wWa
-	 aw4pN/nTjY2xCCc7HDBECNjSDUZ2JM0dk4RSCirN799SMCZLjpdnZqJblPIiCXrZDCB+l
-	 IbLa2iVaUOcFOKFZmyvYd5mSnE3uYpBLqUOEVf0PeV6H0CbMNXDT1CdrWvuO78Qx1nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648546;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=0RBi0NiyF9z8qGTNCLNN3gdZqoE/B07KQ8zQwVuqHLA=;
+	b=T6Yl6myPB0n4aH1VIAe41TUDqLNJ7qwXI38wueTQEN3pxmlWY09zp3tdAGlsnnO0rBal
+	 tOFRfeoVz8uzXMF74ksSkr0nzMrzIqlAwQevL2y4loj02BnesKIJRs6TIKfbYDCFWLXth
+	 zAVMepTMR6cVOKUNMmJi3oJuoxAnlPvnUZA9Qtx6RQ2IMNXRlssoxeXsSdLkjyyc10MFD
+	 2KtJdpR+Ja0X9yxdD3W2qZV1wZAwQpb8Nm4wjanzFC7j21Of7Ks/aRzd2h0IxAIAqE0o+
+	 vde2swzQddaH/VTFq45jJUc8BFhX+1BfNEiJ2Zu0hQPfa3kd8SjT/aMzEPKsv0gWa4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVbgiBxS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=j4D8r4Y4;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3105E606A332
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 12:59:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF74E606A31D;
+	Mon,  7 Dec 2026 13:02:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF74E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LVbgiBxS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74671F00936;
-	Mon,  7 Dec 2026 12:59:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648347;
-	bh=xUHJ6paJ93LieVtkUzza5l3MyE+R5Cqv0BsFIsSsIXo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LVbgiBxSN3yzPzE9URwzOAPk6kQw+a/Wxl/QWngK7mo+yWJshU9k6tvjDdOdAMSp3
-	 N0avI6SQ6GktgXJbAxLq59KrzCRc9xVvq7N6e4afp2xAoAEFgmC4PeQCdTlh8OmyYK
-	 mUubhdVoLsTwAdQNFymEDLM7HV7lEK9QmgyLe8M0kOVggs+a8OAvubvxgyEqIgiPk4
-	 6JHWa9PmjjekgmM0YlA6hjVMJwIg1lMumHdR8A9lIj3vJ2tCBpYIckQ+fhHnWPAzsk
-	 LCsxDcAjLTS/9Xgr6vp9UF3TKEKR+whDd8XQfVUDPPXmQRA7d129FYng9Xu5Ak6nvk
-	 OY8YcwgyU9iVw==
-Message-ID: <sashiko-outbox-254078@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 03/33] iommu/io-pgtable-arm-v7s: add
- iova_to_phys_length in io_pgtable_ops
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-4-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-4-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 12:59:06 +0000
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=j4D8r4Y4
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AV94J1900023;
+	Mon, 7 Dec 2026 13:02:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=0RBi0N
+	iyF9z8qGTNCLNN3gdZqoE/B07KQ8zQwVuqHLA=; b=j4D8r4Y4bm65AGgN5JXtfN
+	0kfKjvoQbzFEDcVKQU7LIvvrFvJ3FMVTIKvTX3tSdoWdTSE65Q2Tt9Bn8A45WuJM
+	r72RuTJ/YJ7qtYZAfgNEWO3lDE8RtoKMuM/6Lj4qyP790vHmTVEbz/vSxoOLoscb
+	l0vWcnkaOhG4yCPvl29uSPNLluXq+tP2T3Yy+yI7DCHvBF7inlc1OyTZkS1E4a0a
+	fdRp8fLccjwKq8CYU8TeQ1tOioNixZ9zdTuhNXhstaHc0Dr0/RhcBrsZF8bIbpQ+
+	lDK5EEC38rq3eBJbbBtNNn2+DX3M8byExeJjwtUWzoazP+xJyDMq0vQQyD+nEurA
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jc92c8spj-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 13:02:18 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AZ3b91243714;
+	Mon, 7 Dec 2026 13:02:17 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5gvynm-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 13:02:17 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7D1Nwd26018520
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 13:01:23 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D5DE758058;
+	Mon,  7 Dec 2026 13:02:15 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 673945805D;
+	Mon,  7 Dec 2026 13:02:14 +0000 (GMT)
+Received: from p-imbrenda (unknown [9.68.31.243])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 13:02:14 +0000 (GMT)
+Date: Mon, 7 Dec 2026 14:02:10 +0100
+From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+To: Janosch Frank <frankja@linux.ibm.com>
+Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, borntraeger@de.ibm.com,
+        david@kernel.org, nrb@linux.ibm.com, gra@linux.ibm.com,
+        seiden@linux.ibm.com
+Subject: Re: [PATCH v2 1/5] KVM: s390: Only allocate page table when cmma is
+ enabled
+Message-ID: <20261207140210.19a8cac4@p-imbrenda>
+In-Reply-To: <db12ba56-1e63-4d92-9cb5-d71d07c54bb2@linux.ibm.com>
+References: <20261207115911.155224-1-imbrenda@linux.ibm.com>
+	<20261207115911.155224-2-imbrenda@linux.ibm.com>
+	<db12ba56-1e63-4d92-9cb5-d71d07c54bb2@linux.ibm.com>
+Organization: IBM
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,70 +97,96 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=eYao7LEH c=1 sm=1 tr=0 ts=6b16ae5a cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8
+ a=VwQbUJbxAAAA:8 a=o-S8yF4NEEPPCwu3V0AA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: wZiFiyugpcDLhiR1u94E-SwUDclm4Zic
+X-Proofpoint-GUID: wZiFiyugpcDLhiR1u94E-SwUDclm4Zic
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX+fWPvVUjGcuD
+ 53HcebtJ/8Xf9GXaHxyHrQwTlQuJ6VqJRJ8CBGct+tTgM1CufmdjJo9eYrMCU+lALSWuOUp2GFg
+ lPLXZawsqpswBOqRVCqobM3s5W52FNs=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX64TVYG2hW/wv
+ oCdHNeRlUmo+GL8fa7dwtho3Fn7F5sqRZeXQ+ABP/qXzGRhPp15jG6u5fQGKXd5QXGmLUA3O++S
+ 0Z3vBOLm0MiddUBkXcnP4KffkAz8L1xmxlDDZ65A98nK+KEHFXDGe7LwtJS3RJDLlt9qRU9TYQh
+ lqRYLVwfC/auuciJrUjZQ0beehoCTI+Kutykfxp4OKY4MzQEZi0VEq0PaqOlWrpJypG6O+Z2y4P
+ rMSVPS6bdcXKMDHKt7w8eXbFIY2CmqPIpVnJjMZQkSiIX2AJZN6MRUO5VYaakIPgcXKUH4YHk1v
+ kiy2FmBkpxun8kpGnnf5xLfDJ8r9bkkFmvFT+ictCM2UTzJvEisCNYsYjM8yGpjzhoTht10MSjC
+ Gfry4ZR8gDD53qv8YxDFWxAGoWPO5WMh5VuVujf+y/71pmPLSTICjdZVdeRYBTFrjGXPuxftdpo
+ KJ2pMK23ZRDrR/d83NQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 adultscore=0
+ clxscore=1015 spamscore=0 phishscore=0 priorityscore=1501 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070041
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] iommu: overflow and truncation in
-  arm_v7s_iova_to_phys_length()
---
+On Mon, 7 Dec 2026 13:55:17 +0100
+Janosch Frank <frankja@linux.ibm.com> wrote:
 
-commit a1b782635486dc18a6603c5b8f238915f722d161
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+> On 12/7/26 12:59 PM, Claudio Imbrenda wrote:
+> > When a guest-originated page fault happens, if CMMA is enabled, and if
+> > the fault looks like it is the first fault in the segment, allocate
+> > only the page table, and do not attempt to also actually fault-in the
+> > memory. Whether the fault is the first one is determined by checking
+> > that the gmap tables have neither page tables nor large pages for the
+> > faulting address.
+> > 
+> > For a CMMA-enabled guest, the first fault in a segment is almost surely
+> > caused by the guest running ESSA. Once the page table is in place, even
+> > if all the entries within are not present, ESSA will not cause any
+> > further page faults.
+> > 
+> > If the origin of the fault was not ESSA, a new DAT fault will occur
+> > immediately, which will then go through the normal path (since the ptes
+> > are now reachable) and actually fault-in the memory.
+> > 
+> > Without this fix, ESSA will cause a fault on the first page of each
+> > segment (1M block). If userspace is backing the guest with huge pages
+> > (hugetlbfs or THP), the page fault will be resolved by faulting in the
+> > whole huge page. The result is that, at guest startup, the whole guest
+> > memory is faulted in, since the guest will usually mark all of its
+> > memory at boot using ESSA.
+> > 
+> > With this fix, no extra guest memory is allocated. This will also
+> > prevent the first page in each segment from being faulted in, regardless
+> > of hugepages.
+> > 
+> > Fixes: e38c884df921 ("KVM: s390: Switch to new gmap")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+> > ---
+> >   arch/s390/kvm/gmap/dat.h     |  1 +
+> >   arch/s390/kvm/gmap/faultin.c | 24 ++++++++++++++++++++++--
+> >   arch/s390/kvm/s390/s390.c    |  1 +
+> >   3 files changed, 24 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/arch/s390/kvm/gmap/dat.h b/arch/s390/kvm/gmap/dat.h
+> > index 79efc56710b7..d273956b3eb7 100644
+> > --- a/arch/s390/kvm/gmap/dat.h
+> > +++ b/arch/s390/kvm/gmap/dat.h
+> > @@ -522,6 +522,7 @@ struct guest_fault {
+> >   	bool attempt_pfault;	/* Attempt a pfault first */
+> >   	bool valid;		/* This entry contains valid data */
+> >   	bool crste_region3;     /* Whether crstep refers to a region3 entry */
+> > +	bool guest_originated;	/* Fault event actually generated by guest operation */  
+> 
+> Can we go with mem_access, is_access or something similar?
+> 
+> bool is_access; /* Caused by r/w access, not management actions like 
+> ESSA. */
+> 
+> For me, access would be a read/write and essa is a management fault 
+> (PFMF can be either depending on the selected function).
 
-iommu/io-pgtable-arm-v7s: add iova_to_phys_length in io_pgtable_ops
-
-This commit implements the iova_to_phys_length callback for the ARM v7s
-io-pgtable backend and turns arm_v7s_iova_to_phys() into a thin wrapper
-around it.
-
-> diff --git a/drivers/iommu/io-pgtable-arm-v7s.c b/drivers/iommu/io-pgtabl=
-e-arm-v7s.c
-> index 1dbef8c550073..749549fa162bf 100644
-> --- a/drivers/iommu/io-pgtable-arm-v7s.c
-> +++ b/drivers/iommu/io-pgtable-arm-v7s.c
-
-[ ... ]
-
-> @@ -656,14 +658,35 @@ static phys_addr_t arm_v7s_iova_to_phys(struct io_p=
-gtable_ops *ops,
->  	} while (ARM_V7S_PTE_IS_TABLE(pte, lvl));
-> =20
->  	if (!ARM_V7S_PTE_IS_VALID(pte))
-> -		return 0;
-> +		return PHYS_ADDR_MAX;
-> =20
->  	mask =3D ARM_V7S_LVL_MASK(lvl);
->  	if (arm_v7s_pte_is_cont(pte, lvl))
->  		mask *=3D ARM_V7S_CONT_PAGES;
-> +
-> +	/*
-> +	 * The contiguous entry mask derives the mapping granularity. Only a
-> +	 * single entry is reported, the IOMMU core code continues to
-> +	 * accumulate on top of that.
-> +	 */
-> +	if (mapped_length) {
-> +		size_t entry_size =3D ~mask + 1UL;
-> +		size_t len =3D entry_size - (iova & ~mask);
-> +
-> +		*mapped_length =3D min_t(size_t, len, last_iova - iova + 1);
-> +	}
-
-[Severity: Medium]
-Can last_iova - iova + 1 overflow or truncate to 0 here?
-
-When iova is 0 and last_iova is ~(dma_addr_t)0, last_iova - iova + 1 wraps
-to 0.  On 32-bit kernels with CONFIG_ARCH_DMA_ADDR_T_64BIT=3Dy (such as
-MediaTek 34-bit domains), min_t(size_t, ...) also truncates a 64-bit
-length to 32 bits, turning a 4 GiB multiple into 0 or under-reporting len.
-
-iommu_iova_to_phys_length() treats a zero length as a driver bug, hitting
-WARN_ON_ONCE(!len) and failing a valid translation with PHYS_ADDR_MAX.
-
-This could use min(len, iommu_iova_range_len(iova, last_iova)) like
-arm_lpae_iova_to_phys_length() does, moving iommu_iova_range_len() outside
-#ifdef CONFIG_IOMMU_API since CONFIG_IOMMU_IO_PGTABLE_ARMV7S does not
-select it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D3
+but ESSA will trigger it. the point of that flag is to check whether
+the fault comes from the guest (actual fault while running the
+guest), or from the host (i.e. ioctl or other faults generated while
+interpreting instructions)
