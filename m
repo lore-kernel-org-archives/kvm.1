@@ -1,49 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668083;
-	b=4Hu9mSfrU3/MZZ3rdCJAJnQFmClkIgBNdDe1avWDXfR5ELn2OOHlFJX2+FGdvbHjykNA
-	 M2drFABfzTQgAxnr7Lkw0eOO0nYcz51mzVkobtEzv5mY0jOwvNZ9m2ySROlq1HEzCxOHz
-	 21eRmFxi1es+2hoXdTcxWN8WvIJqh8ihX7WxMdBk7dXzYs6agdYTDBjE8WXpor3CSxriM
-	 Wzr/EtdsjbwwSngwMs/3bt8289gueqozgIe1xlxTkrXTncHu9G4PLWG/eNBrMQXV7i0rr
-	 Eph3t1jGBzTwDvmv8BF682zyURvbkwNYNSc1Idcs1fS3hCrIibVLW9qMiNzggnxGf0g==
+	t=1796668272;
+	b=Y2t8flg8hzuY1jQLqV+NOpKlGvJz/ddxCUxn4vntFhdg55/eDad1+AgjprdfMSJiYUc7
+	 sRjU90Asx/g+mdEKBp8cvJq/5wqXntY3KhWRMTDB5KsXxMITOIdSbIaNihQHZyDeiLlKP
+	 ZpXwgy/KD9cWtPiLnTZYKO9bxVQFm/flBWV/OggezgxJAI8QGB0OrXxmcBUaFb/UBI6BT
+	 qGzOSWqVQ4hPuLMvgD2AoIk09VOJ/2+SebGZ6i3jGYZzvt1AVvpGFZEiXgIzIxxmfDpwJ
+	 XJuV1mFP8qdjPYhsHq9rEbrxpPuws3fyoLavmOQp4e6zCAGCbaWetsbb3HNYNwaqImQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668083;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JzcwwnteXtyQ/OBJVEyZD4FIfWLeNGCGyUJobsC9wbI=;
-	b=nzrVEKMDQCng8sKcn3IPLo5XDiqNOHcxJOOZoAw81lPA1yBrjFCukD35ziod9ZhD62X8
-	 Chdsiy7R1ZzwSft2Yqj2hXrNeriTqL0yqmO1YWnd2jji12LYOMHmpv5Ntx/adyNFkHQ7Q
-	 c6tmAaTgBE0zi3/nGW/74of/JwyecjyRYrm3lFg+y8tHVEpldJiJ4gkmoc5sv1Ibur2rm
-	 7E1IgGPEkkKAP1fkp/7HnwefDX/E5tsYKbeU2wwXwxkDTZSWzwOel+f1zXb53pVn0Yv23
-	 y440iztMcAbdXYoT/STHdCCpGB5p3TTqFS+euUeoS6klYO5Jtn2bv5Gh2jTq5a+hknQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668272;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3bmiU++mfv8LgThfRXw9OPwlfud4K1j/19s5cp20h3M=;
+	b=XmxnfeR5KsisXXqx7Win7NTapxu8+v3PrEYF78+8MTa8P44wVDVIkp2XfotxWV07/0SR
+	 ffRljFqNNiPPcwUu6f0GPM1gMuQudH+OPteW7gssVdpFQcWbdALiNHyihiTbeQoaVqL+B
+	 UkdO6mFg66sYXGSBIPUTDGcxyLTlkuy8SeMOZDWsarB1labx+DLYdYfER9zS2Up9sRHme
+	 zqFTtEvDdvc/llymJOjZXLRHUODuxWoQLfJ+ph06JTULMGfYxlmBI3PTG3QaIm2diYU0s
+	 jOz70Xe6KQwA5JWG4ffq0s1OXd9zc4D85eYp7kgZlwg4hoFXGxqK1yRj1oxdNhvQOMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NLvQHOGX;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 600E8606A31D;
-	Mon,  7 Dec 2026 18:28:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 600E8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=temperror header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=bsYWO2Fe;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TlxBaMto;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22536606A330
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 18:31:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22536606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NLvQHOGX
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4BCE21476;
-	Mon,  7 Dec 2026 10:27:58 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E5F63F632;
-	Mon,  7 Dec 2026 10:27:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796668081; bh=6DGWOAkTpR12favXMdHdBm77R93CQPdW+mUtZrfDEPU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=NLvQHOGXCGRNxhGATb+oAxorJqhTuiL/clqKNLRh1EuR1LKOOw1CEVaJU3NPIcIqQ
-	 WwXpM1EIhprNy6oeWk39b7anBA4G0Pv02neE9WHlLLHyKMLKS89IVwUkHcqV+WoaJn
-	 Xh7CMdhvrkkCVMelmqgak2O8GHrr5KZbT7wLlYIU=
-Message-ID: <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
-Date: Mon, 7 Dec 2026 18:27:52 +0000
+	dkim=temperror header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=bsYWO2Fe;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TlxBaMto
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfout.stl.internal (Postfix) with ESMTP id 9C3451D002C5
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 13:31:06 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Mon, 07 Dec 2026 13:31:06 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796668265;
+	 x=1796754665; bh=3bmiU++mfv8LgThfRXw9OPwlfud4K1j/19s5cp20h3M=; b=
+	bsYWO2Fe2YmjfZk2gJwf0Qr+y4T6jTs48txKAXu/RMTHbjKp7RzirJHlvYK9tyjJ
+	pne3uNnQBU6KeGr05k0AClOtuWzn1BxjGOeuPwzysQRpajlCrJAdVIOHaNVyYDkr
+	V6QwF1yXOVLYhbU3Ts9BGiexVafXA9SUFPe8EAsIWOJMpji6FxKpGvFiJ1LhWlSe
+	FH/1X6ekGR4GrVozOTW2be8iVR/o5pRAZlGHjHHL0Da6dyZW3BgYb0b8oHa65Y1n
+	9zAOmyQHqB+/2023zYdfvtckEHbhRW00+S10/Uxsb3C4ipqWxs9Yz6YioylgW9jr
+	+42UF6Un/5NN5zMx9JCSYQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796668265; x=
+	1796754665; bh=3bmiU++mfv8LgThfRXw9OPwlfud4K1j/19s5cp20h3M=; b=T
+	lxBaMtoVJ3wmPG7DYgJqWnCBaB3uzkT5ymmsm+JTVweh4EEignqQ3HwTVa2hhxp6
+	npCRcVo+AiIp3sgYBvNXuMz7sOVYZYOzB4gDoz8vWE1keJ/JQ0Dcoq0xXLUbpiaS
+	dw7AFEnYfxcxCfV9FPTDgb2sQYUVf8oHqe95tV2MjSJ4xKDnEHqqDk4itNeKPsqg
+	R+YWgiifej49fzG/C1I5N/meLIpbF57gmBzo5Eb9GDtQl9LdxQzX7IzTBgUhkPOK
+	+J84Y7SuRtD5pB6v+a6xXKtDiDlW6DABNWBJx24GpN1WjeZhPvQijJ3wUXVCzu0N
+	QZt88+L7PiwFzLX7pABxw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796668265; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:RUYlhcXxXlgBCK9LnEClidRT35YoX58OV9O0Lhy4uN+Hm5x
+	+Mm+m8W5gu9yPI7LfbcfARmMgY1oRN2CgjWkzjhROJhQpDKmXOeN0PO1qHrvsCmh
+	OPpKc06jF2Kt87K9V3OH8RLld4llfetaHRaRcRo6ZPjb8O0DNGMnjmM5DWRcUvQ9
+	nFr++x6YMMSnQDt4OSpaRVYhwNvwbljcmDdCsaU54dfnZFsTH9ym6qzCRMfPBi9O
+	NRSl7V8SC5W6IsyA6nPdK+Zerk+OX3a9PXPiM1SRMZIei5pPgle7h5gmu49HlnQx
+	ORj9c/EUc0VPTHAinh4dGa4qhZbF0whDXIf03GQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:/79zXVR9+9GtQ4DdocGVApJVjT5xMECryqxFba1i9Zs=:CVWeA/beAAubKKpO92yTczGND1UmYgBzT4z9kpqJHwg=;
+X-ME-Sender: <xms:afsWa1z_Imp6BwUqmqpFU5UWArKDLM25qth9plFCgKQP4b_9yVx0lA>
+    <xme:afsWaye5W-kOThBGnkuwkrqdjdQt9tPQVDnTO7Obo9hikQGDddE1L47b4EfBKQX1f
+    KDpZHrrniCrsUdkYcRUm5VHiX7JuYElJkrqrvnHw4s1N3G0kAQH>
+X-ME-Received: <xmr:afsWaz1YEj75zczVs1XbrdtMMdYS5bNcwmh_iNELqDtWKQujSuVMM2ucj6_AlQ>
+X-ME-Proxy-Cause: dmFkZTGFFulGdRE2SyyoALiLw+jhAEqeGhc33KnbROu9p1VPL7VB8NpR/cqGQPKSoVYqYj
+    QZ6hOFOJbiafLWkQGQvS4in3nIID8eedEs5i3sAzMGJws9Gx2mikwPRVnEn30oOEn4q0Np
+    Muy9S7JzZoCRM/sbW6auY4nbgIsacG/nHxaweD20FC0w8/lVSuOoOvOMmkhOYUZAyPAhCF
+    JzrZw1WfUj0uJ8VrPlLnRFZ89RYVSQPI9y0Xtnv/x6ongZapjtLNzOhZOLhzINaxKWdBiq
+    V+7OkS/26PlbPWeUJrZQuLICyHauHq9alBb0R5T0/z7xMEG7wOD5JwHm6EyPO2nbp2uMm8
+    M9uVPUlXcN51q0sHhz+PrHnOQnbJu9qFGKy4YBFgUObqhqRDuCUHq1YhnpGGKltu+NsZer
+    bkcuPirtnRpTV0FpY4C6HsCHKITVtUrkKU5aGe9kBBi24SU80HvqXcZvV8tXJq/XbizNuO
+    Msm7VFa2CeqxtFmN218DjyLLW++bPaQlys6ZAmwZzRqEUzBeYXCjHuyv5ImQuQnnHS3Yk/
+    ws2Sjk0LYj2bRgB0vD7+2bbwadvjZAwPcUwDAvWxVoHPcQ6muQHSWvVQyuO7XzZiRYVq3J
+    sirjtVoWSZBvgrSkOZysqSSaUlkNwAjoaIHl3KmX9x9SDTxv1Ni8GukPBdbg
+X-ME-Proxy: <xmx:afsWaztnGz2bXev4VmfqjQHZreRTDLvVCMwklpH8zSDVcgFhXcoc-w>
+    <xmx:afsWa3_bj16FbrmpFeNRr594mdmHBgyd5vSIcZDCiJESGEk5kr0WoQ>
+    <xmx:afsWa_Q1msMnNeQmb7MGip5kF2fUwRi8tWUbyuw1EDGvU4SWMf1CCw>
+    <xmx:afsWa1DNDPjhkM4w7nCb8D8hZoaHkVRsMsX5bUJBl9jTa8j2ZJLwxA>
+    <xmx:afsWa-HSxlFCP2zJOUp3ijFT_MHWzFWkCtoGmbyIUscgLmYT9fhGUDZQ>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 13:31:03 -0500 (EST)
+Date: Mon, 7 Dec 2026 11:31:01 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Omar Elghoul <oelghoul@linux.ibm.com>, linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, hca@linux.ibm.com,
+ gor@linux.ibm.com, borntraeger@linux.ibm.com, svens@linux.ibm.com,
+ schnelle@linux.ibm.com, mjrosato@linux.ibm.com, alifm@linux.ibm.com,
+ farman@linux.ibm.com, gbayer@linux.ibm.com, pasic@linux.ibm.com,
+ frankja@linux.ibm.com, imbrenda@linux.ibm.com, alex@shazbot.org
+Subject: Re: [PATCH v13 0/5] vfio-pci/zdev: Improved zPCI Function
+ Measurement Support
+Message-ID: <20261207113101.5fea5af8@shazbot.org>
+In-Reply-To: <46664fb9-aa14-4270-ae01-4433943f178d-agordeev@linux.ibm.com>
+References: <20261111162758.9792-1-oelghoul@linux.ibm.com>
+	<05ba9f68-58b7-4629-9a9b-cb87fcd7eb99-agordeev@linux.ibm.com>
+	<b4b317e3-6e77-4729-8c11-2882e9898afd@linux.ibm.com>
+	<74f1980f-5e0c-4e3c-bfc2-031844cfd6d7-agordeev@linux.ibm.com>
+	<46664fb9-aa14-4270-ae01-4433943f178d-agordeev@linux.ibm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,197 +133,24 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
- alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
- boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
- dwmw2@infradead.org, iommu@lists.linux.dev, jgg@ziepe.ca, joro@8bytes.org,
- kevin.tian@intel.com, kvm@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com, mripard@kernel.org,
- oliver.yang@linux.alibaba.com, robh@kernel.org, shiyu.zsq@linux.alibaba.com,
- steven.price@arm.com, suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
- wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 07/12/2026 11:56 am, Guanghui Feng wrote:
-> This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
-> that returns both the physical address and the length of the maximal
-> physically contiguous mapping starting at a given IOVA, bounded by a
-> caller-supplied endpoint. This allows VFIO and iommufd to efficiently
-> traverse large IOVA ranges by actual mapping granularity instead of
-> fixed PAGE_SIZE steps.
-> 
-> The core IOMMU layer accumulates across entries for drivers that only
-> report single-entry lengths, so callers always get the maximal
-> contiguous range from a single call.
+On Mon, 7 Dec 2026 09:53:55 +0100
+Alexander Gordeev <agordeev@linux.ibm.com> wrote:
 
-I can't say I'm much of a fan of churning all the drivers with a fiddly 
-interface which only helps one very specific usage, which most of those 
-drivers will never do anyway...
+> On Fri, Dec 04, 2026 at 04:22:46PM +0100, Alexander Gordeev wrote:
+> > On Fri, Dec 04, 2026 at 09:54:34AM -0500, Omar Elghoul wrote:  
+> > > Polite ping, seems like this fell off the radar :) Thanks!  
+> > 
+> > The series is on the branch below and in -next starting from
+> > next-20261119.  
+> 
+> Hi Alex,
+> 
+> Are we on track for getting this series upstream via s390 tree?
 
-We already have the pgtable_walk interface in io-pgtable, so why not 
-just generalise that up to the IOMMU API level, and have VFIO accumulate 
-physical ranges with its own callback? Pagetable traversal in general 
-has plenty of potential use-cases - in principle even the exiting 
-read_and_clear_dirty op, except in that case the callback also has to be 
-provided by the pagetable format itself. Plus if you want to make an 
-efficiency argument around reducing the number of IOMMU API calls, then 
-surely having the ability to accumulate multiple physical ranges within 
-a single walk call, without having to restart walking each time, and 
-then make just one combined unmap at the end, is the ultimate?
+Yes, you're clear to merge it.  No conflicts currently in my branch and
+I have your project branch should anything arise.  Thanks,
 
-It would be an op that drivers could optionally implement _instead_ of 
-iova_to_phys (since a generic iova_to_phys implementation based on it 
-would obviously be trivial), so initially you'd only need to bother with 
-the VFIO-relevant drivers, but I could see a complete conversion of all 
-the other "embedded" drivers being of some potential benefit to 
-iommu-dma too.
-
-Thanks,
-Robin.
-
-> Key design decisions per review feedback:
-> - New callback takes an inclusive last_iova endpoint parameter
-> - Errors return PHYS_ADDR_MAX (not 0); iommu_iova_to_phys() wrapper
->    preserves the legacy 0-on-failure semantic
-> - generic_pt walker stops at physical discontiguity (like unmap)
-> - phys includes intra-granule offset; length measured from iova
-> - iommufd uses batch_add_pfn_num() with u32 segment clamping
-> - cond_resched() in the core accumulation loop
-> - Zero-length from a backend is treated as a driver bug (fail closed)
-> 
-> Patches 01-05: Core API, io-pgtable backends, generic_pt
-> Patches 06-23: Per-driver implementations (18 drivers)
-> Patches 24-28: Caller conversions (vfio, iommufd, selftest, GPU)
-> Patches 29-33: Remove deprecated wrappers and old ops members
-> 
-> Changes from v3:
-> - API now takes last_iova endpoint (per JGG review)
-> - Core accumulates across entries for non-iommupt drivers
-> - generic_pt walk restructured to stop at discontiguity
-> - phys carries intra-granule offset; length accounts for alignment
-> - Added iommu_iova_range_len() helper for safe inclusive range calc
-> - Zero-length backend response fails closed (no PAGE_SIZE fallback)
-> - iommufd reader uses real area endpoint (iopt_area_index_to_iova_last)
-> - iommufd reader normalizes PA by page_offset after translation
-> - VFIO replay paths converted (no more open-coded merge loops)
-> - iopt_get_phys() converted to single-call
-> - arm-smmu hardware path reports SZ_4K remaining (not PAGE_SIZE)
-> - mtk_iommu_v1 checks F_DESC_VALID before PA extraction
-> - KUnit tests added (unaligned/discontig/clamp/unmapped)
-> - IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST config split from IOMMUFD_TEST
-> - generic_pt scan bounded by last_iova (endpoint early-stop)
-> - BCM2712 top-level leaf no longer triggers false assertion
-> - Legacy ops fallback in first commit for bisectability
-> - commit messages updated to match actual implementation
-> 
-> Changes from v2:
-> - generic_pt accumulates contiguous entries (per JGG)
-> - vfio/iommufd split into independent patches
-> - iommufd selftest, io-pgtable selftests, panfrost/panthor added
-> - Old iova_to_phys removal patches appended (29-32)
-> 
-> Changes from v1:
-> - Error return changed from 0 to PHYS_ADDR_MAX
-> - Invalid domain detection via ops (not domain->type)
-> - iommu_iova_to_phys() becomes thin wrapper
-> - generic_pt uses log2_to_int()
-> - One patch per driver
-> 
-> Test results (7.4.0-rc5+, x86_64, Intel VT-d):
-> - KUnit iommufd_iova_to_phys_length: 4/4 pass
-> - iommufd selftest: 246/246 pass (241 pass, 5 skip)
-> - iommufd_fail_nth: 8/8 pass (fault injection active)
-> - dmesg WARNING/BUG from IOMMU: 0
-> - lockdep violations (PROVE_LOCKING=y): 0
-> - checkpatch --strict: 0 errors, 0 warnings
-> 
-> Link: https://lore.kernel.org/all/20260603151804.1963871-1-guanghuifeng@linux.alibaba.com/
-> 
-> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-> 
-> Guanghui Feng (33):
->    iommu: introduce iova_to_phys_length in iommu_domain_ops
->    iommu/io-pgtable-arm: add iova_to_phys_length in io_pgtable_ops
->    iommu/io-pgtable-arm-v7s: add iova_to_phys_length in io_pgtable_ops
->    iommu/io-pgtable-dart: add iova_to_phys_length in io_pgtable_ops
->    iommu/generic_pt: implement iova_to_phys_length
->    iommu/arm-smmu-v3: implement iova_to_phys_length
->    iommu/arm-smmu: implement iova_to_phys_length
->    iommu/qcom_iommu: implement iova_to_phys_length
->    iommu/apple-dart: implement iova_to_phys_length
->    iommu/ipmmu-vmsa: implement iova_to_phys_length
->    iommu/mtk_iommu: implement iova_to_phys_length
->    iommu/exynos: implement iova_to_phys_length
->    iommu/fsl_pamu: implement iova_to_phys_length
->    iommu/msm: implement iova_to_phys_length
->    iommu/mtk_v1: implement iova_to_phys_length
->    iommu/omap: implement iova_to_phys_length
->    iommu/rockchip: implement iova_to_phys_length
->    iommu/s390: implement iova_to_phys_length
->    iommu/sprd: implement iova_to_phys_length
->    iommu/sun50i: implement iova_to_phys_length
->    iommu/tegra-smmu: implement iova_to_phys_length
->    iommu/virtio: implement iova_to_phys_length
->    iommu/vsi-iommu: implement iova_to_phys_length
->    vfio: use iova_to_phys_length for efficient unmap and replay
->    iommufd: use iova_to_phys_length for efficient unmap and phys lookup
->    iommufd/selftest: add kunit tests for iommu_iova_to_phys_length
->    drm/panfrost: switch to iova_to_phys_length
->    drm/panthor: switch to iova_to_phys_length
->    iommu/io-pgtable: selftests switch to iova_to_phys_length
->    iommu/io-pgtable-arm: remove deprecated iova_to_phys wrapper
->    iommu/io-pgtable-arm-v7s: remove deprecated iova_to_phys wrapper
->    iommu/io-pgtable-dart: remove deprecated iova_to_phys wrapper
->    iommu: remove iova_to_phys from domain_ops and io_pgtable_ops
-> 
->   drivers/gpu/drm/panfrost/panfrost_mmu.c       |   4 +-
->   drivers/gpu/drm/panthor/panthor_mmu.c         |   7 +-
->   drivers/iommu/apple-dart.c                    |  24 +-
->   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   |   9 +-
->   .../iommu/arm/arm-smmu/arm-smmu-qcom-debug.c  |   4 +-
->   drivers/iommu/arm/arm-smmu/arm-smmu.c         |  38 ++-
->   drivers/iommu/arm/arm-smmu/qcom_iommu.c       |  12 +-
->   drivers/iommu/exynos-iommu.c                  |  27 +-
->   drivers/iommu/fsl_pamu_domain.c               |  30 ++-
->   drivers/iommu/generic_pt/iommu_pt.h           | 128 +++++++--
->   drivers/iommu/io-pgtable-arm-selftests.c      |  22 +-
->   drivers/iommu/io-pgtable-arm-v7s.c            |  40 ++-
->   drivers/iommu/io-pgtable-arm.c                |  26 +-
->   drivers/iommu/io-pgtable-dart.c               |  25 +-
->   drivers/iommu/iommu.c                         | 128 ++++++++-
->   drivers/iommu/iommufd/Kconfig                 |  13 +
->   drivers/iommu/iommufd/io_pagetable.c          |  51 ++--
->   drivers/iommu/iommufd/pages.c                 | 242 ++++++++++++++----
->   drivers/iommu/iommufd/selftest.c              | 183 ++++++++++++-
->   drivers/iommu/ipmmu-vmsa.c                    |  11 +-
->   drivers/iommu/msm_iommu.c                     |  33 ++-
->   drivers/iommu/mtk_iommu.c                     |  26 +-
->   drivers/iommu/mtk_iommu_v1.c                  |  23 +-
->   drivers/iommu/omap-iommu.c                    |  44 +++-
->   drivers/iommu/rockchip-iommu.c                |  19 +-
->   drivers/iommu/s390-iommu.c                    |  31 ++-
->   drivers/iommu/sprd-iommu.c                    |  27 +-
->   drivers/iommu/sun50i-iommu.c                  |  26 +-
->   drivers/iommu/tegra-smmu.c                    |  22 +-
->   drivers/iommu/virtio-iommu.c                  |  19 +-
->   drivers/iommu/vsi-iommu.c                     |  26 +-
->   drivers/vfio/vfio_iommu_type1.c               | 109 +++++---
->   include/linux/generic_pt/iommu.h              |  13 +-
->   include/linux/io-pgtable.h                    |  16 +-
->   include/linux/iommu.h                         |  58 ++++-
->   35 files changed, 1218 insertions(+), 298 deletions(-)
-> 
-> 
-> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
-
+Alex
