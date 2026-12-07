@@ -1,75 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681583;
-	b=nzXdUaJkCNJ7NYCP7SvaXb5XYihWTu6SAlwoxzypTN7WzceFx6BGK+PV31tcYLJgaLKF
-	 1QeFinPZaGcTN0AxyLT9dArVSjgbc1gm//Jpd1nKcIBXrLY/pISBqT1UYvB1ENT9X4yx0
-	 waPt6OwcACeXlCMhfmJequ7bow6hhKZpgflyWm0N4tLKJZ1ZKbqfsy46PR5lSOSGKkpQ6
-	 CLyRlutzf+CsezcOTu081sFZJBicT446adlYhBLdpLq22ooG6wLRUMQKUODmg1hlyMmhL
-	 CscveKS9lwxtPOcw292Iy0twDd5vVEkEkQUWAg2fb6pdppCj1e6wBfymHGYhE5w6PiQ==
+	t=1796681587;
+	b=cuZeyH2f9dcVuUSVzVL/QNX9sP/Zq4ZLxDeo45ym7aV7EfTJ0vdXtk74UkKUvtqM7XTs
+	 N1Ew26/aToPwHtXQWTlsn0xuiQxbN95nJ0sZ/lKh7f0RSwS2jZkv3/usIFpbW0XavETBI
+	 0d3IQdvWKIvQv7NxDJCBFEdL7jfKozI4lymDz/F1nk4+UQYs17t49iB/vDZ1DqCh5wFyW
+	 68bSDvHQWa3wXD+GbOuj1oAxfO9swW0IAUn4XLLky6mkl/t3TQCI7fnzXXKenRbQAyUiF
+	 wPrw0033EZfstjAa7kh5g+qM/ZJSH1z1d5nU2SVyagMjrCVaWUbIi/nAhKheUU9tSSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681587;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=eggxwq+8GJgGPKeSUw/NBUkihqinxxczwTqzqDPLye4=;
-	b=njTzafy2vOUQQCgoCVrciK8qKJL8tYScrNrNKe4jpgWn/aqsAPeuOCzRz99Vw/JEEIcZ
-	 wYwnhd60RPACYUmL1NtD/jKsCATuabXdmXp6NYXldDSyPDpwCEpk8ptjilMCEGmjdFBQ5
-	 u/fErklh5aNckb+umQyMFvY8XOT/I5J4ma1MSL6udkhO/yIdQ5boz5U1E0TUUK2i9SjPx
-	 PYXrQr5SIST3maiigcLJjpIF83zy8FjBVNeQOGICk/N14Yn8W8s5W3SpIIPB0wepx+GU9
-	 L+Kzzl89zBZSZOSN836PEAxRrxcDFUmZOAyVu1YAawFi7Ow8FWADp0RaAFRrGTefJ5g==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=TUg0DtVTR/7lfW1W9C6MSXsIWaSw4FTdYA1VZVQmeQQ=;
+	b=DQaB3VfjloPQjYHAoRsrbj06ltHifi0ZZkuOOcdCmKdE45P/lSs+PboY84D+2PtMMj5u
+	 Blp1jhpOtD4at6SS9ZuHx92RtpotAsMNfGb0iC+KxdG4xOC7l+QeRAkblfyxYYat/TA2T
+	 C04F2BqQwGOaV+hFROZB6Q+/Nu7GG8DY+9XWoyn6SYgRZK5GxgbTGgbRF9JQWraH3R7HE
+	 WGqphocxQkdtxMGyuDFPNnVzh2gqHvICNSEdR7Dhxz/zvZfyZ2JqacMQ4pS6+z8IRiLyP
+	 2k+vCisN6xwdncSL/ubhFkn9Dz+vGv9eTNmHGJbBwkYcuLnDkUTiy6fr9//XuNYPiOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fts3yIEh;
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J7tve3Yu;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6744606A32D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 22:13:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6744606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 471F5606A68F
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 22:13:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 471F5606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fts3yIEh
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd65070d3feso151379a12.0
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 14:13:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J7tve3Yu
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f14314e32eso964635ad.1
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 14:13:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796681582; x=1797286382; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796681587; x=1797286387; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eggxwq+8GJgGPKeSUw/NBUkihqinxxczwTqzqDPLye4=;
-        b=Fts3yIEhznrApT2pyOTLb8v4k98ph2YbBshxCZOAd1FK038qoe7nckwsRgeJC4WI/v
-         jHQMsqfE64iNprNimo4gNi2j17jKI8TYO3rPIJOcQkYOKr6Fd+zAvs5keNQn+RF9vwyZ
-         g6yCVOUxZHLFrUzycFQef6qZrChP0dgqYxWby7HIY5BQI1O4Oq7Zm2QeJBBNZcJHHS9t
-         Al1ql9z3P0f0mCCWjmYRU8VJIcdRQoFzj7lEtGmCkkWTeNckmDVZrWYapBRERqvySV6N
-         fdvSd9AAqVh0wKgF6YVIMU5NfmB0TwHe2920NRZE49UF/jqTEMCGQCyTsHWelQpcY2it
-         mPxA==
+        bh=TUg0DtVTR/7lfW1W9C6MSXsIWaSw4FTdYA1VZVQmeQQ=;
+        b=J7tve3YuW1B60rGzsx423iYBeU/KlnPbnIaXTOhW6s9TUTZ88NglgX+6n+gt1NTsSI
+         d/k9yppoapWzcByAm2+9jp94pdlBsLFUXigk4kAWTyGgYjaDc77XY/leRbEFdMdv73Ns
+         lvQ5zGeWj17G5Fe5ETAUazmvT50P5dit0YJBLgr+ATT2YMCH/dt0q2EoIG2laJJ6G1Z8
+         hIS1X78pLEhzT/ixC/ESeetRRRYTiVCglDQhcHEYlvN9InKG4Hd0ZIpjvU1cmjE4apOC
+         9qinP4oCWLsQJ4E3Km8nRgW9K/5aukIyWh+bCM/LypdjOMg3yqQ4PehIaWYB0er6PTPh
+         bgGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681582; x=1797286382;
+        d=1e100.net; s=20260707; t=1796681587; x=1797286387;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eggxwq+8GJgGPKeSUw/NBUkihqinxxczwTqzqDPLye4=;
-        b=LkAwys8nmJcNgtPgm1/fovIh1c0hVFkxntQp/spdwYGmqb174amxGLhYAPiLpPWOzQ
-         mAkwMB0/484PjcBpBNoaohftIoPzA5JlAZJvtxh16ncQdUzRvxj7h5w6tx7r86ZsYul9
-         HDkmxfrGML+c93KDFe5OhBokuA21fe60GJoDx9HwuZc6dNOY/BPmj/5clA9a9zZ8BC0V
-         Wv+XaDCeyDoqVJpf++AY5QOlmiaG16nrXNyIz/0PZmrzksYbpCE5GkTcYmbGGCSEOxMC
-         NGl9K6Rk/2wcdIq57s65mhGWTapvfFcYjXtU7zbX5ilE27kWU142HXN6mxZ/0D0tlVVX
-         HfHA==
-X-Forwarded-Encrypted: i=1; AL+hErH0bpZzb/ZLuuuYXuIfToHBmd6RBbCUmO1KHVr/iHUXjai9MxmWTIpUd5Z9Fc4Fv8pHmvc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z81Nq5wVDv7C4kDbjC8Rvhf4lDC5YMYN0mns59xlwEYqzr+rLe+
-	XjnhkjTgB+hSRRv75S7M9EWt5xc9y9sYTUPAtdcPe2jcMuGPqZ+lLHOcla3JC0ENmQIXI8cLiwX
-	NViGJgg==
-X-Received: from pgmb2-n1.prod.google.com ([2002:a05:6a02:6ac2:10b0:ce1:5095:5532])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:3d19:b0:3e2:81f5:a864
- with SMTP id adf61e73a8af0-41ac6059864mr563454637.41.1796681582029; Mon, 07
- Dec 2026 14:13:02 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:11:05 -0800
-In-Reply-To: <20261204115520.59518-1-kq5y@proton.me>
+        bh=TUg0DtVTR/7lfW1W9C6MSXsIWaSw4FTdYA1VZVQmeQQ=;
+        b=PVK5Luj5nmvyxVF6s1u4qBLklmLjuvGeTUbykk505+dxYo2ldb9fezn9H9j5ruH9cp
+         vS9V6bludGLanMZAeeGKQM4bnmGeTIrvcbjS/LlZN8UqQtRy4aXWFmJ6JdjNcfzLvRQI
+         jdT3U7G1pPda3H0nNXvNkl8pkxTCiRpR1jS3VDDeAjvtCiJJjDIXqdSLrskmcMGmTdSf
+         zw2LGDXd5DmYNlyYjQJhkUy1R+vktEYhfcqq32g5eOqvYwRpFTs2vhPxGxPWQ3soUmOr
+         WpwiFUw+3p7vY6dGmRg37Mp08Abp4qmzMpuRkFBnLB+84yJnD8TLIpjA0IONmjFoRomT
+         Y6Ng==
+X-Gm-Message-State: AB4q+uFV9Fjf48bKqS07/D9k6Uu8oQVh4YyLJgJthmv2Y/hDSfLIrfjL
+	J093+UadSp6iUpxgNYBR8a8DpeubDAgpcwIOsXg27xVYMr0NuydFhHLhVCWzczYd4U9f5pk9Rzy
+	njejiWQ==
+X-Received: from plfn18.prod.google.com ([2002:a17:902:e552:b0:2f0:6ed0:f7e3])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:1a2d:b0:2e8:1929:c8e4
+ with SMTP id d9443c01a7336-2f1ba24f434mr107686005ad.60.1796681586474; Mon, 07
+ Dec 2026 14:13:06 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:07 -0800
+In-Reply-To: <20261117011513.39419-1-seanjc@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -79,33 +77,35 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261204115520.59518-1-kq5y@proton.me>
+References: <20261117011513.39419-1-seanjc@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <179668082636.56923.91297193269154869.b4-ty@b4>
-Subject: Re: [PATCH v2] KVM: Account dirty ring backing pages to the active memcg
+Message-ID: <179668123094.58987.922518853086439624.b4-ty@b4>
+Subject: Re: [PATCH v4 0/2] KVM: Skip mmu_notifier invalidations for gmem-only slots
 From: Sean Christopherson <seanjc@google.com>
-To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	"Shu Takahashi (Velcore Consulting Inc.)" <kq5y@proton.me>
-Cc: James Houghton <jthoughton@google.com>, kvm@vger.kernel.org
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Sashiko Bot <sashiko-bot@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Naveen N Rao <naveen@kernel.org>, Alexandru Elisei <alexandru.elisei@arm.com>
 Content-Type: text/plain; charset="utf-8"
 
-On Fri, 04 Dec 2026 11:55:25 +0000, Shu Takahashi (Velcore Consulting Inc.) wrote:
-> KVM allocates each vCPU dirty ring with vzalloc(), which uses
-> GFP_KERNEL without __GFP_ACCOUNT.  Unlike other long-lived KVM
-> resources, the ring backing pages are therefore not charged to the
-> active memory cgroup.
+On Mon, 16 Nov 2026 17:15:11 -0800, Sean Christopherson wrote:
+> Fix a lurking bug where KVM incorrectly prefetches SPTEs for gmem-only memslots
+> using fast GUP, i.e. VMAs, and then skip mmu_notifier invalidations for
+> gmem-only memslots (because as the name suggests, KVM MMUs are supposed to
+> only get PFNs for gmem-only memslots straight from guest_memfd).
 > 
-> Use __vmalloc() with GFP_KERNEL_ACCOUNT and retain __GFP_ZERO to
-> preserve the ring initialization semantics.  This keeps the vmalloc
-> address required by kvm_dirty_ring_get_page() while accounting the
-> backing pages to the active memory cgroup.
+> v4:
+>  - Tack on a patch to disallow prefetching gmem-only memslots using a VMA.
+>    [Sashiko, Lorenzo]
 > 
 > [...]
 
 Applied to kvm-x86 generic, thanks!
 
-[1/1] KVM: Account dirty ring backing pages to the active memcg
-      https://github.com/kvm-x86/linux/commit/aa41f3c4ccdb
+[1/2] KVM: Disallow prefetching PFNs (for SPTEs) via VMAs for gmem-only memslots
+      https://github.com/kvm-x86/linux/commit/0ef259b7e9eb
+[2/2] KVM: Skip gfn-based MMU notifier invalidations for guest_memfd-only memslots
+      https://github.com/kvm-x86/linux/commit/4ba92b68ed11
 
 --
 https://github.com/kvm-x86/linux/tree/next
