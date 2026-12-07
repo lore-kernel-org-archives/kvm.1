@@ -1,109 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.133
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796656324;
-	b=OWgUlgqZvdMYvUHMefYUcpX8zByFfCBZdYsB2kvIzfssNfvrh98zb0Mkv9tXWaEkqS2/
-	 Lbu/fkLUqXkMWGc/oQlU4ANwCRuAEun1kKZhiepRPvRsaWjX5hfxCW6MD329aN/Bgs6s6
-	 6lt7CN2vCouw44731p8JjhIP+zzuh9sq9TOaL92p+PM+hRr++3vbTIuekGBHUFvmxNyGq
-	 plzGV/yzJRTB7SYRpqG0n0gsueWXWsCrtJ8Bd1eC1z+ssvWL/6cNyxQJ3Phw1xV7zd5Nn
-	 sbesYci67HTaClajZ8DhETzr4eRQzkIgY/RqHTrYzyWnJOuitpzgl1E3Wu4e5MEtOfg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656324;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=H3hwgPrvBwDB2mYkLnBeCNqZ0AVQZIz3AGiA8VTPTvc=;
-	b=rWtOylXcQJu2FBa5FRmIdNkjp4POAUdMZi224SJ7UIn3mOHEh5vUJ/ZsEajOobM24d9a
-	 Ha37+zdIb12vt+Quh5jwXXsti1TPUCnX9eellSpS4TCfAqjLc2c/y7JK9Ti+YNWIoeARB
-	 mCDVdr6Yj67gwhpKrJ6gEKmftbO7xED7eHn4fGvXUVp1pZSIzDztBvZ9uJM64udzALgjq
-	 QHlkohx35ol1cAjp7IQefFQ+iG7uYDyM61q1rvAegKDZw3Dd+iF7Tx/U5iTp6KeX1qAaw
-	 wACC/axfUL/U2JtbZdEeFKOPCne5uKXV6xgctTMQeT/L8oZaXtQiZUYMG9pWFEXv/xg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=ivcW8x+B;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.133
-Received: from CWXP265CU008.outbound.protection.outlook.com (mail-ukwestazon11020133.outbound.protection.outlook.com [52.101.195.133])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796656577;
+	b=SgB1ACIn8g5fuHQrb8K5SErXoqyUVx6JdWLGRrFYQHpsZmlcUDSgD0zaaOL1mP0Eiosc
+	 i1wP60CJ9r6hTb1oZlfZsTZkL65V1CzGP41+fb9Pm7ohyIBMfeoIZEq//XelRLMyBfpyE
+	 qqtpyb0SIqgOOLHhjQJY2mB4o4yDBVMTe5SxCR3e9r0oy3+EdiM97hGwB4KFmRyXDiprZ
+	 NdupEn/Y5KxY6ZxXIqBCpV3+SbgbgYyps50gztWyJbyKuDsmBXausSpFgZV5CNxeZoRKU
+	 uOJwVKa35mqqGImMRDhXRQPDH6Yu8gTfAFuWl6Jr6vPkT4R8G0vx5EPHhoGn97Cwfqw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656577;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=SB0f6Bl9N/3Y532V5JruLtZ2GaFt1/A3pQ+zmnbo0sA=;
+	b=sIdGwK5YCntmMNOVFfAP7XhCJn+y2L19MpTxICP/c6WrrvT9drEew3iGE5sanHJQqWK+
+	 SbmBN+FKjR6VV23KQtswEw/geZ3OxVQbfpfVSY9bSpFQezmEp3a+s+zgLb2+O12v5Zh7c
+	 OP1+8/tJuw11oMzFZ3c+tPezkkQhdsIZ3F8hMXl0T0ng1sm5mBrutJpxNR7C6xyAEyeOj
+	 PgwVXQ3SF3rpDTqG6pki8ymjpG7czkehVtlzTLSZi5hebCguJmH6isvfUc/ZbpY5ydN5G
+	 WzFEHs4/X2+Q5DmuHcRsn2eQFjHQqFZpEumc/s74X2ApgUZJQGwPMkiSPFtfHEyjO7Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKYNNERp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEAB1606A692;
-	Mon,  7 Dec 2026 15:12:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEAB1606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC826606A68E
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 15:16:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=ivcW8x+B
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EA9jveUQx+ylQABvM+lgUtc/DQ9++6TZhS+Ydb/L6WPELhE9/sn4wQjjaD2SLzai8Ft6/9wrUNNDNF7RAh7J7eoTzwxnbsfDVM+WyAzfmthjtvoK9heBVBFG46K4AfXvdntTUa9tkQUqfIKT944mMvtmszqzFq/jftOkq/gUyrNv1JKQlNTV4h27fOl8OHiVJVaHpyDpYWyY4rSy86mQiD8ziCqhNWQlvXCv1gh74mZ3MyL4GeW3dEf35wTdE7ehO93IRTDcb6yukrvrWshAllJ7cJvHL2qg+z79AB4c6hOnjXO4K4a/28KIs/WwNf16wcBJNKscK1T8B0QUjzW+4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=H3hwgPrvBwDB2mYkLnBeCNqZ0AVQZIz3AGiA8VTPTvc=;
- b=j2f1QE/hVDlWX9sVjVdcdIDhUIy5ybb4+G8aKmClSsmJLASKoEck+PlA65BtpBIlxR4wAEwMBcoF2pC/ZSiM0BC7ZxrIt6CtyOYsx4TRyESpqKQFtyJX8EvvopPJFB+JiKJoxp1/lY+bQjJ25DPVFtB5lYEtmA2EAV2e3CwJPePHrrY6PumCm75Tiji/4DHuN/3e/H+RbAD/cOmX5yr8SsshrcApRWEhjouyU1yxtWDfw6RLuRIWmfV8uiic5U4t0HGKPRlhE6MHIPTNwwh3cioNtIsYXTqFiGNKGV+xraxWJ+T3U5endBRCGa66iW8b4i6HdvsSduyl6inIvRMmAg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=H3hwgPrvBwDB2mYkLnBeCNqZ0AVQZIz3AGiA8VTPTvc=;
- b=ivcW8x+B8417rMIQQxr8m+RjwZRXy4x8timfAk/5aiES0evtCNm5K68lKIDo3J7rt9be/dyBxm6Rx5xmpgivoRQChiqk6Wa/hVBqpJEuFkR6NiOtGWFtG2ARFyyfz2xm6WQiXo80Qn2BNmRj6XNsDi/5GmXYsZfo84iHNztN7h0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CWXP265MB5830.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1ac::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 15:11:58 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 15:11:57 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKYNNERp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADC8C1F00A07;
+	Mon,  7 Dec 2026 15:16:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796656576;
+	bh=SB0f6Bl9N/3Y532V5JruLtZ2GaFt1/A3pQ+zmnbo0sA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XKYNNERp7NTu0wPP4FxFW7PBVi/Pox5vMEK2VqXjEoD7mgYZNAwLQwu3Y6eMLx6Gy
+	 0SvS05Z8bPT0B0MF9gbMe/MD5dJYlIVMOa8fPG6r16gExSDHnOpuCtCupoZ/F+QIJ/
+	 1cJhxQZbZCyHRJU65CLQwXji9UgD6Uh345t8O62gUNRdpFjvoh7FQUXpgoQcduPcQO
+	 6w8K2gi+K2cMojXgqu9gb1EvrXyNvLEeKKHvMiE7lnmtOvznuf/hnIbmnkDWXs6Ymp
+	 lKJl8DIL8eRd30T4KEnQbzfVAJkQeQrJbrCXIunAszNRNqJcV+5EuRwdcg4ZqFr/nw
+	 qnGvwr53WJnVQ==
+Message-ID: <sashiko-outbox-254335@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v2 2/3] RISC-V: KVM: Preserve guest Vector state
+ across vCPU put/load
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "slack up" <yxcnew@outlook.com>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <OSNPR01MB73885ECAF5E97ED5015CE565C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
+References: <OSNPR01MB7388F697464229D40B6E1127C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
+ <OSNPR01MB73885ECAF5E97ED5015CE565C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 15:11:56 +0000
-Message-Id: <DNELID5ZT1UD.26E0982C7B7ZG@garyguo.net>
-Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
- <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
- <tmgross@umich.edu>, <jhubbard@nvidia.com>, <ecourtney@nvidia.com>,
- <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
- <alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-Subject: Re: [PATCH v5 3/4] rust: mm: add VmaRef::size() and VmaRef::pgoff()
-From: "Gary Guo" <gary@garyguo.net>
-To: "Simon Song" <xinmengs@nvidia.com>, <dakr@kernel.org>,
- <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261204041727.4021092-1-xinmengs@nvidia.com>
- <20261204041727.4021092-4-xinmengs@nvidia.com>
-In-Reply-To: <20261204041727.4021092-4-xinmengs@nvidia.com>
-X-ClientProxiedBy: LO3P123CA0019.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:388::15) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+Date: Mon, 07 Dec 2026 15:16:16 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -112,84 +60,364 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWXP265MB5830:EE_
-X-MS-Office365-Filtering-Correlation-Id: 347e1c46-2432-4e91-0cf1-08df54746f58
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|10070799003|366016|376014|7416014|23010399003|10067099003|261102123227099003|56012099006|261021121427099003|18002099003|22082099003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	AUl+BNrQLf6PQV+YzrFgksk9h+ELlBdOtUVtCd0BK4XI6Caao8nYwLu0M1HuegVOOc5QovO8xLCAufEO/5zKCWbhgL1NcP+0A8szNX0HkuCPMLd2Q1xffEDlFUx4dl1CJMEPB0Lo07Yd5hIM1kn6HxUnpqtRVsVYrVf1VJoSwScBSQy1ZbJ7vo850KF4/tLi7ek/7tJmdabNQb23mG7cJ4q1MYLzq8p0K51rtejvr61iLXQM6AUDOVszpzdlP9Fmy2PX3Qv1tr1nXsMhqmVqfmGrwbvJDAot4ZGHUXUPP71KtMXfm9/l+RYf1m0mUIDe4FgLj38JINZ2hyT1yWyky+CEn/0b+4MaqNdUgVVRID5kftvrGqQjOaDEIsWB+gGiPenkx0SJUOTvzTyDWoOc2wtAXJwvJhU/8x9qU3BzfHVBdBpVXKiHmhowhgsMJ0GtDr0MWm51j3IF0R4TuIWbd+Q3rWAU6Fe+bosJSZQoBdC7ACRVmAKTU9dms5g/3dcO9LeL90gqyfs0kk3SwH5D6DflFFb3BOozvJmHuAVm5/BRhcRlgt7kTEvr1aDe9ZFt3rWvDAhn1pCADWRiAPXyprcmcc6WW0of8NyGGLUuPY0VDIZHSd/QTpupS9jYUroFnwkJHTYXYpsd+uGhseb3I1bsHavIxkRHjf1leUaSsLE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(366016)(376014)(7416014)(23010399003)(10067099003)(261102123227099003)(56012099006)(261021121427099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Z3dENHJCVTJ3dmtWSFp3ajRyWE1odmVjU2NpN2paWDM4VysrbWZ6OWV2U1Qw?=
- =?utf-8?B?bDZvbEwxekllVGJ3bmVHSTJmVS9xTnJtbVp2bllwQzJDRTRYUnhRaUg0T0E2?=
- =?utf-8?B?U2tYSlRRc2p3c1YxWGRRYjJEdXdoYldjN3FpSHlKZnpBYmIySUNDTHU0N3Mr?=
- =?utf-8?B?YlRlMVh5Y1lFVk9RUzZnSTMvYVAyalpkRzBFeFdHOExUVlB2SlQ5b2dzWTNY?=
- =?utf-8?B?VXpGYWNGVUpnQXBnOXRSSG15UEJpSTNYWEpJS1ViY0JvVmJ5R05SZlV1MDYv?=
- =?utf-8?B?cFNBRlo1YUlIdHhyRkVWTlVDN2ZLcXN4R0EwVzNFYmQ1WVJmRHZXQm1QdmNk?=
- =?utf-8?B?cmVLWkFvcHVwbEJvQ1dZbndmZEh1Ui9XMGZxU0FXeUZMWm1iR09oSTBYbDdv?=
- =?utf-8?B?SVB3dkZxRDFxTSt2RXFsL0ZnbXp1dFBnaGUxckEwT052dG5Bc3JUdzhoSVVP?=
- =?utf-8?B?RU1RdmN6TkkrWU1FbTU0ZXlOSE9oaXJaeGhsUnpUVFQ3ZCs3YkcwRENDZXB5?=
- =?utf-8?B?RWhLaVI1bU1IMWtSWnFxdTJoaHNUOG1HS29TTzlySGsvRThNS0cxQWxhQXY0?=
- =?utf-8?B?Ykl0elhVeSs3dFlkTGtxWXNsQ1d5bSt1am9PZGRnQ2JoUytmL2tOQjA2aXRy?=
- =?utf-8?B?Nzh0eEVwTkNpSjU2OUwxR3c5VFlHMm1qcEdDWWlVYmVSVklKOXZVQVFHMlM0?=
- =?utf-8?B?YUVwdDhZRHhCK2NQdnF3UlpMeS9WNWZPZmZ5blMwMFJPbC9DT2xVQk5hR2lZ?=
- =?utf-8?B?djdMQXVueHlLT2VBRG0xRUs3U1VyY2dFQWg3TWNyWTk0b3ducmVnNlRIY3ZT?=
- =?utf-8?B?a09GOFlEZmFJOGVwWDQxOHl4eTZyVk5JK2pwVGtlaWl1WW9XVG9pTlgra05S?=
- =?utf-8?B?ZTcrRWdhTTBzK1RKUkpsSmo1SHVpaFV5eStyVXR0N2JrSzJsdUZaREhVNFRk?=
- =?utf-8?B?Rzh5Rk14U05hcEJ5NzVsUnI4eXB2ZlEzejc3ZEsvc0V5UG9nM2RZNGl4VW0x?=
- =?utf-8?B?YnVjcFZScDZTcThuZDRRRWxJV296SVptbC9WNlhTYTNjVmg1TFdIRGpkY3Vy?=
- =?utf-8?B?aUd4K3ZZcVdCbDl0RitTTDhJUXk5c0tjTVhKNFNSdmE2VmRBdGZpN0FJc202?=
- =?utf-8?B?N2tTZkkramtRcDR5azZJU0xWT3JKWDVwd2ltVDJ3NDU1RTRGbmxRTlBxVUM5?=
- =?utf-8?B?eEdRSnRFQ21HRUxLaUlsZ2NJZTQvNGFheFp1S29HMjdkRlI0VzlPeVV2ZDNN?=
- =?utf-8?B?K0psdlZhYU1ONjF3YmNZVkIydzkwOFowZlhBdkxibDhMRGFkbmtWZC8zejcz?=
- =?utf-8?B?NjVnRVAvSUVSb1NJRGg4UXFLNEdWMTRZcHBUdVkvblA3Q2RMMGpqUWpkdkpp?=
- =?utf-8?B?ZEtHYlFBOUxNMktKU1gyKzJxYmdwRE9RaEJCbWE1a2RNbkFjSWJlSm1YRUZp?=
- =?utf-8?B?b05BblgvODdycExmVVErUkFTUWhiTVB4bEM1YkNGdW9SSldwTmRtUUlyZnF5?=
- =?utf-8?B?VlpLY0xtcnJSQjVBWUVMQ0FjUi9TWE10UzNqSU0wV1J0dTcrUnZoR3hxanN3?=
- =?utf-8?B?alY0VUdYWTd2MHp3cEp5T2EzU2VQVFo3czdCUUhGeXR6SzZPc1NBNVhDRW1O?=
- =?utf-8?B?bDNHcDhQZ3p5aUd1WjR2RDhaN20yZ2hJcGtneCtXclRHZ28zV21vL29jOU5p?=
- =?utf-8?B?ZXFmRnhtcVY1ZzRZb3IvK3M1T090UmUrb0FEMmtFcG1sbWx0UDdEWGJCV21U?=
- =?utf-8?B?aUNicTBIb2tuZC9ab0xqVm1yTllzcElHMDRYQWpaald0aDA4NjNQcmdiVmZ1?=
- =?utf-8?B?MFZLZ3VicXRtNUcyZjJwam1YeEtOWFpLdG4xdUxqZUZPTjVzM1dnSU5Qcldm?=
- =?utf-8?B?MjlGaWI4SHV6c2Rza0xwMXVjNUozOTVyRWVKUDBHbEp2RXV5WCt3NXZiYjV6?=
- =?utf-8?B?OFNIZm5OWUdtdzROOHhnRXFiVWlONGJxdTVyenZ0dS9KczRibzdlR0NpdGQ1?=
- =?utf-8?B?MDdSTUxJM3prQlExMUhVMSsySTJRTXZsWmlPendhNmlJelhwYlQ3cmVaMklD?=
- =?utf-8?B?aWFwMUVYM2JHaHJMbHBZU09jaEVML044U2x4NWc0V1dYTGlMK1VlQU1rcThE?=
- =?utf-8?B?MWRBTDMyUmt6c1F4Vm5mT2hRVUl2UHlPZkxrTWR3QkRLOUJVVjVrekRob01T?=
- =?utf-8?B?cTBEUlEvaHNjMU9qcFdMUEwrbGdvcVpFNks3NFVsRzZLdmZrblF5c3NXWjk4?=
- =?utf-8?B?MEhjbjQ3ZExHUlREbzdmeWMxMHVCTU9HcGxLVlN1NXdpdXF2R3pTNzFtSHh5?=
- =?utf-8?B?UGhpQWllWUJHVi9XN0ZnTmRiWlZhckRwRk9MVHdNSnU2aGZRUTFoQT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 347e1c46-2432-4e91-0cf1-08df54746f58
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:11:57.2396
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wW43LkgqRsZ8v8Payx+DfuYtkfRowDOeVn32Qd4a6IUXKeDyb65NJXuv/pdX6LvY/UwkHzgZdxUlayJXpXoaTA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWXP265MB5830
 
-On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
-> The forthcoming VFIO PCI abstraction needs VMA page offsets and byte
-> lengths for mapping bounds checks. Keeping these queries on VmaRef
-> confines unsafe field access to the MM abstraction and avoids repeated
-> length calculations in callers.
->=20
-> Suggested-by: Danilo Krummrich <dakr@kernel.org>
-> Acked-by: Alice Ryhl <aliceryhl@google.com>
-> Signed-off-by: Simon Song <xinmengs@nvidia.com>
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [High] riscv: vector: softirq re-entrancy in
+  riscv_v_start_kernel_context()
+- [Medium] riscv: KVM: RCU and tracepoint invoked inside switch_to() via
+  vector hook
+- [Medium] KVM: riscv: kvm_riscv_vcpu_vector_owner_put() rejects
+  CSR_RESTORE residency
+- [Medium] KVM: riscv: Vector owner updates lack BH/IRQ exclusion
+- [Low] riscv: kvm: missing __always_inline on
+  __kvm_riscv_vector_restore_csrs() stub
+- [Low] docs: inaccurate save claim and ordering of
+  kvm.vector_owner_fastpath
+- [Low] riscv: kvm: undocumented RISCV_V_VCPU_CSR_RESTORE flag bit in
+  processor.h
+- [Low] RISC-V: KVM: hardcoded magic integers in trace.h symbolic tables
+- [Low] RISC-V: KVM: inaccurate docs and boot param for
+  vector_owner_fastpath
+--
 
-Reviewed-by: Gary Guo <gary@garyguo.net>
+commit 409b606d02fca3cb4bcba0f8eb74d36c60b494ea
+Author: Xiaochun Yu <yxcnew@outlook.com>
 
-> ---
->  rust/kernel/mm/virt.rs | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
+RISC-V: KVM: Preserve guest Vector state across vCPU put/load
 
+This patch adds per-hart Vector owner tracking behind a new
+kvm.vector_owner_fastpath module parameter so that a vCPU reloaded on
+the same hart can skip host Vector save/restore and restore only guest
+Vector control CSRs.  It also adds tracepoints for Vector restore mode
+and owner decisions.
+
+> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentat=
+ion/admin-guide/kernel-parameters.txt
+> index dce9b8f3ae980..5985482f77964 100644
+> --- a/Documentation/admin-guide/kernel-parameters.txt
+> +++ b/Documentation/admin-guide/kernel-parameters.txt
+> @@ -3147,6 +3147,12 @@ Kernel parameters
+>  			is that doing so may interfere with using out-of-tree
+>  			hypervisors that want to "own" virtualization hardware.
+> =20
+> +	kvm.vector_owner_fastpath=3D[KVM,RISCV]
+> +			Enable the experimental RISC-V KVM Vector owner fast path.
+> +			When enabled, resident guest Vector register state can be
+> +			preserved across vCPU put/load instead of always being saved
+> +			and restored. Default is false (disabled).
+> +
+>  	kvm.enable_vmware_backdoor=3D[KVM] Support VMware backdoor PV interface.
+>  				   Default is false (don't support).
+
+[Severity: Low]
+Does this description accurately reflect what happens on vCPU put?
+kvm_arch_vcpu_put() still calls kvm_riscv_vcpu_guest_vector_save() on every
+dirty put to keep guest memory authoritative; a fast-path hit only skips
+host Vector restore/save and full guest data-register restore, while still
+restoring Vector control CSRs.
+
+Also, this entry is out of alphabetical order between
+kvm.enable_virt_at_load and kvm.enable_vmware_backdoor instead of after
+kvm.nx_huge_pages*.
+
+[ ... ]
+
+> diff --git a/arch/riscv/include/asm/kvm_vcpu_vector.h b/arch/riscv/includ=
+e/asm/kvm_vcpu_vector.h
+> index 50d4789b9cac9..2358d1ee94c10 100644
+> --- a/arch/riscv/include/asm/kvm_vcpu_vector.h
+> +++ b/arch/riscv/include/asm/kvm_vcpu_vector.h
+
+[ ... ]
+
+>  static inline void kvm_riscv_v_init(void)
+>  {
+> -	if (has_vector())
+> +	if (has_vector()) {
+>  		kvm_riscv_register_vctx_callback(&kvm_riscv_vcpu_flush_vector);
+> +		if (kvm_riscv_vcpu_vector_owner_enabled())
+> +			kvm_riscv_register_vctx_invalidate(&kvm_riscv_vcpu_vector_owner_inval=
+idate);
+> +	}
+>  }
+
+[Severity: Medium]
+Is it safe to invoke an RCU read-side critical section and a tracepoint
+from inside switch_to()?
+
+Enabling kvm.vector_owner_fastpath registers this callback and turns on
+riscv_v_owner_invalidate_key.  During context_switch(), switch_to() calls
+__switch_to_vector() -> riscv_v_owner_invalidate() ->
+__riscv_v_owner_invalidate() after rcu_note_context_switch(),
+clear_tsk_need_resched(prev), and prepare_lock_switch(), and before
+__switch_to() switches current from prev to next.
+
+This causes three problems:
+
+- Under CONFIG_PREEMPT_RCU with CONFIG_RCU_STRICT_GRACE_PERIOD,
+  rcu_read_unlock() in __riscv_v_owner_invalidate() triggers
+  rcu_read_unlock_special(prev) -> set_need_resched_current(), leaving
+  TIF_NEED_RESCHED and need_qs set on the outgoing task prev.
+
+- trace_kvm_riscv_vector_owner() runs while rq->lock is physically held
+  but released from lockdep by prepare_lock_switch().  With tp_printk
+  enabled on a legacy console, output_printk() -> console_unlock() ->
+  up() -> try_to_wake_up() -> raw_spin_rq_lock() self-deadlocks on
+  rq->lock without a lockdep warning.
+
+- On the riscv_preempt_v_started(next) switch-in path, current is still
+  prev, so kvm_riscv_vcpu_vector_owner_invalidate() traces prev's
+  task_pt_regs(current)->status & SR_VS instead of next's.
+
+[Severity: High]
+Can riscv_v_start_kernel_context() in arch/riscv/kernel/kernel_mode_vector.c
+(changed by commit "riscv: vector: Add a guest owner invalidation hook")
+re-enter via a softirq and corrupt preempt_count?
+
+In process context on non-RT kernels with CONFIG_RISCV_ISA_V_PREEMPTIVE,
+riscv_v_start_kernel_context() sets RISCV_PREEMPT_V with depth 0 before
+calling put_cpu_vector_context(), which clears RISCV_KERNEL_MODE_V and
+enables bottom halves:
+
+riscv_v_start_kernel_context()
+  riscv_v_start(RISCV_PREEMPT_V)        /* depth =3D=3D 0 */
+  riscv_v_enable()
+  put_cpu_vector_context()
+    riscv_v_stop(RISCV_KERNEL_MODE_V)
+    local_bh_enable()
+      do_softirq() -> handle_softirqs() /* no trap entry, depth stays 0 */
+        kernel_vector_begin()
+          riscv_v_start_kernel_context()
+            WARN_ON(depth =3D=3D 0)         <-- splat
+            get_cpu_vector_context()    /* disables BH, sets KERNEL_MODE_V =
+*/
+        kernel_vector_end()
+          riscv_v_stop_kernel_context() /* clears outer RISCV_PREEMPT_V */
+            return 0                    <-- skips put_cpu_vector_context()
+
+The softirq returns to handle_softirqs() with BH still disabled and
+RISCV_KERNEL_MODE_V set, tripping the preempt_count mismatch recovery.
+When the outer caller later runs kernel_vector_end(),
+riscv_v_stop_kernel_context() returns 1 because RISCV_PREEMPT_V was
+cleared, so put_cpu_vector_context() -> local_bh_enable() underflows
+preempt_count.  If the outer caller is preempted before then, its
+in-kernel Vector registers can also be silently corrupted.
+
+[ ... ]
+
+> @@ -59,6 +77,10 @@ static __always_inline void __kvm_riscv_vector_restore=
+(struct kvm_cpu_context *c
+>  {
+>  }
+> =20
+> +static inline void __kvm_riscv_vector_restore_csrs(struct kvm_cpu_contex=
+t *context)
+> +{
+> +}
+
+[Severity: Low]
+Should this !CONFIG_RISCV_ISA_V stub be marked __always_inline like
+__kvm_riscv_vector_restore() right above it?
+
+kvm_riscv_vcpu_enter_exit() is noinstr and calls
+__kvm_riscv_vector_restore_csrs() inside the guest RCU extended quiescent
+state.  With plain static inline, the compiler can emit an out-of-line call
+to a non-noinstr stub (for example under CONFIG_CC_OPTIMIZE_FOR_SIZE),
+causing a noinstr section violation.
+
+[ ... ]
+
+> diff --git a/arch/riscv/include/asm/processor.h b/arch/riscv/include/asm/=
+processor.h
+> index e9d339bcb7e9f..e5a880dfc19c1 100644
+> --- a/arch/riscv/include/asm/processor.h
+> +++ b/arch/riscv/include/asm/processor.h
+> @@ -106,6 +106,7 @@ struct pt_regs;
+>  #define RISCV_KERNEL_MODE_V		0x00000001
+>  #define RISCV_V_VCPU_NEED_RESTORE	0x00000002
+>  #define RISCV_V_VCPU_CTX		0x00000004
+> +#define RISCV_V_VCPU_CSR_RESTORE	0x00000008
+>  #define RISCV_PREEMPT_V			0x00000100
+>  #define RISCV_PREEMPT_V_DIRTY		0x80000000
+>  #define RISCV_PREEMPT_V_NEED_RESTORE	0x40000000
+
+[Severity: Low]
+This isn't a bug, but the bit-by-bit specification comment for
+riscv_v_flags immediately above this block documents every other defined
+bit and should also document bit 3 (RISCV_V_VCPU_CSR_RESTORE).
+
+[ ... ]
+
+> diff --git a/arch/riscv/kvm/trace.h b/arch/riscv/kvm/trace.h
+> index 23a5fd1b686e5..dd38900b7ceef 100644
+> --- a/arch/riscv/kvm/trace.h
+> +++ b/arch/riscv/kvm/trace.h
+
+[ ... ]
+
+> +	TP_printk("VCPU: %lu, CPU: %d, action: %s, eligible: %d, reason: %s, ho=
+st VS: 0x%lx, guest VS: 0x%lx, generation: %llu",
+> +		  __entry->vcpu_id, __entry->cpu,
+> +		  __print_symbolic(__entry->action,
+> +				   { 0, "load" }, { 1, "put" },
+> +				   { 2, "invalidate" }),
+> +		  __entry->eligible,
+> +		  __print_symbolic(__entry->reason,
+> +				   { 0, "hit" }, { 1, "empty" },
+> +				   { 2, "other_vcpu" }, { 3, "cookie" },
+> +				   { 4, "generation" }, { 5, "guest_off" },
+> +				   { 6, "host_on" }, { 7, "migration" },
+> +				   { 8, "put_candidate" },
+> +				   { 9, "task_save" },
+> +				   { 10, "task_restore" },
+> +				   { 11, "kernel_vector" },
+> +				   { 12, "cpu_state" },
+> +				   { 13, "not_resident" }),
+> +		  __entry->host_vs, __entry->guest_vs,
+> +		  __entry->generation)
+
+[Severity: Low]
+Should these __print_symbolic() tables (and the source table in
+kvm_riscv_vector_restore_request) use shared enum definitions with
+TRACE_DEFINE_ENUM() instead of hardcoded integers?  Right now any
+reordering or insertion in the private enum kvm_riscv_vector_owner_reason
+in vcpu_vector.c will silently mislabel tracepoint output with no
+compile-time check.
+
+[ ... ]
+
+> diff --git a/arch/riscv/kvm/vcpu_vector.c b/arch/riscv/kvm/vcpu_vector.c
+> index fefc2857f753a..5072f70a4fe95 100644
+> --- a/arch/riscv/kvm/vcpu_vector.c
+> +++ b/arch/riscv/kvm/vcpu_vector.c
+
+[ ... ]
+
+> +static bool kvm_riscv_vector_owner_fastpath;
+> +module_param_named(vector_owner_fastpath, kvm_riscv_vector_owner_fastpat=
+h,
+> +		   bool, 0444);
+> +MODULE_PARM_DESC(vector_owner_fastpath,
+> +		 "Preserve matched guest Vector registers across vCPU put/load");
+
+[Severity: Low]
+Does this purely host-internal context-switch optimization need a
+permanent, default-off module parameter?  Because it does not change any
+guest-visible ABI, exposing vector_owner_fastpath adds user-facing ABI and
+dual-mode maintenance overhead (and the accompanying kernel-parameters.txt
+entry is out of alphabetical order and states that guest Vector state
+avoids being saved, whereas dirty puts still save to guest memory).
+
+[ ... ]
+
+> +bool kvm_riscv_vcpu_vector_owner_put(struct kvm_vcpu *vcpu)
+> +{
+> +	struct kvm_riscv_vector_owner *owner;
+> +	unsigned long guest_vs =3D vcpu->arch.guest_context.sstatus & SR_VS;
+> +	unsigned long host_vs =3D task_pt_regs(current)->status & SR_VS;
+> +	u32 flags =3D riscv_v_flags();
+> +	enum kvm_riscv_vector_owner_reason reason;
+> +	bool eligible;
+> +
+> +	if (!kvm_riscv_vcpu_vector_owner_enabled())
+> +		return false;
+> +
+> +	owner =3D this_cpu_ptr(&kvm_riscv_vector_owner);
+> +	eligible =3D guest_vs !=3D SR_VS_OFF && host_vs =3D=3D SR_VS_OFF &&
+> +		   (flags & RISCV_V_VCPU_CTX) &&
+> +		   !(flags & (RISCV_V_VCPU_NEED_RESTORE |
+> +			      RISCV_V_VCPU_CSR_RESTORE));
+
+[Severity: Medium]
+Does rejecting RISCV_V_VCPU_CSR_RESTORE here defeat the fast path and
+restore unsaved host_context whenever vcpu_put() runs before
+kvm_riscv_vcpu_enter_exit()?
+
+On a fast-path hit in kvm_arch_vcpu_load(), host_context is not saved and
+only RISCV_V_VCPU_CSR_RESTORE is set (RISCV_V_VCPU_CTX is not set until
+kvm_riscv_vcpu_enter_exit()).  If kvm_arch_vcpu_put() runs before guest
+entry -- for example when kvm_vcpu_block() wakes, schedules in, and
+schedules back out, or during kvm_vcpu_pre_fault_memory() -- eligible
+evaluates to false.  kvm_riscv_vcpu_host_vector_restore() then restores
+all 32 vector registers from stale unsaved host_context even though
+host_vs is SR_VS_OFF, clobbering the resident guest registers and forcing
+a full host save and guest restore on the next load/entry.
+
+Because every invalidation hook already upgrades RISCV_V_VCPU_CSR_RESTORE
+to RISCV_V_VCPU_NEED_RESTORE, treating
+(flags & (RISCV_V_VCPU_CTX | RISCV_V_VCPU_CSR_RESTORE)) &&
+!(flags & RISCV_V_VCPU_NEED_RESTORE) as resident should preserve the guest
+registers across these put/load cycles.
+
+[ ... ]
+
+> +void kvm_riscv_vcpu_vector_owner_invalidate(enum riscv_v_invalidate_reas=
+on reason)
+> +{
+
+[ ... ]
+
+> +	preempt_disable();
+> +	flags =3D riscv_v_flags();
+> +	if (flags & RISCV_V_VCPU_CSR_RESTORE) {
+> +		vcpu =3D *this_cpu_ptr(kvm_get_running_vcpus());
+> +		if (!WARN_ON_ONCE(!vcpu)) {
+> +			flags &=3D ~RISCV_V_VCPU_CSR_RESTORE;
+> +			flags |=3D RISCV_V_VCPU_NEED_RESTORE;
+> +			riscv_v_flags_set(flags);
+
+[ ... ]
+
+> +	owner =3D this_cpu_ptr(&kvm_riscv_vector_owner);
+> +	if (!owner->identity)
+> +		goto out;
+> +
+> +	host_vs =3D task_pt_regs(current)->status & SR_VS;
+> +	trace_kvm_riscv_vector_owner(owner->vcpu_id, smp_processor_id(), 2,
+> +				     false, trace_reason, host_vs,
+> +				     owner->guest_vs, owner->generation);
+> +	owner->identity =3D 0;
+> +	owner->cookie =3D 0;
+> +	owner->generation =3D 0;
+> +	owner->vcpu_id =3D 0;
+> +	owner->guest_vs =3D 0;
+> +
+> +out:
+> +	preempt_enable();
+> +}
+
+[Severity: Medium]
+Can softirqs and hardirq IPIs race on kvm_riscv_vector_owner and
+current->thread.riscv_v_flags here because only preemption or BH is
+disabled?
+
+kvm_riscv_clear_former_vcpu() calls this function from both
+kvm_offline_cpu() (process context with softirqs enabled) and
+kvm_shutdown() (on_each_cpu() hardirq IPI).  Meanwhile,
+kvm_arch_vcpu_load() and kvm_arch_vcpu_put() update the per-CPU owner and
+riscv_v_flags under get_cpu_vector_context(), which leaves hardirqs
+enabled:
+
+kvm_arch_vcpu_load()
+  put_cpu_vector_context()
+    riscv_v_stop(RISCV_KERNEL_MODE_V)
+      orig =3D riscv_v_flags()
+      <hardirq: kvm_shutdown() IPI>
+        kvm_riscv_vcpu_vector_owner_invalidate()
+          flags |=3D RISCV_V_VCPU_NEED_RESTORE
+          riscv_v_flags_set(flags)
+      riscv_v_flags_set(orig & ~flags)  <-- overwrites NEED_RESTORE
+
+The same kvm_shutdown() IPI can also preempt the five non-atomic owner
+field writes in kvm_riscv_vcpu_vector_owner_put(), leaving torn metadata.
+Separately, when called from kvm_offline_cpu(), preempt_disable() does not
+block bottom halves on non-RT kernels, so a softirq invoking
+kernel_vector_begin() can re-enter after the owner->identity check and zero
+the owner fields before the outer caller traces them.  Disabling local IRQs
+around the owner and flag updates in both load/put and invalidate would
+close both races.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/OSNPR01MB7388F69746=
+4229D40B6E1127C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com?part=3D2
