@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681573;
-	b=XCmTRlMAba5TMfjPNECxZM5qSoRbW1LB8omaZmEVjq53JaXsvce0dhIdt26WAPLhqvXU
-	 Xw8nffWuCWwn13Rqqg13/aQwiPzvfwmEX7a7P8fHAoNnx6i/2KVEhrMYcRod/YBRJlJF1
-	 cGS/uQdXw+KGXykEQLIzMb4b9bu32kbNe4H663Vb7GXthu6JPsGtWNUZHPbQdn1nNzrhp
-	 y+RnNz1TA4aYtubsj8HBHGOwfOw52RwON7khJvDERwknnf7eWTbRB81u1wHGobhXNdTXj
-	 cUh+OGgqv1tN/oc9Vfp09SJeJIpwQkqUk1MVIQzG6ogi+dfLKDpGcLEshWb1oEzLyXA==
+	t=1796681577;
+	b=I541KKn1L/NSCYO1bTwRWL9Cz/y/7J6ZHokYzRz/I3p8wlSR4D9e8H/QgIeYFpZ1vfEa
+	 4XDsLW+kVpqp35xkfb28vEM81owCQaWgl+v8fA9MKRp2pHQzIfL8pehkSRzns2O+m95Qk
+	 7P+h2YY3rYaTulDgyoGvIXdlsrWmi5lAMaq5nabdW8R0W1c2DuEUQS1T4Tkr7vqem1A6x
+	 4lKIkSMndm9Dwnzq+I+mE8Wuctp89E2Ik8HAwIne93TmSp7lCYy6Qupy90Y5XUGhZd2fF
+	 Hlk9KWsKNBADFUiRIjmCUgvkhFdbT7N7IVqLg9L7ptcFt4V7cSDh/Gx7E3YGbslOY3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681577;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=LVx9vxDlm1ckzX0g0jbZio4x3VbgP0rZelTz+C9l3HY=;
-	b=SMVXhfQlm83kDwkk727q5XqEqs8DiR9V/r7ZO2la+R/KO8SCyWYLFGZoTbfYtKUQZjsz
-	 afdGHjFt3SXWR0Iqs7UwNhRs9GJ4+qsvvdZpcybqwiTFtEqaaXkzvR2xdq1lTDkahQwY1
-	 RqXOPuaGK6TkT1LwvRHee38ah/wC9wOEcpk7ZphkRhzTQEbdcnURwFD8FVao8rdxFzeK5
-	 /d6kkN3SoyDnisNDyZ2SnrhvxodbmB9m8+mSB12uBOJJrrICH/aiuCHjSmcug+Nivq+21
-	 1qarswXXHx7xoIm7AG9kD6NX9Dqd/FmAqJCNCQ9yw+RZXLeMZtCCQHp1ck/a49gU8bQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=kvyie5oORApyBGaqN+9dxuM7GTU4ZnK/wFcrglEusl8=;
+	b=h/IGXzxPCyt7u1eyOya9XZYkm3V0xcfPnhB+HhIzpg7Ay7nYsdNAC69rZR27FiyDp9dj
+	 kl0Jyp1MsBtsu8px1l0rHPvga+b5BRgxjMgNVX2RdjS5JzWXB4vnypWDprTU7Xc2u0iBX
+	 O5XgF8cDxyMpbAgkH+hfNDS/yK3JT2hKwaaC5Ks1cW/O9LLN4donS24vyoPtnc8o9rThC
+	 0cv3S2iiHHY9Od59OKV+0ql9zmqBfcuzI2oOQlYbGVY6vdHIX20IXhh2ci8XSBn+w/PRS
+	 xXYyv9pTwTAo/FoBnq8Jiu5G7B1xyhScrtegbUKBPI0RwNm8psVrrGHYBeafSL2Oucw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D+xI96qR;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OK+ySpWE;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E9AB606A682
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 22:12:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E9AB606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D04B606A333
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 22:12:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D04B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D+xI96qR
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b626b43b1dso302684a91.0
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 14:12:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OK+ySpWE
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0578f1d51so54121265ad.3
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 14:12:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796681573; x=1797286373; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796681577; x=1797286377; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LVx9vxDlm1ckzX0g0jbZio4x3VbgP0rZelTz+C9l3HY=;
-        b=D+xI96qR6QrwSDqT4D4tAnLxoRIxqUkRAP73wIHj5qoeO35wd8xohXse1gjTMLT6eW
-         zF3G2UnFYZK1uttMkeThmKanFYXLXzW8uBWZ9fBuOWpMZmoJheGfPZa+BWqGKWYMDX01
-         U3cLTF6aZZnoFX0FrFPzPWaNdZ2fktTq55E1DH/UlwNzlCzhfnz2OvsPAyORczWEBJh0
-         ltWoK5HjtSJzC5SkI7CZbXiMPcJOcDZhpuULkkNplmOFUIxaTUmSKE61ECtI1Q6zAikj
-         4dChIoapd4Ei52yHJqc7kCCiU2VvgaV2vmb/gRCQ4x2CO7Lh+GO97l1ZuYwmYE6Kzswv
-         U0AQ==
+        bh=kvyie5oORApyBGaqN+9dxuM7GTU4ZnK/wFcrglEusl8=;
+        b=OK+ySpWEgE5S/wZ+SNYK1yj0lc6mpHTYZ6Z5+0DcAu4A03EKOjSgqmjoSVaD4pc4pH
+         ypOcbhFYBK/jFcE7OwBuaw81uJiph1WFjypA97bjv9+x5RIPozTFwal0jCNh3OR9VQFv
+         RzLkZ7MKrIdbBMmy/nfIPDucEU1164hC0bUru8azy2kNqTo6d3qG9HCjW3nEJYkHFNl8
+         KeqUiJY9xpqONOgUkWFk2aOc7oevnvDMD7Z9ZsqYO012LeAuEmEyaD6ava7aOkiyTW9n
+         5XRFUNS0WgYLZwuss81Po2NodQWtoGxfkzWawEiGW8epbuK0aRsOjH387sm7jzFYcxav
+         VjmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796681573; x=1797286373;
+        d=1e100.net; s=20260707; t=1796681577; x=1797286377;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LVx9vxDlm1ckzX0g0jbZio4x3VbgP0rZelTz+C9l3HY=;
-        b=Wns0Fu66UUUO2l8JryyJkTsHRArPd22llSKzf3eLuJmDtEvHy/no/sjjqjmbnD6yVY
-         0hNu89eVHGJ0O1itLV5TpX9U1t4qYO19Q18MSVPG+G4EgbG7My8h57VHDIlnDl7QgLNO
-         8LDruvrhNwMx4C5L1RTb5LrTsaI6x/Riy0BL5GLgxeQMzb6n/PfUlwesoqq71XQ7kZVX
-         FVtBYsTHz3M4e2SNl5NS6x0qcs5BqdB3+MwyLxUryec6mEOotLaLB5zPVkCOQq47VGlW
-         YHs1FhjvuAlv0U5Tss77xDY6ewOeTMzQs7clsNGv3OTCcD7Ur2ikrcjlcZ8oSHMKBfzb
-         3UNA==
-X-Gm-Message-State: AB4q+uE2XMCz2rgSAXMED9mFBCIxKFW7m1dQ1hefr1nK/MkhQvJeS1xm
-	6j+5qOaby8O3go7os2KY3BghohPlCI0Hn2j6ih2GZPN8qdSh0Yu0N2cv5Nr99kB3xAPFZ+x+K9Z
-	smIsJFw==
-X-Received: from plbll6.prod.google.com ([2002:a17:903:906:b0:2f3:bd0a:f7e3])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3901:b0:3b0:9409:6969
- with SMTP id 98e67ed59e1d1-3b84bd4c8a6mr468375a91.19.1796681572529; Mon, 07
- Dec 2026 14:12:52 -0800 (PST)
-Date: Mon,  7 Dec 2026 14:11:01 -0800
-In-Reply-To: <20261123113435.1170711-1-fuad.tabba@linux.dev>
+        bh=kvyie5oORApyBGaqN+9dxuM7GTU4ZnK/wFcrglEusl8=;
+        b=b0tMpygLaT686IVbX+K3M7/vYVBfiv6adg1TQoVrogA7KEhiPl1E9lDe37P02MQLqH
+         RhJSUwjnFainWX66MIBX3MFI3erXW/3gJPF03OxIC4el7SjXtGtIZ/+iYlciv1mRBRYR
+         ifyh8uKy74NqWKINwoErnBEzOqiaEmO54zwyFEgYhjuIJpjvyq7aTkeQUJLfojQ73xoZ
+         Ugiu6xHCnOW93Nt8UbcfHl5TMHHwGh6BAmxGNNSlpq1TQFrO1+XeHGQ4cYet5sj7ZL4c
+         /QF54ePiy2eFI8B6U828f16/G/rT9O+ml2dad7M4sfv4D2JXi2Rr6s+AD/O99GTZbHTF
+         iT5w==
+X-Forwarded-Encrypted: i=1; AL+hErH19bMZxwNFsmnnjaucFq1VNoE2IH5rzVz8zSrtdIfeEcmZMqHS3exy3aYBKMgHMqpyLaY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHQEuH3JQm54Pz0VDX1SiK9tPLw4wDTWOaaSown1OroVl8JP5c
+	RQKfIZ8uq+JiEwX9lOm1h5E995B3xASDV7Bm7Nqueod2ylkRfX0/qxlca6haJ7/ThmnfgOaciJq
+	eCKos1Q==
+X-Received: from pjbfh17.prod.google.com ([2002:a17:90b:351:b0:3b3:e9f1:8371])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4ac5:b0:3ac:4e18:2390
+ with SMTP id 98e67ed59e1d1-3b5e05543cbmr11343433a91.7.1796681576445; Mon, 07
+ Dec 2026 14:12:56 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:03 -0800
+In-Reply-To: <20261117212913.3634487-1-jthoughton@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,43 +79,43 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261123113435.1170711-1-fuad.tabba@linux.dev>
+References: <20261117212913.3634487-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <179668116742.58383.3478586518842826851.b4-ty@b4>
-Subject: Re: [PATCH v3 0/3] KVM: Bound KVM_PRE_FAULT_MEMORY by the vCPU's
- dirty ring
+Message-ID: <179668130526.59393.141410452046689617.b4-ty@b4>
+Subject: Re: [PATCH 0/4] KVM: Don't let dirty ring resets pass dirty_index
 From: Sean Christopherson <seanjc@google.com>
 To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Fuad Tabba <fuad.tabba@linux.dev>
-Cc: kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Isaku Yamahata <isaku.yamahata@intel.com>, Rick Edgecombe <rick.p.edgecombe@intel.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Alexandru Elisei <alexandru.elisei@arm.com>, Marc Zyngier <maz@kernel.org>, 
-	Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev, 
-	Wei-Lin Chang <weilin.chang@arm.com>, Anup Patel <anup@brainfault.org>, 
-	Atish Patra <atish.patra@linux.dev>, kvm-riscv@lists.infradead.org, 
-	Will Deacon <will@kernel.org>
+	James Houghton <jthoughton@google.com>
+Cc: Peter Xu <peterx@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzbot+55eaa971f4924b62c9a5@syzkaller.appspotmail.com
 Content-Type: text/plain; charset="utf-8"
 
-On Mon, 23 Nov 2026 11:34:32 +0000, Fuad Tabba wrote:
-> Changes since v2 [1]:
->   - Added patch 2, which warns in api.rst against calling ioctls other
->     than KVM_RUN while an exit is pending. (Sean)
->   - Mentioned riscv as well as arm64 in patch 1's exit_reason
->     paragraph. (Lorenzo)
->   - Collected Lorenzo's Acked-by on patch 3. (thanks!)
+On Tue, 17 Nov 2026 21:29:09 +0000, James Houghton wrote:
+> Fix a userspace-triggerable WARN in kvm_dirty_ring_push() reported by
+> syzbot [1], and tidy up the memory ordering and annotations around the
+> dirty ring indices while in the area.
+> 
+> Patch 1 is the fix. The dirty ring is mapped writable into userspace, so
+> userspace can set KVM_DIRTY_GFN_F_RESET on entries that KVM never pushed.
+> KVM_RESET_DIRTY_RINGS then advances reset_index past dirty_index, the u32
+> math in kvm_dirty_ring_used() underflows, and the next push hits
+> WARN_ON_ONCE(kvm_dirty_ring_full(ring)). Stop resetting entries once
+> reset_index catches up to dirty_index, and bump dirty_index before
+> publishing the DIRTY flag, so that a VMM that reaps the ring while the
+> vCPU is running never has a legitimately harvested entry skipped.
 > 
 > [...]
 
 Applied to kvm-x86 generic, thanks!
 
-[1/3] KVM: Stop KVM_PRE_FAULT_MEMORY when the vCPU's dirty ring is full
-      https://github.com/kvm-x86/linux/commit/7c3f1b0b771c
-[2/3] KVM: Warn userspace against ioctls while an exit is pending
-      https://github.com/kvm-x86/linux/commit/fc065602da61
-[3/3] KVM: selftests: Test KVM_PRE_FAULT_MEMORY against a full dirty ring
-      https://github.com/kvm-x86/linux/commit/0a4c6ef2d632
+[1/4] KVM: Don't reset dirty ring entries that KVM hasn't pushed
+      https://github.com/kvm-x86/linux/commit/2f64289f7ced
+[2/4] KVM: Use smp_store_release() to mark dirty ring entries as dirtied
+      https://github.com/kvm-x86/linux/commit/9ccf377f2b86
+[3/4] KVM: Annotate concurrent accesses to dirty ring indices
+      https://github.com/kvm-x86/linux/commit/9c4f62c70ba0
+[4/4] KVM: selftests: Verify KVM doesn't reset unused dirty ring entries
+      https://github.com/kvm-x86/linux/commit/323fd2d41b9e
 
 --
 https://github.com/kvm-x86/linux/tree/next
