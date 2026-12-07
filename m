@@ -1,89 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659289;
-	b=muRyBqOxBjsdw4P0isBu24tqj5K/QxCm33YaJNBl36SrLmNb81jmz4Oa3MPEkjxA2nQZ
-	 KOqcGMAgKkNF72Cc07U2hDEoHakhgsrtYtQFb9dcuSEM8shvPg/YJrCU2G15edtdEmK8N
-	 npuD8saik5voxzA1p1yjmnF55cEuqwkpfIk9c57kM19GdqLusVecen2DDLFc/oD8TEmVC
-	 oSp651jSQ6WuH8JYsFDxloHaKPSPTs4Kn3HTAQZUSN23y0qNRWhni3oULeLS/ctw1yPPR
-	 JDbYpJ3l6tYcpZhslBUddgl0jJtSXjDGXh6dulISZZN9OE99Tvg3gvN7Sq18eg0CPqg==
+	t=1796659357;
+	b=y8eblt8aVkPOjTvSBw1LEqQsG2yff1TDgwt5Um5sbJHrVk6hjeyWnQ9x5fgMqtmHPY0O
+	 v9qC2TIJYU+6cM8IvsteCvYy9JXH/wxKEbqn0rAtQnyArRxOvht9UHC2ONbOtj1OzXAnf
+	 S5n71e0JzC4hthjtS1ArEFpjvSpSY73U+qm+a9HnfKxQ3mhj4l9saZ3K6T2PMC1eghoph
+	 uk5je/vAoR7FGiXipUcw4KCmhUk5CgZ2Suvz/tsUpIwWWjDtTLvHALk5aH3RaipTalqcN
+	 2kZ5ijar2pmNfUwoKV3+c0Z3+jlbiJSdn6ygbNqfHCkTFyV69caLGtDBqfC0irScl+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659357;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References;
-	bh=+NXRV7eu382mwUaXwQe9NdDSRiJ+U1ERVmVgCMg94rQ=;
-	b=YfxTqYcgMH8HovlFDhEfUHFv7Fea8YSBDug431/NUUL3+OUo7QFQAEBij5+wm/TsQbVf
-	 HLH80ONS7TbCjLkQN9FrHRyjQmibCasIUpfZkANSHzbW4Xz5rz5d6kbQWiccAxXUJeTyt
-	 VonSHsb4x7hXlIRaYHltLSidBKXEhhIlxIjw7bK2QhYwegPxgO8bb+UTfA8j4Aysqi9Kz
-	 dgrl8KmYjCzaQvvVl4sRaN0N9acaScQzfXx7m/LbtD/lTig7dAvTNNtburxIGouTJJfK7
-	 AX7dFV+5vmg2CvwtXjgkEGqmi9p8woKW0qiTFW9oMevCee/EHgHuDYjOOAA9gEIMLJg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=izkUWBla/OrLEjCHHasuhjtEt5siQtUNmagsiliWyDg=;
+	b=2PuOdtxXi/9TZc95CiBwo+XAIkN0eLiiPLytlRTIWjcTpsZF96SwRGddt25cG/DFjLvI
+	 OC7flRgY6kIi3pwHCXLc8/6VlJEHL6DUfqJNWBdcSN52ZkUtbRNjYhF1II4O+gBJJO2pt
+	 xxkpSLz8JsxeJX4sICu4f5Sn6T7FLHY6X3aAnR3T4ncWCWFKCggzY2PYESIiMScrLXj0H
+	 HWXyCylYO0dZ/Na7Tlb7VEweyZy6VMSOUryM6jWRzjvo0shr0zhAeX7vvxmbCb1afuZiY
+	 9v5vPRSbCi9toK/pe7Z3XET+uFbD+lcE42Lc8dpHZKmcivHZomBuMmMyM86zLrDrIIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GjE3EkJ7;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=e7qZjTi+;
+	arc=none smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64185606A324
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 16:01:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64185606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A7E606A322
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 16:02:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5A7E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GjE3EkJ7
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387486ad5abso6102816eec.0
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 08:01:29 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=e7qZjTi+
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so3946576e87.1
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 08:02:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796659288; x=1797264088; darn=vger.kernel.org;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=+NXRV7eu382mwUaXwQe9NdDSRiJ+U1ERVmVgCMg94rQ=;
-        b=GjE3EkJ7oRMAYv1wIyvXHkDSELJc9nyp+PTD/tyDZviOdLal62GqPlrfsXzCAic+Mm
-         sJnGYnYkm+8+KuKHeQ8VgklladHziMFTOzrX5rzdv6yRdw/YHeWs+LaOtUVHhZxFuwXA
-         GMFVF3FwukzY+Eocad423Sr4CA+sT+1PYzdXteGWq7I8SjcWSEfzrRK4y4XsnsJOxUJ8
-         5bpA8fLbt7ixdRqsPMNn9rLI5qELuavEnPst/etQPYZx26Kd+wpwpqtRKJbrxYTRReKm
-         bK5RANhAPtKg5MLPtZgCcxmJz5v7giFeXTN40e3Syjn54Vk147lNZEaJZmDTJXxJVc9T
-         mHTw==
+        d=resnulli.us; s=google; t=1796659355; x=1797264155; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=izkUWBla/OrLEjCHHasuhjtEt5siQtUNmagsiliWyDg=;
+        b=e7qZjTi+2Iuigu53mLPXiQoHoU27/5LqwsPLE1iQNGHIJ8SgrMFsY3KW7LI2Gyp3ee
+         CcVt+7vMTYJCrQ1RKkAVIBxMcZwVLRk3FV67W76leCKMlGLHYKUi4sviC4Zs5LXhsH4M
+         HsFn1JY7PWuixDxdO8vFbTTyCODiklwbVanouaVYTQ/Sh4PYuNoc4NGCsrWWQHFWbTkp
+         JEqPFCZQmlBG9xDK6RnURChRZnIsPuOmMlStk/WoiOTu0rPi6RyQ+tqaAi4ZMO1owv5m
+         x8btoDgSV1OGHs7Dr6I9+RYnW0X0Tg+ANhHL59e74fcOnRI5m8XYjTQTiXseuNRUb2iQ
+         LWbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796659288; x=1797264088;
-        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796659355; x=1797264155;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+NXRV7eu382mwUaXwQe9NdDSRiJ+U1ERVmVgCMg94rQ=;
-        b=Wby3C1HZDcdRFqdo5PUPmy5ma16kHsVxRWtWpwqfKkygYuvdNphT54LJ8sD6Zuqk6l
-         IHQjj9aYb1UFMWItQgdpDuhC0f/bJyD7TgCkqdwMlCxLAMfTtoWqF1GgI9jn7H0mJfPT
-         DfvA74c9WVfQ9mmrC0l6Hzl+rf6DlXEBx9+V+6SrF08SuMZFGEzxC5r7Hbq5H57KKcNP
-         EEAz5z6j2JDgKeqc1Rv3IGDrHuvceNk9Z+PBiKlwBrbLLiY0pGJL8M6K06D4lZCaOcTm
-         KAEEwV+NntmgZWqy/5Bf9zAwc75dbp/PFSqyADGlZe2mhY/NBy+pZCTRaLULIHn+mjQv
-         NhXA==
-X-Forwarded-Encrypted: i=1; AL+hErEyYoEFgiQzQhX6RzjvQeLh8z4alC2xJSDB7Cfxz+oW3tKsweTSOVMjwKr/8MSFNJVXJJU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEt7mLe51ln1eXUi1OhdvOZzUYy3lwqaDWyZ7cBXGSn2FNmE9Ix
-	L5UxW/t8EMP2TC4oWRufhtJ1RVhxNpl+6vT70JgXQxd0c1RB+H3ruvBnSjVbJ+tx
-X-Gm-Gg: AZFdTZeBn5Nub3nTVekiskRXeodv6xZN5kOf1KDvY/I66n0EYOt2EWohKLrrXiOXDKA
-	GU00DFHXruO8aVHpd/EZwKfK3PG5ZcCiBz8GAgZwrM8k98Djray+8NQKJMtYusOdRU6xL2o0gJo
-	YUY/rV6Dt4IwfTpJRjp5R6TwQyydjVIrhOh4iuw60b8HFOh7xXLrMREkHH8/XYWvI6aYk3N1XaM
-	Z/TuHCLR7JdoMNW81o6aT0LGhUXNz+2eMqEnr2wW+wwn5eQfHVA0Y8W3Yi/jzEqtBC+t4ab++5v
-	gziLJcgpXxV+HLyehgyWrUMZukBONgGCd2vqz4iGpATqEib9zhT1QusDXIh7ymSnjFQjxQKsqDA
-	9wh0qhffSSuQiJI0/J0b+UGPm5LtPgThVI3p4ZEl7uZmIp9nV1uoLP2HC8oaC51RS1E26wn4v/l
-	d5Zrj3S6sVuz//aDnufb9ioi0Xn+37GaX6HBpA56HbhyQg1f1rDHCTXBUXMDhLbFyf5PVWx925d
-	Wxbxls1ZgEVJgs4ABTMpB44fX3sxnN2ChZyFI288kBE7qYw/nNFr/LY1jS0gOcEDGRaq1/yvxSq
-	PDHqfmDP+X5hymjupFH3k2zkqp0=
-X-Received: by 2002:a05:7300:430b:b0:386:b7d0:adb3 with SMTP id 5a478bee46e88-387521e1bcemr15389797eec.30.1796659288220;
-        Mon, 07 Dec 2026 08:01:28 -0800 (PST)
-Received: from pve-server ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm66980268eec.10.2026.12.07.08.01.24
+        bh=izkUWBla/OrLEjCHHasuhjtEt5siQtUNmagsiliWyDg=;
+        b=Q403GgvcUy6wgHl5nm2uz2DJpdNBmVYR0jZPAwTrnOthCM9S7hf0Wx66AXW7CcxDcV
+         XPf86YrN2U7D7ttT5169n3JNhkcHVAuBAuaKvX0LYNLbOSUNqPWR62Nt7GWNkpE75fs+
+         06eMbAw1wvV5BtqC33ZI8doWu0pLomiOM7L64mxZpG5gs6akvr/A+eYIbzlxc97ZIg2n
+         N+JdMfLcscbM7Ch+8OTkHjn0L+7ia1lwcGZ3WnhyoevS0jRBD4tJFY7LkmxjIowDkvYS
+         9BZZ64O5TlH3xUQZTSfH7QP5dGoGm1ibor65jojIA2aWjjQC/ev3xhM+a0IGO6POQ4et
+         2XVw==
+X-Forwarded-Encrypted: i=1; AL+hErG4xQN/zWV3RT/BBdwHDmUQlNsMgcSRjrwsh/QabH/GtY4hBYmUZCO874hzHxJEU8lfz6k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmd/xUjP3h6fsj213lzqJ8b7MoluEcvG58jtOjcp2Rkdijxtjc
+	CbdUrFw21VxanMPiqkaB00gwFaAbWTvsHJvl0peg4uTbugSE4odg38ZMJsN2FVPhDcc=
+X-Gm-Gg: AZFdTZcU4GgMDbiQRI5d4oy8MbtCyp148nPGSHmkf5IVUf+4QgkCwQ75DuYBpVcwRIa
+	IBqHFAFAm7CxKhmRpLVDkHwduFTvZgWU9Hhfhl2oNrK8FX2hHKqjTbzY0PqWHV5cOvgPsCzDfa8
+	6vK/+MbuO18rh7Dm1/pmts8iLNnaY2vlwECleFrhlY5pMuEdhS05DscILBRciYp4SFA4RUdldiI
+	FM8CqpDJS6oeW6vD5gHM4bcLGSiocw3dupT+EDY1K6yBqEEYe0W6N4CJdzUSBXyb8aclcv5p7oQ
+	8a2SZ3+5IC6yIsG7kN5jcDMEDpPj3EBlqVpR/5cAQhXQEK4qwt9gEIyisVoW43tfOoTAFw62tjZ
+	irrk+BdL5l+wz4BkLN3Q5FTwwH6cOPzdO0PEbwjpnHnnIk7sfvKp6NE70O8APQlWW7GPHfPnMu0
+	1lgFQL8w4gm5RD0bZ6nmgtaBYC27bIde2I0IxrY92NVcHub/WTp0rjdncUsB7ygoQZ8vWM+RAtb
+	W54/JXBmMddGkkmxBXNzD7oSg2zRdiXto095j+cLD+2WOjY2/o776QWdQj0f2bxM/t/QSPbXs23
+	mldFzth83Tyl4ALGXw2wtyEIob3ZJAdYweZi
+X-Received: by 2002:a05:6512:308e:b0:5c3:a100:52f7 with SMTP id 2adb3069b0e04-5c3a100538bmr730786e87.48.1796659354908;
+        Mon, 07 Dec 2026 08:02:34 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c393ac6e14sm1757398e87.77.2026.12.07.08.02.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:01:27 -0800 (PST)
-From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-To: Gautam Menghani <gautam@linux.ibm.com>, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, sshegde@linux.ibm.com, atrajeev@linux.ibm.com
-Cc: linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] powerpc/trace: Print hcall names instead of opcode
-In-Reply-To: <20261203133921.1080661-1-gautam@linux.ibm.com>
-Date: Mon, 07 Dec 2026 21:30:16 +0530
-Message-ID: <qzftulm7.ritesh.list@gmail.com>
-References: <20261203133921.1080661-1-gautam@linux.ibm.com>
+        Mon, 07 Dec 2026 08:02:34 -0800 (PST)
+Date: Mon, 7 Dec 2026 17:02:30 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+Message-ID: <axbYYhbOjmKKK_Ey@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <axXPfQwlEwKsXy0-@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -92,35 +106,21 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axXPfQwlEwKsXy0-@kernel.org>
 
-Gautam Menghani <gautam@linux.ibm.com> writes:
+Sun, Dec 06, 2026 at 10:11:25PM +0100, jarkko@kernel.org wrote:
+>On Fri, Nov 13, 2026 at 05:08:29PM +0100, Jiri Pirko wrote:
+>> From: Jiri Pirko <jiri@nvidia.com>
 
-> The tracepoints for hcall entry/exit currently dump the numeric opcode,
-> which is hard to decipher.
->
->  # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
->  # perf script | head -n 2
->  qemu 909223 [009] 410908.006287: powerpc:hcall_entry: opcode=1136
->  qemu 909223 [009] 410908.006345: powerpc:hcall_entry: opcode=1148
->
-> Introduce a single mapping that can be used by powerpc:hcall_{entry/exit}
-> and kvm_hv:kvm_hcall_{enter/exit} tracepoints to print hcall names.
->
->  # perf record -e powerpc:hcall_entry -e powerpc:hcall_exit -a sleep 2
->  # perf script | head -n 2
->  swapper 0 [054] 921.499724: powerpc:hcall_entry: opcode=H_RTAS
->  swapper 0 [054] 921.499742: powerpc:hcall_exit: opcode=H_RTAS retval=0
->
-> Signed-off-by: Gautam Menghani <gautam@linux.ibm.com>
+[..]
 
+>- event-log: firmware TCG2 log (base spec should use a generic TCG2
+>  name rather than 'ccel').
 
-Looks good to me. Please feel free to add:
+I renamed "ccel" format to "tcg-event-log"
 
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-
-> ---
-> v2:
-> 1. Use a macro with stringify preprocessor directive (Shrikanth)
-
-That made it look cleaner.
+[..]
 
