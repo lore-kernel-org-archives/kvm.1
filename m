@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796684089;
-	b=Yu8zl+tFE1RCyK+/pzAnGQJHs/ZCDjkQiiqRuvtM7mMuIJDUyf+6NcgDYgsWKGKA39qe
-	 57l+LIaRs6v0btjNvflSAOXBE4djXIALAZ26rq6Rg9Ffz4gLAr4P3CPGYZO9My8YaPFri
-	 nAvcUauzij//IUAdZJWZEdmHg7k+HdvM4oEZueF7fANnWNddG4zIcLXMvX2DzovS2JDx4
-	 3Mc85Yi9r7kZj3Leu6JRq7N54927WchcM3HsgPN7IjvnIaR6fW4ATCLXTilQsQLETvtZ3
-	 rak+QH99Pk3ytaGtA9yBE51fNroRlYsVxtF07FuCDdhJo1D15UR6hFjQTPAw8btxG6Q==
+	b=1/mx7183tuQR45uk8kiM5w5p0/YbkBmj+rB6iD9KByOx1hvi9s6PLtGr0cwDT986duKk
+	 vBah8WNLFAyj8OwU4A+2JhjKHUYUy9231/DgQPx5xKDvL7XmQU0GrFiaqrI/J28dEU2ZL
+	 W24klEYV+BVM2E+xJhaZTl5bMFDmHFBXigvmdyhxw9rG2si5kXEaYtJUw5R0s/MxbTFyJ
+	 1RTjJgj9sNKXylEFVDfq+QszSWZq4FKDivOIKtKTseKm/a8gEr5MbmZSmtVcl/MYdXqqL
+	 ufGiO02QOwMCzwnQB5ciCkbPzVFe254jbRhx+q9GTJkvNrL0ExbofAXuGtIHYdJB/CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796684089;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MM7tYEo297iwKJy2gH5hvhm337xO/QBZWYJd31O5Yto=;
-	b=PSYSDDa/qXYnBFRYwYiDXHB/YRd0+9F0sIVbLhymxvp0q2Bin9HpsDR/YJOE9gm1RVLV
-	 FmGO65NLcoBw7kAuFKEGe+X94AkjxttCVDRkrHJ69kyLuia/CCTafHaokE+KRPFPKzAqa
-	 OSHu+LVmhVizPp2szyFvoPcNCj33eKMh7zTrfIPkxd6jry6RxovhT+1w3ikuPdiQO8i8p
-	 kEiScPkCSgphSxOFfxb5fW28PKO/GMb3fdIksEQ2rtwTkYH6Vbl1M1hEux0ZIja8Nkf0V
-	 BWZS/sLp8oYKaaetl2Or+OkVA3WuzuvLbwcGH604hlGeYFFi8GoYL3PHj+yX7dtZ7bQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=xN6oudfAcO2K1Wr6Ee2ESzDFkCsVF9tLfHN0tjiHa38=;
+	b=1MhGu7YHV8gq35kN+bTO3LmoDVSkZZZ4V9zXKyjTyZv12ObjqlWFMCeTY8NvL3GO7usG
+	 meOl1LEtQaAWPNJHELuGvNH9vbcKIxtmRh5r5yB9rV8uG/XClqB3ldsfcbdW1bHfEZzdA
+	 GN8L1xaYwl7poaCB1U6o3il5OX9RWnAPlu2JEIY70Z6MLdsFxQptkxTGcf3KBu/yynstQ
+	 XC7xspoAZuCzwAuinGcKtqv1M67TO8203zLf49/pvHKpy0PNm1Z+J0L07AP0Gus7B52Aq
+	 Zd4goEBCOFlklAvLe//jo7KhBl+G+nB3mjmul3RTfR4MjPD0ZArex/BXwoqct+yfhug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NdK/MtCH";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axwQRLmb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E04D9606A31D;
-	Mon,  7 Dec 2026 22:54:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21455606A330;
+	Mon,  7 Dec 2026 22:54:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NdK/MtCH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C2271F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axwQRLmb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 944BB1F0093B;
 	Mon,  7 Dec 2026 22:54:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796684088;
-	bh=MM7tYEo297iwKJy2gH5hvhm337xO/QBZWYJd31O5Yto=;
-	h=From:To:Cc:Subject:Date;
-	b=NdK/MtCHJtou9XVvLtdTnr+k5PMViNsHecHvEtDFlGaGHl+/Xl/o0LRk488CaFh4t
-	 Ys1DQzB85donBGTFcJzpXvgrLZxNQt5U2l5LN9dgl/QJw/eqhlG7qFOpTt5s1/d3vE
-	 aUJfUWgLAov4XWZwr2dEfeak157hIe8rBiniDebEE7G/oF56ksMgKxu4y+K2Z2n9QO
-	 jzy/mioxNnQwO62YLbSLv24tCg5Yq1RRdrnS8CQNlWsVctt3peStJE4C4oa99e+gUl
-	 8YIGWcooPfW5cRUbgB3rC8xjm3vR0PohI9QisPQYnh7AvWf9PUEiYi2fiZD75wEi6t
-	 0cFEpsBLUtsjg==
+	bh=xN6oudfAcO2K1Wr6Ee2ESzDFkCsVF9tLfHN0tjiHa38=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=axwQRLmbZn0v1b5RddGf6aLBNEzjallazzs9NwVmoy5aOT3Vgy0PASahG5EDcD4VE
+	 8sisUJeEAU+iSuiDNLW/+i+HWME9DKsNkwRNpYZ3zy3hcEZmCjsWuRtRqH5Vn9oQTG
+	 UqZ85I0etYmRTYBjWOv9+Vm6iZNWaVtQK8c6jLqy9JjkUZMDrQhajZQ/jQz+LMpxkK
+	 Vl4wunhZZWYMd2V1/AnazFsnpdn8Bbo4rqsJ4hS9t4WYQoeRvGE9HHPeatimdI3eas
+	 HVvzkAO7+gP8uWQAeu5Kr+UYrcbINaczD7HVgipsxG4oe9/y1KVFhfQPFfBDlYXWWG
+	 wTfsmu3XY+hqA==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH v2 0/4] KVM: nSVM: Nested virtual LBR fix and cleanups
-Date: Mon,  7 Dec 2026 22:54:38 +0000
-Message-ID: <20261207225442.1954184-1-yosry@kernel.org>
+	Yosry Ahmed <yosry@kernel.org>,
+	stable@vger.kernel.org,
+	Sashiko Bot <sashiko-bot@kernel.org>
+Subject: [PATCH v2 1/4] KVM: SVM: Always enable LBR virtualization for SEV-ES guests
+Date: Mon,  7 Dec 2026 22:54:39 +0000
+Message-ID: <20261207225442.1954184-2-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261207225442.1954184-1-yosry@kernel.org>
+References: <20261207225442.1954184-1-yosry@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,27 +64,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A couple of minor fixes for a missed virtual LBR state update during
-save+restore and a couple of cleanups on top.
+When updating LBR virtualization state, always enable it for SEV-ES
+guests, regardless of the value of DEBUGCTLMSR or ENABLE_V_LBR in vmcb12
+for nested.
 
-v1 -> v2:
-- Added a fix for KVM_BUG_ON() when disabing LBR virtualization on
-  SEV-ES guests [Sashiko].
+Per the APM, LBR virtualization must be enabled for SEV-ES guests.
+Commit b7e4be0a224f ("KVM: SEV-ES: Delegate LBR virtualization to the
+processor") attempted to enforce this by explicitly calling
+svm_enable_lbrv() on LAUNCH_UPDATE_VMSA and clearing the intercept for
+DEBUGCTLMSR. It also added a KVM_BUG_ON() if LBR virtualization is ever
+disabled for an SEV-ES guest.
 
-v1: https://lore.kernel.org/kvm/20261205011107.2050815-1-yosry@kernel.org/
+However, the KVM_BUG_ON() is triggerable by userspace. Before
+LAUNCH_UPDATE_VMSA sets guest_state_protected = true,
+sev_es_prevent_msr_access() does not prevent userspace from updating
+DEBUGCTLMSR. So userspace can set and clear DEBUGCTLMSR_LBR, triggering
+a call to svm_update_lbrv() that disables LBR virtualization and
+triggers the KVM_BUG_ON().
 
-Yosry Ahmed (4):
-  KVM: SVM: Always enable LBR virtualization for SEV-ES guests
-  KVM: nSVM: Update virtual LBR state/intercepts on KVM_SET_NESTED_STATE
-  KVM: nSVM: Call svm_update_lbrv() outside nested_vmcb02_prepare_save()
-  KVM: nSVM: Explicitly initialize misc_ctl2 in vmcb02
+Have svm_need_lbr_virtualization() always return true for SEV-ES guests
+since LBR virtualization should always be enabled. This covers userspace
+updating DEBUGCTLMSR directly, as well as any future callers of
+svm_update_lbrv() (e.g. adding the missing call in
+svm_set_nested_state() provides another way of triggering KVM_BUG_ON()
+from userspace, even after LAUNCH_UPDATE_VMSA).
 
- arch/x86/kvm/svm/nested.c | 10 ++++++++--
- arch/x86/kvm/svm/svm.c    |  3 +++
- 2 files changed, 11 insertions(+), 2 deletions(-)
+Fixes: b7e4be0a224f ("KVM: SEV-ES: Delegate LBR virtualization to the processor")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko Bot <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/kvm/sashiko-outbox-250898@kernel.org/
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+---
+ arch/x86/kvm/svm/svm.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-
-base-commit: c1b9315f601c33327f94f1bd104b88265432421d
+diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+index 3a1ddd762d58f..2f59e61918316 100644
+--- a/arch/x86/kvm/svm/svm.c
++++ b/arch/x86/kvm/svm/svm.c
+@@ -883,6 +883,9 @@ static bool svm_need_lbr_virtualization(struct kvm_vcpu *vcpu)
+ {
+ 	struct vcpu_svm *svm = to_svm(vcpu);
+ 
++	if (is_sev_es_guest(vcpu))
++		return true;
++
+ 	if (svm->vmcb->save.dbgctl & (DEBUGCTLMSR_LBR | DEBUGCTLMSR_BUS_LOCK_DETECT))
+ 		return true;
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
