@@ -1,45 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659094;
-	b=XYlVLb3PKIjqSDurRSnXPFZv9mHSKuugMUwoxcTjeV+YttutvfF9NxGehWfPDB05kcal
-	 u9CdLtel2OVtPyowky7VVkFX42tX5kLYJOHy3IjNOkooRT2Dokw+8P6UagmPSaQsgyY6n
-	 Nn+SN3yWZEQWBUv2txO2r/0ZR8teRJWaCUIUDpyofs2Ta8FQB4nskkd0zfC4LnPAzwenK
-	 CSKBjxrvfLhSpfcPuYJwryQIrtscrReUwCIEHParj8zgYe8wXS9U2CrttjnXtyiIWh6I6
-	 KBRY63RjOr3XL9WZPyHFM/a9doHDk9yD9AwI7ojDHCGSQgwLwz/xCBY2sUkUJ6rb7zA==
+	t=1796659170;
+	b=qDSci0H/bhR8FLpvXb9xhOXWOr6nsI6drH1iphT6gi6jBu8YEzCb5IdvC84quoJWEoZ2
+	 aL+jERQs0Svu0CNRIkEzcdEYkKN9Seka+Mz0yfekd6Mt56KUAnyG4Hx6eQ/y79Js+1Mck
+	 VEB1IUcjmss5lnoQAAD0yRnPFp8istOTDHag04mAQJYibPrUeUflRWAsmz/Cong69/AQI
+	 6Z5oiWq3h6/eDnJPieve1quROI/lXKLNwLmwTSqgxKFBkygmQgygrD+mYRjLEt11+mQs3
+	 eyfFzEY/m6OJy8FHwOrqnhdg3+Q/T9HTyUoIlJMuT1HaXJv1D0ZWDXSFZTQw5XjzCnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659094;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=Gn919W6KL1goFRDIb/e1hAS03pivfcI5TgvvgZdXWgA=;
-	b=3on8ChTX+tWBtOjxdAgYuPkWpVSWrg3CQXsAPQjSm8u9rtlrrva/1DGBpO7IDE158uqM
-	 WMaBMoUqO4UWvWhgwhySUY+O6laIZB264j2mBWO0a8eKEkyB9yxdOIec+QtVMcFCk33qQ
-	 a0j9THxLYNO8i07bpRWFcvGBUsyt+8REQXNRxVKivzIcgrsyFtlBuhxbLk+SCU3Nbnsxe
-	 rDl0du8lC9F4QaZsgszfhZqXDZhI9trj5fWHx255T2ppacBeWZGVXMIi2kR1MmCo3zfe6
-	 1z9+dZdmXYCEFeLlQoiJQL0eWyuij6wSZFOAF7ptuJ2ODF1i0MIBqaZkt/jv8gB5dIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796659170;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=9EigM9rLkk6pWRkg86DAomYFdozslhd3GLImxWZoW0I=;
+	b=bdwaTyCXOOcxprDSiph4ff6yFrjZLEaL6jhA6QKW1QEZ4wwx62ermuuGsRqmJDd8xtkd
+	 r9tDnnHo4qBBPC3/Ld/f7GhGCj1PiUL3mZ2K6B8wxl0BXXnwmqwfyq3WPzeFUFyay38Z7
+	 im4hNfqOESWld+QQZbBe4XvbSvKEVvxGda2XoOiOlJhCwzsUoaOUaJHAdTkb7tKXPrLS9
+	 nGi/syoLtW5T+Njpw/avBioIQxXj2vqgduQ+68E9RVzpuccKVsJHriJdAwCmncA036QRa
+	 wx5DhuEZxxNpUNAq+dgK26TLFOzc0ldsR8WIo7GymMI3dN3DsB8X7yec+t7HzyJueXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjlI0314;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQdxR3a8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FD2606A31D;
-	Mon,  7 Dec 2026 15:58:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4FE606A33C
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 15:59:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjlI0314
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44A01F00936;
-	Mon,  7 Dec 2026 15:58:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQdxR3a8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B9B31F00A10;
+	Mon,  7 Dec 2026 15:59:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796659094;
-	bh=Gn919W6KL1goFRDIb/e1hAS03pivfcI5TgvvgZdXWgA=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=ZjlI0314iW1lMXemdZIKiYpkLezSgOIenZfQO67JdAHrB+zJuChBXLSDKwWhyzBDi
-	 UlitgtBxr71p03BHOmuzB3tiO5y9DtGUI3uEb7+4UXNJOeoiCIqvgc0KOp0x9qHMF3
-	 HZWTXBCinvjK97971IYkn0yd1RK7DeCwYPf0MhLjunseDvJZPMAI1LHdC7nEYsbrg3
-	 6R0E39ccClNFMWQ3RmZ6HmpzEh7gnxAD4Aef4gUdXdY/j5mfU1+v87sRAw5XYxpatP
-	 cAyrGWgixp0B4Jqa4/zHRmK3EitNOrqcTjsyGwNCSX/6T93gRgrD5Kgd9EKgCnm0ml
-	 5bp8SKUeyBuwg==
+	s=k20260515; t=1796659170;
+	bh=9EigM9rLkk6pWRkg86DAomYFdozslhd3GLImxWZoW0I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aQdxR3a8kSF12trBS712TTQvEx58FdKqayO85V7Zs/xunW7htK87wV6H50teBzwn8
+	 IWsN839gEWqXGu4/ni7gTMdJOVYCv2qU7iea7tlG5n8NHxS9n63XHF6LZCyKQLMQvj
+	 60GVXXbGJzaIFb4U6KDZS/IjdO3lIl7mjv2kjsQeDVjSRiXguOjMLQb2U7VKKg+VT7
+	 aE/ii4/IE6frOiIB7je3NQU4F4CwJTiM/eXFfEwc1C0/2I4yTCGEhYsOcgEkkc6pnr
+	 fnn4izdb2TVSUDqN7bwC0FdVyRCnoaXDSankX8V3DdTWeC0+jGTnElapVrvkBZ7HLX
+	 /sPmWfnoQl2Rg==
+Message-ID: <sashiko-outbox-254416@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 12/33] iommu/exynos: implement iova_to_phys_length
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
+Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
+In-Reply-To: <20261207115651.989223-13-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-13-guanghuifeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 15:59:30 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -48,158 +60,92 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 16:58:04 +0100
-Message-Id: <DNEMHOUF4F6Z.3EZ8AAA26YW9@kernel.org>
-Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>,
- <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
- <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
- <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
- <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
- <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
- <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
- <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
- <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
- <ljs@kernel.org>
-To: "Gary Guo" <gary@garyguo.net>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261204041727.4021092-1-xinmengs@nvidia.com>
- <20261204041727.4021092-5-xinmengs@nvidia.com>
- <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
- <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
- <DNEM4DWRHNGF.3GR53MYIVPCR4@garyguo.net>
-In-Reply-To: <DNEM4DWRHNGF.3GR53MYIVPCR4@garyguo.net>
 
-On Mon Dec 7, 2026 at 4:40 PM CET, Gary Guo wrote:
-> On Mon Dec 7, 2026 at 3:33 PM GMT, Danilo Krummrich wrote:
->> On Mon Dec 7, 2026 at 2:51 PM CET, Gary Guo wrote:
->>> On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
->>>> +/// The registration of a VFIO PCI variant device.
->>>> +///
->>>> +/// Owns both the VFIO device reference and the registration data, ty=
-ing
->>>> +/// resource lifetimes to the PCI binding scope `'a`. The device is r=
-egistered
->>>> +/// on construction and unregistered when the `Registration` is dropp=
-ed.
->>>> +pub struct Registration<'a, T: Operations> {
->>>> +    dev: ARef<Device<T>>,
->>>> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
->>
->> This should just be T::RegistrationData<'a> and Registration should be
->> #[pin_data].
->>
->>>> +impl<'a, T: Operations> Registration<'a, T> {
->>>> +    /// Allocate a VFIO PCI device for `pdev` and register it with it=
-s callback data.
->>>> +    ///
->>>> +    /// Returns [`EINVAL`] if the PCI driver bound to `pdev` does not=
- manage DMA ownership, or if
->>>> +    /// it provides an SR-IOV configuration callback, which this abst=
-raction does not support.
->>>> +    ///
->>>> +    /// # Safety
->>>> +    ///
->>>> +    /// The returned `Registration` must be stored in the bus device =
-private data of the driver
->>>> +    /// bound to `pdev`, and must not be leaked: it has to be dropped=
- while that driver is being
->>>> +    /// unbound from `pdev`, or when its probe fails.
->>>> +    pub unsafe fn new(
->>>> +        pdev: &'a pci::Device<device::Core<'_>>,
->>>> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
->>
->> This could also be a generic error E.
->>
->>>> +    ) -> Result<Self> {
->>
->> This should return impl PinInit<Self, Error> where Error: From<E>.
->>
->>>> +        if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_co=
-nfigure() {
->>>> +            return Err(EINVAL);
->>>> +        }
->>>> +
->>>> +        let dev =3D Device::<T>::new(pdev)?;
->>>> +
->>>> +        let reg_data: Pin<KBox<T::RegistrationData<'a>>> =3D KBox::pi=
-n_init(reg_data, GFP_KERNEL)?;
->>>
->>> Eh, why does this need to be boxed? Actually, why do we need to allocat=
-e
->>> separately at all? Couldn't `Device` just hold the registration data by=
- itself
->>> instead of having to hold a pointer?
->>
->> Yeah, it shouldn't be boxed, but it also shouldn't live in Device. We do=
- access
->> T::RegistrationData via Registration (see below),
->
-> If it's part of the device we could also access it via the device.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] iommu/exynos: overflow and truncation in
+  exynos_iommu_iova_to_phys_length()
+--
 
-It would involve unsafe code though.
+commit df408a4bf89d7cfabd201e5fbc179502621b4a9d
+Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
->> plus the registration data's
->> lifetime is better represented by Registration having explicit ownership=
-.
->
-> True, but we also don't have unpublishing methods so the `Device` will al=
-ways
-> have a reference to the registration data, so whether having a dangling
-> reference in the `Device` or having already-dropped-data in `Device` does=
-n't
-> look like a big difference to me.
+iommu/exynos: implement iova_to_phys_length
 
-In this aspect it is not a big difference indeed, but since you agree that =
-it
-better represents the lifetime, is consistent with other implementations (e=
-.g.
-DRM), and saves an allocation, let's keep it in Registration.
+This commit replaces exynos_iommu_iova_to_phys() with
+exynos_iommu_iova_to_phys_length(), returning the contiguous mapped length
+from iova within the matching page table entry clamped to last_iova, and
+returning PHYS_ADDR_MAX on translation failure.
 
-> The only mechanism that prevents `DeviceBase::open` from touching
-> `RegistrationData` is the assumption(?) that it won't be called after
-> unregistration?
+> diff --git a/drivers/iommu/exynos-iommu.c b/drivers/iommu/exynos-iommu.c
+> index 7c337ba96a011..24be962e4c446 100644
+> --- a/drivers/iommu/exynos-iommu.c
+> +++ b/drivers/iommu/exynos-iommu.c
+> @@ -1401,13 +1401,15 @@ static size_t exynos_iommu_unmap(struct iommu_dom=
+ain *iommu_domain,
+>  	return 0;
+>  }
+> =20
+> -static phys_addr_t exynos_iommu_iova_to_phys(struct iommu_domain *iommu_=
+domain,
+> -					  dma_addr_t iova)
+> +static phys_addr_t
+> +exynos_iommu_iova_to_phys_length(struct iommu_domain *iommu_domain,
+> +				    dma_addr_t iova, dma_addr_t last_iova,
+> +				    size_t *mapped_length)
+>  {
+>  	struct exynos_iommu_domain *domain =3D to_exynos_domain(iommu_domain);
+>  	sysmmu_pte_t *entry;
+>  	unsigned long flags;
+> -	phys_addr_t phys =3D 0;
+> +	phys_addr_t phys =3D PHYS_ADDR_MAX;
+> =20
+>  	spin_lock_irqsave(&domain->pgtablelock, flags);
+> =20
+> @@ -1415,13 +1417,26 @@ static phys_addr_t exynos_iommu_iova_to_phys(stru=
+ct iommu_domain *iommu_domain,
+> =20
+>  	if (lv1ent_section(entry)) {
+>  		phys =3D section_phys(entry) + section_offs(iova);
+> +		if (mapped_length)
+> +			*mapped_length =3D min_t(size_t,
+> +					 SECT_SIZE - section_offs(iova),
+> +					 last_iova - iova + 1);
+>  	} else if (lv1ent_page(entry)) {
+>  		entry =3D page_entry(entry, iova);
+> =20
+> -		if (lv2ent_large(entry))
+> +		if (lv2ent_large(entry)) {
+>  			phys =3D lpage_phys(entry) + lpage_offs(iova);
+> -		else if (lv2ent_small(entry))
+> +			if (mapped_length)
+> +				*mapped_length =3D min_t(size_t,
+> +						 LPAGE_SIZE - lpage_offs(iova),
+> +						 last_iova - iova + 1);
+> +		} else if (lv2ent_small(entry)) {
+>  			phys =3D spage_phys(entry) + spage_offs(iova);
+> +			if (mapped_length)
+> +				*mapped_length =3D min_t(size_t,
+> +						 SPAGE_SIZE - spage_offs(iova),
+> +						 last_iova - iova + 1);
+> +		}
+>  	}
 
-This is guaranteed by the subsystem, we could theoretically represent this
-invariant with a trait, e.g.
+[Severity: Medium]
+Can last_iova - iova + 1 overflow or truncate to 0 in all three mapping
+branches?
 
-	trait RegisteredContext: DeviceContext {}
+When iova is 0 and last_iova is ~(dma_addr_t)0, last_iova - iova + 1 wraps
+to 0.  On 32-bit ARM with CONFIG_ARCH_DMA_ADDR_T_64BIT, min_t(size_t, ...)
+also casts the 64-bit dma_addr_t result to 32-bit size_t before comparing,
+truncating [0, 0xffffffff] to 0 and narrowing larger ranges.
 
-but that seems overkill as other than in DRM it would mostly serve a
-documentation purpose.
+When *mapped_length is 0 on a valid translation, iommu_iova_to_phys_length()
+triggers WARN_ON_ONCE(!len) and fails the lookup with PHYS_ADDR_MAX.
 
->>>> +    /// Prepare the variant driver's state for a PCI reset.
->>>> +    pub fn reset_prepare(&self) {
->>>> +        T::reset_prepare(&self.reg_data);
->>>> +    }
->>>> +
->>>> +    /// Complete the variant driver's state update after a PCI reset.
->>>> +    pub fn reset_done(&self) -> Result {
->>>> +        T::reset_done(&self.reg_data)
->>>> +    }
->>>> +
->>>> +    /// Signal the VFIO error interrupt and return the PCI recovery r=
-esult.
->>>> +    pub fn error_detected(&self) -> pci::ErsResult {
->>>> +        // SAFETY: This owner keeps the initialized VFIO core device =
-alive.
->>>> +        let result =3D unsafe { bindings::vfio_pci_core_aer_err_detec=
-ted(self.dev.as_raw()) };
->>>> +        // The VFIO PCI core only returns results `pci::ErsResult` re=
-presents.
->>>> +        pci::ErsResult::from_raw(result).unwrap_or(pci::ErsResult::No=
-ne)
->>>> +    }
->>>> +}
+Using iommu_iova_range_len(iova, last_iova) avoids both the wraparound and
+the 64-to-32-bit truncation.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
+23-1-guanghuifeng@linux.alibaba.com?part=3D12
