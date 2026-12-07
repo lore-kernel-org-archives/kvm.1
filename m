@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654431;
-	b=kWtqUp/y/5rYuFeQadKOIAlITh5gasaxuAzUniUuJ7GUTlAdaUV8FING2RzlBmIeFVC7
-	 LNdqgKaUTya5oK8v4LwHtl2cA0l7xctyXeIKI9pe+w5cNC50fezQWwoSZSdeANXd/ZCEn
-	 qf69AEOwnckiktumM25LUdCu5x8/tin/tYbLVcYu/i1JO2b/Vo8oD0lhiWpH9QiVuramN
-	 LDFuM/UkLRpPoWS8IxvqAgA6AaGcmECp4cjRUh0tss1zrw3fdUi5DWvRZAT4jojfg6C6W
-	 iimgAfmPBZ4Hz65Vxp0jHsLMNuO7d1HebRt46K6cHI/59QqUIzJUcsUT7dd8/Z+oRxQ==
+	t=1796654794;
+	b=cvfdH6+i6TUjySPhnN7P/DAM9dRrJtbDukdGr9Dp3j7ANGr/pUq79gHm9m0TeAVQosWm
+	 9Nt1Tsze3GJQJLP9lWVeuGMT9SjLjHa7r5wUcRuLk55FziZ6QgTBnNyKbqIvEkUunIX8D
+	 ZnHPbnvIJEDJZAZK4GbxrRMB+uzg3piaT1Dk/siOvAsdXdfNi6JvzH0CBiN+Z7G+rTSFV
+	 FXYca8Q00aB0xMI8XAIQWf99jE8EKuzoYvjQWmV3a6xXePxLnSs7RPHitHmzDQy6x/kj9
+	 Vv2J1613zsoArVkuxgUPBiy/HRPm7oTW2Wsz6gFw6jZQPBfJkD7mryCkKQH1rJpY5IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=KUG8lYC5Q2VbuSG/dd/X8Dx63S36/lmABIzxV2Wrr/Y=;
-	b=xyGDfNsoL/XRWDDT1kFjBeM60chWPP/FUJgYa9MMRGlfwQieO9LXEl9PUR5MpNtGEAQu
-	 X63bvN2W9mQyNezMuYTZmiomVtz2P6KdrOwA29nqx7LtZR6TCEhNfQoaqth8N3qUrsiQd
-	 9cDK/5aEmqyVxcZ5ZNNTaDdZZzLrfj5EfYv5gJ+TUlLbVr7vxBCO8adzYTjZXSNTLPjMa
-	 fUbQhNq+DCZW6qvYu/d6LnrFnOsKUICUVeJAMPQhOxNrc97Qf9CtOQx5p+ehwI3DthxYz
-	 633lJ4x6uB6fYZ5dIOFrsgePetxCToeRoDUHiLvdLLa/7hsDXFPf2/EHIy63MO4+sUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654794;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=W18hm1KH6RIs0NG9QaNji0nA/YoFGYvgbKOZ443lCtI=;
+	b=liP8bMB8YADUxaYZ8SjMU2AHbJtT9EGpoKco5wJ5iy7vWM+o7oCohSklE/q4gwfM18AA
+	 3G2QDxUoFPuLO/LafKidoIShp5SbmP9/P5gGvFrZTDGXp5e3KweU3d2UBAc4kB5INPHd3
+	 /fMF+LKESPKj0G8NexR8orlp9JdaYL49rNHzvCoxVbutgtdBklF79NyY/gr8dFvvPl5zG
+	 lZSyOlfWI1UjSDJt0LgVSN8VPfnTmKlDhJZRRF6ucNlrUjjezdg8z0/fXmHjONFuLbMpE
+	 w3NmRTMi4CP1SwKbXnmi4eGnUu9aHj1FCrgNWfzNh+5R1Wkiq+zTijDNVpdpTZcNN6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cXuBsN6a;
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RiZpJCZr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01EB606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 14:40:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C01EB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF1C2606A31D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 14:46:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cXuBsN6a
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b626b43b1dso1992285a91.0
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 06:40:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796654430; x=1797259230; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KUG8lYC5Q2VbuSG/dd/X8Dx63S36/lmABIzxV2Wrr/Y=;
-        b=cXuBsN6avnmD/BfarxK1FrgrxZF9eMSjnqq7EbZD0Hbw6Qkejytyiwn+ruhP9VLghO
-         vlM21v9IF0o3dqSzsaQ2wQqtHGCqJ78OpgGCND6h4RLUUe0GM+EtEs0Afu0qj7Nx6pMR
-         IpqhvU6/rrHYomImjuIyrKr3WM28PpzwByN4h8N4aaIWk1S+ALaIceqTYXBClEds4cAB
-         6QHMCNkbpx6hWBq9inyZN8tAgE53iWmoG6FM6HoYxhIEkXIGCK2XGeCkx0prwAfh0qXB
-         60MpU3UaV4iVWKbgKOavBax60mr7akASA44547tI6rReurK6Z5dhk01hxOEUtwPX+o2G
-         YHWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796654430; x=1797259230;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KUG8lYC5Q2VbuSG/dd/X8Dx63S36/lmABIzxV2Wrr/Y=;
-        b=OB2v60LTCjjeIONzMxu/WB2hTKukdwEFiGRpvmsWAwfaTC7wGzeD3SsGC/u2cD1GOs
-         BX55sQTq7Ys9GSB84ahIJg7uT5hu8CXYn8dSvzySw9WKoIdJIyEJvDOx0UIdizg1bfhG
-         8NTzkdt7yrZLL5teRJEJLRW6khj53OHXLsTTV9bRnbv3KCzN97c0GG1MJDhZ6wZ3z/mN
-         Qo+Zfi2PWfCPloc5pkIfltrq908kHrSMuN/VbZI1Aojw8VbDxINuy2fz04XugLgf3xUW
-         mlT4rTP2rWdQJxQYy8aXnK43r7p42kEmfM6CZnwKHClR3Z9HYxVbIxu4xmrO4feoQAjk
-         Vj3w==
-X-Forwarded-Encrypted: i=1; AL+hErFW/P5bM58TUlhlb/TbzUw5/I45K8TUddaA7NBTMvvAYrXrl7oG2rRwXWwoPt9NdPl05vg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0Q5O2JzfYFxWUx+tF2+SpGbIXO0nKsh1ta5TdCLiJ/N1mZpGZ
-	HaHXjYdbr58Ve0Pml11+iwymHO13goRNr5uTVosGVW4s32pT17eeMRhkjl46JlA9xF9P1P8xf2L
-	WTiSbsw==
-X-Received: from pjqq8.prod.google.com ([2002:a17:90b:5848:b0:3b8:3a6a:1279])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4d0d:b0:3a8:337d:228a
- with SMTP id 98e67ed59e1d1-3b5e05491d0mr6177241a91.6.1796654429788; Mon, 07
- Dec 2026 06:40:29 -0800 (PST)
-Date: Mon, 7 Dec 2026 06:40:28 -0800
-In-Reply-To: <6b16a6f5.fe9f304b.d2479.0198.GAE@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RiZpJCZr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FA881F00A13;
+	Mon,  7 Dec 2026 14:46:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796654794;
+	bh=W18hm1KH6RIs0NG9QaNji0nA/YoFGYvgbKOZ443lCtI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RiZpJCZrgtYlmZ80RVgHQM2DHUzlCZeT77T8wFqOAJEc03iftcUXcYTrRlK5MNibJ
+	 JveyVNByU97LBEzRn7EBrMpiRTwDHVzeGGMuJ0LsPnfKzEbahbsEamfBFvRbId1pSX
+	 mlh07Z4n6N9afjw2v5/FdLw1O4K43SMtjWiC946R/PF2+UgzOM0QifBGsrTHH3KdxU
+	 bJOpoM4/pLOA+124JodrprDZVzfwASTab/LtNvDCmM5D44eIss/ZuJ6lIrE++z3G6s
+	 ksHtRqnNgTzBhQPDUmt232R/kyISVFHU4Q4Whny3PFjjgAAxQ2EJoNBoecZ/5Mx5B4
+	 L3+3Ny4P8CalQ==
+Message-ID: <sashiko-outbox-254282@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 09/33] iommu/apple-dart: implement
+ iova_to_phys_length
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
+Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
+In-Reply-To: <20261207115651.989223-10-guanghuifeng@linux.alibaba.com>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-10-guanghuifeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 14:46:34 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,62 +61,85 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <6b16a6f5.fe9f304b.d2479.0198.GAE@google.com>
-Message-ID: <axbFXGqZ-88zqusH@seanjc-mac.roam.internal>
-Subject: Re: [syzbot] [kvm?] [kvm-x86?] WARNING in do_syscall_64 (2)
-From: Sean Christopherson <seanjc@google.com>
-To: syzbot <syzbot+9163f51a35c2f0823135@syzkaller.appspotmail.com>
-Cc: bp@alien8.de, dave.hansen@linux.intel.com, dwmw@amazon.co.uk, 
-	hpa@zytor.com, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	luto@kernel.org, mingo@redhat.com, pbonzini@redhat.com, 
-	syzkaller-bugs@googlegroups.com, tglx@kernel.org, x86@kernel.org
-Content-Type: text/plain; charset="us-ascii"
 
-On Mon, Dec 07, 2026, syzbot wrote:
-> Hello,
-> 
-> syzbot found the following issue on:
-> 
-> HEAD commit:    9437ee8b6cf6 Merge tag 'net-7.4-rc5' of git://git.kernel.o..
-> git tree:       upstream
-> console+strace: https://syzkaller.appspot.com/x/log.txt?x=16ffeb4d580000
-> kernel config:  https://syzkaller.appspot.com/x/.config?x=a8bb47198c4ead1
-> dashboard link: https://syzkaller.appspot.com/bug?extid=9163f51a35c2f0823135
-> compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-> syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1285dbbe580000
-> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=137ae2bd580000
-> 
-> Downloadable assets:
-> disk image: https://storage.googleapis.com/syzbot-assets/7b24e324ca74/disk-9437ee8b.raw.xz
-> vmlinux: https://storage.googleapis.com/syzbot-assets/3f8bb1e2fb2c/vmlinux-9437ee8b.xz
-> kernel image: https://storage.googleapis.com/syzbot-assets/88c2abc84445/bzImage-9437ee8b.xz
-> 
-> The issue was bisected by AI to:
-> 
-> commit bbe17c625d6843e9cdf14d81fbece1b0f0c3fb2f
-> Author: David Woodhouse <dwmw@amazon.co.uk>
-> Date:   Wed Jan 11 18:06:49 2023 +0000
-> 
->     KVM: x86/xen: Fix potential deadlock in kvm_xen_update_runstate_guest()
-> 
-> reasoning:      https://syzkaller.appspot.com/ai_job?id=3ddc3aaa-2303-45a1-9faf-ca70dfe8b870
-> 
-> AI-generated root cause summary:
-> In arch/x86/kvm/xen.c, kvm_xen_update_runstate_guest() pairs
-> local_irq_save(flags) and read_trylock(&gpc1->lock) when atomic is true, but
-> releases the lock with read_unlock_irqrestore(&gpc1->lock, flags) on all exit
-> paths. On CONFIG_PREEMPT_RT=y kernels, rwlock_t is a sleeping rwbase_rt lock
-> whose read_unlock_irqrestore() only calls rt_read_unlock() and does not call
-> local_irq_restore(flags), leaving hardware IRQs disabled.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] iommu/apple-dart: broken aperture check in
+  apple_dart_iova_to_phys_length()
+--
 
-The number of footguns provided by PREEMPT_RT is astonishing.
+commit ad4029d20a5112ad8dfe029c7f8c5f0f2491acce
+Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
-This will be fixed by switching to srcu_read_(un)lock_atomic().  I have zero
-interest in taking/providing a minimal fix for XEN emulation on PREEMPT_RT.
+iommu/apple-dart: implement iova_to_phys_length
 
-https://lore.kernel.org/all/20261105020104.2507083-9-dwmw2@infradead.org
+This commit migrates Apple DART from iova_to_phys to
+iova_to_phys_length, masking both iova and last_iova to the DART IOVA
+space and forwarding the lookup to io-pgtable.
 
-> When triggered via ioctl(KVM_XEN_VCPU_SET_ATTR) with RUNSTATE_runnable, the
-> syscall reaches syscall_exit_to_user_mode_work() with IRQs still disabled,
-> triggering the warning.
+> diff --git a/drivers/iommu/apple-dart.c b/drivers/iommu/apple-dart.c
+> index d8302128b4654..3d1639e930d2a 100644
+> --- a/drivers/iommu/apple-dart.c
+> +++ b/drivers/iommu/apple-dart.c
+> @@ -537,16 +537,30 @@ static int apple_dart_iotlb_sync_map(struct iommu_d=
+omain *domain,
+>  	return 0;
+>  }
+> =20
+> -static phys_addr_t apple_dart_iova_to_phys(struct iommu_domain *domain,
+> -					   dma_addr_t iova)
+> +static phys_addr_t apple_dart_iova_to_phys_length(struct iommu_domain *d=
+omain,
+> +						   dma_addr_t iova,
+> +						   dma_addr_t last_iova,
+> +						   size_t *mapped_length)
+>  {
+>  	struct apple_dart_domain *dart_domain =3D to_dart_domain(domain);
+>  	struct io_pgtable_ops *ops =3D dart_domain->pgtbl_ops;
+> +	dma_addr_t masked_iova, masked_last;
+> =20
+>  	if (!ops)
+> -		return 0;
+> +		return PHYS_ADDR_MAX;
+> =20
+> -	return ops->iova_to_phys(ops, iova & dart_domain->mask);
+> +	masked_iova =3D iova & dart_domain->mask;
+> +	masked_last =3D last_iova & dart_domain->mask;
+> +
+> +	/*
+> +	 * Masking may fold the range if @iova and @last_iova fall in different
+> +	 * apertures; refuse to translate rather than report a bogus length.
+> +	 */
+> +	if (masked_last < masked_iova)
+> +		return PHYS_ADDR_MAX;
+> +
+> +	return ops->iova_to_phys_length(ops, masked_iova, masked_last,
+> +					mapped_length);
+>  }
+
+[Severity: Medium]
+Can masking both iova and last_iova with dart_domain->mask still produce
+wrong translations when a range crosses an aperture boundary?
+
+If iova and last_iova differ above dart_domain->mask while
+masked_last >=3D masked_iova (e.g., 0x1000 and 0x100001000 on a 32-bit
+mask), the check passes and dart_iova_to_phys_length() computes
+masked_last - masked_iova + 1, returning a bogus 1-byte *mapped_length.
+
+In addition, because iova is not checked against the domain aperture,
+iommu_iova_to_phys_length() can advance next_iova past aperture_end so
+masking wraps it to offset 0 and aliases an out-of-aperture IOVA onto
+the start of the page table.
+
+Conversely, a validly mapped iova with last_iova past aperture_end and
+masked_last < masked_iova is rejected with PHYS_ADDR_MAX instead of
+translating up to aperture_end.
+
+Since apple_dart_finalize_domain() sets domain->geometry.aperture_start
+and aperture_end within a single IAS window, rejecting iova outside that
+aperture and clamping last_iova to aperture_end before masking should
+handle all three cases.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
+23-1-guanghuifeng@linux.alibaba.com?part=3D9
