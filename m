@@ -1,107 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653061;
-	b=4XiEhP3nlLETXFVW7wvVwO6k9J5bS1giUlC+yFBeLhhPcdaEaZgdfjHyqUizX/wC7gg3
-	 tcdqVsdnRH7ya8a71F+zLT8rDB5ST6ZwosDEmOmqByyJxgfv8Uc2whx7HXnojTG/cm77T
-	 9xbnTvPdAXpHvVdoQCGH++qHYuM4MFCEuMjjP+MtJGj2LFovMUUywq5v89tN2zaFBfeOs
-	 0LjVAy5SZg1pPKE7LT3DlySBfheCvbdteNVfo8UNujTnrFBxDp9/Bhy8ZbXCgR88rm+Wu
-	 gxH+MAI0Ed5/wfaGApFXz/e14oDXE67EbE+8dHYLd+IMljqjxUvm4ZSyJ0nLx9WphHQ==
+	t=1796653750;
+	b=TAnu+JsVnqeO/aZLvAcjgj+Din9xPK6FdgIxACgfwmhwQJeT49j1X1A/fFSd8I2yzyMe
+	 xk6mB+jfXsRXMK+ghnbE6opaDXRWUgM0AXay6g7PRXfTS/3pOtlrzFOvNmuEc+IzdOwP7
+	 j044KqxHTtGy5YEndcnb2JECLSWPfjtisuFcgOdCWq7OvfiP4aTMYDZ1+5BkaVyU6ETX0
+	 oGV/dzOde+ddCAigAj1Um+qh+a7C2fbgk/8a3u+yk9+RVH9BFDp/6fDfsyXass9e4hbGH
+	 M2t9+/Y9kcakFv4jw7wNCiqPW0MAA4x+Rph0NHrvgOo6HSCUQTZfkX1JjzJGKc16FsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653061;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=blhfMUrQBNnknd2F9SndGylvYTCayhkavaXuehRTAi4=;
-	b=KNTvlzUkZ6zN7TTlQAuxHXC+s7alMDrXw6i5lINFowx7HiD2yEembj5eJCjWM/OJd+iR
-	 yzBa9Uy4crc5x1Hd6tbo0rcUSMhaFf1t9Eu4Nova/xQvWjMACGft/f3DUj1GbpaMWFk8g
-	 kyssv5TCABWxnAu6RLWFriS2xwNk22BOgEE30owSwI+1DPpoUoOhobj3XtI4EzGwCr+MO
-	 ERpdaKHPiCHQFO2LXEBd2gF5T70wHxFwciesGB6m4oQhfNqNvyOgphuQWm5H/8NtAxU+v
-	 EI2Tp1El4wuPSTf057ofSeSWP4G+c7UesxFpggvtc8FWM75e8nYySvFtqdfvfKkr35A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653750;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=o3nd8AGoGCU3YEg8XuSa7zzeQonzSkBa30P9tEaLmJ0=;
+	b=BF2GSjLzMuwPFkqGL4j2RW80xL1+zK/7Z0kypvBhd5nCSE4ZjTybmaUy2v/RTPZ/ZG88
+	 W6+VstX/u3Hot5hWhMNagoA2z2whxg9abkVDM9v6pmbQh4Ti/3ptDA5OW4gVJhq7V2nHY
+	 DGOkO2O54x3YwVMI5ITYUsX8/1ANwZdsEPlRra8uCbmOC0TtvCXJfJ6Qs34AtqC+MVEU0
+	 Iaaf4m1dZz7WKMKvAWzQeWq8bdClTNUBubm+TbG3nvdyh8EnVQAQmUiELZZ2o07AUsG4b
+	 FKcXGUfZ6gl4hvth6oy5J6IqI1HUQhJnt0Axr10EFk0esKtTfnyDL2MIKnT2cFzYDFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b="qNH/r7Ba";
-	arc=none smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D354606A321
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 14:17:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D354606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=k3oGS23J;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D48C1606A321;
+	Mon,  7 Dec 2026 14:29:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D48C1606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=qNH/r7Ba
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c39cf38c31so721058e87.3
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 06:17:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796653059; x=1797257859; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=blhfMUrQBNnknd2F9SndGylvYTCayhkavaXuehRTAi4=;
-        b=qNH/r7Ba+nYifHCcz3wVzxpRV7Dvvuwvw0ALm8XJ2k5j/H1h3tlfTVRDbgu0kOx693
-         D3GxACvoeTO/w1N8m+mQlra4jo7T/I/0w5XPh7ReA8k8M7D/UlSLf29qDu9m6J5EfbQx
-         wGoUnT0saRKONBbjAvCcGB8EhkfvcyoRutF9WjQTeOA7hMy7el+Zro/GWtB1qKs+kfu7
-         cM2y80d4sdg/WBmZh1/NsMGZZteOwIYbkpn/2w379dttjJQ2DVwXdXS6cyCEXnwecIGz
-         TOldyxM25L9+dDxz30hiATdxZ6lwLFj+p5PWAmM92ZFU9FelK/obv32eHtNkFfiz+dGC
-         gZ/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796653059; x=1797257859;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=blhfMUrQBNnknd2F9SndGylvYTCayhkavaXuehRTAi4=;
-        b=ctLZBZ+LpUyOZa29M7eTkWQEB0/q/dnKeVWQGqOt86zPDzlheS1fSOzGGx7/pgmZWM
-         PyjiPFItJCsY9G6mgBlLud1V7qg6LA9dNDqTdtgakPn6nkbtkGNpmrCi48A5oD0/2KQ/
-         U+nlllBUUYXWWlWBRMvAcSuLvhbauc5nmQMX2kiCYwqyFEf/bG9WaxvSRHkaVhPCGreS
-         MyaQeq+s7S++EpPY/F25HLwYZugp1ee/mgDigqzO2qrJfSfsUbs5+mv+vYkgYW9a1xyO
-         OkMpCzcc9BrZIN++Txz1RXs8HJW08siIqWJNHHX85gagir5snxnSGBL6IoW9JA/TCCbR
-         6N6A==
-X-Forwarded-Encrypted: i=1; AL+hErEkJWISZ6CJGikjx84th+gpbyGPaSJJs42tAfPPC+8t1J1dUw/VHirRnUa1g69FPAmN5vE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWTsX83LdfUoXosLrqrCzsTC9qFrzBg1kf4a4XvtvaJz6KSl1C
-	MKeG+vKgEBTjR1lAgfbQ1kIvYEBZruLrKPTXUT+Sex0vc5+b2dEDuA7a2maDkSrYa7o=
-X-Gm-Gg: AZFdTZdWP7bwdKlriKxwLJEdJQ3BjX7yNXBfe4ctx202kC7nVZPI7426/UQDT4TgRo1
-	7MKNK7WCpDHWNaMN0F1YjoHRNRgKoRKAEVIgTrlT5lVM1QP46gQT8peYKmMOQxYQPtLSG/F1K6D
-	3EQ6TuFc45PPFOr7qNrdI+7SdxYrcORUqnDw7AhqiA4462SN+l/22IGP9UNzSeIUiBcu06LkJYe
-	pLtKzzFD0f+mwMhf3Q3gKvJTkPhi4m/YSwAyhfsfT8Z6vcXwckVsqj6sY8v10pE808Y6ZazmOMb
-	GVr9bVMXIxE4yV4bB0X+v0jRBkQemZXR7t3sXpyPqrInye1HtV1wtKV3VPpBA5g6JHC5F40/NkY
-	zDR6RsdsWq5CZbw0A+KNkJKhSbin9xFg+DZVJ0bU5Z2ab4TZT8d6BFcj3Mj3V3H1P11wdbQfenY
-	sVbY8AOUTUngTvFNoyNMJA5l0BDSrl12mdOCOF1Tyt00e3DAs29roUTzMHbm0R23G3y+LfSjDaa
-	ZWxJKGWMbvD5u8vkFZgQi9FLJHgoJkPH7Ad5Qna08Y0raZT6QErqUcBC+DtDQ7/nVmehEVcRX85
-	RxTeP3vGfariHbrmOR2E/vMm3gbiy70eU3D+
-X-Received: by 2002:ac2:4bc4:0:b0:5bf:f39f:cfc1 with SMTP id 2adb3069b0e04-5c386188d30mr2750844e87.31.1796653059255;
-        Mon, 07 Dec 2026 06:17:39 -0800 (PST)
-Received: from localhost ([208.127.45.21])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b0037deb97sm37233281fa.35.2026.12.07.06.17.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:17:38 -0800 (PST)
-Date: Mon, 7 Dec 2026 15:17:33 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <axa9Zw07B2rlh06m@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
- <20261130202539.GA114472@nvidia.com>
- <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=k3oGS23J
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EF2751476;
+	Mon,  7 Dec 2026 06:29:05 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.196.233])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B4F183F7B4;
+	Mon,  7 Dec 2026 06:29:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796653748; bh=YEQ/I4a01q0X3Ad+CqrbAOTf7CS2h2dlO+up+vHZ4vw=;
+	h=From:To:Cc:Subject:Date:From;
+	b=k3oGS23JS7b6ADEhutbPJoJtS4jqmDlzgW7h5k788xSzl9NeB6q9yMrT+vYKXrd/A
+	 Wl3q0lE/Hqgd7gzNaVQiZQXVsNBH9e9SxQDWZu88/4donFldoPAVzgCMRm5a+22AvA
+	 jvpCjrjPHVMcv99dVZcv7CiE9Fkwkap/F4LqVqnM=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Dan Carpenter <dan@pereq.eu>,
+	Yao Yuan <yaoyuan@linux.alibaba.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH v4 0/3] KVM: arm64: Initialise vCPU state before vcpu_load() in pre-fault and set-events
+Date: Mon,  7 Dec 2026 14:28:48 +0000
+Message-Id: <20261207142851.3709151-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -111,66 +80,83 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+Content-Transfer-Encoding: 8bit
 
-Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
->Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
->>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
->>> >> +  # A layout of an evidence object that one vendor defines, given by the
->>> >> +  # device's family.
->>> >> +  evidence-vendor-format: extension
->>> >
->>> >I find this 'standard' 'vendor' distinction confusing. Is this an
->>> >artifact of the compilation process?
->>> >
->>> >This would be more usable if there was one enum but both this yaml and
->>> >the driver yaml can contribute values to it. If we made an 'extendable
->>> >enum' then the values could be full 64 bit ID numbers with the tree
->>> >coding so that the extension works the same way as a op and record?
->>> >
->>> >Though I'm a bit nervous about what happens if something in a driver
->>> >turns into a standard. It would be nice to be able to make the
->>> >driver's ID promoted to a global ID without changing the ID. That
->>> >sounds like something the generator could learn to do later I guess.
->>> 
->>> I see your point. Bit if we have 64bit enum value what included the
->>> family id, we still have per-family namespace of enum values. Hard to
->>> "promote to global id". We would have to have one range of enum values,
->>> some of which would be driver, some global. How exactly you see this
->>> happening?
->>
->>I would just do the dumb simple thing, if we put something in a driver
->>and realise later it was really global, then have some syntax like
->>
->>  xx:
->>    - new_global = 0x1212342345
->
->Ugh, hate this... Will try to figure something else up.
+KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS call vcpu_load() before
+the first KVM_RUN, while arm64 only initialises sysreg_masks, traps,
+vncr_tlb and nested vGIC state on the first KVM_RUN. On NV, this lets
+userspace trigger a NULL vncr_tlb dereference in kvm_map_l1_vncr() and
+evaluate KVM_SET_VCPU_EVENTS routing against unfinalised sysreg masks.
 
-I was thinking about this:
+Following the v3 discussion with Marc and Wei-Lin, v4 replaces the
+partial-loading approach with early one-time vCPU initialisation
+(kvm_vcpu_first_run_init(), tracked by VCPU_HAS_RUN_ONCE instead of
+vcpu->pid) before vcpu_load(). The kernel fix is split into patch 1
+(KVM_SET_VCPU_EVENTS, Cc: stable for 5651590be08a) and patch 2
+(KVM_PRE_FAULT_MEMORY, new in 7.4). Patch 3 updates
+nv_pre_fault_memory_test.
 
-Say we have extendable enum values, where child adds values prefixed by
-it's family prefix. It is a bit confusing to see such in userspace, as
-the parent values do not have any prefix. So should we add the family id
-prefixes to *all* enum values according to where it is defined?
+A few points for review:
+- KVM_SET_VCPU_EVENTS only runs early init (and vcpu_load()/vcpu_put())
+  for NV vCPUs with a pending exception. Non-NV injection does not need
+  loaded hardware state, and for protected VMs early init would call
+  pkvm_create_hyp_vcpu() and make subsequent SET/GET_ONE_REG and
+  KVM_ARM_VCPU_INIT return -EPERM. All-zero calls remain a no-op.
+- Calling either ioctl before vGIC configuration is complete will fail
+  in kvm_vgic_map_resources() and mark the VM dead (-EIO on subsequent
+  ioctls), matching the first KVM_RUN. Please let me know if you prefer
+  dropping Cc: stable on patch 1 because of this setup-order change for
+  NV KVM_SET_VCPU_EVENTS.
+- For KVM_PRE_FAULT_MEMORY, early init runs before faulting pages, so
+  VM/vCPU configuration may already be finalised even if the ioctl
+  later returns -ENOENT or -EINTR.
 
-Also, regarding promotion. How likely is that some vendor-specific thing
-(format, etc) is going to get promoted to something "generic"? I would
-rather think that instead something new will replace it.
+Tested on a Neoverse-N2 host (4 KiB pages, lockdep enabled) and on a
+64 KiB kernel for selftest alignment:
+- nv_pre_fault_memory_test passes 5/5 (EL1 and EL2) on 4 KiB and passes
+  EL1 cases on 64 KiB; pre_fault_memory_test passes across all modes.
+- Neither ioctl triggers the NULL vncr_tlb oops (10 runs each), and
+  pre-first-run SEA with RAS hidden and raw HCR_EL2.TEA=1 routes to EL1.
+- No new kernel warnings or lockdep splats.
 
-I think that 2 fields, evidence-format and evidence-vendor-format give
-to the user very clear distinction about what it reads:
-1) evidence-format X -> generic format
-2) evidence-vendor-format A -> vendor/provider specific format
-In unlikely scenario that vendor format A is going to be promoted to
-something generic, X is going to be introduced and both evidence-format
-and evidence-vendor-format can be passed alongside each other? That
-would maintain backwards compatibility.
+Based on kvmarm/fixes (kvmarm-fixes-7.4-3), for commit 5651590be08a.
 
-I would rather like to avoid oddities like mixed enums and promotion.
+Changes since v3:
+- Switch from partial loading to early kvm_vcpu_first_run_init(), split
+  into patches 1 and 2, and update api.rst (Marc, Wei-Lin).
+- Patch 3: adapt SVE test to expect -EPERM before finalisation, add
+  pre-first-run KVM_SET_VCPU_EVENTS coverage, and drop the staged-ctxt
+  test that assumed vcpu_load() was skipped.
 
-Makes sense?
+Changes since v2:
+- Guard kvm_pmu_nested_transition() and use getpagesize() in selftest
+  (sashiko-bot).
 
-[..]
+Changes since v1:
+- Rebased on kvmarm/fixes, covered KVM_SET_VCPU_EVENTS, dropped v1
+  patch 2 and vgic_maintenance_handler() hunk (Marc, Lorenzo, Yao Yuan).
+
+v3: https://lore.kernel.org/r/20261206031105.497206-1-justin.he@arm.com
+v2: https://lore.kernel.org/r/20261204090914.459990-1-justin.he@arm.com
+v1: https://lore.kernel.org/r/20261123150917.2679600-1-justin.he@arm.com
+
+Jia He (3):
+  KVM: arm64: Initialise vCPU state before vcpu_load() in
+    KVM_SET_VCPU_EVENTS
+  KVM: arm64: Initialise vCPU state before KVM_PRE_FAULT_MEMORY
+  KVM: selftests: arm64: Test pre-first-run KVM_PRE_FAULT_MEMORY and
+    KVM_SET_VCPU_EVENTS
+
+ Documentation/virt/kvm/api.rst                |  13 +-
+ arch/arm64/include/asm/kvm_host.h             |   6 +-
+ arch/arm64/kvm/arm.c                          |  21 +-
+ arch/arm64/kvm/guest.c                        |  43 +-
+ arch/arm64/kvm/mmu.c                          |   4 +-
+ .../kvm/arm64/nv_pre_fault_memory_test.c      | 416 ++++++++++++++++--
+ 6 files changed, 439 insertions(+), 64 deletions(-)
+
+
+base-commit: 012e4bc01e339a65dc7c59181b5efb33b171d12c
+-- 
+2.34.1
+
