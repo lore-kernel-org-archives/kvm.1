@@ -1,122 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796667015;
-	b=gBqqe3o+knrfVuETPh9MgK7oWtDcQfGDYH2LaGNSi/nOV6OKQ3Vx7v5/idQF9xgNyx/T
-	 ghsjuLorYilS8LkolfMrcNVQrIwpF+x/GYw/1iH8tqNh69j2pfYN/qRfiS4eIKArb8vJi
-	 X9EOZgkTfXszt7YGaRQEMlMqKuUjhqSroLhFEPk0b/vJYwFq22fJrZMdMu7tnh5LUtNTQ
-	 bVzuwVEEL03X23XLzcDJZ5j+w44DpzcDRWTPjaC4NsRtaosogBO7ZDU2oXYkk190SIADo
-	 zVylXxUemATnNtfh1P0J5UI4pWvwJf8zH+jNj/beiHH0AztKjjtifI6sd4n2XO/vRBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667015;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=+BKKC6u6ovl10k0U6EbXg5lMQKnCF4uo91mQ8GnEHB4=;
-	b=V2grTdx35W5Ai2CWXKiXhc4mrjn2FRJtS1fwrX2Exu89m3XPgx1sbsTF+HovXjUmI/5s
-	 73VmS2KGotytwfQsAd8snhrC5dmbXUAViWEMShsCKMpWi3Cg1DNFOOGYg2yzRafhssUnv
-	 RCWnXrxdCJ23g51s3f2Wfwt5iJqv9Tj02X2WhYTxdt3YORUVOfRmh+KEFGCaDEh61WhPe
-	 7Cc7FIAv/jXGX2GmMyhEyoeGSR/AZUylEZaJmtGtQlJN66ANYULvHfjXG7zU4i3G7PGby
-	 3CCUZOHDCIHOmkAxxOUBoz4TCu3hfaini3YoAc9W/Zhn+uSQoaFmqY7FtL8JeR8Py8A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hwnpgxRB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.71
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012071.outbound.protection.outlook.com [52.101.53.71])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B6B606A330;
-	Mon,  7 Dec 2026 18:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49B6B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796668083;
+	b=4Hu9mSfrU3/MZZ3rdCJAJnQFmClkIgBNdDe1avWDXfR5ELn2OOHlFJX2+FGdvbHjykNA
+	 M2drFABfzTQgAxnr7Lkw0eOO0nYcz51mzVkobtEzv5mY0jOwvNZ9m2ySROlq1HEzCxOHz
+	 21eRmFxi1es+2hoXdTcxWN8WvIJqh8ihX7WxMdBk7dXzYs6agdYTDBjE8WXpor3CSxriM
+	 Wzr/EtdsjbwwSngwMs/3bt8289gueqozgIe1xlxTkrXTncHu9G4PLWG/eNBrMQXV7i0rr
+	 Eph3t1jGBzTwDvmv8BF682zyURvbkwNYNSc1Idcs1fS3hCrIibVLW9qMiNzggnxGf0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668083;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=JzcwwnteXtyQ/OBJVEyZD4FIfWLeNGCGyUJobsC9wbI=;
+	b=nzrVEKMDQCng8sKcn3IPLo5XDiqNOHcxJOOZoAw81lPA1yBrjFCukD35ziod9ZhD62X8
+	 Chdsiy7R1ZzwSft2Yqj2hXrNeriTqL0yqmO1YWnd2jji12LYOMHmpv5Ntx/adyNFkHQ7Q
+	 c6tmAaTgBE0zi3/nGW/74of/JwyecjyRYrm3lFg+y8tHVEpldJiJ4gkmoc5sv1Ibur2rm
+	 7E1IgGPEkkKAP1fkp/7HnwefDX/E5tsYKbeU2wwXwxkDTZSWzwOel+f1zXb53pVn0Yv23
+	 y440iztMcAbdXYoT/STHdCCpGB5p3TTqFS+euUeoS6klYO5Jtn2bv5Gh2jTq5a+hknQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NLvQHOGX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 600E8606A31D;
+	Mon,  7 Dec 2026 18:28:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 600E8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hwnpgxRB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yA/NeAdq9wWGGVRwWUxDYpUSSnD8O8CW85dyd6CEfjPrQg1K71TbHkCqMsHYP8+7frmk5MA5+ywbljz7qLuELahu92ivu/hWw1nZWVJQ0XE1YJL2YQD4/uuXXBD2YcsPAwu/IJx13HLpfHq6c+JF7VSDEwpAXPBphaWWRgH9Si5ZeLd/v8u4hHVeNCs4w+nfSK+64YcP4RXE8seMScq4wXqi6cDUXxzXJcJpcM2JyjZ3lh+robZqMZHYSbxvy9BcULGABkd3H9VyRVQuhon9c54h+Zgo+feyQlm9qXuSdv42PsAwAakzrXrNOuFKDFNfU9yyrOv1qR7uN6rQdlab2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+BKKC6u6ovl10k0U6EbXg5lMQKnCF4uo91mQ8GnEHB4=;
- b=AdyECdUP+qF8YcKDhod7tLPq7TmvNw6AHj4NoeHV34hiUBiQQ4CHoYqKE/J3LvDu16y6iaekFncqleQ9sCYn3TogRyDizSp0wWVUiTcgfTgnLIzDxHZ3HZ8cC9JiPhA7NcfXv/lnY9JzpKzDTCdUuUKvmNGqqI3JgpZ1f4MzA3l/Fyn4H0FJHJezBzYC+gd+wYnoel7uxcIBB4g3V9qSTzbRiLUs5OrTObaxd7MSToC2zyPwe8rATtE5zqPyQ11xcw3TvCIBLmUUsgVXL5mbZUnNHsWcrIl9KURKHX9MnST/YC5Ecx0nUkiuwXk1mMmySsCd+KwlWHZ/1wcQnZGklQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+BKKC6u6ovl10k0U6EbXg5lMQKnCF4uo91mQ8GnEHB4=;
- b=hwnpgxRBDGTye3bJ8BzWaG5rykYibgRfeD9ErVpwLXdMcz3hXOT+VaG2k6UAjj0ND4HYF8oUI3oI3QxZmfB3fUc0TqnfMtZer+dxGtsKK68D8GRK80RfnhJZ8e+s4OH5PmReFXefp3otGhpbScHpN/3J6wjg++xMbKH9+SZpIA4QAvH8nAx6mtWtluthfPEKf2ZWVIRv0zGikFTY7obCj3CM1NvfKMAFOUhmXeOm1vpUx7jAHxsXypDbrfZ4HMkwypbQJRZQRvHGETrB8TRlF7HWGDk7vnjXPGXn932CQsPDF5uZ/l4II8ei6CspIVNDS9u7XKI+TWGmUOfA7Szjdg==
-Received: from BN9P221CA0029.NAMP221.PROD.OUTLOOK.COM (2603:10b6:408:10a::27)
- by CY5PR12MB6549.namprd12.prod.outlook.com (2603:10b6:930:43::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 18:10:06 +0000
-Received: from BN1PEPF00018074.namprd04.prod.outlook.com
- (2603:10b6:408:10a:cafe::83) by BN9P221CA0029.outlook.office365.com
- (2603:10b6:408:10a::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 18:10:06 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- BN1PEPF00018074.mail.protection.outlook.com (10.167.245.202) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 18:10:06 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 10:09:37 -0800
-Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 10:09:23 -0800
-From: Alok Kumar <alkumar@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
-	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v7 34/34] gpu: nova-core: mm: keep BAR1 self-test page tables alive
-Date: Mon, 7 Dec 2026 23:31:13 +0530
-Message-ID: <7f4417619c424dc70b56af326815d933ad327f3d.1796642647.git.alkumar@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=NLvQHOGX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4BCE21476;
+	Mon,  7 Dec 2026 10:27:58 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E5F63F632;
+	Mon,  7 Dec 2026 10:27:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796668081; bh=6DGWOAkTpR12favXMdHdBm77R93CQPdW+mUtZrfDEPU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=NLvQHOGXCGRNxhGATb+oAxorJqhTuiL/clqKNLRh1EuR1LKOOw1CEVaJU3NPIcIqQ
+	 WwXpM1EIhprNy6oeWk39b7anBA4G0Pv02neE9WHlLLHyKMLKS89IVwUkHcqV+WoaJn
+	 Xh7CMdhvrkkCVMelmqgak2O8GHrr5KZbT7wLlYIU=
+Message-ID: <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
+Date: Mon, 7 Dec 2026 18:27:52 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -126,77 +53,197 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN1PEPF00018074:EE_|CY5PR12MB6549:EE_
-X-MS-Office365-Filtering-Correlation-Id: 305cc7c3-3e6e-443d-d3cc-08df548d5288
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|7416014|376014|82310400026|22082099003|18002099003|10067099003|56012099006|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	qG6Q8JTgMy9DOMHYXELTRB+DcudP2GNEM/wX0vdE2Ncy3T2EXMgwWa4mQoG9svm92o1gJR+jBTCREtCItHdhzH5wIDAOgJFz5KKtRlLExFx7AraqbhIO1v1FeE8yjLssrCMScF7u/Hie+RuUiUJYPnr5DqMDwRQVfKQT3xwhHsikPZS8qLlWqhCBaVCeXY1eBVAQ0hzbJ240xSYX1ak5ZrUrYJ+qHKlGp1fUtYkxHW1VnNUfQDpaQn6DlV6Fxq0Oj3l6o0Zw74sJZwUXGjWOajILZ6kt1e0ZSKf/2Rzreh6Iis5K19UAezM5daAOVUsoRSp9XJsdZlAR4IsyNWP6dEARS54X0HE7WwprWeZN+ZaBi3CUI/63VOGIOeXOi3Hc5ex64NKQEVD06yLwAJRi0OQbWnz+SIYv/fPLkbRmR62tji0NiLeyLbVIA1tI8i2tMHUq9NWknVFjL7lhZAtBuxvzCebZyOVkG8jYOnSqDT7zVLrw1+KmqLETBEoxuncRSydsdcZIVs8BzNVFEuqQup18CT1vgfcsWKWqLpPFfoaXFltPr0rxhaX399T+APUSzmNpB/IV53bmeB/HZDZC8MT+A5SQJKefSWBdzGtsB5aZaSO1eDsPwWqeFhL5o+Dn1jyYBS/83zBy2RS+RQvqNHQRdYajfH3psN1IfvX6FoYTPER0CXl8LaQ56sWRoclLSuKk+mzi4MZzsA+TndI8Gg==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(7416014)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	EeV4U2mRncEhHA/2dRfAzMSJkkXmqTAZfzGJGUURQGb2qxrl+bA0R3+Ws8Gq/KeO22ydRV3oIgXzALpyeQbM2MhhzbzbiX03pfMhwCk6xccag2gnhbJbmooZxET5d40/ilSIAcR3m0XTIHina9t9ia2Npfyy9jaBMuHlB78ABapR79U1+yX/37vGA6jwoqc5PZSm1Maj+63gGm/DegVq/0JJ3b0rDH8ZI/LvfnBmIVIXDhe3+ug8I9aY4uC1zbNHlt41i6XylwYIsvYC5fbVj465I8HFGGj/GrDAdAbtUXko8JR6iy6rw36NeT4ClVd/NK6jGKv9N+Jqnx5mhTWYuXlcbnEWqVII+7DCoTRsG3YYYs/nahWnl6B0rnlzEzQXjINEwTpw61uC28Fo1KKnJ0EcyUQy43hKy3SiWe0J5/bOBNgu1PDKXhKWmK+GfX61
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 18:10:06.0289
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 305cc7c3-3e6e-443d-d3cc-08df548d5288
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN1PEPF00018074.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6549
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
+ contiguous range queries
+To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Cc: adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
+ alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
+ boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
+ dwmw2@infradead.org, iommu@lists.linux.dev, jgg@ziepe.ca, joro@8bytes.org,
+ kevin.tian@intel.com, kvm@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com, mripard@kernel.org,
+ oliver.yang@linux.alibaba.com, robh@kernel.org, shiyu.zsq@linux.alibaba.com,
+ steven.price@arm.com, suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
+ wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Zhi Wang <zhiw@nvidia.com>
+On 07/12/2026 11:56 am, Guanghui Feng wrote:
+> This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
+> that returns both the physical address and the length of the maximal
+> physically contiguous mapping starting at a given IOVA, bounded by a
+> caller-supplied endpoint. This allows VFIO and iommufd to efficiently
+> traverse large IOVA ranges by actual mapping granularity instead of
+> fixed PAGE_SIZE steps.
+> 
+> The core IOMMU layer accumulates across entries for drivers that only
+> report single-entry lengths, so callers always get the maximal
+> contiguous range from a single call.
 
-The BAR1 self-test creates temporary Vmm and BarUser instances on the
-live BAR1 page directory. Dropping them releases their page-table pages
-while parent PDEs still point to those pages. Reusing a freed page for
-another leaf table can make disjoint BAR mappings alias: unmapping one
-vGPU then invalidates its sibling's mapping.
+I can't say I'm much of a fan of churning all the drivers with a fiddly 
+interface which only helps one very specific usage, which most of those 
+drivers will never do anyway...
 
-Use the supplied persistent BarUser for all tests so the installed page
-tables remain owned until GPU teardown. Borrow its Vmm for the direct
-mapping tests and release the mutex guard before testing BarUser::map().
+We already have the pgtable_walk interface in io-pgtable, so why not 
+just generalise that up to the IOMMU API level, and have VFIO accumulate 
+physical ranges with its own callback? Pagetable traversal in general 
+has plenty of potential use-cases - in principle even the exiting 
+read_and_clear_dirty op, except in that case the callback also has to be 
+provided by the pagetable format itself. Plus if you want to make an 
+efficiency argument around reducing the number of IOMMU API calls, then 
+surely having the ability to accumulate multiple physical ranges within 
+a single walk call, without having to restart walking each time, and 
+then make just one combined unmap at the end, is the ultimate?
 
-Fixes: d669686f8170 ("gpu: nova-core: mm: Add BAR1 memory management self-tests")
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Signed-off-by: Alok Kumar <alkumar@nvidia.com>
----
- drivers/gpu/nova-core/mm/bar_user.rs | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It would be an op that drivers could optionally implement _instead_ of 
+iova_to_phys (since a generic iova_to_phys implementation based on it 
+would obviously be trivial), so initially you'd only need to bother with 
+the VFIO-relevant drivers, but I could see a complete conversion of all 
+the other "embedded" drivers being of some potential benefit to 
+iommu-dma too.
 
-diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core/mm/bar_user.rs
-index 5ef18f964552..5823a27645fe 100644
---- a/drivers/gpu/nova-core/mm/bar_user.rs
-+++ b/drivers/gpu/nova-core/mm/bar_user.rs
-@@ -335,8 +335,8 @@ pub(super) fn run_self_test(
-     let test_vram = VramAddress::from_raw(test_vram_offset);
-     let test_pfn = Pfn::from(test_vram);
- 
--    // Create a VMM of size 64K to track virtual memory mappings.
--    let mut vmm = Vmm::new(pdb_addr, chipset.mmu_version(), SZ_64K.into_safe_cast())?;
-+    // Page tables installed in the live BAR1 PDB must keep their owner until GPU teardown.
-+    let mut vmm = bar_user.vmm.lock();
- 
-     // Create a test mapping.
-     let mapped = vmm.map_pages(mm, &[test_pfn], None, true)?;
-@@ -496,7 +496,7 @@ pub(super) fn run_self_test(
-         test3_passed = false;
-     }
- 
--    // Release Tests 1-3's Vmm before Test 4 uses the GPU's BarUser on the same PDB.
-+    // Release the lock before `BarUser::map()` acquires it again.
-     drop(vmm);
- 
-     // Test 4: Exercise `BarUser::map()` end-to-end.
+Thanks,
+Robin.
+
+> Key design decisions per review feedback:
+> - New callback takes an inclusive last_iova endpoint parameter
+> - Errors return PHYS_ADDR_MAX (not 0); iommu_iova_to_phys() wrapper
+>    preserves the legacy 0-on-failure semantic
+> - generic_pt walker stops at physical discontiguity (like unmap)
+> - phys includes intra-granule offset; length measured from iova
+> - iommufd uses batch_add_pfn_num() with u32 segment clamping
+> - cond_resched() in the core accumulation loop
+> - Zero-length from a backend is treated as a driver bug (fail closed)
+> 
+> Patches 01-05: Core API, io-pgtable backends, generic_pt
+> Patches 06-23: Per-driver implementations (18 drivers)
+> Patches 24-28: Caller conversions (vfio, iommufd, selftest, GPU)
+> Patches 29-33: Remove deprecated wrappers and old ops members
+> 
+> Changes from v3:
+> - API now takes last_iova endpoint (per JGG review)
+> - Core accumulates across entries for non-iommupt drivers
+> - generic_pt walk restructured to stop at discontiguity
+> - phys carries intra-granule offset; length accounts for alignment
+> - Added iommu_iova_range_len() helper for safe inclusive range calc
+> - Zero-length backend response fails closed (no PAGE_SIZE fallback)
+> - iommufd reader uses real area endpoint (iopt_area_index_to_iova_last)
+> - iommufd reader normalizes PA by page_offset after translation
+> - VFIO replay paths converted (no more open-coded merge loops)
+> - iopt_get_phys() converted to single-call
+> - arm-smmu hardware path reports SZ_4K remaining (not PAGE_SIZE)
+> - mtk_iommu_v1 checks F_DESC_VALID before PA extraction
+> - KUnit tests added (unaligned/discontig/clamp/unmapped)
+> - IOMMUFD_IOVA_TO_PHYS_KUNIT_TEST config split from IOMMUFD_TEST
+> - generic_pt scan bounded by last_iova (endpoint early-stop)
+> - BCM2712 top-level leaf no longer triggers false assertion
+> - Legacy ops fallback in first commit for bisectability
+> - commit messages updated to match actual implementation
+> 
+> Changes from v2:
+> - generic_pt accumulates contiguous entries (per JGG)
+> - vfio/iommufd split into independent patches
+> - iommufd selftest, io-pgtable selftests, panfrost/panthor added
+> - Old iova_to_phys removal patches appended (29-32)
+> 
+> Changes from v1:
+> - Error return changed from 0 to PHYS_ADDR_MAX
+> - Invalid domain detection via ops (not domain->type)
+> - iommu_iova_to_phys() becomes thin wrapper
+> - generic_pt uses log2_to_int()
+> - One patch per driver
+> 
+> Test results (7.4.0-rc5+, x86_64, Intel VT-d):
+> - KUnit iommufd_iova_to_phys_length: 4/4 pass
+> - iommufd selftest: 246/246 pass (241 pass, 5 skip)
+> - iommufd_fail_nth: 8/8 pass (fault injection active)
+> - dmesg WARNING/BUG from IOMMU: 0
+> - lockdep violations (PROVE_LOCKING=y): 0
+> - checkpatch --strict: 0 errors, 0 warnings
+> 
+> Link: https://lore.kernel.org/all/20260603151804.1963871-1-guanghuifeng@linux.alibaba.com/
+> 
+> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+> 
+> Guanghui Feng (33):
+>    iommu: introduce iova_to_phys_length in iommu_domain_ops
+>    iommu/io-pgtable-arm: add iova_to_phys_length in io_pgtable_ops
+>    iommu/io-pgtable-arm-v7s: add iova_to_phys_length in io_pgtable_ops
+>    iommu/io-pgtable-dart: add iova_to_phys_length in io_pgtable_ops
+>    iommu/generic_pt: implement iova_to_phys_length
+>    iommu/arm-smmu-v3: implement iova_to_phys_length
+>    iommu/arm-smmu: implement iova_to_phys_length
+>    iommu/qcom_iommu: implement iova_to_phys_length
+>    iommu/apple-dart: implement iova_to_phys_length
+>    iommu/ipmmu-vmsa: implement iova_to_phys_length
+>    iommu/mtk_iommu: implement iova_to_phys_length
+>    iommu/exynos: implement iova_to_phys_length
+>    iommu/fsl_pamu: implement iova_to_phys_length
+>    iommu/msm: implement iova_to_phys_length
+>    iommu/mtk_v1: implement iova_to_phys_length
+>    iommu/omap: implement iova_to_phys_length
+>    iommu/rockchip: implement iova_to_phys_length
+>    iommu/s390: implement iova_to_phys_length
+>    iommu/sprd: implement iova_to_phys_length
+>    iommu/sun50i: implement iova_to_phys_length
+>    iommu/tegra-smmu: implement iova_to_phys_length
+>    iommu/virtio: implement iova_to_phys_length
+>    iommu/vsi-iommu: implement iova_to_phys_length
+>    vfio: use iova_to_phys_length for efficient unmap and replay
+>    iommufd: use iova_to_phys_length for efficient unmap and phys lookup
+>    iommufd/selftest: add kunit tests for iommu_iova_to_phys_length
+>    drm/panfrost: switch to iova_to_phys_length
+>    drm/panthor: switch to iova_to_phys_length
+>    iommu/io-pgtable: selftests switch to iova_to_phys_length
+>    iommu/io-pgtable-arm: remove deprecated iova_to_phys wrapper
+>    iommu/io-pgtable-arm-v7s: remove deprecated iova_to_phys wrapper
+>    iommu/io-pgtable-dart: remove deprecated iova_to_phys wrapper
+>    iommu: remove iova_to_phys from domain_ops and io_pgtable_ops
+> 
+>   drivers/gpu/drm/panfrost/panfrost_mmu.c       |   4 +-
+>   drivers/gpu/drm/panthor/panthor_mmu.c         |   7 +-
+>   drivers/iommu/apple-dart.c                    |  24 +-
+>   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c   |   9 +-
+>   .../iommu/arm/arm-smmu/arm-smmu-qcom-debug.c  |   4 +-
+>   drivers/iommu/arm/arm-smmu/arm-smmu.c         |  38 ++-
+>   drivers/iommu/arm/arm-smmu/qcom_iommu.c       |  12 +-
+>   drivers/iommu/exynos-iommu.c                  |  27 +-
+>   drivers/iommu/fsl_pamu_domain.c               |  30 ++-
+>   drivers/iommu/generic_pt/iommu_pt.h           | 128 +++++++--
+>   drivers/iommu/io-pgtable-arm-selftests.c      |  22 +-
+>   drivers/iommu/io-pgtable-arm-v7s.c            |  40 ++-
+>   drivers/iommu/io-pgtable-arm.c                |  26 +-
+>   drivers/iommu/io-pgtable-dart.c               |  25 +-
+>   drivers/iommu/iommu.c                         | 128 ++++++++-
+>   drivers/iommu/iommufd/Kconfig                 |  13 +
+>   drivers/iommu/iommufd/io_pagetable.c          |  51 ++--
+>   drivers/iommu/iommufd/pages.c                 | 242 ++++++++++++++----
+>   drivers/iommu/iommufd/selftest.c              | 183 ++++++++++++-
+>   drivers/iommu/ipmmu-vmsa.c                    |  11 +-
+>   drivers/iommu/msm_iommu.c                     |  33 ++-
+>   drivers/iommu/mtk_iommu.c                     |  26 +-
+>   drivers/iommu/mtk_iommu_v1.c                  |  23 +-
+>   drivers/iommu/omap-iommu.c                    |  44 +++-
+>   drivers/iommu/rockchip-iommu.c                |  19 +-
+>   drivers/iommu/s390-iommu.c                    |  31 ++-
+>   drivers/iommu/sprd-iommu.c                    |  27 +-
+>   drivers/iommu/sun50i-iommu.c                  |  26 +-
+>   drivers/iommu/tegra-smmu.c                    |  22 +-
+>   drivers/iommu/virtio-iommu.c                  |  19 +-
+>   drivers/iommu/vsi-iommu.c                     |  26 +-
+>   drivers/vfio/vfio_iommu_type1.c               | 109 +++++---
+>   include/linux/generic_pt/iommu.h              |  13 +-
+>   include/linux/io-pgtable.h                    |  16 +-
+>   include/linux/iommu.h                         |  58 ++++-
+>   35 files changed, 1218 insertions(+), 298 deletions(-)
+> 
+> 
+> base-commit: 007722b8211f7b34fdf21b1e6a9c32497633ea29
+
