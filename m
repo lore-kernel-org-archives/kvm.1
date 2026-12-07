@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666480;
-	b=TuClNQndhg6o93Q4TGRS8OxYINOhMRWv1Wp6mYebzGQocm09Bm4dr8uxjv6BGjgmfUNK
-	 G385HoNC7y3gkN5XfSgg/le20YKg7GYHBj1Y6XWyeYXFnpOnrFCNPCPqlUcXaR/ikg7cb
-	 JgfAqu3NbzulqNGTSfuJx4Qto5m3S0O3rTnfblb4jAsMg5wCvgZburQAKmPNSWdoTbUvm
-	 2V231eSfDVEZIEM8RvzIekuzkWF84go1mXW5o95u3o7zdLIVlW7HEfNlwfOa2jOYdOrg4
-	 UJkmaCzUXKRo9kIrpdtUXAyZolX6S0ESQjQAFlA/MF34HkO2Dhb7/jkgSl7S3VDN4xQ==
+	t=1796666476;
+	b=1nIsUEYT/hQ/Dd4DUPslL1S6z0zYz68dYBXiztNN7bDB2nEEXaycTawvBBhrRL5m5OAP
+	 DLirtqbWIsDODUemLahkpIeAKFpnlYhakIYBTtuHCcWYv1uXhsyN5jABaxML2hEbpA9TP
+	 R35Sdtwm31IOEbPbuWBpy2RQ5jyTiXLu03P+85ep8Nv0q7Zb+VovMuYmc29P6wBCVoncZ
+	 CYDAHiH8/46Ll+3F61eG3+TRZ5iHk9x32EIAFjoAazfkq0k98PvUf1YEs7GJYhN+J6Ytp
+	 +CbwSqzVZ20j1Tqw+3bti83UwEu71VXlSy5Qn/lnklnLYJugBv9q1mOKeYPwKp1/fzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666476;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2vUllGaDduCDdi1AVMl9X8QfpkGMBfw4RbJwvT4H2Kk=;
-	b=IDn85Ra0gLWhgUoplH9ik6PHJaiQkQdyHI18SH9jun8zxQ+ig9T/Rk1gLSo1t9BrgW2L
-	 rdI+SO09+PCP//J/rVUGyjkVL3CxlTVdqgQel1xnfw2tT1JXpqcJcUcm20gr4YFxcvhvg
-	 MY+NphUbTxyb7ey7C2S2rzwpzhmykUgpSd3QFhHfnvs3X8nwHFQP070xg7docVx+b4X+Q
-	 WtRVbRk8PiFAGjbofs+ICDxgY54iIefhuLhSlVFpf5Xk6/Y+5T9Czi1By8lnN4hERfGtq
-	 xAVH0SCXPx36XGcZFVYBRqVzU+B9IG3Ii+3cbQN84ycOLYNxuCDqBUz9pgcVLl8oXPw==
+	bh=F3ENFEuW/gBlzlNJE+7uDLUVAOeI5y7Eh3AGORhQLgY=;
+	b=rRuhNFSoGVaFTmbSPCq6vMkOEtuJoPG1h3MIOUFC6WSuXqEZqmGMQ8Yb+72wRsZVugm1
+	 lssDsd2cK4EEhuq6hZ0ljLsdlVJCArxChnZecCVgTTmSVN+gf1DYiNFDHI089BTtC8suz
+	 0N04BRznAULutp/NYtkK1xImzBFQ2RD1YJ1nm3krJfrWDXjWjzo34XXKtVmA2qC+/gHhh
+	 HrzXpFKDluBwNdo6QGtQK2HqDwkkKsWTzbeUp9dP42jojq5PiEsW1xwOJwiaUKGirT25w
+	 pqsZHqSKj74pLziUqRx5ZgUzZnpt6mKi3LYnm5LfVgUvoZHZQfK1GE3nA24pRLx0LDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Z40V3/48";
-	arc=none smtp.remote-ip=95.215.58.81
-Received: from mta1.migadu.com (out-81.mta1.migadu.com [95.215.58.81])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=umKiIOJr;
+	arc=none smtp.remote-ip=95.215.58.74
+Received: from mta1.migadu.com (out-74.mta1.migadu.com [95.215.58.74])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D10CE606A338
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 18:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D10CE606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0534606A32D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 18:01:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0534606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z40V3/48
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=umKiIOJr
 X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Rn6UepYTRY4H39qcglFeiskkrdkLksDoBpwYi9Se7Qc=;
+DKIM-Signature: a=rsa-sha256; bh=KPakIVUUX1nFfkc8alAOkVWcor08mfUYznoZ7rK50es=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796666478; v=1; x=1797271278;
- b=Z40V3/48nuub/i39qGpQo0qPQ/SvA80WFocaYuy/InoTHm6YyZAe0UVfyLYDQudQWWyj619D
- 8zmFcyIPcF467R3m3zKGCgUbzhruvPGaZoXNeCrR83nTOqdpKnOSfNDdGrla9OnIF6i8b1RKQfg
- l99aLe4cqouphVwzpunXa/Po=
+ t=1796666473; v=1; x=1797271273;
+ b=umKiIOJrOhw0LMm04QDGrsmVKYWGWsxums9Y8OUBsfYiSfLgSqhld39PRBp1NS8r/Q3UCXXP
+ oYVHypgmH7P4EwN+ZORCl9K4KcnAc/yYAjEM5FiWVvb22LItT4Mf+54W7ZOfjz9+rz7oKZ44XP2
+ 8lj3GQlTU+FLp9BlQpNJoeU4=
 X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ed624d02401a63ef;
-	Mon, 07 Dec 2026 18:01:17 +0000
-X-Mizu-Trace-ID: ed624d02401a63ef
+Received: by smtp.migadu.com with ESMTPS id d19ecd398fc2e52f;
+	Mon, 07 Dec 2026 18:01:13 +0000
+X-Mizu-Trace-ID: d19ecd398fc2e52f
 X-Migadu-Flow: FLOW_OUT
 From: Andrew Jones <andrew.jones@linux.dev>
 To: kvm@vger.kernel.org,
@@ -53,9 +53,9 @@ To: kvm@vger.kernel.org,
 Cc: wangxiang@iscas.ac.cn,
 	pbonzini@redhat.com,
 	thuth@redhat.com
-Subject: [kvm-unit-tests PATCH v4 04/11] riscv: Add ACPI support for CPU initialization
-Date: Mon,  7 Dec 2026 19:00:10 +0100
-Message-ID: <20261207180017.421875-5-andrew.jones@linux.dev>
+Subject: [kvm-unit-tests PATCH v4 01/11] acpi: Provide acpi_available
+Date: Mon,  7 Dec 2026 19:00:07 +0100
+Message-ID: <20261207180017.421875-2-andrew.jones@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207180017.421875-1-andrew.jones@linux.dev>
 References: <20261207180017.421875-1-andrew.jones@linux.dev>
@@ -70,159 +70,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Xiang W <wangxiang@iscas.ac.cn>
+Both ACPI and a DT may be present. For example, firmware may provide
+ACPI tables for hardware discovery and a DT with initrd information in
+/chosen. Provide acpi_available() to determine when to use ACPI.
 
-When a DT is not provided, discover harts from the MADT RINTC
-subtables (ACPI 6.6 type 24) instead of aborting in cpu_init_acpi().
+Opportunistically make efi_rsdp static since it's not directly accessed
+outside acpi.c and shouldn't be.
 
-Parse each RINTC entry for hart_id and ACPI UID, record them in
-thread_info, and mark the CPU present only if it is Enabled in
-the RINTC flags and SBI reports the hart as available.
-
-Also add the RINTC MADT structure and the MADT types introduced
-after GENERIC_TRANSLATOR so the RISC-V interrupt controller
-entries can be identified.
-
-Signed-off-by: Xiang W <wangxiang@iscas.ac.cn>
 Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
 ---
- lib/acpi.h                | 27 ++++++++++++++++++++++++++-
- lib/riscv/asm/processor.h |  1 +
- lib/riscv/setup.c         | 33 +++++++++++++++++++++++++++++----
- 3 files changed, 56 insertions(+), 5 deletions(-)
+ lib/acpi.c | 18 ++++++++++++++----
+ lib/acpi.h |  6 ++++++
+ 2 files changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/lib/acpi.h b/lib/acpi.h
-index f0f4dbd163af..89ae1398cca5 100644
---- a/lib/acpi.h
-+++ b/lib/acpi.h
-@@ -226,6 +226,19 @@ struct acpi_madt_generic_translator {
- 	u32 reserved2;
- };
+diff --git a/lib/acpi.c b/lib/acpi.c
+index 0440cddb9b54..168ec736845c 100644
+--- a/lib/acpi.c
++++ b/lib/acpi.c
+@@ -1,8 +1,8 @@
+ #include "libcflat.h"
+ #include "acpi.h"
  
-+/* 24: RISC-V Interrupt Controller (RINTC) Structure (ACPI 6.6) */
-+struct acpi_madt_rintc {
-+	struct acpi_subtable_header header;
-+	u8 version;
-+	u8 reserved;		/* reserved - must be zero */
-+	u32 flags;
-+	u64 hart_id;
-+	u32 uid;
-+	u32 ext_intc_id;
-+	u64 imsic_addr;
-+	u32 imsic_size;
-+};
+-#ifdef CONFIG_EFI
+-struct acpi_table_rsdp *efi_rsdp = NULL;
++#if defined(CONFIG_EFI)
++static struct acpi_table_rsdp *efi_rsdp;
+ 
+ void set_efi_rsdp(struct acpi_table_rsdp *rsdp)
+ {
+@@ -16,7 +16,12 @@ static struct acpi_table_rsdp *get_rsdp(void)
+ 
+ 	return efi_rsdp;
+ }
+-#else
 +
- /* Values for MADT subtable type in struct acpi_subtable_header */
- 
- enum acpi_madt_type {
-@@ -245,7 +258,19 @@ enum acpi_madt_type {
- 	ACPI_MADT_TYPE_GENERIC_MSI_FRAME = 13,
- 	ACPI_MADT_TYPE_GENERIC_REDISTRIBUTOR = 14,
- 	ACPI_MADT_TYPE_GENERIC_TRANSLATOR = 15,
--	ACPI_MADT_TYPE_RESERVED = 16	/* 16 and greater are reserved */
-+	ACPI_MADT_TYPE_MULTIPROC_WAKEUP = 16,
-+	ACPI_MADT_TYPE_CORE_PIC = 17,
-+	ACPI_MADT_TYPE_LIO_PIC = 18,
-+	ACPI_MADT_TYPE_HT_PIC = 19,
-+	ACPI_MADT_TYPE_EIO_PIC = 20,
-+	ACPI_MADT_TYPE_MSI_PIC = 21,
-+	ACPI_MADT_TYPE_BIO_PIC = 22,
-+	ACPI_MADT_TYPE_LPC_PIC = 23,
-+	ACPI_MADT_TYPE_RINTC = 24,
-+	ACPI_MADT_TYPE_IMSIC = 25,
-+	ACPI_MADT_TYPE_APLIC = 26,
-+	ACPI_MADT_TYPE_PLIC = 27,
-+	ACPI_MADT_TYPE_RESERVED = 28	/* 28 and greater are reserved */
- };
- 
- /* MADT Local APIC flags */
-diff --git a/lib/riscv/asm/processor.h b/lib/riscv/asm/processor.h
-index a3dab064691c..5a1df3557964 100644
---- a/lib/riscv/asm/processor.h
-+++ b/lib/riscv/asm/processor.h
-@@ -14,6 +14,7 @@ typedef void (*exception_fn)(struct pt_regs *);
- struct thread_info {
- 	int cpu;
- 	unsigned long hartid;
-+	unsigned long uid;
- 	unsigned long isa[1];
- 	unsigned long sp;
- 	exception_fn exception_handlers[EXCEPTION_CAUSE_MAX];
-diff --git a/lib/riscv/setup.c b/lib/riscv/setup.c
-index 5073ba1d5051..1dacdf519172 100644
---- a/lib/riscv/setup.c
-+++ b/lib/riscv/setup.c
-@@ -5,6 +5,7 @@
-  * Copyright (C) 2023, Ventana Micro Systems Inc., Andrew Jones <ajones@ventanamicro.com>
-  */
- #include <libcflat.h>
-+#include <acpi.h>
- #include <alloc.h>
- #include <alloc_page.h>
- #include <alloc_phys.h>
-@@ -48,6 +49,27 @@ uint64_t timebase_frequency;
- 
- static struct mem_region riscv_mem_regions[NR_MEM_REGIONS + 1];
- 
-+#ifdef CONFIG_EFI
-+static int cpu_set_acpi(struct acpi_subtable_header *header)
++bool acpi_available(void)
 +{
-+	int cpu = nr_cpus++;
-+	struct acpi_madt_rintc *intc = (void *)header;
++	return efi_rsdp != NULL;
++}
++#elif defined(__i386__) || defined(__x86_64__)
+ static struct acpi_table_rsdp *get_rsdp(void)
+ {
+ 	struct acpi_table_rsdp *rsdp;
+@@ -33,7 +38,12 @@ static struct acpi_table_rsdp *get_rsdp(void)
+ 
+ 	return rsdp;
+ }
+-#endif /* CONFIG_EFI */
 +
-+	assert_msg(cpu < NR_CPUS, "Number cpus exceeds maximum supported (%d).", NR_CPUS);
-+
-+	cpus[cpu].cpu = cpu;
-+	cpus[cpu].hartid = intc->hart_id;
-+	cpus[cpu].uid = intc->uid;
-+
-+	if (intc->flags & ACPI_MADT_ENABLED) {
-+		if (!sbi_hart_get_status(cpus[cpu].hartid).error)
-+			set_cpu_present(cpu, true);
-+	}
-+
-+	return 0;
++bool acpi_available(void)
++{
++	return get_rsdp() != NULL;
 +}
 +#endif
-+
- static void cpu_set_fdt(int fdtnode __unused, u64 regval, void *info __unused)
- {
- 	int cpu = nr_cpus++;
-@@ -63,7 +85,11 @@ static void cpu_set_fdt(int fdtnode __unused, u64 regval, void *info __unused)
  
- static void cpu_init_acpi(void)
+ void *find_acpi_table_addr(u32 sig)
  {
-+#ifdef CONFIG_EFI
-+	acpi_table_parse_madt(ACPI_MADT_TYPE_RINTC, cpu_set_acpi);
+diff --git a/lib/acpi.h b/lib/acpi.h
+index a62cd3a96c53..f0f4dbd163af 100644
+--- a/lib/acpi.h
++++ b/lib/acpi.h
+@@ -307,4 +307,10 @@ void set_efi_rsdp(struct acpi_table_rsdp *rsdp);
+ void *find_acpi_table_addr(u32 sig);
+ int acpi_table_parse_madt(enum acpi_madt_type mtype, acpi_table_handler handler);
+ 
++#if defined(CONFIG_EFI) || defined(__i386__) || defined(__x86_64__)
++bool acpi_available(void);
 +#else
- 	assert_msg(false, "ACPI not available");
++static inline bool acpi_available(void) { return false; }
 +#endif
- }
- 
- static void cpu_init(void)
-@@ -71,11 +97,11 @@ static void cpu_init(void)
- 	int ret, me;
- 
- 	nr_cpus = 0;
--	if (dt_available()) {
-+	if (acpi_available()) {
-+		cpu_init_acpi();
-+	} else {
- 		ret = dt_for_each_cpu_node(cpu_set_fdt, NULL);
- 		assert(ret == 0);
--	} else {
--		cpu_init_acpi();
- 	}
- 
- 	me = hartid_to_cpu(csr_read(CSR_SSCRATCH));
-@@ -226,7 +252,6 @@ void setup(const void *fdt, phys_addr_t freemem_start)
- 
- #ifdef CONFIG_EFI
- #include <efi.h>
--#include <acpi.h>
- 
- extern unsigned long exception_vectors;
- extern unsigned long boot_hartid;
++
+ #endif
 -- 
 2.56.1
 
