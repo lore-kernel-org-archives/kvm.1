@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666085;
-	b=oUaoAGRQ6cCti9Hs2Rz/r2gWQbjwkCQ08tnnsYNf03rCNRtBtShM1ex6j+qedSgN4Twt
-	 LsOuj6Adeg9UvY/+y3FB2KbXYqeUiBDKOos9yzY12TSAm6Cvu0Gfi7SpYCy6OfjTId7CY
-	 Bc3JEJQ0mZsc5/iOwv8IcQd66NWexcsyWzX0VSNbn1EOFkF8PWTbdONRgTxsqW+0FEI/g
-	 r+1z6hGYklWTmyv/9ptBf/I8ioRUy7y4tcBhrmPCOGJ2mVDGpSCw65nD7E68RIrlMGFdA
-	 g1yVQ6XuEAeihaLhniu5YGIE6VOH20KgzO996OdMa4K81teFBS0KF42xmmRes3NFZ4A==
+	t=1796666476;
+	b=fUcoBgz/2cAd81w8H7rqOARQxpCV/z5ci8otwoLLvp5dpriGYmmdt9UU0rVBDc1lH3cY
+	 0UFm2kvofprxrnEww9zZuNrmh8v4g12C1TFBaxBzvfrUF3CL5yhLhnB4pjyFRAtrH2uED
+	 U4crUbsdpZNrsQb7wSC/KfbMTtSoNwXIiGbEMHpF0c2Ft3cK9NwxjqW90n/9ik6NCrQJ0
+	 yMWraiASBAtBkK5pFCb/pwvMbvbZnBMEgADB91a+q/5j+nLU9XOmnXFryiPh0fnN7QBeR
+	 H7h0v129oly/XeCZ31YfvbtMzZ7VtFAamf9zghnbh7VI22lOTYQkTHDVeEdMxXVje6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666085;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=GkTptx0MtQdi2P7t1lpAPuQlBwqgEAIV+8kzDsgXtY0=;
-	b=LpatOctSte3pxZD0JTYty30frfNhCtIYSvWihElAzdQsxMNfl5xP/P76SxYyfrQablhi
-	 pQzK4RkOXy2czQAWnu+GGyndSJlv9TX3erDfXmGo6w3OsiJpcXIbJRPSjd8M5h4HZR5cW
-	 mGa3MpscqVOXaXPzyh43wstJQSErautOFpc+Zd9xt2MD3OH27yJ416eZOEvEOfUcBnSY6
-	 qtlDhYNB2Kww7pNLbpO/83dnlGjr/4ihBrwNvHEIZMQjVB+K+1er8jGRZZIuJDXw6I/5S
-	 ts2Z5g/gSV5E9uTkX2C374FnokU9E2t15Pth4ClfFvdBci/HWzrvktm9cVn04+gu5GQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666476;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=iqvgDOkRQaCtf7SAINRWit8/3E4z84+na8SKUgjRimo=;
+	b=I5B6ItZ1dvAOioGM+5o5F31Vlis3Ej4KZZ4+pVOgcOkdQSMZoTVKv+T8/PNm1Y6NXnhg
+	 6QqoWnCyCEYl3Jsn6a62mb95i6gqBspsZ1DWy5S7mHurxnkDM0bMPiRtUVGbmmdAUNk/6
+	 j116G0ydl/EkEILwge2bMrC32r3bgOPbzZeYsuPcFaOG3trxHr9MKYX3SodhJcQAm3boq
+	 r5EQmjP7uwYvVxGJ3j26E/Ql9Cqx+WW+2sq9d+JmearXdvmh96dkUk3B24vq66hDTZ1JA
+	 qDsFWzmGs2IAkf3TkLOrhj2Hq/Ic1gfGwW2543rUvpHp7k6vKkSXWwC+21JQ+j+cs+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZDtalCb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ea8BLFfQ;
+	arc=none smtp.remote-ip=95.215.58.71
+Received: from mta1.migadu.com (out-71.mta1.migadu.com [95.215.58.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CD3606A31D
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 17:54:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EAC7606A31D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 18:01:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EAC7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fZDtalCb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B23F1F0093B;
-	Mon,  7 Dec 2026 17:54:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666085;
-	bh=GkTptx0MtQdi2P7t1lpAPuQlBwqgEAIV+8kzDsgXtY0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fZDtalCbLkyIV60IqikFE6wTm/7+d0amJ4lxviY9jF2+vjJozNwyOrQJNHnkdf/yI
-	 I9AWoFoAHIJ7dlIgoopl0AL2t/GIX95qz0LBfZsBflFg/Egf7v/rl9qPdzeealO1kk
-	 2JNvO9B3quezCr3G8I+n0XTUleum5sWBaFFYEh3P2f2s1Dy1nuHH9hlPt0IfQekUC/
-	 cHTwhSHnK0/KlGHMGoG/QrKxMHtNqk0yHSAjngXSsa53hZfbEuE7K05Mj4XGbgPhbe
-	 bpjIkP6zK4UlYkNHGCmQA0PspszAQRj2zBYvgPDadM+dtM5LfJXTqkpN5jCgM8ABYx
-	 k117gQwaA551Q==
-Message-ID: <sashiko-outbox-254669@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 18/33] iommu/s390: implement iova_to_phys_length
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
-Cc: dri-devel@lists.freedesktop.org, kvm@vger.kernel.org
-In-Reply-To: <20261207115651.989223-19-guanghuifeng@linux.alibaba.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-19-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:54:45 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ea8BLFfQ
+X-Envelope-To: kvm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=N2sHq+5HwvrhPQGUrPkGKfNcywaydWtb1fBztZtaZcw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796666472; v=1; x=1797271272;
+ b=Ea8BLFfQMc2iFI+rx7p33j6jeyS4NBCYbENitCT8GkUaJePLe2xsLAfyZkPU0UD1CwM0I4vo
+ aoRDFEZ6lw9dClgaNRzcsvca14AmZro8ODCJuNcsRkXb/O/6jJ3X8nBAYdIgROVfzrtclUKendW
+ GwvXMPrnBVibLdO6Qcuyu0nQ=
+X-Envelope-To: kvm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 43ef96414681dc72;
+	Mon, 07 Dec 2026 18:01:12 +0000
+X-Mizu-Trace-ID: 43ef96414681dc72
+X-Migadu-Flow: FLOW_OUT
+From: Andrew Jones <andrew.jones@linux.dev>
+To: kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org
+Cc: wangxiang@iscas.ac.cn,
+	pbonzini@redhat.com,
+	thuth@redhat.com
+Subject: [kvm-unit-tests PATCH v4 00/11] riscv: ACPI boot and BRS-I SBI tests
+Date: Mon,  7 Dec 2026 19:00:06 +0100
+Message-ID: <20261207180017.421875-1-andrew.jones@linux.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,79 +64,52 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] iommu/s390: commit message omits sub-page offset fix in
-  translation
-- [Low] iommu/s390: last_iova - iova + 1 wraps in
-  s390_iommu_iova_to_phys_length()
---
+A v4 for Xiang's v3 series[1]. I noticed we needed acpi_available()
+instead of !dt_available() to support handoff DTs. Also, --console=sbi
+needed to be restored so it would select DBCN even when a UART is
+available. Did a bit of refactoring and other minor changes too.
 
-commit 44983d33fc7479db53532216932e855599997e11
-Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+[1] https://lore.kernel.org/all/20261125014409.79852-1-wangxiang@iscas.ac.cn/
 
-> iommu/s390: implement iova_to_phys_length
->
-> Implement iova_to_phys_length for s390 IOMMU driver, returning the
-> contiguous length from @iova within the current mapping entry.
->
-> The reported length is measured from @iova to the end of the page,
-> clamped to @last_iova, and a failed translation returns
-> PHYS_ADDR_MAX instead of 0.
->
-> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Andrew Jones (3):
+  acpi: Provide acpi_available
+  riscv: Apply acpi_available
+  riscv: Capture IMSIC addresses at boot time
 
-[Severity: Low]
-Should the commit message mention that s390_iommu_iova_to_phys_length()
-now preserves the sub-page offset from iova?
+Xiang W (8):
+  riscv: Initialize the ACPI RSDP from the EFI system table
+  riscv: Add ACPI support for CPU initialization
+  riscv: Add ACPI support for timer frequency discovery
+  riscv: Add ACPI support for ISA string discovery
+  riscv: Fall back to SBI DBCN when no UART is available
+  riscv: efi: Allow ACPI boots
+  riscv: Initialize ISA extensions for all harts at CPU setup
+  riscv: Add BRS SBI requirement tests
 
-Previously, s390_iommu_iova_to_phys() computed pte & ZPCI_PTE_ADDR_MASK
-and discarded the lower 12 bits of iova.  Adding
-(iova & ~ZPCI_PTE_ADDR_MASK) fixes a pre-existing bug and changes the
-value returned by iommu_iova_to_phys() for unaligned IOVAs on s390.
+ lib/acpi.c                |  18 +++-
+ lib/acpi.h                |  70 +++++++++++++-
+ lib/riscv/asm/imsic.h     |   8 ++
+ lib/riscv/asm/isa.h       |   3 +
+ lib/riscv/asm/processor.h |   2 +
+ lib/riscv/asm/sbi.h       |   8 +-
+ lib/riscv/imsic.c         |  87 +++++++++++++++++
+ lib/riscv/io.c            |  58 +++++++-----
+ lib/riscv/isa.c           | 122 +++++++++++++++++++-----
+ lib/riscv/processor.c     |   1 -
+ lib/riscv/setup.c         |  76 ++++++++++++++-
+ lib/riscv/timer.c         |  35 ++++---
+ riscv/Makefile            |   2 +
+ riscv/efi/run             |   5 -
+ riscv/riscv-brs.c         | 192 ++++++++++++++++++++++++++++++++++++++
+ riscv/unittests.cfg       |   4 +
+ 16 files changed, 616 insertions(+), 75 deletions(-)
+ create mode 100644 lib/riscv/asm/imsic.h
+ create mode 100644 lib/riscv/imsic.c
+ create mode 100644 riscv/riscv-brs.c
 
-> diff --git a/drivers/iommu/s390-iommu.c b/drivers/iommu/s390-iommu.c
-> index a280ad4f63b72..2cc41e1faa0a1 100644
-> --- a/drivers/iommu/s390-iommu.c
-> +++ b/drivers/iommu/s390-iommu.c
+-- 
+2.56.1
 
-[ ... ]
-
-> @@ -1014,8 +1016,21 @@ static phys_addr_t s390_iommu_iova_to_phys(struct =
-iommu_domain *domain,
->  		if (reg_entry_isvalid(ste)) {
->  			pto =3D get_st_pto(ste);
->  			pte =3D READ_ONCE(pto[px]);
-> -			if (pt_entry_isvalid(pte))
-> -				phys =3D pte & ZPCI_PTE_ADDR_MASK;
-> +			if (pt_entry_isvalid(pte)) {
-> +				phys =3D (pte & ZPCI_PTE_ADDR_MASK) |
-> +				       (iova & ~ZPCI_PTE_ADDR_MASK);
-> +
-> +				/*
-> +				 * The reported length is measured from
-> +				 * @iova to the end of the page, clamped
-> +				 * to @last_iova.
-> +				 */
-> +				if (mapped_length)
-> +					*mapped_length =3D min_t(size_t,
-> +							 SZ_4K -
-> +							 (iova & (SZ_4K - 1)),
-> +							 last_iova - iova + 1);
-
-[Severity: Low]
-Can last_iova - iova + 1 wrap around to 0 here?
-
-On a ZPCI_TABLE_TYPE_RFX domain, s390_domain_alloc_paging() sets the
-aperture to [0, U64_MAX] via max_tbl_size().  If IOVA 0 is mapped and
-queried with last_iova =3D=3D U64_MAX, last_iova - iova + 1 overflows to 0
-and stores 0 in *mapped_length.
-
-iommu_iova_to_phys_length() then triggers WARN_ON_ONCE(!len) and fails
-the translation with PHYS_ADDR_MAX.  Using
-iommu_iova_range_len(iova, last_iova) avoids the wraparound.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207115651.9892=
-23-1-guanghuifeng@linux.alibaba.com?part=3D18
