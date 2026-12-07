@@ -1,94 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.139.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632665;
-	b=0Cxr2YSv6P200w545GFuPlYXall+ekx3OldDVkSXO9KaOCaqeN13Obger2TKV882o384
-	 jP5/4ZGInxilxOn8Ig1i92hBeM8oxgJXbbdKj5nTGdkkpY/52n2+Fl0lIy3jjUYomHxBa
-	 A79oFNrtCtbUMCfWA2SyXd9GKVEIb0Z66odoJs/Q0ko+zIAU9REeSvyyGGa1h1Hi+GTv4
-	 8IcLNun/dKWKUJhWLn7zmaDTn3pq1vCuiufqrj8gdY7Bmlor6XFyQH8Cns3DYRlY+f+Dc
-	 CfPISneId3SgiiOUt1r76C/eNHX19dufmzfi1CmDzbcDYz31ccdOlsvAJ5l3WVhJXpw==
+	t=1796633207;
+	b=lMTIH/11mHWSz1+58UOzfL37fDO1zEwSpSgLmRB9zwCoAPUlMu0ggogS84rApU+zgxsO
+	 clWHigMkUFZPvDst6A6yzAOJy2JxtVJPXHw/ArHA6sP2MVGjK9JHalyERrjZoiWxX4zfl
+	 YrOt613PfM7UG+mK0iLMQMfZlrPlNMF/0dN9UiYxD5nEe06SMOHMrLNSdK94Y6+vK+ri5
+	 J/PZlO1/8gTxe5R7KnkEf45mH7u/DkoKDp4fHgbYDAJuwjH6BdSgx7Hb2C4uoT8zUHN5b
+	 P057pZ9dv7+riqucj4kuw5xEWEF/yOpZAg82Io2BEgtD76OhGfLsWAEbv/V1dV+UjRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632665;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=t/Y4T5YBUwNpbFJyPWBCLAHzlVsDNoHKkCF3kkj7xQ0=;
-	b=SD6MSJEaTycPyblMM1Dv1z30Pyhf2nKwFIKfAjp2mQyhwEAALiJ1QbplzwP89kFF1va1
-	 iNfV2rKb+oJLkLQ2Hzn9UjcsWJJBCXLintxXD4I3YkppNHxV6qMb9SXVxw4nodkQFME7g
-	 xZumNXtav3dYvWu5TpXRDDb1/dqJH3V2gs8wbuCK9Iq/NTJzQMvfoxfJlIUpk9oXKO/7z
-	 EEdygntq3Xq0uLIHUwuF4zVKs/dEqwMHwg+qBc5mp1EQOiLK21pCPaTEdg7M6ly/CuaXF
-	 +huWSJFmHyCtw56eftrLKDfH3rkce2Cs/9FjW4iCSNjJOCPknf1/6TdoLmYbPRqO8oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633207;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=vWfuVI3yuRXb439AjWe9RyLGexdq4MUHxa1WknN/oz8=;
+	b=czdkVhqOh7c20sZ42C8X8sJvVAd74Jr4AsZEI06CL926NvoSXweP+Ch8A1Dy1mAxMZMD
+	 WI1BYlRptRbNn7IDEOaE6+xu5/BSAaqsd8Y7dyp6qACLxNLeg7l+GP894g3JKBg12nf0I
+	 yuLdbRkNiRvJf+xp69mK4orAoy2hWPKJK6OuPqb5pMsKDCVregLDd5G8DRvy1HQIomK9o
+	 waAETkxOeQHr1zeFAQTXX5lFY1fbz4cRRWSHNs+X7IEensr8kDkZ/rmN+Usw38Vf17h15
+	 4fNvifsBoR3wAHmgJfpWYCCLSKW33tGwkL0Fxuvpfv+8Y+n4YKRdC6gv+TZSTQy+bzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=UubWCpaB;
-	arc=none smtp.remote-ip=68.232.139.139
-Received: from esa6.hc1455-7.c3s2.iphmx.com (esa6.hc1455-7.c3s2.iphmx.com [68.232.139.139])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cv3H5LIE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F811606A32F;
-	Mon,  7 Dec 2026 08:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F811606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A297606A321
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 08:46:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=UubWCpaB
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1796632664; x=1828168664;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=BLJHLYGNxwp+S5P4gNONcClfhpRGuy7s1o7YTgjnvHg=;
-  b=UubWCpaBr7ozq17RA2G+nv+8uecDnw8hDoxZ49IC4zA4RpW9E+MFLH3d
-   E2msWGuNYND0kOWZmn9UB4xL1Y1nyHgL900wbMGhXPJqKIK0VVfUn9bqg
-   Fmvu+61D/tW0FRnHn2j6mfE+M81e9j8uOfYPRcdYCvFA1DfM5mNDjwR+X
-   zPws+CUay7vSkDgVkg80Dd9j2QZX+oVl2REUrl/CYrwHGEIx2utqAmFjc
-   iFfDo+axc1+v8qAwky6dAi5VyENpRGcEu4nUtTNCH8gLw9RO6Hw1DQ4Jw
-   ebFXHd2wvdronxZmFYhvHQRPYaj/GKdcMUowo79CKLahHWXGufLXYBd3+
-   g==;
-X-CSE-ConnectionGUID: RBTC4PqFRJaqFw1+uLJyFQ==
-X-CSE-MsgGUID: V3aSCn1QSRileUIydXj4vg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="268636129"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794841200"; 
-   d="scan'208";a="268636129"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa6.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 17:37:36 +0900
-Received: from az2uksmgm3.o.css.fujitsu.com (unknown [10.151.22.200])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id C7959C020DF;
-	Mon,  7 Dec 2026 08:37:35 +0000 (UTC)
-Received: from az2nlsmom1.o.css.fujitsu.com (unknown [10.150.26.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm3.o.css.fujitsu.com (Postfix) with ESMTPS id 8358AC00828;
-	Mon,  7 Dec 2026 08:37:35 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.9.119.68])
-	by az2nlsmom1.o.css.fujitsu.com (Postfix) with SMTP id 1A4E282B553;
-	Mon,  7 Dec 2026 08:37:26 +0000 (UTC)
-Date: Mon, 7 Dec 2026 17:37:24 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Message-ID: <axZqlVJi7peWdzhs@FCCLS0092175.localdomain>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-11-steven.price@arm.com>
- <axLa231LNq3xPN1Z@FCCLS0092175.localdomain>
- <43120ed4-55de-459d-b860-7e57ac0c3fd5@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cv3H5LIE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E2E1F00A07;
+	Mon,  7 Dec 2026 08:46:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796633206;
+	bh=vWfuVI3yuRXb439AjWe9RyLGexdq4MUHxa1WknN/oz8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cv3H5LIEfHrTdxCRcz1CkgSAHxKsXrAoZyFG0DA0rD8YpYlRjXHVpkQr5iX1r8b2O
+	 am/5lD+wfcXANvZvtLEsZk9L4lkUJXatio3uZkgQczgsoi0+I7McZdcHoaOkBOyw9i
+	 6aYjcJ8a76qp+Bqs9AowmP8nWUYe2gg8vWkDfiosyV7K+VIk4//1aSrEbvqpaxNmlV
+	 Zc25/Nx9WcLS5eG5BG/LOf+HCKBVCC/NKFJfyHK6Hp1zEF3k+kvR3oGcUAmyLqtS1u
+	 fW/+ICK8w0PEy0ZG7CPORN0HkN8zn/ttAH/z5g0zlyp+YoLbWbMCl7y2kRDGGSQ3+9
+	 PmRMCpdPBKIXw==
+Message-ID: <sashiko-outbox-253618@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] RISC-V: KVM: Use cond_resched_rwlock_write() in
+ kvm_riscv_gstage_unmap_all()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anup Patel" <anup.patel@oss.qualcomm.com>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261207082740.2588686-2-anup.patel@oss.qualcomm.com>
+References: <20261207082740.2588686-1-anup.patel@oss.qualcomm.com>
+ <20261207082740.2588686-2-anup.patel@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 08:46:46 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -97,94 +60,141 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <43120ed4-55de-459d-b860-7e57ac0c3fd5@arm.com>
 
-On 12/04 16:27, Steven Price wrote:
-> [...]
-> >> Realm faults may need to create RTTs, including when updating a
-> >> mapping after a permission fault. Take the write side of mmu_lock
-> >> and top up the MMU cache for these faults. Do not pre-fault Realm
-> >> memory.
-> > 
-> > Hello Steve,
-> > 
-> > Not a review comment, but just a question for clarification.
-> > 
-> > My understanding is that this series and the following ones aim to
-> > provide basic CCA/KVM functionality, leaving out optional features for
-> > the initial upstream support.
-> > 
-> > I've been looking into supporting pre-faulting for CCA/KVM in the
-> > future, and I'm not aware of any architectural blockers.
-> > 
-> > Are you aware of any potential blockers or limitations that might
-> > prevent us from supporting pre-faulting in the future, or is it simply
-> > being left out for now as an *optional* feature, as I assume?
-> 
-> (I assume you mean stage-2 pre-faulting - i.e. populating the guest's
-> IPA-to-PA translations with KVM_PRE_FAULT_MEMORY, pre-faulting the
-> guest_memfd itself isn't specific to CCA.)
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Critical] kvm/riscv: PGD UAF across mmu_lock yield in
+  kvm_riscv_gstage_unmap_all()
+- [Medium] kvm/riscv: PGD-level yield in kvm_riscv_gstage_unmap_all()
+  ineffective
+- [Low] kvm/riscv: commit log omits call_rcu() lock move in
+  kvm_riscv_mmu_free_pgd()
+--
 
-Yes, exactly. Sorry for the ambiguity.
+commit ba9283ef05f640004929d59c13496f90c4a43bb0
+Author: Anup Patel <anup.patel@oss.qualcomm.com>
 
-> 
-> There's nothing architectural preventing pre-faulting. The host is free
-> to proactively map the protected memory into the guest before the first
-> fault.
+RISC-V: KVM: Use cond_resched_rwlock_write() in kvm_riscv_gstage_unmap_all()
 
-Thanks for the clarification.
+This patch adds TLB flush and yield callbacks to
+kvm_riscv_gstage_unmap_all() so kvm_riscv_mmu_free_pgd() can drop
+mmu_lock and reschedule while clearing G-stage page tables, and moves
+call_rcu() for the PGD inside the mmu_lock write-lock section.
 
-> 
-> My reasons for leaving it out now are:
-> 
->  * It's obviously an "optional" feature - and I'm trying to focus on
-> getting enough support to boot a guest before looking at more features.
-> 
->  * As a feature it could hide bugs - faulting is the more complex path,
-> so I've wanted to focus testing on that path rather than the pre-fault
-> path which is naturally less racy.
-> 
->  * It's a performance feature and I'm currently doing most of my testing
-> on a model. So I've no way of meaningfully telling whether it's actually
-> useful in reality. Although my suspicion is that it could turn out to be
-> important.
+> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+> index c9641cf5d62eb..8aba426a32908 100644
+> --- a/arch/riscv/kvm/gstage.c
+> +++ b/arch/riscv/kvm/gstage.c
 
-I agree with all the reasons above.
+[ ... ]
 
-> 
-> Note that KVM_PRE_FAULT_MEMORY is a VCPU ioctl, but the RMI API executes
-> it on the realm descriptor - so I'm not sure how much benefit there
-> would be to running multiple in parallel.
+> @@ -517,9 +517,23 @@ bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *g=
+stage)
+>  	if (gstage_level_to_page_size(gstage, level, &page_size))
+>  		return false;
+> =20
+> -	for (i =3D 0; i < kvm_riscv_gstage_pgd_size / sizeof(pte_t); i++)
+> +	for (i =3D 0; i < kvm_riscv_gstage_pgd_size / sizeof(pte_t); i++) {
+>  		flush |=3D kvm_riscv_gstage_op_pte(gstage, i * page_size, &pgd[i],
+>  						 level, GSTAGE_OP_CLEAR);
+> +		if (gstage->flush_tlbs && gstage->yield && may_block &&
+> +		    (need_resched() || rwlock_needbreak(&gstage->kvm->mmu_lock))) {
+> +			if (flush) {
+> +				gstage->flush_tlbs(gstage->kvm);
+> +				flush =3D false;
+> +			}
+> +			gstage->yield(gstage->kvm);
+> +		}
+> +	}
 
-Yes, pre-faulting itself might not provide much benefit. However, I
-think we could batch realm_map_ipa() calls for contiguous IPA ranges
-when implementing pre-faulting, which could improve performance. (Of
-course I understand that this is obviously an *optional* feature.)
+[Severity: Medium]
+Can this yield check actually break up a large teardown on Sv48x4 or
+Sv57x4 hosts?
 
-> 
-> My assumption is that KVM_PRE_FAULT_MEMORY would be treated as a "first
-> VCPU run" and would trigger the realm setup (kvm_activate_realm()), but
-> that's certainly an area of uAPI that needs nailing down.
+Each top-level PGD entry covers 512 GiB on Sv48x4 and 256 TiB on Sv57x4,
+the modes kvm_riscv_gstage_mode_detect() prefers on RV64.  For a typical
+VM whose guest RAM lives in low GPAs, all mappings fall under pgd[0], so
+kvm_riscv_gstage_op_pte() recursively clears and frees every lower page
+table uninterrupted before the yield check runs once after i =3D=3D 0.
 
-Yes, that's exactly my concern. Currently, Realm activation and the
-first vCPU run are tightly coupled, leaving no opportunity to pre-fault
-memory after activation but before the first vCPU run. I think we may
-need to decouple them to support pre-faulting.
+[ ... ]
 
-One possible approach would be to provide an explicit Realm activation
-uAPI, allowing VMMs to perform pre-faulting before the first vCPU run.
-This might offer more flexibility.
+> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+> index 1f86f80dac9b3..67817d8903aa2 100644
+> --- a/arch/riscv/kvm/mmu.c
+> +++ b/arch/riscv/kvm/mmu.c
+> @@ -832,12 +832,13 @@ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
+>  {
+>  	struct kvm_gstage gstage;
+>  	void *pgd =3D NULL;
+> -	bool flush =3D false;
+> =20
+>  	write_lock(&kvm->mmu_lock);
+>  	if (kvm->arch.pgd) {
+>  		kvm_riscv_gstage_init(&gstage, kvm);
+> -		flush =3D kvm_riscv_gstage_unmap_all(&gstage);
+> +		gstage.flush_tlbs =3D kvm_flush_remote_tlbs;
+> +		gstage.yield =3D riscv_mmu_resched_rwlock_write;
+> +		kvm_riscv_gstage_unmap_all(&gstage, true);
+>  		pgd =3D READ_ONCE(kvm->arch.pgd);
+>  		/*
+>  		 * Keep pgd_levels unchanged for lockless walkers that already
+> @@ -846,13 +847,9 @@ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
+>  		WRITE_ONCE(kvm->arch.pgd, NULL);
+>  		kvm->arch.pgd_phys =3D 0;
+>  	}
 
-> 
-> Let me know if you do come up with an implementation - hopefully it
-> won't be too long before we move on past the basic functionality.
+[Severity: Critical]
+Can leaving kvm->arch.pgd set across gstage->yield() cause a
+use-after-free on pgd?
 
-Sure, I'd like to continue exploring this feature.
+exit_mmap() (via mn_hlist_release()) and kvm_destroy_vm() (via
+mmu_notifier_unregister()) can both invoke kvm_mmu_notifier_release()
+concurrently under shared srcu_read_lock() before subscription->hlist is
+unhashed, so two threads can enter kvm_riscv_mmu_free_pgd() at once:
 
-Thanks for the clarification and detailed explanation!
+CPU0                              CPU1
+mn_hlist_release()                mmu_notifier_unregister()
+  kvm_mmu_notifier_release()        kvm_mmu_notifier_release()
+    kvm_riscv_mmu_free_pgd()          kvm_riscv_mmu_free_pgd()
+      write_lock(&kvm->mmu_lock)
+      kvm_riscv_gstage_unmap_all()
+        pgd =3D gstage->pgd
+        ...
+        gstage->yield()
+          write_unlock(&mmu_lock)       write_lock(&kvm->mmu_lock)
+          cond_resched()                kvm->arch.pgd !=3D NULL
+                                        kvm_riscv_gstage_unmap_all()
+                                        WRITE_ONCE(kvm->arch.pgd, NULL)
+                                        call_rcu(..., free_pgd_rcu)
+                                        write_unlock(&kvm->mmu_lock)
+          /* RCU grace period frees pgd */
+          write_lock(&mmu_lock)
+        kvm_riscv_gstage_op_pte(&pgd[i])  <-- use-after-free
 
-Thanks,
-Kohei
+Because CPU0 holds only SRCU read locks while yielded, a vanilla RCU grace
+period can free the PGD before it resumes.  Walking reallocated memory in
+kvm_riscv_gstage_op_pte() then zeroes entries and treats non-leaf words as
+child page tables, corrupting and freeing arbitrary pages.
+
+Detaching kvm->arch.pgd and kvm->arch.pgd_phys under mmu_lock before
+unmapping and yielding would avoid this race.
+
+> -	write_unlock(&kvm->mmu_lock);
+> -
+> -	if (flush)
+> -		kvm_flush_remote_tlbs(kvm);
+> -
+>  	if (pgd)
+>  		call_rcu(&virt_to_page(pgd)->rcu_head, kvm_riscv_mmu_free_pgd_rcu);
+> +	write_unlock(&kvm->mmu_lock);
+>  }
+
+[Severity: Low]
+Moving call_rcu() inside the mmu_lock write-lock section is only noted
+in the v2 changelog after ---, which is stripped when applied.  Should
+the commit message explain why this change is made?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207082740.2588=
+686-1-anup.patel@oss.qualcomm.com?part=3D2
