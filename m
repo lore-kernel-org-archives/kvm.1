@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796684823;
-	b=dnRnpoD+kqYgUryJQJnTtkeXWI7pT5cS3hB2lX7x76rVG3Wmh5Z8Yki1kBny1zRbW24Z
-	 uhf3GBNH44t+GILEunq/eepaSQsCBao0zpnEg4x1KhHjv6ntFVf3yBTg/FKN7icW91gJF
-	 cisRcp5HGW2botJLakGzLJXzbRe6ljXzNgCisSrJKrvNiqCrMU9k3AFUREqhwpzvg3w62
-	 kPy1hfFGLn/P4ze/VB77FJ4vsGDBFYV38WUG30xtDloEa12gWl5zKtfmhKKAuA8dKnDnf
-	 65E059qIUUfXyccA0GKHykMR/KDTUuucisKpy/75cRy7t8Hzo8+BqLb/PJMTZtYGQYw==
+	t=1796685549;
+	b=2E9mmE9WwN42H+zvVmxBGo+Ol8o7GJH4rOSnfu13kYcvbieh/7tkTUuNwg3G7dF3DrZi
+	 VGxXgRB0JLi0SaOoTVgJm/3CzdG2sKA3gNZBd96Mcy2C1r4MZZjZZAQUkRojMjVCktjyY
+	 h807umDjTrKpcpM2qnTxTOyV+1yWE7E5X6vsW4K1/U8UjDRm2Xgy8p9v4wLVF6LcwdL8O
+	 +2lnpdz9jBs22t50K77Ho8z153lG/L+w8dNUIN+cLygaPfDLcUq4SWkYsjaPeZbRYY9R0
+	 oObcAbvCSJ+8JDYOETj7w8L9dbr0kAocAOzGTjI0SQnfYwB7+rZlS0llt3hGsxC7Kfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796684823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796685549;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=GABBpojMYSBAGfWf0DjRpJQfwOVGAZYpYaTngc5/7k4=;
-	b=yP/ygvPmwP2+ALW40A3XlIFwvJpiGD7Xc5h8eGjpBkC+Jt3CIqtpQ6uca823xxhu/Glg
-	 8uxfexnhyCtjnKZUIqNvVaoOngYz/v27rXhpXnZt+pE3dgmljUU+Seh0qpO2hRXdzk6mm
-	 vwvD+IjTyLuD9eZk1s348Fe4p9cpKzrri/HXmBtGPDHI4h5wrXSpM2I5jlM2al+9Nrz44
-	 DdSFq5RoGNGbBJLj5j0mvKiAAfzFA1algYdFJpXqBtHS++1anK2BKv4dg4AZ6vk0j/8dP
-	 LadNp1ugLAv3ef9xfrXYjcC+fB+9U57I7q5Ib6XRzZ9D935cEmY1Vq92SqZVqYuM4hw==
+	bh=gMxdD3OspBbWr96dcENUcVsI9dNYC5cav8VkgGK+Ovc=;
+	b=Qo7t0KZodR8Dis2PLC1uVjATbXQwKrI/HPgl2spaGBj+voj2R6F5wikehgD8n393iYj9
+	 mgZDTSm8Yhf0fpaavtagFfAgxZpx8oUWDrwuKZPg0nsEzwFL0w2icU5M9X/DzXWYW47g3
+	 jBkxzyg6w8M46a8Yfnolqjcj9H9dEeW0xMAWKedSkzBDBmw4+BTE69JdrpSQxEuCckxgp
+	 MwP43vZtcPcaoP8X/+g+zIZNgcf5lgWz20nYfrQwokor4cKs3Q417jbGhwnD0svYO6gMP
+	 7gINNHppWjxhQzXUq0Frc3uMDq89i3Gpy8ibbKn+l10Gn3gnGZcnAcYva/c8Y8GG4cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obTZo42A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kawu4k9H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14498606A32F;
-	Mon,  7 Dec 2026 23:07:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD98606A698
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 23:19:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=obTZo42A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C403B1F00936;
-	Mon,  7 Dec 2026 23:07:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kawu4k9H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED92F1F00A06;
+	Mon,  7 Dec 2026 23:19:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796684822;
-	bh=GABBpojMYSBAGfWf0DjRpJQfwOVGAZYpYaTngc5/7k4=;
+	s=k20260515; t=1796685549;
+	bh=gMxdD3OspBbWr96dcENUcVsI9dNYC5cav8VkgGK+Ovc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=obTZo42AaapEh5ILrXBL56mNvwIu/Aej7UCyC0E1cG2HDDfHj8jzn4nK8VP5nxNAN
-	 PcSMtJAkkRVE4W0tbQyi2mZJDBUDE8PaWbNYInSGYt8SUrW8+giSP1J0SrPj18UJJY
-	 s12NgAwhV/BaCSilNra9+aZDY8+Fw9rlB3gFD+EIo639aRb2CQXbnMXx9JlNCzmuXC
-	 PioUWV6XFzCcBg2MWDPTL6Rx1Jjblg09B2uiCHmle2vNAYTUUEUa2EaBufmBhncs2u
-	 SzHo4L3ytY+N0LDSkcbq17Ow0GSINWuEb9vYYY9h70boXU9DpDx58LPdVNUXQnexuA
-	 PSud4EVFL2TEw==
-Message-ID: <sashiko-outbox-255356@kernel.org>
+	b=Kawu4k9H/U7/fJdNnfveafzZlH1rHhY8aiYPO2TlOcLbNlvUeJs6RSwIODk89OSxw
+	 8mKCOYwCbsK0YykLOzCSsRaOEM445VLeKLcdODhg+heabBOFiUfbfMu0Ql/h2LmUyZ
+	 QndxKAg2zD0Ahj8wpE5/0Dmi6YPMCkx+CraLVjwi11PeKt1F+KNoAbxQhwv+1Betsl
+	 S6j6DjszdYVNsV83vaQFhiBnWRXv80J4LZX60HRmPMpeYrIrjUS2vwdzl55bPqtbHJ
+	 /mgbv0j6j+I0V4+azccZ6F3UChkCCGr1EDkYz0E4FxyC3FPWusln6Sv7VtajvX6tUY
+	 +gJS5ACBLqoMA==
+Message-ID: <sashiko-outbox-255370@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 21/34] gpu: nova-core: vgpu: query VF assignments and
- properties
+Subject: Re: [PATCH v2 1/4] KVM: SVM: Always enable LBR virtualization for
+ SEV-ES guests
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <680d00238288b8929c924c267bf8cbc45b025b50.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <680d00238288b8929c924c267bf8cbc45b025b50.1796642647.git.alkumar@nvidia.com>
+To: "Yosry Ahmed" <yosry@kernel.org>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261207225442.1954184-2-yosry@kernel.org>
+References: <20261207225442.1954184-1-yosry@kernel.org>
+ <20261207225442.1954184-2-yosry@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 23:07:00 +0000
+Date: Mon, 07 Dec 2026 23:19:08 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -63,43 +63,42 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] gpu: nova-core: stray pub(crate) widening of gsp::fw::r000_00
+- [Low] KVM: SVM: stale deferred LBRV comments in SEV-ES and SNP VMSA
+  launch paths
 --
 
-commit 3b5d14657231359e0b34fff72c48815f504060a5
-Author: Zhi Wang <zhiw@nvidia.com>
+commit 2e5495f86b8c8c2d62d27cf1449816bc3865eb21
+Author: Yosry Ahmed <yosry@kernel.org>
 
-gpu: nova-core: vgpu: query VF assignments and properties
+KVM: SVM: Always enable LBR virtualization for SEV-ES guests
 
-This commit adds firmware command helpers to query the vGPU type assigned
-to a VF by DBDF and to fetch and NVKV-decode the corresponding vGPU
-properties.
+This commit makes svm_need_lbr_virtualization() unconditionally return
+true for SEV-ES guests so that LBR virtualization is never disabled on
+MSR_IA32_DEBUGCTLMSR updates before guest_state_protected is set.
 
-> diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/=
-fw.rs
-> index 7a2a45192c9a2..0ea27cb547b48 100644
-> --- a/drivers/gpu/nova-core/gsp/fw.rs
-> +++ b/drivers/gpu/nova-core/gsp/fw.rs
-> @@ -2,7 +2,7 @@
->  // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & =
-AFFILIATES. All rights reserved.
+Link: https://lore.kernel.org/kvm/sashiko-outbox-250898@kernel.org/
+
+> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+> index 3a1ddd762d58f..2f59e61918316 100644
+> --- a/arch/x86/kvm/svm/svm.c
+> +++ b/arch/x86/kvm/svm/svm.c
+> @@ -883,6 +883,9 @@ static bool svm_need_lbr_virtualization(struct kvm_vc=
+pu *vcpu)
+>  {
+>  	struct vcpu_svm *svm =3D to_svm(vcpu);
 > =20
->  pub(crate) mod commands;
-> -mod r000_00;
-> +pub(crate) mod r000_00;
-> =20
->  // Alias to avoid repeating the version number with every use.
->  use r000_00 as bindings;
+> +	if (is_sev_es_guest(vcpu))
+> +		return true;
 
 [Severity: Low]
-Is widening r000_00 to pub(crate) needed here?  No code outside
-drivers/gpu/nova-core/gsp/fw.rs references gsp::fw::r000_00, and gsp::fw
-itself remains private to crate::gsp so vgpu cannot access it anyway.
+Should the comments above svm_enable_lbrv() in __sev_launch_update_vmsa()
+and snp_launch_update_vmsa() in arch/x86/kvm/svm/sev.c also be updated?
 
-drivers/gpu/nova-core/gsp/fw/r000_00.rs documents that the raw bindgen
-bindings must only be used through the parent gsp::fw module, so this
-looks like a stray change that breaks that encapsulation boundary.
+Both comments state that LBR virtualization is deferred until after
+guest_state_protected is set because KVM_SET_MSRS can toggle LBRV on
+MSR_IA32_DEBUGCTLMSR writes before then.  With this change, KVM_SET_MSRS
+can no longer disable LBRV for SEV-ES or SNP guests, making that stale.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D21
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207225442.1954=
+184-1-yosry@kernel.org?part=3D1
