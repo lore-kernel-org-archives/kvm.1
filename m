@@ -1,57 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654204;
-	b=x8u+4VpCmhR37r63ZePkgOeUaupYpKEAAI6HQclKThspS/6+evug+dwQJ1tPdtABPmv6
-	 LPCB9oSu5UidnRaHttXW8fh9dbCsqBD9yWzWw3NzUgmvCB4L2IvSPVPaKc8NJY/hJSBjg
-	 w8sI3xmSMgOIAcNCf5Ef1ZrYdxygY/0H2A/cv8qWcceFKIKTrTQKglmt9aVi5nzuJpEdF
-	 rOO7dpgqtbZH4OQATB9Dojx0QnatvwK304r4TBUK/1mHO8yNE+MEzj7fD7sSv1J9gckp6
-	 5niqD7m0g3JD++FFbU379yTo7XaoZxSrj5vz8wB2BsxuAyGWy/OpdVkWGyu3hJIAvTA==
+	t=1796654431;
+	b=kWtqUp/y/5rYuFeQadKOIAlITh5gasaxuAzUniUuJ7GUTlAdaUV8FING2RzlBmIeFVC7
+	 LNdqgKaUTya5oK8v4LwHtl2cA0l7xctyXeIKI9pe+w5cNC50fezQWwoSZSdeANXd/ZCEn
+	 qf69AEOwnckiktumM25LUdCu5x8/tin/tYbLVcYu/i1JO2b/Vo8oD0lhiWpH9QiVuramN
+	 LDFuM/UkLRpPoWS8IxvqAgA6AaGcmECp4cjRUh0tss1zrw3fdUi5DWvRZAT4jojfg6C6W
+	 iimgAfmPBZ4Hz65Vxp0jHsLMNuO7d1HebRt46K6cHI/59QqUIzJUcsUT7dd8/Z+oRxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654204;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=c4gZzSfECvq6Url2YN9MMB53izU9V8cHR+HrnckH/y4=;
-	b=vYIy3VbO6kPamV6RWdyZ76uz3FgLaxeftdt+ZUpoalU5tnwBnVJ2Vw68l6jUqxSg10Wp
-	 fyvPBNooo+6fzIOeiZa2T9hQVkgZ0IBdcUa8To9yegs5BNrLrWXZ6yH2FSyVe0Ul5t/MI
-	 hggwPquFj9pz7adgnWmSCqCwdakuPFJCtFpuuN6Ir5w5XRDFXQVhvGXkQwL6aFOuMj1K1
-	 A99G+tAynFVDUXYFx0LxR9qsUdOne1eZ4wTrB0itKHp5P8hXplFkj/xQ2lqKGLDR1+L8c
-	 sFaWg+eeyBJlbtn0Fw34CFhC7UPEoXxlZAxCn24SRhN/wMJNsDz9A0oKlbd+Tnz7+qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654431;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=KUG8lYC5Q2VbuSG/dd/X8Dx63S36/lmABIzxV2Wrr/Y=;
+	b=xyGDfNsoL/XRWDDT1kFjBeM60chWPP/FUJgYa9MMRGlfwQieO9LXEl9PUR5MpNtGEAQu
+	 X63bvN2W9mQyNezMuYTZmiomVtz2P6KdrOwA29nqx7LtZR6TCEhNfQoaqth8N3qUrsiQd
+	 9cDK/5aEmqyVxcZ5ZNNTaDdZZzLrfj5EfYv5gJ+TUlLbVr7vxBCO8adzYTjZXSNTLPjMa
+	 fUbQhNq+DCZW6qvYu/d6LnrFnOsKUICUVeJAMPQhOxNrc97Qf9CtOQx5p+ehwI3DthxYz
+	 633lJ4x6uB6fYZ5dIOFrsgePetxCToeRoDUHiLvdLLa/7hsDXFPf2/EHIy63MO4+sUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTAU0gUN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cXuBsN6a;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A312E606A332
-	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 14:36:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01EB606A31D
+	for <kvm@vger.kernel.org>; Mon,  7 Dec 2026 14:40:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C01EB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTAU0gUN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F6E1F00A18;
-	Mon,  7 Dec 2026 14:36:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654204;
-	bh=c4gZzSfECvq6Url2YN9MMB53izU9V8cHR+HrnckH/y4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KTAU0gUNf6ox6qggybgs2p63epHSwtGRpexlUuvuDpdtGLWymdsE2bwc5308/jeJQ
-	 kUEL2NxPtEQ3ffpfDs0JYJyoZza+FAImLiLd342oUoYqpPtyPLtXQaQ9uKAOskwFgx
-	 DbHzRVK2p44tKF7rDD9/WZgpjcCVTbf47lpBJ1ZguKkWK339LySZBPus31ZnsjVZOI
-	 lBsXot2DId6bzdgEfJfmhWFkK8fGsw3OcgpK67KqGcORNfTrd0QEHQGejLSrO5uyqq
-	 7+fc8s9JGZrJSDoVIjGXUWVwPbspQpIXge7fKjgvizNTsT0v2EtOYNSpXU1CiQg7PI
-	 aA9TdLELg5n7g==
-Message-ID: <sashiko-outbox-254257@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 1/3] riscv: vector: Add a guest owner
- invalidation hook
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "slack up" <yxcnew@outlook.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <OSNPR01MB7388486553C04029BDD453E8C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
-References: <OSNPR01MB7388F697464229D40B6E1127C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
- <OSNPR01MB7388486553C04029BDD453E8C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 14:36:43 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cXuBsN6a
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b626b43b1dso1992285a91.0
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 06:40:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796654430; x=1797259230; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KUG8lYC5Q2VbuSG/dd/X8Dx63S36/lmABIzxV2Wrr/Y=;
+        b=cXuBsN6avnmD/BfarxK1FrgrxZF9eMSjnqq7EbZD0Hbw6Qkejytyiwn+ruhP9VLghO
+         vlM21v9IF0o3dqSzsaQ2wQqtHGCqJ78OpgGCND6h4RLUUe0GM+EtEs0Afu0qj7Nx6pMR
+         IpqhvU6/rrHYomImjuIyrKr3WM28PpzwByN4h8N4aaIWk1S+ALaIceqTYXBClEds4cAB
+         6QHMCNkbpx6hWBq9inyZN8tAgE53iWmoG6FM6HoYxhIEkXIGCK2XGeCkx0prwAfh0qXB
+         60MpU3UaV4iVWKbgKOavBax60mr7akASA44547tI6rReurK6Z5dhk01hxOEUtwPX+o2G
+         YHWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796654430; x=1797259230;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KUG8lYC5Q2VbuSG/dd/X8Dx63S36/lmABIzxV2Wrr/Y=;
+        b=OB2v60LTCjjeIONzMxu/WB2hTKukdwEFiGRpvmsWAwfaTC7wGzeD3SsGC/u2cD1GOs
+         BX55sQTq7Ys9GSB84ahIJg7uT5hu8CXYn8dSvzySw9WKoIdJIyEJvDOx0UIdizg1bfhG
+         8NTzkdt7yrZLL5teRJEJLRW6khj53OHXLsTTV9bRnbv3KCzN97c0GG1MJDhZ6wZ3z/mN
+         Qo+Zfi2PWfCPloc5pkIfltrq908kHrSMuN/VbZI1Aojw8VbDxINuy2fz04XugLgf3xUW
+         mlT4rTP2rWdQJxQYy8aXnK43r7p42kEmfM6CZnwKHClR3Z9HYxVbIxu4xmrO4feoQAjk
+         Vj3w==
+X-Forwarded-Encrypted: i=1; AL+hErFW/P5bM58TUlhlb/TbzUw5/I45K8TUddaA7NBTMvvAYrXrl7oG2rRwXWwoPt9NdPl05vg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0Q5O2JzfYFxWUx+tF2+SpGbIXO0nKsh1ta5TdCLiJ/N1mZpGZ
+	HaHXjYdbr58Ve0Pml11+iwymHO13goRNr5uTVosGVW4s32pT17eeMRhkjl46JlA9xF9P1P8xf2L
+	WTiSbsw==
+X-Received: from pjqq8.prod.google.com ([2002:a17:90b:5848:b0:3b8:3a6a:1279])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4d0d:b0:3a8:337d:228a
+ with SMTP id 98e67ed59e1d1-3b5e05491d0mr6177241a91.6.1796654429788; Mon, 07
+ Dec 2026 06:40:29 -0800 (PST)
+Date: Mon, 7 Dec 2026 06:40:28 -0800
+In-Reply-To: <6b16a6f5.fe9f304b.d2479.0198.GAE@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,112 +77,62 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+References: <6b16a6f5.fe9f304b.d2479.0198.GAE@google.com>
+Message-ID: <axbFXGqZ-88zqusH@seanjc-mac.roam.internal>
+Subject: Re: [syzbot] [kvm?] [kvm-x86?] WARNING in do_syscall_64 (2)
+From: Sean Christopherson <seanjc@google.com>
+To: syzbot <syzbot+9163f51a35c2f0823135@syzkaller.appspotmail.com>
+Cc: bp@alien8.de, dave.hansen@linux.intel.com, dwmw@amazon.co.uk, 
+	hpa@zytor.com, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	luto@kernel.org, mingo@redhat.com, pbonzini@redhat.com, 
+	syzkaller-bugs@googlegroups.com, tglx@kernel.org, x86@kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] riscv: vector: softirq nesting corruption in
-  riscv_v_start_kernel_context()
-- [Medium] riscv: vector: duplicate riscv_v_enable() CSR write in
-  kernel_vector_begin()
---
+On Mon, Dec 07, 2026, syzbot wrote:
+> Hello,
+> 
+> syzbot found the following issue on:
+> 
+> HEAD commit:    9437ee8b6cf6 Merge tag 'net-7.4-rc5' of git://git.kernel.o..
+> git tree:       upstream
+> console+strace: https://syzkaller.appspot.com/x/log.txt?x=16ffeb4d580000
+> kernel config:  https://syzkaller.appspot.com/x/.config?x=a8bb47198c4ead1
+> dashboard link: https://syzkaller.appspot.com/bug?extid=9163f51a35c2f0823135
+> compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1285dbbe580000
+> C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=137ae2bd580000
+> 
+> Downloadable assets:
+> disk image: https://storage.googleapis.com/syzbot-assets/7b24e324ca74/disk-9437ee8b.raw.xz
+> vmlinux: https://storage.googleapis.com/syzbot-assets/3f8bb1e2fb2c/vmlinux-9437ee8b.xz
+> kernel image: https://storage.googleapis.com/syzbot-assets/88c2abc84445/bzImage-9437ee8b.xz
+> 
+> The issue was bisected by AI to:
+> 
+> commit bbe17c625d6843e9cdf14d81fbece1b0f0c3fb2f
+> Author: David Woodhouse <dwmw@amazon.co.uk>
+> Date:   Wed Jan 11 18:06:49 2023 +0000
+> 
+>     KVM: x86/xen: Fix potential deadlock in kvm_xen_update_runstate_guest()
+> 
+> reasoning:      https://syzkaller.appspot.com/ai_job?id=3ddc3aaa-2303-45a1-9faf-ca70dfe8b870
+> 
+> AI-generated root cause summary:
+> In arch/x86/kvm/xen.c, kvm_xen_update_runstate_guest() pairs
+> local_irq_save(flags) and read_trylock(&gpc1->lock) when atomic is true, but
+> releases the lock with read_unlock_irqrestore(&gpc1->lock, flags) on all exit
+> paths. On CONFIG_PREEMPT_RT=y kernels, rwlock_t is a sleeping rwbase_rt lock
+> whose read_unlock_irqrestore() only calls rt_read_unlock() and does not call
+> local_irq_restore(flags), leaving hardware IRQs disabled.
 
-commit 436473c7d51b9afad89a21dd1876240ba6e7321e
-Author: Xiaochun Yu <yxcnew@outlook.com>
+The number of footguns provided by PREEMPT_RT is astonishing.
 
-riscv: vector: Add a guest owner invalidation hook
+This will be fixed by switching to srcu_read_(un)lock_atomic().  I have zero
+interest in taking/providing a minimal fix for XEN emulation on PREEMPT_RT.
 
-This commit adds an RCU-protected invalidation callback guarded by a static
-key so KVM can be notified before generic Vector paths touch the Vector
-register file.  It also moves riscv_v_start(RISCV_PREEMPT_V) and adds
-riscv_v_enable() before put_cpu_vector_context() in
-riscv_v_start_kernel_context().
+https://lore.kernel.org/all/20261105020104.2507083-9-dwmw2@infradead.org
 
-> diff --git a/arch/riscv/kernel/kernel_mode_vector.c b/arch/riscv/kernel/k=
-ernel_mode_vector.c
-> index b9481a3e40e3b..ab23c333b19e7 100644
-> --- a/arch/riscv/kernel/kernel_mode_vector.c
-> +++ b/arch/riscv/kernel/kernel_mode_vector.c
-
-[ ... ]
-
-> @@ -181,8 +219,15 @@ static int riscv_v_start_kernel_context(void)
->  	/* Transfer the ownership of V from user to kernel, then save */
->  	get_cpu_vector_context();
->  	__riscv_flush_vector_context();
-> -	put_cpu_vector_context();
-> +	/*
-> +	 * put_cpu_vector_context() can schedule. Start the preemptible Vector
-> +	 * context and turn VS on before releasing the CPU context so a switch
-> +	 * marks the state as IN_SCHEDULE instead of requesting a restore from
-> +	 * uninitialized kernel Vector memory.
-> +	 */
->  	riscv_v_start(RISCV_PREEMPT_V);
-> +	riscv_v_enable();
-
-[Severity: Medium]
-Is this riscv_v_enable() redundant with the one in kernel_vector_begin()?
-
-kernel_vector_begin() already calls riscv_v_enable() unconditionally right
-after riscv_v_start_kernel_context() returns, so this adds a second
-serializing CSR write on every non-nested preemptible kernel_vector_begin()
-call, even when KVM is not in use.
-
-Since commit abf33d62127f ("riscv: do not read csr in vector context
-switch"), __switch_to_vector() checks RISCV_V_CTX_DEPTH_MASK rather than
-sstatus.VS to set RISCV_PREEMPT_V_IN_SCHEDULE, so enabling VS before
-put_cpu_vector_context() is no longer needed.  Leaving VS enabled here also
-causes a hardirq during put_cpu_vector_context() to set
-RISCV_PREEMPT_V_DIRTY and trigger a save and restore of uninitialized kernel
-Vector registers if preempted.
-
-> +	put_cpu_vector_context();
->  	return 0;
->  }
-
-[Severity: Critical]
-Can calling put_cpu_vector_context() after riscv_v_start(RISCV_PREEMPT_V)
-corrupt kernel Vector state and preempt_count if a softirq runs inside
-local_bh_enable()?
-
-On !CONFIG_PREEMPT_RT, put_cpu_vector_context() clears RISCV_KERNEL_MODE_V
-(so may_use_simd() returns true) before calling local_bh_enable().  If a
-hardware IRQ raised a softirq while bottom halves were disabled,
-__local_bh_enable_ip() runs do_softirq() synchronously on the current stack
-without passing through entry.S, leaving riscv_v_ctx_get_depth() at 0:
-
-riscv_v_start_kernel_context()
-  get_cpu_vector_context()       /* local_bh_disable() */
-  __riscv_flush_vector_context() /* hardirq raises a softirq */
-  riscv_v_start(RISCV_PREEMPT_V) /* depth =3D=3D 0 */
-  put_cpu_vector_context()
-    riscv_v_stop(RISCV_KERNEL_MODE_V)
-    local_bh_enable()
-      <softirq>                  /* direct call, depth stays 0 */
-        kernel_vector_begin()
-          riscv_v_start_kernel_context()
-            WARN_ON(depth =3D=3D 0)  <-- warns
-            get_cpu_vector_context()
-            riscv_preempt_v_set_restore()
-        kernel_vector_end()
-          riscv_v_stop_kernel_context()
-            riscv_v_stop(RISCV_PREEMPT_V)  <-- clears outer PREEMPT_V
-
-Because depth is 0 and RISCV_PREEMPT_V is set, the softirq's
-kernel_vector_end() clears the outer caller's RISCV_PREEMPT_V and returns 0
-from riscv_v_stop_kernel_context(), skipping put_cpu_vector_context().  That
-leaks the softirq's local_bh_disable(), causing handle_softirqs() to log a
-preempt_count mismatch and reset preempt_count; when the outer caller later
-calls kernel_vector_end(), it sees !riscv_preempt_v_started(current) and
-underflows preempt_count in put_cpu_vector_context().
-
-Meanwhile, RISCV_PREEMPT_V_NEED_RESTORE remains latched in
-current->thread.riscv_v_flags.  On a later trap exit in
-riscv_v_context_nesting_end(), it restores stale or zeroed kernel_vstate
-(including vl and vtype) over live kernel Vector registers, which in
-__asm_vector_usercopy_sum_enabled() can write past the destination buffer in
-copy_from_user() or leak stale kernel_vstate bytes to userspace in
-copy_to_user().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/OSNPR01MB7388F69746=
-4229D40B6E1127C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com?part=3D1
+> When triggered via ioctl(KVM_XEN_VCPU_SET_ATTR) with RUNSTATE_runnable, the
+> syscall reaches syscall_exit_to_user_mode_work() with IRQs still disabled,
+> triggering the warning.
