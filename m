@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.61.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697884;
-	b=3ipAI/14AJU59JP4LKlde0xDewLrNCaESxmKRuPxtsqw+virxR+JAOXx0HleSrL8fFoU
-	 DRFCpUS2E1dF+3SG2JfoNIRwncNdiSUZ3k5sqJw3Fj0PE4B7JgWP5AvdpAUVKIa+mTZ17
-	 EmPfcM1AGMaiwuaxQL6hHlryE9rOqB8S6k1zY42zWGombUUr1SF6o8dTzCislMPutpZjE
-	 K8GD3yszvZtj78bxYu96BeJOKBr3yTs6sT9U4dDN1DhnOPWYkc0bpvl293db2GNDqCXnP
-	 rbcHMdQoZZfD/UQQiWEvAUCMSNVKAgzDDKi6kYP335/IYaiqGwyNtxCjW3yFU0ydpfQ==
+	t=1796698007;
+	b=Ib0aeX6PhFHCq5Fmaxr6GhXuL6iOTCRF/3lxB9nON4eHZRtRmYQvYtv9aSh9EGM3GJ5N
+	 Hb5v/lOF6dLz67BfiYa/a8s4FPOmhRSQjMeGxHlRElRE2HxpdfpssFkkSPgnyIPGlIqIk
+	 Eh+++p/94oyNYo1L9cOSH9uQtWb7JhugzTv2z0XxN3T19R1KEnMEzGhZNYkALJcOglBYP
+	 jPoK3sOpcMEQbCX6OEtzy287PrgPaBh1hxltcARIV+XQWwHKXk1xbZqurDUM9wA5fkv2s
+	 KtyMMwOkqWdCzAhwZs+g9UqEsjVpiUzWIId8ZSbD80wWwI18nRV9FVcbazRzXYCs+TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697884;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6J32z4nswzRRu9kkGCjA9J1wCdx03oxjPEF5m2I88fs=;
-	b=3OnDfZGfWyKFfBOMY0TEb/SirK3hTuT5iDtNpcTCJ5GqJ56OB/5YXGqae79zWAfhU0wX
-	 0Z1GjZadr8r7BikGzydnBKedLKZt+lekmPEGZzkYeu6AJz5E2rSwS7fHaR8PjU3Evxese
-	 tV8ncm9k7ri8Da0x2ySx+NFTC8SOU4n5ZGvWdyixc8tSATyLUcsccxkxxxqzoUDiEbYYJ
-	 v3FQMWj9uOCOw1PuYgRscuZqe57rIdrGezWzpgsOW6S3zFKgDwJ0tODUOQUChMCuu609C
-	 w94RAhbd6u7EbcBfqyAng8Fwdf1Wcc166Xru/YaZ4h0rWygLC0S3R5zBhpJqCfMLW1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698007;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=eCGKrLfxQYn3zH+/9l1wDkAnmETVgWxJhhQKZLUdVqI=;
+	b=bLJ/aCGtfz8GurHdGeFY0qHW4PG4jehobr4KDu0Oqyn7SWzzLo17qlpVsGE3AyuKA9EI
+	 OthlAZqpNpsa3TVQw1MFtpfnzczLgs2sOx14jSON/CkNN+lvYNBXBkVWtxiR/8r3H+c/g
+	 uDJv/TnJyGuV8lrcZCJeexEUcgfPyGg4byEQ6FRJA5K9UJe2UC8wvaZ2Ds+NQyaZBi/eX
+	 6iLjzbWmzrPWlGr7HazHCqGKqxCej9SBggrC88wsqZFM6b5WjES/cvZAUv7R7fO0qld3q
+	 BD0dCDTFYZZejZ6QuUg8u5fHD1rnFXqkbM2ud/h9wCpl0GNFBJwbQvvziTSqQ2GPKSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeMyenyQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=KbpCmbuh;
+	arc=none smtp.remote-ip=139.138.61.252
+Received: from esa7.hc1455-7.c3s2.iphmx.com (esa7.hc1455-7.c3s2.iphmx.com [139.138.61.252])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEB6606A31D;
-	Tue,  8 Dec 2026 02:44:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C3E606A31D;
+	Tue,  8 Dec 2026 02:46:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C3E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeMyenyQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D26C1F00936;
-	Tue,  8 Dec 2026 02:44:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796697884;
-	bh=6J32z4nswzRRu9kkGCjA9J1wCdx03oxjPEF5m2I88fs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XeMyenyQPVeLWF9YOoSJ92bN6chBvCYKU+ycCyw8HOxEGwJ4l8+uqxvcU6o7ipybl
-	 k6OnOlXrEDRDNhVmLsBzZZiwP9MdTKZg74wtkZ5nOpgnO0VhmFeoIx7lNL8aXBL1qB
-	 n4OJrfA+GqlRmqRvcAM3+uSWGkhdmK9AdmvxLwL8xjQFkLTLZGGRoPY9xzqCShIl85
-	 YUKJLBX+A0i4Rn4YgiDC5mfAO+W8Kq9JzyZZb4+gEcYOponS7OJ2719Pf94JmLoAHs
-	 0bS45gm4JbZJgMIJ6ked00TsSIvDpT49KzIdZNYVVnkhv7dyd+GzH8gyq2KeackFDz
-	 KwQjgcrSWdlLw==
-Message-ID: <sashiko-outbox-255656@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 31/34] gpu: nova-core: vgpu: add CeUtils commands
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <5dafd5ad303fd8ca85fb93177e0a66c6f70d27ce.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <5dafd5ad303fd8ca85fb93177e0a66c6f70d27ce.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=KbpCmbuh
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1796698006; x=1828234006;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=fXlHOy+DBuQjEjZiMk6fdzWx38zlmgpmYAJwNlzFBEk=;
+  b=KbpCmbuhQSr5QycYS6plQLNH7qXosm5UQSwsLGsKDQ8eHyBIufrrzaaD
+   rSTH1jJ+V0IU6LS4WSwCrrAN8ofz5sefpi4ro8GJOLwJOPiZh+asdlB+w
+   OA4n3l89cm6ed6IHfNSQKOgnV+L7ke5qRRlAkIowDaF5W6zLxCPLzee1h
+   02hUICEZLycItlEtzJYin/tsY/1lhzjMqfoub6vRdRluduThZHTNx4zzY
+   ciKrs1kCYnjGqxvUIe3iNwsJJO92cykhhuaK+P6pmsKoIwDijbpIxEevN
+   razFUKkfD803ANq21cyjm2uwnY4MpFWzHI1Aiaq7E/szQ09WHx457CplB
+   w==;
+X-CSE-ConnectionGUID: xaQwVIZdQ62xj7eibRM4ZQ==
+X-CSE-MsgGUID: 2tf88y/lRAmdDlxZM0AG9w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="243468218"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794841200"; 
+   d="scan'208";a="243468218"
+Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
+  by esa7.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 11:46:38 +0900
+Received: from az2nlsmgm4.fujitsu.com (unknown [10.150.26.204])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id E5B531C000BA;
+	Tue,  8 Dec 2026 02:46:38 +0000 (UTC)
+Received: from az2uksmom3.o.css.fujitsu.com (unknown [10.151.22.205])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2nlsmgm4.fujitsu.com (Postfix) with ESMTPS id 9C77510000CA;
+	Tue,  8 Dec 2026 02:46:38 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.9.100.101])
+	by az2uksmom3.o.css.fujitsu.com (Postfix) with SMTP id 530FC10003C7;
+	Tue,  8 Dec 2026 02:46:28 +0000 (UTC)
+Date: Tue, 8 Dec 2026 11:46:26 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
+	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Fuad Tabba <fuad.tabba@linux.dev>
+Subject: Re: [PATCH v6 03/11] KVM: arm64: Dispatch stage-2 destruction by VM
+ flavor
+Message-ID: <axdvHI-nRQyfRiu7@FCCLS0092175.localdomain>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-4-steven.price@arm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,59 +97,26 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 02:44:40 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261204115725.45272-4-steven.price@arm.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] nova-core: alloc_ceutils() hardcodes swizz_id to 0 instead of
-  WHOLE_GPU
---
+On 12/04 11:57, Steven Price wrote:
+> Select the stage-2 destruction functions through the VM's stage-2
+> operations. This keeps the native and pKVM paths explicit and lets a
+> Realm provide its own destruction callback when Realm stage-2
+> operations are registered.
+> 
+> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> 
 
-commit 808ea5ffce17db7213e932de406302984294c302
-Author: Zhi Wang <zhiw@nvidia.com>
+It looks good to me.
 
-gpu: nova-core: vgpu: add CeUtils commands
+Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
 
-This commit adds Cmdq operations to allocate and free a CeUtils channel and
-submit guest VRAM scrub requests, along with reply decoding and semaphore
-validation.
+> [...]
 
-> diff --git a/drivers/gpu/nova-core/vgpu/commands.rs b/drivers/gpu/nova-co=
-re/vgpu/commands.rs
-> index 1a5cc1a35433c..bce1a127e5733 100644
-> --- a/drivers/gpu/nova-core/vgpu/commands.rs
-> +++ b/drivers/gpu/nova-core/vgpu/commands.rs
-
-[ ... ]
-
-> +/// Allocate a CeUtils channel and validate its semaphore description.
-> +#[expect(dead_code)]
-> +pub(super) fn alloc_ceutils(
-> +    dev: &device::Device,
-> +    cmdq: &Cmdq<'_>,
-> +    gfid: Gfid,
-> +    chid: u32,
-> +) -> core::result::Result<u64, CeUtilsAllocError> {
-> +    let request =3D AllocCeutilsRequest {
-> +        gfid: u32::from(gfid.get()).to_le(),
-> +        fixed_chid: chid.to_le(),
-> +        force_ceid: u32::MAX.to_le(),
-> +        swizz_id: 0,
-> +    };
-
-[Severity: Medium]
-Should swizz_id be SwizzId::WHOLE_GPU (0xFFFF_FFFF) in little-endian byte
-order here instead of 0?
-
-Both encode_vgpu_bootload() and encode_plugin_config_params() in
-drivers/gpu/nova-core/vgpu/fw/commands.rs pass SwizzId::WHOLE_GPU for
-whole-GPU, non-SMIG mode.  If firmware expects the same encoding for
-VgpuMgrAllocGspCeutils, passing 0 can fail CeUtils channel allocation during
-vGPU instance initialization or target MIG partition 0.
-
-If the firmware ABI requires 0 for this command, a brief comment explaining
-that difference would help.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D31
+Thanks,
+Kohei
