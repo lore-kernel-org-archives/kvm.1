@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796706474;
-	b=U7RvT3japn13c76TTgUNmXMaTDe5nZSB07oRRSeks2vz+5L2637mZv4lXdkPTbIQSzrg
-	 krA+h43IYx4pgb5uVhGD1MwDFvOjN7qB2V+JEci0kPqIsdiExeg4nZkuaEVauOsH6Eog5
-	 sxTsYi2ZnCedC5F1k2PYEI7i7SpO/VMOvL8ZCqkTt+23Gy4T+8OajxbHa46wOhrtcSh8Q
-	 cSlXjGn2AmFUiAq4Xx8mFZq+sxh99J1f9wf+WPXpXEvc+8j9TgGFsHQMPt4GvrWCD8K3D
-	 n3+FufaGmVW9fFS+13SLsZc+ccj2Y3mrjkvLEQuF2NEU2AsGqTbe+SNGQSbLRFzTUOA==
+	t=1796707696;
+	b=2bH2fBcJZHkHd2sYJRI9WkzKJ51pN/e3k3gn4VAgqfIOiaV5ejFoB2Ztn7k3VjGw7nDN
+	 u1FZXkU6x9DyRJFuSGAYkXd6nAD7eAvqgeJSCE23eiubjMw1QU+vgFHZ0LQ9o77kZdH0w
+	 yehFHqn8l5jeaJHNBkrv+9BT4BhGSPhZiPROBOAiHHebeqf12hXDqvFAaO4fh5rGHofvK
+	 +Df9aRx9xLgJRxFicDexpfGFDv+lkls3nmYeGKhkbr4nEDFkOMwUPQkLwNFMgOF9ipurU
+	 G0JSyRPPdyGyg7l6Q9joUtvY/BXnRxaMMP0mHvXW+deDtn8wMredM4fgqqwuS0cTDBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796706474;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=r9I9U8O9jtJlAilOHmtrVral/QnGoBxuPbP12roPULc=;
-	b=Z0dKLEyJPBvnBdm3FkQ6BAPzAU4nNtYwBcrF41CCllVJrMhvH6X6OXpgVUnJAWL0rZiL
-	 7hH3W7Tv+urq6hhceUyZAyjpDOf30m6ZKp+l8DL3XDjrj5Yn3r07r9TV8ZsaoP10+02Nm
-	 nzYhVYFK20vxmQedF+2RcCqm6J+amAWDGtSXfj5dP0Bos2OGYLVr8Maew06AGSGBD0r79
-	 lgSYhvEYbbrRHSls9DpYBIrC3eS170eFfzDvNe+ywbySgfZPeC1Sof7RWFIyWL3epY3Sn
-	 ginrZianRNxGOg1Ax4PR4ZUfTF3mKjiAMLt4x5CtT/A8FgIKKWbsEvFDCZ5ibmzAIJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796707696;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=NQxSsJ1pbp+9694VgrkBcTB9RvNiiES3LKpOYGu0tlw=;
+	b=RhQ+q1QuEKVw12lpuPfRjXwoVHCsL23WXJ4Zw9/UmyUh3gQPsnCvWMvm2yNDyI/15Ep5
+	 8HxbPlTvd5Sgw3A6GUIVmepJurHqKVk2C6M128d7P803UqA4gMpF8j1x0mvs4Wd4CYTot
+	 60dRJy7prSPZsbhO+ubFuJrvFZPIYN2KhuMRrh7o5fz3SYH8TEDG5sEo6higaOrCKQZA2
+	 PYs0Kh/4s+1al95lgM2zVNphmXAHY0Iq/wspCgXFl0Cv/L+C/wE4+IDY++XeOfzdbIv++
+	 BOZ1Pj6OV+4oQvQvZrMVot0/A8ERPiHMYiCtGDg0DiEydw3C8lkHnrUZHnHuXpCzrmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cC0LzbrU;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=mails.ucas.ac.cn;
+	spf=pass smtp.mailfrom=mails.ucas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3BAE606A32D;
-	Tue,  8 Dec 2026 05:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3BAE606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cC0LzbrU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796706474; x=1828242474;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=r9I9U8O9jtJlAilOHmtrVral/QnGoBxuPbP12roPULc=;
-  b=cC0LzbrUUVcmiNhus60QYiU/4f6oJ7qToc5PUNw5UH9Oi2w8u86MkUlf
-   Q4XHD/UN1uzstSTH2WrqDYMiX1zepKXaK6DMWXOQ7yB3SsXHuUzamm8nt
-   kKKMIs9GehJhIn+IRxYuwtI0BELCO0MPXalFPiy4CdC6UUPc/HSmMicMo
-   hpH4+PpmW7iNzyQAbSMNKaH3SfinRj7hdZxMmKCiH07iTuqkNsZZ1DKqn
-   AN6RD0JjOWs/7pYTJPlC81+rz1acaCM3qlPRxB8hwWOBzWAbWxeoygBpc
-   Jj5q4to22mdBF9o9vpZpVHtqGL/d52uvo4jg5VEtpkVgrMlU86f0hma9q
-   Q==;
-X-CSE-ConnectionGUID: GxmAA6TJT3KbIjKbhpTHyQ==
-X-CSE-MsgGUID: mkO9jf9MQ86yusXFxQd8Bg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5562240"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5562240"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 21:07:53 -0800
-X-CSE-ConnectionGUID: rI2zR4ePQlG+WL0qbHAekA==
-X-CSE-MsgGUID: eg5pc26ITBa5VGmaVgYKSA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15186863"
-Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 21:07:49 -0800
-Message-ID: <da1c8988-052f-4ab1-91cd-6e466114dec5@intel.com>
-Date: Tue, 8 Dec 2026 13:07:46 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80466606A31D
+	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 05:28:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80466606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mails.ucas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.ucas.ac.cn
+Received: from k3-03 (unknown [159.226.43.8])
+	by APP-05 (Coremail) with SMTP id zQCowAA30rdalRdrvxXRAg--.28152S2;
+	Tue, 08 Dec 2026 13:27:55 +0800 (CST)
+From: Tan Chi <tanchi25@mails.ucas.ac.cn>
+To: anup@brainfault.org
+Cc: atish.patra@linux.dev,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	andrew.jones@linux.dev,
+	radim.krcmar@oss.qualcomm.com,
+	nutty.liu@hotmail.com,
+	tjytimi@163.com,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	Tan Chi <tanchi25@mails.ucas.ac.cn>
+Subject: [PATCH v2] RISC-V: KVM: Fix CSR restore after vCPU migration
+Date: Tue,  8 Dec 2026 13:27:52 +0800
+Message-ID: <20261208052752.615644-1-tanchi25@mails.ucas.ac.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,58 +61,127 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
- guest-host talk
-To: Xu Yilun <yilun.xu@linux.intel.com>, "Tian, Kevin" <kevin.tian@intel.com>
-Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
- "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
- "Yao, Jiewen" <jiewen.yao@intel.com>,
- "Reshetova, Elena" <elena.reshetova@intel.com>,
- "kas@kernel.org" <kas@kernel.org>, "seanjc@google.com" <seanjc@google.com>,
- "Xu, Yilun" <yilun.xu@intel.com>, "pbonzini@redhat.com"
- <pbonzini@redhat.com>, "jgg@nvidia.com" <jgg@nvidia.com>,
- "aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
- "Fang, Peter" <peter.fang@intel.com>,
- "Duan, Zhenzhong" <zhenzhong.duan@intel.com>, "Gao, Chao"
- <chao.gao@intel.com>, "linux-pci@vger.kernel.org"
- <linux-pci@vger.kernel.org>, "aik@amd.com" <aik@amd.com>,
- "x86@kernel.org" <x86@kernel.org>
-References: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
- <ac8a2fc285baeff816d2bd72aa4eeb84e6103a54.camel@intel.com>
- <CO1PR11MB4835925ACBDA84AE646D0F068C572@CO1PR11MB4835.namprd11.prod.outlook.com>
- <axeC/dosR0vBUjXR@yilunxu-OptiPlex-7050>
-Content-Language: en-US
-From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <axeC/dosR0vBUjXR@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:zQCowAA30rdalRdrvxXRAg--.28152S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxArW5CryUAw1fXry3XFWDArb_yoWrJFW8pF
+	ZrCrn09r4rJFWfCa1xKr4v9r4YgrZYg3WaqryUX3yrtr4Yyry0yr4kKa4UAF98WF4kZFyI
+	vFy0gF1FkFn8ZwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUP014x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
+	6r4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
+	CE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r4j6F
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I
+	648v4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67
+	AK6r4rMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAF
+	wI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc4
+	0Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AK
+	xVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr
+	1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VUjHUDPUU
+	UUU==
+X-CM-SenderInfo: pwdquxrlsvqzpdlo2hpxfd2hldfou0/
 
-On 12/8/2026 12:09 PM, Xu Yilun wrote:
->>>> Some ideas:
->>>> ==========
->>>> - Option 1:
->>>>
->>>>  - An lightweight virtio-mmio like device, enumerated by ACPI or Device tree.
->>>>    It supports all "guest requests" that GHCI/GHCB now has: Each vCPU can
->>>> issue
->>>>    guest requests in parallel via its shared page.
->>>>  - Concerns:
->>>>    - The definition of the device is vague, the architectures decides which
->>>>      requests go through it. No clear definition.
->>>>    - To mimic the nature of vmcalls which executes on per vCPU basis. A
->>>>      device should have per vCPU interfaces, seems weird.
->> is there an example that a vcpu-scoped request wouldn't want KVM to handle
->> explicitly?
-> I think KVM_CAP_X86_USER_SPACE_MSR.
+The CSR restore fast path uses last_exit_cpu, which tracks the
+last guest exit rather than the last CSR restore.
 
-I think you want to say KVM_X86_SET_MSR_FILTER, with which the userspace can
-filter the guest access to MSRs to cause the exit to userspace for handling
-instead of being handled in KVM.
+Consider the following sequence:
 
-But I don't think it's a good example. This userspace exit is explicitly
-opted-in by userspace, so it's conditional and special.
+1. A VCPU exits the guest on CPU0.
+2. Userspace modifies a CSR via KVM_SET_ONE_REG.
+3. The VCPU is loaded on CPU1, restoring CSRs and clearing
+   csr_dirty, but returns before guest entry due to a pending signal.
+4. The VCPU is reloaded on CPU0 with no other VCPU loaded on CPU0
+   in between.
 
-I think what Kevin wanted is an example of a vcpu-scoped request that is
-essentially not cared by KVM at all.
+Since last_exit_cpu still points to CPU0 and csr_dirty is clear,
+CSR restoration is incorrectly skipped. The stale CSR values
+are then saved back to the VCPU context, losing the userspace
+update.
+
+Track the last CSR restore CPU separately using last_csr_cpu
+and invalidate it on VCPU reset. Mark CSRs dirty when initializing
+the VCPU configuration, since KVM_PRE_FAULT_MEMORY may load
+the VCPU before its first KVM_RUN.
+
+Tested on QEMU TCG with two harts. Without this fix, both the
+guest and KVM_GET_ONE_REG observe the stale VSSCRATCH value
+(0x100) instead of the value set by userspace (0x200).
+With this fix, both observe the expected value (0x200).
+
+Fixes: 1323a5cfe52c ("KVM: riscv: Skip CSR restore if VCPU is reloaded on the same core")
+Signed-off-by: Tan Chi <tanchi25@mails.ucas.ac.cn>
+---
+Changes in v2:
+- Mark CSRs dirty in kvm_riscv_vcpu_config_ran_once() to ensure
+  config CSRs are restored when userspace calls KVM_PRE_FAULT_MEMORY
+  before the first KVM_RUN (Sashiko).
+
+ arch/riscv/include/asm/kvm_host.h | 3 +++
+ arch/riscv/kvm/vcpu.c             | 6 +++++-
+ arch/riscv/kvm/vcpu_config.c      | 2 ++
+ 3 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/arch/riscv/include/asm/kvm_host.h b/arch/riscv/include/asm/kvm_host.h
+index bdce08ca4b1..521157a8eb5 100644
+--- a/arch/riscv/include/asm/kvm_host.h
++++ b/arch/riscv/include/asm/kvm_host.h
+@@ -184,6 +184,9 @@ struct kvm_vcpu_arch {
+ 	/* Last Host CPU on which Guest VCPU exited */
+ 	int last_exit_cpu;
+ 
++	/* Last Host CPU on which Guest CSRs were restored */
++	int last_csr_cpu;
++
+ 	/* ISA feature bits (similar to MISA) */
+ 	DECLARE_BITMAP(isa, RISCV_ISA_EXT_MAX);
+ 
+diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
+index 1fe48918f52..def627cfdf2 100644
+--- a/arch/riscv/kvm/vcpu.c
++++ b/arch/riscv/kvm/vcpu.c
+@@ -107,6 +107,8 @@ static void kvm_riscv_reset_vcpu(struct kvm_vcpu *vcpu, bool kvm_sbi_reset)
+ 
+ 	vcpu->arch.last_exit_cpu = -1;
+ 
++	vcpu->arch.last_csr_cpu = -1;
++
+ 	cpumask_clear(&vcpu->arch.tlb_sanitize_mask);
+ 
+ 	kvm_riscv_vcpu_context_reset(vcpu, kvm_sbi_reset);
+@@ -601,7 +603,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+ 	 */
+ 	if (vcpu != __this_cpu_read(kvm_former_vcpu))
+ 		__this_cpu_write(kvm_former_vcpu, vcpu);
+-	else if (vcpu->arch.last_exit_cpu == cpu && !vcpu->arch.csr_dirty)
++	else if (vcpu->arch.last_csr_cpu == cpu && !vcpu->arch.csr_dirty)
+ 		goto csr_restore_done;
+ 
+ 	vcpu->arch.csr_dirty = false;
+@@ -640,6 +642,8 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
+ 
+ 	kvm_riscv_vcpu_aia_load(vcpu, cpu);
+ 
++	vcpu->arch.last_csr_cpu = cpu;
++
+ csr_restore_done:
+ 	kvm_riscv_vcpu_timer_restore(vcpu);
+ 
+diff --git a/arch/riscv/kvm/vcpu_config.c b/arch/riscv/kvm/vcpu_config.c
+index 9b8e4f1f12f..cad430da0de 100644
+--- a/arch/riscv/kvm/vcpu_config.c
++++ b/arch/riscv/kvm/vcpu_config.c
+@@ -71,6 +71,8 @@ void kvm_riscv_vcpu_config_ran_once(struct kvm_vcpu *vcpu)
+ 		cfg->hedeleg &= ~BIT(EXC_BREAKPOINT);
+ 
+ 	kvm_riscv_vcpu_sbi_validate(vcpu);
++
++	vcpu->arch.csr_dirty = true;
+ }
+ 
+ void kvm_riscv_vcpu_config_load(struct kvm_vcpu *vcpu)
+
+base-commit: ffdc855900a894034a63a46d699e0326dea3c991
+-- 
+2.43.0
+
