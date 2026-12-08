@@ -1,81 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738872;
-	b=RN/xVyz+ARtpeDROxf+G3CDO7tAsBQ4WCpyLuF2pxOcFbf/kZfmmqgjyL4NRjJ2gU5xy
-	 5cvXLo0jeTBUoEs+1oxJH5JZ7dMufjpryJuoz+Wr4duCO81jBw7qq3+drDmA8008S2m7r
-	 5YBswLqmRF7eEg9KJzPPCvaWgYPcDdOSr5jHAygm+0DMEwTOXHouCuchxuotirtY/0smV
-	 gQSE5/AF7uNbEvrJLN1x2zGDkPbFtOuMaabjcK5fkTbg0i6/ddwFfw7w+OJ9M3URncDuS
-	 kQu8D8eEe+COPVbTtcFFuFYrLRby6jRKrNNf+/IB9GaFDN6aC4nA4fVWEHAIRWschBQ==
+	t=1796739212;
+	b=x2jgbyfsrXil3LWIOYVQOEsfdkDzribUY1p2x7/nqltjObh6+9iQY5OnhWOQU/ldJDei
+	 May1aR4rrGy91wVGL+P636BjDRrowKNPe9Qvcg8Dlel4kPZqvovYAhMNds7VcvsEHPLCW
+	 CNCaVN24UNOWGVL/XysxGZhf2ts0nHKa1G5V/CZwMX78AOUkQBV5CXn3T8sFsm1f3+TrZ
+	 Nx7p0tcxKBe0Jx7M27VuMCFa5uO0+xDnxWAJaHUgDGpPhF0S7rHhrOpn4CmB0P5AqT9MV
+	 Z+Fn6s2cMgqGzMSYWY4btn/fQ1d5ozOFXxYabP/45gQFJi4zxaxYHQ5T53JVFNNW+fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738872;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=w5CA/BV+3jafGaYUfjSarICtPhURzHXDHeSLZsQg9gM=;
-	b=bUZE+IrDjywxIM+bRFUOukkd13vrRVePFe3aoLVViXwna9GsMKNXbBqiB3Q06iqmNGfi
-	 GcLnh9/W8hdKAjLFa/xqKpG6tsbBAhxTZVn5UkDoYTfD29d3jwrkuOwwODjw60c2mLSaF
-	 QGOOMWqUWAi2rNh+1kPOaWImGuCkL+xgvrSvprvfw4Z8IRhny5iR1qLRzTitCH0b7u53A
-	 1+rqAxA4jWQ4AxymawNB9QuyN3kJ7L//5LZRPNcn7iPod8aMtMG1OxInDDQ3lCZCvOAPW
-	 yQzgUyg8kUgf20ZdmoF2/4icQdk3nyaw5Wlv+FGviVQGeZhgvsEEnoWcpdnvLpK2sZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739212;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=8zZzrDc3KdvVyyGoYOAKnR3mHy6sIuXjyDAUiRd0kow=;
+	b=Z8NEdeLlwDIg9qpx3nwUrg83n44Bi2AR5dZdDdbI5QFye/JPsijoUHH97p5tngMXg59K
+	 KtWulvWrYHXMjye1LI1zNJbNpYcTUky7GzuP5gPqioO56IlHWibrRmPEI0XGlsfu2YEGZ
+	 H99SVXDq7ulmOLvOxBCLeBSOQUtRElyaYYbXtrWi+WianYMqkmzXpA6hCHKXfIbRt/WQ5
+	 tklddMv+es9PmAZlatGluCmxYFk0Pun/Y3O04rW/dhLEyEO+mlEJxu8oKpbKbJiFypScy
+	 GcA+IpxrDVRKcoJd6JLzP5s4JjKZdtJWki5YQDF50psiiL96XL+8sNB+9FJ8fMBD37Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NdQQF4qc;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=FPYqIzIy;
+	arc=none smtp.remote-ip=209.85.219.45
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D17606A6B0;
-	Tue,  8 Dec 2026 14:07:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49D17606A6B0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60443606A688
+	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 14:13:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60443606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NdQQF4qc
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CUBua3394931;
-	Tue, 8 Dec 2026 14:07:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=w5CA/B
-	V+3jafGaYUfjSarICtPhURzHXDHeSLZsQg9gM=; b=NdQQF4qc1fukHaNYEFYTjO
-	0l1fP71TtkZtrOMYo0HdhNHB2oB4/+ZS28F7LFRudZnMEpepyxSVWcW5T3IXd/d6
-	4rhhC31OXE43kdSpNMpwMfFStGrE+wk2oB3Pm/VhiHW0y/f5GvT/QnHPxE8UiCzp
-	wK8nFnZyiq6+VAKnMcU40Jbe5/38Bb/ZDqTWL77ZkiWsXabKmssezq87QDlBnciO
-	eAnz/U9LS71iUU2cYfdK+um6ohbq4VcO790nafXdWLtpJWIXB+sN8EQOStlTZPOV
-	etzlYyK9bGmPkqoKbz64HN5UQ0YaUx3YZpuEgsZxE7a/kOtU7YDNEQ9YZXQVYKqw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qpe88-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 14:07:47 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CYK1N4030372;
-	Tue, 8 Dec 2026 14:07:46 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjgpqf-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 14:07:46 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8E7jo831064606
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 14:07:45 GMT
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DA62B58067;
-	Tue,  8 Dec 2026 14:07:44 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DEE2C5805D;
-	Tue,  8 Dec 2026 14:07:43 +0000 (GMT)
-Received: from [9.61.169.106] (unknown [9.61.169.106])
-	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 14:07:43 +0000 (GMT)
-Message-ID: <4c830373-ed95-400c-b707-fb8c65817b66@linux.ibm.com>
-Date: Tue, 8 Dec 2026 09:07:43 -0500
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=FPYqIzIy
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-92123f02faeso52943356d6.1
+        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 06:13:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796739211; x=1797344011; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8zZzrDc3KdvVyyGoYOAKnR3mHy6sIuXjyDAUiRd0kow=;
+        b=FPYqIzIyrar+aK1ekcPgT/oxihMYM2RJqYLtfxl1ooDg+neiu6cQb8iiQT6DZ7JWOR
+         xCr4IjSJzHvGHYUwOTDndhFK3LCTKA+iynWJhDLUQV5OnzCC7vzRCrPHSHLPsHZQeAcT
+         9ia3HEvR1nMdYDEPRXtsNXZbKDFI1ltSWSiSC7wm4rwLMHjR6foo875CmuhAnBq6xVAW
+         xfZw7wD3k+cMUpUv9dJVrqADK4qmrVbxPutukxrnEb023wAZwqjYF12Q+pnNAV6ajRcG
+         O/aAte51HYcEORvKTmgz8BAgXM82OD9zBnj2HzSFnQSNHcd68S4c5s9KQhepWwtUkNO5
+         SS4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796739211; x=1797344011;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8zZzrDc3KdvVyyGoYOAKnR3mHy6sIuXjyDAUiRd0kow=;
+        b=AVxZYWOpHwiy7sT9fag3X6jm8h+oMMMMTKrImlc9H+C2LIjVWK4TTFhf8/kvFLE2ZY
+         kuoQMnreC830XOEwjr5z88utgTodIWUBVjwQWFQxIiawCJzoZs1Rn6f2q1VZWN8O1nwP
+         r5ZzHmOJEkHz8dp3O3SOSx/SvVcRwaI/vEIXZRBmmO20WNqEl0D5o7GtO8SCxBCMQFdI
+         lzJSk5vuGek20XsJkM0HdFQsgX81qMgRyl0NZUAIByJjBRe9r04uly2jwxYGfMCS+T24
+         ZwqX2YcoC9sBFmIXXS2bo85uIc+aMqEe5LG84oni5rhfSz/8AyJsT/tB+7G7f/OilWWw
+         GG4w==
+X-Forwarded-Encrypted: i=1; AL+hErHdfvivrBuemlf9r8LjZgf60mgFMKN6wuQugxXBlvqMB8MdVtdNebwRQHOuOjIIAeSqKdI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5enc4+66z7hpjvQ9NiqonhjrqeL2nvb8xUlb9WEekRaJUPxxq
+	Paoi4YCqbUpVFzGXTKrECGteLpoCx9loXARuvG5ou4kTgy51RFsQ/+Cs0VSTYbEhlGA=
+X-Gm-Gg: AZFdTZdhMYQQzJp5q5T3kf9UOIcUcNEXd8MitvIXUQxa4ZOkwgXTyZH5Vuv6lOysmzw
+	ROHI6eZMM+yhkgyqNblZPkjJ1dhDEGvqvqOCmdUmOdArLRjxLP222DdXXCmVxH042uw2/pxO+Vg
+	fp1KuMar/gvzboCpCCI1gmQhbkJiVAQWmztInFcrFnDaaKpDMNZx7T8JIAlyA0Xpv28MpNiVWxe
+	9wz+VaTbfVqwP3f4mibPEc15KjmSJq5wHZqYCm8DomUo4f2qUMoIZYnj0vB1rgJ/jo8oeAfYIDt
+	ld35QTP7xmeOeZhZTopxaNIZMmonULYPoz/827KMseNbabNyji0blEu1W9DHjwjXsJfwcVgJVG3
+	oyDt4F9ooezyNRaT+uqnzCiyCbj8EMYrDg2wgT8DsZsYZpkE94MTnimJMuMerbwb1HSxbue3sUl
+	hHcxiiRHmhza2LjMljesEpA9OfBe9+Ozig0GJJDyZWjderYFUnvQK89oKfLUmQl672W9SFri7Uj
+	MWQb5C0i85a9jiPF8Tvv4LVXTXaMhDNDXwlyeOM61ImepG46D5HlOUmkE53Lwl2Up4ikJ3pIyBH
+	MqWtnHOI2KWYrjdzh5B3w6QHw5k6eWyZpK0KilRjOAMXbJNz/1yVGPgXqbQ6VZqPMluf7lqe0bt
+	rBnt+fwRF
+X-Received: by 2002:a05:6214:1d2c:b0:91f:808:3ca3 with SMTP id 6a1803df08f44-921e23b8395mr213859086d6.1.1796739211340;
+        Tue, 08 Dec 2026 06:13:31 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e24efsm115132816d6.6.2026.12.08.06.13.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 06:13:30 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xavwg-00000003Wwp-0o86;
+	Tue, 08 Dec 2026 10:13:30 -0400
+Date: Tue, 8 Dec 2026 10:13:30 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Reshetova, Elena" <elena.reshetova@intel.com>
+Cc: Alexey Kardashevskiy <aik@amd.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+Message-ID: <20261208141330.GX1074888@ziepe.ca>
+References: <20261123083337.2731019-9-aneesh.kumar@kernel.org>
+ <20261123152738.GF179082@ziepe.ca>
+ <yq5ao6bd9tb5.fsf@kernel.org>
+ <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
+ <20261201133245.GE1856591@ziepe.ca>
+ <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
+ <20261207135024.GN1074888@ziepe.ca>
+ <IA0PR11MB8302F3D11CD443B517AD8A4EE7562@IA0PR11MB8302.namprd11.prod.outlook.com>
+ <20261208134037.GW1074888@ziepe.ca>
+ <IA0PR11MB8302692E1DBE7F9A92462622E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -85,146 +127,65 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] vfio/ccw: Flush notoper_work before returning from
- reset
-To: Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Yuho Choi <oss.patchbox@gmail.com>,
-        Matthew Rosato <mjrosato@linux.ibm.com>
-Cc: Halil Pasic <pasic@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev
- <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Vineeth Vijayan <vneethv@linux.ibm.com>,
-        Peter Oberparleiter <oberpar@linux.ibm.com>,
-        Alex Williamson <alex@shazbot.org>, Jason Gunthorpe <jgg@ziepe.ca>,
-        linux-s390@vger.kernel.org, kvm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261106191029.469837-2-oss.patchbox@gmail.com>
- <4cb58287-4273-4518-8cac-aa3056dc28e2@linux.ibm.com>
-Content-Language: en-US
-From: Eric Farman <farman@linux.ibm.com>
-Autocrypt: addr=farman@linux.ibm.com; keydata=
- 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
- y8m0x6unNti2MZIUMy0m2gcE
-In-Reply-To: <4cb58287-4273-4518-8cac-aa3056dc28e2@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-GUID: QMWyA3nM4RoA6Km4ThuhI0jMyeIWBZSz
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0OCBTYWx0ZWRfX4MhOiMf5ceW9
- O6gOwW1TPWALKQSwTB2qMkbKNDsuaD34iZbdBmhHhGTm2IO/hGlu9Ru6N/V8cz6s3XCAix9dV9T
- 7HudwKbZzJkRmK2NrBsVvtJtrWszw6KLEOztfG8aLIdoitOHht6RJLGfkITMjlkXDIVYFioHxy3
- 1H0HpvNVzdZrvy+Y00Fim68/Rg3bcy1rWl6tRjzl5q0o50Gk1mnADJj3D3h2DRsBa+tGinX4U9g
- gBRghTPbMOIWLzk+Q+N/h49HHHXbI4G0ovc0o1aFk/5KYmBpsjyVebOxAfqUlmlKALXzUS+u4Gt
- FVAUGG1TwPgh0C4pXdcUkZP0TjAZP0QzgSGu5RHeTWmpjLCQkAZ3/IqZ7/yxirLle3jqcMIXph2
- 3p04UKG9QemeTw5sAZLsdbW2xx/Y0SrHERZZAV0OuC+vgtJ8gEZqLGOxg3VMma2pTxo4J9DYUcW
- QCl7VmqacpxKXcjD1Kg==
-X-Proofpoint-ORIG-GUID: 7R55Udi1dMxa0027a2dZex-e0iWeyA81
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0OCBTYWx0ZWRfX1X+U+wCZK5s4
- d+nmtPrcBfSOSOcu/DB9LPVPkDhhgFdKnoWwr7yGuvrUoPGuJw97Kc0cRGU2ywBJ8K55xu+yg0R
- XwQ/I/RWErkPRw7M7BQSI3UJZuUoLSM=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b180f34 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=pGLkceISAAAA:8
- a=VnNF1IyMAAAA:8 a=eyoKOyWEbZ2LNz3W8EoA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1011 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080048
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <IA0PR11MB8302692E1DBE7F9A92462622E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
 
+On Tue, Dec 08, 2026 at 01:54:31PM +0000, Reshetova, Elena wrote:
+> > But, the main issue is the above API split. Either you make
+> > /dev/attestationX properly independent from the VM, or you disable its
+> > functions when a VM starts to prevent corruption. You have to pick one
+> > or the other.
+> > 
+> > Given the triviality, I think everyone should do the first option so
+> > we have nice sensible APIs.
+> 
+> I think I will have to do option 2 anyhow since once I move
+> measurement
 
+So you want to block host audit? That seems like the worst option and
+TDX will be deficient compared to other arches..
 
-On 11/9/26 7:38 AM, Christian Borntraeger wrote:
-> Am 06.11.26 um 20:10 schrieb Yuho Choi:
->> vfio_ccw_dma_unmap() is the DMA invalidation callback, which must unpin
->> the pages covering the range before it returns.  It calls
->> vfio_ccw_mdev_reset(), which raises a CLOSE event.
->>
->> On the normal path fsm_close() calls cp_free() itself, so the pages are
->> unpinned synchronously.  But if the subchannel cannot be disabled or
->> quiesced, fsm_close() falls through to a NOT_OPER event.  Since commit
->> 0c11f61a876e ("s390/vfio_ccw: Move cp cleanup out of not operational"),
->> fsm_notoper() only queues notoper_work, which is where cp_free() then
->> runs.  That commit flushes the work in vfio_ccw_mdev_close_device() and
->> vfio_ccw_mdev_release_dev(), but nothing waits for it on the reset
->> path, so the callback returns with the pages still pinned.
->>
->> Because notoper_work runs asynchronously, vfio_dma_do_unmap() can exhaust
->> its 10 retries before cp_free() completes, hitting BUG_ON(++retries > 10)
->> and taking the host down.  A further CLOSE cannot help either, as both
->> CLOSE and OPEN are fsm_nop in the NOT_OPER state.
-> 
-> Does the the iommufd backend have the same problem?
-> iopt_unmap_iova_range() keeps calling the unmap callback and gives up with
-> WARN_ON(tries > 100) and -EDEADLOCK. So that path is also fixed, I guess.
-> 
-> [..]
-> 
->> Fixes: 0c11f61a876e ("s390/vfio_ccw: Move cp cleanup out of not 
->> operational")
-> cc stable ?
+> digest to be provided to a VM per TDI with VM provided nonce, I have to
+> bind this mapping in TDX Module. And once I have this binding, it does
+> not matter that the interface host uses to request measurements is
+> the same,
 
-Yes to this
+The binding should be established directly:
 
-> 
->> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-> 
-> 
-> Eric, Matt,
-> 
-> can you have a look?
-> 
-Apologies for my delay, but yes this is correct. If we go down this path 
-the device is going to be hugely broken anyway, but this would keep the 
-system limping along if it can...
+1) host creates a pdevice object representing the PCI function and the
+   SPDM session
 
-Reviewed-by: Eric Farman <farman@linux.ibm.com>
+2) VMM creates a vdevice objected based on the pdevice from #1 and
+   associated it with a specific VM
+
+3) guest through VMM requests a measurement. VMM translates this to a
+   vdevice and triggers a measurement update for a vdevice. TDX module
+   knows exactly what VM, vdevice, and pdevice to use from #2 and
+   updates that vdevice's digetsts.
+
+   Since it is all tied together with secure information in the TDX
+   module the digest always reflect a legitimate fetch for that
+   pdevice, for that vdevice.
+
+4) guest requests digests for the vdevice through a secure channel
+   and verifies they match what the VMM returned
+
+5) host requests measurements on the *pdevice* and no digests are updated
+
+It is logical and doesn't comingle things that are unrelated.
+
+> digest is only going to be updated if VM asks for this measurement
+> (per measurement provided nonce).
+
+There is host provided measurement nonce too.
+
+> I also find this option stronger/cleaner since it does not rely on
+> host indicating the source of the requestor (host vs. VM) but on TSM
+> knowing for sure who requested this and what action should be done.
+
+How does the TSM know anything without being told by the host?
+
+I don't think there is a strength issue.
+
+Jason
