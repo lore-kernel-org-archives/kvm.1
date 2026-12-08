@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756058;
-	b=bylE2l5tbKCXqxugs0OsTjZnDjSrbqGBoiTFUjQoRJlM3HK/opW7tHnL2+oSm5rqGQT1
-	 7ECgCEokqoVuCAFIC7gt/ZBMPtt1QiMUi5iHq+hutWPL3wBOTmUsaFbErtF7ilYJDSS4t
-	 je0NDeBxNxv76d+V2NhKwdtwEdoHo2osJKeb7nVy3qXfE68RnLOqILOY+254OuRWRjCWr
-	 T7Ru14/269vqYVXOkO8RdKf07NsK0sqPvGnwVVmk94q63LLmRy1tJywwc9UM0E9OL16Fz
-	 GFJ+puakFdgk40fV+5MjtVszrckajSM9SAywC1j3abFiYm8L0Cf9gtmOvB6W0vwzXGw==
+	t=1796756484;
+	b=meYhQTYI9tYiALfSUOjySWI8qZshxbcA0E+vtOyvSvvFcXqP2lgh605FdcWn94ryogAn
+	 CfBREc3eJ1HMyOStALlfbCuUXvzAQuGcLlkVejE+m1vNj9A7URGgZ4uUItqiVg2sFR95z
+	 3SJS+1LOvx7ijvtaUONcuxuhK6QrOvFxqq65Jb5CwMtErLdiqr+1ZiXHTd4wwoYoWykSm
+	 rbxygWQulK35OV/UK7NZo5SJMoQeORWe+3w1Ur2uDj9e4buFgRBR3YGLe9IX22pnHdTCP
+	 Or/9hko2qKxouOkL6Rpz0KIhwbopJ53EcJXKuR/UlWhG/dKbaK5tdcnrYdGdk5vgkeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756058;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=CZWga6Bp7gUi6VMUhnVvUB/gMwnnJ9A49xq/+oUJmB0=;
-	b=1H3wSaMMvklG9Ql9X2aaVa+08a/WUuekUPkaKjrPBw/l4esT6YA9AaysdhNCXMbmfSfc
-	 ZL1pjtG7kpGrdY0Yi/6raZGS46Ts+NSOHUNnWL76PlL2zJXrzMhUZwn7e0q0/+yBgxijb
-	 lnQqcjGPSsbo8knyuYhrwvslz/cM8wrYBjDyT2YIoOy/WlpRjeccy1ueUAheV/z6mW0Gh
-	 AbogBtimebXKaNCXg9+x4p3Wweia09xi45+D8GwFdvrZkIPg+rh55J0BrUNpt1c9gmy2B
-	 sGnzL5dlZooOKkT8iYrFKqZym3096YVXC1TthS3NSKMe4rJYOwhtBP11HtU7dGK25YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756484;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=F5i5QVoJ9h3caNPCkVakpzsCGqx/OE4psQztPDV0EBs=;
+	b=eTcEgMHULPzCSEYsAnxarb17nmGMYFvxLaGpzqYWm1MEGwx/A0ONdNaIUwshnyofxvmo
+	 DombbSte3VUIxnUZ7OQbmFEoPO2NPHVq936MYTmccnZw8BGMsGni9x/6BOtz/wp0QFb7N
+	 3Cu3+JM96vvraF3C+Avh+WC8pt+c2YQHnfgks0eLU6vJ1fZu5q5c77a7DghyUAaQiiuf8
+	 33m7lj92b/SgSCZr9h0RdJf3uodqANwxGz7SAFGwAi49nbpcGKI2P5nM5LgF/hXZjU9HK
+	 CIB/bEH7/fj+iym6wW0FrBwrv458LaGeUmthgei64GJg7ysYLzbzS7k4cMKftA6sTsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bcmb8SXR;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F1FD9606A32D;
-	Tue,  8 Dec 2026 18:54:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1FD9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTCuUOd+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C40606A32D;
+	Tue,  8 Dec 2026 19:01:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bcmb8SXR
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6FF7A1476;
-	Tue,  8 Dec 2026 10:54:14 -0800 (PST)
-Received: from [10.57.91.164] (unknown [10.57.91.164])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E3EFE3F86F;
-	Tue,  8 Dec 2026 10:54:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796756057; bh=k7N8hIuJN/wudwpJYYdPvl9OsYwPT43vezZRRyEntxM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=bcmb8SXRzLsClm8fT7XgaifwsXHor0/G74uYqoU1r4T+8dK5eQdOUbttPY9LlQx7Y
-	 d62bUMLsxO8ugcc16iQmOu3QoElmpnV3f2swf0vB37Z8k52o4oo4sE4qp2LkqDPpN2
-	 bkgqcbMgTdHfRAZPbblSomPV4TqsVbJ+1fvU8I8s=
-Message-ID: <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
-Date: Tue, 8 Dec 2026 18:54:07 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTCuUOd+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F3041F0092B;
+	Tue,  8 Dec 2026 19:01:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796756484;
+	bh=F5i5QVoJ9h3caNPCkVakpzsCGqx/OE4psQztPDV0EBs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iTCuUOd+0Dcjk0alM/umVDKkxc1nEku6waj9q8CqBX5P0h8UZ1RkTZjFGFxfcusYt
+	 7oJOjsrYlDJLtOxgFIfolcrtCLNiEFLbRsTOQ5VzaXFSWrf1jzgteOTqUO+HuXwMnx
+	 xEZowTzQAvqA9CajhgFMpmJ7VKZf3cxcPnwWMJQ6cpqr7bsJIsoWhUlrgFo4EaqF1b
+	 /aISH1EaX7dDk96PXe9cFqYL4JXPSr9qE/yGM/wTfY6xcDcylAn0OkzaJgBdzefSPf
+	 0mF1r2PUrYlDBFHStNoq3CJC9ebA4N7cFIZJ5myQOX0iCL5Y0QDmAj70vHwm7pztzp
+	 UsKhJsiO4erQQ==
+Date: Tue, 8 Dec 2026 12:01:22 -0700
+From: Keith Busch <kbusch@kernel.org>
+To: Matthew Wood <thepacketgeek@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Alex Williamson <alex@shazbot.org>,
+	kvm@vger.kernel.org
+Subject: Re: [PATCH v2 0/5] PCI/sysfs: Wait for config access lock in sysfs
+ attributes
+Message-ID: <axhUAgMO9OcyraYZ@kbusch-mbp>
+References: <20261029192032.1325629-1-thepacketgeek@gmail.com>
+ <CADvopvYQDLx81gDFNR8MAg9E010K3yJNEByAwawQHFahRYiXzA@mail.gmail.com>
+ <CADvopvYBODrxGbO1B6YRWeyAanBPd8MPa9Obat0SuGD7HNxJYQ@mail.gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,119 +60,13 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Guanghui Feng <guanghuifeng@linux.alibaba.com>,
- adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
- alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
- boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
- dwmw2@infradead.org, iommu@lists.linux.dev, joro@8bytes.org,
- kevin.tian@intel.com, kvm@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com, mripard@kernel.org,
- oliver.yang@linux.alibaba.com, robh@kernel.org, shiyu.zsq@linux.alibaba.com,
- steven.price@arm.com, suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
- wei.guo.simon@linux.alibaba.com, will@kernel.org, xlpang@linux.alibaba.com,
- Mostafa Saleh <smostafa@google.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
- <20261208000127.GQ1074888@ziepe.ca>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261208000127.GQ1074888@ziepe.ca>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CADvopvYBODrxGbO1B6YRWeyAanBPd8MPa9Obat0SuGD7HNxJYQ@mail.gmail.com>
 
-On 2026-12-08 12:01 am, Jason Gunthorpe wrote:
-> On Mon, Dec 07, 2026 at 06:27:52PM +0000, Robin Murphy wrote:
->> On 07/12/2026 11:56 am, Guanghui Feng wrote:
->>> This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
->>> that returns both the physical address and the length of the maximal
->>> physically contiguous mapping starting at a given IOVA, bounded by a
->>> caller-supplied endpoint. This allows VFIO and iommufd to efficiently
->>> traverse large IOVA ranges by actual mapping granularity instead of
->>> fixed PAGE_SIZE steps.
->>>
->>> The core IOMMU layer accumulates across entries for drivers that only
->>> report single-entry lengths, so callers always get the maximal
->>> contiguous range from a single call.
->>
->> I can't say I'm much of a fan of churning all the drivers with a fiddly
->> interface which only helps one very specific usage, which most of those
->> drivers will never do anyway...
-> 
-> IIRC the DMA API had one of these loops too, so I think is it more
-> broad that just vfio.
+On Mon, Nov 23, 2026 at 08:27:31AM -0800, Matthew Wood wrote:
+> Checking in again on this, is there any feedback or concerns or do
+> these changes make sense?
 
-Oh, right, in the new unlink stuff. But that's slightly different as it 
-can't do arbitrary accumulation - SWIOTLB slots backing one granule may 
-happen to be physically adjacent to other slots or unrelated memory 
-backing an adjacent granule.
-
->> We already have the pgtable_walk interface in io-pgtable, so why not just
->> generalise that up to the IOMMU API level, and have VFIO accumulate physical
->> ranges with its own callback?
-> 
-> I wanted to do this additionally.
-> 
->> reducing the number of IOMMU API calls, then surely having the ability to
->> accumulate multiple physical ranges within a single walk call, without
->> having to restart walking each time, and then make just one combined unmap
->> at the end, is the ultimate?
-> 
-> It is, but it is more tricky since you have to journal the ranges and
-> then be able to restart your walk. Or maybe unmap can be done inside
-> the walk without disturbing it, or something.
-> 
-> Not sure how much benefit it brings, many vfio cases are large page
-> and just being able to read the large page alone is already a huge
-> optimization.
-> 
-> Even if we had a walker I'd still want to offer a better interface for
-> getting back the iova with a size since that seems to be a common ask
-> and is easy to use.
-
-Sure, we don't necessarily have to expose a public API for arbitrary 
-walks right away, but since the ideal interfaces for "what size/level is 
-this IOVA mapped as?" vs. "tell me the total physically-contiguous 
-output range starting from this IOVA" are already slightly different, 
-I'd still rather have just the one low-level walk interface between the 
-IOMMU core and drivers.
-
->> obviously be trivial), so initially you'd only need to bother with the
->> VFIO-relevant drivers, but I could see a complete conversion of all the
->> other "embedded" drivers being of some potential benefit to iommu-dma too.
-> 
-> You see a use case there for walking?
-
-It's small, but in iommu_dma_sync_single_*() and iommu_dma_unmap() it 
-would be neat to be able to stuff the non-coherent/SWIOTLB flow inside a 
-conditional pagetable walk, to streamline the current iova_to_phys() 
-clunkiness.
-
-There's a further idea I had in mind but didn't mention, but chatting 
-with Mostafa earlier apparently he's been thinking about too, is that 
-for iommu_dma_unmap() and probably various other "do the thing for every 
-PA we want to unmap" cases we'd rather not have an extra walk at all, if 
-only we could give this same "walk" callback to iommu_unmap() itself, to 
-call for each PTE as it's removed. Plus that starts to look quite 
-attractive for all those partial-unmap-failure handling cases to be able 
-to inherently know that they have definitely done the thing for whatever 
-was unmapped, and not done it for what wasn't...
-
-Thanks,
-Robin.
-
-> That said, I'm also not keen on seeing all the drivers converted like
-> this. It is interesting to look at, and maybe fine, but we should
-> start out smaller by adding the new API and then implementing in on
-> top of the existing ops, and then optimizing it, possibly only in
-> iommupt..
-> 
-> Then if we add the walk op the call just becomes implemented that way.
-> 
-> Jason
-
+This still looks good to me and should probably get applied soon if it's
+going to make the 7.5 merge window.
