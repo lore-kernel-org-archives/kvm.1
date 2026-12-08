@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740361;
-	b=cJa3AbhkdpHmqh0aa7om3UKJtTzKCi78E9o4XflLhA5oRubGHCVctpZv4gLGX6fgjzYS
-	 X61Q55DqZQOzYypD/ZC4AAxP5zZApxLIcM8laDXtt41Ht9sbDAauvlEPXLuGkmCCVSRzu
-	 vjx77i3uipQCQPKLR0kR5KfndjGZzk0QsssCDVo+gaqVHSGUfv6ksmGUdA8ja5bcx0E3K
-	 2Fr4rdAp+0X+UZ2c+QDRn3J6NLfWiatfGQUsZXj2mj+/XrUE1OOW5Oy+AJ/fpTJGQUVwa
-	 ILsFOFz3aIEDS6wneAHM0HT0gVmzZU0ZB1hYgCubL5ZiXxkFbVvgnNACyhPQwhFHkwA==
+	t=1796741464;
+	b=EOjb/Eh++AZ+Xel/FMq+QgqFnvl9/L7lfz83Ulc6sBxfk5whCyVvXg8DThuR6WKyu0Cn
+	 oDIBtihtJAbBr6tSNnc9w+mBafZP9c2VpsC2V8Q31aOLMYnY0GZ0CHr1mQP0VnFQ4Oy7T
+	 yK+P+59m1Nq7sIYa7kCrqjalYT1iKrA9hKOMwKJA7DLCzOjVWr2vU+8cs6UUWaqVYdmI1
+	 +KGbmjMBAjhK697q6VYbJINDUa+6zppNkhUFJETqpvPtWdiqVFOyQSvdqr6JixAQULXSS
+	 WAoDkmSebFAijkAGsY4o47qE/5/V75fk5owwp1mkQffUECyy33SMn68J6klQt4Axlwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740361;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0L9FOIJ0DxDiZOSBde7cMgqZMfEPZpoiOE63lW9dlPE=;
-	b=wMsnLaUfIQFYp5xxaL793vdPq66eg0JqaeKIBMWmLIPqD4bNhkIbnIsjClfCj1AJOW7p
-	 sM1wSW2i6Z+00WSNiFILRO3VBA0MuusPnHcIg7fo/C/Ke1v5MSM2aoRp3rC+AXqSoF1U/
-	 R+0i7PDzF3hLEdO8tF23ytKZWwhioOQnlgGfay9hlpXlyAg4N0qo6xtx4DbFJemb/Mgw8
-	 6YUEiLmGdGegE/V+ZfS9JRZbYtHyXOie9NPsD/SMTzHszxCVFF7JJvosv8UTXjFe6jqbS
-	 OXx5JH0AHUieIhF0J1upF4lz5xi4o3yDk1B5nFCLuUInmxg1l80JlVxcEtyTU0zfdjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741464;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=57wvvgEeqzJDBDLsT6tubSLnOKR/HWvknpJgveivXg0=;
+	b=NHA4DyLRTcD4DQoFo+pOrlv+Pb3EiU4ZL3kJ4OST3Ar4KWp+R+Bx40RMZ6g++BSkaQvT
+	 TrB3AI9mi289ImELxHAqXpPNHg6Ii/HQFy0msSq8qWQ9eF0GwST1XuNCye7VuCAvC0+yt
+	 Tv00BjoaO7hyi3bGo20O8CRCaYo8WUtWvFuahbkmldiOHKjp4fnw53xEBxkuh76soixPY
+	 q5Amf4W3YuUdaD+4qk1787Fz5Q82C4sQulKVaKnFTSL1owFPVehDa4gjRlXKYQMi7ELEz
+	 G1+B6Bl6RqdFu+Yr2373nEht2juyen516bEZ0XgWkF7eejAtnnrBEU5oY9AxB7EcgvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy4hSyYE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="LEl/fRf4";
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B87606A32D
-	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 14:32:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAF9606A32D;
+	Tue,  8 Dec 2026 14:51:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EAF9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy4hSyYE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B751F0092B;
-	Tue,  8 Dec 2026 14:32:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740361;
-	bh=0L9FOIJ0DxDiZOSBde7cMgqZMfEPZpoiOE63lW9dlPE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oy4hSyYEQDRZsOJJg2RHple6cSb8cUiLJimp9eTztdTjIzbtk+Sns9bpChlgr1EKh
-	 fC5J3uVbNDwEWYJjGN2zG/BP8vIcxc3rBmgPJzmYe4W9lL/xaCu7Pm0qyJ2oEGgDlh
-	 Yl82xvw8PwJYcW/L5yASl1jWgqfBJhudP79F/wFUHwGkzNQEpJ1QNIZmmMzp2wvC0r
-	 zHzkWAvjsKk82rYP6riAANaPHLaNN7zHAK5QbDmM5ikJWjJHBrMPGYPmuc31Pw6MGr
-	 KZYUYk7An/HpmQ37eG69aCPFqxRJxLUuIgAzbflLczg1u/5vax3NExKUReNgAPdAYN
-	 vf0shaOLVAuaA==
-Message-ID: <sashiko-outbox-256754@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 5/7] KVM: SEV: Add SNP vCPU state get and set
- commands
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261208140420.2517613-6-joro@8bytes.org>
-References: <20261208140420.2517613-1-joro@8bytes.org>
- <20261208140420.2517613-6-joro@8bytes.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LEl/fRf4
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CVHxk3761912;
+	Tue, 8 Dec 2026 14:51:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=57wvvgEeqzJDBDLsT6tubSLnOKR/HW
+	vknpJgveivXg0=; b=LEl/fRf4OvpVxlQd/65i1GjMDkpYe8HvkZkJQCLwXGJyHA
+	SuoYZyngdtJsRN1Yvq1qcXO72U8mF4I3VCbBwpcoNkfYXbvH4/+dRpNKangKhRYb
+	a6ChBPNEvX7S29tV3R5vq3kpm9t9yGNRLDPOxft1rqLbB8fxtGktqU5AII2L9p9p
+	ZIKBj34iVwdpO5ZAzQyJeyETt1htYyWVkW7+u2SOeD89oK5EuN3eyf492oF6gscd
+	FE1XS008Ip+JNmgOwDQkLG7rBzomk3FoFvFzb3s04CtCv8Xzvm4dc0NBACdNnwOC
+	nWMvDhkh5GaGnpV/2u16u48fSv0s1Ya5hp/rSeBA==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7kpnq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 14:51:00 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EnMsh1512386;
+	Tue, 8 Dec 2026 14:51:00 GMT
+Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee28177s-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 14:51:00 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8EoxTn27591374
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 14:50:59 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4418658062;
+	Tue,  8 Dec 2026 14:50:59 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5FC425805A;
+	Tue,  8 Dec 2026 14:50:57 +0000 (GMT)
+Received: from osiris (unknown [9.111.59.197])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  8 Dec 2026 14:50:57 +0000 (GMT)
+Date: Tue, 8 Dec 2026 15:50:55 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>, KVM <kvm@vger.kernel.org>,
+        linux-s390 <linux-s390@vger.kernel.org>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Steffen Eiden <seiden@linux.ibm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>
+Subject: Re: [PATCH v2] s390/nmi: Do not forward service-processor damage to
+ guests
+Message-ID: <20261208145055.15006D90-hca@linux.ibm.com>
+References: <20261208141559.31092-1-borntraeger@linux.ibm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,241 +98,50 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:32:41 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208141559.31092-1-borntraeger@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MCBTYWx0ZWRfX3W+yaNrOfnW+
+ M14QhGehwaFIiL2NWbftpgREN53FxpPzCQq9DxB8mrYehaU5bnaLWvP6susPyT18Qt1DH/7Hpvh
+ dHR93A+SjafHa7rrpbZyKkYjXfEMhFTiA0aNVAaNVNGNOEAj8VbBmVdjeYKRTsjBG6pewbxDnwT
+ DRChS0TbpPOH++VEHmk9w2Ct24S4CL3qRJES0aYNFNjwruQKJHUfKtCs3tw+caSsggS6TOVl1N/
+ F7WuWJXGreqiE3tvv9rxsFamQIRe6aHW8qh65sfyFGQ7Utnl/JQ8kBL3XDSPMpWck1AykmG2Vwj
+ ZCP1oIUfbQahQuaqw+c75+cGV0QGTOkM6yaWbI+hYVwZETcNfBrge//SeORwg/qgWwsYbYGg2KU
+ CVgm7oWwLY0Q6z3UGR1QJfsp131w1ylG1ECad8zT6Q5c7u2GJPbqOKujo9/JI4ihtqHB9OeRGeV
+ 88/jmL2vO0tz/2UN7+g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MCBTYWx0ZWRfX4sSsd+Z7LjrW
+ 7XzZvKMzmZqMn1vWgzzLwNMHyPD761Ysy8uG3toJs2Uok462/ti9FYYrHrk0CGyepSR1zKOPNme
+ z8sk9s2nYB9F4IR04ZkGR67aAXNOoX8=
+X-Proofpoint-GUID: _BErz2PZRN5D58oo7OznYEOAxsKBm70c
+X-Proofpoint-ORIG-GUID: _BErz2PZRN5D58oo7OznYEOAxsKBm70c
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b181954 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=izRIDdrNvUSkmmcUKQsA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080050
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Critical] KVM: SEV: snp_set_vcpu_state() updates svm->vmcb instead of
-  vmcb01
-- [Medium] KVM: SEV: snp_set_vcpu_state() leaves pending AP VMSA update
-  armed
-- [Medium] KVM: SEV: snp_set_vcpu_state() rejects unvalidated GHCB GPA
-  from guest
-- [Medium] KVM: SEV: snp_get_vcpu_state() holds snp_vmsa_mutex across
-  copy_to_user()
-- [Medium] kvm: missing snp_launch_finished() check in
-  snp_launch_finish()
-- [Medium] KVM: SEV: snp_set_vcpu_state() misses KVM_REQ_TLB_FLUSH_GUEST
-  on VMSA swap
---
+On Tue, Dec 08, 2026 at 03:15:59PM +0100, Christian Borntraeger wrote:
+> Service-processor damage (SP, bit 10) can be made pending at all CPUs in
+> the configuration and refers to the machine's service processor. A guest
+> cannot do anything useful with that.
+> 
+> While at it, update the comment so that it also lists channel-subsystem
+> damage and move the comment closer to the definition.
+> 
+> Reviewed-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+> Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+> ---
+>  arch/s390/include/asm/nmi.h | 9 ++++++++-
+>  arch/s390/kernel/nmi.c      | 6 +-----
+>  2 files changed, 9 insertions(+), 6 deletions(-)
 
-commit 9e4742c4ff68ba4f25cf1f69b5977c062b79d293
-Author: Joerg Roedel <joerg.roedel@amd.com>
-
-KVM: SEV: Add SNP vCPU state get and set commands
-
-This commit adds the vCPU-scoped KVM_SEV_SNP_GET_VCPU_STATE and
-KVM_SEV_SNP_SET_VCPU_STATE commands and advertises KVM_CAP_SNP_VCPU_STATE
-to save and restore an SEV-SNP vCPU's guest-owned VMSA GPA and registered
-GHCB GPA.
-
-> diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> index 73f9941a07c5d..8f56304555508 100644
-> --- a/arch/x86/kvm/svm/sev.c
-> +++ b/arch/x86/kvm/svm/sev.c
-
-[ ... ]
-
-> @@ -2623,6 +2625,102 @@ static int snp_launch_update_vmsa(struct kvm *kvm=
-, struct kvm_sev_cmd *argp)
-
-[ ... ]
-
-> +static int snp_get_vcpu_state(struct kvm_vcpu *vcpu,
-> +			      struct kvm_sev_cmd *argp)
-> +{
-> +	struct vcpu_svm *svm =3D to_svm(vcpu);
-> +	struct kvm *kvm =3D vcpu->kvm;
-> +	struct kvm_sev_snp_vcpu_state state =3D {};
-> +
-> +	if (!is_sev_snp_guest(vcpu))
-> +		return -ENOTTY;
-> +	if (!snp_launch_finished(kvm))
-> +		return -EINVAL;
-> +
-> +	guard(mutex)(&svm->sev_es.snp_vmsa_mutex);
-> +
-> +	/* A deferred reload can retain the GPA with vmsa_pa invalid. */
-> +	if (VALID_PAGE(svm->sev_es.snp_guest_vmsa_gpa)) {
-> +		state.vmsa_gpa =3D svm->sev_es.snp_guest_vmsa_gpa;
-> +		state.valid_fields |=3D KVM_SEV_SNP_VCPU_STATE_VMSA_VALID;
-> +	}
-> +
-> +	if (svm->sev_es.ghcb_registered_gpa) {
-> +		state.ghcb_gpa =3D svm->sev_es.ghcb_registered_gpa;
-> +		state.valid_fields |=3D KVM_SEV_SNP_VCPU_STATE_GHCB_VALID;
-> +	}
-> +
-> +	if (copy_to_user(u64_to_user_ptr(argp->data), &state, sizeof(state)))
-> +		return -EFAULT;
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can holding snp_vmsa_mutex across copy_to_user() stall kvm->srcu
-synchronizers or deadlock when the userspace buffer faults?
-
-Another vCPU handling SVM_VMGEXIT_AP_CREATION acquires the target vCPU's
-snp_vmsa_mutex uninterruptibly while holding kvm->srcu:
-
-Thread A              Thread B                Thread C
-snp_get_vcpu_state()
-  lock(snp_vmsa_mutex)
-  copy_to_user()
-    <fault stalls>
-                      vcpu_enter_guest()
-                        srcu_read_lock()
-                        sev_snp_ap_creation()
-                          lock(snp_vmsa_mutex)
-                            <-- blocks
-                                              kvm_swap_active_memslots()
-                                                synchronize_srcu_expedited()
-                                                  <-- waits on Thread B
-
-If Thread A stalls on a userfaultfd or FUSE mapping and Thread C is the
-handler resolving that fault, this forms a three-way deadlock.  Using
-scoped_guard(mutex, &svm->sev_es.snp_vmsa_mutex) around the reads into the
-local state struct keeps copy_to_user() outside the lock.
-
-[ ... ]
-
-> +	if ((state.valid_fields & KVM_SEV_SNP_VCPU_STATE_GHCB_VALID) &&
-> +	    (!state.ghcb_gpa || !page_address_valid(vcpu, state.ghcb_gpa)))
-> +		return -EINVAL;
-
-[Severity: Medium]
-Can an SEV-SNP guest register a GHCB GPA that snp_set_vcpu_state() will
-later reject with -EINVAL?
-
-In sev_handle_vmgexit_msr_protocol(), GHCB_MSR_REG_GPA_REQ extracts all 52
-bits [63:12] from the guest GHCB MSR and stores gfn_to_gpa(gfn) directly
-into svm->sev_es.ghcb_registered_gpa without calling page_address_valid().
-snp_get_vcpu_state() then exports that value verbatim, while
-snp_set_vcpu_state() rejects any GPA with reserved physical address bits
-set, breaking GET-to-SET round-trip state restoration.
-
-Validating the GPA in GHCB_MSR_REG_GPA_REQ or matching the validation rules
-between registration and SET would keep save/restore consistent.
-
-[ ... ]
-
-> +	guard(mutex)(&svm->sev_es.snp_vmsa_mutex);
-> +
-> +	if (state.valid_fields & KVM_SEV_SNP_VCPU_STATE_VMSA_VALID) {
-> +		ret =3D sev_snp_install_guest_vmsa(svm, state.vmsa_gpa);
-> +		if (ret)
-> +			return ret;
-> +	} else {
-> +		svm->sev_es.snp_has_guest_vmsa =3D true;
-> +		/* Pairs with READ_ONCE() in sev_gmem_invalidate_range(). */
-> +		WRITE_ONCE(svm->sev_es.snp_guest_vmsa_gpa, INVALID_PAGE);
-> +		svm->vmcb->control.vmsa_pa =3D INVALID_PAGE;
-> +	}
-
-[Severity: Medium]
-Does snp_set_vcpu_state() leave a pending AP VMSA update armed after
-updating or clearing the VMSA?
-
-If another vCPU previously issued SVM_VMGEXIT_AP_CREATE,
-SVM_VMGEXIT_AP_CREATE_ON_INIT, or SVM_VMGEXIT_AP_DESTROY targeting this
-vCPU, snp_ap_waiting_for_reset, snp_pending_vmsa_gpa, and
-KVM_REQ_UPDATE_PROTECTED_GUEST_STATE remain set.  On the next KVM_RUN or
-INIT, sev_snp_init_protected_guest_state() will consume that stale request
-and overwrite the VMSA and mp_state committed by KVM_SEV_SNP_SET_VCPU_STATE.
-
-Clearing snp_ap_waiting_for_reset, resetting snp_pending_vmsa_gpa to
-INVALID_PAGE, and clearing KVM_REQ_UPDATE_PROTECTED_GUEST_STATE under
-snp_vmsa_mutex would prevent stale AP updates from clobbering the new state.
-
-> +
-> +	/* Preserve the GHCB MSR, which also carries protocol messages. */
-> +	if (state.valid_fields & KVM_SEV_SNP_VCPU_STATE_GHCB_VALID)
-> +		svm->sev_es.ghcb_registered_gpa =3D state.ghcb_gpa;
-> +	else
-> +		svm->sev_es.ghcb_registered_gpa =3D 0;
-> +
-> +	vmcb_mark_all_dirty(svm->vmcb);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Should snp_set_vcpu_state() also request KVM_REQ_TLB_FLUSH_GUEST when
-swapping the VMSA?
-
-If the vCPU has already executed VMRUN on a physical CPU, pre_sev_run()
-skips setting TLB_CONTROL_FLUSH_ASID when the same VMCB resumes on that
-CPU, and VCPU_REG_ERAPS is not marked dirty.  Without
-KVM_REQ_TLB_FLUSH_GUEST, the replacement VMSA can run with stale ASID TLB
-and RAP/ERAPS entries from the previous VMSA context.
-
-> @@ -2643,7 +2741,7 @@ static int snp_launch_finish(struct kvm *kvm, struc=
-t kvm_sev_cmd *argp)
->  	if (params.flags)
->  		return -EINVAL;
-> =20
-> -	/* Measure all vCPUs using LAUNCH_UPDATE before finalizing the launch f=
-low. */
-> +	/* Protect all existing vCPUs, measuring KVM-owned VMSAs. */
->  	ret =3D snp_launch_update_vmsa(kvm, argp);
->  	if (ret)
->  		return ret;
-
-[Severity: Medium]
-Can a second KVM_SEV_SNP_LAUNCH_FINISH call mark post-launch vCPUs as
-protected before failing?
-
-In direct-VMSA mode, if launch finishes with zero vCPUs and userspace
-creates a vCPU afterward, calling KVM_SEV_SNP_LAUNCH_FINISH again enters
-snp_launch_update_vmsa() without checking snp_launch_finished(kvm).  Because
-the direct-VMSA branch sets guest_state_protected =3D true and enables LBRV
-without consulting firmware, the post-launch vCPU is permanently mutated
-before SEV_CMD_SNP_LAUNCH_FINISH fails, bypassing snp_set_vcpu_state()'s
-rejection of post-launch vCPUs.
-
-Checking snp_launch_finished(kvm) early in snp_launch_finish() and
-returning -EINVAL would prevent repeat calls from mutating vCPU state.
-
-[ ... ]
-
-> @@ -4099,6 +4227,62 @@ static int snp_begin_psc(struct vcpu_svm *svm)
-
-[ ... ]
-
-> +	read_lock(&kvm->mmu_lock);
-> +	if (mmu_invalidate_retry_gfn(kvm, mmu_seq, gfn)) {
-> +		ret =3D -EAGAIN;
-> +	} else {
-> +		svm->sev_es.snp_has_guest_vmsa =3D true;
-> +		WRITE_ONCE(svm->sev_es.snp_guest_vmsa_gpa, gpa);
-> +		svm->vmcb->control.vmsa_pa =3D pfn_to_hpa(pfn);
-> +	}
-> +	read_unlock(&kvm->mmu_lock);
-
-[Severity: Critical]
-Can writing svm->vmcb->control.vmsa_pa here (and in snp_set_vcpu_state()'s
-clear path) instead of svm->vmcb01.ptr lead to a physical page
-use-after-free?
-
-Before KVM_SEV_SNP_LAUNCH_FINISH, unprivileged userspace can enable
-X86_FEATURE_SVM and set EFER.SVME to allocate svm->nested.vmcb02.  After
-launch finish, userspace can install a guest_memfd VMSA page (GPA1) into
-vmcb01, switch svm->vmcb to vmcb02 via KVM_SET_NESTED_STATE (which does not
-reject protected-state vCPUs), and clear the VMSA via
-KVM_SEV_SNP_SET_VCPU_STATE.  That sets snp_guest_vmsa_gpa to INVALID_PAGE
-and clears vmcb02->control.vmsa_pa, leaving vmcb01->control.vmsa_pa still
-pointing to the guest_memfd PFN.
-
-Leaving guest mode via KVM_SET_NESTED_STATE restores vmcb01 with the stale
-vmsa_pa while snp_guest_vmsa_gpa stays INVALID_PAGE.  Punching a hole at
-GPA1 in guest_memfd then bypasses sev_gmem_invalidate_range() and frees the
-page to the host allocator without kicking the vCPU, allowing a concurrent
-VMRUN/#VMEXIT to use a freed page or trigger a host kernel RMP #PF panic.
-
-Updating svm->vmcb01.ptr in sev_snp_install_guest_vmsa() and
-snp_set_vcpu_state() and rejecting protected-state guests in
-KVM_SET_NESTED_STATE / svm_set_nested_state() would close this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208140420.2517=
-613-1-joro@8bytes.org?part=3D5
+Acked-by: Heiko Carstens <hca@linux.ibm.com>
