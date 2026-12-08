@@ -1,109 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796758905;
-	b=wih5xx0AhA5cvUrYjowt1aVCGfa3S6hnTjxG/YDmYAduuoUPsapV4sdmSZsSv4jMOrK3
-	 zcvO8cYKA/OeBCo4hX2F53DCb+o2biMqdi60GG3garVSeB2ATyHIGJrmozXpeXibh7fGP
-	 66fKZhfB0JIHhXjsKN6juWuIGJXDtcLTISjsF3m/9hsdQfrHDF1eoXYRRgSASwajiLlH4
-	 5Uypf/Z/55QD5mFCx2k5VO3j1NYhdNpmWaGZy3GpUULYQITwUi/pA9WDg2I0UmaN3APwC
-	 IRcStuZTc22Bch0hHQeM/T/EtqcOE1ExDaOKBhZAc0ILNPwE1xm5Ux9fMiehdT1ymNA==
+	t=1796759054;
+	b=wWqvXd06nhd/piwdGmTACzzGfdkugrAhQwbfMnhwc2+BW3vDZnYD/DPdlf6DycoKqQtb
+	 l7Si7zH7uj2eFQNjFqkslrj6etndPdEYK3Q84PZK+SDlh6cr5wdwSI51bKaaRFggDDQ+r
+	 OGgrKnWeWF6lm5jqt4IMawEPau8dQsTKbJO/TsYt92PjstlGynK0TXbIAGDR60fxuhepT
+	 s18Te7W7K7Pt09I+NHlH6kXlvfWcEVR+W69zG80RHuXoGU1D4+R3GjeeZ6b43DRnEXstX
+	 +8SoKDkImYdvic907M7RDwH9nIz78jqr+Y4tjfycPEUvo3/rTdnp357uf3pQN3lz3gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759054;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=l8P+ZbctxMBwX6ld4dvsOhaHmkODbdsSMpzfeQqXZqs=;
-	b=Clvn5FhCAb7L7sGQiwswLO7hxH8b2szxnxORa/TotKFBRSlDIWuJNa/Yc4C4bqkLrZ3Y
-	 tOt5blfPlcvjW5Pi0HDwuvURqggr43mB6t9eb3zJKq+aqzft5ntYDXdyYbHgEvk5PuRiM
-	 WRw2HL+LGJLoHweVfVKf2w8XFy6imbvCKTrW4WRYjRouzy+VS2/+cqnFhXkPXrLiT1XIs
-	 BGb4raNdXtBFSfT0Vpj4ZlcfS7fy1uOsJ1jJMeI0MwVUYdGlCQqNMLJm3EAiWYYGnBbCx
-	 tAX/I1o3RACNYVNcWcScRQyM/ET7t+erfC5ehaYdpKCWh6XktukjxvatRR1PzAXmS1A==
+	bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
+	b=FX3qlNbDpNDu6ldw2NIpOSQ0RWsJfQGf3vz9rUiceKtvQPv3/ox3AYHaGihmbQGp/Qp8
+	 pe0M22CTb1aqb7fn7ukk5fCSxy/h4CgMzRxjj9DJbXk+vuDZxBZjEE2VwXsruKnHTjs/F
+	 fkaKJEoorZP6RRTHUiFg1x7b+nGB0lZW4bPXfFJgYyWsDX1qR6M6gPLpBAhKE87vKuFym
+	 TwI87Tx5/XXFPCXeuOJs8UHXOHdKmfhULwxnmfZohxKj1B7pGUhVW/PXeKwG82MmoL4Xh
+	 ifeFeQlqXwFcE3lUJ5TamCVjzod02wMVoo+HcKX0MoURPSnOMqUixm7JUufSuPXtaqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=RFlZBtJ4;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b="itNFbdK/";
+	arc=none smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8433E606A333
-	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 19:41:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8433E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F49606A31D
+	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 19:44:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F49606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=RFlZBtJ4
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so829085e9.2
-        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 11:41:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=itNFbdK/
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-91e7fc8265aso2238156d6.0
+        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 11:44:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796758902; x=1797363702; darn=vger.kernel.org;
+        d=ziepe.ca; s=google; t=1796759052; x=1797363852; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=l8P+ZbctxMBwX6ld4dvsOhaHmkODbdsSMpzfeQqXZqs=;
-        b=RFlZBtJ4rHSRkdiPzqv5FkJE9aXqfBkKAFyKKkXSwAqiisr2tfeUHsY5mWOuL0IMSz
-         +q/+w3zs3dr+ueI4tc/fO/0F0YuMHN2fqAEX2wp8jUAcU8n8ktug5AG7vDTS0pEJ2VNt
-         XJEbDsZSbhz5HcidGpVP3y8UYFewrJPBbQpTPeffRHp3Ms4Zkto1kDMFU/6ibqr1DcZH
-         gWE4ladHjj8IyxbgLmLpvQrlUMSyyR3lgzrVKzp/96hlih8nuuBkzY8VkzdTLuusHpis
-         vc8fA+IQGb41bHazd2kCGKrsy72yyMaVGrxKOHph1feqEd2TVWw3Z1kNUtAkGYe345zS
-         gelQ==
+        bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
+        b=itNFbdK/GGMW/v4uYJMXSa6yGF2VBcQFI63dI5BcsOl24nAaSbMdqZyQlyoH7ew1MP
+         cNVV2wAm1WyCtpJJgC+0M4KSvgOAamuGQRESOg1o9EnJjD2ll7uLFX/m7E6Sv7DPdpC9
+         1/p2yhzKFiZztGH12Rc0wKBFTxrE2Gf5mhug5O6qSkyCCV3xCCX/lCsukg6FNMLjWfWb
+         zcYSThvAJN5wR9XNxYzNYO1a8XBAzNvyr5dk6jsQu4etbfk5ZZgPKJXGVlLrLM5C7e8M
+         VfZq8KwSQVguqnhpK04u1da28ky4ekhu869XaBh/VDeD1ShqvqYoDybOlUB2kJEIS3Zk
+         g+GQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758902; x=1797363702;
+        d=1e100.net; s=20260707; t=1796759052; x=1797363852;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=l8P+ZbctxMBwX6ld4dvsOhaHmkODbdsSMpzfeQqXZqs=;
-        b=2G4y6KTfJ5dB4UMiVRnamyNWMPmhLj4lo25oHdVtej5Ax1n/sekIrFzCDgIFMX9wCb
-         o29xsedesBHHocT8loGSqmhEKaETn3YevKCLu/siiWLZPhmlQRTWpuZQY7bJ6grgm1hg
-         Eg9kjMroZmYenF9tM5EF1s4LI3wtaPwKV26GmojrV0+pr2Zb9AzK2bxfUBllj9rOLcS7
-         3VXTwFuxlxQ+8AI8PfLMXZwl9N+TF2RkRZXmgSHJAwpRXfSOM6jX6NPKza0tULQwP2qM
-         8vRL/+L/T1GaImZnuxLKNf/+YA6RtVeRErhk8LC+LhCr+30FfOgng4QHSeTu9IeWFHPl
-         JYmg==
-X-Forwarded-Encrypted: i=1; AL+hErHRYM3saBdyv4u4sCD3DWHigjVRfnab0CV4FdNOsDx/jY+WkOdYKtTVp0Lakd/ANbQ3G6Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/lNgiigmptJlZzy5VAQ9I8Mx3wUqhKVry9r3iekAN9Hyv1fJCC
-	xUAaBxk0Xq5TkAYfYfHd0d4dwGmwOejpWm49LQdtWSeqOkdf1KWFJh3vWkTQDsTEe2Q=
-X-Gm-Gg: AZFdTZfWmep3MM+j55EjmSUhPV14XGA2Crr2HF54JF5u1PyijG/ZMhyUGYDIpKylP1z
-	T1xPwOYl+4EdZXAEkY0cj3PblyiWJiCDJzbIfssmsYWapu2Ugi7QWHSq/M4nOqLjz2ZXZR/17q6
-	28Q+oTvxXO2xhLEjY0/6XrOypi3sJzn10bVmLyeWid0iB+ffclkxJmrRr0LfDSmRPuuBpGn+sZ1
-	sEL8u4ISTLFrYgmSud4p3OPilefHJZUJEi6KrHUl+EgMpO1WU9HFQIR1Y1lqJlXfnCVsABU1JWa
-	IELFTYkJwMtMWBG+cc/ePald7HvP6BMu/MmgcxdgGjJW04p/iPPfgek6KJgyBek3B0eCoZuhPN4
-	1Kael8zn7Ntqrv+fNgOH6PLIGCOklcwvaeD173Hx5DxHxISQzN/CxE0zHa7nw0omwnkeu6Sga/O
-	7oZbg8AapYASmFDYud6DT1BJwUKd5ZNsZXrzaOBGeVTCnru61cxgqGVvkYNVKRldS5uQRdIL41X
-	klp+1AyaIIKy8yKImhAbb/lmLtk3NAP5g6XuTfhTOhCrOs+D8KGinU8UIEdlANzNLn51MQP9IlZ
-	XVWJ0DbGRWeE68PdPYOr1q2KYDOWvqPHussu
-X-Received: by 2002:a05:600c:8b10:b0:4bc:5e8:80ea with SMTP id 5b1f17b1804b1-4bc0ed192bemr8073195e9.18.1796758901704;
-        Tue, 08 Dec 2026 11:41:41 -0800 (PST)
-Received: from localhost ([128.77.52.125])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ec5dda6sm8849375e9.2.2026.12.08.11.41.40
+        bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
+        b=zdd3eG8JdKbXxJYh3ztpFh5Gm7gh3XTsHQHlBYfgZUZQgWJ0n4hgH+lDQ5qX2YVV3j
+         uYBo+5umgEmEOWFACkFlAAxHFSByqRjIfOtXWvHFHscN0WaKF9/+B89cLnDcsS2VQFF0
+         iU1MC3RUJ8/s+FjuvRBXt5Qc53/kW2361ZsD5kXgd87wNRb38uA/DVJcTffzEKnh16J5
+         U7rIWPn0dwzt3WwE+IBlDYeBQojs59NORtwUJL/wT3ette5cy5T5q8AcN+Xl/1MJ9q0x
+         UHdjG/5G0B3inP3nAdCOGbxUQY53EegJKh8YiErkaXKFg7mDxX/wI8yikHqk3jHo2kbB
+         bgsw==
+X-Forwarded-Encrypted: i=1; AL+hErEp7S0BkgsYGMqagMcfz7riTbyhY0jtPwb+UVDn95IvGDPe/SVpEzPSvQ8YVY07PaRCGm4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9UO0P4Hw4Y4iP8HUOqcv7XC8vpOB8SRnFHcYotD68HSLS4C+5
+	a5ELx5Fdpklbs+6b+iuMCedNwfe34HPvS8qvIvVRKNTTMVZf+i2btGdUNLu2FrQTTvE=
+X-Gm-Gg: AZFdTZc+5Cgg8d+o0RMc7vIARPzmtpLzSos+ix81q9uUous160oWft62fiLAF2VAx42
+	0tItN1OpgvGIyRpkOiz7d6A5Kj4SzN8ibpcIcMjTX3Kp4YS5B+HdBRuZ7aTlIF+OfTbqUxISdP/
+	4PGlKVoHnEeq9Lv8SpKXapfw13yFHuSBApHj4CAsXrsyx4rsmZMWuJdFbyl2Uk4H2H3G61t1drW
+	wiK6/JHxeoD7k0ASMzNIaKH+7eXJbxVzLAna/Q9AeKLFs7oVmxKRLwNRsfSuG2TEeoD3DJfOa3v
+	dRDBfctLmgbnNlgnYDdqw5x8krDgbgYystyM6L97nqu8C8UM9w0p6+g+pIz2SVX/Ewv3Sz8MHW/
+	9qUeJ788HuD3PtKlkadI7zdEsR+g1wMipa42DeZiPhdcOpXeyAbf/Zn3dCmUuu0QA3maEj4sqDX
+	CL21hU758anQWh9CDMLtFa89HPoIjc/uwgH723CU31quSGNErnxAadXocjQLZq2wseO83kOG19S
+	ij3NY55r5vCts15b7Sv/q92mJ5R3LIl6arzzqoWKvTuEvB49BngZl11OH/YrxVkET3XjQQ1eG35
+	QCVMFuV4CC0XuDU2iba0nAzVgutDdSYNiMHqUDE+w5YtOPl2NVjs2MDymXSJAM7h6dEz0LyZT9G
+	8MdIz3aQX
+X-Received: by 2002:a05:6214:3186:b0:921:d4c4:9e6b with SMTP id 6a1803df08f44-923c36e16d5mr2594936d6.58.1796759052561;
+        Tue, 08 Dec 2026 11:44:12 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318bc62sm2269136d6.40.2026.12.08.11.44.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:41:41 -0800 (PST)
-Date: Tue, 8 Dec 2026 20:41:37 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <axhdAjPGvwVCrCd5@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
- <20261130202539.GA114472@nvidia.com>
- <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
- <axa9Zw07B2rlh06m@FV6GYCPJ69>
- <20261208172119.GD139675@nvidia.com>
+        Tue, 08 Dec 2026 11:44:12 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xb16h-00000004fJ2-1Kag;
+	Tue, 08 Dec 2026 15:44:11 -0400
+Date: Tue, 8 Dec 2026 15:44:11 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Robin Murphy <robin.murphy@arm.com>, Fred Griffoul <griffoul@gmail.com>
+Cc: Guanghui Feng <guanghuifeng@linux.alibaba.com>,
+	adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
+	alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
+	boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
+	dwmw2@infradead.org, iommu@lists.linux.dev, joro@8bytes.org,
+	kevin.tian@intel.com, kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org, oliver.yang@linux.alibaba.com, robh@kernel.org,
+	shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
+	suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
+	wei.guo.simon@linux.alibaba.com, will@kernel.org,
+	xlpang@linux.alibaba.com, Mostafa Saleh <smostafa@google.com>
+Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
+ contiguous range queries
+Message-ID: <20261208194411.GZ1074888@ziepe.ca>
+References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
+ <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
+ <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
+ <20261208000127.GQ1074888@ziepe.ca>
+ <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -115,84 +119,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208172119.GD139675@nvidia.com>
+In-Reply-To: <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
 
-Tue, Dec 08, 2026 at 06:21:19PM +0100, jgg@nvidia.com wrote:
->On Mon, Dec 07, 2026 at 03:17:33PM +0100, Jiri Pirko wrote:
->> Wed, Dec 02, 2026 at 03:01:58PM +0100, jiri@resnulli.us wrote:
->> >Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
->> >>On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
->> >>> >> +  # A layout of an evidence object that one vendor defines, given by the
->> >>> >> +  # device's family.
->> >>> >> +  evidence-vendor-format: extension
->> >>> >
->> >>> >I find this 'standard' 'vendor' distinction confusing. Is this an
->> >>> >artifact of the compilation process?
->> >>> >
->> >>> >This would be more usable if there was one enum but both this yaml and
->> >>> >the driver yaml can contribute values to it. If we made an 'extendable
->> >>> >enum' then the values could be full 64 bit ID numbers with the tree
->> >>> >coding so that the extension works the same way as a op and record?
->> >>> >
->> >>> >Though I'm a bit nervous about what happens if something in a driver
->> >>> >turns into a standard. It would be nice to be able to make the
->> >>> >driver's ID promoted to a global ID without changing the ID. That
->> >>> >sounds like something the generator could learn to do later I guess.
->> >>> 
->> >>> I see your point. Bit if we have 64bit enum value what included the
->> >>> family id, we still have per-family namespace of enum values. Hard to
->> >>> "promote to global id". We would have to have one range of enum values,
->> >>> some of which would be driver, some global. How exactly you see this
->> >>> happening?
->> >>
->> >>I would just do the dumb simple thing, if we put something in a driver
->> >>and realise later it was really global, then have some syntax like
->> >>
->> >>  xx:
->> >>    - new_global = 0x1212342345
->> >
->> >Ugh, hate this... Will try to figure something else up.
->> 
->> I was thinking about this:
->> 
->> Say we have extendable enum values, where child adds values prefixed by
->> it's family prefix. It is a bit confusing to see such in userspace, as
->> the parent values do not have any prefix. So should we add the family id
->> prefixes to *all* enum values according to where it is defined?
->
->I think if we have an "Extendable enum" I would follow the same ID
->generation scheme as ops and attributes. No need to differ, IMHO.
->
->Userspace should never look at the values of these generated IDs. The
->generation algorithm should be entirely opaque.
+On Tue, Dec 08, 2026 at 06:54:07PM +0000, Robin Murphy wrote:
 
-Okay. Makes sense. Will try.
+> There's a further idea I had in mind but didn't mention, but chatting with
+> Mostafa earlier apparently he's been thinking about too, is that for
+> iommu_dma_unmap() and probably various other "do the thing for every PA we
+> want to unmap" cases we'd rather not have an extra walk at all, if only we
+> could give this same "walk" callback to iommu_unmap() itself, to call for
+> each PTE as it's removed. Plus that starts to look quite attractive for all
+> those partial-unmap-failure handling cases to be able to inherently know
+> that they have definitely done the thing for whatever was unmapped, and not
+> done it for what wasn't...
 
+So Fred was working on this:
 
->
->> Also, regarding promotion. How likely is that some vendor-specific thing
->> (format, etc) is going to get promoted to something "generic"? I would
->> rather think that instead something new will replace it.
->
->I don't know it is hard to predict. Hopefully not likely.
->
->> I think that 2 fields, evidence-format and evidence-vendor-format give
->> to the user very clear distinction about what it reads:
->> 1) evidence-format X -> generic format
->> 2) evidence-vendor-format A -> vendor/provider specific format
->
->I really dislike the vendor-format, an extendable enum is much better
->and easier for everything to use. It fits in more logically with the
->rest of the extension system.
->
->I want to make enum extensions for things like SPDM too, those should
->not go in a vendor bucket.
->
->My main ask here was to remove it.
->
->It seems trivial because it is just fully re-using the existing ops
->numerology..
->
->If it helps down the road for a promotion then that's a nice benifit.
->
->Jason
+https://patch.msgid.link/20261111185931.94882-1-griffoul@gmail.com    
+
+Should we try and focus on that instead?
+
+Guanghui, I forget your motivation, does Fred's approach help you too?
+
+I think the API design here is a useful one to offer from the core
+
++extern phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
++					     dma_addr_t iova,
++					     dma_addr_t last_iova,
++					     size_t *mapped_length);
+
+But with Fred's version you wouldn't need this.
+
+The upside here compared to Fred's series is that it is much easier to
+retrofit iommu_iova_to_phys_length() into older drivers and to provide a
+helper that uses existing drivers.
+
+Jason
