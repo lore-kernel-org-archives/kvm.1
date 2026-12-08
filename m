@@ -1,134 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772226;
-	b=EiijAtBbx3dUMiXimb6nvxzpIKKqFur5z+U+hyyy0rR6nwbychUnj1v5kUkMiwx8zIE6
-	 T8vhQ8hIB1VAeV/YJ0lrLI2a7X/PdANSuahgXC6HCsgKD/SbLDIb8t4l/rhjXp6Mtfqci
-	 rsOdZDyY0fxbQT6t45zCLguM6jfyzzc4qR/yZ8G+sLyHvm64ITqHnWuUzJ+uqWv2oGQQ9
-	 dkyEiMJiz9Lda+S0xO0rBGJ97ty2fgM+dLyGqFWW7qkO0AF/LCZHrfFa/d1+kV6NMyDT2
-	 IXEWTo3nO9hf92DEOklZRSI5w9JSMW6M7kCGZwWKbOLLoLgl74AaLuoZtovJEblrIxg==
+	t=1796772452;
+	b=i6FqR4ICm+m1f/aXTUOgTCxVwPshNNWyWn/rTBwEAbUn4nzrLGSlLnFQ9iwixL6ed64u
+	 ZUIK4pCKglzLqV0QATfgkMOP/21OnBc3jpl23o6oEjvRuGLoYRp3FFf3DcJAAh0OlQSkV
+	 azOd7PNDkL4icmgXBgagxJ8k+sbY1c7BMqexhqBUUyzwUCqQaz732TS0ClSfz6a6Se3m7
+	 nkAyb1pQ1HPKRmZFJPc/KdxaF2lDmVfizE5Fz8YQHcRa7GMjvy3pkxhI0FDZt4veaft35
+	 YXnuj7DgI3LWoqg7eRGWvdiKHJhq+FfOaO1GWgYBd9kzZvaHjAtl4cFNhjORTgjEUrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772226;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition:X-Mailer:X-Mutt-Fcc;
-	bh=UnTEWgzaXxEAomx4K770iFjYGIxdN33e7O+OGREYyx8=;
-	b=NTlA2BN6JLpUsTPjtlYGb3oSkgAuhkQOTOeI8b0MYHKKyUnD6ayOzYURvTBGOnGMj4ma
-	 ZUfx6M+tgcw+/GCPZhj3xltxeHRFM96ejGoRVFJe8Hg2+EFe6dv9H1umxNoZJoZHOGyB2
-	 fePrP9jGeFYmMXUs3026Hdz/MmZ0H2imUWenAzoJ2WkCQz5/yis7ZWHCDx8lmxJhlZdCH
-	 4dqMHDJ8BBNRNVE/oH2h01VDkFw+wOnqPsa0VKWeF0HcGVoP2xMKa6p+bOPrON+bpsLIa
-	 kH+dN4o1659vE39CSKE87sGI7NW39JMlbG1oKwmyweTEaV6xIgur2z1mPrnVxcNnFcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772452;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pl+Pe1vfRU8FpHIUa6xB7Ct3W4QL2q92YoOQ+WEJ2wM=;
+	b=Tpzh/9ySreUHFaFkREUlqQdf7yIIo50ZJRmnKCdm0oeQUL+lngYvs+gx0Z1jbgT0X5fT
+	 OpC5EIP3YSTbOEO6k1bNxPAiEWRFNxZ0WNNfkLRE5Z0Bffij1U1X/vz4rJseLElONDC0G
+	 AU0TcHNsNn8QtY/TSLmxNgXxNOwM8HF3AEztsXzQeC+f4vT62ZzclYbwRPLS23JkYrKXW
+	 48P1VJm83QiT/5+Y57VRVhTbabB9tLfR1qHEoO28rL7AarRpCnR1OI1gThTWGe1Zc36yF
+	 AVLSohDvvK7S2LoyH59k5XKI//u539Jk2Jxz9TJJTlAv7WsnzdtyewECDjkVHbgHpIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SYcZ5Y2I;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HPP7N9Ih;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ii1zzM/v";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B658E606A32F
-	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 23:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B658E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4176606A330;
+	Tue,  8 Dec 2026 23:27:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SYcZ5Y2I;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HPP7N9Ih
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796772224;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=UnTEWgzaXxEAomx4K770iFjYGIxdN33e7O+OGREYyx8=;
-	b=SYcZ5Y2IcGqcZWEssV00kmU9vGxRJshGCZAFb3yguU9QWBTHJdaCMLXkwX7OXOhRwqPATG
-	epK4eZalsSGMeJ/9C5Ams1BfB5kExNznEUww31enIvdLRNUm2rCZ6RwOTmyy0Q9ZzKGPyT
-	8eEAoIkMRdjmXjtVm9rl6RMDYShrOA8=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-527-0Q6q17FfNjePR6Xkox_RfQ-1; Tue, 8 Dec 2026 23:23:43 +0000
-X-MC-Unique: 0Q6q17FfNjePR6Xkox_RfQ-1
-X-Mimecast-MFC-AGG-ID: 0Q6q17FfNjePR6Xkox_RfQ_1796772222
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc0a182ed9so2125905e9.0
-        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 15:23:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796772222; x=1797377022; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UnTEWgzaXxEAomx4K770iFjYGIxdN33e7O+OGREYyx8=;
-        b=HPP7N9IhvFxt7YBxW9ZI7QjRYo4PR8G4vrc4eK7QEQYVMeIwWpUsevWezjA1E6D0El
-         U8jJ9+GkJb4rN0mBzH+y+SopRB3gBxOs8QMsDo8if7ZVr7LiyZyD+o5/W4vlVIRkv/3i
-         UdHf5t7fQSAB4GEYOiCr1FXUroz9124gbS/x/p3MrsqiLQf5yh1MoKTXXdH+ZQZyiG7P
-         4CdGc94ceuzWhy0qFUwKXuywGmJei/K0RFuMrzl47Q2W8wbf0BNBH81PgvSaafu8+q1n
-         Dh9cv/JYZIoBEhoCHZ0IcpKSK4DT+D8iSja3S1/ZFJGHooMq9EjJpkWKZC+NwJeIacBn
-         sZXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796772222; x=1797377022;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UnTEWgzaXxEAomx4K770iFjYGIxdN33e7O+OGREYyx8=;
-        b=X49GtkBNaVHa3+VY85DcAc/3A1mTev7GgTiGz2WSchwpy6JTzFMITX/cWWOFdWkGoH
-         IXsyanmBgachYLJ9VjYEodExOOzLwCy3457LFzD5OaM9QWwXvwqwmEHgybGhxLTE7NG0
-         6hAyuZBFdiGajPXyxhoGlw4U2YtBFMl0ibwbL5vGFhkprUgiA63w2BeDMhWbtejZ+mmS
-         YS8nkeHxy1XhoIlsc18oV7xhrPn5/ls1nZUaoabr751JskzkkN6TE5JvLGvIf1e31bUo
-         L+IzyM3tG0ThitwRlhO9PlqNa/ga38lOaeZj6abukcRqVeI+mB5JvS96OzJRlGZmTSbr
-         Ipvg==
-X-Forwarded-Encrypted: i=1; AL+hErGO0/C5V7ByvFKLCgCw5uP4ITOzfuBJwbhIVcymNtq0X2D0VfqiIYNVN0aCZ5aCrbtfiZA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z80ExfEn0EibjTWwetJEUjNaP7Taj5BO3AeL3Ltb/i+gAOJPZcO
-	TAuN6OWn4K9Iz+/HZS8XMboiF8WkCZhlzHme/j/gEal3tG2ngi/acBxSh3cwBHKLbyLi2/Twe/1
-	FZ5NjZpDbrrNGW71iHgKCyb+yy5Akh8l9HsTIprFZ/FdopC2GncYZqw==
-X-Gm-Gg: AZFdTZf1WpBGWYU9qqKhnSrtCj+NXeHIGMoc3IpsI1izrwcojvzR4dV3nLcdCbYryhL
-	6K4nc62MiwMDF4qr4FN+niQ86YoAZhuDmN7fwT2XRK+vx0WW7B43VuKioFX1EElzviY6mK36MYz
-	BiovUu8PFLTssddSf9qbsj2NxLqKwPA+8o8gQJGF1cKCcHzUlHkQUZP/u6u7FQIZ32zSJpua72S
-	uJQggl8lwY7zS0EY/kY8vIcfellzn5l35CfUMYd0hl3jOyOS5YYdeciTmMzD76J+WOqg59i9aMo
-	Dzh9+r1L+T8ZNFkEYPrACGV8p+t/PpslMBN7EU3b56k8d86yMSIRohkdKClzQdIgMr/ieunrRB2
-	Ftct4HJnJZ5TVxn7xgfJXHRpuHzCFKJU6fWUZvYkM
-X-Received: by 2002:a05:600c:8b56:b0:4bb:875b:3d91 with SMTP id 5b1f17b1804b1-4bc0ed447dfmr17238445e9.30.1796772221576;
-        Tue, 08 Dec 2026 15:23:41 -0800 (PST)
-X-Received: by 2002:a05:600c:8b56:b0:4bb:875b:3d91 with SMTP id 5b1f17b1804b1-4bc0ed447dfmr17237705e9.30.1796772220953;
-        Tue, 08 Dec 2026 15:23:40 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c5ba8bsm131603915e9.14.2026.12.08.15.23.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 15:23:39 -0800 (PST)
-Date: Tue, 8 Dec 2026 18:23:35 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: qemu-devel@nongnu.org
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	Richard Henderson <richard.henderson@linaro.org>,
-	Alex =?utf-8?Q?Benn=C3=A9e?= <alex.bennee@linaro.org>,
-	Philippe =?utf-8?Q?Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
-	Fabiano Rosas <farosas@suse.de>,
-	Laurent Vivier <lvivier@redhat.com>,
-	Alexander Graf <agraf@csgraf.de>,
-	Peter Maydell <peter.maydell@linaro.org>,
-	Pedro Barbuda <pbarbuda@microsoft.com>,
-	Mohamed Mediouni <mohamed@unpredictable.fr>,
-	Zhao Liu <zhao1.liu@intel.com>,
-	Roman Bolshakov <rbolshakov@ddn.com>,
-	Phil Dennis-Jordan <phil@philjordan.eu>,
-	Reinoud Zandijk <reinoud@netbsd.org>,
-	"Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Alistair Francis <alistair.francis@wdc.com>,
-	Weiwei Li <liwei1518@gmail.com>,
-	Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
-	LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
-	Chao Liu <chao.liu@processmission.com>,
-	Ilya Leoshkevich <iii@linux.ibm.com>,
-	David Hildenbrand <david@kernel.org>,
-	Cornelia Huck <cohuck@redhat.com>,
-	Eric Farman <farman@linux.ibm.com>,
-	Matthew Rosato <mjrosato@linux.ibm.com>,
-	Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>,
-	Artyom Tarasenko <atar4qemu@gmail.com>, kvm@vger.kernel.org,
-	qemu-arm@nongnu.org, qemu-riscv@nongnu.org, qemu-s390x@nongnu.org
-Subject: [PATCH v2] pcie: block DMA access to ECAM
-Message-ID: <1e5513374ad5a11502dec507f626a24325ec23ae.1796772056.git.mst@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ii1zzM/v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 322E31F00936;
+	Tue,  8 Dec 2026 23:27:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796772452;
+	bh=pl+Pe1vfRU8FpHIUa6xB7Ct3W4QL2q92YoOQ+WEJ2wM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ii1zzM/vdAkkp6lBCnDsup+ClGezfvuH4pliyZZbGIqBcrItO6wSNm9qTyBD6kea8
+	 TV3tQ5CZjtapJQYO5NZMyniW3xVAtDXAEcxjtR1Ne6CYBJ/YRZjqU9JuVywtZzvgoI
+	 61fms5k3UxzEpOsfM9st/AsPxdpdiUR1ft6W/HSU2Et2pqWklwv341CYGkQhJoLpu5
+	 VpSFARhT74sUF7IsLEKxoxwRadZ+YMeipgYnjmrE2D6M3WaENREaCgE7q9VVN5ZyLv
+	 3g8Xddb/+/5KnFjZh/I7tsN4Vsc52S1UMzpQJLRsgAM8TOe9h+wPWqxXivL2OP2czq
+	 yd+a7JS2sPr2A==
+Message-ID: <sashiko-outbox-257661@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 1/2] KVM: arm64: nv: Remove unmapped guest stage-2
+ mapping entries
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Colton Lewis" <coltonlewis@google.com>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261208230353.1005512-2-coltonlewis@google.com>
+References: <20261208230353.1005512-1-coltonlewis@google.com>
+ <20261208230353.1005512-2-coltonlewis@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -138,513 +62,136 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Mailer: git-send-email 2.51.2.2891.g4157995a80.dirty
-X-Mutt-Fcc: =sent
+Date: Tue, 08 Dec 2026 23:27:31 +0000
 
-PCIe devices normally should not be able to target the ECAM with DMA:
-the PCI express spec says things like (emphasis mine):
-    For those systems that implement the ECAM, the PCI Express Host
-    Bridge is required to translate the memory-mapped PCI Express
-    Configuration Space *accesses from the host processor* to PCI Express
-    configuration transactions.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Critical] KVM: arm64: guest_s2_mapping_unmapped() drops entry despite
+  skipped TLBI
+- [Low] KVM: arm64: question on sub-block deferred TLBI before tracking
+  removal
+--
 
-But in QEMU, the ECAM is just MMIO, and QEMU is using same access rules
-for devices as for the CPU (esp when no IOMMU).  Thus, any device that
-can issue a memory access can corrupt PCI config, triggering things like
-reset,hotplug etc which we never envisioned to be device-triggerable.
+commit 6c88acca5f58828645195c464c3ba6ce6f3e8f16
+Author: Colton Lewis <coltonlewis@google.com>
 
-To fix, add is_cpu flag to MemTxAttrs, make CPU accesses set it, and
-make ECAM reject accesses without it.  This way, device accesses to ECAM
-fail like they do on real hardware.
+KVM: arm64: nv: Remove unmapped guest stage-2 mapping entries
 
-Fixes: a9f49946113 ("pcie_host: pcie_host: introduce pcie_host to handle MMIO for pcie extended config space")
-Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4895
-Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/5140
-Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4521
-Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4522
-Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4088
-Message-Id: <f43e22af81d1f9d88df0a5172df08ac51e6f8d5d.1796751647.git.mst@redhat.com>
-CVE: CVE-2026-144214
-AI-used-for: code
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
----
+This commit updates kvm_remove_guest_s2_mappings() to check the shadow
+stage-2 page table on partial unmaps and remove tracking entries when no
+valid leaf PTE or child table remains at the tracked granule size.
 
-Changes from v1:
- is_dma->is_cpu + set it on all cpu paths
+> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+> index 78d5b18dbd2d6..3dcf2ea54873e 100644
+> --- a/arch/arm64/kvm/nested.c
+> +++ b/arch/arm64/kvm/nested.c
+> @@ -928,6 +928,27 @@ void kvm_record_guest_s2_mapping(struct kvm_s2_mmu *=
+mmu, gpa_t canonical_ipa,
+>  	interval_tree_insert(&mapping->canonical, &kvm->arch.mmu.guest_s2_mappi=
+ngs);
+>  }
+> =20
+> +/*
+> + * Each tracked range [nested_start, nested_start + map_size - 1] is ali=
+gned
+> + * to one host stage-2 granule. After kvm_pgtable_stage2_unmap() unlinks=
+ any
+> + * empty child tables, an invalid leaf at or above that granule level me=
+ans
+> + * neither a block mapping nor a child table remains in the tracked rang=
+e.
+> + */
+> +static bool guest_s2_mapping_unmapped(struct kvm_s2_mmu *mmu,
+> +				      gpa_t nested_start, size_t map_size)
+> +{
+> +	kvm_pte_t pte;
+> +	s8 level;
+> +
+> +	if (!mmu->pgt)
+> +		return true;
+> +
+> +	if (kvm_pgtable_get_leaf(mmu->pgt, nested_start, &pte, &level, 0))
+> +		return false;
+> +
+> +	return !kvm_pte_valid(pte) && kvm_granule_size(level) >=3D map_size;
+> +}
 
-The patch is much more intrusive now.
-Let's see what Peter comes up with, before we
-decide.
+[Severity: Critical]
+Can guest_s2_mapping_unmapped() drop a tracking entry even when
+kvm_pgtable_stage2_unmap() performed no TLB invalidation?
 
- include/exec/memattrs.h       |  3 +++
- include/system/dma.h          |  1 +
- target/i386/cpu.h             |  3 ++-
- accel/kvm/kvm-all.c           |  5 ++++-
- accel/tcg/cputlb.c            |  1 +
- gdbstub/system.c              |  3 ++-
- hw/pci/pcie_host.c            | 17 +++++++++++++++++
- system/qtest.c                | 26 +++++++++++++-------------
- target/arm/hvf/hvf.c          |  4 ++--
- target/arm/whpx/whpx-all.c    |  4 ++--
- target/i386/hvf/hvf.c         |  2 +-
- target/i386/nvmm/nvmm-all.c   |  4 ++--
- target/i386/whpx/whpx-all.c   |  2 +-
- target/microblaze/op_helper.c |  4 ++--
- target/riscv/kvm/kvm-cpu.c    |  2 +-
- target/s390x/diag.c           |  4 ++--
- target/sparc/ldst_helper.c    | 20 ++++++++++----------
- 17 files changed, 66 insertions(+), 39 deletions(-)
+On a 16KB or 64KB host with FEAT_TLBIRANGE and ARM64_HAS_STAGE2_FWB, an L1
+guest can issue TLBI IPAS2E1IS with a 4KB TTL hint on a page in a non-empty
+leaf table.  s2_mmu_unmap_ipa() -> compute_tlb_inval_range() then passes
+SZ_4K (< PAGE_SIZE) to kvm_pgtable_stage2_unmap().
 
-diff --git a/include/exec/memattrs.h b/include/exec/memattrs.h
-index 52ee9552491..b0d22e6b185 100644
---- a/include/exec/memattrs.h
-+++ b/include/exec/memattrs.h
-@@ -48,6 +48,8 @@ typedef struct MemTxAttrs {
-     unsigned int debug:1;
-     /* Requester ID (for MSI for example) */
-     unsigned int requester_id:16;
-+    /* Access by CPU (as opposed to device DMA) */
-+    unsigned int is_cpu:1;
- 
-     /*
-      * PID (PCI PASID) support: Limited to 8 bits process identifier.
-@@ -78,6 +80,7 @@ QEMU_BUILD_BUG_ON(sizeof(MemTxAttrs) > 8);
-  * from "didn't specify" if necessary).
-  */
- #define MEMTXATTRS_UNSPECIFIED ((MemTxAttrs) { .unspecified = true })
-+#define MEMTXATTRS_CPU ((MemTxAttrs) { .is_cpu = 1, .unspecified = true })
- 
- /* New-style MMIO accessors can indicate that the transaction failed.
-  * A zero (MEMTX_OK) response means success; anything else is a failure
-diff --git a/include/system/dma.h b/include/system/dma.h
-index 82e7ad54374..c1e5652716a 100644
---- a/include/system/dma.h
-+++ b/include/system/dma.h
-@@ -84,6 +84,7 @@ static inline MemTxResult dma_memory_rw_relaxed(AddressSpace *as,
-                                                 DMADirection dir,
-                                                 MemTxAttrs attrs)
- {
-+    attrs.is_cpu = 0;
-     return address_space_rw(as, addr, attrs,
-                             buf, len, dir == DMA_DIRECTION_FROM_DEVICE);
- }
-diff --git a/target/i386/cpu.h b/target/i386/cpu.h
-index 3945e90371b..a23d9559325 100644
---- a/target/i386/cpu.h
-+++ b/target/i386/cpu.h
-@@ -2898,7 +2898,8 @@ static inline uint32_t cpu_compute_eflags(CPUX86State *env)
- 
- static inline MemTxAttrs cpu_get_mem_attrs(CPUX86State *env)
- {
--    return ((MemTxAttrs) { .secure = (env->hflags & HF_SMM_MASK) != 0 });
-+    return ((MemTxAttrs) { .secure = (env->hflags & HF_SMM_MASK) != 0,
-+                           .is_cpu = 1 });
- }
- 
- static inline int32_t x86_get_a20_mask(CPUX86State *env)
-diff --git a/accel/kvm/kvm-all.c b/accel/kvm/kvm-all.c
-index 411f28dde21..bdb65b4d837 100644
---- a/accel/kvm/kvm-all.c
-+++ b/accel/kvm/kvm-all.c
-@@ -3144,6 +3144,8 @@ static void kvm_handle_io(uint16_t port, MemTxAttrs attrs, void *data, int direc
-     int i;
-     uint8_t *ptr = data;
- 
-+    /* The vCPU is performing the access */
-+    attrs.is_cpu = 1;
-     for (i = 0; i < count; i++) {
-         address_space_rw(&address_space_io, port, attrs,
-                          ptr, size,
-@@ -3543,7 +3545,8 @@ int kvm_cpu_exec(CPUState *cpu)
-             ret = 0;
-             break;
-         case KVM_EXIT_MMIO:
--            /* Called outside BQL */
-+            /* Called outside BQL. The vCPU is performing the access. */
-+            attrs.is_cpu = 1;
-             address_space_rw(&address_space_memory,
-                              run->mmio.phys_addr, attrs,
-                              run->mmio.data,
-diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
-index d79eae58df8..ecd31a52982 100644
---- a/accel/tcg/cputlb.c
-+++ b/accel/tcg/cputlb.c
-@@ -1149,6 +1149,7 @@ void tlb_set_page_with_attrs(CPUState *cpu, vaddr addr,
-                              hwaddr paddr, MemTxAttrs attrs, int prot,
-                              int mmu_idx, vaddr size)
- {
-+    attrs.is_cpu = 1;
-     CPUTLBEntryFull full = {
-         .phys_addr = paddr,
-         .attrs = attrs,
-diff --git a/gdbstub/system.c b/gdbstub/system.c
-index 8a1cdb11db3..29bfa775470 100644
---- a/gdbstub/system.c
-+++ b/gdbstub/system.c
-@@ -459,8 +459,9 @@ int gdb_target_memory_rw_debug(CPUState *cpu, hwaddr addr,
-                                uint8_t *buf, int len, bool is_write)
- {
-     if (phy_memory_mode) {
-+        MemTxAttrs attrs = { .debug = 1 };
-         MemTxResult res = address_space_rw(&address_space_memory, addr,
--                                           MEMTXATTRS_UNSPECIFIED, buf, len,
-+                                           attrs, buf, len,
-                                            is_write);
-         return res == MEMTX_OK ? 0 : -1;
-     }
-diff --git a/hw/pci/pcie_host.c b/hw/pci/pcie_host.c
-index 3717e1a0861..29d911c9241 100644
---- a/hw/pci/pcie_host.c
-+++ b/hw/pci/pcie_host.c
-@@ -22,6 +22,7 @@
- #include "qemu/osdep.h"
- #include "hw/pci/pci_device.h"
- #include "hw/pci/pcie_host.h"
-+#include "qemu/log.h"
- #include "qemu/module.h"
- 
- /* a helper function to get a PCIDevice for a given mmconfig address */
-@@ -67,10 +68,26 @@ static uint64_t pcie_mmcfg_data_read(void *opaque,
-     return pci_host_config_read_common(pci_dev, addr, limit, len);
- }
- 
-+static bool pcie_mmcfg_accepts(void *opaque, hwaddr addr,
-+                                     unsigned size, bool is_write,
-+                                     MemTxAttrs attrs)
-+{
-+    bool ok = attrs.is_cpu || attrs.debug;
-+
-+    if (!ok) {
-+        qemu_log_mask(LOG_GUEST_ERROR,
-+                      "pcie_mmcfg: DMA access to ECAM "
-+                      "(offset 0x%"HWADDR_PRIx", size %u, is_write %d) rejected\n",
-+                      addr, size, is_write);
-+    }
-+    return ok;
-+}
-+
- static const MemoryRegionOps pcie_mmcfg_ops = {
-     .read = pcie_mmcfg_data_read,
-     .write = pcie_mmcfg_data_write,
-     .endianness = DEVICE_LITTLE_ENDIAN,
-+    .valid.accepts = pcie_mmcfg_accepts,
- };
- 
- static void pcie_host_init(Object *obj)
-diff --git a/system/qtest.c b/system/qtest.c
-index 5ff3f9f27d8..e3b203717b3 100644
---- a/system/qtest.c
-+++ b/system/qtest.c
-@@ -537,22 +537,22 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
- 
-         if (words[0][5] == 'b') {
-             uint8_t data = value;
--            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
-+            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
-                                 &data, 1);
-         } else if (words[0][5] == 'w') {
-             uint16_t data = value;
-             tswap16s(&data);
--            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
-+            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
-                                 &data, 2);
-         } else if (words[0][5] == 'l') {
-             uint32_t data = value;
-             tswap32s(&data);
--            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
-+            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
-                                 &data, 4);
-         } else if (words[0][5] == 'q') {
-             uint64_t data = value;
-             tswap64s(&data);
--            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
-+            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
-                                 &data, 8);
-         }
-         qtest_send(chr, "OK\n");
-@@ -570,21 +570,21 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
- 
-         if (words[0][4] == 'b') {
-             uint8_t data;
--            address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
-+            address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU,
-                                &data, 1);
-             value = data;
-         } else if (words[0][4] == 'w') {
-             uint16_t data;
--            address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
-+            address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU,
-                                &data, 2);
-             value = tswap16(data);
-         } else if (words[0][4] == 'l') {
-             uint32_t data;
--            address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
-+            address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU,
-                                &data, 4);
-             value = tswap32(data);
-         } else if (words[0][4] == 'q') {
--            address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
-+            address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU,
-                                &value, 8);
-             tswap64s(&value);
-         }
-@@ -604,7 +604,7 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
-         g_assert(len);
- 
-         data = g_malloc(len);
--        address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED, data,
-+        address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU, data,
-                            len);
- 
-         enc = qemu_hexdump_line(NULL, data, len, 0, 0);
-@@ -625,7 +625,7 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
-         g_assert(ret == 0);
- 
-         data = g_malloc(len);
--        address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED, data,
-+        address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU, data,
-                            len);
-         b64_data = g_base64_encode(data, len);
-         qtest_sendf(chr, "OK %s\n", b64_data);
-@@ -659,7 +659,7 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
-                 data[i] = 0;
-             }
-         }
--        address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED, data,
-+        address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU, data,
-                             len);
-         g_free(data);
- 
-@@ -681,7 +681,7 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
-         if (len) {
-             data = g_malloc(len);
-             memset(data, pattern, len);
--            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
-+            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
-                                 data, len);
-             g_free(data);
-         }
-@@ -714,7 +714,7 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
-             out_len = MIN(out_len, len);
-         }
- 
--        address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED, data,
-+        address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU, data,
-                             out_len);
- 
-         qtest_send(chr, "OK\n");
-diff --git a/target/arm/hvf/hvf.c b/target/arm/hvf/hvf.c
-index 4334ff866d4..80d90f3f7e3 100644
---- a/target/arm/hvf/hvf.c
-+++ b/target/arm/hvf/hvf.c
-@@ -2464,9 +2464,9 @@ static int hvf_handle_exception(CPUState *cpu, hv_vcpu_exit_exception_t *excp)
-          */
-         if (iswrite) {
-             val = hvf_get_reg(cpu, srt);
--            address_space_write(as, ipa, MEMTXATTRS_UNSPECIFIED, &val, len);
-+            address_space_write(as, ipa, MEMTXATTRS_CPU, &val, len);
-         } else {
--            address_space_read(as, ipa, MEMTXATTRS_UNSPECIFIED, &val, len);
-+            address_space_read(as, ipa, MEMTXATTRS_CPU, &val, len);
-             if (sse) {
-                 val = sextract64(val, 0, len * 8);
-             }
-diff --git a/target/arm/whpx/whpx-all.c b/target/arm/whpx/whpx-all.c
-index ded42c980ba..a5f3a123197 100644
---- a/target/arm/whpx/whpx-all.c
-+++ b/target/arm/whpx/whpx-all.c
-@@ -371,11 +371,11 @@ static int whpx_handle_mmio(CPUState *cpu, WHV_MEMORY_ACCESS_CONTEXT *ctx)
-         val = whpx_get_gp_reg(cpu, srt);
-         address_space_write(&address_space_memory,
-                             ctx->Gpa,
--                            MEMTXATTRS_UNSPECIFIED, &val, len);
-+                            MEMTXATTRS_CPU, &val, len);
-     } else {
-         address_space_read(&address_space_memory,
-                            ctx->Gpa,
--                           MEMTXATTRS_UNSPECIFIED, &val, len);
-+                           MEMTXATTRS_CPU, &val, len);
-         if (sse) {
-             val = sextract64(val, 0, len * 8);
-         }
-diff --git a/target/i386/hvf/hvf.c b/target/i386/hvf/hvf.c
-index 150598418e2..ae8da3e841b 100644
---- a/target/i386/hvf/hvf.c
-+++ b/target/i386/hvf/hvf.c
-@@ -112,7 +112,7 @@ void hvf_handle_io(CPUState *env, uint16_t port, void *buffer,
-     uint8_t *ptr = buffer;
- 
-     for (i = 0; i < count; i++) {
--        address_space_rw(&address_space_io, port, MEMTXATTRS_UNSPECIFIED,
-+        address_space_rw(&address_space_io, port, MEMTXATTRS_CPU,
-                          ptr, size,
-                          direction);
-         ptr += size;
-diff --git a/target/i386/nvmm/nvmm-all.c b/target/i386/nvmm/nvmm-all.c
-index 8a1af35ed32..b2c551d9322 100644
---- a/target/i386/nvmm/nvmm-all.c
-+++ b/target/i386/nvmm/nvmm-all.c
-@@ -500,7 +500,7 @@ nvmm_vcpu_post_run(CPUState *cpu, struct nvmm_vcpu_exit *exit)
- static void
- nvmm_io_callback(struct nvmm_io *io)
- {
--    MemTxAttrs attrs = { 0 };
-+    MemTxAttrs attrs = { .is_cpu = 1 };
-     int ret;
- 
-     ret = address_space_rw(&address_space_io, io->port, attrs, io->data,
-@@ -519,7 +519,7 @@ static void
- nvmm_mem_callback(struct nvmm_mem *mem)
- {
-     /* TODO: Get CPUState via mem->vcpu? */
--    address_space_rw(&address_space_memory, mem->gpa, MEMTXATTRS_UNSPECIFIED,
-+    address_space_rw(&address_space_memory, mem->gpa, MEMTXATTRS_CPU,
-                      mem->data, mem->size, mem->write);
- 
-     /* Needed, otherwise infinite loop. */
-diff --git a/target/i386/whpx/whpx-all.c b/target/i386/whpx/whpx-all.c
-index df1c772eb30..70a14ab3719 100644
---- a/target/i386/whpx/whpx-all.c
-+++ b/target/i386/whpx/whpx-all.c
-@@ -1174,7 +1174,7 @@ static void handle_io(CPUState *env, uint16_t port, void *buffer,
-     uint8_t *ptr = buffer;
- 
-     for (i = 0; i < count; i++) {
--        address_space_rw(&address_space_io, port, MEMTXATTRS_UNSPECIFIED,
-+        address_space_rw(&address_space_io, port, MEMTXATTRS_CPU,
-                          ptr, size,
-                          direction);
-         ptr += size;
-diff --git a/target/microblaze/op_helper.c b/target/microblaze/op_helper.c
-index eb244faa7ee..38455d74355 100644
---- a/target/microblaze/op_helper.c
-+++ b/target/microblaze/op_helper.c
-@@ -463,7 +463,7 @@ uint32_t HELPER(NAME)(CPUMBState *env, uint64_t ea)                     \
- {                                                                       \
-     CPUState *cs = env_cpu(env);                                        \
-     MemTxResult txres;                                                  \
--    TYPE ret = FUNC(cs->as, ea, MEMTXATTRS_UNSPECIFIED, &txres);        \
-+    TYPE ret = FUNC(cs->as, ea, MEMTXATTRS_CPU, &txres);        \
-     if (unlikely(txres != MEMTX_OK)) {                                  \
-         mb_transaction_failed_internal(cs, ea, ea, sizeof(TYPE),        \
-                                        MMU_DATA_LOAD, GETPC());         \
-@@ -482,7 +482,7 @@ void HELPER(NAME)(CPUMBState *env, uint32_t data, uint64_t ea)          \
- {                                                                       \
-     CPUState *cs = env_cpu(env);                                        \
-     MemTxResult txres;                                                  \
--    FUNC(cs->as, ea, data, MEMTXATTRS_UNSPECIFIED, &txres);             \
-+    FUNC(cs->as, ea, data, MEMTXATTRS_CPU, &txres);             \
-     if (unlikely(txres != MEMTX_OK)) {                                  \
-         mb_transaction_failed_internal(cs, ea, ea, sizeof(TYPE),        \
-                                        MMU_DATA_STORE, GETPC());        \
-diff --git a/target/riscv/kvm/kvm-cpu.c b/target/riscv/kvm/kvm-cpu.c
-index 32f18a1589f..188d513e62b 100644
---- a/target/riscv/kvm/kvm-cpu.c
-+++ b/target/riscv/kvm/kvm-cpu.c
-@@ -1688,7 +1688,7 @@ bool kvm_arch_stop_on_emulation_error(CPUState *cs)
- 
- static void kvm_riscv_handle_sbi_dbcn(CPUState *cs, struct kvm_run *run)
- {
--    const MemTxAttrs attrs = MEMTXATTRS_UNSPECIFIED;
-+    const MemTxAttrs attrs = MEMTXATTRS_CPU;
-     g_autofree uint8_t *buf = NULL;
-     RISCVCPU *cpu = RISCV_CPU(cs);
-     target_ulong num_bytes;
-diff --git a/target/s390x/diag.c b/target/s390x/diag.c
-index f465a2eed23..bccdadbe4a1 100644
---- a/target/s390x/diag.c
-+++ b/target/s390x/diag.c
-@@ -90,7 +90,7 @@ static void s390_ipl_read(CPUS390XState *env, uint64_t addr,
-         s390_cpu_pv_mem_read(env_archcpu(env), 0, data, size);
-     } else {
-         address_space_read(cpu_get_address_space(env_cpu(env), 0), addr,
--                           MEMTXATTRS_UNSPECIFIED, data, size);
-+                           MEMTXATTRS_CPU, data, size);
-     }
- }
- 
-@@ -101,7 +101,7 @@ static void s390_ipl_write(CPUS390XState *env, uint64_t addr,
-         s390_cpu_pv_mem_write(env_archcpu(env), 0, data, size);
-     } else {
-         address_space_write(cpu_get_address_space(env_cpu(env), 0), addr,
--                            MEMTXATTRS_UNSPECIFIED, data, size);
-+                            MEMTXATTRS_CPU, data, size);
-     }
- }
- 
-diff --git a/target/sparc/ldst_helper.c b/target/sparc/ldst_helper.c
-index 74d9cc1c966..d3fe626254b 100644
---- a/target/sparc/ldst_helper.c
-+++ b/target/sparc/ldst_helper.c
-@@ -704,20 +704,20 @@ uint64_t HELPER(ld_asi)(CPUSPARCState *env, target_ulong addr,
-         switch (size) {
-         case 1:
-             ret = address_space_ldub(cs->as, access_addr,
--                                     MEMTXATTRS_UNSPECIFIED, &result);
-+                                     MEMTXATTRS_CPU, &result);
-             break;
-         case 2:
-             ret = address_space_lduw_be(cs->as, access_addr,
--                                        MEMTXATTRS_UNSPECIFIED, &result);
-+                                        MEMTXATTRS_CPU, &result);
-             break;
-         default:
-         case 4:
-             ret = address_space_ldl_be(cs->as, access_addr,
--                                       MEMTXATTRS_UNSPECIFIED, &result);
-+                                       MEMTXATTRS_CPU, &result);
-             break;
-         case 8:
-             ret = address_space_ldq_be(cs->as, access_addr,
--                                       MEMTXATTRS_UNSPECIFIED, &result);
-+                                       MEMTXATTRS_CPU, &result);
-             break;
-         }
- 
-@@ -880,7 +880,7 @@ void HELPER(st_asi)(CPUSPARCState *env, target_ulong addr, uint64_t val,
- 
-                 env->mxccdata[i] = address_space_ldq_be(cs->as,
-                                                         access_addr,
--                                                        MEMTXATTRS_UNSPECIFIED,
-+                                                        MEMTXATTRS_CPU,
-                                                         &result);
-                 if (result != MEMTX_OK) {
-                     /* TODO: investigate whether this is the right behaviour */
-@@ -907,7 +907,7 @@ void HELPER(st_asi)(CPUSPARCState *env, target_ulong addr, uint64_t val,
-                 hwaddr access_addr = (env->mxccregs[1] & 0xffffffffULL) + 8 * i;
- 
-                 address_space_stq_be(cs->as, access_addr, env->mxccdata[i],
--                                     MEMTXATTRS_UNSPECIFIED, &result);
-+                                     MEMTXATTRS_CPU, &result);
- 
-                 if (result != MEMTX_OK) {
-                     /* TODO: investigate whether this is the right behaviour */
-@@ -1069,20 +1069,20 @@ void HELPER(st_asi)(CPUSPARCState *env, target_ulong addr, uint64_t val,
-             switch (size) {
-             case 1:
-                 address_space_stb(cs->as, access_addr, val,
--                                  MEMTXATTRS_UNSPECIFIED, &result);
-+                                  MEMTXATTRS_CPU, &result);
-                 break;
-             case 2:
-                 address_space_stw_be(cs->as, access_addr, val,
--                                     MEMTXATTRS_UNSPECIFIED, &result);
-+                                     MEMTXATTRS_CPU, &result);
-                 break;
-             case 4:
-             default:
-                 address_space_stl_be(cs->as, access_addr, val,
--                                     MEMTXATTRS_UNSPECIFIED, &result);
-+                                     MEMTXATTRS_CPU, &result);
-                 break;
-             case 8:
-                 address_space_stq_be(cs->as, access_addr, val,
--                                     MEMTXATTRS_UNSPECIFIED, &result);
-+                                     MEMTXATTRS_CPU, &result);
-                 break;
-             }
-             if (result != MEMTX_OK) {
--- 
-MST
+That clears the leaf PTE, skips per-PTE invalidation because
+stage2_unmap_defer_tlb_flush() is true and the table is non-empty, and calls
+kvm_tlb_flush_vmid_range() with SZ_4K.  There, pages =3D size >> PAGE_SHIFT=
+ is
+0, so no TLB invalidation runs.
+
+Previously, kvm_remove_guest_s2_mappings() kept the entry on partial unmaps,
+so later host reclamation via kvm_unmap_gfn_range() ->
+kvm_nested_unmap_cipa_range() still flushed the shadow stage-2 TLB.
+
+With this regression, the entry is freed immediately and host reclamation
+skips the shadow stage-2 TLB flush, leaving the nested guest with a live
+hardware TLB entry pointing to a freed host physical page (guest-to-host
+use-after-free).
+
+[ ... ]
+
+> @@ -944,18 +965,24 @@ void kvm_remove_guest_s2_mappings(struct kvm_s2_mmu=
+ *mmu, gpa_t nipa,
+> =20
+>  	node =3D interval_tree_iter_first(&mmu->guest_s2_mappings, nipa, nipa_e=
+nd);
+>  	while (node) {
+> -		unsigned long nested_start;
+> +		unsigned long nested_start, nested_end;
+> +		size_t map_size;
+> =20
+>  		next =3D interval_tree_iter_next(node, nipa, nipa_end);
+>  		mapping =3D container_of(node, struct kvm_guest_s2_mapping,
+>  				       nested);
+>  		/*
+> -		 * Tracking must be conservative on removal, only remove
+> -		 * mappings that are within the unmap range.
+> +		 * Remove the tracking entry if it is fully enclosed by the
+> +		 * unmap range, or if a partial unmap left no shadow mappings
+> +		 * anywhere in its tracked range.
+>  		 */
+>  		nested_start =3D s2_mapping_to_nested_start(mapping);
+> -		if (nipa <=3D nested_start && nipa_end >=3D mapping->nested.last) {
+> -			interval_tree_remove(&mapping->nested, &mmu->guest_s2_mappings);
+> +		nested_end =3D mapping->nested.last;
+> +		map_size =3D nested_end - nested_start + 1;
+> +		if ((nipa <=3D nested_start && nipa_end >=3D nested_end) ||
+> +		    guest_s2_mapping_unmapped(mmu, nested_start, map_size)) {
+> +			interval_tree_remove(&mapping->nested,
+> +					     &mmu->guest_s2_mappings);
+>  			interval_tree_remove(&mapping->canonical,
+>  					     &kvm->arch.mmu.guest_s2_mappings);
+>  			kfree(mapping);
+
+[Severity: Low]
+This rests on an ARM64 architecture detail that could not be confirmed from
+the kernel source: after clearing a stage-2 block PTE for [nested_start,
+nested_start + map_size), may hardware retain cached TLB entries outside
+[addr, addr + size) after a TTL =3D 0 TLBI covering only [addr, addr + size=
+)?
+
+On a sub-block TLBI (PAGE_SIZE <=3D size < map_size) with
+stage2_unmap_defer_tlb_flush() enabled, kvm_pgtable_stage2_unmap() clears
+the entire block PTE, skips per-PTE invalidation, and calls
+kvm_tlb_flush_vmid_range(pgt->mmu, addr, size) for only the sub-range.
+
+If TLB entries outside [addr, addr + size) can survive, freeing the block's
+tracking entry here makes later host reclamation via kvm_unmap_gfn_range()
+-> kvm_nested_unmap_cipa_range() skip shadow stage-2 TLB invalidation for
+the remaining pages, leaving stale TLB entries to freed host pages.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208230353.1005=
+512-1-coltonlewis@google.com?part=3D1
