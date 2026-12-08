@@ -1,123 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739212;
-	b=x2jgbyfsrXil3LWIOYVQOEsfdkDzribUY1p2x7/nqltjObh6+9iQY5OnhWOQU/ldJDei
-	 May1aR4rrGy91wVGL+P636BjDRrowKNPe9Qvcg8Dlel4kPZqvovYAhMNds7VcvsEHPLCW
-	 CNCaVN24UNOWGVL/XysxGZhf2ts0nHKa1G5V/CZwMX78AOUkQBV5CXn3T8sFsm1f3+TrZ
-	 Nx7p0tcxKBe0Jx7M27VuMCFa5uO0+xDnxWAJaHUgDGpPhF0S7rHhrOpn4CmB0P5AqT9MV
-	 Z+Fn6s2cMgqGzMSYWY4btn/fQ1d5ozOFXxYabP/45gQFJi4zxaxYHQ5T53JVFNNW+fA==
+	t=1796739269;
+	b=4DRkOmj/YJaJxlmLL4FKtNqizdCwjY1tTX1Xs+kV196ycA7Hs/8eqYopyYh0MI1YlBEX
+	 ru/PCiw/m5EjTr/Ac4HbMs1J5JM383k7v13b9XKdzcxi3BnqpoBvOa5vhCQMR0W/SOeDo
+	 7DHqjildfXFGOZ8L2SGgWbhN+CBkgIh0NHvYokzRkhyBdsdOD0PrLGLvL1DjQj8qmjFqx
+	 eQBpUrbOboIa9L6XVfkx/nDR9rWVdhlqJclNg7uUPIfvUeves2laxkOBrU7kLjSt4mWLS
+	 Cf9CQh7C9S40CFK/uzXoLQ+kioMCJgk9f+Al9Jibp28E+Z0bL2hQgCyFMZkS2IkO59w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739212;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=8zZzrDc3KdvVyyGoYOAKnR3mHy6sIuXjyDAUiRd0kow=;
-	b=Z8NEdeLlwDIg9qpx3nwUrg83n44Bi2AR5dZdDdbI5QFye/JPsijoUHH97p5tngMXg59K
-	 KtWulvWrYHXMjye1LI1zNJbNpYcTUky7GzuP5gPqioO56IlHWibrRmPEI0XGlsfu2YEGZ
-	 H99SVXDq7ulmOLvOxBCLeBSOQUtRElyaYYbXtrWi+WianYMqkmzXpA6hCHKXfIbRt/WQ5
-	 tklddMv+es9PmAZlatGluCmxYFk0Pun/Y3O04rW/dhLEyEO+mlEJxu8oKpbKbJiFypScy
-	 GcA+IpxrDVRKcoJd6JLzP5s4JjKZdtJWki5YQDF50psiiL96XL+8sNB+9FJ8fMBD37Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739269;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=4Zs/P8XXBrbIsoR8/vFR7ipWXPV+kWo5xK0roj6bm7g=;
+	b=5oCDvHU0ISMZA2argXvKmy9mPV/u3da1mk7tOn8VzINIGM0UclljZem0EVFvKHtUb3Kx
+	 VcrQl3nx4vjWrxovqEvpR5eX1itz03MS1mPgaRPVQJLltY7Z9tyaedqk6xZcf1xwfMY1p
+	 7iKnUx6CpethME/+uDSQWvFwEBltudHG4PQbKUQO6PBPajKZHQqAmILS9KXC+QWvSsYUG
+	 Q8zmV5nMIwipp1CAayj21xi5YzHkt3vAAwLmFuWI6P3wo6Kh9MiKVkEV9lPuYnL3v9HKZ
+	 efya7JO0vmtOOATf+Jc9rPMXJOxqsWva/ucqFdu3w6v4yR1nAcc1U6m/7MOFS4dZC8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=FPYqIzIy;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=8bytes.org;
+	spf=pass smtp.mailfrom=8bytes.org;
+	arc=none smtp.remote-ip=85.214.250.239
+Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B63E0606A687;
+	Tue,  8 Dec 2026 14:14:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B63E0606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
+Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60443606A688
-	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 14:13:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60443606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=FPYqIzIy
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-92123f02faeso52943356d6.1
-        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 06:13:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796739211; x=1797344011; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8zZzrDc3KdvVyyGoYOAKnR3mHy6sIuXjyDAUiRd0kow=;
-        b=FPYqIzIyrar+aK1ekcPgT/oxihMYM2RJqYLtfxl1ooDg+neiu6cQb8iiQT6DZ7JWOR
-         xCr4IjSJzHvGHYUwOTDndhFK3LCTKA+iynWJhDLUQV5OnzCC7vzRCrPHSHLPsHZQeAcT
-         9ia3HEvR1nMdYDEPRXtsNXZbKDFI1ltSWSiSC7wm4rwLMHjR6foo875CmuhAnBq6xVAW
-         xfZw7wD3k+cMUpUv9dJVrqADK4qmrVbxPutukxrnEb023wAZwqjYF12Q+pnNAV6ajRcG
-         O/aAte51HYcEORvKTmgz8BAgXM82OD9zBnj2HzSFnQSNHcd68S4c5s9KQhepWwtUkNO5
-         SS4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796739211; x=1797344011;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8zZzrDc3KdvVyyGoYOAKnR3mHy6sIuXjyDAUiRd0kow=;
-        b=AVxZYWOpHwiy7sT9fag3X6jm8h+oMMMMTKrImlc9H+C2LIjVWK4TTFhf8/kvFLE2ZY
-         kuoQMnreC830XOEwjr5z88utgTodIWUBVjwQWFQxIiawCJzoZs1Rn6f2q1VZWN8O1nwP
-         r5ZzHmOJEkHz8dp3O3SOSx/SvVcRwaI/vEIXZRBmmO20WNqEl0D5o7GtO8SCxBCMQFdI
-         lzJSk5vuGek20XsJkM0HdFQsgX81qMgRyl0NZUAIByJjBRe9r04uly2jwxYGfMCS+T24
-         ZwqX2YcoC9sBFmIXXS2bo85uIc+aMqEe5LG84oni5rhfSz/8AyJsT/tB+7G7f/OilWWw
-         GG4w==
-X-Forwarded-Encrypted: i=1; AL+hErHdfvivrBuemlf9r8LjZgf60mgFMKN6wuQugxXBlvqMB8MdVtdNebwRQHOuOjIIAeSqKdI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5enc4+66z7hpjvQ9NiqonhjrqeL2nvb8xUlb9WEekRaJUPxxq
-	Paoi4YCqbUpVFzGXTKrECGteLpoCx9loXARuvG5ou4kTgy51RFsQ/+Cs0VSTYbEhlGA=
-X-Gm-Gg: AZFdTZdhMYQQzJp5q5T3kf9UOIcUcNEXd8MitvIXUQxa4ZOkwgXTyZH5Vuv6lOysmzw
-	ROHI6eZMM+yhkgyqNblZPkjJ1dhDEGvqvqOCmdUmOdArLRjxLP222DdXXCmVxH042uw2/pxO+Vg
-	fp1KuMar/gvzboCpCCI1gmQhbkJiVAQWmztInFcrFnDaaKpDMNZx7T8JIAlyA0Xpv28MpNiVWxe
-	9wz+VaTbfVqwP3f4mibPEc15KjmSJq5wHZqYCm8DomUo4f2qUMoIZYnj0vB1rgJ/jo8oeAfYIDt
-	ld35QTP7xmeOeZhZTopxaNIZMmonULYPoz/827KMseNbabNyji0blEu1W9DHjwjXsJfwcVgJVG3
-	oyDt4F9ooezyNRaT+uqnzCiyCbj8EMYrDg2wgT8DsZsYZpkE94MTnimJMuMerbwb1HSxbue3sUl
-	hHcxiiRHmhza2LjMljesEpA9OfBe9+Ozig0GJJDyZWjderYFUnvQK89oKfLUmQl672W9SFri7Uj
-	MWQb5C0i85a9jiPF8Tvv4LVXTXaMhDNDXwlyeOM61ImepG46D5HlOUmkE53Lwl2Up4ikJ3pIyBH
-	MqWtnHOI2KWYrjdzh5B3w6QHw5k6eWyZpK0KilRjOAMXbJNz/1yVGPgXqbQ6VZqPMluf7lqe0bt
-	rBnt+fwRF
-X-Received: by 2002:a05:6214:1d2c:b0:91f:808:3ca3 with SMTP id 6a1803df08f44-921e23b8395mr213859086d6.1.1796739211340;
-        Tue, 08 Dec 2026 06:13:31 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e24efsm115132816d6.6.2026.12.08.06.13.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 06:13:30 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xavwg-00000003Wwp-0o86;
-	Tue, 08 Dec 2026 10:13:30 -0400
-Date: Tue, 8 Dec 2026 10:13:30 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Reshetova, Elena" <elena.reshetova@intel.com>
-Cc: Alexey Kardashevskiy <aik@amd.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-Message-ID: <20261208141330.GX1074888@ziepe.ca>
-References: <20261123083337.2731019-9-aneesh.kumar@kernel.org>
- <20261123152738.GF179082@ziepe.ca>
- <yq5ao6bd9tb5.fsf@kernel.org>
- <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
- <20261201133245.GE1856591@ziepe.ca>
- <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
- <20261207135024.GN1074888@ziepe.ca>
- <IA0PR11MB8302F3D11CD443B517AD8A4EE7562@IA0PR11MB8302.namprd11.prod.outlook.com>
- <20261208134037.GW1074888@ziepe.ca>
- <IA0PR11MB8302692E1DBE7F9A92462622E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
+	by mail.8bytes.org (Postfix) with ESMTPSA id 30123244ACE;
+	Tue,  8 Dec 2026 15:14:27 +0100 (CET)
+Date: Tue, 8 Dec 2026 15:14:26 +0100
+From: =?utf-8?B?SsO2cmcgUsO2ZGVs?= <joro@8bytes.org>
+To: Paolo Bonzini <pbonzini@redhat.com>, 
+	Sean Christopherson <seanjc@google.com>
+Cc: Michael Roth <michael.roth@amd.com>, 
+	Liam Merwick <liam.merwick@oracle.com>, Vishal Annapurve <vannapurve@google.com>, 
+	Ninad Naik <ninadnaik07@gmail.com>, Joerg Roedel <joerg.roedel@amd.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
+	kvm@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, coconut-svsm@lists.linux.dev
+Subject: Re: [PATCH v5 7/7] KVM: selftests: Test the SNP APIC-ID-list GHCB
+ request
+Message-ID: <axgQdZX9d_TedhUZ@8bytes.org>
+References: <20261208140420.2517613-1-joro@8bytes.org>
+ <20261208140420.2517613-8-joro@8bytes.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -127,65 +57,43 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <IA0PR11MB8302692E1DBE7F9A92462622E7562@IA0PR11MB8302.namprd11.prod.outlook.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261208140420.2517613-8-joro@8bytes.org>
 
-On Tue, Dec 08, 2026 at 01:54:31PM +0000, Reshetova, Elena wrote:
-> > But, the main issue is the above API split. Either you make
-> > /dev/attestationX properly independent from the VM, or you disable its
-> > functions when a VM starts to prevent corruption. You have to pick one
-> > or the other.
-> > 
-> > Given the triviality, I think everyone should do the first option so
-> > we have nice sensible APIs.
+On Tue, Dec 08, 2026 at 03:04:20PM +0100, Jörg Rödel wrote:
+> From: Joerg Roedel <joerg.roedel@amd.com>
 > 
-> I think I will have to do option 2 anyhow since once I move
-> measurement
+> Check feature discovery through both GHCB interfaces and verify that
+> legacy SNP guests cannot invoke the event. Measure the BSP VMSA and
+> associate it after launch finish succeeds, as required by the SNP
+> vCPU state ABI.
+> 
+> Create vCPUs with sparse APIC IDs and check every descriptor entry and
+> the bytes beyond the descriptor. Verify that zero-page queries and
+> one-page requests at the 1024-vCPU boundary report the required size
+> without writing. Cover missing RAX and invalid buffers. Request eight
+> pages from a buffer with only one page mapped to verify that the request
+> succeeds when the descriptor fits and fails without writing when the
+> descriptor needs a second page.
+> 
+> Use GHCB protocol version 2 and a VMGEXIT memory clobber so the
+> compiler preserves access to the shared request and response. Use the
+> standard test-data allocator to keep GFN 0 out of the private launch
+> ranges, and pass the vCPU count as u64 to match vcpu_args_set().
+> 
+> Sashiko flagged the variadic type mismatch. Codex assisted with the
+> ABI review, test coverage and build verification. The test built with
+> GCC and Clang. Runtime testing requires an SNP host with /dev/kvm.
+> 
+> Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
 
-So you want to block host audit? That seems like the worst option and
-TDX will be deficient compared to other arches..
+Actually this one also got:
 
-> digest to be provided to a VM per TDI with VM provided nonce, I have to
-> bind this mapping in TDX Module. And once I have this binding, it does
-> not matter that the interface host uses to request measurements is
-> the same,
+Tested-by: Liam Merwick <liam.merwick@oracle.com>
+Reviewed-by: Liam Merwick <liam.merwick@oracle.com>
 
-The binding should be established directly:
+on v4, not sure where this got lost... Sorry about that.
 
-1) host creates a pdevice object representing the PCI function and the
-   SPDM session
-
-2) VMM creates a vdevice objected based on the pdevice from #1 and
-   associated it with a specific VM
-
-3) guest through VMM requests a measurement. VMM translates this to a
-   vdevice and triggers a measurement update for a vdevice. TDX module
-   knows exactly what VM, vdevice, and pdevice to use from #2 and
-   updates that vdevice's digetsts.
-
-   Since it is all tied together with secure information in the TDX
-   module the digest always reflect a legitimate fetch for that
-   pdevice, for that vdevice.
-
-4) guest requests digests for the vdevice through a secure channel
-   and verifies they match what the VMM returned
-
-5) host requests measurements on the *pdevice* and no digests are updated
-
-It is logical and doesn't comingle things that are unrelated.
-
-> digest is only going to be updated if VM asks for this measurement
-> (per measurement provided nonce).
-
-There is host provided measurement nonce too.
-
-> I also find this option stronger/cleaner since it does not rely on
-> host indicating the source of the requestor (host vs. VM) but on TSM
-> knowing for sure who requested this and what action should be done.
-
-How does the TSM know anything without being told by the host?
-
-I don't think there is a strength issue.
-
-Jason
+-Joerg
