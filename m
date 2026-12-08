@@ -1,57 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688318;
-	b=vDWCDCbM+LN84hzSx996GJN8diV0udtdpL24Tw37Aai90MOr6g3ET4DRd7JlSKhCfSUl
-	 uEYKkvkgtnTlu0ux7akBZ8TTPmtknQlLxPJL1zkoydRyKkyYRgjO6bfwjzPMV+lHDPzyt
-	 O/G1JTk9iKeg0TZBmpbJ9wbWVBddfLPgyjiXpkf2cRcU8GQ6ez5q65l8U9IvSD/pBHrE2
-	 RCaDwrMrqUPdvClaItbqhQA8OP4D9X6LTkSjc+xFMeukFxgC+mgbOOJoG4lWjtS9Y2Rjn
-	 +Te5evq+kyVfDxe0kQo16ebrSpRwpwb9yXw0Ds6nQ4nJwngeIs+HSPOcg6x2rwvoLFQ==
+	t=1796688610;
+	b=Dt/n6hy3H8E+TMtlXy7WqH+tDQFG8sevMVeJXnG4Oetot+2OlGuNinnHLu+ayupTSl1H
+	 5ZWrwGVebTDvn/Mq3VyKjtnX38jAODBTbfA1saWWH0aXee2KmN5GcBbKcMjDJFLY6QwOf
+	 uLjbkRLiKl1vao/25zv5gDn1yYAB5BdQrU7pffUobuCp4IkO1w/F61z/BHynxVeus+qim
+	 1wgERIjueP/TVMbbmiQQVU6JyM+dKuaUQs+BskpFHVHjg5XfmtU1O4uPXAH4mfCobBmV2
+	 +uCKyP4f7herXK4H/dj4A0r1Hym317kgVC2LCInq0A4CuZBQ5b4KdYn1ubObAUi05Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688318;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=UVwtu5ocRLRcnYatsQcA7hjT2N23MeK+NapOsW7mqQs=;
-	b=rBFW+LA1XCT3O/3WDOFO67eAFdhYmIBJ9K4raT+PCTkbUZXZNOQoC4bTMoZrNWtmHcMS
-	 N5ffGD1IZ9OFRIazU4X4RdgYwVUfFwfxdqNiaax3WCYckMrXEUPV6rMYceqxyVI2hcy9K
-	 68qkPqVWbVUHy1H1vS2/oZN6jJZHdjQScPTwrpR+3FpFzL1Nnu7PLtQkwe3JCtXC3KN7j
-	 2uB+F4I/4dgnxg9Ml+5PWMUrdqJOnNG3y4I0Y09XkOsDgZco9IocW6MuXdktKYzKTdQ8A
-	 3kM0J+K6dftRBt+YpSeYE29xuy961A4V/MSA4zQ1jJtHN0kxzHLCDfsWdk3hlOPFnRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688610;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Reply-To:Date:Mime-Version:X-Mailer:
+	 Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=skRA+gqdUREvUYdFoIJQ+e1tobOHcqAbc4u9x5T0zR4=;
+	b=0LSUnGUopaDG8vzaLicwX56GJFBBYNUl+qL6+2FJTUFayJmBWtBYpAl5vZjwksS3l057
+	 4e2RUhpxAVemNqh9sc63DXXLRNEBBroR2H7X7WJw2Dv5Y8FdCh2whjcuIjm/x9Zz27PwD
+	 uqz3U1EwmCOYqwwZ2plNaSLMsHvLpcJPFCzsK420jNPyNMyk1J8nr5cfK3P6MWX/+8UBh
+	 aTkGEZACzfExRhPdi4d3Mm0oNba51tNE7jYkt/swtY4Xlml2/aJhtSy/4IJYoslMat4vO
+	 xl4NOYILOhxJEuVjlZ5ECHQegxvzFLVcCEP5tPpzn34G8dpSGr3Ar1ZrcNKT9wBF7jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDJLF9ij;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nvLXjLb7;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0632B606A31D;
-	Tue,  8 Dec 2026 00:05:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49069606A32F
+	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 00:10:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49069606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDJLF9ij
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7A741F00A06;
-	Tue,  8 Dec 2026 00:05:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796688317;
-	bh=UVwtu5ocRLRcnYatsQcA7hjT2N23MeK+NapOsW7mqQs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GDJLF9ijBfQgzgoXNDAayEnalFL7Bc5QzRzqZkcCCzGLLTmBZKKixcdW+9FtnOvhJ
-	 Gg/sax6D2AtZZHrI33h5ldX1iPzc6U/z0eYMZdvf1X2c2gNywF/6y71zriCgSW7113
-	 fOuYbLoCaFSnS85mP7WSnEBu0lroO4Dml2bEF7qNJFC1lHiTYfexFCAr5KX7U7ThAc
-	 J+uWjLOcUf0TfK4d0RQ/3TEhT1asotBpV3UnvnjO6S1BSjeFD2d13jCEor7aykVolZ
-	 l4BAlnj6nZAwLQruFsUVRsXXr0PRDvBLDsF+kvhrtSkiAJoRb9lmhMfaF0qUvf8Y4P
-	 NKgxsNfXYJglA==
-Message-ID: <sashiko-outbox-255431@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 24/34] gpu: nova-core: vgpu: add GSP plugin
- communication buffer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <ed9770a31c2ac35e6d71a8e1f02529b468e4a3ef.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <ed9770a31c2ac35e6d71a8e1f02529b468e4a3ef.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 00:05:15 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nvLXjLb7
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f03a137f6aso37641765ad.3
+        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 16:10:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796688610; x=1797293410; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :reply-to:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=skRA+gqdUREvUYdFoIJQ+e1tobOHcqAbc4u9x5T0zR4=;
+        b=nvLXjLb731sh7kA5l/HYAA89pE5bS8p0yx9xIEHzjOpi3yVmInT2OpsVOOmm4NZDto
+         e6ZMnP8sDkPczBiLdoPhWf9AXffeDi2okmsKrRm/o2rRmulDFnW+uwJs69zZJXTrOI38
+         20i1pAd8FFVEnehZ5Q8tynJ9k3jFZzdkuEPL71Pm+EDImI4uOKe8eNYNp+aTB9UFr3hy
+         POymFDE0s54nMSgmcc1bq4+Xml2NsMldlmZ1r2MdGVDct38vslz45lVrnCLVExCPc9Th
+         fKWTdnjlyRR4Nu15er/eiBD9uAs1/fpwXB8I2RzgL9O3mFFieUaDxEFt1QE6/Kvp/PO8
+         j1tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796688610; x=1797293410;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :reply-to:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=skRA+gqdUREvUYdFoIJQ+e1tobOHcqAbc4u9x5T0zR4=;
+        b=ZTQLBUNfw/fHGoFPiI3Fg4LLkVD1wlmWmu7u7Fou5kFNcmVfuQIW8PUhmbJITsSw0k
+         RMb9EqmsapLxZ1RJMai2vnRXS5ce13UD5riTohjbCrq18oA8ng/jCWwGVhbL6491M0xK
+         FZci01DqcSbRT46keQNZ7ynA8uHSnCJogEhsLS+aitZ8IT7HzSYQe5SRUo9YmM1J7B9B
+         0G+jnu/5K94tUH+9QXMKyVzuAd8JEVC63YVfAEqoxFmA19nI9UDHYpwIHs/UpfnEZrbM
+         xnb90dTZwHMemRzVmf+i9/fRTAObpjlrnaDV0f2RCcpOv514cfRtIZqwOtXpnq4aPKFi
+         kVTg==
+X-Gm-Message-State: AB4q+uEw5Eod4cM6EsMvPfiiVN8scCMUC3/FT6L5eObKZ1YvQt6Oj8WP
+	chM25YM4GhslYnqPTkCAg0LLwxvDUH75M/ss3+8j6pcMyfjX/ncDD1EPq+s/7vbLvlx2dt+D68U
+	3nswAkQ==
+X-Received: from plbkt8.prod.google.com ([2002:a17:903:888:b0:2e8:44b9:5c18])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:298b:b0:2eb:1dd7:3aa4
+ with SMTP id d9443c01a7336-2f1ba184575mr116523385ad.34.1796688609334; Mon, 07
+ Dec 2026 16:10:09 -0800 (PST)
+Reply-To: Sean Christopherson <seanjc@google.com>
+Date: Mon,  7 Dec 2026 16:10:08 -0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,121 +75,50 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261208001008.76958-1-seanjc@google.com>
+Subject: [PATCH] KVM: VMX: Don't WARN if APIC access page isn't backed by a
+ refcounted page
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ulfar Erlingsson <ulfar@google.com>, Stefan Teodorescu <fane@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] nova-core: CommBufferRegion::initialize() leaves host_info
-  and response stale
-- [Medium] nova-core: CommBufferRegion::new() maps unused 2.5 MiB tail
-  into BAR1
-- [Medium] gpu: nova-core: missing BAR1 posted-write flush in
-  initialize()
---
+Drop the WARN on the APIC access page being backed by a refcounted page,
+because as called out by commit 65af5b974fee ("KVM: VMX: Re-pend
+KVM_REQ_APIC_PAGE_RELOAD if getting backing pfn fails"), userspace can
+muck with the VMA and point it at arbitrary memory.
 
-commit aafed4b165e0959fdbe8a594057a4517978c4e0e
-Author: Zhi Wang <zhiw@nvidia.com>
+Fixes: 93091f0fc7b7 ("KVM: VMX: Use __kvm_faultin_page() to get APIC access page/pfn")
+Reported-by: Ulfar Erlingsson <ulfar@google.com>
+Cc: Stefan Teodorescu <fane@google.com>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+---
+ arch/x86/kvm/vmx/vmx.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-gpu: nova-core: vgpu: add GSP plugin communication buffer
+diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+index af52568b551b..63c96e6e372e 100644
+--- a/arch/x86/kvm/vmx/vmx.c
++++ b/arch/x86/kvm/vmx/vmx.c
+@@ -6953,10 +6953,10 @@ void vmx_set_apic_access_page_addr(struct kvm_vcpu *vcpu)
+ 	/*
+ 	 * Do not pin the APIC access page in memory so that it can be freely
+ 	 * migrated, the MMU notifier will call us again if it is migrated or
+-	 * swapped out.  KVM backs the memslot with anonymous memory, the pfn
+-	 * should always point at a refcounted page (if the pfn is valid).
++	 * swapped out.  As above, userspace can muck with the VMA; don't WARN
++	 * if the pfn doesn't point at a refcounted page.
+ 	 */
+-	if (!WARN_ON_ONCE(!refcounted_page))
++	if (!refcounted_page)
+ 		kvm_release_page_clean(refcounted_page);
+ 
+ 	/*
 
-This commit adds CommBuffer and CommBufferRegion to describe and map
-the vGPU GSP plugin communication buffer through BAR1, check the plugin
-boot-ready marker, locate the plugin log regions, and initialize the
-control and response regions.
+base-commit: 73babb8397f9ace7df58c591966e11d176edb5d3
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-> diff --git a/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs b/drivers/gpu/=
-nova-core/vgpu/gsp_plugin_comm.rs
-> new file mode 100644
-> index 0000000000000..5aa98fdaf7b9b
-> --- /dev/null
-> +++ b/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs
-> @@ -0,0 +1,247 @@
-
-[ ... ]
-
-> +    /// Map the communication portion of a plugin management heap.
-> +    pub(super) fn new(
-> +        bar_user: &'res BarUser<'res>,
-> +        mm: &'res SharedGpuMm<'res>,
-> +        management_heap: &VramRegion<'pool>,
-> +    ) -> Result<Self> {
-> +        let region =3D management_heap.subregion(0..u64::from_safe_cast(=
-size_of::<CommBuffer>()))?;
-> +
-> +        Ok(Self {
-> +            map: CommMapping::Mapped(BarMapping::new(bar_user, mm, regio=
-n, true)?),
-> +        })
-> +    }
-
-[Severity: Medium]
-Does CommBufferRegion::new() need to map the entire 2.52 MiB CommBuffer
-(644 pages) into BAR1?
-
-Only the first three 4 KiB pages (control, response, and message) are
-accessed over BAR1 MMIO; plugin_logs() only slices the physical
-VramRegion, and the remaining 641 pages (including the 2 MiB migration
-buffer) are never touched through BAR1.
-
-Mapping all 644 pages permanently pins ~121 MiB of contiguous BAR1 VA
-across 48 VFs instead of 576 KiB, and amplifies synchronous BAR0 PRAMIN
-page-table walks by ~215x per map and unmap under the SharedGpuMm and
-BarUser::vmm mutexes (~18k BAR0 MMIO ops on map and ~10k on unmap per
-instance).  Mapping only the 12 KiB control, response, and message header
-while keeping the full VramRegion for plugin_logs() and compile-time
-offsets for initialize() would avoid this.
-
-[ ... ]
-
-> +        io_write!(control, .migration_buf_cpu_access_offset, 0);
-> +        io_write!(control, .is_migration_in_progress, 0);
-> +        io_write!(control, .error_buff_cpu_get_idx, 0);
-> +        io_write!(control, .guest_rpc_trace_buff_cpu_get_idx, 0);
-> +        io_write!(control, .attached_vgpu_count, 1);
-> +        io_write!(control, .is_gr_init_done, 0);
-> +
-> +        io_write!(control, .message_type, 0);
-> +        // Replace the boot-ready marker with the initial RPC sequence.
-> +        io_write!(control, .message_seq_num, 0);
-> +        io_write!(response, .message_seq_num_processed, 0);
-> +        io_write!(response, .result_code, 0);
-
-[Severity: Medium]
-Can CommBufferRegion::initialize() leave control.host_info,
-response.message_seq_num_received, and the rest of RawResponseRegion with
-uninitialized or stale VRAM contents?
-
-When a vGPU instance is destroyed and a later instance reuses the same
-management heap VRAM slot, nothing zeroes or scrubs mgmt_heap before
-initialize() runs.  Setting attached_vgpu_count to 1 without initializing
-control.host_info, or leaving response.message_seq_num_received and the
-GSP producer/status fields stale, can cause the GSP plugin to fail
-initialization or RPCs if it inspects those fields.
-
-Zeroing the 4 KiB control and response regions before populating the
-control fields would avoid exposing stale state to the plugin.
-
-> +        io_write!(control, .version, fw::VGPU_CPU_GSP_CTRL_BUFF_VERSION);
-> +
-> +        Ok(())
-> +    }
-
-[Severity: Medium]
-Should CommBufferRegion::initialize() flush its posted BAR1 writes before
-publishing control.version and returning?
-
-BAR1 writes are posted asynchronously, and initialize() writes to the
-response page (offset 0x1000) immediately before writing control.version
-on page 0 without any BAR1 readback.  Because the subsequent BAR0 VF
-doorbell in PluginRpc::rpc_call() uses a separate register path and does
-not flush prior BAR1 writes, the GSP plugin can observe stale or partially
-initialized control and response fields.
-
-Commit "gpu: nova-core: vgpu: add instance boot" already performs a BAR1
-readback in clear_plugin_ready() for the same reason.  Adding a BAR1
-readback after the response writes and after writing control.version (and
-similarly before ringing the BAR0 doorbell on submit) would ensure the
-writes reach VRAM.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D24
