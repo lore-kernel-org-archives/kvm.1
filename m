@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697063;
-	b=JNTLf2mJuc44C7JsWpPS3jEcw0ILtrXnGZHJZAQqJNG+hKB2yt2YqXsp2sRcr0WlmSC6
-	 PJJSygWr3S6M+8Q/+/dUaPLilHtXUudgKhDjnso0L8Tc9EVrGT6b5QYi5tVlcn7igaf8x
-	 /OURDaZ0SJ36+lft19+6qTiLTKseX5sPfYsAwjeCFkJRHkKjBAaoNzDO/5duu9A1ZHZxr
-	 rGuulneLyQvUG7b6CvtSys+aGdkn08rMnvU2tOHu9891qp3Z9+Y7+0SkFGmNagGXUQOHm
-	 sHwW+gjnBHTUieoSlW5oXKU0J4P97h7RuKSw1sBxWaLi/L0NexeM5+NiMFJaPP1R7DQ==
+	t=1796697826;
+	b=0M6I8mCpWsFd2WJjwmwJR0f3JEKalfEYDyWODidcMVo0iQSlpu0nfnqqJc7jg+nLSFXd
+	 RXcp/6LhZXVpQEY3yIM0/tibMr2dh0CQC1AHHzkb4tmMnqxu2cDW1Ei6kXNQe0QnanFD4
+	 FQRREiKfGFY9vYG5DhbI6Ni4YKVp43/R3zLEVUDaZWsqt6094F6ous3hh2jplLAQXL/SH
+	 kKRuZuSl4w92ymYO3vbnQtO1Q2g9/etMimpTToVr7IqCuRQxlsMxCI/X4Yr/yTpFiGOH0
+	 I4mMSS76I6Gb9Ud/AwE83ZoGdyzxCIGLylsmhpMkJhv0uLTncxzwwP/2VD1+/uDvQXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697063;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=V93pr2xjqzl4Wx2o1z8/uLefkazHVwIhtoVrVKoDjaY=;
-	b=sPUMTKw6Y5w8q2LLHjl5UQPphprL4SnFOnq/ZLy9rzD00+lo+ZRcqIBOHzhRa7XlBYNp
-	 CwC0OH5l6A3alHQbJ1GicXyhe1IrX5Jio6LvE3WgjmOn+ycy57XCz9HGfp8YaqBjDKRN1
-	 Mvjog3KX3eujWk4st08/bKrozd24561tlMF5FqrwM49hMi8kwOiJBL3ONI/EwuYrM1qN4
-	 8I6JN8gWnPP1TQ9DT6mLbVAeS6XWzHtXtLuUiFm9kDuiVHOky3KXpvz7UOHPMpOOQKGPV
-	 cWMe629GSmpULPxCT1TehiGMVn7rmrA/OmftYvR6pF8n59zBosLddT5WbmJpPHiMrOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697826;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=26eyt89mk1MHzw6sr2OyV8OBLebPhqQK3at3Z/aNQt0=;
+	b=xKqSNgrc6u+p5jHhO8Xm0VDIh/zKMU2NAtzqFm2hShHO8QrJPxnQGjGNjSeddcbyzBix
+	 38hBN5V+uSmzZrxBFbSWxe2wrGtmJFSeLdJqpArkZHqlSHPf5jVmg1DozEXUthEc+wmBW
+	 BWyvPpJqCxmRsnVfDH5vx9yfxV2Dn6pJJXiZ4n/am3H3g/0X0f7o45YLEJnghUwF4k92W
+	 rF2DEhj+gmWIkAqyLNxw/dTihSmGSivsHIkDAtzmEaLWSHP+K3/HDNeHCIb5nqZ+nbD3s
+	 l3lkpspQpDUJ4likxeSTvaTFtIR7xbetsiNXQ0PBP1aCrNydSXi1h3l+ssmxQLy/P+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGaU+cPg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4948A606A31D;
-	Tue,  8 Dec 2026 02:31:03 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=oxACWHD0;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D8B7606A699;
+	Tue,  8 Dec 2026 02:43:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D8B7606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGaU+cPg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40B4F1F00936;
-	Tue,  8 Dec 2026 02:31:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796697063;
-	bh=V93pr2xjqzl4Wx2o1z8/uLefkazHVwIhtoVrVKoDjaY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VGaU+cPgulo86RMxbgwpCmHXqcTFrs/oyV7q4WoMmzHHY/OCGWAwIje/NnYramE/F
-	 E6RjPaqpujgDO9abrWJ1QfczQaYMiM8pd8OQZ9huPv8NR15lrmzgRpGscogzQH4BYZ
-	 b1f3WI1fzwYLOA+vBINYPun7CKoYvl04gD6+1o6N2czrtBCdcTO5ArTQ5cBb0G7he2
-	 kklvAGDVugXS76XWaT1iI66teZiwJKKs0Xw7rQQoFO0mBHUBoC/MjRENglSwErhC87
-	 Aik30D2a1pltkBFR4Jlo07zLOwtFDrXokRePjYMRCO146GNC3UeHEuLkU+X5pA4WDX
-	 HOHSylrZBbdpQ==
-Message-ID: <sashiko-outbox-255642@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 30/34] gpu: nova-core: vgpu: update the GSP plugin
- BME state
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <d87751284e0ffe7ec3f2c39bc0d231a63eca1f04.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <d87751284e0ffe7ec3f2c39bc0d231a63eca1f04.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=oxACWHD0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=oxACWHD0W4dmAJ/E2TMLK75TEzUOSpJMEL5jLimlyn1LgH1lTrrZIsV4sFxCtC8VxGGI4tos121Uy
+	 INN22hy0EuuGgxuEK0FwSyFsGLoly8hVjr4bj91Dv3HKxXIq0IVGY46gSqFMPm8MC52X+p5Csylkan
+	 X+xlEgx9fm+nvVBA=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b176ed8e94-be54d;
+	Tue, 08 Dec 2026 10:43:36 +0800 (CST)
+X-RM-TRANSID:2ee56b176ed8e94-be54d
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b176ecb225-12f1a;
+	Tue, 08 Dec 2026 10:43:36 +0800 (CST)
+X-RM-TRANSID:2ee96b176ecb225-12f1a
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Jiaming Fan <fan.jiaming@hotmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Yunjian Wang <wangyunjian@huawei.com>,
+	Zhao Gongyi <zhaogongyi@bytedance.com>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 0/2] vhost_net: do not spin on TX errors that a retry cannot fix
+Date: Mon,  7 Dec 2026 18:43:20 -0800
+Message-ID: <20261208024322.10786-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207085801-mutt-send-email-mst@kernel.org>
+References: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com> <20261207085801-mutt-send-email-mst@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,63 +82,40 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 02:31:00 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] gpu: nova-core: missing BAR1 readback in submit() before BAR0
-  doorbell
+[Resending with the lists on Cc, the first copy reached Michael only.]
+
+On Mon, Dec 07, 2026 at 08:58:01AM -0500, Michael S. Tsirkin wrote:
+> So we are trading a ton of performance for ... what exactly?
+>
+> You send a ton of bad packets, break your networking. Why is this an issue?
+
+Fair point for patch 1. It costs throughput in exactly the case the
+retry was added for, and the case it fixes only hurts the guest that
+sends the oversized frame. As Jiaming pointed out, Zhao Gongyi's tun
+patch [1] makes tun reject such a frame with -EMSGSIZE, which both
+handle_tx_copy() and handle_tx_zerocopy() already drop. So I will drop
+patch 1.
+
+Patch 2 has no such cost: -ENOMEM still falls back to the single packet
+path, and only -EINVAL/-EFAULT from vhost_net_build_xdp() are dropped.
+The reason I still think it is worth having is that the same malformed
+header is handled differently depending on sndbuf. With a limited
+sndbuf, tun returns -EINVAL and vhost drops the packet. With the
+default unlimited sndbuf (XDP batching), the descriptor is put back and
+retried forever, so a single bad packet, e.g. from a guest driver bug,
+stops that TX queue until the device is reset, and the worker spins
+meanwhile. The guest only hurts itself, agreed, but the batching mode
+should not turn a dropped packet into a dead queue.
+
+If that is acceptable, I will send v2 with patch 2 alone (also fixing
+the missing \n Jiaming noticed and the now unneeded vhost_tx_batch()
+call before the drop).
+
+[1] https://lore.kernel.org/netdev/20261129020508.70428-1-zhaogongyi@bytedance.com/
+
 --
+Haishuang
 
-commit 28a008364cdb4c066d8cb7ee7f6d02fdda3cac2c
-Author: Zhi Wang <zhiw@nvidia.com>
 
-gpu: nova-core: vgpu: update the GSP plugin BME state
-
-This commit adds the UpdateBmeState plugin RPC message and its NVKV encoder,
-and calls set_plugin_bme() to report enabled bus mastering to the GSP plugin
-after initial configuration succeeds.
-
-> diff --git a/drivers/gpu/nova-core/vgpu/commands.rs b/drivers/gpu/nova-co=
-re/vgpu/commands.rs
-> index 0b08eab900063..1a5cc1a35433c 100644
-> --- a/drivers/gpu/nova-core/vgpu/commands.rs
-> +++ b/drivers/gpu/nova-core/vgpu/commands.rs
-[ ... ]
-> @@ -245,3 +246,13 @@ pub(super) fn send_plugin_config(
->  ) -> Result {
->      rpc.rpc_call_nvkv(dev, RpcMessage::SetupConfigParamsAndInit, config)
->  }
-> +
-> +/// Update the bus-mastering state reported to the GSP plugin.
-> +pub(super) fn set_plugin_bme(
-> +    dev: &device::Device,
-> +    rpc: &mut PluginRpc<'_, '_>,
-> +    enable: bool,
-> +) -> Result {
-> +    let bme =3D encode_plugin_set_bme(enable)?;
-> +    rpc.rpc_call_nvkv(dev, RpcMessage::UpdateBmeState, &bme)
-> +}
-
-[Severity: Medium]
-Does CommBufferRegion::submit() need a BAR1 readback before
-PluginRpc::rpc_call() rings the BAR0 doorbell?
-
-set_plugin_bme() calls PluginRpc::rpc_call_nvkv() -> PluginRpc::rpc_call(),
-which runs CommBufferRegion::submit() and immediately rings the BAR0 VF
-doorbell.  submit() writes the payload, control.message_type, and
-control.message_seq_num via posted BAR1 MMIO without a BAR1 readback.
-
-Because BAR0 and posted BAR1 writes take separate paths, the doorbell can
-wake the GSP plugin before the BAR1 writes drain to VRAM.  If the plugin
-reads a stale message_seq_num, it ignores the doorbell and wait_response()
-stalls for 120 seconds before failing with ETIMEDOUT.
-
-CommBufferRegion::clear_plugin_ready() in gsp_plugin_comm.rs already reads
-back message_seq_num to flush a posted BAR1 write.  Adding an
-io_read!(control, .message_seq_num) at the end of CommBufferRegion::submit()
-would drain prior BAR1 writes before ringing the BAR0 doorbell.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D30
