@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.151.68
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.155.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796744444;
-	b=pov/2Oa5L6h0xLFW8m+P9S/IB4tFJUnPMqDLKZ6bLwTY6wpO7nKCkSgLAeDKhrs/CgwO
-	 0WlSF8DNSIFjbKdWCfgY37FL9cezvOq8PelOP2ohZmMEdaxMpCDj50AAQjpDSSCA3b/j9
-	 Gqz7WCRRjY12fVxndIVjQTDa/kufhQynckky0P/81NmUrMnlQctvlkuGjgfmv7cWPQlx3
-	 NPphigMVPUGBTOqbyYyAjr+IBebJ2Go9TMSnHpF4n6kV/R9obKC18e24r58jtlpxwQhkj
-	 pZYC1doQrwfNtZs69pX6S3asHt34tdPWi8muZlLAb8kk4U15aKhIk5aPstofsl6jrTQ==
+	t=1796744445;
+	b=vW3jW8LC9Jgf1uuxzVE9zxiVJ5f8v/jb4BubSq2PSK4SZSS7xJVBxwyP4FeEcegm0RSr
+	 jhC0MfA/KNysvxIPGQMcNTnw2+wjQKBD9JX1WlLD0j7oLL//MPuGrQ3XvRMQvXUBdTIEk
+	 v0nn/0zbIGPA0yWmgBgeAje6r4q1gUtLSqtri0RAHq6ugHadCwRS+pGkGVUknOg2EDgni
+	 lunajcCXcukofp9qBkL4OCodEAiaThtrS4Gtf6jcxuuRBPnfgZT9YgiPe4Hyq6aKKGuZe
+	 s0qxmxYK4xhK1YQfBB6tG2Sk6xy58j2jYS7f00pCmQsP3vMKlXMwsYm6kdCoNOdwmPQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744445;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
@@ -25,76 +25,76 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Reason;
-	bh=tZt9tI9n4n9luTLgT/pcRBpv+TNEWFskN3IyhH43aws=;
-	b=mODITVs2eNdwh6ksAm/uNMksrX7YYiZ/wXgJ59n5B9swD6VrbEFF+AJmRpfUWJjKUSXG
-	 R4Gc/4UlriG2NPyJFKozDqNX67H5gcK+5ANYAccexlex+Wy36E+Uq5GLQgfYe7jaTVx2/
-	 0K1S9Iy13CipHVoUh+iyC5HjNZdieOUG65WfFW0uro6m262i9w2REPIKYXr1CdyGvbyzM
-	 M2H5q257OeQM3VKi3rqngEmPJP36+hBNdbXZk+Vlq/FzUQ1fYx1UFI83eA/ywg0mIAcO3
-	 nvI9RfYK1bIeODRjmegEisryUHt4sCvM5YnWMI6emSmfi/8+V2Cp/G5wQwLN8j+C3uw==
+	bh=smIHLmHpmoE+hab3sIToLaEP8gTfoCI3hvYvF33uFAw=;
+	b=e7Ftf01hseOZInveEY3D/nKcPcCer7H0jijM5bZ3+eNHmpqaENJKHI7TR0PngQFSgcTs
+	 wnzQ5odB3rblHIBp9LDfHtHCx+wfjAXhto6VrRCFGEMc4k4wRbsw41BfGFMScOKNI5gP9
+	 cDW6AhL2Mz/Z2bD9lr17232nRkalG//93EF8HiwE1bHACPx25WYDJHmC34JNSPZHxSc4H
+	 0wzgAJBOnyHHxKwuD4kg2hYV/azAuW/JFRvUWb5TYNPI3wUBwGbh/0mmvX1rPz7s3UKA3
+	 9w4YZmpToUFoa3wOTzImSuldTkgp/TIpAwCBAQHfdrhR8dsRcxV1+qG2TYmBEwqRPfQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nutanix.com;
 	spf=pass smtp.mailfrom=nutanix.com;
-	dkim=pass header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=P3OxFMPa;
-	dkim=pass header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=Ym1Lzg0z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.151.68
-Received: from mx0a-002c1b01.pphosted.com (mx0a-002c1b01.pphosted.com [148.163.151.68])
+	dkim=pass header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=XVilvov7;
+	dkim=pass header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=bO6D7oWq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.155.12
+Received: from mx0b-002c1b01.pphosted.com (mx0b-002c1b01.pphosted.com [148.163.155.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC8B9606A33B
-	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 15:40:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC8B9606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478FD606A68C
+	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 15:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 478FD606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nutanix.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nutanix.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=P3OxFMPa;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=Ym1Lzg0z
-Received: from pps.filterd (m0127839.ppops.net [127.0.0.1])
-	by mx0a-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8Ekv80540495;
-	Tue, 8 Dec 2026 07:40:14 -0800
+	dkim=pass (2048-bit key) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=XVilvov7;
+	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=bO6D7oWq
+Received: from pps.filterd (m0127844.ppops.net [127.0.0.1])
+	by mx0b-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EjogH168056;
+	Tue, 8 Dec 2026 07:40:03 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint20171006; bh=tZt9tI9n4n9luTLgT/pcRBpv+TNEWFskN3IyhH43a
-	ws=; b=P3OxFMPa/O4DTBUX1Se47QDPYDJdif/BLcSys7Xt4G2Mr6px1VvQ6ijw2
-	49BI79zwhx8RaHn2JNEddwYAt78hW9qobSd8iUQlqc9pEeZqB8p3noHgukJSI0l9
-	mvg8DFUpLoFa+W1ZIcVWk7vgyKgpCc6xRxBZEM/6fVW56qGpk1rNYhlC7aXe9IIo
-	SwKg1iguWTXOVkH7ZM9b7lWThVNe40r7mjTRzpQdvPT6p4k9OhSpDYZbF9q8SnIs
-	CqlVXP31Rh5ZuSxSHaXdts0Qbl0xgLY0rSICJWqpiCB1Bi6i66l54LELs3M1FUAh
-	4uuupzRA4i+aRJV9wxTG1+5JiFzQQ==
-Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11020136.outbound.protection.outlook.com [52.101.193.136])
-	by mx0a-002c1b01.pphosted.com (PPS) with ESMTPS id 4jeggfgm1m-6
+	proofpoint20171006; bh=smIHLmHpmoE+hab3sIToLaEP8gTfoCI3hvYvF33uF
+	Aw=; b=XVilvov7n0Di2fizF8nIpXUqhssQ0rfUEF8d/EsIrHXBU7gaLMBEqmwqT
+	o707c64FqSyuz5IxpTbYpIttpcJjQEOr1cO7jFYBLUjs+2vpjp2K97Rr067NVI7T
+	gfJiaFivymp2Rryt7VkwGaheI6zdlht2QLKHPX9xK8VUICRKyLtwv9Ej/aTDV27H
+	xeQhP4AwsNjA3IVcKQ39CcJM0p4ksm99+kYhSmVY0/Q2cbNiYTDPRTCtFgZBEXLt
+	EEzTj2ti+6B8axmIQYirNsJQOicBql9kLua0H/5Exf6q6NWvUn+id96u8Bb4Romo
+	hxEEPQONojvxJSE1qR9UBwa5pkd+w==
+Received: from cy3pr05cu001.outbound.protection.outlook.com (mail-westcentralusazon11023088.outbound.protection.outlook.com [40.93.201.88])
+	by mx0b-002c1b01.pphosted.com (PPS) with ESMTPS id 4jdwrhuft5-11
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 07:40:14 -0800 (PST)
+	Tue, 08 Dec 2026 07:40:02 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MUulr7Qh+VS72ot68FaSMfJke+IpdFQYwTQByyoujJfuaa1JPV1ugiUGVxWmjbbO5v7WkIFYzXnMAdpKx/KlUQUiOEiJhaY3UKyJYnCIBfSCgE2vN+vK6EgiYurS0IKGpI/JRthUcDqt7qeqLqP8G2SCjR0CeAzl0H8yKteWTg9hkm97GfMpvDxgh/Xy801sqqrfBGeSsqhjNtuodFHiuKphtGy2Hsl16PYEqqHLSwF6VxkeYXJkph9+QsBHWFh4W9WP4Zvgx2vSulsu112YM2ykq0cj0Vf+y0cLSRsabpEcOiAzvencG9UmvVQQT2km4wzdJAPC3AZyWxM6Q+xm+w==
+ b=HFjR5LlkC/gTHYCDrLgUNWamv7D/oCZB3o4kBwSilQNfx3ggmimttFQTajkc28ZYvQo0HdeVQFh2HyHBQgfx6Vgam8MX5GdfP2N3fIIXyW4VmwL6AXjrFTXPnw6o0r45VK38aVRtKwwwqSBqGAbaATfFOPm4Uasij27tRZFPSkHutYLjoG1WSP4QSgRwzVJ9g2D9zZAd/rKD7WYGQBkSmRebLqwT+dSp002rTJpuSLitSdW8BhIQAq+0SEzCVUKJXIFCFrnDCB9RkyjIhvIrI/UL03PVzPRS6ysL/PDRxIAtXUhEnM2cjWKBIcoF6yz6kQyejtlaGZSP4gYIy5hCOQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tZt9tI9n4n9luTLgT/pcRBpv+TNEWFskN3IyhH43aws=;
- b=nXpA5f6Oj/a1r3TDJbhKk20u20MyY9fo3QEqonzwooG0wOAhVYvo3mcJFvePB6QJjPjTRctTKRBDXKnET07YdiZoTv7PinFWPQIOmx9K4fdvjmj6XKmfqzPZKGZIh3+WeIQfy6IivSM7bA3aAMdkodgahD5HsrR2pwjXjKwX6JtkrDZQVJIirn+Nr/aNe+uyUQqTohFpM9ERSro7EKMPpkc4v1cLbqvo5y7gejnBQLMuSN0+dccFQCOAvTMUAtYl6XP2bh2WS6PJ/gbUZBgoxFyVuiojZiJN8NKdg15BDhGMseNDAgY6w0rsRU0QyIEE5kHfuQP/JRVSf84J0YJzuQ==
+ bh=smIHLmHpmoE+hab3sIToLaEP8gTfoCI3hvYvF33uFAw=;
+ b=bvTyuFOmSiMtkctrv3w63ZFXvShKdJKvjKyiOqwk2/MacfaSErO+a7CeIa+p2s6Wj7KtTNQeKMOGd4GptCg2mWf+z4nLxlEQMgEtXVrmbdFkQlwkeo103rCjehKC3tMsBVEN8/5sdSpSFBFQVi40AFIh7pHUWi+/QEehhbX+6fXdC1wNU0w67Sfx8m52VzVJO4UHcwohht3xy/nx4NUrAAghB3p9XE3lJysYGHy1kMLIWEVx5o2TtXLU7bGnG8jH7S+/NIqD8qvOjulcVQdiltOaXIqpMJ83zrrGsNK6lOO9rSyT38S0DfXM8m9TDWqLBH++dLQVIIeVAxQi6xfYFg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
  dkim=pass header.d=nutanix.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tZt9tI9n4n9luTLgT/pcRBpv+TNEWFskN3IyhH43aws=;
- b=Ym1Lzg0zvUOi8mQ21yGLqqfTnaqBqyOEDzVgu8bcVmZqy/YQ/wOeAGg2ccGOvBPin/zyvIdA1HuTB7T56gxo2yo5Vw5fSgbQVfzXDSewc0vwTrX7B4ILT5Ve1JCP7S5V4mHll0sRmIWKhIUal68Nf/lC/uuzk37FavaKN5BWE/6twQoPPnRWkszwU9D/COD6NCI8UZvEjO43QNRNwqT1D1n4qWI4pN1D0y32XOEnwObQehq2preHhhFsUJJj5Hpka0vp3kvwXvCXVg9jBtpQbubJfN6Z/83TXn1+EonaPMR2M9lKxbHx5QOkU55Vl9IiOpGX7eVjvVswfknM5Wvtxg==
+ bh=smIHLmHpmoE+hab3sIToLaEP8gTfoCI3hvYvF33uFAw=;
+ b=bO6D7oWqrq5vXI7jCmU38kBsmmxkU+odQmF3Y/SCWpNSELcYxwMRvuyIiQ62NsgF1bxe5IZc5NHgAWtQPDkTiIas7H6ueblW4udRb8pM36lXeUYSjAel4zFY42J8oS4VXoEvFNSVerG4RKdgSsprfkVWOjXK2km7DleB2e2jkfIoriEM00ae3NxU6YDfR3SGMNNap0VrvJWvLgpyOjgdIIda3tYm1RpZvLc6ogYd3yiPxW3Z86srmqmPwQPiNbdVcOkibnv70j0rD7WELghrlcWnyGvQBbIO/CI0kfNC/fK2uEht0t2NDH3BccTDoJXB5yIGp5/7F6oI0fypldP0KA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nutanix.com;
 Received: from SA2PR02MB7564.namprd02.prod.outlook.com (2603:10b6:806:146::23)
- by SA0PR02MB7337.namprd02.prod.outlook.com (2603:10b6:806:ed::18) with
+ by DM6PR02MB6876.namprd02.prod.outlook.com (2603:10b6:5:22c::11) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 15:40:11 +0000
+ 2026 15:39:59 +0000
 Received: from SA2PR02MB7564.namprd02.prod.outlook.com
  ([fe80::1ea5:acb6:ebe1:e1c4]) by SA2PR02MB7564.namprd02.prod.outlook.com
  ([fe80::1ea5:acb6:ebe1:e1c4%4]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 15:40:11 +0000
+ 15:39:59 +0000
 From: Khushit Shah <khushit.shah@nutanix.com>
 To: qemu-devel@nongnu.org, qemu-arm@nongnu.org, peter.maydell@linaro.org,
         eric.auger@redhat.com
@@ -104,9 +104,9 @@ Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
         skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
         jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org,
         Khushit Shah <khushit.shah@nutanix.com>
-Subject: [RFC PATCH v5 21/21] target/arm/qmp: hook blockers in query-cpu-definitions
-Date: Tue,  8 Dec 2026 15:39:36 +0000
-Message-ID: <20261208153936.1773531-22-khushit.shah@nutanix.com>
+Subject: [RFC PATCH v5 10/21] target/arm: disable PMU support for named CPU models
+Date: Tue,  8 Dec 2026 15:39:25 +0000
+Message-ID: <20261208153936.1773531-11-khushit.shah@nutanix.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261208153936.1773531-1-khushit.shah@nutanix.com>
 References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
@@ -125,363 +125,122 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA2PR02MB7564:EE_|SA0PR02MB7337:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1f64ca2b-1c3c-4a5e-e321-08df55418b97
+X-MS-TrafficTypeDiagnostic: SA2PR02MB7564:EE_|DM6PR02MB6876:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4afd55ae-1cb8-4d6b-e40d-08df55418490
 x-proofpoint-crosstenant: true
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|18002099003|22082099003|10067099003|261102123227099003|261021135927099003|261021133027099003|261021123027099003|261021130227099003|56012099006|261021121427099003|261028144727099003|261022113327099003|261026130827099003|261009221227099003|261026135527099003|261022105027099003|261026140227099003|261009223027099003|261009221727099003|261009220027099003|261026121527099003|261022115727099003|261009223327099003|261022075727099003|3023799007;
+	BCL:0;ARA:13230040|1800799024|376014|7416014|23010399003|366016|22082099003|18002099003|10067099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003|261009223027099003;
 X-Microsoft-Antispam-Message-Info:
-	UvL2YHMa6fDk0/2B5AEwC21Tsyip7LEchA0If9B85HA+tLsb2fQ2GnJWMtfk4CCnyOKD+jhgVD/Yc8jVUj/dlagnExsO7aZhVF21c1kA2RgRqxO0rszEj7O9lAV3co/vd8tpIx/f7ji4I9Jg150eVf38FVaLQrWessZBay72d1H8QySgesENdZf3NyFBmaqZpkOQsUpI4QxUMnmhcdJ0kwpSWjuLRHN68EwVFv20ROz7UUYqwrxpxxco6L+JrZssDHjNRls478csFcfkMukEvYkJ9ON0kp2LelKtHPj4cs9QoJxflZS8sDYF370tidWm8O8f85JYjUoYHwDHuxxlprdo2YY4edq+rII+K47YayFWn+bdy7NO8nRQblw9/xtFgbmqsFEqk4qzFRBkMNRfz/BPoYLqn1OF/p1PDU2Vsc+zDYBUSSjJBNrBI79kquFH3CkUgWBMp0taOlmHR4SkZ3fR2JXxlX43CIxus+YcaDFwWKq/YF2UnG04qGB+Uv9MAHQw8E+v8d8AV0JZjjf4w+yMrwyQVWsuG6NMAR2uFO7/dUbKph+UpAk9fjSlHcRLAq+RZc6MGipwefskNITQjkkTluzHqZY5oG2DBLBlGmdXyt5pNGJut9QEY7EMxHDHYAY9PgNkh/4ZZAjgb+chp8eagE9AYYP2bHAJHqxzAoM=
+	k4e6ONDa8PbpPuiH1P7klP0Q8mTpLTWoKPcQFb4b/LBv7foIX/WdYmis1qRs7stBgLbOz77/zmO5OkD2UHKKv9KgO5bBlEzaurYa43Si1AndRMVFOUbogRbRQJum4Nvw1iwDE1jug8OJacPEHPCOdAA5KN1H8cgFBCRs11wFsRljR4Pok3cVy0CM0V6FlW1nTGyQlTYRwaW8F8einNcKY8ReiRCnwS1aZYw7/s1tzwiIp1qbxn6XEeTe0LgiEIRauK/SM7OI+bvrP+9bjBaWCxomeTb3O43EZuVc8KmCatQktfBgJezMVnjManeIlAUXlKFDTHTEUOLt8sQLAg/B2fiLgtIxZDMcth1VQ5j1+GGLr6JlyYqu4DXEu+yOcqABB0RoJ99SICwVv4bkgTnNCzr/a78T7QE4l/gyNEOjWxBzuDp/7uCQcpYRJiM02W7EKej3obhxBWMDm/IzqGGvK3ZpKaPgh0s+RYOIdgbxCtAPZXNGGQOsyZBPHndLaQPiTcA51TdTsFiFutTLBfMz5ZfpoPLOnDk1AYqhCS0vop5gxL4lOx1YohrAhabRsrgkDi272dm9MxLd7C5o/UlHXkDRL5hj+9Xwc4R8M2q24R1u3QkeZWXY0o+2eTAV3xUXQKDVj7njZo37SZFrQC6E+2LmgOkGKzi6MuO3/qeRPX4=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA2PR02MB7564.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261102123227099003)(261021135927099003)(261021133027099003)(261021123027099003)(261021130227099003)(56012099006)(261021121427099003)(261028144727099003)(261022113327099003)(261026130827099003)(261009221227099003)(261026135527099003)(261022105027099003)(261026140227099003)(261009223027099003)(261009221727099003)(261009220027099003)(261026121527099003)(261022115727099003)(261009223327099003)(261022075727099003)(3023799007);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA2PR02MB7564.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(23010399003)(366016)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?2eFB0GTeI3uDqpm7JWqMXCm+rZXglpHJAJrO64A66csmuA2ucDBsiAZNJgqg?=
- =?us-ascii?Q?b1b13TUGW/h1WJfWp0ViJ8eDL3NMMYOd0gw88DcdB0VkvQ1/JNnwI4Bvsihw?=
- =?us-ascii?Q?iTkfmfwJTtikSp5Em+dQh8rhObHPpcu4XV371gmrXBqJtu9BnofARkh6OMgc?=
- =?us-ascii?Q?RaakRgi3FK5e4qW+vmpMBoiE/f3FuO4GZZZe4EDUGJejSAx5/wQ2Zf4aBYS2?=
- =?us-ascii?Q?0Jjv60ni9YQ1mVpVuPUbqBvX3pYeJCAjP0q9HACk415zDhMzamc39XD0tA0+?=
- =?us-ascii?Q?vVVmwaqm6LoD3TLG6VRKvZ+yDm4xqrBduDWmwLhpNWkIuedvHF4gGk5FnY5x?=
- =?us-ascii?Q?E6hbpDLEASodHjge+urebq8YkuCI6DEbIEljxpXtqodxeZe3ryv/jR4ipZ+O?=
- =?us-ascii?Q?12oq91ObHucGPxYWAL6DZz5/6WbxK7at1zBtC0ktENuFALxMXb0Ig4bTwS0i?=
- =?us-ascii?Q?ScTbCNMSRpGH55qg/ZYSBHd//J/fZOO5/ynYWU1wKqkUwlWQaMTDhEaKA7O/?=
- =?us-ascii?Q?wiEqFVOLvSyMQfsbgQcJAfwOZzYCPUTFSXiRdnkxE8EG8/U1B/s1jxjMyGhd?=
- =?us-ascii?Q?oWIO2fN28bueMKwRWbl/rdImjkSKDstBNAYpia9JEAP+KzpgiYn0O/JbFx08?=
- =?us-ascii?Q?Yoesh8E7gTOntFAd4BZCI/QGDL7z6FHBiMvlmI1vpElg04VW2z8oukBLMjYr?=
- =?us-ascii?Q?B7nJ41EFggnHzPLiptPca3L5i6n5FFjD00bb8VPw9sAvEGESMwfevHLicXvN?=
- =?us-ascii?Q?bZANjmQeVJ7ViSU87Isp3D0g7q0Izy1xIHxYx+KSzbA+ApippgI1/8pZhqH3?=
- =?us-ascii?Q?F6sIcdvD4HpOZxAQiTzwGaDXVo2/QOTPh22gdawdTige5sgAfu8QVBKnKxz1?=
- =?us-ascii?Q?cHJcwi4UlrEanJvCAqxjeFJWGB3hMr0vAE3lLHzbxYzzXUTkfvdjxN6eP00t?=
- =?us-ascii?Q?uej78AeOAFRLZ+KNF2+EwGHf8DqyqyFlXlGGzkZ7pbDqJ97MrmdSLB/sUFJF?=
- =?us-ascii?Q?iljMGzw406Ae7Kk25dgp1prgXNOY/oGberuZB3yJx97rCbro1y1Xnx0os2xf?=
- =?us-ascii?Q?3P8/1rhbRj/MlNj+A83CWPMj2tjQmK/QD7EBULlXhivZMs8hCR/Zcaf20EnC?=
- =?us-ascii?Q?kQhqh4gOU6XfwnYm1WMjhIRsTlxlIDpP4361jQtK/mOrBhNjr3M4Ioww+hF/?=
- =?us-ascii?Q?BKEVtIafmov+skGrSxZnmwVQx4r6VI9zdF76QyXnlKXNEqU8BjHr0gLKBf3i?=
- =?us-ascii?Q?TYLGQt2o3/dfl7oYi2+Pcgj3EKYxsKw4S0Vri8cMDzqzRwUhN5JtnaeF6+e2?=
- =?us-ascii?Q?IydNIuQua+5BUA2iahZdDSXa3mNZRK7rhNitYYdxrGqbYXKoIex70S8Xt9Mo?=
- =?us-ascii?Q?9UutT7IsfFgvDbHCmlYDRM1nvWuUyL/n/ZKMd4sUpZhCI00AGrx4OINOTQDD?=
- =?us-ascii?Q?8D9X74I+9M51RxZPyh+5fkkYaIezqwRNFFbiRr0/WcOXhZpdwkK4zDRIMzBy?=
- =?us-ascii?Q?Ew+q/+TpDh6YKUE78kLRtPvumjhGudUFAEuTm+SaajRFIs+S2khTxalIhpp2?=
- =?us-ascii?Q?61QZOjOCo+b+a2fxyj2ZleAuIoG4srAFt6IkTK2gcHZ7kJJ4sSDhNRXeNf9X?=
- =?us-ascii?Q?UhBUKw+hhNxZv10Jrl85YhRGx0y/D3j72tHzXkUmBXZxR/E5h1fVROhltHnB?=
- =?us-ascii?Q?dALOyRye33pVFb9HdrFToX0Dy7Haf7+lskaUq+HFs7TG36TNczY1Vo5csTX8?=
- =?us-ascii?Q?JX/WeA8eE7ENbP3JFqJmCkZIB8HWb2k=3D?=
+	=?us-ascii?Q?q/bjaZolHKFcdYan6WBHvvc2V72h4WLxXigK3vdMJ5SSf89iuQRZddGQHflU?=
+ =?us-ascii?Q?UDLDlWBYXbhsWy/g1pJzhwgaW0t3nQXrsOGniHihZeI7FUPojcLz6m9x1c5B?=
+ =?us-ascii?Q?PGAAej8+9IRfLdny4UvIgCroNCCaWtNxZN+rRx8i0K3i9hOM3gt0BjorKE0w?=
+ =?us-ascii?Q?S5COu/DezR5smASgBbyy58C0ssy+LtW7BE0tm8UuFgSli5iKEvDSkn8XEDr4?=
+ =?us-ascii?Q?rtxtpTzhB2pWSX3dYEcaaGgAC/0y1FIZcofP82dfswM+Nh4+okKb4eEP4deN?=
+ =?us-ascii?Q?8//vG82sgClxvZEbEC/a46y2XlZChBrVR8/fv+nEb21a4EywaFXmjbG4i0dT?=
+ =?us-ascii?Q?WLC/ZqDzvbMtY5sYL+vE6NFZ23sqg5yG5zT/1zHUsqbAVozzPYk28gbe27PF?=
+ =?us-ascii?Q?Ga98JoNEkCkYUhmAMViQ4QCnnoTD+2G4NQVyN0eUnFkbLirF38rJmlB8zN/u?=
+ =?us-ascii?Q?DeO2YwY7nWRgv8QkNvN8BIGsY5Vv63yx+rbe+wNHAJlNd7mAsXlrg7cX5Yv2?=
+ =?us-ascii?Q?/y4Cf+82TqHnFQr769P7HYbWcn56ADozXbZr4jL6js6T2QWWJEr4K1+XjSHq?=
+ =?us-ascii?Q?bjtm0OtQ90xUCp1s8zEmmkMX0S87EOJMLA7EdHR1xqx3V5c0KcQp6BeuGJ+9?=
+ =?us-ascii?Q?o1NA0ti979xTIxgJRyVDNkqY8DoOBkeRtC9g6h8K9iuO4PgQULb9IUlpR/Yw?=
+ =?us-ascii?Q?gBhZq459YQuyc0B9+NpjWWuBZNoR93c7RqDm8Kwmaqzj3+pVSBIcHTrfV170?=
+ =?us-ascii?Q?nZFTtO4Ojnj/f4cDMqp95UKT61/RjGkUl1VzVL9AfsT1JVNOjLXQmjlT4jCb?=
+ =?us-ascii?Q?U6oUsXZfQQxZtLSeO8DUezak+PJOeX0n358MsSNLReb/ts7cfBkcZC0SnHMf?=
+ =?us-ascii?Q?WynXOO5EkdfLErhJNRr0DutHh/d8eN3gtKxylkxMF2ol6z51ziu6G93ZclU4?=
+ =?us-ascii?Q?Z8C7nyfkWkA7Ma1Y8cO1fhEKFyPzOz3ThZt7x2Ml+/Aj1ZcQTqOTiO5TXyoC?=
+ =?us-ascii?Q?F38qX8qTE6eAMhef5nCDONX6G3tMyJz+epfz2YCcUHQqDibDsk+DiF0kWdhL?=
+ =?us-ascii?Q?Q6Q0ch8sC1XiBDR9gpST/+KvmNY4T2owmCvZAYvReqXoI5hugiOo7KpytFJo?=
+ =?us-ascii?Q?DQXPAuTJ28tmsTuat+2qwTAebpUjRFAq8P1HXtXayuBKvGO0U0e3ps7gT4HI?=
+ =?us-ascii?Q?Q78ZY5RRk7638x1WE6uko/6ZVeF/c7ZrfnRZpotONoXmM/SEnEr/4F3bR0J9?=
+ =?us-ascii?Q?lrH+f2eKcXyB+Cfp50jGlLzfGpRjgK+OYsvoERhkZG/IY9W6qyzaONV5xyUg?=
+ =?us-ascii?Q?8NQ8XVRMPBaNZomw1ZOzqDrSLHICa/wJ9n17rsLsMN1FlJxXq5ryksPidOrK?=
+ =?us-ascii?Q?4zRhubLcZQTMUGrXICo53a4Mis8vY0ukWHTl5YKkGYgxRbgmRdfnL6EVMPQf?=
+ =?us-ascii?Q?Ge+LzY3b3xQPYtDLD9wNxfErqUi9KUHIJxhvsirNiw/sjLH7AYtQUsjXtfS9?=
+ =?us-ascii?Q?RU20E2UOcTAdDgmQzkrItIDTj+DhDcTZeGzWgQ40N4kdAcrKxKg8yWCzx4PH?=
+ =?us-ascii?Q?eUpGWF8RvJX2kZUscTJVDUl0DPYJGg3BhKRO8BgrnlNRzT1K98i/GW7SVhSj?=
+ =?us-ascii?Q?0KTKiWrolh6URoCDIydhhdWfu1tMjO+BjZIAC6/v8aCGmthA7rZjGQV9CHr6?=
+ =?us-ascii?Q?JI2pwwRMhgdxu4Wn7LpdKblNM6ijuj17EIIgWYm2SKegDmWmqKSfuS6Y5Cmp?=
+ =?us-ascii?Q?1O/vhWnTS+cMqXo0IKchVZJPz49tUzI=3D?=
 X-Exchange-RoutingPolicyChecked:
-	XbnIGUKCyBZF5/tCLWc74b4Fu2jwqw+viFGCHFwNeg8gM+mE8qR6s7xs7TXDAyWQbGC0/7VPoe1Dw2Dfro2y8bphysln05oKFiImCQ8g8IgkuI5eZpTp7i6d6HOGmw/bK+lYySAJlMiNFXY6rxnrWCfaML4EvaZKKSoj9qc+V+2+oJkoQ9HM/y3dl2SvQUep8XAeSq7cxX2mExPTz0Ds0OtAGQ3ZO/UOVjWb/qSrYyvwuBP07ov/L/ROTdWiDLT1/ETThB5s8vjjCZAdVu6iBV4m8rNJrKpWAAehYYIviP0Q68IPbECfog8vnfw/TTHK9dxYuO4P5JS/KSfPgp4gQQ==
+	Ua5U3Reo/nHZUiMOucqvGOoWBrSsBdg42COpDPa+38VhPj7FB5dqYn2+tCsTXKW7si1Za9N1SbFqfr1XJERlCuLM+139eta5YZ28csH/9sG+8hKOQmrRmiP8G4ZEgfzImaCi8nB82N7t3hJUm+367Z7BlQkx3ZbOySe3JRLCeZutZPtGAwrrtnQ670O7oX58bO2Hq9Es3wn3oHUG+lM3fq65tAW4VyVXhhVUjDHMbqd7AUMf7+n5pe0QtUaNX2TiNHA04dhBtagVdPb4TyQAkoPm4VPElMb3i7+iPkD7qqr4q6PJNVbA8BMgIQ7y8SbheMaN1WnBP4yQFNITxiVzUg==
 X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1f64ca2b-1c3c-4a5e-e321-08df55418b97
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4afd55ae-1cb8-4d6b-e40d-08df55418490
 X-MS-Exchange-CrossTenant-AuthSource: SA2PR02MB7564.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 15:40:11.4608
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 15:39:59.7113
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: bb047546-786f-4de1-bd75-24e5b6f79043
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: o3JS1ub3DwokruRbYxOine7NnyjPDWfa5QrnhsIWcKJRCTb20AekUTDzNqXOjX2oYMdyiqFzaVpmtpS18Xup9F1dGPntXMqegHhfwN7ur+k=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR02MB7337
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfX9NlyYBSkmScA
- UDBq+37Cu/xiLKkPwZONblOi8qcbGE5YzqEro5r34KtJz3EjkYKWjAyZZ0mkNFB6yLukfP3nR2v
- vDKforsy676Pp7CG6jZn5PCdJNU8mBU=
-X-Authority-Analysis: v=2.4 cv=WtC+otfv c=1 sm=1 tr=0 ts=6b1824de cx=c_pps
- a=7KKYEoKmDP67vAiH5G4Tpg==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+X-MS-Exchange-CrossTenant-UserPrincipalName: EbpTUS2q2lEjv7zXC+UWbfIwSGh1uwSK+1qIBpFsVja7In/73MnQQ6d24ffkfm3zVwPIHhcIRxOGpZMibdzuYftf81JcDEluVSIGqrsqrtI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR02MB6876
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfX3ZyBoSAknU3b
+ cGynV+bY9NrNThBJu0xZqE3seqETPnPzUvh6tgd8dlR6pFMltCcwotRQdlQNWc1ScPNOHO0T/5F
+ 5ikuwJ/AMQIT1QSQPEDJiKLahTLwHsY=
+X-Proofpoint-ORIG-GUID: gnM2BArqUmtsTeJRfxCwBAXSbTmqyJil
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfX2KfmvRjAWQKV
+ K5t4QPY75o8cXFj2D4vlTiyCjj6CU/Sx7EKJfm2aQjPG3oxIWcM5/oNzrgN6ty52hG7MdXqBbn5
+ hFOMiXOJakyYbfqKKblS+Gad7Z1kXV2TXgUT/FE3haPBsvvhisT/9yDj9TyakrCy56F5Zj504eD
+ wmyVr+ZhR9jxkbAFmsin3GYR7Wi3Q4oYd4LZPiEz0WPiDqQR20PYIwbUAUO3McNzv1HNOxZLfQQ
+ X0r+oDRPcAfQhgUGZtI9pRz4y+3NQFOE5OwizMs+KhRJ+q/8hldCEB/fVA6HadI2wNueiukQRVR
+ QmasqCSKP3oES3rtAr4eK9J89BmBv0RSvXavbMNpZyraPUbWpiPKL9iDwm+kNdS18gUKQ0A+zbK
+ bqkIaHo/eZbyyvRa4SPJ9MJ1wWn4Jwy8xLBZxhbpr306bjYP++GPJbEq0zhtXEU5YSKxCfgPZqg
+ wT8fXJlkIMsPMsUT2Lg==
+X-Authority-Analysis: v=2.4 cv=SfNi5fRu c=1 sm=1 tr=0 ts=6b1824d2 cx=c_pps
+ a=6LakBfju8/0R1hdq1+JobQ==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
  a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
  a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=y4UcunY2MAxhM4LwGdWI:22
- a=64Cc0HZtAAAA:8 a=SzxwD13CyDmIpHXbUNoA:9
-X-Proofpoint-GUID: w5HUPdr47sFNq7qMsEvqka0aveqramdb
-X-Proofpoint-ORIG-GUID: w5HUPdr47sFNq7qMsEvqka0aveqramdb
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfX4SDGtVDuyJlD
- zGms7r2Cxoi2eQPt4r7LQfMqhgRuVb5QlSjnv9se272xXZOpaYeriLWJhxhB/D0+OVNn72MalOy
- Ax2LtrWPZyp0R8DAingWzCIVMeYoS3bgQZomEWkA3sqwzjNGQEc2Nncuq/v5zblJwcl51ka2MY+
- pz9JoFY/vLmd6vZyqnhzCL1tLc1mMZQzYdtAaANqd15TbU4W++3dFHSVSWW/ZBsBGGrtcMWiu+w
- HnD56AuFbmjm9yLp1oAMj/DkdQ0roefopVEt/Nlm/4Uf2xyka852OihBbOPyJvINqiiAz56cDGr
- cTW7LmRyGmK2izN09mfb7hsBD+kSKejOxTwnm7qPhg/aS92IrvEarEvaueffz+nkojPyKaWbcl/
- uk0vPZ/QmC0ENir5i/gdM+r572OWESCI07cT44ovNBjp4XC9Z4IRRjKUqTictKdelWObw+oPwWE
- VS7Oafa1ucjgLo4yZKw==
+ a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=0LlEyIVc8U2lsR7dKhuH:22
+ a=64Cc0HZtAAAA:8 a=KI42EjfWzaySJnw_MsIA:9
+X-Proofpoint-GUID: gnM2BArqUmtsTeJRfxCwBAXSbTmqyJil
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
 X-Proofpoint-Spam-Reason: safe
 
-Report blockers for named CPU models in query-cpu-definitions.
+Under KVM, the guest PMU is backed by the host PMU (event set, PMCR.N,
+and PMCEID), which may not be portable across heterogeneous hosts.
 
-Efficiently do this by validating the realized ID register values
-against the host values. sveNNNN properties need special handling
-because they are not stored in ID registers. No other legacy CPU
-property needs checking as we do not install them.
+Disable PMU support for named CPU models by clearing ARM_FEATURE_PMU in
+the named-model init path so arm_cpu_post_init() does not create the
+"pmu" property.
 
-This way, we need not instantiate each model to check if it can be
-realized on the host, and we also get granular information about the ID
-register fields blocking realization.
-
-Example output of the qmp command on Grace hardware:
-
-        [{
-            "name": "grace-v1",
-            "typename": "grace-v1-arm-cpu",
-            "unavailable-features": [],
-            "static": false,
-            "deprecated": false
-        },
-        {
-            "name": "graviton4-v1",
-            "typename": "graviton4-v1-arm-cpu",
-            "unavailable-features": [
-                "SYSREG_ID_AA64ISAR0_EL1_RNDR",
-                "SYSREG_ID_AA64MMFR1_EL1_ECBHB"
-            ],
-            "static": false,
-            "deprecated": false
-        },...]
+Note that users can still enabled PMU by setting
+SYSREG_ID_AA64DFR0_EL1_PMUVer to a non-zero value with a named CPU
+model.
 
 Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
--------------
-Changes from v4 -> v5:
- - Now consider the machine options.
- - Populate the blockers in cpu-models.c now instead of kvm.c
- - Rework how sveNNNN blockers are calculated.
- - TODO: documentation.
 ---
- target/arm/arm-qmp-cmds.c     | 49 ++++++++++++++++++++++++++-
- target/arm/cpu-models-stubs.c |  6 ++++
- target/arm/cpu-models.c       | 64 +++++++++++++++++++++++++++++++++++
- target/arm/cpu-models.h       |  4 +++
- target/arm/kvm.c              | 15 ++++++++
- target/arm/kvm_arm.h          | 13 +++++++
- 6 files changed, 150 insertions(+), 1 deletion(-)
+ target/arm/cpu-models.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/target/arm/arm-qmp-cmds.c b/target/arm/arm-qmp-cmds.c
-index 084c3f50e2..28e3c0e51e 100644
---- a/target/arm/arm-qmp-cmds.c
-+++ b/target/arm/arm-qmp-cmds.c
-@@ -473,17 +473,64 @@ bail_out:
- 
- static void arm_cpu_add_definition(gpointer data, gpointer user_data)
- {
--    ObjectClass *oc = data;
-+    ObjectClass *oc = data, *oc_host;
-     CpuDefinitionInfoList **cpu_list = user_data;
-+    Error *err = NULL;
-     CpuDefinitionInfo *info;
-+    Object *host_obj = NULL;
-     const char *typename;
-+    int fdarray[3];
-+    int fd = -1;
- 
-     typename = object_class_get_name(oc);
-     info = g_malloc0(sizeof(*info));
-     info->name = cpu_model_from_type(typename);
-     info->q_typename = g_strdup(typename);
- 
-+    /* calculate blockers */
-+    if (kvm_enabled()
-+            && !g_str_equal(info->name, "host")
-+            && !g_str_equal(info->name, "max")
-+            && arm_find_model(info->name) != NULL) {
-+        /*
-+         * Pass a host CPU object with machine defaults applied and
-+         * ID regs synced to the check function so we only need
-+         * to create it once.
-+         */
-+        oc_host = cpu_class_by_name(TYPE_ARM_CPU, "host");
-+        if (!oc_host) {
-+            goto finish;
-+        }
-+
-+        host_obj = object_new_with_class(oc_host);
-+
-+        arm_cpu_apply_machine_defaults(host_obj);
-+
-+        arm_cpu_finalize_features(ARM_CPU(host_obj), &err);
-+        if (err) {
-+            goto finish;
-+        }
-+
-+        fd = kvm_arm_create_init_scratch_vcpu(ARM_CPU(host_obj), fdarray, &err);
-+        if (fd < 0) {
-+            goto finish;
-+        }
-+
-+        arm_cpu_class_check_missing_features(ARM_CPU_CLASS(oc), host_obj,
-+                                             &info->unavailable_features);
-+        info->has_unavailable_features = true;
-+    }
-+
-+finish:
-     QAPI_LIST_PREPEND(*cpu_list, info);
-+    if (fd >= 0) {
-+        kvm_arm_destroy_scratch_host_vcpu(fdarray);
-+        CPU(host_obj)->kvm_fd = -1;
-+    }
-+    if (host_obj != NULL) {
-+        object_unref(host_obj);
-+    }
-+    error_free(err);
- }
- 
- CpuDefinitionInfoList *qmp_query_arm_cpu_definitions(Error **errp)
-diff --git a/target/arm/cpu-models-stubs.c b/target/arm/cpu-models-stubs.c
-index 72425fcc15..fda96d5b86 100644
---- a/target/arm/cpu-models-stubs.c
-+++ b/target/arm/cpu-models-stubs.c
-@@ -11,3 +11,9 @@ const ArmNamedCpuModel *arm_find_model(const char *name)
- {
-     return NULL;
- }
-+
-+void arm_cpu_class_check_missing_features(ARMCPUClass *acc,
-+                                          Object *host_obj,
-+                                          strList **blockers)
-+{
-+}
 diff --git a/target/arm/cpu-models.c b/target/arm/cpu-models.c
-index 59b29cb8e1..d501c62990 100644
+index 243efd079f..fcc7a06c36 100644
 --- a/target/arm/cpu-models.c
 +++ b/target/arm/cpu-models.c
-@@ -516,6 +516,70 @@ out:
+@@ -185,10 +185,14 @@ static void arm_named_cpu_initfn(Object *obj)
+     /* 1.b Reset ID regs */
+     reset_idregs_props(cpu);
  
- }
+-    /* 2. Add sveNNNN properties */
++    /* 2. Add sveNNNN and SYSREG_ properties */
+     aarch64_add_sve_properties(obj);
+     object_property_del(obj, "sve"); /* Don't need the 'sve' prop */
  
-+void arm_cpu_class_check_missing_features(ARMCPUClass *acc,
-+                                          Object *host_obj,
-+                                          strList **blockers)
-+{
-+    Object *obj = object_new_with_class(OBJECT_CLASS(acc));
-+    Error *err = NULL;
-+    ARMCPU *host_cpu = ARM_CPU(host_obj);
-+    ObjectPropertyIterator iter;
-+    ObjectProperty *prop;
++    /* Disable PMU for named CPU models. */
++    unset_feature(&cpu->env, ARM_FEATURE_PMU);
++    cpu->has_pmu = false;
 +
-+    if (!kvm_enabled() || !arm_find_model(acc->info->name)) {
-+        goto out;
-+    }
-+
-+    object_property_iter_init(&iter, obj);
-+    while ((prop = object_property_iter_next(&iter))) {
-+        const ARM64SysRegField *field;
-+        uint64_t model_val, host_val;
-+
-+        /* check sveNNNN properties */
-+        if (g_str_has_prefix(prop->name, "sve") &&
-+            !g_str_equal(prop->name, "sve") &&
-+            g_ascii_isdigit(prop->name[3])) {
-+            bool model_on = object_property_get_bool(obj, prop->name,
-+                                                     &err);
-+            if (err) {
-+                goto out;
-+            }
-+            bool host_on = object_property_get_bool(OBJECT(host_cpu),
-+                                                     prop->name, &err);
-+            if (err) {
-+                goto out;
-+            }
-+
-+            if (model_on && !host_on) {
-+                QAPI_LIST_PREPEND(*blockers, g_strdup(prop->name));
-+            }
-+            continue;
-+        }
-+
-+        if (!g_str_has_prefix(prop->name, "SYSREG_")) {
-+            continue;
-+        }
-+
-+        field = prop->opaque;
-+        model_val = object_property_get_uint(obj, prop->name, &err);
-+        if (err) {
-+            goto out;
-+        }
-+        host_val = object_property_get_uint(OBJECT(host_cpu), prop->name,
-+                                            &err);
-+        if (err) {
-+            goto out;
-+        }
-+
-+        if (kvm_arm_idreg_field_is_blocked(field, model_val, host_val)) {
-+            QAPI_LIST_PREPEND(*blockers, g_strdup(prop->name));
-+        }
-+    }
-+out:
-+    error_free(err);
-+    object_unref(obj);
-+}
-+
- void arm_register_named_cpu_models(void)
- {
-     static ARMCPUInfo *arm_named_cpu_infos;
-diff --git a/target/arm/cpu-models.h b/target/arm/cpu-models.h
-index 144778744e..f6aeb17e54 100644
---- a/target/arm/cpu-models.h
-+++ b/target/arm/cpu-models.h
-@@ -4,6 +4,7 @@
+     /* 3. Realize the model chain. */
+     arm_realize_model_chain(obj, model, &err);
  
- #include "qapi/error.h"
- #include "qom/object.h"
-+#include "cpu.h"
- 
- typedef enum ArmModelPropType {
-     ARM_MODEL_PROP_BOOL,
-@@ -32,5 +33,8 @@ void arm_apply_model_props(Object *obj, const ArmModelPropValue *props,
-                            Error **errp);
- void arm_realize_model_chain(Object *obj, const ArmNamedCpuModel *model,
-                              Error **errp);
-+void arm_cpu_class_check_missing_features(ARMCPUClass *acc,
-+                                          Object *host_obj,
-+                                          strList **blockers);
- 
- #endif /* ARM_CPU_MODELS_H */
-diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-index cad4a58826..83b0ca3097 100644
---- a/target/arm/kvm.c
-+++ b/target/arm/kvm.c
-@@ -1451,6 +1451,21 @@ done:
-     return ranges;
- }
- 
-+bool kvm_arm_idreg_field_is_blocked(const ARM64SysRegField *field,
-+                                    uint64_t model_val,
-+                                    uint64_t host_val)
-+{
-+    g_autoptr(GArray) ranges = kvm_arm_field_get_supported_values(field, host_val);
-+
-+    for (size_t i = 0; i < ranges->len; i++) {
-+        const ArmFieldRange *r = &g_array_index(ranges, ArmFieldRange, i);
-+        if (model_val >= r->min && model_val <= r->max) {
-+            return false;
-+        }
-+    }
-+    return true;
-+}
-+
- static int
- kvm_arm_set_idreg_field(ARMCPU *cpu, ARM64SysRegField *field,
-                         uint64_t newfv, uint64_t *appliedfv, Error **errp)
-diff --git a/target/arm/kvm_arm.h b/target/arm/kvm_arm.h
-index fb750ceaea..b867148b5d 100644
---- a/target/arm/kvm_arm.h
-+++ b/target/arm/kvm_arm.h
-@@ -189,6 +189,19 @@ typedef struct ArmFieldRange {
- GArray *kvm_arm_field_get_supported_values(const ARM64SysRegField *field,
-                                            uint64_t host_val);
- 
-+/**
-+ * kvm_arm_idreg_field_is_blocked:
-+ * @field: The field to check
-+ * @model_val: The model value to check
-+ * @host_val: The host value to check
-+ *
-+ * Returns true if the @model_val is blocked by the @host_val, and false
-+ * otherwise.
-+ */
-+bool kvm_arm_idreg_field_is_blocked(const ARM64SysRegField *field,
-+                                    uint64_t model_val,
-+                                    uint64_t host_val);
-+
- /**
-  * kvm_arm_steal_time_finalize:
-  * @cpu: ARMCPU for which to finalize kvm-steal-time
 -- 
 2.50.1 (Apple Git-155)
 
