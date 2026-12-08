@@ -1,75 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757603;
-	b=eQt0B5uQ7I4m1XITJr5jShM7LFrAd7jF3FZYDllsJqcncI4MEM4GJ+Q2eDpa/kGaOSAL
-	 KSVi3pS6KnKbtusPYzTkl0V21r4x3WRsqLAouWwOo1p8Db3dRZG2bCocmcXJ7I3cza2zg
-	 H/xls/dWuNF30t5SCQ4qIWtiAdcP9o7s6kGCwMmGmt/s7fWpwAgFwR/Mf1SKS8Ez0lNM3
-	 TGtircRpparNp/1KYo8iAYBowjIiwkzr/FEcjoy17gLExqddd2l1blZ1nlDqGsezfi1aj
-	 cWpjhQO2+Kx65MqcAeMS5h5v5oBa7SjxlkuuOH0bq6TaOk5MJs3aCDv2E8gkU1SnbAA==
+	t=1796757990;
+	b=3QRSISu/LccltWITYytDe8Y74DbIZyGvvq6PUG4pkF49RmCTFRTgW82xA27KUBIU9uwv
+	 TtsivxwqY0ItP37knD7xVWNsyhjn+0+kkysqZ8ux4uf3BheV4zw8BF/pypZWeNsAoUSUt
+	 Y5XUjSqYhB5ybIpb/UpVkG8MTdyp0Zp0Zr7VA28ToDAu9ktLTPBvsT22Is4xeewm4BBo8
+	 bZhmHgtL0mPByh34eskBFmEJ8FoS81dqkTSkwr/Wc6kyZHw6qjGCS25XorS/qPCxoopq2
+	 Ii0hy/qg8oVpZZoLIztD2RKuff9Y8GhBSqnr/cT2pI0Glu/8ZYyQZeMvHoukeN/0iYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757603;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=kZnG+S1ejjWH85O80QUblrnoUoXtdGvGuoDAuDbTEeU=;
-	b=PvyhsPxPxCc3Fe7EtLKmMkExco4cxydWrxn8TtKqhBFDwVPGcvS0PyFRkvMQ/HKgjcy5
-	 JyM30smPdU3IfzG/aqDBnEdfOfFDRBolnsaSCOJ5bLRhlQY73V5J33iQTksv8dChOiuK/
-	 vKOaFzxoKou+LFa6MNVO7lkVnK4NC87Pk8Zd/rwTMAhcOC3NUnktMwogiAt6kdOVWy4Ar
-	 VC9LME9cJFVSbJveFN+6dYved6kA6eKUFYUvHgd+mJTNdDDubl2MUo8n0+fs6bHhjo2IG
-	 EFozINqCWkLCNA+ExOHpg+fnT6Z3AFw7/Kgbaqv00SmwIg7Jqyi0nvjWnbfAbmoDQdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757990;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hWkdumRJt7GvN/47RYifzo200f2f+qR/E4HMXri7e2A=;
+	b=H4E43foPj/7R+0YOk/jeg/Uz4CR9cjYdmaQg2B/nd1q2iCmQS0ieArjwXVUvf2I35zoA
+	 aB80/MUIkYJ3azDsEGFMqntPTYk4hxp+HX2UfBk0udydRHrdkQnEdNvVNfGpcmRVXR882
+	 PgpuRSqhNv8FVNefDUl+Ls43kqoaqDIkxK/CI/zZ2VXfemAkdKwzwlGAI+qW4vdXRduWT
+	 JW8wmaH/oIl0cxk08SxwKDIZWHYATeaWJjE7l3heUJg+tZ+KbPXInARX/mrDcQMU/w3xk
+	 oAmVFmggWjlfd6VGAyKO7GBVD3+M3+CggOEdmfTC2diUzxl2bBX6lZLp5VBIPSYt8cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OdxKHbY1;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9Z4JC6g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BB8606A32D
-	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 19:20:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1BB8606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66666606A31D;
+	Tue,  8 Dec 2026 19:26:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OdxKHbY1
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4139b7abcso98151a91.3
-        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 11:20:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796757602; x=1797362402; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kZnG+S1ejjWH85O80QUblrnoUoXtdGvGuoDAuDbTEeU=;
-        b=OdxKHbY11+Z/kkhtZiBUXArAHzHn/GnyxzSaCFQJQS+vfwFYLFmVWC05wILeAHOvYG
-         eTNEmJYg5AmBcU+ZCYgbNMgSOlIAjAW78dJv/hetKFh+ZBZiPl/XPmaE084d6rC8aaEH
-         +4ygw0WggBTtzlDFwNUjRYKc4cOSKaqJZ4uvQRQ3J23wJQYSe+hDTqjepuBgJlH/rjw+
-         cQsyWCOl4T5Q2OQ2yBL3Dsby6SGkOgBNH3djK7XEI6fAJtcE79zWZd4gwITj3Oj+wk7K
-         15eWt9vwmElThj4Od+PRL7AiZKotQGkiRJMOGr7yOWIrWWXXchyYb3f4IYqBPBPB17JC
-         ROOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796757602; x=1797362402;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kZnG+S1ejjWH85O80QUblrnoUoXtdGvGuoDAuDbTEeU=;
-        b=Zs6JsidSzJLcKKm4eFXa2gZE0aBRdlzTRlqPp5xvY5v6sNrOyRtzUlssl0n2rZTgyV
-         kGV3MoEzhbKHhLPka5UayE22F8xeGqYswYLjPaZOzWOm6VUEFsdpeD9IrqOUPnxl0c3l
-         IKAIWH4FwlkZltcW/isyEYULKVH+u/F7B3HjVlej8+nUhZPNqiYk7QdeJDzWWSzoSXPE
-         TJv7QpMW9mx8wm5/s/PvK8ryUvRNHqkUfVcgJS4hL2KchlTL8MGnfNuIH88uRIQeL4R/
-         3GnPR4C/D1N94e9MR1q/UEaBgUaPv/jKoELagwCNB3SaUwSET2t1ehfOrYOzWzTLzvo7
-         V5bw==
-X-Forwarded-Encrypted: i=1; AL+hErGCDDrfHDYenl34Nmv6dv42mNhB2Pr3nfqVjgt7BClgYFIjwdi45wQ4CWo22sPRSFjoKdU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGo5pgFWweDUzjRxXRICJwtIbOIw9BJY4ZaHpyUFqvL6pqsWuFk
-	KzQzfZ6NHLh54D3OWQBfM1LFfl1joA8d7b8qLsIQ8vFI9Zh4ldMaXFr3ZDdq9NUttcoemVpNnDL
-	S9gaRwRmYc5vLo5Ih5bKjTw==
-X-Received: from pfbcm5.prod.google.com ([2002:a05:6a00:3385:b0:8e3:1205:d3de])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90a:da8b:b0:3b4:22d:e078 with SMTP id 98e67ed59e1d1-3b86f0eb7fbmr614772a91.1.1796757601894;
- Tue, 08 Dec 2026 11:20:01 -0800 (PST)
-Date: Tue,  8 Dec 2026 19:19:45 +0000
-In-Reply-To: <20261208191945.2481980-1-jthoughton@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9Z4JC6g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7D2B1F0092B;
+	Tue,  8 Dec 2026 19:26:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796757989;
+	bh=hWkdumRJt7GvN/47RYifzo200f2f+qR/E4HMXri7e2A=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=O9Z4JC6gBNL3328j1XSoNauyMdJsoNwsqWRhx99gcGqcwvNJedetUEMCwZt5Dp7ZG
+	 knTSNPf/mKJR2uvRmBUlFR7D5ioxVgqYddW5kCxj4Nspt4wEhvtCFE+d5kuUfNzKbE
+	 /nldxjabOS93SDTTnkrV7pVuHcdq61+VDA62jMa7w3FXtVIuz7bOsRM9STvunQF3xk
+	 hhGhXCHUalrmtGSd9HOFF9t95dNMwmUDsKp0gH9ZSwWO/IftBQWIs8yd5CeG2ZgFO0
+	 BK/CGC2ARGr+4QCI41KTu5lISBkyWs6WGTR7my5Bg9AyeZhxO8RMQScO4YwybQVIFh
+	 ngP1hVP2WaK3A==
+Date: Tue, 8 Dec 2026 19:26:28 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Yishai Hadas <yishaih@nvidia.com>
+Cc: <mhonap@nvidia.com>, <jgg@ziepe.ca>, <sumit.semwal@linaro.org>, "Alex
+ Williamson" <alex@shazbot.org>, <kvm@vger.kernel.org>,
+ <virtualization@lists.linux.dev>, <linux-media@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linaro-mm-sig@lists.linaro.org>,
+ <linux-cxl@vger.kernel.org>
+Subject: Re: [PATCH v2 1/9] vfio/virtio: Release vfio-pci-core state when
+ legacy I/O setup fails
+Message-ID: <20261208192628.3057e8d0@jic23-hlaptop>
+In-Reply-To: <6955ea0e-fe3a-4618-bc1c-679f7bac03a0@nvidia.com>
+References: <20261206123843.1727988-1-mhonap@nvidia.com>
+	<20261206123843.1727988-2-mhonap@nvidia.com>
+	<6955ea0e-fe3a-4618-bc1c-679f7bac03a0@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -78,187 +64,61 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208191945.2481980-1-jthoughton@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208191945.2481980-4-jthoughton@google.com>
-Subject: [PATCH 3/3] vfio/type1: Use WARN_ON_ONCE() instead of WARN_ON()
-From: James Houghton <jthoughton@google.com>
-To: Alex Williamson <alex@shazbot.org>
-Cc: Cornelia Huck <cohuck@redhat.com>, Samiullah Khawaja <skhawaja@google.com>, 
-	James Houghton <jthoughton@google.com>, kvm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Convert the remaining WARN_ON() calls in vfio_iommu_type1.c to
-WARN_ON_ONCE(). Several of these sit inside per-page or per-DMA loops
-(such as vfio_unmap_unpin() and vfio_iommu_replay()), where a single
-inconsistent mapping could flood the kernel log, and the file already
-uses WARN_ONCE() elsewhere.
+On Tue, 8 Dec 2026 10:15:36 +0200
+Yishai Hadas <yishaih@nvidia.com> wrote:
 
-Signed-off-by: James Houghton <jthoughton@google.com>
----
- drivers/vfio/vfio_iommu_type1.c | 40 ++++++++++++++++-----------------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+> On 06/12/2026 14:38, mhonap@nvidia.com wrote:
+> > From: Manish Honap <mhonap@nvidia.com>
+> > 
+> > virtiovf_pci_init_device() returns the error of
+> > virtiovf_init_legacy_io() without undoing vfio_pci_core_init_dev(), and
+> > vfio_init_device() does not call .release when .init fails, so the
+> > mutexes vfio_pci_core_init_dev() initialized are never destroyed.
+> >   
+> 
+> Skipping mutex_destroy() here has no real effect, as the device is freed 
+> right after .init fails. vfio_pci_core_init_dev() itself doesn't destroy 
+> its mutexes on error either. So this is more of a cleanup, and we can 
+> consider dropping the Fixes tag.
+> 
+> Reviewed-by: Yishai Hadas <yishaih@nvidia.com>
+Agree that Fixes tag not really appropriate for mutex_destroy() but
+good to call this anyway as maybe it'll do more than destroy the mutex in
+the future. If nothing else, saves us checking if there is anything else to
+clean up.
 
-diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_type1.c
-index 0f270dfa4947..72f4b235adf9 100644
---- a/drivers/vfio/vfio_iommu_type1.c
-+++ b/drivers/vfio/vfio_iommu_type1.c
-@@ -168,7 +168,7 @@ static struct vfio_dma *vfio_find_dma(struct vfio_iommu *iommu,
- {
- 	struct rb_node *node = iommu->dma_list.rb_node;
- 
--	WARN_ON(!size);
-+	WARN_ON_ONCE(!size);
- 
- 	while (node) {
- 		struct vfio_dma *dma = rb_entry(node, struct vfio_dma, node);
-@@ -192,7 +192,7 @@ static struct rb_node *vfio_find_dma_first_node(struct vfio_iommu *iommu,
- 	struct rb_node *node = iommu->dma_list.rb_node;
- 	struct vfio_dma *dma_res = NULL;
- 
--	WARN_ON(end < start);
-+	WARN_ON_ONCE(end < start);
- 
- 	while (node) {
- 		struct vfio_dma *dma = rb_entry(node, struct vfio_dma, node);
-@@ -217,7 +217,7 @@ static void vfio_link_dma(struct vfio_iommu *iommu, struct vfio_dma *new)
- 	struct rb_node **link = &iommu->dma_list.rb_node, *parent = NULL;
- 	struct vfio_dma *dma;
- 
--	WARN_ON(new->size != 0);
-+	WARN_ON_ONCE(new->size != 0);
- 
- 	while (*link) {
- 		parent = *link;
-@@ -1030,14 +1030,15 @@ static void vfio_iommu_type1_unpin_pages(void *iommu_data,
- 	int i;
- 
- 	/* Supported for v2 version only */
--	if (WARN_ON(!iommu->v2))
-+	if (WARN_ON_ONCE(!iommu->v2))
- 		return;
- 
--	if (WARN_ON(npage <= 0))
-+	if (WARN_ON_ONCE(npage <= 0))
- 		return;
- 
--	if (WARN_ON(check_mul_overflow(npage, PAGE_SIZE, &iova_size) ||
--		    check_add_overflow(user_iova, iova_size - 1, &iova_end)))
-+	if (WARN_ON_ONCE(check_mul_overflow(npage, PAGE_SIZE, &iova_size) ||
-+			 check_add_overflow(user_iova, iova_size - 1,
-+					    &iova_end)))
- 		return;
- 
- 	mutex_lock(&iommu->lock);
-@@ -1056,7 +1057,7 @@ static void vfio_iommu_type1_unpin_pages(void *iommu_data,
- 
- 	mutex_unlock(&iommu->lock);
- 
--	WARN_ON(i != npage);
-+	WARN_ON_ONCE(i != npage);
- }
- 
- static long vfio_sync_unpin(struct vfio_dma *dma, struct vfio_domain *domain,
-@@ -1187,7 +1188,7 @@ static long vfio_unmap_unpin(struct vfio_iommu *iommu, struct vfio_dma *dma,
- 		dma_addr_t iova = dma->iova + pos;
- 
- 		phys = iommu_iova_to_phys(domain->domain, iova);
--		if (WARN_ON(!phys)) {
-+		if (WARN_ON_ONCE(!phys)) {
- 			pos += PAGE_SIZE;
- 			continue;
- 		}
-@@ -1214,7 +1215,7 @@ static long vfio_unmap_unpin(struct vfio_iommu *iommu, struct vfio_dma *dma,
- 		if (!unmapped) {
- 			unmapped = unmap_unpin_slow(domain, dma, iova, len,
- 						    phys, &unlocked);
--			if (WARN_ON(!unmapped))
-+			if (WARN_ON_ONCE(!unmapped))
- 				break;
- 		}
- 
-@@ -1237,7 +1238,7 @@ static long vfio_unmap_unpin(struct vfio_iommu *iommu, struct vfio_dma *dma,
- 
- static void vfio_remove_dma(struct vfio_iommu *iommu, struct vfio_dma *dma)
- {
--	WARN_ON(!RB_EMPTY_ROOT(&dma->pfn_list));
-+	WARN_ON_ONCE(!RB_EMPTY_ROOT(&dma->pfn_list));
- 	vfio_unmap_unpin(iommu, dma, true);
- 	vfio_unlink_dma(iommu, dma);
- 	put_task_struct(dma->task);
-@@ -1447,7 +1448,7 @@ static int vfio_dma_do_unmap(struct vfio_iommu *iommu,
- 		goto unlock;
- 	}
- 
--	WARN_ON((pgsize - 1) & PAGE_MASK);
-+	WARN_ON_ONCE((pgsize - 1) & PAGE_MASK);
- again:
- 	/*
- 	 * vfio-iommu-type1 (v1) - User mappings were coalesced together to
-@@ -1603,7 +1604,7 @@ static int vfio_pin_map_dma(struct vfio_iommu *iommu, struct vfio_dma *dma,
- 					      size >> PAGE_SHIFT, &pfn, limit,
- 					      &batch);
- 		if (npage <= 0) {
--			WARN_ON(!npage);
-+			WARN_ON_ONCE(!npage);
- 			ret = (int)npage;
- 			break;
- 		}
-@@ -1721,7 +1722,7 @@ static int vfio_dma_do_map(struct vfio_iommu *iommu,
- 
- 	pgsize = (size_t)1 << __ffs(iommu->pgsize_bitmap);
- 
--	WARN_ON((pgsize - 1) & PAGE_MASK);
-+	WARN_ON_ONCE((pgsize - 1) & PAGE_MASK);
- 
- 	if ((size | iova | vaddr) & (pgsize - 1)) {
- 		ret = -EINVAL;
-@@ -1840,14 +1841,14 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
- 				phys_addr_t p;
- 				dma_addr_t i;
- 
--				if (WARN_ON(!d)) { /* mapped w/o a domain?! */
-+				if (WARN_ON_ONCE(!d)) { /* mapped w/o a domain?! */
- 					ret = -EINVAL;
- 					goto unwind;
- 				}
- 
- 				phys = iommu_iova_to_phys(d->domain, iova);
- 
--				if (WARN_ON(!phys)) {
-+				if (WARN_ON_ONCE(!phys)) {
- 					pos += PAGE_SIZE;
- 					continue;
- 				}
-@@ -1872,7 +1873,7 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
- 							      &pfn, limit,
- 							      &batch);
- 				if (npage <= 0) {
--					WARN_ON(!npage);
-+					WARN_ON_ONCE(!npage);
- 					ret = (int)npage;
- 					goto unwind;
- 				}
-@@ -2566,7 +2567,7 @@ static void vfio_iommu_type1_detach_group(void *iommu_data,
- 
- 		if (list_empty(&iommu->emulated_iommu_groups) &&
- 		    list_empty(&iommu->domain_list)) {
--			WARN_ON(!list_empty(&iommu->device_list));
-+			WARN_ON_ONCE(!list_empty(&iommu->device_list));
- 			vfio_iommu_unmap_unpin_all(iommu);
- 		}
- 		goto detach_group_done;
-@@ -2598,8 +2599,7 @@ static void vfio_iommu_type1_detach_group(void *iommu_data,
- 		if (list_empty(&domain->group_list)) {
- 			if (list_is_singular(&iommu->domain_list)) {
- 				if (list_empty(&iommu->emulated_iommu_groups)) {
--					WARN_ON(!list_empty(
--						&iommu->device_list));
-+					WARN_ON_ONCE(!list_empty(&iommu->device_list));
- 					vfio_iommu_unmap_unpin_all(iommu);
- 				} else {
- 					vfio_iommu_unmap_unpin_reaccount(iommu);
--- 
-2.56.1.987.g2ec0ab4260-goog
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> 
+> > Call vfio_pci_core_release_dev() on that error.
+> > 
+> > Fixes: eb61eca0e8c3 ("vfio/virtio: Introduce a vfio driver over virtio devices")
+> > Signed-off-by: Manish Honap <mhonap@nvidia.com>
+> > ---
+> >   drivers/vfio/pci/virtio/main.c | 5 ++++-
+> >   1 file changed, 4 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/vfio/pci/virtio/main.c b/drivers/vfio/pci/virtio/main.c
+> > index 123ff5193812..f1ca774889f8 100644
+> > --- a/drivers/vfio/pci/virtio/main.c
+> > +++ b/drivers/vfio/pci/virtio/main.c
+> > @@ -69,7 +69,10 @@ static int virtiovf_pci_init_device(struct vfio_device *core_vdev)
+> >   	 * The vfio_device_ops.init() callback is set to virtiovf_pci_init_device()
+> >   	 * only when legacy I/O is supported. Now, let's initialize it.
+> >   	 */
+> > -	return virtiovf_init_legacy_io(virtvdev);
+> > +	ret = virtiovf_init_legacy_io(virtvdev);
+> > +	if (ret)
+> > +		vfio_pci_core_release_dev(core_vdev);
+
+I'd put a blank line here just to make it a tiny bit easier to read.
+
+> > +	return ret;
+> >   }
+> >   #endif
+> >    
+> 
 
