@@ -1,93 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796730217;
-	b=ZI/KhUjU4k7kk6iF/XMMu4/BaVjeMKott9C9j+Ce4Dn916G6SajAGti1t6wxj99Ug32O
-	 Eq534NBnA8C3XXcxcOpBalNlnGmuCBbg/L9h57V2sdxSIZLclj+PXx0Z8+nF3vSGHJbTZ
-	 9RRuq6Np+Z309IDks9dpKMslUi29O83iRPe08suZX38QwvQoFU+Fc3DoQVi7P4JdR3O2Q
-	 J0k92pVnslTpDCdjTqPvhgOHHKH30IWd4+PDZd6/H16nT0EIpjQX1oRpSr993/M5kNR4l
-	 2fARyiXGtFfGpldqUcbihPIF9Djs0y7O1Nno5BbU/9BBucr2ho7WU7c68tBoSOFeuVw==
+	t=1796730730;
+	b=VN7/+kJ68MEm035p/zgEPXMWok7gQfl2LGF614uQxmkaaQua+1NyUgDhzedJ8DDBXozB
+	 tmMlefWA+Rocc2sONcaVqmSI1pynDxa+0HAcCsNrK4mAV6GJkzz+aBh7tvJaUh56lMBqs
+	 DQAzrrWnfYCWicm8czf6JM46ZnhemNCeFtZ+6neDBjTcAKkOeZaz5Gqp21ET+9NPIaLne
+	 aAOMcSJdYV2AQft2kLVuZKWOsp7LK452NcS+r9sy+OvRV5IUc98l0HViM6Q9noG8KyPDX
+	 QX8vJapqbPRnL5vq6ch+i5dtqEYfIWc8OZJ1GS5FZmLfkQJ+A6mCv8vUXiGziSK6w0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796730217;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=0ZJyk3Oycfv/iNW+AC1+ZywG/NkyBHqN5nTtOAFYW8E=;
-	b=ZcA2dC4r6F8FjcV4SDcteG1kNZdI7xqfVmk/xoIHR0bfaTz18gZvQxzfOKj3iazY+V+i
-	 7g8K7wCMMxX9KpADOFvEwb9Hezi+3NHAJFYx4JuuyrvRQ3e+wAUIbH0ruhiCBiCkksi+O
-	 7D+9rQ80cHTwHQFh/aZunRTS+gEgI6UQUE+Kqtaq3UOt7GfMKCj8HNlJ+y9+4BxC8mKVU
-	 oKoV9IYHX/34f0ng6WsNYe63RTkbNASH0EsPc2oRtr+cgG/XQLBbaSrJuiQGxVzJB6aUU
-	 waU1cc1vazWpos2CVgwgV5vQ9jKJofxXLbQXRd6xr00oavikUihqSvH+uqKB7nSzcDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796730730;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:References;
+	bh=nlQnQuztAzVfvGX5p1+lGl72+SFI7++aaSZPM/IRdX4=;
+	b=IK+5D8u7sgiiw58kRtOVWUMLcEKdi3xB9zbouVS9sPOnRz4QPZs93S11FY3VgUVoLok3
+	 XLUls6HN6ZDa4O4vyuX7XCCj7fXWPOncE0APS/BNU6GV+kaMpB0jTnt6LAErVwbc/YpWm
+	 ldKQejFOoMMJkQ+4AA9gtMhqau/cu8M5F9vSWgbtQCPHKIEQZ8C1F/jQ3O16lue4A+CJ1
+	 pIpVc0pzygv9mhwBCKtXE7DWo/gK3BP7dEmaTENlqRa74xTUYr2MnumwI8D+Njy5NxB1P
+	 i3Twnwo8BgTSvNA5DmFu/+8wP7EP3QUbp5eOdN+8LCNaU6/DDuj5Y9zaV9a3SEfo6BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LWUUPCNQ;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="z9U/lYzg";
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 100EA606A338;
-	Tue,  8 Dec 2026 11:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 100EA606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70930606A32D
+	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 11:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70930606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LWUUPCNQ
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BUAtC3274581;
-	Tue, 8 Dec 2026 11:43:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=0ZJyk3Oycfv/iNW+AC1+ZywG/NkyBHqN5nTtOAFYW
-	8E=; b=LWUUPCNQPzh9DDyLXJgLUmr39unVJueEGc7Pf33NYJD8ChfippXSlZrXo
-	P6REbQz/s/grfTVCAqoWJeAeqp8m3bJ/aSGy3Kh/3PlMh4VEIeiN+GCUBWq6Re6S
-	EmwO+pQOFErQsCsgGdeyKvcfcMVV5F9GnKIC2R0pugUa/Q3pjAzp2/VP9KEtzplo
-	1KpjVEZB2AP29zCsro4E/aJwXQF17V8DLke+pYiXh/2bg5PTtT6zgwQn1hTBq7hM
-	N6kTGSFA9gnvSySGPnxKGVdIhHH03HlxyS/mTKNdGkSDN3iv4unVWXDefxNEHLH/
-	gqE+0mmrSHpq/bilkG+XBZsGzjOlA==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qnwas-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 11:43:33 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BYT9Q3966169;
-	Tue, 8 Dec 2026 11:43:32 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjg8su-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 11:43:32 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8BhVQ327591280
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 11:43:32 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DACF358061;
-	Tue,  8 Dec 2026 11:43:31 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DB77F58057;
-	Tue,  8 Dec 2026 11:43:29 +0000 (GMT)
-Received: from b35lp69.lnxne.boe (unknown [9.87.84.240])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 11:43:29 +0000 (GMT)
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-To: Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>
-Cc: KVM <kvm@vger.kernel.org>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        linux-s390 <linux-s390@vger.kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Steffen Eiden <seiden@linux.ibm.com>,
-        Andreas Grapentin <gra@linux.ibm.com>
-Subject: [PATCH] s390/nmi: Do not forward service-processor damage to guests
-Date: Tue,  8 Dec 2026 12:43:29 +0100
-Message-ID: <20261208114329.592843-1-borntraeger@linux.ibm.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z9U/lYzg
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so5277677c88.0
+        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 03:52:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796730728; x=1797335528; darn=vger.kernel.org;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=nlQnQuztAzVfvGX5p1+lGl72+SFI7++aaSZPM/IRdX4=;
+        b=z9U/lYzgk693Zj7Q6b4SSOJh0i9R8ZCrdKycd1ktNxN+NCiu3wxUhwpPyV5fMh1Nuh
+         YBfFN+zfpSM5OUVppqJU/MP+x9/prQGMxMOOoV5Hk7zga2N4Gr48BBbBaZIAC0PGlGad
+         wuiCD3wzZtPrcniZAzRnRoz3kM2iZUiBo0QBp+vEL/KW+ryzoWf4wwWqDqrnSa7eetjE
+         f1cLAJySYDLD/ykM5lR3P3iQ2NPA3CMQIeN04JsZWMtSMYi8p4zaLTnOc6ZT1wacOb6V
+         HLGATZU/0rfGNdg6PS2Y4ya14zRE4BR6kuQgss8XEJqDOOXFT3/v4JaLWKO8g4ShAHhy
+         K2Fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796730728; x=1797335528;
+        h=references:message-id:date:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nlQnQuztAzVfvGX5p1+lGl72+SFI7++aaSZPM/IRdX4=;
+        b=Fhspz3BemWnDoRMPffpTldV6aMDfLm8r0gpUbaSf2gNxnyM4orK6swQDlisunOF0Ln
+         3PHUTcAeiDtJ6/cVtzC5zb8y9wUoaIbAAh7lFBUEsuRAY9bBDH3uuYMNk10+yKPfj8Bz
+         uwc442qCEO51lzJdc6R1WyviiWgi9QIhLavr1r/0Ksgb0WoZyArXTqguWDPwm+MmZuGm
+         ZRa9hOsOfWBhVl/gqzbWieNjL5oMZbAow0cJ2pWUyGx1j9QgcJjfawSrx1jsx/hoAl8I
+         l1OEPiZ5BvPyRRhmbmLvIX8vJcOlnsHMld2HwJlCIii6Vxphue9EZg8/aj078gsBPe0z
+         bRUQ==
+X-Forwarded-Encrypted: i=1; AL+hErFgCL2QcjjyGb5cagk6biwhyGCH/mgk6zhbzJy9JaQeoqORHJD7trS+PteKlZJrP/HDSuo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/faJ7enKyIIQchrrqEWSt4L5XvRNetsXGlxPd3eXZQH6juFSFZ
+	FSm9qRgcmWIL3ooVnGP+3sRVJDm1kpa10/2fYQRUgY/FH0QoalosG7twtSXnTA==
+X-Gm-Gg: AZFdTZf0bCQkbWM4rnzOWWkSMRiN+dw08FzDtks9z3EsXAXQKPhIPIqLlJHk2TCq88w
+	dIdlHlsrcX8lmB8tRsvrBNXx5NyjQ4uYvnKgy4zFwfxdc5AEC4shDtgc1DuqEFLsr5w0XY3zrO8
+	0lqWadU9cyz4D3swUiShb1yfsoMiWmm8hQvVHQQ1Xd8VrajNNJRUIRhpH6Lq7FMOmBqD6Swwibe
+	pDe4qkxTyzQMQoEhfwIza+LJMRpZYxaJzfd9NyOFSMmXXD6gDx6tlMmRYhG6Fe8iF/ubOCeU7g2
+	TRBW/P0kc7TFQVN12//yJ+AbJ9whPAbcLdD4eXn6sLmTC2X6Gk8EYj0VAr30d2IUPt8BKjku/PZ
+	5tHy8RHUE8q/gCXzd8dSQva5527T1BmtCoQQL9+tVxfv4WqioCEGscPn5zsv0BSYb04DjQDzrDa
+	uHXwwHSV0qIiGyS/zRSHectC7nMmZBpiXiwMI0ZuEHLbP38UiS9Z4MeRPOIMb0D/RaBdgDzc99X
+	KJLF8uYpoERCeozKxVKTRMlkaUVLaVjdNXfVwSRPMl7dSdmYBokjrzNJHaSQTkA8X7nj+STB+p4
+	ji29/A9rehXXfD8PXnvR6101xvM=
+X-Received: by 2002:a05:7022:ea55:10b0:192:74cf:1db2 with SMTP id a92af1059eb24-1b5ed0cb45emr5530205c88.11.1796730728236;
+        Tue, 08 Dec 2026 03:52:08 -0800 (PST)
+Received: from pve-server ([49.205.216.49])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d643dbd2sm44779157c88.6.2026.12.08.03.52.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:52:07 -0800 (PST)
+From: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: linuxppc-dev@lists.ozlabs.org, Madhavan Srinivasan <maddy@linux.ibm.com>, Venkat Rao Bagalkote <venkat88@linux.ibm.com>, linux-kernel@vger.kernel.org, chleroy@kernel.org, Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, kvm@vger.kernel.org
+Subject: Re: [PATCH 2/2] KVM: PPC: BOOK3S HV: Use ksm_disable() for secure guests
+In-Reply-To: <aw7bdETexi6sYIdb@gremlin>
+Date: Tue, 08 Dec 2026 12:17:12 +0530
+Message-ID: <ld60uv4f.ritesh.list@gmail.com>
+References: <7510ddb55a34e8a669eb7c2624d652264701bfba.1794537345.git.ritesh.list@gmail.com> <0500fbfbb98776091c89584155368610095b4dd5.1794537345.git.ritesh.list@gmail.com> <aw7bdETexi6sYIdb@gremlin>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -96,90 +92,72 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: YUj8qAM2w1Vg-Zo-LE5upFKKdSRphCMy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfXzXX1uVCsEr8Q
- 8bBQQf41c2aJauYAMfcgqghLsiJUj0+cynjqJxGAh/o3Y9UgigTJV5E74RPYH5BQfpjfqWmcXc0
- eDNzh3ky2VxgPKrD6fMdSzHgeYW4WmxE4ikqcinbqVaffI7Yr1DA90eHURR5RM4loIRUr6CzOiS
- fq3xKuANSQ9OZPUyKE/Zg/AlFKTVTwqpwuHnC1VtysjjX3H/srtG32OxnGtaJYr9Wov7IaxR28G
- aafPv8adXhvZJENVN5g9kqv8y/Q3hBJdTnAqkNeuuc2Q7eiF/H8/Cv/veKNfhU7uGRI6TPYUzRr
- pIH0eKUBxJc2yu2NSKiDFuCX15VztElwtlMBs7XBByi5NtbofGUdEYvZG7v/dWysBpk3LkxHkX3
- fC8ZT9O81dppPlI6zj9KY5dgDeVzSpJY+X4LNBeffUH49OZClyrAnHnqdpppH5pzdvSD18a9uAu
- Gns41XFEqBS1hsMWV4w==
-X-Proofpoint-ORIG-GUID: YUj8qAM2w1Vg-Zo-LE5upFKKdSRphCMy
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfXyvLUQj5NUkCq
- dXQkYqRZ+9rM1v/2YKmXRwomEmQj5Stotfg1kG7EMOuiQ162w9vJAxsNaQu7YONzWfNQ6XfrXTm
- +lsnKuAq41CM8q4fYDgzdLShvqE0emc=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b17ed65 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=A947MQ8GpaI5ar9py1sA:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080038
 
-Service-processor damage (SP, bit 10) can be made pending at all CPUs in
-the configuration and refers to the machine's service processor. A guest
-cannot do anything useful with that. The host already handles them or
-implements the virtual service processor for its guests.
 
-While at it, update the comment so that it also lists channel-subsystem
-damage, which was added to MCCK_CODE_NO_GUEST by
-commit 546dde823a36 ("KVM: s390: Fix memory corruption by not reinjecting CK machine checks").
+Hi Lorenzo,
 
-Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
----
- arch/s390/include/asm/nmi.h | 4 +++-
- arch/s390/kernel/nmi.c      | 7 ++++---
- 2 files changed, 7 insertions(+), 4 deletions(-)
+"Lorenzo Stoakes (ARM)" <ljs@kernel.org> writes:
 
-diff --git a/arch/s390/include/asm/nmi.h b/arch/s390/include/asm/nmi.h
-index 7919b2b9ac9cc..e03bdca28f106 100644
---- a/arch/s390/include/asm/nmi.h
-+++ b/arch/s390/include/asm/nmi.h
-@@ -22,6 +22,7 @@
- #define MCCK_CODE_SYSTEM_DAMAGE		BIT(63)
- #define MCCK_CODE_EXT_DAMAGE		BIT(63 - 5)
- #define MCCK_CODE_CP			BIT(63 - 9)
-+#define MCCK_CODE_SP_DAMAGE		BIT(63 - 10)
- #define MCCK_CODE_CK			BIT(63 - 11)
- #define MCCK_CODE_STG_ERROR		BIT(63 - 16)
- #define MCCK_CODE_STG_KEY_ERROR		BIT(63 - 18)
-@@ -34,7 +35,8 @@
- #define MCCK_CODE_FC_VALID		BIT(63 - 43)
- #define MCCK_CODE_CPU_TIMER_VALID	BIT(63 - 46)
- 
--#define MCCK_CODE_NO_GUEST	(MCCK_CODE_CP | MCCK_CODE_EXT_DAMAGE | MCCK_CODE_CK)
-+#define MCCK_CODE_NO_GUEST	(MCCK_CODE_CP | MCCK_CODE_EXT_DAMAGE | MCCK_CODE_CK | \
-+				 MCCK_CODE_SP_DAMAGE)
- 
- #ifndef __ASSEMBLER__
- 
-diff --git a/arch/s390/kernel/nmi.c b/arch/s390/kernel/nmi.c
-index 56a15edc65d71..a734054d043a3 100644
---- a/arch/s390/kernel/nmi.c
-+++ b/arch/s390/kernel/nmi.c
-@@ -479,9 +479,10 @@ void notrace s390_do_machine_check(struct pt_regs *regs)
- 	}
- 
- 	/*
--	 * If there are only Channel Report Pending and External Damage
--	 * machine checks, they will not be reinjected into the guest
--	 * because they refer to host conditions only.
-+	 * If there are only Channel Report Pending, External Damage, Channel
-+	 * Subsystem Damage or Service-Processor Damage machine checks, they
-+	 * will not be reinjected into the guest because they refer to host
-+	 * conditions only.
- 	 */
- 	mcck_dam_code = (mci.val & MCIC_SUBCLASS_MASK);
- 	if (test_cpu_flag(CIF_MCCK_GUEST) &&
--- 
-2.53.0
+> On Fri, Nov 13, 2026 at 08:21:14AM +0530, Ritesh Harjani (IBM) wrote:
+>> Pages of a secure guest are moved to device private memory with
+>> migrate_vma_*(), which can't be done for a KSM page. So, when a guest
+>> wants to switch to secure mode, kvmppc_memslot_page_merge(), walks the
+>> VMAs backing each memslot and calls for ksm_madvise(MADV_UNMERGEABLE) on
+>> them. It does the reverse if the H_SVM_INIT_START fails or when the
+>> memslot is getting deleted.
+>>
+>> Instead of using ksm_madvise(), one can use ksm_disable() on the mm.
+>> IIUC, ksm_disable() was introduced for this purpose itself in commit
+>>   2c281f54f556e ("mm/ksm: move disabling KSM from s390/gmap code to KSM code").
+>>
+>> Also, it seems there are other existing issues in current code.
+>> For e.g. The current code can turn KSM on for the memory the VMM never
+>> marked mergeable. This can happen say for a guest whose H_SVM_INIT_START
+>> fails and therefore the cleanup routine ends up setting VM_MERGEABLE on
+>> it's memory.
+>>
+>> Note: This was spotted and reported in one of the series which was
+>> converting legacy vm_flags_t to vma_flags_t, showing concern around why
+>> powerpc has to call into an mm internal functions. Besides, this is the
+>> only remaining user of ksm_madvise(), outside of mm.
+>>
+>> Let's fix the existing issues and also address the reported concern.
+>>
+>> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
+>> Closes: https://lore.kernel.org/linuxppc-dev/1c0b1368-a381-4b25-bba9-7a4f8e92b764@kernel.org/
+>> Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+>
+> Thanks, PPC guys should take a look
 
+I also work on Linux on PowerPC (other than filesystems/ext4 area) :)
+But yes, will get an Ack from Maddy on this.
+
+I was thinking that these two patches should go via PPC tree, however, I
+guess your patch vm_flags_t -> vma_flags_t conversion is not merged in
+upstream yet, which can cause a merge conflict with this patch.
+
+I can wait till -rc1 release and then rebase this to be queued in
+for -rc2.
+
+
+> but I love us un-exporting ksm_madvise() lovely :) So:
+>
+> Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org> # mm bit
+>
+
+Thanks for the review!
+
+Sorry about the delay in responding - was on travel last week due to
+other work priorities. Cleaning up the backlog of patch reviews this
+week.
+
+-ritesh
+
+
+>> ---
+>>  arch/powerpc/include/asm/kvm_book3s_uvmem.h |  1 +
+>>  arch/powerpc/kvm/book3s_hv_builtin.c        | 26 ++++++++
+>>  arch/powerpc/kvm/book3s_hv_uvmem.c          | 69 ++++-----------------
+>>  mm/ksm.c                                    |  1 -
+>>  4 files changed, 40 insertions(+), 57 deletions(-)
+>>
