@@ -1,103 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741764;
-	b=dg6kI9fikO+rqC8hOeoOJE5a7VC9I5ysb3v6uE2nFKIaQmuZ2+EccTMF+scwctQh9u/X
-	 ppPhWRaquuwZd56oLHZ40il16MAbu5LJbHI6FLb0Lcd1XZS2NT2ZNHBVwJK+vK+nu/ozn
-	 WfNcNkLHiEU2Xz8kFjvUSqWy5lI2jpWxGAAwzBql0tzookdYJttGRiSiJXa0rAZkvzmvk
-	 IUKs1//mlkieU8PKCZqXjXVWzSF871viJJhQkg+SHOxd1rgerecQ1k7rmKV8XAP92tHDR
-	 srugW4Wf4xGTsCpsx9OW0hcu+7iP0Wv9ab+qIlU7x/fch3tkdrrKB75pyrM8syzlYKA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741764;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=U8aYzGvtr7VjnATznqH9sHA8Uhy28Apqjbvwp4iwOjI=;
-	b=y10gup4ZKupslrH8et2DG1nIank03An0Ylq01BJZDSHEcHpTgWn6qLl6T0dco3fDMP2E
-	 m2xM78b6T2iaxO7YmNgp49uKk7wWyPRSVtH4OFrxS4X0qdWQ9wfMGTxPOX6e9SfBKgZeb
-	 UIvHXc3rLi4HpXg+DMIVhmvizuRO2hN/dD5YMorbnIYR4pGtmoOMQdzfMmQnOqI6/2xuy
-	 Es2FFIwIyWFbOTJqUHcwO7WJsMQy2q2gMDO9w5pstjUbm169qBYaAtOII7ZBuesuXVyFp
-	 jIpxY8RZ2KeP+rok/FzCa4FQBwKVXUGHBuLbhpxNULJNUTsusgCfYfojJUlxk5lr30A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Axg342fH;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796742260;
+	b=Jl9LZtq0ynjOPUgwk17bwDtCxQuFvMZGPoPHaUI39W9Z89FP5hVg7tiZtGXD7WgclkJq
+	 8+ZWGHVfLUqgxti8XRFTNa07RSIpKJgE/f1jk9DaNPXNK7tI/j1XxLlMaq2VB8bSy5ust
+	 9su2Vls/YVcgB3RINAlyLSEn1PvQkZFyjpVxHcUfsSWhB3bJrWVKQEiKbZOEt2tiQlCn6
+	 Q+bwdol2G1nsvPV4I+WKIHN3wIROfQbWhJ6GsfbJ/czNZ3V/i8GfHmdPvBIp9mRqvO6dr
+	 85dj9M64I8snkUW3aPgm6VGwTl14ZbV06D0yF/BsVsdHYd78Z9cXV3+jlCU14rcFyHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742260;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XAE7/c2H1+rvuIPLteABf/ocPr90LKLSUM38YI6z2ys=;
+	b=EySQ/7yKQSUp3ljHE7FeJKb03/NeFbVaNhQV6XjtOQxXOUDA48StdUdWU8VuJLb5zrqh
+	 mqxjE6dh0vmDbAx8/Ibpj/nw8yXYoznqZ2iNE/OQAmt4CHI0c2WAmxXTTi1xjq/oST3dV
+	 3XfgZZn8oURZbsf04nXKH3+8OSX1KNKu4l+JQOUOJ8g0HXtKsRmCtLoP/YK0tHIjsce6S
+	 yL9h/F+FNbrPHO9weaNSNxAuSYzsPzGSEmN7cJLFTzleeRhorHgk4+lFvAh1AQKrPDkr0
+	 svTXrMxJcpRPXy33XehiItkis2TWVX2rb+fzuEuWAWG+6lYTgX2Sg0Mh7sCoDRtLZCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=iqtEXm00;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDD13606A681;
-	Tue,  8 Dec 2026 14:56:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDD13606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A0A606A31D
+	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 15:04:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45A0A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Axg342fH
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CUFvU996656;
-	Tue, 8 Dec 2026 14:55:14 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=U8aYzGvtr7VjnATznqH9sHA8Uhy28A
-	pqjbvwp4iwOjI=; b=Axg342fHeJQiFw7VaGyT82MNUx0gChWfLy2hRhNJlzL4r/
-	hfKuWAn8EfqAsa6HmrHSc7KsLEe9Rcegqjwt6Cwhb3SEsWatve6rFIOpCiyc/QxA
-	LzQc+eXNH/PNXV1mFhq3vUFTGcsXSbyD3C0tpnEAePbmXMIIP4XkpGrV8vj0l0Dw
-	bMIs4qoHg8FpgUBvSnLF6jMtyA0zCp9qyZ835Hxrz2bDd91Fi4GsbuAX1FXxpbIw
-	wTjOW+9LoBgMS6kRNYfd9jaGH8ORe+T6jMIQ9cidViwXLV5Ka8bF/gaUtwyMXyZj
-	C5LN/KV9LLhxdctO7zWRBSstILoU8SmHwavkdGag==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca436pne-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 14:55:14 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EnRFP1512429;
-	Tue, 8 Dec 2026 14:55:13 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee2817k2-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 14:55:13 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8EtC7F3736204
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 14:55:12 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8931D5805F;
-	Tue,  8 Dec 2026 14:55:12 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 98B9C5805C;
-	Tue,  8 Dec 2026 14:55:06 +0000 (GMT)
-Received: from osiris (unknown [9.68.29.29])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Tue,  8 Dec 2026 14:55:06 +0000 (GMT)
-Date: Tue, 8 Dec 2026 15:54:53 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: Marc Zyngier <maz@kernel.org>
-Cc: Dan Carpenter <dan@pereq.eu>, Oliver Upton <oupton@kernel.org>,
-        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Marcelo Tosatti <mtosatti@redhat.com>,
-        Rusty Russell <rusty@rustcorp.com.au>,
-        James Morse <james.morse@arm.com>, Eric Auger <eric.auger@redhat.com>,
-        Sebastian Ott <sebott@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
-        Karthik Bhargavan <karthik@pereq.eu>,
-        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4 3/9] KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1
- when resetting a vcpu
-Message-ID: <20261208145453.298949-A-seiden@linux.ibm.com>
-References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
- <20261204-double_exception_v4-v4-3-523921511673@pereq.eu>
- <86mrqiwryq.wl-maz@kernel.org>
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=iqtEXm00
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5578d07096so144608666b.1
+        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 07:04:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796742258; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Icx/u40uMuTKvdnR9ddgorPzeBdzCpahsFc0Ro7bdw2npqHm+HakJErJXDjx1a8Y/Y
+         fGyxKPLUcwjpEJMuSN0XhXilkDNEoco3yjkKDr2oaA6JwLXZu7mj/8I2tR8QBZuP+fon
+         EFYm0wNVtBfXfsdALZvmlkC7gyBn70g7vkoPHejJ3yy8FaRoxK7FEdV4IzXfV+HGPKkO
+         lRlAHaE1G/SVNI+GDL+f1DIzyVPLehEtgYoElImUrvZQw3fOQ2REP51gGUKIfJR6j3ID
+         OKmNYwSW7zH8glDCy+1HFGan9Zd7mXsmswWXwCFOwfMJAQehCJdV5B1xcvPZy6TlZbBU
+         yZRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=XAE7/c2H1+rvuIPLteABf/ocPr90LKLSUM38YI6z2ys=;
+        fh=U+RWcbZ6NKM0kZdFN/ksaWoNLzeBqQIlI+PiyTki1cg=;
+        b=HElnuLCuBYnRRnfJjONBxABafacyEgZyI5f9oDhpHdc2UviBi43awYtiuaDNQIe05q
+         Pk+T8sKt7H6P3iIgSJRWrG2IRlRfoTMURKZ6J0kvjPXyaA70D8bU8HFBdGHxyYNCrf2Z
+         RumLIsIgyugv1FB5XgpHiw+ny5m/tuLcjGwO1WTtTUnIOK/b95sBiyJFc2LcayZMO7Xp
+         JMvxoLg0mrjS8uakLKcRU7qALKp3RkE/1k0bfWP+ENn9ioYnyeDxNGVo0e78PJhCZdxq
+         jKgVz3lIJn4+AYZS9evznSKjNo3dAMtVOrpoxCEeh5T1SXn7skHHVVet9r0Q/1Oun9Ey
+         jOjA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=brainfault.org; s=google; t=1796742258; x=1797347058; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XAE7/c2H1+rvuIPLteABf/ocPr90LKLSUM38YI6z2ys=;
+        b=iqtEXm00tdwDYnoWc10wAF/zlJkxlTUjJk9AriZnI3Kl1NWfq7KALmHZY0CdrAznml
+         d+grnq1SnhFZal1Hh3hLeBsdPyVhM3NOpxn9BekIWCki5eh97LfE4wd2Qpz3hPaPct+q
+         W6O5pRmb+lxOd0Y75rM5wvnYp2GGGfTC9dyKWtDU4spkcrdAHqZoLeCAzGMG5ItboCun
+         KcIWfxaupe6fLetL2fVjKHyTcJnQe437OzornqiGf0sHJ9Zv1ASpjZyGRl+vrzcC5YGc
+         LbNqpb+87fYtdf7SuC/e0QnhHys48gksa+jKzSPS4VcjhdJ6/kmwvh/a8wxz07bz6NWS
+         YmSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796742258; x=1797347058;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XAE7/c2H1+rvuIPLteABf/ocPr90LKLSUM38YI6z2ys=;
+        b=g8aGuXw9T/03/jomCkuh9hiI7kVlEucsqBrP9LxTGsEsvq8CUlMrMD5uypgGuSI3sn
+         4ReNfLI17oH9ZYmjlsWjGT1pv/MBTivy5RAZ8g24HfpkTnhI90EZ7Zl6cJklFqIDGIcW
+         s7KD+Vevnkch8OHS6w01QGbBvnI6o4j/m/xkUoWsIR5WoJ7UaCKWjiWJNEmZdYdNtZQw
+         al81yPtWlK05k8edi4/LkCIQRDUdEWVOmGV3f991sTDSDdVqbZpXDOphG+QXeQVzRw9g
+         3kuf3rN0+gZKboqtxlKgepV2lobJdhSrxaV+Ea4BLpTDlSKn32qF3ajeqfvACq5N+fwW
+         00ZQ==
+X-Forwarded-Encrypted: i=1; AL+hErEpgk3ytePhGylsJbHROEI4dGc02hsb3gLcTckdD+CcEreM86ra9aDnRqB2nvcnGCvvs4U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/XaZFhvSLbDj/QigU5AysTaF411xc98Q9izdbNxNnQpisMnFZL
+	Z4ZqoJFHaQHWSKA9yBq/nw6y4IOJ9SiPUTuNgFjeU1ZiKR2lb6yz4v+ACK3jXA//Urf3e2nGP4T
+	iRqN7T6W/tq8rice0sN9yvZ/zjBf7/gGzL3RR2xkPUA==
+X-Gm-Gg: AZFdTZefY+hf7QkKQNtqFCpzLuIJd6SQYBUjAHP9mckDWr9Y7hIKk7BBEfnXt67rOOj
+	iMdQk/36e6T7EJPq9IuzdjSnv6laou8L8rZxOJeqQEfc3LxwvoaHbAUDYMQtPnWQJ017aHsbdvQ
+	v3QFe1LASy+EQBfcVJuwKX+OEnkYke7RBv+VTWIthKcQGge0kEvZFf8fwCL8OKckZdL8f2nghAS
+	mVObF7S2e5ejTMINb9K+6fb6NyFZs3C2bDH/A7RiFOwckRAozqXECKsuq5qNFH+lWmtc3fIPH/8
+	Opq1GJ4lCbjExq4QldUKuqZySG4xKPw6bk6hqlKt3R21yHuDT2Z6VZzjXd/h3IIk0gu99jx/Bf1
+	cXILmFICi81tSW804xMZTM2frwyYESbIbrAHRl2LIkzQoQmPxpe/92acT3ao9wyA6pWecHh3so8
+	6hmk0nSj28+8Z1DGsVA2Gg5rK9ktfRAa44xJhyADCsXjZTGDwk0QBKNMby
+X-Received: by 2002:a17:906:d54a:b0:c25:5159:6a25 with SMTP id
+ a640c23a62f3a-c5576f7b4acmr221135266b.6.1796742257439; Tue, 08 Dec 2026
+ 07:04:17 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -107,113 +105,229 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <86mrqiwryq.wl-maz@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1MCBTYWx0ZWRfX6wXVYoyYD2Zu
- 2rY1nUNGTo6nlvgqqJ7Io6fCNCXYKw0eQ/r0OlW8/SkpzcNYBOKsrjut0+Kip9nsoNRd5dlIFjb
- ZyEsGG3KkHIklEtNQJ+I5GQMy8xvHapVGH4g1NP3pUr7wNPHbIZBP7k5Eezo5e+L1Ng4Bc4Ow0Z
- T7+bjT0cJ/qgRWYQ1nJpBQe0OlzFUK5d6kFaIgYu/QnXwOE25ePJmipICbUddF5ZSIBgrtE3Sxg
- ndzGQWBTDJ5lTTO3NUxn6hcwottvY2n0iwHNBkMmvQ69G9e+k+vqDnDfUSEFrTFU9yc5uEfXL9N
- Y74V7EQfRlA27IwVifeHE+Y+Ywp6A9EGguXqZvgH9vD2fnw+UnAeXthjApGaxiX+vUswm5gZAPv
- Pf6F1ywUvGTRXgt1P2EcTKO6t7nGbNRhHlSi9996D9WLMahnjFTToCiZfG9L6pPTMwL0l3U4oHZ
- GW7Y5cqDHUuh4JPmG9w==
-X-Proofpoint-GUID: Z8sdqLkGECtW40m0gSTvlVV5tuaEsHX4
-X-Proofpoint-ORIG-GUID: uNnZpdR5mZ1bWaQYmBMp1zwuC7iDkGeG
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b181a52 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=9T-HPDOZAAAA:8 a=wM18ePvb0p9YPsoSFzIA:9 a=CjuIK1q_8ugA:10
- a=PONNgiUjRR_v8ZwuZ4b9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1MCBTYWx0ZWRfXzcmU1D7vNICP
- 74IhwiwmufmsB3OcgCNqgb1mpDRpkar7zrueWDH88ZP14CXIpw1eybb0VRKMD1vq+z9RSOEvlrr
- KNpmwXQCmyKzimXRCPiLwEm6S/Q0E58=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080050
+References: <20261207121017.2781650-1-anup.patel@oss.qualcomm.com>
+In-Reply-To: <20261207121017.2781650-1-anup.patel@oss.qualcomm.com>
+From: Anup Patel <anup@brainfault.org>
+Date: Tue, 8 Dec 2026 20:34:05 +0530
+X-Gm-Features: Aa3M54r6VVhaPVzMwezGojcnpnMX8qwgFnXynp_suBi35mo9dIWG-p1X5DQuW2c
+Message-ID: <CAAhSdy20uA7f6RB1sNfNZrWRw+OGLo7p=7hapJN=81mmzR=mkA@mail.gmail.com>
+Subject: Re: [PATCH v3 1/2] RISC-V: KVM: Flush TLBs before dropping mmu_lock
+ when yielding
+To: Anup Patel <anup.patel@oss.qualcomm.com>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
+	Atish Patra <atish.patra@linux.dev>, Andrew Jones <andrew.jones@linux.dev>, 
+	Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, kvm-riscv@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Kyle Zeng <kylebot@openai.com>, stable@vger.kernel.org, 
+	Clement Leger <clement.leger@linux.dev>, Sean Christopherson <seanjc@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 06, 2026 at 11:47:57AM +0000, Marc Zyngier wrote:
-> On Fri, 04 Dec 2026 08:48:07 +0000,
-> Dan Carpenter <dan@pereq.eu> wrote:
-> > 
-> > Resetting a vcpu keeps the old values of SP_EL1, ELR_EL1 and SPSR_EL1.
-> > Commit e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
-> > changed the reset to only clear the general purpose registers, SP, PC
-> > and PSTATE, and later commits moved these three registers to the system
-> > register array without a reset value.  Commit 85d703746154 ("KVM: arm64:
-> > Fully zero the vcpu state on reset") fixed the FP registers and the
-> > 32-bit SPSRs the same commit missed, but not these three.
-> > 
-> > The impact is that the guest that boots next can read the previous
-> > kernel's stack pointer and exception return address.  KVM_GET_ONE_REG
-> > also returns the old values to userspace, and a rebooted VM doesn't
-> > start in the same state as a new one.
-> > 
-> > Zero them in kvm_reset_vcpu_core(), which pkvm_reset_vcpu() also uses
-> > when a protected vcpu is turned on with PSCI CPU_ON.
-> > 
-> > Fixes: e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
-> > Fixes: 9d4ec80be2eb ("KVM: arm64: Handle PSCI calls for protected VMs at EL2")
-> > Cc: stable@vger.kernel.org
-> > Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
-> > Signed-off-by: Dan Carpenter <dan@pereq.eu>
-> > ---
-> > v4: Drop the "NULL on s390" comment (Steffen Eiden)
-> > v3: Suzuki K Poulose pointed out this should be done in
-> >     kvm_reset_vcpu_core() instead of kvm_reset_vcpu().
-> > v2: new patch
-> > ---
-> >  arch/arm64/include/asm/kvm_emulate.h | 7 +++++++
-> >  1 file changed, 7 insertions(+)
-> > 
-> > diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
-> > index 2d7c82cfb8a4..b66689818515 100644
-> > --- a/arch/arm64/include/asm/kvm_emulate.h
-> > +++ b/arch/arm64/include/asm/kvm_emulate.h
-> > @@ -777,6 +777,8 @@ static inline void kvm_reset_fpsimd(struct kvm_vcpu *vcpu)
-> >  /* Reset a vcpu's core registers. */
-> >  static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
-> >  {
-> > +	u64 *elr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, ELR_EL1);
-> > +	u64 *spsr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
-> >  	u32 pstate;
-> >  
-> >  	if (vcpu_el1_is_32bit(vcpu))
-> > @@ -790,6 +792,11 @@ static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
-> >  	memset(vcpu_gp_regs(vcpu), 0, sizeof(vcpu_gp_regs(vcpu)));
-> >  	*vcpu_pc(vcpu) = 0;
-> >  	*vcpu_sp_el0(vcpu) = 0;
-> > +	*vcpu_sp_el1(vcpu) = 0;
-> > +	if (elr_el1)
-> > +		*elr_el1 = 0;
-> > +	if (spsr_el1)
-> > +		*spsr_el1 = 0;
-> 
-> I don't think we should be concerned with checking for NULL at all.
-> ELR_EL1 and SPSR_EL1 must exist, always, and if that is an issue for
-> S390, that's where it needs to be fixed.
-> 
-> I'll drop that when applying the fixes.
+On Mon, Dec 7, 2026 at 5:43=E2=80=AFPM Anup Patel <anup.patel@oss.qualcomm.=
+com> wrote:
 >
+> From: Kyle Zeng <kylebot@openai.com>
+>
+> When unmapping a GPA range, flush TLBs for the processed GPA range *befor=
+e*
+> dropping mmu_lock. The ENTIRE point of holding mmu_lock is to ensure othe=
+r
+> MMU operations will either see the present stage-2 PTEs, or can rely on a=
+ny
+> references to the old PTEs being fully zapped.
+>
+> E.g. if a MMU notifier invalidation event runs while the zapping task
+> has dropped mmu_lock and yielded, then the MMU notifier task observe
+> the missing PTE and return without issuing its own TLB flush, resulting
+> in a use-after-free (if the to-be-invalidated page was freed or moved).
+>
+> Fixes: 60aa6734f542 ("RISC-V: KVM: Batch stage-2 TLB flushes")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Clement Leger <clement.leger@linux.dev>
+> Signed-off-by: Kyle Zeng <kylebot@openai.com>
+> [sean: rewrite changelog and drop the comment]
+> Signed-off-by: Sean Christopherson <seanjc@google.com>
+> [anup: updated kvm_riscv_mmu_iounmap()]
+> Signed-off-by: Anup Patel <anup.patel@oss.qualcomm.com>
 
-If you apply these fixes for 7.4 please be so kind, also pick
-https://lore.kernel.org/all/20261207-ctxt_fix-v1-1-4d72aad0c127@linux.ibm.com
-which is the mitigation on the s390 side for the unconditional
-dereference.
+Queued this patch for Linux-7.5
 
-If this fix is queued for 7.5 no mitigation for s390 is required and we
-can ignore Andreas' fix-up as the sysreg series adds the proper
-implementation for __ctxt_sys_reg anyways.
+Regards,
+Anup
 
-Thank you.
-
-	Steffen.
-
+> ---
+> Changes since v2:
+>  - No change.
+> Changes since v1:
+>  - Address sashiko's comment about TLB re-flushes by further extending
+>    kvm_riscv_gstage_unmap_range() and struct kvm_gstage to directly.
+> ---
+>  arch/riscv/include/asm/kvm_gstage.h |  4 ++++
+>  arch/riscv/kvm/gstage.c             | 21 +++++++++++++++---
+>  arch/riscv/kvm/mmu.c                | 34 ++++++++++++++---------------
+>  3 files changed, 38 insertions(+), 21 deletions(-)
+>
+> diff --git a/arch/riscv/include/asm/kvm_gstage.h b/arch/riscv/include/asm=
+/kvm_gstage.h
+> index bff1c3812188..9a20bd795159 100644
+> --- a/arch/riscv/include/asm/kvm_gstage.h
+> +++ b/arch/riscv/include/asm/kvm_gstage.h
+> @@ -16,6 +16,8 @@ struct kvm_gstage {
+>         unsigned long vmid;
+>         pgd_t *pgd;
+>         unsigned long pgd_levels;
+> +       void (*flush_tlbs_range)(struct kvm *kvm, gfn_t gfn, u64 nr_pages=
+);
+> +       void (*yield)(struct kvm *kvm);
+>  };
+>
+>  struct kvm_gstage_mapping {
+> @@ -118,6 +120,8 @@ static inline void kvm_riscv_gstage_init(struct kvm_g=
+stage *gstage, struct kvm *
+>         gstage->vmid =3D READ_ONCE(kvm->arch.vmid.vmid);
+>         gstage->pgd =3D READ_ONCE(kvm->arch.pgd);
+>         gstage->pgd_levels =3D kvm->arch.pgd_levels;
+> +       gstage->flush_tlbs_range =3D NULL;
+> +       gstage->yield =3D NULL;
+>  }
+>
+>  #endif
+> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+> index 241f4c19ca18..c9641cf5d62e 100644
+> --- a/arch/riscv/kvm/gstage.c
+> +++ b/arch/riscv/kvm/gstage.c
+> @@ -453,7 +453,7 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *=
+gstage,
+>         u32 ptep_level;
+>         bool found_leaf;
+>         unsigned long page_size;
+> -       gpa_t addr =3D start, end =3D start + size;
+> +       gpa_t fstart =3D start, addr =3D start, end =3D start + size;
+>         bool flush =3D false;
+>
+>         while (addr < end) {
+> @@ -480,8 +480,23 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage =
+*gstage,
+>                  * If the range is too large, release the kvm->mmu_lock
+>                  * to prevent starvation and lockup detector warnings.
+>                  */
+> -               if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_bloc=
+k && addr < end)
+> -                       cond_resched_rwlock_write(&gstage->kvm->mmu_lock)=
+;
+> +               if (gstage->flush_tlbs_range && gstage->yield && may_bloc=
+k &&
+> +                   addr < end && (need_resched() || rwlock_needbreak(&gs=
+tage->kvm->mmu_lock))) {
+> +                       if (flush) {
+> +                               gstage->flush_tlbs_range(gstage->kvm, fst=
+art >> PAGE_SHIFT,
+> +                                                        (addr - fstart) =
+>> PAGE_SHIFT);
+> +                               fstart =3D addr;
+> +                               flush =3D false;
+> +                       }
+> +                       gstage->yield(gstage->kvm);
+> +               }
+> +       }
+> +
+> +       if (flush && gstage->flush_tlbs_range) {
+> +               gstage->flush_tlbs_range(gstage->kvm, fstart >> PAGE_SHIF=
+T,
+> +                                        (addr - fstart) >> PAGE_SHIFT);
+> +               fstart =3D addr;
+> +               flush =3D false;
+>         }
+>
+>         return flush;
+> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+> index e92d564f9c77..1f86f80dac9b 100644
+> --- a/arch/riscv/kvm/mmu.c
+> +++ b/arch/riscv/kvm/mmu.c
+> @@ -85,20 +85,22 @@ int kvm_riscv_mmu_ioremap(struct kvm *kvm, gpa_t gpa,=
+ phys_addr_t hpa,
+>         return ret;
+>  }
+>
+> +static void riscv_mmu_resched_rwlock_write(struct kvm *kvm)
+> +{
+> +       cond_resched_rwlock_write(&kvm->mmu_lock);
+> +}
+> +
+>  void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long siz=
+e)
+>  {
+>         struct kvm_gstage gstage;
+> -       bool flush;
+>
+>         kvm_riscv_gstage_init(&gstage, kvm);
+> +       gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
+> +       gstage.yield =3D riscv_mmu_resched_rwlock_write;
+>
+>         write_lock(&kvm->mmu_lock);
+> -       flush =3D kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false)=
+;
+> +       kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
+>         write_unlock(&kvm->mmu_lock);
+> -
+> -       if (flush)
+> -               kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+> -                                           size >> PAGE_SHIFT);
+>  }
+>
+>  static bool need_topup_split_caches_or_resched(struct kvm *kvm, int coun=
+t)
+> @@ -205,16 +207,14 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
+>         gpa_t gpa =3D slot->base_gfn << PAGE_SHIFT;
+>         phys_addr_t size =3D slot->npages << PAGE_SHIFT;
+>         struct kvm_gstage gstage;
+> -       bool flush;
+>
+>         kvm_riscv_gstage_init(&gstage, kvm);
+> +       gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
+> +       gstage.yield =3D riscv_mmu_resched_rwlock_write;
+>
+>         write_lock(&kvm->mmu_lock);
+> -       flush =3D kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false)=
+;
+> +       kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
+>         write_unlock(&kvm->mmu_lock);
+> -       if (flush)
+> -               kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+> -                                           size >> PAGE_SHIFT);
+>  }
+>
+>  static void mmu_split_memory_region(struct kvm *kvm, int slot)
+> @@ -332,7 +332,6 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
+>  bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+>  {
+>         struct kvm_gstage gstage;
+> -       bool flush;
+>
+>         if (!kvm->arch.pgd)
+>                 return false;
+> @@ -340,12 +339,11 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kv=
+m_gfn_range *range)
+>         lockdep_assert_held_write(&kvm->mmu_lock);
+>
+>         kvm_riscv_gstage_init(&gstage, kvm);
+> -       flush =3D kvm_riscv_gstage_unmap_range(&gstage, range->start << P=
+AGE_SHIFT,
+> -                                            (range->end - range->start) =
+<< PAGE_SHIFT,
+> -                                            range->may_block);
+> -       if (flush)
+> -               kvm_flush_remote_tlbs_range(kvm, range->start,
+> -                                           range->end - range->start);
+> +       gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
+> +       gstage.yield =3D riscv_mmu_resched_rwlock_write;
+> +       kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHIFT,
+> +                                    (range->end - range->start) << PAGE_=
+SHIFT,
+> +                                    range->may_block);
+>         return false;
+>  }
+>
+> --
+> 2.43.0
+>
