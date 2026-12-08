@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796697826;
-	b=0M6I8mCpWsFd2WJjwmwJR0f3JEKalfEYDyWODidcMVo0iQSlpu0nfnqqJc7jg+nLSFXd
-	 RXcp/6LhZXVpQEY3yIM0/tibMr2dh0CQC1AHHzkb4tmMnqxu2cDW1Ei6kXNQe0QnanFD4
-	 FQRREiKfGFY9vYG5DhbI6Ni4YKVp43/R3zLEVUDaZWsqt6094F6ous3hh2jplLAQXL/SH
-	 kKRuZuSl4w92ymYO3vbnQtO1Q2g9/etMimpTToVr7IqCuRQxlsMxCI/X4Yr/yTpFiGOH0
-	 I4mMSS76I6Gb9Ud/AwE83ZoGdyzxCIGLylsmhpMkJhv0uLTncxzwwP/2VD1+/uDvQXQ==
+	t=1796697884;
+	b=3ipAI/14AJU59JP4LKlde0xDewLrNCaESxmKRuPxtsqw+virxR+JAOXx0HleSrL8fFoU
+	 DRFCpUS2E1dF+3SG2JfoNIRwncNdiSUZ3k5sqJw3Fj0PE4B7JgWP5AvdpAUVKIa+mTZ17
+	 EmPfcM1AGMaiwuaxQL6hHlryE9rOqB8S6k1zY42zWGombUUr1SF6o8dTzCislMPutpZjE
+	 K8GD3yszvZtj78bxYu96BeJOKBr3yTs6sT9U4dDN1DhnOPWYkc0bpvl293db2GNDqCXnP
+	 rbcHMdQoZZfD/UQQiWEvAUCMSNVKAgzDDKi6kYP335/IYaiqGwyNtxCjW3yFU0ydpfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796697826;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=26eyt89mk1MHzw6sr2OyV8OBLebPhqQK3at3Z/aNQt0=;
-	b=xKqSNgrc6u+p5jHhO8Xm0VDIh/zKMU2NAtzqFm2hShHO8QrJPxnQGjGNjSeddcbyzBix
-	 38hBN5V+uSmzZrxBFbSWxe2wrGtmJFSeLdJqpArkZHqlSHPf5jVmg1DozEXUthEc+wmBW
-	 BWyvPpJqCxmRsnVfDH5vx9yfxV2Dn6pJJXiZ4n/am3H3g/0X0f7o45YLEJnghUwF4k92W
-	 rF2DEhj+gmWIkAqyLNxw/dTihSmGSivsHIkDAtzmEaLWSHP+K3/HDNeHCIb5nqZ+nbD3s
-	 l3lkpspQpDUJ4likxeSTvaTFtIR7xbetsiNXQ0PBP1aCrNydSXi1h3l+ssmxQLy/P+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796697884;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6J32z4nswzRRu9kkGCjA9J1wCdx03oxjPEF5m2I88fs=;
+	b=3OnDfZGfWyKFfBOMY0TEb/SirK3hTuT5iDtNpcTCJ5GqJ56OB/5YXGqae79zWAfhU0wX
+	 0Z1GjZadr8r7BikGzydnBKedLKZt+lekmPEGZzkYeu6AJz5E2rSwS7fHaR8PjU3Evxese
+	 tV8ncm9k7ri8Da0x2ySx+NFTC8SOU4n5ZGvWdyixc8tSATyLUcsccxkxxxqzoUDiEbYYJ
+	 v3FQMWj9uOCOw1PuYgRscuZqe57rIdrGezWzpgsOW6S3zFKgDwJ0tODUOQUChMCuu609C
+	 w94RAhbd6u7EbcBfqyAng8Fwdf1Wcc166Xru/YaZ4h0rWygLC0S3R5zBhpJqCfMLW1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=oxACWHD0;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D8B7606A699;
-	Tue,  8 Dec 2026 02:43:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D8B7606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeMyenyQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEB6606A31D;
+	Tue,  8 Dec 2026 02:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=oxACWHD0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=oxACWHD0W4dmAJ/E2TMLK75TEzUOSpJMEL5jLimlyn1LgH1lTrrZIsV4sFxCtC8VxGGI4tos121Uy
-	 INN22hy0EuuGgxuEK0FwSyFsGLoly8hVjr4bj91Dv3HKxXIq0IVGY46gSqFMPm8MC52X+p5Csylkan
-	 X+xlEgx9fm+nvVBA=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b176ed8e94-be54d;
-	Tue, 08 Dec 2026 10:43:36 +0800 (CST)
-X-RM-TRANSID:2ee56b176ed8e94-be54d
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b176ecb225-12f1a;
-	Tue, 08 Dec 2026 10:43:36 +0800 (CST)
-X-RM-TRANSID:2ee96b176ecb225-12f1a
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jiaming Fan <fan.jiaming@hotmail.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Yunjian Wang <wangyunjian@huawei.com>,
-	Zhao Gongyi <zhaogongyi@bytedance.com>,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/2] vhost_net: do not spin on TX errors that a retry cannot fix
-Date: Mon,  7 Dec 2026 18:43:20 -0800
-Message-ID: <20261208024322.10786-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207085801-mutt-send-email-mst@kernel.org>
-References: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com> <20261207085801-mutt-send-email-mst@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeMyenyQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D26C1F00936;
+	Tue,  8 Dec 2026 02:44:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796697884;
+	bh=6J32z4nswzRRu9kkGCjA9J1wCdx03oxjPEF5m2I88fs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XeMyenyQPVeLWF9YOoSJ92bN6chBvCYKU+ycCyw8HOxEGwJ4l8+uqxvcU6o7ipybl
+	 k6OnOlXrEDRDNhVmLsBzZZiwP9MdTKZg74wtkZ5nOpgnO0VhmFeoIx7lNL8aXBL1qB
+	 n4OJrfA+GqlRmqRvcAM3+uSWGkhdmK9AdmvxLwL8xjQFkLTLZGGRoPY9xzqCShIl85
+	 YUKJLBX+A0i4Rn4YgiDC5mfAO+W8Kq9JzyZZb4+gEcYOponS7OJ2719Pf94JmLoAHs
+	 0bS45gm4JbZJgMIJ6ked00TsSIvDpT49KzIdZNYVVnkhv7dyd+GzH8gyq2KeackFDz
+	 KwQjgcrSWdlLw==
+Message-ID: <sashiko-outbox-255656@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 31/34] gpu: nova-core: vgpu: add CeUtils commands
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <5dafd5ad303fd8ca85fb93177e0a66c6f70d27ce.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <5dafd5ad303fd8ca85fb93177e0a66c6f70d27ce.1796642647.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -82,40 +60,59 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 02:44:40 +0000
 
-[Resending with the lists on Cc, the first copy reached Michael only.]
-
-On Mon, Dec 07, 2026 at 08:58:01AM -0500, Michael S. Tsirkin wrote:
-> So we are trading a ton of performance for ... what exactly?
->
-> You send a ton of bad packets, break your networking. Why is this an issue?
-
-Fair point for patch 1. It costs throughput in exactly the case the
-retry was added for, and the case it fixes only hurts the guest that
-sends the oversized frame. As Jiaming pointed out, Zhao Gongyi's tun
-patch [1] makes tun reject such a frame with -EMSGSIZE, which both
-handle_tx_copy() and handle_tx_zerocopy() already drop. So I will drop
-patch 1.
-
-Patch 2 has no such cost: -ENOMEM still falls back to the single packet
-path, and only -EINVAL/-EFAULT from vhost_net_build_xdp() are dropped.
-The reason I still think it is worth having is that the same malformed
-header is handled differently depending on sndbuf. With a limited
-sndbuf, tun returns -EINVAL and vhost drops the packet. With the
-default unlimited sndbuf (XDP batching), the descriptor is put back and
-retried forever, so a single bad packet, e.g. from a guest driver bug,
-stops that TX queue until the device is reset, and the worker spins
-meanwhile. The guest only hurts itself, agreed, but the batching mode
-should not turn a dropped packet into a dead queue.
-
-If that is acceptable, I will send v2 with patch 2 alone (also fixing
-the missing \n Jiaming noticed and the now unneeded vhost_tx_batch()
-call before the drop).
-
-[1] https://lore.kernel.org/netdev/20261129020508.70428-1-zhaogongyi@bytedance.com/
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] nova-core: alloc_ceutils() hardcodes swizz_id to 0 instead of
+  WHOLE_GPU
 --
-Haishuang
 
+commit 808ea5ffce17db7213e932de406302984294c302
+Author: Zhi Wang <zhiw@nvidia.com>
 
+gpu: nova-core: vgpu: add CeUtils commands
+
+This commit adds Cmdq operations to allocate and free a CeUtils channel and
+submit guest VRAM scrub requests, along with reply decoding and semaphore
+validation.
+
+> diff --git a/drivers/gpu/nova-core/vgpu/commands.rs b/drivers/gpu/nova-co=
+re/vgpu/commands.rs
+> index 1a5cc1a35433c..bce1a127e5733 100644
+> --- a/drivers/gpu/nova-core/vgpu/commands.rs
+> +++ b/drivers/gpu/nova-core/vgpu/commands.rs
+
+[ ... ]
+
+> +/// Allocate a CeUtils channel and validate its semaphore description.
+> +#[expect(dead_code)]
+> +pub(super) fn alloc_ceutils(
+> +    dev: &device::Device,
+> +    cmdq: &Cmdq<'_>,
+> +    gfid: Gfid,
+> +    chid: u32,
+> +) -> core::result::Result<u64, CeUtilsAllocError> {
+> +    let request =3D AllocCeutilsRequest {
+> +        gfid: u32::from(gfid.get()).to_le(),
+> +        fixed_chid: chid.to_le(),
+> +        force_ceid: u32::MAX.to_le(),
+> +        swizz_id: 0,
+> +    };
+
+[Severity: Medium]
+Should swizz_id be SwizzId::WHOLE_GPU (0xFFFF_FFFF) in little-endian byte
+order here instead of 0?
+
+Both encode_vgpu_bootload() and encode_plugin_config_params() in
+drivers/gpu/nova-core/vgpu/fw/commands.rs pass SwizzId::WHOLE_GPU for
+whole-GPU, non-SMIG mode.  If firmware expects the same encoding for
+VgpuMgrAllocGspCeutils, passing 0 can fail CeUtils channel allocation during
+vGPU instance initialization or target MIG partition 0.
+
+If the firmware ABI requires 0 for this command, a brief comment explaining
+that difference would help.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D31
