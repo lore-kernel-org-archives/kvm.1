@@ -1,123 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737240;
-	b=faEzz8zvh3F+22815xlm8u6TdSwD6s9btoxlbg5l/5AqfV1ji9UbmXUF9MUNsFkkJzqV
-	 dir43YK9L7BqLlU2VMXDipdmJXrW+naW9Hz6YXslTPFd14lR5C74/h7+3giyVsGGvLE/J
-	 JY7y32Kyw+PCHIe+yC77G2IoLvM2EmiSYHGdZcqLFdF7YKUudwV9Gm0cwGOYRoC0aaxCv
-	 vx0RXJ4kMFaTddsssu2u7kC0+Hsy/WODIEF8XQ4vSC7a319sXmxYoPJozoDAd0epMfw/q
-	 shP7Fj5xfJKo6c35gkXerBhvnkCx2R5hPKvxDE04WayOBSfZEWMY+NVhOQqVv1JTakA==
+	t=1796737329;
+	b=oeQjrvI1zyCHhIKSXjhfiJMrQ2Ctg8S3U5DV5fn4m1WJeDjEVGkH/ruZDvaWFXckBOK+
+	 zfzAiTYvCbi8hsl0OJrytiM4sIA4Hav5M3CsNcQkqTaTn2O0flMQuhPRXUTTBhcpxAfX8
+	 Wn8mCmAh7my1+VidHli+lG0zqfd6vzrtBFcGV62xxjTWxOcn/fkrBPtVO40PGID++w5SU
+	 jCjl+2Ri601rh2tW7L7T6RL5/h/ljrpBJCdiJNmQVH+nCRByRqfCeAfDHwr/2rgzs9qA4
+	 /fy8SfISNzfLE/ilXJXk7x0dS06yxun62gFeT0qkmT9rH8B8M9dcfkc7wtvR6a1Svqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737240;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=04o1BS6bQqjxS20b4X4zGNeRUmOrU+CUWvNdra8aNPI=;
-	b=ZE8udeoTAGjyu0w0w7AH8p3WMuHOLMcY00BrIOx8U7tksCQox/D23hUx/t1eyma0PBY3
-	 nV9H4tFDmfiKHW76GhLiNfNhO+OWcDdgGfx3H+zIYBQr3d47/xUXQ9KkFYxzQyvl+fh3F
-	 JeH/lygRA6mwTe0L5KxpKp9eR1gzQn7gXCL6CYRRM5U5dyiaHS/QudpwF8FUMrVJnlIr0
-	 l7kkuhBEca6IgLhyvvyB40OuLLERV4qQ/UtdBZ/7LHX3JafEhamOFjLmKQuU8sLkfnTTL
-	 dSaLxcu7LlVyeNBLraz3pTeCv6W/w7SSK/LUuHcfg5YOIfIZEE3NOFpdZgL0cc90KLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737329;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=etRwlLcPdZPZaxbFFAq+PrbLDyhz4f/O88/VOCkK8Ng=;
+	b=vCx+F71y+pwy4lVC0K2CQrUAPvLXq0loqrU9bV9k1UzWjqwtbpr4TspgG3UJFiBr4Nkc
+	 2W+/OQ+5d7Q3IUMnM6WST3cSvhQcWjxEOnFQzWF1r4ZMrv2ZW74/5GJOkxgMBT75ERUxD
+	 ApsV67IIox9EXa/pjxUC28/wCUY3XbeV3RsUeICzpvyrAi/Eg7I1jujZ7JYH3rSG7yUB4
+	 eSFP4V/yFQUFuHmzLQuRlahsH/KRJAtp1vDbDitW0+q9WW8M7tpPFBtaGfX+RNyWW+pVH
+	 mzFfRYqbyUIGQlC0Bhjif3DIDUeMJBItnZCvjPVAyau7cycqQJM2RIl4B1MmhycpI/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=g0ObYI+B;
-	arc=none smtp.remote-ip=209.85.219.44
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OqC64N3y;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0F60606A33E
-	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 13:40:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0F60606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B8F606A31D;
+	Tue,  8 Dec 2026 13:42:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8B8F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=g0ObYI+B
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-9215934a14cso49453716d6.0
-        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 05:40:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796737239; x=1797342039; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=04o1BS6bQqjxS20b4X4zGNeRUmOrU+CUWvNdra8aNPI=;
-        b=g0ObYI+B1P3O9ygVe8TI4wDo6TMANU3NF3DjsrroAVLbWrqtkMq8OZZqfOrFPyw15k
-         JxKU7C78yVJW+42VortQOIWyfVoZcdkPuiatCKjO5k6nKbXvmK0PM5SAMeGbnCl/KHUX
-         d9C97THN8/8tsj3p0QAcH2uA4oOFAz52eIeuA8/5HTX1lsZvBdhVw5EbkBUG5I/pgX51
-         I8CCdgST+T1gF7JCr+Ay9MG0IT9I2KRA3CwHze9SGNAF8Zhh35GCZB332X6ExL6DDJvN
-         cXeYbIPLWCEK/58XzhVO8C3vgnQ3Tm7L3HpCLyRQZOogqUdy5fQn3NMbCuQ24Pizr/A3
-         lsOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796737239; x=1797342039;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=04o1BS6bQqjxS20b4X4zGNeRUmOrU+CUWvNdra8aNPI=;
-        b=CQEFaGlLBHYnSWp4Sk7jWKyxMW5ejQJHW3i44Vp6ArHRTG6xSZYpgMQItAdYaFZgPm
-         +i5UCluhoh0cugSM+rEZS5FTVszFlKjMEjZbJ3HJnWZDQZvMrB+tMdjrmHiAyUWBfxIe
-         QdYsUP/Q7GY7iJNbDP241EKWPnpdjbQRVRambzb4UIFEA48GMyw+PCSs197d0s6HzOF6
-         9mj3/Y2VoLr2u7OkPSopR1BqwdApEP05wA0+BK9dB/i55dZVMNARdL35zx4IROMbMaDA
-         6aZgXYUmpy++Z4+7vYqrewaUMU1fuhPDjguiASgKCSl6imyoXed2Ny0CP/nZmXTsXZ13
-         YGBw==
-X-Forwarded-Encrypted: i=1; AL+hErHL0KfU+JXDH5cmG1COUKGCM0lI9ZI2xJMXKboPSlc4qrqqbR2oUX+bBpZzDZxOIqpeFIA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+egPaXU6DdayIjreol1bR27qrzuQebNF/lEsJYJjKPxfnkqSt
-	x3k+n07tBZYIQgbbOvDzsf8sQa/jCw4GOueEROSqVA21Uh2Ut+A/iB8XnwwpSP5FZMWFu7XXlbM
-	N6EOF
-X-Gm-Gg: AZFdTZdpCNhAM+HT1uxoQaKCwUju6pMJR5Pfdjos55WSPywdU0Yy9rTqdQWJWNuCH22
-	Ezk2yCBPMe+G1wXtNKYFfUKlLufxiAZh3k4+JLm3ME6oER2OJQmI5YftOtGlHPzKWkRbXAY2Uu/
-	hHsmZWGrP2N195guo7dmE+7UaZ6/JaPtUR0h2RhsEV47l1fPZLWpiMJimMan5qQz+mVJumh5tfd
-	k+/z8RkAr+0mvbROOQtsfHdUsq3GOrPfkE/T2RfgnQrzjBmq0NfoPQgqZZxBas2GKNhfXXG3CKi
-	6HYeryttjV7J7TmNf1YnpzFTJx5Flh6m25VncilYzmycn+WGvvs0ylSqhVfOZox0rlaFdfLPo9m
-	X/7kXI/HFmW4AHLrOzavgC8HunxmF6tA4x7JfJHZJEKYpGxKsl9sn6MlQulb+CAWd/zEQC6GOLh
-	0t2bCObZpZWRORfim4MwDDeYYJZpJhSJk+8+fZisAO+S4+K/QHW5w7D7ZTdQMxVPufI7gDfaVzq
-	pcsmuuVfNadEVCE1dq6aAUhgA9oa+BfXNNkX/Fabj5N7wDe5AKQTNjjQYUcOayGyiGhCEev0xRH
-	hj7/HcD6Sby7ccujiEyjni2G1UPnbhb+lj3+2XzNDG1OE+lK2XHGLt6QnVXz8vPqfaVxxIsxKGa
-	x+UTu6nDV
-X-Received: by 2002:a05:6214:d02:b0:920:fd27:87df with SMTP id 6a1803df08f44-921e2686807mr209555076d6.48.1796737238742;
-        Tue, 08 Dec 2026 05:40:38 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e28c5sm113630056d6.1.2026.12.08.05.40.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:40:38 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xavQr-00000003QYU-1xqe;
-	Tue, 08 Dec 2026 09:40:37 -0400
-Date: Tue, 8 Dec 2026 09:40:37 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Reshetova, Elena" <elena.reshetova@intel.com>
-Cc: Alexey Kardashevskiy <aik@amd.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
- guest-assigned devices
-Message-ID: <20261208134037.GW1074888@ziepe.ca>
-References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
- <20261123083337.2731019-9-aneesh.kumar@kernel.org>
- <20261123152738.GF179082@ziepe.ca>
- <yq5ao6bd9tb5.fsf@kernel.org>
- <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
- <20261201133245.GE1856591@ziepe.ca>
- <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
- <20261207135024.GN1074888@ziepe.ca>
- <IA0PR11MB8302F3D11CD443B517AD8A4EE7562@IA0PR11MB8302.namprd11.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OqC64N3y
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CUDak861423;
+	Tue, 8 Dec 2026 13:42:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=etRwlLcPdZPZaxbFFAq+PrbLDyhz4f
+	/O88/VOCkK8Ng=; b=OqC64N3y8+QbeddfQPHv5DnInASlmSL5uENXg2X8Vx8IYd
+	ESm01VarWk5qAJ4g2+3yRkGNvH4Ka7wHNhpIT2zUB1z2uWVfjkMMJmpkiZmBNjFY
+	Tn9mzh96mrqvkc0CZC1HXqjTKLV4DJYuISmCdrbiDHC5/FZlmMbod8JQoIYvD5Mf
+	QuiyHjkl9X+JnwKgarPhIh0zaHS8FwbFT/LHg5SFKfMpqqi4zvWmItrgzC8AM4Yb
+	GXMLmK1JvlCw2C/r54P6wTwE8LNNGNlNoRD79fnbcSKXNPQoe/0FsmJBMOKuHWQR
+	mC3AufvlQqR8mJiK5D0qzAdW3nbPD9Z+klM0FTNQ==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab3xa0n-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 13:42:07 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CYGAn4160034;
+	Tue, 8 Dec 2026 13:42:07 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6gg14-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 08 Dec 2026 13:42:07 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8Dg50J5309370
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 8 Dec 2026 13:42:05 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7EB515805C;
+	Tue,  8 Dec 2026 13:42:05 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9FD415805F;
+	Tue,  8 Dec 2026 13:42:03 +0000 (GMT)
+Received: from osiris (unknown [9.111.59.197])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  8 Dec 2026 13:42:03 +0000 (GMT)
+Date: Tue, 8 Dec 2026 14:42:01 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: sashiko-reviews@lists.linux.dev, Andreas Grapentin <gra@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>
+Subject: Re: [PATCH 10/10] s390/perf: Recognize SAE guests
+Message-ID: <20261208134201.15006B05-hca@linux.ibm.com>
+References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
+ <20261204-host-irq-v1-10-a8387ee8a380@linux.ibm.com>
+ <sashiko-outbox-249794@kernel.org>
+ <eeaf2694-e111-4fba-8705-132f2c545e9d@linux.ibm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -129,58 +98,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <IA0PR11MB8302F3D11CD443B517AD8A4EE7562@IA0PR11MB8302.namprd11.prod.outlook.com>
+In-Reply-To: <eeaf2694-e111-4fba-8705-132f2c545e9d@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfX0OVOggV09hNj
+ IcMjOuZ1VrIbRHhKCx0zD/eiul1MfCP+Es/CkcNEd1XIUjM5E+h8I0IvnPt8vgJd3hA3awIjghq
+ plbVUn04dY/FcvnbevQ/NvgqLHb+j6dDM8H1H+APlHEQsf0hBRgjpFcVT6pz8HAhfGfrGI5y0mU
+ 93YRyu/kT8dKb+Zra/q/AFfj2ZeTHQfllKe+dRE9FVrUCAOfIBR2aZewhjD+6u5ArOUaKWV8kA/
+ m3SJfhs4i1Zr+/d1uBHACx0pHy1n3AS36cfQ9l6uuAUt6+JWQoMeUhhnIdYpbbeTj3F0d9qpiNv
+ nyrMSxrisvqZfBT7rw3PahetCMpJAXXhRzpbN2U3jwiQ9pvz3Ihf4ev5/LEKLVvmsaXlkX7+vIH
+ khMKCWEaT/zmNjDB2KGt+KaYih/5dxju4z8cU/qA3ucxvOTuQiX8UarLwDW33/+GQbAnXeO5hOp
+ Sa5rrzgU9eQeoAwdMEQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfX8xySOLi98hSe
+ BTfowAYCvavuxYwirDTXj9Dwxesslgr7suOIU/HFoQkIJp7pO3Vd0xu8NBuHQo/25lkeTimgy9P
+ pXmiKT/55AI3QZzYvDZZyQZW78yBuos=
+X-Proofpoint-GUID: wlFIsv5ALqaZfZJYKx8ziYbHOykIEAAq
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b18092f cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=MoFOQKb4lPPFHC6BgQ0A:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-ORIG-GUID: wlFIsv5ALqaZfZJYKx8ziYbHOykIEAAq
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080046
 
-On Tue, Dec 08, 2026 at 12:26:35PM +0000, Reshetova, Elena wrote:
-> > The FW fix is trivial, just provide a bit to not update the digests
-> > that the host can use.
+On Tue, Dec 08, 2026 at 01:25:51PM +0100, Christian Borntraeger wrote:
+> Subject: [PATCH] s390/perf: Do not treat cpum_sf sample regs as guest regs
 > 
-> I am looking at this now for TDX, but while such change is indeed trivial
-> to add, I am wondering what value it provides.
+> perf_push_sample() builds a pt_regs from a sample-data entry with only
+> the PSW filled in; gprs[15] is zero. If the sampled instruction is
+> sie_exit in host kernel mode, perf_prepare_sample() calls
+> perf_arch_instruction_pointer(), is_in_guest() returns true and
+> instruction_pointer_guest() reads sie_block(regs)->gpsw.addr with
+> sie_block() returning NULL. That reads lowcore.per_address, or faults
+> if address zero is not mapped.
+> 
+> perf_arch_misc_flags() already recognizes these regs and returns early.
+> Move that check into a helper and let is_in_guest() use it as well.
+> Whether a cpum_sf sample is a guest sample is already decided by the
+> hardware sample entry; a host sample at sie_exit is host kernel code.
 
-It is to allow the hypervisor to audit the device state
+Please shorten this, and remove the LLM noise to the relevant parts.
 
-> It certainly does not help against misbehaving VMM.
+> Fixes: 8c069ff4bd60 ("s390/perf: add support for the CPU-Measurement Sampling Facility")
+> Assisted-by: LLM
+> ---
+>  arch/s390/kernel/perf_event.c | 19 +++++++++++++++----
+>  1 file changed, 15 insertions(+), 4 deletions(-)
+> 
+> diff --git a/arch/s390/kernel/perf_event.c b/arch/s390/kernel/perf_event.c
+> index 606750bae508d..fe807ecfdf70a 100644
+> --- a/arch/s390/kernel/perf_event.c
+> +++ b/arch/s390/kernel/perf_event.c
+> @@ -33,9 +33,21 @@ static struct kvm_s390_sie_block *sie_block(struct pt_regs *regs)
+>         return (struct kvm_s390_sie_block *)stack->sie_control_block;
+>  }
+> 
+> +/*
+> + * pt_regs built by the cpum_sf PMU from a sample-data entry (see
+> + * perf_push_sample()) only contain the PSW: gprs[15] is zero and there
+> + * is no stack frame to look at. Guest or host is in sde_regs instead.
+> + */
+> +static bool is_sf_regs(struct pt_regs *regs)
+> +{
 
-Right, it isn't the point.
+sf == ? I'm all for short function names, but this is not descriptive.
 
-> For well-behaving VMM, we can just implement simple policy that
-> any measurement retrieval prior to the first locked TDI is never
-> reflected in guest measurements digests. 
+> +       return regs->int_code == 0x1407 &&
+> +              regs->int_parm == CPU_MF_INT_SF_PRA &&
+> +              !regs->gprs[15];
+> +}
 
-It really has nothing to do with the VMM.
-
-Linux will offer two interfaces on the hypervisor:
-  /dev/attestationX (for host)
-  /dev/iommufd -> TSM -> attestation FD (for VMM)
-
-The first one must NEVER change a running VM state. Ever. It is not
-used by the VMM, it is not linked to a vdevice.
-
-The second one is not allowed to change the host state, it is only for
-the VMM to use to relay GET_MEASUREMENTS and INTERFACE_REPORT to the
-guest.
-
-The attestation driver has to implement these two restricted
-behaviors.
-
-> Or do you have a usecase when host/VMM (not guest) needs to collect
-> fresh measurements after host accept? Before host accept the use
-> case is clear to me, host wants to see device measurement before
-> accepting it to the host TCB.  But once this is done, rest is
-> governed by TDSIP and device interaction, no?
-
-I don't have a concrete one, but I've heard enough people talking that
-they want to continuously audit the system state I would not be
-surprised that someone wishes to poll on /dev/attestationX from time
-to time just to audit things.
-
-But, the main issue is the above API split. Either you make
-/dev/attestationX properly independent from the VM, or you disable its
-functions when a VM starts to prevent corruption. You have to pick one
-or the other.
-
-Given the triviality, I think everyone should do the first option so
-we have nice sensible APIs.
-
-Jason
+Take the chance and clean up coding style like Andreas did with
+previous changes, please. Avoid multiline statement.
