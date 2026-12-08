@@ -1,75 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796770549;
-	b=tifGMP+xbJtsQRJhM/A8Ktx1o6MWJTiisaD8B3heiH8ESD5EGj/App4a69Cv4JYSwQ3c
-	 Y+5EKiub6XX/ic5KaQbd9ivMng2Wg0KnuaAbe7rBoBkKXGfLbMDmeMvG2llwWOFaWOJnF
-	 7Uv6vt/W0VoO3dw2ERVj9LiOpX7IynulzdX9uCZgj3jfQKenWFllWNMUfNAhEEyQtaPVL
-	 9QRhdt3dzZiBDch3JcaKNA67UJipyViPSr7mjlx/YDVsCGf5C5tvd7i/JTNivneJ3r2QI
-	 R9DlTQZJAXm4wWhB1UWrJg4nXt4QGITfvObm9Mb/aDINYLE3Mqa5bIsJbt5Olpo6KSw==
+	t=1796770797;
+	b=3e6uSTQ0anO0S9fJihAZIu1CE370beE6PvBsRxhpsBA8RJrXN6tmF8OBYGoOxUhg6yGQ
+	 8ZHAbbDqvihu2nDmtahwUwjH8Oy35Tn9JpsglYArkJovYDJ90vIGtKJ/VYNoJRBXFz/p0
+	 iqLvA1YHsjk2sOnrY4La1ZKCqC2bP8JuhvvTZKmQjiKJnq/EN/Z1pkj+xzlpJiNrHiFNb
+	 +8fv66mJ1MP3N6YHyg0X7S2BSk1n1pIUIobEcsmLEJO9FNqJu7Ur4JuKt/vdjQQD52++m
+	 O7NqTr9C8+faei4DjPEl+qkD4d/CnilYZ4tfGl+Js4oCLqOfehaaN0W5L2dzz5x4YYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796770549;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=fdHvHZqH1NBgST9NeAhPIM+iaVHx2EA/fOZXcqxg3Rs=;
-	b=x0o7caeRixew2ZWXdQnA+wMF8+SorKAy5chP0VfgZcL3zn2wX4cXfIk0yj8OU68GVWl0
-	 nwl670ttwdpZL9cwPfcjddQQ9HD7hU9+LIQO8qJZYjasG3TS9qjwssZonyw6aLFV5vuy7
-	 b0v9Zqg2e1YYF7u4PDtReb5qDcsXckVllyWs4jlDT1SCjnHpnrMZqC6GXhQHW+0uqr4v5
-	 POa67N0RBJGmAncTt8KhBw+XHAIbxoEQekfZNJjU6leE6OAOwU2T5shAkSW1U6feUfhRA
-	 qIzk7pC7yPcXAgzeJWR93kop4iLkQqa2d0wJZULx0h5GsMLR+dHqyKIIhdQNcaV/w/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796770797;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lK01NA0AJAziicfck4mTSwUby9MH0T4g/R3rvgva3yU=;
+	b=kElTUY1oBgOJOWdIJUpEgts6AuT5eTwYbevBRqSleNGi/1v/OiEAAM1GX1MkgPPPF0JP
+	 urbFRd7WDw1zi8jKN4VMnMcqOiE8Zu4/FZ8LkdVtoA4NmT/uY4GQs9BpEs+zgWOkcMHe0
+	 EGYkdtFXWQBAHXzMsLIJLs6N+GpaDq8vTzOq2NlJpSClulOxrOMPNAJAKJ6ZGI/sW69gP
+	 5FkrKJ0KFAanL4u2XSJ419lPDaoCtSD+ihr3ERXrosWoQRLu+cBgb0zn49j/MrzikmOcK
+	 y6UKH5Pz/8B94UIxdv24JRDLaSMYVLzIyCzBYc3xbiLCdRAvSpkrlksj49WYJwBwwDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PFSVcTUp;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6Qw5fYs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E6F606A31D
-	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 22:55:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E6F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58F3606A31D;
+	Tue,  8 Dec 2026 22:59:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PFSVcTUp
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4c55ba309c2so305083b6e.1
-        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 14:55:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796770548; x=1797375348; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fdHvHZqH1NBgST9NeAhPIM+iaVHx2EA/fOZXcqxg3Rs=;
-        b=PFSVcTUpQGFqT6TTz2N/3KuCP91BuEYjrY4gVqXQWR4sA7mODci5PjALVjtSGHsbHm
-         /xFgjSX3ybpRx9qRGhkYleN09k5gNubggEAqggIBtMb7zAi/gJzJCzYcWPOEamtw3zbz
-         vtUfIRpzHkcPBHtxc/hE01IUPinPxWnlfV7t5XZvoMzghaAUrhJsuXxlE+Fnu1nA6HY2
-         6LVA4UcquPGS6oz0broPBNU11d022diKvwPF6YqZE59dv6oAtd0P4Z/JsteALMQYak3Q
-         z8dU50OPOozq2aOIuEfhdDOxf0Wg6k3mUfiCdXNHLsFkzK2GWQsqruEvmC1uXKG24j+0
-         1rlw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796770548; x=1797375348;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fdHvHZqH1NBgST9NeAhPIM+iaVHx2EA/fOZXcqxg3Rs=;
-        b=LO0jTrHcKJqv+U2FqGiaGnGRpMZwdPKd3BVAct6/EoBjQ0dh7vyeTKHH2IQ4DUb/5v
-         QJNO07+ZbTOGL3WDKh0/NvmGixkQ7PGkY3MbWDQ0U0bJfynsZGU8K9bZBDf/N7/MXhT0
-         PQQAmslGRU9S27aS2Cmzbe1nVi3/FxKYxgCdYHRAVIsegokVk8EbK6cvfrAUv0KJQa7S
-         z4tOE2BoME2tcEJenJayz55NoyAUY65gzwmcj5CoMhsXk/SKjChqWDZ1PeU29Rdp5wB9
-         5aztHFzz8a+Fm4d0SNHWz57IFNs7/t4UTcHaD4qpA0dpyyn+R9XC1/tHTdTMH8n/oZp6
-         RVkQ==
-X-Forwarded-Encrypted: i=1; AL+hErFCAWj0EfP8Hdr21+rzVMeAsERoOKDmQqq2EMcOcltb6Niy5pJwfQ4f6ujEreE9jwKdaKE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9d6x16LQzH6m2qERxrpx5hFb6bZPKxsPjQ5geRyUpZX2QLdQm5
-	KnMtYAD6m+hAKiUKWD4ixlXn2qRQ/qzcCfbGXM3aVx42eDKznWQdXruxGeeA5HN8p8Y4Iw8U2Du
-	/afBh6q2TvcGRzKSU+tGY5KNoSg==
-X-Received: from iloo12-n2.prod.google.com ([2002:a05:6e02:610c:20b0:54e:9044:5802])
- (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:14d2:b0:4f5:6c14:7978 with SMTP id 5614622812f47-57f93d9dce7mr705209b6e.24.1796770548100;
- Tue, 08 Dec 2026 14:55:48 -0800 (PST)
-Date: Tue,  8 Dec 2026 22:55:47 +0000
-In-Reply-To: <mfvprh56loblfqsot66kotvzndefpgrmk2cothbqzy7h464u4o@ogfvewmkuh4j>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6Qw5fYs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 714FE1F0092B;
+	Tue,  8 Dec 2026 22:59:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796770797;
+	bh=lK01NA0AJAziicfck4mTSwUby9MH0T4g/R3rvgva3yU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=N6Qw5fYsdlOw0rM1edZStTEj8sLAWoKoqQ+qIvOxGxyMDWOXvSE5d6nxdB24mt94j
+	 TaoGkVPvy09/v265oTLHLAXzXzzkvzu2A2qspxwuwJ6fyQIgG27OMivv1O2Pk6jBCv
+	 j2caJwxWdqdfMHRfWQdI1OnX9e1ilEGWfFc/uBW/LdM0UiCqsVuJpgMRxGNkA67Dac
+	 14bWktHq9T8jKB1nwPbnz3xAUx5mENoWA6I9zsaaLN//XfgyqGQUd9O4G9XZ+u5YNH
+	 UWkSFAuiFkA0Xvc+sEeHe5HA4EwTeEdW+n/739z1Ecs5E8bLsHldFEcU3ADazggx1T
+	 DcUh7CXavV5ng==
+Date: Tue, 8 Dec 2026 16:59:56 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Matthew Wood <thepacketgeek@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kbusch@kernel.org,
+	Alex Williamson <alex@shazbot.org>, kvm@vger.kernel.org
+Subject: Re: [PATCH v2 0/5] PCI/sysfs: Wait for config access lock in sysfs
+ attributes
+Message-ID: <20261208225956.GA1607586@bhelgaas>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -78,44 +56,62 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202001335.2306714-1-coltonlewis@google.com>
- <20261202001335.2306714-3-coltonlewis@google.com> <mfvprh56loblfqsot66kotvzndefpgrmk2cothbqzy7h464u4o@ogfvewmkuh4j>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208225547.981407-1-coltonlewis@google.com>
-Subject: Re: [PATCH v3 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2
- mapping entries
-From: Colton Lewis <coltonlewis@google.com>
-To: Wei-Lin Chang <weilin.chang@arm.com>
-Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
-	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261029192032.1325629-1-thepacketgeek@gmail.com>
 
-On Tue, Dec 08, 2026 at 11:12:04AM +0000, Wei-Lin Chang wrote:
-> A local AI review spotted we can query just the starting point to avoid
-> ranges that have a different start. So:
->
-> > +	for (node = interval_tree_iter_first(&mmu->guest_s2_mappings,
-> > +					     mapping->nested.start,
-> > +					     mapping->nested.last);
->
-> 					     mapping->nested.start here
->
-> > +	     node;
-> > +	     node = interval_tree_iter_next(node, mapping->nested.start,
-> > +					    mapping->nested.last)) {
->
-> 					    mapping->nested.start here
->
-> I think it is correct.
+On Thu, Oct 29, 2026 at 12:20:24PM -0700, Matthew Wood wrote:
+> Many PCI sysfs attributes that read from config space are using kernel
+> accessors that don't wait for pci_cfg_access_lock() holders before reading:
+> 
+> - serial_number
+> - max_link_width
+> - current_link_*
+> - *_bus_number
+> 
+> If userspace attempts to read from these attributes while config space is not
+> available (e.g. during a reset) there's no telling what values will be
+> returned: All ones, zeros, or garbage.
+> 
+> Looking at attribute addition history it seems like this was an oversight
+> instead of a specific decision so this series tries to resolve the attributes
+> above to match the sysfs attributes that do use user accessors: config & vpd.
+> 
+> Patch 1 is a prerequisite for the rest of the series. The kernel
+> accessors these attributes use today skip devices marked disconnected
+> but the user accessors don't, so switching over alone would make the
+> attributes start sending config reads to disconnected devices. Patch 1
+> adds the same pci_dev_is_disconnected() check to the user read
+> accessors.
+> 
+> Note: That check also affects their existing callers. On a disconnected
+> device, VPD reads and writes, VFIO config reads, and VFIO writes to
+> PCI_COMMAND now fail with -ENODEV, rather than returning ~0 data or,
+> for VPD writes, timing out with a "firmware bug" warning.
+> pciconfig_read() fails with -EIO, and the sysfs "config" file and
+> /proc/bus/pci still return ~0 data.
+> 
+> Changes were successfully tested by continuously reading sysfs attributes
+> while a reset was issued.
+> 
+> Changes in v2:
+>   - Patch 5: check DSN read errors in serial_number_show() and return
+>     -EIO instead of an all-ones serial number
+>   - Collected Reviewed-by from Keith Busch on patches 2-4
+> 
+> v1: https://lore.kernel.org/linux-pci/20261025000836.58294-1-thepacketgeek@gmail.com/
+> 
+> Matthew Wood (5):
+>   PCI: Add disconnected device checks to user config reads
+>   PCI/sysfs: Use user config accessors for bus number attributes
+>   PCI: Add pcie_capability_user_read_{word,dword}()
+>   PCI/sysfs: Use user config accessors for link attributes
+>   PCI/sysfs: Use user config accessors for serial_number
+> 
+>  drivers/pci/access.c    | 57 +++++++++++++++++++++++++++++++++++++++--
+>  drivers/pci/pci-sysfs.c | 37 ++++++++++++++++++--------
+>  drivers/pci/pci.h       |  2 ++
+>  3 files changed, 83 insertions(+), 13 deletions(-)
 
-Yes, mapping->nested.start <= mapping->nested.last even with the MMU
-index tag bits, so querying just the start still hits every exact
-duplicate while skipping entries that start later. I will update both
-iterator calls in v4.
+Applied to pci/sysfs for v7.5, thank you!
