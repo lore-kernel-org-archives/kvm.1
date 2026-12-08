@@ -1,57 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701519;
-	b=wNrF8wFHEwa0+3b5HDHylTaXmsNPiyvSoZpPe7bmt+4tb2VOmrDDTjNTYfjlExVtq6re
-	 iZmfhqfDxvTDVmXJekQAN+hgyi4jDY4cXVU77kXuHsV1APgvsEQ5G1QJJEUj0cej7ty7I
-	 vraybHIw9+iUA0FzVc3QuBGqrqANv17zOkd04Cfa3ZAXTAQQExPyj79+Gn3/TQDTa40eL
-	 lT9h6za8lj8u7JnLWXS+M+fj8ZN72B0hplS2LxV4q9ZaW8hH9krU8DpmXnPPRX8CUI8Yj
-	 0sMT86Art3Plg1ukfxGgQpKru9mawt0j+Eylji6WUeD8dc9S/1ajBLvzhK08w7rgnSw==
+	t=1796703681;
+	b=jmsj08sTK4h7jaG+YhkLf7s3WOaSqQ6jZlufkdFmu1pWDpnSuNKNPdD8NaAnzESnAih/
+	 cKGQZ0/fkPcapDMCQ4/ilIp3EfQdkBG3kZ8dO58G8te5ppNpO0OKG12tl5afFahL7N3y6
+	 VvUCAX7SxrX2Lcy6sF46yieq72rcL5/iYN8ee6qsBcy7mIWXnqUhE6ox+BMUDXJgYSyQW
+	 u79diq6rXvAnReBaUyGSNeHQaB8lLIFmuMmzt3f2rd0PCa7L/pbARWCn0dADWhdpQd12A
+	 AlMTSZtpqhCtdwGbNWXaZYHBOklfnCe1UTvDnfCEz50fXu4VotFR4ZPBKdv9/sT8aog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701519;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1jCG91GIhnS0qJNk9q+WFiRkIjf/y1nOzDhDvBsNpR0=;
-	b=2jOKRmnCBWh6Kiy8WK3NquKTeQriBASZBjuhBZ9w/NbOd9oBUNjWQNzntMLAIujRC6sw
-	 cMUMAT9VjXFO47Bvy7es8ZLQ2pIp8pAAJ7TKNTiyjNAuRRfMTW1nC6OjuTuWIPgS/cn4O
-	 sJCGNI+4LYi9l0z0nYwkb+afBJj+TVyk4r1LV2bleeT/0YkZUd80mA90AEO2+9UKsREsy
-	 KL21uhP38CY7+bo1aFJMI7jFKZkUXqMIY5JwWf41qP2aeiRu3LdnhE5uH2gkyQPvPrg03
-	 CxbacUwqIKR+lJBK08Ttecw434p2Z9Ok8C+VTHIRXVGRuHsl4PDApw8Mw1VgcqxR4Gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796703681;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=g5qRz/IFkfcwdH68GwzhF0tKADyvZJ1bWAe136jUwC4=;
+	b=XhDD3je0qmKbXeUfJhptScgsFFsWMzcv5gI07ECEgPiY5OjhSJFYVnZgnQbagf1+8QsH
+	 wO0KkPbgZDwyUZwexlMP7/mxchOftExiKIrhzrNluQsjOEF27O1iI915gjvr/3O+FdY+5
+	 ocUWqw2DR6zu2qyBcXX3W0w32bfspUulf0YHDrZswYMrga0wGzOwUXBOsN9QzE6pHKgKE
+	 Gh3qmxMKMsGwgkiuXSSxO8REgKH3QqiO8JKgV8U2NpkNeP60Y6Puty4FPpCMtR7OaE7Ou
+	 mcGvxPAxZxwtxeaRNvKN+sgiQDCCuPs4lDFLylCc+k57FYPSXxCfJvVkGmlkYBA9DfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfcJxFCD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Q7/ob67r";
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95672606A330;
-	Tue,  8 Dec 2026 03:45:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9874E606A330;
+	Tue,  8 Dec 2026 04:21:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9874E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfcJxFCD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7661F00936;
-	Tue,  8 Dec 2026 03:45:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796701519;
-	bh=1jCG91GIhnS0qJNk9q+WFiRkIjf/y1nOzDhDvBsNpR0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BfcJxFCD6YWHgGTAa8VQ4vRSHVHD0DwAvY7Mo/bevw3m65e4wCKmr4pUNtRSupUtB
-	 g12qnI3ojQSzhpAPqWTOLnzsC45aQkSvzPVSSedsEhpw4/a8MZBwgH9sdteInm2e1q
-	 lrs1x0oGKE3uX3ee3wdt9lD6RmqztbLLwmoBRp7qlPLLqLceMBsmIiWwvaIqGNC99c
-	 eCO3D3cNewJuka4QL0k7la9kLLJoup9Pi+P1aMrU7bWe1EmrI5zWIMpgl+8VTD1Uhh
-	 qo0Equp1EgzuduH2ZDRtk80CiR1XOlepaehHg5wquK2dSS9kwDisyFNXBTk/YYDrip
-	 3RiEcNZuEuI1A==
-Message-ID: <sashiko-outbox-255703@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 34/34] gpu: nova-core: mm: keep BAR1 self-test page
- tables alive
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
-Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
-In-Reply-To: <7f4417619c424dc70b56af326815d933ad327f3d.1796642647.git.alkumar@nvidia.com>
-References: <cover.1796642647.git.alkumar@nvidia.com>
- <7f4417619c424dc70b56af326815d933ad327f3d.1796642647.git.alkumar@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Q7/ob67r
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796703681; x=1828239681;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=g5qRz/IFkfcwdH68GwzhF0tKADyvZJ1bWAe136jUwC4=;
+  b=Q7/ob67rX2W2QLPDogyQGyUaKt//XaP4HbOJGwbP4PxXn4JliA8TUV4V
+   L3AyF42RPLSDIHihIY48hmfo5O2dCdZISsaQxcEa3iD2oZYQO3gd1v0A0
+   LhclOdnvOp9IM4+tTZ+KppHSDB7AmC1t794cy9uacESAIt2MRvw8GJ4L3
+   3/fWCXw3q0Sw/pAHSj5xjROtRDEtuyjufjr0/JEysIAb0GFdaXoo1yWS0
+   TQbq3nnq/IWg/m3S1XREHe6vgXag3XsfF0Dn14ePswGujlnuI00fydnGv
+   Z4whEbiv+e3ulxUisJVHo1p4Yrl3NKQtZpgeyRbEmB+51P+txkGbFQdpx
+   w==;
+X-CSE-ConnectionGUID: QOUEvayXTj24f8vGSVrhcw==
+X-CSE-MsgGUID: R6psYVlARE6dEJGwv75xXg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5742549"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5742549"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 20:21:20 -0800
+X-CSE-ConnectionGUID: 9FHR3QubQeSHpwxuj98vIA==
+X-CSE-MsgGUID: T5NO+a7bSLuURAWrsIG9WA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="14679057"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by orviesa004.jf.intel.com with ESMTP; 07 Dec 2026 20:21:16 -0800
+Date: Tue, 8 Dec 2026 12:09:33 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: "Tian, Kevin" <kevin.tian@intel.com>
+Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
+	"Yao, Jiewen" <jiewen.yao@intel.com>,
+	"Reshetova, Elena" <elena.reshetova@intel.com>,
+	"kas@kernel.org" <kas@kernel.org>,
+	"seanjc@google.com" <seanjc@google.com>,
+	"Xu, Yilun" <yilun.xu@intel.com>,
+	"pbonzini@redhat.com" <pbonzini@redhat.com>,
+	"jgg@nvidia.com" <jgg@nvidia.com>,
+	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
+	"Fang, Peter" <peter.fang@intel.com>,
+	"Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
+	"Gao, Chao" <chao.gao@intel.com>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"aik@amd.com" <aik@amd.com>, "x86@kernel.org" <x86@kernel.org>
+Subject: Re: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
+ guest-host talk
+Message-ID: <axeC/dosR0vBUjXR@yilunxu-OptiPlex-7050>
+References: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
+ <ac8a2fc285baeff816d2bd72aa4eeb84e6103a54.camel@intel.com>
+ <CO1PR11MB4835925ACBDA84AE646D0F068C572@CO1PR11MB4835.namprd11.prod.outlook.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,41 +96,51 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 03:45:16 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CO1PR11MB4835925ACBDA84AE646D0F068C572@CO1PR11MB4835.namprd11.prod.outlook.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] nova-core: commit message wrongly claims temporary BarUser in
-  run_self_test()
---
+On Mon, Dec 07, 2026 at 07:38:43AM +0000, Tian, Kevin wrote:
+> > From: Edgecombe, Rick P <rick.p.edgecombe@intel.com>
+> > Sent: Saturday, December 5, 2026 2:11 AM
+> > 
+> > On Fri, 2026-12-04 at 15:32 +0800, Xu Yilun wrote:
+> > 
+> > I was initially pretty excited about this, for the reason of getting to skip
+> > adding KVM support for each new type of data that needs to be shuffled to
+> > userspace. But I've started to wonder if it actually makes sense once you
+> > apply
+> > it to the specific cases.
+> > 
+> > > Some ideas:
+> > > ==========
+> > > - Option 1:
+> > >
+> > >  - An lightweight virtio-mmio like device, enumerated by ACPI or Device tree.
+> > >    It supports all "guest requests" that GHCI/GHCB now has: Each vCPU can
+> > > issue
+> > >    guest requests in parallel via its shared page.
+> > >  - Concerns:
+> > >    - The definition of the device is vague, the architectures decides which
+> > >      requests go through it. No clear definition.
+> > >    - To mimic the nature of vmcalls which executes on per vCPU basis. A
+> > >      device should have per vCPU interfaces, seems weird.
+> 
+> is there an example that a vcpu-scoped request wouldn't want KVM to handle
+> explicitly?
 
-commit e476267818fd8958be7f7cd46fe57b76824d5671
-Author: Zhi Wang <zhiw@nvidia.com>
+I think KVM_CAP_X86_USER_SPACE_MSR.
 
-gpu: nova-core: mm: keep BAR1 self-test page tables alive
+> reading this I feel Sean's concern is more on platform side which
+> is not virtualized by KVM. 
 
-This commit changes run_self_test() to lock bar_user.vmm instead of
-allocating a temporary Vmm instance, keeping the installed BAR1 page
-tables owned by the persistent BarUser until GPU teardown.
+Yeah. I feel the concern is not about whether KVM exits to userspace or
+not. It is about the correct definition of a feature, whether it is a vCPU
+feature (implemented via vmcalls) or a device feature (implemented via
+mmio/pio).
 
-> The BAR1 self-test creates temporary Vmm and BarUser instances on the
-> live BAR1 page directory. Dropping them releases their page-table pages
-> while parent PDEs still point to those pages.
-
-[ ... ]
-
-> Use the supplied persistent BarUser for all tests so the installed page
-> tables remain owned until GPU teardown.
-
-[Severity: Low]
-Is the commit message accurate in claiming that run_self_test() creates
-a temporary BarUser?
-
-Test 4 already uses the supplied bar_user since commit 05e647ea4069
-("gpu: nova-core: mm: get rid of Arc<BarUser> in BarUserAccess"), so
-this patch only replaces the temporary Vmm::new() in Tests 1-3 with
-bar_user.vmm.lock().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
-t.alkumar@nvidia.com?part=3D34
+KVM always handles vCPU features, even if it exits to userspace it still
+need some filtering mechanism. So if we treat some device-specific features
+as vCPU features, it would cause meaningless definitions and code churn in
+KVM.
