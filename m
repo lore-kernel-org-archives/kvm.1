@@ -1,80 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738561;
-	b=iYir5W/ZkrsJMLQG/GYjjI6Hb1RB+1fbqP8+GAsxlCv2RTq0J/+UfNNTlH4WmelPhrhO
-	 NUXkg2w0ecVSVpCu12NBq5SRSmKeTyRwWgqU0Tm4rRFJ4xVPx3qkZ16saqri51hXMg+ni
-	 bzGln0AZSG1Xdq0halH4ufDatqZEFJWs3GNhcB64keTLdcmyrG0zym4rFnSjEWQaCbhEF
-	 LH8o/fAUuK9w7LyCMJXR3T6oNI7DuCszL9n2L6AGjqHcMfBa7oxQ5xHyHGH0YSVji2ssQ
-	 svNLTGK6FAvKmZ1GawhohXLNPkNHzFWnOrtf33uX8cCP2pTchrPCGeqmRP8/wciQu4A==
+	t=1796738677;
+	b=QvqvCnC/uF4EqtC61dRxGqNYjhzFgb4osH0B8IqcFzn0uce8CYx21zK9y35qtnwYx/6w
+	 1Ox1vk7De4oZcTFGwvmDpDsApFIgqVatiOQMGh+JkKpw9mx78YYwr4MLuDpkH4K7nN6fv
+	 XsBAWefQU2/ToBmWMk8pFUVLrJqT12TthvTTPZMx4VvuuO6p5Ba5272cNI0JGpguW15jW
+	 I4OoeSF36IyKeYu/SA4aOaPFTiYr7PKyzvQkp4qkQoK/f/mU1Hh0n8YIiNc2mkYPNsJLY
+	 qocKXkD4ACsTjcx21FwyU+kGP0pPugrU91ipMYeN5YzM/l1dh873LMI426ASzMkb46A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738561;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=ImMVecBOBwh55IEaEvJ+6deAl5WMu7uUTbkcFh97X3I=;
-	b=tlLo3fO/+wUDD/gc+cC9qoEG8eaKXAlvqe0+VRjhYIEpbTtiWa9qiKe8UxPoKiITqiNz
-	 MqWhgjxt2wUBdVaUT/BevcyEZe1EppR/WpieWQcKGPG2nQ/0rBdra/kE2sPg7dDkRAeVe
-	 CnHeRVuBZJjZOku/XnAvdkClvUC+NVcU2j6rwi6wgJ4YKcbCupRVCiRq/yaObB5E5JYwA
-	 PLlUN+dZJlhdAJgXLPq/O3eY36/JT0XSijbWqp0g2ED/ie0AZRdWN/9pnEL6pKZw0neo3
-	 TVeTJFaE7chKeA9kHkCn/zS2u2KnDMfEHzYTCwYkh7IFUAoP7PWf2eD39HOwF+61ZGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738677;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=0qArN34Za3Jt/t88Ps105WdwXnMZVOPrqGHIj1iv618=;
+	b=tM+jBqq13Xwp60MnhoHWzYUOQvpWkftcVyrfN4IXax1n80MXl9ZhaPj5pXTsIJG8LS+g
+	 MmrMnZobhw561jEmxWhJ3mtSSRy6xd78mrSRPosd5ovAO9bizkE/bmVJeRKY1eWeRzzsl
+	 ZtdUuPCERYPo4vIQNytf/lu2h9mPmxWsq7dOiqYJXJRuJGC3odqTBIo0b9SajhAa3KlMp
+	 L1kn6wZix+I6gC9mjYpF0vIiDmmmDBez43nfo3kA0JY79SMAKX1aa1L4Fg7yzWYpXYMYs
+	 ZKJ7sn2HnxeOeGvzQb3oKj0bGmn5AwjfCMEQ6EcgCMyYv3gTTjNM7yrPUfWOXXSMvxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZwk0HZu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=8bytes.org;
+	spf=pass smtp.mailfrom=8bytes.org;
+	arc=none smtp.remote-ip=85.214.250.239
+Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8F13606A31D;
+	Tue,  8 Dec 2026 14:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8F13606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
+Received: from io.home.8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE7B606A686;
-	Tue,  8 Dec 2026 14:02:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZwk0HZu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1F721F0092B;
-	Tue,  8 Dec 2026 14:02:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738561;
-	bh=ImMVecBOBwh55IEaEvJ+6deAl5WMu7uUTbkcFh97X3I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=oZwk0HZuf2L+NM3HeCXV3hyDoA3Q8JBUoagiv045L6krgECwfaMmgvpGyeP+och77
-	 1iOKFvUzY/9E4L3uMhBM8pqWPiqcOMgOq4ghvSz6Klf7Rt2/XOE9Al53gmvgnZqhpt
-	 PnWIoHyYiyEJjc2kya2kcZ6gAo6KUjUC1sTKOre0kvu0RiZbQnIbVGOXPmCjktQgU/
-	 HuIapM8MGfFUsWrRyxwgeXP+BSDOeESzors35K+hiFjHcTlQszF9SbMWtsO9wme5Qn
-	 vG3nW7gclx7mp+F/MtqouQmfAWhTKriCwEfkpNUa+mzElfg924ZeKmaIYaSHFbIebE
-	 CjbOcoLXGLMjg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xavmA-00000008fDS-23cF;
-	Tue, 08 Dec 2026 14:02:38 +0000
-Date: Tue, 08 Dec 2026 14:02:37 +0000
-Message-ID: <868q1zx43m.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: xuheng@cs.columbia.edu
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
+	by mail.8bytes.org (Postfix) with ESMTPSA id 1517F246340;
+	Tue,  8 Dec 2026 15:04:29 +0100 (CET)
+From: =?UTF-8?q?J=C3=B6rg=20R=C3=B6del?= <joro@8bytes.org>
+To: Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>
+Cc: Michael Roth <michael.roth@amd.com>,
+	Liam Merwick <liam.merwick@oracle.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	Ninad Naik <ninadnaik07@gmail.com>,
+	Joerg Roedel <joerg.roedel@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
 	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] KVM: arm64: selftests: Test non-default binary points in vgic_irq
-In-Reply-To: <20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
-References: <20261206-vgic-v3-active-priority-v2-0-5319af0896d2@cs.columbia.edu>
-	<20261206-vgic-v3-active-priority-v2-2-5319af0896d2@cs.columbia.edu>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	coconut-svsm@lists.linux.dev,
+	joro@8bytes.org
+Subject: [PATCH v5 2/7] KVM: SEV: Add direct VMSA capability
+Date: Tue,  8 Dec 2026 15:04:15 +0100
+Message-ID: <20261208140420.2517613-3-joro@8bytes.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261208140420.2517613-1-joro@8bytes.org>
+References: <20261208140420.2517613-1-joro@8bytes.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -83,191 +62,282 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: xuheng@cs.columbia.edu, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, eric.auger@redhat.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sun, 06 Dec 2026 21:23:51 +0000,
-Xuheng Li via B4 Relay <devnull+xuheng.cs.columbia.edu@kernel.org> wrote:
-> 
-> From: Xuheng Li <xuheng@cs.columbia.edu>
-> 
-> vgic_irq only runs with the guest's BPR at its reset value.
-> 
-> Add a test that takes three SGIs at priorities 0x78, 0x70 and 0x40,
-> first with ICC_BPR1_EL1 = 7, where none of them can preempt another,
-> then with ICC_BPR1_EL1 = 4, where only 0x40 can preempt the other two.
-> After each acknowledge and EOI, check ICC_AP1R0_EL1, ICC_RPR_EL1 and the
-> active state.
-> 
-> This mostly matters when KVM emulates the GIC CPU interface (on
-> ThunderX, on Apple M1/M2, or with kvm-arm.vgic_v3_group1_trap=1), where
-> the previous patch fixes these values. QEMU's GICv3 model has the same
-> bug (since v2.9, still in v10.2), so under QEMU the test also fails
-> without the trap.
+From: Joerg Roedel <joerg.roedel@amd.com>
 
-Has this been reported? Given that QEMU is a rather important part of
-the ecosystem, it'd be good to make sure it gets fixed...
+Add KVM_CAP_SNP_DIRECT_VMSA as a VM-scoped capability. Require userspace
+to enable it on an SNP VM before creating vCPUs and reject nonzero
+arguments.
 
-> 
-> Signed-off-by: Xuheng Li <xuheng@cs.columbia.edu>
-> ---
->  tools/testing/selftests/kvm/arm64/vgic_irq.c | 89 ++++++++++++++++++++++++++++
->  1 file changed, 89 insertions(+)
-> 
-> diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-> index 3cb85932ee85..2bcb7b5c2164 100644
-> --- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
-> +++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-> @@ -488,6 +488,93 @@ static void test_restore_active(struct test_args *args, struct kvm_inject_desc *
->  		guest_restore_active(args, MIN_SPI, 31, f->cmd);
->  }
->  
-> +static u64 gic_read_rpr(void)
-> +{
-> +	return read_sysreg_s(SYS_ICC_RPR_EL1);
-> +}
-> +
-> +static void gic_write_bpr1(u64 val)
-> +{
-> +	write_sysreg_s(val, SYS_ICC_BPR1_EL1);
-> +	isb();
-> +}
-> +
-> +static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
-> +{
-> +	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
-> +	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
+Direct mode skips allocation and measurement of KVM-owned VMSAs. Validate
+the protected and debug state of every direct-mode vCPU before protecting
+any of them. Scope the mutex guard to its switch case so that Clang
+accepts the switch.
 
-Yes, but no:
+Sashiko flagged the missing validation and cleanup guard scope. The
+kernel test robot confirmed the Clang build failure. Codex assisted with
+the fixes and build verification.
 
-Random seed: 0x7750383e
-nr-irqs=64 level-sensitive=0 eoi-split=0
+Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
+---
+ arch/x86/include/asm/kvm-x86-ops.h |  1 +
+ arch/x86/include/asm/kvm_host.h    |  1 +
+ arch/x86/kvm/svm/sev.c             | 61 ++++++++++++++++++++++--------
+ arch/x86/kvm/svm/svm.c             | 23 +++++++++++
+ arch/x86/kvm/svm/svm.h             |  1 +
+ arch/x86/kvm/x86.c                 |  5 +++
+ include/uapi/linux/kvm.h           |  1 +
+ 7 files changed, 78 insertions(+), 15 deletions(-)
 
-==== Test Assertion Failure ====
-  arm64/vgic_irq.c:505: gic_read_ap1r0() == ap1r0
-  pid=24964 tid=24964 errno=4 - Interrupted system call
-     1	0x00000000004047af: test_vgic at vgic_irq.c:885
-     2	0x00000000004024eb: main at vgic_irq.c:1162
-     3	0x0000ff0de004225b: ?? ??:0
-     4	0x0000ff0de004233b: ?? ??:0
-     5	0x00000000004026ef: _start at ??:?
-  0x0 != 0x100 (gic_read_ap1r0() != ap1r0)
-
-You're missing a rather fundamental trick about reads from registers
-modified by an indirect write. They require a CSE to guarantee that
-the indirect write coming from the activation is effective. Otherwise,
-the read can be freely speculated, or not be visible. This is what
-happens on this test box.
-
-This does the trick:
-
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_irq.c b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-index 2bcb7b5c21640..c5cb59a70d729 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_irq.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_irq.c
-@@ -502,6 +502,7 @@ static void gic_write_bpr1(u64 val)
- static void bpr_ack(u32 intid, u64 ap1r0, u64 rpr)
- {
- 	GUEST_ASSERT_EQ(wait_for_and_activate_irq(), intid);
-+	isb();
- 	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
- 	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
+diff --git a/arch/x86/include/asm/kvm-x86-ops.h b/arch/x86/include/asm/kvm-x86-ops.h
+index 4dde4e3e608a..c853dc65fb53 100644
+--- a/arch/x86/include/asm/kvm-x86-ops.h
++++ b/arch/x86/include/asm/kvm-x86-ops.h
+@@ -23,6 +23,7 @@ KVM_X86_OP(vcpu_after_set_cpuid)
+ KVM_X86_OP(vm_init)
+ KVM_X86_OP_OPTIONAL(vm_destroy)
+ KVM_X86_OP_OPTIONAL(vm_pre_destroy)
++KVM_X86_OP_OPTIONAL(enable_vm_cap)
+ KVM_X86_OP_OPTIONAL_RET0(vcpu_precreate)
+ KVM_X86_OP(vcpu_create)
+ KVM_X86_OP(vcpu_free)
+diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
+index 1ee4b127004d..be758e0d55aa 100644
+--- a/arch/x86/include/asm/kvm_host.h
++++ b/arch/x86/include/asm/kvm_host.h
+@@ -1524,6 +1524,7 @@ struct kvm_x86_ops {
+ 	int (*vm_init)(struct kvm *kvm);
+ 	void (*vm_destroy)(struct kvm *kvm);
+ 	void (*vm_pre_destroy)(struct kvm *kvm);
++	int (*enable_vm_cap)(struct kvm *kvm, struct kvm_enable_cap *cap);
+ 
+ 	/* Create, but do not attach this VCPU */
+ 	int (*vcpu_precreate)(struct kvm *kvm);
+diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+index b90c5f14c1ac..18ccab113989 100644
+--- a/arch/x86/kvm/svm/sev.c
++++ b/arch/x86/kvm/svm/sev.c
+@@ -979,15 +979,9 @@ static int sev_launch_update_data(struct kvm *kvm, struct kvm_sev_cmd *argp)
+ 	return ret;
  }
-
-
-> +	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
-> +}
-> +
-> +static void bpr_eoi(struct test_args *args, u32 intid, u64 ap1r0, u64 rpr)
-> +{
-> +	gic_set_eoi(intid);
-> +	if (args->eoi_split)
-> +		gic_set_dir(intid);
-> +
-> +	GUEST_ASSERT(!gic_irq_get_active(intid));
-> +	GUEST_ASSERT_EQ(gic_read_ap1r0(), ap1r0);
-> +	GUEST_ASSERT_EQ(gic_read_rpr(), rpr);
-
-This one is fine as both EOI and DIR have an ISB.
-
-> +}
-> +
-> +/*
-> + * Test acknowledge, EOI and preemption with non-default binary points.
-> + * Acknowledging an interrupt of priority p always sets bit (p >> n) of the
-> + * active priority registers, where n is the minimal BPR1, whatever the
-> + * current BPR. The BPR only decides which interrupts can preempt.
-> + */
-> +static void test_bpr(struct test_args *args)
-> +{
-> +	const u32 low = 1, mid = 2, high = 3;	/* SGIs */
-> +	const u64 idle = 0xff;			/* RPR with nothing active */
-> +	u64 bpr1 = read_sysreg_s(SYS_ICC_BPR1_EL1);
-> +	u64 n;
-> +
-> +	/* Writing 0 sets BPR1 to its minimum. */
-> +	gic_write_bpr1(0);
-
-But you're not setting BPR0, so the notion of minimum is pretty
-relative (it is at least BPR0+1).
-
-> +	n = read_sysreg_s(SYS_ICC_BPR1_EL1);
-> +	if (n < 2) {
-> +		/* 0x78 >> n would be outside ICC_AP1R0_EL1. */
-> +		gic_write_bpr1(bpr1);
-> +		return;
-
-I'm not sure what this checks for. In any case, abandoning the test
-with no indication of what is happening feels odd.
-
-> +	}
-> +
-> +	gic_set_priority(low, 0x78);
-> +	gic_set_priority(mid, 0x70);
-> +	gic_set_priority(high, 0x40);
-> +
-> +	local_irq_disable();
-> +
-> +	/* BPR1 = 7: all three have group priority 0x00, none preempts. */
-> +	gic_write_bpr1(7);
-> +	gic_irq_set_pending(low);
-> +	bpr_ack(low, BIT(0x78 >> n), 0x78);
-> +	gic_irq_set_pending(high);
-> +	GUEST_ASSERT_IAR_EMPTY();
-> +	bpr_eoi(args, low, 0, idle);
-> +	bpr_ack(high, BIT(0x40 >> n), 0x40);
-> +	bpr_eoi(args, high, 0, idle);
-> +
-> +	/* BPR1 = 4: group priorities 0x70, 0x70 and 0x40, only high preempts. */
-> +	gic_write_bpr1(4);
-> +	gic_irq_set_pending(low);
-> +	bpr_ack(low, BIT(0x78 >> n), 0x78);
-> +	gic_irq_set_pending(mid);
-> +	GUEST_ASSERT_IAR_EMPTY();
-> +	gic_irq_set_pending(high);
-> +	bpr_ack(high, BIT(0x78 >> n) | BIT(0x40 >> n), 0x40);
-> +	bpr_eoi(args, high, BIT(0x78 >> n), 0x78);
-> +	GUEST_ASSERT_IAR_EMPTY();
-> +	bpr_eoi(args, low, 0, idle);
-> +	bpr_ack(mid, BIT(0x70 >> n), 0x70);
-> +	bpr_eoi(args, mid, 0, idle);
-> +
-> +	gic_write_bpr1(bpr1);
-> +	local_irq_enable();
-> +
-> +	reset_priorities(args);
-
-The elephant in the room is what happens for potential implementation
-that have more than 5 bits of priority (which I think is what sashiko
-is moaning about).
-
-Thanks,
-
-	M.
-
+ 
+-static int sev_es_sync_vmsa(struct vcpu_svm *svm)
++static int sev_es_validate_vmsa(struct vcpu_svm *svm)
+ {
+ 	struct kvm_vcpu *vcpu = &svm->vcpu;
+-	struct kvm_sev_info *sev = to_kvm_sev_info(vcpu->kvm);
+-	struct sev_es_save_area *save = svm->sev_es.vmsa;
+-	struct xregs_state *xsave;
+-	const u8 *s;
+-	u8 *d;
+-	int i;
+ 
+ 	lockdep_assert_held(&vcpu->mutex);
+ 
+@@ -998,6 +992,23 @@ static int sev_es_sync_vmsa(struct vcpu_svm *svm)
+ 	if (svm->vcpu.guest_debug || (svm->vmcb->save.dr7 & ~DR7_FIXED_1))
+ 		return -EINVAL;
+ 
++	return 0;
++}
++
++static int sev_es_sync_vmsa(struct vcpu_svm *svm)
++{
++	struct kvm_vcpu *vcpu = &svm->vcpu;
++	struct kvm_sev_info *sev = to_kvm_sev_info(vcpu->kvm);
++	struct sev_es_save_area *save = svm->sev_es.vmsa;
++	struct xregs_state *xsave;
++	const u8 *s;
++	u8 *d;
++	int i, ret;
++
++	ret = sev_es_validate_vmsa(svm);
++	if (ret)
++		return ret;
++
+ 	/*
+ 	 * SEV-ES will use a VMSA that is pointed to by the VMCB, not
+ 	 * the traditional VMSA that is part of the VMCB. Copy the
+@@ -2534,13 +2545,28 @@ static int snp_launch_update_vmsa(struct kvm *kvm, struct kvm_sev_cmd *argp)
+ 	if (ret)
+ 		return ret;
+ 
++	if (sev->snp_direct_vmsa) {
++		kvm_for_each_vcpu(i, vcpu, kvm) {
++			ret = sev_es_validate_vmsa(to_svm(vcpu));
++			if (ret)
++				goto out;
++		}
++	}
++
+ 	data.gctx_paddr = __psp_pa(sev->snp_context);
+ 	data.page_type = SNP_PAGE_TYPE_VMSA;
+ 
+ 	kvm_for_each_vcpu(i, vcpu, kvm) {
+ 		struct vcpu_svm *svm = to_svm(vcpu);
+-		u64 pfn = __pa(svm->sev_es.vmsa) >> PAGE_SHIFT;
++		u64 pfn;
++
++		if (sev->snp_direct_vmsa) {
++			if (!svm->sev_es.snp_has_guest_vmsa)
++				svm->vmcb->control.vmsa_pa = INVALID_PAGE;
++			goto protect_vcpu;
++		}
+ 
++		pfn = __pa(svm->sev_es.vmsa) >> PAGE_SHIFT;
+ 		ret = sev_es_sync_vmsa(svm);
+ 		if (ret)
+ 			goto out;
+@@ -2560,6 +2586,7 @@ static int snp_launch_update_vmsa(struct kvm *kvm, struct kvm_sev_cmd *argp)
+ 			goto out;
+ 		}
+ 
++protect_vcpu:
+ 		svm->vcpu.arch.guest_state_protected = true;
+ 		/*
+ 		 * SEV-ES (and thus SNP) guest mandates LBR Virtualization to
+@@ -3580,6 +3607,9 @@ void sev_free_vcpu(struct kvm_vcpu *vcpu)
+ 	 * a guest-owned page. Transition the page to hypervisor state before
+ 	 * releasing it back to the system.
+ 	 */
++	if (!svm->sev_es.vmsa)
++		goto skip_vmsa_free;
++
+ 	if (is_sev_snp_guest(vcpu)) {
+ 		u64 pfn = __pa(svm->sev_es.vmsa) >> PAGE_SHIFT;
+ 
+@@ -4074,13 +4104,9 @@ static void __sev_snp_reload_vmsa(struct kvm_vcpu *vcpu, gpa_t gpa)
+ 	vmcb_mark_all_dirty(svm->vmcb);
+ 
+ 	/*
+-	 * From this point forward, the VMSA will always be a guest-mapped page
+-	 * rather than the initial one allocated by KVM in svm->sev_es.vmsa. In
+-	 * theory, svm->sev_es.vmsa could be free'd and cleaned up here, but
+-	 * that involves cleanups like flushing caches, which would ideally be
+-	 * handled during teardown rather than guest boot.  Deferring that also
+-	 * allows the existing logic for SEV-ES VMSAs to be re-used with
+-	 * minimal SNP-specific changes.
++	 * From this point forward, the VMSA will always be a guest-mapped page.
++	 * If KVM allocated an initial VMSA, keep it until teardown to defer
++	 * cache flushing and other cleanup out of the guest boot path.
+ 	 */
+ 	svm->sev_es.snp_has_guest_vmsa = true;
+ 
+@@ -4907,12 +4933,15 @@ void sev_init_vmcb(struct vcpu_svm *svm, bool init_event)
+ int sev_vcpu_create(struct kvm_vcpu *vcpu)
+ {
+ 	struct vcpu_svm *svm = to_svm(vcpu);
++	struct kvm_sev_info *sev = to_kvm_sev_info(vcpu->kvm);
+ 	struct page *vmsa_page;
+ 
+ 	mutex_init(&svm->sev_es.snp_vmsa_mutex);
+ 
+ 	if (!is_sev_es_guest(vcpu))
+ 		return 0;
++	if (is_sev_snp_guest(vcpu) && sev->snp_direct_vmsa)
++		goto init_vmsa_state;
+ 
+ 	/*
+ 	 * SEV-ES guests require a separate (from the VMCB) VMSA page used to
+@@ -4923,6 +4952,8 @@ int sev_vcpu_create(struct kvm_vcpu *vcpu)
+ 		return -ENOMEM;
+ 
+ 	svm->sev_es.vmsa = page_address(vmsa_page);
++
++init_vmsa_state:
+ 	svm->sev_es.snp_pending_vmsa_gpa = INVALID_PAGE;
+ 	svm->sev_es.snp_guest_vmsa_gpa = INVALID_PAGE;
+ 
+diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+index 2dd05cd6b757..4682484a7d31 100644
+--- a/arch/x86/kvm/svm/svm.c
++++ b/arch/x86/kvm/svm/svm.c
+@@ -5485,6 +5485,28 @@ static void *svm_alloc_apic_backing_page(struct kvm_vcpu *vcpu)
+ 	return page_address(page);
+ }
+ 
++static int svm_enable_vm_cap(struct kvm *kvm, struct kvm_enable_cap *cap)
++{
++	switch (cap->cap) {
++#ifdef CONFIG_KVM_AMD_SEV
++	case KVM_CAP_SNP_DIRECT_VMSA: {
++		if (memchr_inv(cap->args, 0, sizeof(cap->args)) ||
++		    kvm->arch.vm_type != KVM_X86_SNP_VM)
++			return -EINVAL;
++
++		guard(mutex)(&kvm->lock);
++		if (kvm->created_vcpus)
++			return -EINVAL;
++
++		to_kvm_sev_info(kvm)->snp_direct_vmsa = true;
++		return 0;
++	}
++#endif
++	default:
++		return -EINVAL;
++	}
++}
++
+ struct kvm_x86_ops svm_x86_ops __initdata = {
+ 	.name = KBUILD_MODNAME,
+ 
+@@ -5505,6 +5527,7 @@ struct kvm_x86_ops svm_x86_ops __initdata = {
+ 	.vm_init = svm_vm_init,
+ 	.vm_pre_destroy = avic_vm_pre_destroy,
+ 	.vm_destroy = svm_vm_destroy,
++	.enable_vm_cap = svm_enable_vm_cap,
+ 
+ 	.prepare_switch_to_guest = svm_prepare_switch_to_guest,
+ 	.vcpu_load = svm_vcpu_load,
+diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
+index cd3242811e43..90090c3021f6 100644
+--- a/arch/x86/kvm/svm/svm.h
++++ b/arch/x86/kvm/svm/svm.h
+@@ -122,6 +122,7 @@ struct kvm_sev_info {
+ 	struct mutex guest_req_mutex; /* Must acquire before using bounce buffers */
+ 	cpumask_var_t have_run_cpus; /* CPUs that have done VMRUN for this VM. */
+ 	bool snp_certs_enabled;	/* SNP certificate-fetching support. */
++	bool snp_direct_vmsa;	/* Userspace provides and measures VMSA pages. */
+ };
+ #endif
+ 
+diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+index d99ba2cb239e..5cdc83a8fe5c 100644
+--- a/arch/x86/kvm/x86.c
++++ b/arch/x86/kvm/x86.c
+@@ -2415,6 +2415,9 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+ 	case KVM_CAP_VM_TYPES:
+ 		r = kvm_caps.supported_vm_types;
+ 		break;
++	case KVM_CAP_SNP_DIRECT_VMSA:
++		r = !!(kvm_caps.supported_vm_types & BIT(KVM_X86_SNP_VM));
++		break;
+ 	case KVM_CAP_READONLY_MEM:
+ 		r = kvm ? kvm_arch_has_readonly_mem(kvm) : 1;
+ 		break;
+@@ -4254,6 +4257,8 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
+ 	}
+ 	default:
+ 		r = -EINVAL;
++		if (kvm_x86_ops.enable_vm_cap)
++			r = kvm_x86_call(enable_vm_cap)(kvm, cap);
+ 		break;
+ 	}
+ 	return r;
+diff --git a/include/uapi/linux/kvm.h b/include/uapi/linux/kvm.h
+index 8dff2fc1972e..005c25263030 100644
+--- a/include/uapi/linux/kvm.h
++++ b/include/uapi/linux/kvm.h
+@@ -1000,6 +1000,7 @@ struct kvm_enable_cap {
+ #define KVM_CAP_PPC_COMPAT_CAPS 250
+ #define KVM_CAP_ARM_PMU_V3_STRICT 251
+ #define KVM_CAP_GUEST_MEMFD_MEMORY_ATTRIBUTES 252
++#define KVM_CAP_SNP_DIRECT_VMSA 253
+ 
+ struct kvm_irq_routing_irqchip {
+ 	__u32 irqchip;
 -- 
-Without deviation from the norm, progress is not possible.
+2.53.0
+
