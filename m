@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.151.68
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796744435;
-	b=5gtl+cFwebw8gBrfrNJyiP4hJNFmkYtwCTdwZAkb1qn/+UL6R7LS0OR2YIT96lzN8s5t
-	 gQo1WAj5mHWw6Uwxr+DCEtUJeRtMGm3OnV0noYoIhT6XKY9uRKbskeYpOI4EhhyO8VHNh
-	 RZfOiP0cDsASkNk5P+J7L4KbVNGKbuV8DCj8RLxkzSJ3H6ZWVo3kG41Uel76kA+UIjMCL
-	 UxuQiVSLs3LKkZuiWkb2RddNOC5eOHEg045MfxPchQyYcfMrJx4YUv0GQbBmz9JEdoVQ6
-	 gQyfrCg3pDw6OLAtYWItkdNdNpWMBV9qQ1zp7aINZDxXrSw9nOuNk/2vzEDOgpMSO4g==
+	t=1796744436;
+	b=whmTbazACUsjBZnW9cFvy0mJvf3E4i6dHOWx4EOBFor+22K5IUswmuZAy9oBloyILHeV
+	 oyvrgeHfzKzE7dTetOs7RJGoYUdzDDM64NbOgo8cYp0cfnYAemLenqzky6jLcATFiKdN7
+	 UPpwtNHHdyg7Vgbl3jh4xBKKilOgPNSqGlgMX1J3VxJv5H0rkTHgleV0SZlbE1zaD8/f4
+	 Z5nc0VGBNNH7UDuwSllLNvE7H72P29KQX06nSLdlPhOZ7j9tLd73lSiBpVeDahGHFeqdj
+	 bBgXjjqHJVPaRdvcH4L6IKHbSDIeHpazhtacFoaQiCD8Sd40EEZKmgqaah0bc6w52lQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744436;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
@@ -25,76 +25,76 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Reason;
-	bh=QbMf2uiotTSqOtQbZLyGErXsFzxgQXCxIrkwvBXYIcU=;
-	b=G2R0l5f/qtb0Gize0nAO255EdZCjp8RL6RwAOlPzgnw8RXGIlW6EQRqYnXzsm6kwmvmr
-	 0VlZAjd6O6LFNxZspD/e00Lx0pfw3m8/whOkzPEgh3FnrrqiewSgYC/ngcr0JHC3kyP6+
-	 XJE3nRO8kICwX/zAC6mQ5wEmAx4OxIWKA/FD2CYe6nN0Py1/B22PpmPGdmS40tf+G4uQH
-	 EQeVyE/cU6JEX4U0pfQMLuFputQ2xptjwrkosPq7TlUrYWqSmUVaLPyCReusonHh6hfAJ
-	 7xF4epeOYWQpMVnmcwQjh7uPzLHeGyC8dwdwpZZXU8Hk10Pf2o4NCjeNHVLmzlr5q7Q==
+	bh=UEboz9PgolJ1J8mVOjDlxqcTmfyYHseqNkNOTq/C0cU=;
+	b=bVv0A9L7pcxbWSY4STbDyEjbNtQnwzqv7Y2JG4o9xTntujkgdFC8GuSXxDDpK8JJbUsH
+	 0l9OAbTh/txrGgQGNgWnlDwFzLb0Hzh2doP3wczFB8j39lNq/c4RzE8sEneVCQK7EOE/W
+	 Oa6377toN883lJNtSp51z7yJlbFARYnWVym/iHgwJN+gBTnr2IFPTgJXtChNMk6f+ylSW
+	 YRZ3gk2C32bdpE83+zTNEmI67oC2E7RkKSi57Q+lmZJ10T2RtG6fCi5YVYl7esv5ebR74
+	 7zvIEoQqdyO0+dbevMB0BkCtEOXga4JXR7yYynMlpE385ntx4JMTCnjSg/Vh1RjYrnA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nutanix.com;
 	spf=pass smtp.mailfrom=nutanix.com;
-	dkim=pass header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=gNsx1hP5;
-	dkim=pass header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=a6PH1WaW;
+	dkim=pass header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=glXLj1Nm;
+	dkim=pass header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b="e/XINyMB";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.151.68
 Received: from mx0a-002c1b01.pphosted.com (mx0a-002c1b01.pphosted.com [148.163.151.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A7F6606A6A4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A819606A6A5
 	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 15:40:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A7F6606A6A4
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A819606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nutanix.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nutanix.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=gNsx1hP5;
-	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=a6PH1WaW
-Received: from pps.filterd (m0127839.ppops.net [127.0.0.1])
-	by mx0a-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8Ekv7v540495;
-	Tue, 8 Dec 2026 07:40:12 -0800
+	dkim=pass (2048-bit key) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=proofpoint20171006 header.b=glXLj1Nm;
+	dkim=pass (2048-bit key, unprotected) header.d=nutanix.com header.i=@nutanix.com header.a=rsa-sha256 header.s=selector1 header.b=e/XINyMB
+Received: from pps.filterd (m0127838.ppops.net [127.0.0.1])
+	by mx0a-002c1b01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8EkvSQ3649541;
+	Tue, 8 Dec 2026 07:40:14 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint20171006; bh=QbMf2uiotTSqOtQbZLyGErXsFzxgQXCxIrkwvBXYI
-	cU=; b=gNsx1hP5wgNF0pUpTq6GgWQWVR8tiAuhnCS44sE6xenYErJztDdjgxPrq
-	GpUEwsftEH9pgzAx00ISLK9blgzBfInHy8Ep9y/cFUyt2+Jx9Sbkunnk0JanJ6i5
-	+/HzOwwAKwaEe0+ubD4XPbxsJMAglfR9asDq4KzcguO5VzFa4U7UXzh5oxKK4+Iz
-	no3qCCAPjhWygJbey/l9U76rzjHtn8L1wIQUEWxPNA+4IpN2ODHXXeVJ4AXyaMm8
-	M2WrU7rCPpdtCXe5iEMOGdgOlwqgA58xywzzHHEbmklwByy72W1nec6nft3xLNRu
-	OWk/j6sQkyqgowPDX/XvhfBVzCEUQ==
-Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11020136.outbound.protection.outlook.com [52.101.193.136])
-	by mx0a-002c1b01.pphosted.com (PPS) with ESMTPS id 4jeggfgm1m-3
+	proofpoint20171006; bh=UEboz9PgolJ1J8mVOjDlxqcTmfyYHseqNkNOTq/C0
+	cU=; b=glXLj1Nm3K1j75Wxw/YwtoJdxtwG5dLVZB53tKLbor5srmy/gsSycV8se
+	qo5o4F11cfSrcm850LzHE79Potn43ps25+Ymt90W2UkBVAyi4Mv94ZSkhkdrHNvy
+	QvITJ/NFNXy17WwSu8UGiGWQsbQhbo1anxR0uveqW+ownYwKZWqVB9hX8zeLATXv
+	vGbdzNOarKxDqzJUlMrk9CTcsE0rI6iS+fsnI8CVtkhQkjLCpklokDsjPqiFI1Sw
+	LXpr1SimE1Iw2JKj94X+y5k3/rZf9kdz4iWB/bvY1BlELj2iwxlA2fWdxHdBGFHN
+	4aJ48+mQ1OowMy/eXvLjbg+6U14hg==
+Received: from bl0pr03cu003.outbound.protection.outlook.com (mail-eastusazon11022123.outbound.protection.outlook.com [52.101.53.123])
+	by mx0a-002c1b01.pphosted.com (PPS) with ESMTPS id 4jednuh3mr-3
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 07:40:12 -0800 (PST)
+	Tue, 08 Dec 2026 07:40:14 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=thxr3KnZGu8ZD9D1RGOnZ1TUSPDfuqoTx2hOquLgq2tbgeErVZb6h0hbCdgph8Hr40oDk1h24It90KnFD/hYSqTHyjguDxJIl5Un9/pQOOiXKdeQvNFz6sxI7GTCdKyuXB1YJG8E3ci+kE5p1VZkDCljsf9fUQD1Bn286lCw2QF6pHz3KYViMkzyrFzySkk9ADxpP+HMbiapOiXV9qhe58V8cCzlXS3tg5LakULu/JrjLwr2vWgvVsWIQqW1x/ZHT3yAJ8CRx1G1HhPoyf1hNPFBm5Ug+JJHFJiPhlHm3YqEPJDDr6NnMbL3BYHMW4P0GW+aLWuoCDS5jiTibxpx9A==
+ b=KCUbj/hFnhAFOIkjJ1dLsztK9VsyJmSerKHX/lHu0A/Hhwp6pqtUhk/na8qFlWj9EKyEa5HHXoCxe8FlMcOlCtFTvnAoND8E6V+mbU5cL+amvhEoSSlAvFlQNY9iZdYS6F6gpJrfvCd7SSz/87hh84L7hciCBQV8sFIIHT3rja2drbf93enVq/uZp0007Q7TeAsSV5xUpDdI865sYAds8n7WMdf6Y5g9tD/mjYKw3WQISZgmrOHzwypAzo7Q2tMB1SQFpYt2YV/aYm9I2GZNqy4s5UwDgjOzqiFLVVlBFHGYUxYIhhW7tY7x+0Sm4zZSzZFpCXyTx0a8KA0sIRLvIw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QbMf2uiotTSqOtQbZLyGErXsFzxgQXCxIrkwvBXYIcU=;
- b=Jvnd3FOTVJtAeo0jOHSFfk+rLTwfdApTzZoGnwgTzGFI5e7hgu51UQg7JwJpMIIbE/gzlBhZNvUK6dMYVgD1FoFFWRlMEruW5Uo2MpzhfIr0DeTiQ9lflmUCi14bKMNX2iesfCSWp5MxaLZdzpZbeYscGmLHrfLCdF+MpGncOukscBmdclgh9N+cQyWbxoKQDHmANOttoaeEGoA0/l+6ljdVYIvt2cnhWwjKhBSSSa1JH/Sb2S8spwrXu1AEj8dogUcTavko1lbSY/M4DP1tkoihAy5Ra6Y5My/VqIV6Z1AJtRYEOFxr5whDt3cjdxUpivDBtivO3UJwch8sPcMSfQ==
+ bh=UEboz9PgolJ1J8mVOjDlxqcTmfyYHseqNkNOTq/C0cU=;
+ b=dLiG4yESwxEVmPxLFwgtn6xCX5z/CDxMd7I/jctCRV0NWc2mEshdsw6h0d4acSuYVwm4wogD3yrCLxNAKoZ1I5RhAj5IzXhDZUjd1mXUfoNFArlKZ+BGzagpwTJmfqRdsfh/7prFShnf1ywMf/X0Od/shcvyvkB1pi+OIEgOgnlczn4XedUGgjU8r/JCSmTFIwjSVnxlefQU7t9JX0OH2aDcnjsR0Kr66yi7WUBvjLgb7jf1F2aOc7/f1pMRcQSOUVrYjUtbOEPIKoNwIK60E7oc+0e9OIJDihIqxy0KgRoJZs2k/1BQPYRNScAG1RWixc8ptKe/kRdNhUAi49C6tg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nutanix.com; dmarc=pass action=none header.from=nutanix.com;
  dkim=pass header.d=nutanix.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QbMf2uiotTSqOtQbZLyGErXsFzxgQXCxIrkwvBXYIcU=;
- b=a6PH1WaWJOeh98V8eAhxqpzOgdC8ojSvgmXfRMRw62VsFM6PiSCtXUoieXhpFsrLAZVOUkaZ6nWwfEeGhJaYk9P08i4OU/lpqiABWdV0FYfaw8RXOJmg0DjPZ6X5etFqq4lmrlz3sm40kFhGhOoEGAJSVEBSDFPisFpbTIFUSXzL2HBZ+fDQ9geeHms0QES9kR6Z1ifFvnuE+HCMKMWkRUC2Z9x+1fe/e8RcrXrB5FNBaJayoN88RMcKl3MJvruGtNe6rcMmk0dWGwNDcv61ElIHlE+jmg7Vg6O6Lf6Qgw07f4ssUtqAq33FqJ1FeDfjQta79PycxMH9Gbgh7BLDHA==
+ bh=UEboz9PgolJ1J8mVOjDlxqcTmfyYHseqNkNOTq/C0cU=;
+ b=e/XINyMBKX6bV/EJLbkam6XJ1LglEYVz5OzoUfOkluoiGvrwNg95A/DxI5qVqxDBeRKtifVoxHDOvaLq6jgc1IqOIXQcJWeHW33x5AVZ5GbWbQX5gtiIOoiF6s2Qy4XNfBr+P1QJndBFrov3VEzGWZaoVdVmSC2QuIIo+niewN8NRz+ZC4XYc8YkUJyPwCeaKnLOd1zuPLl/JGel0Mdr+0NjXPHDOEVF17TEX+rOCuvPOdXD3dXYaMi4eFO1voDtXxjL5ghNG7LIckwNuNznNot/+T+ZGsQvfXj0isCWazQ6UQHjzglb6bnyI7F8oTo/F03aqfJExn/aImr4EFu2qA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nutanix.com;
 Received: from SA2PR02MB7564.namprd02.prod.outlook.com (2603:10b6:806:146::23)
  by SA0PR02MB7337.namprd02.prod.outlook.com (2603:10b6:806:ed::18) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 15:40:06 +0000
+ 2026 15:40:10 +0000
 Received: from SA2PR02MB7564.namprd02.prod.outlook.com
  ([fe80::1ea5:acb6:ebe1:e1c4]) by SA2PR02MB7564.namprd02.prod.outlook.com
  ([fe80::1ea5:acb6:ebe1:e1c4%4]) with mapi id 15.21.0709.005; Tue, 8 Dec 2026
- 15:40:06 +0000
+ 15:40:10 +0000
 From: Khushit Shah <khushit.shah@nutanix.com>
 To: qemu-devel@nongnu.org, qemu-arm@nongnu.org, peter.maydell@linaro.org,
         eric.auger@redhat.com
@@ -104,9 +104,9 @@ Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
         skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
         jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org,
         Khushit Shah <khushit.shah@nutanix.com>
-Subject: [RFC PATCH v5 16/21] target/arm/qmp: allow named CPU models on cpu-model-expansion
-Date: Tue,  8 Dec 2026 15:39:31 +0000
-Message-ID: <20261208153936.1773531-17-khushit.shah@nutanix.com>
+Subject: [RFC PATCH v5 20/21] target/arm/qmp: implement query-cpu-props-info for KVM
+Date: Tue,  8 Dec 2026 15:39:35 +0000
+Message-ID: <20261208153936.1773531-21-khushit.shah@nutanix.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261208153936.1773531-1-khushit.shah@nutanix.com>
 References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
@@ -126,135 +126,238 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SA2PR02MB7564:EE_|SA0PR02MB7337:EE_
-X-MS-Office365-Filtering-Correlation-Id: 60f04e51-d6a0-4f92-b24f-08df554187a0
+X-MS-Office365-Filtering-Correlation-Id: 1c41327f-371b-42b4-89ff-08df55418b1f
 x-proofpoint-crosstenant: true
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|18002099003|22082099003|10067099003|261102123227099003|261021123027099003|56012099006|261021121427099003|261009223027099003;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|18002099003|22082099003|10067099003|261102123227099003|261021123027099003|56012099006|261021121427099003|261028144727099003|261009221227099003|261022105027099003|261026140227099003|261009223027099003|261026121527099003|261022075727099003;
 X-Microsoft-Antispam-Message-Info:
-	nGbp/4zj+gMKIJnVgh/avtXhk1s0aHaACrZrWK6x1Z7UY+Mp0CizfSq/+D+QEe7pkAiXJqeTvzDfwh7qSt5iX7WFvLe5IDIR4KLdUDa4+q/ci6AnfBKqj65kfULxFEyDU+n1rqrVLgIu3a1vQlXGU9BDroQE/7Hm3DcdCTWTVpXXQydX2j07dFWB2Y2bQ9d0g5clnge5IwsHVGOP5jxq3PtQlIzgN8Wn45o+b9MWYLYZrMbmZf64H1ZUu8nv3x+Q76+fWr4osqNinM/PdYx9L+2TfoTRiHqr7Fa4g9ectNPjrx1+qxAL1lqHslTndEDibseQivoTou8rs5JPLttXYrICf+PdwqEC0/Wp4ELU+zSi+HOrS2Y1mY5iz/LqZlUKDpti+rt38RlN0cAyO34dVTBKPHYiRXw6Jow/ZW5QnLBakyvvE21pw1DaSWz7+WPRh1akVQYUM2guqHWv0n1tei8nO0K9WXc4y+757v+QM6YUHmDAAvOi1dTU+lI4XWr8FarS0CyMBwNpQKoikJYFFgWXDYtUKjmVzI8K9NKTM/iB64uurQ+gizWD4EsR+LhNbTyr2fLAN0MbuNP3AhtOvrsQnGwMn/HAwL54sEEAVT2vzzrHVTNdy1wSOtkeUoTGoU8iDay/NXip4m/W1Zlz9vNdVWcscFewIopQf9ual4o=
+	dFsvK+zPiiLkpZefbVr8fASO34oV/Z8oNtWPTAE7cKIAe7kIaITs24FJZopt8wCo71zNz8KlnHTQbRPMtQBJqnyzsKSesfpWFP917kAGf6dOBP9LGYCN8a9qots3a7rQ3r2o9OhagdiFTBoN1kiVWO3QWTZNMgvFYFidr4a3s8vf+KTqEo6lDR8cc/ZaVbYC1W1R9zx+gNsq3eGlvjTdzF4JeEu7Fnnw2ApH/DIuWTuY7kl7AQFH2K4QPOGAWwCqxPRnF1+xVAqDEKm/o7ga4luf6ZtnBfq3kpAa1DeAkTKpMOHF4GE6EhIrnAIUQ8BEdx1/QhEBvRLI6AF0Fnvo8kh8gQpXQrCl5e/U4l8gACUt7BYEwBTUZdraTHY3ka2JC9onxvd5JzzkkwNp+v2z1vppVmiQ/KtXXXpSs4IDGAANewRE2SI3GQNe+tJF9ZxGT5FuT/4PHdXbP0P6T/5jPUpsMeVYXP9OWRy+nbnRBvr6AhhSYb/U+Jnir4VbYGDUvwDuN8Uy3NbcY0/PAESTndRFqJCmNHlAEh9gUsCy+vPJG6uXKwOzOHGqUd0/WdxOt6TnvU1SZ463ozbYp6gEevL3SfcG6CBW4bHn672/6cD7ZpPqef3v5oi2JSDs9cKLBYUPjPjnlWfVJXfDpLIPWveeiWItGryMewIlH/+tOxA=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA2PR02MB7564.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261102123227099003)(261021123027099003)(56012099006)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA2PR02MB7564.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261102123227099003)(261021123027099003)(56012099006)(261021121427099003)(261028144727099003)(261009221227099003)(261022105027099003)(261026140227099003)(261009223027099003)(261026121527099003)(261022075727099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?2EDKz9jbwqo0GHrDSEd30ZNG6Hiog4yTlz5XAT71xkYVC7in/37ww8DfZIaU?=
- =?us-ascii?Q?RkBSSuDBQ1z069VUlfKuh5L8F/QmhhO79UnDTPXr8vhlfzumxo/PFikuuUox?=
- =?us-ascii?Q?R0IaZNRXZkcH1cWVBDlpH8KYDtxWZaCG6sqP4s6SZWFArUR1e7Fv6jRpRHRi?=
- =?us-ascii?Q?d/tusiSI+X5SGun7QxdBQirqLwLo2xoRzjumNz5O7iIxMXvp0mWen/KWf8sH?=
- =?us-ascii?Q?k7N6/K5ya0nAT9tmQZ1S+vXkYfK7r0mz46IwnshizvCt4zzD5/nve8QEDJ9x?=
- =?us-ascii?Q?ImoIYDZxmpwJj3ltY3Tm0FYYhwNMgt0Dyj9d19EqOHYguSX5fyw9s2uI5m/A?=
- =?us-ascii?Q?hluZlC9Xeu0deRAirq0cc751hEwfiKlcmdGXrLbKcxVzIZORJfv5KbS3alcw?=
- =?us-ascii?Q?J/hNTjzlA3RWY46p2XtZUZRg1hlfCO1/4qUFn8srECz0qtItDcIZag97Fff3?=
- =?us-ascii?Q?Cp6/N4u5jesGnjEg8OFlyMbmmZGiwEko2GcD+YVU+kQBOlP362i//C8lEA1c?=
- =?us-ascii?Q?wLEGt9rDh2C+UKBAaPqaiO2F2pTXJrcqG3jVlV+UiBbCCs/wL4LCygxRfcl7?=
- =?us-ascii?Q?oWbSPiudNB0uDyCHP119GQgeAhZF1jtCf+CQ//4UIk7tsh1Gtl3TpZ3bWYF+?=
- =?us-ascii?Q?BIgN911BT1TsNailGusg0xZfxSqIlSSyXCIGSR7w5CM4lcF7blQZfuIUTO65?=
- =?us-ascii?Q?uA2i9NKGIzkM3Eh27H8XXLsd5cnmW6J0S7Gqh7Cn7U/DL9mKrGl9f0jHHfRP?=
- =?us-ascii?Q?ET6xNkcY9+FDF3VJXO/Fy5wn0hpltxOhpxYCsInmiegsKJU//Kc0e8LgYtr6?=
- =?us-ascii?Q?833Bz8gx6+CCetg98apFLnASV9nb2tDu5xAf4cJUad4knNQO9JAS2zCdamsR?=
- =?us-ascii?Q?7EPGKjrOTnFk0bTR+0hyUwy9pYVKN0dYMlHEJlBkGx2FRLG+sInbvcXQQNWr?=
- =?us-ascii?Q?zkObkrL8K15z96EEVntrO9BVcfCyE75tb4ZBwjI+zXhAiYY4qifYdA8+Tsnr?=
- =?us-ascii?Q?n8RE3VWDeRbA1F8P7Wd2OlEwlUjiTkkCbldM1PUDU9d0ajSRc2KZM8GeUW0u?=
- =?us-ascii?Q?GMxw2iDAK2lIJSouWRlM7DIDS5WG7g9PwbUrFWjrtUkySKpnITo41VTihZvi?=
- =?us-ascii?Q?nZvHqJf5Ob0tvZL1S7U0arHfl1vh06jaFQ/ZZ+Ihejehk6TgTIy/MOehL1VQ?=
- =?us-ascii?Q?tS02yqfZalGv9/vD7blaRBvsh6XtACzPjUUgB57lJpA680MnPviAd2TsOwTT?=
- =?us-ascii?Q?ueINH3VW1+FjQBD1QIg6k0wvSdd5luj7V5bZOBxEpkYFF8Jtci/ketMQ6aoy?=
- =?us-ascii?Q?k9YpM1zo3fDkD0tV3D5Z4biI0xKSszApoONYVKE9E7dbSASIj/Uhib9cXAIr?=
- =?us-ascii?Q?ASdFLBiVrswUT2zhCcJBxNaj7caWHyvJCsdmMBTrj7fA0uxk/+1UBWtcv3mF?=
- =?us-ascii?Q?Yjn9k7c6MCbNL6atlWOAdoFlmNMIkG4cqwNL3yv8RFiOQ2C7C4jtf9UdpkA8?=
- =?us-ascii?Q?jkqxlXRiIuu3J2RQfmxg8xT0SVCAgQtcXrOtcLEQveqBLsa6fy/wnzi0IgHU?=
- =?us-ascii?Q?ApVuSykSPIoEv8Mq8ZbNCahSUCZyLh9W/aPZbZzVaF3bDWXjLAj2ahQLsaCu?=
- =?us-ascii?Q?GyYnXCKhNqAqihZiH1q6rZJNhNAxFsZ5M8hm2BnxQDLNEodjdZ6+Ak7/twLy?=
- =?us-ascii?Q?3ULd3vguQJhnxln7fcC0uvlfjoZ03Mc1lHRpO/UkEm842EqE5TQ2vCQm10hc?=
- =?us-ascii?Q?fm7Mqd8KVfcjKNhyRhX/LW21TRt1tf0=3D?=
+	=?us-ascii?Q?fM2MMK8zBFS1XikfsdT/zWMjDbVz740ZnAzjhq4Go7jQTdvzMgr/ZO8D4hI+?=
+ =?us-ascii?Q?UvYsZaHZcZZV+ZNUnOtLjlPlweXPxv3AMLKNaDfSeqJ3tjTF+T0BGu4cI0wK?=
+ =?us-ascii?Q?Uu9FV2WP0hEeEhDh6H2nQXsIqviKnvpepIjQua6me25KZCmOEu/Zv08IFuek?=
+ =?us-ascii?Q?BVgNrVFE1EoZZesFMjwx1Q7S2IVgBIxoAy3obWYF8DZY0pe833mX2aVjHyjf?=
+ =?us-ascii?Q?x+Xsb8VLtVX2lgIAg1LZ0CvDOAeeZlWx1Y0u3JDydWYMCEaWe+ojAkqdGUs6?=
+ =?us-ascii?Q?eObHPurVE9lVGsjmIfd3qemaj/B/sTua0CmGur2DvQHBP1uk6agsMr2/zhVr?=
+ =?us-ascii?Q?9COW06oh59kF2TZ8901BLF53l3gnsLnGQZfE+uypnY+S45rurqdZukX5g01K?=
+ =?us-ascii?Q?TwqUCk83aR1zlccMpmOZWtOMHB+9xUDN+9U+ggTDIGKmELZWJwD9KI9ae/yG?=
+ =?us-ascii?Q?zGeBvpuV21fBEJLFf2AH+3gzCJegRA3+Ar1einlk/OaPrXgakIJXy8N6ilsE?=
+ =?us-ascii?Q?ChXkqoeGcltE0NbA5aFkdyxV3N6bX/3pkrTW/tkhe5mZGhwLciNaT3qPsSxy?=
+ =?us-ascii?Q?DWmj/L7Z0Csi4u1wvDwmrZNchzVQuTQuI8dv3jySlKKmzG3FMVA60aOGntFM?=
+ =?us-ascii?Q?i1NInS/IjxWoXUY1YcThpu0wfLPqi5nlIE1IU+33qWkEmU1DyJHQTQd0cKbj?=
+ =?us-ascii?Q?j77IBCJ+DEMmWYfCCeQ5sbGCzu/BDh9qaOLm4czipjPHPpAQLCzQFLNwy4MT?=
+ =?us-ascii?Q?6D1edycVjN4wW2RqmXszMhvZysKBMyvHQsFalbm14To4F9lYoGJDGOUdlUzx?=
+ =?us-ascii?Q?3b6xJAvS+d1v3rCRIKUQ0lTvWZRfAYcdQV6217jLKNJ1yPykEPRmdxvktZhg?=
+ =?us-ascii?Q?jH+jaIah2LYUMPbuvP48hcR0KKwbifPKCGZ92P0k4tm7IUqvmkCr0hFWvuEq?=
+ =?us-ascii?Q?F2jlGjc43r7ccaFp+JDIIYtD+RXurVKTA5DcBPuvqtKiszeTqnOKP6wy4dJA?=
+ =?us-ascii?Q?sBXJjB8TAgv86MqpWjv6gXaBuZLReEee9PA2sQ9jbgabgAqbvUrgcQCGQgUp?=
+ =?us-ascii?Q?gvr1APb7XVcfG1JKErK7KbDBKjbQ5Ybz48f+5L+SHH8Nr8S7hx5aTI9Guhyc?=
+ =?us-ascii?Q?WUA1NUpbD07sklgS6EMaknYgRN9zetY6Bo47pCmn2kXS8o0cgnVgJXNYmf9/?=
+ =?us-ascii?Q?iqDHAN51ASw9XsLcGBQVthhtX9TVfXBem/DTbG+wsDyIu1DkxihPkiEAJ/PC?=
+ =?us-ascii?Q?qBocE+nPltB0c535IxposY51IiSIZ1bSym15kC2RwTmZ1JVNbu/YApDi4bmx?=
+ =?us-ascii?Q?f1QDoqDPxDdnzOLZkmyUBi5McAEC5K5gtT3edfjRwM7zjmJOLKwS5rXevpSx?=
+ =?us-ascii?Q?BZN4DVC1O/ecRCV5JQVeQKWrsloktzcM9J7vX/XoijJcl9ezngphh3You5HM?=
+ =?us-ascii?Q?ygWHGXaRJDqvdHqoM89GeeuGbg1rvKoigqS/Ej1F1FMxKAAmuNvSnYfMJbyU?=
+ =?us-ascii?Q?LXciroKGofcYFNYogMwS9bNI4BnB3zttb2aM05DMbQ704SZr5mjIShWOXjUb?=
+ =?us-ascii?Q?hDzD3M2aS7r/Vej2BBjQ6lqAm37vTBcXaQt+NSSwqqVWdbUpQ1CEuI7bx6na?=
+ =?us-ascii?Q?IddG8cH2eLIiyH3Bd1Hgpjwj94wKoQ6oJo9L29sZzMJh/bFNkx/SjnobwE0H?=
+ =?us-ascii?Q?aEH/sO7Lc2uWN6zsBGzoQSNShU3fmktISAxux4s99/5maUyUFeOhx3RY2gRG?=
+ =?us-ascii?Q?cVqJAzyHCMxTJtJomPD9sby1cUp08DY=3D?=
 X-Exchange-RoutingPolicyChecked:
-	Rnjgn1rUloY+HWcZS9lkbfU4/dfkGGlEj6OOxgpVQu1AZddCeztv53VH23XOIdtzwVuA0JeLjhHzO6aLnIu1mWCVylNPmPkqotYjbnqTZpTawcDSr4WxHdE9nC6rf4JUT0EH7EEzpRsYwazZJtln/iYMT7z0Ea6hDdEb3YgSqUke68yusLn1p7UezBlvVUKNG98AYQhX68By996LMD6qId2dFIAiAGG49tP0YsiIEdLymRKqZeMoFS3hF9jQm2tcBLnGBwcXpFPB7QIYa9AOpJTmjc5nF0BMHAHF+lhb/2xvtsJ/QDpU9mybkxW2S0s2XaOH/zo96KoigJxJdm1ing==
+	T5hZ5kRrrz16RysT0IgjlmyNCeui2VLQVezLuXhh/CVqlKDY8RpEFxu678ttjBGQ6NIw3R4WasAqOXjzOYBfxc0RWMW2UdwJXvCKJsd1Zu4blgBY3QoxO3riCImCx1q+BewF4X8qEviasbqtZRqCRWXlYJX2jw2uJ6NlOOjjI6k8Lt/v6Roxtq/PTpUK66rsp+ya113siqcyb8HcX8JVg1d1+ebZWv3YU2aiRnIr0c4Z45P+vL4nkO78/c2XR11cLpcbh/r1lh3XgPgCmS+7qcSe2vI8LQNN2zWWdGm5XGzyi5v0TeHxbIixVEDc8Uc5DanfyWSMvWmVnzF1hFsAag==
 X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 60f04e51-d6a0-4f92-b24f-08df554187a0
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1c41327f-371b-42b4-89ff-08df55418b1f
 X-MS-Exchange-CrossTenant-AuthSource: SA2PR02MB7564.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 15:40:04.8047
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 15:40:10.6424
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: bb047546-786f-4de1-bd75-24e5b6f79043
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lArvQPGSNqt1dwT02kkF9ySR2gfyPaTFYsXuRQYYO7Of2anHECR5mRyRjbr3Tsr8DK7crjmLQODJk00CHlE/1JP1wylHPsTwvgVq0Q9pqas=
+X-MS-Exchange-CrossTenant-UserPrincipalName: Ja+Nb3lhYtOxdjhCYiRAowTrsWRnX1MHogC2wyTThvjP57SZXmTrZv7k0GcmlXY5M+oHJTeDHHqEvZ5gOSpFXLDM6izcwOSAkXIuHQhqGYM=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR02MB7337
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfX+dosMunGuzJD
- 33gK0EEC6i9vFNN70XidZ4g1D6sEFeAwMMbLR2D9pzGVIkHq/sODqdAybHyYMG8WDZNDHj2r/ns
- c6gtNMSXNRmC4iXj9UIWOMFRdS781bI=
-X-Authority-Analysis: v=2.4 cv=WtC+otfv c=1 sm=1 tr=0 ts=6b1824dc cx=c_pps
- a=7KKYEoKmDP67vAiH5G4Tpg==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfXzWuH3gCjscwF
+ i0tJAP3SVK9wkKl434M99F8Id3vjhjp3Zpo1Ne7QNTYZHQWkMEZvDj1u2+NcCsJBikrw23ZuLCR
+ UcIR5GdNQFMPZfzDIuBJyic6T0IRkOQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfX89lR6AEdtl3C
+ wpVMpAPdaidiB2YKMXHGentl0buSxAcXaSu9i4rb68hakyOLWcrK8OK+2I9h0Om1a3vC1LHYuJ6
+ On1mIobo0hra+splhZEpbh9dUL9i2Nm0LwA28rSbdbot26r3oBWnQk8Kr0NBhwYjZKdL5cqihim
+ cekKjJcJXyjMrFgQQfMRKM7jGgZm8RBzbV/8Mo6ZnzDbG556UxwiF7Mm/IGk+CixhW0vqn0xBVj
+ clE4purxx9Uov1MrTK/jU+/XdoehvP/crhnPTI22943mGfboDL0beSXlPqjeC7Ke91sHlP7g0ml
+ KmzB680rK/HJPYzeF46hytYafi7qV8uyxILTz+IxAzjsYNc+tLVLnSNRXDgZrRjIJ0IjW1jkgVf
+ Ydgz1JPYVuHe8vvp2zCfPKPLgjUylA4sPVd8qKq4eFUHybhhEleN66Ci9akUPlW1HrNeTUDz8ah
+ g1sR/3l8U3tXhliW3Lg==
+X-Proofpoint-GUID: XCXerJj_hE1N-t_6yhFpIILOse3E1LAP
+X-Proofpoint-ORIG-GUID: XCXerJj_hE1N-t_6yhFpIILOse3E1LAP
+X-Authority-Analysis: v=2.4 cv=XbQcX455 c=1 sm=1 tr=0 ts=6b1824de cx=c_pps
+ a=8Uv1ePJK+YeJzHcGDdU98w==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
  a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
  a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=0kUYKlekyDsA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=y4UcunY2MAxhM4LwGdWI:22
- a=20KFwNOVAAAA:8 a=64Cc0HZtAAAA:8 a=r_Fqgtqli0WgsByMkrEA:9
-X-Proofpoint-GUID: swYcbx36N7ymgcpZCw4ppmHNLLHSF_KX
-X-Proofpoint-ORIG-GUID: swYcbx36N7ymgcpZCw4ppmHNLLHSF_KX
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA1NSBTYWx0ZWRfX3X3L8SoeUF2Y
- eLmh4lXuEjkLbStVEgjYa01DyL8V1J/2HsF6N2hlZSYYkkOfxB8EInQs2IoX9YUTKM14ZmfYbO5
- jVKxJCdjKyz2VFRet2cF+5Vl7t1RKzo8Ab++GC3ABquPEtg1s69fpog+YJrZxirOcwNV++JGjqo
- 97rIbaHyzFsFrnwg3+ForaLoO8S+JL+hmKhSh0++baG+pSBBZ62gHKh8kNA3d6q5kdGrhui7QiT
- bbYBPzp3QwEbTp4hSmq2ei0Z+pTJAT1AyIMrpJOf+utu7iTOeEVEQGYqGrer205IhREWvfqf9uo
- +HTTKHM128Nk29HpW8haFrZYCajwpSN4RNvYeA10uGShmU9Q2X2QKilcSK6Bmaq+O9Ltboli5Lc
- 2bysBZ2LI+xPTvAAtVA9V7ItNoqq1YHtlsVWa+XviC3LZFNR854wPiVwPnO/to694tX+rvHuCBl
- TLy7UvwkctfpczOeNGQ==
+ a=VkNPw1HP01LnGYTKEx00:22 a=VofLwUrZ8Iiv6rRUPXIb:22 a=1L6crL_YRTbalZ11mEUO:22
+ a=64Cc0HZtAAAA:8 a=DEq2uCFKHDa4IwiBFZwA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-08_01,2026-12-08_02,2025-10-01_01
 X-Proofpoint-Spam-Reason: safe
 
-Allow expansion of the new KVM-only named CPU models through the
-cpu-model-expansion QMP query.
+Implement query-cpu-props-info for ARM64/KVM by creating a temporaray
+"host" CPU object, applying current machine defaults and finalizing
+CPU features.
 
-Reviewed-by: Eric Auger <eric.auger@redhat.com>
+For numeric SYSREG_ properties, report the host-supported value ranges
+computed by kvm_arm_field_get_supported_values(). For boolean
+properties, report what the values are supported with the current host
+CPU snapshot.
+
+NOTE: This only give per-field/property supported values and does not
+imply that all combinations of the supported values are supported. For
+example, .SVE may say 0 and 1 as supported, while ZFR0 fields also says
+0 and 1 as supported. Now, combination of SVE=0 while some ZFR0 field
+!= 0 is obviously not supported.
+
+The final check if the full requested state is supported or not should
+be done with cpu-model-expansion or the management layer should be smart
+enough to infer these dependencies.
+
 Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
+------------
+Changes from v4 -> v5:
+- Now use arm_cpu_apply_machine_defaults() and
+  kvm_arm_create_init_scratch_vcpu().
+- Fix aarch64 and kvm-* cpu props handling.
 ---
- target/arm/arm-qmp-cmds.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ target/arm/arm-qmp-cmds.c | 113 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 113 insertions(+)
 
 diff --git a/target/arm/arm-qmp-cmds.c b/target/arm/arm-qmp-cmds.c
-index d5b7e9b9f2..9b24bde450 100644
+index 9b24bde450..084c3f50e2 100644
 --- a/target/arm/arm-qmp-cmds.c
 +++ b/target/arm/arm-qmp-cmds.c
-@@ -35,6 +35,7 @@
- #include "qobject/qnum.h"
- #include "qom/qom-qobject.h"
- #include "cpu.h"
-+#include "cpu-models.h"
- 
- static GICCapability *gic_cap_new(int version)
- {
-@@ -133,6 +134,7 @@ qmp_query_arm_cpu_model_expansion(CpuModelExpansionType type,
-     const char *name;
-     int fdarray[3];
-     int fd = -1;
-+    bool named_model = (arm_find_model(model->name) != NULL);
-     int i;
- 
-     if (type != CPU_MODEL_EXPANSION_TYPE_FULL) {
-@@ -145,6 +147,11 @@ qmp_query_arm_cpu_model_expansion(CpuModelExpansionType type,
-         return NULL;
+@@ -117,6 +117,119 @@ static void arm_cpu_apply_machine_defaults(Object *obj)
      }
+ }
  
-+    if (!kvm_enabled() && named_model) {
-+        error_setg(errp, "The CPU type '%s' requires KVM", model->name);
++
++CpuPropertyInfoList *qmp_query_cpu_props_info(Error **errp)
++{
++    CpuPropertyInfoList *head = NULL;
++    ObjectPropertyIterator iter;
++    ObjectProperty *prop;
++    Error *err = NULL;
++    ObjectClass *oc;
++    Object *obj;
++    int fdarray[3];
++    int fd = -1;
++
++    if (!kvm_enabled()) {
++        error_setg(errp, "query-cpu-props-info requires KVM");
 +        return NULL;
 +    }
 +
-     oc = cpu_class_by_name(TYPE_ARM_CPU, model->name);
-     if (!oc) {
-         error_setg(errp, "The CPU type '%s' is not a recognized ARM CPU type",
-@@ -158,6 +165,8 @@ qmp_query_arm_cpu_model_expansion(CpuModelExpansionType type,
-         if (!strcmp(model->name, "host") || !strcmp(model->name, "max")) {
-             /* These are kvmarm's recommended cpu types */
-             supported = true;
-+        } else if (named_model) {
-+            supported = true;
-         } else if (current_machine->cpu_type) {
-             const char *cpu_type = current_machine->cpu_type;
-             int len = strlen(cpu_type) - strlen(ARM_CPU_TYPE_SUFFIX);
++    oc = cpu_class_by_name(TYPE_ARM_CPU, "host");
++    if (!oc) {
++        error_setg(errp, "The 'host' CPU type is not available");
++        return NULL;
++    }
++
++    /* Spin up a scratch "host" vCPU object and walk its QOM properties. */
++    obj = object_new_with_class(oc);
++
++    arm_cpu_apply_machine_defaults(obj);
++
++    arm_cpu_finalize_features(ARM_CPU(obj), &err);
++    if (err) {
++        error_propagate(errp, err);
++        object_unref(obj);
++        return NULL;
++    }
++
++    fd = kvm_arm_create_init_scratch_vcpu(ARM_CPU(obj), fdarray, errp);
++    if (fd < 0) {
++        goto bail_out;
++    }
++
++    object_property_iter_init(&iter, obj);
++    while ((prop = object_property_iter_next(&iter))) {
++        CpuPropertyInfo *info;
++
++        if (g_str_has_prefix(prop->name, "SYSREG_")) {
++            const ARM64SysRegField *field = prop->opaque;
++            CpuPropertyValueRangeList *ranges = NULL;
++            size_t k;
++            uint64_t host_val = extract64(ARM_CPU(obj)->isar.idregs[field->index],
++                                          field->shift, field->length);
++            g_autoptr(GArray) vs = kvm_arm_field_get_supported_values(field,
++                                    host_val);
++
++            info = g_new0(CpuPropertyInfo, 1);
++            info->name = g_strdup(prop->name);
++            info->type = CPU_PROPERTY_TYPE_NUMBER;
++
++            for (k = 0; k < vs->len; k++) {
++                ArmFieldRange *src = &g_array_index(vs, ArmFieldRange, k);
++                CpuPropertyValueRange *r = g_new0(CpuPropertyValueRange, 1);
++
++                r->min = src->min;
++                r->max = src->max;
++                QAPI_LIST_PREPEND(ranges, r);
++            }
++            info->u.number.supported_values = ranges;
++        } else if (g_strv_contains(cpu_model_advertised_features, prop->name)) {
++            bool cur = object_property_get_bool(obj, prop->name, &error_abort);
++            boolList *values = NULL;
++            bool support_false;
++            bool support_true;
++
++            info = g_new0(CpuPropertyInfo, 1);
++            info->name = g_strdup(prop->name);
++            info->type = CPU_PROPERTY_TYPE_BOOLEAN;
++
++            if (g_str_equal(prop->name, "aarch64")) {
++                support_true = true;
++                support_false = kvm_arm_aarch32_supported();
++            } else if (g_str_equal(prop->name, "kvm-steal-time")) {
++                support_false = true;
++                support_true = ARM_CPU(obj)->kvm_steal_time != ON_OFF_AUTO_OFF;
++            } else if (g_str_has_prefix(prop->name, "kvm-no-adjvtime")) {
++                support_false = true;
++                support_true = true;
++            } else {
++                /* Other legacy props, "off" is always supported */
++                support_false = true;
++                support_true = cur;
++            }
++
++            if (support_false) {
++                QAPI_LIST_PREPEND(values, false);
++            }
++            if (support_true) {
++                QAPI_LIST_PREPEND(values, true);
++            }
++            info->u.boolean.supported_values = values;
++        } else {
++            continue;
++        }
++
++        QAPI_LIST_PREPEND(head, info);
++    }
++bail_out:
++    if (fd >= 0) {
++        kvm_arm_destroy_scratch_host_vcpu(fdarray);
++        CPU(obj)->kvm_fd = -1;
++    }
++    object_unref(obj);
++    return head;
++}
++
+ CpuModelExpansionInfo *
+ qmp_query_arm_cpu_model_expansion(CpuModelExpansionType type,
+                                   CpuModelInfo *model,
 -- 
 2.50.1 (Apple Git-155)
 
