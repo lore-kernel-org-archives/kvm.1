@@ -1,111 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688091;
-	b=AE8X/KTxFecc3sMuZ89BODqOp2HgTlo7Aa2QXzd6K8gEybw5js0GUwQEjFkQ92dYBd/a
-	 58M1ozU5wWxHEQ8WgQrHDBYf+3LuRCwoUPIeikGvL/SDJvSIwOrpIPOflQ1yxR3HFLBZ0
-	 u6dz1wAwy5sAT5CsBp61BsE6lumV2FiOgS2o3+WWFHaWdpsha7GdGUQiAm35NO0JT9u3R
-	 9o2JXQU3UZDd/IiZdLPLZAsxiL/OhNx2npJq75H5fAfgmEzwiinlTBPu1o0Pzv69kQE4R
-	 I/f+Bv9cTW6isjMkycFF6dx9ItgOEVvTSIGE/K9g0yF+JO9j4j5pbE/G0usBL8ogteg==
+	t=1796688318;
+	b=vDWCDCbM+LN84hzSx996GJN8diV0udtdpL24Tw37Aai90MOr6g3ET4DRd7JlSKhCfSUl
+	 uEYKkvkgtnTlu0ux7akBZ8TTPmtknQlLxPJL1zkoydRyKkyYRgjO6bfwjzPMV+lHDPzyt
+	 O/G1JTk9iKeg0TZBmpbJ9wbWVBddfLPgyjiXpkf2cRcU8GQ6ez5q65l8U9IvSD/pBHrE2
+	 RCaDwrMrqUPdvClaItbqhQA8OP4D9X6LTkSjc+xFMeukFxgC+mgbOOJoG4lWjtS9Y2Rjn
+	 +Te5evq+kyVfDxe0kQo16ebrSpRwpwb9yXw0Ds6nQ4nJwngeIs+HSPOcg6x2rwvoLFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688091;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=q5yfUPJji28KQEGe+0d6yjRRMXNCsBw9zBxGKOqr3YU=;
-	b=FvxnSe4aCcGLW5KDXFdwoX+50D1su9fgxRIbfI4lqeEg3o1K3JVhxZIBrD5UgrvGThoQ
-	 oIdb23xkgMuq3gofD6rX0wLRGaA0kLknv4ekLfJb2OR7qQ30ZUUikks74Hlz/LsqMzo+v
-	 I73a/jMnD7rEh+SXxtJ4+y54BUwrrfLQGCzCFVazdSuIjtUjf9rrhrdUwKlj8TclnaqIv
-	 FkVWVcGitkxWPpCL9ro2BPe1CXLhc7dRcLrIS2vNpOrp6mMSR3J18tfcqDgrc64L2Trr3
-	 t3B/EoSmErpOWNmdIn3aN+iNq3SY1K+P8er4czX9KAdRRqZrm3uBhnkGjoVabLPiUwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688318;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=UVwtu5ocRLRcnYatsQcA7hjT2N23MeK+NapOsW7mqQs=;
+	b=rBFW+LA1XCT3O/3WDOFO67eAFdhYmIBJ9K4raT+PCTkbUZXZNOQoC4bTMoZrNWtmHcMS
+	 N5ffGD1IZ9OFRIazU4X4RdgYwVUfFwfxdqNiaax3WCYckMrXEUPV6rMYceqxyVI2hcy9K
+	 68qkPqVWbVUHy1H1vS2/oZN6jJZHdjQScPTwrpR+3FpFzL1Nnu7PLtQkwe3JCtXC3KN7j
+	 2uB+F4I/4dgnxg9Ml+5PWMUrdqJOnNG3y4I0Y09XkOsDgZco9IocW6MuXdktKYzKTdQ8A
+	 3kM0J+K6dftRBt+YpSeYE29xuy961A4V/MSA4zQ1jJtHN0kxzHLCDfsWdk3hlOPFnRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=hbfNRZHy;
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDJLF9ij;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E680606A330
-	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 00:01:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E680606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0632B606A31D;
+	Tue,  8 Dec 2026 00:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=hbfNRZHy
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-53664b4860bso42257631cf.1
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 16:01:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796688090; x=1797292890; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=q5yfUPJji28KQEGe+0d6yjRRMXNCsBw9zBxGKOqr3YU=;
-        b=hbfNRZHynBR6oeCmUA3QGeH6xC0n4MpBQaFsKVxNvdaulkoYZaYqTYdI4txWpQfdmP
-         3zhVOAiD3EFGrYzx5RMTbc3OHbNtypRQZth85w/CpaLK18MY+XC5zdv/F4mIlsrs19EG
-         bMIJolRN0zIX/aH6ov3XkR/o705R4tFwz+R1/3el8ZkZURhsgupakl4jLg6lEDGpxhOi
-         X07a/Af/OHqQ6fGp8lNy5XorF8Yf10Q4X/IYkeABVQ6ZPQSxo2Esd2bB/MSJcz6jvrjc
-         BJdJJlrcSs2FNQrVctUFScyBG/5wCEk7LFR1caZYqjjRNq0Sf6utBWKTjqbFsUZRMrsB
-         E7lw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796688090; x=1797292890;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q5yfUPJji28KQEGe+0d6yjRRMXNCsBw9zBxGKOqr3YU=;
-        b=PNADeaJ8Z7T9cd+kZfDzT4MblG3YiKrPJMe3CnnEla1yPRK2ZmeB9wVsYwr28hpgBg
-         dzLkUn6nYVlkYfW032VQ4a2hgX3gLT53VIWw8I/6VqUA3bAhkrOIwHve9J5uiVBl6nUj
-         V/U8kVLf5HTgb6/mzO8bgK+pzLMnMZqWz/0nWFdrna/LzfniVyIY4oVeyPQ46yyQAdkK
-         ZoB9PwrIqkMthEaRRQ/Rd8+nH52X9QjiW4oGz+Fh75Sgr/gShRnXqsv1ow3SjNZ/eHNU
-         q51m+/8y+DguH+ZWsLqxd8xzU5k/YcB+yIbixRh7HL+B9UMm8qLrYzWyCF8jqBXrFvhy
-         8vRw==
-X-Forwarded-Encrypted: i=1; AL+hErE1oLo3ZK9I05YlUcdFwLrE2a10cicGPzWaKuciHTZffmYWotBD+XN2s4Dx/aq5B63DDKM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Gb9GEBpLPX6uhMzigV/8clPjXUniim8lQqzXDmwhL4oIH8fdB
-	Z+yT9EsaWmr7ZwCIaTF3hCE1E+yyOc337GeSjfmVyan10xsV0HRaamDNJ+bHAUD+36o=
-X-Gm-Gg: AZFdTZeFZSMv8W00LkbkJkrQiQTWFyEC7iAZLRUkEvQ8c1BO3E4nMTVEzh87tWEMcs7
-	57p8luXdHVA/DCN5mo5hK1apMd0/NvQhN6kSEFdZt5kPh+l7xCRcQEVj4yZt1sW3eLCmisjcT9n
-	xY4dorMhX6H+K3akNaZmNlj/CZI3PBg9m0GtEWs4tblf5ka023f+ilhdZPz7n07tj2hwRIG0S5r
-	yz0o1ffz4dugzCSR2sQS+uW9qMus1pZ9IAzIr09KbDZTcVVsb3eOksOJD8FUw6QRZINqveR58mp
-	j6QAe4mmdHAVwhzFHuRr6Hziwrq4s7V6crnUPr8o+C6JvcnbvDZq5Qq6ofQ/1iImCxbuSKOJpAq
-	OTF3MTAQXqMcjocJzzK8e1LGfCtvOL1ZyvnwoL71KOtsT1BvdMcBQaOG0O8eLRBmKGT+DCxMcCO
-	BDYI4scVTlpXkKkoywIH69QSDacS9S2ZVwxbhEFr4LchbxmmD5pDwH2aBuus7GYnr9Er40Rnlzt
-	+dIS+Za6ck/K6/47U/FMQWydB5L49ZN/CCXXu5Zh5GvEfcTrjBI7TRqamgvBqmRXNcHzkRosYTn
-	uO0YMMN897bdLgS+OnkDCY1YdonBSWl5wVZ/jYf2rc5rkEVGIUQek3vO4vXYkt/p/xq67nFZMdl
-	u8SLKzrji
-X-Received: by 2002:a05:622a:a19:b0:55d:846f:ca79 with SMTP id d75a77b69052e-55e38d73324mr190205291cf.55.1796688089859;
-        Mon, 07 Dec 2026 16:01:29 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e05b6264sm101372636d6.43.2026.12.07.16.01.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 16:01:28 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xaie7-00000001Zcv-3Q8H;
-	Mon, 07 Dec 2026 20:01:27 -0400
-Date: Mon, 7 Dec 2026 20:01:27 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: Guanghui Feng <guanghuifeng@linux.alibaba.com>,
-	adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
-	alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
-	boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
-	dwmw2@infradead.org, iommu@lists.linux.dev, joro@8bytes.org,
-	kevin.tian@intel.com, kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org, oliver.yang@linux.alibaba.com, robh@kernel.org,
-	shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
-	suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
-	wei.guo.simon@linux.alibaba.com, will@kernel.org,
-	xlpang@linux.alibaba.com
-Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-Message-ID: <20261208000127.GQ1074888@ziepe.ca>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDJLF9ij
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7A741F00A06;
+	Tue,  8 Dec 2026 00:05:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796688317;
+	bh=UVwtu5ocRLRcnYatsQcA7hjT2N23MeK+NapOsW7mqQs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GDJLF9ijBfQgzgoXNDAayEnalFL7Bc5QzRzqZkcCCzGLLTmBZKKixcdW+9FtnOvhJ
+	 Gg/sax6D2AtZZHrI33h5ldX1iPzc6U/z0eYMZdvf1X2c2gNywF/6y71zriCgSW7113
+	 fOuYbLoCaFSnS85mP7WSnEBu0lroO4Dml2bEF7qNJFC1lHiTYfexFCAr5KX7U7ThAc
+	 J+uWjLOcUf0TfK4d0RQ/3TEhT1asotBpV3UnvnjO6S1BSjeFD2d13jCEor7aykVolZ
+	 l4BAlnj6nZAwLQruFsUVRsXXr0PRDvBLDsF+kvhrtSkiAJoRb9lmhMfaF0qUvf8Y4P
+	 NKgxsNfXYJglA==
+Message-ID: <sashiko-outbox-255431@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 24/34] gpu: nova-core: vgpu: add GSP plugin
+ communication buffer
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <ed9770a31c2ac35e6d71a8e1f02529b468e4a3ef.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <ed9770a31c2ac35e6d71a8e1f02529b468e4a3ef.1796642647.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 00:05:15 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -114,66 +60,121 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
 
-On Mon, Dec 07, 2026 at 06:27:52PM +0000, Robin Murphy wrote:
-> On 07/12/2026 11:56 am, Guanghui Feng wrote:
-> > This series adds a new iommu_domain_ops callback, iova_to_phys_length(),
-> > that returns both the physical address and the length of the maximal
-> > physically contiguous mapping starting at a given IOVA, bounded by a
-> > caller-supplied endpoint. This allows VFIO and iommufd to efficiently
-> > traverse large IOVA ranges by actual mapping granularity instead of
-> > fixed PAGE_SIZE steps.
-> > 
-> > The core IOMMU layer accumulates across entries for drivers that only
-> > report single-entry lengths, so callers always get the maximal
-> > contiguous range from a single call.
-> 
-> I can't say I'm much of a fan of churning all the drivers with a fiddly
-> interface which only helps one very specific usage, which most of those
-> drivers will never do anyway...
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] nova-core: CommBufferRegion::initialize() leaves host_info
+  and response stale
+- [Medium] nova-core: CommBufferRegion::new() maps unused 2.5 MiB tail
+  into BAR1
+- [Medium] gpu: nova-core: missing BAR1 posted-write flush in
+  initialize()
+--
 
-IIRC the DMA API had one of these loops too, so I think is it more
-broad that just vfio.
+commit aafed4b165e0959fdbe8a594057a4517978c4e0e
+Author: Zhi Wang <zhiw@nvidia.com>
 
-> We already have the pgtable_walk interface in io-pgtable, so why not just
-> generalise that up to the IOMMU API level, and have VFIO accumulate physical
-> ranges with its own callback?
+gpu: nova-core: vgpu: add GSP plugin communication buffer
 
-I wanted to do this additionally.
+This commit adds CommBuffer and CommBufferRegion to describe and map
+the vGPU GSP plugin communication buffer through BAR1, check the plugin
+boot-ready marker, locate the plugin log regions, and initialize the
+control and response regions.
 
-> reducing the number of IOMMU API calls, then surely having the ability to
-> accumulate multiple physical ranges within a single walk call, without
-> having to restart walking each time, and then make just one combined unmap
-> at the end, is the ultimate?
+> diff --git a/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs b/drivers/gpu/=
+nova-core/vgpu/gsp_plugin_comm.rs
+> new file mode 100644
+> index 0000000000000..5aa98fdaf7b9b
+> --- /dev/null
+> +++ b/drivers/gpu/nova-core/vgpu/gsp_plugin_comm.rs
+> @@ -0,0 +1,247 @@
 
-It is, but it is more tricky since you have to journal the ranges and
-then be able to restart your walk. Or maybe unmap can be done inside
-the walk without disturbing it, or something.
+[ ... ]
 
-Not sure how much benefit it brings, many vfio cases are large page
-and just being able to read the large page alone is already a huge
-optimization.
+> +    /// Map the communication portion of a plugin management heap.
+> +    pub(super) fn new(
+> +        bar_user: &'res BarUser<'res>,
+> +        mm: &'res SharedGpuMm<'res>,
+> +        management_heap: &VramRegion<'pool>,
+> +    ) -> Result<Self> {
+> +        let region =3D management_heap.subregion(0..u64::from_safe_cast(=
+size_of::<CommBuffer>()))?;
+> +
+> +        Ok(Self {
+> +            map: CommMapping::Mapped(BarMapping::new(bar_user, mm, regio=
+n, true)?),
+> +        })
+> +    }
 
-Even if we had a walker I'd still want to offer a better interface for
-getting back the iova with a size since that seems to be a common ask
-and is easy to use.
+[Severity: Medium]
+Does CommBufferRegion::new() need to map the entire 2.52 MiB CommBuffer
+(644 pages) into BAR1?
 
-> obviously be trivial), so initially you'd only need to bother with the
-> VFIO-relevant drivers, but I could see a complete conversion of all the
-> other "embedded" drivers being of some potential benefit to iommu-dma too.
+Only the first three 4 KiB pages (control, response, and message) are
+accessed over BAR1 MMIO; plugin_logs() only slices the physical
+VramRegion, and the remaining 641 pages (including the 2 MiB migration
+buffer) are never touched through BAR1.
 
-You see a use case there for walking?
+Mapping all 644 pages permanently pins ~121 MiB of contiguous BAR1 VA
+across 48 VFs instead of 576 KiB, and amplifies synchronous BAR0 PRAMIN
+page-table walks by ~215x per map and unmap under the SharedGpuMm and
+BarUser::vmm mutexes (~18k BAR0 MMIO ops on map and ~10k on unmap per
+instance).  Mapping only the 12 KiB control, response, and message header
+while keeping the full VramRegion for plugin_logs() and compile-time
+offsets for initialize() would avoid this.
 
-That said, I'm also not keen on seeing all the drivers converted like
-this. It is interesting to look at, and maybe fine, but we should
-start out smaller by adding the new API and then implementing in on
-top of the existing ops, and then optimizing it, possibly only in
-iommupt..
+[ ... ]
 
-Then if we add the walk op the call just becomes implemented that way.
+> +        io_write!(control, .migration_buf_cpu_access_offset, 0);
+> +        io_write!(control, .is_migration_in_progress, 0);
+> +        io_write!(control, .error_buff_cpu_get_idx, 0);
+> +        io_write!(control, .guest_rpc_trace_buff_cpu_get_idx, 0);
+> +        io_write!(control, .attached_vgpu_count, 1);
+> +        io_write!(control, .is_gr_init_done, 0);
+> +
+> +        io_write!(control, .message_type, 0);
+> +        // Replace the boot-ready marker with the initial RPC sequence.
+> +        io_write!(control, .message_seq_num, 0);
+> +        io_write!(response, .message_seq_num_processed, 0);
+> +        io_write!(response, .result_code, 0);
 
-Jason
+[Severity: Medium]
+Can CommBufferRegion::initialize() leave control.host_info,
+response.message_seq_num_received, and the rest of RawResponseRegion with
+uninitialized or stale VRAM contents?
+
+When a vGPU instance is destroyed and a later instance reuses the same
+management heap VRAM slot, nothing zeroes or scrubs mgmt_heap before
+initialize() runs.  Setting attached_vgpu_count to 1 without initializing
+control.host_info, or leaving response.message_seq_num_received and the
+GSP producer/status fields stale, can cause the GSP plugin to fail
+initialization or RPCs if it inspects those fields.
+
+Zeroing the 4 KiB control and response regions before populating the
+control fields would avoid exposing stale state to the plugin.
+
+> +        io_write!(control, .version, fw::VGPU_CPU_GSP_CTRL_BUFF_VERSION);
+> +
+> +        Ok(())
+> +    }
+
+[Severity: Medium]
+Should CommBufferRegion::initialize() flush its posted BAR1 writes before
+publishing control.version and returning?
+
+BAR1 writes are posted asynchronously, and initialize() writes to the
+response page (offset 0x1000) immediately before writing control.version
+on page 0 without any BAR1 readback.  Because the subsequent BAR0 VF
+doorbell in PluginRpc::rpc_call() uses a separate register path and does
+not flush prior BAR1 writes, the GSP plugin can observe stale or partially
+initialized control and response fields.
+
+Commit "gpu: nova-core: vgpu: add instance boot" already performs a BAR1
+readback in clear_plugin_ready() for the same reason.  Adding a BAR1
+readback after the response writes and after writing control.version (and
+similarly before ringing the BAR0 doorbell on submit) would ensure the
+writes reach VRAM.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D24
