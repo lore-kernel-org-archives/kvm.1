@@ -1,86 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752647;
-	b=sgg8Rx/dLtJ+ckUHG3mouLg8kHvk/uEskSNZnt4+9GZCRGXG7L/vbOzgqHQj0Ormyvuu
-	 7yspzrZaerexmaGPIDTkUkRTXfExxVQqbpj5JzIajfIL5sq08NgzEOpt8LUIG947ln2MB
-	 tmFG63pJb6w43q8vSnn2QYvXzltFcZjr3AJ7Ldi4iIKpHak/BefWmY/Izp8oCR6ISIpNL
-	 1H1F+Hxfqa500gqJmr+b+hFqGZmpIt2Z/NwyMZ5mIosP0gotNg1ZiyucdY9hVXD7qisId
-	 IjwhS3M/I1PWLrYER/9PgytpubBE+csGBEqxPlQ0U09c/cVtfbTZDD/UOq4woX6bj8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752647;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tgCrIBPTK0aUwLCkUoF++3KaPJFfZgb8idi64mzEcfc=;
-	b=0O7rKwD+ydlZWTmaus8ASQa0XKS0j0JSUCTcfDkqILxdxOSCUCuuwTF6HZ4Tg7btbJ9q
-	 fgewIqPoiw3Zy3TC05FjzKLz95O2RJo+eQkeXlRX2i0OHiXGRuVDrYHzJ1AR5MY4VmwG+
-	 5BKPSZbI5uWXBPyvKAKdl8ERGPBP27K6B9bkdY4rLCawnt2cefy/I/0wNxtumWfIp630y
-	 /aVvVsXhySJ5AVFhbaCQzVH8BliC9gCI8+Hr343WP0TNygY8O2Gv1rbqWxX3ZZeQoYF/R
-	 XlvwTjhaC0qLjColWphigrTPdtnUmeKlxD6cGeyf9clPHPV8KaDgI/mZi1C9VldXHGA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=cKAo3Kxp;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.20
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796755376;
+	b=ncTf51gpvUcRL3xNBpj7xe1a7PYP00omX0zj40X+lXy7JFEdfG9peieF7TyBtoo0lr2B
+	 tgkzGGqIfw3EdYa6ZhDDdzBWq7ttwvV2s7tnYpNtMRu5JSx1H1+vKamEPLLPNmMzMT6mF
+	 1gD8ICVrY1vDaHMhVd9YELfSWOPFNqMdFSoUlh5qM+ykNc4BPbDqae+jxJg2l8z8BQATg
+	 Bj3WJxUgPPbiboOt+YE8TN30LHUjU8txe5s2MyxyOPfXeKwAPfqdEt1jx1O+nxtSwV7bn
+	 mYaJzATz0FJZiUCVPYDY1KhYIiQV1ZgH6ub/Y8IU2fyDRDRAruV5lhlH5sSHDOqDcrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755376;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Zvfd0S5prkmUOkl91sZ7tO6b47ik7jSQSfADqUzQbGM=;
+	b=u/ZNJedtTmnM7nz/RJdpEMc9JVMYrLK7hy1YXoBZ7EMLCIPMCCsJ7pTA1yJoNOgVFAz+
+	 jYf050WTUdMpEODTu9xNxtbJnoPOcVemAv+AJN9RvCUo9XlwYkypJoQ+39pDVhnHT/Evj
+	 lkXmTb9SFdBxzd591hC6A8Zkjv4KE1G3sedoLEOPX1xcHwV76VoAW/NM84D7urbPkuOjE
+	 ICtKOMgY/X6IOG+Er/xuAkJLLgbulHoMTC2q+qAksU8UKi825qxrXdjWGRjiHHc66JeLT
+	 L359Gu4SgcQcfLCUOVxhD/qdt+Sm44ayJyL77k66qjO9ssjVDEuaitoh1BO6Zv6LN7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MNJLkez0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.20
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011020.outbound.protection.outlook.com [40.93.194.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC86606A32D;
-	Tue,  8 Dec 2026 17:57:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC86606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA06606A33E
+	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 18:42:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA06606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=cKAo3Kxp
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id C2FD940E0277;
-	Tue,  8 Dec 2026 17:57:23 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id adjAlCJ_7f5m; Tue,  8 Dec 2026 17:57:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796752640; bh=tgCrIBPTK0aUwLCkUoF++3KaPJFfZgb8idi64mzEcfc=;
-	h=Date:From:To:CC:Subject:In-Reply-To:References:From;
-	b=cKAo3KxpaU/CkH66eEIwofcAwapJi2plsPJHPLn0tOibqDFYYSFogZrDeo9/vQbX4
-	 4CsJN84qZwuSujgGxarEMBm4Gsaa2vfpoG8eJ2IevYm7QG9rEHwHLJkGnxJdl5tX9m
-	 SQni57st36eOkh3dnkMsz90H2jipXq6JfgcXYTH4jo2o/FltFo21LomUOc5sSMWKSL
-	 62NEr7dCs5OVv7P2D6kA+d36H+xWy3Fatrduin6T4exUOjfbQAGXJq9Fkrs7LBO0HE
-	 Y5M1pKhJLFqFEmfqAclnDEflPrr3MXtv7RmTf0yVxGlv8WtpbBP2K/CUtJp99iXIO9
-	 KzOeMXUCJfPiqv6uKFZR5w9P3uz4fDVfEr1Lxye/ncR4hdLOocU40inSFyYNJKK2Av
-	 ulqry8BDQwKNHya1+v/GS+H/W7k/7zXjqaHR4OWI7/UpiaXtpyqJDHvNq0aTmTgNvG
-	 a2RHtNPnEsBsZhkzEcym6PAhSu5n4kT0EOBx8tKMvY6Qn9Qw8CTXMdMSVf2h90gLFd
-	 QMmnGPwc9rBMVYP/Ysi/b+EHByaRYXasemNL7wSdAOyRQlA9ybtDa4pBACXqbnK5V5
-	 nWvp9h1T852fi2WkP7EIEmrip6ZqKWO2DvPqn2s3uCNuvYNzyujXgoIZgYxcm76IUn
-	 7QNCpHfxdo4T/6URi82cvu5M=
-Received: from ehlo.thunderbird.net (mobile-166-171-251-17.mycingular.net [166.171.251.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 110FA40E0244;
-	Tue,  8 Dec 2026 17:56:54 +0000 (UTC)
-Date: Tue, 08 Dec 2026 17:56:51 +0000
-From: Borislav Petkov <bp@alien8.de>
-To: Jason Gunthorpe <jgg@nvidia.com>, Tom Lendacky <thomas.lendacky@amd.com>
-CC: Michael Roth <michael.roth@amd.com>, Alexey Kardashevskiy <aik@amd.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Dave Hansen <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
- kvm@vger.kernel.org, linux-coco@lists.linux.dev, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, Lukas Wunner <lukas@wunner.de>,
- Ingo Molnar <mingo@redhat.com>, Randy Dunlap <rdunlap@infradead.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>, Shuah Khan <shuah@kernel.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
- x86@kernel.org, Jiri Pirko <jiri@resnulli.us>, patches@lists.linux.dev,
- Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm 4/4] attestation: Move AMD SEV Guest tsm_report driver
-User-Agent: Thunderbird for Android
-In-Reply-To: <20261208173750.GE139675@nvidia.com>
-References: <0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com> <4-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com> <20261201030553.GIaw45kbbzhKzVJ1gr@fat_crate.local> <20261201130704.GE114472@nvidia.com> <20261208155029.GA945960@nvidia.com> <007400f5-e6fe-4bee-9b12-269d63eb2e13@amd.com> <20261208173750.GE139675@nvidia.com>
-Message-ID: <9102896A-A288-484A-9246-9762526C01AD@alien8.de>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MNJLkez0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FFjsl4s5tD35SuXN1nPLS7tT68wqWKlqNX65xz7intf3i00fnOewesUpbUZHrOYrQw5zanYCn6Lpdc30fqCJ2rwZWxEzEnWtyBrkXS85640VrBpQnE8MI5g1TcMANyaLSFokv3RGli2OZhlkChTL5Yfx3KoOYnA/op3dWCXf66rmCkVrP1sTEkrt6B261gEjlrengTiPGt+4ORmWNveD18AaxDtDtiPN39E3zWXxSo2jruGMfaZwBgpVwIElnAMQG7t13tQ5r1DAyOd/cc70KJoDHgcJqxsKRysKKwCuvIKZkhpVr8DVdO/VQMJPiKPmKKYD5Acb01N9gyEd0bAocg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Zvfd0S5prkmUOkl91sZ7tO6b47ik7jSQSfADqUzQbGM=;
+ b=F+3523EywVSAM0spueUijky5LtjdoH/XdF12T/eJaTWWLN7qw0Ft0sakuy7vC0708te/+QyQtXn/LTFkL0LMUWelCJMajPBxIPA5l+hGyrUEkCHOQuXvXam+HyevBAe63Ah1kE7C26I7XbZaiIUSV+kYGaB1Oxlqy266erJMMPtYgMpxrUO00ljWRGmX7vdaZBrhhSaziyQV1grezcMYMGr98lhatA8CnlrnvI7TkivJNpgjYOuLWWslQFmkONtYW7JlUdHLs7ljPt1MG5O0C2CToFIa+0Z6YzpBp5mRveKB6Xj+qZQv+UzuwV4M30qOe+ASAYm4XCsgiX5SM8ESTw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=nongnu.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Zvfd0S5prkmUOkl91sZ7tO6b47ik7jSQSfADqUzQbGM=;
+ b=MNJLkez0pjFgxLCdbzmW/qSvlcKjAKYQJfs9Ishq3E1Fq3A6ht3MzxsXVojmS+E+cr+bBsuz406HTehsG0XJn3uO6HVPqZQGkxdc1bShr9Wj8EOHtSRwop9eDZCs9NucX2+sIfHvzRTqVNA7LNdlUCuNd0K+V6uftmm89ZHyjig=
+Received: from CY5PR15CA0125.namprd15.prod.outlook.com (2603:10b6:930:68::28)
+ by SJ5PPFE4FC9FAB3.namprd12.prod.outlook.com (2603:10b6:a0f:fc02::9a7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Tue, 8 Dec
+ 2026 18:42:42 +0000
+Received: from CY5PEPF00000E87.namprd05.prod.outlook.com
+ (2603:10b6:930:68:cafe::6d) by CY5PR15CA0125.outlook.office365.com
+ (2603:10b6:930:68::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
+ Dec 2026 18:42:42 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CY5PEPF00000E87.mail.protection.outlook.com (10.167.247.183) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 18:42:42 +0000
+Received: from localhost (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 12:42:41 -0600
+From: Michael Roth <michael.roth@amd.com>
+To: <qemu-devel@nongnu.org>
+CC: <qemu-stable@nongnu.org>, Paolo Bonzini <pbonzini@redhat.com>, Marcelo
+ Tosatti <mtosatti@redhat.com>, Zhao Liu <zhao1.liu@intel.com>, Ani Sinha
+	<anisinha@redhat.com>, <kvm@vger.kernel.org>
+Subject: [PATCH v2] i386/sev: Fix AP launch measurement across confidential reset
+Date: Tue, 8 Dec 2026 12:41:14 -0600
+Message-ID: <20261208184129.24960-2-michael.roth@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -90,57 +105,211 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PEPF00000E87:EE_|SJ5PPFE4FC9FAB3:EE_
+X-MS-Office365-Filtering-Correlation-Id: 83c37597-4209-4ca8-94d8-08df555b0ae9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|30052699003|23010399003|1800799024|36860700016|376014|11063799006|261009223027099003|18002099003|56012099006|261022075727099003|261022105027099003|261026140227099003|10067099003|261102123227099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info:
+	kSrfghY9C43Cdmmso9cWPbBsayHqEWZe73flUHRr5MZL3R37ABwf/7CGC8u3vOAcq9snhub5BvuZ8nIfYqAMjx8iArk476G4yf+TYRYiTz6mnYzdPg9tOBWnxvu+/VvKzdJ0wvSz1Bf2J3XMvxIzBHuJb6yXrCsSZZI99NGc6Vpg6ZRUOv85FsSFi2IUpWE41gqEK1lp0UbpmdUqT/OrO1Rz3CYl9ag7Uv7Sul9T3DtLoKR/AsVDuu+zspAXVsg0ApvpfWcKjErN4UgogaMjmTK6PJNv4KIKcUSGaJVM/LW0EhQUFFZvAfF9IV8HN23Mr7WYrc6mT8JcFDpuEwXVqv4soASUx4uoKWGHSJnG6DrcSPKiftOAzraOiUbH5WJGxeUTHu9gp5zKnMrB/bU9OEW/wTtxq9w2qQa5/rz0DyGMeJbY2pVwcZAtkyMT5n69qDonE1yrM9803ScZArR96VR1iltcPO//V4PW6vrx2IhhEGbaKLVfjt76M+2PxjZrsoDnQE2ekKC9aVbzkFj5Pz6mlHk68Q+cUz7TVoLcJMoCFumPZJ1SaFmFRQ3/07EU
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(30052699003)(23010399003)(1800799024)(36860700016)(376014)(11063799006)(261009223027099003)(18002099003)(56012099006)(261022075727099003)(261022105027099003)(261026140227099003)(10067099003)(261102123227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	uAZoMZa7hDn8Dl4TFj9uQWgj+LQ6a2G1mfLnXs9B1mCwHkvincpoXQTiFysg4FNtvYsFTneGpDmuSCcRsZhmjMOzvS7peKDStDZUDmrhYUsvKfJI4gIAlDcKa01Wur1u93QhGeqrxuempeJqJVFuaPxYKC72XJwqpiCoR06JoakeWqCXOhRRlDxMbizoqfXuP0TqquQR+SniE2qEgik9KmTdep8AMkF6V2PAF4A0dJlUo98DHoblrrq74dHDLXV+hTltpDRB7+lPZXGvI/EZMmPjrLdeaJfXV+NBy4mo2+6/hwedE1bLaxZqUfm8wq6iXRP1vOj9IpWKNTjd0PmnflLpQOGbYizHa/WK2ZYScTEaQMHJZZSRjg1DznU21UKtkoZRCjk3Cs99lLTzN9C93+gHNpg34bQSEuMlEfGgCrzGumHmfklhd08UD4LMX4jX
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 18:42:42.2450
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 83c37597-4209-4ca8-94d8-08df555b0ae9
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY5PEPF00000E87.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPFE4FC9FAB3
 
-On December 8, 2026 5:37:50 PM UTC, Jason Gunthorpe <jgg@nvidia=2Ecom> wrot=
-e:
->On Tue, Dec 08, 2026 at 11:33:16AM -0600, Tom Lendacky wrote:
->> On 12/8/26 09:50, Jason Gunthorpe wrote:
->> > On Tue, Dec 01, 2026 at 09:07:04AM -0400, Jason Gunthorpe wrote:
->> >> On Mon, Nov 30, 2026 at 07:05:53PM -0800, Borislav Petkov wrote:
->> >>> On Mon, Nov 30, 2026 at 08:52:24PM -0400, Jason Gunthorpe wrote:
->> >>>> sev-guest=2Ec is the driver for the Root of Trust inside the PSP a=
-ccessed
->> >>>> by confidential VMs=2E
->> >>>
->> >>> "The driver provides userspace interface to communicate with the PS=
-P to
->> >>> request the attestation report and more=2E"
->> >>>
->> >>> So "and more" is no more?
->> >>
->> >> What do you mean? The weird misc device is still there, but other th=
-an
->> >> the symmetric key derivation it is already all absorbed into
->> >> tsm_report and should be obsoleted=2E
->> >>
->> >> Is there some other "and more" I missed?
->> >=20
->> > Are we good on this now, I'd like to pick up this series=2E
->>=20
->> Sashiko has some good points [1]
->>=20
->> The Kconfig option name changes from CONFIG_SEV_GUEST to
->> CONFIG_ATTESTATION_AMD_SEV_GUEST (which is a pain for distros) as well =
-as
->> the default for that option=2E
->
->kconfigs are not ABI we can change them=2E Distros will follow along=2E
->=20
->> And the module name changes from sev-guest to attestation_amd_sev_guest=
-=2E
->
->module names get to be ABI if someone cares=2E
->
->AMD should have never created modules parameters for something dynamic
->like this for exactly this reason, BTW=2E
+Currently the reset vector for APs (non-boot vCPUs) is scanned for (in
+the OVMF firmware binary) in sev_es_save_reset_vector(), which saves the
+result in the AP's VMSA structure, along with the vCPU's reset-time
+register state. sev_es_set_reset_vector() will then later sync that
+VMSA state to the actual vCPU state prior to launching the guest. So the
+guest launches with the vCPUs in the expected reset state, and the
+measurement of that register state as recorded by the host will match
+the expected measurement based on the VMSA values.
 
-No, AMD should've used its crystal ball to figure out that Jason will want=
- to move that driver at some point and then code for the future=2E
+However, on confidential reset, the firmware will be reloaded and
+re-scanned for the reset vector via sev_es_save_reset_vector(), which
+will then be sync'd into the VMSA for the vCPU along with all the rest
+of the vCPU registers. However, the vCPU will not be in a reset state at
+this point, so stale register values from before the reset will be
+stored into the VMSA. Then when sev_es_set_reset_vector() is called
+later, these stale VMSA values will be synced back to the vCPU register
+state prior to re-launching the guest. This causes the measurement to
+potentially change after each reset, which is generally a fatal
+situation for the guest owner.
 
-Stop the bullsh*t!
+Fix this by 1) no longer relying on the VMSA to store the reset vector
+and instead storing it in the sev-es-guest/sev-snp-guest object common
+state, and 2) always doing an explicit reset of the vCPU before
+initializing a fresh VMSA structure so that the VMSA will contain the
+reset-time vCPU state just like it did for the boot-time launch of the
+guest.
 
---=20
-Small device=2E Typos and formatting crap
+Fixes: 98884e0cc109 ("accel/kvm: add changes required to support KVM VM file descriptor change")
+Cc: qemu-stable@nongnu.org
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Marcelo Tosatti <mtosatti@redhat.com>
+Cc: Zhao Liu <zhao1.liu@intel.com>
+Cc: Ani Sinha <anisinha@redhat.com>
+Cc: kvm@vger.kernel.org
+Signed-off-by: Michael Roth <michael.roth@amd.com>
+---
+v2:
+  - Fix uninitialized use of 'sev_common' variable
+
+ accel/kvm/kvm-all.c | 10 +++++++++
+ target/i386/sev.c   | 55 ++++++++++++++++++++++++++++-----------------
+ 2 files changed, 45 insertions(+), 20 deletions(-)
+
+diff --git a/accel/kvm/kvm-all.c b/accel/kvm/kvm-all.c
+index 411f28dde2..2ccda083eb 100644
+--- a/accel/kvm/kvm-all.c
++++ b/accel/kvm/kvm-all.c
+@@ -2900,8 +2900,18 @@ static int kvm_reset_vmfd(MachineState *ms)
+      * for confidential guest, this is the last possible place where we
+      * can call synchronize_all_post_init() to sync all vcpu states to
+      * kvm.
++     *
++     * That also means this is the last chance to reset vCPUs prior to
++     * relaunching the guest, so go ahead and do that here too since the
++     * normal reset that happens later will be too late for confidential VMs.
+      */
+     if (ms->cgs) {
++        CPUState *cpu;
++
++        CPU_FOREACH(cpu) {
++            cpu_reset(cpu);
++        }
++
+         cpu_synchronize_all_post_init();
+     }
+     trace_kvm_reset_vmfd();
+diff --git a/target/i386/sev.c b/target/i386/sev.c
+index 604c2255ac..852899367c 100644
+--- a/target/i386/sev.c
++++ b/target/i386/sev.c
+@@ -139,6 +139,8 @@ struct SevCommonState {
+     int sev_fd;
+     SevState state;
+     ResettableState reset_state;
++    uint32_t reset_addr;
++    bool reset_addr_valid;
+ 
+     QTAILQ_HEAD(, SevLaunchVmsa) launch_vmsa;
+ };
+@@ -2333,41 +2335,52 @@ static void initialize_vmsa(const CPUState *cpu, struct sev_es_save_area *vmsa)
+     vmsa->rflags = env->eflags;
+ }
+ 
+-static void sev_es_set_ap_context(uint32_t reset_addr)
++static void sev_es_set_ap_context(CPUState *cpu, uint32_t reset_addr)
+ {
+-    CPUState *cpu;
+     struct sev_es_save_area vmsa;
+     SegmentCache cs;
+ 
++    if (cpu->cpu_index == 0) {
++        /* Do not update the BSP reset state */
++        return;
++    }
++
+     cs.selector = 0xf000;
+     cs.base = reset_addr & 0xffff0000;
+     cs.limit = 0xffff;
+     cs.flags = DESC_P_MASK | DESC_S_MASK | DESC_CS_MASK | DESC_R_MASK |
+                DESC_A_MASK;
+ 
+-    CPU_FOREACH(cpu) {
+-        if (cpu->cpu_index == 0) {
+-            /* Do not update the BSP reset state */
+-            continue;
+-        }
+-        initialize_vmsa(cpu, &vmsa);
+-        seg_to_vmsa(&cs, &vmsa.cs);
+-        vmsa.rip = reset_addr & 0x0000ffff;
+-        sev_set_cpu_context(cpu->cpu_index, &vmsa,
+-                            sizeof(struct sev_es_save_area),
+-                            0, &error_fatal);
+-    }
++    initialize_vmsa(cpu, &vmsa);
++    seg_to_vmsa(&cs, &vmsa.cs);
++    vmsa.rip = reset_addr & 0x0000ffff;
++    sev_set_cpu_context(cpu->cpu_index, &vmsa,
++                        sizeof(struct sev_es_save_area),
++                        0, &error_fatal);
+ }
+ 
+ void sev_es_set_reset_vector(CPUState *cpu)
+ {
+     if (sev_enabled()) {
+-        sev_apply_cpu_context(cpu);
++        SevCommonState *sev_common =
++            SEV_COMMON(MACHINE(qdev_get_machine())->cgs);
++
++        /*
++         * For non-IGVM APs, update the CPUState fields relating to initial
++         * reset vector. For others (IGVM/BSP), the value will come directly
++         * from the VMSA.
++         */
++        if (sev_common->reset_addr_valid && cpu->cpu_index != 0) {
++            sev_es_set_ap_context(cpu, sev_common->reset_addr);
++        } else {
++            sev_apply_cpu_context(cpu);
++        }
+     }
+ }
+ 
+ int sev_es_save_reset_vector(void *flash_ptr, uint64_t flash_size)
+ {
++    SevCommonState *sev_common;
+     uint32_t addr;
+     int ret;
+ 
+@@ -2375,6 +2388,11 @@ int sev_es_save_reset_vector(void *flash_ptr, uint64_t flash_size)
+         return 0;
+     }
+ 
++    sev_common = SEV_COMMON(MACHINE(qdev_get_machine())->cgs);
++    if (sev_common->reset_addr_valid) {
++        return 0;
++    }
++
+     addr = 0;
+     ret = sev_es_find_reset_vector(flash_ptr, flash_size,
+                                    &addr);
+@@ -2382,12 +2400,9 @@ int sev_es_save_reset_vector(void *flash_ptr, uint64_t flash_size)
+         return ret;
+     }
+ 
+-    /*
+-     * The reset vector is saved into a CPU context for each AP but not for
+-     * the BSP. This is applied during guest startup or when the CPU is reset.
+-     */
+     if (addr) {
+-        sev_es_set_ap_context(addr);
++        sev_common->reset_addr_valid = true;
++        sev_common->reset_addr = addr;
+     }
+ 
+     return 0;
+-- 
+2.43.0
+
