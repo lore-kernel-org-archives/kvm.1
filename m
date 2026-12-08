@@ -1,37 +1,37 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738677;
-	b=QvqvCnC/uF4EqtC61dRxGqNYjhzFgb4osH0B8IqcFzn0uce8CYx21zK9y35qtnwYx/6w
-	 1Ox1vk7De4oZcTFGwvmDpDsApFIgqVatiOQMGh+JkKpw9mx78YYwr4MLuDpkH4K7nN6fv
-	 XsBAWefQU2/ToBmWMk8pFUVLrJqT12TthvTTPZMx4VvuuO6p5Ba5272cNI0JGpguW15jW
-	 I4OoeSF36IyKeYu/SA4aOaPFTiYr7PKyzvQkp4qkQoK/f/mU1Hh0n8YIiNc2mkYPNsJLY
-	 qocKXkD4ACsTjcx21FwyU+kGP0pPugrU91ipMYeN5YzM/l1dh873LMI426ASzMkb46A==
+	t=1796738678;
+	b=baSohyUC5AbmHSHKk+A+nWZx8YRArYAxvo2EcNhZV3Xwg12DYnxSTrBs6XmyaEr6FBgh
+	 fl0h72yl8EUcafX3Rk6kS4VXQk1wRRClvbtVc9zlr5H95tHzqiziEhMxAX4Nb+DzporVZ
+	 j/HQxN8ZoQ56yCfrN+LjxWddURCeOFEoBLZdMzyn+1Haf+K7HNIaFDsjEwE+RClxm+Nmx
+	 2CkkD9W4Ls0OfrV7TozXbpOqn/OioYoJmQ7htpQviDduirVbcvK5bC8neLu44YX/FwQAX
+	 L4dju6PEdBfKA2bmv4gaz1SHEPgeEafh9Mk90D8zWivrZGOzps6WWKNEhjfsZ6CUc5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738678;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0qArN34Za3Jt/t88Ps105WdwXnMZVOPrqGHIj1iv618=;
-	b=tM+jBqq13Xwp60MnhoHWzYUOQvpWkftcVyrfN4IXax1n80MXl9ZhaPj5pXTsIJG8LS+g
-	 MmrMnZobhw561jEmxWhJ3mtSSRy6xd78mrSRPosd5ovAO9bizkE/bmVJeRKY1eWeRzzsl
-	 ZtdUuPCERYPo4vIQNytf/lu2h9mPmxWsq7dOiqYJXJRuJGC3odqTBIo0b9SajhAa3KlMp
-	 L1kn6wZix+I6gC9mjYpF0vIiDmmmDBez43nfo3kA0JY79SMAKX1aa1L4Fg7yzWYpXYMYs
-	 ZKJ7sn2HnxeOeGvzQb3oKj0bGmn5AwjfCMEQ6EcgCMyYv3gTTjNM7yrPUfWOXXSMvxw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VfT/u2y3uLzUND+88U5hdr1ihSOEyLUOsTgKPUxRxpw=;
+	b=f6Y/4SuuPPxVVUHFT+cUYXx0ABdR5ivdoaQh9OEYvhbmICTtWllpEHXdrhHorzak08aa
+	 nh6QpesjIQtyDYQUe9HJphjLqfAjJJnNuqUjuT8Z+bGse3i6dQc3p+ANzHRGU32YOGGDf
+	 xiZX8juxE96EMzK8E83jxleO5X9teYy3GBDI8pqcrtARS6vbT6hjqyZttyhGZx2Tfkef/
+	 o0aRokqQ4OeNaZbIKeqtmnP7/yyPUwgcz3U44ujw0euXn0P9toK56xx+LDGmHXcpxom+S
+	 x8L0XgRVKmNW4oYVjqNrLWL/Sr5Efn+CKTuBdPWUWBUlwvnv8lTsdmJsDe18jb24iSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=8bytes.org;
 	spf=pass smtp.mailfrom=8bytes.org;
 	arc=none smtp.remote-ip=85.214.250.239
 Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8F13606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C9165606A339;
 	Tue,  8 Dec 2026 14:04:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8F13606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9165606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
 Received: from io.home.8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.8bytes.org (Postfix) with ESMTPSA id 1517F246340;
-	Tue,  8 Dec 2026 15:04:29 +0100 (CET)
+	by mail.8bytes.org (Postfix) with ESMTPSA id B03A2244ACE;
+	Tue,  8 Dec 2026 15:04:28 +0100 (CET)
 From: =?UTF-8?q?J=C3=B6rg=20R=C3=B6del?= <joro@8bytes.org>
 To: Paolo Bonzini <pbonzini@redhat.com>,
 	Sean Christopherson <seanjc@google.com>
@@ -48,12 +48,10 @@ Cc: Michael Roth <michael.roth@amd.com>,
 	linux-kselftest@vger.kernel.org,
 	coconut-svsm@lists.linux.dev,
 	joro@8bytes.org
-Subject: [PATCH v5 2/7] KVM: SEV: Add direct VMSA capability
-Date: Tue,  8 Dec 2026 15:04:15 +0100
-Message-ID: <20261208140420.2517613-3-joro@8bytes.org>
+Subject: [PATCH v5 0/7] KVM: SVM: Support direct setting of VMSA for SEV-SNP guests
+Date: Tue,  8 Dec 2026 15:04:13 +0100
+Message-ID: <20261208140420.2517613-1-joro@8bytes.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208140420.2517613-1-joro@8bytes.org>
-References: <20261208140420.2517613-1-joro@8bytes.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -67,277 +65,114 @@ Content-Transfer-Encoding: 8bit
 
 From: Joerg Roedel <joerg.roedel@amd.com>
 
-Add KVM_CAP_SNP_DIRECT_VMSA as a VM-scoped capability. Require userspace
-to enable it on an SNP VM before creating vCPUs and reject nonzero
-arguments.
+Hi,
 
-Direct mode skips allocation and measurement of KVM-owned VMSAs. Validate
-the protected and debug state of every direct-mode vCPU before protecting
-any of them. Scope the mutex guard to its switch case so that Clang
-accepts the switch.
+here is the fifth version of KVM-AMD changes to allow user-space to
+directly set the boot VMSA (direct-vmsa) for an SEV-SNP virtual
+machine.
 
-Sashiko flagged the missing validation and cleanup guard scope. The
-kernel test robot confirmed the Clang build failure. Codex assisted with
-the fixes and build verification.
+The direct-vmsa support is required for stable launch measurements
+when loading the initial SEV-SNP guest image from an IGVM file.
+Without this support KVM measures a VMSA at a fixed GPA for every
+VCPU, which makes the launch measurement dependent on the number of
+VCPUs. Besides that the current KVM VMSA-allocation behavior poses
+challenges for live migration of SEV-SNP VMs. The current behavior is
+fully preserved when direct-vmsa is not used.
 
-Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
----
- arch/x86/include/asm/kvm-x86-ops.h |  1 +
- arch/x86/include/asm/kvm_host.h    |  1 +
- arch/x86/kvm/svm/sev.c             | 61 ++++++++++++++++++++++--------
- arch/x86/kvm/svm/svm.c             | 23 +++++++++++
- arch/x86/kvm/svm/svm.h             |  1 +
- arch/x86/kvm/x86.c                 |  5 +++
- include/uapi/linux/kvm.h           |  1 +
- 7 files changed, 78 insertions(+), 15 deletions(-)
+For a longer justification have a look at this email from the v1
+thread:
 
-diff --git a/arch/x86/include/asm/kvm-x86-ops.h b/arch/x86/include/asm/kvm-x86-ops.h
-index 4dde4e3e608a..c853dc65fb53 100644
---- a/arch/x86/include/asm/kvm-x86-ops.h
-+++ b/arch/x86/include/asm/kvm-x86-ops.h
-@@ -23,6 +23,7 @@ KVM_X86_OP(vcpu_after_set_cpuid)
- KVM_X86_OP(vm_init)
- KVM_X86_OP_OPTIONAL(vm_destroy)
- KVM_X86_OP_OPTIONAL(vm_pre_destroy)
-+KVM_X86_OP_OPTIONAL(enable_vm_cap)
- KVM_X86_OP_OPTIONAL_RET0(vcpu_precreate)
- KVM_X86_OP(vcpu_create)
- KVM_X86_OP(vcpu_free)
-diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
-index 1ee4b127004d..be758e0d55aa 100644
---- a/arch/x86/include/asm/kvm_host.h
-+++ b/arch/x86/include/asm/kvm_host.h
-@@ -1524,6 +1524,7 @@ struct kvm_x86_ops {
- 	int (*vm_init)(struct kvm *kvm);
- 	void (*vm_destroy)(struct kvm *kvm);
- 	void (*vm_pre_destroy)(struct kvm *kvm);
-+	int (*enable_vm_cap)(struct kvm *kvm, struct kvm_enable_cap *cap);
- 
- 	/* Create, but do not attach this VCPU */
- 	int (*vcpu_precreate)(struct kvm *kvm);
-diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-index b90c5f14c1ac..18ccab113989 100644
---- a/arch/x86/kvm/svm/sev.c
-+++ b/arch/x86/kvm/svm/sev.c
-@@ -979,15 +979,9 @@ static int sev_launch_update_data(struct kvm *kvm, struct kvm_sev_cmd *argp)
- 	return ret;
- }
- 
--static int sev_es_sync_vmsa(struct vcpu_svm *svm)
-+static int sev_es_validate_vmsa(struct vcpu_svm *svm)
- {
- 	struct kvm_vcpu *vcpu = &svm->vcpu;
--	struct kvm_sev_info *sev = to_kvm_sev_info(vcpu->kvm);
--	struct sev_es_save_area *save = svm->sev_es.vmsa;
--	struct xregs_state *xsave;
--	const u8 *s;
--	u8 *d;
--	int i;
- 
- 	lockdep_assert_held(&vcpu->mutex);
- 
-@@ -998,6 +992,23 @@ static int sev_es_sync_vmsa(struct vcpu_svm *svm)
- 	if (svm->vcpu.guest_debug || (svm->vmcb->save.dr7 & ~DR7_FIXED_1))
- 		return -EINVAL;
- 
-+	return 0;
-+}
-+
-+static int sev_es_sync_vmsa(struct vcpu_svm *svm)
-+{
-+	struct kvm_vcpu *vcpu = &svm->vcpu;
-+	struct kvm_sev_info *sev = to_kvm_sev_info(vcpu->kvm);
-+	struct sev_es_save_area *save = svm->sev_es.vmsa;
-+	struct xregs_state *xsave;
-+	const u8 *s;
-+	u8 *d;
-+	int i, ret;
-+
-+	ret = sev_es_validate_vmsa(svm);
-+	if (ret)
-+		return ret;
-+
- 	/*
- 	 * SEV-ES will use a VMSA that is pointed to by the VMCB, not
- 	 * the traditional VMSA that is part of the VMCB. Copy the
-@@ -2534,13 +2545,28 @@ static int snp_launch_update_vmsa(struct kvm *kvm, struct kvm_sev_cmd *argp)
- 	if (ret)
- 		return ret;
- 
-+	if (sev->snp_direct_vmsa) {
-+		kvm_for_each_vcpu(i, vcpu, kvm) {
-+			ret = sev_es_validate_vmsa(to_svm(vcpu));
-+			if (ret)
-+				goto out;
-+		}
-+	}
-+
- 	data.gctx_paddr = __psp_pa(sev->snp_context);
- 	data.page_type = SNP_PAGE_TYPE_VMSA;
- 
- 	kvm_for_each_vcpu(i, vcpu, kvm) {
- 		struct vcpu_svm *svm = to_svm(vcpu);
--		u64 pfn = __pa(svm->sev_es.vmsa) >> PAGE_SHIFT;
-+		u64 pfn;
-+
-+		if (sev->snp_direct_vmsa) {
-+			if (!svm->sev_es.snp_has_guest_vmsa)
-+				svm->vmcb->control.vmsa_pa = INVALID_PAGE;
-+			goto protect_vcpu;
-+		}
- 
-+		pfn = __pa(svm->sev_es.vmsa) >> PAGE_SHIFT;
- 		ret = sev_es_sync_vmsa(svm);
- 		if (ret)
- 			goto out;
-@@ -2560,6 +2586,7 @@ static int snp_launch_update_vmsa(struct kvm *kvm, struct kvm_sev_cmd *argp)
- 			goto out;
- 		}
- 
-+protect_vcpu:
- 		svm->vcpu.arch.guest_state_protected = true;
- 		/*
- 		 * SEV-ES (and thus SNP) guest mandates LBR Virtualization to
-@@ -3580,6 +3607,9 @@ void sev_free_vcpu(struct kvm_vcpu *vcpu)
- 	 * a guest-owned page. Transition the page to hypervisor state before
- 	 * releasing it back to the system.
- 	 */
-+	if (!svm->sev_es.vmsa)
-+		goto skip_vmsa_free;
-+
- 	if (is_sev_snp_guest(vcpu)) {
- 		u64 pfn = __pa(svm->sev_es.vmsa) >> PAGE_SHIFT;
- 
-@@ -4074,13 +4104,9 @@ static void __sev_snp_reload_vmsa(struct kvm_vcpu *vcpu, gpa_t gpa)
- 	vmcb_mark_all_dirty(svm->vmcb);
- 
- 	/*
--	 * From this point forward, the VMSA will always be a guest-mapped page
--	 * rather than the initial one allocated by KVM in svm->sev_es.vmsa. In
--	 * theory, svm->sev_es.vmsa could be free'd and cleaned up here, but
--	 * that involves cleanups like flushing caches, which would ideally be
--	 * handled during teardown rather than guest boot.  Deferring that also
--	 * allows the existing logic for SEV-ES VMSAs to be re-used with
--	 * minimal SNP-specific changes.
-+	 * From this point forward, the VMSA will always be a guest-mapped page.
-+	 * If KVM allocated an initial VMSA, keep it until teardown to defer
-+	 * cache flushing and other cleanup out of the guest boot path.
- 	 */
- 	svm->sev_es.snp_has_guest_vmsa = true;
- 
-@@ -4907,12 +4933,15 @@ void sev_init_vmcb(struct vcpu_svm *svm, bool init_event)
- int sev_vcpu_create(struct kvm_vcpu *vcpu)
- {
- 	struct vcpu_svm *svm = to_svm(vcpu);
-+	struct kvm_sev_info *sev = to_kvm_sev_info(vcpu->kvm);
- 	struct page *vmsa_page;
- 
- 	mutex_init(&svm->sev_es.snp_vmsa_mutex);
- 
- 	if (!is_sev_es_guest(vcpu))
- 		return 0;
-+	if (is_sev_snp_guest(vcpu) && sev->snp_direct_vmsa)
-+		goto init_vmsa_state;
- 
- 	/*
- 	 * SEV-ES guests require a separate (from the VMCB) VMSA page used to
-@@ -4923,6 +4952,8 @@ int sev_vcpu_create(struct kvm_vcpu *vcpu)
- 		return -ENOMEM;
- 
- 	svm->sev_es.vmsa = page_address(vmsa_page);
-+
-+init_vmsa_state:
- 	svm->sev_es.snp_pending_vmsa_gpa = INVALID_PAGE;
- 	svm->sev_es.snp_guest_vmsa_gpa = INVALID_PAGE;
- 
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index 2dd05cd6b757..4682484a7d31 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -5485,6 +5485,28 @@ static void *svm_alloc_apic_backing_page(struct kvm_vcpu *vcpu)
- 	return page_address(page);
- }
- 
-+static int svm_enable_vm_cap(struct kvm *kvm, struct kvm_enable_cap *cap)
-+{
-+	switch (cap->cap) {
-+#ifdef CONFIG_KVM_AMD_SEV
-+	case KVM_CAP_SNP_DIRECT_VMSA: {
-+		if (memchr_inv(cap->args, 0, sizeof(cap->args)) ||
-+		    kvm->arch.vm_type != KVM_X86_SNP_VM)
-+			return -EINVAL;
-+
-+		guard(mutex)(&kvm->lock);
-+		if (kvm->created_vcpus)
-+			return -EINVAL;
-+
-+		to_kvm_sev_info(kvm)->snp_direct_vmsa = true;
-+		return 0;
-+	}
-+#endif
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
- struct kvm_x86_ops svm_x86_ops __initdata = {
- 	.name = KBUILD_MODNAME,
- 
-@@ -5505,6 +5527,7 @@ struct kvm_x86_ops svm_x86_ops __initdata = {
- 	.vm_init = svm_vm_init,
- 	.vm_pre_destroy = avic_vm_pre_destroy,
- 	.vm_destroy = svm_vm_destroy,
-+	.enable_vm_cap = svm_enable_vm_cap,
- 
- 	.prepare_switch_to_guest = svm_prepare_switch_to_guest,
- 	.vcpu_load = svm_vcpu_load,
-diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
-index cd3242811e43..90090c3021f6 100644
---- a/arch/x86/kvm/svm/svm.h
-+++ b/arch/x86/kvm/svm/svm.h
-@@ -122,6 +122,7 @@ struct kvm_sev_info {
- 	struct mutex guest_req_mutex; /* Must acquire before using bounce buffers */
- 	cpumask_var_t have_run_cpus; /* CPUs that have done VMRUN for this VM. */
- 	bool snp_certs_enabled;	/* SNP certificate-fetching support. */
-+	bool snp_direct_vmsa;	/* Userspace provides and measures VMSA pages. */
- };
- #endif
- 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index d99ba2cb239e..5cdc83a8fe5c 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -2415,6 +2415,9 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
- 	case KVM_CAP_VM_TYPES:
- 		r = kvm_caps.supported_vm_types;
- 		break;
-+	case KVM_CAP_SNP_DIRECT_VMSA:
-+		r = !!(kvm_caps.supported_vm_types & BIT(KVM_X86_SNP_VM));
-+		break;
- 	case KVM_CAP_READONLY_MEM:
- 		r = kvm ? kvm_arch_has_readonly_mem(kvm) : 1;
- 		break;
-@@ -4254,6 +4257,8 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm,
- 	}
- 	default:
- 		r = -EINVAL;
-+		if (kvm_x86_ops.enable_vm_cap)
-+			r = kvm_x86_call(enable_vm_cap)(kvm, cap);
- 		break;
- 	}
- 	return r;
-diff --git a/include/uapi/linux/kvm.h b/include/uapi/linux/kvm.h
-index 8dff2fc1972e..005c25263030 100644
---- a/include/uapi/linux/kvm.h
-+++ b/include/uapi/linux/kvm.h
-@@ -1000,6 +1000,7 @@ struct kvm_enable_cap {
- #define KVM_CAP_PPC_COMPAT_CAPS 250
- #define KVM_CAP_ARM_PMU_V3_STRICT 251
- #define KVM_CAP_GUEST_MEMFD_MEMORY_ATTRIBUTES 252
-+#define KVM_CAP_SNP_DIRECT_VMSA 253
- 
- struct kvm_irq_routing_irqchip {
- 	__u32 irqchip;
+        https://lore.kernel.org/kvm/aiqwjn2DVOumfr3T@8bytes.org/
+
+The user-space API has slightly changed after v3 of the series and
+consists of three parts:
+
+        - A new KVM_CAP_SNP_DIRECT_VMSA VM-level capability which can
+          be queried and enabled from user-space. When user-space
+          enables the capability, KVM will no longer allocate VMSA
+          pages when creating VCPUs. This means that the capability
+          can only be enabled before any VCPUs are created.
+
+        - Allow VMSA pages in SNP launch updates. This was already
+          present in the previous versions, but has different
+	  semantics since v3 of the patches. In this version all it
+	  does is adding the VMSA pages to the initial image and the
+	  launch measurement.
+
+        - A new per-VCPU MEM_ENC operation to get and set the VMSA and
+          GHCB addresses of a VCPU. User-space will use this operation
+          to set the GPA of the launch VMSA of the VCPUs, but can
+          also query and set the addresses during runtime.
+
+	  New in v4 is that these operatations are only allowed after
+	  SNP_LAUNCH_FINISH and only for SEV-SNP guests.
+
+The changes are rebased to v7.4-rc6 and tested with lockdep enabled.
+All KVM self-tests were included in the tests and no regression was
+found.
+
+Changes since v4:
+
+	- The GET_AP_APIC_IDS NAE event handling code now only
+	  validates the amount of guest pages required to store the
+	  result. For a 4096 VCPU guest this would be 5 pages, so the
+	  signal check and cond_resched() are removed.
+
+	- Added posted tags
+
+Changes between v3 and v4:
+
+	- Rebase onto v7.4-rc5 and update the ABI documentation.
+
+	- Gate GHCB APIC ID list discovery on KVM_CAP_SNP_DIRECT_VMSA.
+
+	- Drop the redundant SRCU lock from the guest-owned VMSA reload path.
+
+	- Validate all direct-mode vCPUs before protecting any of them, and scope
+	  the capability's mutex guard to fix the Clang build.
+
+	- Require successful SNP launch finish before GET or SET and require a
+	  protected vCPU for SET. Use the GHCB registration GPA, preserve the
+	  GHCB MSR, and report the tracked VMSA GPA across deferred reloads.
+
+	- Fix the APIC ID selftest's variadic argument type and expand coverage
+	  of feature opt-in, launch ordering, and VMSA invalidation.
+
+Please review.
+
+-Joerg
+
+Joerg Roedel (7):
+  KVM: SEV: Document SNP direct VMSA userspace ABI
+  KVM: SEV: Add direct VMSA capability
+  KVM: SVM: Implement GET_AP_APIC_IDS NAE event
+  KVM: SEV: Allow VMSA pages in SNP launch updates
+  KVM: SEV: Add SNP vCPU state get and set commands
+  KVM: selftests: Test SNP vCPU state and direct VMSA launch
+  KVM: selftests: Test the SNP APIC-ID-list GHCB request
+
+ .../virt/kvm/x86/amd-memory-encryption.rst    | 113 ++++-
+ arch/x86/include/asm/kvm-x86-ops.h            |   1 +
+ arch/x86/include/asm/kvm_host.h               |   1 +
+ arch/x86/include/asm/sev-common.h             |   1 +
+ arch/x86/include/uapi/asm/kvm.h               |  21 +
+ arch/x86/include/uapi/asm/svm.h               |   1 +
+ arch/x86/kvm/svm/sev.c                        | 366 +++++++++++++-
+ arch/x86/kvm/svm/svm.c                        |  24 +
+ arch/x86/kvm/svm/svm.h                        |   2 +
+ arch/x86/kvm/x86.c                            |   6 +
+ include/uapi/linux/kvm.h                      |   2 +
+ tools/testing/selftests/kvm/Makefile.kvm      |   2 +
+ tools/testing/selftests/kvm/include/x86/sev.h | 103 +++-
+ tools/testing/selftests/kvm/lib/x86/sev.c     |  79 +++
+ .../selftests/kvm/x86/sev_snp_apic_id_test.c  | 345 +++++++++++++
+ .../kvm/x86/sev_snp_direct_vmsa_test.c        | 476 ++++++++++++++++++
+ 16 files changed, 1511 insertions(+), 32 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/x86/sev_snp_apic_id_test.c
+ create mode 100644 tools/testing/selftests/kvm/x86/sev_snp_direct_vmsa_test.c
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
 2.53.0
 
