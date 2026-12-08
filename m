@@ -1,113 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759054;
-	b=wWqvXd06nhd/piwdGmTACzzGfdkugrAhQwbfMnhwc2+BW3vDZnYD/DPdlf6DycoKqQtb
-	 l7Si7zH7uj2eFQNjFqkslrj6etndPdEYK3Q84PZK+SDlh6cr5wdwSI51bKaaRFggDDQ+r
-	 OGgrKnWeWF6lm5jqt4IMawEPau8dQsTKbJO/TsYt92PjstlGynK0TXbIAGDR60fxuhepT
-	 s18Te7W7K7Pt09I+NHlH6kXlvfWcEVR+W69zG80RHuXoGU1D4+R3GjeeZ6b43DRnEXstX
-	 +8SoKDkImYdvic907M7RDwH9nIz78jqr+Y4tjfycPEUvo3/rTdnp357uf3pQN3lz3gg==
+	t=1796759260;
+	b=B8aeBP76/Wt1JFYGVw9t4UbvExmiSEl/LGSXmw+sbCa6Z2Jg+pvNBXkH5j8cV0L2DAfc
+	 rHBIvTKR86YRb2nF715IDOvTyjCrhA8Ev8IOB+GVdMxWP5oMAL9z4QvVrQrLGHve2cOE/
+	 Gy813kcfsAwugJM3F3f+g3UrAOYEARar2WOKJkGxwPGOR4KeaAysk1ICUC8NSQD2oZiK8
+	 P9gn8PXAl5O+Db6UcpWBlygs0t/IXUbuCoIKmLBv+WzU1nF8otX+sMf2kvalp5HvmoJ9/
+	 qSOWlVhkMCd0Si/HPx24bACewFm9JyuRNWYFs3MbLt6pKeiEU0w2EujKb6GLklfFvlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759260;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
-	b=FX3qlNbDpNDu6ldw2NIpOSQ0RWsJfQGf3vz9rUiceKtvQPv3/ox3AYHaGihmbQGp/Qp8
-	 pe0M22CTb1aqb7fn7ukk5fCSxy/h4CgMzRxjj9DJbXk+vuDZxBZjEE2VwXsruKnHTjs/F
-	 fkaKJEoorZP6RRTHUiFg1x7b+nGB0lZW4bPXfFJgYyWsDX1qR6M6gPLpBAhKE87vKuFym
-	 TwI87Tx5/XXFPCXeuOJs8UHXOHdKmfhULwxnmfZohxKj1B7pGUhVW/PXeKwG82MmoL4Xh
-	 ifeFeQlqXwFcE3lUJ5TamCVjzod02wMVoo+HcKX0MoURPSnOMqUixm7JUufSuPXtaqg==
+	bh=cZVI33EFByyeO1vv57uCt0BpSYZ+KzlZUltHosWDU9A=;
+	b=DGXlcsqWWHP2k42ztWPcuazYahjc2QJrBTnzn/LLOx2uLCI5NzJVSVMq/DuRcEefhgSt
+	 QU9o0SEa12yz5kOksU+N8amviVIHaKmd5BNpqYZ0sW8KnV6NoFv+Nc4ggr2Np/V1rHqSg
+	 budTK5Mkr9KCa7ynlD9gmfvKMgerIC3lBfNrp+N3575j5ygf2mAjrLTVuXjqMRSUhE28m
+	 gPw9X3Id3djSF3n1/qAxV0cKbDQ0ww2QdGCsFFmmjnSdoZLkfrEv8Z/LaD1LKSkR7VNxi
+	 q7kXe9GiRHOzkxQi+VLytQ4ogJ1TyYc0BvBbtUcg0LqZgmes/VaHkSXxZKsOfXvpLDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b="itNFbdK/";
-	arc=none smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=S+2emWN3;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F49606A31D
-	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 19:44:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F49606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CE24606A31D
+	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 19:47:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CE24606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=itNFbdK/
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-91e7fc8265aso2238156d6.0
-        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 11:44:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=S+2emWN3
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f046b0adc0so1611845ad.1
+        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 11:47:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796759052; x=1797363852; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796759259; x=1797364059; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
-        b=itNFbdK/GGMW/v4uYJMXSa6yGF2VBcQFI63dI5BcsOl24nAaSbMdqZyQlyoH7ew1MP
-         cNVV2wAm1WyCtpJJgC+0M4KSvgOAamuGQRESOg1o9EnJjD2ll7uLFX/m7E6Sv7DPdpC9
-         1/p2yhzKFiZztGH12Rc0wKBFTxrE2Gf5mhug5O6qSkyCCV3xCCX/lCsukg6FNMLjWfWb
-         zcYSThvAJN5wR9XNxYzNYO1a8XBAzNvyr5dk6jsQu4etbfk5ZZgPKJXGVlLrLM5C7e8M
-         VfZq8KwSQVguqnhpK04u1da28ky4ekhu869XaBh/VDeD1ShqvqYoDybOlUB2kJEIS3Zk
-         g+GQ==
+        bh=cZVI33EFByyeO1vv57uCt0BpSYZ+KzlZUltHosWDU9A=;
+        b=S+2emWN3k8W33DepBYmbeujpDotZnmHixRhg46whGhJXL+3R90B+TepQfGjq5p+j61
+         6belxTW3W0a/dhN1St6IM3sGOqPdsnZzcbASgrre+J+4T1TYfCGKkw2Ayehz23Ts4jeq
+         9TfA0LU8wiNmmvaYemQVS0CUPNAVRHA0vdBm6wTwa57Yigrjc4lTrnHuyIIFDybd+SoW
+         DfK0ZtVxJ/8rvjFp43jcNwKrph865sl16yS7YZ/aWfA3an4O7xdMm0LvchHgYUAiRWt6
+         2zUVAZ2UGnCA6YK+4Ubbp5YirhlJ0wlHvSijGvXw4nYcNwkY6tMFY19eM1SYhgEXBqUQ
+         xf0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796759052; x=1797363852;
+        d=1e100.net; s=20260707; t=1796759259; x=1797364059;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PlzYn/L9iwT+7NQVsxoHlXlKTex9yRkFOZyuXswg4kQ=;
-        b=zdd3eG8JdKbXxJYh3ztpFh5Gm7gh3XTsHQHlBYfgZUZQgWJ0n4hgH+lDQ5qX2YVV3j
-         uYBo+5umgEmEOWFACkFlAAxHFSByqRjIfOtXWvHFHscN0WaKF9/+B89cLnDcsS2VQFF0
-         iU1MC3RUJ8/s+FjuvRBXt5Qc53/kW2361ZsD5kXgd87wNRb38uA/DVJcTffzEKnh16J5
-         U7rIWPn0dwzt3WwE+IBlDYeBQojs59NORtwUJL/wT3ette5cy5T5q8AcN+Xl/1MJ9q0x
-         UHdjG/5G0B3inP3nAdCOGbxUQY53EegJKh8YiErkaXKFg7mDxX/wI8yikHqk3jHo2kbB
-         bgsw==
-X-Forwarded-Encrypted: i=1; AL+hErEp7S0BkgsYGMqagMcfz7riTbyhY0jtPwb+UVDn95IvGDPe/SVpEzPSvQ8YVY07PaRCGm4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9UO0P4Hw4Y4iP8HUOqcv7XC8vpOB8SRnFHcYotD68HSLS4C+5
-	a5ELx5Fdpklbs+6b+iuMCedNwfe34HPvS8qvIvVRKNTTMVZf+i2btGdUNLu2FrQTTvE=
-X-Gm-Gg: AZFdTZc+5Cgg8d+o0RMc7vIARPzmtpLzSos+ix81q9uUous160oWft62fiLAF2VAx42
-	0tItN1OpgvGIyRpkOiz7d6A5Kj4SzN8ibpcIcMjTX3Kp4YS5B+HdBRuZ7aTlIF+OfTbqUxISdP/
-	4PGlKVoHnEeq9Lv8SpKXapfw13yFHuSBApHj4CAsXrsyx4rsmZMWuJdFbyl2Uk4H2H3G61t1drW
-	wiK6/JHxeoD7k0ASMzNIaKH+7eXJbxVzLAna/Q9AeKLFs7oVmxKRLwNRsfSuG2TEeoD3DJfOa3v
-	dRDBfctLmgbnNlgnYDdqw5x8krDgbgYystyM6L97nqu8C8UM9w0p6+g+pIz2SVX/Ewv3Sz8MHW/
-	9qUeJ788HuD3PtKlkadI7zdEsR+g1wMipa42DeZiPhdcOpXeyAbf/Zn3dCmUuu0QA3maEj4sqDX
-	CL21hU758anQWh9CDMLtFa89HPoIjc/uwgH723CU31quSGNErnxAadXocjQLZq2wseO83kOG19S
-	ij3NY55r5vCts15b7Sv/q92mJ5R3LIl6arzzqoWKvTuEvB49BngZl11OH/YrxVkET3XjQQ1eG35
-	QCVMFuV4CC0XuDU2iba0nAzVgutDdSYNiMHqUDE+w5YtOPl2NVjs2MDymXSJAM7h6dEz0LyZT9G
-	8MdIz3aQX
-X-Received: by 2002:a05:6214:3186:b0:921:d4c4:9e6b with SMTP id 6a1803df08f44-923c36e16d5mr2594936d6.58.1796759052561;
-        Tue, 08 Dec 2026 11:44:12 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c318bc62sm2269136d6.40.2026.12.08.11.44.11
+        bh=cZVI33EFByyeO1vv57uCt0BpSYZ+KzlZUltHosWDU9A=;
+        b=KLPOJFqht3CyWZYq6CNkDJoWF5Hr4KySk9WHfOf8P8MON0/FthOy37KHS9ua2URFbB
+         LVFmLhjk1B9q6oa4GLltYwkyQYESeYa5yESNF3LMCWxtejgxQ4PPzPnDwG9MTlqiofsB
+         4ceNrAgR7l6O5YZuV1tN9TwjZmBOIU8Sv8q942L7Cu9jw+WYlmWmorPnZZ9SRcvloGGa
+         NaZHzoBWr98wXU9AMHsjegYxDVAtNgLBmY4sjLzrehQk98cAbNrvP6lxc2+Jj5B6L0uL
+         ufpxB7q/VaJfRTHZeugKLQR6tvMaVN2E3LWIkRlwJjVKoSWCwbta220aGDZNL4MRwkfY
+         sl6Q==
+X-Forwarded-Encrypted: i=1; AL+hErHb6Gjgv52UcIXiE/9sm/N+jbrj4cGDQPJsPRBigN95NftgJgDPKIHlW6+1MEm5bSfrnmw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8L//S/4Jg8dlUHDGST43YZ7pSeBk2iYc4s6IpDPxDxqYeOHMB
+	SW5kSlrwrTVo3AvyVglG559a3Qcus77XEO3CI6BXraPmIF3CIHh9WHA6nkRUGj4Hw3U=
+X-Gm-Gg: AZFdTZdfuFz/fvVc9PoH8ItYKeZhOmdSNKG88lwbvXWIVfG8NmR0ejO5JhTBzTMN+9q
+	15uT0+fMy4hdOshLYTedQ2x+amQQWo19xaiJEBboVOQmHBaLrE0UlxT5yjyXrtv/AGUCavZoEtg
+	iUZGM2fMfYqV2rtuVQW7opD7djsP3B5zMjK5KB+KdZq6lfAtpAH2x/o6BAVOVH2jjmL+K+TC20F
+	FDECcrrQgAkSQ+HkDIYNVWy8rApOtF3At1gsppToZDNwk/5XSYCNnFiLdOSUs3elmMYzaOjZWiu
+	cZPZMT7vy50XlpLGd9WxechXVTIeo1GniYpOhHYHHIWOja5bS8vX76YyqbqkR0SCIpY/B82PiKj
+	b3kEMOnHO75U/hkfp0fHLlhX//xpU01rIcGDrEaYHC+nJ5ZO5rYpfdPTMjW/NVuslitD24KZEsl
+	OXGbZRFOnRjkUWIBxrKXp6mbnqqW800WylitU67O2umKM1QJAR/+jolX5grK4UAbOipKW1Dk29Y
+	37v6SbBEHXAuugG2z1rbmFBuIXVnegmcKz6qEuLzjaHWg5Qp3BiTHp5R8YitImrSWUzgi3AnKIk
+	y91YXBAJYey4paR9j6wPWUiEMWdvJdZxsKaapW75N7T2pjWWqMpL
+X-Received: by 2002:a17:903:324d:b0:2ed:1350:59ff with SMTP id d9443c01a7336-2f42c34fcd5mr2954925ad.3.1796759259293;
+        Tue, 08 Dec 2026 11:47:39 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:3cc0:305:3786:f7bb])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3ddc8fsm1262935ad.48.2026.12.08.11.47.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:44:12 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xb16h-00000004fJ2-1Kag;
-	Tue, 08 Dec 2026 15:44:11 -0400
-Date: Tue, 8 Dec 2026 15:44:11 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Robin Murphy <robin.murphy@arm.com>, Fred Griffoul <griffoul@gmail.com>
-Cc: Guanghui Feng <guanghuifeng@linux.alibaba.com>,
-	adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
-	alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
-	boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
-	dwmw2@infradead.org, iommu@lists.linux.dev, joro@8bytes.org,
-	kevin.tian@intel.com, kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org, oliver.yang@linux.alibaba.com, robh@kernel.org,
-	shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
-	suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
-	wei.guo.simon@linux.alibaba.com, will@kernel.org,
-	xlpang@linux.alibaba.com, Mostafa Saleh <smostafa@google.com>
-Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-Message-ID: <20261208194411.GZ1074888@ziepe.ca>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
- <20261208000127.GQ1074888@ziepe.ca>
- <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
+        Tue, 08 Dec 2026 11:47:38 -0800 (PST)
+Date: Tue, 8 Dec 2026 13:47:35 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Gavin Shan <gshan@redhat.com>
+Cc: berrange@redhat.com, kchamart@redhat.com,
+	pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
+	mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com,
+	eblake@redhat.com, armbru@redhat.com, lorenzo.pieralisi@linaro.org,
+	enju.kohei@fujitsu.com, qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+	kvm@vger.kernel.org
+Subject: Re: [RFC v4 00/24] Add Realm support to QEMU-VMM
+Message-ID: <axhe13DE5ZPpg409@p14s>
+References: <20260903193611.1058589-1-mathieu.poirier@linaro.org>
+ <7dea93a6-b119-4882-9c56-557a372b646a@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -119,39 +103,184 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
+In-Reply-To: <7dea93a6-b119-4882-9c56-557a372b646a@redhat.com>
 
-On Tue, Dec 08, 2026 at 06:54:07PM +0000, Robin Murphy wrote:
+On Mon, Sep 21, 2026 at 02:05:19PM +1000, Gavin Shan wrote:
+> Hi Mathieu,
+> 
+> On 9/4/26 5:35 AM, Mathieu Poirier wrote:
+> > This patchset provides minimal functionality to start a Realm VM
+> > from an Arm RME capable host using the following command line:
+> > 
+> > qemu-system-aarch64 \
+> >   -M confidential-guest-support=rme0,memory-backend=ram0 \
+> >   -object rme-guest,id=rme0,convert-in-place=on \
+> >   -object memory-backend-guest-memfd,id=ram0,size=1G,share=on \
+> >   -cpu host -M virt -enable-kvm -M gic-version=3,its=on -nodefaults ..
+> > 
+> > It is a refactoring of Jean-Philippe Brucker's initial work dating from a while
+> > back.  It is compatible with Steven Price's v16 revision [1] of his work adding
+> > CCA support to KVM.
+> > 
+> > This revision is based on Michael Roth's work on guest memfd in-place memory
+> > conversion [2], rebased to QEMU master.  I left out the AMD specific changes
+> > from Michael's work because I can't test the result.  Other than the
+> > modications to the linux headers, this series is identical to V3.
+> > 
+> > It was tested on the QEMU SBSA machine.  For convenience, a repository is hosted
+> > here [3], along with the TF-A [4] and RMM [5] for the SBSA machine (compatible
+> > with Steven's v16 patchset).  The Repository for the kernel [6] is also
+> > available.  Note that for the latter, defines for
+> > KVM_CAP_GUEST_MEMFD_MEMORY_ATTRIBUTES and KVM_CAP_ARM_RMI have been modified to
+> > follow QEMU master.
+> > 
+> > Instructions to compile and run the entire stack can be found here [7].
+> > 
+> > Device Assignment is not included.
+> > 
+> > Thanks,
+> > Mathieu
+> > 
+> > [1]. https://lore.kernel.org/kvm/20260803134403.80630-1-steven.price@arm.com/
+> > [2]. https://lore.kernel.org/kvm/20260528000416.8161-1-michael.roth@amd.com/
+> > [3]. https://gitlab.com/Linaro/cca-public/qemu/-/tree/upstream-v4?ref_type=heads
+> > [4]. https://gitlab.com/Linaro/cca-public/tf-a/trusted-firmware-a/-/tree/cca/v13?ref_type=heads
+> > [5]. https://gitlab.com/Linaro/cca-public/rmm/-/tree/cca/v16?ref_type=heads
+> > [6]. https://gitlab.com/Linaro/cca-public/linux/-/tree/upstream-v4?ref_type=heads
+> > [7]. https://gitlab.com/Linaro/cca-public/build-instructions
+> > 
+> 
+> Give this series and (v19) arm/cca host series [1] a try, and found the following
+> issues. I'm sharing the found issues that I need take chance to look at them
+> closely in future.
+> 
+> [1] https://git.gitlab.arm.com/linux-arm/linux-cca.git  (branch: cca/cca-host/kvm-v19/integration)
+> 
+> Note that the host is emulated using qemu (TCG mode) via 'virt' platform, using
+> the following command lines
+> 
+> laptop$ /home/gshan/sandbox/cca/host/qemu/build/qemu-system-aarch64                 \
+>         -M virt,virtualization=on,secure=on,gic-version=3,acpi=off                  \
+>         -cpu max,x-rme=on -m 4G -smp 8                                              \
+>         -serial mon:stdio -monitor none -nographic -nodefaults                      \
+>         -bios /home/gshan/sandbox/cca/host/tf-a/flash.bin                           \
+>         -kernel /home/gshan/sandbox/cca/host/linux/arch/arm64/boot/Image            \
+>         -initrd /home/gshan/sandbox/cca/host/buildroot/output/images/rootfs.cpio.xz \
+>         -append kvm-arm.mode=rmm                                                    \
+>         -device pcie-root-port,bus=pcie.0,chassis=1,id=pcie.1                       \
+>         -device pcie-root-port,bus=pcie.0,chassis=2,id=pcie.2                       \
+>         -device pcie-root-port,bus=pcie.0,chassis=3,id=pcie.3                       \
+>         -device pcie-root-port,bus=pcie.0,chassis=4,id=pcie.4                       \
+>         -device virtio-9p-device,fsdev=shr0,mount_tag=shr0                          \
+>         -fsdev local,security_model=none,path=/home/gshan/sandbox/cca/guest,id=shr0 \
+>         -netdev tap,id=tap1,script=/etc/qemu-ifup,downscript=/etc/qemu-ifdown       \
+>         -device virtio-net-pci,bus=pcie.2,netdev=tap1,mac=b8:3f:d2:1d:3e:80
+> 
+> The realm VM is started using the following command lines.
+> 
+> host$ qemu-system-aarch64 -enable-kvm -object rme-guest,id=rme0,convert-in-place=on \
+>       -machine virt,gic-version=3,confidential-guest-support=rme0 -m 2G -cpu host   \
+>       -smp maxcpus=4,cpus=4,sockets=1,clusters=1,cores=2,threads=2                  \
+>       -object memory-backend-guest-memfd,id=mem0,size=2G,share=on                   \
+>       -numa node,nodeid=0,cpus=0-3,memdev=mem0                                      \
+>       -serial mon:stdio -monitor none -nographic -nodefaults                        \
+>       -kernel /mnt/linux/arch/arm64/boot/Image                                      \
+>       -initrd /mnt/buildroot/output/images/rootfs.cpio.xz                           \
+>       -append earlycon=pl011,mmio,0x10009000000
+> 
+> Found issues
+> ============
+> 
+> (1) qemu is terminiated on qmp command 'dump-guest-memory'
+> 
+> (qemu) dump-guest-memory -p "/tmp/mem" 0x40000000 0x10000000
+> **
+> ERROR:../system/memory_mapping.c:215:guest_phys_block_add_section: assertion failed: (predecessor->target_end <= target_start)
+> Bail out! ERROR:../system/memory_mapping.c:215:guest_phys_block_add_section: assertion failed: (predecessor->target_end <= target_start)
+> 
+> (2) qemu emulation can't be stopped and resumed
+> 
+> (qemu) stop
+> (qemu) cont
+> Failed to set KVM_REG_ARM_TIMER_CNT
+> 
+> (3) qemu is terminiated on qmp command 'system_reset'
+> 
+> (qemu) system_reset
+> cpus are not resettable, terminating
+> 
+> (4) 'reboot' from the guest doesn't work
+> 
+> root@guest:~# reboot
+>    :
+> Requesting system reboot
+> [  123.264893] reboot: Restarting system
+> qemu-system-aarch64: cpus are not resettable, terminating
+> 
 
-> There's a further idea I had in mind but didn't mention, but chatting with
-> Mostafa earlier apparently he's been thinking about too, is that for
-> iommu_dma_unmap() and probably various other "do the thing for every PA we
-> want to unmap" cases we'd rather not have an extra walk at all, if only we
-> could give this same "walk" callback to iommu_unmap() itself, to call for
-> each PTE as it's removed. Plus that starts to look quite attractive for all
-> those partial-unmap-failure handling cases to be able to inherently know
-> that they have definitely done the thing for whatever was unmapped, and not
-> done it for what wasn't...
+Hi,
 
-So Fred was working on this:
+I did a fair amount of research into rebooting a Realm.  The Realm lifecycle
+described in the specification does not support transitionning back to
+REALM_ACTIVE once it has entered REALM_SYSTEM_OFF [1].  From a QEMU-VMM
+perspective there may be a way to destroy and rebuild the Realm when the exit
+reason is KVM_EXIT_SYSTEM_EVENT but it would be hackish and amount to destroying
+the current Realm and creating another one from the host's command line.  All
+the context from the original Realm would be lost. 
 
-https://patch.msgid.link/20261111185931.94882-1-griffoul@gmail.com    
+Thanks,
+Mathieu
 
-Should we try and focus on that instead?
+[1]. Page 68 of DEN0137 2.0-bet4
 
-Guanghui, I forget your motivation, does Fred's approach help you too?
-
-I think the API design here is a useful one to offer from the core
-
-+extern phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
-+					     dma_addr_t iova,
-+					     dma_addr_t last_iova,
-+					     size_t *mapped_length);
-
-But with Fred's version you wouldn't need this.
-
-The upside here compared to Fred's series is that it is much easier to
-retrofit iommu_iova_to_phys_length() into older drivers and to provide a
-helper that uses existing drivers.
-
-Jason
+> (5) Incompatible to virtio-iommu-pci. The realm guest doesn't boot up if a virtio-iommu-pci
+>     device is specified in the command lines
+> 
+> host$ qemu-system-aarch64 -enable-kvm                                          \
+> -object rme-guest,id=rme0,convert-in-place=on                                  \
+> -machine virt,gic-version=3,confidential-guest-support=rme0                    \
+> -m 2G -cpu host -smp maxcpus=4,cpus=4,sockets=1,clusters=1,cores=2,threads=2   \
+> -object memory-backend-guest-memfd,id=mem0,size=2G,share=on                    \
+> -numa node,nodeid=0,cpus=0-3,memdev=mem0                                       \
+> -serial mon:stdio -monitor none -nographic -nodefaults                         \
+> -kernel /mnt/linux/arch/arm64/boot/Image                                       \
+> -initrd /mnt/buildroot/output/images/rootfs.cpio.xz                            \
+> -append earlycon=pl011,mmio,0x10009000000                                      \
+> -device pcie-root-port,bus=pcie.0,chassis=1,id=pcie.1                          \
+> -device pcie-root-port,bus=pcie.0,chassis=2,id=pcie.2                          \
+> -device virtio-iommu-pci,bus=pcie.0                                            \
+> -drive file=/mnt/disk.qcow2,if=none,id=drive0                                  \
+> -device virtio-blk-pci,id=virtblk0,bus=pcie.1,drive=drive0,num-queues=4        \
+> -netdev tap,id=tap1,vhost=on,script=/etc/qemu-ifup,downscript=/etc/qemu-ifdown \
+> -device virtio-net-pci,bus=pcie.2,netdev=tap1,mac=b8:3f:d2:1d:3e:c0
+>      :
+> [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
+> [    0.000000] Linux version 7.2.0-rc5-gavin-gf5098b6bae76 (gshan@nvidia-grace-hopper-01.khw.eng.bos2.dc.redhat.com) (gcc (GCC) 14.3.1 20251022 (Red Hat 14.3.1-4), GNU ld version 2.41-65.el10) #47 SMP PREEMPT Mon Jul 27 02:29:03 EDT 2026
+> [    0.000000] KASLR enabled
+> [    0.000000] Machine model: linux,dummy-virt
+> [    0.000000] earlycon: pl11 at MMIO 0x0000010009000000 (options '')
+> [    0.000000] printk: legacy bootconsole [pl11] enabled
+> [    0.000000] efi: UEFI not found.
+> [    0.000000] OF: reserved mem: Reserved memory: No reserved-memory node in the DT
+> [    0.000000] NODE_DATA(0) allocated [mem 0xbfbecb00-0xbfbf09bf]
+> [    0.000000] psci: probing for conduit method from DT.
+> [    0.000000] psci: PSCIv1.1 detected in firmware.
+> [    0.000000] psci: Using standard PSCI v0.2 function IDs
+> [    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+> [    0.000000] psci: SMC Calling Convention v1.2
+> [    0.000000] RME: Using RSI version 1.0
+> [    0.000000] Zone ranges:
+> [    0.000000]   DMA      [mem 0x0000000040000000-0x00000000bfffffff]
+> [    0.000000]   DMA32    empty
+> [    0.000000]   Normal   empty
+> [    0.000000] Movable zone start for each node
+>      :
+> [    6.664423] Serial: AMBA PL011 UART driver
+> [    7.151312] 9000000.pl011: ttyAMA0 at MMIO 0x9000000 (irq = 13, base_baud = 0) is a PL011 rev1
+> [    7.213181] printk: console [ttyAMA0] enabled
+> [    8.536454] HugeTLB: registered 1.00 Gi
+> <...The realm guest stops here, no output since then...>
+> 
+> Thanks,
+> Gavin
+> 
