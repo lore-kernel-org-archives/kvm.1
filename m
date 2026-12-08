@@ -1,82 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731111;
-	b=0JwpCtIykWOVcm4o1kUr46MgF8I4+Y/CHPsn7CUdX41Qpa6mC6m0RebdwVkd2F2oayrD
-	 DMSX832XD3oPbCu2uLUKhVOQfs+ilrVp3qhXeno6m7xVuqyBqjdIieKOSqdWQjnksgivP
-	 PM/QUwk76PPjoU9M1KujF4WfupilCBOGaGlA24Mq0aOKwOPohmhjYJWJ1TWABczz0WgpR
-	 n8t5J4Ryl6O3KEH8855sjyWOJse7EwZEZoaBOXEMPYWDeDBCC2R/FJevZpTfFVaBfeoK3
-	 W9tHDVzU2TKztVXcCay82K06XorKn+X/W6XGMo9MCBnaHIj9O4nuIMfFAh0QEWBnGFg==
+	t=1796731773;
+	b=yT6K97FgRyTTGnRfujBNqElGr026oiAMPGNFV+NWbEz5aU7/b3fHXUTvE0bH5o5rHiB4
+	 nD/oKKmOPEpJN/aU5vOwa9+1CE43gQzqizokrIiaxdgc+61AGJyaqH8HMWowuYhassqof
+	 7DQ3TFIl7GVswa0UHsQSO8YzB908u9RBzy2ynmwA47Dzc7DfCXmsUYTIXvxqf9MoE/FfQ
+	 61HBYdkAPVe24lIip9GXSkTABm59IhuEey3GoPp620vMI1dlJWUo0t01vzlWM68wxU+C1
+	 ltohWoGqyvwXLssHH1rA0Q1Jy8PgvGQ98KhK/xPLWcwJ+p/M5XqvdofIYOkdDSatomQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731111;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=dropi+WzEBjvfOJcMgDFWJR/cXJ+aVI8n8we/wXzJkM=;
-	b=KuHmy3aLck8VUfjeiotII8sJo4iMqC0RlUJMLTqRG5TVQOxe+gj/kwjlpeiNvJ4vdnFO
-	 TeG1OUFTFtUK033CQGlH4bFMhRIybTj29jjOyJI094bEiDaWhDp35SYNsl2ZzQSBDolbI
-	 53FNBKtcrE0E23GtttKc3R/gX+/sY653jNR0zRhVbFalU2AJ4sgOtFC/PyhRHa2Nuc79N
-	 6iPuwLGJ9ScODOm936tDzfsbRNJtXxto9QK1eCwqY2Ri2yrDSqgnMsStVPiEJ9sjIBFmH
-	 CqNEVOcis4fr/bt1kNpHQnQOuDNxBi5zeYFOAMaF31xipvAiO/FpULjHzg9ZHoS4zbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731773;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=csEnZGou48W2n1lQduooz8KUj68uG2wX4+piiREzhOY=;
+	b=NSeM4qIHHJkVvkLSwQw7SI+w+OPrxUC6Wu2wqurI4WQ4MeNNZQpgDKi46nVK5emhg68V
+	 jATWZ0sZrsjs6x1iFUIiGXpXhNINTZZ1nAeBhXW9/v3SOGxh0mKxV+vF8+TH87nikaLcB
+	 nH9MZp8T/PR52zmjDTks2rroNGOtNau3NyVUTyIHfDfkJa8Eap0LQJUDClyH2Vw1gl9TC
+	 1yaKjJ3KE4bLKnCd9kIsugrTFGBeOOaPQi9p75YrXxt/u35n6E9/qIeaZwZ7CrJpi2Tzt
+	 SNnQMAl+ZDj62qT5PP+y6tMwPnl74mr9j0ZxNC6R+ZhgDbDOPBipfEJ8Dora28XH02Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="LUKLS/Rk";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcztWJIj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A2B606A31D;
-	Tue,  8 Dec 2026 11:58:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23A2B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C19B606A31D;
+	Tue,  8 Dec 2026 12:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LUKLS/Rk
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BUJHX3640442;
-	Tue, 8 Dec 2026 11:58:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=dropi+
-	WzEBjvfOJcMgDFWJR/cXJ+aVI8n8we/wXzJkM=; b=LUKLS/RkWKeG7adpEFT9jO
-	+ocDKGM9UwsmkcBJq6+w+fTDZfiLFPfUWStTZqMi5ICH/E1EuaPO6HgUjgnVS4K2
-	vsz3+2bV5iwtU0VuuW8bQsXyjWFLk9oBWQXUlYIca5g7jG+d39OcSYBxxt64m6WZ
-	AeLh2FLokaf03clGn33R1avoqrPFysrHPCize04DA3KFwLxIbsCnRrQz3IhnMtMV
-	PMOxk6NhHG/i9UBYeK+k21P6a0hBvtiGzC6tLrQEsUtQQD75k/sr3uHq0N4SPL3v
-	dkLJKG/wQIPIWvNFXHaYli1Ztk3/37uANgMB9rIFiPDPYcaGirf218BkHz9ss2LA
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7k28y-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 11:58:06 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BYJKe2943364;
-	Tue, 8 Dec 2026 11:58:05 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5h226e-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 11:58:05 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8Bw4sj60096770
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 11:58:05 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DBAE858058;
-	Tue,  8 Dec 2026 11:58:04 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4794058057;
-	Tue,  8 Dec 2026 11:58:00 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 11:58:00 +0000 (GMT)
-Message-ID: <c3aeb99f-cbc8-4762-b048-350e626c7c6d@linux.ibm.com>
-Date: Tue, 8 Dec 2026 12:57:59 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YcztWJIj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA2481F00936;
+	Tue,  8 Dec 2026 12:09:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796731772;
+	bh=csEnZGou48W2n1lQduooz8KUj68uG2wX4+piiREzhOY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YcztWJIjHoa+NeSXap0nwX8Ol7bbuS07ghUcEehZC4/0T46mwtxDWhKiXOtx9l/cN
+	 67WVB6fyrBecW2w7iUDHTlqJrtoXlH7FWL+H0/sKDi1t8JIgJaqU3zC9g9ZH6jKAQr
+	 +T7isb2y1zFN6HWQ/3KRCJOROEIrzSxCC2rWJlWHPJMZe15aVUdnKVkPm+AvO0arqE
+	 nOamRw410I/B9TeBcvnc9yyAZDOfc3qJUECNLdWHoxA8LCKM5vkt71xcLpKlGAy2YS
+	 9ePug0+3grVYie8UlQkVh3pzDoPPu88oNTIl7zJkwZ0GTVsA2ppKBLEIbVk54fskjJ
+	 tYDyopQNrCfzQ==
+Date: Tue, 8 Dec 2026 12:09:27 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Ritesh Harjani <ritesh.list@gmail.com>
+Cc: linuxppc-dev@lists.ozlabs.org, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Venkat Rao Bagalkote <venkat88@linux.ibm.com>, 
+	linux-kernel@vger.kernel.org, chleroy@kernel.org, Michael Ellerman <mpe@ellerman.id.au>, 
+	Nicholas Piggin <npiggin@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
+	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, kvm@vger.kernel.org
+Subject: Re: [PATCH 2/2] KVM: PPC: BOOK3S HV: Use ksm_disable() for secure
+ guests
+Message-ID: <axfylkW0wUOBPu0C@gremlin>
+References: <7510ddb55a34e8a669eb7c2624d652264701bfba.1794537345.git.ritesh.list@gmail.com>
+ <0500fbfbb98776091c89584155368610095b4dd5.1794537345.git.ritesh.list@gmail.com>
+ <aw7bdETexi6sYIdb@gremlin>
+ <ld60uv4f.ritesh.list@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -86,130 +63,93 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/10] KVM: s390: Share mcck_volatile_info between KVMs
-To: Andreas Grapentin <gra@linux.ibm.com>,
-        Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-        Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-        Arnaldo Carvalho de Melo <acme@kernel.org>,
-        Namhyung Kim <namhyung@kernel.org>,
-        Mark Rutland <mark.rutland@arm.com>,
-        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-        Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-        Adrian Hunter <adrian.hunter@intel.com>,
-        James Clark <james.clark@linaro.org>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org,
-        linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
- <20261204-host-irq-v1-3-a8387ee8a380@linux.ibm.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261204-host-irq-v1-3-a8387ee8a380@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfX/Xua011C0sQY
- QCKIXIfODgHLC4VnY1sxybG/Sw/crDyWfe0/xg3TGslG7wNwbtHpHx0bxtVU6IYVI9f9TnsKn+K
- QajrR90LFvgET9XmOMDuyHKdjLj2rx52J6S6ku68XckIpMubgcEGQFceaWH5Vrj8N9vYbVRqxLx
- QOph/ayNz6q610CQhMQ0I/FH/TI3MTLc8n1ZZYRDaKfAzlr99672zJD7GQ4bpp3U4mSchQYd/CT
- cXigeVloOSrX6CGa1TVexvr/8h7QxgIROU3CaovaYEZQOiZybdEDJX0rRywZgtBvKNEV98PH5H8
- NxlI/963+3W0uAb/d6wsJuLp3x6AmwxCXG0xFH9C2UJlOWfIlDy3PTA4m+v/kOlAo1h2f9U/EWD
- Z+qIMTT5/ckRi8ARoyF/oGWYJJ2PTZCpZkEiBAs9Q6C40ztWWH/Kv5/TliVsihmknZXHGqcZxe8
- 5fZRyBu1Efel7Rvw3Vg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfX7wsju4yqnsoE
- kk63KGDRrCuoeR4JWIi+ED8qpbL2igeldN68y38wAuBGVnYBapjuiXRBB2fDgPso5a+MH/SKANV
- oKXJnEfr2MDY6o8gH4itOGiD7r7URhI=
-X-Proofpoint-GUID: tDX5dWoKC4oe7jDjJDouTKeO3Gz85qU2
-X-Proofpoint-ORIG-GUID: XnGhqtY8L61Nc_Rl3N3IrIgPdLOTWvYF
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b17f0cf cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
- a=sfr9ulzW_mjNI1ineb4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080038
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ld60uv4f.ritesh.list@gmail.com>
 
-Am 04.12.26 um 13:09 schrieb Andreas Grapentin:
-> From: Steffen Eiden <seiden@linux.ibm.com>
-> 
-> Move mcck_volatile_info from asm/kvm_host_s390_types.h to
-> asm/kvm_host_types.h such that both KVMs can use the machine check
-> information to be able to handle machine checks while the CPU is in the
-> guest mode.
-> 
-> Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
-> Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
+On Tue, Dec 08, 2026 at 12:17:12PM +0530, Ritesh Harjani wrote:
+>
+> Hi Lorenzo,
+>
+> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> writes:
+>
+> > On Fri, Nov 13, 2026 at 08:21:14AM +0530, Ritesh Harjani (IBM) wrote:
+> >> Pages of a secure guest are moved to device private memory with
+> >> migrate_vma_*(), which can't be done for a KSM page. So, when a guest
+> >> wants to switch to secure mode, kvmppc_memslot_page_merge(), walks the
+> >> VMAs backing each memslot and calls for ksm_madvise(MADV_UNMERGEABLE) on
+> >> them. It does the reverse if the H_SVM_INIT_START fails or when the
+> >> memslot is getting deleted.
+> >>
+> >> Instead of using ksm_madvise(), one can use ksm_disable() on the mm.
+> >> IIUC, ksm_disable() was introduced for this purpose itself in commit
+> >>   2c281f54f556e ("mm/ksm: move disabling KSM from s390/gmap code to KSM code").
+> >>
+> >> Also, it seems there are other existing issues in current code.
+> >> For e.g. The current code can turn KSM on for the memory the VMM never
+> >> marked mergeable. This can happen say for a guest whose H_SVM_INIT_START
+> >> fails and therefore the cleanup routine ends up setting VM_MERGEABLE on
+> >> it's memory.
+> >>
+> >> Note: This was spotted and reported in one of the series which was
+> >> converting legacy vm_flags_t to vma_flags_t, showing concern around why
+> >> powerpc has to call into an mm internal functions. Besides, this is the
+> >> only remaining user of ksm_madvise(), outside of mm.
+> >>
+> >> Let's fix the existing issues and also address the reported concern.
+> >>
+> >> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
+> >> Closes: https://lore.kernel.org/linuxppc-dev/1c0b1368-a381-4b25-bba9-7a4f8e92b764@kernel.org/
+> >> Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+> >
+> > Thanks, PPC guys should take a look
+>
+> I also work on Linux on PowerPC (other than filesystems/ext4 area) :)
+> But yes, will get an Ack from Maddy on this.
 
-Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Apologies, not meaning to say you weren't a PPC guy yourself :) sorry rushing through these things.
 
+I meant moreso the PPC maintainers in case there was any objection there.
 
-> ---
->   arch/s390/include/asm/kvm_host_s390_types.h | 14 --------------
->   arch/s390/include/asm/kvm_host_types.h      | 14 ++++++++++++++
->   2 files changed, 14 insertions(+), 14 deletions(-)
-> 
-> diff --git a/arch/s390/include/asm/kvm_host_s390_types.h b/arch/s390/include/asm/kvm_host_s390_types.h
-> index 9e348a530421..d7a5eecf0444 100644
-> --- a/arch/s390/include/asm/kvm_host_s390_types.h
-> +++ b/arch/s390/include/asm/kvm_host_s390_types.h
-> @@ -88,20 +88,6 @@ struct esca_block {
->   	struct esca_entry cpu[KVM_S390_ESCA_CPU_SLOTS];
->   };
->   
-> -/*
-> - * This struct is used to store some machine check info from lowcore
-> - * for machine checks that happen while the guest is running.
-> - * This info in host's lowcore might be overwritten by a second machine
-> - * check from host when host is in the machine check's high-level handling.
-> - * The size is 24 bytes.
-> - */
-> -struct mcck_volatile_info {
-> -	__u64 mcic;
-> -	__u64 failing_storage_address;
-> -	__u32 ext_damage_code;
-> -	__u32 reserved;
-> -};
-> -
->   #define CR0_INITIAL_MASK (CR0_UNUSED_56 | CR0_INTERRUPT_KEY_SUBMASK | \
->   			  CR0_MEASUREMENT_ALERT_SUBMASK)
->   #define CR14_INITIAL_MASK (CR14_UNUSED_32 | CR14_UNUSED_33 | \
-> diff --git a/arch/s390/include/asm/kvm_host_types.h b/arch/s390/include/asm/kvm_host_types.h
-> index d308739ebcf5..4cb7c35f11d4 100644
-> --- a/arch/s390/include/asm/kvm_host_types.h
-> +++ b/arch/s390/include/asm/kvm_host_types.h
-> @@ -3,6 +3,20 @@
->   #ifndef ASM_KVM_HOST_TYPES_H
->   #define ASM_KVM_HOST_TYPES_H
->   
-> +#include <linux/types.h>
-> +
-> +/*
-> + * Stores machine check info from the lowcore for machine checks that occur
-> + * while a guest is running. The lowcore fields may be overwritten by a
-> + * subsequent host machine check before high-level handling runs.
-> + */
-> +struct mcck_volatile_info {
-> +	__u64 mcic;
-> +	__u64 failing_storage_address;
-> +	__u32 ext_damage_code;
-> +	__u32 reserved;
-> +};
-> +
->   #ifdef KVM_S390_ARM64
->   #include <asm/kvm_host_arm64_types.h>
->   #else
-> 
+>
+> I was thinking that these two patches should go via PPC tree, however, I
+> guess your patch vm_flags_t -> vma_flags_t conversion is not merged in
+> upstream yet, which can cause a merge conflict with this patch.
 
+You mean the fix? The conversion itself as a whole is ongoing long-term work
+which will take some time :))
+
+Is this change predicated on the fix?
+
+>
+> I can wait till -rc1 release and then rebase this to be queued in
+> for -rc2.
+>
+>
+> > but I love us un-exporting ksm_madvise() lovely :) So:
+> >
+> > Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org> # mm bit
+> >
+>
+> Thanks for the review!
+>
+> Sorry about the delay in responding - was on travel last week due to
+> other work priorities. Cleaning up the backlog of patch reviews this
+> week.
+
+No worries! We're all snowed under ATM I think.
+
+>
+> -ritesh
+>
+>
+> >> ---
+> >>  arch/powerpc/include/asm/kvm_book3s_uvmem.h |  1 +
+> >>  arch/powerpc/kvm/book3s_hv_builtin.c        | 26 ++++++++
+> >>  arch/powerpc/kvm/book3s_hv_uvmem.c          | 69 ++++-----------------
+> >>  mm/ksm.c                                    |  1 -
+> >>  4 files changed, 40 insertions(+), 57 deletions(-)
+> >>
+
+--
+Cheers, Lorenzo
