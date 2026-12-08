@@ -1,92 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738166;
-	b=Bv3HeR0TgRe1266HlpUboUTAxvdmNYC9wAvR7KnrgJcfgQo4sonefNvcS/eewwvUQcQN
-	 PjAawd9+rFMJh1rEA4ZQ1lO/hYqyCfW49VLLMtoSnYbAXZ3Sm5byx18G5b1uovlrMSAVE
-	 lar0RFnrnMS3Ug1PPqmuR0M4giSkeoAmrUXpRVQ2XF1fj75Qb7mR3e9P+zueN63upj4GM
-	 b1F7kch3ebQEhd4JoIqojGf/sUxgXdhtaUw6RoRO4aBPlLTULnTv6y3tT7ZOg5VW7k7IX
-	 s4Fdh7VRsEaZ+C/9LoLICElhp2qEh4DZt/VOzAQLywiQAH4knmdOqulI23PDnJnfLKQ==
+	t=1796738164;
+	b=QP/3Ac6AN8Ddm1weaib+ykDmtKqtTk5JRY74QYxGLSarRJehJyp5fLhvQHQAAB0RfjD1
+	 Wtn8xvOUuUHq9857H2Jb7s6s7fR/ftn4rw6Zo4lSgh/qnHEgCcrX5ItQ6qmP7Lr9tJAbS
+	 inC0Cz+zaXRwCVHzm+6dNUiS86L6fN6F6ytKSlNsy2/WaBQ/Bh/tp1P3voy+1f1OxDexO
+	 jkPmi88cNp9vfQlPaYCTIH9FKJebhJsT41PO85ORoOjGf49lHj22bXjDD69ABG7Nd5fU3
+	 vIVY82G6t0ivIyySlE4JgID4XHst3p41XeH4km+EqvqFr/hVhQwONtxTrk+xQf2xJBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738166;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=NhLbplxovrlW8nIfcgzbXDtec9Nsc8KSHT++1abHspA=;
-	b=EHsgcNzfqF7X0A8/Y/eq76JLijscAy76u+oGI7gzxR6DXx9RPIN/w0qUh6z8bwJIPu6t
-	 BjVAUKtycee51uzf+cEdBSdzqNrLaA+/9yvkKM1BIG0rPq1OMqWZdXfvstPJbuX9NVj1H
-	 /IfD1dc9CvgVQa93QaUxb/UAaBhzHAfSG8iNVODQg00NQfgIoBY2emSzJ9wW1QmIfmBOx
-	 4/RxHQVR02gyH92tku4/LETo/zmOkaXo92HChT8NpQpbmknQxcjN7h+9kJFqb0hAkmUor
-	 U4FBuZJYwSnuVysE8gTEdiOnbf+4jJVA4a0BdFMJJmqamWggxfkkExE++TJBnrZRapQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=XPW6ia6FmAUuVIFpV/59woldxz0OnU7p243HGm/ro+4=;
+	b=atwOLD5wWEEiz8V/wSC3tc2lkcbRBy/uDpbSKmQA4McgiO2ndIqTRIhJlz6A3x4i+s9X
+	 pDw9r8E3jNJXDj8Z8EzhJdhvTsmzsVM9H/L88+9Q5W++4gbFQp/79i85JrdKXRARQl/RB
+	 vk1S5wVCoeoS45uHTIF+uTPhTjeKm23wxgyBK6hJ1rK83eN3nQ4bifG8A36D9+eyXQBBj
+	 5Mwdz9NpS9YCt0vdDHgNx6YQyFVk0nK6VmwA4NgjRm2f0baL32iraoEfnFcVPglNG16M4
+	 ZZRn1OBgyBUrvhyNOvhpdu1+NiKb6ZpGbccmtoPM/722+9/qa+htB87s5qPBHLZfKRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h16fhfJo;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b="Vjq7B/Nc";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C20606A68F;
-	Tue,  8 Dec 2026 13:56:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C20606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A376606A330
+	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 13:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A376606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h16fhfJo
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CUEwP848658;
-	Tue, 8 Dec 2026 13:56:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=NhLbpl
-	xovrlW8nIfcgzbXDtec9Nsc8KSHT++1abHspA=; b=h16fhfJo96awbOmUhY45+M
-	2ZwfQrAMhj4y8T1ojo8uP6bCNvmECg6h9sTEVCPcATlEwbyFACc0ZkddEM9V5JiW
-	6RiX3UQk7LQS/7CG/1s4DpFBBEUcltTzXnhpIsnZRZCu0p0zgR53V/v+2Z8h+HeI
-	aOttnafWsakda+sV25XUN5Z/ea5rTb2xu4MVuxVF2O8lUPfIhMNy15id5QFYuYUm
-	rCiPZjEZBFJnKSewVCEegLkBmp2yi/M3z8Dd124ZtUYqsetLWCJQya7HLilTgLJh
-	ODWMifn5E6tZt/a7xiKEQg5d+wfakjOQtloopy76sXbupfSIMhS91Z8Nh8ciYhRA
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78uanh8-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 13:56:05 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CYM2G4160099;
-	Tue, 8 Dec 2026 13:56:04 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6ghbg-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 13:56:04 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8Du2Fm459308
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 13:56:03 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 984EB58060;
-	Tue,  8 Dec 2026 13:56:02 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 762DE58062;
-	Tue,  8 Dec 2026 13:56:00 +0000 (GMT)
-Received: from osiris (unknown [9.68.29.29])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Tue,  8 Dec 2026 13:56:00 +0000 (GMT)
-Date: Tue, 8 Dec 2026 14:55:57 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andreas Grapentin <gra@linux.ibm.com>, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: Re: [PATCH 02/10] s390/sae: Add sae_entry and sae_exit symbols
-Message-ID: <20261208135557.248477-A-seiden@linux.ibm.com>
-References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
- <20261204-host-irq-v1-2-a8387ee8a380@linux.ibm.com>
- <sashiko-outbox-249793@kernel.org>
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Vjq7B/Nc
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc0b0c5eefso4123785e9.1
+        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 05:56:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796738161; x=1797342961; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XPW6ia6FmAUuVIFpV/59woldxz0OnU7p243HGm/ro+4=;
+        b=Vjq7B/NceijlYRHzodXk3iiwhraBa4IVweWu8G94PcsB477FlfL6vTUihorxVycQah
+         syVXsfC5O18ZwHOqIN3I9LWTKBypF9KiBuSVZJAsOOKdFyLOJBERpqwSAvuboDwXjxRc
+         etGTMGvWbEmHm7vhWhfFKbiHZ9qM/MzAnQAdkvw04hh9/tRugA+4R2veRYxtWDGXvSKv
+         0zwTxFrDj2FeOMH5tDQGHIDp4uAtIQMnqvn7NeNUr6v/8QHyuZT3uqMpJUNlctOgPAZM
+         Pvdv+nMy9B1Bt3SMZDfo83xf4RB82NcVZ4ey5OHjA/V4JLN2yKeXk6AYZTNkg00vOmBC
+         ZSRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796738161; x=1797342961;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XPW6ia6FmAUuVIFpV/59woldxz0OnU7p243HGm/ro+4=;
+        b=wKU86mzh+3vlftLU3dIGdUWkWyORM6Q6CEVGa8mS1GUedeLxHcGrgoqmYjIuV1kh7l
+         F012zjk/ECHOzpbSr1T0CrIju+Z3WbnXe1B8NWajDPuELxLo8+G6XlU4iMN4oAPVHwfk
+         K6NocjpDeyKPXPcbtX0hIA10mMD9sWe0OaR0YkkgeFV4OcS8K/h2aQ7IAqAbu44YrYDk
+         P0ZO8ZV6YvPkqrik1h3BFsWcxR/Bb+QLD0x00AGlpZ/foauz5IczyxShCYqXrAfcOXqk
+         YDF2jlGw3oPx3gVPlhgjU4bKaAltt7jlKPa4zGuGp5rCGCM6QHyHwVIwz5I7zoDN6pos
+         2yDQ==
+X-Forwarded-Encrypted: i=1; AL+hErHq+Gr8NgaSZGHsHtxVeJ+uaV5QfXeDiXZWR5382TkHOzr4t0UtJIeIF2RuICsGYsLWYfg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HPBfCrUkZU6rNktbiOMykAo4tbVUJjRWXULbvQVS8u37Vq4d+
+	S0adwPuAv9MKRm7nH0HGs3bAy4Axqzb8nfe5P8GBI03itTbeZ3LeVvIK35eBbx8IV1k=
+X-Gm-Gg: AZFdTZenMXP3NJHFRBsnaquusO+KCwGWyK96CNoZErD8byphcItjpVqrcR4uDOHw9bp
+	N4T1B597gw3v8hSAVt0ZhD/TmTHYH0Z3oVo5CqWQ1XBNhU2nFqq0RFToBV8n5uFIWhfRTp/BZWb
+	aKH4FnWJMskhGOJu2lnKrOStOHzmKfLwy1EX7TYjYArl5yxOA2jYixvb4ouijfsmMMSmyHd+NFl
+	8KMSfwZGxhDGH4Tekjj49QRDWG5WPXarFLl733yAmLic6IxnWzc2asy4ZRsCYfbdt0R9DckZ8AV
+	5c6cFW0eBKnFnW00KOA0+pVEU3Sjih8SfvaW9bV+VYc18k1XjUOoTKGumZf45ayYy6xFpO7hSGp
+	OBNLWqUX/s0mAXsp6HJatnFhifHEXNhAIcb6cYLPfKPyN97Cgp9ufZmualbbq8UVF29g4vw9bFE
+	LiGgJSYQJLpont/kSWF7B5Zc+CrpPHHOLmNc5ONjSvoAmQFeK2pGUI/cBH4EYGjo8k+WsEhoJtT
+	TOqtb7jB/xM6DzYidJdcU0X6pgOR0+aCw5n/8JMuWnO+PFnUOFJ8uY2saETkkW9budKvZyvf2TI
+	+XmglofmAVFS9r24zQnegtQyGmPP/cfeHOZewL8=
+X-Received: by 2002:a05:600c:3acd:b0:4b2:61e5:b2f4 with SMTP id 5b1f17b1804b1-4bbeb8be3e7mr281764185e9.11.1796738161050;
+        Tue, 08 Dec 2026 05:56:01 -0800 (PST)
+Received: from localhost ([140.209.217.211])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a2796sm30517325e9.0.2026.12.08.05.55.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:56:00 -0800 (PST)
+Date: Tue, 8 Dec 2026 14:55:55 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
+ core
+Message-ID: <axgK--TrFI3uaL-w@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-4-jiri@resnulli.us>
+ <yq5awlpp1nre.fsf@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -96,76 +108,89 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-249793@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfXyFCj8aF+2mdV
- A30wLOun2T2vSjeNq3zaLZMPkhJBkMhziS7gWl/7ntTV2afcnGwJiD8a6l4kOj/KXsO8dfcy1cg
- TXUonpAOach84ThFDXnY6nStGRG3HneTV6QcBX/RoTeCGePBBD+PS+Aj63uIMBYY9GkDfvccPK/
- Lvr1MH9T00UKp8grrqySQpUIiiJRfcPM89xU4r2aBETl1U8srfHxmk/egFjIqH4Juw7ju4Ls2+T
- icVe5Z2r/2weAWWCh9Gu7PtU41IpFvehpzjUKHebSzProGy8TKSUYX7IVSRYTQ1XOcY4pSszv/Z
- GsIpOXkWBKqKvrT/uOpnU2tYkSTKmi1yQJzqyo4tKob/dN9xiYy0yxw1TRzwDnBYjvRGZ/6nz77
- WqEyzVREavqUZsH5zfhQQx0zRa05/0pFHBQZNzqvp//K7qv/SUWdZSG990TSA0E1N2xqFi42arI
- uD2S3L7786iwFFBiD3A==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b180c75 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=c92rfblmAAAA:8
- a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=4ANxTvZMMa-l8Xs5_BoA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-GUID: 86DJtfh7RDNgn4YLJZvkahPkDRdzQo-O
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfX1Kj4zvGZ1r3X
- mit+aqOeQr39mPT7Lv91oNbPrNhTHyzRAmQZHDvzSmNqEDVozyVUykYuKCySYW4AqPsYvqH2ofH
- 0EiPda8DbWXipexxE4fyJwCRXTYTiDM=
-X-Proofpoint-ORIG-GUID: 86DJtfh7RDNgn4YLJZvkahPkDRdzQo-O
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1011
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080046
+In-Reply-To: <yq5awlpp1nre.fsf@kernel.org>
 
-On Fri, Dec 04, 2026 at 12:30:49PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] KVM: s390: instrumentable virt_to_phys() in noinstr
->   arm_vcpu_enter_exit()
-> --
-> 
-> commit 155c5874ac9bbb93ac7fc196ae66f83afc0d9d94
-> Author: Steffen Eiden <seiden@linux.ibm.com>
-> 
-> s390/sae: Add sae_entry and sae_exit symbols
-> 
-> This commit adds sae_entry and sae_exit boundary labels around the SAE
-> instruction in entry.S, exports sae_exit, and moves the sie_exit declaration
-> alongside sae_exit in asm/kvm_host.h.
-> 
-> > diff --git a/arch/s390/kernel/entry.S b/arch/s390/kernel/entry.S
-> > index 14dea207b30e8..8ef6fc13fc08c 100644
-> > --- a/arch/s390/kernel/entry.S
-> > +++ b/arch/s390/kernel/entry.S
-> > @@ -258,10 +258,12 @@ SYM_FUNC_START(sae)
-> >  	stg	%r3,__SF_SAE_BLOCK(%r15)	# save sae block for perf
-> >  	stg	%r4,__SF_SAE_VCPU(%r15)		# save vcpu ptr for interrupt handling
-> >  	stosm	__SF_SAE_IRQ(%r15),0x03
-> > +SYM_INNER_LABEL(sae_entry, SYM_L_LOCAL)
-> >  	.insn	rre,0xb9a50000,%r2,0		# Start Arm Execution
-> 
-> [Severity: Low]
-> Can calling virt_to_phys(sae_block) inside noinstr arm_vcpu_enter_exit()
-> violate the non-instrumentable guest-entry window under CONFIG_DEBUG_VIRTUAL?
+Fri, Dec 04, 2026 at 08:57:41AM +0100, aneesh.kumar@kernel.org wrote:
+>Jiri Pirko <jiri@resnulli.us> writes:
+>
+>> From: Jiri Pirko <jiri@nvidia.com>
+>>
+>> Add provider validation, instance registration and lifecycle management
+>> for the attestation family. Each instance is a device of the attestation
+>> class, with a node under /dev/attestation/, and embeds its CTLV
+>> instance and node.
+>>
+>> The provider descriptor is one immutable evidence and MR contract; MR
+>> state follows in the next patch. The core object can be compile-checked
+>> here. CONFIG_ATTESTATION remains unwired until the CTLV handlers land.
+>>
+>
+> [ ... 444 lines skipped ... ] 
+>
+>> +/**
+>> + * attestation_register - Make an allocated device reachable.
+>> + * @att: device from attestation_alloc()
+>> + *
+>> + * Return: 0, or a negative errno with @att still to be put.
+>> + */
+>> +int attestation_register(struct attestation_dev *att)
+>> +{
+>> +	int ret;
+>> +
+>> +	ret = attestation_registry_insert(att);
+>> +	if (ret)
+>> +		return ret;
+>> +	ctlv_publish(&att->ctlv);
+>> +	xa_lock(&attestation_instances);
+>> +	__xa_set_mark(&attestation_instances, att->index, ATTESTATION_REGISTERED);
+>> +	xa_unlock(&attestation_instances);
+>> +
+>> +	ret = ctlv_device_add(&att->node);
+>> +	if (ret)
+>> +		goto err_withdraw;
+>> +	return 0;
+>> +
+>> +err_withdraw:
+>> +	attestation_withdraw(att);
+>> +	ctlv_unpublish(&att->ctlv);
+>> +	attestation_registry_remove(att);
+>> +	return ret;
+>> +}
+>> +EXPORT_SYMBOL_NS_GPL(attestation_register, "ATTESTATION");
+>>
+>
+>I ran into this while implementing SPDM attestation. We should keep
+>ctlv->registered false until all registration steps, including
+>ctlv_device_add(), have succeeded. Enabling callbacks should be the
+>final step in attestation_register().
 
+It is the final step already, only not by that flag. A callback runs
+for an ioctl, an ioctl needs an open file and a file needs the node.
+The node is added by ctlv_device_add(), which is the last thing
+attestation_register() does, so no provider callback can run before
+everything else succeeded.
 
-Same,  like on PATCH 1, Same like on SIE, If anything then this is a
-preexisting issue (in SIE).
+The instance is published before the node is added on purpose. The
+node can be opened the moment cdev_device_add() returns, and it sends
+the uevent, so udev or a tool waiting for the device may open it right
+away. An open of an instance that is not published fails with -ENODEV.
+With the order swapped, there would be a window where the device is
+announced and every open of it fails.
 
-	Steffen
+The order also keeps the error path simple. If ctlv_device_add()
+fails, what is unpublished is an instance nobody could reach. The
+other way around, a failure after the node was added would have to
+take back a node userspace may have opened already.
 
+What did you see running too early? If it is a callback that runs
+before attestation_register() returned to your driver, that can happen
+with either order, as callbacks become possible at the last step
+inside it. The driver has to be ready for its callbacks before it
+calls attestation_register().
 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com?part=2
+The naming does not help here, I admit: ctlv_publish() sets a flag
+called "registered". I'm renaming that for RFCv3.
+
+[..]
