@@ -1,81 +1,94 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721242;
-	b=deX2xtBu8q/g9z81ARAFErm80WeZ12a5rlUSgzZgVDGhd+VSChilyqkyR8WrfbRMhYfa
-	 R2Q4DXVzrPHpXKzNeEmlhejkKbItg1ZZWpDyjYzPLsTD6z8ZUtWn9SVEXjNHdLzxwvEcO
-	 AoPpXKBlcAXm7BJKItYhBpZ4t7CZgJnTJU4UOc1ml6BxBIYkNJRYxLsvMxqyYVBuN7vwI
-	 RfP9D4BiOGfzlyVOL9vMZIBWHerxJsdCVGRXeP1D+K8aIzPF64LhQ0h2CWYDk1KF5jl1O
-	 02T3u7XZH+AYI+COLFvIHfoNA5fahm+keYgvrA5pGzf1+yyH0x+dnVJj73Tr7AkCl8Q==
+	t=1796722988;
+	b=Ww9p1tIxBn50cRiA18nHIR232foo3W4ui1nJ20dG615pXMqljtya52woeGhokHoDl9zM
+	 RGSOZPuNyM/PUQr2IOr2XxSq5PEOWjFTDsEa5ZHdhYpG53aAGyp4fZY9e9zU3yZSuZtz7
+	 u0BXXM0buPjr+jVd0GAh8nDPhtCaC0udGo/GbK3aUSil+/KqsErTi6zQgfvFKasUjcCW2
+	 Hf9I06vA9C95SMUzqeJwhtg20UBa74Nkyc6EJYnDiS4FUavxMfUL1ZMs9TQ9jiWSej7Sp
+	 U5fOTLOAjFRr8vdxcNcDs6fBwyk1TrtAYfYCDEkZdVntH75f6Re6gWehtZuQDbw1OWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722988;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=0h+LOBaRyG8ZrPRO3tEjn4w0pagS/updZK6a/4OeOxs=;
-	b=uGwGSyOYTSB4TOgj9+7mHP7SAyrqaxYgp6R4nulm7TW5bDoACDRhcJfSQqEbL8pSk9e2
-	 03AQBfPjfZwEzayrlWrgJw9nrMt7BMPrOFsxu1UlYxF9e8DUuj6WT3vXIyF5nqVUFs6fk
-	 21brCou9ZoxlwrjyTo+zxqJSd5F7YbX9uXkv2UDfnZx55GPS+vMTtZvCccQ5ajDXgkPeh
-	 DLVlrVNeypiIxr5A+akrSBGcDBJH/xKAAAvPirYikTJQCT22dpTbvZYgWMMLd1Zr7m1li
-	 ywazhlcv8iGhQy18XEmsV5vt+QHWVjjO+zUSe+UqrEwaZvDWvLB97XZZt6k12eZZX4Q==
+	bh=K7lIZhV5AuZzmwxwy9d8ZXSNqhqj1DlCTgXsO0sZX54=;
+	b=KcAY7FrnH+lFjjqSXDWVEss3lkGi4OtMOCvozot7ke5HisIUqgUUYDo3Uk6HrH9yrutq
+	 Q2lMkU2f5Sbs2/un0Lo+KO9/MUES1vmDUKqo1/2guyD54AMv6q1D/7+0gO61RPccePT+Z
+	 aexQyAD7LqvTHj2GMFE/aUl9dIgvPLcjja93w5Y1TurooOIvFdWoEUmh3bnc2jeKwhM7X
+	 0inewEpBVr7ElhIecW0waHzv2vTbE13MyjsaWb1iGafgXJu3T8sNWuZjuTGZ8lzajZarh
+	 3Ir0urybtENcaJySAZu25bxr2kjMoKv57MkB+SxLoyX92fxb4jh+od0MhSGUeF2RwBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NupjjKW4;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IjOHuiNe;
 	arc=none smtp.remote-ip=148.163.158.5
 Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE23606A31D;
-	Tue,  8 Dec 2026 09:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEE23606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C6D8606A31D;
+	Tue,  8 Dec 2026 09:43:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C6D8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NupjjKW4
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=IjOHuiNe
 Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B83axaX3963775;
-	Tue, 8 Dec 2026 09:13:58 GMT
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B806TCk3557475;
+	Tue, 8 Dec 2026 09:43:04 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=0h+LOB
-	aRyG8ZrPRO3tEjn4w0pagS/updZK6a/4OeOxs=; b=NupjjKW4/eM+Lw+5nkoGgL
-	gDpNO3ICv5IlMh5QfVgQeREoZx5oeK8B+R1uObpTwQe1aC7S7i20Cwq632nKRfz5
-	DIvYYjpELPX4mlnI5pPFz/ozbhEZdjvv3tlYa5qtXyN8CLFKQ7c7ZcNMhhd8wJhb
-	Fma+nlZxbactr1QxRfF49J2iwSmdiaavrZJqcFeBQvDMmgezON6DTi0q2BZ1qkAM
-	cZOv/YWHPBJ9WPgPKWeFmuW0VS5Ex6LeNx6Z6Gyr8exnfIPoQr7A822Tew7V7T8r
-	8gc/pexFjWlTTNMBSmmLG7uZTN5LjXGnUJGDJvIFGNvSGBw9eOq2GUmtQb7gpw5Q
-	==
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=K7lIZhV5AuZzmwxwy9d8ZXSNqhqj1DlCTgXsO0sZX
+	54=; b=IjOHuiNe9J41qmmITCn4/UxMHaOowCzEEwgibtfZCNMfDYWsN/mFH2HeC
+	P5+6f9CcoKGpLjiqP3Q/Iw3U6zDrWBEdz2HKn45BsQW0sjMJXaXc3ApblJ2MKyDO
+	CR67KucfrrIjxYNuZ8afdtTtuZioKBwjJRc6TvIrVJzxoNUDqtKVXwFwbbQZ39qx
+	YczGEZ2egA02oNEdA67v2ZF82FV7KzkOSWhDWX5wT9NH9YzF+z3iRl2h7GvEoVmu
+	LxBdYlJMVQ4eHo1q0pha7nmeL1Jbe1k6ABT+VjAd7Gfw4ClbBcCpBOBt/01qk4Ob
+	hVCY0hx/xlv3edsoijMeYrrH+6DTw==
 Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qa3e3-1
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qa6ua-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:13:58 +0000 (GMT)
+	Tue, 08 Dec 2026 09:43:04 +0000 (GMT)
 Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88b2lD2272460;
-	Tue, 8 Dec 2026 09:13:58 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavsvtq-1
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88adU62272478;
+	Tue, 8 Dec 2026 09:43:04 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavsyq8-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 09:13:58 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89Du9530016000
+	Tue, 08 Dec 2026 09:43:04 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B89h2vX20710042
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 09:13:56 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4729358060;
-	Tue,  8 Dec 2026 09:13:56 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1DBB55803F;
-	Tue,  8 Dec 2026 09:13:55 +0000 (GMT)
-Received: from [9.87.147.17] (unknown [9.87.147.17])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 09:13:54 +0000 (GMT)
-Message-ID: <24a6989a-951a-4074-af5f-a12f7386bb8f@linux.ibm.com>
-Date: Tue, 8 Dec 2026 10:13:54 +0100
+	Tue, 8 Dec 2026 09:43:03 GMT
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9BD6858059;
+	Tue,  8 Dec 2026 09:43:02 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 51B1758043;
+	Tue,  8 Dec 2026 09:43:00 +0000 (GMT)
+Received: from b35lp69.lnxne.boe (unknown [9.87.84.240])
+	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  8 Dec 2026 09:43:00 +0000 (GMT)
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: KVM <kvm@vger.kernel.org>, Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        linux-s390 <linux-s390@vger.kernel.org>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Christoph Schlameuss <schlameuss@linux.ibm.com>,
+        Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
+        Andreas Grapentin <gra@linux.ibm.com>
+Subject: [GIT PULL] KVM: s390: Fixes for 7.4
+Date: Tue,  8 Dec 2026 10:42:59 +0100
+Message-ID: <20261208094259.568531-1-borntraeger@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -85,80 +98,25 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/5] KVM: s390: Only allocate page table when cmma is
- enabled
-To: Claudio Imbrenda <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, borntraeger@de.ibm.com, david@kernel.org,
-        nrb@linux.ibm.com, gra@linux.ibm.com, seiden@linux.ibm.com
-References: <20261207170946.56593-1-imbrenda@linux.ibm.com>
- <20261207170946.56593-2-imbrenda@linux.ibm.com>
-Content-Language: en-US
-From: Janosch Frank <frankja@linux.ibm.com>
-Autocrypt: addr=frankja@linux.ibm.com; keydata=
- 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
-In-Reply-To: <20261207170946.56593-2-imbrenda@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: eVzxneDvUKdraTAQiZbge1vyF8_4tG2i
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfXz3DuRLNaslAz
- xRoPVIgL9GGPPleoAQmVmy2nkfsPMEAkfLCHdKOoi96d9SV1QbKPtb7kBmmH23zdKV68ihwvR60
- MnqAUvWBvDTm93IjqsLGFJCemlSMMYG3efF9hQ0dEKBI9mQ21iduoc2JsIA+Xs1/G5OTlvKEnWp
- wXXqyFjAERDoKfBUTb9VUpNusv78PsQGXJPP7gHAwO7fDG9L5FFq0C0j5cIZtvQmPaOOgoSs8wI
- fefxppmfiJonO//06xQRcTTyuj4xkW6LagF0nndqKHAgZ5XNIAGui51gsl0+5IM/GJ4wlFCGw4u
- 0Tr/EnqK24PT4yArWJ28bkCE1hvVRHnXIzUWh5aNrg1WvfxGei52vp3wq6BhE9FVVmnjIP8G4gj
- wy2tlVoU94QxkGrNsvHTzrpHg9VFFBbpR1qZPYjuyg/NK9PreBluQdsZaDBZltrjeptCwxGbRG3
- v6m5I3R5samU3ihOYfw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX+wWxvGSPjPSC
- GYmgDo3j5Pc57P4JrhzA4ZppmRQV7pwCOikOU/IkPkSlOaADCqh+GEKnti8IcaDTnn7mx6iEBqK
- dhxmrLD23AABP6Y3av1PjwLg/zJBR7M=
-X-Proofpoint-GUID: eVzxneDvUKdraTAQiZbge1vyF8_4tG2i
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b17ca56 cx=c_pps
+X-Proofpoint-ORIG-GUID: a1c0TxY3sIB-hxQc07a9YYGDT8qbEUEm
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX6nmEVnvbbwhd
+ PxsU3x/NqcXYO9kHNrHDEu8BaeSBRfMoK1+o45XeGHTpLqzNb7IZAd8pxiFUoYcTqzzfoKFktIv
+ CUNFsqRCGlevHKvoKkZI+ehzs1QwYsVM3W6Owr7l3FhqaZ8oXHSJsxQPoNxQuTxF5mwf6zB/Qyp
+ pgGpEMR4bnvHuab84oN4NP5vE658X3WO28hggE5ZQpfuupx7cBpCYowAlBiyrgG2SEHgtHN4AAq
+ 17BsQ3kXRiaVsCTO3ES0B+cAGbt+tJEAC56OUkJNi2mPWHPZDtZWoBCQgi686uUUST5ReXgbMJS
+ AtSg/s9IPQuuGZMfziO6WdW0b/znvEFGYLGWDeWzqFRW0+ISqd4J7crR5+p2w4brePxE539YJPy
+ NUvDZKcT43UfoeG/Q7sCNjBrxXcI8Kum+k3UduLFIgwXPSQ724cyAD49vgUaKKDmROoOdo9YEeG
+ xbtoaqVbdPDbAlxfu0Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMCBTYWx0ZWRfX3O+odKRTfuEV
+ KcoLORjj4xA6umrDLTi6mVTfJUoiYjbIzEwtKN9e11vDaGfMwb2NL7/lrzLG37E2TFbIscLU554
+ xd0AumGCIkyfVtKpBNMm8VTsmv4j2V0=
+X-Proofpoint-GUID: a1c0TxY3sIB-hxQc07a9YYGDT8qbEUEm
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b17d128 cx=c_pps
  a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=t0ssn_vP2SW2sms8MxoA:9 a=QEXdDO2ut3YA:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8 a=ceHgLwqqfGwLprRFJG0A:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
@@ -169,35 +127,65 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612080030
 
-On 12/7/26 6:09 PM, Claudio Imbrenda wrote:
-> When a guest-originated page fault happens, if CMMA is enabled, and if
-> the fault looks like it is the first fault in the segment, allocate
-> only the page table, and do not attempt to also actually fault-in the
-> memory. Whether the fault is the first one is determined by checking
-> that the gmap tables have neither page tables nor large pages for the
-> faulting address.
-> 
-> For a CMMA-enabled guest, the first fault in a segment is almost surely
-> caused by the guest running ESSA. Once the page table is in place, even
-> if all the entries within are not present, ESSA will not cause any
-> further page faults.
-> 
-> If the origin of the fault was not ESSA, a new DAT fault will occur
-> immediately, which will then go through the normal path (since the ptes
-> are now reachable) and actually fault-in the memory.
-> 
-> Without this fix, ESSA will cause a fault on the first page of each
-> segment (1M block). If userspace is backing the guest with huge pages
-> (hugetlbfs or THP), the page fault will be resolved by faulting in the
-> whole huge page. The result is that, at guest startup, the whole guest
-> memory is faulted in, since the guest will usually mark all of its
-> memory at boot using ESSA.
-> 
-> With this fix, no extra guest memory is allocated. This will also
-> prevent the first page in each segment from being faulted in, regardless
-> of hugepages.
-> 
-> Fixes: e38c884df921 ("KVM: s390: Switch to new gmap")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Acked-by: Janosch Frank <frankja@linux.ibm.com>
+Paolo,
+
+more fixes. As in the past lots of AI found corner cases in the memory
+management. We are already in way better shape than before but AI is
+feeding us with new things but findings are now tending towards low and
+no longer high or medium.
+
+The following changes since commit 7d0dce6d8913d06fd0789cafebc184ce96b4e631:
+
+  KVM: s390: Don't kick vcpus for floating IRQs that are no longer pending (2026-12-01 10:04:55 +0100)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/kvms390/linux.git  tags/kvm-s390-master-7.4-4
+
+for you to fetch changes up to 7cb86c0b112283708100a53a900e3955ab36a419:
+
+  KVM: s390: vsie: Drop shadow gmaps when a memslot is deleted or moved (2026-12-04 14:48:47 +0100)
+
+----------------------------------------------------------------
+KVM: s390: Fixes for 7.4
+
+- uvdevice fixes
+- arm s390 mmio fix
+- more memory managment fixes (mostly AI reported aspects)
+
+----------------------------------------------------------------
+Christian Borntraeger (1):
+      KVM: s390: vsie: Drop shadow gmaps when a memslot is deleted or moved
+
+Claudio Imbrenda (11):
+      KVM: s390: ucontrol: Do not mask -ENOMEM when translating
+      KVM: s390: Fix potential leak in kvm_s390_get_io_int()
+      KVM: s390: Small miscellaneous CMMA fixes
+      KVM: s390: Fix dat_entry_walk() with DAT_WALK_CONTINUE
+      KVM: s390: Fix soft-dirty handling in _gmap_link()
+      KVM: s390: Fix race in gmap_clear_young_pte()
+      KVM: s390: Properly adjust page size before calling _gmap_link()
+      KVM: s390: Fix *_test_and_clear_softdirty() functions
+      KVM: s390: Do not unnecessarily drop the soft-dirty bit
+      KVM: s390: Disallow 2G pages for guests up to 2G
+      KVM: s390: vsie: Fix improper shadowing of non-present host ptes
+
+Steffen Eiden (1):
+      KVM: s390: arm64: Drop an incomplete MMIO access when resetting a vcpu
+
+Timo Keller (2):
+      s390/uvdevice: Fix UVC bit for retrieve secret ioctl
+      s390/uvdevice: Fix UVIO_SUPP_UDEV_INFO definition
+
+ arch/s390/include/uapi/asm/uvdevice.h |   2 +-
+ arch/s390/kvm/arm64/reset.c           |   2 +
+ arch/s390/kvm/gmap/dat.c              |   2 +-
+ arch/s390/kvm/gmap/gmap.c             | 203 +++++++++++++++++++++++++++-------
+ arch/s390/kvm/gmap/gmap.h             |   1 +
+ arch/s390/kvm/gmap/kvm_mmu.c          |  10 +-
+ arch/s390/kvm/s390/gaccess.c          |   3 +-
+ arch/s390/kvm/s390/interrupt.c        |  17 ++-
+ arch/s390/kvm/s390/priv.c             |  14 +--
+ arch/s390/kvm/s390/s390.c             |  18 ++-
+ drivers/s390/char/uvdevice.c          |   2 +-
+ 11 files changed, 212 insertions(+), 62 deletions(-)
