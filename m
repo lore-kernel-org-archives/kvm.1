@@ -1,123 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796768572;
-	b=fnT4dgOcgSQrKcL7A9E3JLr899VoL1+adEWKQi2ERAguAOj1BroOl1SWCbGlt+UfE7wC
-	 ajJM65mt9yEZB6uN908zfefcSRRYPx0fNBvNqVA8iehfXObdtwPJo/p3vv6u+LyzT6VY3
-	 fTeb7Rk2bdYJzozoNeaz+N3oInRahxdL1/PE+NLkZoGkBWwECUxtQmRUiLqa+MNEtV9e4
-	 aJTpWXrcaLUY5mGrl3vU8ISpP2vQxQaIPVZW9+DS+ogE1CwyUDP3ua4nEHpcqQYgwxLB2
-	 YA/pw5iUeBeVLeOvMiS4vJBzmabVJ7EVvnZR5r+P00TBzMlPQnfQY8QuL2eAwR3To0g==
+	t=1796768771;
+	b=pkK3UVRR3/dkcFfgiNdlf0Qk0M0WEN5qPuD9koJweGOBytHuw5bWrTZjjd25pZQDxmZ6
+	 Vq5vI6m+A0bBZSR1Lo/4CUfk02Tu00COdB3vK4+gcuQz8xZXUTXN9Ggk5GECNBoj1eabh
+	 NmGM6Fn8HQdinb0mErwjT8SCHLznmBKEmH2FUjZeHAE8mCW/rReq8Qh5TDI/J11pi+jIK
+	 NUxObaIV0BBcnytEYsmdjqheF3vGElBbz9I0OvvNVw9IUHmbAsSmbIlJKib0CeuaXEVTc
+	 fANY0hB+i4cSdKIkCia5ZVSlETaHxMN1hhFb8lwMBzHRuMtUs5LSphbUiAhxj7JeI1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796768572;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Vu+DSym93sYWfc9ZZOuM9bmy3AZ5qlNB0GpGkgTZeOM=;
-	b=h5mfuBAEfNcBQpdCL+7Un2KH1N0xixHUdVyVfecKZ6Czfxi9dhEfDOtxfb03XsXaQnP7
-	 1UivoYz3e366Mx2qRB7w5JQ86vrXUodhq9SkxMQrYBAwBPf4H3GO+nTci1frRsbt2XqCf
-	 VrZ3DKTs9hDLsObtxTWxQxKAGKTjg44Fbbte9ylc/ID80mM0OegM2KQP2Ji0XugziS+f2
-	 /QLoQBM9OPprpyB1ezgtvnTi/b0/3Wz5n2a30L84gkRHeaLjcJNwUmQ240oyJepRx6ZGF
-	 KjMrP4rF7Js34zvezhFkGJ6WRNfBidXnxVVWXKtFDpkypdU1r+kz4pO8WBxIFicEH3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768771;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NSqVwvPh7bJxDgENvjFcO9KEDd2gF/GHUyEKbB1yfwQ=;
+	b=gt6aGMkMqkUvd3xSRdd74X5sK64aLcz0E0wGNz6PijlLiYQsAnlmCf5cb/CLA3jNi4CA
+	 uQbBbxDlVVfePcqoSobRaTjcWlMh5y+lccwaEka3+u3LJpOc0ixLmiyRoz3SLgXpvVpV7
+	 Kn6P2YoVodcPRoHYTn0VFah2UU1YNuVFGDIgcW51G2//9Ra55ZWhLRs4AH3brry3Aw/bX
+	 Os5nuiK7AhtnOTmJuKJEu/8o/mn89KG1cmMdyzHgWQdJxtsIt+by0ySw8LLtZlMFGewW3
+	 E5WjZHQgsSQIJGUvhFT/Invg6dpj8eNHV6EQ5jEGbFBpruKO1OooAAib4fEOAw4tj5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=VX9CHyj2;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TMaiaJNF;
-	arc=none smtp.remote-ip=202.12.124.151
-Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=DdIyZV3O;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E05CB606A68D
-	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 22:22:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E05CB606A68D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59631606A330
+	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 22:26:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59631606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=VX9CHyj2;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TMaiaJNF
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.stl.internal (Postfix) with ESMTP id 4B2D41D0021B
-	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 17:22:51 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Tue, 08 Dec 2026 17:22:51 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796768570;
-	 x=1796854970; bh=Vu+DSym93sYWfc9ZZOuM9bmy3AZ5qlNB0GpGkgTZeOM=; b=
-	VX9CHyj27KOqC3jBbCTNFA+DtktWmSDFZAZ49hlAO/6vDIi2Xk24OmtJ4UNuGd26
-	2RL3qZi6Q1YikFqFDlxshNULf3ly8o/Qop3clhTRL4rgGPeNqThycmjycaKEMQV6
-	RHg/O/A8F0YnDA7utCvaIKR7JD1Z4puJy5dprC5zo4QFIIoSKIL+T+enE2u7Db91
-	fmOpQQf36F0IqRXrTksNOFMi1Oeso1XjRsShn4/d0vh3M/iSchqUqajH87kYnOgR
-	a8+AP4yAUZvuqD77bn9Sm/5x6TZZnvhwbnTaSDmD7Hmzt+oGJAsKuCkKtj6R9ChB
-	8pc3HN0hvLK1sxqKy7xGUw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796768570; x=
-	1796854970; bh=Vu+DSym93sYWfc9ZZOuM9bmy3AZ5qlNB0GpGkgTZeOM=; b=T
-	MaiaJNFatcw8+FNisjyBKKa5L5fZYFCm+Xtywj4AAyrNIs7gLLrInbAz/csI1bhB
-	R36e/8TKdib/IESeGhah1JM60T2+eNPIfvi8XM2vSJ/XwN/JJ74fEZmTDaN1QYYr
-	JXtbJ4m7HGNqTZbrcpbYq54nTmnz2ooVF8WHlg5oo71O4RNL1MzitR/OJI++2xPZ
-	XdQOSAHFsCG9mnSFK4vkmAx6rGQqGiEo4ab8x9az26pDjg6DLKZmS0Jd/aQaHSX4
-	Cg+uXLOau7OyboE1pspIATanQGVAL/aOTlPZdfmOI2Nhx/2+C79DHNlvL6alTu6+
-	OPE0d+zC9arvKqOZ9kmqg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796768570; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:IG0+zXx6eLG/SD8X0cFEAteBiPSxQlcTer2+lb4y5i9lVuF
-	120k6Ir8Bulpn9XRaD8RVWRW6oEyxi3MhtvwXDi+oiQJTCZLpEyfdtSm7TVwrm4/
-	TN1mlrYf/CHsY8isqm0GPRsCc+uQeGSP0O4Xt1dbPVYynbsE6WeP31xQFy/AyEqg
-	yaoIsGQn7KPNO2e+JaQp4MkFq7SGEAFeLgfspm2a1eZ2N+Ci7bB3zkl1Ww/kLVpc
-	9DC+CO1vRfOsdIgOcsEzZ1vHvOdIFnJ7/ceUwjCiN2OuG1nsqkCxwWMjZkhy5PJN
-	xd+dgHLvfR16xP4rGKDtgCGUhq/5cOwhg4I+i+Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:anyZr1LhxXaaQnNo1qRzUuBy/MmD4PsiUauLocaOhUM=:iDiuPUMoKjGgdV/1xEHjFHYUJ1qfrlhyEu1dYw9I/qE=;
-X-ME-Sender: <xms:OoMYa9jFKvVIzYApmAHOEjBM2dxxBjznZIkxaD2WXVlp7exRFLRzQg>
-    <xme:OoMYayu7xRKjSEMUTUleIli1YPDt6be7XdOz6t_2LuO94_1W644hZtq35jKZPrJM3
-    ZSirfQ5nrMsUKZu4PSRGyosiPJiFDWfJMeCPXtDsD8xWSBGKW2N2mo>
-X-ME-Received: <xmr:OoMYa7QnssGSeY_9L2xjvoMx8Ic6y1UsftZ81bAua6AOvEBx0rxqvaZUAXKCow>
-X-ME-Proxy-Cause: dmFkZTFK3UNM7o/E0gFq4uriUndCwv23c8qTcuHCPgHGK0a8dVCeHAuOyEZ0CRv+jRaL34
-    O/ghVaeT9nzMXaohRho1/vATq9k3uhp6TElJ7cBoyuZxCf2BZnhQ5QlhOocLhqbyWzSBb1
-    X8SPF5yuZ2jjFQHYigaDapX2ZinZF/kLBLrP+x7cE/TQ33C+eEpSl8kGLVJlmOKz3iSMFp
-    Xl+dDDTO8lATyDPS4RizhduDOz1Pz7bb2gIovSYqYeH3ULTktrKIkHLzVmbkcButj8ssdK
-    GUZBvclTdQbhASEdWDfgShU7tHme2ci64svYuOvpYpk9KVEEvES78EIH8qWVDXtS/w3qNJ
-    x24sleEfMt2zf2K2vPEDnUHfNqYOorCWeR4ca5L4paPn85jE2Nvpu4VsaYFB5can2rLjWn
-    Xxxwm0bhWUKONfCbu8Gf2qjT3T+E0oRmpeaDY251aliBMQsIYfsl4nSJiyta9dEWPIR1ZW
-    gUjC4nEM9z+PPYNtzBl4f0+7+umB1NNxp33CSkm62447gpTyCv38yzeGfbPw1qKw5yRAEe
-    ORL3V/baJjI0i/AeTZaEDrT2OUU+ae3//yvg5/v+5oPRtxq6s0FIRnwTnnEtpky4pdaSu5
-    iO/lApBUCj64PdJ615AlqpxY+iB23FjFpA0SgNBvSuRTfr1ejA9aIUNJ/ZGA
-X-ME-Proxy: <xmx:OoMYa23_w4zIeI1MWYG3PKHjou3gqFkfAr5ataVEXBSk9pbP3IvXOA>
-    <xmx:OoMYawsLRnk9uNPtz1hSmjsQV5v6pBlrX1cGin-CMb3CUMrKdrrPSA>
-    <xmx:OoMYa8iQS9fwHQPQF42DVc9XDtjCrRBTt4geKakHVNjV_IYSwnJP5Q>
-    <xmx:OoMYax8TLQuZKY0C_tqp2HicQlEalUxv7DMT9cXS1x1ua6QP-aZRfA>
-    <xmx:OoMYa_lYWiovK-rbCdTDnpm-8T4VGRtJb9AF2JBbaG6vPH3KVKaXyR86>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 17:22:49 -0500 (EST)
-Date: Tue, 8 Dec 2026 15:22:48 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: <mhonap@nvidia.com>
-Cc: <ankita@nvidia.com>, <satyanarayana.k.v.p@intel.com>,
- <kjaju@nvidia.com>, <kvm@vger.kernel.org>, <linux-cxl@vger.kernel.org>,
- alex@shazbot.org
-Subject: Re: [PATCH v2 1/2] vfio/pci: Find the start of abutting
- capabilities with the same ID
-Message-ID: <20261208152248.6b148970@shazbot.org>
-In-Reply-To: <20261206123637.1726947-2-mhonap@nvidia.com>
-References: <20261206123637.1726947-1-mhonap@nvidia.com>
-	<20261206123637.1726947-2-mhonap@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=DdIyZV3O
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386bd881d39so306809eec.1
+        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 14:26:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796768770; x=1797373570; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NSqVwvPh7bJxDgENvjFcO9KEDd2gF/GHUyEKbB1yfwQ=;
+        b=DdIyZV3OEwPQ8tFROb5sfyagPN2VCCc11BMA+Yxnj3LMiStOiTs/RBlAGxj2rAvHgE
+         OkHNRnmKFx/ceACzzhPlXGi/cZj4r7ZjwvTc30fxXU6beSRFRV2GzDnJZP6Svd/N8vW/
+         P95I6kNF3wOttV/6MzSxNFc43LMvBHF8LSZt1t4unifhME6jyigvl95J0fs+HuWUMNbA
+         ke3rUp/uLnmC70mxqZeab85W7DENGG9hU/b/WT6nICC7FZsj2dSmRQzHnd7LL7ybfPPS
+         rAfVHdXO194MJhX0WSfGJi6ElacrWqUEv5nxRyh6C3VXjT/W+9rxZlhtYHSmDkbLUtiN
+         5h0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796768770; x=1797373570;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NSqVwvPh7bJxDgENvjFcO9KEDd2gF/GHUyEKbB1yfwQ=;
+        b=aq8Bk0A4PW1fI22V1nDsTUsbTMsNXbAqEKVobfOh5gvu8s/NmBeOoCCN9kCS887fVD
+         1DZ7/BjKj1XEUrWBJL/69BojWSvCZLg+1zPZpN6oBpG+WEEc2z1Ag8xsrtOfEAezkqC+
+         Vot/9oQinYFsPghK0hBlu7aSELOJhHq1w45czcqJg40PRzhA2iSCb+Tcinq1dfP6Z3pV
+         5OoLIEueXPfV4tpz9lEeyYTJND/scmF1QwPTH30bDt3o7puOHmVAxAcShcbMBUqGFFju
+         tKVp/C5oerjpN5D34dO4WhCKSSm2O0KnnCozX3JwMcaA9oQR+R8+eRPsH6nxFLDD8zjB
+         18rg==
+X-Gm-Message-State: AB4q+uEVHZVgJiIAN738717W1BrbaR24PrqQBia1QQihUKx8vO/GpCTL
+	tDWJKe5lc2tZF5nsKbzWI87wvZ6IrvpnE67t/hAH0x5gGVbmZy0Vaf5WtPr5MRhavXE=
+X-Gm-Gg: AZFdTZd//AngWUGahUy+SshQQMAXs69jHJzlJR+7fun2uUMdPP9+ApHEtccFNJZQWl0
+	9OHb0m/VDtXN+9C5HxZX+Kn7mrdfA7KX1lF3oAov6oikhtN99U07KAIdV14HUPNJt9e/lh6gq5F
+	Nxjo6pYOQUmmZFu6ipXFaJXsNB6KfVH/dOZB9jdtxexfv8cPEiC/f+J0bLSv3cuu2rloEeTeysD
+	odv/l93toQpARCoao3iCjsih1HCyI8DSN5brH6cu7I3dPf1abYUm8kXgqtZiVHx1CD2kyu5lxCI
+	pAVoUNhrULVWw86xxDAnPmw8upoVLHimIp6DvC5FoQz4aPkSRD8q9n+JKPzcrcJZmiMmKHi7yGn
+	N6a656RCYHDxZkonBSEfFei9Wrr9AZH5ta5AFzgKDlMfmk2EZCcWMJ+azuaBBjw9nmt7ftQlnyj
+	af+ULx2TlghE+y6jZsRyOAkUqQqQXiuJ283X11m7h/Az8KyWEMpLBXLZEaFYCO5gqvI2racIPda
+	RrICve/kZOgJPUu+C1KuAU+buTe9LGHzcqGkfpd+VBG1c+85EL61SnSnQypgZLauFa8R0uMz2hx
+	sNwCifnloo/BNUYW/oFRt0cl0Gly1He1v9+b31Y47G0kaRTFG2/eJt4gOgs1Z/VrE5FEkYmhwwC
+	sTbqDQl0isNXREMGQyo1GvZhfR5E4TaxZm29JeXF+8xpeuuJS
+X-Received: by 2002:a05:7300:7315:b0:387:27c3:7fae with SMTP id 5a478bee46e88-389bc5c2742mr1012611eec.30.1796768770312;
+        Tue, 08 Dec 2026 14:26:10 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befdf9b1sm1122194eec.27.2026.12.08.14.26.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 14:26:09 -0800 (PST)
+Message-ID: <3836909c-e1fa-4e30-a684-96d93acc4951@kernel.dk>
+Date: Tue, 8 Dec 2026 15:26:09 -0700
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -127,145 +91,37 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] vhost-net: honor IOCB_NOWAIT for IOTLB message reads
+To: sashiko-reviews@lists.linux.dev
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev,
+ "Michael S. Tsirkin" <mst@redhat.com>, Eugenio Perez <eperezma@redhat.com>
+References: <20261207-nowait-vhost-v1-0-229d49a6e670@kernel.dk>
+ <20261207-nowait-vhost-v1-1-229d49a6e670@kernel.dk>
+ <sashiko-outbox-257514@kernel.org>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <sashiko-outbox-257514@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Sun, 6 Dec 2026 18:06:36 +0530
-<mhonap@nvidia.com> wrote:
+On 12/8/26, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Does setting FMODE_NOWAIT unconditionally break non-blocking writes in
+> vhost_net_chr_write_iter()?
 
-> From: Manish Honap <mhonap@nvidia.com>
-> 
-> vfio_find_cap_start() walks back through pci_config_map while the bytes
-> hold the same capability ID. For two capabilities with the same ID back
-> to back, such as two DVSECs or two Vendor-Specific capabilities
-> (PCI_CAP_ID_VNDR), it returns the start of the first one for an offset
-> in the second. The header of the second one is then at a non-zero
-> offset, and vfio_direct_config_read() returns its ID and Next pointer
-> from the device instead of vconfig. The user leaves the virtualized
-> capability chain there and follows the physical one, which includes the
-> capabilities vfio hides.
-> 
-> Take the start from the capability chains in vconfig, which skip hidden
-> capabilities as pci_config_map does. Map at least a full header for a
-> capability that reports a shorter length, so that the chain in vconfig
-> is complete.
-> 
-> Fixes: 89e1f7d4c66d ("vfio: Add PCI device driver")
-> Signed-off-by: Manish Honap <mhonap@nvidia.com>
-> ---
->  drivers/vfio/pci/vfio_pci_config.c | 48 +++++++++++++++++++++++-------
->  1 file changed, 37 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/vfio/pci/vfio_pci_config.c b/drivers/vfio/pci/vfio_pci_config.c
-> index 9914f3ac69ae..7eb174b6d5fc 100644
-> --- a/drivers/vfio/pci/vfio_pci_config.c
-> +++ b/drivers/vfio/pci/vfio_pci_config.c
-> @@ -1129,21 +1129,42 @@ int __init vfio_pci_init_perm_bits(void)
->  	return ret;
->  }
->  
-> +/* Abutting capabilities with the same ID cannot be told apart in the map */
->  static int vfio_find_cap_start(struct vfio_pci_core_device *vdev, int pos)
->  {
-> -	u8 cap;
-> -	int base = (pos >= PCI_CFG_SPACE_SIZE) ? PCI_CFG_SPACE_SIZE :
-> -						 PCI_STD_HEADER_SIZEOF;
-> -	cap = vdev->pci_config_map[pos];
-> +	int loops = (PCI_CFG_SPACE_SIZE - PCI_STD_HEADER_SIZEOF) / PCI_CAP_SIZEOF;
-> +	u8 *map = vdev->pci_config_map;
-> +	u8 cpos = vdev->vconfig[PCI_CAPABILITY_LIST];
-> +	int start = 0;
->  
-> -	if (cap == PCI_CAP_ID_BASIC)
-> -		return 0;
-> +	WARN_ON_ONCE(map[pos] >= PCI_CAP_ID_INVALID_VIRT);
-> +
-> +	while (cpos && loops--) {
-> +		if (cpos <= pos && cpos > start && map[cpos] == map[pos])
-> +			start = cpos;
-> +		cpos = vdev->vconfig[cpos + PCI_CAP_LIST_NEXT];
-> +	}
-> +
-> +	return start;
-> +}
-> +
-> +static int vfio_find_ecap_start(struct vfio_pci_core_device *vdev, int pos)
-> +{
-> +	int loops = (vdev->pdev->cfg_size - PCI_CFG_SPACE_SIZE) / PCI_CAP_SIZEOF;
-> +	int epos = PCI_CFG_SPACE_SIZE, start = 0;
-> +	u8 *map = vdev->pci_config_map;
-> +
-> +	WARN_ON_ONCE(map[pos] >= PCI_CAP_ID_INVALID_VIRT);
-> +
-> +	while (loops-- && epos >= PCI_CFG_SPACE_SIZE) {
-> +		u32 header = le32_to_cpu(*(__le32 *)&vdev->vconfig[epos]);
->  
-> -	/* XXX Can we have to abutting capabilities of the same type? */
-> -	while (pos - 1 >= base && vdev->pci_config_map[pos - 1] == cap)
-> -		pos--;
-> +		if (epos <= pos && epos > start && map[epos] == map[pos])
-> +			start = epos;
-> +		epos = PCI_EXT_CAP_NEXT(header);
-> +	}
->  
-> -	return pos;
-> +	return start;
->  }
->  
->  static int vfio_msi_config_read(struct vfio_pci_core_device *vdev, int pos,
-> @@ -1594,6 +1615,9 @@ static int vfio_cap_init(struct vfio_pci_core_device *vdev)
->  			continue;
->  		}
->  
-> +		/* vfio_find_cap_start() reads the header from vconfig */
-> +		len = max(len, PCI_CAP_SIZEOF);
-> +
+Looks correct, poll side of that is an existing problem, not one
+introduced by this patch. vhost_chr_poll() never flags EPOLLOUT,
+so without FMODE_NOWAIT io_uring only attempts the write once poll says
+it's writeable. As any poll user would... On a current kernel, any such
+write of an iotlb message to vhost-net or vhost-sock would never
+complete.
 
-My best guess is that this comment is trying to describe that the
-capability ID and next field need to be filled in vconfig in order to
-have a valid capability chain to walk in vconfig.  However, it's
-conflating the dword alignment requirement of the capability with the
-minimum size of a capability.  It's entirely possible that the
-capability is only word length and the second word should be accessed
-as unassigned config space rather than fall within the capability
-mapping.
+Will add a prep patch that  has vhost_chr_poll() always report EPOLLOUT,
+as a write never waits for a condition. That fixes the above on its own,
+and is a standalone fix.
 
-I don't think we have any examples where that could be a regression,
-but that's in part due to the virtue that capabilities that describe
-their own length happen to have writefns that allow full access, the
-same as an unassigned offset would.
+Then pass the nonblocking status for writes and reads.
 
-The more accurate map representation is to make sure the length is at
-least a word, but I think that's probably better done by auditing the
-sources where length is read from the device to enforce a minimum size,
-rather than a blanket catch-all here.
-
->  		/* Sanity check, do we overlap other capabilities? */
->  		for (i = 0; i < len; i++) {
->  			if (likely(map[pos + i] == PCI_CAP_ID_INVALID))
-> @@ -1683,6 +1707,8 @@ static int vfio_ecap_init(struct vfio_pci_core_device *vdev)
->  			hidden = true;
->  		}
->  
-> +		len = max(len, PCI_CAP_SIZEOF);
-> +
-
-For the same reason, we should audit where we read the length from the
-device and enforce a minimum rather than apply a catch-all.  Extended
-capabilities do of course have a dword minimum.  Thanks,
-
-Alex
-
->  		for (i = 0; i < len; i++) {
->  			if (likely(map[epos + i] == PCI_CAP_ID_INVALID))
->  				continue;
-> @@ -1931,7 +1957,7 @@ ssize_t vfio_pci_config_rw_single(struct vfio_pci_core_device *vdev,
->  			else
->  				perm = &ecap_perms[cap_id];
->  
-> -			cap_start = vfio_find_cap_start(vdev, *ppos);
-> +			cap_start = vfio_find_ecap_start(vdev, *ppos);
->  		} else {
->  			WARN_ON(cap_id > PCI_CAP_ID_MAX);
->  
-
+-- 
+Jens Axboe
