@@ -1,115 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691301;
-	b=XSHeRAXZco9utguduSp2vhPplaQLIj/y74K3sOMouins6HmihG/92y9A9xLDUK+ENdyf
-	 yKQqIn13sxdtNW9WbizCVjFOtwAfhq2Cozt7NIgq+yIs8nsx/Q7FDFZ0crcjBo23TzBhF
-	 S9wXiF1Gs9m0ppzANBT9rRm7N3rQhZoA4l9LG0H9jSdVg7xnrb6TBci0cJCl4a8HrJqOK
-	 WmvOOQk9PY4UIQWo2B2lxjG0tAbgLmCgrUXd8qwwV7CNtUQbu/rOYeVhGUxBdo1MV6CcP
-	 pqBqditU0TLkRICwQSSoC1uwbwx//nlP4QKMTwVs35hQxifprqOz6eMEuZqJerP+hmQ==
+	t=1796691510;
+	b=4hpNzNidxWB1lsUZ9og0J79WsFL3q3dgNYnbThVzUBMRRBSLF1n8/YyVuPE6fots51j4
+	 dIB4/SmjxVD6KEnY2GpCLE1kaOXQIxRB9tzjIfI9/UTr8x9F/S8zxfNFM2Wydg2P1zJOj
+	 2caxmaPtD0/NfCe4i2uL3crE4UldfpLXizl+m5fOtA0c0QTcuaxDoFBvqV3ncONYrNkHd
+	 B9g2ReSX8LqOfUaZ4cTSCN0srr59mi9qzHwLVh6d+0jZoJh6cGHqlc8Nb3ztFeFJa9Ffd
+	 QKdI0kj07hEun1ytTaBk9DZ45ypjKSSRf7kYryrOHcYIJjFjyZBplh1RJ35qpiT43Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691301;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=7c9ucp4LfdcSbbtzpDiPnOdTTywsm7b4HnjA6p4mBVI=;
-	b=d1TdlCCX/FYwD954y7mE0UHxdlshmr2Jq81cLimmbfIvAxceSiNGePnV73YUXHOaHWzI
-	 GgHOcBgn7+YGJ+h8Uoxm+fsX7cvsatB09Sc0vBl5EQZTUPaLTO93D3keSQFxFjiHKszcU
-	 N1bKGhTHv1BQPeKulBuZ/M8+4fbEYvy3IJixfTjJMJ3PNXkp6dChI56Vo6naq/SOmpKek
-	 /fpNznOsAPo1mD6pzNCL7ynVS293staVooFH0xuKlNdr/kZrcQmG30QVtQ4JCKfhUanHM
-	 t6mEBEW2ltkPno3G3vOfv0jgq/w4/rrPsbUYxjru8Dtkuc/1SttlKFudaP8HK2LlxXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796691510;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=+Q567KIvp4yj9VX17Gy48A3NQTB458CBJ/jqlvx0jKM=;
+	b=xDtWfNAcXD2ouBWsrVMf70F5z+ZHWIRhrDv9s/IdVyyqRDi+Kg9FqOkykRNZ3eq44kbV
+	 4W3E7MUfnl4OC4X6N7U2fs5jYzecRn4iCIqHWvkKioesuJQECl3HXidjRuKLAfT367qyT
+	 D6mp+qrJuth8kfGXCFywo9TrzWxDo02NbQJaMFuYOzHYjN+kUohMwaDtxlQlpf2A7z5lT
+	 wbEEZD1O9rNWk9sRDVlPyfxIG6yfXs69H5w6auecYSyxmgoG/G8igRccTBdAXThtPz1aW
+	 181KUwiNTHmkWCFgRcRCWU3shORR6gYqEZ4oCqR6mYHBu5z5c5VlVQSYolVhxKNklXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b="Y7f/X/KW";
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmAxuVQd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A110606A32D
-	for <kvm@vger.kernel.org>; Tue,  8 Dec 2026 00:55:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A110606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B6E606A31D;
+	Tue,  8 Dec 2026 00:58:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=Y7f/X/KW
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94962d80d34so248078885a.2
-        for <kvm@vger.kernel.org>; Mon, 07 Dec 2026 16:55:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796691299; x=1797296099; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7c9ucp4LfdcSbbtzpDiPnOdTTywsm7b4HnjA6p4mBVI=;
-        b=Y7f/X/KWrcZsI6ioAH0wk187j44Xpb7UQ0T/hMGw9anHbZC291d/ucb9nsO3qfotVg
-         /uf6gDsUB7ISQkt3RmeFY6MyjONsS8YyR1NSvEmX8SejiHhaPMQERg8E0LGFJVTR4SwE
-         5yyf5PFPwu7XIrAjraO2oCzOeG7JL8WHSzuz7C0RT+TlmFnFZUfkXoMrzxYlqnpXUG31
-         qniRts4QAT6gRtvPYSxZ/ll0Nzi9TPy3y+j030PMmbDhVU8eppWBa70zX/y1miMupRRc
-         ZF6dV5xRNnlZdxqpLpEs68pio3WZQ0YZxjdFHJy9gZbiSYnvs/Qn6Ar/vVe0wLTi6b6R
-         c+zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796691299; x=1797296099;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7c9ucp4LfdcSbbtzpDiPnOdTTywsm7b4HnjA6p4mBVI=;
-        b=BhE7xtjkOk+2Gpk9XzTuHCaJuN8ltzouvApEKtmcyB5z/tPDCb56Ytk5VXFowJyxkH
-         RduQZLQszkq6aICOEZOKqc+rnmexSO+jXkB5LM+Yz/sTzm1qEXLRayZ4VPa5isIMpjOk
-         5ubmkrRCdnI3bGH3bddIVc/2ZJR0HhRYixjaf6lPAgj/C1idlqEaTjakDFSJrLHByFIu
-         WvWJ3QV+nibrT/Gqc5TphO6O8AxCz0GQOPBqF3Hg1953DieYa6ErYwwXuPFH62bO6VVv
-         wqfpqGNK9c8Pxcfw41lEH5JnUMGdatROcXGmpuCz9grqe1SeQpnkjJbcQaGBTQk/3KOT
-         sAlA==
-X-Forwarded-Encrypted: i=1; AL+hErHx25AZb6sXhjecr2EtT72JWc6VFeiHzlMB1LKpeuh8E+df6cbQwBtQy9GqUI66zU62O6w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IbGW22SPmkEXH7CAkOCA6JuWh5/y4HtirpqZpt3o3ndp4BvtC
-	KRFgd4oVhWqVYB19JJZoonqD6jL7BeQyDnIohHT7Dl5o8285ogQfj3Wi7MZs+vevzns=
-X-Gm-Gg: AZFdTZcER4Sj1l1CUweOHWXHfELg4pWRImIwwH99UcWCbmCzW7N3Qkx5FtpxXVN1IHv
-	1t9x81tkfIWXv52mwI4QETZeQBeTtg78embAZpkoMe7QU/Zwjy6Q0iRV+7QfG/1Kfmj/wsbFgC9
-	1VFAOsSJot+SuOgKnwfV4JZ2Fx59K7UXihD+gNl40ujTUmgRkILZIlWaJolUVAuXh92bYbP3w6+
-	5G9Xtdy2B5OE0ZMrf2uoTAP4E9e2+G2s2gqz44WZ6jtZk4imnY214mAZ+xikJ71JLWQNiZxHNMJ
-	0tKLbfNzZBS5rRl4DUHAMGNdYAAiJ1ypCVD0tK162uARE0m5uPA5kXFQruEoDAb2sXYAGuV8euU
-	+PejoVuaNotjxa9UWe29YkF/6mvfNiBLPeleA5sBmJkRK9+0o1qGJm04cGFUDIA5HIvC9bjl5MH
-	iaUuwIeW7+mikkf4/fuvIYTirVUteNcCg5JUf7pelzABf05AdIwvWDEpaELtjvgYoYy9oijNyhh
-	vfvplax2BO3LsyqoZ2skKetGab2AYsWqC8bzW/3/NIFdgv8S7SQMcHV6nuV9wmcpWwQ/VrJfjaz
-	5hXJZ6rR8yVbISWqUKyS8kqVzcVI1igIjlOMLsVaqjZJRe4FoV7x1rPJ1rw/Q4Z7L60CYWitVAp
-	ZQoTRXi80dc2hwmCL0AOBFQjFq6eGHw==
-X-Received: by 2002:a05:620a:448a:b0:94a:a94:44f7 with SMTP id af79cd13be357-94a827926c2mr1883846685a.20.1796691299324;
-        Mon, 07 Dec 2026 16:54:59 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a7f4f04c7sm1048143485a.31.2026.12.07.16.54.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 16:54:58 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xajTu-00000001k64-0Baw;
-	Mon, 07 Dec 2026 20:54:58 -0400
-Date: Mon, 7 Dec 2026 20:54:58 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
-	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
-	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
-	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
-	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
-	dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 3/9] attestation: Prepare provider and instance
- core
-Message-ID: <20261208005458.GR1074888@ziepe.ca>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-4-jiri@resnulli.us>
- <yq5awlpp1nre.fsf@kernel.org>
- <20261204172102.GJ1074888@ziepe.ca>
- <yq5aqzfuzjn6.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmAxuVQd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 254F81F0092B;
+	Tue,  8 Dec 2026 00:58:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796691510;
+	bh=+Q567KIvp4yj9VX17Gy48A3NQTB458CBJ/jqlvx0jKM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kmAxuVQdc0qrQC+6R9dMJZLolpsiygjUVWPrFhde+Azp57RBu4BGUaRTKEMPBSsgB
+	 7kosGAjpCy9Sdxkbk0xCiEfiox/0/IkYUrW8vlYaOIcXZUg8vrJrpeiwz6lz8FrMJc
+	 XBJ/p7Cv9gDVgByQKIhqxt8qYh6subVfYstMu3Jp3Xp2Gb5oY4ZkXtkSgtb2mwxqSQ
+	 8jO6yGC5OD9gd328Dnc0zsv4iTpCv5Sb36LvEavaDJXSry++AQVf1h1qkd7JqxudE8
+	 +/+kK7sz/6GyCu5VLUz3K1qIHBMVNUvSVRiRXW10+daVARJfcaHI7lBLZz5voEUpr1
+	 TYVnMjV5jwYdA==
+Message-ID: <sashiko-outbox-255504@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 26/34] gpu: nova-core: vgpu: add instance shutdown
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alok Kumar" <alkumar@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org, nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org
+Cc: alex@shazbot.org, jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu, markus.probst@posteo.de, jhubbard@nvidia.com, apopple@nvidia.com, joelagnelf@nvidia.com, ecourtney@nvidia.com, cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com, targupta@nvidia.com, zhiwang@kernel.org, zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com, tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com, kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org, xinmengs@nvidia.com
+In-Reply-To: <69bed514b73c383967486c719b53f80cb81a8fe6.1796642647.git.alkumar@nvidia.com>
+References: <cover.1796642647.git.alkumar@nvidia.com>
+ <69bed514b73c383967486c719b53f80cb81a8fe6.1796642647.git.alkumar@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 00:58:27 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -118,78 +59,106 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq5aqzfuzjn6.fsf@kernel.org>
 
-On Sun, Dec 06, 2026 at 05:49:25PM +0530, Aneesh Kumar K.V wrote:
-> Jason Gunthorpe <jgg@ziepe.ca> writes:
-> 
-> > On Fri, Dec 04, 2026 at 01:27:41PM +0530, Aneesh Kumar K.V wrote:
-> >> Could we also avoid taking ctlv->registration_lock in ctlv_device_add()
-> >> and ctlv_publish()? TSM drivers may call attestation_register() while
-> >> holding their own locks. For CCA, registration holds pci_tsm_rwsem, so
-> >> taking registration_lock here introduces this dependency:
-> >> 
-> >>     pci_tsm_rwsem -> ctlv->registration_lock
-> >> 
-> >> CTLV operations hold registration_lock while invoking callbacks, and
-> >> those callbacks may need to acquire pci_tsm_rwsem, creating the reverse
-> >> dependency.
-> >> 
-> >> I think we should preserve this lock ordering:
-> >> 
-> >>     ctlv->registration_lock -> pci_tsm_rwsem
-> >> 
-> >> and avoid taking registration_lock during ctlv_publish() and
-> >> ctlv_device_add().
-> >
-> > That doesn't seem like tsm is using its locks right. Lets not create
-> > another rtnl_lock :\
-> >
-> 
-> 
-> I have been reworking the TSM locking. The simplified scheme removes
-> pci_tsm_rwsem and separates association lookup from operation state:
-> 
->   - pci_dev::tsm_lock protects lookup/replacement of pci_dev::tsm and
->     taking an association reference.
-> 
->   - pci_tsm::lock is a per-association mutex protecting connection and
->     session state, including disconnecting and the usage counts.
-> 
->   - arm_rmm_pdev::lock protects the firmware PDEV state and shared
->     communication buffers.
-> 
-> Connect still holds pci_tsm::lock while running the backend connect
-> callback and registering attestation. This serializes connect against
-> disconnect and operations on the newly installed association.
-> Attestation registration calls attestation_register(), which in turn
-> calls ctlv_device_add() and ctlv_publish().
-> 
-> Later, SPDM start, evidence acceptance, and end run with
-> ctlv::registration_lock held for read. For the CCA host, these take:
-> 
->     ctlv::registration_lock (read)
->       -> attestation_dev::lock
->         -> pci_tsm::lock
->           -> arm_rmm_pdev::lock
-> 
-> pci_tsm::lock is needed here to serialize session transitions against
-> disconnect. In particular, start must check the connection state and
-> take a connection_users reference under that mutex.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] gpu: nova-core: vgpu: premature needs_teardown in
+  VgpuInstance::bootload()
+- [Medium] gpu: nova-core: release_all() repeats busy-wait timeouts
+  across instances
+--
 
-This seems like it is duplicating the attestation_dev lock? Why do you
-need another lock?
+commit 0c3bf20f33b8d7a4f11b1cc9f8bb8df72d51de1b
+Author: Zhi Wang <zhiw@nvidia.com>
 
-The SPDM session is owned by attestation, not by tsm.
+gpu: nova-core: vgpu: add instance shutdown
 
-If you disconnect, eg remove the tsm then you remove attestation and
-its locks will ensure it is done right.
+This commit adds vGPU instance shutdown and cleanup commands, tears down
+instances on destruction or failed creation before unmapping the communicat=
+ion
+buffer, and releases all active instances when VgpuManagerInner is dropped.
 
-If you want to defer creating, or destroy the RMM's pdev then that
-should be alock inside armm_rmm_pdev's memory which is only allocated
-once when creating the attestation driver.
+> diff --git a/drivers/gpu/nova-core/vgpu/instance.rs b/drivers/gpu/nova-co=
+re/vgpu/instance.rs
+> index 607a3d02a4a7b..b03604213caf6 100644
+> --- a/drivers/gpu/nova-core/vgpu/instance.rs
+> +++ b/drivers/gpu/nova-core/vgpu/instance.rs
 
-Jason
+[ ... ]
+
+> @@ -196,6 +222,7 @@ fn bootload(
+>          );
+> =20
+>          self.comm.clear_plugin_ready()?;
+> +        self.needs_teardown =3D true;
+>          send_bootload(dev, cmdq, &payload)?;
+> =20
+>          wait_plugin_ready(dev, &self.comm)?;
+
+[Severity: Medium]
+Should needs_teardown only be set once send_bootload() has actually queued =
+the
+command without an explicit firmware rejection?
+
+send_bootload() collapses pre-send errors in send_command_element() and
+explicit non-OK status replies from the GSP into a plain Result.  When eith=
+er
+happens, create_instance() runs teardown(), which calls send_shutdown() for=
+ a
+plugin task that was never started.
+
+Because no completion event arrives, send_shutdown() spins for 10 seconds
+while holding the instances and cmdq mutexes, times out with ETIMEDOUT, and
+skips self.comm.unmap().  create_instance() then retains the unbooted
+instance, leaking its GFID, VRAM slot, and channel IDs until device removal.
+
+[ ... ]
+
+> +    /// Release the registry while the manager's MM and firmware depende=
+ncies remain available.
+> +    pub(super) fn release_all(&mut self, vgpu: &VgpuManagerInner<'res>) {
+> +        for instance in &mut self.instances {
+> +            // Failed operations retain their resources until this final=
+ device removal.
+> +            // Do not resubmit commands whose firmware outcome was uncer=
+tain.
+> +            if instance.failure.is_none() {
+> +                if let Err(error) =3D instance.teardown(vgpu) {
+> +                    dev_err!(
+> +                        vgpu.dev,
+> +                        "vGPU teardown failed for gfid=3D{}: {:?}\n",
+> +                        instance.gfid.get(),
+> +                        error,
+> +                    );
+> +                }
+> +            }
+> +        }
+> +        self.instances.clear();
+> +    }
+
+[Severity: Medium]
+Can release_all() trigger softlockups or multi-minute stalls on device remo=
+val
+when the GSP is unresponsive or the GPU is disconnected with multiple active
+instances?
+
+After a send_shutdown() timeout, the loop continues calling teardown() for
+every remaining instance instead of aborting.  Each timeout spins for 10
+seconds in CmdqInner::wait_for_msg() via read_poll_timeout() with a 1us
+fsleep() (udelay(1)) and no cond_resched().
+
+Because teardown() returns before self.comm.unmap(), self.instances.clear()
+then drops every still-mapped BarMapping, adding another 2 seconds per
+instance of Delta::ZERO busy-spinning in Tlb::flush() when a disconnected G=
+PU
+reads 0xffffffff from NV_TLB_FLUSH_CTRL.
+
+Even two or three active instances exceed the 20-second softlockup watchdog
+while holding the instances and cmdq mutexes, even though GspResources::dro=
+p()
+unloads the GSP right afterward.  Aborting the firmware teardown loop on
+ETIMEDOUT would avoid multiplying the timeout across all instances.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796642647.gi=
+t.alkumar@nvidia.com?part=3D26
