@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847425;
-	b=gvqUVlFnzChqyckHQfTlX3zfGpUNgpoaQY4fJ9FV2Z4EFSfj63bEOc4MA8eRF9hjdGj1
-	 YEp3ruvl7fmYv6Iy2cb4RXMuG9+cuUUokQcOTe2iHOLtnm3D7CtUmJYLuGS1QK74S7tKB
-	 cMxDIWoI9aatlojtnTcGfmpXDzbtwgUWG4qAh1eCmPeQIciObzLf0xzsYb7UGS/baE2wH
-	 sD5I3vcxlEB5IeyZZvClfbWV8Qk25t+0XHC7K2Wyvdps5cLj1/L7mhk8/6TQMmKAYGcBM
-	 t/E7QXo9jp+QliqPyAxtnR0OTyRgmgTiQHTUERTLjf7lqIZoNWimMiIMNkPdzNRNpyg==
+	t=1796847426;
+	b=aw618P7Wo4drCrwbchSchsssFUj5KOoqNP0SJ1RNyJNNJaNE7VufwgSq2zQlTrPpXlAy
+	 izgxnsJTksx1D1wqDsiXqeIPpA4L+bnlDVSJg62y6J9iFReijFsHxDP72+idzqvu9KruQ
+	 tVs5uVHTyOQk53jtaxHrkLdwpGMvf/uV+TXJkm+58q5eyuhk8hv1PK2eSerrj+uuN+ele
+	 GVpUR0BNxCV2JHUpEcbdJ9JjazLkEhSGLHPQsPGEtQwkQfmq8fvFD3iDNGqzb99V4d+82
+	 4NbwVtHnBHfSsNM45Wjz1oel25lz3AlZFnJgUwMg1u/Z0Yn8FpO43y0rGS+y2tn22+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847426;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5441FuHsTE4+VNAAN9IpQ+nxMvPG4b0Qt/NjzEEnxOI=;
-	b=19a99rIVD/GV6ZpXZrt9mUDsEyFs6p2A2lilSpKBc9aI0aOdXszJdvB38CFfndlkoM5D
-	 xbL+JH3j+m5NbO5ei/quFBKp8IYAOCgvcITPhX4LQjEQz7iDBB9itqlEHwVwrI057MjxW
-	 /P26+NK+OB8f5ibT7eTt7l9V+/GgmcZKoDqXuRixIbrgeXL5EK3g6LxU63QEVP2e3iTMu
-	 7v0G1JOsGwM599JhEcAPg4qbTgwKp2xBRVcogRxeSsah+qVmZSzYkWUXAmW9Y3GuDjuuc
-	 WwRem+zPxtF36azwHgV6lNWyNXumbHmmCYCi0DukizR6nPiU3a/fYr+7R7Ln4fZxFIQ==
+	bh=y+u6Yq2Kmh1DA6S9pJr7fqXJM24Inl6fgSOuDXL+1Qo=;
+	b=5o4qhCzXr/bpvEVrIZEFLAGVYGNoyIYQOr76kTp0N+72QjmrKZ5OCaPZiwJ/Ii8KnFxl
+	 PMg8kjYsNbhv5j8x2SgE0MA2eN/G+aFjmoU+hJyK8cXjaDpjtHIr2y2AaFAthWTxmvO4x
+	 dgip2hpbBnHzLbxRpDK7m6cSzfpPb3Nzd/oGw3jvJ1SR2Bg9Lm6f7ZIvh7dGVA59EVLjH
+	 HUIl4VbOOxeTipX8tXjZeYplAtfH8dj7e3ZEZT8ub91C7hV7egwwWbNBrh7BSFDq7WWeK
+	 132KSFozZEeTzrAumuvSLE7QuFnnngKYxrpg0A33bt1zh31fjwwdOatgfreHXsReCag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Mi42EhM6;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tVxnw2Ih;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F2A6606A327
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:17:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F2A6606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAF96606A33B
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:17:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAF96606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Mi42EhM6
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f0213202fdso8951775ad.3
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:17:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tVxnw2Ih
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0464dd6b6so8741465ad.1
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:17:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796847423; x=1797452223; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796847425; x=1797452225; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5441FuHsTE4+VNAAN9IpQ+nxMvPG4b0Qt/NjzEEnxOI=;
-        b=Mi42EhM69MPEggfEt9HcXVWKnJcxtaFMcbG5NqWsuffmQzpGfHdTE2YOFtGwNvIh7Y
-         fU/Q8eB10+oJof39TVyGidXSJDKFD7Kh5f2nXjJPEqh2IK0rYVyq5C/SNm8tNNn5uwbD
-         Jzm8nA1dXl6mobx7e2MqHGctgVVnKMTzOGsiaFY2ePMYDyjxSxu6a8QG6vpnsJ3s3z23
-         YyI3pBY/sgRdGs5k1dSmoQC4x3+w2Qu9qzMKLAiaF4DLM6I8b94SEMuwKAXDLAu6c+tb
-         JfC+5JwuSWkMnublok+Mg9SA7bUIL4DSlnpd1qinLUneArNb/yEvbv4jMsp7inUFmYoI
-         uhNA==
+        bh=y+u6Yq2Kmh1DA6S9pJr7fqXJM24Inl6fgSOuDXL+1Qo=;
+        b=tVxnw2Ihw62wQOe22OaDLRLNwF7VeN6AE9L/iSmNUn4nSRr6xrKZCY2UOEpS7F93EW
+         8W/NdPCtvB0Cv6KL0VHDPDSe5cxoURvHkNiWoja80ktoVVYtas+Lt//7Gd380ypPLMGA
+         CGVloKjk+NnTCF8CiVv6AVKXT7ocRhQY3j2MlrhQ6jwkCFQahhvDQB/xp2ifPBD8kPtp
+         ex730PsLH/Bmng4rLqcX2SaolEXJ9wIo/zXkxOCili50dPr7RWoXZD27pA11eIsUYPIR
+         oWWk8nbrqhVGx9rQRCZXneAiJdsfsrE5Nt2HxRmpIgEgB6xdcbXhlELt5FAlJLN8+bM7
+         +UQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796847423; x=1797452223;
+        d=1e100.net; s=20260707; t=1796847425; x=1797452225;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5441FuHsTE4+VNAAN9IpQ+nxMvPG4b0Qt/NjzEEnxOI=;
-        b=B/mlPOMwxBcxd7mOFTaHqRYPq+yrRGXanL1OceJxL+AA4G2+DEqUUVPPHbtCKAIFV5
-         8aeS7e6Beu/SnU7TpQXhmUXKSpLT1iLJ30LYAWrDOjpYAuuvHjabG3nKCpyimQgSSITH
-         paiqKdaLYyuDVs6XZ7YZ3ncKQwFEDVxij2wKw1RTDuJkq9Q/LywOO2GD06tX9pCwqCa9
-         BtwMiOf2FEt/tfl/9YWWkuFEZH4nQIX5Kk9QLu6r220NruDUNz+J+eJ7wINVgE6uE2kU
-         XwreXVyBu/K2gPZu3ajhoDaaaEqVQs+TBgSEyBx0tq/ReBuA7xV94zxWraJiLkrn6/dF
-         KrSw==
-X-Forwarded-Encrypted: i=1; AL+hErH1ycs6bO3ZxtgQK9xblFgTPanT20vMcpgbPxJDQ/e0VYUXPxcEqAv2LdMqU6ONgDeD7d0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHK9TR49YEdBT/TXPj/EtYwZeOeAkB2vO/bHG/TezIDeUjNcIUG
-	vCoUvGIpB2oURSa7j7I/rP1KwUfYMLQM32WcitEE1rIqCinsCYmyKFUpCHeMKDG6jOY=
-X-Gm-Gg: AZFdTZe3UOLwLl2Csri3K+Ou5S9HDFnlG6is1+RWrC/6jCfOmQpE8+Ds7+BgZAMNyTu
-	zQNgSZkh9RLOmhnZ2fK3aJK7zX1hwD3epLKlwXRtXQyWB+55yD4jofFwUhvjKKxohSVIFTnYemv
-	1q/B61GDqPtaNvisFu1NoVJAH4iX9rabs0DV2xqx0TZVCGquC8ANLi0ESIN78LvlXrfObqvN9Wf
-	/PARKdBx9M8XGVq9GwDlqYGuUWtSsFibsRRKJ3gblTNoAb+zCcTjdhIfmClLe0FWkgouaNYnlTy
-	+k/QCZQXaHQuej7GE3T+lOPvmAZ4VTQAd6ppQYnEH0zRYNRGuaq7m1XxMnjDwZDT2ob/D05PWLa
-	UkoV+QHPy0TgtmwiV2So1a4TpsTC8S/tiHR5cXU9nbXW1rBj4pNRNxKFmfQbki8bzko+CpHq1DH
-	UuCi1J6X0YboX9/hHrDcqG/2IYCPPuLxoF23CYqaLl/Bm4JkT+oEOAtDhxILMULtQ9IbcA/oqXn
-	fs8kXcaqDTkwYY2h541qviBWQcW79HCPWJ5g7eFatW5mxG26Li4juojJhP/sOM1ybisFGjBlmHR
-	Obf/ajqXeC9bTSWrdU0cs9pC38UNLdWuE3X5i+Y2VREf5eRSK2z5GEU=
-X-Received: by 2002:a17:902:ccd2:b0:2df:35f1:8771 with SMTP id d9443c01a7336-2f42c572e5emr36219665ad.54.1796847423428;
-        Wed, 09 Dec 2026 12:17:03 -0800 (PST)
+        bh=y+u6Yq2Kmh1DA6S9pJr7fqXJM24Inl6fgSOuDXL+1Qo=;
+        b=gv48Y0p93xk7UuSl3aybtJoJkuaHgug6S/KvWNPpeu/QzEWBl31Js11OsgCoVc0acQ
+         zNG4Xyw6yINUdFNGx0tZbD3/WOp88jvlP3G/rIMpQ0VJ3r+XxwpUl7EicUR+BVxQCQS2
+         V0vYlgcUreS7m5GZSRmfQPVeyxIG5LxnPsc3+tAXziXxP0kSKdVU66uC6o4GZuGNs6jw
+         ZLdMuedCb/peWnMUoezOZ9og0D6e1PPvNBiZISljOjLDYar/dcY2hSNhGDsRvQgj+vbG
+         k5p+/+8CtbEn+uH3tWoelMXC+UWCdBmv4gebz7I1DCfv76ZBm456EIg5PPxryy7qLYbJ
+         YcLw==
+X-Forwarded-Encrypted: i=1; AL+hErHTTV9f8dQY7fQmPFoo9xnwexEKPROCMOedfwR+Ofy62m9gsDuYZ4RtbmE/oXp5+Q/f/oc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdsckP3MymjksVmaDQ2jEPsB4oTsfvSi/8uKJl+u+kwx4W8/cC
+	3Cl6xQsWMpqq4lfW9Z9eIqIbyliKYtasmJrqn41t89kplsMdMpQSJJYtbl/n/pMTV2k=
+X-Gm-Gg: AZFdTZc+L3ds2FHlgwS3kP235mDLckbkL1D6q1NRgKfZXBWnqldJ4z0UblQCuOVRydn
+	afPId5LZflK5a+5qYUE13KFy/MzKdF8MvE1Gh6dikJ6VJ6hpqjr2HLrSfBn8GQv+JLiC+r6OcJh
+	DSSGiMLyj0/0BzOVjJhdYTff77mQb6ZSL/yN9O2Q9f7VmC4r4TatecalMk2bYy84R0acm8ZPuIa
+	mGJtYVEDEI+i+YmT1REbV/JoxTvtg6fqsl1tsm8ORqWpdDmY0pWtnf6XuBOioJSQjlxQKI6DTf6
+	6EfYja6ZGB5uSRUuIRNy9BH8F3zvRUbwGSKFTBcW8uKvZJSmxscvVj9X0xhA26GhkJUMW7M3FNI
+	ZzeZm9C39IT48rxBjvFxIBWf5Hm1cuqdp3OVVAPnJqhzRKTBERkeVEmiY8TXuJwaxsC1lkfpeS2
+	5wU08kxr7Am0D/Cnj1WthrUpF6H+OHFbMvWJTTjRKtSnMzU7Gp9O3oIF8cBmK0U2JP7hTMY/rNs
+	ATT5azx6IW1t9dGoGMlRMPbK5vAttPE1mfoK2E4ecGtEhm0iKH378DV2EKQGbKBIn6lZFJHeIxf
+	X0IPFywnEUBMMAK54BiXjJhLfxk0fjwEFwrDxVjJZw0fF6bbOkyf9n4=
+X-Received: by 2002:a17:903:2f10:b0:2f0:3d6d:a089 with SMTP id d9443c01a7336-2f42c3410c9mr39467035ad.1.1796847424927;
+        Wed, 09 Dec 2026 12:17:04 -0800 (PST)
 Received: from p14s.cg.shawcable.net ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.17.02
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.17.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:17:03 -0800 (PST)
+        Wed, 09 Dec 2026 12:17:04 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com,
 	kchamart@redhat.com,
@@ -95,9 +95,9 @@ To: berrange@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 23/24] hw/arm/boot: Load DTB as is for confidential VMs
-Date: Wed,  9 Dec 2026 14:16:26 -0600
-Message-ID: <20261209201627.358877-24-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 24/24] hw/arm/boot: Skip bootloader for confidential guests
+Date: Wed,  9 Dec 2026 14:16:27 -0600
+Message-ID: <20261209201627.358877-25-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
@@ -114,35 +114,83 @@ Content-Transfer-Encoding: 8bit
 
 From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-Load DTB without modifications when provided.  That way it is possible
-for a verification entity to reconstruct the Realm's initial measurement.
+An independent verifier needs to reconstruct the content of guest memory
+in order to attest that it is running trusted code. To avoid having to
+reconstruct the bootloader generated by QEMU, skip this step and jump
+directly to the kernel, with the DTB address in x0 as specified by the
+Linux boot protocol [1].
+
+[1] https://docs.kernel.org/arch/arm64/booting.html
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- hw/arm/boot.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ hw/arm/boot.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
 diff --git a/hw/arm/boot.c b/hw/arm/boot.c
-index 1e8efada209f..9b3d3558bcbc 100644
+index 9b3d3558bcbc..da4f399a3026 100644
 --- a/hw/arm/boot.c
 +++ b/hw/arm/boot.c
-@@ -477,7 +477,14 @@ int arm_load_dtb(hwaddr addr, const struct arm_boot_info *binfo,
-     g_autoptr(MemoryDeviceInfoList) md_list = NULL;
-     Error *err = NULL;
+@@ -731,7 +731,13 @@ static void do_cpu_reset(void *opaque)
+             if (cpu == info->primary_cpu) {
+                 AddressSpace *as = arm_boot_address_space(cpu, info);
  
--    if (binfo->dtb_filename) {
-+    if (binfo->dtb_filename && binfo->confidential) {
-+        /*
-+         * If the user is providing a DTB for a confidential VM, it is already
-+         * tailored to this configuration and measured. Load it as is, without
-+         * any modification.
-+         */
-+        return rom_add_file_fixed_as(binfo->dtb_filename, addr, -1, as);
-+    } else if (binfo->dtb_filename) {
-         char *filename;
-         filename = qemu_find_file(QEMU_FILE_TYPE_DTB, binfo->dtb_filename);
-         if (!filename) {
+-                cpu_set_pc(cs, info->loader_start);
++                if (info->confidential)  {
++                    assert(is_a64(env));
++                    env->xregs[0] = info->dtb_start;
++                    cpu_set_pc(cs, info->entry);
++                } else {
++                    cpu_set_pc(cs, info->loader_start);
++                }
+ 
+                 if (!have_dtb(info)) {
+                     set_kernel_args(info, as);
+@@ -821,7 +827,8 @@ static ssize_t arm_load_elf(struct arm_boot_info *info, uint64_t *pentry,
+ }
+ 
+ static uint64_t load_aarch64_image(const char *filename, hwaddr mem_base,
+-                                   hwaddr *entry, AddressSpace *as)
++                                   hwaddr *entry, AddressSpace *as,
++                                   bool confidential)
+ {
+     const size_t max_bytes = LOAD_IMAGE_MAX_DECOMPRESSED_BYTES;
+     hwaddr kernel_load_offset = KERNEL64_LOAD_ADDR;
+@@ -873,7 +880,8 @@ static uint64_t load_aarch64_image(const char *filename, hwaddr mem_base,
+              * bootloader, we can just load it starting at 2MB+offset rather
+              * than 0MB + offset.
+              */
+-            if (kernel_load_offset < BOOTLOADER_MAX_SIZE) {
++            if (kernel_load_offset < BOOTLOADER_MAX_SIZE &&
++                !confidential) {
+                 kernel_load_offset += 2 * MiB;
+             }
+         }
+@@ -957,7 +965,8 @@ static void arm_setup_direct_kernel_boot(ARMCPU *cpu,
+     }
+     if (arm_feature(&cpu->env, ARM_FEATURE_AARCH64) && kernel_size < 0) {
+         kernel_size = load_aarch64_image(info->kernel_filename,
+-                                         info->loader_start, &entry, as);
++                                         info->loader_start, &entry, as,
++                                         info->confidential);
+         is_linux = 1;
+         if (kernel_size >= 0) {
+             image_low_addr = entry;
+@@ -1098,8 +1107,11 @@ static void arm_setup_direct_kernel_boot(ARMCPU *cpu,
+         fixupcontext[FIXUP_ENTRYPOINT_LO] = entry;
+         fixupcontext[FIXUP_ENTRYPOINT_HI] = entry >> 32;
+ 
+-        arm_write_bootloader("bootloader", as, info->loader_start,
+-                             primary_loader, fixupcontext);
++        /* Immediately jump to the kernel when guest is a Realm */
++        if (!info->confidential) {
++            arm_write_bootloader("bootloader", as, info->loader_start,
++                                 primary_loader, fixupcontext);
++        }
+ 
+         if (info->write_board_setup) {
+             info->write_board_setup(cpu, info);
 -- 
 2.53.0
 
