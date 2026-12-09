@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847408;
-	b=APKgx4+bjskvVhapv1+lP0QxAGnurf+gG97AjXUqF72zaQ768NWdASfOAUv+h43pDqr1
-	 nfhPzL8tcIJenTwWb0bQc+wmdWxkPBYHFBuAQEEWWHvpWQruAIVqawtIh3fSli9ld9sYA
-	 Qf0NpgzZTeCr0rsbfNp4IcIa2whHwTQuEZW6adReE4AdRB884MB5v5+zQ0WQ9li2Eqk7n
-	 DksfGZItcemrAENo68bWREWo/hn0JBb5mCqvjvaCl2hjtGvxuYYU7sif09fe9zMm2iZdc
-	 bSPkwpWLtwBGDizelr7d51BtrTQfkzvzAoS34sIsA2j0kybtSktE3sqltVUm5LxbUiQ==
+	t=1796847409;
+	b=JUoziqwk37i+NKZm3bhrdwh6NvOs3BgUZFaMOm5/Aw5J084nNa/jqxVjgvWpI19DO4OZ
+	 qH2yTTXQN3UxOcv5Of/3eUyJbZG2UuR7R/x2ZGx+GOWZAt+d8QPAyjF+ttsMFawfqLIyk
+	 gP/ysLvGRaOkAbnBTL8EZPOy3CpmqFpSF8huyiah2iAMAgQXYsFEYGMffiXbMYXPPO23J
+	 OMJtKWYB9l/nGErmvhjIv/2CrdivHhMRz0FqCMSirGhhWhwPFZNHCOFw3EY2pv+GVvnI3
+	 nSxQZqIspf6f7237u3Rozmoid+e0QA1uDjGskrAurtgSka7B9LPwSw+Mi4KvHt5xSfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847409;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qffBcw2XnFNxd/1mYXvqBIjMdDc+fw6jbgfRGioxHxs=;
-	b=IHnsRRuJvrAB688mi323u+Hna1FLAbut41IcgnAe7amcgcLifMkKw48SoJ1E6NutJL+S
-	 Hu8f42XYydvQdMzyKmO3g3kj5mI2mOR24owjOfeOA8HTvSZOSkfAbPe6X7xqc2BYZ1zYO
-	 Qd0wHAbU3ByLqNPRWaPlRdLEiZ9Js+NdT5FTnaU97jbCrbVGQ/TU8Jt3kOmguVQ/eJimZ
-	 kVIHFg0CA7W63IYCM4Dh8TxBLPJxsmVshfAMAQsfjXo2agnzhvuT7wwASn5B5BkzsyaJ1
-	 K2IgvkpmVrYxVz+ubIb4Nc6LRMg6rCEON2Vag+Yb4DnunYTPBGZG7a8EkIySF8L/QKw==
+	bh=0b6HKx3khhheivO0aRWRtEEFkl+KdmVojGQdS/EcMmA=;
+	b=gl1ZYFVszsHD9YhSAEKfutA3BvAK4DjoLXG8vR/wHPJeDVxIwXFLPq5XWOng6tmiSBYt
+	 Z4zw1tmvZYr7FYjpASH3fKHcZwo3f4X6mGbX4bEdVR3g6fFg/J324XKZuphO035kyXKM6
+	 JXs8E1/8bG+HpdcYclh76CBMUgpK8uzLHg0UkoqkVxaq0z5ociNtipixRCXIdYjLyogSj
+	 Hoitzm8/vlquYc0lpA+tEATSZCGINTh0ouUmmirHZ27yVfd0zLLmxAbmuNUYoQLaQKZGq
+	 hzKBO3NZX5E02zMb3qvjaM1l6C1wUOutseaM04kVLKfHm6II3ioGzjyHSytf3VwOkhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ju7gGdjm;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="Wpw/aBFz";
 	arc=none smtp.remote-ip=209.85.214.170
 Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38250606A323
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:16:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38250606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837E4606A329
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:16:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837E4606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ju7gGdjm
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f1a4443407so7094295ad.3
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:16:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Wpw/aBFz
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0918f9e6cso6488845ad.1
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:16:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796847407; x=1797452207; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796847409; x=1797452209; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qffBcw2XnFNxd/1mYXvqBIjMdDc+fw6jbgfRGioxHxs=;
-        b=Ju7gGdjmqbdVim8NApgYnqMKdTt0zf6SWljXAHjpRBbYLcwD+uhOppwyH+29e391Qf
-         KXImz9OLjNGUqtZ0j32PKcXjYLIekP01vhmck+ky1dkfrw0n7KQnKhaqXA4k9vZMbUqV
-         7pgtpf8AgqCs3a+zEqqDrReUzKYSYpKLQWbEBwtr7Oi3EW1YIRmDTsFKLyeQvdbfNVpi
-         RPA3JDIPeIVREgQuHQsaQr+w5M8C6glo00O0YKj0OeRwZvzWt7ZLHl9tV6hZrJ4/SLMB
-         uhIFfJZvAZpiUyFeTvDRMjLB9RTNrmBI099uo8xG4TMwxcdnUIgl+64SW7/OmiCyrTh2
-         OkQA==
+        bh=0b6HKx3khhheivO0aRWRtEEFkl+KdmVojGQdS/EcMmA=;
+        b=Wpw/aBFzeN6+sWu4cpguwVk2DfFKHtvldEbhaXmB3mM9md3yNttovXxLKNflvPz+hw
+         qp112sZV8SK91Sm8IUuZhgCqMQKxebEqT8hzfKUCcUpWAuUcsXpKKEykIQ7FQzRc5SGC
+         vKKmz4U9374JzOdIbVrB13cJ/QJ8V1369vy0jn9V6++76/yCo1wrSZGpFOvWOi0IEaNO
+         j2WzaT3ma82J4SpdiALkJY5H+obGu5smnSXyWQFePry4zue7z48deVpuYamk3zwJf/2C
+         pJ2rsNec1slkr6G7e+5bKQqT5o4+WkkobzFI1XXqNlciDHeCxbCB9nLbAu3D0WIcfQNy
+         f6uQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796847407; x=1797452207;
+        d=1e100.net; s=20260707; t=1796847409; x=1797452209;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qffBcw2XnFNxd/1mYXvqBIjMdDc+fw6jbgfRGioxHxs=;
-        b=tNrrVryKLS2UTeEKvvH+P791TbGWyPQu9DGdpR/uuUUG/VtsxZ4P+iTMfQLl/UL+cS
-         75jLBZUicNaNmQm4G0XshSvmVcTfLeyxBugo9dl+0+Nq7XqapvNVtGIi7ripdJuM+k6V
-         cNRrUkn87CPvH450/WGBZkh/L/8NKOImC17XxoXjghRt2ZmKLnATKkxgmi89IsKPYs50
-         WZGbfxuvCSIeqKH4eR+1TWznVsBjUWXOpSGR0Ax15vwbUTb0KPQ5YAaoGOzuvDRupkPF
-         +r+7IooaDabTQGMTqDOiWpaajopT+0MbubHK/btEJ+gkAeISsVuWNZJ7iY+NTvT6L3vx
-         KhVg==
-X-Forwarded-Encrypted: i=1; AL+hErEnlNzYDwEtx0jktZVU3WDnfwhEOorwm87RHXQSKe2P6/KiWYezQ1Hpcm8/Y+ue4rJ2SNQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqee6PW1YexoN9vaTKk2QVSvssjMrV0gEFz8LYFKVMKoNptLVf
-	DT8H/8T/lIezThA9nfuhtx4v84i9JJT+IwXGQWBot5pawAwntaJ162KrZTkKhlcWsSM=
-X-Gm-Gg: AZFdTZeCvop7USyCBmFrg1dlpukMa1YZzTGjkGsc7oK7V1oSGnPca7rHzhjHY29OiBf
-	lXR19sZPKDc85+P+JuyBBjvsV/FQq7V7j+nOcRJs0vu8RAOIzur7ngcs0FzDOg4nfaI2iQIGcng
-	AD044ALk49dmFvlwtKV1dMuU9GWAfVatgqBBbNYhuXOsFM8IDCvv3EE9QrapCP8hCWmv0MwQ5M9
-	iipywCmgZjMAHvw4fEJ2C9lKDKvaUq1MA1vqd35AYouLtk3U72cjjki4g2c1aa1M6sRDFJBwQ+n
-	XGdfpGjSaUllJrpkh8PaatHHKOpeb/jJcaQv+XN8VPIhb8PTiyKB8wvfMFOIeVqdrPoxIDt4d3b
-	kcH19ccOKniRh16opEBjMiGdJCzoTVI/SXRrjEsYL/ORuMid7PFtW4zBAQqOCphB9opSkAjItRp
-	GcfCPPzMGOSIKlpZu6yJkVW0WZSSrvtuDY5XPjI+RQrVuhDU5sMn7XIvbbKRqmTb2fTPP2urZ8r
-	ZHJwDbjbF8bbFBTUVuFfPJ2RAfg9bIGIu0LENus4qLDnBqUliGCnTVtENjeSYwlyg/w45j6Yg70
-	982LU5DjEW1Y7e147QMAk8AJviDklQ7BoZcSDZoVAH/pKrvbBlBOFQPb
-X-Received: by 2002:a17:902:e551:b0:2f0:4a4f:635 with SMTP id d9443c01a7336-2f42c599efamr42305645ad.49.1796847407544;
-        Wed, 09 Dec 2026 12:16:47 -0800 (PST)
+        bh=0b6HKx3khhheivO0aRWRtEEFkl+KdmVojGQdS/EcMmA=;
+        b=SUhGrySbNpHWyItgZ49bX7LiV01BhGc8EvTrX/olnygPQUbmmBG6HdOCuusfEHxAzr
+         viFl/oRqMiLq0sR7ujpL9wKhNUTGCGlfKl9liGdSsXp82Q+54h3Xg+mXL/MsK7rAfF4k
+         lpdDMUdM9amtf9hiSoLMH84bWXPnDmfZw6J6UQJJzV1sr7ZIdKJHb1Qe++mIlrd+aIZ6
+         eDZK0HcJCFfF5SHPiCU2hEPloGs4uGnUCMHVDljwiBiXI70lFMR71FeT+e/SXL4ibf1N
+         ZR0wU5LAavb6sPN8xjW3BZHvR4D9eFU99ITQIYt9Cna0j/EPRXMbG/1b6+NP2ILt35B3
+         Vh/w==
+X-Forwarded-Encrypted: i=1; AL+hErFZBK5d2onfl+6LDhFY6uFH8dnugoCdWxPNEMlQnl/XUA+dvyXDpU4ZGa1WZYa7Bpq/ay0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBYc6F4+Rb/RTKuRJ3Cgh+yIIw93izhlatn31IdOFO79WRRwXj
+	1ifpG22FimjfuWfrIKNTa04yIOIIFzc2lSmjNKZNE0jA5e4aL33qEY5kFeqlSK5Ztsw=
+X-Gm-Gg: AZFdTZcbbjFA9kB4Q/hQyMFsafa1To0TOmTJctggvzg9mZ6mZpt0MFnC94ib6cQFDRN
+	TQdfsWRSsA3M1GsBEvbGTVB47dXdBeKhiXfjHk3rx9kHD8Xu9k65iq26GJ4XDYkNPhClKNz2nsh
+	K/aIxav9x3A5/L/ClXco1hwdEibS0PQngtxl8/CEg/llYXyldiFoLj0xkS1SuzXbaHBAQLj5nfn
+	2v8qNqzO+HhWjFfBKSrHNzL5iYpjv4XEIuuJi0aMvfrOesKRKmBkzFjtOPSmHTBhVFE8WLZ4cmI
+	82MYex1RHAGe58edsBfR8fTGLmbvw/dEQQRuR66boIp0RBSyyMnuUnEAgXTzY4p+f2vEVc+zuzo
+	cVJjN4BwyY6KzU1Y7aDJ4FySTaLxnqrM5divz18PJ1ae3MGMChzMsl+Xbs/oE6QzAOoLkCK1RoM
+	E3QE5B0ihPMD7Wy8uN/jnmtxDj9ZvM/v/yKsKJsL3Y86H6XtqNZNiI0jKG8ukIahOy6F1neXWAK
+	k4nqUm5F253MT2I9wbbLrcUXxIH6bTbRPju/KMF/NIrG6X9nL4PGDW+WYjG1jk+JVV9NOvJghX/
+	EgmjVJ96ZgvR3hv3FG6NoGhByC8kG+pD+jjiEY3E64u0kLJQnsqHbEY=
+X-Received: by 2002:a17:902:ec85:b0:2f0:4dea:d2b9 with SMTP id d9443c01a7336-2f42c53835amr39146925ad.28.1796847408824;
+        Wed, 09 Dec 2026 12:16:48 -0800 (PST)
 Received: from p14s.cg.shawcable.net ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.46
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:16:47 -0800 (PST)
+        Wed, 09 Dec 2026 12:16:48 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com,
 	kchamart@redhat.com,
@@ -95,9 +95,9 @@ To: berrange@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 12/24] target/arm/cpu: Set number of PMU counters in KVM
-Date: Wed,  9 Dec 2026 14:16:15 -0600
-Message-ID: <20261209201627.358877-13-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 13/24] target/arm/cpu: Don't read Realm registers
+Date: Wed,  9 Dec 2026 14:16:16 -0600
+Message-ID: <20261209201627.358877-14-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
@@ -114,160 +114,32 @@ Content-Transfer-Encoding: 8bit
 
 From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-Add a "num-pmu-counters" CPU parameter to configure the number of
-counters that KVM presents to the guest. This is needed for Realm VMs,
-whose parameters include the number of PMU counters and influence the
-Realm Initial Measurement.
+The host cannot access registers of a Realm. Instead of showing all
+registers as zero in "info registers", display a message about this
+restriction.
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- target/arm/arm-qmp-cmds.c |  2 +-
- target/arm/cpu.h          |  3 +++
- target/arm/cpu64.c        | 41 +++++++++++++++++++++++++++++++++++++++
- target/arm/kvm.c          | 34 ++++++++++++++++++++++++++++++++
- 4 files changed, 79 insertions(+), 1 deletion(-)
+ target/arm/cpu.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/target/arm/arm-qmp-cmds.c b/target/arm/arm-qmp-cmds.c
-index 1c2f31db0d30..635ac2168b58 100644
---- a/target/arm/arm-qmp-cmds.c
-+++ b/target/arm/arm-qmp-cmds.c
-@@ -77,7 +77,7 @@ static const char *cpu_model_advertised_features[] = {
-     "sve1408", "sve1536", "sve1664", "sve1792", "sve1920", "sve2048",
-     "kvm-no-adjvtime", "kvm-steal-time",
-     "pauth", "pauth-impdef", "pauth-qarma3", "pauth-qarma5",
--    "num-breakpoints", "num-watchpoints",
-+    "num-breakpoints", "num-watchpoints", "num-pmu-counters",
-     NULL
- };
+diff --git a/target/arm/cpu.c b/target/arm/cpu.c
+index dde03ffdd6fd..9d0bd8421e69 100644
+--- a/target/arm/cpu.c
++++ b/target/arm/cpu.c
+@@ -975,6 +975,11 @@ static void aarch64_cpu_dump_state(CPUState *cs, FILE *f, int flags)
+     const char *ns_status;
+     bool sve;
  
-diff --git a/target/arm/cpu.h b/target/arm/cpu.h
-index dfabcfc5eda1..f36a9678a8cb 100644
---- a/target/arm/cpu.h
-+++ b/target/arm/cpu.h
-@@ -1207,6 +1207,7 @@ struct ArchCPU {
-     /* Override the default configuration, only for RME vCPUs */
-     uint8_t num_bps;
-     uint8_t num_wps;
-+    int8_t num_pmu_ctrs;
- };
- 
- typedef struct ARMCPUInfo {
-@@ -2166,6 +2167,8 @@ FIELD(MFAR, FPA, 12, 40)
- FIELD(MFAR, NSE, 62, 1)
- FIELD(MFAR, NS, 63, 1)
- 
-+FIELD(PMCR, N, 11, 5)
-+
- /* If adding a feature bit which corresponds to a Linux ELF
-  * HWCAP bit, remember to update the feature-bit-to-hwcap
-  * mapping in linux-user/elfload.c:get_elf_hwcap().
-diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
-index a34de3d2947c..42383cb22431 100644
---- a/target/arm/cpu64.c
-+++ b/target/arm/cpu64.c
-@@ -764,12 +764,53 @@ static void arm_cpu_set_num_bps(Object *obj, Visitor *v, const char *name,
-     cpu->num_bps = val;
- }
- 
-+static void arm_cpu_get_num_pmu_ctrs(Object *obj, Visitor *v, const char *name,
-+                                     void *opaque, Error **errp)
-+{
-+    uint8_t val;
-+    ARMCPU *cpu = ARM_CPU(obj);
-+
-+    if (cpu->num_pmu_ctrs == -1) {
-+        val = FIELD_EX64(cpu->isar.reset_pmcr_el0, PMCR, N);
-+    } else {
-+        val = cpu->num_pmu_ctrs;
-+    }
-+
-+    visit_type_uint8(v, name, &val, errp);
-+}
-+
-+static void arm_cpu_set_num_pmu_ctrs(Object *obj, Visitor *v, const char *name,
-+                                     void *opaque, Error **errp)
-+{
-+    uint8_t val;
-+    ARMCPU *cpu = ARM_CPU(obj);
-+    uint8_t max_ctrs = FIELD_EX64(cpu->isar.reset_pmcr_el0, PMCR, N);
-+
-+    if (!visit_type_uint8(v, name, &val, errp)) {
++    if (MACHINE(qdev_get_machine())->cgs) {
++        qemu_fprintf(f, "the CPU registers are confidential to the realm\n");
 +        return;
 +    }
 +
-+    if (val > max_ctrs) {
-+        error_setg(errp, "invalid number of PMU counters");
-+        return;
-+    }
-+
-+    cpu->num_pmu_ctrs = val;
-+}
-+
- static void aarch64_add_kvm_writable_properties(Object *obj)
- {
-+    ARMCPU *cpu = ARM_CPU(obj);
-+
-     object_property_add(obj, "num-breakpoints", "uint8", &uint8_type_info,
-                         arm_cpu_get_num_bps, arm_cpu_set_num_bps, NULL, NULL);
-     object_property_add(obj, "num-watchpoints", "uint8", &uint8_type_info,
-                         arm_cpu_get_num_wps, arm_cpu_set_num_wps, NULL, NULL);
-+
-+    cpu->num_pmu_ctrs = -1;
-+    object_property_add(obj, "num-pmu-counters", "uint8", &uint8_type_info,
-+                        arm_cpu_get_num_pmu_ctrs, arm_cpu_set_num_pmu_ctrs,
-+                        NULL, NULL);
- }
- #endif /* CONFIG_KVM */
- 
-diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-index c8a821d7fab6..572d0e294b1c 100644
---- a/target/arm/kvm.c
-+++ b/target/arm/kvm.c
-@@ -1025,9 +1025,43 @@ static void kvm_arm_configure_aa64dfr0(ARMCPU *cpu)
-     }
- }
- 
-+#define KVM_REG_ARM_PMCR_EL0            ARM64_SYS_REG(3, 3, 9, 12, 0)
-+
-+static void kvm_arm_configure_pmcr(ARMCPU *cpu)
-+{
-+    int ret;
-+    uint64_t val, newval;
-+    CPUState *cs = CPU(cpu);
-+
-+    if (cpu->num_pmu_ctrs == -1) {
-+        return;
-+    }
-+
-+    newval = FIELD_DP64(cpu->isar.reset_pmcr_el0, PMCR, N, cpu->num_pmu_ctrs);
-+    ret = kvm_set_one_reg(cs, KVM_REG_ARM_PMCR_EL0, &newval);
-+    if (ret) {
-+        error_report("Failed to set KVM_REG_ARM_PMCR_EL0");
-+        return;
-+    }
-+
-+    /*
-+     * Check if the write succeeded, since older versions of KVM ignore it.
-+     */
-+    ret = kvm_get_one_reg(cs, KVM_REG_ARM_PMCR_EL0, &val);
-+    if (ret) {
-+        error_report("Failed to get KVM_REG_ARM_PMCR_EL0");
-+        return;
-+    }
-+
-+    if (val != newval) {
-+        error_report("Failed to update KVM_REG_ARM_PMCR_EL0");
-+    }
-+}
-+
- static void kvm_arm_configure_vcpu_regs(ARMCPU *cpu)
- {
-     kvm_arm_configure_aa64dfr0(cpu);
-+    kvm_arm_configure_pmcr(cpu);
- }
- 
- /**
+     qemu_fprintf(f, " PC=%016" PRIx64 " ", env->pc);
+     for (i = 0; i < 32; i++) {
+         if (i == 31) {
 -- 
 2.53.0
 
