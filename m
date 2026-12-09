@@ -1,102 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796838901;
-	b=CRNhtR1Dw2vT+ecpKYPrT4wJ12FRMHQT/T86TIYcfjoxbZ8tj+X0B9dy4pfXAEeWW7pm
-	 tzbLG8JuLXjSiqvi0RMRX0gBEqM86e+JyqY8v4Csqv07Ye6lD5iLh8i6J4ypfUrbssyS3
-	 dGVwTGh1RuSfkA7+sqgPmyWqZ+EFP2OQiE2r5KCxf/8T3sm7/PyNuPNbDg9M/K5PusDIq
-	 3LucWkyIfJ/5KL+mqQhHOqztQv3V/Aj5G3g5VQwkBwZjk9U4CqHYG5GpZXTjgdV/lnbs1
-	 /USC2AoclxzNdD81O7/wi0U5sX1+zZs7dxS9zOGLL5VahFynRQC10mc7JFIF4N/Wtgg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838901;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=56IR44rqrEQ8JuD2TeTaR5YOHIwMTIT6W6/faLNHgqo=;
-	b=jP1eh+gZPUym9G5vMDh1AQozBygXZ14Iq2q+dRjWqxlW7VDi4HOSRnKrcLQWCtEtjSAF
-	 0b+LImb/OBIthMoQAAihydJOdOMK72ZKIUsD7jZElTqJZcGYRlSiKWegYMgMKDWj2bU0d
-	 DUUiLU0r1wv7IZqWndFY30kYD7X9lrpQ0wM9ookApvDu4c0KY/ouZ4Wm3TO10SP9cRfG2
-	 2O8lTKp4RiO6otRiLeMzY3qc1vvx3pA7lOM7WZmepwprVQFeK3KqN5vef2KWmpWLMYSBO
-	 CDkFzairFzQJmBEM//h4DlQS/YjysMzEiOarLA+ZlzJGvfOOi8ll9hBJrgNy7JJwRSQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vfl7MlzI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796841274;
+	b=UZjnUoo7Eh5MRc7qMrH+QjdsDZGCi/XcNnC9QVTZT+VLSOMU61Y0/1D7GGO7BEhwy9CE
+	 dfhtSaqzuvZHj2xmvp4CALj/p72aChMY+YLSHRJ3ruZAWiDLengr6Uecguvirq+Db5mj0
+	 C6yRUXQdhWLUO7GMRDiRPC0sy/O5i3G1wEi4SFz95CcbxOgd1HI0eId3JPHfnR7KlFzIg
+	 JnchRvvJyRIBCyTL1y9paCNUGd3F+NbNnH+8rrjzm6MTPIIaohztigrES6EXhQXqdCt6F
+	 UzKFcARpd7q6kVoxlSolqHMXKb/XvOhl+C5+VlGIYFNoPdW5MgTEpChq+RtiYhNl1+A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841274;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ix9fZ+PVSQTgt02VukzjJkdJJVicW36VgwGxZwOTtlY=;
+	b=kjTgF5bqLvOv4GuQRK8uyhYstiWP5wgTiKx0Dp6DP0ubuUgk3gLz+sDO29T3sHIxva3T
+	 zRamTCztjfc0CjcuPeWr/S27Dz/M/2oUnU98Ghvxzn//E4lhuhdVzdIMd3RJi41qma6rn
+	 gjtPiNU+fOf3+aY9TYzzz+eFvD9Jyvjua/oUp+kdv/sqy+KZRF8zjqNzkeLnA6vcLspeS
+	 yknmX195tiV2v/ArkZuq3bKPiCN7vsfVGjydSHYTKp0ggWK3p2Agrhs475cE4gixLu3pl
+	 xf5+0UH+GwvWeG8gCnijNEMxVEWTu2K/5+14bKlvkeEsXUyjydrbfNTXW0XatI69XNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=de.ibm.com;
+	spf=pass smtp.mailfrom=de.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GAKU17ZT;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C15606A329
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 17:55:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08C15606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667CA606A31A;
+	Wed,  9 Dec 2026 18:34:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667CA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=de.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=de.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Vfl7MlzI
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c54f99933e8so195146766b.0
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 09:55:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796838899; cv=none;
-        d=google.com; s=arc-20260327;
-        b=l1Jn+a/mwOOPHb5qrqP6iYHab2WQSSLNOfpzMpL/7Xq97xgSL1fel/ZFymvW3719SU
-         IH3SOypmht8xwbpZl31EStV1N239zUYmvBpFMPhI1t6JTkmS+nS/LVcW5HhCnTtjOPfg
-         FJnQdKqr+woT/pRZ3CFeMwc1sEisYcD2iTRicsHwgWYfYMaXO+fYIkZ05/QMzQyT3Z2X
-         mlJZwjhdW98+9jAWxE94JlUTX5dwFqCv3Xj2kT//Rh/kzOv86paKvn1xQu1pbLWFw0vv
-         h/GGX3W+tlDqA2NtIMgFYkcOgGOFik33mJNWrnlXwjpDGFV28LFb682bOtOAmexcN9RM
-         v07Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=56IR44rqrEQ8JuD2TeTaR5YOHIwMTIT6W6/faLNHgqo=;
-        fh=nUWM/5ytldM/K05XC4iAj/iBeaPQl5FvMis/h3vhye8=;
-        b=ePz8id/YRF6BTmSjuQCSJlZu8zcND5MjR5T4ehhDaa+a3/35VI7aVC2JfR0xsISruQ
-         /Eeaagyn7JyNadHljV473/gsXynX7IgLc6rRjJKoVXRaUD+tjGbnD7MYlgnb50PZYRq9
-         D3LwqePWrW/YBa85l6CjnX6rYJkztoCZ8jK1rb+1Cm6I7Af2ErEUV8J5Zrpp28d7CHf9
-         34/ZUav7JyNLnjuXHVHkK6o3bjhLdnvdg9u0dJmANwCAJRxFnG5K3cjWD+tmSlN47y+U
-         A/FVynkn3ztpsjkE6tty95QpUlFbljXxKIEQXKCdCBD+2Fuh/Q3ck8uC74EAXrHsS/ti
-         ut7A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796838899; x=1797443699; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=56IR44rqrEQ8JuD2TeTaR5YOHIwMTIT6W6/faLNHgqo=;
-        b=Vfl7MlzIH1LFyK5ZnJ7yxN4G1B6KjllavLURWSiMtJUhV9/pgU5rO14XeclerA89uO
-         47weJ1U9qwmJnNIiM1HU6G0xwkkJztpQB1W89ZGh2d/3vUStcYC584HfGVXFAxxBMwes
-         eoAc2HfXD7Mx14CmAatnLR+TovBpqEucOG7fYrNA1Dnyksf8CaFR51X0XHY9iPmF7fv4
-         yIKLgn27OeiNGer54YrvPVo/nNZHCCRaRYeKThN5Et2Ql1fAI374jiKLn17Yd2UGlCFY
-         ZzrD5U6VBY+uzjauplj7NtNJ6i6AxAZWPd9ZPZDXXcKvdS31a2Xj08DrGWRlLoz8lFJg
-         u2cw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796838899; x=1797443699;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=56IR44rqrEQ8JuD2TeTaR5YOHIwMTIT6W6/faLNHgqo=;
-        b=PIz82JQOFiX8eawU8l6ouwU8U0NvnDY+a3LVrsemApBU/ei4uvCp89c6FXKpO2115p
-         qKIiC9W2Ailujnd0OTGXmbGKPlVobl+P+OwgJjLUYSL3qwSahwDE1xPGE0tK96ofhHT1
-         oZUjrFy8UqonEgmaxtFwlK+R23qIkMHQul2VFuCKlUznapSGlrW3v6u8sP+vyyHX3w3O
-         rzX38wSWtMiDtQOP0kX8an7i3iLMM2ebXyaBkhDqO5d9eSP9ePJhgxlz91uy4hyZrRo/
-         HxGyXirc5kVhDys2OlDUh7MC9nR6OwogRAW7WbtSrBnAfDcKLr/ccUJhsX5KJgzZwtNT
-         sUMQ==
-X-Forwarded-Encrypted: i=1; AL+hErHrs4+en6T1LAPLOC9LD9yk4rbQMichyZKZGHh33nuoh0PTI2E9r14mZnzrbUFV5K2HKhA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+DuRsCeQLtzkLpPItDijcD10/Zeod4+f5Wc767CRMjndYRtl2
-	+3habZenGcQ0GfaQrwkiO4t4zDTWWJHwBrBAfTOhNi1eFGb4tAvg7ptMVrS0VkWCtYG/htBSJ6R
-	32zlgpUJIl1wA6lKg06Hg03wG9S5yRsQ+aOVKsBrT
-X-Gm-Gg: AZFdTZeHwnNOCRyLLi8CmpL804J8nPigpas84vb6M3P9UqaO6G3nSmyg1xqWk9Fb8RF
-	g/CzyQFGVsJRudFoJiDmVSyyt6SvZ2xf6FpxEvaEpdCpDTuEvwOuJRWrO0sbnFth2OL7AYp9mpK
-	U2Uec+UmX7CNik8149SiM+F3uv80FaSwx2fHMJdTrX3HWjzeiWgJTvpxj0aERRoBvjh1EJOryco
-	w35X0w2OBOkqNxJmV5YPJRBdBKmdbPhSwo/HxwZMg01K/v+QeBjACcvsmE1SzrwU6sd87nlujQB
-	KuTHh/S7FkItLAcCiY8R+YLi66iHXAbZvulmH0OTJYOYeylBXHViVOV+yTgRaBm8VzzD4OnWJbZ
-	ZlZ1aoKBIMe/PHUtrBgZup+jaUOGXXRtZYFOpPz7nq1Itb/4fq9Tuar70siI1BPasjOAgpncXTJ
-	hUqDUV6HFC0KZliDKFgec6j+BgAWA6NKEX6Qbv3/4RtVPbrwo957TKghBpPjcH8aWs9Y8/5QPID
-	BoHoUBnyDIQjOvchKzPlsQ6/eD6w3XraQ==
-X-Received: by 2002:a17:907:934e:b0:c50:79a1:2a9f with SMTP id
- a640c23a62f3a-c5596244316mr271070566b.38.1796838898980; Wed, 09 Dec 2026
- 09:54:58 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GAKU17ZT
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUGEp1844539;
+	Wed, 9 Dec 2026 18:34:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=ix9fZ+
+	PVSQTgt02VukzjJkdJJVicW36VgwGxZwOTtlY=; b=GAKU17ZTxcNllho6IdhOuM
+	hfh+jAaW6iDJkF7+7lPpPHOu8JL8kc4yFeYxpWfcTByZ5NfZm3e79hvPsR075ce0
+	a2+5vBByinaA/Z/vU5tgyOIqfEGANly2w6yNE7LkaCQZm6yK63nDuuvFCuSbm1Pt
+	dN5Veun7CC7RICuWse0tQFm/3GBGaQJBrbZY23Pi76QKEs1aaZ4RbyIjFYSTbjoK
+	X3zbiPc3S/liHoMSrhnofnJu9kONhMUsUo6u9vQ5KEWe74Y2SdvmqhnGHc05ED/S
+	jLBoLu1yR2p9LJe/To6CV5M2SdCH2mnQUBu1GoSsUx8LGcJDfHl/vTY8+rwMR4PA
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qw86w-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 18:34:32 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9GV1sX656041;
+	Wed, 9 Dec 2026 18:34:31 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jes84ky32-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 18:34:31 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9IYTa354329854
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 18:34:29 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7E40D5805E;
+	Wed,  9 Dec 2026 18:34:29 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4335058052;
+	Wed,  9 Dec 2026 18:34:28 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 18:34:28 +0000 (GMT)
+Message-ID: <23ae8931-1428-476d-8a4f-dade337ae892@de.ibm.com>
+Date: Wed, 9 Dec 2026 19:34:27 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -106,122 +85,83 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-10-jthoughton@google.com> <sashiko-outbox-259234@kernel.org>
-In-Reply-To: <sashiko-outbox-259234@kernel.org>
-From: James Houghton <jthoughton@google.com>
-Date: Wed, 9 Dec 2026 12:54:21 -0500
-X-Gm-Features: Aa3M54pCYXiDLJBQrV4Ml3gTPukSUT2SJWN0QzkNzyhqTSwa-NxLLKwaMAuj3Dc
-Message-ID: <CADrL8HUMn5RMdTCUM_yE=HpqLp=uzgncmdajX-OikTw70vLBbA@mail.gmail.com>
-Subject: Re: [PATCH v3 9/9] uaccess: Move the NULL mm warning out of line
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Laight <david.laight.linux@gmail.com>, 
-	David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
-	Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>, 
-	David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/5] KVM: s390: Even more fixes for 7.4
+To: Claudio Imbrenda <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
+        nrb@linux.ibm.com, gra@linux.ibm.com, seiden@linux.ibm.com
+References: <20261207170946.56593-1-imbrenda@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@de.ibm.com>
+In-Reply-To: <20261207170946.56593-1-imbrenda@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: wtotK64XANZYuhjo7-Fdgz43k7xp4bBx
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2OSBTYWx0ZWRfXwpbj4Q3cV4Di
+ 9D989t4fZ9uDxFD0aVEdG8cfj7YIxyFGJyBB7AWfQrUz4axYdL1LbfWd+wBsh1wrFZX4JB3mZT/
+ tRVOyE8XquySoeieR7PuPS8hc5CU/u+W/uoCkimwINYMWh8E99u0mzlTYgSpo2alpZ+6Xd2ogcg
+ sNfMzPOxxJ+XUa9Nbe7nlZE7lYYbt3VVZaHAc+/agXwdhaZqeiLk3hN+DyQhBoupCCFEpSTT2EC
+ WnC2oyjtHAxyQLdqUe/85aiqYNmQ3ZcAtyYJYW+nI1SE6yOg04A+AtwAtF2zPBV70k2cUYsC6cn
+ zbf/YLIJhlkaYW70KmVYz3NAnD+8w1wQGCzElR4sj4CxGwDfLjXpqMCnvO4k1Q/aznkfzu9lac9
+ 3eNUmaIl1Qvxw29lxobB/KxQCwVif5TqFvRsSy9adFYZglHkeY7l8KDcjxEOuN0RJBaAfC0vEmM
+ Qy8KRIBamFax2p+TqVg==
+X-Proofpoint-ORIG-GUID: wtotK64XANZYuhjo7-Fdgz43k7xp4bBx
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2OSBTYWx0ZWRfXxdQfBWiJma7x
+ lIYLHuD7i7XIvBxc8ZpktQGsJadiNm6rQs+cgubyHTYCC3ORFo+PjQBdDAqcB6mTLLkot9Da52B
+ Gd8YL2xN7tSp5DqIUA8sg30nd7ltu1g=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b199f38 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=BbGjsJSve2LkX-SmnBwA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090069
 
-On Wed, Dec 9, 2026 at 12:05=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] uaccess: uaccess_without_mm() calls empty exported helper under
->   CONFIG_BUG=3Dn
-> - [Low] uaccess: uaccess_warn_without_mm() lacks noinline and can be
->   re-inlined
-> --
->
-> commit b9e25d48705306c9b8e1e4c4d2f6844e35888624
-> Author: James Houghton <jthoughton@google.com>
->
-> uaccess: Move the NULL mm warning out of line
->
-> This commit moves the WARN_ON_ONCE() check in uaccess_without_mm() into
-> a new out-of-line __cold helper, uaccess_warn_without_mm(), exported from
-> lib/usercopy.c.
->
-> > diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-> > index 067f919e47321..bb8f5a111b3f4 100644
-> > --- a/include/linux/uaccess.h
-> > +++ b/include/linux/uaccess.h
-> > @@ -25,9 +25,15 @@
-> >   * that keeps user addresses belonging to a specific mm must check
-> >   * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
-> >   */
-> > +void __cold uaccess_warn_without_mm(void);
-> > +
-> >  static __always_inline bool uaccess_without_mm(void)
-> >  {
-> > -     return WARN_ON_ONCE(!current->mm);
-> > +     if (likely(current->mm))
-> > +             return false;
-> > +     /* Warn out of line to keep inlined user copies small. */
-> > +     uaccess_warn_without_mm();
-> > +     return true;
-> >  }
->
-> [Severity: Low]
-> Does this regress code size on CONFIG_BUG=3Dn kernels by emitting calls t=
-o
-> an empty uaccess_warn_without_mm()?
->
-> Previously WARN_ON_ONCE(!current->mm) expanded to a plain condition check
-> with no call when CONFIG_BUG=3Dn.  Now every inlined user copy emits a ca=
-ll
-> to uaccess_warn_without_mm(), and lib/usercopy.c still compiles and
-> exports a no-op function and ksymtab entry.
->
-> Gating the call with IS_ENABLED(CONFIG_BUG), like copy_overflow() in
-> include/linux/ucopysize.h, and wrapping the definition and export under
-> CONFIG_BUG would avoid this.
+Am 07.12.26 um 18:09 schrieb Claudio Imbrenda:
+> Builds on top of my previous series "KVM: s390: More fixes"
+> 
+> When the guest is using CMMA, only allocate the pte tables, do not
+> fault-in the memory at the first fault in the segment (1M block).
+> This fix was postponed from the previous series because it was not
+> ready.
+> 
+> Fix a few other small but important issues, including some races and
+> stray bits in page tables that were not ignored as they should have.
+> 
+> 
+> I am afraid this might not even be the last series of fixes for 7.4.
+> 
+> v2->v3:
+> * Fix handling of storage keys in patch 1
+> 
+> v1->v2:
+> * Perform top-up of the mmu cache before attempting to allocate the
+>    page table for a cmm first fault
+> * Explicitly compare the table type with TABLE_TYPE_REGION3
+> * Minor improvements in patch descriptions.
+> 
+> 
+> Claudio Imbrenda (5):
+>    KVM: s390: Only allocate page table when cmma is enabled
+>    KVM: s390: Fix race in handle_essa()
+>    KVM: s390: Fix race in _do_shadow_crste()
+>    KVM: s390: Fix _crste_fc1()
+>    KVM: s390: Fix dat_split_crste()
+> 
+>   arch/s390/kvm/gmap/dat.c     |  1 +
+>   arch/s390/kvm/gmap/dat.h     |  5 ++++-
+>   arch/s390/kvm/gmap/faultin.c | 27 +++++++++++++++++++++++++--
+>   arch/s390/kvm/s390/gaccess.c |  2 ++
+>   arch/s390/kvm/s390/priv.c    | 34 ++++++++++++++++++----------------
+>   arch/s390/kvm/s390/s390.c    |  1 +
+>   6 files changed, 51 insertions(+), 19 deletions(-)
+> 
 
-Reluctantly... okay. It's a small extra diff that I don't like, but
-sure, I'll add it in v4 (unless someone tells me not to).
-
->
-> > diff --git a/lib/usercopy.c b/lib/usercopy.c
-> > index 9146c729c47ac..3d547ecb74df0 100644
-> > --- a/lib/usercopy.c
-> > +++ b/lib/usercopy.c
-> > @@ -26,6 +26,12 @@ unsigned long _copy_to_user(void __user *to, const v=
-oid *from, unsigned long n)
-> >  EXPORT_SYMBOL(_copy_to_user);
-> >  #endif
-> >
-> > +void __cold uaccess_warn_without_mm(void)
-> > +{
-> > +     WARN_ON_ONCE(1);
-> > +}
-> > +EXPORT_SYMBOL(uaccess_warn_without_mm);
->
-> [Severity: Low]
-> Can the compiler still re-inline uaccess_warn_without_mm() since it is
-> only marked __cold and lacks noinline?
->
-> __cold does not forbid inlining (and expands to nothing on GCC when
-> CONFIG_FUNCTION_ALIGNMENT > 0 without -fmin-function-alignment), and
-> EXPORT_SYMBOL() does not prevent direct-call inlining.
->
-> Under CONFIG_LTO_CLANG on arm64 or loongarch, where WARN_ON_ONCE(1) folds
-> to a single inline asm plus ret, or for same-TU callers in lib/usercopy.c=
-,
-> re-inlining would duplicate __bug_table entries and defeat the size
-> savings.
->
-> Adding noinline to uaccess_warn_without_mm() would guarantee it stays out
-> of line.
-
-Thanks, but I think __cold is right. If the compiler wants to inline
-it anyway, that's fine. There's no real need to override that decision
-IMO.
+Thanks, queued on kvms390/master.
