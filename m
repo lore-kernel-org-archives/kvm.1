@@ -1,70 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835270;
-	b=DdNH4JmlXCRdggg30tRMUH8ZNr8YDWNLsyTTw0tenKtb1ZocBwHaEEjl9hhQ1Z+CXbKi
-	 xRaJFVytrnoD2WbShWekJXVbyjQRfKlY5ULTjk1DO4OezKD1JJch7ZpG6aX9AIzRwtsM6
-	 kpHDi4TSyexg+45pMn7+4ACQ8wjv0zkbYLHezWbszcjLiWIpC1lLcdH4hv0DExT+3d8q0
-	 tMsmkZ3g9a9MCRN5KNVaZpT5IWZUxGunoI9teKswKfjhE4/pNqdf2wPi8HpeYNS2Nrb2M
-	 /mfYjKEpTDWilQsKkO9DaAaKkLPh7zrHkBhqOCR2iHd1eam72jjCZFENiibR9f2QR2Q==
+	t=1796835305;
+	b=UM375S6CIJq5yEuwYej/q0tRARvCG96XMpBaU9eGpxf6X5kJ2VjrUDcUN+zr9NMU01t+
+	 vM+Rk5SImCYpFMvak1nzf6I4CPJ476VGEK7YXFmByRv3fDtk+c5EmHqRenknSqkxWxk/S
+	 bojqnfmqJBNMFQXNxJoKCbg98DTg7SbH4VTKDZayxDtfWIzNaGqvbIfSq+XeJal+VNzU9
+	 5lv1Wb2sczm4pZe8zxt/kUMt2JEhUVCgVGbHaShN8EKAkhMUBdMNPVHglIrVdEaxgwCCW
+	 RORVVR+ODvtylCz5D/OTVnNBgkwgnBygN2letQDWM4VeY6Z1fdg+fI1xZpwbC1Gg5ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835270;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=d3LTvYt6vWtRRuGSA60XLQOj1VcDzAxGlSPdDA3hRdQ=;
-	b=Xaeih5jnBGujFvG/DIBF5bStj06ThGNFe9NggZslOISdYDK65hagB8eUMhwcBciMBuaB
-	 D7hsPWZ2Whv5+axkGOXcDix9FMxpeSeYK7odxdSLuZetZQFs53vA32r8K38sRW/UJ02RM
-	 cqRhHTkz6bwzC3JeXsZ7UW8huBpVniOUlNIq1+5TizVInxp7S6nU3/vr01j4KbaG+LY73
-	 eXeAqawKL1kVrHAmA3Cdczu9PQJhT++F5u5NtKfD6uvRAwM3dwo120vWQKgS99cOQduqZ
-	 VFG4ZLU6W7xa44J5tCIcJcNj0Mb3cJCPVeIPEyY550+MoWocxZa4uQKLvqCcDQYoJhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835305;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=KhSDmhMQGaH19MC6uenIn0G7Yto7O537rbJgRMxOm4Q=;
+	b=QRSO0cFV1bHJDDZ4OT/00gyN7y6xKay9QW8kOSsqIUGjsA0+vTETyB5g7NJmjU1pXG1f
+	 YwwGAMQH53/FudZnT2BSB5kJAILcY4urdDktnNyf5RliqtWPvPO9J8UlKqq7E3zQZlaH/
+	 LL+pk1hBLKjWQQSLkeQ9xgXYrH+OVob5qrVdSItZyAl7H6Bk7Wci62f7a+yIg3CGYexfS
+	 FIYNZnJZWDjx5oHQx5sp1v1JNpMQVEwfXuKXgaE/nGuX3dyXR8p+sLXB5WoNMtR+lHPP5
+	 lQacKxpGLHqzLl+kgdYvUBeDGK53zP+iv8rLtSGgMmboAot9sG57aWymQ/rdiKCAqQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gst66xnp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=J1N3Uc14;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA0D606A31D;
-	Wed,  9 Dec 2026 16:54:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BBD606A31D;
+	Wed,  9 Dec 2026 16:55:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4BBD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gst66xnp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EE781F0092B;
-	Wed,  9 Dec 2026 16:54:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796835269;
-	bh=d3LTvYt6vWtRRuGSA60XLQOj1VcDzAxGlSPdDA3hRdQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gst66xnpICLpfvfLjurNXl7Pk5Wj29nQfXtEHkOd2/I/cNiw0skls0E0r1xW5R3HX
-	 8BDQBiObsy2dRmeJozBdcTXBeReIV7NNleJRjSFvT5YCmtNVv7iq1ebVz0UkwXjGuT
-	 g53WsLnMU2B8nbOy+0n0xwWpOIq4Lv2AQNtoYUPkR7bDXlV+5jHl1ktW9/nQgqu44Z
-	 uBLtwQFcXHhyU+uApacKWST1oHf/cAlYIhaPvJd9v3wYjq0qx8dv9dUE6SBeJgkpUp
-	 AsXofr0vpSjtO0ueKVja3WZiXBx8cA7yHhqSXqGMKRK3ITsUXw7WGWYO02lzqnUzuS
-	 5+zaWODCEalcA==
-Message-ID: <sashiko-outbox-259200@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 8/9] uaccess: Refuse and warn on more user accesses
- without an mm
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Houghton" <jthoughton@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Arnd Bergmann" <arnd@arndb.de>
-Cc: "Sean Christopherson" <seanjc@google.com>, "Paolo Bonzini" <pbonzini@redhat.com>, "Jim
- Mattson" <jmattson@google.com>, "Jens Axboe" <axboe@kernel.dk>,
- =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1MgR1JPVVAp?= <chleroy@kernel.org>, "David
- Laight" <david.laight.linux@gmail.com>, "David Hildenbrand" <david@kernel.org>, "Chris
- Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>, "Dinh
- Nguyen" <dinguyen@kernel.org>, "Simon Schuster" <schuster.simon@siemens-energy.com>, "David
- Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
- Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>, "KP
- Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>, "Peter
- Zijlstra" <peterz@infradead.org>, "Ingo Molnar" <mingo@redhat.com>, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Steven
- Rostedt" <rostedt@goodmis.org>, "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
-In-Reply-To: <20261209163830.476066-9-jthoughton@google.com>
-References: <20261209163830.476066-1-jthoughton@google.com>
- <20261209163830.476066-9-jthoughton@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=J1N3Uc14
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUbBn3495337;
+	Wed, 9 Dec 2026 16:54:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=KhSDmhMQGaH19MC6uenIn0G7Yto7O5
+	37rbJgRMxOm4Q=; b=J1N3Uc14VgMY+S2bl2EXLU3Ee2x838QPbATZ9txyUgwebF
+	n6jLmHOpJ0MsaAjnN4z6EKtZVCYnveP+1bL1Kh71K6mmzvR3NUdOt1rXfWMxC9bB
+	OffpjUuHzp7fOB1v9zjINcwWjSbU4RlxPKceJTbB0gzj+C52/9lxKXva1CPrXYJq
+	5+T8O+pJsNE8E/bRGLHhLlvqWEddsQU55OOp1UqPJznFyRGb5Q5+R+fR5EkRhFdF
+	Ru8uOaJhVvWjBHJUc7cIQCzwR2Vp2ZtP9fhjTr3RGL214sWB7FNs5dVJ3v9HTtfZ
+	KVkcXNCbzYHhn4jZOxJNKmydym/w9MXdq5DK/Mzw==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qh9f5-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 16:54:59 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9GV1kh1803976;
+	Wed, 9 Dec 2026 16:54:58 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6np7t-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 16:54:58 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9GsvHq11469814
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 16:54:57 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1B1535805F;
+	Wed,  9 Dec 2026 16:54:57 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3A5D75805A;
+	Wed,  9 Dec 2026 16:54:54 +0000 (GMT)
+Received: from osiris (unknown [9.68.31.201])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Wed,  9 Dec 2026 16:54:54 +0000 (GMT)
+Date: Wed, 9 Dec 2026 17:54:51 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>, KVM <kvm@vger.kernel.org>,
+        linux-s390 <linux-s390@vger.kernel.org>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Steffen Eiden <seiden@linux.ibm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>
+Subject: Re: [PATCH v2 1/1] s390/perf: Do not dereference cpum_sf sample
+ register
+Message-ID: <20261209165451.12367Bda-hca@linux.ibm.com>
+References: <20261209134053.231684-1-borntraeger@linux.ibm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -74,85 +99,55 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 16:54:27 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209134053.231684-1-borntraeger@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: z8oRspgClTcmozef2DkvJVOdknaQdwEo
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2MSBTYWx0ZWRfXwnybKOLakOWQ
+ B2daHqqy30JlaAJtQHZrCNIKFdMRoMx5G4xwUcPXXnDoow2vXYDAefmKamWNfsyEnSx+4Ka3mhQ
+ Oa6/6opphpvZFcEi0SYPbBNQH1U7qCvlzf0eezfsSj2SXh86LTT3koSxrwhPYkSpRH0kfU6JewO
+ I/pqGlOnm85XCp/80Mlnix/C4LH7jxI2ScHv8WkUA3AEzLevvYfV+aKpA0k6D8l7dlq+Z/g1TYq
+ cPMYr/FJxMnLkrg7/gps5lrkl1wgG4gAVWFAxmioWP8BnVqGcau5l4leExOMje1kEwVYDL8U/08
+ MTwrpxdd2az31evn2JUhgMcoq6eco+eZWIb+VmSMBY2Jlz7vYsA/Mn7RyGnqgK/m9PFKeZhL13r
+ snaiLQxM4ayVhplMSc/Cj6wqhMKVY4WXxIu70kkUws1OS+Rx2NshW6DIagBzAmBjFuHK0bHxCrs
+ qLrCX5oEG/G1Rp1A3xA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2MSBTYWx0ZWRfX2mnL2pSTHl+B
+ isYx/fdhlXTO6uY10sGoHE5IbGi72DhW6ralsm5e56/ZHyj0Zf6DZqMPRBENm9Rw5bEKFmHBBLK
+ skC7fDuvNP9Cz6BozM0oajS+mhnCy4E=
+X-Proofpoint-GUID: z8oRspgClTcmozef2DkvJVOdknaQdwEo
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1987e3 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8
+ a=7X80H_S7dE_hnGNwEDMA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090061
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] uaccess: missing uaccess_without_mm() in iov_iter csum user copy
-  helpers
---
+On Wed, Dec 09, 2026 at 02:40:53PM +0100, Christian Borntraeger wrote:
+> Hardware sampling creates a fake pt_regs structure for hardware samples.
+> Those samples only contain the PSW and interrupt information, registers
+> like r15 are 0. The code does not use the sde_regs->in_guest information
+> and, therefore, a host sample at sie_exit is considered a guest sample
+> and perf_arch_instruction_pointer uses r15 to find the sie_block, which
+> is now a NULL pointer. This will either dereference lowcore memory or
+> for debug kernels crash.
+> 
+> Reuse the perf_arch_misc_flags() detection logic of hardware samples
+> to detect that case.
+> 
+> Fixes: 8c069ff4bd60 ("s390/perf: add support for the CPU-Measurement Sampling Facility")
+> Reviewed-by: Hendrik Brueckner <brueckner@linux.ibm.com>
+> Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+> ---
+>  arch/s390/kernel/perf_event.c | 22 ++++++++++++++--------
+>  1 file changed, 14 insertions(+), 8 deletions(-)
 
-commit 8fcfcc51ba3a57d7c9ce7ad32ca5fdb886abcd66
-Author: James Houghton <jthoughton@google.com>
-
-uaccess: Refuse and warn on more user accesses without an mm
-
-This commit adds uaccess_without_mm() checks to strnlen_user(),
-check_zeroed_user(), and four iov_iter user copy helpers in lib/iov_iter.c
-so they warn and fail when current->mm is NULL.
-
-> diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-> index 61055cce3f421..1738abf9a6131 100644
-> --- a/lib/iov_iter.c
-> +++ b/lib/iov_iter.c
-> @@ -204,6 +204,8 @@ static __always_inline
->  size_t copy_to_user_iter_mc(void __user *iter_to, size_t progress,
->  			    size_t len, void *from, void *priv2)
->  {
-> +	if (uaccess_without_mm())
-> +		return len;
->  	if (access_ok(iter_to, len)) {
->  		from +=3D progress;
->  		instrument_copy_to_user(iter_to, from, len);
-> @@ -277,6 +279,8 @@ static __always_inline
->  size_t copy_from_user_iter_nocache(void __user *iter_from, size_t progre=
-ss,
->  				   size_t len, void *to, void *priv2)
->  {
-> +	if (uaccess_without_mm())
-> +		return len;
->  	return copy_from_user_inatomic_nontemporal(to + progress, iter_from, le=
-n);
->  }
-> =20
-> @@ -296,6 +300,8 @@ static __always_inline
->  size_t copy_from_user_iter_flushcache(void __user *iter_from, size_t pro=
-gress,
->  				      size_t len, void *to, void *priv2)
->  {
-> +	if (uaccess_without_mm())
-> +		return len;
->  	return copy_from_user_flushcache(to + progress, iter_from, len);
->  }
-> =20
-> @@ -451,6 +457,8 @@ static __always_inline
->  size_t zero_to_user_iter(void __user *iter_to, size_t progress,
->  			 size_t len, void *priv, void *priv2)
->  {
-> +	if (uaccess_without_mm())
-> +		return len;
->  	return clear_user(iter_to, len);
->  }
-> =20
-
-[Severity: Low]
-Should copy_to_user_iter_csum() in net/core/datagram.c and
-copy_from_user_iter_csum() in net/core/skbuff.c also check
-uaccess_without_mm()?
-
-Those two callbacks are the remaining iov_iter user step functions that call
-arch-specific helpers (csum_and_copy_{to,from}_user()).  On architectures
-such as x86, those helpers call user_access_begin() directly, bypassing
-copy_{to,from}_user() and uaccess_without_mm().
-
-As a result, passing a user-backed iov_iter to csum_and_copy_to_iter() or
-csum_and_copy_from_iter_full() with a NULL current->mm will neither warn nor
-refuse the access on those architectures, unlike architectures using the
-generic fallback in include/net/checksum.h.
-
-Adding an early if (uaccess_without_mm()) return len; to both helpers would
-make the coverage consistent across architectures.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209163830.4760=
-66-1-jthoughton@google.com?part=3D8
+Reviewed-by: Heiko Carstens <hca@linux.ibm.com>
