@@ -1,16 +1,16 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.68
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796848149;
-	b=huOuyEf8FV9HA7Zs/xkYpIFkCh2UDXjT8jhpw01iOQsFgEJ+HJHOrtgSoLstXSMAruCa
-	 oD9FfwEty8Zs8QtW3bxzmbwQ2nF6UyjAl4wdNrh7HEjWiWSYQC/vK9qBpZQwvdJ8q6tKj
-	 CtiK5ic2bWLeVkNe8Y0XawqNu08edMkCxoy0vbLvwRRQfQl0l88SI9g5Kg2UxNX/uBbuv
-	 sSH6U+jkUrQAyuX5uVvHMW2DIqq2SnRSpf0t31hNND5xET1KxR5ziiZ3PGiVb9LR8LzUC
-	 Jx/WmimOwVwPt2tIxz8aAuDh8B5luD23rgDBJmOpmTnmuhFkVUjnvDZsjWCKO1ki0wg==
+	t=1796848156;
+	b=sBaRe75HJYkxrn/0Xfi3uQagqla6ihz1OiE/Mr9EM3BOPrl21OfxrFo1q3fdzHYNPVlP
+	 QLwhZQ1hAvxkViCMcXBHDOD9zl6ff84dzz/e/5l+Ffi+safPbORdDcoZcWiucTROFsG14
+	 6KUe4CPexchqDFqTv2Yd8AQac+hWSwzPQbLxIpNKE8m5whPimWHUxPYZRXWP0eCmT96+2
+	 8/bppqxv8loJ7pVW+2pjaSPmTXVKPIgKp0KA+vmlr8t8/+z8049Oi07gNP7L65zQH/e9H
+	 qXln2gJ9sqCFbcK8PnFm2KIJEK/+wiXL+42QsOdTfLIUW+Gu8DP52WWrL6iPx3H++7Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848156;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wxTTfPcjNxEYU3XCXksY7WJWLbuvX3eJSJgjzSgDTsA=;
-	b=cIpPl34A4vhjmRjUTdulkEBc6lKOMglQgG0Qdo40VzHaRpZTD5VmvsMD1LkAcBm7x+nE
-	 QiOOycicWZqlUmsp9QarfRVQlovlcHOfZqV1hwUJ3ROo+VaiEhYbIP+GAutf8aJVxH7sv
-	 V8WoJtYwIzWztQT2/iuHCUlApa13Ep3vJQkko01g5FXC3YUhvj0Q+WJzRfzqrjMXiloQx
-	 eHPO2J9G3FwLfXAWqvr3U6qQKgVY0CiB9qyuymbUMUcWyLe9463PzxjeyDI0SQV64k2X9
-	 B0b5vNmPzanx0wWQWYfxrIX3mVIIVa8Mmzbvh2nF/jgZX72TUocVktABiir0Y6PmyMg==
+	bh=WlH8+75FMg0JRnPiGysZ5nEu747ka14/lvlz2y8MSxM=;
+	b=Wm90dkfBSfKbcrnPNJqKf7xI54FinAE3AK2bb0FRVx2fB1hjrIcyzFqZRHodG3HORJmG
+	 4gofDsiXNBsbO0s+UlhKaIv7jnjvB5F0BOJYDa4psnUUIj2KSUnSyHZMctRbb1zUBdJrm
+	 c//AXQ1iVMis0GtjXjgAlchbIcxys3WlxFdtaE+ve/KGNiNbahi74i16NvFekrnAKndvj
+	 EZCIkAAQc0boPzQWlBJ6YowbfybQ/Bw2WI9wnRHj0YYiLQBO4ldJwecJ8hcV7c9QTeqoD
+	 si0znBOaOihezPRdX72DMMUB13EG0fgbUK3t4OprSDHgCKysXAaM0Z0XDQ47A77lRdA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hubp0tJY;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ASk6LGjU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.68
 Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010068.outbound.protection.outlook.com [40.93.198.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F1B606A682;
-	Wed,  9 Dec 2026 20:29:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46F1B606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79BC3606A330;
+	Wed,  9 Dec 2026 20:29:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79BC3606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hubp0tJY
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ASk6LGjU
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=inaSLSoqwZgL6rbT+358bAKXNjYT7ldBk4PQjxmwdX23qMP+qHgBFjriegtwrCPqU3SA7JCc0LUsMRvk7OytZdrh3E8ByP/O7edbJ5n3W6ZbXWnutpaTKY3w98eaJIvEgmo9G30HmN9KExbjElyLm6MRkQRd518O6fImaqRp00D42J/jh5FPlwywb/YNWFCfZ1rukgTEwttE2OVk7bSi9iH4KW749gaOu/gKF7duhzGipCL3xVuPM/kuiQd7IS2pkMalrWFCnmHhen37fHHEn9pdNltwEoE3Ytoutp8eL7yrHe4QK1XLZ/dUDF1Wsw4jJ7CWOLuftWBlMVlPrR3D7g==
+ b=xClnBlZ39TZk9c0fTbvLhQmiR9evGEs4IYb89OlA50NXcw/2kOIXfmojpk22c0UYy8IypBSQmfC7kcFtwtwZp9xMHOVK5M/12xYCUnNdJxCKvVDDmWkA0ki2qtgRClBDubbyMWvKBESj90Rc8x9fMoySj6YV1TXIh/82qPIRaIfR9SzNggb9z8vVjYM4tO+EvP9gS3S5f1gI9bAXnepDtiZ8qdygLvkEDx4wqx2HRwgkK6ZdXIX/FTo3ou7t395kMfZsxudB3OOFYiIh4TYR7aWmUe0y85q2hYdDdQzK+LvV1oTgrEl6r70q6SPsQ8B21JejEqIYEBmYemipt8wTcA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wxTTfPcjNxEYU3XCXksY7WJWLbuvX3eJSJgjzSgDTsA=;
- b=l5/yLLu9GV6D43AW3Irg0k2LvwHNq5xg4CO93UmzhdZAB9dJcsDpZmqV6CoOoFzyxe/mgXZyV+hiy/UzhjbWFtlI+ftp/Wg3KBdOiN2p0JgVB1xxr9JhFm9WjHGvC0K2jyOTXjNxdggWPvpmOVVI4D7VnVAaklwX6rCiFI6sBKQ/SAPClwiytVXYD822ejlfhMP0Of34zoQnNkuxxyIu6IM+XlbGLPmbJCQl7J81yIPQ29CebdBUbIhsNUzkWPzr0z0vEDjdmLgTb2gPgH7cef17q+tNSQzRAINwCtXNob5zxZ8dW45nrlrs+VDnocFVwZ0tSLrzagmi0Vpvvb6KAw==
+ bh=WlH8+75FMg0JRnPiGysZ5nEu747ka14/lvlz2y8MSxM=;
+ b=ycHsUb6BWFzo/Ldh/NXwNK8p4fG0G20gHa8gFI3uOY1boumKog64tLpl3sTtN7YkbpmfPLNGFGPo39Kfkzk3sMjAePDVbkVEGtdIzOdxNxl5BliNQjhSNBToEbizdTDpxkkjk/DWIaZ45qOgx8VFKCFjzcpkQ8JMMuNNlzBYBjkAWU/ICbEHOTHK+bVdeQCyHqwDCeycfcSzLluWm6TAx48FwGyDNWxvM1Se/f2lViD+EeJXItfOEFsKtuwSSsvin1LauBWBJitq5biSVLzRCgKUJTQ/MrlCJXpuuiBqYKJ2tZP2SuvOSjySktJww2gSg+cPAhg+0MvOhaLk6XulHg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wxTTfPcjNxEYU3XCXksY7WJWLbuvX3eJSJgjzSgDTsA=;
- b=hubp0tJY26vSMJKcmQvhe2eaWZi1oM0zNhufjXXXfuueLMuV4v6GNM6SzQj927spG02YW2k0V29R+zdB9g5D9mOrcRw7fJnCHIVX1x7BI6NudweP8Nq6H4QPrHIftr7a39wp5zdfbN3pzIYUjSFl8BamRUhbroV1EZVt3dWRiKg67U3CJPbidMHHUWHOelzf85yyPPzWhhvz6A8tHNGo/bA9DN63Kf8l48CGeQfvAP4ZZlu3kaL/8J6s06b4a+ERiGpkusj/ujBplwy0dz0NKvw2rzuhZWkn64eQ9ITqypmAVrPbEi6oWE9166i3SDhsOQDheY3qw6YJ1ZRvLNmN5A==
+ bh=WlH8+75FMg0JRnPiGysZ5nEu747ka14/lvlz2y8MSxM=;
+ b=ASk6LGjU61mGLQHIvxucrgOBUpejTmbbBehdrCgurIcx/QM7/oN2wjWExcTgkh7A5njqqp34LG5fVhUstXJF0ciMEoELCVcr9PlEKye85RxfGXdh5ezbTZaDNVsffx/phSRlpNPobAZlavUtpv0UDbPHvBJyIBBEZIj+2qJu3gg0SW7noXkdTTmrG0VTgVrRwDegOtgOmPA6bdUvrSlmvgZyj+EHnb/VXAs8K/BYUZ7ZWL+uIUBb6GWqEhK52if4SaCEPAEuw6hcAUAHMYARrr3Y+x9YarJGJ2fdpp/w9SPvJCcleM/j8LAH2aBTLPvsFU9iLSpry5L9y9kbrL//nA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from CHBPR12MB731189.namprd12.prod.outlook.com
  (2603:10b6:610:33d::12) by LV1PR12MB999305.namprd12.prod.outlook.com
  (2603:10b6:408:3f8::16) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 20:29:05 +0000
+ 20:29:06 +0000
 Received: from CHBPR12MB731189.namprd12.prod.outlook.com
  ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
  ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 20:29:05 +0000
+ 20:29:06 +0000
 From: Jason Gunthorpe <jgg@nvidia.com>
 To: Alexey Kardashevskiy <aik@amd.com>,
 	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
@@ -95,13 +95,15 @@ To: Alexey Kardashevskiy <aik@amd.com>,
 Cc: Jiri Pirko <jiri@nvidia.com>,
 	patches@lists.linux.dev,
 	Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: [PATCH tsm v2 0/4] Start building drivers/attestation
-Date: Wed,  9 Dec 2026 16:28:59 -0400
-Message-ID: <0-v2-f24a29e72636+3bb3-att_start_jgg@nvidia.com>
+Subject: [PATCH tsm v2 1/4] attestation: Start the new subsystem using tsm_report and mr
+Date: Wed,  9 Dec 2026 16:29:00 -0400
+Message-ID: <1-v2-f24a29e72636+3bb3-att_start_jgg@nvidia.com>
+In-Reply-To: <0-v2-f24a29e72636+3bb3-att_start_jgg@nvidia.com>
+References:
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: YT2PR01CA0015.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:38::20) To CHBPR12MB731189.namprd12.prod.outlook.com
+X-ClientProxiedBy: YT4PR01CA0112.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:d7::11) To CHBPR12MB731189.namprd12.prod.outlook.com
  (2603:10b6:610:33d::12)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -114,163 +116,428 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|LV1PR12MB999305:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1cf90ca1-f531-4bf4-a010-08df5633112e
+X-MS-Office365-Filtering-Correlation-Id: 13e98db1-3994-44d5-89f5-08df56331148
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|11063799006|6133799003|18002099003|921020|261022105027099003|10067099003|261022075727099003|56012099006|261022113327099003|261026121527099003|261028144727099003|261021121427099003|261026140227099003|261102123227099003|261021123027099003|261009223027099003;
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|11063799006|6133799003|18002099003|22082099003|3023799007|921020|261022105027099003|10067099003|261022075727099003|56012099006|261022113327099003|261021135927099003|261026121527099003|261028144727099003|261021121427099003|261026140227099003|261026130827099003|261102130727099003|261102123227099003|261021130227099003|261022115727099003|261009221227099003|261021123027099003|261102124527099003|261009223027099003;
 X-Microsoft-Antispam-Message-Info:
-	EjU5xFLo0QxC7/EnDkHOCUmXOG+MaA8v9FXW4oG6f/52BH+JiS5DKUEZOJUS0Q5yY2OsfwcmiW3pmPvpdeA7tORz4GdcTaODlM0ymftR3ZYcmMhL9Sg5dxm6p6r5ed4DmVY/QimxqQzv5aBdbOOIlslAeMcN3pgD9gWPYlOUaucwqjzbG7SV7Ki1wMF4M27JCn4TIXDcg8pSulUQ6jDZgG00ffWb9gdRW45TlOt/0mED1nWNz79aiJdjbJOXlBSaaZP41NpzLJm9l/QG9soU1BeBzPqNdmJ36pRG/VzuG+6n1FLpblDX9iQVX141GWb/KEqY1ua8IBCriN9VUL1AZtWZfaPzwnrRXqU5ixOTbTAtQ9DxO9D+aZ9Bmxm9bpaheyTN3ogQ0CW45rxAkKgfoXQOY3Nad+6UFBTJ1rE909UnmH20/nMWD92ujHri48G7L/2WVB8tEmwu5Nt5cGcux3bjP204lWNpRn3tjcg8kVupyOUv1ZU+WS10jwcYsBFVCzxhqP0YglRbDBF+oNe+A8vouDagBrOtNPCMTBGqWX8icnrW/JwuR5aAU9014d8cnOVjdPB0MlRYU3l8yLenuilwt7me2WmxEVYkx/vIcNW/aSSu8hoOh2sPZ1JfeUbxpHckTo49AE2An601eforuka4NTY6Hz9eqQ5WK3/1cPQ/fq40Wn5MTu0Nvyr558r+K8rfz8D0CcmH+ta6pYnHFg==
+	Tovz7izLVs48C/f3Q0BTHvgr8a3KbZ27F1x1Y/UKA6IxlYmfrh3TK6muike6FH6Uo6WsHArf1Oej+nyjCHEM77kLN4Dbvf+8cPM35q/XPzhq/NhLSmNvKErH2mvqLgqRfHgqPSNzhxUcA8d/KbZ92XOAgJNX4arvHok2lfqjt3dl1UjuNEQ1450jiWPyOeuapgX8Y8djmYn56jkDi9y9WAzHQi/gtier3wpRqeXeVOKA0mXk+tN6UzgqXgV48GL++Fi29zhRbjSxEkLm/iXjjJwjKbDJK/VjEZca8iehECU6nSE72JLfMeI8oLktiFsoWsqW3ki7dNKRuqsirRCsMjjvpiTv8EfSP8YcYkHaWZ65LQajIerhBur5/AV6DdNx98stjcZtXSvqBhBnmGI6ah8EfEBBFaql9O09t54gOJncqK9m5mlElvX3sdwG4pzWPCqVDlj3xhVD6Hk5KCIQCPy5sqOIjAftw7zUjYpQKniyHV9BCF9xBbDbRSzpkC4fvAgLJc3MOnHQ9f5spXS6idOTgls3a2gvUB/fgj/Mq1s7L4ppe7hFN1Csld8paKACKyvhYDB98wB97vS4kdggj69HTGvAPmLQImg2pt63294foC/+NkHsM/C5CFxmD2sNELMveznn/jUWnFQmulU6uMc6eqpx87F6HWLvEc4W7OBAxVv/F7K9sFSCdhCEQ6aEJ6tiC5OiEJ/Vtc4b2sQQ6Q==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(11063799006)(6133799003)(18002099003)(921020)(261022105027099003)(10067099003)(261022075727099003)(56012099006)(261022113327099003)(261026121527099003)(261028144727099003)(261021121427099003)(261026140227099003)(261102123227099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(11063799006)(6133799003)(18002099003)(22082099003)(3023799007)(921020)(261022105027099003)(10067099003)(261022075727099003)(56012099006)(261022113327099003)(261021135927099003)(261026121527099003)(261028144727099003)(261021121427099003)(261026140227099003)(261026130827099003)(261102130727099003)(261102123227099003)(261021130227099003)(261022115727099003)(261009221227099003)(261021123027099003)(261102124527099003)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?h0ghnCgJv6xLJNtxYNePUmdAzO+p+3DItPNx3lcZh73/dFSPjmHpGqmayDUO?=
- =?us-ascii?Q?6rJy1ifIRHYsJgmeclXcvbekZiMXz3F8cz9Zv/LHIwppFWT4C0sSIjj4//lm?=
- =?us-ascii?Q?SDMHNVWz5+HduA7dDmTAw2oCwC1lsV5qMcqQLLpi/zC+nzlHsouGHzxYFFxn?=
- =?us-ascii?Q?N1YbPKx2AdWsP+zYTKwA6t7ku2naXZ8po7oxTKB05mLMdMFP2Y63KegzCNk4?=
- =?us-ascii?Q?lSjNlJ4+6dQZLLnf8ZCy0iJ6MpxHV5xPJqaAfmAqGRsob6HfRxudbd0AxFuY?=
- =?us-ascii?Q?RaHCQb+/iebiXmTkEaFEWoCItXUsT1ZxjxuvSTsB9O/SUwMQklnBUSKQiU4k?=
- =?us-ascii?Q?pLYCJNEtUJKEKfz23cqU1QI4tMUhZLm7mopRu65fhEMULd0uwUmJcjEr0rg3?=
- =?us-ascii?Q?RiN7b8cDhao8i7oDMpTMD6+DYqIlqWMyAP0ukKQY47J0yNyzCiwNXbBda2pu?=
- =?us-ascii?Q?3gjHt9aunJ05N6dgQwqhx2o90i3EOJxu5gg03/fK8ekyCFhq1JHxuZCcMvna?=
- =?us-ascii?Q?rMZ4g6STbGZ5i0MS/WQIwFbmsUzBquqerIbP6s4lMR3PHYs2BkM1Y9kgSCFo?=
- =?us-ascii?Q?Cd+YzPLv74wu8Z4mLuIXZUCyqgc8a7tFLzW/3YEh23lGfTxFxL5iWYZTP5sC?=
- =?us-ascii?Q?5f20hIpoBI1QiNUFaNGb5GtkJ6SF8AXRv96dFzEF+PpjhyXffKrWnAUZszH4?=
- =?us-ascii?Q?xCbellZiUhHBnW5Dr4UBDw7yP9pIWCeqsxjNaH84F1UIW4zVR4UFaTN4HNUy?=
- =?us-ascii?Q?mIMl5x09v6t0usCKtzBSIP6vsH0wSmWtdZNjuGBXtZ27BWMHSCTGM6f8Bn4P?=
- =?us-ascii?Q?pCMJLfLeaa0pKKFhphEIl9SwglQm7bg/WOrN9vaVumouu9xRpmP6ZA6ZE6VA?=
- =?us-ascii?Q?PH0dnbwcZK+63mRFlSf/uJICdBsLd7JoKcigYtO6qdiTCU9g1NuS6hQCnhY5?=
- =?us-ascii?Q?5mtiLd9SijuZCGAzSIFTGY3/gUz04upcwjsL3qkiTMqUTyU6LsNt4TVtIiZ8?=
- =?us-ascii?Q?p5PfpJ6wfaxMwprvLZxwu2QMp7iae6LLajHPUZddbyCZFw4CJ+1DaZ4sMn9x?=
- =?us-ascii?Q?Vx4cqKJTOpQhfNFvpSe9uAmwvi1BFXcDMCvPyNLShfeTyZ2ukQWIodmyVECH?=
- =?us-ascii?Q?sAg6v5/AOEFIKKVisaMqlygyqNhV7gAGm3/sLUIIESxLnbvjZugQSfmsdCBZ?=
- =?us-ascii?Q?ah3VMnCqehIFt60FFcToYI0PGp+Kq6a8dGEyDLxwQ0UhZAiVb7Mdsl4dwMrU?=
- =?us-ascii?Q?1NPOxlX6dAEd+PbH/L3faqhRDuLuOs4PYjiE3PfxU9N4QUDrg9sEEwMSLVwc?=
- =?us-ascii?Q?TcyVI8Lr9WHDE6O5ab1QfxD4f4IFHmPKWfEvNeJ6m86Agt5nDqeczs91BqNf?=
- =?us-ascii?Q?X4TxcXQgCJGoe5iMekfYr+O9yzz+4xzFyuatl6Y+V1Nov3j2s0Xlken6RKav?=
- =?us-ascii?Q?1rkECSyTLuVaDQwf4dVp5h6KC79QqkWkjfOtW0CQ5smd9ku1IX9AMqVeRWMV?=
- =?us-ascii?Q?wk2xDQs9o84+g39cEdoYPhic4Hx92341FscBQNVj6QoO9kYBtSGa2TyC0Lpd?=
- =?us-ascii?Q?yjtZ6JGc4NqH1W6SqpLJoOnlCRNK72UiOoYzSaoQX6rQ/Wc33NmBXVRgrXtP?=
- =?us-ascii?Q?3AfFAMo8wmou99HbGnlX1uYudDE7TnZduLU0FcOryNvbVN7oPQsO72sf580+?=
- =?us-ascii?Q?DRM8H9S5a31jqnzEoUOpBvMc+qWebo2lFSEe1GycpEu9gyz6?=
+	=?us-ascii?Q?ieAO6PF62rFVREZVISiwhNEaHcZzMPhDgopyhBCGuw/JaS0cywcpZl8jZx5Y?=
+ =?us-ascii?Q?JYz0KUz67pjTodbqBMN8fFAxa/mbifPA3qqGPS3u5Jw9GEPMV4pHGMaISE8c?=
+ =?us-ascii?Q?EvBxgkPNSs57QpV3qWzVG6vMf48PTElTY57+dFUa2OgAVuslYOM3gWzaMPZv?=
+ =?us-ascii?Q?C4GReFdB/0L9T1i4kQbvUjBwcNicL/InI/x6/MJVBB8gAS59q9ctk6fdpuN8?=
+ =?us-ascii?Q?eV4sAGslakGLRO68Qn1PQsm2FayRosd/26KuRAQDjgClDOofr7dcGTmvimlc?=
+ =?us-ascii?Q?Qlqd3t5H3xvb4wpCmwzOQDm8yxbxmqQCLvBp5Tb4q7PR5nNRq7WUA9NMIHWL?=
+ =?us-ascii?Q?vunCoJBPsNuhhr2XA4SGBXdBkL84p165UgxdvvKM0Z+aTzXrY+rPnQLj+YSd?=
+ =?us-ascii?Q?o/GlbZJP6s8ih+5PBrIy1YsZ+jnH8A4olBNn3Fw77TAlLlP1ki7iNRd36uUo?=
+ =?us-ascii?Q?YmlPcqt2jO8ytH49vLzwpEoUF5wrjsRAKBTOEWQKPfmnmiDMjP8vMkhb1dKH?=
+ =?us-ascii?Q?C7A7c//ebHOkQLWfd4xAIiKEtKhwKEVKko1qh5N2+MCJyoPe7p/4qcwT8Vux?=
+ =?us-ascii?Q?lPCHpu19xtaKBb/lCOlPVswT98RpKRPVTQESl80Fg5NVGX/bbsprm4/H8IYh?=
+ =?us-ascii?Q?9Xd8ZVsRjyC81HtUt2U7p/qB3xqVqPL4AyBg+1Ibbswobpx91y4gZ7IjxSfS?=
+ =?us-ascii?Q?UNBIju1fbtSqHrGCTXIUzELUji9B1KUiqDSKYuy69FvDrGXx0Rozmk/9Qvss?=
+ =?us-ascii?Q?UNEcy50+c+ep+MewuSizgcp4B17D5biWC16jX429cM2x76Op/HwkNihlJ3Im?=
+ =?us-ascii?Q?IkvHOQrbro0nna2P9HpnW4iB0FEsoF/m6p8ngATa/S52y/tVED9CFk0XfC3c?=
+ =?us-ascii?Q?1khY8XvfZMxhMIMm17iNK9AIV6lXjVvUnQ5bidmWWDQZI/X21Om9B/Bg19nb?=
+ =?us-ascii?Q?At/9ex2BboHoKTXS0KMGHsAWJ1l7LOeCBx0ANdbh5XnlRqBipAKTDPR4ri9Q?=
+ =?us-ascii?Q?59X7XdMeb/wqgqY++zUNWkVXa+tfZYyQi6XebH4BLm9WbFAZMY4f9e0YOIsa?=
+ =?us-ascii?Q?6Q1ff9gdFVwO9gT1InSOb86cMgj91QtIbtcX6EGzIJgkLr4SsShBtI7Bsrbn?=
+ =?us-ascii?Q?13V5T8EQnjPe8u3Xctduk7xLz62cYXe8jZdIuf3ODo5ihtKfXyqK4QiixtAr?=
+ =?us-ascii?Q?cpoBgu+ZvO5NZV/OFfP8tMvyqpqISRx5QIos4XR+CTcR7F1uZrsFTOuiQnGo?=
+ =?us-ascii?Q?qosVi2jUjEKF6cQzrGA9aFetSrgER0+hizMgYAv+WJmrN6rwIAoqKz82365d?=
+ =?us-ascii?Q?oYI9+BiCgwe1nXOHkMeo+afTSnHalZ/Ae6g4gOLXAHKvF0mBs5tH9JE0Ux68?=
+ =?us-ascii?Q?DsHaokjQdBZALYsFj0PSZbWSoj4aM+WIARmpXXA1zfUh0i0W40YU9ItYYx4a?=
+ =?us-ascii?Q?lsLx/5k6n8xO3Q85O34xvSv3vDWAmsxtlgCYM6gVkxO7vcNauvTZPekHCiaA?=
+ =?us-ascii?Q?SOh4EK2u1jgOwX/OHg2WMRbBS/MqksIp/h4woLDTsUvZeuwDhj5arg9JF2Up?=
+ =?us-ascii?Q?d107CNC3bcIxv2c5Gv//wcEYkxPqEwjtWeqk9aPCXCF5ZLlM/x8CiaPBGYUN?=
+ =?us-ascii?Q?SXwsgf/EEgl6MVCs2TNFJt16ZmCTx3mjYs79J1vWxFmat01FrMLBK0VBiyXI?=
+ =?us-ascii?Q?f3S2ggpEStNPFY/kUn6T2o3wR9T+4YEcRBTOkTJolzB9WWIJ?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1cf90ca1-f531-4bf4-a010-08df5633112e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 13e98db1-3994-44d5-89f5-08df56331148
 X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:29:04.2352
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:29:04.4769
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Hf3Z/PjsyHJ8m3t7bgeKk63Yr4AYhPlurPtZq2Hmohx5PyYnTXWFZIoe2Pw+aul4
+X-MS-Exchange-CrossTenant-UserPrincipalName: KQALxK8J+0+6gnKBsvqQ6qq20/VLz2VWRGDTJdG/lIoOZJlxvGqW9ZkDY+KUwWPU
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB999305
 
-Move tsm_report and tsm_mr, along with all their drivers, into
-drivers/attestation. There are no functional changes, but some modules
-are renamed to consistent attestation_* names.
-
-This largely just moves drivers/virt/coco/* stuff to drivers/attestation
-and makes some adjustments to have per-arch subdirectories to hold all the
-stuff. virt/coco was OK when this was only going to be used inside
-confidential VMs, but with the new coming needs for bare metal and host
-support under the same umbrella it isn't a good place to build an entire
-subsystem.
+Create a basic starting point for drivers/attestation by moving the
+tsm_report and tsm_mr core code into drivers/attestation and revising the
+Documentation.
 
 The attestation subsystem is intended to support drivers for all Roots of
 Trust (ROTs), both local to the CPU and on-device ROTs accessed through
 SPDM. A well-known example of a ROT is a Trusted Platform Module, though
 many different specifications for much simpler ROTs now exist.
 
-The existing drivers are all for the ROTs integrated into confidential
-VMs. AMD, Intel and ARM each have an attestation ROT linked to their
-respective implementations.
+In general, a ROT is a HW device that securely holds a private key, can
+generate signed evidence reflecting its current state, and often includes
+a measurement register system to create a tamper-proof log signed by its
+private key. Sophisticated ROTs may also provide functions like sealing.
 
-A following set of drivers, like ARM FIRME, will start to bring in non-TPM
-ROTs on bare metal systems. The kernel SPDM implementation will also live
-here and use the upcoming enhanced uAPI.
+ROTs have become a significant security technology in the server space.
+They are used to ensure the supply chain has not been tampered with and
+to confirm directly that devices are running the expected, untampered
+firmware and software.
 
-Eventually we hope to provide a kernel multiplexer so that in-kernel
-users, like IMA, can access any attestation measurement register instead
-of being hardwired to use only the TPM.
+tsm_report and tsm_mr each implement half of a ROT. tsm_mr allows
+manipulating the measurement registers that tsm_report produces signed
+evidence over. As things are restructured there will be one driver for
+the ROT, and the two uAPIs of report and mr will continue forward using
+that single driver.
 
-Several reorganization and cleanup passes will be needed after this to
-turn it into a well-formed subsystem.
+Ultimately the subsystem should encompass at least the following devices:
+ * A simplified TPM interface for quote and PCR extend
+ * AMD CC VM signed reports
+ * ARM CCA VM signed reports and REM measurement registers
+ * ARM FIRME bare metal signed reports
+ * Caliptra open source ROT
+ * Intel TDX CC VM signed reports and RTMR measurement registers
+ * SPDM protocol over PCIe DOE and other transports in bare metal
+ * "SPDM" evidence inside a CC guest using a TDISP device
 
-v2:
- - Update TDX kconfig text
- - Preserve sev-guest.ko module name in the unlikely case case someone is
-   using vmpck_id
-v1: https://patch.msgid.link/r/0-v1-56c8df81fd64+16c-att_start_jgg@nvidia.com
-
-Jason Gunthorpe (4):
-  attestation: Start the new subsystem using tsm_report and mr
-  attestation: Move the ARM Realm Token tsm_report driver
-  attestation: Move Intel TDX Guest tsm_report and mr driver
-  attestation: Move AMD SEV Guest tsm_report driver
-
+Reviewed-by: Jiri Pirko <jiri@nvidia.com>
+Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+---
  .../sysfs-devices-virtual-misc-tdx_guest      |  2 +-
  Documentation/driver-api/attestation.rst      | 36 +++++++++++++++++++
  Documentation/driver-api/coco/index.rst       | 10 ------
  .../driver-api/coco/measurement-registers.rst | 12 -------
  Documentation/driver-api/index.rst            |  2 +-
- MAINTAINERS                                   |  5 ++-
- arch/x86/coco/tdx/tdx.c                       |  8 ++---
+ MAINTAINERS                                   |  4 +--
  drivers/Kconfig                               |  2 ++
  drivers/Makefile                              |  2 ++
- drivers/attestation/Kconfig                   | 23 ++++++++++++
- drivers/attestation/Makefile                  |  9 +++++
- drivers/attestation/amd/Kconfig               | 15 ++++++++
- drivers/attestation/amd/Makefile              |  2 ++
- .../sev-guest => attestation/amd}/sev-guest.c |  2 +-
- drivers/attestation/arm/Kconfig               | 12 +++++++
- drivers/attestation/arm/Makefile              |  4 +++
- .../main.c => attestation/arm/cca-guest.c}    |  2 +-
- drivers/attestation/intel/Kconfig             | 13 +++++++
- drivers/attestation/intel/Makefile            |  4 +++
- .../intel}/tdx-guest.c                        |  4 +--
+ drivers/attestation/Kconfig                   | 17 +++++++++
+ drivers/attestation/Makefile                  |  5 +++
  .../{virt/coco/guest => attestation}/tsm-mr.c |  0
  .../report.c => attestation/tsm-report.c}     |  0
- drivers/virt/coco/Kconfig                     |  8 -----
- drivers/virt/coco/Makefile                    |  4 ---
- drivers/virt/coco/arm-cca-guest/Kconfig       | 11 ------
- drivers/virt/coco/arm-cca-guest/Makefile      |  4 ---
+ drivers/virt/coco/Kconfig                     |  2 --
+ drivers/virt/coco/Makefile                    |  1 -
+ drivers/virt/coco/arm-cca-guest/Kconfig       |  2 +-
  drivers/virt/coco/guest/Kconfig               | 16 ---------
  drivers/virt/coco/guest/Makefile              |  4 ---
- drivers/virt/coco/sev-guest/Kconfig           | 13 -------
- drivers/virt/coco/sev-guest/Makefile          |  2 --
- drivers/virt/coco/tdx-guest/Kconfig           | 12 -------
- drivers/virt/coco/tdx-guest/Makefile          |  2 --
+ drivers/virt/coco/sev-guest/Kconfig           |  2 +-
+ drivers/virt/coco/tdx-guest/Kconfig           |  3 +-
  samples/Kconfig                               |  3 +-
- tools/testing/selftests/tdx/config            |  2 +-
- 34 files changed, 136 insertions(+), 114 deletions(-)
+ 20 files changed, 70 insertions(+), 55 deletions(-)
  create mode 100644 Documentation/driver-api/attestation.rst
  delete mode 100644 Documentation/driver-api/coco/index.rst
  delete mode 100644 Documentation/driver-api/coco/measurement-registers.rst
  create mode 100644 drivers/attestation/Kconfig
  create mode 100644 drivers/attestation/Makefile
- create mode 100644 drivers/attestation/amd/Kconfig
- create mode 100644 drivers/attestation/amd/Makefile
- rename drivers/{virt/coco/sev-guest => attestation/amd}/sev-guest.c (99%)
- create mode 100644 drivers/attestation/arm/Kconfig
- create mode 100644 drivers/attestation/arm/Makefile
- rename drivers/{virt/coco/arm-cca-guest/main.c => attestation/arm/cca-guest.c} (99%)
- create mode 100644 drivers/attestation/intel/Kconfig
- create mode 100644 drivers/attestation/intel/Makefile
- rename drivers/{virt/coco/tdx-guest => attestation/intel}/tdx-guest.c (99%)
  rename drivers/{virt/coco/guest => attestation}/tsm-mr.c (100%)
  rename drivers/{virt/coco/guest/report.c => attestation/tsm-report.c} (100%)
- delete mode 100644 drivers/virt/coco/arm-cca-guest/Kconfig
- delete mode 100644 drivers/virt/coco/arm-cca-guest/Makefile
  delete mode 100644 drivers/virt/coco/guest/Kconfig
  delete mode 100644 drivers/virt/coco/guest/Makefile
- delete mode 100644 drivers/virt/coco/sev-guest/Kconfig
- delete mode 100644 drivers/virt/coco/sev-guest/Makefile
- delete mode 100644 drivers/virt/coco/tdx-guest/Kconfig
- delete mode 100644 drivers/virt/coco/tdx-guest/Makefile
 
-
-base-commit: 08b2d931027c237d749c934bcad406a79818123b
+diff --git a/Documentation/ABI/testing/sysfs-devices-virtual-misc-tdx_guest b/Documentation/ABI/testing/sysfs-devices-virtual-misc-tdx_guest
+index 8fca56c8c9dfe6..44f7e82cc316f5 100644
+--- a/Documentation/ABI/testing/sysfs-devices-virtual-misc-tdx_guest
++++ b/Documentation/ABI/testing/sysfs-devices-virtual-misc-tdx_guest
+@@ -14,7 +14,7 @@ Description:
+ 		https://www.intel.com/content/www/us/en/developer/tools/trust-domain-extensions/documentation.html#architecture
+ 
+ 		See also:
+-		https://docs.kernel.org/driver-api/coco/measurement-registers.html
++		https://docs.kernel.org/driver-api/attestation.html
+ 
+ What:		/sys/devices/virtual/misc/tdx_guest/measurements/mrconfigid
+ Date:		April, 2025
+diff --git a/Documentation/driver-api/attestation.rst b/Documentation/driver-api/attestation.rst
+new file mode 100644
+index 00000000000000..15092bea90f770
+--- /dev/null
++++ b/Documentation/driver-api/attestation.rst
+@@ -0,0 +1,36 @@
++.. SPDX-License-Identifier: GPL-2.0
++.. include:: <isonum.txt>
++
++=====================
++Attestation Subsystem
++=====================
++
++Attestation subsystem is intended to support drivers for all Roots of Trust
++(ROTs), both local to the CPU and on-device ROTs accessed through SPDM. A well
++known example of a ROT is a Trusted Platform Module, though many different
++specifications for much simpler ROTs exist now.
++
++In general a ROT is a HW device that securely holds a private key, can generate
++a signed evidence reflecting its current state and often includes a measurement
++register system to create a tamper proof log signed by its private key.
++Sophisticated ROTs may also provide functions like sealing.
++
++ROTs have become a significant security technology in the server space. They are
++used to ensure the supply chain has not been tampered with and confirm directly
++that devices are running expected untampered firmware and software.
++
++Measurement Registers
++=====================
++
++"Measurement Registers" (called a PCR in the TPM standards) are used for
++creating a tamper proof log. The register stores the current top of something
++like a Merkle Tree which chains cryptographic hash functions together to reflect
++the current content of a dynamically growing log. When the ROT generates signed
++evidence it will sign this value which allows verifying that the associated log
++is unchanged.
++
++.. kernel-doc:: include/linux/tsm-mr.h
++   :internal:
++
++.. kernel-doc:: drivers/attestation/tsm-mr.c
++   :export:
+diff --git a/Documentation/driver-api/coco/index.rst b/Documentation/driver-api/coco/index.rst
+deleted file mode 100644
+index 783c8b033547ef..00000000000000
+--- a/Documentation/driver-api/coco/index.rst
++++ /dev/null
+@@ -1,10 +0,0 @@
+-.. SPDX-License-Identifier: GPL-2.0
+-
+-======================
+-Confidential Computing
+-======================
+-
+-.. toctree::
+-   :maxdepth: 1
+-
+-   measurement-registers
+diff --git a/Documentation/driver-api/coco/measurement-registers.rst b/Documentation/driver-api/coco/measurement-registers.rst
+deleted file mode 100644
+index 962a44efa2c027..00000000000000
+--- a/Documentation/driver-api/coco/measurement-registers.rst
++++ /dev/null
+@@ -1,12 +0,0 @@
+-.. SPDX-License-Identifier: GPL-2.0
+-.. include:: <isonum.txt>
+-
+-=====================
+-Measurement Registers
+-=====================
+-
+-.. kernel-doc:: include/linux/tsm-mr.h
+-   :internal:
+-
+-.. kernel-doc:: drivers/virt/coco/guest/tsm-mr.c
+-   :export:
+diff --git a/Documentation/driver-api/index.rst b/Documentation/driver-api/index.rst
+index aaf5d76ed074ed..3f32af5ac8b91f 100644
+--- a/Documentation/driver-api/index.rst
++++ b/Documentation/driver-api/index.rst
+@@ -80,9 +80,9 @@ Subsystem-specific APIs
+ 
+    80211/index
+    acpi/index
++   attestation
+    backlight/lp855x-driver.rst
+    clk
+-   coco/index
+    console
+    crypto/index
+    dmaengine/index
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e8059b3d7e6efb..841e21afde3d82 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -28543,12 +28543,12 @@ L:	linux-coco@lists.linux.dev
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tsm/linux.git
+ F:	Documentation/ABI/testing/configfs-tsm-report
+-F:	Documentation/driver-api/coco/
++F:	Documentation/driver-api/attestation.rst
+ F:	Documentation/driver-api/pci/tsm.rst
++F:	drivers/attestation/
+ F:	drivers/crypto/ccp/sev-dev-tio.*
+ F:	drivers/crypto/ccp/sev-dev-tsm.c
+ F:	drivers/pci/tsm.c
+-F:	drivers/virt/coco/guest/
+ F:	drivers/virt/coco/tsm-core.c
+ F:	include/linux/*tsm*.h
+ F:	samples/tsm-mr/
+diff --git a/drivers/Kconfig b/drivers/Kconfig
+index f2bed2ddeb6628..53b21efd02f649 100644
+--- a/drivers/Kconfig
++++ b/drivers/Kconfig
+@@ -143,6 +143,8 @@ source "drivers/uio/Kconfig"
+ 
+ source "drivers/vfio/Kconfig"
+ 
++source "drivers/attestation/Kconfig"
++
+ source "drivers/virt/Kconfig"
+ 
+ source "drivers/virtio/Kconfig"
+diff --git a/drivers/Makefile b/drivers/Makefile
+index 0841ea851847e8..4b471559773114 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -159,6 +159,8 @@ obj-$(CONFIG_REMOTEPROC)	+= remoteproc/
+ obj-$(CONFIG_RPMSG)		+= rpmsg/
+ obj-$(CONFIG_SOUNDWIRE)		+= soundwire/
+ 
++obj-$(CONFIG_ATTESTATION)	+= attestation/
++
+ # Virtualization drivers
+ obj-y				+= virt/
+ obj-$(CONFIG_HYPERV)		+= hv/
+diff --git a/drivers/attestation/Kconfig b/drivers/attestation/Kconfig
+new file mode 100644
+index 00000000000000..86672fa9477b20
+--- /dev/null
++++ b/drivers/attestation/Kconfig
+@@ -0,0 +1,17 @@
++# SPDX-License-Identifier: GPL-2.0-only
++
++menuconfig ATTESTATION
++	tristate "Attestation and root of trust devices"
++	select CONFIGFS_FS
++	select CRYPTO_HASH_INFO
++	help
++	  Attestation and root of trust (RoT) devices include a range of
++	  hardware used in machine attestation. Typically, this hardware
++	  protects a private key and can generate signed evidence to report
++	  its state. A root of trust often has measurement registers used to
++	  create a tamper-proof log.
++
++	  The subsystem supports drivers for devices of this class and provides
++	  uAPIs to get the information out to userspace.
++
++	  If you are unsure, say N.
+diff --git a/drivers/attestation/Makefile b/drivers/attestation/Makefile
+new file mode 100644
+index 00000000000000..3f89f690089e8e
+--- /dev/null
++++ b/drivers/attestation/Makefile
+@@ -0,0 +1,5 @@
++# SPDX-License-Identifier: GPL-2.0
++attestation-y := \
++	tsm-mr.o \
++	tsm-report.o
++obj-$(CONFIG_ATTESTATION) += attestation.o
+diff --git a/drivers/virt/coco/guest/tsm-mr.c b/drivers/attestation/tsm-mr.c
+similarity index 100%
+rename from drivers/virt/coco/guest/tsm-mr.c
+rename to drivers/attestation/tsm-mr.c
+diff --git a/drivers/virt/coco/guest/report.c b/drivers/attestation/tsm-report.c
+similarity index 100%
+rename from drivers/virt/coco/guest/report.c
+rename to drivers/attestation/tsm-report.c
+diff --git a/drivers/virt/coco/Kconfig b/drivers/virt/coco/Kconfig
+index f7691f64fbe32d..b8960a9e27df61 100644
+--- a/drivers/virt/coco/Kconfig
++++ b/drivers/virt/coco/Kconfig
+@@ -13,8 +13,6 @@ source "drivers/virt/coco/sev-guest/Kconfig"
+ source "drivers/virt/coco/tdx-guest/Kconfig"
+ 
+ source "drivers/virt/coco/arm-cca-guest/Kconfig"
+-
+-source "drivers/virt/coco/guest/Kconfig"
+ endif
+ 
+ source "drivers/virt/coco/tdx-host/Kconfig"
+diff --git a/drivers/virt/coco/Makefile b/drivers/virt/coco/Makefile
+index b323b0ae4f82da..0dcad65fdc376e 100644
+--- a/drivers/virt/coco/Makefile
++++ b/drivers/virt/coco/Makefile
+@@ -9,4 +9,3 @@ obj-$(CONFIG_INTEL_TDX_GUEST)	+= tdx-guest/
+ obj-$(CONFIG_INTEL_TDX_HOST)	+= tdx-host/
+ obj-$(CONFIG_ARM_CCA_GUEST)	+= arm-cca-guest/
+ obj-$(CONFIG_TSM) 		+= tsm-core.o
+-obj-$(CONFIG_TSM_GUEST)		+= guest/
+diff --git a/drivers/virt/coco/arm-cca-guest/Kconfig b/drivers/virt/coco/arm-cca-guest/Kconfig
+index 0d4ce72e2d8622..cfd6e3d9730092 100644
+--- a/drivers/virt/coco/arm-cca-guest/Kconfig
++++ b/drivers/virt/coco/arm-cca-guest/Kconfig
+@@ -2,7 +2,7 @@ config ARM_CCA_GUEST
+ 	tristate "Arm CCA Guest driver"
+ 	depends on ARM_RMM_RSI
+ 	depends on HAVE_ARM_SMCCC_DISCOVERY
+-	select TSM_REPORTS
++	depends on ATTESTATION
+ 	help
+ 	  The driver provides userspace interface to request and
+ 	  attestation report from the Realm Management Monitor(RMM).
+diff --git a/drivers/virt/coco/guest/Kconfig b/drivers/virt/coco/guest/Kconfig
+deleted file mode 100644
+index da570dc4bd4803..00000000000000
+--- a/drivers/virt/coco/guest/Kconfig
++++ /dev/null
+@@ -1,16 +0,0 @@
+-# SPDX-License-Identifier: GPL-2.0-only
+-#
+-# Confidential computing shared guest collateral
+-#
+-config TSM_GUEST
+-	bool
+-
+-config TSM_REPORTS
+-	select TSM_GUEST
+-	select CONFIGFS_FS
+-	tristate
+-
+-config TSM_MEASUREMENTS
+-	select TSM_GUEST
+-	select CRYPTO_HASH_INFO
+-	bool
+diff --git a/drivers/virt/coco/guest/Makefile b/drivers/virt/coco/guest/Makefile
+deleted file mode 100644
+index 9ec4860bd213ae..00000000000000
+--- a/drivers/virt/coco/guest/Makefile
++++ /dev/null
+@@ -1,4 +0,0 @@
+-# SPDX-License-Identifier: GPL-2.0
+-obj-$(CONFIG_TSM_REPORTS)	+= tsm_report.o
+-tsm_report-y := report.o
+-obj-$(CONFIG_TSM_MEASUREMENTS)	+= tsm-mr.o
+diff --git a/drivers/virt/coco/sev-guest/Kconfig b/drivers/virt/coco/sev-guest/Kconfig
+index a6405ab6c2c37c..f615fc9409c86f 100644
+--- a/drivers/virt/coco/sev-guest/Kconfig
++++ b/drivers/virt/coco/sev-guest/Kconfig
+@@ -2,7 +2,7 @@ config SEV_GUEST
+ 	tristate "AMD SEV Guest driver"
+ 	default m
+ 	depends on AMD_MEM_ENCRYPT
+-	select TSM_REPORTS
++	depends on ATTESTATION
+ 	help
+ 	  SEV-SNP firmware provides the guest a mechanism to communicate with
+ 	  the PSP without risk from a malicious hypervisor who wishes to read,
+diff --git a/drivers/virt/coco/tdx-guest/Kconfig b/drivers/virt/coco/tdx-guest/Kconfig
+index dbbdc14383b132..bfb7e6787ffc88 100644
+--- a/drivers/virt/coco/tdx-guest/Kconfig
++++ b/drivers/virt/coco/tdx-guest/Kconfig
+@@ -1,8 +1,7 @@
+ config TDX_GUEST_DRIVER
+ 	tristate "TDX Guest driver"
+ 	depends on INTEL_TDX_GUEST
+-	select TSM_REPORTS
+-	select TSM_MEASUREMENTS
++	depends on ATTESTATION
+ 	help
+ 	  The driver provides userspace interface to communicate with
+ 	  the TDX module to request the TDX guest details like attestation
+diff --git a/samples/Kconfig b/samples/Kconfig
+index 00eed83c07dfcb..c4a6b6a7b2b427 100644
+--- a/samples/Kconfig
++++ b/samples/Kconfig
+@@ -195,10 +195,9 @@ config SAMPLE_TIMER
+ 
+ config SAMPLE_TSM_MR
+ 	tristate "TSM measurement sample"
++	depends on ATTESTATION
+ 	select CRYPTO_LIB_SHA256
+ 	select CRYPTO_LIB_SHA512
+-	select TSM_MEASUREMENTS
+-	select VIRT_DRIVERS
+ 	help
+ 	  Build a sample module that emulates MRs (Measurement Registers) and
+ 	  exposes them to user mode applications through the TSM sysfs
 -- 
 2.43.0
 
