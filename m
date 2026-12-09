@@ -1,104 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809841;
-	b=VMOQqFjMzVmKgyancb/Lly0W8NP+KRhCQrhRmr9r+0WWb3tQouZbHlt5lE+HNSIJsH14
-	 M49a1p/0I6hsmK7RVNpJ68ZJlx26o4TeiuUcIxiVdWRID/dzdHgyu0Fzs0SQaKTCHuOYY
-	 Axd4gerRSJ7OQef8KHdPEm1wXUZCB+E3vFJORbVM6fWnHbYYpvOw3slx4tXhVcwuvZjGG
-	 7nYYoLL+KB0un0ZGSXherPI/xPmv3PTFtQVbOXFb83cnizzU7yhkM3PoUR8+uqiZawcpH
-	 KT0DPoZ/vdcdwK175ClrU28vjNmu6TfjYHxk18Qd9Se+Zl/pxsxxJdCt9ZBPbdHmLpw==
+	t=1796812105;
+	b=ucoraw4zLLW16o9hJkZssMWsC+kGGjNa1dpl2quoW1ELPQPvcbIX57EUvYjsphe1vReW
+	 AS1BlXQ3X8bm+QKiRH5jdyCWr71Sg0ZaODkKr4bUx4TQD5K/9+s0g62KtZi1zgszP0RMt
+	 CVZTTARLle3wkSZ1uRBXxctMHHgyQnkpmWnH9eOI3c5lypPUON5WfmE3uXc2PR/UUEmyw
+	 axx0LbGXRAgCvjgIVifXzWViVhKYqQSO6XLx596O+UJmmlM1D9PkkZtjdnwNm0f08iJU6
+	 GwIsxEeJeIj/+IofEmGAZxk4xuRl7anc3r6TYlO2xr209OBUHLKiBpy+g/3MMaBqOIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809841;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=+G0ItIuTvzdWruVD+CrnSme0uEWI74J8HXJuPKTbCDQ=;
-	b=yNKVnpUX4s6Si6l31CHqo3AfeudrMnjMS4s368KCWGCe6npgL0WBslsqxQFwfswfX7eK
-	 FxwU1c6vdUu4hY9oWKgnw/DmqIaASTxWIOCS4ghwy7w0IY7lLYoFfz1KZzmrPvdayn4T3
-	 uGaO27B2oZIYuDlLBTiD77Y4fGWkITFw4dWTtjIlFZi3KvfqIgLCANAVLbHBb8zkGK969
-	 hYKvqetS/75qxuoq0GRNLiOm2Zbb40fGWGSq1P7ju/yENBzWxp7Bf0kyIP7/xGIs/nbw8
-	 ja7iknXyso5r9lrfwJinp8+tzjEDIFRhmkBNNIpz8Wz0IXoZKx5a8zcqStbaNQcB0ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812105;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=9+/WFoCSUMLklkmDTbIKcYU8m6MHFVM04yrpTViAZ2Y=;
+	b=pVPAClNTqy2tBoARVUPWmwaVd2cnDPou2KSJAnAW+Bj4Q7w1BzbbBxCo7Kul+g0SZQX0
+	 8RFHB0NLSxA7QX5g7Y5RxB1mi8RcvnGWETaIQBU0L3Evad2S9L/m1BoW5lf5wvzReNJij
+	 zT8A1iuivhqCDjbI4yAb+4bJxrI4nZgCu8/cpuz0cz9iW4h3gmmUJTqYv2BfUMTHIge6x
+	 jYGtUbTzsY348ZuoJFStGPHKnC6XH7RedxHC+Cei0aqwzW1gwaMg0zdrDbXCp1As8913m
+	 9pUTjsgqywyImiHgv+Qt+Asnj3w7PZSV/ySZ1dk1VMwtHvyatjLo5BcGn33Q3fT+L7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=hSrgXrF9;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ber4ANaS;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC6B606A334
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 09:50:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AC6B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B0B606A31D
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 10:28:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4B0B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=hSrgXrF9
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso4570765e9.2
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 01:50:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796809839; x=1797414639; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+G0ItIuTvzdWruVD+CrnSme0uEWI74J8HXJuPKTbCDQ=;
-        b=hSrgXrF9OajuQjMV/4Qir5PBT9PzxeHrnlGnIKdsCWyTh5OfX9FOKtUM9aERkNnIsk
-         L4eClg1P0XqKoiVyas00BiQ0NJ12mUtbk30dvmWWoWY7LpeI5EOdr7CiSO/1rY69GJTs
-         4+awGhltGvX6WC8asZn2bx3D4bdh00BsrYSrACymc4DUMMpP6we+cTrJcfoM8dYVBQYY
-         yoz593l/WFUU3kNIBbqlIyD18Hbzhe7BNmVePmPO1WiBmr0GH4ZQfQVVhCVUQK8BHZnC
-         6hIUvvMl+AUe700Ts0jvKfBUfahr87c/8OEGrRvXhLv1QytcdrkEh6n4E4ajvYGgOaTu
-         WDqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796809839; x=1797414639;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+G0ItIuTvzdWruVD+CrnSme0uEWI74J8HXJuPKTbCDQ=;
-        b=02yTfMzLCG3tyEbyzH9scL63nwb9bvvC8dmwJyap4gsrI65MuexENffIW/okKkTnii
-         OgpunfL+5BpJiUecSDCNRDzdjeJ+r6i963wIfayvtFpbCrRLoL9sS/66k3miQPN2i+ad
-         Ks92D+Q0KgxRNfYY6gdKP+oEAAerCeZZqX1I7/7A1gKVf6VzH25S1K0HRXEhgdnf2Gaq
-         Q5a2aZo+TDSVA9YUhMY/NaSHR/FB2P5WJcaiPYHV+nQ80MSQbBbc/PH72BgQZYVUwmbP
-         x+MDu+5JZ7PAJeVKSCYr/pFergWCI/EZlY4WEWOsHmJucpjbQIOWsfspmxm9vIA+IKMp
-         /ADg==
-X-Forwarded-Encrypted: i=1; AL+hErFgfMKd7PPRpUKUxhAGp4IHwPWVOAAwQclxS00Ukgkdlu2llsVaTeDfo0191+FEq3ivMo0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z947aaP7xt/yYThbda2vo7B8IhsHlLmXNYRMcQDj51Q03qLjpQj
-	1fK1jLySJQYg/EpHgU9E6VXhr9uO9HLfO/NAjnsN82DZjBZ9YsqN1jCLBbQHZuNteK8=
-X-Gm-Gg: AZFdTZfEiCK6J8Enui0hsUWytZ5ZN/nQFE+gMWGGqsgwi4EiYFndlZ9A9tActivzXYA
-	9Q92w1PFw94lugIpqor8zTLBlovCQOoZeXpJLr/havSdevWOB66oAxTZALCPGhngZ6GEAwEaT5W
-	E0/Ko1iQedP/yzcXjVVfJGAzMlGeYB0nn8twvWVKLLR9coIIkARJwgR7IbWtVEjfLrbJe/LXaXz
-	J5f7grJ7k7GQNaTMuUhvmu2wcH7Rf9v6ybdmz8/83+9VMuoXj9VtZYAkROGEfIl6Pa6wDY46jU2
-	MOjxwxoQhnmqx3JPcKU7ZqpO5eQPtusyoMiPtirfCdNLSLV2j0sP8l7XjQ7M6DGtjTCtnB4fvSK
-	LXdzmkf2wWz40c3mV6bdLy/N5oQxF3/o3Vwk/f6LuxK/+GkHodGZEI8KXOrhn5yreC2l3VhLK/A
-	gFSJTUfgOJGzU75vAgaGUO6Nfruy4K7nUCqobx8dhV4dCx2vf4mXDuGugIenY4KaO2Wa4O8Fk5x
-	PyanHylIZP+tH8zz3J8WM7/fJWJAJMtfMknnMwXRr9T0u4VtVilQRDwsGB2H2xbFSWtKkwb0RZI
-	YrK+IDpF0fjPEcUmu0DKHGvdqamq64ifTWWN6rY=
-X-Received: by 2002:a05:600c:4fd4:b0:4a2:191f:7cbd with SMTP id 5b1f17b1804b1-4bc0ed3a664mr45252495e9.11.1796809838773;
-        Wed, 09 Dec 2026 01:50:38 -0800 (PST)
-Received: from localhost ([140.209.217.211])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11c83ca8sm22849465e9.1.2026.12.09.01.50.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:50:38 -0800 (PST)
-Date: Wed, 9 Dec 2026 10:50:34 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
- and generated files
-Message-ID: <axkkAlhECrhp6HBX@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-9-jiri@resnulli.us>
- <20261208201716.GA1125654@nvidia.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ber4ANaS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796812105;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=9+/WFoCSUMLklkmDTbIKcYU8m6MHFVM04yrpTViAZ2Y=;
+	b=ber4ANaSVj4OQAulo1crOHwwp813M0/V5YUhs02fAzYrAcNKaPbxnO7puUaKwoaSxKsbds
+	0qQCYkyu9T44v5ITpR1uLlXVTKZEvfS+6cBjkILSVfPQYPzAgArhp8ZDiH8zMs1drAPj1W
+	lCZzhiy7BIEJXyHNtNE6ClD8MU0voG8=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-53-AvHos5CRNNS9J4LvQgTQvw-1; Wed,
+ 9 Dec 2026 10:28:21 +0000
+X-MC-Unique: AvHos5CRNNS9J4LvQgTQvw-1
+X-Mimecast-MFC-AGG-ID: AvHos5CRNNS9J4LvQgTQvw_1796812100
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id C39A518009DA
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 10:28:20 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 670CF195605A;
+	Wed,  9 Dec 2026 10:28:19 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: kvm@vger.kernel.org
+Cc: vvishal@redhat.com
+Subject: [PATCH kvm-unit-tests 0/7] Initial sample of a new harness and runner
+Date: Wed,  9 Dec 2026 11:28:10 +0100
+Message-ID: <20261209102817.153728-1-pbonzini@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -108,189 +73,75 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208201716.GA1125654@nvidia.com>
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-Tue, Dec 08, 2026 at 09:17:16PM +0100, jgg@nvidia.com wrote:
->On Fri, Nov 13, 2026 at 05:08:37PM +0100, Jiri Pirko wrote:
->> From: Jiri Pirko <jiri@nvidia.com>
->> 
->> Define the TDX attestation family and reserve family ID 2. Add its ABI
->> snapshot, registry entry and generated kernel and UAPI files.
->> 
->> The ABI is intentionally specification-first. The generated descriptor
->> is linked with the provider implementation in the following patch.
->> 
->> Assisted-by: Cursor: GPT-5.6 Sol
->> Assisted-by: Cursor: Claude Opus 5.5
->> Signed-off-by: Jiri Pirko <jiri@nvidia.com>
->> ---
->> RFC->RFCv2:
->> - generated the kernel files into drivers/virt/coco/tdx-guest/
->> - dropped the family's priv lifecycle hook
->> - generated an extension fill in place of a stub fill
->> - wrote the spec as op trees and records
->> - numbered every enum member
->> - moved the generated UAPI headers to include/uapi/ctlv/
->> - documented every item of the spec
->> - put each field's doc above its generated helpers
->> - gave the legacy and DICE Quote formats as evidence-vendor-format
->>   values
->> - said message instead of wire
->> ---
->>  .../ctlv/abi/ctlv-attestation-tdx.yaml        | 21 ++++++
->>  Documentation/ctlv/abi/families.registry.yaml |  1 +
->>  Documentation/ctlv/families.yaml              |  1 +
->>  Documentation/ctlv/generated-files.yaml       |  7 ++
->>  .../ctlv/specs/ctlv-attestation-tdx.yaml      | 25 +++++++
->>  MAINTAINERS                                   |  1 +
->>  .../coco/tdx-guest/ctlv_attestation_tdx_gen.c | 65 +++++++++++++++++++
->>  .../coco/tdx-guest/ctlv_attestation_tdx_gen.h | 44 +++++++++++++
->>  include/uapi/ctlv/ctlv_attestation_tdx_gen.h  | 42 ++++++++++++
->>  include/uapi/ctlv/ctlv_families_gen.h         |  1 +
->>  10 files changed, 208 insertions(+)
->>  create mode 100644 Documentation/ctlv/abi/ctlv-attestation-tdx.yaml
->>  create mode 100644 Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
->>  create mode 100644 drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.c
->>  create mode 100644 drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.h
->>  create mode 100644 include/uapi/ctlv/ctlv_attestation_tdx_gen.h
->> 
->> diff --git a/Documentation/ctlv/abi/ctlv-attestation-tdx.yaml b/Documentation/ctlv/abi/ctlv-attestation-tdx.yaml
->> new file mode 100644
->> index 000000000000..f8dc3c085c71
->> --- /dev/null
->> +++ b/Documentation/ctlv/abi/ctlv-attestation-tdx.yaml
->> @@ -0,0 +1,21 @@
->> +# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
->> +%YAML 1.2
->> +---
->> +# Checked-in ABI snapshot of the ctlv-attestation-tdx family, from
->> +# Documentation/ctlv/specs/ctlv-attestation-tdx.yaml, written by
->> +# "make -C tools/ctlv regen".
->> +#
->> +# Updating the file is how a UAPI change gets reviewed; an update that
->> +# removes or renumbers anything, narrows a bound, or makes a member required
->> +# is an ABI break, whatever the file says afterwards.
->> +family: {name: ctlv-attestation-tdx, id: 2, inherits: ctlv-attestation}
->> +enums:
->> +  evidence-vendor-format: {quote: 1, quote-dice: 2}
->> +records:
->> +  device-info:
->> +    id: 0x00010000
->> +    fields:
->> +      mrconfigid: {number: 1, type: binary, length: 48}
->> +      mrowner: {number: 2, type: binary, length: 48}
->> +      mrownerconfig: {number: 3, type: binary, length: 48}
->> +fills: {device-info: device-info}
->> diff --git a/Documentation/ctlv/abi/families.registry.yaml b/Documentation/ctlv/abi/families.registry.yaml
->> index 7a5c6af29565..0f55cc4f2e35 100644
->> --- a/Documentation/ctlv/abi/families.registry.yaml
->> +++ b/Documentation/ctlv/abi/families.registry.yaml
->> @@ -6,3 +6,4 @@
->>  families:
->>    - ctlv
->>    - ctlv-attestation
->> +  - ctlv-attestation-tdx
->> diff --git a/Documentation/ctlv/families.yaml b/Documentation/ctlv/families.yaml
->> index dbb0243b873d..27bafae3ca66 100644
->> --- a/Documentation/ctlv/families.yaml
->> +++ b/Documentation/ctlv/families.yaml
->> @@ -16,3 +16,4 @@
->>  families:
->>    - ctlv
->>    - ctlv-attestation
->> +  - ctlv-attestation-tdx
->> diff --git a/Documentation/ctlv/generated-files.yaml b/Documentation/ctlv/generated-files.yaml
->> index 00a56634805d..e78997f13334 100644
->> --- a/Documentation/ctlv/generated-files.yaml
->> +++ b/Documentation/ctlv/generated-files.yaml
->> @@ -23,3 +23,10 @@ families:
->>        uapi-header: include/uapi/ctlv/ctlv_attestation_gen.h
->>        kernel-header: drivers/attestation/generated/ctlv_attestation_gen.h
->>        kernel-source: drivers/attestation/generated/ctlv_attestation_gen.c
->> +
->> +  - name: ctlv-attestation-tdx
->> +    source: Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
->> +    outputs:
->> +      uapi-header: include/uapi/ctlv/ctlv_attestation_tdx_gen.h
->> +      kernel-header: drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.h
->> +      kernel-source: drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.c
->> diff --git a/Documentation/ctlv/specs/ctlv-attestation-tdx.yaml b/Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
->> new file mode 100644
->> index 000000000000..0093015b4991
->> --- /dev/null
->> +++ b/Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
->> @@ -0,0 +1,25 @@
->> +# SPDX-License-Identifier: ((GPL-2.0 WITH Linux-syscall-note) OR BSD-3-Clause)
->> +%YAML 1.2
->> +---
->> +# The attestation device of an Intel TDX guest: Quotes of its TDREPORT, the
->> +# CCEL event log, MRTD and RTMR0 to RTMR3.
->> +family: ctlv-attestation-tdx
->> +inherits: ctlv-attestation
->> +
->> +enums:
->> +  # Fills ctlv-attestation's evidence-vendor-format.
->> +  evidence-vendor-format:
->> +    # An Intel TDX DCAP Quote, from the host's quoting enclave.
->> +    - quote
->> +    # A DICE-based TDX Quote, an EAT in a CBOR Web Token.
->> +    - quote-dice
->> +
->> +records:
->> +  # Fills ctlv-attestation's device-info.
->> +  device-info:
->> +    # MRCONFIGID of the TD, the ID of its non-owner configuration.
->> +    mrconfigid: binary(48)
->> +    # MROWNER of the TD, the ID of its owner.
->> +    mrowner: binary(48)
->> +    # MROWNERCONFIG of the TD, the ID of its owner's configuration.
->> +    mrownerconfig: binary(48)
->
->I think we should do something more standardized for this.
->
->In ARM land I think these three are combined into the Realm
->Personalization Value (RPV).
->
->AI tells me that AMD has the same thing, it is called HOST_DATA.
->
->The general concept is the "personalization value" which is
->information the VMM can set at startup and remains immutable, and
->reported by the signed evidence.
->
->I strongly guess all of this should be made trivially visible to
->userspace via sysfs or something so that scripts can see the value and
->change what the boot does. But I really don't know what people imagine
->using them for in Linux. We can defer deciding on sysfs till later
->
->But for the yaml, I guess these should be their own evidence kind
->"personalization" ?
->
->Intel, why did you make three values? ARM provides 64 bytes, AMD
->provided 32 bytes and TDX provides 48 bytes, but weirdly split.
->
->Would it be reasonable to concatenate yours into a 48 byte
->personalization value so we have a fairly consistent uAPI?
->
->There is a similar generalization, in the next patch you added the
->non-extendable MR "mrtd" but that is the same thing as ARM's RIM
->and AMD's "LD"
->
->In all three cases the values are reported in the signed evidence, not
->sure the use case of exposing them separately to userspace..
+This is an initial reimplementation of the kvm-unit-tests bash scripts
+in Python.  The harness only supports listing tests, and the runner
+covers simple tests (no migration, timeout, etc.) and only x86 and QEMU.
+While greatly incomplete, the code is enough to run for example:
 
-Exactly. What's the reason for exposing them in parallel? If userspace
-is interestested in them, it can collect the evidence and parse it out,
-no? Why kernel does need to do this job?
+    PYTHONPATH=python/ python -m kut.harness -l
+    PYTHONPATH=python/ python -m kut.run ./x86/vmexit.flat
 
-I'm inclining into just don't expose this "personalization" evidence
-part.
+This is basically the part whose design is more or less identical
+to the bash scripts.  Everything else will have a different design,
+with TAP processing moved into the runner rather than the harness; see
+https://gitlab.com/bonzini/kvm-unit-tests/-/wikis/Rewriting-the-kvm-unit-tests-runner
+for the rest of the plan.
+
+Paolo
 
 
->
->But if we do then they should all be exposed and I think we should
->mark them in a similar way so a userspace can uniformly discover the
->launch digest. Maybe they are evidence not MRs..
->
->Jason
+Paolo Bonzini (5):
+  python: add Target class for vmm
+  python: detect invalid architecture/subarchitecture
+  python: add unittests.cfg reader
+  python: add initial harness
+  python: implement skip reason for harness
+
+Vaibhav Vishal (2):
+  python: add config.mak reader
+  python: initial Python port of x86/run
+
+ .gitlab-ci.yml                         |  12 +++
+ Makefile                               |   6 ++
+ pyproject.toml                         |  12 +++
+ python/.gitignore                      |   2 +
+ python/kut/__init__.py                 |   0
+ python/kut/accel.py                    |  67 +++++++++++++++
+ python/kut/config.py                   |  88 +++++++++++++++++++
+ python/kut/harness/__init__.py         |  69 +++++++++++++++
+ python/kut/harness/__main__.py         |  51 +++++++++++
+ python/kut/harness/config.py           |  70 ++++++++++++++++
+ python/kut/run/__init__.py             |  17 ++++
+ python/kut/run/__main__.py             |  48 +++++++++++
+ python/kut/run/x86.py                  |  60 +++++++++++++
+ python/kut/vmm.py                      | 102 ++++++++++++++++++++++
+ python/tests/test_config.py            |  98 ++++++++++++++++++++++
+ python/tests/test_harness_config.py    | 112 +++++++++++++++++++++++++
+ python/tests/test_harness_selection.py |  57 +++++++++++++
+ python/tests/test_harness_skip.py      |  93 ++++++++++++++++++++
+ python/tests/test_vmm.py               |  53 ++++++++++++
+ 19 files changed, 1017 insertions(+)
+ create mode 100644 pyproject.toml
+ create mode 100644 python/.gitignore
+ create mode 100644 python/kut/__init__.py
+ create mode 100644 python/kut/accel.py
+ create mode 100644 python/kut/config.py
+ create mode 100644 python/kut/harness/__init__.py
+ create mode 100644 python/kut/harness/__main__.py
+ create mode 100644 python/kut/harness/config.py
+ create mode 100644 python/kut/run/__init__.py
+ create mode 100644 python/kut/run/__main__.py
+ create mode 100644 python/kut/run/x86.py
+ create mode 100644 python/kut/vmm.py
+ create mode 100644 python/tests/test_config.py
+ create mode 100644 python/tests/test_harness_config.py
+ create mode 100644 python/tests/test_harness_selection.py
+ create mode 100644 python/tests/test_harness_skip.py
+ create mode 100644 python/tests/test_vmm.py
+
+-- 
+2.56.1
+
