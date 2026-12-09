@@ -1,99 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796814411;
-	b=Q2bl9lkD++RrKUIX6IF7ludIWAsHpbHyeiHjisIyUUhTpbLGt21HWnjULWuf9bw9yMhH
-	 UFYiUKTeOhP/mRRCGZ4XUUw7Wb8JjPdQJ2IQNLyJYSr41t/n+YPXrKPt/X9EGvo/SYv4F
-	 U716JZi0ZNblzQuQsUkPvIMh+J8+wZxnGnTjPvpsWBPzTA3sW32dbiO5zuJdxTN6Cgi28
-	 IWGlPUDzyFv9BVxt3NAOxIXjrbYHqvtCRAf45KpNK/uJ6wCEcd4yY30IkrU/utOUlu46a
-	 d84rIi7W9h0X2oXsW6bKzRwzCF4YuJkAbq4LecTLxqPBwZXUG7Yq4LAOfegyq6KUcdg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814411;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796814610;
+	b=nTlyXFwZVrjPxSG6V2oOYWTPvB+bMm3n/RnXYHX4F3hL0LzODE/TFzecpX/yg0brIJYh
+	 tnvevxahNz6iVa4UVBgGzCrjYfNOTUkWuiMxdeHFTw+18DERC/n65J/b30shMgP1Is0d7
+	 jJ7jyaj6n2EFtvHvPlKnlBYvY/0K+Zvh2WbuWmDsZ0N/umeMuCMlIViIdsMphVxq0Jv1D
+	 +aCyLV5z0k9ysLuiTo1VITXqv4DVZA2CESctIt/uSAn6s8X3STzNEDgzf/J5Mz7jYkATq
+	 +od49RJBbHQ370fSvr/Yw4Q/WNxSxQ5/q4mR72sHj8ivBqCgt79XWj7sWqiUGYttNUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814610;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=uari5lT/i+pzvvn8AguGJoAGtPHWvWnHazoNpcNM7xg=;
-	b=xQd/OU1NWiA0AaQmQ33i/+I8QNBiNrcwJr45QBLEg1tepUFEELtsMcXN63oVXT9/SFIg
-	 9iLItzo2Mqe+2/Z03e04fpRAvqTFoVEe9PH337Twtrk8Hs7VHQmhgG3H93tYzXtAeFuwD
-	 ngYijPBa1AZmXNuCUOLJHE61P7kZEVVB1lDv/2ox5oo+VouiOO2EQ1zUIuh/U+4JmwEQH
-	 cE9Oex8/2kett/LnERW4Ao+jHC7VU/cugXvK8k1nVo2lO7qGQn1Q9WuVwi6e1uVD+wh4R
-	 17kMAssld3VRSJxUeLAUfH5HFhZgKBHGxXMZg0gshvumLUORLIvkkXp6EsMNVLIs3lw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QoKCQveE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.42
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:User-Agent:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Eb7LQsxdiug0loYOSUx14F761U9cFV62R3XMZAoielE=;
+	b=jg6y4FRsexmkLW1TBTaUbl6Y+5UuKk0TE38mcs8M79Nlcp8DHZvH1mzut121HmUWqBvT
+	 ApQwX19vUxq1TdaDz5mjlC8Zm0pHvs0mZcHQiKOVfa5mND/1TpuUgnXhB8BiTrvSFYlEm
+	 gFBOCzRFI3eZ+bpk4EF3oa//teY4+KDD7Mdq5Gpuw711cNqZJ1mwmkAysJAthZEDFLoTZ
+	 zj2pP43pKsaLBLjHsX3J6U3qou9Scm6PTLKH0srOtv/vqUXbUyfDyrXQ9LtFChPw+dylR
+	 YtGZbltslzfnWEtYwLG8h1urHNmkYTMJ2pIULIZa5Z8pXjBO0lUmCyRI0VlIOhdczow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WW6zCjDC;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3CEE606A330
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 11:06:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3CEE606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0814C606A33A
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 11:10:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0814C606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QoKCQveE
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-920fed989b2so8227946d6.2
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 03:06:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796814408; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IfmLDpIUVvX8iz7Mb7pNK0wP+8Mq+C+188aN3En0XBSN+sjBTwprGLOdFZ8U60T8TC
-         cg+Tj1P/4nZWpQP5v4eyeH4Gj7KG+r0gvh0ot3XSIPnBDP9z33h/0QM1KR2gpamalmWo
-         DCepTXmJvGZIbFzwaVOWrd770aso7o7ckcSG3C9SQCeGy03B8lBz4oE7ojiWiIj/IoE4
-         JVxd3NJyNUSNtd08heodKslenFQXgcLN/MO+5VZhcULAZsmCLI7s2/KN3b8PC/K3CgJB
-         AXuReciIcg8Trpp1rkekdhn3KnSIGxqC0oMxCbuZVD0DHdbdIwM05OpjQAMxvGU3+mGu
-         wzhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=uari5lT/i+pzvvn8AguGJoAGtPHWvWnHazoNpcNM7xg=;
-        fh=ov0Ib6gkeyUPiaPhjrEiQBi8vDRC60z8SVmhHVSPGs4=;
-        b=aOSiLJhjJXn52BIAhm7YDUsvD1nJaql2xjeS2XsErMnXCkYjSitHeyuPiqGS2r0wzf
-         7AeoZWRTxOipyMG32gHekK/XvabLL1Y2ympVy6HUeNDIKAkJmojZ+b6vZs0eSb3o1Asd
-         0Mm/CKy1QXk83l6BRq1ku+XFmkzTGba9aqATetwcrBitx+t+9eMUYtzkCWYChUw/5b+e
-         dgg1W5ry6ZBUrdBDGTLL/k76VW1kRdbnuUy/FQ+N980sSnTO3XGbD2G50jkxhlUqsZ8J
-         v1Cg53B5b+Kk4qPYOVIlj6NJD2Qpfqr095VKdlB+a00LIpLeX27mkgeBEJcpv9TYK22O
-         4Rew==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WW6zCjDC
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso9626855e9.1
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 03:10:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796814408; x=1797419208; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uari5lT/i+pzvvn8AguGJoAGtPHWvWnHazoNpcNM7xg=;
-        b=QoKCQveEhYbKTPKO5GoX7fApkdWIWmb/5ua0PJNhKyC1PdcRKPFy+SQtTlIPW7bZJR
-         DBNNzq0zarqRRT+tj034vMgoNq5Uc01GXcpxfd6gRM2AU+/GjRuoSBz315czskL7K0CP
-         eVfcyzJDQOchBr0dSEI9wwXv365GOhGhzvzzc09+opfudGc3J9l3PVYcltrty1sk/Y94
-         wuexnxVY3gvVKvNVTHfoaCXqwSzMJdziw77I2cB6+2dx2hpPhQIaTBEjk/SvJjIW35PX
-         IsomR26PaAmhJNShtB2/+UYW/HGHR2o8990oQcPOhEGGyDi+iKCtBqsAekcAJRj4lKaQ
-         7Pcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796814408; x=1797419208;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+        d=linaro.org; s=google; t=1796814608; x=1797419408; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=uari5lT/i+pzvvn8AguGJoAGtPHWvWnHazoNpcNM7xg=;
-        b=0lQYes/rebmu+tLGDqJZ7lu6gLpElAsS3EPnqRsrHuSw5PYi9Ih96ic8FQySktCi3g
-         4bHzScRtdi17qGeE+/2EXKnPrXqJqvtfK/ZV87vOjIuOnIxSttfEwLl7a4ca24Otm6rt
-         3paAx12mhpHJpHlau3NZbwGIHHij2vwXTTG1279PMhzf4UvTsD7dV8e19wBHhUMz1Qmn
-         j7Zv6lDX5JsYeD5kEBysrvXf3/JEPFwhLdFplZnpkTF3vkuw93hS27i7il1uGVP+NUXs
-         bt9AASno9AI9rn2s0xUnomjYvOJ2Q4BjBzM9xSmr6wFyUZSF6WNh0nvspUiMEYYvDAq1
-         fsMg==
-X-Forwarded-Encrypted: i=1; AL+hErG7E5yEni4O3UZrdXBWi8sX8LpFw86CKqq2NcW5lSBLzJR7Fb38c6GG1FdwQ28EFn8E++o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVm+Cp9XSHA2TwQmo91v+bxjZd2mzq021gsnKOkaRPzY9O+E/A
-	VacOFhLmQpKiN0WiQl/V0obc7mY0OpLbPMdYVII+WZpuWOINNwKdJSnC/FnB5kg8lJOFhXvSQnK
-	QlXNX8vsswsej0ibZNJDUednJ74dfAFg=
-X-Gm-Gg: AZFdTZeHe3Q2eSqNhuUZRFHFB/8TWV1l2AAcJ8j6xTiczZ6xXNby8ob6UmpBdPuod/w
-	cqWnDXPt3FCu01foDcPTCWju0kAD7iYVaA99loZzqDeGNCQalWFhJtwySMn608sz9fTBIVk8Cai
-	Ryn1dxBDTd9hwD1gmxrKPL42lskKfisL4VAoyY22fy9S2KLfQgYEhW8y6txQCE8N6Ng3hYBVVw+
-	A7QfyiE41uSo5vjr4hVIjrO9HgEa+D/sNFSbNUGN+hWzKCY6NvvcG4DcVjA/p5t8HVfY13ET1XE
-	3FDgnCc7DNhgtWrqvU2n8/rrO2ajefkIiEP7nywm4K7BsJxZMZXfyXjE1YaClnNPY5T1qn8pzFD
-	ssIVQm/YxwkiLDsmz25b8gmkixTF1WC/tTbcLQrBToIJNI5OzV5oR15Ota63h0Jl3iCQ8BA==
-X-Received: by 2002:a05:6214:1c0e:b0:921:91b0:b664 with SMTP id
- 6a1803df08f44-923c36f66e8mr30644006d6.32.1796814407795; Wed, 09 Dec 2026
- 03:06:47 -0800 (PST)
+        bh=Eb7LQsxdiug0loYOSUx14F761U9cFV62R3XMZAoielE=;
+        b=WW6zCjDCEN1aFP+8EPhU7r+nIN4fj9Dv1ql0icz7UI93Aw8ww8YYuJIB8WGzQCQgfS
+         6pV4JsxG1hf2YRd4D9IOnULb6axOOWt++65L4yLcechcMdfJYKjZwnlvArFDblKVyph1
+         pDmr3l5WBDtATN0ZvGQyYq19HrZkkXdgiXb0gwGUCqdJRGH865/JxAe6RiJixxXk/FRR
+         C7HoLt+2hxmMjx8/koX9tucn8ijAby2F5nrizWVQhaCHzF8SqEeJMdJIHDZpGqo4K0fA
+         SEAzxFY+j4cYPIJvdBuwwFt1Un+vRghE5WqqiIvHV3+vSf9f8nn/QAm5OYtJNgDxLKw2
+         f69g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796814608; x=1797419408;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Eb7LQsxdiug0loYOSUx14F761U9cFV62R3XMZAoielE=;
+        b=n87i1hhNkcrxVluLKLzZTgSZcfj9nKosrqlWtOvK7bcIR2KgeI5OtcO7u7u+ND2dUe
+         IJqZWkHHk8Fq+iooSven1KmiaPnmvUFaf1dSAquTpmA9ykhv6OjPQ7Q7mrBtCBrrsfzc
+         2AEW01gPzuJKMBBj18ueaKHCoqpIKZlr4ipXOAKW7W14Y7Ur+kqDgkVIqie5bCvDgNtJ
+         FGRc3ragOsyU8UVgdXz2G4qyytcE9WL+3GIchZzc7/bcajMPYab42zxwrKxjHPBHmVU2
+         Ta+0/WLXy47zU00AoXJcrrZwEmoqWcuv5MXtyd83RHI3HTPWjujmPGJpgBTCXSqK3XuY
+         zOxw==
+X-Forwarded-Encrypted: i=1; AL+hErGXMcNXOufzz5AnseQ32eia42I27fmz3Iy/yzUAlusjYmA0y8Xz2YtgDqX9Ac84oyB7FiI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+fwNO1oLxObZpsIX6VPrY0Dhh3Dla40R/Qz4o/RW6vo8Q/QUZA
+	HtuW1R9ixgdPZkdUb6WH6/sEPsjqv56pZCvORzzbx+ma28Jc2q7TBufp4VzSPj01Z9U=
+X-Gm-Gg: AZFdTZenzaGdRZnits4WkXzkknPuaw/CN2gCQd4PfBTXLEbXQa7ogUcuRnl/reNQJEY
+	bHRgjzQUbKu3rYq90NzcJZ0L2irEeEMI4uYv0jxE01IXAD5sgH/BXeXTt/rAdoQV7K4HXxaLcoL
+	hhaOPqP2Z7CHPRLsyfXrka3jotBfWC6yYeyfbsl6Bk85tytIygAeyu3fcRXjCw4FqqHYQuV/ELZ
+	Us2ScnU1VczFZk0vZm9r3a6gk8VLqd1toSu2W0q+oG/amDWWgo4Mt8JxF18b+Vdlj50bwWOOayi
+	FfmeflCId2+xIaSSEGDnNP4kOkqyDm20JsuI/z9o1GZjKx94zagHDK44rGUkQxpEzUrbNJPUw5s
+	bhyxzsX23mLv1mY5lIwhSOkKZqnRWIhswkK7g/Z8oEBN79YuSpT3ovTeUU6JCSsELN8Ri7kpG5V
+	GUh0Ov2+kHHJTTx74uC0oTEkf8EG7vtVXY7/dtphRdzTkNCFkzchREusn4dXuK2CyMOIprZKjVJ
+	JHCcmcjqaZWxhPF9mwtRN1BKvyMwLVzhJO6oVdIBT/O7l0jEse6PIrtHnhVkRIY+F9G7GNuYt17
+	uGS1bR+Kk+xsPC83jYIgBvmdXIv2lg==
+X-Received: by 2002:a05:600c:8b62:b0:4bb:56bb:1196 with SMTP id 5b1f17b1804b1-4bc0ed40fbfmr45664915e9.23.1796814608012;
+        Wed, 09 Dec 2026 03:10:08 -0800 (PST)
+Received: from draig.lan ([185.124.0.158])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d999a7sm37125225e9.6.2026.12.09.03.10.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 03:10:07 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+	by draig.lan (Postfix) with ESMTP id 0E4F85F892;
+	Wed, 09 Dec 2026 11:10:05 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: qemu-devel@nongnu.org,  Paolo Bonzini <pbonzini@redhat.com>,  Richard
+ Henderson <richard.henderson@linaro.org>,  Philippe =?utf-8?Q?Mathieu-Dau?=
+ =?utf-8?Q?d=C3=A9?=
+ <philmd@oss.qualcomm.com>,  Fabiano Rosas <farosas@suse.de>,  Laurent
+ Vivier <lvivier@redhat.com>,  Alexander Graf <agraf@csgraf.de>,  Peter
+ Maydell <peter.maydell@linaro.org>,  Pedro Barbuda
+ <pbarbuda@microsoft.com>,  Mohamed Mediouni <mohamed@unpredictable.fr>,
+  Zhao Liu <zhao1.liu@intel.com>,  Roman Bolshakov <rbolshakov@ddn.com>,
+  Phil Dennis-Jordan <phil@philjordan.eu>,  Reinoud Zandijk
+ <reinoud@netbsd.org>,  "Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
+  Palmer Dabbelt <palmer@dabbelt.com>,  Alistair Francis
+ <alistair.francis@wdc.com>,  Weiwei Li <liwei1518@gmail.com>,  Daniel
+ Henrique Barboza <daniel.barboza@oss.qualcomm.com>,  LIU Zhiwei
+ <zhiwei_liu@linux.alibaba.com>,  Chao Liu <chao.liu@processmission.com>,
+  Ilya Leoshkevich <iii@linux.ibm.com>,  David Hildenbrand
+ <david@kernel.org>,  Cornelia Huck <cohuck@redhat.com>,  Eric Farman
+ <farman@linux.ibm.com>,  Matthew Rosato <mjrosato@linux.ibm.com>,  Mark
+ Cave-Ayland <mark.cave-ayland@ilande.co.uk>,  Artyom Tarasenko
+ <atar4qemu@gmail.com>,  kvm@vger.kernel.org,  qemu-arm@nongnu.org,
+  qemu-riscv@nongnu.org,  qemu-s390x@nongnu.org
+Subject: Re: [PATCH v2] pcie: block DMA access to ECAM
+In-Reply-To: <1e5513374ad5a11502dec507f626a24325ec23ae.1796772056.git.mst@redhat.com>
+	(Michael S. Tsirkin's message of "Tue, 8 Dec 2026 18:23:35 -0500")
+References: <1e5513374ad5a11502dec507f626a24325ec23ae.1796772056.git.mst@redhat.com>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Wed, 09 Dec 2026 11:10:04 +0000
+Message-ID: <87se06ogkz.fsf@draig.linaro.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -103,611 +120,578 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204151103.113676-1-physicalmtea@gmail.com>
- <20261204151103.113676-3-physicalmtea@gmail.com> <axigdEXS9MBxHx0j@devvm29614.prn0.facebook.com>
-In-Reply-To: <axigdEXS9MBxHx0j@devvm29614.prn0.facebook.com>
-From: Jia Jia <physicalmtea@gmail.com>
-Date: Wed, 9 Dec 2026 19:06:10 +0800
-X-Gm-Features: Aa3M54pZNAC4avX-7uXW3xcHZcQDY7ieQ3twJsOXukExvqF9pGqJtqpyqSvntHk
-Message-ID: <CAJwVaMJpN+vVD10XmujCfYr7r0RnpzQkZ-A1dNf97HtHm2DtUg@mail.gmail.com>
-Subject: Re: [PATCH net-next v7 2/2] vsock/virtio: amortize RX socket locking
- for stream packets
-To: Bobby Eshleman <bobbyeshleman@gmail.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
-	"Michael S . Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, kvm@vger.kernel.org, virtualization@lists.linux.dev, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
->
-> On Fri, Dec 04, 2026 at 03:11:03PM +0000, Jia Jia wrote:
-> > The virtio-vsock RX worker looks up a socket and takes its lock for every
-> > packet. Retain the connected lookup reference and socket lock across a
-> > bounded run of STREAM/RW packets for one established socket.
-> >
-> > Reuse the locked socket while packets match the same flow. Finish the
-> > batch on a malformed packet, flow change, non-RW traffic, or a change to
-> > the socket state or transport. A connected lookup miss falls back to the
-> > existing receive path, which can still find a bound socket.
-> >
-> > Limit an uninterrupted socket-lock ownership interval to 64 packets. The
-> > limit uses VHOST_NET_BATCH as a reference; it is a policy choice rather
-> > than a protocol limit.
-> >
-> > Beyond this limit, a larger batch would only further amortize socket
-> > lookup and lock/unlock operations, while virtqueue work, validation,
-> > tracing, skb ownership, credit update, and queueing remain per-packet. I
-> > therefore expect diminishing returns while the uninterrupted socket-lock
-> > interval continues to grow, but I have not measured larger limits yet.
-> >
-> > Only the guest virtio RX worker is changed. The benchmark exercises the
-> > host-sender-to-guest-receiver direction, where this worker is on the
-> > receive path. I have not measured the corresponding worker and socket-lock
-> > overhead in vhost-vsock or vsock_loopback, and they use different worker
-> > and locking models. Leave those paths unchanged pending separate policy
-> > and validation. I plan to evaluate vhost-vsock separately as follow-up
-> > work.
-> >
->
-> [...]
->
-> >
-> > diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
-> > index f91704731057e..6eb3167c7ec8b 100644
-> > --- a/include/linux/virtio_vsock.h
-> > +++ b/include/linux/virtio_vsock.h
-> > @@ -282,6 +282,28 @@ void virtio_transport_destruct(struct vsock_sock *vsk);
-> >
-> >  void virtio_transport_recv_pkt(struct virtio_transport *t,
-> >                              struct sk_buff *skb, struct net *net);
-> > +
-> > +/*
-> > + * Initialize a batch to zero before use. A non-empty batch owns @sk's socket
-> > + * lock and the reference returned by vsock_find_connected_socket_net(). The
-> > + * caller retains both until it calls virtio_transport_rx_batch_finish(). An
-> > + * empty batch owns neither.
-> > + */
-> > +struct virtio_transport_rx_batch {
-> > +     struct sock *sk;
-> > +     unsigned int pkts;
-> > +};
->
-> Now that this is only two fields, I think we should just use plain
-> variables.
->
+"Michael S. Tsirkin" <mst@redhat.com> writes:
 
-Makes sense. I'll drop struct virtio_transport_rx_batch and use plain
-batch_sk and batch_pkts variables in v8.
+> PCIe devices normally should not be able to target the ECAM with DMA:
+> the PCI express spec says things like (emphasis mine):
+>     For those systems that implement the ECAM, the PCI Express Host
+>     Bridge is required to translate the memory-mapped PCI Express
+>     Configuration Space *accesses from the host processor* to PCI Express
+>     configuration transactions.
+>
+> But in QEMU, the ECAM is just MMIO, and QEMU is using same access rules
+> for devices as for the CPU (esp when no IOMMU).  Thus, any device that
+> can issue a memory access can corrupt PCI config, triggering things like
+> reset,hotplug etc which we never envisioned to be device-triggerable.
+>
+> To fix, add is_cpu flag to MemTxAttrs, make CPU accesses set it, and
+> make ECAM reject accesses without it.  This way, device accesses to ECAM
+> fail like they do on real hardware.
+>
+> Fixes: a9f49946113 ("pcie_host: pcie_host: introduce pcie_host to handle =
+MMIO for pcie extended config space")
+> Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4895
+> Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/5140
+> Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4521
+> Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4522
+> Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4088
 
-> > +
-> > +static inline bool
-> > +virtio_transport_rx_batch_empty(const struct virtio_transport_rx_batch *batch)
-> > +{
-> > +     return !batch->sk;
-> > +}
-> > +
-> > +void virtio_transport_recv_pkt_batch(struct virtio_transport *t,
-> > +                                  struct sk_buff *skb, struct net *net,
-> > +                                  struct virtio_transport_rx_batch *batch);
-> > +void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch);
-> >  void virtio_transport_inc_tx_pkt(struct virtio_vsock_sock *vvs, struct sk_buff *skb);
-> >  u32 virtio_transport_get_credit(struct virtio_vsock_sock *vvs, u32 wanted);
-> >  void virtio_transport_put_credit(struct virtio_vsock_sock *vvs, u32 credit);
-> > diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
-> > index 4f9aa9c4c3aa5..9af85712bd387 100644
-> > --- a/net/vmw_vsock/virtio_transport.c
-> > +++ b/net/vmw_vsock/virtio_transport.c
-> > @@ -633,6 +633,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
-> >  {
-> >       struct virtio_vsock *vsock =
-> >               container_of(work, struct virtio_vsock, rx_work);
-> > +     struct virtio_transport_rx_batch batch = {};
-> >       struct virtqueue *vq;
-> >
-> >       mutex_lock(&vsock->rx_lock);
-> > @@ -666,6 +667,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
-> >                       /* Drop short/long packets */
-> >                       if (unlikely(len < sizeof(*hdr) ||
-> >                                    len > virtio_vsock_skb_len(skb))) {
-> > +                             virtio_transport_rx_batch_finish(&batch);
-> >                               kfree_skb(skb);
-> >                               continue;
-> >                       }
-> > @@ -673,6 +675,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
-> >                       hdr = virtio_vsock_hdr(skb);
-> >                       payload_len = le32_to_cpu(hdr->len);
-> >                       if (unlikely(payload_len > len - sizeof(*hdr))) {
-> > +                             virtio_transport_rx_batch_finish(&batch);
-> >                               kfree_skb(skb);
-> >                               continue;
-> >                       }
-> > @@ -685,11 +688,13 @@ static void virtio_transport_rx_work(struct work_struct *work)
-> >                       /* Force virtio-transport into global mode since it
-> >                        * does not yet support local-mode namespacing.
-> >                        */
-> > -                     virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
-> > +                     virtio_transport_recv_pkt_batch(&virtio_transport, skb,
-> > +                                                     NULL, &batch);
-> >               }
-> >       } while (!virtqueue_enable_cb(vq));
-> >
-> >  out:
-> > +     virtio_transport_rx_batch_finish(&batch);
-> >       if (vsock->rx_buf_nr < vsock->rx_buf_max_nr / 2)
-> >               virtio_vsock_rx_fill(vsock);
-> >  out_nofill:
-> > diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> > index bebf63115b263..66ba3d0acc249 100644
-> > --- a/net/vmw_vsock/virtio_transport_common.c
-> > +++ b/net/vmw_vsock/virtio_transport_common.c
-> > @@ -33,6 +33,12 @@
-> >  #define MAX_COLLAPSE_LEN \
-> >       SKB_MAX_ORDER(VIRTIO_VSOCK_SKB_HEADROOM, PAGE_ALLOC_COSTLY_ORDER)
-> >
-> > +/*
-> > + * Bound the number of packets processed while an RX worker owns a socket
-> > + * lock. The 64-packet policy uses VHOST_NET_BATCH as a reference.
-> > + */
-> > +#define VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS   64
-> > +
-> >  static void virtio_transport_cancel_close_work(struct vsock_sock *vsk,
-> >                                              bool cancel_timeout);
-> >  static s64 virtio_transport_has_space(struct virtio_vsock_sock *vvs);
-> > @@ -1787,10 +1793,46 @@ virtio_transport_find_socket(struct sockaddr_vm *src,
-> >       return sk;
-> >  }
-> >
-> > +static bool
-> > +virtio_transport_recv_pkt_set_owner(struct sk_buff *skb, struct sock *sk)
-> > +{
-> > +     if (skb_set_owner_sk_safe(skb, sk))
-> > +             return true;
-> > +
-> > +     WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
-> > +     return false;
-> > +}
-> > +
-> > +/* The caller holds sk's socket lock. */
-> > +static bool
-> > +virtio_transport_rx_batch_can_continue(struct virtio_transport *t,
-> > +                                    struct sock *sk)
-> > +{
-> > +     struct virtio_vsock_sock *vvs;
-> > +     struct vsock_sock *vsk;
-> > +
-> > +     vsk = vsock_sk(sk);
-> > +     vvs = vsk->trans;
-> > +
-> > +     /*
-> > +      * Keep a connected lookup reference only for the established
-> > +      * STREAM path. Sockets outside ESTABLISHED can change table membership;
-> > +      * a completed or reassigned socket must resume the per-packet path.
-> > +      */
-> > +     if (sk->sk_state != TCP_ESTABLISHED ||
-> > +         sk->sk_type != SOCK_STREAM ||
-> > +         sock_flag(sk, SOCK_DONE) ||
-> > +         vsk->transport != &t->transport || !vvs)
-> > +             return false;
-> > +
-> > +     return true;
-> > +}
-> > +
-> >  /*
-> > - * The caller holds sk's socket lock.
-> > + * The caller holds sk's socket lock. Return false if socket/source validation
-> > + * rejects the packet.
-> >   */
-> > -static void
-> > +static bool
-> >  virtio_transport_recv_pkt_locked(struct virtio_transport *t,
-> >                                struct sk_buff *skb, struct sock *sk,
-> >                                struct net *net)
-> > @@ -1813,7 +1855,7 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
-> >            !vsock_check_source(vsk, &t->transport, &src))) {
-> >               (void)virtio_transport_reset_no_sock(t, skb, net);
-> >               kfree_skb(skb);
-> > -             return;
-> > +             return false;
-> >       }
-> >
-> >       space_available = virtio_transport_space_update(sk, skb);
-> > @@ -1846,6 +1888,8 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
-> >               kfree_skb(skb);
-> >               break;
-> >       }
-> > +
-> > +     return true;
-> >  }
-> >
-> >  /* We are under the virtio-vsock's vsock->rx_lock or vhost-vsock's vq->mutex
-> > @@ -1892,10 +1936,8 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
-> >               goto free_pkt;
-> >       }
-> >
-> > -     if (!skb_set_owner_sk_safe(skb, sk)) {
-> > -             WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
-> > +     if (!virtio_transport_recv_pkt_set_owner(skb, sk))
-> >               goto free_pkt;
-> > -     }
-> >
-> >       lock_sock(sk);
-> >       virtio_transport_recv_pkt_locked(t, skb, sk, net);
-> > @@ -1912,6 +1954,144 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
-> >  }
-> >  EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt);
-> >
-> > +/*
-> > + * Release an active RX batch. A non-empty batch holds the socket lock and the
-> > + * reference returned by vsock_find_connected_socket_net(). An empty batch
-> > + * holds neither.
-> > + */
-> > +void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch)
-> > +{
-> > +     struct sock *sk = batch->sk;
-> > +
-> > +     batch->sk = NULL;
-> > +     batch->pkts = 0;
-> > +
-> > +     if (!sk)
-> > +             return;
-> > +
-> > +     release_sock(sk);
-> > +     sock_put(sk);
-> > +}
-> > +EXPORT_SYMBOL_GPL(virtio_transport_rx_batch_finish);
-> > +
-> > +static bool
-> > +virtio_transport_rx_batch_matches(const struct virtio_transport_rx_batch *batch,
-> > +                               const struct sockaddr_vm *src,
-> > +                               const struct sockaddr_vm *dst,
-> > +                               struct net *net)
-> > +{
-> > +     struct vsock_sock *vsk = vsock_sk(batch->sk);
-> > +
-> > +     /* The connected table is keyed by peer address and local port. */
-> > +     return vsock_addr_equals_addr(src, &vsk->remote_addr) &&
-> > +            dst->svm_port == vsk->local_addr.svm_port &&
-> > +            vsock_net_check_mode(sock_net(batch->sk), net);
-> > +}
->
-> Since this is the same expression as used by
-> __vsock_find_connected_socket_net(), maybe rename this to
-> `vsock_connected_match()` and reuse in both places (w/ a refactor patch
-> preceding this one)?
->
+I think those fixes need to be Resolves: for the bug links.
 
-Agreed. I'll add a small prep patch introducing vsock_connected_match()
-and reuse it in both __vsock_find_connected_socket_net() and the batch
-path.
-
-> > +
-> > +static void
-> > +virtio_transport_rx_batch_process(struct virtio_transport *t,
-> > +                               struct sk_buff *skb, struct net *net,
-> > +                               struct virtio_transport_rx_batch *batch,
-> > +                               const struct sockaddr_vm *src,
-> > +                               const struct sockaddr_vm *dst)
-> > +{
-> > +     struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
-> > +
-> > +     trace_virtio_transport_recv_pkt(src->svm_cid, src->svm_port,
-> > +                                     dst->svm_cid, dst->svm_port,
-> > +                                     le32_to_cpu(hdr->len),
-> > +                                     le16_to_cpu(hdr->type),
-> > +                                     le16_to_cpu(hdr->op),
-> > +                                     le32_to_cpu(hdr->flags),
-> > +                                     le32_to_cpu(hdr->buf_alloc),
-> > +                                     le32_to_cpu(hdr->fwd_cnt));
-> > +
-> > +     if (!virtio_transport_recv_pkt_set_owner(skb, batch->sk)) {
-> > +             virtio_transport_rx_batch_finish(batch);
-> > +             kfree_skb(skb);
-> > +             return;
-> > +     }
-> > +
-> > +     if (!virtio_transport_recv_pkt_locked(t, skb, batch->sk, net) ||
-> > +         !virtio_transport_rx_batch_can_continue(t, batch->sk)) {
-> > +             virtio_transport_rx_batch_finish(batch);
-> > +             return;
-> > +     }
-> > +
-> > +     if (++batch->pkts >= VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS)
-> > +             virtio_transport_rx_batch_finish(batch);
-> > +}
-> > +
-> > +void virtio_transport_recv_pkt_batch(struct virtio_transport *t,
-> > +                                  struct sk_buff *skb, struct net *net,
-> > +                                  struct virtio_transport_rx_batch *batch)
-> > +{
-> > +     struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
-> > +     struct sockaddr_vm src, dst;
-> > +     struct sock *sk;
-> > +
-> > +     /*
-> > +      * Batch only STREAM data packets. Control packets can change connection
-> > +      * state or send a reply. Keep SEQPACKET on its existing path: its EOM/EOR
-> > +      * record-boundary semantics have not been separately evaluated for batching.
-> > +      */
-> > +     if (le16_to_cpu(hdr->type) != VIRTIO_VSOCK_TYPE_STREAM ||
-> > +         le16_to_cpu(hdr->op) != VIRTIO_VSOCK_OP_RW) {
-> > +             virtio_transport_rx_batch_finish(batch);
-> > +             goto recv_pkt;
-> > +     }
-> > +
-> > +     vsock_addr_init(&src, le64_to_cpu(hdr->src_cid),
-> > +                     le32_to_cpu(hdr->src_port));
-> > +     vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
-> > +                     le32_to_cpu(hdr->dst_port));
-> > +
-> > +     if (!virtio_transport_rx_batch_empty(batch)) {
-> > +             if (!virtio_transport_rx_batch_matches(batch, &src, &dst, net)) {
-> > +                     virtio_transport_rx_batch_finish(batch);
-> > +             } else if (!virtio_transport_rx_batch_can_continue(t, batch->sk)) {
-> > +                     virtio_transport_rx_batch_finish(batch);
-> > +                     goto recv_pkt;
-> > +             }
-> > +     }
-> > +
-> > +     if (!virtio_transport_rx_batch_empty(batch)) {
-> > +             virtio_transport_rx_batch_process(t, skb, net, batch, &src, &dst);
-> > +             return;
-> > +     }
-> > +
-> > +     sk = vsock_find_connected_socket_net(&src, &dst, net);
-> > +     if (!sk) {
-> > +             /*
-> > +              * A connected lookup miss can still match a bound socket in
-> > +              * virtio_transport_recv_pkt().
-> > +              */
-> > +             goto recv_pkt;
-> > +     }
-> > +
-> > +     if (virtio_transport_get_type(sk) != le16_to_cpu(hdr->type)) {
-> > +             /* Let the regular receive path send the type-mismatch reset. */
-> > +             sock_put(sk);
-> > +             goto recv_pkt;
-> > +     }
-> > +
-> > +     lock_sock(sk);
-> > +     if (!virtio_transport_rx_batch_can_continue(t, sk)) {
-> > +             /* State or transport changes keep the regular lookup path. */
-> > +             release_sock(sk);
-> > +             sock_put(sk);
-> > +             goto recv_pkt;
-> > +     }
-> > +
-> > +     batch->sk = sk;
-> > +     virtio_transport_rx_batch_process(t, skb, net, batch, &src, &dst);
-> > +     return;
-> > +
-> > +recv_pkt:
-> > +     virtio_transport_recv_pkt(t, skb, net);
-> > +}
-> > +EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt_batch);
-> > +
-> >  /* Remove skbs found in a queue that have a vsk that matches.
-> >   *
-> >   * Each skb is freed.
+> Message-Id: <f43e22af81d1f9d88df0a5172df08ac51e6f8d5d.1796751647.git.mst@=
+redhat.com>
+> CVE: CVE-2026-144214
+> AI-used-for: code
+> Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+> ---
 >
-> I find all of the new helpers really hard to reason about... I'd much
-> rather see clearly that a non-NULL sk means that batch processing is
-> active, and NULL sk means we're restarting (for example), rather than
-> having to scroll back up and remind myself what the function actually
-> means.
+> Changes from v1:
+>  is_dma->is_cpu + set it on all cpu paths
 >
-> Here's a refactoring (untested, and I think missing the skb owner helper
-> definition) closer to what I have in mind and that I think reflects the
-> pre-existing code style better, and consequently comes out easier to
-> read IMHO. Feel free to use/borrow if inclined:
+> The patch is much more intrusive now.
+> Let's see what Peter comes up with, before we
+> decide.
 >
-
-Thank you for taking the time to write up such a concrete
-proposal. I'll refactor v8 using this flattened structure. Thanks again!
-
+>  include/exec/memattrs.h       |  3 +++
+>  include/system/dma.h          |  1 +
+>  target/i386/cpu.h             |  3 ++-
+>  accel/kvm/kvm-all.c           |  5 ++++-
+>  accel/tcg/cputlb.c            |  1 +
+>  gdbstub/system.c              |  3 ++-
+>  hw/pci/pcie_host.c            | 17 +++++++++++++++++
+>  system/qtest.c                | 26 +++++++++++++-------------
+>  target/arm/hvf/hvf.c          |  4 ++--
+>  target/arm/whpx/whpx-all.c    |  4 ++--
+>  target/i386/hvf/hvf.c         |  2 +-
+>  target/i386/nvmm/nvmm-all.c   |  4 ++--
+>  target/i386/whpx/whpx-all.c   |  2 +-
+>  target/microblaze/op_helper.c |  4 ++--
+>  target/riscv/kvm/kvm-cpu.c    |  2 +-
+>  target/s390x/diag.c           |  4 ++--
+>  target/sparc/ldst_helper.c    | 20 ++++++++++----------
+>  17 files changed, 66 insertions(+), 39 deletions(-)
 >
-> ---- 1/3: vsock: factor out connected socket matching ----
->
-> diff --git a/include/net/af_vsock.h b/include/net/af_vsock.h
-> index 5549298c1ec6..ec7c2e9e465a 100644
-> --- a/include/net/af_vsock.h
-> +++ b/include/net/af_vsock.h
-> @@ -330,4 +330,14 @@ static inline bool vsock_net_check_mode(struct net *ns0, struct net *ns1)
->          */
->         return mode0 == VSOCK_NET_MODE_GLOBAL && mode0 == mode1;
->  }
-> +
-> +static inline bool vsock_connected_match(struct vsock_sock *vsk,
-> +                                        struct sockaddr_vm *src,
-> +                                        struct sockaddr_vm *dst,
-> +                                        struct net *net)
-> +{
-> +       return vsock_addr_equals_addr(src, &vsk->remote_addr) &&
-> +              dst->svm_port == vsk->local_addr.svm_port &&
-> +              vsock_net_check_mode(sock_net(sk_vsock(vsk)), net);
-> +}
->  #endif /* __AF_VSOCK_H__ */
-> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-> index 44cee7451955..52640f7e1556 100644
-> --- a/net/vmw_vsock/af_vsock.c
-> +++ b/net/vmw_vsock/af_vsock.c
-> @@ -324,13 +324,8 @@ __vsock_find_connected_socket_net(struct sockaddr_vm *src,
->
->         list_for_each_entry(vsk, vsock_connected_sockets(src, dst),
->                             connected_table) {
-> -               struct sock *sk = sk_vsock(vsk);
-> -
-> -               if (vsock_addr_equals_addr(src, &vsk->remote_addr) &&
-> -                   dst->svm_port == vsk->local_addr.svm_port &&
-> -                   vsock_net_check_mode(sock_net(sk), net)) {
-> -                       return sk;
-> -               }
-> +               if (vsock_connected_match(vsk, src, dst, net))
-> +                       return sk_vsock(vsk);
->         }
->
->         return NULL;
->
-> ---- 3/3: vsock/virtio: amortize RX socket locking for stream packets ----
->
-> diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
-> index f91704731057..214cee9cabbf 100644
-> --- a/include/linux/virtio_vsock.h
-> +++ b/include/linux/virtio_vsock.h
-> @@ -282,6 +282,9 @@ void virtio_transport_destruct(struct vsock_sock *vsk);
->
->  void virtio_transport_recv_pkt(struct virtio_transport *t,
->                                struct sk_buff *skb, struct net *net);
-> +bool virtio_transport_recv_pkt_batch(struct virtio_transport *t,
-> +                                    struct sk_buff *skb, struct net *net,
-> +                                    struct sock **batch_sk);
->  void virtio_transport_inc_tx_pkt(struct virtio_vsock_sock *vvs, struct sk_buff *skb);
->  u32 virtio_transport_get_credit(struct virtio_vsock_sock *vvs, u32 wanted);
->  void virtio_transport_put_credit(struct virtio_vsock_sock *vvs, u32 credit);
-> diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
-> index 4f9aa9c4c3aa..9c9b1f24da9e 100644
-> --- a/net/vmw_vsock/virtio_transport.c
-> +++ b/net/vmw_vsock/virtio_transport.c
-> @@ -22,6 +22,8 @@
->  #include <linux/mutex.h>
->  #include <net/af_vsock.h>
->
-> +#define VIRTIO_VSOCK_RX_BATCH_MAX      64
-> +
->  static struct workqueue_struct *virtio_vsock_workqueue;
->  static struct virtio_vsock __rcu *the_virtio_vsock;
->  static DEFINE_MUTEX(the_virtio_vsock_mutex); /* protects the_virtio_vsock */
-> @@ -633,6 +635,8 @@ static void virtio_transport_rx_work(struct work_struct *work)
+> diff --git a/include/exec/memattrs.h b/include/exec/memattrs.h
+> index 52ee9552491..b0d22e6b185 100644
+> --- a/include/exec/memattrs.h
+> +++ b/include/exec/memattrs.h
+> @@ -48,6 +48,8 @@ typedef struct MemTxAttrs {
+>      unsigned int debug:1;
+>      /* Requester ID (for MSI for example) */
+>      unsigned int requester_id:16;
+> +    /* Access by CPU (as opposed to device DMA) */
+> +    unsigned int is_cpu:1;
+>=20=20
+>      /*
+>       * PID (PCI PASID) support: Limited to 8 bits process identifier.
+> @@ -78,6 +80,7 @@ QEMU_BUILD_BUG_ON(sizeof(MemTxAttrs) > 8);
+>   * from "didn't specify" if necessary).
+>   */
+>  #define MEMTXATTRS_UNSPECIFIED ((MemTxAttrs) { .unspecified =3D true })
+> +#define MEMTXATTRS_CPU ((MemTxAttrs) { .is_cpu =3D 1, .unspecified =3D t=
+rue })
+>=20=20
+>  /* New-style MMIO accessors can indicate that the transaction failed.
+>   * A zero (MEMTX_OK) response means success; anything else is a failure
+> diff --git a/include/system/dma.h b/include/system/dma.h
+> index 82e7ad54374..c1e5652716a 100644
+> --- a/include/system/dma.h
+> +++ b/include/system/dma.h
+> @@ -84,6 +84,7 @@ static inline MemTxResult dma_memory_rw_relaxed(Address=
+Space *as,
+>                                                  DMADirection dir,
+>                                                  MemTxAttrs attrs)
 >  {
->         struct virtio_vsock *vsock =
->                 container_of(work, struct virtio_vsock, rx_work);
-> +       struct sock *batch_sk = NULL;
-> +       unsigned int batch_pkts = 0;
->         struct virtqueue *vq;
->
->         mutex_lock(&vsock->rx_lock);
-> @@ -685,11 +689,42 @@ static void virtio_transport_rx_work(struct work_struct *work)
->                         /* Force virtio-transport into global mode since it
->                          * does not yet support local-mode namespacing.
->                          */
-> -                       virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
-> +                       if (hdr->op != cpu_to_le16(VIRTIO_VSOCK_OP_RW) ||
-> +                           hdr->type !=
-> +                           cpu_to_le16(VIRTIO_VSOCK_TYPE_STREAM)) {
-> +                               if (batch_sk) {
-> +                                       release_sock(batch_sk);
-> +                                       sock_put(batch_sk);
-> +                                       batch_sk = NULL;
-> +                                       batch_pkts = 0;
-> +                               }
-> +
-> +                               virtio_transport_recv_pkt(&virtio_transport,
-> +                                                         skb, NULL);
-> +                               continue;
-> +                       }
-> +
-> +                       if (!virtio_transport_recv_pkt_batch(&virtio_transport,
-> +                                                            skb, NULL,
-> +                                                            &batch_sk)) {
-> +                               batch_pkts = 0;
-> +                               continue;
-> +                       }
-> +
-> +                       if (++batch_pkts >= VIRTIO_VSOCK_RX_BATCH_MAX) {
-> +                               release_sock(batch_sk);
-> +                               sock_put(batch_sk);
-> +                               batch_sk = NULL;
-> +                               batch_pkts = 0;
-> +                       }
->                 }
->         } while (!virtqueue_enable_cb(vq));
->
->  out:
-> +       if (batch_sk) {
-> +               release_sock(batch_sk);
-> +               sock_put(batch_sk);
-> +       }
->         if (vsock->rx_buf_nr < vsock->rx_buf_max_nr / 2)
->                 virtio_vsock_rx_fill(vsock);
->  out_nofill:
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> index 7fa0ee93d364..8f7ed22ca849 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-> @@ -1910,6 +1910,70 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+> +    attrs.is_cpu =3D 0;
+>      return address_space_rw(as, addr, attrs,
+>                              buf, len, dir =3D=3D DMA_DIRECTION_FROM_DEVI=
+CE);
 >  }
->  EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt);
->
-> +bool virtio_transport_recv_pkt_batch(struct virtio_transport *t,
-> +                                    struct sk_buff *skb, struct net *net,
-> +                                    struct sock **batch_sk)
+> diff --git a/target/i386/cpu.h b/target/i386/cpu.h
+> index 3945e90371b..a23d9559325 100644
+> --- a/target/i386/cpu.h
+> +++ b/target/i386/cpu.h
+> @@ -2898,7 +2898,8 @@ static inline uint32_t cpu_compute_eflags(CPUX86Sta=
+te *env)
+>=20=20
+>  static inline MemTxAttrs cpu_get_mem_attrs(CPUX86State *env)
+>  {
+> -    return ((MemTxAttrs) { .secure =3D (env->hflags & HF_SMM_MASK) !=3D =
+0 });
+> +    return ((MemTxAttrs) { .secure =3D (env->hflags & HF_SMM_MASK) !=3D =
+0,
+> +                           .is_cpu =3D 1 });
+>  }
+>=20=20
+>  static inline int32_t x86_get_a20_mask(CPUX86State *env)
+> diff --git a/accel/kvm/kvm-all.c b/accel/kvm/kvm-all.c
+> index 411f28dde21..bdb65b4d837 100644
+> --- a/accel/kvm/kvm-all.c
+> +++ b/accel/kvm/kvm-all.c
+> @@ -3144,6 +3144,8 @@ static void kvm_handle_io(uint16_t port, MemTxAttrs=
+ attrs, void *data, int direc
+>      int i;
+>      uint8_t *ptr =3D data;
+>=20=20
+> +    /* The vCPU is performing the access */
+> +    attrs.is_cpu =3D 1;
+>      for (i =3D 0; i < count; i++) {
+>          address_space_rw(&address_space_io, port, attrs,
+>                           ptr, size,
+> @@ -3543,7 +3545,8 @@ int kvm_cpu_exec(CPUState *cpu)
+>              ret =3D 0;
+>              break;
+>          case KVM_EXIT_MMIO:
+> -            /* Called outside BQL */
+> +            /* Called outside BQL. The vCPU is performing the access. */
+> +            attrs.is_cpu =3D 1;
+>              address_space_rw(&address_space_memory,
+>                               run->mmio.phys_addr, attrs,
+>                               run->mmio.data,
+> diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+> index d79eae58df8..ecd31a52982 100644
+> --- a/accel/tcg/cputlb.c
+> +++ b/accel/tcg/cputlb.c
+> @@ -1149,6 +1149,7 @@ void tlb_set_page_with_attrs(CPUState *cpu, vaddr a=
+ddr,
+>                               hwaddr paddr, MemTxAttrs attrs, int prot,
+>                               int mmu_idx, vaddr size)
+>  {
+> +    attrs.is_cpu =3D 1;
+>      CPUTLBEntryFull full =3D {
+>          .phys_addr =3D paddr,
+>          .attrs =3D attrs,
+> diff --git a/gdbstub/system.c b/gdbstub/system.c
+> index 8a1cdb11db3..29bfa775470 100644
+> --- a/gdbstub/system.c
+> +++ b/gdbstub/system.c
+> @@ -459,8 +459,9 @@ int gdb_target_memory_rw_debug(CPUState *cpu, hwaddr =
+addr,
+>                                 uint8_t *buf, int len, bool is_write)
+>  {
+>      if (phy_memory_mode) {
+> +        MemTxAttrs attrs =3D { .debug =3D 1 };
+>          MemTxResult res =3D address_space_rw(&address_space_memory, addr,
+> -                                           MEMTXATTRS_UNSPECIFIED, buf, =
+len,
+> +                                           attrs, buf, len,
+>                                             is_write);
+>          return res =3D=3D MEMTX_OK ? 0 : -1;
+>      }
+> diff --git a/hw/pci/pcie_host.c b/hw/pci/pcie_host.c
+> index 3717e1a0861..29d911c9241 100644
+> --- a/hw/pci/pcie_host.c
+> +++ b/hw/pci/pcie_host.c
+> @@ -22,6 +22,7 @@
+>  #include "qemu/osdep.h"
+>  #include "hw/pci/pci_device.h"
+>  #include "hw/pci/pcie_host.h"
+> +#include "qemu/log.h"
+>  #include "qemu/module.h"
+>=20=20
+>  /* a helper function to get a PCIDevice for a given mmconfig address */
+> @@ -67,10 +68,26 @@ static uint64_t pcie_mmcfg_data_read(void *opaque,
+>      return pci_host_config_read_common(pci_dev, addr, limit, len);
+>  }
+>=20=20
+> +static bool pcie_mmcfg_accepts(void *opaque, hwaddr addr,
+> +                                     unsigned size, bool is_write,
+> +                                     MemTxAttrs attrs)
 > +{
-> +       struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
-> +       struct sockaddr_vm src, dst;
-> +       struct sock *sk = *batch_sk;
+> +    bool ok =3D attrs.is_cpu || attrs.debug;
 > +
-> +       vsock_addr_init(&src, le64_to_cpu(hdr->src_cid),
-> +                       le32_to_cpu(hdr->src_port));
-> +       vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
-> +                       le32_to_cpu(hdr->dst_port));
-> +
-> +       if (sk && !vsock_connected_match(vsock_sk(sk), &src, &dst, net)) {
-> +               release_sock(sk);
-> +               sock_put(sk);
-> +               *batch_sk = NULL;
-> +               sk = NULL;
-> +       }
-> +
-> +       if (!sk) {
-> +               sk = vsock_find_connected_socket_net(&src, &dst, net);
-> +               if (!sk)
-> +                       goto recv_pkt;
-> +
-> +               if (sk->sk_type != SOCK_STREAM) {
-> +                       sock_put(sk);
-> +                       goto recv_pkt;
-> +               }
-> +
-> +               lock_sock(sk);
-> +               *batch_sk = sk;
-> +       }
-> +
-> +       trace_virtio_transport_recv_pkt(src.svm_cid, src.svm_port,
-> +                                       dst.svm_cid, dst.svm_port,
-> +                                       le32_to_cpu(hdr->len),
-> +                                       le16_to_cpu(hdr->type),
-> +                                       le16_to_cpu(hdr->op),
-> +                                       le32_to_cpu(hdr->flags),
-> +                                       le32_to_cpu(hdr->buf_alloc),
-> +                                       le32_to_cpu(hdr->fwd_cnt));
-> +
-> +       if (!virtio_transport_recv_pkt_set_owner(skb, sk)) {
-> +               kfree_skb(skb);
-> +               goto release;
-> +       }
-> +
-> +       virtio_transport_recv_pkt_locked(t, skb, sk, net);
-> +
-> +       return true;
-> +
-> +release:
-> +       release_sock(sk);
-> +       sock_put(sk);
-> +       *batch_sk = NULL;
-> +       return false;
-> +
-> +recv_pkt:
-> +       virtio_transport_recv_pkt(t, skb, net);
-> +       return false;
+> +    if (!ok) {
+> +        qemu_log_mask(LOG_GUEST_ERROR,
+> +                      "pcie_mmcfg: DMA access to ECAM "
+> +                      "(offset 0x%"HWADDR_PRIx", size %u, is_write %d) r=
+ejected\n",
+> +                      addr, size, is_write);
+> +    }
+> +    return ok;
 > +}
-> +EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt_batch);
 > +
->  /* Remove skbs found in a queue that have a vsk that matches.
->   *
->   * Each skb is freed.
->
->
-> Best,
-> Bobby
+>  static const MemoryRegionOps pcie_mmcfg_ops =3D {
+>      .read =3D pcie_mmcfg_data_read,
+>      .write =3D pcie_mmcfg_data_write,
+>      .endianness =3D DEVICE_LITTLE_ENDIAN,
+> +    .valid.accepts =3D pcie_mmcfg_accepts,
+>  };
+>=20=20
+>  static void pcie_host_init(Object *obj)
+> diff --git a/system/qtest.c b/system/qtest.c
+> index 5ff3f9f27d8..e3b203717b3 100644
+> --- a/system/qtest.c
+> +++ b/system/qtest.c
+> @@ -537,22 +537,22 @@ static void qtest_process_command(CharFrontend *chr=
+, gchar **words)
+>=20=20
+>          if (words[0][5] =3D=3D 'b') {
+>              uint8_t data =3D value;
+> -            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIF=
+IED,
+> +            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
+>                                  &data, 1);
+>          } else if (words[0][5] =3D=3D 'w') {
+>              uint16_t data =3D value;
+>              tswap16s(&data);
+> -            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIF=
+IED,
+> +            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
+>                                  &data, 2);
+>          } else if (words[0][5] =3D=3D 'l') {
+>              uint32_t data =3D value;
+>              tswap32s(&data);
+> -            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIF=
+IED,
+> +            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
+>                                  &data, 4);
+>          } else if (words[0][5] =3D=3D 'q') {
+>              uint64_t data =3D value;
+>              tswap64s(&data);
+> -            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIF=
+IED,
+> +            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
+>                                  &data, 8);
+>          }
+>          qtest_send(chr, "OK\n");
+> @@ -570,21 +570,21 @@ static void qtest_process_command(CharFrontend *chr=
+, gchar **words)
+>=20=20
+>          if (words[0][4] =3D=3D 'b') {
+>              uint8_t data;
+> -            address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFI=
+ED,
+> +            address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU,
+>                                 &data, 1);
+>              value =3D data;
+>          } else if (words[0][4] =3D=3D 'w') {
+>              uint16_t data;
+> -            address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFI=
+ED,
+> +            address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU,
+>                                 &data, 2);
+>              value =3D tswap16(data);
+>          } else if (words[0][4] =3D=3D 'l') {
+>              uint32_t data;
+> -            address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFI=
+ED,
+> +            address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU,
+>                                 &data, 4);
+>              value =3D tswap32(data);
+>          } else if (words[0][4] =3D=3D 'q') {
+> -            address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFI=
+ED,
+> +            address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU,
+>                                 &value, 8);
+>              tswap64s(&value);
+>          }
+> @@ -604,7 +604,7 @@ static void qtest_process_command(CharFrontend *chr, =
+gchar **words)
+>          g_assert(len);
+>=20=20
+>          data =3D g_malloc(len);
+> -        address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED, =
+data,
+> +        address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU, data,
+>                             len);
+>=20=20
+>          enc =3D qemu_hexdump_line(NULL, data, len, 0, 0);
+> @@ -625,7 +625,7 @@ static void qtest_process_command(CharFrontend *chr, =
+gchar **words)
+>          g_assert(ret =3D=3D 0);
+>=20=20
+>          data =3D g_malloc(len);
+> -        address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED, =
+data,
+> +        address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU, data,
+>                             len);
+>          b64_data =3D g_base64_encode(data, len);
+>          qtest_sendf(chr, "OK %s\n", b64_data);
+> @@ -659,7 +659,7 @@ static void qtest_process_command(CharFrontend *chr, =
+gchar **words)
+>                  data[i] =3D 0;
+>              }
+>          }
+> -        address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,=
+ data,
+> +        address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU, data,
+>                              len);
+>          g_free(data);
+>=20=20
+> @@ -681,7 +681,7 @@ static void qtest_process_command(CharFrontend *chr, =
+gchar **words)
+>          if (len) {
+>              data =3D g_malloc(len);
+>              memset(data, pattern, len);
+> -            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIF=
+IED,
+> +            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
+>                                  data, len);
+>              g_free(data);
+>          }
+> @@ -714,7 +714,7 @@ static void qtest_process_command(CharFrontend *chr, =
+gchar **words)
+>              out_len =3D MIN(out_len, len);
+>          }
+>=20=20
+> -        address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,=
+ data,
+> +        address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU, data,
+>                              out_len);
+>=20=20
+>          qtest_send(chr, "OK\n");
+> diff --git a/target/arm/hvf/hvf.c b/target/arm/hvf/hvf.c
+> index 4334ff866d4..80d90f3f7e3 100644
+> --- a/target/arm/hvf/hvf.c
+> +++ b/target/arm/hvf/hvf.c
+> @@ -2464,9 +2464,9 @@ static int hvf_handle_exception(CPUState *cpu, hv_v=
+cpu_exit_exception_t *excp)
+>           */
+>          if (iswrite) {
+>              val =3D hvf_get_reg(cpu, srt);
+> -            address_space_write(as, ipa, MEMTXATTRS_UNSPECIFIED, &val, l=
+en);
+> +            address_space_write(as, ipa, MEMTXATTRS_CPU, &val, len);
+>          } else {
+> -            address_space_read(as, ipa, MEMTXATTRS_UNSPECIFIED, &val, le=
+n);
+> +            address_space_read(as, ipa, MEMTXATTRS_CPU, &val, len);
+>              if (sse) {
+>                  val =3D sextract64(val, 0, len * 8);
+>              }
+> diff --git a/target/arm/whpx/whpx-all.c b/target/arm/whpx/whpx-all.c
+> index ded42c980ba..a5f3a123197 100644
+> --- a/target/arm/whpx/whpx-all.c
+> +++ b/target/arm/whpx/whpx-all.c
+> @@ -371,11 +371,11 @@ static int whpx_handle_mmio(CPUState *cpu, WHV_MEMO=
+RY_ACCESS_CONTEXT *ctx)
+>          val =3D whpx_get_gp_reg(cpu, srt);
+>          address_space_write(&address_space_memory,
+>                              ctx->Gpa,
+> -                            MEMTXATTRS_UNSPECIFIED, &val, len);
+> +                            MEMTXATTRS_CPU, &val, len);
+>      } else {
+>          address_space_read(&address_space_memory,
+>                             ctx->Gpa,
+> -                           MEMTXATTRS_UNSPECIFIED, &val, len);
+> +                           MEMTXATTRS_CPU, &val, len);
+>          if (sse) {
+>              val =3D sextract64(val, 0, len * 8);
+>          }
+> diff --git a/target/i386/hvf/hvf.c b/target/i386/hvf/hvf.c
+> index 150598418e2..ae8da3e841b 100644
+> --- a/target/i386/hvf/hvf.c
+> +++ b/target/i386/hvf/hvf.c
+> @@ -112,7 +112,7 @@ void hvf_handle_io(CPUState *env, uint16_t port, void=
+ *buffer,
+>      uint8_t *ptr =3D buffer;
+>=20=20
+>      for (i =3D 0; i < count; i++) {
+> -        address_space_rw(&address_space_io, port, MEMTXATTRS_UNSPECIFIED,
+> +        address_space_rw(&address_space_io, port, MEMTXATTRS_CPU,
+>                           ptr, size,
+>                           direction);
+>          ptr +=3D size;
+> diff --git a/target/i386/nvmm/nvmm-all.c b/target/i386/nvmm/nvmm-all.c
+> index 8a1af35ed32..b2c551d9322 100644
+> --- a/target/i386/nvmm/nvmm-all.c
+> +++ b/target/i386/nvmm/nvmm-all.c
+> @@ -500,7 +500,7 @@ nvmm_vcpu_post_run(CPUState *cpu, struct nvmm_vcpu_ex=
+it *exit)
+>  static void
+>  nvmm_io_callback(struct nvmm_io *io)
+>  {
+> -    MemTxAttrs attrs =3D { 0 };
+> +    MemTxAttrs attrs =3D { .is_cpu =3D 1 };
+>      int ret;
+>=20=20
+>      ret =3D address_space_rw(&address_space_io, io->port, attrs, io->dat=
+a,
+> @@ -519,7 +519,7 @@ static void
+>  nvmm_mem_callback(struct nvmm_mem *mem)
+>  {
+>      /* TODO: Get CPUState via mem->vcpu? */
+> -    address_space_rw(&address_space_memory, mem->gpa, MEMTXATTRS_UNSPECI=
+FIED,
+> +    address_space_rw(&address_space_memory, mem->gpa, MEMTXATTRS_CPU,
+>                       mem->data, mem->size, mem->write);
+>=20=20
+>      /* Needed, otherwise infinite loop. */
+> diff --git a/target/i386/whpx/whpx-all.c b/target/i386/whpx/whpx-all.c
+> index df1c772eb30..70a14ab3719 100644
+> --- a/target/i386/whpx/whpx-all.c
+> +++ b/target/i386/whpx/whpx-all.c
+> @@ -1174,7 +1174,7 @@ static void handle_io(CPUState *env, uint16_t port,=
+ void *buffer,
+>      uint8_t *ptr =3D buffer;
+>=20=20
+>      for (i =3D 0; i < count; i++) {
+> -        address_space_rw(&address_space_io, port, MEMTXATTRS_UNSPECIFIED,
+> +        address_space_rw(&address_space_io, port, MEMTXATTRS_CPU,
+>                           ptr, size,
+>                           direction);
+>          ptr +=3D size;
+> diff --git a/target/microblaze/op_helper.c b/target/microblaze/op_helper.c
+> index eb244faa7ee..38455d74355 100644
+> --- a/target/microblaze/op_helper.c
+> +++ b/target/microblaze/op_helper.c
+> @@ -463,7 +463,7 @@ uint32_t HELPER(NAME)(CPUMBState *env, uint64_t ea)  =
+                   \
+>  {                                                                       \
+>      CPUState *cs =3D env_cpu(env);                                      =
+  \
+>      MemTxResult txres;                                                  \
+> -    TYPE ret =3D FUNC(cs->as, ea, MEMTXATTRS_UNSPECIFIED, &txres);      =
+  \
+> +    TYPE ret =3D FUNC(cs->as, ea, MEMTXATTRS_CPU, &txres);        \
+>      if (unlikely(txres !=3D MEMTX_OK)) {                                =
+  \
+>          mb_transaction_failed_internal(cs, ea, ea, sizeof(TYPE),        \
+>                                         MMU_DATA_LOAD, GETPC());         \
+> @@ -482,7 +482,7 @@ void HELPER(NAME)(CPUMBState *env, uint32_t data, uin=
+t64_t ea)          \
+>  {                                                                       \
+>      CPUState *cs =3D env_cpu(env);                                      =
+  \
+>      MemTxResult txres;                                                  \
+> -    FUNC(cs->as, ea, data, MEMTXATTRS_UNSPECIFIED, &txres);             \
+> +    FUNC(cs->as, ea, data, MEMTXATTRS_CPU, &txres);             \
+>      if (unlikely(txres !=3D MEMTX_OK)) {                                =
+  \
+>          mb_transaction_failed_internal(cs, ea, ea, sizeof(TYPE),        \
+>                                         MMU_DATA_STORE, GETPC());        \
+> diff --git a/target/riscv/kvm/kvm-cpu.c b/target/riscv/kvm/kvm-cpu.c
+> index 32f18a1589f..188d513e62b 100644
+> --- a/target/riscv/kvm/kvm-cpu.c
+> +++ b/target/riscv/kvm/kvm-cpu.c
+> @@ -1688,7 +1688,7 @@ bool kvm_arch_stop_on_emulation_error(CPUState *cs)
+>=20=20
+>  static void kvm_riscv_handle_sbi_dbcn(CPUState *cs, struct kvm_run *run)
+>  {
+> -    const MemTxAttrs attrs =3D MEMTXATTRS_UNSPECIFIED;
+> +    const MemTxAttrs attrs =3D MEMTXATTRS_CPU;
+>      g_autofree uint8_t *buf =3D NULL;
+>      RISCVCPU *cpu =3D RISCV_CPU(cs);
+>      target_ulong num_bytes;
+> diff --git a/target/s390x/diag.c b/target/s390x/diag.c
+> index f465a2eed23..bccdadbe4a1 100644
+> --- a/target/s390x/diag.c
+> +++ b/target/s390x/diag.c
+> @@ -90,7 +90,7 @@ static void s390_ipl_read(CPUS390XState *env, uint64_t =
+addr,
+>          s390_cpu_pv_mem_read(env_archcpu(env), 0, data, size);
+>      } else {
+>          address_space_read(cpu_get_address_space(env_cpu(env), 0), addr,
+> -                           MEMTXATTRS_UNSPECIFIED, data, size);
+> +                           MEMTXATTRS_CPU, data, size);
+>      }
+>  }
+>=20=20
+> @@ -101,7 +101,7 @@ static void s390_ipl_write(CPUS390XState *env, uint64=
+_t addr,
+>          s390_cpu_pv_mem_write(env_archcpu(env), 0, data, size);
+>      } else {
+>          address_space_write(cpu_get_address_space(env_cpu(env), 0), addr,
+> -                            MEMTXATTRS_UNSPECIFIED, data, size);
+> +                            MEMTXATTRS_CPU, data, size);
+>      }
+>  }
+>=20=20
+> diff --git a/target/sparc/ldst_helper.c b/target/sparc/ldst_helper.c
+> index 74d9cc1c966..d3fe626254b 100644
+> --- a/target/sparc/ldst_helper.c
+> +++ b/target/sparc/ldst_helper.c
+> @@ -704,20 +704,20 @@ uint64_t HELPER(ld_asi)(CPUSPARCState *env, target_=
+ulong addr,
+>          switch (size) {
+>          case 1:
+>              ret =3D address_space_ldub(cs->as, access_addr,
+> -                                     MEMTXATTRS_UNSPECIFIED, &result);
+> +                                     MEMTXATTRS_CPU, &result);
+>              break;
+>          case 2:
+>              ret =3D address_space_lduw_be(cs->as, access_addr,
+> -                                        MEMTXATTRS_UNSPECIFIED, &result);
+> +                                        MEMTXATTRS_CPU, &result);
+>              break;
+>          default:
+>          case 4:
+>              ret =3D address_space_ldl_be(cs->as, access_addr,
+> -                                       MEMTXATTRS_UNSPECIFIED, &result);
+> +                                       MEMTXATTRS_CPU, &result);
+>              break;
+>          case 8:
+>              ret =3D address_space_ldq_be(cs->as, access_addr,
+> -                                       MEMTXATTRS_UNSPECIFIED, &result);
+> +                                       MEMTXATTRS_CPU, &result);
+>              break;
+>          }
+>=20=20
+> @@ -880,7 +880,7 @@ void HELPER(st_asi)(CPUSPARCState *env, target_ulong =
+addr, uint64_t val,
+>=20=20
+>                  env->mxccdata[i] =3D address_space_ldq_be(cs->as,
+>                                                          access_addr,
+> -                                                        MEMTXATTRS_UNSPE=
+CIFIED,
+> +                                                        MEMTXATTRS_CPU,
+>                                                          &result);
+>                  if (result !=3D MEMTX_OK) {
+>                      /* TODO: investigate whether this is the right behav=
+iour */
+> @@ -907,7 +907,7 @@ void HELPER(st_asi)(CPUSPARCState *env, target_ulong =
+addr, uint64_t val,
+>                  hwaddr access_addr =3D (env->mxccregs[1] & 0xffffffffULL=
+) + 8 * i;
+>=20=20
+>                  address_space_stq_be(cs->as, access_addr, env->mxccdata[=
+i],
+> -                                     MEMTXATTRS_UNSPECIFIED, &result);
+> +                                     MEMTXATTRS_CPU, &result);
+>=20=20
+>                  if (result !=3D MEMTX_OK) {
+>                      /* TODO: investigate whether this is the right behav=
+iour */
+> @@ -1069,20 +1069,20 @@ void HELPER(st_asi)(CPUSPARCState *env, target_ul=
+ong addr, uint64_t val,
+>              switch (size) {
+>              case 1:
+>                  address_space_stb(cs->as, access_addr, val,
+> -                                  MEMTXATTRS_UNSPECIFIED, &result);
+> +                                  MEMTXATTRS_CPU, &result);
+>                  break;
+>              case 2:
+>                  address_space_stw_be(cs->as, access_addr, val,
+> -                                     MEMTXATTRS_UNSPECIFIED, &result);
+> +                                     MEMTXATTRS_CPU, &result);
+>                  break;
+>              case 4:
+>              default:
+>                  address_space_stl_be(cs->as, access_addr, val,
+> -                                     MEMTXATTRS_UNSPECIFIED, &result);
+> +                                     MEMTXATTRS_CPU, &result);
+>                  break;
+>              case 8:
+>                  address_space_stq_be(cs->as, access_addr, val,
+> -                                     MEMTXATTRS_UNSPECIFIED, &result);
+> +                                     MEMTXATTRS_CPU, &result);
+>                  break;
+>              }
+>              if (result !=3D MEMTX_OK) {
+
+--=20
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
