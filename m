@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796779281;
-	b=24zgI3LXK/z3pXaMj5UACrZ3rIb/JHGl3b18ZRuh2uKVkBSH9yWJtfQTAty8q3hdMByV
-	 3Jwj2w6DaqssR57RaFgfaDl8Orq6lewb6R5oYtTbDkzcoomyc1OKeJIeGapP+o1SHJ4YP
-	 X1IJItB/o08A6D81+f6T9KBjAtN4esABgy+ebhXaxfb8fpCGq+4s6Rejbs6/Eg/vSfS0W
-	 5VxQ+DbIC6gYsmn6t8rTzI/dqc53zVgDgY5Kj7fi1i9mNasKsns7/upfIf8akdy2j+Qxn
-	 IdNgG6sbbdp/lV7QbwWOmUO0Dcwhzu+nwua611TIQ88Ct1t77VL519YvV38kTMFV7vQ==
+	t=1796779287;
+	b=c+zNJnDQr0EIClGyNf7dbOqpI3KpJJ4EWpAioIEzp+DezBhItwK7OSnL7wqGUHIqCPlZ
+	 MyphGc2AtUAN3FcI7XPRE1fcCfH407t/AJclknpjuWKgTCe+bpT4kGYizMoSBm8WQhb3/
+	 BTesqEXTtNy2ciW+8sJ8+H/uhWYqjM+cbDcFBRGUfQYSS/JGomI9/ZMR/ZD8H6YFWtUSr
+	 roLJkLVvvDLNwgYfrGqszb4xjyW9hJOBSHXuDcQ9RgDlIe9LW+Tuq6nEctwlW6ZjzB4XU
+	 EAHeAJs/F7vYfIPHbtToxmPm/Wt8WYmL+KJ9a6nJOTNzHQd5HoScFBcbz47diLm1xdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796779281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796779287;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=T8lb8nNWXjr2wi+FB6/wL7M06XHfJONAZWPJkoOGaT8=;
-	b=qSB6P+9V/W6cOVh7sBJY2PBXpyG3vUycFvnK/21ww+TeKpCzP46+sxaKua3TAI62TaVs
-	 5Nn1hJ5jF4Bo8XVdkIUAfFfSnZ8ewcGXELwF3VY7m9UDBzi+Db7tVxdS56rWnFnrQwAGL
-	 VBIy+iGSQZqhQWw2a3zgf7QcUneChRzgO7Pa02DTtSsGIwqyMXn2dSUoV/E/8zsDaoNzX
-	 mxcE06C895+mRiEr36VQXmF7mBUFUI6mvBRiXKTSP6a2WgUIfMnbK/z0kqzTH6aNZ+L2C
-	 uOuizVvVaE9WtkeJJWeTqXJ19IVM8rFsgesLbuYUuWEYMNf8hhxCZsniLoArqbzl29w==
+	bh=2AvyWxB40j3Wu7IYmu7KlueLnY3XmJCfM33c0TTcAYE=;
+	b=HpAUFdPEYvv9YqIH/lyPPbCevB1EjMh+6FaTRV62f00o3d+QldOUolfhfKrjnlwMun+L
+	 7ohOrmwUWTxM/vTy0ytA/cFn8PHORzhtQHhKnM+uhfuqN+fnVy5fTn+8rSUOKPnj0aZM9
+	 CHnLfEHxM2OELayBuxUw1ACJH67y8IccVDX3ziUlKFDHqXnTFfh7pkLnONfYjd8nI028p
+	 2Qm5JKmKOnmPrFCIOab446jSFkNpy5txw2ckXQuTqWq66+uKA2RHB48zuNoMu47ls8P6+
+	 Zei8rWtos5NY5+wjY6fGxRtSX9L7TzBnqYqZiieXZ5b+yWWmTE23iNkS7WHuO5bhcPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AT1qwy9v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVSUpNKE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A2A606A31D
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 01:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FCAD606A32D
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 01:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AT1qwy9v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72D2B1F00936;
-	Wed,  9 Dec 2026 01:21:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVSUpNKE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086171F0092B;
+	Wed,  9 Dec 2026 01:21:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796779281;
-	bh=T8lb8nNWXjr2wi+FB6/wL7M06XHfJONAZWPJkoOGaT8=;
+	s=k20260515; t=1796779287;
+	bh=2AvyWxB40j3Wu7IYmu7KlueLnY3XmJCfM33c0TTcAYE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AT1qwy9vzS2acVqFKESspKiHbq6okTz7jnio/XFH/gQvCOn8AG7GgCuXEIbnGlAQf
-	 sYF1uRzEArLZx8/o1UJtcJOAIwIi9YwRWedtI0/H1zxuOkhgk9Nx4OtFTmSmwXZ7fL
-	 bfyIeK8DZjpjRq0CUg00OM7gP0ZhKDH3ROCoMvdxsO8D7YNiIxNALCqtHU36yQxLHy
-	 DVpv1Lb+jGY/ErUS+lfMH/spEaIz3bDbSiiMdYzoh2YeifYR0v84CDwGdRAmhZoTG8
-	 gUu3j0D+gOma2g3mStrjEVAq5ygqj57HHAvBXh6GCj6j/FWp+2+8twDqSvGrPsCnY9
-	 ypFgUGcKbex0Q==
-Message-ID: <sashiko-outbox-257790@kernel.org>
+	b=kVSUpNKEHAU0xMhFc9iu3xUm8gMb4IxeXn4u5blQ95Y8OZOW4PvOQgvGnV4Pv8oPZ
+	 9LFDEzL+w4TwzmJfa39shzZ0B3DAbxhM6JMeU+ZHb/pBMAms3TDMLHCUoj8tW1xHeS
+	 zavESfoySgnpRDEeOw27uLvptrXu2b1FqlCLhXPa6vRsEaxXtLreq4sYent7nFsTj8
+	 +IeBmN9g8GgBiwyElhlz7WuSz2Pbla/A6oeELbQmiuk9QmnehI43PwWfm41rio4X3Y
+	 B7y7gB9pRWuu0pDtRPuqYexPBSM3TJ4wEzt+zzHJU77Gj9WRxYd2XvKOEb3d27ss6G
+	 IYjN11X3l3s3g==
+Message-ID: <sashiko-outbox-257791@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 10/27] KVM: SVM: Use a static ASID per vCPU
+Subject: Re: [PATCH v4 16/27] KVM: nSVM: Flush both L1 and L2 ASIDs on
+ KVM_REQ_TLB_FLUSH
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yosry Ahmed" <yosry@kernel.org>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261209005902.2515312-11-yosry@kernel.org>
+In-Reply-To: <20261209005902.2515312-17-yosry@kernel.org>
 References: <20261209005902.2515312-1-yosry@kernel.org>
- <20261209005902.2515312-11-yosry@kernel.org>
+ <20261209005902.2515312-17-yosry@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -60,131 +61,60 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 01:21:21 +0000
+Date: Wed, 09 Dec 2026 01:21:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Critical] KVM: SVM: stale freed ASID left in vmcb01 after SEV
-  migration in guest mode
-- [Medium] KVM: SVM: SEV migration vCPU creation fails when
-  fallback_asid is 0
-- [Low] KVM: SVM: svm_vcpu_create() returns -EINVAL on ASID exhaustion
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: nSVM: svm_flush_tlb_all() checks Hyper-V enlightened TLB on
+  active VMCB
 --
 
-commit d9f6165e294d302816bbdc6d0c5f63c0adf94706
+commit 80d3dc1d8aca056384401a0fbe721b309da902d0
 Author: Yosry Ahmed <yosry@kernel.org>
 
-KVM: SVM: Use a static ASID per vCPU
+KVM: nSVM: Flush both L1 and L2 ASIDs on KVM_REQ_TLB_FLUSH
 
-This commit replaces dynamic per-CPU ASID allocation on SVM with a static
-per-vCPU ASID backed by a global TLB tag pool and a shared fallback ASID.
-
-[ ... ]
-
-> diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> index 3707ba70c801a..730da91665d30 100644
-> --- a/arch/x86/kvm/svm/sev.c
-> +++ b/arch/x86/kvm/svm/sev.c
-> @@ -2035,6 +2035,11 @@ static void sev_unlock_two_vms(struct kvm *dst_kvm=
-, struct kvm *src_kvm)
->  static void sev_vcpu_migrate_asid(struct vcpu_svm *dst_svm,
->  				  unsigned int asid)
->  {
-> +	/*
-> +	 * Free the (potentially non-SEV) ASID on the destination vCPU before
-> +	 * setting the new SEV ASID.
-> +	 */
-> +	free_asid(dst_svm->asid);
->  	dst_svm->asid =3D asid;
->  }
-> =20
-> @@ -4890,7 +4895,7 @@ void sev_init_vmcb(struct vcpu_svm *svm, bool init_=
-event)
->  	svm->vmcb->control.misc_ctl |=3D SVM_MISC_ENABLE_SEV;
->  	clr_exception_intercept(svm, UD_VECTOR);
-> =20
-> -	svm->asid =3D sev_get_asid(vcpu->kvm);
-> +	WARN_ON_ONCE(svm->asid !=3D sev_get_asid(vcpu->kvm));
->  	svm->vmcb->control.asid =3D svm->asid;
->  	vmcb_mark_dirty(svm->vmcb, VMCB_ASID);
-
-[Severity: Critical]
-Can this leave a freed non-SEV ASID in vmcb01->control.asid if a
-destination vCPU is in nested guest mode during SEV migration?
-
-If userspace puts a destination vCPU into guest mode (e.g. via
-KVM_SET_NESTED_STATE) before invoking KVM_CAP_VM_MOVE_ENC_CONTEXT_FROM,
-sev_vcpu_migrate_asid() returns its non-SEV ASID to the global pool while
-sev_init_vmcb() updates svm->vmcb->control.asid, which points to vmcb02.
-
-Because this patch removes the svm->asid !=3D svm->vmcb->control.asid sync
-in svm_vcpu_run(), leaving guest mode later runs vmcb01 with the freed
-ASID while pre_sev_run() tracks flushes under sev_get_asid().  Another VM
-can allocate that ASID on the same pCPU, causing cross-VM TLB aliasing.
-
-Should SEV migration reject destination vCPUs in guest mode (or leave
-nested mode first), or update vmcb01 directly?
+This commit updates svm_flush_tlb_all() to set TLB_CONTROL_FLUSH_ASID on
+both vmcb01 and vmcb02 and purge all Hyper-V TLB flush FIFOs, instead of
+calling svm_flush_tlb_asid().
 
 > diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-> index 15a8de2d1d076..8fbd05d101db5 100644
+> index 228df8cd62260..167a263d75215 100644
 > --- a/arch/x86/kvm/svm/svm.c
 > +++ b/arch/x86/kvm/svm/svm.c
 
 [ ... ]
 
-> @@ -1370,6 +1365,12 @@ static int svm_vcpu_create(struct kvm_vcpu *vcpu)
->  		goto error_free_avic;
->  	}
+> @@ -4327,7 +4322,11 @@ static void svm_flush_tlb_all(struct kvm_vcpu *vcp=
+u)
+>  	if (WARN_ON_ONCE(svm_hv_is_enlightened_tlb_enabled(vcpu)))
+>  		hv_flush_remote_tlbs(vcpu->kvm);
 > =20
-> +	svm->asid =3D allocate_asid(vcpu);
-> +	if (!svm->asid) {
-> +		err =3D -EINVAL;
-> +		goto error_free_msrpm;
-> +	}
+> -	svm_flush_tlb_asid(vcpu);
+> +	kvm_hv_purge_all_tlb_flush_fifos(vcpu);
+> +
+> +	vmcb_set_flush_asid(svm->vmcb01.ptr);
+> +	if (svm->nested.vmcb02.ptr)
+> +		vmcb_set_flush_asid(svm->nested.vmcb02.ptr);
+>  }
 
 [Severity: Low]
-As reported by Jim Mattson on v2 [1], should this return -ENOSPC instead
-of -EINVAL when no non-SEV ASIDs are available?  Returning -EINVAL
-conflates host ASID exhaustion with invalid userspace arguments and makes
-triaging KVM_CREATE_VCPU failures harder.
+Can svm_flush_tlb_all() miss the Hyper-V enlightened NPT TLB flush for
+vmcb01 when serviced while the vCPU is in L2?
 
-[ ... ]
+svm_hv_init_vmcb() sets enlightened_npt_tlb only on vmcb01, and
+svm_hv_is_enlightened_tlb_enabled() checks only the active svm->vmcb.
+If kvm_flush_remote_tlbs() falls back to KVM_REQ_TLB_FLUSH while a vCPU
+is in L2, the check returns false and skips hv_flush_remote_tlbs().
 
-> diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
-> index 11acb478cdbb0..1bbd6db3a4f18 100644
-> --- a/arch/x86/kvm/svm/svm.h
-> +++ b/arch/x86/kvm/svm/svm.h
+That leaves vmcb01 with only TLB_CONTROL_FLUSH_ASID, which does not
+invalidate NPT mappings under Hyper-V EnlightenedNptTlb.  Once nested
+VM-Exit stops unconditionally flushing L1's TLB with separate L1/L2
+ASIDs, L1 can resume with stale NPT TLB entries.
 
-[ ... ]
-
-> @@ -1067,6 +1061,21 @@ static inline struct vmcb_save_area *sev_decrypt_v=
-msa(struct kvm_vcpu *vcpu)
->  static inline void sev_free_decrypted_vmsa(struct kvm_vcpu *vcpu, struct=
- vmcb_save_area *vmsa) {}
->  #endif
-> =20
-> +extern kvm_tlb_tag_t fallback_asid;
-> +
-> +static inline kvm_tlb_tag_t allocate_asid(struct kvm_vcpu *vcpu)
-> +{
-> +	if (is_sev_guest(vcpu))
-> +		return sev_get_asid(vcpu->kvm);
-> +	return kvm_alloc_tlb_tag() ?: fallback_asid;
-> +}
-
-[Severity: Medium]
-Does this break SEV-ES intra-host migration via
-KVM_CAP_VM_MOVE_ENC_CONTEXT_FROM when all hardware ASIDs are reserved for
-SEV (fallback_asid =3D=3D 0)?
-
-sev_vm_move_enc_context_from() requires !sev_guest(dst_kvm), while
-sev_check_source_vcpus() requires destination vCPUs to already be created.
-Because is_sev_guest(vcpu) is still false during KVM_CREATE_VCPU,
-allocate_asid() returns 0 and fails destination vCPU creation.
-
-[1] https://lore.kernel.org/r/CALMp9eTE4DB7Ek4BiHheD-Jr_GjwhiFpcQNHco4uYKQv=
-MbBvWQ@mail.gmail.com
+Checking enlightened_npt_tlb on vmcb01 instead of only the active VMCB
+would avoid skipping the Hyper-V flush while in L2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209005902.2515=
-312-1-yosry@kernel.org?part=3D10
+312-1-yosry@kernel.org?part=3D16
