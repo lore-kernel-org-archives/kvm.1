@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777949;
-	b=2QAMdPNoLRRq7hh0LBUK4HlII7wXNdODUuN7KGhy+tv5GGOcSI1HgHWFeQ4ShyW9P9o2
-	 Bn8ixmWiq0zR5u04LH5uZXf2P7mdh8OO3k5vGMbflyFRaNpGjacUduFNwt7n1viiYutrt
-	 t7+IbgzKCDgFuxz7KezXYWCWjuu0atVkebFN/h2NlIQSYfd+D56oKCHbF4EhJjntqLvfp
-	 BljMu9B/5FZAQ6ZisNnlv0QydycDd6kxW89svNDOx+TTB/xpYwCsdNyUaGysByXBXUnB1
-	 KhI7UeSrO4tBk2CHX8+PfjeidVcfVcWXvIBrd/Ac4QlC36Lu89TGm5UCKSmP/5yV00Q==
+	t=1796777950;
+	b=AzGmsNMbw5JBRjX+Y9vxVTrSLyczuTJ1PzDxIWVI68Hcnp1yDn2F/T1VaCVzvxwc7DDe
+	 /XQd2B4PL/OBzMbTuX0Z+1LuELOXClAgEfegua8/EOKd9pi1W5bbma2FlthJEdiXz/XaO
+	 0IM3kZHB+UM0N/eLA0S+WqRQp/NZEyNAuv8gVIBln/0w/0U+eRHcPrcRkf2I9VC/8CPZN
+	 63MHEJSY4ibzYjQDN9NmHFclueilrMmNrp+DaNn76O/N7ca7m1iAHBf8T6NDMz+PW/8ox
+	 uvQQFESZB4w18PvUl0HCnSTp86uNDlquvdYuUmtIc9ou3uALFXGVuNH9spIjZHesSxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777950;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mVZ6phTBvouxFPttDR55Q2qdPcpXgL5F1hRTnYBVcac=;
-	b=UbCM8KLETctDCkWqPzqbiRuS/lTMwcpoiqJ3ExO0R7NckM2ioiWgrwUzmV0kjX1ELWFy
-	 LGsIzu9oh7kw0t5ba7x+mBFcd5TzEmO+yGhyVKGfxdzvx8Qpf8rfxam2TF9Jkx1b+C/E0
-	 2eLUUCLMKSmlxX3n+H+iDwbFl8kKJLtE3FqD8XFk2eAj+D4warfFr5qnABSnPkkVkX0Uo
-	 cUpUjS3kBhsWTvOX2sIeAkGaGiRPWirunx1DQiO7jSf1B6PcFj5V3xjgPJOHikhyizF0U
-	 qbNnZZ0BUUNP7W1HZNfIh4WAf6pmFQCsEzxF680DXWxgyv2Q0tAoXVWyUPxPgYnIoaA==
+	bh=ZWA9L6lcN6mENj5pY2dHlBkpLoFSDMW3bQK9AKWwQDI=;
+	b=p3YHKM+RmOr6bKdODjx0sIg+HyFXxLgsQUc5VzSrKLKgfoIqBKx4EdWbJo4ygsYyzhSV
+	 n3MiWSCp7AsIj2GiGebkFlc6NsxO9hb5pJx+w6LrdGM5K/JfatKrDyAKo1VAppxA+4Z0v
+	 5qsW+q7yE4JEXoIYGY/T/9fxHh5ccPZkgg2U0Z5oGLZca6gst/JHIrFL4L9nUTGdksdxE
+	 Iz9jPy46fya8nhgfgQFkvO3mIAuV52tlNRX7Kes9XTHJpxV63rup4mvm4an5y/Qf/UP+E
+	 EjHO4EKTFSR03BDGCs7E6iII8p0rhcsOR2xVSCWkto4tCa+NDFUzYQgl4/w4YzBCAbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHBY9WoR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtmSiym4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE07F606A32D;
-	Wed,  9 Dec 2026 00:59:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31568606A339;
+	Wed,  9 Dec 2026 00:59:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHBY9WoR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68721F00A07;
-	Wed,  9 Dec 2026 00:59:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtmSiym4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BC831F0092B;
+	Wed,  9 Dec 2026 00:59:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796777949;
-	bh=mVZ6phTBvouxFPttDR55Q2qdPcpXgL5F1hRTnYBVcac=;
+	bh=ZWA9L6lcN6mENj5pY2dHlBkpLoFSDMW3bQK9AKWwQDI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gHBY9WoRyWSpdsHT++S6lzAdfQBkLuyL0alD79k0OiEj/gd2g6jVulE/tW7NwHmwD
-	 X6Ihi0KRgcIcpzTC+J79ls4pc9CzJMfvOVYOH2PK+ddRt6XktZCmNlJIQ1pmdpBmyj
-	 jSxlbZwTY2J0XZNeOylqygOBvg+0LNObvH+NQkKHFspbWw1mYuXuJCxoBKYxqOYZzv
-	 fVbzp7n/LITG9UJ9qXJjSnIiT7AgV3E2xwhFU1udPztrNWWyRI1yVzPyy+vgvvVGG9
-	 nCT+7Z8E9e2SlQFU5x7gHdkaBdpmGPqwsO1fcv2D4jFAFtaF/n64+VUyo7111rDz11
-	 JJTtdfdT5FrbQ==
+	b=OtmSiym4nA0j1GFtQtQh3T5q7grKcMMwnb3ZB40j2q8t/jYXvegV7Z06j0RsYSfsW
+	 +p/3lW8YmFTEk2mOVMNHDrlmuNX6QKOVLPCIq7GfdfNhhK7+dIHanMXiXAb0axyjjG
+	 e8VsVxoesQ7BW85YwEK+MIh2JWVLW0G738VDu3ihU8r43RbjVgURIv7e6/0wYxuYyR
+	 k+B18oWhVi8tybwKGU2CC7uy6Qo93Gy2blvAP8bEs7AxCvswe8fB62qdEKR4ZuZoht
+	 0hVdeEGRMc4e5MiObXGdYUu1LOlX+Jt38+VvYPxDGQ4kbxX6KwYpTEcwqPdTUBeCqr
+	 wCM9Cx9B31w6A==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -48,11 +48,10 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	Tom Lendacky <thomas.lendacky@amd.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully leaving nested
-Date: Wed,  9 Dec 2026 00:58:36 +0000
-Message-ID: <20261209005902.2515312-2-yosry@kernel.org>
+	Yosry Ahmed <yosry@kernel.org>
+Subject: [PATCH v4 02/27] KVM: SVM: Document number of ASIDs CPUID setting
+Date: Wed,  9 Dec 2026 00:58:37 +0000
+Message-ID: <20261209005902.2515312-3-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261209005902.2515312-1-yosry@kernel.org>
 References: <20261209005902.2515312-1-yosry@kernel.org>
@@ -67,36 +66,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-KVM flushes the TLB on nested VM-Enter and nested VM-Exit, but not when
-forcefully leaving nested. In this case, L2 TLB entries can leak into
-L1. Flush the TLB after forcefully exiting L2, similar to nested
-VM-Exits.
+KVM arbitrarily advertises 8 ASIDs in KVM_GET_SUPPORTED_CPUID for
+historical reasons. Advertising a small number of ASIDs to L1 is
+currently harmless, as KVM (L0) uses the same ASID for both L1 and L2,
+and flushes that ASID on nested transitions.
 
-Note that vmx_leave_nested() handles this correctly, as it reuses
-nested_vmx_vmexit(), which handles the necessary TLB flushes on an L2 ->
-L1 transition.
+However, following changes will add proper ASID emulation and a separate
+ASID for L2, minimizing the TLB flushes on nested transitions. At that
+point, a full TLB flush from a KVM guest (L1) would flush both L1 and L2
+ASIDs, so should be avoided as much as possible by advertising more
+ASIDs to L1.
 
-Fixes: c513f484c558 ("KVM: nSVM: leave guest mode when clearing EFER.SVME")
-Cc: stable@vger.kernel.org
+Increasing the value advertised by KVM is tricky, because a VMM copying
+the number of ASIDs from KVM_GET_SUPPORTED_CPUID may perceive a new VM
+with a higher number of ASIDs as incompatible with older KVM (which is
+not true).
+
+Avoid changing the value advertised by KVM, but document that it is
+essentially meaningless and does not represent a limit or a hint. Also,
+more-or-less encourage userspace to advertise a higher value to avoid
+potential unnecessary TLB flushes from an L1 hypervisor.
+
+Suggested-by: Jim Mattson <jmattson@google.com>
 Reviewed-by: Jim Mattson <jmattson@google.com>
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- arch/x86/kvm/svm/nested.c | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/virt/kvm/api.rst | 20 ++++++++++++++++++++
+ arch/x86/kvm/cpuid.c           |  4 ++--
+ 2 files changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-index 81d768ec82419..210c7da3a2da1 100644
---- a/arch/x86/kvm/svm/nested.c
-+++ b/arch/x86/kvm/svm/nested.c
-@@ -1546,6 +1546,8 @@ void svm_leave_nested(struct kvm_vcpu *vcpu)
+diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
+index 03d5e1241196a..ad59f3756e482 100644
+--- a/Documentation/virt/kvm/api.rst
++++ b/Documentation/virt/kvm/api.rst
+@@ -9823,6 +9823,26 @@ the APIC ID is found in EDX for all subleaves of 0x0b and 0x1f, and in EAX
+ for 0x8000001e; the latter also encodes the core id and node id in bits
+ 7:0 of EBX and ECX respectively.
  
- 		svm_switch_vmcb(svm, &svm->vmcb01);
- 
-+		nested_svm_transition_tlb_flush(vcpu);
++Number of ASIDs (nested SVM)
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +
- 		vmcb_mark_all_dirty(svm->vmcb);
++CPUID[0x8000000A]:EBX reports the number of ASIDs supported by the processor
++on AMD CPUs. KVM's ``KVM_GET_SUPPORTED_CPUID`` hardcodes this value to 8 for
++historical reasons. This value is arbitrary and does not represent a limit
++on the supported number of ASIDs, or even a reasonable default value.
++
++KVM allows userspace to set any value (up to 0xFFFFFFFF), and emulates those
++ASIDs by multiplexing them onto hardware ASIDs. AMD CPUs have only ever
++supported 3 values: 0x40, 0x8000, and 0x1000 -- with modern CPUs advertising
++0x8000.
++
++Advertising a small number of ASIDs could lead an L1 hypervisor to perform
++unnecessary TLB flushes (e.g. older KVM would flush the entire TLB when running
++out of ASIDs). Userspace should probably set the number of ASIDs to a
++reasonably high power of 2 value to remain consistent with hardware and avoid
++any misbehavior by L1 hypervisors, ideally one of the values advertised by
++actual hardware.
++
+ Obsolete ioctls and capabilities
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
  
- 		svm_set_gif(svm, true);
+diff --git a/arch/x86/kvm/cpuid.c b/arch/x86/kvm/cpuid.c
+index 5c03a49cdaad4..e1e85635b9d12 100644
+--- a/arch/x86/kvm/cpuid.c
++++ b/arch/x86/kvm/cpuid.c
+@@ -1848,8 +1848,8 @@ static inline int __do_cpuid_func(struct kvm_cpuid_array *array, u32 function)
+ 			break;
+ 		}
+ 		entry->eax = 1; /* SVM revision 1 */
+-		entry->ebx = 8; /* Lets support 8 ASIDs in case we add proper
+-				   ASID emulation to nested SVM */
++		entry->ebx = 8; /* Arbitrary value for historical reasons. KVM
++				   practically allows and ignores all values. */
+ 		entry->ecx = 0; /* Reserved */
+ 		cpuid_entry_override(entry, CPUID_8000_000A_EDX);
+ 		break;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
