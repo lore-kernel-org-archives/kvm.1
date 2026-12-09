@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796778673;
-	b=ZxXnWHU2GBmGmEdjOMeeZKDWuycNKNfMmF7jIz1eD0GAQvPRdOvur0vQtOvV13ROjuWI
-	 uGyVg8jVrI0G3Q4lx+/SsdXJBvvqSrC+sqgzSCi/pZ9eCIndm9xY8Z9nVyMKmAF9mwD3G
-	 OAhW/Ct9hehLnemWBNGlE5B7yYH6PIDQWLkSem28OoyebjTHKiMPoLjRabS+KorDH6PBO
-	 eE0s2ZR3lDajK+kO7gyohR4+qdY73Nh+Mu5L4s/j9H9c5LdPS4iIjbBDkzj884rpT0r7F
-	 PDKp7P8Vyb8DmH+mVayzN140cs4FrPo0f4kNuQGM81Ulv/x6Tk2ddWG0Rg8NlPRsDJw==
+	b=uVSIjxKombHc0moGk8ureasYwJYq1ua2vpiRDQiSJDFXK7bNPAhivJAc3peaouhLcchn
+	 pOfrf5Qr/NSt+HwL0zkqFXxVWv6Jb0GNiCN5YSZa/Nr23OtEvVoAw6F8Bqvg+7Hs7nRjz
+	 R6byODGZv2HBma+jotHevK/L14IBPY4PjxZbdzMviojoS2gnEqd8Z6kdW1TcTLhSiX+oU
+	 Ik6hoUCvJzDJAYfeT1sMyk+pvaYUXyE5IXPQgXylfBIUp+ITJ/+CoEQNgPo/Htklhxyi/
+	 see0+ILJDw/i0lHFJLm+0D+DdZoW4X2JjeV13XLtA7/l1M1AzZ0JbmbDVlYm0TVBZCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796778673;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tL1LhZ1Hh6Vaq8Yx61jmke7zDbxuWYl3n48ZarGrwnU=;
-	b=lem5yKuXkWUwbaw6vNm5toj9Uu7bXg0379dvpEr84CmsLw6Y68k7T52zhH8aCcr8SuBz
-	 CLAxbei1/CUJRcLAYvI0muGqAmhKdZGAFAC3r+Hdu/wSZ/NdEnfU07kWEsOS9oFo0yzlX
-	 5AeN3tpUu6BhlM8X+/rOVDvkjNeqOTtG9aQRII2gtQfiIA3DcNjX8dV4pCNi8Zh42TOyj
-	 PKUn+UhRAwrVQFXb+YQ/KCa553OA14licNbKch4hHAB7TurbjAhhHHVuaklEu4F3IgZlI
-	 jIcyZQ3gGdVyObNcaoHM9/ReqZpfwyGlB9KsPLQPDAXwouplt9+MXgoK3/VtHxvQEpA==
+	bh=yLidLkprM02AYJudBI1fj8YuZOxwlrbzNNmUEKUQq4Y=;
+	b=zxbger2607podjCKxMjNMPXx1mi/oHoC8sx6PulhAHyHXtJ1wrdDjCfV0dOyREIXenHc
+	 FfZGUgd3NbhMXGctIdCVj+JUHspZV4nA2O7wIlFDLkP6g9jBuZv0qLIvGnYUrfztHBcnF
+	 JbsNZ7g3a99rVyVtcDX6LiZNeRzuNn4pEqnshujB+iHtjgaFbklKo6lq44bf9nCFWPQpP
+	 9p6mpy++FRDLSKOP/Hfr3BZXE8muq1G27HOPdPYxQmdjicMcaMAwW4k96sqn31Ri0Heex
+	 VmEKqg1hunot249nD+agGbLYO2N5n6EHywLROAgwqF7MUiGCZZxoexotXmDtq44UEow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I/28KZ2y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgdwJi2k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C32E606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D70606A69A
 	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 01:11:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/28KZ2y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937251F0092B;
-	Wed,  9 Dec 2026 01:11:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GgdwJi2k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94F511F00A04;
+	Wed,  9 Dec 2026 01:11:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796778673;
-	bh=tL1LhZ1Hh6Vaq8Yx61jmke7zDbxuWYl3n48ZarGrwnU=;
+	bh=yLidLkprM02AYJudBI1fj8YuZOxwlrbzNNmUEKUQq4Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I/28KZ2yOOXGEbKJKj99OsLHbJSPCLbNkHrgAEf3uKbWpsBX7NtLZzlTRIBncXWEx
-	 cOywcLrSTID4YlBBTlOzfqIj1fgFWYRk7jsErJmttl2127/Cv5KHE12UdppeRenMeI
-	 I2tcZhJ4bU2kYKUXx+ln3444hCQUE7DCYn7/sSPVKxTbq1eijMWCjr2L2axBwix5Wp
-	 3yhfgW9exoiYEHYkIujIvNjcXKu05HIANfQ8rMt3D4565HX9VMatWhbuIn21bwNFf6
-	 haSVLmRjNLxgS4Nh/QIVuAC4A2eHmXQun4HLuMewoguD/wbrtnihkWl8L6qKQLlBdB
-	 bZPG04PbQ6FjA==
-Message-ID: <sashiko-outbox-257762@kernel.org>
+	b=GgdwJi2kcAPS3HrSpA2Ogn/H9LSuIR/fB+7lczFnK1HaBR4IOSqpv8Mt25rFv+gJk
+	 cwyGGDC6NV3jGgOqSH/1BX/ygeEmlahCjTI8K/vaxzLWXLp4nPRB/c0C293ammQIaf
+	 /DOPlXj4iOi9fBN6ezDdY8R2qqbMaLK2IZsxOFL9FksisZIwQTQsu1wY1vCtKzpvHa
+	 rmoIhTeGosFqT2v6hVcAtdV+yCN+mpwumKwXc6GOCaZHJCR3HNq87MDnrCHdT8Sd/1
+	 Hvhsq8opnCHxPB19QmfoE6UvZQxIN+AH4yA7a6IjQhemgAu4hxTczD5HaWkMu/5wS4
+	 guVjKHa6iMrAw==
+Message-ID: <sashiko-outbox-257763@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 03/27] KVM: VMX: Generalize VPID allocation to be
- vendor-neutral
+Subject: Re: [PATCH v4 17/27] KVM: nSVM: Always switch VMCB before leaving
+ guest mode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yosry Ahmed" <yosry@kernel.org>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261209005902.2515312-4-yosry@kernel.org>
+In-Reply-To: <20261209005902.2515312-18-yosry@kernel.org>
 References: <20261209005902.2515312-1-yosry@kernel.org>
- <20261209005902.2515312-4-yosry@kernel.org>
+ <20261209005902.2515312-18-yosry@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,79 +61,74 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 01:11:03 +0000
+Date: Wed, 09 Dec 2026 01:11:13 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] kvm: vmx: tlb_tags.bitmap leaked on tdx_hardware_setup()
-  failure
-- [Medium] KVM: VMX: vt_hardware_setup() leaks tlb_tags.bitmap on TDX
-  setup error
+- [Medium] KVM: nSVM: preemption in svm_leave_nested() can corrupt
+  vmcb01 tsc_offset
+- [Low] KVM: nSVM: commit message states vmcb01 instead of vmcb02
 --
 
-commit 0c5a8c3adbd32fd27029abad590b2ca0d1736096
+commit 30668989f18dda416c3b0aca103cf2484d9bfe42
 Author: Yosry Ahmed <yosry@kernel.org>
 
-KVM: VMX: Generalize VPID allocation to be vendor-neutral
+KVM: nSVM: Always switch VMCB before leaving guest mode
 
-This commit moves VMX's VPID allocator into common x86 MMU code as a
-dynamically allocated TLB tags allocator, initialized and torn down
-during vmx_hardware_setup() and vmx_hardware_unsetup().
+This commit moves the svm_switch_vmcb() calls ahead of leave_guest_mode()
+in nested_svm_vmexit() and svm_leave_nested().
 
-> diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-> index 47608d6f015a0..844e75b95cdd0 100644
-> --- a/arch/x86/kvm/vmx/vmx.c
-> +++ b/arch/x86/kvm/vmx/vmx.c
+> Move svm_switch_vmcb() calls ahead of leave_guest_mode(), as nothing
+> between the calls depends on svm->vmcb being set to vmcb01.
+
+[Severity: Low]
+Should this say vmcb02 instead of vmcb01?  Before this patch, svm->vmcb
+still pointed to vmcb02 across the statements between leave_guest_mode()
+and svm_switch_vmcb().
+
+> diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
+> index 5df78be887ea6..1802222b7b5fe 100644
+> --- a/arch/x86/kvm/svm/nested.c
+> +++ b/arch/x86/kvm/svm/nested.c
 
 [ ... ]
 
-> @@ -8760,6 +8732,10 @@ __init int vmx_hardware_setup(void)
+> @@ -1539,11 +1537,10 @@ void svm_leave_nested(struct kvm_vcpu *vcpu)
+>  		vcpu->arch.nested_run_pending =3D 0;
+>  		svm->nested.vmcb12_gpa =3D INVALID_GPA;
 > =20
->  	vmx_set_cpu_caps();
+> +		svm_switch_vmcb(svm, &svm->vmcb01);
+>  		leave_guest_mode(vcpu);
+>  		svm_pmu_handle_nested_transition(svm);
 > =20
-> +	r =3D init_vpids();
-> +	if (r)
-> +		return r;
-> +
->  	/*
->  	 * Configure nested capabilities after core CPU capabilities so that
->  	 * nested support can be conditional on base support, e.g. so that KVM
-> @@ -8767,8 +8743,10 @@ __init int vmx_hardware_setup(void)
->  	 */
->  	if (nested) {
->  		r =3D nested_vmx_hardware_setup(kvm_vmx_exit_handlers);
-> -		if (r)
-> +		if (r) {
-> +			destroy_vpids();
->  			return r;
-> +		}
->  	}
->  	vmx_nested_ops.enabled =3D nested;
+> -		svm_switch_vmcb(svm, &svm->vmcb01);
 
 [Severity: Medium]
-Can this leak tlb_tags.bitmap when tdx_hardware_setup() fails?
+Can preemption between svm_switch_vmcb() and leave_guest_mode() corrupt
+vmcb01->control.tsc_offset?
 
-When CONFIG_KVM_INTEL_TDX and enable_tdx are set, vt_hardware_setup()
-calls tdx_hardware_setup() after vmx_hardware_setup() succeeds, without
-calling vmx_hardware_unsetup() on error:
+Callers of svm_leave_nested() (e.g. kvm_vcpu_reset() on an INIT IPI) run
+with preemption enabled and vcpu_load() active.  In this window, svm->vmcb
+points to vmcb01 while is_guest_mode(vcpu) is still true.  If preempted
+and scheduled back in while kvm_check_tsc_unstable() is true:
 
-arch/x86/kvm/vmx/main.c:vt_hardware_setup() {
-	ret =3D vmx_hardware_setup();
-	if (ret)
-		return ret;
+svm_leave_nested()
+  svm_switch_vmcb(svm, &svm->vmcb01)
+  <preempted and scheduled back in>
+    kvm_sched_in() -> kvm_arch_vcpu_load()
+      kvm_vcpu_write_tsc_offset()
+        vcpu->arch.tsc_offset =3D kvm_calc_nested_tsc_offset(...)
+        svm_write_tsc_offset()
+          vmcb01->control.tsc_offset =3D vcpu->arch.l1_tsc_offset
+          svm->vmcb->control.tsc_offset =3D vcpu->arch.tsc_offset
+            <-- overwrites vmcb01 with L2's nested tsc_offset
+  leave_guest_mode(vcpu)
 
-	return enable_tdx ? tdx_hardware_setup() : 0;
-}
-
-On a non-ENODEV error from tdx_hardware_setup(), kvm_x86_vendor_init()
-skips hardware_unsetup() and kvm_mmu_vendor_module_exit() does not call
-kvm_destroy_tlb_tags().  This leaks the 8 KiB bitmap and leaves stale
-tlb_tags state in kvm.ko across subsequent vendor module loads.
-
-Calling vmx_hardware_unsetup() when tdx_hardware_setup() fails in
-vt_hardware_setup() would fix this and also unwind the pre-existing
-nested_vmx_hardware_setup() and posted-interrupt wakeup handler setup.
+Unlike nested_svm_vmexit(), svm_leave_nested() never restores
+vmcb01->control.tsc_offset from vcpu->arch.l1_tsc_offset, so L1 runs with
+L2's nested TSC offset after leaving guest mode.  Disabling preemption
+across svm_switch_vmcb() and leave_guest_mode() would close this window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209005902.2515=
-312-1-yosry@kernel.org?part=3D3
+312-1-yosry@kernel.org?part=3D17
