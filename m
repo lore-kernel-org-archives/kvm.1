@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847392;
-	b=luqE49joUaeWzkZPiFk/dkgsl7oGhBblyfGFP67+EKmYMyOJ3tAcrVLz+5aohUNCyr2+
-	 toIS3TQQYkJ/ZKY6jyShrittqBWAUSKUie6k5ZYRTcIvkb0pR4o3VynYjTsozLrqpFxwm
-	 tcIuzFiXD8gr3gp6xL8jjVZnx02SS3IsGOedyGLcC4oc5QKQpSJaEwlUbtfZFNIo0Fs3X
-	 3JAS3ij96X0ALPfSgFDqdvv4T6dg2FtvGxOUJIOlrS+tMDRn4uOccQQOzoTgLDEhLHtnX
-	 GiWy9N1cLJuNZmug2GDhTl9+trclGQde1Zp2EdCMdWWMNfv+Cjy68ctGZGaelA9nlZw==
+	t=1796847394;
+	b=n8haINk/Wrr7eYkansBz2LGXHMJydLr9HeQvkjUeOOECBZaWwHBdLqCSDNDKC25h8AC0
+	 Uj2suxrIfMndIbxeJjiw7pH82dH8QV5oJeEjReKnwOI308sa7fGWabwXmhQwQlwFHjFCL
+	 u1j0i8IeRZZl1NL6Q20VDO80oDzmb89iQRO9ORze9IFlM2zXXqu0UvQyhQy4up0D4Uz0c
+	 nay4uwQUHxncJNnAvw793teBrl23BRshsSaAHJsa6ndhp4AMxbrc2eKBqWzTycpom4bsF
+	 LAoSVKIX/bw8py9hDvcIPzKKFshhzyOIHB5bSn+M4fZaXK5ImI2P70ZA0/HQBm2xrEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847394;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+xgS/5jGpPMPPTrDvm4re8WWZpblsiEqi8yKxKF/m60=;
-	b=WScexCXgEOENYc1Fih8ZNfIxiOdQZDrFlQ0b2bIORB9GTXdegzbQuqBM510c8jMlAwk2
-	 DBXMlVosJIcqdEec5u6ZpQksAN+gvYPFqeoDDbjuLuj5oqS5vcQIAIvpfbIJmRW8EKeL1
-	 Biv8mzVW++BL77pcqJyu0cnHPrznhRjLsQSrMeXeCCUrzHeLGQ2dn6MmZ1FWY/WR8PZit
-	 R8YusYmmmq1cyaD/UzXFElwMRbaz07d9mwDBkHdFJ9VsYf65EMmGP6GJS/cQHdRVdDEBv
-	 mJEhPkWhfNOSkNJwmjo3IzYYL5L0CJng3c2diI65lW0lDAPxEgUyxL6eiHwJVpVP2wQ==
+	bh=yapDCwWaYL/ifQ/Kzw3oTS0oi9kFrUFgO9QVSEe2wOg=;
+	b=XNI6x1MnGfC+T3C9KveUZrmwwx8N5HPp59W6uqH3NY+chakpfSEnE2RUfsDG4itk/Or0
+	 3oPL7X+mGttoeMShnaKesogWH1/w5H4h2fZ/ER/L0ZJ1Hwo6iLNKmiw6oM76xvMM00BRQ
+	 RCFvzfOiGJYU5KmUbmHSOWdy1NCmU6hZ12xy8a6Lqx1jlaNfoLBL3Hvui5ufUchaUJcMO
+	 iBwDh2m5ooXT4PSTRErBumGx8kqUp/pX1FUn8F0kHKPcBzpz47dOoHnIlE4BS1H7K7v+c
+	 H2ewZiqW7eornbWigtd+p+iuzZlKzvzmaEkly7EqLG/1v+nkbjVSxum3Udf5ZtDpJnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="ToUt/yBK";
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XKahIdKm;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 387E2606A32D
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:16:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 387E2606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A003C606A323
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A003C606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ToUt/yBK
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f045b921caso9041455ad.3
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:16:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XKahIdKm
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f0621eec70so12280105ad.2
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:16:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796847391; x=1797452191; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796847393; x=1797452193; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+xgS/5jGpPMPPTrDvm4re8WWZpblsiEqi8yKxKF/m60=;
-        b=ToUt/yBKYOQaswy7NhNm546h6r0CKA035reBscaMQM+01ICaqC7vPjQNWG+Tn549nk
-         Q4ADvFxnIEPgf5u77g6SV5Riwl4x5ztbSZaH1G4TF3RPW9CpDUefZNE/LbEyrhLtYwa+
-         5SA9WB+dyB2I6dChN7eLxSQZ1XEiS9ORbt2zh7AW1DHb9cRm9wQTQJRBNHQ9g4Ss7o9L
-         IQc7kgqaTFCGWodgqKO58uW8C0/hDvXvz0+9Mha7FLdvHOlpOW4QgTtumG+U21gaIFGL
-         qDIZ9/+Z09VNdFNmjKy7rMpEFr3+BE6NKD5vOLgNGrA7uS7uJP6HAuFkE41PT+Ea0wTZ
-         bm+g==
+        bh=yapDCwWaYL/ifQ/Kzw3oTS0oi9kFrUFgO9QVSEe2wOg=;
+        b=XKahIdKmAT7QmUMdPBrbdMqjj+UDYyPGFWFX1kdkPXlalDZaglCu4uSIPd1XUWZz21
+         EKJGE+liFkPgyRvzMH/bMTcgk60vcwIa+YbyTtG5dN2L4Qwr+X0DgiQSu1frOtU/OghJ
+         pFmYR4A7DAjrB3Fr9vn0RuRR9Y/ltYJowoGLt9SqapRfv5rGZ9IWfbuV5ZxyG5oru8I5
+         3ZSC7GQw1zquuU1sJ4HuAZ5u3nckQraPg9i2pKVoKxE8/IM9golujTq9pbijR8V7wNti
+         s2wXXsZFPvbZVFbWv8Gozd6h0/Kaun1Wyud8Ak8VQY5NYmcdIs8NQa42AGxFCocdzGo8
+         ALEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796847391; x=1797452191;
+        d=1e100.net; s=20260707; t=1796847393; x=1797452193;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+xgS/5jGpPMPPTrDvm4re8WWZpblsiEqi8yKxKF/m60=;
-        b=qVQqLMhFgrOzu40xwS9AR9FPPXHAI4vfPUevTgexWFf+3Ox5WbhHO3npI6xeF2b2UU
-         AgCqz2gctc9uJdwGxtaF03qZizv3yTTsazXvPSjV0g3AHV+pVEWo7Xgqy3d7U+6kP02h
-         j9V0oh2OSVtFKIf0d+iuhVeTMkFKGVJzl8M/HJWJnFhQqeRynAUxvgH9inrqwfN4Qpxl
-         CXKzUDNfws8avOzSyms2XQfi3s8oWcYBDA3qJ6T0E4uvZTiXAJJ3MigJu1jDEUux139y
-         9Kd0cyUKItWyvJgZRMEpuvm+x669gDBCEr72cEGyPKAo6dme47pHzJYWSIpZOCccN44e
-         2Rxw==
-X-Forwarded-Encrypted: i=1; AL+hErGF6izwDd4rKdKq0BEQF8dQ8Tz5LqcCJbLL6MS9G8qjdkXcKmu7YLD0pKCigPikfSCP4nw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEMWMy2lHOhazN/pz4oo4SckMJdpdSOLtlwUIN8FSQDXK7bSds
-	rcdHom9mxPWEUzcXu1jALfF/hMVIjeUzbwyyuJKtQILbr4P99mMBijSZKSab8xYEFtE=
-X-Gm-Gg: AZFdTZedBXkHILIyKRA+jjqby+xyBnocaiuxoemTHEnXO4eqAmR9XAlprQqT0mP9Qz8
-	ygMKJwDsxK9487zGcpbTi+XZ16D3Wz75ocS2aBn2zTyqw3a29bnptDzMXtj+TFZi8lZ8TLknyIe
-	6YKgwE46BbHH5CAE1KnhLo22N3lmMI34E/kmODnbpkQ6cQtj7L643hCpu3PP/Trb038QR+z1Ces
-	RctWkal/xox8q6qOKZE0/fysuosyZ+jeh96pjPYM/Su6RiATnV/7A3oPQsxZnk33xI+ou11BUXQ
-	RmdECpHc9OjITjeaOyEUfCfLT+YytU7xZ4WAQobPsepSmSp7q4IwAA36wgZ8IpXHe2mulATLqaD
-	u8nSm3jrZ0sPLgj9wgsY4KoWaOTl2c3SgD/x3CYQjRi5VQHEWatQ6+qYiVV/ql72e8Uxp1ADXWJ
-	atNrYTQoY9Ss1ll9yVfeKkc9PFidWOqE+2KiwwL985WMJ1mScAANLJgT0rNPT724piKdfFfrSJ+
-	zi1e/CEPXBzEsnFRNBS44XcEYxpMEVrNsIuj4Gl4j98N7RwVor37wyMTXmf7xYxFH/Q5G/Xi1kV
-	pGPhzbzNX7qQsOj6Z3niLrRc/0htieYYVNAMRsGBReFRaYY+ZQwBm6wHm8w8zn/OMSzIKe2TpGO
-	k
-X-Received: by 2002:a17:902:d58d:b0:2ef:f312:b842 with SMTP id d9443c01a7336-2f42c58788emr37492375ad.46.1796847391473;
-        Wed, 09 Dec 2026 12:16:31 -0800 (PST)
+        bh=yapDCwWaYL/ifQ/Kzw3oTS0oi9kFrUFgO9QVSEe2wOg=;
+        b=jnu3HQWc5MPXCbOUR0rTxbX46qVo8Y8k9IG+QWB8QyPduwdsmP5tl03U29uEzbGVF3
+         QTyjXymOR40dyaj+InaZexExn2RqOYmyY6d++AroSLnMh3j74C9tUQOyWzSOJyIyJkaK
+         TemAiFdHEsmpZ/wrNH69orArnZZyTuheTvvcyfIafIOuEPlUItSTY//7Km4KixPhgerM
+         ZSwaS2N0K4pi2XsSnM5RQxanCn6i0d+G5PFeeuDk/08M8Ohb8aWLWUuM89GO6l7Q2PFS
+         BZY0s/h4dmf17/CMCXmIGpOeEbl9KyUdOi6h3d5/sje1o+p3ozZKgHU5aJCEjMMq1b6e
+         oWBg==
+X-Forwarded-Encrypted: i=1; AL+hErEr7iBK1QNIgairh5DlMWJISEe0IL03xuNKnbDwCmN3bydgC57CpcwTiDX43QZc2VIK28o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBICMMYYEYDcpr+tVugWOA25FKdNM1flv6jJ+Hwg4xejkUsqMs
+	IHzsW2aK4PHU9Pxrh0ugZkAp9+ixxzcttXU8KTRXyZJks5r2vh0gSyOM74ae3s9svi4=
+X-Gm-Gg: AZFdTZe/e7XeIWDx37qYw3ypDeQgpGJftE+VXhN74ZdaLrT0QiTiAtdqeIMVFz0YmXn
+	TjG+Yu7UU3D1/Q0RdSdIaefO89aZGFtA5rUaMqt3bpl7XxV6b6Yt4Jna5HYbGpoXpOe+LMzzTrx
+	A+WgWep/foAG4wjzq2iuvJcQW2vSAV/PB0Aqkj5zcgl6y7rzbslEx5ven3lGuTlVPgylJFYFD6e
+	S0CC6Y9nxouUsMV8k/x2imr49Et4zlV/KHpFPVXYDiP+rYEOcV7doXEA9vk7jXngXSg3MtCX5gs
+	Nhemmx66TwxenxsIB2OqtqbvmkSFzXjSiDx4VnrSLY7a3LxHWGycj0pefxu6Tu3n/sI38Zsklf6
+	teI0xgws/8/D8ENwooFe5Ps5Ze0AEqT7lTdsfzgAiu6z4zA6K243dpsN/hgrk7mSKhCU0U8so2a
+	rAzxfR3MwzPuSwjaaWf4CRwmKsUHrgNhkWwupnlYPFBXUKFQr5PSa++LGHR/eQVbAS+XFfx1UTj
+	UrvT0FyeKAmImCrOyXl+T1eCtCGhBkiAkxIqSwJLCdhm9Du2Pv1RisQLkF7LYTJ9rBOVJLI+e/V
+	Irayu9ceG+QehfVJUtnwi7R6DhdNVzooZoz/xoIOT/K3a2huqYkgcEcJrkXniK/YB0bE2TPMvX2
+	L
+X-Received: by 2002:a17:903:1d1:b0:2ef:effd:4606 with SMTP id d9443c01a7336-2f42c34a4a7mr45311585ad.2.1796847392798;
+        Wed, 09 Dec 2026 12:16:32 -0800 (PST)
 Received: from p14s.cg.shawcable.net ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.30
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:16:31 -0800 (PST)
+        Wed, 09 Dec 2026 12:16:32 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com,
 	kchamart@redhat.com,
@@ -96,9 +96,9 @@ To: berrange@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 01/24] [NOT-FOR-MERGE] linux-headers: Add RME related definitions
-Date: Wed,  9 Dec 2026 14:16:04 -0600
-Message-ID: <20261209201627.358877-2-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 02/24] target/arm: Add confidential guest support
+Date: Wed,  9 Dec 2026 14:16:05 -0600
+Message-ID: <20261209201627.358877-3-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
@@ -115,63 +115,112 @@ Content-Transfer-Encoding: 8bit
 
 From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-This is a temporary patch intended for testing purposes only. It provides
-definitions related to supporting Realms by the QEMU-VMM.
+Add a new RmeGuest object, inheriting from ConfidentialGuestSupport, to
+support the Arm Realm Management Extension (RME). It is instantiated by
+passing on the command-line:
+
+  -M virt,confidential-guest-support=<id>
+  -object rme-guest,id=<id>
+
+This is only the skeleton. Support will be added in following patches.
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- linux-headers/linux/kvm.h | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ docs/system/confidential-guest-support.rst |  1 +
+ qapi/qom.json                              |  1 +
+ target/arm/kvm-rme.c                       | 42 ++++++++++++++++++++++
+ target/arm/meson.build                     |  5 ++-
+ 4 files changed, 48 insertions(+), 1 deletion(-)
+ create mode 100644 target/arm/kvm-rme.c
 
-diff --git a/linux-headers/linux/kvm.h b/linux-headers/linux/kvm.h
-index 7850bd464222..686c199e2558 100644
---- a/linux-headers/linux/kvm.h
-+++ b/linux-headers/linux/kvm.h
-@@ -689,14 +689,19 @@ struct kvm_enable_cap {
-  * address size for the VM. Bits[7-0] are reserved for the guest
-  * PA size shift (i.e, log2(PA_Size)). For backward compatibility,
-  * value 0 implies the default IPA size, 40bits.
+diff --git a/docs/system/confidential-guest-support.rst b/docs/system/confidential-guest-support.rst
+index 58732d658f95..2d0b5c1b2654 100644
+--- a/docs/system/confidential-guest-support.rst
++++ b/docs/system/confidential-guest-support.rst
+@@ -44,5 +44,6 @@ Currently supported confidential guest mechanisms are:
+ * POWER Protected Execution Facility (PEF) (see :ref:`power-papr-protected-execution-facility-pef`)
+ * s390x Protected Virtualization (PV) (see :doc:`s390x/protvirt`)
+ * AWS Nitro Enclaves (see :doc:`nitro`)
++* Arm Realm Management Extension (RME)
+ 
+ Other mechanisms may be supported in future.
+diff --git a/qapi/qom.json b/qapi/qom.json
+index 47fb6306a427..491fa2d98bbe 100644
+--- a/qapi/qom.json
++++ b/qapi/qom.json
+@@ -1304,6 +1304,7 @@
+     { 'name': 'pr-manager-helper',
+       'if': 'CONFIG_LINUX' },
+     'qtest',
++    'rme-guest',
+     'rng-builtin',
+     'rng-egd',
+     { 'name': 'rng-random',
+diff --git a/target/arm/kvm-rme.c b/target/arm/kvm-rme.c
+new file mode 100644
+index 000000000000..42e1d1e7b859
+--- /dev/null
++++ b/target/arm/kvm-rme.c
+@@ -0,0 +1,42 @@
++/*
++ * QEMU Arm RME support
 + *
-+ * Bits[30-31] are reserved for the VM type
-  */
- #define KVM_VM_TYPE_ARM_IPA_SIZE_MASK	0xffULL
- #define KVM_VM_TYPE_ARM_IPA_SIZE(x)		\
- 	((x) & KVM_VM_TYPE_ARM_IPA_SIZE_MASK)
- 
-+#define KVM_VM_TYPE_ARM_NORMAL		0
-+#define KVM_VM_TYPE_ARM_REALM		(1UL << 30)
- #define KVM_VM_TYPE_ARM_PROTECTED	(1UL << 31)
- #define KVM_VM_TYPE_ARM_MASK		(KVM_VM_TYPE_ARM_IPA_SIZE_MASK | \
--					 KVM_VM_TYPE_ARM_PROTECTED)
-+					 KVM_VM_TYPE_ARM_PROTECTED | \
-+					 KVM_VM_TYPE_ARM_REALM)
- 
- /*
-  * ioctls for /dev/kvm fds:
-@@ -988,6 +993,7 @@ struct kvm_enable_cap {
- #define KVM_CAP_S390_HPAGE_2G 249
- #define KVM_CAP_PPC_COMPAT_CAPS 250
- #define KVM_CAP_GUEST_MEMFD_MEMORY_ATTRIBUTES 252
-+#define KVM_CAP_ARM_RMI 253
- 
- struct kvm_irq_routing_irqchip {
- 	__u32 irqchip;
-@@ -1674,4 +1680,14 @@ struct kvm_pre_fault_memory {
- 	__u64 padding[5];
- };
- 
-+#define KVM_ARM_RMI_POPULATE	  _IOWR(KVMIO, 0xd7, struct kvm_arm_rmi_populate)
-+#define KVM_ARM_RMI_POPULATE_FLAGS_MEASURE     (1 << 0)
-+struct kvm_arm_rmi_populate {
-+	__u64 base;
-+	__u64 size;
-+	__u64 source_uaddr;
-+	__u32 flags;
-+	__u32 reserved;
++ * SPDX-License-Identifier: GPL-2.0-or-later
++ *
++ * Copyright Linaro 2026
++ */
++
++#include "qemu/osdep.h"
++
++#include "hw/core/boards.h"
++#include "hw/core/cpu.h"
++#include "kvm_arm.h"
++#include "migration/blocker.h"
++#include "qapi/error.h"
++#include "qom/object_interfaces.h"
++#include "system/confidential-guest-support.h"
++#include "system/kvm.h"
++#include "system/runstate.h"
++
++#define TYPE_RME_GUEST "rme-guest"
++OBJECT_DECLARE_SIMPLE_TYPE(RmeGuest, RME_GUEST)
++
++struct RmeGuest {
++    ConfidentialGuestSupport parent_obj;
 +};
 +
- #endif /* __LINUX_KVM_H */
++OBJECT_DEFINE_SIMPLE_TYPE_WITH_INTERFACES(RmeGuest, rme_guest, RME_GUEST,
++                                          CONFIDENTIAL_GUEST_SUPPORT,
++                                          { TYPE_USER_CREATABLE }, { })
++
++static void rme_guest_class_init(ObjectClass *oc, const void *data)
++{
++}
++
++static void rme_guest_init(Object *obj)
++{
++}
++
++static void rme_guest_finalize(Object *obj)
++{
++}
+diff --git a/target/arm/meson.build b/target/arm/meson.build
+index 0369f96b4cc6..9d322a7aad28 100644
+--- a/target/arm/meson.build
++++ b/target/arm/meson.build
+@@ -31,7 +31,10 @@ arm_common_user_system_ss.add(when: 'TARGET_AARCH64', if_true: files(
+ arm_common_system_ss.add(files(
+   'arm-qmp-cmds.c',
+ ))
+-arm_system_ss.add(when: 'CONFIG_KVM', if_true: files('hyp_gdbstub.c', 'kvm.c'))
++arm_system_ss.add(when: 'CONFIG_KVM', if_true: files(
++  'hyp_gdbstub.c',
++  'kvm.c',
++  'kvm-rme.c'))
+ arm_system_ss.add(when: 'CONFIG_HVF', if_true: files('hyp_gdbstub.c'))
+ 
+ arm_user_ss.add(files('cpu.c'))
 -- 
 2.53.0
 
