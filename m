@@ -1,76 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827965;
-	b=uSvac81vLRg34YKN9RBMoEQGVGxeiIyPsUI/QehA4nSFxoOn8Jwmvu/49cBmQtP5w/Nw
-	 hY5YNs9dZOUD2jTFFhupECCjRIufnxDF1SjZXX9nrmoU/QyRiHt6GUb108204vTvPA1nc
-	 4Hevp9dtCxjV+ZKUIDipUBAkvKtOmcnjw45B5hG24MEJEYOiobIjaW4/9w3EuQgYjY0U4
-	 PRxDqOOiAHU9XbCNpycZnz/MkikqBxFFdyycUtJSnMumJ0yVbOTaxw8jgr4HL2vtPgHA2
-	 4Q2D6/mRLvHmqjCAsyfGLj7+ioTPFbMdPKciqYXArrn296RZh1uz/4NgA9zkookefCA==
+	t=1796827977;
+	b=NeZHhC3VJ4F7RxRsNzFh/hEQM+FD2Xj+hc9mxIYDCNtFXhn2oYKiNItnG6axgTkOdn8+
+	 HtV/n4KyAGtcWj93IIDPB0G0KJ9xz+bLNCwl0KX3IjmP0qO63FeRLn4Puj9ZIFI5AvGEU
+	 lBin6aaJUdoHuSl1nt/0ERQ/DX0hWASPTl5TiWUUTOlmxZ889r7DPQwIn9KOTQpgCuoiJ
+	 jmBYCyIYp0gL1qVWYVl8b62G0wpQu9eOMtUcM5o7tr41U+LTn0L4tAiWvS42A7hTHJC5J
+	 P88wO0iQRWO4RiXp+33SPMUnhL+ALDhOFBqQ3BhXaAekzat+W96CmV0qJUV5SfHDzUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827977;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3rDOxCd2rHAC64HtLWFkJFxLjmZzVon7cIjSYPFD5Wc=;
-	b=Z9leRNxSeIoEeerklDn7RIRl11lFH6f5d0cQv5Jz1Z7+u0UT03f3pdXvn4Gg6q1kSPAC
-	 wS787xuqcc0ltHDXGV6YUuUnz7GSb5V9cyiKsV5Z7K3HUekmIeieNcqNTi1E0nPOij/au
-	 sRhx/V27LBsJYMEf1v0g1dxdg0vwjIO5xP1bhRImEeM2iXUgfURykvqCi+qX8pywvG2EL
-	 w1ZGuiYG9DMtqKVX2wc57KUWVGx/tKQWk2duJkg6XaW/vU5MyTqL5dbXw3Fk2ugxVpuQe
-	 6G0jgZhRDpItePpfFByQWS7lJQ4f+yWVEKylBc8qTcXB+fqFu9eMtgdFB3SF84bYavA==
+	bh=1/8IcCK+HHGHvUgjlsiDBDPfh7EzeIpQE32wpP7c884=;
+	b=KTCIomS6OkuGEmiuWDTQvZ4iDWE6j7E7a31y2lrayzt5Jeq9PBX+cHt3tmNfU+PNYAkm
+	 XzJavxkilAIm5xMHYK12/GMEFm/NCdA1f57U8RXF2kBWexCDgPq3WfrXqRxN9gkuAdlUP
+	 dXloRqUX+tqYhjDWt7q0HlqSAzzkaVtVF8i3DqcuL48wUUo3BQw/nMxG+q6d9dtOvy0yu
+	 IPY0+xLJN7Q/UTi6k0iXWTRLn5WvOIPsWW8E7tw2gkiTJSZNG32JQVSER0Ux+p8AzvE1b
+	 yUuTTPzlmKzMIfyqiDOHS/aPUFzHGARm1tR4EBHkWcwZ90IqbhKRd/yhTtzIgiWKEyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nZ5qnyAx;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T0M6/rjB";
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90395606A32D
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 14:52:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90395606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCB31606A687
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 14:52:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCB31606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nZ5qnyAx
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b505a2bb1cso1014368a91.2
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 06:52:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T0M6/rjB
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f04e3bf46dso9041195ad.2
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 06:52:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796827964; x=1797432764; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3rDOxCd2rHAC64HtLWFkJFxLjmZzVon7cIjSYPFD5Wc=;
-        b=nZ5qnyAxpeco7I4KsT9sbWZ4KieS4ErVDnE3MAfJSNnwZ0F2Ku3f1RJQmUao9kav/s
-         s/aKFHndx+HTX+9suOB9XTxsWOO4o4JfZEU6QDfsPUfBsxnV1jd97sH5SHAAu0cHH9fM
-         DcQHPyYn/e/GKbPZeYvjPFh0xX2d65iSwEbW17iWVFScC6yGc8tgFHsYB8L36rxZXthS
-         dBTrU4NvvWsBuvG0BQvkeR8wPYdmr2d0WDdTsppxsTs2f8AfUYOr8K2bUEvtI78InQiz
-         A+PdSQEUwYUWCo87UVwpn5lRgyWht6vqL31t1MebYsWSfNdQlhJ6OYgUHLJqsXxbAqd5
-         n1Mg==
+        d=gmail.com; s=20260707; t=1796827976; x=1797432776; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1/8IcCK+HHGHvUgjlsiDBDPfh7EzeIpQE32wpP7c884=;
+        b=T0M6/rjBkNe2+eYq/x7HE4uoYp1phRk6JoyrOUzoRytNiwmYeGDA3M30YvYwt4V4kb
+         CKXxiHcAZsrO/+Xd7XrQl/yUbtO50Zkjh58BkcLnCfh2MWVSr5n2e7P3mdG8JT28Oq/o
+         5AWJLSeE86K1P71XgurIOrzRQnbSsu9FrtLyJ1jQDlilAfqZKOLjWmEqlfdtBtf4gDHt
+         8daUjmw1Zryw9+56d0t9xu6eIA2lD5shrj+coFLacP/ki2YkL46qCrhV+IjeftII/AKZ
+         M0E8EFzZ9BxRbodHOyss5jMpqG/0NuF1tJwxsq65TMK+oR2ZpSx5tg+jmcEmVDFp3Tni
+         QadQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796827964; x=1797432764;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3rDOxCd2rHAC64HtLWFkJFxLjmZzVon7cIjSYPFD5Wc=;
-        b=b3MhhEWGYUoD4COpl0CLZTaSzqiRgl9YP/gugo3JbYAhy7A5cIyl/Uflt64xMqlDqM
-         jb9/awdUvcSkdnyW27N0Opxgq7Nmm4BFKQM68NzxRJzZ+UrvO2RPAsLpJ2bMrM4SCO5c
-         ueyiFaBLby0ZLJ4fh3gyODajwfkBeySX3h5k4+htJMLgDqv5iPnTYOMm/CNZ1qiJJc2U
-         xkAgrglbCABmtYNESrMqvF4oR+2fwPDx9D6Ps3cGPbH4CVipRbG+jMCTfxRcW1W2PyoT
-         7vWCkW4ymamkYT+OUHNggHO4JUVTuGvaYZBOwCa2lpSqS7PWWLIidqGe3GcQF2oUKGYi
-         kMJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHrv7yVjjqpmA+T/tLMGMXr0YOzZhgyurBElyjmoqquEHD3K2PPeERbRFphRVTJvA9qxik=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJsgN7UPLGV1DdzQVjMQ3jlMsuXXHXT0QVUxplyVx2sPesafpq
-	z9pWGTERlhGBiXbmZbBfF6KVCZ9YVpIeCY/s86+JnoEocOoXm7vqfEHEiXZbfFs17U8K11uIYI3
-	HEOB3ug==
-X-Received: from pjbgm5.prod.google.com ([2002:a17:90b:1005:b0:3b4:f698:72c4])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:57ed:b0:3aa:6b5d:9fe4
- with SMTP id 98e67ed59e1d1-3b86f36ff80mr3014041a91.12.1796827963682; Wed, 09
- Dec 2026 06:52:43 -0800 (PST)
-Date: Wed, 9 Dec 2026 06:52:42 -0800
-In-Reply-To: <pg5doltrdhj45rsp2m4s6dnxjar4cz4i2yw2zsx5zxlkbhbrbo@pcxyzlxpjmru>
+        d=1e100.net; s=20260707; t=1796827976; x=1797432776;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1/8IcCK+HHGHvUgjlsiDBDPfh7EzeIpQE32wpP7c884=;
+        b=WFpDZZnMY2+03811McY60AJsXWa8XG+v5oEgmXV1VS8MtM8a589zg25QZhEl3I1rcz
+         RdodAnJoypF9IISgRU9boyYGbeTYUw42vK4ZYIVAGN/DULdxxL8Uoy60wVdvodYKL72f
+         1zzDnS4JwlxH2IyeZpTzoWkH6KCNW5XIFH9dl0ihLzGiBHlDJ2g8+USm8AcI4U5O8njs
+         tXm45cgEcVfiKbYk9YLQ8Uw9rxP1T4+BVvfe+r2YopBJ4ny1FviLeQZKYeaYN5103yj+
+         5RR4x6tM5YyGcS29iO0RNeHb8KgHb0EJA6nrMTMM6+6Ital2woa5Lsyo8HcuAlfi7sO6
+         x+qQ==
+X-Forwarded-Encrypted: i=1; AL+hErGf5wJnNUCaPPKp0zkPnkUKhg3AEZ1IGOY2pJtWtLpPteguzn2fqAr3IAHvaMX0xc8+ves=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPuBs35UniUav9SQPm5JH3dVh8MF7NJrTIssti8N/J5bUExWqO
+	h0gj2bQIasZuwpETt8FZDviP7dLvW1QrDNzC7G6NDliF4sP8bvbLgbWk
+X-Gm-Gg: AZFdTZdEoekWFJwPq7Xjx60ayzuF5MZIwAo8mpxqp99H0l3fecfGaubekfmjt0fnYEf
+	+aF82TiB9wcb1lBlaQY+YMtcXjyEI/HLXyHohKFFhRQfIhI6CWUmuXOvn9DYHcS4FPUyOUKfIpP
+	/5xXzMDvNzTOBWH6X/KExuezi5BqGSSsn22orudtNX4tbqJ/PUm5AAUyIQLTkMWtzmZMHhSP3lJ
+	/nQfOi0LFBXr3rK7XYb77xBHGrcav6rjZPysBYFcYQP+jWlUM098dcYUNP+BsMMg094QgndLNl0
+	Y6upSJGy7LbuVcbLtYRoTx1SIOksGlb7783s6lbNh5I58fl1DwAVxxojarSGqylnUv9JLIZCwVj
+	2gFXDlOoFwZFx4HoeYlEtjQIteP6XTBdUOCxUREERKFzRYOPc2wa5xpkgJ/vilS1qmV76s0qnO3
+	nW5dmREZcAZDw8xVrVa9IeL5LwAizLRxSydoc9YVYKk0PCSY/3bddfk1efSU1KsDf1DuzX4bF2W
+	5xfoO+KSet9Jg2LaA50i8XVaHvyVuozTD4ApRHYsM71KC29zn5a3Bv/d17kae/Vr5n/CJKJ3kF8
+	TWK9coeyCkLjj/a3/m/dgs5gmKzt
+X-Received: by 2002:a17:902:d511:b0:2f0:2361:6da6 with SMTP id d9443c01a7336-2f42c41b49amr33366615ad.26.1796827975559;
+        Wed, 09 Dec 2026 06:52:55 -0800 (PST)
+Received: from dbg-srv ([111.194.74.218])
+        by smtp.googlemail.com with ESMTPSA id d9443c01a7336-2f42c3f6b08sm18220715ad.64.2026.12.09.06.52.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:52:55 -0800 (PST)
+From: Jia Jia <physicalmtea@gmail.com>
+To: Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	virtualization@lists.linux.dev
+Cc: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Bobby Eshleman <bobbyeshleman@gmail.com>,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jia Jia <physicalmtea@gmail.com>
+Subject: [PATCH net-next v8 0/3] vsock/virtio: reduce RX per-packet socket overhead
+Date: Wed,  9 Dec 2026 14:52:46 +0000
+Message-ID: <20261209145249.143330-1-physicalmtea@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -79,165 +107,138 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20260713180153.2728382-1-yosry@kernel.org> <20260713180153.2728382-2-yosry@kernel.org>
- <CALMp9eRhWq+MXj8zax8hS48eZVE031kctfa=SC1ngT31iBtC5w@mail.gmail.com>
- <CAO9r8zPe0ONLFaL+ZLM4qs=8EeUzd+Gn+vzsOxryga3SsK4e7w@mail.gmail.com>
- <CAO9r8zOrCMqBSnxqxnqj1M1Mmr5wMU0H9uVeNuOYKLwhvQA0Sg@mail.gmail.com>
- <ampnK2k6oL79wCzV@google.com> <pg5doltrdhj45rsp2m4s6dnxjar4cz4i2yw2zsx5zxlkbhbrbo@pcxyzlxpjmru>
-Message-ID: <axlrOlWc8FdNKXr6@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v3 1/2] KVM: x86: Check EFER validity on KVM_SET_SREGS*
-From: Sean Christopherson <seanjc@google.com>
-To: Michael Roth <michael.roth@amd.com>
-Cc: Yosry Ahmed <yosry@kernel.org>, Jim Mattson <jmattson@google.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, thomas.lendacky@amd.com, kraxel@redhat.com, 
-	joerg.roedel@amd.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026, Michael Roth wrote:
-> On Wed, Jul 29, 2026 at 01:48:43PM -0700, Sean Christopherson wrote:
-> > On Wed, Jul 29, 2026, Yosry Ahmed wrote:
-> > > On Wed, Jul 29, 2026 at 9:52=E2=80=AFAM Yosry Ahmed <yosry@kernel.org=
-> wrote:
-> > > >
-> > > > On Tue, Jul 28, 2026 at 9:53=E2=80=AFPM Jim Mattson <jmattson@googl=
-e.com> wrote:
-> > > > >
-> > > > > On Mon, Jul 13, 2026 at 11:04=E2=80=AFAM Yosry Ahmed <yosry@kerne=
-l.org> wrote:
-> > > > > >
-> > > > > > When handling userspace SREGS writes, check the validity of EFE=
-R (i.e.
-> > > > > > allowed bits) before writing the new value of EFER through the
-> > > > > > per-vendor set_efer callbacks. This prevents userspace from wri=
-ting
-> > > > > > bogus values (e.g. EFER.SVME=3D1 with nested=3D0).
-> > > > > >
-> > > > > > Note: on KVM_SET_MSRS, KVM only checks EFER validity in terms o=
-f KVM
-> > > > > > caps, not guest caps, so it is possible to set EFER bits that a=
-re
-> > > > > > supported by KVM but not by the guest CPUID. Potentially allowi=
-ng
-> > > > > > userspace to set msrs before CPUID.
-> > > > > >
-> > > > > > However, for KVM_SET_SREGS*, check the validity of the set bits=
- against
-> > > > > > both KVM and guest caps. This is consistent with other validity=
- checks
-> > > > > > (e.g. for CR4) that check validity against guest caps, which al=
-ready
-> > > > > > imposes the need to set CPUID before SREGS.
-> > > > >
-> > > > > Where is the requirement to set CPUID before SREGS documented, as=
-ide
-> > > > > from this commit message?
-> >=20
-> > It's not, because it's not a true requirement.  And for me, this isn't =
-about
-> > whether or not KVM has a documented rule, it's about how likely it is t=
-hat this
-> > change will break userspace.  And for that, Yosry's statement is perfec=
-t: the
-> > risk of breaking userspace is tiny, because unless userspace is getting=
- creative,
-> > it already needs to set CPUID before loading SREGS.
->=20
-> Unfortunately, this sort of breaks userspace when using IGVM files for SN=
-P
-> guests, because IGVM by design is intended to produce the same measuremen=
-ts
-> as what KVM/firmware will produce, and since all SVM guests require SVME,
+This series reduces per-packet socket overhead in the virtio-vsock RX
+worker.
 
-No they don't.  Hardware requires SVME to be set in *hardware*, and KVM tak=
-es
-care of that.  If IGVM is trying to mimic that, then IGVM is broken.
+Patch 1 separates socket lookup from processing under the socket lock.
 
-[We discussed this in PUCK, and generally agreed that the IGVM spec is flaw=
-ed,
- but that's largely a moot point since we need to avoid breaking userspace.=
-]
+Patch 2 factors out connected socket matching for reuse by the batching
+path.
 
-> it encodes that into the IGVM file, which will generally result in those
-> bits getting passed on to KVM via KVM_SET_SREGS. For SNP, we don't
-> support nested virt, so the CPUID is purposely not set, and that results
-> QEMU failing on kernels that contain this patch.
->
-> So on the userspace side our options are to:
->=20
-> a) Keep the bits unset in the IGVM files, and update expected measurement=
-s to
->    assume it will be set by the hypervisor instead. This will require
->    updates to a number of projects.
-> b) Keep the IGVM as-is so the expected measurements can be produced the
->    same way they are today, but update VMMs to ignore/mask the EFER.SVME
->    value and let KVM handle it internally
->=20
-> I'm not sure we can avoid the userspace changes since this is out in the
-> wild,
+Patch 3 retains one socket lookup reference and socket lock across a
+bounded run of established STREAM/RW packets for the same socket.
 
-I thought IGVM wasn't yet fully supported by KVM?  If userspace needs to be
-updated to get a stable, predicatable measurement anyways, why can't it han=
-dle
-EFER.SVME as well?
+Performance:
 
-https://lore.kernel.org/all/20261208140420.2517613-1-joro@8bytes.org
+The measurements below cover both patches in v7. Throughput uses vsock_perf
+as the host sender and a custom single-threaded blocking receiver in the
+Guest, with the receiver on CPU0 and the virtio-vsock IRQ/RX worker on
+CPU1. Each row has 16 accepted, balanced AB/BA pairs and a fresh Guest per
+state. The fixed-syscall campaign was collected separately; each table
+compares paired baseline and series runs from its own campaign. The host
+uses vhost-vsock.
 
-> but since it is tagged for stable would it be worth introducing a
-> follow-up patch on the kernel side to whitelist the SNP case, since it
-> isn't really an invalid usage of EFER.SVME=3D1?
+Accepted runs also passed byte-integrity, CPU-affinity/migration,
+IRQ-activity, host/Guest steal, I/O-wait and swap, sentinel,
+kernel-diagnostic, and applicable perf-validity checks.
 
-It's 100% an invalid usage of EFER.SVME=3D1, it just happens to be sanction=
-ed by
-the architecture itself.  There's a joke in here about this having a lot of
-similarities to the current state of the US government.
+End-to-end RX throughput
+(64K Guest recv() size, SO_RCVLOWAT=1; Gbit/s):
 
-Anyways, if we need to fudge around this in KVM, then I very strongly prefe=
-r to
-strip EFER.SVME on the way in, because I don't want EFER.SVME to be set in
-vcpu->arch.efer as that gates all of the nested code.  I.e. allowing EFER.S=
-VME
-to be set willy nilly is a security issue waiting to happen.
+  payload  baseline RX  series RX  throughput change (95% CI)
+           (Gbit/s)     (Gbit/s)
+  64B          0.1212      0.2555  +110.81% [+106.99%, +114.70%]
+  256B         0.5551      1.0212  +83.95% [+79.94%, +88.06%]
+  512B         1.0568      1.8761  +77.53% [+73.02%, +82.15%]
+  1K           1.9260      3.1453  +63.31% [+58.58%, +68.17%]
+  4K           3.9497      7.5715  +91.70% [+86.36%, +97.19%]
+  8K           4.8355      8.0738  +66.97% [+62.71%, +71.33%]
+  16K          5.4708      8.0804  +47.70% [+44.61%, +50.86%]
+  64K          5.8880      8.2147  +39.52% [+35.87%, +43.26%]
 
-E.g. if this only needs to be done for SNP:
+Fixed-syscall stress test
+(receiver recv() size = sender write size; Gbit/s):
 
-diff --git arch/x86/kvm/regs.c arch/x86/kvm/regs.c
-index 3621f1a47d37..89082350602a 100644
---- arch/x86/kvm/regs.c
-+++ arch/x86/kvm/regs.c
-@@ -580,6 +580,9 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, st=
-ruct kvm_sregs *sregs,
-        int idx;
-        struct desc_ptr dt;
+  payload  baseline RX  series RX  throughput change (95% CI)
+           (Gbit/s)     (Gbit/s)
+  64B          0.1435      0.2750  +91.60% [+82.19%, +101.50%]
+       recv() calls (baseline/series): 1048577/1048577
+  256B         0.4218      0.9659  +129.00% [+110.65%, +148.95%]
+       recv() calls (baseline/series): 1048577/1048577
+  512B         0.8062      1.6979  +110.60% [+94.49%, +128.04%]
+       recv() calls (baseline/series): 1048577/1048577
+  1K           1.5116      2.9585  +95.72% [+85.22%, +106.82%]
+       recv() calls (baseline/series): 1048577/1048577
+  4K           3.0190      6.3147  +109.16% [+99.17%, +119.66%]
+       recv() calls (baseline/series): 537756/525298
+  8K           4.0434      7.3899  +82.76% [+75.28%, +90.56%]
+       recv() calls (baseline/series): 276505/263947
+  16K          4.9556      8.2543  +66.56% [+61.89%, +71.38%]
+       recv() calls (baseline/series): 147233/132504
+  64K          5.8581      8.2548  +40.91% [+36.91%, +45.03%]
+       recv() calls (baseline/series): 50990/33103
 
-+       if (vcpu->kvm->arch.vm_type =3D=3D KVM_X86_SNP_VM)
-+               sregs->efer &=3D ~EFER_SVME;
-+
-        if (!kvm_is_valid_sregs(vcpu, sregs))
-                return -EINVAL;
+Request-response latency
+(ping-pong RTT, 10,000 requests per state):
 
-or if we want to smother everything for stable@
+  payload  baseline mean RTT  series mean RTT  change (95% CI)
+           (us)               (us)
+  64B               121.067           120.977  -0.07% [-2.45%, +2.36%]
+  256B              120.733           120.809  +0.06% [-1.69%, +1.85%]
+  4K                123.161           121.525  -1.33% [-2.87%, +0.24%]
+
+---
+Compared with v5, the performance suite was rerun with stricter validity
+gates, including host/Guest scheduling, steal, I/O-wait and swap
+monitoring, plus QEMU affinity and migration checks. Runs affected by these
+sources of noise were rejected, so the current results better isolate the
+RX batching improvement.
+
+v8:
+  - keep patch 1 unchanged, including Stefano's Reviewed-by
+  - extract vsock_connected_match() in a separate preparation patch, as
+    suggested by Bobby
+  - use plain socket and packet-count variables and inline the batch
+    helpers, following Bobby's draft; move STREAM/RW selection and the
+    64-packet limit into the guest RX worker
+  - retain the post-processing state check and validation result handling;
+    keep packet counting in the guest RX worker
+  - rerun I/O throughput and vsock_test on v8; no functional or throughput
+    regression observed
+v7:
+  - remove the redundant buf_used + len batch eligibility check and the
+    now-unused len arguments
+  - drop the 64K byte cap and virtio_transport_rx_batch_can_add();
+    the packet count advances by one per packet, so the post-processing
+    check ends the batch at 64
+  - remove the sk_prot and psock eligibility checks left over from the
+    notification-deferral patches, along with the associated single-packet
+    fallback branch
+  - restore the original trace_virtio_transport_recv_pkt() signature now
+    that the batching path adds only one call site
+  - rerun 4K, 8K, 16K and 64K throughput tests after dropping the byte cap;
+    end-to-end RX exceeded the v6 byte-capped results at every size, while
+    fixed-syscall RX exceeded them at 8K-64K and was 0.34% lower at 4K
+v6: https://lore.kernel.org/netdev/20261127062700.29387-1-physicalmtea@gmail.com/
+  - keep patch 1 unchanged apart from Stefano's blank-line nit, and add his
+    Reviewed-by tag
+  - drop the metadata-budget helper and the rx_buf_full() batch boundary
+  - apply Bobby's receive tracepoint refactor in the batching patch
+  - remove the locked helper's batch-specific parameters; return packet
+    validation status and keep the continuation check in the batch caller
+  - keep sockmap eligibility checks at packet boundaries without taking
+    sk_callback_lock
+  - move notification coalescing and deferral to a separate follow-up
+    series
+  - update the performance measurements and add fixed-syscall stress results
+v5: https://lore.kernel.org/netdev/20261103041134.33310-1-physicalmtea@gmail.com/
+
+Jia Jia (3):
+  vsock/virtio: split socket lookup from locked RX processing
+  vsock: factor out connected socket matching
+  vsock/virtio: amortize RX socket locking for stream packets
+
+ include/linux/virtio_vsock.h            |   8 +
+ include/net/af_vsock.h                  |  10 ++
+ net/vmw_vsock/af_vsock.c                |   9 +-
+ net/vmw_vsock/virtio_transport.c        |  40 +++++-
+ net/vmw_vsock/virtio_transport_common.c | 207 ++++++++++++++++++------
+ 5 files changed, 213 insertions(+), 61 deletions(-)
 
 
-diff --git a/arch/x86/kvm/regs.c b/arch/x86/kvm/regs.c
-index 3621f1a47d37..08bce30371e6 100644
---- a/arch/x86/kvm/regs.c
-+++ b/arch/x86/kvm/regs.c
-@@ -580,6 +580,9 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, st=
-ruct kvm_sregs *sregs,
- 	int idx;
- 	struct desc_ptr dt;
-
-+	if (!guest_cpu_cap_has(vcpu, X86_FEATURE_SVM))
-+		sregs->efer &=3D ~EFER_SVME;
-+
- 	if (!kvm_is_valid_sregs(vcpu, sregs))
- 		return -EINVAL;
-
-We could quirk either one of those as well if we want to make it abundantly
-clear this is a hack.
-
-> That would reduce the chances of other VMMs/projects running into similar
-> issues.
+base-commit: 8df0638138d3e0344fd1fb36cf2d1ca1cf5028f0
+-- 
+2.53.0
