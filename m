@@ -1,55 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796352;
-	b=fK+8W9oeFwnXVaKNdwQ37k+6zs4JVPp7/Fy3YJNuWx8ZJD4daQKaRgZYHRnzLfV65DSq
-	 9FX6+rR5eL/z2ArIkGVBOIPTerPeRk6+INI6lqEM2+i/SIaLVd0kfchNYRkyHEQlanieP
-	 P0BS/OMeTvlcWx4hBxmR9+Cz39NrYzn54BrWHTTaRZeh5pGy/mzORozctKsKsBrB71W2a
-	 tos9Qen6bzmzIM+A0Sh7hfdAavYtFYmNK015nYdsbkpYQ1B/PfggSFbp+2WZ+OD01wG9j
-	 V7tJw2cLxKHt5lBd3ERCKcqvKcHigeqKcb1MurbbdNRPFNxvwELBcRTsNiDZbTffX8w==
+	t=1796797617;
+	b=xB5p4gjXNGpozscTobSxhLaW/886bgrsTOmNJqD4YtQupeaSDcyIQRxEn5yAO6T0nGmF
+	 eT4NRgGj3AsUu0J1IL/Fo1nwYMcCT6ur97LdL8zBHCIEY0E4LtdSuB0d3nbr2b50ubIu/
+	 9lNIiefwrI428Xr+IKWnDtgwn8hZ1IYDKEuNJqfcmekNRwhxBuvr9bT+UemeNqrgY7Ej8
+	 9Ig51bOzABPuflGq/mYR+aIhoMjTbq9bisrq84nwSJ6gvT/KO0hKfVsRsJQFNJwHWDahT
+	 Sj/F95E/1K3J/z5U3yuI9ouyWhDtX6BarChnsC1mVDTYBr3ktB2n6ihgeJI2K1znacg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796352;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tQPB2YHYy1jHmcOW/mNeCh2OuEooKNWgm9iXFwUP+iY=;
-	b=Ouw3XsR4S7QF0L0hLrZc5Qtqlwvvc6lTxSyLJAx1gJGouE6MRWrKIneXdyOjWM+kLOoj
-	 UYr7qOjXQ63yzCCRg/q8ACVsBkEEFtmQR0YeCn/NOATs4OdsPtXNnHCFcdw4vskzj+fkW
-	 4iElpbNJ7NmDrxvGLUHCSRS7RiiwHBz5kcEfW832HiY+tEocupuP89ixhxWulpMXjHcqU
-	 zstHkYp20eJVOdVntH/yuv0c+b1Kf5BFDaHoDGTbd+5VAGorXJHNBMW8vI2+GuVaROWHa
-	 QTiJhMDoDq4OpaRGvkoffRQ3nHhCSsfD1OLlJX1CtIhD9vOFxbUOe9JW06A3QLvM2UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797617;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Pt7hm5PBYXgTtOYhr9uVWm5k3S2iZZkRUiAdeNecwGA=;
+	b=qQOyJPMNoppx4opTwzaJkxl0QUDknI0izKRuhQCywi6/0ayc8Y+DiLY6ZU4qsLgYqsav
+	 kOCdkwy7ivc7k58fMSx8zuKNqV7jEbqSJlFURzQl3KCAEXm/Co6xWkYliA2I626u+I1kg
+	 D0qmpG4VaUP01bCFhS0pZbhPfMceJLGODQpwslQaTwKBSoGCH0PJ3TLvh6oSMDn3RQEXd
+	 JX0omeXAsO0gj/fG014VijqDmcDrBNe0YdepOJiFUvf1Tl8h4qajfvD2xlN6uLWVYQ5ha
+	 7nJW4tP1YyTrCtDeNWBfyAt8tv48wesWFUKmUwQgAhQ6eTx979tZukh83I+5kboywPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KeQrNdCo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B2DlsgqE;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F1B606A31D
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 06:05:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF15A606A32D
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 06:26:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF15A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KeQrNdCo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9B121F0092B;
-	Wed,  9 Dec 2026 06:05:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796796351;
-	bh=tQPB2YHYy1jHmcOW/mNeCh2OuEooKNWgm9iXFwUP+iY=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=KeQrNdCoMDDxpQXMdBI4r7Jf7SemiZbSVdz62Um0FKmoOkx0jVyNDwmjZcAXqK3dP
-	 KB86c+CbD4clOSjc3ATHD+6tklnVs3bK6lzHUvssTYWBr41xU6S4ZZLIZe2ZPh/Z/h
-	 okbtfRnCz4aN+l6GDiFb1HAhgc9dPs0i126l5VSboip4bwg6NREDpOeApUVukBr/Ap
-	 NYi919Di0ck4mDzc4o2oytsIQlNrl1oef6fueu6fzb9b22nsFuCoiAHXaTsOPA0V4H
-	 wX9K162+5LEkbfYMA/v4JBM01/YN+44HnxW4EqTlgrcYPfpt42CReDF+XnXOjmWx4z
-	 o10hkJiO8ZwHw==
-Message-ID: <sashiko-outbox-258092@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] x86/kvmclock: Preserve the scheduler clock across
- hibernation
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Brian Cosgrove" <cosgroveb@gmail.com>, kvm@vger.kernel.org
-In-Reply-To: <CAGKCzNAPwjOex+WC-n8eZmZwyHCo59ZMH69qY9HyJPGBJh_GCg@mail.gmail.com>
-References: <CAGKCzNAPwjOex+WC-n8eZmZwyHCo59ZMH69qY9HyJPGBJh_GCg@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B2DlsgqE
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38190551625so896754eec.1
+        for <kvm@vger.kernel.org>; Tue, 08 Dec 2026 22:26:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796797616; x=1797402416; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Pt7hm5PBYXgTtOYhr9uVWm5k3S2iZZkRUiAdeNecwGA=;
+        b=B2DlsgqEVdS/NJ1Hoh19tSX1wG/NHRng9jYXxwvM5vBdvzYppfB9liTWuwjrU/suFE
+         mmQomQSOOQYnLRSbJ8QgWSI/0S80/2HA5++yuKgzzOokbX3wEN7wWznhVVa9PvzbbcGQ
+         3oMyHEo9ZwZBCxPpI3pMFEonMNGe8LoyeJ7wJlLNPoLDBu0R8gdA98FkLZlSlfAkVlxW
+         L2MTSIXHe75ZRK3xQEskGDqxLM2/dMejwUCYEkZBmuRIJvZHPABgJSlglpHb5YFQmnDl
+         XnNHahTtBDdRELKz//JlB5rpaW4Bt0tT9mIoCr21ABXdinoZT1cArOvdc1i/07SBw17I
+         1zog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796797616; x=1797402416;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Pt7hm5PBYXgTtOYhr9uVWm5k3S2iZZkRUiAdeNecwGA=;
+        b=BFDBuJqG6I/cfj0tMUNEzCoPVgUGqz5n3O/lTsyBUsanw6txBIR0+JQ0SPeNz5QvSL
+         /3KJeG7znzzr+/VHZdWodVLiCYxXbLp/Z2XReS2bG5sZDb3Zw97wZaPKD6Ns0oz9NFU2
+         gUGCqSEMnHxXx7InvGxRvEGQU2ReXrVSUEwEWVP0opKWSUV6YHOj9MZvTilTj3Sv3tC7
+         kL+ruaMCjqUvyaCCOS0L+oSjLhq0/hMW+uR6+jUXjdzlcC5VfdgfuXgfFpRAWPwRR067
+         kVdWFtXJDZt2+sxBLceusBifNW8FnquklGItoWOC2J39RbswswDBhqG6igRBo0/OR6mi
+         j6Tw==
+X-Gm-Message-State: AB4q+uGhQfeHJYK0AuRD8lZrpVlIwIOCrQXAJarn254+SuJUJOhJQ1oz
+	MayOnLqkl5Z9YgbNctcKFemhn7YY3gpUeYg8VjvgK1uM5tEwaCqNm0yBL77cfs13
+X-Gm-Gg: AZFdTZcv2jK2r8+HV5pB15kQrtZDbB+sqYlyd/AkWqgSN5PAoXjsDNbvthufNB9lPli
+	y5IfIHlrM3nMp2gAMara7pcU0che1IUzlunJRaR2loWuOzpTi4mx2a/qkdgPUuho/b7svc6xm7x
+	EMKFk3I/6/AT65uDY50NuKPtSewq42iH9NYjjXN4E029K3Dpdc1/SAoAY1uk3z+nPZz/b57dxZt
+	TlgGNClHt92KTqOnKAK+p2/5fIvY4jz5iJ9F+s6hAtylzq1AGabsOv1E09G5j5hB4Uj8eDIrl8g
+	JeVvFjEPRqLiP0wSMHU6kcn3lHHDlN+82Rg0HrlvScEv/E79YnNtsI6QcjW7zdjDwj0x38lPugv
+	6WC7J15O8UziH10iMnJes514vCqeSniJ/4q/Vvj8jc/q24XDP2gxRPZ9am1qP530fSv/P379Dr2
+	xheLAiWwXay5c7/8EITADiqNaC+0eM6UH4hF7AoiIU1Mn7NQcq+qINnjxaxVvHPT30o/uk2Ne+Z
+	yyt5HLxLkyBwUvE7nEs1z3rwVoRLA2tCN0NZQgbx78NWPZbUWVb/qjqfvxC4yFAUuFjlZ1z2mHZ
+	PjI2IAogxjwIHSSJmSSi1vvjtUeLrzxfnQ==
+X-Received: by 2002:a05:7300:e9d9:10b0:386:b54a:7f6e with SMTP id 5a478bee46e88-389bc5627dcmr1668275eec.6.1796797615777;
+        Tue, 08 Dec 2026 22:26:55 -0800 (PST)
+Received: from fedora ([2409:40f0:5044:ec3d:f795:6a94:7a2d:dde8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc17c7sm5766498eec.22.2026.12.08.22.26.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 22:26:55 -0800 (PST)
+From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
+X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowang@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
+	syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Subject: [PATCH v3] vhost_task: don't wait for frozen worker in vhost_task_stop()
+Date: Wed,  9 Dec 2026 11:56:21 +0530
+Message-ID: <20261209062621.899997-1-K.Prabhakarr84@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,59 +100,210 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:05:51 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] x86/kvmclock: kvm_register_clock() logs before sched clock
-  offset restore
---
+vhost_task_stop() currently waits for the worker thread to exit by calling
+wait_for_completion(&vtsk->exited). However, vhost_task workers run as
+PF_USER_WORKER threads and call get_signal() when a signal or freeze
+request is pending.
 
-commit 81330b49062cadd8fe7b2116439dd77575590448
-Author: Brian Cosgrove <cosgroveb@gmail.com>
+This causes an indefinite hang in the following scenario:
+1. A process holding a vhost_task worker (for example, KVM's
+   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
+   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
+2. Another unfrozen process closes the last reference to the VM/device and
+   calls vhost_task_stop().
+3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
+   get_signal() immediately loops back into the freeze/stop trap without
+   returning to vhost_task_fn().
+4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
+   forever in D state.
 
-x86/kvmclock: Preserve the scheduler clock across hibernation
+Fix this strictly in the signal_pending() slow path by adding
+VHOST_TASK_FLAGS_IN_SIGNAL (serialized under the existing exit_mutex) and
+reference-counting struct vhost_task with refcount_t:
 
-This commit saves the guest scheduler clock before hibernation and
-recomputes kvm_sched_clock_offset on resume after re-registering the
-primary CPU's clock page.
+- Initialize vtsk->refcnt to 2 in vhost_task_create() (one reference for
+  vhost_task_stop() and one for vhost_task_fn()), releasing vtsk->task
+  and freeing vtsk via vhost_task_put() only when the last reference is
+  dropped.
+- Before entering get_signal(), vhost_task_fn() acquires exit_mutex. If
+  VHOST_TASK_FLAGS_STOP is already set, it breaks out without entering
+  get_signal(); otherwise it sets VHOST_TASK_FLAGS_IN_SIGNAL and unlocks.
+- When get_signal() returns (after thaw, SIGCONT, or SIGKILL),
+  vhost_task_fn() re-acquires exit_mutex, clears
+  VHOST_TASK_FLAGS_IN_SIGNAL, and checks VHOST_TASK_FLAGS_STOP. If a
+  fatal signal was received and STOP is not set, it marks
+  VHOST_TASK_FLAGS_KILLED and invokes handle_sigkill(). If either fatal
+  or STOP is set, it breaks out, calls complete(&vtsk->exited), drops its
+  reference via vhost_task_put(), and calls do_exit(0) without touching
+  vtsk->data again.
+- In vhost_task_stop(), while holding exit_mutex, check
+  VHOST_TASK_FLAGS_IN_SIGNAL. If set, set VHOST_TASK_FLAGS_STOP, skip
+  wake-up and wait_for_completion(&vtsk->exited), and drop its reference
+  via vhost_task_put() after unlocking exit_mutex.
 
-> diff --git a/arch/x86/kernel/kvmclock.c b/arch/x86/kernel/kvmclock.c
-> index cb3d0ca1fa225..77fc35f764815 100644
-> --- a/arch/x86/kernel/kvmclock.c
-> +++ b/arch/x86/kernel/kvmclock.c
+Keeping a reference on both sides across mutex_unlock(&vtsk->exit_mutex)
+and complete()/wait_for_completion() prevents a use-after-free if the
+worker wakes from get_signal(), contends on exit_mutex, and exits while
+vhost_task_stop() is still finishing __mutex_unlock_slowpath(). The
+!signal_pending() hot path remains completely untouched.
 
-[ ... ]
+Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
+Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
+Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+---
+Changes in v3:
+- Add refcount_t refcnt (initialized to 2) and vhost_task_put() so struct
+  vhost_task stays alive until both vhost_task_stop() and vhost_task_fn()
+  finish mutex_unlock(&vtsk->exit_mutex), fixing a use-after-free in
+  __mutex_unlock_slowpath() when the resuming worker contends on exit_mutex.
+- Verified with KASAN + Lockdep across cgroup v1/v2 freezer, SIGSTOP/SIGCONT,
+  SIGSTOP/SIGKILL, ptrace, multi-CPU unlock contention races, and the syzbot
+  reproducer.
 
-> @@ -202,11 +207,13 @@ static void kvm_register_clock(char *txt)
-> =20
->  static void kvm_save_sched_clock_state(void)
->  {
-> +	kvm_sched_clock_saved =3D kvm_clock_read() - kvm_sched_clock_offset;
->  }
-> =20
->  static void kvm_restore_sched_clock_state(void)
->  {
->  	kvm_register_clock("primary cpu clock, resume");
-> +	kvm_sched_clock_offset =3D kvm_clock_read() - kvm_sched_clock_saved;
->  }
+Changes in v2:
+- Avoid locking exit_mutex on the !signal_pending() hot path by tracking
+  VHOST_TASK_FLAGS_IN_SIGNAL strictly around get_signal().
+ kernel/vhost_task.c | 68 +++++++++++++++++++++++++++++++++------------
+ 1 file changed, 50 insertions(+), 18 deletions(-)
 
-[Severity: Low]
-Can pr_debug() inside kvm_register_clock() log a backwards or wrapped
-timestamp on resume?
+diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
+index 3717885a5..622de71af 100644
+--- a/kernel/vhost_task.c
++++ b/kernel/vhost_task.c
+@@ -4,6 +4,7 @@
+  */
+ #include <linux/slab.h>
+ #include <linux/completion.h>
++#include <linux/refcount.h>
+ #include <linux/sched/task.h>
+ #include <linux/sched/vhost_task.h>
+ #include <linux/sched/signal.h>
+@@ -11,6 +12,7 @@
+ enum vhost_task_flags {
+ 	VHOST_TASK_FLAGS_STOP,
+ 	VHOST_TASK_FLAGS_KILLED,
++	VHOST_TASK_FLAGS_IN_SIGNAL,
+ };
+ 
+ struct vhost_task {
+@@ -20,10 +22,19 @@ struct vhost_task {
+ 	struct completion exited;
+ 	unsigned long flags;
+ 	struct task_struct *task;
+-	/* serialize SIGKILL and vhost_task_stop calls */
++	/* serialize SIGKILL, IN_SIGNAL, and vhost_task_stop calls */
+ 	struct mutex exit_mutex;
++	refcount_t refcnt;
+ };
+ 
++static void vhost_task_put(struct vhost_task *vtsk)
++{
++	if (refcount_dec_and_test(&vtsk->refcnt)) {
++		put_task_struct(vtsk->task);
++		kfree(vtsk);
++	}
++}
++
+ static int vhost_task_fn(void *data)
+ {
+ 	struct vhost_task *vtsk = data;
+@@ -33,8 +44,33 @@ static int vhost_task_fn(void *data)
+ 
+ 		if (signal_pending(current)) {
+ 			struct ksignal ksig;
++			bool stopped, fatal;
++
++			mutex_lock(&vtsk->exit_mutex);
++			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
++			if (!stopped)
++				set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
++			mutex_unlock(&vtsk->exit_mutex);
++			if (stopped)
++				break;
+ 
+-			if (get_signal(&ksig))
++			fatal = get_signal(&ksig);
++
++			mutex_lock(&vtsk->exit_mutex);
++			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
++			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
++			if (fatal && !stopped) {
++				/*
++				 * If a vhost_task_stop and SIGKILL race, we
++				 * can ignore the SIGKILL. When the vhost layer
++				 * has called vhost_task_stop it's already
++				 * stopped new work and flushed.
++				 */
++				set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
++				vtsk->handle_sigkill(vtsk->data);
++			}
++			mutex_unlock(&vtsk->exit_mutex);
++			if (fatal || stopped)
+ 				break;
+ 		}
+ 
+@@ -51,18 +87,8 @@ static int vhost_task_fn(void *data)
+ 			schedule();
+ 	}
+ 
+-	mutex_lock(&vtsk->exit_mutex);
+-	/*
+-	 * If a vhost_task_stop and SIGKILL race, we can ignore the SIGKILL.
+-	 * When the vhost layer has called vhost_task_stop it's already stopped
+-	 * new work and flushed.
+-	 */
+-	if (!test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
+-		set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
+-		vtsk->handle_sigkill(vtsk->data);
+-	}
+-	mutex_unlock(&vtsk->exit_mutex);
+ 	complete(&vtsk->exited);
++	vhost_task_put(vtsk);
+ 
+ 	do_exit(0);
+ }
+@@ -88,20 +114,25 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
+  */
+ void vhost_task_stop(struct vhost_task *vtsk)
+ {
++	bool in_signal;
++
+ 	mutex_lock(&vtsk->exit_mutex);
++	in_signal = test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+ 	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
+ 		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+-		vhost_task_wake(vtsk);
++		if (!in_signal)
++			vhost_task_wake(vtsk);
+ 	}
+ 	mutex_unlock(&vtsk->exit_mutex);
+ 
+ 	/*
+ 	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
+-	 * freeing it below.
++	 * returning, unless it is blocked in get_signal() (e.g. frozen or
++	 * stopped), in which case it will drop its ref and exit upon resuming.
+ 	 */
+-	wait_for_completion(&vtsk->exited);
+-	put_task_struct(vtsk->task);
+-	kfree(vtsk);
++	if (!in_signal)
++		wait_for_completion(&vtsk->exited);
++	vhost_task_put(vtsk);
+ }
+ EXPORT_SYMBOL_GPL(vhost_task_stop);
+ 
+@@ -136,6 +167,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
+ 		return ERR_PTR(-ENOMEM);
+ 	init_completion(&vtsk->exited);
+ 	mutex_init(&vtsk->exit_mutex);
++	refcount_set(&vtsk->refcnt, 2);
+ 	vtsk->data = arg;
+ 	vtsk->fn = fn;
+ 	vtsk->handle_sigkill = handle_sigkill;
+-- 
+2.56.1
 
-kvm_register_clock() writes msr_kvm_system_time, switching CPU 0's pvti to
-the new VM's clock, and immediately calls pr_debug() before
-kvm_sched_clock_offset is updated.
-
-With dynamic debug enabled for kvmclock.c and PVCLOCK_TSC_STABLE_BIT set,
-vprintk_store() -> local_clock() -> kvm_sched_clock_read() subtracts the
-stale pre-hibernation offset from the new clock value, recording a backwards
-or unsigned-underflowed timestamp for that message.
-
-Updating kvm_sched_clock_offset right after the wrmsrq() and before the
-pr_debug() would keep the resume log timestamp monotonic.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/CAGKCzNAPwjOex+WC-n=
-8eZmZwyHCo59ZMH69qY9HyJPGBJh_GCg@mail.gmail.com?part=3D1
