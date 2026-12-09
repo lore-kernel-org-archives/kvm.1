@@ -1,149 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796856662;
-	b=rm6m3d7pBA4XiUc1aAIJQHECqv56+DZAI9YjgGuFcMAOywo7+NnMGhKH3sYCSO36EfI3
-	 fKufVpu/fPbsg0mt0SAlMDIi+D0IVnJtD2h4YCoxwnQiPD0ohxrv3o7cSe4/JNYW6wqiE
-	 tqTonp+8QubFfbS3hQH0gt+s9FC36B4AfqNo475R4pgmVnCeyMRzqGDcyB+o9oAILspU5
-	 4hRjMpS+fpLSv4K4CHOfAsfrXc03JIGsojy5MTs61xck2yvFjrzyIlxMqF5N2MTEWSg+U
-	 DAAhR2Lj8yr3K9mBA0LD99Lgq3czGtsefdAhpeKBVdsff5rFd7d6jr3kbnm2iULE1VQ==
+	t=1796857493;
+	b=JcDToyj10XAK6UtQWhk7OgqNT5HynKL2EWs/iOiL3/BVMhYXnspsH96YZG+ZV9lpVOAq
+	 TkOu27AXMLtzPL63LCpeLUSDAO9WBmt2cOcYbAgTFdPDfuuMgDngTn7lWxwG3VKATnZDY
+	 Cm1nC9gHUFR6CrijTe9/3P+1IlvpBBYDqXJIg2Y4MklYRowav4g8n4HGQgGj4JzEULXhq
+	 GCeJnALGBzoLqGv4CAXWOs84hg3XPjar3mmxkAp8OvMgaP6z6UTOM4aWxG+G3OpTaWYTt
+	 zSe29QtyAHhqZ3rY1AIUOrnqCT36wai9wiWZWq12cfaxQcxKuVMtjbY59obutivGwvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796856662;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=38zeLwoIAmsqIW8YOQ450ZI4U0Cc88gTqTjUYRCVLDE=;
-	b=R52Fs7SKq4/Ybruqb5aNFiFMEf8OL4To5dWPeSjcOl5TaAIc4UWMnIIJKREDfFDk6zFs
-	 JMNAcKy1gTL1t8NGgEyGGW5Cr+nF6jJNXtukfORnLzp/gAy30rKjNQbrp5B769yIp9hbU
-	 0Ph9z+OJzOsYQCq6D4a1g03l9r46mHDu8fLcumqeCY+n5D3rJXQuMBJuwITmEHEXRGBbi
-	 9qgyEPQ6PB6rcZxi1LMWSJnbgm033FjzurDPRmlSlZETQK7/axJbOH3F50yxJ4WwFFRdr
-	 SgtnG7c11SJAhyWQUnVzJpJtdlwSYikXV98sRFwvR907RpKAn5BdrKRg53pqukmgHWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796857493;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=IpAvWOZxvxMrDv6k4fgBLRiE+0THXi0xpGBzeaPmXrs=;
+	b=tKsmwt8pjtcwwoWMjkybG5Yu9OTRD3YfEocbKKQPZ36s8+lqkilgMEHuetU69yx6gg1+
+	 WF3WJC7XoD8iHDQgc8vMIPKAB1E4F7gB+MVG41CC5DtmfOv2pdlpB7gYqpz0u9EJMItuO
+	 yB66aCP9QB1HxekiwISDTKTD0F3dhKOOcH2hgWHdvRFYY7TkRNBOmr+1ECJXVCJZRHIyd
+	 /e/0hlzhluQC1I/jga0319eY0hCAm5gjz6oucNUyK6c6z97gYKptf6mUiGiWWREYKSe5d
+	 YTW3ead55pTVYq3BCfud4PnPuRgDR8d33qCsyXQ2gj8m62LUdkYrpNxYMS9bk0jzzPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FhVlPKnV;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LKq1ZumO;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jmattson.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YiFQdD6E;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE25F606A31A
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 22:51:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE25F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D81606A31D
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 23:04:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20D81606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmattson.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FhVlPKnV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LKq1ZumO
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9H9VZK3135497
-	for <kvm@vger.kernel.org>; Wed, 9 Dec 2026 22:51:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	38zeLwoIAmsqIW8YOQ450ZI4U0Cc88gTqTjUYRCVLDE=; b=FhVlPKnVtgCRNdXZ
-	Y/B1V0+SY2PtdrgZrYhNWZCNykxlecTjsxjIeR6+3xhye8JPalmpeA7uAlRQTZ7Y
-	VdwjTNtzxgiD0ZiM4/Zcic8VtSPboe52cfpJFx0SJJWBdxrEHZQj3SMoe5kLOqfo
-	6kraOnm/2bHO3NVm4i0ZlyN8vhuXMltLdTSvvKcWnxt+RwER16MgqL6VcCa4p5Bi
-	nE9hyp2biaY68xODstsduDm7FLPWFfjnrB7oCZZq+YbxarTHi89qqjpZGUEAwBpu
-	C5M6nCnHIENtOdQDbJhbOEVZgD5igPVpS9rOnxU5VrT2vgOu1q4aXYaDsgmAgps2
-	62KAVw==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb521bdw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 22:51:00 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-387504b29bfso4353682eec.1
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 14:51:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YiFQdD6E
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b505a2bb1cso1374544a91.2
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 15:04:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796856660; x=1797461460; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=38zeLwoIAmsqIW8YOQ450ZI4U0Cc88gTqTjUYRCVLDE=;
-        b=LKq1ZumOhBT9qLHOrsUdQQIcuI/B+kHPHNIzTb9VBReNaYIwzHCoTXv4kpE1rv4Rgd
-         wC3FMseYjaBsf86zw5c4FjKHw0zS0fNef5rkkdATLEfVBtcjOU/kvdNt/x6V6iuT6sto
-         pSWFBz4Tt0n4oMH5NwCF1Usqg3voZGOzgKRZr8S4WfcRJBvB8tUcXAOhA/LCia3iSRzW
-         RAZKvRqtsV7Q8Lj+hpDzr6YbXcAkVQYlGWW+2qf8kYOC3OHSIsYJLpciTy3Htc45YiO8
-         YztRbOAxQfk/IWZDRwjiSE04yjazAkzXgFV2c3XwyJydWsYjGQKQiEdLr0rOSnXh6heV
-         T4ww==
+        d=google.com; s=20260707; t=1796857492; x=1797462292; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IpAvWOZxvxMrDv6k4fgBLRiE+0THXi0xpGBzeaPmXrs=;
+        b=YiFQdD6EAqFMIRLU4LBXggyGqhaagU70bOfbu7CIcqGbgkBKmED3mgXyQkOTlBc52/
+         o0y36lKM3CKfjyYBel3UbkxuUMS2JIutWkQiPmN15NZGSU+GoNJ9l6UotLUDCMi7pdKa
+         vTXQAkM0SJbkHVow9M3gkXzABtxe1qqlMKrl7ST2em/jid6pS3S4TSDV6teB3TPQRH2A
+         fEvjtrNjbpYMJ2wK5lOkRHscUICQWLggdrKRZV61NEPGdvFsZsxj0qY2m5Eb0uDR/M4v
+         yppyxHstDIQ7Qwrh7l9NW1pZAQa+Rzoe6es+SZvTmJHmToGfQ714ZZplgrOsooJwHwOg
+         4SPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796856660; x=1797461460;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796857492; x=1797462292;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=38zeLwoIAmsqIW8YOQ450ZI4U0Cc88gTqTjUYRCVLDE=;
-        b=qShHZrpz/ePv8nOY9ReNcQwno4S6fTlgglzUyiRrLMieXY3DjdK+A1MWAgP5zVaCNZ
-         CvI0lxwLTWv/H1PbvgMODJ7b6/P0VI1YK6PzcpVJ6rfJBUFjXyTiuITsxBH6vEuLF2nW
-         1QTDyoEisVRK7BpCq153FiTcfynTdpJZFHboZ3Baza42Txd1WCwowNDOO2gDmdww9icw
-         lpLwnZOV311KZXo3IN0BunyBGid9QbaR3MGc0V5+YpgFPAM1IesSW/oduKDc+MvtfzsQ
-         NGkgoN7flVfPIyKc3uHSAwoOci9/mMygMeJIqUttWSQ3Tkzi3CdGtxAuSIaMo2vXTozn
-         MnYA==
-X-Gm-Message-State: AB4q+uFzzjZsVtDWP/oQNJmAtmKu1psSinfpFrPIP0dQ1Wbj27FkRtcl
-	tQdT+ejsObBCBrM1IPFnVpQTz9dLA/Im3Ts1z2YD0lbRHHSoTKAMUKX0IIASxHvArTdaoy/GzLw
-	WvYznX/5qTNfI+Rt/4ycupbnhQNqTp96pHOhQLqbjmW6cu/om6mDNO5U=
-X-Gm-Gg: AZFdTZcYrjZ7CloC7gdccb/ljAULtum5KfCtW7p6CATM1jL5pRr9pw+7bpk77r2aLZq
-	ES005uAlGLkP+bqMCQXh8o86Hdh5VwsEWfVYwPdl+OUicwJPD/zoayrXLR6vV/lXoJlKswJAhLv
-	TnSgICEdFR26GdA9czFxAlGRrzJZDIGjZJ5SIMkuFu787KpoJ+QF4sm661MqJzJZVP4zIMOdbT1
-	eh4iqPg/2aJpYgVV94wy12eTfHgYFzrEj0CgMU9pG2uZ47eXkvlxDlxCJOGwXwTlq1Y/hNjnJZL
-	WoX/rRLD4JjQ0UV1O9aKJd5egiqavRSlsSwdQ+ww8JcpRnfKueYewQeeBuouxUF4mH0KZlVtZ6m
-	gwJ3dJBk5RdCvw6/c7EA6HjkP2ts/vVXi9cbGZVZGXdg8lbPFQMCj3UNlW47NAr98EZVYkdpJ
-X-Received: by 2002:a05:693c:41db:20b0:387:4a97:57a7 with SMTP id 5a478bee46e88-389bc36af5fmr4118525eec.22.1796856659529;
-        Wed, 09 Dec 2026 14:50:59 -0800 (PST)
-X-Received: by 2002:a05:693c:41db:20b0:387:4a97:57a7 with SMTP id 5a478bee46e88-389bc36af5fmr4118480eec.22.1796856658893;
-        Wed, 09 Dec 2026 14:50:58 -0800 (PST)
-Received: from localhost ([50.35.35.18])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef2620dsm12149887eec.6.2026.12.09.14.50.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:50:58 -0800 (PST)
-Date: Wed, 9 Dec 2026 14:50:53 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
-        Catalin Marinas
- <catalin.marinas@arm.com>,
-        Marc Zyngier <maz@kernel.org>, Will Deacon
- <will@kernel.org>,
-        James Morse <james.morse@arm.com>,
-        Oliver Upton
- <oliver.upton@linux.dev>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        Joey Gouly <joey.gouly@arm.com>,
-        Alexandru
- Elisei <alexandru.elisei@arm.com>,
-        Christoffer Dall
- <christoffer.dall@arm.com>,
-        Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
-        Ganapatrao Kulkarni
- <gankulkarni@os.amperecomputing.com>,
-        Gavin Shan <gshan@redhat.com>,
-        Shanker Donthineni <sdonthineni@nvidia.com>,
-        Alper Gun
- <alpergun@google.com>,
-        "Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-        Emi
- Kisanuki <fj0570is@fujitsu.com>,
-        Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Kohei Enju
- <enju.kohei@fujitsu.com>
-Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Message-ID: <20261209145053.00004e24@oss.qualcomm.com>
-In-Reply-To: <035fc182-54bd-46bc-975d-49351fb5eb85@arm.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
-	<20261204115725.45272-11-steven.price@arm.com>
-	<20261207114242.00001070@oss.qualcomm.com>
-	<035fc182-54bd-46bc-975d-49351fb5eb85@arm.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+        bh=IpAvWOZxvxMrDv6k4fgBLRiE+0THXi0xpGBzeaPmXrs=;
+        b=sQ92ZwzzTjo21H+2rI6v4Zbj+rbijGM2hCby3lpiBxMFkN+4HYh2D+Lr4OKahjXTL4
+         a/vM0jSSr/qp+/5aO+7WbrDCbpg15aeQQc0QwMvCoCMgVGzGlmcv/482+bSAX/xEhoX9
+         L3r89w0v5wzRYgxxO9Fzr/JzNA0setptWjWoNF/FMR/inx4+DMjIZaGFf8e9tE0vIQeP
+         BGx5qYVg8jqx9ItRkBIBHFNQ2VqQWQsb8kNPl/PFAjaC1UbDQVrZtKBWmfaWgnHX2TGX
+         cAZcmFSNpNzTt3tGK2ryTLzd+LeHvhWsmJLvjUKsutY9v4+WiPqt0Y6qx/DZws28WLVo
+         rkmw==
+X-Forwarded-Encrypted: i=1; AL+hErG2Rq4XmyAT0QiA9x96bz0Uh4OBiMdX9pJFId0Cy5t+D3+XXFLDKb8h/JrBiHHyFgTVKfk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGn0nZi1w5BC/BTvONNySC3WRYRm0YVzaJnoW0SboGasQ5R7HKm
+	NLc7qx4967zkhY187u/KaqoG00k1YECeK6pEgRx5UlbOPXWw5NJH1ol4deKbqTDD5NOPCalf3dU
+	utnb+PcTlZcbC/w==
+X-Received: from plri18.prod.google.com ([2002:a17:903:32d2:b0:2f3:ab95:5ec0])
+ (user=jmattson job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:902:f64d:b0:2ef:e20f:3eeb with SMTP id d9443c01a7336-2f42c3f6a7fmr38314265ad.20.1796857492287;
+ Wed, 09 Dec 2026 15:04:52 -0800 (PST)
+Date: Wed,  9 Dec 2026 15:04:49 -0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -152,109 +75,60 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: dS9kTXcYjMTrGdhOb-rvJVdKxaOkc1h-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA4NyBTYWx0ZWRfXwp3mKEz9U8xA
- s6ITWF51cy5Gt9gGsuML5LK5cweibTKze8rN+HtY05XjgMChI087LJ99RPwcI+xheRl05HgU4he
- J9z8kJuz/RdyQMT+DHUW/n6h0NdkLf33Z3XXe7im1oURP99R2jpMxTrO6utTGRap6jrPKGO6NwB
- HrQ9q7RGGuQtvUVJ9OPBnG3fElBFz2V9Rb3jqHlt24lIrdBeKQt0K36UB18Nv+FQi0FzkM+IiAI
- 9oW2jLcFT/91xGrZV0MleKooNecnKROjUF7YW4CdY2PWncb3eHzmw5zp++7mqqCQvCYv/TOMxPR
- cacKCRVt3iatuENOIpGXmW5hzg+Z2qUq/prXPIGcz+Gkco0WqmQC0eAzl8QAtV+NLGu7x/GheXq
- J5ySiWGdHPJ3JGwmfqlBrZVxQaBIlwBulHD/orPU4smeEGsvMxNZ3E8JKCiPR8lrwzIJtK2Drit
- swDvOMvYnwVCOuIorng==
-X-Proofpoint-ORIG-GUID: dS9kTXcYjMTrGdhOb-rvJVdKxaOkc1h-
-X-Authority-Analysis: v=2.4 cv=GZSCDgXL c=1 sm=1 tr=0 ts=6b19db54 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=Pwi7KILTxPg82jhz0mAA:9 a=CjuIK1q_8ugA:10 a=O8hF6Hzn-FEA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA4NyBTYWx0ZWRfX1kZuthNRdWSK
- GAruB2W01OktREjyxZOh1av3T+rA6VmBZfZIBoMROTz2EOLUALaZH0CLggJ7DGpvnnDuv4Zzdyr
- 4n4gIxykMAMc8GG1IXy2AFAD2IkeH8M=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 malwarescore=0 spamscore=0
- clxscore=1015 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090087
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209230449.4123671-1-jmattson@google.com>
+Subject: [PATCH] KVM: x86: Widen nr_reserved_ioapic_pins to u32 to avoid truncation
+From: Jim Mattson <jmattson@google.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: Steve Rutherford <srutherford@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Jim Mattson <jmattson@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
+KVM_CAP_SPLIT_IRQCHIP validates cap->args[0] against KVM_MAX_IRQ_ROUTES
+(4096), but struct kvm_arch stores nr_reserved_ioapic_pins as a u8.  Values
+from 256 to 4096 silently wrap modulo 256, causing kvm_scan_ioapic_routes()
+to miss EOI interceptions for reserved IOAPIC pins.
 
-> >> +static int realm_gmem_abort(const struct kvm_s2_fault_desc *s2fd)
-> >> +{
-> >> +	struct kvm *kvm = s2fd->vcpu->kvm;
-> >> +	bool write_fault = kvm_s2_fault_is_write(s2fd);
-> >> +	bool exec_fault = kvm_s2_fault_is_exec(s2fd);
-> >> +	bool is_private;
-> >> +	enum kvm_pgtable_prot prot = KVM_PGTABLE_PROT_R | KVM_PGTABLE_PROT_W;
-> >> +	phys_addr_t mapped_top;
-> >> +	kvm_pfn_t pfn;
-> >> +	gfn_t gfn;
-> >> +	u64 mmu_seq;
-> >> +	void *memcache;
-> >> +	int ret;
-> >> +
-> >> +	memcache = get_mmu_memcache(s2fd->vcpu);
-> >> +	ret = topup_mmu_memcache(s2fd->mmu, memcache);
-> >> +	if (ret)
-> >> +		return ret;
-> >> +
-> >> +	gfn = kvm_gfn_from_fault(kvm, s2fd->fault_ipa);
-> >> +	is_private = kvm_realm_is_private_address(&kvm->arch.realm,
-> >> +						  s2fd->fault_ipa);
-> >> +	VM_WARN_ON_ONCE(write_fault && exec_fault);
-> >> +	VM_WARN_ON_ONCE(is_private && kvm_s2_fault_is_perm(s2fd));
-> >> +
-> >> +	mmu_seq = kvm->mmu_invalidate_seq;
-> >> +	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
-> >> +	smp_rmb();
-> >> +
-> >> +	if (is_private != kvm_gmem_is_private_gfn(kvm, gfn)) {
-> >> +		kvm_prepare_memory_fault_exit(s2fd->vcpu, gfn_to_gpa(gfn),
-> >> +					      PAGE_SIZE, write_fault, exec_fault,
-> >> +					      is_private);
-> >> +		return -EFAULT;
-> >> +	}
-> >> +
-> >> +	ret = kvm_gmem_get_pfn(kvm, s2fd->memslot, gfn, &pfn, NULL);
-> >> +	if (ret) {
-> >> +		kvm_prepare_memory_fault_exit(s2fd->vcpu, gfn_to_gpa(gfn),
-> >> +					      PAGE_SIZE, write_fault, exec_fault,
-> >> +					      is_private);
-> >> +		return ret;
-> >> +	}
-> >> +
-> >> +	kvm_fault_lock(kvm);  
-> > 
-> > Worth a DEFINE_GUARD() to make our lives easier?
-> > Perhaps a follow up though given those patches sometimes attract more attention
-> > and argument than you may want to today.  
-> 
-> I'd prefer to handle it as a follow up - and get this series progressed.
-> I can imagine arguments since there's an if() in the lock/unlock functions.
+Widen kvm->arch.nr_reserved_ioapic_pins to u32 to match
+kvm_irq_routing_table.nr_rt_entries and KVM_MAX_IRQ_ROUTES, and replace
+min_t(u32, ...) with min() in kvm_scan_ioapic_routes().
 
-Sure follow up is fine.  The guard would be on the outer object so we
-shouldn't care what lock type is taken under the hood. But indeed
-a question for another day!
+Fixes: b053b2aef25d ("KVM: x86: Add EOI exit bitmap inference")
+Signed-off-by: Jim Mattson <jmattson@google.com>
+---
+ arch/x86/include/asm/kvm_host.h | 2 +-
+ arch/x86/kvm/irq.c              | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-> 
-> >> +	if (mmu_invalidate_retry(kvm, mmu_seq)) {
-> >> +		ret = -EAGAIN;
-> >> +	} else {
-> >> +		ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, PAGE_SIZE,
-> >> +				    prot, memcache, &mapped_top);
-> >> +		if (mapped_top > s2fd->fault_ipa)
-> >> +			ret = 0;
-> >> +	}
-> >> +	kvm_fault_unlock(kvm);
-> >> +
-> >> +	return ret == -EAGAIN ? 0 : ret;
-> >> +}  
-
-> 
+diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
+index 1ee4b127004d..17a58a768723 100644
+--- a/arch/x86/include/asm/kvm_host.h
++++ b/arch/x86/include/asm/kvm_host.h
+@@ -1271,7 +1271,7 @@ struct kvm_arch {
+ 	u64 disabled_quirks;
+ 
+ 	enum kvm_irqchip_mode irqchip_mode;
+-	u8 nr_reserved_ioapic_pins;
++	u32 nr_reserved_ioapic_pins;
+ 
+ 	bool disabled_lapic_found;
+ 
+diff --git a/arch/x86/kvm/irq.c b/arch/x86/kvm/irq.c
+index 871977288272..988a16cb6301 100644
+--- a/arch/x86/kvm/irq.c
++++ b/arch/x86/kvm/irq.c
+@@ -392,8 +392,8 @@ void kvm_scan_ioapic_routes(struct kvm_vcpu *vcpu,
+ 
+ 	idx = srcu_read_lock(&kvm->irq_srcu);
+ 	table = srcu_dereference(kvm->irq_routing, &kvm->irq_srcu);
+-	nr_ioapic_pins = min_t(u32, table->nr_rt_entries,
+-			       kvm->arch.nr_reserved_ioapic_pins);
++	nr_ioapic_pins = min(table->nr_rt_entries,
++			     kvm->arch.nr_reserved_ioapic_pins);
+ 	for (i = 0; i < nr_ioapic_pins; ++i) {
+ 		hlist_for_each_entry(entry, &table->map[i], link) {
+ 			struct kvm_lapic_irq irq;
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
