@@ -1,105 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808826;
-	b=r7Vb58cTa/e+E1azwnlZ9rbsUlwQDUA4/voDOItXDnBPn/PP/RHS6muNePMwFUAK6rhF
-	 6Kxzd6FKOxoSOU1+Ayaz1/L1hFUO7miD87gyn9MvrEyXYVdjvFHmmsh4fUdeVi4VCVf/r
-	 cNmobIiUaCXtQzexU4WP62I9XBPmHpUMagjATfTX9SLBChkHU4py9lT8NIssdwspqepaK
-	 HMm2CHZdU9A//zNTKbKbQoTKmUO9Ylx4wuSDuQi+xjtf/WscTBYIpyd5o/upe4Ddl1RwU
-	 MKyfVoYeVjvISBqbLTh+5FjsReY1j+xZ4d7Wo0EMv1yYkDYjmUzAIBLkr56pn+F3p9w==
+	t=1796808993;
+	b=5MVW8XT21MCyAsiQp5c+oW1WFMY/OUN1KCi17tWCX0Cg4G4BPNWDk5zsjUlxvfxbUfEb
+	 x38/healTtxXDpLkiGRA1pKAoCSGLaF6yavJdu8W0V+oHeMgkQVDPcx96Tg42vPUVMcd7
+	 KNSQ+O0k0NKI/DbDe2oGhOC4Q3POBxRbZY/IQcwKtmn1JUvxUX+EL88pBrmwQsPAQJmXj
+	 8lvMwXxOohWD+La84qZVI8k4R0zq0lcTtjFmMVkoHVkIff4f5s+pjqxREvYiJ9WCa9GKU
+	 bry4dv52/DwWywCRyqGBsssqFhrEYCjhUGsMh7cvXlB33+qE8IfSznyEg1ftXjTmNRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808826;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=hF5iewr0l0EfMezwlF4lWQ10QePyUrB7dvxIyWp2wXY=;
-	b=DqA1/zSe+UXmsmRZAhkD73S37DzuceNoIhQoZjoH3fBA6yW7uIyKr4b2OEtCWWk4LLe5
-	 iVwQYGPwqnf6b5QvCZ7NkXcbH916Que2tKslgXgC5hBva9puLYQNW6JCdLoThHfrbpbK+
-	 Y7qTgMW4zZXenCKCvnaOcMaN3DwrpYcx20cC8BXJjzF9TMzx8i7+0k2z/FUNINzgTPSeq
-	 DRLbzbLjOgjO6Fa17nJfr48X7pE4e4LnSuEtdHzb83Dju5TxmXHfn4OonbRlJulJWAHbr
-	 Fv0Jhvv5vCy/bKTpsU4oub2swLyzppb92CxCMEwrH6ktYZ8+qC5XwGex9Dit7wcPtVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808993;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+a+evR/nr2TF4FwHuKFIw1Fz4xXnCzTInF5yH5oWjy8=;
+	b=oOTE6DtiPzB+QhXaeadTN9cobbm7nXXaNVciYm6y6cQHjJfB6bvYwR8ub5YlOXV2bfmq
+	 /FQr0X3o1bpY+Eyva0o7U4XmxL9rbVNvEbqPJaJTJD6NbsswvQMcmTh19O/9PV1uA0LmD
+	 pg3f4U1z5+zFgsTZBIl35UFcnRS2zdAes1VexFA6l8N+RpFJ3HAJAM1Xc6dJxPnLDjUo6
+	 vOs641HXJPMUMdp/JoVUySZwQeyWxyPR4U38LdS8YwrWRoeicKZmj7CIb9ol+yOws3GD5
+	 /7EgiodQzirJlFFXNHAZa5nmhDsMWq3Opj7IqSXFHtMV+GO6azZnbEIIqhFUDV8tdfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=DVU73Z1d;
-	arc=none smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E64606A330
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 09:33:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77E64606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=AxcWQqrQ;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32493606A31D;
+	Wed,  9 Dec 2026 09:36:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32493606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=DVU73Z1d
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so730392e87.1
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 01:33:45 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=AxcWQqrQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796808823; x=1797413623; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hF5iewr0l0EfMezwlF4lWQ10QePyUrB7dvxIyWp2wXY=;
-        b=DVU73Z1dfZ1Sa7MaWKrPnZMN63uPgQk03wbkFVvOKI9TE5QAZ0811mPK5ubXatMv0S
-         Zuo8C87EebiLJiaJN7GqqPBKaMptfmBD5To180M3S61SLF+PcK8+8C+eyMExC4n2DYGC
-         hwkw+uToU3ws/mvNYD0/2Jx70tqNa3JYFinsbsWh5f4IsUQ1GPCp/vmzwP2oNiyO+LGM
-         Gn6jwZKmDwdcWStxroB7EQkz1uXZBm6dS1aat5JUjMt9qslHFmQYCdXbj5T28a6Ae2HU
-         uHMtgkfL1vSOVGi12JgTVu4ktr6RX/YzSW/7vqqbI2YtwbRisg5Q/i+FUc08zh8dqOd7
-         UyFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796808823; x=1797413623;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hF5iewr0l0EfMezwlF4lWQ10QePyUrB7dvxIyWp2wXY=;
-        b=vuYSFPh0h12WpJgbvX2+RPD5KK6AwI/g2XvtemA6RvtEBh8wvzmwOIIBSStp7Fi3y6
-         O0qXNVQlq1RtPr4gdsSgWEGywpAX12IWMzSVZb9QL8kjDOJrg5+81R8WoZKQ+HQmBipA
-         SkUBrh3dpEg9q20kpG2/2weaJvjuAR/dhaA8EPldrZKSRxOoR6iAVlagMleFU6JnJeBb
-         qhonZ6/sRM4SaL8EXsDK2FWPk6clXjh2JYV4kJpSesFAqsrSPGLSh+fcJcOPPG8xEwiD
-         qMraknBgxbBICqZ9cUdbKDy0GE/LETnEiA4cEBmoS8tU+OLuRe6ehU7aH/SqEQRMVj/Z
-         w+wg==
-X-Forwarded-Encrypted: i=1; AL+hErF0g4kaeOYINhvdIuIoyPY+ZFl4mnw1MehkrFCKOo+2EX2qjJ65plW5reEs9ZJ/5ssgzs4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGM7nnBvQ4qd7eXkxv68xRcXX/cu2p5u55YY7mPZI+JVaaB7tVU
-	aJz+PcFkw6aSN99Hm0NyZ+xu8mKl3LZ+l9h/W2hSbmUlBh19+U9ZDjYNBlZ7Zz1vBKU=
-X-Gm-Gg: AZFdTZfP7UxN0/sYKkMqGvyZ3dtW1PMeRiooXk5oSMpli372a7PxeCLyf9Qye0QALWW
-	HsjqTxEjKJDO6nNQcNDeayHDciO0DZs2bVS92x6Jn1r44Gja5oBIcXk4PMxs6pY4w6I2mxXeHpP
-	VMIOR4Xm/tMd1VsHKgkOobZdFX75UEAll1fnPuJJ/Auaj7SYiKB5A6jiKBPRrDdjw+ch1nr8G7s
-	6zABXUJQh0j5v603pvKP7tzIVCAtba3fhvMCNsxADvM7kPcgbsbsRwHgZBrrREBcH8Ub3Xsqbw+
-	qW7t6QusNv3D+RldbL6ZzWi1fQWp3SyMjKhiE7dvdqnocX8I7qtmx/rzQ1UmbK6BfLaOCJLjS2r
-	/1WPkJIgrjwc6Y6WnI4i0wBnQjTy6xMI4hmFn849HmouReGhiceb656zg/8s/+34wIRirHYNEDH
-	/fmjH6e7oGkCnL1Bj9yz3GfnVBCmzJHEGiwtfzNd+EGEaZ916dQZ8b1uaTUJFzjrYV2D87PyDTW
-	xATnF2gEZGkAAiWiO5MVr6U8eYhzGgMHYEn5Yrem+Fqe1aFK0nFVDqfvxaqbtwcUk1pDi9LhIoZ
-	3NjggS06ZMvZa4Z5nVR8tJcFStjKJvvrNdWZ7A==
-X-Received: by 2002:a05:6512:2528:b0:5c1:4e18:39d7 with SMTP id 2adb3069b0e04-5c3b4bc648emr581619e87.12.1796808823355;
-        Wed, 09 Dec 2026 01:33:43 -0800 (PST)
-Received: from localhost ([140.209.217.211])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b462d1d5sm418736e87.84.2026.12.09.01.33.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:33:42 -0800 (PST)
-Date: Wed, 9 Dec 2026 10:33:38 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <axkgGDTgQJ40Y-BH@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <axXPfQwlEwKsXy0-@kernel.org>
- <axat0UH0kEm5JNpL@FV6GYCPJ69>
- <axkDeGQRmONSOvmj@kernel.org>
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=AxcWQqrQ8Kj/KSVDzwKTuZ7AEkNcPqlcoidxITEq1+FRXXVAeOl8SDZTx6x6awfF6uJ9AeyigvqVo
+	 MvtzVvMKM53ur/VFtjNqWdNHWit9lWNlWSv4IS3x/mf6IfMAF/pShbZ29bY6OQJrRpB38GzBcvtc7/
+	 liOqd4wPifisQAM0=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b1920c4110-9ce2e;
+	Wed, 09 Dec 2026 17:35:00 +0800 (CST)
+X-RM-TRANSID:2ee36b1920c4110-9ce2e
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b1920b994c-51c61;
+	Wed, 09 Dec 2026 17:35:00 +0800 (CST)
+X-RM-TRANSID:2ee86b1920b994c-51c61
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Jiaming Fan <fan.jiaming@hotmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Yunjian Wang <wangyunjian@huawei.com>,
+	Zhao Gongyi <zhaogongyi@bytedance.com>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 0/2] vhost_net: do not spin on TX errors that a retry cannot fix
+Date: Wed,  9 Dec 2026 01:34:44 -0800
+Message-ID: <20261209093448.5431-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207085801-mutt-send-email-mst@kernel.org>
+References: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com> <20261207085801-mutt-send-email-mst@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -109,33 +82,11 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axkDeGQRmONSOvmj@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-Wed, Dec 09, 2026 at 08:30:00AM +0100, jarkko@kernel.org wrote:
->On Mon, Dec 07, 2026 at 02:16:09PM +0100, Jiri Pirko wrote:
->> >Measurement registers
->> >=====================
->> >
->> >Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
->> >when the current locality is not allowed to extend a register.
->> 
->> Did you think about NV indexes measurements (TPM2_NV_Extend and
->> TPM2_NV_Read)?
->
->I thought about this. Yes, but they are an expensive resource.
->
->Side-effects are numerous such as the loss atomicity for doing quotes,
->evidence bloat and slow as hell roundtrip time ;-)
+v2 is posted as a single patch (former 2/2):
+https://lore.kernel.org/netdev/20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com/
 
-mr-selection field is used during query by userspace to explicitly
-obtain atomic result for selected mr. TPM2 provider could check-refuse
-that for NV-index-based mrs.
+pw-bot: changes-requested
 
 
->
->If they are used, I'd have a some kind safety explanation "why this
->ought to work" somehwere, and write all down.
->
->Br, Jarkko
