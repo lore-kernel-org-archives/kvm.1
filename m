@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777951;
-	b=2C0OQai6Rlh01CayfuSDEYUNt9guB5fvN0ubG1vcx4VVHTFhQ089OpJ1I4Ue3opvK6n0
-	 d+kjcLNnmjGG3Z4jDOKvVFeTvRU7LKhM8dz2RffWrAQ+qW8mzCsuF6CwnS9TY6Jzjdv4w
-	 PrZ8BADYNhE4DQ1JslPWbrW+BsKIBGijV8kY5EYnEdhlQCIMWSOPuvgNnMux3KpljPY3O
-	 z2Ph/rGZl2L6ZK3CBN8NonCE5QSoY0ug9pYU5fhAnoKyQm7GaSl6/FW6RZAT3FdxQtshb
-	 XQhiX4fa76aYJ6MHXqSJzeJJbPBggXHfJn3/FR6jlUORsDZ1nUaWHkn+U4oGk0QY77A==
+	t=1796777956;
+	b=vsK6b3CfGMCuHqNKZRgfvxB+SFjRtB8SI+iBeQZUAPkVav17YQy1D9JAU5D7sQaQL7sG
+	 BzZ1tK2UkYKfL1VuPsFW+iR1nIiBPCUU+lJWi1uxEQc/kl2o+TmrvRwlzmT/V8rwt9/MK
+	 nSb6zvOtJpdGasZaP3fKathSkaqFSdt2MP6LUo0yQNOnMKomu077BKDYaXpUojhAfkhPA
+	 BsFfsbwR/aX9v3SjfKFRRkHAvh2TLbfxs/2Tp93re5hunBvXOSOHMnAduAw2xXItF3vd3
+	 U0uV5/5q0cJJMJM5/FicW49cf+9+RE4jAy+7Im8zDMrZt7KFUZtHOnIqIGvNjmgeavQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777956;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FD/QzPN6ijJtvTe9kug6TlZpsxSFs2ExDKJ36Tvj2L8=;
-	b=ekzSZZsqRCHWQJ+YC8MiBlciiD7GHc6Z9rnvKy2I0H/r1paFa8/olNv0W595mIu27uM/
-	 ba/0oWAiCLhgZnOk7O+CbYshPkZKg/1l83NP082fKP1BcooCjzmiaMFFqDchz2fz9T2q8
-	 amx1TtGkoZoEwchtekyh9UTzNRPiqQLZ2SLo7S8w204p/aMobNL9qvVd1N2RlcfbIvkb3
-	 gJw9bj/0rzqY6INo0RtZcvhXX8UVuImtpjZlFHwjNh05XtH0ARdGv8QFKXS8V7NQd8Ywo
-	 iWphXg8O9J7ewRIdRju5oIkt5XqSNEafCzuS2B65NHa+0PKiIKmKHDo5ux6xWNjW4hw==
+	bh=SOnkoGRk6BHouP7F26Ixe9+O8m9AtrOsXPIo1FZgxHU=;
+	b=pre4+xskk2pX4qhu1jVRSj2wm0eph3sW5xTtFeCMeq5C741ftrRO/pWOT3Q+5EdhpY7n
+	 mMwrQY42sRCOx5UbxtDRXDODv7F03YiMw+Lh4JBER3rHsRS6T/NI3nRYEZIaFRqqGgb/p
+	 ZeucY0CQYX8/n2l56tSTlp6WBWSsBMnxHQsV0QwhvOO2UF1Qa2s8NLg8u0DVB7dpP7Q2Y
+	 tM/lYzvahrzIy++VQ3RyQOOx6uw0DOrYYE6YacUHGWD5/RjQzPnGsD/JUWwIbEAgrB6ny
+	 dfbfK2TEy1wILOYIMfBEdvScLJW1T2PQ3CkWE0sZONzHCFP68e/6/Pm7MzUJTrXXFbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6SpJH4X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHSRs7XY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECA9606A6B4;
-	Wed,  9 Dec 2026 00:59:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE5BD60A5BE6;
+	Wed,  9 Dec 2026 00:59:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6SpJH4X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AE0B1F00A14;
-	Wed,  9 Dec 2026 00:59:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHSRs7XY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 232251F00A2E;
+	Wed,  9 Dec 2026 00:59:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796777951;
-	bh=FD/QzPN6ijJtvTe9kug6TlZpsxSFs2ExDKJ36Tvj2L8=;
+	s=k20260515; t=1796777956;
+	bh=SOnkoGRk6BHouP7F26Ixe9+O8m9AtrOsXPIo1FZgxHU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q6SpJH4XAfDwOy00CNzNC+tlqGM4C4twcgbikR31wGlKjz1JaNJkB25t+X1jsKWEO
-	 V49RZjWrIcjqtDkr5KA+NlIIXjTAcx2Ahqnbm3LrAt2fgyG5k4DiZ5k8dzgHRghNqz
-	 5h5fctBtriCg6LlBQVKLy37TANWTzCgpa40F4Ts7ARmNPRBrRrzjoiN18ynlc2ZTki
-	 Te83576ScJtCp1EcbDKUQz0736zXGfwgNwDCQluyQLyTYmj9UbrlGwBuGkppWXc7SS
-	 fuIza3z7pDaVwfJ0Uuh3xgfZiYY7IvZSPsZH14b+RFKZR5QkmWndWpSWujJArY2pK2
-	 X2VqPnO890VaA==
+	b=NHSRs7XYkEpd58JtuzPQg6loQg1ygsWtp7FOGs5hsVLi65SZhzU0OMsne5JW2fUr2
+	 8TeTKvqT63SKv8tqGHQ91V6O/tyj7SAasTtlg3Z0lRdXZUg/VHmU4/sT4VsleCe0eC
+	 yqGIbHURdj7sO0KelvOhSRGHECydqUL+oWIq+d3D8mp0eFh2LysoJfTkbAqch/ovRi
+	 /O5q8nP1fdwNDSBA2E0Lyyz0QWjn7pc1/vX7rErmVH/zi5XtGc3g7BW1S6Z/eYt2F8
+	 tEir5i4bCtMyJ4Pe6cWH/4DbEj2CVeIJv/nvsPqcvjiU/n15cRGx/zWMBofo8CCwRi
+	 Fk5d0Ac6aqwbw==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -49,9 +49,9 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH v4 05/27] KVM: SVM: Add helpers to set/clear ASID flush in VMCB
-Date: Wed,  9 Dec 2026 00:58:40 +0000
-Message-ID: <20261209005902.2515312-6-yosry@kernel.org>
+Subject: [PATCH v4 15/27] KVM: x86: hyper-v: Allow purging all TLB flush FIFOs
+Date: Wed,  9 Dec 2026 00:58:50 +0000
+Message-ID: <20261209005902.2515312-16-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261209005902.2515312-1-yosry@kernel.org>
 References: <20261209005902.2515312-1-yosry@kernel.org>
@@ -66,90 +66,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Introduce helpers to set tlb_ctl to TLB_CONTROL_FLUSH_ASID or
-TLB_CONTROL_DO_NOTHING. Incoming changes will eliminate the use of
-TLB_CONTROL_FLUSH_ALL_ASID except as a fallback when FLUSHBYASID is not
-available, so the helpers will create a common path for this.
+Refactor kvm_hv_purge_tlb_flush_fifo() to introduce an inner helper,
+__kvm_hv_purge_tlb_flush_fifo(), parameterized by an optional FIFO. If a
+FIFO is not passed in, all FIFOs are purged.
 
-No functional change intended.
+Deliberately check and clear KVM_REQ_HV_TLB_FLUSH before the NULL check
+on to_hv_vcpu(), so that the request is always cleared even if the vCPU
+has no initialized Hyper-V state, to maintain the current behavior.
+Otherwise, vcpu_enter_guest() would see the request and call
+kvm_vcpu_flush_tlb_guest() unnecessarily.
 
+Note that KVM_REQ_HV_TLB_FLUSH is consumed by
+__kvm_hv_purge_tlb_flush_fifo(), so a selective purge on one FIFO will
+render any subsequent non-selective purge useless. This is not a problem
+because purging TLB flush FIFOs is an optimization (and there are
+currently no users of the non-selective purges).
+
+No functional change intended as a FIFO is always being passed in now.
+
+Reviewed-by: Jim Mattson <jmattson@google.com>
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- arch/x86/kvm/svm/nested.c |  2 +-
- arch/x86/kvm/svm/sev.c    |  2 +-
- arch/x86/kvm/svm/svm.c    |  4 ++--
- arch/x86/kvm/svm/svm.h    | 10 ++++++++++
- 4 files changed, 14 insertions(+), 4 deletions(-)
+ arch/x86/kvm/hyperv.h | 25 ++++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-index 210c7da3a2da1..d0b33ad0861e1 100644
---- a/arch/x86/kvm/svm/nested.c
-+++ b/arch/x86/kvm/svm/nested.c
-@@ -937,7 +937,7 @@ static void nested_vmcb02_prepare_control(struct vcpu_svm *svm)
- 	/* Done at vmrun: asid.  */
- 
- 	/* Also overwritten later if necessary.  */
--	vmcb02->control.tlb_ctl = TLB_CONTROL_DO_NOTHING;
-+	vmcb_set_no_flush(vmcb02);
- 
- 	/* Use vmcb01 MMU and format if guest does not use nNPT */
- 	if (nested_npt_enabled(svm)) {
-diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-index f91a477fbbbbb..64ba32d8cb577 100644
---- a/arch/x86/kvm/svm/sev.c
-+++ b/arch/x86/kvm/svm/sev.c
-@@ -3639,7 +3639,7 @@ int pre_sev_run(struct vcpu_svm *svm, int cpu)
- 		return 0;
- 
- 	sd->sev_vmcbs[asid] = svm->vmcb;
--	svm->vmcb->control.tlb_ctl = TLB_CONTROL_FLUSH_ASID;
-+	vmcb_set_flush_asid(svm->vmcb);
- 	return 0;
+diff --git a/arch/x86/kvm/hyperv.h b/arch/x86/kvm/hyperv.h
+index 03cc65f8cc52d..138f3f7331dfe 100644
+--- a/arch/x86/kvm/hyperv.h
++++ b/arch/x86/kvm/hyperv.h
+@@ -312,18 +312,29 @@ static inline struct kvm_vcpu_hv_tlb_flush_fifo *kvm_hv_get_tlb_flush_fifo(struc
+ 	return &hv_vcpu->tlb_flush_fifo[i];
  }
  
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index 3a1ddd762d58f..95435ded0fd7b 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -4312,7 +4312,7 @@ static void svm_flush_tlb_asid(struct kvm_vcpu *vcpu)
- 	 * VM-Exit (via kvm_mmu_reset_context()).
- 	 */
- 	if (cpu_feature_enabled(X86_FEATURE_FLUSHBYASID))
--		svm->vmcb->control.tlb_ctl = TLB_CONTROL_FLUSH_ASID;
-+		vmcb_set_flush_asid(svm->vmcb);
- 	else
- 		svm->current_vmcb->asid_generation--;
- }
-@@ -4729,7 +4729,7 @@ static __no_kcsan fastpath_t svm_vcpu_run(struct kvm_vcpu *vcpu, u64 run_flags)
- 
- 	if (!svm_is_vmrun_failure(svm->vmcb->control.exit_code)) {
- 		this_cpu_ptr(&svm_data)->flush_all_asids = false;
--		svm->vmcb->control.tlb_ctl = TLB_CONTROL_DO_NOTHING;
-+		vmcb_set_no_flush(svm->vmcb);
- 
- 		/*
- 		 * Unconditionally mask off the CLEAR_RAP bit, the AND is just
-diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
-index 1c7727d47125c..a27ea88188ca6 100644
---- a/arch/x86/kvm/svm/svm.h
-+++ b/arch/x86/kvm/svm/svm.h
-@@ -479,6 +479,16 @@ static inline void vmcb_set_gpat(struct vmcb *vmcb, u64 data)
- 	vmcb_mark_dirty(vmcb, VMCB_NPT);
- }
- 
-+static inline void vmcb_set_flush_asid(struct vmcb *vmcb)
-+{
-+	vmcb->control.tlb_ctl = TLB_CONTROL_FLUSH_ASID;
-+}
-+
-+static inline void vmcb_set_no_flush(struct vmcb *vmcb)
-+{
-+	vmcb->control.tlb_ctl = TLB_CONTROL_DO_NOTHING;
-+}
-+
- static __always_inline struct vcpu_svm *to_svm(struct kvm_vcpu *vcpu)
+-static inline void kvm_hv_purge_tlb_flush_fifo(struct kvm_vcpu *vcpu)
++/* Purge pending TLB flushes in @fifo, or in all FIFOs if @fifo is NULL */
++static inline void __kvm_hv_purge_tlb_flush_fifo(struct kvm_vcpu *vcpu,
++						 struct kvm_vcpu_hv_tlb_flush_fifo *fifo)
  {
- 	return container_of(vcpu, struct vcpu_svm, vcpu);
+-	struct kvm_vcpu_hv_tlb_flush_fifo *tlb_flush_fifo;
++	struct kvm_vcpu_hv *hv_vcpu = to_hv_vcpu(vcpu);
++	int i;
+ 
+-	if (!kvm_check_request(KVM_REQ_HV_TLB_FLUSH, vcpu))
++	/* Always clear the request, even if hv_vcpu is NULL */
++	if (!kvm_check_request(KVM_REQ_HV_TLB_FLUSH, vcpu) || !hv_vcpu)
+ 		return;
+ 
+-	tlb_flush_fifo = kvm_hv_get_tlb_flush_fifo(vcpu, is_guest_mode(vcpu));
+-	if (!tlb_flush_fifo)
+-		return;
++	for (i = 0; i < ARRAY_SIZE(hv_vcpu->tlb_flush_fifo); i++) {
++		if (!fifo || fifo == &hv_vcpu->tlb_flush_fifo[i])
++			kfifo_reset_out(&hv_vcpu->tlb_flush_fifo[i].entries);
++	}
++}
++
++static inline void kvm_hv_purge_tlb_flush_fifo(struct kvm_vcpu *vcpu)
++{
++	struct kvm_vcpu_hv_tlb_flush_fifo *fifo;
+ 
+-	kfifo_reset_out(&tlb_flush_fifo->entries);
++	fifo = kvm_hv_get_tlb_flush_fifo(vcpu, is_guest_mode(vcpu));
++	__kvm_hv_purge_tlb_flush_fifo(vcpu, fifo);
+ }
+ 
+ static inline bool guest_hv_cpuid_has_l2_tlb_flush(struct kvm_vcpu *vcpu)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
