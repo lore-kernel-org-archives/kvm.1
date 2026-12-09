@@ -1,93 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834565;
-	b=s54FIkTm+fZ5FDWgQ7MiwL+hbhl9Ej6HqEMvHyWjq+mm2HIM/3RCKw3PmoWfIit/kv4q
-	 86/ge39cHWFz+pBHSUVYHrLwqtvx0J6xN3AX9mIhKF5Ul73jDvYDrEsQOCR4vaqbay0SS
-	 gOVOkvMfoC4cQqcTdYc9GZ0UjeHAzwAMDFTrnyW6mcTBODBNWr/zxRxkYewPuCqycOrfJ
-	 dJwGmzP++iRHXaOEEul7O33Hot1Uk5OyBv8hAC0wwq01l2NTBl1BUW4j++tF1m4DSoBI+
-	 XtS2I//KcbsWF+pEMyNELj1otOF47z4nXkX4/3wkUpuHltPQxEh4NO736H0gA6nk66A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834565;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=nTTFRkMfbd1n/dY1tFsRPBqwNJc901X5JA9QgGqJu7w=;
-	b=tO9tvZzqUeRyjgOB9IomP/YTFXwZtBPtFc2Qca1hFGdlk+hEN2jeM7S20M4vi7q1S+Zu
-	 d+AFaNrRYTN5LT1isRj2a+XYLmkcTq7lTO5icRwB8m6i6O4lWuCzO78xi81y+FNAkZEdD
-	 wTOLO3mGMdFmnX8mDdDALfe5k4v88xwZLWT7SS447lBJmpANxVcYjXFEOC5UnmXCIl5fS
-	 qvwiMbMVNXCDo7T7sW7+E+sSnvLAsNFhBzPSRBWxSUKyXP9MnSt9GmzNT9IIFM2ctHkaU
-	 N8GmJvvUVLAuPHluip0Sib4IAjowhFOdXYGnz68Y+IDoTApx78g86Rnwnm/Ydz1cjxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Eis7ZjaO;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796834581;
+	b=yR4deYzI6WF/5Og9fzXrMN+knpvhE10kYu+CoiPO32hq3soVc1cU+/kDjtAOhZgB5Fbo
+	 GqkifX3ZJMqLF5dchyAxIdyqoqbXCrzHGu559OIX0z3r2iVHi+ECh36xJNyP6xyePWm9m
+	 zE9QOJwGkaQYK64rdnOpjxDFyxDzFYcnhh+1N8jY3+NrBd9nKaayhSGMA72ELh8jTNcJv
+	 UnlvOZh6exOwYQRYBYjHNfb2mSo87n5H8taZ2LKfIE+TLUbVb6OP4qcxgEK6YJirA3IQo
+	 zFZMBk/5HBTNFCF7ZW2HBVug/CJtnbAkt9xbpGyt5XDEX0enu1sigRbos/wj2dd0Heg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834581;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=Z8trUbdsMNKG2WlK/yUVtkxcM2aHA2ShUHwuBaoUBDs=;
+	b=BNln6JoH997jXClLk4M6fblGKRMkMsyjbuwAYb6SVUM2RoKtxWq8yDpCo5r+LD/qlZAW
+	 K6UfijJNv4oZUP4KHmpM639rDRkKnac+dXgaQdmCyse6Ov0SnnkhFLW8b0NU80g3KIraD
+	 hr4txzY/dZiYAXJuDNdGNw3vULJ0wPxgWgsqoaka2CqcwsvmAv9ICPxGH18g2nqKyQAXs
+	 GC8KiWiOWce0djCHvYYD+oMInXd5PtOCKfECxh5t63o9IzOEu9GQ9jT2j/gQ6eSJcELrF
+	 U7IRkD9DPrwjZ7z2GcEsm5Rr/fJ4BdgRGikQrdWR/VKhk1iI8F8cSl1c1G7qnHKB8rA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+tmknm8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFE3606A330;
+	Wed,  9 Dec 2026 16:43:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+tmknm8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796834581;
+	b=CpXl3OsHqbwX/g+PK9i8h3Nnp5hFcixEGUIppasSJ0S2bllSYBbgNxsiYno9M4reYh16
+	 hcTPgHquKUo05c/tqZzLRqQK1GTaYXQvNoIsCWCcV7639+R4sqpqtY0hG/LSv4et3fzXQ
+	 3gLSScnBHkcj4ehXe3gg0h4teHBkS0aTnzAHNnWpAdN16J5pihTi4CD5O43roi23vwtge
+	 s9hFeyU4z+eQDb78fXgusG5tRzupnpfeX2MACbIjyrdNGLqEauwyJDNlCr0Wb3cq+gFyA
+	 BxdnWYj6WjCNabAtCVuTLmYQM0zy33BIBS4IiYdyiujI+9T2GsVPfxA+fyQOAWf5fdg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796834581;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Z8trUbdsMNKG2WlK/yUVtkxcM2aHA2ShUHwuBaoUBDs=;
+	b=mkjym/LRC0foiRp8nAMOzAYVp0u8H2kfJGMBGC5xAStKm3zSXabgFuOgdCI+BUIX02Tp
+	 GRoU1RMtbjXEp0LMK4e+04e/tQT4KmfoYXOZtBOjku73Fzw/4QvaZ8Kwqq6Xd+uqXurGw
+	 M9tuGwIOwFspEqIpbOxTujhbMlhLOJzLDhan2/S5QRE6YknE2wkw6cu+HoGH7EIoMw30P
+	 gswUAPJzVpKY8eNQxmTqPf/Vwn5fHrz6ZIDNWzOb9arMQ13irsXCQ7q7Ev2wxx7BdNs6K
+	 YXOs0EFQ/IvxvI76Cuouhd4DOtwSM8G9qK2+TRxyC5d8YKjvHzsecOcZhMDjPNdcYTg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05590606A32D;
-	Wed,  9 Dec 2026 16:42:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05590606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Eis7ZjaO
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AW6cJ1847725;
-	Wed, 9 Dec 2026 15:29:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=nTTFRk
-	Mfbd1n/dY1tFsRPBqwNJc901X5JA9QgGqJu7w=; b=Eis7ZjaOkgMANpY6nbz5gb
-	zl26NoI1ZW1oOOS9CO7JDG4C51eRvzLk84RlzoWXORG/xSQBDCpqjxSN9mlk2e2m
-	K0asHGaZIupgiTtuvQ6fw+JnjNxlbF9z1LbmuFlbfDqlzZNp/mjItDLtbAvEC+Yj
-	arahJ8nUcTYQsbv0ZkmQHM5Z6U+p63JCOl1W7rSfV5Pxwq6abekBbQlB3aZYpRkU
-	+FE+AKCykD6xglk+dyBHTVP/A3a7YC0HQH5LFBxR4ZxKoQfLudvBmFXVDh57qtu9
-	qA964tvaacpP6S52iUT3bfZQDQTRLD8VANfeviRA7GErSNqfjU/LQV6cvWEQgx+g
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qvb2m-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 15:29:29 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9FH9kd2500670;
-	Wed, 9 Dec 2026 15:29:28 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxehfabt-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 15:29:28 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9FTQNU22217286
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 15:29:26 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8F0905805A;
-	Wed,  9 Dec 2026 15:29:26 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0CDD15805E;
-	Wed,  9 Dec 2026 15:29:25 +0000 (GMT)
-Received: from p-imbrenda (unknown [9.68.31.243])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 15:29:24 +0000 (GMT)
-Date: Wed, 9 Dec 2026 16:29:22 +0100
-From: Claudio Imbrenda <imbrenda@linux.ibm.com>
-To: Christian Borntraeger <borntraeger@de.ibm.com>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, frankja@linux.ibm.com,
-        david@kernel.org, nrb@linux.ibm.com, gra@linux.ibm.com,
-        seiden@linux.ibm.com
-Subject: Re: [PATCH v3 5/5] KVM: s390: Fix dat_split_crste()
-Message-ID: <20261209162922.3004bc44@p-imbrenda>
-In-Reply-To: <8a8efda7-cd26-4f11-ac13-b1781b539d17@de.ibm.com>
-References: <20261207170946.56593-1-imbrenda@linux.ibm.com>
-	<20261207170946.56593-6-imbrenda@linux.ibm.com>
-	<8a8efda7-cd26-4f11-ac13-b1781b539d17@de.ibm.com>
-Organization: IBM
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	by smtp.kernel.org (Postfix) with ESMTPS id 227A71F0092B;
+	Wed,  9 Dec 2026 16:42:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796834580;
+	bh=Z8trUbdsMNKG2WlK/yUVtkxcM2aHA2ShUHwuBaoUBDs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=T+tmknm87mt+4iTLfWUhL54wQvo/UyoeqDyEfht4pZQ4JkAdAbb1oFIEly+TWaEx0
+	 WldHhF96v2vGENVGn2cg8DxwFvFGkK4UueRIuIT4hYzpAw1mteCknFChQ5HeZ6NzN5
+	 Xu30GZ/zVl/kQhTt7KqBNRW5nCOhP1+QboCNLnJN4p9uIp4qx2mruJcPF9X2JdWuTH
+	 MkMYmLV/hOB9Q21DNhXQB66da9OvzjYLjKjwI3i8VZiNN+wFOgGk4pv1V2OMKjXoiU
+	 EP+J7u6B0B347CCq6mXjKxi+W8qa+xY2VX7PSQGYtp3qZdrgbbwoMxbn/hXj4+dRFf
+	 MifImFi7KPZ0A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7854B51A53;
+	Wed,  9 Dec 2026 16:42:58 +0000 (UTC)
+From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
+Subject: [PATCH v2 0/9] selftests: harness: Provide global metadata pointer
+ to allow clean teardown from selftest libraries
+Date: Wed, 09 Dec 2026 08:38:40 -0800
+Message-Id: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -97,84 +84,133 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: qalZ3yw1EbEaSByMMxJqVmkawYunGtSr
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfX18xkajDHQdBj
- rywLnHCjO8VHBWSMsgajeXEW+wDQpGjYCvxwhCjcpZnlG4geNahFqgddIdECYbHQ0SDtcly/GAW
- GUM78KhoMlh3SlV/tVqZvEGW0xPzpPAq48NJ6jITikGvmln4RQWn9p1cX8pmnuarjl9dAgvb7cK
- obvVFYobJiR5WFOi+Fazs3ygvNb+3PiuBjhRv+zJgSxs3Y2FS+x4onK/PjTkxUsdrWAWyZ3GQSn
- E6Sgu7CSuRQT9AYyeimd9BIe4F2R2PkJXIvreSZficQjBTG184KPCa5zNHzmVFpEx++3iQwjtP3
- C2JlIOzodmb5Ao03uFKBrCu0rW4L9K0ByHpZkD1N3N/osvhaYyXJOpY9TgrSXQqQxjNc5xzdMLE
- Wd+CvMPpBJdlTMaAaLpTPQ3aeOebNIScu9ysiNPRihls6g23JhSu1SUp3wKhU26y4uAF9jOyIgq
- 7dZRjUTYT+4Vgb4APzQ==
-X-Proofpoint-ORIG-GUID: qalZ3yw1EbEaSByMMxJqVmkawYunGtSr
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfX2ODwvzWVauP4
- joRJvrOyY4cUeMChlm06li/T6GV4G4+Y5QjB+5LfuBm0+xu61RUfjJhH2CH2YKkm9w+zzuok151
- VzS+ci2Harzx7wxqEXDIQddJfEwwjno=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1973d9 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=VwQbUJbxAAAA:8 a=VBaN407hCo44CEvtK8YA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090056
+X-B4-Tracking: v=1; b=H4sIABCEGWsC/yXNQQrCMBBA0auUWTuQRAitVxEXMZ3YEU1kJrVK6
+ d2Nunyb/1dQEiaFQ7eC0JOVS25wuw7iFPKFkMdmcMZ568yASrdUSStWCjKWJWOScseQ38tEQpj
+ CEE3v997aHlrlIZT49TscT3/rfL5SrN8sbNsHWEYjFYMAAAA=
+X-Change-ID: 20261209-selftest-teardown-from-anywhere-fa9c08636118
+To: Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
+ Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>, 
+ Davidlohr Bueso <dave@stgolabs.net>, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, 
+ Sean Christopherson <seanjc@google.com>, 
+ David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>, 
+ Kuniyuki Iwashima <kuniyu@google.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
+ NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
+Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ kvm@vger.kernel.org, netdev@vger.kernel.org, linux-nfs@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
+ Ackerley Tng <ackerleytng@google.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=4440;
+ i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
+ bh=8UruHmAMyFRZ+s6yDWO+6tK3MVR1agcg46AWouCSy3U=;
+ b=97L0qzEa6QgGeeAmAj9y1pMO4yBkCNn+ZjJ0nujVkjA9XuPuwK/YW5+te90sheirK/8fMMrqU
+ QAsdtYYAZqPDjgS3sPr22NUSjnbgwH/0/ma5qn9vXuipUSEFy1xWcC6
+X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
+ pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
+X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
+ auth_id=649
+X-Original-From: Ackerley Tng <ackerleytng@google.com>
+Reply-To: ackerleytng@google.com
 
-On Wed, 9 Dec 2026 16:00:17 +0100
-Christian Borntraeger <borntraeger@de.ibm.com> wrote:
+Hi,
 
-> Am 07.12.26 um 18:09 schrieb Claudio Imbrenda:
-> > A large region-3 entry (pud) might have stray bits where the segment
-> > index is located, which is not a problem by itself, since hardware
-> > ignores them.  
-> 
-> architecturally those bits are reserved, so in theory this could change
-> in the future.
-> Luckily this is now handled by patch4 now. So this patch is just defence
-> in depth?
+In an earlier RFC [1], I proposed having the kselftest harness expose a
+global pointer to the current test's _metadata so KVM selftests could run
+fixture teardown when an assertion fails inside shared library code.
 
-yes. I think there are other sources of stray bits.
- 
-This was the only place where we used the bits as-is without masking.
-patch4 took care of the specific source of the stray bits that would
-have ended up here, but in the future they might come from other places.
+In that discussion, Kees welcomed tracking _metadata globally to avoid
+having to pass it down into deep helper functions [2].
 
-in general I'd like fix all possible sources of stray bits, but for now
-I want to make sure we don't get any surprises
+Since the kselftest harness runs each test sequentially in its own forked
+process, there is at most one active _metadata per process. Tracking it in
+a weak process-global pointer allows ASSERT_*(), EXPECT_*(), TH_LOG(), and
+SKIP() to work from any helper function or thread without needing _metadata
+in scope.
 
-> 
-> > 
-> > The problem arises in dat_split_crste(), which assumes that there are
-> > no stray bits. The stray bits were not cleared and could have ended up
-> > overlapping the actual segment index of the split table.
-> > 
-> > Fix by clearing the segment index in dat_split_crste().
-> > 
-> > Fixes: 2db149a0a6c5 ("KVM: s390: KVM page table management functions: walks")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
-> > ---
-> >   arch/s390/kvm/gmap/dat.c | 1 +
-> >   1 file changed, 1 insertion(+)
-> > 
-> > diff --git a/arch/s390/kvm/gmap/dat.c b/arch/s390/kvm/gmap/dat.c
-> > index aee22867309c..02bc874d004f 100644
-> > --- a/arch/s390/kvm/gmap/dat.c
-> > +++ b/arch/s390/kvm/gmap/dat.c
-> > @@ -302,6 +302,7 @@ static int dat_split_crste(struct kvm_s390_mmu_cache *mc, union crste *crstep,
-> >   		init = old;
-> >   		init.h.tt--;
-> >   		if (old.h.fc) {
-> > +			init.val &= ~_SEGMENT_INDEX;
-> >   			for (i = 0; i < _CRST_ENTRIES; i++)
-> >   				table->crstes[i].val = init.val | i * HPAGE_SIZE;
-> >   		} else {  
-> 
+To allow clean fixture teardown on early exits from anywhere, this series
+also adds test_harness_exit() in kselftest.h, backed by a weak hook
+registered by kselftest_harness.h while a test is running. Tests that do
+not use the harness leave the hook unset and fall back directly to exit().
+Because forked children should not tear down the parent test's fixture, the
+harness also records the owning PID after fixture setup completes.
+
+In v2, I removed some earlier refactoring that was orthogonal. In v2,
+test_harness_exit() is provided so callers don't have to know about test
+metadata at all. The struct __test_metadata details stay within
+kselftest_harness.h.
+
+In the RFC, Sean was opposed to special-casing KVM selftests in the common
+harness [3]. This version does more cleanup to seal in the global-ness of
+test metadata. :)
+
+The cleanups in futex and binderfs selftests are kind of necessary to
+remove a warning on -Wall about a now-unused symbol, and act as an
+illustration of further cleanups that are possible.
+
+Existing test and helper signatures remain unchanged for backwards
+compatibility.
+
+If people like this, I could (get AI to) do more cleanup across other
+selftests.
+
+[1] https://lore.kernel.org/all/20260414-selftest-global-metadata-v1-0-fd223922bc57@google.com/
+[2] https://lore.kernel.org/all/202605121800.46695B565@keescook/
+[3] https://lore.kernel.org/all/ag3LYxmbqD3EWfrJ@google.com/
+
+Signed-off-by: Ackerley Tng <ackerleytng@google.com>
+---
+Ackerley Tng (9):
+      selftests: harness: Track current test metadata globally
+      selftests: binderfs: Drop test metadata plumbing
+      selftests: futex: Drop test metadata plumbing
+      selftests: harness: Add test_harness_exit() helper
+      selftests: kselftest: Run harness teardown on ksft_exit_*()
+      selftests: KVM: Run harness teardown on assertion failure
+      selftests: vfio: Run harness teardown on assertion failure
+      selftests: net: af_unix: Run fixture teardown on early XFAIL exit
+      selftests: nfsd: Run fixture teardown on fatal helper exit
+
+ .../selftests/filesystems/binderfs/binderfs_test.c | 27 ++++-----
+ .../selftests/futex/functional/futex_numa_mpol.c   | 26 ++++-----
+ .../selftests/futex/functional/futex_priv_hash.c   | 50 ++++++++--------
+ .../selftests/futex/functional/futex_requeue.c     | 12 ++--
+ .../selftests/futex/functional/futex_requeue_pi.c  | 18 ++----
+ .../functional/futex_requeue_pi_mismatched_ops.c   |  4 +-
+ .../functional/futex_requeue_pi_signal_restart.c   |  5 +-
+ .../selftests/futex/functional/futex_wait.c        |  5 --
+ .../functional/futex_wait_private_mapped_file.c    |  3 +-
+ .../futex/functional/futex_wait_timeout.c          |  3 +-
+ .../functional/futex_wait_uninitialized_heap.c     |  3 +-
+ .../selftests/futex/functional/futex_waitv.c       |  5 +-
+ .../selftests/futex/functional/robust_list.c       | 68 +++++-----------------
+ .../testing/selftests/futex/include/futex_thread.h |  7 +--
+ tools/testing/selftests/kselftest.h                | 37 ++++++++++--
+ tools/testing/selftests/kselftest_harness.h        | 54 ++++++++++++-----
+ .../selftests/kselftest_harness/harness-selftest.c | 24 +++++++-
+ .../kselftest_harness/harness-selftest.expected    | 26 +++++++--
+ tools/testing/selftests/kvm/lib/assert.c           |  4 +-
+ .../testing/selftests/net/af_unix/unix_connreset.c |  2 +-
+ .../testing/selftests/nfsd/nfsd_netlink_listener.c |  2 +-
+ .../selftests/vfio/lib/include/libvfio/assert.h    |  2 +-
+ 22 files changed, 201 insertions(+), 186 deletions(-)
+---
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+change-id: 20261209-selftest-teardown-from-anywhere-fa9c08636118
+
+Best regards,
+--  
+Ackerley Tng <ackerleytng@google.com>
+
 
