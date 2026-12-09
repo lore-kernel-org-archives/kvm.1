@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837212;
-	b=ppKGcd1/awSeTpCdlhdn4tdiERtBi3dM8MkArEeGi6x7FCTa+xrlgrQ3/HE/QgQ+ieHR
-	 oz8M/EjijaPy8oyGxI69skvCoWRbH9r490OSfvb2YFg1WyURQjfNJEvlLPt7UmYHuCPIT
-	 tnHJO3mx22z7NS3/lwc5ASnCRbVwYjv7jSEkLBVLgyHxiuyy7+PivZi/q/Yo5qPOSp7Jv
-	 RXfiA5JGpHE9RMJMPYMbt7BwKbVx/++S8NgfXsv5DuJGF6gr6Fm2/bPpoqTZUrV2OHAbE
-	 5AUwcG1cf+CJbPGAo1GNN9VSIFz7paNwxxfxc8hCWZGLzh80vTmy3hfj+32NI0O8c/g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837212;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796838329;
+	b=e40yDIIAkVMI7qD+Onv4khx5mwUV75iVdP0CKE06/M67dQd9Io2O+viqNVa8KXGXki0g
+	 AETvuCqzv3aloQ+IXC67lX+m7fYM4huDLbt084lg3qBdc5eYT4GqUd9aSHlWjgmMrsYtL
+	 ulcj/UFYoS1djEYUw1Wo9+LF/HNI/ic+gc1Z6En5XbJeAlbph7Vqmu6d+ROQMitEQIipk
+	 +qMmYkfP9/YeGwiWLvDu/kFtFny+ouTeCGP5YOyYD3aytUmCFrvqAVV2i3ClhmyRb+5pu
+	 hggTUsP/TYdJThBvt+CpElYOhXxaOjFtcF05KTmh9geF308X/jKE5L+kGG4SoKKaDOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838329;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0sf3eHWeWbT4YT+0CdZwDVQFmg2Lu+jpEuJqjZeQTxQ=;
-	b=ZajcmE9lN1OeO0ZvRY1+TyDBRr7XxOXM4YJz29L9ArrDOJ7UbhEht9hxz3Aaec65PNxZ
-	 kyPZpaaXqLbrldQezaGDuiaUjzC612LijJG/jczviGGhfxmTI8fTfKbLscPY0SW6ah1p9
-	 xfbknZZ0D600M7clBuNoAjgRTiTWDX2fbBdmb06TKC4FZsQ1fUBApQt+lWKNdecaBFks3
-	 js9B8ypNK2M733OWFFKmssBv5V2Ja3ZAq+TRdAlWjzT7nRaMrTK6oZ3WOZKtFQHSMOGSB
-	 2Cp+soStc1T8fNoUiLv7p34QxdUtxzLfJwvlxKfXInea0hJoZhUOCl5/gIG6IB3vW/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZ4IJIAC;
-	arc=none smtp.remote-ip=74.125.229.137
-Received: from mail-dl2-f9.google.com (mail-dl2-f9.google.com [74.125.229.137])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Zu3sXaptHtvaoLsjuAd79iyS6OgjCr9QMnK8GQdmEfc=;
+	b=eMOFxxTIuUBD3yPDbK4xs7R8rzyupTJRMSG9c4pxs8iawVGAW9WIBVfjrgb6u9tA0e50
+	 xm03cbnogGtcUb2gJWfDKuSb9bxVKItPlikDd4tJNAB1+lG+GW8Lo8glp3knHhlKOotqi
+	 2v562tcjC10fwJUoue/N3uPaTzIWMThY0s99ADL3Mvl2Xm7F+Xr3wwtGd5kYnkL+4sv89
+	 REnvSrnmmtaAmdC2I1jvaegRq0yCyxM+Mg6/XIpAbXQk0Y02DxwdP44XlX15dhJw6p0dh
+	 gTZmz3DoWcxJ/gzB2TRUTfx6BXaP7svi7EauuBxldbadPUJsZIsQdwQ1r8YUx6isMYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DgLu3uvx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A485606A680
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 17:26:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A485606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF90606A325
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 17:45:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF90606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZ4IJIAC
-Received: by mail-dl2-f9.google.com with SMTP id a92af1059eb24-19305bcb6d5so182448c88.0
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 09:26:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DgLu3uvx
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5552751333so184935366b.3
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 09:45:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796838327; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TuZ+8DWKYIUosW2TpDXS05rZebRwb1JOLMqarnoz93Dzo4PcTyT2fQIXe68a7+Yfyx
+         k+haZ7ySBIx/1vBKj+MnedoWIVaNufanRJdGTSnMmo/yIJNE3pXBrU5JUz1wmIPZLhTO
+         kBDBv1ieNTaogrXPsH7aGSERschuyzYiebJ+7OYpMxkxeLU/j0p1j8db76+tWgTdf/JC
+         ZKy2DM6CnDen/Mf6kAYE6dGZCMrPj3MhKgFV42AN1lv2JsEQFOXqTdI/G8p9FyZl2bba
+         7CnPkLIp3ZFV+K2sE3P6ufbgrDP4BNSOxpu3hBhkQr1CQD9+N1m+lcTuo/HXjMvJYQn1
+         Hcmw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Zu3sXaptHtvaoLsjuAd79iyS6OgjCr9QMnK8GQdmEfc=;
+        fh=4u7ev3uTIFDnqTG7nt39cWseFvja9q5OJ5GejQ24rc4=;
+        b=CxjsDDIOEYm2v8v6h8ccaDGVQF5eHbCD1Dntk0pimdO9Lu/tyufEWXsNwc5nQpO01u
+         3M86/6IKo2u4CDMQguLyrfXnKmfBN09LHfvQZLe0+rSaxIxwCX0dYjw+uZfyVtDi1a1B
+         piJPVPyA1+Z3lAiEvSncRmnxNbOTLnI1dQHCvsdSTK3YquFNqFw023aKT7qhuqPQEQ8A
+         JmvcAJZUGixQzjNoBs6RHFgyeLiycOWVE55bqKNtkO1JBjZ14kDTkzpEjjazDPAgUetw
+         bG5RImHwpXizuCtTOIe/O2hj3Qbb9Qk82iOSY0AjOyjC8n3uifa5eercp99ux8reaHwf
+         26zg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796837211; x=1797442011; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0sf3eHWeWbT4YT+0CdZwDVQFmg2Lu+jpEuJqjZeQTxQ=;
-        b=EZ4IJIACC9N6ndvxihL4OSpNMzGxj4MbYuBQjq6k7XcKLhF7Mx021HBD/zIw74AiJ1
-         jJX3E7sP62L9Ww7hG20elBXsrjEq1X+nX7mg8sWkl4/JDaoWexxVhiSyulmDAf4x9URG
-         0AqqarZAoeZAumTq7I+nKfMr5RhPBCfi2oTMOsvbkBGgF75GNVQbM/dQLmiDgVhcSrq8
-         cL8g2tHqhMd/MrcI/M7NMCDSrryTayHF6gbCW2ELpZDjRAyu05FapIeL3FGV/jD3HC0Y
-         bfDwzcQqv6JzK9AMmzEKEI7Cx5uEohR3ptmm2OhIPfgKJpDWieMpbbQ2/cZEnzaS8fhr
-         n3lg==
+        d=google.com; s=20260707; t=1796838327; x=1797443127; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Zu3sXaptHtvaoLsjuAd79iyS6OgjCr9QMnK8GQdmEfc=;
+        b=DgLu3uvx/zY5tswmc335rR69zzkqCpza3RJHg+2ZeRgI6eN34SYz/OewBB+DwrKyvU
+         PONQpu7zb2VcoP+oRITN57OyvLopQl5O6xAA6x4jzPA2mwgiVHGZKc5EsYgc4cR/RQ70
+         hoOgUT2Aq2h98bhf8dyaWn/PgkLRa+TBxEaUJevxEEgW8/HAyRvKzEIblAchSTX7M4CP
+         KFJFAhJu1lZi32T2jtIFmfH6z7Dip9sR1fM7WWchAHG3iTOaWmpsly9UVQ8i7kPH1LGp
+         yGYr2z2uf06llufZT5qNJDNQLlO5+kIguyXNL/JAxHnx7qgBE2dLskPAZEIgciBRwEXk
+         H3KA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796837211; x=1797442011;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0sf3eHWeWbT4YT+0CdZwDVQFmg2Lu+jpEuJqjZeQTxQ=;
-        b=h0BqDE+h3O21AJ+F4aCUVInNkQ6sUbcqcxnnQivoAxbhy9M5Vvd72+0VZkrZ+j5Otn
-         VJBx8p8kA8Kyd98Pm0Vy4PJVU0UEubNx6gEFoJHfI/bRBsRF2433VOs2ZR46w2aBMtSb
-         e3qQutKSY/9Bu2PQ0BVvBcPrEQUIQlKz55Cv7C6xBQnoCKoBGCChnruDSp73dOJhWP1p
-         pCsA7gOhsK3UwAiUrLSfP4GpIdLgmJRkYJ2pjayObXEwBwpi6/cezyx1vB1KKqIF4G/b
-         /vaOjaMuI1OgRF0Wavy17m314CIUG9C4ius9gmhVTo0ur/MU17oMFUIz1xttcSecEqu/
-         2ReQ==
-X-Forwarded-Encrypted: i=1; AL+hErEom75X2l7rIBYZNcziB3BvfnjhcDNz9lhFXjjYOJb1/XUfizYM6PFakUACtx9mV5vgmIA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/8KlA70l/PwEPBENfRP1jQfP/6fKEdCZG1or5I+lOEPTzw8as6
-	8PG4zDgNqIq1r2gmcnGM4gx8hrY7D3Gfqrqeoo6BPmwFRuFwhW+g38Ju
-X-Gm-Gg: AZFdTZcI8P486SDH6KdO8iTxsT76RustQRaLEp54v0tlRxiQV4lBuf/Zy70pictzoj6
-	gXO14HS4+YDtzgAQI/97ssxko0PwONyxcnyh8VFhe6HxTglqVlb1LCAU5SPfTN31DdAxW+IO7rI
-	a8U5R4U1QVH1660Injr1uLxFMq/MZG87Ee8LFHuY61k8M2WpjIeD+Bj5YZSop5ZQMqGz1fLhSw/
-	mH0qdI4Q+uubefDSNb2LxLkMnsPOo2G4XAxyueCES4KpPrbOT9BeRiQG2vkiljOLuwgcaVs/4+y
-	NbuNjqEavFkiSBgU/zSC/7AY5Bj920n2uYAQAf3OivF/srUuC4fXzV3jXeUERItf3li5GvRQzpv
-	7nShkWUZvI8dwBBT4DV5jIzddJlCqZNiPJo7inbfxIZakNV+tqvCIDh1uuxHNBv0hg2fRVV6RN/
-	4D/XgE2sqWLcUIaJ41MVsbiQGXc+qcZ0J4kL9is8sqobRAohbSHVlu5PaTyQWfm4w/saHcNkkut
-	5X5b2WqM5cTXeAqKFXQ9o2XtrILcRvI2UEdE2VMy2nxUrErO1+t4cnt4Xl6Ar9qtjnq5SnfxbE1
-	2191XFMwxkMLqGT6A3hxjcl4Xo1HQnmBwQzzh01y4d64GrGht9+sp0CIzEHD6PjxJ6hSkNVY1jB
-	vEqUdaZE=
-X-Received: by 2002:a05:701b:2219:b0:1ae:b906:7733 with SMTP id a92af1059eb24-1b5fe84e71cmr2507181c88.23.1796837211203;
-        Wed, 09 Dec 2026 09:26:51 -0800 (PST)
-Received: from zihui.lxd ([137.132.218.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe66d5c8sm9484145c88.8.2026.12.09.09.26.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:26:50 -0800 (PST)
-From: Zihui Guo <youzih27@gmail.com>
-To: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: Chao Gao <chao.gao@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] KVM: nVMX: Check that the guest's IA32_S_CET is canonical on VM-Enter
-Date: Wed,  9 Dec 2026 17:26:47 +0000
-Message-ID: <20261209172647.2449922-1-youzih27@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <axlKAkcgzn_DZ7El@intel.com>
-References: <axlKAkcgzn_DZ7El@intel.com>
+        d=1e100.net; s=20260707; t=1796838327; x=1797443127;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Zu3sXaptHtvaoLsjuAd79iyS6OgjCr9QMnK8GQdmEfc=;
+        b=J0R4KpDBybtP//8lqnXnn/IrlaWhtjHMdxHGlT6TWpUy4Rx9THM1aiPjlPFmGGkFcQ
+         Whs4BuG7yASPWrrTPjLjrDjpwhqDCrJSYs9R+6t1ou+buRBgCJyNPhps1Z7dxlQ4i3j5
+         O8C+8SdboZ2JUOCtYWnwFcf0TJaJFhHTbHj9HMputUDwBO7NKGtuxRsipPNUwhniZEF+
+         BSLr9Ml83ZfVUOpP9tV/GJ6RqfKucMMEuZ5go2pp/9J7QP54p9EK7gCDxYCK8XRQOR3v
+         mtsgCod6pg631OcSgRPTj2JID6HeDPdOviEpNV4OanPI4Q/IsKV7JnDlm8HoGVMRK5zK
+         koXg==
+X-Forwarded-Encrypted: i=1; AL+hErF9NNp3o+AWS1u0CEZSnlNPSyrBZizvpGeZgvpEbHv0mRvJ8tRKw2yAN2kref3S7PX5q5g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGflAflr3lV8I1i/bw9dNscqfeI/XPoU1eMbmGyIOm9oDsflOij
+	5PwE+Qk2gsJ6rBcc18JHp5Qy06Q2GG6VBf+UATwE/JU3rNY4Qvbd+1Eoqhg7YIZzZkA5c1XPvm8
+	1XYx/vlUUZ4ivogJb1N4oZQMVyVi64bVFNUoHQPxM
+X-Gm-Gg: AZFdTZckuO561jZhK4ftkLil5xjNDevGGQfdSvGiMS58tfqW6BVolgedYaGxBEcLa3M
+	FAg7vAXTTwM5Lw+BPH9yJudCFrfNZmKZ6u7tyDyvdYMw7KGTkuEjVMrFqEvySCl8d1zGV/b2JOz
+	/OxKeicqUNJN74geazgUk1tHGITfajgjVrYJhHCPPpojPFmEqt1kJx2l0BSaGB3MqI1us9C18HB
+	udDue5Lei4eBVbBDHAegXpQcQT/zjhzdABlvR/gySe0U8QJCeGek7bV8ABE/N0+hi7Da+X8B+zq
+	7tg+/YUP46NaZr3HVptT3/tR7Z6Pk+aJvQ70Y2/9EvZ4ifXKgEJJkKs81XIJUMNsXW+51vpLjk5
+	aObegNqXz6kywfbD47vSAwKTqbxQhQna8nPVprjyL17IdYamzRBxd/MskK7MpMgnmPKweMq2wj8
+	pKtcpSbdfRELhm7RPzPX+XYRPC4N07bavf4xCgt24apol8YcPdLSFoAcnQDxB4qb5OBbEoFh8JN
+	StPYfIJi13fEDMh2CSFmxHJMRJVMfGOLQ==
+X-Received: by 2002:a17:907:eb06:b0:c55:8f9e:ad18 with SMTP id
+ a640c23a62f3a-c55965bbc23mr187453266b.30.1796838326415; Wed, 09 Dec 2026
+ 09:45:26 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -101,33 +106,99 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-9-jthoughton@google.com> <sashiko-outbox-259200@kernel.org>
+In-Reply-To: <sashiko-outbox-259200@kernel.org>
+From: James Houghton <jthoughton@google.com>
+Date: Wed, 9 Dec 2026 12:44:49 -0500
+X-Gm-Features: Aa3M54osf88nE0Xx-jlRmz2nZRSHosyDyhZ2PmU4mD82WaMsspTVdgxFVNFbaSY
+Message-ID: <CADrL8HU2XkchWg3dVFi+H4AyZhQ7FVGA9nUKc4nbJ4xf4eV=VQ@mail.gmail.com>
+Subject: Re: [PATCH v3 8/9] uaccess: Refuse and warn on more user accesses
+ without an mm
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Laight <david.laight.linux@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>, 
+	David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 08:30:58PM +0800, Chao Gao wrote:
-> Thanks for the patch. While looking at it, I noticed that
-> kvm_is_valid_u_s_cet() does not check that the value is canonical.
-> Maybe we should add the check there, which would fix this nested
-> consistency check as well. It would be good to add some test cases to
-> msrs_test.c too.
-
-Agreed. The SDM (Vol. 4, Table 2-2, IA32_U_CET) says the value cannot
-represent a non-canonical address on processors that support Intel 64,
-the same wording as for the SSP MSRs, which KVM already checks on
-WRMSR. In v3 I will move the check into kvm_is_valid_u_s_cet() and add
-non-canonical U_CET and S_CET cases to msrs_test.c. The host-state
-change stays, since the common check then covers the host's IA32_S_CET
-as well.
-
-> Also, I am not sure why kvm_is_valid_u_s_cet() has this check:
+On Wed, Dec 9, 2026 at 11:54=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
 >
-> 	if (!IS_ALIGNED(CET_US_LEGACY_BITMAP_BASE(data), 4))
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] uaccess: missing uaccess_without_mm() in iov_iter csum user copy
+>   helpers
+> --
 >
-> I do not see such a requirement in the SDM. I guess I need to run some
-> tests to confirm.
+> commit 8fcfcc51ba3a57d7c9ce7ad32ca5fdb886abcd66
+> Author: James Houghton <jthoughton@google.com>
+>
+> uaccess: Refuse and warn on more user accesses without an mm
+>
+> This commit adds uaccess_without_mm() checks to strnlen_user(),
+> check_zeroed_user(), and four iov_iter user copy helpers in lib/iov_iter.=
+c
+> so they warn and fail when current->mm is NULL.
+>
+> > diff --git a/lib/iov_iter.c b/lib/iov_iter.c
+> > index 61055cce3f421..1738abf9a6131 100644
+> > --- a/lib/iov_iter.c
+> > +++ b/lib/iov_iter.c
+> > @@ -204,6 +204,8 @@ static __always_inline
+> >  size_t copy_to_user_iter_mc(void __user *iter_to, size_t progress,
+> >                           size_t len, void *from, void *priv2)
+> >  {
+> > +     if (uaccess_without_mm())
+> > +             return len;
+> >       if (access_ok(iter_to, len)) {
+> >               from +=3D progress;
+> >               instrument_copy_to_user(iter_to, from, len);
+> > @@ -277,6 +279,8 @@ static __always_inline
+> >  size_t copy_from_user_iter_nocache(void __user *iter_from, size_t prog=
+ress,
+> >                                  size_t len, void *to, void *priv2)
+> >  {
+> > +     if (uaccess_without_mm())
+> > +             return len;
+> >       return copy_from_user_inatomic_nontemporal(to + progress, iter_fr=
+om, len);
+> >  }
+> >
+> > @@ -296,6 +300,8 @@ static __always_inline
+> >  size_t copy_from_user_iter_flushcache(void __user *iter_from, size_t p=
+rogress,
+> >                                     size_t len, void *to, void *priv2)
+> >  {
+> > +     if (uaccess_without_mm())
+> > +             return len;
+> >       return copy_from_user_flushcache(to + progress, iter_from, len);
+> >  }
+> >
+> > @@ -451,6 +457,8 @@ static __always_inline
+> >  size_t zero_to_user_iter(void __user *iter_to, size_t progress,
+> >                        size_t len, void *priv, void *priv2)
+> >  {
+> > +     if (uaccess_without_mm())
+> > +             return len;
+> >       return clear_user(iter_to, len);
+> >  }
+> >
+>
+> [Severity: Low]
+> Should copy_to_user_iter_csum() in net/core/datagram.c and
+> copy_from_user_iter_csum() in net/core/skbuff.c also check
+> uaccess_without_mm()?
 
-I could not find one either. The same table describes bits 63:12 only
-as bits 63:12 of the bitmap's linear address. I have no CET hardware to
-test it on, so I will leave that check as it is.
-
-Thanks,
-Zihui
+Yeah probably, but I'd prefer not to change net code unless I really
+have to. I'll leave these untouched unless I get feedback otherwise.
