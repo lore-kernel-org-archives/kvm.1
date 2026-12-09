@@ -1,73 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820449;
-	b=JsJk8xrp0TLYvUGREWngAhrb4tJJF2P792J0jpvrS5v/Uzke3KAGF7fG/Ualko66DBKV
-	 q7sQSUEfx6aiIHum5FPYc53lA11+EKQHRDVY67xUOlb7zInuD67LXv6e8CYrQVljcoYq1
-	 UQ8zLKcbEpQJW+rAAoWQdClsZHf3KXIvn3wTAqBOCKPf7TGEFkWuDWtMCPAuFPOMZ9Beo
-	 e2V/0YuBz4bHqHhj07TuZ8rbBVtvJv9Wxm5ISt/t3hQwVmIIcntHUW6CdvXJ6Idj9Gt0T
-	 tCAILpv02SGB9TyyBaYduSe942Uc4kmgcRVTSFMn4Rttd37B8ALFrNp6yHZ7dxZI3dQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820449;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=M2iKzWhcRRk7FOevEI0fPLpJdMfcAqBAkXjI3VPsxjw=;
-	b=y2WIzSJwuBIufz8Gk6NlvElAEbiVvyQThmQ0QWzFbbXqYKnwNr7wU0V9ym6uTN9aSbsl
-	 SLbqlqfeP9i5lED7oEiR/nfwRS1Ce85KenCFz2aQffio0uTm63tjfQPbjjYlr7jmCEzHI
-	 P+6ML257dAaqO0R3HMkdVCW5+Q2MnxT3z/mCu2HuP0Xpb4Lon0eqkqVvTNZoaGMAlbsLZ
-	 XC4U4Ig+Im3+uNtWuywlalbe6A/ElTqi0cfv7dmcEeGp087bRpvF2o4bK7BB9Yuq1Mgsp
-	 6JohN7J7YsrbSfuyqiB2LUCwS7LPJRadl7Xfg949wCwAU2uoqQd4F7EqBu+NQ+I0xFQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RN1YtS95;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796820605;
+	b=5W0kg2jBqbtMScSm7NGcB9NRw86yvoE1/JyLZBRouwqdvJYTEPT373LNhIAXOWA+JLfr
+	 axVRlQThcwp7fr+6YRKjc44nBoN/Pvk3+8lSd5J1bmk5YKCY1nx85n3EpMPbxcJr2UEM0
+	 2ToXGecA57nHOvpYV7vgcrnVxk6tr4U3aqogE+dGykFx/LmWDnP66UjH3dTNOGo5QiOJG
+	 niRrt3jtiN93hjjyBgfgyO9HoNiykD6fmOYnQ+798+ow+pvkcNouOp8kD3gs/T3Qc6mlF
+	 eOB+OaPtodaXfVsLZ+NMZq8cp1lqrY8bDpEeowb1y7NUT6WTn9LXDdS6R0KS2kFWr2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820605;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:
+	 In-Reply-To:References:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=KN4UwQRRKjY0hOAKmlGaVwEwpbU9rQq3CVmEmmqf5qo=;
+	b=kgoaXHyA7xejPRauCprD1sRzlDSzgDmgAqKkM4iy1BTHP9y526IsSGFWUkYWssAM99RD
+	 fI377Eru0JCOef1ibpPWlIoywXyLp9LIB3sE4LQhZPr7AEhk9n2AhkxH1tgRt1rKN9kHu
+	 CHf8ZBjbPyjKQuLRoJAXErvdIO/B5TKjm+MaIjgnId9NXXNMDhGqM4hERcnf3/AVNxxwf
+	 Xo0XfnRCX4a4n6Y1S17CqhLG2jtI+7Fz/3P+gp8yGxlq70Ba5Wm4S2Dh6IIwaKNVzKobq
+	 fCHZuNmoI6QnQ4pH8vei/QPzyyloLdT9DvYAtXpc5cBoEKq9dvSvkC5bDkeAEPTVpIQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o4cUD+Vk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.180
+Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com [209.85.167.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 000F9606A6AB
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 12:47:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 000F9606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D8FF606A69A
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 12:50:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D8FF606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RN1YtS95
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796820448;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=M2iKzWhcRRk7FOevEI0fPLpJdMfcAqBAkXjI3VPsxjw=;
-	b=RN1YtS9570cD3l3vzTGootMlVCmNw2p6BGWFfbXLzVtxz+kd8ibgDoa/hVk9urDhnZo62/
-	Saug1DTv06tlSqYPDCPr+HUgrAWPa6BN8KgIk8zneKRurcQnYgPWaJdav0R72CAZsSJyTt
-	ZHnVTCa4bsR4n1uuIuDACMjafCd+n0U=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-333-xPggWU9XMcu3b05gn3zDPw-1; Wed,
- 9 Dec 2026 12:47:21 +0000
-X-MC-Unique: xPggWU9XMcu3b05gn3zDPw-1
-X-Mimecast-MFC-AGG-ID: xPggWU9XMcu3b05gn3zDPw_1796820440
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 928A2184552F;
-	Wed,  9 Dec 2026 12:47:19 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3386C19560B1;
-	Wed,  9 Dec 2026 12:47:15 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Kai Huang <kai.huang@intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH stable] KVM: x86/mmu: Reload MMU on *every* page pre-fault attempt/iteration
-Date: Wed,  9 Dec 2026 13:47:14 +0100
-Message-ID: <20261209124714.200120-1-pbonzini@redhat.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o4cUD+Vk
+Received: by mail-oi1-f180.google.com with SMTP id 5614622812f47-57728d87699so341971b6e.2
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 04:50:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796820603; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rpSg6Kz1RHdrGt/Blqd+WB/6e+a4/67kCSGpRgdgnih3VRh6t92UETHrhT6pJNLyB3
+         C2ljFTXupeQ2V34Wk3wCY6z/Z2WE2LkbDTPHi110FbMGQFPF18YySoDOy7pIjad7jI4v
+         hz0W9LWgosBdcku5k4G1iFE0zWJzMtIoFf5VgZRRGHUPTjPvuPm78rpkJzc4R3BtUrE7
+         3CCQbL+2JfuzelaZ6DrypHaEtOFjKVobHG8F2FJepd2AhqJnh9xBXg8OChflRW9fM4Ao
+         bRyl/i8k120NL1mMNZ2SFqpuDyCgbNpGBEQElPC6or1IQwwE3avZIy6RvWL/9u4RxOtD
+         FOlQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:references
+         :in-reply-to:mime-version:from:dkim-signature;
+        bh=KN4UwQRRKjY0hOAKmlGaVwEwpbU9rQq3CVmEmmqf5qo=;
+        fh=fItrUtV5UsY1KSNx1ZNnzv3miYMbODbRRQWQ18AP5Zc=;
+        b=pzvKnSOA9+83sKvWtIS428EoMRp4+xWTf8bU4Eb0Vye6wtz78Y5dhy21R3LJoyyLox
+         825U7ft6sSl4SBtKONgY6iES370TT1jml9KdjhC/nZZNsJu84yvhOe2dOrjx3cZLbkcH
+         4pxQdqnXWUIXNQqQegfhoW0iHbXyJYjgrfYGzeT4abbK/SJ2E+xGjAlEOCSYhQNQOp2k
+         rqewPLXCOFuSlt4dUHjKwVlJmcejtS7B5XAy0mHZ6eFlCloICcaybfWIWO7GZCN7ubIF
+         Vr+c0PZiNtq/h6hwfiFU3vUJ/Sz5jKtLUD//xrZSpj3VpfQXrPzv2V2GWAd/zxsI2rU5
+         JD3Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796820603; x=1797425403; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:references:in-reply-to:mime-version:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KN4UwQRRKjY0hOAKmlGaVwEwpbU9rQq3CVmEmmqf5qo=;
+        b=o4cUD+Vk2zOfVPBTn3JAfPOa6TPgbRHE+JMHaN3hDs1I6qwjTLhw82gbtZiESe09yG
+         02fBYNWX9aiZ99sBP8uMUPRWmYTEFXCdv+KLC44jhJfKQRg2ETljZPqAIDY70Vi81fg3
+         FytfroLCqTA23JrCNcNF6rcz6Z3uOy30PvIO27e6cNH3JUvqadTiPMWCOH4DDArYwtLn
+         qG2EaSWEe6Pyk6hB3j+2fQ7V/ylSAH+nq0lW4bpiM5lyflHa7aiKr2/PJi8BhdM9FDZ6
+         rOZeFllMbLUrcC5PZseDrpeO5wZRKTzlXSDpbqWY1mMo1yii6dAPSyJQMOtwT7WgUoi/
+         r17Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796820603; x=1797425403;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:references:in-reply-to:mime-version:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KN4UwQRRKjY0hOAKmlGaVwEwpbU9rQq3CVmEmmqf5qo=;
+        b=fPJRaMeox9z/vbEnqJR6C6tqCbTLskgeP68/3IrxM+Jj4rjvEiJOLY/0ZANU0WsXc5
+         l7KeyUdJymr7TL02Z26cRAWFNh52H+oxp78UwoMex8mHNXtUvQKUf+Fq197DvSR9NF6g
+         deVULaWfKS2rVU2cSmLrcZ5RPcWwdzm2C3hosNVG5kGr7cRBLEmt6xYQmvWle6rzAUyD
+         bpBKi66PQPKQLtfRdC2Q4TJn6ULpcZEh4og6q+T2FilJHW8v2XXoMEQBR9iINd+paq20
+         3bhV3ctVicNXj9zNhVy5u9WI9DRiNStR9pxdWfU0QbReO/P+i1cS+UjUX+9H0itBAJAL
+         eBAg==
+X-Gm-Message-State: APuU4Z/uj2I952Qo/INtU4loNqfC8bOfWPhCo+EHV/IiyQEuIGVxsRWk
+	vI2qkTt2XX6BE3vIHXXfjtQOUEAUteyXuTA6fk0axbK8YgDRG4OEq7u8k988prGXjcegUZC85B+
+	pmYWa1qidZ8ATlstaC0IoC+SP6y8xcfh/FnpcG00=
+X-Gm-Gg: AZFdTZd9Skoa579ugPMdb9kwgOYncmmIP6hRKrgZLWQL+s4mCshWIK5smRmwiHv5zHG
+	cc0wIpbaRakxD/edu4tSLxCLp3fDsMwNXuGXrQrEqxjiYCpwARsYNEQbBIEKOpw3av7cWoeFNM7
+	MoaSwSkJew+dRcu8Kh136WmnnobhjHB2JAC0gHg1qAU6aOvpkEbBhty/yXNHrdykN51dO9OIY8J
+	fn9IjWQ5gVoyOWu8NbC5m+HCBYIAXNyySSN20SXfdLgj9eao4QZGg1SqxgZd8kaujaksSnT5faH
+	/tCRquZ3Kq9u+qJO2H68JhM/RbzAr0t5RYxeMBo7tRMVLidMT+Ji11PL+G7Wk38oantcRJiq2Cc
+	VuoF2Jl9I9WeYagALpiej8BwN81umZWp/Ceu3ZwJQr6z29CIf6/VxOlb6gKOjlAye5l8HFw==
+X-Received: by 2002:a05:6808:309f:b0:4f5:98d:d1ae with SMTP id
+ 5614622812f47-57f93f6f369mr2081943b6e.55.1796820602021; Wed, 09 Dec 2026
+ 04:50:02 -0800 (PST)
+Received: from 320894214040 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 9 Dec 2026 04:50:01 -0800
+From: Brian Cosgrove <cosgroveb@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,100 +106,86 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+In-Reply-To: <sashiko-outbox-258092@kernel.org>
+References: <CAGKCzNAPwjOex+WC-n8eZmZwyHCo59ZMH69qY9HyJPGBJh_GCg@mail.gmail.com>
+ <sashiko-outbox-258092@kernel.org>
+Date: Wed, 9 Dec 2026 04:50:01 -0800
+X-Gm-Features: Aa3M54o6IEWpYftuWn_CbRgfKEyugZ2AIryLw32wCTbMY4gwn8bvdUJu34qcTOU
+Message-ID: <CAGKCzNBfrtn_qZmXLxAErW0C2nCsMWMfwAePDGHrmwMVnKrEMw@mail.gmail.com>
+Subject: Re: [PATCH] x86/kvmclock: Preserve the scheduler clock across hibernation
+To: sashiko-reviews@lists.linux.dev
+Cc: kvm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Sean Christopherson <seanjc@google.com>
+Hm yeah. The resume debug message can read the new clock with the old
+offset. I=E2=80=99ll move it after the offset update in a v2 of this patch =
+and give
+folks a few days to review v1.
 
-[ Upstream commit 355323a4dc945d0176f54c324aa44943820f932f ]
+On Wed, Dec 9, 2026 at 12:05=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
 
-Reload the MMU (which is a nop if the MMU doesn't need to be reloaded) on
-every attempt to pre-fault a guest page, i.e. when the page fault path
-signals that the caller should retry.  If the synchronize_srcu_expedited()
-in kvm_invalidate_memslot() completes before kvm_vcpu_pre_fault_memory()
-grabs SRCU, but kvm_mmu_reload() in the pre-fault path completes before
-kvm_invalidate_memslot() triggers x86's "fast zap all", then the pre-fault
-task will reach kvm_tdp_page_prefault() with an invalid root.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] x86/kvmclock: kvm_register_clock() logs before sched clock
+>   offset restore
+> --
+>
+> commit 81330b49062cadd8fe7b2116439dd77575590448 <(757)%20559-0448>
+> Author: Brian Cosgrove <cosgroveb@gmail.com>
+>
+> x86/kvmclock: Preserve the scheduler clock across hibernation
+>
+> This commit saves the guest scheduler clock before hibernation and
+> recomputes kvm_sched_clock_offset on resume after re-registering the
+> primary CPU's clock page.
+>
+> > diff --git a/arch/x86/kernel/kvmclock.c b/arch/x86/kernel/kvmclock.c
+> > index cb3d0ca1fa225..77fc35f764815 100644
+> > --- a/arch/x86/kernel/kvmclock.c
+> > +++ b/arch/x86/kernel/kvmclock.c
+>
+> [ ... ]
+>
+> > @@ -202,11 +207,13 @@ static void kvm_register_clock(char *txt)
+> >
+> >  static void kvm_save_sched_clock_state(void)
+> >  {
+> > +     kvm_sched_clock_saved =3D kvm_clock_read() - kvm_sched_clock_offs=
+et;
+> >  }
+> >
+> >  static void kvm_restore_sched_clock_state(void)
+> >  {
+> >       kvm_register_clock("primary cpu clock, resume");
+> > +     kvm_sched_clock_offset =3D kvm_clock_read() - kvm_sched_clock_sav=
+ed;
+> >  }
+>
+> [Severity: Low]
+> Can pr_debug() inside kvm_register_clock() log a backwards or wrapped
+> timestamp on resume?
+>
+> kvm_register_clock() writes msr_kvm_system_time, switching CPU 0's pvti t=
+o
+> the new VM's clock, and immediately calls pr_debug() before
+> kvm_sched_clock_offset is updated.
+>
+> With dynamic debug enabled for kvmclock.c and PVCLOCK_TSC_STABLE_BIT set,
+> vprintk_store() -> local_clock() -> kvm_sched_clock_read() subtracts the
+> stale pre-hibernation offset from the new clock value, recording a
+> backwards
+> or unsigned-underflowed timestamp for that message.
+>
+> Updating kvm_sched_clock_offset right after the wrmsrq() and before the
+> pr_debug() would keep the resume log timestamp monotonic.
+>
+> --
+> Sashiko AI review =C2=B7
+> https://sashiko.dev/#/patchset/CAGKCzNAPwjOex+WC-n8eZmZwyHCo59ZMH69qY9HyJ=
+PGBJh_GCg@mail.gmail.com?part=3D1
+>
 
-Attempting to fault-in memory with an invalid root ultimately puts
-kvm_tdp_page_prefault() into an infinite (breakable) retry loop, which
-manifests most obviously as a hang in the pre_fault_memory_test selftest,
-but also eventually causes RCU (SRCU?) to complain.
 
-  INFO: rcu_tasks detected stalls on tasks:
-  000000000cda47bd: .. nvcsw: 6/6 holdout: 1 idle_cpu: -1/25
-  task:pre_fault_memor state:R  running task     stack:12696
-  pid:95588 tgid:95588 ppid:95584  task_flags:0x400000 flags:0x00080801
-  Call Trace:
-   <TASK>
-   lock_release+0x4e/0x320
-   __get_user_pages+0x546/0xcd0
-   up_read+0x1b/0x30
-   get_user_pages_unlocked+0xee/0x350
-   hva_to_pfn+0xd3/0x3d0 [kvm]
-   lock_release+0x4e/0x320
-   xa_load+0x5c/0x170
-   xa_load+0x14c/0x170
-   __kvm_faultin_pfn+0xd9/0x130 [kvm]
-   lock_acquire+0x65/0x2b0
-   lock_release+0x4e/0x320
-   kvm_mmu_faultin_pfn+0x1e1/0x690 [kvm]
-   gup_fast_fallback+0x63e/0xdf0
-   kvm_tdp_page_fault+0xeb/0x140 [kvm]
-   kvm_mmu_do_page_fault+0x12e/0x200 [kvm]
-   kvm_arch_vcpu_pre_fault_memory+0x16e/0x200 [kvm]
-   kvm_vcpu_pre_fault_memory+0xc1/0x1f0 [kvm]
-   kvm_vcpu_pre_fault_memory+0x116/0x1f0 [kvm]
-   kvm_vcpu_ioctl+0x3a4/0x6b0 [kvm]
-   clockevents_program_event+0x5d/0x170
-   __se_sys_ioctl+0x6d/0xb0
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-   do_syscall_64+0x10a/0x480
-   __irq_exit_rcu+0x8e/0x140
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-   </TASK>
-
-Fixes: 6e01b7601dfe ("KVM: x86: Implement kvm_arch_vcpu_pre_fault_memory()")
-Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Reviewed-by: Kai Huang <kai.huang@intel.com>
-Link: https://patch.msgid.link/20260826164214.756512-2-seanjc@google.com
-Cc: stable@vger.kernel.org # 6.11.x
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
----
- arch/x86/kvm/mmu/mmu.c | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
-
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 87518f238e5e..786ddbc30dd5 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -5061,6 +5061,10 @@ static int kvm_tdp_page_prefault(struct kvm_vcpu *vcpu, gpa_t gpa,
- 		if (kvm_check_request(KVM_REQ_VM_DEAD, vcpu))
- 			return -EIO;
- 
-+		r = kvm_mmu_reload(vcpu);
-+		if (r)
-+			return r;
-+
- 		cond_resched();
- 		r = kvm_mmu_do_page_fault(vcpu, gpa, error_code, true, NULL, level);
- 	} while (r == RET_PF_RETRY);
-@@ -5101,14 +5105,6 @@ long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu *vcpu,
- 	if (kvm_is_gfn_alias(vcpu->kvm, gpa_to_gfn(range->gpa)))
- 		return -EINVAL;
- 
--	/*
--	 * reload is efficient when called repeatedly, so we can do it on
--	 * every iteration.
--	 */
--	r = kvm_mmu_reload(vcpu);
--	if (r)
--		return r;
--
- 	direct_bits = 0;
- 	if (kvm_arch_has_private_mem(vcpu->kvm) &&
- 	    kvm_mem_is_private(vcpu->kvm, gpa_to_gfn(range->gpa)))
--- 
-2.56.1
-
+--=20
+Brian Cosgrove
