@@ -1,122 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796849994;
-	b=a6211v1jTvVSk4o3XiEX1CbAUtxmh+jiBcZtZ8yL7sr5qsWkm6AGkX4dyi7aWpXAQ7KL
-	 FnDmLLUgc7TOJOImQTj/Py9gdx5qOF3bKNBQcgGvaEmLQzoJdPQ0eAZijIzi8cDbVqEok
-	 pmf5n2EJId5XmIu7mgkMJMVvCrMDcJNHJggAn+9tgiQNLFU9NnN/YIN+NvutX0w/cne3p
-	 5qZWm9n00WG4gQ/5UbZmsWn5LufyAH/SmLMWe33ZeMxNlSC0bGQUiRPJv9quv0K99fUEU
-	 961XIJnfhH3k1jRWXvhsjKw2Od57pK0QtqaxcZSZm8aU+7f2ka/XcHhE/ASggxYg9wA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849994;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796850139;
+	b=ZmJCUSsImCYJCI7onskCYnOgMkItr3e2Asl7OQ2k3sWDRuemYhDhKC684iWMrnttEbgp
+	 Owuh0DGoajwhwunGjjCK2KTlfgCaM7L7HLrDkqLn5quA9mGWHvsj5kzhqDQU6DSkwvHJv
+	 sLiu0M8mIS6Fyu5Y8EOcdtyO/v+/uDVz5vtqePq+mV8qdEwL1QEMT6J/FqEryoLnqIf9/
+	 ovpDGSfTOXb4MfWvEkbWYvmQ6ivP8NW6Go6RmMPAe1SD0EsEOonXdN6fNKKsC6YeWStb3
+	 g1mGYj2qHlaSQJN3ZOvYfVIdZ2jjfb44WHboF+ckL18a+CRwQyUPlZgELwsksFk5W2A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850139;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3n0Lcyc1E6U5kOSp/cuZEnd+vpAUK1VTP4jgZYMTyBw=;
-	b=MDr2AKZXlyS/P5kjycsaIrMr6T7zGYe1NnaH7V6qDhNxq5b/k7AIlItfDweNv6Tk9GBf
-	 d0k0HnOxZwMN9XKdIFf01LzKAhN1FDO1CPrEhAG52rGrOeys0BLtVTcPWaqGAV98X+16H
-	 V56t4DrwlO8NcP5gtbiejjlfwbe1tx2nRM7WefwRvDh2EHaqFsMNzStgzELQwDUk0+fud
-	 f0G7hg7PJN8a17wwI6Cp061aDs41zagWAzFn5UtbLR7yluHX6TvvalLX+TZytiqr0cO7A
-	 GMGp5r3DdRJQI4Twto/hbMJ011xu8nuewl4kabqvQRrpmqBwEB87eBHLs1pvZbmhUJQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=KdarVV1oCgfPtmqyUQn4Z/xXnE04Q0b4hzexHNeOFGY=;
+	b=FkP1iBQlO6D7n+GVPXNTzfIzwUYX3V8GKXwc6zpcDVRELEgvVffJKvqU6g+gvEqyzjMv
+	 K8BHGgVoJKFwsMvPtIfTxFSCiLVUt5YFyq7tjghSbwan9YzfKB+HfwBjwVWbcCI/lU8Wb
+	 bzbYN0t5zORZ9fxgHs/lqWN3ni+4TZDSkBx/AR+YCxA1V2/T3gZhMUD+BIrf8jK6o7rD4
+	 VXQsaPimwYKmAlciueyrnHGq+zXf/tvLeY3pm6oxUJgKRSRwCKfSBT3ylsOlGxifyl3Jy
+	 eMdechnWz+f+zjXhQDUh/KWd40PT4HA2btdIDL9KknyLFA9hqMybBdyknJ+RWp4UwMg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QvpT95jS;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=qk6mDRM0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NwYpyh9k;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dEKNuWhq;
+	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB1BF606A31D
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:59:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB1BF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC64606A31A
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 21:02:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FC64606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QvpT95jS;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=qk6mDRM0
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NwYpyh9k;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dEKNuWhq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796849992;
+	s=mimecast20190719; t=1796850139;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3n0Lcyc1E6U5kOSp/cuZEnd+vpAUK1VTP4jgZYMTyBw=;
-	b=QvpT95jSU9q0lq8vT8PtZfZyu7C7FG63xuw4m9KbYtOaQFYAoHqKqu6620FLFHaPhuUZkY
-	4A+HWZRcEbMErUvD9m02bT/67N0Vrf3g7GMkO0m9uOsMhUXjXAIKU+BYjuCLLMwbG45UQa
-	lYc9Etd/3qEiqFWTQcYL8teZ1U16z1o=
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com
- [209.85.210.200]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=KdarVV1oCgfPtmqyUQn4Z/xXnE04Q0b4hzexHNeOFGY=;
+	b=NwYpyh9kF+rGDZCMl1l+B5URJlScTXyyuAvTf8o4LFxf3TmlpTy68NBpA0kVe2E0s8/hyK
+	FImE6OWsJHH2k8zXnQ5/bOeDPUUdbFIIV0JXpQRZutD8ziLS+mxngukCxSrqZ0hRx4fmc3
+	BRNIvfcnpy9MFnJoqc+UmKDap2Y9n3s=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-266-u10SyhuNP729M85p82jmTw-1; Wed, 9 Dec 2026 20:59:50 +0000
-X-MC-Unique: u10SyhuNP729M85p82jmTw-1
-X-Mimecast-MFC-AGG-ID: u10SyhuNP729M85p82jmTw_1796849990
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8df43ca2a45so1199795b3a.1
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:59:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796849990; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XJQegvuh+Ax5x1+Z6/47MzzG4Ph1edXRAoundiJwnOVrbkumui5h/cCk5XAbLsR70D
-         rUObCwoOIyN9DjB/x8E90rj+SUmkY/2eImPbAWP4MZ0bd1mA6+kAYiCOpGG/cQHP77xV
-         oASt21yLYIGhyxl2V0LGmcTY4e26Yeh/Famx19dGfbRJv4rDPDCGvXfi0hUFpUsfaivY
-         xzbEBh6Rox2qJa+BfT8Z3dSmjIVV9aehs1lvmE4vT7kRdyezkhhprhY6F91y+VC86gQU
-         E6EWmRlA6LtOBJpaxDlPGO66kTVWk0VVCMVWi78OEY0/I4pGOGfBdCHfwIejSBaasXoj
-         lMFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=3n0Lcyc1E6U5kOSp/cuZEnd+vpAUK1VTP4jgZYMTyBw=;
-        fh=hjdCilIx4zlpE3LcGhHYxOILNfeTgnoV5vShJ6IwpEI=;
-        b=ZLbIVaRcR+gJbBsHi/1xKs3M0fzcgTol+x1Zj50R+sOLaCCPuDiPFPNxmdmQM8jiXI
-         oSORmLnoejqoOqjDo7ueZNahTYm3s6o0hxS+QwdJ76+Luu0XgnXCWqUGxkNl3f8mTUph
-         zMpS1A+3W1ZHzAqFubtCHzlnR7niBQX4mBqhQjaP2Fkp8a5pfyggyrnG6Q6aRWFjwJ52
-         nfY7njZbiTzDwp/EQAieXnCo7dn/y7MUivfrMUXXDj7SgsSzz4jDiPUERyaz8D+fLevL
-         yHDTIyz16RtFVgW7JtTb+1s4Ux5S1m0qzV02SgVxKxiyp62aQGzJzpPjno29IU/jwLrM
-         uNIg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ us-mta-580-QlKAm3vjOvGDmaIMJa9gYg-1; Wed, 9 Dec 2026 21:02:13 +0000
+X-MC-Unique: QlKAm3vjOvGDmaIMJa9gYg-1
+X-Mimecast-MFC-AGG-ID: QlKAm3vjOvGDmaIMJa9gYg_1796850133
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a204f135ffso9557045e9.1
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 13:02:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796849990; x=1797454790; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3n0Lcyc1E6U5kOSp/cuZEnd+vpAUK1VTP4jgZYMTyBw=;
-        b=qk6mDRM0jg6/pyXl8FI04BJ5u55DYf1TMF1bxZnDwc+wzNdFvYLL3FIhgrmG3AOCUu
-         9JAn/JQ2RCTr1lbq+8DMN+9FaqosqfA+HlY/+vqdHjvinmSvC64ZcduyMpKV9UEi4MYe
-         4X9yloSpSnOLHSWvgvaxNOZ7I36i57diULxUNYzDG8GmF+8N+x+3ftlYU3vg8byS/VWe
-         FRMP/+Vk67xq9oPbb25jE3ZKXzAEiEXGQX0Klgoin0K1HsrYZTaISW6iBDTaBSRgwKic
-         DqJnmbxwCEOtwOCIc47gWnFS0ZIJPj3GLhr1iL7/EsCpGUoxvaUVbHM6rC/cgFMkzW44
-         l0ZQ==
+        d=redhat.com; s=google; t=1796850132; x=1797454932; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KdarVV1oCgfPtmqyUQn4Z/xXnE04Q0b4hzexHNeOFGY=;
+        b=dEKNuWhqZVc+rYClv1nhbUCl35glLuHa8wqWcQPc+9GLR82GDL67Ej0whbvudcUbiA
+         EU1QUmkMB56bMOy74UFi3p0oZG2lcro5GxMwp81O7yGzMteyIpm85epgVrkyfqa7UkO9
+         XugWoJA74MDABp48KqHCSqDpcLLC702EJfca/Q83M4c1/lkNV9JeH3ypWuCLMEmpBLoG
+         2uCVcFmEcvCgMVP4afzeGqQzlvGwy9OZUVsAHiC/0ivOBqHvT0K+FiOdQYfQYVxFKKfw
+         zDpIdzB76PtP54MAX0m+nJMi8kfe8UhikAnrCt7tg3YqK46HFFUZ4u3lVx7q4zaylhPt
+         xQbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849990; x=1797454790;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3n0Lcyc1E6U5kOSp/cuZEnd+vpAUK1VTP4jgZYMTyBw=;
-        b=K71LA1nIP8sc5spyi1Obh42Y0j/U6UZemYCaWTvxGzqWPO4OuhWiprYqwXkR0CLrph
-         yxaeJbehkY57Ajg+b6lGCnY2Wu801U5pudsF0XL8W/ZCk+Sux4TXesWpBmxDUsTlZek5
-         U/Yuoff0OTVe3V0l859aN20RObEwvqCICSvzjtRLW2n0bLDiKdsZWbTGKJ1OshisQuLd
-         g0TBE0FyddOcV4CXNaIwiYpQk5SP53chonsw0yUUZpUOpJluHA0Luk0BYGNi6mC7OAM5
-         5xGOwjTFgS0BVwGyUxbCThiQSbl6EgaiT8uSw12bt6yg+1yVxRzyQNa+yZ/7SrCazqm0
-         Fn1w==
-X-Forwarded-Encrypted: i=1; AL+hErE7BqwfDOkvvaPFT/eIZJXHspsWU6TCsmJVH6mt7O2BkgPC4q/ur1iWikSRQ+LTUGrHe6c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHeKpuTsI6WP6ycuHp7TeNb2gTNvHMcsoS0jDRHni9y63RJ9Yq4
-	N5OO6e/eyVEjH8gTQBKa533/RbzmcdJrBcKND0PyxSCF8p2YB5jJt0anFoI/mu1SeEIEGeGw04l
-	w65TQ+k6J0aHRB2iGDhcfxYPoMLAU/HWHMI7auOL9XO+dQNtf4KX9LKfmL2YnkxkvN1cyQg+wpg
-	rTc6nfYwNxlmiCd1u1BCpMyTG3he8R
-X-Gm-Gg: AZFdTZcr7B+5AQ0tPSEXQcvbvPNa+/WERlrkMgubxiOFND4qN9EuVDPUBK3ocnCatxi
-	/5S6iJefyhjHhufQeEU1PIRysnUXnE90NqHRNJXxH3Ph21LsxGMq90AL+0q9DOokG2Ilmyg48Qk
-	PBGc06uIKIUNhDqqffA8c7u9CIY0IIImoJat5I2hOsk5XqEyb+Dn0UDURk8DvINIrZNJq/1WGi+
-	jzgXWfIRyjh/xJ+Lc+pzATQ7pekdTP9gQjaMai/DERD0mlz+eZCu/wgQmU7sYhigJA13SDz7FDs
-	RjxSxSPmWY772BDaZhJR
-X-Received: by 2002:a05:6a00:420e:b0:8e2:37b3:cb5 with SMTP id d2e1a72fcca58-8e4fa61f203mr4357252b3a.4.1796849989796;
-        Wed, 09 Dec 2026 12:59:49 -0800 (PST)
-X-Received: by 2002:a05:6a00:420e:b0:8e2:37b3:cb5 with SMTP id
- d2e1a72fcca58-8e4fa61f203mr4357237b3a.4.1796849989378; Wed, 09 Dec 2026
- 12:59:49 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796850132; x=1797454932;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KdarVV1oCgfPtmqyUQn4Z/xXnE04Q0b4hzexHNeOFGY=;
+        b=kSbOdYFqJvpSlyr9l8hvr7SCfKhsnW/tmreaIToh1hDGzHW2YCCTev3/7qRD281rQM
+         siWvqP39mS4XYnbmGniFaDnLVA/Y9DmdlILbB0Y7MaamOQ1rPW6u5tsvGQTki8kMejYS
+         guZNSQqvH07/GgZu6RTdwKj5/fy1bVedLr+g/iGR20TStGjc1PDP5E861Yt1+U1fRTUp
+         pBmLfXevncVMVNr2CqNlGRW1ggErqlW5ppiPL66tk91cciVZ4IULbmFtcyocE9r+JUB/
+         ZQv8XQ4lMGZ9O/t6bRTOWoPPSpOS/56pdFX20AuDF1Gwyz4YL15ih8TVli+WQvrGj9Lj
+         af6A==
+X-Forwarded-Encrypted: i=1; AL+hErFxH6m5FvdFymMMiec9JHoLFu3q52ugoed8wxpjKQJ1x6x5Vz5etzroYn9LpORpkKZrVjs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/A1hru8aKN1dWcdxzR3OxUJswuX27Zu8V8nQm2yTq3VGYpVLct
+	6JrobvsykIscfU6I1bDSZYdEDGWp0sc3Jw4dXdjSMh5/Crgq0Jm1SeWKx1EKw42py79tHwLux14
+	bN9ppmpB6NalcuI71C9rTFvL4g62u8o9KGygAmlLd1n0mRcX1gNhrvg==
+X-Gm-Gg: AZFdTZdzz/1Rv1t11BGQdwAN2FSDBKDRUim3gFaPQItoQUeN0noPlWTBN0zqjZ62vNM
+	E6W2hFmlHQG/bq2EtypBoeari951zyKZa8oVykq2zum2AHqNhd7xesVveaND36IBpMBAuGLRM6L
+	qkvGWOjOF65DHIdprbmwA7GONlKVrF6Qs/kIvMM9wGs9KSt0b/D7wV+Tbbji+qpZ5olFcCvWSdt
+	Mcl61Z/bkRohk3/2PeWamL76sqL0vofQhlmV19/A3KqqqggiU0eJtu0iFbSHRog5Y4vA5Fy8dJ+
+	9aaz1tde6YMI73czxM5t07/T7X93ahy+4Goi04mwihvv9r/CSP3roiqBeUwW/6iVLVTyjOViliB
+	qZR3emToUZgADbQ2GIZF0dF3myXy3MDjDCe1epV/A
+X-Received: by 2002:a05:600c:3b1a:b0:4a2:1a:a120 with SMTP id 5b1f17b1804b1-4bc0ed05378mr74196145e9.6.1796850132047;
+        Wed, 09 Dec 2026 13:02:12 -0800 (PST)
+X-Received: by 2002:a05:600c:3b1a:b0:4a2:1a:a120 with SMTP id 5b1f17b1804b1-4bc0ed05378mr74195495e9.6.1796850131241;
+        Wed, 09 Dec 2026 13:02:11 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc19de621dsm13218035e9.2.2026.12.09.13.02.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 13:02:10 -0800 (PST)
+Date: Wed, 9 Dec 2026 16:02:04 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Mohamed Mediouni <mohamed@unpredictable.fr>
+Cc: qemu-devel@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>,
+	Richard Henderson <richard.henderson@linaro.org>,
+	Alex =?iso-8859-1?Q?Benn=E9e?= <alex.bennee@linaro.org>,
+	Philippe =?iso-8859-1?Q?Mathieu-Daud=E9?= <philmd@oss.qualcomm.com>,
+	Fabiano Rosas <farosas@suse.de>,
+	Laurent Vivier <lvivier@redhat.com>,
+	Alexander Graf <agraf@csgraf.de>,
+	Peter Maydell <peter.maydell@linaro.org>,
+	Pedro Barbuda <pbarbuda@microsoft.com>,
+	Zhao Liu <zhao1.liu@intel.com>,
+	Roman Bolshakov <rbolshakov@ddn.com>,
+	Phil Dennis-Jordan <phil@philjordan.eu>,
+	Reinoud Zandijk <reinoud@netbsd.org>,
+	"Edgar E. Iglesias" <edgar.iglesias@gmail.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Alistair Francis <alistair.francis@wdc.com>,
+	Weiwei Li <liwei1518@gmail.com>,
+	Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>,
+	LIU Zhiwei <zhiwei_liu@linux.alibaba.com>,
+	Chao Liu <chao.liu@processmission.com>,
+	Ilya Leoshkevich <iii@linux.ibm.com>,
+	David Hildenbrand <david@kernel.org>,
+	Cornelia Huck <cohuck@redhat.com>,
+	Eric Farman <farman@linux.ibm.com>,
+	Matthew Rosato <mjrosato@linux.ibm.com>,
+	Mark Cave-Ayland <mark.cave-ayland@ilande.co.uk>,
+	Artyom Tarasenko <atar4qemu@gmail.com>, kvm@vger.kernel.org,
+	qemu-arm@nongnu.org, qemu-riscv@nongnu.org, qemu-s390x@nongnu.org
+Subject: Re: [PATCH v2] pcie: block DMA access to ECAM
+Message-ID: <20261209160100-mutt-send-email-mst@kernel.org>
+References: <1e5513374ad5a11502dec507f626a24325ec23ae.1796772056.git.mst@redhat.com>
+ <BDFE2D43-E12A-45BC-9A78-7802475B957C@unpredictable.fr>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -126,65 +143,533 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <58dcd595e3187d335e103a042d196cb7@panayotis.com>
- <au0VAbk3tXDy0p0W@google.com> <CABgObfbXhR7i2Xj=sqky3CJbzWeneywqYUAfW4EUqQnhcj4=TQ@mail.gmail.com>
- <20261204001211.6628-1-dennis@reusswig.codes> <20261206222432.2490-1-dennis@reusswig.codes>
- <227b820546d234e33aa49d40a6a5b293@panayotis.com>
-In-Reply-To: <227b820546d234e33aa49d40a6a5b293@panayotis.com>
-From: Paolo Bonzini <pbonzini@redhat.com>
-Date: Wed, 9 Dec 2026 21:59:37 +0100
-X-Gm-Features: Aa3M54rMuEv72Kz1W_Khif9b5av2ofaF6I8SVMdD7qY-LR9zxGHIRQDdOY4iX2c
-Message-ID: <CABgObfYi_txKvW-kL=OR_88FutERiHVAWuQSauxx+B4tGNbU4g@mail.gmail.com>
-Subject: Re: nVMX: Windows 11 with nested Hyper-V fails to boot when MBEC is
- exposed to L1 (7.2)
-To: Panayotis <panayotis@panayotis.com>
-Cc: =?UTF-8?Q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>, 
-	Sean Christopherson <seanjc@google.com>, kvm <kvm@vger.kernel.org>, Jon Kohler <jon@nutanix.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <BDFE2D43-E12A-45BC-9A78-7802475B957C@unpredictable.fr>
 
-Il lun 7 dic 2026, 22:51 Panayotis <panayotis@panayotis.com> ha scritto:
-> Tested v2 on kvm-x86/next + the QEMU patch, Windows 11 with VBS + HVCI:
->
-> - hv-evmcs on: boots, VBS and HVCI running.
-> - hv-evmcs off: still hangs. It boots with vmx-mbec=3Doff, so it might
->    still be MBEC related.
+On Wed, Dec 09, 2026 at 12:15:29PM +0100, Mohamed Mediouni wrote:
+> 
+> 
+> > On 9. Dec 2026, at 00:23, Michael S. Tsirkin <mst@redhat.com> wrote:
+> > 
+> > PCIe devices normally should not be able to target the ECAM with DMA:
+> > the PCI express spec says things like (emphasis mine):
+> >    For those systems that implement the ECAM, the PCI Express Host
+> >    Bridge is required to translate the memory-mapped PCI Express
+> >    Configuration Space *accesses from the host processor* to PCI Express
+> >    configuration transactions.
+> > 
+> > But in QEMU, the ECAM is just MMIO, and QEMU is using same access rules
+> > for devices as for the CPU (esp when no IOMMU).  Thus, any device that
+> > can issue a memory access can corrupt PCI config, triggering things like
+> > reset,hotplug etc which we never envisioned to be device-triggerable.
+> > 
+> > To fix, add is_cpu flag to MemTxAttrs, make CPU accesses set it, and
+> > make ECAM reject accesses without it.  This way, device accesses to ECAM
+> > fail like they do on real hardware.
+> > 
+> > Fixes: a9f49946113 ("pcie_host: pcie_host: introduce pcie_host to handle MMIO for pcie extended config space")
+> > Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4895
+> > Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/5140
+> > Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4521
+> > Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4522
+> > Fixes: https://gitlab.com/qemu-project/qemu/-/work_items/4088
+> > Message-Id: <f43e22af81d1f9d88df0a5172df08ac51e6f8d5d.1796751647.git.mst@redhat.com>
+> > CVE: CVE-2026-144214
+> > AI-used-for: code
+> > Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+> 
+> For WHP/HVF:
+> 
+> Reviewed-by: Mohamed Mediouni <mohamed.mediouni@linaro.org>
+> 
+> This makes me a bit curious though on whether actual hardware allows
+> this or not, might depend on the platform.
 
-Please test https://lore.kernel.org/kvm/20261125155819.408795-1-mlevitsk@re=
-dhat.com/.
+The pcie spec does not ask them to, so that would be extra hardware
+for no clear benefit. But, hardware can we weird.
 
-It is not MBEC related but, like CET, Hyper-V only uses APIC
-virtualization if MBEC is enabled (and eVMCS is not).
-
-Paolo
-
-> - KVM selftests (mbec, sss, cet_caps) all pass; cet_caps failed on
-> 7.3.4.
->
-> I can send traces of the hang if useful.
->
-> For the hv-evmcs "on" case:
-> Tested-by: Panayotis Katsaloulis <panayotis@panayotis.com>
->
-> Thanks,
-> Panayotis
->
->
-> =CE=A3=CF=84=CE=B9=CF=82 2026-12-07 00:24, Dennis Reu=C3=9Fwig =CE=AD=CE=
-=B3=CF=81=CE=B1=CF=88=CE=B5:
-> > Hi Panayotis,
-> >
-> > v2 is out:
-> > https://lore.kernel.org/r/20261206-nested-sss-v2-0-851d1ce6f418@reusswi=
-g.codes
-> >
-> > It fixes issues Sashiko found in v1; please test v2 together with the
-> > QEMU patch:
-> > https://lore.kernel.org/r/20261204-vmx-ept-sss-v1-1-5059141bd197@reussw=
-ig.codes
-> >
-> >   b4 shazam 20261206-nested-sss-v2-0-851d1ce6f418@reusswig.codes
-> >
-> > Thanks,
-> > Dennis
->
+> Tbh I don’t see this one
+> as a security bug.
+> 
+> > ---
+> > 
+> > Changes from v1:
+> > is_dma->is_cpu + set it on all cpu paths
+> > 
+> > The patch is much more intrusive now.
+> > Let's see what Peter comes up with, before we
+> > decide.
+> > 
+> > include/exec/memattrs.h       |  3 +++
+> > include/system/dma.h          |  1 +
+> > target/i386/cpu.h             |  3 ++-
+> > accel/kvm/kvm-all.c           |  5 ++++-
+> > accel/tcg/cputlb.c            |  1 +
+> > gdbstub/system.c              |  3 ++-
+> > hw/pci/pcie_host.c            | 17 +++++++++++++++++
+> > system/qtest.c                | 26 +++++++++++++-------------
+> > target/arm/hvf/hvf.c          |  4 ++--
+> > target/arm/whpx/whpx-all.c    |  4 ++--
+> > target/i386/hvf/hvf.c         |  2 +-
+> > target/i386/nvmm/nvmm-all.c   |  4 ++--
+> > target/i386/whpx/whpx-all.c   |  2 +-
+> > target/microblaze/op_helper.c |  4 ++--
+> > target/riscv/kvm/kvm-cpu.c    |  2 +-
+> > target/s390x/diag.c           |  4 ++--
+> > target/sparc/ldst_helper.c    | 20 ++++++++++----------
+> > 17 files changed, 66 insertions(+), 39 deletions(-)
+> > 
+> > diff --git a/include/exec/memattrs.h b/include/exec/memattrs.h
+> > index 52ee9552491..b0d22e6b185 100644
+> > --- a/include/exec/memattrs.h
+> > +++ b/include/exec/memattrs.h
+> > @@ -48,6 +48,8 @@ typedef struct MemTxAttrs {
+> >     unsigned int debug:1;
+> >     /* Requester ID (for MSI for example) */
+> >     unsigned int requester_id:16;
+> > +    /* Access by CPU (as opposed to device DMA) */
+> > +    unsigned int is_cpu:1;
+> > 
+> >     /*
+> >      * PID (PCI PASID) support: Limited to 8 bits process identifier.
+> > @@ -78,6 +80,7 @@ QEMU_BUILD_BUG_ON(sizeof(MemTxAttrs) > 8);
+> >  * from "didn't specify" if necessary).
+> >  */
+> > #define MEMTXATTRS_UNSPECIFIED ((MemTxAttrs) { .unspecified = true })
+> > +#define MEMTXATTRS_CPU ((MemTxAttrs) { .is_cpu = 1, .unspecified = true })
+> > 
+> > /* New-style MMIO accessors can indicate that the transaction failed.
+> >  * A zero (MEMTX_OK) response means success; anything else is a failure
+> > diff --git a/include/system/dma.h b/include/system/dma.h
+> > index 82e7ad54374..c1e5652716a 100644
+> > --- a/include/system/dma.h
+> > +++ b/include/system/dma.h
+> > @@ -84,6 +84,7 @@ static inline MemTxResult dma_memory_rw_relaxed(AddressSpace *as,
+> >                                                 DMADirection dir,
+> >                                                 MemTxAttrs attrs)
+> > {
+> > +    attrs.is_cpu = 0;
+> >     return address_space_rw(as, addr, attrs,
+> >                             buf, len, dir == DMA_DIRECTION_FROM_DEVICE);
+> > }
+> > diff --git a/target/i386/cpu.h b/target/i386/cpu.h
+> > index 3945e90371b..a23d9559325 100644
+> > --- a/target/i386/cpu.h
+> > +++ b/target/i386/cpu.h
+> > @@ -2898,7 +2898,8 @@ static inline uint32_t cpu_compute_eflags(CPUX86State *env)
+> > 
+> > static inline MemTxAttrs cpu_get_mem_attrs(CPUX86State *env)
+> > {
+> > -    return ((MemTxAttrs) { .secure = (env->hflags & HF_SMM_MASK) != 0 });
+> > +    return ((MemTxAttrs) { .secure = (env->hflags & HF_SMM_MASK) != 0,
+> > +                           .is_cpu = 1 });
+> > }
+> > 
+> > static inline int32_t x86_get_a20_mask(CPUX86State *env)
+> > diff --git a/accel/kvm/kvm-all.c b/accel/kvm/kvm-all.c
+> > index 411f28dde21..bdb65b4d837 100644
+> > --- a/accel/kvm/kvm-all.c
+> > +++ b/accel/kvm/kvm-all.c
+> > @@ -3144,6 +3144,8 @@ static void kvm_handle_io(uint16_t port, MemTxAttrs attrs, void *data, int direc
+> >     int i;
+> >     uint8_t *ptr = data;
+> > 
+> > +    /* The vCPU is performing the access */
+> > +    attrs.is_cpu = 1;
+> >     for (i = 0; i < count; i++) {
+> >         address_space_rw(&address_space_io, port, attrs,
+> >                          ptr, size,
+> > @@ -3543,7 +3545,8 @@ int kvm_cpu_exec(CPUState *cpu)
+> >             ret = 0;
+> >             break;
+> >         case KVM_EXIT_MMIO:
+> > -            /* Called outside BQL */
+> > +            /* Called outside BQL. The vCPU is performing the access. */
+> > +            attrs.is_cpu = 1;
+> >             address_space_rw(&address_space_memory,
+> >                              run->mmio.phys_addr, attrs,
+> >                              run->mmio.data,
+> > diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+> > index d79eae58df8..ecd31a52982 100644
+> > --- a/accel/tcg/cputlb.c
+> > +++ b/accel/tcg/cputlb.c
+> > @@ -1149,6 +1149,7 @@ void tlb_set_page_with_attrs(CPUState *cpu, vaddr addr,
+> >                              hwaddr paddr, MemTxAttrs attrs, int prot,
+> >                              int mmu_idx, vaddr size)
+> > {
+> > +    attrs.is_cpu = 1;
+> >     CPUTLBEntryFull full = {
+> >         .phys_addr = paddr,
+> >         .attrs = attrs,
+> > diff --git a/gdbstub/system.c b/gdbstub/system.c
+> > index 8a1cdb11db3..29bfa775470 100644
+> > --- a/gdbstub/system.c
+> > +++ b/gdbstub/system.c
+> > @@ -459,8 +459,9 @@ int gdb_target_memory_rw_debug(CPUState *cpu, hwaddr addr,
+> >                                uint8_t *buf, int len, bool is_write)
+> > {
+> >     if (phy_memory_mode) {
+> > +        MemTxAttrs attrs = { .debug = 1 };
+> >         MemTxResult res = address_space_rw(&address_space_memory, addr,
+> > -                                           MEMTXATTRS_UNSPECIFIED, buf, len,
+> > +                                           attrs, buf, len,
+> >                                            is_write);
+> >         return res == MEMTX_OK ? 0 : -1;
+> >     }
+> > diff --git a/hw/pci/pcie_host.c b/hw/pci/pcie_host.c
+> > index 3717e1a0861..29d911c9241 100644
+> > --- a/hw/pci/pcie_host.c
+> > +++ b/hw/pci/pcie_host.c
+> > @@ -22,6 +22,7 @@
+> > #include "qemu/osdep.h"
+> > #include "hw/pci/pci_device.h"
+> > #include "hw/pci/pcie_host.h"
+> > +#include "qemu/log.h"
+> > #include "qemu/module.h"
+> > 
+> > /* a helper function to get a PCIDevice for a given mmconfig address */
+> > @@ -67,10 +68,26 @@ static uint64_t pcie_mmcfg_data_read(void *opaque,
+> >     return pci_host_config_read_common(pci_dev, addr, limit, len);
+> > }
+> > 
+> > +static bool pcie_mmcfg_accepts(void *opaque, hwaddr addr,
+> > +                                     unsigned size, bool is_write,
+> > +                                     MemTxAttrs attrs)
+> > +{
+> > +    bool ok = attrs.is_cpu || attrs.debug;
+> > +
+> > +    if (!ok) {
+> > +        qemu_log_mask(LOG_GUEST_ERROR,
+> > +                      "pcie_mmcfg: DMA access to ECAM "
+> > +                      "(offset 0x%"HWADDR_PRIx", size %u, is_write %d) rejected\n",
+> > +                      addr, size, is_write);
+> > +    }
+> > +    return ok;
+> > +}
+> > +
+> > static const MemoryRegionOps pcie_mmcfg_ops = {
+> >     .read = pcie_mmcfg_data_read,
+> >     .write = pcie_mmcfg_data_write,
+> >     .endianness = DEVICE_LITTLE_ENDIAN,
+> > +    .valid.accepts = pcie_mmcfg_accepts,
+> > };
+> > 
+> > static void pcie_host_init(Object *obj)
+> > diff --git a/system/qtest.c b/system/qtest.c
+> > index 5ff3f9f27d8..e3b203717b3 100644
+> > --- a/system/qtest.c
+> > +++ b/system/qtest.c
+> > @@ -537,22 +537,22 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
+> > 
+> >         if (words[0][5] == 'b') {
+> >             uint8_t data = value;
+> > -            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
+> > +            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
+> >                                 &data, 1);
+> >         } else if (words[0][5] == 'w') {
+> >             uint16_t data = value;
+> >             tswap16s(&data);
+> > -            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
+> > +            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
+> >                                 &data, 2);
+> >         } else if (words[0][5] == 'l') {
+> >             uint32_t data = value;
+> >             tswap32s(&data);
+> > -            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
+> > +            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
+> >                                 &data, 4);
+> >         } else if (words[0][5] == 'q') {
+> >             uint64_t data = value;
+> >             tswap64s(&data);
+> > -            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
+> > +            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
+> >                                 &data, 8);
+> >         }
+> >         qtest_send(chr, "OK\n");
+> > @@ -570,21 +570,21 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
+> > 
+> >         if (words[0][4] == 'b') {
+> >             uint8_t data;
+> > -            address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
+> > +            address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU,
+> >                                &data, 1);
+> >             value = data;
+> >         } else if (words[0][4] == 'w') {
+> >             uint16_t data;
+> > -            address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
+> > +            address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU,
+> >                                &data, 2);
+> >             value = tswap16(data);
+> >         } else if (words[0][4] == 'l') {
+> >             uint32_t data;
+> > -            address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
+> > +            address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU,
+> >                                &data, 4);
+> >             value = tswap32(data);
+> >         } else if (words[0][4] == 'q') {
+> > -            address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
+> > +            address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU,
+> >                                &value, 8);
+> >             tswap64s(&value);
+> >         }
+> > @@ -604,7 +604,7 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
+> >         g_assert(len);
+> > 
+> >         data = g_malloc(len);
+> > -        address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED, data,
+> > +        address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU, data,
+> >                            len);
+> > 
+> >         enc = qemu_hexdump_line(NULL, data, len, 0, 0);
+> > @@ -625,7 +625,7 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
+> >         g_assert(ret == 0);
+> > 
+> >         data = g_malloc(len);
+> > -        address_space_read(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED, data,
+> > +        address_space_read(first_cpu->as, addr, MEMTXATTRS_CPU, data,
+> >                            len);
+> >         b64_data = g_base64_encode(data, len);
+> >         qtest_sendf(chr, "OK %s\n", b64_data);
+> > @@ -659,7 +659,7 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
+> >                 data[i] = 0;
+> >             }
+> >         }
+> > -        address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED, data,
+> > +        address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU, data,
+> >                             len);
+> >         g_free(data);
+> > 
+> > @@ -681,7 +681,7 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
+> >         if (len) {
+> >             data = g_malloc(len);
+> >             memset(data, pattern, len);
+> > -            address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED,
+> > +            address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU,
+> >                                 data, len);
+> >             g_free(data);
+> >         }
+> > @@ -714,7 +714,7 @@ static void qtest_process_command(CharFrontend *chr, gchar **words)
+> >             out_len = MIN(out_len, len);
+> >         }
+> > 
+> > -        address_space_write(first_cpu->as, addr, MEMTXATTRS_UNSPECIFIED, data,
+> > +        address_space_write(first_cpu->as, addr, MEMTXATTRS_CPU, data,
+> >                             out_len);
+> > 
+> >         qtest_send(chr, "OK\n");
+> > diff --git a/target/arm/hvf/hvf.c b/target/arm/hvf/hvf.c
+> > index 4334ff866d4..80d90f3f7e3 100644
+> > --- a/target/arm/hvf/hvf.c
+> > +++ b/target/arm/hvf/hvf.c
+> > @@ -2464,9 +2464,9 @@ static int hvf_handle_exception(CPUState *cpu, hv_vcpu_exit_exception_t *excp)
+> >          */
+> >         if (iswrite) {
+> >             val = hvf_get_reg(cpu, srt);
+> > -            address_space_write(as, ipa, MEMTXATTRS_UNSPECIFIED, &val, len);
+> > +            address_space_write(as, ipa, MEMTXATTRS_CPU, &val, len);
+> >         } else {
+> > -            address_space_read(as, ipa, MEMTXATTRS_UNSPECIFIED, &val, len);
+> > +            address_space_read(as, ipa, MEMTXATTRS_CPU, &val, len);
+> >             if (sse) {
+> >                 val = sextract64(val, 0, len * 8);
+> >             }
+> > diff --git a/target/arm/whpx/whpx-all.c b/target/arm/whpx/whpx-all.c
+> > index ded42c980ba..a5f3a123197 100644
+> > --- a/target/arm/whpx/whpx-all.c
+> > +++ b/target/arm/whpx/whpx-all.c
+> > @@ -371,11 +371,11 @@ static int whpx_handle_mmio(CPUState *cpu, WHV_MEMORY_ACCESS_CONTEXT *ctx)
+> >         val = whpx_get_gp_reg(cpu, srt);
+> >         address_space_write(&address_space_memory,
+> >                             ctx->Gpa,
+> > -                            MEMTXATTRS_UNSPECIFIED, &val, len);
+> > +                            MEMTXATTRS_CPU, &val, len);
+> >     } else {
+> >         address_space_read(&address_space_memory,
+> >                            ctx->Gpa,
+> > -                           MEMTXATTRS_UNSPECIFIED, &val, len);
+> > +                           MEMTXATTRS_CPU, &val, len);
+> >         if (sse) {
+> >             val = sextract64(val, 0, len * 8);
+> >         }
+> > diff --git a/target/i386/hvf/hvf.c b/target/i386/hvf/hvf.c
+> > index 150598418e2..ae8da3e841b 100644
+> > --- a/target/i386/hvf/hvf.c
+> > +++ b/target/i386/hvf/hvf.c
+> > @@ -112,7 +112,7 @@ void hvf_handle_io(CPUState *env, uint16_t port, void *buffer,
+> >     uint8_t *ptr = buffer;
+> > 
+> >     for (i = 0; i < count; i++) {
+> > -        address_space_rw(&address_space_io, port, MEMTXATTRS_UNSPECIFIED,
+> > +        address_space_rw(&address_space_io, port, MEMTXATTRS_CPU,
+> >                          ptr, size,
+> >                          direction);
+> >         ptr += size;
+> > diff --git a/target/i386/nvmm/nvmm-all.c b/target/i386/nvmm/nvmm-all.c
+> > index 8a1af35ed32..b2c551d9322 100644
+> > --- a/target/i386/nvmm/nvmm-all.c
+> > +++ b/target/i386/nvmm/nvmm-all.c
+> > @@ -500,7 +500,7 @@ nvmm_vcpu_post_run(CPUState *cpu, struct nvmm_vcpu_exit *exit)
+> > static void
+> > nvmm_io_callback(struct nvmm_io *io)
+> > {
+> > -    MemTxAttrs attrs = { 0 };
+> > +    MemTxAttrs attrs = { .is_cpu = 1 };
+> >     int ret;
+> > 
+> >     ret = address_space_rw(&address_space_io, io->port, attrs, io->data,
+> > @@ -519,7 +519,7 @@ static void
+> > nvmm_mem_callback(struct nvmm_mem *mem)
+> > {
+> >     /* TODO: Get CPUState via mem->vcpu? */
+> > -    address_space_rw(&address_space_memory, mem->gpa, MEMTXATTRS_UNSPECIFIED,
+> > +    address_space_rw(&address_space_memory, mem->gpa, MEMTXATTRS_CPU,
+> >                      mem->data, mem->size, mem->write);
+> > 
+> >     /* Needed, otherwise infinite loop. */
+> > diff --git a/target/i386/whpx/whpx-all.c b/target/i386/whpx/whpx-all.c
+> > index df1c772eb30..70a14ab3719 100644
+> > --- a/target/i386/whpx/whpx-all.c
+> > +++ b/target/i386/whpx/whpx-all.c
+> > @@ -1174,7 +1174,7 @@ static void handle_io(CPUState *env, uint16_t port, void *buffer,
+> >     uint8_t *ptr = buffer;
+> > 
+> >     for (i = 0; i < count; i++) {
+> > -        address_space_rw(&address_space_io, port, MEMTXATTRS_UNSPECIFIED,
+> > +        address_space_rw(&address_space_io, port, MEMTXATTRS_CPU,
+> >                          ptr, size,
+> >                          direction);
+> >         ptr += size;
+> > diff --git a/target/microblaze/op_helper.c b/target/microblaze/op_helper.c
+> > index eb244faa7ee..38455d74355 100644
+> > --- a/target/microblaze/op_helper.c
+> > +++ b/target/microblaze/op_helper.c
+> > @@ -463,7 +463,7 @@ uint32_t HELPER(NAME)(CPUMBState *env, uint64_t ea)                     \
+> > {                                                                       \
+> >     CPUState *cs = env_cpu(env);                                        \
+> >     MemTxResult txres;                                                  \
+> > -    TYPE ret = FUNC(cs->as, ea, MEMTXATTRS_UNSPECIFIED, &txres);        \
+> > +    TYPE ret = FUNC(cs->as, ea, MEMTXATTRS_CPU, &txres);        \
+> >     if (unlikely(txres != MEMTX_OK)) {                                  \
+> >         mb_transaction_failed_internal(cs, ea, ea, sizeof(TYPE),        \
+> >                                        MMU_DATA_LOAD, GETPC());         \
+> > @@ -482,7 +482,7 @@ void HELPER(NAME)(CPUMBState *env, uint32_t data, uint64_t ea)          \
+> > {                                                                       \
+> >     CPUState *cs = env_cpu(env);                                        \
+> >     MemTxResult txres;                                                  \
+> > -    FUNC(cs->as, ea, data, MEMTXATTRS_UNSPECIFIED, &txres);             \
+> > +    FUNC(cs->as, ea, data, MEMTXATTRS_CPU, &txres);             \
+> >     if (unlikely(txres != MEMTX_OK)) {                                  \
+> >         mb_transaction_failed_internal(cs, ea, ea, sizeof(TYPE),        \
+> >                                        MMU_DATA_STORE, GETPC());        \
+> > diff --git a/target/riscv/kvm/kvm-cpu.c b/target/riscv/kvm/kvm-cpu.c
+> > index 32f18a1589f..188d513e62b 100644
+> > --- a/target/riscv/kvm/kvm-cpu.c
+> > +++ b/target/riscv/kvm/kvm-cpu.c
+> > @@ -1688,7 +1688,7 @@ bool kvm_arch_stop_on_emulation_error(CPUState *cs)
+> > 
+> > static void kvm_riscv_handle_sbi_dbcn(CPUState *cs, struct kvm_run *run)
+> > {
+> > -    const MemTxAttrs attrs = MEMTXATTRS_UNSPECIFIED;
+> > +    const MemTxAttrs attrs = MEMTXATTRS_CPU;
+> >     g_autofree uint8_t *buf = NULL;
+> >     RISCVCPU *cpu = RISCV_CPU(cs);
+> >     target_ulong num_bytes;
+> > diff --git a/target/s390x/diag.c b/target/s390x/diag.c
+> > index f465a2eed23..bccdadbe4a1 100644
+> > --- a/target/s390x/diag.c
+> > +++ b/target/s390x/diag.c
+> > @@ -90,7 +90,7 @@ static void s390_ipl_read(CPUS390XState *env, uint64_t addr,
+> >         s390_cpu_pv_mem_read(env_archcpu(env), 0, data, size);
+> >     } else {
+> >         address_space_read(cpu_get_address_space(env_cpu(env), 0), addr,
+> > -                           MEMTXATTRS_UNSPECIFIED, data, size);
+> > +                           MEMTXATTRS_CPU, data, size);
+> >     }
+> > }
+> > 
+> > @@ -101,7 +101,7 @@ static void s390_ipl_write(CPUS390XState *env, uint64_t addr,
+> >         s390_cpu_pv_mem_write(env_archcpu(env), 0, data, size);
+> >     } else {
+> >         address_space_write(cpu_get_address_space(env_cpu(env), 0), addr,
+> > -                            MEMTXATTRS_UNSPECIFIED, data, size);
+> > +                            MEMTXATTRS_CPU, data, size);
+> >     }
+> > }
+> > 
+> > diff --git a/target/sparc/ldst_helper.c b/target/sparc/ldst_helper.c
+> > index 74d9cc1c966..d3fe626254b 100644
+> > --- a/target/sparc/ldst_helper.c
+> > +++ b/target/sparc/ldst_helper.c
+> > @@ -704,20 +704,20 @@ uint64_t HELPER(ld_asi)(CPUSPARCState *env, target_ulong addr,
+> >         switch (size) {
+> >         case 1:
+> >             ret = address_space_ldub(cs->as, access_addr,
+> > -                                     MEMTXATTRS_UNSPECIFIED, &result);
+> > +                                     MEMTXATTRS_CPU, &result);
+> >             break;
+> >         case 2:
+> >             ret = address_space_lduw_be(cs->as, access_addr,
+> > -                                        MEMTXATTRS_UNSPECIFIED, &result);
+> > +                                        MEMTXATTRS_CPU, &result);
+> >             break;
+> >         default:
+> >         case 4:
+> >             ret = address_space_ldl_be(cs->as, access_addr,
+> > -                                       MEMTXATTRS_UNSPECIFIED, &result);
+> > +                                       MEMTXATTRS_CPU, &result);
+> >             break;
+> >         case 8:
+> >             ret = address_space_ldq_be(cs->as, access_addr,
+> > -                                       MEMTXATTRS_UNSPECIFIED, &result);
+> > +                                       MEMTXATTRS_CPU, &result);
+> >             break;
+> >         }
+> > 
+> > @@ -880,7 +880,7 @@ void HELPER(st_asi)(CPUSPARCState *env, target_ulong addr, uint64_t val,
+> > 
+> >                 env->mxccdata[i] = address_space_ldq_be(cs->as,
+> >                                                         access_addr,
+> > -                                                        MEMTXATTRS_UNSPECIFIED,
+> > +                                                        MEMTXATTRS_CPU,
+> >                                                         &result);
+> >                 if (result != MEMTX_OK) {
+> >                     /* TODO: investigate whether this is the right behaviour */
+> > @@ -907,7 +907,7 @@ void HELPER(st_asi)(CPUSPARCState *env, target_ulong addr, uint64_t val,
+> >                 hwaddr access_addr = (env->mxccregs[1] & 0xffffffffULL) + 8 * i;
+> > 
+> >                 address_space_stq_be(cs->as, access_addr, env->mxccdata[i],
+> > -                                     MEMTXATTRS_UNSPECIFIED, &result);
+> > +                                     MEMTXATTRS_CPU, &result);
+> > 
+> >                 if (result != MEMTX_OK) {
+> >                     /* TODO: investigate whether this is the right behaviour */
+> > @@ -1069,20 +1069,20 @@ void HELPER(st_asi)(CPUSPARCState *env, target_ulong addr, uint64_t val,
+> >             switch (size) {
+> >             case 1:
+> >                 address_space_stb(cs->as, access_addr, val,
+> > -                                  MEMTXATTRS_UNSPECIFIED, &result);
+> > +                                  MEMTXATTRS_CPU, &result);
+> >                 break;
+> >             case 2:
+> >                 address_space_stw_be(cs->as, access_addr, val,
+> > -                                     MEMTXATTRS_UNSPECIFIED, &result);
+> > +                                     MEMTXATTRS_CPU, &result);
+> >                 break;
+> >             case 4:
+> >             default:
+> >                 address_space_stl_be(cs->as, access_addr, val,
+> > -                                     MEMTXATTRS_UNSPECIFIED, &result);
+> > +                                     MEMTXATTRS_CPU, &result);
+> >                 break;
+> >             case 8:
+> >                 address_space_stq_be(cs->as, access_addr, val,
+> > -                                     MEMTXATTRS_UNSPECIFIED, &result);
+> > +                                     MEMTXATTRS_CPU, &result);
+> >                 break;
+> >             }
+> >             if (result != MEMTX_OK) {
+> > -- 
+> > MST
+> > 
