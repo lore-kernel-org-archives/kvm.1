@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796857493;
-	b=JcDToyj10XAK6UtQWhk7OgqNT5HynKL2EWs/iOiL3/BVMhYXnspsH96YZG+ZV9lpVOAq
-	 TkOu27AXMLtzPL63LCpeLUSDAO9WBmt2cOcYbAgTFdPDfuuMgDngTn7lWxwG3VKATnZDY
-	 Cm1nC9gHUFR6CrijTe9/3P+1IlvpBBYDqXJIg2Y4MklYRowav4g8n4HGQgGj4JzEULXhq
-	 GCeJnALGBzoLqGv4CAXWOs84hg3XPjar3mmxkAp8OvMgaP6z6UTOM4aWxG+G3OpTaWYTt
-	 zSe29QtyAHhqZ3rY1AIUOrnqCT36wai9wiWZWq12cfaxQcxKuVMtjbY59obutivGwvQ==
+	t=1796860439;
+	b=GgvjcZOsxhsOGef3Q4SEacsJhvxJKbMuA+3Eq5TKDHH9vVA/bQWXlK5EGrK2HISZ3YPO
+	 mBLEbX+VvSeYablL+Yhaobn+9/ScYWizH9coV55GxumrT+RtoQxTze0Wxdy8FnGFMy+Y9
+	 hetkcIYaOvoldcBu7K/Fit/mVf3feccZn/L5RpuLunCW/KMftJvwltZ/25v8tOV6hOq43
+	 kkixloONkNbjbreAyFJp6TSFIiM++IiV+uLgW+ku2NM2OGBwdrmQfI5IuRkPeiWQNpSRe
+	 uqu/HBYeWvGviuOltQaRwFBJMwimWaZFXeQqCFduUwuwf7Zaot2LZsOEjAu2pOQSVqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796857493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860439;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=IpAvWOZxvxMrDv6k4fgBLRiE+0THXi0xpGBzeaPmXrs=;
-	b=tKsmwt8pjtcwwoWMjkybG5Yu9OTRD3YfEocbKKQPZ36s8+lqkilgMEHuetU69yx6gg1+
-	 WF3WJC7XoD8iHDQgc8vMIPKAB1E4F7gB+MVG41CC5DtmfOv2pdlpB7gYqpz0u9EJMItuO
-	 yB66aCP9QB1HxekiwISDTKTD0F3dhKOOcH2hgWHdvRFYY7TkRNBOmr+1ECJXVCJZRHIyd
-	 /e/0hlzhluQC1I/jga0319eY0hCAm5gjz6oucNUyK6c6z97gYKptf6mUiGiWWREYKSe5d
-	 YTW3ead55pTVYq3BCfud4PnPuRgDR8d33qCsyXQ2gj8m62LUdkYrpNxYMS9bk0jzzPQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=eeeAHGuCv+6dFs/SV/83TiuH2heWd88VO8qliyrhBOM=;
+	b=4EBbfqci/8ITOW/jfLpVkFFHTlqV5M7pQEgrZNN1RC/i9SV6wZeKB8gzJUmvNXai5wXF
+	 xBL8sDJDEUprAiupA4TaY+vL3LQEuqmVsSnTkOE6xYaI2A+BQpW6mh+1hIfnmHbGj7dWM
+	 Sqh5oDgRyoAK+uuOUmZtaIhpybwbt87sGxrczH4T+N9/X98eWn1WAhKTTYMToJA1T8Plh
+	 UK0Uofj35HTXVleSA+imhKK7Bn88mTqNfmYRK6v0Hwdg7nE0A2C+B6s3xOoTITFXK6Yaq
+	 DpIEjeye9qpVtgEWyQ7iE4cyF+3yM3e2RdImRyI00BJMOX9Q53/IGf4JSMiRQEcTnNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jmattson.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YiFQdD6E;
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mbYWoJVk;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D81606A31D
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 23:04:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20D81606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0576D606A325
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 23:53:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0576D606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmattson.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YiFQdD6E
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b505a2bb1cso1374544a91.2
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 15:04:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mbYWoJVk
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-5727b04b81eso1018503b6e.3
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 15:53:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796857492; x=1797462292; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IpAvWOZxvxMrDv6k4fgBLRiE+0THXi0xpGBzeaPmXrs=;
-        b=YiFQdD6EAqFMIRLU4LBXggyGqhaagU70bOfbu7CIcqGbgkBKmED3mgXyQkOTlBc52/
-         o0y36lKM3CKfjyYBel3UbkxuUMS2JIutWkQiPmN15NZGSU+GoNJ9l6UotLUDCMi7pdKa
-         vTXQAkM0SJbkHVow9M3gkXzABtxe1qqlMKrl7ST2em/jid6pS3S4TSDV6teB3TPQRH2A
-         fEvjtrNjbpYMJ2wK5lOkRHscUICQWLggdrKRZV61NEPGdvFsZsxj0qY2m5Eb0uDR/M4v
-         yppyxHstDIQ7Qwrh7l9NW1pZAQa+Rzoe6es+SZvTmJHmToGfQ714ZZplgrOsooJwHwOg
-         4SPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796857492; x=1797462292;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796860438; x=1797465238; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IpAvWOZxvxMrDv6k4fgBLRiE+0THXi0xpGBzeaPmXrs=;
-        b=sQ92ZwzzTjo21H+2rI6v4Zbj+rbijGM2hCby3lpiBxMFkN+4HYh2D+Lr4OKahjXTL4
-         a/vM0jSSr/qp+/5aO+7WbrDCbpg15aeQQc0QwMvCoCMgVGzGlmcv/482+bSAX/xEhoX9
-         L3r89w0v5wzRYgxxO9Fzr/JzNA0setptWjWoNF/FMR/inx4+DMjIZaGFf8e9tE0vIQeP
-         BGx5qYVg8jqx9ItRkBIBHFNQ2VqQWQsb8kNPl/PFAjaC1UbDQVrZtKBWmfaWgnHX2TGX
-         cAZcmFSNpNzTt3tGK2ryTLzd+LeHvhWsmJLvjUKsutY9v4+WiPqt0Y6qx/DZws28WLVo
-         rkmw==
-X-Forwarded-Encrypted: i=1; AL+hErG2Rq4XmyAT0QiA9x96bz0Uh4OBiMdX9pJFId0Cy5t+D3+XXFLDKb8h/JrBiHHyFgTVKfk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGn0nZi1w5BC/BTvONNySC3WRYRm0YVzaJnoW0SboGasQ5R7HKm
-	NLc7qx4967zkhY187u/KaqoG00k1YECeK6pEgRx5UlbOPXWw5NJH1ol4deKbqTDD5NOPCalf3dU
-	utnb+PcTlZcbC/w==
-X-Received: from plri18.prod.google.com ([2002:a17:903:32d2:b0:2f3:ab95:5ec0])
- (user=jmattson job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:f64d:b0:2ef:e20f:3eeb with SMTP id d9443c01a7336-2f42c3f6a7fmr38314265ad.20.1796857492287;
- Wed, 09 Dec 2026 15:04:52 -0800 (PST)
-Date: Wed,  9 Dec 2026 15:04:49 -0800
+        bh=eeeAHGuCv+6dFs/SV/83TiuH2heWd88VO8qliyrhBOM=;
+        b=mbYWoJVkwMqprjQpgOc/ukFmD2oWNX4TXVczPkykdpvwUhYcN/XWSH25edxIjp4ULp
+         2AhkMR0qypNFUYt5EEH+STGjtTumT4pd7uJZHDRqw6+bNBcLWHWM6kOQACB9uXroGO19
+         g6d3kgbkNweYp7XcHgYXD9NWNNMdvdAwzYn+hMVmKH96Q37mQCuYQx9BCcbvixNGIKbb
+         MZCw9vci/IhrjpvcVZZTv0dqcOq+1Y3TNiQlfC7KOIdln3K0nGeQBmwgGMxrzeJblitO
+         xsxV6UcUWlqnTKUDomfoAq4FhrzWmq37hSQnWKE2Aw6vTnWcnmZZiw3z3h/UUtOcYTZb
+         chIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796860438; x=1797465238;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eeeAHGuCv+6dFs/SV/83TiuH2heWd88VO8qliyrhBOM=;
+        b=hH0gLqBiAm/HaQchHpSDH4nNUGm92w3L1E7lKIwOtvGfvdXNKXuRv+bw5eedwV+A6f
+         X9edY4dKdNEZJYpQblTVG1jAYxY+mwlTn/YjnnY8gBhUNhp7+KGtQZHXKmF7goytisL7
+         qKQemPBV9YmuRbb9/DrfBMuyLFyTi9hJ0+e5NoyQuFZa/kmhEgJjuFYLkZTM5RZLVo56
+         2oLarDks7PJWg6eq6dDQsJVm9UBpoE8d8W2hx0dl/E+0KBuU9mkqrwOxbS+kQ14OT8bq
+         CGjPufVQQxsL148idiuLQs+QCYWPEnE95mgfWGddqrxpDdgs6R207h25dxoeDEnl8vOw
+         mBZQ==
+X-Forwarded-Encrypted: i=1; AL+hErEKBb0CRN+Mw2DaKNwR3mID6Oc9rKKI367LOw4HcKmbA6yCivYuZhKSqr3sPWRNmk1wBXA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0a4GxwYafopW5y0mHUOvFpyoiF8teaP6s0MKnqc8kKKhiCSWS
+	DU+oPC13Op/gkRQWCDxfu1xjvMiiJtKTgGhpEwXJG64hIuZUShEaRu0Q84UabnmSUSaaiVcjLFy
+	CMXsUXoN+Vc8YCJo4h6Y3n2HhiA==
+X-Received: from ioyy19.prod.google.com ([2002:a05:6602:2153:b0:9c7:7259:cd7e])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:10ce:b0:4d6:90f3:74ad with SMTP id 5614622812f47-57f93f4ffa3mr4287771b6e.45.1796860437622;
+ Wed, 09 Dec 2026 15:53:57 -0800 (PST)
+Date: Wed,  9 Dec 2026 23:53:57 +0000
+In-Reply-To: <o4p7kck3ikkkkjvaddysv4722wpizf2ehnylz7dsgyz6b6vco7@cumxvvedapgv>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -76,59 +79,36 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261208230353.1005512-1-coltonlewis@google.com>
+ <20261208230353.1005512-3-coltonlewis@google.com> <sashiko-outbox-257655@kernel.org>
+ <o4p7kck3ikkkkjvaddysv4722wpizf2ehnylz7dsgyz6b6vco7@cumxvvedapgv>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209230449.4123671-1-jmattson@google.com>
-Subject: [PATCH] KVM: x86: Widen nr_reserved_ioapic_pins to u32 to avoid truncation
-From: Jim Mattson <jmattson@google.com>
-To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: Steve Rutherford <srutherford@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Jim Mattson <jmattson@google.com>
+Message-ID: <20261209235357.2232994-1-coltonlewis@google.com>
+Subject: Re: [PATCH v4 2/2] KVM: arm64: nv: Avoid duplicate guest stage-2
+ mapping entries
+From: Colton Lewis <coltonlewis@google.com>
+To: Wei-Lin Chang <weilin.chang@arm.com>, Marc Zyngier <maz@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, sashiko-reviews@lists.linux.dev, 
+	kvmarm@lists.linux.dev, kvm@vger.kernel.org, Oliver Upton <oupton@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 
-KVM_CAP_SPLIT_IRQCHIP validates cap->args[0] against KVM_MAX_IRQ_ROUTES
-(4096), but struct kvm_arch stores nr_reserved_ioapic_pins as a u8.  Values
-from 256 to 4096 silently wrap modulo 256, causing kvm_scan_ioapic_routes()
-to miss EOI interceptions for reserved IOAPIC pins.
+On Wed, Dec 09, 2026 at 05:48:55PM +0000, Wei-Lin Chang wrote:
+> So either we take the potentially O(N) scan, or allow identical entries
+> to be inserted. Both are not perfect, but other than these options I
+> can't think of other ways to deal with this unfortunately.
 
-Widen kvm->arch.nr_reserved_ioapic_pins to u32 to match
-kvm_irq_routing_table.nr_rt_entries and KVM_MAX_IRQ_ROUTES, and replace
-min_t(u32, ...) with min() in kvm_scan_ioapic_routes().
+I see three options for patch 2:
 
-Fixes: b053b2aef25d ("KVM: x86: Add EOI exit bitmap inference")
-Signed-off-by: Jim Mattson <jmattson@google.com>
----
- arch/x86/include/asm/kvm_host.h | 2 +-
- arch/x86/kvm/irq.c              | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+1. Custom augmented rbtree insert on mmu->guest_s2_mappings, breaking
+   ties on equal nested.start by nested.last, canonical.start, and
+   canonical.last. Keeps dedup O(log N) with no extra struct fields,
+   but touches interval_tree internals (__subtree_last and rb) in
+   nested.c.
+2. Keep v4's interval_tree_iter_*() scan. Simple and uses only public
+   APIs, but allows an O(N) spinlock scan if L1 skips TLBI across
+   distinct canonical IPAs.
+3. Drop patch 2 and take patch 1 alone. Avoids both tradeoffs, but
+   still allows identical duplicate entries on parallel faults or
+   -EAGAIN retries.
 
-diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
-index 1ee4b127004d..17a58a768723 100644
---- a/arch/x86/include/asm/kvm_host.h
-+++ b/arch/x86/include/asm/kvm_host.h
-@@ -1271,7 +1271,7 @@ struct kvm_arch {
- 	u64 disabled_quirks;
- 
- 	enum kvm_irqchip_mode irqchip_mode;
--	u8 nr_reserved_ioapic_pins;
-+	u32 nr_reserved_ioapic_pins;
- 
- 	bool disabled_lapic_found;
- 
-diff --git a/arch/x86/kvm/irq.c b/arch/x86/kvm/irq.c
-index 871977288272..988a16cb6301 100644
---- a/arch/x86/kvm/irq.c
-+++ b/arch/x86/kvm/irq.c
-@@ -392,8 +392,8 @@ void kvm_scan_ioapic_routes(struct kvm_vcpu *vcpu,
- 
- 	idx = srcu_read_lock(&kvm->irq_srcu);
- 	table = srcu_dereference(kvm->irq_routing, &kvm->irq_srcu);
--	nr_ioapic_pins = min_t(u32, table->nr_rt_entries,
--			       kvm->arch.nr_reserved_ioapic_pins);
-+	nr_ioapic_pins = min(table->nr_rt_entries,
-+			     kvm->arch.nr_reserved_ioapic_pins);
- 	for (i = 0; i < nr_ioapic_pins; ++i) {
- 		hlist_for_each_entry(entry, &table->map[i], link) {
- 			struct kvm_lapic_irq irq;
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Marc, which option do you prefer?
