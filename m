@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847401;
-	b=MLB6cWIuycUlXnzBp0nIHz9xDw7eYnxkLryQ/ZrSlO7LTj0zpgS2YWAn1tGuJ3CVHsGd
-	 mszl7Y+qcXH5dpE472tqa/18DZ89CfUlGjotvawCoNoXx0XBhB02T4YXaX7r0xesnPglL
-	 1QJaqQY1BpJMvUvEXtA3YcxULNDkDIyOhQVX6Cp+VySb3pfrygQAUuDPyoq9onw3UaSGa
-	 Y0X+Uh6ei19YaAiOlWJq1cnyrFOwbGGjJg9bowEkwsgRc/LfWG4N/NnRhYBm+ilmvuNB2
-	 ias9Q5/FOFoWlv4mIuedT24dYWJsRq/eg7Eizja3ibpRQLGSuNiZkcQx9NUfNZoyRZg==
+	t=1796847402;
+	b=ZaQBUD+0zGPiVNOaT6YDdsLSwDQm9/VEv4+BiHpmlrUqAdSwWXGfhPztIxRjYj8coP5Y
+	 eXGrwuKOJSKDFFTVzu1LXUqAMxzFtAGtqhfo7K25Z665/G5VpW73QsdqHQzTPKuPXpOkJ
+	 IJpukbAlTT7VmGQVIAGtOL0+t/cW1Y6BlqzN3J+NRHrU298MIKPRbJbTAvqXMUip5BxPk
+	 yL9AcBr62eZ+sA7ibRbce9kSAaO5C9fq7PQ1ZwZShzn7mO7IV8s6eW/L8hagSK/hR6LDB
+	 gsTBuEQZ8rzItHhmxGufY6WRiCyEhN5vxbMj78J7J9FsZDDk5zJckyKcpRZgGSWoQ1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847402;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sQYbIzhYybqZKpHEFkom106KOJMNZUoms04H7LpX2sA=;
-	b=fPq9iB/X8XjvjqCHnfi9AzAqMCpgYzV+7DuTAY5q3hj5Wi9f+1hISiM6mXcoDsDKVn5Y
-	 MS4tAj5L5+xO1FQAhvWTzG1UKJTKdPk+bdVHEYUb0DS1lexjPmOjQQK15TziyjArZfUcj
-	 5dQ2VdumpG1d2OCXcFUHGMBjS00k8tbOIrcAmjToerzbqRv5IF/aYkMFVQ3AjQs5BlLav
-	 35kt4Wuhn49q8oPQweKg18mCKGJ/TAGCzZ9gcDSRkwQGZGzPjyCaRz+K06mcxWMLG+xjZ
-	 l+ZlyTnlw2ceufgli/cqSlmkmtlyKGiUHAuRdpeGTqZZWmaN/ZfGlRS1hk9FdhzFVBQ==
+	bh=dpKkV3dUzsFB7q79rXzQWVH/sr/9fyjU2C+7DXlAe6I=;
+	b=GvYxgm39Us1wGE5Kf4WLwN2AtUJLYsHFVfHGEULLzKog6NyFMqxxD4hOMU8QAjcoJ0vQ
+	 BEX46cgsgak6m0/FQMIBSp96SrpWi2bElUX7QpIruRqSomNPBJ/JeDyv7tfypqf2BDHff
+	 32fo0sFVk0KExwRN671faDDuxnBEUBPZuOjm4Xo3fRr6e+iq5Y6qOxE6w08r3fpXEWj36
+	 ++iPZyf2rdc7AkFWEvWKTiMIn4/mzT+kseITm1u17SVNCMLVpdiLv+hmXJVak+rgukW3K
+	 Ra9Pr98BE4+fzq488jmbfsUzIg2QeONSSstVEoIQWQfc4a1xPw2Bqjk0Fkvkx+YYinQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tbVhplVX;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LXQXCcYU;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FA04606A327
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:16:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FA04606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E3BC606A329
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:16:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E3BC606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tbVhplVX
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f04b676219so9497565ad.0
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:16:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LXQXCcYU
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f0414c1062so9323925ad.2
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:16:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796847400; x=1797452200; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796847402; x=1797452202; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sQYbIzhYybqZKpHEFkom106KOJMNZUoms04H7LpX2sA=;
-        b=tbVhplVX9xI0pFttQ2YYU3g0ljbyzwN3lHj4sOPZzrOpvVx6+P/WQuVgNe54RJb7eA
-         eiEbGbwgZofCqfeoK5t+PWZZOluVRzvry/c7g9n3kHM8Jm888bWb1ayiWafk14vH1/c0
-         nwDmK7Nt/AyfI2uLdhYEENeeTvr7vVq00YEqbQJ8UXH8eFNm3vDD5ZZZEj0Uy1jppePJ
-         mhGUGBltCJrJh2xy0l+YplSvGtaU0W5LxzJiGj4LZzxYUiX+kfk6rNwjfds6k4iRxyQw
-         ylonMzeQXx0TNAxuPpF5im3kDaXW6HKHs0sw/9DfCqWZ3wVj472EegLI8cGUfHvDnMmW
-         6/Jw==
+        bh=dpKkV3dUzsFB7q79rXzQWVH/sr/9fyjU2C+7DXlAe6I=;
+        b=LXQXCcYUIPsyt7Oyp2Xscl7rR9kENcr2vj5JrAFTFyKzbbVaIVurWY6KqpxCZ/N6uX
+         dANIaNJrZCVcIZlMYyz8yGdrSXQe0v0Bl32Nj0ig9/HSDb+thsrcLOTxCeJ0O0JctpNz
+         OBg3+olhGQOzgGVpeAsljWI5jVX8Ya+LJYzZGEFZ4UNS83TZiP5QbRX6UXxSExAjr/hW
+         AG1rn3+svAyQ9caW3kwZjYgme2r7qcBv7SM+/abtXu1PtwKSSGrQ3nMM//hB8gRJbO+x
+         bMSj9mqWxd0TEQZSf+IE2G1MxqMq9nrTd/ADHmdIsyjGKdq2+Q+LFUED2a2x2nLrLsYc
+         BarA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796847400; x=1797452200;
+        d=1e100.net; s=20260707; t=1796847402; x=1797452202;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sQYbIzhYybqZKpHEFkom106KOJMNZUoms04H7LpX2sA=;
-        b=D2vZyU9KtrTI6tQOvEho298pzYEP20cOVytKH2CJ1lFn9N0FFs/l8tM9OE6GRtAMT8
-         8Bvwtdulplo+Dkpg+q8LNJkroAz2+NHCeXyYJmMKNXxbnWJvSFJMU3AznVNgn6y9SVlY
-         Ue2diQQkAQkzt+1ME1IMBZVxtQVwjkkEmWLBOfi3dSSxoBitBW4Dt1LxNeKmAdFD2QSF
-         VGax+iaXkPzoYHmJ2dvO8kbFj5f6uoIizh4df2ZbHMqvJ7+fO7K9/u0TXo5KwkGZF4Tr
-         ovzqKHdpac87iG4kMH09wQpVbdvGQMs/K7w3VRm+vEJfWYB6HswJtPqvZ1SYH1JqYHGW
-         Tjgg==
-X-Forwarded-Encrypted: i=1; AL+hErG6/3ds+2JaxqpRwhEcBO0jhN2uM357HU5zsTZmbu+nESQ+kp4f2pHhvKA8YgPXt2H+u7I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmHfLo7RLMgNgE1H7zKiUV04RyeZepcf5/iLhLml0Nxh3q+Bc0
-	fD3u1PuanT0vR8dhE4VEPwGk4ZGn9Zj6ncrBpmHBGovuoa60QkNU9vuNImFsFlpesQE=
-X-Gm-Gg: AZFdTZeALy+yxf4yYVUD3ObvuWx73MwMVuhHeS73EcxKvmOpBkAAriASYAZ95k6obxu
-	IJSDQseegvBuTGbTaw+jTKYAyfUabbppIh1k782j/SzK1U9EUVjmDyxWUHDBljFP0PUQW5PaZtw
-	rPbkjIqxjPJhCNeTqJxDir4+CkMqTwI1SHW3ug65/dgPoSFSVCVrXGv8utg/7oO4HWdPxUYO1aF
-	j6ATNqYbIrUYsMBitnhkem/w+LFjip5mGE6IpgB4cS6qKCJTE7PBAXI5q53sTreDALmYWjd8afM
-	2CzTtycti8+pmAl8wt7Zw7CumNFY41NFRjWqn3+xISFfC0JoKQ+o+VGZXvkOQf4u/EOLnidTaEG
-	4CyPgPpPwLND7c9kohKQpD3Kh/NMu1nHJbsbpNPr6Xsi64SWb7FYi91Xj26mgmjjOZJeFR+kuaP
-	JxXyt/M75l1OIj5HS4YIaNoE8OC0Dys36QgzMUN5XC2MVlNY1prA54wox9yJqrzoOWc8PI92UTE
-	+bbI5LQ6e4TMqF1do6YX/Ss4rSVI1rs+KvWiwsFUrN665sD+l2g2c+zJr9wN3VXDYxmFlO9yU6B
-	vBE+TsqFFzM2wZtD+SjfxE6294v5DpLTt1sIvElmnH6xRMamnPLbAex6qIgnUzipV5fvNtVjkz1
-	h
-X-Received: by 2002:a17:903:4b07:b0:2ed:38c0:3328 with SMTP id d9443c01a7336-2f42c5725fdmr34504325ad.28.1796847399898;
-        Wed, 09 Dec 2026 12:16:39 -0800 (PST)
+        bh=dpKkV3dUzsFB7q79rXzQWVH/sr/9fyjU2C+7DXlAe6I=;
+        b=iiss2LQdXXtZrv0RxcOI4v3Q0z2Yj5DyDgJLNiI7eHHEH0rCO/GJ0CdXuj/5AeXEOx
+         KkN4GCmfggK318KZAZCS51MJZP9B8e0zuUqBchGNC7RzO2WqzTUGHLx44FYIU4VB4A16
+         mN4lAJKdBXMYMwNg0PiCPF7whafpWyIv19YLhf5FcLzwpWsvWuk/HgIz6ONlLADNtVqL
+         PvYhZJDfrNK5P/uluQNgvu48cMGawu/AgIAN7ZKpdyUxLFM0vhE1CxSgVeo4dUlbG+WC
+         iWSUFB1v2aiOHJIFFwm06XbGOME9OgwabuSkB99+7zmNehYLSoBps+rUOfRiDyxukaHi
+         LQ6Q==
+X-Forwarded-Encrypted: i=1; AL+hErF+gxkSmNe4qoGRYwHS7mUhpUGM3q6c7380SlN0cv+lI6pu0vvOWPNsNwKWio9TtrHKbg8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/oiX8xkOmH8wvNGqFlzLN/ZKPLVBv+eTHZzVUuswo9vHmYLH5
+	lExkhisvcyVA6XNd2AceLy35PwhilM7K1bs/+/gqALAbqp7TrV7UsNTi4VMb3PaaIiA=
+X-Gm-Gg: AZFdTZc4SpK+2w7w31N778hCq1nPLUQUqO5kI0VE2ZnIDvJQd35xYxkPXRUR8SxSZP4
+	rYk2mHwXrSz/3PRUyLo3i4hmeGlhVu1M2oopsvWOOkGYmgILZDSHAKSp0CG2aw46D7WTcaBRZd+
+	FG4JpA+3fG0qpxPrLzdqUkGXr9C3mO1DGV/a4+eRu7tZNzMe4WSjRjwXJ0Cf9KC98nijRNUHx33
+	6IU5K9SnykuQ1lX/8c+m/0NsW4LoqmJTwVuMEwWdOxHWysNxgFOducb7xPIsKz9qmWtmZVHlZwz
+	zixzTKgGpSLMUAhCvmPDlr1ZPK04oOsdnrmfFZnKlwDH2tfrFwE6Dtfq0GMlcYq87SfVYOrEKDo
+	fJ/BEvUYcKP/e+0Zh+UqZEsU7bL3Y4P8GFpslZNByDSthmH0AmVHJwAejRUgBTXngdfO9Mcglei
+	9ELD2VhNInbKemWv2ZYATM8C1s7p3mplrAVU1UH0XehfmyRJgKfulMr/561hT0sG+TEMqOi+CPc
+	yb46d1tNl31DPa2c0aKDOU59HTZroDX0bTB9O67jZ6d33JmfGDTei26PQ9lYF5xvdg5YK9furKI
+	JiskhqXSLPYuppQmXyHe2IWmEB0qHWh2GZ/i26Vi6qSoK9/QATIZ5RE=
+X-Received: by 2002:a17:902:d50f:b0:2ed:ef1:f78 with SMTP id d9443c01a7336-2f42c3f6ef3mr39049615ad.21.1796847401594;
+        Wed, 09 Dec 2026 12:16:41 -0800 (PST)
 Received: from p14s.cg.shawcable.net ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.38
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:16:39 -0800 (PST)
+        Wed, 09 Dec 2026 12:16:41 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com,
 	kchamart@redhat.com,
@@ -96,9 +95,9 @@ To: berrange@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 07/24] target/arm/kvm: Use kvm_vm_check_extension() where necessary
-Date: Wed,  9 Dec 2026 14:16:10 -0600
-Message-ID: <20261209201627.358877-8-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 08/24] target/arm/kvm: Add support for PSCI 0.2 to 'features' flag
+Date: Wed,  9 Dec 2026 14:16:11 -0600
+Message-ID: <20261209201627.358877-9-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
@@ -113,64 +112,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Jean-Philippe Brucker <jean-philippe@linaro.org>
+From: Lorenzo Pieralisi <lorenzo.pieralisi@linaro.org>
 
-The Arm KVM code can return different values from KVM_CHECK_EXTENSION
-depending on the VM type. Use kvm_vm_check_extension() where necessary
-to ensure we get the right response from KVM.
+Starting with kernel 7.4, hosts initialing a confidential VM are
+required to support the KVM_CAP_ARM_PSCI_0_2 extension.
 
-Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- target/arm/kvm.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ target/arm/kvm.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-index 63a3e78efd53..dc1004785cb0 100644
+index dc1004785cb0..80296e0a867c 100644
 --- a/target/arm/kvm.c
 +++ b/target/arm/kvm.c
-@@ -384,7 +384,7 @@ static void kvm_arm_get_host_cpu_features(ARMHostCPUFeatures *ahcf, Error **errp
-                              1 << KVM_ARM_VCPU_PTRAUTH_GENERIC);
-     }
- 
--    if (kvm_check_extension(kvm_state, KVM_CAP_ARM_PMU_V3)) {
-+    if (kvm_vm_check_extension(kvm_state, KVM_CAP_ARM_PMU_V3)) {
-         init.features[0] |= 1 << KVM_ARM_VCPU_PMU_V3;
-         pmu_supported = true;
+@@ -390,6 +390,14 @@ static void kvm_arm_get_host_cpu_features(ARMHostCPUFeatures *ahcf, Error **errp
          features |= 1ULL << ARM_FEATURE_PMU;
-@@ -695,7 +695,7 @@ int kvm_arch_init(MachineState *ms, KVMState *s)
-         return -EINVAL;
      }
  
--    if (kvm_check_extension(s, KVM_CAP_ARM_NISV_TO_USER)) {
-+    if (kvm_vm_check_extension(s, KVM_CAP_ARM_NISV_TO_USER)) {
-         if (kvm_vm_enable_cap(s, KVM_CAP_ARM_NISV_TO_USER, 0)) {
-             error_report("Failed to enable KVM_CAP_ARM_NISV_TO_USER cap");
-         } else {
-@@ -726,11 +726,11 @@ int kvm_arch_init(MachineState *ms, KVMState *s)
-         }
++    if (kvm_check_extension(kvm_state, KVM_CAP_ARM_PSCI_0_2)) {
++        /*
++         * Versions >= v0.2 are backward compatible with v0.2
++         * omit the feature flag for v0.1 .
++         */
++        init.features[0] |= 1 << KVM_ARM_VCPU_PSCI_0_2;
++    }
++
+     if (!kvm_arm_create_scratch_host_vcpu(fdarray, &init, errp)) {
+         return;
      }
- 
--    max_hw_wps = kvm_check_extension(s, KVM_CAP_GUEST_DEBUG_HW_WPS);
-+    max_hw_wps = kvm_vm_check_extension(s, KVM_CAP_GUEST_DEBUG_HW_WPS);
-     hw_watchpoints = g_array_sized_new(true, true,
-                                        sizeof(HWWatchpoint), max_hw_wps);
- 
--    max_hw_bps = kvm_check_extension(s, KVM_CAP_GUEST_DEBUG_HW_BPS);
-+    max_hw_bps = kvm_vm_check_extension(s, KVM_CAP_GUEST_DEBUG_HW_BPS);
-     hw_breakpoints = g_array_sized_new(true, true,
-                                        sizeof(HWBreakpoint), max_hw_bps);
- 
-@@ -1978,7 +1978,7 @@ void kvm_arm_pvtime_init(ARMCPU *cpu, uint64_t ipa)
- 
- void kvm_arm_steal_time_finalize(ARMCPU *cpu, Error **errp)
- {
--    bool has_steal_time = kvm_check_extension(kvm_state, KVM_CAP_STEAL_TIME);
-+    bool has_steal_time = kvm_vm_check_extension(kvm_state, KVM_CAP_STEAL_TIME);
- 
-     if (cpu->kvm_steal_time == ON_OFF_AUTO_AUTO) {
-         if (!has_steal_time || !arm_feature(&cpu->env, ARM_FEATURE_AARCH64)) {
 -- 
 2.53.0
 
