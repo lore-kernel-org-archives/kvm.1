@@ -1,83 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847405;
-	b=1hTH9xqWD1nlQm9p64jtIT2zzacGYEOn3DGNDhbCxa0wYZ1CsJmUwki9bH+25gnmUFyG
-	 w38wzHKbzNV5IL7XFpW8yeGE7eqmySfbKI/z12k+rgxOF/4f75kP3hQS+nJjsOw9fzmi5
-	 NuK/Jafxx4bQSeZa25n4yELhCNM7gm8v0x4GE+7JcIwQjkOBwa5EDbTxP8XumMSh95sdg
-	 Q43wXPRU2J3c++7hOP7k/MXTRZra+LZLb6aelEs8OM+3kUA8RVHHrY/XRWtPfbsD8i3qA
-	 gMhuA+wU7F6aJq3Qf+GqMQK6E6crMRfdHAtD2tXGYHjOeFF52tTAR+EzWTeALV/p/LQ==
+	t=1796847406;
+	b=iewEc8HtVf/77KNuGyiD+jkh3GH7pr7d6Mk6APIIdnKKLEhu7sh4GRk6fOkSWzc7Qroh
+	 nKb2AJdIUSgA8wPKvZbH467PjcAf8CkQmd33LQyATSoD8d57pwP0V45hFP2CdcB9jzTA3
+	 /PY/uCqJ7U3EWvOnX5Eo8vmqVk2vNH4vh9fU3Ai3o2c65bwWy7UtNycX5VsuvK3uYbdA+
+	 acJDF9GJMp9qSK3WjK1Ovg0TzMQWOyGotgs3JkS4EvHthmsuzOmBwlNDhZwmhYyGrD7uC
+	 Rgg8eME5wd7Epo9twYyaMgG+X6PGI3qeH+a7OV/hhDmJIZphiGqGtSKfQt3Tc0v7FjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847406;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=btUbetnuXJs/xXAN/qzDAKN55zdtCIUFJdsrBrK8sZE=;
-	b=5I6W18tHFiae8swNkJe9Wh4w6gYCs0oLMflcCtpLApkrRmNdjraqHsMTHmsnyKop9L9Y
-	 NRDscTN9y15ZX+7ppS/ksYXmy+GdDqfJjg4t630VLcgYuhx5Rf6YbfiiyibMjJG23X7nM
-	 7nlM22hKusmrY+RUe97yOjZs94/iKneZiH1aWq5hoWAVRa8nbq3P5jeEz2mJ0RCvsinXg
-	 PN9hNxVby5op9B7tBwYK2q8OBzBpKh+Drd9yoI64GMsxRPxbPznPLnqGa3NQ5ygN9W0UA
-	 RI3TryTviTAyiqs2wXoeo2Iyr8a+NnsHHq9UMUD5g95QVyrMa8Q9R/ONHlfCqjUYWoA==
+	bh=CyA3SEtVAYsvKr4mkOVI+9l6CkCv7zCE6lbG/JjjfMo=;
+	b=VqEer06dRZXKejBCWq1SzhNsZEZGND5htoPfZapOVzHQIXdZ+80g3uqZVVv+DEc77mIl
+	 pOpiDFBjTBYO5DbiUkbHCo5OqeQMY3IqZq1ZSigjUcJBFpgXVxeDeaxdncLyyWc5N8L6q
+	 B1fqVfc69/ZZ4R3xARwk8I5JGHDRNu5SiA7i8OmPccACJg/4+K4RDSXUIkz4K7f24Pbjh
+	 qI9rFfzI0p7nvFqaFUDxE+klpQlYZetCQDP7zr98PclgbmjH82dO0nzoltKgvf9fMBaUC
+	 /G07AvB2CKUwahvv29vB3Cq60T8czVnvZVmAOwq01EHStXREfw8XLRrNCx/15wfOWIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iEmH1X0h;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OY4XjC4D;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD5C606A335
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:16:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BD5C606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89903606A32D
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:16:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89903606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iEmH1X0h
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f0481b35c9so9931675ad.0
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:16:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OY4XjC4D
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0458cc9easo15471235ad.3
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:16:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796847404; x=1797452204; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796847406; x=1797452206; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=btUbetnuXJs/xXAN/qzDAKN55zdtCIUFJdsrBrK8sZE=;
-        b=iEmH1X0hLYQfU8Y02P6+93QUsqJiZgGsToqoa23DKi8SwqXr0gfJdnSqCCDAOJWw/3
-         1CZVwvlHDyqKcfj8MWA93PZXYtrZ+CB92Fj4MgKWuMRYmic11w4ehs1/79oV/8sY8urZ
-         FvM3huzkmNj4iNj2pX3Ah6iz0WlfhxKReBRAlRI8mrjff646tpBrt0vk6v25lyOFO8jh
-         zcl5O45xO1dcz2sl2L3AyuZEjY5jGIUBQqUDGeoOFRFk4Ki4aEHtpABzKOLsZ92gofJU
-         MuasRC10YtXtrCWoOqWzaI27x42J3QoKczYA/zj2QjDlN4tY5obwzS3stXO3f/PlcJXL
-         VWQw==
+        bh=CyA3SEtVAYsvKr4mkOVI+9l6CkCv7zCE6lbG/JjjfMo=;
+        b=OY4XjC4DzU+vv8eVzo9tT54EsS4vFwQnooewpRh23NC3Sod1F2orl9A9XUZ5cRXJsj
+         BMH6x2GBSGuctcoGz34OukAW/NxsjrEjCR7V+YSn3XZ0YkXDvRpxADmXzOU7SIIextTf
+         5d3Jaa4MhPncFOPAHRGL+XYsZqf8yOsRZ/W9b+HutC+NMAKObfn8TetdlNJFeHiY8WW7
+         ELIkHWo9tH6N3Zolt/DOm5sgPrg0LT/vx92huO9hrw9kNYVpPSo32PZxJrnmqg4ufs2C
+         3Vn/ks1yaoMXTHYnY7uDhin3WU3KsmEPsv61OLp/9JeXczr1ITdZ/bMO3TErF0S/Vrxs
+         OY+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796847404; x=1797452204;
+        d=1e100.net; s=20260707; t=1796847406; x=1797452206;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=btUbetnuXJs/xXAN/qzDAKN55zdtCIUFJdsrBrK8sZE=;
-        b=dBmnrcKkzuCVaRqdLn82YPuR9xkNbsYijyJTLJpBwpLCnkIRH1NwwZcz6v//5PH7s1
-         2IWBVwurCRI5RjjXa55AhmULefzPs3rsccnhDjA2Qj56Tu49j4yql4Nq6B6x1xsEwkdG
-         jwP7jw+qbKA1EPAZlkTgSvKWixd/8p95+eNHLgSNoX1r9pxKGzCk4QmpPE5kzcOPiG1Y
-         FZTWChY26db551PJphjIZ8nMuW4yTnzXbcb0DBoocgxNvR7ugR/8QtjHjoN4LVr5sPyP
-         4WxU8xGjTqedxrjGdDQ0ujTjCn+XHaQEt2R2uuTYc4Ihi/HO6YVqumVJB4dUkrMg8ggX
-         OF6w==
-X-Forwarded-Encrypted: i=1; AL+hErHJP1Ru4DiyHL4KvxI9oaEdw82GZHAyIoqMREvc42FbYiEGSwRKGytK6XwUWb+VTLG/axg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHX9vpVVvuuTzCaH6iB6CEyE+T5BR2tswCJ18295PHRhRSNAqO9
-	p4cJAcIeiSQVlg4w9M9y7PZc9Ge544actTul84WeonDX6w2NLZ18dsw9ikEXO7rMzic=
-X-Gm-Gg: AZFdTZdq02vvO3Pbg5F54pQFos0/CEPythoNEmikWDsK2O3YaCEhUHNABJPbfTEXxcm
-	en0k0BhE+6sqtnD6zxU0DAVscLUNwYTiEFtVkJujhNOOJ7794IuNLP+dU10ZHJFisvvsVOUDP2m
-	0lrxl8u3VyVrQoWV5DbFdOSfyWTcsS8ovsZ4CsUCCvkm+IzgglTBwB0isSJwkS4O2jCLe3w38Eu
-	8S/XKpBOxXhvEQHDZIbKBl4zzEyB9NyVHQlMU95EF9qBW/e/I/j1ywaNBEodtF0N3cLNtAa6boU
-	6+dYuV8Fsu0E3uByEcxzUwd1p1wyzFr3Ln/VUdrtVqs0YKBm9Xacwpk4n/9kYR2v6o9vni1MVNx
-	CyL9wt077iEx4tJn4InP1FqQcMfxrZ8sLYYR8krEfGJVce9L5LZFxo3PBuS/b3ntt/f4dnWChRB
-	290D2M5WgZbolnzXE6HrGuqfJihZMnbzkO4/UKgePXFlk8XroieaNOCqmYdMJ1chwEprT8Nn+H0
-	z0pjaKn6a7kouSmXyJnlflBKwbS15ALc+2CVaF+p0KBDZiV3Wng2WS+agrGY47ub/bL8i9vFAlg
-	T30U/61wmGboryWBGTe5t3nBp4WquzrV72SyIkZSnTQ8o5i4Xlgkvno=
-X-Received: by 2002:a17:902:f650:b0:2e8:4f3f:60dd with SMTP id d9443c01a7336-2f42c5389c2mr33021435ad.37.1796847404479;
-        Wed, 09 Dec 2026 12:16:44 -0800 (PST)
+        bh=CyA3SEtVAYsvKr4mkOVI+9l6CkCv7zCE6lbG/JjjfMo=;
+        b=CFxGuyD+5U4zhj03/N2/xzs49Xe3VhHC0GX2KrBRQUK9A86vgZE04xvBb/yt7laO6n
+         ognWkUsz0nbpzZ7sIGfltLaylMm2x9JKt8c96riV4laZ+IfPonxiY2SDnDlVjt/7f5mn
+         dwR4gmBvkpiVy7qq91yRxtAJ+6dCWrau5hTxXNwp5wSEvg1U24L3dsVRzsC8niycgw2J
+         IgIJssjvyScdQR59eq30G4Be6shZth9DVmxdAEPLTI342Dqee36gYOppk2iFcwA5MCab
+         uhnQKehpXYG9UNVyIUrNwKTGMI1R4MO4SSvWRTZzpTLU87JhCDsghikBXlyEGVLOBW+A
+         2NRQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwkHys95KI9Xsg/Ozj8CRY4cHn5XQHDkK6CZFOpCHE/AFZUx5Sw4C+diCXn0y709fd4as=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHI1j8zfkwSzR/SkedKItEJZSr57rnwW8J+/7hb6l19f/bSRfPy
+	3gidHA8xb/VWG/u4aMsQUGl0xUnRVcomas3HAY4z7ifeVFuRv0mqy1EOvZTG9zJd94iE5Okxxux
+	U3mzK
+X-Gm-Gg: AZFdTZfQltJTAMesahWiGMpGLeyXc2cCoaOyy6qRuI1gD8SE2AF3mHE6xfqOtWJfigQ
+	Az/+oGEUXKh77crHil619ZlcnKGod9VsPS/igeQayKmgQLETk0r83WEDqxJemy33FPpL6fn+7QF
+	7HmVy9Er9XXfyuThZqutcD3Bxo8v1rxn/vnWWYYqM5qCXnU9A7EasAi7bsu+pebFqBgPE1L9JKW
+	MJGUEUO/l+QN8prLIDDUowOMW3ivxGvftGY3CgFWMlq4DE357mN0kAUnu0V+3Sj2pIePnsmPxfF
+	/UEdLRuNas16M3NTJhiR6rJmXTdU5ddGj0bUgeSVuhg6MGaH5fZfLi7ulgLIRfF+OYN0nmEuiBf
+	A/MeejtfZl/hReQapDmk9oZJ+Qu/QXgodiSmfp72Zx/wqp1TvNckiFe2KLqXE8IqJ0KMHaZv7Xb
+	cndl6pR9C+zJzldIUEFHKiT8Vkau0o622KDE8Gdd2YKescp82yT4rBlJd/kFSFgvTfiKz9jBAfU
+	/UMb2VPy3EDDw77v4832+aQxFqs11jnWsOXwmh2VuqNquKdUSUIBRKnDiAz6gy4Av0fpQJgOag5
+	pT4WjpjbBUuCDKwuhdXYTaTiGdLKc6ZMto5aTLh5iOu/ZTX5rhXCC17vMKsFgGpiUBHp9AvvQxC
+	R
+X-Received: by 2002:a17:903:1ae7:b0:2ef:e044:290c with SMTP id d9443c01a7336-2f42c43a6aamr40100245ad.25.1796847405840;
+        Wed, 09 Dec 2026 12:16:45 -0800 (PST)
 Received: from p14s.cg.shawcable.net ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.43
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:16:44 -0800 (PST)
+        Wed, 09 Dec 2026 12:16:45 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com,
 	kchamart@redhat.com,
@@ -95,9 +97,9 @@ To: berrange@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 10/24] target/arm/kvm-rme: Populate Realm with runtime images
-Date: Wed,  9 Dec 2026 14:16:13 -0600
-Message-ID: <20261209201627.358877-11-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 11/24] target/arm/cpu: Set number of breakpoints and watchpoints in KVM
+Date: Wed,  9 Dec 2026 14:16:14 -0600
+Message-ID: <20261209201627.358877-12-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
@@ -112,222 +114,237 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Once the Realm descriptor has been created, tell KVM to transfer runtime
-images (kernel, DT, and rootfs) from guest memory to Realm memory.
+From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-This patch was originally authored by Jean-Philippe Brucker
-<jean-philippe@linaro.org> and updated to account for guest-memfd
-convert-in-place by Lorenzo Pieralisi <lorenzo.pieralisi@linaro.org>.
-It was later completely refactored by the current author.
+Add "num-breakpoints" and "num-watchpoints" CPU parameters to configure
+the debug features that KVM presents to the guest. The KVM vCPU
+configuration is modified by calling SET_ONE_REG on the ID register.
 
+This is needed for Realm VMs, whose parameters include breakpoints and
+watchpoints, and influence the Realm Initial Measurement.
+
+Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- target/arm/kvm-rme.c | 166 +++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 166 insertions(+)
+ target/arm/arm-qmp-cmds.c |  1 +
+ target/arm/cpu.h          |  4 ++
+ target/arm/cpu64.c        | 94 +++++++++++++++++++++++++++++++++++++++
+ target/arm/kvm.c          | 49 ++++++++++++++++++++
+ 4 files changed, 148 insertions(+)
 
-diff --git a/target/arm/kvm-rme.c b/target/arm/kvm-rme.c
-index ca90bf5af890..0996cddf0849 100644
---- a/target/arm/kvm-rme.c
-+++ b/target/arm/kvm-rme.c
-@@ -15,6 +15,7 @@
- #include "migration/blocker.h"
- #include "qapi/error.h"
- #include "qemu/error-report.h"
-+#include "qemu/memalign.h"
- #include "qom/object_interfaces.h"
- #include "system/confidential-guest-support.h"
- #include "system/kvm.h"
-@@ -29,18 +30,182 @@ struct RmeGuest {
-     GSList *ram_regions;
+diff --git a/target/arm/arm-qmp-cmds.c b/target/arm/arm-qmp-cmds.c
+index 9d3a3d9aa472..1c2f31db0d30 100644
+--- a/target/arm/arm-qmp-cmds.c
++++ b/target/arm/arm-qmp-cmds.c
+@@ -77,6 +77,7 @@ static const char *cpu_model_advertised_features[] = {
+     "sve1408", "sve1536", "sve1664", "sve1792", "sve1920", "sve2048",
+     "kvm-no-adjvtime", "kvm-steal-time",
+     "pauth", "pauth-impdef", "pauth-qarma3", "pauth-qarma5",
++    "num-breakpoints", "num-watchpoints",
+     NULL
  };
  
-+typedef struct RmeAlignedSlab {
-+    hwaddr aligned_start, aligned_end;
-+    hwaddr end;
-+    GList *region_list;
-+} RmeAlignedSlab;
-+
- OBJECT_DEFINE_SIMPLE_TYPE_WITH_INTERFACES(RmeGuest, rme_guest, RME_GUEST,
-                                           CONFIDENTIAL_GUEST_SUPPORT,
-                                           { TYPE_USER_CREATABLE }, { })
+diff --git a/target/arm/cpu.h b/target/arm/cpu.h
+index b2f393f50184..dfabcfc5eda1 100644
+--- a/target/arm/cpu.h
++++ b/target/arm/cpu.h
+@@ -1203,6 +1203,10 @@ struct ArchCPU {
  
- static RmeGuest *rme_guest;
+     /* Generic timer counter frequency, in Hz */
+     uint64_t gt_cntfrq_hz;
++
++    /* Override the default configuration, only for RME vCPUs */
++    uint8_t num_bps;
++    uint8_t num_wps;
+ };
  
-+static void rme_populate_slab(gpointer data, gpointer err)
-+{
-+    RmeAlignedSlab *slab = data;
-+    hwaddr aligned_start = slab->aligned_start;
-+    hwaddr aligned_end = slab->aligned_end;
-+    unsigned long page_size = qemu_real_host_page_size();
-+    size_t aligned_size = aligned_end - aligned_start;
-+    struct kvm_arm_rmi_populate populate_args;
-+    GList *list = slab->region_list;
-+    Error **errp = err;
-+    void *buffer;
-+    int ret;
-+
-+    if (*errp) {
-+        goto out;
-+    }
-+
-+    ret = kvm_set_memory_attributes_private(aligned_start, aligned_size);
-+    if (ret) {
-+        error_setg_errno(errp, -ret, "RME: failed to configure initial"
-+                         "private guest memory");
-+        goto out;
-+    }
-+
-+    /* Allocate page-aligned memory */
-+    buffer = qemu_memalign(page_size, aligned_size);
-+    if (!buffer) {
-+        goto out;
-+    }
-+
-+    memset(buffer, 0, aligned_size);
-+
-+    for (GList *elem = g_list_first(list); elem; elem = g_list_next(elem)) {
-+        RomLoaderNotifyData *region = elem->data;
-+        hwaddr offset = region->addr - aligned_start;
-+        memcpy(buffer + offset, region->data, region->len);
-+    }
-+
-+    populate_args = (struct kvm_arm_rmi_populate) {
-+        .base = aligned_start,
-+        .size = aligned_size,
-+        .source_uaddr = (uintptr_t)buffer,
-+        .flags = KVM_ARM_RMI_POPULATE_FLAGS_MEASURE,
-+    };
-+
-+    while (populate_args.size > 0) {
-+        ret = kvm_vm_ioctl(kvm_state, KVM_ARM_RMI_POPULATE, &populate_args, 0);
-+        if (ret) {
-+            error_setg_errno(errp, -ret,
-+                "failed to populate realm [0x%"HWADDR_PRIx", 0x%"HWADDR_PRIx")",
-+                aligned_start, aligned_end);
-+            break;
-+        }
-+    }
-+
-+    qemu_vfree(buffer);
-+out:
-+    g_list_free_full(g_steal_pointer(&slab->region_list), g_free);
-+}
-+
-+static RmeAlignedSlab *
-+rme_init_aligned_slab(RomLoaderNotifyData *region)
-+{
-+    RmeAlignedSlab *slab = g_malloc0(sizeof(RmeAlignedSlab));
-+    unsigned long page_size = qemu_real_host_page_size();
-+    hwaddr base = region->addr;
-+    hwaddr size = region->len;
-+
-+    slab->aligned_start = QEMU_ALIGN_DOWN(base, page_size);
-+    slab->aligned_end = QEMU_ALIGN_UP(base + size, page_size);
-+    slab->end = base + size;
-+
-+    slab->region_list = g_list_append(slab->region_list, region);
-+
-+    return slab;
-+}
-+
-+static void rme_insert_in_aligned_slab(RmeAlignedSlab *slab,
-+                                       RomLoaderNotifyData *region)
-+{
-+    slab->end = region->addr + region->len;
-+    slab->region_list = g_list_append(slab->region_list, region);
-+}
-+
-+static GList *rme_swizzle_memory_regions(void)
-+{
-+    GSList *tmp, *node = g_steal_pointer(&rme_guest->ram_regions);
-+    GList *slab_list = NULL;
-+    RomLoaderNotifyData *region;
-+    RmeAlignedSlab *slab;
-+
-+    /* Memory regions, i.e @node, appear in ascending order */
-+    while (node) {
-+        region = (RomLoaderNotifyData *)node->data;
-+        tmp = node;
-+        node = g_slist_remove_link(node, tmp);
-+        g_slist_free(tmp);
-+
-+        /*
-+         * The slab list is empty, so simply create a slab based on the first
-+         * entry we got from @rme_guest->ram_regions.  Since ->ram_regions are
-+         * sorted, we are guaranteed to start with the lowest region.
-+         */
-+        if (!slab_list) {
-+            slab = rme_init_aligned_slab(region);
-+            slab_list = g_list_append(slab_list, slab);
-+            continue;
-+        }
-+
-+        /*
-+         * Slabs and ->ram_regions are sorted, so we know the last slab in the
-+         * list is always the current one.
-+         */
-+        slab = g_list_last(slab_list)->data;
-+
-+        /*
-+         * TODO: Add support for memory region that straddle two pages if we
-+         * think it is important.  Doing so may lead to large memory areas that
-+         * may not be accommodated easily by qemu_memalign() in
-+         * rme_populate_slab().
-+         */
-+        if (region->addr < slab->aligned_end &&
-+            region->addr + region->len > slab->aligned_end) {
-+            error_report("Memory region [0x%"HWADDR_PRIx", 0x%lx]"
-+                         "straddles two pages",
-+                         region->addr, region->len);
-+            g_free(region);
-+            continue;
-+        }
-+
-+        /* Add the memory region in the current slab if it fits */
-+        if (region->addr >= slab->end &&
-+            region->addr + region->len <= slab->aligned_end) {
-+            rme_insert_in_aligned_slab(slab, region);
-+            continue;
-+        }
-+
-+        /*
-+         * Allocate a new page aligned slab if the region can't be fitted
-+         * in the current slab.
-+         */
-+        slab = rme_init_aligned_slab(region);
-+        slab_list = g_list_append(slab_list, slab);
-+    }
-+
-+    return slab_list;
-+}
-+
- static void rme_vm_state_change(void *opaque, bool running, RunState state)
- {
-+    Error *errp = NULL;
-+    GList *slab_list;
-+
-     if (!running) {
-         return;
+ typedef struct ARMCPUInfo {
+diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
+index 0e5956e5fe6b..a34de3d2947c 100644
+--- a/target/arm/cpu64.c
++++ b/target/arm/cpu64.c
+@@ -33,6 +33,7 @@
+ #include "system/tcg.h"
+ #include "kvm_arm.h"
+ #include "hvf_arm.h"
++#include "hw/core/boards.h"
+ #include "whpx_arm.h"
+ #include "qapi/visitor.h"
+ #include "hw/core/qdev-properties.h"
+@@ -680,6 +681,98 @@ void aarch64_add_pauth_properties(Object *obj)
      }
+ }
  
-+    slab_list = rme_swizzle_memory_regions();
-+    g_list_foreach(slab_list, rme_populate_slab, &errp);
-+    g_list_free_full(slab_list, g_free);
-+    if (errp) {
++#if defined(CONFIG_KVM)
++static void arm_cpu_get_num_wps(Object *obj, Visitor *v, const char *name,
++                                void *opaque, Error **errp)
++{
++    uint8_t val;
++    ARMCPU *cpu = ARM_CPU(obj);
++
++    val = cpu->num_wps;
++    if (val == 0) {
++        val = FIELD_EX64(cpu->isar.idregs[ID_AA64DFR0_EL1_IDX],
++                         ID_AA64DFR0, WRPS) + 1;
++    }
++
++    visit_type_uint8(v, name, &val, errp);
++}
++
++static void arm_cpu_set_num_wps(Object *obj, Visitor *v, const char *name,
++                                void *opaque, Error **errp)
++{
++    uint8_t val;
++    ARMCPU *cpu = ARM_CPU(obj);
++    uint8_t max_wps = FIELD_EX64(cpu->isar.idregs[ID_AA64DFR0_EL1_IDX],
++                                 ID_AA64DFR0, WRPS) + 1;
++
++    if (!visit_type_uint8(v, name, &val, errp)) {
 +        return;
 +    }
 +
-     kvm_mark_guest_state_protected();
++    if (!MACHINE(qdev_get_machine())->cgs) {
++        error_setg(errp, "num-watchpoints option is only valid with "
++                   "condifential-guest-support");
++        return;
++    }
++
++    if (val < 2 || val > max_wps) {
++        error_setg(errp, "invalid number of watchpoints");
++        return;
++   }
++
++   cpu->num_wps = val;
++}
++
++static void arm_cpu_get_num_bps(Object *obj, Visitor *v, const char *name,
++                                void *opaque, Error **errp)
++{
++    uint8_t val;
++    ARMCPU *cpu = ARM_CPU(obj);
++
++    val = cpu->num_bps;
++    if (val == 0) {
++        val = FIELD_EX64(cpu->isar.idregs[ID_AA64DFR0_EL1_IDX],
++                         ID_AA64DFR0, BRPS) + 1;
++    }
++
++    visit_type_uint8(v, name, &val, errp);
++}
++
++static void arm_cpu_set_num_bps(Object *obj, Visitor *v, const char *name,
++                                void *opaque, Error **errp)
++{
++    uint8_t val;
++    ARMCPU *cpu = ARM_CPU(obj);
++    uint8_t max_bps = FIELD_EX64(cpu->isar.idregs[ID_AA64DFR0_EL1_IDX],
++                                 ID_AA64DFR0, BRPS) + 1;
++
++    if (!visit_type_uint8(v, name, &val, errp)) {
++        return;
++    }
++
++    if (!MACHINE(qdev_get_machine())->cgs) {
++        error_setg(errp, "num-breakpoints option is only valid with "
++                   "condifential-guest-support");
++        return;
++    }
++
++    if (val < 2 || val > max_bps) {
++        error_setg(errp, "invalid number of breakpoints");
++        return;
++    }
++
++    cpu->num_bps = val;
++}
++
++static void aarch64_add_kvm_writable_properties(Object *obj)
++{
++    object_property_add(obj, "num-breakpoints", "uint8", &uint8_type_info,
++                        arm_cpu_get_num_bps, arm_cpu_set_num_bps, NULL, NULL);
++    object_property_add(obj, "num-watchpoints", "uint8", &uint8_type_info,
++                        arm_cpu_get_num_wps, arm_cpu_set_num_wps, NULL, NULL);
++}
++#endif /* CONFIG_KVM */
++
+ void aarch64_cpu_lpa2_finalize(ARMCPU *cpu, Error **errp)
+ {
+     uint64_t t;
+@@ -829,6 +922,7 @@ void aarch64_host_initfn(Object *obj)
+     kvm_arm_set_cpreg_mig_tolerances(cpu);
+     kvm_arm_set_cpu_features_from_host(cpu);
+     aarch64_add_sve_properties(obj);
++    aarch64_add_kvm_writable_properties(obj);
+ #elif defined(CONFIG_HVF)
+     hvf_arm_set_cpu_features_from_host(cpu);
+ #elif defined(CONFIG_WHPX)
+diff --git a/target/arm/kvm.c b/target/arm/kvm.c
+index 80296e0a867c..c8a821d7fab6 100644
+--- a/target/arm/kvm.c
++++ b/target/arm/kvm.c
+@@ -985,6 +985,51 @@ out:
+     return ret;
  }
  
-@@ -55,6 +220,7 @@ static gint rme_compare_ram_regions(gconstpointer a, gconstpointer b)
- 
- static void rme_rom_load_notify(Notifier *notifier, void *data)
- {
-+    /* Each memory region is free'ed in rme_populate_slab() */
-     RomLoaderNotifyData *region = g_memdup2(data,
-                                             sizeof(struct RomLoaderNotifyData));
- 
++#define KVM_REG_ARM_ID_AA64DFR0_EL1     ARM64_SYS_REG(3, 0, 0, 5, 0)
++
++static void kvm_arm_configure_aa64dfr0(ARMCPU *cpu)
++{
++    int ret;
++    uint64_t val, newval;
++    CPUState *cs = CPU(cpu);
++
++    if (!cpu->num_bps && !cpu->num_wps) {
++        return;
++    }
++
++    newval = cpu->isar.idregs[ID_AA64DFR0_EL1_IDX];
++    if (cpu->num_bps) {
++        uint64_t ctx_cmps = FIELD_EX64(newval, ID_AA64DFR0, CTX_CMPS);
++
++        /* CTX_CMPs is never greater than BRPs */
++        ctx_cmps = MIN(ctx_cmps, cpu->num_bps - 1);
++        newval = FIELD_DP64(newval, ID_AA64DFR0, BRPS, cpu->num_bps - 1);
++        newval = FIELD_DP64(newval, ID_AA64DFR0, CTX_CMPS, ctx_cmps);
++    }
++    if (cpu->num_wps) {
++        newval = FIELD_DP64(newval, ID_AA64DFR0, WRPS, cpu->num_wps - 1);
++    }
++    ret = kvm_set_one_reg(cs, KVM_REG_ARM_ID_AA64DFR0_EL1, &newval);
++    if (ret) {
++        error_report("Failed to set KVM_REG_ARM_ID_AA64DFR0_EL1");
++        return;
++    }
++
++    /*
++     * Check if the write succeeded. KVM does offer the writable mask for this
++     * register, but this way we also check if the value we wrote was sane.
++     */
++    ret = kvm_get_one_reg(cs, KVM_REG_ARM_ID_AA64DFR0_EL1, &val);
++    if (ret || val != newval) {
++        error_report("Failed to update KVM_REG_ARM_ID_AA64DFR0_EL1");
++    }
++}
++
++static void kvm_arm_configure_vcpu_regs(ARMCPU *cpu)
++{
++    kvm_arm_configure_aa64dfr0(cpu);
++}
++
+ /**
+  * kvm_arm_cpreg_level:
+  * @regidx: KVM register index
+@@ -1201,6 +1246,10 @@ void kvm_arm_reset_vcpu(ARMCPU *cpu)
+         fprintf(stderr, "kvm_arm_vcpu_init failed: %s\n", strerror(-ret));
+         abort();
+     }
++
++    /* Update KVM state before it's loaded to CPUState */
++    kvm_arm_configure_vcpu_regs(cpu);
++
+     if (!write_kvmstate_to_list(cpu)) {
+         fprintf(stderr, "write_kvmstate_to_list failed\n");
+         abort();
 -- 
 2.53.0
 
