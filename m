@@ -1,130 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851062;
-	b=heh92AwF2yKYyU3rqrDxUA6mmXherCQzL8EnqYwY1W5r9d+/dmYd5aR8G+O/NC5m22jS
-	 O2avkKtDZkdhg4WmDiD/pv4Vv7EAa8syjRn6XhsY2tTJGTRVLVA7eRUJyubJuq5DAqyyA
-	 5RXg8YfWNLcpzJ53ZzP0ELy0lqEeHgPjTq456wuuewK0YYJP/1hO5VfbQ2KKAOMExrrEo
-	 +Hayvr6Lzdy0wfHPlWdfCru3QGSQ/PMu5pQ7uAnBmAnEH3RePuDVDn9rl07KTQBB3vQAy
-	 0Gljsk1bwdf9IGzV/3QfcVq39glM0tbsNWzOvntTz8NUf2HIQ+0WtNs0zDkk4PsDCSQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851062;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bAkMw6Fpl0Lh2MA6wFPJDAlxahNEqg12HeiUvxtkHX8=;
-	b=uOPYmux+z4UXUbvjG+K9Jcc4PwedIraxGubEj5+226todkOUA7U6U91YKOYBh1cv6PqU
-	 W4mM5xTyJq/GkVAqKWiBcavNaXaz04ISDR+YZMLLoxXVs02e5CHZoT4vThaN0Kv90amED
-	 dm0bqZccDhY2tjUG7G3Dtf3FnwI9wdQIRTAyduOVY2El9J+mLuxdp3+xOxVvXAHoaXGJj
-	 M1+TjweQWH7XTGciBVcu9w73OQqhjJ2uUoisxYTC4q87/gCfe6PnGdMocWaDTCqEjt/ad
-	 WJJgwknzZRoeRLBzdmXkR9Ys2w3GOZYWXruSJf4/8CoiNIK0f/CDelCTUGK4XKqnZzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=enRWyUTN;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=b2Un9X2M;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796851654;
+	b=WP+cU9Fc2zXp+wLtlsO379X9PvazfZwuCv4DDrMqOgwOyZxXZxvTwbnsxHGNm1lTACuc
+	 dXvsZLXc/kx9/L/igSe7ZiTmebX5Y/kKL04gRqZHu/0tvYjc8FjTdS83YFvEGmYqJKGa5
+	 w8PA+8OORdL2PBTQOmOi4FsTYfNsWjdOE1XQsUl1Oj6PF8F64lmsippD/4jeyBlqHyxdU
+	 vnoixS68h2ztFTdXg0eK0g0Mq80FOzTaGZ6HfiPSM0AlIfVnQJFITpkl+Im/EFquCqyG9
+	 jxLXDjjXzlhRKV+HW3IS9HhWPDmuYcL6Oyb8v5/Y5cO3aqbHvILZVoI0E71J63RUiGw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851654;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8GKgI5geKtXQGpVUkIK5q/SwRc/UpkXdQc5UreKRbU0=;
+	b=AFye75ou/Scq7lhVn+FITGy0iFqVXpIVExG0gNVolFtloF3RKiZ6S8TVF+xBvPOuoG1j
+	 4NuBeKnlTHpIzLDXSq2lsctRwWjEf2VJ/qnSF4h0yeEAS+k+fI8r1broa2GHJ5rLLdFuX
+	 1NPipf+WfqJxjqQjv2+rVX/oydcvlBtFG4na8WBshnF1v5K3kobRPjhtc3kI4ZcSQ8Tcv
+	 AJUIK5v5eDCI8RhqHIvMuiE7VOXgjIYnbti7nzdKrcW1838izIYpxyUvLtIbxdyBn91xB
+	 0K7SSJhLu8UX6Hdk47KmYtBvKK1MzLbnREFtLQ65375prN+0/BTiG7GJqnHLmlyrn4Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=awo68d23;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D0B606A323
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 21:17:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D0B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5420606A330
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 21:27:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5420606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=enRWyUTN;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=b2Un9X2M
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id B67E27A0263
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 16:17:40 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Wed, 09 Dec 2026 16:17:40 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796851060;
-	 x=1796937460; bh=bAkMw6Fpl0Lh2MA6wFPJDAlxahNEqg12HeiUvxtkHX8=; b=
-	enRWyUTNu825mdTjmmScgioPukjvDXX5etZpFsjlsRcGdc46iw2DGtMJD2iLX82/
-	eOmT1U+xq5f9CKgKbiL6xJ8jHTEU75W336/WjXyK6F5RSsgnlUOFLPLL/ZOhDPow
-	SOyLp839oocbVTXkPDXRkZWLG5DNDcFpplV53K2ZhQSFW8rc4h9YuU4Q6WaT1/xS
-	KPxyuCubJ9OQ+tSMyUBWENq1pJizbhJJkkUEA5Li1CSagJTwk9Gt3HQC4wk94r5j
-	588vInW1xyb1HzWjzUiFDwqFRuU0b5TBIyxo/s2Ezh52K/1cZlPXcXg1CT6xyZ2m
-	/pryk6ukTBbFjAjEuedPTw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796851060; x=
-	1796937460; bh=bAkMw6Fpl0Lh2MA6wFPJDAlxahNEqg12HeiUvxtkHX8=; b=b
-	2Un9X2MxhdEVIsIBF/HQ9LFBjPr3SoITqjfg2eUYlu6fUxiwjSJE6vHUB8iEjWWr
-	x0dW8xTOVLQWUtlebjSJJFJrSndjdgASNithZm/XFIWc7k7xYSJgm29a2KZ9CvE/
-	nNnjgvktnEIWQ4PGwHZfnMQ+3u8SDiTK3ccOJ1kiN7dZN7zxrGK9Zym55b6Lzl+f
-	YqBK7eijRZruwvlMcoq9njJctSmrqbNg9ZaT75YLowTOrZIL7gCzNYeG+UCp6j19
-	l6xjLTLisMU0MW/2ebAD0KH9n/cgJPLvtNsJNzO5+8b7G9jJMo3INjJ0rVeHK+n+
-	Ac5cpI5yH/QrWMiG7ez/A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796851060; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:fNRdhPnVlL7iMIl8pHXwr9dQ6Kr04CWPsHRzhkWxkhwh2d/
-	U7ahGKJUxKEKKOLxWmqEtKxikJ4XQzDxpfR9w7qsuzUXEbxz+HYlMY1aSakyYIcc
-	aK9BLA9eBHKFjogi9SoKebTYvLXmvdXiQzz54aD7yBviHgYcPf2khESM5/grj888
-	fLjbWDEjCVLFXCMjzoxZO74+ksoACQwkdInVzaLeBOeiVREsdDOB8x4apogEX86c
-	BEGkbN+yWD5UzEHKS6/mGmHAZC6wth0HvW48a8QPImqfKWPCbvFpT+RHlm1kISev
-	pbDUI+NOiZOsfOOLTm8uASFZod2EUTiqPYGk9VQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:id2Q0iOeT3otAzaX4ne+1VFlSQt2ansgp9J0o1w9I7Y=:WJsGAvyKnWNiU9DOt0Bg2uhd2lvl2BnCCX4ByGXAEDo=;
-X-ME-Sender: <xms:dMUZazenrKJP5zjsgaLHQiJE5M4yxzs5bINkOhGz2J-PSYe0jYss1w>
-    <xme:dMUZa3mG5Y2Gk-aJPD2qEiUac1XhnWbEmArfn5qWNm-_I8-QH0-F9UHcQ26NAFtgc
-    _kpeN8diOwM1xLwm8KeE-bXcw1bwOh5PrlTBKIChk0EFk-FXgSpBy4>
-X-ME-Received: <xmr:dMUZa4iwggLMqLQJAqEt-Yxr5DnzarF8a3aLxBf57pdrSRkbvlP6tXaDszBTdg>
-X-ME-Proxy-Cause: dmFkZTGJXdks22TjhAQ2n5DQCUHM1ks1+g04XPllmZd3htvEE1XAT9wxr7SjDj0Jq0a56s
-    MWUCYnjv7Y/tMGYRG8M7dfiPwiLB/m/gY7HYlkKAawOOrUuz1WdKLYrzXmiPfaG3gnSzlI
-    AsE6VsM1X49YVGuMD3B0Zl2y/WtEMFv/wkNH8owvFn1YHXVGj4P3bWwgomZUgkwLjSA6RB
-    VyirDCE3q/hgh/l0tQpPHJwgOQKBUgQch1eGXbr7KhQQDznp85kDLSosSqWSp/e7FXBEWM
-    LYIvjxQPevhTcG3DJtsI9Gd19jfqCZPqb21QHQRxjkOT+c4ybfd2a5QqqDXDVbJOcVr4YP
-    YLgARNAHJe894bCdYiuxRVhGx3j7ambf70TMtVDvJWGq4hAhIfymi+bKBJt7zpG69xgotQ
-    7l2x5d24aHFYGMVOTQdO5oCaHPBTOxQY6e1zBiUIaqb97Jdwle0VGhHcn3X9H8w38y8GPj
-    6oO9wo3R4zHeh7VMpVq0W+a+ZD136NkIxR6KHS2oPd+xinsbUI/mg30qLclfbNA8VDdQBD
-    RtHsuDb5wFbF8CXnDR0ikbaRWLVurRwqYNS3dsQbYY//FTYXcTVTLPepOzigXoVjSqZHP8
-    YFmUL3fdHpHFf9HWJ5+KMeJcUCfZISu42oOZcVexmUYxnxmtwzCCU4yAsPIg
-X-ME-Proxy: <xmx:dMUZa4Hw-umRiZBnifsjWl0HNThCTVoXZKqEnn7mbgOxYsYrv2luHQ>
-    <xmx:dMUZa3xuorLB_WUZbaOYjmtYM-dQmg2LSJnuue5lK6zrG1GWG-BZrA>
-    <xmx:dMUZa_omyyqJ7cyHm8u8Y0OuNBbw7FnV_m8yDIbq-7mtzeU4OM6UJQ>
-    <xmx:dMUZaydCtvZqwu_TMtqQj8FTfxyedqlfEY56Spa3LhT3BXzV9-7fAQ>
-    <xmx:dMUZa5GekfUGukAjycOFqmIMlYKFFXz6YMCL766F1RvGWbJEZtc6RjhO>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 16:17:38 -0500 (EST)
-Date: Wed, 9 Dec 2026 14:17:31 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: Simon Song <xinmengs@nvidia.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, "Kevin Tian" <kevin.tian@intel.com>,
- <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Longfang Liu
- <liulongfang@huawei.com>, Shameer Kolothum <skolothumtho@nvidia.com>,
- Yishai Hadas <yishaih@nvidia.com>, Danilo Krummrich <dakr@kernel.org>, Zhi
- Wang <zhiw@nvidia.com>, Alok Kumar <alkumar@nvidia.com>, Manish Honap
- <mhonap@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>, Aniket Agashe
- <aniketa@nvidia.com>, Neo Jia <cjia@nvidia.com>, Kirti Wankhede
- <kwankhede@nvidia.com>, Surath Mitra <smitra@nvidia.com>, Krishnakant Jaju
- <kjaju@nvidia.com>, Alexandre Courbot <acourbot@nvidia.com>, John Hubbard
- <jhubbard@nvidia.com>, alex@shazbot.org
-Subject: Re: [PATCH 1/2] vfio/pci: let a variant driver report the size of a
- BAR
-Message-ID: <20261209141731.680b958f@shazbot.org>
-In-Reply-To: <20261209025018.1786193-2-xinmengs@nvidia.com>
-References: <20261209025018.1786193-1-xinmengs@nvidia.com>
-	<20261209025018.1786193-2-xinmengs@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=awo68d23
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5273da69b9so217526266b.0
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 13:27:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796851652; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pRfUp7RaXlb6aqIs0TXILbhOyn26I6AxKHeGruCMmFgsRIaU7VqYcjVUqT9t1XAA23
+         lxTCrPkWdnqhPelAkwA+gklvqtAVy/1DF90sV128J3ExmKnjuFfP4b8s7hGcBi6rEFKL
+         q7vPy9hnxUT/CRGc1eaRSITSBYM6r6lvO9viY5Jhe4nj9CCu995CkcGsP4+aRtli4gFG
+         GdWEbYnJiRi1dQQdbZHyge8fx4wmRxBxmMIha/xasvS2lqZ7gW2scg25BQCZIs93uspw
+         WJBpUhGo6GHVKCgVwwbB+mZ0GHbr2yW8dzOrIf5haVVpP/KGsOs5rDmmVFScUvSCSo0O
+         13Jg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=8GKgI5geKtXQGpVUkIK5q/SwRc/UpkXdQc5UreKRbU0=;
+        fh=v3z/tFn/JaGMqzH7+kr7qpivL6z2VohGa8dVYglDRRI=;
+        b=fzwcrxSp6nSi/WNXrFnILMIwAWHdosBxGpveJVrFG6G/f5dftE2BU/5Dx6X4+z4Y1H
+         9OZ5RrEBGRAQ3Sa1ez09mlZNE5RL7Oy7dLPbV7QCld4kCr9hfxZCMIOcKsGSMyDkrE8N
+         LELFmc6Rdhu3mWrJ3YgpTxMoW0g6vhdhKi3H7UbaQ+y15XmV0TJej9zdVTK143rkoV2m
+         /GWqJpztAgr+OpkbpCBleYd3WThLejHoFgaOv729R73zxZFn4HlG41aqZo88A/mSFNsy
+         e9d6JWxe0A6LRipXBjHSaHWfNZ8NilsOWr/XQphBcdSa4UhPljOPWcRQxfPph2Zj3pRA
+         udvQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796851652; x=1797456452; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8GKgI5geKtXQGpVUkIK5q/SwRc/UpkXdQc5UreKRbU0=;
+        b=awo68d23DioApyIzeQQKANPAroLQbXfinc0z9Ws5mpQw6aZCYHcaurRu/x37LNRdIz
+         0/+ydaRR0amLzgs3c0fe8AT3sp10+1nXTqotbh3Z1GBmVJpcqHCnQkkRHN1uxNflbkUy
+         HJGejxYH6C5PB/KuNcRygFXLGCxWF7U2LopQM8VirGOua4yW3H0YPdRsDc9kX920pe7T
+         +/VyjCT0JBFJlc0Lh26MS89kYaeljlCJZP0nRERtfb3ddd/gdgETrDRfVLFPyyYOpxdv
+         lmaYWYyhLN7Lsr6pEQyKWG8zhvQxY7qFw40hdZJItXYZ+YEX3rtNjo1cqHjjkbUJW85t
+         VD2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796851652; x=1797456452;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8GKgI5geKtXQGpVUkIK5q/SwRc/UpkXdQc5UreKRbU0=;
+        b=adHA0ABoMkCUKTJX2cpKfnqUDDASM+QZo83ZTfBoecWmiswOwvhnP8EJJC4VxWG4el
+         1eFsmO8AqB2/BUSdyP+dt16KGURtwCQyrnWe41g6mfrFHxxLQvcUYaNIQEMwPBdPo9+W
+         wrwcMorNaIovz7zqNBoCAkNCrGd0a3VMmqnJz0cz/CdUbOtdQfOAeYFYbRjWG/iuCxSX
+         I8QxT6J4ZX3sKJSstCdDPadXm+HJ6CFIreQXWGpvj64eZ9jD8WR7KDR/KLxmpFIpOP9z
+         sk/MTBk68JJmlfepryXajDaC6SySjn9+w1IZIkuvl0bDmN56JVKBkiEEoBZwXIGbnMso
+         Qi9Q==
+X-Forwarded-Encrypted: i=1; AL+hErGfOum8se+CNOS37RLLXa4ue/0dXQOROj8A9dNLk/LHUXJ55rE9njI0uz14PQyOV4tJm2s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Zg3eUYSJNqsexfS1CixwIK/Bb4w1XTnT6lAg/1P80yc1UuvKm
+	YVYdUOdvDmx48x9ZBebvNzzCL8AOm43CgaVqNm8sQ05lR36TcBOc6ucS3Uiz1yqN4cgZeOD4Y78
+	daU2UcGJ++1DquYVy56x2mPJ/b5jtbdwJZtKckFWu
+X-Gm-Gg: AZFdTZeVJSBSkRsRfwNJetcCEp05wdU16SczyRSdWX07WPLexMF32TInumvlmMuzBUc
+	lpMxC8CsDs7s2bKJMsF7oKnP8IsdVqFfeEbG+CiSqMZVQRcw3beZzwbNPmycOH+B8DKUDjECVpo
+	1KnLiMFCyQx7FjJvDNAMh8lOnZyIGJ+DNe5Ku99o2BqoP6GxJZ46i/6OZr4F7qUDGUJdsWJ97db
+	RUzcQFDkbnlZBGDan5Nrw7IY+IEdMb6IZBU0UV+DGuXOf9Ia5wO7uAxGuUAGTLbrgnXpSOMgnV2
+	lNfMRcdlcEsUVpdOq+D5dx/dtDTpQ2It64mgAoektVv7P1R/bym0+P+lvgBql+yOy0qBWa0hFc3
+	nVKDouLmEfrk62XyDWP/5elKIdMN4AVxx9oDo+YfgaOphZ2e/mtqwDMPoM1+j9u/RksvkOZ/xS+
+	44wS22t9K8XE+VXwgwX3K2UQiC4o6cKdvSDAo4PX/ZFZLmiAN5s63FQIfD7byEwxWHuCbnaFzTV
+	SRtGAyyqHOU3Bl8E5Sixmob2LH+J0JQbX6kZqz9ewBcvtt3LUxv
+X-Received: by 2002:a17:906:ee8a:b0:c50:95a4:d2d9 with SMTP id
+ a640c23a62f3a-c5596706b9bmr321341666b.49.1796851651546; Wed, 09 Dec 2026
+ 13:27:31 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -134,148 +106,47 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261209163830.476066-4-jthoughton@google.com>
+ <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org>
+ <CADrL8HXptMk8uP4CBD2fjOuMXxNxQBx0+9vQ_WuUC1X=UkaAuw@mail.gmail.com> <DNGI0HTHQOYH.126408EK6MJP9@gmail.com>
+In-Reply-To: <DNGI0HTHQOYH.126408EK6MJP9@gmail.com>
+From: James Houghton <jthoughton@google.com>
+Date: Wed, 9 Dec 2026 16:26:54 -0500
+X-Gm-Features: Aa3M54qiLkTTC_9kb1WwB_oOUDxHOLXcV6ADhg42TOZY_4Qzc67bGggvyeKPowo
+Message-ID: <CADrL8HXs11TPmjPMoACAgwJ4x=3fFQF6fxJ7ZZJH5+Hke2jLXg@mail.gmail.com>
+Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when
+ current->mm is NULL
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: bot+bpf-ci@kernel.org, akpm@linux-foundation.org, viro@zeniv.linux.org.uk, 
+	arnd@arndb.de, seanjc@google.com, pbonzini@redhat.com, jmattson@google.com, 
+	axboe@kernel.dk, chleroy@kernel.org, david.laight.linux@gmail.com, 
+	david@kernel.org, chris@zankel.net, jcmvbkbc@gmail.com, dinguyen@kernel.org, 
+	schuster.simon@siemens-energy.com, dsterba@suse.com, daniel@iogearbox.net, 
+	andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, kpsingh@kernel.org, 
+	matt@bobrowski.net, peterz@infradead.org, mingo@redhat.com, acme@kernel.org, 
+	namhyung@kernel.org, rostedt@goodmis.org, mhiramat@kernel.org, 
+	linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org, 
+	stable@vger.kernel.org, martin.lau@kernel.org, yonghong.song@linux.dev, 
+	mason@kernel.org, ihor.solodrai@linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 8 Dec 2026 18:50:12 -0800
-Simon Song <xinmengs@nvidia.com> wrote:
+On Wed, Dec 9, 2026 at 3:52=E2=80=AFPM Alexei Starovoitov
+<alexei.starovoitov@gmail.com> wrote:
+>
+> On Wed, Dec 09, 2026 at 11:02 AM James Houghton <jthoughton@google.com> w=
+rote:
+> > Thanks, yeah this is a good catch. I'm not sure if changing the return
+> > value in this edge case is a genuine problem, but I'll add `size =3D=3D=
+ 0`
+> > checks (two of them) in v4 anyway, unless someone tells me not to.
+>
+> Pls stop acting over every bot comment :(
+> -EFAULT is fine.
 
-> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
-> index 511dcb49d2f6..03e12b1e4363 100644
-> --- a/drivers/vfio/pci/vfio_pci_core.c
-> +++ b/drivers/vfio/pci/vfio_pci_core.c
-> @@ -219,6 +219,10 @@ static void vfio_pci_probe_mmaps(struct vfio_pci_core_device *vdev)
->  		if (!resource_size(res))
->  			goto no_mmap;
->  
-> +		/* The variant driver presents this BAR as not implemented */
-> +		if (!vfio_pci_bar_len(vdev, bar))
-> +			goto no_mmap;
-> +
->  		if (resource_size(res) >= PAGE_SIZE) {
->  			vdev->bar_mmap_supported[bar] = true;
->  			continue;
-
-This looks incomplete.  Imagine the scenario where the physical BAR
-passes this >= PAGE_SIZE test, but .get_bar_len has shrunk the bar to a
-sub-page.  We allow the presented sub-page BAR to be mmap'd based on
-the size of the physical BAR.  We could also have a scenario where the
-physical BAR is already sub-page.  We'd attempt to reserve a dummy
-resource filling the gap between the physical BAR and page extent,
-allowing the user to mmap the presented BAR length, the hidden part of
-the BAR, and that dummy reservation.
-
-If we allow such an mmap in either case, we can DMA map that mmap,
-allowing DMA access to the portion of the physical BAR between the
-presented size and the page boundary.
-
-I think the fix is to expand the test further:
-
-		resource_size_t presented_size;
-		...
-
-		presented_size = vfio_pci_bar_len(vdev, bar);
-
-		/*
-		 * Skip BARs presented as unimplemented and any cases where
-		 * a BAR without a page-aligned size (sub-page or broken, non-
-		 * power-of-2) is presented and smaller than the physical
-		 * resource, risking DMA exposure of the physical BAR beyond
-		 * the presented extent.
-		 */
-		if (!presented_size ||
-		    ((presented_size & ~PAGE_MASK) &&
-		     presented_size < resource_size(res)))
-			goto no_mmap;
-
-Tested using a mask here rather than comparison to PAGE_SIZE per AI
-suggestion.  We don't enforce a power-of-two beyond kdoc, which for
-the most part is safe (though a broken representation to the user), but
-here presents an access risk if a large presented BAR is not at least
-page aligned.
-
-> @@ -1134,7 +1138,7 @@ int vfio_pci_ioctl_get_region_info(struct vfio_device *core_vdev,
->  		break;
->  	case VFIO_PCI_BAR0_REGION_INDEX ... VFIO_PCI_BAR5_REGION_INDEX:
->  		info->offset = VFIO_PCI_INDEX_TO_OFFSET(info->index);
-> -		info->size = pci_resource_len(pdev, info->index);
-> +		info->size = vfio_pci_bar_len(vdev, info->index);
->  		if (!info->size) {
->  			info->flags = 0;
->  			break;
-> @@ -1806,7 +1810,6 @@ int vfio_pci_core_mmap(struct vfio_device *core_vdev, struct vm_area_struct *vma
->  {
->  	struct vfio_pci_core_device *vdev =
->  		container_of(core_vdev, struct vfio_pci_core_device, vdev);
-> -	struct pci_dev *pdev = vdev->pdev;
->  	unsigned int index;
->  	u64 phys_len, req_len, pgoff, req_start;
->  	void __iomem *bar_io;
-> @@ -1833,7 +1836,7 @@ int vfio_pci_core_mmap(struct vfio_device *core_vdev, struct vm_area_struct *vma
->  	if (!vdev->bar_mmap_supported[index])
->  		return -EINVAL;
->  
-> -	phys_len = PAGE_ALIGN(pci_resource_len(pdev, index));
-> +	phys_len = PAGE_ALIGN(vfio_pci_bar_len(vdev, index));
->  	req_len = vma->vm_end - vma->vm_start;
->  	pgoff = vma->vm_pgoff &
->  		((1U << (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT)) - 1);
-...
-> diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
-> index 2f3fa2787737..c20151aee94c 100644
-> --- a/include/linux/vfio_pci_core.h
-> +++ b/include/linux/vfio_pci_core.h
-> @@ -66,6 +66,12 @@ struct vfio_pci_device_ops {
->  			       struct phys_vec *phys_vec,
->  			       struct vfio_region_dma_range *dma_ranges,
->  			       size_t nr_ranges);
-> +	/*
-> +	 * Optional, BAR length presented to userspace. Not checked: resource
-> +	 * size, zero or a smaller power of two >= PAGE_SIZE; fixed while open.
-> +	 */
-
-The typical idiom is to comment the callbacks in a kerneldoc above the
-structure definition, see struct vfio_device_ops for example.
-
-With the above sub-page issue resolved, what else requires PAGE_SIZE as
-the minimum length?  Power-of-two should be identified as a
-requirement, as well as the interpretation of zero, otherwise aren't we
-bound to just PCI imposed minimums (16 bytes for IO, 128 for MMIO)?
-
-> +	resource_size_t (*get_bar_len)(struct vfio_pci_core_device *vdev,
-> +				       int bar);
->  };
->  
->  #if IS_ENABLED(CONFIG_VFIO_PCI_DMABUF)
-> @@ -256,6 +262,20 @@ vfio_pci_core_get_iomap(struct vfio_pci_core_device *vdev, unsigned int bar)
->  	return vdev->barmap[bar];
->  }
->  
-> +/*
-> + * Length of a standard BAR as presented to userspace: the variant driver's
-> + * get_bar_len() if it has one, otherwise the length of the PCI resource.
-> + */
-> +static inline resource_size_t
-> +vfio_pci_bar_len(struct vfio_pci_core_device *vdev, int bar)
-> +{
-> +	if (bar < PCI_STD_NUM_BARS && vdev->pci_ops &&
-> +	    vdev->pci_ops->get_bar_len)
-> +		return vdev->pci_ops->get_bar_len(vdev, bar);
-> +
-> +	return pci_resource_len(vdev->pdev, bar);
-> +}
-
-We can actually get into trouble if the driver expands, rather than
-shrinks the BAR, so it's probably best to go with something more
-similar to the algorithm you originally proposed off-list:
-
-	resource_size_t len = pci_resource_len(vdev->pdev, bar);
-
-	if (bar < PCI_STD_NUM_BARS && vdev->pci_ops &&
-	    vdev->pci_ops->get_bar_len)
-		len = min(vdev->pci_ops->get_bar_len(vdev, bar), len);
-
-	return len;
-
-Thanks,
-Alex
+Okay, I'll keep it as it was, thanks Alexei. I figured this Sashiko
+feedback was pretty unimportant, heh... I'll try not to be overly
+accepting of its suggestions.
