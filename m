@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831490;
-	b=atG4HafKE5befP5+4B6ylbtomnI90cHu1l+5VSgIozucOklnpSXKQGro9KxSanJaL3np
-	 d8Qi5i6spW5BPL+ifAnkObMMo7JADIJlYK3hRvPy/RpvmgbiCyD5eGlI0jGeusV4329Zh
-	 qEYv5jyFsTUEmIxJQRLzRNNYF3qZRknW75GjEfvb93Q3AeddB+dCZ824Z27ITYSSG35oX
-	 8BxFzn/c5To9DUl4ZSAbxiCHIoxWYeUSbXQn3M7cnGEQq5l27bTV3C9DhxGIr4KuEVARr
-	 ayE18/YouVLgsSzTwt95hR9aHf3YDeGh0u1/RF8xA1+2z5i5WO6MgKd/UET2oF7sjyQ==
+	t=1796831491;
+	b=Et1/Fhpdtk+5V2beE+FGOMa2InSWzkiW5VpNCKddKOa1l/kBfojVn+Vjq9RgmiQYSXnC
+	 /rTGcPp1wfiwnqMkyzbmM5zNl/kD4ogC4WPctyW/9MoGwsttBBki8ijqw+R7IzV6BEOd4
+	 EHcTvzMdRweWgnT/sXvFp4ezXV21bRGALfEvcz7ELej9ilMxNXqkHnr+Av03pyJOevifw
+	 dXOta5rj8d+Hx5ykNrwtjNibDcglJHJ5U7oK6zfX0z1LGowWAvc5tMTgYTk92WA9PR9sl
+	 stF2VEeJ+rZQ2fcEOlEUFitqoequ+P1+cBG1b+dmTrJkS7F9CeawOLDcQhHA1XjvlkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831491;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=Y6j3o/zISC+mxoXc6CuFD4h1Tf64CIsELDYbl6j4AVQ=;
-	b=ihRVVxiApus86TIPgwQlYvDc8Cf60Mqyd1GJol+QUheYMvx12z/SA0emns+eSkDCk76j
-	 n7Wy5n6AkKJj84Fj5oG5vtokwVky8EpBurAAGKDD45h1DP8T8Bcy8mNUoZhap/WWvUA8o
-	 jvBcGZ0I44QjV8maiZBADd1CCIabIltLqH5cnVJLNOPURgshq18CGHL6f7MkTa+ZEJ6Sx
-	 BdOFsmaI4PkJt82CT4aqFMJw4AHFsBAzuYlQik34+zLIf1a8F4qA5K8Y/F1gO8zX+yLF4
-	 PaJkfO568BrIKMsBGP3twxWMHYA9K+HUir7Mvtl6rGM5z5kNp7n13pZWv3AJNi3VTxg==
+	bh=XwFGA72lsUx07PKBz95HHBlYhpYhfJWwYYF+4IzvJVg=;
+	b=eJfP8vBwrCGjo6VzmJwfwG2BSuU1msI92S60aokyYSzrMu/bNwoTT0s9GSQgawrXlLiP
+	 i/ywkPBIi2OkNyR3TeQP9hO2AIVitgjEbuLVlBYcNxAv3DCkIZ9HcK1migRBFGRDCjINR
+	 jqT1hUDTRN5HQU4lGVAv/sODX5LLiVdjRxsBJ3cQ2xm/UHbRawsYydhqmAzamMUiA6MOT
+	 HV+MXKY/6v+tjBA0r9SxePnxlK605ASQ8RAcjudryzY7QtUiM1qZkVdyf6Op6OhFwqldj
+	 R7iGibkjNKiqZoOXZgZoEOhEIf3tEgXO33MwodbYKXxbSSSi2Cnx8bFmvjWBldQ5aPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QAYmDbWo;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XFU+iOzV;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9624F606A330
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 15:51:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9624F606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64695606A334
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 15:51:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64695606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QAYmDbWo
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f03aa5ff3bso15412485ad.1
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 07:51:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XFU+iOzV
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f05c68629cso8649035ad.1
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 07:51:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796831490; x=1797436290; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796831491; x=1797436291; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Y6j3o/zISC+mxoXc6CuFD4h1Tf64CIsELDYbl6j4AVQ=;
-        b=QAYmDbWoOvKv/UYIMnsVmaE4PZQwAXT3ypNgYE2Yh9YiwbovRVbtDdIS/A5wyh6xBZ
-         YJEl3pZpnFz1dujb0yUBxIhm9tqEPESu02jUmZqYUgV125JnItxOBuKzXq6JJGzWY6IU
-         xVAL8/iNnmrx853WQdQwZnXypv317xLZDqos+3tgIupv/NudZ68biNA+wCQ36ep7238/
-         8qUT8cqT1LVux7dGAWxiY3dwyQP14CIuj+nyroLqR0kboWl7ZHgfWsrK7Xn90n4LCDxg
-         TRDZcfPWPgN9GfQe3fC2GUdX6rz2wNZbSue+Cg+xriAb2E3rIdxtE8pJVerFyMDFjJp6
-         0i4A==
+        bh=XwFGA72lsUx07PKBz95HHBlYhpYhfJWwYYF+4IzvJVg=;
+        b=XFU+iOzVCpIml0DQph0iozrR/NVEvVyE58Ft2EeJfawBAvEfjKQ8ORKz8/VOVb7Dqh
+         vlhAW1TgHQYELbSqZf0etVY4ykXA5k5jlcS74WkdoE4F6tjNjCEAWqQ7T5y2SfA0QDJ7
+         ajU7MQLP3YMDIyRK72ZecnBvCfJJtBeR4XaS4Npr8R6+b7JpAlK8yckDH2ezKGI+JZ2R
+         i2W9/utLv8jyaNmH8mV+CUqufLG7oBVCWMI34g0pazISv9k7C6Q0sYIZ91aMc1k/km1X
+         O237o5c/azlnjYQ9Wg2AeItOfmac2XKvgII+bKYxBmLYs7VVkt2QUbhPy6Yhq4WLLrZ0
+         4zJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796831490; x=1797436290;
+        d=1e100.net; s=20260707; t=1796831491; x=1797436291;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Y6j3o/zISC+mxoXc6CuFD4h1Tf64CIsELDYbl6j4AVQ=;
-        b=G9naObOGzBUrn34MXKdyuS91p0S4Jbi7jKZ2idonEe2g9VUfw37PxMW5625+p7Z8Fa
-         aLZnsO49r2Z3nDLTenim7NJkt+PELIkoFSB1qtP0R6dN8o8WfVwfw+aV+j9Mwzp9Tkg2
-         XyLYYqfznnzbn50wx5R60ThkWuT5ANeuiVagFGhbS9xJJYpDS2K8zOV68rtNQV2nQZON
-         QTkrWwqtvV0feF5QoMpMpY71ShGXCP/qse2K8/0UEHpZSm60mVnzGXKY1nPvRQPS8t6I
-         ku2LC+h9fGfuQe75A5U5Upm1GE63+r/aN1AV6MMTpmOPgxUdiumP+ytlHeiBBcLrf0ST
-         eTzQ==
-X-Forwarded-Encrypted: i=1; AL+hErH9i6VE2jlWPlimnkLjKDikrAI4R+8e4ZnmYByfTkx/wqtn3Udx+v2YOSR8rDpWqREjTFk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSa8bYZRJuVvtjkxcneC43WVzd0PmuZZFC5m1AD57ZxLjCIwxd
-	qgWtn/dPTTDjGNQUEAgjSrcScHp8K7ADowjVYxTCHM/AOxwVkl4g+xsAOHabX1+WBNWLjGHVbFV
-	VTxpAyaZkADadu3fR3f8LEQ==
-X-Received: from plbl8.prod.google.com ([2002:a17:902:eb08:b0:2f1:2b52:80c2])
+        bh=XwFGA72lsUx07PKBz95HHBlYhpYhfJWwYYF+4IzvJVg=;
+        b=aVl/JTkroF1WTm6GWYZHgj8XF+NCGzfKArSSjbEy8zf2/0oiAilnU8FWtm2lUsUH8x
+         NyK0f9Cc4Ng4TfyrSjPMqV2wfBQVOutDxY7hI8VSOCApEaRpa3eu1t3Zf5NLhAX1h27g
+         3rHf8NkJrDA4QpzaeTxDfSHklfOGDGpR9VIbbvMcrrwhP7sn2QxDh55c8D/dX4zxMVqo
+         3QIIkQu6RQz6qDmiEPl0hdYtdhmn60VCEzuqakCsSbmoPFeuH94ZbyIzCoOftTtGMnCL
+         Fyr71oIdT/j3EgmZsg5fTa7ARKlhw98Juy5kNUCWUI541gmamgY1V9MnygeuGRX2ZCGG
+         nBrg==
+X-Forwarded-Encrypted: i=1; AL+hErFVxuBcXi7cMmcMQAPdyxUAhw7nfQwbSFPHjq29aI9F3qZefi9MLg+Rli0Sr4E64Tuj6eo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOv/oK6UPAdOWMVnaBUFwbdAnZCTnycnBXl/q5f6N3p/Znmp9U
+	dSFd3YUIFuDWihwfTr9fVuttm5iJ/SeyLO/zhm7Y94tYhR6gk4g0IAMyVMR95TpXtwMyfV+Epm4
+	fmX7bm0cf84QBmbSqOaq/yA==
+X-Received: from plht7.prod.google.com ([2002:a17:903:2f07:b0:2f3:e6c3:e8b9])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:cece:b0:2f0:5e4a:deeb with SMTP id d9443c01a7336-2f42c56ff75mr32883335ad.47.1796831489814;
- Wed, 09 Dec 2026 07:51:29 -0800 (PST)
-Date: Wed,  9 Dec 2026 15:51:23 +0000
+ 2002:a17:903:3903:b0:2ef:e97a:917c with SMTP id d9443c01a7336-2f42c33e808mr31942605ad.5.1796831490544;
+ Wed, 09 Dec 2026 07:51:30 -0800 (PST)
+Date: Wed,  9 Dec 2026 15:51:24 +0000
 In-Reply-To: <20261209155125.244575-1-jthoughton@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -81,60 +81,54 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261209155125.244575-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209155125.244575-2-jthoughton@google.com>
-Subject: [PATCH v2 1/3] vfio/type1: Check iommu_unmap() return value in vfio_iommu_replay()
+Message-ID: <20261209155125.244575-3-jthoughton@google.com>
+Subject: [PATCH v2 2/3] vfio/type1: Warn on iommu_unmap() failure in
+ vfio_unmap_unpin() and vfio_iommu_map()
 From: James Houghton <jthoughton@google.com>
 To: Alex Williamson <alex@shazbot.org>
 Cc: Cornelia Huck <cohuck@redhat.com>, Samiullah Khawaja <skhawaja@google.com>, 
 	James Houghton <jthoughton@google.com>, kvm@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-In vfio_iommu_replay()'s error unwind path, iommu_unmap()'s return value
-is ignored before calling vfio_unpin_pages_remote(), and pos is not
-advanced after unmapping. While iommu_unmap() is not expected to fail on
-a valid mapping, if an IOMMU driver ever fails to unmap or only
-partially unmaps the range, pages still mapped in the IOMMU would be
-unpinned, and returning 0 would cause the unwind loop to spin
-indefinitely.
+In vfio_unmap_unpin() (for secondary domains) and vfio_iommu_map()'s
+error unwind path, iommu_unmap() is called on ranges that are known to
+be fully mapped, but its return value is ignored. If iommu_unmap() fails
+or only partially unmaps the range, subsequent unpinning would leave
+dangling IOMMU translations.
 
-Check the return value of iommu_unmap(), WARN_ON_ONCE() and break out of
-the unwind loop if nothing was unmapped, only unpin the pages that were
-actually unmapped, and advance pos by unmapped. This matches the error
-handling pattern used in vfio_unmap_unpin() / unmap_unpin_slow().
+Check the return value of iommu_unmap() with WARN_ON_ONCE() at both
+sites. (The dma->iommu_mapped unwind branch in vfio_iommu_replay() is
+left unchanged because the first dma in the unwind walk may only have
+been partially mapped.)
 
-Fixes: aae7a75a821a ("vfio/type1: Add proper error unwind for vfio_iommu_replay()")
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- drivers/vfio/vfio_iommu_type1.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/vfio/vfio_iommu_type1.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_type1.c
-index f7addfbe1aab..bdefd1d02194 100644
+index bdefd1d02194..646c9bcb2641 100644
 --- a/drivers/vfio/vfio_iommu_type1.c
 +++ b/drivers/vfio/vfio_iommu_type1.c
-@@ -1919,7 +1919,7 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
- 		while (pos < dma->size) {
- 			dma_addr_t iova = dma->iova + pos;
- 			phys_addr_t phys, p;
--			size_t size;
-+			size_t size, unmapped;
- 			dma_addr_t i;
+@@ -1175,7 +1175,8 @@ static long vfio_unmap_unpin(struct vfio_iommu *iommu, struct vfio_dma *dma,
+ 				      struct vfio_domain, next);
  
- 			phys = iommu_iova_to_phys(domain->domain, iova);
-@@ -1938,9 +1938,13 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
- 				i += PAGE_SIZE;
- 			}
+ 	list_for_each_entry_continue(d, &iommu->domain_list, next) {
+-		iommu_unmap(d->domain, dma->iova, dma->size);
++		WARN_ON_ONCE(iommu_unmap(d->domain, dma->iova, dma->size) !=
++			     dma->size);
+ 		cond_resched();
+ 	}
  
--			iommu_unmap(domain->domain, iova, size);
-+			unmapped = iommu_unmap(domain->domain, iova, size);
-+			if (WARN_ON_ONCE(!unmapped))
-+				break;
+@@ -1574,7 +1575,9 @@ static int vfio_iommu_map(struct vfio_iommu *iommu, dma_addr_t iova,
+ 
+ unwind:
+ 	list_for_each_entry_continue_reverse(d, &iommu->domain_list, next) {
+-		iommu_unmap(d->domain, iova, npage << PAGE_SHIFT);
++		size_t size = npage << PAGE_SHIFT;
 +
- 			vfio_unpin_pages_remote(dma, iova, phys >> PAGE_SHIFT,
--						size >> PAGE_SHIFT, true);
-+						unmapped >> PAGE_SHIFT, true);
-+			pos += unmapped;
- 		}
++		WARN_ON_ONCE(iommu_unmap(d->domain, iova, size) != size);
+ 		cond_resched();
  	}
  
 -- 
