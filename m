@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847415;
-	b=jzRJw4Vh1miG5jDTqBpoAKXlVF+IReojf7MLaDEI2VCnUPdi0ZP2SzN04DqzAVchrOi/
-	 ppKQ5ddNTRc+RFoyvE0h/uWaWW8JCUsML7ZunOzhE2VYbi11CzPKQEWnIayBktf5dg1aU
-	 nTbdH1iP1U85IZlIXsjx4JmEQmoYABB8v8aEn27icZIIDYgR/0AyuRP6W7HAHVC4ptcAs
-	 o0nM13o9SbFg8+ixZR0HnSeAqABD3QZZB+Z4eJY/J9ljJpwgKuTOwFe3XxgkckF3zf1rs
-	 XfpI62kHdSPGSRavZURAjr59de1PBV6ibg4nrgNajWLKJBCqlaik/pNavc+hQkrtOuA==
+	t=1796847417;
+	b=bLKB2B2x4pNE7mWiz1SyBGTGQpT3F9lw9/3Eh+uZ+EGE6py4I5yVtF9NlI+yJFJHWDoC
+	 U/3aiJ9CBdiHyuoGSWZ2Me5yx8V5ztYoYfbwLdrrUu8lVrifylrnYsYbSNNMXzkRY1Vzz
+	 wI5U69fRpPWxK8szGgcv7L63Bc6KmBAjOFCzJB70zWOU/q0i/ND3lRfUIwM9QXXCOBplQ
+	 oQr12q10qrlwJtXsYe5oLCx3xQRGZW6VWsbfXvbXEKtYfltI1q2sre1hVbPAAcwIYP8wp
+	 6GhJKNqjmfbmjCw0heaUVoF5uQiD3Li/6PZFwua/GuvBIQX+9c64GIf/jYf6U3zc1Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847417;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kH8pQhkREIU74SHtQ57ILotvinGHdRLLkwynIXqi/JI=;
-	b=UYAkymBWRfsYoL3m7gLOeIG12vxcGLL6p+zKzMm1fji+3OxnQ/kLxPeFsfvQe2Do4v0b
-	 K+/EjSzPexkjLgGXnu3vzCDW0Zp9JdrRQ6rxEIh2XSvnuJhLeCy77oGW6QCNAsZNoVSTE
-	 EUs99O75HvYy4FbxOkLrrZKl0e2M4wAh8EWiIQ6q3OydfWNTg1sWd7+TWonH2vvicHjR8
-	 Cx8TMo4S1Nd2Etgr2SSBhKty8sg7jNoXLuZBaVNWAuxB80xwcq+IjSYCeLrUg2rBnzTvp
-	 S/isxeGe4zyfZc+KV8TRYcmicSaZ/VpgiZJnFd/5nj3Oj925hEmm5/E03+UW4ETGDhA==
+	bh=2v6GFCmmyVopOT4+6X7oJautrva+0tDipmVQjAHAiYU=;
+	b=4gE8IlKoN7j9fUV2oZsuIRjRtyozw4JWUAjAI5T4S+CHD4YJEPjFrUCaoN9deR/G3454
+	 JhBwRnBpiVYAsX3wstXMxBB3UsSbpe1kh1ME+3E5cg3xJk6RKnc+bA4inDsnDg3zgjqAs
+	 cfBLVXuvAdX8UqTWdZkBB74/CHjc79VtpPkfUyiHUE/6QQPG+/8h5elBxxcXcjdNNV/aJ
+	 2u/N+RyrgaE43ZJjoUnfui2qUMPtDWiFLMlF4IutKL4/J9/rJ9xP5PxXpxWggKV7pvTZM
+	 6JAvgnaOYmkL5y6tnGP631XYyek8PkzDN2qoc2ctY37nCL/RyEgiQWyXVg9Hk2B0hvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aK1PK1dX;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=l4Dzyyvb;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458EA606A31A
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 458EA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5F57606A32F
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:16:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5F57606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aK1PK1dX
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f04fab527eso12584035ad.0
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:16:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=l4Dzyyvb
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f06ff94acfso8036545ad.0
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:16:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796847415; x=1797452215; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796847416; x=1797452216; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kH8pQhkREIU74SHtQ57ILotvinGHdRLLkwynIXqi/JI=;
-        b=aK1PK1dXzhWYanVBci5l+/IrjtdAHTOym+g00m9cpE1P3cKj3k16VociAXYQ/AFQUg
-         LnDUBMFljcZ6P1V7E9ImBArp1S2o+iJx3Gs7nSD110pVkGV745iavFeCxfsc4r+FRJPK
-         68BlOGm450L87DByqhflH6IxPJiK8z/hioketk5WwQv2/f5ODxj8vwNIMS66yiO85TQN
-         ZyMCDZtw18QuIWj2G6yb0S8KIjnGI2roFqfr9/Aa32HWDsfUVAPI7znh66Vl7XrqmiKg
-         sNS8KwoFOkKky61ReyEotwqB9SwCvlxTqBTlXHQUCrbpdU1LLszN1f1JFZEzTou1DQ/v
-         cPsw==
+        bh=2v6GFCmmyVopOT4+6X7oJautrva+0tDipmVQjAHAiYU=;
+        b=l4Dzyyvbd71McQvmMJzz3kkcg0ZMKYzcq14Yml9Vw2PTUDunVxmh+lhdioaOfQz3fh
+         ECBRRDPjwxBzt18NRmhQmgfeBnFpb92YkeypYa4Z9COSJbd6D25fMfX4xYWj30JunRll
+         vJM042Xf+Ei5O50kYIYJ4V+DBVBMa0hTqclkige3BRlVfza6YkdPg2oKEM4Ql0Tc5Gg7
+         wXcRL17+JoOnWtTWgyvSwaLJOZa21jX5DZU2VJGR+yHhjwHOWZGplMgI0g8mBKFEvjAx
+         RKBf+I+L8x1EiRR8JyjMiLkCusoXcyyfNQegYQ8VC6Gqbb5AO4vOeXGgFERvE2iGMe4h
+         TEwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796847415; x=1797452215;
+        d=1e100.net; s=20260707; t=1796847416; x=1797452216;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kH8pQhkREIU74SHtQ57ILotvinGHdRLLkwynIXqi/JI=;
-        b=BRu3nXHZ2K0MWpH10zW0uc3I2Mxjh97ll86dLzN8cqsYjTzpBMYTeYgU7E5IEz/atL
-         qIuxRSSMvZWrLeCeO5PPXUX/foqv9bN3kSmYlCtR3MaQamHmi/OHjddGBz80DKJkwh7N
-         NtqKY5U+2FaD0TH8zhnddCyErGqM09Xqd2qwYJho4TlEdhQNAp8i0IiIeYp+617Y+H+l
-         8dpR/gO+YQeThs/+5cJk7Cgk/i63sypfI0xRbLqyItW+YPW4P5HOgtjULLy599J1egIT
-         +jtUhMiCxxmHCXbI15q57JwFVrd2hZAYUPBZM1vkB6gCkuh1baAb+G/eEP3QLSBOq6lV
-         LD0Q==
-X-Forwarded-Encrypted: i=1; AL+hErEN97MhMWBPGLeIpw0cu7ZFo95cObqg+RroX9RqXEC7of+W4oCdmN66VCDh5d4T2uho0ak=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6sCaJZLSajTJObY5JU7EPrCqih5W1jNDYkOmKoQYonxA5+DSd
-	5j/fKVjp7UoIMLaTVerdW/4lUoVB77dt6yKADMWIvqyf+qX3rUmcwLa8dKsoRJGrCjQ=
-X-Gm-Gg: AZFdTZekhGqzX8iqNuIXFODjZfFRDrTLDaIg6Fmf/a9oSfQv1vk8ytUtbMIU+RoeJ14
-	v8erUSuYpIUztnHWg46qjdr5IG6wPCmx7KuQKX1uLUNyFf2SqSvbpcC49wHN7mP2PP1d9z76BxO
-	gq4/UM+C+eDo8M5qjM0nBCJgm2hsDs3ib+J6hEUy5uj3ncc6Imd+B3JZW8RgrzTXTrjw9zgChsT
-	gQcNGDwdwD3rUDoenIFTszdREVRWvXSNlyaz6W1OY2qoX9881SqBI9Fwx1vTeZQOXEdfMj/5iRp
-	4Cv+PPPz2yPsCQuBWXrByHsXB68KREH1DwbTxfw+rC7gRApB1QORW+6ZQ08h8CRco/kpVB2+N6z
-	kPAzDGcGnu5m47Wpb0bXY1W247aFFjUMEYsiCK1WXm1d7AbQVqP3H37kXHkk8CdfRF3wIUDW2VT
-	gUZmNH1vEN/1rfH9HLCynB5lt5EewrKJBEKV+sVh3gzBPOWk8yS8Duj+4YShs0syPm8FCxaQtby
-	Env4sxfRYvEcBwgXHkvt7JIu7M39yMOloHWmyWYxUeKDnbb2lvaKIqHpfzPqyXLTZiEv9oOm8bC
-	BhAadMkzSNDbkve1qq4Tn7PCbgAPqbeTrOqsFeCLjDUNy8T+qfPveHU=
-X-Received: by 2002:a17:902:f64d:b0:2e9:4175:3079 with SMTP id d9443c01a7336-2f42c3f95a8mr39718135ad.21.1796847414622;
-        Wed, 09 Dec 2026 12:16:54 -0800 (PST)
+        bh=2v6GFCmmyVopOT4+6X7oJautrva+0tDipmVQjAHAiYU=;
+        b=qZtwEmCs0ZcaKxdkwtNGqEms6P/TnUSj6hj9RfS8Kmn3hLNsbBCv5li6T7uU2CTBaR
+         989OAm6e/JTec87aPi/i4BWn4v0tCvzOHf+nUiJtWaWgsdPPgA4yDTFCha8z/PxVbecQ
+         +w3o1EJr3NS28/H4RoZUbWd1JPg+K+GzkdVCJgB7HqYkbqK+VvA/D074etOAs+Y8PfxT
+         w8AvOn4SfBo7La8qNngZTvcHG67ckcKbHDYjEEZ1MZez4wPZkYnaQ5YjanzcrjR+yYOB
+         stAJNVRqHWMsol5PqiVvBN33+jyldI+7ZCmU93F7kmfEFpm/08KGWRTg+j2whYDmShBG
+         D5JA==
+X-Forwarded-Encrypted: i=1; AL+hErETHPaY9BMDUfmHtLN5xCXk2sfWSHP6JNckdJOv8diAx3J/tfyijHqeW7OoJO6VuBdQN80=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEbBLynEvDrh05IdEGrOKl8f8PGTf1GyN5gVBkccEHbm3pDAsN6
+	jArj1OyIHBZiYTL5BlbDkVBZtxC+6K8Zz/rKUsnzKvlkAt0rl2bZyn68efgJwz6GOSE=
+X-Gm-Gg: AZFdTZcdirlpPnTu9Un01ETOMG3ZmPXWnoykiHLKmOht4/Ny2FUuoS2fQjvyPN94suz
+	sCqfin9DqVp6zPaLcrvGBT1rn7nUVL14QTtPVF+5M/D0OqNCrVAQQYhKUakNhB6/TJZNu6FR/Uz
+	4+OMzb5NEsOKtS9eU5h8jSNI9QAX068yJLUr27pwWNFRpF1fe/Fzp7bhoqT/wG7/eJSJiaJcI/s
+	q2V3FaDtI8Xr4gpKY44nkwnXOUcEcknHZ7R81CVoUTlehIeDtytQLSVMYzr5TsfFe5YVQdprqdT
+	W0gEeqim9Pz+hd6fqb3rdP0Ty1vm7R1p1VvhxXkzn5M2njUSdK+AOBE4DZE0oXhHHLx0HEAW761
+	uyhaaubSGhAxt25BPGKTUEO8i2lr9Xq3U33xxpMRgkPEp+unAK0iAC9lFt8tGGKZ0I4svN0e7hi
+	bBO7YWaQseShItAb4DGmOz3AyLA5Ko2OlAIuzXDGchU7894PS+U2mYNcW2zMoiEsV/Dypv7vfuf
+	xKr/YVT1NTU+yokVDLtSOcKzP3cnNsBsbB6yp08BTwWmEmILYkuXDb8ySIuq1eC/uoA8x6PFp0h
+	/91Kb9OSWp6r301d46RpN5uJ3xmBDq1/f0LjbWEtSouRYvgoyZZkURlc8UCJBqKiPPtL6wGv5r7
+	a
+X-Received: by 2002:a17:903:8cc:b0:2f3:ca00:8b22 with SMTP id d9443c01a7336-2f42c5586a1mr35435935ad.65.1796847415964;
+        Wed, 09 Dec 2026 12:16:55 -0800 (PST)
 Received: from p14s.cg.shawcable.net ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.53
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:16:54 -0800 (PST)
+        Wed, 09 Dec 2026 12:16:55 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com,
 	kchamart@redhat.com,
@@ -95,9 +96,9 @@ To: berrange@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 17/24] hw/arm/virt: Reserve one bit of guest physical address for RME
-Date: Wed,  9 Dec 2026 14:16:20 -0600
-Message-ID: <20261209201627.358877-18-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 18/24] hw/arm/virt: Disable DTB randomness for confidential VMs
+Date: Wed,  9 Dec 2026 14:16:21 -0600
+Message-ID: <20261209201627.358877-19-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
@@ -114,61 +115,163 @@ Content-Transfer-Encoding: 8bit
 
 From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-When RME is enabled, the upper GPA bit is used to distinguish protected
-from unprotected addresses. Reserve it when setting up the guest memory
-map.
+The dtb-randomness feature, which adds random seeds to the DTB, isn't
+really compatible with confidential VMs since it randomizes the Realm
+Initial Measurement. Enabling it is not an error, but it prevents
+attestation. It also isn't useful to a Realm, which doesn't trust host
+input.
+
+Currently the feature is automatically enabled, unless the user disables
+it on the command-line. Change it to OnOffAuto, and automatically
+disable it for confidential VMs, unless the user explicitly enables it.
 
 Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- hw/arm/virt.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ docs/system/arm/virt.rst |  9 +++++----
+ hw/arm/virt.c            | 43 ++++++++++++++++++++++++++--------------
+ include/hw/arm/virt.h    |  2 +-
+ 3 files changed, 34 insertions(+), 20 deletions(-)
 
+diff --git a/docs/system/arm/virt.rst b/docs/system/arm/virt.rst
+index 5f6dd1797862..9882b842ddd5 100644
+--- a/docs/system/arm/virt.rst
++++ b/docs/system/arm/virt.rst
+@@ -238,10 +238,11 @@ dtb-randomness
+   rng-seed and kaslr-seed nodes (in both "/chosen" and
+   "/secure-chosen") to use for features like the random number
+   generator and address space randomisation. The default is
+-  ``on``. You will want to disable it if your trusted boot chain
+-  will verify the DTB it is passed, since this option causes the
+-  DTB to be non-deterministic. It would be the responsibility of
+-  the firmware to come up with a seed and pass it on if it wants to.
++  ``off`` for confidential VMs, and ``on`` otherwise. You will want
++  to disable it if your trusted boot chain will verify the DTB it is
++  passed, since this option causes the DTB to be non-deterministic.
++  It would be the responsibility of the firmware to come up with a
++  seed and pass it on if it wants to.
+ 
+ dtb-kaslr-seed
+   A deprecated synonym for dtb-randomness.
 diff --git a/hw/arm/virt.c b/hw/arm/virt.c
-index 349257f53f2d..9dd89f39a044 100644
+index 9dd89f39a044..9d53ed4d51ca 100644
 --- a/hw/arm/virt.c
 +++ b/hw/arm/virt.c
-@@ -4062,14 +4062,24 @@ static int virt_kvm_type(MachineState *ms, const char *type_str)
-     VirtMachineState *vms = VIRT_MACHINE(ms);
-     int vm_type = ms->cgs ? KVM_VM_TYPE_ARM_REALM : KVM_VM_TYPE_ARM_NORMAL;
-     int max_vm_pa_size, requested_pa_size;
-+    int rme_reserve_bit = 0;
-     bool fixed_ipa;
+@@ -410,6 +410,7 @@ static int gic_fdt_irq_type_spi(const VirtMachineState *vms)
  
--    max_vm_pa_size = kvm_arm_get_max_vm_ipa_size(ms, &fixed_ipa);
-+    if (vm_type == KVM_VM_TYPE_ARM_REALM) {
-+        /*
-+         * With RME, the upper GPA bit differentiates Realm from NS memory.
-+         * Reserve the upper bit to ensure that highmem devices will fit.
-+         */
-+        rme_reserve_bit = 1;
+ static void create_fdt(VirtMachineState *vms)
+ {
++    bool dtb_randomness = true;
+     MachineState *ms = MACHINE(vms);
+     int nb_numa_nodes = ms->numa_state->num_nodes;
+     void *fdt = create_device_tree(&vms->fdt_size);
+@@ -419,6 +420,16 @@ static void create_fdt(VirtMachineState *vms)
+         exit(1);
+     }
+ 
++    /*
++     * Including random data in the DTB causes random intial measurement on CCA,
++     * so disable it for confidential VMs.
++     */
++    if (vms->dtb_randomness == ON_OFF_AUTO_OFF ||
++        (vms->dtb_randomness == ON_OFF_AUTO_AUTO &&
++         virt_machine_is_confidential(vms))) {
++        dtb_randomness = false;
 +    }
 +
-+    max_vm_pa_size = kvm_arm_get_max_vm_ipa_size(ms, &fixed_ipa) -
-+                     rme_reserve_bit;
+     ms->fdt = fdt;
  
-     /* we freeze the memory map to compute the highest gpa */
-     virt_set_memmap(vms, max_vm_pa_size);
+     /* Header */
+@@ -440,13 +451,13 @@ static void create_fdt(VirtMachineState *vms)
  
--    requested_pa_size = 64 - clz64(vms->highest_gpa);
-+    requested_pa_size = 64 - clz64(vms->highest_gpa) + rme_reserve_bit;
- 
-     /*
-      * KVM requires the IPA size to be at least 32 bits.
-@@ -4078,11 +4088,11 @@ static int virt_kvm_type(MachineState *ms, const char *type_str)
-         requested_pa_size = 32;
+     /* /chosen must exist for load_dtb to fill in necessary properties later */
+     qemu_fdt_add_subnode(fdt, "/chosen");
+-    if (vms->dtb_randomness) {
++    if (dtb_randomness) {
+         create_randomness(ms, "/chosen");
      }
  
--    if (requested_pa_size > max_vm_pa_size) {
-+    if (requested_pa_size > max_vm_pa_size + rme_reserve_bit) {
-         error_report("-m and ,maxmem option values "
-                      "require an IPA range (%d bits) larger than "
-                      "the one supported by the host (%d bits)",
--                     requested_pa_size, max_vm_pa_size);
-+                     requested_pa_size, max_vm_pa_size + rme_reserve_bit);
-         return -1;
+     if (vms->secure) {
+         qemu_fdt_add_subnode(fdt, "/secure-chosen");
+-        if (vms->dtb_randomness) {
++        if (dtb_randomness) {
+             create_randomness(ms, "/secure-chosen");
+         }
      }
-     /*
+@@ -3523,18 +3534,21 @@ static void virt_set_virtio_transports(Object *obj, Visitor *v,
+     vms->virtio_transports = transports;
+ }
+ 
+-static bool virt_get_dtb_randomness(Object *obj, Error **errp)
++static void virt_get_dtb_randomness(Object *obj, Visitor *v, const char *name,
++                                    void *opaque, Error **errp)
+ {
+     VirtMachineState *vms = VIRT_MACHINE(obj);
++    OnOffAuto dtb_randomness = vms->dtb_randomness;
+ 
+-    return vms->dtb_randomness;
++    visit_type_OnOffAuto(v, name, &dtb_randomness, errp);
+ }
+ 
+-static void virt_set_dtb_randomness(Object *obj, bool value, Error **errp)
++static void virt_set_dtb_randomness(Object *obj, Visitor *v, const char *name,
++                                    void *opaque, Error **errp)
+ {
+     VirtMachineState *vms = VIRT_MACHINE(obj);
+ 
+-    vms->dtb_randomness = value;
++    visit_type_OnOffAuto(v, name, &vms->dtb_randomness, errp);
+ }
+ 
+ static char *virt_get_oem_id(Object *obj, Error **errp)
+@@ -4352,16 +4366,18 @@ static void virt_machine_class_init(ObjectClass *oc, const void *data)
+                                           "Set MSI settings. "
+                                           "Valid values are auto, gicv2m, its and off");
+ 
+-    object_class_property_add_bool(oc, "dtb-randomness",
+-                                   virt_get_dtb_randomness,
+-                                   virt_set_dtb_randomness);
++    object_class_property_add(oc, "dtb-randomness", "OnOffAuto",
++                              &OnOffAuto_type_info,
++                              virt_get_dtb_randomness, virt_set_dtb_randomness,
++                              NULL, NULL);
+     object_class_property_set_description(oc, "dtb-randomness",
+                                           "Set off to disable passing random or "
+                                           "non-deterministic dtb nodes to guest");
+ 
+-    object_class_property_add_bool(oc, "dtb-kaslr-seed",
+-                                   virt_get_dtb_randomness,
+-                                   virt_set_dtb_randomness);
++    object_class_property_add(oc, "dtb-kaslr-seed", "OnOffAuto",
++                              &OnOffAuto_type_info,
++                              virt_get_dtb_randomness, virt_set_dtb_randomness,
++                              NULL, NULL);
+     object_class_property_set_description(oc, "dtb-kaslr-seed",
+                                           "Deprecated synonym of dtb-randomness");
+ 
+@@ -4424,9 +4440,6 @@ static void virt_instance_init(Object *obj)
+     /* MTE is disabled by default.  */
+     vms->mte = false;
+ 
+-    /* Supply kaslr-seed and rng-seed by default */
+-    vms->dtb_randomness = true;
+-
+     vms->irqmap = a15irqmap;
+ 
+     vms->virtio_transports = NUM_VIRTIO_TRANSPORTS;
+diff --git a/include/hw/arm/virt.h b/include/hw/arm/virt.h
+index 22e66d1a113c..d4c1aa04f664 100644
+--- a/include/hw/arm/virt.h
++++ b/include/hw/arm/virt.h
+@@ -176,7 +176,7 @@ struct VirtMachineState {
+     bool virt;
+     bool ras;
+     bool mte;
+-    bool dtb_randomness;
++    OnOffAuto dtb_randomness;
+     bool second_ns_uart_present;
+     OnOffAuto acpi;
+     VirtGICType gic_version;
 -- 
 2.53.0
 
