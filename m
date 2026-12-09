@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777958;
-	b=Rw88oHvbXdGQgjjA78+1KAW8ji0EBXPocdo00Na++ZVeFNZiDeJwT0xmh/4EV39ACPNH
-	 qC9Yga/E1yp+NV4V4nO4ILUR7Pb+iFDtLf5Snd7pnwqG/kzmTaB28b0GlUPBdi0Wxgu0J
-	 MWJUgebKjm6ryCZhc4L7NXHku2opXb73r5jju5qyVlJ9yuryvrCLQ+WhBb8LZMhl8EEDw
-	 yjzXo6IWjKUdbPc1xjl1XfbT3EtYgS87WzL9iB/aaTl49cmYK1dQ4zww/aTBRlxvmxXxA
-	 bKpGeB6cMuItOSstM6z4I7qTB77ITH0xhuCmA+oGcnDFDg6bkyBx18m4Xm+C8VBxd3w==
+	t=1796777953;
+	b=UmTbCtOsAI8a+J7MjrsBnMubRekkEI9YkxCy+rlwFZDDgZG3BhuC4H1bzzt9CLWa+VyB
+	 RQuff3uX+EGpenBvAy1MXvFhdCxbBvhrfQsIx1vBCS7RCxmRZc68TeSuYEr0rJBbJVv7Q
+	 qeD6vROQJraNKZzL3LooYlcwQ5HIL4XAiiaK4hyvuFGzgTx0zaq0BR2g9eIKV9LGTAlRx
+	 3MbFdCcBgY88m8i+PMRd9RxSZYjK31XqEQqVrW/WZRut+eufMJWNOEtG3guwHqKwiyhns
+	 ggVXvRDZsyWW0mEXssoIzoquefD8OZNSAXEfN+m1IP434VBJpKTnxw6szRNSJPmmywA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777953;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8uUUV0c1UTX7ao0gOzwH3WUHNIGUuvWRrkApRE8GI7Q=;
-	b=cjvDhuodhrQvJ8sXLmZHDVlEOz8ubSoyg2y1aflSb9Zm3a39YoGhfeuv6bXSOwdL94m1
-	 hHVvXdZW2Bxqxs87uB/KSqHV8nacfijcnskRsJxQoHKRcT8EVkprLBtk19ogLfUpvYUey
-	 UyAjFHhDFpjdPPYBWfBnYCbuH0vGvSbfz7x4nyJFoJqSGawFWGbJV9330k6tGfhLpxwNn
-	 LoYFYmymvBMavNEWwMee+kL6ANIzSQ+PY5AZiv3MWMVyepy7mVXVa3MNfdDu6AIYqkVbo
-	 E9gpZaJyA2gabcWp1yDJVEmrDRQao3vBNgl0bodz3HGMR9QcfXL57BiW9GBdaXA82LQ==
+	bh=pqDmtCMVmfhg0aOzETzDu7qAsfhrGCFXboyRq1sdfAA=;
+	b=16g45tw536hlKKsSOsFnTCX+Qes/t08Lu3eHSLSgk+wEmj/+y5sPCWjxtY2M0/i4MMQv
+	 dzwSHwavhAf9hfDG0gqFHTo4IqJDH3IQ91yv/xbf4LJ73y1YVzWKAx8xcNcbmRoojvhPr
+	 tTvDiQRMFj9g/lkClKAfrEJDO44K0eDvJ5O8lxpjtBPPb5LKjZTH9FHJy9F48Y8T2FyIo
+	 oQ/zSmGX9YfkhzT4QXqxFJxkhx62XB+hPJcNd8R8wGTWo+SFvZK4jzh+Bn7XpKKBgUfA9
+	 KmUWX19zLCuyl3Bm4sxTLHXeerK376KkvGZoryXKcahaloSITojLGywpYHIWWdvTjGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4I4e0pP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/gwEjzs";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F6CB606C350;
-	Wed,  9 Dec 2026 00:59:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D21E60A263A;
+	Wed,  9 Dec 2026 00:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V4I4e0pP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA8D1F00ACD;
-	Wed,  9 Dec 2026 00:59:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/gwEjzs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1615B1F00A15;
+	Wed,  9 Dec 2026 00:59:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796777958;
-	bh=8uUUV0c1UTX7ao0gOzwH3WUHNIGUuvWRrkApRE8GI7Q=;
+	s=k20260515; t=1796777953;
+	bh=pqDmtCMVmfhg0aOzETzDu7qAsfhrGCFXboyRq1sdfAA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V4I4e0pPrEVmdTrEtXERgkSkxiKkyuFgy4zzGkVkJRB+RD8Djb9WZDIbD+BXM0Zr/
-	 tc/jAdu3fcQW3rgeiAhjoQ+NonsQ4DvrxPgYNf57zEGsDlesdMHbmxDHxi0LlpcSVq
-	 AGpepIPg5nYvRihGr4eASK9nCxZi8xXUJukmdax0sRLHXXErrtmVj4pgpQU2iYO1jQ
-	 kXJFDMdjTPLFLlfThOy+hl5BVan6xbIGzj0fS333WQU+3GLbHHSLQargRhMU2m7/bn
-	 cjwIIwOtsyGq5nEyTI/T6BcyE1gVAgXjgjq+30086mn91ISOdRHh1zkZ0zoqaN+a9M
-	 5Hpu/Nqyw2nmA==
+	b=F/gwEjzscUls/uoDUO//9YTzqwwi7hx/+1IQ/KXN37iv2o++8M+C4j3JdpFOw6stQ
+	 oKiQBPIkjwtBzCdjJjl2ZzbTNvurOSyQ+l4IjHcr9EsCbERbnxzvZCrkZEGD3d9qSo
+	 OnFiU6S/ncyHDIZHpscTkJVZqeGEhjr5ka1m99hDbiUyvJcG6UWY5Wjb0Vnoxxp6dg
+	 6BOmntwK0QV2ASC0dqiayfx0/Bu4jSqW+lSL3IoxRxF68ONJmm2a8DVcwclYUJWpdz
+	 5tH3xNStSgkBqryhfwTZdrEwnOj1WJlG1lYf3WWJc4YwTDPHPjG36I8aO9zUzd9xsW
+	 3HyLjcvnV9mmg==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -49,9 +49,9 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH v4 18/27] KVM: nSVM: Split nested_svm_transition_tlb_flush() into entry/exit fns
-Date: Wed,  9 Dec 2026 00:58:53 +0000
-Message-ID: <20261209005902.2515312-19-yosry@kernel.org>
+Subject: [PATCH v4 09/27] KVM: SEV: Explicitly initialize the per vCPU ASID on SEV VM migration
+Date: Wed,  9 Dec 2026 00:58:44 +0000
+Message-ID: <20261209005902.2515312-10-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261209005902.2515312-1-yosry@kernel.org>
 References: <20261209005902.2515312-1-yosry@kernel.org>
@@ -66,74 +66,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The handling for the entry and exit TLB flushes will diverge
-significantly in the following changes. Instead of adding an 'is_vmenter'
-argument like nested_vmx_transition_tlb_flush(), just split the function
-into two variants for 'entry' and 'exit'.
+Explicitly initialize svm->asid on the destination vCPUs as part of SEV
+VM migration, before calling sev_init_vmcb() to make sure the per-vCPU
+ASID is initialized before the VMCB. This is currently unnecessary as
+sev_init_vmcb() initializes the per-vCPU ASID anyway, but will be needed
+when the ASID initialization is moved to vCPU creation.
 
-No functional change intended.
+Add a helper function for the ASID migration as more changes will be
+needed with incoming changes.
+
+Note that svm->asid is left as-is on the source vCPUs, even though the
+ASID now belongs to the destination VM. Clearing it would be a nice
+hardening measure, but it is not as simple as clearing src_svm->asid, as
+the source and destination VMs do not necessarily have the same number
+of vCPUs (e.g. for non SEV-ES), so NULL-handling would be needed in a
+couple of places. Leave it alone for now.
 
 Reviewed-by: Jim Mattson <jmattson@google.com>
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- arch/x86/kvm/svm/nested.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ arch/x86/kvm/svm/sev.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-index 1802222b7b5fe..0100a9aa83b68 100644
---- a/arch/x86/kvm/svm/nested.c
-+++ b/arch/x86/kvm/svm/nested.c
-@@ -705,7 +705,7 @@ static void nested_save_pending_event_to_vmcb12(struct vcpu_svm *svm,
- 	vmcb12->control.exit_int_info = exit_int_info;
+diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+index 9650d7d583361..3707ba70c801a 100644
+--- a/arch/x86/kvm/svm/sev.c
++++ b/arch/x86/kvm/svm/sev.c
+@@ -2032,6 +2032,12 @@ static void sev_unlock_two_vms(struct kvm *dst_kvm, struct kvm *src_kvm)
+ 	atomic_set_release(&src_sev->migration_in_progress, 0);
  }
  
--static void nested_svm_transition_tlb_flush(struct kvm_vcpu *vcpu)
-+static void nested_svm_entry_tlb_flush(struct kvm_vcpu *vcpu)
- {
- 	/* Handle pending Hyper-V TLB flush requests */
- 	kvm_hv_nested_transtion_tlb_flush(vcpu, npt_enabled);
-@@ -725,6 +725,14 @@ static void nested_svm_transition_tlb_flush(struct kvm_vcpu *vcpu)
- 	kvm_make_request(KVM_REQ_TLB_FLUSH_CURRENT, vcpu);
- }
- 
-+static void nested_svm_exit_tlb_flush(struct kvm_vcpu *vcpu)
++static void sev_vcpu_migrate_asid(struct vcpu_svm *dst_svm,
++				  unsigned int asid)
 +{
-+	kvm_hv_nested_transtion_tlb_flush(vcpu, npt_enabled);
-+
-+	kvm_make_request(KVM_REQ_MMU_SYNC, vcpu);
-+	kvm_make_request(KVM_REQ_TLB_FLUSH_CURRENT, vcpu);
++	dst_svm->asid = asid;
 +}
 +
- static int nested_svm_load_cr3(struct kvm_vcpu *vcpu, unsigned long cr3,
- 			       bool nested_npt, bool reload_pdptrs)
+ static void sev_migrate_from(struct kvm *dst_kvm, struct kvm *src_kvm)
  {
-@@ -856,7 +864,7 @@ static void nested_vmcb02_prepare_control(struct vcpu_svm *svm)
- 	struct vmcb *vmcb01 = svm->vmcb01.ptr;
- 	struct kvm_vcpu *vcpu = &svm->vcpu;
+ 	struct kvm_sev_info *dst = to_kvm_sev_info(dst_kvm);
+@@ -2096,6 +2102,7 @@ static void sev_migrate_from(struct kvm *dst_kvm, struct kvm *src_kvm)
+ 	kvm_for_each_vcpu(i, dst_vcpu, dst_kvm) {
+ 		dst_svm = to_svm(dst_vcpu);
  
--	nested_svm_transition_tlb_flush(vcpu);
-+	nested_svm_entry_tlb_flush(vcpu);
++		sev_vcpu_migrate_asid(dst_svm, dst->asid);
+ 		sev_init_vmcb(dst_svm, false);
  
- 	/* Enter Guest-Mode */
- 	enter_guest_mode(vcpu);
-@@ -1432,7 +1440,7 @@ void nested_svm_vmexit(struct vcpu_svm *svm)
- 	svm->vcpu.arch.dr7 = DR7_FIXED_1;
- 	kvm_update_dr7(&svm->vcpu);
- 
--	nested_svm_transition_tlb_flush(vcpu);
-+	nested_svm_exit_tlb_flush(vcpu);
- 
- 	if (nested_svm_load_cr3(vcpu, vmcb01->save.cr3, false, true))
- 		kvm_make_request(KVM_REQ_TRIPLE_FAULT, vcpu);
-@@ -1541,7 +1549,7 @@ void svm_leave_nested(struct kvm_vcpu *vcpu)
- 		leave_guest_mode(vcpu);
- 		svm_pmu_handle_nested_transition(svm);
- 
--		nested_svm_transition_tlb_flush(vcpu);
-+		nested_svm_exit_tlb_flush(vcpu);
- 
- 		vmcb_mark_all_dirty(svm->vmcb);
- 
+ 		if (!dst->es_active)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
