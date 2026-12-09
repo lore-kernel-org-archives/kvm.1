@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777960;
-	b=f1aK+ewIgz13C5H6eFmhCtFXLUHKK4A/N9BshedBJleyyrkzAUdCKbzAt4pwtvQRQ/pd
-	 ZDSNMIz5/qYidXR7br87pkQzvEu8LWA30GFODcjkR55poz6j5iRd6goSbl06ZKZqxgdcj
-	 f5Ri4sEnoKfrQvVqjAMjdLXQcuK7TOpG9CLm/Q//9jJWEIDEvbvvdRPgKc9OmAL+yGd1B
-	 M8727VgBRgx96mLCPrXvpVhH7lGLMexRXhtg7i/eIjMoZUlL0oZzKeEg7nTti6GD4cNOH
-	 4nrTiZAZsIAA7ZhaEDG4Qec2neFg/eIVfbqOK08uF7+vm8Gfz6SA/VtCl7haoY2CJbg==
+	t=1796777952;
+	b=vMOZEtLC3D7Jd2z6EnjRoDAFADxjysod8kUp1qg5A1LO9cAmh0XPZuqKOuIoVJxR7GBn
+	 RcREqSqwzm3VMI+dCpxDnjx5SZzh56MxA2KBrinrtvGy1KXPaI0sVNe5QH9M+FBlDj9x6
+	 xNWNsxoemAlXcEZjYj2RsMeLdHAbSVTGvTnF+jju+a6tYV8cA9hJaIJ4tXUIskzIFWr3n
+	 vxx4N/EiiKxEQO4QJ66IHOBKwxswNerONfG/jKBvJIi5npKKpoYabDIaONjV+XPMBtUPg
+	 XPvmgLxqT5l6fA9UYc/jWJkMkQiKzZC+ySyJ4cXPe7V48vB/RbvTmgmNQ7ycdkjT/Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777952;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ORuzUiUEWGFlPYY1s4BcBpZKSV2a+bkX7QU/BldT+6E=;
-	b=LsfHy99OMVTZvtl0ZPV6NSF20Ms9bgMQKsPczV7wWzew7ccPrV0luEzkLDz1K5NOnMEj
-	 21xSC2tHdH1o7hWRtsSbPoxF2N7a3mQTRNLUad8JbtbMrPG03xjipiYy/8GrPmmPeT2cu
-	 ekWrNceZ4HYrC2BXLe/X/G8A8BeD88igymPOFEFxD/473VnzsZWTrCf5wToXUCl3FJKJU
-	 K1HiJi+n7PENsVTb0WUl3QRxN0jPWJR14p7O2ANIFqjUCH8EOq0VRnIqkLg4sbhGB1yQk
-	 tvvd2jfEuFTKr4OiGzmEOhlp2vcSAzE/gPrAg6zEVMcCuy0EP4OVYQ4PaKHAFSnPw0A==
+	bh=35BP4t2bWMrMNols9fDXvWs3HJhx6m6fs3uMzgFEH0o=;
+	b=SUHcdqXDXA3twiq8Y2Xzs82lumoxjRdaQtG6iYukpen17uo793vtWSgkMtAraJ/xzrVu
+	 DbJaDxaB/tgVpSHBm9wGcx61vnCiQEzmUxpnC1xJoJJbSOZbW6mdMY0QutuPQt7HjYamP
+	 Sfyvn4oLdgAwf116O4IClxPhHoHlwtg7EP6dXwaJsBZNQmJVpzGApwj4THXIEUA66AMhP
+	 WnqczHo3aVLtUWWUwjOmiFziskqssTa410kvJPr7LxvIpUQpHTG1TtcPvrKQtvCHkBUMe
+	 DDNauW2tdajUl9DaDjvZ9vnNcfe4ft6e6YBQi8JZX8gvl9m+TY8zePZ0y2RmwFywBQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIbryXwg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RytUDMi6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD828606BA1D;
-	Wed,  9 Dec 2026 00:59:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 324D260A2610;
+	Wed,  9 Dec 2026 00:59:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIbryXwg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A49E1F00AD5;
-	Wed,  9 Dec 2026 00:59:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RytUDMi6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 880261F00A17;
+	Wed,  9 Dec 2026 00:59:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796777960;
-	bh=ORuzUiUEWGFlPYY1s4BcBpZKSV2a+bkX7QU/BldT+6E=;
+	s=k20260515; t=1796777951;
+	bh=35BP4t2bWMrMNols9fDXvWs3HJhx6m6fs3uMzgFEH0o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZIbryXwgMFYfNu1/P4RN3e2rfGBfRGxVsM90kKkvE4tx2HzRG4Mbvw1qe/Y2NeQhx
-	 pFtEN6N4jSzNd17z8MHwKSV5lhP7rSK116if4ZxoerzmBi6EqSN0XFLU8QTfN+K0qA
-	 eN2DzmRGl2Zq2SIsuvlWsiRMfZPp6tcnk4i/bfKbtKBTh664S3qJmrutNtRvefeO2R
-	 VhlgE/jtGvJEvsS2pXSOaoPWQ08nBIkhfne97mbdhB4lSPI/eF28+9ms7a0wUARf1C
-	 UM1bcHKx3OBzropIonAyEEqYOprOf+AjQ1YlA5/HN9dAlv0rbjI55b9K8NW5OUtXIW
-	 bgvNhtdnJTHlQ==
+	b=RytUDMi6MLJPDW5FPBqH3snRjFRqd5xyVqv4acvAZmcjtFwx6VTtutw0DtJ+6aMsy
+	 33II6CGaatw8Vh7t1fR3t5uY4eSJR9levPOIUi/Z+ajNezd4I2AEsLaGYdpRQKJNFk
+	 TPNOyqZ08+SdpYIZ+/iEXlgJIfUiYuDlRDCKUAXI9hDgt55eHx3qmJiLid5zDIINVL
+	 x4gnIVp75AEvzThMZ32WQPFn8aceYnKccrOUXCXo5OJM0CVHH/3mlFZLOfUhY7VhKx
+	 fr5RMmN9zuWXB/LbE0mWjjnITvhGoA7Nvu80kz00EZt2c+++uONBnG0XxjxhMvPT4j
+	 TQJyWiP4nwOrA==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -49,9 +49,9 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH v4 23/27] KVM: nSVM: Do not reset TLB_CONTROL in vmcb02 on nested VM-Enter
-Date: Wed,  9 Dec 2026 00:58:58 +0000
-Message-ID: <20261209005902.2515312-24-yosry@kernel.org>
+Subject: [PATCH v4 06/27] KVM: SVM: Fallback to flush everything if FLUSHBYASID is not available
+Date: Wed,  9 Dec 2026 00:58:41 +0000
+Message-ID: <20261209005902.2515312-7-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261209005902.2515312-1-yosry@kernel.org>
 References: <20261209005902.2515312-1-yosry@kernel.org>
@@ -66,58 +66,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Stop clearing TLB_CONTROL when preparing the control area of vmcb02, as
-this potentially undoes pending TLB flushes for L2 (e.g. through
-KVM_REQ_TLB_FLUSH while L1 is running), and remove the associated TODO
-comment.
+Currently, if FLUSHBYASID is not available when performing a TLB flush,
+the fallback is decrementing the ASID generation to trigger allocating a
+new ASID. In preparation for using a static ASID per vCPU (like VMX),
+just fallback to flushing everything if FLUSHBYASID is not available.
+This is probably worse from a performance perspective, but FLUSHBYASID
+has been around for ~15 years and it's not worth carrying the
+complexity.
 
-This is currently harmless, because nested_svm_entry_tlb_flush() always
-requests KVM_REQ_TLB_FLUSH_CURRENT on nested VM-Enter, which sets
-TLB_CONTROL again before L2 is actually run. However, always flushing
-will soon go away with proper TLB handling for L2, at which point always
-clearing TLB_CONTROL would be a bug.
+Move the fallback logic into vmcb_set_flush_asid(), as more callers will
+be added and will need the fallback as well. The only other current
+caller is from SEV code, and KVM requires FLUSHBYASID for SEV in
+sev_hardware_setup().
 
-Clearing TLB_CONTROL on nested VM-Enter was probably done because
-TLB_CONTROL is not cleared by the CPU on VM-Exit. However, KVM always
-clears TLB_CONTROL in the active VMCB after a successful VMRUN. Hence,
-at nested VM-Enter, TLB_CONTROL in vmcb02 can only be non-zero if a TLB
-flush is queued for L2 while L1 is running (e.g. KVM_REQ_TLB_FLUSH), and
-that should never be ignored.
-
-Reviewed-by: Jim Mattson <jmattson@google.com>
+Suggested-by: Sean Christopherson <seanjc@google.com>
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- arch/x86/kvm/svm/nested.c | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+ arch/x86/kvm/svm/svm.c | 5 +----
+ arch/x86/kvm/svm/svm.h | 5 ++++-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-index 6b0dffa25e14d..6225e8f4884d7 100644
---- a/arch/x86/kvm/svm/nested.c
-+++ b/arch/x86/kvm/svm/nested.c
-@@ -740,12 +740,7 @@ static void nested_svm_entry_tlb_flush(struct kvm_vcpu *vcpu)
- 		kvm_make_request(KVM_REQ_TLB_FLUSH_GUEST, vcpu);
- 	}
- 
--	/*
--	 * TODO: optimize unconditional TLB flush/MMU sync.  A partial list of
--	 * things to fix before this can be conditional:
--	 *
--	 *  - Don't crush a pending TLB flush in vmcb02 on nested VMRUN
--	 */
-+	/* TODO: optimize unconditional TLB flush/MMU sync */
- 	kvm_make_request(KVM_REQ_MMU_SYNC, vcpu);
- 	kvm_make_request(KVM_REQ_TLB_FLUSH_CURRENT, vcpu);
+diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+index 95435ded0fd7b..15a8de2d1d076 100644
+--- a/arch/x86/kvm/svm/svm.c
++++ b/arch/x86/kvm/svm/svm.c
+@@ -4311,10 +4311,7 @@ static void svm_flush_tlb_asid(struct kvm_vcpu *vcpu)
+ 	 * unconditionally does a TLB flush on both nested VM-Enter and nested
+ 	 * VM-Exit (via kvm_mmu_reset_context()).
+ 	 */
+-	if (cpu_feature_enabled(X86_FEATURE_FLUSHBYASID))
+-		vmcb_set_flush_asid(svm->vmcb);
+-	else
+-		svm->current_vmcb->asid_generation--;
++	vmcb_set_flush_asid(svm->vmcb);
  }
-@@ -973,9 +968,6 @@ static void nested_vmcb02_prepare_control(struct vcpu_svm *svm)
  
- 	vmcb02->control.asid = svm->nested.asid02;
+ static void svm_flush_tlb_current(struct kvm_vcpu *vcpu)
+diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
+index a27ea88188ca6..4652b840fab3d 100644
+--- a/arch/x86/kvm/svm/svm.h
++++ b/arch/x86/kvm/svm/svm.h
+@@ -481,7 +481,10 @@ static inline void vmcb_set_gpat(struct vmcb *vmcb, u64 data)
  
--	/* Overwritten later if necessary.  */
--	vmcb_set_no_flush(vmcb02);
--
- 	/* Use vmcb01 MMU and format if guest does not use nNPT */
- 	if (nested_npt_enabled(svm)) {
- 		vmcb02->control.misc_ctl &= ~SVM_MISC_ENABLE_GMET;
+ static inline void vmcb_set_flush_asid(struct vmcb *vmcb)
+ {
+-	vmcb->control.tlb_ctl = TLB_CONTROL_FLUSH_ASID;
++	if (cpu_feature_enabled(X86_FEATURE_FLUSHBYASID))
++		vmcb->control.tlb_ctl = TLB_CONTROL_FLUSH_ASID;
++	else
++		vmcb->control.tlb_ctl = TLB_CONTROL_FLUSH_ALL_ASID;
+ }
+ 
+ static inline void vmcb_set_no_flush(struct vmcb *vmcb)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
