@@ -1,81 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824740;
-	b=leY2cEoYLYz80Ry1MZnNIX5IuSfOqv/FXbpb2BtVnNKytn3ri243pNSAskyjvNtX/gMb
-	 BxeiybKRFtyk706XA7nairPgyW9ELHLbf7mMG9x1d00iyiKWfsyRfamk2bGoZbr17iuah
-	 hjP5F7ZmsEhOT/e86FAaNEaS0K5DsSles4PZwflE4hgdiwe4iHnDrtHL4AW4kNPcyEx/K
-	 7qIeo/OtXO+Ao3TE89fzLmrA9dAGJ0oXx5kgoTMFFuXlRbCcRYZEKqbo/rIDu/0qrU/Z6
-	 //GouOHbZZee2wWYty10zAI6S6rwONamIR5cLqxrDEVN6qKS7kEBOnEZRzoWxkVjTeQ==
+	t=1796825229;
+	b=3kH4W/yZy+QLVLL1wpyGJQesu4Puplx1/k+nd7K0OuwUHg5bsK1xQr1hAUPDhSpWQx3A
+	 d0NyzEVd9tQ9q5K9NK3hFTxf96+HDgPydPZIrvSKG+23DLlRL6Ns/52ArzHH9XpFAzpsT
+	 RyMTYKsvA04MM2K9oLzy2QBn0/nBCSvKJj4gYIUUula3KKkSBHvwBxpWFeKrt9gt/B2p/
+	 WK+cuuRb2V8WXIpbDlNilpIho2AO3q7wPKbi65u/NeRUf3KgQXJ++YMcINX+nvcZ/4+WD
+	 cIrCSbbrFLx2eRwE95D3GvU0rzLWWoOHVyCtHs6l88/AyzfUZJJrjJUvFg92KGvnVJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824740;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=VpQp4W15OdXBWnfxUp06uQmBb/8KSfiqvH78sJ0BHzk=;
-	b=MNuYn4Ma0dIVocvZpdJ5oHvuy+E0vW3dUDwAypQLmUzaFyj6ZkrrGRBUv2gSub4QBqaz
-	 5X+PMtK8qfUtuKp7Ab8Sc8A0fLaEfigYlhwnZiswyRc6f1wIc+ezkSkypvGD3Veu3KK5w
-	 VT8sSkCOlYsDu96WTKd73DXl1z+1hxle3aNjrgCe2ZqveYda5HqCyUJlm1FNniKy0PozG
-	 8wSXg/vLAi5J+T5V3TNGghHaoHL8ZAwff7aePnKrN0FR6qpi/6FQXLylEMwWluk0zuRYP
-	 CH/T27RboiSnDRyWWzreZM1FZXYQuO58GpFzd880PJjFj48yfSkGCDnpflaf2W8beFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825229;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=qaVAYR9FdzhRpeQ1hQHuGVJshxYfC+RyGffmbdnEfGk=;
+	b=DndaVZ/z/n0Cv1XdZD1amYLYl/RM2baPY59SP+UuspOOiNty8Y9Wew6sgGCZU8yj4MRE
+	 CRCgq7WGo8YojRD4R1SZoDGBOyO7rxeRUq6Y9+LfMliSUH5wWYDo5gd0Co1oIYljNx9V3
+	 5BTXGzPh+GYEwuUYgX93Yhr060cSISD1v/r93SZ0+r2ubY2RqB7cVs85gthx6XFILefaH
+	 NtmRURHq9VydEsu+IOwZYbERawK0GLniwZY6k7nQyHhzemOxcLOqCrfdyB/tMwqRwAQtK
+	 LtluG4IJselOoLhlccuH+mFq+1H/QJ1HqzPd047sMutoqaLzba33/N1iYy3GtHNe0RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=D1ZxglOW;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=iYAzy74p;
+	arc=none smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 001ED606A31D;
-	Wed,  9 Dec 2026 13:58:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 001ED606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE54606A32D
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 14:07:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DE54606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=D1ZxglOW
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUDe53645473;
-	Wed, 9 Dec 2026 13:58:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=VpQp4W
-	15OdXBWnfxUp06uQmBb/8KSfiqvH78sJ0BHzk=; b=D1ZxglOWmhINEHhKycD1Xf
-	Lpp97zJTrqfDdssmUgysBxGsUbCNeIh6cX9sVcZ3o5qViX0AejCc5U5AgOJC8yGa
-	QwWEDRY+y6fqBw3JgnI3x5zeN1X/sPbR9DF/SWW060RBslHok51a4eTnm9WZzeC3
-	r4DZdqOpyI/kfskXtcWljQG4n3M3sU57dUdYqZmjXI5wx6XBjQXDI58LgSGG6XMc
-	ul0tqrXfKEeoQr4u1klIxoPw/tP5hBb4PWjQm6r9cP6aHaZpqUIKNzztDAaYfuzv
-	r2VJzQ4LRP26qAogqo0hfzqXkfdXhiiVBiO2LczgS1cc+vUmDdz6rco8gjjmmM9Q
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43c0ds-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 13:58:57 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYHFd1284973;
-	Wed, 9 Dec 2026 13:58:56 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jeftjn51t-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 13:58:56 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9DwsQX40305212
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 13:58:55 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A044158061;
-	Wed,  9 Dec 2026 13:58:54 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id EE1B858057;
-	Wed,  9 Dec 2026 13:58:51 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 13:58:51 +0000 (GMT)
-Message-ID: <2239ec12-57be-4b81-9dd1-e56cb0d04e2e@linux.ibm.com>
-Date: Wed, 9 Dec 2026 14:58:51 +0100
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=iYAzy74p
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3afe9073bc3so7608811fa.0
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 06:07:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796825226; x=1797430026; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qaVAYR9FdzhRpeQ1hQHuGVJshxYfC+RyGffmbdnEfGk=;
+        b=iYAzy74p9IBY+4wm/5EwvxFVRLWdgfuJG3VsMfWxXuDPfSB3i/uT/ri7gdRJX4+C+J
+         rrMOhK7Xtd66cbTs1NMWgVt8mTFpZIuJLJejzDg4YUU/N8rkMJtb/UVlx8/OzucVTHfh
+         evbUBw9U0dzwIe06xkxbBCMS/vZQgq5hb84HdsPV8uTT6c9yxQze5M/7pxKpTCXSIjoF
+         EcJ0EDzL7LJDIWw8zkRtHJsyQ93THJPbunfJi7mPghk8cEPCWjoghmIx3VDr/yYcrDr4
+         arqk3v8SS9MnMy9o8Y8e17NFGp6nEPo5ozKfka5WZdk1pBMvpMfqezDKjB4h0V632i1q
+         Y7+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796825226; x=1797430026;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qaVAYR9FdzhRpeQ1hQHuGVJshxYfC+RyGffmbdnEfGk=;
+        b=qDj/GPvTajBzSPbuvDG3MLfGnEia1Y3DjGL6WRLJBFnHz0osxwCW39bJAoWnOuLiCY
+         jgejXybN7/iXIFfE0QpvGDwXGMSXvhw5w50juli5D2YXElIZy6cUVF1+439OBevAVU/W
+         FJ6oKVicMmALh01pR1klB+tyjQGwhaQj2cyt8wW1AwzB+ZJFZWkF+hWxUpgLWcEdXxfV
+         os7ht0upWlOHq2IaIFROyJzsGcBe2LFRzOSU1bTV/X6F+fVhPbqDaLGY4muAUEmqjjMs
+         E2VzWsAKcLmMxdb7JA/72vSQCzmI1YfK3QMODk7DsdhfPJWbKeNCTAQlxgXMzaLho5T/
+         t7Sg==
+X-Forwarded-Encrypted: i=1; AL+hErEMMQbNbaPgPsbLG8Z24XruyObjg/rbDTnL1jTwvNelJ+Z/Nb9MYXRH6i2onwt3FjVhgBY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVyzDGQnaOUclBtqaSRHxaH/PS4jtzdufUra0ZxPNbI+pXCAqA
+	uidNn8dB4SYx3hhX384oe87LNCnzVg1Yn+z6GeqX+N/f+AiIzD0EnnDJp/bjCOqopAk=
+X-Gm-Gg: AZFdTZeiA4UdAtPfOuwnE0xXKgaOvDdQRVSORoZcZKPyOBe7fKxANCebTEHKTBaj63I
+	ZN11PZTjfvQlumwYyKbe0jmkZyqtSXYKkHwmObB65Uo5KqOYGwRB+qe6VCVp5d+SBl7hqUAv5eH
+	8Y+UorYFmc6CNbkbU2hWN57FHXKTDTTScQMhKZ/GQ05P0zAu8oh7Ks8EvjDqhVtoWvGs2j9CLaV
+	Wq5Rf7lvW5QAsP1q03r86ex41eovoHA7P5ZMYxjCZ7xH3ccaJoHMobbI0fFG5QF6UWxUojAKKc8
+	bfst8GRTUEKGorRrxEmaoH+P+vRQ5fZ1WC5KGpUMQkK2DrhsYQqpiPpT4U0V5Y698n3dIdzh0u2
+	r8cPwwfo9+fXNYP94eZ5+cYqRZ5xR0PeC+w3D/PVh3MzqxSP/XsUqmXY50M6E6I/31Xpk8hVvPa
+	uEYfKclBcpDu7ccw1kc2ndqZgTEfjXke/GqtogVaY4meYkrqYoAoweuYwrQ5qw8cX9ul/xItIzk
+	JubXjkQHMB4UJKvYHs618HALO2Hhihsyqm8HlCTuks8NKtR455GMs7xGBb5OvvFZJBOIxa1Elyj
+	LJnQwmXThndeCCKjFjq8pfYArPQlb30EdQA=
+X-Received: by 2002:a2e:a9a4:0:b0:3b0:4980:a116 with SMTP id 38308e7fff4ca-3b04980a5c4mr4675041fa.22.1796825225922;
+        Wed, 09 Dec 2026 06:07:05 -0800 (PST)
+Received: from localhost ([165.85.84.250])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b045743980sm4740191fa.4.2026.12.09.06.07.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:07:05 -0800 (PST)
+Date: Wed, 9 Dec 2026 15:07:00 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
+	yeoreum.yun@arm.com, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 11/15] ctlv: Add operation dispatch
+Message-ID: <axlgcvMTqd0ozw0H@FV6GYCPJ69>
+References: <20261113155515.2510194-1-jiri@resnulli.us>
+ <20261113155515.2510194-12-jiri@resnulli.us>
+ <yq5azeul19kx.fsf@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -85,100 +107,104 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] s390/vfio-ccw: Fix NULL workqueue destroy on init failure
-To: Yi Lu <cod2643377464@163.com>, Eric Farman <farman@linux.ibm.com>,
-        Matthew Rosato <mjrosato@linux.ibm.com>
-Cc: Yi Lu <amatri@whu.edu.cn>, Jing Chen <chenjing@whu.edu.cn>,
-        Cong Wu <cnacwu@whu.edu.cn>, Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-        Halil Pasic <pasic@linux.ibm.com>,
-        Vineeth Vijayan <vneethv@linux.ibm.com>,
-        Peter Oberparleiter <oberpar@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>, linux-s390@vger.kernel.org,
-        kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261209032855.395-1-cod2643377464@163.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <20261209032855.395-1-cod2643377464@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX3Rn8IQns2jGw
- TLd51SJRBDN9Z+kXA1osqskEq8hf4IitFh9goExxHFcaXk8ijcMk/0Dp+29cfdKyQy7UDdGSAJW
- 2XNz07F2Lr697OJKX688Y4WlI5wEmx7k3npq6hUI2GEtUIsUGsy/dXdeRUoYOGo5DP+No78P9AW
- 0z7P8PajrxnMRZwLOBuPpFJ83NH0cB/VLN/5JLMHLtskTcu231Ykp2nhPqKJ/eghj2Lm0kIcR7U
- f/YByGZ2LhkSm+HuL7FbihOghGfe3IweVvIR4k24sYcLk8H7prOSm8dLlCZbfpXjKsUGJlH+8gX
- cwvqr5kieQ3g/2AE+LfLrsxITPC8Vgy8MxPazGasd07nsaaGbBJCBJZIZZL9OJ0auHLQxtJcUeS
- dPYLoXv23Cgaf0L77Xjr10nyuAqM06QQM7VCZHxtGLHamsrs62+dMnXaimP8zR+sejFnAuxX0G2
- LvEBMpzTOBY1wC6/dHA==
-X-Proofpoint-GUID: DuuV5AvbyAeDneLi-lhSydN5SX-r0BGN
-X-Proofpoint-ORIG-GUID: F93UK4mPkKltsTVdQ6eCUyH0s39BV1Ga
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b195ea1 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=XwWSJDqVp4xCvcEQyTMA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfXxf1xXZenE85N
- WD3pgseKXDzfcw3r4UgC3ZbAlrG22ffLVgt74OrqTHeuKRHjsNaIzTCNJsYLdkFtCANFWkWbPnl
- NuiBuYqCQDh8vtHk67z743onPas+gxo=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090050
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5azeul19kx.fsf@kernel.org>
 
+Fri, Dec 04, 2026 at 02:03:58PM +0100, aneesh.kumar@kernel.org wrote:
+>Jiri Pirko <jiri@resnulli.us> writes:
+>
+>> From: Jiri Pirko <jiri@nvidia.com>
+>
+> [ ... 1027 lines skipped ... ] 
+>
+>> +/**
+>> + * ctlv_ext_fill - Delegate an extension-point output record.
+>> + * @ctx: operation context
+>> + * @request: validated request root
+>> + * @record: output record selected by the generated helper
+>> + *
+>> + * Return: filling callback result, or 0 for an unfilled point.
+>> + */
+>> +int ctlv_ext_fill(struct ctlv_op_ctx *ctx, const struct ctlv_cursor *request,
+>> +		  struct ctlv_cursor *record)
+>> +{
+>> +	const struct ctlv_schema_tree *tree;
+>> +	u32 index;
+>> +
+>> +	if (WARN_ON_ONCE(!record->tree))
+>> +		return -EINVAL;
+>> +	tree = record->tree;
+>> +
+>> +	for (index = 0; index < tree->ext_schemas_count; index++) {
+>> +		const struct ctlv_ext_schema *ext_schema = &tree->ext_schemas[index];
+>> +		const struct ctlv_cursor *filled_request = request;
+>> +		const struct ctlv_ext_fill_schema *fill_schema;
+>> +		const struct ctlv_ext_ops *ext_ops;
+>> +		struct ctlv_cursor filled;
+>> +		int ret;
+>> +
+>> +		if (ext_schema->node != record->node)
+>> +			continue;
+>> +		ext_ops = ctlv_ext_ops_find(ctx->ctlv, ext_schema);
+>> +		if (!ext_ops || !ext_ops->fill)
+>> +			continue;
+>> +
+>> +		if (request) {
+>> +			fill_schema = ctlv_schema_fill(ctx->family, ext_schema->family_id,
+>> +						       ext_schema->ext_id);
+>> +			if (WARN_ON_ONCE(!fill_schema))
+>> +				return -EINVAL;
+>> +			filled = *request;
+>> +			if (ctlv_message_input_rebind(&filled, &fill_schema->members, 0))
+>> +				filled_request = &filled;
+>> +			else
+>> +				filled_request = NULL;
+>> +		}
+>> +
+>> +		ret = ext_ops->fill(ctx->ctlv, ctx, filled_request, record);
+>> +		if (ret)
+>> +			return ret;
+>> +	}
+>> +	return 0;
+>> +}
+>> +EXPORT_SYMBOL_NS_GPL(ctlv_ext_fill, "CTLV");
+>> +
+>
+>Could we also add a helper here to select the child family's schema when
+>decoding a request extension record?
+>
+>I am using this for the SPDM changes, which extend the common
+>evidence-get request with device-session-id fields.
+>
+>  evidence-get:
+>    type: action
+>    request:
+>    .....
+>      # Optional family-specific collection parameters.
+>      parameters?: extension evidence-parameters
+>    reply:
+>      # Optional family-specific evidence result metadata.
+>      details?: extension evidence-details
+>
+>and in ctlv-attestation-spdm.yaml
+>
+>  evidence-parameters:
+>    # Connection or lock device session ID this collection belongs to.
+>    device-session-id: uint
+>    # Identity slot; captured host evidence requires the selected identity.
+>    slot?: uint(..7)
+>
+>  # Fills the common evidence-details reply extension after bundle delivery.
+>  evidence-details:
+>    # Connection or lock device session ID of the delivered bundle.
+>    device-session-id: uint
+>
+>When evidence-get selects the parameters record, its cursor still uses
+>the common attestation schema. That schema does not define the SPDM
+>fields inside the record.
+>
+>Reading those fields therefore triggers WARN_ON_ONCE() in
+>ctlv_message_input_slot()
 
-
-Am 09.12.26 um 04:28 schrieb Yi Lu:
-> From: Yi Lu <amatri@whu.edu.cn>
-> 
-> In vfio_ccw_sch_init(), if create_singlethread_workqueue() fails,
-> execution jumps to out_regions where destroy_workqueue(vfio_ccw_work_q)
-> is called unconditionally while vfio_ccw_work_q is NULL. Unlike
-> kmem_cache_destroy() called in vfio_ccw_destroy_regions(),
-> destroy_workqueue() does not accept a NULL pointer and immediately
-> dereferences it in workqueue_sysfs_unregister(), causing a kernel oops.
-> 
-> Guard the destroy_workqueue() call in out_regions with a NULL check.
-> 
-> Found by static analysis on Linux 7.2.6. Cross-compiled for s390x and
-> runtime-tested in s390x QEMU with CONFIG_VFIO_CCW=m and failslab fault
-> injection to confirm the NULL pointer dereference and verify the fix.
-> 
-> Fixes: 60e05d1cf087 ("vfio-ccw: add some logging")
-> Cc: stable@vger.kernel.org
-I will drop cc stable but it might get picked up anyway.
-
-> Reported-by: Jing Chen <chenjing@whu.edu.cn>
-> Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-> Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-> Signed-off-by: Yi Lu <amatri@whu.edu.cn>
-
-Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-thanks applied.
-
-> ---
->   drivers/s390/cio/vfio_ccw_drv.c | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/s390/cio/vfio_ccw_drv.c b/drivers/s390/cio/vfio_ccw_drv.c
-> index 7546bd1..06409ac 100644
-> --- a/drivers/s390/cio/vfio_ccw_drv.c
-> +++ b/drivers/s390/cio/vfio_ccw_drv.c
-> @@ -489,7 +489,8 @@ out_driver:
->   	mdev_unregister_driver(&vfio_ccw_mdev_driver);
->   out_regions:
->   	vfio_ccw_destroy_regions();
-> -	destroy_workqueue(vfio_ccw_work_q);
-> +	if (vfio_ccw_work_q)
-> +		destroy_workqueue(vfio_ccw_work_q);
->   	vfio_ccw_debug_exit();
->   	return ret;
->   }
-
+Ugh, will fix. Thanks!
