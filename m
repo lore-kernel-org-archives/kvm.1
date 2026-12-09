@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796847402;
-	b=ZaQBUD+0zGPiVNOaT6YDdsLSwDQm9/VEv4+BiHpmlrUqAdSwWXGfhPztIxRjYj8coP5Y
-	 eXGrwuKOJSKDFFTVzu1LXUqAMxzFtAGtqhfo7K25Z665/G5VpW73QsdqHQzTPKuPXpOkJ
-	 IJpukbAlTT7VmGQVIAGtOL0+t/cW1Y6BlqzN3J+NRHrU298MIKPRbJbTAvqXMUip5BxPk
-	 yL9AcBr62eZ+sA7ibRbce9kSAaO5C9fq7PQ1ZwZShzn7mO7IV8s6eW/L8hagSK/hR6LDB
-	 gsTBuEQZ8rzItHhmxGufY6WRiCyEhN5vxbMj78J7J9FsZDDk5zJckyKcpRZgGSWoQ1w==
+	t=1796847403;
+	b=Mzfdepsg9wAOYjms1RQXXi2FTJvblUxgMHfJq9uUADO+iPbvT9aAglLfmylFSqf0hLmS
+	 31sP3bb92FVJy3BQlW7q1IPcvL7u4qpR/zODTC06GodG39RWaD0v7jjPaW/1GL6iR39lK
+	 qSEfdaI8QN7CUJTQ5NxWNH5dxC5cAyuWIieS8FIY0/aEAQhKrC9K8ExLT4BO1XtyBZmS7
+	 U8Xzz+w+R0z6q3nsWjyLwdj9JMu5oDp4ar46Af77DwyRvgo120iXht6dbSlIrbpn9wre2
+	 K8A8+VPGME+bl7qUqJFes1ZSdQIQH4paiLgEKopHQme2MeO86ZU0Sw3IXQkTiSaGpqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796847402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796847403;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dpKkV3dUzsFB7q79rXzQWVH/sr/9fyjU2C+7DXlAe6I=;
-	b=GvYxgm39Us1wGE5Kf4WLwN2AtUJLYsHFVfHGEULLzKog6NyFMqxxD4hOMU8QAjcoJ0vQ
-	 BEX46cgsgak6m0/FQMIBSp96SrpWi2bElUX7QpIruRqSomNPBJ/JeDyv7tfypqf2BDHff
-	 32fo0sFVk0KExwRN671faDDuxnBEUBPZuOjm4Xo3fRr6e+iq5Y6qOxE6w08r3fpXEWj36
-	 ++iPZyf2rdc7AkFWEvWKTiMIn4/mzT+kseITm1u17SVNCMLVpdiLv+hmXJVak+rgukW3K
-	 Ra9Pr98BE4+fzq488jmbfsUzIg2QeONSSstVEoIQWQfc4a1xPw2Bqjk0Fkvkx+YYinQ==
+	bh=l7cfw0TdjsR+3R0sW/rw9uWVrC9z73bNOgT/MeSJe90=;
+	b=ig8CDDZm5CwBsFP6wfsZEbUGJsjjJX/t9+6oEVZQGHLQE/1OpTmFE2TEtS2Tsop/Exhs
+	 zUCloYxipqrT+UWT+S83AasaPqpWDiAvsMGDEEz1jZEyywwr/8frDnF2iGIl/AkvvCK0N
+	 b+Klff7DW6AczhzxAOYd/0mv0T/vYgr+JGBq0ImQ0aKFRV/ow4tqRAaHARP215+1U3UXt
+	 kX0m0UzO/e2BJzWg7PsDtF/0EL0l6uu+/2NEPo8Nd2dHq5Zg5aBiGkpzmx7wje9IElMno
+	 iPNCwNID+s7f4BXt2lVgqNzRT0B9Atcja4sVTKScOSzmTZYwCNLtVhjJ3PFwLcWjKMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LXQXCcYU;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I2dmfixF;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E3BC606A329
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:16:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E3BC606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B53606A681
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 20:16:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B53606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LXQXCcYU
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f0414c1062so9323925ad.2
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:16:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=I2dmfixF
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f11330e550so9097155ad.0
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 12:16:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796847402; x=1797452202; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796847403; x=1797452203; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dpKkV3dUzsFB7q79rXzQWVH/sr/9fyjU2C+7DXlAe6I=;
-        b=LXQXCcYUIPsyt7Oyp2Xscl7rR9kENcr2vj5JrAFTFyKzbbVaIVurWY6KqpxCZ/N6uX
-         dANIaNJrZCVcIZlMYyz8yGdrSXQe0v0Bl32Nj0ig9/HSDb+thsrcLOTxCeJ0O0JctpNz
-         OBg3+olhGQOzgGVpeAsljWI5jVX8Ya+LJYzZGEFZ4UNS83TZiP5QbRX6UXxSExAjr/hW
-         AG1rn3+svAyQ9caW3kwZjYgme2r7qcBv7SM+/abtXu1PtwKSSGrQ3nMM//hB8gRJbO+x
-         bMSj9mqWxd0TEQZSf+IE2G1MxqMq9nrTd/ADHmdIsyjGKdq2+Q+LFUED2a2x2nLrLsYc
-         BarA==
+        bh=l7cfw0TdjsR+3R0sW/rw9uWVrC9z73bNOgT/MeSJe90=;
+        b=I2dmfixFqDn57vgnEVeogzQleA0dUaHKbNXY5QLOs6JNx3x2AhpyarlulO9e4Dsfxv
+         vqU6lxhDEqf3FALxeI35K2xSmHsHe5eqOAsEFbMuXx7P5inU9DHwOzQa6ifNoDHoicEW
+         lYZP3+RAdjVjtAsORmQUPQ+8DagGDIyYOTuXh/fBlvkxvXJARLw9Dwcr/gNdmWtuypNR
+         vCKySooDj8ujBBi37WvyXujoCLyfU7LzxTw7vgGjWLq9qEPbXvpWXqBcch/uzx75AQAb
+         eJwRfapQbquNnuPSkSQIHR/N02cmkJ95SicACW9y+0V8t+z16vL0x73Mdm4WPLEWxl6K
+         rsTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796847402; x=1797452202;
+        d=1e100.net; s=20260707; t=1796847403; x=1797452203;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dpKkV3dUzsFB7q79rXzQWVH/sr/9fyjU2C+7DXlAe6I=;
-        b=iiss2LQdXXtZrv0RxcOI4v3Q0z2Yj5DyDgJLNiI7eHHEH0rCO/GJ0CdXuj/5AeXEOx
-         KkN4GCmfggK318KZAZCS51MJZP9B8e0zuUqBchGNC7RzO2WqzTUGHLx44FYIU4VB4A16
-         mN4lAJKdBXMYMwNg0PiCPF7whafpWyIv19YLhf5FcLzwpWsvWuk/HgIz6ONlLADNtVqL
-         PvYhZJDfrNK5P/uluQNgvu48cMGawu/AgIAN7ZKpdyUxLFM0vhE1CxSgVeo4dUlbG+WC
-         iWSUFB1v2aiOHJIFFwm06XbGOME9OgwabuSkB99+7zmNehYLSoBps+rUOfRiDyxukaHi
-         LQ6Q==
-X-Forwarded-Encrypted: i=1; AL+hErF+gxkSmNe4qoGRYwHS7mUhpUGM3q6c7380SlN0cv+lI6pu0vvOWPNsNwKWio9TtrHKbg8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/oiX8xkOmH8wvNGqFlzLN/ZKPLVBv+eTHZzVUuswo9vHmYLH5
-	lExkhisvcyVA6XNd2AceLy35PwhilM7K1bs/+/gqALAbqp7TrV7UsNTi4VMb3PaaIiA=
-X-Gm-Gg: AZFdTZc4SpK+2w7w31N778hCq1nPLUQUqO5kI0VE2ZnIDvJQd35xYxkPXRUR8SxSZP4
-	rYk2mHwXrSz/3PRUyLo3i4hmeGlhVu1M2oopsvWOOkGYmgILZDSHAKSp0CG2aw46D7WTcaBRZd+
-	FG4JpA+3fG0qpxPrLzdqUkGXr9C3mO1DGV/a4+eRu7tZNzMe4WSjRjwXJ0Cf9KC98nijRNUHx33
-	6IU5K9SnykuQ1lX/8c+m/0NsW4LoqmJTwVuMEwWdOxHWysNxgFOducb7xPIsKz9qmWtmZVHlZwz
-	zixzTKgGpSLMUAhCvmPDlr1ZPK04oOsdnrmfFZnKlwDH2tfrFwE6Dtfq0GMlcYq87SfVYOrEKDo
-	fJ/BEvUYcKP/e+0Zh+UqZEsU7bL3Y4P8GFpslZNByDSthmH0AmVHJwAejRUgBTXngdfO9Mcglei
-	9ELD2VhNInbKemWv2ZYATM8C1s7p3mplrAVU1UH0XehfmyRJgKfulMr/561hT0sG+TEMqOi+CPc
-	yb46d1tNl31DPa2c0aKDOU59HTZroDX0bTB9O67jZ6d33JmfGDTei26PQ9lYF5xvdg5YK9furKI
-	JiskhqXSLPYuppQmXyHe2IWmEB0qHWh2GZ/i26Vi6qSoK9/QATIZ5RE=
-X-Received: by 2002:a17:902:d50f:b0:2ed:ef1:f78 with SMTP id d9443c01a7336-2f42c3f6ef3mr39049615ad.21.1796847401594;
-        Wed, 09 Dec 2026 12:16:41 -0800 (PST)
+        bh=l7cfw0TdjsR+3R0sW/rw9uWVrC9z73bNOgT/MeSJe90=;
+        b=12btlp3u8uqEWEtxeLj88hzlrgNaLvlJ8MquBV8BON+MsQCe80VrXrMEjA5bfBRK2V
+         HKht1RAv3SyChY/Q90LWZWzNxusR7eZ5WId1FihVtglKLLMdwr5mgjamU5tzZtboNSaR
+         otX5QwFn5VLsmbS1201z11ptFA+Uvmehwhgk90faD1VRds2k4/pmk3vxGngDmiOkjgoD
+         hXCJwqMt95TeI6NEHK8lsMpT8f8iPjaBtX4xOBUtK9ufwy7hd1ZXdnTj/FbrgZ+G4wR/
+         qFkqbOdn7j369QYcWGseSYSgL5+q8Dq5ChErHR7QhmdRRcqGFTvQDfiq4bGWYEYja7Sg
+         WpMg==
+X-Forwarded-Encrypted: i=1; AL+hErG5Pflem5TfTayn+NO4SIWfPFaYEuC0C6Jb4gWKejX3LlVSAShT3mkPwwVq+GhPMJZ1MdY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFw0vb1cqKQOQpebNrYl+O1xpuZhPpIkaS36SkTSj+cC7cBZs6S
+	yKVa55QAEGVgYsz/ml7TzL1LBukSQEbfg99eFzuM29LXoOiYVNPd+k7RyUW29dpDXOM=
+X-Gm-Gg: AZFdTZfI7VRGY0lGRb2YxwmP8YnH1uuTFqSIjPWUjBDnalk4CQA0lOd84o21roaclOu
+	5j57bs+rlNGi5piRhmYZqw42dwW0pyQ0nImYCu/98I8yrSyE2ayXYLAWiwH1cyBFMnbXyYq70AE
+	DGMM6y6hKWd7KljXAPw5CNLEZLTt7PVjqJUL3E4SMeiKJFk8fVvrHe4YlT4uVQsJXgmngnA/67j
+	wjWc1tpdHg0RcMgbk25wNxe8ArBxyWhfV3I2diRDjZxNpVYB0bCK0k4AjclU5YXbaxFQtOqjBW0
+	7egmdfx7omo2gJzj3DJxFHuFQWlcLOKz21Wou+pV7QDLOko2gQ6meiTjA8wSxGF6m84dI54rqBS
+	EHxrgK1aryxjqOpOQ2qMA6hoW4hXZOxYdZM6ln4i8BoEH/Cw9LYJcJBuZ9a5k78M+D1gdBjR0LW
+	44kUH4XWD/68SGaeS2o4CkniB8B+P42OgjRy3y4gsLB5ERa0mawq50nrZ3XvzI7Ax/Ft33sIece
+	12VMfl7nXoKr7RUtqDYffg6Enzxu5ji5ZwCYR0jw5nLp3D5qWr177peEsfIVlzJX8Br8+cyG9To
+	DvK9Bb438TBfa+69dw5hLWJNiobTvdVtiUq8t3CjwXs5Fob5eqKYmig=
+X-Received: by 2002:a17:902:d2c7:b0:2f0:25ea:8fc6 with SMTP id d9443c01a7336-2f42c43e163mr41639255ad.28.1796847402819;
+        Wed, 09 Dec 2026 12:16:42 -0800 (PST)
 Received: from p14s.cg.shawcable.net ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.40
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm23896295ad.6.2026.12.09.12.16.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:16:41 -0800 (PST)
+        Wed, 09 Dec 2026 12:16:42 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com,
 	kchamart@redhat.com,
@@ -95,9 +95,9 @@ To: berrange@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v7 08/24] target/arm/kvm: Add support for PSCI 0.2 to 'features' flag
-Date: Wed,  9 Dec 2026 14:16:11 -0600
-Message-ID: <20261209201627.358877-9-mathieu.poirier@linaro.org>
+Subject: [PATCH v7 09/24] target/arm/kvm-rme: Keep track of images loaded in Realm memory
+Date: Wed,  9 Dec 2026 14:16:12 -0600
+Message-ID: <20261209201627.358877-10-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209201627.358877-1-mathieu.poirier@linaro.org>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
@@ -112,36 +112,163 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Lorenzo Pieralisi <lorenzo.pieralisi@linaro.org>
+From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-Starting with kernel 7.4, hosts initialing a confidential VM are
-required to support the KVM_CAP_ARM_PSCI_0_2 extension.
+Add a Rom notifier to keep track of binary blobs loaded in Realm memory.
+That way we can deterministically calculate the Realm Initial Measurement (RIM).
 
+Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
 Signed-off-by: Lorenzo Pieralisi <lorenzo.pieralisi@linaro.org>
 Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
 ---
- target/arm/kvm.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ hw/core/loader.c         | 24 ++++++++++++++++++++++++
+ include/hw/core/loader.h | 14 ++++++++++++++
+ target/arm/kvm-rme.c     | 30 ++++++++++++++++++++++++++++++
+ 3 files changed, 68 insertions(+)
 
-diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-index dc1004785cb0..80296e0a867c 100644
---- a/target/arm/kvm.c
-+++ b/target/arm/kvm.c
-@@ -390,6 +390,14 @@ static void kvm_arm_get_host_cpu_features(ARMHostCPUFeatures *ahcf, Error **errp
-         features |= 1ULL << ARM_FEATURE_PMU;
-     }
+diff --git a/hw/core/loader.c b/hw/core/loader.c
+index 5cbfba0a86d2..644d55c9e0ed 100644
+--- a/hw/core/loader.c
++++ b/hw/core/loader.c
+@@ -74,6 +74,8 @@
+ #endif
  
-+    if (kvm_check_extension(kvm_state, KVM_CAP_ARM_PSCI_0_2)) {
-+        /*
-+         * Versions >= v0.2 are backward compatible with v0.2
-+         * omit the feature flag for v0.1 .
-+         */
-+        init.features[0] |= 1 << KVM_ARM_VCPU_PSCI_0_2;
-+    }
+ static int roms_loaded;
++static NotifierList rom_loader_notifier =
++    NOTIFIER_LIST_INITIALIZER(rom_loader_notifier);
+ 
+ /* return the size or -1 if error */
+ int64_t get_image_size(const char *filename, Error **errp)
+@@ -1201,6 +1203,11 @@ MemoryRegion *rom_add_blob(const char *name, const void *blob, size_t len,
+     return mr;
+ }
+ 
++void rom_add_load_notifier(Notifier *notifier)
++{
++    notifier_list_add(&rom_loader_notifier, notifier);
++}
 +
-     if (!kvm_arm_create_scratch_host_vcpu(fdarray, &init, errp)) {
-         return;
+ /* This function is specific for elf program because we don't need to allocate
+  * all the rom. We just allocate the first part and the rest is just zeros. This
+  * is why romsize and datasize are different. Also, this function takes its own
+@@ -1242,6 +1249,7 @@ ssize_t rom_add_option(const char *file, int32_t bootindex)
+ static void rom_reset(void *unused)
+ {
+     Rom *rom;
++    RomLoaderNotifyData notify;
+ 
+     QTAILQ_FOREACH(rom, &roms, next) {
+         if (rom->fw_file) {
+@@ -1290,6 +1298,22 @@ static void rom_reset(void *unused)
+         address_space_flush_icache_range(rom->as, rom->addr, rom->datasize);
+ 
+         trace_loader_write_rom(rom->name, rom->addr, rom->datasize, rom->isrom);
++
++        if (rom->addr == -1) {
++            /*
++             * These blobs (ACPI tables) are not loaded into guest RAM at reset.
++             * Instead the firmware will load them via fw_cfg and measure them
++             * itself.
++             */
++            continue;
++        }
++
++        notify = (RomLoaderNotifyData) {
++            .addr = rom->addr,
++            .len = rom->datasize,
++            .data = rom->data,
++        };
++        notifier_list_notify(&rom_loader_notifier, &notify);
      }
+ }
+ 
+diff --git a/include/hw/core/loader.h b/include/hw/core/loader.h
+index d9431e8a8d12..e22f587627f5 100644
+--- a/include/hw/core/loader.h
++++ b/include/hw/core/loader.h
+@@ -342,6 +342,20 @@ void *rom_ptr_for_as(AddressSpace *as, hwaddr addr, size_t size);
+ ssize_t rom_add_vga(const char *file);
+ ssize_t rom_add_option(const char *file, int32_t bootindex);
+ 
++typedef struct RomLoaderNotifyData {
++    hwaddr  addr;   /* Address of the blob in guest memory */
++    size_t  len;    /* Length of the blob */
++    uint8_t *data;  /* Blob data */
++} RomLoaderNotifyData;
++
++/**
++ * rom_add_load_notifier - Add a notifier for loaded images
++ *
++ * Add a notifier that will be invoked with a RomLoaderNotifyData structure for
++ * each blob loaded into guest memory, after the blob is loaded.
++ */
++void rom_add_load_notifier(Notifier *notifier);
++
+ /* This is the usual maximum in uboot, so if a uImage overflows this, it would
+  * overflow on real hardware too. */
+ #define UBOOT_MAX_DECOMPRESSED_BYTES (64 << 20)
+diff --git a/target/arm/kvm-rme.c b/target/arm/kvm-rme.c
+index b3edfa8e0a95..ca90bf5af890 100644
+--- a/target/arm/kvm-rme.c
++++ b/target/arm/kvm-rme.c
+@@ -10,6 +10,7 @@
+ 
+ #include "hw/core/boards.h"
+ #include "hw/core/cpu.h"
++#include "hw/core/loader.h"
+ #include "kvm_arm.h"
+ #include "migration/blocker.h"
+ #include "qapi/error.h"
+@@ -24,6 +25,8 @@ OBJECT_DECLARE_SIMPLE_TYPE(RmeGuest, RME_GUEST)
+ 
+ struct RmeGuest {
+     ConfidentialGuestSupport parent_obj;
++    Notifier rom_load_notifier;
++    GSList *ram_regions;
+ };
+ 
+ OBJECT_DEFINE_SIMPLE_TYPE_WITH_INTERFACES(RmeGuest, rme_guest, RME_GUEST,
+@@ -41,6 +44,30 @@ static void rme_vm_state_change(void *opaque, bool running, RunState state)
+     kvm_mark_guest_state_protected();
+ }
+ 
++static gint rme_compare_ram_regions(gconstpointer a, gconstpointer b)
++{
++    const RomLoaderNotifyData *ra = a;
++    const RomLoaderNotifyData *rb = b;
++
++    g_assert(ra->addr != rb->addr);
++    return ra->addr < rb->addr ? -1 : 1;
++}
++
++static void rme_rom_load_notify(Notifier *notifier, void *data)
++{
++    RomLoaderNotifyData *region = g_memdup2(data,
++                                            sizeof(struct RomLoaderNotifyData));
++
++    /*
++     * The Realm Initial Measurement (RIM) depends on the order in which we
++     * initialize and populate the RAM regions. To help a verifier
++     * independently calculate the RIM, sort regions by GPA.
++     */
++    rme_guest->ram_regions = g_slist_insert_sorted(rme_guest->ram_regions,
++                                                   region,
++                                                   rme_compare_ram_regions);
++}
++
+ static int kvm_arm_rme_init(ConfidentialGuestSupport *cgs, Error **errp)
+ {
+     KVMState *s = KVM_STATE(current_accel());
+@@ -58,6 +85,9 @@ static int kvm_arm_rme_init(ConfidentialGuestSupport *cgs, Error **errp)
+     error_setg(&rme_mig_blocker, "RME: migration is not implemented");
+     migrate_add_blocker(&rme_mig_blocker, &error_fatal);
+ 
++    rme_guest->rom_load_notifier.notify = rme_rom_load_notify;
++    rom_add_load_notifier(&rme_guest->rom_load_notifier);
++
+     /*
+      * The realm activation is done last, when the VM starts, after all images
+      * have been loaded and all vcpus finalized.
 -- 
 2.53.0
 
