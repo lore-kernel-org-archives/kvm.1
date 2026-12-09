@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796779779;
-	b=LsNKOXZ+XyeSB7u/2mA7lhXd0dZfl4OXSOmo5S2gv7cBEFURL4DkH3bIL2K+783zwde3
-	 21+8fK4g5iIFFqblQT+xxMgC3dNzIQvKlta/D/FRNWi2jE1pHBUVwJgS/4LnLrE7TZrdm
-	 KG7YD9kkLBjfkSoWjEwaCfaC7FpX6dqpdp5UN4pYNwjsuPy1mv3bVEKFE5i6fy+lHbma9
-	 DRGygzAMdOiiQu+ZOhOpS/fWGtV1onRiYtY1xarWwARTtDX3asmBXkmeMwJh8TU4INai9
-	 DY2PSfJOojQplV9jpSAcusHQ+ufx4aeXWqN5PQYwXVzSz7Ml9VwhXahzM3J5zhvobow==
+	t=1796779983;
+	b=rowzg5FSUfjhFFbD1Moa/jO6XjkOVhpbYJf4YlFZazXP/AtDgfYryuGjGb01Eg5Fp4+c
+	 eLvU6hNfLXNMxjBGkAIdnlQfDvKCKXUP2ZPbB5t8cr2z3MNo1ab0+iq/p+9fjWfehljTj
+	 2vs62VCQhYDEARp+768E5DAi4efjhRUowm+8voQIsJV1P0OI4NQJ5qFpSSf978/9vgUfQ
+	 ZIeCIJH2Wt2UYg7cGFcukRJSW7G2gCSW8wyGp9c+kjhr7ez6G/QLXO/3vi0eboOZDQaNm
+	 wVrl30gfaoU6s9asAljn1xUEJPYMMZO1bBr5bgji7CQXS2b6Y5STwkkS5Mgy7aZ7Obw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796779779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796779983;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Ri3hp2aLJjxxsfpnEJPxA0uPJM1b/T+4g5hyFZ0ByHM=;
-	b=mYRs4wiQKReIY2jjsPVG6NiqGP83xZjI2DaojovfD2JsOx+3mMuk/kk1aClmAggdBkRq
-	 U0/2wExbTY7vsiwkEQSQPHAqBazoSl3RicxnWzKvEsE9b72GRdn+5NywJIzOvVUKz2N85
-	 xNoAllUYDCVyPJAHcgSjuFNmu97kItXava7gtzZLb0qIIKS7zWxBlv9V9i097RLX5lD1m
-	 ess66BrV0f1/j+jNZshie5rl0Fxpr7PhZE0ZAEeXdUEzvhmVqxH/ZFy0143YZ98FMBkEG
-	 uzqELXFVS7X7nq9NzX58XIarKj3xtW+13R/f+xL4y8pSzpU8zSq9eyfw41oeAr/MBwQ==
+	bh=yk6bSKJdvY3NvHEYV1lsH1dMOQHF8UQrFX4ohCf2FU8=;
+	b=B1lgh2+8yE8qwDpaaWB3q1GN/G4xXiuZJl1GrBD8om/SnbHLgbixtqoAMKnhvvwKFDXg
+	 TMXcfz25lj58Eq98emmn0xqKfX3JRGHmYXJskC+YdCsMZs1Zbh1M/3jHY9mYVLOK+aF4x
+	 G0KNb/wjjko0HquFQMrvQrEolZf0obuzcw5bXcusN3P+NDqhpL6g86qflZ3YFaaF8sf6H
+	 MgrZWtYzfTO5FRSTBQtuNxg2vCJbkRrJaBgFW8E6Z4v/3so5nlZg76OCJQR2OccO/chBc
+	 u5a4CjH+UG77uIEGvNgD1R91JamdkNLn4fI+Polhbr7M0worKi0UcOMW7h99UjLttvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCgOATWC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nARAQVgx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F663606A31D
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 01:29:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5733606A320
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 01:33:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCgOATWC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E43271F0092B;
-	Wed,  9 Dec 2026 01:29:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nARAQVgx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F1E71F0092B;
+	Wed,  9 Dec 2026 01:33:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796779779;
-	bh=Ri3hp2aLJjxxsfpnEJPxA0uPJM1b/T+4g5hyFZ0ByHM=;
+	s=k20260515; t=1796779983;
+	bh=yk6bSKJdvY3NvHEYV1lsH1dMOQHF8UQrFX4ohCf2FU8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TCgOATWCMRxQa/8xNFpyYxiSr3e/JAnAEvZD8tiG6LxZzndsF5kmXHLx3W7dM5KsU
-	 KryNbxj8iRVAKgCVh1dlZCWX+/QSRkjE0ikZCvmhq+wGh9bnJr5JETvH/xZp2EQgUK
-	 FDuzeY1vTeSPjSn3b/J4G8EuRmttFXR2tYqlySFoyIW07hPWG3BdfqnABc6iH0bO2+
-	 8ad420Z6FLNM+QaOI1XHTKtTicr1M3LcPedoUdmhZIEm1vaTcaxrJfRb15AX5YiSCX
-	 CNgliNjfCyiFAVB1ueUWXYllzPph4GWxSCyuLbI0vowcI5BOt+mKbo02n72KmWJRYi
-	 hwUEQuZlaM8tw==
-Message-ID: <sashiko-outbox-257806@kernel.org>
+	b=nARAQVgxYN+FTS21ezMOh/5TSG5DzezG1UoW2WraTzVzHmUqDV8v05ZoKeBDbid8J
+	 k174W6yAvi9EPrRYMKpyPc/JqEBt6LJJWZ0ZXkeN6K0RaonAIn9YnnBN7xyCd2Abhf
+	 dUNiFvXzlGWlc+uSTvF4waE9G9Qr/gdodQnJoBPUNJX0U5wTkRjdnLXEYBCBYHvAV4
+	 CZmwjd69rYSwOzudd+kvDpwQOT0aG6v1M0q99oSkr82prMvK0nmPRu1GGa7j5T6Sxp
+	 jsIyKKDMnxU5YhsPR9qayJK/CBbz6lZ/hNEoG0VXLGxSbe1fzMsgpPVmh97TRhOFtK
+	 VthA7mFUgpBRg==
+Message-ID: <sashiko-outbox-257808@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 22/27] KVM: nSVM: Flush the TLB if L1 changes L2's
- ASID in vmcb12
+Subject: Re: [PATCH v4 26/27] KVM: nSVM: Use different ASIDs for L1 and L2
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yosry Ahmed" <yosry@kernel.org>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261209005902.2515312-23-yosry@kernel.org>
+In-Reply-To: <20261209005902.2515312-27-yosry@kernel.org>
 References: <20261209005902.2515312-1-yosry@kernel.org>
- <20261209005902.2515312-23-yosry@kernel.org>
+ <20261209005902.2515312-27-yosry@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,131 +60,177 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 01:29:38 +0000
+Date: Wed, 09 Dec 2026 01:33:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] KVM: nSVM: stale shadow NPT reuse when updating last_asid
-  without NPT
-- [Medium] KVM: nSVM: nested_svm_vmexit() drops pending NPT sync with
-  last_asid set
-- [Low] KVM: nSVM: commit message inaccurately claims change is a noop
+- [Critical] KVM: SEV: stale freed ASID left in vmcb01 by
+  sev_vcpu_migrate_asid()
+- [High] KVM: nSVM: steal-time PV TLB flush in L2 leaves L1 ASID
+  unflushed
+- [Medium] KVM: nSVM: missing guest_mmu sync when non-nNPT VMRUN flushes
+  L2 ASID
+- [Medium] KVM: nSVM: SEV migration race triggers WARN_ON_ONCE and
+  KVM_BUG_ON
 --
 
-commit 7b4d31a85ad9164d93938b9bb1b46cb4b64476a6
+commit bf30ef2818dfb4229ad0d625d8a373b3be7a5ed2
 Author: Yosry Ahmed <yosry@kernel.org>
 
-KVM: nSVM: Flush the TLB if L1 changes L2's ASID in vmcb12
+KVM: nSVM: Use different ASIDs for L1 and L2
 
-This commit tracks the last L2 ASID in svm->nested.last_asid so KVM
-flushes L2's TLB and syncs nested NPT roots when L1 changes vmcb12's ASID,
-and resets last_asid on failed nested VMRUN and nested state restore.
-
-> This is currently functionally a noop, as a full flush and sync is
-> triggered on every nested transition, but is a step toward eliminating
-> that.
-
-[Severity: Low]
-Is this strictly a noop?  On an ASID change with TLB_CONTROL_DO_NOTHING,
-this patch adds KVM_REQ_MMU_SYNC_ALL_ROOTS, which also syncs prev_roots
-unlike KVM_REQ_MMU_SYNC.
-
-It also adds KVM_REQ_TLB_FLUSH_GUEST, which in
-kvm_service_local_tlb_flush_requests() syncs all roots when !tdp_enabled,
-purges the Hyper-V TLB flush FIFO, and increments vcpu->stat.tlb_flush a
-second time.
+This commit allocates a separate hardware ASID for L2 per vCPU, drops the
+unconditional MMU sync and TLB flush on nested transitions, and frees any
+prior L2 ASID during SEV VM migration.
 
 > diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-> index e49ff8a7c11fa..6b0dffa25e14d 100644
+> index cbee3415dae69..e3c1df82e4590 100644
 > --- a/arch/x86/kvm/svm/nested.c
 > +++ b/arch/x86/kvm/svm/nested.c
 
 [ ... ]
 
-> @@ -708,23 +706,35 @@ static void nested_save_pending_event_to_vmcb12(str=
-uct vcpu_svm *svm,
->  static void nested_svm_entry_tlb_flush(struct kvm_vcpu *vcpu)
->  {
->  	struct vcpu_svm *svm =3D to_svm(vcpu);
-> +	bool new_asid =3D false;
-> =20
->  	/* Handle pending Hyper-V TLB flush requests */
->  	kvm_hv_nested_transtion_tlb_flush(vcpu, npt_enabled);
-> =20
-> +	if (svm->nested.ctl.asid !=3D svm->nested.last_asid) {
-> +		svm->nested.last_asid =3D svm->nested.ctl.asid;
-> +		new_asid =3D true;
+> @@ -744,12 +748,10 @@ static void nested_svm_entry_tlb_flush(struct kvm_v=
+cpu *vcpu)
+>  	 * If L1 and L2 share the same ASID in hardware (when using the fallback
+>  	 * ASID for both, or for SEV guests), flush it on nested transitions.
+>  	 */
+> -	if (svm->asid =3D=3D svm->nested.asid02)
+> +	if (svm->asid =3D=3D svm->nested.asid02) {
+> +		WARN_ON_ONCE(svm->asid !=3D fallback_asid && !is_sev_guest(vcpu));
+>  		kvm_make_request(KVM_REQ_TLB_FLUSH_CURRENT, vcpu);
+
+[Severity: Medium]
+Can a race with sev_vm_move_enc_context_from() trigger this WARN_ON_ONCE()?
+
+kvm_vcpu_ioctl() checks vcpu->kvm->vm_dead before taking vcpu->mutex and
+never rechecks it after locking.  A concurrent KVM_SET_NESTED_STATE on the
+source SEV vCPU can block on vcpu->mutex while sev_migrate_from() clears
+src->active, leaving svm->asid and svm->nested.asid02 equal to the old SEV
+ASID:
+
+CPU0                              CPU1
+sev_vm_move_enc_context_from()
+  kvm_lock_all_vcpus(source_kvm)
+                                  kvm_vcpu_ioctl(KVM_SET_NESTED_STATE)
+                                    if (vcpu->kvm->vm_dead) // false
+                                    mutex_lock_killable(&vcpu->mutex)
+  sev_migrate_from()
+    src->active =3D false
+    src->asid =3D 0
+  kvm_vm_dead(source_kvm)
+  kvm_unlock_all_vcpus(...)
+                                    svm_set_nested_state()
+                                      ...
+                                      nested_svm_entry_tlb_flush()
+                                        WARN_ON_ONCE(...)  <-- fires
+
+Unprivileged userspace with /dev/kvm access can hit this warning (or panic
+under panic_on_warn=3D1).
+
+Similarly, when all non-zero ASIDs are reserved for SEV (fallback_asid is
+0), a racing KVM_SET_SREGS setting EFER.SVME can reach
+svm_allocate_nested() -> allocate_asid(), which returns 0 and triggers the
+new KVM_BUG_ON(!svm->nested.asid02, svm->vcpu.kvm) while leaving asid02 set
+to 0.
+
+> -
+> -	/* TODO: optimize unconditional TLB flush/MMU sync */
+> -	kvm_make_request(KVM_REQ_MMU_SYNC, vcpu);
+> -	kvm_make_request(KVM_REQ_TLB_FLUSH_CURRENT, vcpu);
 > +	}
-> +
-
-[ ... ]
-
-> -	if (svm->nested.ctl.tlb_ctl !=3D TLB_CONTROL_DO_NOTHING) {
-> +	if (new_asid || (svm->nested.ctl.tlb_ctl !=3D TLB_CONTROL_DO_NOTHING)) {
->  		if (nested_npt_enabled(svm))
->  			kvm_make_request(KVM_REQ_MMU_SYNC_ALL_ROOTS, vcpu);
->  		kvm_make_request(KVM_REQ_TLB_FLUSH_GUEST, vcpu);
+>  }
 
 [Severity: Medium]
-Can updating last_asid when nested_npt_enabled(svm) is false cause stale
-shadow NPT roots in guest_mmu to be reused?
+Does removing the unconditional KVM_REQ_MMU_SYNC leave cached guest_mmu
+shadow NPT roots unsynced across mixed nested-NPT and non-nested-NPT
+VMRUNs?
 
-Suppose L1 runs an NPT-enabled L2 with ASID 1, modifies leaf NPT entries
-after VM-Exit, and then enters a non-NPT L2 with ASID 2.  last_asid
-becomes 2, but KVM_REQ_MMU_SYNC_ALL_ROOTS is skipped (and with
-tdp_enabled, KVM_REQ_TLB_FLUSH_GUEST does not sync MMU roots).
+leave_guest_mode() keeps cached shadow NPT roots (and any unsync leaf
+shadow pages) in vcpu->arch.guest_mmu.  If L1 runs L2 with nested NPT
+enabled, exits, modifies L2's NPT tables, and executes a non-nested-NPT
+VMRUN with the same vmcb12 ASID and tlb_ctl !=3D TLB_CONTROL_DO_NOTHING, SVM
+architecturally flushes cached NPT translations for that ASID, but
+nested_svm_entry_tlb_flush() skips KVM_REQ_MMU_SYNC_ALL_ROOTS because
+nested_npt_enabled(svm) is false.
 
-On the next NPT-enabled entry with ASID 2 and TLB_CONTROL_DO_NOTHING,
-new_asid is false, so nested_svm_init_mmu_context() -> kvm_mmu_new_pgd()
-reuses the stale unsynced guest_mmu root and L2 can observe stale
-guest-physical translations.
+When L1 later re-enters L2 with nested NPT enabled, the same ASID and
+nested_cr3, and TLB_CONTROL_DO_NOTHING, kvm_mmu_new_pgd() reuses the cached
+guest_mmu root via fast_pgd_switch() without syncing it, leaving L2 with
+stale shadow NPT translations and guest memory corruption.
 
-The same gap affects the last_asid =3D 0 resets when the next entry has
-nested NPT disabled.  The temporary unconditional KVM_REQ_MMU_SYNC masks
-active-root reuse for now, but prev_roots are already affected and
-active-root reuse will be exposed once that unconditional sync is removed.
-
-[ ... ]
-
-> @@ -2046,6 +2063,13 @@ static int svm_set_nested_state(struct kvm_vcpu *v=
-cpu,
->  	if (is_smm(vcpu) && (kvm_state->flags & KVM_STATE_NESTED_GUEST_MODE))
->  		return -EINVAL;
+> @@ -764,9 +766,6 @@ static void nested_svm_exit_tlb_flush(struct kvm_vcpu=
+ *vcpu)
 > =20
-> +	/*
-> +	 * Clear last_asid in case it matches asid12 used for the next nested
-> +	 * VMRUN, to force a flush and avoid reusing stale TLB entries from a
-> +	 * previous L2.
-> +	 */
-> +	svm->nested.last_asid =3D 0;
-> +
->  	if (!(kvm_state->flags & KVM_STATE_NESTED_GUEST_MODE)) {
->  		svm_leave_nested(vcpu);
->  		svm_set_gif(svm, !!(kvm_state->flags & KVM_STATE_NESTED_GIF_SET));
+>  	if (svm->asid =3D=3D svm->nested.asid02)
+>  		kvm_make_request(KVM_REQ_TLB_FLUSH_CURRENT, vcpu);
+> -
+> -	kvm_make_request(KVM_REQ_MMU_SYNC, vcpu);
+> -	kvm_make_request(KVM_REQ_TLB_FLUSH_CURRENT, vcpu);
+>  }
 
-[Severity: Medium]
-Can restoring a halted L2 vCPU into guest mode drop the pending
-KVM_REQ_MMU_SYNC_ALL_ROOTS while leaving last_asid set?
+[Severity: High]
+As reported by Jim Mattson on v3 [1], can a steal-time PV TLB flush while
+in L2 leave L1's ASID unflushed after removing this unconditional flush?
 
-Without KVM_STATE_NESTED_RUN_PENDING, svm_set_nested_state() clears
-last_asid, sets nested_run_pending to 0, and calls
-nested_vmcb02_prepare_control() -> nested_svm_entry_tlb_flush(), which
-sets last_asid to ctl.asid and queues KVM_REQ_MMU_SYNC_ALL_ROOTS.
+When an L1 vCPU running L2 is preempted and another L1 vCPU requests a PV
+TLB shootdown via KVM_VCPU_FLUSH_TLB, record_steal_time() clears
+st->preempted and calls kvm_vcpu_flush_tlb_guest(vcpu).  If the vCPU
+resumes directly into L2, svm->vmcb points to vmcb02, so
+svm_flush_tlb_asid() flushes only L2's asid02 and never marks vmcb01 for
+flushing.
 
-If a halted L2 vCPU is restored onto an existing vCPU with cached unsynced
-guest_mmu roots, an intercepted event in vcpu_block() triggers
-nested_svm_vmexit() before vcpu_enter_guest() runs, switching back to
-root_mmu with last_asid still set and the sync request still pending.
+Without the unconditional flush on nested VM-Exit, L1 can resume with stale
+TLB entries, leading to L1 guest memory corruption or crashes.
 
-The next vcpu_enter_guest() in L1 consumes KVM_REQ_MMU_SYNC_ALL_ROOTS
-against root_mmu, so L1's next VMRUN with the same ASID12 and
-TLB_CONTROL_DO_NOTHING sees ctl.asid =3D=3D last_asid and runs L2 with stale
-shadow NPT roots once the unconditional KVM_REQ_MMU_SYNC is removed.
+[ ... ]
 
-Resetting last_asid to 0 in nested_svm_vmexit() when
-KVM_REQ_MMU_SYNC_ALL_ROOTS is pending (replacing the special-case reset in
-nested_svm_vmrun()) would cover all nested VM-Exit paths.
+> diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+> index 5b63541f8bb98..ec9167791bca5 100644
+> --- a/arch/x86/kvm/svm/sev.c
+> +++ b/arch/x86/kvm/svm/sev.c
+> @@ -2043,10 +2043,12 @@ static void sev_vcpu_migrate_asid(struct vcpu_svm=
+ *dst_svm,
+>  	dst_svm->asid =3D asid;
+> =20
+>  	/*
+> -	 * If nested is already initialized on the destination vCPU, also update
+> -	 * the nested ASID to match the new SEV ASID.
+> +	 * If nested is already initialized on the destination vCPU, also free
+> +	 * the previous ASID (in case it was non-SEV) and update the nested ASID
+> +	 * to match the new SEV ASID.
+>  	 */
+>  	if (dst_svm->nested.vmcb02.ptr) {
+> +		free_asid(dst_svm->nested.asid02);
+>  		dst_svm->nested.asid02 =3D asid;
+>  		dst_svm->nested.vmcb02.ptr->control.asid =3D asid;
+>  		vmcb_mark_dirty(dst_svm->nested.vmcb02.ptr, VMCB_ASID);
+
+[Severity: Critical]
+Does sev_vcpu_migrate_asid() leave a freed non-SEV ASID in vmcb01 when the
+destination vCPU is already in nested guest mode?
+
+If userspace places the destination vCPU into guest mode via
+KVM_SET_NESTED_STATE before invoking KVM_CAP_VM_MOVE_ENC_CONTEXT_FROM,
+dst_svm->vmcb points to vmcb02.  sev_vcpu_migrate_asid() frees
+dst_svm->asid back to the global tlb_tags bitmap without updating
+dst_svm->vmcb01.ptr->control.asid, and sev_init_vmcb() then writes
+SVM_MISC_ENABLE_SEV and control.asid to dst_svm->vmcb (vmcb02), leaving
+vmcb01 with the freed ASID and without SVM_MISC_ENABLE_SEV.
+
+Once another VM allocates that ASID and the destination vCPU exits guest
+mode to run vmcb01, pre_sev_run() tracks sd->sev_vmcbs[sev_get_asid(kvm)]
+rather than vmcb->control.asid, so both VMs execute VMRUN with the same
+hardware ASID and no TLB flushes, breaking cross-VM isolation.
+
+sev_vcpu_migrate_asid() should update dst_svm->vmcb01.ptr->control.asid and
+mark VMCB_ASID dirty on vmcb01, and sev_vm_move_enc_context_from() should
+reject or leave guest mode on destination vCPUs before calling
+sev_init_vmcb().
+
+[1] https://lore.kernel.org/r/CALMp9eS8KDozNGT9J_uN69W32QEvTbg2JrtRqN0ESi00=
+b_uq=3DA@mail.gmail.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209005902.2515=
-312-1-yosry@kernel.org?part=3D22
+312-1-yosry@kernel.org?part=3D26
