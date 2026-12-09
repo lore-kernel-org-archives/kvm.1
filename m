@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796777961;
-	b=dO979LGqzdSBXk0g3DcuPUUd5j9PT4lMt6Ca6zWTVPNlgE6Ud66jLSTPJAxsE7avNPI3
-	 yRFZouP7L/Zuzi3Gqa4Y3p6ZMn8XNFJwwOky5j/GgPVAXFGt4AJFMruqSDTH1gwNWfTb3
-	 tWMYWmZ0D2WhjnReHIXbUDmTX7A3Wh1LnfXTww3g4t2y5a9fqRVnYzBfj8mhNi6x0wkK1
-	 ccg1N1+EG5t4yH8Uphy/RE5IXhpF4LGlQl21RWksGGR7mw9SO2ULLuQ2jIgDeFK1jJv6f
-	 T2Qbyaw17wJevLVpCwTT62zJt6MWWqYIABhQNQKYyWIS1H9qqqfwWrOWj344EKim/uw==
+	b=A3oMgAWjO1uNLz7MYCB1eK9UcXbkM9XLGLfyDV4TwBw6Jv1MpYTKk2q8sHHiiY8WbnDF
+	 1nOhf4HMKy0BaoQVVHR4K59VNNmAVfQzqVz5yJkU2Ztm7VSar/FXP+nKuld1GW7SJtizi
+	 o7vxfM3wJDw1NQrQupCa/EXw6JsokH2nuipi7s/s5TaH8FQUJDkEfVv3aj3ayEcRAJY1U
+	 hMV4iD0SJo+JrhVUe7AgTGFhojYmF4kVytk81drLWvFkO9NTVZPSB7JFxffpL+guJJlLC
+	 FEnQFG8XUbMo1Lg0Skv5fMVNfk8NmCGrwzcdKtQgERE+nbVUPlzZbuABgTIwBi1zMEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796777961;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=B88ItSv9FIlx8EDoNtYuat2qI2RR1LM6LlVBCn3b9Xs=;
-	b=qIq2rmQcQE8W4jj9U+nNGpzPnJnQoeL89D5Tlja2Rpu3uzIoRGQ8EKrCJ/B/Hk5GtAtE
-	 dPk7o05ijll3SePzcuUp7ozX0/lpvoOYeHwouoKMh3LQKMOz8GSuq6jxRjNuk6Uxj8QBv
-	 CFqFYicnKUATBYAhrUy69+bQhoJce5NmQp9NJ3fQ2Z4vhL9ai7c4p7iH/VwOhJUQhNF9R
-	 EXrU5kO7mEEg+0XTG1yz/HWyVO78RfmJAh38yVVRuIOIwjZ1TJd0P4h8/w2+i2oXnQy0B
-	 XetuG6U35NravXKm0+pvyHGA/f1Cya7uo4KnBTycVLjJm5q3lvb8DESrl+76v/BSnSw==
+	bh=UcZKyoHEuVAVQva++r2s/+BT3wRVF8844WkufITTUqg=;
+	b=4e7hEwn8EsSW4CkKe4jdaZENbVKuv8XK8QXP6LPpvcLxQctXyMA2HJ76mgjYIww1Xs+k
+	 H7RY4Zufs7jNxc/q/V6bIcJZ0Mc1HMSdS0eHO4Q9UQJWCb0JhjQaA594SFDsSPxhDPyic
+	 n3g4te7N/0iMBQ1/Ves6Rh/c7wQ/ov7SQYhWYSEx3OTraSu+VXFK9VFMufoHGUdJ4gmlM
+	 onLFjnM/5XxiqYeV7zlrMoTfcjRARkZe2VL5bljjlLJAnNoylUhJLzOz2/egGZkafqOxj
+	 aS470g5maF8YCRqiQWXW4dfGcofEFXF4DymBuJZ0j5G6UJ5yU2OuH8cljfx0hbgMwMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ou8sT2fJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcLpANwo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C50606BA39;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBFC4606CD87;
 	Wed,  9 Dec 2026 00:59:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ou8sT2fJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2C721F00A18;
-	Wed,  9 Dec 2026 00:59:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcLpANwo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57CD71F00A11;
+	Wed,  9 Dec 2026 00:59:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796777961;
-	bh=B88ItSv9FIlx8EDoNtYuat2qI2RR1LM6LlVBCn3b9Xs=;
+	bh=UcZKyoHEuVAVQva++r2s/+BT3wRVF8844WkufITTUqg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ou8sT2fJJ8aVK7KgHrHdWtp5oZRgkGlHiVQz2lSPKsiEkhcTc2Wfj1QERABfFVlPq
-	 w2GhhvSOFmnYGiMGxXh+1p4ifSTglcCLlmciP8tewE+cenm5Yt1f4fptTqPJ4+zbNR
-	 6XzGaLWDd3tWbaXX3YIihrHZkoS7HrQAchME8xYivQuUkS3d5xUDkOyYMxxnGMHqX9
-	 02ziPOhCHfPMeJzO3PVwWe/tv1gDSv+Lu8Kc1ei5fbTQP0P2YFHE0ITeD7GLfcbnp/
-	 I46ZsEKasSQZ6o0P61gD+5RNAJ1464xO7eeK0g2P12gYA/eWW7xlol2ByUPBeUbDH+
-	 IXPUqlxaO7KcA==
+	b=TcLpANwoL/dSz2ra1jXDWRRsawDbGQCwHfGiVI5/EM/Yf25z77QcptRT48CK+7bFU
+	 E6jv6jnLuXaVo5ga7yae3vwTQkvpKqfu+ywe9fWyK4tV8emfHH8Nz5RnElx7Jt9Qgn
+	 prnUBywzzPB1rNz04jBhKzG1pPo5uGFxAit0Nwd8AA/bX22LbTkAEMqlPB8frpu4OC
+	 XcoVMn2WJuL9+Q/FmK2GM2nopym1+mXp6GxzrinLpuRTH2zhL72iIAxLjlD1G4w9Sa
+	 acq38O1jEUoU11RUjRAJM0cCi1kmvOpaQibfsL11evdULORBs4RuWZu37D79HQcQ0O
+	 e87LUaVjMuhvQ==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -49,9 +49,9 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH v4 24/27] KVM: nSVM: Flush L2's ASID when emulating INVLPGA
-Date: Wed,  9 Dec 2026 00:58:59 +0000
-Message-ID: <20261209005902.2515312-25-yosry@kernel.org>
+Subject: [PATCH v4 25/27] KVM: nSVM: Flush the ASID on nested transitions if shared by L1 and L2
+Date: Wed,  9 Dec 2026 00:59:00 +0000
+Message-ID: <20261209005902.2515312-26-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261209005902.2515312-1-yosry@kernel.org>
 References: <20261209005902.2515312-1-yosry@kernel.org>
@@ -66,97 +66,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-KVM currently handles INVLPGA in the same way as INVLPG, flushing L1's
-own ASID. This is currently correct because L1 and L2 share an ASID, but
-it doesn't work once they have separate ASIDs.
+If L1 and L2 use the same ASID in hardware, always flush it on nested
+transitions to avoid using L1 TLB entries for L2 or vice versa, since
+from L1's perspective they are two different TLB domains.
 
-If L1 is flushing an address in a different L2 ASID than the one KVM is
-tracking, do nothing, as KVM will flush L2's ASID in hardware (and sync
-the MMU if needed) when L1 switches to the target ASID.
+This is currently always the case, but KVM will start using separate
+ASIDs for L1 and L2 in most cases soon.
 
-If L1 is flushing an address in the tracked L2 ASID, flush the entire
-ASID. Do not use INVLPGA to flush the target address only as INVLPGA has
-an erratum when NPT is enabled.
+Note that KVM_REQ_TLB_FLUSH_CURRENT is required here, not
+KVM_REQ_TLB_FLUSH_GUEST (used for L1 TLB flush requests). This is
+because KVM could be switching between different NPT roots on the same
+ASID. While this generally requires an ASID flush in the VMCB, which is
+done by both KVM_REQ_TLB_FLUSH_CURRENT and KVM_REQ_TLB_FLUSH_GUEST, it
+also requires a hypercall to specifically flush NPT mappings when
+running on Hyper-V, which is only done with KVM_REQ_TLB_FLUSH_CURRENT
+(as KVM_REQ_TLB_FLUSH_GUEST is only meant to flush translations created
+by the guest).
 
-If NPT is disabled, also free L2's roots, as they may have stale
-translations for the flushed address. Do not try to sync the mappings
-for the flushed address as it involves walking L2's shadow page tables
-with L1's MMU context. This is similar to INVVPID handling with nVMX.
+Note that this is currently a noop as KVM requests
+KVM_REQ_TLB_FLUSH_CURRENT unconditionally on nested transitions, but
+this will soon be removed in favor of conditional flushes.
 
-Note: If L1 is flushing its own ASID, it remains handled the same way as
-INVLPG. Additionally, if INVLPGA is executed by L2 (and not intercepted
-by L1), also handle it like INVLPG. Technically, L2 could be flushing an
-untracked ASID, in which case KVM doesn't need to do anything. However,
-kvm_mmu_free_guest_mode_roots() does not handle being invoked in guest
-mode, so using kvm_mmu_invlpg() in guest mode side-steps this, and
-should not happen with a well-behaved L1 anyway.
-
+Reviewed-by: Jim Mattson <jmattson@google.com>
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- arch/x86/kvm/svm/svm.c | 44 ++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 42 insertions(+), 2 deletions(-)
+ arch/x86/kvm/svm/nested.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index 287bcb1a1edd0..c1941e13788ac 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -2473,6 +2473,7 @@ static int clgi_interception(struct kvm_vcpu *vcpu)
+diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
+index 6225e8f4884d7..cbee3415dae69 100644
+--- a/arch/x86/kvm/svm/nested.c
++++ b/arch/x86/kvm/svm/nested.c
+@@ -740,6 +740,13 @@ static void nested_svm_entry_tlb_flush(struct kvm_vcpu *vcpu)
+ 		kvm_make_request(KVM_REQ_TLB_FLUSH_GUEST, vcpu);
+ 	}
  
- static int invlpga_interception(struct kvm_vcpu *vcpu)
- {
-+	struct vcpu_svm *svm = to_svm(vcpu);
- 	/* FIXME: Handle an address size prefix. */
- 	gva_t gva = kvm_rax_read(vcpu);
- 	u32 asid = kvm_ecx_read(vcpu);
-@@ -2482,8 +2483,47 @@ static int invlpga_interception(struct kvm_vcpu *vcpu)
++	/*
++	 * If L1 and L2 share the same ASID in hardware (when using the fallback
++	 * ASID for both, or for SEV guests), flush it on nested transitions.
++	 */
++	if (svm->asid == svm->nested.asid02)
++		kvm_make_request(KVM_REQ_TLB_FLUSH_CURRENT, vcpu);
++
+ 	/* TODO: optimize unconditional TLB flush/MMU sync */
+ 	kvm_make_request(KVM_REQ_MMU_SYNC, vcpu);
+ 	kvm_make_request(KVM_REQ_TLB_FLUSH_CURRENT, vcpu);
+@@ -755,6 +762,9 @@ static void nested_svm_exit_tlb_flush(struct kvm_vcpu *vcpu)
+ 	if (svm->nested.ctl.tlb_ctl == TLB_CONTROL_FLUSH_ALL_ASID)
+ 		kvm_make_request(KVM_REQ_TLB_FLUSH_GUEST, vcpu);
  
- 	trace_kvm_invlpga(to_svm(vcpu)->vmcb->save.rip, asid, gva);
- 
--	/* Let's treat INVLPGA the same as INVLPG (can be optimized!) */
--	kvm_mmu_invlpg(vcpu, gva);
-+	/*
-+	 * INVLPG on a non-canonical address is a NOP according to the SDM,
-+	 * assume the same behavior from INVLPGA since the APM doesn't specify.
-+	 */
-+	if (is_noncanonical_invlpg_address(gva, vcpu))
-+		return kvm_skip_emulated_instruction(vcpu);
++	if (svm->asid == svm->nested.asid02)
++		kvm_make_request(KVM_REQ_TLB_FLUSH_CURRENT, vcpu);
 +
-+	/*
-+	 * If L1 is flushing its own ASID, handle it like INVLPG. Do the same if
-+	 * this is an unintercepted INVLPGA from L2, as
-+	 * kvm_mmu_free_guest_mode_roots() does not handle being in guest mode.
-+	 */
-+	if (!asid || is_guest_mode(vcpu)) {
-+		kvm_mmu_invlpg(vcpu, gva);
-+		return kvm_skip_emulated_instruction(vcpu);
-+	}
-+
-+	/*
-+	 * Do nothing if L1 is flushing a different L2 ASID than the one KVM is
-+	 * currently tracking.  KVM tracks a single L2 ASID, and performs a TLB
-+	 * flush (and MMU resync if needed) when L1 switches ASIDs anyway.
-+	 */
-+	if (asid != svm->nested.last_asid)
-+		return kvm_skip_emulated_instruction(vcpu);
-+
-+	/*
-+	 * Flush L2's entire ASID rather than using INVLPGA to flush only the
-+	 * target address: INVLPGA has errata when NPT is enabled (see
-+	 * svm_flush_tlb_gva()), and if NPT is disabled, freeing L2's roots
-+	 * below forces a full ASID flush when the new root is loaded anyway.
-+	 */
-+	vmcb_set_flush_asid(svm->nested.vmcb02.ptr);
-+
-+	/*
-+	 * If NPT is disabled, free L2's shadow roots as they may have stale
-+	 * translations for the flushed address. Do not sync the mappings for
-+	 * the flushed address, as it involves walking L2 shadow page tables
-+	 * with L1's MMU context.
-+	 */
-+	if (!npt_enabled)
-+		kvm_mmu_free_guest_mode_roots(vcpu->kvm, &vcpu->arch.root_mmu);
- 
- 	return kvm_skip_emulated_instruction(vcpu);
+ 	kvm_make_request(KVM_REQ_MMU_SYNC, vcpu);
+ 	kvm_make_request(KVM_REQ_TLB_FLUSH_CURRENT, vcpu);
  }
 -- 
 2.56.1.987.g2ec0ab4260-goog
