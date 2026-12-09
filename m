@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777960;
-	b=L9aYpi81PkKPoXrYTg1BGlyMm1l/1oNDy0aglj32Qher4ECChxhN5C6iTQrOpF9b26za
-	 lawVfz4CYH6XNbfdZ3+v9LmqDCjX6u1XyQOyaPhM52L0w88hvOyEVKTzcemHLQsXC+Y5z
-	 6+BfaI2qGXl8biPfPvPOBXyvjn45mz7A5xHpqcoYKCUs+Uiok5huNwz8vGph57PH6SiJ2
-	 YDO8uNj9KQBxnAIqwI8nCco94FzUkoVOPhnEl9Tjv7J8ym+WE7t7FMp+ym9G9zlJBtK38
-	 HrtbTQ3IBuVIV9wlE4Hhb5VXP6b0AgbGZpnBxDIHaYppgzkuDYm1GyqZGXt8BAeNfwg==
+	t=1796777955;
+	b=etwNSi8Srs+HBcthlhsD1y1gQhxY2Af7WLJMz78R8yfPYPEo4/KQtYiJeNqhe/Ch4v48
+	 0TbEde1ZOBQO/i7qPXm8RrUy+iAI7PfFRL3Rn5TCHoYZGI1WE53XJfzbmrocHdkLjb7Y7
+	 CWPAmhajB/ZHzFBOUZq5x6RtBLajaASi6qqRny+qzp2vKLMZdFEoGlKcYaMthmn5neE/f
+	 2HOAaXUlz1UgLvdnGVhM2TZXAp6lxHh8D6nhgClGqyD0kCkhIZ63MHSrl8lw7V4Tc/nm9
+	 Hx/J0VXEBxbmg1P5J0mc+TT/gc01tI5QPo9P5HaPwYkd7qBXGdcl0mtdSDRgn1Nf/Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777955;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=f2x3qqq1276oSJ+AbhFwbBzGt685U2kGCjSLTI89gp0=;
-	b=2i4lM0GMJ+Pu0yszZzUkgT7Dw5YyiYSxl3cUD6hrDKT/sxdFNskUF+C7+LWpeXNbLdjL
-	 xXnM3YuPEBfsk3MLlbVhyo9a1U5GVstpiIqf/JKcsdYB4VpUojOm6DCUyhWr9VW/el5ED
-	 35M1HhTp6dn0srS/nQF5QGTfrU165qtfi9X3qNCuvKvIl94FPHJLAWyJkyMAjkDFF//iS
-	 z2/1RcLcTOnpTjln0FoKKFmHT0QLhcJvjQYqyuVW6NhjwOg5SqATM6iitDlMDBxs8vKub
-	 OI2ArBS2clHg4GA/kRwR+hcdc+CJ67843QF9xtBd+VJvFwWYabzrBURBvhHKgnHzEQQ==
+	bh=6/dUltOkQLH65ejJTTa8sP0cwhCCjGx12iwJeKeJS0k=;
+	b=lDSgOts+QmjrTaq7FtootSuZTwl0mkxhD5xyEzjyHByQNfKc2cLkRiyxwEWd0SeE58QO
+	 Z25oYDlCwA+7NM8VmqKyZfPgpUi26VaEuSKOx3vn17Jvsa64VomgnEb+eevrdOG2JB0JF
+	 Lk3vFw4VlHySjsVslcg8Xn4xlsrNwvj8uXZaY1PwkGXg456WQCKyYIPi3apmM0T9yCW+3
+	 pF330qqUa5cfTsrfxvIFqY0wolh69h5wYfw/QD7NB/O850ZDqWSB7Pwk2j1tHlQCvI0oB
+	 rYHGg6x0zs0uaQoXLaAhz2ZH12hklXod3fUpGxYnoiN1tIarXhOhxPv0R7ePeRiETaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaS9FMN8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TWv6YKMg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D754606A6AD;
-	Wed,  9 Dec 2026 00:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17AB560A382E;
+	Wed,  9 Dec 2026 00:59:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaS9FMN8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A56C1F00A1A;
-	Wed,  9 Dec 2026 00:59:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TWv6YKMg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D9A1F00A1B;
+	Wed,  9 Dec 2026 00:59:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796777959;
-	bh=f2x3qqq1276oSJ+AbhFwbBzGt685U2kGCjSLTI89gp0=;
+	s=k20260515; t=1796777954;
+	bh=6/dUltOkQLH65ejJTTa8sP0cwhCCjGx12iwJeKeJS0k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WaS9FMN8T4QsWlLoPgmlihK7F2IDByKNXh3ne4CTv6QgDEENjPKrQCEvShtCkp9IW
-	 DEY7Y8ZWt6So/YpPJKMtBQ0sihkf8F5uvKXKDM4GKwmt54s5vRvuawG7xJxJKwAOu2
-	 0ip019Rd9QGI8sKBDfSR/69MC3Qa5fWYaPqNqGLzcGI+zVmVpr5JODhm0ZF0XxYUgt
-	 HmXS4v5BOR8cJ05svdGkvbBP8KoS8z+pSqncZJKW7X9R/knE1oRyKPYYo/uSGp2kkH
-	 JK3EFVaRRlT19++z6DTOWNQci1HyRkDzapHgtA6J3QA/XODgYp7zyBWBcfmfhlAD0V
-	 jmf1WZnT9NP6Q==
+	b=TWv6YKMgfUVXV6ZKB+WGD6Q0M/qSvn0yLDsClSv05j3QVozwBBivy/DAtwzEYmL4c
+	 6x2dNpNMJFF7VT9FnGa9r+pt6cmo08LASNBAkQa0M0nyANEVedc5jftWJ2nQxrY0qc
+	 6u4SkVMbVD709oc/hzSM4c1HEiLbmGDmqxcotwM5oumiTA3Jtm0KJ876LZ0WaOvWSC
+	 h1++oj8gNqbrTtoJN+i5Iw/kT8RyXYE3zUDqD6jhziI3cXdGd3o1U7L4wEmVfId+g6
+	 QnIR7j/gatA3AtAmkbhKV9QPqMzFV7/KdvpYD/RcUG5uJD8HJ2rUVtAch5DEHchkHm
+	 5mm4XpnBcqBmA==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -49,9 +49,9 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH v4 21/27] KVM: nSVM: Handle nested TLB flush requests through TLB_CONTROL
-Date: Wed,  9 Dec 2026 00:58:56 +0000
-Message-ID: <20261209005902.2515312-22-yosry@kernel.org>
+Subject: [PATCH v4 12/27] KVM: nSVM: Drop svm->nested.initialized
+Date: Wed,  9 Dec 2026 00:58:47 +0000
+Message-ID: <20261209005902.2515312-13-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261209005902.2515312-1-yosry@kernel.org>
 References: <20261209005902.2515312-1-yosry@kernel.org>
@@ -66,119 +66,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Handle L1's requests to flush L2's TLB through the TLB_CONTROL field of
-VMCB12. According to the APM, TLB_CONTROL is not modified by VMRUN, so
-only read the field from VMCB12 but do not clear it.
+Do NULL checks on svm->nested.vmcb02.ptr instead of using a dedicated
+proxy 'initialized' field.  Make sure svm->nested.vmcb02.ptr is
+correctly set to NULL on initialization failures, as it is currently
+left as a dangling pointer.
 
-On nested VM-Enter, flush L2's ASID if any flush is specified in
-TLB_CONTROL. This handles TLB_CONTROL_FLUSH_ASID and
-TLB_CONTROL_FLUSH_ASID_LOCAL equally for simplicity.
-
-On nested VM-Exit, flush L1's own ASID if L1 requested a *full* TLB
-flush (i.e. TLB_CONTROL_FLUSH_ALL_ASID).
-
-Essentially, TLB_CONTROL_FLUSH_ASID[_LOCAL] cause a TLB flush on nested
-VM-Enter only, while TLB_CONTROL_FLUSH_ALL_ASID causes a TLB flush on
-both nested VM-Enter and nested VM-Exit.
-
-Additionally, sync the nested NPTs on nested VM-Enter on an ASID flush,
-as ASID flushes also invalidate guest-physical translations on SVM
-(unlike VMX, which has separate VPID-based and EPT-based flushing). Sync
-all roots, as shadow mappings are not tagged with an ASID, and there
-could be translations belonging to the outgoing or flushed ASID in
-previous roots.
-
-All TLB_CONTROL values can be handled by KVM regardless of FLUSHBYASID
-support on the underlying CPU, so keep advertising FLUSHBYASID to the
-guest unconditionally.
-
-Note, TLB_CONTROL_FLUSH_ALL_ASID is never propagated from the vmcb12 to
-the vmcb02 (unless FLUSHBYASID is not available), as this gives the
-guest the power to flush the entire physical TLB (including translations
-for the host and other VMs).
+This makes it possible to directly do a NULL check on
+svm->nested.vmcb02.ptr before using it, instead of checking a different
+field, which is less error-prone.
 
 Reviewed-by: Jim Mattson <jmattson@google.com>
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- arch/x86/kvm/svm/nested.c | 31 ++++++++++++++++++++++++++-----
- arch/x86/kvm/svm/svm.c    |  5 ++---
- 2 files changed, 28 insertions(+), 8 deletions(-)
+ arch/x86/kvm/svm/nested.c | 14 ++++++--------
+ arch/x86/kvm/svm/svm.h    |  2 --
+ 2 files changed, 6 insertions(+), 10 deletions(-)
 
 diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-index 735b5851c8aff..e49ff8a7c11fa 100644
+index 764f40d22a38f..a06a56f51d541 100644
 --- a/arch/x86/kvm/svm/nested.c
 +++ b/arch/x86/kvm/svm/nested.c
-@@ -707,19 +707,34 @@ static void nested_save_pending_event_to_vmcb12(struct vcpu_svm *svm,
+@@ -1140,7 +1140,7 @@ int nested_svm_vmrun(struct kvm_vcpu *vcpu)
+ 		return ret;
+ 	}
  
- static void nested_svm_entry_tlb_flush(struct kvm_vcpu *vcpu)
+-	if (WARN_ON_ONCE(!svm->nested.initialized))
++	if (WARN_ON_ONCE(!svm->nested.vmcb02.ptr))
+ 		return -EINVAL;
+ 
+ 	vmcb12_gpa = kvm_rax_read(vcpu);
+@@ -1485,21 +1485,21 @@ int svm_allocate_nested(struct vcpu_svm *svm)
  {
-+	struct vcpu_svm *svm = to_svm(vcpu);
-+
- 	/* Handle pending Hyper-V TLB flush requests */
- 	kvm_hv_nested_transtion_tlb_flush(vcpu, npt_enabled);
+ 	struct page *vmcb02_page;
  
-+	/*
-+	 * If L1 requested a TLB flush for L2, flush L2's TLB on nested entry
-+	 * and sync the nested NPT MMU, as TLB_CONTROL also flushes NPT
-+	 * guest-physical mappings. Sync all roots, since the TLB flush is not
-+	 * specific to the currently loaded nCR3.
-+	 *
-+	 * If L1 requested a full TLB flush for all ASIDs (including its own),
-+	 * L1's own ASID is also flushed on nested VM-Exit, before running L1.
-+	 *
-+	 * TLB_CONTROL_FLUSH_ASID and TLB_CONTROL_FLUSH_ASID_LOCAL are handled
-+	 * equally for simplicity.
-+	 */
-+	if (svm->nested.ctl.tlb_ctl != TLB_CONTROL_DO_NOTHING) {
-+		if (nested_npt_enabled(svm))
-+			kvm_make_request(KVM_REQ_MMU_SYNC_ALL_ROOTS, vcpu);
-+		kvm_make_request(KVM_REQ_TLB_FLUSH_GUEST, vcpu);
-+	}
+-	if (svm->nested.initialized)
++	if (svm->nested.vmcb02.ptr)
+ 		return 0;
+ 
+ 	vmcb02_page = snp_safe_alloc_page();
+ 	if (!vmcb02_page)
+ 		return -ENOMEM;
+-	svm->nested.vmcb02.ptr = page_address(vmcb02_page);
+-	svm->nested.vmcb02.pa = __sme_set(page_to_pfn(vmcb02_page) << PAGE_SHIFT);
+ 
+ 	svm->nested.msrpm = svm_vcpu_alloc_msrpm();
+ 	if (!svm->nested.msrpm)
+ 		goto err_free_vmcb02;
+ 
+ 	svm->nested.vmcb02.cpu = -1;
+-	svm->nested.initialized = true;
++	svm->nested.vmcb02.ptr = page_address(vmcb02_page);
++	svm->nested.vmcb02.pa = __sme_set(page_to_pfn(vmcb02_page) << PAGE_SHIFT);
 +
- 	/*
- 	 * TODO: optimize unconditional TLB flush/MMU sync.  A partial list of
- 	 * things to fix before this can be conditional:
- 	 *
--	 *  - Honor L1's request to flush an ASID on nested VMRUN
--	 *  - Sync nested NPT MMU on VMRUN that flushes L2's ASID[*]
- 	 *  - Don't crush a pending TLB flush in vmcb02 on nested VMRUN
--	 *
--	 * [*] Unlike nested EPT, SVM's ASID management can invalidate nested
--	 *     NPT guest-physical mappings on VMRUN.
+ 	return 0;
+ 
+ err_free_vmcb02:
+@@ -1509,7 +1509,7 @@ int svm_allocate_nested(struct vcpu_svm *svm)
+ 
+ void svm_free_nested(struct vcpu_svm *svm)
+ {
+-	if (!svm->nested.initialized)
++	if (!svm->nested.vmcb02.ptr)
+ 		return;
+ 
+ 	if (WARN_ON_ONCE(svm->vmcb != svm->vmcb01.ptr))
+@@ -1529,8 +1529,6 @@ void svm_free_nested(struct vcpu_svm *svm)
+ 	 * When the vmcb02 is freed, this optimization becomes invalid.
  	 */
- 	kvm_make_request(KVM_REQ_MMU_SYNC, vcpu);
- 	kvm_make_request(KVM_REQ_TLB_FLUSH_CURRENT, vcpu);
-@@ -727,8 +742,14 @@ static void nested_svm_entry_tlb_flush(struct kvm_vcpu *vcpu)
- 
- static void nested_svm_exit_tlb_flush(struct kvm_vcpu *vcpu)
- {
-+	struct vcpu_svm *svm = to_svm(vcpu);
-+
- 	kvm_hv_nested_transtion_tlb_flush(vcpu, npt_enabled);
- 
-+	/* Flush L1's own ASID if it requested a *full* TLB flush on VMRUN */
-+	if (svm->nested.ctl.tlb_ctl == TLB_CONTROL_FLUSH_ALL_ASID)
-+		kvm_make_request(KVM_REQ_TLB_FLUSH_GUEST, vcpu);
-+
- 	kvm_make_request(KVM_REQ_MMU_SYNC, vcpu);
- 	kvm_make_request(KVM_REQ_TLB_FLUSH_CURRENT, vcpu);
+ 	svm->nested.last_vmcb12_gpa = INVALID_GPA;
+-
+-	svm->nested.initialized = false;
  }
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index 167a263d75215..287bcb1a1edd0 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -5630,9 +5630,8 @@ static __init void svm_set_cpu_caps(void)
- 		kvm_cpu_cap_set(X86_FEATURE_VMCBCLEAN);
  
- 		/*
--		 * KVM currently flushes TLBs on *every* nested SVM transition,
--		 * and so for all intents and purposes KVM supports flushing by
--		 * ASID, i.e. KVM is guaranteed to honor every L1 ASID flush.
-+		 * KVM handles all TLB_CONTROL values set by L1, even if the
-+		 * underlying CPU does not.
- 		 */
- 		kvm_cpu_cap_set(X86_FEATURE_FLUSHBYASID);
+ void svm_leave_nested(struct kvm_vcpu *vcpu)
+diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
+index cee8c57834f0a..0791602f05fe1 100644
+--- a/arch/x86/kvm/svm/svm.h
++++ b/arch/x86/kvm/svm/svm.h
+@@ -233,8 +233,6 @@ struct svm_nested_state {
+ 	 */
+ 	struct vmcb_save_area_cached save;
  
+-	bool initialized;
+-
+ 	/*
+ 	 * Indicates whether MSR bitmap for L2 needs to be rebuilt due to
+ 	 * changes in MSR bitmap for L1 or switching to a different L2. Note,
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
