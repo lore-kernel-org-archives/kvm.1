@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807442;
-	b=LgehCxXjYKWTaZnt6BqPnMXQtfjhZYgGg3O1KorlffB+bO2XntG+xF7DSVX7L9eBZrZf
-	 sixDEm5bLMonVSQ6CT44cz9NP4GN6vunROQQWOM5OfdWpqnZWHC3QXjk040M9wpUSuYx9
-	 TXsmyYtPIHsngIZiFapQ3FAXxr3QkPv0hd3zQirbh1ufEGKpmoHiGmqhVi/ELrk2lhZZ+
-	 r3r3agXjBAGjw9+NIHPFBm+womaAFZtqk5TPf0GMuCq1umW2HAZzd+SDF4+VPF39ixZW8
-	 JVkTzzkw6KhXMla3nw7ujK6rQoYqL67oNZ19YC2+ePNonkhvkFXq3fJwq6Wei0hn5PQ==
+	t=1796807466;
+	b=AyD6ZybY/jrxKvbPBL7rf2Pj7/3gOKqHr7j556E2KHrFRabK6e0tditBPVqYjccuKpag
+	 FH6vNBmMo3zeFb+XLm1MEoqKEBk3llqXy2NqhFaETm51ydl+hTbiDOZKHty0jkBDkOGEY
+	 DwvdLQZjG/mYk24SmRWsd23ze65XQVAoHsIkRReZkUNPWW7thAm+cbEyG/4XIuEjtK6Gz
+	 oV5W3Xm5NoudZJSVvy9aip4ccR2wNON+DILbmMCkhIwV82F4X+6fv366rJ//BbIplED6a
+	 szm9e+Bs9CAz2t/CJCCh3QKje4aw2RWt3ZQuQD1W98x5Gnhrg6Li/HAvbLA1SG99HtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807466;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OwfcKQFin/VhltRcs3kfeDWRDLqPq9SPAFQGE1xx+84=;
-	b=e+qokYqYQO/WMNiqIk6CN9wbmh3hrHeydsjkA7RNsP9T1U8Yc9l1fLiqKrlepc52gv73
-	 FV/yE2XstH4cRuYKo+cZ2EF7R84OEX9T+4H8MSHkAensSFgOXnnv3QKTq8H/M+9jpfKWc
-	 GRCaj1+M9q+f3jFcAMQKQq3F4EIGA9ESPi5U6Wv276Y2LZtLbEEtelQF9y0o9tWf53GGZ
-	 j6mGTc80tTMdZWtQwmeTcIyjTiS3lMr8/G3+ilTmN3P6zAQ4SAWwB3YVSEDg7Iir4GTrm
-	 loob93hrI1GWnGZkZAQcUKlqPmMaVJbu99Mt/HKcqbipvM4j3IyCSe5kY6WBarfdfKg==
+	bh=yYIjyygIY/QwpAXQkMexRPNEZ+UwuDW/92GJAz+Vno0=;
+	b=zJ9NIi7CNSsb/6ztc9mirrNh/++Vej8ntWmrIcrj7y94YBr+x+9f3+wybta6GePJFujj
+	 OmBBKf+yrBjGT8SUtG1XajSi6qmXKq6bPxdL6rfFlUrzmFiX4eAJ0vGdvqhiA9Ipdsppj
+	 ffEflV7AhUf0IRDe32fI1UT8a6gRbuKesYYYgVLiizzDgKmcOg+3dkL7tXK7oyNazOLN3
+	 1sbXREi5NZf4vkXYJsTc9Rov+UMmnQNgXUqtEluxUXrzzEFAXmDTXlVzGsFuflsXkMod5
+	 KoaC/+A32wbPnaBVGjD0H5TYd8boOPB+UNruGsZamJFIpRZ8HGb+ckKJwT/V/4Eu5sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bKHwZTah;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yzoBM1Sm;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEEB3606A682
-	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 09:10:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEEB3606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A3D9606A334
+	for <kvm@vger.kernel.org>; Wed,  9 Dec 2026 09:11:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A3D9606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bKHwZTah
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38699cf08dfso981262eec.1
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 01:10:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yzoBM1Sm
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-387486ad5abso1328255eec.0
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 01:11:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796807441; x=1797412241; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796807465; x=1797412265; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OwfcKQFin/VhltRcs3kfeDWRDLqPq9SPAFQGE1xx+84=;
-        b=bKHwZTahFrHnfj7P8quAZM6+oaF1szzDb0Ir5XyDAgYkdjOHewTFIR+kZWdmTkwHtu
-         JFL49p6UbALB/qDaEn6yDfuRc9N9/n0EeObnb+3hpeIG7v3nEpaBDZgRMPVTx82CKECN
-         x4c7M6Zw4F1WalGQjJhrplLPRnhGh+LRGzv7ZW6/33A105ItU0rsnc3NP8ShWV2OIDuP
-         DHw4iqDNSiLd3QFwQCirP2s5L9mJdmNex6N/+lwKqbqxR9IppOkrWfm8UGg3087Sdcou
-         cVbQRfENgl0HbNFT4AAzmXDB8fnQDnULaMC6bZ/EgdTZfVGK2bOtXvFwPnR0krE96KrV
-         18+A==
+        bh=yYIjyygIY/QwpAXQkMexRPNEZ+UwuDW/92GJAz+Vno0=;
+        b=yzoBM1SmT33HzYKhlPIFIzjusBtWYQPa5WY/UQJ2rXkFWn02SSEKgXDJ7O5euOleKz
+         HTAJHKYNYsq7HVdWB+wYuChQ3WOMGBkH276XCngxAGE2z8C9Zg1aYDOhgAi85RIypdSQ
+         GUH4NkB+3gVG3NQRypzzg88Alk62fOWhLJVJdCI+FarArpZRz4+Msnurhp51f/hME3ue
+         DXTDF+wGY9QmihEme+JbZpi+nBYCpXELRBkJUTVhRVe+HxHeMw0+2kjIVZTxKLZ8L4XA
+         WHJPbaFM6a5/4hPJxNfprXZRGZQmXfkqIVzxdc+LT/3p8EH7GEtq8kS+/mBHxkePuCmh
+         Ps5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796807441; x=1797412241;
+        d=1e100.net; s=20260707; t=1796807465; x=1797412265;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OwfcKQFin/VhltRcs3kfeDWRDLqPq9SPAFQGE1xx+84=;
-        b=JmV6BHYnsAL+nWj4PZMNsSSDg9W/zc801dDGZO+Q8Ua1++BeVVQGdRH9l+n8Snwyon
-         irIHC82IvwHVnhD4M4S/UuU1KVpjKEQH8wUPbgomf7179pxjRhUjzpfY8pN788YmY3/E
-         8biH1lTRbjorKuWvsYK1s3aROQl4mpRxBx/E457jMd4zv+gptzaHeapMSBPK8+lFGzZH
-         m25WnbC+hIMPJvoYeK5PX6osTuPPqRReV9FPcML4Xeu4jhpoE2aAd1g1UxCQn5nUdp3B
-         Z4m1nx05jfMCcdP2VIANEHWCyUFba4CyVSVvpZicaVfO8ku10cZKSeQj1MnPFQlaAL4V
-         v13Q==
-X-Forwarded-Encrypted: i=1; AL+hErEU9G4oD+1sTyQHn7Dalfd6+o6k5VEOopSj0PBwln7b5LvkFiZUpnpYwwncdq6G6krEwkY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgOlSWlic61k8iPB6hcrAy9mz7enqOujbB3G7To0Fx5AMhhgIE
-	9tYucHtOYuzvgfjVcO4zGwEsyulcQS9n+93xGzY0XLFmRob8G6fJvhGk6B/YRw==
-X-Gm-Gg: AZFdTZcltNz1HVcReYcBvX4Vv3LDY39REUdNkHPZaIZLVX9OP9W6DarvOYW7U42ttuF
-	9tvxPTCIrWVWu6vz8MLyB2vHCGcIM/8hLTf6sBxv76WQSRFgqI/5eC7EfSCZSaG0x0IccYcUF94
-	xmqxoWYKbbFc7AozZvUJLltgr8k4+eGOzg4UaTUM1QMcWiRjNPZOYOm4G8PXgF55945dKwxsQVZ
-	7c7zBp0bjXhl0eAWJGAlvKgwEwVF+NIGUZ6ad6/LnZIcftt6u05Ind0VXh+7kZSa+NEik4TdzyB
-	bOWvGyKcsWhk0WAGv+N+IY8tMEuE1grmoQm84u/+WeqH+tfngpMmYVHwvzCw70tESTFlfNRHVlN
-	zgy+EYfmAoyz9O3Xo/+aMlK/XOA5DQf3XF2vZxIbPY1yXexIoaOuk5qSOrpa4ql3G059YFcyCYL
-	+01oViW9Tmja9fv9rFauOX5fzbAHKML7dfsFARHvJHc+n7gk5LdSGQ/Au9W2jKoaQoZAVdih6SW
-	IGl/v4k8wKaXU/yPaK4D/atDv8UsWi+TUgYCPpORIGEks+qkppWd3pEHeZDDNviHWndtc6f1qSN
-	dToP85PJpuxRQUbRJ6WQaGczogfa1X9NoyddGrhlvg==
-X-Received: by 2002:a05:693c:2a0a:b0:387:1743:6bb7 with SMTP id 5a478bee46e88-389bc40a3bamr2244018eec.41.1796807441060;
-        Wed, 09 Dec 2026 01:10:41 -0800 (PST)
+        bh=yYIjyygIY/QwpAXQkMexRPNEZ+UwuDW/92GJAz+Vno0=;
+        b=sCUNu0Qjnzu4IE2UzP7M6wKFUjzpq7iubI3tPX2oisl5fwi6CBmTJjavFfFWDeyslm
+         FhIwBq4q995Wxm3lp4eAVEL/JXbTNR5ArL0VqkDoksbfkpyfKK8yhRj9X3Cjuh4L+Uma
+         Q6ZcYzv3ZVTNoTp44eVi6Q67JRY4uFzdJpYc6NvczomBfla/92aNWXJSg5sS+GYUPU7u
+         AeaqLV+PZOH0RI9j/iJ8Vi1cseIpAN50QmMa4GJTqw1jVQTSObYTrQmXugqhyhT2HRnT
+         ZjlSp3Cu6i1/4q24hadMYer2PmSrUfcr+qDyH1b0G394P22UHuEtrygj3bVHMrEFioJJ
+         C6Ow==
+X-Forwarded-Encrypted: i=1; AL+hErEISNlUGrPwrCuKGxVkBhTZQzziFGEgRcyPNyDd9xcwB40QABDWGS0ZTA3XJ8gwJtOqugY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCaFDvGqBTSGZ3V8YU/9y+2eE40yakDkLGeV6cS/psOBcoPaXF
+	nDPPbPjVofMKKdx6UJYu6XrNQhbpcLE6myHJq8eojSzVl8bvR6dx0O+/
+X-Gm-Gg: AZFdTZda6t3/wZJCQHGWaD+iExkLG6g3UR3R5jUNKj8L8xUIsesxUZcC7PLXzM0rjhC
+	+elJ8hrZPnu3n0ViVi5KGVcmzAxj7E/ZTwxM0UfSBVOZ2jHzac8HAdTdyj28knClQsoiPUI26JG
+	yD98shtP6R4Z+FCr3yBdr1Cv5+qp4O6l8ZBrfx58sn9k+ow5ulnbpGTXa9I4t/OgXsJrmvSAlvI
+	Whu0KyhW8/09D3Yyx5Wu2pkbGobCs7+Cg9gKD69D2fO9uBdYp6hH+l04jjEWogAYysw6tPaVK83
+	nAv9q9lRcvkPoSlnRY6eI5V3fsTWC6pPHSbWziuiMNxGUpS/Wp69xJwCMeJTWTzrQC7gSFgmTpU
+	Trk86WClqtGSzFY3qIOZQSEP7536whBxxtZ8O6dSOdJ7ldQvNFcotzJ60LDiZd+uV+UdNyPDdLH
+	6rngDq26w99Un2MYGRa9SWGponjwf2iaCJT8/wlvS4UgRp7x1/iCz8iJ8ivHr2f93JaYdxdf4fN
+	Jp2S8hEUjvKjwpq1cEy37/6bf9k6vLeQ9dfDzfHvkucahfk8YfHuYlS6cAKKgtPVpI0S2Kl2IM1
+	8WVz3uEz53w3rXzsnNb8UsI9MLGaJ5WGZwnkkyCO6w==
+X-Received: by 2002:a05:7301:1929:b0:389:a95f:28ed with SMTP id 5a478bee46e88-389bc560537mr2045288eec.11.1796807464722;
+        Wed, 09 Dec 2026 01:11:04 -0800 (PST)
 Received: from 10-86-26-218.ban-spse ([165.204.217.251])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc42f3sm5755873eec.24.2026.12.09.01.10.38
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef97905sm5920891eec.16.2026.12.09.01.11.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:10:40 -0800 (PST)
+        Wed, 09 Dec 2026 01:11:04 -0800 (PST)
 From: Gokul K <gokul02k@gmail.com>
 To: Sean Christopherson <seanjc@google.com>,
 	Paolo Bonzini <pbonzini@redhat.com>,
@@ -87,9 +87,9 @@ Cc: Shuah Khan <shuah@kernel.org>,
 	Peter Gonda <pgonda@google.com>,
 	Jing Zhang <jingzhangos@google.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/3] KVM: selftests: Close /dev/sev when an SEV VM is released
-Date: Wed,  9 Dec 2026 14:38:57 +0530
-Message-ID: <20261209090859.205245-2-gokul02k@gmail.com>
+Subject: [PATCH v2 2/3] KVM: selftests: Close the SEV fd opened for each KVM_SEV_INIT2 ioctl
+Date: Wed,  9 Dec 2026 14:38:58 +0530
+Message-ID: <20261209090859.205245-3-gokul02k@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261209090859.205245-1-gokul02k@gmail.com>
 References: <20261209090859.205245-1-gokul02k@gmail.com>
@@ -104,48 +104,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Every SEV VM opens /dev/sev and stores the descriptor in
-vm->arch.sev_fd: kvm_init_vm_address_properties() does it for the SEV VM
-types, and sev_vm_init() and sev_es_vm_init() for SEV VMs of the default
-type. Nothing ever closes it. kvm_vm_release() does call
-kvm_arch_vm_release(), however x86 never provided one: the __weak stub in
-lib/kvm_util.c is empty, and arm64 is currently the only architecture
-that overrides it, to close its GIC fd.
+__sev_ioctl() opens /dev/sev to fill in kvm_sev_cmd.sev_fd and then drops
+the descriptor on the floor. open_sev_dev_path_or_exit() opens the device
+afresh on every call, so the leak is one descriptor per ioctl, not one for
+the test.
 
-The descriptor therefore stays open for the lifetime of the process, so a
-test that creates and frees SEV VMs in a loop accumulates one per VM.
+The test issues a lot of them. test_flags() runs 32 iterations and
+test_features() runs 64, each for up to three VM types, so a machine that
+supports SEV, SEV-ES and SEV-SNP gets through nearly three hundred calls.
 
-Add an x86 kvm_arch_vm_release() that closes it.
-kvm_init_vm_address_properties() sets vm->arch.sev_fd to -1 before
-/dev/sev is opened, so only close a valid descriptor.
+Hold the descriptor in a local and close it once the ioctl is done. Every
+other caller of open_sev_dev_path_or_exit() stores the fd in
+vm->arch.sev_fd, which the previous patch makes kvm_vm_release() close;
+this is the only caller that owns the fd itself.
 
-kvm_vm_restart() does not reopen /dev/sev, so SEV commands that take the
-descriptor will not work on a VM that is restarted after a release. No
-test restarts an SEV VM.
-
-Fixes: ae20eef5323c ("KVM: selftests: Add library for creating and interacting with SEV guests")
+Fixes: dfc083a181ba ("selftests: kvm: add tests for KVM_SEV_INIT2")
 Signed-off-by: Gokul K <gokul02k@gmail.com>
 ---
- tools/testing/selftests/kvm/lib/x86/processor.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ tools/testing/selftests/kvm/x86/sev_init2_tests.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/kvm/lib/x86/processor.c b/tools/testing/selftests/kvm/lib/x86/processor.c
-index ee8a1715d844..b716c53b6721 100644
---- a/tools/testing/selftests/kvm/lib/x86/processor.c
-+++ b/tools/testing/selftests/kvm/lib/x86/processor.c
-@@ -1347,6 +1347,12 @@ void kvm_get_cpu_address_width(unsigned int *pa_bits, unsigned int *va_bits)
- 	}
+diff --git a/tools/testing/selftests/kvm/x86/sev_init2_tests.c b/tools/testing/selftests/kvm/x86/sev_init2_tests.c
+index 87bff4fbb7ed..09c8d9620bd1 100644
+--- a/tools/testing/selftests/kvm/x86/sev_init2_tests.c
++++ b/tools/testing/selftests/kvm/x86/sev_init2_tests.c
+@@ -32,10 +32,11 @@ bool have_snp;
+ 
+ static int __sev_ioctl(int vm_fd, int cmd_id, void *data)
+ {
++	int sev_fd = open_sev_dev_path_or_exit();
+ 	struct kvm_sev_cmd cmd = {
+ 		.id = cmd_id,
+ 		.data = (u64)data,
+-		.sev_fd = open_sev_dev_path_or_exit(),
++		.sev_fd = sev_fd,
+ 	};
+ 	int ret;
+ 
+@@ -44,6 +45,8 @@ static int __sev_ioctl(int vm_fd, int cmd_id, void *data)
+ 		    "%d failed: fw error: %d\n",
+ 		    cmd_id, cmd.error);
+ 
++	kvm_free_fd(sev_fd);
++
+ 	return ret;
  }
  
-+void kvm_arch_vm_release(struct kvm_vm *vm)
-+{
-+	if (vm->arch.sev_fd >= 0)
-+		kvm_free_fd(vm->arch.sev_fd);
-+}
-+
- void kvm_init_vm_address_properties(struct kvm_vm *vm)
- {
- 	u32 gpa_bits = kvm_cpu_property(X86_PROPERTY_GUEST_MAX_PHY_ADDR);
 -- 
 2.54.0
 
