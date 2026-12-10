@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900895;
-	b=o5fxBEwgeTeHONOKSgb6n+0SpaQQ/VDSi2FQfluctjKG735Jgr8qtkmvKdjxF6VqxttD
-	 fzoYYBl7yxYZbF2TbvEF2ngRjD5pzSsCpQVwB4TrysZY0tQSzfsBmxx5a9inhRIo0ftSL
-	 /WJX0HSPzLqWOnbl0oe1gDsx1SBl3eM6VH1RZTNuZ76rV1gT/PHJtYXmbDkrqA59oGciR
-	 XiyIpXdGx8vJDEZ9EFphroNxCxE49jcqKX33p6mwEDUzHUvJUhLV9HKTIes5s3WA11d26
-	 ouN3fhgbFZTQEjhEitI7rexX5VRE8PTGGWeshBMAq6Drts87DqAXq+xXYpQcLVZpgSw==
+	t=1796900891;
+	b=DP5towjEvH2n7kssSYukb1PXhIuD/L6Q6vIrP5b3oQ63pih8D/sBaV5GZX1RXlimFdHl
+	 KYvoujqFsPvUcJOB+TeYog9WKKpaVCF9yCL3xx75ZIlpx101Thop1A8EePkQrhrR75VBh
+	 vB6rFmCk1t6KGwMaGbbwAdbVbapi0vHZBdIJK8nEwTb3mI9zqnHDtvvZXT9J5fmjrx5GF
+	 IqIhwrhu//YLl/NCibSScGVa31TI5/hFK78g5m/7znPK6+yR6IPKmV+c77ZA6e1wzpZ8H
+	 tTYGubqhIp+/eTgqImdqJMAOmtPpIlIB1nOtMZpbACViaRVy889uvOnxjxpOXz9vHMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900891;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wkyUUV0r4QkD6ACcOhEUQd3avVe0FIxcH6jjxeGppus=;
-	b=MZi/wXx3jIWaI5muH5CPfo9wp/RV9xar9dU74hPmwt5fhdG6JKl36qI//uBsBBmYZGlp
-	 eREorkWIgFhB8zjkt67gTGncj9XH0Mqkpo26X2KYHxY5gR1Z72Wbk1keAOnuTaNabODik
-	 oc2AwR6kqIxnGdQTJ3pZQHyB9w3IPWv+ZT1vWUShH8mBXtJuEkIvKMck+YGnItqBpbwWO
-	 hFIU56De/1pTTEsKwy508vczEIPMFQWtHfZ/r4FrNjOGMmHZoCpZ16kKFEKICUL0I984h
-	 QsSRQhyeZ49YK+e5zRDUsf9HnHsEgnp4dKubXYAJCcfiVEJ8qtAStFoVhSDmOyGRnAQ==
+	bh=tbgAwseDwKMnmiZek8pEdu1W5/q+gERX/wO3cG7XNxE=;
+	b=o9XgX+3C1txJfVELne/Yj93ujm3E8vRSmApKc2ti61T6qmakOM2xat/mYCs+0XPX2fzL
+	 JJz+YaNf68a42prh8IGqSyzJChlSQtm81178Z6Rb+qCFGZ3jNgpsxL3Jzaw5qaHtIxAdu
+	 78VVwjEmc/E2kiuXHJ7pyVj5+VoIjMvkLTsa/X8kU1uv7eKdrQJjNu2s5X2ojUfEOXDoZ
+	 SuYry1bszr+X12JgsrfcFF3mfLJDA7//bEcpXTYwmPt5lvHDc9aiXZdL9tRbkaK1qozJy
+	 1o9t7xgPYqZRrU3N2/vM4bGAguMp3QOryVyix4Y10+SJxTHwOhTv9RkYVdMInbadh5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ayHTJ5q5;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MP+GgPyn;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3FEA606A684;
-	Thu, 10 Dec 2026 11:08:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3FEA606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A4C7A606A33E;
+	Thu, 10 Dec 2026 11:08:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4C7A606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ayHTJ5q5
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MP+GgPyn
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 51D2D1764;
-	Thu, 10 Dec 2026 03:08:11 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5DEB21476;
+	Thu, 10 Dec 2026 03:08:07 -0800 (PST)
 Received: from e122027.cambridge.arm.com (e122027.cambridge.arm.com [10.0.129.60])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6BA5A3F7B4;
-	Thu, 10 Dec 2026 03:08:10 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5FE463F7B4;
+	Thu, 10 Dec 2026 03:08:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796900894; bh=WwTaXheil6OeL+Dv5nFZ4D9QQDgs0K/pAJawK77rwt0=;
+	t=1796900890; bh=ISrevsa3q796gLSSSFPLYKFU89CD1NTuvwJvX1cAAhg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ayHTJ5q5+o4m8ylTc1fSn0ooAMdohCNSnOp/Uhwe2lNGIh/SsF9RMvIuzhX924Vgl
-	 vT0YnTBZWf6totm1onGVGHgzeP+cWB8Sef/UKA8LLpGxG0Z5/Z6tg6Cm7/56NR6ECO
-	 wHnDx189PUIbtGvu/2E8hYycmQGnfaYHuvTIuxSo=
+	b=MP+GgPynY99C+1b16gbpJTgwd/SCEblpXMxNFsedzFWncStAcQpEqkSbuAHg3wuoF
+	 7T7ENHb787o0eyd78UTTLEXX/kZrIbEyHZEEHa06SS56kaUhSddn+IQA8DN0FkabDO
+	 Or2khy1najQwW0ao/F3icXPSe5Hea/mUD/5GS+p0=
 From: Steven Price <steven.price@arm.com>
 To: kvm@vger.kernel.org,
 	kvmarm@lists.linux.dev
@@ -70,10 +70,10 @@ Cc: Steven Price <steven.price@arm.com>,
 	WeiLin.Chang@arm.com,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Kohei Enju <enju.kohei@fujitsu.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Subject: [PATCH v7 09/11] KVM: arm64: Select protected VM behaviour by VM flavour
-Date: Thu, 10 Dec 2026 11:07:19 +0000
-Message-ID: <20261210110722.31693-10-steven.price@arm.com>
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: [PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory support for Realms
+Date: Thu, 10 Dec 2026 11:07:18 +0000
+Message-ID: <20261210110722.31693-9-steven.price@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210110722.31693-1-steven.price@arm.com>
 References: <20261210110722.31693-1-steven.price@arm.com>
@@ -88,106 +88,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use the VM flavour when choosing the stage-2 fault lock, fault memory
-cache, pre-fault policy and ptdump visibility. This prepares these paths
-for Realm VMs, whose stage-2 tables are managed outside the host.
-
-Move the VM flavour helper outside the nVHE guard so the shared
-fault-lock helpers can use it.
+Define kvm_arch_has_private_mem() so generic KVM recognizes Realm VMs as
+supporting private memory. This also enables gmem_in_place_conversion
+for arm64. Guest_memfd slots are therefore marked gmem-only even for
+non-Realm VMs, but non-Realm private-memory requests fail the VM check.
 
 Signed-off-by: Steven Price <steven.price@arm.com>
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
 ---
-Changes since v5:
-- New patch: select the fault lock, cache, pre-fault policy and
-  stage-2 debugfs visibility by VM flavour.
+Changes since v4:
+- Split private-memory capability advertisement from Realm memslot checks.
 ---
- arch/arm64/include/asm/kvm_host.h | 4 ++--
- arch/arm64/include/asm/kvm_mmu.h  | 4 ++--
- arch/arm64/kvm/mmu.c              | 4 ++--
- arch/arm64/kvm/ptdump.c           | 4 ++--
- 4 files changed, 8 insertions(+), 8 deletions(-)
+ arch/arm64/include/asm/kvm_host.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 55673d08e3eb..505c0c5b7dbb 100644
+index 3ddeddfacd06..55673d08e3eb 100644
 --- a/arch/arm64/include/asm/kvm_host.h
 +++ b/arch/arm64/include/asm/kvm_host.h
-@@ -1601,12 +1601,12 @@ struct kvm *kvm_arch_alloc_vm(void);
- #define kvm_vm_is_protected(kvm)	((kvm)->arch.vm_flavor >= __VM_PROTECTED)
- #define vcpu_is_protected(vcpu)		kvm_vm_is_protected((vcpu)->kvm)
- 
--#define kvm_vm_hyp_is_distrusting(kvm)	((kvm)->arch.vm_flavor >= __VM_DISTRUSTING_HYP)
--
- #endif	/* __KVM_NVHE_HYPERVISOR__ */
+@@ -1607,6 +1607,8 @@ struct kvm *kvm_arch_alloc_vm(void);
  
  #define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor == VM_REALM)
  
-+#define kvm_vm_hyp_is_distrusting(kvm)	((kvm)->arch.vm_flavor >= __VM_DISTRUSTING_HYP)
++#define kvm_arch_has_private_mem(kvm) kvm_vm_is_realm(kvm)
 +
- #define kvm_arch_has_private_mem(kvm) kvm_vm_is_realm(kvm)
- 
  #define kvm_has_mte(kvm)					\
-diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-index 32392abf2e21..a70f8bd4b2b9 100644
---- a/arch/arm64/include/asm/kvm_mmu.h
-+++ b/arch/arm64/include/asm/kvm_mmu.h
-@@ -371,7 +371,7 @@ static inline bool kvm_is_nested_s2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu)
- 
- static inline void kvm_fault_lock(struct kvm *kvm)
- {
--	if (is_protected_kvm_enabled())
-+	if (kvm_vm_hyp_is_distrusting(kvm))
- 		write_lock(&kvm->mmu_lock);
- 	else
- 		read_lock(&kvm->mmu_lock);
-@@ -379,7 +379,7 @@ static inline void kvm_fault_lock(struct kvm *kvm)
- 
- static inline void kvm_fault_unlock(struct kvm *kvm)
- {
--	if (is_protected_kvm_enabled())
-+	if (kvm_vm_hyp_is_distrusting(kvm))
- 		write_unlock(&kvm->mmu_lock);
- 	else
- 		read_unlock(&kvm->mmu_lock);
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 8a34579485cb..935668307448 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -2317,7 +2317,7 @@ static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
- 	 */
- 	memcache = get_mmu_memcache(s2fd->vcpu);
- 	if (!perm_fault || memslot_is_logging(s2fd->memslot) ||
--	    is_protected_kvm_enabled()) {
-+	    kvm_vm_hyp_is_distrusting(s2fd->vcpu->kvm)) {
- 		ret = topup_mmu_memcache(s2fd->mmu, memcache);
- 		if (ret)
- 			return ret;
-@@ -3136,7 +3136,7 @@ pre_fault_bytes_consumed(gpa_t gpa, unsigned long granule_size,
- 
- int kvm_arch_pre_fault_allowed(struct kvm_vcpu *vcpu)
- {
--	if (is_protected_kvm_enabled())
-+	if (kvm_vm_hyp_is_distrusting(vcpu->kvm))
- 		return -EOPNOTSUPP;
- 	if (!kvm_vcpu_initialized(vcpu))
- 		return -ENOEXEC;
-diff --git a/arch/arm64/kvm/ptdump.c b/arch/arm64/kvm/ptdump.c
-index 9f0aebacea5b..ec3acbefa1be 100644
---- a/arch/arm64/kvm/ptdump.c
-+++ b/arch/arm64/kvm/ptdump.c
-@@ -321,8 +321,8 @@ void kvm_nested_s2_ptdump_create_debugfs(struct kvm_s2_mmu *mmu, int idx)
- 
- void kvm_s2_ptdump_create_debugfs(struct kvm *kvm)
- {
--	/* pKVM handles the page-tables in the hypervisor */
--	if (is_protected_kvm_enabled())
-+	/* Protected VMs have stage-2 tables outside the host's access. */
-+	if (kvm_vm_hyp_is_distrusting(kvm))
- 		return;
- 
- 	debugfs_create_file("stage2_page_tables", 0400, kvm->debugfs_dentry,
+ 	(system_supports_mte() &&				\
+ 	 test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
 -- 
 2.43.0
 
