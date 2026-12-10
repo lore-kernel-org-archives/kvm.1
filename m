@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884965;
-	b=bR3G9AWUYoWFeheOOW1Y+HKAPKPMLCYM7AHcL3l7CIE+ZhQF/3tkWLxnNtXfxQyZEYcb
-	 tDeW+RLSrXcrx8Gee8HPLiAJ4f8S6etNmxxOeaXZ2jvwYGx8F6O9gXFRPTvM1PmanE2+a
-	 hsdEYiBpnWYtzDAASqJ2LoFON6bgc8jtMfTo+Uxglm5JBUm2mvH81JXhdtQSUuSSRIJvs
-	 XRA7kVrC/fa1iSUE65bLfLERty7xTKVOBRFjTPi7pEJjujghyrBW/ERDUooJs34HGIWiH
-	 yBaiYK4/JZPMEsgqNr6euDa36ZUIuJyqmf/A3RgjaDZOoie8mMPpKgMRLtuJrAfy7ow==
+	t=1796885129;
+	b=4Ic7hCrdKSQYAZ9zu3gbMCbBoUd9llYIPbj1zmJvhNgZJ9G2ITCDUapfSvgnnczhQDlz
+	 jdKRNQ0Pezi9hNGXEBCz9eph6F8vjAZiaAGVTb2ETo72ww/fRWEGAA8Hya034cZc8wrN3
+	 BhapRBM1SFbX+3j8fypSVZAwywX2C9V5N+FRZBwH4dwnC6z5l3Tf9PfUsOvo2BRrvJmqR
+	 D8No0C2CPPFoGsPcIdAcwWrSTLbeCaN8IF85YlVK6mLvGUIwchbJbfig0qMVsQtCDRDu4
+	 NYsvtRDF2BWJLeQLZwF7dkvTbdyK1L93qyXoeGOmyiFOMjVB4GHvl0wTfRdzZbPTysg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885129;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NXSy1wp4v5UxB0uIsjZyvyR5xkmntZ6B/m1k+KyJtuo=;
-	b=wEhck9yd90C73npT7bXZ3gvqMAjrP8uU9ETgG6x8VmQDFaNCVnQdrrtgDgS4iZBJMd9N
-	 T/77B2xKZdQBW44UfKiCcjVGBBxkUhtC+BqLt5jUyDTDCdzO0Qh+gY5tqmYTJCCV/bS3z
-	 w7ss2hCOjNR1pCI4msN+pQljekyT11kC3VAyAnpaXhWuoRsRe2uklJ/rWNQrSinCO5NrW
-	 x11qOuxS8/gYl4uIkSp1Z9ciS4UgVBZl2mid2ByItT2xT6UfcvwUB9Fs0LBknGs+aRDwr
-	 PstiaBCtEHZVOqX55Rp6wMqYm4Aq1ET0lGtU13IauuUvQ8TihjMfOzt43HxrTrX/2bA==
+	bh=xjF9jcw9t43yflR/DYQ5Z/jUyFsjsk7cgw1clrMmx80=;
+	b=mvg12ggp3XvpGEt1ucuZJGrPC0c0kY7kDeSuHcc3yOiI3GkETmOV7ofO4Tm1djCGM16G
+	 vJ2qh4w/MIx2h2p///s2HoSzMwCC007S5XAeFPXyWgzc1RflxQRJ3CDYt3SHXShw1k1qK
+	 EG9PjNYuDfk1eFq7VrozwopH5A7DtRZNzscLMrY1W7hR+/Xip1bCtcMRGGsh2BNjUXWkX
+	 dS3T4lQTQrEh9y/TxkLRjcxmrpVUDoY1riYDoCGjusCYP0pOkokQb430m6F0qMbrQAuE4
+	 2geMxt6cRnKRkuIU6aikjOUz8xetWTzKBkKLBmeK2+OK/JLHbN9tSrEPaKh7mWgN5FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=L4amvnnq;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=d5L8Xxpe;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45AA606A31D
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 06:42:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E45AA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79D9B606A32E
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 06:45:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79D9B606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=L4amvnnq
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e47347279so1005103f8f.1
-        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 22:42:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=d5L8Xxpe
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so12571035e9.0
+        for <kvm@vger.kernel.org>; Wed, 09 Dec 2026 22:45:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796884963; x=1797489763; darn=vger.kernel.org;
+        d=suse.com; s=google; t=1796885128; x=1797489928; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt
          :content-language:from:references:cc:to:subject:user-agent
          :mime-version:date:message-id:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=NXSy1wp4v5UxB0uIsjZyvyR5xkmntZ6B/m1k+KyJtuo=;
-        b=L4amvnnqnT/zj6LQL2UioRpydWmVPVhOKYryNiXZoRYmdA52wOOLTMBuzTocAkjtsU
-         HTtoUCsLc0xL3yPbv3RoymVxbtlWzXgxHTAQKnNH43ie1NZWpCoEfWSDnpWVA83frDTj
-         7Cr/gRljGWjFefidXBiZjvraFR46f/7pNcq8wCyTHfNtXWX+1xi0GK6X/YCWbI+u5row
-         4KG2/rZg9AU0PLh19LK90Z2kV2KH3LSA+jKV3a6NWIM3zMXYkdTEhUANh6TnxpX9Jc/j
-         mUgChQf/ckTRCdLw2gCw5FhQFVBtls09gOCpnwyEnzYtaL81xzkdjJbYhj/lAfmmYDw9
-         e3RQ==
+        bh=xjF9jcw9t43yflR/DYQ5Z/jUyFsjsk7cgw1clrMmx80=;
+        b=d5L8Xxpevngi80ndFYBNmy0AZLr3bUmfOTRI7/jP0g6rUyEyegCp/275yZ3yLq7h7f
+         ACUExn7BBa1+/5lpL0sfQD8x1bqYCMY9QuZ9tjv0g4JazhTVusTTxVtDICnM+egz781e
+         lutbaqPhaaR+FAIwGMAs6VSGHPx0UfaMFDFbjrqCbId0oMCVr04aDNJLdYETDI8vOCRD
+         gQuSCiS03A57OlIfsTcKuV5Ct2XiqKXmXxbVhAC/OkpUwCdwxiJEf8KV74VTIjnGqqKV
+         wbiqneQqQDkAOr1SM4h7z4d2jLfzn3jl5rMGYGtPAxoIXSXAos85Vh0MfIkLCoShfqz4
+         J8qA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796884963; x=1797489763;
+        d=1e100.net; s=20260707; t=1796885128; x=1797489928;
         h=content-transfer-encoding:content-type:in-reply-to:autocrypt
          :content-language:from:references:cc:to:subject:user-agent
          :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=NXSy1wp4v5UxB0uIsjZyvyR5xkmntZ6B/m1k+KyJtuo=;
-        b=2uFpQboDq8UaJncTINr8UrGPOsT+5KPDzZSDJPsxdgvsI/Vr9jP07U4lMALE8UDRmO
-         CL3RV7HhiMafIyvgzcwIisYOMU6SiqN22/z7Tglg/1RmKnFShvLrcCEb7sTBr9HmEbHm
-         ese8benfgSiopLHSDQfTxE/o8N3bj9i+5VFCuctIm4JryoTBMWjJmaqc1XPOy/ddNkNW
-         c773hkQc1MFMdkfzIx/HUJK/yKeuJ/AbEXvWpswJG4NcedN0YAtnjK2bZAe7QqsW1NXw
-         qwOIeat8ajtSaEerJa0ZoaE4Vu9kXJH/lH/n81TsYmqsBxGIk7U78M9vLHGpaRxQvaEP
-         zlKw==
-X-Forwarded-Encrypted: i=1; AL+hErF+brNmQWwUQr2eyW7Xhndh56VtLs8gHe/rsD/x1H3a+zlFUpZi5jR3AoJI8ma8+kyr1T0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6LxAtcZsEslS2DLQzkvAUjqDZtOPKfNbie0WwvLWme4KisidQ
-	rF7YR3UJGnzRz57EIQGxQQWj+/c8+vaHfkSvHsh3lqYVIue/gyFXDO5u2qW4qtWo100=
-X-Gm-Gg: AZFdTZfBnZOvVldDVwWd78A7f2l1Z5f9/LJ7hD1ZQnDro29ffyRQi5CR/+z7syQkPQZ
-	xCCxrnr4ouCMgcGJS8fwOs94vwGCOBMMu6ZTv9p5H3waurhO4zTGfrmo1qKKe4KUlXGHHtapM/m
-	tvuudGc0tTwNJCqxNZ+X+B2lV4eTWkNouTm3QPc9YK/Qk9+CLGEO+UH0TJ0ZXAQB7X3KxBh83K2
-	2ibAhz9QVEl6CaBTC4X7Yc110uidETRMwT6QIAjt+PyBJqOrM6z7JHK8zzCKbsEJU/YBjNLIIQ3
-	duznjVFAhMYFYeRqZYacTzV7u3XUZjcp1wQTNatOJDBYUM8rfOShyJptiP+T6GOPFZtSDci43Do
-	ymZfElHqYIME9DZWiaKVEwkaRfzS70RfHFqUHynqbXuYQ+OPwTGiX+4OfyQ7Ps2flCn3UHbZsS5
-	222hBiSpWArTRPmGDOkoiX/X3hpWL/X3DPo0ZDV8ns9REI2hDiUmbnlIc2M2wunVew/lh37/qmh
-	4qAbO6nI5ZrR7eQxL/Syf4NwGaJ5Y7EEetOu9gjlftOSVHHTKdqPcgHtVlV0zvU7WuNu/9KJRVf
-	1cvRDV5amdmCQcyiAXL1QV5daHwI6DuNyaPJg1q4QUHGrIUUnqPhIw==
-X-Received: by 2002:a05:6000:455c:b0:4dd:1803:25e7 with SMTP id ffacd0b85a97d-4e046db9cadmr6212987f8f.19.1796884963303;
-        Wed, 09 Dec 2026 22:42:43 -0800 (PST)
+        bh=xjF9jcw9t43yflR/DYQ5Z/jUyFsjsk7cgw1clrMmx80=;
+        b=v6tJ7h2HthU2zmxp3crsCmKOzPta5jTEm685xod4K9EV2Rttv1qZ0/Uz93MTR74Zrk
+         S9aDWkipKGd+ZPs0tNZke5Dv4Fr3y2yOcvjsBoTcUGJ+gfV9mdguCM3Tadk9vcESk2dU
+         rXhOG9JYfNdxW9K6P/9jaX/SbYex3Q1sT0/F0rqLk6/jMlvukdBa8CLg/UGtPaVp50xd
+         D3xXoPXLIZtmEtxXMZIdXzjQVaI38DiFbFA+Xbt0BQ95bu+tBgfA/j3a05Lnu0MB5/Y8
+         l75rYFiIkuEklnj0GlAMpXdxU3KY9Nnrps3vgXzhhGNE585eEoala0tGRMGZVjLiyb4F
+         cHwA==
+X-Forwarded-Encrypted: i=1; AL+hErFEuuVn2QBJHQKyng+0KTQy85CfGEXUmdYzfDw0QwnTkPbpQFCWrp+7C9Pcv3s0KSRYc2s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8u2ZHxX5PSYyRWQH7CVgmdzSBMjxFXSbG/k009QPQtOhK4lhJL
+	IanSKesXUOmZUNhd8uv3SM6vN9ChvphH3Ct8aA3guBy611VAK5mquZagM1/HUmBSx6s=
+X-Gm-Gg: AZFdTZdCoIhND8esksYUxTeRTlblLemkQPS2T0aeFveXiQOZv/LS6i9YRxCQIn/D/lX
+	zrSNZ+gEeYXfJu6gG3MPIZ2+iQcwp+3pKrKmNXrPDfDA2HptFYpJEtSFSZ6NHplwX6f8G72j537
+	kfzzbVz5rFDAUb2FS0HFIAQeLQQoYRbkpBIfRoc4qyKOUSjb+4nKxQ7bxj9xUz+toPXHPX2/63O
+	iw8r6AdmtoNZRGRrBP4K19vZjLHt2R3E/gmgGSg3GyQLYlMeBa2fWoSY/MWyB/tiT1owzBRiAwR
+	eOLtgdgiw5Kdc62PBtPDcn/wguNO2BVlsh66hfsYOV9cvdM0lGw3h3QjMW1XseyWq5sE+r0NZvx
+	l0yDYfG6sixJ0ADJYo9cJwnRpBBr2h6uhxVrqi1S+nZ829BYFg/+VQwkdpDA8cBOlR7ScJ4qdRF
+	r1eG7hUkO3UE5qK4TAruOeWCAIHyI2RNpyIEMNpfNtyy6ZeXiB3rUwTJO+QrYS5m7Hs0eLH8dR2
+	K5pq+ckSzwTF8n/XG2F33muCorLqqTK23PQSOU5Zu67ldj8nDmImWCmDvVgYp1Ei0SmWf58TM2g
+	p5wAeFdJ/262FVh1hlrG20znoaSoO3IX0LbDrRJ+71OfTN8U6kRneA==
+X-Received: by 2002:a05:600c:8b63:b0:4bc:e61:2011 with SMTP id 5b1f17b1804b1-4bc0ecc7b34mr97170075e9.2.1796885127839;
+        Wed, 09 Dec 2026 22:45:27 -0800 (PST)
 Received: from [192.168.0.20] (nborisov.ddns.nbis.net. [85.187.216.251])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a3380fdsm10733392f8f.55.2026.12.09.22.42.41
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a02e30csm44053985e9.13.2026.12.09.22.45.26
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 22:42:42 -0800 (PST)
-Message-ID: <0fd26786-0697-41e8-a0f0-1bfaea95783a@suse.com>
-Date: Thu, 10 Dec 2026 08:42:41 +0200
+        Wed, 09 Dec 2026 22:45:27 -0800 (PST)
+Message-ID: <dab133b2-ccc3-4000-addb-9c8891a9cf76@suse.com>
+Date: Thu, 10 Dec 2026 08:45:25 +0200
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -112,7 +112,7 @@ Cc: Dave Hansen <dave.hansen@linux.intel.com>,
  Elena Reshetova <elena.reshetova@intel.com>
 References: <20261204182022.324230-1-peter.fang@intel.com>
  <20261204182022.324230-2-peter.fang@intel.com>
- <4278bd1e-53b5-4acb-8c49-b6788f7696ea@suse.com> <axn4iLeDdKZU2meJ@intel.com>
+ <02b242bb-088a-42b1-8760-87483a36ecff@suse.com> <axn76QgLsAWX2p8J@intel.com>
 From: Nikolay Borisov <nik.borisov@suse.com>
 Content-Language: en-US
 Autocrypt: addr=nik.borisov@suse.com; keydata=
@@ -158,14 +158,14 @@ Autocrypt: addr=nik.borisov@suse.com; keydata=
  JDjakbdjBoYDWVoaPbp5KAQ2VQRiR54lir/inyqGX+dwzPX/F4OHfB5RTiAFLJliCxniKFsM
  d8eHe88jWjm6/ilx4IlLl9/MdVUGjLpBi18X7ejLz3U2quYD8DBAGzCjy49wJ4Di4qQjblb2
  pTXoEyM2L6E604NbDu0VDvHg7EXh1WwmijEu28c/hEB6DwtzslLpBSsJV0s1/jE=
-In-Reply-To: <axn4iLeDdKZU2meJ@intel.com>
+In-Reply-To: <axn76QgLsAWX2p8J@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
 
 
-On 10.12.26 г. 2:55 ч., Peter Fang wrote:
-> On Wed, Dec 09, 2026 at 04:35:28PM +0200, Nikolay Borisov wrote:
+On 10.12.26 г. 3:10 ч., Peter Fang wrote:
+> On Wed, Dec 09, 2026 at 04:40:39PM +0200, Nikolay Borisov wrote:
 >>> +
 >>> +	/* Populate the linked list. Allocate new nodes as needed. */
 >>> +	for (int i = 0, pages = 0; pages < num_quote_pages;
@@ -184,52 +184,49 @@ On 10.12.26 г. 2:55 ч., Peter Fang wrote:
 >>> +			num_nodes++;
 >>> +			continue;
 >>> +		}
->>> +
->>> +		node_entry[i] = page_to_phys(quote_pages[pages]);
->>> +		pages++;
->>> +	}
 >>
->> How about this:
 >>
->>      14         for (int i = 0, slot = 0; i < num_quote_pages; i++, slot++) {
->>      13                 if (slot == HPAS_PER_NODE - 1) {
->>      12                         // current node is finished, init a new one
->>      11                         u64 *new_node = kmalloc(size: PAGE_SIZE, flags: GFP_KERNEL);
->>      10
->>       9                         if (!new_node) {
->>       8                                 ret = -ENOMEM;
->>       7                                 goto out_free_nodes;
->>       6                         }
->>       5
->>       4                         /* Write the 'next' pointer. */
->>       3                         node_entry[slot] = __pa(new_node);
->>       2                         node_entry = new_node;
->>       1                         num_nodes++;
->>    2627                         slot = 0;
->>       1                 }
->>       2
->>       3                 node_entry[slot] = page_to_phys(quote_pages[i]);
->>       4         }
->>
+>> According to the spec if there are no more linked entries then the last
+>> entry must contain NULL_PA(-1) this is currently misssing from this code. So
+>> even if you make the LLM fix it or use the version I provided the NULL_PA
+>> handling must be added, because otherwise the TDX module might go off the
+>> rails.
 > 
-> Thanks Nikolay. This looks cleaner. However I'm thinking of rewriting
-> this so the loop doesn't do so many things at once. Perhaps you could
-> help take a look then?
+> Yeah, my previous versions were more conservative about this so this
+> used to write NULL_PA to all the unused entries. The ABI spec [1] also
+> says the length can be supplied separately and the TDX module will know
+> how to walk the list. So in this version I just let the module do the
+> right thing since the length is provided in R11.
 > 
+> [1] Intel TDX Module ABI specification, Section "Physical Memory
+>      Management Types"
 
-Sure, let's see what you arrive at. But looking at this loop (not 
-because I have written it) it seems the intention is clear:
+So 3.5.3.3 states:
 
-1. We have to iterate num_quote_pages in total
-2. For every HPAS_PER_NODE - we allocate a new node
-3. The gist, which is assigning a page address is a single line.
+HPA_LINKED_LIST is a linked list of 4KB pages, each containing 512 
+8-byte HPA_LIST_ENTRY entries.
 
-I don't see how this can be simplified further without introducing 
-function calls which imo will hamper readability because you'd have to 
-jump across functions. But in any case let's see what you arrive at and 
-what others have to say.
+The first 511 entries point to 4KB-aligned pages. The last entry, if 
+applicable, contains a link to the next HPA_LINKED_LIST
+page. This link is a shared HPA. If there is no next HPA_LINKED_LIST 
+page, the link contains NULL_PA (-1).
 
+The number of applicable entries in the list may be implied by a 
+separate parameter, e.g., specifying the total size of data
+contained in the set of 4KB pages pointed by the list. If such parameter 
+is not provided, unused entries must be set to NULL_PA (-1).
+
+
+
+So the 2nd paragraph states that if there are no more linked entries 
+NULL_PA has to be set. And the 3rd paragraph is what you described. I 
+can see why having a separate parameter is sufficient but then this 
+makes the spec somewhat ambiguous. Unfortunately the spec is written in 
+such a way so as to give leeway for interpretation. I guess not having 
+the NULL_PA is fine, however I think this aspect must be specifically 
+called out in the changelog.
+
+> 
 >>
 >> <snip>
->>
 
