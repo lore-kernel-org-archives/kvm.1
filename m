@@ -1,94 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920697;
-	b=VIwmatpoE9DQYfdHG9sJ1M4ZQaJL/yN9LlGwKaJBK1eF/hIR/+7DwJVZEB59jCLtWK5P
-	 QrCfSTu8QJmEdxrCfomhpq5Y3QZn0VWjgdChUZF66cbNb5DFuMrovXnocBECKomMUCD4z
-	 ccAhft9FOWIPQ3NITMNdyrqM03glbjV5bhR0NWLveUU/fwJNXwFS739nHjwNKA8G7guGI
-	 9hTcNnIv4zRvIyvbrKjPtakNueLuEY9WvsVIaPHf1sLpRmQepr3iDrZmSAgDHewpdKiqY
-	 1yFXryssoHvKSyli+2o6/NPBTC0VA6KOx8BNK094BdAKZA+b68k8DWldxpuYqJFKqGQ==
+	t=1796920985;
+	b=VbOU58hTvGCc6FzfBIJDzBnTGobQcJYMeARDQxVqSsA9dkuURRcD7WnoqXzybDJKWZGD
+	 ljHCa7XpPSTGATLNceBp7kvY4g6eGwQ2iSrtLxWPjoJp0Wm6Y9UGjgCch0n1QDbb4Dg+B
+	 MnatwUvHQJ6u8Kqqqi60H8RGqMHDZbWk0QayUnnlhb55cCy6GZZ6g9b50BppAwYfJV9dG
+	 zQAMpKUQ5r05n3rRP9m+5pm3W4y56E02NEExhrRB9Rq1ARdO4w7qPygqsLu885LBryHTQ
+	 Gt9BwEwuFk2fShNSbO6/ClHdzkT8/jwLjaEOSsB0uQ9rUqe+od4tW8oePU7dU1EMEHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920697;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=13vtxZUxQZWYanAasgAWRV7IAeuH/9QpJPuHMdfGT7c=;
-	b=q38JPChHagLdTecTlHt3fV6JYYUPrbQYg4FBtUE7OxoQciC+ErRapA3oY6DvVeaV/KU2
-	 Tx2nfMhxTdzsL+uDwvz98wUfqkj7Z1KaBffpq8XE+cOn9dU7KQiAhSzjXhBsus8TdS/1/
-	 V3RT35ZXoz3IEZWjgtW4t/8I8GtxoPObacw1e2eb89sIzzz4qsDYBJmh+ToIWWGiKshl5
-	 3GSdrCI0EYF1pYIearMJuWd+tZAkO2sw8uMHCGgEbr5ByYCyBsw2qt7lEZiI5c9u9EPwk
-	 YJdPqLN3FhFuuCatvYta1yEBhGUyoXadI2yWbO4HMk0Ux2zYjX1CGLglFbMpCqfh4gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920985;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GnjN1Ti5nCe4bxiCmwlVpCIU+FZojaTgyrKGtb94U5Y=;
+	b=3XVpVSE/sFvY+c9rlaxgLD78b9PaGk4kdVtyJkvhgcgpk7xfL3RYM/fwFFUdcfmaMgsK
+	 fkgFlQhrarIHmQ5Uy5NuvUCdKWGz51QRAiZnr4JCGR8Mrgr7KmgKtdjgXOJsZ+AuDTDiP
+	 sElB7Rc9X3aIA75EoJuMT8ISTqKXnaDNN+jJedhhWar550URvdiOqhvWq0FgeiR2q3uiu
+	 kONyrusXp9C8RN9MXISG11cgSHjzOiI+zznDGVxlCaBz7URNsAJHvEMtHsrmlwcl6h5wG
+	 QyWLZ5qsm2bPF/0tyY91V9HFIE0NWfUvdYKYdrbbK5Soacrqirn4v5vbQo9CzS2RqDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V6iKYMwa;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2k9rzUa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8F0606A330;
-	Thu, 10 Dec 2026 16:38:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE8F0606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C415606A327
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 16:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V6iKYMwa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796920696; x=1828456696;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=13vtxZUxQZWYanAasgAWRV7IAeuH/9QpJPuHMdfGT7c=;
-  b=V6iKYMwa7jun4qCW6nUMihg86J9j8qxheTzEom3c8sUT3vrLnlP5B0M0
-   AbTUZCZWWRTsNGq+zA1h/Kc8R7YH+vr2mLe4iE2cYHtxe+rynxG6sYMAy
-   k4ecU/+OyvLqvc1Bh6J7lc681E1O1KGOBWSKJta7IJF5iYUGZ8oE8sxUH
-   0QNNNbR71+cgjqrWU1ofgUZaCAdWe/Eu38IkXCf1P6xjZFwRBFSH8iox4
-   GaYqt1Fqu9dBEk96hHqfESr6aaq1jF8RdxPje+xngX7zeReSB+IqyO4rZ
-   cDwQo7DqtBURcgDwprWG2oPB6YluOTCi4usqtbeodbervS+F9nIXgLb/6
-   w==;
-X-CSE-ConnectionGUID: MH28m7pfSoKOlaIpcPfq+A==
-X-CSE-MsgGUID: QNMj4wtASlm66jZaDhhb/g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5796027"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5796027"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:38:16 -0800
-X-CSE-ConnectionGUID: hOfuHSr+TOW1Heq672vjdw==
-X-CSE-MsgGUID: iGX26YNMSwKQuj7A/ELiIg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15518638"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa003.fm.intel.com with ESMTP; 10 Dec 2026 08:38:12 -0800
-Date: Fri, 11 Dec 2026 00:26:07 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Peter Fang <peter.fang@intel.com>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>,
-	Chao Gao <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Kishen Maloor <kishen.maloor@intel.com>,
-	Nikolay Borisov <nik.borisov@suse.com>,
-	Elena Reshetova <elena.reshetova@intel.com>
-Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
- quoting
-Message-ID: <axrSn1pj5mbjEy44@yilunxu-OptiPlex-7050>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-5-peter.fang@intel.com>
- <axfDVTbGgIyrU4+x@yilunxu-OptiPlex-7050>
- <axiqY_n8T2XdsADs@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2k9rzUa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22A891F0092B;
+	Thu, 10 Dec 2026 16:43:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796920985;
+	bh=GnjN1Ti5nCe4bxiCmwlVpCIU+FZojaTgyrKGtb94U5Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I2k9rzUaO1BkOAJNlfUvMt2CeHfiLtpjaS6vscLpSM6KxlD3v13dBlw2EIw+PVT5w
+	 3ZeB4cbkp23SNx0DG6jRg+NpTCCIKYwvPRUgFiotXeyNkqVUQAKnybGzlqiZ3sFVhk
+	 ga5xkCt57t6dY+E1fhR7u8Gx3FqL31jpAyQp65kNqFAlXzQtqvYEVs0XWGu/crJ4uw
+	 5FtHw9ghZjzkVo2zE1w9FHw9/+FEttmliMzfzUMzD+0g5+yRJksP/lyBnMD61kEbT/
+	 rUn1VBvo5E1F8FN+jKqCoUPAm8R4yhiXHBwDvMrm8a9DuC4D7UazAXlIvtKDcvPNla
+	 FIffodBzGlbfg==
+Message-ID: <sashiko-outbox-261640@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/9] selftests: harness: Track current test metadata
+ globally
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ackerley Tng" <ackerleytng@google.com>
+Cc: kvm@vger.kernel.org, "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
+ Schumaker" <anna@kernel.org>
+In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-1-fa01689bdf1a@google.com>
+References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
+ <20261209-selftest-teardown-from-anywhere-v2-1-fa01689bdf1a@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -98,55 +62,148 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axiqY_n8T2XdsADs@intel.com>
+Date: Thu, 10 Dec 2026 16:43:04 +0000
 
-On Tue, Dec 08, 2026 at 05:09:55PM -0800, Peter Fang wrote:
-> On Tue, Dec 08, 2026 at 04:44:05PM +0800, Xu Yilun wrote:
-> > > +	/*
-> > > +	 * There is a 1:1 mapping between a quoting session in use and a
-> > > +	 * quoting thread in the TDX-Module. Since KVM guarantees there are at
-> > > +	 * least as many threads as logical CPUs, limit the number of sessions
-> > > +	 * to the same number to ensure there is always a free thread. Using
-> > > +	 * the module's own limit would make the ABI unpredictable.
-> > > +	 *
-> > > +	 * In a typical setup where TDs aren't oversubscribed, there is always a
-> > > +	 * free session since each TD runs at most one session at a time.
-> > > +	 * Otherwise, let userspace handle -EBUSY when sessions run out.
-> > > +	 */
-> > > +	session_id = ida_alloc_range(&tdx_quoting_ida, 0,
-> > > +				     num_present_cpus() - 1, GFP_KERNEL);
-> > > +	if (session_id == -ENOSPC)
-> > > +		session_id = -EBUSY;
-> > > +	if (session_id < 0) {
-> > > +		ret = session_id;
-> > > +		goto out_unpin_quote;
-> > > +	}
-> > > +
-> > > +	ret = tdx_quote_generate(&kvm_tdx->td, session_id, virt_to_page(report),
-> > > +				 gq.report_size, quote_pages, gq.quote_buf_size,
-> > > +				 &quote_size, &cmd->hw_error);
-> > > +
-> > > +	ida_free(&tdx_quoting_ida, session_id);
-> > 
-> > Why does the TDX module expect the host to provide the session_id, and
-> > given that the host just picks an arbitrary value and frees it anyway,
-> > what's the point of needing/choosing the argument?
-> 
-> My mental model is that sessions are a global resource in the TDX
-> module, and the session ID points to a slot inside the module. We
-> actually discussed having the module allocate states internally or
-> having the guest provide state pages in the TDG thread [1]. But now we
-> are returning to the host-based approach so the kernel does the session
-> allocation. In theory you could have more than one session per TD but
-> it's not a common case.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] selftests: net/af_unix: __bail() signature change breaks
+  so_peek_off.c build
+- [Medium] selftests: harness: multi-TU link fails on _fixture_global
+  and static runners
+- [Medium] selftests: harness: NULL deref race clearing current metadata
+  before _exit()
+- [Low] selftests/harness: getpid() in teardown tracking breaks under
+  seccomp/ptrace
+--
 
-The changelog says the kernel only allow one Quote request per TD at a
-time. So I'm wondering if we really need a dedicate ida to manage the
-session_id. Why not leverage some existing TD identifier? kvm_tdx->hkid?
+commit 62c85570bc1b6ea956012164603cc12d89cdf015
+Author: Ackerley Tng <ackerleytng@google.com>
 
-> 
-> [1] https://lore.kernel.org/all/24a751d16ba0dc37aa7774df5739f39734cf9aca.camel@intel.com/
-> 
-> > 
+selftests: harness: Track current test metadata globally
+
+This commit stores the active test metadata pointer in a weak
+process-global symbol so harness macros do not require a local _metadata
+pointer, and records the owning process ID after fixture setup to guard
+in-child teardown on assertion failures.
+
+> diff --git a/tools/testing/selftests/kselftest_harness.h b/tools/testing/=
+selftests/kselftest_harness.h
+> index 29a19bc870846..b7351c0cd6bdb 100644
+> --- a/tools/testing/selftests/kselftest_harness.h
+> +++ b/tools/testing/selftests/kselftest_harness.h
+
+[ ... ]
+
+> @@ -439,6 +441,7 @@ static inline void __kselftest_memset_safe(void *s, i=
+nt c, size_t n)
+>  			if (_metadata->exit_code) \
+>  				_exit(0); \
+>  			*_metadata->no_teardown =3D false; \
+> +			_metadata->teardown_pid =3D getpid(); \
+>  			fixture_name##_##test_name(_metadata, self, variant->data); \
+>  			_metadata->teardown_fn(false, _metadata, self, variant->data); \
+>  			_exit(0); \
+
+[Severity: Low]
+Can calling getpid() after fixture setup and in __kselftest_teardown()
+break under seccomp or ptrace tests that intercept __NR_getpid?
+
+In tools/testing/selftests/seccomp/seccomp_bpf.c,
+FIXTURE_SETUP(TRACE_syscall) installs a tracer that rewrites __NR_getpid
+to __NR_getppid.  Calling getpid() here injects an extra traced syscall
+before every TRACE_syscall test and records the parent PID instead.
+
+In FIXTURE(precedence) tests that filter __NR_getpid with
+SECCOMP_RET_ERRNO or SECCOMP_RET_KILL, a failing ASSERT_EQ() calls
+getpid() in __kselftest_teardown().  That either skips FIXTURE_TEARDOWN()
+or dies with SIGSYS before abort(), masking failures in SIGSYS tests.
+
+[ ... ]
+
+> @@ -934,6 +938,16 @@ struct __test_metadata {
+>  	struct __test_metadata *prev, *next;
+>  };
+> =20
+> +struct __test_metadata *__kselftest_current_metadata __weak;
+
+[Severity: Medium]
+Does marking __kselftest_current_metadata __weak actually allow
+multi-translation-unit tests to include kselftest_harness.h?
+
+_fixture_global in kselftest_harness.h is still a strong, non-static
+initialized global, so linking two translation units that both include
+this header fails with a duplicate symbol error on _fixture_global.
+
+In addition, helper translation units without TEST_HARNESS_MAIN hit
+-Wunused-function warnings (breaking -Werror suites) on static runner
+functions like test_harness_run(), and static __fixture_list isolates
+test registration per translation unit.
+
+[ ... ]
+
+> @@ -959,12 +973,11 @@ static inline void __register_xfail(struct __test_x=
+fail *xf)
+>  	__LIST_APPEND(xf->variant->xfails, xf);
+>  }
+> =20
+> -static inline int __bail(int for_realz, struct __test_metadata *t)
+> +static inline int __bail(int for_realz)
+>  {
+>  	/* if this is ASSERT, return immediately. */
+>  	if (for_realz) {
+> -		if (t->teardown_fn)
+> -			t->teardown_fn(false, t, t->self, t->variant);
+> +		__kselftest_teardown();
+>  		abort();
+>  	}
+>  	/* otherwise, end the for loop and continue. */
+
+[Severity: Medium]
+Does removing the second parameter from __bail() break the build of
+tools/testing/selftests/net/af_unix/so_peek_off.c?
+
+The async macro there still calls __bail(1, _metadata), which fails to
+compile with too many arguments when building the net/af_unix selftests.
+
+[ ... ]
+
+> @@ -1230,7 +1244,9 @@ static void __run_test(struct __fixture_metadata *f,
+>  		/* Reset state inherited from the harness */
+>  		ksft_reset_state();
+> =20
+> +		__kselftest_current_metadata =3D t;
+>  		t->fn(t, variant);
+> +		__kselftest_current_metadata =3D NULL;
+> =20
+>  		if (__test_passed(t) && (ksft_get_fail_cnt() || ksft_get_error_cnt()))=
+ {
+>  			ksft_print_msg("Illegal usage of low-level ksft APIs in harness test\=
+n");
+
+[Severity: Medium]
+Can clearing __kselftest_current_metadata to NULL before _exit() cause a
+NULL pointer dereference in tests that leave worker threads unjoined?
+
+For example, TEST(private_waitv) in
+tools/testing/selftests/futex/functional/futex_waitv.c wakes waiterfn()
+and returns without pthread_join(), racing with the main thread:
+
+main thread                       waiterfn() thread
+TEST(private_waitv)
+  futex_wake(...)
+  return
+__kselftest_current_metadata =3D NULL
+                                  EXPECT_EQ(...)
+                                    OPTIONAL_HANDLER(0)
+                                      __kselftest_current_metadata->trigger
+                                        <-- NULL pointer dereference
+_exit(...)
+
+Before this patch, waiterfn() held its own _metadata pointer to the static
+metadata object until _exit() terminated the process.  Since this child
+process exits immediately after t->fn() returns, leaving
+__kselftest_current_metadata set avoids the SIGSEGV race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-selftest-t=
+eardown-from-anywhere-v2-0-fa01689bdf1a@google.com?part=3D1
