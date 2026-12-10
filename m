@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942912;
-	b=cGnjj0g+KdWhP57QB0HFvPWOZanTmvOCx3xlfIlcTqlCCxeqhPjveTpLX+zeCDqzX6Lp
-	 WTcJDsaY4619uGFnz4XKU1iUyedQrGM97b0D2Wua/iwxgprc8DjE+zHKEiT0DQJzKSxzq
-	 uFw3qy7REac91qbyB8i5t5XrOYPGnEcCsTCjehfpSovGTbJtonzUlEfkJJuBE3lDbl2+h
-	 mcK4ru91LuODU7nl0Jk94L54J2X/UFXjFqq4+OC5fc4DkIlSJFaVDS56il73dl0TApjZu
-	 iKL4hU+CyfU+5s5Fqtx/d7GMPIqNPgUqrOnIAkf0iPRdDD0SSX5u9HBLYynAjDHCQwA==
+	t=1796942978;
+	b=tyGRC+sZMVTQLOX1tB/g9VlMAfmrDYcyILfqYzW4dofWYDIC/xuRK2TwKejBEL/QFH6N
+	 2WZAlVacIBWSoYdpGK+Y4uHOKgdOeCxemB+8syFvxMTYMQZFeSdx5dzCicS8wrWAF9r7w
+	 n3kmbJVVXZ3BgNYJX8q47NcYlkZ0c7dcHkLBusGuRI2b0w7kXsms13VjHdQAB11eOQ2or
+	 5OGE8llAbt1Wq8Vje/OmMVpiNWWhkMp4tj+XPkvWReOVcgQU9DsqXokbu29DDeFiPTzRT
+	 drlMKDK1p27GgYncV30p4Q5eKE0iB/RVij6dImbvSihcK2Euu50b/QruAz3eLQFHIOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942912;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pxpTwNbmpP8QISouk8/lYtIwRgFn5B0sl5q1t+hh5NY=;
-	b=pv8Ngt2N9BKdpIuXoGmIw98aaZPCcAPRu/us9YDJ13VkzNlwPGN6vyqFdu2n7I1rqFtw
-	 TcN5yR1qICe2ohzxO49MAhIr+vtMjWqbcp7DN0tvhZhsH1bsC45BwRJREdt9k12+BPCId
-	 AWOF/GgZHGR82k2UMWVFsbZRRy3zLL3rMixLmnEdDfylFJ8orxhNe8GVhRwpIrDuYWFaG
-	 T44YbYh+LaQ2xrRfWUp1BkwOIQjGfirhKHaIqe6rNuTkVP7E4wi4tZw1FIDolpsC1jWAb
-	 oq0LtIuxKOit4e65cbN7iGr0sh/n2ky9f2bjYu6qmVEadSLiujQfputgRZUB74kXLaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942978;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=J5J1TobB2RLRJo8/RmdUZSIhz0Q5rV0Lwvvmq+1krA4=;
+	b=MITJEuL2tEhoziMhZ8tszgCXzl0b7CZvXsOByIua8F5dFC5oK+eALBGsMKA3jGtUzBRq
+	 +mocOaaIuexv8X1HZm0IZv9/LGbeHMvqbYiOo2wr0Xia4OZrykATCiBEj7vbvTKM9Fbaq
+	 ImJunoQNpquB5z+CdtuS4C3yOlbS0u8Y/HRfuwj/bgcQJNM4z9c9169vqExYUI2eMBoAW
+	 cDxh4DkciveG3AAMBacVbBCxpcxumwVoFG9jzoeG7lDZx9cVAJtHlJMGzwHGkx4tBMudk
+	 iCahERKpp27EPl5wYsasckES7uzoIOE5ufhVFmHToJOHn3YWSgTMCUQzxvqTceEquWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKEpc4qA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47689606A32F;
-	Thu, 10 Dec 2026 22:48:32 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WoT0G4KX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 920DA606A31A
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 22:49:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 920DA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKEpc4qA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C64E1F00A04;
-	Thu, 10 Dec 2026 22:48:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796942911;
-	bh=pxpTwNbmpP8QISouk8/lYtIwRgFn5B0sl5q1t+hh5NY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OKEpc4qA0EYDqCX/U4SmI8XBG/dLfjcMQ3X+eenKYT+CWywBtLMIaBPtNz5jgHUWy
-	 5TVbzGYcAeLun84m/r05G66mEvfRTr7yvDB+tuOhodSm5mG491Dokr6Os9rH9sXugY
-	 Tem2m1jDIxR4hzH8AVZ5XX45i08sNcXUmDEfVvZp88pnZG6jUvWmlLOub4gtYpeAYR
-	 IZgG7vkG22pCd/jjyF6NT02HKCUde40qugvaZaYYPxm2KYt6czR4s1eCDoKCaC7HaF
-	 BRYcZ4smD5D/Wy2SjqpmRgJYvyxf5dwrLj0zykZyBDmp3BmhkFma+ZdK1HKcPjk4WA
-	 3nskEf0W8OsMQ==
-Message-ID: <sashiko-outbox-262165@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/6] selftests: net: test who waits for a close with
- SO_LINGER
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, virtualization@lists.linux.dev, kvm@vger.kernel.org, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
-References: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
- <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WoT0G4KX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E4EC41476;
+	Thu, 10 Dec 2026 14:49:32 -0800 (PST)
+Received: from [10.57.33.139] (unknown [10.57.33.139])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B80F13F86F;
+	Thu, 10 Dec 2026 14:49:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796942975; bh=Ng49FiZqLNHO4ixl+OWNvPjq73SxLikytSQjjwNiSkk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=WoT0G4KXQt9D/VsWPjlisLSlhz/60y9/RJgaY4sURcOwfkyyD2/LcIASTxdiqizlf
+	 BaH6q8IJ6Gi9XvrAyzJlHph/8RJrsnvan6CXjhP1VODP5evcjq019ojGPnE617IJfX
+	 aN5FmieQnwKNC9HIWaz3cxnpy0Qa5u81TzLcLs5c=
+Message-ID: <71304401-8597-4fbf-9617-88a693eb695c@arm.com>
+Date: Thu, 10 Dec 2026 22:49:33 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -64,63 +53,135 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 22:48:31 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations
+Content-Language: en-GB
+To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
+ kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-12-steven.price@arm.com>
+ <sashiko-outbox-260938@kernel.org>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <sashiko-outbox-260938@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests: net: wait_exit() does not kill or reap child on
-  timeout
---
+On 10/12/2026 11:45, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] KVM: arm64: realm_map_protected() concurrent fault race leaks
+>    page ref
+> - [Medium] KVM: arm64: realm_unmap_private_range() skips get_page() on
+>    undelegate error
+> --
+> 
+> commit 6497ff20a6340b9e03e2d4cc381d914be28d90be
+> Author: Suzuki K Poulose <suzuki.poulose@arm.com>
+> 
+> KVM: arm64: CCA: Add Realm stage-2 MMU operations
+> 
+> This commit wires up the Realm stage-2 MMU callbacks in realm_vm_s2_ops
+> and registers them for VM_REALM, routing stage-2 faults, unmaps, and
+> destruction through the Realm helpers.
+> 
+>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>> index 14ffbbaecad4c..2659dfaaf1393 100644
+>> --- a/arch/arm64/kvm/mmu.c
+>> +++ b/arch/arm64/kvm/mmu.c
+> 
+> [ ... ]
+> 
+>> @@ -353,6 +366,15 @@ static void no_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+>>   {
+>>   }
+>>   
+>> +static void realm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+>> +				     phys_addr_t start, u64 size, bool may_block,
+>> +				     enum kvm_gfn_range_filter filter)
+>> +{
+>> +	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+>> +
+>> +	kvm_realm_unmap_range_filter(kvm, start, size, may_block, filter);
+>> +}
+> 
+> [Severity: Medium]
+> Can realm_stage2_unmap_range() return still-delegated pages to the host
+> allocator when undelegation fails?
+> 
+> arch/arm64/kvm/rmi.c:realm_unmap_private_range() {
+> 	...
+> 	switch (RMI_RESULT_STATUS(ret)) {
+> 	case RMI_SUCCESS:
+> 		ret = undelegate_range_desc(out_range);
+> 		WARN_ON(ret);
+> 		break;
+> 	...
+> }
+> 
+> Unlike realm_map_protected(), this only warns on a failed undelegation
+> instead of pinning the affected range with get_page().  Because
+> realm_stage2_unmap_range() returns void, callers such as
+> kvm_gmem_punch_hole() immediately proceed to
+> truncate_inode_pages_range() and free pages that remain owned by the
+> RMM, risking a host crash when normal-world code later accesses them.
+> 
+> [ ... ]
+> 
+>> @@ -3359,6 +3396,16 @@ static const struct kvm_vm_s2_ops kvm_default_vm_s2_ops = {
+>>   	.vm_mem_abort			= kvm_vm_mem_abort,
+>>   };
+>>   
+>> +static const struct kvm_vm_s2_ops realm_vm_s2_ops = {
+>> +	.vm_stage2_destroy		= realm_stage2_destroy,
+>> +	.vm_flush_remote_tlbs		= realm_flush_remote_tlbs,
+>> +	.vm_flush_remote_tlbs_range	= realm_flush_remote_tlbs_range,
+>> +	.vm_age_gfn			= no_age_gfn,
+>> +	.vm_test_age_gfn		= no_age_gfn,
+>> +	.vm_stage2_unmap_range		= realm_stage2_unmap_range,
+>> +	.vm_mem_abort			= realm_mem_abort,
+>> +};
+> 
+> [Severity: High]
+> Can a concurrent private stage-2 fault across two vCPUs leak a
+> guest_memfd page reference and abort KVM_RUN with -ENXIO?
+> 
+> vCPU0                             vCPU1
+> realm_gmem_abort()                realm_gmem_abort()
+>    kvm_gmem_get_pfn() -> phys        kvm_gmem_get_pfn() -> phys
+>    kvm_fault_lock(kvm)
+>    realm_map_protected()
+>      rmi_delegate_range(phys)
+>      rmi_rtt_data_map(ipa, phys)
+>    kvm_fault_unlock(kvm)
+>                                      kvm_fault_lock(kvm)
+>                                      realm_map_protected()
+>                                        rmi_delegate_range(phys) -> fails
+>                                        rmi_rtt_data_map() -> -ENXIO
+>                                        err_undelegate:
+>                                          rmi_undelegate_range(phys)
+>                                            <-- fails, WARN_ON + get_page()
+> 
+> Mapping a page does not increment mmu_invalidate_seq, so vCPU1 passes
+> mmu_invalidate_retry() and calls arch/arm64/kvm/rmi.c:realm_map_protected()
+> for the same ipa and phys.  When rmi_delegate_range() fails with
+> delegated_phys == phys, realm_map_protected() sets map_size = PAGE_SIZE
+> without recording that it delegated nothing.  rmi_rtt_data_map() then
+> fails on the already-mapped entry and jumps to err_undelegate, where
 
-commit d6bcfef72430a6019440116e64c44ab76a8a5722
-Author: Christian Brauner <brauner@kernel.org>
+This is not true. rmi_rtt_data_map() must not fail if the "OAddr"
+matches what is already mapped.
 
-selftests: net: test who waits for a close with SO_LINGER
+Suzuki
 
-This commit adds a networking selftest testing SO_LINGER close() behavior
-for TCP, MPTCP, and SCTP sockets across AF_UNIX garbage collection,
-timeouts, signals, and task exit.
+> rmi_undelegate_range() fails on vCPU0's live granule, triggering a
+> guest-drivable WARN_ON(), permanently pinning the page with get_page(),
+> and returning -ENXIO.
+> 
+> Separately, discarding the return value of rmi_delegate_range() means
+> that an RMI_BLOCKED failure with delegated_phys == phys proceeds to
+> rmi_rtt_data_map() with RMI_OP_MEM_DELEGATED on an undelegated page
+> instead of returning -EAGAIN.
+> 
 
-> diff --git a/tools/testing/selftests/net/so_linger.c b/tools/testing/self=
-tests/net/so_linger.c
-> new file mode 100644
-> index 0000000000000..36f3dc1b35380
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/so_linger.c
-> @@ -0,0 +1,557 @@
-
-[ ... ]
-
-> +/* Wait for @pid to exit. Return its exit code or -1. */
-> +static int wait_exit(pid_t pid)
-> +{
-> +	const struct timespec ts =3D { .tv_nsec =3D 1000000 };
-> +	struct timespec start;
-> +	int status;
-> +
-> +	clock_gettime(CLOCK_MONOTONIC, &start);
-> +	while (elapsed_ms(&start) < WAIT_MS) {
-> +		if (waitpid(pid, &status, WNOHANG) =3D=3D pid)
-> +			return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
-> +		nanosleep(&ts, NULL);
-> +	}
-> +	return -1;
-> +}
-
-[Severity: Low]
-Can wait_exit() leave the forked child running as an orphan when it times
-out?
-
-If a child stays blocked past WAIT_MS, callers fail via EXPECT_EQ() and
-return without killing or reaping pid.  FIXTURE_TEARDOWN(so_linger) only
-closes the sockets, and __wait_for_test() in kselftest_harness.h only
-kills the process group on the 30-second timeout, not on KSFT_FAIL.
-
-The orphaned child can then keep running alongside later tests for the
-rest of LINGER_LONG if closing self->sfd does not unblock it.  Tracking
-the child PID in the fixture and killing and reaping it in teardown after
-closing self->sfd would avoid leaking the child process.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-work-net-l=
-inger-v1-0-d45eef1440b2@kernel.org?part=3D6
