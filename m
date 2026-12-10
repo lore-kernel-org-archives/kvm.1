@@ -1,62 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.244
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907324;
-	b=eXVEbBTOr5YBo+3X/D23QufQo4Q4aLk4DDE9f6dr8YuqJRyZb3h5KSxUWp09OJqTa3GI
-	 MnIqx2a1eVK6+enoCbSrKioohx9skcg1nEI7JYDF2VyYjldJzU4uHV8gvDVi8HyZyv2aA
-	 QwBsb6udT+JPRM5uskyeMZqYmMSSGd2Q3cDw4zybeZHuNij4BKwMZAThRZInMQqOM7sgK
-	 7fNIXVe/5B15lfZz1MX4SS7RoiXooglpOC1+/orfeppeNk0YINLcj/K2H37V0+SQe4RyZ
-	 1KCpGYabAVdeJDYJUBbDX8CMCJ3Zfp3zJ1HdLlQ9U7kjpHKvUKY94ZKw6Gnd1i6pPOw==
+	t=1796907530;
+	b=TLJVcucsG2V1026IV9BdRXyD3HNuvAA87JA6kDHz9Su4XTs1rTmb4z+C6von8nWBFnmn
+	 KEtW6v6mXgRtjPnvkK+JoWC9V4HMslITXVQ4Mi2Db0pVu2Zt0Ev4eocAgiZ60hcn/S5Nl
+	 PlZhpda5jHl2Fps+Aln/QVJic40hIScwp5gP36d2Gi24kjRwqVkW7yc50QKloo/ze/Qfq
+	 FAvPN8puu7JCS0Mw3iHT/ggPEzV1rLgHXq35Q1/VMOb4v3qJ0EK77SNueJX1lFBfKhmLD
+	 oEvZlOy6HIjtikQbw0Uy5/bj9gKsQ9rsHY7s9K3t4LFll/oN5rQcrJy7axtjx9rkG1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907324;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=oixI5XJdOKPi/Vhn2iOKIGTSI4xKKRGH/GokBD3C2qI=;
-	b=mqJUiimgfb1ouZWt+vHhxVzgOwWms57yw9Ir0k044/Een1Kxp3fmfpsuzSXxgxMm7xyc
-	 VHydedKESA4s0otKJo6BqyGlh9Rz8wOVDr60vzQH97wcRCRAmZ1bPw50f6rD3UxgjLJQj
-	 LOYv9+YMBIb5ZnW4Ym0HwhBpVLB22HuQSV9FInQFb23bH2h1s9a9iMshfiwDFqazXFfeq
-	 fiKZY0qQQyg1tN5fKEAyq3n/g4cUVhUs7ioBUYex/J6yEkZtcXFJi1sbrU2h2pokJE6Hm
-	 9oQm3oOWpzsVio7n8kUikakS7N/uhj3gfnFZUoG1FaQhQaGFWTdXPGLl1vQCXFVgIhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907530;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=JaxUwPiLksZz4H5vSzDmdAPzezqtS1s1Uw26oHIOMiI=;
+	b=LA3k4rzh81bqlLf4KwS7FjjMRCWnl2gV873rZvhKJCDkUSdO02nQp24lJJXOrtvMrykC
+	 t7dwxXI7LUPLWHusnlDhPV/v8yqzPAA0ZAOFBun0keEAhPlmU0miH7DopVl8G4+/9hWEb
+	 /ZxPwo40rZ40KMie5j47tynEthBdt/jEjRVOh5d9NaW0fjilxR1ys2dLS5/exlthbIgKp
+	 axVHB0Pvnm1tXxw/vFwAtzf0MBiVGEUVikS5p+cvlQ4OaPIDUpo2Tes3M4cOvFwlcgVYJ
+	 H4c2sRyO3g6obXht+q6bbP3qXA9qEFCgln+h1MWrszRVSDiZEt3jnS1K+BIMmoq/Oww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oeC9SccT;
-	arc=none smtp.remote-ip=91.218.175.244
-Received: from mta0.migadu.com (out-244.mta0.migadu.com [91.218.175.244])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sx3xXBc9;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE3DF606A32D
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 12:55:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE3DF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E397606A325;
+	Thu, 10 Dec 2026 12:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E397606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oeC9SccT
-X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=oixI5XJdOKPi/Vhn2iOKIGTSI4xKKRGH/GokBD3C2qI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796907321; v=1; x=1797512121;
- b=oeC9SccTfLTXkD5U2llxYQGnVfOwS8ikGmrft9Zcq5/1VJ+RW+JhC9dP2YpNJ7hPwLy9bOks
- 77LzsH3s/XbLHE2V4FKOf2jhyUZi7bD6+/+YH9V5GZRUd0RlBj8wkPgCodDa/Cczzs9Iyll4+X1
- e0cilM+A+xBJ7GwZVUoHythg=
-X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7e512d3965284313;
-	Thu, 10 Dec 2026 12:55:21 +0000
-X-Mizu-Trace-ID: 7e512d3965284313
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c35549daeaso7655e87.0
-        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 04:55:20 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGOla5jqM3dWW4C6NIduaD5j69/1+/lR+Tr+/hTiU9xCG2a5WwP5YNttWT3x8/K+jcdC9Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHAcVc3s3vn5YT8+JNJksVeEj3PqadWINClmtFq0lB/p/vAuXC
-	qczVgwSO3IP/ptJIhri/eJKq6Niy1D/Be0O/ToE/xQlqNAh9Y3ximBsyRC40wagbTjjkPUq5fkW
-	AuakTz8Hs+oU8Yygo4cjTaj13Cr2abzHoqtEiitpu
-X-Received: by 2002:a05:6512:2c8f:b0:5c1:5972:4216 with SMTP id
- 2adb3069b0e04-5c46add80e4mr109738e87.3.1796907320094; Thu, 10 Dec 2026
- 04:55:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=sx3xXBc9
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA592A12476225;
+	Thu, 10 Dec 2026 12:58:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=JaxUwPiLksZz4H5vSzDmdAPzezqtS1s1Uw26oHIOM
+	iI=; b=sx3xXBc99EmXF3UXycYzOW8HWO6DqUptpLc90dn9XLTIgMAa2WdUGgnjR
+	6d+YZ+DFr0Y67Da64NIgLDhdNKTex9FXrw269axU86nPdcDkLeRU6T+kB1V0quf2
+	YnoluB8MxEIOTs6pg5QUKaqQAh2CuZayohrnwN6Fkl++pcKDsfDJzylf4XvqfnwO
+	YOr6OpzDq+tVyo1qdIIiTB2sJ77sixffF/KLMUw6pwk4sBveBqqxAfHV+Mliwun4
+	bBcnvKbUp+Ai++vkUZq9m4kzxpgLon2CZ1TBo9QsQM/UWv1Ss0UvmH6NrDQSEg71
+	/rV5edtvb5na8fuK+7sunskIoPRfw==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9r18b8-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 12:58:46 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAniee2877014;
+	Thu, 10 Dec 2026 12:58:46 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxgcv4-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 12:58:46 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BACwiTj38208246
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 12:58:44 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 640835805F;
+	Thu, 10 Dec 2026 12:58:44 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 659BB58051;
+	Thu, 10 Dec 2026 12:58:42 +0000 (GMT)
+Received: from p-imbrenda.ehn-de.ibm.com (unknown [9.68.31.243])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 12:58:42 +0000 (GMT)
+From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+To: kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, david@kernel.org, frankja@linux.ibm.com,
+        borntraeger@de.ibm.com, nrb@linux.ibm.com, gra@linux.ibm.com,
+        seiden@linux.ibm.com, schlameuss@linux.ibm.com
+Subject: [PATCH v1 1/1] KVM: s390: Enable 1M pages by default
+Date: Thu, 10 Dec 2026 13:58:41 +0100
+Message-ID: <20261210125841.173806-1-imbrenda@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -66,59 +90,56 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207142851.3709151-1-justin.he@arm.com> <20261207142851.3709151-3-justin.he@arm.com>
-In-Reply-To: <20261207142851.3709151-3-justin.he@arm.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Thu, 10 Dec 2026 12:54:43 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
-X-Gm-Features: Aa3M54qz-6FlByUeqaq4JUT4QAUsApKGgKHhi0P57YhSAb28So7bR76knB0ZWXo
-Message-ID: <CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
-Subject: Re: [PATCH v4 2/3] KVM: arm64: Initialise vCPU state before KVM_PRE_FAULT_MEMORY
-To: Jia He <justin.he@arm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, nd@arm.com, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
-	Sascha Bischoff <Sascha.Bischoff@arm.com>, Lorenzo Stoakes <ljs@kernel.org>, Dan Carpenter <dan@pereq.eu>, 
-	Yao Yuan <yaoyuan@linux.alibaba.com>, Wei-Lin Chang <weilin.chang@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: 6hmhPFpPzy2M9A8AD9ab2IN1yT9SE63A
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfX/R9r5/SfeLyJ
+ 9fqvFPwK7B4Dt3OGcgL0aAHbqRZQdCkmVvGWMqvqRcXyM8O62XIT+EMnwSEnN5Ve/yrTj9dhf0S
+ N+4lBHH9qOyM6SnAF15CfV1fV916ZkT7AuG0WdhwWZNmiD+xOcqCdqF9AHS7zFlqgYUuUkz3TCn
+ 0I5RrC5qCr9U8Gw1QLEQ7C4Z5yC5s8M0Ln6OG2hb5aC6nSctPMiBMDiDibglgOxXZSDROejYjbf
+ HBzsRTs1W98r1zHRh/NclQl+kukybkqjKg5LmBm8885nR0ZDhISh1NDwPi1weGDDF8Vm8vngMQ5
+ MBPeS7aeWuZdIYo20GIFoEYgqYivza6pUU1QhRuKZWS10ie8OJsH7cSH+eAxI1rqExLfVKTMtRO
+ S+V81Y9RoJh6jD/yw2JVnECbG/tuNrPkJ2ty6Fb450zLNdspLz2PoTWKOLaxYZVRTJhDULQpm0L
+ 9QMCewI2/hxQP31Dz/w==
+X-Proofpoint-ORIG-GUID: 6hmhPFpPzy2M9A8AD9ab2IN1yT9SE63A
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfXwv9TxZsQqiAG
+ Lx64nQDC3ayoTeYyzVRlst+RH1aGA0DK2L527UbYi3aFGNz/HPG7EAIvMSlgk+jFj/aDy+veUTq
+ ML62vyncVB2sMu45wnAyKyr6t7Dwwb0=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1aa207 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=GTA4chkwOabIMoMS33IA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100049
 
-Hi Jia,
+When userspace uses hugepages (e.g. hugetlbfs or THP), use hugepages
+for the guest mapping by default. Until now the hpage parameter had to
+be set manually when loading kvm.
 
-On Mon, 07 Dec 2026 14:28:50 +0000, Jia He <justin.he@arm.com> wrote:
-> KVM_PRE_FAULT_MEMORY calls vcpu_load() before the first KVM_RUN, while
-> arm64 only initialises sysreg_masks, trap configuration, vncr_tlb,
-> nested vGIC state, timers and PMU on the first KVM_RUN.
->
-> Running vcpu_load() before then reads unsanitised guest sysregs and
-> touches uninitialised nested state, allowing userspace with
-> ID_AA64MMFR4_EL1.NV_frac=0 and HCR_EL2.NV=1 at EL1 to queue
-> KVM_REQ_MAP_L1_VNCR_EL2 and trigger a NULL vncr_tlb dereference in
-> kvm_map_l1_vncr() on the first KVM_RUN.
->
-> Call kvm_vcpu_first_run_init() from kvm_arch_pre_fault_allowed() before
-> vcpu_load(), matching KVM_RUN's init-before-load order. Keep the
-> !kvm_vcpu_initialized() check ahead of an early signal_pending() check
-> so that an immediate -EINTR does not finalise the VM, and document the
-> behaviour in Documentation/virt/kvm/api.rst.
+Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+---
+ arch/s390/kvm/s390/s390.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Could you reword the last sentence? What keeps an immediate -EINTR from
-finalising the VM is the signal_pending() check being ahead of the init,
-not the order of the two checks. IMO not worth a respin just for this,
-but please fix if you do.
+diff --git a/arch/s390/kvm/s390/s390.c b/arch/s390/kvm/s390/s390.c
+index 9900a1a1c148..09632d31d81b 100644
+--- a/arch/s390/kvm/s390/s390.c
++++ b/arch/s390/kvm/s390/s390.c
+@@ -212,7 +212,7 @@ module_param(nested, int, S_IRUGO);
+ MODULE_PARM_DESC(nested, "Nested virtualization support");
+ 
+ /* allow 1m huge page guest backing */
+-static int hpage;
++static int hpage = 1;
+ module_param(hpage, int, 0444);
+ MODULE_PARM_DESC(hpage, "1m huge page backing support");
+ 
+-- 
+2.56.1
 
-> Fixes: 34cfa9b3af17 ("KVM: arm64: Implement KVM_PRE_FAULT_MEMORY")
-> Signed-off-by: Jia He <justin.he@arm.com>
-
-Same testing as the previous patch.
-
-Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-
-Cheers,
-/fuad
