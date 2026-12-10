@@ -1,142 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796911914;
-	b=Ebd+c87hWKGTDZpVOerkgiUIjyh0QN5wN1nknH5YT6nPmNqe3zYdUOrXBgR2FgbrdyLy
-	 z/fbHgOQql4j5LEefN9GVcQgWlrIFa8GapoBPOYMyRuevcjwdcZiCBbFPCr/CdEDrRtum
-	 bXZaqrSsmbznrnNS/oZ+FQzR112IuQdIlI+Fdr7e/UhPhQt+XG9Io/EtEaiirSggScX6c
-	 eA26MouxU0sbuOafr2vgj+Kswhlnsc7U6/AqkB/xjti5MdH5nxVLkIJb4+ICquSs5nrdb
-	 d86CSULFLnHXCdO5/IBohTaQPrsPpy96w4UNa1DTzrUqnRLR/Ga4kZQMkkG1SNWl+SA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911914;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VR94FpHhU0b5ggXnaY9JBIlEsYj8CRX+odzX82ssmqg=;
-	b=Rt7RvpQKanCzxV1Zz//lxtg/Zi7O5E+GsL+r6caTtMJfClhir6MvoSaKVmTW7XPH8ia7
-	 UqkcIXQQhS0ltnHpDBtoY70vPlUrKqnivr2dfBV+j6KEAvbWOqGvocf+OSrXkesV/uLF6
-	 WP9GgSrcrwUtnp+Aa4zWDAK/TxOG9DRaLQqImJpwY47P6BoDnKDMCRKRHK0NAfyXaKZT0
-	 HvZEZEkLIFAkem1NjDr/HkTCKElknfhIsj6/Iis2zk8p72rkiLjPmVVempF12OijVZQ0x
-	 5tgCPOmtuBaVX9lE+dwyFwUdps+dr5D9TF4AVMoRjKCNZOIr8VMl2f94KRI7MPMpGWQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uZAVLLq2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.9
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011009.outbound.protection.outlook.com [52.101.57.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796912021;
+	b=WXsWjUVwnWIy/irfdaIWTDCHOIMZkUbXmPyP7TJXAcX5OxEOPVelIdvFObOhZ6C40Jzm
+	 cx82LpnVQ/IMmWKyxnQPxAZGYA5p31HNPmvhZ5Yp+cZY7cfOURLb4RGO/aUjhw103yRpW
+	 52wPkhngoP8POQeHK78F2E1g8xBoWkxky+AXG33FtllQgaIKoSDRpgecRO12tWPwvcZB6
+	 PbQpF3oz0eE9IqcZVyKp0KBZ8L4loE7jW423z1waI1JJIdg7cIbkhbzseLtbLVYQuq4JN
+	 kFbQSxYckAI+d6CVn6kLCoUtFzGrJSalmuF5/a9Mec2sToH+bgP3TKx2LU54DCb3Wvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912021;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gP7+LxNN3qsYOOcXTRXihwKaclhAGSLEYaR9p8MTeXc=;
+	b=4h9R0gq6mnRJzhAWrGUem1dZlJeA+gPqG+6y1ScQeBBxtiUndcVQZFfME6bJMOqyfKMb
+	 8vD/fT4bIJOcF1Tv39TdIgw/YLIMGLtl/jwTDDqH40Gr5GWXBlDNFA4hdDRw+i7dmGMii
+	 yoLTNhxcdWOfBCnxPLbgkldwy7fcROFGkJ57UQZs8BDNYtO7eWOGyptz5u46tDbpdM63w
+	 XAIJf3DCQmKH9O7DsdO+2xm3wGGhF+0FyE0Qi2JXRj1InRpClOKshhYVfEadJZ6gX1THh
+	 DecAvnU9TDDFzD/isX3dPaS9LUqIoDTfl/kDcuq55mXPSPECDbLP+rIkvmjOU4tzRGQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Edr7R4Dl;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D123F606A33B;
-	Thu, 10 Dec 2026 14:11:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D123F606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5809606A327
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 14:13:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5809606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uZAVLLq2
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VOJUM3Q8SuTgNHff0f/C3EVn0a+uSpgUy6/NCtXkfuX4foAUhcGnDpcTRqH3WcAzjtfjsyOOpl7URIfzHN7F7bjsdz0XRzeJlzfVJnzpe5IKcAA9gyrC7vD1yAJNxb8qHXJfhpZEGTDR+SSF8TpMu0r0LOHjJ9QlfQGGnk4nj65QxMF7WZh34vfYR6V5cSk37MVHf7kyztrPHITVa73uJaRJg4iSdLFzQKKGcGjJigEVLJaXkMsbMFESCxFYzSNGJKjF+uT4Wl3ZKfRnA5aCkQpkrriJIoFm/473sF4Pld6gwn1TQ8lN48FeXxE0/xd6GBngKthBhnLo2dQ3spB15Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VR94FpHhU0b5ggXnaY9JBIlEsYj8CRX+odzX82ssmqg=;
- b=luZIoTL0rYF7gwB1115uEOZ2gd/oUS7TuAepECXhSY3er8r0v//mxzL2MxxiRs8IdeNkkTwivt+pves+QxFIstbmz8A4NGBjeChPixtJtJ3ODkvEQtAwy1tXG1Teb2CyIdNIdv4G2rTfhYpi57asBGBXyhUa6KeKm7HtMcmyrqHinRrvIubjcsxcX440Ob8N01KqDVMpu0IQSrXsRNKNGeuQgaxdJdmC7kWJKszDcxx95HhKGOuwFhs9J2lG+g9pA78u4JpwYy3Fl6AHR5cSElC4BhcNV8nLPjblPZ0s2NXxiCjfZ3Z037RFHNbagLQ/G6CRzD2wwhwHi/Unkunznw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VR94FpHhU0b5ggXnaY9JBIlEsYj8CRX+odzX82ssmqg=;
- b=uZAVLLq23MfudHoji4lFw+67NLcqCOeK1VIgUmAde5lzR5/p2nfdB4wdZQkYkiOVyFCTV5Ma4dZs1lZmWyW7MGYGc1i20cTkQv5Md3EIOu8BJS83Q/swE1OgwEf64hPADceJ1VZ0ZKY2DszbUuXd4Zm51WGjgaq+Gklj3bbSrA6dkbgiKFtJfhpG2T2FcZgOKKltDr2XhzNjE7X7hlHzxfwB+MoT1ESlEDSq+AxY0CG9Sk6q6hCYtyMn5QP954sD0Ghqi8pung6aUh/PamrPt8ZquneDrOqEg//5h+GnQet98zaH726Een1grfYRskYViYe1D+SLpSfNZdxFeHiAbg==
-Received: from IA1PR12MB9030.namprd12.prod.outlook.com (2603:10b6:208:3f2::22)
- by SJ5PPFDF5E260D0.namprd12.prod.outlook.com (2603:10b6:a0f:fc02::9a6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Thu, 10 Dec
- 2026 14:11:51 +0000
-Received: from IA1PR12MB9030.namprd12.prod.outlook.com
- ([fe80::2c1d:ed27:b53a:97d2]) by IA1PR12MB9030.namprd12.prod.outlook.com
- ([fe80::2c1d:ed27:b53a:97d2%6]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 14:11:51 +0000
-From: Manish Honap <mhonap@nvidia.com>
-To: Richard Cheng <icheng@nvidia.com>
-CC: "alex@shazbot.org" <alex@shazbot.org>, Ankit Agrawal <ankita@nvidia.com>,
-	"satyanarayana.k.v.p@intel.com" <satyanarayana.k.v.p@intel.com>, Krishnakant
- Jaju <kjaju@nvidia.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-cxl@vger.kernel.org" <linux-cxl@vger.kernel.org>, Manish Honap
-	<mhonap@nvidia.com>
-Subject: RE: [PATCH v2 2/2] vfio/pci: Make the CXL DVSECs read-only
-Thread-Topic: [PATCH v2 2/2] vfio/pci: Make the CXL DVSECs read-only
-Thread-Index: AQHdhX6LOMyv+xCDZUC1svB7AD9S+LdUcRaAgAHjOfA=
-Date: Thu, 10 Dec 2026 14:11:50 +0000
-Message-ID:
- <IA1PR12MB9030874C67FD0697B768F8C5BD542@IA1PR12MB9030.namprd12.prod.outlook.com>
-References: <20261206123637.1726947-1-mhonap@nvidia.com>
- <20261206123637.1726947-3-mhonap@nvidia.com> <axka5ROm-WPxLe2x@MWDK4CY14F>
-In-Reply-To: <axka5ROm-WPxLe2x@MWDK4CY14F>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: IA1PR12MB9030:EE_|SJ5PPFDF5E260D0:EE_
-x-ms-office365-filtering-correlation-id: fc5aa7d9-1796-4930-0ea8-08df56c78926
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|10067099003|261021123027099003|38070700021|261022105027099003|56012099006|261021121427099003|261009223027099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|18002099003|22082099003|11063799006|4143699003;
-x-microsoft-antispam-message-info:
- oL0zjerEY1j5eMQ+nT5dc+Q6/0ZsqWz456egizIIDt/4PmpDSij+HWgb/lKwTfun4mzM6SIpfydALfDWYysO8cW8/CSrg8x8lfyzd7CCOUfiyvdIhb1hw90jWxlw+etBM4+2s1yDoUcjz9eTc4Y6nXZxJv6az7h1Gpk4Rz40B7Wq7H+p1AqjdvqFtbcY1tgKubrzVlMiQFiWC7rk/V3GSDOCzj9P3rTzytUuJ97tED9dusBI0TjMkiO5tB3Turl/1jlI7V2GP+gm1djphbuwU6zL68YjCsH70+L/hJI0YND22jGU35xya9q5Pk1uPAteHZ1vOGLdJ4Hc+Exm7MzQQPRBSlwXS6/lX7ZkbJOvYhFXjQzogbUFVrnSpskE8Lw+s/K8N4HOZz052j2VFqfPC64PcoPek4C3AHfB2D2Ie3J92AsBa9SwzGM/vqVp9HLsR5ARBE+t/kARBEjZ73oGyi6uPDwzLAmnOHj2v6ToiN2JB505w8szY4ctheFcc+ez0123e33Hcf4Df96eLtjpIWIrts4l20bMUD/wOl2ugiXlLHEmNeUK9bJnUAzceHO9q+GSgwR7ocjZGAkAptybpc8SS7A1mh0K+Xcmu6meAUQ8mld2UjTCsWD38BWKGb+OkieDn2zfhad5WayVUbs+qf4uJvWvFcCsS+PfR/oFlK6SHgRul9FUca+o4NS526GcJWTXJsliV3zmwm6iUnnYys1J0vMrGAXTe/ALOqbBR9E=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB9030.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(10067099003)(261021123027099003)(38070700021)(261022105027099003)(56012099006)(261021121427099003)(261009223027099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?2/JSy5NNHi0nsZHBP3i74rK3xZK6BzllHP4WXq9s/1pTltAaPfgCCx2Jb0wr?=
- =?us-ascii?Q?mnImj61cJ8Csno0MKAesxE/nBTuEsrvDVspTgghqk2N3KgkZxng95bDgel4p?=
- =?us-ascii?Q?abbW1G7/tCKhsGeIDil0T1HLw2utRjtYu57Tqfke4ad5xXeNFf1bGIhvZgpt?=
- =?us-ascii?Q?nj14Q57iMeUxRPVk8iWTgMs8LieE45c4SjJ3K8zmMAHA274SnDln0Vi1Po0b?=
- =?us-ascii?Q?vQvpt4BFeGWO6dMLT7Jh+3K3eIzlCCAbqQhyR01qC+YGRIEBq0mRvFH4ibDz?=
- =?us-ascii?Q?HWjtuhzAzSFeU0xvifgaX8dXGPHLHTsZaC+7VT+bl6z+YUqlvdb+afeDW/Ua?=
- =?us-ascii?Q?6ofaZ/K/KG+ZXiosb9VSE8iAJyeY/gR9Avtu70AQUukjI5HIwxhLD/zlMrPs?=
- =?us-ascii?Q?sClDyZgBfAKeyNX7hScPQhr1LLVFRZqOdzsaxsKyYZossLmvmDaIwAqtbtLs?=
- =?us-ascii?Q?3bY9R9DD0r5rfaY3a9ANuX9u0/1AJ8E+I/blQkuLE/fjk6X5tUQ/7fymH83n?=
- =?us-ascii?Q?Nemer+3/rCUx2rCT0km6hZV5DKAXyy/nXD51qTSraCj7/47QzOLDjmk1kL8h?=
- =?us-ascii?Q?x1GVXM7H3TNtS7LNQ6EShnu8aR7PdLa5Vs/ixe6RpQGinU1rOJwpHtEpU+6o?=
- =?us-ascii?Q?YKnIAJfICIItDDd0gqlhCBU7Nvt2NFun5A/CwIGjy3hAk6mi5FbLlcyqv/Ga?=
- =?us-ascii?Q?ewZX2i/7fvLIItnBU0fWDygkftpZyBfmXH6PZJf20b3x0LjdJmgNtSUcOF4N?=
- =?us-ascii?Q?/xxdJ0hkvTdBvm6y4krOTF5JNWID5nctxuZhHDYC4ciBjBffZI5+y4EvwplU?=
- =?us-ascii?Q?P2Rszx2iwxN4yiJinqxT1dHb4FUq8wT1L03Hkq7G2cVLnPxk6gT8iQ28ATYd?=
- =?us-ascii?Q?/xH8ECT8OdOmEVTwS2YETSswHEqV5WTgA3dkWMvUTjwi2BS0cYVBx0PxsAKC?=
- =?us-ascii?Q?OJMADfkpP3XUfFRvMF+9PfVlTKmof5Gwn2Yp+Q7Rg3hd1fbo/9MTudUmOfM4?=
- =?us-ascii?Q?1h0PemkeUw1zDzzJxkibe+TOmWGAZt8T6Ln75S3AmJMeIFSgfCQTQD2r7tJC?=
- =?us-ascii?Q?uC2rtWsXlQvyOJz37vzIyWAwXzdSeKWXLa+ZrnHG29RlPMzB2vCuKKGnzoEG?=
- =?us-ascii?Q?cnsOQ73R/8KkGGYLDdTw+VTEoq+rjeFw6eAQGPwbXMyblA+zyYzUA2bU4+To?=
- =?us-ascii?Q?vNPVMgaWQQETRhFdI3E/9L+DG2h9Zf7ZA/a2qp6PRKy6R/wKGXzNwZWy0qcq?=
- =?us-ascii?Q?d1TcLlmYcwZvpaH+zhjhPxDcajFw5YY2IBy8/K4O9UxcwEBwDjupYn0Tly5c?=
- =?us-ascii?Q?qqj1euSfAiRhEJ9X+lfqPlIwdjdNoj1JfUufc+l4rAU0o7BRen5Vv6/pLRi7?=
- =?us-ascii?Q?d84W4PH3TXITC2qlEOyhudwOKVFwA9Jl7dfhk3MlbOFi6eEQ0Ne4F2Yy4Fj+?=
- =?us-ascii?Q?/SLg/6JmhaW7R97YwETZBW4QtLjez9yVIuzypSIs7mN0yI5Yd6GcGyVj7oqj?=
- =?us-ascii?Q?1aQvravBsHND38W7Ls6lUqflNeDiZijkV8FZcpJLcJRs74ynHYcglS0fZDM9?=
- =?us-ascii?Q?kPSlyhGHxNRBsodNHrtmmCyV7mGa1xY8S8XZsJuZQwUA8zsGqWr/wNEx2VJq?=
- =?us-ascii?Q?y/6DwsX7OAx997JLLtpaVtI38m6PWEEMQ0VrTdpYHyalGWzH7/04cwFMOmag?=
- =?us-ascii?Q?CVzSPo44uhavA29dpaV+IUYs1g1umfT55Pxj0yz6aeY6HJFV?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Edr7R4Dl
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so16763115e9.2
+        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 06:13:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796912019; x=1797516819; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gP7+LxNN3qsYOOcXTRXihwKaclhAGSLEYaR9p8MTeXc=;
+        b=Edr7R4DlD1JWujiA77dsOWU3AerU0bBA9ls0cON1iAFuhjC0NeRcQAukAzpTHP0P91
+         o23DE1K/YZf1AGcU5oCGW2nPurIHlqdkUB4LhSa6n9jxX/n8yGc68pwWnoWbt7xizvp7
+         KquCrYt6696Z+uiMGLeN9UGykkeuFFdXauERgglkAczSEwbZbk+/eQlUHGvbnZ1zqoOE
+         kcGXEFid/o2Abfw1/JHYKB3BjaF8hwjG/3VKKF+KIXbC+8WxmSEMc3mhWr9bf9OJKFKh
+         yojDfTsd47Bod30vML24pK4h8ygy3rc4YrkHDo18HZ/sXSRBWXA7XirjUeBlb+BSdBPu
+         jTeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796912019; x=1797516819;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gP7+LxNN3qsYOOcXTRXihwKaclhAGSLEYaR9p8MTeXc=;
+        b=kbxNB9IWYLy/UBsNlxAaDzn3A0/uujGZAVE9QXdUQr66TPC+LlA84coY/Z8OAHXiEy
+         ZyCSPza4L+07ONWk9uuoJuEQjSX1y/XAzsQT3A9WXGFoy55GK1OSzDhMfpM3TJ/E8Jqb
+         4TXvy57bee7Vq8h43XMcWoYlG4gBZaTw+wJ5tr9X19Oag9ANl6sh1y/lRNOBdTOLkR7e
+         3vyLB8E00FC7p1kV5TnQ276VSbiH89/LQE+LMZB6mo/XCJoonKqFCsIWLfKofEc1btka
+         gJam+yemQzgb8d8olgpILa7s8lGdwCvVqhLnCChfj2BvDggkSTdKzKxIqSol1v7YbsDk
+         S37w==
+X-Forwarded-Encrypted: i=1; AL+hErHG6PNylC86why7akNO7oTwgQYKJyA56ZCZOh+kuge2f3ZvBcHEXGBxVV/Tz7rTI8clJpQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ZiPUiCDVM4JDAenpHYPk3oCxF54allijIZw+eXp1wvKHUSXUI
+	4Z4KZNaDekCUCRTRUZtyrm1vVWzjb7g1wW8zRbtM9APu9GSnTQR2i14O
+X-Gm-Gg: AZFdTZf0hQh6Qcz9Z7X3fK+9mGb+59S3ZVzPfVUzoFUPwC6F20AgNend9p3MG9IjQzR
+	gTFGGgdiMChVarQfXGr0BacUsoI01b1FLU3VffrvSvKOTGPaWVrLyEZr/ETrOj4aP9Kere/X/KT
+	DlI+7bxKe7KaXpyE0i5BQ+BpfGfiTMJUJNV0EgQkHD1BOF7v2e7tmU05/XcMxF3ELmafDpi1H07
+	OH9jqCZUuuSeJWvPZKgjI4jYaMmQsrkU5YpDeG0dSFweOuEAfqL26OC8ev+zrW8WkNfN5wrQi5Q
+	2DS22GxwmiCfqQZDbSqrS8t29mS7SkkvK7/T+nXB93+dBIsKNwVGkWvrDNNh5awoMW6pZAEuM2S
+	ljDhw5ZtMTsIHQX+n2s1SivFpdWJRC0KAwe7XU/TcCp6gXQpQdqzsj4p/O1IDmlM43HOptWiOTn
+	D98mTscG5jFMKha8RcsJAZiiQmKXE5lbuRBK75242guD682CSWneNfgjjTPOlbEqpFJ7Qa7PWXF
+	YU92H+QJFSE8NRXOmtm2FVJRRAaPH+pcnaudUeTC9ygnZ/o5mFGjlQtqeVOQy0/5YdcpK1fwvWU
+	nWVh5EWz6+19bCNpwm8GntcIG7ovYjSaGOGUsKGweXqLbTM1AtJlGySsSKSfIG/bkZrw9BBFcXr
+	161sO0f2xmKwXXXntKFFOrChRxq7d
+X-Received: by 2002:a05:600c:17d5:b0:4bb:665c:a078 with SMTP id 5b1f17b1804b1-4bc0ed373ffmr81204545e9.28.1796912018769;
+        Thu, 10 Dec 2026 06:13:38 -0800 (PST)
+Received: from PKL-HASEEBA-LT.. ([223.123.15.109])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1ab0f803sm26137395e9.3.2026.12.10.06.13.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:13:38 -0800 (PST)
+From: Haseeb Ashraf <haseebashraf091@gmail.com>
+To: maz@kernel.org,
+	Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev
+Cc: Haseeb Ashraf <haseeb.ashraf@siemens.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH 0/5] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+Date: Thu, 10 Dec 2026 19:13:23 +0500
+Message-ID: <cover.1796901286.git.haseeb.ashraf@siemens.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -146,139 +114,120 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB9030.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fc5aa7d9-1796-4930-0ea8-08df56c78926
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 14:11:50.8145
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Vz9XFNwTJGFOsMqtkenb3uVNo3UtF9bj7XRxMPt5Sy6EkmQvKV6vi3v8h0enMDZGn+rmWTOY5C8X0I+yjTADiQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPFDF5E260D0
+Content-Transfer-Encoding: 8bit
+
+From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
+
+AmpereOne AC04 and AC04_1 r0p0 (Ampere erratum AC04_CPU_14) can invert
+the timer condition when the compare value is 2^63 or more counts away
+from the counter. A guest that enables its virtual timer with CVAL set
+to all ones, which some guests (QNX) do to leave a timer unused, then
+gets an interrupt that never goes away. The guest writes the hardware
+registers directly, so KVM cannot correct this when it restores the
+timer state. Ampere's workaround is for software to keep the programmed
+CVAL within 2^63 counts of the counter.
+
+On affected CPUs that have FEAT_ECV, patch 2 makes KVM the only writer
+of the hardware timer registers:
+
+ - CNT{P,V}_{CTL,CVAL,TVAL}_EL0 are trapped in all contexts, and the
+   guest's CVAL is kept in the vcpu. Guests read back what they wrote;
+   ISTATUS is worked out from the guest's CVAL and counter.
+ - The hardware is programmed with timer_hw_cval(): the guest's CVAL if
+   it is at most 2^63 - 1 counts ahead of the counter, else the counter
+   plus 2^63 - 1, and the counter itself for an expired timer.
+ - The value is derived again on every vcpu load and trapped access.
+   It stays valid for 2^63 - 1 counts, but not across a counter wrap.
+   The hardware cannot evaluate such a timer.
+ - CNTPOFF_EL2 is not used on affected CPUs.
+
+Without FEAT_ECV the virtual timer registers cannot be trapped. KVM
+then prints a warning and the guest timers remain affected.
+
+Patch 1 is needed by a vcpu that blocks with such a deadline: the
+cycles to nanoseconds conversion of its background timer overflows for
+a deadline like UINT64_MAX. It is a fix on its own. Patch 3 adds KUnit
+tests for it and for timer_hw_cval(). Patches 4 and 5 add KVM selftests
+for far away deadlines, and for the virtual timer offset and an L2
+timer in a guest hypervisor. These test patches (3-5) are optional;
+patches 1 and 2 provide the fix and workaround.
+
+Testing
+
+The series is posted against v7.4-rc6. None of the runtime testing
+below was done on that base: it used 6.18.29 with commit 49930b1b557c ("KVM: arm64: timers: Compute an offset-applied CVAL from the current count") backported,
+which this series relies on. That commit is already in the base.
+
+Build, on the posted base:
+
+ - An arm64 kernel with KVM and the timer KUnit tests was cross-built.
+   Both KUnit cases passed under QEMU.
+
+Runtime, on AmpereOne with 6.18.29 and the backport above:
+
+QNX was chosen for correctness testing because it programs CVAL to
+all ones, triggering the erratum.
+
+ - A bare-metal L2 test that enables the virtual timer with an all-ones
+   CVAL stalled without the workaround. With the 2^63 - 1 limit it
+   passed 10/10 runs, using the QNX hypervisor as L1. In the same setup
+   an L2 QNX guest passed 20 rounds of sleep, periodic timer and
+   timeout tests on each vCPU. The originally reported QNX failures at
+   L1 and L2 were also reported resolved. Timer checks passed again on
+   an existing two-vCPU L2 QNX guest. A further L2 probe checked all-ones
+   and deadlines around 2^63, including reads bracketing the crossing:
+   CVAL read back and ISTATUS remained clear.
+ - hello_el2 and arch_timer_edge_cases, built from the running
+   6.18.29+5 kernel's source package, passed.
+
+Performance
+
+Xen as L1 with Linux Dom0 and DomU as L2 guests was chosen to measure
+the workaround's impact on normal Linux workloads, which do not
+normally program CVAL to all ones.
+
+The A/B runs below used an earlier revision, believed to limit the
+distance to 2^62 counts on both sides; the compiled limit was not
+checked. Host: AmpereOne with KVM nested virtualization (VHE+NV2), Xen
+as L1, and Linux Dom0 and DomU, both L2 from KVM's point of view. The
+workload was a synthetic 1 kHz clock_nanosleep loop, plus idle and
+CPU-bound controls. There were three runs per kernel.
+
+ - Median wakeup latency: +8.2 us (+5.7%) in Dom0 and +8.9 us (+7.2%)
+   in DomU. The 99th percentile: +5.2% and +6.2%. No wakeup took longer
+   than 1 ms.
+ - CPU-bound throughput: -0.14% and -0.12%. Idle CPU use was low.
+ - VM-wide exits per second, counted in separate instrumented runs,
+   rose by 20% to 38% (33,060 to 44,099 per second in the Dom0 1 kHz
+   run). The counter covers all vCPUs of the L0 VM, so it is not
+   specific to timer accesses or to one guest. An increase is expected
+   from the added trapping.
+
+Haseeb Ashraf (5):
+  KVM: arm64: timer: Make the cycles to ns conversion overflow safe
+  KVM: arm64: timer: Work around AmpereOne AC04_CPU_14
+  KVM: arm64: timer: Add KUnit tests for timer helpers
+  KVM: selftests: arm64: Test far away timer deadlines
+  KVM: selftests: arm64: Test the nested vtimer offset and an L2 timer
+
+ Documentation/arch/arm64/silicon-errata.rst   |   2 +
+ arch/arm64/Kconfig                            |  21 +++
+ arch/arm64/include/asm/sysreg.h               |   3 +
+ arch/arm64/kernel/cpu_errata.c                |  15 ++
+ arch/arm64/kvm/Kconfig                        |  12 ++
+ arch/arm64/kvm/arch_timer.c                   | 157 +++++++++++++++--
+ arch/arm64/kvm/hyp/nvhe/sys_regs.c            |   3 +
+ arch/arm64/kvm/hyp/nvhe/timer-sr.c            |   4 +
+ arch/arm64/kvm/hyp/vhe/switch.c               |  11 ++
+ arch/arm64/kvm/sys_regs.c                     |   6 +
+ arch/arm64/tools/cpucaps                      |   1 +
+ include/kvm/arm_arch_timer.h                  |  37 +++-
+ .../kvm/arm64/arch_timer_edge_cases.c         |  99 +++++++++++
+ tools/testing/selftests/kvm/arm64/hello_el2.c | 160 +++++++++++++++++-
+ 14 files changed, 513 insertions(+), 18 deletions(-)
 
 
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.43.0
 
-> -----Original Message-----
-> From: Richard Cheng <icheng@nvidia.com>
-> Sent: Wednesday, December 9, 2026 2:47 PM
-> To: Manish Honap <mhonap@nvidia.com>
-> Cc: alex@shazbot.org; Ankit Agrawal <ankita@nvidia.com>;
-> satyanarayana.k.v.p@intel.com; Krishnakant Jaju <kjaju@nvidia.com>;
-> kvm@vger.kernel.org; linux-cxl@vger.kernel.org
-> Subject: Re: [PATCH v2 2/2] vfio/pci: Make the CXL DVSECs read-only
->=20
-> On Sun, Dec 06, 2026 at 06:06:37PM +0800, mhonap@nvidia.com wrote:
-> > From: Manish Honap <mhonap@nvidia.com>
-> >
-> > Since commit 6467d0740a2b ("vfio/pci: Add DVSEC PCI Extended Config
-> > Capability to user visible list."), user writes to every DVSEC reach
-> > the device. Every CXL device has the PCIe DVSEC for CXL Devices (CXL
-> > r4.0 Table 8-2), whether it supports CXL.cache, CXL.mem or both.
-> >
-> > In it the user can:
-> > - clear Cache_Enable or Mem_Enable (sec 8.1.3.2),
-> > - start a CXL Reset
-> > - cache write back and invalidation the host does not know about
-> >   (sec 8.1.3.4)
-> > - set CONFIG_LOCK, which only a Conventional Reset clears (sec
-> > 8.1.3.6)
-> > - optional Test Capability DVSEC has writable fields too (sec 14.16.1)
-> >
-> > vfio-pci gives the user no CXL.cache or CXL.mem resources. Drop writes
-> > to every DVSEC with the CXL vendor ID in the DVSEC writefn. Map at
-> > least up to the vendor ID of a DVSEC that reports a shorter length, so
-> > that the vendor ID is in vconfig. Reads still return the device values.
-> >
-> > Fixes: 6467d0740a2b ("vfio/pci: Add DVSEC PCI Extended Config
-> > Capability to user visible list.")
-> > Cc: Ankit Agrawal <ankita@nvidia.com>
-> > Signed-off-by: Manish Honap <mhonap@nvidia.com>
-> > ---
-> >  drivers/vfio/pci/vfio_pci_config.c | 24 +++++++++++++++++++++++-
-> >  1 file changed, 23 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/vfio/pci/vfio_pci_config.c
-> > b/drivers/vfio/pci/vfio_pci_config.c
-> > index 7eb174b6d5fc..44494b33ebab 100644
-> > --- a/drivers/vfio/pci/vfio_pci_config.c
-> > +++ b/drivers/vfio/pci/vfio_pci_config.c
-> > @@ -283,6 +283,24 @@ static int vfio_raw_config_write(struct
-> vfio_pci_core_device *vdev, int pos,
-> >  	return count;
-> >  }
-> >
-> > +static int vfio_dvsec_config_write(struct vfio_pci_core_device *vdev, =
-int
-> pos,
-> > +				   int count, struct perm_bits *perm,
-> > +				   int offset, __le32 val)
-> > +{
-> > +	int start =3D pos - offset;
-> > +
-> > +	/*
-> > +	 * Writes to CXL DVSECs can disable CXL.mem or CXL.cache, start a CXL
-> > +	 * Reset or set CONFIG_LOCK (CXL r4.0 sec 8.1.3); vfio-pci does not
-> > +	 * track this.
-> > +	 */
-> > +	if (le16_to_cpu(*(__le16 *)&vdev->vconfig[start +
-> PCI_DVSEC_HEADER1]) =3D=3D
-> > +	    PCI_VENDOR_ID_CXL)
-> > +		return count;
-> > +
-> > +	return vfio_raw_config_write(vdev, pos, count, perm, offset, val); }
-> > +
-> >  static int vfio_raw_config_read(struct vfio_pci_core_device *vdev, int=
- pos,
-> >  				int count, struct perm_bits *perm,
-> >  				int offset, __le32 *val)
-> > @@ -1121,7 +1139,7 @@ int __init vfio_pci_init_perm_bits(void)
-> >  	ret |=3D
-> init_pci_ext_cap_err_perm(&ecap_perms[PCI_EXT_CAP_ID_ERR]);
-> >  	ret |=3D
-> init_pci_ext_cap_pwr_perm(&ecap_perms[PCI_EXT_CAP_ID_PWR]);
-> >  	ecap_perms[PCI_EXT_CAP_ID_VNDR].writefn =3D vfio_raw_config_write;
-> > -	ecap_perms[PCI_EXT_CAP_ID_DVSEC].writefn =3D
-> vfio_raw_config_write;
-> > +	ecap_perms[PCI_EXT_CAP_ID_DVSEC].writefn =3D
-> vfio_dvsec_config_write;
-> >
-> >  	if (ret)
-> >  		vfio_pci_uninit_perm_bits();
-> > @@ -1709,6 +1727,10 @@ static int vfio_ecap_init(struct
-> > vfio_pci_core_device *vdev)
-> >
-> >  		len =3D max(len, PCI_CAP_SIZEOF);
-> >
-> > +		/* vfio_dvsec_config_write() reads the vendor ID from vconfig
-> */
-> > +		if ((u8)ecap =3D=3D PCI_EXT_CAP_ID_DVSEC)
-> > +			len =3D max(len, PCI_DVSEC_HEADER1 + 2);
-> > +
-> >  		for (i =3D 0; i < len; i++) {
-> >  			if (likely(map[epos + i] =3D=3D PCI_CAP_ID_INVALID))
-> >  				continue;
-> > --
-> > 2.53.0
-> >
-> >
->=20
-> No objection to this, just wonder if silently drop is what we expect ?
-> If the write operation is explicitly raise shouldn't it get warning messa=
-ge ?
-
-I would like to keep it silent. vfio-pci drops writes to read-only and
-virtualized config bits without a message in other parts of the vfio code.
-
-Also, I think, adding a log in this path will require a rate-limit. If ther=
-e is no
-issue from Alex, I think we can add a pci_info_once() in writefn.
-
-Thanks,
-Manish
-
->=20
-> Best regards,
-> Richard Cheng.
->=20
