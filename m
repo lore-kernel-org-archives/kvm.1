@@ -1,97 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891722;
-	b=yexRdez7JXYGuhgvKsCU1J/Z6gt5gnrFNMR2UfQz56xJTqelutb83TzUj7NmLJ+gtSvy
-	 U25nau82+pf+70ajrwcKFoZ+b73c0B6LqFXgaUYxv03UBq/yclACQVmfvdq/d1/K4YyNb
-	 dusQjl+bTDuWp75x0Ck1lDeZqLMbJCfAcQ4+VkqSZGfLwOgtCVngKZCoJ0Um5SZI5OJ0M
-	 3C9TBhKd8L38qdzRMGRCJ6FlAyUgckYu6IPmUSpJGtEcxlkaiQIDow8Kdi1pSBtPkHub3
-	 BQ8t/H+ooROAdqZvRaClGRMA1FxdKjXguRoyzttLc1X+AANyqy9eSSzz5/1GXrB/5GA==
+	t=1796891724;
+	b=hem3HWgXnvy5IDMTiFTYwspp6smHj7GLXUpuKCqoPPQbc8iytBpV/+1tgrakG0Fm5cD9
+	 m2ZYn4urMG9vZIO4MMhyoYZOSbESVhS/dcITP/j69I5fp5kAyVOW1T/APNqn+r1zKYpyS
+	 Ne44ZdxfaqdJ3Fiu+lVNK0Z1Xe4tu4Fnj0irh97NLEFltoEIECnEDMlZg6PqBv66zTdqK
+	 uCWLQVeE3KhKdtyRhzCd1MDd9y9cL0o9lu753Qy8AQI2LrpFAVrBfDHeidkwmbHOuD/kL
+	 hTkHJ9ayhukSm/FjOHT+8qJhNrVgDPCDWApwtxY4ZdMv25IK97p80SoJiJab/YxBuNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891722;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Hg1PopiEPpcoRnqN+KOOsEuxXffxed/emU9wgg+W8II=;
-	b=XMaHF5BVgiEiwK8W+YJIaQWqVczACxU4Zucq6Ok1g/MiKgd2JbB6OGXzxK6N/9zjS4wl
-	 Yir0pcNgM0uPhUaP+snHBkDyTPowvlNG0oai9yAUbsoHW4KtmngdqEN2gNgRJch3MVJNL
-	 oPMRBsuIWqcC3gPi6Pgn0KdJ/ISTDHkMHO/TRF/OYwISrc4nsEtvyTPdDYGwuJI7DfGAx
-	 EUENjQvFgyzZl1cq1X445Kv3nCPAa8xrMrcghqe3wpILsVPeCVBQGiRospME/ZCpxiXaX
-	 Hi6/86lLz+Z2vAAW6o182Pjvdc3r9F60bQQx0pUfGttW6mOeWRsDnuYgopSB6bxo+Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891724;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=bmeArr1QhWThBL7QN9Y8ElBcgLXKUD+LhBBZyn7fKEc=;
+	b=bCKw/e+MAWIf/+XTet4LFYIsZCH4jLSLFiynLY8zSdCLGX40rXHlcsixaXC72xps0Vq2
+	 JGoi6D8r9+uzH7wcQA66NiPrOZc9MfVvrz7U1+ToHiH94IAA3tXr8HDDIqVF+rysJz+TN
+	 HNEiihIs+zPPLMWCvOLpRt43Z1KPtpYJ1aBAiH+kBYx5glxv80NjS8kkxCiFp05DSYeI7
+	 jV7VuSVMLYfRluFOvoBckBkCv1gCEt6f5YAGTKHrChevWGahDPakxbUdWPN71lRItDurF
+	 tAHXgruAS1O/x8/jwzqudCIBxmc9HnP2rddqLHWu5IKqIdQaeNf2KECD7zC1Ckzdqcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fnJvgvkC;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Itni712W;
+	arc=none smtp.remote-ip=91.218.175.129
+Received: from mta0.migadu.com (out-129.mta0.migadu.com [91.218.175.129])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 214E4606A31A;
-	Thu, 10 Dec 2026 08:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 214E4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5936606A327
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 08:35:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5936606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fnJvgvkC
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9NMCnT1847725;
-	Thu, 10 Dec 2026 08:35:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=Hg1PopiEPpcoRnqN+KOOsEuxXffxed
-	/emU9wgg+W8II=; b=fnJvgvkC8ikqCUGoxvIk5hrMiVWY0Q6JhyOijW5EVEKORt
-	hu8k9JEaveLsjhIsC86XWs4hJ+o/lNpbatuoIwbYVQH9POahdsvNWZ1Dg96agS8y
-	oQNAg22zvK8cd86gnjVY0A35qEG8BFI/FDl+pxh1wmV22JVDm+C0qplr693xRsAT
-	8+t0EorwjOSnd7qdh4kWUS1wk7QMHTnbC/bCssJ7+DYMblVDIh1G1RaBZDTa4rBo
-	TTn9T0FgJHnNZSsWiGFamUgBPLFFKdU/olouifGKuJwh6SeyUwMrTyxCcjMwDw2C
-	vyTh5T899ZTprZlk48oSjJVPENE89VFJFPwCePqA==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9r08y1-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 08:35:19 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7A9vp1052832;
-	Thu, 10 Dec 2026 08:35:19 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6d0wh-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 08:35:19 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BA8ZHtt24379990
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 08:35:17 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B8EF858066;
-	Thu, 10 Dec 2026 08:35:17 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 48BD558052;
-	Thu, 10 Dec 2026 08:35:15 +0000 (GMT)
-Received: from li-008a6a4c-3549-11b2-a85c-c5cc2836eea2.ibm.com (unknown [9.87.134.87])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Thu, 10 Dec 2026 08:35:15 +0000 (GMT)
-Date: Thu, 10 Dec 2026 09:35:12 +0100
-From: Alexander Gordeev <agordeev@linux.ibm.com>
-To: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Janosch Frank <frankja@linux.ibm.com>,
-        Claudio Imbrenda <imbrenda@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        KVM <kvm@vger.kernel.org>, linux-s390 <linux-s390@vger.kernel.org>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        David Hildenbrand <david@kernel.org>,
-        Steffen Eiden <seiden@linux.ibm.com>,
-        Andreas Grapentin <gra@linux.ibm.com>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>
-Subject: Re: [PATCH v2 1/1] s390/perf: Do not dereference cpum_sf sample
- register
-Message-ID: <161fdfaf-ef67-4179-a4ac-8567cd44d99c-agordeev@linux.ibm.com>
-References: <20261209134053.231684-1-borntraeger@linux.ibm.com>
- <002c5063-4882-4c79-b201-fa7c456f14b6@linux.ibm.com>
- <26e18341-ef8f-41b2-b9f7-b15446725880-agordeev@linux.ibm.com>
- <a7a76962-58c5-46c3-a1b4-526a25ef4d13@linux.ibm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Itni712W
+X-Envelope-To: kvm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=bwr+vCZYyb12UIsKNW17hmyWbq3RF4Jmm3E+QAsbRnc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796891720; v=1; x=1797496520;
+ b=Itni712WJ6s36RnQZZtFtJX1Jj8GTmd7Xe+lok5/AFoIoJKMax1Ro9Qn8j2JkzRLbvqUFo6z
+ s+egGz6e+vN7F9vvs5uiKWeYwYTWrLzTqODp3tDibDgmQmeoasR6oR3EKD2xvak8cBIaHaKK6+K
+ Io/V7jVVYOVVfa24UPw1/Nus=
+X-Envelope-To: kvm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id aceabb657a3f6c6d;
+	Thu, 10 Dec 2026 08:35:18 +0000
+X-Mizu-Trace-ID: aceabb657a3f6c6d
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Will Deacon <will@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Quentin Perret <qperret@google.com>,
+	=?UTF-8?q?=C8=98tefania=20Ion?= <stefion@google.com>,
+	Mihai Moldovanu <mmol@google.com>,
+	Fuad Tabba <tabba@google.com>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 00/18] KVM: arm64: selftests: Tests for protected VMs
+Date: Thu, 10 Dec 2026 08:34:55 +0000
+Message-ID: <20261210083513.2257593-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -101,81 +80,107 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a7a76962-58c5-46c3-a1b4-526a25ef4d13@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: jYLlJTxqSZ1UKy7ArVxXmiOXj1WJZZET
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzMyBTYWx0ZWRfX/NEcVwcUSznX
- PMyyGJinZmHssI+RVbKTZv/pAgonFZfWsz8q39yfYwDJSg/GcuR9LunxVEej4IAnSe/8IKixdYu
- OR0Tle1qC+pVocu4aiTvO0ySR6xxJHZUvnoMlgkNkKnKY01JW6DwbT5Yc21ETeQ+fV9yztx75y7
- 4oyrsf3czcjSA4bdCqKm+kRdDwpi4s5/FesfaV2dz0apoffVve18yojR9G5ByPFl2IMCSVzl6WI
- XLB2Y3fdCp3gunvggvj0se94m3Pgh+Sn1832ZMb2V+o2Wt8Ax7uiaNs1qfE/rY2V631Nj2Yp+nZ
- cLYnqexAHZsenbsqbAWep3frbCPxrHNC5cdE11COEE5Ku8ys6nO6/tCtotvoCAENVMmZkJHQvp3
- n78tjA4mAaElrL5EFuY+EzoZr5UfvefXIIRu0b6CJdRcLeMkCvYdHYuumKFSl4+gAKaJXrByCwu
- Z81cgXYFM01VWPsZNpA==
-X-Proofpoint-ORIG-GUID: jYLlJTxqSZ1UKy7ArVxXmiOXj1WJZZET
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzMyBTYWx0ZWRfX7Hh1wpTZba+e
- 8ud4eJm7kRkjcZa4smsSjHcBtLvXZcJNZhf22J8LyQRt0E562yyMFATaLxtUpM6w6gp5/3IXCG0
- aizaEb/1kN9xU9ccEEXpoGZn/V9VziA=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1a6448 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=_S4Lp6WPtOcLkUZuOGwA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100033
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 09:15:53PM +0100, Christian Borntraeger wrote:
-> 
-> Am 09.12.26 um 21:06 schrieb Alexander Gordeev:
-> > On Wed, Dec 09, 2026 at 02:42:02PM +0100, Christian Borntraeger wrote:
-> > > I forgot the cover letter
-> > > 
-> > > 
-> > > Fix cpumf_sf corner case
-> > > 
-> > > This was detected when doing the arm on s390 support. There is a corner
-> > > case with hardware sampling and virtualization exit. This can result in
-> > > a wrong sample (normal kernel config) or a kernel crash (debug kernel
-> > > with prefix mapped at an address != 0).
-> > > 
-> > > Heiko, Alexander, Vasily,
-> > > 
-> > > There is a small conflict with
-> > > https://git.kernel.org/pub/scm/linux/kernel/git/kvms390/linux.git/commit/?h=next&id=467dd748916e3ea16dd7a465c6330004cf27e55d
-> > > s390/perf: Recognize SAE guests
-> > > 
-> > > so we either run this via the kvms390 tree, wait after the merge window
-> > > or communicate the fixup.
-> > 
-> > Is this the conflict resolution you see?
-> > 
-> > --- arch/s390/kernel/perf_event-conflict.c	2026-12-09 21:02:00.035910414 +0100
-> > +++ arch/s390/kernel/perf_event.c	2026-12-09 21:02:27.945383070 +0100
-> > @@ -63,11 +63,8 @@
-> >   static enum guest_type is_in_guest(struct pt_regs *regs)
-> >   {
-> > -<<<<<<< HEAD
-> > -=======
-> >   	if (user_mode(regs) || is_cpum_sf_sample(regs))
-> >   		return false;
-> > ->>>>>>> kvm
-> >   #if IS_ENABLED(CONFIG_KVM)
-> >   	if (user_mode(regs)) <-----
-> No, its basically moving the 2nd condition to this line.
+Hi folks,
 
-Ah, of course ;)
+Changes since v2 [1]:
+  - Debug cases no longer skip, and SVE cases skip only on a host
+    without SVE, now that protected VMs support both [2].
+  - Various fixes.
+  - Collected Tested-by from Ștefania and Mihai. (thanks!)
 
-I would prefer not to spray the perf_event.c changes and
-route it via the kvms390 tree then.
+This series adds selftests for protected VMs. A test skips on a host
+without pKVM, and a case skips where the host doesn't have the feature
+it tests, e.g., PtrAuth, SVE or hugetlb pages.
 
-> >   		return GUEST_TYPE_NONE;
+Each group of related features gets its own test, rather than cases in
+existing tests such as psci_test, hypercalls or set_id_regs. A
+protected guest has its own boot path, has to share the ucall pool
+before its first ucall, and gets the opposite result for many of those
+tests' checks.
 
-Thanks!
+The series is structured as follows:
+
+  01:     external_aborts: an abort injected before a vCPU's first run.
+  02-04:  Generic selftest changes: creating a protected VM, the pKVM
+          function IDs and the ucall pool's address.
+  05-06:  Protected-VM library: boot trampoline and helpers.
+  07-17:  The tests.
+  18:     MOPS, PIE, POE and FPMR checks in pkvm_id_regs.
+
+Tested on QEMU in protected mode, under hVHE and nVHE.
+
+Based on kvmarm/next (2d3be14a28820), which has the debug and SVE
+support [2].
+
+Cheers,
+/fuad
+
+[1] https://lore.kernel.org/all/20261109084854.840576-1-fuad.tabba@linux.dev/
+[2] https://lore.kernel.org/all/20261125153911.106793-1-fuad.tabba@linux.dev/
+
+Fuad Tabba (17):
+  KVM: arm64: selftests: Inject an abort before a vCPU's first run
+  KVM: selftests: Allow arm64 tests to create protected VMs
+  tools: arm-smccc: Add the pKVM memory sharing function IDs
+  KVM: selftests: Record the ucall pool's guest physical address
+  KVM: arm64: selftests: Add protected-VM library helpers
+  KVM: arm64: selftests: Add pkvm_host_abi host-interface test
+  KVM: arm64: selftests: Add pkvm_psci multi-vCPU PSCI test
+  KVM: arm64: selftests: Add pkvm_mem_share hypercall test
+  KVM: arm64: selftests: Add pkvm_smccc hypercall test
+  KVM: arm64: selftests: Add pkvm_id_regs register and trap test
+  KVM: arm64: selftests: Add pkvm_vcpu_regs register-state test
+  KVM: arm64: selftests: Add pkvm_irq interrupt test
+  KVM: arm64: selftests: Add pkvm_isolation host-access test
+  KVM: arm64: selftests: Add pkvm_lifecycle teardown test
+  KVM: arm64: selftests: Add pkvm_exceptions debug and SError test
+  KVM: arm64: selftests: Add pkvm_sve vector-length test
+  KVM: arm64: selftests: Check MOPS, PIE, POE and FPMR in a protected VM
+
+Will Deacon (1):
+  KVM: arm64: selftests: Add protected-VM boot trampoline
+
+ tools/include/linux/arm-smccc.h               |  22 +
+ tools/testing/selftests/kvm/Makefile.kvm      |  13 +
+ .../selftests/kvm/arm64/external_aborts.c     |  21 +
+ .../selftests/kvm/arm64/pkvm_exceptions.c     | 227 +++++++
+ .../selftests/kvm/arm64/pkvm_host_abi.c       | 435 ++++++++++++
+ .../selftests/kvm/arm64/pkvm_id_regs.c        | 351 ++++++++++
+ tools/testing/selftests/kvm/arm64/pkvm_irq.c  | 257 +++++++
+ .../selftests/kvm/arm64/pkvm_isolation.c      | 224 +++++++
+ .../selftests/kvm/arm64/pkvm_lifecycle.c      | 107 +++
+ .../selftests/kvm/arm64/pkvm_mem_share.c      | 392 +++++++++++
+ tools/testing/selftests/kvm/arm64/pkvm_psci.c | 625 ++++++++++++++++++
+ .../testing/selftests/kvm/arm64/pkvm_smccc.c  | 116 ++++
+ tools/testing/selftests/kvm/arm64/pkvm_sve.c  | 325 +++++++++
+ .../selftests/kvm/arm64/pkvm_vcpu_regs.c      | 204 ++++++
+ .../selftests/kvm/include/arm64/pkvm.h        |  90 +++
+ .../testing/selftests/kvm/include/kvm_util.h  |   1 +
+ tools/testing/selftests/kvm/lib/arm64/pkvm.c  | 254 +++++++
+ .../selftests/kvm/lib/arm64/pvm-entry.S       |  56 ++
+ tools/testing/selftests/kvm/lib/kvm_util.c    |   5 +-
+ .../testing/selftests/kvm/lib/ucall_common.c  |   1 +
+ 20 files changed, 3724 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_exceptions.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_host_abi.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_irq.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_isolation.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_mem_share.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_psci.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_smccc.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_sve.c
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_vcpu_regs.c
+ create mode 100644 tools/testing/selftests/kvm/include/arm64/pkvm.h
+ create mode 100644 tools/testing/selftests/kvm/lib/arm64/pkvm.c
+ create mode 100644 tools/testing/selftests/kvm/lib/arm64/pvm-entry.S
+
+
+base-commit: 2d3be14a288207e28386fccef2d5eae2dde8e082
+-- 
+2.47.3
+
