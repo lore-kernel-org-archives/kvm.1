@@ -1,63 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869956;
-	b=YmfNaoJNBS80Rgt+Rv97BjiGxI6/62OEY39qLBMA4H90aHUNm0VBqlKWGmvhxOJ1vzSu
-	 WIz5InWUUrCS7AaPBtvtEpNJQ4GMq6Ej47/VwzmypaDf/zu7R8N6iKMt7kgUfmGzDgnEA
-	 /oPPXUWzhPiselxgungjD7zLbLEsQWK3ppL3IpYHRVRuPWEmCsUIFglv29K0oUbVBPycv
-	 FCiCmHObXLrIzNgDWcR9Q2Ybd3/wghEw+VjhahdjzJpyUO1x+BT3Zi8mq7JSUD4TcmnjI
-	 oYAWdPnr14M3z47wWVv3JonKB23hdsMWkZSYjKvcBSSExEJbL7O2ji3BNrOImmYIeVA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869956;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=9mf7x3QD9VnSBcAF9+VBMeJInvG8JIJMfOXWVkL1mnc=;
-	b=sH0bQOu9VPduSF6zVfMtzYotqZpLQjyhLCq1cLpkd3fvge9cCiXTSR5tdEPicmG9aXJP
-	 SLxJQnc3TtOPAqKh8ZYQM35SFVOLsRW0ok3rPRaTAp35NVBB1rhmpp4SMelDiYVQ2hnl5
-	 3ewutSqQ09/taT/GA0xk2B/UdqyQIpn1EN0how3azwyoixNiuKrcOlyLQH37osC00eYMR
-	 obZPYY872d9tl2zWPpPezi9XrL72JCJ0CwXphkC2jODjnzx1mI1qLhbL/elIPb58vkKX1
-	 TzUBzEAtZtKgiN4q9dhBlrDyeXRx9oMNZpSUtsYwh1Nv/p/1on7R9Yfxt3B8sRp4kQw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=huawei.com;
-	spf=pass smtp.mailfrom=h-partners.com;
-	dkim=pass header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=kaa3+YXN;
-	arc=none smtp.remote-ip=113.46.200.223
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796877967;
+	b=tI4ZZvjO9Qz2zeCpSbQOxqr5zX25ZoT50K95Yq9at32wmwJRLbiHcjJv8Yp/sebEcTX5
+	 qbSv5HhUhMKkdPMWTSswksZ8oKzbs57Rum9pIQ72gIeolHuAFxVt7h6RmjrOqmOC5JyRy
+	 j3ZGb4633xdCZhcy08wnhNXivLCAtGtDsnfOOhjMSJdCKMS6ORV9v8UzDd5o9igVTczTN
+	 xulKLQMbWPibMGeHpcc+Roljobeb1r9VHVMROu1e3UsjAwbViHt87D5bpss5AKO13laf4
+	 scNJCM/adaIzD4KLi9t5WZYSIuxEy0a6uzPcT/3mDHy8IJmzooAdzckAy4JeY8TpYXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796877967;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2/pBeHzJFAw4K8UumYAb3WwhXI+gM1J3j3F3RfWe4ss=;
+	b=Xnav6s5zi5HJUcXLO4LAj5FLr3WDYl4Mqonl+z0BnqPoszL5CHJYyQnvJMxdW3V0lkS1
+	 gnPPczt/xnbruOz76d8Yb2zoRDgdHSCvzHyEqXNoX/UeTELIN+twumLc0RJ1g8aQqZScf
+	 oLEW9OpE3ZoifkkVV1xsGrh41RJPaOMRNli1qyNgm+U/qqZP32ML//o74WKzFydc/l7q6
+	 X3gxB/y2UryhtSPDwfUshvKfhFyBXMQXff41pCYV6s3Fo0BBmq4jnrE9nAQxOBLziMKrg
+	 qDRdPFiaCtXWxLsT5RZ3dKlEfuyLg7LltwuHekZzXgWuk9QS7FvB4pXpQGKYTyBBxHg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=h4dc4gKJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.68
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012068.outbound.protection.outlook.com [52.101.43.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C8B6606A329
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 02:32:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C8B6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=h-partners.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535A4606A325;
+	Thu, 10 Dec 2026 04:46:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 535A4606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=kaa3+YXN
-dkim-signature: v=1; a=rsa-sha256; d=h-partners.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=9mf7x3QD9VnSBcAF9+VBMeJInvG8JIJMfOXWVkL1mnc=;
-	b=kaa3+YXNJ+Mi+PSQBxsA0OHkX0MU8s8iI6myRECDJwd1lP+noYv9Tr03UqV87ky0WatUKczhf
-	dAl/iXwoffRARNPAChlyHCQeuTxKaMNgKTe+Ygl78dwR1GHc/ZEHydUYuFsEzfsx9xJ1OJdme8o
-	p5UsAXCt8WbHNiOcOakK4SU=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jlGsQ4b5GzmV6g;
-	Thu, 10 Dec 2026 10:30:50 +0800 (CST)
-Received: from whupemo200002.china.huawei.com (unknown [7.152.184.22])
-	by mail.maildlp.com (Postfix) with ESMTPS id 03D5A40563;
-	Thu, 10 Dec 2026 10:32:26 +0800 (CST)
-Received: from huawei.com (10.67.174.78) by whupemo200002.china.huawei.com
- (7.152.184.22) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 10:32:25 +0800
-From: Yi Yang <yiyang13@huawei.com>
-To: <pbonzini@redhat.com>, <seanjc@google.com>, <oupton@kernel.org>
-CC: <kvm@vger.kernel.org>, <lujialin4@huawei.com>, <yiyang13@huawei.com>
-Subject: [PATCH] KVM: debugfs: fix use-after-free in kvm_debugfs_release()
-Date: Thu, 10 Dec 2026 02:14:19 +0000
-Message-ID: <20261210021419.2232406-1-yiyang13@huawei.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=h4dc4gKJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ymaM6j0ar0OcdhHf5k90PBHAmjXsp0yy+QqfMgbOxmNU+ieys9U9i4vgUfFmipx/M90NmwIKyHkDEDvlfqho5SrJzblVkDes5nyuz66Ar05u1fZquN45eZ7z45ROH7Mo2ctxg2hLGjyRr0Ipk8esr2GvihxB3UYX/Z20O2HzQPxHevIFqOCL42uwBdqgteo+cEBIliyQJOUUASh44IXPswhxXZC4d2qFessOljQcIb70oDMl3Z0xCSd/LqxYYnElTD8D1WDLk1YkkBgxyMxBWYmBpdYwjA+k5eYV/j83oiCDHnOUFgAtqNiMSVNJRc/5gi4p1I+gxW/lA65iIcIpXw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2/pBeHzJFAw4K8UumYAb3WwhXI+gM1J3j3F3RfWe4ss=;
+ b=NoCnuu64n1FqzKZhZ2I/YVSrt4nlB2YcV2XQMKz5WTqVBOxA/X2ZkYVaeARthqnE8fE9LWjJJ9epGv59ZrkE+psCcMEtihKQaZRk7ZdeKFlJ+lK28HK9IYZJxY48iayiUeuKXkemYxwSMu4rjIQhxzvdYWYYrnR+mYeWJ+Ejb7/uvaTdGJFwhpyVWOUBU9pDaYoYgK3XyofJvUvyZP4dxOPGWighLR4RjUM83A3ZQUGXFjUcab3Kmz+MNXF7glo9sl3wtbg7clgTFR46Tgr40es8UVWvhSn/LyfVFBbwXCe7XcwTduzK2/inyx2KFaEyEZVXr3mwDpU8+oJZ1ODpZQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2/pBeHzJFAw4K8UumYAb3WwhXI+gM1J3j3F3RfWe4ss=;
+ b=h4dc4gKJjYiwCvr6eNdCpKw1mzVKrWhUkBHMLVclYwKqrQr4l7GDfCrTdaVJ9BjkaeelyRmCrXB6Ld5GXdAyCB3KJrJWK5bPSnpUBhaSB8HVQfKQzzyY4t3DDNploZYL7AKpyaVMN1PQBZ6NEnhqnXGvaFapf7LiFyPM10SS/greeqvVEp6w/Iqv9Bl+WNc7Ue771jp/SwEcwHbL/fcU2RBu/Hu3EKxqOJMGTU601klBC46raiNKtYc5ttjzL1+aG4dvCpCoZEUJBiVq97Fb3TcvavlpZyVQok19d4pm9nsIjDUbBnPD2bxlnPKiEtRTqHalOqMba8vsgIf1gpj96Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CY5PR12MB6549.namprd12.prod.outlook.com (2603:10b6:930:43::6)
+ by BY5PR12MB4322.namprd12.prod.outlook.com (2603:10b6:a03:20a::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
+ 2026 04:46:03 +0000
+Received: from CY5PR12MB6549.namprd12.prod.outlook.com
+ ([fe80::2cdd:a549:db13:202b]) by CY5PR12MB6549.namprd12.prod.outlook.com
+ ([fe80::2cdd:a549:db13:202b%5]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
+ 04:46:03 +0000
+Message-ID: <6225dbd3-433d-4cab-97cd-68d7b40d0fd8@nvidia.com>
+Date: Wed, 9 Dec 2026 23:45:55 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 4/4] rust: vfio: add PCI variant driver abstractions
+To: Danilo Krummrich <dakr@kernel.org>, Gary Guo <gary@garyguo.net>
+Cc: acourbot@nvidia.com, kvm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ nova-gpu@lists.linux.dev, linux-pci@vger.kernel.org, alex@shazbot.org,
+ jgg@nvidia.com, yishaih@nvidia.com, skolothumtho@nvidia.com,
+ kevin.tian@intel.com, airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org,
+ alex.gaynor@gmail.com, boqun.feng@gmail.com, bjorn3_gh@protonmail.com,
+ lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
+ tmgross@umich.edu, jhubbard@nvidia.com, ecourtney@nvidia.com,
+ cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com,
+ ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com,
+ targupta@nvidia.com, linux-kernel@vger.kernel.org, zhiwang@kernel.org,
+ zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com,
+ tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com,
+ kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org,
+ "Liam R. Howlett" <liam@infradead.org>, linux-mm@kvack.org,
+ Lorenzo Stoakes <ljs@kernel.org>
+References: <20261204041727.4021092-1-xinmengs@nvidia.com>
+ <20261204041727.4021092-5-xinmengs@nvidia.com>
+ <DNEJSKBMT41Y.3VPGE58EAZW8L@garyguo.net>
+ <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
+Content-Language: en-US
+From: Simon Song <xinmengs@nvidia.com>
+In-Reply-To: <DNELYPQW9PSO.R54RDG8332UH@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR03CA0167.namprd03.prod.outlook.com
+ (2603:10b6:a03:338::22) To CY5PR12MB6549.namprd12.prod.outlook.com
+ (2603:10b6:930:43::6)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -67,109 +113,131 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- whupemo200002.china.huawei.com (7.152.184.22)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6549:EE_|BY5PR12MB4322:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1aabaa33-57d9-4424-58d4-08df56787ea3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|18002099003|22082099003|10067099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|4143699003|56012099006|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	TbEpA1iUulfwRnECGEa/VOUnQZ4iJx40GzAbtWGamuNzRD2xZW0Hvtq/YpfXIxHh+CUdQk8xVzKjHeLFal7M9gy9zyP5Fm7LffP/au1R1VjYMzwIsPu2I6xbTOuIkcmu1hlbuyIhT0ufliDVy6ru6djJaqmFFm1hULaxLXpLkOv9+mhnB6uptjzXcrdxUjM6SQUhPEwynyLdhwOI4/fckH35HaWcTH98oKyBGDmly04qyuzHU0dUh8G4vPvtSwmJKtGHSQZl43tKpxbxWxR9agoPWdYlW/50UZEWPGTkuatKbYrKWB1a+19eClEFbdl0EGYOTU7QukxuNlEf0DKJvZmWMjgFibc1ImT3+6HKrm7cM5OHKoQ0fDvBSmp9tCLJAXl4jiCCEUFSVewezivA1e9WUHcI6s5r+IIGijXk1Ex/XbF9S0RXPKkotB9CaiWbgZVTGop0M8rtBIhNCCw4FD5lepnKAopylLCSuTDHoU7QfJpUl62wovdhPp8Lw4kOI9xILG7iGPCH0TgfY6+Sy5C9ZkeUOnVXD8VDYS+3LfwBoNFOoCk9hOLs6//IA4booh+9e8FPgmlnGGSxirDKlwebUmm0g+WDZSkwx+zbfctRkSKZfxswK98puT6SEbZcwC59WRAiK15nUY7B9iQ/l1opkoiQm956nE8HiiRRfm4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6549.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(4143699003)(56012099006)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SVFjK3c0SmJhbDdnM1U2NGVvNzJ4ejFWQ0ppZXlJWFpYczk3a252VWFSMnY1?=
+ =?utf-8?B?RWFkb0NBVFJmOEpyMEJKU21DVFA1dllSemVacjJTU3Z3UStnd1o0TlJhemxh?=
+ =?utf-8?B?ZXZTMisxU1hSZDhhTCsraEtxa0I2MzJVV3V3MVRvQVNzY3k4dVBtYVh5MzFp?=
+ =?utf-8?B?VjNSbGpuWFNjZStSTW9GM0lLUDduVjlDNW9pN3BxU1ZNNmMvVW1DUTVkQUdo?=
+ =?utf-8?B?NFpQNCtpYUZpVXAvZWdJNEQ1TEcxRHYxejIzTHkvL045QllYMFdBeUJPRzA2?=
+ =?utf-8?B?SGgrcVA1YmRkRjVmQkp3MDNjSmpHU2dpTkpzOHM2UURpR3NtNjdLcTlDUHFG?=
+ =?utf-8?B?VVBYeGo4SDVjYkh3S3Z1ZGRKR0JSaUxnZHpVN1pJUEt0L25vNUo0Wk9jWXB1?=
+ =?utf-8?B?NWdubXcwdzFoOUxvSmF0emxUcEFXc0xtYXQyVDNoNGJIKzNtcUl4RGVXSUQr?=
+ =?utf-8?B?UWszOUgwVjk2K3NRMWN5QmVJajFIbFJPRUZVZ2xPNVc5N29QS0N3aytjWHZN?=
+ =?utf-8?B?WUdLUWRyNXZzRVFFd0VWNTFtUm5wdFpYcGhJY3RiUy9PbzRWeTdleHJ0VFB3?=
+ =?utf-8?B?ZnN2WUxMZ1NER1BxNTJhY2w2MnZlUi9zcUVWYXVIQmZEU3MyZ3BqVlBBMGRR?=
+ =?utf-8?B?NFgrTW5EUUp0Z0NHRjE3T0ttcmU3cWVKR0FFbjVlOTZ6SCtWMlhQMU5uNzRJ?=
+ =?utf-8?B?MTRHQ2pvNFBldWpoMkZML1JIckJUNm55TEZYYS9tRlZaY09LeW14YlJXRHlk?=
+ =?utf-8?B?R24xQ2pWL0xuRzJhQzBubTFTcmlPaENJOGtkTmRzdkdzd3A0Nm1pMjErekZJ?=
+ =?utf-8?B?dkxNMXR1c0VabU52b3NxYjhmNk9Lai96LzM2cDRWZ21ld3V1bXJWRmlyNHNu?=
+ =?utf-8?B?aDM2YnJrOGxMRGwvY1FIOWRVY05wTno4ajFFTEJtNXpKVmlSZXRGSlR6SThE?=
+ =?utf-8?B?VHZLUGJ6STJqNkJiaUx5TnRXTExDb2QxRmorL3N4N0ROTm9OcTA1TUV0MzZG?=
+ =?utf-8?B?dVdUUEVGZG1hR01vRkFQLzUrT0dreVJWVXVZVDBydHBOY1RKdG1mR3NJd2hi?=
+ =?utf-8?B?eTBHeUlaU1ZUQXFQTHVKaFg4NWdyb2RVdjZseS8rdWhDT1RxK01YdzVPaGdY?=
+ =?utf-8?B?RFpISldBY3lrNHI2V21ySEs0a3lqdUpKRFJtaWNPNVVTalVWZ2FYTUNrV2pu?=
+ =?utf-8?B?YTdkZm40QzE0bU44d1VIdHFHVzZUS0xldEZENXhiZis0U2JjVXdpK2taRnQw?=
+ =?utf-8?B?QzlhajB5ZmlvbkJ5U25kbmt4ZUIvMllqalYrZjV3TTNuSkxxSUduMFFVUFp2?=
+ =?utf-8?B?NEtxQmFCMUU1NjJmODJGWXdzMDFzYjJnWUJiV0tMVmtqNG9YbXg1Uy93L25i?=
+ =?utf-8?B?M2NIOGI3c1FIZHJocXR3dFpFaktLVjhkdnVNRlB6Skluc3V6bkliTHJoUDhv?=
+ =?utf-8?B?aG5rb21TeXdIbkM0ZTFQSzJOZlhwUitBc0RkWXVyZTRZUVVLRTRNWkEydDVl?=
+ =?utf-8?B?ODMrV2RCemhMV25ScWIxNzBaaE9iWTZsUFV5OVE4Ly9yQ0xEdkFPSm5ONDlF?=
+ =?utf-8?B?QnNNTzVENGFpSUlmWTNDenJGTDZncWczVXRaVUZrUGVGN3JRdGF3NFdkSExk?=
+ =?utf-8?B?M2Q3QnpDZmM5cms3SHdmOUNaMHIzSTI1M0ZrL056dXh0V0tNaW5WT291dzg2?=
+ =?utf-8?B?dnV1NktVUndseFhlSjdYemphVHdpNlNqVUd0SkdmL2ZpQ28vQi85MEJ2ZjRE?=
+ =?utf-8?B?Y2JVTUpYSUNQZis3Qm83SUdkMHB2T0N2SWhVcTVLcVJBVTlWUDdwMEpXNFNu?=
+ =?utf-8?B?MEk1dXRaK2FXZzVDUTdtVmViT3RMUkJHWXdpNVlUeTRPYmVDemMxUS9jUTZQ?=
+ =?utf-8?B?bmNoalhVZVB1M0hsMGwvankyamNGZklXbWpsbXRwenFvWm1lM3ordWFZV0xy?=
+ =?utf-8?B?b25IRUZ0c2JPTkJkaTdHQlcwTGk5TTVLcjBIZVFJaXlzOUM2UVQwNlpUSCtH?=
+ =?utf-8?B?ZUljMmpmaUxWa0svbmMzM0dDV3BOZXFSd1pHWVpqcTJuYXF4OTJoUElEdWdE?=
+ =?utf-8?B?Q2FtQW8wMEt4MjgvYW94RFFwOVZLcXhydGw1R0ViVEN1VS9pN1RMYUpqZGhS?=
+ =?utf-8?B?R2JJZEJoRytQeWNrSy9zdHlTeXozY2F2YTQrQkR6K2s2SW5wYTdiSitMN3R5?=
+ =?utf-8?B?VWJRa0lXcTJ4UkdsdlJWODBvYmhaaHl5aVB0Q1A2cU05Ry9SOGdZVXlDUkI3?=
+ =?utf-8?B?eG9jU2s3ZWtlbTlIWXRMZFNGNVlOb25scmxCdS8zRldJUnZLd2R6am1LeDZV?=
+ =?utf-8?B?d3hLS3ZrSGpaV1JJc1NUVU14NlJQM0x4bkR1eXFudG5CR2VFVjV6QT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1aabaa33-57d9-4424-58d4-08df56787ea3
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6549.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 04:46:03.4293
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: P1LkNyKSdrjBq6vz/ohRvHwn5C0xxjDSA+IxDqKKMCNuDOAPFIPqcInyvGLw7zBslDaiYFBxmqBuXzT5ukgi9A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4322
 
-kvm_create_vm_debugfs() allocates each kvm_stat_data and publishes it with
-debugfs_create_file() in the same loop.  A published file can be opened
-right away, and its inode->i_private then points at that stat_data, so if a
-later kzalloc() fails the error path frees objects that userspace already
-holds a reference to.  debugfs calls ->release() unconditionally, so
-closing such a file dereferences freed memory in kvm_debugfs_release():
+On 12/7/2026 10:33 AM, Danilo Krummrich wrote:
+> On Mon Dec 7, 2026 at 2:51 PM CET, Gary Guo wrote:
+>> On Fri Dec 4, 2026 at 4:17 AM GMT, Simon Song wrote:
+>>> +/// The registration of a VFIO PCI variant device.
+>>> +///
+>>> +/// Owns both the VFIO device reference and the registration data, tying
+>>> +/// resource lifetimes to the PCI binding scope `'a`. The device is registered
+>>> +/// on construction and unregistered when the `Registration` is dropped.
+>>> +pub struct Registration<'a, T: Operations> {
+>>> +    dev: ARef<Device<T>>,
+>>> +    reg_data: Pin<KBox<T::RegistrationData<'a>>>,
+> 
+> This should just be T::RegistrationData<'a> and Registration should be
+> #[pin_data].
+> 
+will do, Registration becomes #[pin_data(PinnedDrop)] with the data.
+I also add a PhantomPinned field, similar to drm::driver::Registration
 
-  BUG: KASAN: slab-use-after-free in kvm_debugfs_release+0x110/0x114
-  Read of size 8 at addr ffff00000fab1bc0 by task repro/69
+as a #[pin] field.
+>>> +impl<'a, T: Operations> Registration<'a, T> {
+>>> +    /// Allocate a VFIO PCI device for `pdev` and register it with its callback data.
+>>> +    ///
+>>> +    /// Returns [`EINVAL`] if the PCI driver bound to `pdev` does not manage DMA ownership, or if
+>>> +    /// it provides an SR-IOV configuration callback, which this abstraction does not support.
+>>> +    ///
+>>> +    /// # Safety
+>>> +    ///
+>>> +    /// The returned `Registration` must be stored in the bus device private data of the driver
+>>> +    /// bound to `pdev`, and must not be leaked: it has to be dropped while that driver is being
+>>> +    /// unbound from `pdev`, or when its probe fails.
+>>> +    pub unsafe fn new(
+>>> +        pdev: &'a pci::Device<device::Core<'_>>,
+>>> +        reg_data: impl PinInit<T::RegistrationData<'a>, Error>,
+> 
+> This could also be a generic error E.
+> 
+will do.
 
-  Call trace:
-   kvm_debugfs_release+0x110/0x114
-   full_proxy_release+0x94/0x124
-   __fput+0x280/0x8b8
-   __arm64_sys_close+0x70/0xc0
+>>> +    ) -> Result<Self> {
+> 
+> This should return impl PinInit<Self, Error> where Error: From<E>.
+> 
+will do.
 
-  Allocated by task 68:
-   __kmalloc_cache_noprof+0x16c/0x3e0
-   kvm_dev_ioctl+0xedc/0x12d0
+>>> +        if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov_configure() {
+>>> +            return Err(EINVAL);
+>>> +        }
+>>> +
+>>> +        let dev = Device::<T>::new(pdev)?;
+>>> +
+>>> +        let reg_data: Pin<KBox<T::RegistrationData<'a>>> = KBox::pin_init(reg_data, GFP_KERNEL)?;
+>>
+>> Eh, why does this need to be boxed? Actually, why do we need to allocate
+>> separately at all? Couldn't `Device` just hold the registration data by itself
+>> instead of having to hold a pointer?
+> 
+> Yeah, it shouldn't be boxed, but it also shouldn't live in Device. We do access
+> T::RegistrationData via Registration (see below), plus the registration data's
+> lifetime is better represented by Registration having explicit ownership.
+> 
+Agreed. In v6 the box is gone and the data is a pinned field of
+Registration.
 
-  Freed by task 68:
-   kfree+0x124/0x418
-   kvm_destroy_vm_debugfs+0x108/0x1c4
-   kvm_dev_ioctl+0xb24/0x12d0
-
-  The buggy address belongs to the object at ffff00000fab1bc0
-   which belongs to the cache kmalloc-cg-32 of size 32
-
-kvm_get_kvm_safe() only protects the struct kvm, and debugfs_file_get()
-only covers ->open(), never an already open file's ->release().
-
-Allocate every stat_data up front and only publish it once all of the
-allocations have succeeded, so that every failure point precedes any
-publication.
-
-As a defense-in-depth measure, also clear ->debugfs_dentry and
-->debugfs_stat_data on teardown, so that an accidental repeated call
-cannot free the same objects twice.
-
-Fixes: b74ed7a68ec1 ("KVM: Actually create debugfs in kvm_create_vm()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yi Yang <yiyang13@huawei.com>
----
- virt/kvm/kvm_main.c | 23 ++++++++++++++++++-----
- 1 file changed, 18 insertions(+), 5 deletions(-)
-
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index be9f4cc6e2ed..b0075aaeefa6 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -1018,11 +1018,15 @@ static void kvm_destroy_vm_debugfs(struct kvm *kvm)
- 		return;
- 
- 	debugfs_remove_recursive(kvm->debugfs_dentry);
-+	kvm->debugfs_dentry = ERR_PTR(-ENOENT);
- 
- 	if (kvm->debugfs_stat_data) {
--		for (i = 0; i < kvm_debugfs_num_entries; i++)
-+		for (i = 0; i < kvm_debugfs_num_entries; i++) {
- 			kfree(kvm->debugfs_stat_data[i]);
-+			kvm->debugfs_stat_data[i] = NULL;
-+		}
- 		kfree(kvm->debugfs_stat_data);
-+		kvm->debugfs_stat_data = NULL;
- 	}
- }
- 
-@@ -1071,9 +1075,6 @@ static int kvm_create_vm_debugfs(struct kvm *kvm, const char *fdname)
- 		stat_data->desc = pdesc;
- 		stat_data->kind = KVM_STAT_VM;
- 		kvm->debugfs_stat_data[i] = stat_data;
--		debugfs_create_file(pdesc->name, kvm_stats_debugfs_mode(pdesc),
--				    kvm->debugfs_dentry, stat_data,
--				    &stat_fops_per_vm);
- 	}
- 
- 	for (i = 0; i < kvm_vcpu_stats_header.num_desc; ++i) {
-@@ -1086,7 +1087,19 @@ static int kvm_create_vm_debugfs(struct kvm *kvm, const char *fdname)
- 		stat_data->desc = pdesc;
- 		stat_data->kind = KVM_STAT_VCPU;
- 		kvm->debugfs_stat_data[i + kvm_vm_stats_header.num_desc] = stat_data;
--		debugfs_create_file(pdesc->name, kvm_stats_debugfs_mode(pdesc),
-+	}
-+
-+	/*
-+	 * Everything below this point must not fail.  debugfs_create_file()
-+	 * publishes stat_data to userspace through inode->i_private, so once
-+	 * the first file exists a later failure would have to free an object
-+	 * that an already open file still points at -- kvm_debugfs_release()
-+	 * would then dereference freed memory.
-+	 */
-+	for (i = 0; i < kvm_debugfs_num_entries; i++) {
-+		stat_data = kvm->debugfs_stat_data[i];
-+		debugfs_create_file(stat_data->desc->name,
-+				    kvm_stats_debugfs_mode(stat_data->desc),
- 				    kvm->debugfs_dentry, stat_data,
- 				    &stat_fops_per_vm);
- 	}
--- 
-2.25.1
 
