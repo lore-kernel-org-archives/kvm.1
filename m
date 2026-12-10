@@ -1,62 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899011;
-	b=gGOvuBS1wPJxr0q9H9firdQPSCtjcMDApNkpXoVFP8xsXREFx+Ze+1eazsuVf4+vJCYQ
-	 kA6lXWHQyip6fNFfJYp46UpAEWijTH6ZeoG/xaHiDXHZiQW8F84xvnY30cOgH68e9iIex
-	 0lnX+VD0TsGK1il9p6N5pbPT8GtS549NssowL/466kf4HLMiAqq9BiqFxQLiy62pnujYF
-	 EjKSIvBYFdjtW6ZKhLAjRqEIhTNLRBT40Sx/E87uCB+OpjsQ3NV4q4J02u556U3BQ3eCD
-	 zTqnrNZLG9GSy2ABIsL5a4ruxgBI0W+In48uOeK2k+1gUjY7BxohJf004tKC1cxTd7w==
+	t=1796899811;
+	b=oTB6AcW4142BISHo01aPj3c7T81o2c21BGzOkMRAu3WpQAOvNG3FywYb2I54Cn+xtLw9
+	 dMhodVTEVOFk3SAR86TNQ9rvoB4/iSvSlLKbpvCvWpDA6CHi6LjPaGxR95trASjlWU5JV
+	 E/nXW/JFegkG54dFimStsLFlvLoiwQpzwx8U3Ryk7rv/kMO2jTKKSgb/Pouvcgg0kozcN
+	 goCf6dUh/RkuWlyX6r/HC+woCYNCGqF8h44oKjdu6Miv9b/qm99+4jYrn3OqB6JUJDlwx
+	 EOCATWfT2pvPyKdfQPr1zcLhmWWwwYl4G2sNeZ1oMzwxbNHf1++etRW3qJb1K9qImrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899011;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=CKQoq70SzTX8ZO6TvIcr6Dvae3CJR1zllp1FoHpE+9g=;
-	b=BOsQeqlfdwMjedM481u1dqBUbhJXDqkfA07K8jDgtpp2P8FBCDouJh0gMkHhHY/GwFPy
-	 joZJPIksiW1whC7HKS7byHFCgd86Fx1vQkms8C7jNa0jqDQXAncPylI3VR3VWlJLDEs8x
-	 ogzq4EwmPAdqd1sPl+81AyVXwHPyABZpmf6o/DC79O1qmoHordDKdCairW+y5Q176c2wW
-	 P2quztYZG5TjiPSU7KGS6/eAcp1aKX+wL89416WIz6izvStBoMfMxE+o2Gy8I3uW4+IoA
-	 2sO3ckgmoOjscrxTQE413pR6sf/2vkU5icq2wgy2+ZD2cp2MX+0CBEH0quCXtoZJNwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899811;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=LkZ39BHptsWUdqK45TeQjfuSigB77cQ5ZNuIYULMQZE=;
+	b=E43tBB2Vv+05Nk2HNcpbyv/LfnlRZPXhNxZULoFzEgNR/yFJ0+jRV6dvaGrS7NjyQGAS
+	 iBFcGB5oITmxZW/TyZ7+ngiCAMUuU80LaKfREUOwZcFMKFTQiUAp5aliSRLZjBoEisDF6
+	 wH2eoau1WgNyrYAxhQSLXPZg6N8Ww9cS6aqQQ2q7+7aAKPl1qjBwPAEFEhws31KRZLNPD
+	 iTBHMlrl5s3GRKqyHoNV7b8cTtFErL4Yfc920qDwItbrPwwoFOfH631qv06acC5LQPIyT
+	 ivMDlV/tuY17heqd1j8tXSKK5sX+/OFT/r22ZCSanLeMY7XEAfl8WQknL1do49uezWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GW+E8IXf;
-	arc=none smtp.remote-ip=95.215.58.135
-Received: from mta1.migadu.com (out-135.mta1.migadu.com [95.215.58.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZCuVnjVi;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00EA6606A696
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 10:36:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00EA6606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E8E606A331;
+	Thu, 10 Dec 2026 10:50:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15E8E606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GW+E8IXf
-X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=CKQoq70SzTX8ZO6TvIcr6Dvae3CJR1zllp1FoHpE+9g=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796899009; v=1; x=1797503809;
- b=GW+E8IXfM+Gw1Zf1WYiQc2tE1zWJndSV67t3dijcCKttusxRrWM4gzumjdnoAzTMYHpQDrQ+
- D1OXDHUyUM07w3DRF0e0T8r4NjzkvaEs62Cq8LjiPZTTFPLAf6aReu4w3wxRpEitKihGCr1AHAP
- msvtrEwZbRzX5H4BKc/dq4PE=
-X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c15fb2e32cd95af1;
-	Thu, 10 Dec 2026 10:36:48 +0000
-X-Mizu-Trace-ID: c15fb2e32cd95af1
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c390766295so3815e87.1
-        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 02:36:48 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHr77MNKfVHJqP8hA/ZVz0/DFgbCVn/1VjyyVpoOJqAVI7Agfdv2epLZ3FRew/hldprX6c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF705D15NphEwD4nY8qW9GqVAF9OHNz3AIuGHr5KQuDtpGhH3sY
-	gPZx1IL1oKXOvGfNioufa2rpJ6T5nSPiUN+8rTLVKYqqokiFC1NiWAnGhwBH0rk/6QdHbNfd3Ci
-	GtPgqOWCCpOZfO2do05aEi3IM/TE3sr39yM+Xyg3y
-X-Received: by 2002:a05:6512:31d1:b0:5c3:90e1:12ab with SMTP id
- 2adb3069b0e04-5c46add7666mr98670e87.3.1796899007490; Thu, 10 Dec 2026
- 02:36:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZCuVnjVi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796899810; x=1828435810;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=LkZ39BHptsWUdqK45TeQjfuSigB77cQ5ZNuIYULMQZE=;
+  b=ZCuVnjViVWl2UEA74iS/Ve/mMhqEHUCMQpWV9+a7AdPJnof7OTLxBdYA
+   pl/s3i86Qf1OWBIdmCqAokPjlbyD0ttnxZ1A0P0r3Jk028XYDu3zVVV6t
+   qqJ0ztbZG2LZ7YIQleMbpyQa4TVv2k0iLIB/YOWS+BvuDPWHkjnawC2TG
+   owpAqcv0Z9tI8At9Kv/9BygguG01IMzI60+UGHf2/hVXaYyn3UKiaxriK
+   EcJs6C+WA0qSOPE0GBT7pmefrFcZtPipKEHQRrcD9cMNcpOfup7+J6qQs
+   VBd0/TpS6Vu5u3qfYnOL3xrva0rEK6d4YWgTtNdTdFPRssIl6HSTqXBo6
+   Q==;
+X-CSE-ConnectionGUID: QrW2SljIT8mIK74imuk+4A==
+X-CSE-MsgGUID: tx6q0Fg8Ri6eFl3V7IbwRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5969514"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5969514"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:50:09 -0800
+X-CSE-ConnectionGUID: 0RDzO0raSk6KqdpD+Vzx+g==
+X-CSE-MsgGUID: 0VubSjOsQt2+MydKNz89JQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="17287552"
+Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:50:05 -0800
+Message-ID: <f907a639-904b-4d72-b603-2925f5ac8bd9@intel.com>
+Date: Thu, 10 Dec 2026 18:50:02 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -66,49 +72,74 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
- <20261210083513.2257593-18-fuad.tabba@linux.dev> <sashiko-outbox-260613@kernel.org>
-In-Reply-To: <sashiko-outbox-260613@kernel.org>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Thu, 10 Dec 2026 10:36:11 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTyFEdATjV5jRYsa8AtvAieY_qs9axEpEY_EoXST2MVSzw@mail.gmail.com>
-X-Gm-Features: Aa3M54p77EKWE8gYSwiTRdSuoTDcp4pplB3URGO9SQjeORXv7oeuGrB9rb6eWVQ
-Message-ID: <CA+EHjTyFEdATjV5jRYsa8AtvAieY_qs9axEpEY_EoXST2MVSzw@mail.gmail.com>
-Subject: Re: [PATCH v3 17/18] KVM: arm64: selftests: Add pkvm_sve
- vector-length test
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
-	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 3/6] x86/virt/tdx: Add extra memory to TDX module for
+ the extensions
+To: Xu Yilun <yilun.xu@linux.intel.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org
+Cc: Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
+ kvm@vger.kernel.org, yilun.xu@intel.com, sohil.mehta@intel.com,
+ adrian.hunter@intel.com, kishen.maloor@intel.com,
+ tony.lindgren@linux.intel.com, peter.fang@intel.com,
+ baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, chao.gao@intel.com,
+ artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-3-f6d8510fe498@linux.intel.com>
+Content-Language: en-US
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <20261202-tdx-module-ext-v6-3-f6d8510fe498@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 at 09:04, <sashiko-bot@kernel.org> wrote:
-[...]
-> [Severity: Low]
-> Should this include asm/sigcontext.h and use the public sve_vl_from_vq()
-> macro instead of __sve_vl_from_vq() (here and in test_vl() and
-> test_migrate())?
+On 12/2/2026 12:43 PM, Xu Yilun wrote:
+> The TDX module needs memory to build the extensions. The TDX
+> architecture implements the extensions in such a way that they use the
+> memory outside of SEAM range, so the kernel should add the memory
+> upfront at initialization time.
+> 
+> Introduce a new memory adding process backed by a new SEAMCALL leaf
+> TDH.EXT.MEM.ADD. The kernel queries TDX module how much memory needed,
+> allocates it, adds it to the module, and never gets it back. Note that
+> the initial implementation can't work with DPAMT. A subsequent patch
+> ensures these 2 features can't be enabled simultaneously. This doesn't
+> break bisectability because the extensions remain inactive until some
+> subsequent kernel change enables an feature that uses them.
+> 
+> The TDX module accepts the memory in the form of an HPA array. This
+> array is passed via a single 64-bit SEAMCALL leaf parameter, which
+> encodes two values: the PFN of the container page holding the array, and
+> the number of entries in the array. Create a helper to encode this
+> format and name it after the TDX module term: HPA_LIST_INFO.
+> 
+> TDX module extensions consume tens of megabytes memory that will never
+> be returned to the host. Use contiguous page allocation to isolate these
+> large blocks entirely. This is a simple way to avoid permanent memory
+> fragmentation: requiring the full size to be contiguous is more
+> expensive than needed but should be good during the boot time. Print the
+> allocation amount on TDX module extensions initialization for
+> visibility.
+> 
+> The TDX module provides a metadata field "required_pages" to indicate
+> the required memory size. This metadata is meaningful only after the
+> add-on feature configuration. Don't read and cache the metadata in
+> tdx_sysinfo. Instead read it right before allocating memory for the
+> extensions, when it is guaranteed to be valid.
 
-Yes, sve_vl_from_vq() is the public one.
+It doesn't explain why the extensions needs to be enabled. It's for add-on
+features right? If so, ...
 
-[...]
-> [Severity: Low]
-> Can GUEST_SYNC(0) clobber p0, p4, or FFR between the two asm blocks when
-> the selftest is built with SVE code generation enabled?
+> +static __init int init_tdx_module_extensions(void)
+> +{
+> +	if (!(tdx_sysinfo.features.tdx_features0 & TDX_FEATURES0_EXT))
+> +		return 0;
 
-Only with SVE code generation, which the selftests' build doesn't enable.
+... seems we can add a check like below?
 
-[...]
-> Also, the second asm block lists p0 as a clobber even though it only
-> reads p0 and writes p1.
+if (!get_tdx_usable_addon_features0())
+	return 0
 
-Right.
-
-[...]
-> [Severity: Medium]
-> Does fill_sve_in() leave the upper bytes of ffr_in permanently zero
-> whenever vl exceeds 32 bytes?
-
-Yes, it only covers the first 32 bits of FFR.
-
-Cheers,
-/fuad
+> +	return tdx_ext_mem_setup();
+> +}
+> +
