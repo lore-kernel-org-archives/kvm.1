@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911196;
-	b=l5g379UlLyWyPRWixwptxSOXahduk12T3bM7bCAjpwkZ2i0gBTEwWoMwRdWyUfBfq4PG
-	 GRpaygcP3cbKNzeBRVWeMWXkvPY94ThTG/KEs1AOLXxM0f6yX6uCl2F0UKhzeNQeBkf/K
-	 O7J2wiotxYCj5+hC50ErW0y/HRwIK4i4OVp8nPDVTlnMMW7NUM4/fygtkAL0yL1GylDiG
-	 5qXfh6Ja2hVNnTJ6qRpQmw6QMAmrZxiFYEyrvPZgUBAKoSAdyNKqx7nQgQiMjGSt13+dC
-	 crl11hYsP9AydAcdR7reFa+F/GfWvuiWJ2+TLelb/SRPkKrmd8gVucrFlPdsQeWeojg==
+	t=1796911193;
+	b=pWTMZjcrtwr5T9qZ/FEYrd4NQ+j+eQx5fADFrHWUsvw7Z/M0becHnSgFaw0I6kL6Elh6
+	 wjtQWF82XtJRC+Lpsu3NMf2/tQfpY56xqbuvuicv1xEGsqlc543q6nC6t2GimPertu0mR
+	 KPdWDt0oO8KQUfGvuPoHUDKOLjlxRdCmrZ42nE91dBEm1ppAWaGLbyuczc102X3u/T5R5
+	 qTeQhQY+jFOEMENvz5j2PrywEe0APf00jKljJICCAQdNwU4i0bUPWqG6xSwI3mhHmEMkk
+	 TgSuQJS/Cg9PVrDyPFD6wKMP1CxAiIZAzNzsfvl7ZAaBqHcUD4Tw7VuYe9FZ/2eJ00g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911193;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ANiZw5tt+etewnzAJvQslrYFWZxBo+A+TFoCW+V3S4E=;
-	b=hjlFaJrtJlpZ8la3DxgMRbHAk7IdV16mtl1wYlgAsKUjIoRUOdBcCFY0eYq3TF3gzrG5
-	 3djhSpRbM13Fe5kJ5uTm6xq2RSqF8c6fehTmrHgKMcS/aGEYAKKS9eSdj0FKhiaP52a9Z
-	 6i4FtvsHSosz59jovSqCxJZ1Wmnvc9aOp35g9JZ1Pv/NCzkguLxW6BF02O4o4k/TtFVpV
-	 lVqHXwIWQridNnLirTsqTnpUww8edeKeCZJkYoX2RlsJ87vD+Xz8hRnRW8/Jl+o1O2JiU
-	 a2H60PglFBKLCNcMCuwqReEZsbKFjaBttL9ZOmRcaafXWEzv83vxN1Wuqho5yD9T4BA==
+	bh=Lk3v6xW6AaK4DsatUUN5BdV38iQV6WL3TFvUaNrLx60=;
+	b=U0KmsD0icfjQuw8MlXsnMhv/tLwmNX/W9xzGW0XAWgKFam80941RH3LQeyEQb2PwbEDU
+	 plmkmu0Y1bsJG61lDlxFoM2rik1LMicXQoYaWkIIbvQHCH/8lxVF4UG+EqqKMPf4+Wl2u
+	 lGo15NZVTZmQSB7QSO0hkv5EhfySMrGX7RGoj97/35gTFU0HGD6YcVIpVyxURWtjrMKvA
+	 nFbetmOXr7CkXVqzBmVIBMgbzGc6zecmwV1w+EXyFEbg9rq5YmGWQUv1GJtLKkeh0hVFE
+	 HwhRFJ7BzMFLFouMzXPZ4Gsvk2vYaVDlitgHoM/Cf5pBGrrs9ZgLtWlKMfBekP6o7DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QR15iJeU;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="LXm0/z4z";
 	arc=none smtp.remote-ip=192.198.163.10
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09142606A6A9;
-	Thu, 10 Dec 2026 13:59:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09142606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4420606A32E;
+	Thu, 10 Dec 2026 13:59:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4420606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QR15iJeU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LXm0/z4z
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796911196; x=1828447196;
+  t=1796911193; x=1828447193;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=ANiZw5tt+etewnzAJvQslrYFWZxBo+A+TFoCW+V3S4E=;
-  b=QR15iJeU/tKcJi/kDxRQ+/jVbOIdCX+YtMXd1lwPFH1eQu6ifFx26/rV
-   Nbe8+SHgEGUU8x6kS/ORrwy215PdHntOqk305R9yGBPup+N6erCwxQsFG
-   Aflr4bsUlhO8KGSdC0ZPjPsI+u37hUGzE35c7XGrpwFXFONdHvIM4eS0K
-   8IIBBQC+TIaFGcBLq6C5+VziHdpyIP3cjpv7FjP78CnodiCWwbT0rsrUB
-   Z3EJpRPzXmJ7t5aub7u5UbzpPkqCGgUzkwvn0v66wSOJP/3UFxbnxl3vT
-   Ld2deeMzxcPuNHUit1ArcO+jnHex3d1dwAzVlK5ZcrUMWTS2W0/eiZtMm
-   w==;
-X-CSE-ConnectionGUID: jCEx0dXQTvuXC4+8b7E27g==
-X-CSE-MsgGUID: fNR9+nCoTqiKVOXdf8GlXw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5801666"
+  bh=Lk3v6xW6AaK4DsatUUN5BdV38iQV6WL3TFvUaNrLx60=;
+  b=LXm0/z4zBiQCUkIGuv/sngAT+IstKkPo3tJpuAWoV7s2Nb7eGaDluu9+
+   RlMpeh6qXOtPD3nLYX49GuT2+NAfQ4DgZ8wnXW+yCaxwTtLozmDsLumZ/
+   mYK9p9psGWH8EPUMwur87Ac9fFBkvF5OfD6LqG/Fn+xb7wPenmTRPXdgP
+   TUMZYkq3jiBOfxmFfHVIM+k0qlCIl+9Z1V7ltN/o+VOj27iinL/+6545+
+   yx7sGfth38oGbmLzSREMVn5pGj2y94P3YGIFNk0kENuYWvarSvH2KEjBl
+   TgGSzVtU0Ukf1Oga288ZGCX9ky5tqUJgn2krOfOeiUJ9nBHm1AhyDKdef
+   A==;
+X-CSE-ConnectionGUID: siHVU1UgQHumroR3zd428g==
+X-CSE-MsgGUID: A7MczkHjRCevWn28cQg7fQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5801641"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5801666"
+   d="scan'208";a="5801641"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:59:55 -0800
-X-CSE-ConnectionGUID: 1/7A6N3oSpqx/m/9rF4f5g==
-X-CSE-MsgGUID: 8eyArOZWSWWQaeOlCxMbdw==
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:59:53 -0800
+X-CSE-ConnectionGUID: MOTcmeC4Rk+JG3pefORfpA==
+X-CSE-MsgGUID: ZiuooJ/RTXKqvJd2tm8xXQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15480426"
+   d="scan'208";a="15480413"
 Received: from 984fee019967.jf.intel.com ([10.23.153.244])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:59:56 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:59:53 -0800
 From: Chao Gao <chao.gao@intel.com>
 To: linux-kernel@vger.kernel.org,
 	linux-coco@lists.linux.dev,
@@ -77,9 +77,9 @@ Cc: yilun.xu@intel.com,
 	"H. Peter Anvin" <hpa@zytor.com>,
 	Kiryl Shutsemau <kas@kernel.org>,
 	Rick Edgecombe <rick.p.edgecombe@intel.com>
-Subject: [PATCH v6 5/9] x86/tdx/seamldr: Rework structure assertions
-Date: Thu, 10 Dec 2026 05:56:50 -0800
-Message-ID: <20261210135704.43196-6-chao.gao@intel.com>
+Subject: [PATCH v6 1/9] x86/tdx/seamldr: Add a container structure for module images
+Date: Thu, 10 Dec 2026 05:56:46 -0800
+Message-ID: <20261210135704.43196-2-chao.gao@intel.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261210135704.43196-1-chao.gao@intel.com>
 References: <20261210135704.43196-1-chao.gao@intel.com>
@@ -96,45 +96,127 @@ Content-Transfer-Encoding: 8bit
 
 From: Dave Hansen <dave.hansen@linux.intel.com>
 
-Build on the existing size assertion for 'struct seamldr_params'.
+The current TDX module ABI only supports modules which are ~2M in
+size.  New modules will be bigger and do not fit in the existing ABI
+structure.
 
-Move over to PAGE_SIZE as opposed to open-coding it. Add a similar
-assertion for 'struct seamldr_tail_page'. Also assert that the
-resulting allocation structure is page-sized.
-
-Group all of the assertions together so their similarity is
-obvious.
+Prepare for this by adding a container structure. This currently only
+contains the old ABI structure, but will be expanded later.
 
 Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
 Signed-off-by: Chao Gao <chao.gao@intel.com>
 ---
- arch/x86/virt/vmx/tdx/seamldr.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ arch/x86/virt/vmx/tdx/seamldr.c | 48 +++++++++++++++++++++------------
+ 1 file changed, 31 insertions(+), 17 deletions(-)
 
 diff --git a/arch/x86/virt/vmx/tdx/seamldr.c b/arch/x86/virt/vmx/tdx/seamldr.c
-index bb6458895456..f82fbae36582 100644
+index b1137ca6150d..9c04f1bd876e 100644
 --- a/arch/x86/virt/vmx/tdx/seamldr.c
 +++ b/arch/x86/virt/vmx/tdx/seamldr.c
-@@ -61,8 +61,6 @@ struct seamldr_tail_page {
- 	u64	next_pa; /* Points to the next tail page. */
- } __packed;
+@@ -53,6 +53,15 @@ struct seamldr_params {
  
--static_assert(sizeof(struct seamldr_params) == 4096);
--
- /*
-  * Linux-defined container for SEAMLDR ABI structures. One of these
-  * structures holds all of the metadata for the P-SEAMLDR to load a
-@@ -73,6 +71,10 @@ struct seamldr_alloc {
- 	struct seamldr_tail_page tail_pages[SEAMLDR_ALLOC_TAIL_PAGES];
- } __packed;
+ static_assert(sizeof(struct seamldr_params) == 4096);
  
-+static_assert(sizeof(struct seamldr_params)	== PAGE_SIZE);
-+static_assert(sizeof(struct seamldr_tail_page)	== PAGE_SIZE);
-+static_assert(PAGE_ALIGNED(sizeof(struct seamldr_alloc)));
++/*
++ * Linux-defined container for SEAMLDR ABI structures. One of these
++ * structures holds all of the metadata for the P-SEAMLDR to load a
++ * TDX Module. Simplifies allocation during module loading.
++ */
++struct seamldr_alloc {
++	struct seamldr_params	root;
++} __packed;
 +
  /*
-  * How many pages can a single 'struct seamldr_alloc' reference?
-  * This limits the largest loadable TDX module. It is a hard limit
+  * Serialize P-SEAMLDR calls since the hardware only allows a single CPU to
+  * interact with P-SEAMLDR simultaneously. Use raw version as the calls can
+@@ -143,23 +152,26 @@ static void populate_pa_list(u64 *pa_list, const u8 *vmalloc_addr, u32 vmalloc_l
+ 	}
+ }
+ 
+-static void populate_seamldr_params(struct seamldr_params *params,
++static void populate_seamldr_params(struct seamldr_alloc *sl_alloc,
+ 				    const u8 *sig, u32 sig_nr_pages,
+ 				    const u8 *mod, u32 mod_nr_pages)
+ {
+-	params->version		= 0;
+-	params->scenario	= SEAMLDR_SCENARIO_UPDATE;
+-	params->module_nr_pages	= mod_nr_pages;
++	struct seamldr_params *head = &sl_alloc->root;
++
++	head->version		= 0;
++	head->scenario		= SEAMLDR_SCENARIO_UPDATE;
++	head->module_nr_pages	= mod_nr_pages;
+ 
+-	populate_pa_list(params->sigstruct_pages_pa_list, sig, sig_nr_pages);
+-	populate_pa_list(params->module_pages_pa_list,	  mod, mod_nr_pages);
++	populate_pa_list(head->sigstruct_pages_pa_list, sig, sig_nr_pages);
++	populate_pa_list(head->module_pages_pa_list,	mod, mod_nr_pages);
+ }
+ 
+ /*
+  * @image points to a vmalloc()'d 'struct tdx_image'. Transform
+- * it into @params which is the P-SEAMLDR ABI format.
++ * it into @sl_alloc which contains the ->root of the P-SEAMLDR ABI
++ * format.
+  */
+-static int init_seamldr_params(struct seamldr_params *params,
++static int init_seamldr_params(struct seamldr_alloc *sl_alloc,
+ 			       const struct tdx_image *image,
+ 			       u32 image_len)
+ {
+@@ -194,8 +206,9 @@ static int init_seamldr_params(struct seamldr_params *params,
+ 	if (memchr_inv(header->reserved, 0, sizeof(header->reserved)))
+ 		return -EINVAL;
+ 
+-	populate_seamldr_params(params, sigstruct_start, header->sigstruct_nr_pages,
+-					module_start,    header->module_nr_pages);
++	populate_seamldr_params(sl_alloc,
++				sigstruct_start, header->sigstruct_nr_pages,
++				module_start,    header->module_nr_pages);
+ 	return 0;
+ }
+ 
+@@ -316,7 +329,7 @@ static int do_seamldr_install_module(void *seamldr_params)
+  */
+ int seamldr_install_module(const u8 *data, u32 data_len)
+ {
+-	struct seamldr_params *params;
++	struct seamldr_alloc *sl_alloc;
+ 	const struct tdx_image *image;
+ 	int ret;
+ 
+@@ -329,24 +342,25 @@ int seamldr_install_module(const u8 *data, u32 data_len)
+ 
+ 	image = (const struct tdx_image *)data;
+ 
+-	params = kzalloc_obj(*params);
+-	if (!params)
++	sl_alloc = kzalloc_obj(*sl_alloc);
++	if (!sl_alloc)
+ 		return -ENOMEM;
+ 
+-	/* Populate 'params' from 'image'. */
+-	ret = init_seamldr_params(params, image, data_len);
++	/* Populate the fresh allocation from 'image': */
++	ret = init_seamldr_params(sl_alloc, image, data_len);
+ 	if (ret)
+ 		goto out;
+ 
+ 	/* Ensure a stable set of online CPUs for the update process. */
+ 	cpus_read_lock();
+ 	init_state(&update_ctrl);
+-	ret = stop_machine_cpuslocked(do_seamldr_install_module, params,
++	ret = stop_machine_cpuslocked(do_seamldr_install_module,
++				      &sl_alloc->root,
+ 				      cpu_online_mask);
+ 	cpus_read_unlock();
+ 
+ out:
+-	kfree(params);
++	kfree(sl_alloc);
+ 	return ret;
+ }
+ EXPORT_SYMBOL_FOR_MODULES(seamldr_install_module, "tdx-host");
 -- 
 2.52.0
 
