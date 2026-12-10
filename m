@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929586;
-	b=kb5GQD9uziHavuowWPjbJbIdkO7gOAYJ5f51VtVfMm4IFxcFZxIyZBYjwkKHlmZyZuLT
-	 9qSWzzgWAbRAwwBHjtAtr3I1iyvLpWJVtJ+kg78WHNVEJ6LcMut4Ye1y8IPBS615oc7sp
-	 VbMvaWAbsIQSzr9tC6qyz3AqvdnKclztkpExlt9Np3B0y3U+SVQ8ZXEWupdrzn6qdPh1e
-	 5VWffzuhO/EK9sZRnsMJZAo+IkOV7ep9KVkI8hkqLW5n0kwPqGhBq6Q61z6ncoGfk4RI1
-	 guC17C/gJC5Zfq7NQAo9R/T3+yRGZLCC2LXGup10olEZzb8q9dOTo+RRSPvliyb90iA==
+	t=1796929809;
+	b=EgaOYHrR1IO3SNsMwGcwinYefnmmSSZsZjmc+bSTG6BSSWDmsEW5NQaud596yQvWYjBO
+	 ckd2NjNxmkFW43dPt7pIB+/zbTkbIQ5W1yvk/X/510FA58mC2La9sPaPtuBRbKf44x+tC
+	 1+kLFvq4Ft7Dbwo2cnC6LGd/gs72/p6GKxS3NeZNgoaR4g5JG+ajWRzUxH8GC6yFfDzT7
+	 OKNywo3nEE2o6ElGKameOctzGtwiSdhFpvathwAyj0kTd9/U2Rxz90oqcVmW4xixUJPp1
+	 F/T8xsvLsvc4oeUk7mwC1n0CbU+KrMma1O0rW7ASKN0D0/EejYiMsarhvdMU8Lo4m1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929586;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=MCGJxRGcg3/8CUhlPkGNj65FKVjuW+ig3CmWsMotH+w=;
-	b=gZAr2aZsVPAo3fQSjjYWVZm6zP1mGBvt9ty6BdPCITQmsQXYlawDss6CwsxJ17oRDo47
-	 bJ/RaeMsPhPZE0lV/gELCSQ+1mL0/7aab4WrArc55rdWQXhHu4XzbG8YAw8bz0SzK5SqQ
-	 bhyGw+SxudoHwAv33uH4X0e/NhuStKyuNekdv7WfsDQIRLrGPpbTKAvIDlWnGKQ4UWpha
-	 zEkwzojETCTyVJlzRu1LsorKxcTckEsFHsdz16WKbSxC/9gAmC1kTkuv1eLigKKhF9hkD
-	 /BO3C5ZzaLw7WewfjPxGhlf2fjVa6P9YMvLtQVOBKfM3evt9D/4LF3oBmwuxaziU69A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929809;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=kEnBwj8LpsWvoRm/DgXt8naVS6DEePNn2zwHHfbB+xw=;
+	b=sgureCa2WgXIFx3GXBVfKMAI9Y5YSkDAjUG0KSfKCxTWAofatkGnihU7pLCArHkwr9yy
+	 9qhf2OtH3HUd5aVMspvOq88kZl3jMR7fKYGq940Rn3ibYVbExZ9DPHjqGZcuXfDciIGl0
+	 +EugJG8y0uNS9BhXfCbW1pDwBM+uf6l7Jn5VoX83NQPRaxeJuRU978GsoZxD7CVpT88V3
+	 KFLUaOYn3sKP5jvxvMW9dLvlktbpgVsjegbDLzWZQ7lEggP4WDUDL4M6bs4HNWIsaIDFv
+	 aL2N+J3gjbtaKZjrIKPGzZ2OpapRxgFriy7UVeDe3QVQWNqN6PGHi9GVaHalK5UoMpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jmattson.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZXk63xfJ;
-	arc=none smtp.remote-ip=209.85.160.70
-Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQz6nN4Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA51606A31A
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 19:06:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BA51606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmattson.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48892606A31A;
+	Thu, 10 Dec 2026 19:10:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZXk63xfJ
-Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-45e6091d8a1so1843515fac.1
-        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 11:06:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796929584; x=1797534384; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MCGJxRGcg3/8CUhlPkGNj65FKVjuW+ig3CmWsMotH+w=;
-        b=ZXk63xfJwNFahIMmZoWZo7UZgyUAGVKXma2U7bgcFCbRs4koEc3n1XUifx+0ApqGB1
-         BOw0qajtKQalKYYvDFb0pqdav6EC2EeRIacM4qBpqNsOs55mIZj1h5GLOUiZajtW57XD
-         9CHmom9Bsobun+KNTwt1Z1kbWjCBHHR2U0XViL/I4ARfC7k2yU1CqKufftIm7R7kXRif
-         Ld+1BjtpZX0lJRwtByYzRxZ7PoNbt/tcrCLHk1VR8rNioFHdJ4ZEHeJbmTXw7uqcnBwp
-         0xXRE7DrubPbHWlyv0zRMMrt7NFoQsO+R1Pv3tZ3g5uDIPT5BP515Y2xG+7/zl4r6sJH
-         pxHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796929584; x=1797534384;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MCGJxRGcg3/8CUhlPkGNj65FKVjuW+ig3CmWsMotH+w=;
-        b=I9cO8wnqbBxNpzvE3QOQ3t7+sM+lewEM2MxK744VLD+rROQZ4MMF4ZQxdX2jQ/r4fs
-         WbI5FuJ5IR3c5db5ihqSQ/KqRvfbZFOvygPcsbYir1li2bcZ8erpu1A3P5rFLXW9g251
-         ALqGYD1eQeln6Kwf5czbkH/pqN1muPrgaitWTMuR+KgGwgBS/RYG+FLPvJcJwIUNsu63
-         gw3JiVqVj34fXDCgQy+vk8IJ0UBnX6UrPPRVFx0girtZGKpDlBV2X622WgeXvjRc+9p4
-         CV1pn5j7OWmJ8SYMw3whSGNWZ7Z7DnNUcHjbuYlKbCnx+JxNga9p4/KI3CHSct/IunGQ
-         JYNA==
-X-Gm-Message-State: APuU4Z8xGO2B1Ehj3+US0IoyoHWU2uaWH4PMwhA4XhrrhqQHDclCSwe/
-	vvtPKvrkEXVieJ3g9118IyuQhvR0fzP+lC8BWfgSw7VgsbEjEvJF4vDtt9+T4NxownT+z34eP28
-	irlAxAMEyPDlKgQ==
-X-Received: from ilnt16.prod.google.com ([2002:a92:dc10:0:b0:549:da41:90bc])
- (user=jmattson job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:c2aa:b0:55c:928:6a0f with SMTP id 5614622812f47-57fc6386640mr317257b6e.52.1796929584030;
- Thu, 10 Dec 2026 11:06:24 -0800 (PST)
-Date: Thu, 10 Dec 2026 11:06:15 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQz6nN4Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E35EA1F0092B;
+	Thu, 10 Dec 2026 19:10:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796929809;
+	bh=kEnBwj8LpsWvoRm/DgXt8naVS6DEePNn2zwHHfbB+xw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QQz6nN4ZLf8LZ+HUttUFrlr7uzidD12IOpIn/RsBos5Kf/PXEfw3fzyPfs0F2A32V
+	 BnHuuDoAj5tm49XiN3vC4HpqX2hz466t7XbRz+6yce3MHuFlUnfGvO1BDV3KL003kD
+	 FLOAXQJ9Pjh77QWzwfyK9z1oFGEXuKX5VlkD2++ISiRrLhuVgSHLFZEANMb6EMACzg
+	 +3wbv1wNBKrcdVtOkKG7/ZJrqRA3cqJWnYfR3WAFJiyaA3lo4OjZd6yk1XNhcXko4H
+	 p3T792nomOMsjTe9M8kyCZqLnNwRQaLfOyr1pKuLjVXJsN/goowqa68XdfzQ1qLUKM
+	 J2AiFE9TzSlkQ==
+Message-ID: <sashiko-outbox-261892@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 1/2] bpf: Add a map_get_pages map operation
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stjepan Poljak" <stjepan.poljak@gmail.com>
+Cc: bpf@vger.kernel.org, virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261210185254.555018-2-stjepan.poljak@gmail.com>
+References: <20261210185254.555018-1-stjepan.poljak@gmail.com>
+ <20261210185254.555018-2-stjepan.poljak@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -74,48 +60,59 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210190615.1152287-1-jmattson@google.com>
-Subject: [PATCH] KVM: x86/mmu: Use _sptep_ parameter in for_each_rmap_spte_lockless()
-From: Jim Mattson <jmattson@google.com>
-To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Jim Mattson <jmattson@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Thu, 10 Dec 2026 19:10:08 +0000
 
-Pass the macro parameter _sptep_ to mmu_spte_get_lockless() instead of
-hardcoding the identifier "sptep".
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] bpf: inaccurate comment above ringbuf_map_get_pages()
+--
 
-This currently compiles and works only because the sole caller,
-kvm_rmap_age_gfn_range(), happens to name its iterator variable "sptep".
+commit 81f01811b6f989bc3402352fbd40fba93c242a2e
+Author: Stjepan Poljak <stjepan.poljak@gmail.com>
 
-While touching the macro, also move the assignment to _spte_ out of the
-if-condition and into the for-loop condition (matching
-for_each_shadow_entry_lockless()) to satisfy checkpatch.pl.
+bpf: Add a map_get_pages map operation
 
-Fixes: bb6c7749ccee ("KVM: x86/mmu: Add support for lockless walks of rmap SPTEs")
-Signed-off-by: Jim Mattson <jmattson@google.com>
----
- arch/x86/kvm/mmu/mmu.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+This commit adds a map_get_pages operation to struct bpf_map_ops, exposed
+via bpf_map_get_pages(), and implements it for BPF ring buffer maps so
+callers can obtain their backing struct page pointers.
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 842945fb18d2..3c43a5b563a2 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -1349,8 +1349,9 @@ static u64 *rmap_get_next(struct rmap_iterator *iter)
- 
- #define for_each_rmap_spte_lockless(_rmap_val_, _iter_, _sptep_, _spte_)	\
- 	for (_sptep_ = __rmap_get_first(_rmap_val_, _iter_);			\
--	     _sptep_; _sptep_ = rmap_get_next(_iter_))				\
--		if (is_shadow_present_pte(_spte_ = mmu_spte_get_lockless(sptep)))
-+	     _sptep_ && ({ _spte_ = mmu_spte_get_lockless(_sptep_); 1; });	\
-+	     _sptep_ = rmap_get_next(_iter_))					\
-+		if (is_shadow_present_pte(_spte_))
- 
- static void drop_spte(struct kvm *kvm, u64 *sptep)
- {
--- 
-2.56.1.987.g2ec0ab4260-goog
+> diff --git a/kernel/bpf/ringbuf.c b/kernel/bpf/ringbuf.c
+> index 447863ece26a3..1283c8b79e52f 100644
+> --- a/kernel/bpf/ringbuf.c
+> +++ b/kernel/bpf/ringbuf.c
+> @@ -241,6 +241,20 @@ static void bpf_ringbuf_free(struct bpf_ringbuf *rb)
+>  	bpf_map_area_free(pages);
+>  }
+> =20
+> +/*
+> + * The consumer and producer position pages, then the data pages, each
+> + * once: rb->pages has them so from RINGBUF_PGOFF, and only the kernel's
+> + * mapping of them has the data pages twice.
+> + */
+> +static int ringbuf_map_get_pages(struct bpf_map *map, struct page **page=
+s, u32 max)
+> +{
+> +	struct bpf_ringbuf *rb =3D container_of(map, struct bpf_ringbuf_map, ma=
+p)->rb;
+> +	u32 n =3D rb->nr_pages - RINGBUF_PGOFF;
+> +
+> +	memcpy(pages, rb->pages + RINGBUF_PGOFF, min(n, max) * sizeof(*pages));
+> +	return n;
+> +}
 
+[Severity: Low]
+Is this comment accurate about rb->pages and the mappings?
+
+bpf_ringbuf_area_alloc() allocates rb->pages with
+nr_meta_pages + 2 * nr_data_pages entries and stores each data page twice;
+ringbuf_map_get_pages() copies each page once because rb->nr_pages records
+nr_meta_pages + nr_data_pages.
+
+ringbuf_map_mmap_kern() and ringbuf_map_mmap_user() also pass the
+double-mapped rb_map->rb area to remap_vmalloc_range(), so userspace mmap()
+maps the data pages twice as well, not only the kernel mapping.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210185254.5550=
+18-1-stjepan.poljak@gmail.com?part=3D1
