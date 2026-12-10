@@ -1,69 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919609;
-	b=d2VTTMCUJ9+XrL3UrNDKofqQQXqB3mbb9HOiADru3OkQsftsKedAbVlv19HwgY3oiA/n
-	 tRmN8JTt5nvNURBAvzTChqpzvoCSK0SAjNAgBhgb6g6SVzoIWBLRKD5g/35o5cJO3VpF9
-	 r/ts6H2xAdLIoHqxQxGH0A48SyqNzkG0hrA16AjMHjIf5uskNjoeT9z7pQWn5wwPmV4P1
-	 lFwihn3gKH1Znyx2uhBjzMaP0S6fViIQNO5DIOA/iEKU2pGdBk3Re2pRCvTDJlDl4N4wp
-	 cZv5DjVhqB1WMAgzBDyT8ePLf5mkejvRhv1eP7nEseiTvexkRDizNQDw+HOYUMFfcjQ==
+	t=1796919831;
+	b=cKCbUXXyMcnJ2uHpkMWFdotnamQUpg7XSEr5kvL+IC/4zmfXSgg79LaF+bdHOWj3lWYz
+	 2U++lemOmhQgyGikRtVShlC6Kwm+WUNFsghTLURhmf41CoxDvfsU+40758fhcfyKcuaj0
+	 C5aip/LG7GbrwgdXCn8MUpUEjSZjch/tBDeKaKLE2tbYQWL0a8lUc43T9VkmPYY2e75CX
+	 tWoL7QlFooH27cA1a1S3vMtYuKlxOZUmnL6iRWbTUZzFzWuxvN/diki/OXXuyuWR3uY1v
+	 3cI9TqhDg4bTDbCg+zqUf9mUyiDZ2n1y38ikY0acbt2Aq8b2BLJL1Qo7CgYr1sJn/ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919609;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WtSU6bzDS0cz+1bVFjYIZqMr+PWf5gC/o3n8OWpdWJs=;
-	b=09TjEKyUzcm5w7o8ltaqNNVvVao9KOvCsdHcI5Gp+GvjY/KfinLiQHhYTl5BemmFa8A+
-	 dXUJxH680umRovleppi1Z7tZCFddnNwPP6/YlgFDgZqd4y6AhhF/61C7aUAdunAywaJKL
-	 6MFvtrTisHC3YuNGUGxuzjmoFSUdCRwxmEp9a1RigVzdiwTIix0JiMhJ49uedd1Sc+e3I
-	 CHV8Ws2SL3d5N50ys0JwR7HhlUCULy5V/RBtHODmTTvHH4Oz9WoOv4K15PvzyNZH2jal1
-	 Yywe3FxTl16ZegL0QzSGKtg3vya/v2awwTzvWGEPGasOrZFuKaIlVbCbL+spKeVMzlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919831;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=t7dQarNptav8dZzkw4VfVmXn0YlvEfUAMlbfM61bstE=;
+	b=rpiUQD+NW3V1Ehqqekeq7vYd98gN37eGHWEEc++sJ+sIs+wCsgfB+QvMEPF+xE/cWNxl
+	 gS80ioop2oz7VsC+7szu/HLId4u5zroPV/xpBc3N5iQGrKRMedOJXkqlitKP7Qe0bUaKT
+	 SR3gWxUpkMjkZIJk//odvcRr0bz0UPvYr0i11ZKnvEz+n3UyoauQ4ShK1JKORdLnud98V
+	 hxABYr82RI1o2sV5UbxKlUAy/B53nmgN0U0klvRbZEbLpohvL+OTFj4DZ0wwXEjosC7jL
+	 XBDlb1rKejXqDFsnlQFTLthGOYuzCXiG4uL/AHwqHZ48wI/W41ROPkRDubFv1pjZ7jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fYYw9yvR;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D285606A31D;
-	Thu, 10 Dec 2026 16:20:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D285606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=aL2vWJZx;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14086606A31A
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 16:23:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14086606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fYYw9yvR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796919608; x=1828455608;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=WtSU6bzDS0cz+1bVFjYIZqMr+PWf5gC/o3n8OWpdWJs=;
-  b=fYYw9yvRDSNRLxALSSEP07tTj474hx31X3wgsRGZJfoP++khBVFEgPKK
-   wf3QW3TBhCT4sxkfgR9kMRePNwz7t3VXcJGHWd50vSTqjL6iOSh4sBKOx
-   +x64WzLBD/+F5FyIhQXtWB7g/3P5ow3AuGDBtwX1V+td1zDM/Sm0+wmRt
-   psNJpOsWK0dwlJzAqhcWNrhK/x/PVRBgAaixUZLZPia8V7OnPm8xjfQSU
-   sW8eIqV/t+nLkTulB++q81fSs6OHr/b8xkJLHwU21k9IdBO5xdCEL+dQp
-   wJNU27LUuvMGR4sftcROezm9Mmg7oEvekJDQ6SkOGSvPz+XkjBdMwWtlc
-   g==;
-X-CSE-ConnectionGUID: U9efMT84S3+p3VExF6pBPQ==
-X-CSE-MsgGUID: eGJEpjLMS7G4k/jZQ1nPqw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5843429"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5843429"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:20:07 -0800
-X-CSE-ConnectionGUID: iv+ZOuFVRKewsCmetk/VNQ==
-X-CSE-MsgGUID: kyPsV0CJQJajT9QYTAcWSw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15653061"
-Received: from dwoodwor-mobl2.amr.corp.intel.com (HELO [10.125.109.43]) ([10.125.109.43])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:20:05 -0800
-Message-ID: <3b74ce48-49fc-4041-96f1-dd01fad67e80@intel.com>
-Date: Thu, 10 Dec 2026 08:20:02 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=aL2vWJZx
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6B4271476;
+	Thu, 10 Dec 2026 08:23:47 -0800 (PST)
+Received: from [10.0.130.28] (Suzukis-MBP.cambridge.arm.com [10.0.130.28])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 475323F632;
+	Thu, 10 Dec 2026 08:23:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796919830; bh=Puz7oXpkUZxpb+GUNvMlyYxGO7/cUzm30akpv5cIgt8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=aL2vWJZx8Vj+6/XddZbvM3laT+AzJv16RX59aTCUDj6tPg/3BVdoZR64cA6qHKh49
+	 1afEK3kwrnVDtsZ78O/A+3y2nsxYBut8Lx1w9ikI23MKvGXWfNDttwrBudaoPCegGn
+	 dRZtB2xZA9tQb2NYw6jx7LJrq49aqcqyTOUKubG8=
+Message-ID: <594f56be-f565-49b6-adc1-c73e0b53afde@arm.com>
+Date: Thu, 10 Dec 2026 16:23:47 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -74,85 +54,97 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 0/9] TDX: P-SEAMLDR: Support large TDX modules and
- sigstructs
-To: Chao Gao <chao.gao@intel.com>, x86@kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: yilun.xu@intel.com, arjan.van.de.ven@intel.com,
- binbin.wu@linux.intel.com, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
- <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, "H. Peter Anvin" <hpa@zytor.com>
-References: <20261210135704.43196-1-chao.gao@intel.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261210135704.43196-1-chao.gao@intel.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory
+ support for Realms
+Content-Language: en-GB
+To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
+ kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-9-steven.price@arm.com>
+ <sashiko-outbox-260906@kernel.org>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <sashiko-outbox-260906@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/10/26 05:56, Chao Gao wrote:
-> One thing I want to mention is that populate_module_pa_list() takes
-> both the head page and the whole sl_alloc, even though the head page
-> is part of sl_alloc. I was tempted to drop the head page argument, but
-> taking both did not seem wrong, or even that bad, so I left it as is.
+On 10/12/2026 11:26, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] KVM: arm64: gmem_in_place_conversion bypasses non-Realm gmem
+>    guards
+> --
+> 
+> commit f07cf83458fcfcf458b5d19733e6cbdd6946cbb8
+> Author: Steven Price <steven.price@arm.com>
+> 
+> KVM: arm64: CCA: Advertise private memory support for Realms
+> 
+> This commit defines kvm_arch_has_private_mem() for arm64 to return true
+> for Realm VMs, which also enables gmem_in_place_conversion in generic
+> KVM.
+> 
+>> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+>> index 3ddeddfacd062..55673d08e3ebc 100644
+>> --- a/arch/arm64/include/asm/kvm_host.h
+>> +++ b/arch/arm64/include/asm/kvm_host.h
+>> @@ -1607,6 +1607,8 @@ struct kvm *kvm_arch_alloc_vm(void);
+>>   
+>>   #define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor == VM_REALM)
+>>   
+>> +#define kvm_arch_has_private_mem(kvm) kvm_vm_is_realm(kvm)
+>> +
+>>   #define kvm_has_mte(kvm)					\
+>>   	(system_supports_mte() &&				\
+>>   	 test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
+> 
+> [Severity: Medium]
+> Does enabling gmem_in_place_conversion bypass the non-Realm guest_memfd
+> guard and let non-Realm VMs map private guest_memfd pages?
+> 
+> Defining kvm_arch_has_private_mem() sets gmem_in_place_conversion to true,
+> so kvm_gmem_prepare_memory_region() marks every guest_memfd slot
+> KVM_MEMSLOT_GMEM_ONLY.  The !kvm_memslot_is_gmem_only(new) guard in
+> kvm_arch_prepare_memory_region() then becomes dead code.
+> 
+> Binding a non-mappable, private-by-default guest_memfd (flags == 0) now
+> succeeds on non-Realm VMs instead of returning -EINVAL.
 
-That was 100% intentional.
+OK, but we established that (which you seconded here [0]), that this is
+a userspace issue with in-place conversion support.
 
-I wanted there to be obvious symmetry here:
+[0] https://lore.kernel.org/all/sashiko-outbox-229096@kernel.org
 
-	populate_pa_list(head->sigstruct_pages_pa_list, sig, sig_nr_pages);
-	populate_module_pa_list(head, sl_alloc,
-				mod, mod_nr_pages);
 
-to show that both population calls work on the same "head".
+> 
+> Because gmem_abort() and kvm_translate_vncr() call kvm_gmem_get_pfn()
+> without checking kvm_is_private_gfn(), non-Realm VMs silently map
+> KVM_MEMORY_ATTRIBUTE_PRIVATE pages instead of exiting with
+> KVM_EXIT_MEMORY_FAULT, contrary to the commit message.
 
-Ideally, it would look like this:
+Given none of the other VMs has private memory support, the GMEM
+attribute doesn't really matter. i.e., the attribute is simply a
+property of the Guest memfd and it only affects the VMM-Gmemfd
+interface.
 
-	populate_module_pa_list(head, tails, ...);
 
-but I didn't have a super nice way to do that _and_ pass along the tail
-array length information. It should have been mentioned in the changelog.
+> 
+> For VM_PROTECTED_PKVM, binding a flags == 0 guest_memfd also succeeds
+> even though protected_pkvm_mem_abort() ignores guest_memfd and pins
+> userspace_addr instead.
+ >
+> Rejecting non-mappable guest_memfd slots for non-Realm VMs in
+> kvm_arch_prepare_memory_region() and checking kvm_is_private_gfn() in the
+
+Like we have established already, there is no non-mappable gmem with
+inplace conversion.
+
+> non-Realm gmem fault paths would preserve the non-Realm restrictions.
+
+May be this is a reasonable thing to do. Exit to the VMM if the
+kvm_gmem_is_private_gfn() and !kvm_arch_has_private_mem().
+
+Cheers
+Suzuki
+
+
