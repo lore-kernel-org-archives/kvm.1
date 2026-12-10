@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911198;
-	b=JCUE9gB1A0mdXhCvMJoKtsedasrEISQjX0has+3XSf1LoYlGmmxkA3kN3hFT+x37Cgqv
-	 AK1efRtFrvGf554qYI3fujcqPyhoVbuNj9gvQZ4EWd+tSS6d6yTdsJ2TmSp59LD/6gtTX
-	 YShQ7qDVgiBhBBvip7HYhwFS/PGwU8j96QUkfK4hdFHEEVZXYZTTR/TymfAHpiAqeSNha
-	 5BLei55xINaTpJPGWx+b5ux3U8PyGc5Ke4mYd7ZYjGxWkiB9Du3lqnovVY5xZbhq6K7kI
-	 9B0GXBkhfrAtBhpZMMEPL/E7fEt1M2uwLYOBgIRLztxMiQtnHzDGc8yDRltFQb50iPw==
+	t=1796911199;
+	b=pijzM8XbU9r6QUs6gEeVRNAaxPWbPRNDldaua+CyWxlS7hc7b4u63yQlUftD76cVj5V/
+	 fwGvBP8nSb7TVlvSsfCA1o08KGNhURMezuJ7e7T8uAKCJM5Mlh+N+jCMFNWBKajiR0ie9
+	 DQvBuaWgrb2l3Z7mwfOr1+NmORoND7jjm6QPQ1TWuKFv7chcjoK65K/6IwlcLHvgvFC4+
+	 E7XHkqmDeZXMXul9tcjCcXFESHkNJ3pcM45M84J37MYdPxi375SYd2yCqN87zfkxzmU1F
+	 QoQATmgMWTR6DjfUMQhP9kf+O1fBs33SFRgMnNgBUuc1ASqgQXd/mA3KYSZqSllY3cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911199;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Qdx6I/D1mNYQYs/ezul7D4Dk+8dUd9GDsjWbUeZgwYo=;
-	b=bI0f4OxNhug59MDnTbRnH7ju15dDFfKxIyRH0UR52QnUGC4EgRJ6c0l/SeblCuEa7nHx
-	 rPTzj6UkDyJjbSQN1xgS14rB5rtjAW1I/3PL5cgCXdCCvTigVuTMaF8wQFyCrrWLysUEe
-	 94puxOSKA67nuRlMyWawPGdGQf1fDnMbp5IrPgnqZRfdVr2mMI4R/6JHhambyG+QazdRC
-	 x0ynrL4PQn2ZLWQ111psrkRLjHIuomk+WaqBV9t5eu5+up07wRmy4DqU7hNVJ5L5tAmY0
-	 5ssvQSR9Sq3gul5WqjreOCKEe1HMoUtX+pAVu121qorxLGUrMAJJP5TO5f2FZ0eHsdg==
+	bh=ERmyqQdZcnTEiPlZQ7HnKsbnsy7A841ulQMnV0LDQ3g=;
+	b=ZJhmavqGQTvkOUWzHXF3+v/OyAbopHnRnddhtJj37Kzr/94FkycgxBglMncWsCBk9YQw
+	 NcuElRuNxHjo9+V86xN/7xDXjkh04UBepeBtLyPwNd68OEVvO9wDUohihVLt4dA/YEOLq
+	 76/tCiHSlZ6MQ8l0IRaDds+ozAj15LP6BPV/IjsH3GK54ySX0fmf7Q0JYQxs5vk9GUpS2
+	 Zxo3Wok0XbnN6naTZna8BrngKWY8MW+9keI311FQFfQvsQGPJfwZcTVeSHIq4ULVmVBOd
+	 FFwZ/+lGRlTKtV16ItXCoepDJAdy10MCcFGbQUpeahJqgTiLt7LNF/IGSgQyPb2i9Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="NG/hESIP";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E4ijioTY;
 	arc=none smtp.remote-ip=192.198.163.10
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C954D60A260F;
-	Thu, 10 Dec 2026 13:59:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C954D60A260F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CCBD60A2617;
+	Thu, 10 Dec 2026 13:59:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CCBD60A2617
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NG/hESIP
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E4ijioTY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796911198; x=1828447198;
+  t=1796911199; x=1828447199;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Qdx6I/D1mNYQYs/ezul7D4Dk+8dUd9GDsjWbUeZgwYo=;
-  b=NG/hESIPBs7wKCtze3ACN1wpNKxZHJSZFZ8A5wT5AIcdbUBP1op0taFS
-   HmsrQTO8b8kYQeLZPi4swYf1AQMsIPeJGRU2Y6Vr8m4yvWE/DiecmOVU4
-   XS9j4dHV1BzvGkRvJGggYnmW9BK3vxNscSNBMv+7ghNzmKfH9VVvopHQl
-   3/BHHVXErKM1Vs3KBtMAB/ItZwuoFbE4fKQkggD5FEM7Vk0oGKNs5lXSU
-   doVxm0wEkgEQLEem6r5Wrpmt2GWBKmmYkJnESMuzQg5P/YJyjcCTukTWA
-   v4kLULk8GQMWJBX0ZmMLvekEDc/zSvhQDvfgyDzEC6VlGphaKV4TochNL
-   g==;
-X-CSE-ConnectionGUID: SeV6nqXkRrG+ofzwNil5tg==
-X-CSE-MsgGUID: 4OZeDMRxTbiwXzCoX8nUbQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5801687"
+  bh=ERmyqQdZcnTEiPlZQ7HnKsbnsy7A841ulQMnV0LDQ3g=;
+  b=E4ijioTYhsgDcds44GfHkkL48OJVk0ZRHFwt3NcYmE36Fg35jKfyqGem
+   m6nndLkQ0lMkxvNYixGFZgHC2iVjWKY7W9cm3Q6iONqaMgLzy6fksIVef
+   Ns0sxIA8/+q9LmtG4ADYd6mmsZH+MI7/ID6rUJvQTy6HIRscVqk1HBHgS
+   U5x2NR2fcGNE8n4KXUlrIXFcoP16gHy2D/Cqi8QdfbKwOGQyAYUy6IErn
+   SCB+2GHZuN1O/jpeTAwnWhPKkE2/kIYlUinLnmLqec0xWSVUCDHp4Dg61
+   4D6BDjS6Wnq3E2BMbvK2uX6E5lFdjUwAeoqZqoCg/XeICkGkgR2mjYjYJ
+   Q==;
+X-CSE-ConnectionGUID: E5o7fV3IQVKlcZ+NRbkzKw==
+X-CSE-MsgGUID: kcciT3OoSBq8GrPQXAIs5g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5801695"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5801687"
+   d="scan'208";a="5801695"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
   by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:59:58 -0800
-X-CSE-ConnectionGUID: FYQ4wE2MQkeZk+dvZrTkOA==
-X-CSE-MsgGUID: 1wOVi8stR7qj4jkUAFHm3g==
+X-CSE-ConnectionGUID: cFaoP/0XTOSVR3JATTcuAw==
+X-CSE-MsgGUID: V6e+3vXcSNOELt5imSnUeQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15480436"
+   d="scan'208";a="15480440"
 Received: from 984fee019967.jf.intel.com ([10.23.153.244])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:59:58 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 05:59:59 -0800
 From: Chao Gao <chao.gao@intel.com>
 To: linux-kernel@vger.kernel.org,
 	linux-coco@lists.linux.dev,
@@ -68,18 +68,18 @@ To: linux-kernel@vger.kernel.org,
 Cc: yilun.xu@intel.com,
 	arjan.van.de.ven@intel.com,
 	binbin.wu@linux.intel.com,
-	Dave Hansen <dave.hansen@linux.intel.com>,
 	Chao Gao <chao.gao@intel.com>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
 	Thomas Gleixner <tglx@kernel.org>,
 	Ingo Molnar <mingo@redhat.com>,
 	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
 	x86@kernel.org,
 	"H. Peter Anvin" <hpa@zytor.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>
-Subject: [PATCH v6 8/9] x86/tdx/seamldr: Add space for tail pages
-Date: Thu, 10 Dec 2026 05:56:53 -0800
-Message-ID: <20261210135704.43196-9-chao.gao@intel.com>
+	Kiryl Shutsemau <kas@kernel.org>
+Subject: [PATCH v6 9/9] x86/tdx/seamldr: Support multiple sigstruct pages
+Date: Thu, 10 Dec 2026 05:56:54 -0800
+Message-ID: <20261210135704.43196-10-chao.gao@intel.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261210135704.43196-1-chao.gao@intel.com>
 References: <20261210135704.43196-1-chao.gao@intel.com>
@@ -94,54 +94,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Dave Hansen <dave.hansen@linux.intel.com>
+TDX module sigstructs are limited to 4KB. Each update image carries a
+sigstruct, which is handed to P-SEAMLDR in 'struct seamldr_params' along
+with the module binary. The structure has room for the physical address of
+only one sigstruct page.
 
-Now that everything is in place, tail pages can be supported. Add some
-to the allocation structure.
+TDX modules are moving to a post-quantum signature algorithm. Its
+signatures are far larger than the ones in use today, so the sigstruct no
+longer fits in 4KB.
 
-15 tail pages means TDX modules can be:
+The P-SEAMLDR ABI was extended to take up to four sigstruct pages. The
+physical addresses of the three added pages go in new fields that follow
+the existing one, in space that was reserved. P-SEAMLDR allows these fields
+to be non-zero only if the 'version' field of the structure is set to 1.
 
-	495 head pages +
-	15 * 511 tail pages = 32640k
+Grow sigstruct_pages_pa_list[] to four entries to match. In anticipation of
+this change, the list is already filled in a loop, so filling the new
+entries needs no new code.
 
-So a wee bit shy of 32MB.
+Use version 1 only when the sigstruct spans more than one page. Old
+P-SEAMLDRs reject version 1, so this keeps today's modules working on them.
+P-SEAMLDR enumerates its support for version 1 with a feature bit. Do not
+query it. Userspace selects the update image and is responsible for
+ensuring the module is compatible with P-SEAMLDR.
 
-15 tail pages is an arbitrary choice. That 32MB limit will not be
-reached in the foreseeable future, as upcoming modules are a little over
-2MB. Small modules leave the tail pages unused until they are freed at
-the end of the update.
+Note that in Linux kernel uABI design, reusing a field that was reserved
+and had to be zero normally needs no flag or other opt-in. The P-SEAMLDR
+ABI is a bit odd in bumping the version for this.
 
-With 15 tail pages, allocating 'struct seamldr_alloc' needs 64KB of
-physically contiguous memory. That can fail when memory is fragmented.
-But even if it does, the running TDX module is unaffected and the
-module update can simply be retried.
-
-It would be _possible_ to allocate the structure with kvzalloc(). But
-it is not worth it to make TDX module updates work in that rare case.
-
-Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
 Signed-off-by: Chao Gao <chao.gao@intel.com>
+Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
 ---
-Changes from Dave's bigseamldr branch:
-- chao: in the changelog, explain the choice of 15 tail pages and
-  address the memory fragmentation concern sashiko raised on v5.
+v6:
+ - Rebase onto Dave's series
+
+v5:
+ - Explicitly state that bumping the version for this change is odd [Rick]
+ - Collect Rick's tag
+ - Reword the version 1 description
 ---
- arch/x86/virt/vmx/tdx/seamldr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/x86/virt/vmx/tdx/seamldr.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/arch/x86/virt/vmx/tdx/seamldr.c b/arch/x86/virt/vmx/tdx/seamldr.c
-index a7539f051915..7994c1d89422 100644
+index 7994c1d89422..1d876635c261 100644
 --- a/arch/x86/virt/vmx/tdx/seamldr.c
 +++ b/arch/x86/virt/vmx/tdx/seamldr.c
-@@ -29,7 +29,7 @@
+@@ -27,7 +27,7 @@
+ #define SEAMLDR_NR_PA_ENTRIES_HEAD_PAGE	495
+ #define SEAMLDR_NR_PA_ENTRIES_TAIL_PAGE	511
  
- #define SEAMLDR_MAX_NR_SIG_PAGES	1
+-#define SEAMLDR_MAX_NR_SIG_PAGES	1
++#define SEAMLDR_MAX_NR_SIG_PAGES	4
  
--#define SEAMLDR_ALLOC_TAIL_PAGES	0
-+#define SEAMLDR_ALLOC_TAIL_PAGES	15
+ #define SEAMLDR_ALLOC_TAIL_PAGES	15
  
- /*
-  * The seamldr_params "scenario" field specifies the operation mode:
+@@ -50,7 +50,7 @@ struct seamldr_params {
+ 	u32	version;
+ 	u32	scenario;
+ 	u64	sigstruct_pages_pa_list[SEAMLDR_MAX_NR_SIG_PAGES];
+-	u8	reserved[104];
++	u8	reserved[80];
+ 	u64	module_nr_pages;
+ 	u64	module_pages_pa_list[SEAMLDR_NR_PA_ENTRIES_HEAD_PAGE];
+ 	u64	next_pa; /* Points to the first tail page. */
+@@ -240,6 +240,12 @@ static void populate_seamldr_params(struct seamldr_alloc *sl_alloc,
+ 	struct seamldr_params *head = &sl_alloc->root;
+ 
+ 	head->version		= 0;
++	/*
++	 * Use version 1 only for multi-page sigstructs, to stay
++	 * compatible with old P-SEAMLDRs that lack version 1 support.
++	 */
++	if (sig_nr_pages > 1)
++		head->version	= 1;
+ 	head->scenario		= SEAMLDR_SCENARIO_UPDATE;
+ 	head->module_nr_pages	= mod_nr_pages;
+ 
 -- 
 2.52.0
 
