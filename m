@@ -1,51 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894543;
-	b=DrToTm0SascyXl0npWsHy2SNvVyJESoyXhrBQLd3TQpvAgbPFsb87dyvMWZrK536Iiw0
-	 +Iir9eIYopseHlQcTjqFpgH4qQGbzo12XD61TDayFTYz3zkVRE7f6Xiwl6shU5aP3rpZ4
-	 rWBpORKljYr78VVig4haMWc5eMUma9Gro475QdrfMYWpwr/a7oe/v7szafoWB2+xJ+moe
-	 zc5h8L9JewMMnm/mWTZp0sU6d7O543J6QpR5ZRu1uEoxEVgiDc2uxTcbFW7DZ4Zdvu2/H
-	 r6CwL5iMWOBCGUwYjwTzUk3ebfLR2iTPfjlX/yc796uxPf5zmO3/ISojhVpo9Qfkrww==
+	t=1796895538;
+	b=oI1D/G3Yu7fr6ejZRg9tOQMmrPH6JU8cY5J5RL/7UTUDJ/8sBnK1SCdM+fZA1L5qSTn/
+	 cVHN1xcTvbV5DjqFbMrffJM+mM5olxHbyKHs4CLnnt9ekt5Ew6W8Ym3ibRlOiBNRsfImi
+	 jkhX8s9NUC0UnVCpFfT5h2ZftU28v2vHHG3kNIalYTvxHTdSDFr3I8X6hG9KmZY+Nrevv
+	 BIUH3QroeP93Jf8guecbNvZPHtN6YU+D+g5F2GnRf4GcAx7t5VwynQce7HjukbXK/w//t
+	 PdG9eHMU1Njoa4hw9juSeN5UEyWPPPtznmVeO+cToc8qLUuWvf2Ua4dtES9owF9q1QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894543;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=mkEu/SO+FtVmL5MffEpEiF87+isG2ObSG8UufVg1o+8=;
-	b=U50mAmuD9AqgqFm8qWjS4wE5x54LSsIMU3rBJpch0CSUqyKANEz28YpJbX+RBJDN4u7o
-	 9CuCtObhwrlua1JiTC3AiGrWMafzhCRXg6aIjdyX0K4EjkuwW+SQtqpPqSrrn7S4LYOJu
-	 fO9r295tnXYCGG14Y6WQkZILa/QDO9A8Jm9uz1w6f+xXirnvAp3Aa5o9WgMaH/pb2NXFQ
-	 O0qJhS+BPui4t6dkfSp6S7vuXYOhkGjnz+OrpYDg6Bzrk7RG/HW4f82mX+T6zgKTVDTO0
-	 Tzr0xxzPOA8UYLdBkfhX0+QP4pvbAMspTchPH+OXrzHVvaPTCxQUTUinducNjLg9jMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895538;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OXQWrrQN1oYk4ReEr7oqlml7F8Kn92UfPRQVii/z2Es=;
+	b=PNYbSeriRUs7cU+kaVaw6SYT6fzb22ry70qQGArxI2cWWLw6L1Yf5uY0XS0uURmBux1Z
+	 K6bEcIumXLTmaSk5RWxXd4QraVREQ8l8YgKKBSAI7scn5tAB2QrEJ1htg4b/zoSrAEn+2
+	 xJ30seQAU0VkBTqamxkx5YK2qX7miHU4YajxH68aHofmKKzabuNlLHbzA6uVD/7FtQr8/
+	 1t+XABu2Ad1H6ozoEeCfT1mGn4Cion3I3U1h4h71BIw8HZivYdTYmENuDT20KBI9ajaED
+	 rqsUyO5g7ZtpL+Bs+NpeNg3H4G9jhdepQYPkI9mM9T/UFiT2ra+B4euTsbOmNHi5JKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74FE6606A31D;
-	Thu, 10 Dec 2026 09:22:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74FE6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.2.5.185])
-	by gateway (Coremail) with SMTP id _____8AxX9NLbxprDlcnAA--.43520S3;
-	Thu, 10 Dec 2026 17:22:19 +0800 (CST)
-Received: from localhost.localdomain (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJDxE+RKbxpr94E7AA--.51010S2;
-	Thu, 10 Dec 2026 17:22:19 +0800 (CST)
-From: Xianglai Li <lixianglai@loongson.cn>
-To: loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	lixianglai@loongson.cn
-Cc: Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>
-Subject: [PATCH] LoongArch: KVM: Delete the `kvm_is_ifetch_fault` function
-Date: Thu, 10 Dec 2026 17:02:05 +0800
-Message-ID: <20261210090206.3696467-1-lixianglai@loongson.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7GHthTz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA225606A323
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 09:38:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7GHthTz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 486721F00936;
+	Thu, 10 Dec 2026 09:38:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796895538;
+	bh=OXQWrrQN1oYk4ReEr7oqlml7F8Kn92UfPRQVii/z2Es=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=R7GHthTzhPxPWIwzg4lQIzX2gQnOMrmaRbURkosQFV02ZTV9dbFWch50DEvZGvEAc
+	 jSyXXeVGL/5XxYbFY6858qrv+TvuJME1CBchq4GmtR7f8omKDCkQC0XWbo2fGGuLhI
+	 AS6/syk1MjVtsgBwCmPekA7ltybEgMc+5Fe5WRuth7yoXz+0qLLjNX7PFxFqhzFYNl
+	 j2Sjs9YjjrmeUGmmke6kYlAdaQsH1Qpn1cAPMRh0jjd3xtW2y6HmDbDvmf4vtjrOpq
+	 NsIybGdQt/cFeTf6j5k9p3em5ZR+oPiwRh4ZoFLU0wWzCXQ+FXee+ZCni9Ffv4wx2s
+	 mN35vU1DHSH/A==
+Message-ID: <sashiko-outbox-260698@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] LoongArch: KVM: Delete the `kvm_is_ifetch_fault`
+ function
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xianglai Li" <lixianglai@loongson.cn>, kvm@vger.kernel.org
+In-Reply-To: <20261210090206.3696467-1-lixianglai@loongson.cn>
+References: <20261210090206.3696467-1-lixianglai@loongson.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -55,72 +59,63 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxE+RKbxpr94E7AA--.51010S2
-X-CM-SenderInfo: 5ol0xt5qjotxo6or00hjvr0hdfq/
-X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
-	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU5nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
-	nUUI43ZEXa7xR_UUUUUUUUU==
+Date: Thu, 10 Dec 2026 09:38:57 +0000
 
-The exit occurs during the second MMU, at which point badv is a GPA while
-pc is a GVA. In the host model, it is difficult to obtain whether page
-table mappings exist for the GVA and GPA, and thus we cannot determine
-whether the current problem is caused by instruction prefetch. Therefore,
-the original invalid flow needs to be removed.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] LoongArch: KVM: kvm_handle_rdwr_fault() routes TLBI faults to
+  MMIO read
+--
 
-Signed-off-by: Xianglai Li <lixianglai@loongson.cn>
----
-Cc: Tianrui Zhao <zhaotianrui@loongson.cn> 
-Cc: Bibo Mao <maobibo@loongson.cn> 
-Cc: Huacai Chen <chenhuacai@kernel.org> 
-Cc: WANG Xuerui <kernel@xen0n.name> 
+commit 2b4715cc1dae81c0780956af4c55c7ce90bc3f25
+Author: Xianglai Li <lixianglai@loongson.cn>
 
- arch/loongarch/include/asm/kvm_host.h | 12 ------------
- arch/loongarch/kvm/exit.c             |  6 ------
- 2 files changed, 18 deletions(-)
+LoongArch: KVM: Delete the `kvm_is_ifetch_fault` function
 
-diff --git a/arch/loongarch/include/asm/kvm_host.h b/arch/loongarch/include/asm/kvm_host.h
-index b0692f89b243..957f50a6f186 100644
---- a/arch/loongarch/include/asm/kvm_host.h
-+++ b/arch/loongarch/include/asm/kvm_host.h
-@@ -339,18 +339,6 @@ static inline void update_pc(struct kvm_vcpu_arch *arch)
- 	arch->pc += 4;
- }
- 
--/*
-- * kvm_is_ifetch_fault() - Find whether a TLBL exception is due to ifetch fault.
-- * @vcpu:	Virtual CPU.
-- *
-- * Returns:	Whether the TLBL exception was likely due to an instruction
-- *		fetch fault rather than a data load fault.
-- */
--static inline bool kvm_is_ifetch_fault(struct kvm_vcpu_arch *arch)
--{
--	return arch->pc == arch->badv;
--}
--
- /* Misc */
- static inline void kvm_arch_hardware_unsetup(void) {}
- static inline void kvm_arch_memslots_updated(struct kvm *kvm, u64 gen) {}
-diff --git a/arch/loongarch/kvm/exit.c b/arch/loongarch/kvm/exit.c
-index 3b6daa946c76..d661593abefe 100644
---- a/arch/loongarch/kvm/exit.c
-+++ b/arch/loongarch/kvm/exit.c
-@@ -684,12 +684,6 @@ static int kvm_handle_rdwr_fault(struct kvm_vcpu *vcpu, bool write, int ecode)
- 		if (write) {
- 			er = kvm_emu_mmio_write(vcpu, inst);
- 		} else {
--			/* A code fetch fault doesn't count as an MMIO */
--			if (kvm_is_ifetch_fault(&vcpu->arch)) {
--				kvm_queue_exception(vcpu, EXCCODE_ADE, EXSUBCODE_ADEF);
--				return RESUME_GUEST;
--			}
--
- 			er = kvm_emu_mmio_read(vcpu, inst);
- 		}
- 	}
+This commit deletes kvm_is_ifetch_fault() and removes the instruction-fetch
+fault check from kvm_handle_rdwr_fault().
 
-base-commit: 2076c0591c1f232f3c1e6ce047f189bcf59610b4
--- 
-2.43.0
+> diff --git a/arch/loongarch/kvm/exit.c b/arch/loongarch/kvm/exit.c
+> index 3b6daa946c764..d661593abefe0 100644
+> --- a/arch/loongarch/kvm/exit.c
+> +++ b/arch/loongarch/kvm/exit.c
+> @@ -684,12 +684,6 @@ static int kvm_handle_rdwr_fault(struct kvm_vcpu *vc=
+pu, bool write, int ecode)
+>  		if (write) {
+>  			er =3D kvm_emu_mmio_write(vcpu, inst);
+>  		} else {
+> -			/* A code fetch fault doesn't count as an MMIO */
+> -			if (kvm_is_ifetch_fault(&vcpu->arch)) {
+> -				kvm_queue_exception(vcpu, EXCCODE_ADE, EXSUBCODE_ADEF);
+> -				return RESUME_GUEST;
+> -			}
+> -
+>  			er =3D kvm_emu_mmio_read(vcpu, inst);
+>  		}
+>  	}
 
+[Severity: High]
+Does removing this check cause stage-2 instruction-fetch faults on unmapped
+or MMIO GPAs to fall through into kvm_emu_mmio_read() with a stale
+vcpu->arch.badi?
+
+LoongArch hardware already separates instruction-fetch faults (EXCCODE_TLBI)
+from data-load faults (EXCCODE_TLBL), and kvm_fault_tables dispatches both
+through kvm_handle_read_fault() with ecode passed to
+kvm_handle_rdwr_fault().
+
+On EXCCODE_TLBI, hardware does not update LOONGARCH_CSR_BADI and KVM never
+clears it on guest entry, so kvm_exc_entry saves a stale instruction word
+into vcpu->arch.badi.  If that word decodes as a load, KVM runs a spurious
+MMIO read at the faulting GPA, overwrites rd, and advances guest PC.
+
+Decoding a stale host or cross-VM LOONGARCH_CSR_BADI word also acts as an
+oracle on that value.  When decoding fails, KVM injects EXSUBCODE_ADEM with
+the GPA badv instead of EXSUBCODE_ADEF with GVA pc, leaving the
+EXSUBCODE_ADEF branch in _kvm_deliver_exception() unreachable.
+
+Should this check ecode =3D=3D EXCCODE_TLBI instead of removing the guard?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210090206.3696=
+467-1-lixianglai@loongson.cn?part=3D1
