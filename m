@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892516;
-	b=tqNoda/xgdQD8y3BT8S7dVbDkBKD+SPTrTPDZXirO7g2yWcDAstQEDYlXalJx6gDeReI
-	 D622VExvGNkPs+CA1nQk5E8HmLPCLQ0JAPldppF8D+TIxPPUs6L9BpvSwBx524Uhlk545
-	 awgdTna1TBzvmfxD+Ksjw0dmJVQPb0MC4XRx+6C7MFSlewLr3mO0vFJeznfJoF4BMHOW/
-	 5TTT7g5eDTrTtwIRCJoM03MA67tjd1j7nUfmJaklcitI5BguWmcK3dSzCkVdplXf9iQGt
-	 kEIvjdKc5RZ8Xa8mYLSgkia4BOQid7L9d1Jsig0rtLZqz/X/NcdGyv7YJwxzlPVk1lA==
+	t=1796892544;
+	b=ghLFcisWJlCvv90GBKw0eEHjqhIxnqnX26bGg/S9EBGZYPQm1qeUaPmrMco03sSacVw8
+	 q+i9yCuMCT0K78h0Hq13WbUIY9qERoV/CJnPfRQ8OQuMw3qUqrMYae8TqLNm6q5t0sdBL
+	 VxNmt9rehJM15rVNL86A1FBuBpN/vAk+Me8mSlckTCJr4oM51PUldhRqEH987VYwm21rt
+	 ZRCKNzaTpgKEOqs6fSw6WFu2L8NbSBhMaLr6Wf+cp1Es6qg0ZUc/W2aAm1eQZSHWkddRx
+	 BzUxxt1WVroJdLltc7YD4aq7PrcaCZCpwkFomh/Ej59O0OXucz84myJ1geO3etLk86g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892516;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=cCSoB+Kaf3Uir98uFtxHP55yrpkxeeDomuv0PdGtgyo=;
-	b=OqmzHg1qcDnj/mcI4oNzGejBZ6LLJRRnOoxCDWOxpdYKayd9t6Fi8fu/JjxNScbWHWYe
-	 68ne9DE031xNFM5b/VFnOKDfHFt5m5JNpHXLURteYxCE7SHcK13kJXax/0aPWx3jRQFWD
-	 J7YrYgoVzT1+ngtA+jvrUuWUc6kWCy42Qi1H1msgx/9VFC1S/NIgQiqFzm+0I+M5txv3Q
-	 pmYT3RIkHMA/iEen2CIuxqnINyOEAimOXsvwmOPqQi1E+TVJiJ9izKCezSGw1WcT7Gmjs
-	 SecklwuFjYLS6L7P22bAxwhis1Ogx0D9H4Mvtle/pYT+3OePK7wVAiSfRDsz73lFkZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892544;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=J1oLqWb2Eqp3jHZctcHtlMGK5GxoTP6mmo2iVfrX04Y=;
+	b=ti1kfZvfZV+19ezYvRnDg5iMia4EZ91+bUZvHtjSjG2LcmGS/7i4SV0iPWJUCIEJ0/NE
+	 Nutov1qFGTIm3gkcIH98wHYtYXqdQ+IOtZBsFuxNbrth/tK192yToKo1znYuN8y+7Ek3X
+	 PsweUcdeLWOz7BWdgcECaan1NYCJ1/csvnqYMMdzPdQ5O/p37orcyaOF6KPWhyaJ01yqx
+	 HHS1T8FjynhBPj0FKHao/xMzdF2S2P7JiPzl17MX7v4fXRiV12MHlNm9f7mHcEsvgG4oQ
+	 z2BVoJM6iFh49eSjXIPci5+y3pcgJOGL4OFgVcEYFYa/yjFTp/krqzAQ5bMq7PwFokA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQydSTXd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=chinamailservice.com;
+	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
+	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=xRGjHzZ8;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=SpsGlEPj;
+	arc=none smtp.remote-ip=23.251.234.1
+Received: from e234-1.smtp-out.ap-northeast-1.amazonses.com (e234-1.smtp-out.ap-northeast-1.amazonses.com [23.251.234.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88728606A31D;
-	Thu, 10 Dec 2026 08:48:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270F0606A327
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 08:49:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270F0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQydSTXd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06E51F0092B;
-	Thu, 10 Dec 2026 08:48:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892516;
-	bh=cCSoB+Kaf3Uir98uFtxHP55yrpkxeeDomuv0PdGtgyo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TQydSTXdRif+em/oUItdWRyc8rSVI7QM590VlK2XJGtaVaRAiiDpIlwi+ZP5fy8is
-	 tqgc2fXsukp4UYmQN3DakAXP0E2XNKsHczUJiUFU+KFLRRK3gcIeqhumBCCdLApw9p
-	 xGTFXw52Zd3YcQC2xz39jN5M3IHDEK/LEF8WOFoB9NhMAa2m22AqswNMDnhUaE8D2V
-	 SWfYkJb5PYSxYa9YCzK2lobMQOlF2a+DRcSJNJoBmx+2iVd5BQRl5PsflhcVh5RrF4
-	 x6SSf2ZfLViOfWk69BoMx8qhVu1rLXtl6A7Bagz7IQaZ2W39PHSAOUV8dHhvHFLzkw
-	 cFKTDOWS0Tz5g==
-Message-ID: <sashiko-outbox-260572@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 10/18] KVM: arm64: selftests: Add pkvm_smccc
- hypercall test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fuad Tabba" <fuad.tabba@linux.dev>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261210083513.2257593-11-fuad.tabba@linux.dev>
-References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
- <20261210083513.2257593-11-fuad.tabba@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=xRGjHzZ8;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=SpsGlEPj
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
+	t=1796892543;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=J1oLqWb2Eqp3jHZctcHtlMGK5GxoTP6mmo2iVfrX04Y=;
+	b=xRGjHzZ83oTvIrjBWd15nXx5fjhbbO8MznTY0Iz/RmZTsXA1vPCJQgpWMTt8bO1+
+	PoC6tX3DJlKtZnAUbWBko8mg5SIjgUkQMkepZOXJsw7TPcD5wu0KFU/I6GH/butxyVF
+	DjW/2FT4xG3LzXwr4qnWKKXCZETuB/uH/Gkny9WMm2zyLYXJdTmwsF2FBYTGP8voiLe
+	gDIopJePZuhf1qN7YAk3sFTPCZysSTNkqNAfCIkmK84+FloBUw8UEMgQn0z5rGGekHx
+	mbR9melPlT3uPFZfi8yOMsa/hephXbumByj67IMJi33enNOrAfPlaNBWfv9WSBKbuZ2
+	wdn0KVwaAQ==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796892543;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=J1oLqWb2Eqp3jHZctcHtlMGK5GxoTP6mmo2iVfrX04Y=;
+	b=SpsGlEPjYRKSwzaIswphDKmXDCwXEr02hweNw1LbE/knQsXaUnSKjMxytXb5TzsX
+	xXaXdHgg81vm8ruvK+vzNXrtvKLsm67zkzYiuwXdzvfxQG6CvM/sqk31TWU73gY/N4W
+	nQSbyGUpxeCFgniln9qEHIy9VqGpApf6Btsvor1s=
+From: Customer Care <care@chinamailservice.com>
+To: kvm@vger.kernel.org
+Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8B=E2=80=8D?=
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,59 +65,24 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:48:35 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010601a25f24479b-ad782629-22ce-4015-b529-a8f1718f7e44-000000@ap-northeast-1.amazonses.com>
+Date: Thu, 10 Dec 2026 08:49:02 +0000
+Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
+X-SES-Outgoing: 2026.12.10-23.251.234.1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: arm64: selftests: missing SMCCC clobbers in guest_smc()
-  inline asm
---
+Hello,
 
-commit c7edf5fb9112aa820c74ea3db5b157184db4a6fd
-Author: Fuad Tabba <fuad.tabba@linux.dev>
+An unpaid balance on your AWS account has placed it in the suspension queue=
+. The suspension takes effect on 15 December 2026.
 
-KVM: arm64: selftests: Add pkvm_smccc hypercall test
+Sign in to your AWS console to settle the balance and remove the account fr=
+om suspension.
 
-This patch adds the pkvm_smccc arm64 KVM selftest to verify the SMCCC
-surface EL2 exposes to protected guests and that an SMC from a protected
-guest injects an UNDEF.
+Kind regards,
+Customer Care
 
-> diff --git a/tools/testing/selftests/kvm/arm64/pkvm_smccc.c b/tools/testi=
-ng/selftests/kvm/arm64/pkvm_smccc.c
-> new file mode 100644
-> index 0000000000000..a07e8db56b6f2
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/pkvm_smccc.c
-
-[ ... ]
-
-> +/* EL2 injects an UNDEF for a protected guest's SMC. */
-> +static void guest_smc(void)
-> +{
-> +	pkvm_guest_init();
-> +
-> +	{
-> +		register u64 x0 asm("x0") =3D ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_I=
-D;
-> +
-> +		asm volatile("smc_insn: smc #0" : "+r"(x0) : : "memory");
-> +	}
-> +	GUEST_ASSERT_EQ(undef_pc, (u64)&smc_insn);
-> +	GUEST_DONE();
-> +}
-
-[Severity: Medium]
-Should this inline asm clobber x1-x3 (or x1-x7, like __smccc_call())?
-
-If a regression causes EL2 to handle the SMC as an SMCCC call instead of
-injecting an UNDEF, smccc_set_retval() zeroes x1-x3 for
-ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_ID while undef_pc stays 0.
-
-Because &smc_insn is a link-time constant, the compiler can keep
-(u64)&smc_insn in one of those registers across smc #0.  That makes
-GUEST_ASSERT_EQ(undef_pc, (u64)&smc_insn) compare 0 =3D=3D 0 and silently
-pass.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210083513.2257=
-593-1-fuad.tabba@linux.dev?part=3D10
+https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
+/suspension.html
+=E2=80=8D=E2=80=8D
