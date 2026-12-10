@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796891826;
-	b=uL2cXWkH9PO7nT8ZbKsECaLGJ59klFns3+hqlhdA/DCjNqx2DMPc3jQbveg8ATSgHYCT
-	 9+AruN9AttUz9I0z9Os7yN+KhqS9eeRItXAr2QftX0DFjkov8Ru463p5TAjAgtmZCwx4k
-	 1riZEovIxGknKi1EsdY4d+5/IvtqP571v61xt02AZ1kr8TXTziy6T+MOkCLPjGXj5yK+P
-	 bSNdnXBAl2yXnoWjM/Su7IW7nlLB/L+VZUyC86l+2snV1vvOK8bbKE7KdTmYreByHbDFI
-	 iiN72BKCRBnEIzKBnjKjLUErmofwNeLESArJs7EhYdY7vhKO6qD57weoXQXjuLHnrmQ==
+	b=2NC4D5LudaEZw6ovXJ31HzTeO1Amq6lef+n1wLjGiu208YZFMnqaFLwiVx3AktZ3tP19
+	 /2pKBaW6M+yT19tjYspJE72tFcPnsZquGSrE/9DPn01rOaGtKUi9jiEaUGFcxdWk/5XiJ
+	 7qyOcpeYHaU1q6a/QaBLSkrTfplnCvCVgOKU6ekzC37Bjn9z9+SYCBJnaiVk+ewphR9uZ
+	 rQ8tehvwFL8Szm2FyKdxA86IbUX6VnjJU0pzl7uyjMrxQYBm0mdBC2J1n7byt50aSgc1c
+	 AtBe+wAPUWp7DBwa49XMFXOLQRfCNwZBsYmKykFYsYf3GSRgcNeHMbZ559EBkTTh95A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796891826;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=wu1h7DsQ4rrVBzhF4Y9Te5H7JpV19URnT7xvS3J2V98=;
-	b=fS8aF9v7xu/ORaibT1dk/DxNJ40nF4PkyyyUJ+2I1BmCIaoVLcFtLX1Yiur2JgjaA69d
-	 u+BnKgjmDWs+LbNycHczncrnLs98jQjnh8TXHduC+7o49GYBSBLUTnf3Bon4N+X8Po+6T
-	 /aru+A+V1vlDKQbWjL0gKk7DKtdNHR4D7lO1GIL0y3C+a6aC5rpTSvt0Lg8izI1VJptaY
-	 FFzhaIx2gHzMsA3D6Lp807fqKyOf0lAYYkr9qgYYETWM5X7yHdiJq73FFpl77ImqG+Z6H
-	 Oklxur/gGOE18dvijppZ3/JouyuQsrf6t4wSAtRfGvI3+gxtISi0icCdAjWUqwAGCoA==
+	bh=+YBuQHILaIzxk0c53uVDdoMAacRDHZ6uF/7D07KLjjc=;
+	b=tVFIsReb/iYn9Tu0IZjl7lq5Il/qEWnlg6UwqBN/MaCufzb6tOPRW+MXJ4shSZial3mH
+	 XtyEO7qv7YPxSTWOXzud3ZsiVEU8vFDrsNhM9TgThNL1f6XFaXMsEdzXt2UxF+nAmX/Pk
+	 1XMrrovj/AB670H4NiOJifBkqHxWzRe12EBZXQC5cLsa47Mh1H1C5v63oT/V8pcLSTKmm
+	 UqOhFrUxXDuFtHsGF4ggp4VnOUSAPvbhynMOSsuymIMj4RAwuDY9+lkfdR+i8f1bNFrl9
+	 26AWwBtyuHmofkyjJreDrCu5qiCrnvot12iOhAMTOaP7cLJ/zzl4GVxYuUMAtmCDScg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Y+sOOB/U";
-	arc=none smtp.remote-ip=91.218.175.3
-Received: from mta0.migadu.com (out-3.mta0.migadu.com [91.218.175.3])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h4n8F6hI;
+	arc=none smtp.remote-ip=95.215.58.22
+Received: from mta1.migadu.com (out-22.mta1.migadu.com [95.215.58.22])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E40F606A33F
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 08:37:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E40F606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D974606A681
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 08:37:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D974606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Y+sOOB/U
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h4n8F6hI
 X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=CQ0PPHlfTmCG1xOoFid7xPWKZ3SghRXGCce6lLM+dC4=;
+DKIM-Signature: a=rsa-sha256; bh=5syyat97LlL3SAI7sMGDM+gG1bNiwGpnChMt3d/0jKM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891822; v=1; x=1797496622;
- b=Y+sOOB/U65sYegR1vGo/ka+ws3NHRbTkVuQIV8cdR82DhG9lY+j5J05XrztQVDFOGlBHkgUk
- Asy+uO7XY94q0ZcrSWz8rJZBiGObYwjb570/6rzGR941yqHLcbEdkMUs75Tz0Jkd6nCi9qWuKhm
- jOMKBY6gxCjSf6A17EaqKKds=
+ t=1796891824; v=1; x=1797496624;
+ b=h4n8F6hIfAWnWRC2QyGs/zBe2GDApcuGOl8deTbdAotkGtP9TJoYUaBvL92WAuC4aFrUG00B
+ 9+PlospDAlnld6UJZN/0fXmJHahcAgn0cM3bZ9nfTsGaOFYFQ/zO/9HuE9A9oLxn9XA5xspWxpI
+ H0jWP2CKeiSjxMFvD2p8313k=
 X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f9a45ef664930f88;
-	Thu, 10 Dec 2026 08:37:02 +0000
-X-Mizu-Trace-ID: f9a45ef664930f88
+Received: by smtp.migadu.com with ESMTPS id 035c0cf0c606a9dc;
+	Thu, 10 Dec 2026 08:37:04 +0000
+X-Mizu-Trace-ID: 035c0cf0c606a9dc
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 16/18] KVM: arm64: selftests: Add pkvm_exceptions debug and SError test
-Date: Thu, 10 Dec 2026 08:35:11 +0000
-Message-ID: <20261210083513.2257593-17-fuad.tabba@linux.dev>
+Subject: [PATCH v3 18/18] KVM: arm64: selftests: Check MOPS, PIE, POE and FPMR in a protected VM
+Date: Thu, 10 Dec 2026 08:35:13 +0000
+Message-ID: <20261210083513.2257593-19-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210083513.2257593-1-fuad.tabba@linux.dev>
 References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
@@ -86,267 +86,123 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A protected guest can use self-hosted debug as a non-protected guest
-can, and EL2 delivers a virtual SError that the host injects.
+For each of MOPS, S1PIE, S1POE and FPMR that a protected VM's ID
+registers advertise, EL2 has to set up the HCRX_EL2 enables and the
+fine-grained traps to match.
 
-Check that a hardware breakpoint, a watchpoint and a single step reach
-the guest's handler, and that an injected SError is pending in
-ISR_EL1.A while PSTATE.A masks it and is taken once unmasked.
+Check from the guest that each feature works when its ID field is set,
+and UNDEFs when it's clear. Working means that its registers read back
+what the guest writes or, for MOPS, that a SETP/SETM/SETE fill
+completes. Also check that ID_AA64PFR2_EL1, ID_AA64ISAR3_EL1 and
+ID_AA64MMFR3_EL1 expose only what pKVM supports, and that WFxT and the
+128-bit System register features stay hidden.
 
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/pkvm_exceptions.c     | 227 ++++++++++++++++++
- 2 files changed, 228 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_exceptions.c
+ .../selftests/kvm/arm64/pkvm_id_regs.c        | 67 +++++++++++++++++++
+ 1 file changed, 67 insertions(+)
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 5e827a29a4437..759cdbf14a07b 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -190,6 +190,7 @@ TEST_GEN_PROGS_arm64 += arm64/nv_pre_fault_memory_test
- TEST_GEN_PROGS_arm64 += arm64/external_aborts
- TEST_GEN_PROGS_arm64 += arm64/mmio_sign_ext
- TEST_GEN_PROGS_arm64 += arm64/page_fault_test
-+TEST_GEN_PROGS_arm64 += arm64/pkvm_exceptions
- TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
- TEST_GEN_PROGS_arm64 += arm64/pkvm_id_regs
- TEST_GEN_PROGS_arm64 += arm64/pkvm_irq
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_exceptions.c b/tools/testing/selftests/kvm/arm64/pkvm_exceptions.c
-new file mode 100644
-index 0000000000000..b3fa56a84a10f
---- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_exceptions.c
-@@ -0,0 +1,227 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * pkvm_exceptions - debug exceptions and a virtual SError in a protected VM.
-+ *
-+ * Copyright (C) 2026 Google LLC
-+ * Author: Fuad Tabba <fuad.tabba@linux.dev>
-+ */
+diff --git a/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
+index 57e0eca14de7b..0e6fa9d658ec2 100644
+--- a/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
++++ b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
+@@ -33,6 +33,11 @@
+ #define DBGBCR_VAL	((0xfUL << 5) | (1UL << 1))
+ #define DBGWCR_VAL	((0xffUL << 5) | (3UL << 3) | (1UL << 1))
+ 
++/* The patterns set only allocated field values, since a reserved one reads back UNKNOWN. */
++#define PIR_PATTERN	0xeca87653210eca87UL
++#define POR_PATTERN	0x76543210UL
++#define FPMR_PATTERN	0x2a5a55c000UL
 +
-+#include "kvm_util.h"
-+#include "pkvm.h"
-+#include "processor.h"
-+#include "test_util.h"
+ extern unsigned char brk_insn;
+ 
+ static volatile bool undef_expected, undef_seen;
+@@ -124,6 +129,19 @@ static void assert_id_regs(void)
+ 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR2_EL1) &
+ 			(ID_AA64ISAR2_EL1_APA3_MASK | ID_AA64ISAR2_EL1_GPA3_MASK), 0);
+ 
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR2_EL1) &
++			(ID_AA64ISAR2_EL1_WFxT_MASK | ID_AA64ISAR2_EL1_SYSREG_128_MASK |
++			 ID_AA64ISAR2_EL1_SYSINSTR_128_MASK), 0);
 +
-+#define DBGBCR_BAS	(0xf << 5)
-+#define DBGBCR_EXEC	(0x0 << 3)
-+#define DBGBCR_EL1	(0x1 << 1)
-+#define DBGBCR_E	(0x1 << 0)
++	/* Of these registers, only the fields of the features pKVM supports may be non-zero. */
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64PFR2_EL1) & ~ID_AA64PFR2_EL1_FPMR_MASK, 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ISAR3_EL1) &
++			~(ID_AA64ISAR3_EL1_FPRCVT_MASK | ID_AA64ISAR3_EL1_LSFE_MASK |
++			  ID_AA64ISAR3_EL1_FAMINMAX_MASK | ID_AA64ISAR3_EL1_LSUI_MASK), 0);
++	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64MMFR3_EL1) &
++			~(ID_AA64MMFR3_EL1_TCRX_MASK | ID_AA64MMFR3_EL1_SCTLRX_MASK |
++			  ID_AA64MMFR3_EL1_S1PIE_MASK | ID_AA64MMFR3_EL1_S1POE_MASK), 0);
 +
-+#define DBGWCR_LEN8	(0xff << 5)
-+#define DBGWCR_RD	(0x1 << 3)
-+#define DBGWCR_WR	(0x2 << 3)
-+#define DBGWCR_EL1	(0x1 << 1)
-+#define DBGWCR_E	(0x1 << 0)
-+
-+#define NR_STEPS	3
-+
-+enum { CMD_INJECT_SERROR, CMD_CHECK_SERROR };
-+
-+extern unsigned char hw_bp, ss_start;
-+
-+static volatile u64 ex_pc, ex_addr;
-+static volatile u64 ss_addr[NR_STEPS + 1];
-+static volatile int ss_idx;
-+static volatile char write_data;
-+static volatile bool serror_taken;
-+
-+/* Masks debug on return so the breakpointed instruction runs. */
-+static void hw_bp_handler(struct ex_regs *regs)
+ 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64DFR1_EL1), 0);
+ 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64AFR0_EL1), 0);
+ 	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64AFR1_EL1), 0);
+@@ -179,6 +197,54 @@ static void assert_undef_regs(void)
+ 	GUEST_ASSERT_UNDEF(asm volatile(".arch_extension sve\n rdvl x0, #1" : : : "x0"));
+ }
+ 
++/* setp [x0]!, x1!, x2; setm; sete */
++static void mops_set(void *dst, u64 len, u64 val)
 +{
-+	ex_pc = regs->pc;
-+	regs->pstate |= PSR_D_BIT;
++	register void *d asm("x0") = dst;
++	register u64 n asm("x1") = len;
++	register u64 v asm("x2") = val;
++
++	asm volatile(".inst 0x19c20420\n\t.inst 0x19c24420\n\t.inst 0x19c28420"
++		     : "+r"(d), "+r"(n) : "r"(v) : "cc", "memory");
 +}
 +
-+/* Masks debug on return so the access completes. */
-+static void wp_handler(struct ex_regs *regs)
++/* A feature's registers and instructions work when it's advertised and UNDEF when hidden. */
++static void assert_feature_access(void)
 +{
-+	ex_pc = regs->pc;
-+	ex_addr = read_sysreg(far_el1);
-+	regs->pstate |= PSR_D_BIT;
-+}
++	u64 mmfr3 = read_sysreg_s(SYS_ID_AA64MMFR3_EL1);
++	u64 buf[4] = {};
++	int i;
 +
-+/* Sets SPSR.SS so that the next instruction is stepped too. */
-+static void ss_handler(struct ex_regs *regs)
-+{
-+	__GUEST_ASSERT(ss_idx <= NR_STEPS, "step %d past the stepped range", ss_idx);
-+	ss_addr[ss_idx++] = regs->pc;
-+	regs->pstate |= SPSR_ELx_SS;
-+}
++	if (SYS_FIELD_GET(ID_AA64MMFR3_EL1, S1PIE, mmfr3)) {
++		GUEST_ASSERT_RW(SYS_PIR_EL1, PIR_PATTERN);
++		GUEST_ASSERT_RW(SYS_PIRE0_EL1, PIR_PATTERN);
++	} else {
++		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PIR_EL1));
++		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_PIRE0_EL1));
++	}
 +
-+static void reset_debug_state(void)
-+{
-+	asm volatile("msr daifset, #8");
++	if (SYS_FIELD_GET(ID_AA64MMFR3_EL1, S1POE, mmfr3)) {
++		GUEST_ASSERT_RW(SYS_POR_EL1, POR_PATTERN);
++		GUEST_ASSERT_RW(SYS_POR_EL0, POR_PATTERN);
++	} else {
++		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_POR_EL1));
++		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_POR_EL0));
++	}
 +
-+	/* Clear the OS lock and double lock so debug exceptions are permitted. */
-+	write_sysreg(0, osdlr_el1);
-+	write_sysreg(0, oslar_el1);
-+	isb();
++	if (SYS_FIELD_GET(ID_AA64PFR2_EL1, FPMR, read_sysreg_s(SYS_ID_AA64PFR2_EL1)))
++		GUEST_ASSERT_RW(SYS_FPMR, FPMR_PATTERN);
++	else
++		GUEST_ASSERT_UNDEF((void)read_sysreg_s(SYS_FPMR));
 +
-+	write_sysreg(0, mdscr_el1);
-+	write_sysreg(0, dbgbcr0_el1);
-+	write_sysreg(0, dbgbvr0_el1);
-+	write_sysreg(0, dbgwcr0_el1);
-+	write_sysreg(0, dbgwvr0_el1);
-+	isb();
-+
-+	ex_pc = 0;
-+	ex_addr = 0;
-+}
-+
-+static void enable_monitor_debug(void)
-+{
-+	asm volatile("msr daifclr, #8");
-+	write_sysreg(read_sysreg(mdscr_el1) | MDSCR_EL1_KDE | MDSCR_EL1_MDE, mdscr_el1);
-+	isb();
-+}
-+
-+static void guest_hw_breakpoint(void)
-+{
-+	pkvm_guest_init();
-+
-+	reset_debug_state();
-+	write_sysreg(DBGBCR_BAS | DBGBCR_EXEC | DBGBCR_EL1 | DBGBCR_E, dbgbcr0_el1);
-+	write_sysreg((u64)&hw_bp, dbgbvr0_el1);
-+	enable_monitor_debug();
-+	asm volatile("hw_bp: nop");
-+	GUEST_ASSERT_EQ(ex_pc, (u64)&hw_bp);
-+
-+	reset_debug_state();
-+	GUEST_DONE();
-+}
-+
-+static void guest_watchpoint(void)
-+{
-+	pkvm_guest_init();
-+
-+	reset_debug_state();
-+	write_sysreg(DBGWCR_LEN8 | DBGWCR_RD | DBGWCR_WR | DBGWCR_EL1 | DBGWCR_E, dbgwcr0_el1);
-+	/*
-+	 * BAS = 0xff watches all eight bytes only from a doubleword-aligned DBGWVR.
-+	 * FAR still holds the address of the byte written.
-+	 */
-+	write_sysreg((u64)&write_data & ~7UL, dbgwvr0_el1);
-+	enable_monitor_debug();
-+	write_data = 'x';
-+	GUEST_ASSERT_EQ(write_data, 'x');
-+	GUEST_ASSERT_EQ(ex_addr, (u64)&write_data);
-+
-+	reset_debug_state();
-+	GUEST_DONE();
-+}
-+
-+static void guest_single_step(void)
-+{
-+	pkvm_guest_init();
-+
-+	reset_debug_state();
-+	write_sysreg(read_sysreg(mdscr_el1) | MDSCR_EL1_KDE | MDSCR_EL1_SS, mdscr_el1);
-+	isb();
-+	ss_idx = 0;
-+	/* Unmasking makes the step active-pending, so the first one is taken at ss_start. */
-+	asm volatile("msr daifclr, #8\n"
-+		     "ss_start:\n"
-+		     "mrs x0, esr_el1\n"
-+		     "add x0, x0, #1\n"
-+		     "msr daifset, #8\n"
-+		     : : : "x0");
-+	GUEST_ASSERT_EQ(ss_addr[0], (u64)&ss_start);
-+	GUEST_ASSERT_EQ(ss_addr[1], (u64)&ss_start + 4);
-+	GUEST_ASSERT_EQ(ss_addr[2], (u64)&ss_start + 8);
-+
-+	reset_debug_state();
-+	GUEST_DONE();
-+}
-+
-+static void serror_handler(struct ex_regs *regs)
-+{
-+	GUEST_ASSERT_EQ(ESR_ELx_EC(read_sysreg(esr_el1)), ESR_ELx_EC_SERROR);
-+	serror_taken = true;
-+}
-+
-+static void guest_serror(void)
-+{
-+	pkvm_guest_init();
-+
-+	GUEST_SYNC(CMD_INJECT_SERROR);
-+	GUEST_ASSERT(read_sysreg(isr_el1) & ISR_EL1_A);
-+	GUEST_ASSERT(!serror_taken);
-+
-+	local_serror_enable();
-+	isb();
-+	local_serror_disable();
-+
-+	GUEST_ASSERT(serror_taken);
-+	GUEST_SYNC(CMD_CHECK_SERROR);
-+	GUEST_DONE();
-+}
-+
-+static void serror_sync(struct kvm_vcpu *vcpu, struct ucall *uc)
-+{
-+	struct kvm_vcpu_events events = {};
-+
-+	switch (uc->args[1]) {
-+	case CMD_INJECT_SERROR:
-+		events.exception.serror_pending = true;
-+		vcpu_events_set(vcpu, &events);
-+		memset(&events, 0, sizeof(events));
-+		vcpu_events_get(vcpu, &events);
-+		TEST_ASSERT(events.exception.serror_pending, "vSError not pending after injection");
-+		break;
-+	case CMD_CHECK_SERROR:
-+		vcpu_events_get(vcpu, &events);
-+		TEST_ASSERT(!events.exception.serror_pending, "vSError still pending once taken");
-+		break;
++	if (SYS_FIELD_GET(ID_AA64ISAR2_EL1, MOPS, read_sysreg_s(SYS_ID_AA64ISAR2_EL1))) {
++		mops_set(buf, sizeof(buf), 0x5a);
++		for (i = 0; i < ARRAY_SIZE(buf); i++)
++			GUEST_ASSERT_EQ(buf[i], 0x5a5a5a5a5a5a5a5aUL);
++	} else {
++		GUEST_ASSERT_UNDEF(mops_set(buf, sizeof(buf), 0x5a));
 +	}
 +}
 +
-+static void test_serror(void)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_serror);
-+	vm_install_exception_handler(vm, VECTOR_ERROR_CURRENT, serror_handler);
-+	pkvm_run_loop(vcpu, serror_sync);
-+	kvm_vm_free(vm);
-+}
-+
-+static void run_debug_guest(void *guest_code, int ec, handler_fn handler, const char *name)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_code);
-+	vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ec, handler);
-+	pkvm_run_loop(vcpu, NULL);
-+	kvm_vm_free(vm);
-+
-+	ksft_test_result_pass("%s\n", name);
-+}
-+
-+int main(void)
-+{
-+	TEST_REQUIRE(pkvm_supported());
-+
-+	ksft_print_header();
-+	ksft_set_plan(4);
-+
-+	run_debug_guest(guest_hw_breakpoint, ESR_ELx_EC_BREAKPT_CUR, hw_bp_handler,
-+			"hardware breakpoint");
-+	run_debug_guest(guest_watchpoint, ESR_ELx_EC_WATCHPT_CUR, wp_handler, "watchpoint");
-+	run_debug_guest(guest_single_step, ESR_ELx_EC_SOFTSTP_CUR, ss_handler, "single step");
-+
-+	test_serror();
-+	ksft_test_result_pass("virtual SError taken on unmasking\n");
-+
-+	ksft_finished();
-+}
+ static void assert_host_handled(void)
+ {
+ 	(void)read_sysreg_s(SYS_CTR_EL0);
+@@ -192,6 +258,7 @@ static void guest_baseline(void)
+ 	assert_id_regs();
+ 	assert_debug_regs();
+ 	assert_undef_regs();
++	assert_feature_access();
+ 	assert_host_handled();
+ 
+ 	asm volatile("brk_insn: brk #0");
 -- 
 2.47.3
 
