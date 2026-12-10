@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796932993;
-	b=rc/N7xxgVEY7C0bHnUImzpHvPbJeuYDE5sXbjdRRwvGN/o8igEWCr60n3WidcDKc18wW
-	 8Ludu+MX2DLNfoVXz1xmDEoX95GRLRLFRnCtzy7BMzbjbLLz075Ny4IkB863r0Sv5C+e5
-	 B7+Akb1VIj3Cfse8AsgUUApGyVir1KhewV/iSkPWHwHMtmcJpyMc8Xi778Z8TEQN832aE
-	 k0D8clR6HFlV6QgP+MdxG7WXibOxILg0EEpeq0hA6VMnoKra2tlCUaIolzxO8T3ghs2qF
-	 WUrsH3QcA8QLd4s5EolKcCcUmVAECWGQvkY7qiZCmcY/NW99KiIVvbSyIIG4nPrpWiA==
+	b=YUqa4IQoP63wXyZqG8Cus4u2d9wECrvRp4gZppeLgmQZoGpJrwNpAb08S9yECJd7B/qE
+	 lYBxf/THQMAxp/pzovhDY17ZZhNQBJ+c72L+LCc5xLGE7RJQEn8Eu0pSAHvGc184eExsP
+	 +BWh7VwqK4iANZMRoG/Bs2w7Unql1vDoDHS5qRQrShUHlfRzy69fsndATLwQdOijDU3e3
+	 TB4nSAojTcE7rzcxWd+beum6vcj5bLbvB7Tg+199nc58h+qU8VQ14R5ebFyu5SPEGH2WL
+	 SlVUZcrIfjIL/X1XGbu9RbyKeZCjHZYMygiUJH/ed6p8fQ/nckNQLHDyU7MlaWbdWjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796932993;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=teOl6C1B2GSzL1z6itUy+jiWMpNQ/QIf+tLm6PRC2Eo=;
-	b=TDjm8tIr/TWtQx1ByZqPMGpeUSRoKrJJkWoUij6cv7EO7247P4MxjaUaCiuJ/wUjSTxj
-	 gHm6woMQsfrrcjI3vzq8BlimIMlEWVtcUpl4kIKwaxJm75Rlei4IvzbJuLI5SwaOhpXuY
-	 XoX4WSW4RYE9RXja0omQdkbUCyznXr93Qu9dw+1LKV94O+UD4C2XNYxNtbUmDK/wi7hTH
-	 oT45V67wmo8jD8XRDZ/wB5Kuun14ot58Nt9ZX8k82r3SR0ZRVrdMlXo8k2O24w0NxkyJw
-	 y88at1jtb75A6JWG3RcZ28+ebiH26uf/EtIFCs845Ib7VAL/CUf545CWR19vMPD0mwA==
+	bh=6m3OfP3vfhuBkU1xPS7Q3yf6Y6JGshRyHLB8eD4M4i0=;
+	b=VpRsDGCN1HLilVyPvbsj3vOdHjiSst3bYvUQykCzXRVfBARMXGQUW8yA6W6KHyhFYVO1
+	 InKxlItzHhLhBtq++xdm+6C2+VrLN1bP8yl2u4vQTCTw06ACdnLjhp3a7bHzNP8bmbc6g
+	 iw7K/iPy/jUP2CJyOcfcJt+oxBVItxV//YttBXzhruH6vL0UVWuvZhaT1xgZJdcKCJRUU
+	 THytoW2BCy/roMwgIxN5RFDQHhZorxNYND++mRlLaWUvVF+S5KPrmqKRI9PKY8siJP5O4
+	 Q3BeHbvz84VW88qUHDX9O5lsyZtzBGGzz/59KERHcsnIY392KY9Xh2rh5xaL/i68jXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJl3jLCk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDo14oUJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134A4606A33C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB15606A682;
 	Thu, 10 Dec 2026 20:03:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJl3jLCk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 987011F00A07;
-	Thu, 10 Dec 2026 20:03:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDo14oUJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1891B1F00A10;
+	Thu, 10 Dec 2026 20:03:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796932992;
-	bh=teOl6C1B2GSzL1z6itUy+jiWMpNQ/QIf+tLm6PRC2Eo=;
+	s=k20260515; t=1796932993;
+	bh=6m3OfP3vfhuBkU1xPS7Q3yf6Y6JGshRyHLB8eD4M4i0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kJl3jLCksKHq94s34aOoiF/FC3TIcup0eFAUSr1qJSzJNlsCVTsb4JI2sRa5Yb7WK
-	 xUFQLrtc0ngl7vq+co6BXd524hU8NA3PJa1PhE4nqF9ngzTQzmfef5XzuVXNXot9VP
-	 XGqa+EParTN/0UdgK/zgSQEZcDeT3B086wRAoSI5CSsnC4bj400MgkoVUJaj+cOGGf
-	 oij2a9jUhrBSZHGRyc6qAUqPMQ0RIf+RYHXRGwZkZULrSydnACoFyCR7zJ7u+/0ZJm
-	 W1nKSfen2Y9CYcJqP1EhCJrHksdTmBbqDfyplGgyOQZw1j30W+15IbEPi/J0qrCRzy
-	 lXvqDk1tD8Usw==
+	b=YDo14oUJpoSedE6ohtM7u5TiCu0rnIQ6KNZdjyXZWEUdua7ZVGwfXa9cFeFCzVGhZ
+	 sUupOB0GX8lQpTEB1TcdkB0Uy2wprCI3wh5WqweQ1MeAHYYzGcFbQEtDSMRGUnTQ2y
+	 qcy4xzpOwR3XaI/5X1nsGHp7NboWOEUH2yZOtVuxMjEqAxpSIB2SC7upYH079w7V4O
+	 hMhtcZnF2fp7kerfjVsonG3ZUmRJhbraYcFtRzGhHxGRsChpdczfdIRpaadMTLo1ZU
+	 532B+V54Lv0O/UqH3Z74KQtjv0JwDmox3nzJ60ESmBo+gILWx7RtVq1+ZG7vZVydiC
+	 Dq1bu7aOaVkRg==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -46,11 +46,10 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	Peter Gonda <pgonda@google.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/4] KVM: SEV: Always clear ASID->VMCB tracking on SEV VM destruction
-Date: Thu, 10 Dec 2026 20:03:02 +0000
-Message-ID: <20261210200303.769043-5-yosry@kernel.org>
+	Yosry Ahmed <yosry@kernel.org>
+Subject: [PATCH v2 4/4] KVM: SEV: Track ASID->vCPU instead of ASID->VMCB
+Date: Thu, 10 Dec 2026 20:03:03 +0000
+Message-ID: <20261210200303.769043-6-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261210200303.769043-1-yosry@kernel.org>
 References: <20261210200303.769043-1-yosry@kernel.org>
@@ -65,88 +64,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Clear per-CPU ASID->VMCB tracking for a VM's ASID when it is destroyed
-rather than when the ASID is freed. For mirror VMs, the ASID can outlive
-the VM and its VMCBs, leaving dangling pointers to the freed VMCBs.  If
-the freed VMCBs are re-allocated as VMCBs for a VM using the same ASID
-(e.g. during VM mirroring/migration), the tracking can miss a TLB flush.
+Track the last vCPU that ran with a specific ASID on each pCPU, instead
+of tracking the last VMCB. This is functionally equivalent when SEV VMs
+are not using nested.
 
-Clear the tracking in the pre-destroy hook, before the vCPUs and the
-underlying VMCBs are actually freed.
+When using nested, in theory, tracking the VMCB can cause spurious ASID
+flushes on nested transitions (once nested_svm_transition_tlb_flush()
+stops doing that unconditionally [1]).
 
-Fixes: 54526d1fd593 ("KVM: x86: Support KVM VMs sharing SEV context")
-Cc: stable@vger.kernel.org
+Tracking the vCPU conveys the intention of the code more clearly: Flush
+the ASID when switching vCPUs on the same pCPU (in the same VM). It also
+avoids leaving a dangling pointer to the vmcb02 if EFER.SVME is cleared.
+
+[1] https://lore.kernel.org/kvm/20261012233638.2546339-26-yosry@kernel.org/
+
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- arch/x86/kvm/svm/sev.c | 14 ++++++++++++--
- arch/x86/kvm/svm/svm.c |  1 +
- arch/x86/kvm/svm/svm.h |  2 ++
- 3 files changed, 15 insertions(+), 2 deletions(-)
+ arch/x86/kvm/svm/sev.c | 26 +++++++++++++-------------
+ arch/x86/kvm/svm/svm.c |  2 +-
+ arch/x86/kvm/svm/svm.h |  4 ++--
+ 3 files changed, 16 insertions(+), 16 deletions(-)
 
 diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-index d9f898f7dfdf6..be839b39b9d10 100644
+index be839b39b9d10..4838779bfe0fe 100644
 --- a/arch/x86/kvm/svm/sev.c
 +++ b/arch/x86/kvm/svm/sev.c
-@@ -337,8 +337,6 @@ static void sev_asid_free(struct kvm_sev_info *sev)
+@@ -320,14 +320,14 @@ static unsigned int sev_get_asid(struct kvm *kvm)
+ 	return to_kvm_sev_info(kvm)->asid;
+ }
  
- 	__set_bit(sev->asid, sev_reclaim_asid_bitmap);
+-static void sev_clear_asid_vmcb_tracking(unsigned int asid)
++static void sev_clear_asid_vcpu_tracking(unsigned int asid)
+ {
+ 	struct svm_cpu_data *sd;
+ 	int cpu;
  
--	sev_clear_asid_vmcb_tracking(sev->asid);
--
- 	mutex_unlock(&sev_bitmap_lock);
- 
- 	sev_misc_cg_uncharge(sev);
-@@ -2999,6 +2997,18 @@ void sev_vm_init(struct kvm *kvm)
+ 	for_each_possible_cpu(cpu) {
+ 		sd = per_cpu_ptr(&svm_data, cpu);
+-		WRITE_ONCE(sd->sev_vmcbs[asid], NULL);
++		WRITE_ONCE(sd->sev_vcpus[asid], NULL);
  	}
  }
  
-+void sev_vm_pre_destroy(struct kvm *kvm)
-+{
-+	if (!sev_guest(kvm))
-+		return;
-+
-+	/*
-+	 * Clear the ASID->VMCB tracking before destroying vCPUs, to avoid
-+	 * leaving a dangling VMCB reference from the VM being destroyed.
-+	 */
-+	sev_clear_asid_vmcb_tracking(sev_get_asid(kvm));
-+}
-+
- void sev_vm_destroy(struct kvm *kvm)
- {
- 	struct kvm_sev_info *sev = to_kvm_sev_info(kvm);
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index 4d87260105554..9dccaecae604a 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -5427,6 +5427,7 @@ static void svm_vcpu_deliver_sipi_vector(struct kvm_vcpu *vcpu, u8 vector)
- static void svm_vm_pre_destroy(struct kvm *kvm)
- {
- 	avic_vm_pre_destroy(kvm);
-+	sev_vm_pre_destroy(kvm);
+@@ -2132,7 +2132,7 @@ static void sev_migrate_from(struct kvm *dst_kvm, struct kvm *src_kvm)
+ 		src_vcpu->arch.guest_state_protected = false;
+ 	}
+ 
+-	sev_clear_asid_vmcb_tracking(dst->asid);
++	sev_clear_asid_vcpu_tracking(dst->asid);
  }
  
- static void svm_vm_destroy(struct kvm *kvm)
+ static int sev_check_source_vcpus(struct kvm *dst, struct kvm *src)
+@@ -3003,10 +3003,10 @@ void sev_vm_pre_destroy(struct kvm *kvm)
+ 		return;
+ 
+ 	/*
+-	 * Clear the ASID->VMCB tracking before destroying vCPUs, to avoid
+-	 * leaving a dangling VMCB reference from the VM being destroyed.
++	 * Clear the ASID->vCPU tracking before destroying vCPUs, to avoid
++	 * leaving a dangling vCPU reference from the VM being destroyed.
+ 	 */
+-	sev_clear_asid_vmcb_tracking(sev_get_asid(kvm));
++	sev_clear_asid_vcpu_tracking(sev_get_asid(kvm));
+ }
+ 
+ void sev_vm_destroy(struct kvm *kvm)
+@@ -3324,8 +3324,8 @@ int sev_cpu_init(struct svm_cpu_data *sd)
+ 	if (!sev_enabled)
+ 		return 0;
+ 
+-	sd->sev_vmcbs = kcalloc(nr_asids, sizeof(void *), GFP_KERNEL);
+-	if (!sd->sev_vmcbs)
++	sd->sev_vcpus = kcalloc(nr_asids, sizeof(void *), GFP_KERNEL);
++	if (!sd->sev_vcpus)
+ 		return -ENOMEM;
+ 
+ 	return 0;
+@@ -3648,14 +3648,14 @@ int pre_sev_run(struct vcpu_svm *svm, int cpu)
+ 	/*
+ 	 * Flush guest TLB:
+ 	 *
+-	 * 1) when different VMCB for the same ASID is to be run on the same host CPU.
+-	 * 2) or this VMCB was executed on different host CPU in previous VMRUNs.
++	 * 1) When a different vCPU for the same ASID is to be run on the same host CPU.
++	 * 2) When this vCPU was executed on different host CPU in previous VMRUNs.
+ 	 */
+-	if (READ_ONCE(sd->sev_vmcbs[asid]) == svm->vmcb &&
+-	    svm->vcpu.arch.last_vmentry_cpu == cpu)
++	if (READ_ONCE(sd->sev_vcpus[asid]) == vcpu &&
++	    vcpu->arch.last_vmentry_cpu == cpu)
+ 		return 0;
+ 
+-	WRITE_ONCE(sd->sev_vmcbs[asid], svm->vmcb);
++	WRITE_ONCE(sd->sev_vcpus[asid], vcpu);
+ 	svm->vmcb->control.tlb_ctl = TLB_CONTROL_FLUSH_ASID;
+ 	return 0;
+ }
+diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+index 9dccaecae604a..630c52edd5dbe 100644
+--- a/arch/x86/kvm/svm/svm.c
++++ b/arch/x86/kvm/svm/svm.c
+@@ -614,7 +614,7 @@ static void svm_cpu_uninit(int cpu)
+ 	if (!sd->save_area)
+ 		return;
+ 
+-	kfree(sd->sev_vmcbs);
++	kfree(sd->sev_vcpus);
+ 	__free_page(__sme_pa_to_page(sd->save_area_pa));
+ 	sd->save_area_pa = 0;
+ 	sd->save_area = NULL;
 diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
-index 1c7727d47125c..f15e5c7243fec 100644
+index f15e5c7243fec..dc47624dabcd6 100644
 --- a/arch/x86/kvm/svm/svm.h
 +++ b/arch/x86/kvm/svm/svm.h
-@@ -1001,6 +1001,7 @@ void sev_snp_reload_vmsa(struct kvm_vcpu *vcpu);
- int sev_vcpu_create(struct kvm_vcpu *vcpu);
- void sev_free_vcpu(struct kvm_vcpu *vcpu);
- void sev_vm_init(struct kvm *kvm);
-+void sev_vm_pre_destroy(struct kvm *kvm);
- void sev_vm_destroy(struct kvm *kvm);
- void __init sev_set_cpu_caps(void);
- void __init sev_hardware_setup(void);
-@@ -1030,6 +1031,7 @@ static inline int sev_vcpu_create(struct kvm_vcpu *vcpu) { return 0; }
- static inline void sev_free_vcpu(struct kvm_vcpu *vcpu) {}
- static inline void sev_vm_init(struct kvm *kvm) {}
- static inline void sev_vm_destroy(struct kvm *kvm) {}
-+static inline void sev_vm_pre_destroy(struct kvm *kvm) {}
- static inline void __init sev_set_cpu_caps(void) {}
- static inline void __init sev_hardware_setup(void) {}
- static inline void sev_hardware_unsetup(void) {}
+@@ -382,8 +382,8 @@ struct svm_cpu_data {
+ 	struct vmcb *save_area;
+ 	unsigned long save_area_pa;
+ 
+-	/* index = sev_asid, value = vmcb pointer */
+-	struct vmcb **sev_vmcbs;
++	/* index = sev_asid, value = vcpu pointer */
++	struct kvm_vcpu **sev_vcpus;
+ };
+ 
+ DECLARE_PER_CPU(struct svm_cpu_data, svm_data);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
