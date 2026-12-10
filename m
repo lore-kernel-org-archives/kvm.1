@@ -1,81 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933661;
-	b=5JnuERGC+DknHK4YKTRnTaLvy+GGXvxwfrJHB2UzKtSRum6M9UumNLRRndVXa/Po0jxn
-	 2npDdNNxW8LbPnw32LfUIp8s3s48S517NXsnwl8Ok9YzcrkNRni4SMTg8RSdOfj11OAyY
-	 ZcNIqZGKetSVx3jwZlITXQaueVPz+jp4gp5Yih4Hsa5Lz49ALoQTB3M3aszF7eSxT924D
-	 JmJegKuIsuO4nKxVJaiRtozfOeNYC1qrjridDTCxrn0RkDqfwO7Z476DkRuM/uZNhh6Bi
-	 O7BTyX2S+QcxyLPKaN+gRLtJfAiPvda6r0EozUTgKi4xH1nCRXJa34J1cIkXs1yZ6ww==
+	t=1796934043;
+	b=jIJO3fggbOJYfGJVXOgHZuzBwR5k/OAClno3WJetPvx6bZgAmsMUvATjS0iXzYzrv3lu
+	 0oky2U4Xnewn2IbLkdq/woALwKe8KsQAD2rzlfLuO2OU7dk7J09CTcgckmKte1tlTpCzc
+	 NBI8lScZTtLLSJPDw1T39ngqB53LmHNRJoCvuocIwsXQj3F/vIvlN5zqDDTuC91aYiDHN
+	 FuKrGwbo5WRU7EoLZbjWbUE8gOgt1VBX9V71pgnOsqprj/DF9EX8A+b9rbUvSGmN2L6gz
+	 0D93rXbY7A5cCzRQv4udrTsb/ooRV0xCaInH2UdpNr2VW8c464pSP6gpYuoBuFrfLhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933661;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=3l7N+eQlkOJeTbkrFtpmMqBqy3UvqXzsmKThxI9ycnQ=;
-	b=I4zflLHQC3VOWb+0XCXfKE0Gi2am6d6brUdQudJBIa6E4vb/99geuMy7nCB9K3ImKqKJ
-	 YX/Vwk8l+eufjaw34ypfvYBv5dfnp3iVca5TKw5aXX2RXVqa+morzVtNlb37Ld6NFfvMd
-	 dNutqJWQbpIfu7gQiV7cio1sFkvK4HDi1BuyBmiTQup8cldQaoVcGyfMUuau5GXPjoatN
-	 cTNMXH9lX9kbARS7VHSEeH2E2bWPRRNt4lOF0EPlQ2OpegqUKoT/vON4kXXbXvNYBAtic
-	 I2NUSdKKzvUCpCYzNtdgkMJKTPP6FnFN4KS8ibFWv6DHCWVQbwCg2qw9CJEw662w07A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934043;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=A5rcv7Sdd/GKuywxDEED3q5/Mv5Mi6KgSl4oRIP24/E=;
+	b=e06tijYDQGhnZl124U1GpWRGiuQrZ31O9jPfVbg1NCKc5U/C+OJdweIqP3kY/NhpkDz0
+	 aK9z7Q1EQb0NyNY9NkRWWcNY63nazEf5QWCadQlGjc/VgeouKv1QH3KslctfsSO3ht/+A
+	 ZgENBxddVQdd6Az9Yqg0cEd3VttMb7pqYTvQgCmP3W1j1duGNAyIrTPYkMIN7L/sN3wOD
+	 KYf2i75bQ2lLXO+BVswM1a2OpBuX1cYUA3WKBnVXhDb8eszXSwzH+ad+sLf+6DfLmhwKH
+	 QZ+ATW8TfhEHM411b2r6XXuJ0pyNIILV0aU2L/B/tmT8NRCFWWDqRpf1Hr5dAIKJ5Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=de.ibm.com;
-	spf=pass smtp.mailfrom=de.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=cU86Jb5p;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNXgyMtj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC214606A31A;
-	Thu, 10 Dec 2026 20:14:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC214606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=de.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=de.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B1AA606A31A
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 20:20:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=cU86Jb5p
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADU07U1845114;
-	Thu, 10 Dec 2026 20:14:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=3l7N+e
-	QlkOJeTbkrFtpmMqBqy3UvqXzsmKThxI9ycnQ=; b=cU86Jb5pD3t24kY/N1ajqW
-	+5QKVFzAN8hnE8UNaV0ERmBLNzqICj1ITNJG6ZbcT0qrLsjrHrT0mISvEnTIfQax
-	YVm9bA2kaj2GC4RA2vtXLCridsmHuI4PqnM1it1VN4omGw+mFCnSa4rTFUzqr2a1
-	MQxuLvsWqBpnfbdFvYyuN/yJqEyviFYnQ5R0otT6A3UuKHQpb5Mnx34rYihxrjYB
-	70eFnZcBLF7nnOog0F8G6eGvHFza8ImCCVcWtZa4xJtaqu6e6jGO1lsCi+zMo+Wb
-	YhOheLuCfFKD8vHVeAxCymydMCH2Gh6UWrXtJ+hTcsh+c63prZV8bWYQ0BfoSxdw
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9r3a56-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 20:14:18 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAKA7UQ1052784;
-	Thu, 10 Dec 2026 20:14:17 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6ffrm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 20:14:17 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAKEGE730605980
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 20:14:16 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 391CA5805C;
-	Thu, 10 Dec 2026 20:14:16 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 20C8B58054;
-	Thu, 10 Dec 2026 20:14:14 +0000 (GMT)
-Received: from [9.87.148.144] (unknown [9.87.148.144])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 20:14:13 +0000 (GMT)
-Message-ID: <b0870cb7-dc0f-44b0-8b7d-3cf15ed615f0@de.ibm.com>
-Date: Thu, 10 Dec 2026 21:14:12 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNXgyMtj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEDEF1F0092B;
+	Thu, 10 Dec 2026 20:20:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796934042;
+	bh=A5rcv7Sdd/GKuywxDEED3q5/Mv5Mi6KgSl4oRIP24/E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aNXgyMtjzdqiidKErxyrAN0gRRKl8qFTPMVcnlDg3rXrLwFlbZX3dYRi7Eq6MGT4z
+	 E9Ftd588PiXUN/gx3NX+6hcxpeAh+tAzZBSKjLHdCnt6tFCidt2SzFI+IG4d8t8gQB
+	 3eRDGfEsjmoGYUPorinQbyJbRrdQdhfMFVYr9ZoUxFVQsTQEXI7gLuLsv6A/yMz8uI
+	 E10dY0Ku/wPnnq4/ZxvLrfYYALvQVuvYWMlcqAiEuXxO7F/C2vgFVQl1rBI24d7Ftu
+	 iclFe4eJeRymhJ7SpYftHj6kfTczEspxisBhqSdeVz551eD65wddn+fvYb3afPMkpX
+	 DyKP3SL/SBAOQ==
+Message-ID: <sashiko-outbox-261997@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU
+ free and VM migration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yosry Ahmed" <yosry@kernel.org>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261210200303.769043-1-yosry@kernel.org>
+References: <20261210200303.769043-1-yosry@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -85,77 +60,121 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 1/7] KVM: s390: Fix minor UB issue
-To: Claudio Imbrenda <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, david@kernel.org, frankja@linux.ibm.com,
-        nrb@linux.ibm.com, gra@linux.ibm.com, seiden@linux.ibm.com,
-        schlameuss@linux.ibm.com
-References: <20261210165233.277957-1-imbrenda@linux.ibm.com>
- <20261210165233.277957-2-imbrenda@linux.ibm.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@de.ibm.com>
-In-Reply-To: <20261210165233.277957-2-imbrenda@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: ARbzR7W6eNNQjGvQuVyKakR32PF7wWgf
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3OSBTYWx0ZWRfX6Nzqrbl87BvA
- DTx1CaS9nt+GNLp9oUbdrSMCB6RGVCoIY59VBaXA3IT45Ky1h0W4bT872qa+QCNLotMxlQGY6CI
- yTtzv0nRJYpI+r2otlqKDm/Qt8TXNr5uQk3hQhEkKet3Don3uT4bYmRcgZzHVWVPPXioipmZjEZ
- vtuJs09jkWGHjtipdoLoiyaOafy3oY7Wfksz4xnICyu2bdq1O9Bo7KdlxYPlRRPYllC4019EyBB
- ieVuzy/HOVUxpa8lACL0kzoUnipQtyDPA8OsAK49SxhcG/kQTxPi/6/4uZrv1IiZMPRQ3rNPbVO
- TRDrstyvSTQeLN0z2z27qGma3ygzl7rBLfgbeRmPmOXhk61VjK1avlLUkbxn63eE03z1dPASdNY
- uNMihPOpnPRa8MhXTL6RBa00P8chlk81BSqULJHg1NTrXZpSP93comEPIG6J8kfAuK6gKshAhQp
- uZ41F5Zl1oxSMEZy96Q==
-X-Proofpoint-ORIG-GUID: ARbzR7W6eNNQjGvQuVyKakR32PF7wWgf
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3OSBTYWx0ZWRfX1Dg8pDbmAK9j
- jVKx0L26fFOW/2YwHicwL3VhN4KijJKOxSBTnaRX/kzLYfygUcWUUpjKJU28xlDjJ/EpP5kwH1J
- ci4CAPvJDqPz3ZW9onZZI6BkO7WgShI=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1b081a cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=qslfEWQ3ECyJ0D8NkhUA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100079
+Date: Thu, 10 Dec 2026 20:20:42 +0000
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] KVM: SEV: nested vmcb02 not cleared from sev_vmcbs[] in
+  svm_free_nested()
+- [Medium] KVM: SEV: O(vCPUs * CPUs) per-CPU scan in sev_free_vcpu() on
+  VM teardown
+- [Low] kvm: unaddressed maintainer request to use vm_pre_destroy and
+  split fix
+--
 
+commit 998591928244a2db173996fcf446dcec62666901
+Author: Yosry Ahmed <yosry@kernel.org>
 
-Am 10.12.26 um 17:52 schrieb Claudio Imbrenda:
-> Since state->bits is an array of u8, the value gets promoted to
-> (signed) int when performing the shift, which might shift things into
-> the sign bit, which in turn is UB.
-> 
-> Fix by casting to unsigned long.
-> 
-> Fixes: 7b368470e1a4 ("KVM: s390: KVM page table management functions: CMMA")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free and VM migration
 
-Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+This commit extracts clearing per-CPU sev_vmcbs[] entries out of
+sev_asid_free(), calls it when freeing an SEV vCPU or migrating an SEV
+VM, and converts accesses to READ_ONCE()/WRITE_ONCE().
 
-> ---
->   arch/s390/kvm/gmap/dat.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/s390/kvm/gmap/dat.c b/arch/s390/kvm/gmap/dat.c
-> index 02bc874d004f..c3cef509a7dc 100644
-> --- a/arch/s390/kvm/gmap/dat.c
-> +++ b/arch/s390/kvm/gmap/dat.c
-> @@ -1279,7 +1279,7 @@ static long __dat_set_cmma_pte(union pte *ptep, gfn_t gfn, gfn_t next, struct da
->   	struct dat_set_cmma_state *state = walk->priv;
->   	union pgste pgste, tmp;
->   
-> -	tmp.val = (state->bits[gfn - walk->start] << 24) & state->mask;
-> +	tmp.val = ((unsigned long)state->bits[gfn - walk->start] << 24) & state->mask;
->   
->   	pgste = pgste_get_lock(ptep);
->   	pgste.usage = tmp.usage;
+> diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+> index f91a477fbbbbb..d71856b8d3235 100644
+> --- a/arch/x86/kvm/svm/sev.c
+> +++ b/arch/x86/kvm/svm/sev.c
+> @@ -320,19 +320,30 @@ static unsigned int sev_get_asid(struct kvm *kvm)
+>  	return to_kvm_sev_info(kvm)->asid;
+>  }
+> =20
+> -static void sev_asid_free(struct kvm_sev_info *sev)
+> +static void __sev_clear_asid_vmcb_tracking(unsigned int asid, struct vmc=
+b *vmcb)
+>  {
+>  	struct svm_cpu_data *sd;
+>  	int cpu;
+> =20
+> +	for_each_possible_cpu(cpu) {
+> +		sd =3D per_cpu_ptr(&svm_data, cpu);
+> +		if (!vmcb || READ_ONCE(sd->sev_vmcbs[asid]) =3D=3D vmcb)
+> +			WRITE_ONCE(sd->sev_vmcbs[asid], NULL);
+> +	}
+> +}
 
+[Severity: Low]
+As reported by Sean Christopherson on v1 [1], shouldn't the @vmcb filter
+and per-vCPU teardown clearing be replaced with unconditional clearing
+in vm_pre_destroy()?
+
+The READ_ONCE() check followed by WRITE_ONCE() is non-atomic and can
+race with concurrent pre_sev_run() updates from an active mirrored owner
+VM, clobbering a newly written pointer to NULL.  Because
+kvm_destroy_vm() invokes kvm_arch_pre_destroy_vm() before
+kvm_destroy_vcpus() frees any VMCB, hooking vm_pre_destroy() via a
+wrapper that still runs when !enable_apicv clears the ASID once per VM
+without needing @vmcb filtering.
+
+As also requested on v1, the mirroring teardown fix for 54526d1fd593
+("KVM: x86: Support KVM VMs sharing SEV context") and the
+sev_migrate_from() fix for b56639318bb2 ("KVM: SEV: Add support for SEV
+intra host migration") could be split into two patches.
+
+[ ... ]
+
+> @@ -3568,12 +3581,15 @@ void sev_es_unmap_ghcb(struct vcpu_svm *svm)
+> =20
+>  void sev_free_vcpu(struct kvm_vcpu *vcpu)
+>  {
+> -	struct vcpu_svm *svm;
+> +	struct vcpu_svm *svm =3D to_svm(vcpu);
+> =20
+> -	if (!is_sev_es_guest(vcpu))
+> +	if (!is_sev_guest(vcpu))
+>  		return;
+> =20
+> -	svm =3D to_svm(vcpu);
+> +	__sev_clear_asid_vmcb_tracking(sev_get_asid(vcpu->kvm), svm->vmcb01.ptr=
+);
+
+[Severity: Medium]
+Can this leave dangling pointers to nested svm->nested.vmcb02.ptr pages
+in sd->sev_vmcbs[asid]?
+
+pre_sev_run() records the active svm->vmcb, which points to
+svm->nested.vmcb02.ptr when a vanilla SEV guest runs in nested mode.
+Both svm_vcpu_free() -> svm_free_nested() and svm_set_efer() ->
+svm_free_nested() (when clearing EFER.SVME while the vCPU and ASID are
+still alive) free vmcb02.ptr without clearing sd->sev_vmcbs[asid], and
+sev_free_vcpu() only clears svm->vmcb01.ptr.
+
+If the freed vmcb02 page is reallocated as a VMCB for another vCPU
+sharing the same ASID (e.g. in a mirror VM) whose last_vmentry_cpu
+matches the current CPU, pre_sev_run() would skip TLB_CONTROL_FLUSH_ASID
+and run with stale TLB entries.  Clearing tracking for vmcb02.ptr before
+freeing it in svm_free_nested() would close both paths.
+
+[Severity: Medium]
+Does calling __sev_clear_asid_vmcb_tracking() from sev_free_vcpu() turn
+VM teardown into an O(nr_vcpus * nr_possible_cpus) scan across remote
+per-CPU cachelines?
+
+Previously only sev_asid_free() iterated over all possible CPUs once per
+VM.  Now every SEV, SEV-ES, and SEV-SNP vCPU scans every possible CPU
+during kvm_destroy_vcpus(), followed by another full pass in
+sev_asid_free().  Because sev_cpu_init() packs 8 adjacent ASIDs per
+64-byte cacheline in sd->sev_vmcbs[], these remote reads and writes
+bounce cachelines shared with live co-resident SEV VMs during
+pre_sev_run().
+
+Clearing tracking once per VM in vm_pre_destroy() (before
+kvm_destroy_vcpus() frees any VMCB), and restricting the scan to
+have_run_cpus, would avoid the per-vCPU scaling and unnecessary remote
+cacheline traffic.
+
+[1] https://lore.kernel.org/r/axrNLG6x8tLxjYdB@seanjc-mac.roam.internal
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210200303.7690=
+43-1-yosry@kernel.org?part=3D1
