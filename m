@@ -1,106 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796918003;
-	b=JcIpk2N6dTOuwH3WqXVFMllXKKaVFI8IkL+EnA8YkEl+tii8LggXWYs93wN8WDtwO+zx
-	 hu8nHZmInJVp5LlbqlT0NTHiEAuavHtfMuIFk4kFQJYLZkFax7th8fSLBL5gZVC0HmJot
-	 s55wj/IwB439+5b5d0uHyyMhe9uwvomsk6hMu49SKLKHtR30VadIBZ1EoKaTDV/OVVl+7
-	 /CDEJViFaLW6KnfluG0zgy/IQYbZ540YVb0+osqxqmmmh1oUvy9GVMXHYHE+A6xy9OUOP
-	 +f+dpTnaA4WuPRl/N06tmCn88mgWcuckqr8UiAcTccO7KfOGL/EpSeG1PcHmPwQ8odw==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796918150;
+	b=Ywmh7oIsmdgxCBLD25Q4bXGf/4H4m8ZUuZ7uJBIazoIq+Dvpz8SINtbzJp5Nkb1n3lJT
+	 mrMiHElzBS//V3N5KGvaIPrfvAveu4PuVyiz3N0IJavVN4btE/CZbjwwqwWyYEGEoVCwu
+	 SBVsF+6PW9ogqWbJE7zO0bWY9xfzUAuY0v+SjMELkTwOft3C1dfkDbatdLqewbVqtDue3
+	 R2FeXYWsbPcmsvWSu3UhpzYVunWEagqd0m5SIC2QBH7nKkxCVI96bFbHRxXuTqlRsQFG+
+	 kXdgiv1/vR4bH2GsdQnGgjw3bDfk786UUqRB4wvqq9RqWXGvSnjh45fFugS4QkOkDoQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918150;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=YErFJXmIu2B6zitlTu5fyPPaktBmaTvo4RdzandZlos=;
-	b=wQKYqz73d5XL4y1HqK0RvAT96T4LpsAEFTytN9ec/YwqlWqz88y+iq1bDf+MLv8OBYEc
-	 ef2j4jYZ0fs8RzKUdLxwljn3H0XcRWcc7H60HbjPo8cPbcX4bBWZZtyxhs2f+Z8o4Zwtw
-	 Qh6R+LMedVkjkTb8gt1iTKhqvZnZ9wnOFjlck+tRjHv3Sy+kbmRb2J7m/B5/GXRSm94xe
-	 GyPBqiu6Zk3tejAldnClAgLGD/Qg1nvcGI1laWCNtPG6/oUCm36h0jR8zKBuvo/IGhm2i
-	 P49UPUCPcaeFU5IQgwThX7ENCu35l6fgLLzH+AGlsoMBhgilS3IsMAOrOEcQwH288kw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=BvR8ROKV3uLChetiQzJpPEKDvqAvYjr4Mhel/LXnOCU=;
+	b=lv1ll0oAHgxWRwuQbFgwF4aNYoX2lyPdG3xE8BagbudiEgObG1ywIXdIy256jl2VqDzI
+	 a4s6+Vu84WlG3jBPGSm3wZOOzDhY6nam0UORRw5xuRKfbqbdDA11nvOGjMBmRk+pvpIWR
+	 VEfEk7zFSYlMOlouqNlsaRgLerkx3+ekwuM0Y0hRq0bKWhT62uEHIlORpPAYGNQQQ7B24
+	 9PDpmKrhC4Zfix10gZpnenJTn8o2RC6Bq2RaqyOz/ij0XtCI9hxLMX7LmrT6tZLw20I3u
+	 Xekk1jKcjzhK5eM6cfAz1NqLKn2bSNsSWCXeSLzbMG2Av4YOrF36Dk22T1VrGJEkQYA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S1Px0cLx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ari06EuB;
+	arc=fail smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8515D606A31A
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 15:53:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8515D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AA0B606A330
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 15:55:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AA0B606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S1Px0cLx
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-92123971d1bso20423216d6.1
-        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 07:53:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796918002; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ari06EuB
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c516a192844so329844866b.1
+        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 07:55:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796918149; cv=none;
         d=google.com; s=arc-20260327;
-        b=d+ISu+YHKE9ByaXihII/M7ftZj0TqOJcOwqj1TMFc9Fzl3n2rsKyU+msPTho2QMLUH
-         Kmok9loafmEvE5pkgXbiy6V0ggYUaRHEhQ+0/nLyDIxmFuKd2NGUBMfY58BXkP93Bl0c
-         kPOa4mSD/UxxLBstDihyhSxam8JHFe5IIOFC0qSU/j8SmA26LJ9q8SG6zJQ12bbnOQsE
-         lM5/qixhMLsoqMwzPP5OkzCuKW2wWMMtMNQZi1znDCme+7zmh766gOa7CUXCH/FnR+WC
-         fxgg9ED8+IT/0+s/TW2aszXBQwbSXzoC4OYvUE6y7B32mQfYIIH6ZZy5yaK0xPCnJopR
-         +etw==
+        b=GvCJcZQOWtw1xGVaY9ZcXI1yz/B5TsrFSFQ5kpal2QFlfzWh9I3xj1FaPo9IraDTJX
+         IeMJaAP6QIA29CwcsW661t32g3XK3GtLdvKU7rmXgLHYjsJoDSSciuclmIveDfy5j3VS
+         C0GQd56ngtJyM+oyoyL0EI2p9xzZDR8gj9yPRKnlYHmXQPZawqWhzpYO0cbUWtIAl3Ih
+         BQi4nSMXNu8NYD2CZqjyF1V259xygi5BbCpud1oLv5zPOdOd1nGNXjuWjNZZRlV1hb0R
+         /3+P5r6LL9Pp6Vf2yTUeK+SolQ01Pct8pvhDIvbZLivcnuyiHLYN3cJyChA8gy7FvTvm
+         fp1w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=YErFJXmIu2B6zitlTu5fyPPaktBmaTvo4RdzandZlos=;
-        fh=QmS2JDqUtwIFn8IOOaX8VX70/3rvBzoXgrXfLdLfVMw=;
-        b=dIZrXAw433iucyo/jL6cFHnEGJyMGoj0G926gu99/fr8imue4HlKznmK863z2HIF4M
-         9zjL747dAF69YWUMfy93EtA4ofixPAdTtLz1K4+E7MGUHrW7o/fD9dRY5T74kuMWllp/
-         i+zoXK2rrvEzWzF6ooYKnHkeDvto1P6MYkDlP+x/QFWtBYTsWf5KFdZNwUjvkVQSygnw
-         3WxFBz7k+Id9Zyq9CFugppkR1rGqit5Ev4nkzSZ8liaR0bBcvot3hnlw4VoL9aEjpwXE
-         Ot8kGR6kWP0N15C+GR6509HWC/FX7mZnlcx4GxE38ljbi2DICta98E336DULYyz1Anev
-         L16Q==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BvR8ROKV3uLChetiQzJpPEKDvqAvYjr4Mhel/LXnOCU=;
+        fh=jchP1Fhq8cDsefOl5OTB2TN8s9iylo5UsIStrWh8FsQ=;
+        b=YcKVmM4qophuBSL9P3GQuTTvVvKrtb6R6GeL0QH92t2CIfFW986jKaWBFfMtawsXfW
+         zz5J8aBh23NGzoCMa4dBw4VAZVvTT/+aHSHWMIfSWKUtVjZP+4tmYJTSZPG04c41mQaB
+         3vsqx3CbGwJmXy+e3IZSIG0t+X5iqzfA9vdSUI7igLqbEJ+e8YFSLhowcldh/Du69E0Z
+         ECUmfUP68vnHLqyrnUv8MH5S/UfGt149JaBvj5cJbFRC0NfwI0JnuLi3LKhuKb95O1g3
+         uMCUOcbJH2E02ZQnmvS1ZIC9Y91uRBbPMABi8nrcdDZ3elIKMmwjxzztl/n9cn/r2/5H
+         nOeQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796918002; x=1797522802; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YErFJXmIu2B6zitlTu5fyPPaktBmaTvo4RdzandZlos=;
-        b=S1Px0cLxnOtFEONiV4oRBIKPRK3yS810GNyuL/53Rvw14FhhBEXV9u39jNv8YvUPER
-         MiXNxplvMbkoCEWMGbK0l9bXrOSd/vwNLiGdIm7lvUsn6KOCaDAgcYOXsaPY0sCaFpMT
-         MFBrKkKwi1r+uA6ChjAlidtzjX75+LHFcL50kEAM/RoYVS1hPBwerAPXDUQ+VkvzJSwY
-         kby33iGIhOSn4OcNUT3pkoaf4f9uKhF3uzgjws2ulzcggiIsr3BNx/CkslNTijrHx2bw
-         X5aJA32UGq/W3AGyPuSGozWgDVJBfEnAt3nmLWId0ZsGHzE8+h41J3IGxIpKGQWeK0n9
-         xMgw==
+        d=google.com; s=20260707; t=1796918149; x=1797522949; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BvR8ROKV3uLChetiQzJpPEKDvqAvYjr4Mhel/LXnOCU=;
+        b=ari06EuBjftn48efT93JjEuTj+0ggs9/G8BTsKevIg8DSLKw6aE8vjD0ZETaxQkU1K
+         0oogiivGXWQ82/g8EsK0t0ZxiIbJBwUUIUzTWjmUGao97viUraFb2VoIa4x+A8WOnyZO
+         BhEnGGgTsHu9JksARYOcFHEcPQJchuxsceWy+gtZNMY9XrslrxwlS5qjxqPZ/PCPzRNl
+         Hj8Ui/HLwlp/1nHQ2gqAFbN5SwCFtn1DqL0+eutUCpcZ5UMC8yXHjQuXZqbY0g+ZsgXH
+         yzszYqqQnK50BoyxE6WaLqFqBJ+mW7JBp6HuO4LanoX8bHXduncf4o6vz4W1W3XKj1GP
+         h/jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918002; x=1797522802;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YErFJXmIu2B6zitlTu5fyPPaktBmaTvo4RdzandZlos=;
-        b=2peigkuUdgCrQ93ucIFNyMTW5aSa8gE7ZnyqOz6iDmJlmdmfxCVDceJO5Ypr3lpVDj
-         b1CvDxUMJKDnKINdhOfpvjn0I2v7uLJu4ssgOG6/n9foU6Lr4z+605LbaT+LpJeY6aJG
-         CDCJMSHoW9AvwPRzqMPdxiT9erqmJ0qGZIyHkC8ghFpygW9SIpFCGxzsTvHKZNDP85uP
-         76GCRASE6HKQmzgh/mqGOhZ8zHh+p4hWSORsP7ncI+RP8a9N2ggcsTL2DLsLRkmQ3LCS
-         ayrduqz1TJaZTeszn0gOdZ/9Z1hCP90f3JC9RgPMrOG0JlsI2kiR6r1BImp27polJDA0
-         KeHg==
-X-Forwarded-Encrypted: i=1; AL+hErHgFzUBM2cbqOdUbP51ra3NArWNP6Yh38jb4rlNKs37OQDhe4z+mqqjaHaGnb5tE9qWtjs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPEMugXgMptIu1VdMhX7uh2Km8cGmFnzUxMyp9G+i62R5IsO11
-	wUoLHdqS8lJ+oUVVrNcDOmPTmtaJDPYFWmZMiaWL2s/WimPtBjgU2NpTRNtPypYh8YjdlkM3H8o
-	wCYeTd1ODqimd/N7lF0+xQ25KuoVX12wksDrDTdZj
-X-Gm-Gg: AZFdTZfEJQ/2VU/P9kXIyHYhm4WtuyqXWjiyEXFZnyXUrcheSklkCU7kLIqu1nUa0iU
-	ENeM0xHNkrc9NZljJtoXKZ+Ndg6M1JtdTegciAsD3f2JToJlxTqzklkYBk+PmCOP9BXPdPXx8sW
-	U61qSlopLXszp1EwkdD64xJ6UG4qKM/HzPbwurfpH4yY4lfTg3aCkpLNb/1l9eGke3HK6gLjimg
-	9FAJKbnH6t0kL7AgD8btWteYIbfJ35a9BgcxwCWscPWVNK7e53/K+Vf8n+IO9MXdSqN6wxVz6hN
-	684FjkYWJ4oNNvqQKHofbzSUaEO2rWbyjnDFqXfHfWpPcxmUnKqBN7VwApTCkXL7oJC7lYV5uhe
-	SG5Fpv2H4D+dnRRZ29iHn8YMk14KuP/PHUfFL7d0V8XK/3P1dh4uroVFvJiPEQ65ZoUMJF1BZR8
-	ZTaNP7qbcPpjYPMitVPJBfqEn/JXUhglFT
-X-Received: by 2002:a05:6214:529b:b0:921:6ddf:1019 with SMTP id
- 6a1803df08f44-923c36dcfe8mr96722546d6.49.1796918001660; Thu, 10 Dec 2026
- 07:53:21 -0800 (PST)
-Received: from 176938342045 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 10 Dec 2026 07:53:20 -0800
-From: Ackerley Tng <ackerleytng@google.com>
-In-Reply-To: <axqapSNoyubyvs9J@qcom.na.qualcomm.com>
-References: <CAEvNRgHb0iGkL+AYEfmdSc6BmUND0M0DTwUjNPxQFnu07SWZEg@mail.gmail.com>
- <axqapSNoyubyvs9J@qcom.na.qualcomm.com>
+        d=1e100.net; s=20260707; t=1796918149; x=1797522949;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BvR8ROKV3uLChetiQzJpPEKDvqAvYjr4Mhel/LXnOCU=;
+        b=2d3VjHjeupdNniJA8rflDkTKAYsUslWDi2FXrUBMWww6fJDlmXo9plYVMgRq6SvhCN
+         mn7S6116UZRgLwYP2h5ze5jgdzCd7sptt9W5ozgpYjDxmpW47+m8Z8C002KzwbR4BztL
+         q4fxNnwHSjb5rELnA8ActbabNfutwEg6nzRDnen48GTie+I3nqvXso1i6xjVUbuxuSll
+         952g+Nk2ou1zBX+kVd9PZAp2zQD7uhSbH4dJgrz5XD8U9APbNLCYSFbfCxAjN12OBGwz
+         AteSAMH1T3+/efnKogSGHsnM8qjD9fhkpmO7XEfhHrMgW4hRoIQra1E9JRmFJwhXEdPz
+         hMeA==
+X-Forwarded-Encrypted: i=1; AL+hErGRCsHKBfewca6gLXsKx0p714GD04CqMJ5Um6FEpHQ34eiTdiDxPjj3j/DHxhPxEG5S4DQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDBBaybWIrF2Nmgbxc6FmcvZY4P4dHo87KYIkvG0gdGvxaI9yY
+	tG/yqmknTA2zm3IKDPdH6mDM1lUV0FU9yzHDZCWne8lol2GdAls28SucZWT9d/DYtEQdaTAmwuC
+	DpFfrd6yegIdTAtJmnxBh8n0gnAYy/lFfEUxLrhT+
+X-Gm-Gg: AZFdTZfJZx00QPMG1GE1iF3ZW6hx+0gYXT5AyuORVCnTPWAkNCZsPClQDuVVDadbxmu
+	0jTOKaVW9OcdEyI5+QU7l9M7AYXdZ17eBL8/BNKC66+wIfvHlYediQkMfib3ETuiSJOhJQXmAB4
+	PwpZ5khCrctz6rzoQrm0UkeVkEujmm5mMFBGAfrsjOgY8VUvuc9tpnsDa3YieRPISyA7R3R2Ixx
+	FSsyvuKea+2CzbPkkKf4QqVechPsLh43eEsqlzSZkJmYEd/H+p7C+G0ITbZmRI2+D3vr3pb8gj6
+	ZlZ0SxiIXkadgSSleOv4AsxBWHFrROR1CkbFyHq5lhkzuv0e7oPwqju9OIZ2O4UlaOAHeZM+I7M
+	yWr2g43bCj8XqMkKKxHPL+OvQaR5hGwotidBS16mVDrkhC7enVYqLpjlbreRwknTrswvhpWHZI4
+	/xtaFARgpiwdQ4WBBjqsdfLZAQ+/hCWK8Rq/HQLf8fpgYodWhaycO7FXiVF5OkE61HgjW7HI0uV
+	QTO3O/d+WLpa5LsjXd5KOFAo1ReciC0kiAqkhV3vxha5lty16B+4eY=
+X-Received: by 2002:a17:906:3e11:b0:c55:8af2:d1d5 with SMTP id
+ a640c23a62f3a-c559647436fmr348550666b.39.1796918147961; Thu, 10 Dec 2026
+ 07:55:47 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -110,105 +106,108 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 07:53:20 -0800
-X-Gm-Features: Aa3M54o5nLdH9YxzfWHw9PezT9C41_PaoqpZYQ83jWJ-V-JK10A_vDPztB75o8w
-Message-ID: <CAEvNRgHb7SNOHGA4SONGma6P0ib2WL2ak6A6CW6rJkAfkGGhww@mail.gmail.com>
-Subject: Re: [Invitation] bi-weekly guest_memfd upstream call on 2026-12-10
- (2h earlier!)
-To: Karim Manaouil <karim.manaouil@oss.qualcomm.com>
-Cc: linux-coco@lists.linux.dev, linux-mm@kvack.org, kvm@vger.kernel.org, 
-	pavan.kondeti@oss.qualcomm.com
+References: <20261209163830.476066-1-jthoughton@google.com>
+ <20261209163830.476066-10-jthoughton@google.com> <20261210101100.143fade6@pumpkin>
+In-Reply-To: <20261210101100.143fade6@pumpkin>
+From: James Houghton <jthoughton@google.com>
+Date: Thu, 10 Dec 2026 10:55:01 -0500
+X-Gm-Features: Aa3M54q-4iNP2XkXZGRjHg7-dh8gFNsZnWTufnG39vMD4lLJPSxUc1Iz4nKsUCY
+Message-ID: <CADrL8HXiSc-xi1Ni8vE-Ds+=zNtLM0LFy-125qgYW72rT+m_iA@mail.gmail.com>
+Subject: Re: [PATCH v3 9/9] uaccess: Move the NULL mm warning out of line
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Karim Manaouil <karim.manaouil@oss.qualcomm.com> writes:
-
-> On Wed, Dec 09, 2026 at 07:02:15AM -0800, Ackerley Tng wrote:
->> Hi,
->>
->> Our next guest_memfd upstream call is scheduled for tomorrow, Thursday,
->> 2026-12-10.
->>
->> Please note that tomorrow's call will be *2 hours earlier* than the
->> usual slot:
->>
->>  - 6:00 - 7:00 AM PST (Portland, GMT-08:00)
->>  - 3:00 - 4:00 PM CET (Munich, GMT+01:00)
->>  - 10:00 - 11:00 PM CST (China, GMT+08:00)
->>
->> On our agenda:
->>
->>  - Plan for TDX huge pages (Yan Zhao from Intel)
->>
->> We'll be using the following Google Meet:
->> https://meet.google.com/wxp-wtju-jzw
->>
->> The meeting notes can be found at [1], where we also link recordings and
->> collect current guest_memfd upstream proposals. If you want a Google
->> calendar invitation that also covers all future meetings, just write me
->> or David a mail.
->>
->> To put something to discuss onto the agenda, reply to this mail or add
->> them to the "Topics/questions for next meeting(s)" section in the
->> meeting notes as a comment.
+On Thu, Dec 10, 2026 at 5:11=E2=80=AFAM David Laight
+<david.laight.linux@gmail.com> wrote:
 >
-> Hello Ackerley,
+> On Wed,  9 Dec 2026 16:38:29 +0000
+> James Houghton <jthoughton@google.com> wrote:
 >
-> We are interested in resuming the Gunyah upstreaming efforts [1,2,3,4].
-> In particular, how can Gunyah become a consumer of guest_memfd. Me and
-> potentially Pavan (CC'd) will be in the meeting today to discuss the way
-> forward.
+> > uaccess_without_mm() is inlined into every user copy, including every
+> > copy_{to,from}_user() call site on architectures that inline user copie=
+s
+> > (such as arm, arm64, s390 and loongarch). Each inlined WARN_ON_ONCE()
+> > adds either a __bug_table entry or an inline slowpath call.
+> >
+> > Keep the NULL current->mm check inline, but move the warning into a
+> > single out-of-line, __cold function, uaccess_warn_without_mm().
+> >
+> > The trade-off is that only the first offending access in the system
+> > warns, rather than the first one from each call site. The stack trace
+> > still identifies the caller, and the access is refused either way.
 >
+> This also adds a function call to a code which might otherwise not
+> contain one - so reducing the number of registers available.
 
-Great to know that there's more interest in guest_memfd! Here's the
-alternative providers RFC [5]. Lots of ideas popped up for me though
-none really concrete. :)
+Yeah good point. I don't think this is an issue. Maybe I spent a
+little too long looking into this, but I wanted to be quite
+comprehensive... :)
 
-guest_memfd assumes responsibility for keeping memory around for the
-stage 2 page tables, via KVM (and perhaps the IOMMU page tables, via
-iommufd, if things work out the way I'm thinking it would after
-alternative providers), and now maybe also stage 2 page tables, via
-Gunyah?
+s390 is the only somewhat concerning case, but I think the text size
+measurement I already did shows it isn't important. Let me explain.
 
-With that responsibility it's almost like guest_memfd's inode refcount
-is the refcount for all of memory managed by gmem now, and everyone
-using gmem memory needs to inform gmem for gmem to coordinate that
-usage.
+For architectures that don't define INLINE_COPY_USER:
+ - `copy_{to,from}_user()` already calls the out-of-line
+`_copy_{to,from}_user()`. Perhaps this could be inlined with LTO, but
+my tests with CONFIG_LTO_CLANG_THIN=3Dy revealed no inlining. (Results
+below.)
+ - `__copy_{to,from}_user{,_inatomic}()` on powerpc/riscv/alpha calls
+out-of-line assembly (like the non-s390 INLINE_COPY_USER cases below).
+ - `__copy_{to,from}_user{,_inatomic}()` on x86_64 is genuinely a leaf
+function right now, so that case regresses, you're right. But there
+aren't many callers, and I'm looking into removing these entirely as
+well. (Perhaps this line of discussion will come up again in that
+series.)
 
-With this lifetime responsibility, gmem uses the KVM MMU invalidation
-protocol and is quite tightly bound with KVM there.
+For most architectures that define INLINE_COPY_USER (arm, arm64,
+loongarch, mips, sparc), notably excepting s390:
+raw_copy_{to,from}_user() calls assembly defined in a different .S
+translation unit. AFAIA, the compiler will never inline this, and no
+forms of LTO that exist today will inline this.
 
-Also, now every guest_memfd is bound to a single KVM from creation
-time. That is also a point of friction when we want to hand gmem memory
-over to another struct KVM. [6] describes the use cases and the design
-for that. For now, guest_memfd not only tracks that memory's
-shared/private state, it also tracks that the memory BELONGS to that 1
-VM. If Gunyah is going to use gmem too, would Gunyah want this same
-per-Gunyah VM memory?
+For s390, raw_copy_{to,from}_user() is in fact inlined, so we could
+genuinely be losing registers here.
+Some .text size results for s390:
+ - Without this series: 21,008,672 B
+ - Without this patch: +46,195 B (+0.220%)
+ - With this patch: +54,440 B (+0.259%), delta: +8,245 B (+0.039%)
 
-Does Gunyah only want the part(s) of gmem that blocks private memory
-from being mapped in the host/IOMMU (WIP)/direct map (WIP)?
++0.039% extra text doesn't strike me as concerning.
 
-Maybe the core of gmem is perhaps not about "guest"-ness but the private
-memory gatekeeping? I was also wondering if there are other kernel
-usages for not memory, but a reference to memory (alternative/any
-providers) that userspace has a handle on (fd) no access to.
+For completeness, here's the __bug_table size:
+ - Without this series: 178,480 B
+ - Without this patch: +19,152 B (+10.731%)
+ - With this patch: +96 B (+0.054%)
 
-Question for the KVM side: somewhere on the guest_memfd wishlist we
-wanted to be able to have special, virtualization-specific mapping
-handling. As an example, if the last page of a 1G page had a hardware
-memory failure, we want to split the 1G mapping in stage 2 and only zap
-the last page so that the guest using the first (1G - 1) page would keep
-running fine. How much of this wishlist should be shared with Gunyah vs
-kept KVM specific?
+And the x86_64 defconfig + KVM, CONFIG_LTO_CLANG_THIN results:
 
-> [1] https://lore.kernel.org/all/20240222-gunyah-v17-0-1e9da6763d38@quicinc.com/
-> [2] https://lore.kernel.org/all/20240829-guest-memfd-lib-v2-0-b9afc1ff3656@quicinc.com/
-> [3] https://lore.kernel.org/all/20240618-exclusive-gup-v1-0-30472a19c5d1@quicinc.com/
-> [4] https://lore.kernel.org/all/20250424141341.841734-1-karim.manaouil@linaro.org/
+Non-LTO (LLVM=3D1):
+ - call/jmp to _copy_from_user: 808
+ - call/jmp to _copy_to_user: 660
+ - call/jmp to uaccess_warn_without_mm: 54
 
-[5] https://lore.kernel.org/all/20261106-gmem-alternative-providers-v3-61-8484dde66a7e@google.com/t/
-[6] https://lore.kernel.org/all/20261026064424.3003536-1-gongtao@google.com/
+CONFIG_LTO_CLANG_THIN=3Dy:
+ - call/jmp to _copy_from_user: 808 (+0)
+ - call/jmp to _copy_to_user: 663 (+3)
+ - call/jmp to uaccess_warn_without_mm: 55 (+1)
 
->
-> Thanks
-> Karim
+Thanks for making me look into this!
+
+James
