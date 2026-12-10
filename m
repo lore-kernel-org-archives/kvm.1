@@ -1,87 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923099;
-	b=sg4qH64iZAzxb/4dY6ySfgXNKrOMXZdA7xkSpDELejPj4iDVV5Cisr5oGveoj+l0ZMdO
-	 PzvyW+tIXfPSHsAh0DrCJw24lSR7qx/juznPw400iXhmvGUMntEge6SAdzRPpbW1sBvoC
-	 zdtsWjoSAKWNGZJUnyp3emOT41vQfUwrtdsZTFbfp7o1GDNKSCPxIU62Cf5W32Dx85rc3
-	 rVkwDXPaZFnj2owLHuGtG+gZy8t4zW7/Po6Nrxc6eWJehTYQvGFcLbSGgVB55ZC8yiIXI
-	 LM2XP1sr1c0aygj2d8xwkLg2ymj+cgSyBgRD1xTq8cxtvLtPJM0qgTHeNmFs6G9Cb5w==
+	t=1796923262;
+	b=KgCrvQeEU7yZvkTlrJk9UKZe4eX4/vBi6ED0CMe924bCQqBRV84nzSGG4rM9SewOGDab
+	 R/f44liHT/ucnR8YXbkp1Do/rUk1YIws9Ty1xIXHTyzJvKLdDCn3O3533Z3yOHxAivIBe
+	 njfw7ZVPhNcoV0l3qL3XYkcQwg8RHaEUWpdhIQTj7K2eV7qJnVFFdL+fgPh/8HrLhbaza
+	 VVhx2IUwqvlxmreMEFTDToGGb2dzWKz/KRfhQrIaOWI/RFt27iyCW4QnbMcH0peKE2RMl
+	 /UjT3LiP9mZfAL23xAw7xBqy/uMxWmwk1d1I7+fEDg4XQIBcAn00ewwo3LXLHGd8uGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923099;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=romdlR++4xonQIsvjASzGU0n9LDe5ksc7L8PLYv4hnQ=;
-	b=bsYYEpJHVfDCPNgrf9vy+ZmWiJap6QZD0oY7Qhp27zj5L4HRSgeY8gfCmsp3qUI1UQL5
-	 wIt/kCVHNRxSaq7c85gS3LCzkRX2ny2d49+r5Ys9KjvpUZCB+ygoiJ8lSDMGOtKr6cnHL
-	 2ZhZmEBKu/unOsenkMFFJDHmiosuNbQWe9vaXMSwvI5E+M1YexG91zEBJTdBPnJX4hrcS
-	 w7RxmbeZOAD8hbDOo/2kUCn0mPINy6rqpwZBTDck3yJaFRojCyNTNd5JzvYa7TBoUoppL
-	 lefGmVfjvWn7R92Fzz9WsfgkAshPVcB27zn4OzedgOkdK0o25EH4uhQ4fVHFMuEXS3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923262;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=fGrYZVoeZvJ8UbbADGJLVZzaPrn3bBpb/q9YA/5Q89Q=;
+	b=Ie7NaBzGAxPz7OTF4VbJTmwyBZd3LLvhxyH10O52vSGm/6UXUnOMS+Zft58jsqYdaok4
+	 wM0srTMGgB/cdEw8kyIKuGPM5HDngDmqIJ/OwFg0pdHzNZTPnerTI9H6IzIYv0xQHaynr
+	 Sl8DJZ0j/Dy+ZK7G/2md8mI0kEnwI8M8VD3JWMjPPeenmcwnVhkN7BWXgrn6F3ZgHUbB2
+	 leQ0TFtygRBsbmANY07MBJBTd3SL4YEaKtnb0wzg8U5TlKYdan5O6d8SpJ0r2cUOVhUrk
+	 aY8EeDxPIDYmCWT0a0APlz1WecjMMHoZ6MfmT0EjiLn2GZk7z33YaYc6siGKHpoS+8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZXbjWyY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MfPu4ESM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6BB606A334;
-	Thu, 10 Dec 2026 17:18:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADBEE606A31A;
+	Thu, 10 Dec 2026 17:21:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZXbjWyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BD3B1F0092B;
-	Thu, 10 Dec 2026 17:18:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MfPu4ESM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07FB11F00936;
+	Thu, 10 Dec 2026 17:21:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796923099;
-	bh=romdlR++4xonQIsvjASzGU0n9LDe5ksc7L8PLYv4hnQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PZXbjWyYvcCrwCHxZorMrQdisBGrQ3l2QOlK95hVnRSKEJtPimsh/2BHTuHKXxbsP
-	 dILZWEhF3r7dlSupJuVQWU3Oklc+nvABcFduCAeRZAtz8W3c5e2DmzuuqwijWNSXpA
-	 UQrRlPV0zeeSw60lK3lovJ+SkfoJk6+OKTh/mrC+KwvibWZDtMD2Zh3fsYrtZtTa5g
-	 r8ZZoc5rd+2kbXqeyDqkcvvsiYd5BsW8rPC8qKJsZJYL+qcQKYjH+Ih09aRYUnWfI/
-	 Ez5SfYccJ0qOSKX3A/cuaaTloO6MLWjwTa7vr4yLNSP0YLiCrgm93Dp6+YNJXPWipM
-	 kOYkgzw9T4cgg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xbhmb-00000009kMf-0fCe;
-	Thu, 10 Dec 2026 17:18:17 +0000
-Date: Thu, 10 Dec 2026 17:18:16 +0000
-Message-ID: <86se05uk9z.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Jia He <justin.he@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	nd@arm.com,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Sascha Bischoff <Sascha.Bischoff@arm.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Dan Carpenter <dan@pereq.eu>,
-	Yao Yuan <yaoyuan@linux.alibaba.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v4 2/3] KVM: arm64: Initialise vCPU state before KVM_PRE_FAULT_MEMORY
-In-Reply-To: <CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
-References: <20261207142851.3709151-1-justin.he@arm.com>
-	<20261207142851.3709151-3-justin.he@arm.com>
-	<CA+EHjTwpve8Akoz_r-5w+pVxQaH4hd0x9HQMqT0eyHY_FT94VA@mail.gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1796923262;
+	bh=fGrYZVoeZvJ8UbbADGJLVZzaPrn3bBpb/q9YA/5Q89Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MfPu4ESMVXhPllFD6PLjMwulcgvWJsp9WyKqfFWnm1JHqtmSq3Hcdf0I33I6Bownv
+	 h429VNSsUExCg0p6xx8hjKUlm3B9/AsG9TUBvMFH4EW3TmtNzLRFBv4g87RCXo1eKm
+	 U5lmTF9JAspUXhNYcyB5vE4EFxTpKEPI1b8+oE5sZASf6cMj2Z37cJUMkZPK+EK/Oj
+	 kWWCDXcBZtGYufMK1EW5p2u1GVdyBrTZe5rfxnEk3eK5IGGB68rZuF+ptreFdDbbb3
+	 ORSfrpBMUW1OCfR2/p2RLsVkytQihbAhRjCVws9l2tacyqRlpO5/KLwCxiVkKqDiMh
+	 tjbbUF8z39+Kw==
+Message-ID: <sashiko-outbox-261732@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 4/7] KVM: s390: Properly unmap prefixes when moving
+ or deleting memslots
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Claudio Imbrenda" <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261210165233.277957-5-imbrenda@linux.ibm.com>
+References: <20261210165233.277957-1-imbrenda@linux.ibm.com>
+ <20261210165233.277957-5-imbrenda@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -90,55 +62,71 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: fuad.tabba@linux.dev, justin.he@arm.com, oupton@kernel.org, nd@arm.com, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, Sascha.Bischoff@arm.com, ljs@kernel.org, dan@pereq.eu, yaoyuan@linux.alibaba.com, weilin.chang@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Date: Thu, 10 Dec 2026 17:21:01 +0000
 
-On Thu, 10 Dec 2026 12:54:43 +0000,
-Fuad Tabba <fuad.tabba@linux.dev> wrote:
-> 
-> Hi Jia,
-> 
-> On Mon, 07 Dec 2026 14:28:50 +0000, Jia He <justin.he@arm.com> wrote:
-> > KVM_PRE_FAULT_MEMORY calls vcpu_load() before the first KVM_RUN, while
-> > arm64 only initialises sysreg_masks, trap configuration, vncr_tlb,
-> > nested vGIC state, timers and PMU on the first KVM_RUN.
-> >
-> > Running vcpu_load() before then reads unsanitised guest sysregs and
-> > touches uninitialised nested state, allowing userspace with
-> > ID_AA64MMFR4_EL1.NV_frac=0 and HCR_EL2.NV=1 at EL1 to queue
-> > KVM_REQ_MAP_L1_VNCR_EL2 and trigger a NULL vncr_tlb dereference in
-> > kvm_map_l1_vncr() on the first KVM_RUN.
-> >
-> > Call kvm_vcpu_first_run_init() from kvm_arch_pre_fault_allowed() before
-> > vcpu_load(), matching KVM_RUN's init-before-load order. Keep the
-> > !kvm_vcpu_initialized() check ahead of an early signal_pending() check
-> > so that an immediate -EINTR does not finalise the VM, and document the
-> > behaviour in Documentation/virt/kvm/api.rst.
-> 
-> Could you reword the last sentence? What keeps an immediate -EINTR from
-> finalising the VM is the signal_pending() check being ahead of the init,
-> not the order of the two checks. IMO not worth a respin just for this,
-> but please fix if you do.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] KVM: s390: premature prefix refresh causes KVM_RUN -EFAULT on
+  KVM_MR_MOVE
+--
 
-Most of that commit message is pointless (and probably AI generated).
-The enumeration of all the things that can go wrong means nothing to
-the reader, and it is enough to say that this ends up access state
-that is not yet initialised:
+commit 4456db1d556d2e1ae23255a527aa39f17664b7c8
+Author: Claudio Imbrenda <imbrenda@linux.ibm.com>
 
-    KVM_PRE_FAULT_MEMORY can call vcpu_load() before the first KVM_RUN, while
-    KVM only initialises most of the state on the first KVM_RUN.
-    
-    Call kvm_vcpu_first_run_init() from kvm_arch_pre_fault_allowed() before
-    vcpu_load(), matching KVM_RUN's init-before-load order, and check for
-    pending signals so that the init is not performed in that case.
+KVM: s390: Properly unmap prefixes when moving or deleting memslots
 
-Thanks,
+This commit calls gmap_unmap_prefix() in
+s390_kvm_mmu_prepare_memory_region() before dat_delete_slot() when a
+memslot is deleted or moved, kicking vCPUs whose prefixes fall in the
+removed memslot to refresh their prefix.
 
-	M.
+> diff --git a/arch/s390/kvm/gmap/kvm_mmu.c b/arch/s390/kvm/gmap/kvm_mmu.c
+> index 1dbcdcb895dc8..955cb987f4ce8 100644
+> --- a/arch/s390/kvm/gmap/kvm_mmu.c
+> +++ b/arch/s390/kvm/gmap/kvm_mmu.c
+> @@ -134,6 +134,8 @@ int s390_kvm_mmu_prepare_memory_region(struct kvm *kv=
+m,
+>  	scoped_guard(write_lock, &kvm->mmu_lock) {
+>  		kvm_s390_update_cmma_dirty(kvm, old);
+>  		if (change =3D=3D KVM_MR_DELETE || change =3D=3D KVM_MR_MOVE) {
+> +			gmap_unmap_prefix(kvm->arch.gmap, old->base_gfn,
+> +					  old->base_gfn + old->npages);
+>  			rc =3D dat_delete_slot(kvm->arch.gmap->asce, old->base_gfn, old->npag=
+es);
 
--- 
-Without deviation from the norm, progress is not possible.
+[Severity: High]
+Can calling gmap_unmap_prefix() in s390_kvm_mmu_prepare_memory_region()
+cause KVM_RUN to fail with -EFAULT during an overlapping KVM_MR_MOVE?
+
+In kvm_set_memslot(), kvm_invalidate_memslot() marks the slot
+KVM_MEMSLOT_INVALID before calling kvm_prepare_memory_region(), and
+kvm_move_memslot() installs the new slot only after it returns.  Since
+kvm->mmu_lock is dropped first, the kicked vCPU can run before the move:
+
+CPU0 (KVM_MR_MOVE)                     CPU1 (vCPU)
+kvm_set_memslot()
+  kvm_invalidate_memslot()
+  s390_kvm_mmu_prepare_memory_region()
+    write_lock(&kvm->mmu_lock)
+    gmap_unmap_prefix()
+      ...                              (kicked out of SIE)
+                                       kvm_s390_handle_requests()
+                                         kvm_s390_fixup_prefix()
+                                           kvm_s390_faultin_gfn()
+                                             read_lock(&kvm->mmu_lock)
+    dat_delete_slot()
+    write_unlock(&kvm->mmu_lock)
+                                             ...
+                                             kvm_vcpu_gfn_to_memslot()
+                                               <-- sees KVM_MEMSLOT_INVALID
+  kvm_move_memslot()
+
+When a running vCPU's prefix stays in the overlap of the old and new
+memslots, __gfn_to_hva_many() rejects the invalid slot and
+kvm_s390_faultin_gfn() returns PGM_ADDRESSING.  kvm_s390_handle_requests()
+then turns that into -EFAULT, aborting KVM_RUN back to userspace.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210165233.2779=
+57-1-imbrenda@linux.ibm.com?part=3D4
