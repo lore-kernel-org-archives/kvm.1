@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920986;
-	b=139b5Slkogvb52JBWh7VQRyuHvn6K2GseGxXePZW8Qz/YVQs4iXQuHs4Cs1mRzzBNkNM
-	 x84MOZCnahlgRrfE0mpeaXPDKusWQjQsP/pzlNozeC0a6KZG/SA7RgMJM9HCe5x9OBBHK
-	 gZJykSaFEnzla0CcfZ2hmvBR3LC9uOLxlQHJgFmFC4EDuR8BqW8SI3J5MDrqS/07qfdbo
-	 dDqrqQBtKLb7M4nzLU8w+dlnDBRN4HPtuGS7pmu41gsADrfF2wBZA7qISEZHyWD1xtHgQ
-	 PLdhMZ9ewJS1MqBXz3Irb/wx+Mm3o+hkkdfgjFK7pNoaRqXXz/f75GOCfTRjq585CKw==
+	t=1796920987;
+	b=yrweLWwKjeFdyIhD5TKKhDM7YDT5/Fu+AX8RDaZC0jtR5JYKEFZYd1KrbZ3UlSDEohXa
+	 GI6zxEoalhzcEBOyHNvxxPV3+perXZBef23XMaBx67WqcXMJNIp5pz+3mHxfapEna5/R/
+	 HxyWQvNhLTcfe82t07haThZtH4xGJwbxMJpoLfG5y57m49TCo1bUDoQ6FL6jUFVS4uRp7
+	 3GP/qg/jU4S+5IWa6rrdXkRg2++t7ioS2djdaxi+9/Q/jI9btxerMq5f6qpiCFkeFHtKI
+	 MRWCVPBtruAW3kD94u+Hp7lcoKEFOAQ4sw8OrSsQxvN/xmPlAB64AMCTMzC1JCfJNag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920987;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pJkFZmY2YN1cUcz1rTzP03qXhV15jvJygi/i8m5Gi2E=;
-	b=uKnboplv9j0Zjb5oHspYGsCEa0+BHzy0s5WIVW9lmaKSA/H7Vw6JEx5y8OTvO+T/I1sW
-	 LR5niTb4n+jPhY095Zrfh08HH3EAUDKM/1g/XicUq9qJ3r5IZYs9kHnjeVbWhb68tLhiH
-	 FZzpA/2t8BJKcCcEgDciLGQuYbwu9ALRdT69NNWEkfQTOPAVG3C2rET/TkOqCQPRc7p0L
-	 lQ2Dpx4gmruzFzEHFYTAVapIGqXU9m2KVsdjYSZtGBwcNwca7ZhQewpsZwSAK2Ws2oMyh
-	 EBsm/EuOKtt0P2/k4sVX4iB8LYKxeGa51OR3uVpUbr6BGck0pjpk0AnSUnO4AUSLC7g==
+	bh=ekY+TisFkkNEq+sEbSlhxZjqVCDrZMqWHXz4FRswtQo=;
+	b=y9NrMw3NaSiytoPyPGQxzOY9KDcUgqN7EIOGijEAg31dGnU2srKiuLW5N6MFNj7N2kfn
+	 ZFloau6z1rW4HMVqt9TpLdgxxZmlzRbnbovGS2zyIq6bb1Yyw2lZ9InezQ05zGmt5B4Z6
+	 pYnxF69CA9JXwdGE9JFRUpMDD1dovDzBDCuZDVqELnXia9Gv/l1S1IcaBx7+AfBUs14DW
+	 0AeFde/LUvb7/SbUfofXS4lzBKwahEYfir75O+7Aqz16O51C1a5SFI7LzVt2C10ZRKSNV
+	 B+jbbkbb5+0jPog3uoxslE+w9+jjzMdwDrtpMwedHsiS2piSwgsoJqEumqEepdJD3Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmBaSFYi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M1yO/xas";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8F2606A338
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 16:43:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB808606A325
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 16:43:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmBaSFYi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8514E1F00936;
-	Thu, 10 Dec 2026 16:43:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1yO/xas
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A0551F0092B;
+	Thu, 10 Dec 2026 16:43:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920986;
-	bh=pJkFZmY2YN1cUcz1rTzP03qXhV15jvJygi/i8m5Gi2E=;
+	s=k20260515; t=1796920987;
+	bh=ekY+TisFkkNEq+sEbSlhxZjqVCDrZMqWHXz4FRswtQo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HmBaSFYiAkaSz10uCAi9JWMa4Lfj3tYx47/xiHZ6IfwNyz1kNx+M9M4BwvnRyPhJ8
-	 RVx7m6d6nPNCTnXj8NdlUkBbh9ySq7u3ju3Q4DcTHyah0nVt1xB5iRIVpvUwQkh0SN
-	 VAttVerl9gsAyzjLV7YiWPUZktz2zkNDIXkakEMbU9HWlqO7NaoQJ0unwZCNpBxdx1
-	 WJbORD0dZ+c3uzMg1BKLOfBXnxOki7k1PNDHDfAZQneICGtKSlansMFuuoLuI1QRY7
-	 /nnLTOjemQJotBKyE/6wOonp60L9VsDCigEvWzee/E1An68xrFdA7AF+nC/K0nQmO+
-	 04P4CpsyeJg1g==
-Message-ID: <sashiko-outbox-261643@kernel.org>
+	b=M1yO/xasCV6ZnsEsKBSRxdX7KWgzOhh1WaaaPMJs2tDG4OHzI6P6jTfSdtUWF69T/
+	 msy4M9FC4h34vRzwOfOtcVO4N2Oo2yLaSqX2MnLGbW1S86HnEeuM9zhKI3L+f7QFo2
+	 2Ybd3xBQv8pxi7ULYt6Qq/pLHSRCmkbpnhJigodeqkL9PMrAS/X5Y+oAK5plw8FNKr
+	 CRKv/JZyAr7nu8uu+oqGbPuVwvxvO8A5A1+kLjfn33+rm0hg3fncKNBtpqMdBZ3nat
+	 ndddmIKYIPJF/rYtMgX24YBZ9shoat/1V77W71DlyZ0BMEKClIVW8RWXfZ3ykkQHyz
+	 zd2tknoChT7eg==
+Message-ID: <sashiko-outbox-261644@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/9] selftests: harness: Add test_harness_exit()
- helper
+Subject: Re: [PATCH v2 5/9] selftests: kselftest: Run harness teardown on
+ ksft_exit_*()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ackerley Tng" <ackerleytng@google.com>
 Cc: kvm@vger.kernel.org, "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
  Schumaker" <anna@kernel.org>
-In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-4-fa01689bdf1a@google.com>
+In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-5-fa01689bdf1a@google.com>
 References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
- <20261209-selftest-teardown-from-anywhere-v2-4-fa01689bdf1a@google.com>
+ <20261209-selftest-teardown-from-anywhere-v2-5-fa01689bdf1a@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -64,92 +64,67 @@ Precedence: list
 MIME-Version: 1.0
 Date: Thu, 10 Dec 2026 16:43:06 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] selftests: harness: __test_harness_exit() discards EXPECT
-  failure status
-- [Medium] selftests: harness: __test_harness_exit() races with
-  multithreaded TEST_F
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests: ksft_exit_*() masks teardown EXPECT_* failures as
+  pass/skip
 --
 
-commit 7f2d6e766c2765d1106842ea793c3cc5c119cdbd
+commit 0de5d0b42e29530f96e9138ba64d21607e02e0e3
 Author: Ackerley Tng <ackerleytng@google.com>
 
-selftests: harness: Add test_harness_exit() helper
+selftests: kselftest: Run harness teardown on ksft_exit_*()
 
-This commit adds a test_harness_exit() helper in kselftest.h backed by a
-weak callback so tests and helper libraries can run active fixture teardown
-before exiting when running under kselftest_harness.
+This commit routes the ksft_exit_*() helpers through test_harness_exit()
+so that active fixture teardown runs before exiting when executing under
+the selftest harness.
 
-> diff --git a/tools/testing/selftests/kselftest_harness.h b/tools/testing/=
-selftests/kselftest_harness.h
-> index b7351c0cd6bdb..6a94b13e8a816 100644
-> --- a/tools/testing/selftests/kselftest_harness.h
-> +++ b/tools/testing/selftests/kselftest_harness.h
-> @@ -948,6 +948,12 @@ static inline void __kselftest_teardown(void)
->  		t->teardown_fn(false, t, t->self, t->variant);
+> diff --git a/tools/testing/selftests/kselftest.h b/tools/testing/selftest=
+s/kselftest.h
+> index 093f6c2648f4e..3428c2543f127 100644
+> --- a/tools/testing/selftests/kselftest.h
+> +++ b/tools/testing/selftests/kselftest.h
+
+[ ... ]
+
+> @@ -486,7 +486,7 @@ static inline __noreturn __printf(1, 2) void ksft_exi=
+t_skip(const char *msg, ...
+>  	}
+>  	if (ksft_test_num())
+>  		ksft_print_cnts();
+> -	exit(KSFT_SKIP);
+> +	test_harness_exit(KSFT_SKIP);
 >  }
-> =20
-> +static void __noreturn __test_harness_exit(int exit_code)
-> +{
-> +	__kselftest_teardown();
-> +	exit(exit_code);
-> +}
-> +
 
 [Severity: Medium]
-Can __test_harness_exit() discard a failing EXPECT_* recorded in
-__kselftest_current_metadata->exit_code?
+Can calling test_harness_exit() with KSFT_SKIP (or KSFT_XFAIL /
+KSFT_XPASS) mask an EXPECT_* failure during fixture teardown or earlier
+in the test body?
 
-EXPECT_* failures in a test body or in FIXTURE_TEARDOWN() only write
-KSFT_FAIL to __kselftest_current_metadata->exit_code.  If a TEST_F test
-then calls test_harness_exit(KSFT_SKIP), the grandchild exits with
-KSFT_SKIP and __TEST_F_IMPL overwrites the failure:
+__test_harness_exit() runs __kselftest_teardown() and unconditionally
+calls exit(exit_code).  If an EXPECT_* check fails during teardown or
+earlier in a TEST_F() body, it sets _metadata->exit_code to KSFT_FAIL,
+which __TEST_F_IMPL() then overwrites with the non-zero exit status:
 
 tools/testing/selftests/kselftest_harness.h:__TEST_F_IMPL() {
 	...
-	if (WIFEXITED(status)) {
-		if (WEXITSTATUS(status))
-			_metadata->exit_code =3D WEXITSTATUS(status);
-	}
+		if (WIFEXITED(status)) { \
+			if (WEXITSTATUS(status)) \
+				_metadata->exit_code =3D WEXITSTATUS(status); \
 	...
 }
 
-In a standalone TEST(), calling test_harness_exit(KSFT_PASS) after a
-failing EXPECT_* similarly bypasses _exit(t->exit_code) in __run_test(),
-causing __wait_for_test() to report a false pass.
+Because __test_passed() treats KSFT_SKIP, KSFT_XFAIL, and KSFT_XPASS as
+passing, the failing test is silently reported as skipped or passing.
 
-Checking __kselftest_current_metadata->exit_code after
-__kselftest_teardown() in the owning test process and exiting with
-KSFT_FAIL when a failure is already recorded would preserve it.
+Similarly, if a test exits via ksft_exit_fail() and a helper called
+during teardown invokes ksft_exit_skip() or ksft_exit_pass(), the inner
+__test_harness_exit() exits with that status and drops KSFT_FAIL.
 
-[Severity: Medium]
-Does __test_harness_exit() race with sibling threads and normal test
-return in a multithreaded TEST_F?
-
-__kselftest_teardown() only checks getpid() =3D=3D t->teardown_pid, which
-matches every pthread in the test process, and wrapper_*_teardown() only
-uses __atomic_test_and_set(_metadata->no_teardown, ...) without waiting
-for an in-flight teardown to finish:
-
-Main thread                       Worker thread
-fixture_test()
-  ...
-                                  test_harness_exit(KSFT_FAIL)
-                                    __kselftest_teardown()
-                                      no_teardown =3D true
-                                      fixture_teardown()
-  _metadata->teardown_fn(...)
-    no_teardown already set
-  _exit(0)  <-- kills teardown, reports pass
-
-If a worker thread fails while sibling threads are still running (for
-example in vfio_pci_device_init_perf_test.c), running FIXTURE_TEARDOWN()
-frees fixture state out from under them, causing a use-after-free.
-
-A second worker calling test_harness_exit() also sees no_teardown already
-set and calls exit(), aborting teardown mid-way.
+Recording KSFT_FAIL in __kselftest_current_metadata->exit_code before
+teardown and forcing exit_code to KSFT_FAIL when that field is KSFT_FAIL
+after teardown would preserve both failures.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-selftest-t=
-eardown-from-anywhere-v2-0-fa01689bdf1a@google.com?part=3D4
+eardown-from-anywhere-v2-0-fa01689bdf1a@google.com?part=3D5
