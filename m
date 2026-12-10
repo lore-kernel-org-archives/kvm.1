@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902395;
-	b=Rgw8KO0CUHqaxqS//PDDBIbk/Pel/+V3aEm5iMmJ6v4W8zLz6e8bGt8lkYZPvBF2qIfb
-	 Fw7Pf/I0Ep8KWubtOyJuRFQOLSDQwOS4Ny5JqEA0fN3TC+RI4dwAMiDCWIjXsQU++DvTl
-	 VSk3rXwYgXkt/rdFfBjwClHmaxCCi53w9C1SxkDTXuASQPBNsud6OfOSVkoYH0AIReHeE
-	 JB+/ht2HgYm1+eTPNklFbjNX42MvRUJuY/pSbEA6qnL+T7UYeHw0iQ6iL6619ts2G1ZVJ
-	 NQJWdJOA/Cm00tQQXkJNnfjaVz07BYej4EGVuYNUGZrlzTtyxtJGSM0pcvLlcdUkRAw==
+	t=1796902652;
+	b=vN8tMau0etHZvFfu5fE94PPqBes8dkJEI5hjlVhE8TnGcZRoNmoGNrWvn2SsxCagWCSV
+	 ufaXn2giwno/M3b1xeHKxl8qQrw822+LEbnl5YwvGhP7AlmsnQptlBM8dUtSiSjw9BR8I
+	 1sxxxuhIm03/CNaIbEZ2JbNlGtX6PkRe4sJME7AhcwRZFgZUo6hIhhnMMBxQ57yfe4IGw
+	 ZAza5bROzvPdnYzg7dwiBow6Pc8YLhpFpr9n6BbNv/ybiHjwLB7mTwMPCCoHS9k3OrxbW
+	 +OeLgCevZm/mGh+fCVIkK5D2XL2vCwQ1al3CUj1WDWo4w3dAy60iGrqgdGVdlboMnrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902652;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=uKtOrl6ulSZ9s++xCv+aTkSw2zbs7l5gcSRl0OMtDQE=;
-	b=IUwwBVnLkufi1ufTIdrVFwZ/F6KlUFh+g63vKklQaq/qDSGx1/Vc1p/8F48j6Uo0HAIN
-	 zHCdajYAjaXdfer83unpT+S/Oy7jYlhAB+ptIa8kTNu3imH5zPh6CVwQdJNMfywFwvz8I
-	 hkCzvRl4iOOEZMhubtslb2PE5EcxOk23B4jen2OK580ba1+xT2UtqQ6UOxJivklqpmhUo
-	 sd875J353za5c0Fevun5dhfHI9UNWy0lK9zY8QGfrfdn9L4yk7gQ8wDJYpc2FZxhXiVxf
-	 Zpr9OPvT0MD687Os2xQvyZU4AZt29vZVxGDn5rjfL33rQq4bavxJjcxIyKuiGxyMFDQ==
+	bh=hCCx9coVzbMtGtLAI0+ifVi7VIZEkIHup5aGEEJPtpk=;
+	b=0FYK9wySHpyGfmilLly4SKSaM6DBdYkOpMc30c0x7PaqBqmS+mAruAdPPs9YRmQUinzB
+	 /Df3hb8+kpGaeyOal9ak7y86jm1QZjYmQfVpv2gnkvbW7ZjsJ9eONuf1310YjJQvG32fr
+	 n3nbRJtkpDNtfgKcAyPNo1D4yhbiRTISKxN2mMEjXXUkFr8gW9m/cbVNIc7sRanI5lx/9
+	 fzCyEnXT73l3lf4ebqWIHxA+vaCEEpAO2JgrZq3t6rdqPuzbb3xO+kgXkbHBB4rHCYOvx
+	 tgOr9oL0jXpkUGN03eF+jUbuqeTNsTG2BqAPpe+NyfzF3nVkxV/sFYh2reojCjSPZ6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WD0gePS6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkixYbKm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137AA606A323;
-	Thu, 10 Dec 2026 11:33:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1D6606A32D;
+	Thu, 10 Dec 2026 11:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WD0gePS6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7819B1F00A04;
-	Thu, 10 Dec 2026 11:33:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkixYbKm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFEB41F0092B;
+	Thu, 10 Dec 2026 11:37:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796902394;
-	bh=uKtOrl6ulSZ9s++xCv+aTkSw2zbs7l5gcSRl0OMtDQE=;
+	s=k20260515; t=1796902652;
+	bh=hCCx9coVzbMtGtLAI0+ifVi7VIZEkIHup5aGEEJPtpk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WD0gePS6++5h8gw/pZmq1yasloLUa3zEvVR3DpH9W8RFVmm23VaRuSkbWW4wCEeZr
-	 YRqnAbP/MQAY6d/X9AsCtvQmgYip8xO6m9OzBZwNraykbUiY1PBwFnBHVlHy90+Wm/
-	 J4LWHtKWc47zNAHuG/mII5l6eK5KJCH58u5vjzr6LEkSFwFncntDUdvFpWoEvlY0RW
-	 i0p3/gnNy+RfY7FyQhBGoLQvIuKW3cfvDxXumBfOJduSbMYNmd1E6K/htmGT1g93zY
-	 fdTEQtA6z6+MCy8wR4BVx+rcZFXpQVqpl32jua55ynC6M/ALVgUed6bhKorVhu446Z
-	 kOKuQD+LdBKgw==
-Message-ID: <sashiko-outbox-260914@kernel.org>
+	b=hkixYbKmskD7zzoAQQi122V3+0eXXAOt3bYDpEJnHeCx2ZpfYxgUOQ5HCPVvWmCwD
+	 PVitKhGsh5u6li33ZMarmhGwTVkFtx0BenYzfjl8Vy4mgEEQBwvpUV/awkMmrqD9s/
+	 9/d8AI9urMVjwBPuCSreKNoMwdAhGwHyFoA2IbF7Wpe4kQti22JZFORzBy/JmeDuiS
+	 IXBT79shGqEFyYiyKVdwHxSeLyVQxSpm9q+EVebEA5qT6EngEfSuo2qmg2ySNpvKUA
+	 XLcloPe8tdjYzWzRB10CAU1ipkY7r3cORY0ZSJBfXO7K3aMUYNA8CbntSIroBrIF7c
+	 w+OxvbVFnfD0w==
+Message-ID: <sashiko-outbox-260920@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs
+Subject: Re: [PATCH net-next] vsockmon: require CAP_NET_ADMIN in the initial
+ user namespace
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Steven Price" <steven.price@arm.com>, kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261210110722.31693-7-steven.price@arm.com>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-7-steven.price@arm.com>
+To: "James Sawyer" <james@jamessawyer.co.uk>
+Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261209-vsockmon-init-cap-v1-1-42571eebe844@jamessawyer.co.uk>
+References: <20261209-vsockmon-init-cap-v1-1-42571eebe844@jamessawyer.co.uk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -60,108 +61,115 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 11:33:14 +0000
+Date: Thu, 10 Dec 2026 11:37:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] KVM: arm64: missing rescheduling in realm_destroy_rtt_level()
-  teardown walk
-- [Low] KVM: arm64: NR_SECONDARY_PAGETABLE mismatch on
-  kvm_destroy_realm() error
+- [High] vsockmon: missing mandatory Signed-off-by trailer in commit
+  message
+- [Medium] vsockmon: vsockmon_newlink() uses capable() instead of
+  netlink_capable()
+- [Low] vsockmon: commit message contradicts netns_immutable impact on
+  init_user_ns
 --
 
-commit 39ce4815b5cd976cb77a979541bb6a6e3bcae43d
-Author: Steven Price <steven.price@arm.com>
+commit 0a2d58f2bd623148b3a821051ee1e69f1eeba8be
+Author: James Sawyer <james@jamessawyer.co.uk>
 
-KVM: arm64: CCA: Destroy RTTs
-
-This commit adds RTT teardown for Realms by unmapping protected stage-2
-entries, terminating the Realm, recursively destroying non-root RTTs, and
-deferring root RTT undelegation and freeing until after the RD is destroyed.
-
-> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-> index 1f83b8390b280..94ecdef07509e 100644
-> --- a/arch/arm64/kvm/rmi.c
-> +++ b/arch/arm64/kvm/rmi.c
-
-[ ... ]
-
-> @@ -141,6 +165,122 @@ static int realm_create_rtt_levels(struct realm *re=
-alm, unsigned long ipa,
->  	return ret;
->  }
-> =20
-> +static int realm_destroy_rtt_level(struct realm *realm, int level,
-> +				   unsigned long start, unsigned long end)
-> +{
-> +	ssize_t map_size;
-> +	unsigned long next_addr;
-> +
-> +	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
-> +		return -EINVAL;
-> +
-> +	map_size =3D kvm_granule_size(level - 1);
-> +	if (WARN_ON(!IS_ALIGNED(start, map_size)))
-> +		return -EINVAL;
-> +
-> +	for (unsigned long addr =3D start; addr < end; addr =3D next_addr) {
-> +		phys_addr_t rtt_granule;
-> +		long ret;
-> +		unsigned long align_addr =3D ALIGN(addr, map_size);
-
-[ ... ]
-
-> +		ret =3D realm_rtt_destroy(realm, addr, level,
-> +					&rtt_granule, &next_addr);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		switch (RMI_RESULT_STATUS(ret)) {
-> +		case RMI_SUCCESS:
-> +			free_rtt(rtt_granule);
-> +			break;
-
-[Severity: Medium]
-Can realm_destroy_rtt_level() stall the CPU when tearing down a large Realm?
-
-realm_destroy_rtts() walks the entire [0, BIT(ia_bits)) IPA space under
-only the sleepable config_lock, issuing two synchronous SMCs
-(RMI_RTT_DESTROY and RMI_GRANULE_RANGE_UNDELEGATE via free_rtt()) for each
-destroyed RTT with no rescheduling point.
-
-On CONFIG_PREEMPT_NONE or CONFIG_PREEMPT_VOLUNTARY kernels, tearing down a
-large Realm with 4 KiB mappings can trigger need_resched latency warnings,
-RCU stalls, or soft lockups.  Adding a periodic cond_resched() here, as
-stage2_destroy_range() does, would avoid the stall.
-
-[ ... ]
-
-> @@ -346,28 +486,59 @@ void kvm_destroy_realm(struct kvm *kvm)
->  {
-
-[ ... ]
-
-> +out_keep_pgd:
-> +	/* Leak the root RTT pages if any are still delegated to the RMM. */
-> +	for (phys =3D pgd_phys; phys < pgd_phys + pgd_size; phys +=3D PAGE_SIZE)
-> +		get_page(phys_to_page(phys));
-> +out_free_pgd:
-> +	/* Release host bookkeeping and any unreferenced root RTT pages. */
-> +	kvm_free_stage2_pgd(&kvm->arch.mmu);
+> vsockmon: require CAP_NET_ADMIN in the initial user namespace
+>
+> vsock taps copy every packet the virtio, vhost and loopback transports
+> send or receive to the vsockmon devices of every namespace that can reach
+> it, which by default is every namespace. Creating a vsockmon only needs
+> CAP_NET_ADMIN in the caller's network namespace, which RTM_NEWLINK checks
+> against the namespace's owning user namespace. Any user gets that by
+> creating a user namespace, so an unprivileged user can capture vsock
+> traffic, payload included: host agents talking to guests over vhost-vsock,
+> a guest's channel to its host, and other users' loopback streams.
+>
+> This predates vsock namespace support. Taps were global before it, and
+> creating the device never required more than namespace-local
+> CAP_NET_ADMIN, so the check that "CAP_NET_ADMIN is needed to sniff"
+> appeared to give has not held since vsockmon was added.
+>
+> Commit 2388bb763e32 ("vsock: only deliver taps to namespaces that can
+> reach the device") filters taps by vsock namespace mode, which protects
+> local-mode namespaces. A new namespace is in global mode unless an
+> administrator opts in to local mode, and global namespaces reach each
+> other, so the default configuration stays open after that commit.
+>
+> Require CAP_NET_ADMIN in the initial user namespace to create a vsockmon,
+> and mark the device netns-immutable so a tap created by a privileged user
+> cannot be moved into a less privileged namespace afterwards.
+>
+> The only behaviour change is for a vsockmon created from a non-initial
+> user namespace, which now fails with an extack message. Root in the
+> initial user namespace, including privileged containers that share it,
+> is unaffected.
 
 [Severity: Low]
-Does the out_keep_pgd error path leave leaked root RTT pages unaccounted in
-NR_SECONDARY_PAGETABLE?
+Is this statement accurate when dev->netns_immutable is set to true?
 
-Pinning each page with get_page() keeps free_pages_exact() from freeing
-them, but kvm_free_stage2_pgd() -> kvm_s2_free_pages_exact() still
-unconditionally subtracts pgd_size from NR_SECONDARY_PAGETABLE via
-kvm_account_pgtable_pages().
+In __dev_change_net_namespace(), dev->netns_immutable unconditionally
+rejects netns moves with -EINVAL, regardless of caller capabilities.
+Moving a vsockmon device between network namespaces owned by
+init_user_ns previously succeeded for root and will now fail.
 
-This is inconsistent with free_rtt(), which re-accounts leaked RTT granules
-when rmi_free_delegated_page() fails.  Re-accounting the pinned root RTT
-pages under out_keep_pgd would keep NR_SECONDARY_PAGETABLE consistent.
+>
+> This issue was found and the fix written with AI assistance.
+>
+> Fixes: 0b2e66448ba2 ("VSOCK: Add vsockmon device")
+
+[Severity: High]
+This commit is missing a mandatory Signed-off-by trailer certifying the
+Developer's Certificate of Origin.
+
+> diff --git a/drivers/net/vsockmon.c b/drivers/net/vsockmon.c
+> index 53fb76d574c6e..d7d3754ac3e7a 100644
+> --- a/drivers/net/vsockmon.c
+> +++ b/drivers/net/vsockmon.c
+> @@ -95,12 +95,37 @@ static void vsockmon_setup(struct net_device *dev)
+
+[ ... ]
+
+> +static int vsockmon_newlink(struct net_device *dev,
+> +			    struct rtnl_newlink_params *params,
+> +			    struct netlink_ext_ack *extack)
+> +{
+> +	/* vsock taps receive packets from every network namespace that can
+> +	 * reach the sender, and on kernels or configurations without vsock
+> +	 * namespace isolation that is all of them. Namespace-local
+> +	 * CAP_NET_ADMIN, which any user gets from a user namespace, must
+> +	 * not be enough to watch other namespaces' traffic.
+> +	 */
+> +	if (!capable(CAP_NET_ADMIN)) {
+> +		NL_SET_ERR_MSG(extack,
+> +			       "vsockmon requires CAP_NET_ADMIN in the initial user namespace=
+");
+> +		return -EPERM;
+> +	}
+> +
+> +	return register_netdevice(dev);
+>  }
+
+[Severity: Medium]
+Can bare capable(CAP_NET_ADMIN) here be bypassed via a confused-deputy
+write() on a NETLINK_ROUTE socket?
+
+rtnetlink_rcv_msg() and rtnl_link_get_net_capable() only validate the
+socket opener against the target netns's owning user namespace.  An
+unprivileged user can open a NETLINK_ROUTE socket in a new user and net
+namespace and pass that fd to a privileged binary in init_user_ns.
+
+When the deputy calls write() with a crafted RTM_NEWLINK message,
+NETLINK_SKB_DST stays unset.  netlink_capable() would reject it via
+file_ns_capable() on the opener, whereas capable() checks only current
+and registers a vsockmon in the attacker's netns to sniff global traffic.
+
+Enforcing netlink_capable(skb, CAP_NET_ADMIN) instead, for example via a
+flag on struct rtnl_link_ops in rtnl_newlink() or by exposing skb in
+struct rtnl_newlink_params, would prevent this bypass.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210110722.3169=
-3-1-steven.price@arm.com?part=3D6
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-vsockmon-i=
+nit-cap-v1-1-42571eebe844@jamessawyer.co.uk?part=3D1
