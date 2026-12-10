@@ -1,59 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923323;
-	b=ZtJ1/UrVga2AhMH+2MewQdhMHZz/SIPHkX/pPgqS6/8o8BPH5ey/g1TaK+4nE8MgLvon
-	 HL0TsrgapD0pBzwq1cvuvaiuHSLOwiUYuQ4YLQQkQMtdkAXCsmmMiprgqJ4BY5j8L9e06
-	 epVMPdr7iZcFkuKzQ0D/hC1HF+CgGaPxpPw+9gBfWjP/+mRZ2FXG8pFfrrQ2vhRLPkzby
-	 rvuopvKsNaPnmlryXPq91M2MjWKIQz57aFKBjWQbKL6Jb52ua4m9bWSrp/DoMqWYUdPy6
-	 iph4Nk1qJEPP6GDJjVcf7Npa5R0ah9mniAybKUQgjEcY+DeH6g9N4GBWuqX9/Fmup+A==
+	t=1796923584;
+	b=ualwF1xrilIOK5CNW3Yp6t3hTb4DLDiS+jilkahJtDyisosAohXPbxZ/ESN6gmsgBT0M
+	 4H1a0110SdVMAxtmT12WuIDYlAnPdkt8ii4//m/Ea/noT4cerWlXu0P4BoQixXr6kPMNk
+	 KBDrbl2uEcEoI6P625aM/CdOtnD4x8PLs1jrggNu/7fu6XtP25Pz/XRdBRD6j/RFLJN3d
+	 1e7EEvV0XYz5K+nyGCGcZ5eEhtu80oveYD8feCyM542XFtT5xEcIfN9rL5AQx9g92kWVo
+	 MafNX4AgD6D2ZhLiZIRPR2sWPZCrQD2AmfAZf53v67YCTEcang2T8dFUoEpZa14MsQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923323;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fWHD7F5FGgiY297+XvrUurQ/sF/mLg9fwkdDFYc281Q=;
-	b=AGCvORP9Z0dta1z8F3rawIcBOXh1+S4Y/i9737hl0vHOMx83w2/96F0SCiUdpJAbJ5Kc
-	 bn8lMdo4I7KCKldIPF77or8ogSz5Cxxso2SqLk1a4EexxsnxmAPnrAY4H/Xh5YJFClcoA
-	 nCwIrFBtf/NDQOICJSLmExYiJoFZ9bGmgFfCtR2pVrnn8ddxyu/9FIzuH9AbEh73BBtOU
-	 qQktQ9c1Jn8b1L7X8Ug7YKY4abldK6nxwc5b+3ujgRGWZ5csau+uiQRaQRivxFVCbAXuB
-	 JJX+acP1fP6bOsOU07NVr9Y6B7F36AcCup7u9uTvKUcY7q2O6lNraAK4hcuTxH2ZKsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923584;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=QQNUAoWK5dLO4rhZIvIzAn6vQUAR5hM+T0uzz3RC/So=;
+	b=c/DyLcxaC5Ar8IN1/Ys9VXxisLNZLLxK1Moc35FX325IumS4CKIzix6D2m3edFSNTlqB
+	 mL4/aR9FpTeAB+824e6K/v9OJDlo3GUrn5H83VnGQNkdR+mtr4men35xZ385CYg4moetP
+	 X1DB0MfpV963yzQsISp027eSG2ehe7aJ08vooD/+8hQmOv5pXTi/gh/OvPoTPCqItlT3z
+	 iazWW4/jD1ZSoGaue/OFgJ3a2QG5cnadj63EyBFtpzd9sE3Nrl7EcdCpSi6ikl9VKKkU8
+	 vuoeLEAzP0RD3P0jAED3sDthPCTsqqTWsWVyEvD9LlnXBERs09O6KVFnDxuTHxwJJnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DWDyX/FZ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KELtespi;
+	arc=none smtp.remote-ip=209.85.215.197
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09EB606A31A;
-	Thu, 10 Dec 2026 17:22:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32915606A687
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 17:26:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32915606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWDyX/FZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 072841F0092B;
-	Thu, 10 Dec 2026 17:22:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796923323;
-	bh=fWHD7F5FGgiY297+XvrUurQ/sF/mLg9fwkdDFYc281Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DWDyX/FZmvWCI9Qiy8pSwkGCZLei6073FLzemHeaZJlRfDIj1Jf5H3CMT21Y7DIUG
-	 kNe8zSUq9QCJ0ziaJg2BgjSJH5CzNuB+Pqdh7U2Wwyu27xjG6kTWZ4uI45a8xC44os
-	 Xnbbp0JsxfhQN/O7uEWfi+jAN/+m4RhJuK/lZ5uqRhS32PrVqzBpIKmf2yaAQPk5+8
-	 3HwlXOpZVwN+eOxXnvBpL3I7FOo5GbWOl+iqZCCpon2YX1KYIQHNsRDtODQwteix8m
-	 vFaV7dIZac25v/gr/3UmpNf6aXH7ltOYFVsF92O0qBhUL5CvNdSBI5agOYVIYnzM+N
-	 +5DkInrlBm/7w==
-Message-ID: <sashiko-outbox-261739@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 5/7] KVM: s390: Fix NULL ptr dereferences in case of
- gisa race
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Claudio Imbrenda" <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261210165233.277957-6-imbrenda@linux.ibm.com>
-References: <20261210165233.277957-1-imbrenda@linux.ibm.com>
- <20261210165233.277957-6-imbrenda@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KELtespi
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce0f6cf2a01so60458a12.1
+        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 09:26:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796923583; x=1797528383; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QQNUAoWK5dLO4rhZIvIzAn6vQUAR5hM+T0uzz3RC/So=;
+        b=KELtespiIi/V765Joelqds4scV03ifLT2RosD3STHRfEqbY0eyeY9yGHzSEeYRbb0Y
+         JyHhowwhQACb6lS07m5ydaPwtkKomDKyspaj/+X/upWp96ovJI8O49uOpGsTdYEw1oHw
+         /xunK07umjC/eCxoAucSSYmZK/lhXplueMJE9ELZ/p8n3OPvz7cQ/ukmqii+1GgyRKI8
+         FA3YHKW6NNhxIYfz+K/zH0RkhZd/oF518wlofRwaXBcUzgmar5Edc+/tH9eJMIw4Itgm
+         9C8kdPS57MQwvY6PvILuldglaXly7j3QdUqzE1msSydhxKlfIocQM6eOScGBmQQsVVYt
+         ca5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796923583; x=1797528383;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QQNUAoWK5dLO4rhZIvIzAn6vQUAR5hM+T0uzz3RC/So=;
+        b=JMREsjX8e/K1ClmCL4GUe1UtmWFcqfg0yP7qxEUN87doqHUFAC1j1hpEvUrbKQYxiI
+         lRsx5RXDFzpVz1pgwcH4Q1Hh1QC8ee/Qa/K6f5LXVa7/pSiaK5DkSLCwKclucap+hb9f
+         5Seiy71ners8Y0xrdcVjZTLpkzLrJMmewOMRoNGJKobYtS6d3aVY1T7par2afgE+fCyl
+         Fa4u3ZO6bEvLP348IltfRD8bxhsZmjZUVxFAZOV6J0dKzUokJY9oOgg9fJTF6sbo5cTT
+         W0ZsUY5c9pJZebauupvY0Z1qbHy4TrQmOeQ9R162Jv+2KU2Z96xU/saFvxQi5KeIvyHj
+         TU4g==
+X-Forwarded-Encrypted: i=1; AL+hErEILZ/3ip77uPYLlx6OoRro9j5O6TCTyIgwxsOz5BD1KaQP/T7ePNj+MjvEG4PZe1YItKc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+0oK/rSO35RR+17qSt4e62wzNMBrqM/qVK8eF8OS6j1VUwmyvN
+	OQS3YmrY8qFo8B7GWBuH4j/cGwlQnZi8KguL+BmNkz7Jl2BplzSBKTjvLfLk2SJ8T+BRoMQfwC/
+	DY0qqwA==
+X-Received: from pgckw2-n1.prod.google.com ([2002:a05:6a02:8d02:10b0:ce1:4595:4071])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:7f94:b0:3f9:da1e:970b
+ with SMTP id adf61e73a8af0-41c5c7a22c6mr7929747637.52.1796923582291; Thu, 10
+ Dec 2026 09:26:22 -0800 (PST)
+Date: Thu, 10 Dec 2026 09:26:21 -0800
+In-Reply-To: <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,74 +77,87 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 17:22:02 +0000
+Mime-Version: 1.0
+References: <20261207180843.920630-1-yosry@kernel.org> <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
+ <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com>
+Message-ID: <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal>
+Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
+ and VM migration
+From: Sean Christopherson <seanjc@google.com>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
+	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] KVM: s390: unused struct kvm parameter in get_top_gisa_isc()
---
+On Thu, Dec 10, 2026, Yosry Ahmed wrote:
+> > > Since sev_vmcbs[] can now be written/read concurrently from remote CPUs,
+> > > use READ_ONCE()/WRITE_ONCE() for accesses.
+> > >
+> > > Note that resetting the tracked VMCB pointers is always safe. It can
+> > > cause extra TLB flushes, but never missing a flush.
+> > >
+> > > Fixes: 54526d1fd593 ("KVM: x86: Support KVM VMs sharing SEV context")
+> > > Fixes: b56639318bb2 ("KVM: SEV: Add support for SEV intra host migration")
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+> > > ---
+> > >  arch/x86/kvm/svm/sev.c | 36 ++++++++++++++++++++++++++----------
+> > >  1 file changed, 26 insertions(+), 10 deletions(-)
+> > >
+> > > diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+> > > index f91a477fbbbbb..d71856b8d3235 100644
+> > > --- a/arch/x86/kvm/svm/sev.c
+> > > +++ b/arch/x86/kvm/svm/sev.c
+> > > @@ -320,19 +320,30 @@ static unsigned int sev_get_asid(struct kvm *kvm)
+> > >       return to_kvm_sev_info(kvm)->asid;
+> > >  }
+> > >
+> > > -static void sev_asid_free(struct kvm_sev_info *sev)
+> > > +static void __sev_clear_asid_vmcb_tracking(unsigned int asid, struct vmcb *vmcb)
+> > >  {
+> > >       struct svm_cpu_data *sd;
+> > >       int cpu;
+> > >
+> > > +     for_each_possible_cpu(cpu) {
+> > > +             sd = per_cpu_ptr(&svm_data, cpu);
+> > > +             if (!vmcb || READ_ONCE(sd->sev_vmcbs[asid]) == vmcb)
+> > > +                     WRITE_ONCE(sd->sev_vmcbs[asid], NULL);
+> >
+> > Doesn't this need to be an atomic RMW?  If the assertion it that there can be
+> > concurrent writes, then the READ_ONCE() can effectively get a false positive.
+> > If the "resetting the tracked VMCB pointers is always safe" is asserting that
+> > clobbering the cache is functionally ok, then plumbing in the @vmcb is a
+> > performance optimization that can and should go on top, especially since it
+> > sounds like that code is buggy.  Or we can just drop the optimization entirely,
+> > which honestly probably has my vote.
+> 
+> I had it without the optimization first, and Sashiko (locally) shouted
 
-commit 23f941af7a0588c62af2855983149489bb4a0795
-Author: Claudio Imbrenda <imbrenda@linux.ibm.com>
+This is why I dislike off-list review, even when it comes from agents.  I get that
+people want to avoid posting broken code (I am one of those people), but 
 
-KVM: s390: Fix NULL ptr dereferences in case of gisa race
+> at me for how awful I am for clearing sev_vmcbs[] redundantly for
+> every single vCPU being destroyed. I thought about it for a bit, and
+> naturally made the decision that you wouldn't agree with (as usual).
+> 
+> It is an optimization, but it fixes a "regression" introduced by this
+> patch, which is why I didn't add it separately. Previously
+> sev_asid_free() was called once per VM and cleared sev->vmcbs[asid] on
+> all pCPUs.
 
-This commit caches gi->origin with READ_ONCE() in several s390 GISA
-interrupt paths so a concurrent kvm_s390_gisa_disable() clearing it to
-NULL cannot cause a NULL pointer dereference.  It also marks the clear in
-kvm_s390_gisa_destroy() with WRITE_ONCE() and fixes a shift width issue in
-get_top_gisa_isc().
+> Now, it's called on every vCPU destruction
 
-> diff --git a/arch/s390/kvm/s390/interrupt.c b/arch/s390/kvm/s390/interrup=
-t.c
-> index 9b3c9a8443629..080d75880b4d4 100644
-> --- a/arch/s390/kvm/s390/interrupt.c
-> +++ b/arch/s390/kvm/s390/interrupt.c
+Why?  I don't understand why the fix isn't:
 
-[ ... ]
-
-> @@ -1712,25 +1718,23 @@ static struct kvm_s390_interrupt_info *get_top_io=
-_int(struct kvm *kvm,
->  	return inti;
->  }
-> =20
-> -static int get_top_gisa_isc(struct kvm *kvm, u64 isc_mask, u32 schid)
-> +static int get_top_gisa_isc(struct kvm *kvm, struct kvm_s390_gisa *origi=
-n, u64 isc_mask, u32 schid)
->  {
-> -	struct kvm_s390_gisa_interrupt *gi =3D &kvm->arch.gisa_int;
->  	unsigned long active_mask;
->  	int isc;
-> =20
->  	if (schid)
-> -		goto out;
-> -	if (!gi->origin)
-> -		goto out;
-> +		return -EINVAL;
-> +	if (!origin)
-> +		return -EINVAL;
-> =20
-> -	active_mask =3D (isc_mask & gisa_get_ipm(gi->origin) << 24) << 32;
-> +	active_mask =3D (isc_mask & (unsigned long)gisa_get_ipm(origin) << 24) =
-<< 32;
->  	while (active_mask) {
->  		isc =3D __fls(active_mask) ^ (BITS_PER_LONG - 1);
-> -		if (gisa_tac_ipm_gisc(gi->origin, isc))
-> +		if (gisa_tac_ipm_gisc(origin, isc))
->  			return isc;
->  		clear_bit_inv(isc, &active_mask);
->  	}
-> -out:
->  	return -EINVAL;
->  }
-
-[Severity: Low]
-Can the kvm parameter be dropped from get_top_gisa_isc()?  Now that
-origin is passed directly, kvm is unused in this static helper (which
-triggers -Wunused-parameter under W=3D2 builds) and kvm_s390_get_io_int()
-is its only caller.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210165233.2779=
-57-1-imbrenda@linux.ibm.com?part=3D5
+diff --git arch/x86/kvm/svm/sev.c arch/x86/kvm/svm/sev.c
+index b90c5f14c1ac..90fe8355e378 100644
+--- arch/x86/kvm/svm/sev.c
++++ arch/x86/kvm/svm/sev.c
+@@ -3029,6 +3029,7 @@ void sev_vm_destroy(struct kvm *kvm)
+                 */
+                mutex_unlock(&sev_mirror_lock);
+                kvm_put_kvm(owner_kvm);
++               <nuke asids>
+                return;
+        }
