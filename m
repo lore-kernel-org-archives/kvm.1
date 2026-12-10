@@ -1,81 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925874;
-	b=NykrEnAIfZIUXJxmQ1kFO4KICnE1tUpSWy8zWYeq61fKXR4vjPCL+ChPGA/759pb7rbC
-	 giAFDLT3Eo6GgA7rImMECi0L5mYvLGIn3NzNJ1fl4JyIwPtm+qt2hIkEyA001vcwM05Qi
-	 rvwN0KUQSxlwFKkTDotP1xPLpynW3M89Gp9k1fbEat+q7fmx6lBp236rwSKA7RKWS6jXo
-	 36M733BkZRFrVAPppXuUabyF7qG6T5u4YB8Tw87ShyPR8U9N91AVdc49VhlvTdO98WEHp
-	 gJLExgkDwsPv1i4XTBtylePFzhJ/X6s/Q9xhyBmwA79/A5VZxEW1BOoWlg4yitDN0JA==
+	t=1796926821;
+	b=MgMriaDK87yn4gddllm9eedkvZ88ETyjAaTWLIAnFiIyr+vDnhdh1SZseEoH6ZqQ3fSM
+	 +0iiyFgrNzNpBN/AESfPDagDmWwKTkK8QEsW8ped/4C6IFU+dfBBgviysWZBTEX7Bk/BQ
+	 5xqyvg6ZF42nyKmX7KSVG1JelpnF2PlyR9TlJNKEwkc2auTdblH7Kba786W313v744wG0
+	 01PAi0sUP9jkJXVAhnxTY5TXuoBY2mjvMFueSDktCJVQJty6YwRgW0gdHYYffz76QYL3N
+	 nkkmyfFGsndzv3f8cb3+HQqz3PJGUFzC26QxIAP+i+IOPS5MyE/AvqdaTF6Gry7Lw6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925874;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=PZRaSiKWqwCZkEUvKRWO7YzZ61ZhLMnW+oTHu5tLFDk=;
-	b=JkEJOmgLYQU2emPLWXkuPmQwZlsHjhXfz3MKLIz0CJDy9cJajM/5jmiYVKRjdUmRd+g6
-	 ajDYx5husGYfDEIyALk1ozVN8iCH3rowlKwvrWXb90FWJcZz6WSOXvzElgotZx7LXSUzu
-	 YIVEEQcwiS1Xiruev11GHKPWA+8yscHmFNgEjAp1r0QhdEAMKLaw/DGhWqB4UvxbSnZU4
-	 1dnrYQk1nemXcFc+G2w2zeETxaruVyRni66BmxyWI9OqfWuBuE7nK/192qwc5FrWStohf
-	 nT6StU06LlJ+801E7itUtYvq9FaI01VYCxdSF4NHWFBEp1gT33L1LgoKcTdEUYrP24g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926821;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=OMO5XHPe5HfDnWCJqf0hq+jSQvEWrF+5tFkV6h8629g=;
+	b=XQHKDi+gN/5OpTdrYvJJFrMynz37zeDjxERNrcIEy2ETNtojl7MDQSVpvzLTNbNWGBzS
+	 DCwPZUF0obCzhSUEtN0x4H6b6dVzoKRM76vAvqfNJlZCZqcEyn/vhwn7Hy2JwjUp1DEET
+	 8oqC8siDpOYEqy8Kih0cl65R8yo0acS5z5bERGhGOOQlE3mg1YQyOccrYs4L/MoGzfK8T
+	 ltK1kF5Y151YM8EueBSedWyotaxGD+JfcoY7TTV6lXdl3BOmOzn9Tg5Y9l7akOkX1VNU0
+	 WLNsAZK8JhjTGGodCxpVwwXg14MIKviVXrlo1smxtX9ddlWK6dW1RVjJG3nnSQxe15w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=de.ibm.com;
-	spf=pass smtp.mailfrom=de.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="EO/KOxud";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=job04Zea;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A633F606A334;
-	Thu, 10 Dec 2026 18:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A633F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=de.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=de.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F1A606A331;
+	Thu, 10 Dec 2026 18:20:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48F1A606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=EO/KOxud
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADCmw73502885;
-	Thu, 10 Dec 2026 18:04:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=PZRaSi
-	KWqwCZkEUvKRWO7YzZ61ZhLMnW+oTHu5tLFDk=; b=EO/KOxudPFsnagvGUjKNIj
-	F1VSOz/ItCEI8vfP7uS5cvdgQ1WHmprsS6a2OQOjU/YRZWyPeUVb+Tzr2Xm981G9
-	b+hrsf0dLVHrDOymfu0Pvgj1jTrQh9vO8F4m1m+vnjDCEomaAT8HlkRI7TSOmUkW
-	5Spbht7yNH+0p0cUN8kDeaf2+h4rECcIXFDOWoFTJ/7zn/FHaLVjKAYvLPXt5DZ4
-	gHeupderwG0Nk66XN5jsWqhOC8E1qqR1bfPRbkgqWh3GQXxg12sAfRmNX7FXinNY
-	Sl5TuMolWB81ywG4ykGi97ZnwIHkAb8WqNw44bEQGA1lCL4RHxuXMYWaLiegyN4A
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4aqq5-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 18:04:30 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAFC3VT2876903;
-	Thu, 10 Dec 2026 18:04:29 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxhms8-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 18:04:29 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAI4R6U19858024
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 18:04:27 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 474935805F;
-	Thu, 10 Dec 2026 18:04:27 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7185058051;
-	Thu, 10 Dec 2026 18:04:25 +0000 (GMT)
-Received: from [9.111.37.74] (unknown [9.111.37.74])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 10 Dec 2026 18:04:25 +0000 (GMT)
-Message-ID: <ef1291d6-833f-43db-b696-414480afda96@de.ibm.com>
-Date: Thu, 10 Dec 2026 19:04:24 +0100
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=job04Zea
+Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAHnnJn1639333;
+	Thu, 10 Dec 2026 10:19:51 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=OMO5XHPe5Hf
+	DnWCJqf0hq+jSQvEWrF+5tFkV6h8629g=; b=job04Zea5vllSVk5XjwxNGzwecs
+	s1WA6CmvKFOejQ1JLUjEvqMwbYkHHppAJ23QkRzAZoIHjGB5af5b8c1zteUxiTUI
+	Pvfy/+8v65xmIJ3oAF7WoaiS6zjgKkLGWjZ91ZRVM2a/v7xKC7z3EXwwxhTcrWXT
+	hy7rwwhnzP08DysNDy7ZQkYXMFieEar9dq8FJF0jdW36cdnIBXCpeVdQLeGiJoEV
+	oCV1a2oycQjc13lTlLm/OVdsTi8NnbF6SsRd8pYEDDsC4Y32i41d39ANe47bNMVM
+	r853l3B3/snTiUjiT4amP2T7XY15xYqNHv3aBu22jpAxGTd2E7ZOZ4258dQ==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfxk1smwu-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Thu, 10 Dec 2026 10:19:51 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 10 Dec
+ 2026 18:19:50 +0000
+Date: Thu, 10 Dec 2026 10:19:50 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Michal Luczaj <mhal@rbox.co>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>, Jonathan Corbet
+	<corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Eugenio
+ =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+Message-ID: <axrtRr/Z92Kq3XNO@devvm29614.prn0.facebook.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
+ <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
+ <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
+ <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -85,116 +106,72 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 2/7] KVM: s390: Prevent removing memslots containing
- prefixes
-To: Claudio Imbrenda <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, david@kernel.org, frankja@linux.ibm.com,
-        nrb@linux.ibm.com, gra@linux.ibm.com, seiden@linux.ibm.com,
-        schlameuss@linux.ibm.com
-References: <20261210165233.277957-1-imbrenda@linux.ibm.com>
- <20261210165233.277957-3-imbrenda@linux.ibm.com>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@de.ibm.com>
-In-Reply-To: <20261210165233.277957-3-imbrenda@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfX3fyJ1MB1Lgoy
- lJcKcGUU1WQ+jx2TMS6nteWNH3ha7cUxdLR88hPqjLis3jH78uwbLsqWZqpY7J6zVvxQsrQfxSG
- 2lN6LuIDi8L0WzTt+4V9YQeFb66jXjRag/PXAUBn+R8yni8W7jf6Vld44TIhgkEKBeeBu/3wvrG
- UBaTIG/Mud33xK/mvEN9Qjt5Jgf5jjcBjYwgJLUWAaekzdrGWWak/q2ttk62H8Yyb/cU1oAUY/f
- XTJMs5KrACOmQQMQ5MVEdeYOAAx7P4C9QfN5T0vpSTg5iyii3rncolv+wnqSHcej6MtWXE3rlfV
- UOXDqGDUbEsZIVufXgar0nzglkWqI/5+V6JI5QaRsK/OetA7xNOGHU3sJ4vWKl05eujlRs96jYA
- zVzdVK+SK1pPiG2MxjH8aTxUeAFmURbOtnjXmjF4odK3YOAVAemD5pICICkWvESfSsRDXbaozii
- ZyTR0tnabQh93yEcb5Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfX6xn6/vkBPrsh
- ozzIyJfN2eZTrvcWYTvuL5tQpLkUWKTjqu/8JzfxbKwz+tm3MYJXrEtph0QUGk8S7GGCIhyaj6l
- 1e3pz+YnkXcT9TOxp5Hx74H7njlGRPM=
-X-Proofpoint-GUID: q2k-VpmmcDk7RBeStp6qBJwgtaNzqKre
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1ae9ae cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=KSqOYien8Y69lpiCQkEA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: q2k-VpmmcDk7RBeStp6qBJwgtaNzqKre
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MiBTYWx0ZWRfX5FxDX//aYcSM
+ SFt4nAiw+Z2FD+fdfE6VggS3Z5JwDPx0zWrDVPJtAFU1dqC/me23BDtMZbSloKKb7JWGrZ9oO1Y
+ cImVEC8OHHZjCE5V2KFSeh6JvuzVbQI=
+X-Proofpoint-ORIG-GUID: 6yTXp28M07sqdWo6J2sJE2v_yXZBl-TR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MiBTYWx0ZWRfXzAYMDU3OSh16
+ XjWGzCi8+uIvPWjVnYjpF+3q6wdMTV9IJQUt89jE3K8yLRnqspeJL+P3Uww8YSMNXy4fJa/lZ3L
+ XuXeqYxYddAGYC8QHykECLoNeAg+wAyDv3SYbcjwczZXCTnTnLmykzjp3VAYQDK0hsPnggxuSMm
+ suZQaEYVIj7eCNKYT8s8agiLNaRMls+imWummyaQIxp6lpAClr9qQ4U454HUwN9EB9GdQlAO3CW
+ oqihrcowS6vFmEBGCOqSCD2THRmEh+5Qz2L6Pyc2uAwjyAx0OImO02VnsPurf5QIPzaIx+BvDdS
+ kR6/5o30LIhcmV/fa1Ls8n2r77aVm2wBrW9MhY4JQ1jSE5rDu1/YvfT3uJQBOrX/q57+qRF3Z0I
+ 6ji01C+PKCeWaxz154UPYtZMyl4t5XTDH9i4L0qgdI6f2x/7oQZ9QVEzHD+V3EIuXzXqwAiDIUr
+ OK6J0oHPoABqhD9i+gg==
+X-Proofpoint-GUID: 6yTXp28M07sqdWo6J2sJE2v_yXZBl-TR
+X-Authority-Analysis: v=2.4 cv=DvrDa2/+ c=1 sm=1 tr=0 ts=6b1aed47 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=tpM8CJlwf7uhpglF1g9U:22 a=hs_87ohvKiGXc1efYU0A:9
+ a=CjuIK1q_8ugA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100071
 
-
-
-Am 10.12.26 um 17:52 schrieb Claudio Imbrenda:
-> If a memslot contains the prefix of a vCPU, it should not be removed,
-> as the vCPU won't be able to run anymore, and the VM will crash.
+On Wed, Dec 02, 2026 at 08:26:01PM +0100, Michal Luczaj wrote:
+> On 12/1/26 22:05, Bobby Eshleman wrote:
+> > On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
+> >> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
+> >> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
+> >> fix all those lockless transport resets. With this version, instead, we're
+> >> introducing more lockless socket state writes.
+> >>
+> >> thanks,
+> >> Michal
+> > 
+> > I definitely agree with that goal. But since the lockless resets are a
+> > broader vsock issue (virtio_vsock_reset_sock(),
+> > vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
+> > to treat them as pre-existing for this series and fix socket state
+> > handling across vsock in follow-up patches.
+> > 
+> > Long term I agree with using lock_sock(), but in this series AFAICT it
+> > mostly just prevents an inconsistent state that doesn't affect the user
+> > much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
+> > ECONNRESET). I'm just not sure I see a big enough win to justify the
+> > extra complexity of iterator functions, the extra mutex, etc...
+> > (additional ~75 lines of code) for this series in particular.
 > 
-> Since most guests will set the prefix only once during the lifetime of
-> a vCPU, this check is enough to catch most erroneous attempts at
-> removing memslots containing prefixes.
+> Ah, ok. I get your point. Let me know if you'll be following up on this
+> locklessness or I should give it a try. I just hope my questions were not
+> taken as an attempt to put more work on you.
 > 
-> The check is not perfect, and races are still possible, but extremely
-> unlikely. A memslot containing a prefix can only be removed if either
-> the guest or userspace do questionable things; any guest crashes or
-> hangs in those cases are deserved.
-> 
-> Fixes: b0c632db637d ("KVM: s390: arch backend for the kvm kernel module")
-> Cc: stable@vger.kernel.org # arch/s390/kvm/kvm-s390.c before 7.3
-> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+> Thanks,
+> Michal
 
-not sure about that. If a VMM wants to gracefully remove memslots on shutdown
-it will no longer work. What about VMMs and testcases that create and
-destroy multiple VMs in one binary?
+Hey Michal,
 
-> ---
->   arch/s390/kvm/gmap/kvm_mmu.c | 25 +++++++++++++++++++++++++
->   1 file changed, 25 insertions(+)
-> 
-> diff --git a/arch/s390/kvm/gmap/kvm_mmu.c b/arch/s390/kvm/gmap/kvm_mmu.c
-> index cea38de7dcb1..0abddebdec39 100644
-> --- a/arch/s390/kvm/gmap/kvm_mmu.c
-> +++ b/arch/s390/kvm/gmap/kvm_mmu.c
-> @@ -46,6 +46,14 @@ int s390_kvm_mmu_get_dirty_log(struct kvm *kvm, struct kvm_dirty_log *log)
->   	return r;
->   }
->   
-> +static inline bool is_gfn_still_in_memslot(const struct kvm_memory_slot *oldslot,
-> +					   struct kvm_memory_slot *newslot, gfn_t gfn)
-> +{
-> +	if (!is_gfn_in_memslot(oldslot, gfn))
-> +		return true;
-> +	return newslot ? is_gfn_in_memslot(newslot, gfn) : false;
-> +}
-> +
->   int s390_kvm_mmu_prepare_memory_region(struct kvm *kvm,
->   				       const struct kvm_memory_slot *old,
->   				       struct kvm_memory_slot *new,
-> @@ -61,6 +69,23 @@ int s390_kvm_mmu_prepare_memory_region(struct kvm *kvm,
->   	if (kvm_s390_pv_get_handle(kvm))
->   		return -EINVAL;
->   
-> +#if KVM_S390_MANAGES_S390_GUEST
-> +	if (change == KVM_MR_DELETE || change == KVM_MR_MOVE) {
-> +		struct kvm_vcpu *vcpu;
-> +		gfn_t prefix_gfn;
-> +		unsigned long i;
-> +
-> +		kvm_for_each_vcpu(i, vcpu, kvm) {
-> +			prefix_gfn = gpa_to_gfn(kvm_s390_get_prefix(vcpu));
-> +
-> +			if (!is_gfn_still_in_memslot(old, new, prefix_gfn))
-> +				return -EINVAL;
-> +			if (!is_gfn_still_in_memslot(old, new, prefix_gfn + 1))
-> +				return -EINVAL;
-> +		}
-> +	}
-> +#endif /* KVM_S390_MANAGES_S390_GUEST */
-> +
->   	if (change != KVM_MR_DELETE && change != KVM_MR_FLAGS_ONLY) {
->   		/*
->   		 * A few sanity checks. The memory in userland is ok to be
+Sorry for the late reply. If you are interested in taking it up, then
+definitely feel free to do so! If not, I do have a queue of issues
+locally that I plan on addressing eventually and this is one of them.
+I'd bet you'll be faster than me though in getting to it. 
 
+WRT to putting more work on me, no not at all. Those are real concerns
+and worth bringing up. Similarly, I hope my responses are not too much
+of kicking the can down the road.
+
+Best,
+Bobby
