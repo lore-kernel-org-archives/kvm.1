@@ -1,68 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.130.129.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899811;
-	b=oTB6AcW4142BISHo01aPj3c7T81o2c21BGzOkMRAu3WpQAOvNG3FywYb2I54Cn+xtLw9
-	 dMhodVTEVOFk3SAR86TNQ9rvoB4/iSvSlLKbpvCvWpDA6CHi6LjPaGxR95trASjlWU5JV
-	 E/nXW/JFegkG54dFimStsLFlvLoiwQpzwx8U3Ryk7rv/kMO2jTKKSgb/Pouvcgg0kozcN
-	 goCf6dUh/RkuWlyX6r/HC+woCYNCGqF8h44oKjdu6Miv9b/qm99+4jYrn3OqB6JUJDlwx
-	 EOCATWfT2pvPyKdfQPr1zcLhmWWwwYl4G2sNeZ1oMzwxbNHf1++etRW3qJb1K9qImrg==
+	t=1796900633;
+	b=hU3fziJ2RNfDrZwcftXVmqlkmJoXbtB7RAWrjpr/7+Gk/JLOskW+YzZWFxXlEITHMsql
+	 Y30GEIvfP+lAD+tRRj1RU/L9jNQ4MK5c+U9SRwA42E04IncGmP1r7dbXOdsjJUjgGJazL
+	 rn2/RtrEjeZ2o2hHon0l84uTWLZ1L/Dt6pjcz5MUj+j5EXOmhUCAxMQ3gcn7SBc4Wt7J4
+	 bRFHCh1LjKlZxyVJ28KVsnN6BQWIOeIbSqsMwTNO2V4g4x4vSXjzo9kCAUAe2DScQErGx
+	 k/Urh2YeQzv8krMvQCbCjg7wyvWcr+ZYrzd2jJkv8iJFMu7mB9nZgah7JuhH179G6vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899811;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=LkZ39BHptsWUdqK45TeQjfuSigB77cQ5ZNuIYULMQZE=;
-	b=E43tBB2Vv+05Nk2HNcpbyv/LfnlRZPXhNxZULoFzEgNR/yFJ0+jRV6dvaGrS7NjyQGAS
-	 iBFcGB5oITmxZW/TyZ7+ngiCAMUuU80LaKfREUOwZcFMKFTQiUAp5aliSRLZjBoEisDF6
-	 wH2eoau1WgNyrYAxhQSLXPZg6N8Ww9cS6aqQQ2q7+7aAKPl1qjBwPAEFEhws31KRZLNPD
-	 iTBHMlrl5s3GRKqyHoNV7b8cTtFErL4Yfc920qDwItbrPwwoFOfH631qv06acC5LQPIyT
-	 ivMDlV/tuY17heqd1j8tXSKK5sX+/OFT/r22ZCSanLeMY7XEAfl8WQknL1do49uezWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900633;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:User-Agent:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=g3b6U36eSAs+OL22LHHzJ7XSUkC/GXhzepQChrlCM08=;
+	b=RzjKK9cumtkwo9GQmQLRFX+nMfrzF0dBwfc20CV0MHKe3hjaXhg7qmj2QRc5LOQZvMtm
+	 GXvzCyoKQoU9RNtV/IxK2wvMYxfUr6/XA+EBvj80Xb1N8jVKeHMj7+UnVXkzUDAahwwLj
+	 a8Y/P/sb34r/+9Y18OVnZLcFBUDUb27GXfpY3/RrZufGND7zqbdwAFXD8ZvrA1PU/4gBJ
+	 mPKLAlbYDolXJl6b/MpvPOOHRn/2euVjGPIoGUmoHhMw//13exx2VjOlLjkXIyybtzTCq
+	 rjhrUBJtGFfRiFs03k2RofhwbQ1zorid9pPn2arBp0YEaajsReKvUw0DPAza+0V9FJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZCuVnjVi;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=pond.sub.org;
+	spf=pass smtp.mailfrom=pond.sub.org;
+	dkim=pass header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=kbNo1QPx;
+	arc=none smtp.remote-ip=94.130.129.15
+Received: from oxygen.pond.sub.org (oxygen.pond.sub.org [94.130.129.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E8E606A331;
-	Thu, 10 Dec 2026 10:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15E8E606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A88606A31D
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 11:03:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0A88606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pond.sub.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pond.sub.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZCuVnjVi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796899810; x=1828435810;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=LkZ39BHptsWUdqK45TeQjfuSigB77cQ5ZNuIYULMQZE=;
-  b=ZCuVnjViVWl2UEA74iS/Ve/mMhqEHUCMQpWV9+a7AdPJnof7OTLxBdYA
-   pl/s3i86Qf1OWBIdmCqAokPjlbyD0ttnxZ1A0P0r3Jk028XYDu3zVVV6t
-   qqJ0ztbZG2LZ7YIQleMbpyQa4TVv2k0iLIB/YOWS+BvuDPWHkjnawC2TG
-   owpAqcv0Z9tI8At9Kv/9BygguG01IMzI60+UGHf2/hVXaYyn3UKiaxriK
-   EcJs6C+WA0qSOPE0GBT7pmefrFcZtPipKEHQRrcD9cMNcpOfup7+J6qQs
-   VBd0/TpS6Vu5u3qfYnOL3xrva0rEK6d4YWgTtNdTdFPRssIl6HSTqXBo6
-   Q==;
-X-CSE-ConnectionGUID: QrW2SljIT8mIK74imuk+4A==
-X-CSE-MsgGUID: tx6q0Fg8Ri6eFl3V7IbwRQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5969514"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5969514"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:50:09 -0800
-X-CSE-ConnectionGUID: 0RDzO0raSk6KqdpD+Vzx+g==
-X-CSE-MsgGUID: 0VubSjOsQt2+MydKNz89JQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="17287552"
-Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:50:05 -0800
-Message-ID: <f907a639-904b-4d72-b603-2925f5ac8bd9@intel.com>
-Date: Thu, 10 Dec 2026 18:50:02 +0800
+	dkim=pass (1024-bit key) header.d=pond.sub.org header.i=@pond.sub.org header.a=rsa-sha256 header.s=mail header.b=kbNo1QPx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=pond.sub.org; s=mail;
+	t=1796900609; bh=D3lbF72nJugQm4oT6H7ZXNCHIKwiJ6sosvdGya/JTUI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=kbNo1QPxzsjZI5fcb9cgv5a70/FiP4csOEGUxmJEzzrUz886APT1xtQwt33s8aWbL
+	 uT2VijhbEUS4DRISo/g4XnCkYCZ3Ozc6hg7Up65AJ1mgsoZguw7GEnmSUZwQAY3plA
+	 Lax7Gn7dInhkQ3q0UzU3E1HMXsI6qMywtlZTPGRg=
+Received: from blackfin.pond.sub.org (p4fd045cf.dip0.t-ipconnect.de [79.208.69.207])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by oxygen.pond.sub.org (Postfix) with ESMTPSA id 0865620191;
+	Thu, 10 Dec 2026 12:03:29 +0100 (CET)
+Received: by blackfin.pond.sub.org (Postfix, from userid 1000)
+	id 3773821E6A04; Thu, 10 Dec 2026 12:03:38 +0100 (CET)
+From: Markus Armbruster <armbru@pond.sub.org>
+To: Khushit Shah <khushit.shah@nutanix.com>
+Cc: "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>,  "qemu-arm@nongnu.org"
+ <qemu-arm@nongnu.org>,  "peter.maydell@linaro.org"
+ <peter.maydell@linaro.org>,  "eric.auger@redhat.com"
+ <eric.auger@redhat.com>,  "eric.auger.pro@gmail.com"
+ <eric.auger.pro@gmail.com>,  "richard.henderson@linaro.org"
+ <richard.henderson@linaro.org>,  "pbonzini@redhat.com"
+ <pbonzini@redhat.com>,  "philmd@oss.qualcomm.com"
+ <philmd@oss.qualcomm.com>,  "eblake@redhat.com" <eblake@redhat.com>,
+  "zhao1.liu@intel.com" <zhao1.liu@intel.com>,  "cohuck@redhat.com"
+ <cohuck@redhat.com>,  "skolothumtho@nvidia.com" <skolothumtho@nvidia.com>,
+  "mbawa@redhat.com" <mbawa@redhat.com>,  Shaju Abraham
+ <shaju.abraham@nutanix.com>,  "jsnow@redhat.com" <jsnow@redhat.com>,
+  "crosa@redhat.com" <crosa@redhat.com>,  "kvm@vger.kernel.org"
+ <kvm@vger.kernel.org>
+Subject: Re: [RFC PATCH v5 00/21] named CPU models on Arm64/KVM
+In-Reply-To: <E88C69BC-EC1A-4567-876E-A4E865541FF4@nutanix.com> (Khushit
+	Shah's message of "Thu, 10 Dec 2026 07:47:54 +0000")
+References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
+	<87ld5xh9my.fsf@pond.sub.org>
+	<E88C69BC-EC1A-4567-876E-A4E865541FF4@nutanix.com>
+Date: Thu, 10 Dec 2026 12:03:38 +0100
+Message-ID: <874iclgzxx.fsf@pond.sub.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,74 +81,91 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 3/6] x86/virt/tdx: Add extra memory to TDX module for
- the extensions
-To: Xu Yilun <yilun.xu@linux.intel.com>, x86@kernel.org,
- linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org
-Cc: Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
- kvm@vger.kernel.org, yilun.xu@intel.com, sohil.mehta@intel.com,
- adrian.hunter@intel.com, kishen.maloor@intel.com,
- tony.lindgren@linux.intel.com, peter.fang@intel.com,
- baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, chao.gao@intel.com,
- artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
-References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
- <20261202-tdx-module-ext-v6-3-f6d8510fe498@linux.intel.com>
-Content-Language: en-US
-From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <20261202-tdx-module-ext-v6-3-f6d8510fe498@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/2/2026 12:43 PM, Xu Yilun wrote:
-> The TDX module needs memory to build the extensions. The TDX
-> architecture implements the extensions in such a way that they use the
-> memory outside of SEAM range, so the kernel should add the memory
-> upfront at initialization time.
-> 
-> Introduce a new memory adding process backed by a new SEAMCALL leaf
-> TDH.EXT.MEM.ADD. The kernel queries TDX module how much memory needed,
-> allocates it, adds it to the module, and never gets it back. Note that
-> the initial implementation can't work with DPAMT. A subsequent patch
-> ensures these 2 features can't be enabled simultaneously. This doesn't
-> break bisectability because the extensions remain inactive until some
-> subsequent kernel change enables an feature that uses them.
-> 
-> The TDX module accepts the memory in the form of an HPA array. This
-> array is passed via a single 64-bit SEAMCALL leaf parameter, which
-> encodes two values: the PFN of the container page holding the array, and
-> the number of entries in the array. Create a helper to encode this
-> format and name it after the TDX module term: HPA_LIST_INFO.
-> 
-> TDX module extensions consume tens of megabytes memory that will never
-> be returned to the host. Use contiguous page allocation to isolate these
-> large blocks entirely. This is a simple way to avoid permanent memory
-> fragmentation: requiring the full size to be contiguous is more
-> expensive than needed but should be good during the boot time. Print the
-> allocation amount on TDX module extensions initialization for
-> visibility.
-> 
-> The TDX module provides a metadata field "required_pages" to indicate
-> the required memory size. This metadata is meaningful only after the
-> add-on feature configuration. Don't read and cache the metadata in
-> tdx_sysinfo. Instead read it right before allocating memory for the
-> extensions, when it is guaranteed to be valid.
+Khushit Shah <khushit.shah@nutanix.com> writes:
 
-It doesn't explain why the extensions needs to be enabled. It's for add-on
-features right? If so, ...
+>> On 10 Dec 2026, at 1:04=E2=80=AFPM, Markus Armbruster <armbru@pond.sub.o=
+rg> wrote:
+>>=20
+>> !-------------------------------------------------------------------|
+>>  CAUTION: External Email
+>>=20
+>> |-------------------------------------------------------------------!
+>>=20
+>> Khushit Shah <khushit.shah@nutanix.com> writes:
+>>=20
+>>> Hi All,
+>>>=20
+>>> Here is v5 of the RFC for named CPU models on Arm64/KVM.
+>>>=20
+>>> Based on Eric Auger's customizable host-model series:
+>>> v11: https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__lore.kernel=
+.org_qemu-2Ddevel_20261203171020.2594683-2D1-2Deric.auger-40redhat.com_&d=
+=3DDwIBAg&c=3Ds883GpUCOChKOHiocYtGcg&r=3DPGWMyignA0NiDmTlyP7vOTHozBws_VN86y=
+rVmSMkBp0&m=3D0npE2Ck72J6yMfKV0qh9tHbTkLiz7y-69ETCIdiMr3EYUZvUf7r6Q_k7EOAna=
+P1x&s=3DrKo9XDbWwM9o5n0KZmymSm3L8TpBFGUwTrZDhOYkEUg&e=3D=20
+>>>=20
+>>> Previous v4: https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__lor=
+e.kernel.org_qemu-2Ddevel_20260921123249.1708067-2D1-2Dkhushit.shah-40nutan=
+ix.com_&d=3DDwIBAg&c=3Ds883GpUCOChKOHiocYtGcg&r=3DPGWMyignA0NiDmTlyP7vOTHoz=
+Bws_VN86yrVmSMkBp0&m=3D0npE2Ck72J6yMfKV0qh9tHbTkLiz7y-69ETCIdiMr3EYUZvUf7r6=
+Q_k7EOAnaP1x&s=3DXVvueMB3ccL5olW9Sp3R51RVm1g_FJUcI3sKAZ7PUGw&e=3D=20
+>>>=20
+>>> branch: https://urldefense.proofpoint.com/v2/url?u=3Dhttps-3A__github.c=
+om_khushit-2Dshah-2Dnx_qemu_tree_rfc-2Dv5&d=3DDwIBAg&c=3Ds883GpUCOChKOHiocY=
+tGcg&r=3DPGWMyignA0NiDmTlyP7vOTHozBws_VN86yrVmSMkBp0&m=3D0npE2Ck72J6yMfKV0q=
+h9tHbTkLiz7y-69ETCIdiMr3EYUZvUf7r6Q_k7EOAnaP1x&s=3DLYdIN4heKepK6a4nrS2iL53Z=
+s3ervOrJ2wDJb19bqd8&e=3D=20
+>>>=20
+>>> Background:
+>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>>> Currently QEMU only supports -cpu host/max for KVM on Arm64. This blocks
+>>> live migration of VMs between hosts that differ in CPU features.
+>>>=20
+>>> This RFC proposes hierarchical named models for Arm64 under KVM. A named
+>>> model is a strict contract of the CPU features exposed to the guest, so
+>>> the same model resolves to the same guest-visible ID registers on any
+>>> capable host. Models can be customized further by overriding individual
+>>> ID-register fields (e.g. SYSREG_ID_AA64ISAR0_EL1_SHA1=3D0).
+>>>=20
+>>> On top of the models, this series adds the QMP introspection support on
+>>> Arm that the management layer already depends on for x86:
+>>> `query-cpu-definitions` lists the models a host can run and reports
+>>> blockers for the ones it cannot, `query-cpu-model-expansion` resolves a
+>>> model to its full set of properties, and the new `query-cpu-props-info`
+>>> reports the values the host supports for each property. The aim is feat=
+ure
+>>> parity with x86 so existing tooling can consume Arm named models with
+>>> little change.
+>>>=20
+>>> TL;DR examples:
+>>> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>>>  # Boot a named model
+>>>  qemu-system-aarch64 -cpu grace-v1 -machine virt,accel=3Dkvm ...
+>>=20
+>> qemu-system-aarch64: unable to find CPU model 'grace-v1'
+>>=20
+>> Do I need an ARM box for this?  Or am I doing something wrong?
+>>=20
+>> [...]
+>
+> Hi,
+>
+> As named CPU models are KVM only for now, you need an ARM64 + KVM box
+> to test named CPU models/qmp calls. And Neoverse-v2 / v3 (or Arm-v9.0
+> compatible if you are happy playing with some ID regs) hardware to test
+> happy paths.
 
-> +static __init int init_tdx_module_extensions(void)
-> +{
-> +	if (!(tdx_sysinfo.features.tdx_features0 & TDX_FEATURES0_EXT))
-> +		return 0;
+Please state that clearly in future cover letters.  Thanks!
 
-... seems we can add a check like below?
-
-if (!get_tdx_usable_addon_features0())
-	return 0
-
-> +	return tdx_ext_mem_setup();
-> +}
-> +
+> I have only been able to test the series on Neoverse-v2/v3 hardware, it
+> will be nice to test it on other hardware.
+>
+> Thanks,
+> Khushit
