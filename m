@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796920986;
-	b=pbunWNWXOOt695CJDij9efefDgdM9u0KIcKV192nmbB6lQWhkHOIPj2p9WeqUFUqcaA/
-	 TJwtUI7jV9nVc6NXGYHyjmwmqqXydhucWa6eX1SeXjo+2W1G9EXWKcb7doj+eFyoj0Q0k
-	 bp+N/s/tfYRZMoMMQDYEBK/wKtC+is7RSimG5jRr7fdApwm6i6dHHJ2D8EcUvCAcOxJM4
-	 Wka/1tS5xU2+zXgHWSpz3X31oeU25ULkgq8FVdD1NRqEJfVnYqtpy2keLd9PvRSUNPXd6
-	 H75OzzNwfVToAa+d2o3XnePZVF0ip2zkkTX9txnNaIU8CSa61SHtb1IKYDNMU2ukoVg==
+	b=139b5Slkogvb52JBWh7VQRyuHvn6K2GseGxXePZW8Qz/YVQs4iXQuHs4Cs1mRzzBNkNM
+	 x84MOZCnahlgRrfE0mpeaXPDKusWQjQsP/pzlNozeC0a6KZG/SA7RgMJM9HCe5x9OBBHK
+	 gZJykSaFEnzla0CcfZ2hmvBR3LC9uOLxlQHJgFmFC4EDuR8BqW8SI3J5MDrqS/07qfdbo
+	 dDqrqQBtKLb7M4nzLU8w+dlnDBRN4HPtuGS7pmu41gsADrfF2wBZA7qISEZHyWD1xtHgQ
+	 PLdhMZ9ewJS1MqBXz3Irb/wx+Mm3o+hkkdfgjFK7pNoaRqXXz/f75GOCfTRjq585CKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796920986;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=QN3h7Sis6JdxqNJ+9GsAncyq2BLUBph9HE2EWWFS+QQ=;
-	b=yRG7OncMPETiv/27wovp/Fod4KygaIzSFhR/UMTtz6ze4rOGFHpXrs2xym22V9FTOyrr
-	 RIiKh6qe3AE+jzI8UwdUtTS19/P2+ASA0bVIqwDUNo2sU2xFMvQtwxvZB+GfNyGvh1xjt
-	 g4rUT3v29gTAzfltMI/8GM49MgYBHavBf/RK3SsUuw6l+k5Wf4iLrJU294ncMbwa8Qwfr
-	 nchzAMj4CXWk60XMlaSg7S0Cb7c+Wo7ZcAsTYCygc0+BiCZJVPH0QIQMmvIOltBvXdgoA
-	 lQZe3zCIbcD1MFGRGfgY3Deli9Ef/kyd3W316B/liF6w+XNe6puzwfpoRD7ko3NCgug==
+	bh=pJkFZmY2YN1cUcz1rTzP03qXhV15jvJygi/i8m5Gi2E=;
+	b=uKnboplv9j0Zjb5oHspYGsCEa0+BHzy0s5WIVW9lmaKSA/H7Vw6JEx5y8OTvO+T/I1sW
+	 LR5niTb4n+jPhY095Zrfh08HH3EAUDKM/1g/XicUq9qJ3r5IZYs9kHnjeVbWhb68tLhiH
+	 FZzpA/2t8BJKcCcEgDciLGQuYbwu9ALRdT69NNWEkfQTOPAVG3C2rET/TkOqCQPRc7p0L
+	 lQ2Dpx4gmruzFzEHFYTAVapIGqXU9m2KVsdjYSZtGBwcNwca7ZhQewpsZwSAK2Ws2oMyh
+	 EBsm/EuOKtt0P2/k4sVX4iB8LYKxeGa51OR3uVpUbr6BGck0pjpk0AnSUnO4AUSLC7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAEEw+FM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmBaSFYi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3BA606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8F2606A338
 	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 16:43:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAEEw+FM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD0741F0092B;
-	Thu, 10 Dec 2026 16:43:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmBaSFYi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8514E1F00936;
+	Thu, 10 Dec 2026 16:43:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796920986;
-	bh=QN3h7Sis6JdxqNJ+9GsAncyq2BLUBph9HE2EWWFS+QQ=;
+	bh=pJkFZmY2YN1cUcz1rTzP03qXhV15jvJygi/i8m5Gi2E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UAEEw+FMpQqDk2IIW6qiaVRQtpihME3IxvSc2t2hFeRPTfmvktlXdWfzor8wVudEP
-	 pRgInWKMYcqCJbAfuTKWbOeLbaDQ/zvUVt4aJshQGnrwDsQX/42eNdfPmLFz7fAvuM
-	 depvAe1wmlgfEZpgDSj3ocDX/+teSr5DBRoSVEqdlKYw8ZBXs+XS070ZaiNbCYT0rq
-	 aX/c1IdQJOGlPK4L958T5zCfDlSXqOH9Gj6QZNW0exoBOJfWOyj2FDHTZC82OAzJQM
-	 TJwTTBJO2BcHXbbYbenmQcSfKWWsaZYR77Yb3kUJ/JtN2bAohKpa48T0Ml5RE5v8pb
-	 JBhOSWFLpBIaw==
-Message-ID: <sashiko-outbox-261642@kernel.org>
+	b=HmBaSFYiAkaSz10uCAi9JWMa4Lfj3tYx47/xiHZ6IfwNyz1kNx+M9M4BwvnRyPhJ8
+	 RVx7m6d6nPNCTnXj8NdlUkBbh9ySq7u3ju3Q4DcTHyah0nVt1xB5iRIVpvUwQkh0SN
+	 VAttVerl9gsAyzjLV7YiWPUZktz2zkNDIXkakEMbU9HWlqO7NaoQJ0unwZCNpBxdx1
+	 WJbORD0dZ+c3uzMg1BKLOfBXnxOki7k1PNDHDfAZQneICGtKSlansMFuuoLuI1QRY7
+	 /nnLTOjemQJotBKyE/6wOonp60L9VsDCigEvWzee/E1An68xrFdA7AF+nC/K0nQmO+
+	 04P4CpsyeJg1g==
+Message-ID: <sashiko-outbox-261643@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/9] selftests: futex: Drop test metadata plumbing
+Subject: Re: [PATCH v2 4/9] selftests: harness: Add test_harness_exit()
+ helper
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ackerley Tng" <ackerleytng@google.com>
 Cc: kvm@vger.kernel.org, "Chuck Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Anna
  Schumaker" <anna@kernel.org>
-In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-3-fa01689bdf1a@google.com>
+In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-4-fa01689bdf1a@google.com>
 References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
- <20261209-selftest-teardown-from-anywhere-v2-3-fa01689bdf1a@google.com>
+ <20261209-selftest-teardown-from-anywhere-v2-4-fa01689bdf1a@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,89 +62,94 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:43:05 +0000
+Date: Thu, 10 Dec 2026 16:43:06 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] selftests/futex: unjoined worker threads race with NULL test
-  metadata
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] selftests: harness: __test_harness_exit() discards EXPECT
+  failure status
+- [Medium] selftests: harness: __test_harness_exit() races with
+  multithreaded TEST_F
 --
 
-commit 668dddcc6a9cef218d2031fb76bb73a814851541
+commit 7f2d6e766c2765d1106842ea793c3cc5c119cdbd
 Author: Ackerley Tng <ackerleytng@google.com>
 
-selftests: futex: Drop test metadata plumbing
+selftests: harness: Add test_harness_exit() helper
 
-This commit removes test metadata pointer parameters, struct fields, and the
-child_args wrapper across the futex selftests now that the harness tracks t=
-he
-active test metadata globally.
+This commit adds a test_harness_exit() helper in kselftest.h backed by a
+weak callback so tests and helper libraries can run active fixture teardown
+before exiting when running under kselftest_harness.
 
-> diff --git a/tools/testing/selftests/futex/functional/futex_waitv.c b/too=
-ls/testing/selftests/futex/functional/futex_waitv.c
-> index 4858d5faeecfc..37b27e5809aa0 100644
-> --- a/tools/testing/selftests/futex/functional/futex_waitv.c
-> +++ b/tools/testing/selftests/futex/functional/futex_waitv.c
-> @@ -28,7 +28,6 @@ u_int32_t futexes[NR_FUTEXES] =3D {0};
+> diff --git a/tools/testing/selftests/kselftest_harness.h b/tools/testing/=
+selftests/kselftest_harness.h
+> index b7351c0cd6bdb..6a94b13e8a816 100644
+> --- a/tools/testing/selftests/kselftest_harness.h
+> +++ b/tools/testing/selftests/kselftest_harness.h
+> @@ -948,6 +948,12 @@ static inline void __kselftest_teardown(void)
+>  		t->teardown_fn(false, t, t->self, t->variant);
+>  }
 > =20
->  void *waiterfn(void *arg)
->  {
-> -	struct __test_metadata *_metadata =3D (struct __test_metadata *)arg;
->  	struct timespec to;
->  	int res;
-> =20
-> @@ -66,7 +65,7 @@ TEST(private_waitv)
->  	}
-> =20
->  	/* Private waitv */
-> -	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, _metadata), 0)
-> +	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, NULL), 0)
->  		TH_LOG("pthread_create failed");
-> =20
->  	usleep(WAKE_WAIT_US);
-> @@ -104,7 +103,7 @@ TEST(shared_waitv)
->  		waitv[i].__reserved =3D 0;
->  	}
-> =20
-> -	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, _metadata), 0)
-> +	ASSERT_EQ(pthread_create(&waiter, NULL, waiterfn, NULL), 0)
->  		TH_LOG("pthread_create failed");
-> =20
->  	usleep(WAKE_WAIT_US);
+> +static void __noreturn __test_harness_exit(int exit_code)
+> +{
+> +	__kselftest_teardown();
+> +	exit(exit_code);
+> +}
+> +
 
 [Severity: Medium]
-Can waiterfn() hit a NULL pointer dereference on __kselftest_current_metada=
-ta
-when private_waitv or shared_waitv exits?
+Can __test_harness_exit() discard a failing EXPECT_* recorded in
+__kselftest_current_metadata->exit_code?
 
-After commit "selftests: harness: Track current test metadata globally",
-OPTIONAL_HANDLER() reads __kselftest_current_metadata->trigger on every
-EXPECT_* and ASSERT_* check, even when it passes, while __run_test() clears
-__kselftest_current_metadata to NULL right after t->fn() returns:
+EXPECT_* failures in a test body or in FIXTURE_TEARDOWN() only write
+KSFT_FAIL to __kselftest_current_metadata->exit_code.  If a TEST_F test
+then calls test_harness_exit(KSFT_SKIP), the grandchild exits with
+KSFT_SKIP and __TEST_F_IMPL overwrites the failure:
 
-Main thread                          waiterfn()
-private_waitv()
-  futex_wake(...)
-  return                             futex_waitv() returns
-__run_test()
-  __kselftest_current_metadata =3D NULL
-                                     EXPECT_EQ(...) -> OPTIONAL_HANDLER()
-                                       __kselftest_current_metadata->trigger
-                                         <-- NULL pointer dereference
-  _exit(t->exit_code)
+tools/testing/selftests/kselftest_harness.h:__TEST_F_IMPL() {
+	...
+	if (WIFEXITED(status)) {
+		if (WEXITSTATUS(status))
+			_metadata->exit_code =3D WEXITSTATUS(status);
+	}
+	...
+}
 
-Neither TEST(private_waitv) nor TEST(shared_waitv) calls pthread_join() on
-waiter after waking it, so the woken worker thread can race with the NULL
-assignment and kill a passing test with SIGSEGV.
+In a standalone TEST(), calling test_harness_exit(KSFT_PASS) after a
+failing EXPECT_* similarly bypasses _exit(t->exit_code) in __run_test(),
+causing __wait_for_test() to report a false pass.
 
-TEST(lock_pi) in futex_wait_timeout.c similarly returns without joining
-get_pi_lock(), which would hit the same NULL pointer dereference in
-ASSERT_TRUE(0) if futex_wait() ever returned unexpectedly during test exit.
+Checking __kselftest_current_metadata->exit_code after
+__kselftest_teardown() in the owning test process and exiting with
+KSFT_FAIL when a failure is already recorded would preserve it.
 
-Joining waiter with pthread_join(waiter, NULL) in private_waitv and before
-shmdt() in shared_waitv, or leaving __kselftest_current_metadata set until
-_exit() in __run_test(), would avoid the crash.
+[Severity: Medium]
+Does __test_harness_exit() race with sibling threads and normal test
+return in a multithreaded TEST_F?
+
+__kselftest_teardown() only checks getpid() =3D=3D t->teardown_pid, which
+matches every pthread in the test process, and wrapper_*_teardown() only
+uses __atomic_test_and_set(_metadata->no_teardown, ...) without waiting
+for an in-flight teardown to finish:
+
+Main thread                       Worker thread
+fixture_test()
+  ...
+                                  test_harness_exit(KSFT_FAIL)
+                                    __kselftest_teardown()
+                                      no_teardown =3D true
+                                      fixture_teardown()
+  _metadata->teardown_fn(...)
+    no_teardown already set
+  _exit(0)  <-- kills teardown, reports pass
+
+If a worker thread fails while sibling threads are still running (for
+example in vfio_pci_device_init_perf_test.c), running FIXTURE_TEARDOWN()
+frees fixture state out from under them, causing a use-after-free.
+
+A second worker calling test_harness_exit() also sees no_teardown already
+set and calls exit(), aborting teardown mid-way.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-selftest-t=
-eardown-from-anywhere-v2-0-fa01689bdf1a@google.com?part=3D3
+eardown-from-anywhere-v2-0-fa01689bdf1a@google.com?part=3D4
