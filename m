@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892544;
-	b=ghLFcisWJlCvv90GBKw0eEHjqhIxnqnX26bGg/S9EBGZYPQm1qeUaPmrMco03sSacVw8
-	 q+i9yCuMCT0K78h0Hq13WbUIY9qERoV/CJnPfRQ8OQuMw3qUqrMYae8TqLNm6q5t0sdBL
-	 VxNmt9rehJM15rVNL86A1FBuBpN/vAk+Me8mSlckTCJr4oM51PUldhRqEH987VYwm21rt
-	 ZRCKNzaTpgKEOqs6fSw6WFu2L8NbSBhMaLr6Wf+cp1Es6qg0ZUc/W2aAm1eQZSHWkddRx
-	 BzUxxt1WVroJdLltc7YD4aq7PrcaCZCpwkFomh/Ej59O0OXucz84myJ1geO3etLk86g==
+	t=1796892649;
+	b=s9osgNaS53JtYkTLNMeQLOaiWy5WClY98gV/1wXmgfNM+hsbqddL48kjMboxL4p8OALL
+	 skvpE4/+ZXT6Wig7MizGxNx30cno0GAIp6TiXDA75oqN1CwXfUwplzkyr+0q9wTJ1msJ0
+	 t8XZZAvd/fzfo1aGXJM1my4WpRX+ZLCgJtx5gPKQHmeGg0Bq+uGtL34XNS+Z/J65plMzG
+	 HC30XBIzZp67eQUlwhti5otLaBcRzRbZewySLT3vyVGJQ5FugwbinG+Z7KtM/tYueH/Fc
+	 5AIhKrVHpTfGkzsUmnwCEZG5v3wBAUGD3ViR8Uu+DFNGfHQY1Yywj7Enl31fcT0yudQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892544;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=J1oLqWb2Eqp3jHZctcHtlMGK5GxoTP6mmo2iVfrX04Y=;
-	b=ti1kfZvfZV+19ezYvRnDg5iMia4EZ91+bUZvHtjSjG2LcmGS/7i4SV0iPWJUCIEJ0/NE
-	 Nutov1qFGTIm3gkcIH98wHYtYXqdQ+IOtZBsFuxNbrth/tK192yToKo1znYuN8y+7Ek3X
-	 PsweUcdeLWOz7BWdgcECaan1NYCJ1/csvnqYMMdzPdQ5O/p37orcyaOF6KPWhyaJ01yqx
-	 HHS1T8FjynhBPj0FKHao/xMzdF2S2P7JiPzl17MX7v4fXRiV12MHlNm9f7mHcEsvgG4oQ
-	 z2BVoJM6iFh49eSjXIPci5+y3pcgJOGL4OFgVcEYFYa/yjFTp/krqzAQ5bMq7PwFokA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892649;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=27J+y7IvCIRk3GZHnOwGxqhmNz8VKm6LFapvNlEusX8=;
+	b=4kHkpK41ukOH7u2MCv5PPy70sE4IQTJovMZrhVO8H/o30FNBaq9Lt+aC6h+RobrHyQ3z
+	 tpL8AyHEfwyO2ZFp5uja5r2Na4HQv24hTtgR8v2ypCBh2Tamtno5wIbrIuEw//FG+JUWr
+	 AlOfVUIjC+ITUg3ThWdBy9pCvx0kwiSmTVhsVTtaoeo1xkcey+by1XMgXQtIATnoGSRF3
+	 oqe/kAKRKI+k6dmy+2gEKFj5v7URTLVciSs7q8UHy58uu96+qpPNIm+A3bUCmsFBh3Of/
+	 UH0Qy7xdrE9DOTUA5nzaD9WcGv6XXPKFGWEDBEfLn7KAhJgukLh95TCruMaJ2V8gAUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=xRGjHzZ8;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=SpsGlEPj;
-	arc=none smtp.remote-ip=23.251.234.1
-Received: from e234-1.smtp-out.ap-northeast-1.amazonses.com (e234-1.smtp-out.ap-northeast-1.amazonses.com [23.251.234.1])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j+9zGrfi;
+	arc=none smtp.remote-ip=95.215.58.97
+Received: from mta1.migadu.com (out-97.mta1.migadu.com [95.215.58.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270F0606A327
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 08:49:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270F0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35819606A31D
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 08:50:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35819606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=xRGjHzZ8;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=SpsGlEPj
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796892543;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=J1oLqWb2Eqp3jHZctcHtlMGK5GxoTP6mmo2iVfrX04Y=;
-	b=xRGjHzZ83oTvIrjBWd15nXx5fjhbbO8MznTY0Iz/RmZTsXA1vPCJQgpWMTt8bO1+
-	PoC6tX3DJlKtZnAUbWBko8mg5SIjgUkQMkepZOXJsw7TPcD5wu0KFU/I6GH/butxyVF
-	DjW/2FT4xG3LzXwr4qnWKKXCZETuB/uH/Gkny9WMm2zyLYXJdTmwsF2FBYTGP8voiLe
-	gDIopJePZuhf1qN7YAk3sFTPCZysSTNkqNAfCIkmK84+FloBUw8UEMgQn0z5rGGekHx
-	mbR9melPlT3uPFZfi8yOMsa/hephXbumByj67IMJi33enNOrAfPlaNBWfv9WSBKbuZ2
-	wdn0KVwaAQ==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796892543;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=J1oLqWb2Eqp3jHZctcHtlMGK5GxoTP6mmo2iVfrX04Y=;
-	b=SpsGlEPjYRKSwzaIswphDKmXDCwXEr02hweNw1LbE/knQsXaUnSKjMxytXb5TzsX
-	xXaXdHgg81vm8ruvK+vzNXrtvKLsm67zkzYiuwXdzvfxQG6CvM/sqk31TWU73gY/N4W
-	nQSbyGUpxeCFgniln9qEHIy9VqGpApf6Btsvor1s=
-From: Customer Care <care@chinamailservice.com>
-To: kvm@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8B=E2=80=8D?=
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j+9zGrfi
+X-Envelope-To: kvm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=27J+y7IvCIRk3GZHnOwGxqhmNz8VKm6LFapvNlEusX8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796892646; v=1; x=1797497446;
+ b=j+9zGrfi5Xjun5mpewnYW2pg1YMu/MLKNvbopY5L9bY/AWbbRR5ykxLY/dAN+sOrw6IAnNU4
+ HlXKUbuId/6MPhLPH8cBYpSeHWTGPfvi6EG8vYyUu/bPDjQ/nNHph2Ws62QKJeDco821Ecp3nXS
+ FICc06EJYLtRHLNNxKQm/pJ0=
+X-Envelope-To: kvm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 111e6e360f431017;
+	Thu, 10 Dec 2026 08:50:45 +0000
+X-Mizu-Trace-ID: 111e6e360f431017
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso4694e87.1
+        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 00:50:41 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG09BwZfZZFxs58uauwvGcZsVg79WRjLCdlBk3bwZTy2138/u/O3WuWLlHuVlKK+Q4gEks=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVThhHSKJtL/ywHVfqPyAaklsJ4rl0kxIUOyHAN0/Rhhy+dYSE
+	RZn83Z7krvSPhkSKOfFOkLTitE5dKINW37KUvHzQG+++E1NwXO6OFaRJ+SVpiAANs2/8sx+BqfP
+	0ABHtswPtIeMQye2PX4Nluq2qt3dC6fwwiSlvJacn
+X-Received: by 2002:a05:6512:3a93:b0:5c3:a201:eff6 with SMTP id
+ 2adb3069b0e04-5c4e22f98ffmr57776e87.18.1796892640691; Thu, 10 Dec 2026
+ 00:50:40 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -65,24 +66,28 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a25f24479b-ad782629-22ce-4015-b529-a8f1718f7e44-000000@ap-northeast-1.amazonses.com>
-Date: Thu, 10 Dec 2026 08:49:02 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.10-23.251.234.1
+References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
+ <20261210083513.2257593-2-fuad.tabba@linux.dev> <sashiko-outbox-260561@kernel.org>
+In-Reply-To: <sashiko-outbox-260561@kernel.org>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Thu, 10 Dec 2026 08:50:04 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTwg25oERndxVjJwox1SAmaYyVWdMPydObu0XJjvDqW-bQ@mail.gmail.com>
+X-Gm-Features: Aa3M54p0-ToKMY9zmJnuorcXj2nY108PBLFwZVLMSGOuYhqX1kJGsYAhYDuqWxI
+Message-ID: <CA+EHjTwg25oERndxVjJwox1SAmaYyVWdMPydObu0XJjvDqW-bQ@mail.gmail.com>
+Subject: Re: [PATCH v3 01/18] KVM: arm64: selftests: Inject an abort before a
+ vCPU's first run
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
+	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+On Thu, 10 Dec 2026 at 08:44, <sashiko-bot@kernel.org> wrote:
+[...]
+> [Severity: Low]
+> Should test_sea_before_run() call vcpu_assert_serror_pending(vcpu, false)
+> before kvm_vm_free(vm)?
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+Yes, the other cases check it. I'll add it if I respin.
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
-
-Kind regards,
-Customer Care
-
-https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
-/suspension.html
-=E2=80=8D=E2=80=8D
+Cheers,
+/fuad
