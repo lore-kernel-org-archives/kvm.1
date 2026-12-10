@@ -1,58 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893073;
-	b=m626+zxpFN7hEydGQmiIiKABOVfPzwWTTA8jsPlWlETzOuW5w7UWg0zfzRkue+xd8nAD
-	 f4ZCGz7sPv4roZRR2lZWlh86TBQfhxidEA+LNsS1r8cj9Vsf5h6wjvK3vT1Ouo0Jk6mqO
-	 4ItQd0d3a8GBd4MtRedka7t2ooUYnXAGBFiL5cGjQWcb7oxjXpmNeOmDlRIs1qCwJ5YtM
-	 QHBMWCK0EvAE3e0dVXkpzg6C5U6kAk6A9Fr8PVOQzqkfzpYNCERWszok5sLdh47YTH3Zm
-	 /fbRbpsgYnIgMHc/8tLHC0ScHpKdGMSTzVsrXAyaShrfJkbGdZuOwmx+JgRe/VYKsMQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893073;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=r6zl0rxT1AFNhdONVweZr3KAPRtRfmfvVoaAFtAdo5U=;
-	b=RB9FmSNOLds/M42FnE/xEJW4gNjsXF1igHgeneAaJYAcblHCH067XNPMdcF5YJhq5Ibm
-	 9K03pw1Qyvzo4TFPkE9YE4m85/pUK0yqwuCcM0SVWYqZxNmzTNtuMJsrZ0IX5DBJhiSeH
-	 89x2pbkNOiPvlSsFOR1/LHi30kZSFjgh7e1MGMomE4aQNBKi6+Cin0dmaxlOSIAI2Sqku
-	 diA3zSXcCBiMcZ5ducEt0OmdQZwBT1D0fJy/Ofnts0PxB+pN9jUmNXwkYTW7lqG4GzA+F
-	 wAFe7MwJEURCy/RraVWkk1kUnAz+Rih3cbfpmQSG1EbF35PvRIFJk5XaS3hTrfAbFxg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSXmKTSJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796893110;
+	b=NbpkNGShnGja50plMSFbE0XlPlGD8NrO3TsDumtfJJMQqIge4FBVH4vFTVbycIyJvKxY
+	 TISmGnWayN6mA7zZpwKNV8/jOkzkhfhd8AMrASBRZ7DJsSn0HOOLr5YRcNYC8Ni9/JzOs
+	 3p/Swv7D2egYwHKkDXebKqj9B76f9X5dJ98FhnVmpVs5cxBJOZh4UXmonQLFjNZJO7hW2
+	 FV/2/6FW5LCsF5PJRZ+xrV5AbGYD3SiiX7jt9R5g+564DRtNfgLnoyYu0p07LbQXO3E8i
+	 WlaSGsFzo5rk1H+WET5nNRn6zsFza6GL24lCEIXBYyWwinCZkNlgizu22kJdKNYtCpA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893110;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=jQLYLYrw4J6gvDy0yf9TgKnSX8oEAFRtyOyAT2XSYlc=;
+	b=WNu673eVDjSgppehMN/qDEJ3RGVWHon4sNsJY33437GASnnBgjBITNLaof2LRzXpm8be
+	 6jnhfiXNYrVnfFfQ+t7e5wElR+IOWL7kNSXwBndXB++b01nt6JYLO3STbz8cANydPetnG
+	 yntZsPtY8T6HBwTwmNM7PQvNcs11wfpu6brHifc4KfKusVlf29VtM25Q1V9IMy5a5nlAP
+	 v5cUGAYCmUxqbac0vE/HARGwXL5PgH1ez68TiDxmobKzxRh0dlMcSi8s+UYCApbI1FqxZ
+	 4NCIaTVjcutdcmoj55RhpJN55lRnoV1jiVCBlL9R0abJBRYb1Vksjm9dYDoeXEierUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kW5yDtc3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FDA606A323;
-	Thu, 10 Dec 2026 08:57:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 894F4606A31A;
+	Thu, 10 Dec 2026 08:58:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 894F4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSXmKTSJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11BB41F0092B;
-	Thu, 10 Dec 2026 08:57:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796893073;
-	bh=r6zl0rxT1AFNhdONVweZr3KAPRtRfmfvVoaAFtAdo5U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cSXmKTSJE8ZxcUKDGt+CDI5voFNMDGHhhSGS9Z+0M256RLBZNBYtnSy9muPg4jyGl
-	 15MtZZy12umxPGmAuZx/+tEEveVp3BvNhcj0zrr7Wg6Iwta7zjNBVQCbPcuDmx0dcJ
-	 lgiwkZhnwLZ7daxyj0qzHkOL3RpSr7M9YMPT/bm6SVfnzEzfbbwAs8K/PcX7nDbtlJ
-	 L1kIueJIoMv/P1EDJVH1l6xFPAi9p2tAfksr04th1oKigXawd/ImQfFzXkfjzkNnT/
-	 FwCPx23CQ9IR0VxqAQptO68sQybGCvK2h0KYD4pM2p5By/o10u3W8fRxsTGKxgx5C+
-	 FPq+uK8AZM3iQ==
-Message-ID: <sashiko-outbox-260598@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 11/18] KVM: arm64: selftests: Add pkvm_id_regs
- register and trap test
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fuad Tabba" <fuad.tabba@linux.dev>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261210083513.2257593-12-fuad.tabba@linux.dev>
-References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
- <20261210083513.2257593-12-fuad.tabba@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kW5yDtc3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796893110; x=1828429110;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=jQLYLYrw4J6gvDy0yf9TgKnSX8oEAFRtyOyAT2XSYlc=;
+  b=kW5yDtc3Rsp1uczJvW6bb8ZzZQtd+XpMmPzs+39nXuPHK2DRL1yB1Orf
+   b0RgXHNHOcL5llNdhtuoFFxAiURnESjOjsrx8het8VlVs8ce8cjkO0QIF
+   2jGt/TAJSVa1R5L+n8arnTtjvrbiR+irXfBcw51PIhlqhykoG3rzCwbuG
+   StiCi7/aPn1fUVqPUbUlpxd7V+iey8LwVuuPg8KHHl4+qfc6J48vLpEl/
+   DP8NztUnRtWwrAIX/j1LZyF8FzxxO9r28qwJU685wmolOFFbC8HGAnWnZ
+   I+mYr+lgdH7VfdX1L7/uulyn3iIvztheZkNGWSwjW+QjVFW7oid+drDPP
+   w==;
+X-CSE-ConnectionGUID: qVUQiki0Q4ujv0ZuzobX7w==
+X-CSE-MsgGUID: rWhbTaZpSiub8BZhIqhCcw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5788667"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5788667"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 00:58:18 -0800
+X-CSE-ConnectionGUID: AvPT05kjRv+Ghwm4d4ghxA==
+X-CSE-MsgGUID: 4Jz75bVKT0qxp2xFHsE74w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15559916"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 00:58:17 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 00:58:16 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 00:58:16 -0800
+Received: from CY7PR03CU001.outbound.protection.outlook.com (40.93.198.4) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 00:58:16 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=K+xhffMXPrETodXV8z2iGdrKCeeKTDHavygU4zT0491YG4754IjRMAj6ZFiWmmxG3ODIe8XMNLfxktcEgnSbkpBfYD+CWiqHnS3Y4BAPw7s3ihKttYnJlGfSrslVREGE+ola+XZz1hu1GHeTfj5ldV9DxL1dxMaVXQ1UgN9foEqx+R0vN92cEixHHWuB/SH8daPp9RPYmK3EsIdJIsYFclplJTftFbsZYZ7EUBp2UQ7ZVMHNpYO9CbJ5gIKrABF4+j0bWMuvLqJ9HGE4MpKW/18X5MvoaaDW6cSL8U7rhY//J7dkn7rzg//sYlVD2hedwrHFb616W2yQy9jH5Gj0KQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jQLYLYrw4J6gvDy0yf9TgKnSX8oEAFRtyOyAT2XSYlc=;
+ b=uVrXrCidCBOt4Jgm6rpBQYtUnsBjYLu+hPfIqBTFVaYeixOi2tp1vJeft8F+XLnt6LCgagqhmG0SJSwD+6hIzYqssZLLxg/1k2e+9unH2sP1haUUohjTbm25Z3GcdVbCCLCPN325LuVwY1pW1kuQbsjxmJ5fWD29pgAzCRyEG+q0/tcHK3DV6aBmwdbT0E1sX6pDg7qBSBZ0PXaSBE+4/VFTNOR3bPKWE7CjzAw6sVlfeRW66YDdyzcvbngS5Q08icuakFQaLCyBCj7dUCzmdj6s4ZSQZkRxGlW3N7xuxt97+xzIBKjwaFg+ySX98rxQYFsQc8Ux589QNRCweiw6kQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8) by DSWPR11MB9824.namprd11.prod.outlook.com
+ (2603:10b6:8:4e0::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
+ 2026 08:58:14 +0000
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd%5]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
+ 08:58:14 +0000
+Date: Thu, 10 Dec 2026 00:58:11 -0800
+From: Peter Fang <peter.fang@intel.com>
+To: Nikolay Borisov <nik.borisov@suse.com>
+CC: Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau
+	<kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, "Sean
+ Christopherson" <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, <x86@kernel.org>, "H. Peter Anvin" <hpa@zytor.com>,
+	<linux-kernel@vger.kernel.org>, <linux-coco@lists.linux.dev>,
+	<kvm@vger.kernel.org>, Xu Yilun <yilun.xu@linux.intel.com>, Jason Gunthorpe
+	<jgg@nvidia.com>, Tony Lindgren <tony.lindgren@linux.intel.com>, Chao Gao
+	<chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>, Binbin Wu
+	<binbin.wu@linux.intel.com>, Sohil Mehta <sohil.mehta@intel.com>, "Adrian
+ Hunter" <adrian.hunter@intel.com>, Kishen Maloor <kishen.maloor@intel.com>,
+	Elena Reshetova <elena.reshetova@intel.com>
+Subject: Re: [PATCH v3 1/8] x86/virt/tdx: Add interface to generate a Quote
+Message-ID: <axppoytHNiFfCqGF@intel.com>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-2-peter.fang@intel.com>
+ <4278bd1e-53b5-4acb-8c49-b6788f7696ea@suse.com>
+ <axn4iLeDdKZU2meJ@intel.com>
+ <0fd26786-0697-41e8-a0f0-1bfaea95783a@suse.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0fd26786-0697-41e8-a0f0-1bfaea95783a@suse.com>
+X-ClientProxiedBy: BYAPR07CA0108.namprd07.prod.outlook.com
+ (2603:10b6:a03:60::39) To CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,140 +145,101 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 08:57:52 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|DSWPR11MB9824:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8e8fc481-e44e-4cf1-51f6-08df569bb986
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|7416014|376014|1800799024|23010399003|10067099003|261026121527099003|261022075727099003|261102123227099003|261021121427099003|18002099003|22082099003|4143699003|11063799006|56012099006|5023799004|6133799003;
+X-Microsoft-Antispam-Message-Info: TWGDil0dowgDk3m4toTdKejj3voPAiHG9RPbipRfjVOhQ9Yh1gEKhRgfAmfuoCR8ejOjEUfWF3A6gX9nyIB72o6ViSReHHDlUtVYqJQqCVXp1UESv/d9NRWIOFrOdFkeW1wkFqO1t+KJIYdqtyNhAjue1bOUEs83TkHdSByV4C2Ltt7YOsWkWjy1v2pwxx3VvTyF6kk8IvSRWzjnvwxbu21sR5dL13OmUm5EEkg6eSA8SLMozjVXAQggOMx/mGtzDiFj5ezn4yZqWaEvSc+q/RUPFfMPnU4KXbm9RT6wbM2eUQO07aMAUfbji+JYk9axVZ5fs7a6oAuGvNl38KVys0Avwk0dkIuqFBQZpHRYdfQY5HjUC3V4Bd1d/kWIUvsFumN3cKz7taf9I2Eza7+xglgRHPAjpJQEcQ2YMG/mPQSX713jBfJPYHw4JzLqfM6oBafgGrOte0ULKMSSq7ojBI2SO6t657gMx/G4ReJrfL3aZ85lsD+oLmD+qLJ5rgw+S5Q6eW/pFFnGtr+JiRq/c3sTc2u23t+NgSuvavUUztcxT2qDEnB04FwxcKNosXUtc0Jpql2gUiXoTo3nmmkx+cK/U63+l+UClq/lDwNCwBbcqGEqgRIcDsbzS08ITMCt+CFsgIV7lCfJUgqkAA6DcjjQ2WVtrE6EOjtOpEHR6wc=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(1800799024)(23010399003)(10067099003)(261026121527099003)(261022075727099003)(261102123227099003)(261021121427099003)(18002099003)(22082099003)(4143699003)(11063799006)(56012099006)(5023799004)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?gHJk8JxvhMXm1OR6UjBgalb3VVY6HCRXaPZl7ljLNLRaTpofKYAYX+lAi8jS?=
+ =?us-ascii?Q?kWX8DyMdRPHNQF6mQgQIVxflx+E72BSNNC0i+DsmfPxKsI86hZBXlcEHdZx9?=
+ =?us-ascii?Q?zNp3h7bxj4+91sDffc7kHFKb3/t1xTAXTxxCUfY87++ytNisXbTNEHCCCudI?=
+ =?us-ascii?Q?frsUcHcHdRf5LALwnRwf9LD2OQTA6lyrc9muYFwme+7zbw1ITqeGuPlztYow?=
+ =?us-ascii?Q?3VFCxcLbR4pLrWGfqk52f1disCyKUPF205GUg0VEe3Vd1nynqFRcsQCLSuPO?=
+ =?us-ascii?Q?dNNRd6B2lMLxiJVGi/9IAVnfNSHh6KKf/ZuXnQG2+aqka8ZU1sT/pGrgyOFO?=
+ =?us-ascii?Q?Xw/q+VmSl6vDyE2APmoEL1ye2XrHZ1EVEUPGGJ49O0pBZ6oJfHC8aTsKVGe6?=
+ =?us-ascii?Q?56M3xLK9igeOVaaPte3XT49vogo5q6RLReLXM0AWegpGR9PtnTfkA0qHxERs?=
+ =?us-ascii?Q?CN6swuxe2TkzzQR5462FomytCLIaxjNX3t951SFdom3f3XrLx9VcVHOODmkX?=
+ =?us-ascii?Q?pB+UOqa07u/9JBMIR6mf6+q0GyJ1UaJskzpnI+myS+JGyfwiSnzm0TIX4tBL?=
+ =?us-ascii?Q?W7/frYtbRYEcDljUgbrdyx3k0jxBHxwBb5RQ7Dg0yc5Yc8hRZvIBjQRrxvab?=
+ =?us-ascii?Q?2CPetsK3LU9ZryqBSOiEtqrBdqbEYoPPlVF5UPX0MMGb5A8Vq3owHtZJ4goS?=
+ =?us-ascii?Q?KIJhvcj2wEEsu2pDgKiwtMWAd8xEGm212BOfN/iBD79QEBsXO207JK/ODWec?=
+ =?us-ascii?Q?LzXQwchu07DEQImUilszIafb0et3JiLxdIDCzosbD+oMfDqsSp6J6Awlr9fG?=
+ =?us-ascii?Q?lIwCEYjM5Y/yzSV0yYQVQ1MaAslk9ne+3Q2BaT9hAGScwuuxouGWYXxac8cs?=
+ =?us-ascii?Q?BLYvNGdrk+L3cb6h7m1NPsfxp8CYkUuKCOKGWF3Q/maNJEnuFhYBmY7TuzK+?=
+ =?us-ascii?Q?INcXr6JQLOueZwCWjMhf7/g9M3AgmRX65R+FdWTEX9Txj+Q9EvCQmYSfb5ua?=
+ =?us-ascii?Q?OvaW6GZxzBNWunsLbOe3HX0oeWTIg5OefwSR6CGTImcBWS42wbQGgrlVALrV?=
+ =?us-ascii?Q?2HnjtIIarrguWzZmW5dl4kK9LLOPB7a4sZng+8FRQpOq5elResmr3OwY3RHe?=
+ =?us-ascii?Q?2tTmu7GjnjDW2nXIgPZmoWgmgWMUq2PY14U/EXoh2FpVhQIpBR4xecDdPrJv?=
+ =?us-ascii?Q?i0Sp5v01Odmj3ip+lqAcw/DAcoVJ9GbG9JdJ1OsxRFgpCHif+gA3hozbO4X+?=
+ =?us-ascii?Q?wl6pka7PDuhErEhyxWKOpNpxwfg9o2JqcmPicUKj+oMnzDB0tVS5v1R+lT87?=
+ =?us-ascii?Q?mZEpZ/kMgaONmnJSLWQHe38WBpUV11y8Zlf5nyXOfUucJHG0/gMYUSoQis4F?=
+ =?us-ascii?Q?mFsRW5U96TA5xLrGyeDIE63XZAXFrninsV6l5tPHJ2LfbNUoM7hAlpmttaCZ?=
+ =?us-ascii?Q?pKRwnjtOiTkCgO5mX35nfX6mFijsOJ7dpAuV/nsRJhyuYs8r9qeJeYN8YJtZ?=
+ =?us-ascii?Q?QHmf++eUYyQf8ZPB2kB8l4KxfA3ent/FqDA5194dQ9gYfnsjNoqON0qnvRfd?=
+ =?us-ascii?Q?tifdw/5TWcNvLKH1+SW4sP2XKwDBPKsqWpvB0Nq5dJDeDkN7CWAsXDTnldas?=
+ =?us-ascii?Q?ANLckzpHnIuS+3CE4MHkE+bv01BHRKZoJ10K57km3fWO9ihRp+OuSkTiMy9c?=
+ =?us-ascii?Q?BfAgQikwx4UCLMnrrQtjtLchA9rQKZsFWhCEVzN+JYaZAIOET352Iy6kM+eT?=
+ =?us-ascii?Q?zzUSKPVEAA=3D=3D?=
+X-Exchange-RoutingPolicyChecked: WxavaulMMSc5wj3zLV54EnFmBhPnEOxpKzNqFDl470W9PztFSvas4ORLReFn8J/IZcjRXRqCdARX8wLj/sK1n5XfMxyxGwolEVgwVFZDXC0ZE9q3MhIennQDDigKTaZ+qgbDJlaQB/eEmAtoNMq51QO3uKV1PrbyfU4jZTxvbNc/QdItmLXM9VpovuCP94ibq+JxlYCuGfLk9OJ8bmobO3fWxacakd0mIJ4MuFOceQYRw6h1OyYEyYoRPaAepTPSymT2rE2S/PR8HpxGJ+GnIwojdBweCAZPIzwB17LcItdiYvVPY1cSutZvOM6aL9GoOzFUD8i3bb3UbQ0WcI48Sw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8e8fc481-e44e-4cf1-51f6-08df569bb986
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 08:58:14.3439
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: kJHlC0LEDG3BeNUQaxJ+QiWOOHriB8pV1mE7WD2QzBquRMX0Bf1bAHFsKgVxe10fviCnp+5kw2GmPRYLUou2AA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSWPR11MB9824
+X-OriginatorOrg: intel.com
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] KVM: arm64: selftests: assert_id_regs() requires non-zero
-  ID_AA64MMFR4_EL1
-- [Low] kvm: arm64: unverified debug reg hardware readback in
-  assert_debug_regs()
-- [Low] KVM: arm64: guest_baseline() assumes SYS_ICC_SRE_EL1 always
-  traps to EL2
-- [Low] KVM: arm64: guest_sve() asserts clamped ZFR0 equals uncapped
-  host EL0 value
---
+On Thu, Dec 10, 2026 at 08:42:41AM +0200, Nikolay Borisov wrote:
+> > > 
+> > > How about this:
+> > > 
+> > >      14         for (int i = 0, slot = 0; i < num_quote_pages; i++, slot++) {
+> > >      13                 if (slot == HPAS_PER_NODE - 1) {
+> > >      12                         // current node is finished, init a new one
+> > >      11                         u64 *new_node = kmalloc(size: PAGE_SIZE, flags: GFP_KERNEL);
+> > >      10
+> > >       9                         if (!new_node) {
+> > >       8                                 ret = -ENOMEM;
+> > >       7                                 goto out_free_nodes;
+> > >       6                         }
+> > >       5
+> > >       4                         /* Write the 'next' pointer. */
+> > >       3                         node_entry[slot] = __pa(new_node);
+> > >       2                         node_entry = new_node;
+> > >       1                         num_nodes++;
+> > >    2627                         slot = 0;
+> > >       1                 }
+> > >       2
+> > >       3                 node_entry[slot] = page_to_phys(quote_pages[i]);
+> > >       4         }
+> > > 
+> > 
+> > Thanks Nikolay. This looks cleaner. However I'm thinking of rewriting
+> > this so the loop doesn't do so many things at once. Perhaps you could
+> > help take a look then?
+> > 
+> 
+> Sure, let's see what you arrive at. But looking at this loop (not because I
+> have written it) it seems the intention is clear:
+> 
+> 1. We have to iterate num_quote_pages in total
+> 2. For every HPAS_PER_NODE - we allocate a new node
+> 3. The gist, which is assigning a page address is a single line.
+> 
+> I don't see how this can be simplified further without introducing function
+> calls which imo will hamper readability because you'd have to jump across
+> functions. But in any case let's see what you arrive at and what others have
+> to say.
 
-commit eeca46d12821619973c448b48fef203942a361d1
-Author: Fuad Tabba <fuad.tabba@linux.dev>
+Thank you! I think Dave was saying that this doesn't fit the tip style.
+So I want to make it more readable, maybe in several smaller chunks.
 
-KVM: arm64: selftests: Add pkvm_id_regs register and trap test
-
-This commit adds a new arm64 KVM selftest, pkvm_id_regs, that checks the ID
-register view exposed to a protected VM, the register accesses that UNDEF,
-debug registers, and the SVE and PtrAuth feature deltas.
-
-> diff --git a/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c b/tools/tes=
-ting/selftests/kvm/arm64/pkvm_id_regs.c
-> new file mode 100644
-> index 0000000000000..57e0eca14de7b
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/pkvm_id_regs.c
-> @@ -0,0 +1,284 @@
-
-[ ... ]
-
-> +static void assert_id_regs(void)
-> +{
-
-[ ... ]
-
-> +	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64MMFR4_EL1), PVM_ID_AA64MMFR4_N=
-I);
-> +
-> +	assert_aarch32_id_raz();
-> +}
-
-[Severity: Medium]
-Can this assertion fail on pre-FEAT_FGT CPUs running pKVM?
-
-pKVM does not require FEAT_FGT and uses HCR_EL2.TID3 in pvm_init_traps_hcr()
-when ARM64_HAS_FGT is absent.  Without FEAT_FGT, CPUs need not trap all ID
-registers under TID3, as noted in commit 75b2fdc1a821 ("KVM: arm64:
-selftests: Cope with arch silliness in EL2 selftest").
-
-On such hardware, reading SYS_ID_AA64MMFR4_EL1 returns 0 instead of trapping
-to EL2 for PVM_ID_AA64MMFR4_NI, failing GUEST_ASSERT_EQ().  Since pKVM hides
-ID_AA64MMFR0_EL1.FGT from protected guests, should this check also accept 0?
-
-[ ... ]
-
-> +static void assert_debug_regs(void)
-> +{
-> +	u64 addr =3D (u64)&brk_insn;
-> +
-> +	GUEST_ASSERT_RW(SYS_DBGBVRn_EL1(0), addr);
-> +	GUEST_ASSERT_RW(SYS_DBGBCRn_EL1(0), DBGBCR_VAL);
-> +	GUEST_ASSERT_RW(SYS_DBGWVRn_EL1(0), addr & ~7UL);
-> +	GUEST_ASSERT_RW(SYS_DBGWCRn_EL1(0), DBGWCR_VAL);
-
-[Severity: Low]
-This rests on an ARM64 architecture detail that could not be confirmed from
-the kernel source: can DBGBCR0_EL1, DBGWCR0_EL1, DBGBVR0_EL1, or DBGWVR0_EL1
-read back any bit differently from DBGBCR_VAL, DBGWCR_VAL, addr, or
-addr & ~7UL (such as RES1, RAO, RAZ/WI, or unimplemented bits)?
-
-If so, assert_debug_regs() can fail intermittently.  Once the first trapped
-read in GUEST_ASSERT_RW() assigns guest debug ownership in
-pvm_trap_dbg_wb_reg(), each write_sysreg_s() loads hardware via
-__debug_restore_state().
-
-If a host exit occurs before the subsequent read_sysreg_s(),
-__debug_switch_to_host_common() saves the hardware readback into
-vcpu_debug_state, so GUEST_ASSERT_EQ() in GUEST_ASSERT_RW() will fail if any
-bit differs from pattern.
-
-[ ... ]
-
-> +	/* EL2 emulates ICC_SRE_EL1 with a fixed value. */
-> +	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ICC_SRE_EL1),
-> +			ICC_SRE_EL1_DIB | ICC_SRE_EL1_DFB | ICC_SRE_EL1_SRE);
-
-[Severity: Low]
-Does SYS_ICC_SRE_EL1 actually trap to EL2 on all hosts?
-
-__vgic_v3_activate_traps() only clears ICC_SRE_EL2_ENABLE when
-vgic_v3_has_v2_compat is enabled, and notes ICC_SRE_EL2.Enable may be
-RAO/WI.  On GICv3-only or GICv5-legacy hosts that branch stays disabled, so
-reads do not trap to pvm_gic_read_sre() and the comment above does not hold.
-
-This also rests on an ARM64 architecture detail that could not be confirmed
-from the kernel source: with ICC_SRE_EL2.Enable =3D=3D 1 and ICH_HCR_EL2.En=
- =3D=3D
-1, can an untrapped EL1 read of SYS_ICC_SRE_EL1 return DIB or DFB as 0?
-
-Host gic_enable_sre() only sets ICC_SRE_EL1_SRE, and no-vgic.c only checks
-the SRE bit when reads do not trap.  If DIB or DFB can read 0, this
-GUEST_ASSERT_EQ() will fail on GICv3-only, GICv5-legacy, or RAO/WI
-ICC_SRE_EL2.Enable systems.
-
-[ ... ]
-
-> +static void guest_sve(void)
-> +{
-> +	pkvm_guest_init();
-> +	GUEST_ASSERT_EQ(SYS_FIELD_GET(ID_AA64PFR0_EL1, SVE, read_sysreg_s(SYS_I=
-D_AA64PFR0_EL1)),
-> +			ID_AA64PFR0_EL1_SVE_IMP);
-> +	GUEST_ASSERT_EQ(read_sysreg_s(SYS_ID_AA64ZFR0_EL1), host_zfr0);
-> +	GUEST_DONE();
-> +}
-
-[Severity: Low]
-Can this equality check fail on newer CPUs whose ID_AA64ZFR0_EL1 fields
-exceed pKVM's caps?
-
-host_zfr0 is read from host EL0 via arm64_ftr_reg_user_value(), which
-exposes raw 4-bit hardware field values from init_cpu_ftr_reg() without
-upper enum clamping.  For protected guests, pvm_calc_id_reg() clamps each
-field in pvmid_aa64zfr0 with min(sys_val, pvm_max) (e.g. SVEver <=3D SVE2p3=
-).
-
-On a CPU advertising a field value above pvm_max, host_zfr0 will differ from
-the clamped guest register and fail GUEST_ASSERT_EQ() even though pKVM is
-behaving as intended.  Clamping host_zfr0 to pvmid_aa64zfr0's ceilings would
-avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210083513.2257=
-593-1-fuad.tabba@linux.dev?part=3D11
+> 
