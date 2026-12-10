@@ -1,55 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928953;
-	b=uMWNBGMZqjr4lvwXvJtcJiclfIR39dWj8sd0x8fd8TvVDBWSVk/56gmwUvTKvlQY5I7x
-	 r1gL34M0UZgtLeRQjUORD2R9E+fzbOMdn9nDafK+2Pquj+z5bP46P4lS5Ck11vHpksUuW
-	 k4ZZV7Ianmx1lJZ6gZ5dO92Gsmp3Dd0rz8iqutOgiIOzGbUNpHwhCp7mf7bOxSSPvZCpx
-	 oJXHYQAEKqEEU3rSJAPlw2ytsjcRknJGt+/hN+Cu0weuMWZG6V4AblBJZzl4nUTrnGHJ0
-	 y171VgsZCsfepdp4z59+LM2Wk7PCWn+n+reVHmsANMMIho702TACCWlbgtY+xxjOFtA==
+	t=1796929586;
+	b=kb5GQD9uziHavuowWPjbJbIdkO7gOAYJ5f51VtVfMm4IFxcFZxIyZBYjwkKHlmZyZuLT
+	 9qSWzzgWAbRAwwBHjtAtr3I1iyvLpWJVtJ+kg78WHNVEJ6LcMut4Ye1y8IPBS615oc7sp
+	 VbMvaWAbsIQSzr9tC6qyz3AqvdnKclztkpExlt9Np3B0y3U+SVQ8ZXEWupdrzn6qdPh1e
+	 5VWffzuhO/EK9sZRnsMJZAo+IkOV7ep9KVkI8hkqLW5n0kwPqGhBq6Q61z6ncoGfk4RI1
+	 guC17C/gJC5Zfq7NQAo9R/T3+yRGZLCC2LXGup10olEZzb8q9dOTo+RRSPvliyb90iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928953;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=icTqaNNXSYpgRKZBnfUrgdBSc5tkKl0xd4DHY0t5U5o=;
-	b=AWkewaPXHqbwGfkhRPjr3gudB6MWz8hX3gKIBQJOruKkIkdP2NlUXiyVStLJtfBLI7Fg
-	 RAJSuBWAT3FT4z6KxOGCdngFoZWeZxoYkm/DSh/fW5JQseJQ5AaMIKdDZt57OSwdIawgZ
-	 XwlViDI5NCBugxLpdsRBFZIYwoKdQsB8079DL04rCTXWzyxgquBuXglRnE4nVakrygmGx
-	 nnblKZWBpQ9qpAr03vX4YNdgDE4fqaXBCOAV4P2Sgz8aR46JAIxB4IOYJSjP14EiORIn3
-	 kc3lUdEQEpaHGShqpaM5V8pQFp5t932vArcjCqj59+BmlONPsCjnvk4s/zPiqrTBYOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929586;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=MCGJxRGcg3/8CUhlPkGNj65FKVjuW+ig3CmWsMotH+w=;
+	b=gZAr2aZsVPAo3fQSjjYWVZm6zP1mGBvt9ty6BdPCITQmsQXYlawDss6CwsxJ17oRDo47
+	 bJ/RaeMsPhPZE0lV/gELCSQ+1mL0/7aab4WrArc55rdWQXhHu4XzbG8YAw8bz0SzK5SqQ
+	 bhyGw+SxudoHwAv33uH4X0e/NhuStKyuNekdv7WfsDQIRLrGPpbTKAvIDlWnGKQ4UWpha
+	 zEkwzojETCTyVJlzRu1LsorKxcTckEsFHsdz16WKbSxC/9gAmC1kTkuv1eLigKKhF9hkD
+	 /BO3C5ZzaLw7WewfjPxGhlf2fjVa6P9YMvLtQVOBKfM3evt9D/4LF3oBmwuxaziU69A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jpsolez5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jmattson.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZXk63xfJ;
+	arc=none smtp.remote-ip=209.85.160.70
+Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480AC606A31A
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 18:55:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA51606A31A
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 19:06:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BA51606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jmattson.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jpsolez5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEB731F00A13
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 18:55:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928953;
-	bh=icTqaNNXSYpgRKZBnfUrgdBSc5tkKl0xd4DHY0t5U5o=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Jpsolez5WoVapf/rfQe04PGrZagsCbVMjQN2ao6pqX4A12qYDyspZ9xjAORHj1ww/
-	 0UCuVUrh01jIvgymdhP0G8waIogqSt/+ANevDzH9HFMKRY3c25ljy5UQp6fQ63/UTH
-	 FhHgjkZdyEhqlhQVWn/Fx6CWI7IkNNWXAfALjD0sSeM761YbnRPiB5JgGF8PObYA2R
-	 nxNrPfbYofKigM9f1foed3T/nZFQg4Sov6UtV99c3EGM7VijjA3hpxRG5gcGSOUgMh
-	 XfMmS39Vk/HVEEZvOtap4OGIE/2fAk0Zc3II8n6je88eXyqxLShfFEe+lytGQjJGk6
-	 bsti8Ck1xXy0Q==
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so64886a12.1
-        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 10:55:52 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHnnymU2LqXRDRK30lJVC4SK65kBG0J8AYYmkNR/6A4MkiVFqBX8pD5gBCrle4y0VVbzuo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHk9hX3GO3yGbcAFFQEM96SqOjYAlll5k8XMKqISeWxuZhzOXS/
-	3g3GrT7mWFPPzU6Sp9KYfakOTZbI+byRZg94L9yZCgeX8qaWbhpGMxHLLxHxWOTN+xYyJtxgqyt
-	CbgUA3txtXuLXYay3u7VxVO1aqkGt6SI=
-X-Received: by 2002:a17:907:d1a:b0:c55:8c17:379c with SMTP id
- a640c23a62f3a-c55d0cfdcd4mr13565166b.2.1796928951922; Thu, 10 Dec 2026
- 10:55:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZXk63xfJ
+Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-45e6091d8a1so1843515fac.1
+        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 11:06:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796929584; x=1797534384; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MCGJxRGcg3/8CUhlPkGNj65FKVjuW+ig3CmWsMotH+w=;
+        b=ZXk63xfJwNFahIMmZoWZo7UZgyUAGVKXma2U7bgcFCbRs4koEc3n1XUifx+0ApqGB1
+         BOw0qajtKQalKYYvDFb0pqdav6EC2EeRIacM4qBpqNsOs55mIZj1h5GLOUiZajtW57XD
+         9CHmom9Bsobun+KNTwt1Z1kbWjCBHHR2U0XViL/I4ARfC7k2yU1CqKufftIm7R7kXRif
+         Ld+1BjtpZX0lJRwtByYzRxZ7PoNbt/tcrCLHk1VR8rNioFHdJ4ZEHeJbmTXw7uqcnBwp
+         0xXRE7DrubPbHWlyv0zRMMrt7NFoQsO+R1Pv3tZ3g5uDIPT5BP515Y2xG+7/zl4r6sJH
+         pxHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796929584; x=1797534384;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MCGJxRGcg3/8CUhlPkGNj65FKVjuW+ig3CmWsMotH+w=;
+        b=I9cO8wnqbBxNpzvE3QOQ3t7+sM+lewEM2MxK744VLD+rROQZ4MMF4ZQxdX2jQ/r4fs
+         WbI5FuJ5IR3c5db5ihqSQ/KqRvfbZFOvygPcsbYir1li2bcZ8erpu1A3P5rFLXW9g251
+         ALqGYD1eQeln6Kwf5czbkH/pqN1muPrgaitWTMuR+KgGwgBS/RYG+FLPvJcJwIUNsu63
+         gw3JiVqVj34fXDCgQy+vk8IJ0UBnX6UrPPRVFx0girtZGKpDlBV2X622WgeXvjRc+9p4
+         CV1pn5j7OWmJ8SYMw3whSGNWZ7Z7DnNUcHjbuYlKbCnx+JxNga9p4/KI3CHSct/IunGQ
+         JYNA==
+X-Gm-Message-State: APuU4Z8xGO2B1Ehj3+US0IoyoHWU2uaWH4PMwhA4XhrrhqQHDclCSwe/
+	vvtPKvrkEXVieJ3g9118IyuQhvR0fzP+lC8BWfgSw7VgsbEjEvJF4vDtt9+T4NxownT+z34eP28
+	irlAxAMEyPDlKgQ==
+X-Received: from ilnt16.prod.google.com ([2002:a92:dc10:0:b0:549:da41:90bc])
+ (user=jmattson job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:c2aa:b0:55c:928:6a0f with SMTP id 5614622812f47-57fc6386640mr317257b6e.52.1796929584030;
+ Thu, 10 Dec 2026 11:06:24 -0800 (PST)
+Date: Thu, 10 Dec 2026 11:06:15 -0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -58,71 +74,48 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261207180843.920630-1-yosry@kernel.org> <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
- <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com>
- <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal> <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
- <axrzv-nJrtZIxGQg@seanjc-mac.roam.internal>
-In-Reply-To: <axrzv-nJrtZIxGQg@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 10 Dec 2026 10:55:39 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zMX4WEjYGQq9zFMmyv68vO6FYNUViwAbCPv+FPh17nNCQ@mail.gmail.com>
-X-Gm-Features: Aa3M54r9mP73ucME0kDc2AEsOiMBj8OUfcHzeV3_lyM1YKEJp3wDL3NTatp5Jk8
-Message-ID: <CAO9r8zMX4WEjYGQq9zFMmyv68vO6FYNUViwAbCPv+FPh17nNCQ@mail.gmail.com>
-Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
- and VM migration
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
-	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210190615.1152287-1-jmattson@google.com>
+Subject: [PATCH] KVM: x86/mmu: Use _sptep_ parameter in for_each_rmap_spte_lockless()
+From: Jim Mattson <jmattson@google.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Jim Mattson <jmattson@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 10:47=E2=80=AFAM Sean Christopherson <seanjc@google=
-.com> wrote:
->
-> On Thu, Dec 10, 2026, Yosry Ahmed wrote:
-> > On Thu, Dec 10, 2026 at 9:26=E2=80=AFAM Sean Christopherson <seanjc@goo=
-gle.com> wrote:
-> > > > at me for how awful I am for clearing sev_vmcbs[] redundantly for
-> > > > every single vCPU being destroyed. I thought about it for a bit, an=
-d
-> > > > naturally made the decision that you wouldn't agree with (as usual)=
-.
-> > > >
-> > > > It is an optimization, but it fixes a "regression" introduced by th=
-is
-> > > > patch, which is why I didn't add it separately. Previously
-> > > > sev_asid_free() was called once per VM and cleared sev->vmcbs[asid]=
- on
-> > > > all pCPUs.
-> > >
-> > > > Now, it's called on every vCPU destruction
-> > >
-> > > Why?  I don't understand why the fix isn't:
-> >
-> > I think there's a window where the VMCB is freed but sev_vmcbs[]
-> > didn't clear the pointer yet, and if the freed page is re-allocated as
-> > a VMCB it can miss an ASID flush in the meantime. This can only happen
-> > if the ASID is the same, so potentially with mirroring or something
-> > like that. Maybe VM#1 is mirrored by VM#2, VM#1 gets destroyed while
-> > VM#2 is being mirrored again? I don't understand SEV enough to know
-> > what is possible. I do it on vCPU freed because that's when the VMCB
-> > is freed and can be reused.
-> >
-> > New mirrors should flush on the first VMRUN as last_vmentry_cpu =3D -1,
-> > and new migrations should be handled by the new call in
-> > sev_migrate_from(). So maybe it's safe to just do it once in
-> > sev_vm_destroy().
->
-> Oh.  I see.  The issue is that mirror VMs don't own the ASID and so the A=
-SID
-> (owned by the VM  being mirrored) can outlive vCPUs.  The flaw with hooki=
-ng
-> .vm_destroy() is that it runs after vCPUs are destroyed.
->
-> Hook .vm_pre_destroy() and nuke the ASID there, problem solved.
+Pass the macro parameter _sptep_ to mmu_spte_get_lockless() instead of
+hardcoding the identifier "sptep".
 
-I didn't know we had that, that's neat. I had convinced myself that
-it's fine to leave them dangling between vCPU destruction and VM
-destruction, but this much better. Thanks!
+This currently compiles and works only because the sole caller,
+kvm_rmap_age_gfn_range(), happens to name its iterator variable "sptep".
+
+While touching the macro, also move the assignment to _spte_ out of the
+if-condition and into the for-loop condition (matching
+for_each_shadow_entry_lockless()) to satisfy checkpatch.pl.
+
+Fixes: bb6c7749ccee ("KVM: x86/mmu: Add support for lockless walks of rmap SPTEs")
+Signed-off-by: Jim Mattson <jmattson@google.com>
+---
+ arch/x86/kvm/mmu/mmu.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index 842945fb18d2..3c43a5b563a2 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -1349,8 +1349,9 @@ static u64 *rmap_get_next(struct rmap_iterator *iter)
+ 
+ #define for_each_rmap_spte_lockless(_rmap_val_, _iter_, _sptep_, _spte_)	\
+ 	for (_sptep_ = __rmap_get_first(_rmap_val_, _iter_);			\
+-	     _sptep_; _sptep_ = rmap_get_next(_iter_))				\
+-		if (is_shadow_present_pte(_spte_ = mmu_spte_get_lockless(sptep)))
++	     _sptep_ && ({ _spte_ = mmu_spte_get_lockless(_sptep_); 1; });	\
++	     _sptep_ = rmap_get_next(_iter_))					\
++		if (is_shadow_present_pte(_spte_))
+ 
+ static void drop_spte(struct kvm *kvm, u64 *sptep)
+ {
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
