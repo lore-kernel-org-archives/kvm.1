@@ -1,74 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918575;
-	b=q9CSmPgTHInMPE9eS9mKRZ4vJ0Ss0q4S6U+x/9NPRc6YcgCZXkhVDN3OW2EPyeSm0qqs
-	 G3XC04b6LcSnzYWvJeOjNC8198KNdROa0AHFSWqo2cNK8dIO8leBFt95cYdOgovtzJuuF
-	 uUxl4M1AEnF6iKFROOof8xYGWqTzhE+DTvkz5blfMZsmgHO6LsOG4ph5Egn0AoNXbQlEP
-	 h7Dva57t3ac7mw/nxQeOgO8iMYX6Nm97tDbgGY+SxGJYzJanUdaPTlHBG83HwOqGmuuQs
-	 v6ikEpa3LorX5+/88jc69JqS/2Pba8xWC7WuN0xM80CoLLmrZyn8oJnLRmSBjcXdz+A==
+	t=1796919014;
+	b=HCIPu0howDWnD2tbvoG2s4OKSJa9OkVEEShPvtu9ZIpi9mvEjbZJpkzk5k6IgJGe7mG9
+	 nfNUf9oN4gaRHafc5lceFHrle/Dzz25g/5AOCkRmrDo1kEINeCtFZ/CQQz8Praiui9RoM
+	 +UYcRsqrf7hE0fipxp5GKZeSc2soL2S4q8tpXsJMFY1n710tf/dPjAhNsWxcEI4twq+3J
+	 lFB2XYLQ8d/s1jBDqOsbev2hhvFP9bRHu8N5U+hxsaQ3L2qvty+URQHpFxjqEzonO0HbU
+	 9Vh0h0Y/s2SjaaG5obGr9SoE6P1UX2yV8FGyNRp9I+a9gsRHtI1xCIOPavtabZurmiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918575;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=CrNxTPAz+sV/9X9+cbDgcPyawHcIbzUe1KVpfVKL+Hg=;
-	b=EbwLaekaLcah/09XFqSfDsy+L6MNaylQtDjeEi6XJ6sOiBdj5/os8/DV56UfxZo6rnL6
-	 rhy6mluJhqHhVZW4w31+H6biobQXM7Clu+GNSj1+bamRDAa3JKKOawW2TR6cAUULFmAsS
-	 MgZUSmkgNp4Bfne4gDhw3/wQYapQXUTXLhNQ7sDbfGJac+W0BW9nniJaDmceuWMntO67s
-	 tmidVpbsnVouhkPdPss6lJQQ6IM8RBsb8G6TT5S4K0qQFI2rO/83La2GPpZGnonG9rfOa
-	 8WoluU1AhccBjoSVnAExQ3921pV2co5YO+xcOUu1SD/tmfRntdgFM+PYGlDzKGJkflQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919014;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=e6LhQZNZhNWDf722fZCC8UPcrYeGr9NW8VlWDkYXMkE=;
+	b=JyFRkApCIm7bV/GaEa+uwA7Km7qSY5NfdBgXOEXyc8oNEDL6yHoDW9xJGjQVj8ObXxEY
+	 8vr5ZP7J3AjA+p8Eu2Qe8SgclzkvLmDOjssJr8Fu/8z/OSLrAXyChmCINW8ZU97YMHuHV
+	 z80/FX9S8Sfg+jyvmDjmyOxKwRP2Ztfc95Ksc4cbHTJUyEfLIp8zm4DFmnLUMEhh9qL1b
+	 PJsyVJlv2a062e3Jzuf/aFRbLMyHIM8/+tB83ynhI6d26eW3CVG4gd+9plHNGPjbHEMgY
+	 4sJszRwPbdccV9FIvB2lVhj48sDAwal7mxvxHVq6d6ew7s8p6dnOgGYx83SL9OqFcbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Sgb4Q8/V";
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20EB9606A31D
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 16:02:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20EB9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AjPuFhmq;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4A30606A31A
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 16:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4A30606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sgb4Q8/V
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b4139b7abcso2051355a91.3
-        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 08:02:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796918573; x=1797523373; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CrNxTPAz+sV/9X9+cbDgcPyawHcIbzUe1KVpfVKL+Hg=;
-        b=Sgb4Q8/VVXfgtqWktYA3iTKgbh/qM8JYeJVr3X70fCXe/0tWuYahinX9r9krX4K3XA
-         /A+f8+C/C08LnNWEVhyZlz8Mdiwo/GhinwkAI4X1/wpICQCD1Luv6ixsPr3OWPsxtRmk
-         3h7R2vIU0knPv+Um1uf96UCBHZrFK3kEdMN2TKVJUadmyRYP5PmxnnWp/f1e/YmEHHqU
-         qhOipruI7JkFNH84gpUr7lCu+Za4j9Syd2AzGRSUYvmIN/yqWV7RAl+fv21udBvuv5Uk
-         VdE1qwbbXHixN1MPf1i02yov2bsYPAWICceaTLBzL9+NlDBe1gVv3YSGxLA83no/OUtR
-         ZMTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918573; x=1797523373;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CrNxTPAz+sV/9X9+cbDgcPyawHcIbzUe1KVpfVKL+Hg=;
-        b=dhj3A1ov7MloMmUERLAfupR5Bidv3sq2zidf2jSVDou5focmIAbhHnw7ndiBQ7EtAx
-         CfxLvli6xJEkk32QscX78DrSpfGX2aNaO4q3WTcj1kEDnUP8IjQf/3335zlc4mM+Geje
-         PxFaUIP0pYjdGKddxxVRyYgRQNnHF3ROLiPuyrOzU1ZCZ2gf01RTr0cXgJfbBZWVNAmD
-         MaX7GJQJXQS5VqZFcZ3ltGvt9iMkOfMIFL+OF5u3Mg6RuUuAy0zEWSssTZ0Yz7wpeeTS
-         +kDXJzoi15LiA8ytHUi99It92sgpT6mTKpUWFsSQS0+Uyum4xVv5s8G9+O3kDyWiVPY/
-         Wjrg==
-X-Forwarded-Encrypted: i=1; AL+hErHH8mnL5PRX/S7ZwLGt3UmEmHGnShXswVrA3GkbXW0tyWVWS5eYSWDutvzvUxts1/x9Ijc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGscF2/kM0lLz3L5L9Mh6HI39mClNus8wuYRmM+e2glKDlhq37u
-	/aIOoXGLPdoSoH/Km+z2FoMRrAy6yZn+G6Phl4bLf58r5kdpu+YO6ezkJLyy4WqpA+f/Oa/VgN8
-	64kssxQ==
-X-Received: from pjua7.prod.google.com ([2002:a17:90a:cb87:b0:3b4:51c7:396f])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4fd0:b0:3b0:9a1b:b708
- with SMTP id 98e67ed59e1d1-3b86f39393dmr6317613a91.62.1796918573330; Thu, 10
- Dec 2026 08:02:53 -0800 (PST)
-Date: Thu, 10 Dec 2026 08:02:52 -0800
-In-Reply-To: <20261207180843.920630-1-yosry@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AjPuFhmq
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 16F5B1476;
+	Thu, 10 Dec 2026 08:10:09 -0800 (PST)
+Received: from [10.0.130.28] (Suzukis-MBP.cambridge.arm.com [10.0.130.28])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 831AC3F632;
+	Thu, 10 Dec 2026 08:10:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796919011; bh=cxeSjybCneCAh+nm/4ko74xn66BbEa5RUNp87ivKo9I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=AjPuFhmqeM2RISvPquETRWAYVka14jZhfAsdcj5Qhhm/TS/A/+pn40TgxvjFzx4GU
+	 bT6F/RlgAd6TbCHYj0TZw40Xz8/5jd0E88x12ntu4pgqDIedc6Wc7rMlJgnE8CkIJS
+	 kzQFi/BN/OKQWOnStL+dwzcBBfUSBtcMGZxw5IcQ=
+Message-ID: <37432847-bd49-4271-a8aa-b72b25c00a4e@arm.com>
+Date: Thu, 10 Dec 2026 16:10:09 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,88 +52,142 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207180843.920630-1-yosry@kernel.org>
-Message-ID: <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
-Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
- and VM migration
-From: Sean Christopherson <seanjc@google.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
-	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 05/11] KVM: arm64: CCA: Add Realm RTT mapping and
+ invalidation helpers
+Content-Language: en-GB
+To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
+ kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-6-steven.price@arm.com>
+ <sashiko-outbox-260910@kernel.org>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <sashiko-outbox-260910@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026, Yosry Ahmed wrote:
-> Clear per-CPU VMCB pointers for an ASID in sev_vmcbs[] when a vCPU is
-> freed or when an SEV VM is migrated, not just when freeing an ASID.
+On 10/12/2026 11:30, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] KVM: arm64: undelegate_range_desc() does not pin pages or
+>    retry on failure
+> - [Low] KVM: arm64: question on RMI_ERROR_RTT handling in
+>    realm_create_rtt_levels()
+> --
 > 
-> SEV tracks last used VMCB per ASID per pCPU in sev_vmcbs[], to flush the
-> ASID when switching vCPUs from the same VM on the same pCPU (as they all
-> use the same ASID).  When an SEV VM is destroyed, sev_asid_free() frees
-> the ASID and clears all the VMCB pointers in sev_vmcbs[] on all pCPUs.
+> commit f92fcb86c7bc271e2ccca23700313a3b3e8e992f
+> Author: Steven Price <steven.price@arm.com>
 > 
-> However, when an SEV VM is mirrored (via
-> KVM_CAP_VM_COPY_ENC_CONTEXT_FROM) or migrated (via
-> KVM_CAP_VM_MOVE_ENC_CONTEXT_FROM), the VMCBs can be freed but not the
-> ASID. This leaves dangling pointers to freed VMCBs in sev_vmcbs[]. If
-> the same freed page is re-allocated as a VMCB, the tracking could miss
-> that the ASID is now used for a new vCPU, leading to a new VM using
-> stale TLB entries of an old one.
+> KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
 > 
-> Refactor clearing sev_vmcbs[] for a specific ASID out of
-> sev_asid_free(), and call it in the vCPU teardown path. This covers the
-> mirroring case, since the source VM remains alive and attached to the
-> ASID after mirroring, so cleaning up the VMCB pointers can only be done
-> when the mirror VM is destroyed. Note that clearing has to be done for
-> each vCPU destruction, not on VM destruction, as that would leave a
-> window between the VMCB being freed and the dangling pointers being
-> cleared.
+> This commit adds RMI RTT creation and stage-2 unmap helpers for CCA Realms,
+> and moves rmi_addr_block_size_to_bytes() to include/linux/arm-rmi-cmds.h so
+> KVM can share it with the RMM driver.
 > 
-> For the migration case, clear all VMCB pointers for the ASID right away
-> as the ASID is detached from the source VM during migration, so it
-> cannot wait until vCPU destruction.
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index e20d71f5553f3..1f83b8390b280 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+>> @@ -16,6 +16,332 @@ u32 kvm_rmm_ipa_limit(void)
+> 
+> [ ... ]
+> 
+>> +static int realm_create_rtt_levels(struct realm *realm, unsigned long ipa,
+>> +				   int level, int max_level,
+>> +				   struct kvm_mmu_memory_cache *mc)
+>> +{
+>> +	long result;
+>> +	phys_addr_t rtt = PHYS_ADDR_MAX;
+>> +	int ret = 0;
+>> +
+>> +	while (level++ < max_level) {
+>> +		if (rtt == PHYS_ADDR_MAX)
+>> +			rtt = alloc_rtt(mc);
+>> +		if (rtt == PHYS_ADDR_MAX)
+>> +			return -ENOMEM;
+>> +
+>> +		result = realm_rtt_create(realm, ipa, level, rtt);
+>> +		if (result < 0) {
+>> +			ret = result;
+>> +			break;
+>> +		}
+>> +
+>> +		if (RMI_RESULT_STATUS(result) == RMI_ERROR_RTT &&
+>> +		    RMI_RESULT_DATA_LEVEL(result) == level - 1) {
+>> +			/* The RTT already exists, reuse the granule at the next level. */
+>> +			continue;
+>> +		}
+> 
+> [Severity: Low]
+> This question rests on an RMM architectural detail that could not be confirmed
+> from the kernel source: can SMC_RMI_RTT_CREATE at level return RMI_ERROR_RTT
+> with RMI_RESULT_DATA_LEVEL(result) == level - 1 for any RTTE state at
+> level - 1 other than a table entry?
 
-This description and the two separate Fixes strongly suggest this should be two
-patches, not one.
+No. For RTT_CREATE, the only reason why it would fail at the parent
+level is because there is an RTT already. If there was any other
+entry, (invalid or valid), the table would be unfolded to the next
+level with the new RTT installed.
 
-> Since sev_vmcbs[] can now be written/read concurrently from remote CPUs,
-> use READ_ONCE()/WRITE_ONCE() for accesses.
-> 
-> Note that resetting the tracked VMCB pointers is always safe. It can
-> cause extra TLB flushes, but never missing a flush.
-> 
-> Fixes: 54526d1fd593 ("KVM: x86: Support KVM VMs sharing SEV context")
-> Fixes: b56639318bb2 ("KVM: SEV: Add support for SEV intra host migration")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
-> ---
->  arch/x86/kvm/svm/sev.c | 36 ++++++++++++++++++++++++++----------
->  1 file changed, 26 insertions(+), 10 deletions(-)
-> 
-> diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> index f91a477fbbbbb..d71856b8d3235 100644
-> --- a/arch/x86/kvm/svm/sev.c
-> +++ b/arch/x86/kvm/svm/sev.c
-> @@ -320,19 +320,30 @@ static unsigned int sev_get_asid(struct kvm *kvm)
->  	return to_kvm_sev_info(kvm)->asid;
->  }
->  
-> -static void sev_asid_free(struct kvm_sev_info *sev)
-> +static void __sev_clear_asid_vmcb_tracking(unsigned int asid, struct vmcb *vmcb)
->  {
->  	struct svm_cpu_data *sd;
->  	int cpu;
->  
-> +	for_each_possible_cpu(cpu) {
-> +		sd = per_cpu_ptr(&svm_data, cpu);
-> +		if (!vmcb || READ_ONCE(sd->sev_vmcbs[asid]) == vmcb)
-> +			WRITE_ONCE(sd->sev_vmcbs[asid], NULL);
 
-Doesn't this need to be an atomic RMW?  If the assertion it that there can be
-concurrent writes, then the READ_ONCE() can effectively get a false positive.
-If the "resetting the tracked VMCB pointers is always safe" is asserting that
-clobbering the cache is functionally ok, then plumbing in the @vmcb is a
-performance optimization that can and should go on top, especially since it
-sounds like that code is buggy.  Or we can just drop the optimization entirely,
-which honestly probably has my vote.
+> 
+> If so, realm_create_rtt_levels() skips creation, frees the unused granule, and
+> returns 0.  Both realm_unmap_shared_range() and realm_unmap_private_range()
+> then set next_addr = addr and retry the unmap without a retry bound, which
+> would spin indefinitely while holding write_lock(&kvm->mmu_lock).
+> 
+> [ ... ]
+> 
+>> +static void realm_unmap_private_range(struct kvm *kvm, unsigned long start,
+>> +				      unsigned long end, bool may_block,
+>> +				      struct kvm_mmu_memory_cache *mc)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +	unsigned long next_addr, addr;
+>> +	bool try_topup = may_block;
+>> +	long ret;
+>> +
+>> +	for (addr = start; addr < end; addr = next_addr) {
+>> +		unsigned long out_range;
+>> +		unsigned long flags = RMI_ADDR_TYPE_SINGLE;
+>> +		/* TODO: Optimise using RMI_ADDR_TYPE_LIST */
+>> +
+>> +		ret = rmi_rtt_data_unmap(realm->rd_phys, addr, end, flags, 0,
+>> +					 &next_addr, &out_range, NULL);
+>> +		if (WARN_ON(ret < 0))
+>> +			return;
+>> +
+>> +		switch (RMI_RESULT_STATUS(ret)) {
+>> +		case RMI_SUCCESS:
+>> +			ret = undelegate_range_desc(out_range);
+>> +			WARN_ON(ret);
+>> +			break;
+> 
+> [Severity: Medium]
+> Does this leave still-delegated pages unpinned when undelegate_range_desc()
+> fails?
+> 
+> rmi_smccc_invoke() only retries RMI_BLOCKED twice before returning it, and
+> rmi_undelegate_range() stops on any non-RMI_SUCCESS result expecting the
+> caller to leak pages that cannot be undelegated.
+> 
+
+This is not possible as the "unmap" is done under the write_lock mmu and
+serialises all unmap and "map" requests. So, we must not see
+RMI_BLOCKED.
+
+> Because this path only logs WARN_ON(ret) and kvm_realm_unmap_range_filter()
+> returns void, callers such as kvm_gmem_punch_hole() immediately free those
+> still-delegated folios back to the Normal-world page allocator.  Any later
+> host access to them will trigger a fatal Granule Protection Fault.
+> 
+> Should undelegate_range_desc() retry RMI_BLOCKED or pin the affected pages
+> with get_page() on failure, matching rmi_free_delegated_page()?
+
+When the "unmap" succeeds we should be able to UNDELEGATE the pages
+back. But as a safe measure, we should pin the pages on failure
+to undelegate.
+
+Suzuki
