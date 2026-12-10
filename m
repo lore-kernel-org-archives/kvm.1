@@ -1,139 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=198.175.65.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796865014;
-	b=Ckzze2+gfVmw6+/yljzSFv8EcDQ2X3wJLN3+By+hO4YTTgnPRawV8QzvX49A4fwDPDla
-	 TqtMDZgLKtOxC5NTMhVN+iXIG7HWJ+IA1vixasUgvrlkBWRFzKUVH/DuXA/8YAcZ5U/c+
-	 cdHhpnKI3TeFcIWW8qPG+RHXOAF2ouciWrxTVmWnnvizpesgDwXOKtxIxVr1LhBxMACWQ
-	 LBwt0VbHelwhWqz3Yt2cHCMbX3TQbMCl0qvCmbR83hhTwyroYB89ZjgDkIMTtzjz+eTqH
-	 sF2XZdWoDmZLxTszMqkdtCrrQMCLD0KrM1+gqnViIQ/XcKIKiWk9mUpIEc3/s0XzauQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796865014;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=FefDpM6ZJQY3x7j+KQfrTKcqh0Hdu7UJ1WZj92MJXsU=;
-	b=MqM9naG/XPSk97IEsxpIoYf2/LKxkzzT7oKfShd5JpTEOzi7N8ZmRVy2qNCx3kPOm6vk
-	 yEOMXGjMFAhxjWO+mFT6F/GF2GOzl7sqdTOIqV14sG0vQboQFT3jr0kx9mpzHufPpTanB
-	 E5Yv89cCXINJwyvl1utVes1NqDw8gTR4EMlO0H4LEqSORYjaKx97DjdzBjn7hm0kTcfg/
-	 C5Y2/17hCGam4JIdiA2sEHlWQ4H7GyQ4XhBEMOLbQWiy0FoFTP5Limn7f+5Io0XklxE5A
-	 ymGmcZZ9m42eAe0zXzic5NrgQvWfETepcFnqYhKGr3Su/CFkmquxXg8EQYWAOR28sdQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SXciqp37;
-	arc=fail smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796869956;
+	b=YmfNaoJNBS80Rgt+Rv97BjiGxI6/62OEY39qLBMA4H90aHUNm0VBqlKWGmvhxOJ1vzSu
+	 WIz5InWUUrCS7AaPBtvtEpNJQ4GMq6Ej47/VwzmypaDf/zu7R8N6iKMt7kgUfmGzDgnEA
+	 /oPPXUWzhPiselxgungjD7zLbLEsQWK3ppL3IpYHRVRuPWEmCsUIFglv29K0oUbVBPycv
+	 FCiCmHObXLrIzNgDWcR9Q2Ybd3/wghEw+VjhahdjzJpyUO1x+BT3Zi8mq7JSUD4TcmnjI
+	 oYAWdPnr14M3z47wWVv3JonKB23hdsMWkZSYjKvcBSSExEJbL7O2ji3BNrOImmYIeVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869956;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=9mf7x3QD9VnSBcAF9+VBMeJInvG8JIJMfOXWVkL1mnc=;
+	b=sH0bQOu9VPduSF6zVfMtzYotqZpLQjyhLCq1cLpkd3fvge9cCiXTSR5tdEPicmG9aXJP
+	 SLxJQnc3TtOPAqKh8ZYQM35SFVOLsRW0ok3rPRaTAp35NVBB1rhmpp4SMelDiYVQ2hnl5
+	 3ewutSqQ09/taT/GA0xk2B/UdqyQIpn1EN0how3azwyoixNiuKrcOlyLQH37osC00eYMR
+	 obZPYY872d9tl2zWPpPezi9XrL72JCJ0CwXphkC2jODjnzx1mI1qLhbL/elIPb58vkKX1
+	 TzUBzEAtZtKgiN4q9dhBlrDyeXRx9oMNZpSUtsYwh1Nv/p/1on7R9Yfxt3B8sRp4kQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=huawei.com;
+	spf=pass smtp.mailfrom=h-partners.com;
+	dkim=pass header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=kaa3+YXN;
+	arc=none smtp.remote-ip=113.46.200.223
+Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C20606A323;
-	Thu, 10 Dec 2026 01:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1C20606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C8B6606A329
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 02:32:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C8B6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=h-partners.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SXciqp37
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796865014; x=1828401014;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=FefDpM6ZJQY3x7j+KQfrTKcqh0Hdu7UJ1WZj92MJXsU=;
-  b=SXciqp37aMVZb0ig5qoW9Ypwml0kbNA6CHBoaM6a/i+bYoFyPTk6brF1
-   wClw7z1ukJ4YPiFrlH9SIu5igLr99KDW7cjcHHxNxNLW5PB/3ZHgHCgzy
-   wduFD6Kt3skTzeguRUYXalXKaHGgspd6392AeecbUT8mpgdXDXpxwCaCh
-   rnhdN9mLwV1k2CqTaf6tegP02wA0imcXg/pLCJQ8Qe41ivhLJxVzWgsN+
-   Fjq1PgmzjBTZSL1IKe+zEDA2klANzroVAULIsGZWchxQyUkegkHCZbkHB
-   2z6qaVLxIpmyi/Aa5/pvN7lFeo3xSPy0YbgWityPVvjOw2ewtxY1HMS77
-   w==;
-X-CSE-ConnectionGUID: r2yxoBhxTJqpBTFrgZVJPw==
-X-CSE-MsgGUID: P1cGh+DrTV6mLhvKeZixUQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5793044"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5793044"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 17:10:13 -0800
-X-CSE-ConnectionGUID: aBvwQbRDRyevZqY3Kqrrug==
-X-CSE-MsgGUID: U2qmPTUETSaKqHkNgHdMjA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15569765"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 17:10:13 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 17:10:12 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 17:10:12 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.55)
- by edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 17:10:12 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Xfoc3myqhy45sRSy7fRK4LP0jKXMHcxF73FXeZ3sxiK8vBpq/lFScLY6i3XAwWcD5bnA6wtzS+kUExmm3NKXl4QRkE5jlOuz7748OiRGBw0StlKGQCqz1chsEB+0x7Z3Vf2tphCHWiaw9qZIR69vpZtUKuOvkJC9DPCL2gqRhZaAdYRz2fPjtd77/LMX9gYsPK9yTs+MGWMIuPyHN6Kf5niprN/S2iXIVmtfF3+HWQEc4fI4Y5cIiqnBtYc2M9FMs8XV19P+bM3fDEvbPQnftpogZo/QxXL/Ow4ycYLBypLYSwAGD1rfaUjIClEQTKl4Zu3GM58EFSpsW7nSOR1aHw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FefDpM6ZJQY3x7j+KQfrTKcqh0Hdu7UJ1WZj92MJXsU=;
- b=NGt0IKQUpqHCvSlIaOfjyJnYbnn26hEemqvjE0wXkelPaLr1Nq3eOJ4B2Voxbz7AkDh4JYH+W6Ax5w/O0r69yaOcBxpNQyVqqOr30Xlwr3e436hg0yZ5zN6uJ4NCjYU65fLO2p2sf+9d7cC0/rNMdp4Ju0+zWNzvWCnwDpRxpIEuLdqGWpPNU1+vT6sZ3s+whlMluOL6dyqTROk0XfgOt56oGJats1YLQWHq7flRAWxngiDFfePN1NEgE1X18zxzSX31z2I8pSJ68/nxrmE2Eh4K0/n5i3KnWn60wjFjr2g+Ta62i9yCsDOnys21K1dAvDSpVaewghfiDN5R+wXQIQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8) by PH0PR11MB5190.namprd11.prod.outlook.com
- (2603:10b6:510:3c::24) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 01:10:04 +0000
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd%5]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
- 01:10:04 +0000
-Date: Wed, 9 Dec 2026 17:10:01 -0800
-From: Peter Fang <peter.fang@intel.com>
-To: Nikolay Borisov <nik.borisov@suse.com>
-CC: Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau
-	<kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, "Sean
- Christopherson" <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, "Borislav
- Petkov" <bp@alien8.de>, <x86@kernel.org>, "H. Peter Anvin" <hpa@zytor.com>,
-	<linux-kernel@vger.kernel.org>, <linux-coco@lists.linux.dev>,
-	<kvm@vger.kernel.org>, Xu Yilun <yilun.xu@linux.intel.com>, Jason Gunthorpe
-	<jgg@nvidia.com>, Tony Lindgren <tony.lindgren@linux.intel.com>, Chao Gao
-	<chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>, Binbin Wu
-	<binbin.wu@linux.intel.com>, Sohil Mehta <sohil.mehta@intel.com>, "Adrian
- Hunter" <adrian.hunter@intel.com>, Kishen Maloor <kishen.maloor@intel.com>,
-	Elena Reshetova <elena.reshetova@intel.com>
-Subject: Re: [PATCH v3 1/8] x86/virt/tdx: Add interface to generate a Quote
-Message-ID: <axn76QgLsAWX2p8J@intel.com>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-2-peter.fang@intel.com>
- <02b242bb-088a-42b1-8760-87483a36ecff@suse.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <02b242bb-088a-42b1-8760-87483a36ecff@suse.com>
-X-ClientProxiedBy: SJ0PR13CA0236.namprd13.prod.outlook.com
- (2603:10b6:a03:2c1::31) To CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8)
+	dkim=pass (1024-bit key, unprotected) header.d=h-partners.com header.i=@h-partners.com header.a=rsa-sha256 header.s=dkim header.b=kaa3+YXN
+dkim-signature: v=1; a=rsa-sha256; d=h-partners.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=9mf7x3QD9VnSBcAF9+VBMeJInvG8JIJMfOXWVkL1mnc=;
+	b=kaa3+YXNJ+Mi+PSQBxsA0OHkX0MU8s8iI6myRECDJwd1lP+noYv9Tr03UqV87ky0WatUKczhf
+	dAl/iXwoffRARNPAChlyHCQeuTxKaMNgKTe+Ygl78dwR1GHc/ZEHydUYuFsEzfsx9xJ1OJdme8o
+	p5UsAXCt8WbHNiOcOakK4SU=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jlGsQ4b5GzmV6g;
+	Thu, 10 Dec 2026 10:30:50 +0800 (CST)
+Received: from whupemo200002.china.huawei.com (unknown [7.152.184.22])
+	by mail.maildlp.com (Postfix) with ESMTPS id 03D5A40563;
+	Thu, 10 Dec 2026 10:32:26 +0800 (CST)
+Received: from huawei.com (10.67.174.78) by whupemo200002.china.huawei.com
+ (7.152.184.22) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
+ 2026 10:32:25 +0800
+From: Yi Yang <yiyang13@huawei.com>
+To: <pbonzini@redhat.com>, <seanjc@google.com>, <oupton@kernel.org>
+CC: <kvm@vger.kernel.org>, <lujialin4@huawei.com>, <yiyang13@huawei.com>
+Subject: [PATCH] KVM: debugfs: fix use-after-free in kvm_debugfs_release()
+Date: Thu, 10 Dec 2026 02:14:19 +0000
+Message-ID: <20261210021419.2232406-1-yiyang13@huawei.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -143,93 +67,109 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|PH0PR11MB5190:EE_
-X-MS-Office365-Filtering-Correlation-Id: a8bcac1a-cca1-41d8-7862-08df565a529f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|22082099003|18002099003|261028144727099003|56012099006|261022075727099003|261021121427099003|261026140227099003|261026121527099003|261022105027099003|261102123227099003|10067099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: b58e05H6fiW6M897SxE1PSI3m7OBolTD5J3Wt89XVEijd2c5WR46vmG/Fj2MC1ap2hbHkMDjaCPWbWaM9JooxBORKwWfIWJmZWq/E2sO0ZKuL8ZN1xgZ1mpYIZ1OscwoukD8IgrfGs/dbFKwRF5vnURh5rwCoMXpgWr5/SE9umOYYZMC2+wRNwbzgnoJzlZtVqgxOJYGcSEI/Vkmi4nVXER6hgAO1w+qnitjRqDk16M1WPoh5y2Nryjq6ZSlKkRYzi6IgiMovflQcFfJxAlTihmbFqerAZdbormTvm1rDsOTNrzLQdNGKY3KP4QaqOaUIPA6GNG6OYki6g1wrNVEa1OZRciUY06i6QZ8xcFW02usqhiLOzT7eXQYfvmtbAe04Kb539n1WAzOVET0XHxTZZsZNM00dYZT6fnsMDo0rldyPFPZuAgyDunMmflTjKmF0PIAiJmKGI+o5yi4Fn0WHUVOZ4O7hln2JRZM6BgDpPUoR7ZpKiafi+p6OqVDy+bsmnQSL8KPheJ+Y1ceBUpFy2ZzNj081M9vlghSM58iK+xQ/SViITfCzbRSAN6k4xpASXKec/xSL/2d14Iy6cIC8nFI79njrCrDtakYnit3LESOimTV6w4r75XGYiusp6MrVJDxYO6mCYoqu5OPvrZzL+vYlipxvlbb6XXSrHfd9fg=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(22082099003)(18002099003)(261028144727099003)(56012099006)(261022075727099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022105027099003)(261102123227099003)(10067099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?SC5ZvDuPadXO/t5oYE1s5GbQwUp4iXrHxppyjcMjbAdsn5mCGApFbdFitqaG?=
- =?us-ascii?Q?akG332ngaof/Ykz0VZUFwTMG2FwzKMFmgokwEXPp25ooNn09/RY2+AYdrYMb?=
- =?us-ascii?Q?/ADMrjYZFzsQRIgY9zil0oz/vaPK3Ws8nRWVVsiHUKVqlLUFkwz+OFjI8Ffy?=
- =?us-ascii?Q?pcdkcFnrqX0vTl6npyeHNzUZ1Taa881aqU/SSl6kR6PNFVWoWQnitW7kuJXr?=
- =?us-ascii?Q?XjKgn8fYzNjuZKEslAKO41Ogze+vhx+3RBp4ID+76B9IrZQtUfhIEb5AKdb1?=
- =?us-ascii?Q?fIjyvNhqKDU/7De1tOdGZKfzRB/aSl6J/leB7qHVc8RE+hLwwhNcgvcMu+yn?=
- =?us-ascii?Q?fJSlP3L6ttSZxDRPBKE6tKcqBEAf04KfnpUWfQT33vrwCRUQYRDu1GFtf4uZ?=
- =?us-ascii?Q?6g6hkn5RkSE5XtevEVWzN4+TnEtvmvzkcW5n1DL35Ws34Gc93hLq95tGM9gH?=
- =?us-ascii?Q?P5jsmmNY7xWqH8npJm8tBZgmmAE+Ie1HvZbIRj+9OVj0ysDjNbo0ZHeVaysp?=
- =?us-ascii?Q?bx5EDaHtjQFLP23qcZpXq5P+CDkHOPNIwWFFNjFFgpxV1zGSMJrG66GJ+Mti?=
- =?us-ascii?Q?lic0DqhQctT8Sn2xAwp/364W2vrJMsljD5HOsk3zFdBeHlPOIWKhi34nri2f?=
- =?us-ascii?Q?Pigo59yTAnWuLmH4udvliIJ3X3pSht0uWltyh4+9g/pCHFiYkXcnkX+ZGuWa?=
- =?us-ascii?Q?IMC9Rx1EcsL8sfPs9Gsbp0o88g1LmArcCi/yOT43qu2eUhTHI+a9E3vP7PLI?=
- =?us-ascii?Q?ncO0q+e/EgR1EbzYPiBgKxntrl5hLsoFr+LfzjGGHTiAGRxQLSckuScgWOK5?=
- =?us-ascii?Q?KYzFkRsdVDwDAYvEqP1lV1Db1uu8e5Q5SZgb/TEMXLASyfzT9LM4QfRiTCBO?=
- =?us-ascii?Q?D473KO4Xw3igT/au57PMnsrVH9fCHb3I/mcixHsXNNOk0j+nj3PUhIR9KtAF?=
- =?us-ascii?Q?cUoj2Yu9ABDkECpa2JW4pAfKgzuA9tIblnZWZx/mJvBlhZqcGVCwxlE4NYKT?=
- =?us-ascii?Q?kh536gradmRyoroPtQmrs05xfHPFqIo3uBqcHWT20Saqa7f832oiZKgVonm5?=
- =?us-ascii?Q?M5jS2RzivkZIP1EtddzwfxvOAQq/6jj6cAOlpDQNXpFKpJsGRuuIeVnosDaD?=
- =?us-ascii?Q?9lEOiRCq0OJcFziqGhfwlwDz6Q2Y5WHiom8DxjIdIBTTflTZ9o0YM9/zzd1u?=
- =?us-ascii?Q?dEucmauVL3+i+ykV3TDrhLW0V8dLk0DQkMtRLfL11E/l60+/8qAGVeM6o0uT?=
- =?us-ascii?Q?yZz/id+HBoFnyG5an4C3+LsRu9Gr14mbAUJQhX0IdlTqGrSfiqXmhw8FKm/N?=
- =?us-ascii?Q?zxZL6Pwi/C3ZGAzVz01T1F0plvGH49nQDH1BH19ciLBU2VWGI9PN/rviwY7R?=
- =?us-ascii?Q?kVwU54d95ETHr0nUxaYmRMtmykfPbLnjtxP2qX6h1gO+xAvByHTZjBG4T1dR?=
- =?us-ascii?Q?lhPKFb5jOuwDtI/cYOPpqlIQQ4ABzcSR0hVF29qvtHV6DGLN/kzg3nf4Fj/1?=
- =?us-ascii?Q?LqOq0lmD3cHFNBAj6xwcbyyV5QTfOZFEbbtHsNuTU7zgCxkuYStYFfC3AfY7?=
- =?us-ascii?Q?r+vDD95Omb0739G2XnXep4aj9wZkkg7lwQ092WO8cKAdquGpelSyUTNvsZPA?=
- =?us-ascii?Q?NvAVoR0gzTAJoJII+iLgIS5Fdc6trC4+NbdAgyFmVzfIk/PLP6jkn+C4vlZk?=
- =?us-ascii?Q?RsIKA8aFdWdufFtOTr2gtpbORDtZ4KUYutFGw20BD2SEFKT/6Ef5rS8nXr/5?=
- =?us-ascii?Q?7YTdpEGijQ=3D=3D?=
-X-Exchange-RoutingPolicyChecked: G9ib2uikERq6AoANsBgm+HzFpfzhOx8vq/xg1r9NG7WBr2R59mTHVX8RJeTnbyHRxtplvyMf59wrDVhHDaNuE9b7V1Xcw2qA5vJImSTJncUAyLSsArPeIRiab5r1RpKq1DRAgmQbUKJLzWWxATHEg8DucJ6LumH6fYu1abMlfqVGjO2g4WTZH6t/LXF78oQ6Y8uI4l8Efhmm5e7afazGOsQMUcPbA2jfOn/Z9Sb/QyRP66pPx1ZxfUQXq9eJorIDmhyOsIReuCh/v6xQ8TtlZKdnXhYKhARZNqncNwcwVnUbyae5vsfRkLIhN7+C/fWBpFOqqMjurj3qmgLzEm8JxQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: a8bcac1a-cca1-41d8-7862-08df565a529f
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 01:10:04.4134
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6Su5Ar9ydZ5naxeuKtsEv8CeU6mVtQgaxH0/zM5vucLNJx2JL/epr9yYQ30b8g4eYrBROWXkZrnW7fB4lI7gag==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB5190
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ whupemo200002.china.huawei.com (7.152.184.22)
 
-On Wed, Dec 09, 2026 at 04:40:39PM +0200, Nikolay Borisov wrote:
-> > +
-> > +	/* Populate the linked list. Allocate new nodes as needed. */
-> > +	for (int i = 0, pages = 0; pages < num_quote_pages;
-> > +	     i = (i + 1) % HPAS_PER_NODE) {
-> > +		if (i == HPAS_PER_NODE - 1) {
-> > +			u64 *new_node = kmalloc(PAGE_SIZE, GFP_KERNEL);
-> > +
-> > +			if (!new_node) {
-> > +				ret = -ENOMEM;
-> > +				goto out_free_nodes;
-> > +			}
-> > +
-> > +			/* Write the 'next' pointer. */
-> > +			node_entry[i] = __pa(new_node);
-> > +			node_entry = new_node;
-> > +			num_nodes++;
-> > +			continue;
-> > +		}
-> 
-> 
-> According to the spec if there are no more linked entries then the last
-> entry must contain NULL_PA(-1) this is currently misssing from this code. So
-> even if you make the LLM fix it or use the version I provided the NULL_PA
-> handling must be added, because otherwise the TDX module might go off the
-> rails.
+kvm_create_vm_debugfs() allocates each kvm_stat_data and publishes it with
+debugfs_create_file() in the same loop.  A published file can be opened
+right away, and its inode->i_private then points at that stat_data, so if a
+later kzalloc() fails the error path frees objects that userspace already
+holds a reference to.  debugfs calls ->release() unconditionally, so
+closing such a file dereferences freed memory in kvm_debugfs_release():
 
-Yeah, my previous versions were more conservative about this so this
-used to write NULL_PA to all the unused entries. The ABI spec [1] also
-says the length can be supplied separately and the TDX module will know
-how to walk the list. So in this version I just let the module do the
-right thing since the length is provided in R11.
+  BUG: KASAN: slab-use-after-free in kvm_debugfs_release+0x110/0x114
+  Read of size 8 at addr ffff00000fab1bc0 by task repro/69
 
-[1] Intel TDX Module ABI specification, Section "Physical Memory
-    Management Types"
+  Call trace:
+   kvm_debugfs_release+0x110/0x114
+   full_proxy_release+0x94/0x124
+   __fput+0x280/0x8b8
+   __arm64_sys_close+0x70/0xc0
 
-> 
-> <snip>
+  Allocated by task 68:
+   __kmalloc_cache_noprof+0x16c/0x3e0
+   kvm_dev_ioctl+0xedc/0x12d0
+
+  Freed by task 68:
+   kfree+0x124/0x418
+   kvm_destroy_vm_debugfs+0x108/0x1c4
+   kvm_dev_ioctl+0xb24/0x12d0
+
+  The buggy address belongs to the object at ffff00000fab1bc0
+   which belongs to the cache kmalloc-cg-32 of size 32
+
+kvm_get_kvm_safe() only protects the struct kvm, and debugfs_file_get()
+only covers ->open(), never an already open file's ->release().
+
+Allocate every stat_data up front and only publish it once all of the
+allocations have succeeded, so that every failure point precedes any
+publication.
+
+As a defense-in-depth measure, also clear ->debugfs_dentry and
+->debugfs_stat_data on teardown, so that an accidental repeated call
+cannot free the same objects twice.
+
+Fixes: b74ed7a68ec1 ("KVM: Actually create debugfs in kvm_create_vm()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yi Yang <yiyang13@huawei.com>
+---
+ virt/kvm/kvm_main.c | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index be9f4cc6e2ed..b0075aaeefa6 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -1018,11 +1018,15 @@ static void kvm_destroy_vm_debugfs(struct kvm *kvm)
+ 		return;
+ 
+ 	debugfs_remove_recursive(kvm->debugfs_dentry);
++	kvm->debugfs_dentry = ERR_PTR(-ENOENT);
+ 
+ 	if (kvm->debugfs_stat_data) {
+-		for (i = 0; i < kvm_debugfs_num_entries; i++)
++		for (i = 0; i < kvm_debugfs_num_entries; i++) {
+ 			kfree(kvm->debugfs_stat_data[i]);
++			kvm->debugfs_stat_data[i] = NULL;
++		}
+ 		kfree(kvm->debugfs_stat_data);
++		kvm->debugfs_stat_data = NULL;
+ 	}
+ }
+ 
+@@ -1071,9 +1075,6 @@ static int kvm_create_vm_debugfs(struct kvm *kvm, const char *fdname)
+ 		stat_data->desc = pdesc;
+ 		stat_data->kind = KVM_STAT_VM;
+ 		kvm->debugfs_stat_data[i] = stat_data;
+-		debugfs_create_file(pdesc->name, kvm_stats_debugfs_mode(pdesc),
+-				    kvm->debugfs_dentry, stat_data,
+-				    &stat_fops_per_vm);
+ 	}
+ 
+ 	for (i = 0; i < kvm_vcpu_stats_header.num_desc; ++i) {
+@@ -1086,7 +1087,19 @@ static int kvm_create_vm_debugfs(struct kvm *kvm, const char *fdname)
+ 		stat_data->desc = pdesc;
+ 		stat_data->kind = KVM_STAT_VCPU;
+ 		kvm->debugfs_stat_data[i + kvm_vm_stats_header.num_desc] = stat_data;
+-		debugfs_create_file(pdesc->name, kvm_stats_debugfs_mode(pdesc),
++	}
++
++	/*
++	 * Everything below this point must not fail.  debugfs_create_file()
++	 * publishes stat_data to userspace through inode->i_private, so once
++	 * the first file exists a later failure would have to free an object
++	 * that an already open file still points at -- kvm_debugfs_release()
++	 * would then dereference freed memory.
++	 */
++	for (i = 0; i < kvm_debugfs_num_entries; i++) {
++		stat_data = kvm->debugfs_stat_data[i];
++		debugfs_create_file(stat_data->desc->name,
++				    kvm_stats_debugfs_mode(stat_data->desc),
+ 				    kvm->debugfs_dentry, stat_data,
+ 				    &stat_fops_per_vm);
+ 	}
+-- 
+2.25.1
+
