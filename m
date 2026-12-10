@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923584;
-	b=ualwF1xrilIOK5CNW3Yp6t3hTb4DLDiS+jilkahJtDyisosAohXPbxZ/ESN6gmsgBT0M
-	 4H1a0110SdVMAxtmT12WuIDYlAnPdkt8ii4//m/Ea/noT4cerWlXu0P4BoQixXr6kPMNk
-	 KBDrbl2uEcEoI6P625aM/CdOtnD4x8PLs1jrggNu/7fu6XtP25Pz/XRdBRD6j/RFLJN3d
-	 1e7EEvV0XYz5K+nyGCGcZ5eEhtu80oveYD8feCyM542XFtT5xEcIfN9rL5AQx9g92kWVo
-	 MafNX4AgD6D2ZhLiZIRPR2sWPZCrQD2AmfAZf53v67YCTEcang2T8dFUoEpZa14MsQQ==
+	t=1796923821;
+	b=YnpnTj9p4MW6MYr+fIVgAcCAY6mIxhErcabYi5unpsr8DAwso515Zkm61qnEOQ8SyuPL
+	 JQeOn6iEHNQSFBgRNuOHQ3f5n1A4H5juulhYyjQRtao5GgXsVcyEg3/XQe7stuQepvlTj
+	 vY8CPekdW7EL1yiLeNO1DsOSQz91C79stRHowKuaT2XM76rGeEu9Vr8dHU4EsyLk/ADbn
+	 6NFenMOCnL2hZiXsMVH2tpvVGly83gNGLbN4BscXEKpQOORXL02tpZytS5z4i8prxAttW
+	 c1mB4Z0BHpTSP8gL/myFCKJkEKJ1Lxzk5U2wLnL+wA1cZxgriVMyJV0hxjAloY26UJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923584;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=QQNUAoWK5dLO4rhZIvIzAn6vQUAR5hM+T0uzz3RC/So=;
-	b=c/DyLcxaC5Ar8IN1/Ys9VXxisLNZLLxK1Moc35FX325IumS4CKIzix6D2m3edFSNTlqB
-	 mL4/aR9FpTeAB+824e6K/v9OJDlo3GUrn5H83VnGQNkdR+mtr4men35xZ385CYg4moetP
-	 X1DB0MfpV963yzQsISp027eSG2ehe7aJ08vooD/+8hQmOv5pXTi/gh/OvPoTPCqItlT3z
-	 iazWW4/jD1ZSoGaue/OFgJ3a2QG5cnadj63EyBFtpzd9sE3Nrl7EcdCpSi6ikl9VKKkU8
-	 vuoeLEAzP0RD3P0jAED3sDthPCTsqqTWsWVyEvD9LlnXBERs09O6KVFnDxuTHxwJJnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923821;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2GpLV+H3cl8gbmSAysrdSSh4SkCWMisnYN5VPfnKWvY=;
+	b=UsPvOJaQd+MO05Xt3QHnOz9ABSwMdFlz4vIvHCZ7+ZdcBeBgysYvVg8k6eAgq3WwYylT
+	 OMQTi0B+X9CiJbi2ZbQ729cUhyHoYd/TkpkzEHBxlL9HvbuHmz8hflZO4e8nehxnnC534
+	 jtex84SkUWczrZVWqmrMlLDR9esYtRcwRO8O8Q9+asaxyhY6n4JVWU3Q7PpSDZ89F+U9f
+	 AmUR+LUy41aB6opHEx71gmsWXepie9QcRSTTH8d6M+3tkECUjOP5/++s5ooZjCKMfa3az
+	 bHJua672VxLgePcrshBWmlIdcjlWeyYtcE9Px8dg+kPPBOlnAa2psCSyKS+jKsrcbaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KELtespi;
-	arc=none smtp.remote-ip=209.85.215.197
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLGOAUzt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32915606A687
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 17:26:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32915606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881DC606A31D;
+	Thu, 10 Dec 2026 17:30:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KELtespi
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce0f6cf2a01so60458a12.1
-        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 09:26:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796923583; x=1797528383; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QQNUAoWK5dLO4rhZIvIzAn6vQUAR5hM+T0uzz3RC/So=;
-        b=KELtespiIi/V765Joelqds4scV03ifLT2RosD3STHRfEqbY0eyeY9yGHzSEeYRbb0Y
-         JyHhowwhQACb6lS07m5ydaPwtkKomDKyspaj/+X/upWp96ovJI8O49uOpGsTdYEw1oHw
-         /xunK07umjC/eCxoAucSSYmZK/lhXplueMJE9ELZ/p8n3OPvz7cQ/ukmqii+1GgyRKI8
-         FA3YHKW6NNhxIYfz+K/zH0RkhZd/oF518wlofRwaXBcUzgmar5Edc+/tH9eJMIw4Itgm
-         9C8kdPS57MQwvY6PvILuldglaXly7j3QdUqzE1msSydhxKlfIocQM6eOScGBmQQsVVYt
-         ca5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796923583; x=1797528383;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QQNUAoWK5dLO4rhZIvIzAn6vQUAR5hM+T0uzz3RC/So=;
-        b=JMREsjX8e/K1ClmCL4GUe1UtmWFcqfg0yP7qxEUN87doqHUFAC1j1hpEvUrbKQYxiI
-         lRsx5RXDFzpVz1pgwcH4Q1Hh1QC8ee/Qa/K6f5LXVa7/pSiaK5DkSLCwKclucap+hb9f
-         5Seiy71ners8Y0xrdcVjZTLpkzLrJMmewOMRoNGJKobYtS6d3aVY1T7par2afgE+fCyl
-         Fa4u3ZO6bEvLP348IltfRD8bxhsZmjZUVxFAZOV6J0dKzUokJY9oOgg9fJTF6sbo5cTT
-         W0ZsUY5c9pJZebauupvY0Z1qbHy4TrQmOeQ9R162Jv+2KU2Z96xU/saFvxQi5KeIvyHj
-         TU4g==
-X-Forwarded-Encrypted: i=1; AL+hErEILZ/3ip77uPYLlx6OoRro9j5O6TCTyIgwxsOz5BD1KaQP/T7ePNj+MjvEG4PZe1YItKc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+0oK/rSO35RR+17qSt4e62wzNMBrqM/qVK8eF8OS6j1VUwmyvN
-	OQS3YmrY8qFo8B7GWBuH4j/cGwlQnZi8KguL+BmNkz7Jl2BplzSBKTjvLfLk2SJ8T+BRoMQfwC/
-	DY0qqwA==
-X-Received: from pgckw2-n1.prod.google.com ([2002:a05:6a02:8d02:10b0:ce1:4595:4071])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:7f94:b0:3f9:da1e:970b
- with SMTP id adf61e73a8af0-41c5c7a22c6mr7929747637.52.1796923582291; Thu, 10
- Dec 2026 09:26:22 -0800 (PST)
-Date: Thu, 10 Dec 2026 09:26:21 -0800
-In-Reply-To: <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLGOAUzt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCEAF1F00936;
+	Thu, 10 Dec 2026 17:30:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796923821;
+	bh=2GpLV+H3cl8gbmSAysrdSSh4SkCWMisnYN5VPfnKWvY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SLGOAUztm2tWn6uUbdRQK+3O77Bpak1sD32q/jXCATQrtbtqbSDUvqz4bBckt44Sp
+	 vPicPNQCo7IRrvtjk4DUGdZ3/5yT/XekavSM86Djb29y2BvGul4oPa3KP/hVlharNV
+	 Htm+VwInoDo7VrQyDaUIYtUkIQOZR03/V2ogxv5gi5sZs7MRP5P1NpNc1z/dWn9Le7
+	 V55Qdg4FizgLgpg10quBy14ktiVhmnWawLvbkQs8bGvZr4ecH1RI3X+8JGHLWxz8Ua
+	 424ep7e6QTdSmz79XNqTvx1gtTkXV0Z/H0e/8zc51FKrCklxAMzsECDFlOZSKnkFkO
+	 o/38Aag690nQw==
+Message-ID: <sashiko-outbox-261751@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1 6/7] KVM: s390: Prevent leak in dat_set_asce_limit()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Claudio Imbrenda" <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261210165233.277957-7-imbrenda@linux.ibm.com>
+References: <20261210165233.277957-1-imbrenda@linux.ibm.com>
+ <20261210165233.277957-7-imbrenda@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,87 +61,79 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207180843.920630-1-yosry@kernel.org> <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
- <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com>
-Message-ID: <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal>
-Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
- and VM migration
-From: Sean Christopherson <seanjc@google.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
-	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Date: Thu, 10 Dec 2026 17:30:20 +0000
 
-On Thu, Dec 10, 2026, Yosry Ahmed wrote:
-> > > Since sev_vmcbs[] can now be written/read concurrently from remote CPUs,
-> > > use READ_ONCE()/WRITE_ONCE() for accesses.
-> > >
-> > > Note that resetting the tracked VMCB pointers is always safe. It can
-> > > cause extra TLB flushes, but never missing a flush.
-> > >
-> > > Fixes: 54526d1fd593 ("KVM: x86: Support KVM VMs sharing SEV context")
-> > > Fixes: b56639318bb2 ("KVM: SEV: Add support for SEV intra host migration")
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
-> > > ---
-> > >  arch/x86/kvm/svm/sev.c | 36 ++++++++++++++++++++++++++----------
-> > >  1 file changed, 26 insertions(+), 10 deletions(-)
-> > >
-> > > diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> > > index f91a477fbbbbb..d71856b8d3235 100644
-> > > --- a/arch/x86/kvm/svm/sev.c
-> > > +++ b/arch/x86/kvm/svm/sev.c
-> > > @@ -320,19 +320,30 @@ static unsigned int sev_get_asid(struct kvm *kvm)
-> > >       return to_kvm_sev_info(kvm)->asid;
-> > >  }
-> > >
-> > > -static void sev_asid_free(struct kvm_sev_info *sev)
-> > > +static void __sev_clear_asid_vmcb_tracking(unsigned int asid, struct vmcb *vmcb)
-> > >  {
-> > >       struct svm_cpu_data *sd;
-> > >       int cpu;
-> > >
-> > > +     for_each_possible_cpu(cpu) {
-> > > +             sd = per_cpu_ptr(&svm_data, cpu);
-> > > +             if (!vmcb || READ_ONCE(sd->sev_vmcbs[asid]) == vmcb)
-> > > +                     WRITE_ONCE(sd->sev_vmcbs[asid], NULL);
-> >
-> > Doesn't this need to be an atomic RMW?  If the assertion it that there can be
-> > concurrent writes, then the READ_ONCE() can effectively get a false positive.
-> > If the "resetting the tracked VMCB pointers is always safe" is asserting that
-> > clobbering the cache is functionally ok, then plumbing in the @vmcb is a
-> > performance optimization that can and should go on top, especially since it
-> > sounds like that code is buggy.  Or we can just drop the optimization entirely,
-> > which honestly probably has my vote.
-> 
-> I had it without the optimization first, and Sashiko (locally) shouted
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: s390: dat_set_asce_limit() aborts shrink on 2G leaf at
+  GFN 0
+--
 
-This is why I dislike off-list review, even when it comes from agents.  I get that
-people want to avoid posting broken code (I am one of those people), but 
+commit e0035b4d275bddbe9356b17b234fcd20592ad8c7
+Author: Claudio Imbrenda <imbrenda@linux.ibm.com>
 
-> at me for how awful I am for clearing sev_vmcbs[] redundantly for
-> every single vCPU being destroyed. I thought about it for a bit, and
-> naturally made the decision that you wouldn't agree with (as usual).
-> 
-> It is an optimization, but it fixes a "regression" introduced by this
-> patch, which is why I didn't add it separately. Previously
-> sev_asid_free() was called once per VM and cleared sev->vmcbs[asid] on
-> all pCPUs.
+KVM: s390: Prevent leak in dat_set_asce_limit()
 
-> Now, it's called on every vCPU destruction
+This commit changes dat_set_asce_limit() to detach the new top-level
+table and recursively free the old DAT tree when shrinking an address
+space, and removes the -ENOMEM retry loop from gmap_set_limit().
 
-Why?  I don't understand why the fix isn't:
+> diff --git a/arch/s390/kvm/gmap/dat.c b/arch/s390/kvm/gmap/dat.c
+> index c3cef509a7dce..9fc5c85eb1092 100644
+> --- a/arch/s390/kvm/gmap/dat.c
+> +++ b/arch/s390/kvm/gmap/dat.c
+> @@ -102,32 +102,66 @@ void dat_free_level(struct crst_table *table, bool =
+owns_ptes)
 
-diff --git arch/x86/kvm/svm/sev.c arch/x86/kvm/svm/sev.c
-index b90c5f14c1ac..90fe8355e378 100644
---- arch/x86/kvm/svm/sev.c
-+++ arch/x86/kvm/svm/sev.c
-@@ -3029,6 +3029,7 @@ void sev_vm_destroy(struct kvm *kvm)
-                 */
-                mutex_unlock(&sev_mirror_lock);
-                kvm_put_kvm(owner_kvm);
-+               <nuke asids>
-                return;
-        }
+[ ... ]
+
+>  int dat_set_asce_limit(struct kvm_s390_mmu_cache *mc, union asce *asce, =
+int newtype)
+>  {
+>  	struct crst_table *table;
+> -	union crste crste;
+> =20
+> -	while (asce->dt > newtype) {
+> +	if (asce->dt > newtype) {
+> +		union crste *crstep, *dummy_crstep;
+> +		union pte *dummy_ptep;
+> +		int rc;
+> +
+> +		/* get current topmost table; will be recursively freed at the end */
+>  		table =3D dereference_asce(*asce);
+> -		crste =3D table->crstes[0];
+> -		if (crste.h.fc)
+> +		/* get the crste pointing to what will become the new topmost table */
+> +		rc =3D dat_entry_walk(mc, 0, *asce, DAT_WALK_IGN_HOLES | DAT_WALK_LEAF=
+_ALLOC,
+> +				    newtype + 1, &crstep, &dummy_ptep);
+> +		if (rc)
+> +			return rc;
+> +		/* if it's a big entry, abort and return success; should not happen */
+> +		if (crste_leaf(*crstep))
+>  			return 0;
+
+[Severity: Medium]
+Can this early return silently skip shrinking asce->dt and leave upper-level
+tables allocated when a 2G leaf CRSTE is present at GFN 0?
+
+With kvm.hpage_2g=3D1 and KVM_CAP_S390_HPAGE_2G, userspace can map a 2G
+hugetlb memslot at GPA 0, fault it in with no vCPUs via KVM_S390_MEM_OP
+(kvm_s390_vm_mem_op_abs() -> kvm_s390_faultin_gfn()), and then call
+KVM_S390_VM_MEM_LIMIT_SIZE with a 2G limit.
+
+Because the walk now jumps directly to newtype + 1 (TABLE_TYPE_REGION3) and
+returns 0 on crste_leaf(*crstep), asce->dt stays at ASCE_TYPE_REGION1 or
+ASCE_TYPE_REGION2 and no upper-level or sibling tables are freed.  The old
+while loop at least shrank down to ASCE_TYPE_REGION3 before hitting the lea=
+f.
+
+Since s390_kvm_mmu_prepare_memory_region() enforces the limit with
+asce_contains_gfn(kvm->arch.gmap->asce, ...), returning 0 without shrinking
+allows later memslots beyond 2G (and above 4TB).  Splitting the 2G entry
+with DAT_WALK_SPLIT, or returning an error, would avoid silent failure.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210165233.2779=
+57-1-imbrenda@linux.ibm.com?part=3D6
