@@ -1,62 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.249
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898435;
-	b=2ZlXTC3PZDnjTW2d3WgIxH0wbBIypHN9ScrboXg0Mag7clk8OFp/PwYci54nntfqAhr6
-	 SJCMmbUVRZvigiKDRu+LSIi8ap0JhdlArORJCqD7HquU4IeYsHOafsVvnRktbEGKKLvfD
-	 RF1uM01LUMcww+tK4tk2yfDpY9442AVAl/CnXFGnqFvvclSv6OS9BMn51k20Auq/OWEyv
-	 pGBPS/XUoMwfsbn4JLre+nrm1SoY/kutbIjCKzjVQusco9GeoWX/IfhiCMRGEU5uixNvj
-	 BZFNSFeeD5WY9aGWAO2YTsiNaaL5upLg9aaJmm+jR/mzlhPeRc9iiojk1FX7THf48rw==
+	t=1796898477;
+	b=xVK02LSQvi0FTNKt4Mp2SEBjUVoGq+Nf0frJvrZzETp85pLtUvVNakK/O0m1iNiyHBjs
+	 CHoMV1PHrG3ZQbXHy42+C+aa31N8kRbReo5Or/sM8URnMZS0O2ZonZF3xT4m3URWnw3u0
+	 GrGlA1e0ReoNeG0DydbauSTMxmODrUec6obHuPIkqf1TJbUiBwxRO3mp9ATVOi2WpXS9c
+	 dK3+AjnNOYCousxCo/5lqU43DQdlaAyBMBvBEXtPDuexoF+QymSLtO+sB85BLkuyZqL30
+	 gx4JbGg72UnaJMY00VpGCocFqQiOodXNz6d4iuHR6M4h5Wf0CAwiOQnQ5ar2JO5FyDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898435;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=s8GDZAzUsqPYG88ja+fLOAZyqbEyrIV9Nk2RzciU6gY=;
-	b=DA68t8dwWI2ZUtNCeYNLD3AAWDCVt+chQZRlmKtCnjzKLAuYuc2fviscFsMh0l81yg+R
-	 LpqMddrqHRf7HQq6iuN4uJcPzM3ESqLW0+spY5sOi1/1RvHaGsRLfRmyw9YpWEJ73YBfa
-	 oTGivoc7dD6RiHCCEJDE0q2CN4eH8mYJH8J4g4CHvWG24SSZ0Lb3eq+Y4Q7dSgGxXMbku
-	 U3B3NM11V9xEuA/tA5OljwYNMqkxXhNN23W6GR7sV7toUKtWQhE0yKKNi9x6wOA1ux3cU
-	 /NtfbBo3JMq2zKt/OIrFgeR0EmNJ+KEVAB0dEyxFwavVYm0kY/aczKgidPNwVZyYsMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898477;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=MAGuNmIGBSAXBuw8Y7TN0jdJF7cFI43q9U1voENAgFc=;
+	b=vViFa4asYaf5VqbuQMfAEYcVVg1OI6KS1VzICYOklPSsJ5490n6/qQMV2T2wUjJexhzO
+	 GSjuTASQ0PKCpFtOOpeNK5PDrLFgUBbUMxo+b/6iWzmREipvbuhoRTZtHSKf6dg3CKzeM
+	 H4/Bc9D/HQkncxzPgAK4pEB6jTLPMVCcuKoz8qOkSAtlPI7S/1/74nZQh8x8RFDErmq0U
+	 qT4LBnmgq6ASM9ufdfm21d0PTvFLgQJ98FmuUwNrg50g9UAJkgZYRR7EOlgACNMyLFnS4
+	 nFLCwZd69TIZUldmEViYKPOLNR8GNIQV/Nbh1b6C+zauk67J9PbauaNsH7r0c0s/UYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RZvPVJdf;
-	arc=none smtp.remote-ip=91.218.175.249
-Received: from mta0.migadu.com (out-249.mta0.migadu.com [91.218.175.249])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UUBloiYg;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC7D606A323
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 10:27:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DC7D606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42409606A31D;
+	Thu, 10 Dec 2026 10:27:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42409606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RZvPVJdf
-X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=s8GDZAzUsqPYG88ja+fLOAZyqbEyrIV9Nk2RzciU6gY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796898432; v=1; x=1797503232;
- b=RZvPVJdfLFyWrk3b1tzys2MXQXqIyol5ONzVMpcCMACa1TUgzDpVaOf0yqHHWeju3DohmAkl
- Eq7j/5AZoaWkFdQTsnBM61w4aEW/ho6neQZzV7f+9KVzer/hpBLkLcjErwFpd+GbdkGg+HsXwV/
- qOUSM3dm9r3HGu2/+Hc/0hqc=
-X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id aad5b87efac3a1db;
-	Thu, 10 Dec 2026 10:27:12 +0000
-X-Mizu-Trace-ID: aad5b87efac3a1db
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c35549daeaso6673e87.0
-        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 02:27:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFFf5YBbol4F4bJR5HfIhq2fHv24o+F0yB2iLBraeFrZQmSZVa4zw2gZiqwGaHDvWEOUh4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjGkhVRdu0EvtYpQIvixZ+miuWBhoxKQoowCe8ukXHVtuPfhRk
-	q+v9dXgC09qAPu13L2sTQ6KPKW2uDpLlni2WqW0CjSHfFkqDN+PXB4WEAW1+k6qiwwiwTC9cP6O
-	DeZgtUYnIBkQ/22KUaYaOWUU90LcrBX+uYwAepiYy
-X-Received: by 2002:a05:6512:a8a:b0:5c3:858a:6fcc with SMTP id
- 2adb3069b0e04-5c4e997f034mr66581e87.29.1796898431067; Thu, 10 Dec 2026
- 02:27:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UUBloiYg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796898477; x=1828434477;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=MAGuNmIGBSAXBuw8Y7TN0jdJF7cFI43q9U1voENAgFc=;
+  b=UUBloiYg+i2NOWtKOoG2g5A6U3S/8x6anaZ43e8Z5rQ8gHfKi7daSgHa
+   jQvP7esSTYpePoudF/OPllb2jdZwyVdeq5M/TxryWsi29HFFKYDdnKF6z
+   88jEXKDwEiug8Cp9qDfrDvJNn4+nvNLwloc0TLjYVq7S8uUQ/ou3/vYir
+   yYWvMqSU0tuifDRefDXjiH6nRVSu0eAM/MJfynKwjUWAJSMe1S9VSetJ0
+   e4hfR60XGH7eaZ16WMG/Je2uBo5pTjJIIY3eeNbOPL+s1KirgeCwEOhTX
+   1cuxHkHxRL3+u68+L8eb5ZsIg1FWjGbDkgQbuGjK9hXSR8IhtbTBg9H55
+   Q==;
+X-CSE-ConnectionGUID: P0bVMO+HT0qT3l+RrqkwJg==
+X-CSE-MsgGUID: 9bVmFriUSZ+LQ/NMrxE70A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5764018"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5764018"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:27:56 -0800
+X-CSE-ConnectionGUID: uZNEc6P9RSaRywrhI2VeiA==
+X-CSE-MsgGUID: lVbHfq/aRgWzoPs7Rm8o3Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="17284250"
+Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:27:52 -0800
+Message-ID: <698e7497-e265-4350-8a10-f4b3332a1e01@intel.com>
+Date: Thu, 10 Dec 2026 18:27:48 +0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -66,57 +72,57 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
- <20261210083513.2257593-12-fuad.tabba@linux.dev> <sashiko-outbox-260598@kernel.org>
-In-Reply-To: <sashiko-outbox-260598@kernel.org>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Thu, 10 Dec 2026 10:26:34 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTzBi7tAPd0dakT0YzFAkAvhkN6XwkVzYmRTfZnRP4s-jA@mail.gmail.com>
-X-Gm-Features: Aa3M54o7Bdcni7EhB9G_HW2GEZUyu9PCY1EtfEnJsE-GsliA9tVzdEfBRTw-mV0
-Message-ID: <CA+EHjTzBi7tAPd0dakT0YzFAkAvhkN6XwkVzYmRTfZnRP4s-jA@mail.gmail.com>
-Subject: Re: [PATCH v3 11/18] KVM: arm64: selftests: Add pkvm_id_regs register
- and trap test
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
-	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 1/6] x86/virt/tdx: Move TDH.SYS.CONFIG operations into
+ a wrapper
+To: Xu Yilun <yilun.xu@linux.intel.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org
+Cc: Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
+ kvm@vger.kernel.org, yilun.xu@intel.com, sohil.mehta@intel.com,
+ adrian.hunter@intel.com, kishen.maloor@intel.com,
+ tony.lindgren@linux.intel.com, peter.fang@intel.com,
+ baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, chao.gao@intel.com,
+ artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-1-f6d8510fe498@linux.intel.com>
+Content-Language: en-US
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <20261202-tdx-module-ext-v6-1-f6d8510fe498@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 at 08:57, <sashiko-bot@kernel.org> wrote:
-[...]
-> [Severity: Medium]
-> Can this assertion fail on pre-FEAT_FGT CPUs running pKVM?
+On 12/2/2026 12:43 PM, Xu Yilun wrote:
+> TDH.SYS.CONFIG is currently not wrapped in a SEAMCALL wrapper because it
+> is not exposed to external callers (such as KVM), also because the
+> level of TDX ABI details needed to perform the call is low enough to
+> flow well with the calling code.
+> 
+> But as more configurations are being added to this SEAMCALL leaf, more
+> ABI details are leaked into the surrounding caller code, which decreases
+> the readability of the caller logic. The first case is that the Dynamic
+> PAMT (DPAMT) change [1] tweaks the R8 argument based on whether DPAMT is
+> supported by the loaded TDX module.
+> 
+> A follow-up case comes as the TDX architecture has introduced a new
+> variant of TDH.SYS.CONFIG by adding a new leaf version for it. 
 
-Right, without FEAT_FGT the read might not trap, and then reads 0.
+> The host
+> must select the version to call based on what new features are supported
+> by the loaded TDX module.
 
-[...]
-> [Severity: Low]
-> This rests on an ARM64 architecture detail that could not be confirmed from
-> the kernel source: can DBGBCR0_EL1, DBGWCR0_EL1, DBGBVR0_EL1, or DBGWVR0_EL1
-> read back any bit differently from DBGBCR_VAL, DBGWCR_VAL, addr, or
-> addr & ~7UL (such as RES1, RAO, RAZ/WI, or unimplemented bits)?
+I think this statement is incorrect. The leaf version is selected based on what
+features the kernel wants to enable not what new features are supported by the
+TDX module.
 
-Yes, LBN reads as UNKNOWN in DBGBCR and DBGWCR when the breakpoint or
-watchpoint isn't linked.
+Otherwise, the patch looks good to me.
 
-[...]
-> [Severity: Low]
-> Does SYS_ICC_SRE_EL1 actually trap to EL2 on all hosts?
+Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
 
-No, not without GICv2 compatibility on the host. The comment is wrong there.
-
-[...]
-> This also rests on an ARM64 architecture detail that could not be confirmed
-> from the kernel source: with ICC_SRE_EL2.Enable == 1 and ICH_HCR_EL2.En ==
-> 1, can an untrapped EL1 read of SYS_ICC_SRE_EL1 return DIB or DFB as 0?
-
-Yes, where the GIC supports interrupt bypass.
-
-[...]
-> [Severity: Low]
-> Can this equality check fail on newer CPUs whose ID_AA64ZFR0_EL1 fields
-> exceed pKVM's caps?
-
-Yes, it can.
-
-Cheers,
-/fuad
+> Before the version selection makes the caller logic even messier, move
+> the register ABI operations into a wrapper.
+> 
+> Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
+> Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
+> Link: https://lore.kernel.org/all/20260904215841.303070-10-rick.p.edgecombe@intel.com/ # [1]
