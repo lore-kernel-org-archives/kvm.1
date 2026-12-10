@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928787;
-	b=FVTYVnlXM6mcEC5OvwyoXum3z672IpGFpQmX23YzZ6Y4Rc9hBUqVKRqM+vabNHlqfDC3
-	 /O7Bn5AuoNAByAP+xoAtIsWE/oldkTLLlnr4vhcEt9bYXUFJP/mqwU4bqeOzKY6XbeJKu
-	 R8fP4LM5IFW9g7ICsBqD9P9X7HsyIGOrSdh9n1K3MXx550M4mwD/YMXuuXn2L8mXa/xoN
-	 Y9FZow/8EK1MQ6vhuzX7LvcPUGSo/Fn4tPqotwvfhRYcwmWNC4YiqaTSzibQ0cI+NFrVu
-	 mbu1aWVUNUjUs9M1pCYQTrVOfxJcdvRH0kCg9zv8MpR2nUuqfsvqqO5Ck1UX8vGs5Ag==
+	t=1796928784;
+	b=34Qn86tgcGOOL1KgVZYBxp42+YDAlv6xiqy2nIt/FSfv/VS8lLAuDyxZo++n+3VxSu1Z
+	 Kdt5Yht7euIh1Jr5rzoOxscBiaBxkoql6Lw98uXUBf58hPYfxP+SkqqYb5NSB/amys+ms
+	 xheYJxIfGB8Me//7vmeRBjulA9N3W+85ZmJOFI73cVk1qhduWH2iLOmATW45o6Orj/0vd
+	 osGjzvgmSkVm0XM5j8nSL/wBGyvSEu5+O+j4W2z2lRUcOy4sxLuoy4O4fP7BT2jKiaHFJ
+	 6SPFOMGiNCb1WxRr6ym/CzU2PY2zOG8jFSsGIlQgJBdKPrZtW3Y6SSWJ/c4hrV8yRNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928784;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=N53CvFDEaJ3/llDsRexir9eNgaxvNbNtnPmmTx90e0k=;
-	b=dDqiKNU8cZ2NRe3XGzxzDa3Rtj03t0jMJhodyEeCWuWcmze/J4lxOGfBB3SBhnbFW52k
-	 CxWLhJwGJMVrC19vMMdv4NITpWFH02uZfTHEoS+RS13lCKLyQJqpDmFHQOltmkGUBjVhq
-	 HHehadGw9vPdBfD1gKanGFFA6ebQy6GcyVCnYp1h6QIodsOCCxTiR2kvTvsZabSEFTAAP
-	 6I8jyhoO+ualGN9FN72keXn/Mn6f0IEgQA+ear57z9w6mCUQa+ErlIR5sUG13lYnFrRrT
-	 b1pGtbnrX56PmogkMb4XSyIqF9I1YeNkw0JQ09pDnyLKgK5YQ415UCdtre24XKImJaw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mMhdihuPLUQd+FK1ZKCM1Z7uLtLplERFwS0ET/0C0FE=;
+	b=V8bipcIfE5fNk9scc8aXq4ELgqfoHhonQzSHSN5LFJQcWd1BGBxfr8dq+yudInNuWM4G
+	 0TuaHikn0AlzL45iAH5BG/txEZiJ3RKoz8TItN4BKwz8fmPqTVmJlCA1ct3Xouy2UYq0U
+	 1/2rbhayOnGsPciaI3eLwR7nT0oouOFAtMfCY5X4sD6pJMHTixjaYm6QLCorJ9/Fpit3/
+	 15VqywMXFUDWqThhU6Upx/KiTCwoYaH2Ibn0eutQb/G6HdANPVSF1pOO3fADdYaZ7M4mi
+	 09trpElizLNmGxpl7LhvB8TEc3pWdMzebo1DRqeqfHNMplgR3SUzQpMSQBA4NOS1CIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOChbSJY;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS0u4IVD;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F7A606A68A
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 18:53:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9F7A606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7023606A32D
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 18:53:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7023606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOChbSJY
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc20334795so1508185e9.3
-        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 10:53:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jS0u4IVD
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc20334795so1507555e9.3
+        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 10:53:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796928785; x=1797533585; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=N53CvFDEaJ3/llDsRexir9eNgaxvNbNtnPmmTx90e0k=;
-        b=aOChbSJYRd6kH0CUVzpFKkjqliowBQ3vH11P7zt8wBgNdZ7VIPUIJOYqW+E8NXltHz
-         S3vA7+sgfDfHfUCyIowau2+IMSNTLpDEIm1jNvupm4Pj0VXqheAGPro0SRbpsBym7MsJ
-         /ubnDmxYUaqkIuPzbIydFay69Mc0gcS9XQuRFCMwlTMWbRTU7LRZ8lTZdrvPG4kiqBue
-         J3H15CZHgpCKB1nF+6Rh6hp94mtNdLD6g/W57P1scwkTX1HcpAJ93XkqOymTHDyyIPOF
-         DchuFv9j3jeZSL6f/z4bpTjg4jMcqxFGhTI2YUPJtoCHPAT3J81Vt2rwwJu2yPUwcr6S
-         v+dA==
+        d=gmail.com; s=20260707; t=1796928782; x=1797533582; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mMhdihuPLUQd+FK1ZKCM1Z7uLtLplERFwS0ET/0C0FE=;
+        b=jS0u4IVDuKeEROjR7g2KHdOCDvG4chtvsW/1o2HPXzlA0BBstmRX9GA7S7lozYq4MW
+         rvWo0OBc6MW5CedZlTjcVUPDUH1UAcdPq+7OLZ8roN5movlm9GggIyc7xN1mknq5oEi4
+         iH0m5YUJignJoFzWSxcYxQ3SS39KzEDh+1ErMYVQggG4GsLOl0XbNMt2oQMwIs6YSDxg
+         /uG0MDfHVAm2lD0wq/anuazncxdBIrYTN/2tvfUdEIyt1BHNwDmDtbIDkI66M2C2YItm
+         FKHTzpHJNFdiC74RmT+E+mm3/LKit/HH69TaAomvsGQ06kBDjbY8eic5y+llB+2+ZU4H
+         E0ZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796928785; x=1797533585;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N53CvFDEaJ3/llDsRexir9eNgaxvNbNtnPmmTx90e0k=;
-        b=cV9h0ld7vmxljqNVU1kPZub7vcui/F3OZjrfsEpCHJFGZ7/Bv5GbZKVhrtBrZSE5wa
-         rTWGsz7LaJhefjZMOhlRs2jC6Y04RkvMaiYx2Fm6VbEVxWJWVlyqJyTHGFMA/52wnOKU
-         NiGuj++6eMyPXH8hqyzdVZkiUzOTEPl1ha6Fi24gUTUkxtjhTTaeBHZFTZIbBwvhX2In
-         Tz7A40Ij/wGnSfBI+4KNUVPvrqwsqi722dr8vU7WaJI7I9wPV58cirqsjklzi6h/bJpQ
-         sPkKo3lqev9dsBTEVGJvaLWg5xoDFDrxL3LIHdSAJ26ZShNwQ9tCBs9AvmXvSFanutDC
-         9S4Q==
-X-Forwarded-Encrypted: i=1; AL+hErEw/odyvxy8DBbXfUrDTiT8XyJC3ifAmghKVSNaJ1+YP2U75y19m4UI+Xe8mZb/f5wf93k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/T5RUiMhVXv1e6xfMI4reO4bMwlcjAIDj+t2Pv9JDw03shNuck
-	oEWv+Qd9yVsGYCTwCAZ9ERuFJogLrdArouHgsQ65l6tqEuoj8Er/0nj3
-X-Gm-Gg: AZFdTZeTVwoa20ugOVuNy8XkMs5PeuftuiQ2P9hbw873QFR8UX2hrq/kftzD7W41qpL
-	sKgCsvHU6OadmTb4Ou0vXnZX2MFw1kOaUsKNQ7/c4hqHHDQSIIOatf0FgVlb+GjVi6WOpu17NNZ
-	H6/92b86KeIDLePOwcsQfa08KeRp/nCySVC3K/rfNaVQWY2Bl3ueH1LdQ7+6C3nrQ09z+joge+p
-	qkH1iMxxhrhT4etgkS42p6e+GHGgaJu5/PVlyOEfcH6gxI8fS2zMufBHE4KlMwvA2aC7BLfhZc0
-	+IpeABWxTb/fDK78IkNyhDHPAKNPYaWbsCMYhYWfVT/jLa4eQuXDTT6RMRdrICtpIVKq/9G8ATe
-	H8L7Y5EqG6v3xiioJdrjwB8pJrV9kjwnrrFyggrUGCz++2T669hvMq0J3DYwuaX1E+6kJSqhB/q
-	gVijCvEKxnVoLXInswDdXrQJmUq2eazE5XGb8ayh+9uH3otqefYYW22yp5MkXluyhlBrszh35TU
-	V9w9W7uVDVYl8dIQuyJcDQuwhlzB8NXk+1qwZ2J46APymEbU9UenlW++rh2vQU/DIX4h+NIGV5+
-	t3fDtkj6SRojg/810rnL4RFK9YvhYFp1WCM=
-X-Received: by 2002:a05:600c:46c6:b0:4bb:efbd:20fb with SMTP id 5b1f17b1804b1-4bc27baadd5mr4414325e9.32.1796928785069;
-        Thu, 10 Dec 2026 10:53:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796928782; x=1797533582;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mMhdihuPLUQd+FK1ZKCM1Z7uLtLplERFwS0ET/0C0FE=;
+        b=gN/eprkpGxMFjlEgBF9W9lCJgnA9MFi6Mk2vfsTMYNDR6SXgPTt5xjfiUEF5KUMNGw
+         cynfMvgYGW+s7w3Pwj34nojcXFugoC/YsOYQcvWkuwwYkymckJM5qOZqEzbc4dLMqbnS
+         lqdA6NKkXjxqUsBMrwxukTjOdaqmNJvyCbA8AXG/3yhOBRH6bNlxY9XY2hrSfI09vw82
+         mBSKuwDo2hRFjr4Pu+KrZFjcpoa7rrX3222JLz0IxGKi3JzyBeNP+vKKJrxpU1xn39JB
+         y6Zk0loqN/N512fdZS+RqpDeQXir0q/+5Iych2vJ8AJSxSAco4DX5q8TVwiiYBrkRN2p
+         1odg==
+X-Forwarded-Encrypted: i=1; AL+hErF8o4c5Jf7cB1NfJNO6VT+AUVyWuEobUzVu9cI5jQNJJo3UKTfZvghtJopjOVpiWiBgXMU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+wEcG7T23E0sMvJH/pS4Lsc0p/c5W8DYifrwiSgce9LONxY7wr
+	4VQ0pbgLmQceQc1AdWzd6vVCRv2YNPUF+zCkf6cq/3uxxoBVccBoKqL4
+X-Gm-Gg: AZFdTZel46Xsc2JHqG1+9ofhZYbjJ167HeueS70lOnohgbcSolmaq87Yq+1380I6gaz
+	PY2r1HmEhm65DXCsjcg04HlwY6bqvHvs1X+3h3hwnTTlGg6pj5BTxOUEwi1M13ZvHjO4qmobGRO
+	+gUiSqOGClvHl93b81MQOavHyiFdDpDmC3qVFwsVk0L+rEuIJK9jqwHd1TS1IN2CDMy2GQYo4lh
+	ZAPd830a/Doqq5psZeCIdsEs2CQ0WCy5yak0fWZFAXFxTuFJv22CkmhMhzzKubZANakBYyaycsF
+	oAQdpI5rP7eMjwLnCC6+UMekacvt6vV5G6NwSxmxjQ2zd/iiTwIP+To9ZV36lTjAq5tnF/JUibL
+	7SCRdYxY+t39uPPCQXBBZQntU12rpJXpQy0KgY345Ttu6zvuUPPId0YJurgfCu1QkzLOrTnlbEz
+	BkOnDpf7DYtyrsFVuwEZaJdWEEpYe18MOOirR9JqcBII/Lo9RKnpiZfL2SEyRsp7YUZ/ugbWV+L
+	/ovcBJeGywlIz2s+RJfFZ85OatSkfPPLFoUuzzV/lvnKRX/sVt2YsqAeXQTW4WtNUvnHyAyp9Tr
+	qhCL3/qfjTBDA9qEmgbVQI9bye2hBgw71AI=
+X-Received: by 2002:a05:600c:6814:b0:4bc:1d27:6912 with SMTP id 5b1f17b1804b1-4bc27bbd387mr5010245e9.34.1796928781848;
+        Thu, 10 Dec 2026 10:53:01 -0800 (PST)
 Received: from gmail.com ([2a00:1bb8:11c:be97:58ac:63c1:646f:5db9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a33c66sm3641265e9.3.2026.12.10.10.53.02
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a33c66sm3641265e9.3.2026.12.10.10.52.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 10:53:04 -0800 (PST)
+        Thu, 10 Dec 2026 10:53:01 -0800 (PST)
 From: Stjepan Poljak <stjepan.poljak@gmail.com>
 To: Stefano Garzarella <sgarzare@redhat.com>,
 	Alexei Starovoitov <ast@kernel.org>,
@@ -107,12 +106,10 @@ Cc: Eduard Zingerman <eddyz87@gmail.com>,
 	kvm@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 1/2] bpf: Add a map_get_pages map operation
-Date: Thu, 10 Dec 2026 19:52:53 +0100
-Message-ID: <20261210185254.555018-2-stjepan.poljak@gmail.com>
+Subject: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the guest
+Date: Thu, 10 Dec 2026 19:52:52 +0100
+Message-ID: <20261210185254.555018-1-stjepan.poljak@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210185254.555018-1-stjepan.poljak@gmail.com>
-References: <20261210185254.555018-1-stjepan.poljak@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -124,119 +121,167 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A BPF ring buffer can be read outside the kernel only by mapping it
-into a user process, as its pages are private to ringbuf.c. A
-hypervisor can read guest memory directly, so a guest kernel that tells
-it where the pages are lets it consume the ring buffer with no copies
-and no exits, and with no process in the guest. Add map_get_pages, an
-operation that gives the pages mmap() would map, in the same order and
-each once, and bpf_map_get_pages() to call it. Like snprintf(), it
-fills up to max and returns how many there are, so a max of 0 sizes
-the array. Only maps whose pages are fixed for their lifetime implement
-it, so that a caller holding a map reference may keep using them; ring
-buffers do, and give the consumer and producer position pages and then
-the data pages. It gives struct pages, so how they are addressed, by
-physical address or through the DMA API, is the caller's to decide.
+This series lets a VMM trace a guest kernel with BPF from the host. The
+host sends bpf() commands over vsock, a loader built into the guest
+kernel runs them, and the host reads the programs' ring buffers
+straight from guest memory. Nothing runs in guest userspace, and events
+cost the guest no exits and no copies.
 
-Signed-off-by: Stjepan Poljak <stjepan.poljak@gmail.com>
----
- include/linux/bpf.h  | 10 ++++++++++
- kernel/bpf/ringbuf.c | 16 ++++++++++++++++
- kernel/bpf/syscall.c | 12 ++++++++++++
- 3 files changed, 38 insertions(+)
+At boot, after the late initcalls, and if the command line has
+bpf_loader.enable=1, a kernel thread connects to the host on vsock port
+191 and answers requests in turn: run a bpf() command through
+kern_sys_bpf(), as the light skeletons do; give a ring buffer's pages;
+or close an fd a command returned. The protocol is in
+include/uapi/linux/vsock_bpf.h.
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index ff0436781293..0060f96306e1 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -148,6 +148,15 @@ struct bpf_map_ops {
- 				     u64 imm, u32 *off);
- 	int (*map_mmap)(struct bpf_map *map, struct vm_area_struct *vma);
- 	vm_fault_t (*map_mmap_fault)(struct bpf_map *map, struct vm_fault *vmf);
-+	/*
-+	 * Fills pages with up to max of the pages mmap() maps from offset 0,
-+	 * in order and each once, and returns how many there are, which may
-+	 * be more than max: a max of 0 sizes the array. Only maps whose pages
-+	 * are fixed for their lifetime implement it, so the pages stay the
-+	 * map's until it is freed, and a caller that keeps a reference to the
-+	 * map may keep using them.
-+	 */
-+	int (*map_get_pages)(struct bpf_map *map, struct page **pages, u32 max);
- 	__poll_t (*map_poll)(struct bpf_map *map, struct file *filp,
- 			     struct poll_table_struct *pts);
- 	unsigned long (*map_get_unmapped_area)(struct file *filep, unsigned long addr,
-@@ -2918,6 +2927,7 @@ void __bpf_obj_drop_impl(void *p, const struct btf_record *rec, bool percpu);
- 
- struct bpf_map *bpf_map_get(u32 ufd);
- struct bpf_map *bpf_map_get_with_uref(u32 ufd);
-+int bpf_map_get_pages(struct bpf_map *map, struct page **pages, u32 max);
- 
- /*
-  * The __bpf_map_get() and __btf_get_by_fd() functions parse a file
-diff --git a/kernel/bpf/ringbuf.c b/kernel/bpf/ringbuf.c
-index 447863ece26a..1283c8b79e52 100644
---- a/kernel/bpf/ringbuf.c
-+++ b/kernel/bpf/ringbuf.c
-@@ -241,6 +241,20 @@ static void bpf_ringbuf_free(struct bpf_ringbuf *rb)
- 	bpf_map_area_free(pages);
- }
- 
-+/*
-+ * The consumer and producer position pages, then the data pages, each
-+ * once: rb->pages has them so from RINGBUF_PGOFF, and only the kernel's
-+ * mapping of them has the data pages twice.
-+ */
-+static int ringbuf_map_get_pages(struct bpf_map *map, struct page **pages, u32 max)
-+{
-+	struct bpf_ringbuf *rb = container_of(map, struct bpf_ringbuf_map, map)->rb;
-+	u32 n = rb->nr_pages - RINGBUF_PGOFF;
-+
-+	memcpy(pages, rb->pages + RINGBUF_PGOFF, min(n, max) * sizeof(*pages));
-+	return n;
-+}
-+
- static void ringbuf_map_free(struct bpf_map *map)
- {
- 	struct bpf_ringbuf_map *rb_map;
-@@ -380,6 +394,7 @@ const struct bpf_map_ops ringbuf_map_ops = {
- 	.map_alloc = ringbuf_map_alloc,
- 	.map_free = ringbuf_map_free,
- 	.map_mmap = ringbuf_map_mmap_kern,
-+	.map_get_pages = ringbuf_map_get_pages,
- 	.map_poll = ringbuf_map_poll_kern,
- 	.map_lookup_elem = ringbuf_map_lookup_elem,
- 	.map_update_elem = ringbuf_map_update_elem,
-@@ -395,6 +410,7 @@ const struct bpf_map_ops user_ringbuf_map_ops = {
- 	.map_alloc = ringbuf_map_alloc,
- 	.map_free = ringbuf_map_free,
- 	.map_mmap = ringbuf_map_mmap_user,
-+	.map_get_pages = ringbuf_map_get_pages,
- 	.map_poll = ringbuf_map_poll_user,
- 	.map_lookup_elem = ringbuf_map_lookup_elem,
- 	.map_update_elem = ringbuf_map_update_elem,
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 60c4d84b9aba..8ddeea8870a1 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -1725,6 +1725,18 @@ void bpf_map_inc_with_uref(struct bpf_map *map)
- }
- EXPORT_SYMBOL_GPL(bpf_map_inc_with_uref);
- 
-+/*
-+ * For a consumer of a map's memory other than a mmap() of it, e.g. a
-+ * hypervisor that reads it through the guest's physical memory: see
-+ * map_get_pages in struct bpf_map_ops.
-+ */
-+int bpf_map_get_pages(struct bpf_map *map, struct page **pages, u32 max)
-+{
-+	if (!map->ops->map_get_pages)
-+		return -EOPNOTSUPP;
-+	return map->ops->map_get_pages(map, pages, max);
-+}
-+
- struct bpf_map *bpf_map_get(u32 ufd)
- {
- 	CLASS(fd, f)(ufd);
+For example, to load an empty fentry program, Hearth sends a le32
+length of 164, then this request:
+
+   off  field                     value
+     0  op                        1    VSOCK_BPF_OP_BPF
+     4  arg                       5    BPF_PROG_LOAD
+     8  attr_size                 112
+    12  nr_bufs                   2
+    16  bufs[0].attr_off, .len    8, 16    insns
+    24  bufs[1].attr_off, .len    16, 4    license
+    32  attr: prog_type           26   BPF_PROG_TYPE_TRACING
+          insn_cnt                2
+          insns, license          0    filled in by the guest
+          expected_attach_type    24   BPF_TRACE_FENTRY
+          attach_btf_id           the BTF ID of the traced function
+   144  buffer 0                  r0 = 0; exit
+   160  buffer 1                  "GPL"
+
+The loader copies the attr into a zeroed union bpf_attr, points insns
+and license at the buffers, and calls kern_sys_bpf(). A shorter attr
+reads as zeroes, and a longer one is taken if its tail is zero, as with
+bpf().
+
+A whole session, for one tp_btf program that writes each exec's comm
+to a ring buffer:
+
+  host (VMM)                              guest
+                                          kthread: connect(2, 191)
+            <---- vsock REQUEST ---------
+            ----- vsock RESPONSE ------->
+  BPF_MAP_CREATE, RINGBUF 64 KiB  ------>  kern_sys_bpf()
+            <---- map_fd ----------------
+  OP_RINGBUF map_fd  ------------------->  bpf_map_get_pages(),
+                                           keeps a map reference
+            <---- 18 page addresses -----
+  BPF_PROG_LOAD, insns + "GPL"  -------->  kern_sys_bpf()
+            <---- prog_fd ---------------
+  BPF_RAW_TRACEPOINT_OPEN prog_fd  ----->  kern_sys_bpf()
+            <---- link_fd ---------------
+
+                    events: no messages, no exits
+                                          exec -> program runs,
+                                          record in the ring buffer
+  reads the producer position,
+  the record, and writes the
+  consumer position, all in
+  guest memory
+
+  OP_CLOSE link_fd  -------------------->  close_fd(): detached
+            <---- 0 ---------------------
+  OP_CLOSE prog_fd  -------------------->  close_fd(): freed
+            <---- 0 ---------------------
+
+Each request and reply is a le32 length and the struct, one at a time.
+The ring buffer's pages stay allocated, for later programs too, until
+the host closes map_fd.
+
+Patch 1 adds map_get_pages, a map operation that gives the struct pages
+mmap() would map, in the same order; ring buffers implement it. Patch 2
+is the loader.
+
+Tested on x86-64 under KVM with Hearth [1], a small Rust VMM whose
+vsock device is the host end:
+
+ - tp_btf, fentry and fexit programs, several at once, sharing a ring
+   buffer;
+ - ring buffers of 64 KiB, 4 MiB and 64 MiB;
+ - loading, attaching, detaching and unloading programs while the
+   guest runs, from Hearth's QMP monitor; a reload is the new programs
+   loaded and attached, then the old ones unloaded, and a load the
+   verifier rejects leaves the running ones as they were;
+ - cost per event in the guest, against a 671 ns getppid(): an empty
+   fentry program adds 27 ns, fexit 45 ns, tp_btf/sys_enter 57 ns.
+
+Prior work: Leonardi et al. [3] inject BPF programs from the host
+through a guest agent on virtio-serial, which forwards their events;
+virtio-trace [4] spliced ftrace pages to the host through a guest
+agent too; and Joel Fernandes suggested the VMM pass BPF programs to
+the guest for paravirtualised scheduling [5]. I found no loader in the
+guest kernel.
+
+Why not an agent, then? It needs no kernel change, but needs a working
+guest userspace, starts only after init, can be killed, and copies
+every event out. Nor is the guest's userspace always the host's to
+change, as Joel Fernandes noted for Android guests [6]. Here the guest
+kernel cooperates once, by building the loader in.
+
+Questions:
+
+ 1. vsock, or a dedicated virtio device? I wrote that first [2]; it
+    works the same, but needs a device ID and VMMs that implement it.
+ 2. The guest runs what whoever listens on the host's port 191 sends.
+    The loader is built in but off unless the command line enables it,
+    and its port, settable with bpf_loader.port, stays in the reserved
+    range, which with vhost-vsock only a privileged host process can
+    bind. Is that enough or should it refuse to run in confidential
+    guests (TDX, SEV-SNP)? I haven't explored this topic deeper.
+ 3. Is map_get_pages the right interface? I have gone through several
+    iterations here and I may be a bit out of my depth with all the
+    solutions, so I kept this one as a fair compromise. A scatterlist
+    sounds natural here, but would suit a dedicated virtio device
+    (question 1) better than vsock.
+
+Limitations: built in only, as kern_sys_bpf() is in the BPF_INTERNAL
+namespace; fds inside a bpf() attr are not checked against those the
+loader created; one connection, with no reconnect, so programs do not
+survive live migration; the verifier log is not returned, as it is
+written with copy_to_user().
+
+The code and changelogs were written with an AI coding assistant
+(Claude Opus 5.5, in Claude Code), from my design and directions; I
+have reviewed the code line-by-line and made several improvements from
+the original. I know vsock and virtio well, but had not worked with
+BPF's kernel internals before, so there I relied on the assistant more
+than I would like: map_get_pages, the use of kern_sys_bpf(), and the
+handling of the attr and the fds deserve a closer look from BPF
+reviewers. The idea for this came over a weekend when I was thinking
+of a solution to more easily trace Hearth guests (something I do often
+for my technical writing).
+
+Above all, I would like to know whether there is interest in having
+something like this upstream, before I invest more time in it.
+
+[1] https://github.com/StjepanPoljak/Hearth/tree/vsock-bpf
+[2] https://github.com/StjepanPoljak/linux-virtio-bpf/compare/v7.4-rc1...virtio-bpf-fentry
+[3] https://doi.org/10.3390/fi18100555
+[4] https://lore.kernel.org/all/20120724023657.6600.52706.stgit@ltc189.sdl.hitachi.co.jp/
+[5] https://lore.kernel.org/all/CAEXW_YR5weKdRD3DfJCUPr4eyXtj=HgTqw0=oV_0Kh2VDVhDdg@mail.gmail.com/
+[6] https://lore.kernel.org/all/6595bee6.e90a0220.57b35.76e9@mx.google.com/
+
+Stjepan Poljak (2):
+  bpf: Add a map_get_pages map operation
+  vsock: Add an experimental BPF loader for the host
+
+ .../admin-guide/kernel-parameters.txt         |  16 +
+ include/linux/bpf.h                           |  10 +
+ include/uapi/linux/vsock_bpf.h                |  78 +++++
+ kernel/bpf/ringbuf.c                          |  16 +
+ kernel/bpf/syscall.c                          |  12 +
+ net/vmw_vsock/Kconfig                         |  11 +
+ net/vmw_vsock/Makefile                        |   1 +
+ net/vmw_vsock/bpf_loader.c                    | 308 ++++++++++++++++++
+ 8 files changed, 452 insertions(+)
+ create mode 100644 include/uapi/linux/vsock_bpf.h
+ create mode 100644 net/vmw_vsock/bpf_loader.c
+
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 -- 
 2.53.0
 
