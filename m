@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920024;
-	b=cVmcRApFuu9BneYdN/ZYNRARW8ybTXrfOrMIiew1rLPT/Ps9QeZdUNdrMy6aEwDK/U1n
-	 torRCQB6aUmgsD45ihBkbh+va4AOW34FHGS/XSXffnxewhm5BM690okkQaMANGcsNFcED
-	 37unKIJcmzqHSml/tfu51bI4vha4z8yBwtsci8r71qfBLN9tU/sIYNlyeeiQ9L1RBzZE8
-	 yyHtOPRQs6WZgGbGX5RsU2bXlw/tQbpvn1hGu4sQJ1DIKodMVT+ng3isEVhRUzHWVrSff
-	 haJg5IbojMdD3z3/2W//N51KWGSM85fTWCxHrqZ+AKcJtvC/exY9l/Ui5MzGMfzeJ5Q==
+	t=1796920697;
+	b=VIwmatpoE9DQYfdHG9sJ1M4ZQaJL/yN9LlGwKaJBK1eF/hIR/+7DwJVZEB59jCLtWK5P
+	 QrCfSTu8QJmEdxrCfomhpq5Y3QZn0VWjgdChUZF66cbNb5DFuMrovXnocBECKomMUCD4z
+	 ccAhft9FOWIPQ3NITMNdyrqM03glbjV5bhR0NWLveUU/fwJNXwFS739nHjwNKA8G7guGI
+	 9hTcNnIv4zRvIyvbrKjPtakNueLuEY9WvsVIaPHf1sLpRmQepr3iDrZmSAgDHewpdKiqY
+	 1yFXryssoHvKSyli+2o6/NPBTC0VA6KOx8BNK094BdAKZA+b68k8DWldxpuYqJFKqGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920024;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version;
-	bh=jiUZxFnM8LEQPLktdlcrbdB/UnUcQ9skkHnwkTsfxVs=;
-	b=IWMGiS6nHQNDOpNb7RxnLX4SCXJsOwhEHsuun8Qty90JUrwjOKgM0U60LvOCFTbFMP18
-	 nv4G5sU3iwax1z8gq9uG2/c2rapRHnNooKz/1VXgd13VDb3zHUei8+hIxgI4lBPUrxQOv
-	 eCNGf2F3oEt5QdA1yFLTBtITrM/gzNn1mTTbaOZr2c2WufDgiTEifFTWuHwsuRf1bvJC9
-	 vph+JBder74Kj4ivAOxElkagzSjw2LkIJhyl6EgJsxwaQPauPN+Ap26XVCGN5Byv6v6uu
-	 mEVWtG/VSrk42P5YJXpiZ4+abvC8c2rGz9PNTZ/2E+rN24wPwK+d0sHgq/Ujb2KUweA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920697;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=13vtxZUxQZWYanAasgAWRV7IAeuH/9QpJPuHMdfGT7c=;
+	b=q38JPChHagLdTecTlHt3fV6JYYUPrbQYg4FBtUE7OxoQciC+ErRapA3oY6DvVeaV/KU2
+	 Tx2nfMhxTdzsL+uDwvz98wUfqkj7Z1KaBffpq8XE+cOn9dU7KQiAhSzjXhBsus8TdS/1/
+	 V3RT35ZXoz3IEZWjgtW4t/8I8GtxoPObacw1e2eb89sIzzz4qsDYBJmh+ToIWWGiKshl5
+	 3GSdrCI0EYF1pYIearMJuWd+tZAkO2sw8uMHCGgEbr5ByYCyBsw2qt7lEZiI5c9u9EPwk
+	 YJdPqLN3FhFuuCatvYta1yEBhGUyoXadI2yWbO4HMk0Ux2zYjX1CGLglFbMpCqfh4gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=XCxZJ6+2;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V6iKYMwa;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDCA606A335;
-	Thu, 10 Dec 2026 16:27:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEDCA606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8F0606A330;
+	Thu, 10 Dec 2026 16:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE8F0606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=XCxZJ6+2
-Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
-	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BA47KIo1029316;
-	Thu, 10 Dec 2026 08:26:38 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=jiUZxFnM8LE
-	QPLktdlcrbdB/UnUcQ9skkHnwkTsfxVs=; b=XCxZJ6+212RbI4aubWLPdEryevo
-	l/PlIdKkp5D7MqYa/d9PR+htnTDpeNXdgOeJMB4pscx/JZX+cxH1cirmktLkeEVW
-	Kv6jlLgNbAtnwQjb+fPB3WRphZDPOwyOedQDyn1ouC6ZZ2TFZCZSyrVc4RnNAfGQ
-	/pfQjCfK4seb6z182BNvt9TdKzR/wSCQQz5QZDx8fQ9mH0vVWxYhv79cGG2ghenv
-	KA65njs9wD7SR8CkKBJ15qNRUK8zja+7BsmLS/Lw7rU2TziA+JdSHfonqDDThz6T
-	rTPUM17+i8/+JmWSNOH+u4Cugaknx0AAoG8s16MtVqUN8RuCFEooTMNI9aw==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by m0001303.ppops.net (PPS) with ESMTPS id 4jfm25kske-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Thu, 10 Dec 2026 08:26:38 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 10 Dec
- 2026 16:26:36 +0000
-Date: Thu, 10 Dec 2026 08:26:35 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-CC: "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        "Jonathan
- Corbet" <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        "Stefan
- Hajnoczi" <stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        "Jason Wang" <jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-Message-ID: <axrSu45rw7zXe2Ki@devvm29614.prn0.facebook.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
- <axrBxx5qezmgXHSH@sgarzare-redhat>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V6iKYMwa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796920696; x=1828456696;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=13vtxZUxQZWYanAasgAWRV7IAeuH/9QpJPuHMdfGT7c=;
+  b=V6iKYMwa7jun4qCW6nUMihg86J9j8qxheTzEom3c8sUT3vrLnlP5B0M0
+   AbTUZCZWWRTsNGq+zA1h/Kc8R7YH+vr2mLe4iE2cYHtxe+rynxG6sYMAy
+   k4ecU/+OyvLqvc1Bh6J7lc681E1O1KGOBWSKJta7IJF5iYUGZ8oE8sxUH
+   0QNNNbR71+cgjqrWU1ofgUZaCAdWe/Eu38IkXCf1P6xjZFwRBFSH8iox4
+   GaYqt1Fqu9dBEk96hHqfESr6aaq1jF8RdxPje+xngX7zeReSB+IqyO4rZ
+   cDwQo7DqtBURcgDwprWG2oPB6YluOTCi4usqtbeodbervS+F9nIXgLb/6
+   w==;
+X-CSE-ConnectionGUID: MH28m7pfSoKOlaIpcPfq+A==
+X-CSE-MsgGUID: QNMj4wtASlm66jZaDhhb/g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5796027"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="5796027"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 08:38:16 -0800
+X-CSE-ConnectionGUID: hOfuHSr+TOW1Heq672vjdw==
+X-CSE-MsgGUID: iGX26YNMSwKQuj7A/ELiIg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15518638"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa003.fm.intel.com with ESMTP; 10 Dec 2026 08:38:12 -0800
+Date: Fri, 11 Dec 2026 00:26:07 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Peter Fang <peter.fang@intel.com>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
+	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Tony Lindgren <tony.lindgren@linux.intel.com>,
+	Chao Gao <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
+	Sohil Mehta <sohil.mehta@intel.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Kishen Maloor <kishen.maloor@intel.com>,
+	Nikolay Borisov <nik.borisov@suse.com>,
+	Elena Reshetova <elena.reshetova@intel.com>
+Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
+ quoting
+Message-ID: <axrSn1pj5mbjEy44@yilunxu-OptiPlex-7050>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-5-peter.fang@intel.com>
+ <axfDVTbGgIyrU4+x@yilunxu-OptiPlex-7050>
+ <axiqY_n8T2XdsADs@intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -99,161 +98,55 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axrBxx5qezmgXHSH@sgarzare-redhat>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX+SPwHiJJfyCY
- Ikl7WLu62DPWhcXvf9IdG7e7k9PSjcfH2mHOYJEA+m/XQOZzLuVtaBi96gEKSn0imqj3i8y/dri
- P38aS+AfEj887kpadxyWUYLWfeRB6P9egglSL+nntuFilKAB1V6N7i6kJiRNNCotc6gzLbYDSYk
- 4N73vfLjVMZsdTLGYQh6Gqoeat14Qi+GPbRvulOsRdoT3RFfYvXBDXjMnN25DwCYSDjFso8XzjW
- y5zCqAmQ6T4Y9aceE5+MBRinvr5FKgf5qRXMwGGEaLT1/iidyh8/cEUQMDizXS92nvR3MUuAThV
- tg7hd6L4X6RjLnkxOXBH0z5/tKqWeeH/WfO0o9e7T40Hj+jJCubd6W9WAbGB2RI+IPH9rFw2xG5
- AxzTuvNIftMpJIPToPJ4v7Q5fK+aewQVwHv5tSc82ieHWwyVu1zEkWU2bCFjI0ohdXV5HqnLU7S
- RI1Pb/D3apLaAA9v+WA==
-X-Proofpoint-ORIG-GUID: BDJSAuP7cxn4eDBpA01fuMXbHleBbmIn
-X-Authority-Analysis: v=2.4 cv=WN3qzXsR c=1 sm=1 tr=0 ts=6b1ad2be cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=VwQbUJbxAAAA:8
- a=20KFwNOVAAAA:8 a=VabnemYjAAAA:8 a=obkYGYCa9eBnJMKJB6kA:9 a=CjuIK1q_8ugA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-GUID: BDJSAuP7cxn4eDBpA01fuMXbHleBbmIn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfXy+Ppha6jUaUQ
- vSQLSB2Hm9J7uL2On3rUmcFun1bLno4YXilrLTBtzNKhjr2GZOjmACIUZigfXVWOZBiOTDu6XjI
- rINR7T6hSPlNlkZNe9zIW38Fx0F205E=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+In-Reply-To: <axiqY_n8T2XdsADs@intel.com>
 
-On Thu, Dec 10, 2026 at 04:21:49PM +0100, Stefano Garzarella wrote:
-> On Mon, Nov 30, 2026 at 05:06:52PM -0800, Bobby Eshleman wrote:
-> > Namespaces let a host isolate a VM's vsock traffic to a specific
-> > namespace, but in a guest vsock traffic cannot be isolated to a
-> > namespace. The vsock device is hardcoded to global mode and can't be
-> > moved into a local-mode namespace.
+On Tue, Dec 08, 2026 at 05:09:55PM -0800, Peter Fang wrote:
+> On Tue, Dec 08, 2026 at 04:44:05PM +0800, Xu Yilun wrote:
+> > > +	/*
+> > > +	 * There is a 1:1 mapping between a quoting session in use and a
+> > > +	 * quoting thread in the TDX-Module. Since KVM guarantees there are at
+> > > +	 * least as many threads as logical CPUs, limit the number of sessions
+> > > +	 * to the same number to ensure there is always a free thread. Using
+> > > +	 * the module's own limit would make the ABI unpredictable.
+> > > +	 *
+> > > +	 * In a typical setup where TDs aren't oversubscribed, there is always a
+> > > +	 * free session since each TD runs at most one session at a time.
+> > > +	 * Otherwise, let userspace handle -EBUSY when sessions run out.
+> > > +	 */
+> > > +	session_id = ida_alloc_range(&tdx_quoting_ida, 0,
+> > > +				     num_present_cpus() - 1, GFP_KERNEL);
+> > > +	if (session_id == -ENOSPC)
+> > > +		session_id = -EBUSY;
+> > > +	if (session_id < 0) {
+> > > +		ret = session_id;
+> > > +		goto out_unpin_quote;
+> > > +	}
+> > > +
+> > > +	ret = tdx_quote_generate(&kvm_tdx->td, session_id, virt_to_page(report),
+> > > +				 gq.report_size, quote_pages, gq.quote_buf_size,
+> > > +				 &quote_size, &cmd->hw_error);
+> > > +
+> > > +	ida_free(&tdx_quoting_ida, session_id);
 > > 
-> > Introduce a vsock generic netlink family with VSOCK_CMD_DEV_NETNS_SET,
-> > which moves the device to the namespace given by the netns-fd or
-> > netns-pid attribute, as rtnetlink and devlink do, or to the namespace
-> > the request was sent from if neither is given.
-> > 
-> > VSOCK_CMD_DEV_NETNS_GET reads the assignment back, reporting the
-> > namespace as an nsid relative to the caller. VSOCK_CMD_DEV_NETNS_SET
-> > replies the same way for the namespace the device was moved to.
-> > 
-> > The command requires CAP_NET_ADMIN in the initial user namespace. A
-> > privileged user wishing to "unassign" the device can move it to the
-> > init_net, which is hardcoded to global mode (so no unassign call is
-> > necessary).
-> > 
-> > Connected sockets that can no longer reach the device after a move are
-> > reset with ECONNRESET, so as to prevent reachability from the previous
-> > and now disallowed namespace. They are reset the same way as when the
-> > device is removed (see virtio_vsock_reset_sock()), which keeps the
-> > semantics simple: the old namespace sees the move as an unplug.
-> > 
-> > Device netns assignment is rejected when it would cause a CID collision
-> > (e.g., moving a g2h device with CID 10 into a namespace with a nested
-> > H2G VM with CID 10). On namespace destruction, the netdev approach
-> > cannot be emulated. A netdev's IP addresses are removed before it
-> > returns to init_net, which makes an address collision impossible, but
-> > the vsock device keeps its CID. Instead, namespace destruction is
-> > deferred until the device has moved. Again, CAP_NET_ADMIN in the init
-> > user namespace is required for the assignment.
-> > 
-> > Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
-> > Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
-> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-
-[...]
-
-> > 
-> > static void __exit vsock_exit(void)
-> > {
-> > +	genl_unregister_family(&vsock_nl_family);
-> > 	misc_deregister(&vsock_device);
-> > 	sock_unregister(AF_VSOCK);
-> > 	proto_unregister(&vsock_proto);
-> > 	unregister_pernet_subsys(&vsock_pernet_ops);
-> > +
-> > +	put_net_track(rcu_dereference_protected(vsock_g2h_net, true),
-> > +		      &vsock_g2h_net_tracker);
-> > }
-> > 
-> > const struct vsock_transport *vsock_core_get_transport(struct vsock_sock *vsk)
-> > @@ -3247,13 +3657,18 @@ EXPORT_SYMBOL_GPL(vsock_core_register);
-> > 
-> > void vsock_core_unregister(const struct vsock_transport *t)
-> > {
-> > +	netns_tracker old_tracker;
-> > +	struct net *old = NULL;
-> > +
-> > 	mutex_lock(&vsock_register_mutex);
-> > 
-> > 	if (transport_h2g == t)
-> > 		transport_h2g = NULL;
-> > 
-> > -	if (transport_g2h == t)
-> > +	if (transport_g2h == t) {
-> > 		transport_g2h = NULL;
-> > +		old = vsock_g2h_net_swap(&init_net, &old_tracker);
+> > Why does the TDX module expect the host to provide the session_id, and
+> > given that the host just picks an arbitrary value and frees it anyway,
+> > what's the point of needing/choosing the argument?
 > 
-> IIUC here the device goes back to init_net without the has_remote_cid()
-> check that vsock_g2h_net_assign() does. If, while the device was in a local
-> netns, a vhost guest in a global netns took the device's CID
-> (vhost_vsock_set_cid() allows it, since the g2h CID is not visible from
-> there), after reloading the virtio transport we end up with the same
-> collision that assign refuses with EADDRINUSE. Is that acceptable as a
-> corner case (maybe worth a comment/doc note), or should we handle it
-> somehow?
+> My mental model is that sessions are a global resource in the TDX
+> module, and the session ID points to a slot inside the module. We
+> actually discussed having the module allocate states internally or
+> having the guest provide state pages in the TDG thread [1]. But now we
+> are returning to the host-based approach so the kernel does the session
+> allocation. In theory you could have more than one session per TD but
+> it's not a common case.
 
-This can happen and unfortunately I think we just have to accept it. The
-same collision already exists if we do an unregister, start the
-vhost-vsock/VM with the colliding CID, and then register again, all
-without namespaces, and I'm not sure how to resolve it perfectly. Don't
-love the idea of blocking registration and yielding possibly unexpected
-privilege to /dev/vhost-vsock... though I guess if users already have
-the power to introduce CID collision bugs its maybe not any worse to let
-those users block g2h registration.
-
-I can definitely add a comment/doc note in the resend. And maybe worth
-exploring a fix for both scenarios in the future (if possible)?
+The changelog says the kernel only allow one Quote request per TD at a
+time. So I'm wondering if we really need a dedicate ida to manage the
+session_id. Why not leverage some existing TD identifier? kvm_tdx->hkid?
 
 > 
-> > +	}
-> > 
-> > 	if (transport_dgram == t)
-> > 		transport_dgram = NULL;
-> > @@ -3262,6 +3677,10 @@ void vsock_core_unregister(const struct vsock_transport *t)
-> > 		transport_local = NULL;
-> > 
-> > 	mutex_unlock(&vsock_register_mutex);
-> > +
-> > +	/* The device is gone, so release the namespace it was holding. */
-> > +	if (old)
-> > +		vsock_g2h_net_release(old, &old_tracker);
-> > }
-> > EXPORT_SYMBOL_GPL(vsock_core_unregister);
-> > 
+> [1] https://lore.kernel.org/all/24a751d16ba0dc37aa7774df5739f39734cf9aca.camel@intel.com/
 > 
-> Note: the following nits were flagged by an LLM-based review, please
-> double check:
-> 
-> - After this patch vhost_vsock_set_cid() calls __vsock_find_cid(), so
->   the only remaining user of vsock_find_cid() seems to be vsock_bind()
->   in af_vsock.c. If so, the EXPORT_SYMBOL_GPL() and the declaration in
->   include/net/af_vsock.h can be dropped and the function made static.
-> - #include <linux/mutex.h> is added to include/net/af_vsock.h, but
->   nothing in the header seems to use a mutex (vsock_cid_lock()/unlock()
->   are plain function declarations). Is it still needed, or a leftover
->   from an earlier version?
-
-Both legit, will fix.
-
-> 
-> Thanks,
-> Stefano
-
-Thanks!
-
--Bobby
+> > 
