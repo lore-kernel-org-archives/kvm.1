@@ -1,55 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925269;
-	b=d/AZ4mehLWyP494197gakbksxmc9JBetTwBEJSoiPxGkzPdDj6VWiTsyHYy+nB1mFvBh
-	 kuwCct91/jOZZ0YGSSeGEyyfs/2x8cOdiKZXfQdq5ZBMVlEZcnL60Yzm51ewRx/Otug54
-	 iuNUkxZb6qgsTfExbPUD81nKhNozbXGLKOMPLUugJaaGMFXebr4Agc7mhNb1QBUfdz7/q
-	 MzbXm2UAmNviT9Jyu1XoQnOtKyUFwZZdOYoMAmwYu2Ei7thD0IjBzdlBZad/W46Nu2f2H
-	 QKIA+Yd+008nwoCGXEhkZC8fzu2cKZdmhUpQDlyoh2OdFTSuhKbux5bQwIGus/aTLfA==
+	t=1796925874;
+	b=NykrEnAIfZIUXJxmQ1kFO4KICnE1tUpSWy8zWYeq61fKXR4vjPCL+ChPGA/759pb7rbC
+	 giAFDLT3Eo6GgA7rImMECi0L5mYvLGIn3NzNJ1fl4JyIwPtm+qt2hIkEyA001vcwM05Qi
+	 rvwN0KUQSxlwFKkTDotP1xPLpynW3M89Gp9k1fbEat+q7fmx6lBp236rwSKA7RKWS6jXo
+	 36M733BkZRFrVAPppXuUabyF7qG6T5u4YB8Tw87ShyPR8U9N91AVdc49VhlvTdO98WEHp
+	 gJLExgkDwsPv1i4XTBtylePFzhJ/X6s/Q9xhyBmwA79/A5VZxEW1BOoWlg4yitDN0JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925269;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/ZB359qppEY8mrdAAq9B2RdjvvrL034uhs6waamwKG8=;
-	b=eGHqsQ0kBRCSVBo/jmyhrxplx06O/sxKJWiWqyc6N1BIzO9QR0gBrHmHMKYu37XcOam6
-	 bHLzSHyZ0K8RHI3316+guiukGM/HT6G0f16aa+dENRNqqTsR+WyqGLQuEfLnuC7qQ7A7w
-	 hTK4Hv6R0WZYU5I78yR8k6kyeNEkuu+rVZoRA/ALYsEbnxgYAQ95ajP9DWBljDx30EBVM
-	 dRWKwrcKvOKcuaPZTAaPnF6LjGOm+qyT/ORJRLinbq/hSoL0DiKhEEOk6bT2wdfTZbsm0
-	 SiRDET8Q55l1cIk5x5HghwwNlvAlfIPFRixq0NNNBDhvgidUqhRo04H61SKUF9Hv3RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925874;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=PZRaSiKWqwCZkEUvKRWO7YzZ61ZhLMnW+oTHu5tLFDk=;
+	b=JkEJOmgLYQU2emPLWXkuPmQwZlsHjhXfz3MKLIz0CJDy9cJajM/5jmiYVKRjdUmRd+g6
+	 ajDYx5husGYfDEIyALk1ozVN8iCH3rowlKwvrWXb90FWJcZz6WSOXvzElgotZx7LXSUzu
+	 YIVEEQcwiS1Xiruev11GHKPWA+8yscHmFNgEjAp1r0QhdEAMKLaw/DGhWqB4UvxbSnZU4
+	 1dnrYQk1nemXcFc+G2w2zeETxaruVyRni66BmxyWI9OqfWuBuE7nK/192qwc5FrWStohf
+	 nT6StU06LlJ+801E7itUtYvq9FaI01VYCxdSF4NHWFBEp1gT33L1LgoKcTdEUYrP24g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcHnOXL2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=de.ibm.com;
+	spf=pass smtp.mailfrom=de.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="EO/KOxud";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1B8606A327
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 17:54:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A633F606A334;
+	Thu, 10 Dec 2026 18:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A633F606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=de.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=de.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcHnOXL2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DE6A1F00936
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 17:54:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925269;
-	bh=/ZB359qppEY8mrdAAq9B2RdjvvrL034uhs6waamwKG8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=XcHnOXL2HY3UyWPlFEy9jGrKav18skI/yyMeX9ZS8L1TQwEunDO/R+4ExLHNRWCGY
-	 ugEHTdXJewxPnUoZSxnpqQoiYGYSvyr6ITs63jDLEyFx/PV6Hw1XJYBiMas4rIVQV0
-	 RYSxQA1k+enExCCDnF+9C1RGRNFh1GiNEvVWZBLEgVqkgPUG2QkDx8PORADT8Zfeys
-	 Ms8Jiu4Tep+e91SYWrS3+AeN68KxL7YuSERoTZggNSZnp2BwO1rPGvv4PMr9m91reu
-	 OKzMxkyGMcsf1kzaEohukQOccQZPZfe2O1lkpTgcTs9OEmDebMCIHfiFK5a824qkuB
-	 E2U1Le5bsRXdg==
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c55ceef2408so14076266b.3
-        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 09:54:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEiD8bT/UHmE4BjOCAdSK2HL3QwN5kKl4hDpx3hVjA59phWzxgOKO8J8jj3zIr6gtwlhdc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCQH3s5qRxOmBvJ3T/gE9hzIPLj7nsYONrIjzE4jJ2hWUCX0ew
-	ZWrJH4vxTais/qAG69U4uWdib5krpZLsYKxHdPl+4pcWejR+r91nYQi5Dnku0vBqCQAq7VOVM6c
-	DlvikMoIDdhXW5oH074OauVyS+w5/eQc=
-X-Received: by 2002:a17:907:96a1:b0:c55:699c:f193 with SMTP id
- a640c23a62f3a-c55961d5963mr489081866b.48.1796925267986; Thu, 10 Dec 2026
- 09:54:27 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=EO/KOxud
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BADCmw73502885;
+	Thu, 10 Dec 2026 18:04:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=PZRaSi
+	KWqwCZkEUvKRWO7YzZ61ZhLMnW+oTHu5tLFDk=; b=EO/KOxudPFsnagvGUjKNIj
+	F1VSOz/ItCEI8vfP7uS5cvdgQ1WHmprsS6a2OQOjU/YRZWyPeUVb+Tzr2Xm981G9
+	b+hrsf0dLVHrDOymfu0Pvgj1jTrQh9vO8F4m1m+vnjDCEomaAT8HlkRI7TSOmUkW
+	5Spbht7yNH+0p0cUN8kDeaf2+h4rECcIXFDOWoFTJ/7zn/FHaLVjKAYvLPXt5DZ4
+	gHeupderwG0Nk66XN5jsWqhOC8E1qqR1bfPRbkgqWh3GQXxg12sAfRmNX7FXinNY
+	Sl5TuMolWB81ywG4ykGi97ZnwIHkAb8WqNw44bEQGA1lCL4RHxuXMYWaLiegyN4A
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4aqq5-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 18:04:30 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAFC3VT2876903;
+	Thu, 10 Dec 2026 18:04:29 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxhms8-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 18:04:29 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAI4R6U19858024
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 18:04:27 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 474935805F;
+	Thu, 10 Dec 2026 18:04:27 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7185058051;
+	Thu, 10 Dec 2026 18:04:25 +0000 (GMT)
+Received: from [9.111.37.74] (unknown [9.111.37.74])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 18:04:25 +0000 (GMT)
+Message-ID: <ef1291d6-833f-43db-b696-414480afda96@de.ibm.com>
+Date: Thu, 10 Dec 2026 19:04:24 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,127 +85,116 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207180843.920630-1-yosry@kernel.org> <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
- <CAO9r8zNpM31FuTdWgBFq-=dvn-ME_ShQoqKoedZocjZ79mrxyA@mail.gmail.com> <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal>
-In-Reply-To: <axrgvdtgxSQ7GGlj@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 10 Dec 2026 09:54:14 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
-X-Gm-Features: Aa3M54oHvUMyNztPdgjyMUPCcP7EgEUNxzzxaIUwrgJdXr5yGNMSvj_mbY8FHno
-Message-ID: <CAO9r8zNX-QgNr8=gRcXwzvTd2egDbDH=mFR5VEUqUXNzSoZvYA@mail.gmail.com>
-Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
- and VM migration
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
-	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 2/7] KVM: s390: Prevent removing memslots containing
+ prefixes
+To: Claudio Imbrenda <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, david@kernel.org, frankja@linux.ibm.com,
+        nrb@linux.ibm.com, gra@linux.ibm.com, seiden@linux.ibm.com,
+        schlameuss@linux.ibm.com
+References: <20261210165233.277957-1-imbrenda@linux.ibm.com>
+ <20261210165233.277957-3-imbrenda@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@de.ibm.com>
+In-Reply-To: <20261210165233.277957-3-imbrenda@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfX3fyJ1MB1Lgoy
+ lJcKcGUU1WQ+jx2TMS6nteWNH3ha7cUxdLR88hPqjLis3jH78uwbLsqWZqpY7J6zVvxQsrQfxSG
+ 2lN6LuIDi8L0WzTt+4V9YQeFb66jXjRag/PXAUBn+R8yni8W7jf6Vld44TIhgkEKBeeBu/3wvrG
+ UBaTIG/Mud33xK/mvEN9Qjt5Jgf5jjcBjYwgJLUWAaekzdrGWWak/q2ttk62H8Yyb/cU1oAUY/f
+ XTJMs5KrACOmQQMQ5MVEdeYOAAx7P4C9QfN5T0vpSTg5iyii3rncolv+wnqSHcej6MtWXE3rlfV
+ UOXDqGDUbEsZIVufXgar0nzglkWqI/5+V6JI5QaRsK/OetA7xNOGHU3sJ4vWKl05eujlRs96jYA
+ zVzdVK+SK1pPiG2MxjH8aTxUeAFmURbOtnjXmjF4odK3YOAVAemD5pICICkWvESfSsRDXbaozii
+ ZyTR0tnabQh93yEcb5Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfX6xn6/vkBPrsh
+ ozzIyJfN2eZTrvcWYTvuL5tQpLkUWKTjqu/8JzfxbKwz+tm3MYJXrEtph0QUGk8S7GGCIhyaj6l
+ 1e3pz+YnkXcT9TOxp5Hx74H7njlGRPM=
+X-Proofpoint-GUID: q2k-VpmmcDk7RBeStp6qBJwgtaNzqKre
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1ae9ae cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=KSqOYien8Y69lpiCQkEA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: q2k-VpmmcDk7RBeStp6qBJwgtaNzqKre
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100071
 
-On Thu, Dec 10, 2026 at 9:26=E2=80=AFAM Sean Christopherson <seanjc@google.=
-com> wrote:
->
-> On Thu, Dec 10, 2026, Yosry Ahmed wrote:
-> > > > Since sev_vmcbs[] can now be written/read concurrently from remote =
-CPUs,
-> > > > use READ_ONCE()/WRITE_ONCE() for accesses.
-> > > >
-> > > > Note that resetting the tracked VMCB pointers is always safe. It ca=
-n
-> > > > cause extra TLB flushes, but never missing a flush.
-> > > >
-> > > > Fixes: 54526d1fd593 ("KVM: x86: Support KVM VMs sharing SEV context=
-")
-> > > > Fixes: b56639318bb2 ("KVM: SEV: Add support for SEV intra host migr=
-ation")
-> > > > Cc: stable@vger.kernel.org
-> > > > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
-> > > > ---
-> > > >  arch/x86/kvm/svm/sev.c | 36 ++++++++++++++++++++++++++----------
-> > > >  1 file changed, 26 insertions(+), 10 deletions(-)
-> > > >
-> > > > diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> > > > index f91a477fbbbbb..d71856b8d3235 100644
-> > > > --- a/arch/x86/kvm/svm/sev.c
-> > > > +++ b/arch/x86/kvm/svm/sev.c
-> > > > @@ -320,19 +320,30 @@ static unsigned int sev_get_asid(struct kvm *=
-kvm)
-> > > >       return to_kvm_sev_info(kvm)->asid;
-> > > >  }
-> > > >
-> > > > -static void sev_asid_free(struct kvm_sev_info *sev)
-> > > > +static void __sev_clear_asid_vmcb_tracking(unsigned int asid, stru=
-ct vmcb *vmcb)
-> > > >  {
-> > > >       struct svm_cpu_data *sd;
-> > > >       int cpu;
-> > > >
-> > > > +     for_each_possible_cpu(cpu) {
-> > > > +             sd =3D per_cpu_ptr(&svm_data, cpu);
-> > > > +             if (!vmcb || READ_ONCE(sd->sev_vmcbs[asid]) =3D=3D vm=
-cb)
-> > > > +                     WRITE_ONCE(sd->sev_vmcbs[asid], NULL);
-> > >
-> > > Doesn't this need to be an atomic RMW?  If the assertion it that ther=
-e can be
-> > > concurrent writes, then the READ_ONCE() can effectively get a false p=
-ositive.
-> > > If the "resetting the tracked VMCB pointers is always safe" is assert=
-ing that
-> > > clobbering the cache is functionally ok, then plumbing in the @vmcb i=
-s a
-> > > performance optimization that can and should go on top, especially si=
-nce it
-> > > sounds like that code is buggy.  Or we can just drop the optimization=
- entirely,
-> > > which honestly probably has my vote.
-> >
-> > I had it without the optimization first, and Sashiko (locally) shouted
->
-> This is why I dislike off-list review, even when it comes from agents.  I=
- get that
-> people want to avoid posting broken code (I am one of those people), but
->
-> > at me for how awful I am for clearing sev_vmcbs[] redundantly for
-> > every single vCPU being destroyed. I thought about it for a bit, and
-> > naturally made the decision that you wouldn't agree with (as usual).
-> >
-> > It is an optimization, but it fixes a "regression" introduced by this
-> > patch, which is why I didn't add it separately. Previously
-> > sev_asid_free() was called once per VM and cleared sev->vmcbs[asid] on
-> > all pCPUs.
->
-> > Now, it's called on every vCPU destruction
->
-> Why?  I don't understand why the fix isn't:
 
-I think there's a window where the VMCB is freed but sev_vmcbs[]
-didn't clear the pointer yet, and if the freed page is re-allocated as
-a VMCB it can miss an ASID flush in the meantime. This can only happen
-if the ASID is the same, so potentially with mirroring or something
-like that. Maybe VM#1 is mirrored by VM#2, VM#1 gets destroyed while
-VM#2 is being mirrored again? I don't understand SEV enough to know
-what is possible. I do it on vCPU freed because that's when the VMCB
-is freed and can be reused.
 
-New mirrors should flush on the first VMRUN as last_vmentry_cpu =3D -1,
-and new migrations should be handled by the new call in
-sev_migrate_from(). So maybe it's safe to just do it once in
-sev_vm_destroy().m
+Am 10.12.26 um 17:52 schrieb Claudio Imbrenda:
+> If a memslot contains the prefix of a vCPU, it should not be removed,
+> as the vCPU won't be able to run anymore, and the VM will crash.
+> 
+> Since most guests will set the prefix only once during the lifetime of
+> a vCPU, this check is enough to catch most erroneous attempts at
+> removing memslots containing prefixes.
+> 
+> The check is not perfect, and races are still possible, but extremely
+> unlikely. A memslot containing a prefix can only be removed if either
+> the guest or userspace do questionable things; any guest crashes or
+> hangs in those cases are deserved.
+> 
+> Fixes: b0c632db637d ("KVM: s390: arch backend for the kvm kernel module")
+> Cc: stable@vger.kernel.org # arch/s390/kvm/kvm-s390.c before 7.3
+> Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
 
->
-> diff --git arch/x86/kvm/svm/sev.c arch/x86/kvm/svm/sev.c
-> index b90c5f14c1ac..90fe8355e378 100644
-> --- arch/x86/kvm/svm/sev.c
-> +++ arch/x86/kvm/svm/sev.c
-> @@ -3029,6 +3029,7 @@ void sev_vm_destroy(struct kvm *kvm)
->                  */
->                 mutex_unlock(&sev_mirror_lock);
->                 kvm_put_kvm(owner_kvm);
-> +               <nuke asids>
+not sure about that. If a VMM wants to gracefully remove memslots on shutdown
+it will no longer work. What about VMMs and testcases that create and
+destroy multiple VMs in one binary?
 
-I would honestly just do it before the is_mirroring_enc_context()
-block, then we can drop it from sev_free_asid(). WDYT?
+> ---
+>   arch/s390/kvm/gmap/kvm_mmu.c | 25 +++++++++++++++++++++++++
+>   1 file changed, 25 insertions(+)
+> 
+> diff --git a/arch/s390/kvm/gmap/kvm_mmu.c b/arch/s390/kvm/gmap/kvm_mmu.c
+> index cea38de7dcb1..0abddebdec39 100644
+> --- a/arch/s390/kvm/gmap/kvm_mmu.c
+> +++ b/arch/s390/kvm/gmap/kvm_mmu.c
+> @@ -46,6 +46,14 @@ int s390_kvm_mmu_get_dirty_log(struct kvm *kvm, struct kvm_dirty_log *log)
+>   	return r;
+>   }
+>   
+> +static inline bool is_gfn_still_in_memslot(const struct kvm_memory_slot *oldslot,
+> +					   struct kvm_memory_slot *newslot, gfn_t gfn)
+> +{
+> +	if (!is_gfn_in_memslot(oldslot, gfn))
+> +		return true;
+> +	return newslot ? is_gfn_in_memslot(newslot, gfn) : false;
+> +}
+> +
+>   int s390_kvm_mmu_prepare_memory_region(struct kvm *kvm,
+>   				       const struct kvm_memory_slot *old,
+>   				       struct kvm_memory_slot *new,
+> @@ -61,6 +69,23 @@ int s390_kvm_mmu_prepare_memory_region(struct kvm *kvm,
+>   	if (kvm_s390_pv_get_handle(kvm))
+>   		return -EINVAL;
+>   
+> +#if KVM_S390_MANAGES_S390_GUEST
+> +	if (change == KVM_MR_DELETE || change == KVM_MR_MOVE) {
+> +		struct kvm_vcpu *vcpu;
+> +		gfn_t prefix_gfn;
+> +		unsigned long i;
+> +
+> +		kvm_for_each_vcpu(i, vcpu, kvm) {
+> +			prefix_gfn = gpa_to_gfn(kvm_s390_get_prefix(vcpu));
+> +
+> +			if (!is_gfn_still_in_memslot(old, new, prefix_gfn))
+> +				return -EINVAL;
+> +			if (!is_gfn_still_in_memslot(old, new, prefix_gfn + 1))
+> +				return -EINVAL;
+> +		}
+> +	}
+> +#endif /* KVM_S390_MANAGES_S390_GUEST */
+> +
+>   	if (change != KVM_MR_DELETE && change != KVM_MR_FLAGS_ONLY) {
+>   		/*
+>   		 * A few sanity checks. The memory in userland is ok to be
 
->                 return;
->         }
