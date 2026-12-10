@@ -1,110 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909926;
-	b=PLN4+7QGxOedc+ixitQTyETQQK4HaoxFgLLoiLedro+N7HM4ClqwSPqMXR00CgZhZnvu
-	 5k7oxCs79hNos/YUIBGT/7fjFnH9rMurcdLBVT729zPEe4K5RWpUHpmn084DZgii+jxZF
-	 gmtY1FWGgnwFesqyQk7KcgWPnMQy/2uxFrathRql5K7TYNPSkeE23W616znkLW1fFuggq
-	 ObAZBsD+BXsKS0OwIj1dvCyfw7OTIbnqsCC8RSMk7FHCrwOrUHT60xfOjGx6EZ/tr4zWd
-	 q4xaQYq8ARgylxRZmPO12VgzDHz1n/WttqwkrQ2RLkj9TyYKe1qfc0eVlTeKWXW7BqQ==
+	t=1796910767;
+	b=flvj5JemkN1BoYKKyLP1PDDdD1h84/XqwFm5SOQJPCxDCx+/hbp63bISgzKpmsQzfty1
+	 WvDcixvuM6f8fb8BgHUP3AG9u4Lr+AH1cyHO2Mbp/Ls4BkKIqm2V3/+e1ot1Q1zCyfVZr
+	 +OhHg7qk8Z6tvykWIrrsE+Iuxc/nYN7876CJ4SVpVRw92JAaAGr7UXfJBex4HZC+fBuKy
+	 ItIVhtC1ifXzVCoU/TogZPksYQBZg2ogmHLPti7QWPtdFbS9nNbL0+mhSzatvkeJr9cS7
+	 CNCHql7bwje+L2kEqxkEAGG0EGGUlr061q3BAZ2pJZEtMNRRBKy4Ssi6WzUVheLCjKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909926;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=JoSHHGulVU3iXQPERChBgM8LL8bgfgkTV7pvxfWjiOE=;
-	b=mTj23x1VP/27Tvdk8yYnLUzzo3L3GJ5cQcdzAJRvdK6IduErcF6uLuchSOnixo1+mm0n
-	 kOYAbLkFRTjbRc965zYRO/bBFPJKbIzJAH0GIXbOpqcFzbza++FPo9d6Ce7XrSE03YXIl
-	 FTVOZCP2FK7mookB4Y+A17lyyKUEJA3bx8iSBjsHqorYmh900wAAaZ2WXcLYQlW5Y+xH9
-	 KQZdgWHU7Pdamn0idjg2vazidwuxsJ8NoiwttxycWoGm/sPKVJg1kUTflhcS8jk++yLaD
-	 Usl+av86x9O5GHrbUiIQzJR+d0q8nN1AzXlfWPX2RO4KS+1tmR4DHG2B7HMSTY2pcLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910767;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=UW5oz8iqbIEHsqh0hj5iy/rmXdKIehdpPBYmP1OueDQ=;
+	b=vgjcqYQCbu4aoD1E52RTozBXRLFkaslPi9h6Wb8kh7o6Smt6/vwQAj7CBqMOUanrZW2q
+	 KOQ+jP3zcdA+kuTQwxd+7Q1YflF/6UUXL7z9zGa0Tq5+hZRCeCsYtjQ59mBKsq4FwlK11
+	 0Ca5HIqZIJkgQoFExwDdF+ZqG1xI0lK1YsUEr/W3PsKzWseIWbDsuI06BbJPjjrbUzxsQ
+	 rTKTPl27Ex4UPld5Jh+HynYXnnSzXufLdGx9GHIy1ku31NWyhV25nhTjbF5HvPg7ixD9o
+	 GokHgtuLnH8PWdqqmtqDN/jYCGFAuCw9e0RFokT6TbkcUqYtEYb0FfctqK02d7y31VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=I7Uh+08h;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hx7Mauuv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF28606A684
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 13:38:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCF28606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8702F606A31D
+	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 13:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=I7Uh+08h
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso15109585e9.2
-        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 05:38:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796909924; x=1797514724; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JoSHHGulVU3iXQPERChBgM8LL8bgfgkTV7pvxfWjiOE=;
-        b=I7Uh+08hbm2uYYxgCjp8ISuB2J+SLYoREAOKocCuhfAwzrCRLw7B/jBISV4jBTO04G
-         d0vDGT6UTyYkBIu2D6A8HvrOpmbekLOfD1DVu++8m5mJn0QUygjnWjpVMa0saD5IoplP
-         3mgtuQBb8caMzl7PuN4nffFnlepCR1PhU1/DwnhnigzUUcdAMpGTDL5iHiHWI7jbE6oT
-         jgdw950I5slqxPilH8j9z9JQIz7J3abSnBI5NvnOyWHgVM4386jUjEH7flrZc2cLcBSk
-         absZFQougmbWw9YneQeDhwjxniYq4JDw/sK19SVph5+yFNXqSLyqomMjT0Yxxm2rp5zm
-         ABRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796909924; x=1797514724;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JoSHHGulVU3iXQPERChBgM8LL8bgfgkTV7pvxfWjiOE=;
-        b=F6IKpJYMtCYUE2WBG9UQWSjZRz2cILjqvDXa8IwErYtsnrFp9qcMRoZ5Pl+lHiKUTJ
-         lzse6z9TzGNlxDMsXEmkqAgr5hsl/geCYgqi5CdbsgFyuTOukNwJ15OBltD7A6JQGW5o
-         +IbF8MewExBUf2izbGBkB0+ugFMy5vvNEgjRmtLLbxmvIhSRHWH4iZxK5QYhb0q11cts
-         NHlK8v6MEAMs1kHVV2QWEkE7srE5TV9V9bU+gImOG7lBaGryj/4fQisWL80aH+I1fZep
-         u76PhddPqPcc8eQTJpiX+65w/p+9yy4JU1kv4R4okE6eaxvXBl4QjOrrctHckfd1TTTK
-         O4Bw==
-X-Forwarded-Encrypted: i=1; AL+hErFjbsXOGg3zXivB5zG5yMg+7Kdav79iXy+oKzoB/QzlwFWdpD/3eKx1DG1T6tl7/kJlLAo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8iVdK5b5G7KM+Hb+LZdqVNW2E7AiY5ZC9QLKlE1080XXHqYoF
-	3k48UGwD+4RtDi++96mDfEpYBa0zJnTT0es3NVEtWYA+zZ1r4IXkSeD/buegtYL1aho=
-X-Gm-Gg: AZFdTZddHvCr0uiStozyT5/6VNg/0oYiTiR6x+vMYYDklT9iUqO8i/tbVXaXm5c8Fu7
-	a0pBsHPem+qjI0IV0+7Tm1Bh6hkQFNHsCU6dVmsG5EmQw27jygu4MteXgxAxHtduOanHtUm5BC4
-	tJwT3iSSAW+bB8aFgTQoo/2ILP0dE3+x8uanKRxLzdt/Fp886faKKxjtXBXa8CfUCe/M244+u2N
-	wK+/SbtzD+BJzeCV2V9iZI0N21vOhg0IkNAYZclHCSaNd3ftfGxrMpno/DXrJimqXKO8tXCrCFs
-	5jea4ZJ8FPAQGIOZ+UKzN5XPMi/CM7Nxq2ADI66aA95AVHj70EeuLp0qC9lgJqWnmZrpsZMfqnj
-	36T1sRGuERzW8nsoUp/1HK71QAzLSgxNo3PMgc9y2fcUYb0gULLh8PEEs/UHo75xyTv37UQRd2w
-	RdBZs6IjuioTV1ikKxpbq0RbzQg5cCdeZUefjUtjX46ad6REVeEVTMEH9nFHg1/AX9KTDWDy9x2
-	COAwhre7XIhFNlNQ59gnvdjJcuzDeDay6VbeeK/QJrUQEytmefff1LiyETP+ab6Zmbdqlc6x+eZ
-	FK//0dhfxzqXnuPWY5Cr2vmpHbCh6+czeTR3ZA==
-X-Received: by 2002:a05:600c:699a:b0:4bc:1c3e:c345 with SMTP id 5b1f17b1804b1-4bc1c5d7632mr37631945e9.22.1796909923946;
-        Thu, 10 Dec 2026 05:38:43 -0800 (PST)
-Received: from localhost ([208.127.45.21])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a9041eesm43809945e9.0.2026.12.10.05.38.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:38:43 -0800 (PST)
-Date: Thu, 10 Dec 2026 14:38:39 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>, aik@amd.com
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <axqq-zZT0WAZGpCa@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <aw16t1hwXcT89wRd@FV6GYCPJ69>
- <20261130203538.GB114472@nvidia.com>
- <axAlm15gTqRk45XI@FV6GYCPJ69>
- <20261202150802.GC868208@nvidia.com>
- <axErfyEaDkjcK5ri@FV6GYCPJ69>
- <20261208171629.GC139675@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hx7Mauuv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8F111F00936;
+	Thu, 10 Dec 2026 13:52:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796910767;
+	bh=UW5oz8iqbIEHsqh0hj5iy/rmXdKIehdpPBYmP1OueDQ=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=hx7MauuvHUb489t1/pAXLDS3Qonc7h/A5B8xwuYvYzzsggGhQRRTKzu7fJjhItYlf
+	 tNEDSHzTm3HLp/Q5YJlOs0VN5PwGnUG0E3eYglTR83yXmx4yM4L1ZXIpm39coXwWwl
+	 uDDmvEe+ilmDaFZVZdWyfeoIZ/SD1GDBiHk566lWCAa+DQUVSLKtJ5Pcq2DM4C8lBy
+	 hudYu5RofcibTPcvgFtiZ9z7jwzGM+FGdeTHbV47KccH6rp/N2xURjz4nKYBV1A0x7
+	 rKnRPdNrI2p02ybj0owZT2KsoAK7JR7X5X/FRXmYg1C0wpKg1NEgQQMZzmcUU4F3OF
+	 StufRlxxRVs2g==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 3EF02198003A;
+	Thu, 10 Dec 2026 08:52:45 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 08:52:45 -0500
+X-ME-Sender: <xms:q64aayvK_bIBPF9SC_BiDx8hdDP-O7VeUVWRHBZ62Kqp561jfZEm6Q>
+    <xme:q64aaySK5L5-jCIfSUV3Pfsyizko0k2pfttGuu6M9X5KyPVhOknhcNTWuvE5RG8tm
+    uY-swWYKg7eQH2ClfR5qA2LWbH2fSX8c8Cd0DLpBYbIDc1z8fj82aLt3w>
+X-ME-Proxy-Cause: dmFkZTFZcYkALExoXrMoXrffoi+EbOZ9N2WAMokpNISGF0FZJlkvyyk3ppWTPmdGvh0lKB
+    pGPsgkr+Dd6VGSuEAXwPn9cswUSReGWV/XzWTpBjmtkIZfvE9iLLWPFXqpcB7EY9ek06n2
+    K7JNjbzFz3IcFvPAxbaOA4aXyEgGg+3Bnj/Yt4WErTtiazWwNg/Rqs+XyNOAxKdAh6cN0n
+    c4A+1Yx/qqQXFWsXo4LDPYxncChvS4cyKCREeOittXupMz8jew8VeToBlBo0hJZi95mYKN
+    dy7QMWhJldqLp0pNZ1QFI3j8kvpGTb0v8mkuYAOcDP/6OHldPDrLHYXrOYVMWGe7U3/SRq
+    kIjF8wG4pa3+m85Eb0Pec385+3iVMgYhSB1DYlhevHFOjxaM3Pmy9cnvQT4FrSAIF2mJWh
+    JjfsW8l04WFppCDMkvtVgQBLYflS66h/Ph3g6FX8r2OlQIgqq8ZROqTXpDSYic0ynCOi/t
+    AZPEp4bB28l+JAc8WfCiyNuQPcYnAVD/pYCOALu52pDMr/eGjArNRyrM0AKfKq19+RKmX3
+    Xq+fonV6FfJIuERih5FeP4nM50ygpxPCudVaoWVeNBeMpJ0Xd1WIsiqicf5KeQhPXxhYLm
+    MCUUny2kvLKGLndTSOyNjFa53h6G47AiTSUzIzwK+3byGePqzDTAkKGdJN7w
+X-ME-Proxy: <xmx:ra4aa0DqShYbSRrB1_MmTyKt8gsECoqpv4tM9dZyPoDa8dCHRRR-ag>
+    <xmx:ra4aawhbRLREtLv1ZLLzDNfTnKI4m8_FcDnj1hdb_UA3_6JZo5Zdnw>
+    <xmx:ra4aa-OAgi5pT3Y1UbnrzAapMSl44-PciyS_pPvRcK41uU5DzToGGQ>
+    <xmx:ra4aa4_QWJnGgXeexkKdyJHvX7ORD52HO-kUPmuqKSInbhbs49Mibg>
+    <xmx:ra4aa3eXyN5m9XNGGXo1bdlp80ZkxOTJUwEtTxSr51RB2NwOaKFEdvwT>
+Feedback-ID: i36794607:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id AD2AB32A009E; Thu, 10 Dec 2026 08:52:43 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -114,38 +77,207 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208171629.GC139675@nvidia.com>
+X-ThreadId: A6tt7sxF6Q_s
+Date: Thu, 10 Dec 2026 14:52:12 +0100
+From: "Arnd Bergmann" <arnd@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
+ "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>,
+ linux-arm-kernel@lists.infradead.org,
+ "Catalin Marinas" <catalin.marinas@arm.com>
+Message-Id: <a492f085-8fe9-4762-b5a1-b959ab6475b4@app.fastmail.com>
+In-Reply-To: <sashiko-outbox-247571@kernel.org>
+References: <20261203095703.655796-1-arnd@kernel.org>
+ <20261203095703.655796-3-arnd@kernel.org> <sashiko-outbox-247571@kernel.org>
+Subject: Re: [PATCH v3 2/4] arm64: dynamically enable st64bv0 for SVA
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Tue, Dec 08, 2026 at 06:16:29PM +0100, jgg@nvidia.com wrote:
->On Thu, Dec 03, 2026 at 10:14:32AM +0100, Jiri Pirko wrote:
->> >If the tpm-ek isn't signed I wonder why it should come out here?
->> 
->> It is what the report signs, one step removed. REPORT_DATA of the
->> SVSM's report is SHA-512(challenge || manifest), and for the vTPM
->> service the manifest is the EK's public area. The verifier cannot
->> recompute REPORT_DATA without those bytes, so the report does not
->> verify without them. They are also the point of that report: it
->> tells the verifier which EK the attested SVSM stands behind.
->> configfs-tsm hands them out as manifestblob for the same reason.
->
->manifestblob is terribly misnamed, manifest should be a *list* of
->things.
->
->Just cramming a raw ek public in TPM format in there is weird.
->
->We will have to make a yaml schema for AMD to see how all of this
->looks..
+On Thu, Dec 3, 2026, at 11:26, sashiko-bot@kernel.org wrote:
 
-Any volunteer from AMD perhaps, Alexey?
+>> diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+>> index f28c54007cf9f..c4f555e04348a 100644
+>> --- a/arch/arm64/Kconfig
+>> +++ b/arch/arm64/Kconfig
+>> @@ -2309,6 +2309,19 @@ config ARM64_EPAN
+>>  
+>>  	  The feature is detected at runtime, and will remain disabled
+>>  	  if the cpu does not implement the feature.
+>> +
+>> +config ARM64_LS64_ACCDATA
+>> +	bool "Enable support for 64-byte EL0 stores with status (LS64_ACCDATA)"
+>> +	depends on IOMMU_SVA
+>> +	default y
+>
+> [Severity: Low]
+> Does enabling CONFIG_ARM64_LS64_ACCDATA cause unnecessary host
+> ACCDATA_EL1 save/restore in KVM when a guest does not use the feature?
+>
+> In commit "arm64: kvm: save and restore ACCDATA_EL1 if used by host",
+> ctxt_has_accdata() returns IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) early
+> for host contexts before checking the guest's feature set.  As a result,
+> KVM saves and restores SYS_ACCDATA_EL1 on every VHE vcpu_load/vcpu_put
+> and nVHE VM-entry/exit even when the guest does not expose
+> FEAT_LS64_ACCDATA and traps any access.
+>
+> Returning false only when !ctxt_is_guest(ctxt) &&
+> !IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) and falling through to
+> kvm_has_feat() would avoid those redundant host register accesses.
 
+Addressed now in reply to the same comment on patch 1.
 
+> [Severity: Low]
+> As reported by Catalin Marinas on v2 [1], should
+> Documentation/arch/arm64/booting.rst also document the EL2 requirements
+> for FEAT_LS64_ACCDATA when the kernel is entered at EL1?
 >
->It is tricky because the ROT is issuing several kinds of signed
->evidence and then the additional data helps to understand different
->kinds..
+> booting.rst already documents HCRX_EL2.EnALS and HCRX_EL2.EnASR for
+> FEAT_LS64 and FEAT_LS64_V, but omits HCRX_EL2.EnAS0 (bit 0) and
+> HFGRTR_EL2.nACCDATA_EL1 / HFGWTR_EL2.nACCDATA_EL1 (bit 50).  Without
+> this, firmware or hypervisors entering Linux at EL1 may leave these
+> traps enabled.
+
+Done
+
+>> +/* switch PASID if new task has enabled st64bv0 */
+>> +static void ls64_accdata_thread_switch(struct task_struct *next)
+>> +{
+>> +	u32 pasid;
+>> +
+>> +	if (!(next->thread.sctlr_user & SCTLR_EL1_EnAS0))
+>> +		return;
+>> +
+>> +	pasid = mm_get_enqcmd_pasid(next->mm);
+>> +	if (pasid != IOMMU_PASID_INVALID)
+>> +		write_sysreg_s(pasid, SYS_ACCDATA_EL1);
+>> +}
 >
->There will be a signed pTPM EK as well..
+> [Severity: Critical]
+> Can ls64_accdata_thread_switch() cause a NULL pointer dereference on
+> next->mm when an exiting task is scheduled back in?
 >
->Jason
+> SCTLR_EL1_EnAS0 is not cleared on task exit, so it stays set after
+> do_exit() -> exit_mm() clears current->mm during sleepable teardown
+> like exit_files().  When the task is rescheduled, __switch_to() passes
+> NULL to mm_get_enqcmd_pasid(), which dereferences mm->iommu_mm.
+
+Right.
+
+> ls64_accdata_suspend_exit() in arch/arm64/kernel/suspend.c also passes
+> current->mm without a NULL check and writes SYS_ACCDATA_EL1 without
+> checking for IOMMU_PASID_INVALID.
+
+I don't think this can be hit in practice since an exiting task would
+have no way of entering cpu suspend.
+
+> Guarding next->mm (and clearing SCTLR_EL1_EnAS0 in deactivate_mm()),
+> along with checking current->mm and IOMMU_PASID_INVALID in
+> ls64_accdata_suspend_exit(), would prevent the crash.
+
+I tried a few things and didn't like any of them, this version was
+the best I could come up with:
+
+--- a/arch/arm64/include/asm/mmu_context.h
++++ b/arch/arm64/include/asm/mmu_context.h
+@@ -313,11 +313,25 @@ static inline bool arch_vma_access_permitted(struct vm_area_struct *vma,
+        return por_el0_allows_pkey(vma_pkey(vma), write, execute);
+ }
+ 
++#ifdef CONFIG_ARM64_LS64_ACCDATA
++static inline void deactivate_mm_pasid(struct task_struct *tsk)
++{
++       preempt_disable();
++       tsk->thread.sctlr_user &= ~SCTLR_EL1_EnAS0;
++       preempt_enable();
++}
++#else
++static inline void deactivate_mm_pasid(struct task_struct *tsk)
++{
++}
++#endif
++
+ #define deactivate_mm deactivate_mm
+ static inline void deactivate_mm(struct task_struct *tsk,
+                        struct mm_struct *mm)
+ {
+        gcs_free(tsk);
++       deactivate_mm_pasid(tsk);
+ }
+ 
+It would be nice if that could be done in exit_thread(), which
+is in the same place as the other added code, but that still
+leaves a window with current->mm==NULL.
+
+As far as I can tell, clearing SCTLR_EL1_EnAS0 does take care
+of both ls64_accdata_suspend_exit() and ls64_accdata_thread_switch()
+without the need to add a NULL check in the hot path.
+
+>> diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
+>> index d6391ab20db38..2ba9344c35606 100644
+>> --- a/arch/arm64/kernel/traps.c
+>> +++ b/arch/arm64/kernel/traps.c
+>
+> [ ... ]
+>
+>> +void do_el0_other(struct pt_regs *regs, unsigned long esr)
+>> +{
+>> +	switch (ESR_ELx_ISS(esr)) {
+>> +	case ESR_ELx_ISS_OTHER_ST64BV0:
+>> +		if (!system_supports_ls64_accdata())
+>> +			break;
+>> +
+>> +		if (try_enable_st64bv0())
+>> +			return;
+>> +
+>> +		force_signal_inject(SIGBUS, BUS_OBJERR, regs->pc, 0);
+>> +		return;
+>
+> [Severity: Low]
+> Does force_signal_inject() have a description for SIGBUS?
+>
+> Its switch statement only handles SIGILL and SIGSEGV, so an unhandled
+> SIGBUS from st64bv0 falls through to default and logs "unknown or
+> unrecoverable error" when show_unhandled_signals is enabled.  Adding a
+> SIGBUS case to force_signal_inject() would fix the log message.
+
+I've changed the signal delivery to 
+
++               arm64_notify_die("st64bv0 without a valid PASID",
++                                regs, SIGBUS, BUS_OBJERR, regs->pc, 0);
+
+with an explicit message now.
+
+>> +
+>> +	case ESR_ELx_ISS_OTHER_ST64BV:
+>> +	case ESR_ELx_ISS_OTHER_LDST64B:
+>> +	default:
+>> +		break;
+>> +	}
+>> +
+>> +	/* Treat all other "other" trapping instructions as illegal opcode */
+>> +	force_signal_inject(SIGILL, ILL_ILLOPC, regs->pc, 0);
+>> +}
+>
+> [Severity: Medium]
+> As reported by Catalin Marinas on v2 [1], does passing 0 instead of esr
+> here drop struct esr_context from the SIGILL signal frame?
+>
+> Previously, unhandled ESR_ELx_EC_OTHER traps fell through to
+> bad_el0_sync(regs, 0, esr), which saved esr in
+> current->thread.fault_code so setup_sigframe() included esr_context.
+> Passing esr as the fourth argument or reusing bad_el0_sync() would
+> preserve the existing userspace behavior.
+>
+> [1] https://lore.kernel.org/r/aw2xOFFqAXsx_Nqd@arm.com
+
+I'm still unsure about this one: most of the trap handlers use
+a plain '0' here and the esr layout format depends on the
+exact trap conditions, so I'm worried that passing the plain
+esr would lead to userspace misinterpreting the contents, or
+getting access to information that it should not have.
+
+The esr could be added here later, but then I would suggest
+also going through all other callers of force_signal_inject()
+that have an esr value available but pass zero.
+
+      Arnd
