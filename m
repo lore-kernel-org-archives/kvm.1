@@ -1,62 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897820;
-	b=p+uG7E3dod1kp/zJLG5mN5Wcoj/PSNBsxZFsvKCd2Kim/CcwoJbQzOjFVGVbILYITGqo
-	 IUkH3lWCck/1F522JG2W7h9JDI6MsTLG+xSUAeMChYVUR+xt3HLI1vR6go5lv9Dvsm3ap
-	 0TJwAdYDQ2i4MpXhjxVKAv1gCm3ZnLQtvVVDP1iRdSIDYblM4aBmiRNf19UwDQHX3Gfa9
-	 KVWa9KsWsQ+Ak9NuvKieU0m+xblJdvxRJ3rv4RimdDGMHrg/w7/4SfAHnBjlKdfpX4jOj
-	 AuOHWHxS12WuQE0YCeVGkoitfHUwisVeT3SEugNZkefizq0Qc4fAf4Tc3PsjOIBJ75g==
+	t=1796897996;
+	b=v9JIleyQv/WL0Qamea5AHFvyu6FW/5Jb8iJWru4iI+LsPKgKDwFQ/SQD2y5SFxuo7dcj
+	 iSHhNoa5XcdILht0hzNtsryTnrsWR1dJ9kEiv4dOiLksJs2Cl+CDghSTYaGQeezINCBM9
+	 FBPKkMielBwech+1o3Kc6vk667ic09hp//5T+iRrz16RETTHQszKflrZqI9nV+KOsn2P7
+	 9lN9ssQFoCeFgjie0T7O6WvsZLtJvouYvsr1+nSiOTGolrQuQj9kyFDiVL4hAVxdB/H23
+	 xQhpOhS10NeGEQA2z007JgJJZYqtR3it7oNzIdFry5k5d9gK+gIdiNpXVUqSaAVF3Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897820;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=FPnYrYNXWD7zqkoJrNniNxoY9c5MjClCJI3FLbzTvEE=;
-	b=2V0tvU/TZ6BzuRXpgFroIkjrAoVGIAnXSq+O+vc1xq3EH/jerU5G2jB0sBnoOU1TI515
-	 vsArfQgOUrOJDUtsOOupSn8OzpKwtj7N4X7arYl9+4AgiDCn5mQTY13S/rsIKWxU70vvf
-	 21VsQs0bXuWSuIoMFoP5H4qCS5s+hv7GloO2JKGfIiyJtCwELz5fzfdSRjQ4cWQnkziZv
-	 EFg/8osMVQop/Nb4SdLSW/QBRhDdQc5UmhXtuHunDTEcWc/R2vc7uXsbe/M97NX3Pw1Xd
-	 YIwnSxhBRDpAsV+4yA1Kgt8qNufLEbAc178Z63kduQAHCshYWe7EypUXUSIpDJMBtJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897996;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=GfCnrRz06rYUKzom7xkOWmY1/gcsouur2Cs7QYj6LhQ=;
+	b=yWHCjHPRfOuryyrlXkDj6XRjFJfHtZ8RhMot6HkhHoCE1fuBURSNPfhm3ijspYyjS4Od
+	 61XUcKFgYemwUCLD4+RUy84Iw3WOwBersoXFE/PSP2/XaEppshGMk3hT6Z4ZczNA/oTbM
+	 xFOQH+9nhAuRv/tJAXcC6M9Mwn8ofC/Q4SXl0K53iheqHHNzD1K1ryFggxxuiy6nDVzyU
+	 xV8Z2Pb1lQVq7MNX9uqX7ExdfxQah3c0VzHhrBp8mx3F5iFNaDllsAmuyjxUW0PlBSVay
+	 B3TOOKFDhyFWUpyP6L6DoygwWKLzRJbbILUv34UiI13wMu/e//ZuwA9Vf8c0Tc98HHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QiZx0Qmb;
-	arc=none smtp.remote-ip=95.215.58.191
-Received: from mta1.migadu.com (out-191.mta1.migadu.com [95.215.58.191])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="a8Lg/eaR";
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 696A2606A681
-	for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 10:16:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 696A2606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9D6606A686;
+	Thu, 10 Dec 2026 10:19:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D9D6606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QiZx0Qmb
-X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=FPnYrYNXWD7zqkoJrNniNxoY9c5MjClCJI3FLbzTvEE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796897817; v=1; x=1797502617;
- b=QiZx0Qmbwc9pxdRVOjWDuxRZyBafYKwtSsQxHdT9/JtfkPqnTnK5nNqWIEQkjLB24v48BaBJ
- d0guqqupg01c8p/8m33N8+KGt/25RR+Te6FbEwG/TwUCBLXdJgnMQJuNv200Xkaz6WoH9qc/4Df
- cUjqQhs3k1rNKcVfsOfb2Xv4=
-X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 25f9c8b1cc108452;
-	Thu, 10 Dec 2026 10:16:57 +0000
-X-Mizu-Trace-ID: 25f9c8b1cc108452
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso5383e87.1
-        for <kvm@vger.kernel.org>; Thu, 10 Dec 2026 02:16:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFhC44hmXEp4bK7WZwONQX+nF1fD0PTIoIpJ0awj9PlXHBOo76RtU0ZHtBZsrr7Zg9MSFg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmmXxBNiREdU6WS32tWsZ98NH5BTM9L5fIPZo9PA1zjpMO7q1F
-	294x1NkxqikJBbM56IXjRm4JBkMU75nBh+3ztijnDT0Cs1Hkb8Etw1/oHePeNwaa1AuIRapOrae
-	J1/Tigr+tLuYUpeN6trs98LjUiHW66LWE55585mVS
-X-Received: by 2002:a05:6512:2313:b0:5c3:9bc3:cd29 with SMTP id
- 2adb3069b0e04-5c472a4318bmr81912e87.6.1796897816356; Thu, 10 Dec 2026
- 02:16:56 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a8Lg/eaR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796897996; x=1828433996;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=GfCnrRz06rYUKzom7xkOWmY1/gcsouur2Cs7QYj6LhQ=;
+  b=a8Lg/eaRDiR918NnzAS35SMfBQQRqCQ15w/aZYPLM/KD4LNhZL0bK35Q
+   4hBnSjb88hTlaQL087MP1mHkpkrtD9rCyZqW/mRN7qHFHdTzoCN6bD/xA
+   a+AVFU2b7jj45uTO8Ip7paP5Wf0qBiNQQJcFqQhyrbgwrAv8OFda5wkQ8
+   wE8CDcKZwSzv9pZaKtBrLnKO0q48V1fKat7MLsyviImcdvAoPWdc0ujRe
+   1m9i1vAErCwCSOJbQ7v/5G+ONSVDZA3jeYj2eCfl0cOeyppJHNGU3LN0F
+   CMrGHFfBeNZVvCY0Rt4DfaNBAGG/9REjtdJeqwvLpBhZn22tMbyHX2bLQ
+   A==;
+X-CSE-ConnectionGUID: UVCek6TiRr6hlCAJInvkIQ==
+X-CSE-MsgGUID: 6Vu7t7XLSJCG6tq7OyA7TA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5759418"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5759418"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:19:55 -0800
+X-CSE-ConnectionGUID: jXW3GFYMTxm5wgdZzoVeQQ==
+X-CSE-MsgGUID: +JXRzmUKSL2vyOxzajZ/vQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15578855"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa005.fm.intel.com with ESMTP; 10 Dec 2026 02:19:52 -0800
+Date: Thu, 10 Dec 2026 18:07:49 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Lu Baolu <baolu.lu@linux.intel.com>
+Cc: iommu@lists.linux.dev, x86@kernel.org, linux-coco@lists.linux.dev,
+	kvm@vger.kernel.org, Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>, xiaoyao.li@intel.com,
+	Chao Gao <chao.gao@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/9] x86/virt/tdx: Add SEAMCALL wrappers for IOMMU
+ setup/clear
+Message-ID: <axp59WQk/7q/TJkU@yilunxu-OptiPlex-7050>
+References: <20261112043054.2664857-1-baolu.lu@linux.intel.com>
+ <20261112043054.2664857-2-baolu.lu@linux.intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -66,40 +84,96 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
- <20261210083513.2257593-10-fuad.tabba@linux.dev> <sashiko-outbox-260584@kernel.org>
-In-Reply-To: <sashiko-outbox-260584@kernel.org>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Thu, 10 Dec 2026 10:16:20 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTzEgZFRFd=M7JQxncLAJRBHTMByz+e2yS8o0V4aGq+x8A@mail.gmail.com>
-X-Gm-Features: Aa3M54rosr5JNanv71R4irhYiIxC4fqJvNXNqOJ0RWesORaeaKdRIN1BE3wprDc
-Message-ID: <CA+EHjTzEgZFRFd=M7JQxncLAJRBHTMByz+e2yS8o0V4aGq+x8A@mail.gmail.com>
-Subject: Re: [PATCH v3 09/18] KVM: arm64: selftests: Add pkvm_mem_share
- hypercall test
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
-	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261112043054.2664857-2-baolu.lu@linux.intel.com>
 
-On Thu, 10 Dec 2026 at 08:54, <sashiko-bot@kernel.org> wrote:
-[...]
-> [Severity: Medium]
-> Can PRESSURE_GPA exceed the VM's IPA space on 36-bit IPA hosts?
+On Thu, Nov 12, 2026 at 12:30:46PM +0800, Lu Baolu wrote:
+> Intel VT-d hardware gains a second set of DMA translation structures,
 
-Right, the memslot needs a 40-bit IPA.
+First of all, I really think we should start with why the "IOMMU setup"
+should be the first part of PCIe link encryption. Actually for this
+x86 patch, I prefer the log emphasize more on the link encryption
+support, less on the DMA translation.
 
-[...]
-> [Severity: Low]
-> Should hugetlb_free_pages() subtract HugePages_Rsvd from HugePages_Free?
+> managed by the TDX module and used only for devices assigned to TDs.
+> Each IOMMU has a trusted root-table address register and a trusted
+> invalidation queue, both accessible only from SEAM. The existing
+> untrusted DMA translation path of the IOMMU stays under host control.
+> 
+> Before trusted DMA can be used through an IOMMU, the TDX module must
+> initialize these resources. TDH.IOMMU.SETUP does this: it puts the
+> IOMMU into Secure TDX Mode, programs the trusted root table and the
+> trusted invalidation queue, and protects the related I/O resources
+> from further untrusted host access.
 
-Yes, HugePages_Free counts the reserved pages too.
+These details are about how trusted/legacy DMA is going to work. They
+will be attactive when enabling Trusted DMA, but here I don't suggest
+we talk too much. The only exception is the Invalidation Queue pages,
+they are explicitly named in ABI and in your code, so make a brief
+introduction.
 
-[...]
-> [Severity: Low]
-> Will GPA_BASE fail hugepage alignment when the default hugepage size exceeds
-> 1 GiB?
+But it's good to me that you explain these details in vt-d patches in
+this series.
 
-Yes, it would.
+I'm trying to write some draft for your reference. Some of the content
+does not belong to this patch, I just try to make a complete story that
+x86 cares:
 
-Cheers,
-/fuad
+------
+PCIe link encryption for TDX involves multiple host side I/O components,
+such as the IOMMU, and the IDE Key Configuration Unit and the root ports
+associated with the IOMMU. This per-IOMMU I/O stack is allowed to be
+configured by the host OS after a clean boot (though no kernel support
+yet). However, when enabling TDX-based link encryption, it must be
+transitioned into a mode where only the TDX module can access its secure
+configurations. Subsequent link encryption operations must be executed
+in this "TDX mode".
+
+The TDX module manages the per-IOMMU I/O stack in the same way as a TD
+or a vCPU: Each has SEAMCALLs to create and delete it, and the TDX
+module keeps its state for the object in memory provided by the host.
+
+TDH.IOMMU.SETUP sets up the TDX mode for one I/O stack. Note that the
+TDX mode is not just for link encryption but also for the following
+Trusted I/O, so this SEAMCALL leaf also does some per-IOMMU
+configurations for Trusted DMA translation. For example, it needs
+contiguous pages of memory to set up a trusted invalidation queue. TDX
+module defines a dedicated in-memory-ABI (called IOMMU_MT) to specify
+the HPA and the page order of each donated memory block.
+
+Query TDX module how much memory needed, allocate it, populate the
+IOMMU_MT, add the memory to the TDX module when setting up the TDX mode,
+get it back when exit the mode via TDH.IOMMU.CLEAR.
+------
+
+When writing this, I feel it may be better to re-organize the x86
+patches.
+
+We have not been using independent patches to add global metadata &
+seamcall wrappers for a long time. We add necessary wrappers when we use
+them. Rick's DPAMT, Chao's TD preserving, my TDX module extensions all
+follow the same pattern. That solves an annoying problem: The wrappers
+can't support a complete story on their own, so when you introduce these
+wrappers, you need to explain why/how to use these wrappers all by text,
+you need to ramp up the background and the workflow that can't be
+reflected by the code. Eventually in the patch that uses them, you
+repeat all these things again. That makes the changelog difficult to
+write and revise.
+
+I'm not trying to challenge the splitting of seamcall wrapper & SPDM/IDE
+series, the splitting has merit when the whole series is large. But since
+we present the IOMMU patches as an entire series. Maybe the re-organization
+make our x86-log-writing easier.
+
+I revisited the last patch that uses the wrappers, and have some quick
+idea that splits it into 3:
+
+ 1. Find the iommu params, inform legacy iommu driver to prepare/unprepared
+    for TDX mode. We use the previously introduced IOMMU kAPIs immediately.
+ 2. Emulate the iommu_mt memory amount, allocate the memory, populate the
+    memory layout. Metadata reading could be included in this patch.
+ 3. Enter/exit TDX mode via tdx_iommu_setup/clear. SEAMCALL wrapper could be
+    included in this patch.
+
+Thanks
