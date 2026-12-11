@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797013369;
-	b=L2euB9fqubBkavvEUYUd0CP/E1nyNjXvIMMoQK6D0BL1KOzmQVAWf6iaStOYDZUTQj9d
-	 Y46p9pDA4wfY9uV7bpWg/R91PH8veZbaArdgi2ng19tgWrEhNs3eSDDdXqyGne8B2g0HX
-	 GnTMgPI7O4OWX6woPNjluLT9sqUsKtsu0UlOy+PKAf+VBWfl8s4NT1kdXwX+ks4V1clYC
-	 kpoyi8AJ3TqmWRosw/XZQ5LhmQyZ0dAtX51Wo/hFB+0U2Zbvp6txqFzguVZjmUia5GfA5
-	 Suaa1ZNbIJCMGg0peT55nymuEBYMk7qSiDh+k+J2b8RuK5wxKPn7vgECDaxSnfI374w==
+	b=UQeG9fpVf+RmrVK7VdDsR48PEj25VqjFNlPj/MdSlxvxshBrAoMa6CQUcRe3l4uniueH
+	 uOtSk7tYbH5VsNobZuVXiTgecPboiB0416l6OzixzAnxAKe+TD1iApEBghWhAhTnkU8jS
+	 kb/Xll4M+TzZ+9sdrh/4+rSBV1Ryp97X/ooOf9/8y87jN2ngtMc3YzK7SkeesAj4evzsZ
+	 IIqgSTRgwWB1DOZoRM17STFyElSrrPVeQn+B16ovlvK/B9lFo4KcylzYEsDlEsArIQUnT
+	 WT+YwlOhIzrMBXPP1CrpkB+cF9lii/ITMCQ+yAVtCqzJi0eknvS59EzFBCqS8mWC51Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797013369;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=qjgj39iHtL8TrCfI/iHphUbjZ6++2PyqkGQ6z/2+vdE=;
-	b=la/op2JkX9R7dA/g8+E3NOfpiQHtehVXOKCr2Gi7LcfYD4VMW0xp+KkXO9DyF+O6lZNC
-	 vUmLkiyIBfVgPmNoqs3x4nV9BW6wxj5H4Qxd6J91JfdlChzee2wB4GwNV7DdDOCqNIBgq
-	 wVfTTIywCQD6+1P3eyNSRFmx54n8lup5sv/7vkh5k2j6TRS7RWpIb41zoQsaMJOfRx4OU
-	 JN7tYbTU+tx/SfDHR2I81of1p4KvFMOMkmkyhecbdclc7/sXbzP/9DQbDmzd/cLD5mGLs
-	 Ojp9S3aH3qgJgjAPjcDBd3HJDF/ier9HlhuJ8VKME/zJLb82O98VAvghZUAR0hYUX4A==
+	bh=uCdvyckXulzNaJtXwZ+OpIpwvCEsre9WBMKXx3fHfOg=;
+	b=YKcFjXb50gMKXcBz+RftO6Bn1ZNG8qJ2dUufs1HzTZZfBLL5aHrXp9XYhFZxrB7BUnDc
+	 +1hnbwyUajgogCn4ZMxdvkuf6M9BZnI+kW8VhA/t/v++3VZYbig4XEC0UXbQCjuUcgFtc
+	 85oCGnkwMAa+kS+9BykLLalnGB7k6w536uWnlZ0g7QcOVEAjgp1P70XBnlVAbdgME9oSo
+	 Y85A58A051KbOZleVIYYveH5yF2HKI3agoTetgwQdjYcSYJy4wJF7/cqoJ3YiO9mjlCQv
+	 JGRnKmT4FWYJtWgCSgTuXb0EQ6IsFmsCDbn6sDWNxoLmPVuvpZHR7E00WGFI8MfdPng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C0rl+8pN;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BU5KZWbs;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B51F260A382F
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 18:22:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B51F260A382F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81AEA60A5BC4
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 18:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81AEA60A5BC4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C0rl+8pN
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4c55ba309c2so1758950b6e.1
-        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 10:22:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BU5KZWbs
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4ab8b4887d4so1086949b6e.1
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 10:22:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1797013368; x=1797618168; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qjgj39iHtL8TrCfI/iHphUbjZ6++2PyqkGQ6z/2+vdE=;
-        b=C0rl+8pN/e3HNiAe1wpUPVfBCdP4Do8m7M0JLa5uKdwUq26GOdHwkBdTFESZ5/CEZ6
-         1du9egEsgdK9Cyxlk5EcRV7KSQj9RXK3zyBZ/qeNuEO9NF3EPcim0w9YonM4HskzyUaU
-         PnylOwZqaevBnjZmYxpsptY73d2PLPiYTEhUT3rJazYEGUUOwtFQatFwAz1QqxMFgdYh
-         Jg3L/9SOJCTXZiyuxVwqasR6CzAWI21D88tXabBs5p8yu032333Stj9z25E3jPMiF2la
-         pAJ0Rii5bIm9oTkh7Vi0M+Ym6SWCf5gcDsYkI5/qlxzobfUA/BGKcvGlMWx9N84hgAdQ
-         dZxw==
+        bh=uCdvyckXulzNaJtXwZ+OpIpwvCEsre9WBMKXx3fHfOg=;
+        b=BU5KZWbs4nMY3QkIM3E6TRnSI+JTVvLEO/Fdc+2oJNGe3PfFuxSZighEtGlsvWGAIC
+         9UVivN84BtxICs9tU0kVFth+slIQ77XFtkFiGQcYUFVy/Xu1K16+E/Yd48X1ft9YfqAq
+         TdUqwx2mwCeP2RA1hORlB2gR5GmiZz6d+ft63ZlC5RnirY1FMx6HjlnZohutq8nJZPdC
+         s5sCYOlBtQHbkJRmUGtIR8nIwDC9aNd61PsH8Ix9op5STJlIu5902BD+tTF95mOpcc3/
+         sOPtXj2dZ0xXHeN8nKIYeUNpxCeH0S8wh4kCfXgoeuQAtSpkPfmoJ/3O7/7gqAcgUlQ5
+         lemA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797013368; x=1797618168;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qjgj39iHtL8TrCfI/iHphUbjZ6++2PyqkGQ6z/2+vdE=;
-        b=aMHxSMrc+UsXQCZYig5cHrY5R+uNHEpKPQmVK0rwUY2aTOWTESfIO91Dzar+andL0p
-         mwj1FzEae5DtTPDJN3lW0tBs2tnEmTRtgdpxw7O5/sehI8VNaLdhfbqgUbvyH0aG8R0U
-         s+S3m1xtRlei1BdL+u1hDb37QFnBDziOoGAM1ew2N6kUkFoixI0L7qjI63UkMlPOeEDq
-         eiZAcsCQymZRNEssTqKLA9MvNA2rMvaKT6qbIYP1UfWwHyga0XvCXB6YojZZWYAlfqul
-         dFg6+AOVaTNzgub0895+MIkaoXztFGEv70Wd9TcepefZp9eWUwoqkhFI1g7xTpc7MULV
-         44AQ==
-X-Forwarded-Encrypted: i=1; AL+hErEoi+WPIepF7DZcAcyKakdt2tESw9uDfGVPmcM3BfrnLzrhCMnGcFMppFAn839+e9a+W40=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9VaKkofhG/DLddtcs3jce2U4sxkAsRNNS9ZD4lxYXoi7MwTxfx
-	L1Ad/ea2q5nnodwxc6bVyRWzZzLiGHD0PoBm6vOEbwlF02orWv+uLr0FdjDKxtHiaznC/f0HF2X
-	qlHDbYxxBIRIIvL5ytOgrssDX5w==
-X-Received: from jafz12.prod.google.com ([2002:a05:6638:6ccc:b0:624:74eb:fc5e])
+        bh=uCdvyckXulzNaJtXwZ+OpIpwvCEsre9WBMKXx3fHfOg=;
+        b=BtP88YeZwHzN6WWEKknDxCvZX+r+0qEeWktwdPlBAuvKpRkbf/zUpZNcuLEzuBhj2Q
+         ehhEUEwkPS58xMnZbklgV5BDIVxz5HpgFVOAjUwPndUcjk7AOpwD9qi+L37BJY64QAOL
+         TpWP7ApA6gAu7OdJ0K2mYsqETIh2BOqgKlr2er7ZAIpCt+LAByrePoEMqU8hpFuMFvav
+         VUNTiKkE3g+4YiUXZt868upnXd+Lv15WCGbaF+nDiQJ88QELRHMChu/mUUJvnQ/xVLsW
+         ZaCaZ5UmxhxfQFEAULyOWVMYZtq6fktCisBeG1h4RAY90FR2YXDz8LySjACpM2t7b2pa
+         kN+Q==
+X-Forwarded-Encrypted: i=1; AL+hErELkT/+9Q0W98BUhSjB9a/+2QoRRcUoNMMU42ORTFJbLq7vqImEbvMF9DY7pUPBaGVpN1k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/eJD4bd0DjU57wNCg/lz6bswsISl9YcEZ7HzTUlenk30Lqv9pv
+	EVyvbxIkh9L3kmGqKPjM0BdEV03xx6tFRDD7sMQAT2LLwqBfjV8CfyDK9vu3yzOQQLSF/DRA/rd
+	NjNno0XV7VTvABhwkTQ75m9ez3A==
+X-Received: from jagi16-n2.prod.google.com ([2002:a05:6639:50:20b0:624:4bba:8ade])
  (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:c3ea:b0:57e:dbc0:270b with SMTP id 5614622812f47-57fc638cf36mr3539141b6e.59.1797013367547;
- Fri, 11 Dec 2026 10:22:47 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:22:15 +0000
+ 2002:a05:6808:f07:b0:57f:daa:9b70 with SMTP id 5614622812f47-57fc62bc0c5mr4102304b6e.26.1797013368337;
+ Fri, 11 Dec 2026 10:22:48 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:16 +0000
 In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211182238.2460233-9-coltonlewis@google.com>
-Subject: [PATCH v11 08/31] perf: arm_pmuv3: Check cntr_mask before using pmccntr
+Message-ID: <20261211182238.2460233-10-coltonlewis@google.com>
+Subject: [PATCH v11 09/31] perf: arm_pmuv3: Allocate counter indices from high
+ to low
 From: Colton Lewis <coltonlewis@google.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
 Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
@@ -100,56 +101,72 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
 	Colton Lewis <coltonlewis@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-When the PMU is partitioned, PMCCNTR_EL0 is reserved for the guest and
-removed from cpuc->cntr_mask. Move the PMCCNTR_EL0 availability checks
-(cpuc->cntr_mask and cpuc->used_mask) into armv8pmu_can_use_pmccntr()
-and un-nest the 64-bit user-access fallback check in
-armv8pmu_get_event_idx() so host CPU_CYCLES events fall back to
-general-purpose event counters when PMCCNTR_EL0 is unavailable.
+MDCR_EL2.HPMN assigns low-index general-purpose counters (0..HPMN-1) to
+the guest and high-index counters (HPMN..N-1) to the host. Allocate host
+event counters from high index to low index to minimize collisions with
+guest counter partitions and avoid rescheduling host perf events on vCPU
+load when enough upper counters are free.
+
+When allocating a 64-bit chained pair (even counter idx - 1 paired with
+odd counter idx), verify that both idx and idx - 1 are present in
+cpuc->cntr_mask so an odd HPMN boundary cannot allocate a guest-owned
+even counter as the lower half of a host chained event.
 
 Tested-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Colton Lewis <coltonlewis@google.com>
 ---
- drivers/perf/arm_pmuv3.c | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ drivers/perf/arm_pmuv3.c | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
-index 973d4abcb3a6e..9ce915754b0a5 100644
+index 9ce915754b0a5..667ce27d2347c 100644
 --- a/drivers/perf/arm_pmuv3.c
 +++ b/drivers/perf/arm_pmuv3.c
-@@ -1013,6 +1013,10 @@ static bool armv8pmu_can_use_pmccntr(struct pmu_hw_events *cpuc,
- 	if (cpu_pmu->avoid_pmccntr)
- 		return false;
+@@ -957,10 +957,12 @@ static int armv8pmu_get_single_idx(struct pmu_hw_events *cpuc)
+ {
+ 	int idx;
  
-+	if (!test_bit(ARMV8_PMU_CYCLE_IDX, cpuc->cntr_mask) ||
-+	    test_bit(ARMV8_PMU_CYCLE_IDX, cpuc->used_mask))
-+		return false;
+-	for_each_set_bit(idx, cpuc->cntr_mask, ARMV8_PMU_MAX_GENERAL_COUNTERS) {
+-		if (!test_and_set_bit(idx, cpuc->used_mask))
++	for (idx = ARMV8_PMU_MAX_GENERAL_COUNTERS - 1; idx >= 0; idx--) {
++		if (test_bit(idx, cpuc->cntr_mask) &&
++		    !test_and_set_bit(idx, cpuc->used_mask))
+ 			return idx;
+ 	}
 +
- 	return true;
+ 	return -EAGAIN;
  }
  
-@@ -1025,14 +1029,15 @@ static int armv8pmu_get_event_idx(struct pmu_hw_events *cpuc,
- 
- 	/* Always prefer to place a cycle counter into the cycle counter. */
- 	if (armv8pmu_can_use_pmccntr(cpuc, event)) {
--		if (!test_and_set_bit(ARMV8_PMU_CYCLE_IDX, cpuc->used_mask))
--			return ARMV8_PMU_CYCLE_IDX;
--		else if (armv8pmu_event_is_64bit(event) &&
--			   armv8pmu_event_want_user_access(event) &&
--			   !armv8pmu_has_long_event(cpu_pmu))
--				return -EAGAIN;
-+		set_bit(ARMV8_PMU_CYCLE_IDX, cpuc->used_mask);
-+		return ARMV8_PMU_CYCLE_IDX;
- 	}
- 
-+	if (armv8pmu_event_is_64bit(event) &&
-+	    armv8pmu_event_want_user_access(event) &&
-+	    !armv8pmu_has_long_event(cpu_pmu))
-+		return -EAGAIN;
+@@ -972,17 +974,22 @@ static int armv8pmu_get_chain_idx(struct pmu_hw_events *cpuc)
+ 	 * Chaining requires two consecutive event counters, where
+ 	 * the lower idx must be even.
+ 	 */
+-	for_each_set_bit(idx, cpuc->cntr_mask, ARMV8_PMU_MAX_GENERAL_COUNTERS) {
++	for (idx = ARMV8_PMU_MAX_GENERAL_COUNTERS - 1; idx >= 0; idx--) {
+ 		if (!(idx & 0x1))
+ 			continue;
+-		if (!test_and_set_bit(idx, cpuc->used_mask)) {
+-			/* Check if the preceding even counter is available */
+-			if (!test_and_set_bit(idx - 1, cpuc->used_mask))
+-				return idx;
+-			/* Release the Odd counter */
+-			clear_bit(idx, cpuc->used_mask);
 +
- 	/*
- 	 * Always prefer to place a instruction counter into the instruction counter,
- 	 * but don't expose the instruction counter to userspace access as userspace
++		if (test_bit(idx, cpuc->cntr_mask) &&
++		    test_bit(idx - 1, cpuc->cntr_mask)) {
++			if (!test_and_set_bit(idx, cpuc->used_mask)) {
++				/* Check if the preceding even counter is available */
++				if (!test_and_set_bit(idx - 1, cpuc->used_mask))
++					return idx;
++				/* Release the Odd counter */
++				clear_bit(idx, cpuc->used_mask);
++			}
+ 		}
+ 	}
++
+ 	return -EAGAIN;
+ }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
