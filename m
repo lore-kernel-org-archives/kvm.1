@@ -1,128 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797018874;
-	b=Eh41NVJl+B9jAwKpgT7sTUGL9yo0cdibswbqxSlZiLywekn42TIdcJLn6m3HBeHOC2DE
-	 jW0l5JUWOuSstR/k3tHg3wZtUpfQhTkPRwQUb2yB91JCzVeMRozpEJ8ZE3IjFQ/PTJb2n
-	 Pd127sq5gy/ClpjjZdxkjGUriw3AzVTEBpuL+BWt1/wQDPQnCiFk25xWevOLHXUbj4nuf
-	 DA/p5bRQi1lB3Yj6hYR7rqP5l6Ei3jgocoz9WdQtgdeByfXVqYRrfKvy9jZK3McNZVmlX
-	 w0lUIpft4Jnwc/C2Be9mzVEmY3lNFJIhVkqtD1cn9X/O/BgZfXCOqDBwCPNgdbI1QOw==
+	t=1797018962;
+	b=RWKGz1evs9nHks4br41hXSuTFhi7G1K+5zJJXEhX79fcrSMzHigl0XrQTLsf+mgVxUwi
+	 GhHSWp9y1rZAgNBxVqrnbRfjMIh6wOtZNngfvCpSc9bb57kIq0QqSZcbAtSgGta/PgEHc
+	 16ytGxjNzHGTt1d2zaIrvqH7Up2Sbp6VkMTonPWAND8EHtJYxCzd7VpuSIpsualTUbzvM
+	 gQEyzDDOBotaUHp0+SW/W56VtaHm7IOYmg8QbuT/Mon8HGLWzTqLc8pj155VkX7tula8Q
+	 sqh0Uq+Nvazj7xa9YhxOXEbDQ38sCtKZpQilhDtDA9vms3BCYO33Ew63fm6tsJyRWQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797018874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018962;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=OppkNxTHK9wWwPGwEVqxUzs9m1QV6eMXdsHGXC85Lig=;
-	b=NDzz/wFqAmJEfJu9aFKSUYvFcX9q4eESHkFMec3++53JrzhdZH7/YoILT/UEq02/ENTe
-	 EDeiGdq0bdW9vJWa3yszY+Fd0Y0cGrh1gB3JqMDg34lVP8iM6YvlUOe66TxLekLj2uGgH
-	 UJ0YSJhzqfsRS/0meXXMLtABsBu1UImNVaDmshdc81PL6KFvKSHqHyUd6UaFWIN7VWFq4
-	 ZagiW1PxO1mWdBJpXUa8bAtvgBWZKbhGieGhIpl0NQIQ0UKlT1K5frXbQVtqt/dDbnkk/
-	 edVkFE08a1Nyu+NDX5CPwdnwYL5+1icXSdeMfYrGdvmBdTxvOh7IL08iS5GjB5KleUw==
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
+	bh=Rm01j/HRCQOxlfmwqbfGWeBlcnxCtd3+jnVMUg7e140=;
+	b=TYXbkv2k2DO+HChmPv6lWc2JeyLbut4mm7WTK8afcQ9KMt/pcKVE6Jbv2TzEEd2T+7v/
+	 MVli2lEPLzL+eDoL6B4RFNPfbg/w6aU+AOUDiTY9bobgwgqhekZjYtjK4IakKkBeHctyu
+	 EjfH8G6PbdXl1x7TM+B/CNduI79+qnEzbiVpgLAi6QnIl2kdHQe3NLM4RDlXgJGQ5K4oA
+	 hakjSw5ya4dMBxqoCIKC8HI+A1RUNS8YIuFBCqXAqBk3shtAu6JtRqiy7+9ABmpI02VEJ
+	 mfi36ynMYLgXbvhjwCCwlsG7PmCp1V7UctznibRELkRbylKiMlN+3rWHX0flCiI1hIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=XR9zi6Nf;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FWM35zyW;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7670B606A32D
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 19:54:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7670B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7FA606A329
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 19:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E7FA606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=XR9zi6Nf
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55bd96affd2so11211941cf.1
-        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 11:54:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FWM35zyW
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f49818eabfso2718255ad.0
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 11:56:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1797018873; x=1797623673; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OppkNxTHK9wWwPGwEVqxUzs9m1QV6eMXdsHGXC85Lig=;
-        b=XR9zi6NfJHVIecluG18qq09B7rXByJvwwODD1qgJOj6k0/lU17XPLo0v7oeZqJjYK/
-         2QQDBTccRR5VCjVyS8SpLJC6L55vyyDCCXFfrld4FyKzlgAgwRbAeugu6y6wy77/Sf+K
-         dFZ3q7qfj626dnIW2itEf5x47XUebyCt6O/IuG9RNZPUgTi2YYzeim+Wyj5mStH0/pzG
-         MM46fOiFuS3iFg7ZacYC5yLYrbNt6pvO4PlKmh8/4JWd13iy3J+LR7JXAcRLvLqVY9dZ
-         waKZc4z+N/gi6RLRSLMx9l2P9IAyyUZ7m4zVNxSDvo+G3MxWcmASdqA+Jq1o9taPEGiI
-         1Ohg==
+        d=google.com; s=20260707; t=1797018962; x=1797623762; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Rm01j/HRCQOxlfmwqbfGWeBlcnxCtd3+jnVMUg7e140=;
+        b=FWM35zyWCoYBLlRIKEGu9tSfg9L1spTKfwYHAG4xX/wpyjc0OJd/blo+wPMl/2yEe+
+         bD5SjCFhTRqlCQ30F5V3WQcKGfdQO8lcSEX9oaDLbncuKjIPzY4hht2GT4QNu7hEUWGj
+         a+SzOH6zK0c19rD5uqlwqkVbHK3oNDEcuTJIfZf85MNdEclLXtQDQspfgAMPcKV51jEU
+         zs3jHvaj9MBFMDdf2MpKFCgYRhYUVfMJJV4XNH21WbEfBCCOMMxK86NhSpGBqVEgZ3cb
+         ihpkCjQUC8i0KasikdfmoxXsGO+5i5wxGwdBy9rMTZzWvpvheBSityMCrT6Dz7BOZQ0n
+         GEiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797018873; x=1797623673;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797018962; x=1797623762;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OppkNxTHK9wWwPGwEVqxUzs9m1QV6eMXdsHGXC85Lig=;
-        b=iHYvyp7LwibXT+uvsRQzQ62SyYC7qZQ3STlmzS8YdbuKGQ8k7TP85qKOTgFo6fjToQ
-         fy33JFcEAV5ZQF9xk+NH0eGVXYmqeWx4U2pEBXL7wdX/jQUCoX5FuEl+HQEL/x+lj1QV
-         hXIziyFSpmX/uXGqUot6ccAbExWu21NytQ5mdygA4Y0KQkuQ6axJnK+UN9VGYyeazsX7
-         lBeDVYcWZZNiyVyEUAqAXPem9shInHoVYlB5+HxGzabbQtgJ09RpyN4WSW7uiTLkhSnu
-         mznH+S7Ot+fdCeK20qh9ey4WwbfEHtwvEAsWMKGRkzCbiSQ2LfeHuJNn/+Z9KvLV6/0Q
-         HLmQ==
-X-Forwarded-Encrypted: i=1; AL+hErEOinG7xn7XsTbGrQZ/CtrZMqzH9+q4WEQDPydEWHNOAiyM8yoyfP2s+ceKusw9NDJH39g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+GywekLp7ZxC+CsE3WDB8OR3FIRntWcS+H5ijon0r6rS59Mn2i
-	lzu4fzsybb2Kx8fJYS28CpNENxTL0t7GQ4TZSyvTwpb70ERBswkSege3xB+2zrzNNZE=
-X-Gm-Gg: AZFdTZdU4GG2G6WvSkMcEU7VJJAq+eZeIiRW+iC6YNjZBLXAVOqJCKbVJdn8dFn3yMQ
-	zjIxupUb00H6zL5EJuXVGDJFhsJsX+BuNmYl3tVqBHANOSKG6O0rCbXY+IwBLkarEysM2ReX3gy
-	bfNEfguCyIOiOT23QYvXsgJnBT3eVdvheArcIGPxSNdu18otOHKMe65Aws1mj5H0CXGrrw4aZl+
-	KAMvsSFk/rc+P+gULl+fbhnQkZLgivS1dF4a34UrJqhADKTgMzsQqOGKGT+RlOgz7L5FiMe0Exa
-	p+T/gPCc7jvbxGeWQMlGNzfIwwOIW3WfbNiLunO1nm7/d160Eik80xlTuNHhANH0dKFNij3uVF2
-	nZQtJUetGF2Hy6/tqhDn/6f3GuoWoVV8PpZtfPtHJmdOASefHvcVmJzsGvc4phvTmg4d0Sd/ZIw
-	wOn7SJkxKaOQCiIOn4pNi5+JpfStWKaCVykL3Zsgwo+0Tp1W8y9UwcwF79L0VrGIIiZqzBQClkG
-	nw4935iPXsmOk8pycScFOqM60DIqgzxNAqxjSeyQMpt0AI+l22jdan5pPDzv8V/Qdb8jsLNSr2M
-	0dnpbPFF05UjIND+mMJpHC9wvslj1AgcRnhxxHQKKs17bCK4YPj9nS6z5ZNe1LeAyHsR6MMj1+X
-	Xo2WH8CSjn/rMonbatfc9KljzLSfxtN4Xdhd4DVHbTt/fEzvHcvM3
-X-Received: by 2002:a05:622a:1ba6:b0:536:5880:18d4 with SMTP id d75a77b69052e-55ea6ccfee4mr3287051cf.11.1797018873324;
-        Fri, 11 Dec 2026 11:54:33 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e9a7b0f54sm24257561cf.28.2026.12.11.11.54.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:54:32 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xc6hM-0000000DWxQ-0byW;
-	Fri, 11 Dec 2026 15:54:32 -0400
-Date: Fri, 11 Dec 2026 15:54:32 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: x86@kernel.org, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Lukas Wunner <lukas@wunner.de>, Jiri Pirko <jiri@resnulli.us>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	"Steven Rostedt (VMware)" <rostedt@goodmis.org>,
-	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Tycho Andersen (AMD)" <tycho@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Michael Roth <michael.roth@amd.com>,
-	Liam Merwick <liam.merwick@oracle.com>,
-	Pavan Kumar Paluri <papaluri@amd.com>,
-	Joerg Roedel <jroedel@suse.de>,
-	"Pratik R. Sampat" <prsampat@amd.com>, linux-coco@lists.linux.dev,
-	Santosh Shukla <santosh.shukla@amd.com>,
-	Scott Soule Cheloha <scott.cheloha@amd.com>,
-	Ackerley Tng <ackerleytng@google.com>,
-	Fuad Tabba <tabba@google.com>, Xu Yilun <yilun.xu@linux.intel.com>,
-	aik@ozlabs.ru
-Subject: Re: [PATCH kernel 1/4] crypto/ccp/tio: Keep the SEV-TIO host state
- in the TSM device driver data
-Message-ID: <20261211195432.GH2497031@ziepe.ca>
-References: <20261211103813.3880585-1-aik@amd.com>
- <20261211103813.3880585-2-aik@amd.com>
+        bh=Rm01j/HRCQOxlfmwqbfGWeBlcnxCtd3+jnVMUg7e140=;
+        b=2hNft2KnDyC6hwHnsrAaHiEJmscdKtRkIFgnM70FkKu8trDItj+E2v2iH3K1Go6h+a
+         g1rZySejiUAEjKBDQQRWheJrUZ+ex09cpTXw4xlAKn+f+XH9ATcNsUaeMb5xD+UR6SUL
+         izepaOpJBwl6ldYXpE5lfX4f8rY8GnaOg4GhixyBE5sb4JEhjD2xaxIexnbcOGM/1kYn
+         HAKzF5p3WihPnXtUl/5tWkgZm0wZzwZ92EtRoYQuYk7dmG8E+wopkqSy4DbRfPf/hAto
+         hfWXJfu3GD5pMqJNgCJnpsHVJivyRqKMcy5uKJxvl+ggvMqd1SgFtyom0SOHw1FJXMRD
+         GWgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFKJQBqBTSjRDKpD9P/bY7PElPhpcIL05u0qJwewfvLF4obzKoOpF2PGlI34UePHl8tSis=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAhCxDd+ig8a9iUA8cp78dAj1qr2n8AtyPtEAdu+Pdfhpfr2k1
+	wNcGBUFkGBefyhJtPNBLyh92L8pc9nOkgUYIGP3H8zsd+vLCWbbb+dyxGA0StNVu5A==
+X-Gm-Gg: AZFdTZdfBqWVLr6M4sK0jLbJPuKk+XBnjPwhJ974uxHyMrCmrtHMwW950mHiE/M3AT9
+	Ws6nyRNYdjgcPFUG2ADXyGe/xf3EosW2989qyts8RNoYpvR/M+Eu/4CYpUY75Q14BKzIt2gY/01
+	XX0n5lxi3WypN+4765AN3J0WqRBLb7qNYS9QT+DWqwl6nDOrt8nnJYTEq3H/fIZKO43q/5f839i
+	jnfkhW8vO4d7oMAZuPDRyX/RrU941c060kVYUtS8nexKrbRCkxh+GtwGy+vEA0mMQ/aYosTAbt0
+	YpU/D6r3GcRhTxcmlAaRCfoLutwSIn3HyJ8rzFsaJnd0i3npfcMMzChEivnEerDSTOMqK3WTWqi
+	Fr2pac1MozmWRLfmvhB+JUVubK8f4tLNUjiU84iepfnj1BcOlWb2OTPdkuiGCgZc7wU0edBT2Ju
+	gd+h3NXXjnIc7gJ25sfIUf7xib4Rpk67X0CitHwETdt7qN8BdsJ5Iu+umtGqVdJcgGxpB8Zchc4
+	t1wLLfbEhU+3JH4VmMoiq1h35fOsPXKFhR5Ny+U7PwEa7IoYNnzngLBjCMgGgZ3DBtgXh6cjckB
+	hWMknG3tQ/Q1zyaVxMwW0WnSV3Ss1rYLD5miQufJ03KEGSb7unbWXoYST/ALl6DqIla6ztdKx/t
+	w6gM1jJcj4A==
+X-Received: by 2002:a17:903:3c2b:b0:2f0:45a7:5d10 with SMTP id d9443c01a7336-2f47b57c931mr38445285ad.8.1797018961223;
+        Fri, 11 Dec 2026 11:56:01 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9ab4casm24831825ad.60.2026.12.11.11.55.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 11:56:00 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -131,29 +88,100 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211103813.3880585-2-aik@amd.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 11:55:59 -0800
+Message-Id: <DNI6212UBFNK.1BMAD5VGSF2GP@google.com>
+From: "David Matlack" <dmatlack@google.com>
+To: <ackerleytng@google.com>, "Shuah Khan" <shuah@kernel.org>, "Kees Cook"
+ <kees@kernel.org>, "Andy Lutomirski" <luto@amacapital.net>, "Will Drewry"
+ <wad@chromium.org>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar"
+ <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Darren Hart"
+ <dvhart@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>,
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, "Paolo Bonzini"
+ <pbonzini@redhat.com>, "Sean Christopherson" <seanjc@google.com>, "David
+ Matlack" <dmatlack@google.com>, "Alex Williamson" <alex@shazbot.org>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "David S. Miller"
+ <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Willem de
+ Bruijn" <willemb@google.com>, "Simon Horman" <horms@kernel.org>, "Chuck
+ Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "NeilBrown"
+ <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo"
+ <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>
+Cc: <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <kvm@vger.kernel.org>, <netdev@vger.kernel.org>,
+ <linux-nfs@vger.kernel.org>, =?utf-8?q?Thomas_Wei=C3=9Fschuh?=
+ <thomas.weissschuh@linutronix.de>, =?utf-8?q?Thomas_Wei=C3=9Fschuh?=
+ <linux@weissschuh.net>
+Subject: Re: [PATCH v2 0/9] selftests: harness: Provide global metadata
+ pointer to allow clean teardown from selftest libraries
+X-Mailer: aerc 0.21.0
+References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
+In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
 
-On Fri, Dec 11, 2026 at 09:38:10PM +1100, Alexey Kardashevskiy wrote:
-> @@ -369,6 +391,13 @@ void sev_tsm_init_locked(struct sev_device *sev, void *tio_status_page)
->  
->  	memcpy(t, tio_status_page, sizeof(*t));
->  
-> +	/*
-> +	 * tsm_register() creates and exposes the TSM device, so it is not possible to have
-> +	 * the driver data set before the device is visible. Until it is set, dsm_probe()
-> +	 * refuses to connect devices.
-> +	 */
-> +	dev_set_drvdata(&tsmdev->dev, host);
+On Wed Dec 9, 2026 at 8:38 AM PST, Ackerley Tng via B4 Relay wrote:
+> Hi,
+>
+> In an earlier RFC [1], I proposed having the kselftest harness expose a
+> global pointer to the current test's _metadata so KVM selftests could run
+> fixture teardown when an assertion fails inside shared library code.
+>
+> In that discussion, Kees welcomed tracking _metadata globally to avoid
+> having to pass it down into deep helper functions [2].
+>
+> Since the kselftest harness runs each test sequentially in its own forked
+> process, there is at most one active _metadata per process. Tracking it i=
+n
+> a weak process-global pointer allows ASSERT_*(), EXPECT_*(), TH_LOG(), an=
+d
+> SKIP() to work from any helper function or thread without needing _metada=
+ta
+> in scope.
+>
+> To allow clean fixture teardown on early exits from anywhere, this series
+> also adds test_harness_exit() in kselftest.h, backed by a weak hook
+> registered by kselftest_harness.h while a test is running. Tests that do
+> not use the harness leave the hook unset and fall back directly to exit()=
+.
+> Because forked children should not tear down the parent test's fixture, t=
+he
+> harness also records the owning PID after fixture setup completes.
 
-That's because this is an anti-pattern for building a subsystem :\
+Could you clarify the motivating use-case for test_harness_exit()?
 
-The driver should own the memory that encloses the subsystems struct,
-and everything should have a container_of relationship so this doesn't
-end in troubles like this where the lifetimes don't make sense.
+Since each TEST_F() runs in its own forked child process:
 
-It is probably easier to fix that after this patch but <SIGH>
+ - Process-local resources (memory, mmaps, fds, including KVM VMs and
+   VFIO devices) are already cleaned up by the kernel on exit().
 
-Jason
+ - For host-wide / persistent state that survives child exit (like
+   temporary files, netns/daemons, sysfs state, etc.),
+   FIXTURE_TEARDOWN_PARENT() exists and handles exit(), signals, and
+   timeouts.
+
+I also have two concerns with running FIXTURE_TEARDOWN() during library
+asserts (TEST_ASSERT() and VFIO_ASSERT()):
+
+ 1. Multi-threading: Running FIXTURE_TEARDOWN() in-child while other
+    threads are still active races with sibling threads accessing
+    fixture state.
+
+    For example, in vfio_pci_device_init_perf_test, worker pthreads
+    share the same PID as the main thread (getpid() =3D=3D t->teardown_pid)=
+,
+    so a VFIO_ASSERT_*() failure in one worker runs FIXTURE_TEARDOWN()
+    and frees self->iommu / self->thread_args out from under sibling
+    threads.
+
+ 2. Cascading failures: Library assertions often fire mid-operation
+    while state invariants are temporarily broken, so running
+    FIXTURE_TEARDOWN() can trigger confusing secondary failures.
+
+    For example, in vfio_pci_driver_test, if a VFIO_ASSERT_*() /
+    VFIO_FAIL() fires inside vfio_pci_driver_memcpy_wait() or
+    vfio_pci_driver_init(), FIXTURE_TEARDOWN() unconditionally calls
+    vfio_pci_driver_remove(), which immediately trips
+    VFIO_CHECK_DRIVER_OP() (driver->memcpy_in_progress is still true or
+    driver->initialized is false) and prints a spurious second assertion
+    failure instead of completing teardown.
