@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797013365;
-	b=zbl6gEvbHh6gPqLMwILYyYpeIwxss/Fd2SPv1pAlpfwpbv4IY4b2g1sme9oS34bAJzED
-	 btNA4RKNboyqtoMcvSfDR+Fl1MXwfOqn1xlPFlmRg7KRjDbEUMvb1+ZU7NLDuzTH0RIQV
-	 8EPFoH8m5Lih851sxBzxV30hK/LdqTU80z2zUxdIE1/SsLpyVuLXVbGdMoAIlkqfeLpc5
-	 N4z8yNzEiEc9EOyyhku1ytJB69D5L6pWkmquVyRETKMBaETSZERHSAzdLq+3/6Cc3BEQO
-	 5esQkDU2WurcL6mUtCDYwR6kIQdACjphAV5cq36z1P8lFPBi8FVi6mVu8flnkjr40Bw==
+	b=Xn3pMdsr2rpL8//JlPRpy5vO3ddDg/fKCV9zyznfOXakLGKfqZWf5GTJ2O+NSksS1reQ
+	 GJHHC3IdaM9+qdfLbdD22w15+2ksRay/fkusfP2KqDBpqzsO+5szU/mTgRELYq3b5DjJ3
+	 SVfr4wfIZDB8OTuWy/yGV4C2TsmvvZrSjZ4pyFw0YjGluBfcPsFQbmyq+IbWiSRZBZ0Sq
+	 xetkPg3ub+KQq9W1SKRdwgGxYCr73VOgyyMCTQ63lmmt5LSPpgDEpaekPaO02oU9QW54C
+	 M3z959U7yXATbxPR+nOIP1w6ZuIKy4L+aH7vI1YIfdiWmSmU7HUnu/y/xFEeeXTyUSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797013365;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=GAK3I4Z7FeqNDsBaVoSeOzMjngrH/xZOVT20jAWXyp8=;
-	b=H9CltfUXbK1Q8LxnhFUPyqzEo/kyBIoWMM1IzEGQs5xDDSnhBh7I7WyRb6eY2zR4yA2A
-	 ctFsS7nXxmehX+CHben9aTAxinYrtT6zLBjy7wY8N/ZifMytH52Pdoe6MrQQk1VuqY9bh
-	 Q9xgA15PhOyX3x/focWem76n7cGaMbN4cNSXkeJbgqSeQZuvPexvYBwDEiGXbSV7QlBoF
-	 SS3VVwQfVCLVGeZzfqgmvXE5HOulI2+hslaILnXdbbAY/ntHUh8aOaAsyf/2WblU7ZbQM
-	 XUVNP6l3UeNnq8vvDHAuJQXdLsoqQKD8C0+lUVmqAmiMbJxGNHIXP0TaurvJlY/SnAA==
+	bh=mN7WStgNsTZPY65EFKcTrcSQw97M1GdqQMkuUB4vtdQ=;
+	b=KrKdDcLL13cJxKLVnU0nU+wVNs8nLIjePldWwUgYlCLf1oGZBUs8ts6ZPMOTXyKGPOoU
+	 64eM7TKJNGpaC8jQ3WHLJxk9uOmpMhkMZRaje7CBjFLaA/q3NyF7lT+2eVQV+K+OZtCmc
+	 kJ41eWmordVdZ9RtjgNqafRWkAzFZpM75MijdfZAuDdlJ7FqDpje09NXuC21WJOY8bIQW
+	 xXUZ9CvS04qD5HxxSV+jlEWMi7uG5pSK4fgTu58f32B93cnuXCu7c+tBSs1wuFeNGGtuV
+	 FNucsI1ZNvyG8mDvzehbx5FlNiR+C+yzwvqara0uMGU8J6alg3z0OFMxk87dhPe8c1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="dOPf/cYh";
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K1hq73T0;
 	arc=none smtp.remote-ip=209.85.167.198
 Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777CB60A260C
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 18:22:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 777CB60A260C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDCDC606A693
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 18:22:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDCDC606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dOPf/cYh
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-57eb946e261so1310638b6e.0
-        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 10:22:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K1hq73T0
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4db3db8687fso1797286b6e.0
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 10:22:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1797013363; x=1797618163; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GAK3I4Z7FeqNDsBaVoSeOzMjngrH/xZOVT20jAWXyp8=;
-        b=dOPf/cYh9fCsGylvVi6TR29mm+eSzVHZdFhrNnTScNwnh7pw37MvTuqCJD37KEGlPg
-         HTo4ffTOvoeOdxoaxrW1plu4xf5Cai5rsGv113DJNyz7NFJWWNiwcoTZU+ummdgPGMa+
-         qiOOXgIwKLzMIhuA01wfX+vsaiJ74tJLV8Z3Sri4Y+Z9U0vGpmDf5KDz+p0ZWu3JhnGI
-         oabYzgYqzqSXBg3yjr1wbMg3n8FTfi6lK2fdxyLZoRA105JtrgYH2TfHsmtOjnG0cvsX
-         rmDA2VHgYemlM/BxwtTW5T9QTIMAoCOQUnAXQiPQri9j89z6yA8rUIp8N0N8jCIgCaW6
-         4+fA==
+        bh=mN7WStgNsTZPY65EFKcTrcSQw97M1GdqQMkuUB4vtdQ=;
+        b=K1hq73T0tdAlU1jMN6H0wXfFS9YOTUsBDioEjeLXPQRyAHm/Fmn8YeHXoO9X8WmMDc
+         C4mRG40oGlZHDA6v2pQ6ZWroieu9XcVH17kGRhVJqOf6KYEao2VIgOVZTxDtQuOqlspq
+         pdnJ+1JqKil1CkN869S7ZKGIsBnM/0h11d4PqozVP5yBY/mzZsKGGThYp7A4m4L+gK9L
+         +bwSJGzKvPoBQmvP5ulMfIIJn9qtDXc2NtgCgLXX8UMH9lfjYvJZFtA+QELsSwFC1DPu
+         j2CzbrzywxjiP+9nbg5pWrXCS+rgpyLA+krDjfi8gW6fLUX4JYhSjVVtShUrVA7N6QJg
+         9vPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797013363; x=1797618163;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GAK3I4Z7FeqNDsBaVoSeOzMjngrH/xZOVT20jAWXyp8=;
-        b=FjiA/IdaRkWHzL8AVQ2Pji4CuWxk3j5VtHtta9kxU9VoXoHoQjJvzmRpUfwXrIo2Sm
-         YSOaEYWNC45jiTRDetcAanchroG66A+vlV82+uzTMjhtMlupu8RHTcZNyHZXY9NFnBDn
-         EwmUbeexsoD/5I8ZfbqsXbLPtqoQQhJt3sMma+ar/c5/3pLs9kHrkk9n8H2hIG6zaFXr
-         Iojr80NT+MZH1lFpc6fAC14e/G1Dl5nolF+eXo0vQix+Bgp9oMKLRMSKxKaYqkyOIIGT
-         o/RAkSelSjI3rxfw7kdrSHp1ifns1FPYvy6SL/SwDtwSfwGuti4Dzv9XaX0Fbob5Hgh8
-         4NVw==
-X-Forwarded-Encrypted: i=1; AL+hErHGInRC4K7+IvSGvdqUCq4ZZ3tPeAfv3nYtr0Cc5z01P4oLHnz0TJaIYBeJy8gNRfxlqVI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8BKWnH55EyXSWqIAh4KHY3VSkXfmcQNZlOr8wI3gCS83Z7BcS4
-	cyoyEal4Gpz+SAjaxMBmYlk8sM6GSStPXQzg7/gmjurlbqsMnGngRQujP4DhYOxJtYBRNVNv3mA
-	dJUVXpeqaTTF4x5x1p4Smi+bepQ==
-X-Received: from jabfl29.prod.google.com ([2002:a05:6638:63dd:b0:622:e8c5:cc68])
+        bh=mN7WStgNsTZPY65EFKcTrcSQw97M1GdqQMkuUB4vtdQ=;
+        b=U7+8ebTu8FakU9cWcEZKEkhcDv0RTcu4NlHp/rZu13LcUxbZkXH9IZQJ3DZBnUUlnM
+         xegeHu8bGGA9VkM+AKXCsJQF6A7vdrsrB0XR/VNjfvyxoYdpdUAhYRMHfYYmDLmEbjRY
+         VI63qnPTnXapVM1+QENcU6WgZAI1GufGmNfb8TUEofpIhcU7Q28ljh89xZgbKq/HYEHM
+         2/1qBq8Wa0fMvEmscLxuZGQU82W2rORQilkBoaeMiPC3uaBgVYsVHrEMXL9lEoL8io/s
+         LVXCvBgkIWSUgcgDgsuaYi2h/MZ7LVH1wYdkD3DUPH4EL4xyt0jYUJ0AyL/Ij8gG3KST
+         xyrg==
+X-Forwarded-Encrypted: i=1; AL+hErGZMXpfTP03UIPB1IlHy5VxjBjJPq1+wgX+/cb0+b/oxNxiu52YVh4gf2E3CDd9rwa+UKQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9IX8DEYiTeWljcShcNCQkUh/ovE+rRkjP81ihCJC3oQY/79bTg
+	1b40y/hQp8SlwSUjmwSeZL4uk85jHWgpxSRqBr9sEmsNCftRlLQFgsS1dnmTP2xerwskG7H6e4e
+	dT/iBHcR94IM99ZSjzojDmyPuRQ==
+X-Received: from iovb10.prod.google.com ([2002:a05:6602:248a:b0:9c7:7259:cd7e])
  (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:2381:b0:4d6:9283:1df2 with SMTP id 5614622812f47-57fc63ab9b7mr3813668b6e.61.1797013363220;
- Fri, 11 Dec 2026 10:22:43 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:22:11 +0000
+ 2002:a05:6809:75b:20b0:571:a186:d6bb with SMTP id 5614622812f47-57fc6346b6cmr2554890b6e.57.1797013362483;
+ Fri, 11 Dec 2026 10:22:42 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:10 +0000
 In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211182238.2460233-5-coltonlewis@google.com>
-Subject: [PATCH v11 04/31] KVM: arm64: Use nr_pmu_counters in kvm_pmu_implemented_counter_mask()
+Message-ID: <20261211182238.2460233-4-coltonlewis@google.com>
+Subject: [PATCH v11 03/31] KVM: arm64: Reorganize PMU functions
 From: Colton Lewis <coltonlewis@google.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
 Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
@@ -100,103 +100,1688 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
 	Colton Lewis <coltonlewis@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-kvm_pmu_implemented_counter_mask() returns the bitmask of all counters
-implemented by the VM (0..N-1 and PMCCNTR_EL0). Previously it extracted
-N from kvm_vcpu_read_pmcr(vcpu), which commit 600f6fa5c90c ("KVM: arm64:
-Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
-changed to substitute MDCR_EL2.HPMN for PMCR_EL0.N whenever
-vcpu_has_nv(vcpu) && !vcpu_is_el2(vcpu).
+A lot of functions in pmu-emul.c aren't specific to the emulated PMU
+implementation. Move them to the more appropriate pmu.c file where
+shared PMU functions should live.
 
-As a result, when kvm_vcpu_reload_pmu() services KVM_REQ_RELOAD_PMU
-while the vCPU is at EL1 or EL0 (for example, when entering a nested
-guest after an L1 MDCR_EL2 update), kvm_pmu_implemented_counter_mask()
-omits HPMN..N-1 and kvm_vcpu_reload_pmu() wipes L1's hypervisor counter
-bits in PMOVSSET_EL0, PMINTENSET_EL1, and PMCNTENSET_EL0.
-
-Fix this in three parts:
-- Read vcpu->kvm->arch.nr_pmu_counters directly in
-  kvm_pmu_implemented_counter_mask() so the VM-wide implemented mask is
-  independent of the vCPU's current exception level.
-- Use kvm_pmu_accessible_counter_mask(vcpu) & ~BIT(ARMV8_PMU_CYCLE_IDX)
-  for PMCR_EL0.P event counter resets instead of open-coding the
-  subtraction of kvm_pmu_hyp_counter_mask(vcpu) below EL2.
-- Mask trapped reads in access_pmcnten(), access_pminten(), and
-  access_pmovs() with kvm_pmu_accessible_counter_mask(vcpu) (matching
-  existing write masking) so retained hypervisor counter bits in
-  HPMN..N-1 read as zero at EL1 and EL0.
-
-Fixes: 600f6fa5c90c ("KVM: arm64: Let kvm_vcpu_read_pmcr() return an EL-dependent value for PMCR_EL0.N")
-Fixes: 9a1c58cfefb0 ("KVM: arm64: nv: Adjust range of accessible PMCs according to HPMN")
 Tested-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Colton Lewis <coltonlewis@google.com>
 ---
- arch/arm64/kvm/pmu-emul.c | 5 +----
- arch/arm64/kvm/pmu.c      | 2 +-
- arch/arm64/kvm/sys_regs.c | 6 +++---
- 3 files changed, 5 insertions(+), 8 deletions(-)
+ arch/arm64/kvm/pmu-emul.c | 760 +------------------------------------
+ arch/arm64/kvm/pmu.c      | 766 ++++++++++++++++++++++++++++++++++++++
+ include/kvm/arm_pmu.h     |  20 +
+ 3 files changed, 787 insertions(+), 759 deletions(-)
 
 diff --git a/arch/arm64/kvm/pmu-emul.c b/arch/arm64/kvm/pmu-emul.c
-index 22cc2e5cd2335..2dad35ec2917c 100644
+index 388a6244e7b24..22cc2e5cd2335 100644
 --- a/arch/arm64/kvm/pmu-emul.c
 +++ b/arch/arm64/kvm/pmu-emul.c
-@@ -431,12 +431,9 @@ void kvm_pmu_handle_pmcr(struct kvm_vcpu *vcpu, u64 val)
- 		kvm_pmu_set_counter_value(vcpu, ARMV8_PMU_CYCLE_IDX, 0);
+@@ -17,72 +17,10 @@
  
- 	if (val & ARMV8_PMU_PMCR_P) {
--		unsigned long mask = kvm_pmu_implemented_counter_mask(vcpu) &
-+		unsigned long mask = kvm_pmu_accessible_counter_mask(vcpu) &
- 				     ~BIT(ARMV8_PMU_CYCLE_IDX);
+ #define PERF_ATTR_CFG1_COUNTER_64BIT	BIT(0)
  
--		if (!vcpu_is_el2(vcpu))
--			mask &= ~kvm_pmu_hyp_counter_mask(vcpu);
+-static LIST_HEAD(arm_pmus);
+-static DEFINE_MUTEX(arm_pmus_lock);
 -
- 		for_each_set_bit(i, &mask, 32)
- 			kvm_pmu_set_pmc_value(kvm_vcpu_idx_to_pmc(vcpu, i), 0, true);
- 	}
+ static void kvm_pmu_create_perf_event(struct kvm_pmc *pmc);
+ static void kvm_pmu_release_perf_event(struct kvm_pmc *pmc);
+ static bool kvm_pmu_counter_is_enabled(struct kvm_pmc *pmc);
+ 
+-bool kvm_supports_guest_pmuv3(void)
+-{
+-	guard(mutex)(&arm_pmus_lock);
+-	return !list_empty(&arm_pmus);
+-}
+-
+-static struct kvm_vcpu *kvm_pmc_to_vcpu(const struct kvm_pmc *pmc)
+-{
+-	return container_of(pmc, struct kvm_vcpu, arch.pmu.pmc[pmc->idx]);
+-}
+-
+-static struct kvm_pmc *kvm_vcpu_idx_to_pmc(struct kvm_vcpu *vcpu, int cnt_idx)
+-{
+-	return &vcpu->arch.pmu.pmc[cnt_idx];
+-}
+-
+-static u32 __kvm_pmu_event_mask(unsigned int pmuver)
+-{
+-	switch (pmuver) {
+-	case ID_AA64DFR0_EL1_PMUVer_IMP:
+-		return GENMASK(9, 0);
+-	case ID_AA64DFR0_EL1_PMUVer_V3P1:
+-	case ID_AA64DFR0_EL1_PMUVer_V3P4:
+-	case ID_AA64DFR0_EL1_PMUVer_V3P5:
+-	case ID_AA64DFR0_EL1_PMUVer_V3P7:
+-		return GENMASK(15, 0);
+-	default:
+-		/* Shouldn't be here, just for sanity */
+-		WARN_ONCE(1, "Unknown PMU version %d\n", pmuver);
+-		fallthrough;
+-	case ID_AA64DFR0_EL1_PMUVer_NI:
+-		return 0;
+-	}
+-}
+-
+-static u32 kvm_pmu_event_mask(struct kvm *kvm)
+-{
+-	u64 dfr0 = kvm_read_vm_id_reg(kvm, SYS_ID_AA64DFR0_EL1);
+-	u8 pmuver = SYS_FIELD_GET(ID_AA64DFR0_EL1, PMUVer, dfr0);
+-
+-	return __kvm_pmu_event_mask(pmuver);
+-}
+-
+-u64 kvm_pmu_evtyper_mask(struct kvm *kvm)
+-{
+-	u64 mask = ARMV8_PMU_EXCLUDE_EL1 | ARMV8_PMU_EXCLUDE_EL0 |
+-		   kvm_pmu_event_mask(kvm);
+-
+-	if (kvm_has_feat(kvm, ID_AA64PFR0_EL1, EL2, IMP))
+-		mask |= ARMV8_PMU_INCLUDE_EL2;
+-
+-	if (kvm_has_feat(kvm, ID_AA64PFR0_EL1, EL3, IMP))
+-		mask |= ARMV8_PMU_EXCLUDE_NS_EL0 |
+-			ARMV8_PMU_EXCLUDE_NS_EL1 |
+-			ARMV8_PMU_EXCLUDE_EL3;
+-
+-	return mask;
+-}
+-
+ /**
+  * kvm_pmc_is_64bit - determine if counter is 64bit
+  * @pmc: counter context
+@@ -123,11 +61,6 @@ static u32 counter_index_to_evtreg(u64 idx)
+ 	return (idx == ARMV8_PMU_CYCLE_IDX) ? PMCCFILTR_EL0 : PMEVTYPER0_EL0 + idx;
+ }
+ 
+-static u64 kvm_pmc_read_evtreg(const struct kvm_pmc *pmc)
+-{
+-	return __vcpu_sys_reg(kvm_pmc_to_vcpu(pmc), counter_index_to_evtreg(pmc->idx));
+-}
+-
+ static u64 kvm_pmu_get_pmc_value(struct kvm_pmc *pmc)
+ {
+ 	struct kvm_vcpu *vcpu = kvm_pmc_to_vcpu(pmc);
+@@ -275,59 +208,6 @@ void kvm_pmu_vcpu_destroy(struct kvm_vcpu *vcpu)
+ 	irq_work_sync(&vcpu->arch.pmu.overflow_work);
+ }
+ 
+-static u64 kvm_pmu_hyp_counter_mask(struct kvm_vcpu *vcpu)
+-{
+-	unsigned int hpmn, n;
+-
+-	if (!vcpu_has_nv(vcpu))
+-		return 0;
+-
+-	hpmn = SYS_FIELD_GET(MDCR_EL2, HPMN, __vcpu_sys_reg(vcpu, MDCR_EL2));
+-	n = vcpu->kvm->arch.nr_pmu_counters;
+-
+-	/*
+-	 * Programming HPMN to a value greater than PMCR_EL0.N is
+-	 * CONSTRAINED UNPREDICTABLE. Make the implementation choice that an
+-	 * UNKNOWN number of counters (in our case, zero) are reserved for EL2.
+-	 */
+-	if (hpmn >= n)
+-		return 0;
+-
+-	/*
+-	 * Programming HPMN=0 is CONSTRAINED UNPREDICTABLE if FEAT_HPMN0 isn't
+-	 * implemented. Since KVM's ability to emulate HPMN=0 does not directly
+-	 * depend on hardware (all PMU registers are trapped), make the
+-	 * implementation choice that all counters are included in the second
+-	 * range reserved for EL2/EL3.
+-	 */
+-	return GENMASK(n - 1, hpmn);
+-}
+-
+-bool kvm_pmu_counter_is_hyp(struct kvm_vcpu *vcpu, unsigned int idx)
+-{
+-	return kvm_pmu_hyp_counter_mask(vcpu) & BIT(idx);
+-}
+-
+-u64 kvm_pmu_accessible_counter_mask(struct kvm_vcpu *vcpu)
+-{
+-	u64 mask = kvm_pmu_implemented_counter_mask(vcpu);
+-
+-	if (!vcpu_has_nv(vcpu) || vcpu_is_el2(vcpu))
+-		return mask;
+-
+-	return mask & ~kvm_pmu_hyp_counter_mask(vcpu);
+-}
+-
+-u64 kvm_pmu_implemented_counter_mask(struct kvm_vcpu *vcpu)
+-{
+-	u64 val = FIELD_GET(ARMV8_PMU_PMCR_N, kvm_vcpu_read_pmcr(vcpu));
+-
+-	if (val == 0)
+-		return BIT(ARMV8_PMU_CYCLE_IDX);
+-	else
+-		return GENMASK(val - 1, 0) | BIT(ARMV8_PMU_CYCLE_IDX);
+-}
+-
+ static void kvm_pmc_enable_perf_event(struct kvm_pmc *pmc)
+ {
+ 	if (!pmc->perf_event) {
+@@ -373,7 +253,7 @@ void kvm_pmu_reprogram_counter_mask(struct kvm_vcpu *vcpu, u64 val)
+  * counter where the values of the global enable control, PMOVSSET_EL0[n], and
+  * PMINTENSET_EL1[n] are all 1.
+  */
+-static bool kvm_pmu_overflow_status(struct kvm_vcpu *vcpu)
++bool kvm_pmu_overflow_status(struct kvm_vcpu *vcpu)
+ {
+ 	u64 reg = __vcpu_sys_reg(vcpu, PMOVSSET_EL0);
+ 
+@@ -396,16 +276,6 @@ static bool kvm_pmu_overflow_status(struct kvm_vcpu *vcpu)
+ 	return reg;
+ }
+ 
+-static void kvm_pmu_update_state(struct kvm_vcpu *vcpu)
+-{
+-	struct kvm_pmu *pmu = &vcpu->arch.pmu;
+-
+-	if (unlikely(!irqchip_in_kernel(vcpu->kvm)))
+-		return;
+-
+-	WARN_ON(kvm_vgic_inject_irq(vcpu->kvm, vcpu, pmu->irq_num,
+-				    kvm_pmu_overflow_status(vcpu), pmu));
+-}
+ 
+ bool kvm_pmu_should_notify_user(struct kvm_vcpu *vcpu)
+ {
+@@ -426,43 +296,6 @@ bool kvm_pmu_update_run(struct kvm_vcpu *vcpu)
+ 	return update;
+ }
+ 
+-/**
+- * kvm_pmu_flush_hwstate - flush pmu state to cpu
+- * @vcpu: The vcpu pointer
+- *
+- * Check if the PMU has overflowed while we were running in the host, and inject
+- * an interrupt if that was the case.
+- */
+-void kvm_pmu_flush_hwstate(struct kvm_vcpu *vcpu)
+-{
+-	kvm_pmu_update_state(vcpu);
+-}
+-
+-/**
+- * kvm_pmu_sync_hwstate - sync pmu state from cpu
+- * @vcpu: The vcpu pointer
+- *
+- * Check if the PMU has overflowed while we were running in the guest, and
+- * inject an interrupt if that was the case.
+- */
+-void kvm_pmu_sync_hwstate(struct kvm_vcpu *vcpu)
+-{
+-	kvm_pmu_update_state(vcpu);
+-}
+-
+-/*
+- * When perf interrupt is an NMI, we cannot safely notify the vcpu corresponding
+- * to the event.
+- * This is why we need a callback to do it once outside of the NMI context.
+- */
+-static void kvm_pmu_perf_overflow_notify_vcpu(struct irq_work *work)
+-{
+-	struct kvm_vcpu *vcpu;
+-
+-	vcpu = container_of(work, struct kvm_vcpu, arch.pmu.overflow_work);
+-	kvm_vcpu_kick(vcpu);
+-}
+-
+ /*
+  * Perform an increment on any of the counters described in @mask,
+  * generating the overflow if required, and propagate it as a chained
+@@ -623,35 +456,6 @@ static bool kvm_pmu_counter_is_enabled(struct kvm_pmc *pmc)
+ 	return kvm_vcpu_read_pmcr(vcpu) & ARMV8_PMU_PMCR_E;
+ }
+ 
+-static bool kvm_pmc_counts_at_el0(struct kvm_pmc *pmc)
+-{
+-	u64 evtreg = kvm_pmc_read_evtreg(pmc);
+-	bool nsu = evtreg & ARMV8_PMU_EXCLUDE_NS_EL0;
+-	bool u = evtreg & ARMV8_PMU_EXCLUDE_EL0;
+-
+-	return u == nsu;
+-}
+-
+-static bool kvm_pmc_counts_at_el1(struct kvm_pmc *pmc)
+-{
+-	u64 evtreg = kvm_pmc_read_evtreg(pmc);
+-	bool nsk = evtreg & ARMV8_PMU_EXCLUDE_NS_EL1;
+-	bool p = evtreg & ARMV8_PMU_EXCLUDE_EL1;
+-
+-	return p == nsk;
+-}
+-
+-static bool kvm_pmc_counts_at_el2(struct kvm_pmc *pmc)
+-{
+-	struct kvm_vcpu *vcpu = kvm_pmc_to_vcpu(pmc);
+-	u64 mdcr = __vcpu_sys_reg(vcpu, MDCR_EL2);
+-
+-	if (!kvm_pmu_counter_is_hyp(vcpu, pmc->idx) && (mdcr & MDCR_EL2_HPMD))
+-		return false;
+-
+-	return kvm_pmc_read_evtreg(pmc) & ARMV8_PMU_INCLUDE_EL2;
+-}
+-
+ static int kvm_map_pmu_event(struct kvm *kvm, unsigned int eventsel)
+ {
+ 	struct arm_pmu *pmu = kvm->arch.arm_pmu;
+@@ -774,568 +578,6 @@ void kvm_pmu_set_counter_event_type(struct kvm_vcpu *vcpu, u64 data,
+ 	kvm_pmu_create_perf_event(pmc);
+ }
+ 
+-void kvm_host_pmu_init(struct arm_pmu *pmu)
+-{
+-	struct arm_pmu_entry *entry;
+-
+-	/*
+-	 * Check the sanitised PMU version for the system, as KVM does not
+-	 * support implementations where PMUv3 exists on a subset of CPUs.
+-	 */
+-	if (!pmuv3_implemented(kvm_arm_pmu_get_pmuver_limit()))
+-		return;
+-
+-	guard(mutex)(&arm_pmus_lock);
+-
+-	entry = kmalloc_obj(*entry);
+-	if (!entry)
+-		return;
+-
+-	entry->arm_pmu = pmu;
+-	list_add_tail(&entry->entry, &arm_pmus);
+-}
+-
+-static struct arm_pmu *kvm_pmu_probe_armpmu(void)
+-{
+-	struct arm_pmu_entry *entry;
+-	struct arm_pmu *pmu;
+-	int cpu;
+-
+-	guard(mutex)(&arm_pmus_lock);
+-
+-	/*
+-	 * It is safe to use a stale cpu to iterate the list of PMUs so long as
+-	 * the same value is used for the entirety of the loop. Given this, and
+-	 * the fact that no percpu data is used for the lookup there is no need
+-	 * to disable preemption.
+-	 *
+-	 * It is still necessary to get a valid cpu, though, to probe for the
+-	 * default PMU instance as userspace is not required to specify a PMU
+-	 * type. In order to uphold the preexisting behavior KVM selects the
+-	 * PMU instance for the core during vcpu init. A dependent use
+-	 * case would be a user with disdain of all things big.LITTLE that
+-	 * affines the VMM to a particular cluster of cores.
+-	 *
+-	 * In any case, userspace should just do the sane thing and use the UAPI
+-	 * to select a PMU type directly. But, be wary of the baggage being
+-	 * carried here.
+-	 */
+-	cpu = raw_smp_processor_id();
+-	list_for_each_entry(entry, &arm_pmus, entry) {
+-		pmu = entry->arm_pmu;
+-
+-		if (cpumask_test_cpu(cpu, &pmu->supported_cpus))
+-			return pmu;
+-	}
+-
+-	return NULL;
+-}
+-
+-static u64 __compute_pmceid(struct arm_pmu *pmu, bool pmceid1)
+-{
+-	u32 hi[2], lo[2];
+-
+-	bitmap_to_arr32(lo, pmu->pmceid_bitmap, ARMV8_PMUV3_MAX_COMMON_EVENTS);
+-	bitmap_to_arr32(hi, pmu->pmceid_ext_bitmap, ARMV8_PMUV3_MAX_COMMON_EVENTS);
+-
+-	return ((u64)hi[pmceid1] << 32) | lo[pmceid1];
+-}
+-
+-static u64 compute_pmceid0(struct kvm_vcpu *vcpu)
+-{
+-	u64 val = __compute_pmceid(vcpu->kvm->arch.arm_pmu, 0);
+-
+-	/* always support SW_INCR */
+-	val |= BIT(ARMV8_PMUV3_PERFCTR_SW_INCR);
+-	/* always support CHAIN */
+-	val |= BIT(ARMV8_PMUV3_PERFCTR_CHAIN);
+-	return val;
+-}
+-
+-static u64 compute_pmceid1(struct kvm_vcpu *vcpu)
+-{
+-	u64 val = __compute_pmceid(vcpu->kvm->arch.arm_pmu, 1);
+-
+-	/*
+-	 * If KVM_ARM_VCPU_PMU_V3_STRICT is not set, PMMIR_EL1 is
+-	 * unconditionally RAZ, so don't advertise STALL_SLOT* events.
+-	 */
+-	if (!kvm_vcpu_has_pmuv3_strict(vcpu))
+-		val &= ~(BIT_ULL(ARMV8_PMUV3_PERFCTR_STALL_SLOT - 32) |
+-			 BIT_ULL(ARMV8_PMUV3_PERFCTR_STALL_SLOT_FRONTEND - 32) |
+-			 BIT_ULL(ARMV8_PMUV3_PERFCTR_STALL_SLOT_BACKEND - 32));
+-
+-	return val;
+-}
+-
+-u64 kvm_pmu_get_pmceid(struct kvm_vcpu *vcpu, bool pmceid1)
+-{
+-	unsigned long *bmap = vcpu->kvm->arch.pmu_filter;
+-	u64 val, mask = 0;
+-	int base, i, nr_events;
+-
+-	if (!pmceid1) {
+-		val = compute_pmceid0(vcpu);
+-		base = 0;
+-	} else {
+-		val = compute_pmceid1(vcpu);
+-		base = 32;
+-	}
+-
+-	if (!bmap)
+-		return val;
+-
+-	nr_events = kvm_pmu_event_mask(vcpu->kvm) + 1;
+-
+-	for (i = 0; i < 32; i += 8) {
+-		u64 byte;
+-
+-		byte = bitmap_get_value8(bmap, base + i);
+-		mask |= byte << i;
+-		if (nr_events >= (0x4000 + base + 32)) {
+-			byte = bitmap_get_value8(bmap, 0x4000 + base + i);
+-			mask |= byte << (32 + i);
+-		}
+-	}
+-
+-	return val & mask;
+-}
+-
+-void kvm_vcpu_reload_pmu(struct kvm_vcpu *vcpu)
+-{
+-	u64 mask = kvm_pmu_implemented_counter_mask(vcpu);
+-
+-	__vcpu_rmw_sys_reg(vcpu, PMOVSSET_EL0, &=, mask);
+-	__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, &=, mask);
+-	__vcpu_rmw_sys_reg(vcpu, PMCNTENSET_EL0, &=, mask);
+-
+-	kvm_pmu_reprogram_counter_mask(vcpu, mask);
+-}
+-
+-int kvm_arm_pmu_v3_enable(struct kvm_vcpu *vcpu)
+-{
+-	if (!vcpu->arch.pmu.created)
+-		return -EINVAL;
+-
+-	/*
+-	 * A valid interrupt configuration for the PMU is either to have a
+-	 * properly configured interrupt number and using an in-kernel
+-	 * irqchip, or to not have an in-kernel GIC and not set an IRQ.
+-	 */
+-	if (irqchip_in_kernel(vcpu->kvm)) {
+-		int irq = vcpu->arch.pmu.irq_num;
+-		/*
+-		 * If we are using an in-kernel vgic, at this point we know
+-		 * the vgic will be initialized, so we can check the PMU irq
+-		 * number against the dimensions of the vgic and make sure
+-		 * it's valid.
+-		 */
+-		if (!irq_is_ppi(vcpu->kvm, irq) &&
+-		    !vgic_valid_spi(vcpu->kvm, irq))
+-			return -EINVAL;
+-	} else if (kvm_arm_pmu_irq_initialized(vcpu)) {
+-		   return -EINVAL;
+-	}
+-
+-	return 0;
+-}
+-
+-static int kvm_arm_pmu_v3_init(struct kvm_vcpu *vcpu)
+-{
+-	/* Only possible when using KVM_ARM_VCPU_PMU_V3_STRICT */
+-	if (!vcpu->kvm->arch.arm_pmu)
+-		return -ENXIO;
+-
+-	if (irqchip_in_kernel(vcpu->kvm)) {
+-		int ret;
+-
+-		/*
+-		 * If using the PMU with an in-kernel virtual GIC
+-		 * implementation, we require the GIC to be already
+-		 * initialized when initializing the PMU.
+-		 */
+-		if (!vgic_initialized(vcpu->kvm))
+-			return -ENODEV;
+-
+-		if (!kvm_arm_pmu_irq_initialized(vcpu)) {
+-			if (!vgic_is_v5(vcpu->kvm))
+-				return -ENXIO;
+-
+-			/* Use the architected irq number for GICv5. */
+-			vcpu->arch.pmu.irq_num = KVM_ARMV8_PMU_GICV5_IRQ;
+-		}
+-
+-		ret = kvm_vgic_set_owner(vcpu, vcpu->arch.pmu.irq_num,
+-					 &vcpu->arch.pmu);
+-		if (ret)
+-			return ret;
+-	}
+-
+-	init_irq_work(&vcpu->arch.pmu.overflow_work,
+-		      kvm_pmu_perf_overflow_notify_vcpu);
+-
+-	vcpu->arch.pmu.created = true;
+-	return 0;
+-}
+-
+-/*
+- * For one VM the interrupt type must be same for each vcpu.
+- * As a PPI, the interrupt number is the same for all vcpus,
+- * while as an SPI it must be a separate number per vcpu.
+- */
+-static bool pmu_irq_is_valid(struct kvm *kvm, int irq)
+-{
+-	unsigned long i;
+-	struct kvm_vcpu *vcpu;
+-
+-	/* On GICv5, the PMUIRQ is architecturally mandated to be PPI 23 */
+-	if (vgic_is_v5(kvm) && irq != KVM_ARMV8_PMU_GICV5_IRQ)
+-		return false;
+-
+-	kvm_for_each_vcpu(i, vcpu, kvm) {
+-		if (!kvm_arm_pmu_irq_initialized(vcpu))
+-			continue;
+-
+-		if (irq_is_ppi(vcpu->kvm, irq)) {
+-			if (vcpu->arch.pmu.irq_num != irq)
+-				return false;
+-		} else {
+-			if (vcpu->arch.pmu.irq_num == irq)
+-				return false;
+-		}
+-	}
+-
+-	return true;
+-}
+-
+-/**
+- * kvm_arm_pmu_get_max_counters - Return the max number of PMU counters.
+- * @kvm: The kvm pointer
+- */
+-u8 kvm_arm_pmu_get_max_counters(struct kvm *kvm)
+-{
+-	struct arm_pmu *arm_pmu = kvm->arch.arm_pmu;
+-
+-	/*
+-	 * Under KVM_ARM_VCPU_PMU_V3_STRICT no PMU exists until userspace sets
+-	 * one, so this can be reached before arm_pmu is set. Report no
+-	 * counters in that case.
+-	 */
+-	if (!arm_pmu)
+-		return 0;
+-
+-	/*
+-	 * PMUv3 requires that all event counters are capable of counting any
+-	 * event, though the same may not be true of non-PMUv3 hardware.
+-	 */
+-	if (cpus_have_final_cap(ARM64_WORKAROUND_PMUV3_IMPDEF_TRAPS))
+-		return 1;
+-
+-	/*
+-	 * The arm_pmu->cntr_mask considers the fixed counter(s) as well.
+-	 * Ignore those and return only the general-purpose counters.
+-	 */
+-	return bitmap_weight(arm_pmu->cntr_mask, ARMV8_PMU_MAX_GENERAL_COUNTERS);
+-}
+-
+-static void kvm_arm_set_nr_counters(struct kvm *kvm, unsigned int nr)
+-{
+-	kvm->arch.nr_pmu_counters = nr;
+-
+-	/* Reset MDCR_EL2.HPMN behind the vcpus' back... */
+-	if (test_bit(KVM_ARM_VCPU_HAS_EL2, kvm->arch.vcpu_features)) {
+-		struct kvm_vcpu *vcpu;
+-		unsigned long i;
+-
+-		kvm_for_each_vcpu(i, vcpu, kvm) {
+-			u64 val = __vcpu_sys_reg(vcpu, MDCR_EL2);
+-			val &= ~MDCR_EL2_HPMN;
+-			val |= FIELD_PREP(MDCR_EL2_HPMN, kvm->arch.nr_pmu_counters);
+-			__vcpu_assign_sys_reg(vcpu, MDCR_EL2, val);
+-		}
+-	}
+-}
+-
+-static void kvm_arm_set_pmu(struct kvm *kvm, struct arm_pmu *arm_pmu)
+-{
+-	lockdep_assert_held(&kvm->arch.config_lock);
+-
+-	kvm->arch.arm_pmu = arm_pmu;
+-	kvm_arm_set_nr_counters(kvm, kvm_arm_pmu_get_max_counters(kvm));
+-}
+-
+-/**
+- * kvm_arm_set_default_pmu - No PMU set and KVM_ARM_VCPU_PMU_V3_STRICT not
+- * set, get the default one.
+- * @kvm: The kvm pointer
+- *
+- * The observant among you will notice that the supported_cpus
+- * mask does not get updated for the default PMU even though it
+- * is quite possible the selected instance supports only a
+- * subset of cores in the system. This is intentional, and
+- * upholds the preexisting behavior on heterogeneous systems
+- * where vCPUs can be scheduled on any core but the guest
+- * counters could stop working.
+- */
+-int kvm_arm_set_default_pmu(struct kvm *kvm)
+-{
+-	struct arm_pmu *arm_pmu = kvm_pmu_probe_armpmu();
+-
+-	if (!arm_pmu)
+-		return -ENODEV;
+-
+-	kvm_arm_set_pmu(kvm, arm_pmu);
+-	return 0;
+-}
+-
+-static int kvm_arm_pmu_v3_set_pmu(struct kvm_vcpu *vcpu, int pmu_id)
+-{
+-	struct kvm *kvm = vcpu->kvm;
+-	struct arm_pmu_entry *entry;
+-	struct arm_pmu *arm_pmu;
+-	int ret = -ENXIO;
+-
+-	lockdep_assert_held(&kvm->arch.config_lock);
+-	mutex_lock(&arm_pmus_lock);
+-
+-	list_for_each_entry(entry, &arm_pmus, entry) {
+-		arm_pmu = entry->arm_pmu;
+-		if (arm_pmu->pmu.type == pmu_id) {
+-			if (kvm_vm_has_ran_once(kvm) ||
+-			    (kvm->arch.pmu_filter && kvm->arch.arm_pmu != arm_pmu)) {
+-				ret = -EBUSY;
+-				break;
+-			}
+-
+-			kvm_arm_set_pmu(kvm, arm_pmu);
+-			cpumask_copy(kvm->arch.supported_cpus, &arm_pmu->supported_cpus);
+-
+-			/*
+-			 * Since a specific PMU is explicitly selected,
+-			 * PMMIR_EL1.SLOTS is deterministic to the guest.
+-			 * If KVM_ARM_VCPU_PMU_V3_STRICT is set, snapshot
+-			 * the value to allow the guest to read it.
+-			 */
+-			if (kvm_vcpu_has_pmuv3_strict(vcpu))
+-				kvm->arch.pmmir_slots =
+-					FIELD_GET(ARMV8_PMU_SLOTS,
+-						  arm_pmu->reg_pmmir);
+-			ret = 0;
+-			break;
+-		}
+-	}
+-
+-	mutex_unlock(&arm_pmus_lock);
+-	return ret;
+-}
+-
+-static int kvm_arm_pmu_v3_set_nr_counters(struct kvm_vcpu *vcpu, unsigned int n)
+-{
+-	struct kvm *kvm = vcpu->kvm;
+-
+-	if (!kvm->arch.arm_pmu)
+-		return -EINVAL;
+-
+-	if (n > kvm_arm_pmu_get_max_counters(kvm))
+-		return -EINVAL;
+-
+-	kvm_arm_set_nr_counters(kvm, n);
+-	return 0;
+-}
+-
+-int kvm_arm_pmu_v3_set_attr(struct kvm_vcpu *vcpu, struct kvm_device_attr *attr)
+-{
+-	struct kvm *kvm = vcpu->kvm;
+-
+-	lockdep_assert_held(&kvm->arch.config_lock);
+-
+-	if (!kvm_vcpu_has_pmu(vcpu))
+-		return -ENODEV;
+-
+-	if (vcpu->arch.pmu.created)
+-		return -EBUSY;
+-
+-	switch (attr->attr) {
+-	case KVM_ARM_VCPU_PMU_V3_IRQ: {
+-		int __user *uaddr = (int __user *)(long)attr->addr;
+-		int irq;
+-
+-		if (!irqchip_in_kernel(kvm))
+-			return -EINVAL;
+-
+-		if (get_user(irq, uaddr))
+-			return -EFAULT;
+-
+-		/* The PMU overflow interrupt can be a PPI or a valid SPI. */
+-		if (!(irq_is_ppi(vcpu->kvm, irq) || irq_is_spi(vcpu->kvm, irq)))
+-			return -EINVAL;
+-
+-		if (!pmu_irq_is_valid(kvm, irq))
+-			return -EINVAL;
+-
+-		if (kvm_arm_pmu_irq_initialized(vcpu))
+-			return -EBUSY;
+-
+-		kvm_debug("Set kvm ARM PMU irq: %d\n", irq);
+-		vcpu->arch.pmu.irq_num = irq;
+-		return 0;
+-	}
+-	case KVM_ARM_VCPU_PMU_V3_FILTER: {
+-		u8 pmuver = kvm_arm_pmu_get_pmuver_limit();
+-		struct kvm_pmu_event_filter __user *uaddr;
+-		struct kvm_pmu_event_filter filter;
+-		int nr_events;
+-
+-		/*
+-		 * Allow userspace to specify an event filter for the entire
+-		 * event range supported by PMUVer of the hardware, rather
+-		 * than the guest's PMUVer for KVM backward compatibility.
+-		 */
+-		nr_events = __kvm_pmu_event_mask(pmuver) + 1;
+-
+-		uaddr = (struct kvm_pmu_event_filter __user *)(long)attr->addr;
+-
+-		if (copy_from_user(&filter, uaddr, sizeof(filter)))
+-			return -EFAULT;
+-
+-		if (((u32)filter.base_event + filter.nevents) > nr_events ||
+-		    (filter.action != KVM_PMU_EVENT_ALLOW &&
+-		     filter.action != KVM_PMU_EVENT_DENY))
+-			return -EINVAL;
+-
+-		if (kvm_vm_has_ran_once(kvm))
+-			return -EBUSY;
+-
+-		if (!kvm->arch.arm_pmu)
+-			return -ENXIO;
+-
+-		if (!kvm->arch.pmu_filter) {
+-			kvm->arch.pmu_filter = bitmap_alloc(nr_events, GFP_KERNEL_ACCOUNT);
+-			if (!kvm->arch.pmu_filter)
+-				return -ENOMEM;
+-
+-			/*
+-			 * The default depends on the first applied filter.
+-			 * If it allows events, the default is to deny.
+-			 * Conversely, if the first filter denies a set of
+-			 * events, the default is to allow.
+-			 */
+-			if (filter.action == KVM_PMU_EVENT_ALLOW)
+-				bitmap_zero(kvm->arch.pmu_filter, nr_events);
+-			else
+-				bitmap_fill(kvm->arch.pmu_filter, nr_events);
+-		}
+-
+-		if (filter.action == KVM_PMU_EVENT_ALLOW)
+-			bitmap_set(kvm->arch.pmu_filter, filter.base_event, filter.nevents);
+-		else
+-			bitmap_clear(kvm->arch.pmu_filter, filter.base_event, filter.nevents);
+-
+-		return 0;
+-	}
+-	case KVM_ARM_VCPU_PMU_V3_SET_PMU: {
+-		int __user *uaddr = (int __user *)(long)attr->addr;
+-		int pmu_id;
+-
+-		if (get_user(pmu_id, uaddr))
+-			return -EFAULT;
+-
+-		return kvm_arm_pmu_v3_set_pmu(vcpu, pmu_id);
+-	}
+-	case KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS: {
+-		unsigned int __user *uaddr = (unsigned int __user *)(long)attr->addr;
+-		unsigned int n;
+-
+-		if (get_user(n, uaddr))
+-			return -EFAULT;
+-
+-		return kvm_arm_pmu_v3_set_nr_counters(vcpu, n);
+-	}
+-	case KVM_ARM_VCPU_PMU_V3_INIT:
+-		return kvm_arm_pmu_v3_init(vcpu);
+-	}
+-
+-	return -ENXIO;
+-}
+-
+-int kvm_arm_pmu_v3_get_attr(struct kvm_vcpu *vcpu, struct kvm_device_attr *attr)
+-{
+-	switch (attr->attr) {
+-	case KVM_ARM_VCPU_PMU_V3_IRQ: {
+-		int __user *uaddr = (int __user *)(long)attr->addr;
+-		int irq;
+-
+-		if (!irqchip_in_kernel(vcpu->kvm))
+-			return -EINVAL;
+-
+-		if (!kvm_vcpu_has_pmu(vcpu))
+-			return -ENODEV;
+-
+-		if (!kvm_arm_pmu_irq_initialized(vcpu))
+-			return -ENXIO;
+-
+-		irq = vcpu->arch.pmu.irq_num;
+-		return put_user(irq, uaddr);
+-	}
+-	}
+-
+-	return -ENXIO;
+-}
+-
+-int kvm_arm_pmu_v3_has_attr(struct kvm_vcpu *vcpu, struct kvm_device_attr *attr)
+-{
+-	switch (attr->attr) {
+-	case KVM_ARM_VCPU_PMU_V3_IRQ:
+-	case KVM_ARM_VCPU_PMU_V3_INIT:
+-	case KVM_ARM_VCPU_PMU_V3_FILTER:
+-	case KVM_ARM_VCPU_PMU_V3_SET_PMU:
+-	case KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS:
+-		if (kvm_vcpu_has_pmu(vcpu))
+-			return 0;
+-	}
+-
+-	return -ENXIO;
+-}
+-
+-u8 kvm_arm_pmu_get_pmuver_limit(void)
+-{
+-	unsigned int pmuver;
+-
+-	pmuver = SYS_FIELD_GET(ID_AA64DFR0_EL1, PMUVer,
+-			       read_sanitised_ftr_reg(SYS_ID_AA64DFR0_EL1));
+-
+-	/*
+-	 * Spoof a barebones PMUv3 implementation if the system supports IMPDEF
+-	 * traps of the PMUv3 sysregs
+-	 */
+-	if (cpus_have_final_cap(ARM64_WORKAROUND_PMUV3_IMPDEF_TRAPS))
+-		return ID_AA64DFR0_EL1_PMUVer_IMP;
+-
+-	/*
+-	 * Otherwise, treat IMPLEMENTATION DEFINED functionality as
+-	 * unimplemented
+-	 */
+-	if (pmuver == ID_AA64DFR0_EL1_PMUVer_IMP_DEF)
+-		return 0;
+-
+-	return min(pmuver, ID_AA64DFR0_EL1_PMUVer_V3P5);
+-}
+-
+-/**
+- * kvm_vcpu_read_pmcr - Read PMCR_EL0 register for the vCPU
+- * @vcpu: The vcpu pointer
+- */
+-u64 kvm_vcpu_read_pmcr(struct kvm_vcpu *vcpu)
+-{
+-	u64 pmcr = __vcpu_sys_reg(vcpu, PMCR_EL0);
+-	u64 n = vcpu->kvm->arch.nr_pmu_counters;
+-
+-	if (vcpu_has_nv(vcpu) && !vcpu_is_el2(vcpu))
+-		n = FIELD_GET(MDCR_EL2_HPMN, __vcpu_sys_reg(vcpu, MDCR_EL2));
+-
+-	return u64_replace_bits(pmcr, n, ARMV8_PMU_PMCR_N);
+-}
+-
+ void kvm_pmu_nested_transition(struct kvm_vcpu *vcpu)
+ {
+ 	bool reprogrammed = false;
 diff --git a/arch/arm64/kvm/pmu.c b/arch/arm64/kvm/pmu.c
-index bcb7389733d73..29e65a314a8a5 100644
+index 6b48a3d16d0d5..bcb7389733d73 100644
 --- a/arch/arm64/kvm/pmu.c
 +++ b/arch/arm64/kvm/pmu.c
-@@ -852,7 +852,7 @@ u8 kvm_arm_pmu_get_pmuver_limit(void)
+@@ -8,8 +8,21 @@
+ #include <linux/perf/arm_pmu.h>
+ #include <linux/perf/arm_pmuv3.h>
  
- u64 kvm_pmu_implemented_counter_mask(struct kvm_vcpu *vcpu)
++#include <kvm/arm_pmu.h>
++#include <kvm/arm_vgic.h>
++
++#include <asm/kvm_emulate.h>
++
++static LIST_HEAD(arm_pmus);
++static DEFINE_MUTEX(arm_pmus_lock);
+ static DEFINE_PER_CPU(struct kvm_pmu_events, kvm_pmu_events);
+ 
++bool kvm_supports_guest_pmuv3(void)
++{
++	guard(mutex)(&arm_pmus_lock);
++	return !list_empty(&arm_pmus);
++}
++
+ /*
+  * Given the perf event attributes and system type, determine
+  * if we are going to need to switch counters at guest entry/exit.
+@@ -209,3 +222,756 @@ void kvm_vcpu_pmu_resync_el0(void)
+ 
+ 	kvm_make_request(KVM_REQ_RESYNC_PMU_EL0, vcpu);
+ }
++
++void kvm_host_pmu_init(struct arm_pmu *pmu)
++{
++	struct arm_pmu_entry *entry;
++
++	/*
++	 * Check the sanitised PMU version for the system, as KVM does not
++	 * support implementations where PMUv3 exists on a subset of CPUs.
++	 */
++	if (!pmuv3_implemented(kvm_arm_pmu_get_pmuver_limit()))
++		return;
++
++	guard(mutex)(&arm_pmus_lock);
++
++	entry = kmalloc_obj(*entry);
++	if (!entry)
++		return;
++
++	entry->arm_pmu = pmu;
++	list_add_tail(&entry->entry, &arm_pmus);
++}
++
++static struct arm_pmu *kvm_pmu_probe_armpmu(void)
++{
++	struct arm_pmu_entry *entry;
++	struct arm_pmu *pmu;
++	int cpu;
++
++	guard(mutex)(&arm_pmus_lock);
++
++	/*
++	 * It is safe to use a stale cpu to iterate the list of PMUs so long as
++	 * the same value is used for the entirety of the loop. Given this, and
++	 * the fact that no percpu data is used for the lookup there is no need
++	 * to disable preemption.
++	 *
++	 * It is still necessary to get a valid cpu, though, to probe for the
++	 * default PMU instance as userspace is not required to specify a PMU
++	 * type. In order to uphold the preexisting behavior KVM selects the
++	 * PMU instance for the core during vcpu init. A dependent use
++	 * case would be a user with disdain of all things big.LITTLE that
++	 * affines the VMM to a particular cluster of cores.
++	 *
++	 * In any case, userspace should just do the sane thing and use the UAPI
++	 * to select a PMU type directly. But, be wary of the baggage being
++	 * carried here.
++	 */
++	cpu = raw_smp_processor_id();
++	list_for_each_entry(entry, &arm_pmus, entry) {
++		pmu = entry->arm_pmu;
++
++		if (cpumask_test_cpu(cpu, &pmu->supported_cpus))
++			return pmu;
++	}
++
++	return NULL;
++}
++
++static u64 __compute_pmceid(struct arm_pmu *pmu, bool pmceid1)
++{
++	u32 hi[2], lo[2];
++
++	bitmap_to_arr32(lo, pmu->pmceid_bitmap, ARMV8_PMUV3_MAX_COMMON_EVENTS);
++	bitmap_to_arr32(hi, pmu->pmceid_ext_bitmap, ARMV8_PMUV3_MAX_COMMON_EVENTS);
++
++	return ((u64)hi[pmceid1] << 32) | lo[pmceid1];
++}
++
++static u64 compute_pmceid0(struct kvm_vcpu *vcpu)
++{
++	u64 val = __compute_pmceid(vcpu->kvm->arch.arm_pmu, 0);
++
++	/* always support SW_INCR */
++	val |= BIT(ARMV8_PMUV3_PERFCTR_SW_INCR);
++	/* always support CHAIN */
++	val |= BIT(ARMV8_PMUV3_PERFCTR_CHAIN);
++	return val;
++}
++
++static u64 compute_pmceid1(struct kvm_vcpu *vcpu)
++{
++	u64 val = __compute_pmceid(vcpu->kvm->arch.arm_pmu, 1);
++
++	/*
++	 * If KVM_ARM_VCPU_PMU_V3_STRICT is not set, PMMIR_EL1 is
++	 * unconditionally RAZ, so don't advertise STALL_SLOT* events.
++	 */
++	if (!kvm_vcpu_has_pmuv3_strict(vcpu))
++		val &= ~(BIT_ULL(ARMV8_PMUV3_PERFCTR_STALL_SLOT - 32) |
++			 BIT_ULL(ARMV8_PMUV3_PERFCTR_STALL_SLOT_FRONTEND - 32) |
++			 BIT_ULL(ARMV8_PMUV3_PERFCTR_STALL_SLOT_BACKEND - 32));
++
++	return val;
++}
++
++u64 kvm_pmu_get_pmceid(struct kvm_vcpu *vcpu, bool pmceid1)
++{
++	unsigned long *bmap = vcpu->kvm->arch.pmu_filter;
++	u64 val, mask = 0;
++	int base, i, nr_events;
++
++	if (!pmceid1) {
++		val = compute_pmceid0(vcpu);
++		base = 0;
++	} else {
++		val = compute_pmceid1(vcpu);
++		base = 32;
++	}
++
++	if (!bmap)
++		return val;
++
++	nr_events = kvm_pmu_event_mask(vcpu->kvm) + 1;
++
++	for (i = 0; i < 32; i += 8) {
++		u64 byte;
++
++		byte = bitmap_get_value8(bmap, base + i);
++		mask |= byte << i;
++		if (nr_events >= (0x4000 + base + 32)) {
++			byte = bitmap_get_value8(bmap, 0x4000 + base + i);
++			mask |= byte << (32 + i);
++		}
++	}
++
++	return val & mask;
++}
++
++/*
++ * When perf interrupt is an NMI, we cannot safely notify the vcpu corresponding
++ * to the event.
++ * This is why we need a callback to do it once outside of the NMI context.
++ */
++static void kvm_pmu_perf_overflow_notify_vcpu(struct irq_work *work)
++{
++	struct kvm_vcpu *vcpu;
++
++	vcpu = container_of(work, struct kvm_vcpu, arch.pmu.overflow_work);
++	kvm_vcpu_kick(vcpu);
++}
++
++static u32 __kvm_pmu_event_mask(unsigned int pmuver)
++{
++	switch (pmuver) {
++	case ID_AA64DFR0_EL1_PMUVer_IMP:
++		return GENMASK(9, 0);
++	case ID_AA64DFR0_EL1_PMUVer_V3P1:
++	case ID_AA64DFR0_EL1_PMUVer_V3P4:
++	case ID_AA64DFR0_EL1_PMUVer_V3P5:
++	case ID_AA64DFR0_EL1_PMUVer_V3P7:
++		return GENMASK(15, 0);
++	default:
++		/* Shouldn't be here, just for sanity */
++		WARN_ONCE(1, "Unknown PMU version %d\n", pmuver);
++		fallthrough;
++	case ID_AA64DFR0_EL1_PMUVer_NI:
++		return 0;
++	}
++}
++
++u32 kvm_pmu_event_mask(struct kvm *kvm)
++{
++	u64 dfr0 = kvm_read_vm_id_reg(kvm, SYS_ID_AA64DFR0_EL1);
++	u8 pmuver = SYS_FIELD_GET(ID_AA64DFR0_EL1, PMUVer, dfr0);
++
++	return __kvm_pmu_event_mask(pmuver);
++}
++
++u64 kvm_pmu_evtyper_mask(struct kvm *kvm)
++{
++	u64 mask = ARMV8_PMU_EXCLUDE_EL1 | ARMV8_PMU_EXCLUDE_EL0 |
++		   kvm_pmu_event_mask(kvm);
++
++	if (kvm_has_feat(kvm, ID_AA64PFR0_EL1, EL2, IMP))
++		mask |= ARMV8_PMU_INCLUDE_EL2;
++
++	if (kvm_has_feat(kvm, ID_AA64PFR0_EL1, EL3, IMP))
++		mask |= ARMV8_PMU_EXCLUDE_NS_EL0 |
++			ARMV8_PMU_EXCLUDE_NS_EL1 |
++			ARMV8_PMU_EXCLUDE_EL3;
++
++	return mask;
++}
++
++static void kvm_pmu_update_state(struct kvm_vcpu *vcpu)
++{
++	struct kvm_pmu *pmu = &vcpu->arch.pmu;
++
++	if (unlikely(!irqchip_in_kernel(vcpu->kvm)))
++		return;
++
++	WARN_ON(kvm_vgic_inject_irq(vcpu->kvm, vcpu, pmu->irq_num,
++				    kvm_pmu_overflow_status(vcpu), pmu));
++}
++
++/**
++ * kvm_pmu_flush_hwstate - flush pmu state to cpu
++ * @vcpu: The vcpu pointer
++ *
++ * Check if the PMU has overflowed while we were running in the host, and inject
++ * an interrupt if that was the case.
++ */
++void kvm_pmu_flush_hwstate(struct kvm_vcpu *vcpu)
++{
++	kvm_pmu_update_state(vcpu);
++}
++
++/**
++ * kvm_pmu_sync_hwstate - sync pmu state from cpu
++ * @vcpu: The vcpu pointer
++ *
++ * Check if the PMU has overflowed while we were running in the guest, and
++ * inject an interrupt if that was the case.
++ */
++void kvm_pmu_sync_hwstate(struct kvm_vcpu *vcpu)
++{
++	kvm_pmu_update_state(vcpu);
++}
++
++int kvm_arm_pmu_v3_enable(struct kvm_vcpu *vcpu)
++{
++	if (!vcpu->arch.pmu.created)
++		return -EINVAL;
++
++	/*
++	 * A valid interrupt configuration for the PMU is either to have a
++	 * properly configured interrupt number and using an in-kernel
++	 * irqchip, or to not have an in-kernel GIC and not set an IRQ.
++	 */
++	if (irqchip_in_kernel(vcpu->kvm)) {
++		int irq = vcpu->arch.pmu.irq_num;
++		/*
++		 * If we are using an in-kernel vgic, at this point we know
++		 * the vgic will be initialized, so we can check the PMU irq
++		 * number against the dimensions of the vgic and make sure
++		 * it's valid.
++		 */
++		if (!irq_is_ppi(vcpu->kvm, irq) && !vgic_valid_spi(vcpu->kvm, irq))
++			return -EINVAL;
++	} else if (kvm_arm_pmu_irq_initialized(vcpu)) {
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++static int kvm_arm_pmu_v3_init(struct kvm_vcpu *vcpu)
++{
++	/* Only possible when using KVM_ARM_VCPU_PMU_V3_STRICT */
++	if (!vcpu->kvm->arch.arm_pmu)
++		return -ENXIO;
++
++	if (irqchip_in_kernel(vcpu->kvm)) {
++		int ret;
++
++		/*
++		 * If using the PMU with an in-kernel virtual GIC
++		 * implementation, we require the GIC to be already
++		 * initialized when initializing the PMU.
++		 */
++		if (!vgic_initialized(vcpu->kvm))
++			return -ENODEV;
++
++		if (!kvm_arm_pmu_irq_initialized(vcpu)) {
++			if (!vgic_is_v5(vcpu->kvm))
++				return -ENXIO;
++
++			/* Use the architected irq number for GICv5. */
++			vcpu->arch.pmu.irq_num = KVM_ARMV8_PMU_GICV5_IRQ;
++		}
++
++		ret = kvm_vgic_set_owner(vcpu, vcpu->arch.pmu.irq_num,
++					 &vcpu->arch.pmu);
++		if (ret)
++			return ret;
++	}
++
++	init_irq_work(&vcpu->arch.pmu.overflow_work,
++		      kvm_pmu_perf_overflow_notify_vcpu);
++
++	vcpu->arch.pmu.created = true;
++	return 0;
++}
++
++/*
++ * For one VM the interrupt type must be same for each vcpu.
++ * As a PPI, the interrupt number is the same for all vcpus,
++ * while as an SPI it must be a separate number per vcpu.
++ */
++static bool pmu_irq_is_valid(struct kvm *kvm, int irq)
++{
++	unsigned long i;
++	struct kvm_vcpu *vcpu;
++
++	/* On GICv5, the PMUIRQ is architecturally mandated to be PPI 23 */
++	if (vgic_is_v5(kvm) && irq != KVM_ARMV8_PMU_GICV5_IRQ)
++		return false;
++
++	kvm_for_each_vcpu(i, vcpu, kvm) {
++		if (!kvm_arm_pmu_irq_initialized(vcpu))
++			continue;
++
++		if (irq_is_ppi(kvm, irq)) {
++			if (vcpu->arch.pmu.irq_num != irq)
++				return false;
++		} else {
++			if (vcpu->arch.pmu.irq_num == irq)
++				return false;
++		}
++	}
++
++	return true;
++}
++
++/**
++ * kvm_arm_pmu_get_max_counters - Return the max number of PMU counters.
++ * @kvm: The kvm pointer
++ */
++u8 kvm_arm_pmu_get_max_counters(struct kvm *kvm)
++{
++	struct arm_pmu *arm_pmu = kvm->arch.arm_pmu;
++
++	/*
++	 * Under KVM_ARM_VCPU_PMU_V3_STRICT no PMU exists until userspace sets
++	 * one, so this can be reached before arm_pmu is set. Report no
++	 * counters in that case.
++	 */
++	if (!arm_pmu)
++		return 0;
++
++	/*
++	 * PMUv3 requires that all event counters are capable of counting any
++	 * event, though the same may not be true of non-PMUv3 hardware.
++	 */
++	if (cpus_have_final_cap(ARM64_WORKAROUND_PMUV3_IMPDEF_TRAPS))
++		return 1;
++
++	/*
++	 * The arm_pmu->cntr_mask considers the fixed counter(s) as well.
++	 * Ignore those and return only the general-purpose counters.
++	 */
++	return bitmap_weight(arm_pmu->cntr_mask, ARMV8_PMU_MAX_GENERAL_COUNTERS);
++}
++
++static void kvm_arm_set_nr_counters(struct kvm *kvm, unsigned int nr)
++{
++	kvm->arch.nr_pmu_counters = nr;
++
++	/* Reset MDCR_EL2.HPMN behind the vcpus' back... */
++	if (test_bit(KVM_ARM_VCPU_HAS_EL2, kvm->arch.vcpu_features)) {
++		struct kvm_vcpu *vcpu;
++		unsigned long i;
++
++		kvm_for_each_vcpu(i, vcpu, kvm) {
++			u64 val = __vcpu_sys_reg(vcpu, MDCR_EL2);
++
++			val &= ~MDCR_EL2_HPMN;
++			val |= FIELD_PREP(MDCR_EL2_HPMN, kvm->arch.nr_pmu_counters);
++			__vcpu_assign_sys_reg(vcpu, MDCR_EL2, val);
++		}
++	}
++}
++
++static void kvm_arm_set_pmu(struct kvm *kvm, struct arm_pmu *arm_pmu)
++{
++	lockdep_assert_held(&kvm->arch.config_lock);
++
++	kvm->arch.arm_pmu = arm_pmu;
++	kvm_arm_set_nr_counters(kvm, kvm_arm_pmu_get_max_counters(kvm));
++}
++
++/**
++ * kvm_arm_set_default_pmu - No PMU set and KVM_ARM_VCPU_PMU_V3_STRICT not
++ * set, get the default one.
++ * @kvm: The kvm pointer
++ *
++ * The observant among you will notice that the supported_cpus
++ * mask does not get updated for the default PMU even though it
++ * is quite possible the selected instance supports only a
++ * subset of cores in the system. This is intentional, and
++ * upholds the preexisting behavior on heterogeneous systems
++ * where vCPUs can be scheduled on any core but the guest
++ * counters could stop working.
++ */
++int kvm_arm_set_default_pmu(struct kvm *kvm)
++{
++	struct arm_pmu *arm_pmu = kvm_pmu_probe_armpmu();
++
++	if (!arm_pmu)
++		return -ENODEV;
++
++	kvm_arm_set_pmu(kvm, arm_pmu);
++	return 0;
++}
++
++static int kvm_arm_pmu_v3_set_pmu(struct kvm_vcpu *vcpu, int pmu_id)
++{
++	struct kvm *kvm = vcpu->kvm;
++	struct arm_pmu_entry *entry;
++	struct arm_pmu *arm_pmu;
++	int ret = -ENXIO;
++
++	lockdep_assert_held(&kvm->arch.config_lock);
++	mutex_lock(&arm_pmus_lock);
++
++	list_for_each_entry(entry, &arm_pmus, entry) {
++		arm_pmu = entry->arm_pmu;
++		if (arm_pmu->pmu.type == pmu_id) {
++			if (kvm_vm_has_ran_once(kvm) ||
++			    (kvm->arch.pmu_filter && kvm->arch.arm_pmu != arm_pmu)) {
++				ret = -EBUSY;
++				break;
++			}
++
++			kvm_arm_set_pmu(kvm, arm_pmu);
++			cpumask_copy(kvm->arch.supported_cpus, &arm_pmu->supported_cpus);
++
++			/*
++			 * Since a specific PMU is explicitly selected,
++			 * PMMIR_EL1.SLOTS is deterministic to the guest.
++			 * If KVM_ARM_VCPU_PMU_V3_STRICT is set, snapshot
++			 * the value to allow the guest to read it.
++			 */
++			if (kvm_vcpu_has_pmuv3_strict(vcpu))
++				kvm->arch.pmmir_slots =
++					FIELD_GET(ARMV8_PMU_SLOTS,
++						  arm_pmu->reg_pmmir);
++			ret = 0;
++			break;
++		}
++	}
++
++	mutex_unlock(&arm_pmus_lock);
++	return ret;
++}
++
++static int kvm_arm_pmu_v3_set_nr_counters(struct kvm_vcpu *vcpu, unsigned int n)
++{
++	struct kvm *kvm = vcpu->kvm;
++
++	if (!kvm->arch.arm_pmu)
++		return -EINVAL;
++
++	if (n > kvm_arm_pmu_get_max_counters(kvm))
++		return -EINVAL;
++
++	kvm_arm_set_nr_counters(kvm, n);
++	return 0;
++}
++
++int kvm_arm_pmu_v3_set_attr(struct kvm_vcpu *vcpu, struct kvm_device_attr *attr)
++{
++	struct kvm *kvm = vcpu->kvm;
++
++	lockdep_assert_held(&kvm->arch.config_lock);
++
++	if (!kvm_vcpu_has_pmu(vcpu))
++		return -ENODEV;
++
++	if (vcpu->arch.pmu.created)
++		return -EBUSY;
++
++	switch (attr->attr) {
++	case KVM_ARM_VCPU_PMU_V3_IRQ: {
++		int __user *uaddr = (int __user *)(long)attr->addr;
++		int irq;
++
++		if (!irqchip_in_kernel(kvm))
++			return -EINVAL;
++
++		if (get_user(irq, uaddr))
++			return -EFAULT;
++
++		/* The PMU overflow interrupt can be a PPI or a valid SPI. */
++		if (!(irq_is_ppi(kvm, irq) || irq_is_spi(kvm, irq)))
++			return -EINVAL;
++
++		if (!pmu_irq_is_valid(kvm, irq))
++			return -EINVAL;
++
++		if (kvm_arm_pmu_irq_initialized(vcpu))
++			return -EBUSY;
++
++		kvm_debug("Set kvm ARM PMU irq: %d\n", irq);
++		vcpu->arch.pmu.irq_num = irq;
++		return 0;
++	}
++	case KVM_ARM_VCPU_PMU_V3_FILTER: {
++		u8 pmuver = kvm_arm_pmu_get_pmuver_limit();
++		struct kvm_pmu_event_filter __user *uaddr;
++		struct kvm_pmu_event_filter filter;
++		int nr_events;
++
++		/*
++		 * Allow userspace to specify an event filter for the entire
++		 * event range supported by PMUVer of the hardware, rather
++		 * than the guest's PMUVer for KVM backward compatibility.
++		 */
++		nr_events = __kvm_pmu_event_mask(pmuver) + 1;
++
++		uaddr = (struct kvm_pmu_event_filter __user *)(long)attr->addr;
++
++		if (copy_from_user(&filter, uaddr, sizeof(filter)))
++			return -EFAULT;
++
++		if (((u32)filter.base_event + filter.nevents) > nr_events ||
++		    (filter.action != KVM_PMU_EVENT_ALLOW &&
++		     filter.action != KVM_PMU_EVENT_DENY))
++			return -EINVAL;
++
++		if (kvm_vm_has_ran_once(kvm))
++			return -EBUSY;
++
++		if (!kvm->arch.arm_pmu)
++			return -ENXIO;
++
++		if (!kvm->arch.pmu_filter) {
++			kvm->arch.pmu_filter = bitmap_alloc(nr_events, GFP_KERNEL_ACCOUNT);
++			if (!kvm->arch.pmu_filter)
++				return -ENOMEM;
++
++			/*
++			 * The default depends on the first applied filter.
++			 * If it allows events, the default is to deny.
++			 * Conversely, if the first filter denies a set of
++			 * events, the default is to allow.
++			 */
++			if (filter.action == KVM_PMU_EVENT_ALLOW)
++				bitmap_zero(kvm->arch.pmu_filter, nr_events);
++			else
++				bitmap_fill(kvm->arch.pmu_filter, nr_events);
++		}
++
++		if (filter.action == KVM_PMU_EVENT_ALLOW)
++			bitmap_set(kvm->arch.pmu_filter, filter.base_event, filter.nevents);
++		else
++			bitmap_clear(kvm->arch.pmu_filter, filter.base_event, filter.nevents);
++
++		return 0;
++	}
++	case KVM_ARM_VCPU_PMU_V3_SET_PMU: {
++		int __user *uaddr = (int __user *)(long)attr->addr;
++		int pmu_id;
++
++		if (get_user(pmu_id, uaddr))
++			return -EFAULT;
++
++		return kvm_arm_pmu_v3_set_pmu(vcpu, pmu_id);
++	}
++	case KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS: {
++		unsigned int __user *uaddr = (unsigned int __user *)(long)attr->addr;
++		unsigned int n;
++
++		if (get_user(n, uaddr))
++			return -EFAULT;
++
++		return kvm_arm_pmu_v3_set_nr_counters(vcpu, n);
++	}
++	case KVM_ARM_VCPU_PMU_V3_INIT:
++		return kvm_arm_pmu_v3_init(vcpu);
++	}
++
++	return -ENXIO;
++}
++
++int kvm_arm_pmu_v3_get_attr(struct kvm_vcpu *vcpu, struct kvm_device_attr *attr)
++{
++	switch (attr->attr) {
++	case KVM_ARM_VCPU_PMU_V3_IRQ: {
++		int __user *uaddr = (int __user *)(long)attr->addr;
++		int irq;
++
++		if (!irqchip_in_kernel(vcpu->kvm))
++			return -EINVAL;
++
++		if (!kvm_vcpu_has_pmu(vcpu))
++			return -ENODEV;
++
++		if (!kvm_arm_pmu_irq_initialized(vcpu))
++			return -ENXIO;
++
++		irq = vcpu->arch.pmu.irq_num;
++		return put_user(irq, uaddr);
++	}
++	}
++
++	return -ENXIO;
++}
++
++int kvm_arm_pmu_v3_has_attr(struct kvm_vcpu *vcpu, struct kvm_device_attr *attr)
++{
++	switch (attr->attr) {
++	case KVM_ARM_VCPU_PMU_V3_IRQ:
++	case KVM_ARM_VCPU_PMU_V3_INIT:
++	case KVM_ARM_VCPU_PMU_V3_FILTER:
++	case KVM_ARM_VCPU_PMU_V3_SET_PMU:
++	case KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS:
++		if (kvm_vcpu_has_pmu(vcpu))
++			return 0;
++	}
++
++	return -ENXIO;
++}
++
++u8 kvm_arm_pmu_get_pmuver_limit(void)
++{
++	unsigned int pmuver;
++
++	pmuver = SYS_FIELD_GET(ID_AA64DFR0_EL1, PMUVer,
++			       read_sanitised_ftr_reg(SYS_ID_AA64DFR0_EL1));
++
++	/*
++	 * Spoof a barebones PMUv3 implementation if the system supports IMPDEF
++	 * traps of the PMUv3 sysregs
++	 */
++	if (cpus_have_final_cap(ARM64_WORKAROUND_PMUV3_IMPDEF_TRAPS))
++		return ID_AA64DFR0_EL1_PMUVer_IMP;
++
++	/*
++	 * Otherwise, treat IMPLEMENTATION DEFINED functionality as
++	 * unimplemented
++	 */
++	if (pmuver == ID_AA64DFR0_EL1_PMUVer_IMP_DEF)
++		return 0;
++
++	return min(pmuver, ID_AA64DFR0_EL1_PMUVer_V3P5);
++}
++
++u64 kvm_pmu_implemented_counter_mask(struct kvm_vcpu *vcpu)
++{
++	u64 val = FIELD_GET(ARMV8_PMU_PMCR_N, kvm_vcpu_read_pmcr(vcpu));
++
++	if (val == 0)
++		return BIT(ARMV8_PMU_CYCLE_IDX);
++	else
++		return GENMASK(val - 1, 0) | BIT(ARMV8_PMU_CYCLE_IDX);
++}
++
++u64 kvm_pmu_hyp_counter_mask(struct kvm_vcpu *vcpu)
++{
++	unsigned int hpmn, n;
++
++	if (!vcpu_has_nv(vcpu))
++		return 0;
++
++	hpmn = SYS_FIELD_GET(MDCR_EL2, HPMN, __vcpu_sys_reg(vcpu, MDCR_EL2));
++	n = vcpu->kvm->arch.nr_pmu_counters;
++
++	/*
++	 * Programming HPMN to a value greater than PMCR_EL0.N is
++	 * CONSTRAINED UNPREDICTABLE. Make the implementation choice that an
++	 * UNKNOWN number of counters (in our case, zero) are reserved for EL2.
++	 */
++	if (hpmn >= n)
++		return 0;
++
++	/*
++	 * Programming HPMN=0 is CONSTRAINED UNPREDICTABLE if FEAT_HPMN0 isn't
++	 * implemented. Since KVM's ability to emulate HPMN=0 does not directly
++	 * depend on hardware (all PMU registers are trapped), make the
++	 * implementation choice that all counters are included in the second
++	 * range reserved for EL2/EL3.
++	 */
++	return GENMASK(n - 1, hpmn);
++}
++
++bool kvm_pmu_counter_is_hyp(struct kvm_vcpu *vcpu, unsigned int idx)
++{
++	return kvm_pmu_hyp_counter_mask(vcpu) & BIT(idx);
++}
++
++u64 kvm_pmu_accessible_counter_mask(struct kvm_vcpu *vcpu)
++{
++	u64 mask = kvm_pmu_implemented_counter_mask(vcpu);
++
++	if (!vcpu_has_nv(vcpu) || vcpu_is_el2(vcpu))
++		return mask;
++
++	return mask & ~kvm_pmu_hyp_counter_mask(vcpu);
++}
++
++/**
++ * kvm_vcpu_read_pmcr - Read PMCR_EL0 register for the vCPU
++ * @vcpu: The vcpu pointer
++ */
++u64 kvm_vcpu_read_pmcr(struct kvm_vcpu *vcpu)
++{
++	u64 pmcr = __vcpu_sys_reg(vcpu, PMCR_EL0);
++	u64 n = vcpu->kvm->arch.nr_pmu_counters;
++
++	if (vcpu_has_nv(vcpu) && !vcpu_is_el2(vcpu))
++		n = FIELD_GET(MDCR_EL2_HPMN, __vcpu_sys_reg(vcpu, MDCR_EL2));
++
++	return u64_replace_bits(pmcr, n, ARMV8_PMU_PMCR_N);
++}
++
++void kvm_vcpu_reload_pmu(struct kvm_vcpu *vcpu)
++{
++	u64 mask = kvm_pmu_implemented_counter_mask(vcpu);
++
++	__vcpu_rmw_sys_reg(vcpu, PMOVSSET_EL0, &=, mask);
++	__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, &=, mask);
++	__vcpu_rmw_sys_reg(vcpu, PMCNTENSET_EL0, &=, mask);
++
++	kvm_pmu_reprogram_counter_mask(vcpu, mask);
++}
++
++struct kvm_vcpu *kvm_pmc_to_vcpu(const struct kvm_pmc *pmc)
++{
++	return container_of(pmc, struct kvm_vcpu, arch.pmu.pmc[pmc->idx]);
++}
++
++struct kvm_pmc *kvm_vcpu_idx_to_pmc(struct kvm_vcpu *vcpu, int cnt_idx)
++{
++	return &vcpu->arch.pmu.pmc[cnt_idx];
++}
++
++u64 kvm_pmc_read_evtreg(const struct kvm_pmc *pmc)
++{
++	u32 reg = (pmc->idx == ARMV8_PMU_CYCLE_IDX) ?
++		  PMCCFILTR_EL0 : PMEVTYPER0_EL0 + pmc->idx;
++
++	return __vcpu_sys_reg(kvm_pmc_to_vcpu(pmc), reg);
++}
++
++bool kvm_pmc_counts_at_el0(struct kvm_pmc *pmc)
++{
++	u64 evtreg = kvm_pmc_read_evtreg(pmc);
++	bool nsu = evtreg & ARMV8_PMU_EXCLUDE_NS_EL0;
++	bool u = evtreg & ARMV8_PMU_EXCLUDE_EL0;
++
++	return u == nsu;
++}
++
++bool kvm_pmc_counts_at_el1(struct kvm_pmc *pmc)
++{
++	u64 evtreg = kvm_pmc_read_evtreg(pmc);
++	bool nsk = evtreg & ARMV8_PMU_EXCLUDE_NS_EL1;
++	bool p = evtreg & ARMV8_PMU_EXCLUDE_EL1;
++
++	return p == nsk;
++}
++
++bool kvm_pmc_counts_at_el2(struct kvm_pmc *pmc)
++{
++	struct kvm_vcpu *vcpu = kvm_pmc_to_vcpu(pmc);
++	u64 mdcr = __vcpu_sys_reg(vcpu, MDCR_EL2);
++
++	if (!kvm_pmu_counter_is_hyp(vcpu, pmc->idx) && (mdcr & MDCR_EL2_HPMD))
++		return false;
++
++	return kvm_pmc_read_evtreg(pmc) & ARMV8_PMU_INCLUDE_EL2;
++}
+diff --git a/include/kvm/arm_pmu.h b/include/kvm/arm_pmu.h
+index 93f41ac77c25f..1724bdfe93628 100644
+--- a/include/kvm/arm_pmu.h
++++ b/include/kvm/arm_pmu.h
+@@ -26,6 +26,7 @@ struct kvm_device_attr;
+ struct kvm_vcpu;
+ 
+ #if IS_ENABLED(CONFIG_HW_PERF_EVENTS) && IS_ENABLED(CONFIG_KVM)
++
+ struct kvm_pmc {
+ 	u8 idx;	/* index into the pmu->pmc array */
+ 	struct perf_event *perf_event;
+@@ -55,13 +56,16 @@ u64 kvm_pmu_get_counter_value(struct kvm_vcpu *vcpu, u64 select_idx);
+ void kvm_pmu_set_counter_value(struct kvm_vcpu *vcpu, u64 select_idx, u64 val);
+ void kvm_pmu_set_counter_value_user(struct kvm_vcpu *vcpu, u64 select_idx, u64 val);
+ u64 kvm_pmu_implemented_counter_mask(struct kvm_vcpu *vcpu);
++u64 kvm_pmu_hyp_counter_mask(struct kvm_vcpu *vcpu);
+ u64 kvm_pmu_accessible_counter_mask(struct kvm_vcpu *vcpu);
++u32 kvm_pmu_event_mask(struct kvm *kvm);
+ u64 kvm_pmu_get_pmceid(struct kvm_vcpu *vcpu, bool pmceid1);
+ void kvm_pmu_vcpu_init(struct kvm_vcpu *vcpu);
+ void kvm_pmu_vcpu_destroy(struct kvm_vcpu *vcpu);
+ void kvm_pmu_reprogram_counter_mask(struct kvm_vcpu *vcpu, u64 val);
+ void kvm_pmu_flush_hwstate(struct kvm_vcpu *vcpu);
+ void kvm_pmu_sync_hwstate(struct kvm_vcpu *vcpu);
++bool kvm_pmu_overflow_status(struct kvm_vcpu *vcpu);
+ bool kvm_pmu_should_notify_user(struct kvm_vcpu *vcpu);
+ bool kvm_pmu_update_run(struct kvm_vcpu *vcpu);
+ void kvm_pmu_software_increment(struct kvm_vcpu *vcpu, u64 val);
+@@ -109,6 +113,12 @@ u8 kvm_arm_pmu_get_max_counters(struct kvm *kvm);
+ 
+ u64 kvm_vcpu_read_pmcr(struct kvm_vcpu *vcpu);
+ bool kvm_pmu_counter_is_hyp(struct kvm_vcpu *vcpu, unsigned int idx);
++struct kvm_vcpu *kvm_pmc_to_vcpu(const struct kvm_pmc *pmc);
++struct kvm_pmc *kvm_vcpu_idx_to_pmc(struct kvm_vcpu *vcpu, int cnt_idx);
++u64 kvm_pmc_read_evtreg(const struct kvm_pmc *pmc);
++bool kvm_pmc_counts_at_el0(struct kvm_pmc *pmc);
++bool kvm_pmc_counts_at_el1(struct kvm_pmc *pmc);
++bool kvm_pmc_counts_at_el2(struct kvm_pmc *pmc);
+ void kvm_pmu_nested_transition(struct kvm_vcpu *vcpu);
+ #else
+ struct kvm_pmu {
+@@ -133,10 +143,20 @@ static inline u64 kvm_pmu_implemented_counter_mask(struct kvm_vcpu *vcpu)
  {
--	u64 val = FIELD_GET(ARMV8_PMU_PMCR_N, kvm_vcpu_read_pmcr(vcpu));
-+	u64 val = vcpu->kvm->arch.nr_pmu_counters;
- 
- 	if (val == 0)
- 		return BIT(ARMV8_PMU_CYCLE_IDX);
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 1c67f0e2bc7a7..aeef98d97570a 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -1359,7 +1359,7 @@ static bool access_pmcnten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
- 
- 		kvm_pmu_reprogram_counter_mask(vcpu, val);
- 	} else {
--		p->regval = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0);
-+		p->regval = __vcpu_sys_reg(vcpu, PMCNTENSET_EL0) & mask;
- 	}
- 
- 	return true;
-@@ -1383,7 +1383,7 @@ static bool access_pminten(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
- 			/* accessing PMINTENCLR_EL1 */
- 			__vcpu_rmw_sys_reg(vcpu, PMINTENSET_EL1, &=, ~val);
- 	} else {
--		p->regval = __vcpu_sys_reg(vcpu, PMINTENSET_EL1);
-+		p->regval = __vcpu_sys_reg(vcpu, PMINTENSET_EL1) & mask;
- 	}
- 
- 	return true;
-@@ -1463,7 +1463,7 @@ static bool access_pmovs(struct kvm_vcpu *vcpu, struct sys_reg_params *p,
- 			/* accessing PMOVSCLR_EL0 */
- 			__vcpu_rmw_sys_reg(vcpu, PMOVSSET_EL0, &=, ~(p->regval & mask));
- 	} else {
--		p->regval = __vcpu_sys_reg(vcpu, PMOVSSET_EL0);
-+		p->regval = __vcpu_sys_reg(vcpu, PMOVSSET_EL0) & mask;
- 	}
- 
- 	return true;
+ 	return 0;
+ }
++
++static inline u64 kvm_pmu_hyp_counter_mask(struct kvm_vcpu *vcpu)
++{
++	return 0;
++}
++
+ static inline u64 kvm_pmu_accessible_counter_mask(struct kvm_vcpu *vcpu)
+ {
+ 	return 0;
+ }
++static inline u32 kvm_pmu_event_mask(struct kvm *kvm)
++{
++	return 0;
++}
+ static inline void kvm_pmu_vcpu_init(struct kvm_vcpu *vcpu) {}
+ static inline void kvm_pmu_vcpu_destroy(struct kvm_vcpu *vcpu) {}
+ static inline void kvm_pmu_reprogram_counter_mask(struct kvm_vcpu *vcpu, u64 val) {}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
