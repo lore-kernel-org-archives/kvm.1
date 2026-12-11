@@ -1,66 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004218;
-	b=rvZFBGbrai4FxlfQdcs/Y63CYxN+2jnelWAjGkOG7lhTqRmA89gyw0Iee4EG8qWCKOg6
-	 azq9TI0tTUYWmvhGSTXhmtA6BudM88SRKQMgz5gdRNZRbWI0MW1ri9nStlNJ4P2W+N8Ww
-	 JWh/1voQAmJbISUq/6TY0frucHrL4dVvcxJb0eZdv5ePKXBloTrguRUwRMMfbiZWltlIW
-	 X1WAaoMhaIrbAp54VGLEfLkOz892fd/DIHPR+UccIqYKXmj3l5mD2uNrKk7GR6M/vRQMk
-	 qFRKsfF3s3GmNrQfFhGHocstqfu2qOA5jJLQFks5YmTq5F13+6B/PnxUMiU95OtbQtQ==
+	t=1797004561;
+	b=HHRCVfWaPgQdq1UHG2IStEe81Ecu55Br22f1IyRJ+BjIbi/iMIvOa/aH8ukLbyRe04Ms
+	 JhR0vTdwjLS2tHdlitt9VjZnpSRMPiwp9Ys9A06KHeo/97kM3lENcxDlocs0lwqYcZK+c
+	 Pp5AHVOza+iuK4b6UUJfNVK2DrdYFZlN/37d6XMT3n2xFTL4y8bNVuYm0YfY/e8uDnI2N
+	 O2owlzWjB4YLqe+8T5kJYgIf1sGmgoRO43Y/vbk5m/uJ6rLwASxYBN1m2CjtsNFCHd2fq
+	 O8aoAaHbeSDrnBaz97D/PySN7Dp4UbycsWXP4E/J7jasXB4o061iqUhcRexmuMObKLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004218;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=n0yajvXgRn4IP0MHIyMvTr+0NJ2ScwJZxGhXf0wHS+0=;
-	b=sWurhdlQcmet1J1qUrk73QeAOQr5XB5is/mOeqeNHZrTCDE0mUIqlbjAas6rfTUxRQj/
-	 drGVtN1Ng6SNDvhFKgqzyOYJBOK/lX7NyfGOMVam1jLLIRBFkrl+nXdLBtoukFiF7KwbC
-	 OgAwTGndZ+qHEmmeL6vzgFGTBp2VtcDwm3tGq+i9Hp1IafNb/IB03HpMmBs4nIkOTUmuO
-	 TZzrOIgE/D0EP/K5TVZKqjVSn4hnHH7tL1uKh8eKXqNrUGBWzTKtetgvG1mh74c+T8lTg
-	 a5bU8w16oHB72sgJoHQKsmguFyvW9hAemNsNSUwvlCb30K+x1Oyhu+Pxkk08nvtHcuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004561;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=OcYS4j/m97PjT4OyhVqJWJulUpJyrcqO9QopD/6Uw9Q=;
+	b=v/mhXLIles1r3cqsCS5DXoIqWZ+Dmj//MSQt+R0gt1VETCqe0qCzpqXMfceumg49ZsJr
+	 CF/u2sA7VvkoFUL7JTbhh6anw4vUdyihol9CVACmGOLDhWLa4lPeATKqZuco4s6uaQTQV
+	 eV8kUTD6hPeqzZjULUI8Go/F1C8HAgRGnZWq8m1Q1qmX9HFbxjzA451p1Xz3u9URbHeDQ
+	 CRP1x2nrgBMBlL1sd2DcwuSV66kaRIHutQfBf1xdtvItM6QmClRiNlLzLl769WL/zm3kv
+	 T8jhGnCnhCAR9UhDd931ZEcg34m9HYPfMmyJCbGxSnY5Jt47SdpJUFl1tS3ck7oXolw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kv0dKnek;
-	arc=none smtp.remote-ip=91.218.175.83
-Received: from mta0.migadu.com (out-83.mta0.migadu.com [91.218.175.83])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqWnefEf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A011D606A31D
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 15:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A011D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7EA6606A31D;
+	Fri, 11 Dec 2026 15:56:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kv0dKnek
-X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=XlbBiZAMSqzKDmTjfeYHlQHQTu4mNlCK974j+OyiqMs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797004215; v=1; x=1797609015;
- b=kv0dKnekWCqSiiS3HyBBDj/GfLRsNw7y6ZUrNNQbLkq0EnkLZ5Hlb0Zdi4baYH19jOK4NQCr
- JjMcnwUbHeLxupW6GUUkb8SwnwkoYKaA5YCcq5lBwGaVkbPRCZn1OMOGZDUQrOZ6Cngk188eztZ
- TzhQ2mKIr3G+EE1LHJnMGMGw=
-X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 99af0f483c3f7c93;
-	Fri, 11 Dec 2026 15:50:14 +0000
-X-Mizu-Trace-ID: 99af0f483c3f7c93
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 11 Dec 2026 15:50:14 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Prabhakar Reddy K <k.prabhakarr84@gmail.com>,
- "Michael S . Tsirkin" <mst@redhat.com>, Jason Wang <jasowang@gmail.com>,
- =?ISO-8859-1?Q?Eugenio_P=E9rez?= <eperezma@redhat.com>
-CC: Jiaming Fan <fan.jiaming@hotmail.com>, kvm@vger.kernel.org,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
- syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v4=5D_vhost=5Ftask=3A_don=27t_wait_?=
- =?US-ASCII?Q?for_frozen_worker_in_vhost=5Ftask=5Fstop=28=29?=
-In-Reply-To: <20261211093639.74817-1-K.Prabhakarr84@gmail.com>
-References: <20261211093639.74817-1-K.Prabhakarr84@gmail.com>
-Message-ID: <450319E0-E927-4883-A01F-125079C407DF@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqWnefEf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FF31F01564;
+	Fri, 11 Dec 2026 15:56:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797004561;
+	bh=OcYS4j/m97PjT4OyhVqJWJulUpJyrcqO9QopD/6Uw9Q=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=MqWnefEfelfwcBdY2VQLENqx5HBVvMd0gEtGBczBkaShmxUlhXc1ZjjYP1lIn/9Hj
+	 4pVv9YgjfF6etm7suI5WM98w7JcvCGbOjJLz+PplZDth21Vu5Wrl0mqOzCanO6j4WJ
+	 ITI39HeyVvrv8+PxxNlG4GH1p2gYh2NZX1IiQPIt1SIq03qI4eq+tDtbSzasOGC6AP
+	 C6z1x5MJvUFw7ImSSDbc9Wb1iihmurpPxICFoqU95b8Ig0WjfaAJwkcxOulxsFlwxW
+	 9aO52mKbIyl0xacswSaQ1HRgIm31tnrITCmxIcoN+woTkZd7wFZMG9dIg22flUQH27
+	 Z6KA1s66E1Wdg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xc2yU-0000000ACMt-3pXj;
+	Fri, 11 Dec 2026 15:55:58 +0000
+Date: Fri, 11 Dec 2026 15:55:58 +0000
+Message-ID: <86o6arvmk1.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	"Oliver Upton" <oupton@kernel.org>
+Subject: Re: [PATCH] KVM: arm64: selftests: Don't test invalid values for NV's view of ID_AA64DFR0_EL1.DoubleLock
+In-Reply-To: <sashiko-outbox-263514@kernel.org>
+References: <20261211131212.2774048-1-maz@kernel.org>
+	<sashiko-outbox-263514@kernel.org>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -69,233 +69,96 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org, oupton@kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On 11 December 2026 09:36:39 GMT, Prabhakar Reddy K
-<k.prabhakarr84@gmail.com> wrote:
->vhost_task_stop() currently waits for the worker thread to exit by calling
->wait_for_completion(&vtsk->exited). However, vhost_task workers run as
->PF_USER_WORKER threads and call get_signal() when a signal or freeze
->request is pending.
->
->This causes an indefinite hang in the following scenario:
->1. A process holding a vhost_task worker (for example, KVM's
->   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
->   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
->2. Another unfrozen process closes the last reference to the VM/device and
->   calls vhost_task_stop().
->3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
->   get_signal() immediately loops back into the freeze/stop trap without
->   returning to vhost_task_fn().
->4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
->   forever in D state.
->
->Fix this strictly in the signal_pending() slow path by adding
->VHOST_TASK_FLAGS_IN_SIGNAL (serialized under the existing exit_mutex) and
->reference-counting struct vhost_task with refcount_t (similar to commit
->360395e8dbf9 ("io_uring/sqpoll: don't wait for the thread to exit")):
->
->- Initialize vtsk->refcnt to 2 in vhost_task_create() (one reference for
->  vhost_task_stop() and one for vhost_task_fn()), releasing vtsk->task
->  and freeing vtsk via vhost_task_put() only when the last reference is
->  dropped.
->- Before entering get_signal(), vhost_task_fn() acquires exit_mutex. If
->  VHOST_TASK_FLAGS_STOP is already set, it breaks out without entering
->  get_signal(); otherwise it sets VHOST_TASK_FLAGS_IN_SIGNAL and unlocks.
->- When get_signal() returns (after thaw, SIGCONT, or SIGKILL),
->  vhost_task_fn() re-acquires exit_mutex, clears
->  VHOST_TASK_FLAGS_IN_SIGNAL, and checks VHOST_TASK_FLAGS_STOP. If a
->  fatal signal was received and STOP is not set, it marks
->  VHOST_TASK_FLAGS_KILLED and invokes handle_sigkill(). If either fatal
->  or STOP is set, it breaks out, calls complete(&vtsk->exited), drops its
->  reference via vhost_task_put(), and calls do_exit(0) without touching
->  vtsk->data again.
->- In vhost_task_stop(), while holding exit_mutex, check
->  VHOST_TASK_FLAGS_IN_SIGNAL. If set, set VHOST_TASK_FLAGS_STOP, skip
->  wake-up and wait_for_completion(&vtsk->exited), and drop its reference
->  via vhost_task_put() after unlocking exit_mutex.
->
->Keeping a reference on both sides across mutex_unlock(&vtsk->exit_mutex)
->and complete()/wait_for_completion() prevents a use-after-free if the
->worker wakes from get_signal(), contends on exit_mutex, and exits while
->vhost_task_stop() is still finishing __mutex_unlock_slowpath(). The
->!signal_pending() hot path remains completely untouched.
->
->Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
->Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
->Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
->Suggested-by: Jiaming Fan <fan.jiaming@hotmail.com>
+On Fri, 11 Dec 2026 13:30:17 +0000,
+sashiko-bot@kernel.org wrote:
+> 
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] selftests/kvm: guest_code() still asserts dropped
+>   SYS_ID_DFR0_EL1 on EL2 VMs
+> - [Low] selftests/kvm: missing Fixes trailer for NV set_id_regs bug fix
+> --
+> 
+> commit bb7fbc4758d3eb6ba16f4c983f127b017e9f12a1
+> Author: Marc Zyngier <maz@kernel.org>
+> 
+> > KVM: arm64: selftests: Don't test invalid values for NV's view of ID_AA64DFR0_EL1.DoubleLock
+> >
+> > Since 49da9872a6a6f ("KVM: arm64: nv: Don't erroneously claim
+> > FEAT_DoubleLock for NV VMs"), we accept userspace claiming that
+> > FEAT_DoubleLock is implemented even if we don't support it with NV
+> > (and blindly ignore the invalid value write).
+> >
+> > As a result, set_id_regs fails at the very first hurdle, once more
+> > proving that *nobody* runs these tests for real.
+> >
+> > Nonetheless, and in anticipation of even more brokenness, let's
+> > create differenciated check-lists for EL1 and EL2, and exclude
+> > ID_AA64DFR0_EL1.DoubleLock from the EL2 list.
+> >
+> > Similarly, ID_DFR0_EL1 is dropped from the EL2 testing, as we are
+> > not in the parallel universe where AArch32 and NV actually coexist.
+> >
+> > Signed-off-by: Marc Zyngier <maz@kernel.org>
+> 
+> [Severity: Low]
+> This fixes a set_id_regs failure under nested virtualization.  Should this
+> include:
+> 
+>   Fixes: 49da9872a6a6 ("KVM: arm64: nv: Don't erroneously claim FEAT_DoubleLock for NV VMs")
+>   Fixes: 2de21fb62387 ("KVM: arm64: selftests: Enable EL2 by default")
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+No. selftests don't matter at all.
 
+>
+> > diff --git a/tools/testing/selftests/kvm/arm64/set_id_regs.c b/tools/testing/selftests/kvm/arm64/set_id_regs.c
+> > index 1d2cc25cb3f4c..2d153c8e251ed 100644
+> > --- a/tools/testing/selftests/kvm/arm64/set_id_regs.c
+> > +++ b/tools/testing/selftests/kvm/arm64/set_id_regs.c
+> 
+> [ ... ]
+> 
+> > @@ -248,6 +259,24 @@ static struct test_feature_reg test_regs[] = {
+> >  	TEST_REG(SYS_ID_AA64ZFR0_EL1, ftr_id_aa64zfr0_el1),
+> >  };
+> >  
+> > +static struct test_feature_reg test_regs_el2[] = {
+> > +	TEST_REG(SYS_ID_AA64DFR0_EL1, ftr_id_aa64dfr0_el1_nv),
+> > +	TEST_REG(SYS_ID_AA64ISAR0_EL1, ftr_id_aa64isar0_el1),
+> > +	TEST_REG(SYS_ID_AA64ISAR1_EL1, ftr_id_aa64isar1_el1),
+> > +	TEST_REG(SYS_ID_AA64ISAR2_EL1, ftr_id_aa64isar2_el1),
+> > +	TEST_REG(SYS_ID_AA64ISAR3_EL1, ftr_id_aa64isar3_el1),
+> > +	TEST_REG(SYS_ID_AA64PFR0_EL1, ftr_id_aa64pfr0_el1),
+> > +	TEST_REG(SYS_ID_AA64PFR1_EL1, ftr_id_aa64pfr1_el1),
+> > +	TEST_REG(SYS_ID_AA64MMFR0_EL1, ftr_id_aa64mmfr0_el1),
+> > +	TEST_REG(SYS_ID_AA64MMFR1_EL1, ftr_id_aa64mmfr1_el1),
+> > +	TEST_REG(SYS_ID_AA64MMFR2_EL1, ftr_id_aa64mmfr2_el1),
+> > +	TEST_REG(SYS_ID_AA64MMFR3_EL1, ftr_id_aa64mmfr3_el1),
+> > +	TEST_REG(SYS_ID_AA64ZFR0_EL1, ftr_id_aa64zfr0_el1),
+> > +};
+> > +
+> > +static struct test_feature_reg *test_regs;
+> > +static int nregs;
+> > +
+> >  #define GUEST_REG_SYNC(id) GUEST_SYNC_ARGS(0, id, read_sysreg_s(id), 0, 0);
+> >  
+> >  static void guest_code(void)
+> 
+> [Severity: Medium]
+> Will dropping SYS_ID_DFR0_EL1 from test_regs_el2 cause test_guest_reg_read()
+> to fail on EL2 VMs?
 
->Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
->---
->Changes in v4:
->- Rebase onto latest master (resolving context conflict with
->  resume_user_mode_work()).
->- Clarify exit_mutex comment to describe IN_SIGNAL as a state rather
->  than a call (Bradley Morgan).
->- Update comment in if (fatal && !stopped) to explain that !stopped
->  prevents touching freed vtsk->data after an early vhost_task_stop()
->  return (Bradley Morgan).
->- Add Suggested-by tag for Jiaming Fan and reference commit 360395e8dbf9.
->
->Changes in v3:
->- Add refcount_t refcnt (initialized to 2) and vhost_task_put() so struct
->  vhost_task stays alive until both vhost_task_stop() and vhost_task_fn()
->  finish mutex_unlock(&vtsk->exit_mutex), fixing a use-after-free in
->  __mutex_unlock_slowpath() when the resuming worker contends on exit_mutex.
->- Verified with KASAN + Lockdep across cgroup v1/v2 freezer, SIGSTOP/SIGCONT,
->  SIGSTOP/SIGKILL, ptrace, multi-CPU unlock contention races, and the syzbot
->  reproducer.
->
->Changes in v2:
->- Avoid locking exit_mutex on the !signal_pending() hot path by tracking
->  VHOST_TASK_FLAGS_IN_SIGNAL strictly around get_signal().
-> kernel/vhost_task.c | 68 +++++++++++++++++++++++++++++++++------------
-> 1 file changed, 50 insertions(+), 18 deletions(-)
->
->diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
->index f63ac0052..83748a429 100644
->--- a/kernel/vhost_task.c
->+++ b/kernel/vhost_task.c
->@@ -4,6 +4,7 @@
->  */
-> #include <linux/slab.h>
-> #include <linux/completion.h>
->+#include <linux/refcount.h>
-> #include <linux/sched/task.h>
-> #include <linux/sched/vhost_task.h>
-> #include <linux/resume_user_mode.h>
->@@ -12,6 +13,7 @@
-> enum vhost_task_flags {
-> 	VHOST_TASK_FLAGS_STOP,
-> 	VHOST_TASK_FLAGS_KILLED,
->+	VHOST_TASK_FLAGS_IN_SIGNAL,
-> };
-> 
-> struct vhost_task {
->@@ -21,10 +23,19 @@ struct vhost_task {
-> 	struct completion exited;
-> 	unsigned long flags;
-> 	struct task_struct *task;
->-	/* serialize SIGKILL and vhost_task_stop calls */
->+	/* serialize SIGKILL and vhost_task_stop, and guard IN_SIGNAL */
-> 	struct mutex exit_mutex;
->+	refcount_t refcnt;
-> };
-> 
->+static void vhost_task_put(struct vhost_task *vtsk)
->+{
->+	if (refcount_dec_and_test(&vtsk->refcnt)) {
->+		put_task_struct(vtsk->task);
->+		kfree(vtsk);
->+	}
->+}
->+
-> static int vhost_task_fn(void *data)
-> {
-> 	struct vhost_task *vtsk = data;
->@@ -42,8 +53,33 @@ static int vhost_task_fn(void *data)
-> 
-> 		if (signal_pending(current)) {
-> 			struct ksignal ksig;
->+			bool stopped, fatal;
->+
->+			mutex_lock(&vtsk->exit_mutex);
->+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
->+			if (!stopped)
->+				set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
->+			mutex_unlock(&vtsk->exit_mutex);
->+			if (stopped)
->+				break;
-> 
->-			if (get_signal(&ksig))
->+			fatal = get_signal(&ksig);
->+
->+			mutex_lock(&vtsk->exit_mutex);
->+			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
->+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
->+			if (fatal && !stopped) {
->+				/*
->+				 * STOP wins over SIGKILL here, and it has to.
->+				 * vhost_task_stop() may already have returned
->+				 * and the caller may have freed vtsk->data, so
->+				 * it must not be touched after this point.
->+				 */
->+				set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
->+				vtsk->handle_sigkill(vtsk->data);
->+			}
->+			mutex_unlock(&vtsk->exit_mutex);
->+			if (fatal || stopped)
-> 				break;
-> 		}
-> 
->@@ -60,18 +96,8 @@ static int vhost_task_fn(void *data)
-> 			schedule();
-> 	}
-> 
->-	mutex_lock(&vtsk->exit_mutex);
->-	/*
->-	 * If a vhost_task_stop and SIGKILL race, we can ignore the SIGKILL.
->-	 * When the vhost layer has called vhost_task_stop it's already stopped
->-	 * new work and flushed.
->-	 */
->-	if (!test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
->-		set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
->-		vtsk->handle_sigkill(vtsk->data);
->-	}
->-	mutex_unlock(&vtsk->exit_mutex);
-> 	complete(&vtsk->exited);
->+	vhost_task_put(vtsk);
-> 
-> 	do_exit(0);
-> }
->@@ -97,20 +123,25 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
->  */
-> void vhost_task_stop(struct vhost_task *vtsk)
-> {
->+	bool in_signal;
->+
-> 	mutex_lock(&vtsk->exit_mutex);
->+	in_signal = test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
-> 	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
-> 		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
->-		vhost_task_wake(vtsk);
->+		if (!in_signal)
->+			vhost_task_wake(vtsk);
-> 	}
-> 	mutex_unlock(&vtsk->exit_mutex);
-> 
-> 	/*
-> 	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
->-	 * freeing it below.
->+	 * returning, unless it is blocked in get_signal() (e.g. frozen or
->+	 * stopped), in which case it will drop its ref and exit upon resuming.
-> 	 */
->-	wait_for_completion(&vtsk->exited);
->-	put_task_struct(vtsk->task);
->-	kfree(vtsk);
->+	if (!in_signal)
->+		wait_for_completion(&vtsk->exited);
->+	vhost_task_put(vtsk);
-> }
-> EXPORT_SYMBOL_GPL(vhost_task_stop);
-> 
->@@ -145,6 +176,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
-> 		return ERR_PTR(-ENOMEM);
-> 	init_completion(&vtsk->exited);
-> 	mutex_init(&vtsk->exit_mutex);
->+	refcount_set(&vtsk->refcnt, 2);
-> 	vtsk->data = arg;
-> 	vtsk->fn = fn;
-> 	vtsk->handle_sigkill = handle_sigkill;
->
->base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
->
+They can't fail. There is no such thing as NV support for AArch32 at
+any EL.
 
---- Thanks!
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
