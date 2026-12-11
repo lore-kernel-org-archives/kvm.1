@@ -1,92 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012702;
-	b=Md1oMyiIGdWseilX83bQEk5x4If2loPpWp7nm6BMv31CcIVL7qJphJVX7DJDosDHNZx8
-	 /CqlwlhbU9x3J5CngoQG1EIxlmJtDD0kxBuUUij7anRrZH9Y4w2eWklRswh4zUjOLmOwe
-	 yo8CeK5ymPYED297ReJ+TPCzYzfo7U6gHJnQnRMIeY//K4QcZSaks8BCPNSWUIbkc6dPV
-	 GZeEgS14+7KNzJwunpkUFR6U/XqGLI96dkgjYpYfEFag1NwKFXJDVZcruEBURpawoHfmf
-	 uN5w0drJ+hGFQ4+u5+111FMynWQFK24Ejx3M7IRxfxYsDqIRgXVP6jfQiQ83CT3nMZA==
+	t=1797013361;
+	b=N4CI0QUOAMEbyAHOcIzTQO6BaDdrd6J/fyu0FHjZK2zoW7jlM2PbwoiGeVC2dukfGOLT
+	 zjX4pFczKo9uJOxV/f+Cgnkx5/yoo2RVfLLvGCZuV9kxoCIDBWgEk1dJO1f9VhZB1zE6m
+	 hhfhBCCvOpKD7GIgnGoLPTziM2bZWb46Sa4AGTtJstEWw/Oc/RkVg7g018w+5JfbxeDjP
+	 fjRCHCfJrIv4tebHEzzXLcqNc0lWnwfncxIddt5np8GpBpYA5ohiOBAVxr+cN9XrUHsIt
+	 exG7ilMU2Jcj9sTN3ccQ1tbWg5Srx0spqWU4HZg7dVJgmbllXHq4IRTo9/wWnFgAHiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012702;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=FkD3lS4AZVo8CI9hkyQXHAy8biy5LLhJWlcJLYMwClQ=;
-	b=e8eKtklNHstIMWxuBhCVLUaZFJJi5w4p4iqlAfJxiCCx1q/3ZCKBglBkZEbObvSwG1Xs
-	 KTt1OJORr1T9b3SNqO/IWwEZRML9ff/CC+f1VbyHi34/Z3khP7R5zpVW/DYOz+wpGvH/7
-	 i6VLos5t7a3mg9zD/th86tVezRYgkAT1rKvXsiYuzeaQuwDx3oNCjnM1dXwTiVgMEKP2v
-	 m9cv9So89RqkrggN2VjPlQwz8btSM+oOu6yb7/HkX1xKe+ww/eWjN0zW3G/kBpuNorrnj
-	 y7v/Ac5Ah/AMDXsZnV3jwsSc9zovaPJ6qU7JOwq1o6FSxiqKGuo8XXr+4qIs0gcRgOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013361;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=ZENbOQJMLSRlrpO444p6HoYx2O5oMQKTPZDhpQqb52Q=;
+	b=5FS//QfmHEov6Bako482WZPSgUnaMx5RwifLeY0l6oqrDEJpn8p8ddl11hto2VHE+KdK
+	 K/hxrHudepmnj+D25cmWjFwLBCJ8i0604btP1g27UOtNTowxukVSvAUiM2qTTl9XqxmqF
+	 1PRJTTMAw2SBjLDqshU8F0zVp89gqhB2YeKoBxVpq0PObKcQdp0OKsi9SZ3JPfJz2F+TH
+	 7KptHYDSgrcdpO9Xgsc0U4IRbu45a4FSz8enqqYsdQKp66EFexEPINZCcO0X/2WfeqRyI
+	 +mB+lo1muR/sF3yZ+Dzk7sYqLQVW3ofaGFfdCCKSzm5ZcOIl1SdI8KpcN78nII6rxyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hJNe67Je;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iJyaBwy5;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AB1B606A325
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 18:11:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AB1B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 244D6606A32E
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 18:22:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 244D6606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hJNe67Je
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797012701;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FkD3lS4AZVo8CI9hkyQXHAy8biy5LLhJWlcJLYMwClQ=;
-	b=hJNe67Je7Rk867qxL4nGcdMfE8qYUMIHnLWlEke/fWTAMQWWyWc4hPEWrJL68aYWpo72sY
-	qygFCMTFgVHdHTgnEJUF8hoMk+PdHTceievVe4WOHCvtqaz+PvsOYDcigGxHv+wtnZjZN9
-	I33QUxLtpWbshEMXp1QjbBZD1VVdvk4=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-187-_fVMzo62P3-ubBAXGKPh8Q-1; Fri,
- 11 Dec 2026 18:11:34 +0000
-X-MC-Unique: _fVMzo62P3-ubBAXGKPh8Q-1
-X-Mimecast-MFC-AGG-ID: _fVMzo62P3-ubBAXGKPh8Q_1797012691
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A30111955F73;
-	Fri, 11 Dec 2026 18:11:30 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 53D651956086;
-	Fri, 11 Dec 2026 18:11:23 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Cc: Sean Christopherson <seanjc@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Jon Kohler <jon@nutanix.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <shuah@kernel.org>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Chao Gao <chao.gao@intel.com>,
-	Maxim Levitsky <mlevitsk@redhat.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Panayotis Katsaloulis <panayotis@panayotis.com>
-Subject: Re: [PATCH 05/10] KVM: nVMX: Shadow supervisor shadow-stack control of nested EPT
-Date: Fri, 11 Dec 2026 19:11:18 +0100
-Message-ID: <20261211181122.1179653-1-pbonzini@redhat.com>
-In-Reply-To: <20261204-nested-sss-v1-5-57de06f58b2b@reusswig.codes>
-References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes> <20261204-nested-sss-v1-5-57de06f58b2b@reusswig.codes>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iJyaBwy5
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4c7f887ac6bso2408800b6e.3
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 10:22:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797013360; x=1797618160; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZENbOQJMLSRlrpO444p6HoYx2O5oMQKTPZDhpQqb52Q=;
+        b=iJyaBwy554eAYA0BoP1W/rCjEfGv0CNmmqetm+0uyB1CXFgvWLi+fxCq+ER9OoZq9N
+         xU89rJpoCocwCsZLun4pNYm+A/HZAU8+vygINo/Muiew5hgp+1BmtdzmthONM3KkFpLq
+         ZgUANizD/IE5Cwr4nlkSqT2w0n1/dY74HzSBLlICEUIHoOUcovOIM/JbnNaZMN74Fnfn
+         v+90V1FwgmasdXRKxWokdmChNFDkYKhT0tO0yT1zFwa3mrRi4DLRmgHwGsvkwqQcin4Y
+         hq00gSsFEW0CljJU4VzW+JB71Wk9pR1G+YbbBbYKHwznsLcPPQDRlWUoxVh5CxR/UY3n
+         oQHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797013360; x=1797618160;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZENbOQJMLSRlrpO444p6HoYx2O5oMQKTPZDhpQqb52Q=;
+        b=O6jOQjixLOnggL0v7gfK6tGF1pnfcSerXqG/ffvWWgTXqGk1w+3pf4N5Qt6OfMWcUw
+         yn4Ou1huawVNqGOwE9Z6/UMWqfSV88vjQZuHks38qOCsNbO5oJU0JeMEwUdXGikGm9/n
+         xWM6b6MLf7CPQSMF8FCY22zPJxNVIvXqanxtlwx6vijBRq/GBqwyQYuzZlKDOG4tZZJG
+         9uFdTvM/g4c4KpB3dFQz+1GVYpKBi/hvO5Y5yQ7SdhMX1oi37Y6K8IXjyBsi9J/pG5Fa
+         noHPAx8CFpYsPcNuQu4H4EbcXpaz0Zl6Yo5+Kw5I6yEJSEt6Nqg/SjfCHEiIc5FvEcKH
+         50Fw==
+X-Forwarded-Encrypted: i=1; AL+hErHUvVruaz7AkPl2AhPhHIFTIPWp7DTzj/Uxj8jvDqfCODg3PIQlGrJY1kJ6ubHG5ZZK9Q4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+A7e6x3VNahAa8atV2yuhUGfePM/aMnK23IhYfk9MiR3pp1vdL
+	iBcK/+hoclU8ieUdyM1i/KSrHzEh/hPVhaWD6Pb0U5BE5HVcv9pyLF9fMgZe2W5Ar47WB+J7yoz
+	RxV0+LLmPhbjPP8/cdMTi7Hv4ow==
+X-Received: from ilki12.prod.google.com ([2002:a05:6e02:ecc:b0:53b:f4ad:c50b])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:1b94:b0:4f5:1cd4:d2be with SMTP id 5614622812f47-57fc5c97c65mr3949880b6e.0.1797013359826;
+ Fri, 11 Dec 2026 10:22:39 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:07 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -95,153 +75,201 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211182238.2460233-1-coltonlewis@google.com>
+Subject: [PATCH v11 00/31] ARM64 PMU Partitioning
+From: Colton Lewis <coltonlewis@google.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Colton Lewis <coltonlewis@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, 04 Dec 2026 00:49:18 +0100, Dennis Reußwig wrote:
-> +static inline bool FNAME(is_sss_access)(struct kvm_pagewalk *w, u64 access)
-> +{
-> +#if PTTYPE == PTTYPE_EPT
-> +	return is_ept_sss(w) && (access & PFERR_SS_MASK) &&
-> +	       !(access & (PFERR_USER_MASK | PFERR_GUEST_PAGE_MASK));
-> +#else
-> +	return false;
-> +#endif
-> +}
-> +
-> +/*
-> + * Return ACC_EPT_SSS_MASK if @gpte grants supervisor shadow-stack accesses.
-> + * @pt_access holds the ACC_* permissions of the non-leaf entries above it.
-> + * Bit 60 also allows shadow-stack writes, so it is withheld from leaves whose
-> + * Dirty flag is clear unless @dirty: the first shadow-stack access then
-> + * faults and the walker sets the Dirty flag, as for writes.
-> + */
+This series creates a new PMU scheme on ARM, a partitioned PMU that
+allows reserving a subset of counters for more direct guest access,
+significantly reducing overhead. More details, including performance
+benchmarks, can be read in the v1 cover letter linked below.
 
-The dirty parameter is not needed if I understand correctly.  Here:
+PMU partitioning is controlled via the KVM API using
+`KVM_ARM_VCPU_PMU_V3_ENABLE_PARTITION` and
+`KVM_ARM_VCPU_PMU_V3_SET_NR_COUNTERS` vCPU device attributes. When
+partitioning is enabled for a VM, userspace must explicitly configure a
+guest event counter count strictly less than the maximum general-purpose
+counters implemented by the PMU (leaving at least one general-purpose
+counter for the host) prior to calling `KVM_ARM_VCPU_PMU_V3_INIT`. The
+number of general-purpose counters implemented by each host PMU is
+exposed in sysfs at
+`/sys/bus/event_source/devices/<pmu>/caps/num_counters`. A QEMU patch
+demonstrating how to use the uAPI was sent separately alongside v10 [3].
 
-> +	if (!dirty_fault) {
->  		FNAME(protect_clean_gpte)(w, &walker->pte_access, pte);
-> -	else
-> +		walker->sss_access = FNAME(gpte_sss_access)(w,
-> +							    walker->pt_access[walker->level - 1],
-> +							    pte, false);
-> +	} else {
+An overview of what this series accomplishes was presented at KVM
+Forum 2025. Slides [1] and video [2] are linked below.
 
-walker->sss_access was already initialized and the only difference
-is dirty == false; so is this the same as
+I recognize it may be a while before maintainers have time for this, so
+no rush and thanks for all your hard work.
 
-	if (PT_HAVE_ACCESSED_DIRTY(w) && !(gpte & PT_GUEST_DIRTY_MASK))
-		walker->sss_access = 0;
+v11:
 
-?  If so, perhaps you can start by simplifying protect_clean_gpte's gross
-bit manipulation and inlining it:
+* Rebase on top of v7.4-rc5 (0810bd27d7bbc).
 
-diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmpl.h
-index 05d7c6b681bc..43817e58c9a7 100644
---- a/arch/x86/kvm/mmu/paging_tmpl.h
-+++ b/arch/x86/kvm/mmu/paging_tmpl.h
-@@ -107,24 +107,6 @@ static gfn_t gpte_to_gfn_lvl(pt_element_t gpte, int lvl)
- 	return (gpte & PT_LVL_ADDR_MASK(lvl)) >> PAGE_SHIFT;
- }
- 
--static inline void FNAME(protect_clean_gpte)(struct kvm_pagewalk *w, unsigned *access,
--					     unsigned gpte)
--{
--	unsigned mask;
--
--	/* dirty bit is not supported, so no need to track it */
--	if (!PT_HAVE_ACCESSED_DIRTY(w))
--		return;
--
--	BUILD_BUG_ON(PT_WRITABLE_MASK != ACC_WRITE_MASK);
--
--	mask = (unsigned)~ACC_WRITE_MASK;
--	/* Allow write access to dirty gptes */
--	mask |= (gpte >> (PT_GUEST_DIRTY_SHIFT - PT_WRITABLE_SHIFT)) &
--		PT_WRITABLE_MASK;
--	*access &= mask;
--}
--
- static inline int FNAME(is_present_gpte)(struct kvm_pagewalk *w,
- 					 unsigned long pte)
- {
-@@ -491,9 +473,10 @@ static int FNAME(walk_addr_generic)(struct guest_walker *walker,
- 
- 	walker->gfn = real_gpa >> PAGE_SHIFT;
- 
--	if (!write_fault)
--		FNAME(protect_clean_gpte)(w, &walker->pte_access, pte);
--	else
-+	if (!write_fault) {
-+		if (PT_HAVE_ACCESSED_DIRTY(w) && !(gpte & PT_GUEST_DIRTY_MASK)) {
-+			*access &= (unsigned)~ACC_WRITE_MASK;
-+	} else
- 		/*
- 		 * On a write fault, fold the dirty bit into accessed_dirty.
- 		 * For modes without A/D bits support accessed_dirty will be
+* Drop atomic __vcpu_rmw_sys_reg() (v10 13/33) and accumulate guest
+  overflow flags from IRQ/pseudo-NMI context in an atomic64_t on
+  struct kvm_pmu, draining them into PMOVSSET_EL0 outside interrupt
+  context (Oliver Upton).
 
-(separate patch) and build from there.
+* Drop the local mdcr variable refactor in kvm_arm_setup_mdcr_el2()
+  (v10 15/33), as local_daif_save() already serializes updates to
+  vcpu->arch.mdcr_el2 (Oliver Upton).
 
-In general, it would be better if possible to drop walker->sss_access and
-gpte_sss_access().  The walker operates by mixing the ACC_* bits (allowed
-accesses) with the PFERR_* bits (access kind), so for example you'd have:
+* Clean up kvm_arm_setup_mdcr_el2() and kvm_nested_setup_mdcr_el2():
+  replace the guest counter bound branch with KVM_BUG_ON(), publish
+  per-CPU host PMU enablement state from armv8pmu_start()/stop() into
+  KVM instead of decoding hardware MDCR_EL2/PMCR_EL0, cache HAS_PMUV3P5
+  in kvm_init_host_debug_data() to avoid per-load read_pmuver() traps
+  under nested virt, and add comments explaining nested HPMN and
+  hyp-context PMUSERENR_EL0 trapping (Oliver Upton).
 
-  const bool ss_fault = access & PFERR_SS_MASK) && !(access & PFERR_GUEST_PAGE_MASK));
+* Clean up kvm_pmu_apply_single_event_filter(): turn the out-of-range
+  counter check into KVM_BUG_ON(), expose and reuse
+  kvm_pmc_counts_at_el{0,1,2}() (including MDCR_EL2_HCCD on the cycle
+  counter), and drop unlikely() on is_hyp_ctxt() (Oliver Upton).
 
-and it would be __update_permission_bitmask() that adds VMX_EPT_READABLE and
-VMX_EPT_SSS_MASK to the mix.
+* Drop redundant hdfg{r,w}tr_masks.res0 and hdfg{r,w}tr2_masks.res1
+  masking in arch/arm64/kvm/config.c (Oliver Upton).
 
-One problem is that then PFERR_SS_MASK is not contiguous to PFERR_FETCH_MASK.
-For this reason permission_fault() probably needs to have its "index" computation
-use a new bitmask like
+* Replace vEL1/vEL0 with EL1/EL0 in commit messages (Oliver Upton).
 
-  #define KVM_PF_WRITE_MASK      BIT(0)
-  #define KVM_PF_USER_MASK       BIT(1)
-  #define KVM_PF_NOT_SMAP_MASK   BIT(2)
-  #define KVM_PF_FETCH_MASK      BIT(3)
-  #define KVM_PF_SS_MASK         BIT(4)
+* Collect Tested-by from James Clark across the series.
 
-instead of somewhat abusing page fault error code and PFERR_RSVD_MASK.  This
-new bitmask is shared with update_permission_bitmask().
+Tool-assisted development note (generated-content.rst):
+The v11 review revisions and cover letter text were drafted and verified
+with AI coding assistance (Gemini) and pre-reviewed with Sashiko AI
+Review. All patches were built (arm64, CONFIG_ARM_PMU=n, 32-bit arm) and
+tested across 3-level nested runs on bare-metal Neoverse V2 and
+AmpereOne hosts.
 
-Then the bit manipulation code in __update_permission_bitmask() grows something
-like this to track SSS faults:
+v10:
+https://lore.kernel.org/kvmarm/20261119185215.632334-1-coltonlewis@google.com/
 
-  /* Faults from accesses to supervisor shadow stacks */
-  u32 sssf = 0;
+v9:
+https://lore.kernel.org/kvmarm/20260924172928.2110956-1-coltonlewis@google.com/
 
-  if (ept) {
-     ...
-     /* Require bits 0 and 60 to be set for supervisor shadow stack accesses.  */
-     const u32 sss = ACC_BITS_MASK(ACC_SSS_MASK);
-     sssf = (ept_sss && (index & KVM_PF_SS_MASK) && !(index & KVM_PF_USER_MASK)) ? ~sss | ~r : 0;
-  }
+v8:
+https://lore.kernel.org/kvmarm/20260612192909.1153907-1-coltonlewis@google.com/
 
-  ...
-  fmt->permissions[index] = ff | uf | wf | rf | smapf | sssf;
+v7:
+https://lore.kernel.org/kvmarm/20260504211813.1804997-1-coltonlewis@google.com/
 
-corresponding to the permissions check
+v6:
+https://lore.kernel.org/kvmarm/20260209221414.2169465-1-coltonlewis@google.com/
 
-	if (!is_ept_sss(w) || !(gpte & VMX_EPT_SSS_MASK) ||
-	    !(gpte & VMX_EPT_READABLE_MASK))
-		return 0;
+v5:
+https://lore.kernel.org/kvmarm/20251209205121.1871534-1-coltonlewis@google.com/
 
-You need to increase the size of fmt->permissions to u32 (accomodating
-for ACC_EPT_SSS_MASK - which I'd rename to ACC_SSS_MASK as above) and
-the number of items in the array to 32 (accomodating KVM_PF_SS_MASK).
+v4:
+https://lore.kernel.org/kvmarm/20250714225917.1396543-1-coltonlewis@google.com/
 
-In walk_addr_generic() I suspect gpte_sss_access(), once the dirty argument
-is dropped, can be merged with gpte_access():
+v3:
+https://lore.kernel.org/kvm/20250626200459.1153955-1-coltonlewis@google.com/
 
-  /* Pass pt_access in order to set ACC_SS_MASK.  */
-  walker->pte_access = FNAME(gpte_access)(pte_access ^ walk_nx_mask,
-                                          walker->pt_access[walker->level - 1]);
+v2:
+https://lore.kernel.org/kvm/20250620221326.1261128-1-coltonlewis@google.com/
 
-Out of curiosity, how much of the series was written with AI assistance
-and if so with what model?  If you used it, I would have hoped it to
-fare better... or perhaps the MMU permissions are the last bastion. :)
+v1:
+https://lore.kernel.org/kvm/20250602192702.2125115-1-coltonlewis@google.com/
 
-Paolo
+[1] https://gitlab.com/qemu-project/kvm-forum/-/raw/main/_attachments/2025/Optimizing__itvHkhc.pdf
+[2] https://www.youtube.com/watch?v=YRzZ8jMIA6M&list=PLW3ep1uCIRfxwmllXTOA2txfDWN6vUOHp&index=9
+[3] https://lore.kernel.org/kvmarm/20261119185251.638036-1-coltonlewis@google.com/
+
+Colton Lewis (30):
+  arm64: cpufeature: Add cpucap for HPMN0
+  KVM: arm64: Reorganize PMU functions
+  KVM: arm64: Use nr_pmu_counters in kvm_pmu_implemented_counter_mask()
+  KVM: arm64: Ignore HPMN for userspace PMU register access
+  perf: arm_pmuv3: Generalize counter bitmasks
+  perf: arm_pmuv3: Move counter allocation mask to per-CPU struct
+    pmu_hw_events
+  perf: arm_pmuv3: Check cntr_mask before using pmccntr
+  perf: arm_pmuv3: Allocate counter indices from high to low
+  perf: arm_pmuv3: Expose number of general-purpose counters in sysfs
+  KVM: arm64: Add initial scaffolding for Partitioned PMU
+  KVM: arm64: Set up FGT for Partitioned PMU
+  KVM: arm64: Add Partitioned PMU register trap handlers
+  KVM: arm64: Set up MDCR_EL2 to handle a Partitioned PMU
+  KVM: arm64: Context swap Partitioned PMU guest registers
+  KVM: arm64: Enforce PMU event filter at vcpu_load()
+  perf: Add perf_pmu_resched_update()
+  perf/core: Prioritize kernel-owned pinned events when scheduling
+    groups
+  KVM: arm64: Allow kvm_vcpu_pmu_resync_el0() to resync filters in
+    process context
+  KVM: arm64: Apply dynamic guest counter reservations
+  KVM: arm64: Implement lazy PMU context swaps
+  perf: arm_pmuv3: Handle IRQs for Partitioned PMU guest counters
+  KVM: arm64: Detect overflows for the Partitioned PMU
+  KVM: arm64: Multiplex PMCR_EL0.E and MDCR_EL2.HPME for sub-partitioned
+    L1
+  KVM: arm64: Emulate mismatched LP and HLP overflow widths for
+    sub-partitioned L1
+  KVM: arm64: Emulate trapped PMSWINC_EL0 writes for Partitioned PMU
+  KVM: arm64: Forward FGT traps for PMXEVTYPER_EL0 and PMXEVCNTR_EL0
+  KVM: arm64: Support zero event counters on Partitioned PMU without
+    HPMN0
+  KVM: arm64: Add vCPU device attr to partition the PMU
+  KVM: selftests: Add find_bit to KVM library
+  KVM: arm64: selftests: Add test case for Partitioned PMU
+
+Marc Zyngier (1):
+  KVM: arm64: Reorganize PMU includes
+
+ Documentation/virt/kvm/devices/vcpu.rst       |   57 +-
+ arch/arm/include/asm/arm_pmuv3.h              |   13 +
+ arch/arm64/include/asm/arm_pmuv3.h            |    7 +-
+ arch/arm64/include/asm/kvm_host.h             |   20 +-
+ arch/arm64/include/asm/kvm_types.h            |    6 +-
+ arch/arm64/include/uapi/asm/kvm.h             |    2 +
+ arch/arm64/kernel/cpufeature.c                |   11 +-
+ arch/arm64/kvm/Makefile                       |    2 +-
+ arch/arm64/kvm/arm.c                          |    4 +-
+ arch/arm64/kvm/config.c                       |   76 +-
+ arch/arm64/kvm/debug.c                        |   62 +-
+ arch/arm64/kvm/emulate-nested.c               |   25 +-
+ arch/arm64/kvm/nested.c                       |   57 +-
+ arch/arm64/kvm/pmu-direct.c                   | 1296 +++++++++++++++++
+ arch/arm64/kvm/pmu-emul.c                     |  827 +----------
+ arch/arm64/kvm/pmu.c                          |  883 ++++++++++-
+ arch/arm64/kvm/sys_regs.c                     |  202 ++-
+ arch/arm64/tools/cpucaps                      |    1 +
+ arch/arm64/tools/sysreg                       |    6 +-
+ drivers/perf/arm_pmu.c                        |   18 +-
+ drivers/perf/arm_pmuv3.c                      |  123 +-
+ include/kvm/arm_pmu.h                         |  131 ++
+ include/linux/perf/arm_pmu.h                  |    2 +
+ include/linux/perf/arm_pmuv3.h                |   14 +-
+ include/linux/perf_event.h                    |    3 +
+ kernel/events/core.c                          |   79 +-
+ tools/include/perf/arm_pmuv3.h                |   12 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |    1 +
+ .../selftests/kvm/arm64/vpmu_counter_access.c |  217 ++-
+ tools/testing/selftests/kvm/lib/find_bit.c    |    2 +
+ 30 files changed, 3165 insertions(+), 994 deletions(-)
+ create mode 100644 arch/arm64/kvm/pmu-direct.c
+ create mode 100644 tools/testing/selftests/kvm/lib/find_bit.c
+
+
+base-commit: 0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
