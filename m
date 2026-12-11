@@ -1,94 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999803;
-	b=m9K9T6wWubkOXHkzZRoVzAR4kXkj6LnbLPxnu7fTywfA27QBYmE9A3sP4DKtUeZWFEyL
-	 ubdR2E1VJV2o30+rQLd3aT56eLn9iB9U7YjYycHi59pvDLNDlXzFPFUJlcjFcW65VCc8K
-	 ScWOSZO3XqZlZLl8RtiM1yrtpByP5g8bMkCRkWjsVRPFizBWC0EVRsJQs7KomwnSBGE5z
-	 wv40JsosHL3PcDmwhb9k/dpfJokYtIB2ODr30nnh8BWMDD6teegcFDCrxM5axzQGORxep
-	 kQtjuzq3fB/wWh8xiaUp4FgoeW3XOfm4cr/Qi1VdD8Pj0AlAjSaFX8QACqnUDsncP1w==
+	t=1797000457;
+	b=18n3S4P+sBtd7CaXe7QUd4Li6+DKbmuv/cvO312HCkjSFAG63zOATzHPS5X6Gvglrfbu
+	 +CVoD9IZGxx2XinSJTLa62BL0XADSMIWl7irkJkZ9ePC7hUQ1RyqgEsQOe0b9LWL6vqQO
+	 E2BVf+Xvqr/7+gbyEp5ZZE0ktEODiFvtM/ZWKBanxgLexfjDRQUZTyZPOjLvoYNKNWLO0
+	 YQPqb8t3bbX/coeqPBtNOlX/9mzJR5fdb3xAS/WNewNeZJ93c4LBMM3BviEltEXEqathC
+	 xa5tvPrsEl2vuxyVkg/LeWs5ddQjegGE12PEZChzpsnpj28X8+y4RbLznD4k6aT5XXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999803;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=j1S6vz3mPaWYi25eHAwUx13kurfnb67jAU6r2+mOSHE=;
-	b=x1igsbci7yrN2f/56bWK1p/3pKqLQRFRGxkVZGxuJkLu8MGa4N98TtdK7zwXwJ3eAnI7
-	 mTPVzgnVnaJHwxYc5TDHuCA5+V6g8JNporWKSjpOlGEIlln1IyZyLAf7K885IWMJnGgAt
-	 SyshytHqAEhMF5mcD3Eu/6Qv2gfBApJ80meyFi1NvDeb6sIEmw29Oepzg92a4D7NAOaIF
-	 o9z9dOhhKU9MWWxjbxJpoK5T9pGqs9/7plLKB8qF6YNTxq96trmsdCqfEPJPCd5m/uGaO
-	 xxwNCfe0B1w1Jz48xi/V/PczMkPfBvlONsXgI/Q4oTae5gXHJWzMjKG7WHfH5FLAeRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000457;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=jrQ0GYF+yZheauWTgf+rDOCKpg2Sl/AIYR3pKg9aurc=;
+	b=arwab2T1qs0QN78Y+oqYSNDhRXT19XoaW956fv0Qp7wb8mW5eVFAFuGYjLi8RL7niFzR
+	 k37gjIgTSjsaxibJHY4rTknraJpcr0Jr5fvknnZ5OLuz+gmYd8ZBVW+ojEVLSm0kplctV
+	 uIw0R0tPUdKjZequuqAiGCo+HdcLlfu732E1MIR2G+4MWg5TEvW342hbRXgiv2xZmZI9H
+	 +ivfmZWXn12CUWtDvaOfuqu+vyAtYHxdF9+I6b45AfTlKNSlRry41YvmfIGSRn+lU2kbo
+	 vP9ktIN7RXILab5pXqcII4lRIvzAuvK4nbkTSccwLQ+9hEB1MWIpg9xCw+aR4wq/ZPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=V8W7B7Cn;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=U0YwQk+w;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=cWjYuL6x;
+	arc=none smtp.remote-ip=103.168.172.151
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E012C606A325;
-	Fri, 11 Dec 2026 14:36:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E012C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754C1606A31A
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 14:47:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 754C1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=V8W7B7Cn
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB90HZ2925780;
-	Fri, 11 Dec 2026 14:36:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=j1S6vz
-	3mPaWYi25eHAwUx13kurfnb67jAU6r2+mOSHE=; b=V8W7B7Cng9bzwrNB6wuG5S
-	r+hnQLGfxAcr8J/H+RCPYVCs4c4WX5qLnJ4WAIpiqMQJQhtMLM4CyCazrtSXzznO
-	xXwJwCIZRgz5slqf+bh73B8XCMLeHx+dwWpY2bFOATNQLrnPzp1gkB19BQxOCBW4
-	FUy2/UCbawZO7XsDkwwT4MRPF72L9OLMvVf/rEyPfZ1jrnfxc1PU+O2j8D7haWbW
-	9Ln+GSrTGOxwbOFav7oxjsBrIdStiW6xHz2aPdxdavQ7toBnBBqPyMotF7gQ1XkS
-	t4YLjME3AapoiFVm4PyBAHrP2B49M+t57Pso8xoKdhx96BQgRkwhYjtdlMtm4gFg
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78uuc8n-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 14:36:38 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBDujnp3318956;
-	Fri, 11 Dec 2026 14:36:38 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jg8vb22d8-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 14:36:38 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBEaai227460122
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 14:36:36 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 614AC5805C;
-	Fri, 11 Dec 2026 14:36:36 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C39EC5805E;
-	Fri, 11 Dec 2026 14:36:34 +0000 (GMT)
-Received: from p-imbrenda (unknown [9.68.31.243])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 11 Dec 2026 14:36:34 +0000 (GMT)
-Date: Fri, 11 Dec 2026 15:36:32 +0100
-From: Claudio Imbrenda <imbrenda@linux.ibm.com>
-To: Janosch Frank <frankja@linux.ibm.com>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org, david@kernel.org,
-        borntraeger@de.ibm.com, nrb@linux.ibm.com, gra@linux.ibm.com,
-        seiden@linux.ibm.com, schlameuss@linux.ibm.com
-Subject: Re: [PATCH v1 4/7] KVM: s390: Properly unmap prefixes when moving
- or deleting memslots
-Message-ID: <20261211153632.30976047@p-imbrenda>
-In-Reply-To: <20e586b9-302d-4799-ada9-f9999c68afaf@linux.ibm.com>
-References: <20261210165233.277957-1-imbrenda@linux.ibm.com>
-	<20261210165233.277957-5-imbrenda@linux.ibm.com>
-	<20e586b9-302d-4799-ada9-f9999c68afaf@linux.ibm.com>
-Organization: IBM
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=U0YwQk+w;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=cWjYuL6x
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.phl.internal (Postfix) with ESMTP id 7669AEC045B
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 09:47:35 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-10.internal (MEProxy); Fri, 11 Dec 2026 09:47:35 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797000455;
+	 x=1797086855; bh=jrQ0GYF+yZheauWTgf+rDOCKpg2Sl/AIYR3pKg9aurc=; b=
+	U0YwQk+w2QiA8ToMKYPKQXuCT2Ad2RPsnSstrgEPwuwLRE8W7E7Gk0IoaU/5L5lU
+	1TFa+JaGBGyBY0vJbQAYGuuGfKvxHzNY4Rg4BEeeh2x8rMKOJCsD6+T6cN56p78I
+	SYeCMz5XK7ZLLRlWMyLiv11K/CEYti+feIngWqI1Ym1y6RR9wzIVFU+bV4VPBmO+
+	JFG1VoaRDMkoaZPIvRrKfAmdgqEOdhVIrpmb/PAZ0iDqT+R1Lut8nXxHYgV+P5Hu
+	yT0xbNbt6qyg0rNBQKuuo6OAuZiKTz04f2HG5reEOQL1rQeWj/BI2BVLFoUiJff4
+	TxYh4SUeIVMYT2lJy9PjZA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797000455; x=
+	1797086855; bh=jrQ0GYF+yZheauWTgf+rDOCKpg2Sl/AIYR3pKg9aurc=; b=c
+	WjYuL6xKACrNHYnnBLWCYMk5fc0D5e/NjJcAsYgr/MxFy8MY0yLzxTOfrmfHS8pv
+	vv208WBmGy9ZWVDDPHCMoiDx8xKGgXndt9hBb+7IymY5TYB1Z5C9CCZQ9FVbjEl8
+	ygtZ49lM0MTYBix/BT32QS4zXoQ9Ljz8WsWtR4mq/S0AX3Jtr1e8016hY3kNXu8a
+	dFFGqaTKFPpIYx5bs2/QFMvt4gqhbj/ND2p2mrHsd1bm81nFXN7ur6giyR4b3wY0
+	51/2DymGxeGHqToR/2s4GtyA36Enhl9nIpaYHV1UGy2Z9xy7CMl0zKn8H7SrZu16
+	nZ932Die2ek4cKbi1ngUw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797000455; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:GZsMyXpxhMjLK5nFs8Hdxo9FxA90+KvqdhxwJ++kCN8zfy4
+	H9NQEL5Ynrx2ARc8zZMd5texQVi9+09YV0+A1f7rZc0UKS1iEfagBaATpRsepK8j
+	ENh2mrIG5K52v1AJbWSCspy5j49NMOGuUTDblI1/2yjE1NL80AmNRD9bZmmKRfym
+	PMAeeQK6cKr/Zw6Gswu/MVd31ADHutsrQCpbxPq3B12mpbN+qguJDh3KIsabNCPX
+	Wn4xDFeDyb3v2jgpqNPw5m3Xcmp50aaw5kICMzUTDa9Z77Q5u9Ln2o+3Qd8jPXnT
+	zdi1qx5KR4EbwSpqS0lDqkPhAvMsFPKOQJ+qY8A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:vdIAFdlqVuA+hpBzCcPMjX/7oNITEZgf3aL41C0V5SU=:93rv2XhOWJxb6xG6FhePVfz8k8ylJqEFhEty7J1TXjM=;
+X-ME-Sender: <xms:Bw0ca_mV-RTqKpW5Vxh9ZkK3g5gzhGnA2fQbp2cliSp9sX-OgV_L1g>
+    <xme:Bw0cax6M9-j9cpsg2joD4Pqa_umSMScJNw0uMipcXrQh5HUbZUGzWzWghKU0WSn7J
+    GUpwQNmLl1tJbWQZrlpyilDYlrm2bYdeBsm6Gtl0nND3S9jhp_TOuA>
+X-ME-Received: <xmr:Bw0ca71aflwi39ohE9tMdYME_539ShsXKSC-ii2MxX6YIlE-Iyl1A5KF-hTuRQ>
+X-ME-Proxy-Cause: dmFkZTE6N0ReLX8JcETYrOfFb+A/lDok1c9tasupwaxz+5xcD/z1ZfEtDL1fj220+Mh6h4
+    iHK8lINr64UbiYYm4DOusvj4+Y6YALKiJt7TBH4uw5Gd06vvLIK7OC2XDNom35lEvDLOkQ
+    Ur+CipWFfayx92+wpIiEZgocAsqCmYnlyllf5BKO2Q43/fg+WBEqGNgYEBkEDOy6ExA9c2
+    uOWksURXFm07ACpNpggt0XGfV6n6Kw43FtxyIzHm/qFIm+Frqv9QriXRGlBS5ptnEBaIVu
+    wGiDKdO3CdLTEw3f2l2eGzq9UycvskCRvNIbHQduiOqf5zulE2JQK1osP+YNQ0v2PrmXfJ
+    J+49/5XGAJET2HbWhtwT0Him3bV9GkOQgFsIwrX7bwM08GcdDwhJv0ASk5oY80j8L7Cg7P
+    +36OTUZp7wM2P6+p7Cwgr+u2bgkTY59tGYX6XMYFXaPgLkK1fufaxfAGOqlRE1mI0f7Ouc
+    FFNX0cbEGzm7tQTiE0p4G5qlcZrW1FSoRxsv+YY+0isYhwHGYXZhobg39iZhU7hzAydAl5
+    XNuX32fMfo3FviGglFQUGCv35gtV+CP0OtAEztzzNOyI/V0yijKqjDlaFFkEOwtzaHZvAo
+    Iij8Gu9HpIga6MEcAdpxFlzh1aheVWKYb9J2eNTeHHGYGK5tATqd4sLGKA1w
+X-ME-Proxy: <xmx:Bw0ca0GOd-hz2TxHVlaCU4PQ1MwlcCO3TAdUyRnd1OerFeJjIK1rUw>
+    <xmx:Bw0cayiG4A47O33lIt5M5TXhH61Bi2gb_JkhrEbEk7_aiZWgN_-RVw>
+    <xmx:Bw0ca_AMuUsgrvNSt_MhsWKVwKW2x-MRWUF5-EwVktSQFXiq3ZpKjg>
+    <xmx:Bw0ca8RybQ8FKkX2YuCkpApX9uCTZISBFvlwEg5lBFbNHU8bBW9thg>
+    <xmx:Bw0ca07z-tYctxK9guRa2V0n6B_VNRi_TVQqn9AZQJeOakqfoiOqSxqh>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 11 Dec 2026 09:47:34 -0500 (EST)
+Date: Fri, 11 Dec 2026 07:47:30 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Thomas Fourier <fourier.thomas@gmail.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>,
+ Shameer Kolothum <skolothumtho@nvidia.com>, Kevin Tian
+ <kevin.tian@intel.com>, Leon Romanovsky <leon@kernel.org>,
+ kvm@vger.kernel.org (open list:VFIO PCI DEVICE SPECIFIC DRIVERS),
+ alex@shazbot.org
+Subject: Re: [PATCH] vfio/mlx5: fix page list indexing in mlx5vf_add_pages()
+ error path
+Message-ID: <20261211074730.48c55b4b@shazbot.org>
+In-Reply-To: <20261211135255.61351-2-fourier.thomas@gmail.com>
+References: <20261211135255.61351-2-fourier.thomas@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -100,58 +130,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1NyBTYWx0ZWRfX4Zgqvh8BSFpl
- rp1v9iVl7Iuh1nOAF4Cpyxrs/0J3kxd1tjxs/QQjH9JSbzqLfK/1mABNIyP4sd3PkGpl0FTAKNS
- McXGZRdds8abwN8y8RtMPgDkBAe4qCYAFWHKsAtKA5AyHkepnn1WZp4WqBKjSEqcitupVhzPUVv
- dDSx82M/QG10wKBAD1TIPm5KvSxT1AygZ2NOAO91ccAw/rvsEasl/qMvO9Xi+f/t/L9Eo1sTAUd
- TBPhceuRdu/4xM2S8vQXJAi5lXwylgGTSX5KzGQeBbQ/XtpDn50xXQEhLLpB9Octjmt/r557DUm
- z1PNEdffsMGQSTyB8bBl5ItJnOzJLeo7CQY4Cn3PnLcxSA3hQE7dGusXsMQYOpx5d+xqdgA7PcJ
- j/kyds8UDL9cX4C+q1DmKW8sPxIJNvKJZe3FkXZoOGF/S91dGX6zQnV4h81cgIu881yRzYdRAGs
- lNCEE8YbrbCjd+WyU6w==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1c0a76 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
- a=VwQbUJbxAAAA:8 a=h4QJN5nWE1cTsE8pqfIA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: WtZnCQ1VuGqNCcrVouxYbJAkIZuWI3GH
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1NyBTYWx0ZWRfXym/qL3OnoUf9
- drCstRURJdu2L7yf8J8MkvU2WDyqCKIlbY1RHa1Jl7X7Ro9Lp7sYrX5FPlFzXDW2LzRe0uE5WgD
- NJgAl0NcHdwT3VAm53eCyc6DOY2Q/zw=
-X-Proofpoint-ORIG-GUID: WtZnCQ1VuGqNCcrVouxYbJAkIZuWI3GH
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110057
 
-On Fri, 11 Dec 2026 15:27:33 +0100
-Janosch Frank <frankja@linux.ibm.com> wrote:
+On Fri, 11 Dec 2026 14:52:54 +0100
+Thomas Fourier <fourier.thomas@gmail.com> wrote:
 
-> On 12/10/26 5:52 PM, Claudio Imbrenda wrote:
-> > When deleting or moving a memslot, stop all vCPUs whose prefixes are in  
+> mlx5vf_add_pages() takes a 'struct page ***page_list', but its error
+> path frees the already allocated pages with '*page_list[i]', which is
+> parsed as '*(page_list[i])'. For i >= 1 this indexes past the caller's
+> single 'struct page **' variable (buf->page_list or recv_buf->page_list)
+> and dereferences whatever follows it in the structure.
 > 
-> "Force all VCPUs to exit with a prefix refresh request"
-
-yeah, that would be a better wording
-
-maybe it can be fixed when picking?
-
+> When alloc_pages_bulk() partially fills the array and a later call
+> returns 0 (e.g. memcg limit hit with GFP_KERNEL_ACCOUNT), this leads to
+> an invalid pointer dereference and __free_page() on a bogus page, while
+> the really allocated pages are leaked.
 > 
-> > the memslot being removed and force a prefix refresh. The refresh will
-> > only happen after the new memslot is in place (for move), due to
-> > kvm->mmu_lock being held in write mode.
-> > 
-> > Fixes: e38c884df921 ("KVM: s390: Switch to new gmap")
-> > Cc: stable@vger.kernel.org # arch/s390/kvm/kvm-s390.c before 7.3
-> > Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
-> > ---
-> >   arch/s390/kvm/gmap/kvm_mmu.c | 2 ++
-> >   1 file changed, 2 insertions(+)
-> >   
-> Are we safe if cpus are in VSIE?
+> Use '(*page_list)[i]' instead.
+> 
+> Fixes: 089803c40193 ("vfio/mlx5: Enable the DMA link API")
+> Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
+> ---
+>  drivers/vfio/pci/mlx5/cmd.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/vfio/pci/mlx5/cmd.c b/drivers/vfio/pci/mlx5/cmd.c
+> index 04180035a7fe..8e8514f2660f 100644
+> --- a/drivers/vfio/pci/mlx5/cmd.c
+> +++ b/drivers/vfio/pci/mlx5/cmd.c
+> @@ -518,7 +518,7 @@ static int mlx5vf_add_pages(struct page ***page_list, unsigned int npages)
+>  
+>  err:
+>  	for (i = 0; i < done; i++)
+> -		__free_page(*page_list[i]);
+> +		__free_page((*page_list)[i]);
+>  
+>  	kvfree(*page_list);
+>  	*page_list = NULL;
 
-yes
+Someone beat you to it:
+
+https://github.com/awilliam/linux-vfio/commit/f8ffcc01c29e525dbf89bff8b4120466a08f5ce6
+
+Thanks,
+Alex
