@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001093;
-	b=ecyuYzhnVIFzY2V8shGXZjmhRfxR2aJVMEl74HdgdURhsT9WJdeYX4993ZFwri+qW5u2
-	 +EqzbJChNEgg+FIg/TH9oFil5QBXTjFZ8gYHXEWVK3WNViapxnAt84k6KT5hT+eMudm+p
-	 uC0DF8XFG5BfkdmEkUhJvwMoUYOUmaVA8rd7G+ewnwcq2Q3SOul6PomvUTE7F5XL/WEI5
-	 zVAZYjKJWlCSK/7umHe2wyDvWIhGAVlf42P0oK3DK1qbxn2C+EwmRjwNRQDO+rlGhvLpZ
-	 XCJ4Co6bh6y5ycvdgSU7CLOjXgOFPCOY/9fUQap4oXCU+5wpmW90nMuzTWId1OPIreQ==
+	t=1797001560;
+	b=wsdHH/58+NNF7XozpRjc4/ZL6Wybyyp7gqjwBpgAXB+8GtcAA9zwZuv6bxTdJ7IpC2IK
+	 qj6God3IkE1QAnpu53Kt/A2bdrnAPmj1RhRqdQTp/FUP37Xg1E6OX+uLQmcvyHznvVu6d
+	 kTtHd0Afg248xN5ejT4RoEqxuFVzaygUmEdyh5EjmTM0OQSB7Yr57WyctGi+R1WPRUyYq
+	 YbWHlrfrePGyQVFGF76U8W7gCygT7vmyMTahuBfLa8Zv+5DttVf0hJTkAOsu0T0iXbQQa
+	 TeXg7cSG1EMjJnOAzhhPanR3atHh7oRx0LkkhEdtJo2pBT/1keHC1HuAp6+NTdfUzvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001093;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8TaTEJVMW831LZq5YLyCJkuwQgPDpSYbLYTzVLthsSw=;
-	b=HRTu1bd0UGAN9rF3ahYP16jdvMD5nTWc4t0VgiUAeBRaSpNZ4RHfeuAF+pqQkebTgx8Z
-	 3iAIfUTCur9IvjcG9sbWIVie3UakuVX+erjolvM8q3WH5CRDZaG3916wzdNVOuLGFI5S0
-	 BdCRQ8DGSuyRYU6g6Ogfwg2lJon6RSc478+QSUjaJ3GjWClBc1n/LG/1wDv4B7zkEQq8Q
-	 MdEeLyLqSNGbHXpNB6UKie4EvWdkBoAEwPq3omGGiwUdr0t8ntuhx67eTwXMD1pR3U3YX
-	 yNew+ENcJo4ZY/0O7xq46+OU1R59VXDgUTYOENYKYWA+bG/PNcztZKjBIxiCODhN1pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001560;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OgLVXow2K8CgRJsj3/NvSJYqA7LHiAVZ0DrnLg2O9hA=;
+	b=VQgl3QEqAII6+wkp7OG1ahrn9uk6JU4UDgjWjSxpjAUy7IoHS8ldrrbaprBXFNCHDwGV
+	 RKkz+pzvVkuwGMFS7s9YaxjudXoGC+H0Q9q2dr4jbr1mb+jW/kqrXtik0WkTIow+xF1VO
+	 2bCkmPoULUhVIr+siMpzk97g2PUQB7Ao7N/8wo29knZ/8+SA4ChsmDgcfxfW7E7IlXhWt
+	 5Ym5RVFx3rQyngEkcqJhuz7qojlgiW97Fl0Cnph6+L6NwNUTHLVfuyIh9DIwP+3Z9bU+a
+	 CUn6T2TRQfQtCcAPZP/rWoizewTDArqD19YijSKGvFBlrRsQQhi99Pgbwg7ASNRteeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DhfBKPK4;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=htR1lWzM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 876F7606A32F
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 14:58:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 876F7606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5310E606A31D;
+	Fri, 11 Dec 2026 15:06:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=DhfBKPK4
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so9092235e9.2
-        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 06:58:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797001091; x=1797605891; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:from:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8TaTEJVMW831LZq5YLyCJkuwQgPDpSYbLYTzVLthsSw=;
-        b=DhfBKPK4cwXPUmaHo+g85A9srZnfONsQ756I4ioK5jzMMFCDNgtPMhJvHG6NCSY6D6
-         7IP3JYViywcoAwNiWnDbjCHvQhrUKYbL7CeyjboqIN0WUepq8tq9Y9WYBBuOIrs/dAdT
-         dB337n+tMgJO+x3iwkRufGlnM/6XOvpc+UZbwDZIZ5irbXSq//hBAkNNAI8BGmkXsu1+
-         wwIRQjsW2b4xlyX6CuB9M9SAc95B6LMQa7Pp/sqWDPqT+BqWDqwgcc08e3ItbwkOiHe6
-         Ab9pz8W6gK//QVtKDXBC/dllVqQSc+MRy6P9Jn9UMhwkam175PTGye9hGdTXn/uRBCXX
-         X9sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797001091; x=1797605891;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:from:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8TaTEJVMW831LZq5YLyCJkuwQgPDpSYbLYTzVLthsSw=;
-        b=G+T9GxDbphxZpJXUVAXgpYgpqkNrjWhlvHp9vSRcj9hNDpdpLamfy29B/UKyiKkDxN
-         seHbRT6RQEGKucYZHKiIch1X3SD7t5YT4IBYzFwa30nPsgtSdVSI5FkbTyjpoGEBzdbM
-         CXRGgVzP1eIdq+Ug4gNetFKVzJjdyyNEpoyGCApKkPgWhaZ8ChE42UpJFzwasvWC28Zf
-         PcSCansqiWOrNyOAoPhIrhsEdgCWCx9ncSCLCe0+jAzE62U+XVyhCpA1TBGK+qrqiV4O
-         duc0yS4bd87fcorniru7Nt+QXi7lpxvmfOJ8JPgSHsNVMgGwv8nBUa0zv7RRipZRw5I0
-         LzPQ==
-X-Forwarded-Encrypted: i=1; AL+hErEJaRiLXpelhx3z4BAEl+WZ0Js32SI3d5z+aw2eCjr8WBCApoIeD+kNiOXHOWmNZt/ewFc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91uSZnjfR1tU7eOy6ycVKLAagWkVzB/D83sabVJQVWk1Wj0XDy
-	fZWvFG/fxFu2IDzYhWckcUSf88Z2L4lgIkjmy3XeQnWSmDExXw/YqUvkM03eKCUTdtU=
-X-Gm-Gg: AZFdTZcWwMHJ9NOBW+lAOTe1WZD1X7kWc8E7rjA++nir3bW1xpm787YabrbgXAA1xwd
-	4dNGpltZ5d2Cb7jHwvq5nryoXtZINPDa6i3Vu2MjMwHNEATYLGvaa1slOJUrMODOuHUZAjr3njW
-	EHPmKp18KepWj5tjOJt9og5EQOo66lGHx3IXyyLGo0/7ucnz2KM6myv6qnoNjG0CH86efRpzYM3
-	B63aTWoaR1hRvzMm3pHbQj+iJsfrDIHUwxQCGzwe1iOI0Mdl0DLOqkNWHY6AzbDlnPazoRxWuZJ
-	af29LZQXQv8NnQJaY9hyOqB+OmhxOvfU5LmfEKJFpCgkXoCwQACAoQ2qRgJ9zfofV5fOl9nEnEM
-	5OKq1JpIPDDBQAi/pbL8nY4JJK+uSx/dhI8zcVTXzZDNpxKtyWujMU5+SofUn6/oE3Zpl1jMrPw
-	HjdgiFjpOo4akeF5ox2cL62XhqmOPz/6s3wsfj4B80CDqeOEMWzQ8tYsO1QgJAfzUoB26BnDnNO
-	d6TRKf4qRFrspLGD+RH8Mbf9299GXtsIAsbXQAebp96FhjnexyPPg3EoZIOr06f+poGH0OBBodY
-	XwXN/+fyiTyuO+TLwSAadmcAQcjtAPqDx664nip1X6CPawHPMMY=
-X-Received: by 2002:a05:600c:3e16:b0:4a2:133:45e1 with SMTP id 5b1f17b1804b1-4bc27a34069mr56077795e9.24.1797001090917;
-        Fri, 11 Dec 2026 06:58:10 -0800 (PST)
-Received: from [10.20.0.214] (ivokam.ddns.nbis.net. [109.121.139.111])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d7a70sm45466415e9.14.2026.12.11.06.58.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 06:58:10 -0800 (PST)
-Message-ID: <744be9e2-8403-437d-8689-051334753169@suse.com>
-Date: Fri, 11 Dec 2026 16:58:07 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=htR1lWzM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 909481F01562;
+	Fri, 11 Dec 2026 15:05:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797001559;
+	bh=OgLVXow2K8CgRJsj3/NvSJYqA7LHiAVZ0DrnLg2O9hA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=htR1lWzMor6OxuNOntEKCafZ3y2aD8Di4yZw7j6CgLQfXIW4atVnZhOyJ6tH9qSxg
+	 y0uagjofWkr6DeDDO66HXXFHz/lq7XNDshp3gJqwv9md9gawdx+cTcBXPf6HwrPUC3
+	 7sIRi4wqCaJ9cSQ5Xgz3gSM7kBCMp4Eoc1GRwhd5s4cVBHWTWqcCyzlDtiakdUM1vw
+	 oI0LiW1w/9s/Xk+aAH58tlmXJdNsT5cRulcWZwR4Iu6V3+YRI2tpXrIRigEnK6q+a7
+	 /Z25d4G6xerD00iajmxGoVOum84qaZtKOvu4me886kZp0EY4H+EFtnP2argJr5dyf0
+	 kUtHJ3OpLMfOA==
+Message-ID: <sashiko-outbox-263776@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 5/6] KVM: s390: Prevent leak in dat_set_asce_limit()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Claudio Imbrenda" <imbrenda@linux.ibm.com>, kvm@vger.kernel.org
+Cc: linux-s390@vger.kernel.org, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>
+In-Reply-To: <20261211141911.286908-6-imbrenda@linux.ibm.com>
+References: <20261211141911.286908-1-imbrenda@linux.ibm.com>
+ <20261211141911.286908-6-imbrenda@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -92,136 +62,79 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 5/8] KVM: TDX: Report maximum Quote size in TDX
- capabilities
-To: Peter Fang <peter.fang@intel.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- Xu Yilun <yilun.xu@linux.intel.com>, Jason Gunthorpe <jgg@nvidia.com>,
- Tony Lindgren <tony.lindgren@linux.intel.com>, Chao Gao
- <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>, Sohil Mehta <sohil.mehta@intel.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Kishen Maloor <kishen.maloor@intel.com>,
- Elena Reshetova <elena.reshetova@intel.com>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-6-peter.fang@intel.com>
-From: Nikolay Borisov <nik.borisov@suse.com>
-Content-Language: en-US
-Autocrypt: addr=nik.borisov@suse.com; keydata=
- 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
-In-Reply-To: <20261204182022.324230-6-peter.fang@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 15:05:59 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: s390: dat_set_asce_limit() aborts shrink on 2G leaf at
+  GFN 0
+--
 
+commit 5ebe467dd18f51a0fe7ec62d5e2655d9046d25e5
+Author: Claudio Imbrenda <imbrenda@linux.ibm.com>
 
-On 12/4/26 20:18, Peter Fang wrote:
-> Add a "quote_max_size" field to KVM_TDX_CAPABILITIES so userspace knows
-> how big a Quote buffer should be for KVM_TDX_GET_QUOTE.
-> 
-> Quotes can have different size limits. They depend on the signing
-> algorithms and platform configuration. A value of 0 means quoting isn't
-> available in the TDX-Module.
-> 
-> Signed-off-by: Peter Fang <peter.fang@intel.com>
-> ---
-> v3:
->   - New patch.
-> ---
->   arch/x86/include/uapi/asm/kvm.h | 4 +++-
->   arch/x86/kvm/vmx/tdx.c          | 6 ++++++
->   2 files changed, 9 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/x86/include/uapi/asm/kvm.h b/arch/x86/include/uapi/asm/kvm.h
-> index 9326f48c0d377..ee32d5225985f 100644
-> --- a/arch/x86/include/uapi/asm/kvm.h
-> +++ b/arch/x86/include/uapi/asm/kvm.h
-> @@ -1012,7 +1012,9 @@ struct kvm_tdx_capabilities {
->   	__u64 kernel_tdvmcallinfo_1_r12;
->   	__u64 user_tdvmcallinfo_1_r12;
->   
-> -	__u64 reserved[250];
-> +	__u64 quote_max_size;
+KVM: s390: Prevent leak in dat_set_asce_limit()
+
+This commit changes dat_set_asce_limit() to locate and detach the new
+top-level DAT table before recursively freeing the old tree when shrinking
+the address space, and removes the -ENOMEM retry loop from
+gmap_set_limit().
+
+> diff --git a/arch/s390/kvm/gmap/dat.c b/arch/s390/kvm/gmap/dat.c
+> index c3cef509a7dce..9fc5c85eb1092 100644
+> --- a/arch/s390/kvm/gmap/dat.c
+> +++ b/arch/s390/kvm/gmap/dat.c
+> @@ -102,32 +102,66 @@ void dat_free_level(struct crst_table *table, bool =
+owns_ptes)
+[ ... ]
+>  int dat_set_asce_limit(struct kvm_s390_mmu_cache *mc, union asce *asce, =
+int newtype)
+>  {
+>  	struct crst_table *table;
+> -	union crste crste;
+> =20
+> -	while (asce->dt > newtype) {
+> +	if (asce->dt > newtype) {
+> +		union crste *crstep, *dummy_crstep;
+> +		union pte *dummy_ptep;
+> +		int rc;
 > +
-> +	__u64 reserved[249];
->   
->   	/* Configurable CPUID bits for userspace */
->   	struct kvm_cpuid2 cpuid;
-> diff --git a/arch/x86/kvm/vmx/tdx.c b/arch/x86/kvm/vmx/tdx.c
-> index 704a267e9f8be..5118498a3f351 100644
-> --- a/arch/x86/kvm/vmx/tdx.c
-> +++ b/arch/x86/kvm/vmx/tdx.c
-> @@ -189,6 +189,8 @@ static void td_init_cpuid_entry2(struct kvm_cpuid_entry2 *entry, unsigned char i
->   static int init_kvm_tdx_caps(const struct tdx_sys_info_td_conf *td_conf,
->   			     struct kvm_tdx_capabilities *caps)
->   {
-> +	u16 quoting_sessions, quoting_threads;
-> +	u32 quoting_max_size;
->   	int i;
->   
->   	caps->supported_attrs = tdx_get_supported_attrs(td_conf);
-> @@ -207,6 +209,10 @@ static int init_kvm_tdx_caps(const struct tdx_sys_info_td_conf *td_conf,
->   	for (i = 0; i < td_conf->num_cpuid_config; i++)
->   		td_init_cpuid_entry2(&caps->cpuid.entries[i], i);
->   
-> +	if (tdx_quoting_enabled(&quoting_max_size, &quoting_sessions,
-> +				&quoting_threads))
-> +		caps->quote_max_size = quoting_max_size;
+> +		/* get current topmost table; will be recursively freed at the end */
+>  		table =3D dereference_asce(*asce);
+> -		crste =3D table->crstes[0];
+> -		if (crste.h.fc)
+> +		/* get the crste pointing to what will become the new topmost table */
+> +		rc =3D dat_entry_walk(mc, 0, *asce, DAT_WALK_IGN_HOLES | DAT_WALK_LEAF=
+_ALLOC,
+> +				    newtype + 1, &crstep, &dummy_ptep);
+> +		if (rc)
+> +			return rc;
+> +		/* if it's a big entry, abort and return success; should not happen */
+> +		if (crste_leaf(*crstep))
+>  			return 0;
 
-Those 3 members really start to look as if they have to be cached in 
-tdx_sys_info in a sub-struct, similarly to how the rest of the config is 
-done?
+[Severity: Medium]
+Can this early return on crste_leaf(*crstep) leave asce->dt completely
+unshrunk when a 2GB hugepage is mapped at GFN 0?
 
-> +
->   	return 0;
->   }
->   
+With KVM_CAP_S390_HPAGE_2G enabled and a 2GB hugetlb memslot at GPA 0,
+userspace can fault in GPA 0 via VM-level KVM_S390_MEM_OP before creating
+any vCPUs (kvm_s390_vm_mem_op_abs() -> kvm_s390_faultin_gfn() ->
+gmap_link()), installing a 2GB leaf CRSTE at TABLE_TYPE_REGION3.
 
+A subsequent KVM_S390_VM_MEM_LIMIT_SIZE call for 2GB (TABLE_TYPE_SEGMENT)
+is allowed while kvm->created_vcpus is 0.  Unlike the previous per-level
+loop, which at least shrank REGION1/REGION2 down to ASCE_TYPE_REGION3,
+walking directly to newtype + 1 returns 0 with zero levels shrunk.
+
+That leaves upper and sibling DAT tables allocated until VM teardown.  It
+also breaks limit enforcement: kvm_s390_set_mem_control() does not update
+kvm->arch.mem_limit, so s390_kvm_mmu_prepare_memory_region() relies on
+asce_contains_gfn() and will accept later memslots beyond 2GB.
+
+Should dat_set_asce_limit() split the 2GB leaf (e.g. with DAT_WALK_SPLIT)
+or return an error instead of silently returning 0 without shrinking?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211141911.2869=
+08-1-imbrenda@linux.ibm.com?part=3D5
