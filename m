@@ -1,65 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994738;
-	b=CWp0Cr/HEF9pZ5m6pD3RmF5CG0R8jckvZ7l7m+i8wGEedlxKs3zOsG7FKC5bVzg6P3vE
-	 xdTj1L9K3nnRhLOwOTNClA+pONfvZvyDh6ljh45s2Xl3y//1WbkG7wHaiGlxqEfP/v7bK
-	 s+Sp+qcxJeZllfQy56dQ7NgxUnu8QaBUnRH25BHD6yLMk+iLGGo4zIgr/6/yU1030rKFr
-	 OOS4Rx2PVD1r0/FanaSAT/tQ9EbbwRsRE0H9nArIdFS6EdKIi+qXp0i+veNioSCmP0wvx
-	 AAfaDB9qcnm4JymfmhE6izaRmCkSLUZ6IuRRAc4pKlMRDWE978RoHOImgiRjAoYTWTQ==
+	t=1796994849;
+	b=kAjsuN7b3R6tOV5xQ084d1D+OUsnzttkMrBN9e92h6FR5j8V4omfge8PxvqTxiHQxNii
+	 2PDfXUGiyCcFO5XmxeoUAU4IxZe3vWreuoGTv3OPOAMX8S+0SZX/+XtNf7ZqhNXd9tAzj
+	 L/aMRx6DdaiQW/BIr7aA4rwL1bpgFwOXetS3VKFxRyfc5MJdMspGlbeQXagxfERuz4Xzf
+	 q0wTAxfsY9V5LWji9qW9VNYmaZghpxsmfbo+5JYZ3BITPq7+/sqSRAO5nrAExS8iWXNJJ
+	 uB8osR8b1eBOpY4ZBMt9E+8IXTAYlh1L6WG5LCgUgtYwTplF+OU5iiMTbMgcrHNuR4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994738;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-SA-Exim-Connect-IP:
-	 X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=NJyJHSw8b1VIJjIxeu73RYGD68nq9fhesr58616vktY=;
-	b=q0zgqtxpmRvgiKDyjiRNdmZigVUyjsFvUz447+DDgW8konHRrGz5TVNtK0tqKqb4go4V
-	 vvT6ZOi0KaIf8zOA51NOSrYu2epkWuBGxvunjs74JGnlZIa9TvUZ1ZfkYrlR+h90Z6ibo
-	 PKB8qrh0nb5wg/RyiWRL4YvdRcMFWMKhrnTopWOzsiKLuhso/90VZSCliqte2jR4cId8S
-	 Wfy6SdgbVdNzmkmVgZRx0QVg32EEs07By6w4oLVdHcIojrVfP2IFyqLiQroNURhpGC7Sq
-	 /bmacUcoVVlYz0H9fg3evfxYtmSm09Qu/JYDIQXFFvJ+zBaJFRlWixTjldYZRwQnKxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994849;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dcAMMDrmFXP4w8qYh44UnV+K9o42nmGuJSETmSgHs/w=;
+	b=3tHcSsTJSnl9SZOQSdrnlqCgcwZOAgsVro2ndTJTsAyxKoLwQVSSLd6lKEwtdP9FZ/g/
+	 KHMnDSFIxb+Ub3IcuEFIejhUPdRENfUobtd1n6PrTF6LFUsdQG7YADSiKo6NSPaE/mXC+
+	 lSmXgKZ2cIzbKdRF+P/Hqh6186VSF/P6gug1VJ1kO6QRtLhLrc3StWQEmnDURoB7iGDEE
+	 9yGpzJ14ZqL02ruBnKZl1IXHeAJkXthjy+CXnKLI/O0Gq2Ahb/yopMRJIht/DLaOALj6e
+	 iaSPPQ9GpKbu9ZIK0dllcgFn0zgMTwP5YuNhYUiuzskRhWMfLjMgE908R2npNLlKJTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnbNPPDe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CHtgjieu;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35D7606A31D;
-	Fri, 11 Dec 2026 13:12:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8599D606A31D;
+	Fri, 11 Dec 2026 13:14:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8599D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnbNPPDe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80B9B1F0092B;
-	Fri, 11 Dec 2026 13:12:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994737;
-	bh=NJyJHSw8b1VIJjIxeu73RYGD68nq9fhesr58616vktY=;
-	h=From:To:Cc:Subject:Date;
-	b=HnbNPPDe1ZC/w8i4RxX9u+uDEvNYI3B9YKo4jhVHuyLAwgsqC4JJrW42Z6ggrU5yi
-	 p/acZriixAZ2DQ0pf8XOkPQYOGga2y3etd9BFyUHdBb3D+skVeF2zOLZHly4fCVtQt
-	 XCsGiPHzsC2iFTTzbdJTvIEVfY+BjR3P7NSL9WqwKg2lcfEE1KMlVOe0uOL/BfdyZy
-	 vKVWI1tM4rodLvzxMlHj27OO92SAcbf4bJ//bgFEMO/wWHq3wKniDF+Z4VkwUUT36F
-	 D+sl/WZREP7pptfb3A4dgTHmf5gqqjPkurTKj11JSrpYSlLm+bZnIl/MFeGLg+mQsH
-	 Ht3BFwkKHTjEw==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xc0Q3-0000000A7nX-1ThQ;
-	Fri, 11 Dec 2026 13:12:15 +0000
-From: Marc Zyngier <maz@kernel.org>
-To: kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: Steffen Eiden <seiden@linux.ibm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Subject: [PATCH] KVM: arm64: selftests: Don't test invalid values for NV's view of ID_AA64DFR0_EL1.DoubleLock
-Date: Fri, 11 Dec 2026 13:12:12 +0000
-Message-ID: <20261211131212.2774048-1-maz@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CHtgjieu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796994849; x=1828530849;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dcAMMDrmFXP4w8qYh44UnV+K9o42nmGuJSETmSgHs/w=;
+  b=CHtgjieu8UFFxGcHjPEPzQwH0fwCjgp1MdK/bshLECZ3yFj+/F6VwA69
+   fyza643oPxghroNDpPKBuizRO7LkJ7GfCqZfQjFXl8ivr6JTNPIKZSduV
+   pfhFt1gsMCZJRFciShyXEDDjrR/HwuPqpoNUK/Kq0mvVoKa8oCd8d6f4v
+   C7R+FdEaMuscpf6WoXyzWTOeMf5RMnGuEX4KJcCszYSmbn2ZE4V6DXPB2
+   +JVga3NVMFO44tzKLVC46CualvPZnrwWYUvly/q6ZJbWR/fs7CapCRIv7
+   vk1KbPxn5wGPkvK4jt+lJgcbopnkAxjjSfIPKbXreVBm6CE2tzhtOVvuO
+   g==;
+X-CSE-ConnectionGUID: lbLsq86FQsSP3IkLHrvEfg==
+X-CSE-MsgGUID: gX/4DYOtTyy78aMsXE0APQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6030632"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="6030632"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 05:13:57 -0800
+X-CSE-ConnectionGUID: nfvkCNEjQ2y1JcxU9g8scA==
+X-CSE-MsgGUID: llf5RWzwTLWdCR5Ly97M0g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16270233"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa006.fm.intel.com with ESMTP; 11 Dec 2026 05:13:53 -0800
+Date: Fri, 11 Dec 2026 21:01:41 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: "Tian, Kevin" <kevin.tian@intel.com>
+Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
+	"Yao, Jiewen" <jiewen.yao@intel.com>,
+	"Reshetova, Elena" <elena.reshetova@intel.com>,
+	"kas@kernel.org" <kas@kernel.org>,
+	"seanjc@google.com" <seanjc@google.com>,
+	"Xu, Yilun" <yilun.xu@intel.com>,
+	"pbonzini@redhat.com" <pbonzini@redhat.com>,
+	"jgg@nvidia.com" <jgg@nvidia.com>,
+	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
+	"Fang, Peter" <peter.fang@intel.com>,
+	"Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
+	"Gao, Chao" <chao.gao@intel.com>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"x86@kernel.org" <x86@kernel.org>
+Subject: Re: [RFC] CoCo: Use MMIO-based protocols (instead of vmcalls) for
+ guest-host talk
+Message-ID: <axv0NUofjLHxR8Bj@yilunxu-OptiPlex-7050>
+References: <axJscptf4J1BxIF7@yilunxu-OptiPlex-7050>
+ <9bcbfbf77489cfc06976decf7abf8d12f592ae57.camel@intel.com>
+ <CO1PR11MB4835CF246F3958A6B5AE7A1E8C532@CO1PR11MB4835.namprd11.prod.outlook.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -69,148 +97,134 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, fuad.tabba@linux.dev
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CO1PR11MB4835CF246F3958A6B5AE7A1E8C532@CO1PR11MB4835.namprd11.prod.outlook.com>
 
-Since 49da9872a6a6f ("KVM: arm64: nv: Don't erroneously claim
-FEAT_DoubleLock for NV VMs"), we accept userspace claiming that
-FEAT_DoubleLock is implemented even if we don't support it with NV
-(and blindly ignore the invalid value write).
+On Fri, Dec 11, 2026 at 02:33:33AM +0000, Tian, Kevin wrote:
+> > From: Edgecombe, Rick P <rick.p.edgecombe@intel.com>
+> > Sent: Thursday, December 10, 2026 1:46 AM
+> > 
+> > On Fri, 2026-12-04 at 15:32 +0800, Xu Yilun wrote:
+> > > Hi all,
+> > >
+> > > This is to discuss the use of MMIO-based protocols for generic guest-host
+> > > communication, e.g., getting a TSM report, delivering TDISP requests...
+> > >
+> > > Note this is not formal proposals that have been agreed internally, just
+> > > to start the conversation and gather feedback.
+> > 
+> > We briefly discussed this thread at PUCK. I suggested that we investigated
+> > this
+> > and I was surprised but didn't see an advantage. Sean said he was "resigned".
+> > So
+> > I think we can close this if we all agree on this thread.
+> > 
+> > But one lingering doubt I have is, should we expect the SNP exits to be like we
+> > expect? If there is going to be some SNP userspace exit already we can share,
+> > changing to MMIO may be worse. And given that it is mostly GPA based
+> > already
+> > there is not much left to tweak. But I wonder if we could get some idea from
+> > the
+> > SNP folks what they expect.
+> > 
+> > What do you all think?
+> 
+> [1] says SNP defines two exit reasons in current implementation:
+> 
+> "
+> 1) TDI operation: the host executes on the guest behalf:
+> - TDI bind/unbind to/from the SNP VM in the PSP;
+> - TDI start/stop which translates to TDISP interface start/stop.
+> 
+> 2) TIO guest request for an encrypted communication channel between
+> the SNP VM and the PSP, it follows the existing Extended Guest Request
+> pattern to read device evidence:
+> - get TDI status;
+> - validate MMIO ranges (a variant of the PVALIDATE instruction for
+>   MMIO RMPs);
+> - configure sDTE (a secure IOMMU descriptor).
+> "
+> 
+> I'm not sure why the two have to been separated. 1) has exact same match
+> to TDX as it's all about the tdisp state machine. some of 2) e.g. get TDI status
+> is general too.
+> 
+> Not sure whether any specific trick in 2) prevents it from sharing with TDX
+> (plus some vendor extended ops)
+> 
+> [1] https://lore.kernel.org/all/20260916115159.1938195-15-aik@amd.com/
 
-As a result, set_id_regs fails at the very first hurdle, once more
-proving that *nobody* runs these tests for real.
+Previously there are already SVM_VMGEXIT_GUEST_REQUEST &
+SVM_VMGEXIT_EXT_GUEST_REQUEST, but most of the commands of these kinds
+are directly passed to firmware driver, no generic GUEST_REQUEST KVM
+exit ABI.
 
-Nonetheless, and in anticipation of even more brokenness, let's
-create differenciated check-lists for EL1 and EL2, and exclude
-ID_AA64DFR0_EL1.DoubleLock from the EL2 list.
+Only the tsm report request (SNP_MSG_REPORT_REQ) has a dedicated exit
+ABI:
 
-Similarly, ID_DFR0_EL1 is dropped from the EL2 testing, as we are
-not in the parallel universe where AArch32 and NV actually coexist.
+  /* KVM_EXIT_SNP_REQ_CERTS */
+  struct kvm_exit_snp_req_certs {
+	__u64 gpa;
+	__u64 npages;
+	__u64 ret;
+  };
 
-Signed-off-by: Marc Zyngier <maz@kernel.org>
----
- .../testing/selftests/kvm/arm64/set_id_regs.c | 49 ++++++++++++++++---
- 1 file changed, 43 insertions(+), 6 deletions(-)
+[2] shows SNP TIO is trying to add a new ABI to shuttle vmgexit to
+userspace. Note this is not on recent public mail list yet, may not be
+the finally intent.
 
-diff --git a/tools/testing/selftests/kvm/arm64/set_id_regs.c b/tools/testing/selftests/kvm/arm64/set_id_regs.c
-index 1d2cc25cb3f4c..2d153c8e251ed 100644
---- a/tools/testing/selftests/kvm/arm64/set_id_regs.c
-+++ b/tools/testing/selftests/kvm/arm64/set_id_regs.c
-@@ -84,6 +84,17 @@ static const struct reg_ftr_bits ftr_id_aa64dfr0_el1[] = {
- 	REG_FTR_END,
- };
- 
-+/*
-+ * The NV handling of this register accepts an invalid value for
-+ * DoubleLock, as per 49da9872a6a6fa. Don't test this field.
-+ */
-+static const struct reg_ftr_bits ftr_id_aa64dfr0_el1_nv[] = {
-+	REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64DFR0_EL1, WRPs, 0),
-+	S_REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64DFR0_EL1, PMUVer, 0),
-+	REG_FTR_BITS(FTR_LOWER_SAFE, ID_AA64DFR0_EL1, DebugVer, ID_AA64DFR0_EL1_DebugVer_IMP),
-+	REG_FTR_END,
-+};
-+
- static const struct reg_ftr_bits ftr_id_dfr0_el1[] = {
- 	S_REG_FTR_BITS(FTR_LOWER_SAFE, ID_DFR0_EL1, PerfMon, ID_DFR0_EL1_PerfMon_PMUv3),
- 	REG_FTR_BITS(FTR_LOWER_SAFE, ID_DFR0_EL1, CopDbg, ID_DFR0_EL1_CopDbg_Armv8),
-@@ -232,7 +243,7 @@ static const struct reg_ftr_bits ftr_id_aa64zfr0_el1[] = {
- 		.ftr_bits = &((table)[0]),	\
- 	}
- 
--static struct test_feature_reg test_regs[] = {
-+static struct test_feature_reg test_regs_el1[] = {
- 	TEST_REG(SYS_ID_AA64DFR0_EL1, ftr_id_aa64dfr0_el1),
- 	TEST_REG(SYS_ID_DFR0_EL1, ftr_id_dfr0_el1),
- 	TEST_REG(SYS_ID_AA64ISAR0_EL1, ftr_id_aa64isar0_el1),
-@@ -248,6 +259,24 @@ static struct test_feature_reg test_regs[] = {
- 	TEST_REG(SYS_ID_AA64ZFR0_EL1, ftr_id_aa64zfr0_el1),
- };
- 
-+static struct test_feature_reg test_regs_el2[] = {
-+	TEST_REG(SYS_ID_AA64DFR0_EL1, ftr_id_aa64dfr0_el1_nv),
-+	TEST_REG(SYS_ID_AA64ISAR0_EL1, ftr_id_aa64isar0_el1),
-+	TEST_REG(SYS_ID_AA64ISAR1_EL1, ftr_id_aa64isar1_el1),
-+	TEST_REG(SYS_ID_AA64ISAR2_EL1, ftr_id_aa64isar2_el1),
-+	TEST_REG(SYS_ID_AA64ISAR3_EL1, ftr_id_aa64isar3_el1),
-+	TEST_REG(SYS_ID_AA64PFR0_EL1, ftr_id_aa64pfr0_el1),
-+	TEST_REG(SYS_ID_AA64PFR1_EL1, ftr_id_aa64pfr1_el1),
-+	TEST_REG(SYS_ID_AA64MMFR0_EL1, ftr_id_aa64mmfr0_el1),
-+	TEST_REG(SYS_ID_AA64MMFR1_EL1, ftr_id_aa64mmfr1_el1),
-+	TEST_REG(SYS_ID_AA64MMFR2_EL1, ftr_id_aa64mmfr2_el1),
-+	TEST_REG(SYS_ID_AA64MMFR3_EL1, ftr_id_aa64mmfr3_el1),
-+	TEST_REG(SYS_ID_AA64ZFR0_EL1, ftr_id_aa64zfr0_el1),
-+};
-+
-+static struct test_feature_reg *test_regs;
-+static int nregs;
-+
- #define GUEST_REG_SYNC(id) GUEST_SYNC_ARGS(0, id, read_sysreg_s(id), 0, 0);
- 
- static void guest_code(void)
-@@ -457,7 +486,7 @@ static void test_vm_ftr_id_regs(struct kvm_vcpu *vcpu, bool aarch64_only)
- 	memset(range.reserved, 0, sizeof(range.reserved));
- 	vm_ioctl(vcpu->vm, KVM_ARM_GET_REG_WRITABLE_MASKS, &range);
- 
--	for (int i = 0; i < ARRAY_SIZE(test_regs); i++) {
-+	for (int i = 0; i < nregs; i++) {
- 		const struct reg_ftr_bits *ftr_bits = test_regs[i].ftr_bits;
- 		u32 reg_id = test_regs[i].reg;
- 		u64 reg = KVM_ARM64_SYS_REG(reg_id);
-@@ -649,7 +678,7 @@ static u64 reset_mutable_bits(u32 id, u64 val)
- {
- 	struct test_feature_reg *reg = NULL;
- 
--	for (int i = 0; i < ARRAY_SIZE(test_regs); i++) {
-+	for (int i = 0; i < nregs; i++) {
- 		if (test_regs[i].reg == id) {
- 			reg = &test_regs[i];
- 			break;
-@@ -791,7 +820,7 @@ static void test_reset_preserves_id_regs(struct kvm_vcpu *vcpu)
- 	 */
- 	aarch64_vcpu_setup(vcpu, NULL);
- 
--	for (int i = 0; i < ARRAY_SIZE(test_regs); i++)
-+	for (int i = 0; i < nregs; i++)
- 		test_assert_id_reg_unchanged(vcpu, test_regs[i].reg);
- 
- 	test_assert_id_reg_unchanged(vcpu, SYS_MPIDR_EL1);
-@@ -855,7 +884,7 @@ static void test_idreg_frozen_after_failed_run(void)
- 	 * finalization, so that a rejection means the registers are final
- 	 * rather than the value being invalid.
- 	 */
--	for (int i = 0; i < ARRAY_SIZE(test_regs); i++) {
-+	for (int i = 0; i < nregs; i++) {
- 		const struct reg_ftr_bits *ftr_bits = test_regs[i].ftr_bits;
- 		u32 reg_id = test_regs[i].reg;
- 		u64 reg = KVM_ARM64_SYS_REG(reg_id);
-@@ -934,6 +963,14 @@ int main(void)
- 	vcpu = vm_vcpu_add(vm, 0, guest_code);
- 	kvm_arch_vm_finalize_vcpus(vm);
- 
-+	if (vm_supports_el2(vm)) {
-+		test_regs = test_regs_el2;
-+		nregs = ARRAY_SIZE(test_regs_el2);
-+	} else {
-+		test_regs = test_regs_el1;
-+		nregs = ARRAY_SIZE(test_regs_el1);
-+	}
-+
- 	/* Check for AARCH64 only system */
- 	val = vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64PFR0_EL1));
- 	el0 = FIELD_GET(ID_AA64PFR0_EL1_EL0, val);
-@@ -942,7 +979,7 @@ int main(void)
- 	ksft_print_header();
- 
- 	test_cnt = 4 + MPAM_IDREG_TEST + MTE_IDREG_TEST;
--	for (i = 0; i < ARRAY_SIZE(test_regs); i++)
-+	for (i = 0; i < nregs; i++)
- 		for (j = 0; test_regs[i].ftr_bits[j].type != FTR_END; j++)
- 			test_cnt++;
- 
--- 
-2.47.3
+TIO_OP_BIND/UNBIND/RUN/STOP implements the TDISP state transition,
+TIO_REQ_XXX_/CERTS/MEAS/REPORT implements the evidence collection.
+These are the common needs for Trusted I/O.
+
+TDISP state transition ABIs have no shared data pages to exchange.
+Evidence collection has data pages.
+
+I think if we want a unified passthrough mechanism same as MMIO, we
+should not have so many exit reasons/op_code/types/flags. We should
+embed all these bifurcations in data pages.
+
+
+struct kvm_user_vmgexit {
+#define KVM_USER_VMGEXIT_TIO_REQ	4
+#define KVM_USER_VMGEXIT_TIO_OP	5
+	__u32 type; /* KVM_USER_VMGEXIT_* type */
+	union {
+		struct {
+			__u32 guest_rid;	/* in */
+			__u16 ret;		/* out */
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_STATE	BIT(0)
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_CERTS	BIT(1)
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_MEAS	BIT(2)
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_PARAM_REPORT	BIT(3)
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_MMIO_VALIDATE	BIT(4)
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_MMIO_CONFIG	BIT(5)
+#define KVM_USER_VMGEXIT_TIO_REQ_FLAG_SDTE_VALIDATE	BIT(6)
+			__u8  flags;		/* in */
+			__u8  tdi_status;	/* out */
+			__u64 data_gpa;		/* in */
+			__u64 data_npages;	/* in/out */
+			__u64 req_spa;		/* in */
+			__u64 rsp_spa;		/* in */
+			__u64 gpa;		/* MMIO or vTOM */
+			__s32 fw_err;		/* out */
+		} tio_req;
+
+#define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_BIND	0
+#define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_UNBIND	1
+#define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_RUN	2
+#define KVM_USER_SVM_VMGEXIT_SEV_TIO_OP_STOP	3
+		struct {
+			__u32 guest_rid;	/* in */
+			__u8 op;		/* in: SEV_TIO_OP_ */
+			__u8 reserved[3];
+			__s32 fw_err;		/* out */
+			__s32 reserved2;
+			__u64 fw_tdi_id;	/* out */
+		} tio_op;
+	};
+} __packed;
+
+[2] https://github.com/AMDESE/linux-kvm/commit/07fb82367304fdfa438171aa18fc33bcc1d04d1b
 
