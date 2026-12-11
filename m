@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013381;
-	b=Gjm80fobH4x5LRZw9iXFwYOy+DhWkrtZq/7A+j2lOMGAFYNVP+2hjAaRvgTg0cMmedCf
-	 dCXxyNhEcTAEPONYONgXF2Au5ixGXtOyG1zu9XxOtUrb+P0GTgNN8BNNZKbQeDBPE9PYw
-	 YWnzteLSSQNQK18rxuvrja2vEO6/yesmDuRpTqlS4VfNIzDCTjNfbYSpDvLF0Sm6DvBNK
-	 RiqaLpMdGL0kjwt2UKWntwkFFEbnHAQNeFJruGFTVPDLhTPQP89xO1Qd38w36rJr/HKVQ
-	 9Cz5WDtnPRqTGIusBfgcRbKuBSnY2DlSoS8c0RAQmkUfgdY2KYLVN3jKAvbhu3n4DpQ==
+	t=1797013386;
+	b=gtOXihlrFfPpdAg/300zFwuRQWprlF0sosXZmkAYqJRRIPZebq+d1OLxdp4cm+eC4TKE
+	 WCIfAcz8AgjQ/LcgHBeAGiW46hifDDtlRQuhr3b96tdqUJR92/d2vSGrtcNFXv+HEoOh/
+	 rZmoQSQFXKbo7fQ8hcZ1sy0LK+cUfMHZCc6W9VjHGXa9Y6YiRK19MMbkZimtFsmhhCpZ2
+	 X/NMWIkAk6DOoU825/dsIMT2WgEB7nwHgrfBoqzy8qNL4bTa8n2luu5Ijwl+wcfkSbt0v
+	 e2iS3su8nUj7sBsK3a1G/g+oSgHrZ0hUAfcCLL37Y451LnB7wxnCGYXRP3Qwd3iErzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013386;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=pw3oynXMXgmDkeqW5VerzjAztQMfLYNjaijovbpwRpA=;
-	b=GJyXWXol0mrRXkC9wqsbirrQrlVSXwiwg+PUZ7yzOB4AvAO0zGOg01uMIWwxuJPyn6cc
-	 fOwDwikR40LaO+IdnrY7S+OKW9vyEaCfGEYZ94ERsJPtdfsjLlQ8xQ6U1v9cXTizV/3Jx
-	 bF9jP2oCnQn7wG2hYm16aQqf8eTrY5l7//k5AFOfKY4zR6nEz1fkMss50OoCOFCiURubT
-	 98QII5NzsyjaPYGvwas0XuR36C4Glm4pDiRRgmvLlUwwvK2ef7tO3nL4qdN2m+SLceskl
-	 V8/Vsoo44QfBBihsgPncJbh8m+9vCPCig0WpxoIeF5hYg+Z+V9qXc7BZjBAnbcPuCZw==
+	bh=Cx+YsXJqm1xSZ6SvHNJ2vm4brv+mOk32uMgvVasgqGk=;
+	b=FN1ql/7wYYQ2WLhhnREZrDHVeEQhgW3BBz4uguCFIloGTgA7M3IXwrVwvXgLm0swrSdb
+	 7ze6I6uVLn8RVIZfK2J2BT2gDCM6nmahVdmQ08bbarzfuI2SA0GHXcgzGiNlH2RNIZ4Wg
+	 vwPHJvWPj0dAqPilC01RdOke+7pGvY0TZNZOXb1A2oKCGM3vdGzvylT14qUYz+ixEQyy/
+	 6vNYAsg3FwBu5/tcqIbnV4GPibMcvY5yyChaWRJDVhSpzDUtBipXJZsMJcZt6aboZEGDn
+	 etyAqkT1r/hUF82Aqemn8TQAyL2MGMa1cUbxk+zetsYZaikM4oJC4RwG3s2HWhY/XjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KJU36Y1J;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BPB2n1Ek;
+	arc=none smtp.remote-ip=209.85.160.70
+Received: from mail-oa1-f70.google.com (mail-oa1-f70.google.com [209.85.160.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5DE3606C7B4
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 18:23:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5DE3606C7B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B284D606D578
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 18:23:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B284D606D578
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KJU36Y1J
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4c734afb8deso1705383b6e.1
-        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 10:23:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BPB2n1Ek
+Received: by mail-oa1-f70.google.com with SMTP id 586e51a60fabf-4b6c84feb67so836517fac.2
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 10:23:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797013380; x=1797618180; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797013384; x=1797618184; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pw3oynXMXgmDkeqW5VerzjAztQMfLYNjaijovbpwRpA=;
-        b=KJU36Y1JSHUaOu4+mm0EmLkvJBBMAtEQP8QLJWfucAMeO9U/S5hlivlq30n1e654Ys
-         ZrVMPxWct8pzeY3Ij4DFUcahFIGT7De+I77IU9rU0czDVFh4Ezq5O+xCPOTUv9xOqJDd
-         iFlY+a2lr2nuN4hoGXtx7jLaq7Keltd+QoPnnWMdK7dI1yQJBQnuc2tMhCk1a8bM0mFM
-         jpJwtmD7QqvNpQ6rrVhAb27orGcnj0nB7r3HnTbPUmgTe8fNDEDunNKY17b5n4D6wpN7
-         O2zTCyVlQFPDwPsPWM8Fl6RpDUEH893kwQeF/yP/XySh8W4ZDmkceWk4pKmAzmx5DvUv
-         HmlA==
+        bh=Cx+YsXJqm1xSZ6SvHNJ2vm4brv+mOk32uMgvVasgqGk=;
+        b=BPB2n1EkWKVTl/v/CrrwoK4N+ImBCFzrywJya0n1t/YjZ6M72lBJAz6ZJHIQeilu2u
+         DoU640vxm5n/FIZiYx/ZFv7sMlo0E5R+3wqhMlbYFHYV2nmOSI6CQt+HAN1QdX+wq5rC
+         6RtimoKVCoFxhY0FbS3mTa4/xx3PWXt9zSjoA5RWssLqnkYFP9q+Te+0ylEExTnZsO8K
+         sk6qvkigBfAsFpkffNWBKBvtxXvOUnml3wZmMvEm6USg8Ew9/2+Q+Onq7cgiUeD84eXR
+         WhryEuoQSV2w4iVFYK8sxoeDOb67rbzL6qkEwzvgEPgXQW66vlLww/WLFPUldhmd/C2P
+         255A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797013380; x=1797618180;
+        d=1e100.net; s=20260707; t=1797013384; x=1797618184;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pw3oynXMXgmDkeqW5VerzjAztQMfLYNjaijovbpwRpA=;
-        b=T2c5fJKimpMlAtZhz1s5wGB65VfGMpBSUTBocCsKptB1NDZ+fW5pz389abcSKOs7E8
-         f1Qw8MHfy3pSZtq4TYpXs38r7IBjtCOGIFqIOqUfkS285BlvUnGsnree3fjVewUb77kP
-         JH2gVl3ZqZvCl47s96NSsem16TNncBJi8gXyVZxFJZRrWpbi0wdKq8UamBtA8fF4qT2z
-         BicxcgvafYhzikCSjE/UCM344zG1PfeoZLw4xZMxjGaujpiuaJdlsKaRPocFEGMLUKUX
-         44DgGA9O/9S/pIE7qDAKAvMRsOmXylIJbJvRFDMzcOMlDKBjFrzc1K7FQBu2Obxacz2d
-         yfBw==
-X-Forwarded-Encrypted: i=1; AL+hErGahMgwBOCJ0+nzZLZ+vdBar8RmsbyuNpSK4L1nt5KSQlxr6wffKe42T+G/ex+oUxfhcoA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9pvdVPjyyBQaI5GwvP67tZ/Kjovoc3XzhYos8wb7v1mp12Pynb
-	q2yGlDFcqH27I+2XdzXOwLX4mNQ2AhAUpxbYphqr7lkkKJyn9SO1c9BDChRErtTG+c04r27cLR3
-	Xt189TGqYH82CriesngQyzzKmbg==
-X-Received: from iobbk17.prod.google.com ([2002:a05:6602:4011:b0:9c4:b80b:7605])
+        bh=Cx+YsXJqm1xSZ6SvHNJ2vm4brv+mOk32uMgvVasgqGk=;
+        b=Uvlcy/Jasr/Bc1ZAVSc41TDEZNBKC/cRgS57CnLjFRXETUvq8brOeOzP1K7bAKgkW1
+         iyLrtfvbezSvjwmhMtmOA3DixqoQJgCQEMd3bi1FJbJQTnQQLBbTo1sAExNf0rJSvaNc
+         RrldCyl+l4fWFZP/UPAjYXYl0Z6Gz8xqaimtmp2ZrJOZZyOD7K35veNY61LjmgrmP+6x
+         oVx8iE3H+tGSF358/PXpfnJ6k02h93AjoSzeJf0YFWJU4Y4tD+pHAG/vSjGtS/16AkdQ
+         mhDZlaFp+4wTpg0JoiP7W7ww70p7+aH9Wsqq5QyDx7rAW5AYNlwcp3PNMk9x/cZhfJQo
+         k3VQ==
+X-Forwarded-Encrypted: i=1; AL+hErFLImmXWGbQGhu4w1znMrtAlDPW0UXI5nkmclFaVjesnBwqVfY8l1duPdzsoV08gEf4CqI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+kGyWZxIQrCLm4xmvtT06g+FdrU2V4f7phEDg7t3iBhQhmp5FU
+	FC5EswtnZBdH9EixRqIsht7Dm7OZ5vK+UQ4H74A2W2q4WPbdu2cz8XcSYYKk5Q6rkM2HgBNuZu+
+	lwMDrdv0cDOaSElCXG9E9QWBMKg==
+X-Received: from ioof4.prod.google.com ([2002:a5d:8264:0:b0:9ce:2f72:b1ea])
  (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:6509:b0:57e:6f22:6430 with SMTP id 5614622812f47-57fc5eb5dc5mr4125049b6e.3.1797013379487;
- Fri, 11 Dec 2026 10:22:59 -0800 (PST)
-Date: Fri, 11 Dec 2026 18:22:24 +0000
+ 2002:a05:6808:14d1:b0:4ef:2584:78a3 with SMTP id 5614622812f47-57fc62a02e0mr4642653b6e.52.1797013384459;
+ Fri, 11 Dec 2026 10:23:04 -0800 (PST)
+Date: Fri, 11 Dec 2026 18:22:26 +0000
 In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211182238.2460233-18-coltonlewis@google.com>
-Subject: [PATCH v11 17/31] perf: Add perf_pmu_resched_update()
+Message-ID: <20261211182238.2460233-20-coltonlewis@google.com>
+Subject: [PATCH v11 19/31] KVM: arm64: Allow kvm_vcpu_pmu_resync_el0() to
+ resync filters in process context
 From: Colton Lewis <coltonlewis@google.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
 Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
@@ -100,110 +101,48 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
 	Colton Lewis <coltonlewis@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-To modify PMU guest counter reservations dynamically, the per-CPU
-available counter mask must be updated while host perf events are
-temporarily scheduled out.
+Previously, kvm_vcpu_pmu_resync_el0() only scheduled
+KVM_REQ_RESYNC_PMU_EL0 when called from interrupt context (such as an
+IPI reprogramming host perf events). When perf_pmu_resched_update() is
+invoked synchronously from process context during vCPU load/put to
+reschedule host events around guest-reserved counters,
+armv8pmu_enable_event() calls kvm_set_pmu_events() and
+kvm_vcpu_pmu_resync_el0() in process context.
 
-Introduce perf_pmu_resched_update() to update PMU state while holding
-cpuctx->ctx.lock in between scheduling perf events out and scheduling
-them back in. It accepts a callback invoked between ctx_sched_out() and
-perf_event_sched_in(), accomplishing atomic counter mask updates with
-minimal perf API expansion.
-
-Refactor ctx_resched() into __ctx_resched() to invoke the callback at
-the appropriate point.
+Update kvm_vcpu_pmu_resync_el0() to call kvm_vcpu_pmu_restore_guest()
+directly when not in interrupt context so that newly rescheduled host
+perf events have their EL0 exclusion filters applied immediately.
 
 Tested-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Colton Lewis <coltonlewis@google.com>
 ---
- include/linux/perf_event.h |  3 +++
- kernel/events/core.c       | 45 +++++++++++++++++++++++++++++++++++---
- 2 files changed, 45 insertions(+), 3 deletions(-)
+ arch/arm64/kvm/pmu.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index b52348eca6ef1..395c005be2ab2 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -1243,6 +1243,9 @@ extern int perf_event_task_disable(void);
- extern int perf_event_task_enable(void);
- 
- extern void perf_pmu_resched(struct pmu *pmu);
-+extern void perf_pmu_resched_update(struct pmu *pmu,
-+				    void (*update)(struct pmu *, void *),
-+				    void *data);
- 
- extern int perf_event_refresh(struct perf_event *event, int refresh);
- extern void perf_event_update_userpage(struct perf_event *event);
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 4ab3919ac78e9..c8d78cc64e697 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -3016,9 +3016,10 @@ static void perf_event_sched_in(struct perf_cpu_context *cpuctx,
-  * event_type is a bit mask of the types of events involved. For CPU events,
-  * event_type is only either EVENT_PINNED or EVENT_FLEXIBLE.
-  */
--static void ctx_resched(struct perf_cpu_context *cpuctx,
--			struct perf_event_context *task_ctx,
--			struct pmu *pmu, enum event_type_t event_type)
-+static void __ctx_resched(struct perf_cpu_context *cpuctx,
-+			  struct perf_event_context *task_ctx,
-+			  struct pmu *pmu, enum event_type_t event_type,
-+			  void (*update)(struct pmu *, void *), void *data)
+diff --git a/arch/arm64/kvm/pmu.c b/arch/arm64/kvm/pmu.c
+index 8d8cfc71408db..4967e67b63989 100644
+--- a/arch/arm64/kvm/pmu.c
++++ b/arch/arm64/kvm/pmu.c
+@@ -213,14 +213,17 @@ void kvm_vcpu_pmu_resync_el0(void)
  {
- 	bool cpu_event = !!(event_type & EVENT_CPU);
- 	struct perf_event_pmu_context *epc;
-@@ -3054,6 +3055,9 @@ static void ctx_resched(struct perf_cpu_context *cpuctx,
- 	else if (event_type & EVENT_PINNED)
- 		ctx_sched_out(&cpuctx->ctx, pmu, EVENT_FLEXIBLE);
+ 	struct kvm_vcpu *vcpu;
  
-+	if (update)
-+		update(pmu, data);
-+
- 	perf_event_sched_in(cpuctx, task_ctx, pmu, 0);
+-	if (!has_vhe() || !in_interrupt())
++	if (!has_vhe())
+ 		return;
  
- 	for_each_epc(epc, &cpuctx->ctx, pmu, 0)
-@@ -3065,6 +3069,41 @@ static void ctx_resched(struct perf_cpu_context *cpuctx,
- 	}
+ 	vcpu = kvm_get_running_vcpu();
+ 	if (!vcpu)
+ 		return;
+ 
+-	kvm_make_request(KVM_REQ_RESYNC_PMU_EL0, vcpu);
++	if (in_interrupt())
++		kvm_make_request(KVM_REQ_RESYNC_PMU_EL0, vcpu);
++	else
++		kvm_vcpu_pmu_restore_guest(vcpu);
  }
  
-+static void ctx_resched(struct perf_cpu_context *cpuctx,
-+			struct perf_event_context *task_ctx,
-+			struct pmu *pmu, enum event_type_t event_type)
-+{
-+	__ctx_resched(cpuctx, task_ctx, pmu, event_type, NULL, NULL);
-+}
-+
-+/**
-+ * perf_pmu_resched_update() - Reschedule a PMU on the current CPU with a callback
-+ * @pmu: PMU to reschedule on the current CPU
-+ * @update: Optional callback invoked after scheduling events out and before
-+ *          scheduling them back in
-+ * @data: Opaque pointer passed to @update
-+ *
-+ * Operates only on the current CPU. @update runs with local IRQs disabled and
-+ * the perf context raw spinlocks held, so it must not sleep, acquire non-raw
-+ * spinlocks, or re-enter perf context locking. perf_pmu_disable(@pmu) is only
-+ * invoked if @pmu has an active event context on the current CPU.
-+ */
-+void perf_pmu_resched_update(struct pmu *pmu, void (*update)(struct pmu *, void *), void *data)
-+{
-+	struct perf_cpu_context *cpuctx;
-+	struct perf_event_context *task_ctx;
-+	unsigned long flags;
-+
-+	local_irq_save(flags);
-+	cpuctx = this_cpu_ptr(&perf_cpu_context);
-+	task_ctx = cpuctx->task_ctx;
-+	perf_ctx_lock(cpuctx, task_ctx);
-+	__ctx_resched(cpuctx, task_ctx, pmu, EVENT_ALL | EVENT_CPU, update, data);
-+	perf_ctx_unlock(cpuctx, task_ctx);
-+	local_irq_restore(flags);
-+}
-+EXPORT_SYMBOL_GPL(perf_pmu_resched_update);
-+
- void perf_pmu_resched(struct pmu *pmu)
- {
- 	struct perf_cpu_context *cpuctx = this_cpu_ptr(&perf_cpu_context);
+ void kvm_host_pmu_init(struct arm_pmu *pmu)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
