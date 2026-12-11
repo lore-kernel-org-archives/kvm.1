@@ -1,73 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990323;
-	b=Q5RG4v2AfGHNoJ0QkJhwfVQ+D21l48hMsxVx/iRMv0v29CCnWE9BJYOu+GZ3JBMobz1B
-	 fB+TZX3D/U41ZmqDqrOc7fx0OOQMW1PIOeO0VIbxT/FKDbAoVPXdJVBWbMeDsYKliNqAu
-	 NNvGGaAx5VF3Qz7PosDMvf8irURkQygee3aA3Iou5MCNH4gi6FT11BJnYfGGCLx82eVqK
-	 fUaOaaxeLYsCBGeb5iRxj1gwH0QvcU/pqvf/mzS7of088UkViSWo7hm/nrWiXX1AYm8sc
-	 1pMYZurb66K1WEp+TNKwd+6oMGi3bsu7jn/KYIjNIwQOgUGMtQ3EDZygwwv6SsAxz7g==
+	t=1796990559;
+	b=u3b4SkBYdDCsGfmAPZulzBq2zH4YYK1xzjBWYFW+HzfGlpOOpofjpn5dU0RIrLuaNWFQ
+	 IV0V9Jqu5DSCVPyV7bNr6I8Z1wVgChehfjL+sFN0Rk0/c6qiEUv771nfVb+9uMHUvaRj3
+	 KBexZdOp/ooGSbYlKod+upCdukdXEZSreutX0ZWauA2rirGAyRv9j9FZboq8m7lmG0+D4
+	 pBFehzyvn3DXGyTjlAi/josMN4D/G4okSvXL6eItbU58Q5R92sxCj42kAKcfP0f+kt+kA
+	 zrGYK+A+qa+KWisi7nNrrcWrKH6RA43U2PeOfnZFLxgBVY1KxcMjdpCcmQG+V2qNY7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990323;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=phNN/sHbR3D789VpHzUdVKV8wzNybz1aQhIxUb+adV4=;
-	b=Y2oPq9NxeNJRsgBA1W2eywwbuOL8h80H9+ypO5vv+S+MBAFWLNoZgW8T423NBaJOvSR5
-	 AuNxuNbAERmFXeQhcr4iWCybSz2PpfJKQWJMTshCtQByD4Ht/pGB5yByDT8qZE5jWUM6U
-	 jpxW5lZIseMRO2fp9n/zOiYhBeGZJOQk5mOuGWNeir11U/DxgXYr8+OEBfePuYLAOkNnp
-	 2TQlufMMte/TmR+bNgLmKHrazyc/0slKMpd58snFUyENy7Ry2MGz9/33VODYSz5wlsZpl
-	 S+Fd3oDxqTmY61Z0bpdhgTR868vCiAlsJGTSzezdJ5Ayc4Q0uJomvUxRJq7ISmr1U1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990559;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bt3+rmg0l0bcSau61D0T8j8FpnmleikQVcKGHYUMPTE=;
+	b=RXw1pT2OMqZO4gdlrw5RMGqyLdoMu32DQ3Z7WNvodyn/KoHmvVYBH+y/jxFSErxxQ9qG
+	 shSCHFvkhx2134D/+X2VRXY9jAh0Q4dCI1Z6jVtxCv3D9/D1+FJHOa1MZDifrdgFCm2VK
+	 wjDxaqL8E5pSdAAled1rqdsBk/zJ0sq1twuEfSzLPcniDECWMafDbnkHZ28CcmNu1itaR
+	 Kz5ihlJ1zeM3XABFPsMBNMqo/L3tnqj+efNI+pCIVXSp2CTNbUMGXBQHMe+uwgYO4VWV5
+	 UYR4XXlferp0taXt6vkQyF/VPntVfpTw1KV46nRH/W7OWRLOhWoIIF3TUJ+lVypzH1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iymyeO+/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCTR3ePV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 828C9606A327;
-	Fri, 11 Dec 2026 11:58:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3EE606A31A;
+	Fri, 11 Dec 2026 12:02:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iymyeO+/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C9741F00A06;
-	Fri, 11 Dec 2026 11:58:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCTR3ePV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 057DB1F0092B;
+	Fri, 11 Dec 2026 12:02:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796990323;
-	bh=phNN/sHbR3D789VpHzUdVKV8wzNybz1aQhIxUb+adV4=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=iymyeO+/zI5Bm87mLpsLH137ZU8FEm21ahP+Nr8U914xNWdKg13e2rIh8HjeO5gAT
-	 TwgziAuPQa1zm+If0Jpuiw704V/jNQNwWUwMyBqu1VR/O+69UVv+4UtrB52ljQoTJj
-	 L1sZnGosFz1eRYg/GPvbNwKz/9zUtfrxXm5aLlCuNDjrCcEwXYv9p4i3KHPh2wgSF6
-	 hjS4BoFbxJALXMSSh6MA8ifn2Ch7LGlqdcTpKAd/aZMNFKPcVKp2GelNi4osFyUSkS
-	 ccDo4I673Mb28AFJsh21yjKIRApRSDvyvDX7yI5QN4dMtBh56rcthx2W7P1knSPB1M
-	 OPcoXK6QXopNQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 9CE62198003A;
-	Fri, 11 Dec 2026 06:58:40 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 06:58:40 -0500
-X-ME-Sender: <xms:buUbazNoXzvYV7okugK-r0-2riYbrOXlWaqgvmd64zDuAQdhIIiqgQ>
-    <xme:buUba4wD0CNBg9JSVh3fu3F1-dsl0eH-keiNFvQGURnNtBlRyWHeHnZ-aJPJDVqlj
-    UEjU6oF-WbEM_yrraNY8hWr_6Y44fEguyffzdk01etdJbfKYWwkpCCCIQ>
-X-ME-Proxy-Cause: dmFkZTGHy4+uYmC7XKLifGaSSVuFo0PBGjui5gfO1y9z/MRgUNVGOCok+QLlNbU+Wvcea7
-    r6JHBMarCibCg791ki1RQhgcnBbZnKB8f773gRJN2xqnj+HxBMcZg3F981oU6twLRu7d4n
-    4qZepvfh+m2f3OuCB5eBaOUmiRI/nn6WcVeRq5Rud8Pk2QEz0Lwh2C6+b3xyMRxsfyK+jz
-    wmy4D0sLeCpYGOF0wi7iSZo5nUTu3adOd9iP/67wi+IwCzUizaM/Z4aObrpOnnWDc2icjk
-    MbAoNgGYHbHsxsvkdvuxESCZx+sgcUHwtfOHtPpc1PaLwUaHXrK8RPWu+QUyZaLeC/22rz
-    Smu8pLl1Io1yR4EbLCpbBGHEV80+mB9pLBYWWQUmQNRH7+qflOh4UBgPOfFQJwj8ssfj61
-    9SEjyTtkfZWAFvbFMiI//Um2Rcnkzxl/a0tPAYsmRC9ORojb4dEoZvE6yRJoShuXRVl+LQ
-    Yxs5DzXyGVJeNbFrW1SmNH2yDMYRD7mHgNoq7NwegHTDAZnr8eVw/7ejlK2VsGQDL2B7dp
-    0yCUFWSIcNgpXCgAYj6gXwWYUjMg6S4bbj1C6/e3KITafQtWOqb4CPXfAPf80vH9QhFc8G
-    VKCGcRvZb0wwcqZ10928wZUXntlOLjj10+Uk0u5I9/1udRtUuHwMwIlPra5A
-X-ME-Proxy: <xmx:cOUba8j2HKFmoJcQZjU-MmYE5lKYWZd9vWewU99tA46QwhMwV80CBw>
-    <xmx:cOUba_DgVQRNS8kLrp4fASBvOI-EU-ELnkDfmtWMg1u227dFB1sXIw>
-    <xmx:cOUba6v0Jqa4axx92Rgq4a69vUi6lHD6pCtrHaG65GYY4pmr45d8QA>
-    <xmx:cOUba7fMw3YOucF2f6ocVWh4wJsf-a078sZeXWNXbZRF6f0TgvGgAw>
-    <xmx:cOUba3_kwWgKo_fJ4Zza2yS_yRZfpacnKrea8SqCOide1c306npmStyI>
-Feedback-ID: i36794607:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id BFE4832A009C; Fri, 11 Dec 2026 06:58:38 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796990559;
+	bh=bt3+rmg0l0bcSau61D0T8j8FpnmleikQVcKGHYUMPTE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nCTR3ePVTe6RY6WB9ATCwGmrYEnCMm6exQPgvj8RI8mQV4Zp6YqiK7q7MXrNldwpu
+	 9bjMXOHhiZtjf+9sLsYbPsMHcP467o2kAD+360zuQzPyhe/dEwhycu6aQqkcZSHsKK
+	 Yhq0b8N0nSRxBwN7ZM/AIV+qbbple1J3J3GojGCkzCO/67tfNiTsfqHyS7Ec2Hs5V4
+	 oqLwbndorsEhT/LfqL7HltlHbstzf1CmK5iwmlxXP3nNtyELa5rIc2Per9Bwm8xzoC
+	 E3Zp1fUjzGlWR4MzB+wGplIvilzjqnzKhqT0GgY5F33kcq2IGdWDi5vS5bnLtPG6HP
+	 HNdLBpxLCmS8w==
+Message-ID: <sashiko-outbox-263329@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v2] vsockmon: require CAP_NET_ADMIN in the
+ initial user namespace
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Sawyer" <james@jamessawyer.co.uk>
+Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261210-vsockmon-init-cap-v2-1-82fcae488abe@jamessawyer.co.uk>
+References: <20261210-vsockmon-init-cap-v2-1-82fcae488abe@jamessawyer.co.uk>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,42 +61,83 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AUIkUAVUUfjN
-Date: Fri, 11 Dec 2026 12:58:18 +0100
-From: "Arnd Bergmann" <arnd@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
- "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>,
- "Catalin Marinas" <catalin.marinas@arm.com>,
- linux-arm-kernel@lists.infradead.org
-Message-Id: <1eb650ca-8981-4dff-88b2-7f44798c5064@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-261386@kernel.org>
-References: <20261210145406.2786343-1-arnd@kernel.org>
- <20261210145406.2786343-5-arnd@kernel.org> <sashiko-outbox-261386@kernel.org>
-Subject: Re: [PATCH v4 4/4] kselftest/arm64: Add HWCAP test for FEAT_LS64_ACCDATA
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Date: Fri, 11 Dec 2026 12:02:38 +0000
 
-On Thu, Dec 10, 2026, at 16:06, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
->
-> [Severity: Medium]
->
-> arm64_elf_hwcaps[] in arch/arm64/kernel/cpufeature.c exposes
-> HWCAP3_LS64_ACCDATA unconditionally when the CPU has FEAT_LS64_ACCDATA.  On
-> the st64bv0 trap, do_el0_other() checks system_supports_ls64_accdata() and
-> injects SIGILL instead of SIGBUS when CONFIG_ARM64_LS64_ACCDATA=n.
->
-> Because CONFIG_ARM64_LS64_ACCDATA depends on CONFIG_IOMMU_SVA, it is off in
-> both arm64 defconfig and tools/testing/selftests/arm64/config, so this test
-> will fail by default on any FEAT_LS64_ACCDATA-capable CPU or emulator.
->
-> Either gate HWCAP3_LS64_ACCDATA on CONFIG_ARM64_LS64_ACCDATA (and enable it
-> in tools/testing/selftests/arm64/config), or check
-> cpus_have_final_cap(ARM64_HAS_LS64_ACCDATA) in do_el0_other() when deciding
-> between SIGBUS and SIGILL.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] vsockmon: vsockmon_newlink() uses capable() instead of
+  netlink_capable()
+- [Low] vsockmon: commit message contradicts netns_immutable impact on
+  init_user_ns
+--
 
-I fixed the hwcap now as I thought I had already.
+commit 87d8b251dfa97893b896ea18a152de0f37ede0d6
+Author: James Sawyer <james@jamessawyer.co.uk>
 
-     Arnd
+vsockmon: require CAP_NET_ADMIN in the initial user namespace
+
+This commit requires CAP_NET_ADMIN in the initial user namespace to create a
+vsockmon device and marks vsockmon devices netns-immutable.
+
+> The only behaviour change is for a vsockmon created from a non-initial
+> user namespace, which now fails with an extack message. Root in the
+> initial user namespace, including privileged containers that share it,
+> is unaffected.
+
+[Severity: Low]
+Is this accurate for root in the initial user namespace?
+
+Setting dev->netns_immutable =3D true in vsockmon_setup() causes
+__dev_change_net_namespace() to reject moving a vsockmon device between
+network namespaces with -EINVAL even for root in init_user_ns.
+
+At the same time, a privileged caller can still create a vsockmon directly
+inside a less-privileged namespace via RTM_NEWLINK with IFLA_NET_NS_FD or
+IFLA_NET_NS_PID, since rtnl_create_link() calls dev_net_set() directly.
+
+> diff --git a/drivers/net/vsockmon.c b/drivers/net/vsockmon.c
+> index 53fb76d574c6e..d7d3754ac3e7a 100644
+> --- a/drivers/net/vsockmon.c
+> +++ b/drivers/net/vsockmon.c
+> @@ -95,12 +95,37 @@ static void vsockmon_setup(struct net_device *dev)
+[ ... ]
+> +static int vsockmon_newlink(struct net_device *dev,
+> +			    struct rtnl_newlink_params *params,
+> +			    struct netlink_ext_ack *extack)
+> +{
+> +	/* vsock taps receive packets from every network namespace that can
+> +	 * reach the sender, and on kernels or configurations without vsock
+> +	 * namespace isolation that is all of them. Namespace-local
+> +	 * CAP_NET_ADMIN, which any user gets from a user namespace, must
+> +	 * not be enough to watch other namespaces' traffic.
+> +	 */
+> +	if (!capable(CAP_NET_ADMIN)) {
+> +		NL_SET_ERR_MSG(extack,
+> +			       "vsockmon requires CAP_NET_ADMIN in the initial user namespace=
+");
+> +		return -EPERM;
+> +	}
+
+[Severity: Medium]
+Should this check netlink_capable(skb, CAP_NET_ADMIN) instead of
+capable(CAP_NET_ADMIN)?
+
+capable() only checks current_cred() and skips the socket-opener
+file_ns_capable() check that netlink_capable() enforces when NETLINK_SKB_DST
+is unset (for example on write()).
+
+If an unprivileged user opens a NETLINK_ROUTE socket in a child user and
+network namespace and passes it to a privileged process in init_user_ns that
+writes a crafted RTM_NEWLINK message, rtnetlink_rcv_msg() and rtnl_newlink()
+only check the opener against the child user namespace.
+
+vsockmon_newlink() then passes capable(CAP_NET_ADMIN) in the deputy's
+context, letting the unprivileged user bring up the device and sniff
+global-mode vsock traffic.
+
+Checking netlink_capable(skb, CAP_NET_ADMIN) via an rtnl_link_ops flag, or
+exposing skb in struct rtnl_newlink_params, would close this bypass.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-vsockmon-i=
+nit-cap-v2-1-82fcae488abe@jamessawyer.co.uk?part=3D1
