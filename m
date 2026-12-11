@@ -1,62 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797019195;
-	b=AEsqrYmPgiG2Cx0xfq3x3dKeY+JNJhypEEq2xFXlJCp36LGOn7CqALeri/82VllWEYR6
-	 Nm2K0dKrGj124Mlga9Jbg1IuOcg0bupArQcOhDp3etQ2E7W4byT2t6ro69nvC/2Gk41+x
-	 Q4H8Fb2fcHBxH9X494Wz2lIU5S32Qt+T/MzVHHW291JU80S7bLURzInUgkqVsvLPJ02O1
-	 CDH56V6ZHFHQsGOvB8ATAhYAAzV8xqYvHI4ex8a5OUxsyXlqTDYXHvS5/2A2V5zbGDhJw
-	 deTdOUTezb/4TIXEhpfEG/WioF0rb6UmfabLkVxQG6qGP7UQP400nVyxh+0f+G8df2w==
+	t=1797020812;
+	b=K3RjbboU48NvPGlKrabAR3GBFgECTmUvco4JNOSz8n4/l/6dPRalDaquQ2y/ZmBKVUs1
+	 N9sPKXpDqAqs7EZYDgJdVvW2sUNab4ZFQqdk1PSJBQDENEWZuBVrh+rOQHL21TLCpzAn/
+	 EThgHiFN9karrVyXG9MKgaePzzwPNbKCYo4UeL5KCim39CAV3Ap1LcvK6vlOf6EbbOCs6
+	 D6xiCr8sPYMu/jf3Ytwp0aaYZvYU4ugBp0f2aa/SaP2ZQn0L5bAAoz/Q2rxLYLnMUBq/D
+	 8BpGKBJjgmCoh1SZnY328RwS8yS0QGuVJfqnW2qSinAVqrHZ4qrAdXFxtPKi/LVBU1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019195;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1GLPryarlh4t19F8y5QJkWfw//f4qzGmoPVvmLbOf2g=;
-	b=Za5zPvlDuHTkPFQ6ro1iQ3PtXvhke4inkOSJjA4ZXfUtyS4+6GzbD0FPZ5Pg4z321mPX
-	 mxxdlnpK+PK7hmeFIMUxz/frbpRQOkiH8iBv0cQ8LIxC3kVs+VokhyX5sHiP4OnhS2KCC
-	 BkzZsLUW21uQB7XYhqf/zQlX0ZtJoOUj8iFY6sd1o7vBbxnh7lT23i9yj/u5lgJ9Bt+qb
-	 bRLpZp6ejTH4oXebO1wtSduVubGC4uh/ZDvinUMkAjZaU4gco54ydKVwanipzueCArCZJ
-	 Dex8oxhTdeGLK75vlNTqYcA22z7udbvp/rWYZnlTnywd4fZzp9gfMIHQjSjeGuxefNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020812;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=wbvgUxYqpvEKwB2lzAGpF+FtBRnJqraU3f6YICmGANg=;
+	b=rcaJqeGUjIZaGp/eP5cdke6LilHIW6tzu/AP+1Es5oOMG0SszMqAnX4ZDRYHMMMhD4E5
+	 f/vp4d1OmNfkLjA8KHwo7UyOj/wUqeZjeVUkhrSaeO+Ndns5sgwannskACjNpwCnkpF7T
+	 53V/IZ/dxUkMnOWXaCfvW/j2WhaK3asvS5p4qAdNTn8Tzt/7gi7azKbVfiI51YJqjyKZk
+	 ZHo74m6rXq8/iVLuJTCQwXOXkayUBrsLqOw4miXlJQueIK+K1zvqRUQd1gVdim6vbYx9g
+	 Ucf7/VV6vT9FUnfZISvnng8xFlkQUQbq+Iz5qlY9dtkQHuyukG8WXxLeez8kFb91DLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b="bFif7P/u";
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=J4IrhxFV;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 903D3606A31D;
-	Fri, 11 Dec 2026 19:59:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 903D3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D9C6606A31A
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 20:26:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D9C6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=bFif7P/u
-Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xc6mL-009HY7-Gb; Fri, 11 Dec 2026 20:59:41 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=1GLPryarlh4t19F8y5QJkWfw//f4qzGmoPVvmLbOf2g=; b=bFif7P/uDlcp14iilSNMj6Fg9K
-	MRwNHPexuQNSKyYGPZoxAKnVt92CGUHBdAkOL9TVCUsPVZOzM5Y5EKFkNd61z7bd5VijHm4n5i3h4
-	mWtl9x2dTXDU7Tqm7QM8Y+AOvAlpYtrlgSKCmnjP2eyX+RNcCF83HHwZKmstEPSCE2h3hegSBPozC
-	mEaYYN6ebFMRLH14CnttAapAoTdyyXxmx6BAU8pGOw59DydpCbXmPe0uvRctQT0xsOvkpKI98OzBu
-	ryq2xTzdihcAw0hPXcgCW3v/c1pqWft3PBXLNIlw728R9JTSb3hf7pm1t7rQfu0VWE9ULTIA56RYQ
-	1y9FQmqQ==;
-Received: from [10.9.9.72] (helo=submission01.runbox)
-	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xc6mB-0002ww-4i; Fri, 11 Dec 2026 20:59:31 +0100
-Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xc6m5-008RT8-Ty;
-	Fri, 11 Dec 2026 20:59:26 +0100
-Message-ID: <f4808a40-f0f7-4bd9-832e-0a6a5c4b35e7@rbox.co>
-Date: Fri, 11 Dec 2026 20:59:24 +0100
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=J4IrhxFV
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-93f22a8515eso112153785a.2
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 12:26:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1797020810; x=1797625610; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wbvgUxYqpvEKwB2lzAGpF+FtBRnJqraU3f6YICmGANg=;
+        b=J4IrhxFVX3MAQYjDvngXvJZrvRp7ksfoigKmaB4j8RsCwqYiTkbMjb0SdMFoUrU2R0
+         inPIEC1hP5F5uJO0tfzfC7HCl0iSMZnLOlKa+cAg60VM9VdnTG2ophY4Bq8wu6f9xncS
+         OOPUQs4ZKFbWmCqEuQQ1nLWXGcGLWyfy9kbszuWppcQVyzyJYY9rIOCBqoO4PPagv5Ny
+         hylGutp8vHqtcdIBeqvtslNM1DZir0s5RyPPFroacUK1upmThw8fcbjd2s9RKvjuOyms
+         igULxWHb4uRaHTFo1ajtSmKv2+uWbgSm+OsBa48O8Y8z99QmFwwv5ENEv9hYBIMrHMW6
+         tv5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797020810; x=1797625610;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wbvgUxYqpvEKwB2lzAGpF+FtBRnJqraU3f6YICmGANg=;
+        b=IDcfUaj2ZbCFAtMo0WidS6RjHIh5LRu2hiIiE3V7p3fW8FiuPwprseSqZZuc5HUEnV
+         ImzxB22JfydMFXX7CmbqqSwJKsVPaphVL3m50uys8E3kSEEo89CHj2m5iUE77qUTFdE9
+         lPrt2/K5EAHRYZtPZVHUWjC7X8Dpg+LPEXlX6NUa1oNobqvJKOBC2xKZZ9A0s/nUqOJA
+         WnH4qxtuxO6FhL/HBocJ+Rz4Ybo0krkx5BOmaWCa+cNIWw9WE8U/3CkJQyVLlVVP8pfV
+         G/c0xNZFt9qFGwxH2lnF2CNMB2RW6yWJxim+FiLWQFSqGstL+ZV0eHXbI2Mtpo7+mn78
+         M3pg==
+X-Forwarded-Encrypted: i=1; AL+hErH6BCxC6LEFXNxjQFonhs4cf2iZmKglt5NZKO2FJMiXmxtGC0U8+gVy+Lb3+Vq7/MxH9Zk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZQw62eB1PiL9l3+5roQq+4Ao/1jHC38JlXNWPlo75yD3k+ovg
+	+91uGWl0wyhdTm8TQshCBQ7Ld82+X9EL96IaMUQ27hxoGpwGOORohz6ZIPP0TH69LHY=
+X-Gm-Gg: AZFdTZcwd284W7XrGT79BQ4PmoYLDmlZ7WasuhkPs+bVRzu8xZdwppbDAEmNgTgf0Fx
+	24LrlnM8DzY01OG0/f5/k7REmTsHxiC1KxM//Dv/Q1HRfXZ/EcK5VLhyAxcuhF9MSlkj7kKNUts
+	/dAEIloAHVSn2kAnHTcNlCmccEMdMXML4dNq9qew/aBPSOg3TC11u6L4YHecf9JZXzIn5N7UA3p
+	F29IPkymhh3o/B3wBmJNsJBYVNZmLtIT+DR5jxknFORulAIio4Y23k7JYwnqaEee+BNtFfnd7Jd
+	AKO+CXwSbrasw6/c8Kk1SvWtcCx7yWaGlvBpRdPvJd0Fjt0zX60axo5acjhuJ9uvQNjMUPKJuvG
+	DHzpOroDy4jFZ9AsPwp4gpeKl2z7Pt4U9L2Qx8+YaX6+znkTWfVuN4OWZYLntTPg57EeIqRv/WA
+	xDusp+rxcj9Z9wCVo5valUQRUmhsberdT0eAo2eBdBPWU5WWUBL+ot0E8Ln8lCSZQSZfuc9FWsp
+	zP97/C6K2H7OHLjCbRb12RyMi5mA65i+j1/3iraC9Wo1kbebpysNpWuXNxrOUaAJvpvZqAUE8CA
+	DEHe7xQ7ToBf5sErTQK0XedtkfuhHtMMM6fIuIt3IKkPll5kxtTl/5QCb5bfh4xf8L3LAfvBlfU
+	J1vO8Vd8g799LKbjhdOmwzKPdvJXwebc=
+X-Received: by 2002:a05:620a:3728:b0:93f:3e45:a419 with SMTP id af79cd13be357-94ae6df8774mr581946085a.38.1797020810428;
+        Fri, 11 Dec 2026 12:26:50 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4be0fa1sm312803185a.14.2026.12.11.12.26.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 12:26:49 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xc7Cb-0000000Dasc-0yk1;
+	Fri, 11 Dec 2026 16:26:49 -0400
+Date: Fri, 11 Dec 2026 16:26:49 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: x86@kernel.org, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Lukas Wunner <lukas@wunner.de>, Jiri Pirko <jiri@resnulli.us>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	"Steven Rostedt (VMware)" <rostedt@goodmis.org>,
+	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Tycho Andersen (AMD)" <tycho@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Michael Roth <michael.roth@amd.com>,
+	Liam Merwick <liam.merwick@oracle.com>,
+	Pavan Kumar Paluri <papaluri@amd.com>,
+	Joerg Roedel <jroedel@suse.de>,
+	"Pratik R. Sampat" <prsampat@amd.com>, linux-coco@lists.linux.dev,
+	Santosh Shukla <santosh.shukla@amd.com>,
+	Scott Soule Cheloha <scott.cheloha@amd.com>,
+	Ackerley Tng <ackerleytng@google.com>,
+	Fuad Tabba <tabba@google.com>, Xu Yilun <yilun.xu@linux.intel.com>,
+	aik@ozlabs.ru
+Subject: Re: [PATCH kernel 3/4] crypto/ccp/tio: Let KVM create and destroy
+ the SEV-TIO host TSM
+Message-ID: <20261211202649.GI2497031@ziepe.ca>
+References: <20261211103813.3880585-1-aik@amd.com>
+ <20261211103813.3880585-4-aik@amd.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -66,84 +132,43 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
- <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
- Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
- jlinbox@meta.com
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
- <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
- <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
- <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
- <axrtRr/Z92Kq3XNO@devvm29614.prn0.facebook.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <axrtRr/Z92Kq3XNO@devvm29614.prn0.facebook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211103813.3880585-4-aik@amd.com>
 
-On 12/10/26 19:19, Bobby Eshleman wrote:
-> On Wed, Dec 02, 2026 at 08:26:01PM +0100, Michal Luczaj wrote:
->> On 12/1/26 22:05, Bobby Eshleman wrote:
->>> On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
->>>> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
->>>> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
->>>> fix all those lockless transport resets. With this version, instead, we're
->>>> introducing more lockless socket state writes.
->>>>
->>>> thanks,
->>>> Michal
->>>
->>> I definitely agree with that goal. But since the lockless resets are a
->>> broader vsock issue (virtio_vsock_reset_sock(),
->>> vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
->>> to treat them as pre-existing for this series and fix socket state
->>> handling across vsock in follow-up patches.
->>>
->>> Long term I agree with using lock_sock(), but in this series AFAICT it
->>> mostly just prevents an inconsistent state that doesn't affect the user
->>> much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
->>> ECONNRESET). I'm just not sure I see a big enough win to justify the
->>> extra complexity of iterator functions, the extra mutex, etc...
->>> (additional ~75 lines of code) for this series in particular.
->>
->> Ah, ok. I get your point. Let me know if you'll be following up on this
->> locklessness or I should give it a try. I just hope my questions were not
->> taken as an attempt to put more work on you.
->>
->> Thanks,
->> Michal
+On Fri, Dec 11, 2026 at 09:38:12PM +1100, Alexey Kardashevskiy wrote:
+> ccp creates the TSM device from __sev_snp_init_locked() with sev_cmd_mutex
+> held, so the TIO commands have to use __sev_do_cmd_locked() and the status
+> page has to be allocated by a special path to avoid a deadlock in
+> snp_reclaim_pages(). The TSM is also destroyed from sev_firmware_shutdown().
 > 
-> Hey Michal,
-> 
-> Sorry for the late reply. If you are interested in taking it up, then
-> definitely feel free to do so! If not, I do have a queue of issues
-> locally that I plan on addressing eventually and this is one of them.
-> I'd bet you'll be faster than me though in getting to it. 
+> Make the creation and destruction an interface of the TSM code instead:
+> sev_tio_host_init() and sev_tio_host_uninit(), called by KVM from
+> sev_hardware_setup() once SEV-SNP is initialized and from
+> sev_hardware_unsetup() before the PSP is shut down. They are called without
+> sev_cmd_mutex held so the TIO commands use sev_do_cmd() and the status page
+> comes from snp_alloc_firmware_page(), and the init/uninit calls are removed
+> from sev-dev.c. sev_tio_host_init() does nothing if the TSM device exists
+> already, and sev_tio_init() does not fail if TIO_INIT has been done already
+> (it survives kvm_amd reloads).
 
-All right then, I'll will give it a try.
+We really should not be directly linking drivers together like this
+with direct function calls cutting across all kinds of subsystems. It
+is especially strange that arch kvm code is direct calling into the
+tsm driver.
 
-> WRT to putting more work on me, no not at all. Those are real concerns
-> and worth bringing up. Similarly, I hope my responses are not too much
-> of kicking the can down the road.
+If PSP is offering a multi-functional command interface then it needs
+to instantiate devices for its subfunctions, not just cross link
+everything together with direct calls.
 
-Nothing like that, all good!
+With some AI help, if we start from the Secure Processor driver, it
+looks like it gets split up into about 14 different subsystems. That
+seems a bit extreme, I'm surprised this has not been brought up before??
 
-thanks,
-Michal
+So, can you think about in moving toward that direction? Look at what
+ARM did in drivers/firmware/smccc/, that might inspire something?
+
+This seems to be gently moving in that direction as we get a cleaner
+compartmentalization at least, so OK for now?
+
+Jason
