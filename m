@@ -1,89 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.61.253
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985623;
-	b=y2w6sF59sECmW0GecUmiNwWUh5pFY8uj9Az30CJ1BFciaHT7TZfCUBZ4smQZf42CBlOa
-	 eMsjKukjqPwcK+Zcx3XzgJOYRH/aSBpmVsqB19y5qlRDDrqW0V/N7lhbxfGonMs8jMKCe
-	 80vTFgDZTFjt6+2UOQgk5LERvtNsNkvbVzdUQ0Q0Jm8RQWKZEIQZ1beczEASpWj+HRyiQ
-	 +4XlY1h+sdO6RJ+e//FxVozlC+rFzJU9K8USMsCQcKO+ZV4FJxAIlsDeo952dhWFfHK/h
-	 8lwCcbGt4z5ggO/FpvoNzQ6ynRsTwybcq6r+ZLumAZQJirVgttIVE4WhdBhORh+Gjzg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985623;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HkB8V+ETkYRYnxlfIhFoIwSDa94/TUGUrPsRmdOzSIs=;
-	b=eW8zkMVRmbFAzyUsgJTekgQNVk9q9DPdJY2vddQGbsilpphXG+IadfbCm4yp7shf8GZr
-	 sW3phI8d3pC7cTilLioeGd8GtTdrgUEI4bQNEXDW+pPjfkil1aI0RBxUR0aEdhcCq1Ho7
-	 aX7gZOuoHf9yy1/zXWqazmre2/DQwMwKRcJyEOU2Te0tAkuTkwt01E/8zzv4W+/kaunBZ
-	 8WGeKA3oLd4ixvQRgFlwnYRoAvq+dhD6+0vt+dThQ2Zw9Dkb/2wPDQ5SZVP0nqODoWYlG
-	 o/1ZYOt2GWrmhDhPqK1PnYTUVKswHs9MOyqMb5lPk0RJYO88caISXQuwLLOmE/+6M7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=l+BsbMTz;
-	arc=none smtp.remote-ip=139.138.61.253
-Received: from esa8.hc1455-7.c3s2.iphmx.com (esa8.hc1455-7.c3s2.iphmx.com [139.138.61.253])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796985626;
+	b=ciSE7EPToPaWPTrcqGO0+XMwApFlc7eUPaWAIxlbovIDES0svLQnlJW4Z1iooNmgzKFF
+	 AS5SUXdgm3RLSxzyVrBkHpQ8grGZDmLPrUVGFViv0bZ0GEmD1tSKWzHVXcCK5+dg2Ncyy
+	 o0C5dn4c6YRPfBavYO6MH6MTdXOke4mh1QBtfzt0e6X9MWphutHsgumi57Mjv/BlfVp1O
+	 M03E8wnpq5memclz4nHfPn8H8RIdG7uX7EO26YNeR63xrS6RaCElsKqo9ugTKQS/8uI/k
+	 Q/xXw55HhY4kUFCURXuQQKYw5xZibcK4qmoj+zDtEC9QPgDqzSlp24ImV2gVgDVndZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985626;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=eadCE7pxp+il5fD9uNPk1FbMYF2/84W9uWkLokXbdM4=;
+	b=QEUPI3x0M5EdZUfX/ifRV7c6VKvquB7lHSKSv/FHmhUWV/1Z8Bs/3ggWuDIinsjCksvN
+	 xYLvXi1fe2wyQO/oO21MVYreZksVM3fDLPrEWbGqoHxlVf4YLo90rExNlBXsXH3Xatbfo
+	 Fpl8hH96VlADAlucQsXcaLSG7DyhA/1dXBvLS0owXJD+jizt6r3FEYyLFMNmomxkjDtmc
+	 c3WdGT4cqHc/aaJNhJ0nzuQRltdMlXVzLpypXawp3PnVrPWKzEoKoMt5P6tovB6Q+KTG5
+	 ccF7SNLJS7Fsj1V98dv5hpCVyUgVvWD2r7O5RUVOyPUf4gSPFR78D/a7J4rTmFrd4WQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=p5JPopMs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.30
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012030.outbound.protection.outlook.com [40.107.209.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E7F606A31A
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 10:40:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06E7F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10DE4606A31A;
+	Fri, 11 Dec 2026 10:40:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10DE4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=l+BsbMTz
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1796985623; x=1828521623;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=LCGJC5jXjlZm8k4lunLfWrgU3uRdenjhaqgkUjJBICI=;
-  b=l+BsbMTzL/7ZnvLTiNgVhXhkyLa3iWsi9ckcH0WI4yoLYQjet2Zlh3TQ
-   fbPYC4UKU1p2XWrzKMQdDXN4zZbypyGfvl+4lN//AJs0jUUnPZcW1+B+h
-   06EYSfMxvGBEB20YZ01ySidNkLqq8/Uje+3Nwc6SpDZc1ap+gidxWcamu
-   YDbImNjBa4WZjZqA3w+e8VAHVGPu4liAakCzeCqx4ofiIQ7vmnmuWy+H7
-   Ynjnq8s801mbCVHUr4d2PQVjqVUlaimrDQc8oplrZ1hgX3wya4u+y+w4M
-   aypuzHRJdQ2xkCvKQHFNbt0Ke8QDfwJynFk+Nhj1qwYeKJKwo9ZK/XAMk
-   w==;
-X-CSE-ConnectionGUID: tdKXspvwRcOQlPWqvE/9hg==
-X-CSE-MsgGUID: YrHf7FNDRFuMKAdt9NbJEw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="253053405"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794841200"; 
-   d="scan'208";a="253053405"
-Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
-  by esa8.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 19:40:21 +0900
-Received: from az2nlsmgm1.o.css.fujitsu.com (unknown [10.150.26.203])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 14FF6406105
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 10:40:21 +0000 (UTC)
-Received: from az2nlsmom3.fujitsu.com (unknown [10.150.26.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2nlsmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id BED6EC013F2
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 10:40:20 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.5.68])
-	by az2nlsmom3.fujitsu.com (Postfix) with SMTP id 584901000161;
-	Fri, 11 Dec 2026 10:40:17 +0000 (UTC)
-Date: Fri, 11 Dec 2026 19:40:15 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>
-Cc: Steven Price <steven.price@arm.com>, sashiko-reviews@lists.linux.dev, 
-	kvm@vger.kernel.org, kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>, 
-	Marc Zyngier <maz@kernel.org>
-Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Message-ID: <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-11-steven.price@arm.com>
- <sashiko-outbox-260928@kernel.org>
- <axqkM0kkCn7dYNfJ@FCCLS0092175.localdomain>
- <7ac0e7eb-41c2-4699-8a88-9c125390b8cb@arm.com>
- <axtMARp_JffnfwSk@FCCLS0092175.localdomain>
- <978a0435-9b68-4b83-b9b1-689b4b508dcd@arm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=p5JPopMs
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FDAif1bJeQ9VmR1qN6X2s1pd5X1A288g2GzbdvKseD347PWVRy/WnvMmC6vNeb8gmSIUOstx2Ad46khzidRkhKMDTNvuMuCJQ1wO/Pk5dxJiBXHdnGFEkYvRtN+Y2fRs+/YFtvIrVHt2sslBYbx5649tI7+Ag36aaNQ9NWvELQP3Zq3s1YZNErubVdv0EX4zdmHOR29Anj2vdleXLdcgLaEw17MFTyc4kZaC3L+4aUoCTglPPujh80+7vdg4HSt5gZZao8MwxpexR9mhKnjUGGrYCo8Uaw/Pu8k0WhPRTsJjhQh6yedNX/EukSlDDLvcdkLE5sRG7B02cS3uH4f7fg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eadCE7pxp+il5fD9uNPk1FbMYF2/84W9uWkLokXbdM4=;
+ b=OKzGxTaycJpGx0w4j4mWaguBJoTpBrfbQPEbdc3kChu4j/EiaftGyTKfjEbT6RKP7ye1ddxnni5azwc2mGDr5c7231XVH+7mlcc9sVNnPKeqbfH1pzBfdCwhTPpl3hNDv+v2ubJkYHFCpNAo1sv4svUs3Fq5SPU/4QMEl8PFXztZhM5eWidI6ROlbKLo7QJ7Y04p75kvf0z229QMkBeWKYkE4eECNUdpQJAy1J8ImCNNIQMwFzCWQCuQq1iNmEe3pJZ4YqctXjeB1NhBCVaH6wPyfOxsbM2smJ9ycswaX9Xzg1D86QIu6xNqHIvpRYduV8e+r3/Vq+lYJ7k5PiKEkA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=eadCE7pxp+il5fD9uNPk1FbMYF2/84W9uWkLokXbdM4=;
+ b=p5JPopMss1RXrvI7oiqFn6QRXKFT1tjmA5iHS0wYm/JioYb6sMb/NHKtwVn6VHIhF0zI0jZ8OvRiVD/H/aquH630N4uHj4CIPojDU+A0nMf/CVPyIsNnwKasZssFyCWcOEMg1gDISEJHpK56VErS91enlyiMsVOQOqbxXPsngLk=
+Received: from CY5PR13CA0028.namprd13.prod.outlook.com (2603:10b6:930::25) by
+ LV8PR12MB9449.namprd12.prod.outlook.com (2603:10b6:408:204::9) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.15; Fri, 11 Dec 2026 10:40:20 +0000
+Received: from EA8PEPF00000008.namprd05.prod.outlook.com
+ (2603:10b6:930:0:cafe::76) by CY5PR13CA0028.outlook.office365.com
+ (2603:10b6:930::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.2 via Frontend Transport; Fri, 11
+ Dec 2026 10:40:20 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ EA8PEPF00000008.mail.protection.outlook.com (10.167.249.231) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 10:40:19 +0000
+Received: from aiemdee.amd.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
+ 2026 04:40:05 -0600
+From: Alexey Kardashevskiy <aik@amd.com>
+To: <x86@kernel.org>
+CC: <linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
+	<linux-security-module@vger.kernel.org>, <linux-crypto@vger.kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
+ Anvin" <hpa@zytor.com>, Sean Christopherson <seanjc@google.com>, "Paolo
+ Bonzini" <pbonzini@redhat.com>, Aneesh Kumar K.V <aneesh.kumar@kernel.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Lukas Wunner <lukas@wunner.de>, Jiri Pirko
+	<jiri@resnulli.us>, Tom Lendacky <thomas.lendacky@amd.com>, Herbert Xu
+	<herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>,
+	Ashish Kalra <ashish.kalra@amd.com>, "Steven Rostedt (VMware)"
+	<rostedt@goodmis.org>, Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski
+	<kuba@kernel.org>, Vincent Donnefort <vdonnefort@google.com>, Randy Dunlap
+	<rdunlap@infradead.org>, "Tycho Andersen (AMD)" <tycho@kernel.org>, "Ard
+ Biesheuvel" <ardb@kernel.org>, Eric Biggers <ebiggers@kernel.org>, "Michael
+ Roth" <michael.roth@amd.com>, Liam Merwick <liam.merwick@oracle.com>, "Pavan
+ Kumar Paluri" <papaluri@amd.com>, Joerg Roedel <jroedel@suse.de>, "Pratik R.
+ Sampat" <prsampat@amd.com>, <linux-coco@lists.linux.dev>, Santosh Shukla
+	<santosh.shukla@amd.com>, Scott Soule Cheloha <scott.cheloha@amd.com>,
+	Ackerley Tng <ackerleytng@google.com>, Fuad Tabba <tabba@google.com>, "Xu
+ Yilun" <yilun.xu@linux.intel.com>, Alexey Kardashevskiy <aik@amd.com>,
+	<aik@ozlabs.ru>
+Subject: [PATCH kernel 3/4] crypto/ccp/tio: Let KVM create and destroy the SEV-TIO host TSM
+Date: Fri, 11 Dec 2026 21:38:12 +1100
+Message-ID: <20261211103813.3880585-4-aik@amd.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261211103813.3880585-1-aik@amd.com>
+References: <20261211103813.3880585-1-aik@amd.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -93,155 +124,423 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <978a0435-9b68-4b83-b9b1-689b4b508dcd@arm.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb08.amd.com
+ (10.181.42.217)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: EA8PEPF00000008:EE_|LV8PR12MB9449:EE_
+X-MS-Office365-Filtering-Correlation-Id: f2eb73c7-82cb-4784-8cbe-08df57732726
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|23010399003|1800799024|5023799004|6133799003|11063799006|3023799007|261009223027099003|18002099003|22082099003|261021133027099003|261021121427099003|56012099006|261102123227099003|261021135927099003|261022113327099003|261028144727099003|261026121527099003|261021130227099003|261026130827099003|261022105027099003|261022075727099003|261022115727099003|261102130727099003|261021123027099003|261026135527099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	gf14wTCAcnJtYcQkSeUvdJ9JSu9w8t9kBVkJRDQV48lshYrU+lSfd8CSLhtbvrj0ZHTNnj61+xmP5nsch8I0vEGx85oLHWswdXHfoUvhLKcrBeN7/Z505atK91pCo7ydJ+zxzRZWkROkb5AGCI8VSw/fnMpAI0PuY659TF8UHM3iy0P8uAMjbQ65jiRWSUoGAOIt7+RGN2EzSxaCuugDDqrkjtxyqvn54WvzCBLYV8zl0m51Y5y8+oB8VaXKGrXWRNUlux087dNGthcnCbwYn8l/ZaGgmGp16B2wC4QZdywoD5ptq+Q4JHAOzBhRrLfHyBseFn1APk+VuVFus/f0EfazKa0uCk1fWZpJ7fLxjwuOFpg6KAdyZl6H84qDZfONcWahRKzuzb9lvGGQj+fq8/AwnX2UfjPQcLxwiaiXmvke2cu+ZQmJvLxmXXUjpHOYSH/loCeZoZGa87lLGiKMCIuflROlOdBXYdDrDNVjOjI1JlQ+S3Ft0K7UAKvv40ldFJBG43tiH+3N3eQRhNkSm0lTGJyFpbLXp850LuJoFY+ukqmQi/kJMUMC0e7w73/hZXfSubhC6R+GtmHJbXKalwv58b/CH1gAgODNiqVZO7xpLmSHGENZoun+OxlT2Hsx1zxnn1wh3ElTIniZE22x2Ezgg+9beDs8Y6AmbvrwBlfXgJbxNpTq7HT90jsUpZR4f7D45ClRtFC0EB/794LaPA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(5023799004)(6133799003)(11063799006)(3023799007)(261009223027099003)(18002099003)(22082099003)(261021133027099003)(261021121427099003)(56012099006)(261102123227099003)(261021135927099003)(261022113327099003)(261028144727099003)(261026121527099003)(261021130227099003)(261026130827099003)(261022105027099003)(261022075727099003)(261022115727099003)(261102130727099003)(261021123027099003)(261026135527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	rY2O5TuXmrqzz0Odmmtr0upvudek5McSGcn9vWZ/a9yGu0THUNtBxzS5dRrQfDO+58hgh5jR8NJDD63X+9jgy19EUxi1vISeqYUqlnJThBHAB+ko8jvfmIcnqPmFGvkLEQ8MIdfpx1k/x4FCf75EjYpaqa2VfGY/acPkgLfYOnx/V5XQ26hFZJqzcAshS7Mphl6kTIynt+VNgZCoCIJCCO1rEJKHoDSkPPdZJ00qAXU6SwAYMnp+0TXBj3+KAbBBrMDdtus/89SYF4bG/EUbdJdzBTQpfgpOhBTCTjnhCibqimKhzoA/nggNPhxsax1BeYLuEKtq0RybCAi9R1F5YD0YByocXXv8E+sKjw9/S7OETIpEwSrLJfW8s1jm+iT0FuB2bOoiECqJCGHjtflqlp9eGrdRsrr+KLiVlHeVJ7OnLdKLqDxXAzP+W1nWEMST
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 10:40:19.8789
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f2eb73c7-82cb-4784-8cbe-08df57732726
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	EA8PEPF00000008.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9449
 
-On 12/11 10:19, Suzuki K Poulose wrote:
-> On 11/12/2026 01:34, Kohei Enju wrote:
-> > On 12/10 15:34, Suzuki K Poulose wrote:
-> > > On 10/12/2026 13:28, Kohei Enju wrote:
-> > > > On 12/10 11:39, sashiko-bot@kernel.org wrote:
-> > > > > Thank you for your contribution! Sashiko AI review found 3 potential
-> > > > > issues to consider:
-> > > > > - [High] KVM: arm64: realm_map_protected() undelegates granules it did
-> > > > >     not delegate
-> > > > 
-> > > > Hi Steve,
-> > > > 
-> > > > I tested this series on our hardware and believe this issue reported by
-> > > > sashiko is valid.
-> > > > 
-> > > > Please see the details below.
-> > > > 
-> > > > > [ ... ]
-> > > > > > +err_undelegate:
-> > > > > > +	/*
-> > > > > > +	 * Keep completed mappings: unmapping them would destroy their RIPAS.
-> > > > > > +	 * A range which cannot be undelegated remains owned by the RMM.
-> > > > > > +	 */
-> > > > > > +	phys_top = phys + ipa_top - ipa;
-> > > > > > +	if (WARN_ON(rmi_undelegate_range(phys, phys_top - phys))) {
-> > > > > > +		/* Progress is unknown, so pin the whole range. */
-> > > > > > +		for (; phys < phys_top; phys += PAGE_SIZE)
-> > > > > > +			get_page(phys_to_page(phys));
-> > > > > > +	}
-> > > > > > +	return ret < 0 ? ret : -ENXIO;
-> > > > > > +}
-> > > > > 
-> > > > > [Severity: High]
-> > > > > Can err_undelegate try to undelegate a live granule that this call did not
-> > > > > delegate, firing a guest-drivable WARN_ON and leaking a folio reference?
-> > > > 
-> > > > [Linux/KVM]
-> > > >     [  563.866697] ------------[ cut here ]------------
-> > > >     [  563.866726] WARNING: arch/arm64/kvm/rmi.c:838 at realm_map_ipa+0x464/0x598, CPU#49: CPU 35/KVM/5009
-> > > >     [...]
-> > > >     [  563.866965] pstate: 61402009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
-> > > >     [  563.866970] pc : realm_map_ipa+0x464/0x598
-> > > >     [  563.866975] lr : realm_map_ipa+0x1dc/0x598
-> > > >     [  563.866979] sp : ffff8000f4ddb550
-> > > >     [  563.866982] x29: ffff8000f4ddb590 x28: fffffffffffffff5 x27: 0000086057fd8000
-> > > >     [  563.866989] x26: ffff082f95330ec8 x25: 0000000000000000 x24: ffff082f95330000
-> > > >     [  563.866995] x23: 0000000000000000 x22: 0000000107204000 x21: ffff8000f4ddb5f8
-> > > >     [  563.867001] x20: 0000086057fd9000 x19: 0000000107205000 x18: ffff8000a4b69060
-> > > >     [  563.867007] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
-> > > >     [  563.867012] x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
-> > > >     [  563.867018] x11: 0000000000000000 x10: 0000000000000000 x9 : 0000000000000000
-> > > >     [  563.867024] x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
-> > > >     [  563.867029] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
-> > > >     [  563.867035] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000001
-> > > >     [  563.867042] Call trace:
-> > > >     [  563.867046]  realm_map_ipa+0x464/0x598 (P)
-> > > >     [  563.867052]  realm_mem_abort+0x284/0x3e0
-> > > >     [  563.867080]  kvm_handle_guest_abort+0x484/0x708
-> > > >     [  563.867085]  handle_exit+0xb8/0x208
-> > > >     [  563.867095]  kvm_arch_vcpu_ioctl_run+0x274/0xcc8
-> > > >     [  563.867100]  kvm_vcpu_ioctl+0x304/0x9d8
-> > > >     [  563.867128]  __arm64_sys_ioctl+0xd4/0x168
-> > > >     [  563.867146]  invoke_syscall+0xa8/0x130
-> > > >     [  563.867160]  el0_svc_common.constprop.0+0x4c/0x140
-> > > >     [  563.867164]  do_el0_svc+0x28/0x58
-> > > >     [  563.867168]  el0_svc+0x48/0x310
-> > > >     [  563.867186]  el0t_64_sync_handler+0xc0/0x108
-> > > >     [  563.867191]  el0t_64_sync+0x1b8/0x1c0
-> > > >     [  563.867199] ---[ end trace 0000000000000000 ]---
-> > > > 
-> > > > [RMM]
-> > > >     SMC_RMI_GRANULE_RANGE_DELEGATE    86057fd8000 86057fd9000 > RMI_ERROR_INPUT
-> > > >     SMC_RMI_GRANULE_RANGE_UNDELEGATE  86057fd8000 86057fd9000 > RMI_ERROR_INPUT
-> > > 
-> > > No, this is an RMM bug. RMI_GRANULE_RANGE_DELEGATE is supposed to skip
-> > > granules in the UNDELEGATED state. See Failure condition `state`, which
-> > > says:
-> > > 
-> > > "While processing the target range, the RMM encountered a Granule whose
-> > > state is neither GRAN_DELEGATED nor GRAN_UNDELEGATED."
-> > 
-> > I'm not sure why we would expect the granule state to be in the
-> > GRAN_UNDELEGATED (or GRAN_DELEGATED) here.
-> > 
-> > If another vCPU has already completed RMI_RTT_DATA_MAP for the same IPA
-> > using the same PA, wouldn't the granule be in GRAN_DATA state, in which
-> > case RMI_ERROR_INPUT from RMI_GRANULE_RANGE_DELEGATE is expected?
-> > 
-> > > 
-> > > The interesting question is, did RMI_RTT_DATA_MAP also fail ?
-> > 
-> > I didn't see RMI_RTT_DATA_MAP return an error for that IPA range.
-> > 
-> > However, realm_map_protected() explicitly handles RMI_SUCCESS with
-> > out_top == ipa by setting ret = -EAGAIN and jumping to err_undelegate.
-> 
-> There are two things here :
-> 
-> 1. RMM must not return out_top == ipa if there already exists a mapping, it
-> should report the ranges that it matched.
-> 
-> 2. Lets say the first CPU succeeded in the Granule delegate and is in
-> the DATA_MAP. Since we use the write lock for faults, only one should
-> proceed with the DATA_MAP and complete it before the lock is released.
-> So, definitely the second CPU must not see the partial progress and
-> hit a RMI_BLOCKED or RMI_BUSY. So the second CPU must observe GRAN_DATA
-> like you said, but the RMM must behave as (1).
+ccp creates the TSM device from __sev_snp_init_locked() with sev_cmd_mutex
+held, so the TIO commands have to use __sev_do_cmd_locked() and the status
+page has to be allocated by a special path to avoid a deadlock in
+snp_reclaim_pages(). The TSM is also destroyed from sev_firmware_shutdown().
 
-I agree with (2).
+Make the creation and destruction an interface of the TSM code instead:
+sev_tio_host_init() and sev_tio_host_uninit(), called by KVM from
+sev_hardware_setup() once SEV-SNP is initialized and from
+sev_hardware_unsetup() before the PSP is shut down. They are called without
+sev_cmd_mutex held so the TIO commands use sev_do_cmd() and the status page
+comes from snp_alloc_firmware_page(), and the init/uninit calls are removed
+from sev-dev.c. sev_tio_host_init() does nothing if the TSM device exists
+already, and sev_tio_init() does not fail if TIO_INIT has been done already
+(it survives kvm_amd reloads).
 
-On (1), I agree that out_top must advance once the RMM has matched the
-entry. But TF-RMM checks for a pending IRQ **before** checking whether the
-first leaf entry matches the requested PA, so it can return RMI_SUCCESS
-with out_top == ipa even if the mapping already exists. My log doesn't
-show out_top, so I can't confirm that this was the path taken.
+__sev_do_cmd_locked() is not used outside of sev-dev.c anymore, make it
+static again.
 
-Does this make sense to you?
+The PSP device is returned by the new sev_get_device() as it is not known
+to the TSM code anymore.
 
-Thanks,
-Kohei
+Signed-off-by: Alexey Kardashevskiy <aik@amd.com>
+---
+ arch/x86/include/asm/sev.h       |  9 +++
+ drivers/crypto/ccp/sev-dev-tio.h |  4 +-
+ drivers/crypto/ccp/sev-dev.h     |  5 +-
+ arch/x86/kvm/svm/sev.c           |  4 +
+ drivers/crypto/ccp/sev-dev-tio.c | 11 +--
+ drivers/crypto/ccp/sev-dev-tsm.c | 81 ++++++++++++++------
+ drivers/crypto/ccp/sev-dev.c     | 46 +++++------
+ 7 files changed, 99 insertions(+), 61 deletions(-)
 
-> 
-> 
-> > So reaching err_undelegate doesn't necessarily mean RMI_RTT_DATA_MAP
-> > returned an error. The log doesn't show out_top, so I can't confirm
-> > whether that was the path taken.
-> 
-> 
-> 
-> Suzuki
-> 
-> > 
-> > Please let me know if I'm missing something.
-> > 
-> > Thanks,
-> > Kohei
-> > 
-> > > If so, that is again an RMM bug. i.e., RMM must skip if the RTTE entry
-> > > matches the oaddr the command is requesting (a race with multiple
-> > > vcpus faulting on the same address)
-> > > 
-> > > (walk.rtte.state == RTTE_DATA
-> > > && walk.rtte.addr != oaddr_first)
-> > > 
-> > > Otherwise, we hae a serious problem with the KVM RMM driver, trying to
-> > > map two different PAs to the same IPA.
-> > > 
-> > > Suzuki
+diff --git a/arch/x86/include/asm/sev.h b/arch/x86/include/asm/sev.h
+index c7ea9845351e3..adfdaee4450e2 100644
+--- a/arch/x86/include/asm/sev.h
++++ b/arch/x86/include/asm/sev.h
+@@ -687,4 +687,13 @@ static inline void snp_enable_rmpopt(void) {}
+ static inline void snp_shutdown(void) {}
+ #endif
+ 
++#if IS_ENABLED(CONFIG_PCI_TSM) && IS_ENABLED(CONFIG_CRYPTO_DEV_SP_PSP)
++/* Exported by ccp, called by KVM when SEV-SNP is initialized and before the PSP is shut down */
++int sev_tio_host_init(void);
++void sev_tio_host_uninit(void);
++#else
++static inline int sev_tio_host_init(void) { return -ENODEV; }
++static inline void sev_tio_host_uninit(void) { }
++#endif
++
+ #endif
+diff --git a/drivers/crypto/ccp/sev-dev-tio.h b/drivers/crypto/ccp/sev-dev-tio.h
+index f3e3fbc2192b4..c00864b211de4 100644
+--- a/drivers/crypto/ccp/sev-dev-tio.h
++++ b/drivers/crypto/ccp/sev-dev-tio.h
+@@ -115,10 +115,10 @@ struct tio_host {
+ 	struct sev_tio_status status;
+ };
+ 
+-/* Set by sev_tsm_init_locked(), see dsm_probe() for when it is not set yet */
++/* Set by sev_tio_host_init(), see dsm_probe() for when it is not set yet */
+ #define tsm_dev_to_tio_host(tsmdev)	((struct tio_host *)dev_get_drvdata(&(tsmdev)->dev))
+ 
+-int sev_tio_init_locked(void *tio_status_page);
++int sev_tio_init(void *tio_status_page);
+ int sev_tio_continue(struct tsm_dsm_tio *dev_data);
+ 
+ int sev_tio_dev_create(struct tsm_dsm_tio *dev_data, u16 device_id, u16 root_port_id,
+diff --git a/drivers/crypto/ccp/sev-dev.h b/drivers/crypto/ccp/sev-dev.h
+index 7e288c499a270..affb7a7419156 100644
+--- a/drivers/crypto/ccp/sev-dev.h
++++ b/drivers/crypto/ccp/sev-dev.h
+@@ -69,15 +69,12 @@ struct sev_device {
+ int sev_dev_init(struct psp_device *psp);
+ void sev_dev_destroy(struct psp_device *psp);
+ 
+-int __sev_do_cmd_locked(int cmd, void *data, int *psp_ret);
+-
+ void sev_pci_init(void);
+ void sev_pci_exit(void);
+ 
+ struct page *snp_alloc_hv_fixed_pages(unsigned int num_2mb_pages);
+ void snp_free_hv_fixed_pages(struct page *page);
+ 
+-void sev_tsm_init_locked(struct sev_device *sev, void *tio_status_page);
+-void sev_tsm_uninit(struct sev_device *sev);
++struct device *sev_get_device(void);
+ 
+ #endif /* __SEV_DEV_H */
+diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+index b90c5f14c1ac9..ae246914c9734 100644
+--- a/arch/x86/kvm/svm/sev.c
++++ b/arch/x86/kvm/svm/sev.c
+@@ -3231,6 +3231,9 @@ void __init sev_hardware_setup(void)
+ 			snp_supported_policy_bits = sev_get_snp_policy_bits() &
+ 						    KVM_SNP_POLICY_MASK_VALID;
+ 			nr_ciphertext_hiding_asids = init_args.max_snp_asid;
++
++			/* SEV-TIO is optional, ignore the result */
++			sev_tio_host_init();
+ 		}
+ 
+ 		/*
+@@ -3299,6 +3302,7 @@ void sev_hardware_unsetup(void)
+ 	misc_cg_set_capacity(MISC_CG_RES_SEV, 0);
+ 	misc_cg_set_capacity(MISC_CG_RES_SEV_ES, 0);
+ 
++	sev_tio_host_uninit();
+ 	sev_platform_shutdown();
+ }
+ 
+diff --git a/drivers/crypto/ccp/sev-dev-tio.c b/drivers/crypto/ccp/sev-dev-tio.c
+index c8c00e4acc1a0..3d237a573c421 100644
+--- a/drivers/crypto/ccp/sev-dev-tio.c
++++ b/drivers/crypto/ccp/sev-dev-tio.c
+@@ -700,7 +700,7 @@ static int spdm_ctrl_alloc(struct tsm_dsm_tio *dev_data)
+ 	return ret;
+ }
+ 
+-int sev_tio_init_locked(void *tio_status_page)
++int sev_tio_init(void *tio_status_page)
+ {
+ 	struct sev_tio_status *tio_status = tio_status_page;
+ 	struct sev_data_tio_status data_status = {
+@@ -709,7 +709,7 @@ int sev_tio_init_locked(void *tio_status_page)
+ 	int ret, psp_ret;
+ 
+ 	data_status.status_paddr = __psp_pa(tio_status_page);
+-	ret = __sev_do_cmd_locked(SEV_CMD_TIO_STATUS, &data_status, &psp_ret);
++	ret = sev_do_cmd(SEV_CMD_TIO_STATUS, &data_status, &psp_ret);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -720,16 +720,17 @@ int sev_tio_init_locked(void *tio_status_page)
+ 	if (!tio_status->tio_en && !tio_status->tio_init_done)
+ 		return -ENOENT;
+ 
++	/* TIO_INIT survives the module reload, it is done once per SNP_INIT */
+ 	if (tio_status->tio_init_done)
+-		return -EBUSY;
++		return 0;
+ 
+ 	struct sev_data_tio_init ti = { .length = sizeof(ti) };
+ 
+-	ret = __sev_do_cmd_locked(SEV_CMD_TIO_INIT, &ti, &psp_ret);
++	ret = sev_do_cmd(SEV_CMD_TIO_INIT, &ti, &psp_ret);
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = __sev_do_cmd_locked(SEV_CMD_TIO_STATUS, &data_status, &psp_ret);
++	ret = sev_do_cmd(SEV_CMD_TIO_STATUS, &data_status, &psp_ret);
+ 	if (ret)
+ 		return ret;
+ 
+diff --git a/drivers/crypto/ccp/sev-dev-tsm.c b/drivers/crypto/ccp/sev-dev-tsm.c
+index 097d694b64e8c..567d0b2a5d2df 100644
+--- a/drivers/crypto/ccp/sev-dev-tsm.c
++++ b/drivers/crypto/ccp/sev-dev-tsm.c
+@@ -218,7 +218,7 @@ static struct pci_tsm *tio_pf0_probe(struct pci_dev *pdev, struct tsm_dev *tsmde
+ static struct pci_tsm *dsm_probe(struct tsm_dev *tsmdev, struct pci_dev *pdev)
+ {
+ 	/*
+-	 * tsm_register() makes the TSM device visible before sev_tsm_init_locked() can set its
++	 * tsm_register() makes the TSM device visible before sev_tio_host_init() can set its
+ 	 * driver data (the TIO status, see tsm_dev_to_tio_host()), so a device connected in this
+ 	 * short window must be refused as the PSP commands need the status.
+ 	 */
+@@ -345,6 +345,9 @@ static const struct pci_tsm_ops sev_tsm_ops = {
+ 	.disconnect = dsm_disconnect,
+ };
+ 
++/* Serializes sev_tio_host_init() and sev_tio_host_uninit() */
++static DEFINE_MUTEX(sev_tio_host_mutex);
++
+ static int match_sev_tio_tsm(struct device *dev, const void *data)
+ {
+ 	struct tsm_dev *tsmdev = container_of(dev, struct tsm_dev, dev);
+@@ -353,7 +356,7 @@ static int match_sev_tio_tsm(struct device *dev, const void *data)
+ 	       tsmdev->pci_ops == &sev_tsm_ops;
+ }
+ 
+-/* Finds the TSM device which sev_tsm_init_locked() created under the PSP, takes a reference */
++/* Finds the TSM device which sev_tio_host_init() created under the PSP, takes a reference */
+ static struct tsm_dev *sev_tio_find_tsm(struct device *psp)
+ {
+ 	struct device *dev = device_find_child(psp, NULL, match_sev_tio_tsm);
+@@ -361,35 +364,58 @@ static struct tsm_dev *sev_tio_find_tsm(struct device *psp)
+ 	return dev ? container_of(dev, struct tsm_dev, dev) : NULL;
+ }
+ 
+-void sev_tsm_init_locked(struct sev_device *sev, void *tio_status_page)
++/*
++ * Called by KVM after SEV-SNP is initialized. Creates the TSM device, does nothing
++ * if it exists already. Returns -ENODEV if there is no SEV-TIO.
++ */
++int sev_tio_host_init(void)
+ {
+-	struct tio_host *host = kzalloc_obj(*host);
++	struct tio_host *host;
+ 	struct sev_tio_status *t;
+ 	struct tsm_dev *tsmdev;
++	struct device *dev;
++	void *status_page;
+ 	int ret;
+ 
+-	if (!host)
+-		return;
++	guard(mutex)(&sev_tio_host_mutex);
+ 
+-	t = &host->status;
++	dev = sev_get_device();
++	if (!dev)
++		return -ENODEV;
+ 
+-	tsmdev = sev_tio_find_tsm(sev->dev);
+-	if (WARN_ON(tsmdev)) {
++	tsmdev = sev_tio_find_tsm(dev);
++	if (tsmdev) {
+ 		put_device(&tsmdev->dev);
++		return 0;
++	}
++
++	host = kzalloc_obj(*host);
++	status_page = snp_alloc_firmware_page(GFP_KERNEL_ACCOUNT | __GFP_ZERO);
++	if (!host || !status_page) {
++		ret = -ENOMEM;
+ 		goto free_exit;
+ 	}
+ 
+-	ret = sev_tio_init_locked(tio_status_page);
++	t = &host->status;
++
++	ret = sev_tio_init(status_page);
+ 	if (ret) {
+-		pr_warn("SEV-TIO STATUS failed with %d\n", ret);
+-		goto error_exit;
++		/* No SEV-TIO support or it is disabled, not an error */
++		if (ret != -ENOENT)
++			pr_warn("SEV-TIO STATUS failed with %d\n", ret);
++		ret = ret == -ENOENT ? -ENODEV : ret;
++		goto free_exit;
+ 	}
+ 
+-	tsmdev = tsm_register(sev->dev, &sev_tsm_ops);
+-	if (IS_ERR(tsmdev))
+-		goto error_exit;
++	memcpy(t, status_page, sizeof(*t));
+ 
+-	memcpy(t, tio_status_page, sizeof(*t));
++	tsmdev = tsm_register(dev, &sev_tsm_ops);
++	if (IS_ERR(tsmdev)) {
++		ret = PTR_ERR(tsmdev);
++		pr_err("Failed to enable SEV-TIO: ret=%d en=%d initdone=%d SEV=%d\n",
++		       ret, t->tio_en, t->tio_init_done, boot_cpu_has(X86_FEATURE_SEV));
++		goto free_exit;
++	}
+ 
+ 	/*
+ 	 * tsm_register() creates and exposes the TSM device, so it is not possible to have
+@@ -408,21 +434,31 @@ void sev_tsm_init_locked(struct sev_device *sev, void *tio_status_page)
+ 		  t->devctx_size, t->tdictx_size,
+ 		  t->tio_crypto_alg);
+ 
+-	return;
++	host = NULL;
++	ret = 0;
+ 
+-error_exit:
+-	pr_err("Failed to enable SEV-TIO: ret=%d en=%d initdone=%d SEV=%d\n",
+-	       ret, t->tio_en, t->tio_init_done, boot_cpu_has(X86_FEATURE_SEV));
+ free_exit:
++	if (status_page)
++		snp_free_firmware_page(status_page);
+ 	kfree(host);
++
++	return ret;
+ }
++EXPORT_SYMBOL_GPL(sev_tio_host_init);
+ 
+-void sev_tsm_uninit(struct sev_device *sev)
++/* Called by KVM before the PSP is shut down */
++void sev_tio_host_uninit(void)
+ {
++	struct device *dev = sev_get_device();
+ 	struct tio_host *host;
+ 	struct tsm_dev *tsmdev;
+ 
+-	tsmdev = sev_tio_find_tsm(sev->dev);
++	guard(mutex)(&sev_tio_host_mutex);
++
++	if (!dev)
++		return;
++
++	tsmdev = sev_tio_find_tsm(dev);
+ 	if (!tsmdev)
+ 		return;
+ 
+@@ -432,3 +468,4 @@ void sev_tsm_uninit(struct sev_device *sev)
+ 	put_device(&tsmdev->dev);
+ 	kfree(host);
+ }
++EXPORT_SYMBOL_GPL(sev_tio_host_uninit);
+diff --git a/drivers/crypto/ccp/sev-dev.c b/drivers/crypto/ccp/sev-dev.c
+index 07dc237bcdabc..2511d4f3272e6 100644
+--- a/drivers/crypto/ccp/sev-dev.c
++++ b/drivers/crypto/ccp/sev-dev.c
+@@ -385,6 +385,12 @@ static int sev_write_init_ex_file_if_required(int cmd_id)
+ 	return sev_write_init_ex_file();
+ }
+ 
++/*
++ * snp_reclaim_pages() needs __sev_do_cmd_locked(), and __sev_do_cmd_locked()
++ * needs snp_reclaim_pages(), so a forward declaration is needed.
++ */
++static int __sev_do_cmd_locked(int cmd, void *data, int *psp_ret);
++
+ int snp_reclaim_pages(unsigned long paddr, unsigned int npages, bool locked)
+ {
+ 	int ret, err, i;
+@@ -850,7 +856,7 @@ static int snp_reclaim_cmd_buf(int cmd, void *cmd_buf)
+ 	return 0;
+ }
+ 
+-int __sev_do_cmd_locked(int cmd, void *data, int *psp_ret)
++static int __sev_do_cmd_locked(int cmd, void *data, int *psp_ret)
+ {
+ 	struct cmd_buf_desc desc_list[CMD_BUF_DESC_MAX] = {0};
+ 	struct psp_device *psp = psp_master;
+@@ -1030,6 +1036,17 @@ int sev_do_cmd(int cmd, void *data, int *psp_ret)
+ }
+ EXPORT_SYMBOL_GPL(sev_do_cmd);
+ 
++/* Returns the PSP device, to be the parent of the SEV-TIO host TSM device */
++struct device *sev_get_device(void)
++{
++	struct psp_device *psp = psp_master;
++
++	if (!psp || !psp->sev_data)
++		return NULL;
++
++	return ((struct sev_device *)psp->sev_data)->dev;
++}
++
+ static int __sev_init_locked(int *error)
+ {
+ 	struct sev_data_init data;
+@@ -1647,27 +1664,6 @@ static int __sev_snp_init_locked(int *error, unsigned int max_snp_asid)
+ 	atomic_notifier_chain_register(&panic_notifier_list,
+ 				       &snp_panic_notifier);
+ 
+-	if (data.tio_en) {
+-		struct page *page;
+-
+-		/*
+-		 * This executes with the sev_cmd_mutex held so down the stack
+-		 * snp_reclaim_pages(locked=false) might be needed (which is extremely
+-		 * unlikely) but will cause a deadlock.
+-		 * Instead of exporting __snp_alloc_firmware_pages(), allocate a page
+-		 * for this one call here.
+-		 */
+-		page = __snp_alloc_firmware_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO,
+-						  0, true);
+-		if (page) {
+-			void *tio_status = page_address(page);
+-
+-			sev_tsm_init_locked(sev, tio_status);
+-
+-			__snp_free_firmware_pages(page, 0, true);
+-		}
+-	}
+-
+ 	sev_es_tmr_size = SNP_TMR_SIZE;
+ 
+ 	snp_enable_rmpopt();
+@@ -3001,12 +2997,6 @@ static void __sev_firmware_shutdown(struct sev_device *sev, bool panic)
+ 
+ static void sev_firmware_shutdown(struct sev_device *sev)
+ {
+-	/*
+-	 * Calling without sev_cmd_mutex held as TSM will likely try disconnecting
+-	 * IDE and this ends up calling sev_do_cmd() which locks sev_cmd_mutex.
+-	 */
+-	sev_tsm_uninit(sev);
+-
+ 	/*
+ 	 * Remove the sysfs interface before taking the sev_cmd_mutex.
+ 	 * sysfs_remove_group() waits for in-flight _show()/_store() handlers
+-- 
+2.55.0
+
