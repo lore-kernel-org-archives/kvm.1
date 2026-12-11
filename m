@@ -1,72 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017249;
-	b=si5zJGdGgW7b+587fSJX0HtE7KfKrhHxIozAm1KPvQSI7mCIoIWtO77FWhY48/1acRBr
-	 u3m+t+YuO0/765nkaa5ipOiBJBaY0Ej4aD9SQf91mvY9PND1Y6jhsSg1ZQY69LrGqnnob
-	 msxRY8Yh9vLXJbidt7uqPz7kaK/Q1meVXzDNuqWJQ4p1H0ESRGt0XoFDGD3Pvtmu/N3pU
-	 WL7U9xA4MrBgK7fuViHbcTB+Icfzv5nki5QRiSaF1fS+dWR9EpC2JNM0Qa2tRzSVoLUrZ
-	 Aj6Hi/knw8MwR8jtyxRsz0QlrwQp44sDYbFc+EtBxwPCEHNZNjqK+GbuePfSNWZT1mw==
+	t=1797018874;
+	b=Eh41NVJl+B9jAwKpgT7sTUGL9yo0cdibswbqxSlZiLywekn42TIdcJLn6m3HBeHOC2DE
+	 jW0l5JUWOuSstR/k3tHg3wZtUpfQhTkPRwQUb2yB91JCzVeMRozpEJ8ZE3IjFQ/PTJb2n
+	 Pd127sq5gy/ClpjjZdxkjGUriw3AzVTEBpuL+BWt1/wQDPQnCiFk25xWevOLHXUbj4nuf
+	 DA/p5bRQi1lB3Yj6hYR7rqP5l6Ei3jgocoz9WdQtgdeByfXVqYRrfKvy9jZK3McNZVmlX
+	 w0lUIpft4Jnwc/C2Be9mzVEmY3lNFJIhVkqtD1cn9X/O/BgZfXCOqDBwCPNgdbI1QOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018874;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=GFLo//a35CFqqpFGXu6tSsI9SCrvjd+xTXATLZIb7bs=;
-	b=0N+INAnywx/Hf8bBGMsghO6TAYTVigVyo2ev9P8eFHBLj3/WbgH3c6Er0nJhccMBnCna
-	 rQBtpy4OWyEqfQ/NJw57HQpbdxPKzGknOXopTp0h34LjoBS4ptvU6kIIrZJP+szRbVGZQ
-	 HIIhGIgaroFal/DMLPNA8K1NefzifDMEKu1+XAdkW+VC4ySwZI2oz78FUlkK3OZTMRqdG
-	 ZGSuWdTp8kyaug+I1ZNEeHOnPV8u91vIi1YEcSFaOY1NzMhb6Zi08OBjI/+p24ScntxhU
-	 fbWeFrBc+WurDh7lk8jIEz3022232Sx8phMCLMo/9n7Nb7P0NrR8Dqv2FMNrhx5xXtg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=OppkNxTHK9wWwPGwEVqxUzs9m1QV6eMXdsHGXC85Lig=;
+	b=NDzz/wFqAmJEfJu9aFKSUYvFcX9q4eESHkFMec3++53JrzhdZH7/YoILT/UEq02/ENTe
+	 EDeiGdq0bdW9vJWa3yszY+Fd0Y0cGrh1gB3JqMDg34lVP8iM6YvlUOe66TxLekLj2uGgH
+	 UJ0YSJhzqfsRS/0meXXMLtABsBu1UImNVaDmshdc81PL6KFvKSHqHyUd6UaFWIN7VWFq4
+	 ZagiW1PxO1mWdBJpXUa8bAtvgBWZKbhGieGhIpl0NQIQ0UKlT1K5frXbQVtqt/dDbnkk/
+	 edVkFE08a1Nyu+NDX5CPwdnwYL5+1icXSdeMfYrGdvmBdTxvOh7IL08iS5GjB5KleUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pu0MhmnC;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=XR9zi6Nf;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF665606A327
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 19:27:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF665606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7670B606A32D
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 19:54:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7670B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pu0MhmnC
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38751f8cc15so2766490eec.1
-        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 11:27:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=XR9zi6Nf
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55bd96affd2so11211941cf.1
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 11:54:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797017248; x=1797622048; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GFLo//a35CFqqpFGXu6tSsI9SCrvjd+xTXATLZIb7bs=;
-        b=pu0MhmnCePWeEZZMqSgzqfi6s2S3MvYtiJiejeEdGOF+RXIcWUf3qILBzIa+SEE3U0
-         6dPvc1/HAOj3VqEIjDfbVE/o8JU2a29wsX0toVGEzMRtFa+s+IXTkRO6ovKzyOVRiuP3
-         ur6RPVMz/+n0deRwjsQBdrKQCgfrBilIQxOdEmzlO04VbOdU9ruNh76st9I9esPpxNSz
-         S7mB154cCHwaAIqsllJhU8//uWipiGNCsoRbT3GEdL/zyW4Jd40DX8OZReustVjPR/G5
-         DGP20okOEk/o+8PxlwuR7UMynpw0/i0dcF6BcBoSsTW1pxbOaPGgiUc4XUEMBg8971iR
-         IWbQ==
+        d=ziepe.ca; s=google; t=1797018873; x=1797623673; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OppkNxTHK9wWwPGwEVqxUzs9m1QV6eMXdsHGXC85Lig=;
+        b=XR9zi6NfJHVIecluG18qq09B7rXByJvwwODD1qgJOj6k0/lU17XPLo0v7oeZqJjYK/
+         2QQDBTccRR5VCjVyS8SpLJC6L55vyyDCCXFfrld4FyKzlgAgwRbAeugu6y6wy77/Sf+K
+         dFZ3q7qfj626dnIW2itEf5x47XUebyCt6O/IuG9RNZPUgTi2YYzeim+Wyj5mStH0/pzG
+         MM46fOiFuS3iFg7ZacYC5yLYrbNt6pvO4PlKmh8/4JWd13iy3J+LR7JXAcRLvLqVY9dZ
+         waKZc4z+N/gi6RLRSLMx9l2P9IAyyUZ7m4zVNxSDvo+G3MxWcmASdqA+Jq1o9taPEGiI
+         1Ohg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797017248; x=1797622048;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        d=1e100.net; s=20260707; t=1797018873; x=1797623673;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GFLo//a35CFqqpFGXu6tSsI9SCrvjd+xTXATLZIb7bs=;
-        b=Hzm+PSKN6uTHuD4h8L8aEnNyPA3mo2HmUQHuFAsqQEgXoXlY8A1FjrN0qgw11stJch
-         lNh+/e/8jjCP49pOWBWI2gvqFGqfLqQZZVhOJV1R7SsXh6PKX4BHpKFoQiKEj6fPl1+Y
-         6qnKLRopKlhjZx482zRYNQlMSm79MeHex692pmbIfuY2XgYzxJPEFN7CJaHrCrilLfLf
-         bjjoJImlmkW1mgCvc5l++aBu1FQWos8WNTjqfX7W/7UzZHdvCxsjho5SYk1dj4n34xBj
-         ULVALReGD65Urltcq45YvbfzLJgdvZD4ULWdOVHXPyW4/m5UJQbcu68r2wlD7bFwBy0H
-         1vxA==
-X-Forwarded-Encrypted: i=1; AL+hErHwzl0sB2JVuidEwojazevn0WAIknai5r+jirT6X5fB41vNE3FsdxESQWeUDzLhcEbsRR0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+Ez64eT0tEOmVeN/GJW1j1i7tqYs/FiOoY3y0UtJsBSlanEC9
-	ub/NFpKCY4PwQVkn3Qs6nQHH/TKFidSMAncte+9cqgtInWJTfKYKB4MLQzmpUEyVWWMY4TyuNcw
-	yiLDG1TaaTZs5NBwRUY1Yw5+NQQ==
-X-Received: from dybvz2.prod.google.com ([2002:a05:7301:7a02:b0:386:a06c:3241])
- (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:324d:b0:380:d1bd:ed2c with SMTP id 5a478bee46e88-389e3652195mr3893139eec.27.1797017247445;
- Fri, 11 Dec 2026 11:27:27 -0800 (PST)
-Date: Fri, 11 Dec 2026 19:27:26 +0000
+        bh=OppkNxTHK9wWwPGwEVqxUzs9m1QV6eMXdsHGXC85Lig=;
+        b=iHYvyp7LwibXT+uvsRQzQ62SyYC7qZQ3STlmzS8YdbuKGQ8k7TP85qKOTgFo6fjToQ
+         fy33JFcEAV5ZQF9xk+NH0eGVXYmqeWx4U2pEBXL7wdX/jQUCoX5FuEl+HQEL/x+lj1QV
+         hXIziyFSpmX/uXGqUot6ccAbExWu21NytQ5mdygA4Y0KQkuQ6axJnK+UN9VGYyeazsX7
+         lBeDVYcWZZNiyVyEUAqAXPem9shInHoVYlB5+HxGzabbQtgJ09RpyN4WSW7uiTLkhSnu
+         mznH+S7Ot+fdCeK20qh9ey4WwbfEHtwvEAsWMKGRkzCbiSQ2LfeHuJNn/+Z9KvLV6/0Q
+         HLmQ==
+X-Forwarded-Encrypted: i=1; AL+hErEOinG7xn7XsTbGrQZ/CtrZMqzH9+q4WEQDPydEWHNOAiyM8yoyfP2s+ceKusw9NDJH39g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GywekLp7ZxC+CsE3WDB8OR3FIRntWcS+H5ijon0r6rS59Mn2i
+	lzu4fzsybb2Kx8fJYS28CpNENxTL0t7GQ4TZSyvTwpb70ERBswkSege3xB+2zrzNNZE=
+X-Gm-Gg: AZFdTZdU4GG2G6WvSkMcEU7VJJAq+eZeIiRW+iC6YNjZBLXAVOqJCKbVJdn8dFn3yMQ
+	zjIxupUb00H6zL5EJuXVGDJFhsJsX+BuNmYl3tVqBHANOSKG6O0rCbXY+IwBLkarEysM2ReX3gy
+	bfNEfguCyIOiOT23QYvXsgJnBT3eVdvheArcIGPxSNdu18otOHKMe65Aws1mj5H0CXGrrw4aZl+
+	KAMvsSFk/rc+P+gULl+fbhnQkZLgivS1dF4a34UrJqhADKTgMzsQqOGKGT+RlOgz7L5FiMe0Exa
+	p+T/gPCc7jvbxGeWQMlGNzfIwwOIW3WfbNiLunO1nm7/d160Eik80xlTuNHhANH0dKFNij3uVF2
+	nZQtJUetGF2Hy6/tqhDn/6f3GuoWoVV8PpZtfPtHJmdOASefHvcVmJzsGvc4phvTmg4d0Sd/ZIw
+	wOn7SJkxKaOQCiIOn4pNi5+JpfStWKaCVykL3Zsgwo+0Tp1W8y9UwcwF79L0VrGIIiZqzBQClkG
+	nw4935iPXsmOk8pycScFOqM60DIqgzxNAqxjSeyQMpt0AI+l22jdan5pPDzv8V/Qdb8jsLNSr2M
+	0dnpbPFF05UjIND+mMJpHC9wvslj1AgcRnhxxHQKKs17bCK4YPj9nS6z5ZNe1LeAyHsR6MMj1+X
+	Xo2WH8CSjn/rMonbatfc9KljzLSfxtN4Xdhd4DVHbTt/fEzvHcvM3
+X-Received: by 2002:a05:622a:1ba6:b0:536:5880:18d4 with SMTP id d75a77b69052e-55ea6ccfee4mr3287051cf.11.1797018873324;
+        Fri, 11 Dec 2026 11:54:33 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e9a7b0f54sm24257561cf.28.2026.12.11.11.54.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 11:54:32 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xc6hM-0000000DWxQ-0byW;
+	Fri, 11 Dec 2026 15:54:32 -0400
+Date: Fri, 11 Dec 2026 15:54:32 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: x86@kernel.org, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Lukas Wunner <lukas@wunner.de>, Jiri Pirko <jiri@resnulli.us>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	"Steven Rostedt (VMware)" <rostedt@goodmis.org>,
+	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Tycho Andersen (AMD)" <tycho@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Michael Roth <michael.roth@amd.com>,
+	Liam Merwick <liam.merwick@oracle.com>,
+	Pavan Kumar Paluri <papaluri@amd.com>,
+	Joerg Roedel <jroedel@suse.de>,
+	"Pratik R. Sampat" <prsampat@amd.com>, linux-coco@lists.linux.dev,
+	Santosh Shukla <santosh.shukla@amd.com>,
+	Scott Soule Cheloha <scott.cheloha@amd.com>,
+	Ackerley Tng <ackerleytng@google.com>,
+	Fuad Tabba <tabba@google.com>, Xu Yilun <yilun.xu@linux.intel.com>,
+	aik@ozlabs.ru
+Subject: Re: [PATCH kernel 1/4] crypto/ccp/tio: Keep the SEV-TIO host state
+ in the TSM device driver data
+Message-ID: <20261211195432.GH2497031@ziepe.ca>
+References: <20261211103813.3880585-1-aik@amd.com>
+ <20261211103813.3880585-2-aik@amd.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -75,176 +131,29 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211192726.1529908-1-almasrymina@google.com>
-Subject: [PATCH v1] KVM: SVM: Use apic_map in avic_kick_vcpu_by_physical_id()
-From: Mina Almasry <almasrymina@google.com>
-To: Paolo Bonzini <pbonzini@redhat.com>, 
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Maxim Levitsky <mlevitsk@redhat.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Cc: Mina Almasry <almasrymina@google.com>, Sean Christopherson <seanjc@google.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H. Peter Anvin" <hpa@zytor.com>, Jim Mattson <jmattson@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211103813.3880585-2-aik@amd.com>
 
-Use kvm->arch.apic_map under RCU in avic_kick_target_vcpus_fast() so
-avic_kick_vcpu_by_physical_id() resolves a target physical APIC ID to its
-struct kvm_vcpu in O(1) via map->phys_map[], matching
-kvm_irq_delivery_to_apic_fast() and kvm_sched_yield().  Fall back to
-kvm_get_vcpu_by_id() if the map is missing, physical_id is out of range,
-or the phys_map[] entry is unmapped or aliased to preserve identical
-lookup semantics.
+On Fri, Dec 11, 2026 at 09:38:10PM +1100, Alexey Kardashevskiy wrote:
+> @@ -369,6 +391,13 @@ void sev_tsm_init_locked(struct sev_device *sev, void *tio_status_page)
+>  
+>  	memcpy(t, tio_status_page, sizeof(*t));
+>  
+> +	/*
+> +	 * tsm_register() creates and exposes the TSM device, so it is not possible to have
+> +	 * the driver data set before the device is visible. Until it is set, dsm_probe()
+> +	 * refuses to connect devices.
+> +	 */
+> +	dev_set_drvdata(&tsmdev->dev, host);
 
-When (x2)AVIC hardware encounters a non-running target vCPU during IPI
-delivery (AVIC_IPI_FAILURE_TARGET_NOT_RUNNING),
-avic_kick_vcpu_by_physical_id() currently looks up the target vCPU via
-kvm_get_vcpu_by_id().  kvm_get_vcpu_by_id() only has an O(1) fast path
-when the target vCPU's vcpu_id equals its vcpu_idx.  On multi-socket
-guests where the VMM aligns per-socket APIC IDs to power-of-two
-boundaries (for example, a 480-vCPU guest with socket 0 at APIC IDs
-0..239 and socket 1 at APIC IDs 256..495), every vCPU on socket 1 has
-vcpu_id != vcpu_idx.  As a result, every incomplete-IPI VM-exit
-targeting a socket-1 vCPU degrades into an O(N) linear walk over
-kvm->vcpu_array via xa_find_after() / xas_load() (and up to 16 * O(N)
-walks in x2APIC logical mode).
+That's because this is an anti-pattern for building a subsystem :\
 
-Checking target_apic->vcpu->vcpu_id == physical_id before accepting a
-phys_map[] hit and falling back to kvm_get_vcpu_by_id() handles edge
-cases where phys_map[] may not map physical_id directly, such as an
-xAPIC-mode vCPU with vcpu_id > 255 without KVM_X2APIC_API_USE_32BIT_IDS,
-xAPIC ID aliasing onto phys_map[(u8)vcpu_id], a target vCPU whose APIC
-is hardware-disabled, or a transient map update before an AVIC inhibit
-takes effect.
+The driver should own the memory that encloses the subsystems struct,
+and everything should have a container_of relationship so this doesn't
+end in troubles like this where the lifetimes don't make sense.
 
-Discovered via host CPU profiling on a dual-socket AMD EPYC Turin host
-with x2AVIC enabled running a 480-vCPU guest with sparse per-socket APIC
-IDs under high-concurrency TCP request/response networking workloads.
-With this change, host CPU time spent in avic_kick_vcpu_by_physical_id()
-and xarray traversal dropped from 14-29% of non-halt host CPU cycles to
-~0%, improving 10,000-flow TCP request/response throughput by ~65%
-(1.97M -> 3.25M transactions/sec, mean latency -39.6%) and 1,000-flow
-TCP request/response throughput by ~60% (2.02M -> 3.23M
-transactions/sec).  KVM APIC selftests (recalc_apic_map_test,
-xapic_ipi_test, max_vcpuid_cap_test, xapic_state_test) pass on AMD EPYC
-Turin with kvm_amd.avic=Y.
+It is probably easier to fix that after this patch but <SIGH>
 
-Fixes: 7223fd2d5338 ("KVM: SVM: Use target APIC ID to complete AVIC IRQs when possible")
-Cc: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
-Cc: Jim Mattson <jmattson@google.com>
-Signed-off-by: Mina Almasry <almasrymina@google.com>
----
- arch/x86/kvm/svm/avic.c | 51 +++++++++++++++++++++++++++++++----------
- 1 file changed, 39 insertions(+), 12 deletions(-)
-
-diff --git a/arch/x86/kvm/svm/avic.c b/arch/x86/kvm/svm/avic.c
-index 1a184d167fb5..ffdb4a3733f7 100644
---- a/arch/x86/kvm/svm/avic.c
-+++ b/arch/x86/kvm/svm/avic.c
-@@ -502,23 +502,45 @@ static void avic_kick_vcpu(struct kvm_vcpu *vcpu, u32 icrl)
- 					icrl & APIC_VECTOR_MASK);
- }
- 
--static void avic_kick_vcpu_by_physical_id(struct kvm *kvm, u32 physical_id,
--					  u32 icrl)
-+static void avic_kick_vcpu_by_physical_id(struct kvm *kvm,
-+					  struct kvm_apic_map *map,
-+					  u32 physical_id, u32 icrl)
- {
-+	struct kvm_vcpu *target_vcpu = NULL;
-+
- 	/*
--	 * KVM inhibits AVIC if any vCPU ID diverges from the vCPUs APIC ID,
--	 * i.e. APIC ID == vCPU ID.
-+	 * KVM inhibits AVIC if any vCPU ID diverges from the vCPU's APIC ID,
-+	 * i.e. APIC ID == vCPU ID.  Use kvm->arch.apic_map for an O(1) lookup,
-+	 * falling back to kvm_get_vcpu_by_id() if the map is missing,
-+	 * physical_id is out of range, or the phys_map[] entry is unmapped or
-+	 * aliased (e.g. an xAPIC-mode vCPU with vcpu_id > 255 without
-+	 * KVM_X2APIC_API_USE_32BIT_IDS, xAPIC ID aliasing onto
-+	 * phys_map[(u8)vcpu_id], a hardware-disabled APIC, or a transient map
-+	 * update before an AVIC inhibit takes effect).
- 	 */
--	struct kvm_vcpu *target_vcpu = kvm_get_vcpu_by_id(kvm, physical_id);
-+	if (likely(map && physical_id <= map->max_apic_id)) {
-+		struct kvm_lapic *target_apic;
-+		u32 idx;
-+
-+		idx = array_index_nospec(physical_id, map->max_apic_id + 1);
-+		target_apic = map->phys_map[idx];
-+		if (likely(target_apic &&
-+			   target_apic->vcpu->vcpu_id == physical_id))
-+			target_vcpu = target_apic->vcpu;
-+	}
- 
--	/* Once again, nothing to do if the target vCPU doesn't exist. */
--	if (unlikely(!target_vcpu))
--		return;
-+	if (unlikely(!target_vcpu)) {
-+		target_vcpu = kvm_get_vcpu_by_id(kvm, physical_id);
-+		if (unlikely(!target_vcpu))
-+			return;
-+	}
- 
- 	avic_kick_vcpu(target_vcpu, icrl);
- }
- 
--static void avic_kick_vcpu_by_logical_id(struct kvm *kvm, u32 *avic_logical_id_table,
-+static void avic_kick_vcpu_by_logical_id(struct kvm *kvm,
-+					 struct kvm_apic_map *map,
-+					 u32 *avic_logical_id_table,
- 					 u32 logid_index, u32 icrl)
- {
- 	u32 physical_id;
-@@ -543,7 +565,7 @@ static void avic_kick_vcpu_by_logical_id(struct kvm *kvm, u32 *avic_logical_id_t
- 		physical_id = logid_index;
- 	}
- 
--	avic_kick_vcpu_by_physical_id(kvm, physical_id, icrl);
-+	avic_kick_vcpu_by_physical_id(kvm, map, physical_id, icrl);
- }
- 
- /*
-@@ -556,6 +578,7 @@ static int avic_kick_target_vcpus_fast(struct kvm *kvm, struct kvm_lapic *source
- 	int dest_mode = icrl & APIC_DEST_MASK;
- 	int shorthand = icrl & APIC_SHORT_MASK;
- 	struct kvm_svm *kvm_svm = to_kvm_svm(kvm);
-+	struct kvm_apic_map *map;
- 	u32 dest;
- 
- 	if (shorthand != APIC_DEST_NOSHORT)
-@@ -566,6 +589,9 @@ static int avic_kick_target_vcpus_fast(struct kvm *kvm, struct kvm_lapic *source
- 	else
- 		dest = GET_XAPIC_DEST_FIELD(icrh);
- 
-+	guard(rcu)();
-+	map = rcu_dereference(kvm->arch.apic_map);
-+
- 	if (dest_mode == APIC_DEST_PHYSICAL) {
- 		/* broadcast destination, use slow path */
- 		if (apic_x2apic_mode(source) && dest == X2APIC_BROADCAST)
-@@ -576,7 +602,7 @@ static int avic_kick_target_vcpus_fast(struct kvm *kvm, struct kvm_lapic *source
- 		if (WARN_ON_ONCE(dest != index))
- 			return -EINVAL;
- 
--		avic_kick_vcpu_by_physical_id(kvm, dest, icrl);
-+		avic_kick_vcpu_by_physical_id(kvm, map, dest, icrl);
- 	} else {
- 		u32 *avic_logical_id_table;
- 		unsigned long bitmap, i;
-@@ -611,7 +637,8 @@ static int avic_kick_target_vcpus_fast(struct kvm *kvm, struct kvm_lapic *source
- 		 * to at most one vCPU.
- 		 */
- 		for_each_set_bit(i, &bitmap, 16)
--			avic_kick_vcpu_by_logical_id(kvm, avic_logical_id_table,
-+			avic_kick_vcpu_by_logical_id(kvm, map,
-+						     avic_logical_id_table,
- 						     cluster + i, icrl);
- 	}
- 
-
-base-commit: f03e9a4f0579f53cb258933107a4788bc67c98b5
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Jason
