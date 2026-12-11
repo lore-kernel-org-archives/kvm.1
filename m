@@ -1,105 +1,105 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985926;
-	b=C3XuC8//LVOiq7vVBQfec5BmFxHTWUiN8v4LYffDN83ryKcCi9Ivfu7k+7zujWimkwfF
-	 3IuDeLTLMNYEwrlJ+LsbGbmO91Ux5dNPF4iliUR6s2wDO/EIRkIuKYMlNr6fospHHI2/Y
-	 2pOmGbrt0RjKPNh2/6Cr0rWj5lyjZ5QXiI/YiutnVPzr/DpY6NwjYONi0IObqYCfUni9G
-	 PEZSJGSramQmBMYIn8UNuJji055mzUQaue9xxMFbSnsqDNo3I+zYbKi76ewq/Ist006y/
-	 LoHeNEzrHCLFy7IXaRDxnPy0fK7AdX5pXx2Ziqv9/UyjZtlVV8MHch5NyjH1pvpxvqQ==
+	t=1796986463;
+	b=MjsPCHSSs9FfjmCp5rhQEX1dExvWtan1GI/gB/SX3oP1ffbruAC1EvXqk0/LvAWtprbt
+	 7llhwchpwsMWAo965FqjFQn48M0wyR/yDHWssJ8/vnEihx8ZF3xlPiJXS3zRo3UZQcK9M
+	 nw26bDz1NEBZSZXuvXRLLPpSkAdwT638MGy/G7VR1Qna9f+Pxk+N/cFdpAHK2WspQ2OOX
+	 byyQ7vy7d/1zFMiIz8KwB8GkV5iGwTM1l0ykdr/Zgc21+qEijy+DkPAKLdpQ2me2+sJm3
+	 nVG9fLvZ4ms+Zm+LM1FDQ/7QIt8hPJU3P2QBQF5Xpjp0t9qDh3dAg49fyXPjc2qqxkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986463;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=jyVhzF3CJEWR/s1M9wUgeDjaCTbbSZXCW9lO9rkcJMM=;
-	b=pHg3eOGFshKwRKCN9q/JSEXoDtsqTAfOh9cT6CyBv1QWYNhxF2VF1NAUbwE/vwXOGZ6c
-	 HoEw5OUNKUoWKMcR+zQHm9ABxFDUed2EtgJ/HDK6Mg8ng1WbOR9COQ0RhMDFf90KJ5Qxn
-	 MPqLLpcEsXkinwz9qkwT96075LeslfMovvGZVH54qhAczaiY2A9uRffID6GCmrARIgGtU
-	 s/5hhQ50IPU4/5v0rLvmoAFGdV0bN32dHUwDwD67RVKfvMuXMfKDCOVsFt/cXlq1ZSyxJ
-	 lK1/cnWT8WuNNpxv7hHWIC0ai2zTUKANxceAgYcomhMR/kmsIJDsFL4+43RFflVZsiQ==
+	bh=kBuO1EZxEHcYuI3aU/AKCOOsieRnl4MrJlnm7g/LxJY=;
+	b=euoFYiFsyVVOyj6ftVTO1peFFeLJ6ZMQHxJTtWCZzWc7Y/lVMj4F6gqsBmYhWHuJqtoc
+	 HZET+NRGWhcv9coLwu4jnT//KyrrUGPDEGGOZL+GpTL+FCCpLzNF1EPY7Ujhrgjp1ZHae
+	 Wx0W25CM1zMCrIM1iW6ql9rlNU7C+dHf/jdl2VWoq+WDTmnTnELvgCWXuvwKQZEwG3mgX
+	 VQKMrvmCdz5RjBh9JKnyaLOmdHf3/7MQmb/3w72VzGJh9ObOONdxrkvd9/3l7VVZjKmw1
+	 QwDGn9ZZcgpE/nY9d8i3IuNjWPNfyb51VuGpoPFa769WgLzFKjJDmgT2rJwEnhGh75g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Mk/tfu5W";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=t6sn5PJz;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iqEhFiPh;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MoGgwoE6;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BC3606A327
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 10:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03BC3606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB740606A31D
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 10:54:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB740606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mk/tfu5W;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=t6sn5PJz
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iqEhFiPh;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=MoGgwoE6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796985925;
+	s=mimecast20190719; t=1796986462;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=jyVhzF3CJEWR/s1M9wUgeDjaCTbbSZXCW9lO9rkcJMM=;
-	b=Mk/tfu5WxfkrrMKP744ioCxCiNnFNms/ZDtOwVUWUZysBGAtqo6EIbo4O7XwCWVsYvCXSX
-	78fsbV+D+Dmc05dQtuyb1utW3IuPyJVhjUCg8pATatyYpgR/n1+kGEt0JpzpazkPhgYtdn
-	qWn/Mnr5wQT6klcRPeRWADG7Y0sVYJY=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=kBuO1EZxEHcYuI3aU/AKCOOsieRnl4MrJlnm7g/LxJY=;
+	b=iqEhFiPhzq85/ZnYHIgvik6y4C/4UewPuvng3ujGKA6r8Uki+p70x4xXzLweVDwfNJtum0
+	ZXOkzDoDrNqzjIUg86cugBYnLUA+dTiZxFVjtq3+zwpJNIZFLqXw+6t10mz5pyWvBtwH2j
+	cl2QjbF9x3BDZ08mKrbPvDIm/i52doE=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-354-ZY7K1oTtNl2Gn5k9arVGEw-1; Fri, 11 Dec 2026 10:45:22 +0000
-X-MC-Unique: ZY7K1oTtNl2Gn5k9arVGEw-1
-X-Mimecast-MFC-AGG-ID: ZY7K1oTtNl2Gn5k9arVGEw_1796985921
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-48e0ef019a4so537788f8f.3
-        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 02:45:22 -0800 (PST)
+ us-mta-626-04XKxEHNOHWN96WPGH1rHw-1; Fri, 11 Dec 2026 10:54:20 +0000
+X-MC-Unique: 04XKxEHNOHWN96WPGH1rHw-1
+X-Mimecast-MFC-AGG-ID: 04XKxEHNOHWN96WPGH1rHw_1796986459
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a0284121c6so7755965e9.3
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 02:54:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796985921; x=1797590721; darn=vger.kernel.org;
+        d=redhat.com; s=google; t=1796986459; x=1797591259; darn=vger.kernel.org;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jyVhzF3CJEWR/s1M9wUgeDjaCTbbSZXCW9lO9rkcJMM=;
-        b=t6sn5PJzCRtNc05i1LUpmLq4qTSOM+dxAk2BXWJoxtvjTw2OfIj7YmrR7mypytkMZs
-         92dNloqAJ0/p6S8jR9OUTee8Zquz7RhEk/mE8XRCVbzY1L8xdI+GT06xHqcG6j5KOKJp
-         NIwc7GKThlF7BWbcOVVirL+kLzdVdNVYPmKsKUP4uIxju90kbUcCLVvJQ5GX0awbGDG0
-         hHQEpOkVPZA4XgXmUXSCuyNVP9LzlEMPJp2BWoJuMRs9bl8ctYlf9thpzXILgMIbz8be
-         IWf+m8oHUj5wM1YDBQeQYYdRmON+9uyeGu4V27Yq+V2s2wMbWIPsGTsFn1DWIDk/d5SL
-         q/Ig==
+        bh=kBuO1EZxEHcYuI3aU/AKCOOsieRnl4MrJlnm7g/LxJY=;
+        b=MoGgwoE6vDGFQZCa+jGU2IyvoMSHKnXUYjIUmB8EOHFFcbML9uVIfX1/HD3iptpoBV
+         Ix91XcxwKYALXwZEqig2AY6YFjjnlx9irf03Qk/iYaPm6B8CgYOKR0KPsq9auyvXCt7U
+         mJPwpoFSR9Tj4OS4De8OAVepB//ArDvQJ1zfFW2jBmubx7qp+YJaUK3EyS1FaIJ4HYI0
+         0CViJnGVNZLVrfBnbWstSEcmMFYEUW1twBy7q2dQbuoS8HrECLkZzm4WiFZAcfEKtK9i
+         JLVYkL92nWp0p482Vh0XhxcZ3hcGSk6XwNcXdHLRn4A999yljsa/Hlp/4hjInFo5Jn19
+         2DvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796985921; x=1797590721;
+        d=1e100.net; s=20260707; t=1796986459; x=1797591259;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=jyVhzF3CJEWR/s1M9wUgeDjaCTbbSZXCW9lO9rkcJMM=;
-        b=1xSEwxlRgfjA6gtDVzNUsI2FhRg5a2UVDInmJNX+721YkU8j3i4NLaabGmFRH6a3ri
-         jYuwWGq4YVTVS21ngN0KNei7QAVgTIhHAzoZVCE+3Ehr/Kgjqk4xpQ4ADeaQg8UnWo2i
-         Db6RD0zM6BVZ5uxpGFlRuPtTHfzb06q0FIfk77GV9wWic/L0ABnnKb3eVRfNpaytxqtG
-         20wTibaiF4InNNaaiC3PASqyKSua4U9bCSrK5TiVBslTwBE6e7X4cORcCBIOn3y6G14L
-         UTLi0NLCk8OQLZfRmwxtUwDzWPjmayPAodvBXWcDw9gQ8eTh1vg8Wc7f4Bq6i4MoOQ9w
-         jmeQ==
-X-Forwarded-Encrypted: i=1; AL+hErHBqbmwEbebboa/TggL6CFYFO2bP/EI8jB/4E1cOgnVQRkrEqY7/znG1+QItSGmtyu3du8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiji/Y0fiXY/bcjr8z/orMauQUhPSBlFVcV/Y+u6nVzyfRSmXR
-	FaIPt32PHP9lp0gaU6Usjaf+WdOCI4iuTm4v0O2LJAw/aAvTZ/vRSwqkn1QYxxIrUnjqxqvwGfj
-	EU/Z68OsnQ6yUIoABUYTtzMOAVK5qDo5/TIEGRodHMoR22Jjl9zGWnQ==
-X-Gm-Gg: AZFdTZdPJHPHrNLM8eWm7QA00wZXm69LqowZcA4oG+tmg9x0ucKi6nPfrN2l+4L3yZH
-	m3L50+LiOa7cmnwaQSr6+WqiGQrcIBAVR8XX6VV8maXaVUtCorZN5jwxMQ2lbZT0k9NcvGRlkig
-	QJYUggdmL3nFdC80WLChfTo4cM8ZqqA96BqM+5R0EJnfxUg6ewR6HIi2msDkwSKXLGXJhZ4Fub3
-	uN/Y7D5eAxDQPVQRhox3j7e9kU8wRdOtN3UkTSMNPy+vf/Sa2bLyYrBlpxjXfmlXVvNjb8f56Sg
-	hbpDWiry3zLJVhiSiDeO6Fq5QZ/2Eh18qL8sj5ZOsPJ9KWRjMQWFsNe569ZqIKNrJqh84Z7aT2c
-	72kzF4zK+AFZYKBByeaOicpkiIAM8Ycb9DPbX3Zp9y3QVGhjbzikzRw==
-X-Received: by 2002:a5d:5082:0:b0:492:3982:a80c with SMTP id ffacd0b85a97d-4e33e3b41e4mr2860309f8f.29.1796985921053;
-        Fri, 11 Dec 2026 02:45:21 -0800 (PST)
-X-Received: by 2002:a5d:5082:0:b0:492:3982:a80c with SMTP id ffacd0b85a97d-4e33e3b41e4mr2860279f8f.29.1796985920610;
-        Fri, 11 Dec 2026 02:45:20 -0800 (PST)
+        bh=kBuO1EZxEHcYuI3aU/AKCOOsieRnl4MrJlnm7g/LxJY=;
+        b=KZaUHkIRDxxqUR96e7KQ1bvEgmIXJprgx0C6q9z/5hjQKRL6OhF+ffoUOr4xaIdk05
+         /TZX1YWD2o3SvOkLoJa/Pfjdu154ybXCBgBDcbHFHg0IAPaTY+2mjJsyEo3tN98w3yjC
+         YDeQx7+WIpKeKPuhQDLrPgxH38wfWc2UBLBR2dy8YEnoscSzfzTseUhrV5RXu1f/Fl8o
+         ozLS4mzm599WIMxvOS60ENa5ysqTa9m21P9het+tOBBgJI8J18mcRt/Y2YVWrhrXrwaU
+         bNl8h75J9iJl7ObRBuKvoE4XHjdBLKjh/yLKhkCBUsmgtpWOQFDWbI3E0cR6YLzSswlZ
+         6gGw==
+X-Forwarded-Encrypted: i=1; AL+hErFxa7XtdAZ8sDCWXhyhbKk9x/xSgOOBHOEBtz1VrqvkibhcbVjaK038UnkM1D4puaNcqZI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GQv/5IFFP3U9zarqIIlb6ws9au3IM5IHdvFjNMESZElaYwli9
+	yhFw+RruPj2zVkHMJnkBtjx93IW59gfiL/IMeg3l/uJlTklmczfizyWEfIgc63fxZ8yqcco2TX5
+	04yjiH58MPWFJ3qEKOmgZPWHy1l/s5ky3KIN4fL8x7Jb6zW8XZrA14g==
+X-Gm-Gg: AZFdTZdId1H6juulDrkGjyXBxfwddT5tv1p0mfYQkDXX4rEmbZXyF3Z1bH9dFbKxTJp
+	0ypWfaZ8fgUUJA0agJIC1xSRj5u9UO1fV/r6UNaondZJrdPKh+ja+vAV07fWR/M7nZxQMQtdpqG
+	NHQSG80RzvTf28LGObj4Y10Y7iFY1NwQgMnTFzUGYGnop1MwRhsxSzPcixZrb43/yPdLHO+1lPf
+	FBvbKfmDHvUxEiVAr7GQqoiXjQkPdxABgJGCZX8evXpjOc/iNV+r9Efjq7DaN1hb6ZCL8N/u+gr
+	1lclv2XH4F8kGM027qvV6azms2mbUDtdFqJ29YpeBAcqBLFtuU3mZrIU6/mJLZURsdPfRqUX1Oo
+	L+qkZL52Gz/ewaIt4OKcxDZgsKjAeFmVXUHiqpk70M7TCQkCoxTu2uQ==
+X-Received: by 2002:a05:600c:3b8e:b0:4bc:2aa7:a6ef with SMTP id 5b1f17b1804b1-4bc2aa7a9c9mr33471655e9.27.1796986458757;
+        Fri, 11 Dec 2026 02:54:18 -0800 (PST)
+X-Received: by 2002:a05:600c:3b8e:b0:4bc:2aa7:a6ef with SMTP id 5b1f17b1804b1-4bc2aa7a9c9mr33471195e9.27.1796986458341;
+        Fri, 11 Dec 2026 02:54:18 -0800 (PST)
 Received: from sgarzare-redhat ([80.116.143.202])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b730asm4550116f8f.57.2026.12.11.02.45.19
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a774f7dsm40139555e9.3.2026.12.11.02.54.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:45:20 -0800 (PST)
-Date: Fri, 11 Dec 2026 11:45:12 +0100
+        Fri, 11 Dec 2026 02:54:17 -0800 (PST)
+Date: Fri, 11 Dec 2026 11:54:12 +0100
 From: Stefano Garzarella <sgarzare@redhat.com>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
@@ -107,10 +107,11 @@ Cc: "Michael S. Tsirkin" <mst@redhat.com>,
 	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
 	Bobby Eshleman <bobbyeshleman@meta.com>, kvm@vger.kernel.org, virtualization@lists.linux.dev, 
 	netdev@vger.kernel.org
-Subject: Re: [PATCH v2 1/5] vhost: report the IOTLB file as writable in poll
-Message-ID: <axvTxr36JSN6EH_2@sgarzare-redhat>
+Subject: Re: [PATCH v2 2/5] vhost: let an IOTLB message write be done without
+ waiting
+Message-ID: <axvU9rmoRiwV2OHP@sgarzare-redhat>
 References: <20261209-nowait-vhost-v2-0-4fdb58124b3c@kernel.dk>
- <20261209-nowait-vhost-v2-1-4fdb58124b3c@kernel.dk>
+ <20261209-nowait-vhost-v2-2-4fdb58124b3c@kernel.dk>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -123,46 +124,142 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1; format=flowed
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261209-nowait-vhost-v2-1-4fdb58124b3c@kernel.dk>
+In-Reply-To: <20261209-nowait-vhost-v2-2-4fdb58124b3c@kernel.dk>
 
-On Wed, Dec 09, 2026 at 11:35:49AM -0700, Jens Axboe wrote:
->vhost_chr_poll() only ever reports EPOLLIN, for a pending IOTLB message.
->Writing an IOTLB message doesn't wait for anything, yet poll never says
->the file is writable. A caller that waits for EPOLLOUT before writing
->waits forever.
+On Wed, Dec 09, 2026 at 11:35:50AM -0700, Jens Axboe wrote:
+>Processing an IOTLB message takes dev->mutex and the mutex of every
+>vq, and a vq mutex is held for as long as the worker handles that vq.
+>Add a nowait argument to vhost_chr_write_iter(), which uses trylocks
+>and returns -EAGAIN if any of them is taken. Nothing else in there
+>waits, the IOTLB update itself is done with a GFP_ATOMIC allocation.
 >
->io_uring is one such caller. The file doesn't have FMODE_NOWAIT set and
->isn't O_NONBLOCK, hence a write is only attempted once poll reports the
->file as writable. That never happens, and the write never completes.
->
->Always report EPOLLOUT, a write can always be done.
+>No functional change, all callers pass false. vhost-vdpa has its own
+>message handler and stays that way.
 >
 >Cc: "Michael S. Tsirkin" <mst@redhat.com>
 >Cc: Jason Wang <jasowangio@gmail.com>
 >Cc: "Eugenio Pérez" <eperezma@redhat.com>
+>Cc: Stefan Hajnoczi <stefanha@redhat.com>
+>Cc: Stefano Garzarella <sgarzare@redhat.com>
 >Cc: kvm@vger.kernel.org
 >Cc: virtualization@lists.linux.dev
 >Cc: netdev@vger.kernel.org
 >Signed-off-by: Jens Axboe <axboe@kernel.dk>
 >---
-> drivers/vhost/vhost.c | 3 ++-
-> 1 file changed, 2 insertions(+), 1 deletion(-)
+> drivers/vhost/net.c   |  2 +-
+> drivers/vhost/vdpa.c  |  2 +-
+> drivers/vhost/vhost.c | 39 +++++++++++++++++++++++++++++++++------
+> drivers/vhost/vhost.h |  2 +-
+> drivers/vhost/vsock.c |  2 +-
+> 5 files changed, 37 insertions(+), 10 deletions(-)
 >
+>diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+>index 4b325e771645..8612f050185d 100644
+>--- a/drivers/vhost/net.c
+>+++ b/drivers/vhost/net.c
+>@@ -1864,7 +1864,7 @@ static ssize_t vhost_net_chr_write_iter(struct kiocb *iocb,
+> 	struct vhost_net *n = file->private_data;
+> 	struct vhost_dev *dev = &n->dev;
+>
+>-	return vhost_chr_write_iter(dev, from);
+>+	return vhost_chr_write_iter(dev, from, false);
+> }
+>
+> static __poll_t vhost_net_chr_poll(struct file *file, poll_table *wait)
+>diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
+>index c912ac40ca37..6622e30fcb50 100644
+>--- a/drivers/vhost/vdpa.c
+>+++ b/drivers/vhost/vdpa.c
+>@@ -1414,7 +1414,7 @@ static ssize_t vhost_vdpa_chr_write_iter(struct kiocb *iocb,
+> 	struct vhost_vdpa *v = file->private_data;
+> 	struct vhost_dev *dev = &v->vdev;
+>
+>-	return vhost_chr_write_iter(dev, from);
+>+	return vhost_chr_write_iter(dev, from, false);
+> }
+>
+> static int vhost_vdpa_alloc_domain(struct vhost_vdpa *v)
 >diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
->index 241a2e2a6e24..9f145a9dc7c4 100644
+>index 9f145a9dc7c4..0dc1d42820a1 100644
 >--- a/drivers/vhost/vhost.c
 >+++ b/drivers/vhost/vhost.c
->@@ -1790,7 +1790,8 @@ EXPORT_SYMBOL(vhost_chr_write_iter);
-> __poll_t vhost_chr_poll(struct file *file, struct vhost_dev *dev,
-> 			    poll_table *wait)
+>@@ -1564,6 +1564,30 @@ static void vhost_dev_unlock_vqs(struct vhost_dev *d)
+> 		mutex_unlock(&d->vqs[i]->mutex);
+> }
+>
+>+/* Lock the device and all vqs, without waiting for any of them if @nowait */
+>+static int vhost_dev_lock_iotlb(struct vhost_dev *d, bool nowait)
+>+{
+>+	int i;
+>+
+>+	if (!nowait) {
+>+		mutex_lock(&d->mutex);
+>+		vhost_dev_lock_vqs(d);
+>+		return 0;
+>+	}
+>+
+>+	if (!mutex_trylock(&d->mutex))
+>+		return -EAGAIN;
+>+	for (i = 0; i < d->nvqs; i++) {
+>+		if (mutex_trylock(&d->vqs[i]->mutex))
+>+			continue;
+>+		while (i--)
+>+			mutex_unlock(&d->vqs[i]->mutex);
+>+		mutex_unlock(&d->mutex);
+>+		return -EAGAIN;
+>+	}
+>+	return 0;
+>+}
+>+
+> static inline int vhost_get_avail_idx(struct vhost_virtqueue *vq)
 > {
->-	__poll_t mask = 0;
->+	/* a write never waits for anything, it's always possible */
+> 	__virtio16 idx;
+>@@ -1669,15 +1693,16 @@ static bool umem_access_ok(u64 uaddr, u64 size, int access)
+> }
+>
+> static int vhost_process_iotlb_msg(struct vhost_dev *dev, u32 asid,
+>-				   struct vhost_iotlb_msg *msg)
+>+				   struct vhost_iotlb_msg *msg, bool nowait)
+> {
+> 	int ret = 0;
+>
+> 	if (asid != 0)
+> 		return -EINVAL;
+>
+>-	mutex_lock(&dev->mutex);
+>-	vhost_dev_lock_vqs(dev);
+>+	ret = vhost_dev_lock_iotlb(dev, nowait);
+>+	if (ret)
+>+		return ret;
+> 	switch (msg->type) {
+> 	case VHOST_IOTLB_UPDATE:
+> 		if (!dev->iotlb) {
+>@@ -1721,7 +1746,7 @@ static int vhost_process_iotlb_msg(struct vhost_dev *dev, u32 asid,
+> 	return ret;
+> }
+> ssize_t vhost_chr_write_iter(struct vhost_dev *dev,
+>-			     struct iov_iter *from)
+>+			     struct iov_iter *from, bool nowait)
+> {
+> 	struct vhost_iotlb_msg msg;
+> 	size_t offset;
+>@@ -1774,9 +1799,11 @@ ssize_t vhost_chr_write_iter(struct vhost_dev *dev,
+> 	if (dev->msg_handler)
+> 		ret = dev->msg_handler(dev, asid, &msg);
+> 	else
+>-		ret = vhost_process_iotlb_msg(dev, asid, &msg);
+>+		ret = vhost_process_iotlb_msg(dev, asid, &msg, nowait);
+> 	if (ret) {
+>-		ret = -EFAULT;
+>+		/* nothing was done if the locks couldn't be had */
+>+		if (!nowait || ret != -EAGAIN)
 
-nit: the write takes dev->mutex and the vq mutexes, so "never waits for
-anything" could be confusing. Maybe "a write doesn't depend on any event 
-poll could report"?
+Sashiko reported something interesting about always returning -EAGAIN 
+here and the previus patch always reporting EPOLLOUT:
+https://lore.kernel.org/virtualization/sashiko-outbox-261858@kernel.org/
 
-Anyway, I'm not asking to resend just for this. LGTM:
+IMHO it's not a big issue, but maybe worth a comment.
+
+That said LGTM:
 
 Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
