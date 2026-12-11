@@ -1,87 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014327;
-	b=36V8te7971J4tPfaY8PaMGd8ZmLB0lt0aXeVBTe0TGAEUhQQYlXuEDceY5ZVMPJpa3R7
-	 fzGmVzc4xIRV/DMnDB6YbRu3+daxtp1JZ/x/Ewz4bPsl1S2RKNu2YmKV4COwfLNsigVet
-	 WN6j0TpelIsrahlJjvXrSlCZFujDvUnM8bNZnCXIl7u1BfvywDNeIJTdKFlq/Se08NR71
-	 lC/gAl5dYFaDf1AlyhHbBIR10gslEV8siB5miJyiw2SOprOKnrKwPgM0Iqnk+kjujKFFR
-	 S+8NMM+7DGRaWyX76c5tnxJW1yyqx9QSaIwt+aj3jyzljo9J7cWbyeWpO3GhUprXuUg==
+	t=1797014364;
+	b=N8CMr4lYWcBbbKJdSqs4W0lLV8n5NOF0r7Q15ZsXkN2GCqFCKsrg4kZDcXTlYDDFX9qg
+	 9Kq8lighzLPlNfxW3DvwXGi4+I38m9KW4jrWlbfLfHxs9UfSZIbqZbx56ZqD4Z4EdHUjq
+	 2VeeyWaTviPLFqVH5q1WNtZl+E5zoLKVITwvBx95GtLIKM8aF+gdbEzOWAgo7bUyjvcpi
+	 Nka9QlTdmaLiKhVwwk8W8joKM/VnmZTjBk9gRWp6yqaABKIiBv6Xn696+DlgbNpSguxGn
+	 5UkNbGJfPAdIdKJ/psWvIJq0attmUx+c+C5FdNb5NlDmu8JKZmswajf1GSRPy8yCdqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014327;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-	b=vAwQeQRzHo6tBd2udXSCwnWXDFmmr6qnu0hd247ODfsqaX2f5IBjscj5OliApT4dXPwa
-	 GRYOCT4Iu+2Z8aDjWtsOBRhodg/Evb/W3RNxcksg+WrUEEbVq7K4VE9yFUJ56wB5DuUCg
-	 QU1yCp5rht4BDNs0RC+7kudg6T0byxKjAPbgtRuwVpI+MmMzC0Kuh8aJDABNWIdxXqAMR
-	 2xaroopY6cHdiedpcL7i2TE2qXoatcQOSZ/MZ4hkguXkaZrLE93vRapZgz4rQV51+jcD8
-	 4F+3Weyb7hG7GCbtixJptSWG9ehmhy2vSKRKb95DpeUeUjV2fWXIByKRBkBF3uIwYaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014364;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=GX0x0RaDoC85vqWFn+D4aGV5tAlUG/g7UTKJ66HO68c=;
+	b=aA9KJCmhsX+fxdR5QIyIxz+NFmSNDaWhT5Qj02SCrYuZAfHmp5h6WRmfDZsJM89+Vel5
+	 3ioRjlYGmzvDkHvfd9oAOEHVv3VQkD3TXhrf3Xec9TbmGGi4SuLzD38Umqd4Z3ZDZC69q
+	 6RdLDvlzkmdieUN3vTSWADtsC0GAFYLtIZEtHLp/8qeMAWQetHDGIFi/LdTqSpgnUqnoq
+	 t1hh2sjfAEmGl2l6dexbyCYkNUmDGzMHqpDlt7p9yrRpHPwpI379IsRLcBJZraugSAi/i
+	 +99O7/MrfxiDKEiuZaAVXDY7CmbgrsXTK1tRM8dxcb721jF8ZgVMQpcK5Tr1zFOagTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jP2MUx6l;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ffow2Llj;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BBC4606A329
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 18:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BBC4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94A4B606A31A
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 18:39:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94A4B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=jP2MUx6l
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f046b0adc0so7440975ad.1
-        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 10:38:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797014327; x=1797619127; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-        b=jP2MUx6lBh7TXW8uciuReV2Ot0RZYZv7XOI+76+fH1K0OM1V9Rq6E8TMZdFCXgwA4L
-         df6wY2YXGdK+yaEZUxoDYta81x7Tie4lZUV+Uytto4NpnFCDP/dTEDi72etXX9eluRmh
-         bCFWOFV7lb+b4aRf0VAJmfDLOkZsLZPedVOObvv6q25zIav3J+Fc8utbDc112ZGR4LtF
-         hFA3q2Ycuvfayj5kG4qoN3z/RGgogqHgeAPMz/uCgmK8Mt+1GoHdlxbXjHiHwt6BTuCp
-         jcXoH7h5oj4uxRXJP3p2QQHa0Dlc67bXhFRBs+MNWgvASI1gd1raCC465VAE9OXAIkCs
-         Zaag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797014327; x=1797619127;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e1Mn1tbsMmxxw98dHuyWJBbhF+3OO2OHg38yjRtd4A4=;
-        b=cGG8rNJxmCsJzZTIDutPZp7d1mKafatJbTNOkeFyPtN0PIcOFFbxa64Ob6Z6nhHCgW
-         DxkkZcGFbOgxmUZet6PlQUOdAvnlE3XGKGmsjZiN/1ZnL338LGwQbTfieFTO5IXy7fTY
-         kLrdAnfCkAXpIITGqQuJ1q1trI0bDIJYze7W9qldgd2l/ULRlcMOEaG48cuSAD5NY3oK
-         5LK5Pdq2D1AWYWkI0bXJwSlhiJnqAi114pUMbnC6GbxU2TJBvPWQZxj9pv7GBZQJ1kqN
-         HNu6V3PQ5idsnv5y2WTpKIlgTCXphRGoqZyl5mrbx2hTe3lu4BGJkeAqHsq1vyFJ4qsP
-         PXCg==
-X-Forwarded-Encrypted: i=1; AL+hErGctGl4L/ucPzlzlNxlN3sd0gqEgrn5jSbw4AXPyBXmIkaIXR2QwnoMW3EkzPLRyEgrZZQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdTkL4NZkZRiWbGlzYpDjybqAZmDPrtsOwoyTSfgpxgywSp9Ch
-	9k848TDaQ7XNKQwAWi2lQAH4tSJ5XPKsdx/BT+NrLJEeNRMBlc+trDpzXQEdnP/IBAQ=
-X-Gm-Gg: AZFdTZcxNxjwW50nMSI7w0jS7VcsCSaTpxMoWP4i4KYxLZwcAlLwMd+h9+Wkh/SMd0Q
-	CLY1UOTGHLaO/d+YQ1rXw0VCCWx7ep6eqd6OAdybH86hSkjjWjyKttRRhMqe5fnoT++p1yLJt70
-	k9jcGsMChbn19NjUxLz7O86KV+3Jj+WifFLi8zJYoIxp6I5ixgD7QddvZshsYJ3w+jhl6BCba0S
-	IdJ3SRWsZJWRpWKrOVe9ImjRjNa5q5zMVDIv/ku7hBOnIwr+1y2vsVMe7fel8VW2EXsiEo1nzuk
-	EzcI/0Bf1BPI0aAaav0O97+/g3fb7RsqHyHSIOi17G1czKpmBSPltw80sbuDtR9ktCNif0V/dar
-	uUpIUNzB6yX/JHS1Jy7BlQFqztmSIHr9mzS6thkl2nzgn48qHE/rK3RlSUylD3ScbQHfcZB2EKA
-	hCTfrHD6PThVH9VDEplwJ/FwKQG++iOvYd93SrYq0RScg9uzZxKXHBPkW1ogJNG0kj6XKPciUZi
-	FODU65IMvLtcI5vaY7VUkD9hDwVfeSIKfKjPiuOYwO7O8DsOKwiyE68OWzdV80nHx21viQfHYk8
-	NbBB/1mnie8cooVHu/eaY5BGgJ8QfXZcX6q6VoDQSOizp6lsmW3YNXCiumPrPkIm28apxY5pKgk
-	cAcrD6oPezjxrwRC5pxhxpK0+sEnY5Te+SQD/406sIYGV81Eq
-X-Received: by 2002:a17:902:c950:b0:2df:3b0c:a6a5 with SMTP id d9443c01a7336-2f47b58500dmr36872125ad.9.1797014326722;
-        Fri, 11 Dec 2026 10:38:46 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9b8413sm23549165ad.75.2026.12.11.10.38.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 10:38:46 -0800 (PST)
-Message-ID: <1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk>
-Date: Fri, 11 Dec 2026 11:38:45 -0700
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ffow2Llj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797014363;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GX0x0RaDoC85vqWFn+D4aGV5tAlUG/g7UTKJ66HO68c=;
+	b=ffow2Llj7xnwYyqY9NgknXwSuq9kDMH8Xju8SgjJCX1UAK1Tdw6faIvgPSkj0qXUZ1HEU7
+	S5mYIM5zkzYALzTc4ojQyyW8koglxfXmIaZ0Hj4tTYsuGj5dqbuR0N/EPvIBENdZxu4DoP
+	3VDc+k+TJq6sXCkVTguqb8KgBGBSZyg=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-510-_KSCj0-4MIe-JMBnWTPwDQ-1; Fri,
+ 11 Dec 2026 18:39:20 +0000
+X-MC-Unique: _KSCj0-4MIe-JMBnWTPwDQ-1
+X-Mimecast-MFC-AGG-ID: _KSCj0-4MIe-JMBnWTPwDQ_1797014359
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5D57319560A0;
+	Fri, 11 Dec 2026 18:39:19 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 373091956086;
+	Fri, 11 Dec 2026 18:39:17 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Maxim Levitsky <mlevitsk@redhat.com>,
+	kvm@vger.kernel.org
+Subject: Re: [PATCH v5 5/5] KVM: x86: nVMX: fix races in delivery of nested posted interrupts
+Date: Fri, 11 Dec 2026 19:39:15 +0100
+Message-ID: <20261211183916.1191554-1-pbonzini@redhat.com>
+In-Reply-To: <sashiko-outbox-233779@kernel.org>
+References: <20261125155819.408795-1-mlevitsk@redhat.com> <20261125155819.408795-6-mlevitsk@redhat.com> <sashiko-outbox-233779@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -91,81 +78,126 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Jens Axboe <axboe@kernel.dk>
-Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
-To: David Matlack <dmatlack@google.com>
-Cc: Christoph Hellwig <hch@lst.de>, Alex Williamson <alex@shazbot.org>,
- Josh Hilke <jrhilke@google.com>, David Matlack <dmatlack@google.com>,
- Keith Busch <kbusch@kernel.org>, Sagi Grimberg <sagi@grimberg.me>,
- linux-nvme@lists.infradead.org, kvm@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261204015203.318020-1-jrhilke@google.com>
- <20261204082456.GA17602@lst.de> <20261204091115.6a24dd76@shazbot.org>
- <20261211161142.GA26447@lst.de> <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
-Content-Language: en-US
-In-Reply-To: <DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-On Fri, Dec 11, 2026 at 11:33?AM David Matlack <dmatlack@google.com> wrote:
+On Wed, 25 Nov 2026 16:50:29 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] KVM: nVMX: delayed KVM_NESTED_PI_ACTIVE misdelivers PI to
+>   halted/restored L2
+> --
 >
-> On Fri Dec 11, 2026 at 8:11 AM PST, Christoph Hellwig wrote:
-> > On Fri, Dec 04, 2026 at 09:11:15AM -0700, Alex Williamson wrote:
-> >> This is a device specific selftest driver, not a general purpose
-> >> userspace NVMe driver.  We're implementing low-level tests around
-> >> DMA memory copies and interrupt generation.  NVMe is an interesting
-> >> device for this as it has the potential to support p2p DMA and
-> >> migration.  It's also ubiquitous.
-> >
-> > As have others using spdk.  I'm not going to force you to use
-> > any particular infrastructure, but please do not add a user level
-> > nvme driver to the kernel tree.
+> commit 1837fd79b0a3f7ab8c9981e92e02daa94e796f28
+> Author: Maxim Levitsky <mlevitsk@redhat.com>
 >
-> I'd prefer not to depend on SPDK for two reasons:
+> KVM: x86: nVMX: fix races in delivery of nested posted interrupts
 >
-> 1. SPDK is a heavy external dependency (pulling in DPDK, etc.) that
->    isn't generally available in distros, CI environments, or
->    cross-compilation sysroots. kselftests need to be self-contained in
->    the kernel tree so developers and CI can build and run them without
->    external dependencies, across multiple architectures.
+> This commit synchronizes nested posted interrupt delivery with nested VM
+> exits using atomic operations on vcpu->arch.nested_guest_state and delays
+> enabling nested posted interrupts until KVM_REQ_GET_NESTED_STATE_PAGES is
+> processed when entering non-root mode outside of a VM-Entry.
 >
-> 2. More fundamentally, SPDK owns the VFIO/IOMMU/DMA/IRQ layer itself --
->    which is the exact layer VFIO selftests are testing. Our tests open
->    and drive VFIO and IOMMUFD uAPIs directly (testing all IOMMU modes,
->    specific backing memory types, intentional DMA to unmapped IOVAs,
->    P2P dmabufs, wiring specific MSI-X eventfds into KVM guests, device
->    resets, etc.). We can't hand SPDK an arbitrary VFIO device fd and
->    IOMMUFD IOAS and ask it to kick off DMA to a chosen IOVA or fire a
->    specific MSI-X vector.
+>> diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+>> index eb33528619c2f..d2f092fa076a6 100644
+>> --- a/arch/x86/kvm/vmx/nested.c
+>> +++ b/arch/x86/kvm/vmx/nested.c
+> [ ... ]
+>> @@ -3701,6 +3715,9 @@ enum nvmx_vmentry_status nested_vmx_enter_non_root_mode(struct kvm_vcpu *vcpu,
+>>  			vmcs12->exit_qualification = failed_index;
+>>  			goto vmentry_fail_vmexit_guest_mode;
+>>  		}
+>> +
+>> +		if (nested_cpu_has_posted_intr(vmcs12))
+>> +			nested_vmx_enable_posted_interrupts(vcpu);
+>>  	} else {
+>>  		/*
+>>  		 * The MMU is not initialized to point at the right entities yet and
+>> @@ -3712,9 +3729,6 @@ enum nvmx_vmentry_status nested_vmx_enter_non_root_mode(struct kvm_vcpu *vcpu,
+>>  		kvm_make_request(KVM_REQ_GET_NESTED_STATE_PAGES, vcpu);
+>>  	}
+>>  
+>> -	if (nested_cpu_has_posted_intr(vmcs12))
+>> -		atomic_or(KVM_NESTED_PI_ACTIVE | vmcs12->posted_intr_nv,
+>> -			  &vcpu->arch.nested_guest_state);
 >
-> For context, tools/testing/selftests/vfio/lib/drivers/ already has
-> similar minimal test drivers for IGB NICs, Intel IOAT, Intel DSA, mlx5
-> NICs, and NV GPUs. None of them are general-purpose drivers; they just
-> implement the bare minimum needed to kick off DMA and fire an MSI from a
-> real PCI device so we can test VFIO, IOMMUFD, and KVM end-to-end. They
-> sit behind a common abstraction (struct vfio_pci_driver_ops) so the
-> tests themselves stay device-agnostic and can run on whatever supported
-> PCI device a developer or CI machine happens to have.
+> [Severity: High]
+> Does deferring nested_vmx_enable_posted_interrupts() until
+> KVM_REQ_GET_NESTED_STATE_PAGES cause nested posted interrupts to be
+> misdelivered as L1 external-interrupt VM-Exits when an L2 vCPU is restored
+> in a halted state?
 >
-> I asked Josh to Cc linux-nvme on v2 because this patch symlinks
-> include/linux/nvme.h and we wanted to make sure the NVMe maintainers
-> were aware of that dependency. If you have any concern that symlinking
-> include/linux/nvme.h creates a maintenance burden for NVMe, we can
-> easily drop the symlink and keep the small set of NVMe spec definitions
-> self-contained in tools/testing/selftests/vfio/lib/drivers/nvme/ (like
-> nv_falcon does), so there is no maintenance impact for NVMe.
+> When nested_vmx_enter_non_root_mode() runs with from_vmentry == false
+> (such as during KVM_SET_NESTED_STATE), KVM_NESTED_PI_ACTIVE remains clear
+> until vcpu_enter_guest() processes KVM_REQ_GET_NESTED_STATE_PAGES.  If the
+> restored L2 vCPU is in KVM_MP_STATE_HALTED, vcpu_run() enters vcpu_block()
+> instead of vcpu_enter_guest().
 >
-> If your objection is something else, could you elaborate on what harm
-> you see in having this under tools/testing/selftests/vfio/?
+> When a nested posted interrupt arrives to wake the halted L2 vCPU,
+> vmx_deliver_nested_posted_interrupt() sees KVM_NESTED_PI_ACTIVE == 0,
+> returns -1, and queues L2's posted_intr_nv into L1's LAPIC IRR.
+> vcpu_block() then calls kvm_check_nested_events() ->
+> vmx_check_nested_events() before KVM_REQ_GET_NESTED_STATE_PAGES is
+> serviced:
 
-Going to agree with Christoph on this one, what's the point of this? I
-checked the commit message, that also doesn't explain WHY this is useful
-at all. That's where I'd expect to see it. Also puzzled why networking
-has added a bunch of those, but don't see that at all as a reason to
-proliferate that.
+I am not sure how likely this is to happen, but it is real; patch 4
+makes vmx_check_nested_events() require both PI_ACTIVE and a matching
+vector, but patch 5 then defers setting PI_ACTIVE on restore until
+KVM_REQ_GET_NESTED_STATE_PAGES is serviced.
 
--- 
-Jens Axboe
+This should be enough in patch 5 to fix it:
+
+if (nested_cpu_has_posted_intr(vmcs12) && irq == vmcs12->posted_intr_nv) {
+	/*
+	 * The PI page from vmcs12 is needed in order to sync its PIR to
+	 * L2's IRR.  If it is not yet available, delay until KVM processes
+	 * KVM_REQ_GET_NESTED_STATE_PAGES.
+	 */
+	if (block_non_injected_events ||
+	    kvm_test_request(KVM_REQ_GET_NESTED_STATE_PAGES, vcpu)) {
+		return -EBUSY;
+
+	atomic_or(KVM_NESTED_PI_PENDING, &vcpu->arch.nested_guest_state);
+	kvm_apic_clear_irr(vcpu, irq);
+	goto no_vmexit;
+}
+
+Paolo
+
+
+
+> arch/x86/kvm/vmx/nested.c:vmx_check_nested_events() {
+>     ...
+> 		if ((nested_state & KVM_NESTED_PI_ACTIVE) &&
+> 			((nested_state & KVM_NESTED_PI_VECTOR_MASK) == irq)) {
+> 			if (block_non_injected_events)
+> 				return -EBUSY;
+>
+> 			atomic_or(KVM_NESTED_PI_PENDING, &vcpu->arch.nested_guest_state);
+>
+> 			kvm_apic_clear_irr(vcpu, irq);
+> 			goto no_vmexit;
+> 		}
+>
+> 		if (block_nested_events)
+> 			return -EBUSY;
+>
+> 		nested_vmx_vmexit(vcpu, EXIT_REASON_EXTERNAL_INTERRUPT,
+>     ...
+> }
+>
+> Because KVM_NESTED_PI_ACTIVE is still clear, vmx_check_nested_events()
+> does not recognize irq as L2's posted-interrupt notification vector and
+> injects an EXIT_REASON_EXTERNAL_INTERRUPT VM-Exit into L1 instead of
+> processing L2's posted interrupt descriptor.
+>
+> Similarly, if the restored L2 vCPU is runnable and receives a nested
+> posted interrupt before vcpu_enter_guest() runs, the vector is placed in
+> L1's LAPIC IRR without setting KVM_NESTED_PI_PENDING, so any higher
+> priority nested VM-Exit (or a masked L1 PPR) causes __nested_vmx_vmexit()
+> to miss __vmx_complete_nested_posted_interrupt().
+>
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261125155819.408795-1-mlevitsk@redhat.com?part=5
 
