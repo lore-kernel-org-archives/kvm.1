@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015635;
-	b=f1igWimicsMEKu5J7QgFB/66Zn7qzyehDk4ykAsKYaENbl9r+9QBv+1xhIFpbSy/j0/y
-	 8elHvF8jJ1nSswiTh0Zr7pe2gbefa6pXH9Y19oMpBLsmPb2+rCHfOCNS/xGCKB8SrU6FD
-	 yBeO3lhqApishbsaTll2gnZMA6tzgNWkHOq3xI87w8POFqPWW57J5zOjpky5qt+gxAbxZ
-	 hvVqMIuPhXWJPuSPIuUzt2M7vjHmcxmV/8n0ELShsLsb+YIF0YW208bbDZhyuYoWj1agF
-	 Eh7BdFQEgf2MnJGOKvCvh4pETcs4pBVSBo1YtAkORBs6El3/WmB0/qyc3Xvh9RcBR0Q==
+	t=1797015651;
+	b=yb+hSKYzQtUI2alIQrMAetIiryE1fEnylP7kwu3uKxtbwn7GUKN1i2QzBUmBEfBpM49e
+	 +npnKthNs9+VaQWM1kCrOvxaswZOzbdFdpU8BJ613PPMe9C3wxCb5GjMx/SADAZmGaCyi
+	 v5+6H6uA231I9RqtFFQu9tDGPU4au+barTovKejIoI0T0DmZ5dr7k0c/nM3Jcq05sdnZZ
+	 NmPHgK4R8akOC3G31NEcGKl+F3pRW4bu17vtUqHH5FrXDYa4ogSNlU0sNYt7LfXwruq9f
+	 szkRbLNyNIg2+n2+QvqR9JVowCc+SXOrObQ8Cjk02U43/GSUAGXqgpx+ijCe+4i6wAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015635;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WXHap6QbuR7sVs9n6lCBVK1BCNcCHvppbJjYeASyWFg=;
-	b=iX54qjrA2yDBPxym/Z7+939VoSplLkwJrAI+H61uSDQa1FLXLEhT2NeiTwuTXpyTjiO1
-	 hv8ItIz0wdEAw8g36R9DM2UHBeRa98ZHVVL/8gyDO6Wn0LIb0xh/cPyxCnIA+cUEIZlrN
-	 hlEJ1Si/7WvNMVGhSXZUwyCUpVpjB0W5N0YkGCEdOTGu/ns5LxmYNxfbPC4Xtq8RytDaB
-	 aae+aRnRUer2XZcAmsgdXK1o+GsxddYphfzYTuPwALkwQ4U35wTjpGuQ1xLuABMKOT109
-	 aoeyVa2OLP+dd+e2i4qzTAWYpXvATpZZhhK60wF9erCuxhjemN48P+1iWmcbpYdQ9OQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015651;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=NgKyobVX6x0HL9C6IYFZOAkh0NEKnjXINTSN2y6JtO0=;
+	b=vB2cb9Y1WkLGkrcnVlNRGzViIvItPFaH/ngTw+ak4a7lWUuUuykF4NwGbfWkd8b9c1gg
+	 5cRH6qzb8FBQzUYajGFvBHK0X00c+ES7zXjiq/1Lrfb0OZ1slADx/UFWphYKxiMrArlRB
+	 bPotcskpyq32mSGruvDXh8scxe6sD+CCl1GzE5mfyTelG28UHg2IWlPcKPein540Uxfri
+	 8A1LaK2eRE34Ie0Yn1cQ3O5Wz3Ob2g0CsO7ilg83CdXQgIkJhZLxbSDm7M+vFRE7LfB6/
+	 INGsonv10lFUTsZvpyZ4qkpx9JNd+0C79iSBbNavA6O8SRv8sR+u36erHJKojHW9NjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KN7yDTTI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PicyoWMH;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C0F8606A31A;
-	Fri, 11 Dec 2026 19:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44249606A325
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 19:00:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44249606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KN7yDTTI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1805E1F01569;
-	Fri, 11 Dec 2026 19:00:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015635;
-	bh=WXHap6QbuR7sVs9n6lCBVK1BCNcCHvppbJjYeASyWFg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KN7yDTTIP5AA3LMfK9MTCoDGSGUgcVKDJR0TXbfgGcxhf8zgec8VrmoPfRjCNgTQt
-	 Lek9mUuTbZd4DixhM1JW/8UAgMj6Ce6S5Ipnb3AUL1pxFP6iL+q8uzxLsAB0Rslqog
-	 8CjsEPsbgt1/wQCmRpe+15xsUn5N6Ja4MH4smOI0w6OmC0aefP28GQugBuszOieuqJ
-	 3132CXcyS9nB8fn+8FU8S3yF43SN9jqg73UYuoAyQYlAKspZKt2nJ8lSVG4dx+iygU
-	 DvIb6EP+W5o35lPEx/+4If+yZnSJViQwM1rhTXztUMxN51oFSMf5a/u61TVta+pan4
-	 NdvnR8iX4sxuQ==
-Message-ID: <sashiko-outbox-264353@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 23/31] KVM: arm64: Detect overflows for the
- Partitioned PMU
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Colton Lewis" <coltonlewis@google.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-perf-users@vger.kernel.org, "Oliver
- Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261211182238.2460233-24-coltonlewis@google.com>
-References: <20261211182238.2460233-1-coltonlewis@google.com>
- <20261211182238.2460233-24-coltonlewis@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PicyoWMH
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a0f79047so1064588eec.1
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 11:00:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797015650; x=1797620450; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NgKyobVX6x0HL9C6IYFZOAkh0NEKnjXINTSN2y6JtO0=;
+        b=PicyoWMHEYCGT9+ACJ0spbiaUYdwqvMbFYxFNxIkUzBKSVPZSehzHKqGrVL8YrI4mW
+         fx6LJTBi/6mATZ4izxFSDFW0hOikpzE7hv0mfCUBIG1RMlipksEX1cKj8cQdeBHg8N2h
+         OKSRH86Zs2GhP90M8BuIssrRRriuIikwxmR3u2UcpOTJUn+dz9HHcvwknLO45+IMkczI
+         +BH03thdkir0FKVq1w0iarvt3DMlWbwWL69dKFqP1/8j2EzW8JZfftQutpKKiJtJn1ey
+         KQMxbNAv67Q+5R+bcCIfhWLJjIdph8e3RyCNH5efDionKCtchpxjIK8GmMnPrXSmDRys
+         sk+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797015650; x=1797620450;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NgKyobVX6x0HL9C6IYFZOAkh0NEKnjXINTSN2y6JtO0=;
+        b=PFDi6X5bdR4ZRYvWEVQWVuJIfHCc0n/gbHtEFmsdKHMBxmtbU+kneINpl4VgEsKSw+
+         giu5Ui6GUXK7/XtKhOHEBOiFCA9wTm60MASeG8HvotGFRCbqUtMPZuedXuwIGCv/Puj4
+         l25M+UhbkhN/XObabzzy6uU68XFg0fnquA8GZrZHz6W5OtsWWpttr6xv0wM53O3U2bn6
+         eb27TONUvha6dFsa/5oQY40+pnZoBysbomnHaciZTLQgpkLeV9QLoIESeIKpz+cGzISA
+         lXQgwXGPvt1OVfEZxj3My9G8Oyu4rAX2Yjb3Q4lrIsCYzyWEoJRiuvlh/nQHzQuu0ich
+         6cHQ==
+X-Forwarded-Encrypted: i=1; AL+hErHqE//u+bxIBmwHEayNrbZR6OwlN8MdLXRZxJ87HdksRq6n/Yl/8oeOpEcDV+m38JcDEB8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpqgonmelH/SKTLdEWsTb6x6SrUH7wgqvOSW5AQO+kTlm0ozAY
+	U+0cT67wY3/ynWUji30Orkwya/Slmu/k8pjWE/0z+zm3H0Stm1ub3bUtOOnCQqgNaheL06MleSt
+	itLyrs/37GckcYdCJbaxdD83u2A==
+X-Received: from dlgw2-n1.prod.google.com ([2002:a05:701a:cc82:10b0:19a:9ffd:b30e])
+ (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:6d03:b0:387:5b70:dd40 with SMTP id 5a478bee46e88-389e36219ccmr3299674eec.15.1797015649970;
+ Fri, 11 Dec 2026 11:00:49 -0800 (PST)
+Date: Fri, 11 Dec 2026 19:00:46 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,184 +75,80 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:00:34 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211190049.1029532-1-almasrymina@google.com>
+Subject: [PATCH v4 0/3] vfio/pci: fix huge_fault write handling and add selftest
+From: Mina Almasry <almasrymina@google.com>
+To: Alex Williamson <alex@shazbot.org>, Peter Xu <peterx@redhat.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Cc: Mina Almasry <almasrymina@google.com>, David Matlack <dmatlack@google.com>, 
+	Shuah Khan <shuah@kernel.org>, James Houghton <jthoughton@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Raghavendra Rao Ananta <rananta@google.com>, Simon Song <xinmengs@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] KVM: arm64: lockless PMU overflow reads race with two-step
-  PMCR_EL0 RMW
-- [Medium] KVM: arm64: draining masked PMU overflows breaks untrapped
-  PMINTEN/PMCR writes
-- [Medium] KVM: arm64: hot-path IRQ masking and sysreg reads on every VM
-  entry/exit
-- [Low] KVM: arm64: clearing PMOVSCLR_EL0 before IRQ unmask may cause
-  PMU SPI IRQ_NONE
---
+Fix vfio_pci_vmf_insert_pfn() passing write=false to
+vmf_insert_pfn_pmd() and vmf_insert_pfn_pud(), which causes an infinite
+write page-fault loop when vma->vm_page_prot starts read-only (such as
+after soft-dirty clearing via /proc/<pid>/clear_refs in CRIU or live
+migration), and add a companion VFIO PCI selftest covering both
+read-then-write upgrade and initial write faults after clear_refs.
 
-commit 834c189f033e3a9d15983d698ef5e000dcfa7d34
-Author: Colton Lewis <coltonlewis@google.com>
+Changes in v4:
+- Rebase onto latest vfio/next (1b9f56d5675f).
+- Patch 1/3: Clarify arm64 without hardware DBM impact in commit log
+  (avoids an extra minor fault rather than livelocking); collect
+  Reviewed-by from James Houghton; no code changes.
+- Patch 2/3: Validate in vfio_pci_find_mem_bar() that the matched BAR is
+  actually backed by memory via complementary pattern write/read-back
+  while temporarily enabling and restoring PCI_COMMAND_MEMORY, per Alex
+  Williamson and David Matlack.
+- Patch 3/3: Check /proc/self/smaps on the BAR VMA for "sd" in VmFlags
+  (present before clear_refs and cleared afterward) instead of checking
+  clear_refs write() for -EINVAL, preventing false passes when
+  CONFIG_MEM_SOFT_DIRTY is disabled, per Alex Williamson. Also read
+  runtime hpage_pmd_size from sysfs and check THPeligible in smaps, and
+  verify write/read-back of inverted and restored values on both
+  sub-tests.
+- Drop David Matlack's Reviewed-by tags on Patches 2/3 and 3/3 due to
+  the v4 changes.
+- Link to v3: https://lore.kernel.org/kvm/20261102230445.3993629-1-almasrymina@google.com/
 
-KVM: arm64: Detect overflows for the Partitioned PMU
+Changes in v3:
+- Add Patch 2/3 introducing vfio_pci_find_mem_bar() in libvfio to locate
+  a memory-backed BAR (or range within a BAR) from a table of known
+  devices (starting with QEMU's pci-testdev 1b36:0005 BAR 2), per David
+  Matlack.
+- Update Patch 3/3 (bar_write_fault_after_clear_refs) to require a known
+  memory-backed BAR >= SZ_2M via vfio_pci_find_mem_bar(), zap BAR
+  mappings via PCI_COMMAND_MEMORY before both sub-tests instead of
+  re-mmapping (addressing both David Matlack's and Sashiko's feedback),
+  and leave PCI_COMMAND_MEMORY enabled afterward.
+- Link to v2: https://lore.kernel.org/all/20261101062049.998160-1-almasrymina@google.com/
 
-This commit adds kvm_pmu_part_overflow_status() to detect overflowed
-guest counters for the Partitioned PMU, wires it into
-kvm_pmu_overflow_status(), and triggers vCPU kicks from
-kvm_pmu_handle_guest_irq().
+Changes in v2:
+- Expand Patch 1/2 commit log with practical trigger scenarios (CRIU /
+  clear_refs soft-dirty clearing) for stable backport evaluation, per
+  Alex Williamson.
+- Drop the Assisted-by tag from Patch 1/2.
+- Add Patch 2/2 selftest in vfio_pci_device_test
+  (bar_write_fault_after_clear_refs), as suggested by Alex Williamson.
+- Link to v1: https://lore.kernel.org/all/20261024015540.538758-1-almasrymina@google.com/
 
-> diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
-> index d7d54dccb9cb5..c3d70fb477d4b 100644
-> --- a/arch/arm64/kvm/pmu-direct.c
-> +++ b/arch/arm64/kvm/pmu-direct.c
-> @@ -841,6 +841,105 @@ void kvm_pmu_handle_guest_irq(u64 pmovsr)
->  	write_pmovsclr(govf);
->  	isb();
->  	atomic64_or(govf, &vcpu->arch.pmu.pmovs_pending);
+Mina Almasry (3):
+  vfio/pci: pass FAULT_FLAG_WRITE to vmf_insert_pfn_pmd/pud()
+  vfio: selftests: Add vfio_pci_find_mem_bar() helper
+  vfio: selftests: Test BAR write faults after clear_refs
 
-[ ... ]
+ drivers/vfio/pci/vfio_pci_core.c              |   6 +-
+ .../lib/include/libvfio/vfio_pci_device.h     |  10 ++
+ .../selftests/vfio/lib/vfio_pci_device.c      | 129 +++++++++++++++
+ .../selftests/vfio/vfio_pci_device_test.c     | 152 ++++++++++++++++++
+ 4 files changed, 295 insertions(+), 2 deletions(-)
 
-> +bool kvm_pmu_part_overflow_status(struct kvm_vcpu *vcpu)
-> +{
 
-[ ... ]
+base-commit: 1b9f56d5675fb1118f75bdb6d0f58d2d3aefe5c0
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-> +	if (!in_irq) {
-> +		preempt_disable();
-> +		running =3D vcpu =3D=3D kvm_get_running_vcpu();
-> +		if (kvm_pmu_part_on_cpu(vcpu)) {
-> +			local_irq_save(flags);
-> +			irqs_saved =3D true;
-> +			kvm_pmu_drain_pending_ovf(vcpu);
-> +		} else if (running) {
-> +			kvm_pmu_drain_pending_ovf(vcpu);
-> +		}
-
-[Severity: Low]
-This question rests on an ARM64/GIC architecture detail that could not be
-confirmed from the kernel source: when a guest counter overflow asserts a
-level-sensitive physical PMU SPI and causes ARM_EXCEPTION_IRQ, can the GIC
-still deliver it after PMOVSCLR_EL0 is cleared before local_irq_enable()?
-
-kvm_arch_vcpu_ioctl_run() calls kvm_pmu_sync_hwstate() while local IRQs
-are still masked, before unmasking them to take the physical interrupt.
-If the SPI is still delivered after kvm_pmu_drain_pending_ovf() clears
-PMOVSCLR_EL0, armv8pmu_handle_irq() returns IRQ_NONE.
-
-Because armpmu_request_irq() requests SPI PMU interrupts via request_irq()
-without IRQF_NO_DEBUG, repeated IRQ_NONE returns can cause
-note_interrupt() to disable that CPU's physical PMU IRQ line.
-
-> +	} else if (kvm_pmu_part_on_cpu(vcpu)) {
-> +		u64 hw_ovf =3D read_sysreg(pmovsset_el0) & mask;
-> +
-> +		if (hw_ovf) {
-> +			write_sysreg(hw_ovf, pmovsclr_el0);
-> +			isb();
-> +			atomic64_or(hw_ovf, &vcpu->arch.pmu.pmovs_pending);
-> +		}
-> +	}
-
-[Severity: Medium]
-Does unconditionally clearing all guest overflow bits in PMOVSCLR_EL0
-break virtual PMU interrupt delivery when PMINTEN and PMCR_EL0 writes are
-untrapped?
-
-On FEAT_FGT hosts, kvm_arm_setup_mdcr_el2() clears MDCR_EL2_TPM and
-MDCR_EL2_TPMCR, and __compute_hdfgwtr() does not trap PMINTEN or PMCR_EL0
-for normal partitioned guests.
-
-Draining a masked or disabled counter's overflow bit clears hardware
-pmovsset_el0, so a later untrapped guest write unmasking it or setting
-PMCR_EL0.E neither fires a physical PMU IRQ nor traps, delaying virtual
-IRQ injection until an unrelated VM exit.
-
-Conversely, if a virtual PMU IRQ is already asserted while guest PSTATE.I
-is set and the guest clears PMINTENCLR_EL1 or PMCR_EL0.E without trapping,
-KVM does not re-evaluate overflow status to deassert the vGIC line,
-delivering a spurious interrupt when the guest unmasks IRQs.
-
-[ ... ]
-
-> +	if (kvm_pmu_part_on_cpu(vcpu)) {
-> +		pmint =3D read_pmintenset();
-> +		pmcr =3D read_pmcr();
-
-[Severity: Medium]
-Is the hot-path overhead of local_irq_save()/local_irq_restore() and
-hardware PMU sysreg reads necessary on every VM exit and entry?
-
-kvm_arch_vcpu_ioctl_run() calls kvm_pmu_overflow_status() on both VM entry
-and exit.  On VM exit IRQs are already disabled, yet on GICv3 pseudo-NMI
-hosts local_irq_restore() unconditionally writes SYS_ICC_PMR_EL1 and runs
-pmr_sync() (dsb sy).
-
-Masking IRQs here looks unnecessary because kvm_pmu_drain_pending_ovf() is
-already lockless and IRQ/NMI-safe, host perf does not touch guest
-PMINTENSET_EL1 or PMCR_EL0 while loaded_on_cpu is set, and
-local_irq_save() does not mask PMU pseudo-NMIs anyway.
-
-In addition, kvm_pmu_drain_pending_ovf() reads pmovsset_el0 on both exit
-and entry even though guest counters do not count in EL2, and once any
-masked counter leaves a bit latched in shadow PMOVSSET_EL0, every exit and
-entry also executes read_pmintenset() and read_pmcr().
-
-> +	} else {
-> +		pmint =3D READ_ONCE(ctxt_sys_reg(&vcpu->arch.ctxt,
-> +					       PMINTENSET_EL1));
-> +		pmcr =3D READ_ONCE(ctxt_sys_reg(&vcpu->arch.ctxt, PMCR_EL0));
-> +	}
-
-[ ... ]
-
-> +	if (hyp_mask && !(__vcpu_sys_reg(vcpu, MDCR_EL2) & MDCR_EL2_HPME))
-> +		reg &=3D ~hyp_mask;
-> +
-> +	overflow =3D !!reg;
-> +
-> +	if (overflow && !in_irq &&
-> +	    kvm_pmu_get_access(vcpu) =3D=3D VCPU_PMU_ACCESS_FREE) {
-> +		scoped_guard(preempt)
-> +			kvm_pmu_set_guest_owned(vcpu);
-> +	}
-
-[Severity: Medium]
-Can the lockless !running path observe a torn PMCR_EL0 value with
-ARMV8_PMU_PMCR_E transiently cleared during __kvm_pmu_put()?
-
-With a userspace irqchip, another vCPU can reach
-kvm_pmu_part_overflow_status() without vcpu->mutex via kvm_vcpu_on_spin()
--> kvm_arch_dy_runnable() -> kvm_pmu_should_notify_user() while the target
-vCPU is being scheduled out after publishing vcpu->ready:
-
-CPU0                                 CPU1
-kvm_sched_out()
-  WRITE_ONCE(vcpu->ready, true)
-  kvm_arch_vcpu_put()
-    ...
-    __kvm_pmu_put()
-      PMCR_EL0 &=3D ~PMCR_MASK
-                                     kvm_vcpu_on_spin()
-                                       ...
-                                       kvm_pmu_part_overflow_status()
-                                         pmcr =3D READ_ONCE(PMCR_EL0)
-                                           <-- sees PMCR_E =3D=3D 0
-      PMCR_EL0 |=3D val & pmcr_mask
-
-Because __kvm_pmu_put() updates PMCR_EL0 with two plain RMWs, CPU1 can see
-PMCR_E =3D=3D 0 and spuriously return false for the directed-yield runnabil=
-ity
-check.
-
-On the same path, __kvm_pmu_put(), kvm_pmu_direct_reg_write(), and
-kvm_pmu_reload_part() perform plain writes to PMCR_EL0, PMINTENSET_EL1,
-and PMOVSSET_EL0, while kvm_pmu_part_overflow_status() reads MDCR_EL2 and
-vcpu->arch.pmu.access without READ_ONCE() or a running check.
-
-Combining __kvm_pmu_put()'s PMCR_EL0 update into a single WRITE_ONCE(),
-using WRITE_ONCE()/READ_ONCE() consistently for these shadow registers,
-and gating the pmu.access check on running would avoid both the torn read
-and the data races.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211182238.2460=
-233-1-coltonlewis@google.com?part=3D23
