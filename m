@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997222;
-	b=hQP1oiuNjC0dDJTSM7jDch3ERYPuPn9qHKqZrQfUgeutSJ5trIaq1BSTLVN610v3kOc7
-	 SAZgpbC8HvmvRJCxvQ4ydRTHufc6GRxLB7TUMGY2cDfytjQAFC/Kf5D30+IXix3YfZT1j
-	 IIX8eoXp0s3w7q1FZ8yYow7wqEtmXuAtxwIyvLlg6Yrw8h4B6GiczsHQU9u5zeABSKxC2
-	 0w1xh5JNXbRZdt9PtHvClI8uWGOQ/0zIyhAcbkuBlXIv+RwcYWOA0rC4/8R7B/JzwRXGB
-	 QgIiPdiquRGRIDNOcAu2YujAhiaRfj/xOTS8OzBldHlqoX3k6nZPWlJrcREwc3VCluQ==
+	t=1796997333;
+	b=yMeO7vJAosRjgqcJEkJ1XOAMiG2w54v9RrUWn0mf8hH4PSPix9yFFj9HRG+NECDFkqt2
+	 s2VUJO7PVkvHOU543mSDvBNfgxLZirH2VyLaI09fi91BHKire0NwcmFoLx+10Lgb5pD3d
+	 Kht9zDWcMJs2VWS9m7gTxjE0C28f1wtZJrpWS9pk2fg1BhlGQp43OwTKHcQKI+OBBb1qW
+	 EuxrNpWyP16CTpSVyNFwNY86UPKd5GyT0vclN+FC5uHG8BcGQWJWdSFJlGPKFA380m9wl
+	 p3jGLgIoNOOr1sQvYqGr3Y4Y7W2MnkR/kstu6/l8E2pDjmNVm/PwBxm64NV9mcQ5eJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997222;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yP32lKt9crsLRbOXEUFDyH40FiiPwnUFv6edtmL4/VM=;
-	b=RmsfMwuVwdfaD9gcY7hi38LHCHypBSHc9LSpJ6GgHVD9U5kpj7rm+LvgUAa2t27cZjk3
-	 OIS/JRz+pn4502WoAXjbPmeYyXwEuvQZ4ddXphbPDdo1OYv0k+sraz98llnHJo5fhXz8Z
-	 hixq+GaNdOxjFWCohM1NJ+CCPwZYU8xF1Vta2iTcMzkqHxyD1Pv/LvEK4IovNnsBgu6EX
-	 B6T1G2O5LyqHJdI4pxdwDz5bzBTdEJfTsbtXFxIlH/5mLTMLRhYLpFvH1wDOwonP5NILZ
-	 XG3w+D7KmaWzN4Tf6QyJsM65CrQt4DtuGtOKF9lZMKBc+VnSI2H5sHqLorsg/iHNM4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997333;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-SA-Exim-Connect-IP:
+	 X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=da9m5UCZWDTlMQIaHWUe++yNDrSYy6agWDiLtnLFOYY=;
+	b=NxgRO4fCmvLIYa+XzXveudk7p2AYyNz4DD38jVhk93QqkuEvOXdymOMUPN+h1xhSq/SP
+	 dCGfTQ8QErzwqEM62D29EEFe6bsuEe9e/xHaOXtChhn5WfQlUFNk5aw0roAuk7BNDUV1Z
+	 6iojLYfbvGL4/GJKamKV6fJHzW6+HNu/jCAN62BpSDpfPO6121iB/hgYlYHt/AXTTuXqY
+	 huwfHCCP3sJak5h78YpUxx+lHGoUqu2cuDEP5n0qszcdbKg0Y3QGVQybdb3O2xhsfweDy
+	 +J+ZLHhf88GmMVSan9cAToG1CjA8YoX3jqmFQtLBWqiCj1HtI2NYkNCv8OsxMSUzkyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LRTsmGWW;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzwOnWSM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD17606A325
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 13:53:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BD17606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4314B606A31A;
+	Fri, 11 Dec 2026 13:55:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LRTsmGWW
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a68f888a41so1080665e9.0
-        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 05:53:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796997220; x=1797602020; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yP32lKt9crsLRbOXEUFDyH40FiiPwnUFv6edtmL4/VM=;
-        b=LRTsmGWWPbNaDYVuQJKALTnuMZx+hefiXEaGoABCXUf//ZStuSVsQMJFkX0s84Fedx
-         opvKrnZSBqfI7YRItYTyK9TQPS3po9MGG8Dz2uTGLufmAdOJxoVHXbVCY/XM8z84yLve
-         pslRwASm33E0i6OVY7hdwtuxdq43bnw1YFv+0NHsur8w/tG69zRSQHhLgP6m/BX0KwAE
-         A8SZ5ZMEqJRJIYRWQBaQ/J7CvqAfMNI0NSsDAJsPoAaFk90o0UfcRsJ9yHgr2CNUTx5L
-         LyWRj7w6byQNRQJTlR07CBxCeJ5rPeRwEgCh9bLDo3Nyah1xEh1xk91+u0N6rHDyq8hA
-         +wYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796997220; x=1797602020;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yP32lKt9crsLRbOXEUFDyH40FiiPwnUFv6edtmL4/VM=;
-        b=W84LVbHambNmFKLnUgxPnNeHF65sVR4KlEiPEwmPLQE1vR/XsoRIrn9eFcoczW68F2
-         eNMpL5QJObVBmg2QeIMEfdTaqWfBErP3ELukeGXCG2iYR97507O4M15b9AC1pGQl0mdU
-         1p1a/nR0SWGG7NUvQpCUQaZ+Hhk1Lg0Dhn8epfTzzLzP/5AUnoGJHfZUigCmISgV0jPF
-         i60diWwwFbKgDao3S2rrfcpYTQZkpCiq+7GJIcd5Np1W0Bc36bUuSz3SxvqwTSgUv53t
-         cujA2DxMYGpc0zY44J+cz5U4EOjhyYiTxBB3yQmxXEmuoJD6pYyqcgpGBIjUp3LdogPS
-         Q5eQ==
-X-Forwarded-Encrypted: i=1; AL+hErFC08uPKB6V0+4GiSHdReH0CaVowUXDVdqOTVcoopDTwfHZ6hI2OEX2d1yGNvlYkxZMzRk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8bn5ewevGj5FdJoWcJ2R/vE/nb4h4p6VcLpTH6Wg7wLADMElRo
-	RPEZvPg465t+qGFiwKyrNAJJL7dqLpXei4aW4uSpqqoHeObZavZvfep0
-X-Gm-Gg: AZFdTZcdmWvXCXPuIkfl0NGMPHDooiBPLlUZt+n+hi97iictIGvyhAxNXdsxbuYxKL6
-	Ow/kGeICqvOr1mZiptqzz5Mu+IjtinqChiZqzGM2ppxhwWx1idPFb56wshyNkofXGCdFc4ztg+7
-	mcmPBfwnfX1OkIbda33u70BiEhcKcBM9dt+dDMKxot1nzU+C/z4CzOF4pfp7UypQMcOF1oO3/SH
-	xbRkFbgQ3s0CRjUXuc7KWNaufjyDcnUtM9KTAolU2UBPRQ2VPaAl8ElOaZ/TfHXit6CQ/z4K/mw
-	1LuqOv/h5Q387/0uxPUqlo+KZDj46vQX2HVTrjI+TPQgDdkFirLDdiJ5C65DzxxePSOSuiPnEZ9
-	VZ8ZPv7ylBLLsHbrcuiBXF1XFNS9BwRcBZIG2ewj+/XVYyxftnTHuGSYYlVEDL7Q9a0Priy4phw
-	dEqiVXbq9izE51Nso7R9cYVrc2otxO2RJHaO/cRKGFSjMUZgqSSIycsTkQq/uID59YMrLR0viGg
-	15seXr4q92RGf+FLEoFzOZyLDPwx24lh5kIbvcK4uwaFFAisYm3nG2Y3lEXg05mTof37ppIizC+
-	gZOm2d+roHZqj3Ag2S4+sRW0evczZKu/f2MT/W5WmYDl4iRYCZ/BkzW29W2pI3jQylJXEuv/8tB
-	2Q+9UN8FmDcno1y37dg73DOfTFRe8gWkhY0ADVyJ9
-X-Received: by 2002:a05:600c:5909:b0:4bb:7ad8:99f2 with SMTP id 5b1f17b1804b1-4bc277f7bf1mr39644945e9.0.1796997217873;
-        Fri, 11 Dec 2026 05:53:37 -0800 (PST)
-Received: from thomas-precision3591.paris.inria.fr (wifi-pro-83-006.paris.inria.fr. [128.93.83.6])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc2a47e991sm39566385e9.6.2026.12.11.05.53.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:53:37 -0800 (PST)
-From: Thomas Fourier <fourier.thomas@gmail.com>
-To: 
-Cc: Thomas Fourier <fourier.thomas@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Leon Romanovsky <leon@kernel.org>,
-	kvm@vger.kernel.org (open list:VFIO PCI DEVICE SPECIFIC DRIVERS)
-Subject: [PATCH] vfio/mlx5: fix page list indexing in mlx5vf_add_pages() error path
-Date: Fri, 11 Dec 2026 14:52:54 +0100
-Message-ID: <20261211135255.61351-2-fourier.thomas@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzwOnWSM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9281F0093B;
+	Fri, 11 Dec 2026 13:55:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796997332;
+	bh=da9m5UCZWDTlMQIaHWUe++yNDrSYy6agWDiLtnLFOYY=;
+	h=From:To:Cc:Subject:Date;
+	b=dzwOnWSMZjh6UEGY6U/hoQIrAjTpNwjlVIKyits1bpD5YT8QcnEBzJTbWPjdUKsVJ
+	 otxLkkTo1aQEQ1YZqg+Co18LvRrIf+kzk5DgJSh8efqfCNk2S9EWpQOKY/ELa7Jmhz
+	 n7u4bvLfaNb/2pDXnNEHp+No6Sq1kI7DgT3dq6OqdNkkjl2j8N82kQ8dqQ/94YyeK1
+	 A/gQTuFAIeBlZWP5TNe6butKGSSGwtAfVHfBl/4ywd0Q5UlCvBKviBwD6wm9pdhLBT
+	 KHf2BTanJ5YyPgJjLfDTpU+JlazrPCWhZel27kbcS5dq/JdXga8z5NkNLwZQ+F6/0k
+	 W6sT/gSnGfZww==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xc15u-0000000A8qv-1rlK;
+	Fri, 11 Dec 2026 13:55:30 +0000
+From: Marc Zyngier <maz@kernel.org>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Aashish Sharma <aashish@aashishsharma.net>,
+	Ben Avison <bavison@riscosopen.org>,
+	Dan Carpenter <dan@pereq.eu>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	James Clark <james.clark@linaro.org>,
+	Jia He <justin.he@arm.com>,
+	Kajetan Puchalski <kajetan.puchalski@arm.com>,
+	Leonardo Bras <leo.bras@arm.com>,
+	Leo Yan <leo.yan@arm.com>,
+	Mark Brown <broonie@kernel.org>,
+	Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Yuan Yao <yaoyuan@linux.alibaba.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [GIT PULL] KVM/arm64 fixes for 7.4, take #4
+Date: Fri, 11 Dec 2026 13:55:14 +0000
+Message-ID: <20261211135514.2777344-1-maz@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -102,39 +83,184 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: pbonzini@redhat.com, aashish@aashishsharma.net, bavison@riscosopen.org, dan@pereq.eu, fuad.tabba@linux.dev, james.clark@linaro.org, justin.he@arm.com, kajetan.puchalski@arm.com, leo.bras@arm.com, leo.yan@arm.com, broonie@kernel.org, raffaele.tranfaglia@gmail.com, weilin.chang@arm.com, yaoyuan@linux.alibaba.com, seiden@linux.ibm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, oupton@kernel.org, yuzenghui@huawei.com, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-mlx5vf_add_pages() takes a 'struct page ***page_list', but its error
-path frees the already allocated pages with '*page_list[i]', which is
-parsed as '*(page_list[i])'. For i >= 1 this indexes past the caller's
-single 'struct page **' variable (buf->page_list or recv_buf->page_list)
-and dereferences whatever follows it in the structure.
+Paolo,
 
-When alloc_pages_bulk() partially fills the array and a later call
-returns 0 (e.g. memcg limit hit with GFP_KERNEL_ACCOUNT), this leads to
-an invalid pointer dereference and __free_page() on a bogus page, while
-the really allocated pages are leaked.
+This is my last set of fixes for 7.4, fixing a whole gamut of crap all
+over the place, including some annoying regressions that have plagued
+this merge window.
 
-Use '(*page_list)[i]' instead.
+The most critical stuff is the prefault and event injection part,
+which took us some time to get (sort of) right. And even then, I'm not
+really pleased with it.
 
-Fixes: 089803c40193 ("vfio/mlx5: Enable the DMA link API")
-Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
----
- drivers/vfio/pci/mlx5/cmd.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The remaining of the changes have a pretty large blast radius, with
+the NV MMU stuff taking the lion share. The diffstat looks scary, but
+most of it is in the selftests...
 
-diff --git a/drivers/vfio/pci/mlx5/cmd.c b/drivers/vfio/pci/mlx5/cmd.c
-index 04180035a7fe..8e8514f2660f 100644
---- a/drivers/vfio/pci/mlx5/cmd.c
-+++ b/drivers/vfio/pci/mlx5/cmd.c
-@@ -518,7 +518,7 @@ static int mlx5vf_add_pages(struct page ***page_list, unsigned int npages)
- 
- err:
- 	for (i = 0; i < done; i++)
--		__free_page(*page_list[i]);
-+		__free_page((*page_list)[i]);
- 
- 	kvfree(*page_list);
- 	*page_list = NULL;
--- 
-2.53.0
+I intend to let my Inbox silently explode until the new year, at which
+point I will delete everything and rely on people to resend whatever
+they think is that important. Oliver should be with you shortly to
+deliver the 7.5 pull request.
 
+Happy holiday!
+
+Please pull,
+
+	M.
+
+The following changes since commit 3385a832525527801012f5993d1f6a7a3d23092c:
+
+  Merge branch kvm-arm64/mmu-fixes-7.4-2 into kvmarm-master/fixes (2026-11-19 11:16:29 +0000)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/kvmarm/kvmarm.git tags/kvmarm-fixes-7.4-4
+
+for you to fetch changes up to 7cf596e390fba9539a7473e2e2caaf35a1c1cfcc:
+
+  Merge branch kvm-arm64/vcpu-load-fixes-7.4-1 into kvmarm-master/fixes (2026-12-11 13:39:53 +0000)
+
+----------------------------------------------------------------
+KVM/arm64 fixes for 7.4, take #4
+
+* MMU fixes
+
+  - Fix handling of THP mappings when using only two levels of
+    translation
+
+  - Give a sensible meaning to a TTL-based invalidation that is not
+    possible by construction (unsupported page size)
+
+  - Fix freeing of split_page_cache
+
+  - Correctly manage the offset inside the mapping for the VNCR page
+    using the PA bits rather than the VA bits
+
+  - Inject an SEA when the VNCR walk fails to update the access
+    flag
+
+  - Fix S1 walk to always report a level-0 translation fault when the
+    walk never tried to fetch anything
+
+  - Fix S2 walk to correctly indicate completion of the translation
+    even if it failed, as there is no need to retry anything
+
+  - Fix a bunch of emulation issues when a PIE/POE is hidden from the
+    guest while the HW supports it
+
+  - Fallback to SW walk on vcpu migration or when recycling a S2 MMU
+
+  - Handle VMID rollover when reloading a S2 MMU
+
+  - Correctly report level-0 translation faults when the walk
+    parameters are invalid, rather than the start level
+
+* PMU fixes:
+
+  - Fix pKVM handling of PMU registers, which were getting wiped on
+    each switch instead of letting EL1 in charge.
+
+  - Address PMU selftest being migrated on systems with stupidly
+    asymmetric PMUs.
+
+* VCPU load fixes:
+
+  - Fix a whole lot of vcpu_load() regressions involving both
+    pre-faulting and event injection
+
+* Misc fixes:
+
+   - Correctly flush pending MMIO state when committing a L2->L1
+     exception entry
+
+   - Let AArch32 guest correctly observe fabricated cache topology
+
+   - Treat SCTLR2_EL2 as a R/W trap, and not something that requires
+     additional treatment related to HCR_EL2.TVM
+
+   - Allow more than 256 vgic RD regions, as expected from the API
+
+   - Make HACR_EL2 a non-VNCR register (it never was...)
+
+----------------------------------------------------------------
+Aashish Sharma (1):
+      KVM: arm64: Do not free split_page_cache in kvm_arch_flush_shadow_all()
+
+Ben Avison (1):
+      KVM: arm64: Give AArch32 guests' CLIDR reads the vCPU's CLIDR_EL1
+
+Dan Carpenter (6):
+      KVM: arm64: nv: Reset MMIO state when committing a nested exception
+      KVM: arm64: nv: Fix AT emulation for TCR2_EL1
+      KVM: arm64: Load no-access permissions when S1PIE or S1POE is hidden
+      KVM: arm64: nv: Update the shadow MMU's VMID for AT emulation
+      KVM: arm64: nv: Check ->last_vcpu_ran in __kvm_at_s1e01_fast()
+      KVM: arm64: nv: Check for pending unmaps in AT fast path
+
+Fuad Tabba (5):
+      KVM: arm64: Fix THP block mapping when the PMD level is folded
+      KVM: arm64: selftests: Test a THP whose first fault is on a tail page
+      KVM: arm64: Don't copy the PMU registers between the host and hyp vCPU
+      KVM: arm64: selftests: Test PMU counter overflow in vpmu_counter_access
+      KVM: arm64: nv: Return 1 for every stage-2 walk fault the guest causes
+
+James Clark (1):
+      KVM: arm64: selftests: Pin vpmu_counter_access to one CPU
+
+Jia He (6):
+      KVM: arm64: nv: Locate the VNCR page in the host page from its PA
+      KVM: arm64: nv: Inject an SEA when the VNCR walk cannot set the AF
+      KVM: arm64: selftests: Add a test for VNCR_EL2 translation faults
+      KVM: arm64: Initialise vCPU state before vcpu_load() in KVM_SET_VCPU_EVENTS
+      KVM: arm64: Initialise vCPU state before KVM_PRE_FAULT_MEMORY
+      KVM: selftests: arm64: Test pre-first-run KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS
+
+Kajetan Puchalski (1):
+      KVM: arm64: Mark HACR_EL2 as non-VNCR
+
+Marc Zyngier (8):
+      KVM: arm64: nv: Upgrade sub-page TTL hint to maximum size
+      KVM: arm64: Fix fault reporting when the walk configuration is invalid
+      KVM: arm64: Revert "KVM: arm64: Load the vcpu in KVM_SET_VCPU_EVENTS"
+      Merge branch kvm-arm64/mmu-fixes-7.4-3 into kvmarm-master/fixes
+      Merge branch kvm-arm64/at-nv-fixes-7.4-1 into kvmarm-master/fixes
+      Merge branch kvm-arm64/misc-7.4-3 into kvmarm-master/fixes
+      Merge branch kvm-arm64/pmu-fixes-7.4-1 into kvmarm-master/fixes
+      Merge branch kvm-arm64/vcpu-load-fixes-7.4-1 into kvmarm-master/fixes
+
+Mark Brown (1):
+      KVM: arm64: Handle trapped reads of SCTLR2_EL2
+
+Raffaele Tranfaglia (2):
+      KVM: arm64: vgic-v3: Don't truncate the redistributor region index
+      KVM: arm64: selftests: Test redistributor region indices above 255
+
+ Documentation/virt/kvm/api.rst                     |  18 +-
+ arch/arm64/include/asm/kvm_host.h                  |   7 +-
+ arch/arm64/include/asm/kvm_mmu.h                   |   1 -
+ arch/arm64/include/asm/kvm_nested.h                |  20 +
+ arch/arm64/kvm/arm.c                               |  26 +-
+ arch/arm64/kvm/at.c                                |  71 +++-
+ arch/arm64/kvm/emulate-nested.c                    |   2 +-
+ arch/arm64/kvm/guest.c                             |  48 ++-
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h         |  36 +-
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c                 |  12 +-
+ arch/arm64/kvm/hyp/vhe/switch.c                    |   7 +-
+ arch/arm64/kvm/hyp/vhe/sysreg-sr.c                 |  12 +-
+ arch/arm64/kvm/mmu.c                               |  14 +-
+ arch/arm64/kvm/nested.c                            |  45 +--
+ arch/arm64/kvm/sys_regs.c                          |   6 +-
+ arch/arm64/kvm/vgic/vgic-kvm-device.c              |   2 +-
+ tools/testing/selftests/kvm/Makefile.kvm           |   1 +
+ .../selftests/kvm/arm64/nv_pre_fault_memory_test.c | 424 ++++++++++++++++++---
+ tools/testing/selftests/kvm/arm64/nv_vncr_abort.c  | 260 +++++++++++++
+ .../selftests/kvm/arm64/stage2_block_transitions.c |  56 ++-
+ tools/testing/selftests/kvm/arm64/vgic_init.c      |  13 +
+ .../selftests/kvm/arm64/vpmu_counter_access.c      | 217 ++++++++++-
+ 22 files changed, 1152 insertions(+), 146 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/nv_vncr_abort.c
