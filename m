@@ -1,66 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797029161;
-	b=mOI2rcFyjsg+ck7QcO6rS1IgVDr/vWTZ6uL8h5HSNDtBuLHgtpeydD6B5LUOhQh5QQ7x
-	 yliI+CGrgq2dzyaD2xdbnmNqfkpWkB26//7Rczxv7N5f6rE2B8SmHCPXhu4mtUQeqYSJ2
-	 K3mOjI86GL7f5vPM4k6fAhW2YY7zinM+93/6yVRv9nE2O1+MWLday7x6o27dKScycTSu6
-	 aDwIZErstRR7kF3+jw8p5I3+Hwdv4xMFRE+66SlpkHGmw9rRZtPqOE0coyXbZbA4YkOHS
-	 jiF3QzZxNQ3b0nv01ezQmzqpHYpHdA92VOTAUGQWw4fInTE0AIGsyg0/4mwMedXG5qA==
+	t=1797030941;
+	b=gXU7d6ycADLWfQaeJTrzQrR0UwVL555dFbOqN5OxAm8V5prd9xM11W2IoL5q5GLs12Oa
+	 NrlJluJplMRISwG0ziXnolk3CL6fEAbeLWpbYY5Y7sBGBNlZsq2SyieIY2PQHc4nftRHj
+	 tVfDzcIPpExZipEsuT7CPoWLTDPOiABgF9ViHmU76J3uHiJvav4LxL++cXd29HA3LDmQ0
+	 HNPwqPwQSFMZRSvudIxE1kCKWkqEj2wodcUfjqa8sfXXWw7474ifPQ+bW3ClRyitnAouw
+	 4GAcvzh+GvGEq7Q3OYCfqefGK5Bfyy7j3uWY7HGDplc3Orh3BXEP2e3DM0LcIZbo9ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797029161;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8w0ItNCut+EeJeKTjXCYnRKLfBI5oeaSHlmYg2o7q+s=;
-	b=JO1WXvsp35Vams36BmdkW4hqTlYPr4aGwiOVjIATHeYt6dW6IrkaD/YtzNr+7cer5GFH
-	 Q3CtkBbsdI2TIT00YznQ9oazViY3U4ouazPoQF1O16goBEIO01RRmT1sUiuuxm3iHkSo7
-	 EMNGuvJb0GzW62C0Zh0hmuV97wsS7DRdUmyFXf8qY8HtlfkpduxAGTskfHUAyd4yCi5la
-	 6YHx1Q1iBJS8eYunaaUfw5n6SAVWQAgRu3qOudd4Spldjdh7bzz5kUbeMxumimHRt5l8c
-	 wr9T9kHjYXTVLwzle+wHRTFpDp6IHOzc+/61MUUw4F5gU+TY8IZw2NzmGlOGZhe83iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797030941;
+	h=Received:DKIM-Signature:Received:From:To:Subject:Date:
+	 X-Bugzilla-Reason:X-Bugzilla-Type:X-Bugzilla-Watch-Reason:
+	 X-Bugzilla-Product:X-Bugzilla-Component:X-Bugzilla-Version:
+	 X-Bugzilla-Keywords:X-Bugzilla-Severity:X-Bugzilla-Who:
+	 X-Bugzilla-Status:X-Bugzilla-Resolution:X-Bugzilla-Priority:
+	 X-Bugzilla-Assigned-To:X-Bugzilla-Flags:X-Bugzilla-Changed-Fields:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:X-Bugzilla-URL:
+	 Auto-Submitted:MIME-Version;
+	bh=2rhWfcm+6mXYE2zjpvMRcfjmcvLiIRTqqi2RwlHvgdk=;
+	b=Onwe9MxQspbBVOczHPOnzGaVUuqNnO+cucwQArbndtWLmyL0lD81EjkoH6MpxFK2kcne
+	 DMfRUrWQGp2VGP8/3iH3FaA6N1dN/zB/6nmjEzlhGkiIFrBB06xi7yqn45Vx9mbNijKdt
+	 Wm5LlHD8QwJ3x52m+QjTI41AZVE1gh04t8IoEnntnQbZFPFCN5EspnCRmx5RV+SZgYmDk
+	 5YmXSh8GWsUEJet2lE2EiK0af+xcqgik0ZKyw1YINddgFrU/0gFR6qngFiKOWWhkYeEdh
+	 rnFgegXONykf1VX0Xx/KPVumCIEcA1AWbJyLD7kunCbAKScHR27hM6AyDfpfWekkgLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyU4cQ0T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LotSLSCZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA20606A31A;
-	Fri, 11 Dec 2026 22:46:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD63606A31A
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 23:15:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyU4cQ0T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40EE51F01563;
-	Fri, 11 Dec 2026 22:45:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LotSLSCZ
+Received: by smtp.kernel.org (Postfix) with ESMTPS id 6A9491F01568
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 23:15:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797029160;
-	bh=8w0ItNCut+EeJeKTjXCYnRKLfBI5oeaSHlmYg2o7q+s=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UyU4cQ0T1po6PMp+IA6XVfFDM5HgXBVvdt0svdW46daXFBUU03pOwQumJz1/QEXna
-	 dAsnhwXlWjL2fDyiFhFvAjWpsy3y/M2SoxH48yZdJq3lCsV8ofta2oNtpY9oa+0lr1
-	 F/ku+SugfHhOdWf1ft4ygC2uTC9p9CJEigWH0aTlik7KDUC1rPLoyOK/93UUEo5xJI
-	 O/307WmEYLPRmW4qnnEbWOZHavUgc9r2sCPy42bwTSP3YQ2JhO8hTAsFfxAKQX1az6
-	 bQmNzw3K9CHS7xEOlVDa3qVhVwe/lBooCPXemwd50a1MSg2cr0CoG1QG4Rv4Xp0CRV
-	 YDqTK+rLaqusg==
-Date: Fri, 11 Dec 2026 22:45:54 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Manish Honap <mhonap@nvidia.com>
-Cc: "jgg@ziepe.ca" <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>,
- "sumit.semwal@linaro.org" <sumit.semwal@linaro.org>, "kvm@vger.kernel.org"
- <kvm@vger.kernel.org>, "virtualization@lists.linux.dev"
- <virtualization@lists.linux.dev>, "linux-media@vger.kernel.org"
- <linux-media@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
- <dri-devel@lists.freedesktop.org>, "linaro-mm-sig@lists.linaro.org"
- <linaro-mm-sig@lists.linaro.org>, "linux-cxl@vger.kernel.org"
- <linux-cxl@vger.kernel.org>
-Subject: Re: [PATCH v2 2/9] vfio/pci: Destroy the mutexes when
- vfio_pci_core_init_dev() fails
-Message-ID: <20261211224554.6819bee6@jic23-hlaptop>
-In-Reply-To: <20261211215921.6187b0d6@jic23-hlaptop>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
-	<20261206123843.1727988-3-mhonap@nvidia.com>
-	<20261208192825.443ecdb4@jic23-hlaptop>
-	<IA1PR12MB90307B8187FF0C9372400F9ABD532@IA1PR12MB9030.namprd12.prod.outlook.com>
-	<20261211215921.6187b0d6@jic23-hlaptop>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797030941;
+	bh=2rhWfcm+6mXYE2zjpvMRcfjmcvLiIRTqqi2RwlHvgdk=;
+	h=From:To:Subject:Date;
+	b=LotSLSCZsKx/8zQBr/U1Tx4Pk5JYZd5ksXM+aH8TPPablgGDIYWQtLf02VMXb+rTG
+	 +03mo/CM8OgqgcZNIzJI5tr2smEdetHlDn6yrn3SJgbPwjrToz5WxMjWX5ogOXO4hv
+	 oM4SBLt45Zok01YRbDL7dPsa2s191gHmxKTstCoxu70evNQOH/oy3xsNudKPIRPciH
+	 oljZ25Z94eq4lzpMNBqTy+ex2tLbsYHoJ6dBsiLT5FSy3UTip5L7gro8GVydBGvvjZ
+	 yVgKdSFe92gOYS3cMU2mPSUzTWSUK356sS/aV1ImYAg8ArR4xwKzHyAS3/EAN/1wqz
+	 QMZygkWv4h3Hw==
+Received: by aws-us-west-2-korg-bugzilla-alma10-1.codeaurora.org (Postfix, from userid 48)
+	id 5D918240040D; Fri, 11 Dec 2026 23:15:41 +0000 (UTC)
+From: bugzilla-daemon@kernel.org
+To: kvm@vger.kernel.org
+Subject: [Bug 222414] New: KVM: async_pf_execute() unconditionally passes
+ FOLL_WRITE on guest read faults, breaking MAP_PRIVATE CoW and dirtying
+ MAP_SHARED/reflink pages
+Date: Fri, 11 Dec 2026 23:15:41 +0000
+X-Bugzilla-Reason: None
+X-Bugzilla-Type: new
+X-Bugzilla-Watch-Reason: AssignedTo virtualization_kvm@kernel-bugs.osdl.org
+X-Bugzilla-Product: Virtualization
+X-Bugzilla-Component: kvm
+X-Bugzilla-Version: unspecified
+X-Bugzilla-Keywords: 
+X-Bugzilla-Severity: normal
+X-Bugzilla-Who: zyr_ms@outlook.com
+X-Bugzilla-Status: NEW
+X-Bugzilla-Resolution: 
+X-Bugzilla-Priority: P3
+X-Bugzilla-Assigned-To: virtualization_kvm@kernel-bugs.osdl.org
+X-Bugzilla-Flags: 
+X-Bugzilla-Changed-Fields: bug_id short_desc product version rep_platform
+ op_sys bug_status bug_severity priority component assigned_to reporter
+ cf_regression attachments.created
+Message-ID: <bug-222414-28872@https.bugzilla.kernel.org/>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Bugzilla-URL: https://bugzilla.kernel.org/
+Auto-Submitted: auto-generated
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -70,69 +84,165 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Fri, 11 Dec 2026 21:59:21 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
+https://bugzilla.kernel.org/show_bug.cgi?id=3D222414
 
-> On Fri, 11 Dec 2026 09:30:34 +0000
-> Manish Honap <mhonap@nvidia.com> wrote:
-> 
-> > > -----Original Message-----
-> > > From: Jonathan Cameron <jic23@kernel.org>
-> > > Sent: Wednesday, December 9, 2026 12:58 AM
-> > > To: Manish Honap <mhonap@nvidia.com>
-> > > Cc: jgg@ziepe.ca; Yishai Hadas <yishaih@nvidia.com>;
-> > > sumit.semwal@linaro.org; kvm@vger.kernel.org; virtualization@lists.linux.dev;
-> > > linux-media@vger.kernel.org; dri-devel@lists.freedesktop.org; linaro-mm-
-> > > sig@lists.linaro.org; linux-cxl@vger.kernel.org
-> > > Subject: Re: [PATCH v2 2/9] vfio/pci: Destroy the mutexes when
-> > > vfio_pci_core_init_dev() fails
-> > > 
-> > > External email: Use caution opening links or attachments
-> > > 
-> > > 
-> > > On Sun, 6 Dec 2026 18:08:36 +0530
-> > > <mhonap@nvidia.com> wrote:
-> > >     
-> > > > From: Manish Honap <mhonap@nvidia.com>
-> > > >
-> > > > vfio_pci_core_init_dev() returns the error of pcim_p2pdma_init() after
-> > > > it has initialized igate and ioeventfds_lock. vfio_init_device() does
-> > > > not call .release when .init fails, so the two mutexes are never
-> > > > destroyed.
-> > > >
-> > > > Destroy them before returning the error.
-> > > >
-> > > > Fixes: 35c3503908d3 ("vfio/pci: Enable peer-to-peer DMA transactions
-> > > > by default")    
-> > > 
-> > > As with previous, to me not a fix given only helps with very specific type of
-> > > debugging.
-> > > 
-> > > With the tag dropped,
-> > > 
-> > > Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>    
-> > 
-> > Thanks,
-> > I will drop the tag in v3.
-> >   
-> Hi Manish, small process thing.
-> 
-> Generally don't reply to say you'll adopt a suggested change.
-> It's nice and polite, but it adds noise to already busy inboxes.
-> Keep that info for the change log of v3.
-> 
-> (I send this message about once a week on average!)
-> 
-Ah. From another thread where Alison specifically asked the
-opposite, seems we have differing views on linux-cxl at least.
-So feel free to go on replying.
+            Bug ID: 222414
+           Summary: KVM: async_pf_execute() unconditionally passes
+                    FOLL_WRITE on guest read faults, breaking MAP_PRIVATE
+                    CoW and dirtying MAP_SHARED/reflink pages
+           Product: Virtualization
+           Version: unspecified
+          Hardware: All
+                OS: Linux
+            Status: NEW
+          Severity: normal
+          Priority: P3
+         Component: kvm
+          Assignee: virtualization_kvm@kernel-bugs.osdl.org
+          Reporter: zyr_ms@outlook.com
+        Regression: No
 
-I'll just scroll through a few more emails.  At least this list
-isn't particularly high volume!
+Created attachment 311731
+  --> https://bugzilla.kernel.org/attachment.cgi?id=3D311731&action=3Dedit
+Standalone /dev/kvm reproducer demonstrating FOLL_WRITE on cold read async =
+#PF
 
-> Jonathan
-> 
+Overview
+=3D=3D=3D=3D=3D=3D=3D=3D
+In virt/kvm/async_pf.c, async_pf_execute() unconditionally passes FOLL_WRITE
+to get_user_pages_remote():
 
+    get_user_pages_remote(mm, addr, 1, FOLL_WRITE, NULL, &locked);
+
+This happens even when the guest page fault that triggered KVM_PFN_ERR_NEED=
+S_IO
+was a pure read.
+
+The synchronous fault path has respected the access type since commit
+612819c3c6e6 ("KVM: propagate fault r/w information to gup(), allow read-on=
+ly
+memory"): read faults perform a read-only gup() and only map the SPTE writa=
+ble
+if the host PTE is already writable (via get_user_page_fast_only(FOLL_WRITE)
+in hva_to_pfn_slow()). However, the async #PF worker introduced by commit
+af585b921e5d ("KVM: Halt vcpu if page it tries to access is swapped out") w=
+as
+never updated to record or honor the read/write intent.
+
+Verified still present in:
+- torvalds/linux master: 4ec72f133408 ("Linux 7.4-rc6")
+- kvm-x86/linux next:    f03e9a4f0579 (v7.4-rc5 base)
+- Reproduced live on Ubuntu 7.0.0-44-generic (x86_64, AMD NPT/TDP MMU) and
+  nested kvm-x86/next (v7.4-rc5).
+
+
+Impact
+=3D=3D=3D=3D=3D=3D
+Whether a cold guest read mutates the host memory/file mapping depends on
+whether KVM happens to handle the fault synchronously or via async #PF:
+
+1. MAP_PRIVATE file-backed mappings (e.g. multiple VMs restoring guest RAM
+   from a shared snapshot file):
+   A pure guest read breaks CoW and replaces the shared page-cache page with
+   a private, dirty anonymous copy (KPF_ANON=3D1, Anonymous: 4 kB,
+   Private_Dirty: 4 kB).
+
+2. MAP_SHARED file-backed mappings (e.g. virtio-pmem / DAX on reflinked
+   btrfs or XFS images):
+   A pure guest read invokes ->page_mkwrite() (e.g. btrfs_page_mkwrite()),
+   dirties the page, updates file mtime/ctime, and causes writeback to
+   unshare/split reflinked extents even though no bytes were modified.
+
+3. Writable memslots backed by PROT_READ (non-VM_WRITE) VMAs:
+   get_user_pages_remote(..., FOLL_WRITE, ...) fails immediately with -EFAU=
+LT
+   without performing I/O; the vCPU waits for the worker for nothing and
+   falls back to a synchronous blocking read in kvm_arch_async_page_ready().
+   (Note: KVM_MEM_READONLY memslots are not affected because
+   kvm_vcpu_gfn_to_hva() rejects them before kvm_setup_async_pf().)
+
+
+Reproducer & Observed Results
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+Attached is a standalone single-file reproducer (repro_kvm_apf_foll_write.c)
+that only uses /dev/kvm (no QEMU/VMM or disk image required).
+
+The guest runs identical code with only the first byte changed (CLI vs STI):
+
+    cli|sti ; nop ; mov $0x400000, %rax ; mov (%rax), %rbx ; out %al, $0x10
+
+With IF=3D0 (CLI), kvm_can_do_async_pf() is false so KVM resolves the cold
+file-backed page synchronously. With IF=3D1 (STI) and an in-kernel LAPIC, K=
+VM
+queues async_pf_execute() (artificial halt).
+
+Build and run on a non-tmpfs directory (e.g. btrfs on /var/tmp for reflink):
+
+    gcc -O2 -Wall -Wextra -o repro_kvm_apf_foll_write
+repro_kvm_apf_foll_write.c
+    sudo ./repro_kvm_apf_foll_write private  cli /var/tmp
+    sudo ./repro_kvm_apf_foll_write private  sti /var/tmp
+    sudo ./repro_kvm_apf_foll_write protread cli /var/tmp
+    sudo ./repro_kvm_apf_foll_write protread sti /var/tmp
+    sudo ./repro_kvm_apf_foll_write reflink  cli /var/tmp
+    sudo ./repro_kvm_apf_foll_write reflink  sti /var/tmp
+
+Observed on Linux 7.0.0-44-generic and kvm-x86/next f03e9a4f0579 (3/3 runs):
+
+- private + CLI:
+    KPF_ANON=3D0, Anonymous: 0 kB, Private_Dirty: 0 kB (shared page cache)
+- private + STI:
+    worker calls get_user_pages_remote(..., gup_flags=3D0x1) -> 1
+    KPF_ANON=3D1, KPF_DIRTY=3D1, Anonymous: 4 kB, Private_Dirty: 4 kB (CoW =
+broken)
+
+- reflink + CLI:
+    page clean, mtime unchanged, clone extent remains FIEMAP_EXTENT_SHARED
+- reflink + STI:
+    worker calls get_user_pages_remote(..., gup_flags=3D0x1) -> 1
+    btrfs_page_mkwrite() invoked, KPF_DIRTY=3D1, mtime/ctime updated,
+    after fsync page 0 moves to a new physical extent (no longer SHARED)
+
+- protread + CLI:
+    synchronous read-only fault
+- protread + STI:
+    worker calls get_user_pages_remote(..., gup_flags=3D0x1) -> -14 (-EFAUL=
+T),
+    no I/O in worker, falls back to blocking read in
+kvm_arch_async_page_ready()
+
+
+Suggested Fix
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+Propagate the read/write intent into struct kvm_async_pf (bool write) via
+kvm_setup_async_pf():
+- On x86: pass fault->write from kvm_arch_setup_async_pf() in
+  arch/x86/kvm/mmu/mmu.c.
+- On s390 (the only other architecture selecting CONFIG_KVM_ASYNC_PF): pass
+  f->write_attempt from kvm_s390_faultin_gfn() in arch/s390/kvm/gmap/faulti=
+n.c
+  (and update the arm-on-s390 stub signature).
+- In virt/kvm/async_pf.c:async_pf_execute(), pass
+  `apf->write ? FOLL_WRITE : 0` to get_user_pages_remote().
+
+Note: a similar change was proposed in Vivek Goyal's 2020 RFC patch 3/3
+(https://lore.kernel.org/kvm/20200616214847.24482-4-vgoyal@redhat.com/),
+which received no replies and was dropped when the series was reworked.
+
+Disclosure / Verification Scope
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D
+We originally observed this issue during real Firecracker + btrfs reflink
+virtio-pmem experiments (a read-only guest unexpectedly unsharing a btrfs
+extent on cold read). The standalone reproducer, upstream code/git lookup,
+trace verification, and nested A/B testing of a prototype fix were carried
+out with AI assistance. Because I am not familiar with KVM/s390 internals
+and have not manually audited all of the generated code or kernel paths in
+detail, I am filing this bug report first rather than submitting patches
+directly to the mailing list.
+
+--=20
+You are receiving this mail because:
+You are watching the assignee of the bug.=
