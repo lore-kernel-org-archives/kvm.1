@@ -1,89 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796998776;
-	b=qYYDR1hXKPwSwjirfnNl4HooxS+ZUDSqJ8exRsix3R4UVWVv1h1GcAIAxh5pMrFy/ZEv
-	 YCL0AHG5Z7UFbKJhFf4NmWAdiarSOmcLL5uq20Q6VidQ609yEGCqqGUOfz7jpTlacK7IT
-	 9bTvlqNfgEf6iLj4PEKPpEvbf85YrzD9uiejRGdoGVP3LqfDOVSSCBh22HsUnv67Ok8W5
-	 rdsDSxGU0LG5eWzyyAlzHdCpwj6cLWuZ3Zd0HxaHhnMGlLz10pZ/1mxnKQt+w/mh6blS2
-	 TxrToFm95fPrsbeZYLA1fWS7EQF4VPqqva9NhaXNU+45pu1Y4fnNXF5n4MyX7qRHGvQ==
+	t=1796999122;
+	b=ekaYF7w3UwFymGYGkqkqyCSOJG5FQMMhXxMbO7vwyC80ju/noNRL3I3x4RrEXGzjDXaA
+	 TTmW3ke7Lg17RgETG3VhrmFInMkobcnvkz2fo8bhN7SoyNuNq+h0enk+OuOxu6QWUeHNA
+	 WlpUqbLBOJDp8M9P8uR3QUkAWeiKRTmXtfYiZZB0w6g1GYijozPt2Tw5hEKUXqayt6f+T
+	 ItrMh3/jcRa1+HU8+PDbEL1+/OoCPSGQRlINAGqusOCxQw6vT8VWsGjTyeu5wK4rfMK30
+	 RrIJT+V3AM66IQpRZUAoIpnHkcYOhe6IXHuG4JQIayf6TDN75+OWkbu5qBlne/uIbyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796998776;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=SZoqDO/noSmn0eyGE1FBX4EbcNPuPRoVr6aSLTDtMKM=;
-	b=EM9Rt/FL8kbZreRtxsmLgIG9MhvLsLM3y4ZnIpDZe4qbv5cUfZ92aJ+bqZDut+GcBCRI
-	 8M4srezlcWlp4RaDRBFUpE98slE1aEjm0FTv8263ePS/paO1+rt64IB0M9OLpjnPkAu1v
-	 lYggY8cadiOYFSeQ34HRQXVPg/2fS2JKtmUqUcAkLODaVmvCQQSzQ4ybx4fSmstsVbxzf
-	 Hb0IdjYTdbBXllcwaEY4Ql4DXfXJwUPhX/Zpemf40ADWRk2FCBVEg+Q1wrZG8TNUEEuHx
-	 Uc5AEWu7jZR4B3cq0h9dBoKzEoSmiu7oH4rDqD/sPP8vP0H1EPANPy/hSvsT2r6nEdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999122;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=n8tjdclN2fR4yoNV5OayJSk6RqFL9Sv8wIn0uMYt8sc=;
+	b=5ZzXnDi2F0TiiB2yA/s7a+gtSGuryjFFun2TRjYYuBDCD+k/sSRrlYfoVtwBRI3zwx68
+	 bvbdRjZdq8RYzAZauFKWhD/6qmZO1ep2shTeP82B0Ym1mH3kHg3/nDhxuSRSosyrZexE4
+	 7x/tgt03sBz5eMQcUuSv2rL/8mLmOAekzQ4s4xX+lwRHfW4+iCeBpU/WfUu0I6GfYZW36
+	 wGzCkNhNXG8xjrt4wZifyICI8tbf06odZPFGJ4R0oed/auI8Z7yUtOTKEa9HQ72A8VU83
+	 4tJPqu3PZ8B7bDmFN+Z2bX4/rIZIX2wOW+qXGJlGLEr+dkefDE/7KkDO6xYiHe1V4ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ssn70tZU;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tO0qtp6j;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2B7606A334;
-	Fri, 11 Dec 2026 14:19:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB2B7606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9BA5606A682
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 14:25:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9BA5606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ssn70tZU
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB90M0b925770;
-	Fri, 11 Dec 2026 14:19:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=SZoqDO/noSmn0eyGE
-	1FBX4EbcNPuPRoVr6aSLTDtMKM=; b=ssn70tZUDi3tEMG8CpZ2FSFrg/YAlSVJn
-	vjAAHeztBanSZNF6AvDIMU6hBu/RWb67gKE/0YMQW8XMz/phOiHYMEuu5xXo/JSs
-	9UewHQ7mQHtYZv835xKiQZfEWELmcKp3NugLArcQPjPohEpyosn+JBmGSz9w3fZB
-	iTl5kcut/nW+LiFfWoJPOMwG3PtvBnCWqniXzGYipQYgBk0xN8+AogvL+tjj34Fm
-	1WDOn33VPYz4cgJIY96CW8viFd9hItUAfEF4wAG4jkORELYs2vFWBv9+cVkqCdl7
-	yxy3hcEkLe376k8BMgdoDvMXfUb+WznzUzItW2GQ1RrSoMdNsBalQ==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab4fd1v-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 14:19:33 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBDwu5S1361337;
-	Fri, 11 Dec 2026 14:19:32 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxuy5r3-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 14:19:32 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BBEJV4s27394646
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 11 Dec 2026 14:19:31 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4BC2558066;
-	Fri, 11 Dec 2026 14:19:31 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 098505805D;
-	Fri, 11 Dec 2026 14:19:29 +0000 (GMT)
-Received: from p-imbrenda.ehn-de.ibm.com (unknown [9.68.31.243])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 11 Dec 2026 14:19:28 +0000 (GMT)
-From: Claudio Imbrenda <imbrenda@linux.ibm.com>
-To: kvm@vger.kernel.org
-Cc: linux-s390@vger.kernel.org, david@kernel.org, frankja@linux.ibm.com,
-        borntraeger@de.ibm.com, nrb@linux.ibm.com, gra@linux.ibm.com,
-        seiden@linux.ibm.com, schlameuss@linux.ibm.com
-Subject: [PATCH v2 6/6] KVM: s390: Fix noinstr for sie64a()
-Date: Fri, 11 Dec 2026 15:19:11 +0100
-Message-ID: <20261211141911.286908-7-imbrenda@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211141911.286908-1-imbrenda@linux.ibm.com>
-References: <20261211141911.286908-1-imbrenda@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tO0qtp6j
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-921df7e7f36so12221376d6.3
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 06:25:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796999121; x=1797603921; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n8tjdclN2fR4yoNV5OayJSk6RqFL9Sv8wIn0uMYt8sc=;
+        b=tO0qtp6j5MfNlOfR9Id/qtrJBt4ZaFG2UuC2PQs1+unTY9A55jlw7KDYDc8v7rvw4Y
+         CN9ZimkbOCQbGmWItDOyaejH05lGdQregTomRs6yNvtPTXYBDhq7FBq6Mgz9Lg22zQS7
+         nslQXOKmVArcdkzEnlAzh3bAz9B+0QPrRZ+UZoCB7t2npr5iwetKFrf2LmNGcR2GFQrb
+         cFmlIi7rswckPUF13WEoRB+bfskvSOGgnFlyUUbzq1+TLXNOKsmWAum/D2e3MYtByjsR
+         Ub4z9LkL/heN5P3wC5bLil0PSYzkEzGn1Je6dXWQrbRApjdAlpXxUX+cFolNXDNOqE9+
+         P56Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796999121; x=1797603921;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n8tjdclN2fR4yoNV5OayJSk6RqFL9Sv8wIn0uMYt8sc=;
+        b=LCpTYt8c0Nk590icIYEPWNVG1MM9t5dsGOlmrGc+dF17CTTnZkwS8P3Yj1ei73c/ko
+         ad1KPLwK9sfRTTx2xkRYf01P7jLcV3FUjfMxL7RYVVUr8XUIw1VprM9HAxnHYNIYJPvo
+         7SRCm9FeGkZonp5hX5M9+bzo9Z24/48JyjZ7AMS0OJ3JBYTv8gzUrk7e0QMgfzLHEb+q
+         Il5zeY8j/P6X50gJCHYdOwQObJ6PsQA2z8beTygYPPJyUAXQOv3W1ZWWEqixbeJE2Wlv
+         JdoA5pbLN1sRp+Wp0ZZB7CeHWqg5qX89qvBbKcWkXZSfcwtN3S5uQPkroN6HjhHPB08v
+         kjGw==
+X-Gm-Message-State: APuU4Z8doz0TsfO6WZccHeVCknjCXT5CGUijVXoyh6IUMcuQRem4CdDv
+	NOo2rDCoqzrNfCNj5k3q+YX3yPt9uJ1+4lN9urEm2XY6hrJ0KxhAbywDSooauBbrLqY=
+X-Gm-Gg: AZFdTZcBJ2Sq0a0TsnzQ3p+ZNlGEH+9b97xF+12haxe3bBV3223zNesdruNMZ6zqSb/
+	cRdEHtpB1/2UWO4Uou8xgeDfinlXZXg0FeMXLJBrG3TTybtmDRpoOQEMkARy8VunmtWmCMGV22w
+	r974KSbRdI4Jr66q/w0A5g5UEna4qQ+QJo5sKEu436QKDi3Ayb7P+8GTJd4VXi3MZzx86R5NDz1
+	IIPuqAFw3CRT44sn8oIkzgfKzvg8IGC4R4+sK1t1LFWfMnaveFMjTEvu7Ex+ctnXP4f6KXN34ge
+	dbA30dlU1nfym6Wj71NxppMtWoP1NZU9qn++ZvYIkBxyRBBnqSrv+QsagNSt+BDa1xzztqdyYAm
+	aen+Xe5M0fEm7o7ueKA2wD2beBPBmXRaxjw2/77lBBjBO1ShRsN04hZHp9qxgd18CUnKbXU7ch4
+	WvHsYVyh7M78yoFiaSbdonurvfB+uB2jguyBP2DXTGHCBLoGi4d/uHIvTRyA50ALRO292OslS6C
+	2Pz5xMMyON8krooY6BulpDWy2C44oZcg0UkBiosfrCbuNEwmVy6RhVevd+ckuvHx/KD25YldsyU
+	iZycRLGUBnyf4DyGETRpoI6GWlbxCkOziuGhU4731ZEjYlJ55oyynyXOKhXjHMuZdFRlgYsi
+X-Received: by 2002:a05:622a:164f:b0:537:b9f5:cd69 with SMTP id d75a77b69052e-55e9913a0d4mr53422481cf.75.1796999120607;
+        Fri, 11 Dec 2026 06:25:20 -0800 (PST)
+Received: from localhost.localdomain ([2600:4041:5c28:200:c579:420e:c171:2146])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3efcd95sm22146616d6.36.2026.12.11.06.25.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 06:25:20 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] vhost: log all IOTLB segments of used-ring writes
+Date: Fri, 11 Dec 2026 09:25:19 -0500
+Message-ID: <20261211142519.94248-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -94,125 +97,64 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1NSBTYWx0ZWRfX/sBszlCzXfT8
- Ogvn4hBj4HfW2j8yvOymn0ffhJE0m52KJ52VyvMTbrkpkEa+DKfHCZrgID0fBuNRuHW1D+tT89O
- 5xs35UiJkEbNoDpiMe88Eh0urlnCU7AI57SlFpNXgYCoOLDj2vQRWTrlxNbSyBboMvNOWLk6Sz6
- ecCOW9QGc/RUaNw1w3URT6VKJpMqDZMCxCVdSogd4cQGAYfpJABai9DC8XeCPIZq6GwUQmHhR3/
- hyIjY4qrqyRH6SRoA36OeWgLQA7+YX7JcutDOkiHrUYmJXClN8Ui+gcBFQVPedQG3NPIgP5dPb4
- yNxIyy0Mr+7yt75Ir252sbWcCjz/xYn63SRlKencSJVSbzZqwRssUCrNlH4vYi2p2Up+IzwEA1K
- UySqU7B09Z1T5N7lWawwKOEMAIX2Ydt0R8ascTuwrSeFJXIvVb4gCFv0J+mcXQ5jQmp6Kq4b2uz
- U1bc7WgHyOiinXHM6Ig==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1NSBTYWx0ZWRfX3Lva3I0ybBTT
- k27GTq7TqKpkh/DdOGe9fDcJA8Hb7Oquygn1iOsUQ2jHjq8egig2UICY/q0luiYe0KWPTQx3ha9
- BmlZxaVyunkMWyMthNp4oBDiT93dPy4=
-X-Proofpoint-GUID: M-cUMgy_LC92Y2Pytu11PxdWpQCA7Sz7
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1c0675 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=oxuyj0iXHyiLZNJSF8IA:9
-X-Proofpoint-ORIG-GUID: M-cUMgy_LC92Y2Pytu11PxdWpQCA7Sz7
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110055
 
-The sie64a() wrapper for __sie64a() converts the virtual address of the
-state description to a physical address using virt_to_phys(), and is
-called by kvm_s390_enter_exit_sie(), which is marked noinstr.
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-But virt_to_phys() is not inline, is not marked noinstr, and calls
-common code that is not marked noinstr.
+With a device IOTLB, log_used() stores the segment count from
+translate_desc() in ret and then reuses ret for each log_write_hva()
+result. The first successful call sets ret to 0 and ends the loop, so
+when dirty logging is on and a used-ring write spans more than one
+device-IOTLB mapping, only the first segment is marked in the dirty log.
 
-Fix by passing the physical address to kvm_s390_enter_exit_sie() as
-parameter, so it can be evaluated with instrumentation.
+Keep the segment count in a separate variable.
 
-The wrapper is now useless and can be removed, since __sie64a() is now
-called directly.
+The issue was found by Claude Opus 5.5, Claude Sonnet 5.5 and Claude
+Haiku 5.5 running Quality Playbook, an LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
+OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; both were reviewed by me.
 
-Fixes: 57d88f02eb44 ("KVM: s390: Rework guest entry logic")
-Cc: stable@vger.kernel.org
-Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Fixes: cc5e71075947 ("vhost: log dirty page correctly")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
- arch/s390/include/asm/kvm_host_s390.h | 7 +------
- arch/s390/kvm/s390/s390.c             | 7 ++++---
- arch/s390/kvm/s390/vsie.c             | 3 ++-
- 3 files changed, 7 insertions(+), 10 deletions(-)
+Tested on mainline b3b75d4f18c4 (after 7.4-rc6) in arm64 QEMU with
+KASAN: with dirty logging on and a used-ring write split across two
+IOTLB mappings, the second page was written but its dirty bit stayed
+clear before the change and was set after it.
 
-diff --git a/arch/s390/include/asm/kvm_host_s390.h b/arch/s390/include/asm/kvm_host_s390.h
-index f7802600b3fb..c439bea102b1 100644
---- a/arch/s390/include/asm/kvm_host_s390.h
-+++ b/arch/s390/include/asm/kvm_host_s390.h
-@@ -696,17 +696,12 @@ void kvm_arch_crypto_set_masks(struct kvm *kvm, unsigned long *apm,
- int __sie64a(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *sie_block, u64 *rsa,
- 	     unsigned long gasce);
- 
--static inline int sie64a(struct kvm_s390_sie_block *sie_block, u64 *rsa, unsigned long gasce)
--{
--	return __sie64a(virt_to_phys(sie_block), sie_block, rsa, gasce);
--}
--
- extern char sie_exit;
- 
- bool kvm_s390_pv_is_protected(struct kvm *kvm);
- bool kvm_s390_pv_cpu_is_protected(struct kvm_vcpu *vcpu);
- 
--extern int kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
-+extern int kvm_s390_enter_exit_sie(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *scb,
- 				   u64 *gprs, unsigned long gasce);
- 
- extern int kvm_s390_gisc_register(struct kvm *kvm, u32 gisc);
-diff --git a/arch/s390/kvm/s390/s390.c b/arch/s390/kvm/s390/s390.c
-index a18a40631a8f..3727643a13f9 100644
---- a/arch/s390/kvm/s390/s390.c
-+++ b/arch/s390/kvm/s390/s390.c
-@@ -4742,7 +4742,7 @@ static int vcpu_post_run(struct kvm_vcpu *vcpu, int sie_return)
- 	return vcpu_post_run_handle_fault(vcpu);
- }
- 
--int noinstr kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
-+int noinstr kvm_s390_enter_exit_sie(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *scb,
- 				    u64 *gprs, unsigned long gasce)
+A reproducer is available on request.
+
+ drivers/vhost/vhost.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index 241a2e2a6e24..2fa4e8a46a41 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -2625,17 +2625,17 @@ static int log_write_hva(struct vhost_virtqueue *vq, u64 hva, u64 len)
+ static int log_used(struct vhost_virtqueue *vq, u64 used_offset, u64 len)
  {
- 	int ret;
-@@ -4754,7 +4754,7 @@ int noinstr kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
- 	 * tracing that entry to the guest will enable host IRQs, and exit from
- 	 * the guest will disable host IRQs.
- 	 */
--	ret = sie64a(scb, gprs, gasce);
-+	ret = __sie64a(sie_block_phys, scb, gprs, gasce);
+ 	struct iovec *iov = vq->log_iov;
+-	int i, ret;
++	int i, n, ret;
  
- 	guest_state_exit_irqoff();
+ 	if (!vq->iotlb)
+ 		return log_write(vq->log_base, vq->log_addr + used_offset, len);
  
-@@ -4804,7 +4804,8 @@ static int __vcpu_run(struct kvm_vcpu *vcpu)
- 		guest_timing_enter_irqoff();
- 		__disable_cpu_timer_accounting(vcpu);
+-	ret = translate_desc(vq, (uintptr_t)vq->used + used_offset,
+-			     len, iov, 64, VHOST_ACCESS_WO);
+-	if (ret < 0)
+-		return ret;
++	n = translate_desc(vq, (uintptr_t)vq->used + used_offset,
++			   len, iov, 64, VHOST_ACCESS_WO);
++	if (n < 0)
++		return n;
  
--		sie_return = kvm_s390_enter_exit_sie(vcpu->arch.sie_block,
-+		sie_return = kvm_s390_enter_exit_sie(virt_to_phys(vcpu->arch.sie_block),
-+						     vcpu->arch.sie_block,
- 						     vcpu->run->s.regs.gprs,
- 						     vcpu->arch.gmap->asce.val);
- 
-diff --git a/arch/s390/kvm/s390/vsie.c b/arch/s390/kvm/s390/vsie.c
-index 3ce133f20fa2..c23ddf81b9f3 100644
---- a/arch/s390/kvm/s390/vsie.c
-+++ b/arch/s390/kvm/s390/vsie.c
-@@ -1193,7 +1193,8 @@ static int do_vsie_run(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page, struc
- 			goto xfer_to_guest_mode_check;
- 		}
- 		guest_timing_enter_irqoff();
--		sie_return = kvm_s390_enter_exit_sie(scb_s, vcpu->run->s.regs.gprs, sg->asce.val);
-+		sie_return = kvm_s390_enter_exit_sie(virt_to_phys(scb_s), scb_s,
-+						     vcpu->run->s.regs.gprs, sg->asce.val);
- 		guest_timing_exit_irqoff();
- 		local_irq_enable();
- 	}
+-	for (i = 0; i < ret; i++) {
++	for (i = 0; i < n; i++) {
+ 		ret = log_write_hva(vq,	(uintptr_t)iov[i].iov_base,
+ 				    iov[i].iov_len);
+ 		if (ret)
 -- 
-2.56.1
+2.53.0
 
