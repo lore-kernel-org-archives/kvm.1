@@ -1,56 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979497;
-	b=LCENIYRxZFB06au/MlpMV0LYv5PHRwUseFgb01FBQgdeZarLco1KvGMHGY4FCiGtI8u0
-	 LixmI0vUsvvhJUSFAsMYGI92T9GFX1LEsm5h3n3pL/60ez9W+WTvqWzO1X6S/HgWvv3Lt
-	 NMILR4rMur4gsI0x37GhUwqj5t55Qnt3m5gjOH5mZj4fYAgXNirZYQLTe9bv8uAra4z3m
-	 LMHe0A153EHRJ11+DenerLpqXZbmxXCn98lngag9oRy8rlrrWKDcmIbDvquNZvB901vnb
-	 J00hgUMhO7P3XFDCAW8vKEKvkzkEZL4J2mOIXWXVSeu+1B1Rh2th5AB6Uu4/oBDzr3Q==
+	t=1796979601;
+	b=Yh+J2e46xZpcA6PYslVCL4dRkj+9TC+8NPsk67wu478PuP4w23x66K3I7UOfmMf3FLzi
+	 zaW+OkRLOYuE4uXv3MTg4oWiabsJOl4pdvKT1WPF5ZW8RffWYj3hbKA8a9afznG9kla9b
+	 UvOfWhijndrQgtgxIhtRl3wSDoHrUp+2h5bVrSa44yI/Oyzmh6CllhCdtXWUmjEUYDZBB
+	 LlsmTrcRYRJ8dCvAR5y2qFuMD8IwzMs+OQRpDabVNbFP9blS1/NAoZ5eA7A2AWwuuRQE8
+	 1pfR0p43EBTsDSmS8NkcptmUjrg/ufHDwX2cL1Su7lJYNkF6lTJ/T8wfqnb5NzfoqTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979497;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=UJ5HzDsekkXoCUepzvudxQpTwMXWb1y9cTRwnQkUMMc=;
-	b=ZcSEz/lF1K8RmrnwkJ5QAU8geODYr30xFOAGrMSvOGSGvxwDkUtYpmEij5Yy7TSk16x4
-	 Mv220QZlhsYnKBTe7GWg4v6qpZcmGRDFv8EXj8636ERV7aNDMmASUYFUUr9/3VuLN3w/z
-	 u4w8Jb1tKsO7HUQdW/6P8FVu4cXu3MvmrwOpQ/LXEyhpElDZLsI23QIj/XBm6XfHdwAHE
-	 Ox67Te1r9xQdVeUowxEkff/ZnHaeNJv3iJlGlZHSY0LWqXr3k1CgXdW4IhJ5+oMbtYcUb
-	 +jl4LmyAHs2QF9BhSI7MSudeIpdBo3771DQJzyUL+a1NhN8oplkOc0lZjjvitlhLTvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979601;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bHyPsTKHvEm5J88pxX4ReeWF0LJjAjP0gINqjsJwBCw=;
+	b=fJA5H8bd6GJ+LbmOo3AHLUJgUB1/BXCe9F/xxp8Cd3gYcOLTmrHSNzNBwXvvtop99DgY
+	 Stl/dIHlEM8Doo4YLml2NvN0Fl7I5dY6NCYwIZgV/v5s82Xf+p6wfYZIQ9lVqfohvLES6
+	 R+qRcac3liLcakix3kDvNRI+FMr5g1jmlRSX0FUHEE8Bf0ly9ETWk7N9zjPJy2akDVB+u
+	 wKwW7A+5fa/NbuUiceVgcK0fgfOCA0hgQqhpjllzkHmRYX2U6dHMFobQB1HWFJMINvVyX
+	 IqLf3JBnaLvd+TabtnnQf1624ziRdkrRQAbXWNqclZBIqo6hRzkhv/oF+2J0cfglDNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8YQZMw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GxLiakri;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XfvkzYfI;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D565D606A687;
-	Fri, 11 Dec 2026 08:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 848D5606A33B
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 08:59:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 848D5606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8YQZMw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8BE1F0092B;
-	Fri, 11 Dec 2026 08:58:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796979497;
-	bh=UJ5HzDsekkXoCUepzvudxQpTwMXWb1y9cTRwnQkUMMc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Bz8YQZMwkE57KgXqxbAB2RGjuLZcRXrlx0IJKhZmeFeTIgRzL22NqXLh3DCWgthRM
-	 wm1uflu1n2gpRaJQoJY/X0FkzZbh+O2df2Wd5P+yRBFt0KeNXOfsd7jyRZFbxB5Jth
-	 RYgeWAQcdZRF+iqjgsYAX2Rr4rPHTy2OEr8geVLpah/h1WzIsspzyp3Jwb701GiE8Y
-	 DsUx4nEMb+HM+kuWqeUxV1OCQK++xgVJ+6eqsHJROcQui+SmVRsRxugXu6aqju5gIh
-	 XMnULFvyR39IF+nuxU2AgHazAth35UbETcgCWbQeXFDHn1bq67DbjNJ77EWC+lepgu
-	 PX9GagJzP6S1g==
-Message-ID: <sashiko-outbox-262934@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 04/17] dma-shared-buf: Add dma_shared_buf_map_sgt()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alistair Popple" <apopple@nvidia.com>
-Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, linux-rdma@vger.kernel.org, kvm@vger.kernel.org, dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261211-dmabuf_shared_buf-v1-4-7bb2331c1de5@nvidia.com>
-References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
- <20261211-dmabuf_shared_buf-v1-4-7bb2331c1de5@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GxLiakri;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=XfvkzYfI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796979597;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bHyPsTKHvEm5J88pxX4ReeWF0LJjAjP0gINqjsJwBCw=;
+	b=GxLiakriFKPPHhQu3rxJm8KuU7W6D6+iJ23e1UmrTXOuzLpawi4QUSFLgj4f0gin/usGhP
+	D3qV0OqdrfkdKb7SNxILfcBo90BKgI9PRyf1YvZYz7BrX9ts9fU/0Wp4d7zjXuhGQavLOn
+	u1J/6SpErTzzTxaFOg2eaKLqyDSdRJE=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-139-CB8-5O1INUyK1JXKglzsqQ-1; Fri, 11 Dec 2026 08:59:55 +0000
+X-MC-Unique: CB8-5O1INUyK1JXKglzsqQ-1
+X-Mimecast-MFC-AGG-ID: CB8-5O1INUyK1JXKglzsqQ_1796979594
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bc1194a728so5084065e9.1
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 00:59:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796979594; x=1797584394; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bHyPsTKHvEm5J88pxX4ReeWF0LJjAjP0gINqjsJwBCw=;
+        b=XfvkzYfIW0cdc/9cgLRMk8ajsLGWtoA+AqOLFKdRtfi3gibLND+8sHeQB740bRCJug
+         ItVapwHEFlgtUcog33ZTt1e+MDYkbl/kBzuPV5abgF2QhsP8Bsg39rPtJpkE8WCett6M
+         TYtFLw2pI8O9rCAEq2epoVEExR4wZ7e1G2WUEysY5ROSGt04PW04tQvEhfvHrDByFPY5
+         c4ypjD06jNMfUE3EkgUwkMp/hBv7ewtfMpNNrd5ljaR3eyh3Y4AlCucv51wjYbXvWTXw
+         WX+iUmny8G/nbtkPO8q42dGwcuTUYf9NcwItDXFPlx8GnDSzeYsBauGNhd7EgmfGU5Ee
+         0BqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796979594; x=1797584394;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bHyPsTKHvEm5J88pxX4ReeWF0LJjAjP0gINqjsJwBCw=;
+        b=w45yuONU4+YccvXpAHeCvQALNNLKyiHg5xtK+NDLMDsZpbxDT1xKGEPigqwHMBqKht
+         SPKxggoZVgvteimGgF7XLO/cWXHgghwX84rvwhDuZiJx6jfTT9W4SNVmq4+TxpjHW2//
+         ZCE0b1LiwaDw48osuno9gDryoC4yvB1SNTjqps1JFzqi3Z9F6n8O9lnTwnTd3t9pErb1
+         fwKiM2rFcTfzx1sxSYwBQtorhv0XC3/TkMVmPjwgsx9jMNjMiiagShbTQA825M5xc/Fg
+         9YSP/4OyzpGRJz8hS0XOxKth8SLMXy/j3gFt/OjQL+UbnCKcG2OQ4s7pm0wvs7KdGD2o
+         Dw1Q==
+X-Forwarded-Encrypted: i=1; AL+hErF+MZmDrsw6cLQ98pXj8AFqpP2uvJNSrF/TSE6lORHvCN5Wb8Tz4Z3B6WJ01BLqwrqDziY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/EbZQBjndftwiagBQJs0GZJQGWjUmS8Ep0u0ffomdQYhmPXJEe
+	E6H/0Zp9xqJ3f2fHHZ6t9YO72tDovRULUL7nIakBpWrp6wqETNxCTbl7CM8owdQdNhJVLBzJiEz
+	a5okj1gHFpf4T7OKtsCrXUpmnFY92xMHaZ/PcP9eT7rTSsqGCIJ4gYA==
+X-Gm-Gg: AZFdTZcOPGfbTPpfxkiCxyEoav3C0a8UufRA2IUbfLT+dO1WOqJiAspa4lVCVQUSgY2
+	DBP05HZAzS7xnkWJqmGBecO7avce+cLvA7MwW+BFSb/qtVeuRv8HTw1K8bIpWVZz5dRFj0is3AR
+	CFK2NWwNZ5QGLQ5sjAkPrY8ST4hLYvuEVm1CMyRnzsNz0L//P5hULb7BSrJSJtiFW1xQ94Iyo6U
+	JD4bGMpWEZwkkvur7+5Giufu1ornYjbXt7cPoSMEe/Co6qW0kLaz+dMQyoMh56KK6U5+Y+8hYlZ
+	MqwgGNVYjdDX1N7xWiogvfhbj+YAi0jd11icTP7Wvj8zHt40pfz9CX8zy0S5v5RHDV/qPOSeHpJ
+	tDDzO3HtJ1FbBka+9qRYCgh8RKkahX/YQLul3vFxEu6/8wOv49OCKKvdSL0BZJBYI5I7BaQT7VL
+	XvAhXWpPdv/kB3+/tU
+X-Received: by 2002:a05:600c:3b1f:b0:4a7:8fe8:130c with SMTP id 5b1f17b1804b1-4bc27a3f11emr33962225e9.28.1796979594430;
+        Fri, 11 Dec 2026 00:59:54 -0800 (PST)
+X-Received: by 2002:a05:600c:3b1f:b0:4a7:8fe8:130c with SMTP id 5b1f17b1804b1-4bc27a3f11emr33961735e9.28.1796979594030;
+        Fri, 11 Dec 2026 00:59:54 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9? ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e33f6ee123sm4082641f8f.4.2026.12.11.00.59.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 00:59:52 -0800 (PST)
+Message-ID: <c20e17e4-1848-45c7-91a2-bf31a12ec1ab@redhat.com>
+Date: Fri, 11 Dec 2026 09:59:50 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,160 +112,63 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 08:58:16 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v5 02/21] target/arm/kvm: enable writable
+ implementation ID registers
+To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
+Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
+ pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
+ eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
+ skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
+ jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
+References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
+ <20261208153936.1773531-3-khushit.shah@nutanix.com>
+Content-Language: en-US
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <20261208153936.1773531-3-khushit.shah@nutanix.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] dma-shared-buf: dma_addr_list_to_sgt() ignores device DMA
-  segment limits
-- [Medium] dma-buf: NULL deref from sg_set_page() with NULL page in
-  fill_sg_entry()
-- [Medium] dma-buf: dma_shared_buf_map_list_sgt() over-allocates and
-  retains addrs
-- [Low] dma-buf: redundant __GFP_ZERO in dma_addr_list_to_sgt()
-  sg_alloc_table()
---
+Hi Khushit,
 
-commit 38ea05b1823e17700cb1515503072033080258f1
-Author: Alistair Popple <apopple@nvidia.com>
+On 12/8/26 4:39 PM, Khushit Shah wrote:
+> Enable KVM_CAP_ARM_WRITABLE_IMP_ID_REGS if the host kernel supports it.
+explain again what it does, ie.
+lets userspace override the PE implementation ID register: MID8RlE1, REVIDR_EL1, AIDR_EL1.
+> This allows QEMU to write implementation-defined ID registers (MIDR,
+> REVIDR) so that named CPU models can present the intended values to the
+> guest instead of the host value.
+> 
+> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
+> 
+> -------
+> Guest errata management will require Shameer's RFC as a prerequisite:
+> https://lore.kernel.org/qemu-devel/B789DAF5-F8F9-444C-B0FF-4CA0081AFDED@nutanix.com/
+point to Shameer's RFC V2:
+https://lore.kernel.org/all/20260911152754.706518-1-skolothumtho@nvidia.com/
+> ---
+>  target/arm/kvm.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/target/arm/kvm.c b/target/arm/kvm.c
+> index a06f873956..bcabf31bb3 100644
+> --- a/target/arm/kvm.c
+> +++ b/target/arm/kvm.c
+> @@ -783,6 +783,13 @@ int kvm_arch_init(MachineState *ms, KVMState *s)
+>          }
+>      }
+>  
+> +    if (kvm_check_extension(s, KVM_CAP_ARM_WRITABLE_IMP_ID_REGS)) {
+do we want to expose the REVIDR and AIDR props if the capability is not advertised by the host?
 
-dma-shared-buf: Add dma_shared_buf_map_sgt()
-
-This commit adds the DMA_SHARED_BUF_SGT and DMA_SHARED_BUF_P2P_SGT mapping
-types along with dma_shared_buf_map_sgt() and dma_shared_buf_map_p2p_sgt()
-so exporters using the dma_shared_buf helpers can build DMA-only sg_tables
-for legacy dma_buf_map_sgt() importers.
-
-> diff --git a/drivers/dma-buf/dma-shared-buf.c b/drivers/dma-buf/dma-share=
-d-buf.c
-> index e89c724753ebd..567d01f1b4563 100644
-> --- a/drivers/dma-buf/dma-shared-buf.c
-> +++ b/drivers/dma-buf/dma-shared-buf.c
-
-[ ... ]
-
-> @@ -291,6 +298,162 @@ dma_shared_buf_map_p2p_dma_list(struct device *dev,=
- enum dma_data_direction dir,
->  }
->  EXPORT_SYMBOL_NS_GPL(dma_shared_buf_map_p2p_dma_list, "DMA_BUF");
-> =20
-> +#define MAX_SG_ENT_SZ ALIGN_DOWN(UINT_MAX, PAGE_SIZE)
+Eric> +        if (kvm_vm_enable_cap(s, KVM_CAP_ARM_WRITABLE_IMP_ID_REGS, 0)) {
+> +            error_report("Failed to enable "
+> +                         "KVM_CAP_ARM_WRITABLE_IMP_ID_REGS cap");
+> +        }
+> +    }
 > +
-> +static struct scatterlist *fill_sg_entry(struct scatterlist *sgl, size_t=
- length,
-> +					 dma_addr_t addr)
-> +{
-> +	size_t len;
-> +
-> +	while (length) {
-> +		len =3D min(length, MAX_SG_ENT_SZ);
-> +		length -=3D len;
-> +		/*
-> +		 * The scatterlist has no CPU list, only the DMA list. Always
-> +		 * set the page related values to NULL to ensure importers
-> +		 * can't use them. The phys_addr based DMA API does not
-> +		 * require the CPU list for mapping or unmapping.
-> +		 */
-> +		sg_set_page(sgl, NULL, 0, 0);
+>      if (s->kvm_eager_split_size) {
+>          uint32_t sizes;
+>  
 
-[Severity: Medium]
-Can calling sg_set_page() with a NULL page cause a NULL pointer dereference
-under CONFIG_DEBUG_VM?
-
-sg_set_page() executes VM_WARN_ON_ONCE(!page_range_contiguous(page, ...)).
-With CONFIG_SPARSEMEM enabled and CONFIG_SPARSEMEM_VMEMMAP disabled,
-page_range_contiguous() in mm/util.c calls page_to_pfn(page) before
-checking nr_pages, which dereferences ((struct page *)NULL)->flags in
-memdesc_section().
-
-Using sg_assign_page(sgl, NULL) and setting sgl->offset and sgl->length to
-zero directly avoids this, matching dma_buf_wrap_sg_table().
-
-[ ... ]
-
-> +static int dma_addr_list_to_sgt(struct sg_table *sgt,
-> +				const struct dma_addr_list *addrs)
-> +{
-> +	struct scatterlist *sgl;
-> +	unsigned int nents =3D 0;
-> +	unsigned int i;
-> +	int ret;
-> +
-> +	for (i =3D 0; i < addrs->nr_ranges; i++) {
-> +		u64 added =3D DIV_ROUND_UP_ULL(addrs->ranges[i].len,
-> +					     MAX_SG_ENT_SZ);
-> +
-> +		if (check_add_overflow(nents, added, &nents))
-> +			return -E2BIG;
-> +	}
-
-[Severity: High]
-Should dma_addr_list_to_sgt() enforce dma_get_max_seg_size(dev) and
-dma_get_seg_boundary(dev) instead of splitting only at MAX_SG_ENT_SZ?
-
-Under an IOMMU, dma_shared_buf_map_addrs() coalesces the buffer into a
-single contiguous IOVA range, whereas dma_map_sgtable() previously split
-segments according to dev->dma_parms (such as the 64 KiB max segment size
-and 4 GiB boundary defaults for PCI devices).
-
-Legacy dma_buf_map_sgt() importers rely on those limits.  For example, USB
-FunctionFS passes the mapped sg_table straight to cdns3_ep_run_transfer(),
-which masks sg_dma_len(s) into a 17-bit TRB_LEN() field without splitting,
-silently truncating coalesced buffers of 128 KiB or more.
-
-Passing shared_buf->dev into dma_addr_list_to_sgt() and splitting ranges to
-respect both dma_get_max_seg_size(dev) and dma_get_seg_boundary(dev) would
-preserve the dma_buf_ops contract.
-
-> +
-> +	ret =3D sg_alloc_table(sgt, nents, GFP_KERNEL | __GFP_ZERO);
-
-[Severity: Low]
-Is __GFP_ZERO needed here?
-
-__sg_alloc_table() unconditionally calls sg_init_table() right after
-sg_kmalloc(), which memsets every allocated chunk to zero, so __GFP_ZERO
-zeroes the entire scatterlist table twice.
-
-[ ... ]
-
-> +static struct dma_shared_buf *
-> +dma_shared_buf_map_list_sgt(enum dma_shared_buf_type type, struct device=
- *dev,
-> +			    enum dma_data_direction dir,
-> +			    struct p2pdma_provider *provider,
-> +			    const struct phys_vec *ranges, size_t nr_ranges,
-> +			    unsigned long attrs)
-> +{
-> +	struct dma_shared_buf *shared_buf;
-> +	int ret;
-> +
-> +	shared_buf =3D dma_shared_buf_map_list(type, dev, dir, provider, ranges,
-> +					     nr_ranges, attrs);
-> +	if (IS_ERR(shared_buf))
-> +		return shared_buf;
-> +
-> +	ret =3D dma_addr_list_to_sgt(&shared_buf->sgt, shared_buf->addrs);
-
-[Severity: Medium]
-Does dma_shared_buf_map_list_sgt() over-allocate and retain a large
-vmalloc-backed shared_buf->addrs alongside shared_buf->sgt for the lifetime
-of the mapping?
-
-dma_shared_buf_map_addrs() calls kvzalloc(struct_size(addrs, ranges,
-nr_ranges), GFP_KERNEL) before dma_iova_try_alloc().  For a fragmented
-1 GiB buffer (up to 262,144 ranges), that allocates over 4 MiB via vmalloc.
-Even when the IOMMU collapses the mapping to a single IOVA range and a
-1-entry sg_table, that allocation stays pinned until dma_shared_buf_unmap()
-even though dma_shared_buf_unmap_addrs() never reads addrs->ranges[] on the
-IOVA or P2P bus-address paths.
-
-Without an IOMMU, both the vmalloc addrs array and the full sg_table remain
-allocated together, and kvfree(addrs) on unmap triggers vfree() TLB
-shootdowns that the previous chained order-0 sg_alloc_table() path avoided.
-Building the sg_table directly after dma_iova_try_alloc() (or sizing addrs
-after the IOVA attempt) would avoid this overhead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-dmabuf_sha=
-red_buf-v1-0-7bb2331c1de5@nvidia.com?part=3D4
