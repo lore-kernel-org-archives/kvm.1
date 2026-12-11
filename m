@@ -1,148 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.35
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796981499;
-	b=gP69qFlAexDEV8XfB3jWFGQDhr7IHluttv2thzk+aUD0Bd1PMVLPIv6mKLGB2JNNiXlN
-	 CDv9JSz7qV5plVZatnahLBq0Axyq62whxoBG+v4xWgXocYGH8WRdTWJ1N0tw16jqZWQFV
-	 3yt0VzWpv4Ll4I+ZXq8JYVdyen3CB2A6w56LJWyCEy2X7YCRIsUWBGYf0b+6uAY7uK2lU
-	 xBhBoDoghYUm6WNJ4GGsjLB9jzMlTak0whGoBAfZDvg9fqtxstxArC9zUBsc65w5hKSom
-	 dKA1Qe7Q6zQw0oyGKBQauWyiLvkWWfJAr7GRbhdwntNYo4gj146TQjbxj42vNh2Q/lg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981499;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kemIGWSfu7RWDcfIb/QLNvNiNyjebzM+R9nz9GEBw2c=;
-	b=uZuDJM7kjIFChdr4yZqk8useIm9UWJf70oU1NJZudU3ht5mf47YDjJP1vau8cZ5N/KiP
-	 z/esueoV8OBewoO2F1HjwI6rP0phfY8qSC935EhHc8ipxAby0bnRjUYnYdfWOKXfFpjXX
-	 3mAuhRl/DQ3Y1G5GhoT1csqP1WjDpsYO6glvUven1Ci4nniyLEL/MLKlQ3BIwykFRpYQv
-	 ZLNSrqHHNdU1FX/0v5Q8bYBOpqwNvjVMGH4JGLLi68i8AZ90lqs3GsKEnlrWggcg4x+2v
-	 sx53DTw3O06iIMmoc2VWZdFJXWYxfs1Gp5h9yowM+4enHQlGc8nZQQbzkTsbLZ96eXg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BE1Rhngo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.35
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012035.outbound.protection.outlook.com [40.107.200.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796981868;
+	b=SxRw2u5KiiQFuQWK5uocY7YWqx/EUWR2tgRMLOVkxNDiMLEb6wzk7XGI4AVzHNK2i796
+	 39cq+LPjBK+oiKT0HL+BZfMjO+yHQZlpqG1GjR7lPKfXl3fudYBrr45OatrGWMwRphu5n
+	 cG9eueUsSl9CHnKnvc4TTruYkEs1XojlnNNineQkADgweUMdMcGoVG///0Ar54YE40C3H
+	 HutKQ+ecyuYzpQFtcGxRO4SjUQ3A+7S8QbCDpQXlBxDow8pPfUvSiPoajShkGvXx8DM+s
+	 +lkQK9vTYSr2xImcOZ5Ou8F3VwsYtRzsOa1X3hoZ0Tt8n2c64/X+WtzuJ7g88Je7pZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981868;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FqMeCvSdmIZbEJ6G0S5/K2lh0KU7j6yGaTSY2dxHMXU=;
+	b=E2SJk2NBv+HdxX6oHaRDg44JKgoJcfVzOWhaf5sxRG707zE0QigHWTgP0N17ymnTkY6M
+	 qJJiVZW9Aq+wiyBvYbbFAVANtB19k/5c2qcvdswbqD0htjgL0a9PstImm22/28ADZBKZO
+	 R/RD8pUWobOvCnRfgKz6EUm2p5qb4xR818DoMuVg5dh6VUCXjPhhYGgSnDgHPXxcfVPEA
+	 +EF9b4FQztwjurE3mBNOs30ah4bwTwlaP+RRagj+Pln500ODwoleL3VEtPKJgEUymFwTj
+	 K6BvPW8fKNiCL6+E+XZmiKHlSqvVTYuKorImp0Ag0sGUONti9hV+xyAFmp9yUQMGJ8Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fbP5IFH2;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 222C2606A681;
-	Fri, 11 Dec 2026 09:31:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 222C2606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC41606A32D
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 09:37:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BC41606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BE1Rhngo
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LehtacoI2pexP3X4X9RoeHrBZFMlpDwtgplDPgOtBZ8sLBnwja5Q+aVI3+g3h5ToRXl81SVd53s2H6JkaZ5/tMdMrZa/CeLr8LGzswCE3xNXBoI8/PJikhjtNzu4j4sCObrxfjikLZfu+zGKXTiHhkTEtv705hj1Fu+87uuEBhxfFars2z64bu0EdHHJX3u35+vyXX29WkPCckH6yOtp1ogpdqfzSf96saEhCsUR9pCMOHbkTkY8VKKI4rbc8qS5ndCYjp5af3pXALPRZJbWTXdAceyirHWOC2IHP0bfDvlZtHBG6mkJNHT05nkGFS7IqpDsIRr6m1BOwpymYfFM4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kemIGWSfu7RWDcfIb/QLNvNiNyjebzM+R9nz9GEBw2c=;
- b=t5gHC1nr9bGTXotUx2MMdfzYQ8fFaSwXRb/oBoyLTUIWTY7QqWFcNCxR94gB9rOrTY47BVce6oFTdwpbSV14gZpOuZJmDw1wiHIw+LtMAPjzqorOZVxrdbl7Qu9yTlpTyayS5L1hZzdwsevkCujdYvKP68Jhm8N1mWmeF62StYnsCr21lzVkq0YuWV50K353UsgICgl//K109k8uhcsz4EVdtdtusRa9BjM4SPtwJNMtTf9/XvqjZMTnp/30dmZt4OW4cPpndu8D2tiuQpSwHB+9NoFVNDNn4WOyRnaOimHQ3sSvfznpgV+T4bBiHviKjfBK6I/qb7pERE6AN+drWA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kemIGWSfu7RWDcfIb/QLNvNiNyjebzM+R9nz9GEBw2c=;
- b=BE1RhngofzEycR4iO2qeX0SlqOLV+H7wi0AuOBWbfsM2BJSLsEDCepEPs4U91pWOiF9LJLoUtoEV23PCOGnxMqM2fv6aWoGy3Shz4pmLdZE4OJtyACq2xsHm/5hHnPbhcKNwAX7psSNYqYcH/Fxq03/MWkBYsGVA2dpb6Sz8SKAszMzLOOGRs87/9PLFk8p7anX2W0vwimedG3HpIrWx2Q3J8cRELHiTxWP3CnIlwfeXt1A0KaFDVycQORxe1tDhooQqkDvbU19eh5b7/x82iSeBH+l7U6aJIoUBsZ71ZD3qfk7wvym5kucivsMz/X1OCkGoXjozuIvdAV04tscaNg==
-Received: from IA1PR12MB9030.namprd12.prod.outlook.com (2603:10b6:208:3f2::22)
- by BN7PPFDE2ACDA69.namprd12.prod.outlook.com (2603:10b6:40f:fc02::6e6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 09:31:35 +0000
-Received: from IA1PR12MB9030.namprd12.prod.outlook.com
- ([fe80::2c1d:ed27:b53a:97d2]) by IA1PR12MB9030.namprd12.prod.outlook.com
- ([fe80::2c1d:ed27:b53a:97d2%6]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 09:31:35 +0000
-From: Manish Honap <mhonap@nvidia.com>
-To: Jonathan Cameron <jic23@kernel.org>
-CC: "jgg@ziepe.ca" <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>,
-	"sumit.semwal@linaro.org" <sumit.semwal@linaro.org>, "kvm@vger.kernel.org"
-	<kvm@vger.kernel.org>, "virtualization@lists.linux.dev"
-	<virtualization@lists.linux.dev>, "linux-media@vger.kernel.org"
-	<linux-media@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "linaro-mm-sig@lists.linaro.org"
-	<linaro-mm-sig@lists.linaro.org>, "linux-cxl@vger.kernel.org"
-	<linux-cxl@vger.kernel.org>, Manish Honap <mhonap@nvidia.com>
-Subject: RE: [PATCH v2 7/9] vfio/pci: Take a list of excluded ranges in
- vfio_pci_core_do_io_rw()
-Thread-Topic: [PATCH v2 7/9] vfio/pci: Take a list of excluded ranges in
- vfio_pci_core_do_io_rw()
-Thread-Index: AQHdhX7kbFcAToVc802toUmMo4zwmrdTkAYAgAQC4jA=
-Date: Fri, 11 Dec 2026 09:31:35 +0000
-Message-ID:
- <IA1PR12MB903060E949B705DE184C06A1BD532@IA1PR12MB9030.namprd12.prod.outlook.com>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
-	<20261206123843.1727988-8-mhonap@nvidia.com>
- <20261208195126.53254ac8@jic23-hlaptop>
-In-Reply-To: <20261208195126.53254ac8@jic23-hlaptop>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: IA1PR12MB9030:EE_|BN7PPFDE2ACDA69:EE_
-x-ms-office365-filtering-correlation-id: 92440795-ca1c-4b58-b017-08df57698c91
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|11063799006|4143699003|5023799004|56012099006|22082099003|18002099003|38070700021|261022105027099003|10067099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261009223027099003|261021123027099003|261021121427099003|261102123227099003;
-x-microsoft-antispam-message-info:
- ApRnFHMumK/vXlzlhQa8hFgb61v0f4lBl/4KTiuhkn6RO7XHMRl8dM9ryRbWLhCEOE+ySIlK3myIXETST6YxLzSIJPA8PZsUQ9NP+uK5hTY5VrP0oBi0VEHDpBsgxjcE8OEXO39XtBP7i29WySWcVWmVSLLJ530jj51qDOOZOKAmHZ1l/tSJ+nC7BkeGWuzrQq3hnmUvnoYp2uNWHkFh2BcNcuXH3BpPV/JDuMX7bYE4PHXnhTXObGl4nWA8fOWmn1ZMxIV3g5BlZIXQHxFaVr0MFqC3Vujy5sBZwiRtpgXnLKcfUH02m8h7GurEHids6/9y28Np87R9QZo3YrzXKQp67YalLNHL6rE+ZMnYxZLOhwDEU2hLyd18pLEPcS7vLL7/UGkcDndoHaz/dAEH9/ejJxOU+li8JioDkEKuBEqwQYDyI5JCCkiCYcrGNhRSffV+NMdQi6MoZeBPhyuxEaSq8f9MWwCZEh5A47lEYwtIsklEVPolV4tUzF0olPDC17rXEs8L7sYad8Zt43ekg3JRWpTI1TXNOidLHAU1nrmSpL3ZxvljwiH2VerzcWn5A/6GIE7dlQIdW78AMOr9qLmzU9FB76zh7icezr3d5uTy5L3nmwzPRuZXr7GET9nVXN5BBLXMeo9dWI/DS+Ih3ABLEw4mLxn0Ur1VngF+//OLahExojfuznXJbPLraTbPb3n7i2XCynCzmRlh0Tpm93VBcwQrh49H4GU4HN/bDCk=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB9030.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(11063799006)(4143699003)(5023799004)(56012099006)(22082099003)(18002099003)(38070700021)(261022105027099003)(10067099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261009223027099003)(261021123027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?e2nnwhjLUQ7wyE0oyRoA95gXUt/FmJG2j5MKy1W9xwhjkFU8YyLDd/F3C5pC?=
- =?us-ascii?Q?WjrolkmAEHHooq1XhTMxqHlXjniVs1KDnkJvTtVEBeqNy3cyRX9d/cmodEwQ?=
- =?us-ascii?Q?gfl6XD3EUin3Rr4MLJPf9+PboOYE7mpINCFq4QvBtWhjwv2QUTDfpqE2bLXc?=
- =?us-ascii?Q?aIlGqE4ofA0PkZ7qB17VLYlFf9LcDIS4urdSYfjq3ezfn560WFDuCR+xbVls?=
- =?us-ascii?Q?8VISiyWqZDNNYMsAl5mcjv4DPNqD0xn4QTDkZU2U2QeqDELF+TdSdLQ5Pgza?=
- =?us-ascii?Q?ovHK3ucW7Ly2HNVM5/oKsgImYKYujQd/c98H1IqbjamPCSLfzvZ6MmnV5yZ0?=
- =?us-ascii?Q?59stsDVpf6mRWf4NL/cMpyyDRXGmvEA1aLwxeAJC3qSe98jukqE3763lz+Jv?=
- =?us-ascii?Q?fxaqXEpOXl4lCzvtpjl0LgGd8DhyYyxETjvGKQuX4qk9OfIhZW2O9DuS42ry?=
- =?us-ascii?Q?X5X/v+dSX6xUbLzffq5nMaQ6JVdQBsLusAWJ/GYzXR+VEKEaDUvtcu3lasx4?=
- =?us-ascii?Q?Dq91gOo53SZJnnBheFc3WmxxoGWNdP6L0GjxwpXAfYyw2dU0zDrNT9zgcZ5P?=
- =?us-ascii?Q?dWvQ31rLwSTmKNQNSpEtSzuM9wGsTelPVCDmgUpt4g9GNBtwpZnwtfblE6b6?=
- =?us-ascii?Q?klQq2IE8wY1Ay77YX/L1thlxv6YvJb7G1l6Ufnf8+sWPwJRa+ivIMlDRBHok?=
- =?us-ascii?Q?yqxHJ7Q9kZcTSqH4OI5NhZS+Vq64kJP2LDJfRxRG6n06VwZunUzogf0cRq/U?=
- =?us-ascii?Q?Sk4zbweU/zojlhFWhAAbpsPgeTslxkx8uQ6yZVX6Po8/ARuSvpAHb7ac+II7?=
- =?us-ascii?Q?iX9U7c83WEmhUFDxls4O8+/sm9PeD/fum+fLZWeJcYesnj310hPeIcwS5zSo?=
- =?us-ascii?Q?nDfDe2AjkGe+N2iDpT0PXB9VblX+FldoMy4SQ/CTX2uJa7UytvJrHknP2nbm?=
- =?us-ascii?Q?yU+F8HUifHEVzzBKfG0dnboM4tUHfCInzkPBHt/xHGaQ9n1fuDGnIYUj+vrZ?=
- =?us-ascii?Q?tBKFSoGBEfTneDtPD/EmxuTqF9RO4EtGsRQ0RLTI/5dpl6vnKyqyV374H26F?=
- =?us-ascii?Q?+0ytP3tLrimuB+T590OBF7slhXcjCIQ7fL1uDZsqo5/tZdh7A+YtqouV6zVf?=
- =?us-ascii?Q?3tFwNPjbDhFu2tnDKEYzfA72Qrsp32jIScySsWAwL7dYVT+BGMu2/hMd0h47?=
- =?us-ascii?Q?cnOf1JksVFNYjDKQsTKm5LTtTph6VVjT8c39MEZllukWFVvUITqiCH4d2214?=
- =?us-ascii?Q?UjbthLwm9kZsYA1upibTxkBtVKtFVk0BJNHgCnbgt7nuFRzWcThJRu7FZUm3?=
- =?us-ascii?Q?P+PHQujmL9ojKBhXXWhZFG9YtCdirfDLyN2hieVEfvjM6OFLxMFtSTPxqqxW?=
- =?us-ascii?Q?fSneo2CQdd9YNAm1dAdsrjO+W7RogZb75haTw/1Ux1TEjo4/O1w3P/Lok5ch?=
- =?us-ascii?Q?L2xzHXhj0e4w5RQ7t33Dug7ptMdiS89JdBMkgdvH/ff6a1EGYnnDXbpbloCQ?=
- =?us-ascii?Q?qX67YZV8D70vahqE5/AAFBcEiS4ycdNDY6CwiLMVHgeqpAj8zVGi1pGsvn20?=
- =?us-ascii?Q?kgYBt0QXh1Kt7SvOKoXDDajlJ9PXFS0EiLSPcqq8qra43zIEnp48A3eHZbbH?=
- =?us-ascii?Q?C4ppqGzFqUPcPCMQaD3GPXtOdGsUlJMLd1tlTGgluJ+5D1lIFojY7ZgRXB+U?=
- =?us-ascii?Q?FNw1kcm6o6e3HeQ6BA7Z7YeWcfrIstMwDciAooKo/BUhjlJL?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fbP5IFH2
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-387486ad5abso1272422eec.0
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 01:37:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796981867; x=1797586667; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FqMeCvSdmIZbEJ6G0S5/K2lh0KU7j6yGaTSY2dxHMXU=;
+        b=fbP5IFH2z4T7YV0S/bBiJPXD4XUk1Z31dym8kgursEpQQHxdxwi3zsmsEArSwrJQJv
+         GuafDnycWuMzTFBlzi16grnDl0zBspmxc+7Tiv92bzO/gQwWnxk72PU31JPIrh+5g8uB
+         MDYy5l7PpMwH2cDvg/JL1IlqDk/j62XVFHuJciVMFFR6CMuRN5Qtfav8Tc2UC6Jx6P81
+         Yui1ka6bG5uK9kffd+AcolJRKNC67uqffeW83opeT3QPmTfhTTxX0U40Cz3Y1cX/LCWT
+         MDxOgDSeuGkwA/t7OrH/9313ZayzvuLeKj9nEg+fIrSTMKtk0jnAt2EJlpdpPXkX7iGG
+         aqnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796981867; x=1797586667;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FqMeCvSdmIZbEJ6G0S5/K2lh0KU7j6yGaTSY2dxHMXU=;
+        b=ZWwrPAtP6dIIVkbDm1e8KVlIXa/m7Gyz340dLcxVwgujTd5tF1wFKpzfJ5hY+iHbHt
+         nX0mWzsATq4ZwtEBD7G4PBdNqizvSOARttRuuDrLXXRRE5M8GMgAOwQN4dRSslRMhrsF
+         tkDpH5LdvPei0ndjRu/pgy+du90cWFd+tBi9iuXI5zk7ehWghcgBOdCPKADTLKTuojtm
+         ErPxUoDxYo3f6NXUOjg3mrXEdFAVKVu1h6OCQzb1H0Hb0c9FfgLIyEYZ8IzGu0BaMSm+
+         rbJHwb3nq0dtjr4fVbB+7qwE6X+KGbj+VhVqRL4CJdweyiKo0u6vWhWqqjhK/ddkY70I
+         G/LA==
+X-Forwarded-Encrypted: i=1; AL+hErH+D/XCxYlOQSu8bpdCQIJChNuefJxuWYw3qN9avpu5etHNAYQR1tggo75WhKvHFd9sgj4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+jJ7ba7NNiBtJ0kPvbcMOisn5KQzUyuYZy4RT8t7EiZLOtvyeb
+	hzg+YmrBS7IJeOv4+kE+Ff9UYM9lG6YXOYB6gl06VeFv4E/YFa4rcaX+
+X-Gm-Gg: AZFdTZdctt0ra+TvX0MBzboIFGWGUrcwAmLIls2KCMisEgViSVwrfbqlBJnoDXinzRM
+	XjJM6M1XyN1XuJyWIEmYUBQ8rTRy1IA7dp2VaxFg0zepq/qxnpaoW9oM0swdT63F1UQ1DOmzDSf
+	wd9Bjg0DGJS4f7saF0KoqbvwTXQOkUkT5ED9E9Q+bqZyJPxzzoJWfR24gHweBWjaopRiLJePT4l
+	jYLLqML4hfMvEER8pOXhCxATN+L2Tbz8Kg7TeJ1epAWpuvX4m9TwOqdjQO3vD7OH6maKShD2Cb2
+	ElbEJ5nEXQsMFRIiZYp0ROohB+C+tAhMhs7NrlNwbjCbRlSU0YQuGkucXkWdj4Rxf0Bu7d1Rf/o
+	O7vYgwfCKPdZKM7nWxN7JqQWQDrOUZKscNvak1LFgEBO6Gi3Qdo6mrz+pfQXdZsm7huIDB2B23W
+	/SfnHfK0UXNhNm5iY/grYVKmrxrNEQQen6CzvCo1RIuwFXCCXaMSRbn/c4DyB/Z/K4Bw4ut8Me+
+	06CdqqJdvEoYMxJx4XJuSY8IskI9pyG9+bTujociHPdwkvOH38nnO16GTCIg8/H1I4FUMofif+Y
+	cLZylvYq53Nhm8ypBwXsEUtTyopkf60=
+X-Received: by 2002:a05:7022:29c:20b0:184:992:c9ec with SMTP id a92af1059eb24-1b614dfad84mr1837001c88.38.1796981866525;
+        Fri, 11 Dec 2026 01:37:46 -0800 (PST)
+Received: from fedora ([2409:40f0:505e:57cb:4726:e53a:8463:cf7a])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618941205sm4266319c88.1.2026.12.11.01.37.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 01:37:46 -0800 (PST)
+From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
+X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowang@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>,
+	Jiaming Fan <fan.jiaming@hotmail.com>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
+	syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Subject: [PATCH v4] vhost_task: don't wait for frozen worker in vhost_task_stop()
+Date: Fri, 11 Dec 2026 15:06:39 +0530
+Message-ID: <20261211093639.74817-1-K.Prabhakarr84@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -152,296 +103,224 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB9030.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 92440795-ca1c-4b58-b017-08df57698c91
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 09:31:35.1414
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: T0lnuK9lMx3VJQaaBm7B5vV8uyf+BD3Jv+dSDtXhw5iJmqJjd3Td3jr4rub8pwDwufuYwusEwPtG51Mm9pbuNA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPFDE2ACDA69
+Content-Transfer-Encoding: 8bit
 
+vhost_task_stop() currently waits for the worker thread to exit by calling
+wait_for_completion(&vtsk->exited). However, vhost_task workers run as
+PF_USER_WORKER threads and call get_signal() when a signal or freeze
+request is pending.
 
+This causes an indefinite hang in the following scenario:
+1. A process holding a vhost_task worker (for example, KVM's
+   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
+   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
+2. Another unfrozen process closes the last reference to the VM/device and
+   calls vhost_task_stop().
+3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
+   get_signal() immediately loops back into the freeze/stop trap without
+   returning to vhost_task_fn().
+4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
+   forever in D state.
 
-> -----Original Message-----
-> From: Jonathan Cameron <jic23@kernel.org>
-> Sent: Wednesday, December 9, 2026 1:21 AM
-> To: Manish Honap <mhonap@nvidia.com>
-> Cc: jgg@ziepe.ca; Yishai Hadas <yishaih@nvidia.com>;
-> sumit.semwal@linaro.org; kvm@vger.kernel.org; virtualization@lists.linux.=
-dev;
-> linux-media@vger.kernel.org; dri-devel@lists.freedesktop.org; linaro-mm-
-> sig@lists.linaro.org; linux-cxl@vger.kernel.org
-> Subject: Re: [PATCH v2 7/9] vfio/pci: Take a list of excluded ranges in
-> vfio_pci_core_do_io_rw()
->=20
-> External email: Use caution opening links or attachments
->=20
->=20
-> On Sun, 6 Dec 2026 18:08:41 +0530
-> <mhonap@nvidia.com> wrote:
->=20
-> > From: Manish Honap <mhonap@nvidia.com>
-> >
-> > vfio-cxl will exclude the HDM decoder registers of a CXL device from
-> > writes only, in a BAR that can also hold the MSI-X table.
-> >
-> > Take a list of struct vfio_pci_excluded_range, sorted by start, in
-> > place of the single range. Each entry says whether reads, writes or
-> > both are excluded. vfio_pci_bar_rw() passes a one-entry list built on
-> > the stack; VGA and nvgrace-gpu pass NULL.
-> >
-> > No functional change.
-> Same thing about blank lines.
+Fix this strictly in the signal_pending() slow path by adding
+VHOST_TASK_FLAGS_IN_SIGNAL (serialized under the existing exit_mutex) and
+reference-counting struct vhost_task with refcount_t (similar to commit
+360395e8dbf9 ("io_uring/sqpoll: don't wait for the thread to exit")):
 
-Ack. I will update this.
+- Initialize vtsk->refcnt to 2 in vhost_task_create() (one reference for
+  vhost_task_stop() and one for vhost_task_fn()), releasing vtsk->task
+  and freeing vtsk via vhost_task_put() only when the last reference is
+  dropped.
+- Before entering get_signal(), vhost_task_fn() acquires exit_mutex. If
+  VHOST_TASK_FLAGS_STOP is already set, it breaks out without entering
+  get_signal(); otherwise it sets VHOST_TASK_FLAGS_IN_SIGNAL and unlocks.
+- When get_signal() returns (after thaw, SIGCONT, or SIGKILL),
+  vhost_task_fn() re-acquires exit_mutex, clears
+  VHOST_TASK_FLAGS_IN_SIGNAL, and checks VHOST_TASK_FLAGS_STOP. If a
+  fatal signal was received and STOP is not set, it marks
+  VHOST_TASK_FLAGS_KILLED and invokes handle_sigkill(). If either fatal
+  or STOP is set, it breaks out, calls complete(&vtsk->exited), drops its
+  reference via vhost_task_put(), and calls do_exit(0) without touching
+  vtsk->data again.
+- In vhost_task_stop(), while holding exit_mutex, check
+  VHOST_TASK_FLAGS_IN_SIGNAL. If set, set VHOST_TASK_FLAGS_STOP, skip
+  wake-up and wait_for_completion(&vtsk->exited), and drop its reference
+  via vhost_task_put() after unlocking exit_mutex.
 
->=20
-> > Signed-off-by: Manish Honap <mhonap@nvidia.com>
->=20
-> See below.  This needs series need restructuring. Look to avoid churn whe=
-re at
-> all possible. Currently you modify the same code 3 times.
->=20
-> > ---
-> >  drivers/vfio/pci/vfio_pci_rdwr.c | 71 +++++++++++++++++++++-----------
-> >  include/linux/vfio_pci_core.h    | 11 ++++-
-> >  2 files changed, 58 insertions(+), 24 deletions(-)
-> >
-> > diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c
-> > b/drivers/vfio/pci/vfio_pci_rdwr.c
-> > index b5d54b818b29..66616dfbe63e 100644
-> > --- a/drivers/vfio/pci/vfio_pci_rdwr.c
-> > +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-> > @@ -172,40 +172,61 @@ static ssize_t __vfio_pci_do_io_rw(struct
-> vfio_pci_core_device *vdev,
-> >       return done;
-> >  }
-> >
-> > +static int vfio_pci_fill_reads(char __user *buf, size_t len) {
-> > +     u8 val =3D 0xFF;
-> > +     size_t i;
-> > +
-> > +     for (i =3D 0; i < len; i++)
->=20
->         for (size_t i =3D 0; i < len; i++)
->=20
-> now acceptable in kernel and cleans this up a touch.
+Keeping a reference on both sides across mutex_unlock(&vtsk->exit_mutex)
+and complete()/wait_for_completion() prevents a use-after-free if the
+worker wakes from get_signal(), contends on exit_mutex, and exits while
+vhost_task_stop() is still finishing __mutex_unlock_slowpath(). The
+!signal_pending() hot path remains completely untouched.
 
-Okay, I will update this.
+Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
+Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
+Suggested-by: Jiaming Fan <fan.jiaming@hotmail.com>
+Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+---
+Changes in v4:
+- Rebase onto latest master (resolving context conflict with
+  resume_user_mode_work()).
+- Clarify exit_mutex comment to describe IN_SIGNAL as a state rather
+  than a call (Bradley Morgan).
+- Update comment in if (fatal && !stopped) to explain that !stopped
+  prevents touching freed vtsk->data after an early vhost_task_stop()
+  return (Bradley Morgan).
+- Add Suggested-by tag for Jiaming Fan and reference commit 360395e8dbf9.
 
->=20
-> > +             if (copy_to_user(buf + i, &val, 1))
-> > +                     return -EFAULT;
-> > +
-> > +     return 0;
-> > +}
-> > +
-> >  /*
-> >   * Read or write from an __iomem region (MMIO or I/O port) with an
-> > optional
-> > - * excluded range which is inaccessible.  The excluded range drops
-> > writes and
-> > - * fills reads with -1.  This is intended for handling MSI-X vector
-> > tables and
-> > - * leftover space for ROM BARs.
-> > + * list of excluded ranges, sorted by start and not overlapping.  A
-> > + range
-> > + * excluded from the access drops writes and fills reads with -1.
-> > + This is
-> > + * intended for handling MSI-X vector tables and leftover space for RO=
-M
-> BARs.
-> >   */
-> >  ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool
-> test_mem,
-> >                              void __iomem *io, char __user *buf,
-> >                              loff_t off, size_t count,
-> > -                            const struct range *excluded, bool iswrite=
-,
-> > +                            struct list_head *excluded, bool iswrite,
-> >                              enum vfio_pci_io_width max_width)  {
-> > +     u32 flag =3D iswrite ? VFIO_PCI_EXCLUDE_WRITE :
-> VFIO_PCI_EXCLUDE_READ;
-> > +     struct vfio_pci_excluded_range *x;
-> >       u64 pos =3D off, end =3D off + count;
-> >       ssize_t ret;
-> >       size_t len;
-> >
-> > -     if (excluded && excluded->start < end && excluded->end >=3D pos) =
-{
-> > -             if (pos < excluded->start) {
-> > -                     len =3D excluded->start - pos;
-> > -                     ret =3D __vfio_pci_do_io_rw(vdev, test_mem, io, b=
-uf, pos,
-> > -                                               len, iswrite, max_width=
-);
-> > +     if (!excluded)
-> > +             return __vfio_pci_do_io_rw(vdev, test_mem, io, buf, off, =
-count,
-> > +                                        iswrite, max_width);
-> Rethink the patch break up.  It is very hard to follow the way you have i=
-t here. I
-> think too much effort has been made to break it into steps and it just re=
-sults in
-> churn.  Maybe a series that does:
->=20
-> 1) Introduce the range list, but assume for now only one element, pull th=
-at out
-> for the inner code - fail if more than one.
-> 2) Jump directly to the end goal of list handling - so that's all the fun=
-ctional
->    changes currently spread over various patches.
->=20
+Changes in v3:
+- Add refcount_t refcnt (initialized to 2) and vhost_task_put() so struct
+  vhost_task stays alive until both vhost_task_stop() and vhost_task_fn()
+  finish mutex_unlock(&vtsk->exit_mutex), fixing a use-after-free in
+  __mutex_unlock_slowpath() when the resuming worker contends on exit_mutex.
+- Verified with KASAN + Lockdep across cgroup v1/v2 freezer, SIGSTOP/SIGCONT,
+  SIGSTOP/SIGKILL, ptrace, multi-CPU unlock contention races, and the syzbot
+  reproducer.
 
-I replied for this comment on patch 5.
+Changes in v2:
+- Avoid locking exit_mutex on the !signal_pending() hot path by tracking
+  VHOST_TASK_FLAGS_IN_SIGNAL strictly around get_signal().
+ kernel/vhost_task.c | 68 +++++++++++++++++++++++++++++++++------------
+ 1 file changed, 50 insertions(+), 18 deletions(-)
 
->=20
-> Why is this path needed?  If nothing in the list we still hit the final
->=20
->         if (pos < end) {
->                 ret =3D __vfio_pci_do_io_rw(vdev, test_mem, io, buf + pos=
- - off,
->                                           pos, end - pos, iswrite, max_wi=
-dth);
->                 if (ret < 0)
->                         return ret;
->         }
->=20
-> which does the same as this.
+diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
+index f63ac0052..83748a429 100644
+--- a/kernel/vhost_task.c
++++ b/kernel/vhost_task.c
+@@ -4,6 +4,7 @@
+  */
+ #include <linux/slab.h>
+ #include <linux/completion.h>
++#include <linux/refcount.h>
+ #include <linux/sched/task.h>
+ #include <linux/sched/vhost_task.h>
+ #include <linux/resume_user_mode.h>
+@@ -12,6 +13,7 @@
+ enum vhost_task_flags {
+ 	VHOST_TASK_FLAGS_STOP,
+ 	VHOST_TASK_FLAGS_KILLED,
++	VHOST_TASK_FLAGS_IN_SIGNAL,
+ };
+ 
+ struct vhost_task {
+@@ -21,10 +23,19 @@ struct vhost_task {
+ 	struct completion exited;
+ 	unsigned long flags;
+ 	struct task_struct *task;
+-	/* serialize SIGKILL and vhost_task_stop calls */
++	/* serialize SIGKILL and vhost_task_stop, and guard IN_SIGNAL */
+ 	struct mutex exit_mutex;
++	refcount_t refcnt;
+ };
+ 
++static void vhost_task_put(struct vhost_task *vtsk)
++{
++	if (refcount_dec_and_test(&vtsk->refcnt)) {
++		put_task_struct(vtsk->task);
++		kfree(vtsk);
++	}
++}
++
+ static int vhost_task_fn(void *data)
+ {
+ 	struct vhost_task *vtsk = data;
+@@ -42,8 +53,33 @@ static int vhost_task_fn(void *data)
+ 
+ 		if (signal_pending(current)) {
+ 			struct ksignal ksig;
++			bool stopped, fatal;
++
++			mutex_lock(&vtsk->exit_mutex);
++			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
++			if (!stopped)
++				set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
++			mutex_unlock(&vtsk->exit_mutex);
++			if (stopped)
++				break;
+ 
+-			if (get_signal(&ksig))
++			fatal = get_signal(&ksig);
++
++			mutex_lock(&vtsk->exit_mutex);
++			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
++			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
++			if (fatal && !stopped) {
++				/*
++				 * STOP wins over SIGKILL here, and it has to.
++				 * vhost_task_stop() may already have returned
++				 * and the caller may have freed vtsk->data, so
++				 * it must not be touched after this point.
++				 */
++				set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
++				vtsk->handle_sigkill(vtsk->data);
++			}
++			mutex_unlock(&vtsk->exit_mutex);
++			if (fatal || stopped)
+ 				break;
+ 		}
+ 
+@@ -60,18 +96,8 @@ static int vhost_task_fn(void *data)
+ 			schedule();
+ 	}
+ 
+-	mutex_lock(&vtsk->exit_mutex);
+-	/*
+-	 * If a vhost_task_stop and SIGKILL race, we can ignore the SIGKILL.
+-	 * When the vhost layer has called vhost_task_stop it's already stopped
+-	 * new work and flushed.
+-	 */
+-	if (!test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
+-		set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
+-		vtsk->handle_sigkill(vtsk->data);
+-	}
+-	mutex_unlock(&vtsk->exit_mutex);
+ 	complete(&vtsk->exited);
++	vhost_task_put(vtsk);
+ 
+ 	do_exit(0);
+ }
+@@ -97,20 +123,25 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
+  */
+ void vhost_task_stop(struct vhost_task *vtsk)
+ {
++	bool in_signal;
++
+ 	mutex_lock(&vtsk->exit_mutex);
++	in_signal = test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+ 	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
+ 		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+-		vhost_task_wake(vtsk);
++		if (!in_signal)
++			vhost_task_wake(vtsk);
+ 	}
+ 	mutex_unlock(&vtsk->exit_mutex);
+ 
+ 	/*
+ 	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
+-	 * freeing it below.
++	 * returning, unless it is blocked in get_signal() (e.g. frozen or
++	 * stopped), in which case it will drop its ref and exit upon resuming.
+ 	 */
+-	wait_for_completion(&vtsk->exited);
+-	put_task_struct(vtsk->task);
+-	kfree(vtsk);
++	if (!in_signal)
++		wait_for_completion(&vtsk->exited);
++	vhost_task_put(vtsk);
+ }
+ EXPORT_SYMBOL_GPL(vhost_task_stop);
+ 
+@@ -145,6 +176,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
+ 		return ERR_PTR(-ENOMEM);
+ 	init_completion(&vtsk->exited);
+ 	mutex_init(&vtsk->exit_mutex);
++	refcount_set(&vtsk->refcnt, 2);
+ 	vtsk->data = arg;
+ 	vtsk->fn = fn;
+ 	vtsk->handle_sigkill = handle_sigkill;
 
-Yes, it is same for an empty list but VGA and nvgrace-gpu pass NULL instead=
- of a
-list. list_for_each_entry() would dereference it. I can drop the
-early return and put the loop under NULL check for excluded.
-
-Thanks,
-Manish
->=20
->=20
->=20
->=20
-> > +
-> > +     list_for_each_entry(x, excluded, entry) {
-> > +             if (!(x->flags & flag) || x->range.end < pos)
-> > +                     continue;
-> > +             if (x->range.start >=3D end)
-> > +                     break;
-> > +
-> > +             if (pos < x->range.start) {
-> > +                     len =3D x->range.start - pos;
-> > +                     ret =3D __vfio_pci_do_io_rw(vdev, test_mem, io,
-> > +                                               buf + pos - off, pos, l=
-en,
-> > +                                               iswrite, max_width);
-> >                       if (ret < 0)
-> >                               return ret;
-> >                       pos +=3D len;
-> >               }
-> >
-> > -             len =3D min(end, excluded->end + 1) - pos;
-> > +             len =3D min(end, x->range.end + 1) - pos;
-> >               if (!iswrite) {
-> > -                     u8 val =3D 0xFF;
-> > -                     size_t i;
-> > -
-> > -                     for (i =3D 0; i < len; i++)
-> > -                             if (copy_to_user(buf + pos - off + i, &va=
-l, 1))
-> > -                                     return -EFAULT;
-> > +                     ret =3D vfio_pci_fill_reads(buf + pos - off, len)=
-;
-> > +                     if (ret)
-> > +                             return ret;
-> >               }
-> >               pos +=3D len;
-> >       }
-> > @@ -227,7 +248,10 @@ ssize_t vfio_pci_bar_rw(struct
-> vfio_pci_core_device *vdev, char __user *buf,
-> >       struct pci_dev *pdev =3D vdev->pdev;
-> >       loff_t pos =3D *ppos & VFIO_PCI_OFFSET_MASK;
-> >       int bar =3D VFIO_PCI_OFFSET_TO_INDEX(*ppos);
-> > -     struct range x, *excluded =3D NULL;
-> > +     struct vfio_pci_excluded_range x =3D {
-> > +             .flags =3D VFIO_PCI_EXCLUDE_READ | VFIO_PCI_EXCLUDE_WRITE=
-,
-> > +     };
-> > +     LIST_HEAD(excluded);
-> >       resource_size_t end;
-> >       void __iomem *io;
-> >       struct resource *res =3D &vdev->pdev->resource[bar]; @@ -263,8
-> > +287,8 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, ch=
-ar
-> __user *buf,
-> >               if (!io)
-> >                       return -ENOMEM;
-> >               if (rom_start < end) {
-> > -                     x =3D DEFINE_RANGE(rom_start, end - 1);
-> > -                     excluded =3D &x;
-> > +                     x.range =3D DEFINE_RANGE(rom_start, end - 1);
-> > +                     list_add(&x.entry, &excluded);
-> >               }
-> >
-> >               /*
-> > @@ -285,13 +309,14 @@ ssize_t vfio_pci_bar_rw(struct
-> vfio_pci_core_device *vdev, char __user *buf,
-> >       }
-> >
-> >       if (bar =3D=3D vdev->msix_bar) {
-> > -             x =3D DEFINE_RANGE(vdev->msix_offset,
-> > -                              vdev->msix_offset + vdev->msix_size - 1)=
-;
-> > -             excluded =3D &x;
-> > +             x.range =3D DEFINE_RANGE(vdev->msix_offset,
-> > +                                    vdev->msix_offset + vdev->msix_siz=
-e - 1);
-> > +             if (list_empty(&excluded))
-> > +                     list_add(&x.entry, &excluded);
-> >       }
-> >
-> >       done =3D vfio_pci_core_do_io_rw(vdev, res->flags & IORESOURCE_MEM=
-, io,
-> buf, pos,
-> > -                                   count, excluded, iswrite, max_width=
-);
-> > +                                   count, &excluded, iswrite,
-> > + max_width);
-> >
-> >       if (done >=3D 0)
-> >               *ppos +=3D done;
-> > diff --git a/include/linux/vfio_pci_core.h
-> > b/include/linux/vfio_pci_core.h index d311534b185d..c13d3e5ef6b1
-> > 100644
-> > --- a/include/linux/vfio_pci_core.h
-> > +++ b/include/linux/vfio_pci_core.h
-> > @@ -154,6 +154,15 @@ struct vfio_pci_core_device {
-> >       struct list_head        dmabufs;
-> >  };
-> >
-> > +#define VFIO_PCI_EXCLUDE_READ        BIT(0)
-> > +#define VFIO_PCI_EXCLUDE_WRITE       BIT(1)
-> > +
-> > +struct vfio_pci_excluded_range {
-> > +     struct list_head        entry;
-> > +     struct range            range;
-> > +     u32                     flags;
-> > +};
-> > +
-> >  enum vfio_pci_io_width {
-> >       VFIO_PCI_IO_WIDTH_1 =3D 1,
-> >       VFIO_PCI_IO_WIDTH_2 =3D 2,
-> > @@ -198,7 +207,7 @@ void vfio_pci_core_finish_enable(struct
-> > vfio_pci_core_device *vdev);  ssize_t vfio_pci_core_do_io_rw(struct
-> vfio_pci_core_device *vdev, bool test_mem,
-> >                              void __iomem *io, char __user *buf,
-> >                              loff_t off, size_t count,
-> > -                            const struct range *excluded, bool iswrite=
-,
-> > +                            struct list_head *excluded, bool iswrite,
-> >                              enum vfio_pci_io_width max_width);  bool
-> > __vfio_pci_memory_enabled(struct vfio_pci_core_device *vdev);  bool
-> > vfio_pci_core_range_intersect_range(loff_t buf_start, size_t buf_cnt,
+base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+-- 
+2.56.1
 
