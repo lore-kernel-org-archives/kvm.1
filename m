@@ -1,118 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979888;
-	b=05XeHnSqEYarxF16Mtxxje6k1iYVxvXZQiK2znStBfB5zW6SgUGh+yyTu0yTBdD0TTEQ
-	 DyAkaW+DXKhbO1TGxcrHACyyDM+LuPC90D5O2SmXNccXe35892syIGq/X1mfy2JV+v3PD
-	 pxNamzGoz2u01zoKVESUhenMUxsB9xm5MJfsuUZdXnYeFmAkd83q1mHCfgOr8mbnqtqbE
-	 VBrwasCnL0RURwVieYpfdUAmHBpIfwwLmMZ4UW4bF8fOYsdGWPKVBi/Waxpm9/zAodAoG
-	 hqf6V8QqbLdJF+X4CQk309o2oYJUIvpb73bPT3U2M6O5Y7Ktxj9V88HreiFe6BmfNAQ==
+	t=1796979967;
+	b=P81O4Bdh8ZRWpTT6njDbndWfYVXNvOgblyn2wAHSN1f+PhdSAAmbLv07jej80qawfzh3
+	 7wHZ0IffQlGlUyIRinmH38+mI0au6dsFhIBKxxCilEX8K2hnxZaQVjS6Zzl+dXXa4RJEt
+	 9wAbeFaiQIeZ/SaZMGqF9j5+/hln26Z7N34+7QTViUUU8SYyNYsYXHmJC6FLrQN8QBd7H
+	 7NgVq5rd9x7K31noxmSGZ+xxp90fhsNZJnF37IbxT3ISClj+kUgxfP8MwG69tG3whqp6x
+	 JbayuvE07gIBFSPoRqcAU66oR5JEnohDCIYDoI+gIGzksM+tFf8iPqkm/mbZ0WDp/cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979888;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5nqRD22+M9tB2QmwHQbd87Rwzm+mZygLkUi2zWiPlQw=;
-	b=zmZU2sNvj409z0s0aIUC7CfnN4zNmBRKSYAC8Piv6q42u8rANd1EKnOLfYR8FZN13iV/
-	 GUkTQgj54pv2gG/q+1LVgNRUA9NUEK+qPbwfjANKdPM7xVBPwfSbRIKvswl+QDrI5ode5
-	 spyLjW1XzMljNwKtAgfpvc5q11VhjRVCOli/q3DeuRr0HFku8MyNrBQZZK/hp+L3/kFWG
-	 AiGOOi2QZyTpMkCf7KpfBiStf9dLTnR9IUpTclJG5rvSMlON/TSGgOToefzEWJck2Dn8E
-	 XhM9jEwJGiRrDRalnLoL7wR3A9YAdrlDiPY+fQ4hgWqi79I8XbybwbjGoDZLXRWFbVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979967;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OtFOiNYOJlzK2aN29JLyP7gVF7o7Cz8inH3Q4Y83Wso=;
+	b=XLvHGyT3AtkcwVglkXlPM98nMsIHXIxyf8AQ+PdSIDY8nSUs7Jv/Z509jlSP4Oj4KIXy
+	 HVjarsmsCzYFXBDjL5+ncxRNqboi0OCwowmgoTngygauhPAYYTh0V9S5xgoV3ntAVLb7P
+	 cbiydCtKyNf3C4BccvQtxXwo0xgvhm+w01tEdjVPekaScGxB7OPDJ0shznk7Q8+NcH8+B
+	 vZqOIyALcKK3eXkBxkxlsUOWrcENV+PAyqNWws/bVOSx27IDW6aZ6+AwcIxb8U+PtJJjO
+	 zyaaG54gnNr6RKqGBbFf95vR6KB+WROYRioKMwzQeetksoUD86VYoM/j2DSLN8ymhSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FJuKYGqF;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YK9hP64S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F6EA606A689
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 09:04:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F6EA606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7995606A680;
+	Fri, 11 Dec 2026 09:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FJuKYGqF
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso7115005e9.0
-        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 01:04:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796979887; x=1797584687; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5nqRD22+M9tB2QmwHQbd87Rwzm+mZygLkUi2zWiPlQw=;
-        b=FJuKYGqFONjdoGawpofWUS2Nh0+u9KY11ntTD2nkISujL6RIseDlJdlKid5a1hB82x
-         47OT8KnTGfNbir4zGzWSW1MGeUHzmWOOoEylA6j5rA/hZCv6jAz/c6o4O2/Wke54g1UX
-         HTlBCpwcEyFabPoRjt9VFCh3LJqh7H7mXIiA3SZi87sxXqcIMaQthvsFio82Cwr7ZJDL
-         CeSSff2gfpCSc/AcHw+r48Efakj5fozWylAXblpOEA+JcRWQg0rNkjOCsJPYk5gum3cZ
-         bpVZfYDULuADOjYPE4GIs5znvUj+Cb0u7rB0HNUWf2lqrHutVlDz4M2qC2krzbX9VPJR
-         aYeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979887; x=1797584687;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5nqRD22+M9tB2QmwHQbd87Rwzm+mZygLkUi2zWiPlQw=;
-        b=PSVPAOg07H7TzC9OtmPC5Ca9lWgSLEpwnzN5OE1MxqJ9nINuAWs+TrxsnrHAXZTalR
-         lVU2pmI9qypu7BKgbKhYkMo5VLZpa7XG0Lx7CTfRTPfjaYrODAstE64FZT421DOAXsw1
-         VueEtzTd6XUQDMoXN38GAw8qjzJbQHmXM0acE+VzeVwQsTC8SPBok60m86wWOUPs2C15
-         ppzO8Re7aaq5+TMBpes+0jzYomvrAhZIEbWDXwgkZ13/OVPqPgDEHzCu1oTjG/xDKeoL
-         VJX2Lr1MxdbxdQRcCxbqqHo8npfSCcvJTm2E1e5yZ1U+7mK939b7ZCjoMu0ouVqNyKa+
-         Rbgg==
-X-Forwarded-Encrypted: i=1; AL+hErH/TpxVPheWe7pL8LmnPZ80OofKkRNh6RX6fd/4zyN+RLj402bkoGV1H0CKrEUg91v2BWU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9QUaF+zl2xS9SheaaWecSI7MZZn/X+2yDYSVF5mIPBPfxo9L7f
-	fN1iHrHNLnSYhRqRySVeAIozsrI/ekcTECq/GqsdbJ99CcFA3G17AKpn
-X-Gm-Gg: AZFdTZffeTfivzixilsXvsDyQNTF8N3ZjfK4lJoigWA/bVLG8KGxkl/QokGkhbZUMai
-	0uL4yToZKeJ2XYeAZ3KU5uVNxTOXalLm2wqZUBwPx1Qw/fI6QH+OHa7VjBUQQ3J2roTM2AL07NJ
-	r8W+lPu7XCF/LpgWm5a2euVnqSSgTidEy9TKVzYjiY9PwzGaFjHOIhKNbqn4gDyBP1dSKPbeQcZ
-	lAj0TRmbFXHPMnUycrLaq8Cnnn0c6FOvWOTnuNvheJ+K6zhihqq14yVPgw69GWKIekcZJ7WyMgp
-	FDBOTewnm0tkxzXHZQPeTl7iowXai5rtwQvIgqQpLL+Ct9oUnZnN5ehRedA1eEqXuJUw5zlNw2g
-	UUN1Ce5wxN8Qv+TrpYmXBJRs8KFx4d/SsZaiDq5p/YLX6O6yf1mHOY/RucxJ3SRKb8WjpbpCEY3
-	zLJwaKIxsx744Npw4Ku17HMlL/6zjibYx3n+YA/PXDFffy9E+a9LSGG3/cgU6Y/qAca3puTil4Y
-	zyu2rKjhtbUj/XO75kSHgA2qSi05NhzVw1PunR/toBNTcCvFD49a8s6EjP7ksBYuNKcM4//ctGy
-	1tCyKIvtJ5QAlEb0WiCcSo4k3jmM8mocqxKNFNUrZ8st8FSTtLKsmT5x
-X-Received: by 2002:a05:600d:2397:b0:4bc:2675:3733 with SMTP id 5b1f17b1804b1-4bc27a12dbbmr23853975e9.15.1796979886727;
-        Fri, 11 Dec 2026 01:04:46 -0800 (PST)
-Received: from gmail.com ([2a00:1bb8:11c:be97:58ac:63c1:646f:5db9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79e417sm26129675e9.11.2026.12.11.01.04.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:04:46 -0800 (PST)
-From: Stjepan Poljak <stjepan.poljak@gmail.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>,
-	Stefano Garzarella <sgarzare@redhat.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the guest
-Date: Fri, 11 Dec 2026 10:04:39 +0100
-Message-ID: <20261211090439.591118-1-stjepan.poljak@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <DNHN2Z755OUN.2QULFUXG20N3C@gmail.com>
-References: <20261210185254.555018-1-stjepan.poljak@gmail.com> <20261210213738.GC401640@shajnocz.csb> <DNHN2Z755OUN.2QULFUXG20N3C@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YK9hP64S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8861E1F0092B;
+	Fri, 11 Dec 2026 09:06:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796979967;
+	bh=OtFOiNYOJlzK2aN29JLyP7gVF7o7Cz8inH3Q4Y83Wso=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YK9hP64St2WA+wB5c5JzGb7R3wgz7u1kP7JA6bXA0Wjl9xncE8fQxJo34XhKwE4P+
+	 WsxPg7T7r9rdHn/xsGDnJZD7HO0d8dvHSFfdwOpQTdW5VjUsFaDXrp0Tk4cDjTBrGf
+	 N18hJPXcVPUrY0u6pIlNWQzInOQ0D++ZYBODX4Dfu+Dp8XK4jdvpH9mfkHHLhMMpc/
+	 vRSvXx6w8iDQnEjUpS26jtywfj9ZheS2ORzQ6JnKtP9zyR3Cdy29WrxjFiUNXVtNbg
+	 C+WBi16boROj3ux6mHTO89DmCMq4nDJvBH8wpnTMKYfVgdx30eElE6LQFJ/+gs4zYs
+	 u3FgIl+pUHvJw==
+Message-ID: <sashiko-outbox-262954@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 17/17] drm/xe: Import DMA-bufs as a DMA address list
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alistair Popple" <apopple@nvidia.com>
+Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, linux-rdma@vger.kernel.org, kvm@vger.kernel.org, dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261211-dmabuf_shared_buf-v1-17-7bb2331c1de5@nvidia.com>
+References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
+ <20261211-dmabuf_shared_buf-v1-17-7bb2331c1de5@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -122,41 +60,60 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 09:06:05 +0000
 
-On Thu, Dec 10, 2026 at 09:03 PM, Alexei Starovoitov wrote:
-> Agree. We're not going to expose kern_sys_bpf() to the host.
->
-> No need for map_get_pages either.
-> Andrea is working on sharing arena pages between host and guest:
-> https://lore.kernel.org/bpf/20261205100518.687948-1-arighi@nvidia.com/
-> With that the prog can write events into pages that the VMM maps.
-> The agent only loads the prog. It doesn't have to copy events.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/xe: xe_bo_move_dmabuf() passes P2P type when
+  attach->peer2peer is false
+--
 
-Thank you both and thanks for the pointer to Andrea's series. I will
-take a better look into it.
+commit ee1c1d68861d229346589dcc22139b67e1ed0f54
+Author: Alistair Popple <apopple@nvidia.com>
 
-I should have been clearer in the cover letter: copying events is not
-the main reason for preferring a kernel-side solution, it was avoiding
-the userspace modification altogether. Joel, you raised the same problem
-for Android guests [1]; is it still one you would like solved?
+drm/xe: Import DMA-bufs as a DMA address list
 
-Two questions, so there are no misunderstandings:
+This commit switches Xe to map imported DMA-bufs as a DMA address list via
+dma_buf_map_shared_buf(), falling back to dma_buf_map_sgt() when the
+exporter returns -EOPNOTSUPP.  It also adds xe_res_first_bo_dma() to walk
+either the DMA address list or the sg_table.
 
-1. Is the objection to kern_sys_bpf() being reachable from the host,
-   or to the host loading BPF programs into the guest kernel at all?
-   If the former, would a narrower interface acting as an intermediary
-   between kern_sys_bpf() and the host be worth discussing?
+> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> index 14b71d9516598..0a447bd1fe236 100644
+> --- a/drivers/gpu/drm/xe/xe_bo.c
+> +++ b/drivers/gpu/drm/xe/xe_bo.c
 
-2. Or would something without BPF be more acceptable: the host
-   enabling tracepoints or kprobes in the guest, ftrace-style and
-   reading the trace buffers over vsock, as virtio-trace did [2], but
-   without a guest agent?
+[ ... ]
 
-Stefan: the confidential guest and lockdown check makes sense whichever
-way this goes, thanks.
+> @@ -856,37 +885,49 @@ static int xe_bo_move_dmabuf(struct ttm_buffer_obje=
+ct *ttm_bo,
+>  			     struct ttm_resource *new_res)
 
-In any case thank you again for your feedback.
+[ ... ]
 
-[1] https://lore.kernel.org/all/6595bee6.e90a0220.57b35.76e9@mx.google.com/
-[2] https://lore.kernel.org/all/20120724023657.6600.52706.stgit@ltc189.sdl.hitachi.co.jp/
+> +	/* Accept both as the exporter's buffer may be VRAM or system memory */
+> +	shared_buf =3D dma_buf_map_shared_buf(attach,
+> +					    DMA_SHARED_BUF_P2P_DMA_LIST |
+> +					    DMA_SHARED_BUF_DMA_LIST,
+> +					    DMA_BIDIRECTIONAL);
+
+[Severity: Medium]
+Should DMA_SHARED_BUF_P2P_DMA_LIST be gated on attach->peer2peer here?
+
+Unlike dma_buf_map_sg_table(), which only adds DMA_SHARED_BUF_P2P_SGT when
+attach->peer2peer is true, dma_buf_map_shared_buf() forwards types
+unchanged to ops->map() when attach->peer2peer is false.
+
+If a second Xe device without PCI P2P connectivity imports a multi-placement
+BO that is pinned in VRAM (for example by __xe_pin_fb_vma()),
+xe_dma_buf_attach() clears attach->peer2peer and xe_dma_buf_ranges() skips
+migration to XE_PL_TT, returning VRAM ranges with a p2pdma provider.
+
+With DMA_SHARED_BUF_P2P_DMA_LIST set, dma_shared_buf_map() enters
+dma_shared_buf_map_p2p_dma_list() instead of returning -EOPNOTSUPP, failing
+with -EINVAL in pci_p2pdma_map_type() (or mapping P2P MMIO onto a non-P2P
+attachment if the bus supports P2P).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-dmabuf_sha=
+red_buf-v1-0-7bb2331c1de5@nvidia.com?part=3D17
