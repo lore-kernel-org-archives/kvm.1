@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796954037;
-	b=CdKSbouaKHIR0UNmtRP50eEmhoolM2L4fzdAQvRD9nbet/VKbimqNG7DXRzcSo2mMPyu
-	 92tVmZ/pYYMhwgfzLIhbCdB7ar8hfMyYtCMTmBbkKpkYFgr8tzz4slwMccIzs69kdm1LG
-	 MxC6eH5Oa1S6VuH5PAp6hygQtz54BGQXzvvU+5MJP+mhAe1O7CH1cofoFrf0hLBGolFLE
-	 dvFRD/LqNKnrQX32gcYW9Y1EsJd/NirJVJKGBp8hAgKNzSOoGbwDO7Z1izO4ruBRnx5sR
-	 7+Jz9CcafnzqzpeDS5VI/Tv2oAhKPXbqgkARgwpamPnBhrJ40dXrWHX9HfO4cDuJsJg==
+	t=1796954910;
+	b=LWD9w4zNKo/OYyVa/m7NNBvQU2gD0xqzuUaFIpcZ859Ig5uIAN8sIa6dLkBb5VicO5v4
+	 x/BJByvf3FOJ38JYEeOKpTJ1rFcZ1VIjYed4aOkKwIpfyzyh9ms4DS+uuWooEFA7lb6wL
+	 ufWGJL5wQAVN8JRFMDUldf2t/k4eO5KiGov3TbNgbMBCyRh8ewM8MngXjJ3rPBvlSVqo6
+	 kR0rePFcbVVbSZnpnHKsXZjH0tsh5rff8zZu7vbnS7sSHEaDvUqKCIP+gaR+mBxqt2QRb
+	 A/erFhJsITi820cYPgGqUyX9DIDqFNFFm23bc0Yv52t+nkaY8reedJxyYr5HCTZ9cjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796954037;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=C5RFiQ17OH0NwWPuhf85hQD159fLlKgxFx+HU8rKgHI=;
-	b=sBj8wxFezVsisQInqKpO1khKTReC17ByTYlBjlB6YeA9M6/lrUURlTd3YSNRCQCmStyI
-	 FmlGL/Tjf6okZRxKwBqIzqYDk2MgZxQRjuQvQ8BDbgVgXEMRCN7Df8iQD+0N+TZilLTfQ
-	 SVLj/DU8fUpEc1KFd49kn0xsNyo8s3eQanlFF6peJHBmpnreKjUvb5ROx1341IIphY95l
-	 /h+3F2ZI+UhglXwp63auSysb3r4rnp4OHH3IODaxENdBilvGQFqe9J4MDdiM4dZGEMTel
-	 b2fls40IXR+GnGjZ0zYowqoYe0HdYPi5a5qVkHAQvgfsQwIKcTqMmPBnlk3ofXlnncQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796954910;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=zJth2ZUvd3n8qFKCozCoSQB5XW/lUdf4d+kU071YcrE=;
+	b=2gPAkI+MgcVCL5+Hf2oJ9VgwAdbI6Mjh5avqArgXcfDZxawQDitWDuL9gjKv/+97NHBW
+	 mSOz5PFt2RIVzAJcLLNgfYhS+URJ9IVU3NeQ6nf1cjSjv+x6AluVbOD+Y5gP1lytTjNyl
+	 PSL6rp+ZQ2ARVd603gakETUs1nMoyJTfMqXiNMEV1zCVEo6glix3uW7S2bE6tbqgPWR2V
+	 i+QCYCj3SVuQz56z4rzXnx58rbv4h81l+U9eOjdsfj0cWFSRrzqHd0QNnDYmwxI1+Uj6g
+	 ERl79Ea9vhJuTGKkdlcssrlyRJPggElEfcZegMjxPjrEw6TH1CN62qr4q7sgOX+YB5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sa29vgcG;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsTVaQD0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C04606A31A;
-	Fri, 11 Dec 2026 01:53:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0C04606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A1A606A31A
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 02:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sa29vgcG
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796954033; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=C5RFiQ17OH0NwWPuhf85hQD159fLlKgxFx+HU8rKgHI=;
-	b=sa29vgcGlIF9FY9G9Nnh9whWOCgLrbrFupA6CJulAMOcpletrVowIIDBmGlz2fsUFXD3ldjt6iB+P2JHM0DA4xHfrqBTDZbgQ7vGp8n70r6WcWvyw8uDufO3WKAUlfbYouzKfocvMErlIVObpQaC2bCXYpdsbS+l3wsNoFpGyu8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=fuwenxin@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XGy.ZMJ_1796954032;
-Received: from t50b09067.sqa.eu95.tbsite.net(mailfrom:fuwenxin@linux.alibaba.com fp:SMTPD_---0XGy.ZMJ_1796954032 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 09:53:52 +0800
-From: Wenxin Fu <fuwenxin@linux.alibaba.com>
-To: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Yosry Ahmed <yosry.ahmed@linux.dev>,
-	Maxim Levitsky <mlevitsk@redhat.com>,
-	Oliver Yang <oliver.yang@linux.alibaba.com>,
-	Xunlei Pang <xlpang@linux.alibaba.com>,
-	Wenxin Fu <fuwenxin@linux.alibaba.com>
-Subject: [PATCH] KVM: SVM: Re-merge L2's MSRPM when recalculating intercepts in guest mode
-Date: Fri, 11 Dec 2026 09:53:52 +0800
-Message-ID: <20261211015352.332537-1-fuwenxin@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsTVaQD0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 839781F0092B;
+	Fri, 11 Dec 2026 02:08:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796954909;
+	bh=zJth2ZUvd3n8qFKCozCoSQB5XW/lUdf4d+kU071YcrE=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=HsTVaQD0SbD18ISGINxdbwW6LNLJtt2DYayrQxEM4k1tzhdyfK8Eke5XDBglabGdE
+	 wd0ZaY3gpsOXe6rHuvkn70eUMtvm+GqmMjE97r94+o2ajm3S8feu4Jg14+dIvgw2Ki
+	 lgDAklFNrNenYwHhhjbzvd8MfsdqVHJWIq3lk7gy8Vr+J/vGmyg8ooEUE53WyE9o9S
+	 dZRu2Ojn0UXpCR9eFEgcKOttnuZztQQJWXDKDiZ4lKTemESlmELvY2tXHB2vOZKeu7
+	 TO7CkZrzw2TosuxpNpqM6kdzUMD6AyzsTFbE/JhHVMFX4/rdPXs1UFriHXPJ4beRHR
+	 hldy3KRxQOr4w==
+Message-ID: <sashiko-outbox-262341@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] KVM: SVM: Re-merge L2's MSRPM when recalculating
+ intercepts in guest mode
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Wenxin Fu" <fuwenxin@linux.alibaba.com>, kvm@vger.kernel.org
+In-Reply-To: <20261211015352.332537-1-fuwenxin@linux.alibaba.com>
+References: <20261211015352.332537-1-fuwenxin@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -65,86 +59,60 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 02:08:29 +0000
 
-Since commit 5a1a726e68ff ("KVM: x86: Use KVM_REQ_RECALC_INTERCEPTS to
-react to CPUID updates"), the recalc after KVM_SET_CPUID2 is deferred to
-vcpu_enter_guest().  KVM_SET_NESTED_STATE activates L2 from ioctl context
-and defers the MSRPM merge to KVM_REQ_GET_NESTED_STATE_PAGES, which is
-processed before KVM_REQ_RECALC_INTERCEPTS.  On the first KVM_RUN after a
-nested state restore, the merge snapshots the "intercept everything"
-msrpm01 from init_vmcb(), and the later recalc never re-merges msrpm02.
-L2 then runs with a stale bitmap until the next nested VMRUN, exiting on
-every MSR access that should be passed through.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: SVM: svm_recalc_intercepts() ignores
+  nested_svm_merge_msrpm() failure
+--
 
-On real hardware, a restored L2 exits on every WRMSR/RDMSR FS_BASE that
-should be passed through, slowing MSR-intensive workloads by orders of
-magnitude.  The same staleness occurs when userspace changes the MSR
-filter while L2 runs.
+commit 4fd5a6e855cab77a00141726e0b5d847f470ef50
+Author: Wenxin Fu <fuwenxin@linux.alibaba.com>
 
-Re-merge the MSRPM at the end of svm_recalc_intercepts() when L2 is
-active, and mark VMCB_PERM_MAP dirty.  On merge failure,
-force_msr_bitmap_recalc stays set so the next merge retries.  Processing
-RECALC before GET_NESTED_STATE_PAGES would fix restore but not the
-filter-change case, and would alter the shared x86 request order.
+KVM: SVM: Re-merge L2's MSRPM when recalculating intercepts in guest mode
 
-VMX has an analogous issue (RDPMC exiting written to the loaded vmcs02);
-it will be addressed separately.
+This commit exports nested_svm_merge_msrpm() and calls it at the end of
+svm_recalc_intercepts() when L2 is active, marking VMCB_PERM_MAP dirty so
+msrpm02 reflects updates to msrpm01.
 
-Tested with a KVM selftests-style reproducer: the spurious MSR exits
-disappear with this fix.
+> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+> index fe0cba4731b2e..889cc2603a733 100644
+> --- a/arch/x86/kvm/svm/svm.c
+> +++ b/arch/x86/kvm/svm/svm.c
+> @@ -1112,6 +1112,13 @@ static void svm_recalc_intercepts(struct kvm_vcpu =
+*vcpu)
+>  {
+>  	svm_recalc_instruction_intercepts(vcpu);
+>  	svm_recalc_msr_intercepts(vcpu);
+> +
+> +	/*
+> +	 * Re-merge L2's MSRPM if it was built before this recalc, e.g. the
+> +	 * deferred recalc processed after KVM_SET_NESTED_STATE on restore.
+> +	 */
+> +	if (is_guest_mode(vcpu) && nested_svm_merge_msrpm(vcpu))
+> +		vmcb_mark_dirty(to_svm(vcpu)->vmcb, VMCB_PERM_MAP);
+>  }
 
-Fixes: 5a1a726e68ff256f ("KVM: x86: Use KVM_REQ_RECALC_INTERCEPTS to react to CPUID updates")
-Signed-off-by: Wenxin Fu <fuwenxin@linux.alibaba.com>
----
- arch/x86/kvm/svm/nested.c | 2 +-
- arch/x86/kvm/svm/svm.c    | 7 +++++++
- arch/x86/kvm/svm/svm.h    | 1 +
- 3 files changed, 9 insertions(+), 1 deletion(-)
+[Severity: Medium]
+Can L2 enter with a stale msrpm02 if nested_svm_merge_msrpm() returns false
+here?
 
-diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-index 07554089ec05b..d83a49cfc86a7 100644
---- a/arch/x86/kvm/svm/nested.c
-+++ b/arch/x86/kvm/svm/nested.c
-@@ -292,7 +292,7 @@ int __init nested_svm_init_msrpm_merge_offsets(void)
-  * is optimized in that it only merges the parts where KVM MSR permission bitmap
-  * may contain zero bits.
-  */
--static bool nested_svm_merge_msrpm(struct kvm_vcpu *vcpu)
-+bool nested_svm_merge_msrpm(struct kvm_vcpu *vcpu)
- {
- 	struct vcpu_svm *svm = to_svm(vcpu);
- 	nsvm_msrpm_merge_t *msrpm02 = svm->nested.msrpm;
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index 2dd05cd6b7571..1803736d4edcd 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -1133,6 +1133,13 @@ static void svm_recalc_intercepts(struct kvm_vcpu *vcpu)
- {
- 	svm_recalc_instruction_intercepts(vcpu);
- 	svm_recalc_msr_intercepts(vcpu);
-+
-+	/*
-+	 * Re-merge L2's MSRPM if it was built before this recalc, e.g. the
-+	 * deferred recalc processed after KVM_SET_NESTED_STATE on restore.
-+	 */
-+	if (is_guest_mode(vcpu) && nested_svm_merge_msrpm(vcpu))
-+		vmcb_mark_dirty(to_svm(vcpu)->vmcb, VMCB_PERM_MAP);
- }
- 
- static void init_vmcb(struct kvm_vcpu *vcpu, bool init_event)
-diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
-index cd3242811e430..24a699be38935 100644
---- a/arch/x86/kvm/svm/svm.h
-+++ b/arch/x86/kvm/svm/svm.h
-@@ -547,6 +547,7 @@ static inline bool vmcb12_is_intercept(struct vmcb_ctrl_area_cached *control, u3
- }
- 
- void nested_vmcb02_recalc_intercepts(struct vcpu_svm *svm);
-+bool nested_svm_merge_msrpm(struct kvm_vcpu *vcpu);
- 
- static inline void svm_mark_intercepts_dirty(struct vcpu_svm *svm)
- {
--- 
-2.43.7
+vcpu_enter_guest() clears KVM_REQ_RECALC_INTERCEPTS before calling
+svm_recalc_intercepts() and enters L2 directly.  A read failure leaves
+msrpm02 stale or partially updated without dirtying VMCB_PERM_MAP, and
+force_msr_bitmap_recalc is not rechecked until a later nested VMRUN.
 
+With Hyper-V enlightenments, L1 can enter L2 with msr_bitmap enabled,
+HV_VMCB_NESTED_ENLIGHTENMENTS clean, and an unmapped msrpm_base_pa so
+nested_svm_vmrun() skips the guest read.  A later KVM_X86_SET_MSR_FILTER
+forces a recalc that fails, letting L2 bypass the new L0 MSR intercepts.
+
+Unlike nested_svm_vmrun() and svm_get_nested_state_pages(), this path does
+not abort L2 entry on failure.  Could it fail closed instead, for example by
+requesting KVM_REQ_GET_NESTED_STATE_PAGES so vcpu_enter_guest() aborts entr=
+y?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211015352.3325=
+37-1-fuwenxin@linux.alibaba.com?part=3D1
