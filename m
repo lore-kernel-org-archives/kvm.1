@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009704;
-	b=yl2Yj/VTFajaJPtVzgUQwwRE2+oz5Nwf7LqmFvZY3jLuiZYfrMcq+gwkELvmjyQ+trOJ
-	 Xr/QwNEtMAOZOMCJUIY/daLcJr3+C4Ip9C+nlXNy43st/alwZx0mNt7+uV7iC/975FVuv
-	 qAECeYZgI7X+ym/sYfoZWqQL3NtilK6/XLm9HR987UnPjGiVNOH54k1B7Jk6MDcY5AP1B
-	 ZkO57zjdM9wcbZ1vFNcPgh7BAgVh+iFKTA1bwAwqA+9uw4OFQ+W658YiUgcCR47iIEtKa
-	 9WEUVzMrc9Z0z7OYfnDcrhbFi7D2MttxBuAhBYSbD5yWLCJXMskkDxWmTQBEqsZdEeA==
+	t=1797010376;
+	b=PzXUSkuDoLZ08vu3E3GaNeK8qCe2ygr5/golhrOhgoSXhu50dA1BeTkc5VDvvIGGWKVR
+	 VXmN3FGc4jocWDdUgETEHFxIR+TkWQx57BnNXQaS9fnUzXJw00ukV7yKK3Gv5oHhb+4/a
+	 IJIJYMZQcoYFc5IkvhypZtJCP9KoNYRxWL/bodR1Dg42DzPXyr8KEO2TInBjdPO3Mb872
+	 yAww47jg1lnFqzOzB1JBpt1RVgiyxxwXoGlJhVYpBWO2BR222OeqWNKLJUTTAEZh4iGTb
+	 7XBJEVMaVKsAZC/e6X4201hFi9b+6RuqrcGet7uHAnPQiWiWSbU6a4pJEWhq21akOZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009704;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=SZeMrhlQp5N1Esb9fIzPeLNSjEqQMX4a9tjSt+psHA0=;
-	b=uInr+ePj2dsaN/07j0wFMOwYbHubjShsJMIsP6TgH1dhLX+y17e7vi9HpsBeqXrIciHv
-	 1mEZAKcYiyUykfH9cf3Dd45+vM/rcistJ7HnIeq24O1a2GMQZ5XUUQalpCau72tq3B8EV
-	 tIK24TeDOpEoY/Y1kPpRcR19I7SwC4KUfMJgrXDnGcTgPXzl9Jhyslfbo8AwDyH56CeSW
-	 I+0ML4+n7+L1nlk5WoSahnp/+BE1W6vnmJVTRx4HHoDq+x57F2OYsESRHPivOtsVzJq4B
-	 3IR5cewjrPav8j2Mj9/FLqAZn3gyoxhW45YbrAK5vC5VgpScaT9E3e7HO4wGLIZFWcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010376;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5LAcv/GUNj6X+emHqx38VPImwlN9l9ZJw/oqF49m1Po=;
+	b=UuOBXn3g3M+ppF8r5JL8N3VhKn9bhg8wTjPwI4mNv6PoyU0vrwK9lYXA6lbahvx4zOMV
+	 7W5bEIUgsqJUxbzFyuJze3nsJ65aP505G16bxtqrVkNeFnGXBJakdwmzs/zkE3E6bvgUu
+	 6v1DJP3kb2wmS7l7NFxDnQz3nT+UY2OeQXQBC0I02jK5AydrkWf0IvOIRfmDVKDXqXaru
+	 ell0FwzKISMn3lxlsC+SLyDAXF/YWKkqEGeACYLLijEy85zyRhwTbH/WvMuFwr1KtxDhv
+	 BXNdnnBftFiOt30SezipRu9alnAG6fIp8QVK6pVHQ0cP3wNOvCes+lff+tOP0tL28Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Nq0eIOci;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGU4EAB1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05C2606A31A
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 17:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C05C2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A31606A31A
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 17:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Nq0eIOci
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797009703;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SZeMrhlQp5N1Esb9fIzPeLNSjEqQMX4a9tjSt+psHA0=;
-	b=Nq0eIOciDaVfEOFlMRjPTVlZwJuljxn4xk+Iku9WPcTmHFSmYphDx1vsN9iMDfLCmxp5VP
-	CdSbRB0M1QuOAOUdcTyi4bsLl9H2UyHakg0tjVNnOLRHtU7siRlhRBCuGMVwwZN0zw1q9p
-	czjmA+B6PoEZn1WUwNsLYKx2roe4t1U=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-687-IXqG0AFgO_mge1YXxoyT9A-1; Fri,
- 11 Dec 2026 17:21:40 +0000
-X-MC-Unique: IXqG0AFgO_mge1YXxoyT9A-1
-X-Mimecast-MFC-AGG-ID: IXqG0AFgO_mge1YXxoyT9A_1797009699
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5F5211956060;
-	Fri, 11 Dec 2026 17:21:38 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id CDBE91956087;
-	Fri, 11 Dec 2026 17:21:36 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Cc: qemu-devel@nongnu.org,
-	kvm@vger.kernel.org,
-	Zhao Liu <zhao1.liu@intel.com>
-Subject: Re: [PATCH] target/i386: Add vmx-ept-sss feature for supervisor shadow-stack control
-Date: Fri, 11 Dec 2026 18:21:31 +0100
-Message-ID: <20261211172134.1157513-1-pbonzini@redhat.com>
-In-Reply-To: <20261204-vmx-ept-sss-v1-1-5059141bd197@reusswig.codes>
-References: <20261204-vmx-ept-sss-v1-1-5059141bd197@reusswig.codes>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGU4EAB1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 357821F01567
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 17:32:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797010376;
+	bh=5LAcv/GUNj6X+emHqx38VPImwlN9l9ZJw/oqF49m1Po=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=KGU4EAB1hy2MeldbJaMCufbEEU/ELkDTUIoN5Hf1WFvH8BOa+OuaT+grhlCLzBmH5
+	 lN4MPf8LjMqBiu665hr0+E5UMF5k+pKj1x8LFufe3fteTj4XMW9+KQyol/RucwGEJR
+	 HQrTL92lmow078mY25mfIbhrhdwbu5zjlgjxHs75SolH0NCt/79hiXp48+TxNc2ifC
+	 7onFw/Da/eGMfbidOrqUKqrxKphyYHNtxGvycb3akMpkvsEAwE5zDwD8n4wkELv234
+	 8WsiyPqM48hnA1oMniC9A26YnOKi+1Trgtkaa3t6xnOIWY2d1fIvKkC9cvYfm8ztEL
+	 R75d/AfC26inA==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c55410acdb0so181842166b.1
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 09:32:56 -0800 (PST)
+X-Gm-Message-State: AB4q+uFEisYBHPLf3NmUt+kPS9Xq/xAN4Vc6luRHgfWoLFdG4nBF2lcK
+	IpJ/2Y8/g2yGFO8NoVScWlo/8fM0TYtP84DuR/vW0AesjEo3jYIvJIgichFqdcy5MVrZsdXfwL+
+	RmLs1m2fXoxDOVTeQhF1Q+su3EUxnq6w=
+X-Received: by 2002:a17:907:1c8b:b0:c41:285a:46a9 with SMTP id
+ a640c23a62f3a-c55d1514db2mr267688566b.46.1797010375020; Fri, 11 Dec 2026
+ 09:32:55 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -79,94 +58,119 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+References: <20261211015352.332537-1-fuwenxin@linux.alibaba.com>
+In-Reply-To: <20261211015352.332537-1-fuwenxin@linux.alibaba.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Fri, 11 Dec 2026 09:32:43 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOW5r2XXuzB46nig6c3Hv5K5M2SfRMMLUyRhe=2DPmy3w@mail.gmail.com>
+X-Gm-Features: Aa3M54oY9YdJ27-50nfGOoOhXyYdFxThdNciNCcR5SI_Ke-A-Q-7vMC9iSybqGQ
+Message-ID: <CAO9r8zOW5r2XXuzB46nig6c3Hv5K5M2SfRMMLUyRhe=2DPmy3w@mail.gmail.com>
+Subject: Re: [PATCH] KVM: SVM: Re-merge L2's MSRPM when recalculating
+ intercepts in guest mode
+To: Wenxin Fu <fuwenxin@linux.alibaba.com>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Yosry Ahmed <yosry.ahmed@linux.dev>, Maxim Levitsky <mlevitsk@redhat.com>, 
+	Oliver Yang <oliver.yang@linux.alibaba.com>, Xunlei Pang <xlpang@linux.alibaba.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, 04 Dec 2026 01:06:37 +0100, Dennis Reußwig wrote:
-> IA32_VMX_EPT_VPID_CAP bit 23 reports supervisor shadow-stack control
-> for EPT (EPTP bit 7, EPT entry bit 60).  QEMU does not name the bit, so
-> it is dropped from the VMX capabilities of the guest even when KVM
-> supports it for nested guests.  Name it "vmx-ept-sss" so that
-> "-cpu host" passes it through, and drop it when the guest has no
-> shadow stacks (cet-ss=off).
+On Thu, Dec 10, 2026 at 5:54=E2=80=AFPM Wenxin Fu <fuwenxin@linux.alibaba.c=
+om> wrote:
 >
-> Windows with Hyper-V/VBS appears to enable CET for its guests only
-> when it is offered MBEC, and with CET it does not boot unless this bit
-> is set.  KVM support for supervisor shadow-stack control in nested EPT
-> is posted at
-> https://lore.kernel.org/r/20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes
+> Since commit 5a1a726e68ff ("KVM: x86: Use KVM_REQ_RECALC_INTERCEPTS to
+> react to CPUID updates"), the recalc after KVM_SET_CPUID2 is deferred to
+> vcpu_enter_guest().  KVM_SET_NESTED_STATE activates L2 from ioctl context
+> and defers the MSRPM merge to KVM_REQ_GET_NESTED_STATE_PAGES, which is
+> processed before KVM_REQ_RECALC_INTERCEPTS.  On the first KVM_RUN after a
+> nested state restore, the merge snapshots the "intercept everything"
+> msrpm01 from init_vmcb(), and the later recalc never re-merges msrpm02.
+> L2 then runs with a stale bitmap until the next nested VMRUN, exiting on
+> every MSR access that should be passed through.
 >
-> Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
-
-Queued, thanks.
-
-Paolo
-
+> On real hardware, a restored L2 exits on every WRMSR/RDMSR FS_BASE that
+> should be passed through, slowing MSR-intensive workloads by orders of
+> magnitude.  The same staleness occurs when userspace changes the MSR
+> filter while L2 runs.
+>
+> Re-merge the MSRPM at the end of svm_recalc_intercepts() when L2 is
+> active, and mark VMCB_PERM_MAP dirty.  On merge failure,
+> force_msr_bitmap_recalc stays set so the next merge retries.  Processing
+> RECALC before GET_NESTED_STATE_PAGES would fix restore but not the
+> filter-change case, and would alter the shared x86 request order.
+>
+> VMX has an analogous issue (RDPMC exiting written to the loaded vmcs02);
+> it will be addressed separately.
+>
+> Tested with a KVM selftests-style reproducer: the spurious MSR exits
+> disappear with this fix.
+>
+> Fixes: 5a1a726e68ff256f ("KVM: x86: Use KVM_REQ_RECALC_INTERCEPTS to reac=
+t to CPUID updates")
+> Signed-off-by: Wenxin Fu <fuwenxin@linux.alibaba.com>
 > ---
-> This depends on the KVM series linked above, which makes KVM offer the
-> capability to L1; without it the new property stays off.  It is meant
-> for the next development cycle, and I am happy to resend once the KVM
-> part is merged.
+>  arch/x86/kvm/svm/nested.c | 2 +-
+>  arch/x86/kvm/svm/svm.c    | 7 +++++++
+>  arch/x86/kvm/svm/svm.h    | 1 +
+>  3 files changed, 9 insertions(+), 1 deletion(-)
 >
-> Named CPU models are not changed.  The current versions of
-> SapphireRapids, GraniteRapids, SierraForest, ClearwaterForest and
-> DiamondRapids combine vmx-mbec with cet-ss, so they would need new
-> versions with vmx-ept-sss; I can send that as a follow-up once the KVM
-> part is merged.
->
-> Tested on an Intel Core i7-13700K with the KVM series, on top of QEMU
-> v11.2.0-rc3.  "-cpu host" reports vmx-ept-sss=on, "-cpu
-> host,cet-ss=off" reports it off, and Windows 11 with VBS and HVCI boots
-> with MBEC exposed to L1.  With QEMU 11.1.4, which drops the bit, the
-> same guest fails to boot on the patched kernel.
-> ---
->  target/i386/cpu.c | 6 +++++-
->  target/i386/cpu.h | 1 +
->  2 files changed, 6 insertions(+), 1 deletion(-)
->
-> diff --git a/target/i386/cpu.c b/target/i386/cpu.c
-> index 40974bee26..ecec5c72d0 100644
-> --- a/target/i386/cpu.c
-> +++ b/target/i386/cpu.c
-> @@ -1753,7 +1753,7 @@ FeatureWordInfo feature_word_info[FEATURE_WORDS] = {
->              NULL, NULL, NULL, NULL,
->              NULL, NULL, NULL, NULL,
->              "vmx-ept-2mb", "vmx-ept-1gb", NULL, NULL,
-> -            "vmx-invept", "vmx-eptad", "vmx-ept-advanced-exitinfo", NULL,
-> +            "vmx-invept", "vmx-eptad", "vmx-ept-advanced-exitinfo", "vmx-ept-sss",
->              NULL, "vmx-invept-single-context", "vmx-invept-all-context", NULL,
->              NULL, NULL, NULL, NULL,
->              "vmx-invvpid", NULL, NULL, NULL,
-> @@ -2051,6 +2051,10 @@ static FeatureDep feature_dependencies[] = {
->          .from = { FEAT_7_1_EAX,             CPUID_7_1_EAX_FRED },
->          .to = { FEAT_VMX_ENTRY_CTLS,        VMX_VM_ENTRY_LOAD_IA32_FRED },
->      },
-> +    {
-> +        .from = { FEAT_7_0_ECX,             CPUID_7_0_ECX_CET_SHSTK },
-> +        .to = { FEAT_VMX_EPT_VPID_CAPS,     MSR_VMX_EPT_SSS },
-> +    },
->  };
->  
->  typedef struct X86RegisterInfo32 {
-> diff --git a/target/i386/cpu.h b/target/i386/cpu.h
-> index 3945e90371..03d8971691 100644
-> --- a/target/i386/cpu.h
-> +++ b/target/i386/cpu.h
-> @@ -1374,6 +1374,7 @@ uint64_t x86_cpu_get_supported_feature_word(X86CPU *cpu, FeatureWord w);
->  #define MSR_VMX_EPT_INVEPT                           (1ULL << 20)
->  #define MSR_VMX_EPT_AD_BITS                          (1ULL << 21)
->  #define MSR_VMX_EPT_ADVANCED_VMEXIT_INFO             (1ULL << 22)
-> +#define MSR_VMX_EPT_SSS                              (1ULL << 23)
->  #define MSR_VMX_EPT_INVEPT_SINGLE_CONTEXT            (1ULL << 25)
->  #define MSR_VMX_EPT_INVEPT_ALL_CONTEXT               (1ULL << 26)
->  #define MSR_VMX_EPT_INVVPID                          (1ULL << 32)
->
-> ---
-> base-commit: f210851c088e477e9b79fa906b60c4f15a8bb011
-> change-id: 20261204-vmx-ept-sss-4e18f9926836
->
-> Best regards,
-> -- 
-> Dennis Reußwig <dennis@reusswig.codes>
+> diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
+> index 07554089ec05b..d83a49cfc86a7 100644
+> --- a/arch/x86/kvm/svm/nested.c
+> +++ b/arch/x86/kvm/svm/nested.c
+> @@ -292,7 +292,7 @@ int __init nested_svm_init_msrpm_merge_offsets(void)
+>   * is optimized in that it only merges the parts where KVM MSR permissio=
+n bitmap
+>   * may contain zero bits.
+>   */
+> -static bool nested_svm_merge_msrpm(struct kvm_vcpu *vcpu)
+> +bool nested_svm_merge_msrpm(struct kvm_vcpu *vcpu)
+>  {
+>         struct vcpu_svm *svm =3D to_svm(vcpu);
+>         nsvm_msrpm_merge_t *msrpm02 =3D svm->nested.msrpm;
+> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+> index 2dd05cd6b7571..1803736d4edcd 100644
+> --- a/arch/x86/kvm/svm/svm.c
+> +++ b/arch/x86/kvm/svm/svm.c
+> @@ -1133,6 +1133,13 @@ static void svm_recalc_intercepts(struct kvm_vcpu =
+*vcpu)
+>  {
+>         svm_recalc_instruction_intercepts(vcpu);
+>         svm_recalc_msr_intercepts(vcpu);
+> +
+> +       /*
+> +        * Re-merge L2's MSRPM if it was built before this recalc, e.g. t=
+he
+> +        * deferred recalc processed after KVM_SET_NESTED_STATE on restor=
+e.
+> +        */
+> +       if (is_guest_mode(vcpu) && nested_svm_merge_msrpm(vcpu))
 
+Can nested_svm_merge_msrpm() ever legitimately fail here? I don't
+think so, and I don't think we should just ignore an unexpected
+failure?
+
+> +               vmcb_mark_dirty(to_svm(vcpu)->vmcb, VMCB_PERM_MAP);
+
+It's probably better to move the dirtying into nested_svm_merge_msrpm().
+
+>  }
+>
+>  static void init_vmcb(struct kvm_vcpu *vcpu, bool init_event)
+> diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
+> index cd3242811e430..24a699be38935 100644
+> --- a/arch/x86/kvm/svm/svm.h
+> +++ b/arch/x86/kvm/svm/svm.h
+> @@ -547,6 +547,7 @@ static inline bool vmcb12_is_intercept(struct vmcb_ct=
+rl_area_cached *control, u3
+>  }
+>
+>  void nested_vmcb02_recalc_intercepts(struct vcpu_svm *svm);
+> +bool nested_svm_merge_msrpm(struct kvm_vcpu *vcpu);
+>
+>  static inline void svm_mark_intercepts_dirty(struct vcpu_svm *svm)
+>  {
+> --
+> 2.43.7
+>
+>
