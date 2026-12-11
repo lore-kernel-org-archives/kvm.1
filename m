@@ -1,105 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.31
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797003423;
-	b=4jesosRKbKyvM3EkrHrfUlUJch28TJppiHawoasg1teM5CKjqPS/PjN1luDxzp5KshvY
-	 wtOYQSvgCmmUGVP2vc35LmZQMmaQoyEbLgP0x/UcEQ0L0V5AsGRmIxZaJjr0HhSo3yuCJ
-	 HJVjIRpwtXTAGbmLd1A4IDdWiiSddbXlNwYek7t72PO+o0e5Y10mschhwSx9jYLu1b/0P
-	 YPq5ogTYGCnZh7UJ+aw62rE39wkIvt0L+GyaWaMmBzhSI8jhUfaaTkosVK5DXWTmtr3Rv
-	 Y1RvDw+WkkRIbJSK7R8lPKfibEV/Cfq6myABfHdR7FEXO0+7F27k6CQUaVKKVKm0fGw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003423;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3GKLPGbkoAADe2dlZQkn30+CuOhrQrs8anZfUz06g1g=;
-	b=weOCyti9i1N5vNLPXa0g2vPd5s1Wa//Aw0kmHkrbr9RbjsmN9ZkNU6FedHPdxPCjmBse
-	 xiw0VdO7curvu7VLwUyj+MlduKIAUC/D/sfVWEG0yVi9HNYoai5C7gfoMoteRMgy7YLkK
-	 bMagWeuWdjITUBng4hz5/DyaQETvkKULvH37FbO0nJTSvE2PmeKEoFQOVfjp7a7K1W4F0
-	 +ngUD88pUgQeWM9543QCCBeFn8JXtt2F9qAPWAVLZUeRTqQyoBF9QI63gPSFXXAbA9F6U
-	 GnMvyLxBDsHWwqKSuLQ37oRHb5sOp8+YFuWPJyDfzBtD+RsN1OtjOiaw4KmnpEVZKZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JTIeo9ND;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.31
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010031.outbound.protection.outlook.com [52.101.201.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.83
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797004218;
+	b=rvZFBGbrai4FxlfQdcs/Y63CYxN+2jnelWAjGkOG7lhTqRmA89gyw0Iee4EG8qWCKOg6
+	 azq9TI0tTUYWmvhGSTXhmtA6BudM88SRKQMgz5gdRNZRbWI0MW1ri9nStlNJ4P2W+N8Ww
+	 JWh/1voQAmJbISUq/6TY0frucHrL4dVvcxJb0eZdv5ePKXBloTrguRUwRMMfbiZWltlIW
+	 X1WAaoMhaIrbAp54VGLEfLkOz892fd/DIHPR+UccIqYKXmj3l5mD2uNrKk7GR6M/vRQMk
+	 qFRKsfF3s3GmNrQfFhGHocstqfu2qOA5jJLQFks5YmTq5F13+6B/PnxUMiU95OtbQtQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004218;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=n0yajvXgRn4IP0MHIyMvTr+0NJ2ScwJZxGhXf0wHS+0=;
+	b=sWurhdlQcmet1J1qUrk73QeAOQr5XB5is/mOeqeNHZrTCDE0mUIqlbjAas6rfTUxRQj/
+	 drGVtN1Ng6SNDvhFKgqzyOYJBOK/lX7NyfGOMVam1jLLIRBFkrl+nXdLBtoukFiF7KwbC
+	 OgAwTGndZ+qHEmmeL6vzgFGTBp2VtcDwm3tGq+i9Hp1IafNb/IB03HpMmBs4nIkOTUmuO
+	 TZzrOIgE/D0EP/K5TVZKqjVSn4hnHH7tL1uKh8eKXqNrUGBWzTKtetgvG1mh74c+T8lTg
+	 a5bU8w16oHB72sgJoHQKsmguFyvW9hAemNsNSUwvlCb30K+x1Oyhu+Pxkk08nvtHcuQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kv0dKnek;
+	arc=none smtp.remote-ip=91.218.175.83
+Received: from mta0.migadu.com (out-83.mta0.migadu.com [91.218.175.83])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCF0606A338;
-	Fri, 11 Dec 2026 15:37:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFCF0606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A011D606A31D
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 15:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A011D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JTIeo9ND
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EybhEqbHADGgPBIi0UUv9g5MSrQrA6KDzppxnYwqaAEzbmPKm/mHOdKUPeejvDVTfBZ8fK3cAzwqu2Z3Gtw88uHdEOQu4qpeVqqVlQLajIGhHzuEjaqOSDVVZqMuvCFLCwXf7KjKKkvWeu2eDhE9StY49+quc8E5/99mYLxa3tfEXRdT68yqaQK/1aqKPy6QrH5ws9uiiWK3NyamKbvm6JnWfMbpsVHZJi6Mh1tsOn+ovxtW8Zz4jg+7hQj73WnbM2YjIjwdeCugG59J7TEYaVVGmRdULwUZ8ha1QBaUEEdBGaV4WuZOwAkvludjsFbnoVwR879SM7iESJvnUV7q1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3GKLPGbkoAADe2dlZQkn30+CuOhrQrs8anZfUz06g1g=;
- b=sfRTg09w2mjneRsJPycFD0KvD+i2URSX2se3Gn6Ay5co6CI+kAXD2dMNVytrBIOt8z7yEHp6Igs3z4GP0hvCh0vzRh5ZUGSEF8Lzgj8uR9iIGIR1Nn3yLgB4HBIVPPL+XON4IM1AO8h1cvgt+/4i5tlT8irHhwxWhB1CE5HJ605REgOw1fpCg2S66SpN3J/R4UP0cdfhJZa6ESl96hsylyy33ykMS8gsXED6ZB2NkKMlnB1baSsONL6mQYizqIVx2jBHuA3ptaEY5hcPzHdmym+YPWiJNJmjMDy5TLmIpOfSuSGL6B5oACcDvoULEqt4xG0SnJmw859Qny1tWTUQXw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3GKLPGbkoAADe2dlZQkn30+CuOhrQrs8anZfUz06g1g=;
- b=JTIeo9NDicWKt6e55Hf/IPODERSZ7/omDped7Zjn+GLk8WBdmEF3Ygl4dtutygvVSUZLdxGXuDfYuaW7gLoC5NLizptxSiQ6fRYAgoYB6PIogCCEWcTt59z/yPH39lOEPHVedqg198QkGupbonzOxQD5JuPZVAzcci9/dfXIEFrO3Ux1uUmqUXfHAlmR7bMov6b/4UMjP1mQPBBGQtCfKV3IaHHmL8FPeuGEHiF6Zsa596ZPzjWhGomn/lPjW+D2Hj2vuX2PtQ9oI6bT84MzYynK1N6p2XqQYg9H7tWdECN0FWmtZRxcUbpqAduRYr3Oe8Q0w+mGpvmqafNz3P9Q0Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by MW5PR12MB5623.namprd12.prod.outlook.com
- (2603:10b6:303:199::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.17; Fri, 11 Dec
- 2026 15:36:57 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.015; Fri, 11 Dec 2026
- 15:36:57 +0000
-Date: Fri, 11 Dec 2026 11:36:55 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
-	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
-	Jiri Pirko <jiri@nvidia.com>, patches@lists.linux.dev,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm v2 4/4] attestation: Move AMD SEV Guest tsm_report
- driver
-Message-ID: <20261211153655.GA3036521@nvidia.com>
-References: <4-v2-f24a29e72636+3bb3-att_start_jgg@nvidia.com>
- <ccee4c03-1a07-49bd-934f-fe75bf35b9cb@amd.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ccee4c03-1a07-49bd-934f-fe75bf35b9cb@amd.com>
-X-ClientProxiedBy: YT4PR01CA0401.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:108::25) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kv0dKnek
+X-Envelope-To: kvm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=XlbBiZAMSqzKDmTjfeYHlQHQTu4mNlCK974j+OyiqMs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797004215; v=1; x=1797609015;
+ b=kv0dKnekWCqSiiS3HyBBDj/GfLRsNw7y6ZUrNNQbLkq0EnkLZ5Hlb0Zdi4baYH19jOK4NQCr
+ JjMcnwUbHeLxupW6GUUkb8SwnwkoYKaA5YCcq5lBwGaVkbPRCZn1OMOGZDUQrOZ6Cngk188eztZ
+ TzhQ2mKIr3G+EE1LHJnMGMGw=
+X-Envelope-To: kvm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 99af0f483c3f7c93;
+	Fri, 11 Dec 2026 15:50:14 +0000
+X-Mizu-Trace-ID: 99af0f483c3f7c93
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 15:50:14 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Prabhakar Reddy K <k.prabhakarr84@gmail.com>,
+ "Michael S . Tsirkin" <mst@redhat.com>, Jason Wang <jasowang@gmail.com>,
+ =?ISO-8859-1?Q?Eugenio_P=E9rez?= <eperezma@redhat.com>
+CC: Jiaming Fan <fan.jiaming@hotmail.com>, kvm@vger.kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
+ syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v4=5D_vhost=5Ftask=3A_don=27t_wait_?=
+ =?US-ASCII?Q?for_frozen_worker_in_vhost=5Ftask=5Fstop=28=29?=
+In-Reply-To: <20261211093639.74817-1-K.Prabhakarr84@gmail.com>
+References: <20261211093639.74817-1-K.Prabhakarr84@gmail.com>
+Message-ID: <450319E0-E927-4883-A01F-125079C407DF@linux.dev>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -109,148 +70,232 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|MW5PR12MB5623:EE_
-X-MS-Office365-Filtering-Correlation-Id: a93cfa67-815d-4bb5-3429-08df579c96f3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|18002099003|22082099003|10067099003|261021123027099003|261009223027099003|261026121527099003|261022113327099003|261022075727099003|261022115727099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	EpyNEDC5ftG8tJ8olcbed8nARM9TNLvWeiAOv7BuS/XIxIc6RkRY7LVFqfnE8dPwHwY9FIw5W2rSSLTtovbYt2OKclXTyNrFGRI0iNzCV1fpJwTeL/lEc2AeRn/qeAYTZmFNm+NuRhCd7u6dVfKuuDfJkPToFRVIFdKPsuGp7/ujpPv47CGkg+I0RKoSyC6eawuFSU1AiI9kaCSHealgc3WUr2LJ0VQ+WORKxFF2dZp4vRKBTxS/4ZkhMfToyNgUfvJhYfEMUij6bQHfjVY0amm2xz9YuC3w0yjxKUl4ZaRkGAC74iPj4JjAJOCx7Un6zjpVmhMGHN46fTYsrtkwVfHK1m7wRxY6B8K+SYjH26exaM0nEQ9Bc6rkwmjQ7WCVH8qCrh4C+hEfBaF/MJzwthvoNjetJzaeaIG1U0iiTvRFxLraZ6+7Js1Qe2UElXMgy/mQppa+h+RQCwA65J0auw8QAs6jlDZomGPrIZxpIVbYSRPF8ma/jgjmmWGljPKXLnxpR4t96WyFxtb911LXIt3Ehr6JGM2sL8xCKUOfUp331jG9Wy2mQq4aUpg2YptO3VE7BckaCJwsnuMIRXM9YqbwYzGnZYnFiUyS3C8R+fTPtF4Ho0RkRAsUaJ9lk5e1iL7Pe/2c9eYVnlWwIfPqn23BJSonHUGn7ioPoSVvmzA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(261021123027099003)(261009223027099003)(261026121527099003)(261022113327099003)(261022075727099003)(261022115727099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Op820anbvRmb8l8MTl/Wqzf7Zvf3+deGgDq3B1CgLM/3aTFFcDo7tvZQVymE?=
- =?us-ascii?Q?UJgumAurQ19RqHsooz2F8aW8ef2apx7p6d8CZXGEffvOkz5r5/CyNfm1XPza?=
- =?us-ascii?Q?GjMxbdK/jx3YXA48pPVqnn+uKKaxu56nwphxjoUKDQLcR39fbWqIYhzCOrEb?=
- =?us-ascii?Q?QCe2uNEN1ZgZn3dkbMYPhKYIZKUSNKN01nUncY76plRRnIou6UdKEfuY2iul?=
- =?us-ascii?Q?qbYI/JH5i+5Vnz4GRcPnJlUWkItCMxewfW8/w8ZAhhQd+CNmvTOZFCJCX+8B?=
- =?us-ascii?Q?weNglDM9Fpw019QR0sth9SHM8I0f8JdHHeTJHENW10QDu6xrBwakJO8nRjhz?=
- =?us-ascii?Q?jBd9LnO8aC6aUYlIBHWdUvB4bkP94+V79KVB6CfN+R3RTLprjrcQm8Km2wEG?=
- =?us-ascii?Q?LcrNr+hQir+SMmc5ctX0OH8i2Mp5MSnIyb7QscpWb5WwNqiBmyIZSONgILbz?=
- =?us-ascii?Q?HAeOeX1y4RIEZ8Soc1B8zpREp+yZfUb9r3+TC5tzFJdtvS5ty1mzJxWKCyJM?=
- =?us-ascii?Q?VenrWnj6FcjFd04Bbs46KeA0ecmD7p/9TPhML9vua9IMrZqDA132Rhcop0sG?=
- =?us-ascii?Q?otKu2asQaiHj2IbixPv22cTD27CR8vbTOtaiX7mLP/VPnGUFyJzcoszoayn3?=
- =?us-ascii?Q?ANRQdf78oD06CjkKHzfHv6cycTyq5VaZ/yIR3yCFtI4D2Hy8sJq9PdXY/+wT?=
- =?us-ascii?Q?n+n1X17PENjA1gkUI92n3dhqsVDWtrhj2wwP/m5Dry8rhO/IHuri4o85w+He?=
- =?us-ascii?Q?J1n4CJh6ERA9aYoM4skaJb5QN0PR2NTf7En0XkBBPksvc7ZfHPII9SdQQKW+?=
- =?us-ascii?Q?/it86BdifI6l3AguTm2IIgEds1tYKoAM8IZthYRSrVHHJe3h4Yw59uhsWvfr?=
- =?us-ascii?Q?BWu4xhhKYtdGGMzV13KywbNRrsa2S9xsNnuBaapIgAFDwCY4338OLy40qvfo?=
- =?us-ascii?Q?J13cPJVAcj0a7VWY5ZfYLzsHoVqqkaHst2y70G7JrNrbYW0g/VwGcjGjdCYn?=
- =?us-ascii?Q?ukxPrycFeZTfSlXYLGlEH1Zui7dpxiZxlNlzWwqZdKlUPbZjgS4XVO3GO84Q?=
- =?us-ascii?Q?1UU8HMIWP1chyQtN7YaqHpwIdRZt1yqoA5aAlk/h7fTm/QGs+2qVOIQLIYSI?=
- =?us-ascii?Q?La2G9dr69VusgFUzv1DGFZ8ugzwrCDPBAD2PbHfsokceUqWtKCHuuqOyn5cM?=
- =?us-ascii?Q?udzfrQi2ZChvqjBKM8DVhrl1B1DAz18fq6WbqIxBKAWBGP3gg6Il8P18RTuK?=
- =?us-ascii?Q?ia8VwBsAlR7uzzCj+dRfoPhuWkAe+23+QPTnXLT0t/iALojd56w0KnrOUo04?=
- =?us-ascii?Q?zbvoYwTIr8PIsiL8VaohjarwYwPFhIVp+shLqS2cDHyzT+FTrGLJbLGKc8nj?=
- =?us-ascii?Q?AFnGiOmOGL1vVBAAggsQT7NMCNghU8dEYqHT8xqmzkUjjT3WJ/66gKtzwOGS?=
- =?us-ascii?Q?9ia7P/22NzROcD39+2q0wnzJL4/HlvtA35Mkdmf2v4reRrjd5eIXyYKMu3N1?=
- =?us-ascii?Q?pKWByZmTYs6n6YIezZRFfTV23B4q90tbBLJuFnoG7smbqIuToqAfPhbWY0Vf?=
- =?us-ascii?Q?SSe1ztNQih1vq9M4+OQnPCWsKstIz5UdvHwu7tjYalrzWZfeY/jjEnfiZqDA?=
- =?us-ascii?Q?vbbjbgCYgU/SycZQxlgw8IQ2SiJ8yUw6HsLhyVru7PpUTBTcQ1IZmckBn7bE?=
- =?us-ascii?Q?p7zuxKRZDRYBOrcrkAX6/vzZHz81JtfVJETDhxHydISm0wbP?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a93cfa67-815d-4bb5-3429-08df579c96f3
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 15:36:56.9930
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +fg7Nnw7VJ7O9D4m2ncG+mtjJrDfQr96P+iIjf0qEckpxQqeCgNdm/AqAAiUtYbN
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW5PR12MB5623
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 01:27:10PM +1100, Alexey Kardashevskiy wrote:
-> On 10/12/26 07:29, Jason Gunthorpe wrote:
-> > sev-guest.c is the driver for the Root of Trust inside the PSP accessed
-> > by confidential VMs.
-> > 
-> > It supports a direct access path and one that first goes through the
-> > Secure VM Service Module (SVSM) running at VM Privilege Level 0 (VMPL0).
-> > This allows the SVSM to mix its own data into the challenge, for instance
-> > to bind the vTPM's EK. It also supports both a new and an old report
-> > format.
-> > 
-> > Move it into drivers/attestation/amd/sev-guest.c.
-> > 
-> > Module autoloading still uses the platform_driver created by the arch
-> > code.
-> > 
-> > The module name is left unchanged because of the MODULE_PARAM
-> > vmpck_id. Hopefully this can be removed later so the module name can be
-> > consistent. See:
-> >   https://lore.kernel.org/r/bedfbb77-f133-4321-b697-b18ea0286fea@amd.com
-> > 
-> > Cc: Tom Lendacky <thomas.lendacky@amd.com>~
-> > Reviewed-by: Jiri Pirko <jiri@nvidia.com>
-> > Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
-> > ---
-> >   drivers/attestation/Kconfig                       |  1 +
-> >   drivers/attestation/Makefile                      |  1 +
-> >   drivers/attestation/amd/Kconfig                   | 15 +++++++++++++++
-> >   drivers/attestation/amd/Makefile                  |  2 ++
-> >   .../sev-guest => attestation/amd}/sev-guest.c     |  2 +-
+On 11 December 2026 09:36:39 GMT, Prabhakar Reddy K
+<k.prabhakarr84@gmail.com> wrote:
+>vhost_task_stop() currently waits for the worker thread to exit by calling
+>wait_for_completion(&vtsk->exited). However, vhost_task workers run as
+>PF_USER_WORKER threads and call get_signal() when a signal or freeze
+>request is pending.
+>
+>This causes an indefinite hang in the following scenario:
+>1. A process holding a vhost_task worker (for example, KVM's
+>   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
+>   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
+>2. Another unfrozen process closes the last reference to the VM/device and
+>   calls vhost_task_stop().
+>3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
+>   get_signal() immediately loops back into the freeze/stop trap without
+>   returning to vhost_task_fn().
+>4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
+>   forever in D state.
+>
+>Fix this strictly in the signal_pending() slow path by adding
+>VHOST_TASK_FLAGS_IN_SIGNAL (serialized under the existing exit_mutex) and
+>reference-counting struct vhost_task with refcount_t (similar to commit
+>360395e8dbf9 ("io_uring/sqpoll: don't wait for the thread to exit")):
+>
+>- Initialize vtsk->refcnt to 2 in vhost_task_create() (one reference for
+>  vhost_task_stop() and one for vhost_task_fn()), releasing vtsk->task
+>  and freeing vtsk via vhost_task_put() only when the last reference is
+>  dropped.
+>- Before entering get_signal(), vhost_task_fn() acquires exit_mutex. If
+>  VHOST_TASK_FLAGS_STOP is already set, it breaks out without entering
+>  get_signal(); otherwise it sets VHOST_TASK_FLAGS_IN_SIGNAL and unlocks.
+>- When get_signal() returns (after thaw, SIGCONT, or SIGKILL),
+>  vhost_task_fn() re-acquires exit_mutex, clears
+>  VHOST_TASK_FLAGS_IN_SIGNAL, and checks VHOST_TASK_FLAGS_STOP. If a
+>  fatal signal was received and STOP is not set, it marks
+>  VHOST_TASK_FLAGS_KILLED and invokes handle_sigkill(). If either fatal
+>  or STOP is set, it breaks out, calls complete(&vtsk->exited), drops its
+>  reference via vhost_task_put(), and calls do_exit(0) without touching
+>  vtsk->data again.
+>- In vhost_task_stop(), while holding exit_mutex, check
+>  VHOST_TASK_FLAGS_IN_SIGNAL. If set, set VHOST_TASK_FLAGS_STOP, skip
+>  wake-up and wait_for_completion(&vtsk->exited), and drop its reference
+>  via vhost_task_put() after unlocking exit_mutex.
+>
+>Keeping a reference on both sides across mutex_unlock(&vtsk->exit_mutex)
+>and complete()/wait_for_completion() prevents a use-after-free if the
+>worker wakes from get_signal(), contends on exit_mutex, and exits while
+>vhost_task_stop() is still finishing __mutex_unlock_slowpath(). The
+>!signal_pending() hot path remains completely untouched.
+>
+>Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+>Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
+>Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
+>Suggested-by: Jiaming Fan <fan.jiaming@hotmail.com>
+
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+
+
+>Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+>---
+>Changes in v4:
+>- Rebase onto latest master (resolving context conflict with
+>  resume_user_mode_work()).
+>- Clarify exit_mutex comment to describe IN_SIGNAL as a state rather
+>  than a call (Bradley Morgan).
+>- Update comment in if (fatal && !stopped) to explain that !stopped
+>  prevents touching freed vtsk->data after an early vhost_task_stop()
+>  return (Bradley Morgan).
+>- Add Suggested-by tag for Jiaming Fan and reference commit 360395e8dbf9.
+>
+>Changes in v3:
+>- Add refcount_t refcnt (initialized to 2) and vhost_task_put() so struct
+>  vhost_task stays alive until both vhost_task_stop() and vhost_task_fn()
+>  finish mutex_unlock(&vtsk->exit_mutex), fixing a use-after-free in
+>  __mutex_unlock_slowpath() when the resuming worker contends on exit_mutex.
+>- Verified with KASAN + Lockdep across cgroup v1/v2 freezer, SIGSTOP/SIGCONT,
+>  SIGSTOP/SIGKILL, ptrace, multi-CPU unlock contention races, and the syzbot
+>  reproducer.
+>
+>Changes in v2:
+>- Avoid locking exit_mutex on the !signal_pending() hot path by tracking
+>  VHOST_TASK_FLAGS_IN_SIGNAL strictly around get_signal().
+> kernel/vhost_task.c | 68 +++++++++++++++++++++++++++++++++------------
+> 1 file changed, 50 insertions(+), 18 deletions(-)
+>
+>diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
+>index f63ac0052..83748a429 100644
+>--- a/kernel/vhost_task.c
+>+++ b/kernel/vhost_task.c
+>@@ -4,6 +4,7 @@
+>  */
+> #include <linux/slab.h>
+> #include <linux/completion.h>
+>+#include <linux/refcount.h>
+> #include <linux/sched/task.h>
+> #include <linux/sched/vhost_task.h>
+> #include <linux/resume_user_mode.h>
+>@@ -12,6 +13,7 @@
+> enum vhost_task_flags {
+> 	VHOST_TASK_FLAGS_STOP,
+> 	VHOST_TASK_FLAGS_KILLED,
+>+	VHOST_TASK_FLAGS_IN_SIGNAL,
+> };
 > 
+> struct vhost_task {
+>@@ -21,10 +23,19 @@ struct vhost_task {
+> 	struct completion exited;
+> 	unsigned long flags;
+> 	struct task_struct *task;
+>-	/* serialize SIGKILL and vhost_task_stop calls */
+>+	/* serialize SIGKILL and vhost_task_stop, and guard IN_SIGNAL */
+> 	struct mutex exit_mutex;
+>+	refcount_t refcnt;
+> };
 > 
-> There are also going to be TSM drivers for host and guest which I keep for now in host/guest folders in my working tree:
+>+static void vhost_task_put(struct vhost_task *vtsk)
+>+{
+>+	if (refcount_dec_and_test(&vtsk->refcnt)) {
+>+		put_task_struct(vtsk->task);
+>+		kfree(vtsk);
+>+	}
+>+}
+>+
+> static int vhost_task_fn(void *data)
+> {
+> 	struct vhost_task *vtsk = data;
+>@@ -42,8 +53,33 @@ static int vhost_task_fn(void *data)
+> 
+> 		if (signal_pending(current)) {
+> 			struct ksignal ksig;
+>+			bool stopped, fatal;
+>+
+>+			mutex_lock(&vtsk->exit_mutex);
+>+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>+			if (!stopped)
+>+				set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+>+			mutex_unlock(&vtsk->exit_mutex);
+>+			if (stopped)
+>+				break;
+> 
+>-			if (get_signal(&ksig))
+>+			fatal = get_signal(&ksig);
+>+
+>+			mutex_lock(&vtsk->exit_mutex);
+>+			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+>+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>+			if (fatal && !stopped) {
+>+				/*
+>+				 * STOP wins over SIGKILL here, and it has to.
+>+				 * vhost_task_stop() may already have returned
+>+				 * and the caller may have freed vtsk->data, so
+>+				 * it must not be touched after this point.
+>+				 */
+>+				set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
+>+				vtsk->handle_sigkill(vtsk->data);
+>+			}
+>+			mutex_unlock(&vtsk->exit_mutex);
+>+			if (fatal || stopped)
+> 				break;
+> 		}
+> 
+>@@ -60,18 +96,8 @@ static int vhost_task_fn(void *data)
+> 			schedule();
+> 	}
+> 
+>-	mutex_lock(&vtsk->exit_mutex);
+>-	/*
+>-	 * If a vhost_task_stop and SIGKILL race, we can ignore the SIGKILL.
+>-	 * When the vhost layer has called vhost_task_stop it's already stopped
+>-	 * new work and flushed.
+>-	 */
+>-	if (!test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
+>-		set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
+>-		vtsk->handle_sigkill(vtsk->data);
+>-	}
+>-	mutex_unlock(&vtsk->exit_mutex);
+> 	complete(&vtsk->exited);
+>+	vhost_task_put(vtsk);
+> 
+> 	do_exit(0);
+> }
+>@@ -97,20 +123,25 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
+>  */
+> void vhost_task_stop(struct vhost_task *vtsk)
+> {
+>+	bool in_signal;
+>+
+> 	mutex_lock(&vtsk->exit_mutex);
+>+	in_signal = test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+> 	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
+> 		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>-		vhost_task_wake(vtsk);
+>+		if (!in_signal)
+>+			vhost_task_wake(vtsk);
+> 	}
+> 	mutex_unlock(&vtsk->exit_mutex);
+> 
+> 	/*
+> 	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
+>-	 * freeing it below.
+>+	 * returning, unless it is blocked in get_signal() (e.g. frozen or
+>+	 * stopped), in which case it will drop its ref and exit upon resuming.
+> 	 */
+>-	wait_for_completion(&vtsk->exited);
+>-	put_task_struct(vtsk->task);
+>-	kfree(vtsk);
+>+	if (!in_signal)
+>+		wait_for_completion(&vtsk->exited);
+>+	vhost_task_put(vtsk);
+> }
+> EXPORT_SYMBOL_GPL(vhost_task_stop);
+> 
+>@@ -145,6 +176,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
+> 		return ERR_PTR(-ENOMEM);
+> 	init_completion(&vtsk->exited);
+> 	mutex_init(&vtsk->exit_mutex);
+>+	refcount_set(&vtsk->refcnt, 2);
+> 	vtsk->data = arg;
+> 	vtsk->fn = fn;
+> 	vtsk->handle_sigkill = handle_sigkill;
+>
+>base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+>
 
-> ./amd/Makefile
-> ./amd/Kconfig
-> ./amd/sev-guest.c
-> ./amd/guest
-> ./amd/guest/Makefile
-> ./amd/guest/tio.c
-> ./amd/guest/Kconfig
-
-I would just call this amd/sev-guest-tio.c, or guest-spdm is probably
-more consistent with other arches?
-
-Fundamentally it is the guest spdm driver for attestation subsystem
-connected to AMD's VMM interface (which I have yet to see a spec for?)
-
-I didn't think we needed further subdirs for such few files?
-
-> ./amd/host
-> ./amd/host/sev-dev-tio.h
-> ./amd/host/sev-dev-tio-dbg.h
-> ./amd/host/Makefile
-> ./amd/host/sev-dev-tio.c
-> ./amd/host/Kconfig
-> ./amd/host/sev-dev-tsm.c
-
-dev-tsm should be moved to someplace else eventualyl
-
-So this could just be amd/sev-host-spdm.c?
-
-Does it need another file for dbg? Maybe that is tsm-dbg not spdm-dbg?
-
-> and now sev-guest.c sticks out in the root of all amd stuff, looks a bit weird to me.
-
-It does, so we should decide if we want the sub directories or not
-right now
-
-I had guessed we'd do
-
-amd/sev-guest.c        # VM token
-amd/sev-guest-spdm.c   # Created by TSM connect for TIO
-amd/sev-host-spdm.c    # Created by TSM connect for TIO
-
-Then imagine:
-drivers/firmware/tsm/amd/sev-guest.c 
-drivers/firmware/tsm/amd/sev-host.c
-
-For the TSM driver part.
-
-ARM would be something like:
-arm/cca-guest.c      # VM token
-arm/cca-host-spdm.c  # RMIs for PDEVICE for SPDM
-arm/cca-guest-spdm.c # RSIs and RHIs for TIO
-arm/firme.c          # Baremetal token
-
-It is not so many files so I didn't think we needed more dirs?
-
-Thanks,
-Jason
+--- Thanks!
