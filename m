@@ -1,111 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006110;
-	b=X0zlXDJ/0cIhBeqvtcUUhnF1herbD4LrNnWJdF5ReBqJIvrx4yBMHC61bv3vTXfCKSXI
-	 YA0pMG7rjER9WB7ZeKJhEGzS2TV5/ScFNdhOXxInDD6gby6HxvkMNfYET36gNwVXKK2hD
-	 EyZ4mT0N73+2WghVsrntcnYHKctLL7lIILwRjWHuwXfjPnqICaJR3GvRSeUFr5wLZXW4j
-	 4WigHF5yYy5rXA/90r0lHCvhYcPs6akgplY/M4ZFT8nrRm/1p0Fxgh2uaxstmrTBcBVaE
-	 szbuQYde+Hgr/xdp8jKmsyeZyytgJUjJwMcfWpqLF6OdWcjFqVRWbjeTKxuFcANiCxQ==
+	t=1797007102;
+	b=jG6fB53fQumLz+ub0QZXcibrdLIOQpe5ywdbWg0z2tn2Bctn2Ael/8nXLfL/47OieA9W
+	 jEekOHPrVJ+ePcKvgHkJEVN7UgLuminrYsdquqitg0luyL5enVxxndFDyMWhx90+7VinW
+	 +c+X0MudSbHtwew1AA/4fgcxQEpRYPh2r7XhVcv5Qp3f7CzsD9NkZsCol2YRJvTcyoK9J
+	 TnTkh31gMfCTrM/bPtkmhJhsRmRPxxP3d9cz9i/ie7dmZgwMAHNEIdHeqfbAhv3RIfpA/
+	 qz48Ru+kzrUihX9Sr+iJFOg28oq7stquZdUCKhuJ1XI/YEAJC+H1IAqJZuMchbZSGLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007102;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=3UcxnYCAgg+MOyXXNlexDOESDASOPHPRfxVxbqUkLP8=;
-	b=2qhXPLW+dkwCZ53gZMVnR6MMdOpM/DdRc4nkuhygTCrGcUe5lhv7/cNrvbB4GhIXrjBb
-	 5y01DcB6b4g5NY4lpGAKApnRMifybgvjlfS7Wt28QQDjgawrZPQKyqfBU541Xe1uGT7d5
-	 sGe3t0w4ZXJ0F6IdFgLvRZOOVmXuA2gJW4yug8HjZuHt3nhpALKCF3hoBgC+ZlayvI2V8
-	 3f1h9aRvowbhD4XU6PZYyfyP2DlmqO74uEb/SeRVffD/B9zexjkI9YW/hmhVoBxBW5Wjf
-	 x3jJIUsIPRXA1EgoyPbGKHGl9wh5VcC9mZ+E2Zxidv3RGJp/a6iMFWL0ttT29THOr9A==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=p7VuwrUaih9IfODKpAZNtJB3LGjrhIx9yymaE1cGXE0=;
+	b=QxdIQfAbLv688esTnoZprZJv+W4nuQ//aKJ4edlfcvJIwaAPh0mkMvQUnqO8SefleKtE
+	 uje1dnYO2NZXh07zDoleUg0MLKEmZIJZ0KWj8nvqIR058GaH+sJNqdZgwglVnZLOHuOAs
+	 NG3D0RHBM0pjtEGKi65gOW6iyUNr1IB2fBqlSUeFcqA0Q86GcB2TsGK2lFDucViMV3TDq
+	 gQLRXaQJ9yiQOsMnEYK3gfrfQDkjI526HsVbXuPLnGXafkYefXTZM/Nox4gs4yfnRTQ2g
+	 kYHU5jkEzBJBV48ONOTR3IsAkg51OmIksmbiOPFa5YrQch5uuot3uo9Hx5rpPi2K5+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g7UFRbCe;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oD86HquE;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC9D1606A327
-	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 16:21:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC9D1606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11EDC606A33E
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 16:38:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11EDC606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g7UFRbCe
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc1e18e2faso3025e9.1
-        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 08:21:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oD86HquE
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso11936715e9.0
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 08:38:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797006108; x=1797610908; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797007100; x=1797611900; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=3UcxnYCAgg+MOyXXNlexDOESDASOPHPRfxVxbqUkLP8=;
-        b=g7UFRbCev/8OYCLkYYD7eiPEWR+lEkeRx6329CTWtmmnznMkisVqDiJm+ZNTl1cJF9
-         xnBpWLdRSjDTFRLELlKGYecW/3B9JxLa+P431vAj+kKN/jmAoHanYqzI897Z9/LDKeuc
-         Vk/h+uXOrogcHdIEEEW+9pxLm/7HjX3lN9+3toVrpPkje9xNa4QBZVLyu5Xcq91C78ZD
-         nD1TypIXItSRsgMo+nWBoSfXc6CEfQDyX0dHzdPJkT2HZGfvgsMHEQ1Eqsu1sM+K4xAA
-         Hs1M6WuIU2Hdj3pes3XUlxmuHjY6qPpfgTT9X1LIHREOu5EMEuz3+FttIw3lMfNmPxxv
-         laVA==
+        bh=p7VuwrUaih9IfODKpAZNtJB3LGjrhIx9yymaE1cGXE0=;
+        b=oD86HquEdjsyvWfR/ZhqfV8Xwv3D/vuZHuLD4aOVkyrvAwI6rU4KQ1hxTGdVNSsbGU
+         pV0QToe6KD2spgNxRvdxwjsvQjS8OciOus2VB9m/wShTTnazhXXyDPvM3Rfi5HGfF56s
+         0ybROR84jZM7F1w+xKf/WTcjWZ9TYll5Nj7Nb52xfPR6H/DY3FcHcequzD7KjFIQFJWm
+         EWXlmUJ/c7kPFCWsbMc13Lj5snrTbuo0eeUD6fg7dXMVHJfDXH3Rz0kd/pH5yI6B7dj3
+         m80RoJugnk9luYhqLDbEx5gOraoAwGBL/qET5q/YPx0udIAADq+9LBINsjEndYG/x8jZ
+         EWfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006108; x=1797610908;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797007100; x=1797611900;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3UcxnYCAgg+MOyXXNlexDOESDASOPHPRfxVxbqUkLP8=;
-        b=Q5QfFAL97Htn3bqR0UUCrZSqZdDrG/EGkl9IAnEGYpPy3pNMt+djCxam+HAOrbNyqP
-         5oZX8mkpJsjTnK0+46FqdYOJcXIhtZgrGh35LJ2ogqI39QsMw3wF/jKgv4e5Ga58wnWC
-         3mJU9PUtq+mfNJW6/lKC2eLDfThqUpnOh1t3Z6ccPLsXVBK0nUWQU1mZubodFfz1YzA+
-         lReqJK6HzfV5PbB2Vm5cT/QEa4EoALLNyRq5zgintmx//FdNZPJEvbwPIkenznSDNsze
-         LqT9nSFBrdAR10MPgMKOpwCENZIeboST7WbeD5GLtglwiKhPu111ahqi1WGlfF4LkBLJ
-         il8g==
-X-Forwarded-Encrypted: i=1; AL+hErE+wfR+WFdhjeJZNX2x4FmkK6PmU4vb183wgSZ0aIxdhu8u4WRqa3kbVVqk0OEhGJIngVA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9WirJj84035g+HX2kLKtyooXFHAYr95frq8zxF4X/bth5Opif0
-	atX2Ar9oDzeBSjWQLec/UtQgOtYJbubCbzvC7cL6yqVhbQSDRcKgCCJjGm97BOC+xA==
-X-Gm-Gg: AZFdTZc1w5Rp8Ye7kfF//teMEuEQJQhPx6oN/ME+uGO5NIyKiB8TcFORZWdsn2L2aFm
-	Yy33SQAqciB0+Ai08wRfzx9CZY0VD9X/LxgPO9k8hiihChJElYQb12hT5QRJLjr0fz0ME3cXi7N
-	UmN7R1W9QFijqjKoL9eBbu+Pwjg+bQeNrpylq/bzJ1s1VznnURYb+wjDe0Gb4y7i0IeuU4NyE8M
-	wutlMMzCXtNBjXMaRe5u/23vmJ2bnCpcFBzw7+7phkmub6BMNdGygyUmlw/9gldqweFdhQbfPHp
-	xx6H4WVJH+zodnRbfrNty7ldKW4MxyCHzgWz0oDqcYA1mo4BeG2pOlki9MQ3/joTIOcitFKuTxn
-	pGf14AfJFIx18bKopK7V/QtrO7n1b1hL5kpfKjRBdkcJ0SMCKORnLQ+FQQFp8skhIefE6UrJR0D
-	PMCSaz0hzJeXrN6Q8Xkpt6BVwKoTvLufgeHCTKr3XGV11cLXxD7LkGgXv4C+jjhcWPPrYaXNsLd
-	37NRVDeBboqhuYnnY4E1vLIV/9wIDjYHTK1h2UxIWgAbMFL+mMx9H69ioKl7kf3MBRD9ERzGPvS
-	cQGryEBpfEncMmpbgIy2zz6/Y6mmXrGu2dE7A6BkN9qY1bbjDFlSoaU2AOdg6TXZLBl/IVavEUw
-	12VyVF9mahOS4Srgv
-X-Received: by 2002:a05:600c:4012:b0:4bb:eafe:2c7b with SMTP id 5b1f17b1804b1-4bc2e1d32ccmr175725e9.33.1797006107750;
-        Fri, 11 Dec 2026 08:21:47 -0800 (PST)
-Received: from google.com (250.192.189.35.bc.googleusercontent.com. [35.189.192.250])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27bd69c2sm31178475e9.1.2026.12.11.08.21.46
+        bh=p7VuwrUaih9IfODKpAZNtJB3LGjrhIx9yymaE1cGXE0=;
+        b=ATi5dBXfebRUrhlar6/gRGVIuMD9RnPlNOHwEhM9pib8ejdZeAi7F5fHSltgNxLKCy
+         YVsPSl8W8Rq0c+jPvOY1MtDhVht92eOXNFCFFW3Ojd2rePKJYj99yB8BCzC2oa6lwdpY
+         sEZLPmjQ7o2YwcXbUncxo6CGUU//jV8f+qPPoVBICjAGbIev6/LQzC0NXrXbBM1W1W5u
+         iRJcqvz5F4C6ZBBfdaUEbAOzaOoy/EZ/7jOudJvkwbIhd0mkB4jSGfEllYCAbIp7brFI
+         yrXH0UMC/iE9+fFIwpe3tIFTEY0rJyWAPpTArkIpHYFjD92GGMIKvB+0cGjmQHYq+gEq
+         SgVg==
+X-Forwarded-Encrypted: i=1; AL+hErFk1cUkGKbj/88s4RjeEWa4+/O7pwdrSH8CioefmaYzzu4mzQ0cFxUhOv576PwghU5lbwM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8OkyMNcqQQVmEq7EhLVxFZ6S8A1cC/7ELeG0ajS9CxFT08+DBp
+	MHG6uJ1pCSSO0cjAugCK+A1UxLdziIgFXEZdhnFlh1F8aTxb9BAmeeKl
+X-Gm-Gg: AZFdTZdDoSqNeSP+JImMa7vd86zVYXcyiv31rkj6qlCFTaOCfMo435t5ADHnzIAELui
+	ziKa7qCoh895y9T0V3NdHcgTE9oPjp09OTFj7noHjoDEkPbnQIAE6ZxgvX7aP3HUD7TWhb7zQYa
+	xft/MPzyywS+mtPXFDxxbNqIsXPfoASh4a0OR7GemdDMr4nT5tu4kjxvzuswOSIdloOusL+C2vS
+	uTm/fjuPWrTEKwjOJFoqNOZq6jJ5dmxm9Kyzhayc7FfpOhoVO2xlB4SrpqP+SN92uLU7yuOegm5
+	eBVfaZJ5J7PULA2hi0ZC8/a1r5s3aocTr6caFtojENVDFeD5HNjzpEuAOwdYrWCgcCw3xPeRFTt
+	GuMB1049smB5WiidenojhmE84OKmv87aDcoi/5inmEHSu07X0hZvQiW3SRZJ5mb5TgpqyZP/qwj
+	G8PzM9lnYOat85O0kqcMSEjNmSHEdiZHfIXb3W4nrAQWvOis8f8AkpHBxySpbYGPlX2NX+9pkvu
+	dT3HyNFLK3l6MKoAqC+0eHFdW0yzPhwsiarnPvIl0foMLqYr+bSXVwP1J7KWWdCDmmJ3y1O5LLJ
+	jqax1S8+SYElX7zmmqxly5BT9dHOHoMwMb91JgWP+ioxNwV8UC/MLYm3/ZJ3DztZmg==
+X-Received: by 2002:a05:600c:3f18:b0:4bb:aa4f:c01d with SMTP id 5b1f17b1804b1-4bc279a1a21mr56619805e9.1.1797007100279;
+        Fri, 11 Dec 2026 08:38:20 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a79e417sm49102275e9.11.2026.12.11.08.38.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:21:47 -0800 (PST)
-Date: Fri, 11 Dec 2026 16:21:42 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Robin Murphy <robin.murphy@arm.com>, Fred Griffoul <griffoul@gmail.com>,
-	Guanghui Feng <guanghuifeng@linux.alibaba.com>,
-	adrian.larumbe@collabora.com, airlied@gmail.com, alex@shazbot.org,
-	alikernel-developer@linux.alibaba.com, baolu.lu@linux.intel.com,
-	boris.brezillon@collabora.com, dri-devel@lists.freedesktop.org,
-	dwmw2@infradead.org, iommu@lists.linux.dev, joro@8bytes.org,
-	kevin.tian@intel.com, kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	liviu.dudau@arm.com, maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org, oliver.yang@linux.alibaba.com, robh@kernel.org,
-	shiyu.zsq@linux.alibaba.com, steven.price@arm.com,
-	suravee.suthikulpanit@amd.com, tzimmermann@suse.de,
-	wei.guo.simon@linux.alibaba.com, will@kernel.org,
-	xlpang@linux.alibaba.com
-Subject: Re: [PATCH v4 00/33] iommu: Add iova_to_phys_length() for efficient
- contiguous range queries
-Message-ID: <axwjFu_nRV1CAh5K@google.com>
-References: <20260603151804.1963871-33-guanghuifeng@linux.alibaba.com>
- <20261207115651.989223-1-guanghuifeng@linux.alibaba.com>
- <c0a7fd51-14e2-44ff-a2b1-64d500a0acc1@arm.com>
- <20261208000127.GQ1074888@ziepe.ca>
- <cf60d065-df45-423a-84aa-f765e10c0a4f@arm.com>
- <20261208194411.GZ1074888@ziepe.ca>
+        Fri, 11 Dec 2026 08:38:19 -0800 (PST)
+Date: Fri, 11 Dec 2026 16:38:18 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: James Houghton <jthoughton@google.com>
+Cc: Arnd Bergmann <arnd@arndb.de>, Andrew Morton
+ <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Sean
+ Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, Christophe
+ Leroy <chleroy@kernel.org>, "David Hildenbrand (Red Hat)"
+ <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov
+ <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
+ "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
+ <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
+ <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Ingo Molnar
+ <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung
+ Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, Masami
+ Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
+ current->mm is NULL
+Message-ID: <20261211163818.108a6263@pumpkin>
+In-Reply-To: <CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
+References: <20261209163830.476066-1-jthoughton@google.com>
+	<20261209163830.476066-8-jthoughton@google.com>
+	<20261210100636.08ecfdc4@pumpkin>
+	<CADrL8HWkjKOL7W5s-Psk4YGYGOmJBS-m9fa0PCKHyOAO0V9JYw@mail.gmail.com>
+	<a8b39a5e-485a-4c7d-ba32-fb2c04408b44@app.fastmail.com>
+	<CADrL8HV0hqxHxeVo8iq9OyMu40omNUBMwdW3-smjaZDzttZBxg@mail.gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -115,53 +122,79 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208194411.GZ1074888@ziepe.ca>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 03:44:11PM -0400, Jason Gunthorpe wrote:
-> On Tue, Dec 08, 2026 at 06:54:07PM +0000, Robin Murphy wrote:
-> 
-> > There's a further idea I had in mind but didn't mention, but chatting with
-> > Mostafa earlier apparently he's been thinking about too, is that for
-> > iommu_dma_unmap() and probably various other "do the thing for every PA we
-> > want to unmap" cases we'd rather not have an extra walk at all, if only we
-> > could give this same "walk" callback to iommu_unmap() itself, to call for
-> > each PTE as it's removed. Plus that starts to look quite attractive for all
-> > those partial-unmap-failure handling cases to be able to inherently know
-> > that they have definitely done the thing for whatever was unmapped, and not
-> > done it for what wasn't...
-> 
-> So Fred was working on this:
-> 
-> https://patch.msgid.link/20261111185931.94882-1-griffoul@gmail.com    
-> 
-> Should we try and focus on that instead?
+On Fri, 11 Dec 2026 10:32:26 -0500
+James Houghton <jthoughton@google.com> wrote:
 
-Yes, that is very similar to what I was thinking of as I replied to
-thread.
-I think that would be the more suitable direction here also, the main
-benefit of iommu_iova_to_phys_length() is that it can distinguish
-phys 0 from a failure, but not sure if worth it.
+> On Fri, Dec 11, 2026 at 6:00=E2=80=AFAM Arnd Bergmann <arnd@arndb.de> wro=
+te:
+> >
+> > On Thu, Dec 10, 2026, at 18:00, James Houghton wrote: =20
+> > >
+> > > If we could make "runnable without an mm" compile-time enforceable,
+> > > then I could get behind the static analysis argument. might_sleep() is
+> > > a useful preexisting analogue. If might_sleep() could be made
+> > > compile-time-enforceable, then we could make the current->mm check
+> > > compile-time-enforceable too. =20
+> >
+> > I think I'd also prefer a compile time option here, but perhaps
+> > one that is default-enabled. CONFIG_DEBUG_ATOMIC_SLEEP is usually
+> > turned off in distros and mostly used for debugging, while
+> > CONFIG_HARDENED_USERCOPY is already turned on by a lot of distros
+> > and by kernel/configs/hardening.config, though the default is off.
+> >
+> > I'd also be fine with making it part of CONFIG_HARDENED_USERCOPY
+> > itself, as both the current->mm check and the object size check
+> > deal with runtime detection of usercopy bugs that can lead
+> > to data corruption. =20
+>=20
+> Putting the new check behind a Kconfig (that generally =3Dy) makes sense.
+>=20
+> CONFIG_HARDENED_USERCOPY would be a good fit conceptually, but it BUGs
+> on failure (and its checks are more expensive). I think many
+> production kernels will leave CONFIG_HARDENED_USERCOPY off but would
+> want the new check.
+>=20
+> So I think something like USERCOPY_CHECK_CONTEXT (bool "...." if
+> EXPERT, default y, in security/Kconfig.hardening) is probably best.
 
+Hiding it behind EXPERT doesn't seem right.
+Isn't that usually used for options that are likely to break things.
+Can't you just make options like HARDENED_USERCOPY enable it.
 
-Thanks,
-Mostafa
+David
 
-> 
-> Guanghui, I forget your motivation, does Fred's approach help you too?
-> 
-> I think the API design here is a useful one to offer from the core
-> 
-> +extern phys_addr_t iommu_iova_to_phys_length(struct iommu_domain *domain,
-> +					     dma_addr_t iova,
-> +					     dma_addr_t last_iova,
-> +					     size_t *mapped_length);
-> 
-> But with Fred's version you wouldn't need this.
-> 
-> The upside here compared to Fred's series is that it is much easier to
-> retrofit iommu_iova_to_phys_length() into older drivers and to provide a
-> helper that uses existing drivers.
-> 
-> Jason
+>=20
+> (To be clear: this Kconfig only applies to patches 7-9, *not* patch 6,
+> which adds the current->mm check to the nofault helpers. The nofault
+> helpers are meant to be callable in any context, including without an
+> mm. So the check must be there.)
+>=20
+> > =20
+> > > +static __always_inline bool uaccess_should_fail(void)
+> > > +{
+> > > +     return uaccess_without_mm() || should_fail_usercopy();
+> > > +} =20
+> >
+> > I'm not a huge fan of mixing these two concepts here and think
+> > keeping that in the caller is more readable:
+> >
+> > @@ -114,7 +145,7 @@ __copy_from_user(void *to, const void __user *from,=
+ unsigned long n)
+> >
+> >         might_fault();
+> >         instrument_copy_from_user_before(to, from, n);
+> > -       if (should_fail_usercopy())
+> > +       if (uaccess_without_mm() || should_fail_usercopy())
+> >                 return n;
+> >         check_object_size(to, n, false);
+> >         res =3D raw_copy_from_user(to, from, n); =20
+>=20
+> I agree. I'll fix this.
+>=20
+> Thanks, Arnd!
+>=20
+> James
+
