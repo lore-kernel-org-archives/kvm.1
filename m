@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016141;
-	b=tjUF+zuDNqaah8EPLnQX0sQ6aCANdfrtE0BP2m0xLb0yk9DQ9E4/JMKWgsFFVv088Fdc
-	 +TC70jP4cVpbfx7lMLGZBirGWeHdY//JFIsJuWbKNI6VFoO6EAIBIe4gRAVVqiSNOwH/H
-	 gYetgkkteRLVOtUQSXFEU9i9w9b1A8X41vONmVjBPXBl4n5OuIrYCQMZaBd6rhbQMKWGR
-	 SRN5R0BAs7yPZ6SUDTdgs/gDJXXpvXGPk2bE3Ww7vmM7ltmHPP3klai4SsAVaMrZ5lGC2
-	 BsS/sfBR0hn5bb4AzNLElQe/9pfeMfOAUPbbXlBReczUYRHjgG9LjuO1q/LUpJS+qUQ==
+	t=1797017249;
+	b=si5zJGdGgW7b+587fSJX0HtE7KfKrhHxIozAm1KPvQSI7mCIoIWtO77FWhY48/1acRBr
+	 u3m+t+YuO0/765nkaa5ipOiBJBaY0Ej4aD9SQf91mvY9PND1Y6jhsSg1ZQY69LrGqnnob
+	 msxRY8Yh9vLXJbidt7uqPz7kaK/Q1meVXzDNuqWJQ4p1H0ESRGt0XoFDGD3Pvtmu/N3pU
+	 WL7U9xA4MrBgK7fuViHbcTB+Icfzv5nki5QRiSaF1fS+dWR9EpC2JNM0Qa2tRzSVoLUrZ
+	 Aj6Hi/knw8MwR8jtyxRsz0QlrwQp44sDYbFc+EtBxwPCEHNZNjqK+GbuePfSNWZT1mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016141;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=z06fLAQdr1UL3rjSW6xRjGDKt/A8K4J3l2YRc6dA7ww=;
-	b=vmyrO+RuhvR1orY1tbW1o8KWOp3iOruW+SV8gBZ6XjX6+4P7MaH64uJTk8gsAZ0gsYIG
-	 w8CgnFoxy2uy9i9QxP276K5tSdsr2+VUknMN6uNEbuc8P+dvlfAbeW6hNTbeHQ03oVH+w
-	 lGk1e+s48b1dPTcZSlzudBjVfWSFTaZslUbX++5pUaJ6lli9uWlNTMdZDVyJ2JqxT/R1a
-	 YZOEfTldSyY2iw9Y/4qV5SbCAhY9fgoBBHm4UhH3QkycGDLLojshW8ZDafOUfR23yxLyK
-	 KoIUJecotgFXrNpL8nlRBm/DT2KRDnoCRxa/Rr3zV/3ThCQFPJe8SOXnRdEtJ5C4m6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017249;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=GFLo//a35CFqqpFGXu6tSsI9SCrvjd+xTXATLZIb7bs=;
+	b=0N+INAnywx/Hf8bBGMsghO6TAYTVigVyo2ev9P8eFHBLj3/WbgH3c6Er0nJhccMBnCna
+	 rQBtpy4OWyEqfQ/NJw57HQpbdxPKzGknOXopTp0h34LjoBS4ptvU6kIIrZJP+szRbVGZQ
+	 HIIhGIgaroFal/DMLPNA8K1NefzifDMEKu1+XAdkW+VC4ySwZI2oz78FUlkK3OZTMRqdG
+	 ZGSuWdTp8kyaug+I1ZNEeHOnPV8u91vIi1YEcSFaOY1NzMhb6Zi08OBjI/+p24ScntxhU
+	 fbWeFrBc+WurDh7lk8jIEz3022232Sx8phMCLMo/9n7Nb7P0NrR8Dqv2FMNrhx5xXtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZ8POCfn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pu0MhmnC;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E00606A31D;
-	Fri, 11 Dec 2026 19:09:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF665606A327
+	for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 19:27:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF665606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--almasrymina.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZ8POCfn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F6F01F01562;
-	Fri, 11 Dec 2026 19:09:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797016140;
-	bh=z06fLAQdr1UL3rjSW6xRjGDKt/A8K4J3l2YRc6dA7ww=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bZ8POCfnvdodGIAQDU+uJJL3rIHhTbYjxJ6959f3pYXmK7xfPZaKReMV4dvIu2t9w
-	 H28kNbkORLAkbO42hkFbr/fhQ+AWl1NjDifefn/f2l1YjiGwXg6VMb/nKH67rJqHcX
-	 5PEyDd+jxuKsp7Jx8dIZc0VeIdX5yvUVPd7Qz/l3XQM9kNxbVaHBLLacusD7RrpsMK
-	 JBGa8IHsz/7czmhDzrgDX7WH6sEFj/Fvl08Tyi1P6L7aWMNuhrNRJgSmNrXv2kqSDa
-	 uFgBHdMuIjvZoeDUWuKwpLyuujz1m4c67nJqXF698AIHS4SEEy84adoCl32HbYac6M
-	 KsfGUhyH51CVw==
-Message-ID: <sashiko-outbox-264372@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 22/31] perf: arm_pmuv3: Handle IRQs for Partitioned
- PMU guest counters
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Colton Lewis" <coltonlewis@google.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-perf-users@vger.kernel.org, "Oliver
- Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-In-Reply-To: <20261211182238.2460233-23-coltonlewis@google.com>
-References: <20261211182238.2460233-1-coltonlewis@google.com>
- <20261211182238.2460233-23-coltonlewis@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pu0MhmnC
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38751f8cc15so2766490eec.1
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 11:27:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797017248; x=1797622048; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GFLo//a35CFqqpFGXu6tSsI9SCrvjd+xTXATLZIb7bs=;
+        b=pu0MhmnCePWeEZZMqSgzqfi6s2S3MvYtiJiejeEdGOF+RXIcWUf3qILBzIa+SEE3U0
+         6dPvc1/HAOj3VqEIjDfbVE/o8JU2a29wsX0toVGEzMRtFa+s+IXTkRO6ovKzyOVRiuP3
+         ur6RPVMz/+n0deRwjsQBdrKQCgfrBilIQxOdEmzlO04VbOdU9ruNh76st9I9esPpxNSz
+         S7mB154cCHwaAIqsllJhU8//uWipiGNCsoRbT3GEdL/zyW4Jd40DX8OZReustVjPR/G5
+         DGP20okOEk/o+8PxlwuR7UMynpw0/i0dcF6BcBoSsTW1pxbOaPGgiUc4XUEMBg8971iR
+         IWbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797017248; x=1797622048;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GFLo//a35CFqqpFGXu6tSsI9SCrvjd+xTXATLZIb7bs=;
+        b=Hzm+PSKN6uTHuD4h8L8aEnNyPA3mo2HmUQHuFAsqQEgXoXlY8A1FjrN0qgw11stJch
+         lNh+/e/8jjCP49pOWBWI2gvqFGqfLqQZZVhOJV1R7SsXh6PKX4BHpKFoQiKEj6fPl1+Y
+         6qnKLRopKlhjZx482zRYNQlMSm79MeHex692pmbIfuY2XgYzxJPEFN7CJaHrCrilLfLf
+         bjjoJImlmkW1mgCvc5l++aBu1FQWos8WNTjqfX7W/7UzZHdvCxsjho5SYk1dj4n34xBj
+         ULVALReGD65Urltcq45YvbfzLJgdvZD4ULWdOVHXPyW4/m5UJQbcu68r2wlD7bFwBy0H
+         1vxA==
+X-Forwarded-Encrypted: i=1; AL+hErHwzl0sB2JVuidEwojazevn0WAIknai5r+jirT6X5fB41vNE3FsdxESQWeUDzLhcEbsRR0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+Ez64eT0tEOmVeN/GJW1j1i7tqYs/FiOoY3y0UtJsBSlanEC9
+	ub/NFpKCY4PwQVkn3Qs6nQHH/TKFidSMAncte+9cqgtInWJTfKYKB4MLQzmpUEyVWWMY4TyuNcw
+	yiLDG1TaaTZs5NBwRUY1Yw5+NQQ==
+X-Received: from dybvz2.prod.google.com ([2002:a05:7301:7a02:b0:386:a06c:3241])
+ (user=almasrymina job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:324d:b0:380:d1bd:ed2c with SMTP id 5a478bee46e88-389e3652195mr3893139eec.27.1797017247445;
+ Fri, 11 Dec 2026 11:27:27 -0800 (PST)
+Date: Fri, 11 Dec 2026 19:27:26 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,142 +75,176 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:08:59 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211192726.1529908-1-almasrymina@google.com>
+Subject: [PATCH v1] KVM: SVM: Use apic_map in avic_kick_vcpu_by_physical_id()
+From: Mina Almasry <almasrymina@google.com>
+To: Paolo Bonzini <pbonzini@redhat.com>, 
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Maxim Levitsky <mlevitsk@redhat.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Cc: Mina Almasry <almasrymina@google.com>, Sean Christopherson <seanjc@google.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Jim Mattson <jmattson@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] KVM: arm64: kvm_pmu_handle_guest_irq() clears masked guest
-  PMOVS bits
-- [Low] perf: arm_pmuv3: armv8pmu_handle_irq() ignores PMINTENSET for
-  host pmovsr
-- [Low] perf: arm_pmuv3: redundant KVM vCPU lookup in
-  armv8pmu_handle_irq()
---
+Use kvm->arch.apic_map under RCU in avic_kick_target_vcpus_fast() so
+avic_kick_vcpu_by_physical_id() resolves a target physical APIC ID to its
+struct kvm_vcpu in O(1) via map->phys_map[], matching
+kvm_irq_delivery_to_apic_fast() and kvm_sched_yield().  Fall back to
+kvm_get_vcpu_by_id() if the map is missing, physical_id is out of range,
+or the phys_map[] entry is unmapped or aliased to preserve identical
+lookup semantics.
 
-commit 9528a0cf6203050e72fe2cf5302c2207a7471f47
-Author: Colton Lewis <coltonlewis@google.com>
+When (x2)AVIC hardware encounters a non-running target vCPU during IPI
+delivery (AVIC_IPI_FAILURE_TARGET_NOT_RUNNING),
+avic_kick_vcpu_by_physical_id() currently looks up the target vCPU via
+kvm_get_vcpu_by_id().  kvm_get_vcpu_by_id() only has an O(1) fast path
+when the target vCPU's vcpu_id equals its vcpu_idx.  On multi-socket
+guests where the VMM aligns per-socket APIC IDs to power-of-two
+boundaries (for example, a 480-vCPU guest with socket 0 at APIC IDs
+0..239 and socket 1 at APIC IDs 256..495), every vCPU on socket 1 has
+vcpu_id != vcpu_idx.  As a result, every incomplete-IPI VM-exit
+targeting a socket-1 vCPU degrades into an O(N) linear walk over
+kvm->vcpu_array via xa_find_after() / xas_load() (and up to 16 * O(N)
+walks in x2APIC logical mode).
 
-perf: arm_pmuv3: Handle IRQs for Partitioned PMU guest counters
+Checking target_apic->vcpu->vcpu_id == physical_id before accepting a
+phys_map[] hit and falling back to kvm_get_vcpu_by_id() handles edge
+cases where phys_map[] may not map physical_id directly, such as an
+xAPIC-mode vCPU with vcpu_id > 255 without KVM_X2APIC_API_USE_32BIT_IDS,
+xAPIC ID aliasing onto phys_map[(u8)vcpu_id], a target vCPU whose APIC
+is hardware-disabled, or a transient map update before an AVIC inhibit
+takes effect.
 
-This commit updates armv8pmu_handle_irq() to pass guest-reserved counter
-overflow flags to KVM via kvm_pmu_handle_guest_irq() and mask them out
-before clearing and processing host perf overflows.
+Discovered via host CPU profiling on a dual-socket AMD EPYC Turin host
+with x2AVIC enabled running a 480-vCPU guest with sparse per-socket APIC
+IDs under high-concurrency TCP request/response networking workloads.
+With this change, host CPU time spent in avic_kick_vcpu_by_physical_id()
+and xarray traversal dropped from 14-29% of non-halt host CPU cycles to
+~0%, improving 10,000-flow TCP request/response throughput by ~65%
+(1.97M -> 3.25M transactions/sec, mean latency -39.6%) and 1,000-flow
+TCP request/response throughput by ~60% (2.02M -> 3.23M
+transactions/sec).  KVM APIC selftests (recalc_apic_map_test,
+xapic_ipi_test, max_vcpuid_cap_test, xapic_state_test) pass on AMD EPYC
+Turin with kvm_amd.avic=Y.
 
-> diff --git a/arch/arm64/kvm/pmu-direct.c b/arch/arm64/kvm/pmu-direct.c
-> index 80105a40e690a..d7d54dccb9cb5 100644
-> --- a/arch/arm64/kvm/pmu-direct.c
-> +++ b/arch/arm64/kvm/pmu-direct.c
-> @@ -818,6 +818,31 @@ static void kvm_pmu_set_guest_owned(struct kvm_vcpu =
-*vcpu)
+Fixes: 7223fd2d5338 ("KVM: SVM: Use target APIC ID to complete AVIC IRQs when possible")
+Cc: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
+Cc: Jim Mattson <jmattson@google.com>
+Signed-off-by: Mina Almasry <almasrymina@google.com>
+---
+ arch/x86/kvm/svm/avic.c | 51 +++++++++++++++++++++++++++++++----------
+ 1 file changed, 39 insertions(+), 12 deletions(-)
 
-[ ... ]
+diff --git a/arch/x86/kvm/svm/avic.c b/arch/x86/kvm/svm/avic.c
+index 1a184d167fb5..ffdb4a3733f7 100644
+--- a/arch/x86/kvm/svm/avic.c
++++ b/arch/x86/kvm/svm/avic.c
+@@ -502,23 +502,45 @@ static void avic_kick_vcpu(struct kvm_vcpu *vcpu, u32 icrl)
+ 					icrl & APIC_VECTOR_MASK);
+ }
+ 
+-static void avic_kick_vcpu_by_physical_id(struct kvm *kvm, u32 physical_id,
+-					  u32 icrl)
++static void avic_kick_vcpu_by_physical_id(struct kvm *kvm,
++					  struct kvm_apic_map *map,
++					  u32 physical_id, u32 icrl)
+ {
++	struct kvm_vcpu *target_vcpu = NULL;
++
+ 	/*
+-	 * KVM inhibits AVIC if any vCPU ID diverges from the vCPUs APIC ID,
+-	 * i.e. APIC ID == vCPU ID.
++	 * KVM inhibits AVIC if any vCPU ID diverges from the vCPU's APIC ID,
++	 * i.e. APIC ID == vCPU ID.  Use kvm->arch.apic_map for an O(1) lookup,
++	 * falling back to kvm_get_vcpu_by_id() if the map is missing,
++	 * physical_id is out of range, or the phys_map[] entry is unmapped or
++	 * aliased (e.g. an xAPIC-mode vCPU with vcpu_id > 255 without
++	 * KVM_X2APIC_API_USE_32BIT_IDS, xAPIC ID aliasing onto
++	 * phys_map[(u8)vcpu_id], a hardware-disabled APIC, or a transient map
++	 * update before an AVIC inhibit takes effect).
+ 	 */
+-	struct kvm_vcpu *target_vcpu = kvm_get_vcpu_by_id(kvm, physical_id);
++	if (likely(map && physical_id <= map->max_apic_id)) {
++		struct kvm_lapic *target_apic;
++		u32 idx;
++
++		idx = array_index_nospec(physical_id, map->max_apic_id + 1);
++		target_apic = map->phys_map[idx];
++		if (likely(target_apic &&
++			   target_apic->vcpu->vcpu_id == physical_id))
++			target_vcpu = target_apic->vcpu;
++	}
+ 
+-	/* Once again, nothing to do if the target vCPU doesn't exist. */
+-	if (unlikely(!target_vcpu))
+-		return;
++	if (unlikely(!target_vcpu)) {
++		target_vcpu = kvm_get_vcpu_by_id(kvm, physical_id);
++		if (unlikely(!target_vcpu))
++			return;
++	}
+ 
+ 	avic_kick_vcpu(target_vcpu, icrl);
+ }
+ 
+-static void avic_kick_vcpu_by_logical_id(struct kvm *kvm, u32 *avic_logical_id_table,
++static void avic_kick_vcpu_by_logical_id(struct kvm *kvm,
++					 struct kvm_apic_map *map,
++					 u32 *avic_logical_id_table,
+ 					 u32 logid_index, u32 icrl)
+ {
+ 	u32 physical_id;
+@@ -543,7 +565,7 @@ static void avic_kick_vcpu_by_logical_id(struct kvm *kvm, u32 *avic_logical_id_t
+ 		physical_id = logid_index;
+ 	}
+ 
+-	avic_kick_vcpu_by_physical_id(kvm, physical_id, icrl);
++	avic_kick_vcpu_by_physical_id(kvm, map, physical_id, icrl);
+ }
+ 
+ /*
+@@ -556,6 +578,7 @@ static int avic_kick_target_vcpus_fast(struct kvm *kvm, struct kvm_lapic *source
+ 	int dest_mode = icrl & APIC_DEST_MASK;
+ 	int shorthand = icrl & APIC_SHORT_MASK;
+ 	struct kvm_svm *kvm_svm = to_kvm_svm(kvm);
++	struct kvm_apic_map *map;
+ 	u32 dest;
+ 
+ 	if (shorthand != APIC_DEST_NOSHORT)
+@@ -566,6 +589,9 @@ static int avic_kick_target_vcpus_fast(struct kvm *kvm, struct kvm_lapic *source
+ 	else
+ 		dest = GET_XAPIC_DEST_FIELD(icrh);
+ 
++	guard(rcu)();
++	map = rcu_dereference(kvm->arch.apic_map);
++
+ 	if (dest_mode == APIC_DEST_PHYSICAL) {
+ 		/* broadcast destination, use slow path */
+ 		if (apic_x2apic_mode(source) && dest == X2APIC_BROADCAST)
+@@ -576,7 +602,7 @@ static int avic_kick_target_vcpus_fast(struct kvm *kvm, struct kvm_lapic *source
+ 		if (WARN_ON_ONCE(dest != index))
+ 			return -EINVAL;
+ 
+-		avic_kick_vcpu_by_physical_id(kvm, dest, icrl);
++		avic_kick_vcpu_by_physical_id(kvm, map, dest, icrl);
+ 	} else {
+ 		u32 *avic_logical_id_table;
+ 		unsigned long bitmap, i;
+@@ -611,7 +637,8 @@ static int avic_kick_target_vcpus_fast(struct kvm *kvm, struct kvm_lapic *source
+ 		 * to at most one vCPU.
+ 		 */
+ 		for_each_set_bit(i, &bitmap, 16)
+-			avic_kick_vcpu_by_logical_id(kvm, avic_logical_id_table,
++			avic_kick_vcpu_by_logical_id(kvm, map,
++						     avic_logical_id_table,
+ 						     cluster + i, icrl);
+ 	}
+ 
 
-> +void kvm_pmu_handle_guest_irq(u64 pmovsr)
-> +{
-> +	struct kvm_vcpu *vcpu =3D kvm_get_running_vcpu();
-> +	u64 govf;
-> +
-> +	if (!vcpu || !vcpu->arch.pmu.loaded_on_cpu)
-> +		return;
-> +
-> +	govf =3D pmovsr & kvm_vcpu_pmu_guest_counter_mask(vcpu);
-> +	if (!govf)
-> +		return;
-> +
-> +	write_pmovsclr(govf);
-> +	isb();
-> +	atomic64_or(govf, &vcpu->arch.pmu.pmovs_pending);
-> +}
+base-commit: f03e9a4f0579f53cb258933107a4788bc67c98b5
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-[Severity: Medium]
-Can clearing masked guest counter bits in PMOVSCLR_EL0 here cause a
-Partitioned PMU guest to miss or delay its virtual PMU interrupt?
-
-Under FEAT_FGT, __compute_hdfgwtr() leaves PMINTENSET_EL1 writes
-untrapped for partitioned guests.  If guest counter n overflows while
-PMINTENSET_EL1[n] is 0, a subsequent host perf IRQ clears hardware
-PMOVSCLR_EL0[n] here and records the bit only in pmovs_pending.
-
-When the guest later unmasks counter n via PMINTENSET_EL1, no trap
-occurs and hardware sees PMOVSSET_EL0[n] as 0.  Virtual PMU IRQ delivery
-is then delayed until an unrelated VM exit, or lost if the guest clears
-PMINTENCLR_EL1[n] before exiting.
-
-[ ... ]
-
-> diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
-> index ff86dcf48c1cc..0550ccdd5081d 100644
-> --- a/drivers/perf/arm_pmuv3.c
-> +++ b/drivers/perf/arm_pmuv3.c
-
-[ ... ]
-
-> @@ -923,6 +914,18 @@ static irqreturn_t armv8pmu_handle_irq(struct arm_pm=
-u *cpu_pmu)
->  	if (!armv8pmu_has_overflowed(pmovsr))
->  		return IRQ_NONE;
-> =20
-> +	kvm_pmu_handle_guest_irq(pmovsr);
-> +
-> +	pmovsr &=3D ~kvm_pmu_guest_counter_mask();
-
-[Severity: Low]
-Could kvm_pmu_handle_guest_irq() return the handled guest overflow mask
-so armv8pmu_handle_irq() does not repeat the vCPU lookup?
-
-kvm_pmu_handle_guest_irq() and kvm_pmu_guest_counter_mask() both call
-out-of-line kvm_get_running_vcpu() (with preempt_disable()/enable()),
-check loaded_on_cpu, and compute kvm_vcpu_pmu_guest_counter_mask(vcpu).
-
-This runs twice on every PMU overflow IRQ inside the sched_clock()-timed
-armpmu_dispatch_irq() window when CONFIG_KVM=3Dy, even with no guests
-running.  Returning the mask from kvm_pmu_handle_guest_irq() avoids the
-duplicate lookup and lets kvm_pmu_guest_counter_mask() be dropped.
-
-> +	if (!pmovsr)
-> +		return IRQ_HANDLED;
-> +
-> +	write_pmovsclr(pmovsr);
-> +	isb();
-> +
-> +	if (bitmap_empty(cpuc->used_mask, ARMPMU_MAX_HWEVENTS))
-> +		return IRQ_HANDLED;
-
-[Severity: Low]
-This question rests on an ARM64 architecture detail that could not be
-confirmed from the kernel source: does ARMv8 PMUv3 hardware latch
-PMOVSCLR_EL0[idx - 1] when the lower 32-bit counter of a chained counter
-pair overflows while PMINTENSET_EL1[idx - 1] is clear?
-
-If so, on VHE hosts without FEAT_PMUv3p5, 64-bit host events use chained
-pairs (idx - 1, idx) where cpuc->used_mask has both bits set,
-cpuc->events[idx - 1] is NULL, and armv8pmu_enable_event_irq() and
-armv8pmu_disable_event_irq() only touch BIT(idx).
-
-Because pmovsr is not masked against read_pmintenset(), a latched
-BIT(idx - 1) bypasses both early returns on a guest-only IRQ and runs
-armv8pmu_stop() and armv8pmu_start() with no host events to service.
-
-Under GICv3 pseudo-NMI delivery, a guest PMU overflow can preempt
-perf_pmu_disable() -> armpmu_del() before clear_event_idx() runs:
-
-perf_pmu_disable()
-  armpmu_disable() -> armv8pmu_stop() -> kvm_pmu_host_stop()
-  armpmu_del()
-    armpmu_stop()  /* leaves PMOVSCLR_EL0[idx - 1] & used_mask set */
-    <pseudo-NMI: guest PMU overflow>
-      armv8pmu_handle_irq()
-        armv8pmu_start() -> kvm_pmu_host_start()  <-- re-enables host
-    armpmu->clear_event_idx()
-perf_pmu_enable()
-  armpmu_enable()  /* used_mask empty, host PMU stays enabled */
-
-If that was the last host event, HOST_PMU_ENABLED and MDCR_EL2.HPME are
-left stuck enabled.  Masking host pmovsr bits with read_pmintenset()
-would keep non-interrupting chained lower-counter overflows out of the
-host path.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211182238.2460=
-233-1-coltonlewis@google.com?part=3D22
