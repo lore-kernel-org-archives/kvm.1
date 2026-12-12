@@ -1,86 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797037240;
-	b=HQyT0kgRVSZ3LkkzQl7sgZ52TvjhInpbuHbJNoWDcP5ZC39FMuupOGYIh4vH3RSsW7F/
-	 BTgEJPkXwiu20GnAHhX4WOGycDNYbei3BYjeFYSmwkEMwlBV5fkW6+a5pEqq0bWlSb2PO
-	 d0Eg3OsYN8zl/M62BqZP4d7HAvVle1J8+F1gQkvIPFd77Om66twj5lenac5swwJPiIe2a
-	 ErwDm9QK+qFRgVk5PPfSpruvIDpAITeZlq3XzQEecQneXSZNikUFiU0fp5lnnL/77mRAR
-	 LXR3c9oybSlnMSNRhz5qQB1ck4656YN1zT2CeKgkG+8UdAV/doE34kOqiDxDB8g5Y0w==
+	t=1797037343;
+	b=0/I9GQgIAaYC2ztmLTxo48Xy5T4YqUNnKsyaGvyNZTNNGFarHLAx9mhVC/bjA4WEyKfw
+	 50sHqbFMj6+HYlmqzh7t/yb0+RDujkUwFzzylPeiAmix0z2+TxKq0PMQkuEuNS5OH9eoE
+	 +aTp3z39Uvete2LyKKGqxzlX7zTo7ObJBopGxT5XBeylVzdCIG0yjx3TznJTRqGkNxtTg
+	 UIyM/n/NytBmOpSA1plYE+/7qZXUqbuC4zGIA5KjdSpPhzVpUMmb1djsQLrduA/iRRbFD
+	 PdvnApDDxEhi5TktKJXqUqHVMq+HLBngEH5ZnDs8h8fMPQC0uR25Pdp8inFo1oAL0Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797037240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037343;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=/sJ4Ry7yXi1S0VcZK9X+JIFN93Bcu8Nm6uPakdP3Svg=;
-	b=xWsCqtS4OwYZoYKnIwW2I7Qti5excFKpFfNK8HXWjuPuBhwMeTohOBURovu9ZbWvVvIT
-	 F8xyZedqGyRvXB2/lmoTsx+IGUQ54DyNuQqKxG9NwLqE9cFqOnJcVP9u8vtMEjpp625wm
-	 fy9rAIeaXpiYThZrlvjaQyDjPvUHfGEbgXZJW0rDiPRsY2bQ09046iv2ZeOFwI85SO4mu
-	 WN6+xTskiDaOMt9kKiFaC36aeQCCCPVnHBXqaehcL+s+ZXBxhbVW2VBCyfzfJMEOKbqYT
-	 WX4NBMkga8doZ17mLHiSzxCIzgItZUtsOl9IWt2wgAqxqkROq2S6K8faUs9qCZWsVsA==
+	bh=GyfV+CBR69XczLay++putKZTlshwSkFwjGqRVXwJxkQ=;
+	b=2WA28HZ7ofPdK9PvXnDfuejsIRzGYdwlIyByiA2tOKKnE9nT3poLUF+u3o40V0BZB437
+	 rgVxcueK72TZtMRai+FcoSlRlZrgQSMEYYZZFSf0EsXyFmuomU5FJPsV7LyqhhMbtGYNJ
+	 IaPqwrkrImAg67z0omqyrqrEyZU5KYGdjVVauh54eZ/cXxMlCk50zcQLsuFHbx44+ItXP
+	 fa3vHBxXylYI1FTLNagPQJXppiq39iNBQQoSHa8uCoctML8x/3E6uVx0yEpn3s6K4oR0T
+	 MnN1jVQdv2snDYrT2Puz7N6SHgGH9Ug/K5bSE4breVGHJC0d4FUxvie7EgcrlipIklQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CmDmzb2Y;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T8HwF0qV;
 	arc=none smtp.remote-ip=209.85.214.170
 Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAFC8606A31A
-	for <kvm@vger.kernel.org>; Sat, 12 Dec 2026 01:00:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAFC8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 695A4606A31A
+	for <kvm@vger.kernel.org>; Sat, 12 Dec 2026 01:02:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 695A4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CmDmzb2Y
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f146d5607aso33205ad.0
-        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 17:00:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T8HwF0qV
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so22835ad.1
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 17:02:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797037239; x=1797642039; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797037343; x=1797642143; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=/sJ4Ry7yXi1S0VcZK9X+JIFN93Bcu8Nm6uPakdP3Svg=;
-        b=CmDmzb2YtHAHppq2Bxl129jF6jnjsSUCTF2BH5mPUM8tCtUkIghvwJYeiQ4B/VdTkx
-         QXqHCPGkxWnWeIjLh0A8TPkwDyDb/1ayFrBv0/sTumlmpxxibc9Hjwv3V+zKGfxlVTtZ
-         eQ1ZAcrUnL7pChO+Qeq7icUCgA4DiGVMW4MrVb3TlWapcrhGzXiChmhkVYwQjzuiY6P5
-         qGxSdy6yF3gABthNAhS5Zp8yG48qp6RWCbYdTw8GE3B/A71gQ52DjJyRKp5hRchMqGSZ
-         HTxMolF9JmW2QwSuW41vAiC8T0DqASi5xitIEKmvmr8ImPNAYeLZu0LuWoqiEBmTskXT
-         1RfQ==
+        bh=GyfV+CBR69XczLay++putKZTlshwSkFwjGqRVXwJxkQ=;
+        b=T8HwF0qV6SAWQNVW/dEENqf2PH4qKLobVGwHmAJkZJTeC7pekorhgSpig5dZDPegwo
+         T9PoOyUeCeFFStiVQ8oFzvYaSvlFEMCxlavU8JIItOSqHwAhy/g9a0ULKk073zeN37B5
+         YHterQnRoXDCPjZq/dU+HYMu4UWDa+yEYacfabTdxmQr6Jnmwnf7vG6HNnTtDuzs0jmA
+         kiy4vYRL2fL/kXWq1Jwvnlr5n4F65UvRFhfNuZyJqAFkhjTTNaKbOKxcRXEZ9LP/FT+e
+         lDmNriQh7r3jI8lKHJI9482ceVehdya6ff+RAs20hctky9OQVkmRuD7TpqoTAtFv5rAL
+         N3DA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797037239; x=1797642039;
+        d=1e100.net; s=20260707; t=1797037343; x=1797642143;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/sJ4Ry7yXi1S0VcZK9X+JIFN93Bcu8Nm6uPakdP3Svg=;
-        b=FT23j8LYVBOLFFJEOaRYisqaFBug39TEqDBQJXriyd/WEK55MaQfs0XBQw4SwsPga4
-         sZ2+8nPdo/5T2N4qs7fkSoYzvUiuZyFq91IxliPzUiO4Oqul/13N7NwUdovh1Uqw0RPl
-         bH/Bo0ptaKWmmX6XXV/Ol2h7qsKzkpJ9GFc4t/47X3nk2jz4WsOz8UVW27f7YFcIRdTJ
-         EJrYth0K7gISYHVu1qf9rUS7LX7dbq30waHrEhblf3eHfVNFnlPxGbb7vp5WVhKD5QQh
-         YNdoDsg2QFPCPoH3p27l6CiGnz902Jo6nlTgMydb8y0KhokN3js61bTyzyA8xKrMLbSp
-         lsyg==
-X-Forwarded-Encrypted: i=1; AL+hErG5CSxv0ElZuugcefI87+El+na9YfFLVnJEE838+Y9oIuUPHToclUeSngesjzTh5v84kB8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJ5WxODlUYXHPAPsIJiPJJyGmlvHckR+QUywQTA/nNlh6z1YBI
-	shSRNIFpe5JkHIthgZKjoqzr2m8SjSzl0fBbTG5Giq2zTylNqd0xpAsRYSXTqnM0gw==
-X-Gm-Gg: AZFdTZfZfKb8XCZKZ1H1nCkHbD6ILRwgHjC35GVZGob1orHMD6VTqpfVkwGaV/MN+Zg
-	ioXneUDDnplgXhAiqPt7O9Nv2QFE0s6mgnSbx+qMPiMkuuJE9JYkC2iaKgZrnAbsv5cgBKnp3Lz
-	rRySGGXFkRxWhstrHdxc/Qn8Ko+OiqbyfhtPLnw/4+alWBQmhtwRrV1O7tef1kDTEsi5kNcQKyn
-	OgccFxZ8KJKc03t90bdRrmDV81eAt28sQOll8X0sIaoou3WyKDvuOcDiIvu7tI4JN+AZ/g36Dmj
-	f63oeT2lGtgF+eaFr9TlXILhlCfulYHNDfireJkL3gBPRuOFnuz22LvirmZ+YcYE56F5JG4F3OR
-	//7qoO37Sy7He/agNAGe837fiMPopOGzCTtW8QvpgmWOGkht9LVbfkcO4jVJzU7IZbbc/X7M6ZZ
-	+lnbB1yQ50D3OXsY/E3G2HrweqHIGLOOuPIWcJRQIiYzG6B+8jXy1gdVRvo9XJscfhX2uT6TPuU
-	mVmcdgG1BgMKIoBj8jizHgGIROtTjI/ms2ftNUxUWyYu/OwvJAqfnJmSHEi3eFzOGjjq+SpmKJB
-	9NpBc2fJTTepNHN0z2bEfFJmPa8Z0cHxZSOLiLtf13ijZFx8ZZwc4lGGp7aC040Lx8Ytvey/h/o
-	c/1TY18aPRg3ijnta9lIDgYAZQOro5Kg=
-X-Received: by 2002:a17:902:e5c5:b0:2dd:8958:f8d5 with SMTP id d9443c01a7336-2f499021108mr1340385ad.6.1797037238405;
-        Fri, 11 Dec 2026 17:00:38 -0800 (PST)
+        bh=GyfV+CBR69XczLay++putKZTlshwSkFwjGqRVXwJxkQ=;
+        b=qvCn122Eqp5rsXh2X1inZaLjq912vDEcgFnRojdi7ov81p/2G6zkl2rY4DTE1egMXv
+         P9FbRVCTOYbgmNUHyPuBq1srBiDDpwqpfFE7pEvNXnwgeHhK+2Yo9OxNOgFDkUz2jv21
+         u46F6xcg77VDnmIkF8EkWW7ymQERcWcEWO4CSjTh+2DPJPA8qj762CgFn7zVTVrxXZYY
+         yGyrdItQZjRmYnu41WCBkUQOmq75w1sntHYl7T0lOljyE66LTDROaFKumLIMB7EUqkkQ
+         XC0QP59WRIgULhc7h+RR3OAvs89mALtNAomvHWqfoXNVEXAXAg4FK+ZpN7fdAIV3Sy6j
+         GRhA==
+X-Forwarded-Encrypted: i=1; AL+hErF0PEU9lN3lNOHL41b7FZN6U9L7dRXg2Wlo5C8xLhbPcRy7HrRDCsYPEMzmrAQm7ZXlSuc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwBWuFp/b9hzpWIdCTDS8pkrvJ4RBiA+vKKzIZJ1w3l9floR9I
+	FCAtXAL2VQd2XFGQp1t8oZghv2TMUDp7wKnjRNgfHr6Zwp1O7ohc3jxWA7695kJj9w==
+X-Gm-Gg: AZFdTZci3jmip0mGLneuy2xNIRC/JcJVHjiXpB7w5VYImzV0T81gI08tPSP+BGhuwvy
+	81RHwn20VIRd79LgwykYrNEiRxKqTl2oKchC1SmdxstiR+LZ3Ydn6bSknL6WXzhOTBXotxFxlWQ
+	RzPVqTuHmF0AX3fVIftpmwAr42FZ/iqMfBakUtOllKeJBD9i4hfoClYjNyHJoGfLfnYPiWsZTgB
+	v283JlQOVrY/6cOm9Iog0GCmA6oePTYFQ/HUAcyjWeLbAylETN+LpftZ/1WvpN8BgY5wLZZiRVn
+	wFwbx263smkAavkWlksDJJ6adO7J8NUyPzeNSxhgqozx7bnrMpix3moxNGx34BSvrifBqUnyFz8
+	QPGA21mrj4EOFnDo1jqjxikbl4ASjPC03L/Pt1dhWGoelq/Q/82OgviH/+0sUhPkuMvyx688Jbs
+	lJQWy0CjfdoH91bQ2TIF4PCBD5/WqZJhoXFBvZssHHoTlTmj20TWy7zgeHaFgJqsU4gxcUF7uBh
+	VpS49L56H7G/rfOSSTJlqCNYaO7lS+F7BN/AdCJrBWjzvmHyIf5pg3QeNHMb3GLufeS70vFmQb2
+	ldqainlbt6WavjG9u5tBAnTaFO6vCOGfaHw8stQbX2TCszszouPWcUe8ktRE16WffpZQ2ZbMXJr
+	wK3GXoXGYog==
+X-Received: by 2002:a17:902:db03:b0:2f0:18e:8fe4 with SMTP id d9443c01a7336-2f49b316ba1mr1078675ad.15.1797037342005;
+        Fri, 11 Dec 2026 17:02:22 -0800 (PST)
 Received: from google.com (60.89.247.35.bc.googleusercontent.com. [35.247.89.60])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e96a9dc638sm314087b3a.26.2026.12.11.17.00.37
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf05b3edsm5840366a91.7.2026.12.11.17.02.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 17:00:37 -0800 (PST)
-Date: Fri, 11 Dec 2026 17:00:34 -0800
+        Fri, 11 Dec 2026 17:02:21 -0800 (PST)
+Date: Fri, 11 Dec 2026 17:02:17 -0800
 From: Vipin Sharma <vipinsh@google.com>
 To: Mina Almasry <almasrymina@google.com>
 Cc: Alex Williamson <alex@shazbot.org>, Peter Xu <peterx@redhat.com>, 
@@ -88,12 +88,13 @@ Cc: Alex Williamson <alex@shazbot.org>, Peter Xu <peterx@redhat.com>,
 	linux-kselftest@vger.kernel.org, David Matlack <dmatlack@google.com>, 
 	Shuah Khan <shuah@kernel.org>, James Houghton <jthoughton@google.com>, 
 	Jason Gunthorpe <jgg@ziepe.ca>, Raghavendra Rao Ananta <rananta@google.com>, 
-	Simon Song <xinmengs@nvidia.com>, Matt Evans <matt@ozlabs.org>
-Subject: Re: [PATCH v4 3/3] vfio: selftests: Test BAR write faults after
- clear_refs
-Message-ID: <20261212005622.GB1084876.vipinsh@google.com>
+	Simon Song <xinmengs@nvidia.com>, stable@vger.kernel.org, Ankit Agrawal <ankita@nvidia.com>, 
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Subject: Re: [PATCH v4 1/3] vfio/pci: pass FAULT_FLAG_WRITE to
+ vmf_insert_pfn_pmd/pud()
+Message-ID: <20261212010050.GC1084876.vipinsh@google.com>
 References: <20261211190049.1029532-1-almasrymina@google.com>
- <20261211190049.1029532-4-almasrymina@google.com>
+ <20261211190049.1029532-2-almasrymina@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -105,90 +106,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211190049.1029532-4-almasrymina@google.com>
+In-Reply-To: <20261211190049.1029532-2-almasrymina@google.com>
 
-On Fri, Dec 11, 2026 at 07:00:49PM +0000, Mina Almasry wrote:
-> Add a regression test in vfio_pci_device_test to verify that huge_fault
-> on writable MAP_SHARED VFIO PCI BAR mappings handles write faults after
-> soft-dirty tracking clears VM_SOFTDIRTY and downgrades vma->vm_page_prot
-> to read-only via /proc/self/clear_refs ("4").
+On Fri, Dec 11, 2026 at 07:00:47PM +0000, Mina Almasry wrote:
+> vfio_pci_vmf_insert_pfn() is the only caller of vmf_insert_pfn_pmd() and
+> vmf_insert_pfn_pud() in the kernel that hardcodes write=false instead of
+> passing vmf->flags & FAULT_FLAG_WRITE (unlike drm, panthor, and mshv).
 > 
-> Read the runtime PMD hugepage size from sysfs, use
-> vfio_pci_find_mem_bar() to locate a verified memory-backed BAR of at
-> least PMD size, and inspect the BAR VMA in /proc/self/smaps to confirm
-> both huge-fault eligibility (THPeligible: 1) and active soft-dirty
-> tracking (VmFlags contains "sd" before clear_refs and is cleared
-> afterward) so unsupported configurations skip cleanly instead of
-> false-passing.
+> On x86_64, normal MAP_SHARED | PROT_WRITE VFIO BAR mappings usually mask
+> this bug because vma->vm_page_prot already has _PAGE_RW set. However,
+> when vma->vm_page_prot starts read-only, insert_pmd() and insert_pud()
+> with write=false install a read-only huge entry without calling
+> pmd_mkdirty()/maybe_pmd_mkwrite() (and similarly for PUD). Subsequent
+> write-protection faults enter wp_huge_pmd() or wp_huge_pud(), which call
+> vma->vm_ops->huge_fault() to upgrade the entry in place. Because
+> vfio_pci_vmf_insert_pfn() passes write=false, insert_pmd() and
+> insert_pud() see !pmd_none(*pmd) with !write, do nothing, and return
+> VM_FAULT_NOPAGE, causing an unrecoverable infinite write page-fault loop
+> and host CPU soft lockup on the next userspace or KVM guest MMIO store.
 > 
-> Zap existing BAR mappings via PCI_COMMAND_MEMORY before each sub-test to
-> verify both:
+> In practice, this livelock is triggered with userspace soft-dirty
+> tracking (CONFIG_MEM_SOFT_DIRTY) when a process such as CRIU (during
+> pre-dump/checkpoint), a VMM live-migration loop, a memory profiler, or
+> an unprivileged process holding a VFIO device fd writes "4"
+> (CLEAR_REFS_SOFT_DIRTY) to /proc/<pid>/clear_refs. That clears
+> VM_SOFTDIRTY on all VMAs (including VM_PFNMAP) and calls
+> vma_set_page_prot(), stripping _PAGE_RW from vma->vm_page_prot for
+> subsequent huge faults. On architectures with software dirty tracking
+> such as arm64 without hardware DBM, passing write=true also avoids an
+> extra minor fault on initial write insertion (since pmd_mkdirty() clears
+> PTE_RDONLY immediately rather than waiting for a second fault through
+> huge_pmd_set_accessed()).
 > 
-> 1. Read-then-write fault sequence after clear_refs, exercising in-place
->    huge PMD/PUD write-protection upgrade via wp_huge_pmd()/wp_huge_pud().
-> 2. Direct initial write fault on an unpopulated BAR VMA while
->    VM_SOFTDIRTY remains cleared, exercising
->    vmf_insert_pfn_pmd()/vmf_insert_pfn_pud() with FAULT_FLAG_WRITE set.
+> This bug was found by code inspection while auditing huge_fault handlers
+> and reproduced with a VFIO PCI selftest on a QEMU pci-testdev 2 MiB and
+> 1 GiB BAR mapping after writing "4" to /proc/self/clear_refs.
 > 
-> Suggested-by: Alex Williamson <alex@shazbot.org>
+> Pass vmf->flags & FAULT_FLAG_WRITE to vmf_insert_pfn_pmd() and
+> vmf_insert_pfn_pud() so write faults properly mark huge PFNMAP entries
+> dirty and writable.
+> 
+> Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
+> Cc: stable@vger.kernel.org
+> Cc: Ankit Agrawal <ankita@nvidia.com>
+> Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 > Cc: David Matlack <dmatlack@google.com>
-> Cc: Matt Evans <matt@ozlabs.org>
+> Reviewed-by: James Houghton <jthoughton@google.com>
 > Signed-off-by: Mina Almasry <almasrymina@google.com>
+
+Reviewed-by: Vipin Sharma <vipinsh@google.com>
+Tested-by: Vipin Sharma <vipinsh@google.com>
+
 > ---
 > v3 -> v4:
-> - Verify soft-dirty support directly on the BAR VMA via /proc/self/smaps
->   ("sd" present in VmFlags before clear_refs and cleared afterward)
->   instead of relying on clear_refs write() returning -EINVAL, preventing
->   false passes when CONFIG_MEM_SOFT_DIRTY is disabled, per Alex
->   Williamson.
-> - Read runtime hpage_pmd_size from sysfs and verify THPeligible in smaps
->   so the test requires a PMD-sized huge-fault-eligible BAR across page
->   sizes and skips cleanly when THP / huge_fault is unavailable.
-> - Write and read back inverted/restored values on both sub-tests to
->   verify the stores complete and leave BAR memory unchanged.
-> - Drop David Matlack's Reviewed-by tag given the changes since v3.
+> - Rebased onto vfio/next (no code changes).
+> - Clarified commit message impact for arm64 without hardware DBM (avoids
+>   an extra minor fault rather than livelocking).
+> - Collected Reviewed-by from James Houghton.
 > 
 > ---
->  .../selftests/vfio/vfio_pci_device_test.c     | 152 ++++++++++++++++++
->  1 file changed, 152 insertions(+)
+>  drivers/vfio/pci/vfio_pci_core.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
 > 
-> diff --git a/tools/testing/selftests/vfio/vfio_pci_device_test.c b/tools/testing/selftests/vfio/vfio_pci_device_test.c
-> index 1b1baa1e1c85..54e11e226768 100644
-> --- a/tools/testing/selftests/vfio/vfio_pci_device_test.c
-> +++ b/tools/testing/selftests/vfio/vfio_pci_device_test.c
-> @@ -1,10 +1,15 @@
->  // SPDX-License-Identifier: GPL-2.0-only
-> +#include <errno.h>
->  #include <fcntl.h>
-> +#include <stdio.h>
->  #include <stdlib.h>
-> +#include <string.h>
-> +#include <unistd.h>
+> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
+> index 511dcb49d2f6..98b9d1f84536 100644
+> --- a/drivers/vfio/pci/vfio_pci_core.c
+> +++ b/drivers/vfio/pci/vfio_pci_core.c
+> @@ -1747,6 +1747,8 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
+>  				   unsigned long pfn,
+>  				   unsigned int order)
+>  {
+> +	bool write = vmf->flags & FAULT_FLAG_WRITE;
+> +
+>  	lockdep_assert_held_read(&vdev->memory_lock);
 >  
->  #include <sys/ioctl.h>
->  #include <sys/mman.h>
+>  	if (vdev->pm_runtime_engaged || !__vfio_pci_memory_enabled(vdev))
+> @@ -1756,10 +1758,10 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
+>  		return vmf_insert_pfn(vmf->vma, vmf->address, pfn);
 >  
-> +#include <linux/compiler.h>
->  #include <linux/limits.h>
->  #include <linux/pci_regs.h>
->  #include <linux/sizes.h>
-> @@ -104,6 +109,153 @@ TEST_F(vfio_pci_device_test, validate_bars)
->  	}
+>  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP) && order == PMD_ORDER)
+> -		return vmf_insert_pfn_pmd(vmf, pfn, false);
+> +		return vmf_insert_pfn_pmd(vmf, pfn, write);
+>  
+>  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order == PUD_ORDER)
+> -		return vmf_insert_pfn_pud(vmf, pfn, false);
+> +		return vmf_insert_pfn_pud(vmf, pfn, write);
+>  
+>  	return VM_FAULT_FALLBACK;
 >  }
->  
-> +struct vma_smaps_info {
-> +	bool thp_eligible;
-> +	bool soft_dirty;
-> +};
-> +
-> +static int read_hpage_pmd_size(u64 *size)
-> +{
-> +	unsigned long long val;
-> +	FILE *f;
-> +	int ret;
-> +
-> +	f = fopen("/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", "r");
-
-There is lib/sysfs.c file intended for /sys/* related read. We should
-move this function there in generic way.
-
+> -- 
+> 2.56.1.987.g2ec0ab4260-goog
+> 
