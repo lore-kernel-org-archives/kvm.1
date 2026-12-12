@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048801;
-	b=ZIF0vDhOs3cwOZl0gOlDHibtdkz6yy+21O16m/Y6OZy0Y2G7YHcpFkZxJWLCjWOvSNxH
-	 Q9JtpGXZJ2ujG5LDlePCjnmS+hkXkiScHXJAimQ3qTBhp7ZtXtkODaugoph/LSNzfKQoz
-	 Prh43D7NF6xBHCWYgqGVl5vLioc1bOejpseUqXv5mDHa0BikLSInb9HrlIlWwFJjUgIUe
-	 QXtoIZlBZekJQzNCoVaeKRNmMfqQUCx//dfXNXqeSnjcj/rnfhxqpPT2M20A0ID5VMFIE
-	 LBl4wbMyV7OyK1mcDkXGlZEJRKD5Y9067n+q2Qs+tMUK0VZD4hGlk9dQWzOIp7aXhUg==
+	t=1797048797;
+	b=t1gzRCRr+N/MfpSHjQKlZEYThjOzcK3zB42MX70eOBARSSIKAp3HGzT7T58Mzmfc3H/X
+	 VnVjuFWF5MWWoTBY1+EQ0qn4LqZxG7vBlkko8Yd7/0a/F6D+iRWv5tl+d/2nQ22FSIFD/
+	 j/gzu2GU095w5gWOb7tl/UB8ncm9VeNLDeFzxiXftf5SLEeYxpSxxd9EeeF3bVWmQShxV
+	 FpzCqfGULS+M81h3fnfx+7w+nio9slP3JmOrQNZFvxH/CbZ4ZW/n3u1Kg3qnOI2WJRP26
+	 ZJ2YqVLO7ezlRD3/G7G+ja6zEbUvF3843z262XV5r3goPQmyFnwbm7ThYI6//GgvGGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797048797;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hgrNTOxp9xw9QZpM3VLINSFN/VXvcldtJMv7bmeYbjU=;
-	b=WR5iuXO0xIpiNLJbkxA0KvLU0LTjh/ZoanAJOwmy1u4bhB2a1i6YqR0hhnChf157O80B
-	 sir4x3nXYUGcEP07cRp4gmfBigoDh6SlvfLawjUI+DBAZRW+d7A3/laTe18QYa+/YniCY
-	 XctXD/xvtKj4QwbvULIOfxdn02yjW9/DcxjsG7V2XklQ4Z9GXsdaxjMqDXLbudHc3Plk5
-	 siRYmem8NwwnHKnBj39Sq0nHNtb1daocrrgM64RYv8u6M88FHVOe1cpfJqhXtwJDxuq6Z
-	 1moFlyoQQfp/pRFPngEfAhIuo8z2bSrbsccIx4ez5ZkRhpC4Eew9g5DR6g2qmZyCjjg==
+	bh=et56OaOwiHIodnZfUaaL+Oz4sm8dr9DTW0S0eXZU7Bo=;
+	b=luxcu1bkgO9emBhrHJJBVLpXDt91egeVTeT+1y6Kw6IJwMmsHzHKcH0v9abOrwxtifh6
+	 wXPGbdnG3GWQj8nx3xdT/uQ+vRAGyDMiBqLxPwjvP9ZhKRx/emegYfdi0lZKCgqB8jnkG
+	 gn7FuRwU8TFPMRJW+wiGV20ONWFhALCLzmiHMLvly2j2v2z+J1MTk+0Ijp6RwHwbFV5VM
+	 sHjWo4rKk1ySki1k2Wu3wayDQQ0ScovjTd9CsZug2tUuwv7Q+/TWv9s+rnYxZtO7OCwje
+	 HRalKEZiA1aK4ajIR2d4NKMxyM9ZL/ypSqO675Hc/OtnUCoZAMeK9r8k3DH1CBz4B2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CV6VOgSe;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kOpVmnS9;
 	arc=none smtp.remote-ip=192.198.163.14
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 154B8606A331;
-	Sat, 12 Dec 2026 04:13:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 154B8606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F13B606A325;
+	Sat, 12 Dec 2026 04:13:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F13B606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CV6VOgSe
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kOpVmnS9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797048801; x=1828584801;
+  t=1797048796; x=1828584796;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=hgrNTOxp9xw9QZpM3VLINSFN/VXvcldtJMv7bmeYbjU=;
-  b=CV6VOgSeBZurhLRZJuCNhAx+woB1YE1xCLxivyxIf6UGucljpUWMmajs
-   GiPVQ13QkZsT4zXjEVVmtALQfmn4p542eAH+1UCQ4u7yNgG8cQi9Qw1TR
-   8sk0wdDF2JsnEWMJ8ECBf0GXUZCsBxd1sJ+MzAuSGaxPMxaUGjDVB8xqe
-   +OWuN4d7vyobgFc2Trwiog2O4SyIlgglV2qEI6HNxbXFy0wzjRvusPiP5
-   1a7OrwtApQX/4Xnf2l+OpLRz1VtUGWWVcqcoElsaeUHPxmAcQgdHstRx0
-   cRYCRUrY+lI58eI9uOBUqVD15I2xOdLq/jof3+sXp4h4399Ohdu0i+tbT
-   g==;
-X-CSE-ConnectionGUID: 1OZz/6D+TT+o+xyAs6XECQ==
-X-CSE-MsgGUID: UjpPZ1v0REegdZt7b9yQiw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6053166"
+  bh=et56OaOwiHIodnZfUaaL+Oz4sm8dr9DTW0S0eXZU7Bo=;
+  b=kOpVmnS9YjU4oIWT7MywAzw4lk+vQ6yWj5mXW0ly6XCKLNskq0wGtPPu
+   vLg5x+7See7MLWN8sEGQUId1R5F5gvTSNsQxnb896P4ybb9GIGd7ulUNP
+   GqjUqqWTMytScLuNwSGceXe2xeH/S6G/w65MtLNIW4A8T7GQt/Nkxgt4p
+   LIaSqG5M6r3GZatGbjPMmKf20qviaWGkMRRKU9XTh6NmJaf6t8bx7fC7w
+   uEyHbhx07JANspulfMeDdrSfDLffViPCfm/+z9PlNeJ3kIXrqrGS+JaPx
+   Npp9Ur/5itsR9j0pOq52qLS+WmwsCYKWrKQnsJpq5F/wyWs0yYVHxT/Os
+   A==;
+X-CSE-ConnectionGUID: yxG/+vUJTcKFLqF3WSDZOA==
+X-CSE-MsgGUID: sjcq8IhVThWrO9zOgfyiGQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6053140"
 X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="6053166"
+   d="scan'208";a="6053140"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 20:13:21 -0800
-X-CSE-ConnectionGUID: orejtdYiTQKk3MvS5So8zg==
-X-CSE-MsgGUID: OwEOY2SVT3SP9Ua2K4ATQg==
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 20:13:15 -0800
+X-CSE-ConnectionGUID: VEBv8T7OR1O8UBvwbYdQVA==
+X-CSE-MsgGUID: t7lMXh0bRvi1dAUdeuSxrg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="16164265"
+   d="scan'208";a="16164226"
 Received: from allen-box.sh.intel.com ([10.239.48.101])
-  by fmviesa007.fm.intel.com with ESMTP; 11 Dec 2026 20:13:16 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 11 Dec 2026 20:13:09 -0800
 From: Lu Baolu <baolu.lu@linux.intel.com>
 To: iommu@lists.linux.dev,
 	x86@kernel.org,
@@ -84,9 +84,9 @@ Cc: Jason Gunthorpe <jgg@ziepe.ca>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
 	"H . Peter Anvin" <hpa@zytor.com>,
 	Lu Baolu <baolu.lu@linux.intel.com>
-Subject: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O stack setup
-Date: Sat, 12 Dec 2026 11:59:37 +0800
-Message-ID: <20261212035940.504658-4-baolu.lu@linux.intel.com>
+Subject: [PATCH v4 2/6] iommu/vt-d: Block GCMD and ECMD writes while acquired for TDX mode
+Date: Sat, 12 Dec 2026 11:59:36 +0800
+Message-ID: <20261212035940.504658-3-baolu.lu@linux.intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261212035940.504658-1-baolu.lu@linux.intel.com>
 References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
@@ -101,140 +101,293 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-TDX PCIe link encryption involves an I/O stack containing an IOMMU,
-associated root ports, and IDE key configuration resources. The host
-normally controls these components, but TDX cannot rely on the host
-to protect the configuration used for trusted I/O.
+Once an IOMMU is in TDX mode, hardware ignores host writes to GCMD and
+ECMD, so waiting for command completion would hang. Block GCMD and ECMD
+writes while an IOMMU is acquired for TDX mode.
 
-Before TDX-managed link encryption can be established, the I/O stack
-must enter a state where the TDX module controls its protected
-configuration and the host can no longer modify that configuration
-directly. The architecture calls this state TDX mode. The host retains
-control of the existing untrusted DMA path.
+Use register_lock to serialize GCMD/ECMD writes with tdx_acquired state
+changes, blocking GCMD writes whenever tdx_acquired is set:
 
-TDH.IOMMU.SETUP prepares the I/O stack for both link encryption and
-trusted DMA. As part of this, it initializes the IOMMU's trusted DMA
-resources, including a trusted invalidation queue.
-The host supplies the queue buffers and per-IOMMU metadata pages through
-an IOMMU_MT parameter page.
+- Write-buffer flushing is the only GCMD write on the runtime DMA map
+  path, and only old hardware needs it. Reject acquisition in
+  dmar_tdx_acquire() when write-buffer flushing is needed instead of
+  checking on the runtime map path.
 
-TDH.IOMMU.CLEAR tears down the TDX-mode state. After it succeeds, the
-host can reclaim the memory supplied for the IOMMU.
+- intel_iommu_shutdown() is an exception: normal shutdown and kexec exit
+  TDX mode earlier via syscore_shutdown() and TDX shutdown, so clear
+  tdx_acquired there to let translation shut down.
 
-Add wrappers for both SEAMCALLs and export them to tdx-host, which
-allocates the memory and issues the calls.
+- TDX disables S3 after syscore suspend runs, so iommu_suspend() can
+  still be reached; return -EBUSY early if any IOMMU is acquired so
+  syscore_suspend() aborts before touching hardware.
 
-No cache flush is needed before handing the memory to the TDX module,
-as the hardware keeps caches coherent across KeyIDs.
+- Other GCMD writes only occur during init or hotplug, neither of which
+  can run while an IOMMU is acquired. Guard those paths with
+  WARN_ON_ONCE().
 
-TDH.IOMMU.SETUP and TDH.IOMMU.CLEAR are defined in the Intel TDX
-Connect ABI Specification [1].
-
-[1] https://cdrdv2.intel.com/v1/dl/getContent/858625
+The IOMMU PMU is the only ECMD user and issues enhanced commands from
+perf callbacks that cannot fail. Simply rejecting ECMD calls once TDX
+mode is active could leave active events stuck or unstoppable. Instead,
+dmar_tdx_acquire() unregisters and frees the PMU before
+TDH.IOMMU.SETUP (detaching any live events), and ecmd_submit_sync()
+guards against unexpected calls with WARN_ON_ONCE() and -EBUSY.
 
 Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
 ---
- arch/x86/include/asm/tdx.h  | 14 ++++++++++++
- arch/x86/virt/vmx/tdx/tdx.h |  2 ++
- arch/x86/virt/vmx/tdx/tdx.c | 43 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 59 insertions(+)
+ drivers/iommu/intel/iommu.h         |  3 +++
+ drivers/iommu/intel/dmar.c          | 29 +++++++++++++++++++++---
+ drivers/iommu/intel/iommu.c         | 34 ++++++++++++++++++++++++++---
+ drivers/iommu/intel/irq_remapping.c | 10 +++++++++
+ 4 files changed, 70 insertions(+), 6 deletions(-)
 
-diff --git a/arch/x86/include/asm/tdx.h b/arch/x86/include/asm/tdx.h
-index 89e7628796b0..5667c5c98c1d 100644
---- a/arch/x86/include/asm/tdx.h
-+++ b/arch/x86/include/asm/tdx.h
-@@ -162,6 +162,17 @@ struct tdx_td {
- 	int tdcx_nr_pages;
- };
- 
-+#define TDX_IOMMU_MT_IQ_NR	2
-+#define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) - TDX_IOMMU_MT_IQ_NR)
-+
-+/* IOMMU_MT parameter page for TDH.IOMMU.SETUP (ABI spec Table 3.35). */
-+struct tdx_iommu_mt_param {
-+	u64 iq[TDX_IOMMU_MT_IQ_NR];	/* HPA | number of 4K pages */
-+	u64 mt[TDX_IOMMU_MT_MAX_PAGES];	/* HPA of each metadata page */
-+};
-+
-+static_assert(sizeof(struct tdx_iommu_mt_param) == PAGE_SIZE);
-+
- struct tdx_vp {
- 	/* TDVP root page */
- 	struct page *tdvpr_page;
-@@ -202,6 +213,9 @@ u64 tdh_mem_page_remove(struct tdx_td *td, u64 gpa, enum pg_level level, u64 *ex
- u64 tdh_phymem_cache_wb(bool resume);
- u64 tdh_phymem_page_wbinvd_tdr(struct tdx_td *td);
- u64 tdh_phymem_page_wbinvd_hkid(u64 hkid, kvm_pfn_t pfn);
-+u64 tdh_iommu_setup(u64 reg_base, struct tdx_iommu_mt_param *iommu_mt,
-+		    u64 *tdx_iommu_id);
-+u64 tdh_iommu_clear(u64 tdx_iommu_id);
- #else
- static inline void tdx_init(void) { }
- static inline u32 tdx_get_nr_guest_keyids(void) { return 0; }
-diff --git a/arch/x86/virt/vmx/tdx/tdx.h b/arch/x86/virt/vmx/tdx/tdx.h
-index cac0a5abbff1..693adda89311 100644
---- a/arch/x86/virt/vmx/tdx/tdx.h
-+++ b/arch/x86/virt/vmx/tdx/tdx.h
-@@ -53,6 +53,8 @@
- #define TDH_EXT_INIT			60
- #define TDH_EXT_MEM_ADD			61
- #define TDH_SYS_DISABLE			69
-+#define TDH_IOMMU_SETUP			128
-+#define TDH_IOMMU_CLEAR			129
- 
- /* TDX page types */
- #define	PT_NDA		0x0
-diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
-index dbe17a136dce..f88f92e0d627 100644
---- a/arch/x86/virt/vmx/tdx/tdx.c
-+++ b/arch/x86/virt/vmx/tdx/tdx.c
-@@ -2558,3 +2558,46 @@ void tdx_sys_disable(void)
- 	if (ret && (ret & TDX_SW_ERROR) != TDX_SW_ERROR)
- 		pr_err("TDH.SYS.DISABLE failed: 0x%016llx\n", ret);
+diff --git a/drivers/iommu/intel/iommu.h b/drivers/iommu/intel/iommu.h
+index d9aed1b1d67f..9fbb4bd60dee 100644
+--- a/drivers/iommu/intel/iommu.h
++++ b/drivers/iommu/intel/iommu.h
+@@ -1354,6 +1354,9 @@ static inline bool intel_domain_is_ss_paging(struct dmar_domain *domain)
  }
+ 
+ extern int intel_iommu_sm;
++extern int rwbf_quirk;
 +
-+u64 tdh_iommu_setup(u64 reg_base, struct tdx_iommu_mt_param *iommu_mt,
-+		    u64 *tdx_iommu_id)
-+{
-+	struct tdx_module_args args = {
-+		.rcx = reg_base,
-+		.rdx = __pa(iommu_mt),
-+	};
-+	u64 ret;
++#define rwbf_required(iommu)	(rwbf_quirk || cap_rwbf((iommu)->cap))
+ int iommu_calculate_agaw(struct intel_iommu *iommu);
+ int iommu_calculate_max_sagaw(struct intel_iommu *iommu);
+ int ecmd_submit_sync(struct intel_iommu *iommu, u8 ecmd, u64 oa, u64 ob);
+diff --git a/drivers/iommu/intel/dmar.c b/drivers/iommu/intel/dmar.c
+index 2b6d5fe9dee1..9be3596d4c11 100644
+--- a/drivers/iommu/intel/dmar.c
++++ b/drivers/iommu/intel/dmar.c
+@@ -1737,6 +1737,9 @@ void dmar_disable_qi(struct intel_iommu *iommu)
+ 
+ 	raw_spin_lock_irqsave(&iommu->register_lock, flags);
+ 
++	if (WARN_ON_ONCE(iommu->tdx_acquired))
++		goto end;
 +
+ 	sts =  readl(iommu->reg + DMAR_GSTS_REG);
+ 	if (!(sts & DMA_GSTS_QIES))
+ 		goto end;
+@@ -1768,9 +1771,6 @@ static void __dmar_enable_qi(struct intel_iommu *iommu)
+ 	struct q_inval *qi = iommu->qi;
+ 	u64 val = virt_to_phys(qi->desc);
+ 
+-	qi->free_head = qi->free_tail = 0;
+-	qi->free_cnt = QI_LENGTH;
+-
+ 	/*
+ 	 * Set DW=1 and QS=1 in IQA_REG when Scalable Mode capability
+ 	 * is present.
+@@ -1780,6 +1780,13 @@ static void __dmar_enable_qi(struct intel_iommu *iommu)
+ 
+ 	raw_spin_lock_irqsave(&iommu->register_lock, flags);
+ 
++	if (WARN_ON_ONCE(iommu->tdx_acquired))
++		goto out;
++
++	qi->free_head = 0;
++	qi->free_tail = 0;
++	qi->free_cnt = QI_LENGTH;
++
+ 	/* write zero to the tail reg */
+ 	writel(0, iommu->reg + DMAR_IQT_REG);
+ 
+@@ -1791,6 +1798,7 @@ static void __dmar_enable_qi(struct intel_iommu *iommu)
+ 	/* Make sure hardware complete it */
+ 	IOMMU_WAIT_OP(iommu, DMAR_GSTS_REG, readl, (sts & DMA_GSTS_QIES), sts);
+ 
++out:
+ 	raw_spin_unlock_irqrestore(&iommu->register_lock, flags);
+ }
+ 
+@@ -2627,10 +2635,21 @@ int dmar_tdx_acquire(const struct dmar_tdx_params *params)
+ 	if (!(iommu->gcmd & DMA_GCMD_TE) || !iommu->qi || !sm_supported(iommu))
+ 		return -EINVAL;
+ 
++	/* WBF is incompatible with TDX mode; only old hardware needs it. */
++	if (rwbf_required(iommu))
++		return -EOPNOTSUPP;
++
+ 	ret = dmar_tdx_reserve_did(iommu);
+ 	if (ret)
+ 		return ret;
+ 
 +	/*
-+	 * Retry only on TDX_INTERRUPTED_RESUMABLE, which guarantees forward
-+	 * progress and leaves all registers but RAX unchanged. Other errors,
-+	 * including TDX_OPERAND_BUSY, are returned to the caller.
++	 * Perf issues enhanced commands from callbacks that can't fail, and
++	 * TDX mode blocks them.
 +	 */
-+	do {
-+		ret = seamcall_ret(TDH_IOMMU_SETUP, &args);
-+	} while (ret == TDX_INTERRUPTED_RESUMABLE);
++	iommu_pmu_unregister(iommu);
++	free_iommu_pmu(iommu);
 +
-+	if (ret)
-+		return ret;
+ 	dmar_tdx_set_acquired(iommu, true);
+ 
+ 	return 0;
+@@ -2655,5 +2674,9 @@ void dmar_tdx_release(const struct dmar_tdx_params *params)
+ 
+ 	dmar_tdx_set_acquired(iommu, false);
+ 	dmar_tdx_unreserve_did(iommu);
 +
-+	*tdx_iommu_id = args.rcx;
++	/* Restore the PMU removed by dmar_tdx_acquire(). */
++	if (!alloc_iommu_pmu(iommu))
++		iommu_pmu_register(iommu);
+ }
+ EXPORT_SYMBOL_FOR_MODULES(dmar_tdx_release, "tdx-host");
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index e921d5670af3..07e446e91c95 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -46,9 +46,7 @@
+ static void __init check_tylersburg_isoch(void);
+ static int intel_iommu_set_dirty_tracking(struct iommu_domain *domain,
+ 					  bool enable);
+-static int rwbf_quirk;
+-
+-#define rwbf_required(iommu)	(rwbf_quirk || cap_rwbf((iommu)->cap))
++int rwbf_quirk;
+ 
+ /*
+  * Skip forcing iommu on and avoid tboot-related kernel panics during
+@@ -699,6 +697,10 @@ static void iommu_set_root_entry(struct intel_iommu *iommu)
+ 		addr |= DMA_RTADDR_SMT;
+ 
+ 	raw_spin_lock_irqsave(&iommu->register_lock, flag);
++	if (WARN_ON_ONCE(iommu->tdx_acquired)) {
++		raw_spin_unlock_irqrestore(&iommu->register_lock, flag);
++		return;
++	}
+ 	writeq(addr, iommu->reg + DMAR_RTADDR_REG);
+ 
+ 	writel(iommu->gcmd | DMA_GCMD_SRTP, iommu->reg + DMAR_GCMD_REG);
+@@ -731,12 +733,15 @@ void iommu_flush_write_buffer(struct intel_iommu *iommu)
+ 		return;
+ 
+ 	raw_spin_lock_irqsave(&iommu->register_lock, flag);
++	if (WARN_ON_ONCE(iommu->tdx_acquired))
++		goto out;
+ 	writel(iommu->gcmd | DMA_GCMD_WBF, iommu->reg + DMAR_GCMD_REG);
+ 
+ 	/* Make sure hardware complete it */
+ 	IOMMU_WAIT_OP(iommu, DMAR_GSTS_REG,
+ 		      readl, (!(val & DMA_GSTS_WBFS)), val);
+ 
++out:
+ 	raw_spin_unlock_irqrestore(&iommu->register_lock, flag);
+ }
+ 
+@@ -956,6 +961,8 @@ static void iommu_enable_translation(struct intel_iommu *iommu)
+ 	unsigned long flags;
+ 
+ 	raw_spin_lock_irqsave(&iommu->register_lock, flags);
++	if (WARN_ON_ONCE(iommu->tdx_acquired))
++		goto out;
+ 	iommu->gcmd |= DMA_GCMD_TE;
+ 	writel(iommu->gcmd, iommu->reg + DMAR_GCMD_REG);
+ 
+@@ -963,6 +970,7 @@ static void iommu_enable_translation(struct intel_iommu *iommu)
+ 	IOMMU_WAIT_OP(iommu, DMAR_GSTS_REG,
+ 		      readl, (sts & DMA_GSTS_TES), sts);
+ 
++out:
+ 	raw_spin_unlock_irqrestore(&iommu->register_lock, flags);
+ }
+ 
+@@ -976,6 +984,8 @@ static void iommu_disable_translation(struct intel_iommu *iommu)
+ 		return;
+ 
+ 	raw_spin_lock_irqsave(&iommu->register_lock, flag);
++	if (WARN_ON_ONCE(iommu->tdx_acquired))
++		goto out;
+ 	iommu->gcmd &= ~DMA_GCMD_TE;
+ 	writel(iommu->gcmd, iommu->reg + DMAR_GCMD_REG);
+ 
+@@ -983,6 +993,7 @@ static void iommu_disable_translation(struct intel_iommu *iommu)
+ 	IOMMU_WAIT_OP(iommu, DMAR_GSTS_REG,
+ 		      readl, (!(sts & DMA_GSTS_TES)), sts);
+ 
++out:
+ 	raw_spin_unlock_irqrestore(&iommu->register_lock, flag);
+ }
+ 
+@@ -1966,6 +1977,11 @@ static int iommu_suspend(void *data)
+ 	struct intel_iommu *iommu = NULL;
+ 	unsigned long flag;
+ 
++	/* Acquired IOMMUs are in TDX mode, and TDX fails S3 anyway. */
++	for_each_active_iommu(iommu, drhd)
++		if (iommu->tdx_acquired)
++			return -EBUSY;
 +
-+	return 0;
-+}
-+EXPORT_SYMBOL_FOR_MODULES(tdh_iommu_setup, "tdx-host");
+ 	iommu_flush_all();
+ 
+ 	for_each_active_iommu(iommu, drhd) {
+@@ -2513,6 +2529,12 @@ void intel_iommu_shutdown(void)
+ 		/* Disable PMRs explicitly here. */
+ 		iommu_disable_protect_mem_regions(iommu);
+ 
++		/*
++		 * Only reached via machine_shutdown(), after syscore_shutdown()
++		 * ran TDH.SYS.DISABLE and took the IOMMU out of TDX mode.
++		 */
++		iommu->tdx_acquired = false;
 +
-+u64 tdh_iommu_clear(u64 tdx_iommu_id)
-+{
-+	struct tdx_module_args args = {
-+		.rcx = tdx_iommu_id,
-+	};
-+	u64 ret;
+ 		/* Make sure the IOMMUs are switched off */
+ 		iommu_disable_translation(iommu);
+ 	}
+@@ -4337,6 +4359,12 @@ int ecmd_submit_sync(struct intel_iommu *iommu, u8 ecmd, u64 oa, u64 ob)
+ 
+ 	raw_spin_lock_irqsave(&iommu->register_lock, flags);
+ 
++	/* Perf, the only caller, is removed before an IOMMU enters TDX mode. */
++	if (WARN_ON_ONCE(iommu->tdx_acquired)) {
++		ret = -EBUSY;
++		goto err;
++	}
 +
-+	/* Same retry policy as tdh_iommu_setup(). */
-+	do {
-+		ret = seamcall(TDH_IOMMU_CLEAR, &args);
-+	} while (ret == TDX_INTERRUPTED_RESUMABLE);
+ 	res = readq(iommu->reg + DMAR_ECRSP_REG);
+ 	if (res & DMA_ECMD_ECRSP_IP) {
+ 		ret = -EBUSY;
+diff --git a/drivers/iommu/intel/irq_remapping.c b/drivers/iommu/intel/irq_remapping.c
+index 25c26f706984..0d3895ad79d2 100644
+--- a/drivers/iommu/intel/irq_remapping.c
++++ b/drivers/iommu/intel/irq_remapping.c
+@@ -464,6 +464,10 @@ static void iommu_set_irq_remapping(struct intel_iommu *iommu, int mode)
+ 	addr = virt_to_phys((void *)iommu->ir_table->base);
+ 
+ 	raw_spin_lock_irqsave(&iommu->register_lock, flags);
++	if (WARN_ON_ONCE(iommu->tdx_acquired)) {
++		raw_spin_unlock_irqrestore(&iommu->register_lock, flags);
++		return;
++	}
+ 
+ 	writeq((addr) | IR_X2APIC_MODE(mode) | INTR_REMAP_TABLE_REG_SIZE,
+ 	       iommu->reg + DMAR_IRTA_REG);
+@@ -489,6 +493,8 @@ static void iommu_enable_irq_remapping(struct intel_iommu *iommu)
+ 	u32 sts;
+ 
+ 	raw_spin_lock_irqsave(&iommu->register_lock, flags);
++	if (WARN_ON_ONCE(iommu->tdx_acquired))
++		goto out;
+ 
+ 	/* Enable interrupt-remapping */
+ 	iommu->gcmd |= DMA_GCMD_IRE;
+@@ -514,6 +520,7 @@ static void iommu_enable_irq_remapping(struct intel_iommu *iommu)
+ 			"Compatibility-format IRQs enabled despite intr remapping;\n"
+ 			"you are vulnerable to IRQ injection.\n");
+ 
++out:
+ 	raw_spin_unlock_irqrestore(&iommu->register_lock, flags);
+ }
+ 
+@@ -658,6 +665,9 @@ static void iommu_disable_irq_remapping(struct intel_iommu *iommu)
+ 
+ 	raw_spin_lock_irqsave(&iommu->register_lock, flags);
+ 
++	if (WARN_ON_ONCE(iommu->tdx_acquired))
++		goto end;
 +
-+	return ret;
-+}
-+EXPORT_SYMBOL_FOR_MODULES(tdh_iommu_clear, "tdx-host");
+ 	sts = readl(iommu->reg + DMAR_GSTS_REG);
+ 	if (!(sts & DMA_GSTS_IRES))
+ 		goto end;
 -- 
 2.53.0
 
