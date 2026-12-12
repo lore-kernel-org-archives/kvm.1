@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797048817;
-	b=LWhec+cZZ5s7Vq/ShNS2syNnTs5zGffEBUVkrM4JJGgyPEjnVrTBNFFFzoMCYVd9g+Vg
-	 6ML7RIlu+Y02RBUfPJtnLMF7KrH7iyUuT/3QA+5B13iSS5JL4fQIN7CW0vVdPeTTZcvur
-	 6Mx37bmioG33LJlXB7fqI9hZmVlXO1TIJHvMrsF91o1LrmjJmqeuM1hN6GxnvcXmiSr5+
-	 zWbNDCNuTrsz4j7o6ZMDX2BguLh2mbiIPBe+aDWSqN6ef4wbUOoJUTgikpq4oXpRbA9zV
-	 mJ2kMJ0UM8EtAXt3+fG7+YvUKIwRP3fg8z9aum9Wyd3B5BE2vql5YC+8kqoA24NHi4Q==
+	t=1797055989;
+	b=HwLwpXqAN8cTTl6iijO0K2R519hWxeZU90+aOriVop/JiW59zoiR7UiE5nolK4WYSUhC
+	 9B5AKRRl0SpkKTp8A5Fsu5jeZOcDJCSAr2X299qyGzTsdW8gLMADd5Kvjww4u/qBdvzi5
+	 +nT66iaPIAVavH74F5DNOmEvXSohUlEA7f0OapSkS1E6YPPUm/x3V0iB+MKl+3Q+hwlvO
+	 gL6dJZeVo5YR4y/SOGBj8GV+AOqlsCsjrdh2TQYyo+Q1L05aD/6jnyHQ/ceRo7yEeinjL
+	 utI4vCaeivSHSlOP5uOTLPOPU8Bla3EHhSpLjxtHxBgApJtjDN8TecQYGwijdPi5NNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797048817;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797055989;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MMf4AxZurEkTvCzRWFN3vYaKKZtrzz1CQgUuyZW83/I=;
-	b=RUlV8Io5oT8/gdmacZYu+0JONkhwvJngvDI8rMtzfystmQRk29x45kp59WM/D14hSVXQ
-	 b151W18FTA4QtKkXdLU2qMCXzfrgY/ctpuHtepDsOjxaPGToqTaxm52HVhoppd3K+LfLk
-	 iPHe5JHkaaZvATcisIlmxoBB4cpYjNZJKMLDpjJ7HzyeNo3zP3ncoSsQkI5DpftGdSzqz
-	 89Hf56q79V5x5MensBBzSFYNntx+6b57ZYUPrrIrSevey7l+GU681uzHzn6+AVSHItjUt
-	 nl+g7hrULB48IkyPkdtHVB0S+SJ+1gKfwxZ1BnoE89rRUZBvhiHEO61GekgmoiyEBxw==
+	bh=F4BEeBIGNw4QJT7byH4c4QLar/neG5vrFLsjBAGFSyg=;
+	b=v/AVIPYKxlZSDOhaxOZHeTDkTdQshTHcCdhNNwjUhPcz99AMoiWULr7RMc318ZMugIhQ
+	 xfYmmSQgBhcMGTIlVhxVrhNzjMdlpLhNbcWQZHnM9jgqNZXKbU5sG7hu0Z7QUyOmzaoVo
+	 oX42HW1ATRE1bMfUkr67zM2bfePvPnosOTCRpsULtaw4xJz2slgMyyCPx9K/e58xO7eDE
+	 yR96rQlVWP5EVsK5GaK1vk4L3ivF8cPrPOIOMZr6xe4bQB4KEdUmt8vivAxIv9oRII9qW
+	 yWw1XMddF4QjNnUVSp5fgNF6mNA2B+6vvaJF+ofy11SBdNkzj4+WmlWnnKTekhIzvoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=akb0k9Fj;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JaeiaOUr;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D7F7606A31D;
-	Sat, 12 Dec 2026 04:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D7F7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 427BC606A31D
+	for <kvm@vger.kernel.org>; Sat, 12 Dec 2026 06:13:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 427BC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=akb0k9Fj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JaeiaOUr
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38741546de9so579292eec.0
+        for <kvm@vger.kernel.org>; Fri, 11 Dec 2026 22:13:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797048816; x=1828584816;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=MMf4AxZurEkTvCzRWFN3vYaKKZtrzz1CQgUuyZW83/I=;
-  b=akb0k9FjJWm1AaVhNeRs0mUR4913ohJZG2KGOwZMhTXzdv84G7dVhW2v
-   0gE60dmQoXlrHu03vcExol7JOyWzZ+4nywaEsmwcVeLKTuKAxGwEFZCgn
-   AakM3UOWdvuWxbcIse6JM84sjjyE+0RUTIGJtVs/+o72DINg+NB/4KUL/
-   CIssh9pE5xrgc2FpWEeVmhrfgWEW5AiORt4jPm/API2HkCTisOE8DTZnQ
-   GRdU6RHiVlvQD2TWIyRlT1nlxAoOtq3dGXrT3o5epz5xRzvS7KtCV8zLd
-   o7trju/d31x8N9B4IoVRG3i/z7qNYB72HzHR5p88F52a0D9h6UnwL2Ts+
-   A==;
-X-CSE-ConnectionGUID: QhkeIG7iRAOBU/+aGV+7Kw==
-X-CSE-MsgGUID: DfTtRaExRFCcZpG9MmXx5Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6053202"
-X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="6053202"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 20:13:36 -0800
-X-CSE-ConnectionGUID: ncUmi+yzQgWa3n3/G+KUmQ==
-X-CSE-MsgGUID: iSV11umrSSyzh9SRXjdl3Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,95,1794902400"; 
-   d="scan'208";a="16164335"
-Received: from allen-box.sh.intel.com ([10.239.48.101])
-  by fmviesa007.fm.intel.com with ESMTP; 11 Dec 2026 20:13:31 -0800
-From: Lu Baolu <baolu.lu@linux.intel.com>
-To: iommu@lists.linux.dev,
-	x86@kernel.org,
-	linux-coco@lists.linux.dev,
-	kvm@vger.kernel.org
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	yilun.xu@linux.intel.com,
-	xiaoyao.li@intel.com,
-	Chao Gao <chao.gao@intel.com>,
+        d=gmail.com; s=20260707; t=1797055988; x=1797660788; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F4BEeBIGNw4QJT7byH4c4QLar/neG5vrFLsjBAGFSyg=;
+        b=JaeiaOUr+qxZXwqiZh6ko4jf117XSvuOKpWfXUzQOlzyHhG1tuH9hMWmSNAP+cV4hZ
+         Y/TmqegUmNJL1j1Mj28fDOtymyOacHRI1RrIWcZrxGFW2Cl63iYAaDQn82jecU6fs87q
+         yCiAY+TQL9jEZetJowfwLMh4pbcPJlELF6lzMDrcceEv5lwU6uN0OkLpwwkuRX81h+0J
+         JuJTcIIjs95p6i4WorVBQf+cH/SYip/FigYDnmPXP6eyqFV1p0Whv7I/Ogoi4pVu7y2P
+         oB/eZ1xMaL9zzBKId+kN/AbyScC3XiemZ2OwRaYc/UOP4Q3TBkhnmi8bb7k5TEBioRvk
+         2iRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797055988; x=1797660788;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F4BEeBIGNw4QJT7byH4c4QLar/neG5vrFLsjBAGFSyg=;
+        b=JZUJlWPSQLGbGaH56HA2lCkR71OXD11L3MWaPsxGP5liOHZBlfC63oetDA7u/KPeXr
+         Go3mjjcvnRjkwB+oHgOjB5fmVioZtURGrCW8iO+/QNbzqcLBI/PBlNuY+mbkGF1tO322
+         zQc/0xvcIRiFYsw4h4DZEz3HD+vk8RdRJoVRrmZUPNLy6wnlDoAILx+Te8wCH+WViH4U
+         ILIQByiEjeXgOV3WU87t7pYhZ1qH/5/1ligoKyoBPiD7Pd7j8JHxStIlVKyan0Mupp2s
+         If1UyjVoG6zmFwc8TmdIconnkZJgheIYYwPdtu87duYXzGB2UimLjsLtU07/8QSU9W5I
+         fHWQ==
+X-Forwarded-Encrypted: i=1; AL+hErFZLN6CFX+/EjqNFz9HX1+OXScj5XgI1RJTUu1ES8uJ4OpOULnHXVSpVXYcv9zddEekOgc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8eDOwLKgzTA6b11wlCnCd6d/pDBbRWPFhACGUb5GRAP6eYGFyv
+	PA1v2MjXjMnEySNW/tSn1QcyKuj1impneyLd+AmsLLhOELckr+MPTV5/
+X-Gm-Gg: AZFdTZfz2ejKYsTPnblslr7Vx3UAzOpTMGW34KgMQJKqOSF0nvFJ4yn2lBtIIe2L9OU
+	CC0XrsEu09RtkOqAjKf4Kxiz0pWkiEPlmvJnt1heIl6lYOdU4Kc8qWvo3AZnE3OTRNUWrv0Askl
+	UUb3RqfG9TqXeBKDRJ71vsqWePM1ee1kRMLrTE/395fDzTos4mPuEAbiQKFMwuG7JJl837Bikrn
+	yDEbw5N6IPNrSDHVeiaokMkWlsVJz+tdisP7Ausve8WKnPJU2e0wkvUaqsWiANDsdU90DF1chl3
+	5R4ViimEDat6YACnYtPxY5DxB0gB7KfVm4sVLJojp1VOkhjrQPsfWUd80BMi5kSO1TSHmuUOyMZ
+	YQObddErIstuOvU32X3Mbvwx+r7zD8Ey/DWvcpuv5wYKglddbvnu5TMMUgJma8iJtW8ZDxDVNWT
+	HykLhlZCsXqscAZz+40NeToNt2I+N0Krbz9ZW2d0JbPoRnHg/uZvFRUvXWOCr7yZtwHIcKEZRfN
+	WUGvt+tk77EJDHP6s+teSkm3eYKAXdpHKh+36tZFuz3g5E7RPJj++NwcGPtvss8Ao7EqLlfgG3V
+	Q7KWQ4Y2QHjA8Cz2arcMJaqmrYBE1tYwuj4SjBTIvxDSFcgXV0pJaHpn+t4OyfoFDY671fRtzxP
+	Jqe3vXuc=
+X-Received: by 2002:a05:701b:424c:20b0:1b2:4f97:27d7 with SMTP id a92af1059eb24-1b62538f03fmr26403c88.36.1797055988116;
+        Fri, 11 Dec 2026 22:13:08 -0800 (PST)
+Received: from zihui.lxd ([137.132.218.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622170382sm2853207c88.15.2026.12.11.22.13.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 22:13:07 -0800 (PST)
+From: Zihui Guo <youzih27@gmail.com>
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>
+Cc: Chao Gao <chao.gao@intel.com>,
 	Binbin Wu <binbin.wu@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Lu Baolu <baolu.lu@linux.intel.com>
-Subject: [PATCH v4 6/6] coco/tdx-host: Enable trusted DMA on IOMMUs on TSM connect
-Date: Sat, 12 Dec 2026 11:59:40 +0800
-Message-ID: <20261212035940.504658-7-baolu.lu@linux.intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212035940.504658-1-baolu.lu@linux.intel.com>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/4] KVM: nVMX: Add missing guest-state checks on nested VM-Enter
+Date: Sat, 12 Dec 2026 06:12:59 +0000
+Message-ID: <20261212061303.3478504-1-youzih27@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -101,297 +100,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Assigning a device to a TD for private memory access requires DMA from
-that device to be translated by structures controlled by the TDX module.
-An Intel IOMMU with trusted DMA support provides a parallel set of
-translation and invalidation resources for this purpose, initialized
-when TDH.IOMMU.SETUP puts the IOMMU into TDX mode while the host keeps
-the regular translation path.
+Three guest-state checks from SDM Vol. 3C (rev. 093) 29.3.1 are missing
+from nested_vmx_check_guest_state().
 
-Issue TDH.IOMMU.SETUP on demand when the first device behind an IOMMU
-connects through the TSM, rather than for every capable IOMMU at probe
-time, to avoid paying the resource cost (TDX metadata pages and half
-of the domain ID space) for unused IOMMUs. A mutex serializes setup so
-concurrent connects behind the same IOMMU set it up only once.
+Patch 1 adds the canonical check of IA32_S_CET. As Chao suggested, v3
+does it in kvm_is_valid_u_s_cet(), so KVM_SET_MSRS now also rejects a
+non-canonical IA32_U_CET or IA32_S_CET, which the SDM (Vol. 4, Table
+2-2) says these MSRs cannot hold. For the nested check, the hardware
+still checks the value on VM-Enter of vmcs02, since KVM loads it
+unchanged, so this only moves the failure to the consistency checks.
+Patch 2 adds msrs_test cases for it.
 
-Keep an IOMMU in TDX mode until tdx-host unregisters the TSM, then run
-TDH.IOMMU.CLEAR for each configured IOMMU. Exiting TDX mode on the
-last device disconnect could let the host allocate from the upper domain
-ID range before a reconnect (such as after a link error), causing a
-subsequent TDH.IOMMU.SETUP to fail.
+Patches 3 and 4 add the HLT checks: SS.DPL must be 0, and only some
+events may be injected. Here the hardware cannot help, because KVM
+emulates the HLT state of L2 and never loads vmcs12's activity state
+into vmcs02, so L1 currently gets a successful VM-Enter where the
+architecture requires a VM-Entry failure. The injected-event check is
+the TODO suggested in [1]. The v3 series [2] adds other activity-state
+checks to the same function, so these patches may need a trivial rebase
+on top of it. A 2019 patch [3] had similar HLT checks and was not
+merged.
 
-The IOMMU_MT parameter page lists two contiguous buffers for the
-trusted invalidation queue, followed by the metadata pages. The TDX
-module reports how many metadata pages it needs in its global metadata.
-All of them are allocated as one physically contiguous block to keep
-the bookkeeping simple. The parameter page itself is only read by
-TDH.IOMMU.SETUP, so it is freed right after the SEAMCALL.
+Changes in v3:
+- Rebase on kvm-x86/next (c1b9315f601c).
+- Patch 1: check for a canonical value in kvm_is_valid_u_s_cet(),
+  which also covers KVM_SET_MSRS, and move the helper out of line into
+  msrs.c, since the check needs x86.h (Chao).
+- Patch 2: new, msrs_test cases for non-canonical IA32_S_CET and
+  IA32_U_CET values (Chao).
+- Patch 4: fix the comment and the changelog: the saved activity state
+  is derived from vcpu->arch.mp_state (Sashiko).
+- Patch 3: unchanged.
 
-If TDH.IOMMU.CLEAR fails, leave the IOMMU_MT pages allocated and keep
-the IOMMU acquired in the VT-d driver since the TDX module may still
-reference them; later setup attempts (including after module reload)
-will fail with -EBUSY.
+All four are compile-tested only (x86_64 defconfig with KVM_INTEL and
+KVM_AMD, W=1 on the changed files, no warnings, each patch built on its
+own; msrs_test builds). No machine with KVM access and CET was
+available, so none of them was run, and there are no kvm-unit-tests for
+these cases yet.
 
-Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
----
- drivers/virt/coco/tdx-host/Kconfig    |   1 +
- drivers/virt/coco/tdx-host/tdx-host.c | 209 ++++++++++++++++++++++++++
- 2 files changed, 210 insertions(+)
+v2: https://lore.kernel.org/all/20261207063522.3605425-1-youzih27@gmail.com/
+v1: https://lore.kernel.org/all/20261203053449.25917-1-youzih27@gmail.com/
 
-diff --git a/drivers/virt/coco/tdx-host/Kconfig b/drivers/virt/coco/tdx-host/Kconfig
-index f8c8cc29d46c..285c36e0c68e 100644
---- a/drivers/virt/coco/tdx-host/Kconfig
-+++ b/drivers/virt/coco/tdx-host/Kconfig
-@@ -2,6 +2,7 @@ config TDX_HOST_SERVICES
- 	tristate
- 	depends on INTEL_TDX_HOST
- 	depends on PCI
-+	depends on INTEL_IOMMU
- 	select FW_LOADER
- 	select FW_UPLOAD
- 	select PCI_TSM
-diff --git a/drivers/virt/coco/tdx-host/tdx-host.c b/drivers/virt/coco/tdx-host/tdx-host.c
-index 592a11756b72..66604705a1e2 100644
---- a/drivers/virt/coco/tdx-host/tdx-host.c
-+++ b/drivers/virt/coco/tdx-host/tdx-host.c
-@@ -4,12 +4,17 @@
-  *
-  * Copyright (C) 2025 Intel Corporation
-  */
-+#define pr_fmt(fmt) "tdx-host: " fmt
- 
- #include <linux/device/faux.h>
-+#include <linux/dmar.h>
- #include <linux/firmware.h>
-+#include <linux/list.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/pci.h>
- #include <linux/pci-tsm.h>
-+#include <linux/sizes.h>
- #include <linux/sysfs.h>
- #include <linux/tsm.h>
- 
-@@ -33,8 +38,211 @@ static struct tdx_tsm_link *to_tdx_tsm_link(struct pci_tsm *tsm)
- 	return container_of(tsm, struct tdx_tsm_link, pci.base_tsm);
- }
- 
-+/* These describe the trusted invalidation queue buffers. */
-+#define IQ_BUFFER_PAGES		2
-+#define IQ_BUFFER_SIZE		(IQ_BUFFER_PAGES * SZ_4K)
-+
-+/*
-+ * struct tdx_iommu - Host state of an IOMMU in TDX mode
-+ * @node: Link in tdx_iommu_list
-+ * @params: IOMMU information from the VT-d driver
-+ * @tdx_iommu_id: Identifier returned by TDH.IOMMU.SETUP
-+ * @mt_pages: Pages handed to the TDX module by TDH.IOMMU.SETUP
-+ * @mt_order: Allocation order of @mt_pages
-+ */
-+struct tdx_iommu {
-+	struct list_head node;
-+	struct dmar_tdx_params params;
-+	u64 tdx_iommu_id;
-+	void *mt_pages;
-+	unsigned int mt_order;
-+};
-+
-+/* Serializes setup so concurrent connects can't set up an IOMMU twice. */
-+static DEFINE_MUTEX(tdx_iommu_lock);
-+static LIST_HEAD(tdx_iommu_list);
-+
-+/* @pages holds the IQ buffers first, followed by the metadata pages. */
-+static void populate_mt_param(struct tdx_iommu_mt_param *param, void *pages,
-+			      unsigned int nr_mt_pages)
-+{
-+	phys_addr_t pa = __pa(pages);
-+	unsigned int i;
-+
-+	for (i = 0; i < TDX_IOMMU_MT_IQ_NR; i++, pa += IQ_BUFFER_SIZE)
-+		param->iq[i] = pa | IQ_BUFFER_PAGES;
-+
-+	for (i = 0; i < nr_mt_pages; i++, pa += SZ_4K)
-+		param->mt[i] = pa;
-+}
-+
-+static struct tdx_iommu *tdx_iommu_find(u64 reg_base_addr)
-+{
-+	struct tdx_iommu *tiommu;
-+
-+	lockdep_assert_held(&tdx_iommu_lock);
-+
-+	list_for_each_entry(tiommu, &tdx_iommu_list, node)
-+		if (tiommu->params.reg_base_addr == reg_base_addr)
-+			return tiommu;
-+
-+	return NULL;
-+}
-+
-+/* Allocate the IOMMU_MT pages and issue TDH.IOMMU.SETUP. */
-+static int tdx_iommu_setup(struct tdx_iommu *tiommu)
-+{
-+	const struct tdx_sys_info *sysinfo = tdx_get_sysinfo();
-+	struct dmar_tdx_params *params = &tiommu->params;
-+	struct tdx_iommu_mt_param *mt_param;
-+	unsigned int nr_mt_pages;
-+	unsigned int mt_order;
-+	struct page *page;
-+	void *mt_pages;
-+	int ret;
-+	u64 r;
-+
-+	if (!sysinfo)
-+		return -ENXIO;
-+
-+	nr_mt_pages = sysinfo->tdx_connect.iommu_mt_page_count;
-+	if (!nr_mt_pages || nr_mt_pages > TDX_IOMMU_MT_MAX_PAGES)
-+		return -EINVAL;
-+
-+	/* Only read by TDH.IOMMU.SETUP; the TDX module doesn't keep it. */
-+	mt_param = kzalloc_obj(*mt_param);
-+	if (!mt_param)
-+		return -ENOMEM;
-+
-+	/* IOMMU_MT is only a few pages, so a single block is enough. */
-+	mt_order = get_order(TDX_IOMMU_MT_IQ_NR * IQ_BUFFER_SIZE +
-+			     nr_mt_pages * SZ_4K);
-+	page = alloc_pages_node(params->node, GFP_KERNEL | __GFP_ZERO, mt_order);
-+	if (!page) {
-+		ret = -ENOMEM;
-+		goto free_mt_param;
-+	}
-+	mt_pages = page_address(page);
-+
-+	populate_mt_param(mt_param, mt_pages, nr_mt_pages);
-+
-+	ret = dmar_tdx_acquire(params);
-+	if (ret)
-+		goto free_pages;
-+
-+	r = tdh_iommu_setup(params->reg_base_addr, mt_param, &tiommu->tdx_iommu_id);
-+	if (r) {
-+		dmar_tdx_release(params);
-+		pr_err("TDH.IOMMU.SETUP failed, regbase 0x%llx status 0x%llx\n",
-+		       params->reg_base_addr, r);
-+		ret = -EIO;
-+		goto free_pages;
-+	}
-+
-+	tiommu->mt_pages = mt_pages;
-+	tiommu->mt_order = mt_order;
-+	kfree(mt_param);
-+
-+	pr_info("Trusted DMA initialized, regbase 0x%llx\n", params->reg_base_addr);
-+
-+	return 0;
-+
-+free_pages:
-+	free_pages((unsigned long)mt_pages, mt_order);
-+free_mt_param:
-+	kfree(mt_param);
-+	return ret;
-+}
-+
-+/* Issue TDH.IOMMU.CLEAR and release what TDH.IOMMU.SETUP took. */
-+static void tdx_iommu_clear(struct tdx_iommu *tiommu)
-+{
-+	u64 r;
-+
-+	r = tdh_iommu_clear(tiommu->tdx_iommu_id);
-+	if (r) {
-+		pr_err("TDH.IOMMU.CLEAR failed, regbase 0x%llx tdx_iommu_id 0x%llx status 0x%llx\n",
-+		       tiommu->params.reg_base_addr, tiommu->tdx_iommu_id, r);
-+		/* The pages stay with the TDX module. */
-+		return;
-+	}
-+
-+	dmar_tdx_release(&tiommu->params);
-+	free_pages((unsigned long)tiommu->mt_pages, tiommu->mt_order);
-+	tiommu->mt_pages = NULL;
-+}
-+
-+/*
-+ * tdx_iommu_enable() - Enable trusted DMA on the IOMMU translating a device
-+ * @pdev: PCI device that will use trusted DMA
-+ *
-+ * The first device behind an IOMMU transitions that IOMMU into TDX mode.
-+ * The IOMMU then stays in TDX mode until tdx_iommu_disable_all(), so
-+ * that reconnecting devices don't repeat the setup.
-+ *
-+ * Return: 0 on success and error number on failure.
-+ */
-+static int tdx_iommu_enable(struct pci_dev *pdev)
-+{
-+	struct dmar_tdx_params params;
-+	struct tdx_iommu *tiommu;
-+	int ret;
-+
-+	ret = dmar_tdx_get_params(pdev, &params);
-+	if (ret)
-+		return ret;
-+
-+	guard(mutex)(&tdx_iommu_lock);
-+
-+	if (tdx_iommu_find(params.reg_base_addr))
-+		return 0;
-+
-+	tiommu = kzalloc_obj(*tiommu);
-+	if (!tiommu)
-+		return -ENOMEM;
-+
-+	tiommu->params = params;
-+	ret = tdx_iommu_setup(tiommu);
-+	if (ret) {
-+		kfree(tiommu);
-+		return ret;
-+	}
-+
-+	list_add(&tiommu->node, &tdx_iommu_list);
-+
-+	return 0;
-+}
-+
-+/*
-+ * tdx_iommu_disable_all() - Take all IOMMUs out of TDX mode
-+ *
-+ * Call this only after the TSM is unregistered, so no device can still
-+ * be using trusted DMA. If TDH.IOMMU.CLEAR fails for an IOMMU, the TDX
-+ * module may still own its IOMMU_MT pages, so they are leaked. The VT-d
-+ * driver then keeps the IOMMU acquired and rejects later setup attempts.
-+ */
-+static void tdx_iommu_disable_all(void)
-+{
-+	struct tdx_iommu *tiommu, *tmp;
-+
-+	guard(mutex)(&tdx_iommu_lock);
-+
-+	list_for_each_entry_safe(tiommu, tmp, &tdx_iommu_list, node) {
-+		tdx_iommu_clear(tiommu);
-+		list_del(&tiommu->node);
-+		kfree(tiommu);
-+	}
-+}
-+
- static int tdx_tsm_link_connect(struct pci_dev *pdev)
- {
-+	int ret;
-+
-+	ret = tdx_iommu_enable(pdev);
-+	if (ret)
-+		return ret;
-+
-+	/* TDISP connect flow isn't complete yet. Leave the IOMMU in TDX mode. */
- 	return -ENXIO;
- }
- 
-@@ -122,6 +330,7 @@ static struct pci_tsm_ops tdx_tsm_link_ops = {
- static void unregister_link_tsm(void *link)
- {
- 	tsm_unregister(link);
-+	tdx_iommu_disable_all();
- }
- 
- static bool tdx_supports_tdisp(const struct tdx_sys_info *sysinfo)
+[1] https://lore.kernel.org/all/atqDVkHjdJ2iF9Uv@google.com/
+[2] https://lore.kernel.org/all/20261022215146.233479-1-amirmohammad.eftekhar@cispa.de/
+[3] https://lore.kernel.org/all/20190819214650.41991-3-nikita.leshchenko@oracle.com/
+
+Zihui Guo (4):
+  KVM: x86: Reject non-canonical values of IA32_U_CET and IA32_S_CET
+  KVM: selftests: Test non-canonical values of IA32_S_CET and IA32_U_CET
+  KVM: nVMX: Reject nested VM-Enter to HLT with a non-zero SS.DPL
+  KVM: nVMX: Check the event injected into the HLT state on nested
+    VM-Enter
+
+ arch/x86/kvm/msrs.c                         | 23 ++++++++++
+ arch/x86/kvm/msrs.h                         | 19 +-------
+ arch/x86/kvm/vmx/nested.c                   | 49 ++++++++++++++++++---
+ tools/testing/selftests/kvm/x86/msrs_test.c | 19 ++++++++
+ 4 files changed, 85 insertions(+), 25 deletions(-)
+
+
+base-commit: c1b9315f601c33327f94f1bd104b88265432421d
 -- 
-2.53.0
+2.43.0
 
