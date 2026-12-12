@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074148;
-	b=Pm11tagLISA86mQBED7OV9lkzqeWhvzU+kIHwdw0D/h+tEmCa6YyjE3VJV8v0nYssB47
-	 zgsgsOJmbyyDL1CxCQ4ubC7d6SmFyw0BTZ4ob/HZXeZ1jmQCWKap3MGCUKYvq3gpyIJQ0
-	 QAdThtIAcyeJN+jhg3jRDeBIE62TbCp7qvbGqDnXANlDs72Zk/faan6aX596NUr7ooqjs
-	 XUuCsXTExa2R5RoOxkdZWyO9MBsA2RapfR8fHuOb+SbGKhbK9GaxjLrD+crTEV2uYhRVN
-	 XpQAXbwpWN283UIUn1Y6B+0g9rOi3FP13/gBuIOIafXBwB419B1vwccbAvGIF5+S+Zw==
+	t=1797074180;
+	b=fvnFiW9p1r8qBvLLsRjFmOyB4mtFWV8YHulzVfzhjbSrViV6j2JldWeG8dyKswEjMlkq
+	 CVrrcmpOicBlXVWgwj/N/L/KUDkS8vjzyyhrhkSlaEz3n+tBi0nd+uUC0MOzaF5eZgBvE
+	 UmieLLZHn9yluLLF1MtD4vjxA6dGKO6y7M8ClTC+o/vlJoAQBGAEO8469LhzJCh/+Pl3I
+	 GQg3O/FhZIbQ1HjsJlDSgmBGNuCMJk1M+fxebQ170F/WhDkCJnBJQkPIjQMG6HCwgQyaA
+	 X+pUHV7v+JnZrAs+63z27dKj8BX5kDKkH99EcXdRfqTSLr0Ja7RjKQ9NP6uNT0FT38A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074180;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=zrHTcQlV4AyVqIqroeNGeen426XVcR1UEvzisJZZJLE=;
-	b=XI/A1c/idU2E+F30xa7SzgHt84u4XkZZOm5/la/nJaK1PW/juyW17Io/7xyOUapQh+Ys
-	 OKZA3jWgcBIMzm7zePYFCTKXcUlN54AWqWqb/okBQmGtabYzeDmC+SlRgOVJu3yH0esSQ
-	 mw1Je81e0VZGpMqWmmlZ3kLi1oSr1Ih/pZDBRaxTR9gskHyP/LrnTasUFxpOg8XCCCXwh
-	 S/bQvZoKnDW6wSQ+b5Dm2GuM1ndJ4iD6tYErbZZQjSl48KVNTHWuiTLGgM2wAyMDNPQus
-	 Z7qpAOOSVFWChL039IiLJ2uu+8QLVP98zzYV7Sn/MRqGNRK/Mcc2bV2X6LrDLAh8k+Q==
+	bh=s/f15TlOSe7ye3TxZrNREh6cCcaBH4jfENlzsISvsIA=;
+	b=F++msMxyrnLw6MqodDeZNWCYEU0C4ac9OUmtAhz9VGfGnik/lbx8wfZ2yfuePKK8bGS9
+	 ZKL4HLG3QgD827sgQjbaJdCdAXPR6XK0kCvbCP5OE3je58ShNiYrI68Bly0/LMsnjdBjb
+	 JlREsYKgBDSMTbB8mW2YiYhaq+vcbsi3N0XQfrhHLvvtpNdG63E3Cwr2lNpwqkp7c0Bas
+	 qmOLsoCRVnfpWnw6/XgnzGgxQzRVKeiF2NE6PdjANklo4ZSXHAZeP6Dc11cUnEalZQUl6
+	 HnQtwqKz0a50HXtOFrZ75bA/Yijhjl2Vm/vT9yvXutRx8Cjp45NaIb/DWhWK5OSlDfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=opg4PZy8;
-	arc=none smtp.remote-ip=52.35.192.45
-Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=nPJkAE3O;
+	arc=none smtp.remote-ip=52.42.203.116
+Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9A8606A31A;
-	Sat, 12 Dec 2026 11:15:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC9A8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 683AB606A31D;
+	Sat, 12 Dec 2026 11:16:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 683AB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=opg4PZy8
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=nPJkAE3O
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797074147; x=1828610147;
+  t=1797074180; x=1828610180;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=zrHTcQlV4AyVqIqroeNGeen426XVcR1UEvzisJZZJLE=;
-  b=opg4PZy8RpAMwGGVNCX+WCOhun+807VMWYecgPkcfnMvTPOT+Dr3A1bJ
-   nild0lusaBXE5R1rZQZETQ7LviIPv6w0n6TJ1dyznS4+M7KrfjzKBPKD+
-   pjbliEqr2j6NEkXTYuPn5/uyZb6jsnraCnhzkimrx0he/gBL108bzZWCB
-   HDD+fSuGY8iEpoOjBIPFU3DAH+a0KHFO2iXwuO3WEXtAnf1mAEthzHU6Q
-   GRev7RVd7577BsAzcZgDxk4qEd4qUT122ZQs3EBqAWolsCUVwrpDRc/R5
-   jlWqzqWD6j2HLKn99C8dg+3I7TwuyN4ybXmzWdbsFuv1VgzaWp/JKymIW
-   g==;
-X-CSE-ConnectionGUID: oiDtGKTDRwuyn418kZiKpQ==
-X-CSE-MsgGUID: 26xPqXpIRoKIDDSLEGJbWA==
+  bh=s/f15TlOSe7ye3TxZrNREh6cCcaBH4jfENlzsISvsIA=;
+  b=nPJkAE3O0U/mDN8yKQ+X0xzIwK9W42J+DMbyxa270GvdmruTwjCOjPJb
+   kDq7GP3frtKHuRD7DqAL/EW+rhP+yyNuy0sFapg2PIr/Y07BgO6ugJGXz
+   ZKM9/2L5PZwy8upb1r00cJbFD0+1D/sEGIxAZojVmmKYGE8NCMkLlNCli
+   10yrDMS6Z6yj8DnHsxZw2v0upF5ro8heekove2c+AekfV7AC2LOH0McQX
+   7bHhSQmvGX0/PlO+vwvzVuKWkIvMVfSEeEOHGE5bnYeQp729r2LMtcxjD
+   C3H9hQVETy5b0YxsoNVJjF1cKO3zIWbUT5W7v2DBYflSVFM1BHcS8DA9r
+   w==;
+X-CSE-ConnectionGUID: u226aeRGQcmdOdWxfBoVlA==
+X-CSE-MsgGUID: agySffA1SrO6YInA5XN8ng==
 X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
-   d="scan'208";a="36465272"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:15:45 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:7409]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.0.229:2525] with esmtp (Farcaster)
- id 0ac5b668-b387-4daa-8868-de5b98881245; Sat, 12 Dec 2026 11:15:44 +0000 (UTC)
-X-Farcaster-Flow-ID: 0ac5b668-b387-4daa-8868-de5b98881245
+   d="scan'208";a="36774800"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:16:20 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:9165]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.243:2525] with esmtp (Farcaster)
+ id 56fb06a2-b6be-44e8-b4a4-01206e6ce688; Sat, 12 Dec 2026 11:16:19 +0000 (UTC)
+X-Farcaster-Flow-ID: 56fb06a2-b6be-44e8-b4a4-01206e6ce688
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:15:44 +0000
+ Sat, 12 Dec 2026 11:16:18 +0000
 Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
  EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:15:40 +0000
+ Sat, 12 Dec 2026 11:16:15 +0000
 From: Alexander Graf <graf@amazon.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
 	<arnd@arndb.de>
@@ -79,9 +79,9 @@ CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
 	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
 	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
 	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v3 02/23] nitro_enclaves: Release the reference on a rejected region page
-Date: Sat, 12 Dec 2026 11:13:52 +0000
-Message-ID: <28be81a124a52530688278ff9da4f546a75861e6.1797067714.git.graf@amazon.com>
+Subject: [PATCH v3 03/23] nitro_enclaves: Request write access to enclave memory regions
+Date: Sat, 12 Dec 2026 11:13:53 +0000
+Message-ID: <f7cca4463cb1f0bcbdb59e4c9928b262497b8cda.1797067714.git.graf@amazon.com>
 X-Mailer: git-send-email 2.47.1
 In-Reply-To: <cover.1797062400.git.graf@amazon.com>
 References: <cover.1797062400.git.graf@amazon.com>
@@ -96,68 +96,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-A process that passes ordinary anonymous memory to
-NE_SET_USER_MEMORY_REGION can leak one page reference each time the driver
-rejects it with NE_ERR_MEM_NOT_HUGE_PAGE. Any process with permission to open
-/dev/nitro_enclaves and create an enclave can repeat that, which may lead
-to situations where the system runs out of memory.
+NE_SET_USER_MEMORY_REGION takes its page references with
+get_user_pages_unlocked() and plain FOLL_GET, which only asks for read
+access. The Nitro Enclaves device then writes to those pages for as long
+as the enclave owns them. So we accept regions that the calling process
+cannot write itself, for example a PROT_READ mapping.
 
-The ioctl takes a reference on one page at a time and only counts it in
-ne_mem_region->nr_pages once that page has passed both of the checks
-that follow, ne_sanity_check_user_mem_region_page() and
-ne_merge_phys_contig_memory_regions(). The put_pages unwind walks
-[0, nr_pages), so it misses the page whose check just failed.
+Enclave memory has to be writable by the process that owns it, because
+the device writes it. Pass FOLL_WRITE as well, so that
+get_user_pages_unlocked() faults the pages in for writing and fails with
+-EFAULT when the mapping does not allow writes.
 
-Count the reference as soon as get_user_pages_unlocked() reports it, so
-that the unwind covers it.
+User space can see this change: a region without write permission used
+to be accepted and now fails with -EFAULT. Callers that map enclave
+memory PROT_READ | PROT_WRITE, like
+samples/nitro_enclaves/ne_ioctl_sample.c, are not affected.
 
 Fixes: 7dc9d4309fdb ("nitro_enclaves: Add logic for setting an enclave memory region")
 Cc: stable@vger.kernel.org
 Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 0d7bdad924b73..a50dc4f737b55 100644
+index a50dc4f737b55..bb16a35f82fc0 100644
 --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -963,8 +963,8 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
- 		gup_rc = get_user_pages_unlocked(mem_region.userspace_addr + memory_size, 1,
- 						 ne_mem_region->pages + i, FOLL_GET);
- 
--		if (gup_rc < 0) {
--			rc = gup_rc;
-+		if (gup_rc != 1) {
-+			rc = gup_rc < 0 ? gup_rc : -EFAULT;
- 
- 			dev_err_ratelimited(ne_misc_dev.this_device,
- 					    "Error in get user pages [rc=%d]\n", rc);
-@@ -972,6 +972,12 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
- 			goto put_pages;
+@@ -961,7 +961,7 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
  		}
  
-+		/*
-+		 * Count the reference before the checks below, so that the
-+		 * put_pages unwind releases this page as well.
-+		 */
-+		ne_mem_region->nr_pages++;
-+
- 		rc = ne_sanity_check_user_mem_region_page(ne_enclave, ne_mem_region->pages[i]);
- 		if (rc < 0)
- 			goto put_pages;
-@@ -983,8 +989,6 @@ static int ne_set_user_memory_region_ioctl(struct ne_enclave *ne_enclave,
- 			goto put_pages;
+ 		gup_rc = get_user_pages_unlocked(mem_region.userspace_addr + memory_size, 1,
+-						 ne_mem_region->pages + i, FOLL_GET);
++						 ne_mem_region->pages + i, FOLL_GET | FOLL_WRITE);
  
- 		memory_size += page_size(ne_mem_region->pages[i]);
--
--		ne_mem_region->nr_pages++;
- 	} while (memory_size < mem_region.memory_size);
- 
- 	if ((ne_enclave->nr_mem_regions + phys_contig_mem_regions.num) >
+ 		if (gup_rc != 1) {
+ 			rc = gup_rc < 0 ? gup_rc : -EFAULT;
 -- 
 2.47.1
 
