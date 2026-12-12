@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034784;
-	b=rOZ4ImOZ/Z5Mij2LiTVNAUI+8XUZdHz3dd5h67JP0w2u5D5FMo/3P1gKxJF4HIJl9AwZ
-	 1t8KdN6mm9BW2cWpORmcfOjHlb+MuLMXTZFRoFv8C2OZ39BSEPjmyqrUWf4URfh7upuKd
-	 9T3i+4kp6Tnmzhg2y1mvMikrhtgB5wYf54hggoCH7GOcblfZN6kGd9vaiQyDf5m38kkoq
-	 jNbLYlkrWGTZhzeJ0mIebvdPou6p43vB8BAkHR4lELBV+Hp/TizUSaBEIMY3CGixEJGUH
-	 OontalM1QFe2mQElM5Vsyxqrn5tF1670bOnmox0mmGPThtHT3g6YH673/+rLxTjQnKg==
+	t=1797034786;
+	b=HPcszYR8AQjfDJCBa+h2C5vs9DU1JYFjUw4Up5LKNQTov41AU9kY+atm7TC2QFzABK/1
+	 I+U+SWhWwWq0CAdWR5oQdLukg8XG2n+wYvpINY96ffjgU5S97k/omcX8ApirRfuAAjHxU
+	 fLes/dzr/ZU32MSPXDdjzcmM/a32upYkcV5t1a/6TabA5xebJlcruclQFpGHCMqKp0OsW
+	 Wu64IGDh3smLOmcoSwrypoUPAAj4MNrgG9EMklrlrDgZPdG3F4XN7IPUpgCyQSf44SdKp
+	 66opZvs90Fe4CxKFtcc+1Kg+J4pIpDMj0Z1hO3puts4XMnC2GVlFSR7UjU0FrGPE2EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034784;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034786;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=VR5AVeGQUp+6U7v1Wu+mjbClurjElRrChkXYz/K+Kds=;
-	b=QmOCxUxONNG5x+zqOG9A/+pKnY4DATqumQaGWcQ+N8o30jQrh6sdNmCJxaQYFxk1gNoA
-	 f8NQ60kItHXsZXVtpoKfrZM24SxTTZsoTM6UinoYCNaI+4aoEWKIqAykGF5jfJSceY5Wi
-	 ubFWuDoAq1TEchxUFuCRvTWI4MvzUoeICEVoEqQhhzAD0j1yhWq3aMswAdmefAngB5OD3
-	 4HyDI6ez755G6tk7qZD8s+n7F44aqWEytt6jovkr/fJRLi+6ltOIhDONR/ib8UmQCFA1N
-	 SDtouAXxIZJBo0rPrEdqHPqTb20uqtFYGAvY9vwccsUWroRpMkZ9mA+v1wpnEFQ4bsw==
+	bh=VqOaAPxDYRko0g9gx4dgoDqdtXjj13uK0cOJplhmIAw=;
+	b=UAVSG2Pi6oPEI9AQonnEOjknfp2IWorVOqihtaNjVduprZZUMNQZKVVK/zXlOUVpQxa6
+	 zqoc/wepeyzJoiV3M/avYewSYb17wcCwWQeBp5btBz5/kXUX8qBKkXPbwH0DQpRgSAEWx
+	 A/MdhExEdQRgHtpuPUjSTtMM9Z2mN3xMZR8KbTru+STKSP8xrioiXmfTBBNsws+b+RjM6
+	 GYYA504VALzJMK3L4/pM2BRmU5R9UqFHHhTDXw2hYui3pa1nVV8B4TaEABpHKyVLJvL97
+	 /XT9dnSSg/kt9R/M48Z8mWwnKQJrCrvgPhujpdPrNplbL7NOXTvzkWwar6AXHa83B5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beiwRvkl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5L1I5EY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E61B6606A31A
-	for <kvm@vger.kernel.org>; Sat, 12 Dec 2026 00:19:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25098606A338
+	for <kvm@vger.kernel.org>; Sat, 12 Dec 2026 00:19:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beiwRvkl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2709C1F00936;
-	Sat, 12 Dec 2026 00:19:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G5L1I5EY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FDF71F00936;
+	Sat, 12 Dec 2026 00:19:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797034783;
-	bh=VR5AVeGQUp+6U7v1Wu+mjbClurjElRrChkXYz/K+Kds=;
+	s=k20260515; t=1797034785;
+	bh=VqOaAPxDYRko0g9gx4dgoDqdtXjj13uK0cOJplhmIAw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=beiwRvklqWXvwMg5cAi97kiulbX34hNBTpJD4RnsOCp24RjNlN2CHmaShPcMFflQR
-	 2V+52QjYDKSzeXHbkiUJ6ScKmOeeuz3j/KJaKtFXq9DdKLwSnltRigs4iT1ND6Smb0
-	 5qJYYpNCBUAuxRZTpLUaSWflIQx0V3OCQ50U8iJN6CjVke9ock4ziqhxD4DPN4cO1A
-	 5NGcOdjx/ZoAhUcWwZHuIiEZ2H1oNkt5vnvetaVWKZSg5DE+hGmpasHos7lHZ0Y65h
-	 q4Vvy1Olbw26l+X2j6Jr78jfj6K+FDrAve3fJRGGdzBsi62HdMmq1+lCfPUpZ4r0Ka
-	 foAZSwjWkh6sA==
+	b=G5L1I5EYdy0+Pwti0z+02cLbv4D1CRQ0mTKPhR+lJOrBk8IAS4hQIcy7rHrmfjpf9
+	 yygW2WnRboJkNbNjL2nPC3jGwrkzhJ8jQFbuhr2lCx7ThCOiCsOnoVYLdFM0BpvDMp
+	 cmuyq+eNRW4mAPAz1DO8AEGoSms/8BwNZyqTdEVXMgF+6rbRRY2iwBNbZ5kmwkMmVt
+	 z0dptzXJk8XqXJHUsXD4/CrYXRZJY6Ad+DJIVqglyhneaknp0K6Pv+4VgAZBApKX4X
+	 Um8WFHd3wD94HH8OCr/UIac6/mUwdgzvBLex2e4cnaH9cjWjXMp/tlW8rmJh66YQIB
+	 8DQ4qMylvUNbg==
 From: Will Deacon <will@kernel.org>
 To: Julien Thierry <julien.thierry.kdev@gmail.com>,
 	Mika Tammi <mikatammi@gmail.com>
@@ -47,13 +47,14 @@ Cc: catalin.marinas@arm.com,
 	mark.rutland@arm.com,
 	kernel-team@android.com,
 	Will Deacon <will@kernel.org>,
-	kvm@vger.kernel.org
-Subject: Re: [PATCH kvmtool] Use %llu instead of %Lu (for musl compatibility)
-Date: Sat, 12 Dec 2026 00:19:34 +0000
-Message-ID: <179703343649.1657676.17824429236259006304.b4-ty@kernel.org>
+	kvm@vger.kernel.org,
+	Alexandru Elisei <alexandru.elisei@arm.com>
+Subject: Re: [PATCH kvmtool v2 1/2] Set the VCPU affinity with sched_setaffinity() (for musl compatibility)
+Date: Sat, 12 Dec 2026 00:19:35 +0000
+Message-ID: <179703348632.1658301.11470740557639230550.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261128114931.68152-1-mikatammi@gmail.com>
-References: <20261128114931.68152-1-mikatammi@gmail.com>
+In-Reply-To: <20261130220543.70217-1-mikatammi@gmail.com>
+References: <20261130220543.70217-1-mikatammi@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -66,20 +67,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Sat, 28 Nov 2026 12:49:31 +0100, Mika Tammi wrote:
-> The C standard defines the L length modifier only for floating-point
-> conversions. glibc's printf() treats %Lu as %llu, but musl's fails at
-> it, and the message ends where the number should be. With musl, the
-> line that lkvm prints when it starts a guest stops after "-m":
+On Mon, 30 Nov 2026 23:05:42 +0100, Mika Tammi wrote:
+> Commit 4c90ccf4c593 ("Correctly apply --vcpu-affinity to the VCPU
+> threads") creates the VCPU threads with pthread_attr_setaffinity_np().
+> That is a glibc extension, which musl doesn't have, so kvmtool no longer
+> builds with musl:
 > 
->   Info: # lkvm run -k /guest/Image -m
+>   util/util.c:221:23: error: implicit declaration of function 'pthread_attr_setaffinity_np'; did you mean 'pthread_setaffinity_np'? [-Wimplicit-function-declaration]
 > 
 > [...]
 
 Applied to kvmtool (master), thanks!
 
-[1/1] Use %llu instead of %Lu (for musl compatibility)
-      https://git.kernel.org/will/kvmtool/c/c4dc11ebbeb5
+[1/2] Set the VCPU affinity with sched_setaffinity() (for musl compatibility)
+      https://git.kernel.org/will/kvmtool/c/5dfbb6a1bbda
+[2/2] Remove kvm_create_vcpu_thread()
+      https://git.kernel.org/will/kvmtool/c/01c6e426db5e
 
 Cheers,
 -- 
