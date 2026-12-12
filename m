@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069523;
-	b=dgYuHx/Gj2jwlbIr2IBGJSXb2Ct5Ppoo0qZP1g+/2791w3BTAsNHbtVMYvUlJbQKKt2v
-	 MmzRBVVcPfWrii5nFLu1umPDcRTQFaC9+0oLw5KnSeXimGR/Cq7ULigYU4wCTk45n7VNW
-	 IGKdYBfgb9jcINzIQo4bF5FYVTM0SC2sKa+0Nj8bG54GIsrFlNV92G4V2jBAi8hUJZR/9
-	 ZU8ceEycycJcKuakQ/4yJLea0L+QD9iNMxckvWS04Co7NgZCIv7SHTf6bNlzx0MHx17XG
-	 dWtY0+sfL9vtWZUM8ec6pCbOo7PLdcvbbBiVmBR1Tntfzzg6iRRs34WYSH9bvOQF0nw==
+	t=1797070214;
+	b=uTKsDXTnHy4eBS9qu79Eh2Kg0Fjwchto5nlMCeGDX1hIEfUm5OBh+D6tGW7SKCM55IKA
+	 8Ni1mk0IT4TnDE94C66o7RNk2gNkUljigc1WIt4mcQAQvXG4i/oxuOt0kYLsBtvni5TP0
+	 gE/BxEUrvC9TVk03Jufm+F6lZjvZIjocdlOsWpejX44yPVOG9nigGm3MYH/LuaDR31VMw
+	 GmJ5kg0hEMrhwUI0GNegW3GaUSFglfjv7LcKW8nC8X/LZvlNxQpEu4fIUm4VmYSk2M89g
+	 J3OaC26l0LgQmkRO3QHUZICwyFhig866cJVtsr2jWmeCtSow6Bmcug/ru+5WuYBwQTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069523;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Vkyx6WYFOntrFNkjpf8McjRb3z+tntsvM+sgpRSXsNU=;
-	b=N1k1R63fbLpt4p6BIU1mOgoJVTjWDNyPhkIda94sSVWUw9cj+A8aOUH0+9vyKiWr3hfo
-	 sgS8HP08aLdiE64ZiLt1hdH7pfxeze9QUfJVDyHPPW1OC/z6qafq9EQmyMPHvM0lWlEpg
-	 aRStfyTt8oP878MQNmzVIPKPHvfwp3LhwzZL3UvzjlVIbyp2GTfrsaQksDsROPjVCO+sy
-	 GYBENBSKOlYsQsBmOKVHesN3EG7V669hDg5rooJ+5MEO02FOqIbvFMGk2uXoSD22JbleR
-	 roqoSyD0kAk6KxJBO44i5HeqJyCSLDJQn8U2EwikrMjxG6JfSO2JE76frUqeN7PJuhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070214;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=KFYTc5auffWtnTTUCJe0CWQ4TxnMg3qcNmsXNH40Rt0=;
+	b=QeguUtAqWIdXX7Lx8lslsgKTTONk4M7ALSdlsZ+LF6VvcTLmuTT+l69bpjTsomycOYHF
+	 Gg31rBUZbaGckfdHzSIKu+3WtX1vEwNI4yUWZSTz/CUTxUFRzQxANatEWX25jVyX7REmT
+	 7xkZKwXtPeJ0eC7D1/qe/xPTl7oRA6KVQsGhy3/DNL+7zqVx7DxcF+v0jD/CV0b9+8q5b
+	 Xni5HEShpHK4KbIkc8uxa1+jp6kGmX9kp0pnyNeRlVhUbqZTNTJqSgLOKsivztyqAfIV+
+	 AwkqvhssPoOUQFo8uD13vurn5s/VGN9MCX+jdNSA+d3Pp+qqFZhOQfV3mM0fypp8eYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtyVVbt6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Of8NXUkh;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCAA606A327;
-	Sat, 12 Dec 2026 09:58:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF229606A327
+	for <kvm@vger.kernel.org>; Sat, 12 Dec 2026 10:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF229606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtyVVbt6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68EE51F00936;
-	Sat, 12 Dec 2026 09:58:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797069523;
-	bh=Vkyx6WYFOntrFNkjpf8McjRb3z+tntsvM+sgpRSXsNU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QtyVVbt644fq5J0+ZpeAIzBocYSbWVFH9CXVz7Kepo2mdctBr0Ob/AsUz43wEVId/
-	 f7t70Tel/ZX/EmqoK5OCpn88ZCjooWV6bkYxOrq/BhskzKYUv1xx2uOH+8dSqGVKG0
-	 W1ptFEgTyaHrAswbM/oKFXYUT3penaTQ4Yk52RhDIDLOWO6FmJbETiI/OFdOVxH7TI
-	 bmITYe5Fjq1F8Vv6pWCeJaRojKUh2ErkeaxiQwmJjEpKPYbO1N3EUANVqB1ailC9B1
-	 wxWv9y8PLziaotT8G9lG57Q++tPQZqG8Et7FopZDWhdlRKWvUevtPEFOPTb5eLT4Dj
-	 K9K0NgcR9z0mg==
-Message-ID: <sashiko-outbox-265344@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] vsock/virtio: account TX skbs to the
- =?utf-8?b?c2VuZGVy4oCZcw==?= memcg
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jonathan Bastari Thamrin" <thamrinjonathan@gmail.com>
-Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261211-vsock-l2-v1-1-762f8b038216@gmail.com>
-References: <20261211-vsock-l2-v1-1-762f8b038216@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Of8NXUkh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797070214;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KFYTc5auffWtnTTUCJe0CWQ4TxnMg3qcNmsXNH40Rt0=;
+	b=Of8NXUkhlSubPCK5dcj9sTTjT4ofQr5l5YkQ9z4p1O6apx8a6Qj/0ovp5w7mKZJogfDmDS
+	5YcSKCwBka3gE2ZWo+Z43Q+YDWgYa7oJxAvvpVRBgdHS+11Tw/7tXuc060YO3npEYTvRdq
+	VQSpTQ5747qeAyG2HHFEDLs1PFVpW4U=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-595-iHsN6tDkN1ab7B0oIhDG0w-1; Sat,
+ 12 Dec 2026 10:10:08 +0000
+X-MC-Unique: iHsN6tDkN1ab7B0oIhDG0w-1
+X-Mimecast-MFC-AGG-ID: iHsN6tDkN1ab7B0oIhDG0w_1797070205
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A4F2B1956089;
+	Sat, 12 Dec 2026 10:10:04 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8BAAC30002D1;
+	Sat, 12 Dec 2026 10:09:57 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: David Woodhouse <dwmw2@infradead.org>
+Cc: kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	xen-devel@lists.xenproject.org,
+	x86@kernel.org,
+	Sean Christopherson <seanjc@google.com>,
+	Paul Durrant <paul@xen.org>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Juergen Gross <jgross@suse.com>,
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Sascha Bischoff <Sascha.Bischoff@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Jack Allister <jalliste@amazon.com>,
+	Dongli Zhang <dongli.zhang@oracle.com>,
+	joe.jin@oracle.com,
+	David Woodhouse <dwmw@amazon.co.uk>
+Subject: Re: [PATCH v13 07/26] KVM: x86: Don't latch the Hyper-V TSC page from a superseded snapshot
+Date: Sat, 12 Dec 2026 11:09:55 +0100
+Message-ID: <20261212100956.1370769-1-pbonzini@redhat.com>
+In-Reply-To: <20261111180922.4177927-8-dwmw2@infradead.org>
+References: <20261111180922.4177927-1-dwmw2@infradead.org> <20261111180922.4177927-8-dwmw2@infradead.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,104 +102,129 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 09:58:43 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] vsock/virtio: virtio_transport_collapse_rx_queue() bypasses
-  memcg accounting
-- [High] vsock/virtio: GFP_KERNEL_ACCOUNT on control skbs breaks
-  teardown and credit
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] vsock: broken SEQPACKET atomicity in
-  virtio_transport_send_pkt_info() [1]
---
+On Wed, 11 Nov 2026 10:09:03 -0800, David Woodhouse wrote:
+> From: David Woodhouse <dwmw@amazon.co.uk>
+>
+> The Hyper-V TSC page is rewritten from kvm_guest_time_update() when its
+> HOST_CHANGED state is set, and latches to HV_TSC_PAGE_SET, which blocks
+> further rewrites. But the state is set before the new pvclock snapshot
+> is published (setting it takes hv_lock, a mutex, so it cannot happen
+> inside the tsc_write_lock section), and nothing validates the snapshot
+> the consumer is holding. Two interleavings latch stale parameters which
+> nothing then rewrites until some unrelated clock event invalidates the
+> page again:
+>
+>  - A vCPU handling an unrelated KVM_REQ_CLOCK_UPDATE completes its
+>    pvclock read, is preempted (or sleeps in kvm_write_guest(), holding
+>    hv_lock), a KVM_SET_CLOCK completes meanwhile, and the vCPU then
+>    writes the page from the old snapshot and sets HV_TSC_PAGE_SET —
+>    consuming the state intended for the new one.
+>
+>  - The state is consumed legitimately an instant before the publish,
+>    writing values which were current at that moment and superseded the
+>    next; the CLOCK_UPDATE broadcast which follows the publish finds
+>    HV_TSC_PAGE_SET and rewrites nothing.
+>
+> For a KVM_SET_CLOCK stepping kvmclock_offset — a live migration
+> restore — the page is left disagreeing with the restored clock by the
+> full step.
+>
+> Close the first at the consumer: kvm_hv_setup_tsc_page() revalidates
+> the pvclock seqcount under hv_lock — it must be under the lock, or the
+> consumer could be preempted between a check and the consumption — and
+> requeues the clock update rather than consume the state against a
+> superseded snapshot. Close the second by re-marking the page once the
+> new snapshot is published, with a CLOCK_UPDATE queued on every vCPU
+> behind the re-mark: the broadcast from kvm_end_pvclock_update() can
+> have been entirely consumed by then, and no vCPU in particular is
+> guaranteed to ever run again. The hv_lock mutex which lets a consumer
+> sleep across the whole update is also what serializes its write
+> against the re-mark, so the queued consumer always finds either fresh
+> page contents or the HOST_CHANGED state; guests which never enabled
+> the page skip the broadcast entirely.
+>
+> Fixes: cc9cfddb0433 ("KVM: x86: hyper-v: Track Hyper-V TSC page status")
+> Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+> ---
+>  arch/x86/kvm/hyperv.c | 20 ++++++++++++++++++--
+>  arch/x86/kvm/hyperv.h | 10 ++++++----
+>  arch/x86/kvm/x86.c    | 36 +++++++++++++++++++++++++++++++++++-
+>  3 files changed, 59 insertions(+), 7 deletions(-)
+>
+> diff --git a/arch/x86/kvm/hyperv.c b/arch/x86/kvm/hyperv.c
+> index 5d2e3617c952..56da410a7f32 100644
+> --- a/arch/x86/kvm/hyperv.c
+> +++ b/arch/x86/kvm/hyperv.c
+> @@ -1182,9 +1182,11 @@ static inline bool tsc_page_update_unsafe(struct kvm_hv *hv)
+>  		hv->hv_tsc_emulation_control;
+>  }
+>  
+> -void kvm_hv_setup_tsc_page(struct kvm *kvm,
+> -			   struct pvclock_vcpu_time_info *hv_clock)
+> +void kvm_hv_setup_tsc_page(struct kvm_vcpu *v,
+> +			   struct pvclock_vcpu_time_info *hv_clock,
+> +			   unsigned int seq)
+>  {
+> +	struct kvm *kvm = v->kvm;
+>  	struct kvm_hv *hv = to_kvm_hv(kvm);
+>  	u32 tsc_seq;
+>  	u64 gfn;
+> @@ -1202,6 +1204,20 @@ void kvm_hv_setup_tsc_page(struct kvm *kvm,
+>  	if (!(hv->hv_tsc_page & HV_X64_MSR_TSC_REFERENCE_ENABLE))
+>  		return;
+>  
+> +	/*
+> +	 * @hv_clock derives from the pvclock snapshot current at @seq.
+> +	 * Consuming the HOST_CHANGED state against a superseded snapshot
+> +	 * would latch stale parameters as HV_TSC_PAGE_SET, which nothing
+> +	 * then rewrites; the check must be made here, under hv_lock, or
+> +	 * this vCPU could be preempted between a check and the
+> +	 * consumption while an update completes. Leave the state alone
+> +	 * and requeue; the retry reads the new snapshot.
 
-commit 1c6e1bce10249f2cc39ded000c00ee839ccda818
-Author: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+	 * @hv_clock derives from the pvclock snapshot current at @seq.
+	 * If the snapshot is stale, the HOST_CHANGED state would become
+	 * HV_TSC_PAGE_SET but no one would trigger another update.
+	 * Check it here under hv_lock, so that hv_tsc_page_status
+	 * is stable.
 
-vsock/virtio: account TX skbs to the sender's memcg
+>  }
+>  
+> +/*
+> + * Re-mark the Hyper-V TSC page once a new pvclock snapshot is published:
+> + * the mark made before the update may have been legitimately consumed an
+> + * instant before the publish, writing values the publish then superseded.
+> + * The consumer must be queued after the re-mark: the CLOCK_UPDATE
+> + * broadcast from kvm_end_pvclock_update() can have been entirely consumed
+> + * by the time the re-mark lands, since a consumer may sleep in
+> + * kvm_hv_setup_tsc_page() (hv_lock is a mutex) across the whole update —
+> + * the same sleep which serializes it against this re-mark. Queue on
+> + * every vCPU: any one suffices (the page is VM-wide), but none in
+> + * particular is guaranteed to ever run again.
+> + */
+> +static void kvm_hv_remark_tsc_page(struct kvm *kvm)
 
-This commit switches virtio_transport_alloc_skb() from GFP_KERNEL to
-GFP_KERNEL_ACCOUNT so transmitted vsock skbs are accounted to the sending
-task's memory cgroup.
+Maybe my English is not too good, but "mark" what?  Just make
+kvm_hv_request_tsc_page_update return the state:
 
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virt=
-io_transport_common.c
-> index 1e762a480df49..ab90046a038c7 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-> @@ -227,7 +227,7 @@ static struct sk_buff *virtio_transport_alloc_skb(str=
-uct virtio_vsock_pkt_info *
->  	if (!zcopy)
->  		skb_len +=3D payload_len;
-> =20
-> -	skb =3D virtio_vsock_alloc_skb(skb_len, GFP_KERNEL);
-> +	skb =3D virtio_vsock_alloc_skb(skb_len, GFP_KERNEL_ACCOUNT);
->  	if (!skb)
->  		return NULL;
+	guard(mutex)(&hv->hv_lock);
+	if (hv->hv_tsc_page_status == HV_TSC_PAGE_SET &&
+	    !tsc_page_update_unsafe(hv))
+		hv->hv_tsc_page_status = HV_TSC_PAGE_HOST_CHANGED;
 
-[Severity: High]
-Can virtio_transport_collapse_rx_queue() still bypass memcg accounting over
-vsock_loopback?
+	return hv->hv_tsc_page_status == HV_TSC_PAGE_HOST_CHANGED;
 
-When skb_queue_len(&vvs->rx_queue) reaches vvs->buf_alloc / SKB_TRUESIZE(0)
-in virtio_transport_recv_enqueue(), virtio_transport_collapse_rx_queue()
-copies queued packets into replacement skbs allocated with GFP_KERNEL and
-frees the original sender-accounted skbs via consume_skb().  That uncharges
-the sender's memcg while leaving the payload pinned in unaccounted slab
-memory, so an unprivileged task in a memory.max-limited cgroup can still pin
-unbounded kernel memory over loopback.
+and here you don't need a new function:
 
-Changing that allocation to GFP_KERNEL_ACCOUNT alone is not enough because
-vsock_loopback_work() runs in a root-cgroup kworker thread, so preserving
-accounting across collapse requires explicitly charging the socket's memcg
-(for example via set_active_memcg() with sk->sk_memcg).
+> +	/* As in kvm_update_masterclock(): re-mark after publishing. */
+> +	kvm_hv_remark_tsc_page(kvm);
 
-[Severity: High]
-Should GFP_KERNEL_ACCOUNT be restricted to data packets rather than applied
-to zero-payload control skbs?
+	if (kvm_hv_request_tsc_page_update(kvm))
+		kvm_make_all_cpus_request(kvm, KVM_REQ_CLOCK_UPDATE);
 
-Charging OP_SHUTDOWN and OP_RST skbs in virtio_transport_close() can trigger
-a memcg OOM kill during close() at memory.max.  For an exiting OOM victim,
-try_charge_memcg() fails with -ENOMEM, virtio_transport_close() ignores the
-error, and close_work delays purging vvs->rx_queue by VSOCK_CLOSE_TIMEOUT
-(8 seconds), keeping the victim's queued skbs charged after exit.
+Paolo
 
-On the receive path, virtio_transport_stream_do_dequeue() and the other
-dequeue callers charge OP_CREDIT_UPDATE to the receiver's memcg and ignore
--ENOMEM, which can OOM-kill during recvmsg() or drop the credit update and
-permanently deadlock a zero-credit sender.
-
-In vhost_vsock, virtio_transport_recv_listen() runs in the VMM's memcg via
-vhost_task_create() and ignores -ENOMEM from virtio_transport_send_response=
-()
-after enqueueing the child for accept(), leaving a half-open connection whi=
-le
-the guest connect() hangs.
-
-Keeping GFP_KERNEL for control packets and using GFP_KERNEL_ACCOUNT only wh=
-en
-payload_len > 0 (or info->op =3D=3D VIRTIO_VSOCK_OP_RW) avoids these regres=
-sions
-while still accounting payload buffers.
-
-[Severity: High]
-This problem wasn't introduced by this patch, but switching to
-GFP_KERNEL_ACCOUNT makes mid-message -ENOMEM failures in
-virtio_transport_send_pkt_info() [1] reachable under cgroup memory
-limits, breaking SOCK_SEQPACKET atomicity.
-
-When a multi-skb SOCK_SEQPACKET message fails to allocate a later skb in
-virtio_transport_send_pkt_info(), the loop breaks and returns a short write
-after earlier fragments were already queued without VIRTIO_VSOCK_SEQ_EOM.
-If vsock_connectible_sendmsg() is then interrupted or non-blocking, the
-partial message is orphaned on the wire and the peer hangs waiting for the
-missing EOM flag.
-
-[1] https://sashiko.dev/#/bug/linux-94ae2788-690e-4957-95ae-f531539697ac
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-vsock-l2-v=
-1-1-762f8b038216@gmail.com?part=3D1
