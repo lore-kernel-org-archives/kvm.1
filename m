@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168054;
-	b=MgMRPblva6nrz/0DPm6feYCrG3CT3Qg6WNI7f8driP80A04tyuwKu+GLg0viAhleD2U6
-	 Ns5lIhd/BEcYAXbFpIfqd991FoKLP8GnrUjXhDu2wVw4aJl0q0n2jlmoEohZyJ9250mEl
-	 SU/3NubjC1WKW3BIGSH1oHWxkeUhTBUMYRlPT1Czt9YM+7DWPo49svK9RnkS9hwOTNcV6
-	 EQDg/N8A3diAqemKPhts2OwdgL9eKeSXk1kNxgzHGpISfV5Cc+MyxiV1E3hi2C1gTJD0M
-	 WzcrCpCf7rcmYEpHyQ7vLqdyZMHtx19+MKl8cPfAmF4b6vOHwHTMv86xMUyiYKzXJ2g==
+	t=1797168099;
+	b=Leo/jZYin0db0yAvTslLvXtMTWdowfmJu2/jCv/4/RNUo8rZJ1INYvwRpeAJscpjkmlx
+	 qRUqfXwXIwOiHDUDOn815B49OWGSm/yJxFJZeBEgvMciSNSk9MAQOhG+hBToUrmO3VhPC
+	 BjJsZr09qHn63jXr+yDAU3KtOe0hVLkqJgDTIrn2aTTbXBzERQo+G0vRs2DAr3rF3NsLd
+	 waVz6Fw9X2c4H1K2DEpVl9ekNmlZL862+KNwPjJS4w+zN9cnUi6fGLuvd+EekMU6LEPSO
+	 3OZ0OSU68vjaLGbBlLICH3v/anSo5Pgr645/44ccxVceZWIo29uh2n2orRypcOqDasQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797168099;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LfuYK1pRaiZPpwLpU6oMlXYAe0SrCxFjkhnXHTGtt3k=;
-	b=lvWr4R5TiBa6Qz34WjfsnxrMGWlU/+tnCnkirL5Q+xwjs+owok/PDmruhojd2GdXHITk
-	 mGeFXkW/J/sUBScXv5GiCdywHJVflpPJ15xT9gC7PfecJC5cea5187fFag8kx9nymZrlN
-	 kvNAWG3LfeCMJtkRVfahOeTTvMvnuGlzjdEtypQOF/U8Ea1+L21OfPXXlPJg8BW7OAb1Z
-	 YZosSRbtLRcDMbHaqA3N6PmstHbxtat2jWLWFCmwzyLIrZ6YIW2Nr+EzmlnXR5J5bMdwt
-	 C0JmwNLWryEOPKQnvVIXouVfR9kpU1yx9o+uh2NvP3ei8CPzghrBmdCy47//NMY7D/w==
+	bh=1yfx638OBoNihUWY31pZok0fyfbRIBVje9YehM3Irb0=;
+	b=atxXUhh5ho+UWChjZd7dV4/IHu5SPZF95StnLuk4W+Z3SBU0eVNHdrwOAVkJTgDFYD/0
+	 zHpEXRKcKchmvvpYnCxvCVQPnw/6Fy6hskmY5Jl3O0w/zvr7MqXKtWTgRGtGiFQtXZ0ps
+	 1r4MZZHZKdYC0gQpIjZFMera7lEEbq9Tvq+71mAijuN3qWEdFWCTRGNxV/1Jt+irfHqux
+	 pjgn0hgaQSavDPGG0VcsadeOYS/r7wOYrLOJ8PYNmwcjuYYsKeP6qs+W96C6a03dEZl2u
+	 e5HXBWJTSQmWujnsVVCCUkOk4kzdxVwne5p41EAO9oS4Fvufqhv+tyyGXN6UTbNE9YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bUdbU/NG";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7qx9CNs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E872C606A31D
-	for <kvm@vger.kernel.org>; Sun, 13 Dec 2026 13:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3925606A31D;
+	Sun, 13 Dec 2026 13:21:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUdbU/NG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E3F61F00936;
-	Sun, 13 Dec 2026 13:20:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7qx9CNs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FB1B1F00936;
+	Sun, 13 Dec 2026 13:21:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797168053;
-	bh=LfuYK1pRaiZPpwLpU6oMlXYAe0SrCxFjkhnXHTGtt3k=;
+	s=k20260515; t=1797168099;
+	bh=1yfx638OBoNihUWY31pZok0fyfbRIBVje9YehM3Irb0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bUdbU/NGPbGPmHj/Xw2FUqE8jr0lKrEH4Cu0LC0GgaGO9chLTyCcktHxoRBHsLxxh
-	 ic0NXIELtXVufC5AxybD1bjij0EyAk7N7q6oP6oFhipfx6j0+u1bX/m6TTKFchl4On
-	 tUylWS602tQVG+28MR8x2qgcvZTMYZpmkZ0DUjKHop0/fQYjRMZmoJV8EiXpGI7K4h
-	 BrXGDLRlOYQatkVScbwi2LxMzm997hQof4oDpqU4ILeQZHHo5ZSou90nknLNAy2YeE
-	 EkaOknJPHDtsNWjgndC0/1S9YTKNo14AFgR43Uf+8/561ZxYapkywdpSSPjqMAOxS+
-	 ywsMuU64EL6eQ==
-Message-ID: <sashiko-outbox-266804@kernel.org>
+	b=G7qx9CNsJbkHcnWrf97m1gnHNkR8Ab2pnFkmXIGDbQPYdmsnugR95z7t/2sIRklni
+	 ncMmGKErTa5HjAtccFCUlYwLXV3XShGaEjxpOW4E9pldU4JyWuLTDxTjDBm8cs8NSd
+	 BGsFT+f8hqwVvO9NGtzL5BTUHuTJCav+fudpPVhheheTGJ/2XR0RDFfy3sTQ8nHWGi
+	 DktvYiFx78xPt5Mo7lT419hiTFcZyo9ujguAb/Q4ocJJjOUGNZwENbFemrdD71WxXe
+	 1xeaB7o6+f66zhqOLaIX5HB/coTZOnRKr+zbag9XbnzhCqPj4TvSJr8UOKgC/pokns
+	 aWLwqRR3Kc9Wg==
+Message-ID: <sashiko-outbox-266806@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] KVM: SVM: Enable PML on vCPU creation while dirty
- logging is already active
+Subject: Re: [PATCH v3 1/2] vfio/pci: Find the start of abutting
+ capabilities with the same ID
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pavan Kumar Paluri" <pavankumar.paluri@amd.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261211191810.713379-1-pavankumar.paluri@amd.com>
-References: <20261211191810.713379-1-pavankumar.paluri@amd.com>
+To: mhonap@nvidia.com
+Cc: kvm@vger.kernel.org, linux-cxl@vger.kernel.org
+In-Reply-To: <20261213130236.3683937-2-mhonap@nvidia.com>
+References: <20261213130236.3683937-1-mhonap@nvidia.com>
+ <20261213130236.3683937-2-mhonap@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -60,78 +61,71 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 13:20:53 +0000
+Date: Sun, 13 Dec 2026 13:21:38 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] KVM: SVM: TOCTOU race enabling PML in init_vmcb() during vCPU
-  creation
+- [Medium] vfio/pci: hardware config reads past cfg_size before bounds
+  checks
 --
 
-commit 33a8423b7d4acbda585283b367cb7cd0bda863a4
-Author: Pavan Kumar Paluri <papaluri@amd.com>
+commit 27cd3593606dffd7f6d855d7fd34d840d10d8c7c
+Author: Manish Honap <mhonap@nvidia.com>
 
-KVM: SVM: Enable PML on vCPU creation while dirty logging is already active
+vfio/pci: Find the start of abutting capabilities with the same ID
 
-This patch sets SVM_MISC_ENABLE_PML in init_vmcb() when
-nr_memslots_dirty_logging is non-zero so vCPUs created after dirty logging
-is already active run with PML enabled.
+This patch tracks PCI capability start offsets in a bitmap so
+vfio_find_cap_start() and vfio_pci_cap_remaining_dword() can distinguish
+back-to-back capabilities with the same ID.  It also enforces minimum
+lengths for variable-length vendor/DVSEC capabilities and hides
+capabilities that run past config space.
 
-> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-> index 2dd05cd6b7571..da8c1b00db2b3 100644
-> --- a/arch/x86/kvm/svm/svm.c
-> +++ b/arch/x86/kvm/svm/svm.c
-> @@ -1287,6 +1287,15 @@ static void init_vmcb(struct kvm_vcpu *vcpu, bool =
-init_event)
->  		 */
->  		control->pml_addr =3D (u64)__sme_set(page_to_phys(vcpu->arch.pml_page)=
-);
+> diff --git a/drivers/vfio/pci/vfio_pci_config.c b/drivers/vfio/pci/vfio_p=
+ci_config.c
+> index 9914f3ac69aef..3cdcf3c9f5168 100644
+> --- a/drivers/vfio/pci/vfio_pci_config.c
+> +++ b/drivers/vfio/pci/vfio_pci_config.c
+
+[ ... ]
+
+> @@ -1663,6 +1683,12 @@ static int vfio_ecap_init(struct vfio_pci_core_dev=
+ice *vdev)
+>  			}
+>  		}
 > =20
-> +		/*
-> +		 * PML is enabled/disabled when dirty logging of memslots
-> +		 * change, but it needs to be set here when dirty logging
-> +		 * is already active, e.g. if this vCPU was created after
-> +		 * dirty logging has been enabled.
-> +		 */
-> +		if (atomic_read(&vcpu->kvm->nr_memslots_dirty_logging))
-> +			control->misc_ctl |=3D SVM_MISC_ENABLE_PML;
+> +		if (epos + len > pdev->cfg_size) {
+> +			pci_warn(pdev, "%s: ecap %#x@%#x runs past config space\n",
+> +				 __func__, ecap, epos);
+> +			len =3D 0;
+> +		}
+> +
+>  		if (!len) {
+>  			pci_dbg(pdev, "%s: hiding ecap %#x@%#x\n",
+>  				__func__, ecap, epos);
 
 [Severity: Medium]
-Can this check in init_vmcb() race with concurrent memslot dirty-logging
-transitions and leave SVM_MISC_ENABLE_PML permanently out of sync?
+Can vfio_ecap_init() still perform hardware config reads past
+pdev->cfg_size before reaching this bounds check?
 
-kvm_vm_ioctl_create_vcpu() holds only kvm->lock while
-kvm_vm_ioctl_set_memory_region() holds only kvm->slots_lock.  init_vmcb()
-reads nr_memslots_dirty_logging before the new vCPU is published via
-kvm->online_vcpus, so a concurrent 0-to-1 transition can miss it:
+If a variable-length extended capability such as PCI_EXT_CAP_ID_VNDR sits
+at epos =3D 0xffc, vfio_ext_cap_len() reads epos + PCI_VNDR_HEADER (0x1000)
+before the epos + len > pdev->cfg_size check runs.  On x86 MMCONFIG,
+pci_mmcfg_read() returns -EINVAL above 4095, aborting vfio_config_init().
 
-CPU0 (KVM_CREATE_VCPU)            CPU1 (KVM_SET_USER_MEMORY_REGION)
-kvm_arch_vcpu_create()
-  ... -> init_vmcb()
-    nr_memslots_dirty_logging =3D=3D 0
-    /* SVM_MISC_ENABLE_PML stays 0 */
-                                  kvm_commit_memory_region()
-                                    nr_memslots_dirty_logging =3D 1
-                                    kvm_mmu_update_cpu_dirty_logging()
-                                      kvm_make_all_cpus_request(...)
-                                        /* misses CPU0's vCPU */
-atomic_inc(&kvm->online_vcpus)  <-- vCPU runs permanently without PML
+On generic ECAM, pci_ecam_map_bus() masks 0x1000 down to 0x0000 via
+PCIE_ECAM_REG_MASK.  With the new PCI_CAP_SIZEOF minimum in
+vfio_ext_cap_len(), a zero length read from 0x0000 becomes 4 and passes
+epos + len <=3D pdev->cfg_size, exposing a bogus VSEC.
 
-Because kvm_mmu_update_cpu_dirty_logging() only broadcasts
-KVM_REQ_UPDATE_CPU_DIRTY_LOGGING on 0-to-1 and 1-to-0 transitions, the
-new vCPU stays with PML disabled while KVM's MMU expects hardware PML,
-silently dropping dirty pages.
+vfio_ecap_init() also reads epos without checking it fits in cfg_size, and
+vfio_cap_init() reads pos, pos + PCI_CAP_LIST_NEXT, and vfio_cap_len()
+registers before checking pos + len > end, which can read past cfg_size on
+quirk-truncated devices such as quirk_nfp6000() or quirk_citrine().
 
-The reverse 1-to-0 race is also newly possible here: init_vmcb() reads 1
-and sets SVM_MISC_ENABLE_PML, then misses the disable broadcast and runs
-permanently with PML enabled, generating spurious PML_FULL exits while
-dirty logging is inactive.
-
-Queuing KVM_REQ_UPDATE_CPU_DIRTY_LOGGING during common x86 vCPU creation
-(with ordering between updating nr_memslots_dirty_logging and reading
-online_vcpus), or synchronizing the check and vCPU publication with
-kvm->slots_lock, would close both races.
+Checking the capability and length-register offsets against pdev->cfg_size
+(or end) before issuing the config reads would avoid out-of-bounds
+hardware accesses.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211191810.7133=
-79-1-pavankumar.paluri@amd.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213130236.3683=
+937-1-mhonap@nvidia.com?part=3D1
