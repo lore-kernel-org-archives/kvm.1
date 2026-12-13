@@ -1,99 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797118717;
-	b=UyQKW6YcA6ByZVwm0K4z1egohiiPttVkNEhFdKFmy6wdMv7FqiPYhaagTfVhWCHPV9W8
-	 bpchsGLCWCpqnyF/szSe20JrAaeuaj0/PrDTtnCCYDvfyDFN6J4fQHVbqDt7/OyTom1jZ
-	 qUpDhwrNMweJ2Ccge3k6ZGvQ3i4stu1qrAxLUQD5EaFWTr1Vm59lh0YUmC46PXbZIV2iY
-	 sTRhDHjUS1dv/dhITr2ZPZ6ds2/s43XM99cD/z5wwGuLrhGtGBt02t0GhCD50MAv9sGiU
-	 0LpOXmDqSVmF0MrJ1QYSnKfEG+8bAr+IeDxSi469zjug5uB5frf8xp1isctLQYMPdFA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797118717;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=vXz0TfKCP5AXMWnTaeYly0BVshn6Ztu4ZTufaJB468w=;
-	b=yy3Ce1He5dI6Jysgu76qOHscjQO5hNAndKIHfveaxRxY0Pdye1+Ia2XpDsZwdcYsW76K
-	 oNyC8/n497db1WdY0Iph43XNmTceWzgOiNUITtp5bjBWwtyalMEmUNKRKLklC/X4pGi43
-	 minaF84zODovjGJKhGAk09B+HjEc6OkYWE1mIx5KlLcqq/kS/Vrc7CfKmSqLdYwMo8WBs
-	 GIpSV1D6lM64zIIHNHjaVpoRVSpmNho5RSjX3OblMuJaPBt7mxSPge7D3p3v0lYAT7uQ/
-	 a1gPAF+MmUxikZBCO/sByh2uRbw8suv3u1jaV3zlSF1sOlNb3JYWmT04ko+ZZVKluDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GzRMsYvR;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797123562;
+	b=IgHf0J1jh9Kc+6wlNXIG1OKtdC50SfZ1Pp8uLsIu3nqAhsHedixgBQsJew+yoWJsauS2
+	 U5ix9A5OjotlaV/D4g0B2vwLsjigyacVoftlXw2VhChmNwjYB8ahSgetvCqWFzg4sNbbY
+	 bEvj2clEAN6HAs4FLbGMWs1zoFL9XIdLMVrC1E+RCOOWKKlUFGROBpyl03MzEfurVHTCI
+	 YNvOC4lYn52dQCXmVZAB65wnxRfMWozvBv/sFFJzj486Iz7QpulpugRBqeere/9l2WytP
+	 8s+QDtEbJ7v1tjyOhLrh7Ljn0TN1lQ+FROwc8E+qELwABLYmg32L1xxcOupL7mS0tng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797123562;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Xlucvxodg/URCyfOBYq/2EFOl9ETpwlGpZjhipWiniE=;
+	b=Y9M3hzlO0KU4R/rwoI04ymp4DDKzIkDrW/HqdrarcLm65J5iVIEAPUkhY30Eb8qvRe2Y
+	 R9e1InckI1MiwHaIyvjwvJby7hEmoDGOjPIQCI9/cXCbgxWq6FLSdRopgwdVKv5/u4E+K
+	 G4yQEk0xDgmVmGEibfmP8g9KS2bgJ7CFpxaOThUu1yan7vFaS6zfAU45z27UQqqTilLPS
+	 Lo3JjemG7qPncTS7QN54GaKGgQQozEk/RnSx+l610Sl8JEQ4e90Dwl+W6oesxpt6vnl1o
+	 aUZ06aFOnDMdvGKIUlvyeEG6cegRp1pC5aQi5gn/Z1klLDv1OokX17TstifMEFX9o4g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=othJ4lSS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E22B606A31A;
+	Sun, 13 Dec 2026 00:59:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=othJ4lSS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797123561;
+	b=R7hJGGDuivUls0EYjy8UEA0wlB3zbRE7hMCZ/5HMeA0artK/wsnH7AmSnBZrvRfp/0Xd
+	 CqT5LvSuYCA/lS8MQPXLNwz7ltv2Kiyrxj1XK+MRcX9e2aebHAjwKIt8QV5PdnfSbBKXY
+	 JdLC7D9prA+a+RhfwpUeMxzUMpK5nVnG90dHQ/+Fo0OAFgn0PKxUrY1uDkeVx5zDBJofn
+	 yTWIc2o21qBLSo3HxZjIgg8QmOWC6i3G/1aWrf5GmlIehPZ3ObvmF1gu1tYcSJXba9a49
+	 0V2TPdpOqha3iWHIHHY7ASdp1Lz3FNdvyGl38RRsyIpHFkYpMPYwaqMsb4nvi53zGcw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797123561;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Xlucvxodg/URCyfOBYq/2EFOl9ETpwlGpZjhipWiniE=;
+	b=Mn0WI5PJyQwgMuKdSxCz/XjLkpQHi6+CC6pm5yrQvRIdZgqVoD8z5C2ytIOFfK2o072n
+	 cUliQPvuUSaQN38s+iGC3GBPOgf9KLUCRJ3B7I3DDX1DQRZHDD7c6zeP2itYaA5YPsZDt
+	 JQT3tCd5D3rHMHbRCtChS1kKFL/Q7qJr972d55Hr9A6H9AW+uzfhxleynT6Qczb3khUBS
+	 /+37VkcYI7u3PDZ0Qdy2ySi4Oe+xJHBKsezu7PvkS5V9uBnYQnq53PB3hCpVj+1fiEqRF
+	 cMzXj6xYzN0sa1ZgVk+e4o2Fsq1NU5Ym4DK3a2VVGjsV6xuiMIUuMzR1F+vIusIVhbw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E22D606A32E
-	for <kvm@vger.kernel.org>; Sat, 12 Dec 2026 23:38:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E22D606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GzRMsYvR
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so1399614b3a.3
-        for <kvm@vger.kernel.org>; Sat, 12 Dec 2026 15:38:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797118715; x=1797723515; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vXz0TfKCP5AXMWnTaeYly0BVshn6Ztu4ZTufaJB468w=;
-        b=GzRMsYvREa9ZHhEtGCjrXZRMqB7biuWDpCGBNeVts0YG4c9giiendIrxgmjH5cF6SN
-         UtGIFd9LXkJ1y/pCGU8/YtF+jD4yn/qSzkpwmpWcVhy0NaqRf6sJhXe9Gz1sjTIbXOqH
-         QClPZdIbjG+ZhJooYZshL+d2w+Ss1Zjx/5jAB2aGjHDWQXmBRNgJtok9p5QCdqDPOL8l
-         0t3/nmzaO3Er9YzrNZMRAwVrZa9QvctSmtf+TA5BMPYXZrZe0EJlEMxbLcNXzNgY7UAG
-         UBLKsQVfu2hlgz/J0mqeVHOd2pSMnrR5ioAs094iQZNxhSVuMEqzgGvf6AUDpP2J3vCY
-         yd0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797118715; x=1797723515;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vXz0TfKCP5AXMWnTaeYly0BVshn6Ztu4ZTufaJB468w=;
-        b=WuhGjGQtM5GoL64Vlf2XLIlUUo/Iw0rz9BiAuxqsZYeV7mO9zh9eqWq97u7M9SA/rc
-         Wsqsi2KK19glZ8B52VpP2tIdDkWqRefrGLrIID4HI9jwK4ir09Snr56wgo9yQlPdqVBj
-         0PQDtKCX0JWgIL7Plw2F1FggOcdAMMV1+N6dkV4Iu/4eaBMpfsrXDSsJCroOGXahKFmV
-         4CmmDMPXvUzrq/OssIQ7Vfol8vjR2XLb+iHnXmrwMJsGaUStUrFue6l+uyZhy9ZvH7TZ
-         urnvCINN5TA60MWcVbr2U8skvYN1FEHGCvEwCHuvJ40wHAxZf2+pp2FpyREvrrIc7enO
-         Z9Gg==
-X-Forwarded-Encrypted: i=1; AL+hErHaMslk+RCJ0gIfFH3xoITQWai6cJ030nGCwAByFN3VJy6f8zDuOsdVn0PBBQ/W+hiLVPw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJObDZ38tuQNnqYRTm5h3iUBdCoHL8kZadfO0z7i7ptH7wXaoW
-	x/CaFOHak47pXDmPrD7cO+k+zX3MTlrUN2GamGSFj9plxwIb1OB9vGzN
-X-Gm-Gg: AZFdTZfGxFjNyzE2DOxWeDyadcp/WGlWHVca3B1Hr1HIpJ1zqef1hhCo1XHbppXXCkX
-	E+k3+1fawzfKWKZUWhcnH6kFnKf3igonvVssrCj6VFqmoSULclia4iNEJqyIq5MfZn0S08OmDMd
-	oHWvD/RoAQIxGqqXWKm34svc7rgwcFBjnnKm06Unf5hvrMWiX/WBBzVUjJ9GVuC8hAcOhamVsox
-	x4aAfcEr4pxNetZYvxdpibRHwgaAhedhb9qpGFXIPu+NbpJrap/KRFRkiddMHpVU73Z0cCraXYO
-	yVhBVnc+nlSQGF0dGwnIvbE8R7dWHz1NhJVqPTTlt/ovWIZsHazZuCzKiQoEKTCmYMXu5BC8+gb
-	8tsTq/H7xLam7YaNOeC5ePZO4Vd5y26jzljF+B+daeOL3iTJAJOu2d3Ap1kMPsKQxK1NwqzZi/B
-	L1vIbOtnhioIzhSuynogduN1xNPmxfwNfs+LpQ0xMKJhYkr4Dqzrs2eYh/DOVAxZ7Tp6PwLTcbA
-	Zs2mWnnZlzhawx9h7qonrQ+mlV0NRRkUgUk0htD+fZpqzHJGXpXoPL6AkpfEMpUMP4x7RB9d/hL
-	g6PZa5Pb45M5Weg7F5u53iT6CDkf2Uoj3NkXWg0nvejDP8znjfk6W1WRWV/gHjBLOHEzE8GZSyZ
-	Rar1W/6SeHNiowJWj91O2aJMR9kjz/d/D2pOdKcKBZlh8fkrWi1O9OaKZ693oZ5uOiqCOHBMbtk
-	zLPjQ0mCU/cl4jHpw7+RCaLf6x4bXYWpk=
-X-Received: by 2002:a17:90b:4d0b:b0:3b3:fc1f:a5ba with SMTP id 98e67ed59e1d1-3b8ea01cd0cmr1308580a91.44.1797118714688;
-        Sat, 12 Dec 2026 15:38:34 -0800 (PST)
-Received: from cs-arch-srv04.cmpt.sfu.ca (cs-arch-srv04.cmpt.sfu.ca. [142.58.10.48])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff604sm759420b3a.6.2026.12.12.15.38.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 15:38:34 -0800 (PST)
-From: Mahmoud Abumandour <ma.mandourr@gmail.com>
-To: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: Jim Mattson <jmattson@google.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mahmoud Abumandour <ma.mandourr@gmail.com>
-Subject: [PATCH v4 1/2] KVM: nVMX: Don't clobber VM-Entry instruction length when saving soft INTn
-Date: Sat, 12 Dec 2026 15:38:05 -0800
-Message-ID: <20261212233806.1736469-2-ma.mandourr@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261212233806.1736469-1-ma.mandourr@gmail.com>
-References: <20261212233806.1736469-1-ma.mandourr@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 61B581F01562;
+	Sun, 13 Dec 2026 00:59:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797123561;
+	bh=Xlucvxodg/URCyfOBYq/2EFOl9ETpwlGpZjhipWiniE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=othJ4lSSYHsw69jTLmyAXeVCjgdxj4upHaE0NaFkYyGslf5jH5PHiARrazS44qRG+
+	 1RTpJANuMtLH4LQBG6bgDkrhqGOCKuXjjCT2QjoTM1ExCdgU6YPP0l/VgWX/E+FGDU
+	 mR1ZNL+SFumOYuuTqcwCfGHAtydmArF4JUlcl4sUksIQQNtq9U4O2d3ZnVn3jU7hgY
+	 LBk8KniseZWTcwdztj18VZWXHB9SkpMqw6ZUVUiFP4TefEs6CX/MnJLI8SXJwcpScZ
+	 0ijIhvAYlnCQcKs63S6gImUSUj2pM2cSvWplX2taWhcW2hef7n6x4vfxdHYYMmAKh2
+	 1QERT1JmlfIwg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B3FF3417E8;
+	Sun, 13 Dec 2026 00:59:20 +0000 (UTC)
+From: Slava Birin via B4 Relay <devnull+slavabirin1.yandex.ru@kernel.org>
+Date: Sun, 13 Dec 2026 01:59:20 +0100
+Subject: [PATCH] KVM: x86/xen: Use HRTIMER_MODE_ABS for Xen timer
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -103,53 +82,97 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-kvm-xen-use-soft-hrtimer-mode-v1-1-365020da8258@yandex.ru>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSw6CMBAA0KuQWTuJLQE/VzEsKkxlNG3NTCEkh
+ LtbcPk2bwUlYVK4VysIzaycYoE5VdCPLr4IeSgGe7atsabGzxxwoYiTEmryGUfJHEgwpIHwcmu
+ v3tumdq6BcnyFPC/H/+j+1un5pj7vKWzbDyvhCBKBAAAA
+X-Change-ID: 20261213-kvm-xen-use-soft-hrtimer-mode-7968ff253aa5
+To: David Woodhouse <dwmw2@infradead.org>, Paul Durrant <paul@xen.org>, 
+ Sean Christopherson <seanjc@google.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, 
+ syzbot+e42793f1299e53beb2ee@syzkaller.appspotmail.com, 
+ Slava Birin <slavabirin1@yandex.ru>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797123560; l=2220;
+ i=slavabirin1@yandex.ru; s=20261208; h=from:subject:message-id;
+ bh=U3bGnd7AuiF6M/N1NCOl/wMEKAPQDgRbbRlBA8ot3bE=;
+ b=Oq+ZglEb+8U4L3+LiApfLI5vVBhpEpY7EvFosnr8pf65Gu2wz2K+Ce3ZkaS+7D1RwT1QQq+By
+ RJYZ22s7s2pCmKwDTIOnvuEILmmvka7IC8ModedIUUmmQhnEyWoOvBl
+X-Developer-Key: i=slavabirin1@yandex.ru; a=ed25519;
+ pk=lCMJTKIqpFN0JekBqI0LyzjdOZEYZxVJ4VIx403ESMA=
+X-Endpoint-Received: by B4 Relay for slavabirin1@yandex.ru/20261208 with
+ auth_id=1794
+X-Original-From: Slava Birin <slavabirin1@yandex.ru>
+Reply-To: slavabirin1@yandex.ru
+Content-Transfer-Encoding: 7bit
 
-When a nested VM-Exit occurs while L2 is vectoring a software interrupt,
-don't save its length in vmcs12's VM-Entry instruction length.
-prepare_vmcs12() already reports the length in the VM-Exit instruction
-length, where it also overwrites the length saved for a software
-exception, so drop that save too.
+From: Slava Birin <slavabirin1@yandex.ru>
 
-Fixes: 5f3d5799974b ("KVM: nVMX: Rework event injection and recovery")
-Suggested-by: Jim Mattson <jmattson@google.com>
-Signed-off-by: Mahmoud Abumandour <ma.mandourr@gmail.com>
+xen_timer_callback() calls kvm_xen_set_evtchn_fast(), which acquires
+gpc->lock via read_lock_irqsave(). Under PREEMPT_RT, rwlock_t is a
+sleeping lock and cannot be acquired from hardirq context, triggering:
+
+  BUG: sleeping function called from invalid context at kernel/locking/spinlock_rt.c:248
+
+Use HRTIMER_MODE_ABS instead of HRTIMER_MODE_ABS_HARD so that the timer
+callback runs in softirq context on PREEMPT_RT (matching the Hyper-V
+stimer and PIT timers), while preserving hardirq execution on non-RT
+kernels.
+
+Reported-by: syzbot+e42793f1299e53beb2ee@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=e42793f1299e53beb2ee
+Fixes: 77c9b9dea4fb ("KVM: x86/xen: Use fast path for Xen timer delivery")
+Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
 ---
- arch/x86/kvm/vmx/nested.c | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ arch/x86/kvm/xen.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
-index d0e09d59c41..d4df14236c5 100644
---- a/arch/x86/kvm/vmx/nested.c
-+++ b/arch/x86/kvm/vmx/nested.c
-@@ -3943,11 +3943,9 @@ static void vmcs12_save_pending_event(struct kvm_vcpu *vcpu,
- 		nr = vcpu->arch.exception.vector;
- 		idt_vectoring = nr | VECTORING_INFO_VALID_MASK;
+diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
+index 6aa00f746..952e9cc2c 100644
+--- a/arch/x86/kvm/xen.c
++++ b/arch/x86/kvm/xen.c
+@@ -307,7 +307,7 @@ static void kvm_xen_start_timer(struct kvm_vcpu *vcpu, u64 guest_abs,
+ 	else
+ 		hrtimer_start(&vcpu->arch.xen.timer,
+ 			      ktime_add_ns(kernel_now, delta),
+-			      HRTIMER_MODE_ABS_HARD);
++			      HRTIMER_MODE_ABS);
+ }
  
--		if (kvm_exception_is_soft(nr)) {
--			vmcs12->vm_exit_instruction_len =
--				vcpu->arch.event_exit_inst_len;
-+		if (kvm_exception_is_soft(nr))
- 			idt_vectoring |= INTR_TYPE_SOFT_EXCEPTION;
--		} else
-+		else
- 			idt_vectoring |= INTR_TYPE_HARD_EXCEPTION;
+ static void kvm_xen_stop_timer(struct kvm_vcpu *vcpu)
+@@ -1294,7 +1294,7 @@ int kvm_xen_vcpu_get_attr(struct kvm_vcpu *vcpu, struct kvm_xen_vcpu_attr *data)
+ 		 */
+ 		if (vcpu->arch.xen.timer_expires)
+ 			hrtimer_start_expires(&vcpu->arch.xen.timer,
+-					      HRTIMER_MODE_ABS_HARD);
++					      HRTIMER_MODE_ABS);
  
- 		if (vcpu->arch.exception.has_error_code) {
-@@ -3964,11 +3962,9 @@ static void vmcs12_save_pending_event(struct kvm_vcpu *vcpu,
- 		nr = vcpu->arch.interrupt.nr;
- 		idt_vectoring = nr | VECTORING_INFO_VALID_MASK;
+ 		r = 0;
+ 		break;
+@@ -2371,7 +2371,7 @@ void kvm_xen_init_vcpu(struct kvm_vcpu *vcpu)
  
--		if (vcpu->arch.interrupt.soft) {
-+		if (vcpu->arch.interrupt.soft)
- 			idt_vectoring |= INTR_TYPE_SOFT_INTR;
--			vmcs12->vm_entry_instruction_len =
--				vcpu->arch.event_exit_inst_len;
--		} else
-+		else
- 			idt_vectoring |= INTR_TYPE_EXT_INTR;
+ 	timer_setup(&vcpu->arch.xen.poll_timer, cancel_evtchn_poll, 0);
+ 	hrtimer_setup(&vcpu->arch.xen.timer, xen_timer_callback, CLOCK_MONOTONIC,
+-		      HRTIMER_MODE_ABS_HARD);
++		      HRTIMER_MODE_ABS);
  
- 		vmcs12->idt_vectoring_info_field = idt_vectoring;
--- 
-2.50.1
+ 	kvm_gpc_init(&vcpu->arch.xen.runstate_cache, vcpu->kvm);
+ 	kvm_gpc_init(&vcpu->arch.xen.runstate2_cache, vcpu->kvm);
+
+---
+base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
+change-id: 20261213-kvm-xen-use-soft-hrtimer-mode-7968ff253aa5
+
+Best regards,
+--  
+Slava Birin <slavabirin1@yandex.ru>
+
 
