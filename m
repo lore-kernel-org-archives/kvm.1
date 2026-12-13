@@ -1,110 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797168798;
-	b=F6V2LLjgAAs/XJKkpuduQze629Jr8/Et5FLB6nx0vEHXfqcJkNOcEWpWz+tYgcvwMO5+
-	 1PkjPOyEjOhQnt8LyOIkxOex/Cd1yxgxejTqfQBHEEbDcQDv5xwadJEQ3PBIaGiLR5Rvm
-	 WPmRzrLgo5oOseOYD4yMO/5jDd/S+tRABDo/7NV6h0orn0RNE8qbw0CjHOcVmydsPJGI0
-	 k4qvkNMo1L5bNa+XfVz7dUf9OQiTonrCsfAk5TJ788DoBF4fJ2HHak6TvziEFYc9HvDAO
-	 GoemykRRYa7nF4niDhU0IgHqtxiLCPwUG5gKJgxsLYz0erCvVX7XkOr7AD1/PB0rYLA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797168798;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=mdUtuFTV89R/E9NFx+/zLBiS3WqAIkAIplUE+DsKgC4=;
-	b=URmBBZ7JIGbKpMn1VCVnSsgUUG9grsRXO8lSRahbKWdZsce16Ia2eMuDrup71DU8z51k
-	 SkOOUApddz1BQv3MdZ1X2DEN/1ZxS972v7LIzfbfzo6YyQKTyeLfmDf5BaGAjyywntfnG
-	 0zFo6XnsYv1Hy2T4xp+TLpmnWxLYXPS5HY0+6GAbPsvF0+A4Zy2f+xWa6tjMBGU9fYXWw
-	 qK0XfubCbOCoQT7alwy+5oirpkqFKnkVSq0p5gZqB63Ea/jx/rws2znokL2qfBaMGW+tJ
-	 eL/K+epzS9psNZmre/c5hvdSK41Q//LpyGeZEP6XA6vSvz2MhvfOWOoNp6ueSScAU/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VanyCj11;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gyVOnpZe;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797174793;
+	b=bLkPQS9K0Tv0TL2mCHi6LjnfFsxKiP7vQBmp4vGic/97Wic644oZm7nfSte8Mp/uNHEl
+	 oXBawarcmB6euhdvn1HLRG0NR4bId8Zj4SGZRdcgq3b0PHuEUH3hPWc2CUgvilov3pC3n
+	 CPjgmyu0z+QTspZ05kxuTS39FSjETgTXRQ6i7AlLMr2pHc74E2tpimfjrjOndt/r3Yobz
+	 h/wXoIqC2wFjrW8AqyTLKk86VgZ2eJcnde7Gy/+orKz/4s4+w83tKf/UlUQcNjw5xhAZF
+	 urzHroa2/0rOtzaQW9BAIdcSKr6kNXOF7J15zYn48hM2gGCFQHIFN+GL9RULyl9Kedg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174793;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=NwNdBlWGB3mokO6dZjJVVIS1hbcCGHeTkHnGIsso06o=;
+	b=RN2iYjUmCKbPKE3MXbxJwLlEqigCrg78j9qtGc0riVYTpH/fd2QNyp+X0xTo8iCEm/QZ
+	 FJKV6HMwpBMiPAHsMrY1YHMtn755d8EXGn1IIcixYxpmihEKljQs3j82Pt3qrF8IEDx2n
+	 5XrPODP67uDbPiELvu8xD3uFa7wrNHj6WwurvyQGxHm1zdowEwspUqZm8TECd4oO3A0td
+	 cFNNT5bjpRoCrSJO04o4eJitkiHt/0Wd28e8Zdo8735UpzO/UmccbRbxaYTSmAMOgpOLB
+	 jxVxHMC2YrSK5rl0FZ7l5JshNtkMxNJYa+WhuK3sa+ltABHIO0SpaNPGEacH9AbNi/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mihYnF87;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA45606A31D;
+	Sun, 13 Dec 2026 15:13:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mihYnF87
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797174793;
+	b=WpGHaiR2BoU6wxDGkbu1oYXXebidPXNxKJr668aIt4Ae4lC60/JlYecxnhU/rlvKZnuh
+	 h51ekHCWaN3kwuMPsQehR7cOjNnoR7EJDaOuWeDGL35gdch9upOadNotvvArD0xQ3W9LN
+	 moied+NTP/zyEL9llNYSzcRjzAUC+gSoZhS7zu0H0Xqm8FgTetZWhFwgNCxS3Vgpn3H2l
+	 w0g0WQE6BH0/Z7/qoAgXMsxLESLKPhWx5JvsIjgNQnedmBwNyzyG6wCEyjb709V+hAG3f
+	 vPKenStTAK92umspsdIoSfqqiWrHIMsBz1aqCAvCLHBrUcOV7dM5gemj0PcSIAv2N3Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797174793;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=NwNdBlWGB3mokO6dZjJVVIS1hbcCGHeTkHnGIsso06o=;
+	b=i17DYbjaGFTGYDzjq+x36COCvvgZ02qFsvfpIkp+7MGn65fCXTJw7ew/+W1i88ndIdNX
+	 FgCrvBiuFs/xPBAPlcyLeT0LDa/BRSfHymwRgjteGwQz1j4wqoFJL9RLrxG9lB5Hhu6w2
+	 KCwb9y6dcNAocnBDuz40dHETpGAHZKuWPh8K2ePKLbD5gBQLBI6co4Mk5Lbhvuv8++ZTT
+	 3acu0Axi5tWCQK53kODg24SIPLi8SC2FGNaUQrx4EzQmxoKX0N/w33JmFKPqGGGAc6a6X
+	 xdhVClymiHnt3LoQGm/N2RujgxUjDsjX2YnhAtlPVVhaHEVeyNvk+xZHQ7wtwrbJwHw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C74A606A31D
-	for <kvm@vger.kernel.org>; Sun, 13 Dec 2026 13:33:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C74A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VanyCj11;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gyVOnpZe
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BD1SVTu4130933
-	for <kvm@vger.kernel.org>; Sun, 13 Dec 2026 13:33:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	mdUtuFTV89R/E9NFx+/zLBiS3WqAIkAIplUE+DsKgC4=; b=VanyCj11yIKspprv
-	BvFXQvrhFnikHEouhibsDidFkG700+t7q2DCdtyNPjjeHl1TyitePEx1D1fRxtkQ
-	5QJ8S+ssmFeJEezjWnBzQOPeKyP0gpT21w2pHBMOAAR63uwjenLavtrqV8pXqiAX
-	CNQz61tLQKCIm6cWNV5tiYWnTAGs/7KLGlCEhr1cy6etb0r4KzqW2yeY/WtQjF39
-	fsg/RvfMDhUMEboqUErxWynUofBo1/hnO0Q8SCNWnQ1/F+ySzzZcbmLrerTD6uMe
-	r3u0a9D5Xo/NLLplS2FYzKjwf8WeIhlaDv0XZa8/zGyF95FJ1A3vmU6eh+A0P2XW
-	RRO4BA==
-Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyjntrrc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <kvm@vger.kernel.org>; Sun, 13 Dec 2026 13:33:10 +0000 (GMT)
-Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f17d4b7486so462570e0c.0
-        for <kvm@vger.kernel.org>; Sun, 13 Dec 2026 05:33:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797168790; x=1797773590; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mdUtuFTV89R/E9NFx+/zLBiS3WqAIkAIplUE+DsKgC4=;
-        b=gyVOnpZeJexwJiOwRTLUjG9j+tg4EK9qQXNsCDj9OpPyGvp5xcaOjDQngqTKvgN15I
-         V+ihOnWgTrPIvP9xddqH3unX/uVn8HoKRWmGbWgToVAMEbbDCd6T1jHtmVYn92V7cVPn
-         PTajTP641OJmHIio7MRhH6YoP6slhXJmRhz7S7ZUp68QCGFszk5cz9PvMWb29T/SW/lZ
-         bH8un5v5lWDkfA9fFcm6IzJAbTqwa5r6RD9GwWi9qE0ZtO8yrO0tUcHKuvdv3ELE6gDd
-         tdD8W66dJojDbQEnCrbOLZOBaGK6BgMxRFkzt0DCpKAqfo1pn9RXhlhXZ08hwpLN9j/b
-         Sf4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797168790; x=1797773590;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mdUtuFTV89R/E9NFx+/zLBiS3WqAIkAIplUE+DsKgC4=;
-        b=OJGwD7R6jfJaEslsRqQivJOgPwr2SZj6gLAxGbqopROl40JTX0Vs8stVaeWiG/uD8r
-         7plfRmIguiHs93QEMRiHhpLo4EarwX+4axKFU+HX/45THeeMTlqPwyVW5mkTgOtZOpAY
-         1LZRbdg5w5UfG+QACMYXxl8SklF5dnXV8rofmlODyX3JgQykerM08NH1WkgiCMIBcBei
-         XQ2hP/8TusOx4htQAdv66Y3hVQPWM5IWZkGtWLxGfv0N6Lh4QaECa4DK+7SXJ4vo2+LS
-         fwOWSGgZ4X2ibsytw9qvI8kips8v+54qIipQ7Y1ploC2uQorm4Wn9nBdVRwGM9LRsqG9
-         8nHA==
-X-Forwarded-Encrypted: i=1; AL+hErFB+cD9bVwtqKmVE9Zj8HwPLj67xktGEH4lDr5PlE/k42g32cOOoC5LVJp6g9yo2moCWfI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYiSbaAfDnwBrpsfKrvRvQI9ii9up2X6BgYIwuERWHN4qa9SFM
-	DMINUyzApmJoLSM8yyuXSolKmCs5jmJksKB+FIdmUMlmhYJDR5jaYPWtlxJxOchrHKt3IggprFb
-	NFujYVr1WQ68/vnL0/IdDkcFwP26SivJUtpb9qgkQFyGOSBoo/+ESzGE=
-X-Gm-Gg: AZFdTZfGAQyt/fmVbYuL60phtU2Da30RcCk/XmcJAbDpO6Lk94ihgjhIVG6CMQDesHT
-	pFn/tEmwkljEAw+vxuEKQuvRd2Xp/j4So8fprIyrUCKRlx3tZ+FAyIZn3zILUnOsvU4HykBaQJ0
-	IpE1dO9MQ+ODnT6LCrrl4Bd6gtDXgOWs8JChkWrA/vjrLCTvB1AQU9bscgxNeGuYd/lSYT3r1Mm
-	7rRzGw3uUylH1cAquEeQD6njzMRM71QS2lQ1Ma4URYDtcb4Sx279Ax0fVMM7kiGzlZ38oOo7XNB
-	WlaxN7hJSsY5NECEoRvgSZ76cfN9T2hT+pjglyBEn66UuxvpAyJ1A75U44ha4ME73feMdC1coXl
-	pFfTTkj5BKZ/jpqkIvddQIqz0Oa4CGumHw5KeKnc04JN465Kw+1JEsqtgp/T5gVNLyqycGFgt0V
-	4EqtQ8NwWaBvbNja1W1w==
-X-Received: by 2002:a05:6102:5489:b0:7c3:fc96:fbdc with SMTP id ada2fe7eead31-7db8e19939emr1798489137.37.1797168789747;
-        Sun, 13 Dec 2026 05:33:09 -0800 (PST)
-X-Received: by 2002:a05:6102:5489:b0:7c3:fc96:fbdc with SMTP id ada2fe7eead31-7db8e19939emr1798472137.37.1797168788903;
-        Sun, 13 Dec 2026 05:33:08 -0800 (PST)
-Received: from [192.168.69.207] (pmd666.hd.free.fr. [82.67.153.177])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a152790sm3700558f8f.5.2026.12.13.05.33.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 05:33:08 -0800 (PST)
-Message-ID: <856eef30-917e-4b75-8f76-f5871f2bc4de@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 14:33:06 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 55CF91F00936;
+	Sun, 13 Dec 2026 15:13:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797174792;
+	bh=NwNdBlWGB3mokO6dZjJVVIS1hbcCGHeTkHnGIsso06o=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=mihYnF87j/2woUErOeF5p7DlljXB0khvD/T6aCHr3ahaOca2BJ12uVqFasmjKrxLB
+	 n2CbOmWuUraCph6nXyPoIIPM8LUCAO8N2oj5/PN0P0EON9ImSWZjpnBWe1YbZpyk8W
+	 iLPiEgSX+X4JOxwr7ICHbYqyNfVO0qlqsaCUOAR0LTtLaztXoBq3j2aZyV8tcx+NhR
+	 L2G2eBcpTJ4q7RehRNWdtYflf3cCuTl6nMBkV0IftcaAF064JopiadCv6zM9iQHP8K
+	 5NU/+j0vVlxRTkyUFSmhJ1sd7VZ8sg0XLyl/48pDSeesdbMSHmEybyBK2+z1hznroY
+	 ubYKKuV/JNGyw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D893C5350D;
+	Sun, 13 Dec 2026 15:13:11 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Sun, 13 Dec 2026 15:11:14 +0000
+Subject: [PATCH 6.12.y] vfio: Reject a second cdev open before mutating
+ shared device state
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -114,165 +83,130 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC 0/1] Poisoned memory remapping may corrupt an outstanding
- I/O
-To: =?UTF-8?Q?=E2=80=9CWilliam_Roche?= <william.roche@oracle.com>,
-        pbonzini@redhat.com, richard.henderson@linaro.org, kvm@vger.kernel.org,
-        qemu-devel@nongnu.org
-Cc: david@redhat.com, peterx@redhat.com, Eric Auger <eric.auger@redhat.com>,
-        Peter Maydell <peter.maydell@linaro.org>,
-        =?UTF-8?Q?C=C3=A9dric_Le_Goater?=
- <clg@kaod.org>,
-        Zhenzhong Duan <zhenzhong.duan@intel.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang <jasowangio@gmail.com>,
-        Pierrick Bouvier <pierrick.bouvier@linaro.org>
-References: <20261212215858.608765-1-william.roche@oracle.com>
-From: =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261212215858.608765-1-william.roche@oracle.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA1MiBTYWx0ZWRfXx1v6V9FBCpNl
- Be8BiqIOOULd6iGfhd18+iTNTtt0Rn2oq6dYXZIBibNnr9trcQgrj4Jf716ZHRcC1BIXnNcVkRG
- fsKPL9B2yS6R7acLifm9wZJ2pWjGJJ3HkvSd1nXCbyxmslzDFaGEl4spfgAZt2dx765ffgWrCgN
- YNCd50+xRoQG/mcS/CgLyhI7sqQ/Z+hVCmLQV7tv7vjkGMSpkxzOGYoNIK59K6c4Z9Nds4GOjbQ
- FCX533sxGh2lUSwS5lEJs4jl8aHja/vftZ5ANf2sQxAhAJUQfdOxcN346viLLgW/Nbg6FQ2WAvn
- Douu+rNyrJyAl/SABcs/WMA6TsISHS9/F3wX+mU442aRMHX57M6+9+kf1SkWl4kyDLKcBqNvniR
- kd7KQGhKWIfn3BXN5LRV6/Q7tE7f9+ABGYWfJnwcNTJ6ogdVrvWuCNZSTynaGLNtA6GEt8e7VQ+
- kyyyikiew3mpV6j0ApQ==
-X-Proofpoint-GUID: h2wk7SjH6QgyfvirF-Q7edpLRhUov_YC
-X-Proofpoint-ORIG-GUID: h2wk7SjH6QgyfvirF-Q7edpLRhUov_YC
-X-Authority-Analysis: v=2.4 cv=V/joQuni c=1 sm=1 tr=0 ts=6b1e9e96 cx=c_pps
- a=wuOIiItHwq1biOnFUQQHKA==:117 a=nz36NW0qrpeEijYxj/H2Ew==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=VwQbUJbxAAAA:8 a=20KFwNOVAAAA:8 a=yPCof4ZbAAAA:8 a=UeGNllAFFQjrw74PPXgA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=XD7yVLdPMpWraOa8Un9W:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA1MiBTYWx0ZWRfXxANu3THPAyQ8
- CzzcQDkKOW7Nv84e5zdGfrQBlj+dHw+UQyQivCF1mYg5SFyAsZUctWl3X5UAk7L8Uy4IJZ1WQQg
- GoU8nxJODwji+gE/UYszYcd2twmh5G0=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 impostorscore=0 priorityscore=1501 spamscore=0
- bulkscore=0 suspectscore=0 adultscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130052
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-vfiocdev-612-v1-1-6136eb503fd4@certik.com>
+X-B4-Tracking: v=1; b=H4sIAJG1HmsC/02NTQ7CIBBGr9LMWmqhpBqvYlzAMNgxBgxUoml6d
+ 0E3Lt/L97NCpsSU4dStkKhw5hgqyF0HOJtwJcGuMqhBTVLJURTPER0VUVFoqQ/HwaPSI0KtPBJ
+ 5fn3nzjD1UvVvuPx8ftob4dK2WtKaTMImE3BuKlNwS4x30fz+/wO27QOj5LiPpQAAAA==
+X-Change-ID: 20261213-vfiocdev-612-414780fc243c
+To: stable@vger.kernel.org
+Cc: alex.williamson@nvidia.com, alex@shazbot.org, kvm@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797174673; l=4265;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=zD81fWpaHjop0kC+3z9957Rna7TZUePvTIY8HIBonKM=;
+ b=0QZWFZnNub+ck0D1afLmqdXiJ0xrHeuzP5N6NYmT0EnAtl1AZj8qzExdxaD1+jsgMjz1GE2HL
+ hU6PTROVpHrD3btW5gXTvoTwGIt71QsxwwD8o6+WQNtDzPVdfAgd/SR
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-Hi William,
+From: Alex Williamson <alex.williamson@nvidia.com>
 
-On 12/12/26 22:58, âWilliam Roche wrote:
-> From: William Roche <william.roche@oracle.com>
-> 
-> Hello,
-> 
-> I think I have identified a possible corruption bug on the VM reset
-> phase when the VM has a poisoned memory page, and I would like to
-> have your feedback about it:
-> 
-> When the VM memory is impacted by a hardware memory error, Qemu tracks
-> the poison locations, and is able to replace them with a clean memory
-> page on "VM reset". In other words, if the VM is rebooted, the
-> poisoned locations are replaced with new pages, calling
-> kvm_unpoison_all(), so that the VM can run with its full capacity
-> after the reboot.
-> 
-> The sequence is currently:
->   main_loop_should_exit()
->      pause_all_vcpus()
->      qemu_system_reset(reason)
->          pc_machine_reset()
->              qemu_devices_reset(reason)
->                  kvm_unpoison_all()
->                      qemu_ram_remap() for each poison entry
-> 				[Discards/replaces the affected memory]
->                  resettable_cold_reset_fn(sysbus)
->                      device-tree reset traversal
->                          virtio_pci_reset()
->                              virtio_bus_reset()
->                                  virtio_reset()
->                                      virtio_set_status(vdev, 0)
-> 					[backend stop]
->   
-> For vhost-scsi, that backend stop path is:
->    vhost_scsi_set_status()
->          vhost_scsi_stop()
->              vhost_scsi_clear_endpoint()
->                  VHOST_SCSI_CLEAR_ENDPOINT ioctl
-> 			[Kernel disconnects the endpoint
-> 			 and drains outstanding I/O]
->              vhost_scsi_common_stop()
->                  vhost_dev_stop()
->   
-> For kernel vhost-net backed by TAP, it is:
->    virtio_net_set_status()
->          virtio_net_vhost_status()
->              vhost_net_stop()
->                  vhost_net_stop_one() for each queue pair
->                      vhost_net_set_backend(fd = -1) for each queue
->                          VHOST_NET_SET_BACKEND ioctl
-> 				[Kernel detaches and synchronizes
-> 				 backend I/O]
->                      vhost_dev_stop()
-> 
-> As we can see, Qemu starts to pause all vcpus, so that the system is
-> "suspended" while we replace the memory.
-> But Some IO subsystems can continue to perform IOs even when the vCPUs
-> are suspended.
-> This would be the case for example with vhost_scsi and vhost_net or
-> VFIO.
-> 
-> But we can notice an ordering issue: the devices reset callback is
-> executed ater the kvm_unpoison_all() call.
+commit 258ba46543abdd36844f04bba8b4022a5731d873 upstream.
 
-I haven't looked at the patch, but this description reminded
-me a similar issue Eric fixed wrt reset ordering rules in general:
-https://lore.kernel.org/qemu-devel/20250218182737.76722-6-eric.auger@redhat.com/
-Committed as e39e3f8b8dea (with symptoms description). It seems
-a related precedent. Widening Cc list to developers involved with
-Eric series.
+The cdev single-open check lives in vfio_df_open(), which runs at the
+end of the bind ioctl, after vfio_df_ioctl_bind_iommufd() has already
+updated state shared across all opens: vfio_df_check_token() can set
+the PF vf_token and vfio_df_get_kvm_safe() records the caller's KVM
+pointer in device->kvm and takes a reference.
 
-> A pending IO operation, referencing a memory area could still be
-> performed after the poisoned memory is fixed/replaced/remapped.
-> So imagine the case where this pending IO would take data from the
-> poisoned page location:
-> 	- Before the remapping, this IO would fail (the failure
-> 	  condition depends on the hardware/software stack used),
-> 	- but after the remapping, the IO could be reading data from the
-> 	  clean page replacing the poisoned one.
-> 	  Getting its data from a valid blank page,
-> 	  and leading to an IO corruption !
+A second cdev bind of an already-open device runs both, only to be
+rejected in vfio_df_open().  The error path clears device->kvm and
+drops the reference, tearing down the current opener's KVM association
+and potentially resulting in an unbalanced reference on close or
+premature release, while the vf_token remains clobbered.
 
-Note while looking at RAMBlockNotifier ("system/ramlist.h"), no
-callback for remap exist so we can not notify it... Can it be an
-issue with VFIO IOMMU after a reset/remap, CPU would use a new page
-but DMA still access the poisoned one?
+Move the single-open check into vfio_df_ioctl_bind_iommufd() ahead of
+both mutations, so a bind that cannot complete leaves the current
+opener's state untouched.  df->group is NULL on this path, so a
+non-zero open_count is exactly what vfio_df_open() rejected.  The test
+in vfio_df_open() becomes redundant and is removed.
 
-> Note that I haven't been able to create a test case showing a corruption
-> with this possible race condition.
-> 
-> 
-> The reset callback of a device stops, drains and reinitializes the
-> device.
-> 
-> So I'm suggesting to force a drain and flush of the block I/Os before
-> the page remapping only in the case where a poisoned page needs to be
-> replaced. And the reinitialization, loader and ROM restoration continue
-> to be performed after the memory replacement.
-> 
-> The attached Patch forces a vm_stop before the memory remap, takes note
-> of it, and calls vm_prepare_start(false) to trigger the VM state-change
-> and prepare the VM to resume with resume_all_vcpus() (only if vm_stop
-> was used).
-> 
-> Could you please let me know what you think about this possible tiny
-> race condition and more importanly if my fixing approach is correct ?
-> 
-> If not, would you suggest another way to protect I/Os from poisoned
-> memory reset on reboot ?
-> 
-> Thanks in advance for your feedback.
-> William.
+Return -EBUSY rather than -EINVAL here.  The arguments are not invalid,
+the device is in use, which could be a transient condition due to a
+delayed fput if the prior user is terminated.  This provides
+compatibility with the group path, where a group open returns -EBUSY,
+and users may choose bounded polling to detect such a transient
+condition.
+
+Fixes: 839e692fa4eb ("vfio: Make vfio_df_open() single open for device cdev path")
+Fixes: 5fcc26969a16 ("vfio: Add VFIO_DEVICE_BIND_IOMMUFD")
+Fixes: 86624ba3b522 ("vfio/pci: Do vf_token checks for VFIO_DEVICE_BIND_IOMMUFD")
+Assisted-by: LLM
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+Signed-off-by: Alex Williamson <alex.williamson@nvidia.com>
+Reviewed-by: Kevin Tian <kevin.tian@intel.com>
+Link: https://lore.kernel.org/r/20260911170429.1642480-2-alex.williamson@nvidia.com
+Signed-off-by: Alex Williamson <alex@shazbot.org>
+[ adapted to 6.12.y: place the guard before iommufd lookup ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+6.12.y has no VF token check in the cdev bind path, so the guard goes
+right before the iommufd lookup, still under dev_set->lock, and
+upstream's comment, which describes that token update, is left out.
+The later check in vfio_df_open() is removed as upstream does.
+
+Tested on v6.12.121: allmodconfig W=1 builds of
+drivers/vfio/device_cdev.o and drivers/vfio/vfio_main.o, base vs
+patched, no new warnings. Base and patched kernels boot under QEMU/KVM
+and create a VFIO cdev, and the iommufd selftests give the same
+per-case results on both; the guest has no assignable device, so the
+second-open rejection itself was not exercised.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ drivers/vfio/device_cdev.c | 5 +++++
+ drivers/vfio/vfio_main.c   | 7 -------
+ 2 files changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/vfio/device_cdev.c b/drivers/vfio/device_cdev.c
+index bb1817bd4ff31..e6bd6fa332801 100644
+--- a/drivers/vfio/device_cdev.c
++++ b/drivers/vfio/device_cdev.c
+@@ -93,6 +93,11 @@ long vfio_df_ioctl_bind_iommufd(struct vfio_device_file *df,
+ 		goto out_unlock;
+ 	}
+ 
++	if (device->open_count) {
++		ret = -EBUSY;
++		goto out_unlock;
++	}
++
+ 	df->iommufd = iommufd_ctx_from_fd(bind.iommufd);
+ 	if (IS_ERR(df->iommufd)) {
+ 		ret = PTR_ERR(df->iommufd);
+diff --git a/drivers/vfio/vfio_main.c b/drivers/vfio/vfio_main.c
+index 5dd0d6cea86c1..686e3ba14cfc7 100644
+--- a/drivers/vfio/vfio_main.c
++++ b/drivers/vfio/vfio_main.c
+@@ -566,13 +566,6 @@ int vfio_df_open(struct vfio_device_file *df)
+ 
+ 	lockdep_assert_held(&device->dev_set->lock);
+ 
+-	/*
+-	 * Only the group path allows the device to be opened multiple
+-	 * times.  The device cdev path doesn't have a secure way for it.
+-	 */
+-	if (device->open_count != 0 && !df->group)
+-		return -EINVAL;
+-
+ 	device->open_count++;
+ 	if (device->open_count == 1) {
+ 		ret = vfio_df_device_first_open(df);
+
+---
+base-commit: 9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4
+change-id: 20261213-vfiocdev-612-414780fc243c
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
+
