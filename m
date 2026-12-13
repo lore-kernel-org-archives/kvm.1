@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161296;
-	b=YlalzIE5XCnitnKNC8clNi95sB9R8cjrY1oD6mQgBQwL0o5ZJaSlseqk0/ZA/V83b+MB
-	 246yaVzXT1sNbGyXV9WdbzUmwikkMYPQE2lSHvuECiAZ1OvhCkrUL5juPocYvYXwPDHT8
-	 7QIbt1rjizSBUHfRXxR4XPDuP33FirdEemt4sm24eMbowSrdxNHagd+0zldexv5h2WIS+
-	 66wkr5dV4uOSK9UmrzG21hkxV281MSECdR46/S4hHxfTL0bm71FYy5rEDmbheW6N0oYjm
-	 xhwbIBQ8hZ3jnzz2cUkrq9rZA3neHgEF+qcR093VDhrUkK7Bqkr5O8lRFm8KJetKztg==
+	t=1797161298;
+	b=Zj3Wweq9Wx5INvDoydhgpsjCuvm0a5a/jNJBSevEeK6T+ATC8DYAAH/NFwOUHsgQqVtr
+	 2VZi1vkYqI3MrFXW5FBRs+yMOm+2xaZrLzx8uQCiD/1JnRu6Q/uAQr0YASNg5igJdu6uU
+	 eWzSEe9aXQQcvYasyXlbx5nUtXSEVVLpmjxnNXD+/t6WU6SUp+vRygJ3F3U/J4rteLF1i
+	 oB6xm5eza1DuTrqYTLrWFYnmh/XOF0hw1lbaNZqTeE19zS0vqBpEFcw1lEP53ArZles2U
+	 UB6O9s7aAC3JI6Kp8u9Ha/pdhl1lKLtB6RtuUuZZtzZmQpLJGI1quEGsQY+lg48+tNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161298;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HA2NKpgKyz+lXRgVJvZRV+jtPC2HJEQ4eSM6m9jclwg=;
-	b=5p9XRWhqmiDpNz3dM9xksr+HOlK8hVv8kgEdPh7B+TlI1Ljtu4vWbRP0fugm0pmML4zf
-	 PMMV2koZEoXfnFx484be3RAGAJI+z75rqj5/6B2FqRmFMSs0B5bTuLVXPRmULEl2+Oni4
-	 eLCdwAXkGhaJLoTUu720lPUi0NO2TSeFCZRCEjoz1eJIjI/p6zM9DgKAU7taWSrwJ5hr9
-	 m4bV+0IbITRfM2k8vRGE/lYj8W9WFy6YPeaLV0eBT5SvA60dRW/Tr0rik71nnf2s61f5a
-	 uVPIDtAAMgffZ7xSwlZKRcXGdwk7cZoWglLSzaMx2LOavSiSwg+dBcuf3ph9JPykNTA==
+	bh=iGMgnauYTMvtGwbktue/O51gV0kpe0EgcLX42hSSorE=;
+	b=1cKnO54O4fQSgmZH3jm4IF/eHnMVR/KDfIrvifZC6ArlP2qQw6Qiiuo1bJqxvY9uZK/y
+	 yZVGJyDW570CZTl82v4maZtR3zXmm9VoT1EDv62I9QvcA2dT2NeuLJHO/pQPZBdQYCfyu
+	 ku9Nda2hsu//YSO6f75l7t2p5Mk/Yp2v/bgxsnzGbT2nQRB72MxcnqmxU8A5FvkPO9/Hq
+	 bAtvDl7ZQoj271Y5ppeDr0nh+jSOs9WtiJVHeLUrJUBcI6t5wl1bH4zSSzuQg8DEvAGn0
+	 ovKPYJjjYkgLeSQavDtEuEzIOhgOLw8KQKP6+zq+ovmIzDNKjixTmzXiRNoWamuXH/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzRvN7yr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uiwq3zoD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B971606A32C;
-	Sun, 13 Dec 2026 11:28:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14888606A32E;
+	Sun, 13 Dec 2026 11:28:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzRvN7yr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7700D1F01568;
-	Sun, 13 Dec 2026 11:28:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uiwq3zoD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBB101F01567;
+	Sun, 13 Dec 2026 11:28:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797161296;
-	bh=HA2NKpgKyz+lXRgVJvZRV+jtPC2HJEQ4eSM6m9jclwg=;
+	s=k20260515; t=1797161297;
+	bh=iGMgnauYTMvtGwbktue/O51gV0kpe0EgcLX42hSSorE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CzRvN7yrMtIF8FF9QDvg85jjExS60OXYTVlbaFDed2myveqVO8Zlv7GmtRvogjsYz
-	 T1zQLpVKTMXJOwRDCUPuAXi4qJR/ywUVkX1oDxl/Ct3ZrFP1jtw6YaOlBYt90I3MvS
-	 F7CZT4K8Qd8Y/0wG0zEkcwsXHf79wGyrU/wun+wsRNPYQ1Dwp/kcNt4GjIX+luhZxI
-	 mQQKnjz0IQ04lRWzA8ItSLaf4I9QjCcr8ZXO17ZNo8cJxChe+24DabCvn9qyxZ2OoX
-	 o1jMFbi/5wow8Ot7SuRXTDXkHv1pIboWPNUO4Ab4ueF6xQCoj3Nc7BXWGlLWyvJH26
-	 0eeknP2NQGD7g==
-Message-ID: <sashiko-outbox-266687@kernel.org>
+	b=Uiwq3zoDN+c/0cl0MOAGYl/9rM7fIvWrfrNaVjSzIcPSCweOuUg4cjCeuJwH70Mv0
+	 cfq3lULV2De5Nf+CSBjLl1brRVevin9y3h8Ie+hYrqFqCILwJhMiHkJFACDISfCO1W
+	 MaO+4qAf70kaL3I1VtKgfX+UYi91+oYuI5PS15nPyoMpwmhC37hStcY0VlguCqgNxm
+	 1Jztr8+LuXre8RkN4lZ/2WUprh9hyjNGgnJx1ld2nm7qmSBr4atjkxA1xtYke1ONLV
+	 SZTn+ScG9hJxWkRI6QsVSO6OkbXdEKYwdluO8urqY6he1D3j04s2z6hGPT4L78CydX
+	 YSI87F2l20ZFA==
+Message-ID: <sashiko-outbox-266690@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 19/23] nitro_enclaves: Build the boot-time CPU pool
- once the CPUs are online
+Subject: Re: [PATCH v3 22/23] nitro_enclaves: Index CPU pool cores by
+ sibling mask
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -55,9 +55,9 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Paolo
  Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
  Dunlap" <rdunlap@infradead.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <a1ec35a8542a56ada49384016db5904b20323973.1797067714.git.graf@amazon.com>
+In-Reply-To: <b77689a09de1617ce43260708b80474499a36663.1797067714.git.graf@amazon.com>
 References: <cover.1797062400.git.graf@amazon.com>
- <a1ec35a8542a56ada49384016db5904b20323973.1797067714.git.graf@amazon.com>
+ <b77689a09de1617ce43260708b80474499a36663.1797067714.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -69,142 +69,39 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 11:28:15 +0000
+Date: Sun, 13 Dec 2026 11:28:16 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] nitro_enclaves: boot-time ne_cpus deferral duplicates
-  device_param_cb()
-- [Low] nitro_enclaves: ne_init() leaves stale ne_cpus on PCI
-  registration failure
-- [Low] nitro_enclaves: ne_init() silently ignores empty boot-time
-  ne_cpus parameter
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] nitro_enclaves: commit message misstates old NE_ADD_VCPU vcpu_id
+  bound
 --
 
-commit 6b9536c6de7c21b42da138bef5088bc09db58e51
+commit 2c708f277f0afa98c9f60dd58d80c8e8263cf7e9
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Build the boot-time CPU pool once the CPUs are online
+nitro_enclaves: Index CPU pool cores by sibling mask
 
-This commit defers building the Nitro Enclaves CPU pool from a
-command-line nitro_enclaves.ne_cpus=3D value until ne_init() runs, so
-built-in drivers have the page allocator and secondary CPUs available.
+This patch indexes Nitro Enclaves CPU pool core slots by walking each pool
+CPU's sibling mask instead of using topology_core_id(), and updates
+NE_ADD_VCPU to bound vcpu_id by nr_cpu_ids.
 
-> diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
-ro_enclaves/ne_misc_dev.c
-> index 1c701fd859402..b132abda3aaa1 100644
-> --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-> +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-
-[ ... ]
-
-> @@ -593,6 +598,39 @@ static int ne_set_kernel_param(const char *val, cons=
-t struct kernel_param *kp)
->  	return rc;
->  }
-> =20
-> +/**
-> + * ne_set_kernel_param() - Set the NE CPU pool value via the NE kernel p=
-arameter.
-> + * @val:	NE CPU pool string value.
-> + * @kp :	NE kernel parameter associated with the NE CPU pool.
-> + *
-> + * Context: Process context.
-> + * Return:
-> + * * 0 on success.
-> + * * Negative return value on failure.
-> + */
-> +static int ne_set_kernel_param(const char *val, const struct kernel_para=
-m *kp)
-> +{
-> +	if (!capable(CAP_SYS_ADMIN))
-> +		return -EPERM;
-> +
-> +	/*
-> +	 * A value on the kernel command line reaches this from the parse_args()
-> +	 * call in start_kernel(), which runs before mm_core_init() has brought
-> +	 * up the allocator a cpumask comes from and long before smp_init() has
-> +	 * brought online the CPUs a pool is built out of. Keep the value and
-> +	 * leave the pool to ne_init(), which runs from do_basic_setup() with
-> +	 * both of those behind it. A value from modprobe or from sysfs arrives
-> +	 * with the system already up and is applied here.
-> +	 */
-> +	if (system_state =3D=3D SYSTEM_BOOTING) {
-> +		ne_cpus_kp =3D kp;
-> +
-> +		return param_set_copystring(val, kp);
-> +	}
-> +
-> +	return ne_replace_cpu_pool(val, kp);
-> +}
+> NE_ADD_VCPU now bounds vcpu_id by nr_cpu_ids instead of the thread count
+> of the pool, so an id above the old bound that the pool does not hold
+> answers NE_ERR_VCPU_NOT_IN_CPU_POOL instead of NE_ERR_INVALID_VCPU.
 
 [Severity: Low]
-Could ne_cpus use device_param_cb() instead of deferring boot-time parsing
-manually?
+Is this description of the previous NE_ADD_VCPU upper bound accurate?
 
-device_param_cb() registers the parameter at initcall level 6, so
-do_initcall_level() evaluates it after memory and SMP initialization and
-right before ne_init(), while load_module() still parses it normally for
-modular builds.
+Before this patch, ne_setup_cpu_pool() set nr_parent_vm_cores to
+nr_cpu_ids / nr_threads_per_core, so ne_enclave_do_ioctl() bounded vcpu_id
+by (nr_cpu_ids / nr_threads_per_core) * nr_threads_per_core rather than the
+thread count of the CPU pool.
 
-That would drop ne_cpus_kp, the SYSTEM_BOOTING branch, and the replay in
-ne_init(), while running the boot-time setter under kernel_param_lock()
-and avoiding a stale ne_cpus string if ne_init() is skipped.
-
-[ ... ]
-
-> @@ -2020,8 +2058,27 @@ static long ne_ioctl(struct file *file, unsigned i=
-nt cmd, unsigned long arg)
-> =20
->  static int __init ne_init(void)
->  {
-> +	static char cpu_list[NE_CPUS_SIZE] __initdata;
->  	int rc;
-> =20
-> +	/*
-> +	 * Build the pool of a CPU list that came from the kernel command line,
-> +	 * which the setter only kept. The value is taken out of the parameter
-> +	 * string first, because building the pool writes that string. A list
-> +	 * the build rejects is taken out of the parameter too, so ne_cpus does
-> +	 * not name a pool that was never built.
-> +	 */
-> +	if (ne_cpus_kp && ne_cpus[0]) {
-> +		memcpy(cpu_list, ne_cpus, sizeof(cpu_list));
-> +
-> +		if (ne_replace_cpu_pool(cpu_list, ne_cpus_kp) < 0) {
-> +			param_set_copystring("", ne_cpus_kp);
-> +
-> +			pr_err("%s: No CPU pool from nitro_enclaves.ne_cpus=3D%s\n",
-> +			       ne_misc_dev.name, cpu_list);
-> +		}
-> +	}
-
-[Severity: Low]
-Does the ne_cpus[0] check cause ne_init() to silently ignore an empty
-nitro_enclaves.ne_cpus=3D parameter?
-
-With nitro_enclaves.ne_cpus=3D on the command line, ne_set_kernel_param()
-sets ne_cpus_kp and stores "" in ne_cpus, so ne_init() skips
-ne_replace_cpu_pool() without logging an error.  By contrast, modprobe and
-sysfs writes of "" fail in ne_setup_cpu_pool() with -EINVAL and log why.
-
-> =20
->  	rc =3D pci_register_driver(&ne_pci_driver);
->  	if (rc < 0)
->  		ne_teardown_cpu_pool();
-
-[Severity: Low]
-Does this error path leave ne_cpus naming a CPU pool that
-ne_teardown_cpu_pool() just tore down?
-
-For a built-in driver, param_sysfs_builtin_init() still exposes
-/sys/module/nitro_enclaves/parameters/ne_cpus when ne_init() fails.  If
-pci_register_driver() fails after ne_replace_cpu_pool() succeeds,
-ne_teardown_cpu_pool() frees the pool without clearing ne_cpus.
-
-Clearing ne_cpus here when ne_cpus_kp is set (or registering the PCI
-driver before building the pool) would keep the parameter consistent.
+When nr_cpu_ids is a multiple of nr_threads_per_core, the old bound already
+equaled nr_cpu_ids regardless of pool size, and the error code only changes
+for remainder ids below nr_cpu_ids when it is not.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062400.gi=
-t.graf@amazon.com?part=3D19
+t.graf@amazon.com?part=3D22
