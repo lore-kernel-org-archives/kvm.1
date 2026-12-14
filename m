@@ -1,55 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291643;
-	b=bB3do9D5JELrLdd/OqsfUywRMCCcFcFjR1OqILmJNFr4r7GVEfDR1+G2/vbRj7TFNIcd
-	 H5KzN1OKKHocTYIyc3V7r5UxcE49cy6u4Om1ELOzPSiA4gkHCePwL+BMBhoiLKGR2b120
-	 nwb29RyjY5bWN20C9hUbBIKV4w/Mv5GBhZZb2MCFyDBbz3mFaDE0C6sbZFccZpmfGUjmr
-	 zrufOAiAHaUZWzSJHpE7/zzfEFc/LS0N+pUd3wY3ou/zP5gwK05u9QqGRTAyLJvIC4WcA
-	 YoBmukzUvQvmIQAkiIMXl9vrVOA4Q6MxCeizq8c3eNsPcTwlYowEKbTQRmNgxVs6tYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291643;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Wtfjgr7kMhqbAISAOSOCks8mU0/3Re9d2lkFNOXERZY=;
-	b=NrYCnyHa1FlK5tuSMi75tch2oT1J82ApIYrSmO3cdviHYBzR1ySTDuS9PpPV7yqihBlW
-	 MNeWvBa46oNBX4QV1Y+QV+fchJmVw11cGtO1N4kiYZBzMaMxHxDFzHVUIgdhs54nS+aaT
-	 5JswL2A6f5R4k9PnCX37v7/qVBPT9MsGY1H7OHCAWj26/dH+ppdHYav6vEZIGu/QKuPS2
-	 5Vm2w0YzB7wtzeu1UoxEQm3ymyxrayV4cFPtAyFAZMWiFAcPJkS8bxaZzdVm6xult8IKn
-	 oU7H2e+hGb0nCJqA3uzPKT8tmG1WG284RiefSWuqOnncJY8Ot0GKOxVwPlYl1YZbndA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPnxDjyX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.34
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797291661;
+	b=QvCqjtUHHSy+O6isJBRQg4HMiUi5Ul0FGLOVEoRiAy0MvttBkxZBvrTupPsq4d0h6SVu
+	 Xwqz/PDMCEJazliDmUkVtJxmANTbZ/xI7Emxufv2xjNvsUtfBU/Bz9feScBnG72wwq7ul
+	 twnHmtBDey93sflwhJhe52SnUko2pGGnOKXgK/paLcD/NrtTwWg4ireeAYmttYajxf4e5
+	 EVef4ougwlnMvNqcQF+D4LadzHl5IaRUVH3G9CmzihBjqukQLj0VF9B6q+jUprOUF99QI
+	 uy/XIuQW/B/ZzV5YVCxymAZvgu/1ED+X38e224nQ9gh3loELEtCzanr5x1Au7TJWGzw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291661;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7S6AgSwHVL57d6GrQ1WQGxnfx45zHCszJ8XHRlnhSKM=;
+	b=UQ4Cat+XZKzbMdBR6fo6PFLmXALapRbhba+Erw3IPdWWvcabGt7YPLNjAxPrKYP7qVda
+	 ERa6fUozDDCHNDJHkDsmN1Ez86oUOHeUjzSOsXqaSTifnr12mhJCuMSJxjvNc2H7mxR20
+	 f9xKlDUaM0jNOUsiyUTEtd8+Pr5+FsEkDfth07XXcY6emMOcU+GEvxlzzigFOmhJdHHUr
+	 NWk3mlmNFUxY6dj2GxqCHSkMGqux16y3oWO1OuqEaJE+mHxGR8f4Cw8Ow5up6eTAEzBW6
+	 1jVmSIJ4IjxayWndofpMYeYqSd2FkBbP9e51DlmzNaXZiu9gjkesargZwbY2dzXDWJQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Bhr+uYs1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.34
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012034.outbound.protection.outlook.com [40.107.209.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 875D9606A321
-	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 23:40:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72ECB606A31D;
+	Mon, 14 Dec 2026 23:40:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72ECB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPnxDjyX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 267A11F00936;
-	Mon, 14 Dec 2026 23:40:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797291643;
-	bh=Wtfjgr7kMhqbAISAOSOCks8mU0/3Re9d2lkFNOXERZY=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=UPnxDjyXnu1v9/YYVe6xmsiJvYoPw4AhJjkpzqOXfpLehNpMpJigs0fflceToJKic
-	 V8q6iOlBUNm9xy4scIKuXmjkWAYCA1hjEboVPGDurFHxuTv1h+oezkA95ZmbnfRBGx
-	 UC5ihCcTyeXFsZdwRRnSTRwAtmod4TnZbqmyz+WBrljw+Gv5X2kbYOeyJ0Ay8PZY1c
-	 qhQJxNGv1j6t1VubL1z3WLzMUQvWi5qfaSn5UxZMjG0pa5uZWlql8hzRVwrn7BUaf3
-	 RmJ6djBm14hZkf0i3cgDW8VDMQUINi1kEaDY3LXWYCgDUo5mbP6k49rI+TD7u069S+
-	 tWH2hWqo+tqHg==
-Message-ID: <sashiko-outbox-269624@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [Patch v7 2/3] KVM: SVM: Add host support for SMT Protection
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pratik R. Sampat" <prsampat@amd.com>, kvm@vger.kernel.org
-In-Reply-To: <fd6f49de07b4c453058d4a1a4eb85e9c9b768670.1797289143.git.prsampat@amd.com>
-References: <cover.1797289143.git.prsampat@amd.com>
- <fd6f49de07b4c453058d4a1a4eb85e9c9b768670.1797289143.git.prsampat@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Bhr+uYs1
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NDc4m1dgbWWMg1z0d42xXxvpU9zxkOrIupBSwKQE86yZ2SdiM06O/noa2+JAEYTDpFmhz2CPVBLakO/yev/LV3Yhu6uYxaaOqmF43ON825JbISzmBYFEUHaahxh1qkLnOMR2EsX51Gh9JcB3iuEHAfR4M2pnZP8q1I4eXtvqdYQaCuqG0+3GmDAPsF9jdfA3G91uGxcSJgI4tZFycmtjZxtXkv8MQQPrNePUlTy9uyB3bUZ10LTDaLXrJtxZbgmfQJLr4OOnBH+Zs8Mf1GOwHiCTHgNBCC0Mm5Qpz8tQksDTs2i8p+VRrloZRm7Fb0DDTcvdPnTPFbaBd/7oJPNtLw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7S6AgSwHVL57d6GrQ1WQGxnfx45zHCszJ8XHRlnhSKM=;
+ b=UXIS+BkgCWOYD8x4W0JgwvQRCo7WOURzsLsJNq2ViUP05+G9H5iphwYhs3hohrNqh6/q5COlAI3wAm/ykXoDn67pxMzEl0kDHcaNxmlAnqrCXzirFCmgjIVeXTEFYytVCCAR1srrDlB3PcB4HbVORQF8wKDfRiWy5a+Q+JQl+2uuiHxe1DtK1SG7WvAC1xFquu61J2OIMMtCBjzTqn9aOKTm/fQY6cYKQfKTtkX3nhOPJBWaPbUwGUwoKbQwLUOSL0cMBX2zMXBeKBcFhrBN35mspKBU/yoxgqNwFniuqqRkeprhwouq0ZQODDZYevI1g7Fhh8kWPjd/qYe4/nM+6g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7S6AgSwHVL57d6GrQ1WQGxnfx45zHCszJ8XHRlnhSKM=;
+ b=Bhr+uYs1Nm4IIe1Xw3eJTdY9Q904VIyQ6HFACK6Qi4QLdTxml5vu2bO+cz7Tqri5odnBSQEU8ZBmLZbJ1PDL4PmZR5KH61LcX/ZA1ROlN9iV8v1V5Oozx0cf8QNSqx4uRbgU/VdZYHSqg+bOw0rFIODNkysCXDZYl1AXb2R9wug=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by FT1PR12MB100801.namprd12.prod.outlook.com
+ (2603:10b6:170:35::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 23:40:57 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 23:40:57 +0000
+Message-ID: <d5170aac-868f-4a72-bec3-d68c7e8dbe2b@amd.com>
+Date: Tue, 15 Dec 2026 10:40:46 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl
+ framework
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+ patches@lists.linux.dev, Lu Baolu <baolu.lu@linux.intel.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-9-aneesh.kumar@kernel.org>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261125081121.379481-9-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5P282CA0175.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:249::26) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,190 +118,205 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 23:40:42 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|FT1PR12MB100801:EE_
+X-MS-Office365-Filtering-Correlation-Id: 90b4e2d3-e375-410e-6c2f-08df5a3bb36b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|23010399003|1800799024|366016|56012099006|4143699003|11063799006|6133799003|22082099003|18002099003|261021123027099003|261021121427099003|261102123227099003|261022113327099003|261026140227099003|261022105027099003|261026121527099003|261009223027099003|261022075727099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	nNpMQdmCV2v8NDIpFz6jI22tfzcwpHfZ/jhFxT46YhAVk+23PAlS+C/vMvhxoePJ8vgkbjIBdqMeXSVBFTZ7js8sDoWK5Cug7NXoBZGjKXUvjs5T42k0z5I9GvqCqXimPSu8s9P7M4B3zD7rS+LVQC1zQ9zgqSqjjLh5HEjCV7c9Ecqy8RtWVOeWXtrWqpD/7nCLcI+iRVcS08DbqBdg4lBf+QvALSFe67IuYy6EdROpNUol1GP+/mK4+IxqW+RAbqjYAHU0Z9vaF2XGlTjAy/g5ITtRnuD7IqnNIQD0AW5NsE2fXh7fkB5yFHbBoiQiYdoev9FYcK39jnFGzwNlR1wObXDr1xByWB7xS9y9TjgOSVop+oDwQQp8PaEkqXaMWKoJVsiaeCyct/nmzm9PUvLjJXL8tF1TuLUo5oF3HQG/3kW2gVtR/dqIUEUki/OtSaAIxUoyrGSnYzAOWXoGDQCl+7MEj1VPxi4fk5wsORPLBKrPLkCHyqBrxyaUPPciNIlzFCt2L+PBDyUEB+q8EFNVHX4gLNEV6r9mveIj8d8WNwk3S5/iK0b9hrG5zamyO2AAmgtW9IAFqfZGklFpvcVaruqvwyk1yRj1kEv1vhhG8a8wS4ShJ2laQ676yX1m1LyIHAb+I4uhiEggxt1JsAWjFOEohpNrVIUeOIIwINA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(1800799024)(366016)(56012099006)(4143699003)(11063799006)(6133799003)(22082099003)(18002099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022113327099003)(261026140227099003)(261022105027099003)(261026121527099003)(261009223027099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Z0pmSGpoSnI3WExYb0JlczVxUmtmSlh0aFVWTFBCL0Q4OFY3YXlIWkhjOVRL?=
+ =?utf-8?B?YVYrWnhhWVBxMldqbEhINlhxejUyWjlmUXpkSlpxOGxUak9zLzJES0Iwa3cw?=
+ =?utf-8?B?RFpwOHVON3ZCTTMrTVA2ZElUMGczRUVNSjlmMlJ1YWNiUHJBUEMxLzFXU1o0?=
+ =?utf-8?B?Sklnd0VYV1U5QkFFS0VFazRhbnlhVHJvcHlKK0dsL29UY2ZuVllnME5RbEFH?=
+ =?utf-8?B?S0pJb1RhcVlWL21ITEZQTm1LRTVYeDl0VUU5bmI1NmFyd3VtaXIveHRNRUVn?=
+ =?utf-8?B?d28yZGJSdHVFTW16THN4TURGTlNMY0hwK2dRSzZwMERxekpBUEhncGFtc2p1?=
+ =?utf-8?B?eGoveXhHTVo5dHo1bXVnWkZlV2VjZTlGUDM2V0gwc0srY0hBMXUrNFd3d3Jr?=
+ =?utf-8?B?dWF3Z2l1TTk4NDgwTlQrbUdoM1hyVlYxYUxrbTU4aUNDdlZZLzBvWGQ3Szgw?=
+ =?utf-8?B?S2FQZmRlU2hHZ0NLOUxWejViRE80ek4yOXNWVytVZ1RCMTUwcmlzcU1NN0hz?=
+ =?utf-8?B?R1pIMFpYNDU0Qld4ZWxlMEZkU0c5Mit1UzJBOVk1a0NLWlY0cVJJakZvSzVj?=
+ =?utf-8?B?aTZKY200QkFjYmFXN2lWWjE3WUFWYmdOUXNVQkxkSE55UU5RVjg1QmhRSzZ5?=
+ =?utf-8?B?b2JveVVLRVZCbVNVRXltcUVnb0w5aTFUczV1VkZRYVcwcktWNFpPdGpTRTE3?=
+ =?utf-8?B?TUFvNTg5RkdaMFluWGkwVFo2czJxeERsMEhlRllsQUpyMTRTUG91Q0FKT0Ny?=
+ =?utf-8?B?VXdLbXNQN2JkaWd2a1hKV0ZWWnZKRkc5cVlRMFVrTi9aNzBId1dJdWc5QVpz?=
+ =?utf-8?B?N2lpeFZaSlN5RWgyU2NKWXdtOGFnWm1vRU56K2dUNjR3MnNBcXdQSEhkUWpL?=
+ =?utf-8?B?YW5SUFVVcFdUQVNiV2JnTHphZUZ3d09WU3FWNGdUdWc1U3BNUE0yNjFKcE9h?=
+ =?utf-8?B?aEZmWVpvOVcyWkxGYlo1S1phNFhxOHVrYjBIR3RsWldMNG9hR0FmRVpSOXU2?=
+ =?utf-8?B?NnBDRGp1OHphalBvV1AzTmFENDNkT0ExRVYwTldnVVlYTnEzQi9iOFJLL3ZU?=
+ =?utf-8?B?RW1oRXVSbkdET3JsWm9wRHFRQkZmdlJJRy8wczZ4Yi83bmF1SGVLcFR5QVFD?=
+ =?utf-8?B?eGU0TEQzUVYvaVNDVGJtS2NNNHMrd1N0VktUU2NGMXhtME43VW81YnNPcHlZ?=
+ =?utf-8?B?ZzY0SEFyb0JNT2hwczRINGpQcnBZYkFtT29YSXJBdTdwc0p4bHJYNUtyRnBq?=
+ =?utf-8?B?aU85UXl5dDRvbEFHRlBMdmFtbXI3cjAxcFBtUEF0WWxpMVVLU1BFSVdxcy9U?=
+ =?utf-8?B?TlJWcmJ0K3Jobk5naXlJZHFvWThmLzNxVzl1dkhIVENwSDc5SmFBSHFycUU2?=
+ =?utf-8?B?a3VhdzJoUTVGT1Yxc3ZBUFlmSG5GdUVSdlg4TG5BcEZVdGlIY2piZmRBcjZV?=
+ =?utf-8?B?aGxRMlJCL2NMZkVDY3BIeUg5T1lOcVA1RFUrTVEvd2xkYnVNemRYWjV5YXFV?=
+ =?utf-8?B?V1JXUEthSXpjWXArNHZlWVNuRWVMdTY1aUE5RUFkOGFLaU9wK1dUWVk4Uy9V?=
+ =?utf-8?B?alA4a0wwNFFqam9ZSmp2RmwrN212enY1VnZCV3FvTGdsTGwzNi9vSThXMnM4?=
+ =?utf-8?B?bzQwZjVYQndObFpyWi9HdmtjVlp3M2JabHVFZUFwT081OUlMWkEyVm5CZVAy?=
+ =?utf-8?B?VGI5NlpsM3BQR290Nnk1TTBlSzI3RTZyMjVycGxSQWFSbGw5NmRVU1VKV1o2?=
+ =?utf-8?B?YmJvSEpsQ1Y4VGFSS1E4TE5SYXBJT1JyalV5L2kxbFp4aGhwb2RvQzFqVkQ5?=
+ =?utf-8?B?bFlOc0tmRXhpN1MrUFJZWnBpV2puQ0IvSHl2ajd0VWMvR21oRXR6RlFXYTFP?=
+ =?utf-8?B?T1JyOU5BSkhOR29FUGhDMlkyOW0yaW0wb2JuZVRLWW9SK0JSV0JpUjRKZGZa?=
+ =?utf-8?B?VThZTGpXenR4eUFQS292QkxsbEN4SDhOWHJxTlpOcHgrR29qZWwyQ2tXV1pa?=
+ =?utf-8?B?NkJ5RWdnT2VSdkxuWXZpT2lvdVhHNFlyOEJ4dytEb0ltV25wdEZ0a0hGY0N2?=
+ =?utf-8?B?ekprZ0RXbTRrc2lCd0J3VW1pa0JyK2IvOGVuMjFMbDhHMitveENCeDBSbGhW?=
+ =?utf-8?B?K3g1Y2VidzBkblk5OGlLeWxiZm0rTVlwc2drbm9yTlVsUytCZTJZckQ2azZ3?=
+ =?utf-8?B?cnNzZm1RTnlMdDVIdWR6YW1TbDJobitJanBBcjYxb2lyQVRITlY2TTY5d0tH?=
+ =?utf-8?B?bERpd2ZZb3MrVWs2d1M1cmdpL1g4WTV0akhqYXlmcWVtMTZXUytKcjR6L2xo?=
+ =?utf-8?B?Y0ZYTVpIRFhWZzNNZnNOb0l0WTk5K2VMc1FicUVXOEhDbEQzdXhRdz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 90b4e2d3-e375-410e-6c2f-08df5a3bb36b
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 23:40:57.0855
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: LMbMeZrDndSLtKWF5JPlpscRrR9k1zfA/hWNDphJW241CIJJVztlwjZ99l9AlON52G1lE1hrBoNsQYTwQa78Rw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB100801
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] KVM: SVM: stale exit_int_info not cleared on
-  SVM_EXIT_IDLE_REQUIRED
-- [Medium] KVM: SVM: svm_handle_exit() retries SVM_EXIT_IDLE_REQUIRED
-  unconditionally
-- [Medium] KVM: SVM: unconditional SVM_EXIT_IDLE_REQUIRED retry
-  livelocks sibling vCPUs
-- [Low] KVM: SVM: 32-bit exit_code truncation breaks
-  SVM_EXIT_IDLE_REQUIRED tracing
-- [Low] KVM: SVM: svm_disable_virtualization_cpu() does not clear
-  IDLE_WAKEUP_ICR
-- [Low] KVM: SVM: svm_complete_interrupts() clobbers VMCB exit_int_info
-  and event_inj
---
-
-commit 33932a6a9efa5eca3cf12f0c432ad73c4b136d9a
-Author: Pratik R. Sampat <prsampat@amd.com>
-
-KVM: SVM: Add host support for SMT Protection
-
-This commit adds host support for AMD SEV-SNP SMT Protection by advertising
-SVM_SEV_FEAT_SMTP in x2APIC mode, programming MSR_AMD64_IDLE_WAKEUP_ICR when
-enabling virtualization on a CPU, and retrying VMRUN on
-SVM_EXIT_IDLE_REQUIRED exits.
-
-> diff --git a/arch/x86/include/uapi/asm/svm.h b/arch/x86/include/uapi/asm/=
-svm.h
-> index e806761850921..f9f972177b082 100644
-> --- a/arch/x86/include/uapi/asm/svm.h
-> +++ b/arch/x86/include/uapi/asm/svm.h
-> @@ -136,6 +136,7 @@
->  #define SVM_EXIT_SW				0xf0000000ull
-> =20
->  #define SVM_EXIT_ERR           -1ull
-> +#define SVM_EXIT_IDLE_REQUIRED -3ull	/* SMT Protection: sibling not idle=
- */
-> =20
->  #define SVM_EXIT_REASONS \
->  	{ SVM_EXIT_READ_CR0,    "read_cr0" }, \
-> @@ -248,7 +249,8 @@
->  	{ SVM_VMGEXIT_EXT_GUEST_REQUEST, "vmgexit_ext_guest_request" }, \
->  	{ SVM_VMGEXIT_AP_CREATION,	"vmgexit_ap_creation" }, \
->  	{ SVM_VMGEXIT_HV_FEATURES,	"vmgexit_hypervisor_feature" }, \
-> -	{ SVM_EXIT_ERR,         "invalid_guest_state" }
-> +	{ SVM_EXIT_ERR,         "invalid_guest_state" }, \
-> +	{ SVM_EXIT_IDLE_REQUIRED,	"idle_required" }
-> =20
-> =20
->  #endif /* _UAPI__SVM_H */
-
-[Severity: Low]
-Can the new SVM_EXIT_REASONS entry for SVM_EXIT_IDLE_REQUIRED ever match in
-KVM exit tracepoints?
-
-svm_get_exit_info() truncates control->exit_code (-3ull) into u32 *reason
-(0xfffffffdU), and TRACE_EVENT_KVM_EXIT stores exit_reason as an unsigned i=
-nt.
-When kvm_print_exit_reason() passes that to __print_symbolic_u64(), it is
-zero-extended to 0x00000000fffffffdULL, which never matches 0xfffffffffffff=
-ffdULL
-in SVM_EXIT_REASONS, so ftrace and perf always print 0xfffffffd.
-
-[ ... ]
-
-> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-> index 949539f15f846..67cac0941c016 100644
-> --- a/arch/x86/kvm/svm/svm.c
-> +++ b/arch/x86/kvm/svm/svm.c
-> @@ -603,6 +603,8 @@ static int svm_enable_virtualization_cpu(void)
->  		__svm_write_tsc_multiplier(SVM_TSC_RATIO_DEFAULT);
->  	}
-> =20
-> +	sev_enable_idle_wakeup_icr();
+On 25/11/26 19:11, Aneesh Kumar K.V (Arm) wrote:
+> Add IOMMU_VDEVICE_OP to execute operations on a vDEVICE using separate
+> request and response buffers. Each operation defines its request and
+> response formats, with response capacity checked before changing device
+> state.
+> 
+> Look up the vDEVICE and check its supported_ops mask before dispatching
+> an operation. Reject out-of-range operation numbers before testing the
+> corresponding bit. Backends set the mask during vdevice_init().
+> 
+> This patch defines no operations. The default dispatch returns
+> -EOPNOTSUPP; later patches can add operations independently.
+> 
+> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> Cc: Kevin Tian <kevin.tian@intel.com>
+> Cc: Joerg Roedel <joro@8bytes.org>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Cc: Alexey Kardashevskiy <aik@amd.com>
+> Cc: Lukas Wunner <lukas@wunner.de>
+> Cc: iommu@lists.linux.dev
+> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   drivers/iommu/iommufd/iommufd_private.h |  1 +
+>   drivers/iommu/iommufd/main.c            |  3 ++
+>   drivers/iommu/iommufd/viommu.c          | 37 +++++++++++++++++++++++++
+>   include/linux/iommufd.h                 |  3 ++
+>   include/linux/tsm.h                     |  1 +
+>   include/uapi/linux/iommufd.h            | 33 ++++++++++++++++++++++
+>   6 files changed, 78 insertions(+)
+> 
+> diff --git a/drivers/iommu/iommufd/iommufd_private.h b/drivers/iommu/iommufd/iommufd_private.h
+> index 25236caf554a..b9a804adb594 100644
+> --- a/drivers/iommu/iommufd/iommufd_private.h
+> +++ b/drivers/iommu/iommufd/iommufd_private.h
+> @@ -730,6 +730,7 @@ void iommufd_vdevice_destroy(struct iommufd_object *obj);
+>   void iommufd_vdevice_abort(struct iommufd_object *obj);
+>   int iommufd_hw_queue_alloc_ioctl(struct iommufd_ucmd *ucmd);
+>   void iommufd_hw_queue_destroy(struct iommufd_object *obj);
+> +int iommufd_vdevice_op_ioctl(struct iommufd_ucmd *ucmd);
+>   
+>   #ifdef CONFIG_IOMMUFD_TEST
+>   int iommufd_test(struct iommufd_ucmd *ucmd);
+> diff --git a/drivers/iommu/iommufd/main.c b/drivers/iommu/iommufd/main.c
+> index 9a921b153162..44ac819b3f4e 100644
+> --- a/drivers/iommu/iommufd/main.c
+> +++ b/drivers/iommu/iommufd/main.c
+> @@ -450,6 +450,7 @@ union ucmd_buffer {
+>   	struct iommu_ioas_unmap unmap;
+>   	struct iommu_option option;
+>   	struct iommu_vdevice_alloc vdev;
+> +	struct iommu_vdevice_op vdevice_op;
+>   	struct iommu_veventq_alloc veventq;
+>   	struct iommu_vfio_ioas vfio_ioas;
+>   	struct iommu_viommu_alloc viommu;
+> @@ -510,6 +511,8 @@ static const struct iommufd_ioctl_op iommufd_ioctl_ops[] = {
+>   	IOCTL_OP(IOMMU_OPTION, iommufd_option, struct iommu_option, val64),
+>   	IOCTL_OP(IOMMU_VDEVICE_ALLOC, iommufd_vdevice_alloc_ioctl,
+>   		 struct iommu_vdevice_alloc, virt_id),
+> +	IOCTL_OP(IOMMU_VDEVICE_OP, iommufd_vdevice_op_ioctl,
+> +		 struct iommu_vdevice_op, resp_uptr),
+>   	IOCTL_OP(IOMMU_VEVENTQ_ALLOC, iommufd_veventq_alloc,
+>   		 struct iommu_veventq_alloc, out_veventq_fd),
+>   	IOCTL_OP(IOMMU_VFIO_IOAS, iommufd_vfio_ioas, struct iommu_vfio_ioas,
+> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
+> index 0dbd382eeb98..a3a22b0e7c37 100644
+> --- a/drivers/iommu/iommufd/viommu.c
+> +++ b/drivers/iommu/iommufd/viommu.c
+> @@ -1,7 +1,11 @@
+>   // SPDX-License-Identifier: GPL-2.0-only
+>   /* Copyright (c) 2024, NVIDIA CORPORATION & AFFILIATES
+>    */
+> +#include <linux/bits.h>
+>   #include <linux/file.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/tsm.h>
 > +
->  	svm_init_os_visible_workarounds();
-> =20
->  	svm_init_erratum_383();
-
-[Severity: Low]
-Should svm_disable_virtualization_cpu() clear MSR_AMD64_IDLE_WAKEUP_ICR?
-
-svm_disable_virtualization_cpu() resets every other per-CPU virtualization
-MSR configured here (MSR_VM_HSAVE_PA and MSR_AMD64_TSC_RATIO), but leaves
-MSR_AMD64_IDLE_WAKEUP_ICR programmed with KVM's POSTED_INTR_VECTOR and the
-sibling APIC ID across CPU offline, module unload, and kexec/reboot.
-
-[ ... ]
-
-> @@ -3870,6 +3872,9 @@ static int svm_handle_exit(struct kvm_vcpu *vcpu, f=
-astpath_t exit_fastpath)
->  		return 0;
->  	}
-> =20
-> +	if (svm_is_smt_prot_exit(svm->vmcb->control.exit_code))
-> +		return 1;
+>   #include "iommufd_private.h"
+>   
+>   void iommufd_viommu_destroy(struct iommufd_object *obj)
+> @@ -121,6 +125,39 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>   	return rc;
+>   }
+>   
+> +int iommufd_vdevice_op_ioctl(struct iommufd_ucmd *ucmd)
+> +{
+> +	struct iommu_vdevice_op *cmd = ucmd->cmd;
+> +	struct iommufd_object *obj;
+> +	struct iommufd_vdevice *vdev;
+> +	int ret;
 > +
->  	if (exit_fastpath !=3D EXIT_FASTPATH_NONE)
->  		return 1;
-> =20
+> +	if (cmd->__reserved)
+> +		return -EOPNOTSUPP;
+> +
+> +	obj = iommufd_get_object(ucmd->ictx, cmd->vdevice_id,
+> +				 IOMMUFD_OBJ_VDEVICE);
+> +	if (IS_ERR(obj))
+> +		return PTR_ERR(obj);
+> +
+> +	vdev = container_of(obj, struct iommufd_vdevice, obj);
+> +
+> +	if (cmd->op >= BITS_PER_TYPE(vdev->supported_ops) ||
+> +	    !(vdev->supported_ops & BIT_ULL(cmd->op))) {
+> +		ret = -EOPNOTSUPP;
+> +		goto out_put_object;
+> +	}
+> +
+> +	switch (cmd->op) {
+> +	default:
+> +		ret = -EOPNOTSUPP;
+> +	}
+> +
+> +out_put_object:
+> +	iommufd_put_object(ucmd->ictx, obj);
+> +	return ret;
+> +}
+> +
+>   void iommufd_vdevice_abort(struct iommufd_object *obj)
+>   {
+>   	struct iommufd_vdevice *vdev =
+> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
+> index c15d80f611b9..d1fd7888fc91 100644
+> --- a/include/linux/iommufd.h
+> +++ b/include/linux/iommufd.h
+> @@ -125,6 +125,9 @@ struct iommufd_vdevice {
+>   	 */
+>   	u64 virt_id;
+>   
+> +	/* Supported vDEVICE operations; set by vdevice_init(). */
+> +	u64 supported_ops;
 
-[Severity: Medium]
-Should this retry be gated on is_sev_snp_guest(vcpu) and
-(to_kvm_sev_info(vcpu->kvm)->vmsa_features & SVM_SEV_FEAT_SMTP)?
 
-On CPUs with X86_FEATURE_SMT_PROT but without
-X86_FEATURE_ALLOWED_SEV_FEATURES (such as Zen 4), an untrusted SEV-SNP guest
-can set SVM_SEV_FEAT_SMTP in an AP VMSA via RMPADJUST and
-SVM_VMGEXIT_AP_CREATION even when SMTP was not enabled for the VM.
+(Not) having hooks in iommufd_vdevice_ops seems like a more obvious way of advertising support for particular features, why this bitmap?
 
-When the host runs in legacy xAPIC mode, sev_enable_idle_wakeup_icr() leaves
-MSR_AMD64_IDLE_WAKEUP_ICR at 0.  Retrying VMRUN instead of falling through =
-to
-unexpected_vmexit lets the AP enter guest mode once the sibling idles, where
-hardware cannot send the kick IPI and stalls host interrupts on that siblin=
-g.
+-- 
+Alexey
 
-[Severity: Medium]
-Can returning 1 unconditionally here livelock sibling vCPUs?
-
-vcpu_run() loops straight back into vcpu_enter_guest() and VMRUN whenever
-svm_handle_exit() returns 1 and no local thread work flags are pending.  If
-two SMTP-enabled SEV-SNP vCPUs run on sibling SMT threads of the same core,
-neither ever enters HLT-idle in host mode, causing a 100% CPU livelock.
-
-Standard per-VM core scheduling does not avoid this because vCPUs of the sa=
-me
-VM share a cookie and can co-schedule on sibling threads.  When one SMTP vC=
-PU
-shares a core with a busy host task or non-SNP vCPU, it also spins in tight
-VMRUN retries, contending with that sibling and misbilling guest CPU time.
-
-[ ... ]
-
-> @@ -4788,7 +4793,13 @@ static __no_kcsan fastpath_t svm_vcpu_run(struct k=
-vm_vcpu *vcpu, u64 run_flags)
->  		vcpu->arch.nested_run_pending =3D 0;
->  	}
-> =20
-> -	if (!svm_is_vmrun_failure(svm->vmcb->control.exit_code)) {
-> +	/*
-> +	 * VMRUN can exit with an SMT Protection exit code without entering
-> +	 * guest mode.  Keep the pending TLB flush, RAP clear and dirty VMCB
-> +	 * state for the retried VMRUN.
-> +	 */
-> +	if (!svm_is_vmrun_failure(svm->vmcb->control.exit_code) &&
-> +	    !svm_is_smt_prot_exit(svm->vmcb->control.exit_code)) {
->  		this_cpu_ptr(&svm_data)->flush_all_asids =3D false;
->  		svm->vmcb->control.tlb_ctl =3D TLB_CONTROL_DO_NOTHING;
-> =20
-
-[Severity: Medium]
-Can svm_complete_interrupts() consume stale vmcb->control.exit_int_info when
-VMRUN exits with SVM_EXIT_IDLE_REQUIRED?
-
-When control->event_inj is 0, svm_complete_interrupts() reads
-control->exit_int_info directly, unlike svm_cancel_injection() which zeroes
-it first because guest mode was never entered.  Neither init_vmcb() nor
-kvm_vcpu_ioctl_x86_set_vcpu_events() clears control->exit_int_info.
-
-If a prior exit left SVM_EXITINTINFO_VALID set and the guest resets an AP v=
-ia
-SVM_VMGEXIT_AP_CREATE, a later SVM_EXIT_IDLE_REQUIRED with event_inj =3D=3D=
- 0 can
-re-queue the pre-reset event if hardware leaves EXITINTINFO untouched.
-Clearing control->exit_int_info on svm_is_smt_prot_exit() avoids this.
-
-[Severity: Low]
-Does svm_complete_interrupts() clobber VMCB exit_int_info and event_inj
-before svm_handle_exit() inspects them?
-
-Commit "KVM: SVM: Re-queue events that were never injected" folded
-svm_cancel_injection() into svm_complete_interrupts(), which overwrites
-control->exit_int_info and zeroes control->event_inj in place when event_inj
-is non-zero.
-
-Because svm_vcpu_run() calls svm_complete_interrupts() before
-svm_handle_exit(), dump_vmcb() on SVM_EXIT_ERR logs event_inj as 0 and
-misreports the staged event_inj under exit_int_info, and
-trace_kvm_nested_vmexit() reports the undelivered event_inj as exit_int_inf=
-o.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797289143.gi=
-t.prsampat@amd.com?part=3D2
