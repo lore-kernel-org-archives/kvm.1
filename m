@@ -1,99 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.6
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797263449;
-	b=QAyj3A0aC8+0wkvrjecFHlzm4LB7B8mmm7pFElCTqbW8M2t+HKU52XVOs/lgj6xbnAiy
-	 aQ5FhaeNQyR7okNaYhEidDD9Zm7HTU4ncXoUH/1ztdP0dWfwvEBWvizwHyFRz3y7p3FnA
-	 B/nqAGI4fTUCwNl7Rr1Ns9CXydgZHDlvQPXXWsCyc23IyMjkaACjyjBx7v9OK5o3tCttD
-	 +Tn5JagGJlsGzRyJD68732x/OKOUwolVqG9URGsX7oT6c8v1Pm+7nAIVbj+FP5/VUciwC
-	 CGzXPWdYv7dXzBkuI3tOOx1qfwXG+QMi3rsRcND+6dbVVn4SaFQw4KwbaGmo8ddInQg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263449;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=CfsDK1JoFuwiqPh16pAESrikz+/8yQEdnZiyXfeBDwo=;
-	b=VhSXR3SlBWF8kwi2sSCLvCwbxKE+lp0glKeDmzcP1rUplQNYsI0KQeRZRXLzSNIz5T7T
-	 /IHxkHIN3Q6M1PiNIWyD5Rlog8FZ9eBqKLmUlR04gMVn7Q5JDo7OLyMPfrTLGBkAFX6kr
-	 3UE6vpgJws3rgGiml5QtGGwIYXJgiO1GEcUM5DFNACeP0E2HtqSJPYs9sj/b4Oi1V0Smv
-	 yp/ds2J/HDB6DmhdTGSoLww1GZnoLY4WZcQ6uqUYLo+IqYNTtzSEYAqkMasLCoAsdCFE5
-	 Sln3UxsCSeTWm8NnUeadzWgYTnv7d16rrdT0R2/RR9hkNd9ea56+Ab6Ya0w/lVNfJ1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Zh255sm3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.6
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013006.outbound.protection.outlook.com [40.93.196.6])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797266036;
+	b=wWKzTdDt2ASPaRDetFXdQudFWDjeGlgblIkRgLLgieh8wtIRvWmWwAe4mu/+AblU+rGm
+	 dudVDaaz6SMK1v+ARl9MzMxM9JoU+UOjm9+LZGcw1UNL9XV0+K1jqobInhK867KYHxf4P
+	 n+s2aIGqf64xIGv4w8uxhMV5SlQZ9Uu3RF99MmCoZzbabYmaGui0hpulCjxupE1Wg0oeO
+	 PAqNth5YZzjDIopa9M/6N/kpH7hdvozAr5sMxu8nrEBeNyPkVSAQFrN3U5t3KPn51X/nZ
+	 O4fLXY3aNRw5CVyee1v+5kMzZJ6BSD1VbvMeTL6+MgmHV4AXZ1a2A3e9qisoxHrg/zw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266036;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=a0AzoGRg+gBKAz76DSxqg6tkHjAapyTNQmiriIa6W7Q=;
+	b=dB5vMYrZLi56s3d2YX76Rl6v/RmJ32xL3ttjDj4o46V91KfuEUiHd4TwdbR8OwFIrhoF
+	 Jr2pLL1glDPvjrDODo000wNujAaQyN6irWBCN7KixmAwihtPtW8r7N139H6i3dSt/9W32
+	 9gOKKznjhAOP53RrF3ZCzwNYzl9hyk/u1nGb1U3iOKLfDXlQ8UXhnAlrgtiJ+pLOmXJ3y
+	 l4RyX8Vky5u0mXvoeaEqNOU8a9Rrbye3Y3UtBmtoLhDA/Gvv0Rwu9pMDloXFZslf164CS
+	 VMQvNLlFpCRA9lAu9E3qMnroGpKZsHYInyLtcRE4IQWmnVszFhCdyXNXRIe97pI+KvA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F61k1cT9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29305606A31D;
-	Mon, 14 Dec 2026 15:50:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29305606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22B5606A32E;
+	Mon, 14 Dec 2026 16:33:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Zh255sm3
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KKi7Yr0ZtRN9qKFXC8P4vLYAkmqEf/aPc2w83EhCuOCjA4SRUgZOfhSog/fg2zA3BUybV4NoqvVTDuJEDx5vgZCcrbPNBotncoSJ8YFQW9Aqkv9OK+FAQsEKjUOASBJ1brf5uVglzzea1hzmJUKCv5eAxZMHkQWxP4kiJIx3rcP9c3vx89kOYbXshvGiPsvo9SZnB6m9VtgyTNWIV7N23Y1CM6Hw1FlkNOrDkUYSkh9p4+6XkoObSZKuKbrhzasJIqdMDqiqg0RXNjn9LIIeJDr1jZZBz63GYMCwmCIN/3M5s4A06s4XQMUYDeICTShc0CxP0WIW6l8JH1RCREjuKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CfsDK1JoFuwiqPh16pAESrikz+/8yQEdnZiyXfeBDwo=;
- b=pipOX4NwNBbkjXWeNNKNJbp5RFHL8Yrzr/PCPuwNgQf/5kJTaAeMhrFVwvvD+f6ORsLDTJCWdUEW7U1urVJabzvLNi2IxToAqdjwO0/jeGxr7z9BVf8ihL0zBYi/CEewikkkkc6ewCgVrX7EDfKpjj6Rr83k9KCGpEQy0Jsub0zpYB6btyzOkJGWWTTL2TQFsXsBl+VUXof0UOOK4sCfj8qw3aPeyxArO7nCaaKQbQv4OgAfw1ZXq2cHecG4Zo1JX62Bw2DQJA7sdPVcKxwrHGrs2H1eycDzutOjCBY63mgqzv8D6pjjQ24xUmx7Jv0bdnG1WLtXix3qtBbVpTCrXA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CfsDK1JoFuwiqPh16pAESrikz+/8yQEdnZiyXfeBDwo=;
- b=Zh255sm3RbUuNf3kzRF1ixgNKe2B4NhldlualXm3y8WrmOdVUVtu53v+T4YioxtR/zFQQBDe01Qd1j4uG6K1lRmAbGTk221zScyukFQiWf8qLWwtyuB+U7CnidWBoN3IWt3rFKTXv0tFfWitIUuUyImZVqridSTXtGjey9Thnro=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SN7PR12MB6837.namprd12.prod.outlook.com (2603:10b6:806:267::10)
- by MW6PR12MB8663.namprd12.prod.outlook.com (2603:10b6:303:240::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
- 2026 15:50:32 +0000
-Received: from SN7PR12MB6837.namprd12.prod.outlook.com
- ([fe80::42e1:d1c1:d50d:b2d0]) by SN7PR12MB6837.namprd12.prod.outlook.com
- ([fe80::42e1:d1c1:d50d:b2d0%6]) with mapi id 15.21.0688.018; Mon, 14 Dec 2026
- 15:50:32 +0000
-Date: Mon, 14 Dec 2026 15:50:17 +0000
-From: Ankit Soni <Ankit.Soni@amd.com>
-To: Samiullah Khawaja <skhawaja@google.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
-	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	David Woodhouse <dwmw2@infradead.org>, Pranjal Shrivastava <praan@google.com>, 
-	Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>, 
-	Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, David Matlack <dmatlack@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Vipin Sharma <vipinsh@google.com>, 
-	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
-Subject: Re: [PATCH v9 09/18] iommu: Add APIs to get iommu and device
- restored state
-Message-ID: <bew2dfdcxqmebhvyr5debtvhk7o6pmownuabkvb7lxq7ym3xiy@yiiybx6qpr7p>
-References: <20261214011648.1324877-1-skhawaja@google.com>
- <20261214011648.1324877-10-skhawaja@google.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214011648.1324877-10-skhawaja@google.com>
-X-ClientProxiedBy: MA5PR01CA0176.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1a9::16) To SN7PR12MB6837.namprd12.prod.outlook.com
- (2603:10b6:806:267::10)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F61k1cT9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2070E1F01564;
+	Mon, 14 Dec 2026 16:33:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797266036;
+	bh=a0AzoGRg+gBKAz76DSxqg6tkHjAapyTNQmiriIa6W7Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=F61k1cT94bf4W19yotE4cQyrbs/u0PZ36tWgZd87MmUOdA3NDX86w0XOcdbU9Bq/I
+	 MkUtOc3yrkb4yjL22oM+ix2MwpuCDA/8/OKZu27tB5/+AD2l4rfLEyvv7zR3pUdLun
+	 IqljziFM8nRDKqSNoehdwLTyEdUJsFbk+ZXB1eIAgfbary9wFWesLW6aAiTgJkKaOc
+	 CsoeaNo+66nvc2kQUKrcBLWVo2vicHzADLqCdXSRIjyDoKiKPwqhyyZdDvwsHJNcCR
+	 mTM9SL0/V27mGP1jeNf2qumGdp78Nt6zt+7gdzvcrjHnXVWxMLYZQs2ulkQ4N+Kqdu
+	 Mlz3I6+6CebpQ==
+Date: Mon, 14 Dec 2026 10:33:47 -0600
+From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
+To: Kim Phillips <kim.phillips@amd.com>
+Cc: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Nikunj A Dadhania <nikunj@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Michael Roth <michael.roth@amd.com>,
+	Borislav Petkov <borislav.petkov@amd.com>,
+	Borislav Petkov <bp@alien8.de>, Naveen Rao <naveen.rao@amd.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, tglx@kernel.org,
+	mingo@redhat.com, ardb@kernel.org, hpa@zytor.com,
+	linux-kernel@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	Nathan Fontenot <nathan.fontenot@amd.com>
+Subject: Re: [PATCH v2 0/3] Subject: [PATCH v2 0/3] x86/sev: Make guest
+ termination reasons identifiable
+Message-ID: <ayAaa11ermlSJFFJ@shallyn-amd>
+References: <20261211184243.149740-1-kim.phillips@amd.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -103,255 +67,116 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN7PR12MB6837:EE_|MW6PR12MB8663:EE_
-X-MS-Office365-Filtering-Correlation-Id: 03a0ce7b-c03e-451d-7711-08df59f9fbcb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|56012099006|11063799006|4143699003|261009220027099003|261009223027099003|261009221727099003|261009221227099003|261009223327099003|6133799003|18002099003|22082099003|261028144727099003|261102123227099003|261026121527099003|261026130827099003|261026140227099003|261102130727099003|261022115727099003|261022105027099003|261022075727099003|261022113327099003|261021121427099003|261021130227099003|261021123027099003|261021135927099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	jjnm5KjHsHVoVkeEflkvX7HE2GHSRwBq8sX59AT9YgW5Y3f1YqxdoXLIXPc+YptR4QGoiAes2GrMYg1VvJoQc6vC958GXl2cCbwFbt0tr5ql08Ej+rA+RoKU+eGbM7fMbJt0abc7N9YHAeE1OL7DeCpkdwbOuhjbALnwQu7/QVmySIfbjk/lxF7rXk23PZsvMVyGocf4kDM3dLm8jHkyChB90ArRNLiOSgg997jY0z1dDg2804WguwzGwdFyModGQ+3dV9pqFNw0wJ9TH2C9mUg6NeX5uhqV7dFdO4G0C/ffY8D67ZaKdVaGT7zYdS5UHDHtnF0QAxAcmuvwO+CDjigcCsNV6Gft2Hve6dTsvz0U3aCnEfiXCUeQjLjhOPmprXkCecXx7Rj9ufzIciUc7wQSaliYdCGd69vJr8K4dOgZRP2D64xSyfMejOvV6EaVNcCFwXOcteeVEB0vPYlxJkI8ft7bGxST/O8zrvm8GwucHeRHk7Hl+xv+3O0lpJHh6ZAJ6CcvBcFVcm21m/16zD9v3oMr4MdWSaM1tdGM/cNkawItExrNmT0QJcW46UAbXjkOnzVDCZ+VMVLROAgzlxMEsFJKnWKd1SO+vLAoWETgqwI5/7hzEikTktVJPrFjUW6Xp9RtKttHgHjX8eqFh2ScyjpPcltc9Vkj543ltT8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN7PR12MB6837.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(56012099006)(11063799006)(4143699003)(261009220027099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009223327099003)(6133799003)(18002099003)(22082099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026130827099003)(261026140227099003)(261102130727099003)(261022115727099003)(261022105027099003)(261022075727099003)(261022113327099003)(261021121427099003)(261021130227099003)(261021123027099003)(261021135927099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?7/Cb3AMgpGCGEfTMbDAb6on4rtkGRrHNY9arOc1NpTIpJV8R+xUwfChuYnAM?=
- =?us-ascii?Q?CqCIEDL3wTftK4QvzJSGrlC+2PUxyNrP6f8HwMpA18/8rIqgdvBzrTfuEpA5?=
- =?us-ascii?Q?hbh4q8x+y1pxapkLYA3V57NKA4t35K1AvG+qzP8B3GT7H7bdhIdbvJ5XKOj7?=
- =?us-ascii?Q?N4/l5+TvNXgww6Fe6j7NPQZ0MEAQ7JH3yfH53ayQaq0N11YRjkeXXLMjffVi?=
- =?us-ascii?Q?m4feaBIWypk/RLpszp6NMzSgnJSl07Q24aWlkPVg2qek/nxoVu1q9Zr8C06U?=
- =?us-ascii?Q?SG9D965e70JBAHhMbEFUaS4ktdZBVj/6mFEwK9foO0z7d6P3V524gnQNElrO?=
- =?us-ascii?Q?rFJmYBl0xzB0rkDZHGMDRcMvNLPgVnSaGNdE++jdYiKB0jo3OyXUzHrNiPTZ?=
- =?us-ascii?Q?YA7cD+BWnXzI4eYID5ldLhIMH4VDLJ+VDpjZyjNnPVcdghbCuQed9t71Cz9u?=
- =?us-ascii?Q?ZcQ0hJnIf3a4nZuFIcaDN+qLAC2uyBNiObDgtXD53mvYrOJUloyGucLgmN6V?=
- =?us-ascii?Q?lCoFx2gaTWU1Qt7vp1BjgcZ9JBiDPzcSyioMU7RctBJg5qp6oslB4vKCvBc5?=
- =?us-ascii?Q?0nPTeGHFXbYUui651IkZ3Yn8vK0qRQR9WUlPqkOyDolPXAIt+CjsjL0o23Pd?=
- =?us-ascii?Q?bCXP50II+YWm0XzYlnfvnbrHTwi+TxqCsW4HAxCu89YjmLbLbfgCtd4O2Vlc?=
- =?us-ascii?Q?Yw3rpjj5nnsgL4BCThpElpTJfCflRosQ7Q53n6LC8bEfPcwk1AExLGgz3DbU?=
- =?us-ascii?Q?PVZ6O9tn/jDPJXJcU2AjVC8JktBT1I0Jnuvdxbewgg5fHMP2T6uu6f8tNP3m?=
- =?us-ascii?Q?FCR2zyPAn8MtmQaai7L+YkgqYCgDjPEeZD334pNvaWcrKeUB/1/7O6+xE6IK?=
- =?us-ascii?Q?U+q2ZywyP5JuW5qQ223KRFg2TV64YgFbEtfnIiLqLCQVb6YUPeaEeRkTHzuU?=
- =?us-ascii?Q?e4ier22ofUQJcONM1ZWF2c9/gp6XdWqqaPhyogtjscB9l5ATSmAT7AgGRjJI?=
- =?us-ascii?Q?Qlf07Dk7X+8qOXICUqmvIUPDWYFwQkzPwkuv3y/nuGlJRqOVwDOt23IMl7hm?=
- =?us-ascii?Q?buzpimZKn+lxlbVUIFOML8eyxZid0vGbs6IZmFLLIsj9HG2knlXmJDoTlLjE?=
- =?us-ascii?Q?jYhN3grbu3kECVmBLIWM8tuMd7XIVB/21oZbVUDFrgBKjXCjqYQwFX9Ibosq?=
- =?us-ascii?Q?Jsco0LePYehhNI/+BwEoJ9YIbjnpPEjcInj59h+VOEtoDR6VybewYNQB+Ovl?=
- =?us-ascii?Q?wRkJLIN2BSO08geIUAb8S8/iS0pGwrcwaAoF8t0OUdwX5dCSd4S8AFvgOFVN?=
- =?us-ascii?Q?c0r57HOIPwSeQXP0sFPKb9+pUb09OguNe4hIamHGuLU7Bkg2nDdWh9khpim5?=
- =?us-ascii?Q?O3ufOonTgVNpJ7bauLcAALLV6YXb7Rj/JUpdEJ2Q2GAl9OQ58z6woYIhOoCv?=
- =?us-ascii?Q?VAYfh6kMGjGHlXezUl89fBSWi25hSJi88wS/rmWDKtglual4ewzXVnoOhRrJ?=
- =?us-ascii?Q?Eosr1VTzbEDK9o7WAMN6Ch7dZl1kJibsus2DFTrz3G28K0MjVqjPiZqkaLBO?=
- =?us-ascii?Q?XFBRAa2v7OHv0BXQO6dnYYU0hE13RloPcWv7HUGTRUYlmJnHeCF7CChGnHRd?=
- =?us-ascii?Q?Ghtbu6UiBDwAzMsij8vzBhVAgV6vU3RBe51sobhST+sGZYDc11Mn2UTxDqN5?=
- =?us-ascii?Q?MBPfZPlqJyEK07/9+3AfDFVVECHmS4VMVkYpGczOH7raqx0N1kPk1kXWSwh3?=
- =?us-ascii?Q?EAB9prIf0g=3D=3D?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 03a0ce7b-c03e-451d-7711-08df59f9fbcb
-X-MS-Exchange-CrossTenant-AuthSource: SN7PR12MB6837.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:50:32.0477
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: aOv8/DqtDUM0T3eh3OwSAyUncm8jIh3XB5MakHaK+XVPpq7dv2QOE+TAB1zxmOGntanoTyhYaIM22C6/yGayyg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8663
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211184243.149740-1-kim.phillips@amd.com>
 
-On Mon, Dec 14, 2026 at 01:16:39AM +0000, Samiullah Khawaja wrote:
-> The restored state of the device, domain and IOMMU needs to be fetched
-> during boot in the next kernel. Add APIs that can be used to fetch the
-> restored state of a device, domain and IOMMU.
+On Fri, Dec 11, 2026 at 12:42:40PM -0600, Kim Phillips wrote:
+> When an SEV-ES/SNP guest dies early, the only thing that reliably escapes
+> the guest is the GHCB MSR termination request: a 4-bit reason set and an
+> 8-bit reason code written to the GHCB MSR before the final VMGEXIT. There
+> is no console, no dmesg and no crash dump to fall back on - in a hosted
+> environment the guest owner often has nothing but that one code to work
+> with.
 > 
-> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
-> Reviewed-by: Pranjal Shrivastava <praan@google.com>
-> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
-
-Reviewed-by: Ankit Soni <Ankit.Soni@amd.com>
-
-> ---
->  drivers/iommu/liveupdate.c       | 70 +++++++++++++++++++++++++++++++
->  include/linux/iommu-liveupdate.h | 72 ++++++++++++++++++++++++++++++++
->  2 files changed, 142 insertions(+)
+> Today a large fraction of the termination sites in the guest-side SEV code
+> collapse onto a handful of values that say almost nothing about what went
+> wrong:
 > 
-> diff --git a/drivers/iommu/liveupdate.c b/drivers/iommu/liveupdate.c
-> index 07edd32dfaf3..22a42f5abe96 100644
-> --- a/drivers/iommu/liveupdate.c
-> +++ b/drivers/iommu/liveupdate.c
-> @@ -313,6 +313,76 @@ static int iommu_liveupdate_flb_get_incoming(struct iommu_flb_obj **flb_objp)
->  	return 0;
->  }
->  
-> +/**
-> + * iommu_for_each_restored_device() - Iterate on restored devices
-> + * @fn: Iterator function to call for each restored device
-> + * @arg: Argument to pass to iterator function
-> + *
-> + * Return: 0 on success, or an error.
-> + */
-> +int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn,
-> +				   void *arg)
-> +{
-> +	struct iommu_device_ser *device_ser;
-> +	struct iommu_flb_obj *flb_obj;
-> +	struct kho_block_set_it it;
-> +	int ret;
-> +
-> +	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
-> +	if (ret)
-> +		return ret;
-> +
-> +	iommu_ser_set_for_each(&flb_obj->device_set, it, device_ser) {
-> +		ret = fn(device_ser, arg);
-> +		if (ret)
-> +			break;
-> +	}
-> +
-> +	liveupdate_flb_put_incoming(&iommu_flb);
-> +	return ret;
-> +}
-> +EXPORT_SYMBOL_GPL(iommu_for_each_restored_device);
-> +
-> +/**
-> + * iommu_get_restored_state() - Get restored state of an IOMMU HW
-> + * @token: Token used to preserve this IOMMU HW
-> + * @type: IOMMU type in preserved state
-> + *
-> + * Gets the preserved state of an IOMMU HW using token and the IOMMU type, and
-> + * marks it as restored.
-> + *
-> + * Return: struct iommu_hw_ser on success, NULL if no preserved state found.
-> + */
-> +struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type)
-> +{
-> +	struct iommu_hw_ser *iommu_ser;
-> +	struct iommu_flb_obj *flb_obj;
-> +	struct kho_block_set_it it;
-> +	int ret;
-> +
-> +	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
-> +	if (ret)
-> +		return NULL;
-> +
-> +	mutex_lock(&flb_obj->lock);
-> +	iommu_ser_set_for_each(&flb_obj->iommu_set, it, iommu_ser) {
-> +		if (iommu_ser->token == token && iommu_ser->type == type) {
-> +			iommu_ser->hdr.flags |= IOMMU_SER_FLAG_INCOMING;
-> +			break;
-> +		}
-> +	}
-> +	mutex_unlock(&flb_obj->lock);
-> +
-> +	/*
-> +	 * The incoming FLB data is only freed when the live update session
-> +	 * finishes, and iommufd does not allow its preserved files to finish,
-> +	 * so the returned state stays valid after the reference is dropped.
-> +	 */
-> +	liveupdate_flb_put_incoming(&iommu_flb);
-> +	return iommu_ser;
-> +}
-> +EXPORT_SYMBOL_GPL(iommu_get_restored_state);
-> +
->  /*
->   * The driver of every preserved IOMMU must restore its state. The IOMMU
->   * drivers are initialized before the late initcalls, so preserved IOMMU state
-> diff --git a/include/linux/iommu-liveupdate.h b/include/linux/iommu-liveupdate.h
-> index 55af22d6c218..e79c92245e9c 100644
-> --- a/include/linux/iommu-liveupdate.h
-> +++ b/include/linux/iommu-liveupdate.h
-> @@ -13,6 +13,16 @@
->  #include <linux/liveupdate.h>
->  #include <linux/kho/abi/iommu.h>
->  
-> +/**
-> + * typedef iommu_restored_device_iter_fn - Callback for iterating restored devices
-> + * @ser: Pointer to serialized device state
-> + * @arg: User-defined context argument
-> + *
-> + * Return: 0 to continue iteration, or a negative error code to abort.
-> + */
-> +typedef int (*iommu_restored_device_iter_fn)(struct iommu_device_ser *ser,
-> +					     void *arg);
-> +
->  #ifdef CONFIG_IOMMU_LIVEUPDATE
->  int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler);
->  void iommu_liveupdate_unregister_flb(struct liveupdate_file_handler *handler);
-> @@ -37,6 +47,47 @@ static inline struct iommu_device_ser *dev_iommu_preserved_state(struct device *
->  	return NULL;
->  }
->  
-> +/**
-> + * iommu_domain_restored_state() - Get restored state of an IOMMU domain
-> + * @domain: Pointer to struct iommu_domain to get restored state of.
-> + *
-> + * Return: Pointer to restored state on success, NULL on error.
-> + */
-> +static inline struct iommu_domain_ser *
-> +iommu_domain_restored_state(struct iommu_domain *domain)
-> +{
-> +	struct iommu_domain_ser *ser;
-> +
-> +	ser = READ_ONCE(domain->domain_ser);
-> +	if (ser && (READ_ONCE(ser->hdr.flags) & IOMMU_SER_FLAG_INCOMING))
-> +		return ser;
-> +
-> +	return NULL;
-> +}
-> +
-> +/**
-> + * dev_iommu_restored_state() - Get restored state of a device
-> + * @dev: Target device
-> + *
-> + * Return: Restored state pointer or NULL.
-> + */
-> +static inline struct iommu_device_ser *dev_iommu_restored_state(struct device *dev)
-> +{
-> +	struct iommu_device_ser *ser;
-> +
-> +	if (!dev->iommu)
-> +		return NULL;
-> +
-> +	ser = READ_ONCE(dev->iommu->device_ser);
-> +	if (ser && (READ_ONCE(ser->hdr.flags) & IOMMU_SER_FLAG_INCOMING))
-> +		return ser;
-> +
-> +	return NULL;
-> +}
-> +
-> +int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn,
-> +				   void *arg);
-> +struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type);
->  int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser);
->  void iommu_unpreserve_domain(struct iommu_domain *domain);
->  int iommu_preserve_device(struct iommu_domain *domain,
-> @@ -68,6 +119,27 @@ static inline struct iommu_device_ser *dev_iommu_preserved_state(struct device *
->  	return NULL;
->  }
->  
-> +static inline struct iommu_device_ser *dev_iommu_restored_state(struct device *dev)
-> +{
-> +	return NULL;
-> +}
-> +
-> +static inline struct iommu_domain_ser *
-> +iommu_domain_restored_state(struct iommu_domain *domain)
-> +{
-> +	return NULL;
-> +}
-> +
-> +static inline int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn, void *arg)
-> +{
-> +	return -EOPNOTSUPP;
-> +}
-> +
-> +static inline struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type)
-> +{
-> +	return NULL;
-> +}
-> +
->  static inline int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser)
->  {
->  	return -EOPNOTSUPP;
+>  - Six sites terminate with the generic (SEV_TERM_SET_GEN,
+>    GHCB_SEV_ES_GEN_REQ) pair. A #VC the decompressor could not handle, a
+>    #VC the running kernel could not handle, a GHCB that could not be set
+>    up, and a GHCB protocol negotiation that failed are all reported
+>    identically.
+> 
+>  - do_vc_no_ghcb(), the MSR-protocol #VC handler used before a GHCB
+>    exists, funnels every one of its failure paths through a single label,
+>    so a CPUID table lookup failure, a failed hypervisor CPUID fallback and
+>    a hypervisor lying about SEV being active are indistinguishable.
+> 
+>  - Both find_cc_blob() implementations report GHCB_SNP_UNSUPPORTED when
+>    the Confidential Computing blob they found has a bad header magic. That
+>    code otherwise means "the hypervisor does not support SNP", so a
+>    firmware or bootloader bug inside the guest's own boot chain looks
+>    exactly like an unsupported host - and points debugging at the wrong
+>    party.
+
+Thanks, fwiw all three of these look good and useful to me.
+
+Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
+
+> The cost of fixing this is low: the Linux-specific reason set
+> (SEV_TERM_SET_LINUX) exists precisely so the guest can report codes of its
+> own choosing, and the existing GHCB_TERM_* codes already follow this
+> pattern for more recently added features such as Secure TSC, SVSM and
+> Secure AVIC. These patches extend that convention to the older, more
+> generic sites, except where reason set 0 already names the failure.
+> 
+> Patch 1 replaces the six generic callsites. Five of them move to new
+> Linux-specific codes: GHCB_TERM_VC_FAIL and GHCB_TERM_GHCB_SETUP. The four
+> #VC handling failures deliberately share one code, as they are the same
+> failure class observed at different stages of boot. The sixth, the
+> protocol negotiation failure in setup_ghcb(), moves to the architectural
+> (SEV_TERM_SET_GEN, GHCB_SEV_ES_PROT_UNSUPPORTED) pair instead - reason set
+> 0 already names this failure, sev_enable() in the decompressor reports
+> that pair for a failure of the very same sev_es_negotiate_protocol()
+> helper, and a VMM can decode it without knowing Linux's private reason
+> set.
+> 
+> Patch 2 splits do_vc_no_ghcb()'s failure paths, reusing the existing
+> GHCB_TERM_CPUID and GHCB_TERM_CPUID_HV codes - no new codes needed. The
+> two checks that reject the #VC before any CPUID work is attempted keep
+> reporting GHCB_TERM_VC_FAIL.
+> 
+> Patch 3 adds GHCB_TERM_CC_BLOB for the invalid-blob-magic checks, leaving
+> the sites that genuinely mean "hypervisor does not support SNP",
+> including the CC-blob/SNP-enablement discrepancy check in sme_enable(),
+> on GHCB_SNP_UNSUPPORTED.
+> 
+> There is no functional change for a healthy guest: every modified site
+> already terminated the guest unconditionally, and only the reported reason
+> changes. Hypervisors that decode termination requests will see new codes
+> in the Linux reason set; that set is explicitly reserved for exactly this,
+> so no hypervisor can have been relying on the old values to mean anything
+> specific. The one site that stays in reason set 0 moves from the
+> catch-all GHCB_SEV_ES_GEN_REQ to GHCB_SEV_ES_PROT_UNSUPPORTED, which is
+> the architecturally defined code for that failure.
+> 
+> Changes since v1 [1]:
+> 
+>  - Patch 1: drop the new GHCB_TERM_NEGOTIATE code. The protocol
+>    negotiation failure in setup_ghcb() now reports the architectural
+>    (SEV_TERM_SET_GEN, GHCB_SEV_ES_PROT_UNSUPPORTED) pair, which already
+>    names that failure in reason set 0 and is what sev_enable() in the
+>    decompressor reports for a failure of the same helper. The series now
+>    adds three new Linux-specific codes instead of four.
+> 
+>  - Rebased onto current master, which gained GHCB_TERM_VC_NO_GHCB (13) in
+>    commit a7505e93b280 ("x86/sev: Handle DR7 accesses in the #VC handler
+>    after GHCB teardown"). The new codes are renumbered accordingly:
+>    GHCB_TERM_VC_FAIL is 14, GHCB_TERM_GHCB_SETUP is 15 and
+>    GHCB_TERM_CC_BLOB is 16. GHCB_TERM_VC_NO_GHCB names the narrower case
+>    of a #VC arriving with no GHCB available and an exit code that cannot
+>    be handled in that state; that site keeps its own code and is left
+>    alone, and patch 1's commit message now says so explicitly.
+> 
+> [1] https://lore.kernel.org/all/20261117223257.748178-1-kim.phillips@amd.com/
+> 
+> 
+> Kim Phillips (3):
+>   x86/sev: Report distinct termination reasons for generic requests
+>   x86/sev: Report distinct termination reasons in do_vc_no_ghcb()
+>   x86/sev: Distinguish CC-blob failures from generic SNP-unsupported
+> 
+>  arch/x86/boot/compressed/sev-handle-vc.c |  4 ++--
+>  arch/x86/boot/compressed/sev.c           |  2 +-
+>  arch/x86/boot/startup/sev-shared.c       | 14 +++++++++-----
+>  arch/x86/boot/startup/sev-startup.c      |  2 +-
+>  arch/x86/coco/sev/core.c                 |  2 +-
+>  arch/x86/coco/sev/vc-handle.c            |  4 ++--
+>  arch/x86/include/asm/sev-common.h        |  3 +++
+>  7 files changed, 19 insertions(+), 12 deletions(-)
+> 
 > -- 
-> 2.56.1.987.g2ec0ab4260-goog
+> 2.43.0
 > 
