@@ -1,20 +1,20 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.60
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.6
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797261052;
-	b=HWmyzxRfkf/5uj0aj1CQJhQXAzbWLGWNuUk+YpYH7XTtwbZNzJTE8sFsppKFnd3SB78Z
-	 De8bzyk58M2GLaj/orAPvVlkNDGt5akicnXogp3r4yDypNi9GEHzy1JuIpJlEg2sC/TQO
-	 /phXsUn04jfwWrY8XZlZOweMEgcKXcyKKw++5LQBZG8HJ0G2PRFxBEAYVXgyN6kJa1F0W
-	 7HiiV1+YNvTdDSwbHt+KRwdD/nVQIQp87H9tOoCF47oxNXOnfp1uRRY/vu/a/8zTxfIti
-	 /1vzoux+l0cDmKdfN91dVMuUDVXud8mZ6dUh+e5dQ1rLHvSMHAIkOmBAgCGJ+BNOAqg==
+	t=1797263449;
+	b=QAyj3A0aC8+0wkvrjecFHlzm4LB7B8mmm7pFElCTqbW8M2t+HKU52XVOs/lgj6xbnAiy
+	 aQ5FhaeNQyR7okNaYhEidDD9Zm7HTU4ncXoUH/1ztdP0dWfwvEBWvizwHyFRz3y7p3FnA
+	 B/nqAGI4fTUCwNl7Rr1Ns9CXydgZHDlvQPXXWsCyc23IyMjkaACjyjBx7v9OK5o3tCttD
+	 +Tn5JagGJlsGzRyJD68732x/OKOUwolVqG9URGsX7oT6c8v1Pm+7nAIVbj+FP5/VUciwC
+	 CGzXPWdYv7dXzBkuI3tOOx1qfwXG+QMi3rsRcND+6dbVVn4SaFQw4KwbaGmo8ddInQg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261052;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263449;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -24,86 +24,76 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=k8PYzdRlGQ56MbIj0+dFuAA19JOxZl+f/0bmLiyVo/o=;
-	b=BOUATkgvzCfhCicZE8SDAGF8m6x2V8RoZTQl7KcuPs7RisJgqY7MxpdQhGjc+IJ33dtx
-	 OmG0fsOYrdESBGxi4SYaxgTrzUD8C0uO24Lb3bJODAov0hvkxelA/kZAnovcx3WPkkW5k
-	 yACzMLYiIx4f/rAsKVq6glxYSVUZM9K1floQy3AtRftHNSgTOYRRnAnfMi02ru7rMZC05
-	 iaXO6hT6Iavzdy8e2KWuig6bMAo9E1x/3eWMIbtVDCgMo/g8iYBzto92rpsCW6gBB9VS7
-	 HmgujXzzmU19pYGwLrx9QbE1mTn5GFkRc4ufqTWdmo19Tk3BJO092+L5ZP9VacJpCCg==
+	bh=CfsDK1JoFuwiqPh16pAESrikz+/8yQEdnZiyXfeBDwo=;
+	b=VhSXR3SlBWF8kwi2sSCLvCwbxKE+lp0glKeDmzcP1rUplQNYsI0KQeRZRXLzSNIz5T7T
+	 /IHxkHIN3Q6M1PiNIWyD5Rlog8FZ9eBqKLmUlR04gMVn7Q5JDo7OLyMPfrTLGBkAFX6kr
+	 3UE6vpgJws3rgGiml5QtGGwIYXJgiO1GEcUM5DFNACeP0E2HtqSJPYs9sj/b4Oi1V0Smv
+	 yp/ds2J/HDB6DmhdTGSoLww1GZnoLY4WZcQ6uqUYLo+IqYNTtzSEYAqkMasLCoAsdCFE5
+	 Sln3UxsCSeTWm8NnUeadzWgYTnv7d16rrdT0R2/RR9hkNd9ea56+Ab6Ya0w/lVNfJ1Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jNqaHqBA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.60
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010060.outbound.protection.outlook.com [52.101.201.60])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Zh255sm3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.6
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013006.outbound.protection.outlook.com [40.93.196.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE1D606A330;
-	Mon, 14 Dec 2026 15:10:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE1D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29305606A31D;
+	Mon, 14 Dec 2026 15:50:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29305606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jNqaHqBA
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Zh255sm3
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=i+aKrHjeOxhbOfLu6ght1693nZNUWiDA81SaBFx8kR9wAMJZzvpBCUBM8DO0ka7XV+2WHneOZj24ee8tGjJFe50+Dqd/+R9apKHhE4DqfnkyICbQ2L00UyuAk6A8rP4EU+85qguUzS2mzRwYs+dFj6kq1t+e0DxcLRyFDf1CS4ThuY2xzPTcSk1eOFTkxaPoEwvruWKIBIuX+5au0+hFjoOVZXCMhD+TBGPHPYWvlIVzI0vGIh0JkONBO7QomxdJdeJTUA9qlAk6VLbU331HCBFWOqCK7DDFEpnnXVt1hkf9/FmJ/nXngeHfgOha5/0kCxjVUODRCBdZO+V9fd58Xg==
+ b=KKi7Yr0ZtRN9qKFXC8P4vLYAkmqEf/aPc2w83EhCuOCjA4SRUgZOfhSog/fg2zA3BUybV4NoqvVTDuJEDx5vgZCcrbPNBotncoSJ8YFQW9Aqkv9OK+FAQsEKjUOASBJ1brf5uVglzzea1hzmJUKCv5eAxZMHkQWxP4kiJIx3rcP9c3vx89kOYbXshvGiPsvo9SZnB6m9VtgyTNWIV7N23Y1CM6Hw1FlkNOrDkUYSkh9p4+6XkoObSZKuKbrhzasJIqdMDqiqg0RXNjn9LIIeJDr1jZZBz63GYMCwmCIN/3M5s4A06s4XQMUYDeICTShc0CxP0WIW6l8JH1RCREjuKA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=k8PYzdRlGQ56MbIj0+dFuAA19JOxZl+f/0bmLiyVo/o=;
- b=E+87RBG/MsdPDzgP7SEZYgPlALRKXDbpbt2GGXWPEBf68VxYQ6RVTY9k8w/H3KXripjNqfQ0s3HsorXuFbHwwFXSFz2f3yshCj+muwcC2dM1LTcVdJY4f6D3HIByeEdLHdX9dpJSede5znft2HmESPF0nZeVNvZoJXh6LR0dRxY2941p1PsCzWxHD2LDEWD1sc6RM4brMX14HptzpMsUQKNE4OdilNyn+q7Vdl8p+pPaNwj7j2seWgfGmQ/lrC1NAgMTQKNWK77BLQ7LLp4zeI5Gf90gNw0KL0CJ0hMgbPEwslVwF7qHkQkie9DdK0OirZbMCRlF385jnzHdm33//Q==
+ bh=CfsDK1JoFuwiqPh16pAESrikz+/8yQEdnZiyXfeBDwo=;
+ b=pipOX4NwNBbkjXWeNNKNJbp5RFHL8Yrzr/PCPuwNgQf/5kJTaAeMhrFVwvvD+f6ORsLDTJCWdUEW7U1urVJabzvLNi2IxToAqdjwO0/jeGxr7z9BVf8ihL0zBYi/CEewikkkkc6ewCgVrX7EDfKpjj6Rr83k9KCGpEQy0Jsub0zpYB6btyzOkJGWWTTL2TQFsXsBl+VUXof0UOOK4sCfj8qw3aPeyxArO7nCaaKQbQv4OgAfw1ZXq2cHecG4Zo1JX62Bw2DQJA7sdPVcKxwrHGrs2H1eycDzutOjCBY63mgqzv8D6pjjQ24xUmx7Jv0bdnG1WLtXix3qtBbVpTCrXA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=k8PYzdRlGQ56MbIj0+dFuAA19JOxZl+f/0bmLiyVo/o=;
- b=jNqaHqBA2yoPJRfX1x8iFIsOMo7hT533FNs9Vuvtygk/GO/wnlD5ZADCrbS/f2Mz4oWi8Pgnma93DwPKtm7muAY6jjQirNUslkOl+rLgFDm0XBsEdmU3FOEDLiMBuTo4sms/4tQ9bSOaP9hSpaNxCL+Jc9VwgX7I1An057spJBSQwKU/aorUpeGMSdxkXp+EDYkc9eBon/3NO91JPoBW80qiAnbgOZi6oNsYOXjskfa7DD2hx1wlt5Yy3bgctAtvRJJGNz/mjPkNcSkyI6j/uCj+uFYzXq8m5j4+V5SKjpWTpisjaVp+af24/H1tmGvSpFSCRZYurz7Wqarb89cg3g==
+ bh=CfsDK1JoFuwiqPh16pAESrikz+/8yQEdnZiyXfeBDwo=;
+ b=Zh255sm3RbUuNf3kzRF1ixgNKe2B4NhldlualXm3y8WrmOdVUVtu53v+T4YioxtR/zFQQBDe01Qd1j4uG6K1lRmAbGTk221zScyukFQiWf8qLWwtyuB+U7CnidWBoN3IWt3rFKTXv0tFfWitIUuUyImZVqridSTXtGjey9Thnro=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CY5PR12MB6549.namprd12.prod.outlook.com (2603:10b6:930:43::6)
- by SA1PR12MB8644.namprd12.prod.outlook.com (2603:10b6:806:384::17) with
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SN7PR12MB6837.namprd12.prod.outlook.com (2603:10b6:806:267::10)
+ by MW6PR12MB8663.namprd12.prod.outlook.com (2603:10b6:303:240::9) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Mon, 14 Dec
- 2026 15:10:47 +0000
-Received: from CY5PR12MB6549.namprd12.prod.outlook.com
- ([fe80::2cdd:a549:db13:202b]) by CY5PR12MB6549.namprd12.prod.outlook.com
- ([fe80::2cdd:a549:db13:202b%5]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
- 15:10:46 +0000
-Message-ID: <ce905798-39f6-46c3-b984-d1b13237828f@nvidia.com>
-Date: Mon, 14 Dec 2026 10:10:37 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/2] vfio/nova-vgpu: add the Rust VFIO variant driver
-To: Alex Williamson <alex@shazbot.org>
-Cc: dakr@kernel.org, acourbot@nvidia.com, kvm@vger.kernel.org,
- rust-for-linux@vger.kernel.org, nova-gpu@lists.linux.dev,
- linux-pci@vger.kernel.org, jgg@nvidia.com, yishaih@nvidia.com,
- skolothumtho@nvidia.com, kevin.tian@intel.com, airlied@gmail.com,
- simona@ffwll.ch, ojeda@kernel.org, alex.gaynor@gmail.com,
- boqun.feng@gmail.com, gary@garyguo.net, bjorn3_gh@protonmail.com,
- lossin@kernel.org, a.hindborg@kernel.org, aliceryhl@google.com,
- tmgross@umich.edu, jhubbard@nvidia.com, ecourtney@nvidia.com,
- cjia@nvidia.com, smitra@nvidia.com, kjaju@nvidia.com, alkumar@nvidia.com,
- ankita@nvidia.com, aniketa@nvidia.com, kwankhede@nvidia.com,
- targupta@nvidia.com, linux-kernel@vger.kernel.org, zhiwang@kernel.org,
- zhiw@nvidia.com, boqun@kernel.org, daniel.almeida@collabora.com,
- tamird@kernel.org, work@onurozkan.dev, jgg@ziepe.ca, bhelgaas@google.com,
- kwilczynski@kernel.org, dri-devel@lists.freedesktop.org, peter@colberg.org,
- "Liam R. Howlett" <liam@infradead.org>, linux-mm@kvack.org,
- Lorenzo Stoakes <ljs@kernel.org>, Manish Honap <mhonap@nvidia.com>
-References: <20261204144900.286240-1-xinmengs@nvidia.com>
- <20261204144900.286240-3-xinmengs@nvidia.com>
- <20261204161200.59447621@shazbot.org>
-Content-Language: en-US
-From: Simon Song <xinmengs@nvidia.com>
-In-Reply-To: <20261204161200.59447621@shazbot.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR03CA0002.namprd03.prod.outlook.com
- (2603:10b6:a03:33a::7) To CY5PR12MB6549.namprd12.prod.outlook.com
- (2603:10b6:930:43::6)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 15:50:32 +0000
+Received: from SN7PR12MB6837.namprd12.prod.outlook.com
+ ([fe80::42e1:d1c1:d50d:b2d0]) by SN7PR12MB6837.namprd12.prod.outlook.com
+ ([fe80::42e1:d1c1:d50d:b2d0%6]) with mapi id 15.21.0688.018; Mon, 14 Dec 2026
+ 15:50:32 +0000
+Date: Mon, 14 Dec 2026 15:50:17 +0000
+From: Ankit Soni <Ankit.Soni@amd.com>
+To: Samiullah Khawaja <skhawaja@google.com>
+Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	David Woodhouse <dwmw2@infradead.org>, Pranjal Shrivastava <praan@google.com>, 
+	Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>, 
+	Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, David Matlack <dmatlack@google.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Vipin Sharma <vipinsh@google.com>, 
+	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
+Subject: Re: [PATCH v9 09/18] iommu: Add APIs to get iommu and device
+ restored state
+Message-ID: <bew2dfdcxqmebhvyr5debtvhk7o6pmownuabkvb7lxq7ym3xiy@yiiybx6qpr7p>
+References: <20261214011648.1324877-1-skhawaja@google.com>
+ <20261214011648.1324877-10-skhawaja@google.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214011648.1324877-10-skhawaja@google.com>
+X-ClientProxiedBy: MA5PR01CA0176.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1a9::16) To SN7PR12MB6837.namprd12.prod.outlook.com
+ (2603:10b6:806:267::10)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -114,234 +104,254 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6549:EE_|SA1PR12MB8644:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3378f176-76f8-4f33-e63d-08df59f46dc5
+X-MS-TrafficTypeDiagnostic: SN7PR12MB6837:EE_|MW6PR12MB8663:EE_
+X-MS-Office365-Filtering-Correlation-Id: 03a0ce7b-c03e-451d-7711-08df59f9fbcb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|18002099003|22082099003|10067099003|261026121527099003|261026140227099003|261028144727099003|261022113327099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|56012099006|11063799006|4143699003|3023799007;
+	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|56012099006|11063799006|4143699003|261009220027099003|261009223027099003|261009221727099003|261009221227099003|261009223327099003|6133799003|18002099003|22082099003|261028144727099003|261102123227099003|261026121527099003|261026130827099003|261026140227099003|261102130727099003|261022115727099003|261022105027099003|261022075727099003|261022113327099003|261021121427099003|261021130227099003|261021123027099003|261021135927099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	LXOzyBZ7liUC75n0jjXjFf9fvYHq4AEBqBsFYtAZrCd19amQ3RShhU8nEzTANeevfIL23DRe/lIPTldXGIpRgNFkG9vJnlQO9AY3iHhdeY9PLHqyDnjYdPjph1YRlpUIV2Y/fTZt6R5W2hfVvbjOXBGNZTTvrfuLQLtnsnfyrG8HCjgQPsPiCmf/Tt626An3HlorSbKZmYAX8Blr6xPClKO+cQ9i07bSs9XUSgYImBQyjLADb2jbG/i3yMPMpbvnviQlRtI7IA4krb6kGqce5NIo5ELOTwAR6wxY1XTxVFsfk1GkBcJ7lE16sxDUSgBighrw38ITKtYMEjUopVfeGaYYAgFrSHx3nnHHPHWQC/F4sZcDeQnFCQJhtILLe+Js7F0zJVfDOTf/Puyw6vuCSdhRfFD318/ykHSNEkehgp+bnrpRzdWZtd+t3xPzPvQEkTAOpKDtEh/UAjMa7D1JrO/NH45lbMSmHiZ+YK94HungNUFMrn5JDbqsGNpQW+zwDNiaccSSzxxkZVQD+c+bEei4Mhu4RoF+f/8CT4MMxTTnFNIjbBrkmwoKrtnvNbkpWwtgGKEFg2ISPg4kihyzEz/3sncp5d4DnpHj95sGVzT8JvN5vlnCXI8UtZqViw6Gn0Y1Uj9Tb4NDXVrXJEFq0PkULc42eeOs8KoSAJeQLCs=
+	jjnm5KjHsHVoVkeEflkvX7HE2GHSRwBq8sX59AT9YgW5Y3f1YqxdoXLIXPc+YptR4QGoiAes2GrMYg1VvJoQc6vC958GXl2cCbwFbt0tr5ql08Ej+rA+RoKU+eGbM7fMbJt0abc7N9YHAeE1OL7DeCpkdwbOuhjbALnwQu7/QVmySIfbjk/lxF7rXk23PZsvMVyGocf4kDM3dLm8jHkyChB90ArRNLiOSgg997jY0z1dDg2804WguwzGwdFyModGQ+3dV9pqFNw0wJ9TH2C9mUg6NeX5uhqV7dFdO4G0C/ffY8D67ZaKdVaGT7zYdS5UHDHtnF0QAxAcmuvwO+CDjigcCsNV6Gft2Hve6dTsvz0U3aCnEfiXCUeQjLjhOPmprXkCecXx7Rj9ufzIciUc7wQSaliYdCGd69vJr8K4dOgZRP2D64xSyfMejOvV6EaVNcCFwXOcteeVEB0vPYlxJkI8ft7bGxST/O8zrvm8GwucHeRHk7Hl+xv+3O0lpJHh6ZAJ6CcvBcFVcm21m/16zD9v3oMr4MdWSaM1tdGM/cNkawItExrNmT0QJcW46UAbXjkOnzVDCZ+VMVLROAgzlxMEsFJKnWKd1SO+vLAoWETgqwI5/7hzEikTktVJPrFjUW6Xp9RtKttHgHjX8eqFh2ScyjpPcltc9Vkj543ltT8=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6549.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(56012099006)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN7PR12MB6837.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(56012099006)(11063799006)(4143699003)(261009220027099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009223327099003)(6133799003)(18002099003)(22082099003)(261028144727099003)(261102123227099003)(261026121527099003)(261026130827099003)(261026140227099003)(261102130727099003)(261022115727099003)(261022105027099003)(261022075727099003)(261022113327099003)(261021121427099003)(261021130227099003)(261021123027099003)(261021135927099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cVA0UXB3Z3Z2d2pTVXdldHhHQ3BIZ2k2TnppdnNtdmFPczhnVWl6Z1FiSkI3?=
- =?utf-8?B?MHBaNTJPejNPc2JrUkxzNG95TnlUcHR1Vm5qRWFraGpDTkw4ckpsT1EzcE02?=
- =?utf-8?B?UTBxRnp1MjFSQTRpSmo2QUkraUF6V0tubkZRZjRSV25STFM1c2U5ZlVsS0x2?=
- =?utf-8?B?cVZaU1dyUHk1WE1TNFBTMlQzQnloOG1sZVI4QS81Zk1OdlJZZlJwY2hpdk55?=
- =?utf-8?B?M3RFWWRGaUw4OUhhdTJGVE1yd2tSd3c1MkttWHFiVHFyM01iM1VrUG1NTUlu?=
- =?utf-8?B?Zmg2b0VzZ2svUm8wZ0t5VEFyV2tZWVZsMVB4UW9VQTV4OHhxQnltdGdMNHhH?=
- =?utf-8?B?T3Z0MHl4NXhXTVZ2OE84MkRDMUxNYW5GODdwNUEzRitZeXlUV1RCSzVMNXRo?=
- =?utf-8?B?WDl1VUM2aGY0ZElvMXFmMVhIb2VVT05VZ254VVJEWU5RbVg5QWJTNnpocmRF?=
- =?utf-8?B?bzZyY1N1SWJqdXdYeGQyWm1yZ1psRlMveGkyWVJvUkhmU3J3NkRxYVV4N0Jy?=
- =?utf-8?B?di9CQmkvYm1PeXZKemRWS29SRGdqWnpHV0pxTFdYOWJ4QnU3Tm51UURaWHA4?=
- =?utf-8?B?WDQ4bTdlVGxrNXF2TlNnYVVPNzJSMmxmQ0c2dzYwRUtBeHhvbFYvckVEM0Z2?=
- =?utf-8?B?WVVWMzlQZWxwUFNZYk9lUzFNcjdYZ1JqalRaaUxCUy9UR1RmYmRXWnJlZDlF?=
- =?utf-8?B?ejN3Ky8rZmtxTDIzbUNRaE9JY2pTbmxaalAxL3h0MHVmVDlmcXNzOXJRbEFt?=
- =?utf-8?B?ZFpPK1RIRWpNYTVWbU9xN2N3bmExU3Rtc2RPODc1U2V6UTFEa2hVVU5UU2J4?=
- =?utf-8?B?R3NydlZGSmI0b016REw2VWNjSm9MZjY3Zk95YlJyS3hicDQ3RnpHVUpTdEJi?=
- =?utf-8?B?Yyt4VWxKT0pobmxrdkJOU0pGZndRVGxxTWlhNlVzSXQxRkkzdkhDelMrWU1y?=
- =?utf-8?B?L1ZCOWcxQktqdEs5T1VBZFpnamRnZ0pmd2hZSmJSMk4zRW5xWTB5NkkvV1Aw?=
- =?utf-8?B?L1ZCR1k5V2Mza1hvRzFLbHo2eUtFd1RNWDVSSE0zUFE1SFRUS1NEYjRzL095?=
- =?utf-8?B?VThnL2lPbUJST2ppcDhIcVY3ZUhEcjlrRUtYbmhSYlpWdHhObnAyd3Z5TFdY?=
- =?utf-8?B?Tnp6cU5keEUwNExFdWE2TDhtb3ZpOEk0Yk9WMGVtenFmbjN2NnFqSXZjTDdt?=
- =?utf-8?B?ZUpKTG1PWFI1TkJ6Nm5yajRmQTIrVzFodmd4VW5sOENxNWQrNFJTVGx2Rjhl?=
- =?utf-8?B?YlFJMEZoNkZXT1ZtbzJxbG9XajZIWnBoZjJXQ0RVQkFCVFovcUpvM0xCdENJ?=
- =?utf-8?B?anBvelAweTJ4NmI2bEhyY1YxRlN0bDZxZDhWeGJJSVEyWVRsL0JTaDdIMXpO?=
- =?utf-8?B?dlp6Y2lmcGYxd0FySnU3NHYwOStNVmJMaEZGRDNudlRWUUFvak5aWkY5aGZ1?=
- =?utf-8?B?UUZ0TEo0WkN4SnRMOWw0Q3hyL2JkbkZUc25QOGh6TksxNlEzUTYxT1VockNH?=
- =?utf-8?B?SjBxMVpSNWxPSlR6TWNweVJUYjdNZzdxQWJ4YjA1OWEreGxkTm9qSUltNDNu?=
- =?utf-8?B?UjlodHNHRXlqSlJlSS9mbFYzeU9NK0dyUDhqYi9ENGdxMXZrdEZWTTRTcDU0?=
- =?utf-8?B?Vjc3WFVQajVkTW5UTU5wWUNCQ0NieFArcmFwNDJuc2NKQTBMaEpzRmg1TUtC?=
- =?utf-8?B?ajlLem5BRDNvWGdkampqcy9CQVJPdm5wdXZ6SG5xbUFyVHlYUVRhZ0dmUU5G?=
- =?utf-8?B?QTJ4SmhDT3p5ZzBhY295S2xKV29XUmVQUUE2a2NiWmVjdUVsUzJUdDZlZUh0?=
- =?utf-8?B?N2xoTjJkQ01QR0E3YS8zNmxoOExONWUwTi82MUc1Q0p5TFRBYWhobTZpa3hB?=
- =?utf-8?B?TC8va1pDQTE0QWc5RzgzazNWOWNLQ3RwWHBQSlB6bFo2aXhDWithRzlZQXN0?=
- =?utf-8?B?eWZVVHBZUi9yNWFxWjFyRUc0SjRFdnVvbDAydVpmNVF1NThzZHpaUWJrNTBr?=
- =?utf-8?B?T3FzM0RmL0FnQUxWSzdWbnhDMTZ3cVk0TGd4dUdsZmgvYjhyYmJNeFR5OVpq?=
- =?utf-8?B?eDFKSGd1T3NkNDgyTzBMdUNhakpLSDIyZVpQNmtNOUY2bmxlcHl1U3B1dEVx?=
- =?utf-8?B?NEhEbGsrcG9hZHhRbyt2ejIxZ3lrM0tBdXdYVXpKWno1N2JYV3k2cmNZcm81?=
- =?utf-8?B?T0w3ZkFMQ0V6amhzUWhYTjNvQWxYZFplWUR4U3lqS1lHSE1HTkhIZGhIMW9v?=
- =?utf-8?B?aU5mRk9RT2pLMzMxeGdvWXI0akJpQVFRNkZjUUtSOWZ0SWZHcWdUK2h5aDZa?=
- =?utf-8?B?NUlKTUJCUmNDMHM4NjZpcXB4SVlyVm9CUjc1YzJkUmlGQnhVN054dz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3378f176-76f8-4f33-e63d-08df59f46dc5
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6549.namprd12.prod.outlook.com
+	=?us-ascii?Q?7/Cb3AMgpGCGEfTMbDAb6on4rtkGRrHNY9arOc1NpTIpJV8R+xUwfChuYnAM?=
+ =?us-ascii?Q?CqCIEDL3wTftK4QvzJSGrlC+2PUxyNrP6f8HwMpA18/8rIqgdvBzrTfuEpA5?=
+ =?us-ascii?Q?hbh4q8x+y1pxapkLYA3V57NKA4t35K1AvG+qzP8B3GT7H7bdhIdbvJ5XKOj7?=
+ =?us-ascii?Q?N4/l5+TvNXgww6Fe6j7NPQZ0MEAQ7JH3yfH53ayQaq0N11YRjkeXXLMjffVi?=
+ =?us-ascii?Q?m4feaBIWypk/RLpszp6NMzSgnJSl07Q24aWlkPVg2qek/nxoVu1q9Zr8C06U?=
+ =?us-ascii?Q?SG9D965e70JBAHhMbEFUaS4ktdZBVj/6mFEwK9foO0z7d6P3V524gnQNElrO?=
+ =?us-ascii?Q?rFJmYBl0xzB0rkDZHGMDRcMvNLPgVnSaGNdE++jdYiKB0jo3OyXUzHrNiPTZ?=
+ =?us-ascii?Q?YA7cD+BWnXzI4eYID5ldLhIMH4VDLJ+VDpjZyjNnPVcdghbCuQed9t71Cz9u?=
+ =?us-ascii?Q?ZcQ0hJnIf3a4nZuFIcaDN+qLAC2uyBNiObDgtXD53mvYrOJUloyGucLgmN6V?=
+ =?us-ascii?Q?lCoFx2gaTWU1Qt7vp1BjgcZ9JBiDPzcSyioMU7RctBJg5qp6oslB4vKCvBc5?=
+ =?us-ascii?Q?0nPTeGHFXbYUui651IkZ3Yn8vK0qRQR9WUlPqkOyDolPXAIt+CjsjL0o23Pd?=
+ =?us-ascii?Q?bCXP50II+YWm0XzYlnfvnbrHTwi+TxqCsW4HAxCu89YjmLbLbfgCtd4O2Vlc?=
+ =?us-ascii?Q?Yw3rpjj5nnsgL4BCThpElpTJfCflRosQ7Q53n6LC8bEfPcwk1AExLGgz3DbU?=
+ =?us-ascii?Q?PVZ6O9tn/jDPJXJcU2AjVC8JktBT1I0Jnuvdxbewgg5fHMP2T6uu6f8tNP3m?=
+ =?us-ascii?Q?FCR2zyPAn8MtmQaai7L+YkgqYCgDjPEeZD334pNvaWcrKeUB/1/7O6+xE6IK?=
+ =?us-ascii?Q?U+q2ZywyP5JuW5qQ223KRFg2TV64YgFbEtfnIiLqLCQVb6YUPeaEeRkTHzuU?=
+ =?us-ascii?Q?e4ier22ofUQJcONM1ZWF2c9/gp6XdWqqaPhyogtjscB9l5ATSmAT7AgGRjJI?=
+ =?us-ascii?Q?Qlf07Dk7X+8qOXICUqmvIUPDWYFwQkzPwkuv3y/nuGlJRqOVwDOt23IMl7hm?=
+ =?us-ascii?Q?buzpimZKn+lxlbVUIFOML8eyxZid0vGbs6IZmFLLIsj9HG2knlXmJDoTlLjE?=
+ =?us-ascii?Q?jYhN3grbu3kECVmBLIWM8tuMd7XIVB/21oZbVUDFrgBKjXCjqYQwFX9Ibosq?=
+ =?us-ascii?Q?Jsco0LePYehhNI/+BwEoJ9YIbjnpPEjcInj59h+VOEtoDR6VybewYNQB+Ovl?=
+ =?us-ascii?Q?wRkJLIN2BSO08geIUAb8S8/iS0pGwrcwaAoF8t0OUdwX5dCSd4S8AFvgOFVN?=
+ =?us-ascii?Q?c0r57HOIPwSeQXP0sFPKb9+pUb09OguNe4hIamHGuLU7Bkg2nDdWh9khpim5?=
+ =?us-ascii?Q?O3ufOonTgVNpJ7bauLcAALLV6YXb7Rj/JUpdEJ2Q2GAl9OQ58z6woYIhOoCv?=
+ =?us-ascii?Q?VAYfh6kMGjGHlXezUl89fBSWi25hSJi88wS/rmWDKtglual4ewzXVnoOhRrJ?=
+ =?us-ascii?Q?Eosr1VTzbEDK9o7WAMN6Ch7dZl1kJibsus2DFTrz3G28K0MjVqjPiZqkaLBO?=
+ =?us-ascii?Q?XFBRAa2v7OHv0BXQO6dnYYU0hE13RloPcWv7HUGTRUYlmJnHeCF7CChGnHRd?=
+ =?us-ascii?Q?Ghtbu6UiBDwAzMsij8vzBhVAgV6vU3RBe51sobhST+sGZYDc11Mn2UTxDqN5?=
+ =?us-ascii?Q?MBPfZPlqJyEK07/9+3AfDFVVECHmS4VMVkYpGczOH7raqx0N1kPk1kXWSwh3?=
+ =?us-ascii?Q?EAB9prIf0g=3D=3D?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 03a0ce7b-c03e-451d-7711-08df59f9fbcb
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR12MB6837.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:10:46.3311
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:50:32.0477
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ndh867l0UXeiDfA/UAEFRs6XSQgBys8V+7tPSoNfCTRADvXwLBFnpVaiiPHy6uV71RT9hGD1IdUGN9Xdvwlpyw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8644
+X-MS-Exchange-CrossTenant-UserPrincipalName: aOv8/DqtDUM0T3eh3OwSAyUncm8jIh3XB5MakHaK+XVPpq7dv2QOE+TAB1zxmOGntanoTyhYaIM22C6/yGayyg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8663
 
-On 12/4/2026 6:12 PM, Alex Williamson wrote:
-[...]
->> +	help
->> +	  This option enables VFIO (Virtual Function I/O) support for
->> +	  NVIDIA virtual GPUs (vGPU). It allows the assignment of a virtual
->> +	  GPU instance to userspace applications via VFIO, typically used
->> +	  with hypervisors such as KVM and device emulators like QEMU.
->> +
->> +	  Devices without an available Nova vGPU interface use ordinary PCI
->> +	  passthrough. Both paths use the VFIO PCI core defaults; vfio-pci
->> +	  module options do not apply.
->> +
->> +	  The NVIDIA vGPU allows a physical GPU to be partitioned into
->> +	  multiple virtual GPUs, each of which can be passed to a virtual
->> +	  machine as a PCI device using the standard VFIO infrastructure.
->> +
->> +	  If you don't know what to do here, say N.
-> ...
->> diff --git a/drivers/vfio/pci/nova-vgpu/nova_vgpu.rs b/drivers/vfio/pci/nova-vgpu/nova_vgpu.rs
->> new file mode 100644
->> index 0000000000000..21d3ad70c84ef
->> --- /dev/null
->> +++ b/drivers/vfio/pci/nova-vgpu/nova_vgpu.rs
+On Mon, Dec 14, 2026 at 01:16:39AM +0000, Samiullah Khawaja wrote:
+> The restored state of the device, domain and IOMMU needs to be fetched
+> during boot in the next kernel. Add APIs that can be used to fetch the
+> restored state of a device, domain and IOMMU.
 > 
-> We've been harassed previously for naming redundancy, which is why
-> newer variant drivers are using main.c for the variant driver code
-> rather than duplicating the directory name.  Can we do similar here?
-> 
-We can change it, but I've seen these patterns across various other rust drivers (nova_core.rs, tyr.rs), 
-rustc takes crate name from the root file name, so to keep the crate name different than the file name,
-i would need to specify #![crate_name = "nova_vgpu"] to override it
+> Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
+> Reviewed-by: Pranjal Shrivastava <praan@google.com>
+> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
 
->> @@ -0,0 +1,522 @@
->> +// SPDX-License-Identifier: GPL-2.0
->> +// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
->> +
->> +//! NVIDIA vGPU VFIO variant driver.
->> +//!
->> +//! Nova VFs own an instance between the first VFIO open and last close. Other
->> +//! matching devices use ordinary PCI passthrough.
->> +
->> +use core::ops::Range;
->> +use kernel::{
->> +    bindings,
->> +    device::{
->> +        Bound,
->> +        Core, //
->> +    },
->> +    io::resource::Flags,
->> +    pci,
->> +    prelude::*,
->> +    sync::{
->> +        CondVar,
->> +        Mutex,
->> +        MutexGuard, //
->> +    },
->> +    uaccess::{
->> +        UserSlice,
->> +        UserSliceReader,
->> +        UserSliceWriter, //
->> +    },
->> +    vfio::{
->> +        self,
->> +        pci::{
->> +            GetRegionInfo,
->> +            Ioctl,
->> +            Mapping,
->> +            Mmap,
->> +            Open,
->> +            Position,
->> +            Read,
->> +            RegionInfo,
->> +            Write, //
->> +        }, //
->> +    }, //
->> +};
->> +use nova_core::{
->> +    NovaCoreVfApi,
->> +    NovaCoreVfApiHandle,
->> +    VgpuInstance, //
->> +};
->> +
->> +struct NovaVgpuOps;
->> +
->> +struct VgpuRegistration<'a> {
->> +    api: NovaCoreVfApiHandle<'a>,
->> +    gfid: u32,
->> +}
->> +
->> +#[derive(Default)]
->> +struct InstanceState {
->> +    active: bool,
->> +    resetting: bool,
->> +    reset_error: Option<Error>,
->> +    fb_bar_reg: u64,
->> +}
->> +
->> +#[pin_data]
->> +struct NovaVgpuRegData<'a> {
->> +    pdev: &'a pci::Device<Bound>,
->> +    vgpu: Option<VgpuRegistration<'a>>,
->> +    fb_bar: Option<u32>,
->> +    #[pin]
->> +    state: Mutex<InstanceState>,
->> +    #[pin]
->> +    reset_done: CondVar,
->> +}
->> +
->> +impl NovaVgpuRegData<'_> {
->> +    fn lock_instance(&self) -> MutexGuard<'_, InstanceState> {
->> +        let mut state = self.state.lock();
->> +        while state.resetting {
->> +            self.reset_done.wait(&mut state);
->> +        }
->> +        state
->> +    }
->> +}
->> +
->> +struct NovaVgpuOpenData<'a, 'res> {
->> +    registration: &'a NovaVgpuRegData<'res>,
->> +    instance: Option<VgpuInstance<'res>>,
->> +}
->> +
->> +impl<'a, 'res> NovaVgpuOpenData<'a, 'res> {
->> +    fn new(
->> +        dev: &vfio::pci::Device<NovaVgpuOps, Open>,
->> +        rd: &'a NovaVgpuRegData<'res>,
->> +    ) -> Result<Self> {
->> +        let mut state = rd.lock_instance();
->> +        let instance = match &rd.vgpu {
->> +            Some(vgpu) => {
->> +                // The firmware DBDF format has a 16-bit PCI segment field.
->> +                let segment = u16::try_from(rd.pdev.domain_nr()).map_err(|_| EOVERFLOW)?;
->> +                let dbdf = (u32::from(segment) << 16) | u32::from(rd.pdev.dev_id().into_raw());
->> +                let vm_pid = kernel::current!().tgid().try_into()?;
->> +                let instance = vgpu.api.open(vgpu.gfid, dbdf, vm_pid)?;
->> +                let info = instance.type_info();
-> 
-> A comment here explaining the scheme of instance providing the device
-> ID would be useful, it's potentially confusing that the host VF device
-> ID and guest VF device ID don't necessarily match... or do they?
-> 
-Will do, something like this:
-" The guest sees the device ID and subsystem ID of the vGPU type, which need not
-match those of the host VF. The subsystem ID is replaced in read()."
-[...]
->> +    fn reset_prepare(rd: &NovaVgpuRegData<'_>) {
->> +        // PCI holds the device lock, and VFIO may hold its memory lock. Open and
->> +        // close release this mutex before entering the VFIO core.
->> +        let mut state = rd.state.lock();
->> +        state.resetting = true;
->> +        state.reset_error = None;
->> +        // A VF FLR is reported to the GSP firmware, but does not release all
->> +        // guest resources or scrub the framebuffer. That work can exceed the
->> +        // FLR time budget and delay other vGPUs if done in the FLR handler.
->> +        // Request it first through nova-core, which owns the PF's firmware
->> +        // interface, to quiesce the vGPU before its VF is reset.
->> +        //
->> +        // Using PCI's prepare callback also covers host sysfs function
->> +        // resets, in addition to VFIO ioctl and config-space resets.
-> 
-> Only while the VF is bound to this driver.
-> 
-will mention that in the comment:
-"While the VF is bound to this driver, PCI's prepare callback also covers host sysfs..."
+Reviewed-by: Ankit Soni <Ankit.Soni@amd.com>
 
-Thanks,
-Simon
+> ---
+>  drivers/iommu/liveupdate.c       | 70 +++++++++++++++++++++++++++++++
+>  include/linux/iommu-liveupdate.h | 72 ++++++++++++++++++++++++++++++++
+>  2 files changed, 142 insertions(+)
+> 
+> diff --git a/drivers/iommu/liveupdate.c b/drivers/iommu/liveupdate.c
+> index 07edd32dfaf3..22a42f5abe96 100644
+> --- a/drivers/iommu/liveupdate.c
+> +++ b/drivers/iommu/liveupdate.c
+> @@ -313,6 +313,76 @@ static int iommu_liveupdate_flb_get_incoming(struct iommu_flb_obj **flb_objp)
+>  	return 0;
+>  }
+>  
+> +/**
+> + * iommu_for_each_restored_device() - Iterate on restored devices
+> + * @fn: Iterator function to call for each restored device
+> + * @arg: Argument to pass to iterator function
+> + *
+> + * Return: 0 on success, or an error.
+> + */
+> +int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn,
+> +				   void *arg)
+> +{
+> +	struct iommu_device_ser *device_ser;
+> +	struct iommu_flb_obj *flb_obj;
+> +	struct kho_block_set_it it;
+> +	int ret;
+> +
+> +	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
+> +	if (ret)
+> +		return ret;
+> +
+> +	iommu_ser_set_for_each(&flb_obj->device_set, it, device_ser) {
+> +		ret = fn(device_ser, arg);
+> +		if (ret)
+> +			break;
+> +	}
+> +
+> +	liveupdate_flb_put_incoming(&iommu_flb);
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_for_each_restored_device);
+> +
+> +/**
+> + * iommu_get_restored_state() - Get restored state of an IOMMU HW
+> + * @token: Token used to preserve this IOMMU HW
+> + * @type: IOMMU type in preserved state
+> + *
+> + * Gets the preserved state of an IOMMU HW using token and the IOMMU type, and
+> + * marks it as restored.
+> + *
+> + * Return: struct iommu_hw_ser on success, NULL if no preserved state found.
+> + */
+> +struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type)
+> +{
+> +	struct iommu_hw_ser *iommu_ser;
+> +	struct iommu_flb_obj *flb_obj;
+> +	struct kho_block_set_it it;
+> +	int ret;
+> +
+> +	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
+> +	if (ret)
+> +		return NULL;
+> +
+> +	mutex_lock(&flb_obj->lock);
+> +	iommu_ser_set_for_each(&flb_obj->iommu_set, it, iommu_ser) {
+> +		if (iommu_ser->token == token && iommu_ser->type == type) {
+> +			iommu_ser->hdr.flags |= IOMMU_SER_FLAG_INCOMING;
+> +			break;
+> +		}
+> +	}
+> +	mutex_unlock(&flb_obj->lock);
+> +
+> +	/*
+> +	 * The incoming FLB data is only freed when the live update session
+> +	 * finishes, and iommufd does not allow its preserved files to finish,
+> +	 * so the returned state stays valid after the reference is dropped.
+> +	 */
+> +	liveupdate_flb_put_incoming(&iommu_flb);
+> +	return iommu_ser;
+> +}
+> +EXPORT_SYMBOL_GPL(iommu_get_restored_state);
+> +
+>  /*
+>   * The driver of every preserved IOMMU must restore its state. The IOMMU
+>   * drivers are initialized before the late initcalls, so preserved IOMMU state
+> diff --git a/include/linux/iommu-liveupdate.h b/include/linux/iommu-liveupdate.h
+> index 55af22d6c218..e79c92245e9c 100644
+> --- a/include/linux/iommu-liveupdate.h
+> +++ b/include/linux/iommu-liveupdate.h
+> @@ -13,6 +13,16 @@
+>  #include <linux/liveupdate.h>
+>  #include <linux/kho/abi/iommu.h>
+>  
+> +/**
+> + * typedef iommu_restored_device_iter_fn - Callback for iterating restored devices
+> + * @ser: Pointer to serialized device state
+> + * @arg: User-defined context argument
+> + *
+> + * Return: 0 to continue iteration, or a negative error code to abort.
+> + */
+> +typedef int (*iommu_restored_device_iter_fn)(struct iommu_device_ser *ser,
+> +					     void *arg);
+> +
+>  #ifdef CONFIG_IOMMU_LIVEUPDATE
+>  int iommu_liveupdate_register_flb(struct liveupdate_file_handler *handler);
+>  void iommu_liveupdate_unregister_flb(struct liveupdate_file_handler *handler);
+> @@ -37,6 +47,47 @@ static inline struct iommu_device_ser *dev_iommu_preserved_state(struct device *
+>  	return NULL;
+>  }
+>  
+> +/**
+> + * iommu_domain_restored_state() - Get restored state of an IOMMU domain
+> + * @domain: Pointer to struct iommu_domain to get restored state of.
+> + *
+> + * Return: Pointer to restored state on success, NULL on error.
+> + */
+> +static inline struct iommu_domain_ser *
+> +iommu_domain_restored_state(struct iommu_domain *domain)
+> +{
+> +	struct iommu_domain_ser *ser;
+> +
+> +	ser = READ_ONCE(domain->domain_ser);
+> +	if (ser && (READ_ONCE(ser->hdr.flags) & IOMMU_SER_FLAG_INCOMING))
+> +		return ser;
+> +
+> +	return NULL;
+> +}
+> +
+> +/**
+> + * dev_iommu_restored_state() - Get restored state of a device
+> + * @dev: Target device
+> + *
+> + * Return: Restored state pointer or NULL.
+> + */
+> +static inline struct iommu_device_ser *dev_iommu_restored_state(struct device *dev)
+> +{
+> +	struct iommu_device_ser *ser;
+> +
+> +	if (!dev->iommu)
+> +		return NULL;
+> +
+> +	ser = READ_ONCE(dev->iommu->device_ser);
+> +	if (ser && (READ_ONCE(ser->hdr.flags) & IOMMU_SER_FLAG_INCOMING))
+> +		return ser;
+> +
+> +	return NULL;
+> +}
+> +
+> +int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn,
+> +				   void *arg);
+> +struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type);
+>  int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser);
+>  void iommu_unpreserve_domain(struct iommu_domain *domain);
+>  int iommu_preserve_device(struct iommu_domain *domain,
+> @@ -68,6 +119,27 @@ static inline struct iommu_device_ser *dev_iommu_preserved_state(struct device *
+>  	return NULL;
+>  }
+>  
+> +static inline struct iommu_device_ser *dev_iommu_restored_state(struct device *dev)
+> +{
+> +	return NULL;
+> +}
+> +
+> +static inline struct iommu_domain_ser *
+> +iommu_domain_restored_state(struct iommu_domain *domain)
+> +{
+> +	return NULL;
+> +}
+> +
+> +static inline int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn, void *arg)
+> +{
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static inline struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type)
+> +{
+> +	return NULL;
+> +}
+> +
+>  static inline int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser)
+>  {
+>  	return -EOPNOTSUPP;
+> -- 
+> 2.56.1.987.g2ec0ab4260-goog
+> 
