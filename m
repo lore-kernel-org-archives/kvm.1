@@ -1,57 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797213038;
-	b=hLGPvu7+RI+Rf2iMGnDPJJzifyBSRS+gnVjbj1Vw7DQMpxjsSHihH3Q7UYxKttXqHPXi
-	 dBMWPC44Ff26zocFFtAO1kGQJs+zeJv537FTihqsE6vGlJmjWJnsT+T33Q/aowEEIA/+8
-	 sCSXj5SKEFDdO28iujsgkVVAVm4uuOfKBzrQgWOveGgLFEvOOntW7in9B76Cux3eaGpr0
-	 QMp1JL0yFlJN38xPVXx0TeL6bzg/ldtgL84xHQk+BQNJl5LzMhHbU3A4NPiIFRZQ3e1WN
-	 TzU45ASqbjq/cO1nUnBYhCJnCXPD0bCU4xZXHMzdZJFyqdFi8/MRdqdGiqAh+GoAaig==
+	t=1797213672;
+	b=tJTjmMM0xPjjiSXmaBc2xf5Gab6KeJnkZ5cJZ/pHrVrbHrvghxFQ84LTJLDUyZ6OLBMA
+	 goUiLwsRf4g5H7sT+g9zel9wdqUNNv5bO1LigUZk1XwflTjwNBI+l1yXCHo4fe5BkT+OR
+	 JvL+zBYm0K3q6wRRlOoCLS3SM5qjJZrwEDXoJiB2EkBxX6oL9B+UmplhtSoXtntiljbmg
+	 YbIyOwCC3NUDUYhyBYGtJrrxzuh4ndmcuc3/z84OdTsQBe8QeF4pq8r7bQeMLJpUTwkZJ
+	 MOxeJ899Xrz2pxlwg+2+QRDtf0cQfcsBNmPGznRbHibkeCYzZgAu4y8FGylUPJagbAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797213038;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=gJOLv5M1kpPPJn5r3CH4MSCm8CkMYXts9SQHcqFEExo=;
-	b=ZWMjkH693zkOEsAC1w170np8Kuxs5OxyctX49b35FTaorVNjtJmqaRlJ1equw1tKv+8k
-	 7ZrynYgat+nXj7BwN/k41clGt6sgGZvhSVeXsHjU/iNxhydvxcSvIw67bH5eK+hYrkJ3I
-	 c2GeSVk+e9aWfxDXAZc3/VYTz0nxOc2wCXUfOJb9QlGK5duJBnVWFx1oAO7ehnwABsK6z
-	 0sKPg6wj51m0UkInOQvcTfq+WG2PkafQRRpux4MN3TnijEB5WBKmsN1y7uPZ76uI0jGKg
-	 feAZt9hpxZEzbxH5WvrQu+Zghf7vavwHy2mUxJw+rhpCYwHCP97ynL0/HtbqWPl6kFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213672;
+	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
+	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=Bl5RAkun2ycDdT/XkPxl+ETS2CdkXu39Ebj8Ek9csPQ=;
+	b=qstls5WB04ptwPOUMrkSbH4ov02uNeYrS97HAYS/RTXB8rbJognNmwm1cT/UqLW2vi+O
+	 AhXWS+UQdUF1SeVpVcXGZZGfkqtw0wiFQiFbGoKwPhnesm9iX+ahnVkowXZvSai3CvDTo
+	 gku4o7gq5ip0HIya51fOsk9UxA21LV/mMcNZboMuwx7/tqivUBn1psghs6U//IN6jtciS
+	 nlXR+zMoo1pMoFLeCJ3TLHIhRbj1gHyxDsUWOXGGGnmt1M+CMmkEQ4VCmvYKcxU+Ste2p
+	 OT9v/38D0X5hXfjwxP5WGfJLiKjjTMhdK1fI8I/iRAFxK3vX21Dm8nBEqoEa6mNumkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWBGFisd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9324F606A31D
-	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 01:50:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWBGFisd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D6521F00936;
-	Mon, 14 Dec 2026 01:50:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797213038;
-	bh=gJOLv5M1kpPPJn5r3CH4MSCm8CkMYXts9SQHcqFEExo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RWBGFisdDc8KJ68SAGxDPxaR/9/V4sAAeu8QXKzt/SMtyodiK69rXPAimcz0J21CN
-	 mTRFpoz3QOCUAmKAxspSG4ahKzS2jokDFj11ywHSFBeZ03oNzfJWMjFDchQ3XNW8p3
-	 zbNtFGaC8KslE8S3q1sLiXULKkVZGldS4HKAK+R4W+i3qqT6dRZ+vnf7AoR9A4S6Kx
-	 IlPCXXIrRKpIgjcs7PZN54G1xR5j8OthnPa4tYpuMHDhSqxW7WvB3qr9ORIfXOJdGo
-	 /gZePMUds0Yx5QWFIh2bI/iVtLCqPqYwOuf5nTtLklMPTBN1c+atPq53CG8wWbYQQN
-	 gYemg6aY1qPQw==
-Message-ID: <sashiko-outbox-267618@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 16/18] iommufd: Persist iommu hardware pagetables for
- live update
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Samiullah Khawaja" <skhawaja@google.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261214011648.1324877-17-skhawaja@google.com>
-References: <20261214011648.1324877-1-skhawaja@google.com>
- <20261214011648.1324877-17-skhawaja@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE712606A327;
+	Mon, 14 Dec 2026 02:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE712606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.62])
+	by gateway (Coremail) with SMTP id _____8CxvtLeTR9reUQoAA--.5137S3;
+	Mon, 14 Dec 2026 10:01:02 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJAxFs3bTR9reoo8AA--.60830S2;
+	Mon, 14 Dec 2026 10:01:02 +0800 (CST)
+Subject: Re: [PATCH] LoongArch: KVM: Delete the `kvm_is_ifetch_fault` function
+To: Xianglai Li <lixianglai@loongson.cn>, loongarch@lists.linux.dev,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org
+Cc: Tianrui Zhao <zhaotianrui@loongson.cn>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>
+References: <20261210090206.3696467-1-lixianglai@loongson.cn>
+From: Bibo Mao <maobibo@loongson.cn>
+Message-ID: <66f730d6-ed2d-4e8b-e87d-1f0142f50a6b@loongson.cn>
+Date: Mon, 14 Dec 2026 10:02:05 +0800
+User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,198 +54,92 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 01:50:37 +0000
+In-Reply-To: <20261210090206.3696467-1-lixianglai@loongson.cn>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJAxFs3bTR9reoo8AA--.60830S2
+X-CM-SenderInfo: xpdruxter6z05rqj20fqof0/
+X-Coremail-Antispam: 1Uk129KBj93XoW7tw15uw1fXF4fWry5Xr45twc_yoW8KFy8pa
+	43Ca1kGr48Kr95tr9rtw4DurWYvr4kKr1Iga4UK395ZrsIv3s5tr4rK3s2vFZ8tay0qF4I
+	gF4rKFnYva1jy3cCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUv0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AK
+	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0VAS07AlzV
+	AYIcxG8wCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIx
+	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+	wI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8j-e5UU
+	UUU==
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] iommufd: iommufd_liveupdate_preserve() leaves stale
-  hwpt_array on race
-- [Medium] iommufd: iopt_area_validate_file_pages() misses memfd i_size
-  bounds check
-- [Low] iommufd: iopt_cut_iova() splits preserved IOAS areas before
-  -EBUSY
-- [Low] iommufd: O(A * F) linear session file scan in
-  iopt_validate_preserved_memory()
---
 
-commit 6160ed7a04226d17d5842bed7e2f5b57235f6e86
-Author: YiFei Zhu <zhuyifei@google.com>
 
-iommufd: Persist iommu hardware pagetables for live update
+On 2026/12/10 下午5:02, Xianglai Li wrote:
+> The exit occurs during the second MMU, at which point badv is a GPA while
+> pc is a GVA. In the host model, it is difficult to obtain whether page
+> table mappings exist for the GVA and GPA, and thus we cannot determine
+> whether the current problem is caused by instruction prefetch. Therefore,
+> the original invalid flow needs to be removed.
+> 
+> Signed-off-by: Xianglai Li <lixianglai@loongson.cn>
+> ---
+> Cc: Tianrui Zhao <zhaotianrui@loongson.cn>
+> Cc: Bibo Mao <maobibo@loongson.cn>
+> Cc: Huacai Chen <chenhuacai@kernel.org>
+> Cc: WANG Xuerui <kernel@xen0n.name>
+> 
+>   arch/loongarch/include/asm/kvm_host.h | 12 ------------
+>   arch/loongarch/kvm/exit.c             |  6 ------
+>   2 files changed, 18 deletions(-)
+> 
+> diff --git a/arch/loongarch/include/asm/kvm_host.h b/arch/loongarch/include/asm/kvm_host.h
+> index b0692f89b243..957f50a6f186 100644
+> --- a/arch/loongarch/include/asm/kvm_host.h
+> +++ b/arch/loongarch/include/asm/kvm_host.h
+> @@ -339,18 +339,6 @@ static inline void update_pc(struct kvm_vcpu_arch *arch)
+>   	arch->pc += 4;
+>   }
+>   
+> -/*
+> - * kvm_is_ifetch_fault() - Find whether a TLBL exception is due to ifetch fault.
+> - * @vcpu:	Virtual CPU.
+> - *
+> - * Returns:	Whether the TLBL exception was likely due to an instruction
+> - *		fetch fault rather than a data load fault.
+> - */
+> -static inline bool kvm_is_ifetch_fault(struct kvm_vcpu_arch *arch)
+> -{
+> -	return arch->pc == arch->badv;
+> -}
+> -
+>   /* Misc */
+>   static inline void kvm_arch_hardware_unsetup(void) {}
+>   static inline void kvm_arch_memslots_updated(struct kvm *kvm, u64 gen) {}
+> diff --git a/arch/loongarch/kvm/exit.c b/arch/loongarch/kvm/exit.c
+> index 3b6daa946c76..d661593abefe 100644
+> --- a/arch/loongarch/kvm/exit.c
+> +++ b/arch/loongarch/kvm/exit.c
+> @@ -684,12 +684,6 @@ static int kvm_handle_rdwr_fault(struct kvm_vcpu *vcpu, bool write, int ecode)
+>   		if (write) {
+>   			er = kvm_emu_mmio_write(vcpu, inst);
+>   		} else {
+> -			/* A code fetch fault doesn't count as an MMIO */
+> -			if (kvm_is_ifetch_fault(&vcpu->arch)) {
+> -				kvm_queue_exception(vcpu, EXCCODE_ADE, EXSUBCODE_ADEF);
+> -				return RESUME_GUEST;
+> -			}
+> -
+>   			er = kvm_emu_mmio_read(vcpu, inst);
+>   		}
+>   	}
+> 
+> base-commit: 2076c0591c1f232f3c1e6ce047f189bcf59610b4
+> 
+Reviewed-by: Bibo Mao <maobibo@loongson.cn>
 
-This commit registers iommufd with the LUO framework and implements the
-preserve and unpreserve callbacks for marked HWPTs.  It also marks IOASes
-with preserved domains as immutable so mapping, unmapping, and SW MSI
-install operations fail with -EBUSY.
-
-> diff --git a/drivers/iommu/iommufd/io_pagetable.c b/drivers/iommu/iommufd=
-/io_pagetable.c
-> index 6118f1d100155..71d6c802d0f26 100644
-> --- a/drivers/iommu/iommufd/io_pagetable.c
-> +++ b/drivers/iommu/iommufd/io_pagetable.c
-
-[ ... ]
-
-> @@ -770,6 +788,12 @@ static int iopt_unmap_iova_range(struct io_pagetable=
- *iopt, unsigned long start,
->  again:
->  	down_read(&iopt->domains_rwsem);
->  	down_write(&iopt->iova_rwsem);
-> +
-> +	if (iopt_liveupdate_immutable(iopt)) {
-> +		rc =3D -EBUSY;
-> +		goto out_unlock_iova;
-> +	}
-> +
->  	while ((area =3D iopt_area_iter_first(iopt, start, last))) {
-
-[Severity: Low]
-Can VFIO_IOMMU_UNMAP_DMA still mutate a preserved IOAS before this check
-returns -EBUSY?
-
-When ioas->iopt.disable_large_pages is set, iommufd_vfio_unmap_dma() calls
-iopt_cut_iova() before iopt_unmap_iova().  iopt_cut_iova() only takes
-iopt->iova_rwsem and never checks iopt_liveupdate_immutable(), so
-iopt_area_split() fragments iopt->area_itree and pages->domains_itree on a
-failed unmap ioctl.  Taking domains_rwsem (before iova_rwsem) and checking
-iopt_liveupdate_immutable() in iopt_cut_iova() would prevent these side
-effects.
-
-> diff --git a/drivers/iommu/iommufd/liveupdate.c b/drivers/iommu/iommufd/l=
-iveupdate.c
-> index 39c2045b5e1aa..982403e36ed60 100644
-> --- a/drivers/iommu/iommufd/liveupdate.c
-> +++ b/drivers/iommu/iommufd/liveupdate.c
-
-[ ... ]
-
-> +	while (index <=3D last_index) {
-> +		phys_addr_t phys =3D iommu_iova_to_phys(area->storage_domain, iova);
-> +		struct folio *folio;
-> +
-> +		if (!phys)
-> +			return -EINVAL;
-> +
-> +		folio =3D page_folio(pfn_to_page(PHYS_PFN(phys - page_offset)));
-> +		if (folio->mapping !=3D pages->file->f_mapping)
-> +			return -EINVAL;
-
-[Severity: Medium]
-Does checking only folio->mapping allow a beyond-EOF folio that memfd_luo
-did not preserve to stay DMA-mapped across kexec?
-
-memfd_luo_preserve_folios() only preserves folios below
-DIV_ROUND_UP_ULL(i_size, PAGE_SIZE), leaving any beyond-EOF folios
-unpreserved while they remain attached to inode->i_mapping.  Such a folio
-can be pinned and DMA-mapped via IOMMU_IOAS_MAP_FILE if ftruncate() and
-fallocate(FALLOC_FL_KEEP_SIZE) race with memfd_pin_folios():
-
-CPU0                              CPU1
-memfd_pin_folios()
-  end >=3D i_size_read(...) [ok]
-                                  ftruncate() -> shrinks i_size
-                                  fallocate(FALLOC_FL_KEEP_SIZE)
-                                    shmem_get_folio(..., SGP_FALLOC)
-  filemap_get_folios_contig()
-  folio->mapping =3D=3D f_mapping     <-- pins beyond-EOF folio
-
-After kexec, the incoming kernel treats that unpreserved physical page as
-free RAM while the device still has active DMA access through the preserved
-HWPT.  Checking folio_pos(folio) < i_size_read(file_inode(pages->file))
-here would reject beyond-EOF folios.
-
-[ ... ]
-
-> +static int iopt_validate_preserved_memory(struct io_pagetable *iopt,
-> +					  struct liveupdate_session *s)
-> +{
-> +	struct iopt_area *area;
-> +	int ret =3D 0;
-> +
-> +	down_read(&iopt->iova_rwsem);
-> +	for (area =3D iopt_area_iter_first(iopt, 0, ULONG_MAX); area;
-> +	     area =3D iopt_area_iter_next(area, 0, ULONG_MAX)) {
-> +		struct iopt_pages *pages =3D area->pages;
-> +
-> +		if (!pages)
-> +			continue;
-> +
-> +		/* Only allow file based mapping */
-> +		if (pages->type !=3D IOPT_ADDRESS_FILE) {
-> +			ret =3D -EINVAL;
-> +			break;
-> +		}
-> +
-> +		/* Make sure that the file was preserved. */
-> +		ret =3D liveupdate_get_token_outgoing(s, pages->file, NULL);
-> +		if (ret)
-> +			break;
-
-[Severity: Low]
-Could this avoid calling liveupdate_get_token_outgoing() on every area when
-consecutive areas are backed by the same file?
-
-liveupdate_get_token_outgoing() does a linear walk of
-file_set->files_list, making this loop O(areas * session_files) while
-holding session->mutex, ictx->liveupdate_mutex, and iopt->iova_rwsem.
-Caching the last validated struct file pointer would avoid repeated scans
-when many areas map sub-ranges of the same memfd.
-
-[ ... ]
-
-> +	if (num_hwpts) {
-> +		hwpts =3D vcalloc(num_hwpts, sizeof(*hwpts));
-> +		if (!hwpts) {
-> +			kho_unpreserve_free(iommufd_ser);
-> +			rc =3D -ENOMEM;
-> +			goto out_unlock;
-> +		}
-> +
-> +		rc =3D kho_preserve_vmalloc(hwpts, &iommufd_ser->hwpt_array);
-> +		if (rc) {
-> +			vfree(hwpts);
-> +			kho_unpreserve_free(iommufd_ser);
-> +			goto out_unlock;
-> +		}
-> +	}
-
-[ ... ]
-
-> +	iommufd_ser->num_hwpts =3D i;
-> +
-> +	args->serialized_data =3D virt_to_phys(iommufd_ser);
-> +	args->private_data =3D hwpts;
-
-[Severity: Medium]
-Can concurrent HWPT destruction leave iommufd_ser->num_hwpts as 0 while
-iommufd_ser->hwpt_array still holds KHO-preserved pages?
-
-iommufd_object_remove() only synchronizes on xa_lock(&ictx->objects), not
-ictx->liveupdate_mutex, so marked HWPTs can be destroyed between the
-counting pass and the preservation pass:
-
-CPU0                                  CPU1
-iommufd_liveupdate_preserve()
-  xa_lock(&ictx->objects)
-  num_hwpts =3D 1
-  xa_unlock(&ictx->objects)
-  hwpts =3D vcalloc(...)
-  kho_preserve_vmalloc(hwpts, ...)
-                                      iommufd_destroy()
-                                        iommufd_object_remove()
-                                          xa_lock(&ictx->objects)
-                                          removes marked HWPT
-                                          xa_unlock(&ictx->objects)
-  xa_lock(&ictx->objects)
-  /* 0 marked HWPTs left, i =3D=3D 0 */
-  iommufd_ser->num_hwpts =3D 0          <-- hwpt_array still preserved
-
-Across kexec, a retrieve/finish path that gates kho_restore_vmalloc() on
-ser->num_hwpts !=3D 0 will never restore or free the preserved vmalloc and
-chunk metadata pages, leaking physical memory.  Deferring
-kho_preserve_vmalloc() until after the second pass (and freeing hwpts when
-i =3D=3D 0) would avoid the inconsistent state.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214011648.1324=
-877-1-skhawaja@google.com?part=3D16
