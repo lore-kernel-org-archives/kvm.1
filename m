@@ -1,110 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237700;
-	b=VpVfkdjciFyrzDgsWtQRw9ImatDCKlXYxVB8iV2pxUkqkNs6BLl92MaCqTdLLu+BN/v3
-	 H7iOl7CT0IvSegSdYnTr/sl+MSS5eL+3EGu85ZJ/jEfHJoELpNcTmRXmhYq8/6oGCthm/
-	 nOYX+Nv1g3b1PR3gYRohssNQgYUm1dVQKKB7WWam9G0oxRJDbCWVKPnTTVqbY8YbwEtq8
-	 rh3m8eY6fSrd76fL60Kx2Ji/7uwNAXBxG4gNGvmuZUoOxPKG3mTVQK7auotuhlIsqQJK/
-	 yItxzaS59XKDmiLSe2tOuNMvbxsxxlKAbocTEmpP9yM5Rz3kgAzR5mOdFjIAYYaRR2A==
+	t=1797237721;
+	b=I3IkGAp5yZ+V/sIuIzF4EOwxSyMhxs5DkBK8QwqxF7iva8ko43Ypdq3+/Y8rnxMu3V93
+	 VNSDXARiGH6dGOkIhicXj3+PUjTEdty8PtVHShjxBxKKt1/kBy9CtETGB1Mbj0ziwJQYz
+	 x6UkybFtOKzL+k7QTiFu4tbWoauowmDciH073LFOL5E/C6NIRrM1LXUIPngmiF+yfYGQZ
+	 eUxACzgkNU2J2ez7yVm0yON0CzPV9DMMjFSkIiNmUC6FtgjJXLEvej0+pubmapJ/Rv0sD
+	 rqill/KQ5+Ez2fcENSoe1bOiN5rcG1B794siV5+HwexUX6YjOx5EA3ZYGfn49+iR8DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237700;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
-	b=3X35/oi2rf/O2HOWl3pYCBFp6dwiSD5LkACk7KMeA1CnwjQHZqHvdk9xjEcUON9q50/D
-	 UDfi//yoWPAdooiUObG1wWIv/M7ybMSmwczF9KVwZlGreLrYCWQm2GHvjQJFuR3Rhhvxd
-	 1hZWLGHgPPRU+t21yTkvRGhPIsrtzny2WDMNl900q26Bcw08jSse1HYvhEGmGl5zjLioN
-	 BmpfX7agcpIJwmz+ELyyYQ/Fdf64LvP5Kgj7seQO/Tt+HgD3sj0RP7S2uEQ9Vavv7yzyH
-	 TghZYTMYQ2u0jzOUAmOybL+ZZXF+EnOBzQdLgvds6YUvIwHX/fjiHfWohljCZgnu8Ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237721;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=1nn9GjtxAMdxauSxDQH8d0Z+KaqmJL9HVHGoFAhuE8c=;
+	b=xtWktbhxzJmfYGSPRMir7GbTH2ZHB5pXT8TtfaNk7OjWfF9O7QCukHsfLGsf/yDX4+yI
+	 G1ekYdKOIxOlj8Ft5sIl27VPIo6IijKd4eiiUoq3kzomgvxOVuLfqHvCpbS5Cp3K6Rtnf
+	 8/nEBbC/wL3avMGxJLNi5bx6z4+Cb0mrSBNkKyjaOg4CFoL0MYSJ6QamMZYERVgiib91L
+	 8FoKujLpAd9ZWavXcseiPiAQdqXNucNXeVtZ0AbL9fG+BhlaawjzBi2f+e/cZbrO2v3zn
+	 3OhPMUKWbhAPF/rOpckcT6QiUIADIHe/SEgqd27hMvg5Lt9qC31LbuHJt45K4pzYwFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Haa7pBAd;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b="SGm/fmb4";
+	arc=none smtp.remote-ip=207.54.90.48
+Received: from esa2.hc1455-7.c3s2.iphmx.com (esa2.hc1455-7.c3s2.iphmx.com [207.54.90.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A76606A32D
-	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 08:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67A76606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754A8606A327
+	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 08:42:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 754A8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Haa7pBAd
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-49d05d51553so21667595e9.2
-        for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 00:41:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1797237697; x=1797842497; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
-        b=Haa7pBAdGGIokYTHNQtAKv8ngTMETGcYt2rIaYK1Cwl8SoY+CosVq6tefKF93nKUds
-         X4PfkRNgh6pXPQDshOp0vqMw6juO6FhqAonLfnUPaYw/vIYTQa+lGh5WEnP+1ryLgVBa
-         iE5TkFbnT3JNfS9vOaPCIuX0dPTtjMveqlYlRycKzE3Fur5SYKU6h4oE4jntGNzdYvsz
-         pUhZFy5FNQljAhi3mqbUzUflJPbNcC9PYeFDId9TxV6AFnMib+Bo6f+SPavksPXa43tv
-         W5jPTBROIVYh9grEGto6if/EuHdQrf9kkvsqIAq8oHlewmB3zoqk2yNZ3lPzPZ05gBrg
-         QlPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797237697; x=1797842497;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
-        b=qSPCt07jH7DOqFQV0ueI46pfk8edPeN+Ffp1lKvxE0Rz+RaDmdPWIIrM/NZmHJIlIP
-         IFMAgR2qm7z0mpgM3INMrR68LDoyMv2yjaSuc1RCDMmPTpojppIK6eBxYCKGnm06QSQM
-         HaGSB7A9DtW4IgaIudIgc+jd2k3CGzqrZXVlBdM0ws+3QODabCJgpbYfZSEHf0TAAchb
-         IX2l90u0uFAXTLmqK8NpiUjccuVK5Jx36mTaaFve0Hc2kLDCIByvv6wgn3LS2mzcG0TW
-         b3wrAQJ2Y5xJftJcbs7OP8od6PXn4CfKhJSQf/PgRcCCU+j+cMpn9euW1YxiTTh1ozsV
-         pE4Q==
-X-Forwarded-Encrypted: i=1; AL+hErEwux5Ir6n95MGLhQqnkgkQtRAk63BuKPqzW9KQXYdpGlMYjnqC3ZfQo4Pushs7EGERViY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8MY4JfK6Ys3feVnCSqAYK28kAoO5jW66/rIahZwiNlGp5c9sAo
-	1b131Iun6mMthOLyZcanUA6yAS+qN4geh+9/u3/BzQGvOKv14qB4hxOSktSKvz/Fls4=
-X-Gm-Gg: AZFdTZcQKxg1w9dtvKQBiakWIVOPWdqTutkR4G4HIGH8b6hX/8jpfXwp5JYlCCH+AkU
-	/xFH+2wXsXV1v5ea0ehA9Qxy1VWRS6c6ZqCs+xmipMDi8DpQmCs+LqkNG8pxO3MAw9k+CFpxLTN
-	/NnlBVcpbyhrDwm7OOvqmhcwAx5jbVeU8Gg65QfS/+zSzeYAKWDGPM2ysaeHpuWWG/NJP5umjnl
-	dLZarWety7DxwML1ShBibfHJLrOJ8S7Hiz/NyX58jI9z46PkHwnDrBuAjHeIdx/qbVPX89C9emJ
-	IUZha2mlVr2/cc/u5Z+feoK8d/6aBZQxozrqFDlISngcQhTg+20d8nAKholV2ZjljunRxCegdxd
-	esuB4TVov494XDVs39714IIiGk3MMu3vjErDPOoHiHYcYXxsxoUZ2jJZtbn3Czh2y+8R/ak0rWN
-	I9IQn3z8FTtZY5zgyWcmsJPzmViiPbqmkigSp1HHcbd9iTdNzx8jlnKP756+RMBhrqqzpMA+VEf
-	OhPEadraMkDkLEV8Gv1go8ArBav8bvbLK5lAFTPyffZ0JT/XG/Q8m5ZjGjTi9iI4dz/Vwmx5o+b
-	bdZolzF4BXqymgb4ZAfqWsQlYyONFbk9iwyAlg==
-X-Received: by 2002:a05:600c:3e1b:b0:4bd:46dd:e65a with SMTP id 5b1f17b1804b1-4bd46dde71fmr59290565e9.26.1797237697366;
-        Mon, 14 Dec 2026 00:41:37 -0800 (PST)
-Received: from localhost ([128.77.52.125])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d73adc9sm8527936f8f.58.2026.12.14.00.41.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:41:36 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:41:32 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Peter Fang <peter.fang@intel.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
-	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
- and generated files
-Message-ID: <ax-rrtzCzMyQw0e7@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-9-jiri@resnulli.us>
- <20261208201716.GA1125654@nvidia.com>
- <axkkAlhECrhp6HBX@FV6GYCPJ69>
- <20261209133339.GL139675@nvidia.com>
- <axlq9OdfXKPDN9LI@FV6GYCPJ69>
- <20261209151122.GS139675@nvidia.com>
- <axpjlc3AUmhgc-Ld@FV6GYCPJ69>
- <axxsURu5RY-REPQq@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=SGm/fmb4
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1797237721; x=1828773721;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=SeQGK6RYYgTAEPlhn69W9FicEhbg/ArckrFXYR1u+j0=;
+  b=SGm/fmb45SL8MWrS1zJduQsKuKsqjWcCqTZENQG8DLMywKP0xfwhp0eb
+   87Guv6/MvGc6ix0s+p9oGvfRI+wfgp5ShdT/82e5S55GLr5Mp7zzjxwrn
+   DOG4kAqyLUZqpbOTsxHTAhVYEhrv8nBODym+D+LIxgNT/UAZ5+RWU+Wxf
+   Qi6SQM1YRV7zXhe2b3x3xv43eLB+dPjO6p7La6FMa5/1udO5qkiN0Z4E0
+   Oxnqi8brEeQuvM3NvtiMfoOSJM+p9Vf32r4sebYWQxMFwN850v0cWvcH5
+   MAMPIY4LKJgnvspdbL+8i771b2uXJAMEPNoKHdbLHZFA6eI6HRlKI6tO0
+   A==;
+X-CSE-ConnectionGUID: K9Sd8cb9TNiCTDrsXHRzvg==
+X-CSE-MsgGUID: vgJWqQaATe6km0/9aoRIKQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="265359518"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794841200"; 
+   d="scan'208";a="265359518"
+Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
+  by esa2.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 17:41:54 +0900
+Received: from az2nlsmgm1.o.css.fujitsu.com (unknown [10.150.26.203])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id BE8851000372
+	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 08:41:52 +0000 (UTC)
+Received: from az2nlsmom3.fujitsu.com (unknown [10.150.26.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2nlsmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id 7682EC00354
+	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 08:41:52 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.131.15])
+	by az2nlsmom3.fujitsu.com (Postfix) with SMTP id 44674101E512;
+	Mon, 14 Dec 2026 08:41:49 +0000 (UTC)
+Date: Mon, 14 Dec 2026 17:41:47 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+Message-ID: <ax-lrHjPPhcKQ5FT@FCCLS0092175.localdomain>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-11-steven.price@arm.com>
+ <sashiko-outbox-260928@kernel.org>
+ <axqkM0kkCn7dYNfJ@FCCLS0092175.localdomain>
+ <7ac0e7eb-41c2-4699-8a88-9c125390b8cb@arm.com>
+ <axtMARp_JffnfwSk@FCCLS0092175.localdomain>
+ <978a0435-9b68-4b83-b9b1-689b4b508dcd@arm.com>
+ <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
+ <dcf03baf-021b-4d22-9ccb-3b3d4d8c7e45@arm.com>
+ <ax86K7B-ehhL0TgU@FCCLS0092175.localdomain>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -114,84 +96,75 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <axxsURu5RY-REPQq@intel.com>
+In-Reply-To: <ax86K7B-ehhL0TgU@FCCLS0092175.localdomain>
 
-Fri, Dec 11, 2026 at 10:34:09PM +0100, peter.fang@intel.com wrote:
->On Thu, Dec 10, 2026 at 09:38:05AM +0100, Jiri Pirko wrote:
->
->[ ... ]
->
->> >> 
->> >> Fair. I looked researched who reads these values today::
->> >> 
->> >> - Confidential Containers and Kata put the digest of their "initdata"
->> >>   (agent policy and config) into MRCONFIGID, HOST_DATA or the RPV, and
->> >>   the agent in the guest compares what it was handed against it.
->> >> - Azure does the same with the container policy hash in HOST_DATA.
->> >> 
->> >> So on every platform it is one opaque value, 48, 32 or 64 bytes, in
->> >> practice a digest of a document the host passes in.
->> >> 
->> >> The other two TDX values are different. All three are set by the VMM
->> >> at launch, 48 bytes each, but I found no reader in the guest for
->> >> MROWNER and MROWNERCONFIG. MROWNER is checked by verifiers from the
->> >> quote, MROWNERCONFIG by nobody I could find. The same goes for SNP's
->> >> ID block fields.
->> >
->> >Yeah, not sure about SNPs other stuff myself..
->> >
->> >> So I would do this:
->> >> 
->> >> - device-get of the base family gets
->> >> 
->> >>     # What the host set at launch, immutable since.
->> >>     personalization?: binary(1..64)
->> >> 
->> >>   filled from MRCONFIGID here, HOST_DATA and the RPV in the other
->> >>   providers.
->> >
->> >That seems a reasonable place to start.
->> >> - ignore mrowner and mrownerconfig in TDX provider. A verifier has
->> >>   them in the quote.
->> >
->> >It looks to me like the two owner IDs are also intended as
->> >personalization information as well (and nobody used them). Why they
->> >split them formally is mysterious.
->> >
->> >I think Intel should decide here if we concatinate all their values
->> >into a giant field or we expose owner as say personalization_owner
->> >with the two concatenated?
->> >
->> >Though given there doesn't seem to be use of it already maybe it was
->> >just an idea that didn't work out and we can ignore it.
->> >
->> >We need to document the mappings for some of this stuff so admins can
->> >figure out how to use it..
->> 
->> Peter, could you please provide feedback?
->
->Hi Jiri & Jason,
->
->It took me a minute to poke around and do a bit of archaeology on this.
->These 3 fields came from some learning in the SGX era. Some SGX users
->wanted separate identifiers for their environments. For example, in a
->secure container type of use case, MRCONFIGID could identify the runtime
->layer. MROWNERCONFIG would be for the workload running above the runtime
->layer, and MROWNER for the owner of the environment. This was previously
->discussed in a QEMU thread [1].
->
->So in today's context, I think MRCONFIGID is a good starting point for
->the common layer. I think not mixing all 3 of them would be better,
->since they are intended to be used separately. Leaving MROWNERCONFIG and
->MROWNER out for now sounds okay to me.
+On 12/14 09:52, Kohei Enju wrote:
+> [...]
+> > The upshot is I have the below patch. I don't have a good test case to 
+> > trigger the problematic behaviour so it's possible I've still missed 
+> > something, but the logic seems sound to me and it seems to work in the 
+> > happy paths. Let me know if you spot anything or hit further bugs.
+> 
+> Thanks, the following diff looks reasonable to me. I'll test this series
+> again with the diff report whether it fixes the issue for me.
 
-Cool. Thanks!
+Hello,
 
+I tested this series with the diff you proposed, booted Realm VMs
+several times, and I haven't encountered the issue so far. Given that
+the diff itself looks reasonable to me, I think it's okay.
 
->
->Thanks,
->Peter
->
->[1] https://lore.kernel.org/all/31d6dbc1-f453-4cef-ab08-4813f4e0ff92@intel.com/
+Thanks,
+Kohei
+
+> 
+> Thanks,
+> Kohei
+> 
+> > 
+> > Thanks,
+> > Steve
+> > 
+> > ---8<----
+> > diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+> > index 9851ae67e4a2..a0d14441e092 100644
+> > --- a/arch/arm64/kvm/rmi.c
+> > +++ b/arch/arm64/kvm/rmi.c
+> > @@ -753,11 +753,12 @@ static int realm_map_protected(struct kvm *kvm,
+> >         phys_addr_t phys = __pfn_to_phys(pfn);
+> >         phys_addr_t rd = realm->rd_phys;
+> >         phys_addr_t delegated_phys;
+> > -       phys_addr_t phys_top;
+> >         unsigned long ipa_top;
+> >         unsigned int retries = 0;
+> >         long ret = 0;
+> >  
+> > +       lockdep_assert_held_write(&kvm->mmu_lock);
+> > +
+> >         if (WARN_ON(!IS_ALIGNED(map_size, PAGE_SIZE) ||
+> >                     !IS_ALIGNED(ipa, map_size)))
+> >                 return -EINVAL;
+> > @@ -836,13 +837,15 @@ static int realm_map_protected(struct kvm *kvm,
+> >  
+> >  err_undelegate:
+> >         /*
+> > -        * Keep completed mappings: unmapping them would destroy their RIPAS.
+> > -        * A range which cannot be undelegated remains owned by the RMM.
+> > +        * Only release unmapped granules covered by delegation progress.
+> > +        * mmu_lock excludes other mappings until cleanup completes. If a
+> > +        * previous fault already mapped the granule, delegation made no
+> > +        * progress and there is nothing to undelegate.
+> >          */
+> > -       phys_top = phys + ipa_top - ipa;
+> > -       if (WARN_ON(rmi_undelegate_range(phys, phys_top - phys))) {
+> > +       if (phys < delegated_phys &&
+> > +           WARN_ON(rmi_undelegate_range(phys, delegated_phys - phys))) {
+> >                 /* Progress is unknown, so pin the whole range. */
+> > -               for (; phys < phys_top; phys += PAGE_SIZE)
+> > +               for (; phys < delegated_phys; phys += PAGE_SIZE)
+> >                         get_page(phys_to_page(phys));
+> >         }
+> >         return ret < 0 ? ret : -ENXIO;
+> > 
