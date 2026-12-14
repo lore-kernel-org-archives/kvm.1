@@ -1,69 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275668;
-	b=b2cX+U8VM/8JqU8FRNto/4/0pXdU6PYTJbv9Cj+69IWr1J0RP+wQMIo/HGtY0XL5TiCe
-	 HGdZn7KVosaoAuBP1Mw3emRWB2cnnA8Keda0Pj4LTVVd4gdzOS378GRxeDA9xoD1NIpYm
-	 fZEFDB6Ur4SalmO0O1pnflahOxO/mDgOJNUjvrKZnW6hrbq12al191D/z7NbGrYMjhUwS
-	 QT6mM4iL7Ze5n4VbGLXPJIyOeGEIpMBeWAOZWnccIfCqhxnjTHfSI0+otxAuRdoCvV5Ju
-	 aDMAqCZZBNBK5+ZhX8advUM6CHAp5rbQgukutN6+uyedfBCmWBLWqFJjgfHnlq6jtbA==
+	t=1797275691;
+	b=cu+D38WqHGYV/UA6o7gj/+jNxZ61Clc7NEwmp6Ba37y+xPVH6iIZ0Xs3aOSWkTXcQkLT
+	 vCzj51VFs0FAvyle40RuQkCvLj4/xc5ww5A1L4sQTVqrdUvrhfgsDH5Amk7WZQplBkim9
+	 4jCG4QjmmWATjNTdjmIDtGMiL6sesZ4I82rsbc07LkmKLoQqgHESyZrSLrxXumybNbOC2
+	 1FM6nvtFW4K7tprUmU3ZacJNSlAMYCEmz5lIDa0C4FPTv+d7aE2HhM/ZUzNObjMw2Qr+C
+	 iu34rPz43efHgJK0zHznmT5QvrzKqgCBPZqGqAil8C8A2OaUwolf1A6uCOP75Pj/hMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275668;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2iH4SMLS5oR3iX7WOlfqxf5RxbNl3o1axeWA60zN6Dc=;
-	b=ZrEDrBkz8UQ+QbVJHC6FBYofZVsj8zpaGzDgRPCGlwq4v32MV4S1snfA9yL+9uQ7ovwI
-	 PW+sH7QC6wqY0utcNZmuw+z7iRGKG61NoEiEG90Qq/0L0A6hSOOxXzb+7lSn9NuaTAv+U
-	 Aw88SnsGDWQBsK1cKk3YiuboykyeVdWfit/B2x2OF6/fu099fwwxcpfxeP41/qLr1meVl
-	 lHq7X4i5Q2GoUb0ugNG+Na6YwySzyP+448lCgmeKJgk+A5d+MpxQHzVnuZ6GHmEWxfTWl
-	 FPnk1gTorNtLaJMPOspwW2q0W1Iv38pNR5JIk0kvw/JXGfXHy8v0GTqC7Ua5LSKE93g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275691;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=I2Qg8nbhFBe7/I72/Up/4CY+8exoZTUSK8lL40lrNBQ=;
+	b=Wjv1s+2+7a5eSAIEYJAStzt9O5FD7GJpgHgSp+F7l00dMhHLYD9sh/NZQJ4XKyE2WkoP
+	 ck0KPXtHxd5cqpjyfkTOG0fJvCXZ68Z/HlgSkTo97fYLOHRnEh2svdZH7JGn6ZxhOsaPu
+	 D5fRwZW7nENE1LJXBd3a0wWFSI1FTGgLeBKSk2lWqoZDnPyLo0cxyAYUbZkpLiZNjK0MT
+	 QmqPofTvv8I06/4NqhzrzwBSpJWXbIP89hY8epHCCZ038rESHXHKEzNA35DEJuwXWZwzK
+	 /DPEm9aqLRqazj+61WUs6PSdbaDbiCCvtP3eqVd0FpygCnoM473zxgnoMd1kr2a9g4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VY2Ie4dR;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF094606A31F;
-	Mon, 14 Dec 2026 19:14:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF094606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=seO5veTs;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5FB2606A31D;
+	Mon, 14 Dec 2026 19:14:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5FB2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VY2Ie4dR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797275668; x=1828811668;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=2iH4SMLS5oR3iX7WOlfqxf5RxbNl3o1axeWA60zN6Dc=;
-  b=VY2Ie4dRvf9mePsTuwZh3t7p9y8RYV7Rj9ssytIQZYKOvogzz0l3bH+V
-   kv4Ijq7hs93zmAZ4nVgddG5d0DOpQSS+jyBtKpPM9X8k0OAAi3q8wOUau
-   wNrCPI5+IFASr/0949bqOVOPcm2rOvvlPuY28uMo6agbXkfbo5dl1Myjz
-   UcF+J8eLuiOjSTVlgtjKw0AEMcXN3OFIL32Eus8+lMWKpsao+AniT0pBu
-   CrbrAQWM2i0GwlzvXZfKqxs2BtqoEuQ1t4l7BFO7gmRBuNyiS4O9ETpse
-   iFuDZn0cedGK7imDbKvVn13FEiS+DGdeWS7v/1GGiAnotCkDB87jSloF+
-   A==;
-X-CSE-ConnectionGUID: zQTs23fRT2u6bH2WwuJsVg==
-X-CSE-MsgGUID: 6+oR6eU6Rai3ziD8Pu+4UA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6188703"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6188703"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:27 -0800
-X-CSE-ConnectionGUID: mjEvHTsjS4CFAcMaswg33Q==
-X-CSE-MsgGUID: 22gIzHdASMKJYwM9la5eLQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="16651709"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.235]) ([10.125.109.235])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 11:14:24 -0800
-Message-ID: <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
-Date: Mon, 14 Dec 2026 11:14:23 -0800
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=seO5veTs
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CCFEC1476;
+	Mon, 14 Dec 2026 11:14:45 -0800 (PST)
+Received: from [10.57.35.112] (unknown [10.57.35.112])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D7F863F632;
+	Mon, 14 Dec 2026 11:14:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797275688; bh=hpzHrLE3TJtfTVu1nX3BpXtGmkYXhbPAwDWo2AA+o+w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=seO5veTs3Aa3A9l9+r+4as4nB8qU/MGgDPVKaT3qpo7S7H6KWUP1zL4NU5+fwbUX4
+	 FRXiwqyAMXycLIIr/4/53CwejpvIBqrlayA609/PhsZSuMzECflD7giBiowse7HIX2
+	 Dgrenll2mPOBXH1kYoZqtXA7kGNxIbyJb/GK8Blc=
+Message-ID: <0d775e01-43fc-412b-ad35-43a6a8267301@arm.com>
+Date: Mon, 14 Dec 2026 19:14:43 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -74,82 +54,70 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
- stack setup
-To: Lu Baolu <baolu.lu@linux.intel.com>, iommu@lists.linux.dev,
- x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Kevin Tian <kevin.tian@intel.com>,
- Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
- <rick.p.edgecombe@intel.com>, yilun.xu@linux.intel.com,
- xiaoyao.li@intel.com, Chao Gao <chao.gao@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>, linux-kernel@vger.kernel.org,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-4-baolu.lu@linux.intel.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261212035940.504658-4-baolu.lu@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations
+Content-Language: en-GB
+To: Steven Price <steven.price@arm.com>, Fuad Tabba <fuad.tabba@linux.dev>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-coco@lists.linux.dev, Catalin Marinas <catalin.marinas@arm.com>,
+ Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>,
+ Oliver Upton <oliver.upton@linux.dev>, James Morse <james.morse@arm.com>,
+ Zenghui Yu <yuzenghui@huawei.com>, Joey Gouly <joey.gouly@arm.com>,
+ Alexandru Elisei <alexandru.elisei@arm.com>,
+ Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-12-steven.price@arm.com>
+ <20261214085807.3421539-1-fuad.tabba@linux.dev>
+ <021eb1ea-12cd-4f55-8706-dad231bd58a0@arm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <021eb1ea-12cd-4f55-8706-dad231bd58a0@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/11/26 19:59, Lu Baolu wrote:
-> +#define TDX_IOMMU_MT_IQ_NR	2
-> +#define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) - TDX_IOMMU_MT_IQ_NR)
-> +
-> +/* IOMMU_MT parameter page for TDH.IOMMU.SETUP (ABI spec Table 3.35). */
-> +struct tdx_iommu_mt_param {
-> +	u64 iq[TDX_IOMMU_MT_IQ_NR];	/* HPA | number of 4K pages */
-> +	u64 mt[TDX_IOMMU_MT_MAX_PAGES];	/* HPA of each metadata page */
-> +};
-> +
-> +static_assert(sizeof(struct tdx_iommu_mt_param) == PAGE_SIZE);
+On 14/12/2026 13:52, Steven Price wrote:
+> On 14/12/2026 08:58, Fuad Tabba wrote:
+>> Hi Steven, Suzuki,
+>>
+>> On Thu, 10 Dec 2026 11:07:21 +0000, Steven Price <steven.price@arm.com> wrote:
+>> [...]
+>>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>> [...]
+>>> @@ -2753,6 +2786,10 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+>>>   	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
+>>>
+>>>   	if (esr_fsc_is_access_flag_fault(esr)) {
+>>> +		if (WARN_ON_ONCE(kvm_vm_is_realm(kvm))) {
+>>> +			ret = -EINVAL;
+>>> +			goto out_unlock;
+>>> +		}
+>>>   		handle_access_fault(vcpu, fault_ipa);
+>>>   		ret = 1;
+>>>   		goto out_unlock;
+>>
+>> Could you check kvm_vm_is_protected(kvm) here instead? Protected guests
+>> in pKVM don't take stage-2 access-flag faults either, and
+>> pkvm_pgtable_stage2_mkyoung() only warns while kvm_handle_guest_abort()
+>> still returns 1.
+> 
+> Ack. I wasn't entirely sure whether pKVM could in theory handle
+> access-flag faults. But I'm happy to change it.
+> 
 
-Wait a sec. Is this just a host "gift" of memory for the TDX module? We
-have an interface for that, no? Why does this need to be yet another one
- but IOMMU specific?
+Please could we keep this as a preparatory patch on its own ?
+
+Cheers
+Suzuki
+
+> Thanks,
+> Steve
+> 
+
