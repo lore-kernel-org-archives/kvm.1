@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256321;
-	b=QiMdsa6B5teLRzY9A4dJuxtT7wz2TUVkcBJyExSVWSNISkNoR5xiIlZowzHPbgb+h+ob
-	 Ih7KG7zsDfw1p6vvAu+dbnoo2cTRNsB6DGNWRMU+c6hNFkIKnCLuzxBAIPAQc5zch47yH
-	 To2s606LBWwIek89C7qiwk8r3cgxBY0e5ZM7mrRe32GklHuFZmccxLuo0lDM2FZCjJ2z3
-	 Huv58XSrwCWgbk6htJkRkIrxZTD8WxP1bXUeYwchIEOqJoNViD4HpfORmokffSmpvbDjB
-	 WHGIGdrLgWuSFStKzgO4PXMYXVCGW25MK+1iNcRrUSL5bcbPQjK9TFizLRPvoIHC2mw==
+	t=1797256330;
+	b=vLA/odAAM13ftvHGX4NZBIt3SS/9Zd6bXwrAL6OSFqP/bhvgSY7dvN8J+axPMOWpzSgl
+	 XVTpIhEeDNeCdKDwqsB3OOLUguDxIj76YznFD6Lmm/eI/pYWybU/6+aZqi+jUPaWHA2rf
+	 mfY+mcJGICN3p+rSaKnKD+DHO+GEtEL+YNfCOZxaQsnb3MGy3qqWd8ZX/l8A6lFBSZe2Y
+	 E2xxBNtNBuY1cuPVkPBB94Xwrq8866j7n8z/B1vc38cv7+K18mBb6QrYSYY70F8tNkqY8
+	 fFCgnRYFwTstunYb9MC3+KAwOjl0rJ/gGYZYDk+0rZUcYC1/uTvew7zH8auh0LRzl2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256330;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=wEHi+gC9+hkBdrJU2toi3vzqZnEfymhdsV4OMp4MihU=;
-	b=zgYD9w6pzrvOGQ7ZfKnXtTdBS8sGW9CTj0r/Y2tgivy9aXs9E4BC5f6Uau3zySE8OWyL
-	 KztdnPpra5lm5ldr1F9dIhvJIuz4yRuMGNtRugpo/xjkc6/Zgf6oOFt/xd5GQvpgmO0zk
-	 UleiCtN4ueOEX9CH6VIzAvyWnL094GwZ4FXMbPlpCgmkkO2OOr66iO/b/0G3jSukHyUWL
-	 lccUBdp/eMsR2i6lJ1fVMvAlGGE1usftd4RPe6kBkasdZ3maw5qMVcToNgfh7ORR5Ytw7
-	 btY3X5gr+2+Ump5WXeX5yoV6T22QBMZSZe8gJbIYgpKyAstfvf5j9u1q7wN36oI+5jA==
+	bh=ivlx0aPe/BqS0pPzjz0sRJDERYf+4qPQPb4Un6UQLys=;
+	b=B2vEbTbT3bf4y1wR/3nrAY9W8TInmd1njz/8Phcn/322OuuZm/oTsm5kBwv+hJNmbTI4
+	 JsW+1lCjxwCAmhP52BTfuGpt7gpU8eGjb2fW1nixRKDg4A8mIBQJ+DAu9qDqNFnSzEGb1
+	 quweApidyT/saGZ54zv3EUP+bM+kHP+O9dZW9DVhNk0zXMC5sdk3wSjDaKM+5vFZ9gwua
+	 Ohor8E9l7unA2KYqBF/vvzHWPL4OkNJKLeY+Yj6GpkM4UTZnan9a3efDpSsEzsfbhTUSN
+	 sZukFULKnuUkBEfjUgdWrnYhq3UK+QgjrEfEU9GQj2F3sNUxzhV1SsFxSxokrXH45Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=g83wPS3t;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N4447fFF;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 51124606A327
-	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 13:52:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51124606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0829606A31D;
+	Mon, 14 Dec 2026 13:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0829606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=g83wPS3t
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N4447fFF
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A7B00143D;
-	Mon, 14 Dec 2026 05:51:57 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5A452143D;
+	Mon, 14 Dec 2026 05:52:06 -0800 (PST)
 Received: from [10.57.34.193] (unknown [10.57.34.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C8CBD3F632;
-	Mon, 14 Dec 2026 05:51:58 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 25B533F9A2;
+	Mon, 14 Dec 2026 05:52:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797256320; bh=P+PXexK1nqalnoWQhBSVXIO/4xuJU+Hw0MHOm1nZAuo=;
+	t=1797256329; bh=BS0qNHYhcxq5RZ4VjRybcnPdxYMvYKk1MjvNbnCHdTA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=g83wPS3tMgw5PNP48asOt4qESyV6qfX/Gea+Er2yM73ZbnziEEiUqsh73ECtcU2qm
-	 7Mbuxp48X+Uowq1UPfa0sYP5mtcLhRmHsFxjtYzdVZkYMxVnWONFDCc88ZYG0aP34m
-	 kNCv6wCfzw5aJ7l6r30EnOifEoXv9zo+K0zF8IOs=
-Message-ID: <b2f2c386-e2c4-45c8-8219-839da82513d5@arm.com>
-Date: Mon, 14 Dec 2026 13:51:57 +0000
+	b=N4447fFFC0A9inZ3C8XybexY5Y/q+gZh6Yi76g/5EnUvbJBrLJBHnbHDngmhqS4X5
+	 c1VaaSfBtzXrtehScSZZc3ZPSgsKPwdAYkHY8FM2EF5keiaW6E0Fi4Qo4hrpEv8/+A
+	 umgBoz/lCRh6uQJ8sdbaojEE1VBdYdqDSUzmOIGI=
+Message-ID: <94091fe5-5c55-463d-9746-256cc7b742ca@arm.com>
+Date: Mon, 14 Dec 2026 13:52:02 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -54,102 +54,85 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
+Subject: Re: [PATCH v7 11/11] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations
 To: Kohei Enju <enju.kohei@fujitsu.com>
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
- sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
- Marc Zyngier <maz@kernel.org>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-11-steven.price@arm.com>
- <sashiko-outbox-260928@kernel.org>
- <axqkM0kkCn7dYNfJ@FCCLS0092175.localdomain>
- <7ac0e7eb-41c2-4699-8a88-9c125390b8cb@arm.com>
- <axtMARp_JffnfwSk@FCCLS0092175.localdomain>
- <978a0435-9b68-4b83-b9b1-689b4b508dcd@arm.com>
- <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
- <dcf03baf-021b-4d22-9ccb-3b3d4d8c7e45@arm.com>
- <ax86K7B-ehhL0TgU@FCCLS0092175.localdomain>
- <ax-lrHjPPhcKQ5FT@FCCLS0092175.localdomain>
+ <20261210110722.31693-12-steven.price@arm.com>
+ <ax9GfB2FzFtkRe9h@FCCLS0092175.localdomain>
 From: Steven Price <steven.price@arm.com>
 Content-Language: en-GB
-In-Reply-To: <ax-lrHjPPhcKQ5FT@FCCLS0092175.localdomain>
+In-Reply-To: <ax9GfB2FzFtkRe9h@FCCLS0092175.localdomain>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 14/12/2026 08:41, Kohei Enju wrote:
-> On 12/14 09:52, Kohei Enju wrote:
->> [...]
->>> The upshot is I have the below patch. I don't have a good test case to 
->>> trigger the problematic behaviour so it's possible I've still missed 
->>> something, but the logic seems sound to me and it seems to work in the 
->>> happy paths. Let me know if you spot anything or hit further bugs.
+On 14/12/2026 01:39, Kohei Enju wrote:
+> On 12/10 11:07, Steven Price wrote:
+>> From: Suzuki K Poulose <suzuki.poulose@arm.com>
 >>
->> Thanks, the following diff looks reasonable to me. I'll test this series
->> again with the diff report whether it fixes the issue for me.
+>> Register the Realm stage-2 MMU operations now that the RMM mapping
+>> and unmapping helpers are available. Route unmapping through the
+>> RMM, and use the Realm-specific fault handler for Realm memory faults.
+>>
+>> The RMM handles TLB invalidation when stage-2 mappings change, so
+>> the host has no separate TLB flush to perform. Realm stage-2 does
+>> not support access flags, including for shared IPAs.
+>>
+>> Realm teardown destroys non-root RTTs through RMI, so the Realm
+>> stage-2 destruction callback frees only the root RTT pages.
+>>
+>> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+>> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 > 
-> Hello,
+> I have a few questions and comments below, but this looks good to me either way.
+> Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
 > 
-> I tested this series with the diff you proposed, booted Realm VMs
-> several times, and I haven't encountered the issue so far. Given that
-> the diff itself looks reasonable to me, I think it's okay.
+>> [...]
+>> @@ -2753,6 +2786,10 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+>>  	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
+>>  
+>>  	if (esr_fsc_is_access_flag_fault(esr)) {
+>> +		if (WARN_ON_ONCE(kvm_vm_is_realm(kvm))) {
+> 
+> How about adding a short comment above the WARN_ON_ONCE() explaining why
+> a stage-2 access flag fault is unexpected for Realms? That detail is
+> already in the commit message, so this might be considered redundant, but
+> it would be helpful for readers.
 
-Great, thanks for testing!
+No that's a good idea - it's a pain having to find a commit message that
+understand the code - much better to have it as a comment as well.
 
-Regards,
+>> +			ret = -EINVAL;
+> 
+> This is very minor, but is there any particular reason to return -EINVAL
+> here? If not, I think -EFAULT would be more consistent with the earlier
+> unsupported FSC handling.
+
+No specific reason. I'll change it to be more consistent.
+
+Thanks,
 Steve
 
-> Thanks,
-> Kohei
-> 
->>
->> Thanks,
->> Kohei
->>
->>>
->>> Thanks,
->>> Steve
->>>
->>> ---8<----
->>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->>> index 9851ae67e4a2..a0d14441e092 100644
->>> --- a/arch/arm64/kvm/rmi.c
->>> +++ b/arch/arm64/kvm/rmi.c
->>> @@ -753,11 +753,12 @@ static int realm_map_protected(struct kvm *kvm,
->>>         phys_addr_t phys = __pfn_to_phys(pfn);
->>>         phys_addr_t rd = realm->rd_phys;
->>>         phys_addr_t delegated_phys;
->>> -       phys_addr_t phys_top;
->>>         unsigned long ipa_top;
->>>         unsigned int retries = 0;
->>>         long ret = 0;
->>>  
->>> +       lockdep_assert_held_write(&kvm->mmu_lock);
->>> +
->>>         if (WARN_ON(!IS_ALIGNED(map_size, PAGE_SIZE) ||
->>>                     !IS_ALIGNED(ipa, map_size)))
->>>                 return -EINVAL;
->>> @@ -836,13 +837,15 @@ static int realm_map_protected(struct kvm *kvm,
->>>  
->>>  err_undelegate:
->>>         /*
->>> -        * Keep completed mappings: unmapping them would destroy their RIPAS.
->>> -        * A range which cannot be undelegated remains owned by the RMM.
->>> +        * Only release unmapped granules covered by delegation progress.
->>> +        * mmu_lock excludes other mappings until cleanup completes. If a
->>> +        * previous fault already mapped the granule, delegation made no
->>> +        * progress and there is nothing to undelegate.
->>>          */
->>> -       phys_top = phys + ipa_top - ipa;
->>> -       if (WARN_ON(rmi_undelegate_range(phys, phys_top - phys))) {
->>> +       if (phys < delegated_phys &&
->>> +           WARN_ON(rmi_undelegate_range(phys, delegated_phys - phys))) {
->>>                 /* Progress is unknown, so pin the whole range. */
->>> -               for (; phys < phys_top; phys += PAGE_SIZE)
->>> +               for (; phys < delegated_phys; phys += PAGE_SIZE)
->>>                         get_page(phys_to_page(phys));
->>>         }
->>>         return ret < 0 ? ret : -ENXIO;
->>>
+>> +			goto out_unlock;
+>> +		}
+>>  		handle_access_fault(vcpu, fault_ipa);
+>>  		ret = 1;
+>>  		goto out_unlock;
 
