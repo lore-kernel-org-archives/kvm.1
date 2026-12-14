@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797212579;
-	b=vJiCVRwTmROUxGqfgBmo/Ug13O5TkjdfE2Br3pTfkH5J6FRcRZ/OI0cxFPdtidM0lRLF
-	 lOOYQXXlhfhqOANejKfrWoobxqWszfRljaoE5jL0zkhreL04hiD5UD0qMM41t10YZwk5Z
-	 si976L7XzGenzP8hCdmf/Y0Wp/FTrem9UsHtRJaqOzYrxPBhnfXsycXtMa1kWlPiI1wwH
-	 XErSSy3k3bzSJHrIQzZquYeDzrRvAertfu2YmvQj99a5i+wa+sjJwOy7Ia4y6qahH3Qny
-	 lLPbHAKyl6X9ONDXCRrlEGyzaEuobvWfTD0yGLfH028IltPS31JI5fQ8urHw4XZIUFA==
+	t=1797212637;
+	b=y/EDMYnmYVWYuZOMPjoBs//cgNU+nTmKirZ3XSJdxe783ZOg/L8P1E0WZKlr+ulGx2yZ
+	 uxocFCxqjMPQhNtLeY/7Cgo7nFgYuxt402PVmkKrJXvyhSjdXUOZMTt9t8fbDffn7dKIj
+	 /3kDoeLVXd8Q6oO088KKM6sRKrPzvHhu6vDP/1HvYa9+JMbFdbQcaUE/pxBfqIuBPL1fR
+	 iP3BIvnFtMEzg4Ktm1gcqvJgAefMfJU2Rf5MQDoK3iL3gN7kvXAQv5T9bnPeQ2g40V3nU
+	 aJJaeY7EaJmNlv5tqwWi1x+uQQn0zzZ5kYuUJ+xzlWXx/N7Ahtm+lnI18++xrq+iDlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797212579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797212637;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Kv1L7Y4W4T5ts6i576I8eDPfi/q4QYzBFYUSLtds94c=;
-	b=qGOe4Kmig+kC8HbOrCBVHZDQZGV8Ko60NWNXi7k5/2giiEB56nVEEqo/BrxAsLs5WG/H
-	 w1koz6J0fF1cbjH1eZ5mOlhtBAcIF1PI9ksp7DJNKNY8RSeFHv8gf/L96Szhhn1tm8cJB
-	 owSDFymlmySXd9+z4lNy7TPs1Wi1mlzgGZztl28dJHEbVKyTT1C41pemcNpHj8dAZ8P97
-	 APCllWchOKNjsTr27MnwYmwsABW1jJR5DCIh/5p7okIFCkYcDn63rGDf9oF/j3hUKalnS
-	 KomgXmrKPQztzKNusoss9sD5Sx/gcLrSRpJGMAc1OUR8BNQ0w2mG2cIFKJxI1a59Wrg==
+	bh=lwYaFHlKpY305R/pjdvi7wHPvwS7N1dSXX71iESXb1Q=;
+	b=iVDQAkFckXJDm4rscX/PmQ5W5GsmKVs7QOUx/OLLO/bik9dkhtoPkl2JjKqPnpydypTZ
+	 iA56gknR+pfRaqQWdgqX5witJMBS/JuFXwuo3QrYNRd1d8R5YxVHHhmb46OWTQ598pdGi
+	 PlnogPkkOCgPOT/tg78gyaHgOgDG2A9g7lWLd40AVT4xfzipBiGTEPIEw/yM+fmr9AI5Y
+	 17B7cviTncFH3l1YYcPPx63pORFWsKIqUWY7rhG5cP1ATgr2vm4SU+sUHyOUFp4AKyKXK
+	 iDPsxxQPhrdUrdXBqi+6EGeh4tIDKfdqSYAJXO9hHoSANecVZdxSZY+Vy1pmZodaywA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvaL0CfS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBGHGGjN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2005606A31D
-	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 01:42:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B972D606A31D
+	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 01:43:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvaL0CfS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 492C21F00936;
-	Mon, 14 Dec 2026 01:42:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBGHGGjN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FC3B1F01563;
+	Mon, 14 Dec 2026 01:43:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797212579;
-	bh=Kv1L7Y4W4T5ts6i576I8eDPfi/q4QYzBFYUSLtds94c=;
+	s=k20260515; t=1797212637;
+	bh=lwYaFHlKpY305R/pjdvi7wHPvwS7N1dSXX71iESXb1Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QvaL0CfSHOPBFdSYDpF4KMDjOLUXZxrKgiWM8H9bJ5UKNM9oO1rLCxsdGBKBjwi5x
-	 2K+8BLKF9cc+pAYlK95LQPETx5nR29hHrfsA0elVrS8RyjtSlGJn2CxkP2oVROU+xk
-	 Dvpi9NnP4PgT5UxVGBC3xANeZWJRnZm8Vj21RuC8R69XRtm4Cg/EnVTwfOZXXROzmM
-	 OLONWjvQZMqMpk7ESoUhMlwva9OypIDwno2C8TdESeUXzz1Wq6mwZ/IvxUcfxtVRX0
-	 IpD05UmYot9lw+D7DtnzcEAc7CjU4dQkR5hq2BO+LHyeHyS/BVdrsq6q82CAX9ak1+
-	 XU3lmOQzRmp9A==
-Message-ID: <sashiko-outbox-267606@kernel.org>
+	b=cBGHGGjNg8rK+oxoYokMZVTzcU6T5vVPXZ2jJaEo4cx1qixp6SnAEUrlqWgb9eOr3
+	 q65RxUwvwPPNC2pOZIBGzl3hG0D4N7mCYt2XA7Sg69T8b/4WlqSst5V6DbQKNApJY4
+	 1Zlq6tqrNS/5KaSHtrl0pbo9ZRCekajoqLp7pHOsE3APJd6W8gbXSotsRgl61bwQRN
+	 ZBSqdunZE8U3IxRhlZo5lHMQIxKN5gd180vM9Cd8hPIx2RQp3nSzz7ovr4xrqNtMqe
+	 pM6Wc3P07rpJk36C3TKd/c17JzQuE5mvzOwFz840++ms69yHJJZr8OdujE42i172YY
+	 D7bwHs34jyBOg==
+Message-ID: <sashiko-outbox-267611@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 18/18] iommufd/selftest: Add test to verify iommufd
- preservation
+Subject: Re: [PATCH v9 13/18] iommu: Restore and reattach preserved domains
+ to devices
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Samiullah Khawaja" <skhawaja@google.com>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261214011648.1324877-19-skhawaja@google.com>
+In-Reply-To: <20261214011648.1324877-14-skhawaja@google.com>
 References: <20261214011648.1324877-1-skhawaja@google.com>
- <20261214011648.1324877-19-skhawaja@google.com>
+ <20261214011648.1324877-14-skhawaja@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,131 +61,161 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 01:42:58 +0000
+Date: Mon, 14 Dec 2026 01:43:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] iommufd: iommufd_hw_pagetable_detach() races with
-  liveupdate_reboot()
-- [Low] iommufd/selftest: preserve dev ioctl races with
-  liveupdate_reboot()
+- [Medium] iommu: bus_iommu_probe() failure bypasses restored-device
+  panic guard
+- [Medium] iommu: iommu_init_device() error path bypasses
+  restored-device panic guard
+- [Medium] iommu: synchronous pt restore under flb_obj->lock causes
+  per-page reserve storm
+- [Low] iommu: O(N * M) linear scan in iommu_init_device_restored_data()
+  on PCI probe
 --
 
-commit 84adbf3cb8cc7ad11e3da954f00ff88385a00fb8
+commit 06e5489d815f2e827c060a08f5bab841424fe66f
 Author: Samiullah Khawaja <skhawaja@google.com>
 
-iommufd/selftest: Add test to verify iommufd preservation
+iommu: Restore and reattach preserved domains to devices
 
-This patch adds a kexec selftest for iommufd live update preservation,
-along with a new IOMMU_TEST_OP_LIVEUPDATE_PRESERVE_DEV selftest op and an
-internal __iommufd_device_preserve() helper.
+This commit attaches incoming live-update state to preserved PCI devices
+during IOMMU probing, restores their preserved page-table domains during
+default domain setup, and keeps those domains attached across resets and
+device removal.
 
-> diff --git a/drivers/iommu/iommufd/selftest.c b/drivers/iommu/iommufd/sel=
-ftest.c
-> index 8a89b2c1bef2f..bf160f0fda8b5 100644
-> --- a/drivers/iommu/iommufd/selftest.c
-> +++ b/drivers/iommu/iommufd/selftest.c
-> @@ -2117,6 +2117,33 @@ static int iommufd_test_dmabuf_revoke(struct iommu=
-fd_ucmd *ucmd, int fd,
->  	return rc;
->  }
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index b1c9fe854ac94..76d677221d7ec 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
+
+[ ... ]
+
+> @@ -513,6 +515,10 @@ static int iommu_init_device(struct device *dev)
+>  		goto err_free;
+>  	}
 > =20
-> +/*
-> + * Preserve the IOMMU state of a device bound to this iommufd, as a vfio=
- cdev
-> + * preserved in the same live update session would. The iommufd must alr=
-eady
-> + * be preserved, so the HWPT of the device is preserved.
-> + */
-> +static int iommufd_test_liveupdate_preserve_dev(struct iommufd_ucmd *ucm=
-d,
-> +						u32 dev_id)
-> +{
 > +#ifdef CONFIG_IOMMU_LIVEUPDATE
-> +	struct iommufd_device *idev;
-> +	int rc;
-> +
-> +	idev =3D iommufd_get_device(ucmd, dev_id);
-> +	if (IS_ERR(idev))
-> +		return PTR_ERR(idev);
-> +
-> +	mutex_lock(&ucmd->ictx->liveupdate_mutex);
-> +	rc =3D __iommufd_device_preserve(idev, 0);
-> +	mutex_unlock(&ucmd->ictx->liveupdate_mutex);
-> +
-> +	iommufd_put_object(ucmd->ictx, &idev->obj);
-> +	return rc;
-> +#else
-> +	return -EOPNOTSUPP;
+> +	iommu_init_device_restored_data(dev);
 > +#endif
-> +}
+> +
+>  	iommu_dev =3D ops->probe_device(dev);
+>  	if (IS_ERR(iommu_dev)) {
+>  		ret =3D PTR_ERR(iommu_dev);
 
 [Severity: Medium]
-Now that a device can be preserved from userspace, can
-iommufd_hw_pagetable_detach() race with liveupdate_reboot() on a preserved
-device?
+Can an error in ops->probe_device(), iommu_device_link(), or
+ops->device_group() bypass the restored-device panic guard?
 
-kernel_kexec() invokes liveupdate_reboot() without freezing userspace.
-Meanwhile, a concurrent VFIO_DEVICE_DETACH_IOMMUFD_PT or VFIO cdev close
-reaches iommufd_hw_pagetable_detach() -> iommufd_device_unpreserve_locked()
-(added in commit "iommufd: Add APIs to preserve/unpreserve a vfio cdev")
-while holding only igroup->lock, with no serialization against
-luo_session_serialize_rwsem or liveupdate_reboot().
+If any of those fail after iommu_init_device_restored_data() attaches
+restored state, iommu_init_device() frees dev->iommu and returns an error,
+causing __iommu_probe_device() to exit before reaching the panic() at
+err_put_group.  In iommu_bus_notifier() (and for -ENODEV in
+probe_iommu_group()), that error is swallowed, leaving the restored device
+live with dev->iommu_group =3D=3D NULL so iommu_device_use_default_domain()
+returns 0 and allows any driver to bind while preserved DMA is active.
 
-CPU0 (kexec)                      CPU1 (userspace)
-kernel_kexec()                    VFIO_DEVICE_DETACH_IOMMUFD_PT
-  liveupdate_reboot()               ... -> iommufd_hw_pagetable_detach()
-    luo_session_serialize()           mutex_lock(&igroup->lock)
-                                      iommufd_device_unpreserve_locked()
-                                        iommu_unpreserve_device()
-                                          liveupdate_flb_get_outgoing()
-    luo_flb_serialize()
-      refcount_read(
-        &outgoing.count)          <-- serializes transient +1 refcount
-                                          ops->unpreserve_device()
-                                          liveupdate_flb_put_outgoing()
+[ ... ]
 
-luo_flb_serialize() reads private->outgoing.count without holding
-private->outgoing.lock or flb_obj->lock, so it can serialize the transient
-reference into fh->ser[i].count.  In the new kernel, incoming.count then
-never drops to zero, permanently leaking the incoming iommu_flb object,
-its preserved KHO memory, and its module reference.
+> @@ -723,6 +768,9 @@ static int __iommu_probe_device(struct device *dev, s=
+truct list_head *group_list
+>  err_free_gdev:
+>  	__iommu_group_free_device(group, gdev);
+>  err_put_group:
+> +	/* Without a group, any driver could bind to a restored device */
+> +	if (dev_iommu_restored_state(dev))
+> +		panic("%s: failed to probe restored device\n", dev_name(dev));
+>  	iommu_deinit_device(dev);
+>  	mutex_unlock(&group->mutex);
+>  	iommu_group_put(group);
 
-Concurrent iommu_unpreserve_device() and hardware domain detach can also
-unpreserve KHO page tables and mark serialized IOMMU metadata as deleted
-during kernel_restart_prepare(), handing torn or unpreserved IOMMU state
-across kexec.
+[Severity: Medium]
+Does this panic guard cover deferred default-domain setup failures in
+bus_iommu_probe()?
+
+During boot-time iommu_device_register() -> bus_iommu_probe(),
+probe_iommu_group() passes a non-NULL group_list to __iommu_probe_device(),
+so iommu_setup_default_domain() runs later in bus_iommu_probe().  If
+iommu_setup_default_domain() fails before reaching
+__iommu_group_restored_device() (for example -ENOMEM in
+iommu_group_alloc_default_domain() or iommu_get_dma_cookie()),
+bus_iommu_probe() returns immediately without panicking or unlinking
+remaining groups from its stack group_list.
+
+iommu_device_register() then calls iommu_device_unregister(), stripping
+restored devices of their IOMMU groups so drivers can bind while preserved
+DMA is active, or on a multi-IOMMU system where an unpreserved IOMMU
+registers first, leaving restored devices on another IOMMU with
+dev->iommu_group set, no restored domain attached, and dangling
+group->entry pointers.
+
+[ ... ]
+
+> diff --git a/drivers/iommu/liveupdate.c b/drivers/iommu/liveupdate.c
+> index 22a42f5abe96d..df14c5ab7af67 100644
+> --- a/drivers/iommu/liveupdate.c
+> +++ b/drivers/iommu/liveupdate.c
+> @@ -680,3 +680,119 @@ void iommu_unpreserve_device(struct device *dev)
+
+[ ... ]
+
+> +void iommu_init_device_restored_data(struct device *dev)
+> +{
+> +	struct iommu_device_ser *device_ser;
+> +	struct iommu_flb_obj *flb_obj;
+> +	struct kho_block_set_it it;
+> +	int ret;
+> +
+> +	if (!dev_is_pci(dev))
+> +		return;
+> +
+> +	ret =3D iommu_liveupdate_flb_get_incoming(&flb_obj);
+> +	if (ret)
+> +		return;
+> +
+> +	mutex_lock(&flb_obj->lock);
+> +	iommu_ser_set_for_each(&flb_obj->device_set, it, device_ser) {
+> +		if (match_device_ser(device_ser, to_pci_dev(dev))) {
 
 [Severity: Low]
-Can iommufd_test_liveupdate_preserve_dev() itself race with
-liveupdate_reboot() and kexec shutdown?
+Does this linear scan over flb_obj->device_set scale quadratically on hosts
+with many PCI devices and preserved entries?
 
-Normal iommufd_device_preserve() runs from a liveupdate session preserve
-callback while luo_session_ioctl() holds luo_session_serialize_rwsem for
-read.  This selftest op is invoked directly via IOMMU_TEST_CMD and holds
-only ictx->liveupdate_mutex and igroup->lock, while iommufd_ser_file_ops
-has no .freeze callback to synchronize on ictx->liveupdate_mutex during
-liveupdate_reboot().
+iommu_init_device() calls iommu_init_device_restored_data() for every PCI
+device probed during bus_iommu_probe() and on later PCI/SR-IOV hotplug,
+scanning every entry in device_set (including IOMMU_SER_FLAG_DELETED
+tombstones) under flb_obj->lock.  For N PCI devices and M serialized
+entries, boot probing takes O(N * M) time, and because the incoming FLB
+session never finishes, every subsequent VF or PCI probe keeps paying the
+O(M) scan; indexing the incoming device_set once at retrieve time (for
+example in a hash table or xarray keyed by domain and devid) would make
+lookups O(1).
 
-CPU0 (kexec)                      CPU1 (userspace)
-kernel_kexec()                    ioctl(IOMMU_TEST_CMD)
-  liveupdate_reboot()               iommufd_test_liveupdate_preserve_dev()
-    luo_session_serialize()           __iommufd_device_preserve()
-                                        iommu_preserve_device()
-                                          liveupdate_flb_get_outgoing()
-    luo_flb_serialize()
-      refcount_read(
-        &outgoing.count)          <-- serializes transient +1 refcount
-                                          iommu_ser_set_alloc()
-  machine_shutdown()              <-- halts CPU1 mid-mutation
+[ ... ]
 
-If luo_flb_serialize() overlaps with iommu_preserve_device(), it captures
-the transient +1 reference on iommu_flb and leaks the incoming
-iommu_flb_obj and its KHO folios in the new kernel because
-iommu_liveupdate_flb_finish() never runs.  If machine_shutdown() halts
-CPU1 mid-mutation, the new kernel can also receive partially initialized
-iommu_device_ser or iommu_hw_ser entries in KHO memory.
+> +	ret =3D pt->ops->restore(pt, domain_ser);
+> +	if (ret) {
+> +		iommu_domain_free(domain);
+> +		domain =3D ERR_PTR(ret);
+> +		goto out;
+> +	}
+
+[Severity: Medium]
+Can calling pt->ops->restore() synchronously under flb_obj->lock cause a
+per-page lowmem-reserve recalculation storm and soft lockup on large
+preserved page tables?
+
+pt->ops->restore() walks the entire page-table hierarchy without
+cond_resched() and calls iommu_restore_pages() for each individual
+page-table page, which runs kho_restore_folio() -> kho_restore_page() ->
+adjust_managed_page_count() -> setup_per_zone_lowmem_reserve() ->
+calculate_totalreserve_pages() across all online NUMA nodes and zones on
+every page.  For a large-memory VM with 4 KiB mappings (hundreds of
+thousands of page-table pages), this amplifies kexec blackout latency,
+holds flb_obj->lock and group->mutex throughout the walk, and risks soft
+lockups or RCU stalls on non-preemptible kernels.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214011648.1324=
-877-1-skhawaja@google.com?part=3D18
+877-1-skhawaja@google.com?part=3D13
