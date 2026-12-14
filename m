@@ -1,63 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266036;
-	b=wWKzTdDt2ASPaRDetFXdQudFWDjeGlgblIkRgLLgieh8wtIRvWmWwAe4mu/+AblU+rGm
-	 dudVDaaz6SMK1v+ARl9MzMxM9JoU+UOjm9+LZGcw1UNL9XV0+K1jqobInhK867KYHxf4P
-	 n+s2aIGqf64xIGv4w8uxhMV5SlQZ9Uu3RF99MmCoZzbabYmaGui0hpulCjxupE1Wg0oeO
-	 PAqNth5YZzjDIopa9M/6N/kpH7hdvozAr5sMxu8nrEBeNyPkVSAQFrN3U5t3KPn51X/nZ
-	 O4fLXY3aNRw5CVyee1v+5kMzZJ6BSD1VbvMeTL6+MgmHV4AXZ1a2A3e9qisoxHrg/zw==
+	t=1797266498;
+	b=1CnCOupjiG8N4OeML+yJXftOLdKUMyZQBMmXasz5BniAMQnvhiKDkwKJCrdis3ksyo1C
+	 p+HCRpGD1twRCQFP6ebJsMAvwQttwTo0gnnKqyyx1ppPJwLkQmWQor/iG+X0eIX09jMUR
+	 K8iTf6y9zNEw4B3ht43nTPEa/wD+Hf56C8rFwfRo63e3uKmIBGSS97XxgLtjuuJNmge+z
+	 o0MWFR3dYgAidAXORA2xDnmM94fRkH7MbN35JmzTDuK8ClsOQhl4yIjlIMeQZdppFj7ZM
+	 q1meUg443hKSJZQh5MC1mF8e1kSndh9jOetD5YZO4GPZ3f3N4y4BfwSVNEFocscr6vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266498;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=a0AzoGRg+gBKAz76DSxqg6tkHjAapyTNQmiriIa6W7Q=;
-	b=dB5vMYrZLi56s3d2YX76Rl6v/RmJ32xL3ttjDj4o46V91KfuEUiHd4TwdbR8OwFIrhoF
-	 Jr2pLL1glDPvjrDODo000wNujAaQyN6irWBCN7KixmAwihtPtW8r7N139H6i3dSt/9W32
-	 9gOKKznjhAOP53RrF3ZCzwNYzl9hyk/u1nGb1U3iOKLfDXlQ8UXhnAlrgtiJ+pLOmXJ3y
-	 l4RyX8Vky5u0mXvoeaEqNOU8a9Rrbye3Y3UtBmtoLhDA/Gvv0Rwu9pMDloXFZslf164CS
-	 VMQvNLlFpCRA9lAu9E3qMnroGpKZsHYInyLtcRE4IQWmnVszFhCdyXNXRIe97pI+KvA==
+	bh=JsGw0DTIRbXASDOPlFRzcxooE3qUeAtYedirewLrsVI=;
+	b=QXrYK/0Iq5rpvzpS195g+jtt75hS8+4lu/zhC4ZYr4QKJkieFZBlXOCap/wZp25E68Iz
+	 7nqdQbaoqM7E0wJQcyDTi7XthpT9e+wCQGuOcXIZcDGhd+C+KHAS4mGjiGcXsMxX96bjq
+	 qXaFKZa52Ls9qoLzAu9XTRl87lmE4bbMftriebJE09WvNbHJmTbl6vCpqGd0RdJhYjIJ6
+	 jX07JYhO66kjqaZcbRjW+JACqtUAaDyTUj8OBlojmjAxGzilFtM9q0PK2HLvhupntBo9z
+	 9tKKS+VpaZJAd/CorK31miuIs4XyLVyvs+S0R07qiav4XuIeRtidWSuo273Z4TDaRqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F61k1cT9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dn0Am1dv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22B5606A32E;
-	Mon, 14 Dec 2026 16:33:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04005606A327;
+	Mon, 14 Dec 2026 16:41:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F61k1cT9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2070E1F01564;
-	Mon, 14 Dec 2026 16:33:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dn0Am1dv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDD8D1F01564;
+	Mon, 14 Dec 2026 16:41:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266036;
-	bh=a0AzoGRg+gBKAz76DSxqg6tkHjAapyTNQmiriIa6W7Q=;
+	s=k20260515; t=1797266497;
+	bh=JsGw0DTIRbXASDOPlFRzcxooE3qUeAtYedirewLrsVI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F61k1cT94bf4W19yotE4cQyrbs/u0PZ36tWgZd87MmUOdA3NDX86w0XOcdbU9Bq/I
-	 MkUtOc3yrkb4yjL22oM+ix2MwpuCDA/8/OKZu27tB5/+AD2l4rfLEyvv7zR3pUdLun
-	 IqljziFM8nRDKqSNoehdwLTyEdUJsFbk+ZXB1eIAgfbary9wFWesLW6aAiTgJkKaOc
-	 CsoeaNo+66nvc2kQUKrcBLWVo2vicHzADLqCdXSRIjyDoKiKPwqhyyZdDvwsHJNcCR
-	 mTM9SL0/V27mGP1jeNf2qumGdp78Nt6zt+7gdzvcrjHnXVWxMLYZQs2ulkQ4N+Kqdu
-	 Mlz3I6+6CebpQ==
-Date: Mon, 14 Dec 2026 10:33:47 -0600
-From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
-To: Kim Phillips <kim.phillips@amd.com>
-Cc: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Nikunj A Dadhania <nikunj@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Michael Roth <michael.roth@amd.com>,
-	Borislav Petkov <borislav.petkov@amd.com>,
-	Borislav Petkov <bp@alien8.de>, Naveen Rao <naveen.rao@amd.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, tglx@kernel.org,
-	mingo@redhat.com, ardb@kernel.org, hpa@zytor.com,
-	linux-kernel@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
-	Nathan Fontenot <nathan.fontenot@amd.com>
-Subject: Re: [PATCH v2 0/3] Subject: [PATCH v2 0/3] x86/sev: Make guest
- termination reasons identifiable
-Message-ID: <ayAaa11ermlSJFFJ@shallyn-amd>
-References: <20261211184243.149740-1-kim.phillips@amd.com>
+	b=dn0Am1dvIJUy07J9QT65BN5YNgNR9McddOEG72Oq9/Xcxiq1lc9mDosvSuqonY5xH
+	 7aQGUwTxvUnt0R45FHhcjbxFXk7xaLs/+ATLCYOOClLwC/jDJGP6nGAw8+Cohlte93
+	 C+fGO/Gys8OsUQY5rxg3weWajmoDdr7TA+sp4cEAOzfNURK0FwTtuQuD4znx3C6Ipd
+	 IykXjox+s+KUSMNMGK5dWsTspQhHoigIOABJe8cYHde5f5o8XmZfUjnOQVOaOGdR2/
+	 ycfzVmo370nH/x+Ftz0dFxE42xqwnwRxPpYwTRwmKnjC5S6L9k7k10Vz66TJRNUFid
+	 skd07YiSDKWcA==
+Date: Mon, 14 Dec 2026 16:41:30 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Wei Lin Chang <WeiLin.Chang@arm.com>, 
+	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, nd <nd@arm.com>, 
+	Joey Gouly <Joey.Gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki Poulose <Suzuki.Poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Catalin Marinas <Catalin.Marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <Mark.Rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
+	Sascha Bischoff <Sascha.Bischoff@arm.com>, Dan Carpenter <dan@pereq.eu>, 
+	Yao Yuan <yaoyuan@linux.alibaba.com>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, 
+	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before
+ first run
+Message-ID: <ayAYgHuVsXnyriMG@gremlin>
+References: <20261206031105.497206-1-justin.he@arm.com>
+ <20261206031105.497206-2-justin.he@arm.com>
+ <oqqh3xwyszpkern4hrpvrl6ydcl2c7sncito4p3c27smv5wvis@547m3aowjrbi>
+ <AS2PR08MB97865C5B146B6474A85C7CD4F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
+ <86jyllwlgf.wl-maz@kernel.org>
+ <AS2PR08MB97864AE538CB541EA839D458F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -69,114 +74,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211184243.149740-1-kim.phillips@amd.com>
+In-Reply-To: <AS2PR08MB97864AE538CB541EA839D458F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
 
-On Fri, Dec 11, 2026 at 12:42:40PM -0600, Kim Phillips wrote:
-> When an SEV-ES/SNP guest dies early, the only thing that reliably escapes
-> the guest is the GHCB MSR termination request: a 4-bit reason set and an
-> 8-bit reason code written to the GHCB MSR before the final VMGEXIT. There
-> is no console, no dmesg and no crash dump to fall back on - in a hosted
-> environment the guest owner often has nothing but that one code to work
-> with.
-> 
-> Today a large fraction of the termination sites in the guest-side SEV code
-> collapse onto a handful of values that say almost nothing about what went
-> wrong:
-> 
->  - Six sites terminate with the generic (SEV_TERM_SET_GEN,
->    GHCB_SEV_ES_GEN_REQ) pair. A #VC the decompressor could not handle, a
->    #VC the running kernel could not handle, a GHCB that could not be set
->    up, and a GHCB protocol negotiation that failed are all reported
->    identically.
-> 
->  - do_vc_no_ghcb(), the MSR-protocol #VC handler used before a GHCB
->    exists, funnels every one of its failure paths through a single label,
->    so a CPUID table lookup failure, a failed hypervisor CPUID fallback and
->    a hypervisor lying about SEV being active are indistinguishable.
-> 
->  - Both find_cc_blob() implementations report GHCB_SNP_UNSUPPORTED when
->    the Confidential Computing blob they found has a bad header magic. That
->    code otherwise means "the hypervisor does not support SNP", so a
->    firmware or bootloader bug inside the guest's own boot chain looks
->    exactly like an unsupported host - and points debugging at the wrong
->    party.
+On Mon, Dec 07, 2026 at 09:57:35AM +0000, Justin He wrote:
+>
+>
+> > -----Original Message-----
+> [...]
+> > > I agree, the split between kvm_running_vcpu and __hyp_running_vcpu on
+> > > VHE isn't graceful. I couldn't find a cleaner option either without
+> > > changing the generic KVM_PRE_FAULT_MEMORY path or breaking userspace
+> > > setup ordering - as you noted, finalizing early can fail and would
+> > > also block configuring ID regs, vGIC, PMU, or SVE after pre-faulting
+> > > and before the first KVM_RUN.
+> >
+> > On the other hand, we have a unique opportunity to avoid the papering
+> > over the issue:
+> >
+> > - pre-faulting is brand new, and we can still break in as much as we
+> >   want (we can even take as long as we want to fix it if I disable it
+> >   upstream right now)
+> >
+> > - injecting an event is not something that makes sense much sense
+> >   without having the state configured. Even if an SError can be
+> >   injected in the non-NV case, an SEA absolutely depends on having
+> >   VBAR and such configured.
+> >
+> > Given that, pre-faulting and event injection before having defined the
+> > state is pretty stupid. So I'd really like to explore what it takes to
+> > get these two suckers to do an early init rather than making
+> > everything else even more fragile.
+> >
+> Agreed. Performing the one-time initialization before vcpu_load() in both
+> ioctls avoids partial loading altogether. It also ensures that
+> KVM_SET_VCPU_EVENTS evaluates exception routing against properly
+> initialized state.
 
-Thanks, fwiw all three of these look good and useful to me.
+OK so I see that this is something of a mess then, right now, ugh. Thanks
+for looking into this.
 
-Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
+So kvm_arch_pre_fault_allowed() already checks kvm_vcpu_initialized() and
+kvm_arch_vcpu_run_pid_change() (which establishes state that we need) runs
+afterwards at first KVM_RUN.
 
-> The cost of fixing this is low: the Linux-specific reason set
-> (SEV_TERM_SET_LINUX) exists precisely so the guest can report codes of its
-> own choosing, and the existing GHCB_TERM_* codes already follow this
-> pattern for more recently added features such as Secure TSC, SVSM and
-> Secure AVIC. These patches extend that convention to the older, more
-> generic sites, except where reason set 0 already names the failure.
-> 
-> Patch 1 replaces the six generic callsites. Five of them move to new
-> Linux-specific codes: GHCB_TERM_VC_FAIL and GHCB_TERM_GHCB_SETUP. The four
-> #VC handling failures deliberately share one code, as they are the same
-> failure class observed at different stages of boot. The sixth, the
-> protocol negotiation failure in setup_ghcb(), moves to the architectural
-> (SEV_TERM_SET_GEN, GHCB_SEV_ES_PROT_UNSUPPORTED) pair instead - reason set
-> 0 already names this failure, sev_enable() in the decompressor reports
-> that pair for a failure of the very same sev_es_negotiate_protocol()
-> helper, and a VMM can decode it without knowing Linux's private reason
-> set.
-> 
-> Patch 2 splits do_vc_no_ghcb()'s failure paths, reusing the existing
-> GHCB_TERM_CPUID and GHCB_TERM_CPUID_HV codes - no new codes needed. The
-> two checks that reject the #VC before any CPUID work is attempted keep
-> reporting GHCB_TERM_VC_FAIL.
-> 
-> Patch 3 adds GHCB_TERM_CC_BLOB for the invalid-blob-magic checks, leaving
-> the sites that genuinely mean "hypervisor does not support SNP",
-> including the CC-blob/SNP-enablement discrepancy check in sme_enable(),
-> on GHCB_SNP_UNSUPPORTED.
-> 
-> There is no functional change for a healthy guest: every modified site
-> already terminated the guest unconditionally, and only the reported reason
-> changes. Hypervisors that decode termination requests will see new codes
-> in the Linux reason set; that set is explicitly reserved for exactly this,
-> so no hypervisor can have been relying on the old values to mean anything
-> specific. The one site that stays in reason set 0 moves from the
-> catch-all GHCB_SEV_ES_GEN_REQ to GHCB_SEV_ES_PROT_UNSUPPORTED, which is
-> the architecturally defined code for that failure.
-> 
-> Changes since v1 [1]:
-> 
->  - Patch 1: drop the new GHCB_TERM_NEGOTIATE code. The protocol
->    negotiation failure in setup_ghcb() now reports the architectural
->    (SEV_TERM_SET_GEN, GHCB_SEV_ES_PROT_UNSUPPORTED) pair, which already
->    names that failure in reason set 0 and is what sev_enable() in the
->    decompressor reports for a failure of the same helper. The series now
->    adds three new Linux-specific codes instead of four.
-> 
->  - Rebased onto current master, which gained GHCB_TERM_VC_NO_GHCB (13) in
->    commit a7505e93b280 ("x86/sev: Handle DR7 accesses in the #VC handler
->    after GHCB teardown"). The new codes are renumbered accordingly:
->    GHCB_TERM_VC_FAIL is 14, GHCB_TERM_GHCB_SETUP is 15 and
->    GHCB_TERM_CC_BLOB is 16. GHCB_TERM_VC_NO_GHCB names the narrower case
->    of a #VC arriving with no GHCB available and an exit code that cannot
->    be handled in that state; that site keeps its own code and is left
->    alone, and patch 1's commit message now says so explicitly.
-> 
-> [1] https://lore.kernel.org/all/20261117223257.748178-1-kim.phillips@amd.com/
-> 
-> 
-> Kim Phillips (3):
->   x86/sev: Report distinct termination reasons for generic requests
->   x86/sev: Report distinct termination reasons in do_vc_no_ghcb()
->   x86/sev: Distinguish CC-blob failures from generic SNP-unsupported
-> 
->  arch/x86/boot/compressed/sev-handle-vc.c |  4 ++--
->  arch/x86/boot/compressed/sev.c           |  2 +-
->  arch/x86/boot/startup/sev-shared.c       | 14 +++++++++-----
->  arch/x86/boot/startup/sev-startup.c      |  2 +-
->  arch/x86/coco/sev/core.c                 |  2 +-
->  arch/x86/coco/sev/vc-handle.c            |  4 ++--
->  arch/x86/include/asm/sev-common.h        |  3 +++
->  7 files changed, 19 insertions(+), 12 deletions(-)
-> 
-> -- 
-> 2.43.0
-> 
+I remember (I think, maybe :P) looking at this when working on the series -
+the concern was that if we do perform the initialisation there on
+pre-fault, that could be out of order for the user who maybe wants to setup
+other stuff (register settings, etc.) _after_ a pre-fault.
+
+OTOH - Marc, am I understanding you correctly that you think that'd be a
+silly thing for the user to do anyway, so it makes sense to do this
+regardless?
+
+I think you'd definitely need to update the documentation to explain that's
+what's happening (in the KVM_PRE_FAULT_MEMORY section of
+Documentation/virt/kvm/api.rst).
+
+I agree that injecting a fault _then_ wanting to change how the VM is
+configured is a pretty braindead thing to try... :)
+
+But for KVM_SET_VCPU_EVENTS, isn't doing something similar there quite
+dangerous? VMMs are presumably running that whenever, and locking the
+configuration at that point could therefore be problematic?
+
+>
+> I'll rework the series along these lines, separating the one-time
+> initialization tracking from vcpu->pid, and send v4 after testing.
+
+Thanks!
+
+>
+> ___
+> Best Regards,
+> Jia He (Justin)
+>
+
+--
+Cheers, Lorenzo
