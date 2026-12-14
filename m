@@ -1,68 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797266498;
-	b=1CnCOupjiG8N4OeML+yJXftOLdKUMyZQBMmXasz5BniAMQnvhiKDkwKJCrdis3ksyo1C
-	 p+HCRpGD1twRCQFP6ebJsMAvwQttwTo0gnnKqyyx1ppPJwLkQmWQor/iG+X0eIX09jMUR
-	 K8iTf6y9zNEw4B3ht43nTPEa/wD+Hf56C8rFwfRo63e3uKmIBGSS97XxgLtjuuJNmge+z
-	 o0MWFR3dYgAidAXORA2xDnmM94fRkH7MbN35JmzTDuK8ClsOQhl4yIjlIMeQZdppFj7ZM
-	 q1meUg443hKSJZQh5MC1mF8e1kSndh9jOetD5YZO4GPZ3f3N4y4BfwSVNEFocscr6vQ==
+	t=1797266757;
+	b=ZjvpntXxsl1ADuoQ1Umtf6fylyYts8rTugFteYigFeDj0qs0a47Wo+60gFB2rEm4A2tO
+	 YwUw8qTqPxybnu3gFz9A/ii6+JoYRTzRfg6106wX9/Z6qCnAfWaan7tfik6jrmKV0giLw
+	 yYcK1mkSfUg/X2CL2b6cJnxR1ujSdY5N4K9CjOhg1wBYnhMRGkkfhhul7uetelPuCoS1H
+	 kTUPzFySF9r5ISEi+mVCNnNxv7Q2v87L48ndU1fS0/Sp5HVMbjPULxVmBBzvSgTK9hht8
+	 hQsdp62sVgx3MXAcmYbuU/ZW1IIamAXxiPzfMCPUTcEFNqXt3AHGpxxXFNy8fK0zDjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797266498;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JsGw0DTIRbXASDOPlFRzcxooE3qUeAtYedirewLrsVI=;
-	b=QXrYK/0Iq5rpvzpS195g+jtt75hS8+4lu/zhC4ZYr4QKJkieFZBlXOCap/wZp25E68Iz
-	 7nqdQbaoqM7E0wJQcyDTi7XthpT9e+wCQGuOcXIZcDGhd+C+KHAS4mGjiGcXsMxX96bjq
-	 qXaFKZa52Ls9qoLzAu9XTRl87lmE4bbMftriebJE09WvNbHJmTbl6vCpqGd0RdJhYjIJ6
-	 jX07JYhO66kjqaZcbRjW+JACqtUAaDyTUj8OBlojmjAxGzilFtM9q0PK2HLvhupntBo9z
-	 9tKKS+VpaZJAd/CorK31miuIs4XyLVyvs+S0R07qiav4XuIeRtidWSuo273Z4TDaRqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266757;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OmjOLpzWN1gFkb9tyOWqGIvZY0Mw09wu+mmoVp2xXXI=;
+	b=Hc/HfW3Is5E1RHJ/jWaiiAPPo22ut4MIHbesLop9EdxTN+WRs9VlA+0x6csXiMlrPo/5
+	 BcWKhNVx06HXazxCLVWNPY+LPjTnL3PqWMwJHTWXuZD50kkJKItcxmMRcD/Jri3DCcGMi
+	 0PC6qDEOe4EO4SfejBGHDVaWXwga0yf/MgRFRrkXFtUgRHDmn3g0eqdcU98LvvC/SeTkR
+	 CgKlzqpp/ORoauWm+UG8nWbYlM2F6nqJD4K1g0LEqMDf2yB5mrbihgVS2xbaAvvJfwOt6
+	 J8lr/GY1GxWQkNm0+KjxIOUlIzD71O6j/94aHb5VBHzUpXbXJdU927mln7PZwZ6NRHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dn0Am1dv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mm+pjqk5;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04005606A327;
-	Mon, 14 Dec 2026 16:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0EC606A682;
+	Mon, 14 Dec 2026 16:45:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F0EC606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dn0Am1dv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDD8D1F01564;
-	Mon, 14 Dec 2026 16:41:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797266497;
-	bh=JsGw0DTIRbXASDOPlFRzcxooE3qUeAtYedirewLrsVI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dn0Am1dvIJUy07J9QT65BN5YNgNR9McddOEG72Oq9/Xcxiq1lc9mDosvSuqonY5xH
-	 7aQGUwTxvUnt0R45FHhcjbxFXk7xaLs/+ATLCYOOClLwC/jDJGP6nGAw8+Cohlte93
-	 C+fGO/Gys8OsUQY5rxg3weWajmoDdr7TA+sp4cEAOzfNURK0FwTtuQuD4znx3C6Ipd
-	 IykXjox+s+KUSMNMGK5dWsTspQhHoigIOABJe8cYHde5f5o8XmZfUjnOQVOaOGdR2/
-	 ycfzVmo370nH/x+Ftz0dFxE42xqwnwRxPpYwTRwmKnjC5S6L9k7k10Vz66TJRNUFid
-	 skd07YiSDKWcA==
-Date: Mon, 14 Dec 2026 16:41:30 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Justin He <Justin.He@arm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Wei Lin Chang <WeiLin.Chang@arm.com>, 
-	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, nd <nd@arm.com>, 
-	Joey Gouly <Joey.Gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki Poulose <Suzuki.Poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <Catalin.Marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <Mark.Rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
-	Sascha Bischoff <Sascha.Bischoff@arm.com>, Dan Carpenter <dan@pereq.eu>, 
-	Yao Yuan <yaoyuan@linux.alibaba.com>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, 
-	"linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH v3 1/2] KVM: arm64: Don't load hardware vCPU state before
- first run
-Message-ID: <ayAYgHuVsXnyriMG@gremlin>
-References: <20261206031105.497206-1-justin.he@arm.com>
- <20261206031105.497206-2-justin.he@arm.com>
- <oqqh3xwyszpkern4hrpvrl6ydcl2c7sncito4p3c27smv5wvis@547m3aowjrbi>
- <AS2PR08MB97865C5B146B6474A85C7CD4F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
- <86jyllwlgf.wl-maz@kernel.org>
- <AS2PR08MB97864AE538CB541EA839D458F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mm+pjqk5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797266755; x=1828802755;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=OmjOLpzWN1gFkb9tyOWqGIvZY0Mw09wu+mmoVp2xXXI=;
+  b=Mm+pjqk5xkeoKZPqUFh1/Qfm5qJu1Emr2KQyIVx+EGD/ov47brTfWPTW
+   GxcNYt7SrX0j71MedbOMp3BLs5oKcJBVfh/qdmy9qLfIxconj5XwwIguC
+   kNXZkUp3eQY1V+QmuTi1EUicGAcjZnagoFdvfI7lGk9MT1VVQ810mX+d3
+   i1XM7WJAGZK+OsdVc71QpgqIjUPo0zc+oUgaF56K1ovYs/jdyUjBxhwsB
+   LkVx+wJKyzh0JDDsnWAZSluWRXz7qw3BUv5I9yl1zXtgNeyNE29nFX4Vf
+   iSDU94huwO2uQK83IWTNMMc/MlGG5I/SvVCa2yT/v/xH9ZE9JZ0CDGieQ
+   g==;
+X-CSE-ConnectionGUID: qdjzhbDLTz20jAib3zNvOA==
+X-CSE-MsgGUID: NKFtEvbaROyu0T10X5mdeA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6201497"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6201497"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 08:45:54 -0800
+X-CSE-ConnectionGUID: QLfcEuuBSpmlbOpKAoFh5w==
+X-CSE-MsgGUID: nl5/3hJNT7W/wp+su3KQAw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="18352395"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.235]) ([10.125.109.235])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 08:45:51 -0800
+Message-ID: <e8e7b827-5a8c-4f87-a119-2a10b1e0afe2@intel.com>
+Date: Mon, 14 Dec 2026 08:45:49 -0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,82 +73,79 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <AS2PR08MB97864AE538CB541EA839D458F7572@AS2PR08MB9786.eurprd08.prod.outlook.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] x86/sev: Report distinct termination reasons in
+ do_vc_no_ghcb()
+To: Kim Phillips <kim.phillips@amd.com>,
+ Sean Christopherson <seanjc@google.com>, Paolo Bonzini
+ <pbonzini@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>,
+ Nikunj A Dadhania <nikunj@amd.com>, Tom Lendacky <thomas.lendacky@amd.com>,
+ Michael Roth <michael.roth@amd.com>,
+ Borislav Petkov <borislav.petkov@amd.com>, Borislav Petkov <bp@alien8.de>,
+ Naveen Rao <naveen.rao@amd.com>, Dave Hansen <dave.hansen@linux.intel.com>,
+ tglx@kernel.org, mingo@redhat.com, ardb@kernel.org, hpa@zytor.com
+Cc: linux-kernel@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+ Nathan Fontenot <nathan.fontenot@amd.com>
+References: <20261211184243.149740-1-kim.phillips@amd.com>
+ <20261211184243.149740-3-kim.phillips@amd.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261211184243.149740-3-kim.phillips@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 09:57:35AM +0000, Justin He wrote:
->
->
-> > -----Original Message-----
-> [...]
-> > > I agree, the split between kvm_running_vcpu and __hyp_running_vcpu on
-> > > VHE isn't graceful. I couldn't find a cleaner option either without
-> > > changing the generic KVM_PRE_FAULT_MEMORY path or breaking userspace
-> > > setup ordering - as you noted, finalizing early can fail and would
-> > > also block configuring ID regs, vGIC, PMU, or SVE after pre-faulting
-> > > and before the first KVM_RUN.
-> >
-> > On the other hand, we have a unique opportunity to avoid the papering
-> > over the issue:
-> >
-> > - pre-faulting is brand new, and we can still break in as much as we
-> >   want (we can even take as long as we want to fix it if I disable it
-> >   upstream right now)
-> >
-> > - injecting an event is not something that makes sense much sense
-> >   without having the state configured. Even if an SError can be
-> >   injected in the non-NV case, an SEA absolutely depends on having
-> >   VBAR and such configured.
-> >
-> > Given that, pre-faulting and event injection before having defined the
-> > state is pretty stupid. So I'd really like to explore what it takes to
-> > get these two suckers to do an early init rather than making
-> > everything else even more fragile.
-> >
-> Agreed. Performing the one-time initialization before vcpu_load() in both
-> ioctls avoids partial loading altogether. It also ensures that
-> KVM_SET_VCPU_EVENTS evaluates exception routing against properly
-> initialized state.
+On 12/11/26 10:42, Kim Phillips wrote:
+> +fail_cpuid:
+> +	/* Terminate the guest, blaming the CPUID handling */
+> +	sev_es_terminate(SEV_TERM_SET_LINUX, GHCB_TERM_CPUID);
+> +
+>  fail:
+>  	/* Terminate the guest */
+>  	sev_es_terminate(SEV_TERM_SET_LINUX, GHCB_TERM_VC_FAIL);
 
-OK so I see that this is something of a mess then, right now, ugh. Thanks
-for looking into this.
+This is quite creative. Neither of these return.
 
-So kvm_arch_pre_fault_allowed() already checks kvm_vcpu_initialized() and
-kvm_arch_vcpu_run_pid_change() (which establishes state that we need) runs
-afterwards at first KVM_RUN.
-
-I remember (I think, maybe :P) looking at this when working on the series -
-the concern was that if we do perform the initialisation there on
-pre-fault, that could be out of order for the user who maybe wants to setup
-other stuff (register settings, etc.) _after_ a pre-fault.
-
-OTOH - Marc, am I understanding you correctly that you think that'd be a
-silly thing for the user to do anyway, so it makes sense to do this
-regardless?
-
-I think you'd definitely need to update the documentation to explain that's
-what's happening (in the KVM_PRE_FAULT_MEMORY section of
-Documentation/virt/kvm/api.rst).
-
-I agree that injecting a fault _then_ wanting to change how the VM is
-configured is a pretty braindead thing to try... :)
-
-But for KVM_SET_VCPU_EVENTS, isn't doing something similar there quite
-dangerous? VMMs are presumably running that whenever, and locking the
-configuration at that point could therefore be problematic?
-
->
-> I'll rework the series along these lines, separating the one-time
-> initialization tracking from vcpu->pid, and send v4 after testing.
-
-Thanks!
-
->
-> ___
-> Best Regards,
-> Jia He (Justin)
->
-
---
-Cheers, Lorenzo
+Could you please restructure the code to have *one* end point like this?
