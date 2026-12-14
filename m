@@ -1,92 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242948;
-	b=fUBKkpkgjDP9YwSVU/7QbnTF8HLj0XMGGtFAn4O25Uoi5B9R4Zdh75thLXlxEwq2tfam
-	 /zgXZCoIobrvHLzfp+jtlUojP7lMznzcyVoIQvGHOMd/44x5C3raJ69hJ2DRNSu/rSexc
-	 Tv/Ug8MMB2dSBp49VxD86EMpRLvVKs6TqetjR16ZrLDKD5dgbs7cCSGhUXJXVPBfXouF0
-	 07W76cfn1rcnyVZhfo2PBurqvFahYBSVhr+8uryCP4DO/EL7CljPiMmnJ7+2DE2Z55bGb
-	 6MyNV/HewdUAfq3DyIa/Lp/bbgpA65veIOhPFml/15ZBwIqyTvxO59+rC9nUyQ+21VA==
+	t=1797243753;
+	b=J7416V5haHVoqSNGhNRAXdnT7zwVzUuLwuEKSaCyj5cgUcvUdZwq8ucPytkBVv8PI+70
+	 YLe44SS9efidX+KD3edNamy0awWjVnBowV2kGuf219aw2HOI4VP9NAy/SmPHuGaPHFrtV
+	 aktdJnbpesiu8HTtYJ7JRO8Uc8vHxJme3YOIOynJSKLiGlJ19IZwPleEDbzA1TxldZpzh
+	 /UOInrlDMRlPkaGbF9Bg+OCrLlWk04w/NrncWiyBwcXthSRqN2PEeaCX5aoWCIqo4oEwm
+	 oI9eJo+/qa9VCk5f3iWFdo2/3tiZwPlROa/sNOLcr8h5+4RMARUMkEgBJEvyhsZ+PUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242948;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=IoXsg3WZe22nF9TaP6/yIja9KR88dovhn8+TbD2Fe7I=;
-	b=hcRb3mOkLTepHqVQ6vI39PxVMGxpTp9e4JC+OvyQRQFjdDFvQjqVN5F3WXmz4o4gpJHW
-	 VIirAQTmwmj1PsAR+mY9wXjPSHAc+ZVIj9xUftoPF6ftiZWw7JjhRNyMGirc4L0TA4W02
-	 Rl3V+pl0i6OkzBStlBNOSmUR6BKSAvxTsfeVeFdgkCrw0woKP1bJOnTbkojI3TvWjlMhA
-	 qzMLv92JV4tAp/4aYDzM6BqTMerlvKuo1fqa0fGS/rzE1BbAsazuVAk1yrYRf95kXNsFc
-	 rkL42VrCm4YLRHwCfRgJDCiRfhzzLYMiVwhm7nAY9sH4uy36cLWHdgn+mlyirBi8TSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243753;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=7QYQjlhzxyBtJgD0qeQJidhSElsAq305RVIyVcUdmgo=;
+	b=NnT/G9flcFa0K5p2EzqA3CmlKDACyNb5wt3rfiap62izemLR/4N38cnH0TSTgizknGQU
+	 ZHd6fyNtOz+Ymhx43G3hB+Zr8QyRnnzXn6jSHjH5yTP/LquRaoISIJKfZJrVcGx0H9BpG
+	 TWLBhEp6C1EgO5mUax/ehA7Ook4Yvjg5/t6CzfqYXW4hFaSI2fyL3+lqHfURpyvz2dlRT
+	 RseFA7veBSnbL0TjG7Q3Nl3imUicejNJph+vxINAvfWnC6mdFKb9iOkpNj0E7ipsyrXgH
+	 Zs/qRV9QwvCh/6f4rervByaH9OMcc5QAhxnmRGkLIjg334HMxolNHZDsnbAM5+/yZbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=b6NItwqs;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DZVCRIV3;
+	arc=none smtp.remote-ip=95.215.58.138
+Received: from mta1.migadu.com (out-138.mta1.migadu.com [95.215.58.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11605606A32D
-	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 10:09:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11605606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AD8606A327
+	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 10:22:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36AD8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=b6NItwqs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797242948;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IoXsg3WZe22nF9TaP6/yIja9KR88dovhn8+TbD2Fe7I=;
-	b=b6NItwqs6mbQaRobgxbtrXNYpUo9r3UNWQAUCZRuKCGKsAxXu+uFQuj1gMY309xPc2ofoq
-	ujJjOcM8qSbwTDonsyGazeFe2nnBkiBUzSA2YlhX+N44N8M47e+k1ZdqaDGZW9oAHCf3Je
-	iobmX/Ks+Qzv9OipPjnlMKl8l2pzFU0=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-590-a52rHjdEPfa8YnuEd-3SRg-1; Mon,
- 14 Dec 2026 10:09:02 +0000
-X-MC-Unique: a52rHjdEPfa8YnuEd-3SRg-1
-X-Mimecast-MFC-AGG-ID: a52rHjdEPfa8YnuEd-3SRg_1797242939
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CEDC419560B3;
-	Mon, 14 Dec 2026 10:08:58 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id BE2141800257;
-	Mon, 14 Dec 2026 10:08:52 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Cc: Sean Christopherson <seanjc@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Jon Kohler <jon@nutanix.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <shuah@kernel.org>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Chao Gao <chao.gao@intel.com>,
-	Maxim Levitsky <mlevitsk@redhat.com>,
-	Vitaly Kuznetsov <vkuznets@redhat.com>,
-	Panayotis Katsaloulis <panayotis@panayotis.com>
-Subject: Re: [PATCH 05/10] KVM: nVMX: Shadow supervisor shadow-stack control of nested EPT
-Date: Mon, 14 Dec 2026 11:08:49 +0100
-Message-ID: <20261214100850.34619-1-pbonzini@redhat.com>
-In-Reply-To: <20261214070831.115-1-dennis@reusswig.codes>
-References: <20261204-nested-sss-v1-0-57de06f58b2b@reusswig.codes> <20261204-nested-sss-v1-5-57de06f58b2b@reusswig.codes> <20261211181122.1179653-1-pbonzini@redhat.com> <20261214070831.115-1-dennis@reusswig.codes>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DZVCRIV3
+X-Envelope-To: kvm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ew5h5FvSojB9GHtxlTQ1LFRjxSY58s2g1t4A+iyvqI4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797243750; v=1; x=1797848550;
+ b=DZVCRIV3gxrKp9eq4Lu/wuq55gHVWQGwEZCZgJ50KPiEZ1S+pBmURjpAOSlrCskqIx0mi8r5
+ MWoyTEGjdA0Aal1a70q64RdqORNOhYufGlvq164rfUBt5bZFyqMcfBX+Vt3v9HAxT+V6K8vwBaL
+ XSPLxqLgzRwEBHR/2xsCVkKA=
+X-Envelope-To: kvm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3d02a46a4f9838f4;
+	Mon, 14 Dec 2026 10:22:29 +0000
+X-Mizu-Trace-ID: 3d02a46a4f9838f4
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c390766295so6078e87.1
+        for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 02:22:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGu4+Q9rPC9lGY6Jtw6crISrsXtIHAk6hRlUfihy41ldgy/JaqXoXJT2yc2APcptY2wBVI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJQkKSXIQVLe8bOuXGWRSAa3Qf301JGYhtuHQUAW9TMlLKViPm
+	wtJb0W7f2NGHfJDVYFEBoe7q7MW746HLfJ3iqwi9AdFAQfQr27sb6MdGalD4pgjGvuJ8l7nHaOS
+	Ho4bSaRGAVWbQcLXjl7PtBhwbjaZtzslJG6fDV85x
+X-Received: by 2002:a05:6512:3d8f:b0:5c3:8538:f97 with SMTP id
+ 2adb3069b0e04-5c5132e33b6mr144713e87.17.1797243748729; Mon, 14 Dec 2026
+ 02:22:28 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -96,77 +66,42 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
+ <20261214093625.3652669-16-fuad.tabba@linux.dev> <sashiko-outbox-268235@kernel.org>
+In-Reply-To: <sashiko-outbox-268235@kernel.org>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Mon, 14 Dec 2026 10:21:52 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTyM_YMRJ2wzxibV55UktBpdGjbj=7aoCDc01axdaUkJRw@mail.gmail.com>
+X-Gm-Features: Aa3M54oAdyV5gAchi8ZZFVKZaB2hFLQvytHxJrt6Wqv6gOHm8RiQwxdKG7yyl5M
+Message-ID: <CA+EHjTyM_YMRJ2wzxibV55UktBpdGjbj=7aoCDc01axdaUkJRw@mail.gmail.com>
+Subject: Re: [PATCH v4 15/18] KVM: arm64: selftests: Add pkvm_lifecycle
+ teardown test
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
+	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 14 Dec 2026 08:08:31 +0100, Dennis Reußwig wrote:
->> If so, perhaps you can start by simplifying protect_clean_gpte's gross
->> bit manipulation and inlining it:
+On Mon, 14 Dec 2026 at 09:54, <sashiko-bot@kernel.org> wrote:
 >
-> Will do, as a separate patch first.  prefetch_gpte() and sync_spte()
-> call protect_clean_gpte() too.  Those two will share a small helper for
-> the access of a leaf gPTE in a shadow page.
-
-Sure.
-
->> In general, it would be better if possible to drop walker->sss_access and
->> gpte_sss_access().
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] KVM: arm64: selftests: unsigned underflow in run_vm() masks
+>   VmLck drop
+[...]
+> [Severity: Low]
+> Can unsigned underflow in run_vm() mask a drop in VmLck during vcpu_run()?
 >
-> Agreed.  For v3:
+> Both locked and pkvm_host_locked_vm() are size_t.  If a kernel bug unpins
+> pages during vcpu_run() and VmLck drops, adding the wrapped difference
+> shrinks p->locked so free_vm() still matches at teardown.  On the first run
+> in create_vm(), wrapping from 0 also passes the non-zero p->locked check.
 >
-> - permission_fault() and update_permission_bitmask() use the KVM_PF_*
->   index, first as a patch without functional change.  fmt->permissions
->   becomes u32 with 32 entries when KVM_PF_SS_MASK is added.
-> - ACC_EPT_SSS_MASK becomes ACC_SSS_MASK and is part of pte_access, so
->   walker->sss_access and gpte_sss_access() go away.
->
-> Two details will differ from the sketch:
->
-> Bit 60 is only defined in the leaf, so it cannot come from the
-> accumulated pte_access that the walker passes to gpte_access().  A
-> leaf_gpte_access(ept_sss, pt_access, gpte) on top of gpte_access() will
-> set ACC_SSS_MASK instead, for the walker, sync_spte() and
-> prefetch_gpte().  It also checks EPTP bit 7, so that SPTEs only get bit
-> 60, and are handled like writable SPTEs, if L1 enabled the control.
+> Similarly, locked - pkvm_host_locked_vm() in free_vm() wraps if VmLck
+> increases across kvm_vm_free().  Asserting after >= locked in run_vm() and
+> locked >= after in free_vm() would catch both directly.
 
-If you have to pass ept_sss, you might as well pass the whole worker as
-in FNAME(is_present_gpte).  Whether to put it in paging_tmpl.h is up to
-you, but if you do so the PTTYPE != PTTYPE_EPT case might enjoy some
-dead code elimination?
+The wrap is correct. p->locked is still the net of what the VM's runs
+added, and free_vm() fails on a mismatch in either direction.
 
-> A supervisor shadow-stack push has PFERR_WRITE set, but with EPTP bit 7
-> the write bit of the leaf does not matter.  leaf_gpte_access() only
-> sets ACC_SSS_MASK if all non-leaf entries are writable.  So for those
-> indexes sssf will replace wf:
->
-> 	sssf = ~sss | ~r;
-> 	wf = 0;
->
-> Does that match what you had in mind?
-
-Yeah, I obviously glossed onto most of the details.  Thanks for filling
-those out.
-
-> On the AI question: I mainly used Claude Opus 5.5 (Medium), as a kind
-> of personal assistant.  I know the VMX and SVM side well, but I am
-> completely new to KVM and to the Linux kernel.  So I used it to guide
-> me around, to find where everything is and to see how things interact
-> with one another.
-
-That was indeed my guess as well!  I will review v3 once it's ready.
-
-Regards,
-
-Paolo
-
-> I wrote most of the code myself, and the AI then corrected, formatted
-> or moved it.  The same goes for the patch descriptions.  I tried to
-> keep my first submission as human-made as makes sense in the day and
-> age we live in.
->
-> As a side note, when I went over your review points with Claude Fable
-> 5.2, it agreed that this is how it should have been done from the
-> beginning.  It only said so after it had seen your review though, so
-> the bastion still stands. :)
-
+Cheers,
+/fuad
