@@ -1,93 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.36.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797210745;
-	b=Iqj9XPM0md6QE1vF1wSNEuoRq8ZDzI2rY0ST9AwCwc8J2h9WLl1O8g24I/znwVuXiDYv
-	 JzjMRrvb80JWuqqMw9GqlPj39RJJtVfkELSZRgdXVzZ9psCH5/lNyflaoCEgv7+2VGtGT
-	 MunePS86b8v4J9v1NVRX34KEvHUWXsekvgIhrvFCt7z001BXq6LPLcYGr7348POO7Xmzb
-	 FIDTy5FBO1Hdp997J0fQtlGT7ZNWQux+zHzAw2CmiHc30dOYB3wsy6mS/ME+ywlq5U0O9
-	 Oxtaw226Lmf4K8Exlzo73q0rxH6Un5FFLOaxlOM83NrJTih94mEXOpQuJBcFzPk6TqA==
+	t=1797211014;
+	b=P+/bVgSqpRz2MKRh/ECKAjOBuIV/UjTeSArIrSnXDghoqdS0INzexAcsEpF2ELMUa1m4
+	 cs29GDwKnW6JGYCXt6TKf2XKzmyYo3QPKiex9t/9egoizaCBZPu+DKfAp2321jdo+U3oc
+	 n+FmJDjqqoHUelzbkLFrBKKbucogZCsFGVHHo690gb3IU8SJ1a/okALBm8reqmEaQM4I2
+	 iouW+VSO3GT6wuqJRmaeY+g19tYnGUfUPom9HGoRk4MKtsiSiBRbmaVFZqP0L3jfQq6Xl
+	 3JYISW0ZLh0640qASHV5j/iHjVK/cmVrC2bzMR1IyvBszXwGxZQG6B1vcv1LXSRat8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797210745;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=BfophsFleQt5CjhAU5xLHGBd7Pyu/cqEwS8nh4eHFo8=;
-	b=T18cEKkfeH127xakr4qaYRi4aKNlOhhGceT0oAQtCNcG5YsPTT47e2CYEky+3owHU586
-	 LKSlphulxfQazPYODBS1RqZGU5OlVuSn+C/2x/HeX1Apdn+g0MpagpUSw7cvj2BvCDi0c
-	 QeLlWc5Z7BZJ4rp69fbPEEsOehb/iFnq8y653s+Sms4zb5Y2DNu/PnHCObW4Q/r+AW525
-	 TjmHHsktDDf/X14Jbjctjt+RrApkh19Kkg5TUsmnPaOVTa8fu/lWkrfKYSm95cBR2bfsZ
-	 Q9DpkYb8Wv/bvHBmP2nbknLUfhK2wyAoKao8N91KGnx2NgQYuMNL9rR1v8uz3kfeS2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211014;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=5BLO346q7+GV4e0XBCmubrvM4t+svMgXmCJEtEwWxOw=;
+	b=v9R5NauSN6fpbCKdXLWAa4ZjOY80peEW5oydnoEtX2qypREIapR51RG9vXaEyJxkysLc
+	 Ce2trdMGYRTH94k/V9zfer+d0reFyB8WE0pxRtluD9E1SyHW+53pzWHMp0Hu2h8wZPazw
+	 NH/CEQKHpP0bfkGPZywd/nR+rmJi+k1CZ4YYzrGFCRUsfjw0s2bDXAf+3iewX5cCF5jQF
+	 fYtSIoq8RQHAH8G9LH9DsXoQk3Xa+qW9PUDswsLPlxsXorVw9fSwvmalMAr3HUR9GxUv4
+	 MYlZbjVo3j3ljytDYY1YAH8ymw3ePTtwsdS8uYi3WAjgzYIUTEd3f04dYZk2zZHaMSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=pY1ddbTO;
-	arc=none smtp.remote-ip=139.138.36.223
-Received: from esa9.hc1455-7.c3s2.iphmx.com (esa9.hc1455-7.c3s2.iphmx.com [139.138.36.223])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aw2+0884;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1CD606A327;
-	Mon, 14 Dec 2026 01:12:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E1CD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FC78606A32C
+	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 01:16:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FC78606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=pY1ddbTO
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797210744; x=1828746744;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ECtg+pSn1y2PyzEapStvgT5Qi0io3QI1fcEadPJ5e3I=;
-  b=pY1ddbTO0svVhKny/vrYNSAdfBzsLDppPjUw4wu/7ZkkMj+QWZPyNwJg
-   E0hlInoM7r7toBa0VtJz9ZaB4cMsZPqpt15K+gxGjN/V9F4bVlm9krqmg
-   EeO0fQkohc+H2zs33/UThw+i+6UVfgI35wR1na/eLinP37MMCH2VdLlp1
-   dbYxmZViYCStsOfxOnw+MQv7GP1qSuEJBp4uPrK32eCV+A16oYZzY/m0i
-   bWv0uO7dzP8jjMBBf7bB8mxETz6yp7MUR7Pjdz1oxgxLqpJl3If8dA2dK
-   +fWOPvAJkNvdxs/M+eGWrDDRwpzSLQkvlAhJTpZQd8bQXPlIkqGPTKvBT
-   A==;
-X-CSE-ConnectionGUID: kxUn6X4tTRu4Ml2SxVhfTA==
-X-CSE-MsgGUID: Z2rsKjfhQKO08nfJ89JOPg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="252840507"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794841200"; 
-   d="scan'208";a="252840507"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa9.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:12:16 +0900
-Received: from az2uksmgm2.o.css.fujitsu.com (unknown [10.151.22.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 264A0C01AED;
-	Mon, 14 Dec 2026 01:12:16 +0000 (UTC)
-Received: from az2uksmom1.o.css.fujitsu.com (unknown [10.151.22.202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm2.o.css.fujitsu.com (Postfix) with ESMTPS id DADEF1800263;
-	Mon, 14 Dec 2026 01:12:15 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.5.68])
-	by az2uksmom1.o.css.fujitsu.com (Postfix) with SMTP id 1471618001EC;
-	Mon, 14 Dec 2026 01:12:06 +0000 (UTC)
-Date: Mon, 14 Dec 2026 10:12:06 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: Re: [PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory
- support for Realms
-Message-ID: <ax9CKfjyCwJQ0Ihu@FCCLS0092175.localdomain>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-9-steven.price@arm.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aw2+0884
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4c7f887ac6bso6193722b6e.3
+        for <kvm@vger.kernel.org>; Sun, 13 Dec 2026 17:16:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797211012; x=1797815812; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5BLO346q7+GV4e0XBCmubrvM4t+svMgXmCJEtEwWxOw=;
+        b=aw2+0884nU0NnEIPHsp7zyr6Vj9QNGJyaMiHdCTbhNeTRuaWuvDtKzXdjz4Fpj8MGP
+         bZ1yJOp35agXeBZweQW8g3j16kysn/ZLXICtPlslX2nSiZ3MvGPV8G7oFNLy79nHQi42
+         0Va08P8jAEuMjZJJ3H4Y5PAsa/xlaejnFKKRqkNNFM4MJz5+4DWtSGzVeoh+1vZaggO1
+         f78JV5ln7edH8Ug4SG78TO5HAm0TabgBBcs35fmIwwvUt34iA0ripqv4q2q2ttB30zrW
+         vdMTyqDdMrf0JFHbjXLKR1H3VJxCrCRsZf4Zl7uYXSoMmibAdkh1Cr0osAbqf5qjAXT9
+         ZJNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797211012; x=1797815812;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5BLO346q7+GV4e0XBCmubrvM4t+svMgXmCJEtEwWxOw=;
+        b=Ooj+wHQTbD9cdimNQRuUrEDXKQiSQ2PM1MTfK6e+XUEWL0wxIA5rnpXSOzAKtznEbh
+         Ak6AH2cIEs7XeGnOfse/htdlqoA/shmE3Ogju3V8inmmBaoYsOVjOYOZBPEj+LICjZYK
+         EEJuRybqJm3wfSj7h7QsKvZSEh/tNR5aFHvpJ5J8KlZhVUkQqURE/Pt/ebsrwL2V2GiT
+         XwMhpIr/9/Dgy/75vCEC1zJ2OJwGjkcwxbM34j7WwXmJdth+VR+qrklMq13HUXHbuq9g
+         OhoVIeV39RkTT/N5GrsFhMH/5pqr+BuKrnRtrHequ9M0dQTmwjSpYGDseLjCwp9tAiXF
+         4j5Q==
+X-Forwarded-Encrypted: i=1; AL+hErG9NSlLZxcwlSjxq1YH+TjBYFgUynn2YJQacW59kcZ9PE5Lg+rFloWlGHAKINAwwI+soks=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ajtS5t1QoPhErP5FwOqjxlh5HDggqS6HGF3k4dwe2UKp7ne0Y
+	F/HClAhOhsxeiblLgCrNqqaqA3MhUohSwDot9R2y74NO9jT3CHG91mMqdBPz6Y9afccOhjedYad
+	28ztzLLxZ7eQq/g==
+X-Received: from jafo1-n1.prod.google.com ([2002:a05:6639:301:10b0:624:44ec:5050])
+ (user=skhawaja job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:610:b0:716:caab:5347 with SMTP id 006d021491bc7-71c5fcb3b79mr5953443eaf.75.1797211011801;
+ Sun, 13 Dec 2026 17:16:51 -0800 (PST)
+Date: Mon, 14 Dec 2026 01:16:30 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -96,44 +75,574 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210110722.31693-9-steven.price@arm.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214011648.1324877-1-skhawaja@google.com>
+Subject: [PATCH v9 00/18] iommu: Add live update state preservation
+From: Samiullah Khawaja <skhawaja@google.com>
+To: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	David Woodhouse <dwmw2@infradead.org>
+Cc: Samiullah Khawaja <skhawaja@google.com>, Robin Murphy <robin.murphy@arm.com>, 
+	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, 
+	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
+	David Matlack <dmatlack@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
+	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/10 11:07, Steven Price wrote:
-> Define kvm_arch_has_private_mem() so generic KVM recognizes Realm VMs as
-> supporting private memory. This also enables gmem_in_place_conversion
-> for arm64. Guest_memfd slots are therefore marked gmem-only even for
-> non-Realm VMs, but non-Realm private-memory requests fail the VM check.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
-> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Hi,
 
-Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
+This patch series introduces a mechanism for IOMMU state preservation
+across live update, including the Intel VT-d driver support
+implementation.
 
-> 
-> ---
-> Changes since v4:
-> - Split private-memory capability advertisement from Realm memslot checks.
-> ---
->  arch/arm64/include/asm/kvm_host.h | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-> index 3ddeddfacd06..55673d08e3eb 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
-> @@ -1607,6 +1607,8 @@ struct kvm *kvm_arch_alloc_vm(void);
->  
->  #define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor == VM_REALM)
->  
-> +#define kvm_arch_has_private_mem(kvm) kvm_vm_is_realm(kvm)
-> +
->  #define kvm_has_mte(kvm)					\
->  	(system_supports_mte() &&				\
->  	 test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
-> -- 
-> 2.43.0
-> 
+Please take a look at the following LWN article to learn about KHO and
+Live Update Orchestrator:
+
+https://lwn.net/Articles/1033364/
+
+This series is based on linux-next (next-20261209), which already has
+the PCI base device preservation series and the LUO internal API to get
+incoming/outgoing files.
+
+The dependency on the VFIO cdev preservation series is removed in this
+version. The patch that triggered the preservation of the iommufd state
+of a vfio cdev is dropped, so this series can be applied and reviewed on
+its own and merged without the VFIO series. Once the VFIO series is
+ready, an extra patch glues it with the iommufd preservation. The series
+with the extra patches is available at the following Github location:
+
+https://github.com/samikhawaja/linux/tree/iommu/phase1-v9-vfio
+
+Also note that patch 01 is taken from the VFIO cdev preservation series.
+It exports the LUO file handler registration functions, which iommufd
+also needs as it can be built as a module. It will be dropped from this
+series once that patch is merged separately.
+
+The kernel tree with all dependencies is uploaded to the following
+Github location:
+
+https://github.com/samikhawaja/linux/tree/iommu/phase1-v9
+
+The series is targeting IOMMU tree.
+
+Overall Goals:
+
+The goal of this effort is to preserve the IOMMU domains, managed by
+iommufd, attached to devices preserved through VFIO cdev. This allows
+DMA mappings and IOMMU context of a device assigned to a VM to be
+maintained across a kexec live update.
+
+This is achieved by preserving IOMMU page tables using Generic Page
+Table support, IOMMU root table and the relevant context entries across
+live update.
+
+The functionality in the previously sent RFC is split into two phases
+and this series implements the Phase 1. Phase 1 implements the following
+functionality:
+
+  - Foundational work in IOMMU core and VT-d driver to preserve and
+    restore IOMMU translation units, IOMMU domains and devices across
+    liveupdate kexec.
+  - The preservation is triggered by preserving vfio cdev FD and bound
+    iommufd FD into a live update session.
+  - An HWPT (and backing IOMMU domain) is only preserved if it contains
+    only file type DMA mappings. Also the memfd behind such a mapping
+    must have been preserved already.
+  - During live update boot, the state of preserved Intel VT-d, IOMMU
+    domain and devices is restored.
+  - The restored IOMMU domains are reattached to the preserved devices
+    during early boot.
+  - The DMA ownership of restored devices is also claimed during live
+    update boot. This means that any attempt to bind a non-vfio driver
+    with them or binding a new iommufd with them will fail.
+
+Architectural Overview:
+
+The target architecture for IOMMU state preservation across a live
+update involves coordination between the Live Update Orchestrator,
+iommufd, and the IOMMU drivers.
+
+The core design uses the Live Update Orchestrator's file descriptor
+preservation mechanism to preserve iommufd file descriptors. The user
+marks the iommufd HWPTs for preservation using a new ioctl added in this
+series. Once done, the preservation of iommufd inside an LUO session is
+triggered using LUO ioctls. During preservation, the LUO preserve
+callback for an iommufd walks through the HWPTs it manages to identify
+the ones that need to be preserved. Once identified, a new IOMMU core
+API is used to preserve the iommu domain. The IOMMU core uses Generic
+Page Table to preserve the page tables of these domains. The domains are
+then marked as preserved.
+
+When the user triggers the preservation of a VFIO cdev that is attached
+to an iommufd that is preserved, the device attachment state of that
+VFIO cdev is also preserved using an API exported by iommufd. IOMMUFD
+fetches all the information that needs to be preserved and calls the
+IOMMU core API to preserve the device state. The IOMMU core also
+preserves state of IOMMU that is associated with this device.
+
+The IOMMU core has LUO FLB registered with the iommufd LUO file handler
+so the preserved iommu domain and iommu hardware unit state is available
+during boot for early restore in the next kernel.
+
+During boot the driver fetches the preserved state from the IOMMU core
+and restores the state of preserved IOMMUs. Later when IOMMU core goes
+through the devices and probes them, the iommu domains of preserved
+devices are restored and the preserved devices are attached to them.
+During attachment, the DMA ownership of these devices is also claimed.
+
+Tested:
+
+The iommufd_liveupdate_kexec_test selftest was used to verify the
+preservation logic. Since vfio cdev preservation is not part of this
+series, the test uses a new iommufd selftest op to trigger the device
+preservation. So the kernel needs CONFIG_IOMMUFD_TEST. It was tested
+using QEMU with virtual IOMMU (VT-d) support, in both legacy and
+scalable mode, with virtio pcie device bound to the vfio-pci driver.
+The next kernel was also booted with intel_iommu=off to verify that it
+panics, as the preserved IOMMU state cannot be restored.
+
+Also Tested on an Intel machine with DSA device bound to vfio-pci
+driver. Note that preservation is refused for devices where ATS is
+supported, so the machine must be booted with pci=noats.
+
+Following steps were followed for verification,
+
+- Bind the test device with vfio-pci driver
+- Run test on the machine by running
+
+  ./iommufd_liveupdate_kexec_test <vfio-cdev-path>
+
+- Trigger Kexec.
+- After reboot, bind the device with vfio-pci driver and run the test
+  again.
+
+  ./iommufd_liveupdate_kexec_test <vfio-cdev-path> -s 2
+
+- Test verifies that the restored device cannot be bound to a new
+  iommufd, that the iommufd cannot be retrieved, as the iommufd restore
+  is not supported yet, and that the session cannot be finished.
+
+Future and in progress work:
+
+- Phase 2 with IOMMUFD restore to reclaim the preserved vfio cdev and
+  restore the preserved HWPTs.
+- Full support for PASID preservation, i.e. non-zero PASIDs.
+- Nested IOMMU preservation.
+- Extend support to other IOMMU architectures (e.g., AMD-Vi).
+- DMA Alloc preservation support, buddy allocator only.
+  https://lore.kernel.org/all/20260708234854.4044652-1-skhawaja@google.com/
+- Arm sMMUv3 preservation support
+  https://github.com/pran005/linux/tree/wip-arm-smmu-lu
+
+Roadmap:
+
+  The doc below gives a break down of the overall work into Patch series
+  needed to complete Liveupdate feature from IOMMU perspective:
+  https://docs.google.com/document/d/1enDn-uPE9U77U-xHEnzn6HHGKiePSAtMIP8EDU3NO0M
+
+High-Level Sequence Flow:
+
+The following diagrams illustrate the high-level interactions during the
+preservation phase. Note that function names in the diagram are kept
+abbreviated to save horizontal space.
+
+Preserve:
+
+The preserve callbacks of the iommufd and vfio file handlers run when
+userspace preserves the FDs into a live update session.
+
+ Userspace (VMM) | LUO Core |    iommufd    |  IOMMU Core   | IOMMU Driver
+-----------------|----------|---------------|---------------|-------------
+                 |          |               |               |
+MARK_HWPT        |          |               |               |
+--------------------------->                |               |
+                 |          | Mark HWPT for |               |
+                 |          | preservation  |               |
+                 |          |               |               |
+PRESERVE         |          |               |               |
+ iommufd_fd      |          |               |               |
+----------------->          |               |               |
+                 | preserve |               |               |
+                 |---------->               |               |
+                 |          | For each HWPT |               |
+                 |          |-------------->                |
+                 |          |               | domain_presrv |
+                 |          |               |-------------->
+                 |          |               |               | gpt(preserve)
+                 |          |               |<--------------|
+                 |          |<--------------|               |
+                 |<---------|               |               |
+                 |          |               |               |
+...              |          |               |               |
+                 |          |               |               |
+PRESERVE,        |          |               |               |
+ vfio_cdev_fd    |          |               |               |
+----------------->          |               |               |
+                 | preserve |               |               |
+                 |---------->               |               |
+                 |          |               |               |
+                 |          | iommu_preserv |               |
+                 |          | _device()     |               |
+                 |          |-------------->                |
+                 |          |               | preserve      |
+                 |          |               | (iommu_hw)    |
+                 |          |               |-------------->
+                 |          |               |               | preserve(root)
+                 |          |               |<--------------|
+                 |          |               |               |
+                 |          |               | preserve      |
+                 |          |               | _device(dev)  |
+                 |          |               |-------------->
+                 |          |               |               | preserve(pasid)
+                 |          |               |<--------------|
+                 |          |<--------------|               |
+                 |<---------|               |               |
+
+Restore:
+
+After a live update, the preserved state is restored during boot.
+
+ Userspace (VMM) | LUO Core |    iommufd    |  IOMMU Core   | IOMMU Driver
+-----------------|----------|---------------|---------------|-------------
+                 |          |               |               |
+                 |          |               |               | Restore
+                 |          |               |               | Root, DIDs
+                 |          |               |               |
+                 |          |               |               | Register
+                 |          |               | probe devices |
+                 |          |               |               |
+                 |          |               | restore       |
+                 |          |               | domain        |
+                 |          |               |-------------->
+                 |          |               |               | restore
+                 |          |               | reattach      |
+                 |          |               | domain        |
+                 |          |               |-------------->
+                 |          |               |               |
+
+
+Looking forward to your feedback on this.
+
+Changelog:
+
+v9:
+  - Panic if preserved IOMMU state is found but not restored.
+  - Add a late initcall to detect if a preserved IOMMU was not restored.
+  - Restored preserved state and do sanity checks in
+    intel_iommu_liveupdate_restore().
+  - Reject preserved objects that are smaller than min_size or have
+    unknown feature bits set.
+  - Move DMA ownership check in iommu_group_reserve_liveupdate().
+  - Devices with DMA alias are not supported.
+  - Use READ_ONCE()/WRITE_ONCE() for the preserved and restored state.
+  - Panic if a restored device shares its IOMMU group.
+  - Pass IOMMU_ALLOC_LIVEUPDATE_RESTORE to the driver to allocate the
+    restored domain.
+  - Don't enable ATS for a restored device.
+  - Mask the perf interrupt of a preserved IOMMU during shutdown.
+  - Hold a users reference on HWPT preserve instead of object lock.
+  - Unpreserve the device in iommufd_hw_pagetable_detach() under the
+    igroup lock to fix a race with iommufd_device_preserve().
+  - Reject auto domain and noiommu HWPTs in the mark ioctl.
+  - Refuse preservation if the IOAS has in-kernel access users.
+  - Sort includes, drop an inline in a .c file, forward declare struct
+    liveupdate_session.
+  - Update the commit messages of patches 02, 09, 11 and 16.
+  - Collect Reviewed-by tags.
+
+v8:
+  - Drop the dependency on the VFIO preservation series.
+  - Add "liveupdate: Export symbols needed by modules".
+  - Reserve the iommu group of a preserved device for live update with
+    iommu_group_reserve_liveupdate().
+  - Force VT-d on if the previous kernel preserved any IOMMU state.
+  - Find the stage of the restored domain by reading the RID_PASID entry
+    of the restored device.
+  - Drop the no-op restored device checks around ATS/PRI in VT-d probe
+    and release.
+  - Keep the format specific features in the iommupt restore KUnit test.
+  - Add the missing kernel-docs.
+  - Update the selftest to preserve the device using a new iommufd
+    selftest op instead of preserving the vfio cdev.
+  - Check all devices in a group when restoring a preserved device.
+  - Collect Reviewed-by tags.
+
+v7:
+  - Rebased on top of iommu/next (v7.4-rc1), PCI preservation v10 and
+    VFIO preservation v6.
+  - Use EXPORT_SYMBOL_GPL for all exported symbols.
+  - Replace iommu_group_is_singleton() with iommu_group_device_count().
+  - Check in iommu_preserve_device() that the domain is attached to the
+    device, and drop the unused domain argument of
+    iommu_unpreserve_device().
+  - Drop iommu_for_each_dev(). The VT-d driver now walks the PCI devices
+    and the ACPI namespace device scope of the DMAR unit to clear the
+    context entries of unpreserved devices during shutdown.
+  - Disable the invalidation queue and mask the fault and page request
+    interrupts of preserved IOMMUs during shutdown.
+  - Rename iommu_get_preserved_data(), iommu_for_each_preserved_device()
+    and iommu_init_device_preserved_data() to iommu_get_restored_state(),
+    iommu_for_each_restored_device() and
+    iommu_init_device_restored_data().
+  - Panic if the hardware translation state does not match.
+  - WARN if the restored domain ID does not match.
+  - Track preserved devices using idev->liveupdate_preserved.
+  - Collect Reviewed-by tags.
+
+v6:
+  - Add size, features and reserved fields to the KHO ABI to manage
+    compatibility.
+  - Use KHO block for preservation of KHO data structures.
+  - Drop "memfd: export memfd_get_seals()" and the memfd seal
+    requirement as it is not reliable because memfd can still have holes
+    punched after sealing.
+  - Split the disable_dmar_iommu()/free_dmar_iommu() merge into a separate
+    patch.
+  - Move the PASID table preservation patch before the domain reattach
+    patch.
+  - Move iommu_phys from the device attachment into iommu_device_ser.
+  - Rename vasz to max_vasz_lg2, and IOMMU_INVALID/IOMMU_INTEL to
+    IOMMU_SER_TYPE_INVALID/IOMMU_SER_TYPE_INTEL.
+  - Check the FLB version in retrieve before restoring the serialized
+    objects.
+  - Use _ser suffix consistently for serialized objects.
+  - Rework iommu_for_each_dev() to remove redundant arguments.
+  - Sanity check scalable mode changes across kexec.
+  - Use context_tables_bitmap as the source of truth during restore.
+  - Reuse reserve_domain_id() to reclaim the preserved domain IDs.
+  - Drop the IOMMU restored flag and panic if DRHD unit restore fails.
+  - Rename intel_iommu_restore_device() to
+    intel_iommu_attach_restored_device(), and the domain reattach/detach
+    helpers to domain_attach_restored_iommu()/domain_detach_restored_iommu().
+  - Drop the cache tag and IOPF setup for the restored domain.
+  - Rename nr_preserved_domains, nr_hwpts and nr_liveupdate_preserved to
+    num_preserved_domains, num_hwpts and num_liveupdate_preserved.
+  - Update the selftest to use an unsealed memfd and verify that a
+    hole-punched mapping is rejected.
+
+v5:
+  - Rebased on top of PCI preservation v9 and VFIO preservation v5.
+  - Do not preserve devices that share iommu groups.
+  - Save the DMA owner (iommufd) token in the serialized device state.
+  - Use READ_ONCE/WRITE_ONCE for dev->iommu->device_ser.
+  - Refuse preservation of devices where ATS is supported. Also drop PRE
+    disable as it depends on ATS.
+  - Drop the fallback stubs for the preserve/unpreserve ops.
+  - Clear the present bit and flush before clearing the context entry.
+  - Add comments on global invalidation and why the IOMMU lock is not
+    needed during shutdown.
+  - Treat -ENODATA, -ENOENT and -EOPNOTSUPP as absent FLB during
+    retrieve and fail only on other errors.
+  - Reclaim DID by first checking if the DID is already reclaimed by
+    another preserved device.
+  - Handle release device by doing teardown and reattach of restored
+    domain to restored devices.
+  - Validate the domain physical address, the restored domain identity
+    and the IOMMU identity before reattaching.
+
+v4:
+  - Add kdocs.
+  - Add 64BIT Kconfig dependency.
+  - Add FLB version into the serialized state.
+  - Replace bitfield in KHO state with u8 and padding.
+  - Add fallback stub for intel_iommu_unpreserve_device.
+  - Reject real DMA subdevices with -EOPNOTSUPP.
+  - Add VTD_PRESERVED_BITMAP_LONGS macro for context tables.
+  - Disable PRE in preserved context entries during shutdown.
+  - Unify DMAR free and disable into release_dmar_iommu.
+  - Move Intel IOMMU domain reattach logic into separate function and
+    file.
+  - Rename intel_pasid_try_restore_table to intel_pasid_restore_table.
+  - Use __aligned_u64 for hwpt_token in UAPI struct.
+  - Reject PRI usage in HWPT preservation.
+  - Remove liveupdate_preserve bitfield from hwpt_paging.
+  - Convert liveupdate_preserved bitfield to bool.
+  - Replace group-level boolean with per-device flag and group refcount.
+  - Check device_array in pasid attachment before preserving.
+  - Collect reviews and acks.
+
+v3:
+  - Add Reviewed-by tags.
+  - Export memfd_get_seals for iommufd module usage.
+  - Move iommu_flb_obj to liveupdate.c.
+  - Replace bitfields with u32 flags.
+  - Move callbacks from iommu_domain_ops to pt_iommu_ops.
+  - Fix DYNAMIC_TOP support by saving range.max_vasz_lg2.
+  - Replace BUG_ON with iommu_restore_pages helper.
+  - Update to use IOMMU_SER_FLAG_INCOMING and IOMMU_SER_FLAG_DELETED.
+  - Split out shutdown context-entry clearing logic into separate patch.
+  - Add context_tables_bitmap to track and preserve only active tables.
+  - Skip iommu_set_root_entry if restored.
+  - Fix array iteration bug by splitting macros.
+  - Move restore logic into caller instead of iommu_alloc_root_entry.
+  - Add robust IS_ERR checks for iommu_ser.
+  - Add safety checks for array traversal and domain physical address.
+  - Remove pasid_cleanup_preserved_table.
+  - Update handle_pd to dynamically iterate over valid PDE entries.
+  - Link liveupdate.o into iommufd.o to resolve modpost errors.
+  - Refactor liveupdate_immutable into nr_preserved_domains counter.
+  - Save actual number of preserved HWPTs to TOCTOU.
+
+v2:
+  - Move IOMMU_LIVEUPDATE under IOMMU_SUPPORT dependencies.
+  - Update copyright year to 2026.
+  - Add Kernel-doc for FLB struct.
+  - Add an ASCII diagram for FLB memory layout.
+  - Change compatibility to iommu-liveupdate-v1.
+  - Rename structs to more reasonable names.
+  - Add comment explaining the rationale for BUG_ON during restoration.
+  - Rename 'did' to 'attachment_id'.
+  - Use phys_to_virt() and virt_to_phys() consistently.
+  - Create separate functions for FLB unpreserve and folio_put.
+  - Return the virtual address from the restore_array function.
+  - Free serialized state on finish without checking for NULL.
+  - Rename 'iommu-lu.h' to 'iommu-liveupdate.h'.
+  - Suffix max with _per_page (iommu_max_objs_per_page).
+  - Move unused helpers to the patches that actually need them.
+  - Rename reserve_obj_ser to alloc_object_ser.
+  - Only allow vfio drivers to use preserve_device APIs.
+  - Move ops declarations under CONFIG_IOMMU_LIVEUPDATE guards.
+  - Add lockdep_assert_held() validations in locked functions.
+  - Rename device_ser_match to match_device_ser.
+  - Create iommu_folio_update_stats(folio, nr_pages) helper.
+  - Explicitly set incoherent flag to false for restored pages.
+  - Do not use unpreserve_pages() function for error handling.
+  - Preserve vasz and sign_extend of a domain.
+  - Make the restored domain free-only.
+  - Ignore error of pt_descend() during restore as it should never fail (dead code).
+  - On domain restore, clear all features except the preserved.
+  - Add a KUnit test to verify that a restored domain can be freed with zeroed features.
+  - Bypass paging_domain_compatible() checks for restored domains.
+  - Use an explicit if-check for preserved state to clear the context entries.
+  - Rename clean_context to clear_unpreserved_context_entries.
+  - Use "DMAR:" in pr_fmt instead of "iommu:".
+  - Pass ROOT_ENTRY_NR directly into unpreserve functions.
+  - Remove IOMMU lock during preserve as not needed.
+  - Iterate all devices when clearing context entries instead of just PCIe devices.
+  - Do not populate empty unpreserve_device callbacks if not needed.
+  - Rename unpreserve_iommu_context to unpreserve_iommu_context_table.
+  - Check the associated IOMMU in _restore_used_domain_id.
+  - Add a comment that MMIO base is used as token for identifying IOMMU.
+  - Add a comment in _restore_used_domain_ids that IDA allocation can safely fail.
+  - Mark IOMMU state restored after restoring to prevent double restoration and UAF.
+  - Fix domain leak in iommu_restore_domain error path.
+  - Check DID start range before allocation.
+  - Add lockdep_assert_held in group domain restoration path.
+  - Add WARN_ON to catch unexpected group ownership during device probe.
+  - Add comment explaining group ownership setup and reclaim during device probe.
+  - Cleanup the full PASID directory instead of only 4K.
+  - Rename ioctl to IOMMU_HWPT_LIVEUPDATE_MARK_PRESERVE.
+  - Use XArray to save the HWPT liveupdate marks.
+  - Add the ioctl struct to ucmd_buffer.
+  - Make the ioctl 64-bit aligned (struct padding).
+  - Add UAPI documentation stating that HWPTs cannot be unmarked.
+  - Add UAPI documentation stating that only file-based mappings are allowed.
+  - Rename structs to use "liveupdate" instead of "lu".
+  - Rework HWPT preservation to prevent TOCTOU and mutex lock inside XA spin lock.
+  - Check preserved pages at the IOPT level, not the HWPT level.
+  - Return -EOPNOTSUPP if there are PASID attachments.
+  - Do not allow detach (or attach) once the device is preserved.
+  - Add MODULE_IMPORT_NS("IOMMUFD") in vfio_pci_liveupdate.c.
+  - Make token u64.
+  - Modify selftest to use live update kexec_test pattern.
+  - Use helper macros in test instead of repeating ksft_assert
+  - Rename setup_cdev to open_cdev.
+  - Define constants (tokens) as u64 to avoid ABI warnings.
+
+v8: https://lore.kernel.org/all/20261123044949.3610702-1-skhawaja@google.com/
+
+v7: https://lore.kernel.org/all/20261110040828.1774343-1-skhawaja@google.com/
+
+v6: https://lore.kernel.org/all/20261025021930.674647-1-skhawaja@google.com/
+
+v5: https://lore.kernel.org/all/20260921004834.2601285-1-skhawaja@google.com/
+
+v4: https://lore.kernel.org/kvm/20260808022723.3893618-1-skhawaja@google.com/
+
+v3: https://lore.kernel.org/all/20260614233728.2212104-1-skhawaja@google.com/
+
+v2: https://lore.kernel.org/all/20260427175633.1978233-1-skhawaja@google.com/
+
+v1: https://lore.kernel.org/all/20260203220948.2176157-1-skhawaja@google.com/
+
+rfcv2: https://lore.kernel.org/all/20251202230303.1017519-1-skhawaja@google.com/
+
+rfcv1: https://lore.kernel.org/all/20250928190624.3735830-1-skhawaja@google.com/
+
+Samiullah Khawaja (15):
+  iommu: Implement IOMMU Live update FLB callbacks
+  iommu/pages: Add APIs to preserve/unpreserve/restore iommu pages
+  iommupt: Implement preserve/unpreserve/restore callbacks
+  iommu: Implement IOMMU domain preservation
+  iommu: Implement device and IOMMU HW preservation
+  iommu/vt-d: Implement device and iommu preserve/unpreserve ops
+  iommu/vt-d: Clear unpreserved context entries during shutdown
+  iommu: Add APIs to get iommu and device restored state
+  iommu/vt-d: Combine disable_dmar_iommu() and free_dmar_iommu()
+  iommu/vt-d: Restore IOMMU state and reclaim domain IDs
+  iommu/vt-d: Preserve PASID table of preserved device
+  iommu: Restore and reattach preserved domains to devices
+  iommu/vt-d: Handle reattach of the restored domain
+  iommufd: Add APIs to preserve/unpreserve a vfio cdev
+  iommufd/selftest: Add test to verify iommufd preservation
+
+Vipin Sharma (1):
+  liveupdate: Export symbols needed by modules
+
+YiFei Zhu (2):
+  iommufd: Implement ioctl to mark HWPT for preservation
+  iommufd: Persist iommu hardware pagetables for live update
+
+ MAINTAINERS                                   |  19 +
+ drivers/iommu/Kconfig                         |  12 +
+ drivers/iommu/Makefile                        |   1 +
+ drivers/iommu/generic_pt/iommu_pt.h           | 155 +++
+ drivers/iommu/generic_pt/kunit_iommu_pt.h     |  33 +
+ drivers/iommu/intel/Makefile                  |   1 +
+ drivers/iommu/intel/iommu.c                   | 167 +++-
+ drivers/iommu/intel/iommu.h                   |  86 ++
+ drivers/iommu/intel/liveupdate.c              | 909 ++++++++++++++++++
+ drivers/iommu/intel/pasid.c                   |  10 +-
+ drivers/iommu/intel/pasid.h                   |   8 +
+ drivers/iommu/iommu-pages.c                   | 109 ++-
+ drivers/iommu/iommu-pages.h                   |  30 +
+ drivers/iommu/iommu-priv.h                    |   4 +
+ drivers/iommu/iommu.c                         | 239 ++++-
+ drivers/iommu/iommufd/Makefile                |   1 +
+ drivers/iommu/iommufd/device.c                | 186 ++++
+ drivers/iommu/iommufd/driver.c                |   8 +
+ drivers/iommu/iommufd/io_pagetable.c          |  29 +
+ drivers/iommu/iommufd/iommufd_private.h       |  39 +
+ drivers/iommu/iommufd/iommufd_test.h          |   1 +
+ drivers/iommu/iommufd/liveupdate.c            | 484 ++++++++++
+ drivers/iommu/iommufd/main.c                  |  25 +-
+ drivers/iommu/iommufd/selftest.c              |  29 +
+ drivers/iommu/liveupdate.c                    | 798 +++++++++++++++
+ include/linux/generic_pt/iommu.h              |  30 +
+ include/linux/iommu-liveupdate.h              | 186 ++++
+ include/linux/iommu.h                         |  26 +
+ include/linux/iommufd.h                       |  27 +
+ include/linux/kho/abi/iommu.h                 | 257 +++++
+ include/linux/kho/abi/iommufd.h               |  56 ++
+ include/uapi/linux/iommufd.h                  |  31 +
+ kernel/liveupdate/luo_file.c                  |   2 +
+ tools/testing/selftests/iommu/.gitignore      |   2 +
+ tools/testing/selftests/iommu/Makefile        |  21 +
+ .../iommu/iommufd_liveupdate_kexec_test.c     | 292 ++++++
+ 36 files changed, 4258 insertions(+), 55 deletions(-)
+ create mode 100644 drivers/iommu/intel/liveupdate.c
+ create mode 100644 drivers/iommu/iommufd/liveupdate.c
+ create mode 100644 drivers/iommu/liveupdate.c
+ create mode 100644 include/linux/iommu-liveupdate.h
+ create mode 100644 include/linux/kho/abi/iommu.h
+ create mode 100644 include/linux/kho/abi/iommufd.h
+ create mode 100644 tools/testing/selftests/iommu/iommufd_liveupdate_kexec_test.c
+
+
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
