@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797291321;
-	b=xKs4hA2unkFPl3v0NtRImNT9rSshC1VDggOe8hcc+aiXbmGUOa86FcV7qAFI5J5mnxUs
-	 9l61VUEPZhedubB/XgX15xFeVlbxiW4iAzq95xvevSwaDkAkJ5lwHuKAWaYlGcfnO+FVk
-	 G5AYwTd907V5nnNzbXhkDNg4WLiV59xXuB4shKKMaDRXhYi31ejNLVFncz1gFNu9eMFio
-	 NS4a25K33BZgApa4DRWg1ZVEstMPRGnQB6wlV2nVp0nkyJKexWUk+Io2auuE5lv49UrOY
-	 IqSmuVq2gOktW8X4VUEuYiWRF4OAtyTRuQJYxYFwr5mehja01xmtqi2QK+3gJ8WyITg==
+	t=1797291643;
+	b=bB3do9D5JELrLdd/OqsfUywRMCCcFcFjR1OqILmJNFr4r7GVEfDR1+G2/vbRj7TFNIcd
+	 H5KzN1OKKHocTYIyc3V7r5UxcE49cy6u4Om1ELOzPSiA4gkHCePwL+BMBhoiLKGR2b120
+	 nwb29RyjY5bWN20C9hUbBIKV4w/Mv5GBhZZb2MCFyDBbz3mFaDE0C6sbZFccZpmfGUjmr
+	 zrufOAiAHaUZWzSJHpE7/zzfEFc/LS0N+pUd3wY3ou/zP5gwK05u9QqGRTAyLJvIC4WcA
+	 YoBmukzUvQvmIQAkiIMXl9vrVOA4Q6MxCeizq8c3eNsPcTwlYowEKbTQRmNgxVs6tYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797291321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291643;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PIgYAI6UBP56fspNaMESY6aTq/liE5gEPMRnFMI0WDw=;
-	b=Vl70K8YffqwLvSj6GbpAZbbcwCZgQHLU7zAUwQYZnmZnJLYHL57MPCkI1JebRsY7xxOq
-	 b4NIDtVkX3uZVqjXmtLEkcvqXNKBYd+Y24plIw3p6FIRuwW/w8f1kZAOgBEoH0En0hwv4
-	 Eng58c5b3ZUOnf6AB5n7bjjzNGDR4pMgMv5yqfATOF9dKkPSywQXbDT/wWIAgUDPc2Jnn
-	 ArZQOVWUxrXI62FG5uNWQJNJkrS2CPhRqhNrVGpk8V+pNNiR+lVaR7UpjIPUu98N2OREK
-	 IoLswD5I6KYIGWjR1ZKlhfmTxogOrEBD3SExJ8C1dEuM9I+jzigyEapUYJy0utRsm+w==
+	bh=Wtfjgr7kMhqbAISAOSOCks8mU0/3Re9d2lkFNOXERZY=;
+	b=NrYCnyHa1FlK5tuSMi75tch2oT1J82ApIYrSmO3cdviHYBzR1ySTDuS9PpPV7yqihBlW
+	 MNeWvBa46oNBX4QV1Y+QV+fchJmVw11cGtO1N4kiYZBzMaMxHxDFzHVUIgdhs54nS+aaT
+	 5JswL2A6f5R4k9PnCX37v7/qVBPT9MsGY1H7OHCAWj26/dH+ppdHYav6vEZIGu/QKuPS2
+	 5Vm2w0YzB7wtzeu1UoxEQm3ymyxrayV4cFPtAyFAZMWiFAcPJkS8bxaZzdVm6xult8IKn
+	 oU7H2e+hGb0nCJqA3uzPKT8tmG1WG284RiefSWuqOnncJY8Ot0GKOxVwPlYl1YZbndA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fU/02Da2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPnxDjyX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A903606A693
-	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 23:35:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 875D9606A321
+	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 23:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fU/02Da2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8912E1F01822;
-	Mon, 14 Dec 2026 23:35:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPnxDjyX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 267A11F00936;
+	Mon, 14 Dec 2026 23:40:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797291320;
-	bh=PIgYAI6UBP56fspNaMESY6aTq/liE5gEPMRnFMI0WDw=;
+	s=k20260515; t=1797291643;
+	bh=Wtfjgr7kMhqbAISAOSOCks8mU0/3Re9d2lkFNOXERZY=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=fU/02Da2RuNMJObL+KY0OmnCcKOcThCyWcAs3dVYvbs2vDfcDykg/i0JG6hUZcdMR
-	 1nwu0kKG/UvD+TSdLvN1M0JBWsUA5NbSw5e6UTsjYNCRyMUbCYGv/ezClpMS5e0eHk
-	 D4RvCw8rj8HuU3a4Ev4AtM7/9rP4PNYyYRh/v72c0cXdXvLU6Yd5PT9CI+JtLocDm+
-	 RRTI182XzpjsLy5TBf1HKV3Vm/vUweMvuxvw6yQDxLZdFVP3e1atSm4XpYCim8aBd5
-	 Y5JcmQy3IJt00bJCuFTyHTKwWE6s1KvFUHfGoPDhkGT0Ls0dXC/YjqahWBUi8VCCEa
-	 zzwThp7wrHL9Q==
-Message-ID: <sashiko-outbox-269619@kernel.org>
+	b=UPnxDjyXnu1v9/YYVe6xmsiJvYoPw4AhJjkpzqOXfpLehNpMpJigs0fflceToJKic
+	 V8q6iOlBUNm9xy4scIKuXmjkWAYCA1hjEboVPGDurFHxuTv1h+oezkA95ZmbnfRBGx
+	 UC5ihCcTyeXFsZdwRRnSTRwAtmod4TnZbqmyz+WBrljw+Gv5X2kbYOeyJ0Ay8PZY1c
+	 qhQJxNGv1j6t1VubL1z3WLzMUQvWi5qfaSn5UxZMjG0pa5uZWlql8hzRVwrn7BUaf3
+	 RmJ6djBm14hZkf0i3cgDW8VDMQUINi1kEaDY3LXWYCgDUo5mbP6k49rI+TD7u069S+
+	 tWH2hWqo+tqHg==
+Message-ID: <sashiko-outbox-269624@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [Patch v7 1/3] KVM: SVM: Re-queue events that were never
- injected
+Subject: Re: [Patch v7 2/3] KVM: SVM: Add host support for SMT Protection
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Pratik R. Sampat" <prsampat@amd.com>, kvm@vger.kernel.org
-In-Reply-To: <6b62f55b5828b6b073b81e57cf56cfe752872639.1797289143.git.prsampat@amd.com>
+In-Reply-To: <fd6f49de07b4c453058d4a1a4eb85e9c9b768670.1797289143.git.prsampat@amd.com>
 References: <cover.1797289143.git.prsampat@amd.com>
- <6b62f55b5828b6b073b81e57cf56cfe752872639.1797289143.git.prsampat@amd.com>
+ <fd6f49de07b4c453058d4a1a4eb85e9c9b768670.1797289143.git.prsampat@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -60,182 +59,190 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 23:35:20 +0000
+Date: Mon, 14 Dec 2026 23:40:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] KVM: SVM: missing SVM_EVTINJ_VALID check in
-  svm_complete_interrupts()
-- [Medium] KVM: SVM: stale exit_int_info can be requeued on pre-entry
-  VMEXIT
-- [Medium] KVM: SVM: force_immediate_exit self-IPI aborts stalled ESMTP
-  VMRUN in a loop
-- [Low] KVM: SVM: stale event_inj cached in svm->nested.ctl in
-  svm_vcpu_run()
+- [Medium] KVM: SVM: stale exit_int_info not cleared on
+  SVM_EXIT_IDLE_REQUIRED
+- [Medium] KVM: SVM: svm_handle_exit() retries SVM_EXIT_IDLE_REQUIRED
+  unconditionally
+- [Medium] KVM: SVM: unconditional SVM_EXIT_IDLE_REQUIRED retry
+  livelocks sibling vCPUs
+- [Low] KVM: SVM: 32-bit exit_code truncation breaks
+  SVM_EXIT_IDLE_REQUIRED tracing
+- [Low] KVM: SVM: svm_disable_virtualization_cpu() does not clear
+  IDLE_WAKEUP_ICR
 - [Low] KVM: SVM: svm_complete_interrupts() clobbers VMCB exit_int_info
   and event_inj
 --
 
-commit d466a54059aec72d48f09b0fe52566b864ecfcb0
+commit 33932a6a9efa5eca3cf12f0c432ad73c4b136d9a
 Author: Pratik R. Sampat <prsampat@amd.com>
 
-KVM: SVM: Re-queue events that were never injected
+KVM: SVM: Add host support for SMT Protection
 
-This commit moves undelivered events left in control->event_inj into
-control->exit_int_info inside svm_complete_interrupts() so they are
-requeued on pre-entry #VMEXITs, and simplifies svm_cancel_injection() to
-clear exit_int_info and delegate to svm_complete_interrupts().
+This commit adds host support for AMD SEV-SNP SMT Protection by advertising
+SVM_SEV_FEAT_SMTP in x2APIC mode, programming MSR_AMD64_IDLE_WAKEUP_ICR when
+enabling virtualization on a CPU, and retrying VMRUN on
+SVM_EXIT_IDLE_REQUIRED exits.
 
-> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-> index 2dd05cd6b7571..949539f15f846 100644
-> --- a/arch/x86/kvm/svm/svm.c
-> +++ b/arch/x86/kvm/svm/svm.c
-> @@ -4482,6 +4482,7 @@ static void svm_complete_interrupts(struct kvm_vcpu=
- *vcpu)
->  	struct vcpu_svm *svm =3D to_svm(vcpu);
->  	u8 vector;
->  	int type;
-> +	struct vmcb_control_area *control =3D &svm->vmcb->control;
->  	u32 exitintinfo =3D svm->vmcb->control.exit_int_info;
->  	bool nmi_l1_to_l2 =3D svm->nmi_l1_to_l2;
->  	bool soft_int_injected =3D svm->soft_int_injected;
-> @@ -4489,6 +4490,27 @@ static void svm_complete_interrupts(struct kvm_vcp=
-u *vcpu)
->  	svm->nmi_l1_to_l2 =3D false;
->  	svm->soft_int_injected =3D false;
+> diff --git a/arch/x86/include/uapi/asm/svm.h b/arch/x86/include/uapi/asm/=
+svm.h
+> index e806761850921..f9f972177b082 100644
+> --- a/arch/x86/include/uapi/asm/svm.h
+> +++ b/arch/x86/include/uapi/asm/svm.h
+> @@ -136,6 +136,7 @@
+>  #define SVM_EXIT_SW				0xf0000000ull
 > =20
-> +	/*
-> +	 * Hardware clears EVENTINJ on #VMEXIT, but only if VMRUN entered the
-> +	 * guest.  A non-zero EVENTINJ here means VMRUN exited without entering
-> +	 * guest mode, so the event was never delivered.  Move it to
-> +	 * EXITINTINFO so that it's requeued instead of being dropped.
-> +	 *
-> +	 * This no longer implies a fatal VMEXIT_INVALID.  With SMT Protection
-> +	 * and Enhanced SMT Protection, VMRUN can end with an ordinary exit code
-> +	 * before entering guest mode.
-> +	 *
-> +	 * Clobbering EXITINTINFO is safe precisely because the vCPU never
-> +	 * entered guest mode.
-> +	 */
-> +	if (control->event_inj) {
-> +		control->exit_int_info =3D control->event_inj;
-> +		control->exit_int_info_err =3D control->event_inj_err;
-> +		control->event_inj =3D 0;
-> +
-> +		exitintinfo =3D control->exit_int_info;
-> +	}
-
-[Severity: Medium]
-Should this check control->event_inj & SVM_EVTINJ_VALID instead of
-testing control->event_inj for non-zero?
-
-On nested VMRUN (or KVM_SET_NESTED_STATE), nested_svm_check_event_inj()
-allows arbitrary non-zero bits 0..11 in event_inj when SVM_EVTINJ_VALID
-is clear, and nested_vmcb02_prepare_control() copies that value verbatim
-into vmcb02->control.event_inj.  If hardware or an L0 hypervisor clears
-only bit 31 on #VMEXIT (or leaves EVENTINJ untouched when VALID is 0),
-this overwrites a genuine control->exit_int_info and drops an L2 vectored
-event.
-
-It also copies non-zero SVM_EXITINTINFO_TYPE_MASK bits with VALID=3D0 into
-control->exit_int_info, which causes svm_check_emulate_instruction() (it
-checks exit_int_info & SVM_EXITINTINFO_TYPE_MASK without checking
-SVM_EXITINTINFO_VALID) to fail with spurious
-X86EMUL_UNHANDLEABLE_VECTORING errors.  Guarding the copy with
-SVM_EVTINJ_VALID while still clearing control->event_inj avoids both.
-
-[Severity: Medium]
-As reported by Sean Christopherson on v1 [1], can this interact with
-KVM_RUN_FORCE_IMMEDIATE_EXIT to livelock an ESMTP-enabled SEV-SNP vCPU?
-
-SEV-SNP inhibits AVIC via APICV_INHIBIT_REASON_SEV, so all interrupts,
-NMIs, and exceptions are injected through kvm_check_and_inject_events().
-When one event is staged and another injectable event is pending,
-vcpu_enter_guest() sets KVM_RUN_FORCE_IMMEDIATE_EXIT and KVM_REQ_EVENT,
-and svm_vcpu_run() sends a physical self-IPI via smp_send_reschedule()
-before VMRUN with IRQs disabled.
-
-With ESMTP enabled, that pending self-IPI immediately aborts a stalled
-VMRUN with SVM_EXIT_INTR before guest entry and without delivering
-event_inj.  svm_complete_interrupts() then requeues event_inj and raises
-KVM_REQ_EVENT, so every retry queues another self-IPI.  The vCPU can never
-wait at the ESMTP sibling synchronization point, spinning while its
-sibling is in host mode and livelocking if both sibling vCPUs have
-KVM_RUN_FORCE_IMMEDIATE_EXIT set.
+>  #define SVM_EXIT_ERR           -1ull
+> +#define SVM_EXIT_IDLE_REQUIRED -3ull	/* SMT Protection: sibling not idle=
+ */
+> =20
+>  #define SVM_EXIT_REASONS \
+>  	{ SVM_EXIT_READ_CR0,    "read_cr0" }, \
+> @@ -248,7 +249,8 @@
+>  	{ SVM_VMGEXIT_EXT_GUEST_REQUEST, "vmgexit_ext_guest_request" }, \
+>  	{ SVM_VMGEXIT_AP_CREATION,	"vmgexit_ap_creation" }, \
+>  	{ SVM_VMGEXIT_HV_FEATURES,	"vmgexit_hypervisor_feature" }, \
+> -	{ SVM_EXIT_ERR,         "invalid_guest_state" }
+> +	{ SVM_EXIT_ERR,         "invalid_guest_state" }, \
+> +	{ SVM_EXIT_IDLE_REQUIRED,	"idle_required" }
+> =20
+> =20
+>  #endif /* _UAPI__SVM_H */
 
 [Severity: Low]
-Does this leave svm->nested.ctl.event_inj and event_inj_err stale in
-svm_vcpu_run()?
+Can the new SVM_EXIT_REASONS entry for SVM_EXIT_IDLE_REQUIRED ever match in
+KVM exit tracepoints?
 
-svm_vcpu_run() calls nested_sync_control_from_vmcb02() before
-svm_complete_interrupts(), caching vmcb02->control.event_inj before it is
-zeroed here, and afterward only re-syncs svm->nested.ctl.next_rip.  If
-userspace saves and restores nested state via KVM_GET_NESTED_STATE and
-KVM_SET_NESTED_STATE after a non-fatal pre-entry #VMEXIT in guest mode,
-nested_vmcb02_prepare_control() re-arms vmcb02->control.event_inj
-alongside the requeued vCPU event and can misclassify an L0-injected NMI
-as svm->nmi_l1_to_l2 =3D true.  Clearing or re-syncing
-svm->nested.ctl.event_inj and event_inj_err after
-svm_complete_interrupts() keeps the cache consistent.
-
-[Severity: Low]
-Does writing control->exit_int_info and zeroing control->event_inj in
-place corrupt VMCB diagnostics before svm_handle_exit() runs?
-
-On SVM_EXIT_ERR, svm_handle_exit() calls dump_vmcb() after
-svm_complete_interrupts(), so dump_vmcb() logs event_inj as zero and
-prints the staged event_inj under exit_int_info, obscuring why VMRUN
-failed.  svm_get_exit_info() (used by trace_kvm_nested_vmexit() and
-kvm_prepare_unexpected_reason_exit()) likewise reports the overwritten
-exit_int_info instead of hardware EXITINTINFO.  Using local exitintinfo
-and exitintinfo_err variables and skipping event_inj recovery on
-svm_is_vmrun_failure() avoids mutating the VMCB fields.
-
-Separately, the commit message states that VMEXIT_INVALID was always a
-fatal error tearing down the guest, whereas nested SVM reflects an L2
-SVM_EXIT_ERR to L1 via nested_svm_vmexit().
+svm_get_exit_info() truncates control->exit_code (-3ull) into u32 *reason
+(0xfffffffdU), and TRACE_EVENT_KVM_EXIT stores exit_reason as an unsigned i=
+nt.
+When kvm_print_exit_reason() passes that to __print_symbolic_u64(), it is
+zero-extended to 0x00000000fffffffdULL, which never matches 0xfffffffffffff=
+ffdULL
+in SVM_EXIT_REASONS, so ftrace and perf always print 0xfffffffd.
 
 [ ... ]
 
-> @@ -4552,11 +4574,14 @@ static void svm_cancel_injection(struct kvm_vcpu =
-*vcpu)
->  static void svm_cancel_injection(struct kvm_vcpu *vcpu)
->  {
->  	struct vcpu_svm *svm =3D to_svm(vcpu);
-> -	struct vmcb_control_area *control =3D &svm->vmcb->control;
+> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+> index 949539f15f846..67cac0941c016 100644
+> --- a/arch/x86/kvm/svm/svm.c
+> +++ b/arch/x86/kvm/svm/svm.c
+> @@ -603,6 +603,8 @@ static int svm_enable_virtualization_cpu(void)
+>  		__svm_write_tsc_multiplier(SVM_TSC_RATIO_DEFAULT);
+>  	}
 > =20
-> -	control->exit_int_info =3D control->event_inj;
-> -	control->exit_int_info_err =3D control->event_inj_err;
-> -	control->event_inj =3D 0;
-> +	/*
-> +	 * EXITINTINFO is stale as it holds the event from the previous #VMEXIT
-> +	 * (or from the last time the current VMCB was run).  Invalidate it so
-> +	 * that svm_complete_interrupts() requeues if and only if KVM staged an
-> +	 * event in EVENTINJ.
-> +	 */
-> +	svm->vmcb->control.exit_int_info =3D 0;
->  	svm_complete_interrupts(vcpu);
->  }
+> +	sev_enable_idle_wakeup_icr();
+> +
+>  	svm_init_os_visible_workarounds();
+> =20
+>  	svm_init_erratum_383();
+
+[Severity: Low]
+Should svm_disable_virtualization_cpu() clear MSR_AMD64_IDLE_WAKEUP_ICR?
+
+svm_disable_virtualization_cpu() resets every other per-CPU virtualization
+MSR configured here (MSR_VM_HSAVE_PA and MSR_AMD64_TSC_RATIO), but leaves
+MSR_AMD64_IDLE_WAKEUP_ICR programmed with KVM's POSTED_INTR_VECTOR and the
+sibling APIC ID across CPU offline, module unload, and kexec/reboot.
+
+[ ... ]
+
+> @@ -3870,6 +3872,9 @@ static int svm_handle_exit(struct kvm_vcpu *vcpu, f=
+astpath_t exit_fastpath)
+>  		return 0;
+>  	}
+> =20
+> +	if (svm_is_smt_prot_exit(svm->vmcb->control.exit_code))
+> +		return 1;
+> +
+>  	if (exit_fastpath !=3D EXIT_FASTPATH_NONE)
+>  		return 1;
+> =20
 
 [Severity: Medium]
-Does svm_vcpu_run() also need to clear control->exit_int_info before
-VMRUN?
+Should this retry be gated on is_sev_snp_guest(vcpu) and
+(to_kvm_sev_info(vcpu->kvm)->vmsa_features & SVM_SEV_FEAT_SMTP)?
 
-svm_cancel_injection() clears exit_int_info because it holds the event
-from a previous #VMEXIT, but svm_vcpu_run() never clears it.  Paths such
-as task_switch_interception() on TASK_SWITCH_GATE consume and clear the
-requeued event while leaving a valid control->exit_int_info in the VMCB
-for the next VMRUN with control->event_inj =3D=3D 0.
+On CPUs with X86_FEATURE_SMT_PROT but without
+X86_FEATURE_ALLOWED_SEV_FEATURES (such as Zen 4), an untrusted SEV-SNP guest
+can set SVM_SEV_FEAT_SMTP in an AP VMSA via RMPADJUST and
+SVM_VMGEXIT_AP_CREATION even when SMTP was not enabled for the VM.
 
-If a pre-entry #VMEXIT under SMTP/ESMTP (or VMEXIT_INVALID) leaves
-EXITINTINFO untouched because guest mode was never entered,
-svm_complete_interrupts() skips the control->event_inj branch and
-spuriously re-injects that stale event.  Clearing
-control->exit_int_info =3D 0 before VMRUN (unless SMTP/ESMTP hardware
-unconditionally clears EXITINTINFO on pre-entry exits) closes this gap.
+When the host runs in legacy xAPIC mode, sev_enable_idle_wakeup_icr() leaves
+MSR_AMD64_IDLE_WAKEUP_ICR at 0.  Retrying VMRUN instead of falling through =
+to
+unexpected_vmexit lets the AP enter guest mode once the sibling idles, where
+hardware cannot send the kick IPI and stalls host interrupts on that siblin=
+g.
 
-[1] https://lore.kernel.org/r/arEuMojZa_kv9VXA@google.com
+[Severity: Medium]
+Can returning 1 unconditionally here livelock sibling vCPUs?
+
+vcpu_run() loops straight back into vcpu_enter_guest() and VMRUN whenever
+svm_handle_exit() returns 1 and no local thread work flags are pending.  If
+two SMTP-enabled SEV-SNP vCPUs run on sibling SMT threads of the same core,
+neither ever enters HLT-idle in host mode, causing a 100% CPU livelock.
+
+Standard per-VM core scheduling does not avoid this because vCPUs of the sa=
+me
+VM share a cookie and can co-schedule on sibling threads.  When one SMTP vC=
+PU
+shares a core with a busy host task or non-SNP vCPU, it also spins in tight
+VMRUN retries, contending with that sibling and misbilling guest CPU time.
+
+[ ... ]
+
+> @@ -4788,7 +4793,13 @@ static __no_kcsan fastpath_t svm_vcpu_run(struct k=
+vm_vcpu *vcpu, u64 run_flags)
+>  		vcpu->arch.nested_run_pending =3D 0;
+>  	}
+> =20
+> -	if (!svm_is_vmrun_failure(svm->vmcb->control.exit_code)) {
+> +	/*
+> +	 * VMRUN can exit with an SMT Protection exit code without entering
+> +	 * guest mode.  Keep the pending TLB flush, RAP clear and dirty VMCB
+> +	 * state for the retried VMRUN.
+> +	 */
+> +	if (!svm_is_vmrun_failure(svm->vmcb->control.exit_code) &&
+> +	    !svm_is_smt_prot_exit(svm->vmcb->control.exit_code)) {
+>  		this_cpu_ptr(&svm_data)->flush_all_asids =3D false;
+>  		svm->vmcb->control.tlb_ctl =3D TLB_CONTROL_DO_NOTHING;
+> =20
+
+[Severity: Medium]
+Can svm_complete_interrupts() consume stale vmcb->control.exit_int_info when
+VMRUN exits with SVM_EXIT_IDLE_REQUIRED?
+
+When control->event_inj is 0, svm_complete_interrupts() reads
+control->exit_int_info directly, unlike svm_cancel_injection() which zeroes
+it first because guest mode was never entered.  Neither init_vmcb() nor
+kvm_vcpu_ioctl_x86_set_vcpu_events() clears control->exit_int_info.
+
+If a prior exit left SVM_EXITINTINFO_VALID set and the guest resets an AP v=
+ia
+SVM_VMGEXIT_AP_CREATE, a later SVM_EXIT_IDLE_REQUIRED with event_inj =3D=3D=
+ 0 can
+re-queue the pre-reset event if hardware leaves EXITINTINFO untouched.
+Clearing control->exit_int_info on svm_is_smt_prot_exit() avoids this.
+
+[Severity: Low]
+Does svm_complete_interrupts() clobber VMCB exit_int_info and event_inj
+before svm_handle_exit() inspects them?
+
+Commit "KVM: SVM: Re-queue events that were never injected" folded
+svm_cancel_injection() into svm_complete_interrupts(), which overwrites
+control->exit_int_info and zeroes control->event_inj in place when event_inj
+is non-zero.
+
+Because svm_vcpu_run() calls svm_complete_interrupts() before
+svm_handle_exit(), dump_vmcb() on SVM_EXIT_ERR logs event_inj as 0 and
+misreports the staged event_inj under exit_int_info, and
+trace_kvm_nested_vmexit() reports the undelivered event_inj as exit_int_inf=
+o.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797289143.gi=
-t.prsampat@amd.com?part=3D1
+t.prsampat@amd.com?part=3D2
