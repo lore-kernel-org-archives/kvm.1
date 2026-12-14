@@ -1,87 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237485;
-	b=4Do6JZg63+1pcV50zWB06rQIqsFhjvlmWBQvbMAfB+Yk/MIvGSFvX+l1NXIkc7gI53iz
-	 y0W93lkbVCQ88UgFADlEsbAMIuOr4JRzqpunT5KdaLPvZDvt5n2ZrcNulLXGokBjszNnB
-	 32bd5UqGwlFKCWrTOIs5p4ivfgrjwZ0hL3RAA3mzljEjQro5YtK8M+Qf6EfY5pLZSZvjJ
-	 9FWujKwrOefPb+1mdloRJM7aliS062hGbSGSxK2LErgwdpAUvoa5Vt6q2G2goA9KxzY73
-	 Oiu6gjBptY+ol0u/shY5jATY23vVUmMzJVQF6oTwn7QnYkWsvuEocGHcf2BCfCXz5TA==
+	t=1797237700;
+	b=VpVfkdjciFyrzDgsWtQRw9ImatDCKlXYxVB8iV2pxUkqkNs6BLl92MaCqTdLLu+BN/v3
+	 H7iOl7CT0IvSegSdYnTr/sl+MSS5eL+3EGu85ZJ/jEfHJoELpNcTmRXmhYq8/6oGCthm/
+	 nOYX+Nv1g3b1PR3gYRohssNQgYUm1dVQKKB7WWam9G0oxRJDbCWVKPnTTVqbY8YbwEtq8
+	 rh3m8eY6fSrd76fL60Kx2Ji/7uwNAXBxG4gNGvmuZUoOxPKG3mTVQK7auotuhlIsqQJK/
+	 yItxzaS59XKDmiLSe2tOuNMvbxsxxlKAbocTEmpP9yM5Rz3kgAzR5mOdFjIAYYaRR2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237485;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iUvYDFmGHedkN4jOQ2K+aG8nH7RrALi2n4gn10HtjwE=;
-	b=GG1TrNSljFDJJFnR+g8oVv1hvYq4mMCpBmpCOJjrmK5lwaqUj83Tz5/PVjFTj8Vlrgpy
-	 dgZkqzw3yeX8/LQ5UaNxTPkN5Ej+FgGuqY3rkcdMh2KI5l7X6PHa1/xSf+cCbZGphkMpy
-	 546tBe90UjPHFVZZsIanP5OnkBddlGtuJYWaO02uqQvVBWEz91geRUF2TzqedNK1ZhXUa
-	 rnAWq+ANawnkI6Cxs5mXbLR3I2xRkIUdSBEpCKrupWLesXd5YTtLx4CXg82VZx8kB70HG
-	 rogS6+PepwlAul5HRNbJ4LPEBgUGL01eq8WU2oqvCrVXPQTxEJhcXmF2mjF3G7oZLZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237700;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
+	b=3X35/oi2rf/O2HOWl3pYCBFp6dwiSD5LkACk7KMeA1CnwjQHZqHvdk9xjEcUON9q50/D
+	 UDfi//yoWPAdooiUObG1wWIv/M7ybMSmwczF9KVwZlGreLrYCWQm2GHvjQJFuR3Rhhvxd
+	 1hZWLGHgPPRU+t21yTkvRGhPIsrtzny2WDMNl900q26Bcw08jSse1HYvhEGmGl5zjLioN
+	 BmpfX7agcpIJwmz+ELyyYQ/Fdf64LvP5Kgj7seQO/Tt+HgD3sj0RP7S2uEQ9Vavv7yzyH
+	 TghZYTMYQ2u0jzOUAmOybL+ZZXF+EnOBzQdLgvds6YUvIwHX/fjiHfWohljCZgnu8Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M0RUOLv8;
-	arc=none smtp.remote-ip=95.215.58.106
-Received: from mta1.migadu.com (out-106.mta1.migadu.com [95.215.58.106])
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Haa7pBAd;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EE2606A31D
-	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 08:38:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7EE2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A76606A32D
+	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 08:41:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67A76606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M0RUOLv8
-X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=0Dq8J4FuGZ/ldLBT6a7ZvjFi7GT/IZ8CmDjN2xQwo3I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797237482; v=1; x=1797842282;
- b=M0RUOLv8l5WRih7B8qqqWIyP+abYKQFmuM+KQofaYzWU5Z6Qqf276zm+qOriUS5qsV+IXNe9
- esqNgo8Hs704X2Mcov53oADG2uj0z2DdZfhYldoGjByU8DaO8SNJf1x75STz/lfP+ZyRSlRxkpV
- YUlk9bF9iUGXefQ36cYuQXkc=
-X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 162609bb1dfcbb20;
-	Mon, 14 Dec 2026 08:38:02 +0000
-X-Mizu-Trace-ID: 162609bb1dfcbb20
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Oliver Upton <oliver.upton@linux.dev>,
-	James Morse <james.morse@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Christoffer Dall <christoffer.dall@arm.com>,
-	Fuad Tabba <tabba@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	Gavin Shan <gshan@redhat.com>,
-	Shanker Donthineni <sdonthineni@nvidia.com>,
-	Alper Gun <alpergun@google.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
-	Emi Kisanuki <fj0570is@fujitsu.com>,
-	Vishal Annapurve <vannapurve@google.com>,
-	WeiLin.Chang@arm.com,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Kohei Enju <enju.kohei@fujitsu.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of memory
-Date: Mon, 14 Dec 2026 08:37:57 +0000
-Message-ID: <20261214083757.3352502-1-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210110722.31693-11-steven.price@arm.com>
-References: <20261210110722.31693-1-steven.price@arm.com> <20261210110722.31693-11-steven.price@arm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Haa7pBAd
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-49d05d51553so21667595e9.2
+        for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 00:41:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1797237697; x=1797842497; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
+        b=Haa7pBAdGGIokYTHNQtAKv8ngTMETGcYt2rIaYK1Cwl8SoY+CosVq6tefKF93nKUds
+         X4PfkRNgh6pXPQDshOp0vqMw6juO6FhqAonLfnUPaYw/vIYTQa+lGh5WEnP+1ryLgVBa
+         iE5TkFbnT3JNfS9vOaPCIuX0dPTtjMveqlYlRycKzE3Fur5SYKU6h4oE4jntGNzdYvsz
+         pUhZFy5FNQljAhi3mqbUzUflJPbNcC9PYeFDId9TxV6AFnMib+Bo6f+SPavksPXa43tv
+         W5jPTBROIVYh9grEGto6if/EuHdQrf9kkvsqIAq8oHlewmB3zoqk2yNZ3lPzPZ05gBrg
+         QlPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797237697; x=1797842497;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wNrQc0m0Niu+HDvShAIoaOOVgId5cHxQ8nd9OiX03Zg=;
+        b=qSPCt07jH7DOqFQV0ueI46pfk8edPeN+Ffp1lKvxE0Rz+RaDmdPWIIrM/NZmHJIlIP
+         IFMAgR2qm7z0mpgM3INMrR68LDoyMv2yjaSuc1RCDMmPTpojppIK6eBxYCKGnm06QSQM
+         HaGSB7A9DtW4IgaIudIgc+jd2k3CGzqrZXVlBdM0ws+3QODabCJgpbYfZSEHf0TAAchb
+         IX2l90u0uFAXTLmqK8NpiUjccuVK5Jx36mTaaFve0Hc2kLDCIByvv6wgn3LS2mzcG0TW
+         b3wrAQJ2Y5xJftJcbs7OP8od6PXn4CfKhJSQf/PgRcCCU+j+cMpn9euW1YxiTTh1ozsV
+         pE4Q==
+X-Forwarded-Encrypted: i=1; AL+hErEwux5Ir6n95MGLhQqnkgkQtRAk63BuKPqzW9KQXYdpGlMYjnqC3ZfQo4Pushs7EGERViY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8MY4JfK6Ys3feVnCSqAYK28kAoO5jW66/rIahZwiNlGp5c9sAo
+	1b131Iun6mMthOLyZcanUA6yAS+qN4geh+9/u3/BzQGvOKv14qB4hxOSktSKvz/Fls4=
+X-Gm-Gg: AZFdTZcQKxg1w9dtvKQBiakWIVOPWdqTutkR4G4HIGH8b6hX/8jpfXwp5JYlCCH+AkU
+	/xFH+2wXsXV1v5ea0ehA9Qxy1VWRS6c6ZqCs+xmipMDi8DpQmCs+LqkNG8pxO3MAw9k+CFpxLTN
+	/NnlBVcpbyhrDwm7OOvqmhcwAx5jbVeU8Gg65QfS/+zSzeYAKWDGPM2ysaeHpuWWG/NJP5umjnl
+	dLZarWety7DxwML1ShBibfHJLrOJ8S7Hiz/NyX58jI9z46PkHwnDrBuAjHeIdx/qbVPX89C9emJ
+	IUZha2mlVr2/cc/u5Z+feoK8d/6aBZQxozrqFDlISngcQhTg+20d8nAKholV2ZjljunRxCegdxd
+	esuB4TVov494XDVs39714IIiGk3MMu3vjErDPOoHiHYcYXxsxoUZ2jJZtbn3Czh2y+8R/ak0rWN
+	I9IQn3z8FTtZY5zgyWcmsJPzmViiPbqmkigSp1HHcbd9iTdNzx8jlnKP756+RMBhrqqzpMA+VEf
+	OhPEadraMkDkLEV8Gv1go8ArBav8bvbLK5lAFTPyffZ0JT/XG/Q8m5ZjGjTi9iI4dz/Vwmx5o+b
+	bdZolzF4BXqymgb4ZAfqWsQlYyONFbk9iwyAlg==
+X-Received: by 2002:a05:600c:3e1b:b0:4bd:46dd:e65a with SMTP id 5b1f17b1804b1-4bd46dde71fmr59290565e9.26.1797237697366;
+        Mon, 14 Dec 2026 00:41:37 -0800 (PST)
+Received: from localhost ([128.77.52.125])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d73adc9sm8527936f8f.58.2026.12.14.00.41.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:41:36 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:41:32 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Peter Fang <peter.fang@intel.com>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
+ and generated files
+Message-ID: <ax-rrtzCzMyQw0e7@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-9-jiri@resnulli.us>
+ <20261208201716.GA1125654@nvidia.com>
+ <axkkAlhECrhp6HBX@FV6GYCPJ69>
+ <20261209133339.GL139675@nvidia.com>
+ <axlq9OdfXKPDN9LI@FV6GYCPJ69>
+ <20261209151122.GS139675@nvidia.com>
+ <axpjlc3AUmhgc-Ld@FV6GYCPJ69>
+ <axxsURu5RY-REPQq@intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -91,33 +114,84 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axxsURu5RY-REPQq@intel.com>
 
-Hi Steven,
+Fri, Dec 11, 2026 at 10:34:09PM +0100, peter.fang@intel.com wrote:
+>On Thu, Dec 10, 2026 at 09:38:05AM +0100, Jiri Pirko wrote:
+>
+>[ ... ]
+>
+>> >> 
+>> >> Fair. I looked researched who reads these values today::
+>> >> 
+>> >> - Confidential Containers and Kata put the digest of their "initdata"
+>> >>   (agent policy and config) into MRCONFIGID, HOST_DATA or the RPV, and
+>> >>   the agent in the guest compares what it was handed against it.
+>> >> - Azure does the same with the container policy hash in HOST_DATA.
+>> >> 
+>> >> So on every platform it is one opaque value, 48, 32 or 64 bytes, in
+>> >> practice a digest of a document the host passes in.
+>> >> 
+>> >> The other two TDX values are different. All three are set by the VMM
+>> >> at launch, 48 bytes each, but I found no reader in the guest for
+>> >> MROWNER and MROWNERCONFIG. MROWNER is checked by verifiers from the
+>> >> quote, MROWNERCONFIG by nobody I could find. The same goes for SNP's
+>> >> ID block fields.
+>> >
+>> >Yeah, not sure about SNPs other stuff myself..
+>> >
+>> >> So I would do this:
+>> >> 
+>> >> - device-get of the base family gets
+>> >> 
+>> >>     # What the host set at launch, immutable since.
+>> >>     personalization?: binary(1..64)
+>> >> 
+>> >>   filled from MRCONFIGID here, HOST_DATA and the RPV in the other
+>> >>   providers.
+>> >
+>> >That seems a reasonable place to start.
+>> >> - ignore mrowner and mrownerconfig in TDX provider. A verifier has
+>> >>   them in the quote.
+>> >
+>> >It looks to me like the two owner IDs are also intended as
+>> >personalization information as well (and nobody used them). Why they
+>> >split them formally is mysterious.
+>> >
+>> >I think Intel should decide here if we concatinate all their values
+>> >into a giant field or we expose owner as say personalization_owner
+>> >with the two concatenated?
+>> >
+>> >Though given there doesn't seem to be use of it already maybe it was
+>> >just an idea that didn't work out and we can ignore it.
+>> >
+>> >We need to document the mappings for some of this stuff so admins can
+>> >figure out how to use it..
+>> 
+>> Peter, could you please provide feedback?
+>
+>Hi Jiri & Jason,
+>
+>It took me a minute to poke around and do a bit of archaeology on this.
+>These 3 fields came from some learning in the SGX era. Some SGX users
+>wanted separate identifiers for their environments. For example, in a
+>secure container type of use case, MRCONFIGID could identify the runtime
+>layer. MROWNERCONFIG would be for the workload running above the runtime
+>layer, and MROWNER for the owner of the environment. This was previously
+>discussed in a QEMU thread [1].
+>
+>So in today's context, I think MRCONFIGID is a good starting point for
+>the common layer. I think not mixing all 3 of them would be better,
+>since they are intended to be used separately. Leaving MROWNERCONFIG and
+>MROWNER out for now sounds okay to me.
 
-On Thu, 10 Dec 2026 11:07:20 +0000, Steven Price <steven.price@arm.com> wrote:
-[...]
-> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-[...]
-> +static int realm_map_unprotected(struct kvm *kvm,
-> +				 unsigned long ipa,
-> +				 kvm_pfn_t pfn,
-> +				 unsigned long size,
-> +				 enum kvm_pgtable_prot prot,
-> +				 struct kvm_mmu_memory_cache *memcache,
-> +				 phys_addr_t *mapped_top)
-[...]
-> +	if (prot & KVM_PGTABLE_PROT_R)
-> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_READ);
-> +	if (prot & KVM_PGTABLE_PROT_W)
-> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_WRITE);
+Cool. Thanks!
 
-RMI_S2AP_DIRECT_READ is BIT(1) and RMI_S2AP_DIRECT_WRITE is BIT(0) in
-include/linux/arm-smccc-rmi.h, while in S2AP direct encoding 0b01 is
-read-only and 0b10 is write-only. When prot has KVM_PGTABLE_PROT_R
-without KVM_PGTABLE_PROT_W (for example on empty_zero_page or a
-PROT_READ VMA in a writable memslot), realm_map_unprotected() would map
-that memory write-only. Swap those definitions in arm-smccc-rmi.h.
 
-Cheers,
-/fuad
+>
+>Thanks,
+>Peter
+>
+>[1] https://lore.kernel.org/all/31d6dbc1-f453-4cef-ab08-4813f4e0ff92@intel.com/
