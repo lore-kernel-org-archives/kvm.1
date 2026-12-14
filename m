@@ -1,116 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797217674;
-	b=OnJbUZKA9T+IqgVKJI45UtbOLlAD6yD3IjYtPNB2j2amVz3eq6SAEGPEcZCmtZCZz4Gt
-	 f1yU9yniSHRGNE2h7QMfipXqvnInrY88b1uEctg9khvNunM7Wm83mGAJSH49yEvthMe+c
-	 jt8H6We7/cwF0eydOympOAwjDDziBGVtDB8iqqJqqQJ/x4gknZu7fv6PICB2j9hAyvgpf
-	 511/zTH0Ur0LPskLPshaBVRNVj2b1grQIr5lqxfdYsn+Uqt3ncHxt3n5QmldzQjKkCkDu
-	 xsFSL/V9V+BQ26/3UogYWV1C3uncbQxq5K2H7+0PHjNsJYu2C9G3eLcSUQHKQzdgIPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217674;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wDuTb7Pf1T/Y66tteoUl8b/GulOftczrrPshyKkFJJ8=;
-	b=YAL62Yad3rI9Y2fok6f2Oy3OIc4q6rlbYNw+aDfWeaSXAr33N6hL5Dh4QKXGRGTJ4gJH
-	 dPyROpvegHfo20KVi4bXdP4V5NgWWRyx5Zq2akdLnlPRlsXSU+GtDL67VWoZG0NgylJXY
-	 0m81u8Me3DQ9PNVJVtCLGZZlB4pA76mwMyy2z3Ey7LbrmXh9FeS79zdWbBQQfo8ZKceI4
-	 t8sVCsYNb+Oe5/m6dswONgOGCYiCerpijKXeCRM2VXeM/bRN6IYoRW8br9UDyCcJSp+31
-	 PlQ7aj3EWllb3HMcNbnEytmikzaONTq/l4i3OBhiTws3tu2y4oSGSFEDHN2mxVl5lug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="g/zRSod7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.1
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013001.outbound.protection.outlook.com [40.93.196.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.37.100
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797218367;
+	b=3b6q/OtcYvvR7nJ42BDNqKxZn9JVASnvvpFa5CpnMdT+9ddcEXOo3/yaRFobbp1JfYeo
+	 Ihfj6FNUp+kgvOHY6w02BKbhjYXjA/aq45uOniL6T3zXU56wexKpLL4Mks9+Vwnux1ai1
+	 cfevbH3llb7hflkGaW++UPGMqVNtnhj7iEKTbjfEdgMcGuthAQYPCP8F8ijkXBj8sBbW6
+	 2+ySBlmGkwGWJpjnsYQ+W0t5QvsWamDa8z7uoz/Q41qtSAg9V7zNJkfURAFvV/V3Y215y
+	 Uk3t5d7S68EhUrf9ZG4XT2VhDvOfZmXwgL3GuxQLsWjjlKGx2U7Hjnh4eF68BkPlAfA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218367;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=TvCqPkqJ0CNdjACTHpGpKmcuAqDOtaE8xk/EX4Hvzgo=;
+	b=EvffbOR8c3i8htZPut3PURMdXjDsXKdw+otJR+/hdPBbLRXGF8D6BBJl492uwrdKOA+b
+	 QG1aZzhT6wryrcUja+mebNWchS9BK5OMKQgxVFW2GXr78jeN+HqUYd0ujN2xr3EcYPkPY
+	 mKwL91JalEBEX7RP7l7t8qX/K558/JVb5W9H+Noum+/9v+mPEA0Er+MwTPsPj7oX+fFRI
+	 ne2w0H9i4IGLdFGNkgbuQv6NzztWvjEhYosJVBnhjnQI4a6MTkSAEPXtnYxDIUmQBJ9H5
+	 zbEw+BJdEwuIzmWHFznm/D4IUh8Bw4ya6LATfFgmJqkxiM14yuyUwTIJ93IucvWMIpQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b="Kc/fKKz6";
+	arc=none smtp.remote-ip=139.138.37.100
+Received: from esa12.hc1455-7.c3s2.iphmx.com (esa12.hc1455-7.c3s2.iphmx.com [139.138.37.100])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC9B606A31D;
-	Mon, 14 Dec 2026 03:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC9B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17885606A31D;
+	Mon, 14 Dec 2026 03:19:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17885606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=g/zRSod7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Oft5Lk+NOu+HY/R9K8Hm76ORktKHTImlyZ2SUkLa58aYo7Gi0rI+0HdLwDd31jYT9HZFvzXGDRHOEuxkkkcCvbf2d84N0/qgBoi87/W9gwcnbjj259/hD98skhBVegsMDmljzAqj9jLTGxr0bM8wg4OQfh0Kpc6+aErmmLUPACOd1OpjaQzSVkZnrLffc64h/ALFwYlR+BgZoeC9tpj+5YZumIBfUNbgQX46VzxiAk/7SHtoiXMm1GHZtIGZbjeatxS580xJ5hDtyLTfYxOHrEqwaIs9QduifwFZvACUJjMWMWVQay7CODZy/GwbF80BJy9XcpqAfMggnYpFcD8CSw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wDuTb7Pf1T/Y66tteoUl8b/GulOftczrrPshyKkFJJ8=;
- b=KJswNlPfcG500lN483jxH1wYQxIGb7GNObO/t6G0qa6x8rP7IY8UT/gV7VGKGAmj4xXAIEMHLicSNcL1ycchVABX8l8GlFABYmn8qh1HB+II7PY6k5U6/mQ/2KS0Ijn6VELHmVSD/M0SXb7Os/KOp/lh961+flLgOlageocCGs7wGcAKgLHj7nCQyoN8J48RQK/FTGUIEz69R3/VPugG8kf2oWyNsePy4WYnMHWnfm2cFBdHHSZv4BRn0EWCGt7qh2WUimIV7LISciP6NEP1G0Yl/wm9HVwmSrpbpajO072Y02iaxKV5Lh1Fm7kWXZQGAXPivt+hAlt1izu3sxdU1w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wDuTb7Pf1T/Y66tteoUl8b/GulOftczrrPshyKkFJJ8=;
- b=g/zRSod7Rwz7iTcWRH3C4VaBXzJmZH9ismPqXSMLk13u1pjYi5OzPA6CYchvCg8zdpjlvdMwzYgykcFItVssdsH+HnCTmaQiRGp9uOH/M4DDiuOeSPyYuYl7RmqaODLL0IKbJe/GOCWs/czEgrKdY7DY++WJt31RvZXNBo4kSU0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by CH3PR12MB8910.namprd12.prod.outlook.com
- (2603:10b6:610:179::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 03:07:49 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 03:07:49 +0000
-Message-ID: <30d712fd-eb67-4559-890d-8942bc621e1b@amd.com>
-Date: Mon, 14 Dec 2026 14:07:39 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 02/18] virt: coco: tsm: Require PCI operations when
- registering a TSM
-To: Xu Yilun <yilun.xu@linux.intel.com>,
- "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
- Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
- Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- Samuel Ortiz <sameo@rivosinc.com>,
- Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
- Steven Price <steven.price@arm.com>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>,
- Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
- Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
- <herbert@gondor.apana.org.au>, Jonathan Cameron
- <jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
- kvm@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org,
- linux-tegra@vger.kernel.org, patches@lists.linux.dev,
- Lu Baolu <baolu.lu@linux.intel.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-3-aneesh.kumar@kernel.org>
- <awzhx5VvnK/HZyuv@yilunxu-OptiPlex-7050>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <awzhx5VvnK/HZyuv@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P282CA0194.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:249::20) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=Kc/fKKz6
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1797218366; x=1828754366;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=EfjCI/n4ZgnR93k+V6Rpf9ThMhRLg4SAVazfnfqh1iE=;
+  b=Kc/fKKz6XEbRDlWM2PPo7zsBgJpU5Oc+KY3bxL1xFrMxcwuRE6Swd4+d
+   iyxW93P4R+ubzjZy9VbVJ4e/dISHXWKCNbN9fGqGxx1PRk2hA2Kw7LOlt
+   2JMSAOZnu6oi27H7dlvmobCd+tfOCNJyDLuEJOLz5SSjS+MI6rrvo+pdF
+   71u6O6sB7f5B0YD/C3+xPpdbh8kWxOsogtvcf7F5DRf9DazqTIZJ0BjYY
+   3YdtD2wLdhMO7qtPVCfwd4tzyJzxme4+XDOKkaOJqnH+k8ISr24cnnO9q
+   MCa+7PvectPaadY3lx1fnblPUF0pnFjZZG1URZPp5CGl0pTYP3rSwbhGF
+   g==;
+X-CSE-ConnectionGUID: P50E4s1wQhm/tBFTU14NYw==
+X-CSE-MsgGUID: CrsW7aUeTBGJRYuQlwWJig==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="243040480"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794841200"; 
+   d="scan'208";a="243040480"
+Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
+  by esa12.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:19:24 +0900
+Received: from az2uksmgm4.o.css.fujitsu.com (unknown [10.151.22.201])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 544391C1C70E;
+	Mon, 14 Dec 2026 03:19:24 +0000 (UTC)
+Received: from az2uksmom4.o.css.fujitsu.com (unknown [10.151.22.204])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2uksmgm4.o.css.fujitsu.com (Postfix) with ESMTPS id 10B7E140038B;
+	Mon, 14 Dec 2026 03:19:24 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.5.68])
+	by az2uksmom4.o.css.fujitsu.com (Postfix) with SMTP id A9A5C40433D;
+	Mon, 14 Dec 2026 03:19:16 +0000 (UTC)
+Date: Mon, 14 Dec 2026 12:19:17 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
+	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
+Subject: Re: [PATCH v7 06/11] KVM: arm64: CCA: Destroy RTTs
+Message-ID: <ax9J7bMhlX_y8Mn8@FCCLS0092175.localdomain>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-7-steven.price@arm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -120,89 +95,127 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CH3PR12MB8910:EE_
-X-MS-Office365-Filtering-Correlation-Id: f03cdeb7-a4e0-487a-9a99-08df598f6f38
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|11063799006|56012099006|4143699003|18002099003|22082099003|261028144727099003|261026140227099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	YwhzGHtqqnkfEF7v1+pKYPFnwgjJ2N9Dx1zVjXorpwpw1qMu3q1d5GEKHdQ0RRxSFKXr7PPymIAnne8AcL8nwbIkKpSrUhc9RSM6Lfl91rGNNqN1c6gXMdjv+kGuT1ggau5xJdFJ8aosg3QFMzpC/E84MnwzG3MZLjJsoQiqsefHTKw0sj3JRxLkmGPaZq17qSHPLBs+Vj9PiaBsmreTOouTxpenqLsmjHJc1UA1uAM/pgOe8r0xOb52oEkOlr0vuJOr5CHWznYnqXGkNIJKUwxsDsloxy5Y7fj+TKIZodc9tzJP2MVTwRJRNJAxzoMwrOx2j0Rrz3Am6T8BJNVvibbLgwdORjF907+Iry5epa5eEknuFvmQTHWduRtxlL5XGZ5+0WTeYkPnr8X7x5IyGqtrJ9Vf6Huiqw8xvMpOBj35HvP9NC7eRZ6oKTVZnO8n879TYrMk4v4rkCXjD0/ecJPAvvyWeEdmP50SEpv5A89aejBbq+BYwslE3UQvHib9o6oEYq2uGYHT3pjttdeocdDU0JpM/cmcZSlwpvqQGeiSrXtPitOCiCa34pZEp87emTWkt6S389ZGKjqy6Kekq3Wa8OPq76vzi7w9fn/nBFDD5eOQULT44zXdwJvsGfk2to1zfJ0rFS7iLZb0fwCPapVeH59KZyQCBbj31RU08uo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?OElyQ0dVWEU1VWtGYXFrd1BwaWl1TWkrVXVGMkZuQVcrM0lRWUlPdExiZ3A5?=
- =?utf-8?B?ZXhqQ2FVU2F5WXhYODQrRUNWSC9ERUNLNmZSb05OVWsvdEF3NDVBanloaUNp?=
- =?utf-8?B?VXNPb3lEN1F5VjdPV0tLUUJIbmFEQ05VYWFjZzd1N1hZMVh0OFNBWEZBandy?=
- =?utf-8?B?UEFES3RsY2NEMkxkNXFwQzVtZ3U4NE9hSVYyb2JJeGNCdENFeDdFSGhWYUtF?=
- =?utf-8?B?STJkeWZsQ2txVnBXbmh2SFR5MkZhSzhjUzJhVTJCRW1HQzk5MU14Rmt6SGNk?=
- =?utf-8?B?R2kxQnNmVXNQb2psc0FncHVvVlZQZ3RabjBjcXYzdEUvVFZtQkFGVjk3c3k4?=
- =?utf-8?B?UENUV3ZhRWhzSStGZFVvVytGL3daQmg1MEVnWCtDT2lLQWgxSFhsR1k5aDhT?=
- =?utf-8?B?eTUxNHNwaG5JWDEwR3p5bnpNQkxwcTZ2SHYzbTlSdTBTNEJpbGwxZ2ZocTdT?=
- =?utf-8?B?UnlRM2NJS3NBOUNwSmtCc1g5aFNtRS81WWQ3LzlVYkVGWVFZbkRtdHFOQ3dH?=
- =?utf-8?B?dDhUZm5VbmJVbDVvaVVUU1BPa1dnQkZpbDJLR2JPWEc3a0JzSnAyd1Awb3Qz?=
- =?utf-8?B?Z0NYc0dWWVdmSy9iUUJ4OEg2aHVnb3Z3bnlER3l1SzlPa3VmZG0rV1ZzSjJN?=
- =?utf-8?B?YS9SWHJuaFYrdFB4THRjbzY4b1lDdDhvTXI2cnNsVUs5OFloUFZJc2xwNndx?=
- =?utf-8?B?eHRvNDdMK3JuUFBWTnR5Y3o4VTd6VThUYUphTDFJTGtZNTlRbHVlTlhMNHdk?=
- =?utf-8?B?d3ZEK3BZSDBXUDZmQThQK0lsNzV0RFZPd0J6aVA2OUVEL0FaTjdmZjc3ZlQv?=
- =?utf-8?B?LzVKbmUzVEpGallJMitKKzlwOWNlU2hHSFhmMHRxSmczRkcyOVQ1ZmE2Syt3?=
- =?utf-8?B?bmNHZzBqUjQwRU53bEMvaGxZV29RUHBZM2ltWnJWbXlBV2xiWXFyWVdsVnZy?=
- =?utf-8?B?Q3JHTFJjSTFyZkdLODl3dm5ldVpnQlFGYmI2TjJINzM4R2Zna3dPNkJwUTRn?=
- =?utf-8?B?UVFrcXR1U0hqeCtRVmpCRlh0RUhDUUcyY1YvdXVQM3dwUkhmZWx2MmhyeHp0?=
- =?utf-8?B?TytVZkx4V1ZnQWRXZzRnUmJOSjgvM1RYbHZsTnM5SHJxR3hQMzZJYjZJcFpn?=
- =?utf-8?B?bU5MZFZZOVFSWFQ0K3dkd0hRT01HNUJMK0p1R3N4NUY4V1ZHdGdNOGVpNXZW?=
- =?utf-8?B?QW9WT2RDWXNQL1c1K0h3U1o1R0hjbVdtMUZPZjVOQXN3U0tNWlczbmFQcXc0?=
- =?utf-8?B?em9hRDVwTVh0ei9KcHp0MVRIOG8vUnJ6UngxdXRCMmY3ME5RZlMxc2VCdVhp?=
- =?utf-8?B?LzIvWjIybmgybVg5Rk5OM3ZiMmRrM1huTVhEb1c2WXE3UDdVTnZlc01Bd1pP?=
- =?utf-8?B?MFVTWWVkWEFMN21KbnE4bWE0SHNsOUN2VnJSVmNLa0lzYmd6ZG56Y1lOM2p6?=
- =?utf-8?B?dTVoOVZSKzNIYkpPQmlXWVFXQk1XVStodFJTc0YrNjRYalI1WDFTenFUdkR4?=
- =?utf-8?B?QU5wMm1NUVdZMlRWVE5WamtwUkxtSGxKcVpOcXB2S015STE1YkFWQ0NUTnNV?=
- =?utf-8?B?aWtYbnJRcXFENm1HNVVOQi9oNm5UQmVkd0RiTk0yOC9HQnBhQ1dCb3ZrdnZ4?=
- =?utf-8?B?cGgzaW1aaldwd09MWjJQWDNiZU1vVEYrYm5IVFRjSEhYc2p0dm9yOVl2RkZw?=
- =?utf-8?B?ZDRBSm0weUNVdTZrbEdkSzVaK0lpSkE5VTRsdWVGa2dOYlVWSXE0LzFPMTlC?=
- =?utf-8?B?MlZjUjJQVnBNQXNCVWJveU1pc2M5bXJTeDlOQkRJMW1TMStWNEwzODZtR25z?=
- =?utf-8?B?MERUdjZjQmtaR0Qzc2tKQ3ZZS2tIZ0xrTzM3NWRYNWZjYThhOTZkbkFCS0tE?=
- =?utf-8?B?bXpoSnNUUnlnVzl1LzZwSytEeEpVcnJBQlJjMUp0L0V5Ymx3NGJiblBNbXZR?=
- =?utf-8?B?eGt5L1VIRFNXN2g4WlhQQTV2eWk5SGJoRFJ6Nm81NzZkT1BZTldVVmJXKzZK?=
- =?utf-8?B?M0czbDlTdGk3ZStac2w2SndFRHZBRTlQbzluYUE4U3AyZitKNHcwcU5QbEE1?=
- =?utf-8?B?UHowTXRJWFIydXFZSlM0U0ZXNmx0N0o4Risvc25ITE1kWGJzRmtMOG1sSjI3?=
- =?utf-8?B?VEtTYUFoVStrK0xENGtEOW11YTg1L29JUElQNzNpMFBWNGlMcnRDS05QbEFo?=
- =?utf-8?B?ajFmaXlyczJlaEFkTUhyUExQZnROaFRHMXhOa3dQc1JEYWgwVGtONGxWaFFE?=
- =?utf-8?B?WDhwN3ZuSUV0dzFXdmFpcGhxcnR6VmJ3Nnc1WCt6VElDQUs2d0JEV2M2UnhZ?=
- =?utf-8?B?WFlUd1czcHQrMENPb25MV3pPZ2k0VHRiVXFlOXpHc1dSeEF6NXppUT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f03cdeb7-a4e0-487a-9a99-08df598f6f38
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 03:07:49.3700
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EYOcGO29qHmAprbRbC5gHhJO8yXiQJHPO3VP1UhDblZLKlilqKAU+nphTDJyOPotckYqO+Y5Z+6e7hE7tylERA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8910
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210110722.31693-7-steven.price@arm.com>
 
-On 30/11/26 13:39, Xu Yilun wrote:
-> On Wed, Nov 25, 2026 at 01:41:05PM +0530, Aneesh Kumar K.V (Arm) wrote:
->> Reject a NULL pci_ops argument in tsm_register(). Every registered TSM
->> now has PCI operations, so registration no longer needs separate paths
->> for TSMs without them.
->>
->> Registration guarantees pci_ops is set, so call pci_tsm_unregister()
->> without testing that pointer again.
->>
->> Cc: Alexey Kardashevskiy <aik@amd.com>
->> Cc: Jason Gunthorpe <jgg@ziepe.ca>
->> Cc: Lukas Wunner <lukas@wunner.de>
->> Cc: linux-coco@lists.linux.dev
->> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
->> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> 
-> Reviewed-by: Xu Yilun <yilun.xu@intel.com>
+Hi Steve,
 
-Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
--- 
-Alexey
+I have some questions on realm_destroy_rtt_level(). I'm still getting
+familiar with this series, so apologies if I've misunderstood anything.
 
+On 12/10 11:07, Steven Price wrote:
+> [...]
+> +static int realm_destroy_rtt_level(struct realm *realm, int level,
+> +				   unsigned long start, unsigned long end)
+> +{
+> +	ssize_t map_size;
+> +	unsigned long next_addr;
+> +
+> +	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
+> +		return -EINVAL;
+> +
+> +	map_size = kvm_granule_size(level - 1);
+> +	if (WARN_ON(!IS_ALIGNED(start, map_size)))
+> +		return -EINVAL;
+> +
+> +	for (unsigned long addr = start; addr < end; addr = next_addr) {
+> +		phys_addr_t rtt_granule;
+> +		long ret;
+> +		unsigned long align_addr = ALIGN(addr, map_size);
+> +
+> +		next_addr = ALIGN(addr + 1, map_size);
+> +
+> +		if (next_addr > end || align_addr != addr) {
+
+Can either of these conditions ever be true?
+
+The initial call covers the entire IPA space, and both start and end are
+aligned to kvm_granule_size(realm->start_level). Recursive calls also
+cover an entire parent entry, and the top address returned by
+RMI_RTT_DESTROY should preserve the required alignment.
+
+Could we check that end is aligned as well as start on entry and drop
+this partial-range handling?
+
+> +			/*
+> +			 * The target range is smaller than what this level
+> +			 * covers, recurse deeper.
+> +			 */
+> +			ret = realm_destroy_rtt_level(realm, level + 1, addr,
+> +						      min(next_addr, end));
+> +			if (ret)
+> +				return ret;
+> +			if (next_addr >= end)
+> +				break;
+> +			continue;
+> +		}
+> +
+> +		ret = realm_rtt_destroy(realm, addr, level,
+> +					&rtt_granule, &next_addr);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		switch (RMI_RESULT_STATUS(ret)) {
+> +		case RMI_SUCCESS:
+> +			free_rtt(rtt_granule);
+> +			break;
+> +		case RMI_ERROR_RTT:
+> +			if (next_addr > addr) {
+> +				/* Missing RTT, skip */
+> +				break;
+> +			}
+> +			/*
+> +			 * We destroy the RTT range for the full IPA space,
+> +			 * after everything is unmapped. Also we descend down
+> +			 * only if we cannot destroy a top level RTT. Thus RMM
+> +			 * must be able to walk to the requested level. e.g., a
+> +			 * block mapping exists at L1 or L2.
+> +			 */
+> +			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
+> +				return -EBUSY;
+
+Can a shared block mapping still be present here?
+kvm_realm_unmap_stage2_all() only unmaps private mappings.
+
+Consider an L2 RTT with an RTTE_MAPPED_NS block entry followed by an
+RTTE_TABLE pointing to an L3 RTT. The table entry keeps the L2 RTT live,
+so we recurse to level 3. When we call RMI_RTT_DESTROY at the IPA of the
+block, the walk finds a block rather than a table at L2.
+
+As I read A5.6.8, RTTE_MAPPED_NS is a live RTTE even though it does
+not keep the containing RTT live. I would therefore expect RMI_ERROR_RTT
+with level 2 and top == addr, causing the WARN_ON() above.
+
+Does it make sense to skip such shared block mappings here and continue
+looking for child RTTs?
+
+Thanks,
+Kohei
+
+> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
+> +				return -EBUSY;
+> +
+> +			/*
+> +			 * The table has active entries in it, recurse deeper
+> +			 * and destroy the RTTs.
+> +			 */
+> +			next_addr = ALIGN(addr + 1, map_size);
+> +			ret = realm_destroy_rtt_level(realm, level + 1, addr,
+> +						      next_addr);
+> +			if (ret)
+> +				return ret;
+> +			/*
+> +			 * Now that the child RTTs are destroyed, retry at this
+> +			 * level.
+> +			 */
+> +			next_addr = addr;
+> +			break;
+> +		default:
+> +			WARN_ON(1);
+> +			return -ENXIO;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
