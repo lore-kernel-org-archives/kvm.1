@@ -1,58 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217607;
-	b=Jmyt+V8S/NxSg4U3JlnyTlrUsXr1NpxOH6Bn/1fXVOQVspoReNOPvyzmJ2gd4R3kZsev
-	 8dcIPMs11IcZbUNNe8h+vn1Uko8SamocQCW6NaYBuIy0yjZWFRzQ/pWO0d8+lkD9OUBcv
-	 08Zeuq85k1ozqF9Kmr6+A7DwanvPZpNvtncxUE9lFuZQYCeosFMEvNNpvBxAeR9sWYULl
-	 V+pt2EeDedfMsapCJtDiHSjANxrkrMa58xKN6S7ml1AJHO0IG7MWF411kLpA4MhQLpXHW
-	 tUgUvzYBIR73t9vnsp4wb8uOPGqGfFE+6jwAUbTuTvZNa4bp5WMwzWVQPQzbjO0o1mw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217607;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=osdoIySy+a1qFZgYy61LhSSr0sRHaxIVx9K66NTPPPg=;
-	b=KZGwBMtpf1FFVyPHUsjXC1c1DA9qq7aSBdSzR2DM18p9X/WkBMF8JknNhmLbkLwiWQXN
-	 LwlQHz8Y333azc/jZhsiR0SADLsBBAph8j/zQ9hnuTPvJMhzwUd+zCAEKMtzfjstNcqtJ
-	 Jy5SIoLDN305iClYQ08B3QigZX+LtYKKwWshFf9BPpOPj7GI/RXzzJ1hSYlCy+BdVNeGo
-	 ur5+zdDvzi3Ddk0NFVWA5DfEorwRy9nB5UolD3k/e+Zs0L3y4Rb2d5BEm5zbMzv7e9+9u
-	 jzFc7fSEAw4jbTJ3xrbJzvtXEBmaaB85Q6hu2RSFSeUTCQMW+/QDxldoOkLqewYDO5A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+6se4GJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.1
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797217674;
+	b=OnJbUZKA9T+IqgVKJI45UtbOLlAD6yD3IjYtPNB2j2amVz3eq6SAEGPEcZCmtZCZz4Gt
+	 f1yU9yniSHRGNE2h7QMfipXqvnInrY88b1uEctg9khvNunM7Wm83mGAJSH49yEvthMe+c
+	 jt8H6We7/cwF0eydOympOAwjDDziBGVtDB8iqqJqqQJ/x4gknZu7fv6PICB2j9hAyvgpf
+	 511/zTH0Ur0LPskLPshaBVRNVj2b1grQIr5lqxfdYsn+Uqt3ncHxt3n5QmldzQjKkCkDu
+	 xsFSL/V9V+BQ26/3UogYWV1C3uncbQxq5K2H7+0PHjNsJYu2C9G3eLcSUQHKQzdgIPw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217674;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=wDuTb7Pf1T/Y66tteoUl8b/GulOftczrrPshyKkFJJ8=;
+	b=YAL62Yad3rI9Y2fok6f2Oy3OIc4q6rlbYNw+aDfWeaSXAr33N6hL5Dh4QKXGRGTJ4gJH
+	 dPyROpvegHfo20KVi4bXdP4V5NgWWRyx5Zq2akdLnlPRlsXSU+GtDL67VWoZG0NgylJXY
+	 0m81u8Me3DQ9PNVJVtCLGZZlB4pA76mwMyy2z3Ey7LbrmXh9FeS79zdWbBQQfo8ZKceI4
+	 t8sVCsYNb+Oe5/m6dswONgOGCYiCerpijKXeCRM2VXeM/bRN6IYoRW8br9UDyCcJSp+31
+	 PlQ7aj3EWllb3HMcNbnEytmikzaONTq/l4i3OBhiTws3tu2y4oSGSFEDHN2mxVl5lug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="g/zRSod7";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.1
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013001.outbound.protection.outlook.com [40.93.196.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF17606A339;
-	Mon, 14 Dec 2026 03:06:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC9B606A31D;
+	Mon, 14 Dec 2026 03:07:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC9B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+6se4GJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60E31F00936;
-	Mon, 14 Dec 2026 03:06:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797217607;
-	bh=osdoIySy+a1qFZgYy61LhSSr0sRHaxIVx9K66NTPPPg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H+6se4GJkoQzIxHaA7clpII8/4uhS2StthQkzzAGmS+XgL7oXWHGpB4Or9V/XhnSX
-	 FlsW1PouFS7c0ztg4D7MZWfGPuz3O/mRwzBq075w132Cyf3mbaE7g/qzY6IOzBqKx6
-	 /iG9ne3FH0vHVe8zJbUaMcM3niy7N+bSxJ91O87f0Mjh3pnrvrb4Sm8CQm5E8FfR3P
-	 h4Y2z67wZUNibJqBRMG4BheKU0CZarsNwKf2kaTsUza0Sfe9+ve5oYWpsddtnDBXV7
-	 7dASrO1qjLH4ZHOFTsJGATo3aDIKisiZ7mwEIHOlSy//Ftz+PY3N2O0/Hbr501BIIj
-	 LpUBvHGTJiD/w==
-Message-ID: <sashiko-outbox-267723@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2 2/2] vhost/vsock: account guest TX skbs to the
- device owner's memcg
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jonathan Bastari Thamrin" <thamrinjonathan@gmail.com>
-Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261213-vsock-l2-v2-2-90822a0ee463@gmail.com>
-References: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
- <20261213-vsock-l2-v2-2-90822a0ee463@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=g/zRSod7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Oft5Lk+NOu+HY/R9K8Hm76ORktKHTImlyZ2SUkLa58aYo7Gi0rI+0HdLwDd31jYT9HZFvzXGDRHOEuxkkkcCvbf2d84N0/qgBoi87/W9gwcnbjj259/hD98skhBVegsMDmljzAqj9jLTGxr0bM8wg4OQfh0Kpc6+aErmmLUPACOd1OpjaQzSVkZnrLffc64h/ALFwYlR+BgZoeC9tpj+5YZumIBfUNbgQX46VzxiAk/7SHtoiXMm1GHZtIGZbjeatxS580xJ5hDtyLTfYxOHrEqwaIs9QduifwFZvACUJjMWMWVQay7CODZy/GwbF80BJy9XcpqAfMggnYpFcD8CSw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wDuTb7Pf1T/Y66tteoUl8b/GulOftczrrPshyKkFJJ8=;
+ b=KJswNlPfcG500lN483jxH1wYQxIGb7GNObO/t6G0qa6x8rP7IY8UT/gV7VGKGAmj4xXAIEMHLicSNcL1ycchVABX8l8GlFABYmn8qh1HB+II7PY6k5U6/mQ/2KS0Ijn6VELHmVSD/M0SXb7Os/KOp/lh961+flLgOlageocCGs7wGcAKgLHj7nCQyoN8J48RQK/FTGUIEz69R3/VPugG8kf2oWyNsePy4WYnMHWnfm2cFBdHHSZv4BRn0EWCGt7qh2WUimIV7LISciP6NEP1G0Yl/wm9HVwmSrpbpajO072Y02iaxKV5Lh1Fm7kWXZQGAXPivt+hAlt1izu3sxdU1w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wDuTb7Pf1T/Y66tteoUl8b/GulOftczrrPshyKkFJJ8=;
+ b=g/zRSod7Rwz7iTcWRH3C4VaBXzJmZH9ismPqXSMLk13u1pjYi5OzPA6CYchvCg8zdpjlvdMwzYgykcFItVssdsH+HnCTmaQiRGp9uOH/M4DDiuOeSPyYuYl7RmqaODLL0IKbJe/GOCWs/czEgrKdY7DY++WJt31RvZXNBo4kSU0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by CH3PR12MB8910.namprd12.prod.outlook.com
+ (2603:10b6:610:179::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
+ 2026 03:07:49 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 03:07:49 +0000
+Message-ID: <30d712fd-eb67-4559-890d-8942bc621e1b@amd.com>
+Date: Mon, 14 Dec 2026 14:07:39 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 02/18] virt: coco: tsm: Require PCI operations when
+ registering a TSM
+To: Xu Yilun <yilun.xu@linux.intel.com>,
+ "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
+ <herbert@gondor.apana.org.au>, Jonathan Cameron
+ <jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
+ kvm@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-pci@vger.kernel.org,
+ linux-tegra@vger.kernel.org, patches@lists.linux.dev,
+ Lu Baolu <baolu.lu@linux.intel.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-3-aneesh.kumar@kernel.org>
+ <awzhx5VvnK/HZyuv@yilunxu-OptiPlex-7050>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <awzhx5VvnK/HZyuv@yilunxu-OptiPlex-7050>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5P282CA0194.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:249::20) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,143 +120,89 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 03:06:46 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CH3PR12MB8910:EE_
+X-MS-Office365-Filtering-Correlation-Id: f03cdeb7-a4e0-487a-9a99-08df598f6f38
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|11063799006|56012099006|4143699003|18002099003|22082099003|261028144727099003|261026140227099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	YwhzGHtqqnkfEF7v1+pKYPFnwgjJ2N9Dx1zVjXorpwpw1qMu3q1d5GEKHdQ0RRxSFKXr7PPymIAnne8AcL8nwbIkKpSrUhc9RSM6Lfl91rGNNqN1c6gXMdjv+kGuT1ggau5xJdFJ8aosg3QFMzpC/E84MnwzG3MZLjJsoQiqsefHTKw0sj3JRxLkmGPaZq17qSHPLBs+Vj9PiaBsmreTOouTxpenqLsmjHJc1UA1uAM/pgOe8r0xOb52oEkOlr0vuJOr5CHWznYnqXGkNIJKUwxsDsloxy5Y7fj+TKIZodc9tzJP2MVTwRJRNJAxzoMwrOx2j0Rrz3Am6T8BJNVvibbLgwdORjF907+Iry5epa5eEknuFvmQTHWduRtxlL5XGZ5+0WTeYkPnr8X7x5IyGqtrJ9Vf6Huiqw8xvMpOBj35HvP9NC7eRZ6oKTVZnO8n879TYrMk4v4rkCXjD0/ecJPAvvyWeEdmP50SEpv5A89aejBbq+BYwslE3UQvHib9o6oEYq2uGYHT3pjttdeocdDU0JpM/cmcZSlwpvqQGeiSrXtPitOCiCa34pZEp87emTWkt6S389ZGKjqy6Kekq3Wa8OPq76vzi7w9fn/nBFDD5eOQULT44zXdwJvsGfk2to1zfJ0rFS7iLZb0fwCPapVeH59KZyQCBbj31RU08uo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OElyQ0dVWEU1VWtGYXFrd1BwaWl1TWkrVXVGMkZuQVcrM0lRWUlPdExiZ3A5?=
+ =?utf-8?B?ZXhqQ2FVU2F5WXhYODQrRUNWSC9ERUNLNmZSb05OVWsvdEF3NDVBanloaUNp?=
+ =?utf-8?B?VXNPb3lEN1F5VjdPV0tLUUJIbmFEQ05VYWFjZzd1N1hZMVh0OFNBWEZBandy?=
+ =?utf-8?B?UEFES3RsY2NEMkxkNXFwQzVtZ3U4NE9hSVYyb2JJeGNCdENFeDdFSGhWYUtF?=
+ =?utf-8?B?STJkeWZsQ2txVnBXbmh2SFR5MkZhSzhjUzJhVTJCRW1HQzk5MU14Rmt6SGNk?=
+ =?utf-8?B?R2kxQnNmVXNQb2psc0FncHVvVlZQZ3RabjBjcXYzdEUvVFZtQkFGVjk3c3k4?=
+ =?utf-8?B?UENUV3ZhRWhzSStGZFVvVytGL3daQmg1MEVnWCtDT2lLQWgxSFhsR1k5aDhT?=
+ =?utf-8?B?eTUxNHNwaG5JWDEwR3p5bnpNQkxwcTZ2SHYzbTlSdTBTNEJpbGwxZ2ZocTdT?=
+ =?utf-8?B?UnlRM2NJS3NBOUNwSmtCc1g5aFNtRS81WWQ3LzlVYkVGWVFZbkRtdHFOQ3dH?=
+ =?utf-8?B?dDhUZm5VbmJVbDVvaVVUU1BPa1dnQkZpbDJLR2JPWEc3a0JzSnAyd1Awb3Qz?=
+ =?utf-8?B?Z0NYc0dWWVdmSy9iUUJ4OEg2aHVnb3Z3bnlER3l1SzlPa3VmZG0rV1ZzSjJN?=
+ =?utf-8?B?YS9SWHJuaFYrdFB4THRjbzY4b1lDdDhvTXI2cnNsVUs5OFloUFZJc2xwNndx?=
+ =?utf-8?B?eHRvNDdMK3JuUFBWTnR5Y3o4VTd6VThUYUphTDFJTGtZNTlRbHVlTlhMNHdk?=
+ =?utf-8?B?d3ZEK3BZSDBXUDZmQThQK0lsNzV0RFZPd0J6aVA2OUVEL0FaTjdmZjc3ZlQv?=
+ =?utf-8?B?LzVKbmUzVEpGallJMitKKzlwOWNlU2hHSFhmMHRxSmczRkcyOVQ1ZmE2Syt3?=
+ =?utf-8?B?bmNHZzBqUjQwRU53bEMvaGxZV29RUHBZM2ltWnJWbXlBV2xiWXFyWVdsVnZy?=
+ =?utf-8?B?Q3JHTFJjSTFyZkdLODl3dm5ldVpnQlFGYmI2TjJINzM4R2Zna3dPNkJwUTRn?=
+ =?utf-8?B?UVFrcXR1U0hqeCtRVmpCRlh0RUhDUUcyY1YvdXVQM3dwUkhmZWx2MmhyeHp0?=
+ =?utf-8?B?TytVZkx4V1ZnQWRXZzRnUmJOSjgvM1RYbHZsTnM5SHJxR3hQMzZJYjZJcFpn?=
+ =?utf-8?B?bU5MZFZZOVFSWFQ0K3dkd0hRT01HNUJMK0p1R3N4NUY4V1ZHdGdNOGVpNXZW?=
+ =?utf-8?B?QW9WT2RDWXNQL1c1K0h3U1o1R0hjbVdtMUZPZjVOQXN3U0tNWlczbmFQcXc0?=
+ =?utf-8?B?em9hRDVwTVh0ei9KcHp0MVRIOG8vUnJ6UngxdXRCMmY3ME5RZlMxc2VCdVhp?=
+ =?utf-8?B?LzIvWjIybmgybVg5Rk5OM3ZiMmRrM1huTVhEb1c2WXE3UDdVTnZlc01Bd1pP?=
+ =?utf-8?B?MFVTWWVkWEFMN21KbnE4bWE0SHNsOUN2VnJSVmNLa0lzYmd6ZG56Y1lOM2p6?=
+ =?utf-8?B?dTVoOVZSKzNIYkpPQmlXWVFXQk1XVStodFJTc0YrNjRYalI1WDFTenFUdkR4?=
+ =?utf-8?B?QU5wMm1NUVdZMlRWVE5WamtwUkxtSGxKcVpOcXB2S015STE1YkFWQ0NUTnNV?=
+ =?utf-8?B?aWtYbnJRcXFENm1HNVVOQi9oNm5UQmVkd0RiTk0yOC9HQnBhQ1dCb3ZrdnZ4?=
+ =?utf-8?B?cGgzaW1aaldwd09MWjJQWDNiZU1vVEYrYm5IVFRjSEhYc2p0dm9yOVl2RkZw?=
+ =?utf-8?B?ZDRBSm0weUNVdTZrbEdkSzVaK0lpSkE5VTRsdWVGa2dOYlVWSXE0LzFPMTlC?=
+ =?utf-8?B?MlZjUjJQVnBNQXNCVWJveU1pc2M5bXJTeDlOQkRJMW1TMStWNEwzODZtR25z?=
+ =?utf-8?B?MERUdjZjQmtaR0Qzc2tKQ3ZZS2tIZ0xrTzM3NWRYNWZjYThhOTZkbkFCS0tE?=
+ =?utf-8?B?bXpoSnNUUnlnVzl1LzZwSytEeEpVcnJBQlJjMUp0L0V5Ymx3NGJiblBNbXZR?=
+ =?utf-8?B?eGt5L1VIRFNXN2g4WlhQQTV2eWk5SGJoRFJ6Nm81NzZkT1BZTldVVmJXKzZK?=
+ =?utf-8?B?M0czbDlTdGk3ZStac2w2SndFRHZBRTlQbzluYUE4U3AyZitKNHcwcU5QbEE1?=
+ =?utf-8?B?UHowTXRJWFIydXFZSlM0U0ZXNmx0N0o4Risvc25ITE1kWGJzRmtMOG1sSjI3?=
+ =?utf-8?B?VEtTYUFoVStrK0xENGtEOW11YTg1L29JUElQNzNpMFBWNGlMcnRDS05QbEFo?=
+ =?utf-8?B?ajFmaXlyczJlaEFkTUhyUExQZnROaFRHMXhOa3dQc1JEYWgwVGtONGxWaFFE?=
+ =?utf-8?B?WDhwN3ZuSUV0dzFXdmFpcGhxcnR6VmJ3Nnc1WCt6VElDQUs2d0JEV2M2UnhZ?=
+ =?utf-8?B?WFlUd1czcHQrMENPb25MV3pPZ2k0VHRiVXFlOXpHc1dSeEF6NXppUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f03cdeb7-a4e0-487a-9a99-08df598f6f38
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 03:07:49.3700
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: EYOcGO29qHmAprbRbC5gHhJO8yXiQJHPO3VP1UhDblZLKlilqKAU+nphTDJyOPotckYqO+Y5Z+6e7hE7tylERA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8910
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] vhost/vsock: TX vq descriptor leak, stream drop, and VMM OOM on
-  memcg limit
-- [Medium] vhost/vsock: zero-payload OP_RW packets bypass
-  GFP_KERNEL_ACCOUNT charging
-- [Medium] vsock/virtio: virtio_transport_collapse_rx_queue() uncharges
-  guest TX skbs
-- [Medium] vhost/vsock: GFP_KERNEL_ACCOUNT stalls shared worker and
-  tx_vq->mutex
-- [Medium] vhost/vsock: kthread worker mode bypasses GFP_KERNEL_ACCOUNT
-  memcg charging
---
+On 30/11/26 13:39, Xu Yilun wrote:
+> On Wed, Nov 25, 2026 at 01:41:05PM +0530, Aneesh Kumar K.V (Arm) wrote:
+>> Reject a NULL pci_ops argument in tsm_register(). Every registered TSM
+>> now has PCI operations, so registration no longer needs separate paths
+>> for TSMs without them.
+>>
+>> Registration guarantees pci_ops is set, so call pci_tsm_unregister()
+>> without testing that pointer again.
+>>
+>> Cc: Alexey Kardashevskiy <aik@amd.com>
+>> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+>> Cc: Lukas Wunner <lukas@wunner.de>
+>> Cc: linux-coco@lists.linux.dev
+>> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
+>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> 
+> Reviewed-by: Xu Yilun <yilun.xu@intel.com>
 
-commit 61dac3ba46808529ed0d6f008a503d3e326b8a57
-Author: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
+-- 
+Alexey
 
-vhost/vsock: account guest TX skbs to the device owner's memcg
-
-This commit changes vhost_vsock_alloc_skb() to allocate guest TX skbs that
-carry payload with GFP_KERNEL_ACCOUNT so they are charged to the device
-owner's memcg, while keeping zero-payload packets on GFP_KERNEL.
-
-> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-> index 88a310390eb0a..9e6a960fb1924 100644
-> --- a/drivers/vhost/vsock.c
-> +++ b/drivers/vhost/vsock.c
-> @@ -393,8 +393,11 @@ vhost_vsock_alloc_skb(struct vhost_virtqueue *vq,
->  	if (payload_len > len - sizeof(hdr))
->  		return NULL;
-> =20
-> -	/* Allocate only for the payload declared in the header. */
-> -	skb =3D virtio_vsock_alloc_skb(payload_len + sizeof(hdr), GFP_KERNEL);
-> +	/* Allocate only for the payload declared in the header, and only
-> +	 * charge packets that carry payload, as on the TX side.
-> +	 */
-> +	skb =3D virtio_vsock_alloc_skb(payload_len + sizeof(hdr),
-> +				     payload_len ? GFP_KERNEL_ACCOUNT : GFP_KERNEL);
->  	if (!skb)
->  		return NULL;
-
-[Severity: High]
-When the owner's memcg hits memory.max, can GFP_KERNEL_ACCOUNT trigger the
-memcg OOM killer on the VMM and leak guest TX virtqueue descriptors?
-
-Without __GFP_NORETRY or __GFP_RETRY_MAYFAIL, try_charge_memcg() invokes
-mem_cgroup_oom() against the VMM's cgroup before returning -ENOMEM, which
-can kill the VMM even when rx_queue buildup is driven by an unread host
-socket with a large SO_VM_SOCKETS_BUFFER_SIZE.
-
-When vhost_vsock_alloc_skb() does return NULL, vhost_vsock_handle_tx_kick()
-skips vhost_add_used() without calling vhost_discard_vq_desc():
-
-drivers/vhost/vsock.c:vhost_vsock_handle_tx_kick() {
-	...
-		skb =3D vhost_vsock_alloc_skb(vq, out, in);
-		if (!skb) {
-			vq_err(vq, "Faulted on pkt\n");
-			continue;
-		}
-	...
-		vhost_add_used(vq, head, 0);
-}
-
-Each failure permanently leaks a guest TX descriptor (leaving the guest's
-TX skb and bytes_unsent unreleased) and silently drops payload from
-SOCK_STREAM/SOCK_SEQPACKET connections, desynchronizing flow-control
-credits.  Once the TX vring fills with leaked descriptors, all
-guest-to-host traffic wedges, including uncharged control packets.
-
-[Severity: Medium]
-Can a guest bypass GFP_KERNEL_ACCOUNT charging by sending zero-length
-VIRTIO_VSOCK_OP_RW packets?
-
-virtio_transport_recv_connected() passes zero-length OP_RW packets to
-virtio_transport_recv_enqueue(), and setting VIRTIO_VSOCK_SEQ_EOM in
-hdr.flags prevents both tailroom coalescing and
-virtio_transport_can_collapse() from merging them.  A guest can queue up to
-buf_alloc / SKB_TRUESIZE(0) uncharged skbs per socket on vvs->rx_queue
-while buf_used remains 0.
-
-Checking payload_len || le16_to_cpu(hdr.op) =3D=3D VIRTIO_VSOCK_OP_RW would
-charge all data packets that can stay on rx_queue while still exempting
-control packets.
-
-[Severity: Medium]
-Doesn't virtio_transport_collapse_rx_queue() uncharge these guest TX skbs
-when rx_queue is compacted?
-
-When a guest sends small OP_RW packets (larger than GOOD_COPY_LEN and
-smaller than MAX_COLLAPSE_LEN without VIRTIO_VSOCK_SEQ_EOM),
-virtio_transport_recv_enqueue() queues them until queue_len reaches
-buf_alloc / SKB_TRUESIZE(0) and calls virtio_transport_collapse_rx_queue().
-
-That helper allocates replacement skbs with uncharged GFP_KERNEL via
-virtio_vsock_alloc_linear_skb(), copies the payloads over, and frees the
-original charged skbs with consume_skb().  The memcg charge then drops back
-near zero while the collapsed payloads remain pinned on rx_queue, defeating
-memory.max up to buf_alloc per socket.
-
-[Severity: Medium]
-Could blocking GFP_KERNEL_ACCOUNT allocations in vhost_vsock_alloc_skb()
-stall the shared vhost worker and hold tx_vq->mutex across multi-second
-memcg sleeps?
-
-vhost_vsock shares one vhost worker between VSOCK_VQ_RX and VSOCK_VQ_TX,
-and vhost_vsock_handle_tx_kick() holds vq->mutex across its entire packet
-loop.  Exceeding memory.high lets try_charge_memcg() call
-__mem_cgroup_handle_over_high() and sleep for up to 2 seconds while
-tx_vq->mutex is held; at memory.max, failing packets hit continue without
-advancing total_len, repeating direct-reclaim and OOM cycles up to
-VHOST_VSOCK_PKT_WEIGHT (256) times per kick.
-
-This head-of-line blocks host-to-guest traffic and control packets on the
-shared worker and stalls VMM control-plane ioctls waiting on tx_vq->mutex.
-
-[Severity: Medium]
-Does GFP_KERNEL_ACCOUNT still skip memcg charging when vhost uses a kthread
-worker instead of a vhost_task?
-
-An opener of /dev/vhost-vsock can select kthread mode via
-VHOST_SET_FORK_FROM_OWNER (enabled by default under
-CONFIG_VHOST_ENABLE_FORK_OWNER_CONTROL), or the host can set
-vhost.fork_from_owner_default=3D0.  Although vhost_kthread_worker_create()
-attaches the kthread to the owner's cgroups and
-vhost_run_work_kthread_list() calls kthread_use_mm(dev->mm), PF_KTHREAD
-stays set and current->active_memcg is NULL.
-
-Because current_obj_cgroup() -> current_objcg_update() returns NULL for
-PF_KTHREAD tasks and falls back to root_mem_cgroup, slab and page charging
-are skipped completely in kthread mode, letting any memcg-confined opener
-opt out of accounting.  Calling set_active_memcg() in
-vhost_run_work_kthread_list() would make GFP_KERNEL_ACCOUNT effective in
-kthread mode as well.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-vsock-l2-v=
-2-0-90822a0ee463@gmail.com?part=3D2
