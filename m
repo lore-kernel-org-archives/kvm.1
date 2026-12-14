@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797288767;
-	b=3eA/mXZ1FMmmAruciHxxlLdPwUgLlaJEODbBGl3sO8H+Vqg1UsMa0M2lck3FVpJdx2xJ
-	 84h//ispWOcwVOUfiUWKVKqM6t91yL5aBVomlFO6XOxl9L8NyPcsgqWvgTUFDMLvxRRAo
-	 6IIRN5lE/1txGgBOH2MUadAKnygXCD7j/l4x0j4vG7ZcJOO4C8xWhPpvCt0g/XY2viei1
-	 O6lBzTMDzVl8f/i1ub8oXhYAajntT1ogNCPFkWgtx05GVwdKAjlUvTg44DxyaUfai6ezb
-	 bxgF23qzMW2mCauLlk70CGBIspmQJG2+JMTHjZPjElkXGZvJtddnFME6O8x2Dbsp/8w==
+	t=1797289345;
+	b=klUK8yWkCQMDShEWOG5XwdNKnHG6D87hua0aNZt/WvvcLYGM19kci6FSOqz+R7a0CNzM
+	 I4HZ3UzorrgJNgW1irXEm+n17oW8oJdoKRNOgjPBCW3glPJqlw0BCMjL/7ErwqkKwsfHt
+	 cC61ky94cmyt5H+FyBqqY/lKqX5B1tDXdfZZyE4+bwWUYUDsT2XfFPGuLJeRkU7TDuusB
+	 QXGWEc/xC3vjESTOPDDiaRkmVcesCH79pQDy9U48+RUsvATqeHqjqA4y3pZYpmT5s61LP
+	 hDcn7vYwy51M5LaiqG/fUwEq83AgNjSD3kv6qcJpqxIsQoEFQL8Nzo1QeHGNHEoZuvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289345;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=kygFu0D0dd8un+aEaYxgKzeOSQD9/htHIUF2XTuzp6c=;
-	b=OLbqzuNJyq2cgoOte5QCBJBNGFr96CF/m2U/OHVzCZnF+QVUMLcGw//zy9P+0D8u708Q
-	 uKdUb7w6evTp67gNlBaCeS1kV/E4pp4lYjgAQRFwq9oYjeXGNrtRvdjDiOhcuXJRLdLyk
-	 wJ3hgYUvhlqlSqmPH7XfyupXthUXvebMCsotVTK1w6WKlaOkT9ljFCNTvI8Sw3Ug5JaAh
-	 1I+/gU/Al9xrzXoXrjzZQUP3QZ6AcqU8V7rJ274QR2l6P9PUVwiq2Ci1R18F8zSynoOlh
-	 YRmH3F4Nm4K+SX7uBT0NW97dPqAYFaSVLtqh7qQkmSsQtk6JisksbI0PaC+D6I1Y81w==
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=T55zU0a5ZQsYanpHUpLPFSNLRkrW4/il8lNog47qxUw=;
+	b=Nno6O3M+BlRPdVBj1T1hQI4XKKPoqintoF5JK2/ihnusvpH8ErABqcABVXdAN7a1UY09
+	 lOc/NpEbQI+RtSYyLvoXYSuw9hUCIkqm7ey5zlaYzLf/F2jE2vVJq/FXbCDJ6JOygesn/
+	 D7Gwm1rwjTAGh3o7Qevku09lbMl3tNyxOn+Ehq6kyrqvw8ciu7yc684BI1d4uodFtYvyC
+	 38yBMb10a+mL4nteo4iXh+akrLpdusKjMLHH04h68dpewhFgZ3tWO+QOzteqv/Gfv/8XY
+	 9cxWDgdNts1S26yQdSXqTAaZuC3f8SOorIJOf4wqo7XxgVGW1cMI4g6PzOyHeBydOoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IGKUYiyx;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VEWsf7R+;
+	arc=none smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E5AF606A31D
-	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 22:52:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E5AF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2039606A31D
+	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 23:02:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2039606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IGKUYiyx
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso30057a12.0
-        for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 14:52:46 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VEWsf7R+
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso8347e87.3
+        for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 15:02:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797288766; x=1797893566; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kygFu0D0dd8un+aEaYxgKzeOSQD9/htHIUF2XTuzp6c=;
-        b=IGKUYiyxVcqAYeRvgF6P4DK4Gos8lvSEIaRM+GB+lDNAI78AQOFNEp6LsrxCVWu2Tz
-         N10Kq91qF2M+pwqxEHmzOfHhPK0eH5XoY8seCXj0bMSR2x6MMmynCJxNWzLvOhTqkz2p
-         430Q/o0t0O57dkHiseGxFpwDNrDV8Z6GqkTtNpBFe7hLhv9xcWIIv/fsDAhtnXazrgkB
-         RtJGeCRfIVcq0J0WsAz/zzkvatXDQpDzkAAZsXga7PpIAJTlN9n3Qt+rpDH+4szYqQc8
-         iMmHmx5vyjVuk898SNOU3z1yEZX1nemv4tYKCwmOsQhujxF81F/RIpW3kuV/6fd5EDcV
-         ZA6g==
+        d=linaro.org; s=google; t=1797289343; x=1797894143; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T55zU0a5ZQsYanpHUpLPFSNLRkrW4/il8lNog47qxUw=;
+        b=VEWsf7R+X3yqRhYNEAJZRn40FWDcIOcYZCQAU/SmFIS6rKbozQq7ZAfII8KJ3f2oKf
+         j+Iv6j9YhGhz/XSb2aEidt6qbIHJKlAyqRS3+5lRKMXcovlW8u+YRwVldJBLI5N2asf6
+         M0IOfDk2wN7goO+hXHUHyEX6G2Cf38ZXCinRlYH2X3zp+AvGPP9p6uvvChCSSAs5TpvG
+         YMz1HJCXvra7sYEgn2KfFJzQR16rcU/tRYHtRRvUc0IHD7TvwCznlC+vlZD1pSZ0+L6m
+         USFndIZCC4PupMWgTY+CNCiXX6SVClKlW1v7w/rDeuUzcED9GwauYJf3Zf+UAVNbs59H
+         Bkeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797288766; x=1797893566;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kygFu0D0dd8un+aEaYxgKzeOSQD9/htHIUF2XTuzp6c=;
-        b=1Zl05Ze4xuI+XPTfFgdOrUV3qxX0VF4J7USNXaltyjg6n+OlQQkok++Kqi0Eqfxxj6
-         V1z8w5t46eICLwt6ItkWWV2Cv3Ih386clIhRxBhBSD2Y5BWA2kuhEM5cAu4FnTw7KKDk
-         tbgQokFyw3K3PbjfBt/BAyd/Yrh9coib8rV1q3Qzm6UQvfErJR6CwIz8Xy+ycjaOhg6O
-         iG4Vm3BVH+3ETdVhRd4J/wz4WEtuBjOBUoyd7tcJtKN3XuRcAlrCJyBdA6F4uVYVWoyT
-         HASqUKsM6pvlhNqcnY0oj2NGzA5DpWE6v+Qahy3Q8I9qU7R3mi0oEt17YvTa2Vu9OcHs
-         ZyjQ==
-X-Forwarded-Encrypted: i=1; AL+hErHn1FAqWmV99qORdLvEj24I8PoNDNNrp//UPkLjkMap8xdcumH8TCCuz2/dq9St/5nWCes=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFKfZaHxcv8IAsdrm2uD1S9iHR7sEimDPrc0DjE1XwsiCgyluI
-	4BSojdFPJ8cOaGVEgvucCUZbbnrSTB2Y8QiPbyQtZGs7Jyo8kIxHRVbIh2QV/4FbVU0=
-X-Gm-Gg: AZFdTZcLbv1rnj1/sPRdtftINGA5BXDIjMo9E0lyIdpcWJrIh0sF+kyvXAiIVTa9Nli
-	s6ZVIDaMEzdxEsh3knr09ZDBDQgp3eYGYqyVwrL9XaQ/a59s+SEmRYIK6HQ2++plOnKBILQiQo+
-	zJwtujWVFcg/AU9oA0hSliJFuIbUJZSqxDyXMPdAQgwQ6MpIXTC9RkJdZikQdXvd2PcSW/DKevl
-	CjkDloZWWJPgkYIlVpWeTV08T8BHHFdPx1ZZmNrgFbqbBs4BmCMj5WxWn1mF4+lbW2M6CZQ3o5R
-	8g7HrTyh7VDBQROtqupjRuNZKfx7hfDvNDYxyEWzU5eFwldRuC0Q5CZknvZIFoj9ZCFd8CD1lYE
-	egnkYyybZTtYnql9xy4l3XICTWyQUTX43ETelLasJ/QP6Mk8N9zzt7NUbKh1Z3dhnBhmmWUFZ4y
-	8TNkpSdMHozm825Y8B1/JCQvn1c7aQ616vLZmh5YFDWDy1IUXWNdh9jbeWjanVpMbwxkzlt+qV8
-	D5opxWWA1NiyuNO7BCSLxJIdyOD5D1+31PNkiWJqAcWlSg3UbvlveEF/7rDJm46l5IZUVrYX+nN
-	xw4tp+WqUd0OHSCTcmnoo5L0U7fTf8cN
-X-Received: by 2002:a17:90b:4d02:b0:3ac:bfa7:b079 with SMTP id 98e67ed59e1d1-3b8e9d2cc31mr6057744a91.7.1797288766298;
-        Mon, 14 Dec 2026 14:52:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797289343; x=1797894143;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=T55zU0a5ZQsYanpHUpLPFSNLRkrW4/il8lNog47qxUw=;
+        b=kkvzkZd287djzSVol/MM2fZjNzX4i69vI5fa7bKWdL9ZuXASAV+TsEeUYJ8iA0qVCm
+         hVc4QX540VJFKmLVUwnUkTHzvUXQ1puYAm9D/3dOXEvnNs9/53Ifn6Ktd5u9KsJ0ZYlF
+         ISxXFWWJ514PFYmwzjym+0lIV0FPXBFiGVo8HlmziuHg66VrC0GmHjrcnXhs8TSbcRwO
+         fsk7lmc+8skboBXTGbiieyAULJ47WFUPidjw2bUBFGXFv/d438D5SJ+EqyRfGftHFWEv
+         PXc5hCA8GrR81+cLUTKhwGPXiLEqlL/zXxAr405/EkEhWOsjcpPokwya1X1jwHMwOtNY
+         /pfA==
+X-Forwarded-Encrypted: i=1; AL+hErEThipt0dgyX+yWzAjjeuR12DJXTLK6IO9TRsFmngHm2aZImbxp74L7gSpRxqbOcEp8ebs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEd5Bz+6fCUirWiQGglvMgcD2tfyxsWpFLfsuUzbP3eQl49JGR/
+	ryJKXAMBrW4QLMkj/MnwcYo6+i9FklqeoEc3cNSahadWWrldaSHTr4hQuMiMYSk97OA=
+X-Gm-Gg: AZFdTZfbrQ1mzruXwulAjzUru+z3ErKJdCcLZQ/sxsdVuY2IeQTFisg6Ro17op6Ejra
+	n9cosqnNQIiAYfiMSlnh5e3PcAfNVEq76wsUogkhvXHkTBceLiiw9d5dcI9qegvsZH2BihBY+ZR
+	cgeIuUkO9Kat2IwLbTc5mxqlQVWm6IYZUdyOymZkwZgbUwpn1luBpEl1mKsfFz7e24ldqKKI8nP
+	wy448moRWdppguVQ/eSLK18PSRg4eB3SviWcyDVA1Gf4OBlV27q6dGbBfHW7viJ2otO4gKIbX60
+	vqRU9LKlw8XRMO56FZxVUy/G2iGXnwjfAALAAq8ohWm4fZZIUQZXQzJTxhwRZO1UusVRW9k5O2Z
+	u4wiohA5N58UkBO7FZHLcv9tjGlShGOjB9LhBpHG7diwcLnMwMOTrW8KKz7qL8EeAL94X64cmKv
+	J0Xo6bxxdF9SpxPHI8g1IsecOlrpBfzyAsrvm72E4kDtnFm9IvU2sb2HAKQ5Hj9Tx6DlqyZc643
+	hza6IL/DaiCue5IOmSYSKOyHmKecVT+81R4YSoa09uklQHMYklN0Vr5KsbMf78o5rcgUHc3Fa2n
+	cSugNwS4FOVigwyTkFTF0DkW+mhUl/co
+X-Received: by 2002:a05:6512:2c90:b0:5c3:a802:405e with SMTP id 2adb3069b0e04-5c518815a1bmr2154294e87.15.1797289343014;
+        Mon, 14 Dec 2026 15:02:23 -0800 (PST)
 Received: from p14s ([2604:3d09:148c:c800:6523:4b9e:279c:9993])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef61c20871sm34508b3a.44.2026.12.14.14.52.45
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043d503sm7813e87.74.2026.12.14.15.02.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 14:52:45 -0800 (PST)
-Date: Mon, 14 Dec 2026 16:52:43 -0600
+        Mon, 14 Dec 2026 15:02:22 -0800 (PST)
+Date: Mon, 14 Dec 2026 17:02:13 -0600
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Kohei Enju <enju.kohei@fujitsu.com>
+To: Markus Armbruster <armbru@pond.sub.org>
 Cc: berrange@redhat.com, kchamart@redhat.com,
 	pierrick.bouvier@oss.qualcomm.com, peter.maydell@linaro.org,
 	mst@redhat.com, cohuck@redhat.com, pbonzini@redhat.com,
-	eblake@redhat.com, armbru@redhat.com, lorenzo.pieralisi@linaro.org,
-	gshan@redhat.com, michael.roth@amd.com, qemu-devel@nongnu.org,
-	qemu-arm@nongnu.org, kvm@vger.kernel.org
-Subject: Re: [PATCH v7 14/24] target/arm/cpu: Don't adjust virtual counter
- for Realms
-Message-ID: <ayBzO9oCSva6HRfY@p14s>
+	eblake@redhat.com, enju.kohei@fujitsu.com,
+	lorenzo.pieralisi@linaro.org, gshan@redhat.com,
+	michael.roth@amd.com, qemu-devel@nongnu.org, qemu-arm@nongnu.org,
+	kvm@vger.kernel.org
+Subject: Re: [PATCH v7 00/24] Add Realm support to QEMU-VMM
+Message-ID: <ayB1dZzjzHnjHdNu@p14s>
 References: <20261209201627.358877-1-mathieu.poirier@linaro.org>
- <20261209201627.358877-15-mathieu.poirier@linaro.org>
- <axouo0DNujlCJTQ5@FCCLS0092175.localdomain>
+ <87wlphhd7a.fsf@pond.sub.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -103,51 +103,96 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <axouo0DNujlCJTQ5@FCCLS0092175.localdomain>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <87wlphhd7a.fsf@pond.sub.org>
 
-Hi,
+On Thu, Dec 10, 2026 at 07:17:13AM +0100, Markus Armbruster wrote:
+> Mathieu Poirier <mathieu.poirier@linaro.org> writes:
+>=20
+> > This patchset provides minimal functionality to start a Realm VM
+> > from an Arm RME capable host using the following command line:
+> >
+> > qemu-system-aarch64 \
+> >  -M confidential-guest-support=3Drme0,memory-backend=3Dram0 \
+> >  -object rme-guest,id=3Drme0 \
+> >  -object memory-backend-memfd,id=3Dram0,size=3D1G,share=3Don \
+> >  -cpu host -M virt -enable-kvm -M gic-version=3D3,its=3Don -nodefaults =
+=2E.
+> >
+> > It is a refactoring of Jean-Philippe Brucker's initial work dating from=
+ a while
+> > back.  It is based on Steven Price's latest work [1] and the integratio=
+n branch
+> > that comes with it.  It is also compatible with Michael Roth's third re=
+vision of
+> > his work on guest-memfd convert-in-place [2], rebased to QEMU master.
+> >
+> > It was tested on the QEMU SBSA machine.
+> >
+> > For convenience a repository is hosted here [3], along with the TF-A [4=
+],
+> > RMM [5] and kernel [6].  Instructions to compile and run the entire sta=
+ck are
+> > here [7].
+> >
+> > Of all the issues raised by Gavin in this post [8], only the last one, =
+i.e (5),
+> > has yet to be addressed.  The other ones have either been fixed or comm=
+ented on.
+> >
+> > [1]. https://lore.kernel.org/kvm/axLnQQFSSNMOM03U@FCCLS0092175.localdom=
+ain/T/#m5d3adf264c838d59a8a90750be171ffda90635db =20
+> > [2]. https://lore.kernel.org/kvm/20261007134323.1606088-1-michael.roth@=
+amd.com/
+> > [3]. https://gitlab.com/Linaro/cca-public/qemu/-/tree/upstream-v7?ref_t=
+ype=3Dheads=20
+>=20
+> I fetched this.  Doesn't compile on my machine:
 
-On Thu, Dec 10, 2026 at 01:50:51PM +0900, Kohei Enju wrote:
-> Hi Mathieu,
-> 
-> On 12/09 14:16, Mathieu Poirier wrote:
-> > [...]
-> > diff --git a/target/arm/kvm.c b/target/arm/kvm.c
-> > index 572d0e294b1c..a292e6e96f87 100644
-> > --- a/target/arm/kvm.c
-> > +++ b/target/arm/kvm.c
-> > @@ -584,7 +584,22 @@ static bool kvm_no_adjvtime_get(Object *obj, Error **errp)
-> >  
-> >  static void kvm_no_adjvtime_set(Object *obj, bool value, Error **errp)
-> >  {
-> > -    ARM_CPU(obj)->kvm_adjvtime = !value;
-> > +    MachineState *ms = MACHINE(qdev_get_machine());
-> > +
-> > +    if (!ms->cgs) {
-> > +        ARM_CPU(obj)->kvm_adjvtime = !value;
-> > +    }
-> > +
-> > +    /*
-> > +     * Management of KVM_REG_ARM_TIMER_CNT is done by the RMM, no need
-> > +     * to take care of it.
-> > +     */
-> > +    if (!value) {
-> 
-> Should this be else if (!value)? As written, setting kvm-no-adjvtime=off
-> without CGS enables the adjustment but still reports that it is being
-> disabled.
+Do you mean that you fetched `upstream-v7`?  This is very odd.=20
 
-You are correct, I am missing a `return` statement in the first if() statement.
-
-> 
-> Thanks,
-> Kohei
-> 
-> > +        error_report("Adjustement of the virtual counter is "
-> > +                     "incompatible with '--object rme-guest', disabling.");
-> > +    }
-> > +
-> > +    return;
-> >  }
+>=20
+> [4175/7590] Compiling C object libqemu-aarch64-linux-user.a.p/target_arm_=
+cpu.c.o
+> FAILED: [code=3D1] libqemu-aarch64-linux-user.a.p/target_arm_cpu.c.o=20
+> cc -m64 -Ilibqemu-aarch64-linux-user.a.p -I. -I.. -Itarget/arm -I../targe=
+t/arm -I../common-user/host/x86_64 -I../linux-user/include/host/x86_64 -I..=
+/linux-user/include -Ilinux-user -I../linux-user -Ilinux-user/aarch64 -I../=
+linux-user/aarch64 -Iqapi -Itrace -Iui -Iui/shader -I/usr/include/capstone =
+-I/usr/include/glib-2.0 -I/usr/lib64/glib-2.0/include -I/usr/include/syspro=
+f-6 -fdiagnostics-color=3Dauto -Wall -Winvalid-pch -Werror -std=3Dgnu11 -O2=
+ -g -mcx16 -msse2 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=3D64 -D_LARGEFILE_SOURC=
+E -fno-strict-aliasing -fno-common -fwrapv -ftrivial-auto-var-init=3Dzero -=
+fzero-init-padding-bits=3Dall -fzero-call-used-regs=3Dused-gpr -fstack-prot=
+ector-strong -Wempty-body -Wendif-labels -Wexpansion-to-defined -Wformat-ov=
+erflow=3D2 -Wformat-security -Wformat-y2k -Wignored-qualifiers -Wimplicit-f=
+allthrough=3D2 -Winit-self -Wmissing-format-attribute -Wmissing-prototypes =
+-Wnested-externs -Wold-style-declaration -Wold-style-definition -Wredundant=
+-decls -Wshadow=3Dlocal -Wstrict-prototypes -Wtype-limits -Wundef -Wvla -Ww=
+rite-strings -Wno-missing-include-dirs -Wno-psabi -Wno-shift-negative-value=
+ -isystem /work/armbru/qemu/linux-headers -isystem linux-headers -iquote . =
+-iquote /work/armbru/qemu -iquote /work/armbru/qemu/include -iquote /work/a=
+rmbru/qemu/host/include/x86_64 -iquote /work/armbru/qemu/host/include/gener=
+ic -iquote /work/armbru/qemu/tcg/x86_64 -pthread -DSTAP_SDT_V2 -fPIE -DWITH=
+_GZFILEOP -isystem../linux-headers -isystemlinux-headers -DCOMPILING_PER_TA=
+RGET '-DCONFIG_TARGET=3D"aarch64-linux-user-config-target.h"' -DTARGET_ARCH=
+_PREFIX=3Dtarget_arm -MD -MQ libqemu-aarch64-linux-user.a.p/target_arm_cpu.=
+c.o -MF libqemu-aarch64-linux-user.a.p/target_arm_cpu.c.o.d -o libqemu-aarc=
+h64-linux-user.a.p/target_arm_cpu.c.o -c ../target/arm/cpu.c
+> ../target/arm/cpu.c: In function =E2=80=98aarch64_cpu_dump_state=E2=80=99:
+> ../target/arm/cpu.c:978:9: error: implicit declaration of function =E2=80=
+=98MACHINE=E2=80=99 [-Wimplicit-function-declaration]
+>   978 |     if (MACHINE(qdev_get_machine())->cgs) {
+>       |         ^~~~~~~
+> ../target/arm/cpu.c:978:9: error: nested extern declaration of =E2=80=98M=
+ACHINE=E2=80=99 [-Werror=3Dnested-externs]
+> ../target/arm/cpu.c:978:36: error: invalid type argument of =E2=80=98->=
+=E2=80=99 (have =E2=80=98int=E2=80=99)
+>   978 |     if (MACHINE(qdev_get_machine())->cgs) {
+>       |                                    ^~
+> cc1: all warnings being treated as errors
+>=20
+>=20
+> [...]
