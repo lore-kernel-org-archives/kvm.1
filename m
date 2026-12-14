@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211032;
-	b=AWpNYe1dS09ZUJM9V48lERpVf+BVqqdwJx/h7AYVShQDBSYsCRNaTTuRWrsaL67eQp6n
-	 UHRGkb8g6pQ7fzWKBHM3lqdAmZThTRoIsV6XwKa+spJtgdlEiDuf0m1eJLroxd5HvpUpU
-	 mqlr2p4xTAMm1wIoVlZQ/MyEsSzFh1OchBcm8fVNQ6JmUIgGE7L9tZIu9qqF2zUkyY4zx
-	 YofprI9OfOuUQ+VqqyDXrzg4sfxdaktRLmvIpJOzmhLKp44OhRe+ZMUtpRH7mjpNT0QKZ
-	 XMjLUgVApnwjVuJkFLL/zVLTVWF7YiveShq6FULPFzgY+zxC507XJYXncwXWJSHyMGw==
+	t=1797211028;
+	b=nG9N1bv/hQZivoPB0GDPZsrUG1GtO+n3Fuq7rDCHkDKYnJX5gCDAPjgpBUtxT3GkAL1M
+	 e/uKE0P5I4JFl7apVbf/P/zPfGmJGUWVTaS74Y8JRDI6dhY8GD+MGmZ3XUuLGNJt0K0C0
+	 fT8/5KxhE0KHOVLH2XsqSItE84sXXredSgd068HAJ8mtGp9wp3QxCqzYfnE4QrT4XEsdX
+	 6GoIAE87X85Pn9/2vjJgOd7XBbydBZPo8iwd5ZoOgFbNRHzYzD2b1nSewzo8u8FpJEN0d
+	 FGcqOiCVl5EaN8STfMHGJAbBp59j911aryq2zv58iMQDTdp7/s7PI5st8Rn6ptqLLyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211028;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=45BGEldHP+lR4F326JjTnMITB/jSEhpRHGu/Ghsj/7g=;
-	b=zhRhPYSoPut/l72VWFJ818aGtqhji+0KXYny181JeKEZk1LHnpKelk2xRKdQNO7aoL7d
-	 gsaQWYdlm2M1ODdRQ20vS381U/s+wuzDpIKgxUERVZ0Awy755/SrUtL1CE/p/7Fr35Yrg
-	 4/lv6fdluN6G6nDlDoBFjIvyAJ8c7JvCPB11nvz6j2iSPsde0xb3WppNIKGLb89Hy8+Nl
-	 cTtzdU2rM7+7yD0oDltIWGAXFCnvvA7FyQP1IcqabkVbZ98UcCwtEAJmPoLCIstbTBIx7
-	 ivOOWRUgIyUbQTdB7omCf+NAzSUieVKffutx/w/fuK+Ixwp1yY24fkPIxx9UZ9yzFFw==
+	bh=hJjjezvX4RPrMJQWnBF6ORBQb+3D/Mtm46KUNsCPu74=;
+	b=eGzuoFXTZhIzllj6eTmd4jLLQzuDYKuVRqk2NRsHbUn1CawoHEIOONR/1yA+QukX0VzW
+	 M4brrRFmfaa/pxeNiqTJlAz2pznWWpA2QWKC0ya6j+GN8d4R21VzYFLiWDGthVD2iRU72
+	 mre+JlX+PZMK+x7bkVw0gjgbV8qQSuIidHvBgMXf7rQYDDSMbIJhcyDk+WVRkHhLi1T0/
+	 Lg5v3oAZa895QJ9icCX3slMzX5Gj06AL9Wyd80AlRCDon8moYv8d6rxpyaRQlgcgaJD88
+	 7aZumd3KasEJtRd58IgO8uUtXZyHr3/Bt8/i9u0UFwPhkjM0taoXeD/LbD3LNHfD6bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VH3+es0v;
-	arc=none smtp.remote-ip=209.85.161.71
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HUB1v7yJ;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0390B60A3806
-	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 01:17:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0390B60A3806
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E296070730
+	for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 01:17:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0E296070730
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--skhawaja.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VH3+es0v
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71c6895551aso367900eaf.1
-        for <kvm@vger.kernel.org>; Sun, 13 Dec 2026 17:17:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HUB1v7yJ
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4c7f887ac6bso6193876b6e.3
+        for <kvm@vger.kernel.org>; Sun, 13 Dec 2026 17:17:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797211031; x=1797815831; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797211026; x=1797815826; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=45BGEldHP+lR4F326JjTnMITB/jSEhpRHGu/Ghsj/7g=;
-        b=VH3+es0vyXe41ysAIhvrrXGAUreX4jTViNzJDSMuaJ6L7O0+GRcEa3AMepkjd8hUhu
-         Vtvk+kJqqBgH0AiWydarmpwLhC+Hr7lt8VwurgjVdNFC9BdPWbIRuHD9hYdMeFdCVyi0
-         V4ZrGjeqWXJRt6q/jeULU3EGlxJarpoMVSWPitBUbiqZXjGG0zVpTC8T3epCWDIQq5qL
-         WeMhaeMkXE3H7cBDv1Ol1zF+Vv35kT7iBhqSA9Iplt+pCs3Zj69v381qvqjf4fz+8kvg
-         08fnMIppnmPGr+M7zh9/pvh/6l1BxbMAsujbt2aOPEHD1n2tTxsx964QPSuQ/uvVBHDY
-         fniQ==
+        bh=hJjjezvX4RPrMJQWnBF6ORBQb+3D/Mtm46KUNsCPu74=;
+        b=HUB1v7yJ25dQqEDA8Zo0H5qBbhcWaISWCITD2Wbf3w+tVbV0lPVPSiLdD7V+NTyse4
+         GalSa8my9il0n7C0SU54UXqnDPB633NUMPWAnqiWZZiFXV24gDXyFPDaQwxzKwd2VWJP
+         WoVGBH24fyOWxIcNAUJ/Rcks/T5q5WbbQtvgIVZgfkXjeKKwNt+MCpIzrb3/wsWsCIEU
+         oV4zaQ8rhWcSozrcYk87KEh3VOPSXOqseqIxhDKlghUYSxVg0BDNS15SbRNbT8Qe6MYy
+         PBLuQ3fgpXgyTCfAqlXQkkjOjFT6O24zMZrCUUk2o3f+BaRlQMRuU50eyivp2/3ZbUHs
+         2WOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797211031; x=1797815831;
+        d=1e100.net; s=20260707; t=1797211026; x=1797815826;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=45BGEldHP+lR4F326JjTnMITB/jSEhpRHGu/Ghsj/7g=;
-        b=eAmyQ0de3bJSznaVkkySC3tZTV8fjJB/jEpz5OXKuHrpNOtG5sZIzvhVmNIM9pZiHt
-         VbHK/aQ2HDgcKJ9OMLOO2gxWbSFcSmMpOPy2v4ZDP2nyZLzCAaizAaKcW4rTJokj1Tp5
-         6oVRAkULARMDhXNRbXBYECqk+XDJXLSjcyMJlRU32eeETJubRCSJxb76nnHfhyYtddzB
-         fh+dcNQIfXjVgAD5AtimtAdaNaZVyqooStt/yrI3R1IzjBX2fHeJNOuyrEmNpLWZw8Tp
-         Ec6kk0T4gvQsuD/772hr61CENQSh2S62atydyP/891Xx8Mwgq1w/hNUxOPM9b257HHZY
-         GImA==
-X-Forwarded-Encrypted: i=1; AL+hErGo3OJS7+brUSqOCRVogdsbkREKb+aSn+c7U/Xyy36XI7r7Q9+7QHIzY/+ytSRZTRudlYE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9W3YPjyYkOGuG2qe4hzIBdG/d4WU9KYc02/ljEX0BLtiX296if
-	iwjIqBjaAMHIy21xTqervleBgSxldwRHHiz0JSTFba6u29CdxPcTqzcNt82A3s1p83PPtwUy046
-	hpRHkid5WwtE/+g==
-X-Received: from ilei18-n2.prod.google.com ([2002:a05:6e02:61d2:20b0:54e:9044:5802])
+        bh=hJjjezvX4RPrMJQWnBF6ORBQb+3D/Mtm46KUNsCPu74=;
+        b=v9LRRjpVwRljZt0VOkg1vj3XhzMbklg0NLZUgXnoOs57rOYCdXabNI7vi780pk9idW
+         jhr1O2o4g3diLXGiEWhCp7Lb+uwPZ8ZL7pSpGI9w6qlaswYejwaSNG2oNtG69TOcqJ5l
+         /wYet1dty8Roa3sdWqsriLzyaiZynAJqztSngvT04lXti3ZeLtpZYf7DhX0/gqfuRHQv
+         if4jRjsSv/8+C00v+R7IVVyhouWeJOTUgJ73eH3502LszraYK5IpspR5YIC3jCwgd78M
+         k6mShRblvZas39EUxhQewwB9Dyc1xrr2X5LaX5RnhREJLEu6Wppm063YAmruWisWXXRx
+         TKpg==
+X-Forwarded-Encrypted: i=1; AL+hErGMHAf/kGkWY/uCcxkthKM+auCfheIk2cbJ+9Gb5WbyV/YDFzUz8mB3x0ayLEC2cMylYEU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9iV7sPBz1I5VXgC4SOjMrQX/zKBf8lecwKkN/zPxtUIU//6Ppb
+	ki+uZtfBUObdYVrdQvkPTq5IDOhExuzwwYJg0W9meyF03QhjGMENhOK3XuBEA70UtV9C0r/g6sw
+	RSLv954A181Ow7w==
+X-Received: from iodf15.prod.google.com ([2002:a05:6602:62cf:b0:9c7:67b2:21c8])
  (user=skhawaja job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:1381:b0:71b:817f:63ac with SMTP id 006d021491bc7-71c621cbf14mr4578739eaf.6.1797211030852;
- Sun, 13 Dec 2026 17:17:10 -0800 (PST)
-Date: Mon, 14 Dec 2026 01:16:47 +0000
+ 2002:a05:6820:1628:b0:6f5:6ba1:aeff with SMTP id 006d021491bc7-71c5fc42afemr6125922eaf.37.1797211026335;
+ Sun, 13 Dec 2026 17:17:06 -0800 (PST)
+Date: Mon, 14 Dec 2026 01:16:43 +0000
 In-Reply-To: <20261214011648.1324877-1-skhawaja@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -81,372 +81,517 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261214011648.1324877-1-skhawaja@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214011648.1324877-18-skhawaja@google.com>
-Subject: [PATCH v9 17/18] iommufd: Add APIs to preserve/unpreserve a vfio cdev
+Message-ID: <20261214011648.1324877-14-skhawaja@google.com>
+Subject: [PATCH v9 13/18] iommu: Restore and reattach preserved domains to devices
 From: Samiullah Khawaja <skhawaja@google.com>
 To: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
 	Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
 	David Woodhouse <dwmw2@infradead.org>
-Cc: Samiullah Khawaja <skhawaja@google.com>, Pranjal Shrivastava <praan@google.com>, 
-	Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>, 
-	Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, iommu@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
+Cc: Samiullah Khawaja <skhawaja@google.com>, Robin Murphy <robin.murphy@arm.com>, 
+	Kevin Tian <kevin.tian@intel.com>, Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>, 
+	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
 	Pratyush Yadav <pratyush@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
 	David Matlack <dmatlack@google.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
+	Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>, Ankit Soni <Ankit.Soni@amd.com>, 
 	Nicolin Chen <nicolinc@nvidia.com>, John Starks <dev@jstarks.net>
 Content-Type: text/plain; charset="UTF-8"
 
-Add APIs that can be used to preserve and unpreserve a vfio cdev. Use
-the APIs exported by the IOMMU core to preserve/unpreserve device.
-
-The LUO token of the preserved iommufd is fetched and returned back to
-the caller as that can be used during restore to get the restored
-iommufd.
+During default domain setup, restore the preserved domains by restoring
+the page tables using restore() iommupt op. Associated the restored
+domain with the iommu group of the preserved device, and reattach the
+domain to the device.
 
 Signed-off-by: Samiullah Khawaja <skhawaja@google.com>
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
 ---
- drivers/iommu/iommufd/device.c          | 171 ++++++++++++++++++++++++
- drivers/iommu/iommufd/iommufd_private.h |   8 ++
- drivers/iommu/iommufd/liveupdate.c      |  26 ++++
- include/linux/iommufd.h                 |  27 ++++
- 4 files changed, 232 insertions(+)
+ drivers/iommu/iommu.c            | 181 ++++++++++++++++++++++++++++---
+ drivers/iommu/liveupdate.c       | 116 ++++++++++++++++++++
+ include/linux/iommu-liveupdate.h |  19 ++++
+ 3 files changed, 303 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/iommu/iommufd/device.c b/drivers/iommu/iommufd/device.c
-index eb86619bbb4e..aaee26cbf5c8 100644
---- a/drivers/iommu/iommufd/device.c
-+++ b/drivers/iommu/iommufd/device.c
-@@ -2,6 +2,7 @@
- /* Copyright (c) 2021-2022, NVIDIA CORPORATION & AFFILIATES
-  */
- #include <linux/iommu.h>
-+#include <linux/iommu-liveupdate.h>
- #include <linux/iommufd.h>
- #include <linux/pci-ats.h>
- #include <linux/slab.h>
-@@ -688,6 +689,10 @@ int iommufd_hw_pagetable_attach(struct iommufd_hw_pagetable *hwpt,
- 	int rc;
+diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+index b1c9fe854ac9..76d677221d7e 100644
+--- a/drivers/iommu/iommu.c
++++ b/drivers/iommu/iommu.c
+@@ -163,6 +163,8 @@ static void __iommu_group_set_domain_nofail(struct iommu_group *group,
+ 		group, new_domain, IOMMU_SET_DOMAIN_MUST_SUCCEED));
+ }
  
- 	mutex_lock(&igroup->lock);
-+	if (iommufd_device_is_preserved(idev)) {
-+		rc = -EBUSY;
-+		goto err_unlock;
-+	}
- 
- 	attach = xa_cmpxchg(&igroup->pasid_attach, pasid, NULL,
- 			    XA_ZERO_ENTRY, GFP_KERNEL);
-@@ -779,6 +784,15 @@ iommufd_hw_pagetable_detach(struct iommufd_device *idev, ioasid_t pasid)
- 	hwpt = attach->hwpt;
- 	hwpt_paging = find_hwpt_paging(hwpt);
- 
-+	/*
-+	 * Only the IOMMU_NO_PASID attachment is preserved, and its preserved
-+	 * state is stale once it is detached, so unpreserve it. This is done
-+	 * under the igroup lock so that it can't race with
-+	 * iommufd_device_preserve().
-+	 */
-+	if (pasid == IOMMU_NO_PASID)
-+		iommufd_device_unpreserve_locked(idev);
++static int __iommu_group_alloc_blocking_domain(struct iommu_group *group);
 +
- 	xa_erase(&attach->device_array, idev->obj.id);
- 	if (xa_empty(&attach->device_array)) {
- 		iommufd_hwpt_detach_device(hwpt, idev, pasid);
-@@ -871,6 +885,10 @@ iommufd_device_do_replace(struct iommufd_device *idev, ioasid_t pasid,
- 	int rc;
+ static int iommu_setup_default_domain(struct iommu_group *group,
+ 				      int target_type);
+ static int iommu_create_device_direct_mappings(struct iommu_domain *domain,
+@@ -513,6 +515,10 @@ static int iommu_init_device(struct device *dev)
+ 		goto err_free;
+ 	}
  
- 	mutex_lock(&igroup->lock);
-+	if (iommufd_device_is_preserved(idev)) {
-+		rc = -EBUSY;
-+		goto err_unlock;
-+	}
++#ifdef CONFIG_IOMMU_LIVEUPDATE
++	iommu_init_device_restored_data(dev);
++#endif
++
+ 	iommu_dev = ops->probe_device(dev);
+ 	if (IS_ERR(iommu_dev)) {
+ 		ret = PTR_ERR(iommu_dev);
+@@ -577,7 +583,8 @@ static void iommu_deinit_device(struct device *dev)
+ 	 * Regardless, if a delayed attach never occurred, then the release
+ 	 * should still avoid touching any hardware configuration either.
+ 	 */
+-	if (!dev->iommu->attach_deferred && ops->release_domain) {
++	if (!dev->iommu->attach_deferred && ops->release_domain &&
++	    !dev_iommu_restored_state(dev)) {
+ 		struct iommu_domain *release_domain = ops->release_domain;
  
- 	attach = xa_load(&igroup->pasid_attach, pasid);
- 	if (!attach) {
-@@ -1816,3 +1834,156 @@ int iommufd_device_get_recommended_reservations(struct iommufd_ucmd *ucmd)
- 	iommufd_put_object(ucmd->ictx, &idev->obj);
- 	return rc;
+ 		/*
+@@ -635,11 +642,39 @@ static bool iommu_group_liveupdate_reserved(struct iommu_group *group)
+ 	lockdep_assert_held(&group->mutex);
+ 	return group->liveupdate_reserved;
  }
 +
-+#ifdef CONFIG_IOMMU_LIVEUPDATE
-+static bool iommufd_device_has_pasid_attachments(struct iommufd_device *idev)
++static int __iommu_group_reserve_liveupdate(struct iommu_group *group)
 +{
-+	struct iommufd_group *igroup = idev->igroup;
-+	unsigned long start = IOMMU_NO_PASID;
++	lockdep_assert_held(&group->mutex);
++	if (group->liveupdate_reserved)
++		return -EBUSY;
 +
-+	return xa_find_after(&igroup->pasid_attach, &start, UINT_MAX,
-+			     XA_PRESENT) != NULL;
-+}
-+
-+/**
-+ * iommufd_device_preserve() - Preserve an iommufd device across live update
-+ * @s: Live update session
-+ * @idev: Target iommufd device
-+ * @iommufd_tokenp: Pointer to store outgoing iommufd token
-+ *
-+ * Context: Called from a live update preserve callback with the session mutex
-+ * held.
-+ *
-+ * Return: 0 on success, or negative error code.
-+ */
-+int iommufd_device_preserve(struct liveupdate_session *s,
-+			    struct iommufd_device *idev,
-+			    u64 *iommufd_tokenp)
-+{
-+	struct iommufd_hwpt_paging *hwpt_paging;
-+	struct iommufd_hw_pagetable *hwpt;
-+	struct iommufd_attach *attach;
-+	struct iommufd_group *igroup;
-+	int ret;
-+
-+	if (!idev)
-+		return -EINVAL;
-+
-+	if (iommufd_device_is_noiommu(idev))
++	if (!list_is_singular(&group->devices))
 +		return -EOPNOTSUPP;
 +
-+	igroup = idev->igroup;
-+	mutex_lock(&igroup->lock);
-+	if (idev->liveupdate_preserved) {
-+		ret = -EBUSY;
-+		goto out;
-+	}
-+
-+	if (iommufd_device_has_pasid_attachments(idev)) {
-+		ret = -EOPNOTSUPP;
-+		goto out;
-+	}
-+
-+	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
-+	if (!attach) {
-+		ret = -ENOENT;
-+		goto out;
-+	}
-+
-+	if (!xa_load(&attach->device_array, idev->obj.id)) {
-+		ret = -ENOENT;
-+		goto out;
-+	}
-+
-+	hwpt = attach->hwpt;
-+	if (!hwpt_is_paging(hwpt)) {
-+		ret = -EOPNOTSUPP;
-+		goto out;
-+	}
-+
-+	hwpt_paging = to_hwpt_paging(hwpt);
-+	ret = liveupdate_get_token_outgoing(s, idev->ictx->file, iommufd_tokenp);
-+	if (ret)
-+		goto out;
-+
-+	if (!hwpt_paging->liveupdate_preserved) {
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+
-+	ret = iommu_preserve_device(hwpt_paging->common.domain,
-+				    idev->dev,
-+				    *iommufd_tokenp);
-+
-+	if (!ret)
-+		WRITE_ONCE(idev->liveupdate_preserved, true);
-+out:
-+	mutex_unlock(&igroup->lock);
-+	return ret;
++	group->liveupdate_reserved = true;
++	return 0;
 +}
-+EXPORT_SYMBOL_NS_GPL(iommufd_device_preserve, "IOMMUFD");
 +
-+/**
-+ * iommufd_device_unpreserve_locked() - Unpreserve an iommufd device
-+ * @idev: Target iommufd device
-+ *
-+ * Same as iommufd_device_unpreserve(), with the igroup lock held.
-+ */
-+void iommufd_device_unpreserve_locked(struct iommufd_device *idev)
++static void __iommu_group_unreserve_liveupdate(struct iommu_group *group)
 +{
-+	struct iommufd_group *igroup = idev->igroup;
-+	struct iommufd_hwpt_paging *hwpt_paging;
-+	struct iommufd_hw_pagetable *hwpt;
-+	struct iommufd_attach *attach;
-+
-+	lockdep_assert_held(&igroup->lock);
-+	if (!idev->liveupdate_preserved)
-+		return;
-+
-+	attach = xa_load(&igroup->pasid_attach, IOMMU_NO_PASID);
-+	if (!attach) {
-+		WARN(1, "IOMMU_NO_PASID attachment not found");
-+		return;
-+	}
-+
-+	hwpt = attach->hwpt;
-+	if (WARN(!hwpt_is_paging(hwpt), "Attached HWPT is not a paging HWPT"))
-+		return;
-+
-+	hwpt_paging = to_hwpt_paging(hwpt);
-+	if (!hwpt_paging->liveupdate_preserved) {
-+		WARN(1, "Attached domain is not preserved");
-+		return;
-+	}
-+
-+	iommu_unpreserve_device(idev->dev);
-+	WRITE_ONCE(idev->liveupdate_preserved, false);
++	lockdep_assert_held(&group->mutex);
++	group->liveupdate_reserved = false;
 +}
-+
-+/**
-+ * iommufd_device_unpreserve() - Unpreserve an iommufd device
-+ * @idev: Target iommufd device
-+ */
-+void iommufd_device_unpreserve(struct iommufd_device *idev)
-+{
-+	if (!idev)
-+		return;
-+
-+	mutex_lock(&idev->igroup->lock);
-+	iommufd_device_unpreserve_locked(idev);
-+	mutex_unlock(&idev->igroup->lock);
-+}
-+EXPORT_SYMBOL_NS_GPL(iommufd_device_unpreserve, "IOMMUFD");
-+
-+/**
-+ * iommufd_device_is_preserved() - Check if an iommufd device is preserved
-+ * @idev: Target iommufd device
-+ *
-+ * Return: true if preserved, false otherwise.
-+ */
-+bool iommufd_device_is_preserved(struct iommufd_device *idev)
-+{
-+	return idev && READ_ONCE(idev->liveupdate_preserved);
-+}
-+EXPORT_SYMBOL_NS_GPL(iommufd_device_is_preserved, "IOMMUFD");
-+#endif
-diff --git a/drivers/iommu/iommufd/iommufd_private.h b/drivers/iommu/iommufd/iommufd_private.h
-index 6ec32bcae179..59dc7f23fbc9 100644
---- a/drivers/iommu/iommufd/iommufd_private.h
-+++ b/drivers/iommu/iommufd/iommufd_private.h
-@@ -527,6 +527,9 @@ struct iommufd_device {
- 	bool enforce_cache_coherency;
- 	struct iommufd_vdevice *vdev;
- 	bool destroying;
-+#ifdef CONFIG_IOMMU_LIVEUPDATE
-+	bool liveupdate_preserved;
-+#endif
- };
- 
- static inline struct iommufd_device *
-@@ -757,6 +760,7 @@ int iommufd_liveupdate_register(void);
- void iommufd_liveupdate_unregister(void);
- 
- int iommufd_hwpt_liveupdate_mark_preserve(struct iommufd_ucmd *ucmd);
-+void iommufd_device_unpreserve_locked(struct iommufd_device *idev);
  #else
- static inline int iommufd_liveupdate_register(void)
+ static inline bool iommu_group_liveupdate_reserved(struct iommu_group *group)
  {
-@@ -766,6 +770,10 @@ static inline int iommufd_liveupdate_register(void)
- static inline void iommufd_liveupdate_unregister(void)
- {
+ 	return false;
  }
 +
-+static inline void iommufd_device_unpreserve_locked(struct iommufd_device *idev)
-+{
-+}
- #endif
- 
- #ifdef CONFIG_IOMMUFD_TEST
-diff --git a/drivers/iommu/iommufd/liveupdate.c b/drivers/iommu/iommufd/liveupdate.c
-index 982403e36ed6..49690325e493 100644
---- a/drivers/iommu/iommufd/liveupdate.c
-+++ b/drivers/iommu/iommufd/liveupdate.c
-@@ -226,6 +226,30 @@ static int iommufd_preserve_hwpt(struct iommufd_hwpt_paging *hwpt,
- 	return rc;
- }
- 
-+/* Preserved devices must be unpreserved when the iommufd is unpreserved. */
-+static void iommufd_unpreserve_devices(struct iommufd_ctx *ictx)
-+{
-+	struct iommufd_device *idev;
-+	struct iommufd_object *obj;
-+	unsigned long index;
-+
-+	xa_lock(&ictx->objects);
-+	xa_for_each(&ictx->objects, index, obj) {
-+		if (obj->type != IOMMUFD_OBJ_DEVICE)
-+			continue;
-+
-+		idev = container_of(obj, struct iommufd_device, obj);
-+		if (!iommufd_device_is_preserved(idev) || !iommufd_lock_obj(obj))
-+			continue;
-+
-+		xa_unlock(&ictx->objects);
-+		iommufd_device_unpreserve(idev);
-+		iommufd_put_object(ictx, obj);
-+		xa_lock(&ictx->objects);
-+	}
-+	xa_unlock(&ictx->objects);
-+}
-+
- static void iommufd_unpreserve(struct iommufd_ctx *ictx,
- 			       struct iommufd_ser *ser,
- 			       struct iommufd_hwpt_ser *hwpts)
-@@ -234,6 +258,8 @@ static void iommufd_unpreserve(struct iommufd_ctx *ictx,
- 	struct iommufd_object *obj;
- 	unsigned long index;
- 
-+	iommufd_unpreserve_devices(ictx);
-+
- 	xa_lock(&ictx->objects);
- 	xa_for_each_marked(&ictx->objects, index, obj, IOMMUFD_OBJ_LIVEUPDATE_MARK) {
- 		if (obj->type != IOMMUFD_OBJ_HWPT_PAGING)
-diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
-index b0b382beed2f..bc37dba962a2 100644
---- a/include/linux/iommufd.h
-+++ b/include/linux/iommufd.h
-@@ -23,6 +23,7 @@ struct iommufd_access;
- struct iommufd_ctx;
- struct iommufd_device;
- struct iommufd_viommu_ops;
-+struct liveupdate_session;
- struct page;
- 
- enum iommufd_object_type {
-@@ -215,6 +216,14 @@ int iommufd_access_rw(struct iommufd_access *access, unsigned long iova,
- int iommufd_vfio_compat_ioas_get_id(struct iommufd_ctx *ictx, u32 *out_ioas_id);
- int iommufd_vfio_compat_ioas_create(struct iommufd_ctx *ictx);
- int iommufd_vfio_compat_set_no_iommu(struct iommufd_ctx *ictx);
-+
-+#ifdef CONFIG_IOMMU_LIVEUPDATE
-+int iommufd_device_preserve(struct liveupdate_session *s,
-+			    struct iommufd_device *idev,
-+			    u64 *iommufd_tokenp);
-+void iommufd_device_unpreserve(struct iommufd_device *idev);
-+bool iommufd_device_is_preserved(struct iommufd_device *idev);
-+#endif
- #else /* !CONFIG_IOMMUFD */
- static inline struct iommufd_ctx *iommufd_ctx_from_file(struct file *file)
- {
-@@ -408,4 +417,22 @@ static inline void iommufd_viommu_destroy_mmap(struct iommufd_viommu *viommu,
- {
- 	_iommufd_destroy_mmap(viommu->ictx, &viommu->obj, offset);
- }
-+
-+#if !IS_ENABLED(CONFIG_IOMMU_LIVEUPDATE) || !IS_ENABLED(CONFIG_IOMMUFD)
-+static inline int iommufd_device_preserve(struct liveupdate_session *s,
-+					  struct iommufd_device *idev,
-+					  u64 *iommufd_tokenp)
++static inline int __iommu_group_reserve_liveupdate(struct iommu_group *group)
 +{
 +	return -EOPNOTSUPP;
 +}
 +
-+static inline void iommufd_device_unpreserve(struct iommufd_device *idev)
++static inline void __iommu_group_unreserve_liveupdate(struct iommu_group *group)
++{
++}
+ #endif
+ 
+ static int __iommu_probe_device(struct device *dev, struct list_head *group_list)
+@@ -679,6 +714,16 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+ 		goto err_put_group;
+ 	}
+ 
++	/*
++	 * A restored device keeps doing DMA through its preserved translation,
++	 * so it can't join an existing group: attaching the group's domain would
++	 * replace that translation, and failing the probe would leave it without
++	 * a group, so any driver could bind to it.
++	 */
++	if (dev_iommu_restored_state(dev) && group->default_domain)
++		panic("%s: restored device added to a group in use\n",
++		      dev_name(dev));
++
+ 	if (iommu_group_liveupdate_reserved(group)) {
+ 		ret = -EBUSY;
+ 		goto err_free_gdev;
+@@ -723,6 +768,9 @@ static int __iommu_probe_device(struct device *dev, struct list_head *group_list
+ err_free_gdev:
+ 	__iommu_group_free_device(group, gdev);
+ err_put_group:
++	/* Without a group, any driver could bind to a restored device */
++	if (dev_iommu_restored_state(dev))
++		panic("%s: failed to probe restored device\n", dev_name(dev));
+ 	iommu_deinit_device(dev);
+ 	mutex_unlock(&group->mutex);
+ 	iommu_group_put(group);
+@@ -748,6 +796,25 @@ int iommu_probe_device(struct device *dev)
+ 	return 0;
+ }
+ 
++static void __iommu_group_remove_restored_device(struct iommu_group *group,
++						 struct device *dev)
++{
++	struct iommu_device_ser *device_ser;
++
++	lockdep_assert_held(&group->mutex);
++	device_ser = dev_iommu_restored_state(dev);
++	if (!device_ser)
++		return;
++
++	__iommu_group_unreserve_liveupdate(group);
++
++	if (!group->owner_cnt || group->owner != device_ser)
++		return;
++
++	group->owner_cnt = 0;
++	group->owner = NULL;
++}
++
+ static void __iommu_group_free_device(struct iommu_group *group,
+ 				      struct group_device *grp_dev)
+ {
+@@ -759,13 +826,16 @@ static void __iommu_group_free_device(struct iommu_group *group,
+ 	trace_remove_device_from_group(group->id, dev);
+ 
+ 	/*
+-	 * If the group has become empty then ownership must have been
+-	 * released, and the current domain must be set back to NULL or
+-	 * the default domain.
++	 * If the group has become empty then ownership must have been released,
++	 * and the current domain must be set back to NULL or the default
++	 * domain. A restored domain remains attached to the restored device on
++	 * removal.
+ 	 */
+ 	if (list_empty(&group->devices))
+ 		WARN_ON(group->owner_cnt ||
+-			group->domain != group->default_domain);
++			(group->domain &&
++			 group->domain != group->default_domain &&
++			 !iommu_domain_restored_state(group->domain)));
+ 
+ 	kfree(grp_dev->name);
+ 	kfree(grp_dev);
+@@ -778,6 +848,7 @@ static void __iommu_group_remove_device(struct device *dev)
+ 	struct group_device *device;
+ 
+ 	mutex_lock(&group->mutex);
++	__iommu_group_remove_restored_device(group, dev);
+ 	for_each_group_device(group, device) {
+ 		if (device->dev != dev)
+ 			continue;
+@@ -3201,6 +3272,66 @@ int iommu_fwspec_add_ids(struct device *dev, const u32 *ids, int num_ids)
+ }
+ EXPORT_SYMBOL_GPL(iommu_fwspec_add_ids);
+ 
++static struct device *__iommu_group_restored_device(struct iommu_group *group)
++{
++	struct group_device *gdev;
++
++	for_each_group_device(group, gdev) {
++		if (dev_is_pci(gdev->dev) && dev_iommu_restored_state(gdev->dev))
++			return gdev->dev;
++	}
++
++	return NULL;
++}
++
++static int __iommu_device_restore_domain(struct device *dev)
++{
++	struct iommu_group *group = dev->iommu_group;
++	struct iommu_device_ser *device_ser;
++	struct iommu_domain *domain;
++	int ret;
++
++	lockdep_assert_held(&group->mutex);
++	if (group->domain)
++		return -EBUSY;
++
++	device_ser = dev_iommu_restored_state(dev);
++	if (!device_ser)
++		return -ENOENT;
++
++	/*
++	 * Ownership of groups with preserved devices is set during boot. These
++	 * will be reclaimed later by the entity (iommufd) that preserved them.
++	 * Claim ownership first so that even if the domain restoration fails,
++	 * no driver can bind to the device using default_domain.
++	 */
++	WARN_ON(group->owner);
++	group->owner = device_ser;
++	group->owner_cnt = 1;
++
++	/* A restored device must be the only device in its group */
++	ret = __iommu_group_reserve_liveupdate(group);
++	if (ret)
++		panic("%s: restored device shares its IOMMU group\n",
++		      dev_name(dev));
++
++	ret = __iommu_group_alloc_blocking_domain(group);
++	if (ret)
++		return ret;
++
++	/*
++	 * If attaching the restored domain fails below, the domain is not
++	 * leaked; it remains cached in domain_ser->restored_domain and will be
++	 * reused if the device is rescanned.
++	 */
++	domain = iommu_restore_domain(dev, device_ser);
++	if (IS_ERR(domain))
++		return PTR_ERR(domain);
++
++	/* The restored domain is attached with the restored device. */
++	return __iommu_group_set_domain(group, domain);
++}
++
+ /**
+  * iommu_setup_default_domain - Set the default_domain for the group
+  * @group: Group to change
+@@ -3217,9 +3348,10 @@ static int iommu_setup_default_domain(struct iommu_group *group,
+ 	struct iommu_domain *old_dom = group->default_domain;
+ 	struct group_device *gdev;
+ 	struct iommu_domain *dom;
++	struct device *dev;
+ 	bool direct_failed;
+ 	int req_type;
+-	int ret;
++	int ret = 0;
+ 
+ 	lockdep_assert_held(&group->mutex);
+ 
+@@ -3259,6 +3391,18 @@ static int iommu_setup_default_domain(struct iommu_group *group,
+ 
+ 	/* We must set default_domain early for __iommu_device_set_domain */
+ 	group->default_domain = dom;
++
++	/*
++	 * Preserved devices need to be attached to the restored domain. If the
++	 * restore fails, the group stays owned, so the default_domain is never
++	 * attached or used.
++	 */
++	dev = __iommu_group_restored_device(group);
++	if (dev) {
++		WARN_ON(__iommu_device_restore_domain(dev));
++		goto out_free_old;
++	}
++
+ 	if (!group->domain) {
+ 		/*
+ 		 * Drivers are not allowed to fail the first domain attach.
+@@ -3629,14 +3773,10 @@ int iommu_group_reserve_liveupdate(struct iommu_group *group,
+ 	if (!group->owner_cnt || group->domain != domain)
+ 		return -EINVAL;
+ 
+-	if (group->liveupdate_reserved || group->recovery_cnt)
++	if (group->recovery_cnt)
+ 		return -EBUSY;
+ 
+-	if (!list_is_singular(&group->devices))
+-		return -EOPNOTSUPP;
+-
+-	group->liveupdate_reserved = true;
+-	return 0;
++	return __iommu_group_reserve_liveupdate(group);
+ }
+ 
+ /**
+@@ -3646,7 +3786,7 @@ int iommu_group_reserve_liveupdate(struct iommu_group *group,
+ void iommu_group_unreserve_liveupdate(struct iommu_group *group)
+ {
+ 	guard(mutex)(&group->mutex);
+-	group->liveupdate_reserved = false;
++	__iommu_group_unreserve_liveupdate(group);
+ }
+ #endif
+ 
+@@ -4189,6 +4329,18 @@ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
+ 
+ 	guard(mutex)(&group->mutex);
+ 
++	/*
++	 * A restored device keeps its preserved translation across the reset.
++	 * ATS is never enabled on a preserved device, so there is no device
++	 * TLB to protect, and the restored state doesn't change while the
++	 * device is present, so pci_dev_reset_iommu_done() skips it as well.
++	 *
++	 * This is checked under the group mutex because the state of a
++	 * preserved device is only freed after its group is unreserved.
++	 */
++	if (dev_iommu_restored_state(&pdev->dev))
++		return 0;
++
+ 	/* A preserved device must keep its translation until the kexec */
+ 	if (iommu_group_liveupdate_reserved(group))
+ 		return -EBUSY;
+@@ -4304,6 +4456,9 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+ 
+ 	guard(mutex)(&group->mutex);
+ 
++	if (dev_iommu_restored_state(&pdev->dev))
++		return;
++
+ 	gdev = __dev_to_gdev(&pdev->dev);
+ 	if (WARN_ON(!gdev))
+ 		return;
+diff --git a/drivers/iommu/liveupdate.c b/drivers/iommu/liveupdate.c
+index 22a42f5abe96..df14c5ab7af6 100644
+--- a/drivers/iommu/liveupdate.c
++++ b/drivers/iommu/liveupdate.c
+@@ -680,3 +680,119 @@ void iommu_unpreserve_device(struct device *dev)
+ 		iommu_group_unreserve_liveupdate(dev->iommu_group);
+ }
+ EXPORT_SYMBOL_GPL(iommu_unpreserve_device);
++
++static inline bool match_device_ser(struct iommu_device_ser *match,
++				    struct pci_dev *pdev)
++{
++	return match->devid == pci_dev_id(pdev) && match->pci_domain_nr == pci_domain_nr(pdev->bus);
++}
++
++/**
++ * iommu_init_device_restored_data() - Initialize restored state for device
++ * @dev: Target device
++ *
++ * Looks up incoming Live Update state for @dev and attaches it to the device if
++ * found.
++ */
++void iommu_init_device_restored_data(struct device *dev)
++{
++	struct iommu_device_ser *device_ser;
++	struct iommu_flb_obj *flb_obj;
++	struct kho_block_set_it it;
++	int ret;
++
++	if (!dev_is_pci(dev))
++		return;
++
++	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
++	if (ret)
++		return;
++
++	mutex_lock(&flb_obj->lock);
++	iommu_ser_set_for_each(&flb_obj->device_set, it, device_ser) {
++		if (match_device_ser(device_ser, to_pci_dev(dev))) {
++			device_ser->hdr.flags |= IOMMU_SER_FLAG_INCOMING;
++			/*
++			 * The incoming FLB data is only freed when the live
++			 * update session finishes, which iommufd does not
++			 * allow, so device_ser stays valid.
++			 */
++			WRITE_ONCE(dev->iommu->device_ser, device_ser);
++			break;
++		}
++	}
++
++	mutex_unlock(&flb_obj->lock);
++	liveupdate_flb_put_incoming(&iommu_flb);
++}
++EXPORT_SYMBOL_GPL(iommu_init_device_restored_data);
++
++/**
++ * iommu_restore_domain() - Restore a preserved domain for a device
++ * @dev: Target device
++ * @ser: Serialized device state
++ *
++ * Restores or reuses a restored preserved domain for @dev from serialized state
++ * @ser.
++ *
++ * Return: Restored iommu_domain pointer, or ERR_PTR.
++ */
++struct iommu_domain *iommu_restore_domain(struct device *dev,
++					  struct iommu_device_ser *ser)
++{
++	struct iommu_domain_ser *domain_ser;
++	struct iommu_flb_obj *flb_obj;
++	struct iommu_domain *domain;
++	struct pt_iommu *pt;
++	int ret;
++
++	ret = iommu_liveupdate_flb_get_incoming(&flb_obj);
++	if (ret)
++		return ERR_PTR(ret);
++
++	mutex_lock(&flb_obj->lock);
++
++	/* Preserved device should have a preserved domain */
++	if (!ser->attachment.domain_phys) {
++		domain = ERR_PTR(-EINVAL);
++		goto out;
++	}
++
++	domain_ser = phys_to_virt(ser->attachment.domain_phys);
++	if (domain_ser->restored_domain) {
++		domain = domain_ser->restored_domain;
++		goto out;
++	}
++
++	domain_ser->hdr.flags |= IOMMU_SER_FLAG_INCOMING;
++	domain = iommu_paging_domain_alloc_flags(dev, IOMMU_ALLOC_LIVEUPDATE_RESTORE);
++	if (IS_ERR(domain))
++		goto out;
++
++	pt = iommupt_from_domain(domain);
++	if (!pt) {
++		iommu_domain_free(domain);
++		domain = ERR_PTR(-EOPNOTSUPP);
++		goto out;
++	}
++
++	ret = pt->ops->restore(pt, domain_ser);
++	if (ret) {
++		iommu_domain_free(domain);
++		domain = ERR_PTR(ret);
++		goto out;
++	}
++
++	WRITE_ONCE(domain->domain_ser, domain_ser);
++	/*
++	 * The incoming FLB data is only freed when the live update session
++	 * finishes, and iommufd does not allow its preserved files to finish,
++	 * so domain_ser and the cached restored domain stay valid.
++	 */
++	domain_ser->restored_domain = domain;
++
++out:
++	mutex_unlock(&flb_obj->lock);
++	liveupdate_flb_put_incoming(&iommu_flb);
++	return domain;
++}
+diff --git a/include/linux/iommu-liveupdate.h b/include/linux/iommu-liveupdate.h
+index e79c92245e9c..8b5ec686fa82 100644
+--- a/include/linux/iommu-liveupdate.h
++++ b/include/linux/iommu-liveupdate.h
+@@ -13,6 +13,12 @@
+ #include <linux/liveupdate.h>
+ #include <linux/kho/abi/iommu.h>
+ 
++/*
++ * Internal domain_alloc_paging_flags() flag to allocate the restored domain of
++ * a device preserved across live update.
++ */
++#define IOMMU_ALLOC_LIVEUPDATE_RESTORE	(1U << 31)
++
+ /**
+  * typedef iommu_restored_device_iter_fn - Callback for iterating restored devices
+  * @ser: Pointer to serialized device state
+@@ -85,8 +91,11 @@ static inline struct iommu_device_ser *dev_iommu_restored_state(struct device *d
+ 	return NULL;
+ }
+ 
++struct iommu_domain *iommu_restore_domain(struct device *dev,
++					  struct iommu_device_ser *ser);
+ int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn,
+ 				   void *arg);
++void iommu_init_device_restored_data(struct device *dev);
+ struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type);
+ int iommu_preserve_domain(struct iommu_domain *domain, struct iommu_domain_ser **ser);
+ void iommu_unpreserve_domain(struct iommu_domain *domain);
+@@ -130,11 +139,21 @@ iommu_domain_restored_state(struct iommu_domain *domain)
+ 	return NULL;
+ }
+ 
++static inline struct iommu_domain *iommu_restore_domain(struct device *dev,
++							struct iommu_device_ser *ser)
++{
++	return ERR_PTR(-EOPNOTSUPP);
++}
++
+ static inline int iommu_for_each_restored_device(iommu_restored_device_iter_fn fn, void *arg)
+ {
+ 	return -EOPNOTSUPP;
+ }
+ 
++static inline void iommu_init_device_restored_data(struct device *dev)
 +{
 +}
 +
-+static inline bool iommufd_device_is_preserved(struct iommufd_device *idev)
-+{
-+	return false;
-+}
-+#endif
- #endif
+ static inline struct iommu_hw_ser *iommu_get_restored_state(u64 token, enum iommu_type_ser type)
+ {
+ 	return NULL;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
