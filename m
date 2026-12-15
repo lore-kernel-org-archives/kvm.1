@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349376;
-	b=y0clHyfHbkbSzlBknKYOzyUHVJqeo5sJIC2pt1zpFclKJktfnlP3YBJum/e8uJQQDGXi
-	 hP955+yshaxbuKrQfqkEtPJwJXwsDU+9PkP716IJlX2wQFxXXDpEhEucFTk3/kROhxhhC
-	 h8SJQGft9NwARO9ys3jOUTIluHBRDVZJuDrHmEtMrQnd8QxzigJnYixMNapIC66wrfq54
-	 7CrlTyX5f0VIRgZC9fMNa6jpeMflY2iJnNUaRFWtQLlew74TBhoyD+jwGbGBabbss0TGk
-	 C8Ee7kswxaImSg6nbCQlEPV0Y9IYBwBonGGbYajU528ezCpfaPRbWRVEadUSl6jqZsg==
+	t=1797350049;
+	b=LvMvoEDNDjVxzjBSK3i94H6g31O5BQqJfxKzwUKstxP4r3c8tYCcKXTsHEIkUvunLI4f
+	 RYWjcaOHU0jNQ/Gv8acznu8fQL99p3ZWFjitTuVUknecrLisOlJuD+J+mrcFGMgjl6U+m
+	 1Dm71ntdqHhyp4ljgllDBF68ZJYXZuJ+CC6LwON/xgL+ddKAl5Fd2Y153M4teRmZ3D8aa
+	 h7MUUYJmpGPAKpxmeHQyNLb9txjsBykCnfTrtfYvMQoXny1I2ykzPG9yDjIeIyz2XbtPJ
+	 4tayKJUzRhSCZCPDl4VtIG3BopVOhwPnE56iCmJc8GpScE10NgKo3nmKR3mGtFlp1rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349376;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HRVDa6Tf/490oQGiRk8A4rr/4U6qpv7oQu5EtYdO8Nw=;
-	b=3eD0T1Gb0mFgdMlXN0Cdu0rAJ41O+HaPzwYMqR+rf4bnMoxr+s7xg1d7xzVCAE5IKNNO
-	 Fwfu9DW2s/3En7J33LWX1EVTyWvAcCfMwM2ZiHQvZM+1bCoB5hUP7H8Ff8Adsw7JEdeWa
-	 WoD29NEjHT+8YOP08xosyKYlb+5uSzXVV0A8Lj75QrIinEZFnyXGnXwJLYW/1gadJhOki
-	 0dKHt1WjreUW3q2tRmM8mwmLY0GloamEY+y2QCKFLUPw5s4Tglpqp7TDPziIOqYodejIZ
-	 hkAtw2BLhU/LRzzN2DhRoHgWMHpf7Mr5BYpB6GypZ7/XLEyyoZHMZ9kPjdoQVo6HOag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350049;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=177ZqiaHawSKxHmQmIlU71zYalzJLTOqZWa6yd7rXoA=;
+	b=KGgIno+CbnABDv9MdW0p872QVhhj7s0rN4BbR173k+TSu43SHsOup0YUJAdJNDPeStu/
+	 qQ5JiaWo2aoXseoXM5h12j0EophiGYNHUrMPOCzFhcyQciMMnM8Fgl/eoXBIbnofgvNiX
+	 g9uO6pFRBPRRxwFD36LVWR1mfqU3AcwZHJbuvzOVBoshG6+Uw/IZtq5FQo8Bjf2N64yqr
+	 RhCoD5Gtl7DkY+b3D9chhzs3um5MW9ALUEPTOUb5r6KJXpV2uM/18zTO9NM+lDG7yI3QG
+	 01aM1RWnkwiXDdlVw+HQJC0mLfXBTU4kSws8dqqkPmQ2hflQeSzF3m4ub7/h3WVd71Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eYhQgtPY;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=sentinelone.com;
+	spf=pass smtp.mailfrom=sentinelone.com;
+	dkim=pass header.d=sentinelone.com header.i=@sentinelone.com header.a=rsa-sha256 header.s=google header.b=TOk7AbC7;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF550606A321;
-	Tue, 15 Dec 2026 15:42:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF550606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA9D606A322
+	for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 15:54:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBA9D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sentinelone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sentinelone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eYhQgtPY
+	dkim=pass (2048-bit key, unprotected) header.d=sentinelone.com header.i=@sentinelone.com header.a=rsa-sha256 header.s=google header.b=TOk7AbC7
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb8ecdcbb8so781475e9.2
+        for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 07:54:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797349376; x=1828885376;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=HRVDa6Tf/490oQGiRk8A4rr/4U6qpv7oQu5EtYdO8Nw=;
-  b=eYhQgtPY97bYfNvto2KsSVTQlHyTaF8w1kcJ2P5KkOI1chcnap3ZiGt5
-   NIbQxCZLqNVn7FTpXBBFOq7vxnMRuneGwOPatQqfqetfcpkHDSyJ2QWpl
-   ujQAFUX6UD7zqe1AIhYYv673e4i0vB9aE+fVI9UxDsa1vq2w0RhCNrdfd
-   bjHZQ8Ezd534CwBdR+bcDS34bixnJfqRgP34ssSSVgEtCTrjUzOIo/jnf
-   3C+mC2fDaVbDDbvACUKxJiY4U8XLH5Aisrpq+jT6l473pxmbkNrgXQB6o
-   5uWAuyVYHhaboEPyym1igxHjGoG86p541y9YjYPf+AIU8jkLm08WndTq+
-   Q==;
-X-CSE-ConnectionGUID: 5m02xFNNRcicYcwxtMhj0Q==
-X-CSE-MsgGUID: 0rqsJ9yTS3q2q8n4cmdCVA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6361706"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6361706"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:42:56 -0800
-X-CSE-ConnectionGUID: Z4IQ2MV+RP+ZlNV52iGEeQ==
-X-CSE-MsgGUID: pPPb2NfxTs+ZbLOAS/xrFg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17713925"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa010.fm.intel.com with ESMTP; 15 Dec 2026 07:42:50 -0800
-Date: Tue, 15 Dec 2026 23:30:04 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Peter Fang <peter.fang@intel.com>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>,
-	Chao Gao <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Kishen Maloor <kishen.maloor@intel.com>,
-	Nikolay Borisov <nik.borisov@suse.com>,
-	Elena Reshetova <elena.reshetova@intel.com>
-Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
- quoting
-Message-ID: <ayFc/OumW0wJz8Nw@yilunxu-OptiPlex-7050>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-5-peter.fang@intel.com>
- <axfDVTbGgIyrU4+x@yilunxu-OptiPlex-7050>
- <axiqY_n8T2XdsADs@intel.com>
- <axrSn1pj5mbjEy44@yilunxu-OptiPlex-7050>
- <axttgROKUMxHzECu@intel.com>
- <ax+jJAe6pQ5I8zpJ@yilunxu-OptiPlex-7050>
- <ayB88djf7jh5hnp8@intel.com>
- <ayEGJ8aFRxekTJ3h@yilunxu-OptiPlex-7050>
- <ayEVSVnKtGDX15un@intel.com>
+        d=sentinelone.com; s=google; t=1797350042; x=1797954842; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=177ZqiaHawSKxHmQmIlU71zYalzJLTOqZWa6yd7rXoA=;
+        b=TOk7AbC7SfUPVwEiKkSHSXqHiN+UKxKzcM/4jVP+O43bOfYSjCSEUW6y9wa+57nRU9
+         Hr+li+tgIq/jDoImNwA7ov2wfgiszC8pir1i8lRa02JKSJKlFQRCvjttr/wriP5xPUM/
+         zPiHENFLX8WEQwAp8wEITQ14DOQcL3zqappmGU9s2MXqmP1g1K5SibfOtTacJurj236G
+         zbx3qMMDcWoEfFhTBDo288iEQRFrvZJnZqLfMZlC7dSJN0/xAXGfgy10qWkhLqGfpm4S
+         uU7j7DWO5y575YUIcv3Rb2fXwDbbfe3Wxi4SvVNgUEzsMYE3MCMbgRYBVlVxFFYqZSJ6
+         8zHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797350042; x=1797954842;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=177ZqiaHawSKxHmQmIlU71zYalzJLTOqZWa6yd7rXoA=;
+        b=sFyaU7ssuq4VuHLC3JVDUHM/SZpkYxk/rOTpXrEbHFaPZH5NKco7EqBUNEyP6Lzp0T
+         hxUqnLPFKcAwwOiO2FpHJZ+NlpaoBKny/DFfvOIFYQi+tIlJhg7wGtXOCJKoxPWowaTr
+         gnBo80GeDabI3UcEwqD1z97s5NIODqT0aWu7QBK9qSdpzMxKGwQI523RBwCbIjJ4vQFw
+         CRxGDp7w0rMQ72fXEtsy8cczeHbZ/wqwYKOQsyNZSym7ge/NdeLCG00kpPUfwuzzkc1s
+         +zKfwyU7k6NmULQTEqr+XKY2yW5GTg6Z81Majhr1fOqhOmstNwJWsUaHv/oDeF12Sr92
+         3DMQ==
+X-Forwarded-Encrypted: i=1; AL+hErGeIfqI/EXbS6jjw8ws4C79Zryp+E0PuN8reNiAxHCuLqm4Pmo/2SwZomzXtRBppJ7CBuE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkfzYrWn2AN3IIZ5RuWlZ5ExXMGwAPEZIsqbrze57gwbDH8ATY
+	Ew975gwSwKnr26sRC9tB4Kt8ZPdoN60da3a7fsRkTsXenAH24SZSd0FEPxpPMYgHmRU=
+X-Gm-Gg: AZFdTZdclJCm4lX71tsUkKsXyLgYukpuBna5Hpf1JjSyC6D7RMrzolQbUN19hIxFBg4
+	iO0dcPQV8RPil5en8EKAsZ/wJea1V42xfZDE/ugZJ9cBi1DgMiqX5Jum4mFOnPhNXB+B3HZtavk
+	80VYy4LXasa7kSQNz68PuHypL2zU2FyimMG9ZyzYYfBrXxY58Nm22nliA4uFpchSmmU84mdrDzJ
+	I6AzYWS19CMIBMY1YVTrB8mvatawBtxO/oChmEgT6+XTzpNQzl2+f/C+UF3TY9DUorEhchriber
+	Ju1m3t5bL0hNH/2xZKhP7uM/4jr65JUf9/BMwkN0cExEYTFmLDPtDImufM1fLgrFHPodBQSuFSH
+	nR/Goq2NPGhm4pZr5ERav9CGB4oQc9Ide1Mr/t0qQWe8bSetu2Hfwo9iNlVEmmh8StYf3WHPQTl
+	7+vQ+olW0Z5qoAI1UQZpVJlNfmBwpmBreG9R8ZhIm4BPn42VPKEnIxnqTxEihBYOVD6qqlW4z+y
+	FiXi2HdxGUTFxHSNBU9+GFftL21cnYrzIPXTIqdDEcFJ75JmaF01Ki4G3pHQ/D5ak+zO8317sOj
+	qOy4hwB3Ox4nAtOiUiXRXSohRc1am26Rnyfk/Yb26n5JFqRGqvvleZQEV/CdbMxCICU=
+X-Received: by 2002:a05:600c:3f14:b0:4bc:3acc:123e with SMTP id 5b1f17b1804b1-4bc3acc12c4mr169829885e9.2.1797350042330;
+        Tue, 15 Dec 2026 07:54:02 -0800 (PST)
+Received: from mikeba-Virtual-Machine.. ([87.58.82.119])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b17sm4829246f8f.10.2026.12.15.07.54.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 07:54:01 -0800 (PST)
+From: Mike Bazov <mikeba@sentinelone.com>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Andrea Righi <arighi@nvidia.com>,
+	Stjepan Poljak <stjepan.poljak@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	bpf@vger.kernel.org,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev
+Subject: Re: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the guest
+Date: Tue, 15 Dec 2026 17:53:14 +0200
+Message-ID: <20261215155318.112500-1-mikeba@sentinelone.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <DNHN2Z755OUN.2QULFUXG20N3C@gmail.com>
+References: <20261210185254.555018-1-stjepan.poljak@gmail.com> <20261210213738.GC401640@shajnocz.csb> <DNHN2Z755OUN.2QULFUXG20N3C@gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -105,69 +106,35 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayEVSVnKtGDX15un@intel.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 02:31:49AM -0800, Peter Fang wrote:
-> On Tue, Dec 15, 2026 at 05:19:35PM +0800, Xu Yilun wrote:
-> > > > 
-> > > > No, I'm not suggesting any TDX module change right now. I'm just asking
-> > > > the possibility of removing the session_id IDA management to reduce LOC,
-> > > > e.g.:
-> > > > 
-> > > > 	/* Explain why use hkid for session_id arg, if feasible */
-> > > > 	ret = tdx_quote_generate(&kvm_tdx->td, kvm_tdx->hkid, virt_to_page(report),
-> > > > 				 gq.report_size, quote_pages, gq.quote_buf_size,
-> > > > 				 &quote_size, &cmd->hw_error);
-> > > 
-> > > Oh I see. So how do you propose we map kvm_tdx->hkid to
-> > > [0, NUM_SESSIONS - 1]? The module doesn't always provide as many
-> > > sessions as the total number of available hkids. There can be more hkids
-> > > than the number of CPUs (the oversubscription case).
-> > 
-> > But from your description, we are not expected to play well with
-> > oversubscription, is it?
-> > 
-> > And from your latest reply:
-> > 
-> >  1. TDX supported sessions < num_pcpu		=> -EIO
-> >  2. TDX supported sessions == num_pcpu < num_vm	=> -EBUSY
-> > 
-> > Do we really have to make so many policies? I actually don't think
-> > userspace can understand what they mean. Can't it just be simple:
-> > 
-> >    TDX supported sessions < num_vm		=> failure
-> 
-> Hmm... I was under the impression that oversubscription cases don't have
-> to work well, but should not just fall over. But maybe this can be
-> improved later and I can just keep it simple.
-> 
-> But even if we go with "TDX supported sessions < num_vm => failure", how
-> would we map kvm_tdx->hkid to session ID?
+On Fri, Dec 11, 2026, Alexei Starovoitov wrote:
+> No need for map_get_pages either.
+> Andrea is working on sharing arena pages between host and guest:
+> https://lore.kernel.org/bpf/20261205100518.687948-1-arighi@nvidia.com/
+> With that the prog can write events into pages that the VMM maps.
+> The agent only loads the prog. It doesn't have to copy events.
 
-I can think of something like:
+Hi Alexei, Andrea,
 
-int tdx_quote_generate(struct tdx_td *td, int hkid, ...)
-{
-	u16 session_id = hkid - tdx_guest_keyid_start;
+I have a similar use case with Kata Containers, where we can rely
+on a cooperating guest userspace agent for the BPF control plane,
+so there's no need for a kernel-side loader.
 
-	...
-}
+Andrea's work looks promising. However, using arenas directly would
+require reimplementing much of what BPF ringbuf already provides,
+including variable-sized records, concurrent producers, reservation,
+submission and discard semantics.
 
-mm.. this is far from good. If you don't like it let's put aside this
-HKID based approach, unless someone feels bad that KVM has to understand
-the quote session.
+Would you be open to supporting externally backed BPF ring buffers,
+following a similar memory ownership model to Andrea's work, rather
+than exporting pages from existing maps?
 
-> 
-> > 
-> > > 
-> > > > 
-> > > > > But there is no hard security
-> > > > > requirement for a TD to only get one quote at a time (even though it's a
-> > > > > common design choice).
-> > > > 
-> > > > The kernel doesn't have to retain the same flexibility as the module
-> > > > provides. If per-TD quoting is what we want and the fw ABI doesn't stop
-> > > > us from doing that , we can implement our code that way, is it?
-> > > 
-> > > Same question as above.
+The goal is to preserve the existing bpf_ringbuf_* helpers while
+allowing host userspace to consume events directly, without involving
+guest userspace in the data path.
+
+I'd be happy to work on this if there's interest.
+
+Thanks,
+Mike
