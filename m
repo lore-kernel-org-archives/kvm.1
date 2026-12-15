@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348433;
-	b=XUAqosXNKVyMK49MLuZmmEjN2COQqIjtrFcLh1J9Hq46DPQU6FL+2yZr/1l95AaNhb9e
-	 /MhyVqZSGDxKwx23uq/l/LFb9rzETuCIsWbIuH2vkJ5FTf/DhhFOFE/2yTmssk3PhLD9M
-	 sBvqnk+e5aPphJY/8mcoVFR752aQjXhfBgg+MTbUAXhNOK78yeEe/Yqt2Q9nLUZ3Fo9hi
-	 btV6WH+gc3Khu5e7zFydt+wAHOauwEZAOKk1UHHOWa/7n8dzHcYlSaUHkbjlCgROuirpe
-	 EqzqiC1+Qot0fyglzdLbeRGNj+Xo5z9zOZOr5qO+YDegRVVew6c63BbDTB4Db7tyVrw==
+	t=1797349376;
+	b=y0clHyfHbkbSzlBknKYOzyUHVJqeo5sJIC2pt1zpFclKJktfnlP3YBJum/e8uJQQDGXi
+	 hP955+yshaxbuKrQfqkEtPJwJXwsDU+9PkP716IJlX2wQFxXXDpEhEucFTk3/kROhxhhC
+	 h8SJQGft9NwARO9ys3jOUTIluHBRDVZJuDrHmEtMrQnd8QxzigJnYixMNapIC66wrfq54
+	 7CrlTyX5f0VIRgZC9fMNa6jpeMflY2iJnNUaRFWtQLlew74TBhoyD+jwGbGBabbss0TGk
+	 C8Ee7kswxaImSg6nbCQlEPV0Y9IYBwBonGGbYajU528ezCpfaPRbWRVEadUSl6jqZsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348433;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=7NZ/H6ZpEejAsqNQBvRyIr7W4k1jrPvR4SbKitZTNQc=;
-	b=LjqtR9Ub7W4cCQrxbZT2E6GQk2zbp9w0iwlZ1H018aXt766tL6AK9mHueGtk2DuspU9W
-	 bO3eGPIL/Dc01ghzttCrQTxyWrYhjcP1M75BSlJChLyMJuXCBdHXj8cCYWdjm2pqad9+J
-	 4hA1YyLfILgesdf7leHuYR8lOd0Yo2WRhd8PrGlM6XttFq5llKkjS5IzCkmlHRXvjb+f6
-	 VvplhXfFIoKb3T6yhHnM/fI2zbNbfEj/UYBZ7KyGup8R3cyvSM9q4B1SIbKIWw4DtJwA5
-	 7cPUHQXzCtKTwLpja+HVEICkedeFSukSgVXpa8annlIv1wtqsUIGTnxJkm+8VJnFhwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349376;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=HRVDa6Tf/490oQGiRk8A4rr/4U6qpv7oQu5EtYdO8Nw=;
+	b=3eD0T1Gb0mFgdMlXN0Cdu0rAJ41O+HaPzwYMqR+rf4bnMoxr+s7xg1d7xzVCAE5IKNNO
+	 Fwfu9DW2s/3En7J33LWX1EVTyWvAcCfMwM2ZiHQvZM+1bCoB5hUP7H8Ff8Adsw7JEdeWa
+	 WoD29NEjHT+8YOP08xosyKYlb+5uSzXVV0A8Lj75QrIinEZFnyXGnXwJLYW/1gadJhOki
+	 0dKHt1WjreUW3q2tRmM8mwmLY0GloamEY+y2QCKFLUPw5s4Tglpqp7TDPziIOqYodejIZ
+	 hkAtw2BLhU/LRzzN2DhRoHgWMHpf7Mr5BYpB6GypZ7/XLEyyoZHMZ9kPjdoQVo6HOag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="h2l/4kSC";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eYhQgtPY;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBFC606A681;
-	Tue, 15 Dec 2026 15:27:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DBFC606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF550606A321;
+	Tue, 15 Dec 2026 15:42:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF550606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h2l/4kSC
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0P1e665065;
-	Tue, 15 Dec 2026 15:27:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=7NZ/H6ZpEejAsqNQB
-	vRyIr7W4k1jrPvR4SbKitZTNQc=; b=h2l/4kSC6lvDOyQt5YQdUNqfj9JETBNTH
-	W2VNO7Aaq3ZqSyopDApOu7E3MDz0qBP++ThBr2azAFiSurmWTSr2urqxnLgHahYt
-	c6f3hVJEKGLethx/InIQSfJpMFa5Cpcf/RA8hGnGvTA6pUIQ5DE/w2pPUROdL6be
-	rIT6dS8UYIZwAa2Gw0GxH1op1AgryU+3IkOikMrMIuOS7YZJ99jXxKT040k2wUT8
-	YCpy0A3qOeDIyFI8JAeGsrf/OzuHQoY9HkxP6Bz3sg9PjAieDmoWoyPoh/GGvVZF
-	9NSD2x/l0PQnypA4vByKwZ3PWS14WYWXDK4tzZq+GWX7gJNRHDIWA==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmfhyk-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 15:27:09 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4I8A3958429;
-	Tue, 15 Dec 2026 15:27:08 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k314db-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 15:27:08 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFFR69R24052302
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 15:27:07 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7F1E558045;
-	Tue, 15 Dec 2026 15:27:06 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 759E158050;
-	Tue, 15 Dec 2026 15:27:05 +0000 (GMT)
-Received: from li-7897874c-2179-11b2-a85c-c322b68a81ac.ibm.com (unknown [9.87.128.15])
-	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 15:27:05 +0000 (GMT)
-From: Janosch Frank <frankja@linux.ibm.com>
-To: pbonzini@redhat.com
-Cc: kvm@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
-        borntraeger@linux.ibm.com, cohuck@redhat.com,
-        linux-s390@vger.kernel.org, imbrenda@linux.ibm.com
-Subject: [GIT PULL 08/10] KVM: s390: Return proper error if kvm_s390_fixup_prefix() fails
-Date: Tue, 15 Dec 2026 16:21:47 +0100
-Message-ID: <20261215152630.555303-9-frankja@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215152630.555303-1-frankja@linux.ibm.com>
-References: <20261215152630.555303-1-frankja@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eYhQgtPY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797349376; x=1828885376;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=HRVDa6Tf/490oQGiRk8A4rr/4U6qpv7oQu5EtYdO8Nw=;
+  b=eYhQgtPY97bYfNvto2KsSVTQlHyTaF8w1kcJ2P5KkOI1chcnap3ZiGt5
+   NIbQxCZLqNVn7FTpXBBFOq7vxnMRuneGwOPatQqfqetfcpkHDSyJ2QWpl
+   ujQAFUX6UD7zqe1AIhYYv673e4i0vB9aE+fVI9UxDsa1vq2w0RhCNrdfd
+   bjHZQ8Ezd534CwBdR+bcDS34bixnJfqRgP34ssSSVgEtCTrjUzOIo/jnf
+   3C+mC2fDaVbDDbvACUKxJiY4U8XLH5Aisrpq+jT6l473pxmbkNrgXQB6o
+   5uWAuyVYHhaboEPyym1igxHjGoG86p541y9YjYPf+AIU8jkLm08WndTq+
+   Q==;
+X-CSE-ConnectionGUID: 5m02xFNNRcicYcwxtMhj0Q==
+X-CSE-MsgGUID: 0rqsJ9yTS3q2q8n4cmdCVA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6361706"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6361706"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:42:56 -0800
+X-CSE-ConnectionGUID: Z4IQ2MV+RP+ZlNV52iGEeQ==
+X-CSE-MsgGUID: pPPb2NfxTs+ZbLOAS/xrFg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="17713925"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa010.fm.intel.com with ESMTP; 15 Dec 2026 07:42:50 -0800
+Date: Tue, 15 Dec 2026 23:30:04 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Peter Fang <peter.fang@intel.com>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
+	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Tony Lindgren <tony.lindgren@linux.intel.com>,
+	Chao Gao <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
+	Sohil Mehta <sohil.mehta@intel.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Kishen Maloor <kishen.maloor@intel.com>,
+	Nikolay Borisov <nik.borisov@suse.com>,
+	Elena Reshetova <elena.reshetova@intel.com>
+Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
+ quoting
+Message-ID: <ayFc/OumW0wJz8Nw@yilunxu-OptiPlex-7050>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-5-peter.fang@intel.com>
+ <axfDVTbGgIyrU4+x@yilunxu-OptiPlex-7050>
+ <axiqY_n8T2XdsADs@intel.com>
+ <axrSn1pj5mbjEy44@yilunxu-OptiPlex-7050>
+ <axttgROKUMxHzECu@intel.com>
+ <ax+jJAe6pQ5I8zpJ@yilunxu-OptiPlex-7050>
+ <ayB88djf7jh5hnp8@intel.com>
+ <ayEGJ8aFRxekTJ3h@yilunxu-OptiPlex-7050>
+ <ayEVSVnKtGDX15un@intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -93,69 +104,70 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b215c4d cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8
- a=Y-w8PQXEj7W5pIDz7D8A:9
-X-Proofpoint-ORIG-GUID: Dl_4QuZUKolDNVpWVIji6PKngccFRcoK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX3lOHFsFK5PwD
- mjQqL4jT1YmghVHLzCy2F05D3mDyEYUKWQ55DZKpjNGnGNlJ3rvaR/9TukZFU309OMykzBKF/PL
- nMWVWVedfaSNcWzRngRIRMutjgets2Q=
-X-Proofpoint-GUID: Dl_4QuZUKolDNVpWVIji6PKngccFRcoK
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfXyy1VDtqeY4nA
- c2xoa6py4E0JaYdkNJ2AfJOwXODudm+2x846mmbdmDafLpFFqKh0z6ocCUZJ1uA57W7EoLvujbv
- 9Wna2ODo14Zb1CJBTJYkokGTubNJO7xDMazCBeEsVEGGwLuxKTQU7lN5GtG43Ocfnf2W0DEfgR+
- 6C2A7dopBNIv7PxuZeW/bwrEQROH75Vg6wLHqj1MIWN/WfJ/yRHFpilttKNiozC59FT7tbqjiyj
- DzeNI5S5kH5dHzOAgS51y7PTsOsZdw8RNtI3a6/YyuHj4Cfmc4+xMQNwlSVPOw+hX9GsQwipdST
- 1tblJ7mr7WwidYhLbdAJ4ds9mPVVhDtFYHVjTwyr+zqeO2g5PTBvCcOwIRi1/1GiW2mzxN/Ek/z
- nN4qGK537f4olmdvfKL29WzNAQI/nWEbDbS0xmRlSrOP1YuIkv+DWwZMivzmqAme3eA6QYQk05b
- g4GeBKkn/yXbjby/AZg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150059
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayEVSVnKtGDX15un@intel.com>
 
-From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+On Tue, Dec 15, 2026 at 02:31:49AM -0800, Peter Fang wrote:
+> On Tue, Dec 15, 2026 at 05:19:35PM +0800, Xu Yilun wrote:
+> > > > 
+> > > > No, I'm not suggesting any TDX module change right now. I'm just asking
+> > > > the possibility of removing the session_id IDA management to reduce LOC,
+> > > > e.g.:
+> > > > 
+> > > > 	/* Explain why use hkid for session_id arg, if feasible */
+> > > > 	ret = tdx_quote_generate(&kvm_tdx->td, kvm_tdx->hkid, virt_to_page(report),
+> > > > 				 gq.report_size, quote_pages, gq.quote_buf_size,
+> > > > 				 &quote_size, &cmd->hw_error);
+> > > 
+> > > Oh I see. So how do you propose we map kvm_tdx->hkid to
+> > > [0, NUM_SESSIONS - 1]? The module doesn't always provide as many
+> > > sessions as the total number of available hkids. There can be more hkids
+> > > than the number of CPUs (the oversubscription case).
+> > 
+> > But from your description, we are not expected to play well with
+> > oversubscription, is it?
+> > 
+> > And from your latest reply:
+> > 
+> >  1. TDX supported sessions < num_pcpu		=> -EIO
+> >  2. TDX supported sessions == num_pcpu < num_vm	=> -EBUSY
+> > 
+> > Do we really have to make so many policies? I actually don't think
+> > userspace can understand what they mean. Can't it just be simple:
+> > 
+> >    TDX supported sessions < num_vm		=> failure
+> 
+> Hmm... I was under the impression that oversubscription cases don't have
+> to work well, but should not just fall over. But maybe this can be
+> improved later and I can just keep it simple.
+> 
+> But even if we go with "TDX supported sessions < num_vm => failure", how
+> would we map kvm_tdx->hkid to session ID?
 
-If kvm_s390_fixup_prefix() fails with a PIC code (positive value), do
-not leak it to userspace. Instead, return -EFAULT.
+I can think of something like:
 
-This will probably kill the guest, but it's the only reasonable thing
-to do if the prefix cannot be mapped, since the CPU can't run anymore.
+int tdx_quote_generate(struct tdx_td *td, int hkid, ...)
+{
+	u16 session_id = hkid - tdx_guest_keyid_start;
 
-Such an error is only possible if userspace does unwise things with its
-memory mappings and/or memslots.
+	...
+}
 
-Fixes: e38c884df921 ("KVM: s390: Switch to new gmap")
-Cc: stable@vger.kernel.org
-Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-Signed-off-by: Janosch Frank <frankja@linux.ibm.com>
----
- arch/s390/kvm/s390/s390.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+mm.. this is far from good. If you don't like it let's put aside this
+HKID based approach, unless someone feels bad that KVM has to understand
+the quote session.
 
-diff --git a/arch/s390/kvm/s390/s390.c b/arch/s390/kvm/s390/s390.c
-index e9ddaed915d6..264db39ad271 100644
---- a/arch/s390/kvm/s390/s390.c
-+++ b/arch/s390/kvm/s390/s390.c
-@@ -4356,7 +4356,7 @@ static int kvm_s390_handle_requests(struct kvm_vcpu *vcpu)
- 		rc = kvm_s390_fixup_prefix(vcpu);
- 		if (rc) {
- 			kvm_make_request(KVM_REQ_REFRESH_GUEST_PREFIX, vcpu);
--			return rc;
-+			return rc > 0 ? -EFAULT : rc;
- 		}
- 		goto retry;
- 	}
--- 
-2.56.1
-
+> 
+> > 
+> > > 
+> > > > 
+> > > > > But there is no hard security
+> > > > > requirement for a TD to only get one quote at a time (even though it's a
+> > > > > common design choice).
+> > > > 
+> > > > The kernel doesn't have to retain the same flexibility as the module
+> > > > provides. If per-TD quoting is what we want and the fw ABI doesn't stop
+> > > > us from doing that , we can implement our code that way, is it?
+> > > 
+> > > Same question as above.
