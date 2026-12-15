@@ -1,85 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353898;
-	b=nkDuwqAJXww6vYDoTKwvf4FKlYZ5Tn+k5f77wXLPYyi+JwfJhLomcAgKsYDtQvfmR3yW
-	 jlbNCW3RJQ2aqQKsPPFj1MfF/mUrB+1zEhUYNY35H6mAKI9mNYiSVnM3dxtid/XeJ9xZ0
-	 5rRxyKbwo6mvey/Boi/mB+5pfT0U5nZStVXiMQUa4zRM4jS0WqCI2BAmndeAaIBjl2pmu
-	 gD+lTlCbZoD2OU40tllsLFHD/PkP9wOxqPOCZhyo4MENRcc10dKShMHWWZjARM60M0S8Z
-	 dGeB36PkuyZb57JL2KvO0e98s07me8ZoKzZ0lG/bIFEQAQ1xRjtvjv5fkHBw8HNDjYg==
+	t=1797353988;
+	b=FTtNGgjRS1GSCRL8F5fgjwTMeT0dCswT4gsKMdNxgOUUl4zPc4ditU8XKmFfOWQSm9hE
+	 z/HH7VMt1ok+KC/OYz/jJ0nXE5c9rdFb1DWGG/1r9S66p31+OrTh9Gi8fWqBjmNSODgB4
+	 /XTav2q12+xYHxDLHiBdHVlvExeqBG98MQVFobsUIMeFbfpTvA9MEwuYbxBHNrqR74wAg
+	 2jIqSJBsJ2DeHsjf9kmauTrPm4yyUUtKBGr3SM6RqgLm9NoywG/F4s0sw9q4eJuezgLyb
+	 izt5xfZNg+wknyuRQUH3q55lQDyjCdYXIEwfhWnxIllR6FqVUepT464QAiHdRnhjIOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353898;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+ow+wc0nKvkLcl+3bdgGPNmJX5NbISJCVIsNLLW3yn0=;
-	b=sAXW82/gjj54sww59PQg3zKMmG9FdP5zdM95PpjrambtS2V+7aKOHZsLF7HUky8VCrqg
-	 YONeS2OV3sjW3lSYusCRU/3zlUrrnPEPszSggKiJJGMfYa9JaNTv7ZziXl3DtBZ2nG1Hz
-	 H/v5chE/XXx9S20oDTFTVy8YQ4o0NpxeInUzEdnrbi5wBn3+n9fWasKaTVrCZOVR6Nsdi
-	 CevaPZ/ZJQX8FPIWAjhzPx2OjVoHmzqBhhpps0lIGLWwAxRowOXy0EKP43I09cKxYhBpl
-	 jJX8gC4G9CFRMq7qGezVFO7RJkKVXk29ROfA1hMS3wTZFCyDAsMhRIVAOzoWMhKKzBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353988;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JX7DXv5jEXR6MHIowBMImRbrbMCdEQT7T86zHInxoOw=;
+	b=yTMYUM9+SoxjOQ7JFV4NWJyQjiclznm9Bb4LlASWTmur2c2y6rCxOE45G0pH88I8dRIP
+	 kvCOZYJ6rOffsyZcT2JzcjEx1hiFgxKIUzNkEBcmOxUc6VLDvx1bS+Th0xm435XIxV6R3
+	 nXaOdKH6iJQ/Xoo3/HCh1bUNKaWXVDWUi9EDjFVb2rheleKH3I/BzC+hNjs6sSOzpScSg
+	 ghvvd3V5mZOQeudYhj2vVF0bli5LjL+eoRZTfueq7ZDiatxpm+rooVCiDtP2sXhjDiKrU
+	 UwJbHpyEoU9Qk9lnq7znINPyeanCLB3OBOVla1IYuteiZj0O7Sm/kzwYLkF+TnZm7hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W24VVfc3;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eJ4YMbt+;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F07EC606A31D;
-	Tue, 15 Dec 2026 16:58:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F07EC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323D0606A31F
+	for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 16:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 323D0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W24VVfc3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eJ4YMbt+
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-389abda70cbso1588557eec.0
+        for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 08:59:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797353898; x=1828889898;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+ow+wc0nKvkLcl+3bdgGPNmJX5NbISJCVIsNLLW3yn0=;
-  b=W24VVfc3GJ56yWsj8tSW9uromrtYebzs2fZkMcdUQkZR+FLzJA20mGi3
-   dkF7HSgcLZ+C/dZ82+QXtKZFl9ebVpFhFX5kBcfwVfnjZkUwdA2FY787p
-   veXOdFZS4mRdSGSDoLuhtM0uyOT5vWCipcUh/hpLBfPF2KTcPkJxefZJ0
-   l82NSQXHHmz63jBEy9yho9FJjMvbRk9RzmDCkFaMyy09MMh6LOlh/zbze
-   sN5oU41qjd9/s1AxI1zHQj7XW6QZNnCLNRpg6iOz8O92U2SGiNYUFsD11
-   HFVLSK0tw32Dq4SN4ZV0mwEBVKAn/JepwPKfp2VZdHdyR0Ekj5c2yjzSh
-   Q==;
-X-CSE-ConnectionGUID: ieJi2XeVTuS7s454dZQf0A==
-X-CSE-MsgGUID: AplYNwXuTM6ss4o4vgdXyA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6420054"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6420054"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 08:58:17 -0800
-X-CSE-ConnectionGUID: ReDZjmD6SbaeE54M2aVKpA==
-X-CSE-MsgGUID: kxvSwdZMSgmAx3CnFxFTeQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16991089"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa003.jf.intel.com with ESMTP; 15 Dec 2026 08:58:13 -0800
-Date: Wed, 16 Dec 2026 00:45:26 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Chao Gao <chao.gao@intel.com>
-Cc: x86@kernel.org, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
-	kvm@vger.kernel.org, yilun.xu@intel.com, xiaoyao.li@intel.com,
-	sohil.mehta@intel.com, adrian.hunter@intel.com,
-	kishen.maloor@intel.com, tony.lindgren@linux.intel.com,
-	peter.fang@intel.com, baolu.lu@linux.intel.com,
-	zhenzhong.duan@intel.com, artem.bityutskiy@linux.intel.com,
-	nik.borisov@suse.com
-Subject: Re: [PATCH v6 4/6] x86/virt/tdx: Don't enable any add-on feature
- when DPAMT is on
-Message-ID: <ayFupvqZYLXwz3XE@yilunxu-OptiPlex-7050>
-References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
- <20261202-tdx-module-ext-v6-4-f6d8510fe498@linux.intel.com>
- <ayE1xuBUUXGVYTTG@intel.com>
+        d=gmail.com; s=20260707; t=1797353987; x=1797958787; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JX7DXv5jEXR6MHIowBMImRbrbMCdEQT7T86zHInxoOw=;
+        b=eJ4YMbt+yZD7aI7HjFXHHK/QZUo+Nfay/cor1iU+Bwr/mZoH2XXfjOQtSpRe78Ovr/
+         gVGp+8UfOtqkJHXRmEFdwWLQmqXllssuam1sqHBzwhRWlJNSvqAh3V0RxEbHBCymdskd
+         7j05r5yC5mezSh5t6wiEXNUZeKHiwtJZay7UreZaIy1aFEORHr90t54/j+iX3QVYZAgI
+         DcM2vXuqVXxOUP2v1a1WV+LOXKF6TovLuKIZhAsc7wMWvc0BbJIm6GHYZvZLs0aBs7c3
+         EoYpChFDPf62OGl6hOQGL0ZhyapCWBc1WroY2htMrdwDW2p5bCB8PHtAd7tUhoMf0ere
+         gNXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797353987; x=1797958787;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JX7DXv5jEXR6MHIowBMImRbrbMCdEQT7T86zHInxoOw=;
+        b=GMQLj0Y2YCFp23N1urS74ywuxgeK4D41YXlsdSW0pn+kL4x2pz53WEIXK8F4G5Tfl1
+         w+zGw7czBAJ0R8+qkTuuk2fhpdB3dnHHVnSTWu05tGHRzWkIWiothwu7Yl3QtejeCRPj
+         UNqobrvbTCXICEcoWo30pl9khD20aSR2is92xnpEmJ442sMdFkLO296qPXTIyEfQsg4V
+         0FTYmUsIM6QBKY/4JE0OHHzd7CWb43yA4PPPgxVlw9BRmH0xql6c15i/YTinEjP1+CKo
+         h7LfnznftVRKLD8i6tidRxhRlEKjn+n3XMl7kR7k3/mqs5+8GehlGubpqJuTE5aSPCs9
+         RXdw==
+X-Forwarded-Encrypted: i=1; AL+hErGzq40sys58oYaOZItsvwn4mfktoijAxlGx5L5YaBL3/inCWTAJrmKA58lc/ZJYtLVKeAQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBWcjqfNFVqZoO6g7bvAmrcUqibJahbnTdXTyfKzXZHLHTlkD4
+	BBf6Oujlnv73r3OMc8z6jf1RYqzT7Cr9jazKSy8O07zn0ox3C47+eLiK
+X-Gm-Gg: AZFdTZf4jyER/iyh4vnxzFHP1wlnOtEsZAvYAlo+FL0uoDVPMI7YZ1uCW/Jl+ryslva
+	124M4hYGyLrWvbiDvTm+bKPMNxlTlv/QlEYoKYD01TSifYD3oXUu6GIXPC02k3OUyfin9Lvotfh
+	DgXx4P9fq8S6PD5rtf6tKwM78X4ejsQKnem53H18ujGq+BAGZgEVusUkomY/+3gLcNOeVbkzbDP
+	iZOFsR41G2RXsASC4FjX+t5UWW/9lCz33vKd2q/UDOQ+Bm9dikWA8yC22h53fLqGXt4Ui8qlqTE
+	xcj1hqsbi+MoGl2NAC80Bj6BVQylZyRiHpVVOEngziiMQyJDiNRdf2nyY/Jymq7X5SIReuGpyQ8
+	BrcN1rAj96vTVSbKpFlWrShv13tzfQy0t2dhGqtCUl/zfo/7Dh/HIfTyzfPTtz7Ga3n4oAKQXNN
+	WFMyquk5rzchj1Q9np7h4vnwTGI/mbO9ujMSohpMVNWW/0Y+OxcMIe6Xdtumdsd/0YINcqn10u4
+	k4sFPADLZ8IUsvywMwlbbp1fXNLHfCFjvh483mNaEL+fcTcIs55p5wIJ+IAIdsu4uB+HVyCK37f
+	fHSZopnIX4NCf1pFgsG+mNR62RaIlsedewjWaM/AA2IEWTZo00xT2Jxj1NBcN8RAbN9ym1fIN58
+	8DYDO5UIN8+yhtQb8mn65Pq8=
+X-Received: by 2002:a05:7300:8c14:b0:38a:654:a30d with SMTP id 5a478bee46e88-38a40a8cd38mr3312736eec.6.1797353986181;
+        Tue, 15 Dec 2026 08:59:46 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm6028412eec.1.2026.12.15.08.59.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:59:45 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: linuxppc-dev@lists.ozlabs.org,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
+	Alexander Graf <agraf@suse.de>,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	co+4b8e7267f77ad4b4@bugs.sh,
+	stable@vger.kernel.org
+Subject: [PATCH] KVM: PPC: Book3S PR: Fix off-by-one SLB index bounds checks
+Date: Tue, 15 Dec 2026 08:57:32 -0800
+Message-ID: <20261215165729.2509040-4-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -89,65 +107,65 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayE1xuBUUXGVYTTG@intel.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 08:42:46PM +0800, Chao Gao wrote:
-> On Wed, Dec 02, 2026 at 12:43:28PM +0800, Xu Yilun wrote:
-> >The TDX module uses PAMT to track some state for private pages. The
-> >memory for the extensions needs PAMT backing because the TDX module
-> >transitions it to private pages when accepting it.
-> >
-> >The Dynamic PAMT (DPAMT) feature allows saving memory by allocating
-> >4KB-level PAMT dynamically. The kernel must install DPAMT before adding
-> >any 4KB pages to the TDX module when DPAMT is enabled.
-> 
-> >Although the
-> >memory for the extensions is tens of megabytes and the kernel allocates
-> >it in a large chunk, the TDX module accepts it in the form of an HPA
-> >array, which specifies each page at 4KB granularity. Thus, the memory
-> >is subject to this requirement.
-> 
-> I think this part can be shorter. How about:
+kvmppc_core_vcpu_create_pr() sets vcpu->arch.slb_nr to 64 while
+vcpu->arch.slb[] has 64 entries, but kvmppc_mmu_book3s_64_slbmte(),
+kvmppc_mmu_book3s_64_slbmfee(), and kvmppc_mmu_book3s_64_slbmfev() check
+slb_nr with '>' instead of '>='.
 
-Yeah, in this phase I'd like to make the log shorter.
+With slb_nr == 64, vcpu->arch.slb[64] indexes one element past slb[],
+overlapping slb_max, slb_nr, and the start of vcpu->arch.mmu in struct
+kvm_vcpu_arch. A supervisor-mode guest executing slbmfee or slbmfev with
+RB = 64 reads the host mmu.slbmfee or mmu.slbmfev function pointer into
+a guest GPR, while guest slbmte or KVM_SET_SREGS with index 64
+overwrites those fields.
 
-> 
->   The TDX module accepts the memory for the extensions as a list of
->   4KB pages, so the kernel must install DPAMT for each of them.
+Reject slb_nr >= vcpu->arch.slb_nr in all three helpers.
 
-Good to me.
+This change was developed with assistance from an LLM.
 
-> 
-> >However, TDX continues to struggle with large patchsets to enable new
-> >features. Doing DPAMT maintenance for this new type of memory further
-> >complicates the initial patchset. A parallel kernel change [1] gives
-> >users the option to switch DPAMT on/off, which simplifies the initial
-> >support for TDX module extensions (and other upcoming TDX features) by
-> >starting without DPAMT.
-> 
-> We don't need to mention "TDX continues to struggle with ...". I believe
-> it matters to Rick's DPAMT cmdline patch, not to this one. Just:
-> 
->   Since DPAMT will be off by default [1], leave installing DPAMT for
->   this memory as future work to keep the initial support for the
->   extensions small.
+Fixes: e71b2a39afff ("Add book3s_64 guest MMU")
+Reported-by: <co+4b8e7267f77ad4b4@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Cc: stable@vger.kernel.org
+---
+ arch/powerpc/kvm/book3s_64_mmu.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Good to me.
+diff --git a/arch/powerpc/kvm/book3s_64_mmu.c b/arch/powerpc/kvm/book3s_64_mmu.c
+index 61290282fd9e..b897064a0cb4 100644
+--- a/arch/powerpc/kvm/book3s_64_mmu.c
++++ b/arch/powerpc/kvm/book3s_64_mmu.c
+@@ -372,7 +372,7 @@ static void kvmppc_mmu_book3s_64_slbmte(struct kvm_vcpu *vcpu, u64 rs, u64 rb)
+ 	esid_1t = GET_ESID_1T(rb);
+ 	slb_nr = rb & 0xfff;
+ 
+-	if (slb_nr > vcpu->arch.slb_nr)
++	if (slb_nr >= vcpu->arch.slb_nr)
+ 		return;
+ 
+ 	slbe = &vcpu->arch.slb[slb_nr];
+@@ -426,7 +426,7 @@ static u64 kvmppc_mmu_book3s_64_slbmfee(struct kvm_vcpu *vcpu, u64 slb_nr)
+ {
+ 	struct kvmppc_slb *slbe;
+ 
+-	if (slb_nr > vcpu->arch.slb_nr)
++	if (slb_nr >= vcpu->arch.slb_nr)
+ 		return 0;
+ 
+ 	slbe = &vcpu->arch.slb[slb_nr];
+@@ -438,7 +438,7 @@ static u64 kvmppc_mmu_book3s_64_slbmfev(struct kvm_vcpu *vcpu, u64 slb_nr)
+ {
+ 	struct kvmppc_slb *slbe;
+ 
+-	if (slb_nr > vcpu->arch.slb_nr)
++	if (slb_nr >= vcpu->arch.slb_nr)
+ 		return 0;
+ 
+ 	slbe = &vcpu->arch.slb[slb_nr];
 
-> 
-> >That said, don't worry about bisectability because the extensions can't
-> >be enabled yet until some subsequent kernel change enables a feature
-> >that uses them.
-> 
-> I don't see how this patch could break bisectability. I think this
-> paragraph can be dropped.
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.56.1
 
-No, Dave explicitly asked for the bisectability notes. I want to keep
-it.
-
-> 
-> Apart from the changelog nits,
-> 
-> Reviewed-by: Chao Gao <chao.gao@intel.com>
