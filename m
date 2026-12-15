@@ -1,101 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350049;
-	b=LvMvoEDNDjVxzjBSK3i94H6g31O5BQqJfxKzwUKstxP4r3c8tYCcKXTsHEIkUvunLI4f
-	 RYWjcaOHU0jNQ/Gv8acznu8fQL99p3ZWFjitTuVUknecrLisOlJuD+J+mrcFGMgjl6U+m
-	 1Dm71ntdqHhyp4ljgllDBF68ZJYXZuJ+CC6LwON/xgL+ddKAl5Fd2Y153M4teRmZ3D8aa
-	 h7MUUYJmpGPAKpxmeHQyNLb9txjsBykCnfTrtfYvMQoXny1I2ykzPG9yDjIeIyz2XbtPJ
-	 4tayKJUzRhSCZCPDl4VtIG3BopVOhwPnE56iCmJc8GpScE10NgKo3nmKR3mGtFlp1rA==
+	t=1797350404;
+	b=hPiXfNrkRpRtSaXXCb+6AtKu0tzZGi92TaHRiNFSAJC2/wJ2hGjHhknaqP0S+MBmtaRu
+	 vgRoOEetMCVozIdr70bdoqBgyJcD8wtmYLiltXP8E8HCWpcVYgDCrwV6agkIPx4kib8nB
+	 o0dCGxeND5tAatFiMJuxf0LmHfwFpD+iBIkmtNe6A1qFS6aB+zlMZkOnXhTFdlflrPW0C
+	 fPMMjjJlHIw8hXpVRmPUQcycs+jcN6Ua0yYh1KEEDN1YuBMNczUvrwI4Rew5Fn7FX5iYk
+	 Z6WsQo9v1yz5Lxb7FNZArn+Z3yDIT/q3uKCAFfZ5X3oBaCwm9GZYjEKgTmjsGmbIWjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350049;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=177ZqiaHawSKxHmQmIlU71zYalzJLTOqZWa6yd7rXoA=;
-	b=KGgIno+CbnABDv9MdW0p872QVhhj7s0rN4BbR173k+TSu43SHsOup0YUJAdJNDPeStu/
-	 qQ5JiaWo2aoXseoXM5h12j0EophiGYNHUrMPOCzFhcyQciMMnM8Fgl/eoXBIbnofgvNiX
-	 g9uO6pFRBPRRxwFD36LVWR1mfqU3AcwZHJbuvzOVBoshG6+Uw/IZtq5FQo8Bjf2N64yqr
-	 RhCoD5Gtl7DkY+b3D9chhzs3um5MW9ALUEPTOUb5r6KJXpV2uM/18zTO9NM+lDG7yI3QG
-	 01aM1RWnkwiXDdlVw+HQJC0mLfXBTU4kSws8dqqkPmQ2hflQeSzF3m4ub7/h3WVd71Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350404;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+y5BZ8s6HOA9WG3rbQi5NKToxK7p92wWdUBVrA7ja2A=;
+	b=pzbabzWLDrGjYZhGakwfGZ0jYGcIqT7TFEt2ftExIWfeSQ/+j20aqnuvyZ5Q754Fgg/Y
+	 9kseR/E+jfBGTs5jFpRIXEQEXeNcKsMrm5nGLaVy/ILPKiE3v5EA1oT/mWroOhqtHzo6y
+	 CM4gYt0gpeTXUEV72eIFaQIz5r8yY30RDZpn+O+8qdJpwcUdYPjfx9KbBSqHgPjkjCLo7
+	 C6hR1BGkVm7LsmgTpSv2yfAaKt7pSwPB0Drc9TxnU+HUnjIhTsbpopBC8ibDw/d4SH/6h
+	 x1UkEpG7kCSFzZuwtf6RSoRbmKdjQpYXHbfFSET5Ixe3ZOXieHS7MLj0qd0nGimyQ2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sentinelone.com;
-	spf=pass smtp.mailfrom=sentinelone.com;
-	dkim=pass header.d=sentinelone.com header.i=@sentinelone.com header.a=rsa-sha256 header.s=google header.b=TOk7AbC7;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=lnVzIvab;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA9D606A322
-	for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 15:54:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBA9D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sentinelone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sentinelone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 073F0606A322
+	for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 16:00:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 073F0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sentinelone.com header.i=@sentinelone.com header.a=rsa-sha256 header.s=google header.b=TOk7AbC7
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb8ecdcbb8so781475e9.2
-        for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 07:54:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sentinelone.com; s=google; t=1797350042; x=1797954842; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=177ZqiaHawSKxHmQmIlU71zYalzJLTOqZWa6yd7rXoA=;
-        b=TOk7AbC7SfUPVwEiKkSHSXqHiN+UKxKzcM/4jVP+O43bOfYSjCSEUW6y9wa+57nRU9
-         Hr+li+tgIq/jDoImNwA7ov2wfgiszC8pir1i8lRa02JKSJKlFQRCvjttr/wriP5xPUM/
-         zPiHENFLX8WEQwAp8wEITQ14DOQcL3zqappmGU9s2MXqmP1g1K5SibfOtTacJurj236G
-         zbx3qMMDcWoEfFhTBDo288iEQRFrvZJnZqLfMZlC7dSJN0/xAXGfgy10qWkhLqGfpm4S
-         uU7j7DWO5y575YUIcv3Rb2fXwDbbfe3Wxi4SvVNgUEzsMYE3MCMbgRYBVlVxFFYqZSJ6
-         8zHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797350042; x=1797954842;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=177ZqiaHawSKxHmQmIlU71zYalzJLTOqZWa6yd7rXoA=;
-        b=sFyaU7ssuq4VuHLC3JVDUHM/SZpkYxk/rOTpXrEbHFaPZH5NKco7EqBUNEyP6Lzp0T
-         hxUqnLPFKcAwwOiO2FpHJZ+NlpaoBKny/DFfvOIFYQi+tIlJhg7wGtXOCJKoxPWowaTr
-         gnBo80GeDabI3UcEwqD1z97s5NIODqT0aWu7QBK9qSdpzMxKGwQI523RBwCbIjJ4vQFw
-         CRxGDp7w0rMQ72fXEtsy8cczeHbZ/wqwYKOQsyNZSym7ge/NdeLCG00kpPUfwuzzkc1s
-         +zKfwyU7k6NmULQTEqr+XKY2yW5GTg6Z81Majhr1fOqhOmstNwJWsUaHv/oDeF12Sr92
-         3DMQ==
-X-Forwarded-Encrypted: i=1; AL+hErGeIfqI/EXbS6jjw8ws4C79Zryp+E0PuN8reNiAxHCuLqm4Pmo/2SwZomzXtRBppJ7CBuE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkfzYrWn2AN3IIZ5RuWlZ5ExXMGwAPEZIsqbrze57gwbDH8ATY
-	Ew975gwSwKnr26sRC9tB4Kt8ZPdoN60da3a7fsRkTsXenAH24SZSd0FEPxpPMYgHmRU=
-X-Gm-Gg: AZFdTZdclJCm4lX71tsUkKsXyLgYukpuBna5Hpf1JjSyC6D7RMrzolQbUN19hIxFBg4
-	iO0dcPQV8RPil5en8EKAsZ/wJea1V42xfZDE/ugZJ9cBi1DgMiqX5Jum4mFOnPhNXB+B3HZtavk
-	80VYy4LXasa7kSQNz68PuHypL2zU2FyimMG9ZyzYYfBrXxY58Nm22nliA4uFpchSmmU84mdrDzJ
-	I6AzYWS19CMIBMY1YVTrB8mvatawBtxO/oChmEgT6+XTzpNQzl2+f/C+UF3TY9DUorEhchriber
-	Ju1m3t5bL0hNH/2xZKhP7uM/4jr65JUf9/BMwkN0cExEYTFmLDPtDImufM1fLgrFHPodBQSuFSH
-	nR/Goq2NPGhm4pZr5ERav9CGB4oQc9Ide1Mr/t0qQWe8bSetu2Hfwo9iNlVEmmh8StYf3WHPQTl
-	7+vQ+olW0Z5qoAI1UQZpVJlNfmBwpmBreG9R8ZhIm4BPn42VPKEnIxnqTxEihBYOVD6qqlW4z+y
-	FiXi2HdxGUTFxHSNBU9+GFftL21cnYrzIPXTIqdDEcFJ75JmaF01Ki4G3pHQ/D5ak+zO8317sOj
-	qOy4hwB3Ox4nAtOiUiXRXSohRc1am26Rnyfk/Yb26n5JFqRGqvvleZQEV/CdbMxCICU=
-X-Received: by 2002:a05:600c:3f14:b0:4bc:3acc:123e with SMTP id 5b1f17b1804b1-4bc3acc12c4mr169829885e9.2.1797350042330;
-        Tue, 15 Dec 2026 07:54:02 -0800 (PST)
-Received: from mikeba-Virtual-Machine.. ([87.58.82.119])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b17sm4829246f8f.10.2026.12.15.07.54.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:54:01 -0800 (PST)
-From: Mike Bazov <mikeba@sentinelone.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Andrea Righi <arighi@nvidia.com>,
-	Stjepan Poljak <stjepan.poljak@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Stefano Garzarella <sgarzare@redhat.com>,
-	bpf@vger.kernel.org,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev
-Subject: Re: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the guest
-Date: Tue, 15 Dec 2026 17:53:14 +0200
-Message-ID: <20261215155318.112500-1-mikeba@sentinelone.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <DNHN2Z755OUN.2QULFUXG20N3C@gmail.com>
-References: <20261210185254.555018-1-stjepan.poljak@gmail.com> <20261210213738.GC401640@shajnocz.csb> <DNHN2Z755OUN.2QULFUXG20N3C@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=lnVzIvab
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xdUwY-0038Zq-E2; Tue, 15 Dec 2026 16:59:58 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID;
+	bh=+y5BZ8s6HOA9WG3rbQi5NKToxK7p92wWdUBVrA7ja2A=; b=lnVzIvabOk6NVdvnT7BFglr4ea
+	VQobK2Af2WkMqWG1V5IvfTN/SYySX4aA+0vPhoYGC+G5sE6W265YaiiWIoC+6kmGm8Gq5R7i6QMfE
+	nQ+rukLfpDvwIi140jWnfC1Fr2EQZkh67/Ta0v7g2126pnr+EzkSGUA07c2L+Ic2NZuZm2HCPL3d2
+	T3wS01yfe+V/4eq2ID5gzxFRxt2ldjQW00RyTAkdnqIqYKyNQNX2FUtuHndF9PkKZuu2wM57NMmwh
+	BUfbUgIPiBgsW7kvYfn6+3Isr5qktHR5UwYVBdi8AU/WWvIBFcbECz3kOp7Lgr9aN1uG2PwI5H/b7
+	kUMunG/Q==;
+Received: from [10.9.9.73] (helo=submission02.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xdUwN-0007ua-Uz; Tue, 15 Dec 2026 16:59:48 +0100
+Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xdUwH-005fnm-My;
+	Tue, 15 Dec 2026 16:59:41 +0100
+Message-ID: <93654266-4d33-4189-a96d-2445c7a061b2@rbox.co>
+Date: Tue, 15 Dec 2026 16:59:40 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -105,36 +67,48 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
+ in reset_orphans
+To: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>,
+ Stefano Garzarella <sgarzare@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+Content-Language: pl-PL, en-GB
+From: Michal Luczaj <mhal@rbox.co>
+In-Reply-To: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026, Alexei Starovoitov wrote:
-> No need for map_get_pages either.
-> Andrea is working on sharing arena pages between host and guest:
-> https://lore.kernel.org/bpf/20261205100518.687948-1-arighi@nvidia.com/
-> With that the prog can write events into pages that the VMM maps.
-> The agent only loads the prog. It doesn't have to copy events.
+On 12/15/26 03:47, Bobby Eshleman wrote:
+> Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+> intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
+> vhost_vsock_reset_orphans(), which still sets sk_state to
+> SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
+> 
+> Set sk_state to TCP_CLOSE. Like other cases of the peer going away
+> (e.g., RST), recv() now returns EOF instead of -ECONNRESET.
 
-Hi Alexei, Andrea,
+Right :)
+https://lore.kernel.org/netdev/20261112-transport-reset-state-fix-v1-1-5698375f52a9@rbox.co/
 
-I have a similar use case with Kata Containers, where we can rely
-on a cooperating guest userspace agent for the BPF control plane,
-so there's no need for a kernel-side loader.
+Note Stefano's R-b. I don't know, but maybe you can carry it here.
 
-Andrea's work looks promising. However, using arenas directly would
-require reimplementing much of what BPF ringbuf already provides,
-including variable-sized records, concurrent producers, reservation,
-submission and discard semantics.
+> Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+> ---
+> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+> ---
+Something went wrong with ---?
 
-Would you be open to supporting externally backed BPF ring buffers,
-following a similar memory ownership model to Andrea's work, rather
-than exporting pages from existing maps?
+But anyway
+Reviewed-by: Michal Luczaj <mhal@rbox.co>
 
-The goal is to preserve the existing bpf_ringbuf_* helpers while
-allowing host userspace to consume events directly, without involving
-guest userspace in the data path.
+Thanks
 
-I'd be happy to work on this if there's interest.
-
-Thanks,
-Mike
