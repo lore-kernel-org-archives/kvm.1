@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356187;
-	b=i3GtZy+t/dlZETVho1pqPFqOrya89xv3D4BPb1yofFf8BBLwA2Vx8NQzl8qd6OCgwQ3O
-	 uRkpCwyWkqQH8uvWXmpEapUr6CiFsX0xvYR7TU0fU3uqVRpIqgy6Rq0UQWP49Tn/FL62H
-	 rV7F82CiKgQlD08wAdcSePwzQX5NE0T+5u8jyzBb0G9i4IHrwwqSSyaiBRRa9tbalnYu9
-	 a4dBB3eZotWJ5TRiiU353uNQCiO4XYdH8ey6HUjpfmDzT7cqeZnAXGarxZJOAUVl6K1KR
-	 T8aJptfS9gasneIgWSseAZofRZVbwar5O0m+/RRMlR12DvnpNRev64vwSjH3yWu30OQ==
+	t=1797356188;
+	b=wgmQxEKW7wXD3ealmfSemXRFSpF3a+o3T5in3XelssP8A8gLM9Hc43tSS6aL5qbG9Btu
+	 pTAt9eqy4tKilvTzBnrBrxOXcYfoJLah8UmE4+DFcaKpwsEH/d6raYk963b44hZTC9jz2
+	 UYA8sXI0Qy/0yTaMWFYnKINHYaFcoY75miGsChX4tiMRE7QidsZUncDaYTcNc67r72U0n
+	 nEb+e62aROMBwzJQbnax4aR8QQrIBah7xfTvmjOW8lPoldXeS+2/f6hPtC52dMY882y0N
+	 Jha7xLcVTR4igapDZjKmgfFAz6jA+6JHucCwkuA8l9NuD5muBoyhjEmnurKM1bHrdyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356188;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ekr8hN0I+IDFxGi/qUKEr055tk3qknYOGLhRk8c+a/k=;
-	b=dBCKzE4XF5bgrbjlayaI4kmCYyThWDsdrolLgdxPiZaMCtDOaNg4Rww4eCXa2D2eCZAZ
-	 Wdz6skxd4ofcHLrIVq3yBXYYH6D2Zoy1OH1gqHS580fVYspj8kRm+CKFXapv0DlnI5CZ4
-	 JmC/M7AI4dgUUAfeV6Ow7rdTusW/T305/vKOwH5nL2a1EijiKCWuII9N8vsZbeR+IWiJC
-	 Hnu/e+EAul5u/MFdwRv0CO24bULL70Hy7Ur0twV/eDMZJwDPDziEtop/IrVmtOgagALTH
-	 4s0+Ru9D5RbmLsxL0etb1Sa9lHIuLM3v3oscO6FQ1OaRc6nUAvWv4endmdBro13ZjAg==
+	bh=t4CzDrsLsYYaa84wKeSQR9At5+XhxPdCP3za/vhFFyk=;
+	b=H3qNJW0R0Q3x+ngf96IDSD7Fjc2XmCdqxrYUd0eVBuKOk5Xj8M4MBFNQx79K85pX5uxv
+	 NBkSTdlOIu68cZhS2hV6R9pTG2MwkrqNmah9NTCaptmYD2agTTc8FybG+qDa8grf1pDgC
+	 Ewpj9zmvMwfuAxg2gNjo6BGfjHFS2BeSw8vSJhdKroTDAsDTlZEVYbLGcAG4l+LCh0hFZ
+	 vzK27c34DZxBgvvzdboeybIvmWrPX59xNE4R3/QGO/QeEEgjPTcIdEji+oucCrq/S3tk0
+	 GIST3qlNv4L4EFAU0Q7/Z+qNFAnzb5f6r2Jm0cVKianDzHW2QaTQnXB96ZKeVGpoe9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4ejA5LH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nXLLGFC/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB399606A334;
-	Tue, 15 Dec 2026 17:36:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0138606A68F;
+	Tue, 15 Dec 2026 17:36:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4ejA5LH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8709C1F01564;
-	Tue, 15 Dec 2026 17:36:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXLLGFC/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 472401F00936;
+	Tue, 15 Dec 2026 17:36:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797356187;
-	bh=ekr8hN0I+IDFxGi/qUKEr055tk3qknYOGLhRk8c+a/k=;
+	s=k20260515; t=1797356188;
+	bh=t4CzDrsLsYYaa84wKeSQR9At5+XhxPdCP3za/vhFFyk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W4ejA5LHNSRFxDGZPZ7pq1BSJruosYEmk03yyTgZ2UM/9j94nVa05OPmma56fIZZp
-	 zd0dlp+tN5d3Qgoa0bWWfdZHiGSTa68AB7ixj8R/YH3gXRBplZEvW0iqgievqf+3ZJ
-	 fpANncnGuK8NrytQsmkATrdyBJFyBu1dYKpM+DIWBcDehC6vuoOyII4mWzkCPGMLeq
-	 ZITTBjui1y/biWJ6LLlaqAPa1kNCRgfYpM21NKtUoGam1zqgQicFSkb6t/TKZl7pzB
-	 YnvwV5B+Z5UCG1j/1o1FkCHEdAHFkGTQpqxTfATF2UWcd78fXeRzmRDfvmu0ib/Wnk
-	 vQrV8R7wUVl2g==
-Message-ID: <sashiko-outbox-271167@kernel.org>
+	b=nXLLGFC/OhI3kQ1ziSbpkvIvimOz7UuuLnEYkpfbwfxukE1aMD/7DMv+t/tokm+1t
+	 gYSLOyvNGEkx0nQXDsdhqnyxRwNbJ3Vlvrm/fX7VWjQCmuV7clZvadJMCjvw7ICtYj
+	 pYOpPknQYUcae86jLtGxG+li9IGfxXvxlCINnyGeLzF1H1i6XbEjI52ELX60A99xv5
+	 m+eGnj4kWnOHMrIoncrznd+tIIv7is7Uss+UabFSO34ErCNOxLR3ZGRW6PxrzUGgH/
+	 1ePnefWAwHubjabIx4DBbAHp0HwE4SWRri5i7ZNsDxULMJS7kYuL1MKbKUCMwoJsqB
+	 4AcUXZ1KxJx1g==
+Message-ID: <sashiko-outbox-271168@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 2/4] vsock/virtio: charge the skb built by
- receive queue collapse
+Subject: Re: [PATCH net v3 3/4] vhost/vsock: charge the TX worker's
+ allocations to the owner in kthread mode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jonathan Bastari Thamrin" <thamrinjonathan@gmail.com>
 Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261215-vsock-l2-v3-2-5baf349c006b@gmail.com>
+In-Reply-To: <20261215-vsock-l2-v3-3-5baf349c006b@gmail.com>
 References: <20261215-vsock-l2-v3-0-5baf349c006b@gmail.com>
- <20261215-vsock-l2-v3-2-5baf349c006b@gmail.com>
+ <20261215-vsock-l2-v3-3-5baf349c006b@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -64,99 +64,67 @@ Precedence: list
 MIME-Version: 1.0
 Date: Tue, 15 Dec 2026 17:36:27 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] vsock/virtio: loopback collapse uncharges skbs and bypasses
-  memcg memory.max
-- [High] vsock/virtio: __GFP_NORETRY collapse failure resets sockets
-  with ENOBUFS
-- [Medium] vsock/virtio: collapse GFP_KERNEL_ACCOUNT stalls vq->mutex on
-  memory.high
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] vhost/vsock: memcg bypass on owner exit/exec in
+  vhost_vsock_handle_tx_kick()
 --
 
-commit a1df437c54d19b2aacbbd868282d492107972032
+commit 3bedf7820f8a5f8f2727b0b2a354c71282200dab
 Author: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 
-vsock/virtio: charge the skb built by receive queue collapse
+vhost/vsock: charge the TX worker's allocations to the owner in kthread mode
 
-This commit changes virtio_transport_collapse_rx_queue() to allocate
-collapsed skbs with GFP_KERNEL_ACCOUNT | __GFP_NORETRY | __GFP_NOWARN so
-the replacement skb is charged to the delivering context's memcg.
+This commit makes vhost_vsock_handle_tx_kick() look up the device owner's
+memcg from vsock->dev.mm and set it as the active memcg when running in a
+kthread worker.
 
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virt=
-io_transport_common.c
-> index 198ddf6765dd1..cbd69fb8bf4fa 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-> @@ -541,8 +541,15 @@ virtio_transport_collapse_rx_queue(struct virtio_vso=
-ck_sock *vvs,
->  				goto next;
->  			}
+> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+> index 88a310390eb0a..9948cd2314c7a 100644
+> --- a/drivers/vhost/vsock.c
+> +++ b/drivers/vhost/vsock.c
+
+[ ... ]
+
+> @@ -522,9 +524,21 @@ static void vhost_vsock_handle_tx_kick(struct vhost_=
+work *work)
+>  						 dev);
+>  	int head, pkts =3D 0, total_len =3D 0;
+>  	unsigned int out, in;
+> +	struct mem_cgroup *memcg =3D NULL, *old_memcg =3D NULL;
+> +	bool kthread =3D current->flags & PF_KTHREAD;
+>  	struct sk_buff *skb;
+>  	bool added =3D false;
 > =20
-> +			/* The merged skb replaces charged ones, so charge it
-> +			 * too, to the context delivering the packet (for vhost,
-> +			 * the device owner). Failing is fine: the queue is
-> +			 * just left as it is.
-> +			 */
->  			new_skb =3D virtio_vsock_alloc_linear_skb(alloc_size +
-> -					VIRTIO_VSOCK_SKB_HEADROOM, GFP_KERNEL);
-> +					VIRTIO_VSOCK_SKB_HEADROOM,
-> +					GFP_KERNEL_ACCOUNT | __GFP_NORETRY |
-> +					__GFP_NOWARN);
->  			if (!new_skb)
->  				break;
-> =20
+> +	/* A kthread worker (fork_owner disabled) has no memcg of its own, so
+> +	 * charge the device owner explicitly, as the vhost_task worker is
+> +	 * charged implicitly. This covers the skbs allocated here and any
+> +	 * receive-queue collapse done while delivering them.
+> +	 */
+> +	if (kthread) {
+> +		memcg =3D get_mem_cgroup_from_mm(vsock->dev.mm);
+> +		old_memcg =3D set_active_memcg(memcg);
+> +	}
 
 [Severity: High]
-Can an unprivileged user bypass memcg memory.max over vsock_loopback here?
+Can get_mem_cgroup_from_mm(vsock->dev.mm) fall back to root_mem_cgroup and
+bypass the owner's memcg limits if the owner task calls execve()?
 
-On loopback, vsock_loopback_work() runs in a kworker with no user memcg, so
-new_skb is left uncharged while consume_skb() uncharges the merged skbs.
-The saved >=3D min_to_free check only runs before starting a second new_skb,
-so the first one greedily merges up to MAX_COLLAPSE_LEN (~32 KiB).
+When the owner calls execve() with /dev/vhost-vsock and the kick eventfd
+open, exec_mm_put_old() -> mm_update_next_owner() skips PF_KTHREAD tasks
+and clears mm->owner to NULL.  Because vsock->dev.mm still pins the old mm,
+its shared vring mappings and the kthread worker stay alive.
 
-With SO_VM_SOCKETS_BUFFER_SIZE set to 128 KiB, sending queue_max 129-byte
-packets collapses the whole queue into one uncharged ~32 KiB skb.  Repeating
-across loopback socket pairs bypasses memory.max by two orders of magnitude
-(more with MSG_ZEROCOPY) and pins unbounded uncharged kernel memory.
+On later TX kicks, get_mem_cgroup_from_mm() sees a NULL mm->owner and
+returns root_mem_cgroup, so set_active_memcg() bills queued vsock skbs to
+the root cgroup instead of the confined memcg, bypassing memory.max and
+memory.high.
 
-Charging new_skb to the socket's memcg (for example via set_active_memcg())
-instead of current would close this bypass.
-
-[Severity: High]
-Does adding __GFP_NORETRY cause live connections to be reset with ENOBUFS
-under memory fragmentation or near memory.max?
-
-virtio_transport_recv_enqueue() calls collapse only when queue_len >=3D
-buf_alloc / SKB_TRUESIZE(0).  If the first allocation fails,
-virtio_transport_inc_rx_pkt() unconditionally fails the skb_overhead check
-and virtio_transport_recv_connected() resets and closes the socket.
-
-MAX_COLLAPSE_LEN asks for up to an order-3 linear skb with no fallback, and
-__GFP_NORETRY prevents __alloc_pages_slowpath() from escalating compaction
-or retrying under fragmentation.  On vhost near memory.max,
-try_charge_memcg() also fails immediately before the old skbs are uncharged.
-
-Falling back to a smaller allocation order (down to order-0) would let
-collapse still make progress instead of tearing down connections.
-
-[Severity: Medium]
-Can GFP_KERNEL_ACCOUNT | __GFP_NORETRY still stall in memcg reclaim and
-memory.high throttling while holding vq->mutex and lock_sock(sk)?
-
-Because __GFP_DIRECT_RECLAIM remains set, try_charge_memcg() still runs
-synchronous reclaim and drain_all_stock() at memory.max before checking
-__GFP_NORETRY.
-
-Over memory.high, once memcg_nr_pages_over_high exceeds MEMCG_CHARGE_BATCH
-inside vhost_vsock_handle_tx_kick(), try_charge_memcg() calls
-__mem_cgroup_handle_over_high().  That ignores __GFP_NORETRY, retries
-reclaim, and can sleep up to 2 seconds in schedule_timeout_killable().
-
-Holding vq->mutex across that stall blocks all guest-to-host vsock traffic
-for the VM, and holding lock_sock(sk) prevents the host receiver's recvmsg()
-from draining and uncharging the receive queue causing the pressure.
+Since vhost_kthread_worker_create() already attaches the kthread to the
+owner's cgroups via vhost_attach_task_to_cgroups(), obtaining the memcg
+from current instead of vsock->dev.mm would keep the worker charged to the
+confined memcg even after mm->owner is cleared.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-vsock-l2-v=
-3-0-5baf349c006b@gmail.com?part=3D2
+3-0-5baf349c006b@gmail.com?part=3D3
