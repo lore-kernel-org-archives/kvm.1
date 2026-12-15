@@ -1,53 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797327306;
-	b=hbvj8kLoXTFOkkIni314huWYNjBzc58AOiTQDySzM/ZXw5XEw9Za1bqsBC+0utcI8qJy
-	 kfHMbT3mccBnZ9UDx5SDNb97Li5oqQv2nvMzUa4GDUjU0vLJ/wsgx2DWF7CHeNMKy3nQI
-	 z08c+gLoQSDn+w+/QIg0XyPL6sC5ZSbNNb+vYHstrZhejuzgbhuDhRo0LgaivaxjWXWkB
-	 yqKNaTj/JwipdqLrK8T3zYPChmbJ1wqPD2H4u/4GB0V4vYSnTC9PembrocLminw+sqeHT
-	 Dqnupv+2ykZyGxL9xw1G9Fh6FEt6rOL5odJGQHHZvaP3H6crywmHXy1SoOQ4ZWpRj4w==
+	t=1797327812;
+	b=bJIIHKu8Pd9U9dPx8jaSiuWF3Svul3JxDVb71pGTIkvRTbT9YgzdBOctBBYJNaZWms4Y
+	 Y+o6Mw6Q4IorM/wzXWknK2dFrVYcTT+dl3MT30I1odhWfRfFzZWY3n5exLIYKID7WGWlM
+	 t4VvfwvITa4vRoRRUD0PbLUhaD1a4wzP7zd3lgxoh7SqhgnSUCeY4wnt6Ntqcu1k5LyWI
+	 sBS8nqMNkW+ub7hthFNYXv4a6QwzFQuxlxxgZ6zoiHppxouxwOk0O6jNTRoWsZHpowwMr
+	 Q5GJ8o6SGwQXdKjG3t0igFhwZ7VjDnDyR9masvW8roK0mQ6Bhg/qdjLIKEzyOTWcFmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797327306;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=4z2zqH3rCZs2wGgAqIVZwvudN+s1kSvh6zQ3hl5GDTA=;
-	b=Xbn2d+5xC5aPb20u9NRopWaqIxDk+oo+gHbrKry6BuKcT5Rn1kZxnpG+x1tzJccXTraF
-	 hZIzlKCxNgf1tNZJoLXI6w3FTse4x6f6+bGfSUeMToBaTJoRL6LUkqHNZsDOFTNSK9jiz
-	 VIj+BoHZ/pv758A8tjTlPihXv6YRlkwOD/tR50JrnmbYvsiFj5pF+1QFs31qvKjXOg4yN
-	 YS/qgnLdMJ8TwdbOrY+q0mwIr/y7CAK6A1e9Tl2b86cVvLiu04q8wblHpe4bLIlVhw/x4
-	 Y/C16uEmgqxdk5n6qyCaUV22oTQqrZGhAq1q+IYjgBZ+/fNx7ofPMxoJU/7CZudEcGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327812;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=97OrRtKoOIaPGzNMiZURaGPI3pPJQjjJUAsa/lJLCng=;
+	b=DsH8QiC4eLKjpXlZoiga9HCL3iTay6Lr638H0O61LpCbJF6HYiDQJoigA4v5+TH16cWZ
+	 si0bx8obZr5Bc/LSFdNWRsG0cMT0EyPxmVyM3mDdmaqO6556LfIVRvmpcSwSymbpEtTwC
+	 RxEui+qMqRYvqVVuBoyRuHkyoy9rBwfKKNA14+pkvczNuz7HDvuwyDfY70rz490s1CAZ+
+	 ifsJr4aeGEoQ2GohpJWp4rqfqxXkRaciOR0T8QR2H7TmPUK19Q0xVV4qqLKl3rPLzmS0Z
+	 YK4iFZlgOdZqiOVOWOXZIaEdIbj4K+arLJpVE6HQhUlePKBeomzYOsLDROGGy1w3T5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F91C606A32C;
-	Tue, 15 Dec 2026 09:35:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F91C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [223.64.69.66])
-	by gateway (Coremail) with SMTP id _____8DxC9LFCSFrDa8oAA--.6101S3;
-	Tue, 15 Dec 2026 17:35:01 +0800 (CST)
-Received: from kernelserver (unknown [223.64.69.66])
-	by front1 (Coremail) with SMTP id qMiowJDxTs+9CSFrWzA9AA--.54168S2;
-	Tue, 15 Dec 2026 17:34:55 +0800 (CST)
-From: Huacai Chen <chenhuacai@loongson.cn>
-To: Paolo Bonzini <pbonzini@redhat.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>
-Cc: kvm@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Xuerui Wang <kernel@xen0n.name>,
-	Jiaxun Yang <jiaxun.yang@flygoat.com>,
-	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [GIT PULL] LoongArch KVM changes for v7.5
-Date: Tue, 15 Dec 2026 17:34:45 +0800
-Message-ID: <20261215093445.1519062-1-chenhuacai@loongson.cn>
-X-Mailer: git-send-email 2.52.0
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rd2rgAep;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70884606A31D;
+	Tue, 15 Dec 2026 09:43:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70884606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rd2rgAep
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797327811; x=1828863811;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=97OrRtKoOIaPGzNMiZURaGPI3pPJQjjJUAsa/lJLCng=;
+  b=Rd2rgAepjgZ2pyjAruMj/InvZOiTYtU/Yn3nIi39yulCX+CNOG+MLR7d
+   mm5+RESoq0swYQCshiqljlpSbSE0Xt4IHRbhryF3jIg8diMG/IAVgXw2r
+   QiOSTlCtUsTKedjl/4mikE4YDYwBVzf+lc5nqs0hPTfenjtLDqoFvnTWZ
+   IArsKP9TM3rXDApOusHCsWZcBLlbxtRuoYg4ibi4kXC0RM5PrHCDCln++
+   MH4GpCWtyyIk4t9xHO1D5Z0sIeSvQvYVYxUvdiV13MxrdbD4ls/EQzYkO
+   znQct9R6q6yPzykRKa5UUTiUI55chegCwPxrJGjF0AfTjJgx6L9Vk5LBK
+   g==;
+X-CSE-ConnectionGUID: W87czCJUS1Wvc7JAsUz6RQ==
+X-CSE-MsgGUID: /amVghfeQbGBGcDuo/s9Cg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6253386"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6253386"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 01:43:30 -0800
+X-CSE-ConnectionGUID: BnX29eXOQtqxPlXY5PKDYg==
+X-CSE-MsgGUID: RcPRpcsdRPCOXGNw3s0p8w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="17574157"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa010.fm.intel.com with ESMTP; 15 Dec 2026 01:43:26 -0800
+Date: Tue, 15 Dec 2026 17:30:41 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Peter Fang <peter.fang@intel.com>
+Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+	"pbonzini@redhat.com" <pbonzini@redhat.com>,
+	"kas@kernel.org" <kas@kernel.org>,
+	"seanjc@google.com" <seanjc@google.com>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"Hunter, Adrian" <adrian.hunter@intel.com>,
+	"Reshetova, Elena" <elena.reshetova@intel.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"mingo@redhat.com" <mingo@redhat.com>,
+	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
+	"tony.lindgren@linux.intel.com" <tony.lindgren@linux.intel.com>,
+	"jgg@nvidia.com" <jgg@nvidia.com>,
+	"nik.borisov@suse.com" <nik.borisov@suse.com>,
+	"hpa@zytor.com" <hpa@zytor.com>,
+	"Mehta, Sohil" <sohil.mehta@intel.com>,
+	"tglx@kernel.org" <tglx@kernel.org>,
+	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
+	"Maloor, Kishen" <kishen.maloor@intel.com>,
+	"x86@kernel.org" <x86@kernel.org>
+Subject: Re: [PATCH v3 2/8] x86/virt/tdx: Add interface to check quoting
+ capabilities
+Message-ID: <ayEIwXWWTfjVweLx@yilunxu-OptiPlex-7050>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-3-peter.fang@intel.com>
+ <a47f44487d2cb6995f92ca0c273410b7425e3c69.camel@intel.com>
+ <axpJJm3BxXQGbWhD@intel.com>
+ <ax+0Qh8uHvCa8aUy@yilunxu-OptiPlex-7050>
+ <ayB_cbexLHjCvL23@intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -57,64 +104,78 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxTs+9CSFrWzA9AA--.54168S2
-X-CM-SenderInfo: hfkh0x5xdftxo6or00hjvr0hdfq/
-X-Coremail-Antispam: 1Uk129KBj93XoW7WryfJr45ArWrXFyfZF4kXwc_yoW8XF18pr
-	y3urn3Jr4rGryfJFnrt34DWF1UXF1xGr13XF17Kw18Cw1DAr1DJw18Kr1kXFyDJ34rJr10
-	v3W8JwnrWF1UG3cCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUU9Yb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
-	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
-	XVWUAwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7V
-	AKI48JMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E14v2
-	6r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17
-	CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF
-	0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIx
-	AIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIev
-	Ja73UjIFyTuYvjxU2MKZDUUUU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayB_cbexLHjCvL23@intel.com>
 
-The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
+On Mon, Dec 14, 2026 at 03:44:49PM -0800, Peter Fang wrote:
+> On Mon, Dec 14, 2026 at 05:17:54PM +0800, Xu Yilun wrote:
+> > > 
+> > > I think the shape would look something like:
+> > > 
+> > > static __init int init_tdx_module(void)
+> > > {
+> > >         int ret;
+> > > 
+> > >         ret = get_tdx_sys_info(&tdx_sysinfo);
+> > >         if (ret)
+> > >                 return ret;
+> > > 
+> > >         ...
+> > > 
+> > >         ret = init_tdx_module_extensions();
+> > >         if (ret)
+> > >                 goto err_reset_pamts;
+> > > 
+> > >         get_tdx_sys_info_quote(&tdx_sysinfo.quote);
+> > > 
+> > >         pr_info("%lu KB allocated for PAMT\n", tdmrs_count_pamt_kb(&tdx_tdmr_list));
+> > > 
+> > > out_put_tdxmem:
+> > >         ...
+> > > }
+> > > 
+> > > I feel a tad uneasy about this because it leaks a bit of extension
+> > > details into the main init flow.
+> > 
+> > If we don't do that, then we need to expose a dedicated kAPI just like
+> > what tdx_quoting_enabled() is doing.
+> > 
+> > We need to explain why a dedicated kAPI is needed, punting the timing
+> > concern to KVM is not a good one. One reason in my mind is to avoid
+> > misreading the optional metadata (and get 0) when it is not supported,
+> > The reason sounds weak to me, more over it requires all following new
+> > features (e.g. Trusted I/O) work that way.
+> > 
+> > So I lean to let the TDX core cache the metadata.
+> 
+> Yeah I don't disagree. Just expressing my concerns. I haven't thought of
+> a better pattern yet. So not burdening KVM with yet another kAPI sounds
+> good to me.
+> 
+> > 
+> > > The lack of "ret =" is intentional to
+> > > cover modules that don't support quoting.
+> > 
+> > But it escapes the case where the module supports quoting but doesn't
+> > implement the quoting metadata right, which is cared by all other
+> > metadata reading.
+> 
+> Isn't that a TDX module bug though? Does the kernel need to handle it?
 
-  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
+The kernel is already doing it that way for all other metadata, so I
+think if you want a different way, you need justification.
 
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/chenhuacai/linux-loongson.git tags/loongarch-kvm-7.5
-
-for you to fetch changes up to 6bf6d4183eb806bfcd683f7e65aedd5556903042:
-
-  MAINTAINERS: Add the LoongArch KVM selftests directory (2026-12-14 10:27:13 +0800)
-
-----------------------------------------------------------------
-LoongArch KVM changes for v7.5
-
-1. Add a vCPU block check condition.
-2. Delete kvm_is_ifetch_fault() usage.
-3. Remove unused macros and declaration.
-4. Small changes in selftests and MAINTAINERS.
-
-----------------------------------------------------------------
-Gokul K (2):
-      KVM: LoongArch: selftests: Free the VM when the PMU test skips
-      MAINTAINERS: Add the LoongArch KVM selftests directory
-
-Xianglai Li (2):
-      LoongArch: KVM: Add a vCPU block check condition
-      LoongArch: KVM: Delete kvm_is_ifetch_fault() usage
-
-Zenghui Yu (1):
-      LoongArch: KVM: Remove unused macros and declaration
-
- MAINTAINERS                                      |  2 +-
- arch/loongarch/include/asm/kvm_host.h            | 12 ------------
- arch/loongarch/include/asm/kvm_vcpu.h            |  9 ---------
- arch/loongarch/kvm/exit.c                        | 13 +++----------
- arch/loongarch/kvm/vcpu.c                        | 11 +++++++++--
- tools/testing/selftests/kvm/loongarch/pmu_test.c |  3 ++-
- 6 files changed, 15 insertions(+), 35 deletions(-)
-
+> 
+> > 
+> > > I also tried putting it in
+> > > init_tdx_module_extensions() but it looked worse to me.
+> > > 
+> > > But then KVM would just use tdx_sysinfo->quote.xyz. That looks much
+> > > cleaner to me.
+> > > 
+> > > Yilun is this what you had in mind?
+> > 
+> > Yes.
+> 
+> Thanks!
