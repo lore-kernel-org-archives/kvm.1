@@ -1,139 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797304066;
-	b=gmTEG3iGvjXNzx/NBUz4zcSsH0F3EO9601S+TjuQe2E9L/PfhfX9vSw0CenxwdHNcgx+
-	 cLghaskDH4bPVkUnCBhaNbEsNoVKgK/zT8HmDtSaGqhiIlCIG3Dv8zyN89LVq5o1UM5Gr
-	 Hyeon7PJEI6OQJYVFDtPyPx3o2fQ1eR7MSblWy4ATgilQtQxnlddoad0qKBUfl8zPToYy
-	 50erhztX5RNqSULNjd5GKifvky2NEUksK+JdB9e505QhgM8wYjiCP1KtDxktKB1IKwoa8
-	 YveaP6lKIdtVLX3+NyJfPgbBih/4jpTHYj2gaggHcNwb0R6png5VtREus0A5oaGPWWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304066;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=LpaWvI/c1Ev9UbW05iuCIEl5DyzMkvps2zoDBcyggds=;
-	b=4lEJWvHmUCi7yrYC9xCEDpuLm36ermW1CcBnHGavB58B+ZTl0gdAcuaOi1rJbvZieKrk
-	 f30h7Vi5vY8BN2TQizsrx4RLqsndKksvSlJtVjOZSJFT5g4yCGyAt0eIdS7JzkMaGSBGY
-	 3N8DPdNdy2YQL4jVuBZW+FBSnDc4hRS+6XYJxs1rmROgtAjyKFcXsf50y2B9HwqPXqK/g
-	 QNQPGcOuYIacQabub4ZReIH2zyYHUY/hsZ+my7oojBF9GRDx27B706Lx/6UUDc51HibBO
-	 6UDHMJk4qeJrFWVs5yS8ASvt2y8sdbWj+940mm6+ADT2PxU7uw0iZRwB/w4ZsvPqlNw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=krocSj7u;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797304904;
+	b=h8dy6Bt4YdjHGDDSqIJWxcpmcW9P8wzPB2Iggq8zpyXOS5UFchUqzruvlspJH3ngQtdu
+	 ZSsnVZBXF8u9bc+h8P64BHQYTMqSbK+ftomCHgvO7zzK92hn6eKJAVrRqaFE+p4wF0Jq1
+	 Qk3LLIWbKdKnuLmnkgoWkO1A/6pu1rylQvH9pQr5TAHxZxFV7nuQXn/DK4se/NgIpFJGQ
+	 VC0NAZf7QJSnNzCPwpNzA/IBWhylPSFkuIfKV5fYRte1SD3r8tTYXeTAvZ5kQrYkTpUvF
+	 Zpb9SpzBndCDl/wr3oUJOclnejXFI4SKI2aV/0xvJWRIFPepUpHh+VAB2TD/GvrzcEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304904;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version;
+	bh=m6dOWcLDxyIn+gyET3d6dM6DgV0LkkWUR7qojExyLBI=;
+	b=muaBG/AOuVZwN1LG99tkEW3MVbmhK8/40dIrCbq9v+ZV0Uh06isDYW6kVwrT3hChWODp
+	 jDJ8uk2rm/hMj8+zqpXaOzKOR7vU7yvxEriDbMpvMWxWyjebiAARBLyqsta8gniN4cYy5
+	 vnzu8EAxzB7/w+aGLjsbg061EJB7q8VDP+BVXdXbP5ic2x9MG0sVp4tQzr1bqoh4KNkss
+	 Rzu8AAEfmUleo1s7o1q4edJDs2zSKAq/dnRDB079wkiH7V/rEimmrvTCkJjeriZybq0Th
+	 +rc/Qh2b7OboFGZY8H8Rp+DLFEiYQ2lu/dtvOvvC9vNmZ/x1+E+X7GhpoJHEC89XtxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=TTyyNzz8;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 636BD606A31D;
-	Tue, 15 Dec 2026 03:07:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 636BD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E59606A321;
+	Tue, 15 Dec 2026 03:21:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3E59606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=krocSj7u
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797304066; x=1828840066;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=LpaWvI/c1Ev9UbW05iuCIEl5DyzMkvps2zoDBcyggds=;
-  b=krocSj7u4jpVXBJA+n+EhKPcblkGGrhklo5MXjAlv87pXedEnV56Bb3h
-   Xrni0Qk/qSNjaFNxQXbmMQZp8pAwTYpWtnrZQ5VQDZtcsN05d0Jadlzrj
-   zl7vvjd0V06P2Vqeb/zJH+cE9PecyWKyjs8lZLMfGUK7R4ACLwuDJuzR1
-   mkOy1LHZrG9kEQ/B4DgSZdeHnX4zZVVzkoE0US/hAuPylvzo3mCMY9kv8
-   dF5JMZOf9bmM/z60+PaAe50Sa05NZlItT4/Rktqlltjr7oLEr1sFvOiX1
-   GS6SSfjm4pgdf3wthItbIbONmK/XoidJfXmz7e2SyhKbIgVWmLvlwk3sY
-   g==;
-X-CSE-ConnectionGUID: AKW3fFcjSu+xs2l0f8rY7g==
-X-CSE-MsgGUID: NLOLqksoTF+mCpKI2ASd1Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6223208"
-X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
-   d="scan'208";a="6223208"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 19:07:40 -0800
-X-CSE-ConnectionGUID: J4GMhA60QcW2fBdMpBg62g==
-X-CSE-MsgGUID: Jp433LoVQ9SX/oRD+jurNw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
-   d="scan'208";a="18571295"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 19:07:39 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 19:07:38 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 14 Dec 2026 19:07:38 -0800
-Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.4) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 19:07:38 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=u0xKUjro8bTCBO6RXppiSDn/6SzyCaE2HxGOrnub5eL4vgzLajK8j/Z/TeeoZKT59e+mPNWg4spddwTI3xWsFCzwus1HMytmYwiEz2Xc3rSHFnFh+NTAdLcdmhqKEImXOmCavgslsc+zI5sGIM8zjzgu3aX/dFwjsZLSxsnK7cJetPjSAV7ycCXVyh8EObUtqyQr8B6ZN7ww1VKEUL+TTwVInhyyELRuFQ860K7ns0npB9bsMizFTh84wW/fGUatyF4peCznoUSQUNdl2mTDFVYYAReJiU7OskJ/UQthg2YpnV+fXjk1xJQTtSMTAY0bkBzvant3Znl4TpVCe3+D1A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LpaWvI/c1Ev9UbW05iuCIEl5DyzMkvps2zoDBcyggds=;
- b=Ck/raI7zUVfvN5rRejlHfHJL9xCpHsFuFOVvHqQloprKp6500+mICuLrYc1LhHvnE4B+fjfqb4zbXekD+kif7ZTmzQ90U9xJw6rE1KUa9yVlDbHshtZ10pfg44WoEHdGJl55MrMl7cFixiCL3mZsdE//11inJ97xED8rD4WERfHCVFJK9VQ9n60UCY0LkmzjrWpVENYx5cFAaaf39QptTw8vIfhIuDvrld03/xT+FVpy+9a3PDcyvzdbUO65Sfc7pvI1yQ7StHZWez7HkcRWXDNGQUx6CCD2wOUPC70JdaVTTgF6pEyMBbE4gxxBxKskvjL2sIPZEzl8eST3uXsAuA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA0PR11MB8380.namprd11.prod.outlook.com (2603:10b6:208:485::21)
- by DS4PR11MB643888.namprd11.prod.outlook.com (2603:10b6:8:53e::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
- 2026 03:07:36 +0000
-Received: from IA0PR11MB8380.namprd11.prod.outlook.com
- ([fe80::ea8e:eec4:f8d3:f95d]) by IA0PR11MB8380.namprd11.prod.outlook.com
- ([fe80::ea8e:eec4:f8d3:f95d%5]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
- 03:07:36 +0000
-Date: Tue, 15 Dec 2026 11:07:22 +0800
-From: Chao Gao <chao.gao@intel.com>
-To: Xiaoyao Li <xiaoyao.li@intel.com>
-CC: Xu Yilun <yilun.xu@linux.intel.com>, <x86@kernel.org>,
-	<linux-coco@lists.linux.dev>, <linux-kernel@vger.kernel.org>, Kiryl Shutsemau
-	<kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, Dave Hansen
-	<dave.hansen@linux.intel.com>, <dave.hansen@intel.com>,
-	<kvm@vger.kernel.org>, <yilun.xu@intel.com>, <sohil.mehta@intel.com>,
-	<adrian.hunter@intel.com>, <kishen.maloor@intel.com>,
-	<tony.lindgren@linux.intel.com>, <peter.fang@intel.com>,
-	<baolu.lu@linux.intel.com>, <zhenzhong.duan@intel.com>,
-	<artem.bityutskiy@linux.intel.com>, <nik.borisov@suse.com>
-Subject: Re: [PATCH v6 1/6] x86/virt/tdx: Move TDH.SYS.CONFIG operations into
- a wrapper
-Message-ID: <ayCu6u5YJCwVhtlP@intel.com>
-References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
- <20261202-tdx-module-ext-v6-1-f6d8510fe498@linux.intel.com>
- <698e7497-e265-4350-8a10-f4b3332a1e01@intel.com>
- <axuITDpLtPEF4qTV@yilunxu-OptiPlex-7050>
- <6e58b379-5edb-40b4-8935-45c885bfa473@intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <6e58b379-5edb-40b4-8935-45c885bfa473@intel.com>
-X-ClientProxiedBy: SI3PR01CA0011.apcprd01.prod.exchangelabs.com
- (2603:1096:4:296::6) To IA0PR11MB8380.namprd11.prod.outlook.com
- (2603:10b6:208:485::21)
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=TTyyNzz8
+Received: from pps.filterd (m0109331.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3IX2m1367272;
+	Mon, 14 Dec 2026 19:21:25 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=m6dOWcLDxyIn+gyET3d6dM6DgV0LkkWUR7qoj
+	ExyLBI=; b=TTyyNzz8YRNrTDE/lVIwpEv6JOpQsz2+qcjF4xzmhhOgybRXWioln
+	Xn5vrl0RLSwwMnhWPBHNg369sKv9dlskaF2eiDrzeMpMXwQ9HkIhVUX9jpvBAkbN
+	9VwiF4DRrEC9TQdjKfOWjKFt+nHdYDOtBy2MTEBTebIYyKpM7XVlsK9ezjRWf3+E
+	+OyIjYJ2mb7kiVg7RGn0ZS0D2gScZCVgSQvx+/EFv6SG84dJza4YDWoQwUWartbU
+	PyYq81EDPEphdsvS2ZcJF4Hrrq5gBueo+Bxwmv4lxrF4orSekkEmrP4NomZZmLiM
+	vVShSmMaSggAJxbAixo55sKgYMWQ7J62A==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh4yax2yg-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 14 Dec 2026 19:21:25 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::2d) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Tue, 15 Dec
+ 2026 03:21:24 +0000
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+Date: Mon, 14 Dec 2026 19:20:59 -0800
+Subject: [PATCH net-next v9 5/7] vsock/virtio: support guest device network
+ namespace
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -143,92 +70,398 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR11MB8380:EE_|DS4PR11MB643888:EE_
-X-MS-Office365-Filtering-Correlation-Id: a60e8011-c558-4362-8ad0-08df5a5891de
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|1800799024|376014|366016|23010399003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|4143699003|11063799006|261021123027099003;
-X-Microsoft-Antispam-Message-Info: x7EUZM+w/+gjPhsRyvoyY13ZEg7n8zK3yB1YtBggRb5EqoIRI/McZosigZwQwDWYn5gT2MXuBHSC/8HGYJc0z5BewlPdrFqvzbaB27h3wy/AzgJXfg9atFFuaQbsRt5+fT1IiDmOzX0mmFLJNW/dy5HphhVp5ONF1Pyo7+cmex1Ud9o3g/il4/Zh/R1sKhFgDQAK1cVo0XnLVOlc93O563h3ZVXa+PIC5lTKugmt4Rs9kdZG9V7amZPb4uKgGyuuqyrzrMiTSrGmpvvcE4VhcgrLoqKQ1c0dSyD+7aI5eVPwCMvRmX5rZ+WBacehODfzulUILoCPJeYgCERUhVGAKIWXtT11Xk9/z6c4aVQam7AzR3YLskFHe24WCOFy87a2K4sPb7nGpxQ7GWSzbyW991Grafy6eqXvDNHrqBnPqvAtDunYY9HrAymhUU21tHUIs9MYssdvj7d2+jWP2P+bbZGDQupmE+ZkwjYGw5lEYOMFdyYF8LMp4WlfUJqNZBZ3I7KhZDTXIkA/8diKln/J/gAp0HIOonADEqe1fOSo/qyIipONftdg3MA5R6UXc6Y+3heP1ONNJQEAVKlIt1HI3oDwxfy3nOspmYX9Vfjf9W5RjGoVPIYTOaHLpPwxVItc/sEk7nyJWlaLHL9SZFl0iUmLfaNqpk6rT4TGQ4Q2r38=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR11MB8380.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(376014)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(4143699003)(11063799006)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5DXruRGblxXPWJqRHxkJDx20n34tCCQDbv6T01s7k716kO0p1AQXoQbayI78?=
- =?us-ascii?Q?iSMAasfMadQaJ8Sds5ERF01OTWvc29odvKXAX3YCI+KDP/dCqAR5Bag69Lc+?=
- =?us-ascii?Q?qz3l+WxuUoyI2hahPfgm6KHjzd3FS2lAm1cWHVDW/GSvtefqwXx7gIRLM5/7?=
- =?us-ascii?Q?c8YZwkOWMF/NfiIyopui8ifSmakGhaikfBMGZ00u4D0XR29A+MOgPR96D0SK?=
- =?us-ascii?Q?vXWBmMJulKM3ZGLFN3A9k0SecN1Qn+xhlE0PEvN2y2HtBGHbdHwfY/+SPBrt?=
- =?us-ascii?Q?wfARlMXLDBSzudy/M8V+GiqGgeChkbmCBSlwPK//+E/Ostlar/Wo7iNEuEVk?=
- =?us-ascii?Q?zWPxh3nV33R19PgMX4YvJlwVtV+o52ihYiYqkXvargGLRVNnaxR10PgSCiOC?=
- =?us-ascii?Q?juGRhjUS3FCmg8RqAcA5bn0ggSIHbX/lgilXdooUoEps7Lf7gEoaUQlrDobV?=
- =?us-ascii?Q?+fzMYkiXDqplR5nYWGYRYyoApDN1NsF0gdaoT8HlhB1LtDKcQDbS1DmOClS4?=
- =?us-ascii?Q?vs75GVRXdRe3oni3bDomKsZ6Vw/W1PKSED+T0gbR86grSHDYSv03ihE3vtKM?=
- =?us-ascii?Q?t7d5/cO+dFwPxlnoclBal6RJtlKXCldBB1wPfiZwDcHVCx8XPTUlaPeXjgd7?=
- =?us-ascii?Q?w4k/tQIpNhyz1B6MT8r2kT8TGry6lgcW1/J7PwOMrX/X2ILptzDAhAo9K9qP?=
- =?us-ascii?Q?R7psy9sv4CFEQEseB9icFC6ILL1qZXpM6Z0mONB2kREIZ6+m/TmJ8K7upFm8?=
- =?us-ascii?Q?mf3oMta/iA6cv9B45kSGvyUnA4EM5P1aLfbXP9B7op+GKvhQzlj/7GGgvdER?=
- =?us-ascii?Q?6i/W60iLue9F78NSVP3Uy7i8aWlrLmF1Rw/xyKSJGvwWgHqUDe8BgKOh5wP2?=
- =?us-ascii?Q?7aF4SrBwsR6RhziEy05b9NzfLbON1rrVZ78L7RnXUM8t0bB6ZbDRyKnsWDI5?=
- =?us-ascii?Q?L8YSFzzi0us2nnIkTMi1SO2G5OVGs0Cu5SWGWZ/mkkXUDbEgzQSGTHg2miYD?=
- =?us-ascii?Q?pJJMH4U4NaWOUoG7woEwkqOeCagGEhG8XDrwboISIBpagGf67IPQ4/B+TzfC?=
- =?us-ascii?Q?2YopoXsrcBaLy5ykEVwJ68P4mbLhVPnJTk6s430UWYJD9fitO8pFu1C5GnXf?=
- =?us-ascii?Q?hv0TJ/32saf5fPZvhh1ejpWwHHUASgYar+yTMQapeCqdHuY5d26NY2KtOK8I?=
- =?us-ascii?Q?o+8hnthA0zhoHoMIST/dfSR/AilKO6VvGzgLY/qYgTqBXpKm8J3jxYAS80ex?=
- =?us-ascii?Q?em+kpzQpL5Dc7RrtfLJuRBkc0uDkYN9AlgyU8TcvMLR1iPAHVBzzfbCRJnE1?=
- =?us-ascii?Q?4iBDSQv0v4PP6I38UsLRR5DWnxYwcER3FO0IJCYZdE0SrCIJfIAhxbATnZ42?=
- =?us-ascii?Q?JmnYW32o0MtkBioHdUI2VueH0hKpGWMa4hNxSLAK77VemJwzkFmmmuhpVmiR?=
- =?us-ascii?Q?yXpBBWL0n/eK+Xx3S29SJBYiL5oKdARyY0W2BuO+Hz6yiLFA/r09GL4LqMHa?=
- =?us-ascii?Q?on1tNVUDBTJVAJGGn5AMpRsK7AyFhvgYO8kEEHrGR1FnjMfb6JNQso5zPbvj?=
- =?us-ascii?Q?FXjmNTALgecbvqJ+vujiTZ+JiglAVk99lygsgzKgo6w+dbPq79rd1fr6M1r5?=
- =?us-ascii?Q?HfnZGunCMhZgGFIjUw/QJCfYHPENUXPeHnaCkMLz99TTTd8PemAJTi57pLxF?=
- =?us-ascii?Q?hHXS7K4SD4rQhOuP/yOThzyIkV16Kpx7VxdAI4LDxVVKdsabj2pQCmbmCbc5?=
- =?us-ascii?Q?XV8TfsNPUg=3D=3D?=
-X-Exchange-RoutingPolicyChecked: Eb48C3kUjEMrP6VnzjTkh7dlS3gn6eoIQ68HQX8jnHXDhSavg7n3WICmQAA4Sv3QmijqILnn8NdmY9xudYrxoix5p0hlduPy3IZ7riPVem3wTxR3OQqdEFSbptedgc8LM6sD/kbKk4P88rrZGYU1HI1CM5Vrtioy1tJluuEFtJtvULjl91GGsx/VrGCXiCnqj9sM+Vo4qXpJQ8gQupngwvZL1rIbWyKqLtAMSEdtG0etoPnPRs4ueYhY1Yp3r3X+y6UFE7VPo/FJMFcxh5WTDDmuyIFiNmroQ43oxFjzxhcfyymQWhPSgfGc9cTizBmkrDFHaeDoMokpnf4rabiZ7g==
-X-MS-Exchange-CrossTenant-Network-Message-Id: a60e8011-c558-4362-8ad0-08df5a5891de
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB8380.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 03:07:36.2595
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EMV3swt6u/gWdck/UeZiyb+PjlTdOpN9Wmd/nbLOqxyXU55UkRu7j67pN9F7vHXkwYqIuX0PNqK9lfoh96MtlQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR11MB643888
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+In-Reply-To: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+To: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>, Jonathan Corbet
+	<corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        Eric Dumazet
+	<edumazet@kernel.org>
+CC: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>,
+        Bobby Eshleman <bobbyeshleman@gmail.com>,
+        Bobby Eshleman
+	<bobbyeshleman@meta.com>
+X-Mailer: b4 0.14.3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX9mMRnrGnSylc
+ ybxSaeq+CK7YFAyhGUl8BbiV7J+AnqEbpvIxLi1UkTInTTj7OmCSCMzXHa3LWp/LzTbaPM7s4JN
+ tx7eJDKdsVKBKmGXc4GQ+dvedT0QHyo=
+X-Proofpoint-ORIG-GUID: xwSBmy_HVUcAiGc5r5k_4PNepW3gGMjy
+X-Authority-Analysis: v=2.4 cv=AIX9oxsx c=1 sm=1 tr=0 ts=6b20b235 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=wpfVPzegXHpEFt3DAXn9:22 a=VabnemYjAAAA:8
+ a=J5Rx3YFY5MJ4in-ODIoA:9 a=QEXdDO2ut3YA:10 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-GUID: xwSBmy_HVUcAiGc5r5k_4PNepW3gGMjy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX5SB+iiB1s7qD
+ Uni3ACE3ibgIUkLaxYiUFF0d22dOJ7Zj6HzIc5rR39FADIEl+gS8/L09XhZlcL5pcbK9kiV7bpO
+ uOGBWae0ATVH6bQ00fr8FUOZ/mAcmmRWjIJApT4b6m8zclaPVvU3kAcVag6d9mJ6Iu8v2uc5bCD
+ bZM5RoDgR+akep1CZ90I5VuAcps01EMKM5ws4o1i2Zr9UiJL8tDZzYeYKO2nwHlA3T+mItkEmOj
+ ehiTBzzOPboFgcz2C18jfo10n9AIDMuc4uzeQBkUvZdJCYQriGLyvcbadCRqErJcDyGRLdSNbfN
+ 6uHsw3U/nmzVw6C3aoBFfIBIScWR3h4ouL9s8ZkGEylIjkWBPj5qfej9OrSfcBxdVSSesAI+OVR
+ vbCLl7g/rG/RQJuLMEInTWbGXvTa57Qd+C0b5B2O+6xAUDVyI+fqVM0LDDAIpmP5y8SOtvuVCWM
+ df51FfUYxKAKe50sq/A==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 
-On Tue, Dec 15, 2026 at 10:08:51AM +0800, Xiaoyao Li wrote:
->On 12/11/2026 1:21 PM, Xu Yilun wrote:
->> On Thu, Dec 10, 2026 at 06:27:48PM +0800, Xiaoyao Li wrote:
->>> On 12/2/2026 12:43 PM, Xu Yilun wrote:
->>>> A follow-up case comes as the TDX architecture has introduced a new
->>>> variant of TDH.SYS.CONFIG by adding a new leaf version for it.
->>>
->>>> The host
->>>> must select the version to call based on what new features are supported
->>>> by the loaded TDX module.
->>>
->>> I think this statement is incorrect. The leaf version is selected based on what
->>> features the kernel wants to enable not what new features are supported by the
->>> TDX module.
->>
->> This is a heads up for future changes, so I want to be concise here. Let
->> the next patch discuss the details.
->>
->> Maybe the 'must' confuses people? Let me delete it:
->>
->>   The host selects the version to call based on what new features are
->>   supported by the loaded TDX module.
->
->If you want to be concise. I think it needs to be something like:
->
->  The host selects the version to call based on the new features it wants
->  to enable and whether they are supported by the loaded TDX module.
+virtio-vsock did not have namespace support (the device was always
+accessible to any global namespace).
 
-How about:
+Make the virtio-vsock device assignable to a namespace by setting
+.netns_assign_allow, and allow stream and seqpacket sockets from any
+netns that can reach the device rather than only from global-mode ones.
+The device starts out assigned to init_net, which is hardcoded to global
+mode, so global namespaces see no change until the assign command is
+issued. Local namespaces still cannot use the device.
 
-  Selecting the version will add another branch, like the DPAMT one.
+The vsockmon tap follows the assigned netns, so global-mode taps stop
+seeing the device's traffic once it moves into a local-mode netns.
 
-How the kernel decides which version to use doesn't matter in _this_
-patch. What matters is that there will be a new branch, which hurts
-readability if it is also open-coded.
+An assign can land while virtio_transport_rx_work() is draining a
+batch, so the assigned namespace is re-read per packet rather than once
+per batch. Matching the rest of the batch against the namespace the
+device has left would reset connections that belong to the new one.
 
-Even just dropping "The host must ..." looks fine to me.
+When the device is assigned, VSOCK_CMD_DEV_NETNS_SET resets every
+connected socket that can no longer reach it. A socket that completes
+its handshake at the same time must not slip into the connected table
+behind that sweep, so the listen and connecting receive paths now call
+vsock_maybe_set_connected(), which checks reachability and inserts the
+socket under the lock the sweep walks the table with. If the check
+fails, the handshake is aborted and the host is sent a RST.
+
+A socket reset by an assign can still try to send, e.g. a credit
+update from setsockopt(SO_RCVLOWAT) or a shutdown. To stop that,
+virtio_transport_send_pkt_info() now returns -ENETUNREACH without
+sending when the socket's netns cannot reach the device. RSTs sent by
+virtio_transport_reset_no_sock(), such as the one above, do not go
+through it and still reach the host.
+
+Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+---
+Changes in v7:
+- Tap with the assigned netns, add vsock_g2h_net_rcu() (Paolo, Sashiko)
+- Fix stale comment and commit message (Sashiko)
+
+Changes in v6:
+- Move the reachability check from virtio_transport_send_pkt() to
+  virtio_transport_send_pkt_info(), so RSTs sent by
+  virtio_transport_reset_no_sock() still reach the host after an assign
+  (Paolo, Sashiko)
+- Revert the v5 change that sent the recv_listen()/recv_connecting()
+  RSTs to the netns the packet arrived on; sock_net(sk) works again now
+  that those RSTs skip the check
+- Export vsock_g2h_reachable_sk() for virtio_transport_send_pkt_info()
+- Rewrite the commit message: drop what the previous patch already does
+  and describe the virtio_transport_send_pkt_info() check (Paolo)
+
+Changes in v5:
+- Send the RSTs in virtio_transport_recv_listen() and
+  virtio_transport_recv_connecting() to the netns the packet arrived on,
+  not the socket's: after an assign the socket's netns may no longer
+  reach the device, so the RST would be dropped by the reachability
+  check this patch adds to virtio_transport_send_pkt() (Stefano, Sashiko)
+
+Changes in v4:
+- Drop packets in virtio_transport_send_pkt() from a netns that cannot
+  reach the device, e.g. shutdown() or credit updates on a swept socket
+  (Sashiko)
+
+Changes in v3:
+- Re-read the assigned netns per packet in virtio_transport_rx_work()
+  rather than once per batch, so a mid-batch assign cannot reset the new
+  namespace's connections (Sashiko)
+- Drop the NULL netns reset in virtio_transport_rx_work(), the assigned
+  netns is now pinned
+- Drop the .reset op and the virtio_transport_reset{,_no_sock}() exports,
+  the sweep no longer sends a RST (Sashiko)
+
+Changes in v2:
+- Export virtio_transport_reset(), wire it to the new .reset op (Stefano)
+- netns_assign_allow is now a bool (Stefano)
+- Pass NULL, not &init_net, in virtio_transport_rx_work(), and
+  comment why (Stefano)
+- Drop the if (net) guard around put_net() (Stefano)
+- Drop the comments at the vsock_maybe_set_connected() call sites,
+  the commit msg seems sufficient
+---
+ include/net/af_vsock.h                  |  2 ++
+ net/vmw_vsock/af_vsock.c                | 14 +++++++++++--
+ net/vmw_vsock/virtio_transport.c        | 30 +++++++++++++++++++-------
+ net/vmw_vsock/virtio_transport_common.c | 37 ++++++++++++++++++++++++++-------
+ 4 files changed, 65 insertions(+), 18 deletions(-)
+
+diff --git a/include/net/af_vsock.h b/include/net/af_vsock.h
+index 914631e9e88b..1c8dce02f01f 100644
+--- a/include/net/af_vsock.h
++++ b/include/net/af_vsock.h
+@@ -247,7 +247,9 @@ bool __vsock_find_cid(struct net *net, unsigned int cid);
+ void vsock_linger(struct sock *sk);
+ struct net *vsock_g2h_net_get(netns_tracker *tracker);
+ bool vsock_g2h_net_eq(const struct net *net);
++struct net *vsock_g2h_net_rcu(void);
+ bool vsock_g2h_net_reachable(struct net *net);
++bool vsock_g2h_reachable_sk(struct vsock_sock *vsk);
+ bool vsock_maybe_set_connected(struct vsock_sock *vsk);
+ 
+ /**** TAP ****/
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 0c1f9ea6821d..769ed729791c 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -128,7 +128,7 @@
+  *       error that propagates to the user (as there is for connection attempts)
+  *       because it is possible for some packet to reach this socket from
+  *       a different transport that *does* support local mode. For
+- *       example, virtio-vsock may not support local mode, but the socket
++ *       example, hyperv-vsock does not support local mode, but the socket
+  *       may still accept a connection from vhost-vsock which does.
+  *
+  * - A guest has a single vsock device, owned by the guest->host transport.
+@@ -877,6 +877,12 @@ bool vsock_g2h_net_eq(const struct net *net)
+ }
+ EXPORT_SYMBOL_GPL(vsock_g2h_net_eq);
+ 
++struct net *vsock_g2h_net_rcu(void)
++{
++	return rcu_dereference(vsock_g2h_net);
++}
++EXPORT_SYMBOL_GPL(vsock_g2h_net_rcu);
++
+ bool vsock_g2h_net_reachable(struct net *net)
+ {
+ 	bool reachable;
+@@ -889,13 +895,17 @@ bool vsock_g2h_net_reachable(struct net *net)
+ }
+ EXPORT_SYMBOL_GPL(vsock_g2h_net_reachable);
+ 
+-static bool vsock_g2h_reachable_sk(struct vsock_sock *vsk)
++/* True if @vsk can reach the g2h device, or its transport ignores namespace
++ * assignment.
++ */
++bool vsock_g2h_reachable_sk(struct vsock_sock *vsk)
+ {
+ 	if (!vsock_net_assignable(vsk->transport))
+ 		return true;
+ 
+ 	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
+ }
++EXPORT_SYMBOL_GPL(vsock_g2h_reachable_sk);
+ 
+ /* Move @vsk to TCP_ESTABLISHED and into the connected table, unless the device
+  * has moved to a namespace @vsk cannot reach. Returns false without doing
+diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+index 1ddb6839a8fb..ba9081536212 100644
+--- a/net/vmw_vsock/virtio_transport.c
++++ b/net/vmw_vsock/virtio_transport.c
+@@ -150,7 +150,9 @@ static int virtio_transport_send_skb(struct sk_buff *skb, struct virtqueue *vq,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	virtio_transport_deliver_tap_pkt(skb, NULL);
++	rcu_read_lock();
++	virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu());
++	rcu_read_unlock();
+ 	return 0;
+ }
+ 
+@@ -542,7 +544,7 @@ static bool virtio_transport_msgzerocopy_allow(void)
+ 
+ bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
+ {
+-	return vsock_net_mode_global(vsk);
++	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
+ }
+ 
+ static bool virtio_transport_seqpacket_allow(struct vsock_sock *vsk,
+@@ -587,6 +589,7 @@ static struct virtio_transport virtio_transport = {
+ 		.seqpacket_has_data       = virtio_transport_seqpacket_has_data,
+ 
+ 		.msgzerocopy_allow        = virtio_transport_msgzerocopy_allow,
++		.netns_assign_allow       = true,
+ 
+ 		.notify_poll_in           = virtio_transport_notify_poll_in,
+ 		.notify_poll_out          = virtio_transport_notify_poll_out,
+@@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
+ 	struct virtio_vsock *vsock;
+ 	bool seqpacket_allow;
+ 
+-	if (!vsock_net_mode_global(vsk))
++	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
+ 		return false;
+ 
+ 	seqpacket_allow = false;
+@@ -633,7 +636,12 @@ static void virtio_transport_rx_work(struct work_struct *work)
+ {
+ 	struct virtio_vsock *vsock =
+ 		container_of(work, struct virtio_vsock, rx_work);
++	struct virtio_transport *t = &virtio_transport;
++	netns_tracker ns_tracker;
+ 	struct virtqueue *vq;
++	struct net *net;
++
++	net = vsock_g2h_net_get(&ns_tracker);
+ 
+ 	mutex_lock(&vsock->rx_lock);
+ 
+@@ -680,12 +688,16 @@ static void virtio_transport_rx_work(struct work_struct *work)
+ 			if (payload_len)
+ 				virtio_vsock_skb_put(skb, payload_len);
+ 
+-			virtio_transport_deliver_tap_pkt(skb, NULL);
+-
+-			/* Force virtio-transport into global mode since it
+-			 * does not yet support local-mode namespacing.
++			/* Only grab a reference if the net changes underneath
++			 * us.
+ 			 */
+-			virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
++			if (unlikely(!vsock_g2h_net_eq(net))) {
++				put_net_track(net, &ns_tracker);
++				net = vsock_g2h_net_get(&ns_tracker);
++			}
++
++			virtio_transport_deliver_tap_pkt(skb, net);
++			virtio_transport_recv_pkt(t, skb, net);
+ 		}
+ 	} while (!virtqueue_enable_cb(vq));
+ 
+@@ -694,6 +706,8 @@ static void virtio_transport_rx_work(struct work_struct *work)
+ 		virtio_vsock_rx_fill(vsock);
+ out_nofill:
+ 	mutex_unlock(&vsock->rx_lock);
++
++	put_net_track(net, &ns_tracker);
+ }
+ 
+ static int virtio_vsock_vqs_init(struct virtio_vsock *vsock)
+diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+index 027fe41c676a..c8049dd80cbc 100644
+--- a/net/vmw_vsock/virtio_transport_common.c
++++ b/net/vmw_vsock/virtio_transport_common.c
+@@ -295,6 +295,9 @@ static struct sk_buff *virtio_transport_alloc_skb(struct virtio_vsock_pkt_info *
+  * since a socket assigned to a transport is required.
+  *
+  * Do not use on listener sockets!
++ *
++ * This checks that the socket can reach the g2h device, so device-only replies
++ * such as virtio_transport_reset_no_sock() must keep not using this path.
+  */
+ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
+ 					  struct virtio_vsock_pkt_info *info)
+@@ -317,6 +320,9 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
+ 	if (unlikely(!t_ops))
+ 		return -EFAULT;
+ 
++	if (!vsock_g2h_reachable_sk(vsk))
++		return -ENETUNREACH;
++
+ 	src_cid = t_ops->transport.get_local_cid();
+ 	src_port = vsk->local_addr.svm_port;
+ 	if (!info->remote_cid) {
+@@ -1468,8 +1474,8 @@ void virtio_transport_release(struct vsock_sock *vsk)
+ EXPORT_SYMBOL_GPL(virtio_transport_release);
+ 
+ static int
+-virtio_transport_recv_connecting(struct sock *sk,
+-				 struct sk_buff *skb)
++virtio_transport_recv_connecting(struct sock *sk, struct sk_buff *skb,
++				 struct virtio_transport *t)
+ {
+ 	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
+ 	struct vsock_sock *vsk = vsock_sk(sk);
+@@ -1478,9 +1484,18 @@ virtio_transport_recv_connecting(struct sock *sk,
+ 
+ 	switch (le16_to_cpu(hdr->op)) {
+ 	case VIRTIO_VSOCK_OP_RESPONSE:
+-		sk->sk_state = TCP_ESTABLISHED;
++		if (!vsock_maybe_set_connected(vsk)) {
++			/* The net arg is required but unused: only g2h can fail
++			 * vsock_maybe_set_connected(), and g2h
++			 * virtio_transport_reset_no_sock() ignores the net arg.
++			 */
++			virtio_transport_reset_no_sock(t, skb, sock_net(sk));
++			skerr = ECONNRESET;
++			err = -ENETUNREACH;
++			goto close;
++		}
++
+ 		sk->sk_socket->state = SS_CONNECTED;
+-		vsock_insert_connected(vsk);
+ 		sk->sk_state_change(sk);
+ 		break;
+ 	case VIRTIO_VSOCK_OP_INVALID:
+@@ -1498,6 +1513,7 @@ virtio_transport_recv_connecting(struct sock *sk,
+ 
+ destroy:
+ 	virtio_transport_reset(vsk, skb);
++close:
+ 	sk->sk_state = TCP_CLOSE;
+ 	sk->sk_err = skerr;
+ 	sk_error_report(sk);
+@@ -1736,8 +1752,6 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
+ 
+ 	lock_sock_nested(child, SINGLE_DEPTH_NESTING);
+ 
+-	child->sk_state = TCP_ESTABLISHED;
+-
+ 	vchild = vsock_sk(child);
+ 	vsock_addr_init(&vchild->local_addr, le64_to_cpu(hdr->dst_cid),
+ 			le32_to_cpu(hdr->dst_port));
+@@ -1758,7 +1772,14 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
+ 	if (virtio_transport_space_update(child, skb))
+ 		child->sk_write_space(child);
+ 
+-	vsock_insert_connected(vchild);
++	if (!vsock_maybe_set_connected(vchild)) {
++		release_sock(child);
++		/* Only reached for g2h, whose send_pkt() ignores the netns. */
++		virtio_transport_reset_no_sock(t, skb, sock_net(sk));
++		sock_put(child);
++		return -ENETUNREACH;
++	}
++
+ 	vsock_enqueue_accept(sk, child);
+ 	virtio_transport_send_response(vchild, skb);
+ 
+@@ -1859,7 +1880,7 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+ 		kfree_skb(skb);
+ 		break;
+ 	case TCP_SYN_SENT:
+-		virtio_transport_recv_connecting(sk, skb);
++		virtio_transport_recv_connecting(sk, skb, t);
+ 		kfree_skb(skb);
+ 		break;
+ 	case TCP_ESTABLISHED:
+
+-- 
+2.53.1-Meta
+
