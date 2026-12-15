@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324820;
-	b=uqXA9mkUGT1uh/U9NrZl169AO9yKdsQpKRD9yLUmaX1pBHdfFLDoXdvdUC1JzOsHEe+7
-	 3ahUN6FiUKz9NxStFaQQjRtZjeFH5/ua5bJ6HPTxyDXE/kOfCYp6dm6JPxMOIVHG7I98x
-	 EIQqYnRWxa8t5GioXPxLXZFa1/Y7M6WjZALj1hya9MGRDJl7FCsVBJObD0+XexlJM2RWg
-	 v9tIFxDeJeszogwL8TY+O48p/zEzX0TRlxFBGlApfve8IRsONVFGrG9/apt29opdyLWIB
-	 mclStm2X/YDYcn6DPLNhrsopeQCKreIxBQRN4lNbmU7DWt5+GebAjMzPUNK0hE4bjiQ==
+	t=1797324996;
+	b=ZHmrSPAuX984Hs4vear+ddoiI2VSiBCQ8uK+i5n0gaNbc3969C2k61dX/u3BJudhdmaU
+	 mEk6XPxW+hPRHV1JIUMBKJIj/vY8WvG2skuWy1HJ6ThtWOMSV+2iPxeb96HaK4SYqtkoe
+	 8RTmOwcUDAM9jYqeHMBADaEP6VWU1P//jmCiS2tTz0kyuxN6RZ97yrVKep+qmIjdR2KaO
+	 ZkYAwJ+aKIzAu5Gkmrmd0Re1SsyMqN0SZAsdoL5bFQKL3gUOA3I++2GJSGrSAXwIIr8DW
+	 PENZbLRxXz6I4RjWSbScWpQGroTqdcs7MSdIGLJFJLNgcWZnRS3GIOQvDjIjUhYAtvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324996;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xZi4HzxBxGj5X6lrLVpEx39wJ1p+iTY4HKaSOkJJ8d8=;
-	b=2as1b758Bl0vRAPOCIBudpe824BS1NYNTSnhoHsBXd1LxTUSI9n14CSHfQboIrAxCUFw
-	 yUp2OA9RHoo9s+TOyoRtUah71tKA0MR9M4ou5GN8uuQugS6dG30uqvnFMZoJWuYikkxVX
-	 3Fro5oBdvtwNmB0E00iOnb6epSz2vhOAzZBTpw1S9FmMO+CCJfuFMinP7Mst4XgVGPdcq
-	 6Uu2OeVSZKPdv3YyJQMrNsYuyAch1fmWtIvdnYaLKykZqfoCqy+q1Mibs3UCEPrpC5r24
-	 i6okz5/NLcz9aknaYa3Ao2LpcEOpdWaxSjCCM9ScxLHVztFHZmlBenN/1Xb9GfQqEnQ==
+	bh=oN0sHvFWQjnABlaWinQjT7wA23GcrDIAGuKE2hBaq/Y=;
+	b=YDzWE7ANRnb4RaV7V9Dg1SWRGgzDs/KDjhQM3LqQXRG9NXi5bD7zHKrdoxthMOwc3u97
+	 eQfVRiCeKMzWjseeGoeRqpVx5zpPvL06Z8B7LtUSJ4cR8mB9vMclzI4fyOCP6rK5ZsDbA
+	 bxvqdXlI7pif58E7fBV/dK7rB/GxeORpp+M3n0tJpJ+2SfnPP6ykmADo5jPXnL6IumXtW
+	 XTGaNZZIascFea0j01gxIUQ9ouH4DY7Wn4xVF9Ya+OTygPpXbmVxJQZ82/bfDkUuS0pji
+	 YhnwHIGLuKhL+sAI5UIi66C6jetL5EmutFJ/T5daghHZGCs7l7FpHMa55TvFIeiagaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APWGgGP6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W72MTJbl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD8B606A31D
-	for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 08:53:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8114D606A329
+	for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 08:56:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APWGgGP6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4D6F1F01564;
-	Tue, 15 Dec 2026 08:53:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W72MTJbl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30BC01F01569;
+	Tue, 15 Dec 2026 08:56:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797324819;
-	bh=xZi4HzxBxGj5X6lrLVpEx39wJ1p+iTY4HKaSOkJJ8d8=;
+	s=k20260515; t=1797324996;
+	bh=oN0sHvFWQjnABlaWinQjT7wA23GcrDIAGuKE2hBaq/Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=APWGgGP6xDN4CnxVr6lnsS16/WRwaa6qUd9IZeR/P0AOFUt8wwxrzX3Z05a0MoiVO
-	 hJHrHct3+/UyX6ZDf8rAkdPPoD2/Ln9pUkgKGKrPbMusCvxAYjEX2X8wUdIYyyd8Gk
-	 oRYPc6rY1beRLHUsZ7ce8KD3OY7IFZejzKFkDK5dx0EqVIAWm/0XNE5qPY2RHtlIqX
-	 UgmuAbZblkynEQFiomdsL/TPEHV7KDncnUQ8BE6gXI0fZpwC3iTFuOLmO9Il+9BmV2
-	 uKkZ+0978It4+dUaNfr02JTlSjyVSJDNnaXnXiAsJ9ybLdp2DYchcryOvb/QALqyeO
-	 /2cdaukihydTw==
-Message-ID: <sashiko-outbox-270245@kernel.org>
+	b=W72MTJblt2gkcClfiubQdjXhcm5aCtqHR/vlY2f9oASgQQzTmUPxHS1nIWMk2gTjC
+	 06gyWPNhxuhOcVga3aO7riwEhFd7nVuV/Hu+7qu4QyPWmThqQLl8KAqpXcY2kMgwgU
+	 X+9Ss04GJdqJRbZvFw2vLubwWSNLdwwbpXlPwnX/T9L81NYPL+OI1QxZ4lA+RhBOwb
+	 gexk3zKayuDlrotKX8Rwz+430Z/1ro6pm0i8z1K9mrAVtigO9RcM/4T7OR7kkvcLiH
+	 rtDtlVnbzlxEt3GfCLerqPvqAfeHpbUvqP9gwiTb0crxX0jsBuZFPZyyeOB4H741Ud
+	 +Xvm1mbTymmow==
+Message-ID: <sashiko-outbox-270251@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/7] KVM: guest_memfd: Alawys allocate folios of
- gmem inode's page order
+Subject: Re: [RFC PATCH 3/7] KVM: guest_memfd: Reject non-folio-size aligned
+ punch hole
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yan Zhao" <yan.y.zhao@intel.com>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261215080024.737528-1-yan.y.zhao@intel.com>
+In-Reply-To: <20261215080039.737545-1-yan.y.zhao@intel.com>
 References: <20261215075803.737250-1-yan.y.zhao@intel.com>
- <20261215080024.737528-1-yan.y.zhao@intel.com>
+ <20261215080039.737545-1-yan.y.zhao@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,75 +61,52 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:53:39 +0000
+Date: Tue, 15 Dec 2026 08:56:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] KVM: guest_memfd: missing -EEXIST retry in kvm_gmem_get_folio()
-- [Low] KVM: guest_memfd: private page_order duplicates page-cache folio
-  order API
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] kvm: kvm_gmem_punch_hole() returns -EOPNOTSUPP instead of
+  -EINVAL
 --
 
-commit 83934b34d9d3347a7645c55dda731674d3fe805d
+commit e31a43e5e128ef26f7bebb35c5b6e1575ecc0566
 Author: Yan Zhao <yan.y.zhao@intel.com>
 
-KVM: guest_memfd: Alawys allocate folios of gmem inode's page order
+KVM: guest_memfd: Reject non-folio-size aligned punch hole
 
-This commit adds a page_order field (defaulting to 0) to struct gmem_inode
-and updates kvm_gmem_get_folio() to align indices down to page_order and
-allocate folios of that exact order.
+This commit rejects hole-punching requests in kvm_gmem_punch_hole() whose
+offset or length is not aligned to the inode's folio size.
 
 > diff --git a/virt/kvm/guest_memfd.c b/virt/kvm/guest_memfd.c
-> index fae4079c1bb57..b855b8d4733f1 100644
+> index b855b8d4733f1..dc674e2d82c39 100644
 > --- a/virt/kvm/guest_memfd.c
 > +++ b/virt/kvm/guest_memfd.c
-> @@ -43,6 +43,9 @@ struct gmem_inode {
->  	 * this maple tree.
->  	 */
->  	struct maple_tree attributes;
-> +
-> +	/* The granularity for gmem inode to allocate folios */
-> +	int page_order;
->  };
-
-[Severity: Low]
-Can guest_memfd use mapping_set_folio_order_range() instead of tracking a
-private page_order in struct gmem_inode?
-
-When both min and max order are set on inode->i_mapping,
-__filemap_get_folio_mpol() aligns the index with mapping_align_index(),
-avoids falling back below min_order, and retries on -EEXIST.
-
-Keeping the order private leaves mapping_min_folio_order() at 0, so core
-mm helpers such as min_order_for_split() remain unaware of guest_memfd's
-minimum folio order.
-
-[ ... ]
-
-> @@ -165,7 +174,9 @@ static struct folio *kvm_gmem_get_folio(struct inode =
-*inode, pgoff_t index)
->  		return folio;
+> @@ -278,9 +278,16 @@ static void kvm_gmem_invalidate_end(struct inode *in=
+ode, pgoff_t start,
+>  static long kvm_gmem_punch_hole(struct inode *inode, loff_t offset, loff=
+_t len)
+>  {
+>  	enum kvm_gfn_range_filter filter =3D kvm_gmem_get_all_gfns_filter(inode=
+);
+> +	struct gmem_inode *gi =3D GMEM_I(inode);
+>  	pgoff_t start =3D offset >> PAGE_SHIFT;
+>  	pgoff_t end =3D (offset + len) >> PAGE_SHIFT;
 > =20
->  	policy =3D mpol_shared_policy_lookup(&GMEM_I(inode)->policy, index);
-> -	folio =3D __kvm_gmem_get_folio(mapping, index, policy);
-> +
-> +	aligned_index =3D ALIGN_DOWN(index, 1 << order);
-> +	folio =3D __kvm_gmem_get_folio(mapping, aligned_index, order, policy);
-> =20
->  	mpol_cond_put(policy);
+> +	/*
+> +	 * Disallow misaligned requests to avoid splitting folios.
+> +	 */
+> +	if (!IS_ALIGNED(offset, PAGE_SIZE << gi->page_order) ||
+> +	    !IS_ALIGNED(len, PAGE_SIZE << gi->page_order))
+> +		return -EOPNOTSUPP;
 
-[Severity: High]
-Does kvm_gmem_get_folio() need to retry filemap_lock_folio() when
-__kvm_gmem_get_folio() returns -EEXIST?
+[Severity: Medium]
+Should this return -EINVAL instead of -EOPNOTSUPP?
 
-Callers like kvm_gmem_fault_user_mapping() only hold
-filemap_invalidate_lock_shared(), so concurrent faults within the same
-1 << order range can both miss filemap_lock_folio() and race in
-filemap_add_folio().
-
-The losing thread returns ERR_PTR(-EEXIST), which vmf_error() turns into
-VM_FAULT_SIGBUS.
+kvm_gmem_fallocate() returns -EINVAL for misaligned offset or len and
+reserves -EOPNOTSUPP for unsupported mode flags.  Once gi->page_order is
+non-zero, userspace VMMs commonly interpret -EOPNOTSUPP as hole punching
+being unsupported on the fd rather than a misaligned range.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215075803.7372=
-50-1-yan.y.zhao@intel.com?part=3D2
+50-1-yan.y.zhao@intel.com?part=3D3
