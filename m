@@ -1,155 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797315284;
-	b=f/d+UUUZekZWj2ujh/7nR9Xslm7T+B3JzG8IPkeSJ1wM/xEaZcW1GtSEJQ5rao8rhObG
-	 /Z8xwVrKOCAUNLgiU1X1qMne5v2Mv0A7L4vFAas0PbuKbHqbq4Ua8tXix5KVfLiQAE+BW
-	 eAuJTLklaaTzgH2UcOZ5qTNFFs1jtBJbj3tE8CsvIbFAEwEVk2rgUPPrRynOFrUN/Osww
-	 vz7yNpAwj5FYBSV33KM+C297RHsgy1okXV2qUFh7SK7ajORmBp6TJ5qxBTJxgptuy/5UY
-	 6JENFxtGXwdh4YfAZjRUs6IZiOM2Fyd1Av00u6bPlR8hYJ5obPschWeZHz5mUcY+shA==
+	t=1797315477;
+	b=XV2F7PT/vMw3bUUKwl7m95N6e5cy50vCGBYA+2/OssCrVUTKVGuDKZvgmd+2eo9ZR1G8
+	 m1jGZs6R/9Cgwf04CAeImD4Wx3hXUkT3Agnhrm5QkUPuFvbdbaoZ6lEcaZyB5phGpc3oo
+	 naTASwV53SUoah1YWbZhsibcfUqY/JoV2qKLfqMv/S3Ik0ANdebXhJlnOPMeKd6ddkr8x
+	 BNmykdQVbNfxVJp/drB3ldW/NOtEW0ZZYHR0S3xZteL4Dgi8cOA/5thw//UNcBE5c6tb+
+	 0En9tcgd9lgfwzNTvPlz+HtHMWg0kB1RFo1i3ogxV4HU0rH+KeMGdCO8eC86nACZzBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797315284;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=;
-	b=G3BnMUqRI1a5DcC/3pEaqkKU0TgkAcJy/CN4yEITKHmq4JcDmac1M32SsWegVTCfamWr
-	 7JFP0SzjBa2xMr4g8QJt8GJuqGsTiMNc2mzgZcxlGQGtYZI2KJ4tg3lDLwP7rOhqQtCXb
-	 vzBTF2cq3IiuHHP/7fqANpDQJGhfvLMdqOpY7ZFcx2LvFu6a+RXLQ+IBBFY7XnLZRR/wA
-	 f+X5eog1J1/eCab2v00thVlXcykOtEwQEf3bAprKRyXm6wCUV5jCV6t7DXfQEGu4hLHcK
-	 8xwPX4jQHfW8XJHnlqU8V/KWacpEN5ein6R91mVvuGw7Q4xYcMyWRWwh7KkPP73njRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797315477;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=p9+MZl1QFnnF2UAUh044lE42JLhLuXbY5YtB/I0E4ag=;
+	b=ln8qOrDRl+J6iqXlKILAavnAhdqYvt0eoBc/7dNy3Ll1/947ckSrFoxF6dJ2ASXP052I
+	 4zjS8eBSXB3HUrcfMfYI+bcuDWLpg3V1r/3LdlAsZgMWjg2dbPwMEC7IC7pya/tgtCZE/
+	 ZP9iEXYB5cZaH3w2iWo1IwYGr43tPi+5xBRkRutyuA6STPlxZgvdm9ZO2P7C78XVzrr5q
+	 qmk0Ov8JJ3a1Iodup5fBEXdJcL7UdMFCpkmCigz5onoDg4WJ+BUsZD2xkN0GsDirSRdvF
+	 DQsD6MK6wvB2nosJE+M/kxsvUeu7jhzBayASuQBNlQAaI9+qNEmqYG5TFP2ZD+RAVWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crusoe.ai;
-	spf=pass smtp.mailfrom=crusoe.ai;
-	dkim=pass header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=eC7lFDYE;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otkZgMbd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4BA1606A324
-	for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 06:14:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4BA1606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=crusoe.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crusoe.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4095606A31F;
+	Tue, 15 Dec 2026 06:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=eC7lFDYE
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so295735b3a.0
-        for <kvm@vger.kernel.org>; Mon, 14 Dec 2026 22:14:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=crusoe.ai; s=google; t=1797315283; x=1797920083; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=;
-        b=eC7lFDYEXuesYnT4nQ1/1iAUyrTkkXLAAdLyTE7VZk2TYf+mJbcs0ev5R0BwoEO5I6
-         aiqRHZfsh+70zj0dLHxUfsWfvEVTmeIibpKj7QniN2ei9A2L7rXDM317WYC5nvzDI3N3
-         OxyPWQZ19dqQaRd/Qoa1CFr6LDq7bAj7RnZbST+al/wQQ7IfabffMLhqUNw0J//g9Xkm
-         K8UdhUQALvEU1pv1V6h8/RYtcm4kbw74sNkyQuAAKhpQ40/CQWQwpN6nlr8XZzZzIHYF
-         KHLNBXKFZj5dx0BbWlM80wBoaha16iq2GTSWDnSVFKR6En9q+iz+OEGpDX9kCrSDZDFi
-         aqgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797315283; x=1797920083;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Mf5sb9DrYGMjjp93azl4ZvtoT5kbkBt34XHlL1kWShw=;
-        b=uMnuTpHtwRnBT5YPlpLPaFs36SiEVrFisHNJ0grzCwdFnISrpI6uft1LPXW4EBzEDk
-         JjEbgIKhZp+sl0WOZEcBDzdeNw898nC/hGZJnMTUpR+SF5BeK0JxUYdbs/AwqJyNhdKF
-         ZczIzB5x7QB+A3KafnIWl81zB+Tc26cElFX9HNpGWvDCq2+EfdQWOhPPxTyeWgT+gRXI
-         Jka2NYjinMrxnIBviVcnvQ1kNQuntFk9PoofAG8X+7+GCDXs0/bsxwefh7YIYMLLDoEu
-         AWyIKaGY0MAixPbvhMMFh2PMYIiU6/jPcfRtqjEspLX+X++A+87SuipcvSkyB/AYUkXZ
-         qvNQ==
-X-Forwarded-Encrypted: i=1; AL+hErE/O32QZsbPYR0pkv2H5ijXiAPT2i4hG2MvZ8sVc5+5POLDtcacUjgSpLpMqELEG+hZawg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHSeRBFtVgPGeG/dwnrGtNgqwrHGD9ShnvVmQeCse+bzYTbMtwq
-	mnFQltsz6eeGg8HqSh571UnjaTdARiDSEEK8S/GPoizGBWplDXcn/ab5oJdwTkO4AJw=
-X-Gm-Gg: AZFdTZeuPTCUYIKxEgOPY5HkLvDs/KkqlZJXfod9QGBi/00E1CNoOdg12cTF0gcVXBi
-	itX3IOQ4BIVdwVLH3HU3cqMpSjY7xY+gH7qpx38QKrTeuL3IhmtqH+bGqTtVQfibb/4sbUZI7b/
-	Mht+K1yRbAolV9PgQjYoNS0qQqqQ4bCS9qRPRifnawtX4fqLek0jBU1KgoyMYUqmyXRvh1/gZmj
-	PqQQ/pvukUWanbM2NYeKyKBobM0KkLiU4QFhb0GdgS1wJPRpSdCXCb0cMSHDTzSDuKOE9V8agSM
-	lrBrtq1bv35cIxCZLxKcSCzlxt+TvJwrVKL3l77EHxEwhzea07QGPVdWi5KxQF/5dlH3EqA2Qvo
-	DVvDMJCj96NNsttEWMxFC7ZWgX7XeCQBa29ZEs+2ak64CbqH61FDFu8BfSEardGvycc4AXRCIxE
-	4m6cjZNEbVaOajj0kwGBVtCNWjj4CR8qBupD9qjgQnv4wdIphJy08P5Lq+QA0co4Xhprmj/Q/mw
-	SzmgOXJEiWcbRWOgS7MyBDswc6NZHKjbPueUzeMPuJ4gy0HcveQ64VRI1jz+J73obXTmorxQpIT
-	X+PJufGlNcwdHMqcs4SRtP5Tc+Q6HLCcESU4xo1UgMhV7Y+sBy9NfyA5j79NtWVWmPHMXRYQrC5
-	xOa23+fSDYdt/RjqZBmSqUXH2itw=
-X-Received: by 2002:a05:6a00:182a:b0:8e0:91dc:9944 with SMTP id d2e1a72fcca58-8e9ea5d81bcmr6524119b3a.25.1797315282996;
-        Mon, 14 Dec 2026 22:14:42 -0800 (PST)
-Received: from MBP-Saravanan-D.civet-hops.ts.net ([2405:201:e012:b159:a1:2265:a312:b8e3])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703a0esm827891b3a.17.2026.12.14.22.14.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 22:14:42 -0800 (PST)
-From: Saravanan D <saravanand@crusoe.ai>
-To: Pasha Tatashin <tatashin@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	kexec@lists.infradead.org,
-	linux-mm@kvack.org,
-	kvmarm@lists.linux.dev,
-	liveupdate@lists.linux.dev,
-	Ackerley Tng <ackerleytng@google.com>,
-	Alexander Graf <graf@amazon.com>,
-	Anthony Yznaga <anthony.yznaga@oracle.com>,
-	Baolu Lu <baolu.lu@linux.intel.com>,
-	Chenghao Duan <duanchenghao@kylinos.cn>,
-	Chris Down <chris@chrisdown.name>,
-	Daniel Kiper <daniel.kiper@oracle.com>,
-	David Hildenbrand <david@kernel.org>,
-	David Matlack <dmatlack@google.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	James Gowans <jgowans@amazon.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Jork Loeser <jloeser@linux.microsoft.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	Maximillian Heyne <mheyne@amazon.de>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pankaj Gupta <pankaj.gupta.linux@gmail.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Praveen Kumar <kpraveen.lkml@gmail.com>,
-	Sagi Shahar <sagis@google.com>,
-	Samiullah Khawaja <skhawaja@google.com>,
-	Sourabh Jain <sourabhjain@linux.ibm.com>,
-	Tarun Sahu <tarunsahu@google.com>,
-	Tycho Andersen <Tycho.Andersen@amd.com>,
-	Vipin Sharma <vipinsh@google.com>,
-	Vishal Annapurve <vannapurve@google.com>,
-	Zhu Yanjun <yanjun.zhu@linux.dev>,
-	Alex Williamson <alex@shazbot.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Rientjes <rientjes@google.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Paul Turner <pjt@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Sean Christopherson <seanjc@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	x86@kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Chao Gao <chao.gao@intel.com>,
-	Dan Williams <djbw@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	James Morse <james.morse@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Will Deacon <will@kernel.org>
-Subject: Re: [RFC v2] OrphanVM: The Caretaker approach for Live Update
-Date: Mon, 14 Dec 2026 22:14:11 -0800
-Message-ID: <20261215061416.27322-1-saravanand@crusoe.ai>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261207040844.3940737-1-tatashin@kernel.org>
-References: <20261207040844.3940737-1-tatashin@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otkZgMbd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA481F00936;
+	Tue, 15 Dec 2026 06:17:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797315476;
+	bh=p9+MZl1QFnnF2UAUh044lE42JLhLuXbY5YtB/I0E4ag=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=otkZgMbd/QFabBo/Z8fgxtiLuvWH62LoaGHBMihS3rU+PWsGa9sg6rkTO1QGB55It
+	 hmpPTTHkolp7+M1ILyOW9Xd6Pt+HuW6eswRmFI3zdi5JqR2BY0C//mJ/9ZrsnHr1Zd
+	 9Nfa7gXhAfrZgcM0UXiE1xwc5eX9SJULq99kX6jVwEl6IhpolAKPe0L+9cjIWi3n5G
+	 +DWpxZme1fJ/qBJtTUh7xeVJcJrzYLhDDQCmr6qD/XZY1rYRH/BUbrH+yjafMzQwDh
+	 cxj3KErtgxVzeZluEKzIxWzL2AUW0iTwsNX/h+87PlymIRCNLjwUbBpMnE/MBHR7kw
+	 v3fcR8uy+tOxw==
+Subject: Re: [PATCH net-next v9 3/3] vsock/virtio: amortize RX socket locking
+ for stream packets
+From: netdev-bot+sashiko@kernel.org
+To: physicalmtea@gmail.com
+Cc: sgarzare@redhat.com, bobbyeshleman@gmail.com, mst@redhat.com,
+ jasowangio@gmail.com, eperezma@redhat.com, xuanzhuo@linux.alibaba.com,
+ stefanha@redhat.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 06:17:55 +0000
+Message-ID: <179731547525.3136.9935476033637926237@kernel.org>
+In-Reply-To: <20261211025655.17892-4-physicalmtea@gmail.com>
+References: <20261211025655.17892-4-physicalmtea@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -159,122 +66,213 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-Hi Pasha,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Thanks for writing this up. I raised this on Dec 14,2026 Hypervisor Live
-Update call and I am following up here so the questions are on the list
-with the relevant parts of the RFC next to it.
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
-On Sun, Dec 06, 2026 at 11:08:43PM -0500, Pasha Tatashin wrote:
-> Management Gap: the interval in which the host has no functioning
-> control plane: from MO1 starting kexec until MO2 is ready to take the
-> VMs back. With LC1..LCn, the VMs keep running through it.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-[...]
+- [Medium] virtio_transport_rx_work() (net/vmw_vsock/virtio_transport.c)
+  now keeps lock_sock() on an established STREAM socket for up to…
+- [Medium] When virtio_transport_rx_work() reaches the 64-packet cap, it
+  calls release_sock(batch_sk) and then, on the next iteration, takes…
+- [Low] When the connected lookup misses,
+  virtio_transport_recv_pkt_batch() runs the same lookup twice.
 
-> The invariant keeps the rest of the design simple. Device, IOMMU and
-> interrupt-remapping state have exactly one owner chain, MO1 -> KHO ->
-> MO2, and LC is not on it.
+--
 
-[...]
+vsock/virtio: amortize RX socket locking for stream packets
 
-> LC services the data plane. It cannot perform control-plane hardware
-> accesses: PCI config-space writes, FLR or reset, MSI-X vector
-> reconfiguration, host-backed storage or network I/O, and host-managed
-> guest memory allocation (page faults on unpopulated or overcommitted
-> memory).
+With this commit, the guest virtio-vsock RX worker keeps the connected
+lookup reference and lock_sock() on an established STREAM socket across a
+run of up to 64 RW packets for the same flow. The batch ends on a flow
+change, non-RW traffic, a socket state change, or the 64-packet cap. A
+connected lookup miss falls back to virtio_transport_recv_pkt().
 
-The three cases that follow this paragraph are all requests that the
-guest or the VMM starts, and each one is either deferred, absorbed by a
-guest retry or blocks a vCPU until MO2 is back.
+> diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> index 4f9aa9c4c3aa5..a21579c4d2650 100644
+> --- a/net/vmw_vsock/virtio_transport.c
+> +++ b/net/vmw_vsock/virtio_transport.c
+> @@ -22,6 +22,12 @@
+>  #include <linux/mutex.h>
+>  #include <net/af_vsock.h>
+>  
+> +/*
+> + * Bound the number of packets processed while an RX worker owns a socket
+> + * lock. The 64-packet policy uses VHOST_NET_BATCH as a reference.
+> + */
+> +#define VIRTIO_VSOCK_RX_BATCH_MAX	64
 
-I could not find the case where the device itself asks the host for
-service while the guest runs. An SR-IOV virtual function is the example
-I have in mind, and mlx5 is where we have seen it.
+[Severity: Medium]
 
-We pass ConnectX-7 InfiniBand VFs to guests with vfio-pci. The RDMA data
-path of such a VF needs nothing from the host, which fits the LC model
-well. The RDMA control path is different. When a guest creates a queue
-pair or a completion queue, or registers a memory region, the guest's
-mlx5 driver sends CREATE_QP, CREATE_CQ or CREATE_MKEY on the VF's own
-command queue. The VMM does not trap any of this. Because the on-chip
-SRAM is very small, the firmware then needs somewhere to store the new
-context, and it stores it in host memory. When the pages it already
-holds run low, it raises a PAGE_REQUEST event on the PF's event queue
-that names the VF's function id and a page count. The PF driver in the
-host answers by allocating those pages from host memory and giving them
-to the firmware.
+How does this interact with the af_vsock paths that take lock_sock(sk) on
+the same socket?
 
-This is the steady path for a running guest and not something that only
-happens when the VF is enabled. We have traced it from guest verbs down
-to the host page allocations, and on our hosts the firmware pages held
-for VFs grow with the RDMA objects the guests create. A large memory
-registration alone can ask for many thousands of pages.
+Before this patch, virtio_transport_recv_pkt() took and dropped the socket
+lock once per packet. Now each of these can wait for a whole batch instead
+of one packet:
 
-During the Management Gap the PF has no driver. MO1 has started kexec
-and MO2 has not probed the PF yet, and the LC cannot stand in because
-it has no PCI subsystem and is not on the owner chain. So a guest that
-registers memory or opens a connection in that window causes a page
-request that nobody answers. The mechanisms in Section 4.5 do not seem
-to apply either, because the request never passes through the VMM. It
-goes from the guest driver to the firmware and from the firmware to
-the PF.
+- the connectible branch of vsock_poll()
+- vsock_connectible_sendmsg()
+- __vsock_connectible_recvmsg()
+- vsock_connectible_wait_data(), when it takes the lock again after a
+  wakeup
+- shutdown, setsockopt, getname and release
 
-> MO1 keeps only its housekeeping CPU(s) and executes kexec into MO2 while
-> LC1..LCn keep running their VMs. MO2 boots as it would boot normally
-> during live update, skips preserved pCPUs in smp_init(), initializes
-> host devices, and adopts the preserved PCI/VFIO/IOMMU/IRTE state without
-> resetting active pass-through devices. The duration of this phase does
-> not affect guest execution; it only bounds how long the control-plane
-> limits of Section 4.5 apply.
+VIRTIO_VSOCK_DEFAULT_RX_BUF_SIZE is SKB_WITH_OVERHEAD(1024 * 4), so 64
+packets is about 237 KB. VSOCK_DEFAULT_BUFFER_SIZE is 256 KB.
 
-For a VF this is where I am unsure. The guest's mlx5 driver is waiting
-on a firmware command that cannot complete until the PF driver gives
-pages, so the length of the gap does reach the guest, through the
-command timeout in the guest driver. I do not know what the firmware
-does with a page request that stays unanswered, and that may be a
-question for the mlx5 maintainers.
+One batch can therefore queue almost a full receive buffer, and fire its
+sk_data_ready() wakeups, while the woken reader is still blocked in
+lock_sock(). Credit updates driven by the reader's dequeue are delayed by
+the same amount.
 
-1. Is a device initiated request to a host PF driver meant to be a
-   fourth case in Section 4.5? If so, is the expectation that the
-   device holds the request and MO2's PF driver picks it up after it
-   adopts the PF ?
+The commit message only covers cheaper lookup and lock/unlock. Could it
+also describe this trade-off? Latency, request/response, bidirectional or
+poll()-based results would help, since the vsock_perf poll()+read()
+receiver was replaced with a custom blocking recv() receiver.
 
-2. Does the design expect the PF driver to prepare before MO1 starts
-   kexec, for example by giving the firmware enough pages for its VFs
-   ahead of time, and would that be a new step for PF drivers in the
-   freeze path ?
+The commit message also has this table:
 
-3. Is there a bound on the Management Gap that a PF driver or a guest
-   VF driver can rely on?
+    Fixed-syscall stress test
+    (receiver recv() size = sender write size; Gbit/s):
 
-4. Or is the expectation that an RDMA guest gets the PF itself, so the
-   guest's own driver gives the firmware its pages and nothing is
-   needed from a host driver during the gap ? That would take the PF
-   away from the host, and we use the PF today to limit the firmware
-   pages each VF can consume.
+At 64K it shows:
 
->  | T3.7 | VFIO live-device preservation and BAR dma-buf preservation     |
->  |      |   Keep bus mastering and DMA active without reset at freeze;   |
->  |      |   preserve PCI config state, resizable BARs, SR-IOV PF/VF and  |
->  |      |   iommufd domains (ATS, PASID); VFIO BAR dma-buf handler for   |
->  |      |   P2P and LC exposure                                          |
+           recv() calls (baseline/series): 50990/33103
 
-I read this, and item 5 of David's PCI roadmap [1], as preserving the
-PF's SR-IOV configuration from MO1 to MO2 so the VFs are not torn down.
-The November 30 notes [2] also mention NVIDIA looking at live update in
-mlx5_core. All of that is about carrying state across the kexec. My
-question is about the time in between, which a plain live update does
-not have to think about because the guest is paused for it.
+2G/64K is 32768, so the series reader gets almost full-size reads. The
+recv() count is not fixed for payloads of 4K and above.
 
-For us this decides whether the caretaker can run RDMA guests through
-the gap or whether those VMs have to stay paused.
+Could part of the reported gain come from the reader being held off longer
+and reading larger chunks, rather than only from cheaper lookup and
+locking?
 
-Thanks,
-Saravanan D.
+[ ... ]
 
-[1] https://lore.kernel.org/all/20261001232133.560284-1-dmatlack@google.com/
-[2] https://lore.kernel.org/all/20261211040528.193294-1-tatashin@kernel.org/
+> @@ -685,11 +694,45 @@ static void virtio_transport_rx_work(struct work_struct *work)
+
+[ ... ]
+
+> +			prev_batch_sk = batch_sk;
+> +			if (!virtio_transport_recv_pkt_batch(&virtio_transport,
+> +							     skb, NULL,
+> +							     &batch_sk)) {
+> +				batch_pkts = 0;
+> +				continue;
+> +			}
+> +
+> +			if (batch_sk != prev_batch_sk)
+> +				batch_pkts = 0;
+> +
+> +			if (++batch_pkts >= VIRTIO_VSOCK_RX_BATCH_MAX) {
+> +				release_sock(batch_sk);
+> +				sock_put(batch_sk);
+> +				batch_sk = NULL;
+> +				batch_pkts = 0;
+> +			}
+
+[Severity: Medium]
+
+Does this cap actually let a waiting task take the socket lock?
+
+After release_sock() here, the next loop iteration runs only these steps
+before virtio_transport_recv_pkt_batch() calls lock_sock(sk) on the same
+socket again:
+
+- virtqueue_get_buf()
+- the length checks
+- virtio_transport_deliver_tap_pkt()
+- vsock_find_connected_socket_net()
+
+lock_sock() does not hand ownership to a waiter. A task woken by
+release_sock() still has to be scheduled and recheck ownership:
+
+net/core/sock.c:__lock_sock() {
+	for (;;) {
+		prepare_to_wait_exclusive(&sk->sk_lock.wq, &wait,
+					TASK_UNINTERRUPTIBLE);
+		spin_unlock_bh(&sk->sk_lock.slock);
+		schedule();
+		spin_lock_bh(&sk->sk_lock.slock);
+		if (!sock_owned_by_user(sk))
+			break;
+	}
+	...
+}
+
+If the RX worker already owns the lock again, the waiter goes back to
+sleep. The gap lasts about one packet's processing time, which is often
+shorter than a cross-vCPU wakeup. The loop has no cond_resched() and no
+waitqueue_active(&sk->sk_lock.wq) check.
+
+Before this patch, a waiter got this window after every packet.
+
+Can a blocked recvmsg(), close()/shutdown(), setsockopt(), or vsock
+delayed work such as close_work or connect_work now be kept out until
+rx_work finishes? That happens when the virtqueue is empty, the flow
+changes, or a non-RW packet arrives.
+
+The wait is bounded by the RX buffers posted at entry, because refill only
+happens at the out label. Even so, it can be much longer than the
+64-packet ownership interval the commit message describes.
+
+[ ... ]
+
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index bebf63115b263..8764405c07c4b 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+
+[ ... ]
+
+> @@ -1912,6 +1923,72 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+
+[ ... ]
+
+> +	if (!sk) {
+> +		sk = vsock_find_connected_socket_net(&src, &dst, net);
+> +		if (!sk)
+> +			goto recv_pkt;
+> +
+> +		if (sk->sk_type != SOCK_STREAM) {
+> +			sock_put(sk);
+> +			goto recv_pkt;
+> +		}
+
+[ ... ]
+
+> +recv_pkt:
+> +	virtio_transport_recv_pkt(t, skb, net);
+> +	return false;
+> +}
+
+[Severity: Low]
+
+When the connected lookup misses, or finds a socket that is not
+SOCK_STREAM, does this run the same lookup twice?
+
+virtio_transport_recv_pkt_batch()
+  vsock_find_connected_socket_net()      <- takes vsock_table_lock, misses
+  virtio_transport_recv_pkt()
+    virtio_transport_find_socket()
+      vsock_find_connected_socket_net()  <- same src/dst again
+      vsock_find_bound_socket_net()
+
+So every RW/STREAM packet without a connected match takes vsock_table_lock
+twice. Examples are packets for a flow that was just closed, which get an
+RST reply, and type mismatches.
+
+The commit message says a miss "falls back to the existing receive path"
+but does not mention the repeated lookup. Could the fallback skip the
+connected lookup that was already done, or could the commit message note
+it?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211025655.17892-1-physicalmtea%40gmail.com
