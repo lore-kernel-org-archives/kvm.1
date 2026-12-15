@@ -1,58 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352698;
-	b=mAopXp9spgXYAhrtjGYSa9jICb8snDOI4w2raOte5iqGghBlXX6VAlmlwAtjNq800dNq
-	 yH8vUb+i2OctW0YVRhGSHk1cR/uFbQRPKkMIrpgAVAA+wmndYTzxBwQG4wJy2I0xvg9Di
-	 CgfqXAbR//F+vlSXjieyAMJAzV8FuapJ2uUr7678W7kRxWkrFyvj+/Z1eb7IVlunPfz0l
-	 GLocaa5Jjoh1FFWrw9e3qQyshmM0QKbwpCfGofVf8jiWKk5KlGovtJRxswvrICXDhSgxI
-	 CMsgOGNlVx1ZAgh+3Von75TREn34ldzhTGv9NXqKiJ9cqyVLCcbdmYpe4vy6c+WCsJw==
+	t=1797353898;
+	b=nkDuwqAJXww6vYDoTKwvf4FKlYZ5Tn+k5f77wXLPYyi+JwfJhLomcAgKsYDtQvfmR3yW
+	 jlbNCW3RJQ2aqQKsPPFj1MfF/mUrB+1zEhUYNY35H6mAKI9mNYiSVnM3dxtid/XeJ9xZ0
+	 5rRxyKbwo6mvey/Boi/mB+5pfT0U5nZStVXiMQUa4zRM4jS0WqCI2BAmndeAaIBjl2pmu
+	 gD+lTlCbZoD2OU40tllsLFHD/PkP9wOxqPOCZhyo4MENRcc10dKShMHWWZjARM60M0S8Z
+	 dGeB36PkuyZb57JL2KvO0e98s07me8ZoKzZ0lG/bIFEQAQ1xRjtvjv5fkHBw8HNDjYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352698;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2PKtg/ObANoMF7tDzN1OzyvzgMQdfMn5g0JCN8LrCac=;
-	b=ADz1kU6AbbY6rFz8Mk78/HtUoq9SWFOakbVOJUapsHZZU+4nxcUY9+Y5PxM4oBzb93Fo
-	 I2/o6InNQpmdS5+ABoJw3Js4idiz2Gx08C7kqIDhcPxmgqDblzNt0VYKO6Pv6wflsY3Jd
-	 WAJ4KqUwVO/FzOBH00zAyIjjBf10UZ3mukkEoF9TEH8DMdHum+/TrbZ+wcjO1wxgyK7oG
-	 nYKtL2Z6ptemXYBeFeqoV+3m06ef5IKTeG89OOvDZxnNO/n+XGgUJP5PpAGJKONWI3rzV
-	 K9lJ5Kls1nK+mbXvWayfOX+66BflnOZrUU3NzjBR1GXtDCG4KdOgVLTosjzNrS5SB/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353898;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+ow+wc0nKvkLcl+3bdgGPNmJX5NbISJCVIsNLLW3yn0=;
+	b=sAXW82/gjj54sww59PQg3zKMmG9FdP5zdM95PpjrambtS2V+7aKOHZsLF7HUky8VCrqg
+	 YONeS2OV3sjW3lSYusCRU/3zlUrrnPEPszSggKiJJGMfYa9JaNTv7ZziXl3DtBZ2nG1Hz
+	 H/v5chE/XXx9S20oDTFTVy8YQ4o0NpxeInUzEdnrbi5wBn3+n9fWasKaTVrCZOVR6Nsdi
+	 CevaPZ/ZJQX8FPIWAjhzPx2OjVoHmzqBhhpps0lIGLWwAxRowOXy0EKP43I09cKxYhBpl
+	 jJX8gC4G9CFRMq7qGezVFO7RJkKVXk29ROfA1hMS3wTZFCyDAsMhRIVAOzoWMhKKzBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhOGvT5X;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W24VVfc3;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB0D606A31D;
-	Tue, 15 Dec 2026 16:38:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F07EC606A31D;
+	Tue, 15 Dec 2026 16:58:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F07EC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FhOGvT5X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAFF81F01564;
-	Tue, 15 Dec 2026 16:38:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797352697;
-	bh=2PKtg/ObANoMF7tDzN1OzyvzgMQdfMn5g0JCN8LrCac=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FhOGvT5XWBD425btVvAnO7FLI+uUa9J68SlCEyG/9uCx8Ru4w29h+pl20H0oEl2CX
-	 SHSQWAvtfUVClMKyQ7R75ennsDkfq0yIWMB70CK6jkb15mn/CFWXQTon9uf2TKvaVg
-	 kjRq19as5cfzIOdS8CDnOFu/nEyw9JC4apH73mgCVDatBaMGccPrjRDwldJ6G9t40a
-	 nLNUS83BoEOj3vsTj+rgOAxpBngwaPNMraUuL9Yoer+yP+YyWPlHx8Nw6NFgkm8AYk
-	 1KQ4rXLHhtYAvwtReJtFGtYovbh1WEH4O07OXs/qnb+SZLerRV7leRkfGE0l/GukxK
-	 4f+a5EIqWpujg==
-Message-ID: <sashiko-outbox-271085@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] KVM: arm64: selftests: Test ITS base address retry
- after a full MMIO bus
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Raffaele Tranfaglia" <raffaele.tranfaglia@gmail.com>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261215-vgic-its-iodev-rollback-v1-2-ebc0e005e306@gmail.com>
-References: <20261215-vgic-its-iodev-rollback-v1-0-ebc0e005e306@gmail.com>
- <20261215-vgic-its-iodev-rollback-v1-2-ebc0e005e306@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W24VVfc3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797353898; x=1828889898;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=+ow+wc0nKvkLcl+3bdgGPNmJX5NbISJCVIsNLLW3yn0=;
+  b=W24VVfc3GJ56yWsj8tSW9uromrtYebzs2fZkMcdUQkZR+FLzJA20mGi3
+   dkF7HSgcLZ+C/dZ82+QXtKZFl9ebVpFhFX5kBcfwVfnjZkUwdA2FY787p
+   veXOdFZS4mRdSGSDoLuhtM0uyOT5vWCipcUh/hpLBfPF2KTcPkJxefZJ0
+   l82NSQXHHmz63jBEy9yho9FJjMvbRk9RzmDCkFaMyy09MMh6LOlh/zbze
+   sN5oU41qjd9/s1AxI1zHQj7XW6QZNnCLNRpg6iOz8O92U2SGiNYUFsD11
+   HFVLSK0tw32Dq4SN4ZV0mwEBVKAn/JepwPKfp2VZdHdyR0Ekj5c2yjzSh
+   Q==;
+X-CSE-ConnectionGUID: ieJi2XeVTuS7s454dZQf0A==
+X-CSE-MsgGUID: AplYNwXuTM6ss4o4vgdXyA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6420054"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6420054"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 08:58:17 -0800
+X-CSE-ConnectionGUID: ReDZjmD6SbaeE54M2aVKpA==
+X-CSE-MsgGUID: kxvSwdZMSgmAx3CnFxFTeQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16991089"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by orviesa003.jf.intel.com with ESMTP; 15 Dec 2026 08:58:13 -0800
+Date: Wed, 16 Dec 2026 00:45:26 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Chao Gao <chao.gao@intel.com>
+Cc: x86@kernel.org, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
+	kvm@vger.kernel.org, yilun.xu@intel.com, xiaoyao.li@intel.com,
+	sohil.mehta@intel.com, adrian.hunter@intel.com,
+	kishen.maloor@intel.com, tony.lindgren@linux.intel.com,
+	peter.fang@intel.com, baolu.lu@linux.intel.com,
+	zhenzhong.duan@intel.com, artem.bityutskiy@linux.intel.com,
+	nik.borisov@suse.com
+Subject: Re: [PATCH v6 4/6] x86/virt/tdx: Don't enable any add-on feature
+ when DPAMT is on
+Message-ID: <ayFupvqZYLXwz3XE@yilunxu-OptiPlex-7050>
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-4-f6d8510fe498@linux.intel.com>
+ <ayE1xuBUUXGVYTTG@intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,91 +89,65 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:38:17 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayE1xuBUUXGVYTTG@intel.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: arm64: vgic-its: data race on vgic_its_base in
-  vgic_register_its_iodev()
---
+On Tue, Dec 15, 2026 at 08:42:46PM +0800, Chao Gao wrote:
+> On Wed, Dec 02, 2026 at 12:43:28PM +0800, Xu Yilun wrote:
+> >The TDX module uses PAMT to track some state for private pages. The
+> >memory for the extensions needs PAMT backing because the TDX module
+> >transitions it to private pages when accepting it.
+> >
+> >The Dynamic PAMT (DPAMT) feature allows saving memory by allocating
+> >4KB-level PAMT dynamically. The kernel must install DPAMT before adding
+> >any 4KB pages to the TDX module when DPAMT is enabled.
+> 
+> >Although the
+> >memory for the extensions is tens of megabytes and the kernel allocates
+> >it in a large chunk, the TDX module accepts it in the form of an HPA
+> >array, which specifies each page at 4KB granularity. Thus, the memory
+> >is subject to this requirement.
+> 
+> I think this part can be shorter. How about:
 
-commit 88d4d77702ec00186c148d96cb28ebf198d05a40
-Author: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+Yeah, in this phase I'd like to make the log shorter.
 
-KVM: arm64: selftests: Test ITS base address retry after a full MMIO bus
+> 
+>   The TDX module accepts the memory for the extensions as a list of
+>   4KB pages, so the kernel must install DPAMT for each of them.
 
-This commit adds a selftest in vgic_init.c that fills the MMIO bus with
-coalesced MMIO zones, verifies that setting the ITS base address fails with
--ENOSPC without retaining the failed address, and checks that retrying
-succeeds after freeing a zone.
+Good to me.
 
-> diff --git a/tools/testing/selftests/kvm/arm64/vgic_init.c b/tools/testin=
-g/selftests/kvm/arm64/vgic_init.c
-> index 5a30f3cb039be..9db51d6c870a3 100644
-> --- a/tools/testing/selftests/kvm/arm64/vgic_init.c
-> +++ b/tools/testing/selftests/kvm/arm64/vgic_init.c
-> @@ -774,6 +774,73 @@ static void test_v3_its_region(void)
-[ ... ]
-> +static void test_v3_its_region_retry(void)
-> +{
-[ ... ]
-> +	addr =3D ITS_RETRY_BASE;
-> +	ret =3D __kvm_device_attr_set(its_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
-> +				    KVM_VGIC_ITS_ADDR_TYPE, &addr);
-> +	TEST_ASSERT(ret && errno =3D=3D ENOSPC,
-> +		    "register ITS region on a full MMIO bus");
-> +
-> +	kvm_device_attr_get(its_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
-> +			    KVM_VGIC_ITS_ADDR_TYPE, &addr);
-> +	TEST_ASSERT(addr !=3D ITS_RETRY_BASE,
-> +		    "ITS base kept after a failed registration");
+> 
+> >However, TDX continues to struggle with large patchsets to enable new
+> >features. Doing DPAMT maintenance for this new type of memory further
+> >complicates the initial patchset. A parallel kernel change [1] gives
+> >users the option to switch DPAMT on/off, which simplifies the initial
+> >support for TDX module extensions (and other upcoming TDX features) by
+> >starting without DPAMT.
+> 
+> We don't need to mention "TDX continues to struggle with ...". I believe
+> it matters to Rick's DPAMT cmdline patch, not to this one. Just:
+> 
+>   Since DPAMT will be off by default [1], leave installing DPAMT for
+>   this memory as future work to keep the initial support for the
+>   extensions small.
 
-[Severity: Medium]
-In commit "KVM: arm64: vgic-its: Clear the ITS base address if registration
-fails", can clearing its->vgic_its_base on failure in
-vgic_register_its_iodev() race with concurrent ITS attribute accesses?
+Good to me.
 
-vgic_register_its_iodev() publishes its->vgic_its_base =3D addr before call=
-ing
-kvm_io_bus_register_dev() and rolls it back to VGIC_ADDR_UNDEF (-1) on
-failure while holding only kvm->slots_lock.  vgic_its_attr_regs_access()
-holds kvm->arch.config_lock without kvm->slots_lock and reads
-its->vgic_its_base twice across vgic_find_mmio_region():
+> 
+> >That said, don't worry about bisectability because the extensions can't
+> >be enabled yet until some subsequent kernel change enables a feature
+> >that uses them.
+> 
+> I don't see how this patch could break bisectability. I think this
+> paragraph can be dropped.
 
-CPU0                              CPU1
-vgic_register_its_iodev()
-  mutex_lock(&kvm->slots_lock)
-  its->vgic_its_base =3D addr
-  kvm_io_bus_register_dev()
-                                  vgic_its_attr_regs_access()
-                                    mutex_lock(&kvm->arch.config_lock)
-                                    IS_VGIC_ADDR_UNDEF(its->vgic_its_base)
-                                      /* sees addr, continues */
-                                    vgic_find_mmio_region()
-    /* fails with -ENOSPC */
-  its->vgic_its_base =3D VGIC_ADDR_UNDEF
-  mutex_unlock(&kvm->slots_lock)
-                                    addr =3D its->vgic_its_base + offset
-                                      /* computes offset - 1 */
-                                    ...
-                                      update_64bit_reg()  <-- negative shift
+No, Dave explicitly asked for the bisectability notes. I want to keep
+it.
 
-For a 64-bit register write such as GITS_CBASER or GITS_BASER + 8, passing
-(addr & 7) =3D=3D 7 and len =3D=3D 8 to update_64bit_reg() evaluates
-GENMASK_ULL(95, 32), triggering a shift-out-of-bounds (-32) and corrupting
-ITS register state (such as writing GITS_BASER1 into
-its->baser_device_table).
-
-While kvm_io_bus_register_dev() is in flight, unlocked vgic_its_get_attr()
-can also transiently return the failed address, and a concurrent
-vgic_its_set_attr() can spuriously fail with -EEXIST in
-vgic_check_iorange().
-
-Setting iodev->base_addr =3D addr directly, publishing
-its->vgic_its_base =3D addr only after kvm_io_bus_register_dev() succeeds,
-and synchronizing its->vgic_its_base accesses under kvm->arch.config_lock
-would avoid exposing the transient address.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-vgic-its-i=
-odev-rollback-v1-0-ebc0e005e306@gmail.com?part=3D2
+> 
+> Apart from the changelog nits,
+> 
+> Reviewed-by: Chao Gao <chao.gao@intel.com>
