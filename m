@@ -1,103 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353988;
-	b=FTtNGgjRS1GSCRL8F5fgjwTMeT0dCswT4gsKMdNxgOUUl4zPc4ditU8XKmFfOWQSm9hE
-	 z/HH7VMt1ok+KC/OYz/jJ0nXE5c9rdFb1DWGG/1r9S66p31+OrTh9Gi8fWqBjmNSODgB4
-	 /XTav2q12+xYHxDLHiBdHVlvExeqBG98MQVFobsUIMeFbfpTvA9MEwuYbxBHNrqR74wAg
-	 2jIqSJBsJ2DeHsjf9kmauTrPm4yyUUtKBGr3SM6RqgLm9NoywG/F4s0sw9q4eJuezgLyb
-	 izt5xfZNg+wknyuRQUH3q55lQDyjCdYXIEwfhWnxIllR6FqVUepT464QAiHdRnhjIOw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353988;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JX7DXv5jEXR6MHIowBMImRbrbMCdEQT7T86zHInxoOw=;
-	b=yTMYUM9+SoxjOQ7JFV4NWJyQjiclznm9Bb4LlASWTmur2c2y6rCxOE45G0pH88I8dRIP
-	 kvCOZYJ6rOffsyZcT2JzcjEx1hiFgxKIUzNkEBcmOxUc6VLDvx1bS+Th0xm435XIxV6R3
-	 nXaOdKH6iJQ/Xoo3/HCh1bUNKaWXVDWUi9EDjFVb2rheleKH3I/BzC+hNjs6sSOzpScSg
-	 ghvvd3V5mZOQeudYhj2vVF0bli5LjL+eoRZTfueq7ZDiatxpm+rooVCiDtP2sXhjDiKrU
-	 UwJbHpyEoU9Qk9lnq7znINPyeanCLB3OBOVla1IYuteiZj0O7Sm/kzwYLkF+TnZm7hQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eJ4YMbt+;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797354644;
+	b=2Oxr4uFqKDtwDh7f/HuzPh7phc+6EkNvIM8nxQ+YHgGQLLfRAbbwNixT2wMvNyuxnvQw
+	 2CSzWbQUnpRrcbQIeX0Ogfa+kK4cZr7urMbYA46aIuo4g5a0Y5ynHpCuyZHWsXKH2vW9z
+	 xU3l3FzXT7Wq20QxqSedFOQaBRw6Fs5jKyDBbsA2BdjkfNr+6jrbLmD3T1ahSUAoTehGb
+	 GH0Xp2H22/r+Jam1srhjop0R08pQsH4NebCZ3qnsKM+CUh0PHXx+qpgN6BkeaD0j25skW
+	 8xlifGmkGhCQXQx8elwq2aA1lyYXXUSFagzPG3pITbLvOF1SSC91UNOX65j7dOgSfVA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354644;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
+	 To:Cc:References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID;
+	bh=EKb+T6GSpqgxy2ChxOiPTa0GsiSyrCnjDE7PtRsh8n4=;
+	b=gCIm5bcFxbQtTczliVrmQJYKSX/yoVvd6y8wslT1PcZ8qSukk/J4nnxsTk7mxNlUcjDK
+	 vAbcAbAfPqr1yZvI6MatmdD7krwGlcWMV1JfBxWEs9vI1IqQaCEihw1uqcxhDHS/GjuG4
+	 w4YcRTkt0eSkMJakkCEXkllnJFfj5DqNP5NTG2iFxMi8pGjSPi19zEhtvupOopfFGWYC7
+	 G2c4AC4Rt7EarSUFpwFH+UliEF5m2/M1Lb5rx30eA10kPEOOj3KpR/DmcxGiuFJOr1d7S
+	 kyA3dOxxN0n6/Wu8jrIGLTCOVbZatCfHijnvphEPCV9m4Qk9t5Atr0U9gUYWlIuwfSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oracle.com;
+	spf=pass smtp.mailfrom=oracle.com;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=VQ70L8yp;
+	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=l3TJD8hM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.165.32
+Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323D0606A31F
-	for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 16:59:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 323D0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDC7606A31D
+	for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 17:10:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDC7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eJ4YMbt+
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-389abda70cbso1588557eec.0
-        for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 08:59:47 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=VQ70L8yp;
+	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=l3TJD8hM
+Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFCxObb2175600;
+	Tue, 15 Dec 2026 17:10:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	corp-2026-11-19; bh=EKb+T6GSpqgxy2ChxOiPTa0GsiSyrCnjDE7PtRsh8n4=; b=
+	VQ70L8ypnEzCT2/whQ2WaHv4cF043hJPAPuO1LdgUI8SjlP1AnWr5J0aRfpEupTP
+	W6l4teNyTZqwlSKUAT4Msqy7SpbbowEtJmNw0LHwKCaDhjxWUZIvUWL1OmQcQWVf
+	KbwtHB76r5R5eYRqRrs8ogmX5tsp7CM+QzwtQNiBf8l80UiPcYlbBswnzX+5U9VP
+	KSaWGSLaKGuK8zHWNHDWE2Yx9a4vc9w6k7PjgAoavaavH4sgmfubzC5TF4GYH+Q7
+	RDSrRD9G16QLGETQ1c7KJR/zNB5cTmi3R2l+CrzuQwKbmui++1AgauEPM8YqOjdI
+	SCqyUa7xHLtePLIOG/B3Nw==
+Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jgyh54c72-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 17:10:16 +0000 (GMT)
+Received: from pps.filterd (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFGwo2J3473420;
+	Tue, 15 Dec 2026 17:10:16 GMT
+Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11011046.outbound.protection.outlook.com [40.93.194.46])
+	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jk911j7g6-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
+	Tue, 15 Dec 2026 17:10:16 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=l/uQJT3cgS+rYi5ohmHox0geXuJzKd7HSVUqV63shK7mvOW1zAgt6PL8I031n9hYoeteXKgLr/cf17XbGKdCJPAfdde2a1jhx6irKLwVr/JFw/2OXcTorpI+Ea9vtgXOnKlBNFVliTt90FUZGIVUR6xwRWRA6jVT/vrfqSlHpq0hFZRgWkq5JYWYivZZVIWVNVMBfuwq+K/+A5gshdHKUd5bkRQNt3IjNn+0i3sLMGoW98d14mvMpesK+OBesL/Qmx7wQQHJR3OHQSqPgo8TR03x7XXoQZh/Ec0KlaUDP3lWPaIBpyTbUG8Wn5hpsh+y1ylmLIKTVealGW34ywiT0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=EKb+T6GSpqgxy2ChxOiPTa0GsiSyrCnjDE7PtRsh8n4=;
+ b=q+hWoMpcvHApxUFLVuNKEXbw7joBwNZR2ENPc1hfm451Xc3epwDWHl6LEbcP6UT9+WmojQb1V3QMfG4SiIo0QuQBPgENSfrXwn0Wlaic1Jd+oHNDtbai8KYRFosJkiNNrPll0fwOPtUR30ZRpr0E55KWHyf710Qs6owUnBpR46UWDc8j2qnkZqbiADWluQSvbf/Dsng8LB5178snuXPxvVy2uLdCa8eCQ+74YUpwaLdKchBh/HTm2XjGXhDNoy0ekkqEpoct4EFEl2O8CcRUVzjwLDBb8/Axy7HFvYWpKOeLhEZku5E6aorza4ACkUqZ1UbmYzSrhGpO3+tf2o6/DA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797353987; x=1797958787; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JX7DXv5jEXR6MHIowBMImRbrbMCdEQT7T86zHInxoOw=;
-        b=eJ4YMbt+yZD7aI7HjFXHHK/QZUo+Nfay/cor1iU+Bwr/mZoH2XXfjOQtSpRe78Ovr/
-         gVGp+8UfOtqkJHXRmEFdwWLQmqXllssuam1sqHBzwhRWlJNSvqAh3V0RxEbHBCymdskd
-         7j05r5yC5mezSh5t6wiEXNUZeKHiwtJZay7UreZaIy1aFEORHr90t54/j+iX3QVYZAgI
-         DcM2vXuqVXxOUP2v1a1WV+LOXKF6TovLuKIZhAsc7wMWvc0BbJIm6GHYZvZLs0aBs7c3
-         EoYpChFDPf62OGl6hOQGL0ZhyapCWBc1WroY2htMrdwDW2p5bCB8PHtAd7tUhoMf0ere
-         gNXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797353987; x=1797958787;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JX7DXv5jEXR6MHIowBMImRbrbMCdEQT7T86zHInxoOw=;
-        b=GMQLj0Y2YCFp23N1urS74ywuxgeK4D41YXlsdSW0pn+kL4x2pz53WEIXK8F4G5Tfl1
-         w+zGw7czBAJ0R8+qkTuuk2fhpdB3dnHHVnSTWu05tGHRzWkIWiothwu7Yl3QtejeCRPj
-         UNqobrvbTCXICEcoWo30pl9khD20aSR2is92xnpEmJ442sMdFkLO296qPXTIyEfQsg4V
-         0FTYmUsIM6QBKY/4JE0OHHzd7CWb43yA4PPPgxVlw9BRmH0xql6c15i/YTinEjP1+CKo
-         h7LfnznftVRKLD8i6tidRxhRlEKjn+n3XMl7kR7k3/mqs5+8GehlGubpqJuTE5aSPCs9
-         RXdw==
-X-Forwarded-Encrypted: i=1; AL+hErGzq40sys58oYaOZItsvwn4mfktoijAxlGx5L5YaBL3/inCWTAJrmKA58lc/ZJYtLVKeAQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHBWcjqfNFVqZoO6g7bvAmrcUqibJahbnTdXTyfKzXZHLHTlkD4
-	BBf6Oujlnv73r3OMc8z6jf1RYqzT7Cr9jazKSy8O07zn0ox3C47+eLiK
-X-Gm-Gg: AZFdTZf4jyER/iyh4vnxzFHP1wlnOtEsZAvYAlo+FL0uoDVPMI7YZ1uCW/Jl+ryslva
-	124M4hYGyLrWvbiDvTm+bKPMNxlTlv/QlEYoKYD01TSifYD3oXUu6GIXPC02k3OUyfin9Lvotfh
-	DgXx4P9fq8S6PD5rtf6tKwM78X4ejsQKnem53H18ujGq+BAGZgEVusUkomY/+3gLcNOeVbkzbDP
-	iZOFsR41G2RXsASC4FjX+t5UWW/9lCz33vKd2q/UDOQ+Bm9dikWA8yC22h53fLqGXt4Ui8qlqTE
-	xcj1hqsbi+MoGl2NAC80Bj6BVQylZyRiHpVVOEngziiMQyJDiNRdf2nyY/Jymq7X5SIReuGpyQ8
-	BrcN1rAj96vTVSbKpFlWrShv13tzfQy0t2dhGqtCUl/zfo/7Dh/HIfTyzfPTtz7Ga3n4oAKQXNN
-	WFMyquk5rzchj1Q9np7h4vnwTGI/mbO9ujMSohpMVNWW/0Y+OxcMIe6Xdtumdsd/0YINcqn10u4
-	k4sFPADLZ8IUsvywMwlbbp1fXNLHfCFjvh483mNaEL+fcTcIs55p5wIJ+IAIdsu4uB+HVyCK37f
-	fHSZopnIX4NCf1pFgsG+mNR62RaIlsedewjWaM/AA2IEWTZo00xT2Jxj1NBcN8RAbN9ym1fIN58
-	8DYDO5UIN8+yhtQb8mn65Pq8=
-X-Received: by 2002:a05:7300:8c14:b0:38a:654:a30d with SMTP id 5a478bee46e88-38a40a8cd38mr3312736eec.6.1797353986181;
-        Tue, 15 Dec 2026 08:59:46 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm6028412eec.1.2026.12.15.08.59.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:59:45 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: linuxppc-dev@lists.ozlabs.org,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	Alexander Graf <agraf@suse.de>,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	co+4b8e7267f77ad4b4@bugs.sh,
-	stable@vger.kernel.org
-Subject: [PATCH] KVM: PPC: Book3S PR: Fix off-by-one SLB index bounds checks
-Date: Tue, 15 Dec 2026 08:57:32 -0800
-Message-ID: <20261215165729.2509040-4-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=EKb+T6GSpqgxy2ChxOiPTa0GsiSyrCnjDE7PtRsh8n4=;
+ b=l3TJD8hMspXytjm8kQP/aJZroCePjriyiOAsUaldSiJhThqd3MRXQOUdilC451zTIj/lSsVJjDdATYko3nEDMGRl0WVh922Mshrlo6aS7zTw3WUgKqGzjA1sSxT6HLwQ7aKMKvbE0fbCdngPIOH8a8bpB3RCb058wHonMVNywOE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oracle.com;
+Received: from CH3PR10MB7329.namprd10.prod.outlook.com (2603:10b6:610:12c::16)
+ by CY5PR10MB6048.namprd10.prod.outlook.com (2603:10b6:930:3b::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 17:10:12 +0000
+Received: from CH3PR10MB7329.namprd10.prod.outlook.com
+ ([fe80::c2a4:fdda:f0c2:6f71]) by CH3PR10MB7329.namprd10.prod.outlook.com
+ ([fe80::c2a4:fdda:f0c2:6f71%4]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
+ 17:10:12 +0000
+Message-ID: <f84ce5df-918d-4c96-a12e-9dcdbf67c800@oracle.com>
+Date: Tue, 15 Dec 2026 18:10:08 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC 0/1] Poisoned memory remapping may corrupt an outstanding
+ I/O
+To: "Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
+        =?UTF-8?Q?Philippe_Mathieu-Daud=C3=A9?= <philmd@oss.qualcomm.com>,
+        "pbonzini@redhat.com" <pbonzini@redhat.com>,
+        "richard.henderson@linaro.org" <richard.henderson@linaro.org>,
+        "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+        "qemu-devel@nongnu.org" <qemu-devel@nongnu.org>
+Cc: "david@redhat.com" <david@redhat.com>,
+        "peterx@redhat.com" <peterx@redhat.com>,
+        Eric Auger <eric.auger@redhat.com>,
+        Peter Maydell <peter.maydell@linaro.org>,
+        =?UTF-8?Q?C=C3=A9dric_Le_Goater?=
+ <clg@kaod.org>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang <jasowangio@gmail.com>,
+        Pierrick Bouvier <pierrick.bouvier@linaro.org>
+References: <20261212215858.608765-1-william.roche@oracle.com>
+ <856eef30-917e-4b75-8f76-f5871f2bc4de@oss.qualcomm.com>
+ <DM6PR11MB4010E8AC96D9DBB1D9BD87FC925F2@DM6PR11MB4010.namprd11.prod.outlook.com>
+From: William Roche <william.roche@oracle.com>
+Content-Language: en-US
+In-Reply-To: <DM6PR11MB4010E8AC96D9DBB1D9BD87FC925F2@DM6PR11MB4010.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: PA7P264CA0277.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:102:373::9) To CH3PR10MB7329.namprd10.prod.outlook.com
+ (2603:10b6:610:12c::16)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -107,65 +144,314 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR10MB7329:EE_|CY5PR10MB6048:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0d5dae09-d529-476f-7b4b-08df5ace47bd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|22082099003|18002099003|261028144727099003|10067099003|261009223027099003|261022105027099003|261022115727099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|6133799003|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	3vBb7mRbk/c8WjNb30ljjYjct6KcHh/4T+tALsI6Ub7PvRfT4RjcH3rNCFXcDFgULjAGf+tVLVPDh7gg2gle4vqQJv/YR6wpMlpaQXqtvAbzQ6LC5ZNHWdjp4xFC/oAa3evOVmw13Uy1OfTMEoYMEKGztuuFSNqqiufcUIGJdxqdTGjx0e1cHbzFoYoOLwzt9/c1gqxU51BlK6WFE9UIew3H2PHI598swdvJb4oO/+8vhqXmumF2Z4LSjLWAwnWfPPgWcA5qp7ZpwvdGCmh3SwLMYEv60jvkVg7GTSVWMi+Sux5m9HMIiQm6I0QbXwjpfNohMxDp+vRU3xtpNQlIlabZlWw2g+4jJ88VkBFmgBkLJLcAkyZVQm4U8ioEj4aucukEegxLCtmI2y0aTzajCPcmbsDWDPeF+A9u8FkzoiXwYZQLhsbm5MylBvE3ty/ia8sTC8D5l8WPK/2+jURIoNbXaoMCv/jidc6dt5Z+sRlvm+UHqS79Opqv+QyhP0HLHL55wuVB15Acat7yaMAnipj/ffaU1Dk4aW9UxTI0lkHD9LEIE9KlI4ViSqYIMQOvSPVeoAwTV4ZWWRbHPWmpQUf7JRrS+nTYLzD/o/1kkdK2EQSTqI99H8qw0FkMhZkR
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR10MB7329.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(22082099003)(18002099003)(261028144727099003)(10067099003)(261009223027099003)(261022105027099003)(261022115727099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(6133799003)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?b0hnVVI4dHRwSUoyTUxtWkFEYmxmbFIvWDlVOEh5QlZ0UURDSVpHV3M5T3BI?=
+ =?utf-8?B?OEl4aXBaVERma0hNQ0dCN091bnJxODZEYTRkL3FaTjZkVjRKbUI5TTQrd1NW?=
+ =?utf-8?B?US8reWFmTGJIMzI5UHFPeTNrWWkxMmI1YU5RUmQ2ZHhkUUtsRG1yODcrb3Jz?=
+ =?utf-8?B?M0I0OTFsdTZtOXRZbG1DTUdZYTBlM0lJMmZrS3ZOWmVRbmZqSzFaMk1SY2gw?=
+ =?utf-8?B?THJGeEE3QU5vbkFSWXR3WERneUdkLzhEQjJnVGsrZk1KVVF1MWcwQmp1Slg2?=
+ =?utf-8?B?bVJ3bERaVkxwZ25ONERNYTVFZ2ZUVkM2TnV0UWE4YVd1MTRTN3plcmV3Tzgx?=
+ =?utf-8?B?WnlveUx5aC94VGl2SnB0bWlYZk9uL0s4UVRMQUdLSDRxekp5cDlOMlBWR1B4?=
+ =?utf-8?B?L0JVaXNQZ2lqSlBIRGJFUDZ3REp3bHZqVWhsc1BnQ05oS04rZGpxL2VWTHU2?=
+ =?utf-8?B?d2pHZ29rU3VaeFpyV0MwT3VVc0czUVk0b3VYaVM3ZUwxYkczbU1RTWxXWThw?=
+ =?utf-8?B?UDRkSlE4cFd6VGh5aVRaWER6bVBNTXVqZU9ndnRvVFZDY3lkNXNva0pwYWNz?=
+ =?utf-8?B?c3RRUmlKYS9ZbXBnQU1sdDFQZWJxbjNxYU5hOWs3a1BBYnJybW9jZDcyV0Fr?=
+ =?utf-8?B?K0lJRHRqTXg2c09YcmVXSjN0S1lLZTNPZFhNQ3llQWFvdnoxdjVkdXRUNTJl?=
+ =?utf-8?B?ZmdyeGswRDFBOHFIZzhPTy9QYkRZMEpaZU5IVWlnejJ4MHVqVE5jQWhCOGI4?=
+ =?utf-8?B?c3FWekFuNXJwRFNuY1Z5SCttTzIraVM1d0ZIbGhBRnpMbk04S2szYkYzWmgv?=
+ =?utf-8?B?K3RnM1U3Y3BUeXl0bURHQlVMQUhyQytEa2tGN2o2YnJlSGlTSndBbkc4NHZz?=
+ =?utf-8?B?dTkyS2ZsbGNxUm52KzhEVG03eUQ3QkFObzUwVVRuYWcrTWZkZkxnS21NNzUy?=
+ =?utf-8?B?Q0liSEs4d1B5OFNnS0RoZ3JWQXlCT0wxMVo4OG9ySmpvWHloVlZObHRVZklx?=
+ =?utf-8?B?bU9jZUdLeHZpK2JwbFQyWTM1V244VEc1ZVg1T3JZM1l2Q3BRY1ltcmhYYXps?=
+ =?utf-8?B?RVZZQzRINkoyNmVMVDFWYkVERWNGZ0picjViSU00aWRLSzdyeEY5Y0xKWVVD?=
+ =?utf-8?B?aG9CbnJnUTQxcy84R0Fib2FvUWVXbFUvKzRZZDV2cU1LcWxyQkZxTWYzeG5Z?=
+ =?utf-8?B?b1BsdmJxNXdxQWhhMWx4MXppUWJDMG9mL2JEd3JHNTI5b2xDWGlYenprUUVX?=
+ =?utf-8?B?RTd2d2I5YytzMCtaazMvRkNrZG9RUk1GQjBlZ3M2N1BQOUhTb3FRbzExU3ds?=
+ =?utf-8?B?Ni9OM2s4aDk4SDkrMC85V2ltM3Z4OE84OE1naW9Dd1hCV1M3REdPWFZJM3pj?=
+ =?utf-8?B?bmFoMEtTamUxdHhKbFZUSS9ZNjBmTnFSd0dNR3M1RGt1R21NVVY4VkQzZzJ4?=
+ =?utf-8?B?ckppSlFUVTgrYlRTUk5wUVJ3SkpzWEFwdy9oWndNQ1I3NEY2R3dudkJpdW8r?=
+ =?utf-8?B?b1dEK2crUmtlRC9qWmlBNGdCNStlZTdocVFDKzgyTUJMR29BVmljN2g2TVRS?=
+ =?utf-8?B?aEFnbFVGQmRGNndzS1FoYUs2V2hlZVd3U3ZBazh0UmtDZXg1SSs3YzJhMFRW?=
+ =?utf-8?B?VWM2Y3pDMEJkNUkvaFhNVU9LMTNuMm1vMVRtbzEzU1RFZkNka3hZcTdvaVRp?=
+ =?utf-8?B?THcyOU9wQ056S1Nmd0ZGQkErRlFiVW5VR2xIeWxZWXRQNHRsc2IzM3NlTEZz?=
+ =?utf-8?B?V3hKVWQ3cUVib2VxcmxLWStqWGVYWVJmSTJNVXd0bWl4cjJja3d2YmJrYnJ0?=
+ =?utf-8?B?STB1cCtZV1o1WFVqaFhwckh5czJydWY4UHdYd016azlYcTNOTTBTdVpiUnls?=
+ =?utf-8?B?S2pVdm9GOE9idG1FbUtYUWxTTXJtdjNQRlRHYkswQVJGaEV3OERIbW5Ma2tX?=
+ =?utf-8?B?ODJDWExvQXppM094ZEc0RTBVZjZHaDV1YlV5eThXbkViNjRIbkFBUnFlNW5M?=
+ =?utf-8?B?ZGxLK0VabFZyS3pRaGN6ZTVqNWlUbXV4Q3lrM3BkN1ViaFJ3eWdobVZIQ3pC?=
+ =?utf-8?B?ZmRyZW5URHkzYzRxVkVqNkJvMHZnTlZEcEdtZlIxbjJ5S1ZRa0VHWkVDemtU?=
+ =?utf-8?B?TjFFalhGdkQ3dEJpNzNQRzFnNm9TOTJzb29CTWxvVHM2cklqdjlVUzdjWHVV?=
+ =?utf-8?B?NTBCemZSTSsyWHNXc2lCZmtHM3JSVVM4ZVlQN1JsTVVNRzNleVhnTVpScTZM?=
+ =?utf-8?B?OHlHVENKN1ZBSGkxOU1ROGtsdUpycWRTUWw5djY5K2swOHNiVzMwU0dPM3VX?=
+ =?utf-8?B?WkM3WjhES2tKMlJ3c3ppOUxqYnFiVE9CczhFdVhJYWhmNllpUmgvdz09?=
+X-Exchange-RoutingPolicyChecked:
+	h5EDvu+x1gxavB/Ez6XmnAz3haszJwjhwEC6SWmqQgxgRU1p7ht/FeqA+6BHpbxK8r6sgMHeoa9ozKCKZVk64uwfT/LYQCvdrlZAPYZXy+TrU6vNVnRgy5GptfjxoslpIkSKeU+QqBAe5XEoPMfU0R1lEuRNKnK7UiwGv+mw4HtzmC7ef5OdtJSNz872+xzpBpnA30hCKutUqNQfc01em+RclXvUbc9Z3Rsnd4q49nxBfqk8kScADQb1orEqDUFawa5jEe0rObqj7K4nHGhzgLfHtPAs1mNO92oa8oLp7nb34+xTWShj+VRpvn/IVcA+0iS/NPUt+UPCTAfPEM6gOg==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	gSEA7bQkKFseMZy3fLyMIaVt1H1yIhD9n6+kIIbPSQpO/3vN3XIZZXoykKLibLrXwRGxFp4uReUOl53GYZEdPCgFfs/zkCLBdCJ7boKb61DwlsjtWzgEI5SeWA5HO9hfdG/1kXdDgzbFy8BN76jrNUuhmj/d9zlN+KUaNQMtVqekqBjktPhSCe4XCp++2+/fagmpetZksXGa7aO9EO36LysDcAsWtVoa5yW9bpDT7PzZlyrgNEk7ANs3Rc2yBR86oATdSByFD7g9rdG5VdvRLqqCequtfQkCZYiyCY85MAWrFCh8UX1y9eIPxhNRh2FpdOwQbZpXOb6fDxkFYbrlV5hzjG1DHILaugtYlnmUymiwYVWofIO/Rn/iPGeymjUhd+JEhdFak2ZJxnr/D/ndJezljSVXnOEa4NEd3mGdnrm7dfaaVEyVlJePfCBGEHpCO3AMkU1C6QqEL86w2/mA2RgUrdTBM5cxsgB6oDDLQxY/Ei7hpDxeuCLMkdukBKuwVKfFnqGBa14TYRgYG4FTDwuYxxeTlHM3gKeoTDNgtjTe3A9J4Axu/BlZFr8uar4W0MzeN9Ja4WGvgX+QJe5h/h8BPRjc+0VTiJfcNiD9sVY=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0d5dae09-d529-476f-7b4b-08df5ace47bd
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR10MB7329.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:10:12.5499
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2nsgdeXswKnrN4fP/CFVWrK0vLtzMBwUoeRdcmfBzecnNLGMBL8l/tDMeomyOeB4BFGhirI7YkoDZJGXAdi09lIwwU7VJP+0TUW6A3OhV6Y=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR10MB6048
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
+ phishscore=0 malwarescore=0 mlxlogscore=999 spamscore=0 lowpriorityscore=0
+ mlxscore=0 suspectscore=0 adultscore=0 classifier=spam adjust=0 reason=mlx
+ scancount=1 engine=8.22.0-2612040000 definitions=main-2612150068
+X-Proofpoint-GUID: bBO2Mb5gAfZyqKdnnEo2rdUJkz_XHAGg
+X-Authority-Analysis: v=2.4 cv=RMsmjIi+ c=1 sm=1 tr=0 ts=6b217478 b=1 cx=c_pps
+ a=WeWmnZmh0fydH62SvGsd2A==:117 a=WeWmnZmh0fydH62SvGsd2A==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=jiCTI4zE5U7BLdzWsZGv:22 a=EIcjfB9IiI4px24ztqRk:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=yPCof4ZbAAAA:8 a=20KFwNOVAAAA:8 a=Gq5a02R06grA3pAPkqMA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=WmVTiCyuxqgg3mnwYu6p:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2OCBTYWx0ZWRfX0SDih0NedUmP
+ N9rFVkARZDxzOeyONm0oSi+W782kCfylRaYtcvC21sz6qY/ldfxl6Ku2z2rfN9b5jt0Ms0iMsnN
+ UApGvju4VnTk8y7lO5mNroCHCr7exj9DyKyoZ/8+4dr9Ey7WhbXE
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2OCBTYWx0ZWRfX/2OmT2jLtVTX
+ BV7ScPjT7xFq52PzyFct912lchZoIifhpa/krirVf42nemhva0/cSANvyQGMytQagFl5/N7c1Jk
+ ew9xrOCol0eiMuIJcbNS2ORkUammmWjQk2C6OtRLAhi22h0eKX7GkWTnJaGystUpSA1aaGTaRVY
+ q+ibCWxlhcRbjPCep6IjefF/c2s5cpTnvpTYGoDDY9C/h3FvszzVvJn8pceSz6MLRAfqfxVM8VA
+ hKBPaw+I/xTdnud/yZdTnedlfGieZ0zQb0HnGO79TV/+nabdwgI0R791zfgoUXiyHSbMaV5dMVA
+ Y12Rt0XZ2bhfJ1gS5BQnVHNTA3Pd7WR3ec91CsoMyk17fQSbpuG8C0ye5+IG97oc/xgUPXrtkPi
+ 9DbjdLctr2hNPrrL8lFWNxhXOLpzrw==
+X-Proofpoint-ORIG-GUID: bBO2Mb5gAfZyqKdnnEo2rdUJkz_XHAGg
 
-kvmppc_core_vcpu_create_pr() sets vcpu->arch.slb_nr to 64 while
-vcpu->arch.slb[] has 64 entries, but kvmppc_mmu_book3s_64_slbmte(),
-kvmppc_mmu_book3s_64_slbmfee(), and kvmppc_mmu_book3s_64_slbmfev() check
-slb_nr with '>' instead of '>='.
+Thank you very much Duan and Philippe for looking at my description of 
+the problem.
 
-With slb_nr == 64, vcpu->arch.slb[64] indexes one element past slb[],
-overlapping slb_max, slb_nr, and the start of vcpu->arch.mmu in struct
-kvm_vcpu_arch. A supervisor-mode guest executing slbmfee or slbmfev with
-RB = 64 reads the host mmu.slbmfee or mmu.slbmfev function pointer into
-a guest GPR, while guest slbmte or KVM_SET_SREGS with index 64
-overwrites those fields.
+On 12/15/26 09:05, Duan, Zhenzhong wrote:
+>>From: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+>>Subject: Re: [RFC 0/1] Poisoned memory remapping may corrupt an outstanding
+>>I/O
+>>
+>>Hi William,
+>>
+>>On 12/12/26 22:58, âWilliam Roche wrote:
+>>> From: William Roche <william.roche@oracle.com>
+>>>
+>>> Hello,
+>>>
+>>> I think I have identified a possible corruption bug on the VM reset
+>>> phase when the VM has a poisoned memory page, and I would like to have
+>>> your feedback about it:
+>>>
+>>> When the VM memory is impacted by a hardware memory error, Qemu tracks
+>>> the poison locations, and is able to replace them with a clean memory
+>>> page on "VM reset". In other words, if the VM is rebooted, the
+>>> poisoned locations are replaced with new pages, calling
+>>> kvm_unpoison_all(), so that the VM can run with its full capacity
+>>> after the reboot.
+>>>
+>>> The sequence is currently:
+>>>   main_loop_should_exit()
+>>>      pause_all_vcpus()
+>>>      qemu_system_reset(reason)
+>>>          pc_machine_reset()
+>>>              qemu_devices_reset(reason)
+>>>                  kvm_unpoison_all()
+>>>                      qemu_ram_remap() for each poison entry
+>>> 				[Discards/replaces the affected memory]
+>>>                  resettable_cold_reset_fn(sysbus)
+>>>                      device-tree reset traversal
+>>>                          virtio_pci_reset()
+>>>                              virtio_bus_reset()
+>>>                                  virtio_reset()
+>>>                                      virtio_set_status(vdev, 0)
+>>> 					[backend stop]
+>>>
+>>> For vhost-scsi, that backend stop path is:
+>>>    vhost_scsi_set_status()
+>>>          vhost_scsi_stop()
+>>>              vhost_scsi_clear_endpoint()
+>>>                  VHOST_SCSI_CLEAR_ENDPOINT ioctl
+>>> 			[Kernel disconnects the endpoint
+>>> 			 and drains outstanding I/O]
+>>>              vhost_scsi_common_stop()
+>>>                  vhost_dev_stop()
+>>>
+>>> For kernel vhost-net backed by TAP, it is:
+>>>    virtio_net_set_status()
+>>>          virtio_net_vhost_status()
+>>>              vhost_net_stop()
+>>>                  vhost_net_stop_one() for each queue pair
+>>>                      vhost_net_set_backend(fd = -1) for each queue
+>>>                          VHOST_NET_SET_BACKEND ioctl
+>>> 				[Kernel detaches and synchronizes
+>>> 				 backend I/O]
+>>>                      vhost_dev_stop()
+>>>
+>>> As we can see, Qemu starts to pause all vcpus, so that the system is
+>>> "suspended" while we replace the memory.
+>>> But Some IO subsystems can continue to perform IOs even when the vCPUs
+>>> are suspended.
+>>> This would be the case for example with vhost_scsi and vhost_net or
+>>> VFIO.
+>>>
+>>> But we can notice an ordering issue: the devices reset callback is
+>>> executed ater the kvm_unpoison_all() call.
+>>
+>>I haven't looked at the patch, but this description reminded me a similar
+>>issue Eric fixed wrt reset ordering rules in general:
+>>https://lore.kernel.org/qemu-devel/20250218182737.76722-6-
+>>eric.auger@redhat.com/
+>>Committed as e39e3f8b8dea (with symptoms description). It seems a related
+>>precedent. Widening Cc list to developers involved with Eric series.
+>>
+>>> A pending IO operation, referencing a memory area could still be
+>>> performed after the poisoned memory is fixed/replaced/remapped.
+>>> So imagine the case where this pending IO would take data from the
+>>> poisoned page location:
+>>> 	- Before the remapping, this IO would fail (the failure
+>>> 	  condition depends on the hardware/software stack used),
+>>> 	- but after the remapping, the IO could be reading data from the
+>>> 	  clean page replacing the poisoned one.
+>>> 	  Getting its data from a valid blank page,
+>>> 	  and leading to an IO corruption !
+>>
+>>Note while looking at RAMBlockNotifier ("system/ramlist.h"), no callback
+>>for remap exist so we can not notify it... Can it be an issue with VFIO
+>>IOMMU after a reset/remap, CPU would use a new page but DMA still access
+>>the poisoned one?
+> 
+> I think this is not worse, at least we don't lead to IO corruption with
+> VFIO. But yes, we do stick with the poisoned page in VFIO.
 
-Reject slb_nr >= vcpu->arch.slb_nr in all three helpers.
 
-This change was developed with assistance from an LLM.
+VFIO avoids the corruption on poisoned page, but the situation you 
+describe looks a lot like a separate bug:
+If the backing page changes while that DMA mapping survives, CPU
+accesses can reach the replacement page while the device’s IOVA still
+targets the old page...
+In other words, after a memory error (that led to a VM crash, for 
+example), the VFIO device memory access may be inconsistent after the 
+reboot.   Isn't it ?
 
-Fixes: e71b2a39afff ("Add book3s_64 guest MMU")
-Reported-by: <co+4b8e7267f77ad4b4@bugs.sh>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-Cc: stable@vger.kernel.org
----
- arch/powerpc/kvm/book3s_64_mmu.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/powerpc/kvm/book3s_64_mmu.c b/arch/powerpc/kvm/book3s_64_mmu.c
-index 61290282fd9e..b897064a0cb4 100644
---- a/arch/powerpc/kvm/book3s_64_mmu.c
-+++ b/arch/powerpc/kvm/book3s_64_mmu.c
-@@ -372,7 +372,7 @@ static void kvmppc_mmu_book3s_64_slbmte(struct kvm_vcpu *vcpu, u64 rs, u64 rb)
- 	esid_1t = GET_ESID_1T(rb);
- 	slb_nr = rb & 0xfff;
- 
--	if (slb_nr > vcpu->arch.slb_nr)
-+	if (slb_nr >= vcpu->arch.slb_nr)
- 		return;
- 
- 	slbe = &vcpu->arch.slb[slb_nr];
-@@ -426,7 +426,7 @@ static u64 kvmppc_mmu_book3s_64_slbmfee(struct kvm_vcpu *vcpu, u64 slb_nr)
- {
- 	struct kvmppc_slb *slbe;
- 
--	if (slb_nr > vcpu->arch.slb_nr)
-+	if (slb_nr >= vcpu->arch.slb_nr)
- 		return 0;
- 
- 	slbe = &vcpu->arch.slb[slb_nr];
-@@ -438,7 +438,7 @@ static u64 kvmppc_mmu_book3s_64_slbmfev(struct kvm_vcpu *vcpu, u64 slb_nr)
- {
- 	struct kvmppc_slb *slbe;
- 
--	if (slb_nr > vcpu->arch.slb_nr)
-+	if (slb_nr >= vcpu->arch.slb_nr)
- 		return 0;
- 
- 	slbe = &vcpu->arch.slb[slb_nr];
+>>> Note that I haven't been able to create a test case showing a
+>>> corruption with this possible race condition.
+>>>
+>>>
+>>> The reset callback of a device stops, drains and reinitializes the
+>>> device.
+>>>
+>>> So I'm suggesting to force a drain and flush of the block I/Os before
+>>> the page remapping only in the case where a poisoned page needs to be
+>>> replaced. And the reinitialization, loader and ROM restoration
+>>> continue to be performed after the memory replacement.
+> 
+> kvm_unpoison_all() is called in 'hold' phase, not clear if it's possible
+> to move outstanding DMA cancelling of those devices to 'enter' phase,
+> just like we moving vIOMMU reset to 'exit' phase. Not all devices need
+> to be moved, only those which can do DMA in parallel with reset.
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
--- 
-2.56.1
+As far as I understand it, a guest vIOMMU can change the situation, and 
+a reset or subsequent guest reconfiguration could cause real DMA unmap 
+and map operations for a memory range. A fresh map could pin the 
+replacement backing, if the replacement has already been done.  But does 
+it already work that way ?
 
+I found the corruption problem with vhost_scsi and vhost_net where the 
+VFIO DMA associated pinned page issue described above is not the same. 
+Here the CPUs see the appropriate pages for both VM access from the vCPU 
+and the virtio device. (So the inconsistency doesn't exist)
+
+But the difficulty is still the same for VFIO and vhost_scsi or 
+vhost_net: We have to drain and flush the pending I/Os, (quiece DMA, DMA 
+mapping removal) before the memory replacement, and we have to reset the 
+devices *after* the replacement, with their possible memory 
+initialization, pining of the NEW memory, new mapping installation, and 
+finally DMA is allowed again.
+  . A preparation step before the memory replacement,
+  . and a new initialization after the memory replacement.
+
+
+You are suggesting to create a DMA cancelling into the 'enter' phase, so 
+I guess that this step would be a drain/flush/cancel of the pending 
+I/Os, then a DMA quiece, DMA mapping removal before the current 
+kvm_unpoison_all() call in 'hold' phase.
+
+Unfortunately, QEMU has no single drain, flush, or cancel operation for 
+an arbitrary set of devices.
+And I don't think that we have a new mapping installation step available 
+in the code. So we would have to implement all the following new steps:
+
+  1. drain/flush/cancel of the pending I/Os
+  2. DMA quiece, DMA mapping removal
+  3. new mapping installation, re-allowing DMA
+
+1 and 2 in 'enter' phase before kvm_unpoison_all() call in 'hold' phase.
+3. after kvm_unpoison_all() call and before device reset in 'exit' phase.
+And all of this, only if a memory page had to be replaced.
+
+Is it what needs to be done ?
+
+I can see 3 possibilities to fix that:
+
+A. maybe a simple method would be a adding a call to vm_stop() that will 
+do the blk_drain and flush, transition all devices to STOP, at the 
+beginning of the existing kvm_unpoison_all(), before the memory 
+remapping (like I'm suggesting in the proposed commit).
+Of course there is still the unpin/unmap and remap steps that are 
+needed: unpin/unmap between the vm_stop() and memory remapping, and DMA 
+remapping right after the remap (still in the kvm_unpoison_all() function).
+
+
+B. On the other hand, a very quick (and inelegant) possibility is to 
+*exit QEMU* in case of a memory remap is needed on VM reset (after an 
+handled poisoning) *and*  VFIO or vhost is used.
+
+
+C. Or do you prefer that a set of functions (different from the 
+vm_stop() mechanism) is created of each missing steps ? Maybe a hook 
+attached to each devices (so that it can take into account its specific 
+possibilities).
+But this looks like a lot more work. Am I wrong on this ?
+
+
+Please let me know what direction I should adopt to fix both of these 
+problems:
+	- our possible I/O corruption for vhost virtio
+	- our DMA unpin,unmap,remap needs for VFIO
+
+Thanks in advance for your guidance.
+William.
+
+
+>>> The attached Patch forces a vm_stop before the memory remap, takes
+>>> note of it, and calls vm_prepare_start(false) to trigger the VM
+>>> state-change and prepare the VM to resume with resume_all_vcpus()
+>>> (only if vm_stop was used).
+>>>
+>>> Could you please let me know what you think about this possible tiny
+>>> race condition and more importantly if my fixing approach is correct ?
+>>>
+>>> If not, would you suggest another way to protect I/Os from poisoned
+>>> memory reset on reboot ?
+>>>
+>>> Thanks in advance for your feedback.
+>>> William.
+> 
