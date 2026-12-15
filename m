@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336977;
-	b=y664f2PXUp2x/CXN3VgsZVE2TzCol2FKNX2Ft2nQR4OiA999HgLj47747MEeY/CN/+lr
-	 f80mYcv0FwlRDi2gmosyNQHYmD52lg0yAtdTCXo3w4xkNIKkWmIHjYJbNfb5uknkeVGMH
-	 QOzcdGNaHncMJCSQeav9e6HKwXLxvZCi13ucrxlz+0WEzWY0taJFG+FgI4zQxMk+y6+DC
-	 XAYY8rmMpWrJnE7Nfune0j7kNCVMweIj5YrLnVAS7mPy2eT9JsnF/+MHbXrp0NIRisPRV
-	 gExlBoUjqeVVltuBReC7vBqLaOcxe7qyd7hJaDa0MRm0SlgVW9rJvh1hxRKRJTLCPtA==
+	t=1797338476;
+	b=gu+slz4zns8A8bU5Zark0mWs6uA651HxfZZ281PeBD8Xljw1AkY7iRAFcTZzYv4GYNLf
+	 woD0IjQ1PswJ2b0MDodBMKB2DnLtvQeHcEqINoYEsb3jngpz0xcJvA3JJ2Wg02sjqQhNC
+	 rEt3ZVsiWAW8YP0C4UAU/WJkHqqSR98NA1Z2LVJ0yJRtnL36VRAOHWzR5UB4+b8lH5JSD
+	 ZqgrQQ3G+vgDzpMIVjq/1DPkVKZ6jSacG2IV+xkOPvuC7Xnyu6FkLMdn5yTp3jzieGWR3
+	 HNxrHAVpAr59FzVScf8C3PfNktzdLkxiff2g6Xw+fNpkDGZGetIh0URbKd1jqYw2Ecg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336977;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HjO+E3zVGmwC64Ytu6oVoECSIQOynGTqNfUWamY+pXw=;
-	b=hm3XPQBZjE4reQH6ElGM+fXjDHPO0JAQx8yPpDTZHds7F5r8moIbqIANJript6OPcAZA
-	 QoxFTAnKzeUohHwlR+SQzxlt9VD3uJHTOibuHAwwlyKYxLTPLcJTDOWkjq4YMlDSp5Rdb
-	 fpfAJb2W3QXSs+P02i5CiTtSpr2C74wouwcBPQn/YlrCCGMStCWVFJA648BSpTJJusMSh
-	 fdZ+new1Kbn0bdHYvR9/vYHzB74X+LpjdZ4x7jMK7ldX0Q8cNdFVeIrkiZfaSqJAc7usM
-	 ocQEeZrQTPPObj148Bf3nm36/R8fMuTITfBMWg/UtA4VL3tvzT1APmEOxiVEX+kVDJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338476;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:From:To:Cc:Subject:In-Reply-To:References:User-Agent:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JHaXjfdmjyV72B1brH2kZvUTSuDyjFlFQ0kvGsDA1Eg=;
+	b=SaMWM6cA25uRmjdcpidhfZeaPjUKiUtbhF8r6NHJtB42oBbVv72p/sxagisYzNvjh8GZ
+	 4/i+p0O1tSRG4DpCR2p9VMw7xCenR6tj11CpoCZgPieG2x8tZsKOYUzfuQpRCD2SeJWYi
+	 fETg6nbL+y3XVkqZmRK8QsxEv+Sy9wfnd5P2f5E44WbvASlI/favVs/PnfkyoGXNI6Bw9
+	 tz9bmeqPQDvJv/Sot1W13Ewxq6mCW11NaQL5AgmxsZkaVWYUHPb+X62M83PyWeZLzRbhG
+	 8FjRSExogNth4Ocq0U2/Q+EdtzgI62wnJpRejS10+Y5SuRtk8AYinxutBaj6hUa5X9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxYx6KEW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OalqYnSL;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09863606A31D;
-	Tue, 15 Dec 2026 12:16:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F3F5606A31F
+	for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 12:41:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F3F5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxYx6KEW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 617541F00936;
-	Tue, 15 Dec 2026 12:16:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797336976;
-	bh=HjO+E3zVGmwC64Ytu6oVoECSIQOynGTqNfUWamY+pXw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CxYx6KEW7hKRZDdttxhbjuW8NRHJfeGzjIddzZxDEdtxB+qK8GjPBYVPUeL78+zM5
-	 QZgtd+yz6hcw5QJn1rZEKcmGyKseD5GuRI1baI3D8jk+2BzgsXt9h/lvq01TLAkn9v
-	 f42/LoHJlZvF7DvOknztFQrF2UaKzgYLDNiiX78GeYqflmoxcNIjxDpZt8zV07Rvvt
-	 TjH1cAJ1YhMwCom/v7TvOz4MLaRHThfhj6WbwKM6QP8DcM6WarZtk2PR/yb+I8mHaA
-	 yZuOtvr91yoGjHxuyTX7neBarOlP1PvFNnD6HLTJSRey7Mj33KKAch5OIxh4Xh18eV
-	 4lcV5s7YpPQHQ==
-Message-ID: <sashiko-outbox-270569@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] KVM: arm64: nv: Make a shadow stage-2 fault retry
- after a stage-2 TLBI
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dan Carpenter" <dan@pereq.eu>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261215-s2-fill-race_send_v2-v1-1-0f8d4bef3e4d@pereq.eu>
-References: <20261215-s2-fill-race_send_v2-v1-0-0f8d4bef3e4d@pereq.eu>
- <20261215-s2-fill-race_send_v2-v1-1-0f8d4bef3e4d@pereq.eu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OalqYnSL
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so461975f8f.2
+        for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 04:41:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797338475; x=1797943275; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :user-agent:references:in-reply-to:subject:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=JHaXjfdmjyV72B1brH2kZvUTSuDyjFlFQ0kvGsDA1Eg=;
+        b=OalqYnSLgmkhJJpmCCsPKHgsDDFS3O5QhKSCPuIKTr/1fnP0oCX9n0nSR3WX2PHs0U
+         +Y97wEWI2aoggYu4pFU9/QRtbfwYBCzHwIphESeCN2RLBjcfgehray58I5RLEU7vHBfz
+         YPrvxQwsJznYX395EyvyVNQnOkSZssY5qdmVL7ZJwaxduFyT1aKjvGXWm55QaQxOvG6+
+         7RlTskUS0iK3tES9fWmPUmbne8NHch8HUmVQsa9w3zO9Z5/HN7YS5S1SdffH/WMcbetD
+         57lUCdLRKUYGv1s7hjywVMzxzFSqrTn+eAm/mJpKIRwqf3rY/2RpizY31QcrSqNS16Ct
+         A8NA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797338475; x=1797943275;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :user-agent:references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JHaXjfdmjyV72B1brH2kZvUTSuDyjFlFQ0kvGsDA1Eg=;
+        b=nPcSxTPhsxQ76hE3rFLL1WisC09ZVF4w4+sSgyRH58qACGb/pVr7NO2EQk6/Hdx277
+         5YmHBvU1brkQgB23fn8kaHWfPDMv6OH6fxRvA7nksQYmY0SKCAk1Cz9ymYzFkt/GuOr9
+         iVI/lNbVfdqNjmH3kIs2jq984Kvq7Tx+ASgqtZXrMcpfWU/TZNjcpkNALu1+ZFZ1v5JS
+         ngQxuU2w10LRfuf7+Kdbzwhs35+V4qzdtM9SF7hDh747TMqMQGITJBW4PjjIe7/BilCH
+         /eaPAr4o4PRlmgPGi9x32cwfRqV5rpES7SyCbCdtYE+JwZt9vi6gLkx10wG9nwkjs0Lc
+         DUPg==
+X-Forwarded-Encrypted: i=1; AL+hErEkgZdEy/ZTZs+P2gNvyZMAQOAS07tprIQVtEdQeM/ZbHA6zBcd70SzhPyo1xjJgwf3z0c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIe0lv4x8Q1CRJXgRyQ2uvsMPDzhiZmG7QNzG0OaBH11xe1AIv
+	WTXAZGGydUqlgdJS12+dZ4ilmFIf/pIHA/XO6IUsNzFIDHfTwTMI9nK3+Y2t8DX0jpA=
+X-Gm-Gg: AZFdTZeGOLpostm/I0iEaNhdxSDnPOEOjkgyuWzb3VIe/N2YfBGevSWocz9YgGoGvoF
+	Zo2HKWDv5cClheGY0M2rC53c5wVSWpAJeyREx9V3fNSaod8Kz5Id9mXSRW0HJqriSDpHRR3mBO3
+	AmY3U0bo82rT2wGtZZbaELWuc3D/0x3XK0dOTkW2CRRwO61KvKWyhhFas3IZu36lNDVjll9Mnix
+	8wuuZGO7yXTcXUo0fYRddNhfcN/skKocKWXDd+jZUsiC4sCfO3ypqAkA4qki9rDIwzgA9i3zWEE
+	5FhE0ESKA8J7VhsY+opAtQTkpj4hgOSuaC6ztkYIarip+FLH3MxiAlnq+vHRlwXiP1BtVWMi+zO
+	mNJlobv/tjaHyyC3r7OM2PL64Yb/ak0sk2Z8B1M2Ar3RJfNA5iHnlzypUPRx1QPO5492rscVxkp
+	yRVu817ZHRNPTt0CbKQcwLu9EoGca+YWP4POTp4r78fLw8g6BWMYVY6NqZMUDmQ+m9GVmbro9Gs
+	6t+rAILvjgrBvT3zP0X6SE7OxSB1KxKd0Yef6dPMFVh96uxQwQ/nGQ82Nw57daSjcjCrVLMKqZx
+	ctdL/YWNzt3JXwGLSTWoYCdlHWK32l96/WeIPyiNitTwUd2xJ47Kw0vGl85xsIogelVXUtw=
+X-Received: by 2002:a05:6000:40c8:b0:4a9:760f:1824 with SMTP id ffacd0b85a97d-4e92496e138mr3450582f8f.21.1797338474665;
+        Tue, 15 Dec 2026 04:41:14 -0800 (PST)
+Received: from draig.lan ([185.124.0.158])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f29591fsm3514988f8f.54.2026.12.15.04.41.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 04:41:13 -0800 (PST)
+Received: from draig (localhost [IPv6:::1])
+	by draig.lan (Postfix) with ESMTP id B8E735F819;
+	Tue, 15 Dec 2026 12:41:12 +0000 (GMT)
+From: =?utf-8?Q?Alex_Benn=C3=A9e?= <alex.bennee@linaro.org>
+To: Bjoern Walk <bwalk@linux.ibm.com>
+Cc: qemu-devel@nongnu.org,  Steffen Eiden <seiden@linux.ibm.com>,  Andreas
+ Grapentin <gra@linux.ibm.com>,  Paolo Bonzini <pbonzini@redhat.com>,
+  kvm@vger.kernel.org (open list:Overall KVM CPUs)
+Subject: Re: [RFC Patch 2/8] kvm: Add header dependency in system/kvm.h
+ explicitly
+In-Reply-To: <20261109171036.3806884-3-bwalk@linux.ibm.com> (Bjoern Walk's
+	message of "Mon, 9 Nov 2026 18:10:28 +0100")
+References: <20261109171036.3806884-1-bwalk@linux.ibm.com>
+	<20261109171036.3806884-3-bwalk@linux.ibm.com>
+User-Agent: mu4e 1.14.5-pre2; emacs 30.1
+Date: Tue, 15 Dec 2026 12:41:12 +0000
+Message-ID: <875wwuiumv.fsf@draig.linaro.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,163 +105,45 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 12:16:15 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] KVM: arm64: early mmu_invalidate_seq snapshot widens retry
-  window
-- [Medium] KVM: arm64: nv: VM-global mmu_invalidate_seq bump causes
-  cross-MMU retries
-- [Low] KVM: arm64: redundant mmu_seq field retained in
-  kvm_s2_fault_vma_info
---
+Bjoern Walk <bwalk@linux.ibm.com> writes:
 
-commit 56d4a53aa47fec65f014d9d5e3b3d94d7588cddb
-Author: Dan Carpenter <dan@pereq.eu>
+> The target-specific code in system/kvm.h requires definitions from
+> hw/core/cpu.h (technichally exec/vaddr.h for `vaddr` and qemu/queue.h
+> for QTAILQ_ENTRY).
 
-KVM: arm64: nv: Make a shadow stage-2 fault retry after a stage-2 TLBI
+"technically"
 
-This commit increments kvm->mmu_invalidate_seq in kvm_stage2_unmap_range()
-when unmapping a nested shadow stage-2 MMU, and moves the mmu_invalidate_seq
-snapshot earlier to kvm_handle_guest_abort() and __pre_fault_s2() so shadow
-stage-2 faults retry if the guest hypervisor's stage-2 changed during the
-walk.
+but this does raise an interesting question of why not include the vaddr
+and queue deps in directly? Looking at hw/core/cpu.h I can see there are
+some stale includes there and I worry about including cpu.h for side-effects
+even if its unlikely the vaddr and QTAILQ requirements would get
+dropped.
 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 099b9d04a2177..9b593788c26e2 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -406,6 +406,13 @@ void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, =
-phys_addr_t start,
->  	lockdep_assert_held_write(&kvm->mmu_lock);
->  	WARN_ON(size & ~PAGE_MASK);
-> =20
-> +	/*
-> +	 * A parallel shadow stage-2 fault may have walked the guest
-> +	 * hypervisor's stage-2 before it was changed: make it retry.
-> +	 */
-> +	if (kvm_is_nested_s2_mmu(kvm, mmu))
-> +		kvm->mmu_invalidate_seq++;
-> +
->  	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size, may_block);
->  }
-
-[Severity: Medium]
-Can bumping the VM-global kvm->mmu_invalidate_seq here cause spurious
-retries across unrelated MMUs?
-
-A single-page guest TLBI IPAS2E1IS calls kvm_stage2_unmap_range() via
-s2_mmu_unmap_ipa().  Because mmu_invalidate_retry() checks the single
-VM-wide counter, that TLBI aborts concurrent canonical L1 faults, other L2
-shadow MMU faults, and VNCR faults in kvm_translate_vncr_el2().
-
-Those faults discard completed VMA lookup and GUP work, and bounce the
-struct kvm cacheline across vCPUs.  A per-kvm_s2_mmu sequence counter
-checked by shadow stage-2 faults would isolate retries to the affected MMU.
-
-[ ... ]
-
-> @@ -1776,9 +1784,7 @@ static int gmem_abort(const struct kvm_s2_fault_des=
-c *s2fd,
-> =20
->  	VM_WARN_ON_ONCE(write_fault && exec_fault);
-> =20
-> -	s2vi.mmu_seq =3D kvm->mmu_invalidate_seq;
-> -	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
-> -	smp_rmb();
-> +	s2vi.mmu_seq =3D s2fd->mmu_seq;
-> =20
->  	ret =3D kvm_gmem_get_pfn(kvm, s2fd->memslot, canonical_gfn, &s2vi.pfn, =
-NULL);
->  	if (ret) {
-
-[ ... ]
-
-> @@ -2018,15 +2023,7 @@ static int kvm_s2_fault_get_vma_info(const struct =
-kvm_s2_fault_desc *s2fd,
-> =20
->  	s2vi->is_vma_cacheable =3D kvm_vma_is_cacheable(vma);
-> =20
-> -	/*
-> -	 * Read mmu_invalidate_seq so that KVM can detect if the results of
-> -	 * vma_lookup() or __kvm_faultin_pfn() become stale prior to
-> -	 * acquiring kvm->mmu_lock.
-> -	 *
-> -	 * Rely on mmap_read_unlock() for an implicit smp_rmb(), which pairs
-> -	 * with the smp_wmb() in kvm_mmu_invalidate_end().
-> -	 */
-> -	s2vi->mmu_seq =3D kvm->mmu_invalidate_seq;
-> +	s2vi->mmu_seq =3D s2fd->mmu_seq;
->  	mmap_read_unlock(current->mm);
-> =20
->  	return 0;
-
-[Severity: Low]
-Can mmu_seq be removed from struct kvm_s2_fault_vma_info now that it is
-carried in struct kvm_s2_fault_desc?
-
-Both gmem_abort() and kvm_s2_fault_map() already receive s2fd directly and
-can pass s2fd->mmu_seq to mmu_invalidate_retry().  Copying s2fd->mmu_seq
-into s2vi->mmu_seq inside mmap_read_lock() in kvm_s2_fault_get_vma_info()
-is also misleading since mmu_seq is no longer sampled under mmap_lock.
-
-[ ... ]
-
-> @@ -2474,6 +2472,15 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
-> =20
->  	idx =3D srcu_read_lock(&kvm->srcu);
-> =20
-> +	/*
-> +	 * Snapshot mmu_invalidate_seq so that KVM can detect if anything it
-> +	 * looks up from here on becomes stale before it takes kvm->mmu_lock:
-> +	 * the guest hypervisor's stage-2, vma_lookup() and the pfn.
-> +	 */
-> +	mmu_seq =3D kvm->mmu_invalidate_seq;
-> +	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
-> +	smp_rmb();
-> +
->  	/*
->  	 * We may have faulted on a shadow stage 2 page table if we are
->  	 * running a nested guest.  In this case, we have to resolve the L2
-
-[ ... ]
-
-> @@ -3038,10 +3046,14 @@ static long __pre_fault_s2(struct kvm_s2_mmu *mmu=
-, struct kvm_vcpu *vcpu,
->  		.hva		=3D hva,
->  		.esr		=3D PRE_FAULT_ESR(level),
->  		.mmu		=3D mmu,
-> +		.mmu_seq	=3D vcpu->kvm->mmu_invalidate_seq,
->  	};
->  	struct kvm_s2_fault_result result =3D {};
->  	long ret;
-> =20
-> +	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
-> +	smp_rmb();
-> +
->  	if (kvm_is_error_hva(hva))
->  		return -EFAULT;
-
-[Severity: Medium]
-Does snapshotting mmu_invalidate_seq unconditionally here regress
-non-nested faults and KVM_PRE_FAULT_MEMORY?
-
-Commit 13ec9308a857 ("KVM: arm64: Retry fault if vma_lookup() results
-become invalid") moved topup_mmu_memcache() before the snapshot to avoid
-spurious retries.  Now direct reclaim while allocating up to 40 pages in
-topup_mmu_memcache() can trigger MMU notifiers and self-invalidate it.
-
-Blocking on mmap_read_lock() behind a writer also leaves a stale mmu_seq
-and wastes GUP work.  In __pre_fault_s2(), which always targets canonical
-stage-2, extra retries can hit MAX_PRE_FAULT_RETRIES (3) in
-kvm_arch_vcpu_pre_fault_memory() and fail the ioctl with -EAGAIN.
-
-kvm_handle_guest_abort() also executes the load and smp_rmb() on MMIO and
-access-flag exits.  Snapshotting early only when
-kvm_is_nested_s2_mmu(kvm, mmu) && mmu->nested_stage2_enabled would avoid
-regressing non-nested faults and __pre_fault_s2().
+>
+> Add the dependency explicitly to avoid headaches with unknown type names
+> later on.
+>
+> Signed-off-by: Bjoern Walk <bwalk@linux.ibm.com>
+> ---
+>  include/system/kvm.h | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/include/system/kvm.h b/include/system/kvm.h
+> index 26d55cc6..5d7c0f98 100644
+> --- a/include/system/kvm.h
+> +++ b/include/system/kvm.h
+> @@ -222,6 +222,7 @@ void kvm_irqchip_change_notify(void);
+>=20=20
+>  #ifdef COMPILING_PER_TARGET
+>  #include "cpu.h"
+> +#include "hw/core/cpu.h"
+>=20=20
+>  /**
+>   * kvm_update_guest_debug(): ensure KVM debug structures updated
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-s2-fill-ra=
-ce_send_v2-v1-0-0f8d4bef3e4d@pereq.eu?part=3D1
+Alex Benn=C3=A9e
+Virtualisation Tech Lead @ Linaro
