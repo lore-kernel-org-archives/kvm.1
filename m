@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319667;
-	b=S6q60UHcSvjXL7SrDSOS48gbEM+N0RTtZgVR+ZjkHABRbPObTYiksNrv4mMysRhuJxUW
-	 FdtfBrC/MnmRc+ggyDgB2WNzwmhLc83ZNFeNT+6JBGrtEC2nif626OpVjyFL1xGsRwEEN
-	 J8uDb1DofEcQYmZGigNi4LS2eFJ8jEpCtAjk3qRcZ7ap6cAvWiGlwfeap5BubwuSsRsWX
-	 TVZ6SaecTro8a5HTxyOI81ZeMXTTXV4SPyrawK4jxVktxTVkQp4gvmemc+ZRhxEf8JCGx
-	 oaUC8PHgFd5H7cYUzBle3hhjnNs/4yJta5Jed9FEe+B2sI7hXW92Pfqx/VrRq40sSrg==
+	t=1797320513;
+	b=QRnXktSASnCM7UbAGeJE41YPwVwKl3CGLTkQF2TBtvQE078rhxcFvsKLFkIOgm9roq/Y
+	 Gu8e8WasyufnPUUhKefh4CEXmuroala6pmHK4sPRmShKfvUMawMKwzvHHHUhZE2dMqrhW
+	 JWfvGbroZqefZ/cys8WbxX3zBFQANdA+EsHulZ75cYFYpmeV6yPjxc2mM/3iv5yfdje/R
+	 YQu9dIHcpVn3ej2TM3itih/lLb/XuDamePQr1w2ZU2lPRKYEpFVUiB5OUhTyO/i6FL6PA
+	 MImvzIQ7aOo5RcWHc6SvtXQdZDxBdwR1rBqGBXm/FURiRWMd1pWYhZYSim0BFnafYog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319667;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=SI0nVsuf2uKS5YE4CNQ0ecpaD6DlI6hmfcF/Qd2ZkI8=;
-	b=WgY/3m1b1UhiNbDqK/HUxTydiHusssU3X2ekx0D5pkcdOpqMIsclsx19zmDY5vfKkbOU
-	 8dVvoLaqLfkB1xSdQpqJs/UnvOsVV8xO5b7ZiLWG695cgyJFs4p4VJ+VeQFwQ0DtEnDot
-	 q5lxuD3ML2SSqfxh1Y9moCSaH9ZFzwBHNpJILaWX5+6aqu5W6rLQU0Bocu2zAtJil1G6y
-	 YiIoV0fP1vSR2xZMrWztgF5sR2JCA5t1jZ/hkTUJr4quylswPfRe5ic08Zyh9yakVqjgJ
-	 4SiJ/72WVnCNrBjeqDU6HziwWUjZdJMOvBeRt0/30IuOdTOBp7ws4nxu9hkNOOQP6xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320513;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7FJrkE3KxAGiZdP2LuSoOxwYcDu1Qr+ve/FwmHGB1DY=;
+	b=GVg0OO5eVUNFRkjzLDAJgXaYwNPaLJlid7G0n5/7evMXqooq4ppzkH7q54dlCl8p6ADz
+	 C+fBM20LoXtrOCqfBsdMAJvLrRIJ1XM6aKT27rVB0qmefrCYxbkV79gEDyUzJWkMp7rbm
+	 wXc/wHJvJvsV8HGhpm+Z79PgG/2n/Zd0O48fKKdJIrg52OFJ0Zn7laSHVfPq2K7NgMX/o
+	 uNGas1mWHHCsssPGFrG25uNvNpqSvdVyJGr4Pb0Gkv8tiAkWFQe52MFQ/RoAUeBEy65Br
+	 uy4oDfuIkWIzSvbrEAxwe9FlXOqjJqQpbh5HtsZBa5Ds0lyZZnt34EKTaNrDZJOYlGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iUSplLUu;
-	arc=none smtp.remote-ip=91.218.175.2
-Received: from mta0.migadu.com (out-2.mta0.migadu.com [91.218.175.2])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6ipx9Oa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA1D606A31D
-	for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 07:27:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA1D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB90606A31D
+	for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 07:41:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iUSplLUu
-X-Envelope-To: kvm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=O2TtE2mjWLhWxJ26oMZtxhLhUVU7U8xBoh37MsR63UQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797319663; v=1; x=1797924463;
- b=iUSplLUuzSJeKgRYNRcxjHCyual3HRlXZtpNn20BKkOP352v8I2wNqeIG/oAjAA0xgKWhjeH
- CVnevdAtHD5pL/zV/VbR6Y1uQ9u8v7ofEN+cbrFZibrAsIaiiATN0oc/fPwRv3kDvwsbFkMXjIk
- TYkVImpcNCUyq+WjzIQ4INQA=
-X-Envelope-To: kvm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 246d2284d313dd8b;
-	Tue, 15 Dec 2026 07:27:43 +0000
-X-Mizu-Trace-ID: 246d2284d313dd8b
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 15 Dec 2026 02:27:37 -0500
-Subject: [PATCH] vfio/pci: Skip the reset on open after a reset on release
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6ipx9Oa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02D511F00936;
+	Tue, 15 Dec 2026 07:41:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797320513;
+	bh=7FJrkE3KxAGiZdP2LuSoOxwYcDu1Qr+ve/FwmHGB1DY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=T6ipx9OaVllC6Z2/omWFxUlXWfQK4qUZ9L7Ec9PtlWQgb4wU4vhJH6ZFcadQVAY3X
+	 I0BAZlS7dBO5vnfAmbdW+Hai1xQbqyGv6Uqx06JmEl+9b2E+Mmht2lVj+ohmE1DuvA
+	 piexBbKcgQu2ofuy8Wc9RMUeFuzM0hENq6o7p13K3OXIDCW5NePWl97qFnFtgTyetq
+	 lrvBR9fSgMkVj6HqsWZiyTNTyapJtYzoWpGY5N9YBsItZs/r9LnWvFAXcGPWnTKuJ3
+	 wznY53enwHBOJgfBmia0UcOJayTrBZqOyqPVyhTV/q73zQnCbgBhURllWSRKwnK3Is
+	 ILBLPTBg7uuZQ==
+Message-ID: <sashiko-outbox-270142@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] vfio/pci: Skip the reset on open after a reset on
+ release
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qiliang Yuan" <qiliang.yuan@linux.dev>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261215-feat-vfio-pci-open-reset-v1-1-8de5a1d7ce61@linux.dev>
+References: <20261215-feat-vfio-pci-open-reset-v1-1-8de5a1d7ce61@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,126 +60,213 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-feat-vfio-pci-open-reset-v1-1-8de5a1d7ce61@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAOjrIGsC/x3MMQqEMBBG4avI1A44Yd1iryIWQ/xnnSYJiYgg3
- n3Dll/x3k0N1dHoM9xUcXrznDpkHCjumr5g37opTOEtQWY26MGneeYSnXNB4oqGgzdRU40vmyR
- Sz0uF+fVfL+vz/ADOmOwsagAAAA==
-To: Alex Williamson <alex@shazbot.org>
-Cc: kvm@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Date: Tue, 15 Dec 2026 07:41:52 +0000
 
-vfio_pci_core_enable() resets the function when a user opens the
-device, and vfio_pci_core_disable() resets it again and restores the
-state saved at open when the user releases it. A bus reset of the
-device set covers devices that cannot be reset on their own.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] vfio/pci: skipping open reset bypasses variant driver reset
+  callbacks
+- [High] vfio/pci: reset_works left unset or stale when open reset is
+  skipped
+- [Medium] vfio/pci: unsynchronized data race on vdev->reset_done with
+  AER handler
+- [Medium] vfio/pci: reset_done not invalidated by active siblings or
+  SR-IOV
+- [Medium] vfio/pci: reset_done not cleared across system suspend or
+  hibernation
+- [Medium] vfio/pci: vfio_pci_core_sriov_configure() fails to clear
+  reset_done
+--
 
-When the reset on release succeeds, the device stays bound to vfio-pci
-with no user until the next open, which resets it once more. A function
-level reset alone waits 100 ms, so restarting a VM or a userspace driver
-pays for a second reset of every assigned device, although nothing has
-used the device since the first one.
+commit 4ff7ed75804baac25710a77e30b926f0e300bafb
+Author: Qiliang Yuan <qiliang.yuan@linux.dev>
 
-Remember that the device was reset after its last user and skip the
-reset on the next open. Clear the mark on open and when an error is
-reported, so the reset still runs if the device could not be reset on
-release or may have changed since.
+vfio/pci: Skip the reset on open after a reset on release
 
-Opening an emulated 82576 PF with vfio-pci through iommufd on a 32 vCPU
-VM, median of the per-round medians of 10 iterations over 3 rounds of
-each module, range of the per-round medians in parentheses:
+This commit adds a reset_done flag to struct vfio_pci_core_device to
+record when a device was reset on release or during a device-set bus
+reset.  It skips pci_try_reset_function() on the next
+vfio_pci_core_enable() when reset_done is set and clears the flag on open
+and on AER error detection.
 
-  step                 before (ms)          after (ms)           change
-  bind to iommufd      153.2 (153.1-160.5)   35.8 (35.2-35.9)    -76.6%
-  open, reset, close   401.8 (400.1-409.0)  280.1 (280.0-280.2)  -30.3%
+> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci=
+_core.c
+> index fcbb2da860e2a..ded345b616435 100644
+> --- a/drivers/vfio/pci/vfio_pci_core.c
+> +++ b/drivers/vfio/pci/vfio_pci_core.c
+> @@ -595,12 +595,19 @@ int vfio_pci_core_enable(struct vfio_pci_core_devic=
+e *vdev)
+>  	if (ret)
+>  		goto out_power;
+> =20
+> -	/* If reset fails because of the device lock, fail this path entirely */
+> -	ret =3D pci_try_reset_function(pdev);
+> -	if (ret =3D=3D -EAGAIN)
+> -		goto out_disable_device;
+> +	/*
+> +	 * Skip the reset if the device was reset after its previous user
+> +	 * released it. If reset fails because of the device lock, fail this
+> +	 * path entirely.
+> +	 */
+> +	if (!vdev->reset_done) {
+> +		ret =3D pci_try_reset_function(pdev);
+> +		if (ret =3D=3D -EAGAIN)
+> +			goto out_disable_device;
+> =20
+> -	vdev->reset_works =3D !ret;
+> +		vdev->reset_works =3D !ret;
+> +	}
+> +	vdev->reset_done =3D false;
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
----
- drivers/vfio/pci/vfio_pci_core.c | 27 ++++++++++++++++++++-------
- include/linux/vfio_pci_core.h    |  1 +
- 2 files changed, 21 insertions(+), 7 deletions(-)
+[Severity: High]
+Can skipping this block leave vdev->reset_works permanently false on an
+FLR-capable sibling device?
 
-diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
-index fcbb2da860e2a..ded345b616435 100644
---- a/drivers/vfio/pci/vfio_pci_core.c
-+++ b/drivers/vfio/pci/vfio_pci_core.c
-@@ -595,12 +595,19 @@ int vfio_pci_core_enable(struct vfio_pci_core_device *vdev)
- 	if (ret)
- 		goto out_power;
- 
--	/* If reset fails because of the device lock, fail this path entirely */
--	ret = pci_try_reset_function(pdev);
--	if (ret == -EAGAIN)
--		goto out_disable_device;
-+	/*
-+	 * Skip the reset if the device was reset after its previous user
-+	 * released it. If reset fails because of the device lock, fail this
-+	 * path entirely.
-+	 */
-+	if (!vdev->reset_done) {
-+		ret = pci_try_reset_function(pdev);
-+		if (ret == -EAGAIN)
-+			goto out_disable_device;
- 
--	vdev->reset_works = !ret;
-+		vdev->reset_works = !ret;
-+	}
-+	vdev->reset_done = false;
- 	pci_save_state(pdev);
- 	vdev->pci_saved_state = pci_store_saved_state(pdev);
- 	if (!vdev->pci_saved_state)
-@@ -781,8 +788,10 @@ void vfio_pci_core_disable(struct vfio_pci_core_device *vdev)
- 		if (bridge && !pci_dev_trylock(bridge))
- 			goto out_restore_state;
- 		if (pci_dev_trylock(pdev)) {
--			if (!__pci_reset_function_locked(pdev))
-+			if (!__pci_reset_function_locked(pdev)) {
- 				vdev->needs_reset = false;
-+				vdev->reset_done = true;
-+			}
- 			pci_dev_unlock(pdev);
- 		}
- 		if (bridge)
-@@ -2319,6 +2328,8 @@ pci_ers_result_t vfio_pci_core_aer_err_detected(struct vfio_pci_core_device *vde
- {
- 	struct vfio_pci_eventfd *eventfd;
- 
-+	vdev->reset_done = false;
-+
- 	rcu_read_lock();
- 	eventfd = rcu_dereference(vdev->err_trigger);
- 	if (eventfd)
-@@ -2640,8 +2651,10 @@ static void vfio_pci_dev_set_try_reset(struct vfio_device_set *dev_set)
- 		reset_done = true;
- 
- 	list_for_each_entry(cur, &dev_set->device_list, vdev.dev_set_list) {
--		if (reset_done)
-+		if (reset_done) {
- 			cur->needs_reset = false;
-+			cur->reset_done = true;
-+		}
- 
- 		pm_runtime_put(&cur->pdev->dev);
- 	}
-diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
-index 2f3fa2787737a..d5347d92169d8 100644
---- a/include/linux/vfio_pci_core.h
-+++ b/include/linux/vfio_pci_core.h
-@@ -133,6 +133,7 @@ struct vfio_pci_core_device {
- 	bool			disable_vga:1;
- 	/* Flags modified at runtime - dedicated storage unit */
- 	bool			needs_reset;
-+	bool			reset_done;
- 	bool			pm_intx_masked;
- 	bool			pm_runtime_engaged;
- 	bool			sriov_active;
+If another device in the same vfio_device_set closes and triggers
+vfio_pci_dev_set_try_reset() before a sibling is ever opened, the bus
+reset sets cur->reset_done =3D true on the unopened sibling while its
+reset_works is still false.  On first open, vfio_pci_core_enable() skips
+pci_try_reset_function() and never initializes reset_works.
 
----
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-change-id: 20261215-feat-vfio-pci-open-reset-d1afaac4f01c
+That omits VFIO_DEVICE_FLAGS_RESET from VFIO_DEVICE_GET_INFO, makes
+VFIO_DEVICE_RESET return -EINVAL, and causes vfio_pci_core_disable() to
+fall back to a full pci_reset_bus() on every release, which sets
+reset_done =3D true again and traps the device in that state.
 
-Best regards,
--- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+Separately, if an administrator updates the device's reset_method in
+sysfs while it is closed with reset_done set, vdev->reset_works stays
+stale on the next open.  Should reset_works be refreshed via
+pci_reset_supported(pdev) even when the reset is skipped?
 
+[Severity: Medium]
+Does vdev->reset_done stay true across host system suspend or hibernation?
+
+vfio_pci_pm_ops and VFIO_PCI_CORE_DEFINE_CALLBACKS only register runtime
+PM callbacks and do not clear reset_done on system sleep or restore.
+After S4 hibernation restore (or S3 resume where firmware or Option ROMs
+re-initialize the device), pci_pm_restore() restores standard config
+space without resetting the function.
+
+The next vfio_pci_core_enable() would then skip pci_try_reset_function()
+and hand non-reset hardware state to userspace while saving that state in
+vdev->pci_saved_state.
+
+[ ... ]
+
+> @@ -781,8 +788,10 @@ void vfio_pci_core_disable(struct vfio_pci_core_devi=
+ce *vdev)
+>  		if (bridge && !pci_dev_trylock(bridge))
+>  			goto out_restore_state;
+>  		if (pci_dev_trylock(pdev)) {
+> -			if (!__pci_reset_function_locked(pdev))
+> +			if (!__pci_reset_function_locked(pdev)) {
+>  				vdev->needs_reset =3D false;
+> +				vdev->reset_done =3D true;
+> +			}
+>  			pci_dev_unlock(pdev);
+>  		}
+
+[Severity: High]
+Does setting vdev->reset_done here bypass variant drivers'
+err_handler->reset_prepare() and err_handler->reset_done() callbacks?
+
+Unlike pci_try_reset_function(), which wraps the reset in
+pci_dev_save_and_disable() and pci_dev_restore(),
+__pci_reset_function_locked() never invokes those callbacks.  Skipping
+pci_try_reset_function() on the next open drops them on every reopen.
+
+This breaks four in-tree variant drivers: xe-vfio-pci skips
+xe_sriov_vfio_wait_flr_done(), letting the next tenant access the VF
+before PF-side GGTT and LMEM sanitization completes, and nvgrace-gpu
+skips post-reset GPU readiness polling needed to avoid RAS errors.
+
+It also leaves virtio-vfio-pci's cached virtvdev->pci_cmd uncleared
+across users, and skips QM_RESETTING serialization and QM_NOT_READY
+reset handling in hisi_acc_vfio_pci.
+
+[Severity: Medium]
+Can an active sibling in the same IOMMU group dirty the device after
+vdev->reset_done is set to true?
+
+vfio_pci_core_disable() sets reset_done even when other devices in the
+group or dev_set remain open, then calls pci_restore_state() (which
+restores PCI_COMMAND_MEMORY) and pci_disable_device() (which only clears
+PCI_COMMAND_MASTER).
+
+In a non-ACS IOMMU group, a sibling that stays open can issue P2P DMA
+writes to the closed device's decoded BARs or mutate shared multifunction
+state.  If the sibling later closes with a successful FLR, no bus reset
+runs and the next tenant's open skips resetting the first device.
+
+[Severity: Medium]
+Should vfio_pci_core_sriov_configure() clear vdev->reset_done when SR-IOV
+VFs are enabled or disabled on a closed PF?
+
+While the PF has no VFIO user and holds reset_done =3D true, sysfs
+sriov_numvfs can wake the PF to D0, program its SR-IOV capability via
+pci_enable_sriov(), allow VFs to mutate shared PF/VF hardware state, and
+later call pci_disable_sriov() without resetting the PF.
+
+On the next PF open, vfio_pci_core_enable() skips
+pci_try_reset_function() and snapshots that potentially dirty post-SR-IOV
+state into vdev->pci_saved_state.
+
+[ ... ]
+
+> @@ -2319,6 +2328,8 @@ pci_ers_result_t vfio_pci_core_aer_err_detected(str=
+uct vfio_pci_core_device *vde
+>  {
+>  	struct vfio_pci_eventfd *eventfd;
+> =20
+> +	vdev->reset_done =3D false;
+> +
+>  	rcu_read_lock();
+>  	eventfd =3D rcu_dereference(vdev->err_trigger);
+>  	if (eventfd)
+
+[ ... ]
+
+> @@ -2640,8 +2651,10 @@ static void vfio_pci_dev_set_try_reset(struct vfio=
+_device_set *dev_set)
+>  		reset_done =3D true;
+> =20
+>  	list_for_each_entry(cur, &dev_set->device_list, vdev.dev_set_list) {
+> -		if (reset_done)
+> +		if (reset_done) {
+>  			cur->needs_reset =3D false;
+> +			cur->reset_done =3D true;
+> +		}
+> =20
+>  		pm_runtime_put(&cur->pdev->dev);
+>  	}
+
+[Severity: Medium]
+Is vdev->reset_done unsynchronized between
+vfio_pci_core_aer_err_detected() and the open/close paths?
+
+report_error_detected() invokes vfio_pci_core_aer_err_detected() under
+device_lock(&dev->dev) without holding dev_set->lock, whereas
+vfio_pci_core_enable() and vfio_pci_dev_set_try_reset() access reset_done
+under dev_set->lock without holding device_lock.
+
+Because pci_reset_bus() drops device_lock before returning, an AER error
+can be lost right after a bus reset:
+
+CPU0                              CPU1
+vfio_pci_dev_set_try_reset()
+  pci_reset_bus(pdev)
+    ...
+    pci_bus_unlock(bus)
+                                  report_error_detected()
+                                    device_lock(&cur->pdev->dev)
+                                    vfio_pci_core_aer_err_detected()
+                                      cur->reset_done =3D false
+  cur->reset_done =3D true  <-- overwrites AER invalidation
+
+The plain read and write of vdev->reset_done in vfio_pci_core_enable()
+also race with vfio_pci_core_aer_err_detected(), allowing an open to skip
+the reset and save post-error state.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-feat-vfio-=
+pci-open-reset-v1-1-8de5a1d7ce61@linux.dev?part=3D1
