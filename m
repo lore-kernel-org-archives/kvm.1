@@ -1,93 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797327950;
-	b=oID13KQn9eggpw970hiZuXfv+w9mA4kzGTHmiOb7tEBTisIJgvpphFOzz9rrK5mkx3Ag
-	 K9iKHybSpRlcHr9WyCpOKZMbbiYLw4GRVX2rLzd3lScmWU7dQk2bbHA59iLNQy/cDz7sf
-	 dtJ6H4rMS/ZKAsvkBKJzymUKoMD9HjNWmtZBXyeTFTyh9lDs4McN9eNtBZ2EdNIcLt6jF
-	 9s4h6lJcChck+M1Evc1YLCaMYLdJ33A5FRUry39vJn47WCmZOyIUpZdVWQNDJdNz8Umb3
-	 oSROur4+Q59e8K1dcBf+RNRqrfbfzIqu4kZJs97seK9h6zfCX4zTBB3m5uODWtoe89Q==
+	t=1797329837;
+	b=MBoXaRn1fIrLItEj6WjFnI1zExPW1ZqsaRj4AwfMP/BOX5AuaAwaPouJYMQHGTB2XdNN
+	 S0cdDNfOGtFde8YM2RsT2OuQGEr1LxbocxDSYjeaDdmBWsamgZQsiPu52mh3JHpJPYQiB
+	 gftoEb7jXqt+5D7qFxvwmFQtF9rr7PlnYCN1MiufOEIvfFzsNhCOgmZUxdxXvaZ3N3aJe
+	 azACCveYDe4WU5XsrFMmEyg3d/z4N5delWuCs1PIZxUFUqjdLoeLfdIJUrw8mFs4YS7aW
+	 Fx83OlQ6hI6JgzJ1/iuCORV/U5TZrSXUR7FRlVwdsaB5rdgwzHNMb9NJXyL6X9qioig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797327950;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329837;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=guaSoDkraC1u5lmtelu+mSdyjKxy1uXZ7WgUFjaTOSk=;
-	b=j9a0WJocYWRC+Wqde+0Z+i01VQWoiErc0/ZioKf/qLhjSSCF6+ZO9TwvcH4a6pTOx+DO
-	 Y/2JCl+LkdrRI6aSvw0UyJD44iknIoPeFDtOYXb17+uFC0HPMjZNaezB5rch9Ta3mNtpl
-	 +EleSwuUWDdKRIFzQSwnjxFIf3Jq2Xe4dYzd9wwTZ1frE+em2SL2Il1xowuLzGjdG8ctJ
-	 t0BMRgwGSfasnVprnoyVdO+/d43B9uvtCqfDdwPdoZcWkXysEFAEGXYO9wJJQqCE49aBA
-	 p90CEB+4FChZ2RqIMi1d3S8LQJ1jvxhF6CzxhOHYV+PL+Y43zFKj2dT4R+fnKq14WMA==
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=fb4GNtC4JfL7niIFD+hTeO0FQbBrtJD1QPXYObM3Y1Q=;
+	b=vkVrCh6E4D6oABquSlfm2fTUiZAaLMCHsP3LLFYE4cjyz/UPVTgz2BOG02xg8Nqmmi0u
+	 FR/nP8+eP6O0mvk3rqFUIhwFzntGJfPObTQQCwUeBAtzx8qTagiFzcIjMzBEPIS6HJ3Dc
+	 g9aFBUPXxFe973OG3GNRivEscAbcxjIrCWnFt02zWacQpYSxbacdnc+VzjAU8+7UuHtPi
+	 4DT9KsV76CYZnwLwan+tGQ++Issdz9iuKla9YSUPFzXrIkHWbcfDN0kXLCWwkLfS6TxdI
+	 GZdqnjcVf8L2p0cswykWozpRJWOPh3l9a/zuhlOtWsRiA9YHNJZn4sn27q3OZzAw4DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LT5wfuik;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L3t8bRrO;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5A75606A31F;
-	Tue, 15 Dec 2026 09:45:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5A75606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A0E606A31F
+	for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 10:17:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4A0E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LT5wfuik
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797327950; x=1828863950;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=Dr9Njn/WZraFkVZxsM2Z8Y48xbRsD5U9Pk0wownUbx0=;
-  b=LT5wfuikg52qgAaMbXBOqgcHorij6gy6W4PlzuR3Si2X3lVvQWji5Clb
-   h5qZgk3yzvzd5fdmMscE4kg4D8PSsiEjCu0yfNi3BBvft0jCICBuwE7zO
-   bAcEnlV451yExqnSR+W1LQ6nRs36BtwAKydWDSJk6lpDLi8tstMFOfsQn
-   KH8WLFKKkI7n4krV9JIva5bAv0rK6PLeBKNm/166V6GVV9xIdJX0MYq9j
-   rSxdt1rd5hdoj4T8KMlD1BNzSc85Ng/CFr0YEWvrbwvXhneHqUVmRm1Ik
-   UIapj1lt39l+2zExJTrxEWu4hu6hlmuNDdmDoZVBn7bEJmXRcQut87BFT
-   g==;
-X-CSE-ConnectionGUID: 43/0WWhkQuOUxP0O4UvUJA==
-X-CSE-MsgGUID: 47nnclDCSwah50RUaORHLw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="1135730"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="1135730"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 01:45:49 -0800
-X-CSE-ConnectionGUID: URIO+v75RjWeiZUkZrczzA==
-X-CSE-MsgGUID: MZu4F63TTbeCD+kDII9b4w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16885291"
-Received: from unknown (HELO gnr-sp-2s-612) ([10.112.229.148])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 01:45:45 -0800
-Date: Tue, 15 Dec 2026 17:45:36 +0800
-From: Zhenzhong Duan <zhenzhong.duan@intel.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	linux-coco@lists.linux.dev, Dan Williams <djbw@kernel.org>,
-	Leon Romanovsky <leon@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Steven Price <steven.price@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	driver-core@lists.linux.dev, linux-pci@vger.kernel.org,
-	kvm@vger.kernel.org, patches@lists.linux.dev
-Subject: Re: [PATCH v1 05/10] PCI/TSM: Add association locking helpers for
- evidence acceptance
-Message-ID: <ayEMQDdNDVhzx6Tb@gnr-sp-2s-612>
-References: <20261123083337.2731019-1-aneesh.kumar@kernel.org>
- <20261123083337.2731019-6-aneesh.kumar@kernel.org>
- <20261123153507.GH179082@ziepe.ca>
- <yq5ald6h9r1g.fsf@kernel.org>
- <20261125143644.GF246011@ziepe.ca>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L3t8bRrO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797329835;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fb4GNtC4JfL7niIFD+hTeO0FQbBrtJD1QPXYObM3Y1Q=;
+	b=L3t8bRrOu/HgWBoQGRymN8d+XGcMAwdnY6cTQn8THzXMtc1GUsCqf1vTdt1/4QzVvt2dx5
+	QFumxDL1tJ57DCrEfJdXQ5wsWAvIUudoQdO0mLJg+gFiGrnLlS9aTwdMw3XO3cH88VtPVO
+	6mhN/Jjo+TruyBdjLgYZpOIbJhbQqMY=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-455-j5TjeOEuPDqNxqWb6fsfmA-1; Tue,
+ 15 Dec 2026 10:17:11 +0000
+X-MC-Unique: j5TjeOEuPDqNxqWb6fsfmA-1
+X-Mimecast-MFC-AGG-ID: j5TjeOEuPDqNxqWb6fsfmA_1797329830
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BECC819560A7;
+	Tue, 15 Dec 2026 10:17:09 +0000 (UTC)
+Received: from nucbdw.ghoffman.csb.home.kraxel.org (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 40D8D3000F09;
+	Tue, 15 Dec 2026 10:17:09 +0000 (UTC)
+Received: by nucbdw.ghoffman.csb.home.kraxel.org (Postfix, from userid 11758)
+	id 10CCB40784DB; Tue, 15 Dec 2026 11:17:05 +0100 (CET)
+Date: Tue, 15 Dec 2026 11:17:05 +0100
+From: Gerd Hoffmann <kraxel@redhat.com>
+To: Ani Sinha <anisinha@redhat.com>
+Cc: Michael Roth <michael.roth@amd.com>, 
+	qemu-devel <qemu-devel@nongnu.org>, qemu-stable@nongnu.org, Paolo Bonzini <pbonzini@redhat.com>, 
+	Marcelo Tosatti <mtosatti@redhat.com>, Zhao Liu <zhao1.liu@intel.com>, kvm@vger.kernel.org
+Subject: Re: [PATCH v2] i386/sev: Fix AP launch measurement across
+ confidential reset
+Message-ID: <ayES3IJ9X3nnXGtn@nucbdw.ghoffman.csb.home.kraxel.org>
+References: <20261208184129.24960-2-michael.roth@amd.com>
+ <18FD7FAC-AC26-4118-AA2E-AE32B7DA96CA@redhat.com>
+ <3s5i27z5pr2loimoesm4lsujb3wpcezl263gb64lcilg7zey4q@4vlaze3qrqqf>
+ <73E70792-63F3-494D-A41C-F7F453DB92D6@redhat.com>
+ <a374aurlqqfuek575f2xdymkqlokdknazef3inl4gdo5qb4w3z@vkhnqaw2biyq>
+ <b6bc16ba-efff-354f-544b-3b5df9cbc0a3@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -97,82 +85,28 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261125143644.GF246011@ziepe.ca>
+In-Reply-To: <b6bc16ba-efff-354f-544b-3b5df9cbc0a3@redhat.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Wed, Nov 25, 2026 at 10:36:44AM -0400, Jason Gunthorpe wrote:
-> On Wed, Nov 25, 2026 at 03:22:27PM +0530, Aneesh Kumar K.V wrote:
-> 
-> > > That cookie should be held in the attestation driver and when we get
-> > > to acceptance it should be presented to confirm that nothing has been
-> > > tampered with.
-> > 
-> > We already do something like this on lock, we track the cookie as part
-> > of CCA and use that during accept. Sure if every architecture supports
-> > this at firmware level we can abstract that to attestation layer. Yes
-> > and this protect from hostile host.
-> 
-> Every arch has some solution, but the critical part is the cookie must
-> be tied to and exposed into userspace.
-> 
-> start returns some cookie ID, and accept only works if that cookie is
-> still the current session.
-> 
-> Since we have a uAPI that allows multiple userspace threads to open
-> attestation this cookie prevents trouble if something else open/closes
-> the session from userspace.
-> 
-> Doing it transparently in the kernel isn't protective enough, IMHO.
-> 
-> > But this patch is about keeping pdev->tsm stable in the guest. We need a
-> > mechanism to associate a TSM with a pci_dev. Currently, the host uses
-> > sysfs 'connect', while the guest uses sysfs 'lock'. It is not clear that
-> > we were proposing to remove that mechanism.
-> 
-> Everything uses connect.
-> 
-> Once connected the attestation FD is created and its internal locking
-> and disassociation scheme will prevent any issues with TSM hot remove.
-> Basically when TSM is hot removed it unregisters attestation FD and it
-> is attestation subsystem's problem to lock that, not TSM.
-> 
-> Once the viommu is created then the ref mechanism you build prevents
-> TSM host remove while the viommu object exists.
-> 
-> Together these mechanisms should encompass the entire uAPI we see
-> right now, so we shouldn't have or need yet another layer of locking.
-> 
-> It is why these sysfs's are looking more and more troubled since they
-> are existing outside the natural object and locking model that is
-> emerging here.
-> 
-> > Are you suggesting that the TSM association remain under sysfs control,
-> > while IDE teardown and TDISP unlock become CTLV operations, and that
-> > sysfs disconnect or unlock be prevented until the above CTLV operations
-> > have completed?
-> 
-> That is roughly what I'm describing above, it should fall out
-> naturally from building attestation subsytems lifecycle model
-> correctly.
+  Hi,
 
-Hi Aneesh,
- 
-Our current TDX TSM guest series [1] is based on the TSM
-version that Dan posted [2] some time ago. I’m wondering
-whether it is the right time to switch to this series
-(e.g. the newer CTLV-based TDISP flow) for our next posting.
+> I have tested the above for TDX. It does not break guest init or reset.
+> I have also asked Gerd to test this for his test case with IGVM and check
+> if it still fixed the issue he reported to me. I think we will.
 
-Your series looks like a very promising base for us once Jason's
-comments are addressed, and we would love to align with it.
+Yes, it does.
 
-We are wondering if you have a tentative plan or timeline for
-sending the next version (v2) incorporating Jason's
-suggestions on the SPDM/TSM flow?
+Tested-by: Gerd Hoffmann <kraxel@redhat.com>
 
-[1] https://lore.kernel.org/all/20260924041032.1096569-1-zhenzhong.duan@intel.com/
-[2] https://lore.kernel.org/linux-coco/20260705220819.2472765-1-djbw@kernel.org/
+> We should test that for TDX both with IGVM and without, the above patch
+> would fix everything and we can drop the patch I sent earlier. If it does,
+> it should simplify everything.
 
-Thanks
-Zhenzhong
+TDX does not allow to set the initial CPU state, so it should be
+completely unaffected by all this.
+
+take care,
+  Gerd
+
