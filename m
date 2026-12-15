@@ -1,98 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797327146;
-	b=m3EK5YA28L5uzNptBV+MQIsY7xYwCPdz9qqiiJcM9M9rqnTdRsrGKHATdVzO2SSGml+f
-	 /oPofhE1kwYkSBgCZRISI9+kqE2UNcORwFu8sglFRdICsCKYgR5RBMaQQU0NWWzskwors
-	 gHnL9YRgjqLZuhqyZpaxh5N/G55Z7HAQsus/37PdiUXRsytK8X9y6AWijOMe3x4iGV3Uw
-	 zpB5iRhhcIqdeFl/NUmG+mmq2AMv9D+vgdaEnn6WWlwr7lOjv4Adr9lcmfOABM46LKILY
-	 OywXL7dOm4+nqPlCi4Pzgb9EJg6YeMg5BXOXjgvXSYfmP/29vUSmXleBeKYsVWQPuRg==
+	t=1797327306;
+	b=hbvj8kLoXTFOkkIni314huWYNjBzc58AOiTQDySzM/ZXw5XEw9Za1bqsBC+0utcI8qJy
+	 kfHMbT3mccBnZ9UDx5SDNb97Li5oqQv2nvMzUa4GDUjU0vLJ/wsgx2DWF7CHeNMKy3nQI
+	 z08c+gLoQSDn+w+/QIg0XyPL6sC5ZSbNNb+vYHstrZhejuzgbhuDhRo0LgaivaxjWXWkB
+	 yqKNaTj/JwipdqLrK8T3zYPChmbJ1wqPD2H4u/4GB0V4vYSnTC9PembrocLminw+sqeHT
+	 Dqnupv+2ykZyGxL9xw1G9Fh6FEt6rOL5odJGQHHZvaP3H6crywmHXy1SoOQ4ZWpRj4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797327146;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=UUyEbeBW2J+2EnuQiFDpZCAjTU839mS4adzWKNlNtQg=;
-	b=EQQ41EOzTBrvAgIKWla5zF9V8rO8uXE2Jqh4wXC4AuH2q5jdaRsc2VgA7itovBbrwyQX
-	 Qv3mg5GuRobMDEQtn4BFkFEohfFsyl8xbKXMXD8vKLoGnz6RfMAJZO9B+MMdD4e5yFl96
-	 LRHYn/mAKjmxxeQQj+aTJNpayEasC0jEfBj1WRzimwstrT3DXG8etAm42rqdyRzwxp2z4
-	 wFH4YXNz3jsXa7RODk3xl/vcmL1DGGluDiQd3hXg2eLPYMGNZ/gMHV4y2FhIupz2sIeT3
-	 kqBh8n8x9PIEWefTn3X29oqw8bvlmXs2H3+OHjT2b4dawxpz84loD+hycnpmcmvQbpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327306;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=4z2zqH3rCZs2wGgAqIVZwvudN+s1kSvh6zQ3hl5GDTA=;
+	b=Xbn2d+5xC5aPb20u9NRopWaqIxDk+oo+gHbrKry6BuKcT5Rn1kZxnpG+x1tzJccXTraF
+	 hZIzlKCxNgf1tNZJoLXI6w3FTse4x6f6+bGfSUeMToBaTJoRL6LUkqHNZsDOFTNSK9jiz
+	 VIj+BoHZ/pv758A8tjTlPihXv6YRlkwOD/tR50JrnmbYvsiFj5pF+1QFs31qvKjXOg4yN
+	 YS/qgnLdMJ8TwdbOrY+q0mwIr/y7CAK6A1e9Tl2b86cVvLiu04q8wblHpe4bLIlVhw/x4
+	 Y/C16uEmgqxdk5n6qyCaUV22oTQqrZGhAq1q+IYjgBZ+/fNx7ofPMxoJU/7CZudEcGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NBPNf9u9;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DDF606A31F;
-	Tue, 15 Dec 2026 09:32:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87DDF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NBPNf9u9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797327146; x=1828863146;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=UUyEbeBW2J+2EnuQiFDpZCAjTU839mS4adzWKNlNtQg=;
-  b=NBPNf9u9494Z0+qC+2ZrMfLl9NYZotz1UsnwkIT3el+FJIcEP05JUTs/
-   ZJo3e/Mdiix6R+RgWxDRLFO59wupQA3hyYpKx4lVPhlrM3HX4fReB4yOZ
-   PUJHMVtR5WuGJrO7XE7Yzwl3bb62ZXXtdVZi5L3RZxVWprY69/9tCWtY/
-   5uure7j+AjYLkOOusliCk1RwFsAhFfjUjONXNSutA4+2/gYkDEppfmUN7
-   YC6NrgPYSfTP3Z8npoyYYCHDBuRXUhDheVEus8+5kSzLW/ihbCgL3ugoU
-   mtpy5rzMLHAfr3lZ5LXcFNQXN0tTh20AePvHGLY8oldN+KYEvOnCSmWGn
-   Q==;
-X-CSE-ConnectionGUID: ZKyxeJ//Tiy6jE8jV2b3YQ==
-X-CSE-MsgGUID: qeYLqvQHRL+EM7o6iJvs9w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6270351"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6270351"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 01:32:25 -0800
-X-CSE-ConnectionGUID: 2HvRkl71Tcu8Ufw8sf/cvg==
-X-CSE-MsgGUID: 8kJAA6whRjud+b7AQM1CYw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17154854"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 01:32:19 -0800
-Date: Tue, 15 Dec 2026 17:19:35 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Peter Fang <peter.fang@intel.com>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>,
-	Chao Gao <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Kishen Maloor <kishen.maloor@intel.com>,
-	Nikolay Borisov <nik.borisov@suse.com>,
-	Elena Reshetova <elena.reshetova@intel.com>
-Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
- quoting
-Message-ID: <ayEGJ8aFRxekTJ3h@yilunxu-OptiPlex-7050>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-5-peter.fang@intel.com>
- <axfDVTbGgIyrU4+x@yilunxu-OptiPlex-7050>
- <axiqY_n8T2XdsADs@intel.com>
- <axrSn1pj5mbjEy44@yilunxu-OptiPlex-7050>
- <axttgROKUMxHzECu@intel.com>
- <ax+jJAe6pQ5I8zpJ@yilunxu-OptiPlex-7050>
- <ayB88djf7jh5hnp8@intel.com>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F91C606A32C;
+	Tue, 15 Dec 2026 09:35:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F91C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [223.64.69.66])
+	by gateway (Coremail) with SMTP id _____8DxC9LFCSFrDa8oAA--.6101S3;
+	Tue, 15 Dec 2026 17:35:01 +0800 (CST)
+Received: from kernelserver (unknown [223.64.69.66])
+	by front1 (Coremail) with SMTP id qMiowJDxTs+9CSFrWzA9AA--.54168S2;
+	Tue, 15 Dec 2026 17:34:55 +0800 (CST)
+From: Huacai Chen <chenhuacai@loongson.cn>
+To: Paolo Bonzini <pbonzini@redhat.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>
+Cc: kvm@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Xuerui Wang <kernel@xen0n.name>,
+	Jiaxun Yang <jiaxun.yang@flygoat.com>,
+	Huacai Chen <chenhuacai@loongson.cn>
+Subject: [GIT PULL] LoongArch KVM changes for v7.5
+Date: Tue, 15 Dec 2026 17:34:45 +0800
+Message-ID: <20261215093445.1519062-1-chenhuacai@loongson.cn>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -102,74 +57,64 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayB88djf7jh5hnp8@intel.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJDxTs+9CSFrWzA9AA--.54168S2
+X-CM-SenderInfo: hfkh0x5xdftxo6or00hjvr0hdfq/
+X-Coremail-Antispam: 1Uk129KBj93XoW7WryfJr45ArWrXFyfZF4kXwc_yoW8XF18pr
+	y3urn3Jr4rGryfJFnrt34DWF1UXF1xGr13XF17Kw18Cw1DAr1DJw18Kr1kXFyDJ34rJr10
+	v3W8JwnrWF1UG3cCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUU9Yb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
+	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
+	XVWUAwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7V
+	AKI48JMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E14v2
+	6r1Y6r17MI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17
+	CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF
+	0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIx
+	AIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIev
+	Ja73UjIFyTuYvjxU2MKZDUUUU
 
-On Mon, Dec 14, 2026 at 03:34:09PM -0800, Peter Fang wrote:
-> On Mon, Dec 14, 2026 at 04:04:52PM +0800, Xu Yilun wrote:
-> > On Thu, Dec 10, 2026 at 07:26:57PM -0800, Peter Fang wrote:
-> > > On Fri, Dec 11, 2026 at 12:26:07AM +0800, Xu Yilun wrote:
-> > > > > > 
-> > > > > > Why does the TDX module expect the host to provide the session_id, and
-> > > > > > given that the host just picks an arbitrary value and frees it anyway,
-> > > > > > what's the point of needing/choosing the argument?
-> > > > > 
-> > > > > My mental model is that sessions are a global resource in the TDX
-> > > > > module, and the session ID points to a slot inside the module. We
-> > > > > actually discussed having the module allocate states internally or
-> > > > > having the guest provide state pages in the TDG thread [1]. But now we
-> > > > > are returning to the host-based approach so the kernel does the session
-> > > > > allocation. In theory you could have more than one session per TD but
-> > > > > it's not a common case.
-> > > > 
-> > > > The changelog says the kernel only allow one Quote request per TD at a
-> > > > time. So I'm wondering if we really need a dedicate ida to manage the
-> > > > session_id. Why not leverage some existing TD identifier? kvm_tdx->hkid?
-> > > 
-> > > Hmm... That was an effort to protect the uABI so that a greedy TD
-> > > wouldn't be able to make other TDs wait. For example a userspace VMM
-> > > could in theory flood the kernel with quoting ioctls (even if there is
-> > > no guest vCPU asking for a quote). So to me it feels more like an
-> > > implementation choice. Using kvm_tdx->hkid (or any per-TD identifier) is
-> > > an interesting idea. I think the tradeoff is that it puts a new
-> > > restriction in the quoting architecture.
-> > 
-> > No, I'm not suggesting any TDX module change right now. I'm just asking
-> > the possibility of removing the session_id IDA management to reduce LOC,
-> > e.g.:
-> > 
-> > 	/* Explain why use hkid for session_id arg, if feasible */
-> > 	ret = tdx_quote_generate(&kvm_tdx->td, kvm_tdx->hkid, virt_to_page(report),
-> > 				 gq.report_size, quote_pages, gq.quote_buf_size,
-> > 				 &quote_size, &cmd->hw_error);
-> 
-> Oh I see. So how do you propose we map kvm_tdx->hkid to
-> [0, NUM_SESSIONS - 1]? The module doesn't always provide as many
-> sessions as the total number of available hkids. There can be more hkids
-> than the number of CPUs (the oversubscription case).
+The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
 
-But from your description, we are not expected to play well with
-oversubscription, is it?
+  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
 
-And from your latest reply:
+are available in the Git repository at:
 
- 1. TDX supported sessions < num_pcpu		=> -EIO
- 2. TDX supported sessions == num_pcpu < num_vm	=> -EBUSY
+  git://git.kernel.org/pub/scm/linux/kernel/git/chenhuacai/linux-loongson.git tags/loongarch-kvm-7.5
 
-Do we really have to make so many policies? I actually don't think
-userspace can understand what they mean. Can't it just be simple:
+for you to fetch changes up to 6bf6d4183eb806bfcd683f7e65aedd5556903042:
 
-   TDX supported sessions < num_vm		=> failure
+  MAINTAINERS: Add the LoongArch KVM selftests directory (2026-12-14 10:27:13 +0800)
 
-> 
-> > 
-> > > But there is no hard security
-> > > requirement for a TD to only get one quote at a time (even though it's a
-> > > common design choice).
-> > 
-> > The kernel doesn't have to retain the same flexibility as the module
-> > provides. If per-TD quoting is what we want and the fw ABI doesn't stop
-> > us from doing that , we can implement our code that way, is it?
-> 
-> Same question as above.
+----------------------------------------------------------------
+LoongArch KVM changes for v7.5
+
+1. Add a vCPU block check condition.
+2. Delete kvm_is_ifetch_fault() usage.
+3. Remove unused macros and declaration.
+4. Small changes in selftests and MAINTAINERS.
+
+----------------------------------------------------------------
+Gokul K (2):
+      KVM: LoongArch: selftests: Free the VM when the PMU test skips
+      MAINTAINERS: Add the LoongArch KVM selftests directory
+
+Xianglai Li (2):
+      LoongArch: KVM: Add a vCPU block check condition
+      LoongArch: KVM: Delete kvm_is_ifetch_fault() usage
+
+Zenghui Yu (1):
+      LoongArch: KVM: Remove unused macros and declaration
+
+ MAINTAINERS                                      |  2 +-
+ arch/loongarch/include/asm/kvm_host.h            | 12 ------------
+ arch/loongarch/include/asm/kvm_vcpu.h            |  9 ---------
+ arch/loongarch/kvm/exit.c                        | 13 +++----------
+ arch/loongarch/kvm/vcpu.c                        | 11 +++++++++--
+ tools/testing/selftests/kvm/loongarch/pmu_test.c |  3 ++-
+ 6 files changed, 15 insertions(+), 35 deletions(-)
+
