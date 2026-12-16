@@ -1,55 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456537;
-	b=sporH8HqyFTgxNdV530qRXgW5GWmrXq6Ug6G9NozD/ytcHmW3jpraP8VIthz+0ln5His
-	 TOifCSjJDfNpyihQD4Dgvlzzt+69z7phrYguf13XjLn/PA3CBbThrwRDb7nMF7Xp0TdC8
-	 6vYt1PCG90LZ2YsAXQGQHODZz1vBMnpdMkw7VYY+dLHVKVTIrpfN1qGY67hqF/B1w3Szb
-	 +AzR1XCLK+/gKbvVi2jCduuQvKfXqmr7ZjWc++NsDtao+cELXZQ3r3A3BpplbVSj11c2v
-	 EA0ErWYFWZgKnvNMd9SkfLTr1bWLb+bjXxwloKOGthARyKrUFT5sY233oPFBNLJSJIQ==
+	t=1797456605;
+	b=5txkzCjAT9h/05/XeAwGetDxaV8G3yYi2QPfQr3lnXxC3CPoAVyb1SG8Q6eatAngBcND
+	 N70tz+UemgHFsW2cDIjZK8yyHAdhH1DEFVpFXl8bIYDfjQxaesLn6Zem91Zrj8U5h2HTO
+	 ZKjIFEinRKMtX8sUqDZtr19k2SzBAlGzR7k7GWhTS+ucD0iGoitQXVIMPvXjHmHOTLOGj
+	 aZ67Zr6vnzO180lIw1iKIOCQ4cxNaL+BuLZNPEEnOnkWo3q2QxnwE78aG8MXNeCtUGwrN
+	 d8n5JBr54seqa9DcVPCn8/XgjLEJLzDhs3lQR8MspVArBNt1GQY0iEynquyKqprgCSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456537;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Y6IORffXw8T1qwi1rxj1ubCGRH8wi3ybLbNCotA0liY=;
-	b=fCgF9ogFKK1OLxD7QLQXJ1wV5yAXmdXhctsGzNuPAbBb1EgxiII+gTLImDJ2lpJ0Ak8r
-	 fM9S562XI44M7pw4D8prIlN2Ub9iOK4oOOCzeC+DvwsqMgKlk6ppVz6l9fNDSRS0AwTe6
-	 kN+2EiEAfpNZ9lJnnoWIQyFbM+mOQMX3wwqceWD690rdkLM1UBJ2YtD1UOJMah7/DfxZ2
-	 rfjgnNf1fxtTTHUGYBU8NK2LL8bOaoTzRrO7x/saWl49snCsfA3uN5PylRZOqvY0gnXWY
-	 U19kNnOn3ZENvai3dlFJm0LO/fXtWvMkcxSb3E/1hASCSn8X+r6sn6sNlh1YkiuSDQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456605;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=i5Xw6fJX8Xas2lo4z9td1+bn852C6A+gqhmojZacrjs=;
+	b=S8mJqksptjdOoftSESYqb1td/vnY40BdDrc+rd34oxebv9VyT4bT6g0g6QwBg1AlnF66
+	 HDj7ByRQakD9bml/3s8NNSInCegr9WeJgsR4mQ5VvObv2Upoj6sTL66AC9foK7M0ss04h
+	 iuV/dHDtFL39Zzm20j4TkDRPcsc0W/f04KsT1ZkeRimUC1U23YFMO88gVP+LiR2rrd/x9
+	 UUI2IvAyc5p9RqCU2tAEIT6kea9BIWfqHIvtQrDsJWU2NVj7Vu0RSo/oj9tiMG76tNdrX
+	 kBONcU6e1LolcVZJDE56PbpWsNd4euGVH4533wjeQACKGwx/0WhjpdqsUoskJLbNX2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odM0bgMu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tbQDRU0D;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16EC2606A333
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 21:28:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F8B606A690;
+	Wed, 16 Dec 2026 21:30:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0F8B606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odM0bgMu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3861F01562
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 21:28:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456536;
-	bh=Y6IORffXw8T1qwi1rxj1ubCGRH8wi3ybLbNCotA0liY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=odM0bgMuTSwKsnAFWlRDeI7+eRUnF5xJCdURgfT3OW+VfnWOH+8XjWPuMRrT4M+jm
-	 iLNV7qQagJHGcmmabSgLDVMyFrjiZrxfgsM2BUkeIrUOxN6/HjvSXwaZUGTY1e5MP0
-	 VECkFWDczVexY9E/hUasNDkN/FubKXPKneZT4+7iOKtZdBAnw4bgDB6KRv3IEa5lSe
-	 To4aUPIMri/PhYaC8qygKzCFDsP44OmyCdDKK0klGFY+ZFPobRm3yTScmHjYNGxJcw
-	 viscs27QZ7/uqeafEM9u1qNTnvLbPggcLNxwOHZg00j6fxFFn/DKqihLl1lGDxCvvU
-	 Qo3p3V14gqlCA==
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55ca0025c1so20571166b.0
-        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 13:28:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG1ersDmWNYOnhwOT5xxqLTf8f18LG3grNUozjfBPpNoRhr0WYEmw1k18rNoOTVHUrS9PM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHE5q0hTf1jliUkCKk8IxknWS+j5TirAS8eZVvXK8Plu2j6HidP
-	nUfHN95C+Rxl9GZ5pC/nqQT/mkBqgJLWN3EbHNSvJT5W79gopa8Td9K5Szj43l7Lv4DGRY3Io2y
-	PFARabY+igw21A4xDGtu+6sHt5F+Gdeo=
-X-Received: by 2002:a17:907:e0d3:10b0:c56:7fdc:e368 with SMTP id
- a640c23a62f3a-c567fdce571mr177685666b.13.1797456535666; Wed, 16 Dec 2026
- 13:28:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tbQDRU0D
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGKUH4p486643;
+	Wed, 16 Dec 2026 21:29:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=i5Xw6fJX8Xas2lo4z9td1+bn852C6A+gqhmojZacr
+	js=; b=tbQDRU0DhNx7/4W9olW1diCm4LKJ/LyuLoLmpWur1NzX8p/E9/MmkfB2Y
+	f+ma5fz8ryBZWx6qUSeYXAgaUtsHIEE843rFuWFdGBUI4kHnMHiQxysUQvsK2i+u
+	2EENtAyVj++ITCTY4IP8oHfuH1irSihHCbFrhc0Sv6+YZ5zssbUT+bwjAqGgizxF
+	sENLdx3iAU9pPQdJzpy30Bja5/g1xhUfUEi6NJdk7el1FX7j7REjV5pAR5rxCLS/
+	yRcC/kW/lo0b5bdbSprYHe8ySdhV2ctggsUEv52ma+hYLwlSjwDONd06KBed0B2Y
+	WxK3shFHUkm2ZOw9fNWyxPwUA10wQ==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbq7vh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 21:29:55 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK8TKF1504651;
+	Wed, 16 Dec 2026 21:29:55 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h85d6-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 21:29:55 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGLTsrc18481892
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 21:29:54 GMT
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 005C358043;
+	Wed, 16 Dec 2026 21:29:54 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C801258060;
+	Wed, 16 Dec 2026 21:29:53 +0000 (GMT)
+Received: from WIN-DU0DFC9G5VV.ibm.com (unknown [9.61.255.40])
+	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 21:29:53 +0000 (GMT)
+From: Konstantin Shkolnyy <kshk@linux.ibm.com>
+To: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com
+Cc: davem@davemloft.net, kvm@vger.kernel.org, virtualization@lists.linux.dev,
+        netdev@vger.kernel.org, li.wang@windriver.com,
+        michael.christie@oracle.com, mjrosato@linux.ibm.com,
+        Konstantin Shkolnyy <kshk@linux.ibm.com>
+Subject: [PATCH] vhost: fix potential used ring corruption during migration
+Date: Wed, 16 Dec 2026 15:28:59 -0600
+Message-Id: <20261216212859.455176-1-kshk@linux.ibm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,70 +92,74 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
- <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal>
-In-Reply-To: <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 16 Dec 2026 13:28:43 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
-X-Gm-Features: Aa3M54q78l8sjKHJfNtTHURkd8WhQrIV_fEkNURv4i2sjCfEJC6FCOtZcHS0sBI
-Message-ID: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
-Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
- leaving nested
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
-	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: J8TswrixHrVVMhevr-Mup6lKKBNyFpP7
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b2302d4 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=Hs-_Yf_mv4FyDuq5qo8A:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NSBTYWx0ZWRfX3V1/qYP+HzI3
+ evwtnXIRgrdLD1D3U4lkqqozc3V6wpHY+Qhx/bGpZ91BTzE6hZjWqoPN8sQB0s6/kG6RTzNI+sC
+ l8+djQ09I4KpMMzBlzm10x1JR4pXdeN0xCi1WnZjMFbgYQcfw5gNGYJeDbdKED8hR60WN0Knojp
+ o/SBVEDPyKxY9fy/X67g/mivo46h/74maEOY5y5Ihv5DM5KYb762O2QepoBn+V6p+L1Pm6FtqNh
+ OodCvvI+IlULd8V2wHA7tI7bzW/kiLyqNP7nulD9nTtwbkNM6RvbDRwV77CF0TB/wLe0HQSYtVj
+ FK1vqauUpSewgzO7lGxBwEeay5IulTGLUn1hW4bJh7JflKsHT9ZzeqfijTWwL09r2LcU6lU032K
+ wltexS2fJ35U2foBSW8FbQAmixAmOpMl0bO13CkoUeSTDal6Y2GpmIkTxP9HeDGzqFevpoU+kBp
+ 1zqK4hv755Mn7unL9Iw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NSBTYWx0ZWRfX/BrGQDlxRZZ/
+ XkAEQ7zv7UzeWjursgXHDSg39gADYMQBDtqJHpqm7ZyTIkSbxT9fbSLgxgBeYj85orZFLcLpYcU
+ /l3LCKilMt5NzBbR16/KoWbd038Ryto=
+X-Proofpoint-GUID: rwahlAmLAY_tshijpQluUUz334yUDN3m
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1011 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160085
 
-On Wed, Dec 16, 2026 at 1:23=E2=80=AFPM Sean Christopherson <seanjc@google.=
-com> wrote:
->
-> On Wed, Dec 09, 2026, Yosry Ahmed wrote:
-> > KVM flushes the TLB on nested VM-Enter and nested VM-Exit, but not when
-> > forcefully leaving nested. In this case, L2 TLB entries can leak into
-> > L1. Flush the TLB after forcefully exiting L2, similar to nested
-> > VM-Exits.
-> >
-> > Note that vmx_leave_nested() handles this correctly, as it reuses
-> > nested_vmx_vmexit(), which handles the necessary TLB flushes on an L2 -=
->
-> > L1 transition.
->
-> I would very strongly prefer to have svm_leave_nested() synthesize a nest=
-ed #VMEXIT,
-> and yes, send that to stable@.  As Sashiko pointed out[*] (and I'm pretty=
- sure I've
-> pointed out the same TSC issues), there are more flaws lurking, probably =
-far more
-> than we realize.
->
-> AFAICT, this doesn't have a hard dependency until the nSVM portion of the=
- series,
-> so I'm thinking I'll grab these shortly after the 7.5 merge window:
->
->   KVM: nSVM: Drop svm->nested.initialized
->   KVM: SVM: Only flush the fallback ASID when used by a different vCPU
->   KVM: SVM: Use a static ASID per vCPU
->   KVM: SEV: Explicitly initialize the per vCPU ASID on SEV VM migration
->   KVM: SEV: Expose sev_get_asid() outside of sev.c
->   KVM: SEV: Do ASID initialization at VMCB initialization
->   KVM: SVM: Fallback to flush everything if FLUSHBYASID is not available
->   KVM: SVM: Add helpers to set/clear ASID flush in VMCB
->   KVM: x86/mmu: Support specifying reserved TLB tags
->   KVM: VMX: Generalize VPID allocation to be vendor-neutral
->   KVM: SVM: Document number of ASIDs CPUID setting
->
-> and then let you iterate on the nSVM side of things.  Or I may post a new=
- version
-> of just the above patches in order to pre-resolve conflicts with "Always =
-target L1
-> when handling steal-time PV TLB flushes" (which is what got me looking at=
- this).
+The loop in log_used() always does only 1 iteration because
+successful log_write_hva() overwrites the loop limit with 0.
 
-IIUC, you want svm_leave_nested() to be reworked to synthesize a
-nested #VMEXIT as the stable backported fix *and* a prerequisite to
-the rest of the series (the nSVM) portion, and you'll grap patches
-2-12 in the meantime. Did I get that right?
+Introduce a dedicated variable to store the loop limit.
+
+Fixes: 816db7663565 ("vhost: correctly check the return value of translate_desc() in log_used()")
+Signed-off-by: Konstantin Shkolnyy <kshk@linux.ibm.com>
+---
+ drivers/vhost/vhost.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index 241a2e2a6e24..224c9b8d03df 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -2625,17 +2625,17 @@ static int log_write_hva(struct vhost_virtqueue *vq, u64 hva, u64 len)
+ static int log_used(struct vhost_virtqueue *vq, u64 used_offset, u64 len)
+ {
+ 	struct iovec *iov = vq->log_iov;
+-	int i, ret;
++	int i, niov, ret;
+ 
+ 	if (!vq->iotlb)
+ 		return log_write(vq->log_base, vq->log_addr + used_offset, len);
+ 
+-	ret = translate_desc(vq, (uintptr_t)vq->used + used_offset,
+-			     len, iov, 64, VHOST_ACCESS_WO);
+-	if (ret < 0)
+-		return ret;
++	niov = translate_desc(vq, (uintptr_t)vq->used + used_offset,
++			      len, iov, 64, VHOST_ACCESS_WO);
++	if (niov < 0)
++		return niov;
+ 
+-	for (i = 0; i < ret; i++) {
++	for (i = 0; i < niov; i++) {
+ 		ret = log_write_hva(vq,	(uintptr_t)iov[i].iov_base,
+ 				    iov[i].iov_len);
+ 		if (ret)
+-- 
+2.34.1
+
