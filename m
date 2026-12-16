@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797387934;
-	b=3NFQAUb2aqSRCQI4lllfu23Uisw5dhHISS/CFXit/omEOskWpFna2Lxj9w2rung0Kvdk
-	 YVe8v0mbxWSNtvaEkTxbk/di4TZ0LS0kZTZTjW9v5DaxjtuDTY1avVoYaZASCS2aMefom
-	 JXERfFp0C73z7HVzZFokSjUYIvAVBlvzl0uatitcesluAc8Pssa5NiBf55w273MZ3EEIW
-	 1BSfnCiGqsICABcBdV+0cKM1AiTCOAKlKNMVe0r01fpoGecFucFC14hAYWWrZNQ+ZPWv7
-	 Tzy02Odnj35p59h68O82lLlnHUsauNscUzXU3xf+KnZWsN14aV4uKItWuM21EqV1wpA==
+	t=1797389283;
+	b=T0das7Ia08KpJSmMXybYf20BrAEfr9ZUDhhhHO7EeabLKPrGQAx747GsVwqJ5JR7jG8D
+	 UxKi6tRUcpP8X63SPw+ON+s3kWHCI6/Cv6c2FLCuDJnuqF37d1v587hU4u5jMYbEnUqBh
+	 cfJ6OtpeFwvI4Dqc8pJdletOXjDyj6tn8hL4l5nk+fW4xXC9hKSBCyYmUtynoDVeC1ReN
+	 YSz1djdjo2B/ouIjMITbDKDe3m5IKcou6Q9E0FQFClEW7PcjbnAagPq/jIuLa8hCHgcB4
+	 p5pfJc7BAfxPmSPxUq6gfUEIAVXntgKfjvX2xQrEJ7LqvSsgc8KYllfMS+Utvz75jBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797387934;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dAFkhWDVWxbBRV3MwJS9LaSQVxquKpKmX3unb+RAJhI=;
-	b=FcWP1lcm6Mnr+PxZmHKco6lEaB4vwCTi3PCmJhr/dKVwRtyq4I75F81zeaikaIZNtstF
-	 4y6GWGK+KbIcekSegqTvFmwysEhTz4fXY30NdGLYVOSHtIitDavgOFAz0ZpnuGjfki5BK
-	 1J6x+P/Tsb7nBTZXq0NPS+PB2vs7MAQvrulVUBdJeH3eOow6EFE/50+QJxBYSgyfJ35gm
-	 LljDC0A6AfSTK4Qq55RcypI4MjxsEtb4Ch1UKcjmhPCbpz7gRITonTwInxRzy+M5BWnek
-	 4mNbhFVHebQf9a6Igo79GLPqhEPBSCfd29TsNyvlGbSZcR3CPOsHo8vNLeOf1F1r4og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389283;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=185pvwuy2+fzYIQ7lTCqzHtDRIAs/0IEFDFxDuD83tI=;
+	b=KAh3Qki+NxsveUUEbLbMJzU7G7JzcuXpwY4Srx28oMgPHKHnrKq4bO+TPCpkCFhm44Yj
+	 qribn90XeEC1AHhEZ6TYjJ+N5SNauu+Fek5NlRRFyjZQoNwWGQZipqXgf5xhhxWQ7gFVS
+	 QCPbZ9Ktac9PmvJAlrrgNbQt60VuF+7QUOozbv2s1l+f8A8kJZwYGaFCWpnkfzUhONFAm
+	 MkSqjAaMLrCs+cwwZky3DYoOwCK2/5R0IiiV7HBRxJneG8pe0uNJPrKo9ar4o4sNG8mDz
+	 klzwX2xr2tFcjfKnsilJUZOf5OeZO4zN/Efnf5c7B5Ez4ZRMjtWtq8R2VSgVbw2Y2Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UB9dRbQ5;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JarXEwif;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C488606A6A6;
-	Wed, 16 Dec 2026 02:25:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C488606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEF2606A31D;
+	Wed, 16 Dec 2026 02:48:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UB9dRbQ5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797387933; x=1828923933;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=dAFkhWDVWxbBRV3MwJS9LaSQVxquKpKmX3unb+RAJhI=;
-  b=UB9dRbQ53/rPP1wz/A4Gp4SngSHnDR9zfoYR7xG1HNmJ2nZmUX8PwiQf
-   CJMKvCDVPbwKdkh51twI5umxecNkEzoXdYhiMrpIpZRgtUhgyfkap/2nY
-   2yP/KTNs0Qj8VYatZ89O0m1ksz6kb3OfQ3bcfFyOTc5L0mZLkWETkVrUN
-   BFzSWQY/6qhoblFLXkX7d0r4lCfB4GZbWvjiD6g5jCPT/fupTaMAWKg4Z
-   PS8uZy4rKPbX3zbqwHs9+HSlI57db6vB482fpixCwzbVwf+uG/v6j0VX9
-   hxcWwHWsJyui+xaIJxc8b0vycaSgivlWx772yMv1jKFapuTcKxCh3CwTH
-   w==;
-X-CSE-ConnectionGUID: IUeThtc0TK6pTxEr2Ih5mg==
-X-CSE-MsgGUID: f/EmjqY8SzG226tKQo2Qfw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6592450"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6592450"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 18:25:33 -0800
-X-CSE-ConnectionGUID: hQfBlqNwTIq19aqKR04K7g==
-X-CSE-MsgGUID: f1ktTknOSwuiQmBHq3Wacg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17110500"
-Received: from lxy-dev.sh.intel.com ([10.239.48.89])
-  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 18:25:28 -0800
-From: Xiaoyao Li <xiaoyao.li@intel.com>
-To: Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Xiaoyao Li <xiaoyao.li@intel.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev,
-	kvm@vger.kernel.org,
-	chao.gao@intel.com,
-	baolu.lu@linux.intel.com,
-	zhenzhong.duan@intel.com,
-	kevin.tian@intel.com
-Subject: [RFC PATCH 3/3] x86/tdx: Remove __tdcall_ret() and __tdcall_saved_ret()
-Date: Wed, 16 Dec 2026 08:58:57 +0000
-Message-ID: <20261216085857.342240-4-xiaoyao.li@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216085857.342240-1-xiaoyao.li@intel.com>
-References: <20261216085857.342240-1-xiaoyao.li@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JarXEwif
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A291C1F01565;
+	Wed, 16 Dec 2026 02:48:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797389282;
+	bh=185pvwuy2+fzYIQ7lTCqzHtDRIAs/0IEFDFxDuD83tI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JarXEwifD0zuL9kW1ItHODqw3BrkO7NQtoKYjG9zar7xkvODjk0/uGvyUw+3az+dP
+	 Iim3blYSJ4CrY/dvWy4OLLckayZeWe3mu0F1cInvixLFLLJe/O6nR587FegfJP9nsU
+	 3Jv6l2SiFU37wIyrhIAqWFe86LSVPlh6rJ3jCCyKjCw0gyttlxcnRO2x36dSrgzssb
+	 mdYf6clIO/i5N41v/wnbv4emHBFe+tNKpLtAOUj6z6el/CgSCEG7MPhM/aPNA3uWCV
+	 QO8pdaLQsVqLYcHzVaDYTypjO08tj7SNP2Qno4zhnCAsQ0/LYebxxK2n+yGqmfvPBf
+	 N7Y45H6GFI78Q==
+Message-ID: <sashiko-outbox-271911@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
+ in reset_orphans
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bobby Eshleman" <bobbyeshleman@meta.com>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -95,95 +61,144 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 02:48:02 +0000
 
-All TDCALL users have been converted to __tdcall(), which passes and
-returns all registers in 'struct tdx_module_args'.  Remove the now
-unused __tdcall_ret() and __tdcall_saved_ret().
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Critical] vhost/vsock: TCP_CLOSE in reset_orphans bypasses
+  vsock_connect() guard
+- [High] vhost/vsock: missing Signed-off-by trailer placed below
+  tear-off separator
+- [High] vhost/vsock: TCP_CLOSE in vhost_vsock_reset_orphans() strands
+  rx_queue data
+- [Medium] vhost/vsock: sk_err ECONNRESET with TCP_CLOSE causes
+  inconsistent recv/poll
+- [Medium] vhost/vsock: lockless sk_state write races with recvmsg() and
+  sendmsg()
+--
 
-Leave the 'ret' and 'saved' parameters of the TDX_MODULE_CALL assembly
-macro alone.  They are still needed by the host side SEAMCALL wrappers
-__seamcall() and __seamcall_ret().  The same consolidation can be done
-on the host side as a follow-up, after which the macro can be
-simplified to always save and restore all registers.
+commit 00e46cb89929cfb3e748db26cce5bf552e669d92
+Author: Bobby Eshleman <bobbyeshleman@meta.com>
 
-Signed-off-by: Xiaoyao Li <xiaoyao.li@intel.com>
----
-The comment above 'struct tdx_module_args' only talks about TDCALL and
-its helper. However, the struct is also used by SEAMCALL and its
-helpers. I didn't fix it in this series and leave it for future cleanup,
-because it's irrelevant to the theme of this series.
----
- arch/x86/coco/tdx/tdcall.S        | 36 -------------------------------
- arch/x86/include/asm/shared/tdx.h |  4 +---
- 2 files changed, 1 insertion(+), 39 deletions(-)
+> vhost/vsock: do not use SS_UNCONNECTED for sk_state in reset_orphans
+>
+> Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+> intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
+> vhost_vsock_reset_orphans(), which still sets sk_state to
+> SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
+>
+> Set sk_state to TCP_CLOSE. Like other cases of the peer going away
+> (e.g., RST), recv() now returns EOF instead of -ECONNRESET.
+>
+> Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
 
-diff --git a/arch/x86/coco/tdx/tdcall.S b/arch/x86/coco/tdx/tdcall.S
-index bc5b039b0e9e..0176cd2c2fdb 100644
---- a/arch/x86/coco/tdx/tdcall.S
-+++ b/arch/x86/coco/tdx/tdcall.S
-@@ -26,39 +26,3 @@
- SYM_FUNC_START(__tdcall)
- 	TDX_MODULE_CALL host=0 ret=1 saved=1
- SYM_FUNC_END(__tdcall)
--
--/*
-- * __tdcall_ret() - Used by TDX guests to request services from the TDX
-- * module (does not include VMM services) using TDCALL instruction, with
-- * saving output registers to the 'struct tdx_module_args' used as input.
-- *
-- * __tdcall_ret() function ABI:
-- *
-- * @fn   (RDI)	- TDCALL Leaf ID, moved to RAX
-- * @args (RSI)	- struct tdx_module_args for input and output
-- *
-- * Only RCX/RDX/R8-R11 are used as input/output registers.
-- *
-- * Return status of TDCALL via RAX.
-- */
--SYM_FUNC_START(__tdcall_ret)
--	TDX_MODULE_CALL host=0 ret=1
--SYM_FUNC_END(__tdcall_ret)
--
--/*
-- * __tdcall_saved_ret() - Used by TDX guests to request services from the
-- * TDX module (including VMM services) using TDCALL instruction, with
-- * saving output registers to the 'struct tdx_module_args' used as input.
-- *
-- * __tdcall_saved_ret() function ABI:
-- *
-- * @fn   (RDI)	- TDCALL leaf ID, moved to RAX
-- * @args (RSI)	- struct tdx_module_args for input/output
-- *
-- * All registers in @args are used as input/output registers.
-- *
-- * On successful completion, return the hypercall error code.
-- */
--SYM_FUNC_START(__tdcall_saved_ret)
--	TDX_MODULE_CALL host=0 ret=1 saved=1
--SYM_FUNC_END(__tdcall_saved_ret)
-diff --git a/arch/x86/include/asm/shared/tdx.h b/arch/x86/include/asm/shared/tdx.h
-index 56d741065783..235a6376395a 100644
---- a/arch/x86/include/asm/shared/tdx.h
-+++ b/arch/x86/include/asm/shared/tdx.h
-@@ -123,7 +123,7 @@
- #include <linux/compiler_attributes.h>
- 
- /*
-- * Used in __tdcall*() to gather the input/output registers' values of the
-+ * Used in __tdcall() to gather the input/output registers' values of the
-  * TDCALL instruction when requesting services from the TDX module. This is a
-  * software only structure and not part of the TDX module/VMM ABI
-  */
-@@ -153,8 +153,6 @@ struct tdx_module_args {
- 
- /* Used to communicate with the TDX module */
- u64 __tdcall(u64 fn, struct tdx_module_args *args);
--u64 __tdcall_ret(u64 fn, struct tdx_module_args *args);
--u64 __tdcall_saved_ret(u64 fn, struct tdx_module_args *args);
- 
- /* Used to request services from the VMM */
- u64 __tdx_hypercall(struct tdx_module_args *args);
--- 
-2.53.0
+[Severity: High]
+The Signed-off-by trailer was placed below the "---" separator, so it
+was stripped from the commit message when applied.  Move it above "---"
+alongside the Fixes tag.
 
+> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+> index 88a310390eb0a..fd224f7681d92 100644
+> --- a/drivers/vhost/vsock.c
+> +++ b/drivers/vhost/vsock.c
+> @@ -789,7 +789,7 @@ static void vhost_vsock_reset_orphans(struct sock *sk)
+> =20
+>  	sock_set_flag(sk, SOCK_DONE);
+>  	vsk->peer_shutdown =3D SHUTDOWN_MASK;
+> -	sk->sk_state =3D SS_UNCONNECTED;
+> +	sk->sk_state =3D TCP_CLOSE;
+>  	sk->sk_err =3D ECONNRESET;
+>  	sk_error_report(sk);
+>  }
+
+[Severity: Critical]
+Can setting sk->sk_state to TCP_CLOSE here bypass the once-established
+guard in vsock_connect() and corrupt vsock_connected_table?
+
+After VIRTIO_VSOCK_OP_RESPONSE, virtio_transport_recv_connecting() sets
+TCP_ESTABLISHED and inserts vsk into vsock_connected_table.  If
+vhost_vsock_dev_release() runs before vsock_connect() rechecks sk_state,
+TCP_CLOSE misses the guard and resets sock->state to SS_UNCONNECTED:
+
+CPU0                              CPU1
+vsock_connect()
+  schedule_timeout()
+  (OP_RESPONSE sets TCP_ESTABLISHED,
+   adds vsk to vsock_connected_table)
+                                  vhost_vsock_dev_release()
+                                    vhost_vsock_reset_orphans()
+                                      sk->sk_state =3D TCP_CLOSE
+  if (sk_state =3D=3D TCP_ESTABLISHED ||
+      sk_state =3D=3D TCP_CLOSING)    <-- missed
+  sock->state =3D SS_UNCONNECTED    <-- still in vsock_connected_table
+
+Retrying a non-blocking connect() on vhost_transport followed by
+shutdown() clears SOCK_DONE while vsk is still linked, so a second
+VIRTIO_VSOCK_OP_RESPONSE calls list_add() again on vsk->connected_table,
+corrupting the list and leaking a socket refcount.
+
+Retrying connect() on a different transport frees vsk->trans before
+vhost_vsock_stop() and vhost_vsock_flush() drain in-flight TX skbs,
+causing a use-after-free or NULL pointer dereference in
+virtio_transport_consume_skb_sent().
+
+Because sock->state is back to SS_UNCONNECTED, listen() also succeeds
+while vsk remains in vsock_connected_table with a transport assigned.
+
+[Severity: High]
+Does unconditionally setting sk->sk_state to TCP_CLOSE here strand unread
+data in vvs->rx_queue?
+
+In __vsock_connectible_recvmsg(), sk->sk_state !=3D TCP_ESTABLISHED with
+SOCK_DONE set returns 0 (EOF) immediately without draining vvs->rx_queue.
+If a guest writes data and exits before host userspace calls recv(), the
+buffered bytes are lost while SIOCINQ and poll() still report them.
+
+By contrast, virtio_transport_do_close() only transitions sk_state when
+vsock_stream_has_data(vsk) <=3D 0 so queued data can still be read first.
+
+[Severity: Medium]
+Does leaving sk->sk_err =3D ECONNRESET here contradict the commit message
+and leave EPOLLERR permanently latched?
+
+A SOCK_STREAM thread already blocked in vsock_connectible_wait_data() has
+passed the sk_state check, so sk_error_report(sk) wakes it and
+__vsock_stream_recvmsg() still returns -ECONNRESET rather than EOF,
+unlike VIRTIO_VSOCK_OP_RST which does not set sk->sk_err.
+
+Meanwhile, a post-reset recv() takes the TCP_CLOSE early exit in
+__vsock_connectible_recvmsg() and returns 0 without consuming sk->sk_err,
+leaving vsock_poll() reporting EPOLLERR indefinitely.
+
+[Severity: Medium]
+Can the lockless write to sk->sk_state race with vsock_connectible_sendmsg()
+and __vsock_connectible_recvmsg() and return spurious -ENOTCONN errors?
+
+vhost_vsock_reset_orphans() runs under vsock_table_lock without
+lock_sock(sk).  Previously SS_UNCONNECTED matched TCP_ESTABLISHED, so the
+store did not change an established socket's state, but writing TCP_CLOSE
+now races with lock_sock(sk) holders:
+
+CPU0                              CPU1
+                                  vsock_connectible_sendmsg()
+                                    lock_sock(sk)
+                                    peer_shutdown & RCV_SHUTDOWN =3D=3D 0
+vhost_vsock_reset_orphans()
+  vsk->peer_shutdown =3D
+    SHUTDOWN_MASK
+  sk->sk_state =3D TCP_CLOSE
+                                    sk->sk_state !=3D TCP_ESTABLISHED
+                                    return -ENOTCONN  <-- instead of -EPIPE
+
+In __vsock_connectible_recvmsg(), the lack of barriers between
+sock_set_flag(sk, SOCK_DONE) and sk->sk_state =3D TCP_CLOSE also allows a
+weakly ordered CPU to see TCP_CLOSE before SOCK_DONE and return -ENOTCONN
+instead of EOF.
+
+Because vhost_vsock_dev_release() calls vhost_vsock_reset_orphans() before
+vhost_vsock_stop() and vhost_vsock_flush(), virtio_transport_recv_pkt() can
+also read and write sk->sk_state concurrently.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-vhost-rese=
+t-orphans-state-v1-1-97ceb06b193b@meta.com?part=3D1
