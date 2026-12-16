@@ -1,131 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436559;
-	b=Km4ZUj2QtRq4zfYpB1dunJLw15UV5DCpzDSY68PgMWodRFASaIYyhXMx1bUBizog5rhc
-	 6Me8m1WwrX0OKqUFdJQIUxgtfs+7u7EyJU5u1QF6ZBM9EWCcm3p+Lu/Fep6EHR1wPMICX
-	 RajRMag08fgt8/0JAmjKQ+PweAmGB2lRavxVdaiHCRqlDmsZl/lpRd3uZp/KfAJD3TLic
-	 d8Mmk+RcHpimrLuNvuWdRFk3btjreUhG8BbdUicrmXd9ZbDXqZmDdGa8XVpj/WlnuZqmv
-	 +1Mj+xNJGRnUWS0KE3Ga6UUd4VzDV1E1QKAkwPskXszHJYi4GQj8erDKGLoYMgoA2jA==
+	t=1797437152;
+	b=oopJFUC0HJTZAa4iJyzHFS+JQPM2OQcfGWe/5BUUS9duQlbCfopwukCr2bnSVcBTDJgg
+	 p+sIIKnIZKZz0rf6pHDZ++lOXLjHP8Is+w7fQDOd82m9eRFROVwDWvvfxASo46LheZoD0
+	 LVjZtrQlTOYUIpMgg2E0l9sOIYfdQLhElhATiyUZPFR6Dk1eHwA5ySawBsSuDk2hU7be2
+	 EFMY+NcoIGJ/m/tlMFtxjU+5JBhrLPZPo0fD5oPat8MHz0UJmPsFTT0vMJSU7T0DJlGqb
+	 ezSUtG1RbxUIOEJpS/jcZZhazoXW1ltMGMV1VAAnJe3A51t6SUhgoCvNHqe6Fkn0BNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436559;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LLE4IMxGvR6Mk0qr8GD8TAgK5JkLaeBxmeCDS4PseTU=;
-	b=E2pKOLVl4qtSE/m5eIUqcbzOT1VAfV6ykggZVdKEzd/Fj+OLlmDcrzfv/doncazpjBlg
-	 qSDBDy60ij71qvInF5vw46rwGBnkzYrLzY2BMQkXcwuIsUyrq0fodw0DJOfTrkYLDJXtK
-	 ZlnDttaDchGZVkMlZXOu+khVGbani/Ttjjy1b5rDecOuRzrwyxPMEOo8W/HZ4P+W/uNjt
-	 E9FBP39u4Kq5Zsg/sGL0iCG35TWD8UAAHAbR0BeL8TWGAN4XxE6rdGjXd1v8LgCxtjEtV
-	 K+BX5Ts4qiTDfcoKpdZ6VK32yv42rbJXHsbejRC4NpR2Wtm2RDaMgq6YqHKyOvt8nfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437152;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tqO2e5bj/vWrwhTTOUqeUG84pcapNGSWXdGQUABNCUQ=;
+	b=UF/G9k1tBfYlA0DzVE6a2UOBzxrGH1KBXEtbh/JLUm9uvJ5+XV2uClVKTmebM1OVoYhn
+	 RWlDL6ij0OEdY8D+wEPpQwqMNusYYFIChs81NWpT5SUF1GGz8wV1L2cAAEnUzIJPbTYDC
+	 wsYDX4p7d8gbkS5SWeGs9Pxs0dJDtFcvIGKLr7NU9Qs5OeihDitKWxaJU2O1RsXpDY7DQ
+	 yeBfnYkxAo+q6Jm3ZQNsSliPtwU5qpZAN6gr0Oc7yQMSCQZbvVuckXUkRjQje2ACk6bsq
+	 bp77f124zA7Mavjjf1t743zFWJy9hqD+nuJqWgGwMv4am0bZ4sL5bNsl7CAvAigTW1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=Kvz6pwSs;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=j3Ki1Ww3;
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CfnydbRn;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291CE606A326
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 15:55:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 291CE606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6461606A333
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 16:05:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6461606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=Kvz6pwSs;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=j3Ki1Ww3
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 6DB8014001F2
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 10:55:58 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Wed, 16 Dec 2026 10:55:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797436558;
-	 x=1797522958; bh=LLE4IMxGvR6Mk0qr8GD8TAgK5JkLaeBxmeCDS4PseTU=; b=
-	Kvz6pwSsCfLZgCLHbVS4+ewiCeh0UZagdYo0JdU3NRe9Mkb7SSZZZXei7CwyYAQU
-	DDxLzqW9BDDcF0irs5wrwQ3ua9Z4bfvJZiHzoK580cb5+Sh2a0ZPbAB/IyJi82WI
-	YLba2fiJx/d3LmOCCX2uLYSU/zK4+9JvsYbOQqd7dZi5O5vcxlVaBEy7bvctJn9e
-	lZmMLRNpuU7iG1HYgjnKI3bKZPxOnQC6uxTwa3HZC3aKT6IkgyOLNjKPVgcJJUxS
-	XKZSirMp2T/s22FZXRviCnehQ6ffWIZ8KyVfraI2pY534e2lQd/PhHTaaQjKHb/a
-	FTCyAAbzNsVw5l+zZxL/yQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797436558; x=
-	1797522958; bh=LLE4IMxGvR6Mk0qr8GD8TAgK5JkLaeBxmeCDS4PseTU=; b=j
-	3Ki1Ww3nalR5rVvepDNgHURhy5WxQgvstPdes7pTkc5W3CUSxjneEvHNAfxhj9oU
-	zoUWD3db1cMFd1WJ/pUf27k7l7lErCx4gVwLtpcGkiIgvSNMuSw6poBsvWnk0kKU
-	MccQp4l7rmNAuT2UvpBNK8ZYPC0bCFryh7JA4ns89mbkxX33mhuP+S0To3JkuAfa
-	NkErCyonllIVk8wDWvNno6SNQZwDKmkQO1lNZ07BVbj+vyo4hIBQXTQfhxhin43Q
-	r92OwNlpE1W0yyNlPbpj7i8QbAjPLk9MXyQrhq1MwSDonSpF+MYuq/WG5Z3KWb3P
-	dE59IlFiSeKkm+SD++zYw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797436558; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:bHfaLEQyhn1+0aEBTD8wTg5NsHaTqUlmHEIwZl7z74lZ3c5
-	4CsZ9b1USATg4dU0m9Bh09qpZ9r+gTztHIc5fXU8O+xmPmVc7LM3fMiPOXc9evcq
-	DVkdqAtLUk2vYLDm3pOitCC32Zg0EEmhyoRYCE3FVU5ybaGcJ6LUJd2ZkOa2MqSn
-	IU1UrfvOAv1Jv5TK5suShxDUBy4itBC/Zf46XZyp9iCV7uaxqH3iP4myY2v7K3q3
-	l61dxEMxpAd56Zw1DH8SI8TmGRWBM/g6tvrPeNldNh+GsGNv+fI5SlEJp3gTRdg5
-	8bqinaS7dPDVPBs3BpoWAz/lak9aUphHx0Fv0vA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:R+mJzscGm65odkjRivhhysaUgakJb3BGuG80lZsXuo8=:DSvrv/T/Tiu7ZUBLanp5hPb8xuaIkg5f9vF0OLh4WBE=;
-X-ME-Sender: <xms:jrQiayadgSjo_oSi34Yv76DN2mjrL_whC_Aygt6T_jS7XxxlHBS-RQ>
-    <xme:jrQiaxvX6TLgO6Ta-QfbxevdrTc2yAAyHF8Oil5ThmZguBiOPCff2G02WGyjm8wTP
-    1UD1SZ_SpElJ7goAgqf14b_xagDm-qFz1nCdpSt7JS-kxp09v9GwA>
-X-ME-Received: <xmr:jrQia-l6rDUPtskw7QBMNQPgSEV0IeDcToUsI-BcUf8pLZEFSobq_Dn8pjF5JQ>
-X-ME-Proxy-Cause: dmFkZTFtCXlFAMfbcif3zP0FqyMJUVR83mVJ9JeNY2DjuWVhIdL2XSMBCBMi9QJy9tLuUS
-    SLZzMXRxSl3mqTy+aWNA7pUZrfwur1OmYwf17t/V7sjrJIcTMxj0NzkgtetV5MfETmPoJH
-    g+moET8L6qgf2D1kbNmShCnUmLIOQzWv9faeOpP4pkmna4fmS8p08ajBk9LD1zCyFJf5Az
-    a2xGovWMccpvWMeCMdlUKwKGiCubC9uFfqpixf+II5WRTuhpaEPiyG9hNh+WLI0gV4Zenl
-    IJDnsii0eg225ZGDXv4LYqhjyCZ9UVDJCUoT/GhBU2OK6dBU4yJgprrR1ykluBuuh3sldB
-    mFP/WUbAlvl37mxZGLi9l9eUUYnrsWdIHCB3P/DsmEMeAIXFwjrqMqCLDd11lBZdM+sYR8
-    9wADyO2+pjl5PPYiFW5fO5xIpj2/XVhe8G6wszYZiIIsfkmqxjPPwOgfOPYp9TbmN73MSr
-    02YnQsDNyKuJJyZewOixjHuuQwcXpKE0inmeQPqwYvWySYFaChyu47oCCB+Hl1fDbYQn2I
-    f5G7QaVzyP+ntKg5mKT3BCi8w2XTzNgPFzq6oBTvb+AVFXZ7tdPjMVV55kaGCkiTsu7B3p
-    yMM3BV3U6atKP1QyTejnWmlNPg3llKczeWbqZ3ihlpwlBnwWM7X621TS4kAA
-X-ME-Proxy: <xmx:jrQiaxxq7nZ3VPq26VzW5CH8DJDpy16n8OuGf0AjwWPIHE10wY9aPQ>
-    <xmx:jrQiayzyibMasF1vAX7LrUVCZYvUxRUSTw94sOibvwbKm2lU_2VHjw>
-    <xmx:jrQia499hew7hqHWWc_uVjVR0G-2CCQG0Vct-HRez3XBG-6VRlmMbA>
-    <xmx:jrQia6-iOHKCVTjNI4wQbZQXLUPN-RGZLLXoTfdNooGdVx1CSPq71Q>
-    <xmx:jrQia1FwavIMmCCgSU3wydW_q-3A_8Bim3KFBcrNaLpPRk7j8pn_weSZ>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 10:55:56 -0500 (EST)
-Date: Wed, 16 Dec 2026 08:55:55 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: Vipin Sharma <vipinsh@google.com>
-Cc: Mina Almasry <almasrymina@google.com>, Peter Xu <peterx@redhat.com>,
- Andrew Morton <akpm@linux-foundation.org>, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, David
- Matlack <dmatlack@google.com>, Shuah Khan <shuah@kernel.org>, James
- Houghton <jthoughton@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Raghavendra Rao Ananta <rananta@google.com>, Simon Song
- <xinmengs@nvidia.com>, stable@vger.kernel.org, Ankit Agrawal
- <ankita@nvidia.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- alex@shazbot.org
-Subject: Re: [PATCH v4 1/3] vfio/pci: pass FAULT_FLAG_WRITE to
- vmf_insert_pfn_pmd/pud()
-Message-ID: <20261216085555.4c1a2125@shazbot.org>
-In-Reply-To: <20261214191255.GA3228929.vipinsh@google.com>
-References: <20261211190049.1029532-1-almasrymina@google.com>
-	<20261211190049.1029532-2-almasrymina@google.com>
-	<20261214103711.64a2227b@shazbot.org>
-	<20261214191255.GA3228929.vipinsh@google.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CfnydbRn
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-18818daa3e7so65471c88.0
+        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 08:05:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797437151; x=1798041951; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tqO2e5bj/vWrwhTTOUqeUG84pcapNGSWXdGQUABNCUQ=;
+        b=CfnydbRnHT20fDLViY86XwAdr8F/JKgdrGjmLLhZXI5zr++xV4W980UrVyxJYhnYlg
+         NTtzyE9lv8D2mJx+OHd7Q2cyLnP+ip1sLDfDwLg4buIPtyLOpYKxjGp9kFQCaWUFMuMh
+         LFzOsFKJXZJP7ykclaEkTAeg7V32FZctte0pwTUsf8S3qbAp05qEJzYWiHIrp5mXS7cW
+         wYS5Hzp52RlI0RzPIQ01RflQUoFF7mVGDjbjksOpDHbzSj46rnRyINm9k+in1vjl32Cg
+         cEqFKvRsXnhW+sWhzEsZmYCJy//EAlrIFOIG0HO1h84H2yHiyoJBx6vGyiOsvmWx9jZt
+         Nw3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797437151; x=1798041951;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tqO2e5bj/vWrwhTTOUqeUG84pcapNGSWXdGQUABNCUQ=;
+        b=kSokyx4ER0JR+8JdL1UlDnHxpP3WlPBZzo/jiDFG8lOagZSMYrlYbQYB+yqcbMsZUd
+         /2jHgN5dsP47NQlViREyl1JIpYgCmACQCnvMA34IIWEaOK54E+7hnk0v3NsfyFvnevxz
+         fubJvm+GwlpJBvbI6G6VGg7a2KEji+DB2GFhbS6C0PTKlREPcLnEr6aRiwp0GcPYW8ig
+         3hjk/7pxCIgA1mHFNfbx/b5IpQwk46mKzijEOyGkFjvFigI/PgV32CXDuQZAejDZVIzw
+         PxQNi8TB/hkY3Ue1R4vR6679EL/DZPql3LEdCDDRCeun+MjD601u03hfgzsABftSRX4V
+         3SHA==
+X-Forwarded-Encrypted: i=1; AL+hErHxVd89qjKrAvs9mBfzRCWWMtKIO3TGAsjpePi7ZkCuGlfXLbP1ukv235VX3DRwGspR0Q4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbbiUyGYk5UDvJNyElHmRP2UVF9TrMOAVTm4EUNwwlaTuPng9d
+	d/YrReBFsd/vbjhQij3X0qGie8jEc540QJHoqzLmbbNH3en5DsomE5I+
+X-Gm-Gg: AZFdTZfY6LiPYyaPzy9wLunolu4xvS5DxU16DnwQp2vDmMD11e4QOLKWRZfoD3OcyED
+	suiSfW7s0K3Vs1g5YyLNYbP/UvlWGYzNGU56a8ESdUQhq97n3JmZQvD7vBN5uswdTLZE58z+IMY
+	z73sBMLkCfa0kB2X7mhzqowPU5u9w4nBtKyiS+Um4r6Xum/Ley6hcvpVCwFRWsmmF41oZrBJvAE
+	bhLXqzuZlgikrslb607Wn6a6YuQ3eNcfjXEhk33mAGvoGyhM95DuscMgbnoogiDzt5+ytNVawNs
+	Y7HH6angfRkshmpbq+uZPcrywhf6drXXZhXuQGvbYS9SPfXA/jsFoLOSgeKwRdKU3tHdksTi/s/
+	6DEpxgkatVqblX5DpFy4sGPssjHGn8CtbvKyOSjISv43ciOpVcvHhnkwfQn3KJTNKr9tc7MJd/H
+	WgrUumQdtgvYG/wO6qu6NXMw1iYMDGnGbsl3gUG2vbvg9maXsFxbVbLVMmY54+522yhDMxvn6Wi
+	48M82gl3swDcJxLYDOIXvCB8QlpQNElvDSFoujsg/uEyT8mf5vAtdvZsHeRnsXW53abnbM+CZMR
+	k9WCMaJ4Ak+oJJUHVlhwjvlXJjxQpt1E6O3RvLj60U1zo1kfmccgxf6ZT837VdxYGD0T8pkdgzr
+	pjXxqCwduSM0JB9nkfg4BP3LxYpjVsj53LDM=
+X-Received: by 2002:a05:7022:b18d:20b0:1b6:161f:b010 with SMTP id a92af1059eb24-1bad169a10emr385444c88.12.1797437150613;
+        Wed, 16 Dec 2026 08:05:50 -0800 (PST)
+Received: from localhost.localdomain (host86.190-225-170.telecom.net.ar. [190.225.170.86])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a9f3sm11572203c88.2.2026.12.16.08.05.47
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 08:05:50 -0800 (PST)
+From: Paulneja <paulnejaoff@gmail.com>
+To: mst@redhat.com,
+	jasowangio@gmail.com,
+	michael.christie@oracle.com,
+	mkp@kernel.org
+Cc: pbonzini@redhat.com,
+	stefanha@redhat.com,
+	eperezma@redhat.com,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	Paulneja <paulnejaoff@gmail.com>
+Subject: [PATCH v2 0/2] vhost-scsi, target: validate T10 PI scatterlists supplied by the guest
+Date: Wed, 16 Dec 2026 13:05:31 -0300
+Message-ID: <20261216160533.26497-1-paulnejaoff@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -135,113 +104,128 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 11:18:44 -0800
-Vipin Sharma <vipinsh@google.com> wrote:
+With VIRTIO_SCSI_F_T10_PI negotiated, a vhost-scsi guest hands over a PI
+buffer with each command, and vhost-scsi maps it into the protection
+scatterlist without looking at its layout. The DIF code in the target
+core walks that list in tuples of 8 bytes and assumes each entry holds
+whole tuples, and the block layer integrity code does not expect a PI
+payload that ends in the middle of a tuple.
 
-> On Mon, Dec 14, 2026 at 10:37:11AM -0700, Alex Williamson wrote:
-> > On Fri, 11 Dec 2026 19:00:47 +0000
-> > Mina Almasry <almasrymina@google.com> wrote:
-> >   
-> > > vfio_pci_vmf_insert_pfn() is the only caller of vmf_insert_pfn_pmd() and
-> > > vmf_insert_pfn_pud() in the kernel that hardcodes write=false instead of
-> > > passing vmf->flags & FAULT_FLAG_WRITE (unlike drm, panthor, and mshv).
-> > > 
-> > > On x86_64, normal MAP_SHARED | PROT_WRITE VFIO BAR mappings usually mask
-> > > this bug because vma->vm_page_prot already has _PAGE_RW set. However,
-> > > when vma->vm_page_prot starts read-only, insert_pmd() and insert_pud()
-> > > with write=false install a read-only huge entry without calling
-> > > pmd_mkdirty()/maybe_pmd_mkwrite() (and similarly for PUD). Subsequent
-> > > write-protection faults enter wp_huge_pmd() or wp_huge_pud(), which call
-> > > vma->vm_ops->huge_fault() to upgrade the entry in place. Because
-> > > vfio_pci_vmf_insert_pfn() passes write=false, insert_pmd() and
-> > > insert_pud() see !pmd_none(*pmd) with !write, do nothing, and return
-> > > VM_FAULT_NOPAGE, causing an unrecoverable infinite write page-fault loop
-> > > and host CPU soft lockup on the next userspace or KVM guest MMIO store.
-> > > 
-> > > In practice, this livelock is triggered with userspace soft-dirty
-> > > tracking (CONFIG_MEM_SOFT_DIRTY) when a process such as CRIU (during
-> > > pre-dump/checkpoint), a VMM live-migration loop, a memory profiler, or
-> > > an unprivileged process holding a VFIO device fd writes "4"
-> > > (CLEAR_REFS_SOFT_DIRTY) to /proc/<pid>/clear_refs. That clears
-> > > VM_SOFTDIRTY on all VMAs (including VM_PFNMAP) and calls
-> > > vma_set_page_prot(), stripping _PAGE_RW from vma->vm_page_prot for
-> > > subsequent huge faults. On architectures with software dirty tracking
-> > > such as arm64 without hardware DBM, passing write=true also avoids an
-> > > extra minor fault on initial write insertion (since pmd_mkdirty() clears
-> > > PTE_RDONLY immediately rather than waiting for a second fault through
-> > > huge_pmd_set_accessed()).
-> > > 
-> > > This bug was found by code inspection while auditing huge_fault handlers
-> > > and reproduced with a VFIO PCI selftest on a QEMU pci-testdev 2 MiB and
-> > > 1 GiB BAR mapping after writing "4" to /proc/self/clear_refs.
-> > > 
-> > > Pass vmf->flags & FAULT_FLAG_WRITE to vmf_insert_pfn_pmd() and
-> > > vmf_insert_pfn_pud() so write faults properly mark huge PFNMAP entries
-> > > dirty and writable.
-> > > 
-> > > Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
-> > > Cc: stable@vger.kernel.org
-> > > Cc: Ankit Agrawal <ankita@nvidia.com>
-> > > Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-> > > Cc: David Matlack <dmatlack@google.com>
-> > > Reviewed-by: James Houghton <jthoughton@google.com>
-> > > Signed-off-by: Mina Almasry <almasrymina@google.com>
-> > > ---
-> > > v3 -> v4:
-> > > - Rebased onto vfio/next (no code changes).
-> > > - Clarified commit message impact for arm64 without hardware DBM (avoids
-> > >   an extra minor fault rather than livelocking).
-> > > - Collected Reviewed-by from James Houghton.
-> > > 
-> > > ---
-> > >  drivers/vfio/pci/vfio_pci_core.c | 6 ++++--
-> > >  1 file changed, 4 insertions(+), 2 deletions(-)
-> > > 
-> > > diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
-> > > index 511dcb49d2f6..98b9d1f84536 100644
-> > > --- a/drivers/vfio/pci/vfio_pci_core.c
-> > > +++ b/drivers/vfio/pci/vfio_pci_core.c
-> > > @@ -1747,6 +1747,8 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
-> > >  				   unsigned long pfn,
-> > >  				   unsigned int order)
-> > >  {
-> > > +	bool write = vmf->flags & FAULT_FLAG_WRITE;
-> > > +
-> > >  	lockdep_assert_held_read(&vdev->memory_lock);
-> > >  
-> > >  	if (vdev->pm_runtime_engaged || !__vfio_pci_memory_enabled(vdev))
-> > > @@ -1756,10 +1758,10 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
-> > >  		return vmf_insert_pfn(vmf->vma, vmf->address, pfn);
-> > >  
-> > >  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP) && order == PMD_ORDER)
-> > > -		return vmf_insert_pfn_pmd(vmf, pfn, false);
-> > > +		return vmf_insert_pfn_pmd(vmf, pfn, write);
-> > >  
-> > >  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order == PUD_ORDER)
-> > > -		return vmf_insert_pfn_pud(vmf, pfn, false);
-> > > +		return vmf_insert_pfn_pud(vmf, pfn, write);
-> > >  
-> > >  	return VM_FAULT_FALLBACK;
-> > >  }  
-> > 
-> > Seems we're all happy with the actual fix, while the selftest still has
-> > some refinement.  Given we're at the end of the dev cycle, I'm inclined
-> > to split the fix here and apply it for v7.5.
-> > 
-> > Any objection?
-> > 
-> > Can I trust we won't abandon the selftest if the fix gets merged?  
-> 
-> My feedback in selftest patches was related to small nits and they can
-> come in a separate cleanup series also down the line, I will recommend
-> to have the selftests be merged with the change.
-> 
-> If needed, you can add my Reviewed-by in those two test patches. They
-> look good to me.
+So a guest can send a PI segment that splits a tuple, through its size
+or by crossing a page boundary, and make the host kernel access memory
+past the end of a scatterlist entry. What happens depends on the LUN
+setup:
 
-I don't have David's R-b for the selftests.  Thanks,
+ 1. An out-of-bounds write in sbc_dif_generate(), for a READ with
+    fabric_prot_type set or a WRITE to a LUN with PI.
+ 2. An out-of-bounds read in sbc_dif_verify().
+ 3. With an iblock LUN on a disk formatted with PI, where LIO turns PI
+    on by itself, a KASAN slab-out-of-bounds read in
+    blk_integrity_copy_to_tuple() followed by an endless loop in a
+    target_submission kworker on 7.3 and later. On 6.12 and 6.18 it is a
+    conditional write past the PI buffer from
+    t10_pi_type1_prepare()/_complete() instead.
 
-Alex
+Patch 1 rejects PI segments that split a tuple in vhost-scsi, where the
+untrusted buffer comes in, and fails those commands with
+VIRTIO_SCSI_S_BAD_TARGET. That alone stops every malformed request in
+the tests below. Patch 2 adds a similar check in target_submit_prep()
+for any fabric that passes a protection scatterlist: every entry must
+hold whole tuples, and the list must not be shorter than
+cmd->prot_length. It is the counterpart, for the protection scatterlist,
+of Jia Jia's "scsi: target: reject undersized passthrough data
+scatterlists" and does not depend on it.
+
+Affected versions:
+
+The PI mapping goes back to v3.16 (95e7c4341b8e), the READ path to v4.1.
+Reproduced under QEMU/KVM on v6.6, v6.12, v6.18, v7.3, 6.12.122,
+6.18.68, 7.3.9, v7.4-rc7 and next-20261215.
+
+WRITE with WRPROTECT=0 to a LUN with PI only became affected with
+1f5bc40e33d ("vhost-scsi: do not count PI bytes in the data length"),
+which is in 7.4-rc2 and in the stable releases above. Before that, such
+commands failed the transfer length check, and reverting it on 7.4-rc7
+brings that failure back while READ stays affected. WRITE with WRPROTECT
+set goes through sbc_dif_verify() and is affected either way.
+
+The code is unchanged in mainline as of d74658b96e25 and in
+next-20261215, and the series applies cleanly to d74658b96e25.
+
+Exposure is limited to hosts running vhost-scsi with T10 PI offered to
+the guest. QEMU's vhost-scsi "t10_pi" property is off by default.
+
+Backporting:
+
+Patch 2 applies cleanly to 6.12.y, 6.18.y and 7.3.y. Patch 1 uses an
+error label that is called revert_iter_get_pages before 7.4. On 6.18.y
+and 7.3.y that rename is the only change needed. On 6.12.y the context
+differs too. See the note in patch 1.
+
+Testing:
+
+x86_64 under QEMU/KVM, no network, 7.4-rc7 with KASAN and UBSAN. Lockdep
+was enabled too, but a lockdep warning that predates this series fires
+at VHOST_SCSI_SET_ENDPOINT and turns it off before the test starts, so
+it did not cover the test itself. The reproducer is a small userspace
+vhost-scsi frontend: it opens /dev/vhost-scsi, negotiates T10 PI and
+sends READ(10)/WRITE(10) with malformed and valid PI. A configfs script
+sets up the fileio and iblock backends (scsi_debug dif=1 dix=1 for the
+latter).
+
+Without the series the out-of-bounds write hits 1000 times out of 1000,
+and the test fails 4 of 13 cases on the fabric setup, 1 of 5 on fileio
+with PI, and 1 of 6 on iblock, the last one with KASAN and an RCU stall.
+With v2, all 24 cases pass, with no KASAN report and no stall. Malformed
+PI is rejected without touching memory outside the PI buffer, and every
+malformed command now gets a response. Valid PI still works: 1 and 4
+blocks, a buffer crossing a page boundary at an aligned offset, PI at
+offsets 4 and 59 within a page, PI split over two descriptors, WRPROTECT
+checks with a good and a bad guard tag, and reading stored PI back. v1
+failed the four cases with PI at unaligned offsets.
+
+Patch 1 alone and patch 2 alone each pass all 24 cases as well. With
+patch 2 alone, malformed requests fail with CHECK CONDITION.
+
+The bare metal run described in v1 was done with v1: an x86_64 box with
+a distribution 7.3.8 build, where stock and rebuilt unpatched modules
+showed the bug on fabric and on fileio with PI, and the patched modules
+passed. v2 was tested under QEMU only.
+
+Not tested: architectures other than x86_64, a real guest driver with
+QEMU t10_pi=on (the frontend stands in for it), and real PI hardware.
+
+The reproducer went to the maintainers privately with v1.
+
+Changes in v2:
+
+Patch 1 now checks only the length of each PI entry and no longer its
+offset, so layouts allowed by VIRTIO_F_ANY_LAYOUT that keep every tuple
+whole are not rejected. It also returns -EIO instead of -EINVAL, so the
+guest gets a response instead of a descriptor that is never completed.
+Both points came from Sashiko's review of v1. The subject changed to
+match, since the check is no longer about alignment. Patch 2 is
+unchanged. The tests gained valid PI at unaligned offsets, and the
+testing notes now say that lockdep did not cover the test, which v1 did
+not make clear.
+
+v1: https://lore.kernel.org/r/20261216061103.2950294-1-paulnejaoff@gmail.com
+
+Tool disclosure:
+
+This work was assisted by an LLM. I reviewed the series and the test
+results, reproduced the problem under QEMU/KVM and ran the test on bare
+metal myself, and take responsibility for the changes.
+
+Paulneja (2):
+  vhost-scsi: reject T10 PI segments that split a tuple
+  scsi: target: reject malformed passthrough protection scatterlists
+
+ drivers/target/target_core_transport.c | 33 ++++++++++++++++++++++++++
+ drivers/vhost/scsi.c                   | 13 +++++++++-
+ 2 files changed, 45 insertions(+), 1 deletion(-)
+
+
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
