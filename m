@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452779;
-	b=u0Aw9iV3Bl5p1ppolFUmcWdHVANKmRmCKTbDmjPg827GTcgM4CGLJvGIALn8RQZyAAKz
-	 LQTtoXvvCewE29TaEZek7uwGqtFT0qzf+xC5+Gw7QPHt0bCPamGHfjKFetOKsACjnK3mv
-	 vzC5rPxKxTBRyzs89WSx/xw4o7eOm+/zkJ/at4bGMSBhUr3Mkd6MvHuXrgGdPaASzQAvX
-	 WVGOG0dEyhqd+x10A6W8IOg1TqPTm0Qjz9EjOSn7Vo4Ri7vsqt4eHuVWYHffMEE90hQV3
-	 DxYuEsNcbamVIQNcaMoEiL7YegvF8E+Glq/xvaC0VEnJgKCF+rRnhbkmUvub4GjOzkQ==
+	t=1797452780;
+	b=ySIfEZesZpCBpJhgsC3l+/o4M441BRD9O80W98ysOfJmIjXXRmTTDMqOlYDE+Bk0d6e7
+	 fkPI/02sKlEurE7+xsdNzzGotVURppzUArzsSvFOZbo3Jf252Fo+224pAGo2tBzA3wEwm
+	 uiETbXpKEN9Hk2C4lXajs1qfTUp8lN4Rip874XDhbZssvRfAM1hg+/eiaAcrZqG30C0Uj
+	 V4Q6DXoZ5CihYuQTUeIffNm8q1fEACpKXT72+XLibZj7Wr2I7huYB26s/IiWjaIACoW57
+	 EtUID8UAMYO9sF/JauJh4+xqSTXRUR47LyZ2cg2CjeErBTtlJRkD+7TwqzhPEUrXpfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452780;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=PBt/ygWKl3zX2gtiWZnhuU8qq7+g0xQwovwwd/yrymE=;
-	b=fTrV0rR2Y6IX1oRWej4u6sdGlhrjsyOA76am2vd3cIQzL/BSceCsTkFjmHvQmi04dwLr
-	 d8uAdekhkHIZLsbSvDtRmcojZcNzBSQ1k1W1QmHBlcwJMqq6pxamO+rPoJFkPyG6ZYIi7
-	 CqYjAIteN2kl9LHAjXyOv9ZZySYAG8NgSjnf+D9zokLE8OOIAJI142e5KUF9HMRc264mk
-	 nQ0qTYTGAjDUUG+mnHzcI3QOHrEZZ7oW2UN57Nhi4vhmQ1m6EUYsG6r4LUPcx3CyWaw4q
-	 Y+fWZ2u4MXJEIBkVemz+et549nNCJnB50jcHnl6hCF11eyAwyv/0FYwA5N8TPtbtWhg==
+	bh=O1IFhzcj6povfaNNlHlbAwxJ13XPtrpbcXIOhOANGdc=;
+	b=4Tgu7ESXTfWTS0S/Xeab8ddn/NxsD62NdoyJLcorFiXyIhUsfCIc1p11w5DiRqXbEtkz
+	 E6YDGn+g9c/zNJtUYG95Cy8EpL7gviUgTL4C9LS1QUvu3RbYoII7v0kH8DAmGUUNTEJk2
+	 xVcWX0e4pIeh8vQ0rJ+/oaTruaA0JBU53bE1hrxJtq+rEvy9mpVWncXJdsu/CWQH7ci14
+	 qShoYZUM2W/XLxCRu0QSe1cdvLNjPaDybVlH/QqWBfzfYEqohnF4s8ANxFF5seyvhdjPd
+	 HL2Y4Hs2LGRuRRimRHd7BOP8rAU7I1ojDeneH12t8a7q8C1bAR2vz697XaB3C3afRaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--aaronlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Rkx2IxFa;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SjCneLzo;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C857A606A69E
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 20:26:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C857A606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68261606A33A
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 20:26:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68261606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aaronlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Rkx2IxFa
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-375bac6bd21so374272eec.0
-        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 12:26:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SjCneLzo
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386df943355so261491eec.1
+        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 12:26:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797452776; x=1798057576; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797452771; x=1798057571; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PBt/ygWKl3zX2gtiWZnhuU8qq7+g0xQwovwwd/yrymE=;
-        b=Rkx2IxFa9RIHqyCZ/zIaK27TAGlzCxarBLW9Ova/SsCUjzGIoodn4BZv62d3JEyFg5
-         jHku8ZgIiOqngdVUXY/b0uR7gpyGlFCoNi7ADrh5/pqIktzxIPE1vZFsGoyi1xXND6yX
-         d9mlDY+L/HKKf1hDGTBWoAAZdhZzLz5kwlSXl6DMRNc/4v4mWGuyg3rQWxOzT7MXtBho
-         GS9SKCYytWg9wcde13A7ZR/pLnM2jIxDC9hMGkHYahPL54I0Rn2gIXgnRWbJsugCpql9
-         ykbvkdqk2Y7xXgdHb0WAbS3fILIqkoYEWtIkMWO0EBUntOQx5q0sbCBxuOBWDYnPAPh9
-         cqVQ==
+        bh=O1IFhzcj6povfaNNlHlbAwxJ13XPtrpbcXIOhOANGdc=;
+        b=SjCneLzog1lM68sLPjJBZwSXEeeQhQiAeYYUsK5zk5Tm+Olsm32U/H0oT7ucwvbKMU
+         hvwswCT2BHLaoU9yqseHkfIljW/CjC/kMcKPOjZXJA1oBvfwbGjRDlNR0oTdToQxp13P
+         OTmfnThUdsEZJyo6cd9cYiIW1YHpvw9OAQN94z/sqIehFwWzN16tbqSte+cv2IrMtDtV
+         oQ/xEYdkoYvgTVbuefoy1jLydkTs3rZvvmuYhD654Vn6zbzkM57BtVp6znHshtr/tEhd
+         HyVBPGbL4oSgZZ7aN6RHKer8WTfr5RTELSAIN1twCY3Tai92XUBHixBw8lHHDHDSVe+w
+         /FWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797452776; x=1798057576;
+        d=1e100.net; s=20260707; t=1797452771; x=1798057571;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PBt/ygWKl3zX2gtiWZnhuU8qq7+g0xQwovwwd/yrymE=;
-        b=HttQTWAL8Z5H4R/kOIpPfbRi9P9vRRlcQiBq4viXP9yP1F4KdY7Qh3qAfmgW8u54N2
-         bDl/Ab05T3yOWYIsb3jjR29Iv22S5fksHXu+JELTO/rXCfCaCZdn62ouoZrAHE+1QLMo
-         2fEpiDIAVRuHVwoY6Gr2RDJxSb/kGOdrTjlLWjVkfORK0Z4qHh700a1/9ELtTIJvX/Rh
-         xxhT2AIjhTbkXPVWnicwk138B3rZLoM9fLMsbArAkv7ong4kwxLJyXhGH7Go/mbzHQEk
-         f+GhrEczngIUplto+Kg16UbsCE2hxRH2f30a42uXGZIHssECog+Ay3+kAn/LjuWN1dLo
-         iYLg==
-X-Forwarded-Encrypted: i=1; AL+hErHY3SjvUGQQ6MBD94CVtx8Tq4N3Jv1nv3VJyI/B8O7rT6UQpraQ5zgkiBCYBXZE/EJQT/w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjq9w0sD/93630vDpZJ0jPr0QTZUzOBWY10/TgNqRMOXU+YOlR
-	2UfxBXpPaQ/QKordaZrIiyTnobAsk1p/52AjzupHKNSovKChoGitXfDxrAt+8mqAh9Z4DMqqtu6
-	KuUrj3nZpqCnSgfTrgnrK6g==
-X-Received: from dybts15.prod.google.com ([2002:a05:7300:f58f:b0:386:b9bf:ecab])
+        bh=O1IFhzcj6povfaNNlHlbAwxJ13XPtrpbcXIOhOANGdc=;
+        b=HDEdNZIPjQDd3+UaYY1JO+qyg5KT7QOt2yZrP5CWd72awXotiYsMuNEF0wP9gpraLA
+         CMUJ1ZZv02p+JdTBzZeE8Ej8TOWswIdcXeBYusKJbu/k0aip//N0951EPX61BlAF6TWr
+         GrkTBd/BC+FagtO8PvHlOn4uByF3DUomBcYo/1/QBGlJlKbySbE2c8bcKs0kfnLJaMVV
+         1RqADZkOYht4GCMljv0PPzxhQ5XSHySK+UTQm8xagd8BXa3ILm/g9ZJ/oTceItkyWzG0
+         CbSTRe0B9PStEsbXFDXt09WIVmYLL+hPmDsMv6mbQR1OzdBVONc1MxJbm9QuJJ2eSLEq
+         fp6A==
+X-Forwarded-Encrypted: i=1; AL+hErFzZ+kdTuRwBNgNqm9aPPSzVfhVDN6V6W/St15XJ66kXkKhQGov+nkuoBS8mTNh3uImiIE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCtNDDd+Mw/yOGMXD6g0IW3MqaBGBpbEMuePLMWQPIjWnyLudB
+	zXql0urB5cHt+tMUDFXh4kEJC2VxdiYEz9ooWZ+Aff0rySWt+4F6NKeHcmSZ3Qo4HSBXRz+HzQA
+	tBHOYR9rMZ2diRZ5UVpfyHg==
+X-Received: from dloo28-n1.prod.google.com ([2002:a05:7023:a5c:10b0:1b5:d524:6395])
  (user=aaronlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:a504:b0:383:9f52:e54d with SMTP id 5a478bee46e88-38a658019aemr1705608eec.8.1797452775395;
- Wed, 16 Dec 2026 12:26:15 -0800 (PST)
-Date: Wed, 16 Dec 2026 20:25:53 +0000
+ 2002:a05:701a:cb85:10b0:1b6:1917:4c98 with SMTP id a92af1059eb24-1bacc8a2b1cmr1072935c88.11.1797452771089;
+ Wed, 16 Dec 2026 12:26:11 -0800 (PST)
+Date: Wed, 16 Dec 2026 20:25:51 +0000
 In-Reply-To: <20261216202556.4078576-1-aaronlewis@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -81,188 +81,83 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216202556.4078576-1-aaronlewis@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216202556.4078576-4-aaronlewis@google.com>
-Subject: [PATCH v2 3/5] vfio/type1: Track GUP vs PFNMAP in external page pinning
+Message-ID: <20261216202556.4078576-2-aaronlewis@google.com>
+Subject: [PATCH v2 1/5] vfio/type1: Skip reserved PFNs in vpfn_pages()
 From: Aaron Lewis <aaronlewis@google.com>
 To: alex@shazbot.org, kvm@vger.kernel.org
 Cc: vipinsh@google.com, jgg@nvidia.com, dmatlack@google.com, 
 	Aaron Lewis <aaronlewis@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Like the DMA map/unmap path, external page pinning for emulated IOMMU
-drivers (vfio_iommu_type1_pin_pages()) uses the same heuristic
-(is_invalid_reserved_pfn()) to infer if a struct vfio_pfn was PFNMAP'd
-or GUP-pinned in vaddr_get_pfns().
+vpfn_pages() is used by vfio_pin_pages_remote() and
+vfio_unpin_pages_remote() to count how many pages in an IOVA range are
+already accounted in dma->locked_vm via external page pinning.
 
-That heuristic falls apart for reserved GUP-pinned mappings such as
-device-dax. They are treated as PFNMAP, so they are never unpinned,
-which leaks page pins and refcounts. They are also left out of locked_vm
-accounting.
+However, while vfio_pin_page_external() and
+vfio_iommu_unmap_unpin_reaccount() skip invalid and reserved PFNs when
+accounting dma->locked_vm, vpfn_pages() counts every entry in
+dma->pfn_list indiscriminately. If a reserved PFN is externally pinned,
+vpfn_pages() reports it as accounted in dma->locked_vm even though it
+never was.
 
-Record in struct vfio_pfn whether vaddr_get_pfns() used the PFNMAP path,
-and use that (vpfn->pfnmap) across all external pinning, unpinning, and
-locked_vm accounting paths instead of inferring it.
+As a result, vfio_unpin_pages_remote() inflates locked_vm when it
+unwinds a failed vfio_iommu_replay(). vfio_pin_pages_remote() would
+under-account for the same reason, but today it only consults
+vpfn_pages() for runs that start with a non-reserved PFN. A subsequent
+patch removes that restriction and relies on vpfn_pages() being exact.
 
-As with the DMA map/unmap path, GUP-pinned reserved pages are now
-charged against RLIMIT_MEMLOCK. When no IOMMU-backed domain is present,
-vfio_pin_pages() on such memory can now fail with -ENOMEM where it
-previously bypassed the limit.
+Check is_invalid_reserved_pfn() in vpfn_pages() so it only counts
+externally pinned PFNs that were actually accounted.
 
-Opportunistically, drop the forward declaration of put_pfn(), which is
-no longer needed.
-
-Fixes: a54eb55045ae ("vfio iommu type1: Add support for mediated devices")
+Fixes: f6c84a52cc41 ("vfio/type1: optimize vfio_pin_pages_remote()")
+Fixes: d10872050ffe ("vfio/type1: batch vfio_find_vpfn() in function vfio_unpin_pages_remote()")
 Signed-off-by: Aaron Lewis <aaronlewis@google.com>
+Reviewed-by: Vipin Sharma <vipinsh@google.com>
 ---
- drivers/vfio/vfio_iommu_type1.c | 39 ++++++++++++++++++++-------------
- 1 file changed, 24 insertions(+), 15 deletions(-)
+ drivers/vfio/vfio_iommu_type1.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_type1.c
-index d29f24b00a53..ba22d5d776f5 100644
+index 7723682c9b89..02129930f300 100644
 --- a/drivers/vfio/vfio_iommu_type1.c
 +++ b/drivers/vfio/vfio_iommu_type1.c
-@@ -130,6 +130,7 @@ struct vfio_pfn {
- 	dma_addr_t		iova;		/* Device address */
- 	unsigned long		pfn;		/* Host pfn */
- 	unsigned int		ref_count;
-+	bool			pfnmap;
- };
- 
- struct vfio_regions {
-@@ -151,8 +152,6 @@ struct vfio_regions {
- #define DIRTY_BITMAP_PAGES_MAX	 ((u64)INT_MAX)
- #define DIRTY_BITMAP_SIZE_MAX	 DIRTY_BITMAP_BYTES(DIRTY_BITMAP_PAGES_MAX)
- 
--static int put_pfn(unsigned long pfn, int prot);
--
- static struct vfio_iommu_group*
- vfio_iommu_find_iommu_group(struct vfio_iommu *iommu,
- 			    struct iommu_group *iommu_group);
-@@ -383,7 +382,7 @@ static void vfio_unlink_pfn(struct vfio_dma *dma, struct vfio_pfn *old)
- }
- 
- static int vfio_add_to_pfn_list(struct vfio_dma *dma, dma_addr_t iova,
--				unsigned long pfn)
-+				unsigned long pfn, bool pfnmap)
+@@ -641,7 +641,7 @@ static long vpfn_pages(struct vfio_dma *dma,
  {
+ 	dma_addr_t iova_end = iova_start + (nr_pages << PAGE_SHIFT);
+ 	struct vfio_pfn *top = vfio_find_vpfn_range(dma, iova_start, iova_end);
+-	long ret = 1;
++	long ret = 0;
  	struct vfio_pfn *vpfn;
- 
-@@ -394,6 +393,7 @@ static int vfio_add_to_pfn_list(struct vfio_dma *dma, dma_addr_t iova,
- 	vpfn->iova = iova;
- 	vpfn->pfn = pfn;
- 	vpfn->ref_count = 1;
-+	vpfn->pfnmap = pfnmap;
- 	vfio_link_pfn(dma, vpfn);
- 	return 0;
- }
-@@ -428,7 +428,10 @@ static int vfio_iova_put_vfio_pfn(struct vfio_dma *dma, struct vfio_pfn *vpfn)
- 
- 	vpfn->ref_count--;
- 	if (!vpfn->ref_count) {
--		ret = put_pfn(vpfn->pfn, dma->prot);
-+		if (!vpfn->pfnmap) {
-+			put_gup_pfns(vpfn->pfn, 1, dma->prot);
-+			ret = 1;
-+		}
- 		vfio_remove_from_pfn_list(dma, vpfn);
- 	}
- 	return ret;
-@@ -654,7 +657,7 @@ static long vpfn_pages(struct vfio_dma *dma,
+ 	struct rb_node *prev;
+ 	struct rb_node *next;
+@@ -649,20 +649,25 @@ static long vpfn_pages(struct vfio_dma *dma,
  	if (likely(!top))
  		return 0;
  
--	if (!is_invalid_reserved_pfn(top->pfn))
-+	if (!top->pfnmap)
- 		ret++;
- 
++	if (!is_invalid_reserved_pfn(top->pfn))
++		ret++;
++
  	prev = next = &top->node;
-@@ -663,7 +666,7 @@ static long vpfn_pages(struct vfio_dma *dma,
+ 
+ 	while ((prev = rb_prev(prev))) {
  		vpfn = rb_entry(prev, struct vfio_pfn, node);
  		if (vpfn->iova < iova_start)
  			break;
--		if (!is_invalid_reserved_pfn(vpfn->pfn))
-+		if (!vpfn->pfnmap)
- 			ret++;
+-		ret++;
++		if (!is_invalid_reserved_pfn(vpfn->pfn))
++			ret++;
  	}
  
-@@ -671,7 +674,7 @@ static long vpfn_pages(struct vfio_dma *dma,
+ 	while ((next = rb_next(next))) {
  		vpfn = rb_entry(next, struct vfio_pfn, node);
  		if (vpfn->iova >= iova_end)
  			break;
--		if (!is_invalid_reserved_pfn(vpfn->pfn))
-+		if (!vpfn->pfnmap)
- 			ret++;
+-		ret++;
++		if (!is_invalid_reserved_pfn(vpfn->pfn))
++			ret++;
  	}
  
-@@ -686,7 +689,7 @@ static long vfio_dma_ext_locked(struct vfio_dma *dma)
- 	for (p = rb_first(&dma->pfn_list); p; p = rb_next(p)) {
- 		struct vfio_pfn *vpfn = rb_entry(p, struct vfio_pfn, node);
- 
--		if (!is_invalid_reserved_pfn(vpfn->pfn))
-+		if (!vpfn->pfnmap)
- 			locked++;
- 	}
- 	return locked;
-@@ -857,7 +860,8 @@ static void vfio_unpin_pages_remote(struct vfio_dma *dma, unsigned long pfn,
- }
- 
- static int vfio_pin_page_external(struct vfio_dma *dma, unsigned long vaddr,
--				  unsigned long *pfn_base, bool do_accounting)
-+				  unsigned long *pfn_base, bool do_accounting,
-+				  bool *pfnmap)
- {
- 	struct vfio_batch batch;
- 	struct mm_struct *mm;
-@@ -873,12 +877,13 @@ static int vfio_pin_page_external(struct vfio_dma *dma, unsigned long vaddr,
- 	if (ret != 1)
- 		goto out;
- 
-+	*pfnmap = vfio_batch_is_pfnmap(&batch);
- 	ret = 0;
- 
--	if (do_accounting && !is_invalid_reserved_pfn(*pfn_base)) {
-+	if (do_accounting && !*pfnmap) {
- 		ret = vfio_lock_acct(dma, 1, false);
- 		if (ret) {
--			put_pfn(*pfn_base, dma->prot);
-+			put_gup_pfns(*pfn_base, 1, dma->prot);
- 			if (ret == -ENOMEM)
- 				pr_warn("%s: Task %s (%d) RLIMIT_MEMLOCK "
- 					"(%ld) exceeded\n", __func__,
-@@ -961,6 +966,7 @@ static int vfio_iommu_type1_pin_pages(void *iommu_data,
- 		unsigned long phys_pfn;
- 		dma_addr_t iova;
- 		struct vfio_pfn *vpfn;
-+		bool pfnmap;
- 
- 		iova = user_iova + PAGE_SIZE * i;
- 		dma = vfio_find_dma(iommu, iova, PAGE_SIZE);
-@@ -982,7 +988,7 @@ static int vfio_iommu_type1_pin_pages(void *iommu_data,
- 
- 		remote_vaddr = dma->vaddr + (iova - dma->iova);
- 		ret = vfio_pin_page_external(dma, remote_vaddr, &phys_pfn,
--					     do_accounting);
-+					     do_accounting, &pfnmap);
- 		if (ret)
- 			goto pin_unwind;
- 
-@@ -991,10 +997,13 @@ static int vfio_iommu_type1_pin_pages(void *iommu_data,
- 			goto pin_unwind;
- 		}
- 
--		ret = vfio_add_to_pfn_list(dma, iova, phys_pfn);
-+		ret = vfio_add_to_pfn_list(dma, iova, phys_pfn, pfnmap);
- 		if (ret) {
--			if (put_pfn(phys_pfn, dma->prot) && do_accounting)
--				vfio_lock_acct(dma, -1, true);
-+			if (!pfnmap) {
-+				put_gup_pfns(phys_pfn, 1, dma->prot);
-+				if (do_accounting)
-+					vfio_lock_acct(dma, -1, true);
-+			}
- 			goto pin_unwind;
- 		}
- 
+ 	return ret;
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
