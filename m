@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395131;
-	b=1Igm/ry7aJsStzRVRjwTnNSCNPT0wrixcfATwTp54V+EWNla0wmSXXCQgfbgAD68mNFI
-	 9W1N98wNIEAFEYzEazISpI5n+lITjpUzEo4OyrwtiDUAjgTF0WB5AANqn07iQnvb0z1YO
-	 48bfqcuPro84jAUQ+h+MdE4JVN+6RIFlF3hup5YW97Lyf7TMQzHt15niVrff9U9e0ZaLO
-	 gpPwD9FEDFt3s2l9OTegC80HN6q2sxRjoCgvZFcKG0xLYn537kPlev+fzV++VfC3cXAYr
-	 5l/oKhZcMssjMTcPq/f1mtAkfsIv428fQHqS7BMLeT/tkXvJeGoGfD6USOeA9QXTdDA==
+	t=1797395133;
+	b=4Q7qgzAVoN8GT4131jwfkO7QS1sBxMKfWeovnq7rG4S7b11GpcN21tZpB76vKqFCD859
+	 7C3ryAXoX9KU2gHrlJN0RVCuIeRfqK2zwHQLNHYSCI0yo5Xe3a9CRcxJWfKo0c+FZ6MpR
+	 XJi4cilSajJbvvB7i8D6gwT6aVhZfcXIwTNubu/4NoWRzheRBRe6ZXtlE+/ClLt6UEBwp
+	 M92cez9OEIRId/daMvPa179GD6QGV+QJhpg3DMfWK6FKDhC/cEGMYf038tg04b+j5Cjj6
+	 WZaMiEbmgxDCwLt/MWTD4IYJToECrsKGzPX+5xmTbQ4zm9X6uLCBotFD9wZMXWSIuUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395133;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Reply-To:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=7h0P9OZ3yxTLH7a+jIRFfxDOnPStvNsvhMXLBEkTG4U=;
-	b=A8kIe5Rr4DkdALrm6SxqaTSLoa5nE8Gq3EiPquiobHvODd5s1Kec6ItTQZhYBFQkekvI
-	 iZ8QBtTnGJOKzD122a1ftAL22lDRowIhDqSSaMtXlsE5lTScgd7gXRCh/lcQbQoPeclHC
-	 nccMih2h5QeJiJZnYc4zEdAgkAPirGiDCEw/yCWZ9udCtq11zL9UL6YgXtGQYAqm46SBO
-	 vU9xMlM0Lfi5lQoqSED3Aqkj5P3ttm5LaG5UU3ZgZ6P6uU+2sWTER61Qnhuw+tdyr8q1u
-	 8ya67SIvLKGtGPZKu3+NZivNSzLZ0vL62PUhPvXL3HLIxYevZIJiciF6GYrvE08V9nw==
+	bh=8HnL+ipWUBenGDQ4c/bNC9D+EbL4+1x9dICnM45Zkyg=;
+	b=fjVCTK7KDvSuesmuf5nPvv3NIzsOeWqFgZxxDVQbmDDn2sb7GQyfsTHwPc7umCKJ7inu
+	 MXWBBf7QVwhjKtSX3ZOCdCrlEceOBMHuQipLxBMAghGukh3bEMmfzpMWvEw++i5fX9D2R
+	 Oy7We9uBtm3L1bqr5zzGtFaAyx5BKd1L9c8PxMCdWruggKwT8USs716jYb4YYEKYXx+6p
+	 gv4gVHsE52WdsXQfaeHmJR+eG7Tsq9Kl+xM4uhzpRhTKJjzXr3G2RQmpHPqhB5X0PGxny
+	 eKyULl3bzntkfAsII6Nnea3YOoZtdJlzjcH5gBCNKtl1zJVmJXbYBnRTjg3Hwy0jaZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DZ4ZSoZs;
-	arc=none smtp.remote-ip=209.85.161.71
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mVnMtLXT;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30F7606A684
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 04:25:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C30F7606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B6E606A337
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 04:25:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B6E606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DZ4ZSoZs
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71f0c240b0fso368530eaf.2
-        for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 20:25:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mVnMtLXT
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-865e37ecebaso1445579a34.2
+        for <kvm@vger.kernel.org>; Tue, 15 Dec 2026 20:25:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797395130; x=1797999930; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797395132; x=1797999932; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:reply-to:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=7h0P9OZ3yxTLH7a+jIRFfxDOnPStvNsvhMXLBEkTG4U=;
-        b=DZ4ZSoZsHWSCxFURP8JH1KVCAfMRuV9/echv50iFqcnO5NpHZ27d67a3G8WoF02pUc
-         hd+mcI/Dof7HLY/2qaF8Jn9lclRe4mAknw3RS4E/q7YhFCFRjD5bKoQ8NOcY5VWWCQU3
-         5Ym5QSjfWWm2mlirfJNJAl+JkHTYlziyXWiba1QsUweeCUI2jC2h4n5i9BBqlKW4O2uc
-         7LU1VgA6oCLMJVjkpyxUFrwBCImlh1gZWMXBXZExplmLjkl96JIn9d+YlrK9QGCSwvkN
-         3rBQ6AKdoKV0jc6ojRK8OFmoBT2j+g4Nd4pnzg30BU92ksosXXX+ZbN8JhwyObnzJNNn
-         D7yw==
+        bh=8HnL+ipWUBenGDQ4c/bNC9D+EbL4+1x9dICnM45Zkyg=;
+        b=mVnMtLXTvV/q+Ff0MGevkVDA4cVG0O3AB2WaKQ61g7Irf8b+D1zkwFcVX5T8FBhwN2
+         b6pvxBPmfUbsBAeChM0faOLwqrMf7w33tkh6ar/gILL5XGeTdUhzQi3y8WlIXwpmjV/N
+         dV25RbfxjrEB/fa2af1x7xZneJ5Sa1wfTrjuNkm524kLvCisKMFH3WXZVycvVibBk1ht
+         wgBn3DPJ5KhOSFFoZwBQ5GnC8YZxkHqgM9WaJvaEqKB960IwH7D4PE6cHoyMyswFzkae
+         uLLqIP772Dwzh74ptayupBOQPxSmgST8KIjNLh9zBatAylOV+AzcVIhsZDv24ydbRP7a
+         dl3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797395130; x=1797999930;
+        d=1e100.net; s=20260707; t=1797395132; x=1797999932;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:reply-to:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=7h0P9OZ3yxTLH7a+jIRFfxDOnPStvNsvhMXLBEkTG4U=;
-        b=oGxXhxwQ3uU/0MPk6yIy1+dPdUj/J0Nn+vzTIRb+2i9lhSCMXnoi8KjmJ0w9GO/cc+
-         XCEg9Q8qK0CLLTM6ET9Q583IiCiu76cAiGrE8BclXzBPE0EmBn2m7X5pKeG+KNsm2Tha
-         51B1z8d2/kVEqnxxVAqlcaZBNuKX0QIWa2uQNKKMDMPAuvfPFpGLdR92R+1YgqZJdjF+
-         /v3VIfXgScDb8Qiehsqj+grYCqKma1p5S2Ux5fvlUykn140lmTOKg3UMvfxphBbU1n5+
-         Hwf3cIH+K3Xepoc3B20waDM0b2+v48HhrYSdZgxug6KA/aFY/4OPZPd7uEyyJs3nbiS8
-         k7Xw==
-X-Gm-Message-State: AB4q+uGOaFWqzv1FE3hOZ4paTkTbvtMo8iujhGvVVV+qC7fNT3UQy/ln
-	MZ2VadFFayrGesWx1i0n5gSLdqVflmhaMIckz3uq8yDShx/9xpzvnj13SBIip7jgr6ynucOTrIx
-	doHV5lg==
-X-Received: from ilef17-n2.prod.google.com ([2002:a05:6e02:6191:20b0:53e:21cf:3e01])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:3381:10b0:6d7:a13d:fd7b
- with SMTP id 006d021491bc7-71f65c6563cmr934068eaf.28.1797395129634; Tue, 15
- Dec 2026 20:25:29 -0800 (PST)
+        bh=8HnL+ipWUBenGDQ4c/bNC9D+EbL4+1x9dICnM45Zkyg=;
+        b=HSdP7iC5G8NXfAg2lG80KaJ/N0ntqlUlbLCXU0EQUNtpsfcftdvWJ3fdLu80djZtYX
+         wpEDu42qp2BKkaWQYHK5igpP3zjBrEqVkOtaUoNVRk0wxM58T6tcKmsHoC59LFYePT7j
+         7G8eW55XQX+oHoVNLO6OKnfU/1s37C166tQB4eSj1JGQg7y55KYhb3DOGUCeW31ffQAr
+         4z9M+uINi6XzkpFRIbjVAKt7CMC270J6Tv7DaNFZ5XEYAiZ1+seA8gFh2VpFfvq8vSHn
+         ePUddMAMSzDDPFwHI5Nc+qcF2B3ZKADXrgJGhZ84EDuVp+dpbB5dVO/k2LgKw9Z+qs8X
+         Eafg==
+X-Gm-Message-State: AB4q+uHMzwAXPSboqWTZKmLl/cT/HHtjiozK/MjjXzhF5Iwm//7xaZQU
+	3vZVccP/nqIg1we69qe1BqbRi768CVMOKY3tk53LxpykXqlhqimFFfhOXuMUjaNOfgsKSW/mlzT
+	EPdRP8w==
+X-Received: from oicva5-n2.prod.google.com ([2002:a05:6809:645:20b0:539:5d2c:f2f2])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4f4f:b0:57e:ddb4:328f
+ with SMTP id 5614622812f47-581dd4b7e00mr2144902b6e.7.1797395132134; Tue, 15
+ Dec 2026 20:25:32 -0800 (PST)
 Reply-To: Sean Christopherson <seanjc@google.com>
-Date: Tue, 15 Dec 2026 20:25:19 -0800
+Date: Tue, 15 Dec 2026 20:25:20 -0800
 In-Reply-To: <20261216042525.65520-1-seanjc@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -80,19 +80,24 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216042525.65520-1-seanjc@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216042525.65520-2-seanjc@google.com>
-Subject: [GIT PULL] KVM: Generic changes for 7.5
+Message-ID: <20261216042525.65520-3-seanjc@google.com>
+Subject: [GIT PULL] KVM: x86: Misc changes for x86
 From: Sean Christopherson <seanjc@google.com>
 To: Paolo Bonzini <pbonzini@redhat.com>
 Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Sean Christopherson <seanjc@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-The highlights are support for posted writes for I/O eventfd and eliding
-VMA-based mmu_notifiers for gmem-only memslots (which is safe now that GPCs
-don't piggyback the memslot overlap detection).
+I know I said "we probably don't need to do a fixes only cycle like arm64", but
+as I was typing up these pull requests, I realized I basically ended up doing
+that this cycle.  Doh.  On the bright side, it's kinda neat having so many
+unique contributors.
 
-And apparently everyone wanted to beat on the dirty ring this cycle?
+Anyways.  Fixes.  Lots of them.
+
+This will conflict with the 'mmu' and 'vmx' requests due to the
+s/WARN_ON/WARN_ON_ONCE.  Details in those requests, though the conflicts should
+be straightforward.
 
 The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
@@ -100,106 +105,166 @@ The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
 are available in the Git repository at:
 
-  https://github.com/kvm-x86/linux.git tags/kvm-x86-generic-7.5
+  https://github.com/kvm-x86/linux.git tags/kvm-x86-misc-7.5
 
-for you to fetch changes up to 5a6d05a6b8f3c7db0c30b792661a66e8ad1cfc87:
+for you to fetch changes up to 6aadc7e0642e1d8355eff8d9f2cc43e9b5261312:
 
-  KVM: selftests: Test ioeventfd posted writes with virtio-ccw notify on s390 (2026-12-07 14:58:46 -0800)
-
-----------------------------------------------------------------
-KVM generic changes for 7.5
-
- - Fix a longstanding flaw where KVM would incorrectly trigger async #PF
-   handling on fatal GUP errors, e.g. on -EFAULT.
-
- - Allocate memslot metadata with semi-custom usage of kvzalloc() so that
-   creating small memslots doesn't burn 8KiB of data just to store a few
-   bytes (literally, in some cases).
-
- - Skip VMA-based mmu_notifiers for gmem-only memslots now that GPCs have
-   their own invalidation mechanism, i.e. don't rely on the common flow to
-   detect memslot.
-
- - Add support for posted writes for I/O eventfds, e.g. so that KVM can
-   forward NVMe doorbell writes to userspace without a full exit.
-
- - Fix a number of dirty ring bugs.
-
- - Fix a variety of minor bugs and documentation/comment goofs.
+  KVM: x86: Validate all KVM_SET_VCPU_EVENTS inputs before mutating state (2026-12-03 09:46:14 -0800)
 
 ----------------------------------------------------------------
-Alexandru Elisei (1):
-      KVM: Skip gfn-based MMU notifier invalidations for guest_memfd-only memslots
+KVM x86 misc changes for 7.5
 
-Christian Borntraeger (4):
-      KVM: Set up async page faults only for faults that need to wait
-      KVM: selftests: Test that KVM_RUN fails for unresolvable host faults
-      KVM: selftests: Use UCALL_EXIT_REASON in ioeventfd_posted_write_test
-      KVM: selftests: Test ioeventfd posted writes with virtio-ccw notify on s390
+ - Fix an off-by-one goof when handling KVM_CAP_MAX_VCPU_ID.
 
-Fred Griffoul (2):
-      KVM: Add helpers to allocate memslot metadata
-      KVM: Use kvzalloc() for memslot metadata that fits in a slab bucket
+ - Fix even more EFER LMA and SVME issues.  Most notably, inject a #GP if the
+   guest attempts to illegally clear SVME instead of synthesizing a SHUTDOWN,
+   which proved to be woefully insufficient.
 
-Fuad Tabba (10):
-      Documentation: KVM: Fix references to non-existent identifiers
-      Documentation: KVM: Fix lock names and a lock type in locking.rst
-      Documentation: KVM: Fix the function that implements halt polling
-      Documentation: KVM: Drop the stale number of vCPU request flags
-      KVM: Fix comments that refer to non-existent identifiers
-      KVM: Fix the range of reserved arch-independent request bits
-      KVM: Fix typos in comments
-      KVM: Stop KVM_PRE_FAULT_MEMORY when the vCPU's dirty ring is full
-      KVM: Warn userspace against ioctls while an exit is pending
-      KVM: selftests: Test KVM_PRE_FAULT_MEMORY against a full dirty ring
+ - Guard all runtime WARNs with ONCE, and ratelimit all runtime printks.
 
-Hang Nan (1):
-      KVM: coalesced_mmio: reject zone sizes that don't fit in an int
+ - Fix a flaw in KVM's x2APIC hotplug hack where KVM would fail to apply the
+   hack to a vCPU with a lower numeric vCPU ID than its alias.
 
-James Houghton (4):
-      KVM: Don't reset dirty ring entries that KVM hasn't pushed
-      KVM: Use smp_store_release() to mark dirty ring entries as dirtied
-      KVM: Annotate concurrent accesses to dirty ring indices
-      KVM: selftests: Verify KVM doesn't reset unused dirty ring entries
+ - Fix several bugs in KVM's handling of CR3 loads on nested transitions.
 
-Sean Christopherson (2):
-      KVM: Don't WARN on -EIO return from kvm_arch_vcpu_pre_fault_memory()
-      KVM: Disallow prefetching PFNs (for SPTEs) via VMAs for gmem-only memslots
+ - Add support for virtualizing Linear Address Space Separation (LASS).
 
-Shu Takahashi (Velcore Consulting Inc.) (1):
-      KVM: Account dirty ring backing pages to the active memcg
+ - Fix a pile of misc bugs.
 
-Siddharth Mishra (1):
-      KVM: Disable preemption while pushing to the dirty ring
+----------------------------------------------------------------
+Alejandro Jimenez (2):
+      KVM: x86: Prefer exact vCPU ID matches for physical APIC map aliases
+      KVM: selftests: Test exact vCPU ID matching for aliased xAPIC IDs
 
-Thanos Makatos (3):
-      KVM: Extract logic to get a maybe-unaligned ioeventfd value to a macro
-      KVM: Add support for posting writes to userspace on ioeventfd writes
-      KVM: selftests: Add testcases for ioeventfd posted writes
+Amirmohammad Eftekhar (1):
+      KVM: x86: Ratelimit all I/O APIC and local APIC kernel log messages
 
- Documentation/virt/kvm/api.rst                     |  74 ++-
- Documentation/virt/kvm/halt-polling.rst            |   2 +-
- Documentation/virt/kvm/locking.rst                 |  10 +-
- Documentation/virt/kvm/review-checklist.rst        |   2 +-
- Documentation/virt/kvm/vcpu-requests.rst           |   3 +-
- arch/x86/kvm/mmu/page_track.c                      |   6 +-
- arch/x86/kvm/x86.c                                 |  10 +-
- include/linux/kvm_dirty_ring.h                     |   9 +-
- include/linux/kvm_host.h                           |  18 +-
- include/linux/kvm_irqfd.h                          |   4 +-
- include/trace/events/kvm.h                         |   4 +-
- include/uapi/linux/kvm.h                           |  17 +-
+Binbin Wu (1):
+      KVM: x86: Add an emulator flag to differentiate branch targets from fetches
+
+Bruno Produit (1):
+      KVM: x86: Cancel PIT timer on failed creation
+
+Daolong Zhang (1):
+      KVM: x86: Validate all KVM_SET_VCPU_EVENTS inputs before mutating state
+
+David Woodhouse (1):
+      KVM: x86/xen: Don't block memslot updates while halted in SCHEDOP_poll
+
+Dmytro Maluka (4):
+      KVM: selftests: Fix treating KVM_CAP_MAX_VCPU_ID as inclusive
+      KVM: x86: Fix off-by-one in max_vcpu_ids bounds checks
+      KVM: selftests: Improve bsp_vcpu_id and max_vcpu_ids out-of-bound tests
+      Documentation: KVM: Clarify that KVM_CAP_MAX_VCPU_ID is exclusive
+
+Ingyu Jang (1):
+      KVM: x86: Move PIT existence checks into the PIT ioctl helpers
+
+Jiaming Fan (2):
+      KVM: x86: Reevaluate pending interrupts when hardware-disabling the local APIC
+      KVM: selftests: Add a test for ExtINT latched while LVT0 is masked
+
+Laurian Iacob (1):
+      KVM: x86: Fix spelling typo 'RECIEVED' to 'RECEIVED'
+
+Matthew Leach (1):
+      KVM: x86: Reevaluate pending interrupts when unmasking an LVT entry
+
+Pablo Azuaje (1):
+      KVM: x86: Initialize the PIO bounce buffer on PIT control-port reads
+
+Paolo Bonzini (1):
+      KVM: nVMX/nSVM: check unconditionally whether CR3 is valid
+
+Peng Hao (1):
+      KVM: x86: Reject KVM_CREATE_VCPU when the host TSC frequency is unknown
+
+Sasha Levin (1):
+      KVM: x86: Compute the max guest TSC frequency from the current tsc_khz
+
+Sean Christopherson (19):
+      KVM: x86: Reset MMU back to the root MMU when leaving guest mode
+      Revert "KVM: x86: Skip EFER vs. guest CPUID checks for host-initiated writes"
+      KVM: x86: Treat EFER.LMA, not EFER.LMA, as an EFER MMU role bit
+      KVM: x86: Reject clearing EFER.SVME via KVM_SYNC_X86_SREGS if L2 is active
+      KVM: nSVM: Synthesize #GP instead of SHUTDOWN if L2 attempts to clear EFER.SVME
+      KVM: x86: Recompute EFER.LMA instead of inheriting the current value on EFER writes
+      KVM: selftests: Update nSVM EFER test to expect #GP when clearing SVME in L2
+      KVM: selftests: Expect failure when trying to set EFER that violates vCPU model
+      KVM: x86: Convert WARN_ON(preemptible()) to lockdep assertion
+      KVM: x86: Convert all runtime WARNs to ONCE variants
+      KVM: VMX: Update EOI bitmaps even if APICv is (temporarily) inhibited
+      KVM: x86: Switch to vmcs01 to update EOI exiting bitmap on-demand if L2 is active
+      KVM: x86: Consolidate invocations of kvm_x86_ops.load_eoi_exitmap()
+      KVM: x86/hyperv: Explicitly reject VP Assist Page reads if cache was clobbered
+      KVM: nSVM: Pre-check current (L2's) CR3 during KVM_SET_NESTED_STATE
+      KVM: nSVM: Mark CR3 as dirty when loading CR3 on nested transitions
+      KVM: x86: Consolidate nVMX vs. nSVM logic for loading CR3 on nested xfer
+      KVM: x86: Initialize MMU+PGD before loading PDPTRs on nested transitions
+      KVM: x86: Acquire SRCU read lock in KVM_SET_SREGS[2]
+
+Shivansh Dhiman (1):
+      Documentation: KVM: x86: Update nested live migration status on AMD
+
+Sohil Mehta (2):
+      KVM: x86: Use linear_read_system() to read the TSS I/O bitmap
+      KVM: selftests: Extend set_sregs_test to cover LASS
+
+Yosry Ahmed (3):
+      KVM: x86/pmu: Recalc PMC emulation when deferring counter reprogramming
+      KVM: x86/pmu: Always defer PMU reprogramming on SVM nested transitions
+      KVM: selftests: Set EFER.SVME via KVM_SET_SREGS in svm_pmu_host_guest_test
+
+Zeng Guang (3):
+      KVM: x86: Add LASS violation checks during instruction emulation
+      KVM: VMX: Implement LASS violation check
+      KVM: x86: Virtualize LASS and advertise support to userspace
+
+ Documentation/virt/kvm/api.rst                     |  13 +-
+ Documentation/virt/kvm/x86/errata.rst              |   9 +-
+ .../virt/kvm/x86/running-nested-guests.rst         |  16 +-
+ arch/x86/include/asm/kvm-x86-ops.h                 |   1 +
+ arch/x86/include/asm/kvm_host.h                    |   7 +-
+ arch/x86/kvm/cpuid.c                               |   1 +
+ arch/x86/kvm/emulate.c                             |  28 ++-
+ arch/x86/kvm/hyperv.c                              |  11 +-
+ arch/x86/kvm/i8254.c                               |  29 ++-
+ arch/x86/kvm/ioapic.c                              |   4 +-
+ arch/x86/kvm/irq.c                                 |   4 +-
+ arch/x86/kvm/kvm_emulate.h                         |   4 +-
+ arch/x86/kvm/lapic.c                               |  35 +--
+ arch/x86/kvm/mmu.h                                 |   2 +-
+ arch/x86/kvm/mmu/mmu.c                             |   2 -
+ arch/x86/kvm/mmu/tdp_mmu.c                         |   4 +-
+ arch/x86/kvm/msrs.c                                |  55 +++--
+ arch/x86/kvm/pmu.c                                 |   1 -
+ arch/x86/kvm/pmu.h                                 |  32 ++-
+ arch/x86/kvm/regs.c                                |  48 +++-
+ arch/x86/kvm/regs.h                                |  14 +-
+ arch/x86/kvm/svm/avic.c                            |   2 +-
+ arch/x86/kvm/svm/nested.c                          |  66 ++----
+ arch/x86/kvm/svm/sev.c                             |   2 +-
+ arch/x86/kvm/svm/svm.c                             |  27 +--
+ arch/x86/kvm/svm/svm.h                             |  18 +-
+ arch/x86/kvm/vmx/main.c                            |   1 +
+ arch/x86/kvm/vmx/nested.c                          |  66 ++----
+ arch/x86/kvm/vmx/posted_intr.c                     |   2 +-
+ arch/x86/kvm/vmx/sgx.c                             |   3 +-
+ arch/x86/kvm/vmx/vmx.c                             |  80 ++++++-
+ arch/x86/kvm/vmx/vmx.h                             |   3 +
+ arch/x86/kvm/x86.c                                 | 136 ++++++------
+ arch/x86/kvm/x86.h                                 |   2 +-
+ arch/x86/kvm/xen.c                                 |   8 +
  tools/testing/selftests/kvm/Makefile.kvm           |   2 +
- tools/testing/selftests/kvm/dirty_log_test.c       |  25 +
- tools/testing/selftests/kvm/faultin_efault_test.c  | 168 +++++
- .../selftests/kvm/ioeventfd_posted_write_test.c    | 694 +++++++++++++++++++++
- .../testing/selftests/kvm/pre_fault_memory_test.c  | 102 +++
- virt/kvm/binary_stats.c                            |   4 +-
- virt/kvm/coalesced_mmio.c                          |  15 +-
- virt/kvm/dirty_ring.c                              |  38 +-
- virt/kvm/eventfd.c                                 | 100 ++-
- virt/kvm/guest_memfd.c                             |   2 +-
- virt/kvm/kvm_main.c                                |  51 +-
- 23 files changed, 1252 insertions(+), 108 deletions(-)
- create mode 100644 tools/testing/selftests/kvm/faultin_efault_test.c
- create mode 100644 tools/testing/selftests/kvm/ioeventfd_posted_write_test.c
+ tools/testing/selftests/kvm/include/x86/apic.h     |   1 +
+ .../testing/selftests/kvm/include/x86/processor.h  |   2 +
+ .../selftests/kvm/x86/apic_id_routing_test.c       | 217 +++++++++++++++++++
+ .../selftests/kvm/x86/max_vcpuid_cap_test.c        |  17 +-
+ .../selftests/kvm/x86/pic_lvt0_extint_test.c       | 241 +++++++++++++++++++++
+ tools/testing/selftests/kvm/x86/set_boot_cpu_id.c  |   4 +-
+ tools/testing/selftests/kvm/x86/set_sregs_test.c   |   3 +
+ .../selftests/kvm/x86/svm_nested_efer_test.c       |  94 ++++----
+ .../selftests/kvm/x86/svm_pmu_host_guest_test.c    |  31 ++-
+ 45 files changed, 963 insertions(+), 385 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/x86/apic_id_routing_test.c
+ create mode 100644 tools/testing/selftests/kvm/x86/pic_lvt0_extint_test.c
