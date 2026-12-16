@@ -1,90 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416043;
-	b=Xq5+qjDyRV0Koq/ECRVqoHoYoQcrhXhgYnPFHfFgqBmr8fJu9Ryd2MhXjc7DZD+9gn+m
-	 VN/UdSRSe0XNBhokSXQYhnINQWtVyc1IqYCxV8nhjTDCeICnxcPDVuQkk4BpF45uaDsoY
-	 XmA3x3xB8fhZPnBwYu1PPeQ2C56p4nnR86PZQblZ6nvoqdQrPa+Z3BIQrSf0V+sNeREfU
-	 tXatxXHAtIZSwdT9OXQoWtfFfh/YTbyYBbmvJbO/o8KQOMAKE8UjE31iNdBK+atSy70iF
-	 C4KFVP1Zd5ds10eemYgwyP6Gw5BSBLIuUqOOnKHVHu03tIsa1pHCJHdhhhP8GTsYZTw==
+	t=1797416071;
+	b=qe1EtwrncLXzf89upyPsD+OtOsTQm9F+hmkpQeemV5qQJ6zjY+FZv7Wy6R8pszY4ZfJA
+	 kCnRp5zULdNZ7W6uJQib+lZ70BRMVBqIZ7APWN3Ve4qsIRkSVnYLl/mUXGF5LdoQm/8u6
+	 R66Byy8qXY3IJAkjpmzhYsB3DbeSh7T0nH4pTcBxrOfcIgn4XkRSHHqUkrvgyRS2Jf9js
+	 Ydjp2kVdPxDEQixPxJxiCLZU+PGB3sOcZMoR5OoIOhNEq/Q3WdvJDqkfbWnTd5k0t1Nwj
+	 Pux0vKv3uyISIR1pYPSSHmPsLFW4ez7LHcx2X2AK/0rO+wUWXFqLGfODQpUaIGcg8Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416043;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=M2ZcKBvt1lrQHfNrCJB4SK10VM5HYUYejttUSXM8tCY=;
-	b=dGJd+S2rP1FEOCiAedDu3Fi/aBPSQtS/IHFa8bQntsiB2zly/HrJfc2wSQ3p5Y8B9KQ2
-	 uq6kTyzk0s/DivBhhpwJySUNNtp6omx15xGW29TdjqNaXywwXGGKyGTSySnDmQ5WLbSkf
-	 8VofXOyl3UEiKmFWnTomyA/ub+XDR9XofC4CJ9mHc2Lw2Ux7AsbI5tPn+Q0rCec+GMX9A
-	 6JQ+TZOJ3RyxxEXNWV76ruU+YoDijEBTwQ4rqdKwxY857a3fp62zMdcmtv+C2BlL8NYHy
-	 cdmojgSxZE4kYSi7n3zNSxrPQiVKe3le76ZQ8LrOXr/LitEuH92ht2k2dA0lJya9C0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416071;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=McJfRXjuG9DsHK2nh2kO8M/vDSb6YQtz1cmDXn+m55Q=;
+	b=PH4aSvjD1cjOlVvygu4TParoCwahk6oUSRNP9FLpaKV4EzBssRD3hqEfLuvc9YCT7w+i
+	 VxJ8pAlS52/FGed0iZOJgI4P1+wPPqgHS+vTnYjb1f4ftAsfk2ArkP8hftkCQv2cyCYE6
+	 MkS8rK/aPRCp1b5f9t1i5kIiDgWR+aO3Lugi1Jr0WWeV57abcxLLj8xyM1KrJzejE/jRi
+	 9NX49YZ5KUEf15hsvBzxyo7xINWhOn1t3P7qyiVrLsW29DXdU0knbOoMvuljUb2gjFv5O
+	 /QI88vpAPEFCOJyq2Jo3eMZ4KECYDq+nJvzEbadiDyV1ZW281sNoeTJqgo9fNLEbvQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=maoKRMal;
-	arc=none smtp.remote-ip=52.12.53.23
-Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M0gN7rEp;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=P3fXH2us;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25226606B468;
-	Wed, 16 Dec 2026 10:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25226606B468
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3278D606A31F
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 10:14:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3278D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=maoKRMal
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M0gN7rEp;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=P3fXH2us
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797416070;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=McJfRXjuG9DsHK2nh2kO8M/vDSb6YQtz1cmDXn+m55Q=;
+	b=M0gN7rEpZG6s+TQ0cw5C32lYiKbZ6BBljK5Oz20TAMKm9G4MIqsOazLBeqF+vsFC5a0aRs
+	O6CSMs5SzCF8JqJJhPR3bMGy8EL1lLp8f6rT0vtxGKDX/LOfHqqqBD2CIXFKfZw4XG/xXK
+	iyFtKQo9foVMWnY0q77o4FxvNHRk9l4=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-287-jJbJ6XhaNF2P2JE2ZkI6Jw-1; Wed, 16 Dec 2026 10:14:28 +0000
+X-MC-Unique: jJbJ6XhaNF2P2JE2ZkI6Jw-1
+X-Mimecast-MFC-AGG-ID: jJbJ6XhaNF2P2JE2ZkI6Jw_1797416067
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bc23a9d3ddso16714305e9.1
+        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 02:14:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797416043; x=1828952043;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=M2ZcKBvt1lrQHfNrCJB4SK10VM5HYUYejttUSXM8tCY=;
-  b=maoKRMalJTye/hldMSHwKtSmPZSt0JYr3gAz9RmykwCCfCyxL98D+2DJ
-   wQ9GFol1I6uWzm7A9q/7dPRv/4B4RKHjA74p4CC5fqFxms0qtAcjZVmlZ
-   tC7NTWJ4PgZZ5klRQw/fHNNtStTN8hPvVKtkSRtKdveW32EL98zQDmajQ
-   iIHUBwBXD8pMVjFMXEv8TYVllXBEu9dzRcv1oxAe5Aa81cgI0T5Cb6s9w
-   h7z8BjYM9jzpz5flhlUzRD23vwBLvf/HkXpIY/JdN97YMJ3njOUxupjmv
-   19a2UXGpnO8UqqYXxlO+O8FW+hbdOKKyB0HtqyJwlcVCnGn0pkSxnLb7A
-   g==;
-X-CSE-ConnectionGUID: 2BGfPzqJSEaSfjBteuC6ZQ==
-X-CSE-MsgGUID: zasSz+47ShiOettiTpBBeA==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36967494"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:14:00 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:19298]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.157:2525] with esmtp (Farcaster)
- id 4faa37db-f6d2-47dc-9e27-cc9c5b39fe22; Wed, 16 Dec 2026 10:14:00 +0000 (UTC)
-X-Farcaster-Flow-ID: 4faa37db-f6d2-47dc-9e27-cc9c5b39fe22
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:13:59 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:13:55 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 31/40] nitro_enclaves: Map the doorbell window at probe
-Date: Wed, 16 Dec 2026 09:55:07 +0000
-Message-ID: <de2452d99f4ec8f95eaa1b2f810b9550e97ab8b0.1797067768.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+        d=redhat.com; s=google; t=1797416067; x=1798020867; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=McJfRXjuG9DsHK2nh2kO8M/vDSb6YQtz1cmDXn+m55Q=;
+        b=P3fXH2us8wrjZxeUoHTBErP0zdErQYfWz7x2AnzKi0DSb1tfX1Gx9B0c6EcVkz7arM
+         Sxb7hb0faN62pMRGZQTNvLozxgrG00cLUhN2Dw4A+vfPESP2Y9mOJrWN95BiYzZUA2VQ
+         uxllUM/TkddAI6TOjhYowawpnXQ3w0lFaD7D3FkwARgVUjUP4BwdJSjlKVOwQ+FBChvs
+         OFmkc0z4huZSetKPSkpQfpqZGh7lmdXbXMMDbip9h98u2Tew/0QN0oiEmQWmhfJbH4lJ
+         VLZ3NQNoLZMJokxlxvwTE1e3o7qJQfDGuNaAR/cQBDbqI0QvjHKjvUo1eTVgQJpfnPay
+         AgPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797416067; x=1798020867;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=McJfRXjuG9DsHK2nh2kO8M/vDSb6YQtz1cmDXn+m55Q=;
+        b=xp6moB6Hvr39prSifVA1aQD9sW2xNWTFt8hQVe5EkyVQan08LkkGEl6KOpqa9M0Yod
+         /8v12037tfUsZCJS2hhqAcKI6MtnT5dC6dwLvc/YuSdA69tgHu79MdbOgxeUNZycazhw
+         RVVY/A586ctpgb9WRGufolf6LW4kwjPFf76g0wky7YRJvRI2iNQolTgpsqsHxy9FLmbz
+         JCKFEQ3aCYwW+Zn80JJ36V01959G2HjvxhF2mJwDJy80Ws4DB7OSa9I7MdExrUB+t/4h
+         OL6oPeRgIHUTTu4sTnWqkk00IaUNXpTzMsXf5Mby37yNNuTXH0cc820HNSOTyGEBXGX7
+         RpSg==
+X-Forwarded-Encrypted: i=1; AL+hErFvrvWvwivnDAbm0mRiKUu/p0ScgTA/DjzJ8GSSaZVlX/Y9Ob5IPQbgcSXE0yK6fnn467g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvtZ8XQ/1zs31YDp0HSXsQA2e3bwPaMM/ImtXDpq6SanWh+ddZ
+	8CVqORduLOv4u0eLSLTrGFVuhn5xhtzWyra2+RC/HptsjgkAfEQfxtnKGfMZH/dCAEWXqz3h7H+
+	lUrcoijqKQBHACzA338AY2UgA9gX4Vp0o7luyEYl+u7TA/il8Nh0tfw==
+X-Gm-Gg: AZFdTZcWIlPyPMaEnRvB999Zsdse3ivtPVXPsToYcM9yTjtjqV9VTI85ZJJRlSG5hhJ
+	7o+nyTl0A94HkcQKAkeGgEH/Qf2p2ZC6jDKtZ26fTwx8NTDJP3CR211AiIxK+KfgwasHbgS9Z1e
+	agK6/TA4AZGj9KQQSFvn8gpBEQTrAi+6HP1Rv5drpZAjSWApuoDuHbG7uDY/Gru7sb37GqRiZ6c
+	8SJU+e0ab8I0+5omlZXAe4RQo9yQdbcsy3wQskL+Tu1cfWaNrzDjwhExEYPwJoI/efuRGGZDJVo
+	LlSE4aiQJ9JyOOcO3eQ9XtJ7H0u7BFsff702M4fVG4HqJZ8RC1zJbmqiRAsYt5h2X520JJIYzl0
+	o+DsTUI5fhqT8Vyk9hNt/fTa4ABubZOxuuteJIyPNMrp/LEDkyx7ySkns0iGt0QfZkGSn6iEdtU
+	j8at31e8r1Z6iKviAycheAFDS6O20=
+X-Received: by 2002:a05:600c:348a:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bd936c96efmr33799675e9.31.1797416067194;
+        Wed, 16 Dec 2026 02:14:27 -0800 (PST)
+X-Received: by 2002:a05:600c:348a:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bd936c96efmr33799075e9.31.1797416066864;
+        Wed, 16 Dec 2026 02:14:26 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9? ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm128736875e9.0.2026.12.16.02.14.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 02:14:25 -0800 (PST)
+Message-ID: <c35aaf8b-fa97-4bcd-abc8-0ab5278550d9@redhat.com>
+Date: Wed, 16 Dec 2026 11:14:24 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -94,111 +112,63 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v5 07/21] target/arm/kvm: handle writeback to
+ DCZID_EL0
+To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
+Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
+ pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
+ eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
+ skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
+ jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
+References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
+ <20261208153936.1773531-8-khushit.shah@nutanix.com>
+Content-Language: en-US
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <20261208153936.1773531-8-khushit.shah@nutanix.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-In preparation to support notifying a sandbox virtqueue from the parent,
-map the doorbell window of the NE PCI device. The doorbell window is a
-second MMIO BAR of the device holding an array of two-byte doorbells; a
-write to the doorbell of a virtqueue tells the device that the queue has
-data waiting for the sandbox.
 
-A device that does not offer the window serves every enclave operation
-that does not involve a virtqueue, so keep the mapping optional and let
-probe carry on without it. Record the length of the window so that a
-doorbell offset can be bounded against it.
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
- drivers/virt/nitro_enclaves/ne_pci_dev.c | 17 +++++++++++++++++
- drivers/virt/nitro_enclaves/ne_pci_dev.h |  9 +++++++++
- 2 files changed, 26 insertions(+)
+On 12/8/26 4:39 PM, Khushit Shah wrote:
+> As DCZID_EL0 is not exposed by KVM, check values set by named CPU models
+> (or users) with the host value of the register. KVM does not trap this
+> register and the guest reads the host value. Hence, do not allow setting
+> any other value to the register.
+> 
+> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
+Reviewed-by: Eric Auger <eric.auger@redhat.com>
 
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index 096be948cba08..8c70f7cdf35e3 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -2010,6 +2010,15 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto release_pci_regions;
- 	}
- 
-+	/*
-+	 * A device without a doorbell window serves every enclave operation
-+	 * that does not involve a virtqueue, so carry on without one.
-+	 */
-+	ne_pci_dev->doorbell_base = pci_iomap(pdev, PCI_BAR_NE_DOORBELL, 0);
-+	if (ne_pci_dev->doorbell_base)
-+		ne_pci_dev->doorbell_len =
-+			pci_resource_len(pdev, PCI_BAR_NE_DOORBELL);
-+
- 	pci_set_drvdata(pdev, ne_pci_dev);
- 
- 	atomic_set(&ne_pci_dev->cmd_reply_avail, 0);
-@@ -2128,6 +2137,8 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	ne_teardown_msix(pdev);
- iounmap_pci_bar:
- 	pci_set_drvdata(pdev, NULL);
-+	if (ne_pci_dev->doorbell_base)
-+		pci_iounmap(pdev, ne_pci_dev->doorbell_base);
- 	pci_iounmap(pdev, ne_pci_dev->iomem_base);
- release_pci_regions:
- 	pci_release_regions(pdev);
-@@ -2169,6 +2180,9 @@ static void ne_pci_remove(struct pci_dev *pdev)
- 
- 	pci_set_drvdata(pdev, NULL);
- 
-+	if (ne_pci_dev->doorbell_base)
-+		pci_iounmap(pdev, ne_pci_dev->doorbell_base);
-+
- 	pci_iounmap(pdev, ne_pci_dev->iomem_base);
- 
- 	pci_release_regions(pdev);
-@@ -2213,6 +2227,9 @@ static void ne_pci_shutdown(struct pci_dev *pdev)
- 
- 	pci_set_drvdata(pdev, NULL);
- 
-+	if (ne_pci_dev->doorbell_base)
-+		pci_iounmap(pdev, ne_pci_dev->doorbell_base);
-+
- 	pci_iounmap(pdev, ne_pci_dev->iomem_base);
- 
- 	pci_release_regions(pdev);
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index 3731772b51e6d..ed04f431976a7 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -33,6 +33,10 @@
-  * PCI_BAR_NE - Nitro Enclaves PCI device MMIO BAR.
-  */
- #define PCI_BAR_NE		(0x03)
-+/**
-+ * PCI_BAR_NE_DOORBELL - Nitro Enclaves PCI device virtqueue doorbell BAR.
-+ */
-+#define PCI_BAR_NE_DOORBELL	(0x04)
- 
- /**
-  * DOC: Device registers in the NE PCI device MMIO BAR
-@@ -726,6 +730,9 @@ struct ne_mux_binding {
-  *				could not be made, and the calls that take it
-  *				turn such a pointer down themselves, so it is
-  *				kept as it came.
-+ * @doorbell_base:		Virtqueue doorbell window of the PCI device, NULL
-+ *				on a device that does not offer one.
-+ * @doorbell_len:		Length of the virtqueue doorbell window.
-  * @enclaves_list:		List of the enclaves managed by the PCI device.
-  * @enclaves_list_mutex:	Mutex for accessing the list of enclaves.
-  * @event_wq:			Work queue for handling out-of-band events
-@@ -768,6 +775,8 @@ struct ne_pci_dev {
- 	bool			failed;
- 	wait_queue_head_t	cmd_reply_wait_q;
- 	struct dentry		*debugfs_dir;
-+	void __iomem		*doorbell_base;
-+	resource_size_t		doorbell_len;
- 	struct list_head	enclaves_list;
- 	struct mutex		enclaves_list_mutex;
- 	struct workqueue_struct	*event_wq;
--- 
-2.47.1
+> ---
+>  target/arm/kvm.c | 15 +++++++++++++++
+>  1 file changed, 15 insertions(+)
+> 
+> diff --git a/target/arm/kvm.c b/target/arm/kvm.c
+> index 2253e7cc09..d908a14967 100644
+> --- a/target/arm/kvm.c
+> +++ b/target/arm/kvm.c
+> @@ -1316,6 +1316,21 @@ kvm_arm_set_idreg_field(ARMCPU *cpu, ARM64SysRegField *field,
+>  
+>      reg = &arm64_id_regs[index];
+>  
+> +    if (index == DCZID_EL0_IDX) {
+> +        /* Not exposed by KVM; compare with the host value */
+> +        asm volatile("mrs %0, DCZID_EL0" : "=r" (current));
+> +        currentfv = extract64(current, lower, length);
+> +        if (currentfv != newfv) {
+> +            error_setg(errp,
+> +                "ID register field %s.%s: fail to apply new value=0x%"
+> +                PRIx64" (current is 0x%"PRIx64")",
+> +                reg->name, field->name, newfv, currentfv);
+> +            return -1;
+> +        }
+> +        *appliedfv = currentfv;
+> +        return 0;
+> +    }
+> +
+>      kvm_idx = idregs_sysreg_to_kvm_reg(id_register_sysreg[index]);
+>  
+>      ret = read_sys_reg64(fd, &current, kvm_idx);
 
