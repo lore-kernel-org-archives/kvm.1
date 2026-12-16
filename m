@@ -1,47 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452907;
-	b=R2TUOLxNbs0RGaOYoY3zLP+QWjtWJ9yPIZ75XD2NYEO4xYcNG272us2oiMPk1iT8IaJ5
-	 pv20hBLJ8kVViU9Kzd97fmo6v6yue8pfZzMctN357IPT3FCl0otyBqgNeNUp2YdBouwdS
-	 K7q6ESMFsVDuxKYLTLzrjL92qh6jjCEoGTdAAbC54EWiwi0NkiGmlD0tYINL7mECJI69F
-	 6wPtvDqlvXZZR4tIAJKxVeHia82WED63FdZMBUeVRoldxn7fUYXgDhGnRSQkabv4K+owd
-	 ZZA4osgJSGNViHRdW9oyPzWvDCSbPjhGUjPCe8GzBJc53CRiyCoXaMB4I/cQ8TPx+3Q==
+	t=1797453762;
+	b=kctWAhzij6LpANqrSKttwkkmU5I9kpy41bT+Xlcgaf+DpZ8zoFVsbWW84tmpdGx8Zp9Z
+	 bqqUbhLHVYzNnh8uZRzAeBuGTm4pK90yUVzbFWt2bJXp6trSCJl/+5exOmoVaMToIBwJs
+	 dCzBa5uMwznfsYYc1etbqtbAG8+8C99x2FSHPs4s3U/FxcItYB1WQMW4Mk0joPX0lUx7R
+	 Dpm40ApALP1LGnjUBpfozTNSqAh0p43+hasBz4LliOJES+fFDEMCIkcQ2Va0FfDB7Rej0
+	 n/i27EFnW1bgZiKmgQhP8je+U7TY7t6ZLfJCMrD42Ie/dYJEhD4hcHN4DJu+oFBw7bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452907;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=E9lccm0xVkpwp+WdOVKvw4kPpwI2yqbCl5WKb570/yc=;
-	b=p8+po8yvw7GZqfBoyeUIzysnk+6pJXPY0WWFBwY2fn0LzJcb+AMrbpaVBYJnK+TZSzSz
-	 lZCe2uovj5BUHaJFZ/ig/jJFhzPJhPa/XyrOusJAMlVGyCtkY3IMi7bIkseEuNmwTHVdp
-	 FHd0WQxrYz1QIqgvTxQhri48FENbf+jwzwwJc6hfj1jcbDrW7QQ03N88zUI5Doo2/x51V
-	 imRhpWcTiPsBvZBfS4A3TMmQWsu7g6rJb4RSHUZYVCDnbEe9cDzy37SurGwyPNhQ0SgLl
-	 kIB20hFwm9vJc1WR46wj/Wu9/3jI7totF4I+JA9VTgw38Nw5fPccjog5Xtb+nwIxg6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453762;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WU/0nl0pIOGrLP5ovSAtYZdgUd3FohaB/TvPRx74c3I=;
+	b=1mnk+G5UU11rG92Zja/DR/dkUhA6vaMsuK9CbgBSzEzM+sKtMp55h38+zUicPknS/gua
+	 uffvpSrube8idRyPiEIwFuwBNI82O7SKoqbZ2sm7OMqEhk3KqdNlNdRy2JgEt/heLWpIv
+	 dftTySrzXHxKFen4Bph439FoT/IJq8rgjym74slX504YLjdGNT9wpSZDoKuhUILfvjY9R
+	 6eBPc3bGOMVC26sGYVW9lksWKxrubObUoMrnq6fr8baSvxgQU5K1Khwio+zH8JnSmpAAN
+	 jinWcSOtg1x3msPl0JiK239zrS6EY0m+Zcop7/GapINy0iphFfMGZfbm9XLlMNkD+eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZO25XG2K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PzE1FVft;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 481E6606A32F;
-	Wed, 16 Dec 2026 20:28:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5386B606A33C
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 20:42:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZO25XG2K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9C4E1F00936;
-	Wed, 16 Dec 2026 20:28:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PzE1FVft
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C43141F01562;
+	Wed, 16 Dec 2026 20:42:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797452907;
-	bh=E9lccm0xVkpwp+WdOVKvw4kPpwI2yqbCl5WKb570/yc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZO25XG2KktdBcFjA8JrhSSjqExxVKVyomnBPZlVZExLSrsLSf2VaESJt3bsGLZOPL
-	 wy1xTXluwGQbwg3EodQhyudLuRbiMk6V5G8yJe4uWd8kSNR9U4sIDBOdWImiQDNNef
-	 gbBfR0r1Y/E9gD3nk1iSYF+hQewIHTrjQJYyDY+0863ZqgHX0ySlZ7pL2yo6Fyzc3j
-	 LLMocJjrIbyyPSMsUQmJ0baHOAUaF9QugTbQqio/RFsvtfdqB9j40/AHc722QYu7Cr
-	 GZN5F0u7enRqZxhmSWIix8I5pONyJb+ilxpUTh9z9lCMFbq8ejIGv6z4uDbO0TL7hz
-	 WKNyLBT6JuCBw==
-Message-ID: <bea03c74-a133-4993-8d2e-8a4aabb96568@kernel.org>
-Date: Wed, 16 Dec 2026 21:27:58 +0100
+	s=k20260515; t=1797453761;
+	bh=WU/0nl0pIOGrLP5ovSAtYZdgUd3FohaB/TvPRx74c3I=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=PzE1FVft6lyQceQMLLIe487J1mGXBbAHlu9yzVMC6iAMOkQQft8kxDx/+k5F0n1KW
+	 kQyiudaH1uBmXMgH8e5s2ZPKCo4t9Sl1Rf20y109HlYx9LI4HApCwmlr3qLBnNFIvR
+	 DjdcpQW9xU20lfDqWDcZNFIzZKPe4sEns+o6QjeXPUS6rONoDg2psmXKQxKOwaGneB
+	 LsfawQjuZqfPd9sU4lVQfEBPYxve/JxB8J5atUzH07Zicj1Mzc3+AYA7NVkgZWMIIv
+	 9/IxMVkQJeiJ8oDuDPmSQ1j4DDYmhco7Ld7op//JaH/R+f8GpYcLE+5+HSqN/f60or
+	 hmZ4y/Umu2kHw==
+Message-ID: <sashiko-outbox-273847@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 5/5] vfio: selftests: Add
+ vfio_dma_mapping_devdax_test
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aaron Lewis" <aaronlewis@google.com>, kvm@vger.kernel.org
+In-Reply-To: <20261216202556.4078576-6-aaronlewis@google.com>
+References: <20261216202556.4078576-1-aaronlewis@google.com>
+ <20261216202556.4078576-6-aaronlewis@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -51,171 +60,186 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-To: Zi Yan <ziy@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Johannes Weiner <hannes@cmpxchg.org>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Usama Arif <usama.arif@linux.dev>, Ying Huang
- <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org, linux-doc@vger.kernel.org,
- Phillip Lougher <phillip@squashfs.org.uk>,
- Pratyush Yadav <pratyush@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>, Dan Williams <djbw@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>,
- Lyude Paul <lyude.paul@maintainer.cc>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Wed, 16 Dec 2026 20:42:41 +0000
 
-On 12/16/26 21:02, Zi Yan wrote:
-> This series uses the PG_folio page flag (reserved by commit b26c65bedbff4
-> "mm/page-flags: remove PG_private") to identify pages belonging to
-> non-hugetlb rmappable folios, and stops calling into rmap for user-mapped
-> non-folio pages (e.g., driver buffers mapped via vm_insert*(),
-> remap_vmalloc_range*(), or driver ->fault(), and vDSO).
-> 
-> It is on top of mm-next-2026-12-16.
-> 
-> It is almost the end of the year, but I would like to push this out, so
-> that people are aware of the fundamental changes in MM.
-> 
-> Happy New Year! :)
-> 
-> Background and design
-> =====================
-> 
-> User-mapped driver/kernel pages have no anon_vma or page-cache mapping for
-> reverse-mapping walks; calling into rmap only maintains mapcount,
-> NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
-> rmappable-folio invariants in rmap (see the TODO in
-> __folio_rmap_sanity_checks() in the base tree).
-> 
-> For ordinary buddy-allocated folios, PG_folio is set at allocation time in
-> page_rmappable_folio() on every page of a non-hugetlb rmappable folio
-> before the folio is unfrozen, and cleared in __free_pages_prepare() before
-> returning the pages to the buddy allocator. Restored memfd-LUO folios and
-> ZONE_DEVICE folios (device-private/coherent, fsdax, devdax) set PG_folio
-> in their respective initialization paths. Hugetlb folios keep their own
-> rmap paths and do not set PG_folio.
-> 
-> Setting PG_folio per page aligns with the per-page memdesc direction,
-> where each page will carry its own type.
-> 
-> Overview
-> ========
-> 
-> 1. Preparation (patches 1-12):
->    - Mark folios rmappable before unfreezing them in the folio allocators.
->    - Allocate or initialize folios directly in:
->        a) NOMMU ramfs (via alloc_folio_pages_exact()),
->        b) SquashFS bio reads,
->        c) KHO/memfd-LUO restored folios (standalone fix),
->        d) nouveau and test_hmm migration destinations,
->        e) Btrfs extent buffers, and
->        f) device-private order-0 callers (folding zone_device_page_init()
->           into zone_device_folio_init()).
->    - Allocate the huge zero folio and movable_ops migration destinations
->      without marking them rmappable.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] vfio: selftests: broken FOLL_PIN checks in
+  run_devdax_map_unmap()
+- [Low] vfio: selftests: unchecked strtoull() on DEVMEM_OFFSET in
+  setup_devmem()
+- [Low] vfio: selftests: devdax test fails instead of skipping on
+  iommufd compat
+- [Low] vfio: selftests: ignored stat_refresh failures in
+  read_foll_pin_stats()
+- [Low] selftests/vfio: run_devdax_map_unmap() fails on
+  IOMMUFD_VFIO_CONTAINER
+--
 
-We probably want to get most of the above out of the way, such that we are left
-with mostly core-mm changes I can then merge through my tree easily without
-causing too many conflicts.
+commit a54ae16825df8de5665725df9bbe92c621e9ba9f
+Author: Aaron Lewis <aaronlewis@google.com>
 
-But let's discuss more details in the new year :)
+vfio: selftests: Add vfio_dma_mapping_devdax_test
 
-[...]
+This commit adds a VFIO selftest that verifies GUP pin/unpin balance and
+VmLck accounting for DevDax and mixed DevDax/VM_PFNMAP/anonymous DMA
+mappings on VFIO Type1 IOMMUs.
 
--- 
-Cheers,
+> diff --git a/tools/testing/selftests/vfio/vfio_dma_mapping_devdax_test.c =
+b/tools/testing/selftests/vfio/vfio_dma_mapping_devdax_test.c
+> new file mode 100644
+> index 0000000000000..c059974d1f666
+> --- /dev/null
+> +++ b/tools/testing/selftests/vfio/vfio_dma_mapping_devdax_test.c
+> @@ -0,0 +1,493 @@
 
-David
+[ ... ]
+
+> +static bool read_foll_pin_stats(u64 *acquired, u64 *released)
+> +{
+> +	bool got_acq =3D false, got_rel =3D false;
+> +	char line[256];
+> +	FILE *file;
+> +	int fd;
+> +
+> +	fd =3D open("/proc/sys/vm/stat_refresh", O_WRONLY);
+> +	if (fd !=3D -1) {
+> +		if (write(fd, "1\n", 2) < 0)
+> +			ksft_print_msg("stat_refresh failed: %s\n",
+> +				       strerror(errno));
+> +		close(fd);
+> +	}
+
+[Severity: Low]
+Should read_foll_pin_stats() return false when opening or writing
+/proc/sys/vm/stat_refresh fails (other than ENOENT on !CONFIG_SMP)?
+
+On CONFIG_SMP kernels, __mod_node_page_state() buffers NR_FOLL_PIN_ACQUIRED
+and NR_FOLL_PIN_RELEASED deltas per CPU up to stat_threshold, and
+stat_refresh is mode 0600.
+
+If open() fails with EACCES for a non-root run or write() fails, returning
+true leaves run_devdax_map_unmap() asserting immediate lower bounds against
+unflushed /proc/vmstat counters, which can fail spuriously for small
+mappings such as a 4 KiB-aligned DevDax region.
+
+[ ... ]
+
+> +FIXTURE_SETUP(vfio_dma_mapping_devdax_test)
+> +{
+> +	const char *dax_path;
+> +
+> +	self->iommu =3D NULL;
+> +	self->device =3D NULL;
+> +	self->iova_allocator =3D NULL;
+> +	self->dax_fd =3D -1;
+> +	self->devmem_fd =3D -1;
+> +
+> +	SKIP_IF_IOMMU_MODE_UNAVAILABLE(return, variant->iommu_mode);
+
+[Severity: Low]
+Will SKIP_IF_IOMMU_MODE_UNAVAILABLE() fail to skip when /dev/vfio/vfio is
+provided by CONFIG_IOMMUFD_VFIO_CONTAINER instead of vfio_iommu_type1?
+
+vfio_container_probe() only checks VFIO_CHECK_EXTENSION, which
+iommufd_vfio_check_extension() reports as supported for both
+VFIO_TYPE1_IOMMU and VFIO_TYPE1v2_IOMMU.
+
+On kernels built with CONFIG_IOMMUFD_VFIO_CONTAINER=3Dy and
+CONFIG_VFIO_CONTAINER=3Dn, all six mixed /dev/mem tests fail in iommu_map()
+because iommufd does not support VM_PFNMAP through VFIO_IOMMU_MAP_DMA,
+and the pure devdax test fails its VmLck assertion instead of skipping.
+
+[ ... ]
+
+> +static bool setup_devmem(struct __test_metadata *_metadata,
+> +			 FIXTURE_DATA(vfio_dma_mapping_devdax_test) *self)
+> +{
+> +	const char *env =3D getenv("VFIO_SELFTESTS_DEVMEM_OFFSET");
+> +
+> +	if (!env)
+> +		SKIP(return false, "VFIO_SELFTESTS_DEVMEM_OFFSET not set");
+> +	self->devmem_offset =3D strtoull(env, NULL, 0);
+
+[Severity: Low]
+Should setup_devmem() validate the strtoull() result before assigning it to
+self->devmem_offset?
+
+With endptr set to NULL and no check for empty strings, ERANGE, page
+alignment, or signed off_t bounds, an empty or non-numeric
+VFIO_SELFTESTS_DEVMEM_OFFSET silently evaluates to 0 and maps physical
+page 0 read/write via /dev/mem into VFIO DMA.
+
+Values above LLONG_MAX also wrap into negative off_t values, and
+self->devmem_offset + pg can overflow signed off_t in the multi-page
+/dev/mem tests.
+
+[ ... ]
+
+> +		iommu_map(self->iommu, &region);
+> +		vmlck_mapped =3D read_vmlck_kb();
+> +		if (have_vmstat)
+> +			read_foll_pin_stats(&acq1, &rel1);
+> +
+> +		ASSERT_EQ(region.iova, to_iova(self->device, region.vaddr));
+> +
+> +		rc =3D __iommu_unmap(self->iommu, &region, &unmapped);
+> +		ASSERT_EQ(rc, 0);
+> +		ASSERT_EQ(unmapped, region.size);
+> +		ASSERT_NE(0, __to_iova(self->device, region.vaddr, NULL));
+> +
+> +		vmlck_after =3D read_vmlck_kb();
+> +		if (have_vmstat)
+> +			read_foll_pin_stats(&acq2, &rel2);
+> +
+> +		printf("[iter %d] VmLck (kB): before=3D%" PRIu64 " mapped=3D%" PRIu64
+> +		       " after=3D%" PRIu64 " (expected_delta=3D%" PRIu64 ")\n",
+> +		       i, vmlck_before, vmlck_mapped, vmlck_after,
+> +		       expected_gup_bytes / SZ_1K);
+> +		if (have_vmstat)
+> +			printf("[iter %d] foll_pin: acquired=3D+%" PRIu64
+> +			       " released=3D+%" PRIu64 " (expected>=3D%" PRIu64 ")\n",
+> +			       i, acq2 - acq0, rel2 - rel0,
+> +			       expected_gup_pages);
+> +
+> +		ASSERT_EQ(vmlck_mapped,
+> +			  vmlck_before + expected_gup_bytes / SZ_1K);
+> +		ASSERT_EQ(vmlck_after, vmlck_before);
+
+[Severity: Low]
+Can this VmLck assertion pass under CAP_IPC_LOCK when /dev/vfio/vfio is
+backed by iommufd?
+
+When capable(CAP_IPC_LOCK) is true, iopt_alloc_pages() sets
+IOPT_PAGES_ACCOUNT_NONE, which iopt_map_common() leaves unchanged even
+when iommufd opens vfio_misc_dev with IOPT_PAGES_ACCOUNT_MM.
+
+As a result, iopt_pages_update_pinned() skips update_mm_locked_vm() and
+leaves VmLck unchanged, causing the pure devdax test to fail here.
+Detecting an iommufd-backed container and skipping avoids failing when
+native vfio_iommu_type1 is absent.
+
+> +		if (have_vmstat) {
+> +			ASSERT_GE(acq1 - acq0, expected_gup_pages);
+> +			ASSERT_GE(rel2 - rel0, expected_gup_pages);
+> +		}
+
+[Severity: Medium]
+Should the release check compare rel2 - rel1 instead of rel2 - rel0?
+
+rel1 is sampled right after iommu_map() and never used.  Comparing against
+rel0 credits any FOLL_PIN releases that happen during iommu_map(), such as
+FOLL_LONGTERM migration of the anonymous pages in devdax_devmem_anon,
+which can mask leaked pins in __iommu_unmap().
+
+In addition, the return values of the second and third
+read_foll_pin_stats() calls are ignored; if either returns false, the
+zero-initialized acq1 or rel2 underflows unsigned subtraction against
+acq0 or rel0 and silently passes ASSERT_GE.
+
+Finally, the printf() above logs acq2 - acq0 while the assertion checks
+acq1 - acq0.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216202556.4078=
+576-1-aaronlewis@google.com?part=3D5
