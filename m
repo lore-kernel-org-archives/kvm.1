@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437929;
-	b=xQ+98wSoyp7xdS1j+st4IaVvFIl7km1rbaRTZm3OOQ63cXRpDfV+ikWVOmE9eZ1AHsA/
-	 YfmppistRiKbSxDgZY1UDCHoJ+muD0z9LtZ3gb/MwzCaGwU98naeuvI1YZyqevU6pAKQW
-	 AKT/0NtLQnAVV4RtgBfO2o2KPlJpTcSWR10aSvhi917/V5a/ISB3Pzlp2Ks1gfDwrIhNM
-	 gke23USV54k20GnVbjpKRDNdJUuaSoDRM4zUHCTJKCCraM2H5ulmNoTgPgVJVqjzMevRZ
-	 /U/97IkexjNFVyYM0cE1Q3c1TqCtSfqZu4KXCYUgZ8cAtUizsHYOUdbb4NFM1TX6P+w==
+	t=1797437925;
+	b=movRiwpsg9pQcSpGYzDMmDjlN+K4t0t1nT5Md50QvKvAKYKLUoBNQa42C0fzI3/lzK/y
+	 2Cxi4kRJ++sbLJxgQH7UFE/jRSsSE/wtcHLiWKn1aLfh5HDJgMbEqbJfkgTrJQSuBJFl9
+	 maad4mA0ONsqabgoBPO9Bqk0yZZxoZyWG2qYikCYrd8h+ijCQ3XvWyhKupUVOt0makjbx
+	 +LR7bVHNykixsy8n1aK+iMo8vzWs6iyzttFCscZ6WJjuJ5XpkF4PB87DAa5SnszVHlEwk
+	 7ff2Q8vzWgoejasYGp0PecSYFDkbpwIxV/JhRnYGJHW4CuGU9T2aK2VOqErW08S0e4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437925;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xrwBIoSuAFxfpRA+Zzc8XMFdaBYRzLs0yo6jGpKIyxc=;
-	b=01puU3E5wbGZX1mnlzajwxlWo3m7HgTAon4RDAu9YsgbUnYUDY/phnQgIpIWU8jKuXf4
-	 3LhXt9NneJppnUxbDcfjFv+/Wgy0YPqFiRMSbeBKlh9O++SnSUMmqZRrIuC1qWteOaAUZ
-	 Za5f92jvqVoq4yvfsmGGegeBA0oagz/yUCrar5Zn951BEy9HqAZX6zCNEpIFuetaJ9zOk
-	 0DJ/b4BLLgUYXuJEKj1mzbpE/Fl3iJK+7RzWmVWYL9UkOr21rO9PV6Fsgu5m2FAEGTkJr
-	 ebAmEqxoQNgOud5sLhvAUq4TZb5xEg/6wIy+MeXI3DCnK6rVnnG65l0gEel53LQBajQ==
+	bh=ZpB34wNvhnKkWj6sJswt6VZnflaHn7SUwveEjjzyj44=;
+	b=TCXSx1PJ10XVze/o2Exh046WVYQkp7xsqRE8UYiCUsFz4ZM8mtBqWDRsMvQqOe+c3VRd
+	 N/uz5F9I9jZ4guzlKY6A0+Vv0za5ezA/eS5QOiFvAhmFwkgG2AixSr4zEOXHRE3jn4mbw
+	 SSyqlSTnX8M8105c/dD6kjr77lNnGcfWhupxXMPuRTPAGpIBwnRWdAYdPlxoHIkuq2IRs
+	 dmQJNjCuRuQOnwQ2QbnhQ54LXtmb4xTxPwXwLWjGEGTJh8ai90ZAzs/jhGvhZ0y8PhAkz
+	 I9w9rFKQnXbyMo7x2EydebWMbxn0uUr3RsOUVFU3LDyJsZeLgj7oysa3XhZuHTGmrrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GRogHw+j;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ncYXDzwK;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C1DE606A31D;
-	Wed, 16 Dec 2026 16:18:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C1DE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B0CC606A321;
+	Wed, 16 Dec 2026 16:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B0CC606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GRogHw+j
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ncYXDzwK
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AD1E71476;
-	Wed, 16 Dec 2026 08:18:45 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2E936143D;
+	Wed, 16 Dec 2026 08:18:41 -0800 (PST)
 Received: from e122027.arm.com (unknown [10.57.33.226])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 54ACC3F628;
-	Wed, 16 Dec 2026 08:18:44 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DFE3F3F628;
+	Wed, 16 Dec 2026 08:18:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797437928; bh=pAmOLJbM6tzNiJvsywOVSYh24DNjtsjbxoKE3H6mNAE=;
+	t=1797437923; bh=HHeGpu2Ahit113Q7iZVBvdg+Fki3TEZC5BDLQcCS/V4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=GRogHw+jSchuhJknuB6x8IL2hrBc3qsDVyqOVDf9YlYT7rUwZrKVwuRNAGtfzCY6H
-	 28tVj2JUU6EdnHi77p0rAzVuh0a5y+ivseRFscgBNswSkWnSkwfWwNMfSHfB6bGX4z
-	 GLkYA2CB4MvUO05EtbpDwQXMBYfBXiNZGJX8HHAQ=
+	b=ncYXDzwK/pYfS3gW9yGMZMviddVos1sJ3f/8C+ldWJRx1L8Ptn6KPZagbZqGONsL6
+	 z1TMC7gNuzqeeqU8i3MTkPW1N2Lss8TjbDVTJvvZv7QSZU9mJQxHIg1UU4kxkelO+v
+	 sCN+TLaxVf2W8XMXSjahwWmMbwRTDZHclU66WjIc=
 From: Steven Price <steven.price@arm.com>
 To: kvm@vger.kernel.org,
 	kvmarm@lists.linux.dev
-Cc: Steven Price <steven.price@arm.com>,
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Marc Zyngier <maz@kernel.org>,
 	Will Deacon <will@kernel.org>,
 	James Morse <james.morse@arm.com>,
 	Oliver Upton <oliver.upton@linux.dev>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
@@ -70,10 +69,12 @@ Cc: Steven Price <steven.price@arm.com>,
 	WeiLin.Chang@arm.com,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Kohei Enju <enju.kohei@fujitsu.com>,
+	Steven Price <steven.price@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: [PATCH v8 09/12] KVM: arm64: CCA: Advertise private memory support for Realms
-Date: Wed, 16 Dec 2026 16:17:43 +0000
-Message-ID: <20261216161749.161009-10-steven.price@arm.com>
+Subject: [PATCH v8 08/12] KVM: arm64: CCA: Restrict Realm memslots to the lower IPA half
+Date: Wed, 16 Dec 2026 16:17:42 +0000
+Message-ID: <20261216161749.161009-9-steven.price@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216161749.161009-1-steven.price@arm.com>
 References: <20261216161749.161009-1-steven.price@arm.com>
@@ -88,35 +89,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Define kvm_arch_has_private_mem() so generic KVM recognizes Realm VMs as
-supporting private memory. This also enables gmem_in_place_conversion
-for arm64. Guest_memfd slots are therefore marked gmem-only even for
-non-Realm VMs, but non-Realm private-memory requests fail the VM check.
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
 
+The upper half of a Realm's IPA space aliases its lower, protected half.
+Restrict memslots to the lower half so a memslot cannot be created in
+the shared alias.
+
+Keep the existing post-creation move/delete restriction scoped to pKVM.
+Protected VMs, including Realms, continue to reject dirty logging and
+read-only memslots.
+
+Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Steven Price <steven.price@arm.com>
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
+
 ---
 Changes since v4:
-- Split private-memory capability advertisement from Realm memslot checks.
----
- arch/arm64/include/asm/kvm_host.h | 2 ++
- 1 file changed, 2 insertions(+)
+- Remove the Realm guest_memfd memslot change restriction; private
+  Realm faults now validate guest_memfd backing and attributes.
+- Split out private-memory support and drop the unused early
+  memslot validation hook.
 
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 3ddeddfacd06..55673d08e3eb 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -1607,6 +1607,8 @@ struct kvm *kvm_arch_alloc_vm(void);
+Changes since v3:
+- Explain the arm64-wide in-place conversion effect and keep the
+  general IPA limit comment.
+
+Changes since v1:
+- Preserve private mappings if KVM invalidates a Realm guest_memfd
+  slot before the prepare hook rejects its deletion.
+---
+ arch/arm64/kvm/mmu.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index d1f5876fd071..ddb1874f3a51 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -2864,11 +2864,13 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
+ 				   enum kvm_mr_change change)
+ {
+ 	hva_t hva, reg_end;
++	gfn_t gfn_limit;
+ 	int ret = 0;
  
- #define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor == VM_REALM)
+ 	if (kvm_vm_is_protected(kvm)) {
+ 		/* Cannot modify memslots once a pVM has run. */
+-		if (pkvm_hyp_vm_is_created(kvm) &&
++		if (kvm->arch.vm_flavor == VM_PROTECTED_PKVM &&
++		    pkvm_hyp_vm_is_created(kvm) &&
+ 		    (change == KVM_MR_DELETE || change == KVM_MR_MOVE)) {
+ 			return -EPERM;
+ 		}
+@@ -2885,9 +2887,14 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
  
-+#define kvm_arch_has_private_mem(kvm) kvm_vm_is_realm(kvm)
-+
- #define kvm_has_mte(kvm)					\
- 	(system_supports_mte() &&				\
- 	 test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
+ 	/*
+ 	 * Prevent userspace from creating a memory region outside of the IPA
+-	 * space addressable by the KVM guest IPA space.
++	 * space addressable by the KVM guest IPA space. Realm shared IPAs alias
++	 * the corresponding private IPAs, so Realm memslots must reside entirely
++	 * in the lower half of that space.
+ 	 */
+-	if ((new->base_gfn + new->npages) > (kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT))
++	gfn_limit = kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT;
++	if (kvm_vm_is_realm(kvm))
++		gfn_limit >>= 1;
++	if (new->base_gfn + new->npages > gfn_limit)
+ 		return -EFAULT;
+ 
+ 	/*
 -- 
 2.43.0
 
