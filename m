@@ -1,122 +1,127 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455125;
-	b=xK4jdPlckSJ2X2cS4SaInxuUC49ciGVRElsiNzBPYw284SfZm4/7poO/DFAU/mAqZ1WT
-	 Nw4alpKVoBoa/3R673eOVuJVT5jzzLnYwXZYGhWOeyhIm1x3EG+4LXNEWae4pDKQnCFdg
-	 9TEPmPZ7aubxrckZs1xWd2qyHRxg6rAdkEczMaKpQkj4OTnoH9s2J5XCLVahSb9v7SEqS
-	 8+sEHjAOiGgdeogKful/83loPFBfYsOdOgYsXZqpxYYaBBHlLZw1pL/wwTHsXl2SNVAg/
-	 cHL3Heg5Kt8BGd7zQpvpaiM/F41UnOgMVXcrp01CzCOiST9JWf7r/Kk/wWifMDto6wA==
+	t=1797455130;
+	b=EIZiJsAyroQuJtRKcLnHrBY36fElHmCIqpGGrcl4VQiAoTE+IuuBENG/cyNQZmPd5UI1
+	 X+9rcoSsj5EUx2A3Kl+kyGIJjLMj2vAXFnJ+DXFAAysJzZLh73f1w5VYknDk21lPGUsrX
+	 2heyr5/a78hITns6yGW1gKc4LPxKOsQhSjVOw0LNCxLLAVpMdaLDFILdaRZfn99jHF2K0
+	 83AMAaHHX5gKlX4SiFqF/1WIVCamiDiYKdGk/tIiG4DQ+ASXYDjemrPFz8wY6PZmCpMw2
+	 j1DiiuZbhAt3FHPijEMyVJlL4mFeRlcRyOykFqsPq61R157NsVjxuq4czotinTp/rXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455130;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
 	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=;
-	b=GD+eWp/XZv55QjhGkcP8vnM6YdAywCWGL5eVZbyP4g0ErKa6ax2wHfJzcmWtsGiBzaZg
-	 oHTQFbuv1lZ/FrKqjfVJ/Tdlpv5VBk27vsHiQyaFEayGBiWlSFbtmi+EbMJgZ+D68GS6B
-	 DV+6cnjwZUrIY7tKuyLjNORpbJQV/3IFbkvCCwal+bdNaWGhs6pimDWPXUseCf0BmQ+Wh
-	 tBvoubw3Dhvauciryl1AO5oOztGaK5qHPLCXRBa18qgxIarba4Zwi0PauNWpINk0qYrfg
-	 X3bR4UCwtyYYkUlIsBiO7TfgUvgALZtaTD87rJPaUE0d8fieZMxaPYXmpNbRYsj2RXw==
+	bh=Wkikx607+NsVJyjawTaHj0lZIe84am5+soosVxaC+24=;
+	b=dNx25bFf7uzpHp7bqyd/rs4sHEFMF1DCI+mdpN11ripBACrGiYJinh9Dx/tQHOTKLsNy
+	 7CkjN5DiJnYaT2mEJwr+kQP076KiTUGrLfsONPVt6fkyiTtdw1TjHayh7YBqJMX9dOIJO
+	 3jwqiA5v8DUuMd+6kSofEsgQ/RPrMT+IaMI3ILIVB9sie1UVi8IsteHxbUTRQ8QIjZXYf
+	 oJ+XYWO6fUpIHaN1XO6bTDevNq0IoHevOECPA57PbBwDs95rXbVXexMGckUEHv51Nf/l8
+	 VaTK7/atQVn3y8B99yR3SGgrKZPWDziUbH1xPzZMvkMLGKpr7zTPsYTJDI48E4+yu0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=shazbot.org;
 	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iSJMsgWS;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D8kdis1g;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=QWGAvDUj;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pbMn6M1c;
 	arc=none smtp.remote-ip=202.12.124.150
 Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95202606D9D5
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 21:05:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95202606D9D5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A41606D9D5
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 21:05:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A41606D9D5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iSJMsgWS;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D8kdis1g
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.stl.internal (Postfix) with ESMTP id E66C31D000E1
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 16:05:23 -0500 (EST)
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=QWGAvDUj;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pbMn6M1c
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.stl.internal (Postfix) with ESMTP id 3BD881D0013D
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 16:05:28 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 16:05:23 -0500
+  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 16:05:28 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
 	cc:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797455122;
-	 x=1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=
-	iSJMsgWSRgBxVoAjytQfT0zizjFN1sjLmmsH/1QsMjDAKhVUjpweOt70ukbtZzCc
-	gXSnU0rXKfk/uw4TrLH4Rj1YydTSepag3JnBOdNKzQw2LYjkh2MgqM06BXATWVGl
-	099ocWAcqK6UZRSCTOJABhF3ooPCKNEjoUG6nwwG81uAU5sFOUtIxn0qrerA/91a
-	v7ZKUq5H09w8Abjr7TUach3kjLWV8irpeTsKiBvSzOSyFrSp1iI7DutrvB61Z4Sy
-	Rstu+9PvnyiDQF/mJ4vZ/NJpv2xHFkhGsyHLEuYTCSryfgJhedkXDTy1UeLMzsed
-	XPACQHjlQyanP6PrBa7Lqg==
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797455127;
+	 x=1797541527; bh=Wkikx607+NsVJyjawTaHj0lZIe84am5+soosVxaC+24=; b=
+	QWGAvDUj57bLnyv80t0Dl6AYeJHtslEudqy/8KwyqU/+2snVoWhSJiFc63vippLC
+	bmgpZP+xU6j0ydQ7xr4cErI9X/A0uUDYiglW8qxh9tsnRju9Gruf7Fv6lCYIstnb
+	c8v4+pzy1LV83ZY40tuSIEmWerR6h4HRveS8TnZmGrbCXwg6qhySwchRi4Uindau
+	C8k84z7cU8ZAoDXbT2Gv//shRjTcSNsv/zE3pe83BRCvbfv69RQWaFJh/l5HZvUh
+	5zPIfpYJRvDdB3Ah8CICKWid4u4zCRHv0MIdxqWvCtKnSqMrSFXG44Zmln2oi/44
+	eGsoPOuI2LFFr0MD4Bw/Ag==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797455122; x=
-	1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=D
-	8kdis1gwUuzvnUUviXbg/JfuEud7rnw0+RiotDI6uR5w0CoWGxOhA2hQycd/6L7e
-	idFFkDL26EnV+nvowuthEhLs3y3VolbXb6/umAFr2DIxk636264+Ew5EbHeAmWr0
-	K3rkhhkBl8PGBT0nDerFD3tTU9l+jxNlifbMi1H5ASp0bvGMSW+xCyP5IFQ21D/H
-	XmjLWQVaAPafD4LyU9hkHmyUrNZ8uff++JNCuuuf6vI/3r3YV6icAwXn+N5BEs1G
-	YsRPwv/Cmxfoneoofn+8QRtzvXgtglGuKMZsOxQeftrVMLlD4t76GGQltIy0Mu8u
-	OoZXUGrCKw7N4a0TTOhmg==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797455127; x=
+	1797541527; bh=Wkikx607+NsVJyjawTaHj0lZIe84am5+soosVxaC+24=; b=p
+	bMn6M1cAOqpxhm2kDdDoWqbNOeMAMHTECKPkFveyJE6bYbDr8kbTKzwF479Uugkc
+	s1QKZEpW5SYOtKbc+fqZsHyJlEGfuUDRjUEvmV2NQR2JCJmw331a204do5EVPOeD
+	y3eUVrfFm6fj4RWrQCU8WbTpUcxWJjt0Qbkfgd8f8Zj83v7oRrYzSNfnkQ59lozE
+	tkhg5TcE/7FvhSNPonXqDrrnAwcwxbnlLOhIT6ml/l9dsHmrqdtdIVBAIxxX0xS5
+	6FbiTnGP0bFb6pNk8HHgMMgElqEcUFYpNkrmP/cLBKdjkTG0v8iDdzPvGEHY467O
+	PxpmG3FgUx299bfO72hlQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797455122; d=shazbot.org;
+DKIM2-Signature: i=1; m=1; t=1797455127; d=shazbot.org;
 	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:hNyku+VMGssZLL4Ws6awZF9as+9igPGczIPKEVjnvJNQgtP
-	a1ZmjynDVNUerLZYSUvjHiSyjyUdsSm6MQkubY26kzZXgjUpl8ohGpfEaxuVDexK
-	o3CbnhyHq/9lrlGUk8qVJOJrs/U2kdPruH4bTKlz8RmAkiPWIGYC4NoVIx6OpiTv
-	Sn7bBImXpTqeCvDzUXhppvVaXnFXyOFojsJoYd/T579DompIaAeCeRBh6LFrwmFl
-	RStpAL9erQSDjJpJxpIHlcZt2cq5UFMaE5Vsnpo2kb/xR0itsZjk7Fo+Re78C9iG
-	1mwkjQ0xQPsj4EUXPrL7AkexVBnK36vevx134YA==;
+	s=fm3:rsa-sha256:fjy8Kz/Wvze6F8TwybR90OMeyYhxmORCWaNqMdyoLJzad4F
+	sH4WiSktYar/ViqQUMe1Al8eOu+u1+KTDl4VdTRI2E1JDmNIoBfRk1uomBZpRO3b
+	dpTUGpD5flW2RcTlBgyEyPq7aPoZA3ULr/JDRr0UjZgGSTS4BMQe6Bl50kiwmZhM
+	KjW2Z+y0xByaKC6bsL8Qoy4MBQGSXw/nI8NbyFckA24/3ReEFR/A+IVyCGRwVRxn
+	cTPNOIf7jltfexhE573F6uwQKLwNELEXDp8gYVgnL6WZEEFMXIBCeP61ysluR2/I
+	zotRmScPjs+K5j2lsmHxD9cKYvXBGqvvsvIPh4Q==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:vETn8eDc6u3trYbV6iSQOAOAEEzjnSWLFWUAEbNlqoQ=:058ENYTRtJHO3SzNslC/cyelLaokFrGm4HKiItm2F2c=;
-X-ME-Sender: <xms:Ev0ia3tHMGHJYcvdi4kUxnX-ShJp-ghQnd2FSCMq9o-RK_af-Fkv7w>
-    <xme:Ev0ia1I91V7STmQtsQDbFUyDY1VWJv4Pvw19N-8-qOsbwJ3QzI_JKn5egis-StxZs
-    Xx91YOWL-mIZu8gIWLU_wrELUnAHdi1kcOUyi1t-r_gA8MfiX37ZSc>
-X-ME-Received: <xmr:Ev0ia-qqaBMSegGdvZsAhOzsKzSPLEHZwmadPydEXCmVpD78EaX2HQ1oPBaSkA>
-X-ME-Proxy-Cause: dmFkZTFykI1uaxAerTrBhFFVtOmNctFjFi9Yx67A6G0bh1raexOJ9TsE7IeCni2WXclg2a
-    H1s5fjUE42OYV253wgorxQAnT8mdmGavSvD7EnlUg+7qnJGfCPIAKaQXGDD5xZ36Lbs7bu
-    4WIIf3UnxSSFssM+4k+E8pBR/9ygSySToFjYjhxVKI3K3Vv9WW0+iFGXGZndbtf+zOMYOq
-    UcvmUkCuvY1mXkNSTWJN1bWorxCcyE8z1Kq+Dt6Y6P786sKD5Ie7/ZHa/ZbeBKgljTq9Dz
-    FNJZjachPoVHbl14ADu1eQTrb0IQGkrPYeB+pGxTXQkpMxe32bLPRSMPe6MgKgqpR4xaVO
-    y+Pyvr9WkFh+/9Lhg1L0n0OJZlt0lI352wBkae13/zqvzKZ7GiG2smdLBe3d1b/k4BA+PV
-    670m1qBRRJc/4b4rkmqHXTJOUIH7WaiRYUJiTnrZXyZpLSDfyEfiShUN71ShsOGYz2jHis
-    4dvqh3OF7C74a2+HOcHN06/LrQ9qDUVt4QD1MnYBehnj7z5c7MTqKK9VMZ6moTZSE7YOK7
-    Q6ApMdl8gkVAoN7SD6tQLJGd24ZlmqYKYLKykPwMmPUX0BUfoU56cs2oHbnr+DTcncF1ZG
-    4P2IWJPKvri03FusnIKN4yL+iZUPorRPKYrF5l6WCgDh+lQj45cn3bYb0COQ
-X-ME-Proxy: <xmx:Ev0iawX1nGYERe8Ld6AQMMrQL1ORMEcclA6n5gBzMzmmGNkm2lIiPw>
-    <xmx:Ev0ia70eCrPeiubQYKBCitvEZNBbGj00NtXjumraHVbPru6LDo0o5Q>
-    <xmx:Ev0ia_Qrqb_mMr9aFN667Cqswx4ri50XfDIDAFiIdmolfz5QRn-iAg>
-    <xmx:Ev0ia_R239QgprDZGKro6HbLGZQtCQSKHzmrlRjN1hDqhsz6f5df_g>
-    <xmx:Ev0ia9kwHFsdDtcWGJAdgfxoUvS_UOIzJzTHXmxFrUjOZ44KCGTA4X0z>
+Message-Instance: m=1; h=sha256:9bmMUDMk/1V+CBx62EzuK74dYo8BvfhuCjwozdC8XwY=:wA5TiWPj4TqyYOJELrRfpG3ezaP4i+uNEGBXY+MA3RE=;
+X-ME-Sender: <xms:F_0ia65cz2iziUPJBL0rQwGREFtqnO22bbpM8KDA-wF5kH_zPJcZAw>
+    <xme:F_0iayYIfSEM33Duu_w5vyuifdTKwuhxrqBhN6QSnaanlTbASkyfpO4XU5dX9doqG
+    rT6V7slhvZINU8jxuLb7eda0-pipQpfiMdDlgi560K47-69QEJQSvY>
+X-ME-Received: <xmr:F_0iawS4koT476hWBhl4FWpAoZKLIk5srcXuq1xRg6KuNXaDj4l8Y_6ZaKp9Ng>
+X-ME-Proxy-Cause: dmFkZTEu/wmQrCRQnNSBqYFAr26mYFqtKUKkmrmTod+fRyEPYUFPD54NxW1hx23hZoNrz3
+    FvdOxn6WQoz/f3vD7vbr9VkqI78h6FFyobQXWBK559vLZlPdONUlanWkKg09jd/mAi3Q06
+    Qv26kigBntw/Xw1VZR+8KSHVDRyu/HWmycC12k2giGsDEbn0TKUUdt3/+F+iMXDXcJosNZ
+    gHCYtIORHlvYNuffKC7HDx1oiWaKsvtgGGaUyKSOfp0+bBfjq8yrXj93l5a2oxhdmKD/Oy
+    cjuBSMpNHhf80t49vSRBC8339T5sjaVkQmSkQvgvcqcrRQmjANV+YeFy7ThbxOGJAQRLnh
+    Hc/Sj/04J0CpBLuq9C16WYFvg0jh/Qwe0Henqoj0pe9n4sYqt/qUx8824KjSaweECSlVTS
+    ilXTAzAhDbOhY6fmJY0vxn5P/qqG+RKjvCIY6ok/B5oF2p/J2dYGiQe8v+2S7pXhhuKfQh
+    whqMa3aiaw13dNK/5qolPW4dqYn3gk3s8RCtZSLxgtDlTOVQU7Hea7ypw6VRaUPRCMd9vJ
+    idd/qpe9Z57w4pe4IxXhthreVhXH1aMCGNZvyGGlAgxEqDebdsnXrNtWOa62AdWrwHCCk/
+    riqL82nnCC61p6dNkXl6HC1VQzhz65k0nezEYY+DFbvNJ3ebdufzYp3Sl0qA
+X-ME-Proxy: <xmx:F_0ia3I94jB9JmegDaLjl91YZCb66VCrmtB3HbeOaOCDG8oWr6Q6tA>
+    <xmx:F_0ia2XTn2QnOdcYOIdtOLHLfuCuXym81B-AnlhF27tYiecfGKRI3g>
+    <xmx:F_0iazg-TiNzVloYHyTdEVd0ao3hQ49Nh3JUYCXNEPadYkbFpHnseQ>
+    <xmx:F_0ia6vTgx5dCsm7XK9kmUD5BbqpXYG61dQ9h11EUDpioHR-T_6yhQ>
+    <xmx:F_0ia_C_Yi-pd4OqV4-7jqOQpu4CabDzH_tTvXKfLQocSaAvIlTz9ekU>
 Feedback-ID: i03f14258:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 16:05:21 -0500 (EST)
-Date: Wed, 16 Dec 2026 14:04:38 -0700
+ 16 Dec 2026 16:05:25 -0500 (EST)
+Date: Wed, 16 Dec 2026 14:04:31 -0700
 From: Alex Williamson <alex@shazbot.org>
-To: <mhonap@nvidia.com>
-Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <piotr.piorkowski@intel.com>,
- <sumit.semwal@linaro.org>, <kvm@vger.kernel.org>,
- <virtualization@lists.linux.dev>, <linux-media@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <linaro-mm-sig@lists.linaro.org>,
- <linux-cxl@vger.kernel.org>, alex@shazbot.org
-Subject: Re: [PATCH v3 0/9] vfio/pci: Per-BAR excluded ranges
-Message-ID: <20261216140438.6ea20fc8@shazbot.org>
-In-Reply-To: <20261213185557.4160807-1-mhonap@nvidia.com>
-References: <20261213185557.4160807-1-mhonap@nvidia.com>
+To: Mina Almasry <almasrymina@google.com>
+Cc: Peter Xu <peterx@redhat.com>, Andrew Morton <akpm@linux-foundation.org>,
+ kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, David Matlack <dmatlack@google.com>, Shuah
+ Khan <shuah@kernel.org>, James Houghton <jthoughton@google.com>, Jason
+ Gunthorpe <jgg@ziepe.ca>, Raghavendra Rao Ananta <rananta@google.com>,
+ Simon Song <xinmengs@nvidia.com>, stable@vger.kernel.org, Ankit Agrawal
+ <ankita@nvidia.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ alex@shazbot.org
+Subject: Re: [PATCH v4 1/3] vfio/pci: pass FAULT_FLAG_WRITE to
+ vmf_insert_pfn_pmd/pud()
+Message-ID: <20261216140431.3ecf9385@shazbot.org>
+In-Reply-To: <20261211190049.1029532-2-almasrymina@google.com>
+References: <20261211190049.1029532-1-almasrymina@google.com>
+	<20261211190049.1029532-2-almasrymina@google.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -130,101 +135,92 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Mon, 14 Dec 2026 00:25:48 +0530
-<mhonap@nvidia.com> wrote:
+On Fri, 11 Dec 2026 19:00:47 +0000
+Mina Almasry <almasrymina@google.com> wrote:
 
-> From: Manish Honap <mhonap@nvidia.com>
+> vfio_pci_vmf_insert_pfn() is the only caller of vmf_insert_pfn_pmd() and
+> vmf_insert_pfn_pud() in the kernel that hardcodes write=false instead of
+> passing vmf->flags & FAULT_FLAG_WRITE (unlike drm, panthor, and mshv).
 > 
-> vfio-pci does not let the user access one range of a BAR, the MSI-X
-> table. vfio-cxl needs the same for the HDM decoder registers of a CXL
-> device, and Piotr's xe RFC [1] for ranges of an xe BAR. Alex asked for
-> one generic interface [2]. This series adds it, with the MSI-X table as
-> its first user.
+> On x86_64, normal MAP_SHARED | PROT_WRITE VFIO BAR mappings usually mask
+> this bug because vma->vm_page_prot already has _PAGE_RW set. However,
+> when vma->vm_page_prot starts read-only, insert_pmd() and insert_pud()
+> with write=false install a read-only huge entry without calling
+> pmd_mkdirty()/maybe_pmd_mkwrite() (and similarly for PUD). Subsequent
+> write-protection faults enter wp_huge_pmd() or wp_huge_pud(), which call
+> vma->vm_ops->huge_fault() to upgrade the entry in place. Because
+> vfio_pci_vmf_insert_pfn() passes write=false, insert_pmd() and
+> insert_pud() see !pmd_none(*pmd) with !write, do nothing, and return
+> VM_FAULT_NOPAGE, causing an unrecoverable infinite write page-fault loop
+> and host CPU soft lockup on the next userspace or KVM guest MMIO store.
 > 
-> Patches 1 and 2 release what vfio_pci_core_init_dev() set up on two
-> error paths, which patch 8 needs. Patches 3 and 4 fix the two bugs
-> Sashiko found in v1.
+> In practice, this livelock is triggered with userspace soft-dirty
+> tracking (CONFIG_MEM_SOFT_DIRTY) when a process such as CRIU (during
+> pre-dump/checkpoint), a VMM live-migration loop, a memory profiler, or
+> an unprivileged process holding a VFIO device fd writes "4"
+> (CLEAR_REFS_SOFT_DIRTY) to /proc/<pid>/clear_refs. That clears
+> VM_SOFTDIRTY on all VMAs (including VM_PFNMAP) and calls
+> vma_set_page_prot(), stripping _PAGE_RW from vma->vm_page_prot for
+> subsequent huge faults. On architectures with software dirty tracking
+> such as arm64 without hardware DBM, passing write=true also avoids an
+> extra minor fault on initial write insertion (since pmd_mkdirty() clears
+> PTE_RDONLY immediately rather than waiting for a second fault through
+> huge_pmd_set_accessed()).
 > 
-> Patches 5 to 7 turn the excluded window of vfio_pci_core_do_io_rw()
-> into a sorted list of ranges, each excluded from read, write or both.
-> No functional change.
+> This bug was found by code inspection while auditing huge_fault handlers
+> and reproduced with a VFIO PCI selftest on a QEMU pci-testdev 2 MiB and
+> 1 GiB BAR mapping after writing "4" to /proc/self/clear_refs.
 > 
-> Patch 8 adds a list for each standard BAR, fixed while the device is
-> registered, and puts the MSI-X table on it. The table location is read
-> once, at init, instead of at each open.
+> Pass vmf->flags & FAULT_FLAG_WRITE to vmf_insert_pfn_pmd() and
+> vmf_insert_pfn_pud() so write faults properly mark huge PFNMAP entries
+> dirty and writable.
 > 
-> Patch 9 refuses ioeventfds over write-excluded ranges, in place of the
-> MSI-X test.
+> Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
+> Cc: stable@vger.kernel.org
+> Cc: Ankit Agrawal <ankita@nvidia.com>
+> Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+> Cc: David Matlack <dmatlack@google.com>
+> Reviewed-by: James Houghton <jthoughton@google.com>
+> Signed-off-by: Mina Almasry <almasrymina@google.com>
+> ---
+> v3 -> v4:
+> - Rebased onto vfio/next (no code changes).
+> - Clarified commit message impact for arm64 without hardware DBM (avoids
+>   an extra minor fault rather than livelocking).
+> - Collected Reviewed-by from James Houghton.
 > 
-> The vfio-cxl series adds the HDM decoder registers, and the mmap and
-> dma-buf exclusion with them.
+> ---
+>  drivers/vfio/pci/vfio_pci_core.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
 > 
-> Changes since v2 [3]:
-> - 1/9, 2/9:
->   - Fixes tags dropped
->   - Reviewed-by added; the messages name the later users of the error
->     paths (Yishai, Jonathan).
-> - 3/9:
->   - simpler fix (Alex).
-> - 4/9:
->   - The message gives the alignment rule of vfio_pci_core_do_io_rw()
->     and the one-dword limit of an I/O Request (Richard).
-> - 7/9:
->   - size_t loop variable
->   - the loop runs under a NULL check of the list instead of after an
->     early return (Jonathan)
->   - the MSI-X block moves into the non-ROM branch, so patch 8 only
->     replaces it (Alex).
-> - 8/9:
->   - the message says why the ROM BAR keeps its list on the stack
->   - kernel-doc wording
->   - the registration helpers instead of refcount_read()
->   - u8 bar
->   - a comment on the clip of the table (Alex, Sashiko)
->   - the insertion point in its own variable
->   - the message says that a config read returning all ones also fails
->     the init (Richard).
->   - Blank line before the trailers (Jonathan).
->   - Patch order unchanged: Alex asked to keep the steps from v1 [4].
-> 
-> Changes since v1 [5]:
-> - Patches 1 to 7 reworked after review, with Fixes tags added.
-> - Patch 8 reads the MSI-X table location once, at init, and a config
->   read error fails the init with -EIO; patch 9 removes msix_offset and
->   msix_size. A range added after registration gets -EBUSY.
-> 
-> Testing:
->  - Tested with a passthrough ubuntu guest on VR-NVL72 system with
->    running CUDA/UVM workloads in guest.
-> 
-> [1] https://lore.kernel.org/all/20261105153738.1938345-1-piotr.piorkowski@intel.com/
-> [2] https://lore.kernel.org/all/20261105085032.679881ff@shazbot.org/
-> [3] https://lore.kernel.org/all/20261206123843.1727988-1-mhonap@nvidia.com/
-> [4] https://lore.kernel.org/all/20261211165312.4db7b52b@shazbot.org/
-> [5] https://lore.kernel.org/all/20261202093250.1683744-1-mhonap@nvidia.com/
-> 
-> Manish Honap (9):
->   vfio/virtio: Release vfio-pci-core state when legacy I/O setup fails
->   vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
->   vfio/nvgrace-gpu: Return 0 for a successful resmem access
->   vfio/pci: Refuse ioeventfds at an unaligned BAR offset
->   vfio/pci: Pass the excluded range of vfio_pci_core_do_io_rw() as a
->     range
->   vfio/pci: Split the contiguous access out of vfio_pci_core_do_io_rw()
->   vfio/pci: Take a list of excluded ranges in vfio_pci_core_do_io_rw()
->   vfio/pci: Add per-BAR excluded ranges and put the MSI-X table on them
->   vfio/pci: Refuse ioeventfds over write-excluded ranges
-> 
->  drivers/vfio/pci/nvgrace-gpu/main.c |   8 +-
->  drivers/vfio/pci/vfio_pci_core.c    | 151 +++++++++++++++++++++++---
->  drivers/vfio/pci/vfio_pci_rdwr.c    | 163 +++++++++++++++++++---------
->  drivers/vfio/pci/virtio/main.c      |   6 +-
->  include/linux/vfio_pci_core.h       |  18 ++-
->  5 files changed, 269 insertions(+), 77 deletions(-)
-> 
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
+> index 511dcb49d2f6..98b9d1f84536 100644
+> --- a/drivers/vfio/pci/vfio_pci_core.c
+> +++ b/drivers/vfio/pci/vfio_pci_core.c
+> @@ -1747,6 +1747,8 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
+>  				   unsigned long pfn,
+>  				   unsigned int order)
+>  {
+> +	bool write = vmf->flags & FAULT_FLAG_WRITE;
+> +
+>  	lockdep_assert_held_read(&vdev->memory_lock);
+>  
+>  	if (vdev->pm_runtime_engaged || !__vfio_pci_memory_enabled(vdev))
+> @@ -1756,10 +1758,10 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
+>  		return vmf_insert_pfn(vmf->vma, vmf->address, pfn);
+>  
+>  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP) && order == PMD_ORDER)
+> -		return vmf_insert_pfn_pmd(vmf, pfn, false);
+> +		return vmf_insert_pfn_pmd(vmf, pfn, write);
+>  
+>  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order == PUD_ORDER)
+> -		return vmf_insert_pfn_pud(vmf, pfn, false);
+> +		return vmf_insert_pfn_pud(vmf, pfn, write);
+>  
+>  	return VM_FAULT_FALLBACK;
+>  }
 
-Applied to vfio next branch for v7.5.  Thanks,
+Applied only the fix here to vfio next branch for v7.5.  We should
+continue pursuing the selftests.  Thanks,
 
 Alex
