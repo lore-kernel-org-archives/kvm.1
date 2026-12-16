@@ -1,68 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797384423;
-	b=mqcS/j3WxIkeWTtUjnj0oPUo6FI8bwTsQrSH28H4nC3gvmBpznbYLAaVjILH33Vdhldm
-	 ABxWocjZ/YdJriuUB5wUre3ubTug7d9vkbGsWfPO5W7j4/KyCL9WnQSFoThso4n3erhyq
-	 4lHKGGrNzZYl62/6KlUs7K0aNn5HeIyKxnysc4NXf/MryJXdkAliurg/M3RMuoJj+DsOt
-	 PaLfRfx8vNFFMg6sMtsQF/bfALbIaDWkPK94el+610akVdVRMZwPlZOiKaMl4zBqIu0U/
-	 5MpnxWFAcXnRw2Zn2W/mXx/ROVim9Z3HCzvyBcX8NOFhlXbTHf+/sbvBKcOM7mhP6aw==
+	t=1797387921;
+	b=x9O+BYSTbl6zPpYZTryAVAoHKzLui24JkHVj4pSllxTwyg71PrSftIur5P7H0PmbgdHQ
+	 TpBADiy2ayutprUd5XNrgMxnEomt8b68b9AZcBUsqlO8h6C7KrqL1r++JyNoqlAtXRVXS
+	 R8073/09WxCxnLZGk0oLi0adk+x5OXCa1Py4GTHnO+Cqrvf/FHXaCcsHHqWyrdrxeNL2j
+	 e7GuDeDHzsF6mi9DwV2ugz28013UREIt/IUjx6Dl2eg+CjF63r1mtGFtboZFwZHUdVfWa
+	 kGkwNL8hRgDfksZtaBnOKvw9H3DAe7EFLQcJtmKaubNJXqGcsdVG2g9iCxBxwcjKbtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797384423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387921;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=VLl/s5yNifzAg6epSwpkFZMs8rYxMbHcW7S1G7H/1kQ=;
-	b=Yoeg8i1eXVzHR4vqabG5f0ZQCbA5GTnid7zd+ZMRonEf5e904ch4n9uUWkUEpZbf3WOv
-	 gBv3Swqwp9GOPOAP2ZYqGnHyb4B9aetlBc4Mpa/U2NuoHa+xZx2oIqNZm1MRvZDDo3pDS
-	 uEEFwzefnITbMansarR2lXkyHJw8LFgg4chWMOeZGev4tBNaBcLTUCz845Z7zehplSJ0N
-	 Y7M3Lgs4NmsVRoTdpNuixGSCYxLAI8O10FPGbOcA02NBpKm6Es18c7Uvx5Xk5p24AcDrQ
-	 A6j5fyUPdSspjlmkqat0VRlwCGEYxgxpickJgZVodBNNaGG4t4DY6xo5aginJ1nOl4w==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=E4HJgiVeBu6GeRY0tffeWpmyHobetb054ixfItOWI2M=;
+	b=E6p+mYqMrUhIDjnLVvK8INpqkrjJLS00j52EAB00F6U3ChnfQizlbgQLlBHEGsW5BpZL
+	 8hRq+Wr+sidWo4OZDS+zAVLhs5pjhDKHD0fdsPgjPtmwxuyCfIKBnOS8FogyBQqqcNnAu
+	 pV58A4jbL5GUy1OhvBD3lU3x0CsOKNPVxQny5r0tv4YX4Qwpi4RboAGH2jQOWdy1Jt76v
+	 LxSgt9YFC41FhyH3Z2ZFnywQV4zPEYPa8j08XCfxpcFzvsDMGF387tdQZCywnJq4k37R0
+	 vpPdf7+unwG71VP0csmi5VlZcAyZOPNqod2aAMakKwlMUXQ+2MnvZGnDlFFLrYcsOpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GyInYwqd;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fxBh3Yx8;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC48C606A31F;
-	Wed, 16 Dec 2026 01:27:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC48C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F59606A31D;
+	Wed, 16 Dec 2026 02:25:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37F59606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GyInYwqd
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fxBh3Yx8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797384423; x=1828920423;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=VLl/s5yNifzAg6epSwpkFZMs8rYxMbHcW7S1G7H/1kQ=;
-  b=GyInYwqdfNdBfGJV8G87RWsGoxQsfVJ1APyfjAD0m68Ot7GrzfB4rjC1
-   Vudo7C3Ngp42qjwflgDPkedLICZU/Q89gO5YLoRN1mU9IoPtL32Gv1ZL4
-   9jQxEJ0cQz2+kXX1u1Ix3ONJOiBG28upomeCsHj1iuFHSpSwvPLba+Dj9
-   /YqJkly6Wk1zqjz2P3rPcGhhp1TjZ7hsn1I/c5Y7QtXi+DVRg7XlI6Ak/
-   ioqp5+IfX4Fwvx3H4vNasfr6PpJk0f/hYMCN5ghknTJ3CwckQ4xkgGiC9
-   eoipifj2QzpGBHNj4N/Iy3Gu38Qce6JAy4jOns9nAENgtogGY6yrGo/yg
-   g==;
-X-CSE-ConnectionGUID: 92RlhixjTaOJnezJHGfUHg==
-X-CSE-MsgGUID: szwU6Mr/QhWa5jXXLXo30g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6381969"
+  t=1797387921; x=1828923921;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=E4HJgiVeBu6GeRY0tffeWpmyHobetb054ixfItOWI2M=;
+  b=fxBh3Yx85Dcf6JhUkhrPlXomP1xhZf90Fmnag2DGPiMCa2LH/rh8TXkI
+   uanKboCj0qDxX4/yrsEFsWpcQE1uGLIXqSLg3TtD4CmbTyXLgmIcG8qEa
+   ciNG/BbkRU3Egw2M5kzxQ3qNbRRrpRkNrFCdId73AfRLL72Irlug5YVs7
+   0Ao5PxoYli5z2lTwF1qjgH4ruHJ4V8Ws5RGEgNHF+7+jrAsodk66h2FZx
+   YApxpdjK2QZTUZskFW818RN5eDgKkjpdpYDhDh4EYVBBEBSnOC5N3eCKg
+   dLIaX/lLHNM5drRpPb2xGhdbw/IAkVhgm5XAjDLAXqacrCr3mcVodYu95
+   w==;
+X-CSE-ConnectionGUID: r2MY/STuRZqowqnLN6vLlw==
+X-CSE-MsgGUID: 9c15TkNlR8qMutoJUIDr+g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6592429"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6381969"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:27:03 -0800
-X-CSE-ConnectionGUID: HDGQP+RHTqaETirRhwjzSw==
-X-CSE-MsgGUID: TnHp3vvXQ4uu7BfxMY0PiQ==
+   d="scan'208";a="6592429"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 18:25:21 -0800
+X-CSE-ConnectionGUID: 1JQGl69QQpaGYTElOrN8dA==
+X-CSE-MsgGUID: D7bJsQF9Q2mSURpphFaxSA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="16956669"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:26:58 -0800
-Message-ID: <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
-Date: Wed, 16 Dec 2026 09:26:56 +0800
+   d="scan'208";a="17110456"
+Received: from lxy-dev.sh.intel.com ([10.239.48.89])
+  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 18:25:15 -0800
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+To: Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Xiaoyao Li <xiaoyao.li@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	linux-kernel@vger.kernel.org,
+	linux-coco@lists.linux.dev,
+	kvm@vger.kernel.org,
+	chao.gao@intel.com,
+	baolu.lu@linux.intel.com,
+	zhenzhong.duan@intel.com,
+	kevin.tian@intel.com
+Subject: [RFC PATCH 0/3] x86/tdx: Consolidate TDCALL wrappers into a single __tdcall()
+Date: Wed, 16 Dec 2026 08:58:54 +0000
+Message-ID: <20261216085857.342240-1-xiaoyao.li@intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,72 +92,56 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
- Kevin Tian <kevin.tian@intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>, yilun.xu@linux.intel.com,
- xiaoyao.li@intel.com, Chao Gao <chao.gao@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>, linux-kernel@vger.kernel.org,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
- stack setup
-To: Dave Hansen <dave.hansen@intel.com>, iommu@lists.linux.dev,
- x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-4-baolu.lu@linux.intel.com>
- <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Dave,
+Dave, this is not ready for you to look at. I posted it to collect
+feedback on whether it is an acceptable direction for upstream.
 
-Thanks for looking at this.
+This series is motivated by the discussion in [1], which found that the
+TDX Connect guest support [2] needs yet another TDCALL wrapper,
+__tdcall_saved(). Instead of adding another variant, this series
+unifies the TDCALL wrappers into a single one that works for all TDCALL
+leafs, so users no longer have to worry about which one to pick.
 
-On 12/15/2026 3:14 AM, Dave Hansen wrote:
-> On 12/11/26 19:59, Lu Baolu wrote:
->> +#define TDX_IOMMU_MT_IQ_NR	2
->> +#define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) - TDX_IOMMU_MT_IQ_NR)
->> +
->> +/* IOMMU_MT parameter page for TDH.IOMMU.SETUP (ABI spec Table 3.35). */
->> +struct tdx_iommu_mt_param {
->> +	u64 iq[TDX_IOMMU_MT_IQ_NR];	/* HPA | number of 4K pages */
->> +	u64 mt[TDX_IOMMU_MT_MAX_PAGES];	/* HPA of each metadata page */
->> +};
->> +
->> +static_assert(sizeof(struct tdx_iommu_mt_param) == PAGE_SIZE);
-> 
-> Wait a sec. Is this just a host "gift" of memory for the TDX module? We
-> have an interface for that, no? Why does this need to be yet another one
-> but IOMMU specific?
+There are three TDCALL wrappers, __tdcall(), __tdcall_ret() and
+__tdcall_saved_ret() in the kernel. They only differ in which registers
+in 'struct tdx_module_args' they pass to and copy back from the TDX
+module. This puts the burden on every caller to know exactly which
+registers its TDCALL leaf uses for input and output, and to pick the
+matching wrapper. Picking the wrong one isn't caught at build time, but
+silently breaks at runtime: __tdcall() drops all output registers, and
+neither __tdcall() nor __tdcall_ret() loads R12-R15, RBX, RDI or RSI
+from 'struct tdx_module_args', so the TDX module sees whatever values
+happen to be in those registers instead. Every new combination of input
+and output registers, like the __tdcall_saved() that TDX Connect needs,
+adds yet another assembly stub, declaration and comment, and reviewers
+have to check each caller's choice of wrapper against the TDX module
+spec.
 
-Yes, conceptually it is the same thing: the host gives pages to the TDX
-module. The existing interface, HPA_LIST_INFO, describes discrete 4K
-pages, while IOMMU_MT describes memory for one IOMMU using a different
-format.
+All this complexity buys very little. Using a narrower wrapper only
+saves a few dozen instructions, which is trivial compared to the cost
+of the TDCALL instruction itself and the work the TDX module performs
+for each TDCALL.
 
-- HPA_LIST_INFO is a plain array of HPAs, one 4K page per entry. The
-   kernel packs the list page's PFN and the first and last entry indexes
-   into a register value.
+This series tries to consolidate TDCALL wrappers into a single __tdcall()
+that does the full save/restore of the registers.
 
-- IOMMU_MT is a page with fixed slots. The first two entries describe
-   the trusted invalidation queue buffers as "HPA | number of 4K pages",
-   so they require physically contiguous memory. The remaining entries
-   are HPAs of the metadata pages.
+[1] https://lore.kernel.org/all/b87c690b-9be1-475a-a63a-eb0d7825d794@intel.com/
+[2] https://lore.kernel.org/all/20260924041032.1096569-14-zhenzhong.duan@intel.com/
 
-In an earlier version, we tried a common helper to build an HPA list in
-a page. It was dropped because the different formats and encodings added
-extra complexity.
+Xiaoyao Li (3):
+  x86/tdx: Make __tdcall() pass and return all registers
+  x86/tdx: Convert all TDCALL users to __tdcall()
+  x86/tdx: Remove __tdcall_ret() and __tdcall_saved_ret()
 
-I agree that the kernel-friendly fix belongs in the ABI rather than in a
-kernel helper that papers over the two formats. It could be valuable for
-the TDX ABI to evolve toward a generic interface for handing pages to
-the TDX module.
+ arch/x86/coco/tdx/tdcall.S        | 45 ++++---------------------------
+ arch/x86/coco/tdx/tdx-shared.c    |  8 +++---
+ arch/x86/coco/tdx/tdx.c           |  4 +--
+ arch/x86/include/asm/shared/tdx.h |  4 +--
+ 4 files changed, 12 insertions(+), 49 deletions(-)
 
-Thanks,
-Baolu
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.53.0
+
