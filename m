@@ -1,84 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415266;
-	b=LYAo+UO/fVtS6hAyWI+tRsEnw/rsyn5UXnCxioYG50exrlFr41EZeIvDSxxLrqS4hVYR
-	 efuFLPKXLn496CGvyUQaHUVkty774UC4QMd6fIXqu+bN1lTOnG6C4z5sMFdiOtAxrBNTG
-	 EPPFe3FGAEAePeGk3cSXz4wlEwqAx5pmX8HQP6Aqcm76VhnpPBUL0DHOZAr8yMJLb4pG3
-	 591efW6psUmuh8LsUEZVuL0peSWLN5LB9qCXVOJ3Qe1RHFj+sbXP+sRuB72PP4vr8b9xj
-	 YzvLhlY3l/5C6afmsquNnl2knsuhKGAyuYL3jdvCsbXnG8hTP85ZJYg9JoSAcohB3nQ==
+	t=1797415293;
+	b=48oIXDdsj5PsHRhrPBeAadgIXilrytJmwYMzfKFYCZK+Ogmq8NTSH3zignHJ9U4SnJLn
+	 HWcv2sBmT44mFfaIfWfef/8TXcXVqxDE+kBmJKX7ju2sZxXowx/e0rydiuj+37Xb2DPDm
+	 kxVpbpvhd4IC2+n4txDearQztlde501EwkItLt9naQbzZJCc32wqkCHBfRrNQC1ilMvQU
+	 BiDgJ42a+u6wABs5SQ2gmYYFVI3wKPNMh3SQJ5RtlShknuvtx60Lsm+0IFsrQH+hrr1OL
+	 yeTDiHZQ7R6a9rba8LIeetHAaRIIijYmN6nXNw+pGqE16phJ2PHyb6QvPTX2xe8YmRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415293;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HRV0QUxNm+qo3aCmS3Ol89rru6YjtWx43gzl+RxOPwI=;
-	b=Lpf7JZY+HLnDhAc+w75Ji1vmG1FhnRF0+62mQChWH/zDGS3KfJpQiuL0kaVwbaWo7FVh
-	 Yck7/wYu8A4jlJNPI9C66BSXMm4RMlsH6dBVgxSF9ipj/661cmiaLRq0f8DgcJu6UPAXC
-	 5hUCfntg2E76tb6fJYImh2HhJNolHCvBallF3ZLhx86UVDZ96h3yO9MzbewaalVV0b6xZ
-	 ARuu8KUM8Rsvo5Xwx7AHHYrxI5+e05L4wC5jZ1+D+AbkhBMQQ6/EwLW2MoI2y8GddnoP6
-	 KL5uIZPP0i9PV3kDJxpFlHsgNFIh+Qd7VrfiEOnwYnDx4S4QS2UGYlgh48FCEQJ9GgA==
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=IJDuRVvSKNKtygbGWH10JB3vAZyPyPRnEPkGp6GofA0=;
+	b=zl9Fh3v3pn6mQ5r14ECLqJy6h5Dj08Vebt3dBJHdhqGNAD7DzlqyrVSCwN55YNW50EO/
+	 nF/eBrikZvqsSj+68LmrxDSrM1HpZOnfQQydroHjM1VJ0EpEU9UpBAP1PMItqdTAuMHFL
+	 O1aNI26kWBc5MbwU/YbTihg8ZAHcciyQPx7csLW2ObIqlfcHMEbSCmT4GCsPjeZd7YZKk
+	 LUaYYCam2xxfyJ8Pd7ds0L+kxiyqPeGrOFwS5JJnv6aT59xG55REL9l+QMf/tLtsTQADP
+	 MEa/sp+8qlpgdWSN+mAjuxmdFFWMi8Rh4/mzZf00B/OJrnC4vNNHtfNcpZXiiJ1/G3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TsBmejTa;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=mZsFbH0N;
+	arc=none smtp.remote-ip=44.246.68.102
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC524606A321;
-	Wed, 16 Dec 2026 10:01:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC524606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABFA8606A337;
+	Wed, 16 Dec 2026 10:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABFA8606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TsBmejTa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797415265; x=1828951265;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=/c0i4wozRpLwOsFWRh1S/trT0sGSPd0vUk7yBC5iT9I=;
-  b=TsBmejTa88dr5kzWe1PJJ7Ikkiv9xYlXKZp6BN45soX3F2ZDxBZLRgzd
-   +/OG7YFnc2JI+t78MZ2VaGGAuJStOi3KNcTPZTMq6/ohk6PTiBjE9wYQp
-   nPS9UnOya7yn1kzLik5PHJMkuXDgctqLbA1l5TNlMKKae6s6/AnNgP/F1
-   IaBO0q0wHOH/gSQq1laRPdAPtBaKmLVVseZnKeziR3ADxc+0yX2ImsBn6
-   hOyI48pgq7swed0XlDaQ2OumM/yD+dYbU4DyT4zuNOE1WlnxWZ6Fg7On2
-   5Llh4GG8WZampXBN/31Ec2Bi94lU5gpdcbf1v7Jx9o1nTFSErZOTKkzMZ
-   w==;
-X-CSE-ConnectionGUID: JiXozDxRRFifKe+U2MR7Bw==
-X-CSE-MsgGUID: tR7u+z6/TF+S4p32NQnuKQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1258451"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="1258451"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 02:01:04 -0800
-X-CSE-ConnectionGUID: bjPscvvuTj2A7LkEMFwXDA==
-X-CSE-MsgGUID: rFII4GVIRZeDA5IjloTU0A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17203283"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa003.jf.intel.com with ESMTP; 16 Dec 2026 02:01:00 -0800
-Date: Wed, 16 Dec 2026 17:48:08 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Xiaoyao Li <xiaoyao.li@intel.com>
-Cc: Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>, linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org, chao.gao@intel.com,
-	baolu.lu@linux.intel.com, zhenzhong.duan@intel.com,
-	kevin.tian@intel.com
-Subject: Re: [RFC PATCH 1/3] x86/tdx: Make __tdcall() pass and return all
- registers
-Message-ID: <ayJeWJZsz90GnjFQ@yilunxu-OptiPlex-7050>
-References: <20261216085857.342240-1-xiaoyao.li@intel.com>
- <20261216085857.342240-2-xiaoyao.li@intel.com>
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=mZsFbH0N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797415292; x=1828951292;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=IJDuRVvSKNKtygbGWH10JB3vAZyPyPRnEPkGp6GofA0=;
+  b=mZsFbH0Ne6nV5AhQx140qhEriNxMD0MTnlhCdcuOaIqyDixgWdpyveT9
+   ZcvUiJv48VxKwMC+9V8s9/+WtsAE40LkfYoo5OgHPtJKDBSA9n5TZN6xR
+   6TsKMqL5JdgmG+8X1K/6mmgRyy+lcNbJNhp+FC4ZavXfr/27Uksif/BIm
+   yBFOppKxu3gvZafvzkLhYXhTEDg5iHI5RxEutH05Cy0nDCgyIwtWTUSGo
+   gB7Qu8wugs9DgQTx1WK08JCb9NZnuQ+wQi8S0Kw2R+YrkKMcRwzCMFWHL
+   RyZXkXwZ6XoxHgE2yy3hJNWOuWrQYYyxMtlAPg4RJJPlPdVskKjgO83I3
+   Q==;
+X-CSE-ConnectionGUID: b0AF8EADRpqQnKvbKVkZhQ==
+X-CSE-MsgGUID: Lep2ic9mQhSkvn/7tPKcww==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="37044796"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:01:28 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:12988]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.243:2525] with esmtp (Farcaster)
+ id ef680987-20dc-4fab-9280-77ed0caeb51f; Wed, 16 Dec 2026 10:01:27 +0000 (UTC)
+X-Farcaster-Flow-ID: ef680987-20dc-4fab-9280-77ed0caeb51f
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.204) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:01:27 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:01:23 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 10/40] nitro_enclaves: Add NE_CREATE_VM2 with a launch flag word
+Date: Wed, 16 Dec 2026 09:54:46 +0000
+Message-ID: <988d9332a9e21acffbfb3d19537233900e454fa1.1797067767.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062402.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -88,85 +94,180 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216085857.342240-2-xiaoyao.li@intel.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Wed, Dec 16, 2026 at 08:58:55AM +0000, Xiaoyao Li wrote:
-> There are three TDCALL wrappers, __tdcall(), __tdcall_ret() and
-> __tdcall_saved_ret(), which only differ in which registers in 'struct
-> tdx_module_args' they pass to and copy back from the TDX module.
-> __tdcall_saved_ret() is a superset of the other two.  Having three
-> variants forces every call site to pick the right one, which is of
-> little value: the full variant only adds a few dozen instructions to
-> save, load, store and clear registers, which is small compared to the
-> cost of the TDCALL instruction itself and the work the TDX module
-> performs for each TDCALL.
-> 
-> As the first step of consolidating the TDCALL wrappers, make __tdcall()
-> behave like __tdcall_saved_ret(), i.e. use all registers in 'struct
-> tdx_module_args' as both input and output.
-> 
-> This doesn't change anything for the existing __tdcall() users
-> (TDG.MEM.PAGE.ACCEPT, TDG.VM.WR, TDG.MR.REPORT and TDG.MR.RTMR.EXTEND):
-> 
->  - All of them use an on-stack 'struct tdx_module_args' that is
->    zero-initialized, so the additional input registers (R12-R15, RBX,
->    RDI and RSI) are passed as zero.  The TDX module doesn't consume
->    them for those leafs anyway.
-> 
->  - None of them look at 'struct tdx_module_args' after the TDCALL,
->    only at the return value in RAX.  Copying the output registers back
->    to the structure is thus invisible to them.
-> 
->  - __tdcall() stays in .noinstr.text, and the full variant preserves
->    callee-saved registers as mandated by the x86_64 ABI, so the C
->    calling convention is unchanged.
+In preparation to support Nitro Sandboxes, whose properties the
+hypervisor needs before it allocates a slot, add NE_CREATE_VM2. It takes
+a word of launch flags for the slot. The slot id comes back in the
+same struct ne_create_vm_args.
 
-Not sure if this C convention part is necessary. We are making
-__tdcall() identical to __tdcall_saved_ret(), that can't break C
-convention unless __tdcall_saved_ret() itself breaks C convention.
+No flag is defined in this patch, so any set bit fails with
+-NE_ERR_INVALID_FLAG_VALUE.
 
-> 
-> Signed-off-by: Xiaoyao Li <xiaoyao.li@intel.com>
-> ---
->  arch/x86/coco/tdx/tdcall.S | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
-> 
-> diff --git a/arch/x86/coco/tdx/tdcall.S b/arch/x86/coco/tdx/tdcall.S
-> index 52d9786da308..ecf8917a3445 100644
-> --- a/arch/x86/coco/tdx/tdcall.S
-> +++ b/arch/x86/coco/tdx/tdcall.S
-> @@ -11,19 +11,20 @@
->  
->  /*
->   * __tdcall()  - Used by TDX guests to request services from the TDX
-> - * module (does not include VMM services) using TDCALL instruction.
-> + * module (does not include VMM services) using TDCALL instruction, with
-> + * saving output registers to the 'struct tdx_module_args' used as input.
->   *
->   * __tdcall() function ABI:
->   *
->   * @fn   (RDI)	- TDCALL Leaf ID, moved to RAX
-> - * @args (RSI)	- struct tdx_module_args for input
-> + * @args (RSI)	- struct tdx_module_args for input and output
->   *
-> - * Only RCX/RDX/R8-R11 are used as input registers.
-> + * All registers in @args are used as input/output registers.
->   *
->   * Return status of TDCALL via RAX.
->   */
->  SYM_FUNC_START(__tdcall)
-> -	TDX_MODULE_CALL host=0
-> +	TDX_MODULE_CALL host=0 ret=1 saved=1
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+v1 -> v2:
 
-The ret/saved parameters are no longer useful to guest side calls.
-Do we want to mention that host side calls are not changed so they are
-kept?
+  - Say "flags" instead of "flag word" in the uapi documentation
 
->  SYM_FUNC_END(__tdcall)
->  
->  /*
-> -- 
-> 2.53.0
-> 
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 53 +++++++++++++++++++++--
+ include/uapi/linux/nitro_enclaves.h       | 48 ++++++++++++++++++++
+ 2 files changed, 97 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index 3aa63c09434ed..9b0b31ab6214d 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -2576,6 +2576,8 @@ static const struct file_operations ne_enclave_fops = {
+  *			  enclave file descriptor to be further used for enclave
+  *			  resources handling e.g. memory regions and CPUs.
+  * @ne_pci_dev :	Private data associated with the PCI device.
++ * @flags:		Launch-time flag word from NE_CREATE_VM2, or zero when
++ *			the caller used the flag-less NE_CREATE_VM.
+  * @slot_uid:		User pointer to store the generated unique slot id
+  *			associated with an enclave to.
+  *
+@@ -2585,7 +2587,8 @@ static const struct file_operations ne_enclave_fops = {
+  * * Enclave fd on success.
+  * * Negative return value on failure.
+  */
+-static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 __user *slot_uid)
++static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
++			      u64 __user *slot_uid)
+ {
+ 	struct ne_pci_dev_cmd_reply cmd_reply = {};
+ 	int enclave_fd = -1;
+@@ -2596,6 +2599,13 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 __user *slot_ui
+ 	int rc = -EINVAL;
+ 	struct slot_alloc_req slot_alloc_req = {};
+ 
++	if (flags) {
++		dev_err_ratelimited(ne_misc_dev.this_device,
++				    "Unknown launch flag bit set 0x%llx\n", flags);
++
++		return -NE_ERR_INVALID_FLAG_VALUE;
++	}
++
+ 	mutex_lock(&ne_cpu_pool.mutex);
+ 
+ 	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
+@@ -2750,7 +2760,44 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 		if (ne_pci_dev) {
+ 			rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
+ 			if (!rc) {
+-				rc = ne_create_vm_ioctl(ne_pci_dev, slot_uid);
++				rc = ne_create_vm_ioctl(ne_pci_dev, 0, slot_uid);
++				mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
++			}
++		}
++
++		up_read(&ne_devs.lock);
++
++		return rc;
++	}
++	}
++
++	/* Extensible Argument ioctls */
++	switch (NE_EA_IOCTL(cmd)) {
++	case NE_EA_IOCTL(NE_CREATE_VM2): {
++		struct ne_create_vm_args args;
++		struct ne_create_vm_args __user *uargs = (void __user *)arg;
++		unsigned int usize = _IOC_SIZE(cmd);
++		struct ne_pci_dev *ne_pci_dev;
++		int rc;
++
++		if (usize < offsetofend(struct ne_create_vm_args, slot_uid))
++			return -EINVAL;
++
++		rc = copy_struct_from_user(&args, sizeof(args), uargs, usize);
++		if (rc)
++			return rc;
++
++		rc = down_read_killable(&ne_devs.lock);
++		if (rc)
++			return rc;
++
++		rc = -ENODEV;
++		ne_pci_dev = ne_devs.ne_pci_dev;
++		if (ne_pci_dev) {
++			rc = mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
++			if (!rc) {
++				rc = ne_create_vm_ioctl(ne_pci_dev, args.flags,
++							&uargs->slot_uid);
+ 				mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+ 			}
+ 		}
+@@ -2763,8 +2810,6 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 	default:
+ 		return -ENOTTY;
+ 	}
+-
+-	return 0;
+ }
+ 
+ /*
+diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
+index 7797dabc5c18f..51ee0ec411981 100644
+--- a/include/uapi/linux/nitro_enclaves.h
++++ b/include/uapi/linux/nitro_enclaves.h
+@@ -46,6 +46,54 @@
+  */
+ #define NE_CREATE_VM			_IOR(0xAE, 0x20, __u64)
+ 
++/**
++ * struct ne_create_vm_args - NE_CREATE_VM2 argument (in / out).
++ * @flags:	Launch flags (in). Flags select properties of the
++ *		enclave slot that the hypervisor has to know at allocation
++ *		time. NE_ENCLAVE_DEBUG_MODE stays a start-time property and
++ *		is rejected here.
++ * @slot_uid:	Generated unique slot id associated with an enclave (out).
++ */
++struct ne_create_vm_args {
++	__u64	flags;
++	__u64	slot_uid;
++};
++
++/**
++ * NE_CREATE_VM2 - As NE_CREATE_VM, additionally taking launch flags.
++ *		   The flags carry properties of the slot that have to
++ *		   be decided when the slot is allocated rather than when the
++ *		   enclave starts.
++ *
++ *		   NE_CREATE_VM continues to work; calling it is equivalent
++ *		   to calling NE_CREATE_VM2 with zero flags.
++ *
++ *		   The argument is read with copy_struct_from_user(), so a
++ *		   caller built against a header that predates a field this
++ *		   kernel knows leaves that field zero, and a caller that
++ *		   sets a field this kernel does not know is refused.
++ *
++ * Context: Process context.
++ * Return:
++ * * Enclave file descriptor		- As for NE_CREATE_VM.
++ * *  -1				- There was a failure in the ioctl logic.
++ * On failure, errno is set to:
++ * * ENODEV				- The NE PCI device is not available.
++ * * EFAULT				- Argument read or write failure.
++ * * NE_ERR_INVALID_FLAG_VALUE		- Unknown flag bit set, or
++ *					  NE_ENCLAVE_DEBUG_MODE set.
++ * * EINVAL				- The argument stops before @slot_uid.
++ * * E2BIG				- The argument carries a field this kernel
++ *					  does not know, set to a non-zero value.
++ * * ENOMEM				- Memory allocation failure for internal
++ *					  bookkeeping variables.
++ * * NE_ERR_NO_CPUS_AVAIL_IN_POOL	- No NE CPU pool set / no CPUs available
++ *					  in the pool.
++ * * Error codes from get_unused_fd_flags() and anon_inode_getfile().
++ * * Error codes from the NE PCI device request.
++ */
++#define NE_CREATE_VM2			_IOWR(0xAE, 0x30, struct ne_create_vm_args)
++
+ /**
+  * NE_ADD_VCPU - The command is used to set a vCPU for an enclave. The vCPU can
+  *		 be auto-chosen from the NE CPU pool or it can be set by the
+-- 
+2.47.1
+
