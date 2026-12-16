@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405943;
-	b=rCE+Sf4fte7mI/rBF1p+7J7sf3+rup0yCSm2dPLFuQXeiPd7jxvLUCOBgBQ80PUx5Eqj
-	 YRqyV01jUcmPR6nwUSPtqAD+4qt3pL/8+pfx2IKibOHq0YhwOzU4b+zrN1CfyH1fzZlXO
-	 fmCpkU48i82bBO2P4QGk299ukvyycIyx0KXQ7Q8hXsmRewfGI3huY+a0HUIKkbn6pM6KG
-	 8B92Oe9SBUMOW8n5yv6p8NmmjSk6YUrXSltIfkMMXSI7peIjrH1N9b2S5AjVUpooVlI25
-	 m/yWas7CX5PCMiaxg5SJp6esyFkXMcMY9o0YSPvTNkkvET6Jk4u9mr/zTkFbjsYimEg==
+	t=1797406069;
+	b=GqNDICTgWB0wXX5dfQIaHjb9gU8d/GjUpw9Rk4MDcV7k8zPYYKkq0yAR+cufrkjMUyRS
+	 Yk7Fn8wNYl2f77AnLxLzR1OnmKf0iZyIxVnyebFV4dBZ8/DjZeXnd4HUz+x+co1qi6JjE
+	 cmerT3flXY0Rpn6B+Dc14+4bizEIoW29bza5m2X1nOBjeJK8c9pDotDBoflt5iuG/b+JW
+	 XrNPPZy1QeEd0QnvUsCwbvLd/l03Be1+R8zQRVqKHowfYflPSO3I91m1VFJp1piRFRYxy
+	 yEM2YtQyNMhfV1KR86LChK5dsCF+bdsnp1dmcM3lVeFYEWnJmLEnS8VX2XpnXa1H4Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405943;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2Wvt/DzA8R6v/nwqXk2rYa9j1s4BClE2HD8vE0Jlorg=;
-	b=ZfknBkXG0a1J7nsHrHqWS4ADruu6+bFit5W+jP7VZDQYCiq+bl4N7/yL1sCdfs7Eb1b4
-	 fWVpVLDciyI7SRMAneZIPBCWSK+4jAxVAOajATPuSegf9GkcsOWxB91HRIe0xC6zDhpSc
-	 ar0PkOH3euRgxUZf6jNHe0nCD3G6C2lkO3peHA0E5v1cEyvh6RmzV/f84MELVyCJEMcXM
-	 nKan/FgHA5mu9n6vMKBIlPzJHAngYClMFOb/sRfRbs1XdxJZLpPB2mYX8d2ceAWX8b7AI
-	 9MuhDzoc7vo841+Z1VPZ0+EVIR5flUXYOAf5b8Jzy6ItaKna4o6TrqWOG6rlcv9hOpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406069;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=3zG0z1RUTt2QXEVR0fbRgkxgIQHYOH9Ubjx8tQ+vL5E=;
+	b=bj/rZSyaYrXuKoHMibT6RLRmVSF2+BchIaO47jV9HcrlNEX9SPEOX1dxkSeEMoRgG9ac
+	 52LVRT9gmj0vDZUfqOfUYYw7WU9Im9woiUA735hndYISL9g5UIVV2Ih+BXQLooIsA2NXj
+	 XU3N12XGvOxEgzzfbPacGHCne3BiQWTIGsSBVym2DJT7kOyM2cfvyoBAl7N9jHHgHiWvK
+	 uoF176E6dwxIntmwNpsftwHXmtoQsRxT9Ryw6UH2hmp5PInhIMAm8Ng08BOd1XjBMq7/3
+	 MINLW7g/j4NEyUIZmUbB5a/Bsr9m4rSpH0QUMnS7P2T6M0CmFPRqi6ev9iMlFHD4qow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BigAwuwg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HmRGRik9;
+	arc=none smtp.remote-ip=91.218.175.6
+Received: from mta0.migadu.com (out-6.mta0.migadu.com [91.218.175.6])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6222C606A31D;
-	Wed, 16 Dec 2026 07:25:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F485606A32D
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 07:27:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F485606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BigAwuwg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C63D01F00936;
-	Wed, 16 Dec 2026 07:25:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797405943;
-	bh=2Wvt/DzA8R6v/nwqXk2rYa9j1s4BClE2HD8vE0Jlorg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BigAwuwgfhxOmIGSI4Bqb9Ea167Sk9Jl6BYk8xjKLB5cbSqWJy9p0RW395LJMWfz9
-	 1tZlAYbrqx44pcfJRltq6Cbzt/E7uLSDd/Q+axNV6cEk9cZuNyuejTRWHXnhXPYS89
-	 CDK5kMEbxOBoyeAsvo5zEFxrlqeFBdyUxqi0y/QjJge0DE5Pb+OoZCxoo4hmBQB1AN
-	 4mm433qw9kzOzSU3TeV0XsXnbUVnJw5pNjevHEL6ukUu/oaX+ADEKmE3O3bBupRiOo
-	 +X7AWJaO9lIWjP/DfRN2DNI26Q8KcSPm9WcLOfMibCC5PRtqtVm2Vx8jDygt/7SwHp
-	 OZxx6jZhdcZ1g==
-Message-ID: <sashiko-outbox-272371@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] KVM: arm64: selftests: Test exceptions injected
- with KVM_SET_VCPU_EVENTS
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dan Carpenter" <dan@pereq.eu>
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
- Zyngier" <maz@kernel.org>
-In-Reply-To: <20261216-nv-selftests-v1-3-edf9df930080@pereq.eu>
-References: <20261216-nv-selftests-v1-0-edf9df930080@pereq.eu>
- <20261216-nv-selftests-v1-3-edf9df930080@pereq.eu>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HmRGRik9
+X-Envelope-To: kvm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=pVoOfHwWDsl9qPLzsnVrT40yuvexgn4402Ktd/9HapU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797406066; v=1; x=1798010866;
+ b=HmRGRik9O9gS3MkoBIYlQPHCIHYdVlVg5OA2S5DMBPiUYO5JoxCUKjhA8yyT2jBpKmUHyCfG
+ BvmgrQnEMwogwwB4Dx5yAzFTQmVixFKS96TDIy25vhq4+P+Vo6wP7tTAiqT/B1HoUQEEz6vorY9
+ 5SEcuIbhrgIAVtSevnNta2+c=
+X-Envelope-To: kvm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8c5e848e9edb9941;
+	Wed, 16 Dec 2026 07:27:45 +0000
+X-Mizu-Trace-ID: 8c5e848e9edb9941
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Wed, 16 Dec 2026 02:27:42 -0500
+Subject: [PATCH v2] vfio/pci: Skip the reset on open after a reset on
+ release
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,218 +60,252 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 07:25:41 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-feat-vfio-pci-open-reset-v2-1-5941e306ddb5@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAG09ImsC/42NQQrCMBBFr1Jm7Ugn2CquvId0EZKJHZCkJGmol
+ Nzd2BO4fA/++zskjsIJ7t0OkYskCb6BOnVgZu1fjGIbg+rVSIoGdKwzFicBFyMYFvYYOXFGS9p
+ pbS6uJwNtvkR2sh3p59R4lpRD/BxPhX72j2ghJLxZHjTZq+GRHm/x63a2XGCqtX4BNM/j4cAAA
+ AA=
+To: Alex Williamson <alex@shazbot.org>
+Cc: kvm@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] selftests/kvm: missing noinline on body() with global asm
-  label mmio_load
-- [Medium] selftests/kvm: L1_EL1 SError MMIO read_outcome() and docs
-  contradict KVM
-- [Low] selftests/kvm: test_case() misattributes libkvm KSFT_SKIP exits
-  as NMEA
-- [Low] selftests/kvm: describe_exit() reads kvm_run.mmio union on
-  non-MMIO exits
-- [Low] selftests/kvm: duplicates external_aborts.c helpers and fork
-  isolation
-- [Low] KVM: arm64: selftests: run() does not retry __vcpu_run() on
-  EINTR
-- [Low] KVM: arm64: selftests: unchecked waitpid() reads uninitialized
-  status
-- [Low] KVM: arm64: selftests: question on SCTLR2_EL1.NMEA and virtual
-  SError
---
+vfio_pci_core_enable() resets the function when a user opens the
+device, and vfio_pci_core_disable() resets it again and restores the
+state saved at open when the user releases it.
 
-commit b36ab3cfb54148ed1bc96e7b9d8fac2634189aa8
-Author: Dan Carpenter <dan@pereq.eu>
+When the reset on release succeeds, the device stays bound to vfio-pci
+with no user until the next open, which resets it once more. A function
+level reset alone waits 100 ms, so restarting a VM or a userspace driver
+pays for a second reset of every assigned device, although nothing has
+used the device since the first one.
 
-KVM: arm64: selftests: Test exceptions injected with KVM_SET_VCPU_EVENTS
+Remember a successful reset on release and skip the reset on the next
+open. The reset on release bypasses the driver's reset_prepare() and
+reset_done() callbacks, so only remember it for drivers without them,
+and only when the device is alone in its IOMMU group, has no VFs
+enabled and no other device in its dev_set is open. Set the mark under
+the device lock that AER error reporting holds, and clear it when an
+error is reported, VFs are configured, another device in the dev_set is
+opened or the system prepares to sleep.
 
-This commit adds an arm64 KVM selftest that injects an SError or synchronous
-external data abort via KVM_SET_VCPU_EVENTS across EL1, vEL2, and L2
-contexts, masking states, exit types, and intervening userspace operations,
-verifying that the guest takes the exception once with the expected target
-EL, vector, and ESR.
+Opening an emulated 82576 PF with vfio-pci through iommufd on a 32 vCPU
+VM, median of the per-round medians of 10 iterations over 3 rounds of
+each module, range of the per-round medians in parentheses:
 
-> diff --git a/tools/testing/selftests/kvm/arm64/pending_exceptions.c b/too=
-ls/testing/selftests/kvm/arm64/pending_exceptions.c
-> new file mode 100644
-> index 0000000000000..0e2be043b43ae
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/pending_exceptions.c
-> @@ -0,0 +1,562 @@
+  step                 before (ms)          after (ms)           change
+  bind to iommufd      160.1 (159.2-160.7)   36.4 (36.2-36.8)    -77.3%
+  open, reset, close   408.0 (407.8-408.3)  285.2 (279.0-287.8)  -30.1%
 
-[ ... ]
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V1 -> V2:
+- Don't skip the reset for drivers with reset_prepare() or reset_done()
+  callbacks, which the reset on release bypasses (Sashiko review)
+- Don't mark devices after a bus reset, so a device that was never
+  opened still sets reset_works on its first open (Sashiko review)
+- Only mark a device that is alone in its IOMMU group, has no VFs
+  enabled and no other open device in its dev_set, and clear the mark
+  when another device in the dev_set is opened (Sashiko review)
+- Clear the mark on SR-IOV configuration and before system sleep
+  (Sashiko review)
+- Set the mark under the device lock to serialize against AER error
+  reporting (Sashiko review)
 
-> +static void body(void)
-> +{
-> +	if (g_masked =3D=3D MASKED_NMEA)
-> +		write_sysreg_s(read_sysreg_s(SYS_SCTLR2_EL1) | SCTLR2_EL1_NMEA, SYS_SC=
-TLR2_EL1);
-> +	if (g_masked !=3D UNMASKED)
-> +		local_serror_disable();
-> +	else
-> +		local_serror_enable();
-> +	isb();
-> +
-> +	if (g_exit =3D=3D EXIT_UCALL) {
-> +		GUEST_SYNC(0);
-> +	} else {
-> +		u64 val =3D 0;
-> +
-> +		asm volatile(".global mmio_load\n"
-> +			     "mmio_load: ldr %0, [%1]"
-> +			     : "+r" (val) : "r" (MMIO_ADDR) : "memory");
-> +		WRITE_ONCE(loaded, val);
-> +	}
+v1: https://lore.kernel.org/r/20261215-feat-vfio-pci-open-reset-v1-1-8de5a1d7ce61@linux.dev
+---
+ drivers/vfio/pci/vfio_pci.c      |  8 +++++
+ drivers/vfio/pci/vfio_pci_core.c | 77 ++++++++++++++++++++++++++++++++++++----
+ include/linux/vfio_pci_core.h    |  9 +++++
+ 3 files changed, 88 insertions(+), 6 deletions(-)
 
-[Severity: Medium]
-Should body() be marked noinline?  Because enter_l2() takes the address of
-body() (forcing an out-of-line copy) while guest_code() calls it directly,
-the compiler at -O2 can inline or clone body() into guest_code(), duplicati=
-ng
-the global mmio_load label and failing assembly (or breaking PC matching in
-skip_aborted_load()).
+diff --git a/drivers/vfio/pci/vfio_pci.c b/drivers/vfio/pci/vfio_pci.c
+index e7c012febe912..6fd49a4a29a89 100644
+--- a/drivers/vfio/pci/vfio_pci.c
++++ b/drivers/vfio/pci/vfio_pci.c
+@@ -237,7 +237,15 @@ static int __maybe_unused vfio_pci_pm_resume(struct device *dev)
+ 	return vfio_pci_core_runtime_resume(vdev);
+ }
+ 
++static int __maybe_unused vfio_pci_pm_prepare(struct device *dev)
++{
++	struct vfio_pci_core_device *vdev = dev_get_drvdata(dev);
++
++	return vfio_pci_core_pm_prepare(vdev);
++}
++
+ static const struct dev_pm_ops vfio_pci_pm_ops = {
++	.prepare = pm_sleep_ptr(vfio_pci_pm_prepare),
+ 	SET_RUNTIME_PM_OPS(vfio_pci_pm_suspend, vfio_pci_pm_resume, NULL)
+ };
+ 
+diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
+index fcbb2da860e2a..f8184c83071d0 100644
+--- a/drivers/vfio/pci/vfio_pci_core.c
++++ b/drivers/vfio/pci/vfio_pci_core.c
+@@ -538,6 +538,51 @@ int vfio_pci_core_runtime_resume(struct vfio_pci_core_device *vdev)
+ EXPORT_SYMBOL_GPL(vfio_pci_core_runtime_resume);
+ #endif /* CONFIG_PM */
+ 
++/* Firmware or a resume path may change the device state during sleep. */
++int vfio_pci_core_pm_prepare(struct vfio_pci_core_device *vdev)
++{
++	WRITE_ONCE(vdev->reset_done, false);
++	return 0;
++}
++EXPORT_SYMBOL_GPL(vfio_pci_core_pm_prepare);
++
++static int vfio_pci_count_dev(struct device *dev, void *data)
++{
++	(*(unsigned int *)data)++;
++	return 0;
++}
++
++/*
++ * A reset on release can stand in for the reset on the next open only if
++ * nothing touches the device in between.  It bypasses the driver's
++ * reset_prepare() and reset_done() callbacks, so it can't be used for
++ * drivers that have them.  It also can't be used with VFs enabled or
++ * while another device in the dev_set or the IOMMU group may be open.
++ */
++static bool vfio_pci_reset_reusable(struct vfio_pci_core_device *vdev)
++{
++	struct pci_dev *pdev = vdev->pdev;
++	const struct pci_error_handlers *err_handler = pdev->driver->err_handler;
++	struct iommu_group *group;
++	unsigned int count = 0;
++
++	if (err_handler &&
++	    (err_handler->reset_prepare || err_handler->reset_done))
++		return false;
++
++	if (pci_num_vf(pdev) ||
++	    vfio_device_set_open_count(vdev->vdev.dev_set) > 1)
++		return false;
++
++	group = iommu_group_get(&pdev->dev);
++	if (!group)
++		return false;
++	iommu_group_for_each_dev(group, &count, vfio_pci_count_dev);
++	iommu_group_put(group);
++
++	return count == 1;
++}
++
+ /*
+  * Eager-request BAR resources, and iomap them.  Soft failures are
+  * allowed, and consumers must check the barmap before use in order to
+@@ -577,6 +622,7 @@ static void vfio_pci_core_map_bars(struct vfio_pci_core_device *vdev)
+ 
+ int vfio_pci_core_enable(struct vfio_pci_core_device *vdev)
+ {
++	struct vfio_pci_core_device *cur;
+ 	struct pci_dev *pdev = vdev->pdev;
+ 	int ret;
+ 	u16 cmd;
+@@ -595,12 +641,23 @@ int vfio_pci_core_enable(struct vfio_pci_core_device *vdev)
+ 	if (ret)
+ 		goto out_power;
+ 
+-	/* If reset fails because of the device lock, fail this path entirely */
+-	ret = pci_try_reset_function(pdev);
+-	if (ret == -EAGAIN)
+-		goto out_disable_device;
++	/*
++	 * Skip the reset if the device was reset when its previous user
++	 * released it. If reset fails because of the device lock, fail this
++	 * path entirely.
++	 */
++	if (!READ_ONCE(vdev->reset_done)) {
++		ret = pci_try_reset_function(pdev);
++		if (ret == -EAGAIN)
++			goto out_disable_device;
++
++		vdev->reset_works = !ret;
++	}
+ 
+-	vdev->reset_works = !ret;
++	/* This device may now touch the others in its dev_set. */
++	list_for_each_entry(cur, &vdev->vdev.dev_set->device_list,
++			    vdev.dev_set_list)
++		WRITE_ONCE(cur->reset_done, false);
+ 	pci_save_state(pdev);
+ 	vdev->pci_saved_state = pci_store_saved_state(pdev);
+ 	if (!vdev->pci_saved_state)
+@@ -781,8 +838,12 @@ void vfio_pci_core_disable(struct vfio_pci_core_device *vdev)
+ 		if (bridge && !pci_dev_trylock(bridge))
+ 			goto out_restore_state;
+ 		if (pci_dev_trylock(pdev)) {
+-			if (!__pci_reset_function_locked(pdev))
++			/* The device lock serializes this against AER. */
++			if (!__pci_reset_function_locked(pdev)) {
+ 				vdev->needs_reset = false;
++				WRITE_ONCE(vdev->reset_done,
++					   vfio_pci_reset_reusable(vdev));
++			}
+ 			pci_dev_unlock(pdev);
+ 		}
+ 		if (bridge)
+@@ -2319,6 +2380,8 @@ pci_ers_result_t vfio_pci_core_aer_err_detected(struct vfio_pci_core_device *vde
+ {
+ 	struct vfio_pci_eventfd *eventfd;
+ 
++	WRITE_ONCE(vdev->reset_done, false);
++
+ 	rcu_read_lock();
+ 	eventfd = rcu_dereference(vdev->err_trigger);
+ 	if (eventfd)
+@@ -2337,6 +2400,8 @@ int vfio_pci_core_sriov_configure(struct vfio_pci_core_device *vdev,
+ 
+ 	device_lock_assert(&pdev->dev);
+ 
++	WRITE_ONCE(vdev->reset_done, false);
++
+ 	if (nr_virtfn) {
+ 		mutex_lock(&vfio_pci_sriov_pfs_mutex);
+ 		/*
+diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
+index 2f3fa2787737a..258021e69f22a 100644
+--- a/include/linux/vfio_pci_core.h
++++ b/include/linux/vfio_pci_core.h
+@@ -133,6 +133,7 @@ struct vfio_pci_core_device {
+ 	bool			disable_vga:1;
+ 	/* Flags modified at runtime - dedicated storage unit */
+ 	bool			needs_reset;
++	bool			reset_done;
+ 	bool			pm_intx_masked;
+ 	bool			pm_runtime_engaged;
+ 	bool			sriov_active;
+@@ -261,6 +262,7 @@ int vfio_pci_dma_buf_iommufd_map(struct dma_buf_attachment *attachment,
+ 
+ int vfio_pci_core_runtime_suspend(struct vfio_pci_core_device *vdev);
+ int vfio_pci_core_runtime_resume(struct vfio_pci_core_device *vdev);
++int vfio_pci_core_pm_prepare(struct vfio_pci_core_device *vdev);
+ pci_ers_result_t vfio_pci_core_aer_err_detected(struct vfio_pci_core_device *vdev);
+ 
+ /*
+@@ -284,7 +286,14 @@ static int __maybe_unused name##_pm_resume(struct device *dev)                \
+ 									      \
+ 	return vfio_pci_core_runtime_resume(&drvdata->member);                \
+ }                                                                             \
++static int __maybe_unused name##_pm_prepare(struct device *dev)               \
++{                                                                             \
++	drv_type *drvdata = dev_get_drvdata(dev);                             \
++									      \
++	return vfio_pci_core_pm_prepare(&drvdata->member);                    \
++}                                                                             \
+ static const struct dev_pm_ops name##_pm_ops = {                              \
++	.prepare = pm_sleep_ptr(name##_pm_prepare),                           \
+ 	SET_RUNTIME_PM_OPS(name##_pm_suspend, name##_pm_resume, NULL)         \
+ };                                                                            \
+ static pci_ers_result_t name##_aer_err_detected(struct pci_dev *pdev,         \
 
-[ ... ]
+---
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+change-id: 20261215-feat-vfio-pci-open-reset-d1afaac4f01c
 
-> +static int read_outcome(int context, int masked)
-> +{
-> +	if (context =3D=3D L2_TO_L1)
-> +		return READ_DROPPED;
-> +	if (masked !=3D UNMASKED)
-> +		return READ_COMPLETES;
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
-[Severity: Low]
-This rests on an ARM64 architectural detail that could not be confirmed from
-the kernel source: does SCTLR2_EL1.NMEA unmask a pending virtual SError
-(HCR_EL2.VSE) at EL1 when PSTATE.A is set?  If so, taking the virtual SError
-on mmio_load (taken_elr =3D=3D exit_pc, reads =3D=3D 2) in the L1_EL1 MASKE=
-D_NMEA
-MMIO-read case would be valid, and returning READ_COMPLETES here would cause
-run_case() to fail the test.
-
-> +	return context =3D=3D L1_EL1 ? READ_EITHER : READ_DROPPED;
-> +}
-
-[Severity: Medium]
-Should read_outcome() return READ_COMPLETES for L1_EL1 unmasked SErrors
-instead of READ_EITHER?
-
-For a vCPU without EL2, kvm_inject_serror_esr() sets HCR_EL2_VSE without
-setting PENDING_EXCEPTION, so commit_pending_events() leaves mmio_needed se=
-t.
-On the next KVM_RUN, kvm_handle_mmio_return() checks
-kvm_pending_external_abort() (which only tests PENDING_EXCEPTION), completes
-the MMIO read, and advances PC past mmio_load before guest entry.
-
-The vCPU therefore never re-executes mmio_load with the virtual SError
-pending, which contradicts the header comment and commit message (and
-run_case()'s reads !=3D (on_load ? 2 : 1) check would reject a re-run load =
-that
-took a stage-2 abort first anyway).  Accepting READ_EITHER also lets a
-regression that emulates SError entry on non-NV vCPUs, as fixed in commit
-3bd107ed6b23 ("KVM: arm64: Only emulate an SError's entry for vCPUs with
-NV"), pass silently.
-
-[ ... ]
-
-> +static bool vcpu_has_ras(struct kvm_vcpu *vcpu)
-> +{
-> +	u64 pfr0 =3D vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ID_AA64PFR0_EL1));
-> +
-> +	return SYS_FIELD_GET(ID_AA64PFR0_EL1, RAS, pfr0);
-> +}
-
-[Severity: Low]
-This duplicates vcpu_has_ras(), MMIO_ADDR, and SERROR_ISS from
-arm64/external_aborts.c, which already tests KVM_SET_VCPU_EVENTS SError and
-SEA injection.  Could these cases extend external_aborts.c or share common
-helpers?  Similarly, test_case() hand-rolls fork()/waitpid() isolation and
-TAP comments that kselftest_harness.h already provides (as used by
-arm64/nv_s2_tlbi_test.c).
-
-[ ... ]
-
-> +static int run(struct kvm_vcpu *vcpu, struct ucall *uc, char *buf, size_=
-t len)
-> +{
-> +	struct kvm_run *r =3D vcpu->run;
-> +	int cmd;
-> +
-> +	if (__vcpu_run(vcpu)) {
-> +		snprintf(buf, len, "KVM_RUN failed, errno %d", errno);
-> +		return -1;
-> +	}
-
-[Severity: Low]
-Should this retry __vcpu_run() while it returns -1 with errno =3D=3D EINTR,=
- as
-_vcpu_run() in lib/kvm_util.c does?  Without the retry loop, a signal
-interrupting KVM_RUN causes a spurious test failure.
-
-[ ... ]
-
-> +static void describe_exit(struct kvm_vcpu *vcpu, char *buf, size_t len, =
-const char *what)
-> +{
-> +	struct kvm_run *r =3D vcpu->run;
-> +
-> +	snprintf(buf, len, "%s: exit reason %u, MMIO %s 0x%llx, pc 0x%lx", what=
-, r->exit_reason,
-> +		 r->mmio.is_write ? "write to" : "read from", r->mmio.phys_addr,
-> +		 (unsigned long)vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)));
-> +}
-
-[Severity: Low]
-Does describe_exit() read inactive kvm_run union members when r->exit_reason
-is not KVM_EXIT_MMIO?  run_case() calls it on the exit_reason !=3D
-KVM_EXIT_MMIO error path, so formatting r->mmio only for KVM_EXIT_MMIO (and
-using exit_reason_str()) would avoid garbled failure messages.
-
-[ ... ]
-
-> +static void test_case(int kind, int context, int masked, int exit_kind, =
-int op, bool el2)
-> +{
-> +	char name[128], buf[512];
-> +	const char *err;
-> +	int status;
-> +	pid_t pid;
-
-[ ... ]
-
-> +	if (!pid) {
-> +		err =3D run_case(kind, context, masked, exit_kind, op, buf, sizeof(buf=
-));
-> +		if (err =3D=3D SKIPPED)
-> +			_exit(KSFT_SKIP);
-> +		if (err)
-> +			printf("# %s: %s\n", name, err);
-> +		fflush(stdout);
-> +		_exit(err ? 1 : 0);
-> +	}
-> +
-> +	waitpid(pid, &status, 0);
-
-[Severity: Low]
-Can waitpid() return -1 (for example on EINTR) and leave status
-uninitialized?  The WIFEXITED/WIFSIGNALED checks below would then read
-uninitialized stack memory while leaving the child unreaped.
-
-> +	if (WIFEXITED(status) && !WEXITSTATUS(status))
-> +		ksft_test_result_pass("%s\n", name);
-> +	else if (WIFEXITED(status) && WEXITSTATUS(status) =3D=3D KSFT_SKIP)
-> +		ksft_test_result_skip("%s: no FEAT_DoubleFault2 and FEAT_SCTLR2\n", na=
-me);
-
-[Severity: Low]
-Does mapping every child KSFT_SKIP exit to missing FEAT_DoubleFault2 and
-FEAT_SCTLR2 misattribute skips coming from libkvm?  test_assert() on EACCES
-and __TEST_REQUIRE() also exit the child with KSFT_SKIP, so using a distinct
-exit code or probing vcpu_has_nmea() up front like test_supports_el2() would
-keep the skip reason accurate.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-nv-selftes=
-ts-v1-0-edf9df930080@pereq.eu?part=3D3
