@@ -1,90 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415360;
-	b=GU1SiBeG0dBcW2/bTq3+xHYQ7kGzk8fMqUTBgTxKGifs6PnJFfVr643bLV33upx31INH
-	 NdzVdEJrEW76w7yXSj4BhFg/nkW1ah3XZBdNNBcvUZaBT6W50sRMjIn9Aj+/Dt0QK0rXa
-	 7+Wfa1kTVtOLILl2ZMwt0sc1Hx4sf3gaLqGKmvA+IIg/tTJ9g2fZg8mIT2YAXvVtgp9Z3
-	 jMj/8iLs74KA5Z2XIkS7ViR4hHVtbbeRxzBSrFA1YSJ4P2/lw6Yi308oBgDWJy0VAQKG2
-	 0QN+NyOyUbIxmepuXbR4V9EoY5WPVHPvZXwjfK/2Mxd3fYhiJE/4Wm85sUoI59Zgsbg==
+	t=1797415397;
+	b=ia6MkPh+MS+ML6HMYkTG9DP4iNsk8fuBv87zF1tUJQ6XmDQUMblaMBub3q5ZPGA3ncLk
+	 Mzm00lM0QPiksjCC6niwlhBaJ/lnjfSfHb5ITdCLfbNIyQ6d38DBIdJkgHpH4ucvFqMdZ
+	 VHxfTl5pPro1HQ7m5r1RLupYgfnI46O8WK/pJii+7TPLyiP0ggVqYogOWEf1v5iSQoV7h
+	 ACG02U5pOM5DO9cQTCVJlX6Bdsjy7TqYbY+BvzkQSuWxYpWp+63W+fLYeRLB/55149Mhl
+	 CtNa3sCit7NznFSAEcAy9vuX1ABTDkvOTpD5lb3dW2tSarXHQasbKBZ+6pxhDfWUrhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415360;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=BJhMxwVj/JYWulXaG9IAHpNkXsr4psZxfeXsPj6DBYE=;
-	b=ya4zu9pW7DD5yB8xB9Nd2OD9WWF3gBVkgOM8Nybypv1R1JQMeNHcYDmX9beV/gNbm7ob
-	 rFe19qiVjyFtUC/+ZQQlxY6Mk7h1obJUaQePJlyQGQC8GdOtf3e4sU8kXg7Xo2CMuGoPz
-	 JkVEh8jtojcCVlvtWqGmvafoz/WnXBIuugEdDVUcYo/rjcikXVu+18IuB2P7/x9Ixd2rX
-	 tCkXcPmmYJHYzkytFF5DVRUKQF8lkk9bAFU86oWg+bOeAhhuhGNAQul6DKZmcuDcRQYro
-	 FM+cnIf1XTQBIbjDLeNgC8r8Ig9NeGKBnongPihepvnGqw3yWCE3J1SauKEfwPNPzcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415397;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+7sp8saFZIJYfBbChjwGsR5tguJWCvXnGUSMLWkH06o=;
+	b=zwCbAa/L6IGbVConzyEl1L0gBZ1THhAo/WWVt3W07zF5AXxfX3V8z5gPhX+jyQ//8Qp5
+	 pRmXmZyGplBgTDb8hSMMpu544ismeN1qm12xGHLlDc3m3fTSOiKo5UCZU3HiQSL6IsuGq
+	 o/zqsygmjEIiwa2Emo/aYYNqr82bjrPPH5idLU9I37UcFSqQ+QVJEOpxJWfFanltk7bpo
+	 FUlfXeHR1Rq2dNXn2iwA/pVJZcvGbRlNRKvc6SRpuB8G0acTz3hGD5wiTSDrkvgIwVPC8
+	 fJbdD2gkKSVSOKlahc4+DGD3lG54xG8dU+bwpVGng9EmXp7W6k7xs96+SQJAZUQTiBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=opSLsvpp;
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VvGtX+nT;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HtA1cV9M;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4290606A31F;
-	Wed, 16 Dec 2026 10:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4290606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC385606A31F
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 10:03:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC385606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=opSLsvpp
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VvGtX+nT;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HtA1cV9M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797415395;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+7sp8saFZIJYfBbChjwGsR5tguJWCvXnGUSMLWkH06o=;
+	b=VvGtX+nTF9JXBjIIeShOzV4mBYcUpTQZyE8SV872wmFYnYw5HGWApdTcZ7RQOWZfxjAvjV
+	WRgmudMl012uswwUpDWUsvddd0Jbul72bklLGFYsBq2yzD02mkn9VvuGN0218Avtt3FNJ8
+	8tkidcWItWrMdEeZLcB9Fjzh9rTW+fE=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-321-rOUsin_AO8OJ4fxRItPQ7w-1; Wed, 16 Dec 2026 10:03:14 +0000
+X-MC-Unique: rOUsin_AO8OJ4fxRItPQ7w-1
+X-Mimecast-MFC-AGG-ID: rOUsin_AO8OJ4fxRItPQ7w_1797415393
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4e3359d4d4eso1273203f8f.2
+        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 02:03:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415359; x=1828951359;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=BJhMxwVj/JYWulXaG9IAHpNkXsr4psZxfeXsPj6DBYE=;
-  b=opSLsvppd0KyE95aw6uB4hqaikJElU3MkfqiCeejnDBxOzZrgVAevs2a
-   ykCCESWbAwebtvQoF/HziXVa/J3ziFrIg11Vg72IBqCmg+oM4rTMSRmyQ
-   F1kM7KdH1NX4BAiT4MIE6FeYjlsvYVzhhJB/4I9Jpko1kwxvECKhp2OBY
-   uH2sVQEnLcDaic8UKFhYsuqyM3t32Qw1/Y7K6dwCugzPBGJ95hWhc0NiF
-   e+S+os3dQK35DyfzjxNqPFGttvQGMckKr3R21F/9xvnTK/Gz6At0aCnkU
-   IU1DSlliGpu1RNcwV+56YGqJ5KpV+5s1MGKCjQpNgYvUnkqrngavKx6mJ
-   Q==;
-X-CSE-ConnectionGUID: TzvHDrDmSA6WAB710I+NnA==
-X-CSE-MsgGUID: aLm9VJcnSOyUGUK5CY4MVQ==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="37193022"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:02:39 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:28425]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
- id 203dc1c3-09e9-4a66-846f-b33412461373; Wed, 16 Dec 2026 10:02:39 +0000 (UTC)
-X-Farcaster-Flow-ID: 203dc1c3-09e9-4a66-846f-b33412461373
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:02:38 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:02:35 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 12/40] nitro_enclaves: Name the device's error codes in the UAPI header
-Date: Wed, 16 Dec 2026 09:54:48 +0000
-Message-ID: <758bdd141d134bf1554981997d6fbd4ee70d25e2.1797067767.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+        d=redhat.com; s=google; t=1797415393; x=1798020193; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+7sp8saFZIJYfBbChjwGsR5tguJWCvXnGUSMLWkH06o=;
+        b=HtA1cV9MJ+fFryIOQ+4PT4z/V20nisG3MD1suIcB17uVX6/T1KJzS9FMeeHlAy9R1h
+         1UNEnJXIIriehliS5fmIL5poHrUq0C6+6h+pN1uB0KJibDH+8OMTG3EVbgEllk+YOuSJ
+         PMl4W9K3Lf+glwdJRKAn0LJkTiIwZ836hynJSpten37Ep+i4LNHU2PnuQ05TxRGjB40f
+         e7wTWs4DrawyAWQZo7XGRZqGA8aE2/p1MaahYSzbFJbiFWmg3mHnlEq6ssVodjvTvpTb
+         f1IUp625L1JNYMiC21rWkwROGVDzbLnsyVqfkIaIlD9F9ABTs5gSLAnXy8NlvUSMuSkZ
+         NZYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797415393; x=1798020193;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+7sp8saFZIJYfBbChjwGsR5tguJWCvXnGUSMLWkH06o=;
+        b=bgqhlVPysHL1DQeu6L+KFHjexbgoV3+84mONcHE8v0vUQBMhLQtn3xTU1JrnhVED9H
+         IGt5MorvMQ9CAD5vBpQSJgFBuf8c+LXauFxGqu8opKTF/iI/n4AovbrvoCU+MrY0Rn9R
+         is5SxTCpaLsTXSjKb0PYsnYf13GCYYYm80A1jQodMFSIn8jF+8f7taz29WklXFhh2o2H
+         6PVX6T3/7NQK31ka31nJwZBSgA8q/1QdVkXzUVQxqgt4APFLmyJdmS+YiOLK7JztNxoo
+         gi1lpPT+cE//8YGRoVe0yg2JCKkBSXvGabpRfcam2h9nPIsYVwc3GN4jxS4EJecn5GyP
+         3B7A==
+X-Forwarded-Encrypted: i=1; AL+hErGwIZ18qjWX5MklqFmtpLDs8s7mFjmCYO/DYBIMmtakQgimdwqqOOkaDzhVyHEhJkXDVHE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUrEjqdHtXhDKFmG3Nqs27eCC318Nquga6+xBx0UvLobDhTxfm
+	QXP0r3w4zvzjdW++N6DMlNgsGDcHMN6peOIpFCSSKXUpc9jqFT1UAlAh8NPKiIh48JgtHadt8Av
+	i3Z9jCnmvTOLiRvptTlU9A1tDZ7cJKfoHMnGXdpB5MpikxsrPKmWsLA==
+X-Gm-Gg: AZFdTZfjLQV3GaakJmO043DlzyvVQyGTBUElHILYQWSL35kyJPvvZMUpl2cH61F7PKU
+	AUx7pKE0bExRSicmlypHATzsGi1bC4wrCZ1m5Ps/8ionQxpuO7cCpIHgI3iYDNoaePI2/kQUNOq
+	LAveAf3sb54xp4gpbACZfMr25Cdse2l7t3+LgHifa7kHdxLeaqxfg2g9UV1zGBIdRC2QZj3EnQi
+	4upRhR2kxa3rWJ0gILC0S+SwVBB2v8BhmA2RrEtj4O3ize8S2yufZJ7l4bG5rQShd0hKoAaxko2
+	3gx6DngtYF9OHV0qYl81pMRIy7O4f7b6BXRN2YAonpX7ArnQdkXScx260e9CI22YydZrrDBQBSG
+	0ysMowgp/iqM4At6YKiLBtC7+VRWH7vbmoWTxIXmaQIMDySQ9AibM/XksePolRbEKLNcvXnyt6S
+	eq02tWc24HZOQ3/MweXLvS3eOT7tY=
+X-Received: by 2002:a05:6000:2087:b0:48e:b62:d133 with SMTP id ffacd0b85a97d-4ea7a886acfmr2946226f8f.5.1797415392726;
+        Wed, 16 Dec 2026 02:03:12 -0800 (PST)
+X-Received: by 2002:a05:6000:2087:b0:48e:b62:d133 with SMTP id ffacd0b85a97d-4ea7a886acfmr2946150f8f.5.1797415391919;
+        Wed, 16 Dec 2026 02:03:11 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:f0e:9070:af16:8320:54ea:4bc9? ([2a01:e0a:f0e:9070:af16:8320:54ea:4bc9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f26a9sm4756020f8f.47.2026.12.16.02.03.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 02:03:11 -0800 (PST)
+Message-ID: <9a808fe1-1ef3-4492-9b12-c536bd90aa5c@redhat.com>
+Date: Wed, 16 Dec 2026 11:03:09 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -94,182 +112,121 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v5 06/21] target/arm: skip creating SYSREG_ properties
+ for few ID registers
+To: Khushit Shah <khushit.shah@nutanix.com>, qemu-devel@nongnu.org,
+ qemu-arm@nongnu.org, peter.maydell@linaro.org, eric.auger@redhat.com
+Cc: eric.auger.pro@gmail.com, richard.henderson@linaro.org,
+ pbonzini@redhat.com, philmd@oss.qualcomm.com, armbru@redhat.com,
+ eblake@redhat.com, zhao1.liu@intel.com, cohuck@redhat.com,
+ skolothumtho@nvidia.com, mbawa@redhat.com, shaju.abraham@nutanix.com,
+ jsnow@redhat.com, crosa@redhat.com, kvm@vger.kernel.org
+References: <20261208153936.1773531-1-khushit.shah@nutanix.com>
+ <20261208153936.1773531-7-khushit.shah@nutanix.com>
+Content-Language: en-US
+From: Eric Auger <eauger@redhat.com>
+In-Reply-To: <20261208153936.1773531-7-khushit.shah@nutanix.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The nitro_enclaves device refuses a command with an errno or with an
-NE_ERR_ code, which ne_do_request() passes on to user space as it is.
-The codes of its own that the device returns start at 276, after the
-driver's, and we want the device to be able to add more of them later.
+Hi Khushit,
 
-Name the device's codes in the header, so that a caller can tell for
-example a refused flag from an invalid slot, and document three ranges:
-the driver's original codes from 256, the device's codes from 276 to
-511, and codes only the driver returns from 1024. That way new codes on
-either side never collide. 511 stays below the kernel-internal error
-codes, and 1024 well below MAX_ERRNO, so user space reads every code as
-an error.
+On 12/8/26 4:39 PM, Khushit Shah wrote:
+> Few ID registers (and fields) should not be written back to KVM as
+> either KVM does not expose them, or KVM own's them, or QEMU does not
+owns
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
- include/uapi/linux/nitro_enclaves.h | 142 ++++++++++++++++++++++++++++
- 1 file changed, 142 insertions(+)
+> properly support them.
+> 
+> Those are:
+>   - SMIDR_EL1: KVM currently does not support SME and hence also does
+>     not expose this field to the userspace (no r/w).
+>   - GMID_EL1: KVM does not expose this field to the userspace. This is a
+>     genuine miss when MTE is enabled for the guest.
+>   - MPIDR_EL1: It is per vCPU register which KVM owns, let's not create
+>     a property for this.
+>   - AA64PFR0/PFR1.GIC: This is owned by gic-version property and we
+>     should not allow user to writing to it.
+to write it. Actually you could and check it matches gic-version prop
 
-diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
-index 53425c7cf4a26..cbec4525bdb01 100644
---- a/include/uapi/linux/nitro_enclaves.h
-+++ b/include/uapi/linux/nitro_enclaves.h
-@@ -566,6 +566,148 @@ struct ne_add_memory_region_args {
-  */
- #define NE_ERR_INVALID_ENCLAVE_CID		(275)
- 
-+/**
-+ * DOC: NE error code ranges
-+ *
-+ * The NE_ERR_ codes come from three ranges:
-+ *
-+ * * 256 to 275 - The driver's original codes. The NE PCI device also
-+ *   returns NE_ERR_MEM_MAX_REGIONS, with the same meaning.
-+ * * 276 to 511 - Codes the NE PCI device returns. The driver passes them on
-+ *   to the caller unchanged, and the device adds new codes upward from the
-+ *   last one defined here. The range ends below the kernel-internal error
-+ *   codes, which start at 512.
-+ * * 1024 and above - Codes only the driver returns, added upward from 1024.
-+ */
-+
-+/**
-+ * NE_ERR_INVALID_FLAGS - The command's reserved flags field was not zero.
-+ */
-+#define NE_ERR_INVALID_FLAGS			(276)
-+/**
-+ * NE_ERR_INVALID_ALIGNMENT - An address or a size the command carries is
-+ *			      misaligned or too small.
-+ */
-+#define NE_ERR_INVALID_ALIGNMENT		(277)
-+/**
-+ * NE_ERR_INVALID_SIZE - A size or count the command carries is zero, too large
-+ *			 or too short.
-+ */
-+#define NE_ERR_INVALID_SIZE			(278)
-+/**
-+ * NE_ERR_INVALID_SLOT - The slot the command names does not exist.
-+ */
-+#define NE_ERR_INVALID_SLOT			(279)
-+/**
-+ * NE_ERR_INVALID_DEVICE - The command names a device, an address or a memory
-+ *			   range the device does not accept.
-+ */
-+#define NE_ERR_INVALID_DEVICE			(280)
-+/**
-+ * NE_ERR_TOO_MANY_DEVICES - The enclave already has as many devices as it may.
-+ */
-+#define NE_ERR_TOO_MANY_DEVICES			(281)
-+/**
-+ * NE_ERR_TOO_MANY_VQS - The device already has as many queues as it may.
-+ */
-+#define NE_ERR_TOO_MANY_VQS			(282)
-+/**
-+ * NE_ERR_NO_RESOURCES - The device could not put together something of its own
-+ *			 that the command needs.
-+ */
-+#define NE_ERR_NO_RESOURCES			(283)
-+/**
-+ * NE_ERR_ALREADY_EXISTS - The slot already has what the command gives it.
-+ */
-+#define NE_ERR_ALREADY_EXISTS			(284)
-+/**
-+ * NE_ERR_MISSING_INFO_PAGE - The slot has no info page, or the one it has is too
-+ *			      small for what the command writes there.
-+ */
-+#define NE_ERR_MISSING_INFO_PAGE		(285)
-+/**
-+ * NE_ERR_INVALID_FLAG - A flag bit the device does not know, or does not allow
-+ *			 here, was set.
-+ */
-+#define NE_ERR_INVALID_FLAG			(286)
-+/**
-+ * NE_ERR_RESERVED_FLAG - A reserved flag bit was set.
-+ */
-+#define NE_ERR_RESERVED_FLAG			(287)
-+/**
-+ * NE_ERR_MISSING_PCIE - A flag that depends on the PCIe flag was set without it.
-+ */
-+#define NE_ERR_MISSING_PCIE			(288)
-+/**
-+ * NE_ERR_INCOMPATIBLE_FLAGS - The flags asked for cannot be had together.
-+ */
-+#define NE_ERR_INCOMPATIBLE_FLAGS		(289)
-+/**
-+ * NE_ERR_EIF_FLAG_MISMATCH - The image's matched flags are not the ones the
-+ *			      enclave was started with.
-+ */
-+#define NE_ERR_EIF_FLAG_MISMATCH		(290)
-+/**
-+ * NE_ERR_DEVICE_DISALLOWED - The device type asked for is not allowed.
-+ */
-+#define NE_ERR_DEVICE_DISALLOWED		(291)
-+/**
-+ * NE_ERR_HOTPLUG_DISABLED - The enclave does not take devices once it is
-+ *			     running.
-+ */
-+#define NE_ERR_HOTPLUG_DISABLED			(292)
-+/**
-+ * NE_ERR_BAD_EIF - The enclave image is missing, or did not pass validation when
-+ *		    the enclave was started.
-+ */
-+#define NE_ERR_BAD_EIF				(293)
-+/**
-+ * NE_ERR_MISSING_PCIE_VIRTIO - A flag that depends on the virtio-PCIe flag was
-+ *				set without it.
-+ */
-+#define NE_ERR_MISSING_PCIE_VIRTIO		(294)
-+/**
-+ * NE_ERR_BAD_PAYLOAD_VERSION - The request's payload version is one the device
-+ *				does not take.
-+ */
-+#define NE_ERR_BAD_PAYLOAD_VERSION		(295)
-+/**
-+ * NE_ERR_INFO_VECTORS_EXHAUSTED - No notification vector is left.
-+ */
-+#define NE_ERR_INFO_VECTORS_EXHAUSTED		(296)
-+/**
-+ * NE_ERR_TOO_MANY_ENCLAVES - The instance already has as many enclaves as its
-+ *			      quota allows. A terminal answer: neither
-+ *			      resending the command nor donating more memory
-+ *			      changes it.
-+ */
-+#define NE_ERR_TOO_MANY_ENCLAVES		(297)
-+/**
-+ * NE_ERR_NO_MEM_SLOTS_ON_NODE - The memory budget of one NUMA node is used up,
-+ *				 which -ENOSPC does not distinguish from the
-+ *				 budget as a whole.
-+ */
-+#define NE_ERR_NO_MEM_SLOTS_ON_NODE		(298)
-+/**
-+ * NE_ERR_NUMA_SPAN - The enclave's CPUs and memory span more than one host NUMA
-+ *		      node, and the enclave was not set up to span nodes.
-+ */
-+#define NE_ERR_NUMA_SPAN			(299)
-+/**
-+ * NE_ERR_NUMA_ALIGNMENT - The memory of a guest NUMA node other than the last
-+ *			   is not a multiple of the guest's memory section size.
-+ */
-+#define NE_ERR_NUMA_ALIGNMENT			(300)
-+/**
-+ * NE_ERR_LOW_RAM_TOO_SMALL - The lowest contiguous run of enclave memory is too
-+ *			      small for the boot layout the enclave needs.
-+ */
-+#define NE_ERR_LOW_RAM_TOO_SMALL		(301)
-+/**
-+ * NE_ERR_ZERO_REGION - The enclave's memory layout has a region of size zero.
-+ */
-+#define NE_ERR_ZERO_REGION			(302)
-+
- /**
-  * DOC: Image load info flags
-  */
--- 
-2.47.1
+>   - CLIDR/CCSDIRx_EL1: CCSIDRx is not correctly exposed today (no
+CCSIDRx_EL1
 
+>     properties for DEMUX registers and the normal SET_ONE_REG path used;
+well the fact DEMUX regs are not exposed as props is a choice of this series and prereq series and if I understand correctly nothing would prevent us from writing/reading CCSIDRx_EL1/CCSELR using   regular KVM_SET|GET _ON_REG with KVM_REG_ARM64 | KVM_REG_SIZE_U32 | KVM_REG_ARM_DEMUX
+    | KVM_REG_ARM_DEMUX_ID_CCSIDR | csselr_index
+
+>     Let's not expose them till QEMU properly supports these regs)
+> 
+> DCZID_EL0 is an exception to these are it's not exposed but we can
+> verify if named CPU models (or user) sets the same value as host or not.
+> 
+> Signed-off-by: Khushit Shah <khushit.shah@nutanix.com>
+> ---
+>  target/arm/cpu64.c | 34 ++++++++++++++++++++++++++++++++++
+>  1 file changed, 34 insertions(+)
+> 
+> diff --git a/target/arm/cpu64.c b/target/arm/cpu64.c
+> index f09ad6308c..b473b0fe9e 100644
+> --- a/target/arm/cpu64.c
+> +++ b/target/arm/cpu64.c
+> @@ -835,6 +835,35 @@ static ARM64SysRegField *arm_sysreg_get_field(ARM64SysReg *reg, int bit)
+>      return NULL;
+>  }
+>  
+> +/*
+> + * List of ID registers and fields, which cannot/should not be written to
+remove comma 
+
+> + * KVM in normal scenario.
+> + */
+At first reading this was a bit confusing so see a mix or reg names and prop names. Wondering whether it would be cleaner to have a list of regs separate from a list of reg fields
+
+> +static const char * const sysreg_prop_skiplist[] = {
+> +    "SMIDR_EL1", /* no KVM SME support; not exposed by KVM */
+> +    "CLIDR_EL1", /* no proper support in QEMU to expose cache ID regs */
+Maybe move the comment above to cover the next 3 regs and remove /* ... */ below
+
+> +    "CCSIDR_EL1", /* ... */
+> +    "CCSIDR2_EL1", /* ... */
+> +    "GMID_EL1", /* not exposed by KVM; genuine miss when mte is enabled */
+> +    "MPIDR_EL1", /* per-vCPU instance */
+> +    "SYSREG_ID_AA64PFR0_EL1_GIC", /* owned by gic-version */
+same, move above.
+
+> +    "SYSREG_ID_PFR1_EL1_GIC", /* ... */
+> +};
+> +
+> +static bool aarch64_sysreg_prop_skipped(const ARM64SysReg *reg,
+> +                                        const char *prop_name)
+> +{
+> +    for (int i = 0; i < ARRAY_SIZE(sysreg_prop_skiplist); i++) {
+> +        const char *entry = sysreg_prop_skiplist[i];
+> +
+> +        if ((reg->name && g_str_equal(entry, reg->name)) ||
+> +            g_str_equal(entry, prop_name)) {
+> +            return true;
+> +        }
+> +    }
+> +    return false;
+> +}
+> +
+>  /*
+>   * SYSREG properties that are known to map to vCPU init flags and should be
+>   * pre-applied or checked for consistency before vCPU is created.
+> @@ -1148,6 +1177,11 @@ aarch64_add_one_idreg_properties(Object *obj, ARM64SysReg *reg)
+>              prop_name = g_strdup_printf("SYSREG_%s_%s", reg->name, field->name);
+>          }
+>  
+> +        if (aarch64_sysreg_prop_skipped(reg, prop_name)) {
+> +            g_free(prop_name);
+> +            continue;
+> +        }
+> +
+>          object_property_add(obj, prop_name, "uint64", &uint64_type_info,
+>                              get_sysreg_prop, set_sysreg_prop, NULL, field);
+>          trace_add_idreg_property(prop_name, lower, upper, field_writable_mask);
+Thanks
+
+Eric
