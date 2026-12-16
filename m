@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797425614;
-	b=XhO1ylRsbpNHf/j7a432uAkA1my1LVCplIwybQ83es6Leb7BEiKsZbOnQuapdsZ05Kwk
-	 AIqJOsylkmzPA9DD5szIqyTBuTccIrHC/v7Lo1kIoAFMO2W7Ue0va9Q2oVjooI+JxyPo1
-	 ZcQQxOjjgctngrKmRzbmTGDuu/r1OSqdQbnSKrksk+hzhF1dP/PfzrrtvwVKmIflFnQZC
-	 dKPkUTQES8UpLPEpiMMbplMRWogE5wE0Aa2SW0jSymyhXdRtAMj46JHbqnvn5iSGnNp97
-	 B+Eq1I8nZY2D2lQdWYd9DmLRJHT8wK5nNtjqf7GDA3nY7jwxwiiIzbFgx0yb03Iuttg==
+	t=1797429193;
+	b=GaxGe7NHBqMVvDpiWxUOiuzHZrljxT0CyTuGN0MH8M7DrwEC05zVMrArOqtxYP6ACmFi
+	 Q0VhHCqVfcm+ITB3BDC8f3aJ2x+QejMY3EYfrD8xAWhNPNHZ3DMXJZTRRcttTOZXe9Fi9
+	 asU6qsRSD9WDEm7wmvIIqSABiC3wABfm/9jQRFX8loZAorBxz9N2MUvqBdVvq1rVXh3J+
+	 LcstMGl9o9SjHwoGRNMc52bdi/PIlu/E+8dDpyUC1c6/7QlzdE3izX3/X9blc6zVZ/fbm
+	 B8odjW12sIojmEaXTjTXT88neywaztUoapSWkYGskFh4yskgCpa45WZAgwko502a3pw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429193;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
@@ -27,106 +27,106 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=G7ke7pNMA1e09jpxJHSrhJ1psbUGKmDVPY1k1MN6JZc=;
-	b=NGEHFWm16ANsNhlCGrfpxNY6DY0I1ZcPIC3szkbKlXxrnz1237ZDtZ4BKUuISyND0fEr
-	 SzSqdPebZFNNstAh70IHTY1K0jaS1QkrMnMJSPG67LZCiByzw63Q/mqzggL4P7KHK6aNL
-	 bGqbycGYiLm6yo/QHWR+Rmmow8wFCbePxWm1qq/XwcNdehEVrdyt8lgDev84LrsYj/p5D
-	 xf9FrHU8bzEpYfyrs0Th+IUi656Rjoy4M3AvmJaqkrM44b3WJ0Ca2lHXrPLt9yR9t2g1c
-	 H/c901e5zxUtW0LEyay4imNXsn+AGCskOUjPCtGtv0otHe3rO9I96AGkGQWrxtc19og==
+	bh=/PHHiFhs5oHH6iD6njkbWxrCerbswqyA5QWAFXLPydo=;
+	b=MggCG3SPEl2BOH62I1NJGGkZy/tbUvGYfCUeVRWHoS6uecYx7hvc6gCUXTsID+k1YmLF
+	 oPNKHslosECp4ZxtIVoijzN5EEO+74/JxSyLWHJJ468EsviR+h0Xzzdno2dg7Zcmk5mbR
+	 bANAKmvs2IC+88ffbsmjIFyrMUydNzUr5w4sFcGgC3tK2VG+et9cSMrkOD1xvHuFZNW1o
+	 jnzb8EkT24T+Ot6hGyJwUqcHh8UUpumkhM1tAwfIK/teVzevLW5c4jm7ZvyXsqlVK+Khi
+	 52+Vzrj+BOBuMAqjqIdqWqdsFhHhbTRdiO5zDqRVVaHvEea741jTxfqlgO6wIJ07wcg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PfaXbgNu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mtpugx34;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5DE606A320;
-	Wed, 16 Dec 2026 12:53:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA5DE606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F498606A321;
+	Wed, 16 Dec 2026 13:53:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F498606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PfaXbgNu
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mtpugx34
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797425614; x=1828961614;
+  t=1797429193; x=1828965193;
   h=date:from:to:cc:subject:message-id:references:
    content-transfer-encoding:in-reply-to:mime-version;
-  bh=G7ke7pNMA1e09jpxJHSrhJ1psbUGKmDVPY1k1MN6JZc=;
-  b=PfaXbgNuiNRV2FE+0IF9pqpVvqThw4qH2gf51y/RtMank01YDS9KIvJT
-   zMGFs/2Zvge2nXULfp5b+YSuyzNX5vKDJMOHXHylsXk2iuz6UZdO5jvSV
-   p3o0h1xNnQGsBwmeRFqcmp0kAxdYCgDKNvVPvwtUteBtndXxtKird+als
-   YOrVf5XBHn/Hj0J7Yj7ghfSuFptsNlwZw7Lw6Lt5JE8EheU+FCynEbtWz
-   1mGN02EF2OK2oYMBvZPHRQVWLpntq6u1997GF0YbCX2OkrLfrvqCzYpJA
-   lUl2bab+WwtUBl0l4XV84aTrIcxP0HHdVWZkFUFR+Pf3RJjj95mFZKWf6
-   g==;
-X-CSE-ConnectionGUID: pb3Nhv+yThK2IdnPFYul4g==
-X-CSE-MsgGUID: HkO96nQXQXCr20bsVVDCtQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6549939"
+  bh=/PHHiFhs5oHH6iD6njkbWxrCerbswqyA5QWAFXLPydo=;
+  b=mtpugx34C4v/7QTGCHKWfVtTR/jYmP6C7houiA3zA91IcaFa7+luMdNP
+   XPtcEBndq00vzZvJan0ojNOJ2EnJbydojNneMFMg1xxbFv8wpLnEcAQZi
+   nIPuDDL2hcIkou/V/nYRXOtWi5/cbSw53UVshKxjmS8e3iJNjS+CYCr4R
+   G+NqzV7BmsQcHng3Na7PTk/ZhwUo2A4F2uQKasvpIMboCB1IV0XYS+8Ue
+   fhsOT8by5Xneq6uW1mk3CvXGC8m4GKnqUIsdxU+uRFHx4WM5HvLAnnNl1
+   TrdwqGSRSnIXi5epX0OieHEGPWth3LfeD7RiLbRAoBb1UCkXZInqlhjLD
+   w==;
+X-CSE-ConnectionGUID: QZyCCSzMT82ES9vVm9MOYQ==
+X-CSE-MsgGUID: hFL+NRtoRA+OHHZfRYo/NQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6449113"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6549939"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:52:51 -0800
-X-CSE-ConnectionGUID: kfPfAfdMQMexIWIYS02/YA==
-X-CSE-MsgGUID: 3/1CYk2IQEqbMRr2gzFJEg==
+   d="scan'208";a="6449113"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:52:34 -0800
+X-CSE-ConnectionGUID: dWBh+k6uRPOWRuetB3PrZA==
+X-CSE-MsgGUID: lQ/Fj1MgSpukgvFUhwPnCw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17398651"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:52:52 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 04:52:50 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+   d="scan'208";a="17260095"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:52:26 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
  ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 04:52:50 -0800
-Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.47) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ 15.2.2562.58; Wed, 16 Dec 2026 05:52:23 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 04:52:50 -0800
+ 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 05:52:23 -0800
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.18) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 05:52:23 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Rl3PYYFdqDbNN1/z8a9xNDBGm2N/ly+AvUBeGV+3gXaH3EyXVAUlN1+v6Eft0hW8cJCZsZShqViYrPdoaMDiMUAVprqUIryJxmkZ3sYKw7rhKTXrugDovBvLPv+FsmUAFIGPPvdp96a7ydz8xbiZrlFdgOWP1irW016e42IhTFhjxxUlRHm1BU7Mdpqq3VEjQ0Q3fFIydDFLNC/QP9G0bcOU4jR42EwOgMJfiFCXO4Yq5tgZrv/Bz6RJWChJBgsgdfLVzNeE6DTHfaAJZ6pwy2aEx+cKt7VaI++bmgaoLtgx6tqgtYBdqS/1mBpwul8XyzrfLoYafbWvR5ob+HCrRw==
+ b=padj7Y0lurGXiz/lAyrvKlhxdYyXlOSrsoRuYteKpLodUsX5GPAAef3Pr3WZDWNVJ2xUDhbDL1DtuF0++a/T0NTgahdoLS31HBJMCyQ2m/KgFyYqp4XncDM/pK/7tlrxcoFPNHWbJBOnfmr7bE42DZqRCfpKPqJPuFxVaCUaudxuRyp2aIQ+mA5PPwy/Pi2mWNY/kfuc+VnHt+6/JF30F0HAt9zsl7HLEKJNQKUVPb1XqB37my72PrSpkq96UxbsvNnDCOD4fwfSomNguJ8NjO9b8iCGZBTp7bcynRIez4QZNIy5TBzN/KKHxCZeKrTTPUuY4TemRXPHYJ9GgaT+YQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=G7ke7pNMA1e09jpxJHSrhJ1psbUGKmDVPY1k1MN6JZc=;
- b=RN+5kLxbb6x/RnMiecj2unjUgGA179uuvcLHIZKF4mOInH4tVXzku997oW+6p7opov/mUlATiziU5eg0THdVeNNzZtc+ngbPye4ff8W0NBcoVvR74LtOC5sQRDh6tTqRlR/idFFpUiKalqIxC9WzCuOq6Lx4mIVV4gvV4PYrqo6Vzoz7DMVxdy6zXoBeJZU7wkWCsRW+PXgw23Z/jTzCaSfVk+95sg5ExmUoqyjzDCx7augFzxaAUkCOWdS1w+EsWDU5qFTWCMXwHre1TnGPmsq4oM2g3TCaqmes41NR6X/owuQZ+eaAuAOh/g9Tfl8ognyZgs/NeDAbEjyM1dppYA==
+ bh=/PHHiFhs5oHH6iD6njkbWxrCerbswqyA5QWAFXLPydo=;
+ b=u+7Lz27igksvl1p85R1DoSApe2LQa0ODc18Lpntk0TercniOb30tgrr1gc/Kyz8zDZ/kpCGeVSeluN4ZvgHFTUGfJyOe7p0LhvTibW6zwfXXXhXJRQC2cwByNdCR6KqEHSvouUkqX7vJr/qZBArHDZdSr+dIhCv8AalQON9YPzP9YL43bNK1PvU4ZjCRlKgdgquaxsqB+bXFSKCW1XEYIkmAfLxR2Uea7e4XLvF9nldwo8eUbQQp9b/Gv0uuq6EeFXA5SuNqeEoyDwOFtdGJylIkcVa+zzukRBl7Hj4eG40x2sFeT9uJlptP11opqq2lqfERhZNaD/Y8Dvzk1wa5WQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
  dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=intel.com;
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
- by PH0PR11MB4838.namprd11.prod.outlook.com (2603:10b6:510:40::24) with
+ by DS6PR11MB136360.namprd11.prod.outlook.com (2603:10b6:8:521::13) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 12:52:48 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
+ 2026 13:52:21 +0000
 Received: from PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
  ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.018; Wed, 16 Dec 2026
- 12:52:48 +0000
-Date: Wed, 16 Dec 2026 13:52:44 +0100
+ 13:52:21 +0000
+Date: Wed, 16 Dec 2026 14:52:16 +0100
 From: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
 To: <mhonap@nvidia.com>
 CC: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>,
 	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
 	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>
-Subject: Re: [PATCH v3 8/9] vfio/pci: Add per-BAR excluded ranges and put the
- MSI-X table on them
-Message-ID: <20261216125244.m5zkdmsjrlwz7gey@intel.com>
+	<linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>, "Alex
+ Williamson" <alex@shazbot.org>
+Subject: Re: [PATCH v3 9/9] vfio/pci: Refuse ioeventfds over write-excluded
+ ranges
+Message-ID: <20261216135216.a4bzmlfyqgknq35s@intel.com>
 References: <20261213185557.4160807-1-mhonap@nvidia.com>
- <20261213185557.4160807-9-mhonap@nvidia.com>
+ <20261213185557.4160807-10-mhonap@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261213185557.4160807-9-mhonap@nvidia.com>
-X-ClientProxiedBy: DUZPR01CA0183.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4b3::21) To PH8PR11MB8039.namprd11.prod.outlook.com
- (2603:10b6:510:25f::18)
+In-Reply-To: <20261213185557.4160807-10-mhonap@nvidia.com>
+X-ClientProxiedBy: TL0P290CA0014.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:5::8)
+ To PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -137,353 +137,153 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|PH0PR11MB4838:EE_
-X-MS-Office365-Filtering-Correlation-Id: f93376ff-0838-48df-45d3-08df5b737ca0
+X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|DS6PR11MB136360:EE_
+X-MS-Office365-Filtering-Correlation-Id: cea98e4a-ddee-4e71-38d7-08df5b7bce70
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|22082099003|18002099003|261009223027099003|10067099003|261021121427099003|261021123027099003|261102130727099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261022115727099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: DCtAOFJkfXEyWPoUxULLk7CL2DzBE1u9xBs+0sH2po4X1FDBnZw2RgJZ1c6i9EQTQJjSFb3Cjz1cj6lNFtt2nGB3icdbXZNc17mjaJ/ENcI+V2h6D224RVhSvAKlydnnaGRwXVUKYRA+j/pdsuxTX1/C16dCp/IO0ogHR7GkzBGY/1iNZ7RHO68wk13Yb1nUcoO/CShWuGNXn/nXJOrIlAOSQY8WZzafAinFJqQ5Fw9gQ6AIveTGgToYxw/Nf04jK/EVe3nETxVfBdM/Bm1tvhAjR9UngIfFgKO0Ngz0CAgi8W+qMmZierp85qZAZJeMp8vBAmpQoCNC1K+d+IdXDQtTCvbU+L+oPv1aF+FDX94B5Nwm5AdEnouB9THcUQTb5UzP1cQoW+KqJ+HnTXDmB9GOFVOXkjGcX8Ox1YU6tNQHeTPFVSj7s6YsiG6UlT2WLifoSv1qSnikV2B1guptmxWHRNHhZs5g74OVcDYYHoFFoMjVMy3O9yD68Bn2ooiLzj3n/3xY28dwbrLLD/nSMvJc/0khqT7zaknO0va7tzvGCEO0ytDlWUb8IoP/mlVlpiJKzuNQSUSzOFw59T0YmAyoCUD5/MAhQlBMe4nY7YxjqG6VZMoKNa1yLbF/t9j2SKLyDRnVptb7qXMMCRPc2RaYM5Lt1YrVxQTvbRww7ho=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR11MB8039.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(261009223027099003)(10067099003)(261021121427099003)(261021123027099003)(261102130727099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261022115727099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|7416014|22082099003|18002099003|10067099003|261102123227099003|261021123027099003|261026121527099003|261021121427099003|261009223027099003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: ZWEKM8n/WEeMalX1Kfvtw+oImzy9hneipeF7U7ENmGc6DP2udis4cuLjFqbzpvlvWSD4IlNFF4ZoZoAoG1UZJxvuGeVfNl/8cAngw/FC1V+MDPacnO1PGuZDzzUA+8gp3w66TvqUWIRoHkd+802yWzCyrp7oRPgppN0R/mDyLWulPQbePxFp9T+ttoK85gjfGHt2WHD1TemjWPyjAfc4dStFcKUtmWbQf4CUr+A7gdLLKaGGQynNS9DNUbXXCPwdLaDAPIV6oy8ra2tAescCzHmWW+tETJlEedY/lszArU9BVu+5EgdStmRiWRQ4aOHunUD1DyPmi30ew7tKC1qMJLkGUPsXNDg3QouvNMwHQMcdpa+tUlQrd5keQ0xvcUL5wRaKoh8YQH1AwpLDwsDeVVEH1E7AJbh4+Dfe7wPEPIBTvGgzN1+Nt3njvUjLpwkD+Rca5hW48cb9+ZwZT3zKOhPIrSXjiZQpIx9wRS1s4VmDxby3olGWKXfnJwd/vI/7iw7jANWA+8f7qVvSvxYGe7G9zKeF5fpQi5bioPVleOnjgGA2hxlfSeI2e6+/BaEwf7jZS96geUVp81iSDn17eanH3Dee3jrKmTkP/rUWaCdrmf7R/zwh1vGCNT4fDrFOHqxEnTfaCeucUp1azCqalV27IQVxCuIWo1U+XXsRtU0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR11MB8039.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(7416014)(22082099003)(18002099003)(10067099003)(261102123227099003)(261021123027099003)(261026121527099003)(261021121427099003)(261009223027099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YzNzOWg4MDJHY0F4K1FucncwNnI1ek42Q0FqZzdXeExBU2VQSEkrVXhySVZs?=
- =?utf-8?B?bzNEOFA2UldlNHlLTTJTUnZvZ0ZVQS96TWxwdzBnTHdVdjVZTXBGUEhUWDVC?=
- =?utf-8?B?OWdFK2VoemN2TWk4T1RmK1FqNklTb3BpWFBBS2ZjQXhSTVczdUdVdmVEUWRQ?=
- =?utf-8?B?SDNIK3YyVHpMM3JDbXpObXZCaEhBK1FoMlp4YS9JR3MxeEdXYjVUbXdwRlc2?=
- =?utf-8?B?ZzhMZkNJbmZmaE8zVDdwV0RIbGZhY0VhQk9UdWRIdnlOQnd3VnVHblB0VU15?=
- =?utf-8?B?SXdSZ1NYaHdaQmdReU05bFl5TEMzV0hORDQrU28wTWtqbkNQUlZSd2Rod0Q4?=
- =?utf-8?B?WWdlUS9sNXZsNW1wTzAwRytEWE85TEJUYnZuaENQbVJrKytaNUNOSDltQzd6?=
- =?utf-8?B?TTJPdmU3TnBPMGhsVXR6eVZENzlpbTUyRHNyUE5lME45TGJQVnppUlNMMmwv?=
- =?utf-8?B?ZXhwS3pib3RxWjg4SVVQT2laQzVLMkR0cDhrK05LSUdoa0JSZUN0dndFSXg3?=
- =?utf-8?B?MW9pWng2R1RNdnJleUVlOW5nZ0JPRTFMeVpYditzcTdHdURTeTVNNEdlQS83?=
- =?utf-8?B?cDdBU1hGbGtZM0ZXK2Y1U3h0WHdEM1VaY1RkRzZOcVBDRUdwV2tjR2J2UlVN?=
- =?utf-8?B?WU14UVJBZGdDZmpmVWN6aDR3Q2liOURPRmF5YjFWY2pGaDZPTVl4Z0pZT09Q?=
- =?utf-8?B?TWRYVUhsTTZ1aFNSKzNmSDFFT1V6ZnJVWU1tYlR0SU9GRnoxWHpZL0pMYWpZ?=
- =?utf-8?B?cGJta2xhdlI1KzZ6UVpqekQyajYvK1dWVTFuWXk4ZlIxM2cvLzBLWndaTGly?=
- =?utf-8?B?UHpoZ0NvTzhmSDhacVJJbnZta0o1TUUzZS9KeUJETXRaL1VFVzMwU2FJc0FR?=
- =?utf-8?B?YTlmQkxXeEMzVE1XQ3pTTFZXU213ZzJ1bjlMYVhEL2t6OFRwTjJkZ3FmaE1p?=
- =?utf-8?B?ZWdkVWFydksybnVzaGRCTStpaFRkWXRQTk5TMWVGTE1EbktqU1U1RW1YUWc4?=
- =?utf-8?B?SktDUUp1VzBqUWIwWmtFVmR5R1ltSjFpU05Hb3ZWTGVPcUJFRFJwVnFLbU9s?=
- =?utf-8?B?cWtDTGdPZkFCNFJUckoyVTlIamwzZ2hLd2k0Ym1zUFFTWi9HZFJodG1JSzJL?=
- =?utf-8?B?RzBMSytjVW8rKzU1OVk3UU5PWm9wWk02aldZN250ZVdqNEQwUWhmQ0pucm9k?=
- =?utf-8?B?MW1GcTJ2NGFETkhvSnRLTzBCR01Gc2dTYVRUdE1ZdXl6dVBPMng2SmNaV3hZ?=
- =?utf-8?B?YnN0Y1pwTzBaQVdvOWsvaUJiWCs4c1JSWUVoejBNWFMyNTBRQ3Z1WUdCeVQv?=
- =?utf-8?B?WGl4cWRicm1XUEVaUFZhdFM2K2ZVOCtCK3pRN3RSN09YMDRHcTVvZTFNQktT?=
- =?utf-8?B?U1NiZ1pCK2VyQy9aSFhld1pqVkJWaXg2Rlc0RFFXNHBZMm9nckFXVUsvMTZI?=
- =?utf-8?B?NHZOdFgxaCtZRENVVVBiSFB2NDl6RnNhZmZBTXRWckFIbVZTSm9Fd0dPZUZ1?=
- =?utf-8?B?eDRuRFloTlJLU2UvcDdDNWcySS9wLzRjcXJBS1gzWG1OU3QzbDJQTFNtZ05l?=
- =?utf-8?B?d2kwOFNQNjdrNDNwUXBzMjFDWjVxS3dZckFTVlFIbFlVc1EzbXgyTmFhZWJ4?=
- =?utf-8?B?SzBnWnlneDZlQ21PU2EzWThZNXhiOHU0OHhzSGhDYTR0aVZ6ZFBxbmV4Q1ZT?=
- =?utf-8?B?dm9qRkxIZXhDTW1XSGlodzBsYW9EWXVQNEI4TjQ1blpwSlMwaTloQ3dWb1k1?=
- =?utf-8?B?V0hnaHFldm9CU2l0MXFpMXllTy93VW02NjRmK1ZUQnVrSTNpWndiWU8rSUgz?=
- =?utf-8?B?T1dNbTl5YkZTdWttV3ZtSktvTFpJNG1PZEJtZlVhTWJyaDNqRkNGMytUQ1BX?=
- =?utf-8?B?dTlkU1prM0lsZjdKL3VrVjFGY3JXano0dXREY01Pc3I5QlgwamdxMzFqVTFs?=
- =?utf-8?B?R0dnUDlBY01DVkFsblpiUW8zNTVueFRrL2JpRFlWSnhVRDV1TFppdHJvSFho?=
- =?utf-8?B?RHlWNGo3U2R5NkVPZTV5V1hIWExmZGhTQzJzeXY4THRpWEtqK1BkdzNwN1o0?=
- =?utf-8?B?eDBjb3drY29RbzZtUFpRYklUVHp4Nzd3bGltTDd0eHRTWHlGZFc5WVNDdWFH?=
- =?utf-8?B?Y3gwTEpXK2JhT0tZRzJmSEYrcC9ubTVVRmcwQi9yejdnbmMvQWJGMnB6Y0s1?=
- =?utf-8?B?YW9QTUJFZmE4anQ2bkNGMHpZQWVGbFRCVEJBUVNwRHVTamJ4TStnYmtaYURO?=
- =?utf-8?B?QWR5Yk1ndkpqbjRJMzE0RW9QcFJxendaSE9MNE1qOHQ5d292WEZyU3NFV1c1?=
- =?utf-8?B?R3J3aXZSQlFLakFaN0t5TWMxSE44MnZyenhYc1ZPTFhERGZlVk5zSElhKzd6?=
- =?utf-8?Q?yvki4M7aRg6k5GaY=3D?=
-X-Exchange-RoutingPolicyChecked: Uh4sXpzfIxD2Uq54RN5QQw4M6xg/bnzOH42xM1th6wbHwq0liY6jtLEZpDPenCjgzKrdLAuwjt5XN17Sby0oC/4iTienMB6JyXal/GC6wpBdqwTIUxfVVMtbL+Aeh6G92yPSH4waJmc5beA+OHi3oRFrrBfGCyBE5ZUlnPAXpWDQSx9+zs0kfx5d8wKUwtxaOPUUC2JQkcuc35kRtBg3VTzXh3NEvolTBXdNhz2gPFfOoCoabK0T4Pe1FEYnprxLiE/E9VEuLX1NTlI5kQr+nG+edvSWhbDTQQax3zmWIw5wIn4BYvbusP33glar5U+rwnA7A1a1jCX+aKYRJ99ang==
-X-MS-Exchange-CrossTenant-Network-Message-Id: f93376ff-0838-48df-45d3-08df5b737ca0
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YkptUHF1VGVXSFpkVEJiTzFpREJ0YTNzaUxhQjZLZ1BPV014VGpodTZTOVNX?=
+ =?utf-8?B?Zm5neUpoTkl4R2dNbVQzdUFOeVNSYmZSVTM5QUV3Yyt5bmdLVGkvOHlTcldu?=
+ =?utf-8?B?ZXJqUUp2VVRzNnd4bHN0aXppcmgzWG0zU0U5eTErMkFrZjVpU0R6THhEQ3cr?=
+ =?utf-8?B?bUgyM3NvcERySXRpVjYzMG42MWplRittNWh4NlBsS1dneW5mZTdjV25kTXQ0?=
+ =?utf-8?B?dDhYWWpFTE50WXFhMllaVitMMzM5Q05tcmJVSy96NG8wZWxBVVhpNDJ0aW5I?=
+ =?utf-8?B?NlA5N3VBLzJ0NU14NDVONCs0ZnVjblpXblo2UENhMEtyUU1hUktOTDZKM1hm?=
+ =?utf-8?B?aVVpcWtXVTIrMUlqUHpkbDZuVHFJK1Y5U25hM3U2M1NJVHlwMDBTTm13RTVB?=
+ =?utf-8?B?VXl0KzZlc2xRMndnZER2aFVibm5QNzI0eEVBMmw2R1VEQjErU2E5U0hmcWNY?=
+ =?utf-8?B?RCtMdmlybUVnbHV4K2dyU1BQRkc5cXZHdkV2d0Z2MUc5aEFGd1RHN2dYak9I?=
+ =?utf-8?B?TWhseHVMUEIyOWpOaWpkd1lNN2tFOTh4UDlYMEg0STYwc3R5VklUZGkwWFJa?=
+ =?utf-8?B?bCtOak9VZTZzclplMWlZUmJCcGRpNVVEUXVISlVBQ25nVGhZclB0WktraWQx?=
+ =?utf-8?B?OXdaaWVRVzcyUi8vdlZ0NzB0ajYwbzR6VXJmUFI0TVRzemZ5UUpTeHNEczRL?=
+ =?utf-8?B?Z1FBTTJ5OTNTTzBxRmZiQzdOTDJuUU9uVUxLVjVhRlF0L1RaV3lQVFh5ampD?=
+ =?utf-8?B?Q21vS3NUaUhLS2xiQnpNTG9wWDZtYkRkTk5QRVczN2RXUXJPMGMya0VmWXJG?=
+ =?utf-8?B?bExLSHNib2ZnMmF3eEcwazYycjI3NGNtYkxLZkt0NkIwWWlSczlkTzlIdkJq?=
+ =?utf-8?B?dk1pNkNXQTJzVEpNWllJa1B0eU9nVzg4SDZXczRrVWpSZDJTOForaFNHRlh1?=
+ =?utf-8?B?TkRhTVVZeUVTVGNIbWRuVU9TeDdTQzBQTUI0eFB6QmlYdzYybkNxZkhWZXpO?=
+ =?utf-8?B?cjNrQkJYcEh4YlRSaFI1cnNHSkw1c0YvSi9nblNjNWE1M0oyNDFsS1JwbXpO?=
+ =?utf-8?B?UUdzSUt0cE9lbVpMV0JMM1dYbjlheWRsbUl3TS9DNUYxblFFRS96Qk1DN2VO?=
+ =?utf-8?B?dVdQSXBtWFVveFZjK2hJeGoxeng3QndMNjhibTVQQ0UwRjM0RUVhUFhTMWpC?=
+ =?utf-8?B?NUVQT3RPVHJqZTJNMklGU1JjZURmai9WYmNKSHo1dUNyMmFBekZRMWFyLzJB?=
+ =?utf-8?B?MkJkU2tkWkV1SklFNzNOcDhFMkVDek41Vi9zeGZxSmlHZEhlT1hmQTBTN2p2?=
+ =?utf-8?B?bFRKNE4vd2o2c2o2bitRNS9BMWY5MEdPSERhTENPaU5PSUxRR3lia3p4WDE0?=
+ =?utf-8?B?OWI2VVAwaS8wRGhYMnlCMGw0NEt5QVpQaldLY1BrZm5NeXRzd0UweGxvK1lX?=
+ =?utf-8?B?U1FrRnUyN09MYncyU25oSmo0VHd1dDhsSHRoWmV0dmR3MHJNV0owSnh0RjJ4?=
+ =?utf-8?B?blp6eXNMY3h3V0d3OTdOS1FudHZOcFpqcXVPMlRRL3lJcnhVa1VQb3c1U3Ni?=
+ =?utf-8?B?eGVYR1dZbWFUMlNqUzVCRUZmOFVHY3FyR3poeHdrWUp6cmdiaGV4STQzOHpx?=
+ =?utf-8?B?TkJ2ajVrdnV1Ymw1MVkzTFFabWtPTmVhQ0x4cDRxVXhZc1RlZzUzRGlOM0h4?=
+ =?utf-8?B?djhhVlNUU1pPbGhQcFhkVXcrZGFDSlV4OVZsVzR5QmJrTnpFbkhaNzNxakJ3?=
+ =?utf-8?B?Wi9BSWlIeDUyZUNQSFFJcWs4VWhpQ1ViVENCZXh1UGdTWC90UzhtZ3RqV2sw?=
+ =?utf-8?B?M0c3cjRsNjNtdVBNMm03Q3pVSkxwVHRtTWo2VW00Y0JqeUw1OXBvNmJ0elN1?=
+ =?utf-8?B?VUFSK3h1clFReU5ITGptYnc4bWpmUDFkT3JhcDU2WG9FbmdHQUZIYkVmTitl?=
+ =?utf-8?B?LzFORFlKVjJLeTQwTVJzQ2o2enExTHNEaU1la0tvTWJhMm1FUjFycjdlT3Zy?=
+ =?utf-8?B?MzFVY3Y1cTlpWkhGcEJFclVHR2s0US9mWW1xYkZsS2JhYTdJLzhWbk4wTVVk?=
+ =?utf-8?B?c01XUWdzNVhoeVZJTHpvbC9qZURJZmVGeXNMQitKeStobndudlh1RE8yOFZL?=
+ =?utf-8?B?Y0RPOUhvMWdMRXJHZWZnN0RUR1NMNUJOZTdHMGNTeWxwM0VyUndjc1V6VjRa?=
+ =?utf-8?B?Z1JlSFVNL1ZrNVNWc090dzFKWG9La3ZMZWlMSmJvV3AxSlJIdy9hTkhKVmxR?=
+ =?utf-8?B?U2doVjdxZGljMUJlZlNTNmxOMWVoWjZQN2lBSkY0WmxHTUt6YWdCQkVKZmxW?=
+ =?utf-8?B?WVY4cFVxdDFHcjdQdTRqQ015bURCdnB5d1VtSk1hOU53bFd4YmNIckxWc3dr?=
+ =?utf-8?Q?VxZOYbtbxfeX3oyk=3D?=
+X-Exchange-RoutingPolicyChecked: aImqRwxhqc3M6RcdtvxrlagXRWhbi5B62fZe1RblDVzMQd9YDgLxDlaSrERtGDkewrWLIqtqNDexP9aBXDXGn0/zng2gq989YpQb+EiDWVRtuohdw2WYGG7ijHmYjEVqqe7zFRqk5zCUr+KfYQxxkFK6Z9/KAX3um3Yro9m5Rnf136mNCPDhdOojXF8iMToTO7rbGuFUSuAXuoW+uVBMg5lVUd1mOo4SJultVrtUCbtN3kALmp9u4AL18LC6/luuYnJt/6e2JBoWa31w9qLCUZnB40vN2rbvM4xtDcbNCrhBdQKqRabLF+26s1J9pf6mLyMsM4tuE997+1Zn+hyEsg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: cea98e4a-ddee-4e71-38d7-08df5b7bce70
 X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:52:48.1252
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 13:52:21.3739
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7fxZ9CzRY8GGWINuyPO8xByifPwrUphChplZun1l6bdxqnEn2hmzcy/jKe+XoGC0yvuZiTmIhh3qGdkuM/Ra0ihkQc3CY58sXZt7B/iOSz4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB4838
+X-MS-Exchange-CrossTenant-UserPrincipalName: /NxDReUVsXvhZG+p1ANglbpvd+C4xQrmazjVLuxQw6U/8SmBXmSUHyHcGn945a6JG0oXEOXVIDHMVMgC/UwgrW5/VkAgJ1YAut/XBQ0+8fI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB136360
 X-OriginatorOrg: intel.com
 
-mhonap@nvidia.com <mhonap@nvidia.com> wrote on pon [2026-gru-14 00:25:56 +0530]:
+mhonap@nvidia.com <mhonap@nvidia.com> wrote on pon [2026-gru-14 00:25:57 +0530]:
 > From: Manish Honap <mhonap@nvidia.com>
 > 
-> vfio-cxl will add the HDM decoder registers of a CXL device as a
-> second excluded range of a BAR.
+> An ioeventfd writes the BAR directly when it fires, and it does not
+> check the excluded ranges that vfio_pci_bar_rw() checks. Refuse one
+> that overlaps a range excluded from write with -EINVAL. This replaces
+> the open-coded MSI-X test. Remove the msix_offset and msix_size as
+> those are not read anymore.
 > 
-> Keep a sorted list of excluded ranges for each standard BAR, built in
-> vfio_pci_core_init_dev() and freed in vfio_pci_core_release_dev(). The
-> lists do not change while the device is registered, so readers do not
-> take a lock; a range added after registration gets -EBUSY and a
-> warning. An empty or overlapping range, or one past the end of the
-> BAR, gets -EINVAL.
-> 
-> Decode the MSI-X table location once, in vfio_pci_core_init_dev(),
-> instead of at each open, and put the table on the list of its BAR,
-> clipped to the BAR. A config read that fails or returns all ones fails
-> the init with -EIO. A table whose BIR or offset is outside the standard
-> BARs gets a warning, and vfio-pci does not add a range for it.
-> excluded_ranges[] covers only the standard BARs. The ROM BAR keeps its
-> list on the stack, because its excluded range starts at the end of the
-> ROM image, which pci_map_rom() finds in the ROM headers on each call.
-> 
+> Suggested-by: Alex Williamson <alex@shazbot.org>
 > Signed-off-by: Manish Honap <mhonap@nvidia.com>
 > ---
->  drivers/vfio/pci/vfio_pci_core.c | 146 +++++++++++++++++++++++++++----
->  drivers/vfio/pci/vfio_pci_rdwr.c |  16 ++--
->  include/linux/vfio_pci_core.h    |   2 +
->  3 files changed, 137 insertions(+), 27 deletions(-)
+>  drivers/vfio/pci/vfio_pci_core.c |  2 --
+>  drivers/vfio/pci/vfio_pci_rdwr.c | 20 ++++++++++++++++----
+>  include/linux/vfio_pci_core.h    |  2 --
+>  3 files changed, 16 insertions(+), 8 deletions(-)
 > 
 > diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
-> index 92887de0c83c..79def4c7b253 100644
+> index 79def4c7b253..065973fd99f7 100644
 > --- a/drivers/vfio/pci/vfio_pci_core.c
 > +++ b/drivers/vfio/pci/vfio_pci_core.c
-> @@ -580,7 +580,6 @@ int vfio_pci_core_enable(struct vfio_pci_core_device *vdev)
->  	struct pci_dev *pdev = vdev->pdev;
->  	int ret;
->  	u16 cmd;
-> -	u8 msix_pos;
+> @@ -2248,8 +2248,6 @@ static int vfio_pci_exclude_msix_table(struct vfio_pci_core_device *vdev)
+>  	offset = table & PCI_MSIX_TABLE_OFFSET;
+>  	size = ((flags & PCI_MSIX_FLAGS_QSIZE) + 1) * 16;
+>  	vdev->msix_bar = bir;
+> -	vdev->msix_offset = offset;
+> -	vdev->msix_size = size;
 >  
->  	if (!vdev->disable_idle_d3) {
->  		ret = pm_runtime_resume_and_get(&pdev->dev);
-> @@ -629,22 +628,7 @@ int vfio_pci_core_enable(struct vfio_pci_core_device *vdev)
->  	if (ret)
->  		goto out_free_zdev;
->  
-> -	msix_pos = pdev->msix_cap;
-> -	if (msix_pos) {
-> -		u16 flags;
-> -		u32 table;
-> -
-> -		pci_read_config_word(pdev, msix_pos + PCI_MSIX_FLAGS, &flags);
-> -		pci_read_config_dword(pdev, msix_pos + PCI_MSIX_TABLE, &table);
-> -
-> -		vdev->msix_bar = table & PCI_MSIX_TABLE_BIR;
-> -		vdev->msix_offset = table & PCI_MSIX_TABLE_OFFSET;
-> -		vdev->msix_size = ((flags & PCI_MSIX_FLAGS_QSIZE) + 1) * 16;
-> -		vdev->has_dyn_msix = pci_msix_can_alloc_dyn(pdev);
-> -	} else {
-> -		vdev->msix_bar = 0xFF;
-> -		vdev->has_dyn_msix = false;
-> -	}
-> +	vdev->has_dyn_msix = pdev->msix_cap && pci_msix_can_alloc_dyn(pdev);
->  
->  	if (!vfio_vga_disabled(vdev) && vfio_pci_is_vga(pdev))
->  		vdev->has_vga = true;
-> @@ -2165,6 +2149,127 @@ static void vfio_pci_vga_uninit(struct vfio_pci_core_device *vdev)
->  					      VGA_RSRC_LEGACY_MEM);
->  }
->  
-> +/**
-> + * vfio_pci_core_add_excluded_range() - Exclude a BAR sub-range from read and write
-> + * @vdev: vfio PCI device
-> + * @bar: BAR index, below PCI_STD_NUM_BARS
-> + * @start: offset of the range in @bar
-> + * @size: length of the range in bytes
-> + * @flags: VFIO_PCI_EXCLUDE_* accesses the range is excluded from
-> + *
-> + * Ranges on the BAR do not overlap and are contained within the BAR.
-> + *
-> + * Return: 0, -EINVAL for an invalid or overlapping range, -EBUSY once the
-> + * device is registered with vfio, or -ENOMEM.
-> + */
-> +static int vfio_pci_core_add_excluded_range(struct vfio_pci_core_device *vdev,
-> +					    u8 bar, u64 start, u64 size,
-> +					    u32 flags)
-
-Fine as static while MSI-X is the only user. My follow-up exports it
-for variant drivers, to be called between vfio_pci_core_init_dev() and
-vfio_pci_core_register_device(). The -EBUSY check below fits that well.
-
-> +{
-> +	const u32 valid = VFIO_PCI_EXCLUDE_READ | VFIO_PCI_EXCLUDE_WRITE;
-> +	struct vfio_pci_excluded_range *x, *pos;
-> +	struct list_head *next;
-> +	struct range r, bar_range;
-> +	u64 bar_len, end;
-> +
-> +	if (WARN_ON_ONCE(vfio_device_try_get_registration(&vdev->vdev))) {
-> +		vfio_device_put_registration(&vdev->vdev);
-> +		return -EBUSY;
-> +	}
-> +
-> +	if (bar >= PCI_STD_NUM_BARS || !flags || (flags & ~valid))
-> +		return -EINVAL;
-> +
-> +	bar_len = pci_resource_len(vdev->pdev, bar);
-> +	if (!bar_len)
-> +		return -EINVAL;
-> +
-> +	bar_range = DEFINE_RANGE(0, bar_len - 1);
-> +
-> +	if (!size || check_add_overflow(start, size - 1, &end))
-> +		return -EINVAL;
-> +	r = DEFINE_RANGE(start, end);
-> +
-> +	if (!range_contains(&bar_range, &r))
-> +		return -EINVAL;
-> +
-> +	next = &vdev->excluded_ranges[bar];
-> +	list_for_each_entry(pos, &vdev->excluded_ranges[bar], entry) {
-> +		if (range_overlaps(&pos->range, &r))
-> +			return -EINVAL;
-> +		if (pos->range.start > start) {
-> +			next = &pos->entry;
-> +			break;
-> +		}
-> +	}
-> +
-> +	x = kmalloc_obj(*x);
-> +	if (!x)
-> +		return -ENOMEM;
-> +
-> +	x->range = r;
-> +	x->flags = flags;
-> +	list_add_tail(&x->entry, next);
-> +
-> +	return 0;
-> +}
-> +
-> +static void vfio_pci_free_excluded_ranges(struct vfio_pci_core_device *vdev)
-> +{
-> +	struct vfio_pci_excluded_range *x, *tmp;
-> +
-> +	for (int bar = 0; bar < PCI_STD_NUM_BARS; bar++) {
-> +		list_for_each_entry_safe(x, tmp, &vdev->excluded_ranges[bar],
-> +					 entry) {
-> +			list_del(&x->entry);
-> +			kfree(x);
-> +		}
-> +	}
-> +}
-> +
-> +static int vfio_pci_exclude_msix_table(struct vfio_pci_core_device *vdev)
-> +{
-> +	struct pci_dev *pdev = vdev->pdev;
-> +	u64 offset, size, bar_len;
-> +	u32 table;
-> +	u16 flags;
-> +	u8 bir;
-> +
-> +	vdev->msix_bar = 0xFF;
-> +	if (!pdev->msix_cap)
-> +		return 0;
-> +
-> +	if (pci_read_config_word(pdev, pdev->msix_cap + PCI_MSIX_FLAGS, &flags) ||
-> +	    pci_read_config_dword(pdev, pdev->msix_cap + PCI_MSIX_TABLE, &table) ||
-> +	    PCI_POSSIBLE_ERROR(flags) || PCI_POSSIBLE_ERROR(table))
-> +		return -EIO;
-> +
-> +	bir = table & PCI_MSIX_TABLE_BIR;
-> +	offset = table & PCI_MSIX_TABLE_OFFSET;
-> +	size = ((flags & PCI_MSIX_FLAGS_QSIZE) + 1) * 16;
-> +	vdev->msix_bar = bir;
-> +	vdev->msix_offset = offset;
-> +	vdev->msix_size = size;
-> +
-> +	if (bir >= PCI_STD_NUM_BARS ||
-> +	    offset >= pci_resource_len(pdev, bir)) {
-> +		pci_warn(pdev, "Invalid MSI-X table location (BIR %u, offset %#llx)\n",
-> +			 bir, offset);
-> +		return 0;
-> +	}
-> +
-> +	/*
-> +	 * Keep the MSI-X excluded range within the BAR, so that an MSI-X
-> +	 * table that overhangs the BAR does not fail device init.
-> +	 */
-> +	bar_len = pci_resource_len(pdev, bir);
-> +	size = min(size, bar_len - offset);
-> +
-> +	return vfio_pci_core_add_excluded_range(vdev, bir, offset, size,
-> +						VFIO_PCI_EXCLUDE_READ |
-> +						VFIO_PCI_EXCLUDE_WRITE);
-> +}
-> +
->  int vfio_pci_core_init_dev(struct vfio_device *core_vdev)
->  {
->  	struct vfio_pci_core_device *vdev =
-> @@ -2185,6 +2290,12 @@ int vfio_pci_core_init_dev(struct vfio_device *core_vdev)
->  	INIT_LIST_HEAD(&vdev->dmabufs);
->  	init_rwsem(&vdev->memory_lock);
->  	xa_init(&vdev->ctx);
-> +	for (int bar = 0; bar < PCI_STD_NUM_BARS; bar++)
-> +		INIT_LIST_HEAD(&vdev->excluded_ranges[bar]);
-> +
-> +	ret = vfio_pci_exclude_msix_table(vdev);
-> +	if (ret)
-> +		goto err_destroy;
->  
->  	return 0;
->  
-> @@ -2200,6 +2311,7 @@ void vfio_pci_core_release_dev(struct vfio_device *core_vdev)
->  	struct vfio_pci_core_device *vdev =
->  		container_of(core_vdev, struct vfio_pci_core_device, vdev);
->  
-> +	vfio_pci_free_excluded_ranges(vdev);
->  	mutex_destroy(&vdev->igate);
->  	mutex_destroy(&vdev->ioeventfds_lock);
->  	kfree(vdev->region);
+>  	if (bir >= PCI_STD_NUM_BARS ||
+>  	    offset >= pci_resource_len(pdev, bir)) {
 > diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
-> index ea014e981d1f..1cd91cd00daf 100644
+> index 1cd91cd00daf..6ff4789ecf46 100644
 > --- a/drivers/vfio/pci/vfio_pci_rdwr.c
 > +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-> @@ -249,7 +249,8 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
->  	struct vfio_pci_excluded_range x = {
->  		.flags = VFIO_PCI_EXCLUDE_READ | VFIO_PCI_EXCLUDE_WRITE,
->  	};
-> -	LIST_HEAD(excluded);
-> +	LIST_HEAD(rom_excluded);
-> +	struct list_head *excluded;
->  	resource_size_t end;
->  	void __iomem *io;
->  	struct resource *res = &vdev->pdev->resource[bar];
-> @@ -286,7 +287,7 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
->  			return -ENOMEM;
->  		if (rom_start < end) {
->  			x.range = DEFINE_RANGE(rom_start, end - 1);
-> -			list_add(&x.entry, &excluded);
-> +			list_add(&x.entry, &rom_excluded);
->  		}
+> @@ -449,6 +449,20 @@ static void vfio_pci_ioeventfd_thread(void *opaque, void *unused)
+>  	vfio_pci_ioeventfd_do_write(ioeventfd, ioeventfd->test_mem);
+>  }
 >  
->  		/*
-> @@ -298,23 +299,18 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
->  		 * worked reliably for years before qword access is enabled.
->  		 */
->  		max_width = VFIO_PCI_IO_WIDTH_4;
-> +		excluded = &rom_excluded;
->  	} else {
->  		io = vfio_pci_core_get_iomap(vdev, bar);
->  		if (IS_ERR(io)) {
->  			done = PTR_ERR(io);
->  			goto out;
->  		}
-> -
-> -		if (bar == vdev->msix_bar) {
-> -			x.range = DEFINE_RANGE(vdev->msix_offset,
-> -					       vdev->msix_offset +
-> -					       vdev->msix_size - 1);
-> -			list_add(&x.entry, &excluded);
-> -		}
-> +		excluded = &vdev->excluded_ranges[bar];
->  	}
+> +static bool vfio_pci_bar_range_excluded(struct vfio_pci_core_device *vdev,
+> +					int bar, u64 start, u64 len, u32 flags)
+> +{
+> +	struct range r = DEFINE_RANGE(start, start + len - 1);
+> +	struct vfio_pci_excluded_range *x;
+> +
+> +	list_for_each_entry(x, &vdev->excluded_ranges[bar], entry) {
+> +		if ((x->flags & flags) && range_overlaps(&x->range, &r))
+> +			return true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+>  int vfio_pci_ioeventfd(struct vfio_pci_core_device *vdev, loff_t offset,
+>  		       uint64_t data, int count, int fd)
+>  {
+> @@ -468,10 +482,8 @@ int vfio_pci_ioeventfd(struct vfio_pci_core_device *vdev, loff_t offset,
+>  	if (pos + count > pci_resource_len(pdev, bar))
+>  		return -EINVAL;
 >  
->  	done = vfio_pci_core_do_io_rw(vdev, res->flags & IORESOURCE_MEM, io, buf, pos,
-> -				      count, &excluded, iswrite, max_width);
-> +				      count, excluded, iswrite, max_width);
+> -	/* Disallow ioeventfds working around MSI-X table writes */
+> -	if (bar == vdev->msix_bar &&
+> -	    !(pos + count <= vdev->msix_offset ||
+> -	      pos >= vdev->msix_offset + vdev->msix_size))
+> +	if (vfio_pci_bar_range_excluded(vdev, bar, pos, count,
+> +					VFIO_PCI_EXCLUDE_WRITE))
+>  		return -EINVAL;
 >  
->  	if (done >= 0)
->  		*ppos += done;
+>  	io = vfio_pci_core_get_iomap(vdev, bar);
 > diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
-> index c13d3e5ef6b1..d8e6dd6c6a2c 100644
+> index d8e6dd6c6a2c..bbefe3c6af1a 100644
 > --- a/include/linux/vfio_pci_core.h
 > +++ b/include/linux/vfio_pci_core.h
-> @@ -152,6 +152,8 @@ struct vfio_pci_core_device {
->  	struct notifier_block	nb;
->  	struct rw_semaphore	memory_lock;
->  	struct list_head	dmabufs;
-> +	/* Set before registration and freed at release: readers take no lock */
-> +	struct list_head	excluded_ranges[PCI_STD_NUM_BARS];
->  };
->  
->  #define VFIO_PCI_EXCLUDE_READ	BIT(0)
+> @@ -118,8 +118,6 @@ struct vfio_pci_core_device {
+>  	struct vfio_pci_region	*region;
+>  	u8			msi_qmax;
+>  	u8			msix_bar;
+> -	u16			msix_size;
+> -	u32			msix_offset;
+>  	u32			rbar[7];
+>  	/* Flags only modified on setup/release - bitfield ok */
+>  	bool			has_dyn_msix:1;
 
+
+Looks good.
 
 Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
-
 
 > -- 
 > 2.53.0
