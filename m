@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437882;
-	b=vixjgVXnb0seZupwvIFg9vgyrLy/rE6RZuybD6RyUlVRKge+S91FcjhIk6lUiPfBsR2o
-	 IAB3GUP3wBLZ6NwiYPHF+9dBWegX0B56FS+bKditzAG+1pBfnQLPkbUeiyQ47p6fbHda9
-	 IMlL4MuXv3e/P2oQF5ZJKG2X43X2oDcIY0/NgCcfai/eM/smD+1v0yJNRccgLtctOREU4
-	 c4rruFrvAwK6L7BbgNaWllo14IDkhYCxHnyNBxGcF6WozNMQknF3eegITkVOm78X7o3G3
-	 c01mnzM5MCSY8BRlPTaYpmNIyam/BGZ4qOdga67f0pZNrnbO0SCwkO2vvGtmEZDVgCA==
+	t=1797437887;
+	b=q5sdAessmCPNE3H2InU5pN+WWnqwHMNTvzgpgeATvPf4vWhMut+T2if+zkff7bt3HTHU
+	 MqfQnEJswi7cz4EAA6YzPePoW+H2RfbXhhC/Y5PpTNFUExMrgK7+bvfUfHPqiHwuqUzKT
+	 /Aq7VTMfCplfbLAcolnPh/WxKI5hOOySrVV2Plsoh45gX1URF7GX/XIYNrFASmQcEjvtG
+	 vKez9OIZmTY2iN8dd2/wphiKhwUXBYENGTl0ZLON9OpmQKHIxe2Aj9sc9MNjxP5OgwKTT
+	 Ffhiy42cg7zo2i9oLhTF5rEpglW+0uwIBCTKppktSjSBNF+rrM1h4Yj+XzPBNfoRXyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437887;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DA9u143UlB0+etyLmdPQ0dmi5WJTiEMIGWDZ8Etx6sM=;
-	b=noENH2CKczwEgKQ94luJJ5X0ILcjCFvDGmE27PgFvqkEinGE3ZoFftpgWSC+K1B8jg5r
-	 Muo4KrjBrJ/VWz64BtNddPRJDhsOnbNcs00457UrVonzy77c1w4FNWZ8Sl3XslJVH3dUl
-	 Em8a+kv0MDBZY+pNYfFKQ0iMy7LZMTSM7pNeimHQbyJlk+nHzlPfo8dwyIuwQiI5WeSn7
-	 btOqxgWjrXXtk6QPp9jn56CRcXgOJIu+pa4svyDxluujYkVTxHUJMLqItJLGCpQl7joLG
-	 /MEQ0uwipioHQNz7lo1Wjg6vVtGgG+Zb0j0KBp5Jocru9H8pXZkUDnN7f/NzdfiMAGQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jA0lq9gR0fJDe9D5OdEQIeImqrRueCbrDNRd0nI2RT0=;
+	b=2O4GlmQq18UWNJsErUhkgz/P1Gbaf+Njy/FHE6aUE31MS3XjeLaTvh333r60Yeo+OzDW
+	 bXTrYz3HePExnOWgFBhc7thd9prC9TYOflgwwpAayshXhT+kcs6TcO2XFV1PkVvFWvM4x
+	 Jaxrw1qOacwWam8zMkUXKBOl+VvXtM1rgDagNNmNHplwT32awjaKi2SxkzIBe/wU/sjOw
+	 zPqcwTG31Avc8ywiMdV//Ve6q+Cdf7DbvPdtPoIKZAwresSqUZFjCCeeAk23VDEJeSpv1
+	 OuUQXrJrW2a7LeQYf5YKWbpmayo9XimtwCDhXo13+y7PcIU4rDsIbRKY7Cr60BkhY2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kRjPDw27;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HRGOV+jh;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2C35606A324;
-	Wed, 16 Dec 2026 16:18:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C35606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11B61606A31D;
+	Wed, 16 Dec 2026 16:18:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B61606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kRjPDw27
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HRGOV+jh
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2CC84143D;
-	Wed, 16 Dec 2026 08:17:58 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B65BD1476;
+	Wed, 16 Dec 2026 08:18:03 -0800 (PST)
 Received: from e122027.arm.com (unknown [10.57.33.226])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D6CA73F628;
-	Wed, 16 Dec 2026 08:17:55 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4A25B3F628;
+	Wed, 16 Dec 2026 08:18:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797437880; bh=jv9t7DezIsTt1RbEvIpe3bbo+NDXDdZZ8VmqTVlvEzs=;
-	h=From:To:Cc:Subject:Date:From;
-	b=kRjPDw27+s4J9OeH171GNGB5faJ0vqXhrffW2hNxH+FzNXBLU78AiEzrx/puNXCku
-	 wbMjeVo8SHt3qNxFuZ184OsWXXlL69gMBJVzpVnX2CDIHHPvYEaUHh3z20NBrf7uoI
-	 YdfxTzL1HG6s6CWcFwBc9SIA9vpbX5uZzSCsxgAk=
+	t=1797437886; bh=gzg88fICyERc/GMcXtPvVCgQr3qtHb54qj4MqGFyzwk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=HRGOV+jhA8Jsf/4we48lpBFTvYJbDzcqPmuWw2WWQF0oVZ42UlHx8pZpX1uZs3cuI
+	 KyYhzcWEkX2EgJc00PB8is/Kk2vZOsz9P5cUv2SMmDE5q9KNTP6ta3mCZr6RNqDYWL
+	 +y5sZjTAgnDKYb01QlehHF/uyHqF2dfetl3iuBKw=
 From: Steven Price <steven.price@arm.com>
 To: kvm@vger.kernel.org,
 	kvmarm@lists.linux.dev
@@ -69,10 +70,12 @@ Cc: Steven Price <steven.price@arm.com>,
 	WeiLin.Chang@arm.com,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Kohei Enju <enju.kohei@fujitsu.com>
-Subject: [PATCH v8 00/12] KVM: arm64: CCA: Prepare Realm memory management
-Date: Wed, 16 Dec 2026 16:17:34 +0000
-Message-ID: <20261216161749.161009-1-steven.price@arm.com>
+Subject: [PATCH v8 01/12] KVM: arm64: Reject stage-2 access flag faults for protected VMs
+Date: Wed, 16 Dec 2026 16:17:35 +0000
+Message-ID: <20261216161749.161009-2-steven.price@arm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216161749.161009-1-steven.price@arm.com>
+References: <20261216161749.161009-1-steven.price@arm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -84,159 +87,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds the memory management plumbing for CCA, building on the
-basic RMM support [1]. Thanks to everyone who reviewed and tested the
-earlier versions. Because of the changes to the teardown paths I
-haven't kept the Tested-by tags and I'd appreciate it if you could double
-check everything still works.
+Protected VMs do not use stage-2 access flags. Reject an unexpected
+access flag fault before calling handle_access_fault(), which cannot
+make the mapping young for pKVM and would otherwise report the fault as
+handled.
 
-The first patch is new and rejects unexpected stage-2 access-flag faults
-for both pKVM and CCA Realms. The remaining patches introduce internal
-Realm VM state, prepare Realm stage-2 setup and teardown, and provide
-RTT mapping and invalidation helpers.  Realm memslots are restricted to
-the lower half of the IPA space because the protected and shared halves
-alias each other. The final patch connects the helpers to KVM's stage-2
-MMU operations.
+This applies to both pKVM and CCA realms, so establish the common
+behavior before introducing realm stage-2 MMU operations.
 
-This is the memory management portion of the larger Realm host series.
-Realm descriptor creation, REC entry and exit, activation, and the new
-uAPI follow in the integration stack. This series alone does not enable
-Realm creation.
+Signed-off-by: Steven Price <steven.price@arm.com>
+---
+New patch for v8
+---
+ arch/arm64/kvm/mmu.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-The integration branch [2] includes Realm creation, REC entry and exit,
-and the remaining host support on top of this series. The MM branch [3]
-contains just this series.
-
-Changes since v7:
-- Split the protected-VM access-flag fault check into a preparatory patch
-  so it covers both pKVM and Realms before Realm MMU operations are added.
-- Move the DYING state transition into stage-2 teardown and unmap the
-  protected IPA half even after failed activation leaves a Realm DEAD.
-- Yield during the RTT teardown walk, and keep root RTT pages counted as
-  secondary page tables when they must remain pinned after an error.
-- Define the protected-IPA helper in the RTT teardown patch, before its
-  first use, so that intermediate patch builds.
-- Pin granules when RTT cleanup undelegation fails and RMM progress is
-  unknown. Limit runtime fault cleanup to granules actually reached by
-  delegation, and assert the stage-2 write lock is held there.
-
-Changes since v6:
-- Clarify which Realm lifecycle states are internal to KVM.
-- Account the SRO allocation to the VM. Improve private invalidation's
-  cache top-up retry and continue after an undelegation error.
-- Serialize final Realm teardown with configuration changes. Correct
-  the RTT walk at the end of a partial range, and retain references
-  to root RTT pages that may remain delegated on teardown failure.
-- Retry mapping an already delegated page instead of assuming another
-  vCPU installed its mapping. Pin remaining pages when failed
-  undelegation leaves progress unknown.
-- Warn and reject unexpected Realm access-flag faults.
-- Add Reviewed-by tags from Jonathan Cameron, Kohei Enju, Suzuki K
-  Poulose and Fuad Tabba.
-
-Changes since v5:
-- Drop the guest_memfd mmap patch altogether.
-- Move RTT teardown after the RTT mapping and invalidation helpers.
-  Private invalidation can top up its local cache after dropping
-  mmu_lock, then restart the RTT walk. Shared invalidation retains
-  atomic splits and its block-unmap fallback.
-- Move protected VM fault lock, cache, pre-fault and stage-2 debugfs
-  decisions into a separate VM flavour patch. The Realm fault and
-  stage-2 operations patches now focus on Realm-specific behaviour.
-- Add Reviewed-by tags from Suzuki K Poulose and Fuad Tabba.
-
-Changes since v4:
-- Permit private-only guest_memfd backing by dropping the arm64 memslot
-  check that previously required mmap-capable guest_memfd.
-- Restrict Realm memslots to the protected IPA half and advertise Realm
-  private-memory support in separate patches. Remove the early
-  post-creation Realm memslot change restriction; faults validate the
-  guest_memfd state when mappings are made.
-- Unmap only private mappings during Realm teardown. Drop RTT folding
-  during unmap; shared invalidation uses atomic splits and unmaps the
-  enclosing block if a split cannot be allocated.
-- Preserve completed RMI mappings on partial failure or interruption,
-  and account for partially mapped writable backing memory.
-- Skip stage-2 debugfs dumps for Realms because the host cannot read
-  their RTTs.
-
-Changes since v3:
-- Keep pKVM-specific protected VM handling in the nVHE path and move
-  stage-2 destruction dispatch before basic Realm infrastructure.
-- Derive the Realm RTT start level from VTCR, matching KVM's minimum
-  two-level stage-2 layout for narrow IPAs on 64K-page hosts.
-- Split Realm guest_memfd and userspace-backed faults into dedicated
-  paths, leaving the native fault handlers unchanged.
-- Unmap earlier shared mappings when a later RMI map call fails.
-- Clarify the early memslot validation rationale and the arm64-wide
-  effect of in-place guest_memfd conversion.
-
-Changes since v2:
-- Move RMM mode reservation and RMI availability and feature checks to
-  the integration stack.
-- Require mmap-capable guest_memfd backing for all arm64 VMs and route
-  all guest_memfd faults through gmem_abort().
-- Store the Realm Descriptor physical address from initial Realm setup,
-  and improve SRO cleanup and RTT teardown error handling.
-- Use a local MMU cache for RTT invalidation, handle failed splits, and
-  validate returned RTT levels.
-- Bound protected RMI mapping calls to the encoded range and tighten
-  RTT creation, retry, and error handling.
-- Split common stage-2 destruction dispatch into its own patch before
-  registering the Realm stage-2 MMU operations.
-
-Changes since v1:
-- Add a guest_memfd prerequisite patch that checks whether the backing
-  file supports mmap when preparing an arm64 memslot.
-- Combine the RMI availability and feature checks into one patch, and
-  move Realm vCPU feature restrictions to the integration stack.
-- Correct Realm IPA sizing and RTT teardown, including teardown before
-  activation, RTT accounting, and handling of missing or folded RTTs.
-- Rework RTT mapping to respect IPA and physical alignment, handle
-  partial RMI progress, and retry interrupted operations.
-- Preserve private mappings when a Realm guest_memfd memslot deletion is
-  rejected, and tighten Realm fault handling and stage-2 destruction.
-
-[1] https://lore.kernel.org/all/20261007073537.2454351-1-suzuki.poulose@arm.com/
-[2] https://gitlab.arm.com/linux-arm/linux-cca
-    branch: cca-host-mm/v8/integration
-[3] https://gitlab.arm.com/linux-arm/linux-cca
-    branch: cca-host-mm/v8/mm
-
-Steven Price (8):
-  KVM: arm64: Reject stage-2 access flag faults for protected VMs
-  KVM: arm64: Dispatch stage-2 destruction by VM flavor
-  KVM: arm64: CCA: Add basic infrastructure for creating a realm
-  KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
-  KVM: arm64: CCA: Destroy RTTs
-  KVM: arm64: CCA: Advertise private memory support for Realms
-  KVM: arm64: Select protected VM behaviour by VM flavour
-  KVM: arm64: CCA: Support runtime faulting of memory
-
-Suzuki K Poulose (4):
-  KVM: arm64: CCA: Introduce Realms
-  KVM: arm64: Pass range filter to stage2_unmap_range
-  KVM: arm64: CCA: Restrict Realm memslots to the lower IPA half
-  KVM: arm64: CCA: Add Realm stage-2 MMU operations
-
- arch/arm64/include/asm/kvm_emulate.h |  29 +
- arch/arm64/include/asm/kvm_host.h    |  27 +-
- arch/arm64/include/asm/kvm_mmu.h     |   4 +-
- arch/arm64/include/asm/kvm_rmi.h     | 107 ++++
- arch/arm64/kvm/Kconfig               |   1 +
- arch/arm64/kvm/Makefile              |   2 +-
- arch/arm64/kvm/arm.c                 |  13 +-
- arch/arm64/kvm/mmu.c                 | 322 +++++++++--
- arch/arm64/kvm/pkvm.c                |   2 +-
- arch/arm64/kvm/psci.c                |   3 +-
- arch/arm64/kvm/ptdump.c              |   4 +-
- arch/arm64/kvm/rmi.c                 | 837 +++++++++++++++++++++++++++
- drivers/firmware/arm_rmm/rmi.c       |  10 -
- include/linux/arm-rmi-cmds.h         |   8 +
- 14 files changed, 1308 insertions(+), 61 deletions(-)
- create mode 100644 arch/arm64/include/asm/kvm_rmi.h
- create mode 100644 arch/arm64/kvm/rmi.c
-
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 1db10d8d6db7..0607ee9dc5d2 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -2562,6 +2562,11 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+ 	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
+ 
+ 	if (esr_fsc_is_access_flag_fault(esr)) {
++		/* Protected VMs have no stage-2 access flags. */
++		if (WARN_ON_ONCE(kvm_vm_is_protected(kvm))) {
++			ret = -EFAULT;
++			goto out_unlock;
++		}
+ 		handle_access_fault(vcpu, fault_ipa);
+ 		ret = 1;
+ 		goto out_unlock;
 -- 
 2.43.0
 
