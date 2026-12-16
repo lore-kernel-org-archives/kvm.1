@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392275;
-	b=nO8XJwSsTRL2zi0sMysv864GRAfUZsYPWJi6Mq2f7Vm4hdRIhlGl8WMGLnRBXcv6fVAd
-	 4QCP3oMqEr2RHwOe39HjwjHF4nMQvQzcj2enGTXUwBhmXp8YKtb5ew/J+8aehNRkLFkQ8
-	 X0y8Tx3bBSM0bo5PPF0tFzUDGrkihbDbZGcBUqb5dXjcpNa0zi1Grb+gmaN2fo/aaNc/3
-	 qmoAM1LvKzpiZwDsbNcFJSr+Ju9giZ3Hrv+GiRnvD6sfcWjbmDoqJFBB1k2i1GLpxMASX
-	 t1Cz+kFsukTSBU577dpPYyLfHuB8TJNIUhIh9jukW+H2iPPXESI8QvZJqWZ8JMEfjmg==
+	t=1797394191;
+	b=WoyJ7XSu48Zc4qlv48tPKk/bUJyI2DGU6luXVLq0pkqU/EOrhIJ1HJP8yieCyE+z6qca
+	 QQ+xaqeC/am7T5WtvaAIjeFGRMjhVTk+LsXDnc4GwqPJI/5SxP6ZLFDK17KH8TWEF+9Av
+	 L/57juJAaJfGVcOUqCF96K4uODu+wiygYlELSYvonS6I0e124OABGwlE+FDm6ZxbRP+fO
+	 j+KyB1wg9XVROXJJXxWdijxuSUwIR3b4oRl4wFSQJeQQpXNgge7QCg2cYYWTDhl2dnz+j
+	 XgYbej5CxZM+s3sISz1p7GVZuXJMEXKveRLlcD6ds9SN79i5kY3S2MqbUOeTL1MggRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392275;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wYbaM6N+ZhsjlI42RxNSHQZolzgiV0+uEkbRcRA/qIU=;
-	b=es10pHPbgf39S2kYpdBLa03f26dHXyBYzz5HtJYNo6sRNIskge5StpE+W1f/FtZK8zRD
-	 l1pg3MYu4b2HIG74nZUQh/1uOC8wySyhn43GIQoS1x8Hkw0eldcIBPjh/3QSNhXdKbjrp
-	 tFW+y2vffYonIPNfJie72OW/qFcNeMrhsak+P0zz43a+EleOWDpwdHrchWPdbu/7rPtej
-	 FiGye6jzAeP9qGIgb6H7M4gxfNPxoUusjMF3oJaeoRI78vwohApHM9H4YuXvBhAvDAlFS
-	 G6EggrjZChgposRf7XBg28I9tyCXyJk0P0TCvZLHUhkbaW1yAVlyUbc4je/9gR8scBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797394191;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=6kGKc4reMEawJzZKNddresUZtvYFI4VUFgtRhR1L2Q0=;
+	b=DxrlNOkkpOr3zqwoQn5JeNFlmxd9e6N9awNwPoz/1rp7YEsG7MXZGe2KyiSsbrmGHMz6
+	 509JhDPkC9G9aT7IklOT/henQX7Px00DRc/06fRBfy6shGkQNrOx/WuP7xtDfqM785fNR
+	 CN7WliRxT9AG4RyAxgqWLE82M3GDIdnMLVz36ORv9E0II9+eivYBsZfxjar824fPYD4X5
+	 suWZz3taGMQzyNRXgl0n33O8/Qb82rcG1v8mVIcuoTG2PBuJHDRoIOW4UoaSVx/TdMX3Q
+	 FzJolbewH2Vumrbgab1uck1voeJ14oLaWQLZ78MbIVSlYACTRCilqvBZ/QUVkfgQ4oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvcEdzIl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aJUs980A;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB90F606A32C;
-	Wed, 16 Dec 2026 03:37:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359EE606A31D;
+	Wed, 16 Dec 2026 04:09:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 359EE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvcEdzIl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6CA1F01562;
-	Wed, 16 Dec 2026 03:37:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797392275;
-	bh=wYbaM6N+ZhsjlI42RxNSHQZolzgiV0+uEkbRcRA/qIU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gvcEdzIloLMEgHdHqMYVJ4br5jseSBFUWJayPPEMMpk4GUOB2+SDKXwHiJltbUjYS
-	 vE8WxsvAEsvQD6sLxQk7zzwCytJSypSa3HD25pIuZ7pnuFBkpJhuJBATjA3kTxv7Wq
-	 WFgUjrgChygcyhKm0f3hAYbhe3ONF43Ct7qJAre3Qqo6eutfuWVmN7r/fTOHsMotbL
-	 i7VrwmFVDqSJdstUwoi+2n8VQXxjdU52HqnvT6YFpklwYrZtTMVpqfaCq8rwNsyot4
-	 gAOu963v1uGwCMe+XDX8FjOUrv6BWUOr/mU1MAaPOUYDIbvAszlG49EqQCi9ME0fZa
-	 iFKZoWe/1EUfw==
-Message-ID: <sashiko-outbox-271998@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/4] vfio/pci: Prevent user writes to CXL DVSECs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: mhonap@nvidia.com
-Cc: kvm@vger.kernel.org, linux-cxl@vger.kernel.org
-In-Reply-To: <20261216031739.2510285-5-mhonap@nvidia.com>
-References: <20261216031739.2510285-1-mhonap@nvidia.com>
- <20261216031739.2510285-5-mhonap@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aJUs980A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797394191; x=1828930191;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=9CVojNm7kp7PlVZ6hOlKtRrPbDpXy35lhk0cwo+zkBE=;
+  b=aJUs980AhWUFlHTxYdUYV+QcRBiuloAzhf1jo4/jNqm+C481X/xhG/a1
+   6jjNqOjHvgpSq9OyQV+XggB4zK67PibUGcIW8CbHgZFVDcuiCOpp9re4Z
+   dyZFSPCLYlxKJZQ7IQzUIKe2hS+8MpZN+gO/UM5kXNHcloFYmp0dnTMil
+   0wkRzu4N3rtEFPFir9Ksb8w7zxYsM41q/Bc1MUENF6VRxvuQCIkYbNUxB
+   UIq9wQn59tf6pVaQXJ4dqw2my4PVJsGAOIG80n3wM88Ck+rJTWVzbZYdH
+   vNLek/pA8FlW4h/P4klFsp+oDp1zklvmQvjyOJKFtiIT8j0aPR0csH1uW
+   Q==;
+X-CSE-ConnectionGUID: DOskNJ/YT2i2XBT7Xz5BXg==
+X-CSE-MsgGUID: ZN3yhRTBTN6kMD8bTINZ6A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="697132"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="697132"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 20:09:51 -0800
+X-CSE-ConnectionGUID: kdNRQrQcRCKbHARgOFVlbA==
+X-CSE-MsgGUID: tNEdan+6QwuWaCU3dE0tDQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="17327581"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa005.fm.intel.com with ESMTP; 15 Dec 2026 20:09:46 -0800
+Date: Wed, 16 Dec 2026 11:56:55 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
+Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
+	"Hansen, Dave" <dave.hansen@intel.com>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"x86@kernel.org" <x86@kernel.org>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+	"robin.murphy@arm.com" <robin.murphy@arm.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"mingo@redhat.com" <mingo@redhat.com>,
+	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
+	"kas@kernel.org" <kas@kernel.org>,
+	"Tian, Kevin" <kevin.tian@intel.com>,
+	"joro@8bytes.org" <joro@8bytes.org>,
+	"will@kernel.org" <will@kernel.org>,
+	"hpa@zytor.com" <hpa@zytor.com>,
+	"tglx@kernel.org" <tglx@kernel.org>,
+	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
+	"jgg@ziepe.ca" <jgg@ziepe.ca>
+Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
+ stack setup
+Message-ID: <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-4-baolu.lu@linux.intel.com>
+ <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
+ <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
+ <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,133 +101,93 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 03:37:55 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] vfio/pci: continue capability dispatch after
-  WARN_ON(!cap_start)
-- [Medium] vfio/pci: uninitialized vconfig read in
-  vfio_dvsec_config_write()
-- [Medium] vfio/pci: missing cfg_size bounds in
-  vfio_find_cap/ecap_start()
-- [Low] vfio/pci: uninit vconfig read in vfio_dvsec_config_write() via
-  ecap truncation
---
+On Wed, Dec 16, 2026 at 03:11:32AM +0000, Edgecombe, Rick P wrote:
+> On Wed, 2026-12-16 at 09:26 +0800, Baolu Lu wrote:
+> > > Wait a sec. Is this just a host "gift" of memory for the TDX module? We
+> > > have an interface for that, no? Why does this need to be yet another one
+> > > but IOMMU specific?
+> > 
+> > Yes, conceptually it is the same thing: the host gives pages to the TDX
+> > module. The existing interface, HPA_LIST_INFO, describes discrete 4K
+> > pages, while IOMMU_MT describes memory for one IOMMU using a different
+> > format.
+> > 
+> > - HPA_LIST_INFO is a plain array of HPAs, one 4K page per entry. The
+> >    kernel packs the list page's PFN and the first and last entry indexes
+> >    into a register value.
+> > 
+> > - IOMMU_MT is a page with fixed slots. The first two entries describe
+> >    the trusted invalidation queue buffers as "HPA | number of 4K pages",
+> >    so they require physically contiguous memory. The remaining entries
+> >    are HPAs of the metadata pages.
+> 
+> It seems pretty specific to this call. What is missing from HPA_LIST_INFO I
+> guess is a way to describe physically contiguous memory chunks. And the the
+> second part about the "metadata pages" could re-use HPA_LIST_INFO?
+> 
+> One of the issues with a "here is some memory" calls in general, is that the
+> kernel has to know what each TDX operation needs memory wise. Normally
+> allocators gets told what to provide and so they don't need to internally be
+> enlightened to every callers need. They can just find out dynamically at
+> runtime. But the back and forth of something like that might not great in this
+> TDX case, in the extremes. So maybe not the best as a general solution.
+> 
+> A simpler halfway step would be to at least have a generic transfer struct that
+> could handle *all* types of "lists of pages" needed by TDX. The parameters for
+> each type of allocation could be in the SEAMCALL ABI docs. (for example x pages
+> of order y) Then we could simply pass those parameters into a common allocator
+> on the kernel side. Say we had something like the module update linked list of
+> page arrays. A critical difference from today would be that we would not want to
+> carefully pack everything into the smallest transfer page memory, or smallest
+> number of seamcall registers. We would have something more generic and the cost
+> of some transient extra memory usage.
 
-commit d2f5330942d0bec1f9b2ca360be07f7ea2122344
-Author: Manish Honap <mhonap@nvidia.com>
+I'm good that we first solve the concern of generic transfer struct.
 
-vfio/pci: Prevent user writes to CXL DVSECs
+> 
+> So struct tdx_iommu_mt_param can be broken up into two registers that point at
+> different page array lists.
 
-This commit replaces the raw DVSEC config write handler with
-vfio_dvsec_config_write(), which inspects DVSEC Header 1 in vconfig and
-silently drops writes to DVSECs with the CXL vendor ID.
+Compared to "x pages of 4K", does "x pages of order y" have much use
+cases? At least the kernel doesn't have helpers of this kind. So I doubt
+if we really need to define an ABI like that.
 
-> diff --git a/drivers/vfio/pci/vfio_pci_config.c b/drivers/vfio/pci/vfio_p=
-ci_config.c
-> index ab0b7c82eef70..6625ad6441191 100644
-> --- a/drivers/vfio/pci/vfio_pci_config.c
-> +++ b/drivers/vfio/pci/vfio_pci_config.c
-> @@ -286,6 +286,27 @@ static int vfio_raw_config_write(struct vfio_pci_cor=
-e_device *vdev, int pos,
->  	return count;
->  }
-> =20
-> +static int vfio_dvsec_config_write(struct vfio_pci_core_device *vdev, in=
-t pos,
-> +				   int count, struct perm_bits *perm,
-> +				   int offset, __le32 val)
-> +{
-> +	int start =3D pos - offset;
+TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
+the starter, can we just use 2 registers, instead of one register pointing
+to one container page?  something like:
 
-[Severity: Medium]
-Can start be 0 here if vfio_find_ecap_start() fails to find a matching
-capability start?
+	rdx:	invalidation queue,		a page of order y
+	r8:	invalidation queue metadata,	a page of order y
+	r9:	other IOMMU metadata,		HPA_LIST_INFO
 
-In commit "vfio/pci: Fix the start of abutting capabilities with the same
-ID", vfio_find_cap_start() and vfio_find_ecap_start() return 0 when no
-chain entry has map[epos] =3D=3D map[pos].  Because vfio_cap_init() and
-vfio_ecap_init() only warn on overlapping capabilities before overwriting
-pci_config_map, a later capability can overwrite the start byte of an
-earlier one while leaving trailing bytes mapped to it.
+> 
+> Am I missing anything?
+> 
+> BTW, why do we need to pass the order/length in the 'iq' array elements. The
+> later patch uses a fixed value there. Is that a kernel choice or we are telling
+> the module a size that it already expects?
 
-vfio_pci_config_rw_single() only logs WARN_ON(!cap_start && cap_id !=3D
-PCI_CAP_ID_BASIC) and still dispatches perm->readfn() or perm->writefn()
-with offset =3D *ppos.  For capabilities using vfio_default_config_read() or
-vfio_default_config_write(), perm->virt + offset and perm->write + offset
-read out of bounds past the permission table and can treat slab memory as
-writable bits; here start becomes 0 and reads vdev->vconfig[4] instead of
-DVSEC Header 1.
+It's the kernel choice, the vt-d allows variable IQ length configured by
+software, as long as it's 2^N aligned. The module propagates the
+flexibility to the host.
 
-Returning an error when !cap_start for a non-basic capability would avoid
-dispatching with an invalid offset.
-
-[Severity: Medium]
-Can vfio_find_ecap_start() read past vdev->vconfig when resolving start?
-
-vfio_find_ecap_start() checks only epos >=3D PCI_CFG_SPACE_SIZE before
-reading *(__le32 *)&vdev->vconfig[epos].  If vfio_ecap_init() skips a
-hidden or out-of-range extended capability whose next pointer is beyond
-cfg_size (for example 0xffc on quirk_nfp6000 where cfg_size is 0x600) and
-exhausts its loop limit, that next pointer remains in vdev->vconfig.
-
-Any subsequent config access then reads out of bounds past vdev->vconfig,
-or reads uninitialized kmalloc memory on 4096-byte devices and follows it
-as the next offset.  vfio_find_cap_start() has the same missing cfg_size
-upper bound when reading vdev->vconfig[cpos + PCI_CAP_LIST_NEXT], which can
-read past vdev->vconfig on 256-byte devices or quirk_citrine.
-
-Checking epos + PCI_CAP_SIZEOF <=3D vdev->pdev->cfg_size (and cpos +
-PCI_CAP_LIST_NEXT < vdev->pdev->cfg_size) before indexing vconfig would
-bound both loops.
-
-> +	__le32 *header1 =3D (__le32 *)&vdev->vconfig[start + PCI_DVSEC_HEADER1];
-> +
-> +	/*
-> +	 * Writes to a CXL DVSEC can disable CXL.mem or CXL.cache, start a
-> +	 * CXL Reset or set CONFIG_LOCK (CXL r4.0 sec 8.1.3).  vfio-pci does
-> +	 * not track any of this, so drop all writes to DVSECs with the CXL
-> +	 * vendor ID.  vfio_ext_cap_len() includes the whole DVSEC header, so
-> +	 * Header 1 is in vconfig.
-> +	 */
-> +	if (start + PCI_DVSEC_HEADER2 <=3D vdev->pdev->cfg_size &&
-> +	    PCI_DVSEC_HEADER1_VID(le32_to_cpu(*header1)) =3D=3D PCI_VENDOR_ID_C=
-XL)
-> +		return count;
-
-[Severity: Medium]
-Can *header1 read uninitialized slab memory from vdev->vconfig when
-extended capabilities overlap out of order?
-
-vfio_config_init() allocates vdev->vconfig with kmalloc(), and
-vfio_ecap_init() only warns on overlapping capabilities before overwriting
-pci_config_map.  If a 4-byte extended capability at 0x120 chains to a CXL
-DVSEC at 0x110..0x123, map[0x120..0x123] becomes PCI_EXT_CAP_ID_DVSEC while
-vconfig[0x124..0x127] stays uninitialized.
-
-When userspace writes to 0x120, vfio_find_ecap_start() returns start =3D
-0x120 because 0x110 > 0x120 is false.  *header1 then reads uninitialized
-memory at vconfig[0x124..0x127] instead of Header 1 at 0x114, which can
-allow writes to the CXL DVSEC to reach hardware.
-
-[Severity: Low]
-Can a hidden extended capability at 0x100 also cause *header1 to read
-uninitialized memory via 8-bit truncation in pci_config_map?
-
-If the first extended capability at 0x100 reports a 16-bit ID above
-PCI_EXT_CAP_ID_MAX whose low byte is PCI_EXT_CAP_ID_DVSEC (such as 0x0123),
-vfio_ecap_init() turns it into a 4-byte hidden placeholder and calls
-memset(map + epos, ecap, len).  That truncates ecap to 0x23 in
-pci_config_map while only filling vconfig[0x100..0x103].
-
-A write to 0x100..0x103 then dispatches vfio_dvsec_config_write() with
-start =3D 0x100, reading uninitialized kmalloc memory at vconfig[0x104..0x1=
-07]
-and nondeterministically dropping or forwarding the write to the hidden
-header.  Writing a dedicated read-only placeholder ID (or 0) into
-pci_config_map when hidden is true would prevent the aliasing.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216031739.2510=
-285-1-mhonap@nvidia.com?part=3D4
+> 
+> > 
+> > In an earlier version, we tried a common helper to build an HPA list in
+> > a page. It was dropped because the different formats and encodings added
+> > extra complexity.
+> 
+> Yea, that was trying to make up for the lack of common TDX ABI on the kernel
+> side. It did sort of prove the TDX module ABI should be able to be unified.
+> 
+> > 
+> > I agree that the kernel-friendly fix belongs in the ABI rather than in a
+> > kernel helper that papers over the two formats. It could be valuable for
+> > the TDX ABI to evolve toward a generic interface for handing pages to
+> > the TDX module.
+> 
