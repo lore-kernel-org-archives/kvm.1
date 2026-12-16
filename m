@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437887;
-	b=q5sdAessmCPNE3H2InU5pN+WWnqwHMNTvzgpgeATvPf4vWhMut+T2if+zkff7bt3HTHU
-	 MqfQnEJswi7cz4EAA6YzPePoW+H2RfbXhhC/Y5PpTNFUExMrgK7+bvfUfHPqiHwuqUzKT
-	 /Aq7VTMfCplfbLAcolnPh/WxKI5hOOySrVV2Plsoh45gX1URF7GX/XIYNrFASmQcEjvtG
-	 vKez9OIZmTY2iN8dd2/wphiKhwUXBYENGTl0ZLON9OpmQKHIxe2Aj9sc9MNjxP5OgwKTT
-	 Ffhiy42cg7zo2i9oLhTF5rEpglW+0uwIBCTKppktSjSBNF+rrM1h4Yj+XzPBNfoRXyA==
+	t=1797437897;
+	b=BZmy4KJwSli7B1QGcDVBtCX0Lm1/yA2nsmPELH5e71f11vdck5ja6/V0n3Cwr3T9Z6lG
+	 Bu6/RRiwDJSFS9cBKRe0vEHwRqwjY0oVPamS7NSp2zXEIAhGRU5QhN1cWoDnJ5Z3zi6V4
+	 YcK4hHmX4cQmsT12UMvgXUOaEu62mN11+4Z/1y8PaSmiy9gCrrWkSEx1/I165O1/hWHFH
+	 rULU/W5bWVCIbIK2gcbnWjNix/0nU4duQLmNQalf/XnhBusQptGEFPGrl2vwE2GYi3J72
+	 6AcZ0kx0/Ih4b69ijX8UBwy2UmB2wnvAV1gLMkxfZwd6hua4IU4QCsHWT9Hh5y7Lc6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437897;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jA0lq9gR0fJDe9D5OdEQIeImqrRueCbrDNRd0nI2RT0=;
-	b=2O4GlmQq18UWNJsErUhkgz/P1Gbaf+Njy/FHE6aUE31MS3XjeLaTvh333r60Yeo+OzDW
-	 bXTrYz3HePExnOWgFBhc7thd9prC9TYOflgwwpAayshXhT+kcs6TcO2XFV1PkVvFWvM4x
-	 Jaxrw1qOacwWam8zMkUXKBOl+VvXtM1rgDagNNmNHplwT32awjaKi2SxkzIBe/wU/sjOw
-	 zPqcwTG31Avc8ywiMdV//Ve6q+Cdf7DbvPdtPoIKZAwresSqUZFjCCeeAk23VDEJeSpv1
-	 OuUQXrJrW2a7LeQYf5YKWbpmayo9XimtwCDhXo13+y7PcIU4rDsIbRKY7Cr60BkhY2A==
+	bh=FJon52uyTNnwboB2YH0NOlmaSQDAUFCu4RZpbAHf/P4=;
+	b=Hzpe5YMtl1MVKGKi0GS5jwhSmoE2W36qfZP7qrufeBLKSt1AhHe9PULXOsV5ASmiZ8rm
+	 mGJ8efR1TJYhHrutOJlQNyTgGo2wrwGtBsxFoccPwqrI0/rEHzzW/GQsxdnMDrufOKW4L
+	 MPRs5hnJIrdCbw6DnJwAZPKLfLdlpgiHOXbPYAhzAFqQf3Sq1nvYEQ6GD09IH2nJqcBo0
+	 +D5FmkHswVN40656JGU5JvTZ78c/PbyPNBTKCLmBT2KRBQ2vlZY2/Kfa1gjn9En3Wz8Ql
+	 yxzYYvsARRmHi+shNk+tk5tvxNsP153ysg1W7ZS2f7UThD05wrNyF/FwkXroeN1aN6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HRGOV+jh;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FHrJc6qQ;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11B61606A31D;
-	Wed, 16 Dec 2026 16:18:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B61606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2ABC9606A324;
+	Wed, 16 Dec 2026 16:18:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ABC9606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HRGOV+jh
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FHrJc6qQ
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B65BD1476;
-	Wed, 16 Dec 2026 08:18:03 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E8FF71476;
+	Wed, 16 Dec 2026 08:18:13 -0800 (PST)
 Received: from e122027.arm.com (unknown [10.57.33.226])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4A25B3F628;
-	Wed, 16 Dec 2026 08:18:01 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B101F3F628;
+	Wed, 16 Dec 2026 08:18:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797437886; bh=gzg88fICyERc/GMcXtPvVCgQr3qtHb54qj4MqGFyzwk=;
+	t=1797437896; bh=HlYHMn+ae8QZLrMTsyvsGy7a20W047Sr421T7tYwxOs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=HRGOV+jhA8Jsf/4we48lpBFTvYJbDzcqPmuWw2WWQF0oVZ42UlHx8pZpX1uZs3cuI
-	 KyYhzcWEkX2EgJc00PB8is/Kk2vZOsz9P5cUv2SMmDE5q9KNTP6ta3mCZr6RNqDYWL
-	 +y5sZjTAgnDKYb01QlehHF/uyHqF2dfetl3iuBKw=
+	b=FHrJc6qQi8YCklk2bPAH029PxTyLfN4rXn3ApnLTK4+8g5UWhIbhuspEA05f/JIkf
+	 yKZKOGpPl3/TUxGbNySVqvgEA8oznfYa3yQhlCl2wdErKXmSV8ysWCfKMBct3sZy46
+	 tiTO4qSNL6XcPi4Fd2eQefIW3WWLI64VWQn0At3c=
 From: Steven Price <steven.price@arm.com>
 To: kvm@vger.kernel.org,
 	kvmarm@lists.linux.dev
-Cc: Steven Price <steven.price@arm.com>,
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Marc Zyngier <maz@kernel.org>,
 	Will Deacon <will@kernel.org>,
 	James Morse <james.morse@arm.com>,
 	Oliver Upton <oliver.upton@linux.dev>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
@@ -69,10 +68,13 @@ Cc: Steven Price <steven.price@arm.com>,
 	Vishal Annapurve <vannapurve@google.com>,
 	WeiLin.Chang@arm.com,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Kohei Enju <enju.kohei@fujitsu.com>
-Subject: [PATCH v8 01/12] KVM: arm64: Reject stage-2 access flag faults for protected VMs
-Date: Wed, 16 Dec 2026 16:17:35 +0000
-Message-ID: <20261216161749.161009-2-steven.price@arm.com>
+	Kohei Enju <enju.kohei@fujitsu.com>,
+	Steven Price <steven.price@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: [PATCH v8 03/12] KVM: arm64: Pass range filter to stage2_unmap_range
+Date: Wed, 16 Dec 2026 16:17:37 +0000
+Message-ID: <20261216161749.161009-4-steven.price@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216161749.161009-1-steven.price@arm.com>
 References: <20261216161749.161009-1-steven.price@arm.com>
@@ -87,37 +89,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Protected VMs do not use stage-2 access flags. Reject an unexpected
-access flag fault before calling handle_access_fault(), which cannot
-make the mapping young for pKVM and would otherwise report the fault as
-handled.
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-This applies to both pKVM and CCA realms, so establish the common
-behavior before introducing realm stage-2 MMU operations.
+With the introduction of private memory support, we need to handle
+invalidation requests with filters for a given type. Pass the range
+filter down to the stage-2 unmap operation.
 
+Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Steven Price <steven.price@arm.com>
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
 ---
-New patch for v8
----
- arch/arm64/kvm/mmu.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ arch/arm64/include/asm/kvm_host.h |  4 +++-
+ arch/arm64/kvm/mmu.c              | 31 +++++++++++++++++++++++--------
+ 2 files changed, 26 insertions(+), 9 deletions(-)
 
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 8438251e1d1b..9d6258b213d1 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -233,6 +233,7 @@ struct kvm_vcpu_ops {
+ };
+ 
+ struct kvm_gfn_range;
++enum kvm_gfn_range_filter;
+ struct kvm_s2_fault_desc;
+ 
+ struct kvm_vm_s2_ops {
+@@ -243,7 +244,8 @@ struct kvm_vm_s2_ops {
+ 					  u64 nr_pages);
+ 	void (*vm_stage2_unmap_range)(struct kvm_s2_mmu *mmu,
+ 				      phys_addr_t start, u64 size,
+-				      bool may_block);
++				      bool may_block,
++				      enum kvm_gfn_range_filter filter);
+ 	int (*vm_mem_abort)(const struct kvm_s2_fault_desc *s2fd);
+ };
+ 
 diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 1db10d8d6db7..0607ee9dc5d2 100644
+index 819f881d6925..de3446b44d37 100644
 --- a/arch/arm64/kvm/mmu.c
 +++ b/arch/arm64/kvm/mmu.c
-@@ -2562,6 +2562,11 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
- 	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
+@@ -324,7 +324,8 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt,
  
- 	if (esr_fsc_is_access_flag_fault(esr)) {
-+		/* Protected VMs have no stage-2 access flags. */
-+		if (WARN_ON_ONCE(kvm_vm_is_protected(kvm))) {
-+			ret = -EFAULT;
-+			goto out_unlock;
-+		}
- 		handle_access_fault(vcpu, fault_ipa);
- 		ret = 1;
- 		goto out_unlock;
+ static void kvm_vm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+ 				      phys_addr_t start,
+-				      u64 size, bool may_block)
++				      u64 size, bool may_block,
++				      enum kvm_gfn_range_filter filter)
+ {
+ 	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+ 	int (*fn)(struct kvm_pgtable *, u64, u64);
+@@ -339,14 +340,16 @@ static void kvm_vm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+ 
+ static void pkvm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+ 				    phys_addr_t start,
+-				    u64 size, bool may_block)
++				    u64 size, bool may_block,
++				    enum kvm_gfn_range_filter filter)
+ {
+ 	WARN_ON(stage2_apply_range(mmu, start, start + size,
+ 				   pkvm_pgtable_stage2_unmap, may_block));
+ }
+ 
+ static void no_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+-				  phys_addr_t start, u64 size, bool may_block)
++				  phys_addr_t start, u64 size, bool may_block,
++				  enum kvm_gfn_range_filter filter)
+ {
+ }
+ 
+@@ -388,25 +391,36 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt, u64 addr, u
+ }
+ 
+ /**
+- * kvm_stage2_unmap_range -- Clear stage2 page table entries to unmap a range
++ * kvm_stage2_unmap_range_filter -- Clear stage2 page table entries to unmap a
++ * range
+  * @mmu:   The KVM stage-2 MMU pointer
+  * @start: The intermediate physical base address of the range to unmap
+  * @size:  The size of the area to unmap
+  * @may_block: Whether or not we are permitted to block
++ * @filter: Filter for the ipa range (private and/or shared)
+  *
+  * Clear a range of stage-2 mappings, lowering the various ref-counts.  Must
+  * be called while holding mmu_lock otherwise another faulting VCPU may
+  * come in and mess with things behind our backs.
+  */
+-void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
+-			    u64 size, bool may_block)
++static void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu, phys_addr_t start,
++					  u64 size, bool may_block,
++					  enum kvm_gfn_range_filter filter)
+ {
+ 	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+ 
+ 	lockdep_assert_held_write(&kvm->mmu_lock);
+ 	WARN_ON(size & ~PAGE_MASK);
+ 
+-	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size, may_block);
++	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size,
++						   may_block, filter);
++}
++
++void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
++			    u64 size, bool may_block)
++{
++	kvm_stage2_unmap_range_filter(mmu, start, size, may_block,
++				      KVM_FILTER_PRIVATE | KVM_FILTER_SHARED);
+ }
+ 
+ void kvm_stage2_flush_range(struct kvm_s2_mmu *mmu, phys_addr_t addr, phys_addr_t end)
+@@ -2602,7 +2616,8 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ 	if (!kvm->arch.mmu.pgt)
+ 		return false;
+ 
+-	kvm_stage2_unmap_range(&kvm->arch.mmu, gpa, size, may_block);
++	kvm_stage2_unmap_range_filter(&kvm->arch.mmu, gpa, size, may_block,
++				      range->attr_filter);
+ 	kvm_nested_unmap_cipa_range(kvm, gpa, size, may_block);
+ 
+ 	return false;
 -- 
 2.43.0
 
