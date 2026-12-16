@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452785;
-	b=APmrOS3euaaZcEHlMur1iVZfXRnN7+mOM4F/dy3RPlfTxITLwkkbtsA5WJrsL2MMN+xt
-	 UTcLIyzviPbt704KbhJMhxw5jSSlmwTSonmeDO4GrqUCYvGMtMWe/tdVwoqnvoAJsy5FW
-	 6oi8QfhIpLygP1n4YVcFQRA8fe6l05Lwyl+rDrLjtQ8HSTykhFXLoiLxBjfMjRFUWd/Ic
-	 MB3wpsUVG7q0B/uvTi+0Hrzgzcd9p4iHnubgZbi/H9lhtqmJKKPYQM5k1y/qr2dG0EeFL
-	 I5Pz+TKMC2r072SAEoZe78BAW10ddDAu1dUxYRF+d27WWLSwA6E8YA80rM9GZ9IQEmQ==
+	t=1797452787;
+	b=QI+vH1haqnyFM9CHWKthNDzxn1wnrDPIj+1a41omQlaLRHDsVEkuavx20uEqh5TiHAHE
+	 HlH0yyMjzawtGVNZ3xicrEAyJmW2f1uTtqCkpFpnraZeiXAbZUuTPK7iqwJKRODJZFrOW
+	 uwfiNUscfogidhKGb3JdMiLxV+MVE4GOHOp+0VAgbAFHZ65TWk3Z3qD3qo4+2N0RVRfw5
+	 TrnAfdlGmXUVNyRzZ2hsO4rTYTZgbbX6tSiTiJPle8iQ/1Fvh5d5uuOUmdGPD3djh/3ex
+	 QGGV2KYOMJXFJszYEg2ZEur4Pdii2GzvpsGY02jPO308Bwm7vu5EzGUpVV0iH25Pjpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452787;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=L8idAouEPzqDCgpMgwweTGeyBvguhBJVlliysogR4Ew=;
-	b=b/pt5erYjzbmG8ghDycz4tcjbMORuIcU4+BBT3uDTM2pCsrbIwV76YxSXRrWI1xqZlZH
-	 qYN6DNM+7o3h4NHmMGdlLAq0j3n6nLsGBATcVRvMP2u5bjAC/8pFrHmytBcnfeO+18Qv3
-	 aOu2E8X4tb6nGVncVmZz0H52k4ZYKLBH4t680XDEMkaJ0IPVfrxxmFOF3dT502obwHOVw
-	 d0NvmFvTy0w+yxUlegXAN+ErptI8KbI/5jewSwQ89yoHBamOiNC/CAo4yVO4sj6N5a2u/
-	 iRLXLd3UIsnx69cY0//rm4N6uVmYQ4EF9dk54TPQ+hwzfi99eImoRHSp6vAqq1DDU2A==
+	bh=H0xLIxED1q9EESGiHq4ILDZ7Tp126BGfeZVCbrTk4aA=;
+	b=EzaAqhr9PPAt2TmJb+D04Hit+CuV1YOuTJC64o8JYKnGK9iu/vrFjYs2CqihDyRvWfXE
+	 V8YJ//ipceh5XJ3Lic5PiiYkO1VeYsxGSUYycrxlXiIEHR75WwLHGt66seUzUEiLKET2P
+	 QVf96Tkv9KisR2OJqfZXmYDlDK0PJl4VvJahT/e6EcfITQ/oxnT2qYXvbzEtwHKl2ahT4
+	 MSYe6BU4KUJ8fU1HVojHyzhB4QiQDY71MoHKNCFDTSRBp9P9LmT3Aghs0m1HJhnpKds6P
+	 0A1STQcSWiyiI8etWql01GZpBy5pZ9qGF4KyZN8ZK+Fm+DgUKrO+xCtwZlReaHWZDLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--aaronlewis.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=grKcm7uT;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KEyjVXOA;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD8C606A6B3
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 20:26:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DD8C606A6B3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F32F606A685
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 20:26:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F32F606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aaronlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=grKcm7uT
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57f046962e9so19589b6e.1
-        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 12:26:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KEyjVXOA
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a65fca25so2923580eec.0
+        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 12:26:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797452779; x=1798057579; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797452782; x=1798057582; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=L8idAouEPzqDCgpMgwweTGeyBvguhBJVlliysogR4Ew=;
-        b=grKcm7uTsNyCblSdys4e3JF3OZLOcgO0kAkqKDUtbaIxmxMl+4C9EaGWKLZziH3f6Y
-         RHQlydO+O9VCordMnZtYf4mz4BMnQsrstgwe6NfqPm9AotWA6qpMP9V4xbhUVfCShbj2
-         pz9EgXMe40SZ6srqHa1EvFEyq35OYfhXjxCAU+1rp2Y2hccvPMlAlz3W90sjofoCKEDA
-         N2AczlFQxGt7dv4o3Oqg7qKJFj2GzM/ALY+lglnkr/8p4txO+a5boyKVKdCOkM18p5Sa
-         bn/ZIwH9fC/hPf0MluDYfQ2E6DQA80k+Fys/bgIpIfHfQ9JZh/aF0cZvTh/mFXZpaa6l
-         v8+A==
+        bh=H0xLIxED1q9EESGiHq4ILDZ7Tp126BGfeZVCbrTk4aA=;
+        b=KEyjVXOAZnSFwXWQfg5FWJaNGz8XSAJl4h/zbu62eRLU0FvkMNZi1oDHX/lN4/0unH
+         L6pRyV9tsMZvxvdNGXEmUkn9zgPB463nh1gIkp6bloEmg1R8/uWdvguCqEAzOBxqSqks
+         8GyWmR2I6Zgdvpu7ISUE2V7O3g8ldZe2hMqj9lUm/FcIL9Ex6MiRt118sWzD6n6MVdgu
+         uQZ/12g8pgJmKTRCNBttVjpD3JtnkVTV3Oy5VLTGq82K/ahgQ7LwZIcg0+/BoK4M8Ax6
+         efJeM4qxTchJWKksJiUvOATAtwyVewl/syrvh+tCcEzeiZzY2/BKAtcVY3ydyCwYlmx6
+         Yflg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797452779; x=1798057579;
+        d=1e100.net; s=20260707; t=1797452782; x=1798057582;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=L8idAouEPzqDCgpMgwweTGeyBvguhBJVlliysogR4Ew=;
-        b=hM6U3NwnVQofHa6JkI1N4FWCzL5CXpBaKIm92PXL6Fed1AF+L7c6F16tMGN06HTMXo
-         eyMeYiQq5c7dgCeLGfGajYHg7lNgk6Nzn3nbLTx25GqhtRTNxkOs7HyDxPFG0GnzKFwp
-         8C68IthsYBXhHoorthBfaoGNvhbLZ5BELrJ2NDx71HkpnmwPId1KmrD37Oz2UAYHt/32
-         k5NhoqbGtnQslFk3aomQQTEra1ZKIHlOrJ61MJLTyIOIKBe6YELpV6kh72yHhR7Iz/cA
-         dqr5Ypgb7zBMYfvwRdpHBNGQp2oKPc9ZPBpIoW7jI0+JcDKwCEA9tOOCXMQqXGAA13Kc
-         EpTA==
-X-Forwarded-Encrypted: i=1; AL+hErGDSilWXRlJAr+kmeO0JZIKsxM7bJsO6F/zCVbUD5c/QGu2YWQCOG7JAC13IRpb7pzWvYs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExnL1TTQr77d25h04FOkYwMtVNJvmApBM7lJfniX6i6Ct8oHPK
-	Pwnu2UCZntVs1g8YgSzZLFQsonxncVffFZiCktbH30nYvZFjvIhbv4dZeDVGu2DWrNl6tiRonOQ
-	qSUsr5s8q45VDe8E91xqUlw==
-X-Received: from oij15.prod.google.com ([2002:a05:6808:848f:b0:4f3:6b7c:ed41])
+        bh=H0xLIxED1q9EESGiHq4ILDZ7Tp126BGfeZVCbrTk4aA=;
+        b=PR0j1l5fHHouYBi3iMum3p0eVaCj9tzVDMTnRNrbxzR2h9rasvwchBsDw51O3xL5v0
+         IA27vNdOsrAOzgjU9vj4a0RwMM9EHP9vArC7a6d7eV4sV5luYP8dqymOo4FCG8S710bF
+         SK4iIoLW0rA307ge7co5mHQFAXDoT5L5pZX9F4XCAqz7HIwisAl1sfMZNScAXtiloEzs
+         gQnOlcI7HbsbCHkseAW6mAyPoTdaZm52aT7zpEPprfyYMcF9ayFmVx0BAGo0OrtGIMMr
+         +5MKtELHrAd9S7cpHzKoNAeHbHLSsJ4NdX1+ptiKAKQUwvX1i9chrrwrNwqXMX4DY2yk
+         d7Kg==
+X-Forwarded-Encrypted: i=1; AL+hErE4fYf11qhkXHgzK/uAbAAr/5Rn+Z8eU6OaKKAXL7qjlUkmlISe7/FxjIGCDL1lzM1fKEU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHY4c2y41wsQAx76gj5dW/PqLK6avtWhGxwsSxtw2aKhGfODYSl
+	a59oBF4e/zmF6paMHFAvMDXkRi/M9WI3KHzeW8Pc1iKNuFe6gwrF7xJdrhV14KxDZPQuu047vEf
+	cHUbp3cT3+BG/jGjLQB7kYA==
+X-Received: from dyab17.prod.google.com ([2002:a05:693c:8311:b0:36a:ead:4dcc])
  (user=aaronlewis job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:309a:b0:573:f2e:2bee with SMTP id 5614622812f47-581e571b789mr3672621b6e.37.1797452779009;
- Wed, 16 Dec 2026 12:26:19 -0800 (PST)
-Date: Wed, 16 Dec 2026 20:25:54 +0000
+ 2002:a05:7301:5f09:b0:386:b26b:d67a with SMTP id 5a478bee46e88-38a57668758mr3731410eec.12.1797452781164;
+ Wed, 16 Dec 2026 12:26:21 -0800 (PST)
+Date: Wed, 16 Dec 2026 20:25:55 +0000
 In-Reply-To: <20261216202556.4078576-1-aaronlewis@google.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
@@ -81,297 +81,566 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216202556.4078576-1-aaronlewis@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216202556.4078576-5-aaronlewis@google.com>
-Subject: [PATCH v2 4/5] vfio/type1: Track PFNMAP ranges to fix mixed-mapping
- pin leaks
+Message-ID: <20261216202556.4078576-6-aaronlewis@google.com>
+Subject: [PATCH v2 5/5] vfio: selftests: Add vfio_dma_mapping_devdax_test
 From: Aaron Lewis <aaronlewis@google.com>
 To: alex@shazbot.org, kvm@vger.kernel.org
 Cc: vipinsh@google.com, jgg@nvidia.com, dmatlack@google.com, 
 	Aaron Lewis <aaronlewis@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Tracking GUP vs PFNMAP with per-vfio_dma boolean flags (has_pfnmap and
-has_gup_pinned) still falls back to put_pfn() when a single vfio_dma
-mixes both types, which fails to unpin reserved GUP-pinned pages such as
-device-dax in that mixed mapping.
+Add a new VFIO selftest, vfio_dma_mapping_devdax_test, to verify GUP
+pin/unpin balance and RLIMIT_MEMLOCK (VmLck) accounting for reserved
+GUP-pinned memory (DevDax) on VFIO Type1 IOMMUs (vfio_type1_iommu and
+vfio_type1v2_iommu).
 
-Replace has_pfnmap and has_gup_pinned with an interval tree
-(pfnmap_ranges) on struct vfio_dma that records the IOVA page ranges
-obtained via VM_PFNMAP, and have vfio_unpin_pages_remote() unpin every
-page outside those ranges via put_gup_pfns().
+Include both a pure DevDax mapping test and six mixed-mapping tests
+combining DevDax, /dev/mem (VM_PFNMAP), and anonymous memory within a
+single VFIO_IOMMU_MAP_DMA region across different boundary layouts,
+including physically discontiguous /dev/mem pages to exercise adjacent
+PFNMAP range coalescing and separated /dev/mem pages to exercise
+multi-node range tracking:
 
-PFNMAP runs are added in ascending IOVA order and adjacent runs extend
-the previous node, so the tree stays small (typically one node per BAR)
-and empty for pure GUP-backed mappings. Nodes are allocated with
-GFP_KERNEL_ACCOUNT and freed whenever pins are dropped in
-vfio_unmap_unpin(), vfio_remove_dma(), and vfio_iommu_replay() unwind.
+  - devdax
+  - devdax_then_devmem
+  - devmem_then_devdax
+  - devdax_devmem_anon
+  - devdax_devmem_devdax
+  - devmem_coalesce_then_devdax
+  - devmem_devdax_devmem
 
-With the mixed-mapping fallback gone, drop put_pfn(), which has no
-remaining callers.
+Each test runs three map/unmap cycles and verifies that per-process
+VmLck (/proc/self/status) tracks the expected GUP-pinned bytes and
+returns to baseline after unmap, and that the /proc/vmstat FOLL_PIN
+counters (nr_foll_pin_acquired and nr_foll_pin_released, which track
+long-term GUP pins) each advance by at least the expected number of
+GUP-pinned pages. Because /proc/vmstat is system-wide and concurrent
+activity on the host can add noise, the FOLL_PIN checks assert relative
+lower bounds (>= expected) rather than exact equality.
 
-Fixes: 3565fce3a659 ("mm, x86: get_user_pages() for dax mappings")
-Co-developed-by: Vipin Sharma <vipinsh@google.com>
-Signed-off-by: Vipin Sharma <vipinsh@google.com>
+Configure the DevDax path with VFIO_SELFTESTS_DEVDAX (defaulting to
+/dev/dax0.0) and, for the mixed tests, set VFIO_SELFTESTS_DEVMEM_OFFSET
+to the physical address of at least two reserved pages accessible via
+/dev/mem. Tests skip cleanly when the required backing is unavailable.
+
 Signed-off-by: Aaron Lewis <aaronlewis@google.com>
 ---
- drivers/vfio/vfio_iommu_type1.c | 119 ++++++++++++++++++++------------
- 1 file changed, 76 insertions(+), 43 deletions(-)
+ tools/testing/selftests/vfio/Makefile         |   1 +
+ .../vfio/vfio_dma_mapping_devdax_test.c       | 493 ++++++++++++++++++
+ 2 files changed, 494 insertions(+)
+ create mode 100644 tools/testing/selftests/vfio/vfio_dma_mapping_devdax_test.c
 
-diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_type1.c
-index ba22d5d776f5..7d1c802feb54 100644
---- a/drivers/vfio/vfio_iommu_type1.c
-+++ b/drivers/vfio/vfio_iommu_type1.c
-@@ -25,6 +25,7 @@
- #include <linux/device.h>
- #include <linux/fs.h>
- #include <linux/highmem.h>
-+#include <linux/interval_tree.h>
- #include <linux/iommu.h>
- #include <linux/module.h>
- #include <linux/mm.h>
-@@ -93,10 +94,9 @@ struct vfio_dma {
- 	bool			iommu_mapped;
- 	bool			lock_cap;	/* capable(CAP_IPC_LOCK) */
- 	bool			vaddr_invalid;
--	bool			has_pfnmap;	/* has 1 or more pfnmap pfns */
--	bool			has_gup_pinned;	/* has 1 or more GUP-pinned pfns */
- 	struct task_struct	*task;
- 	struct rb_root		pfn_list;	/* Ex-user pinned pfn list */
-+	struct rb_root_cached	pfnmap_ranges;	/* PFNMAP page ranges */
- 	unsigned long		*bitmap;
- 	struct mm_struct	*mm;
- 	size_t			locked_vm;
-@@ -135,6 +135,7 @@ struct vfio_pfn {
+diff --git a/tools/testing/selftests/vfio/Makefile b/tools/testing/selftests/vfio/Makefile
+index 6484af121bfb..63d7b7d5fafe 100644
+--- a/tools/testing/selftests/vfio/Makefile
++++ b/tools/testing/selftests/vfio/Makefile
+@@ -7,6 +7,7 @@ else
  
- struct vfio_regions {
- 	struct list_head list;
-+	dma_addr_t iova;
- 	phys_addr_t phys;
- 	size_t len;
- };
-@@ -487,17 +488,6 @@ static bool is_invalid_reserved_pfn(unsigned long pfn)
- 	return true;
- }
- 
--static int put_pfn(unsigned long pfn, int prot)
--{
--	if (!is_invalid_reserved_pfn(pfn)) {
--		struct page *page = pfn_to_page(pfn);
--
--		unpin_user_pages_dirty_lock(&page, 1, prot & IOMMU_WRITE);
--		return 1;
--	}
--	return 0;
--}
--
- #define VFIO_BATCH_MAX_CAPACITY (PAGE_SIZE / sizeof(struct page *))
- 
- static void __vfio_batch_init(struct vfio_batch *batch, bool single)
-@@ -704,6 +694,47 @@ static bool vfio_batch_is_pfnmap(const struct vfio_batch *batch)
- 	return batch->size == 0;
- }
- 
+ CFLAGS = $(KHDR_INCLUDES)
+ TEST_GEN_PROGS += vfio_dma_mapping_test
++TEST_GEN_PROGS += vfio_dma_mapping_devdax_test
+ TEST_GEN_PROGS += vfio_dma_mapping_mmio_test
+ TEST_GEN_PROGS += vfio_iommufd_setup_test
+ TEST_GEN_PROGS += vfio_pci_device_test
+diff --git a/tools/testing/selftests/vfio/vfio_dma_mapping_devdax_test.c b/tools/testing/selftests/vfio/vfio_dma_mapping_devdax_test.c
+new file mode 100644
+index 000000000000..c059974d1f66
+--- /dev/null
++++ b/tools/testing/selftests/vfio/vfio_dma_mapping_devdax_test.c
+@@ -0,0 +1,493 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <fcntl.h>
++#include <inttypes.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/mman.h>
++#include <sys/stat.h>
++#include <sys/sysmacros.h>
++#include <unistd.h>
++
++#include <linux/limits.h>
++#include <linux/mman.h>
++#include <linux/sizes.h>
++
++#include <libvfio.h>
++
++#include "kselftest_harness.h"
++
++static const char *device_bdf;
++
++static u64 read_vmlck_kb(void)
++{
++	char line[256];
++	u64 val = 0;
++	FILE *file;
++
++	file = fopen("/proc/self/status", "r");
++	VFIO_ASSERT_NOT_NULL(file, "fopen(/proc/self/status) failed");
++
++	while (fgets(line, sizeof(line), file)) {
++		if (!strncmp(line, "VmLck:", 6)) {
++			int ret = sscanf(line + 6, "%" SCNu64, &val);
++
++			VFIO_ASSERT_EQ(ret, 1);
++			break;
++		}
++	}
++
++	fclose(file);
++	return val;
++}
++
++static bool read_foll_pin_stats(u64 *acquired, u64 *released)
++{
++	bool got_acq = false, got_rel = false;
++	char line[256];
++	FILE *file;
++	int fd;
++
++	fd = open("/proc/sys/vm/stat_refresh", O_WRONLY);
++	if (fd != -1) {
++		if (write(fd, "1\n", 2) < 0)
++			ksft_print_msg("stat_refresh failed: %s\n",
++				       strerror(errno));
++		close(fd);
++	}
++
++	file = fopen("/proc/vmstat", "r");
++	if (!file)
++		return false;
++
++	while (fgets(line, sizeof(line), file)) {
++		if (!strncmp(line, "nr_foll_pin_acquired ", 21)) {
++			if (sscanf(line + 21, "%" SCNu64, acquired) == 1)
++				got_acq = true;
++		} else if (!strncmp(line, "nr_foll_pin_released ", 21)) {
++			if (sscanf(line + 21, "%" SCNu64, released) == 1)
++				got_rel = true;
++		}
++		if (got_acq && got_rel)
++			break;
++	}
++
++	fclose(file);
++	return got_acq && got_rel;
++}
++
++static bool read_sysfs_u64(const char *path, u64 *val)
++{
++	FILE *file;
++	int ret;
++
++	file = fopen(path, "r");
++	if (!file)
++		return false;
++
++	ret = fscanf(file, "%" SCNu64, val);
++	fclose(file);
++	return ret == 1;
++}
++
++static u64 read_devdax_align(int fd)
++{
++	char path[PATH_MAX];
++	u64 align = SZ_2M;
++	struct stat st;
++
++	if (!fstat(fd, &st) && S_ISCHR(st.st_mode)) {
++		snprintf_assert(path, sizeof(path),
++				"/sys/dev/char/%u:%u/align",
++				major(st.st_rdev), minor(st.st_rdev));
++		read_sysfs_u64(path, &align);
++	}
++
++	if (align < (u64)getpagesize())
++		align = getpagesize();
++
++	return align;
++}
++
 +/*
-+ * Pfns from VM_PFNMAP mappings are not pinned and must be skipped on unpin.
-+ * The IOMMU page table can't say how a pfn was obtained, so record the page
-+ * ranges, relative to the start of the vfio_dma, that were PFNMAP.
++ * Verify GUP pinning/unpinning and RLIMIT_MEMLOCK (VmLck) accounting for
++ * reserved GUP-pinned memory (DevDax) alone and mixed with VM_PFNMAP (/dev/mem)
++ * in a single VFIO Type1 DMA mapping.
++ *
++ * Set VFIO_SELFTESTS_DEVDAX to the DevDax device path (default: /dev/dax0.0).
++ * For the mixed-mapping tests, also set VFIO_SELFTESTS_DEVMEM_OFFSET to the
++ * physical address of at least two reserved pages accessible via /dev/mem
++ * (e.g. a memmap=4M$0x340000000 hole).
 + */
-+static int vfio_dma_add_pfnmap(struct vfio_dma *dma, dma_addr_t iova,
-+			       unsigned long npage)
++FIXTURE(vfio_dma_mapping_devdax_test) {
++	struct iommu *iommu;
++	struct vfio_pci_device *device;
++	struct iova_allocator *iova_allocator;
++	int dax_fd;
++	int devmem_fd;
++	u64 dax_align;
++	u64 dax_size;
++	off_t devmem_offset;
++};
++
++FIXTURE_VARIANT(vfio_dma_mapping_devdax_test) {
++	const char *iommu_mode;
++};
++
++FIXTURE_VARIANT_ADD(vfio_dma_mapping_devdax_test, vfio_type1_iommu) {
++	.iommu_mode = MODE_VFIO_TYPE1_IOMMU,
++};
++
++FIXTURE_VARIANT_ADD(vfio_dma_mapping_devdax_test, vfio_type1v2_iommu) {
++	.iommu_mode = MODE_VFIO_TYPE1V2_IOMMU,
++};
++
++FIXTURE_SETUP(vfio_dma_mapping_devdax_test)
 +{
-+	unsigned long start = (iova - dma->iova) >> PAGE_SHIFT;
-+	struct interval_tree_node *node = NULL;
++	const char *dax_path;
 +
-+	/* Runs are added in ascending order, so extend an adjacent one. */
-+	if (start)
-+		node = interval_tree_iter_first(&dma->pfnmap_ranges, start - 1,
-+						start - 1);
-+	if (node) {
-+		interval_tree_remove(node, &dma->pfnmap_ranges);
-+	} else {
-+		node = kzalloc_obj(*node, GFP_KERNEL_ACCOUNT);
-+		if (!node)
-+			return -ENOMEM;
-+		node->start = start;
-+	}
++	self->iommu = NULL;
++	self->device = NULL;
++	self->iova_allocator = NULL;
++	self->dax_fd = -1;
++	self->devmem_fd = -1;
 +
-+	node->last = start + npage - 1;
-+	interval_tree_insert(node, &dma->pfnmap_ranges);
++	SKIP_IF_IOMMU_MODE_UNAVAILABLE(return, variant->iommu_mode);
 +
-+	return 0;
++	dax_path = getenv("VFIO_SELFTESTS_DEVDAX") ?: "/dev/dax0.0";
++	self->dax_fd = open(dax_path, O_RDWR);
++	if (self->dax_fd == -1)
++		SKIP(return, "open(%s) failed: %s (%d)",
++		     dax_path, strerror(errno), errno);
++
++	self->dax_align = read_devdax_align(self->dax_fd);
++	self->dax_size = self->dax_align;
++
++	self->iommu = iommu_init(variant->iommu_mode);
++	self->device = vfio_pci_device_init(device_bdf, self->iommu);
++	self->iova_allocator = iova_allocator_init(self->iommu);
 +}
 +
-+static void vfio_dma_free_pfnmap(struct vfio_dma *dma)
++FIXTURE_TEARDOWN(vfio_dma_mapping_devdax_test)
 +{
-+	struct interval_tree_node *node;
++	if (self->iova_allocator)
++		iova_allocator_cleanup(self->iova_allocator);
++	if (self->device)
++		vfio_pci_device_cleanup(self->device);
++	if (self->iommu)
++		iommu_cleanup(self->iommu);
++	if (self->devmem_fd != -1)
++		close(self->devmem_fd);
++	if (self->dax_fd != -1)
++		close(self->dax_fd);
++}
 +
-+	while ((node = interval_tree_iter_first(&dma->pfnmap_ranges, 0,
-+						ULONG_MAX))) {
-+		interval_tree_remove(node, &dma->pfnmap_ranges);
-+		kfree(node);
++static bool setup_devmem(struct __test_metadata *_metadata,
++			 FIXTURE_DATA(vfio_dma_mapping_devdax_test) *self)
++{
++	const char *env = getenv("VFIO_SELFTESTS_DEVMEM_OFFSET");
++
++	if (!env)
++		SKIP(return false, "VFIO_SELFTESTS_DEVMEM_OFFSET not set");
++	self->devmem_offset = strtoull(env, NULL, 0);
++
++	self->devmem_fd = open("/dev/mem", O_RDWR);
++	if (self->devmem_fd == -1)
++		SKIP(return false, "open(/dev/mem) failed: %s (%d)",
++		     strerror(errno), errno);
++
++	return true;
++}
++
++static void run_devdax_map_unmap(struct __test_metadata *_metadata,
++				 FIXTURE_DATA(vfio_dma_mapping_devdax_test) *self,
++				 void *vaddr, u64 total_size,
++				 u64 expected_gup_bytes)
++{
++	const u64 expected_gup_pages = expected_gup_bytes / getpagesize();
++	struct dma_region region = {
++		.vaddr = vaddr,
++		.iova = iova_allocator_alloc(self->iova_allocator, total_size),
++		.size = total_size,
++	};
++
++	for (int i = 0; i < 3; i++) {
++		u64 acq0 = 0, rel0 = 0, acq1 = 0, rel1 = 0, acq2 = 0, rel2 = 0;
++		u64 vmlck_before, vmlck_mapped, vmlck_after;
++		bool have_vmstat;
++		u64 unmapped;
++		int rc;
++
++		vmlck_before = read_vmlck_kb();
++		have_vmstat = read_foll_pin_stats(&acq0, &rel0);
++
++		iommu_map(self->iommu, &region);
++		vmlck_mapped = read_vmlck_kb();
++		if (have_vmstat)
++			read_foll_pin_stats(&acq1, &rel1);
++
++		ASSERT_EQ(region.iova, to_iova(self->device, region.vaddr));
++
++		rc = __iommu_unmap(self->iommu, &region, &unmapped);
++		ASSERT_EQ(rc, 0);
++		ASSERT_EQ(unmapped, region.size);
++		ASSERT_NE(0, __to_iova(self->device, region.vaddr, NULL));
++
++		vmlck_after = read_vmlck_kb();
++		if (have_vmstat)
++			read_foll_pin_stats(&acq2, &rel2);
++
++		printf("[iter %d] VmLck (kB): before=%" PRIu64 " mapped=%" PRIu64
++		       " after=%" PRIu64 " (expected_delta=%" PRIu64 ")\n",
++		       i, vmlck_before, vmlck_mapped, vmlck_after,
++		       expected_gup_bytes / SZ_1K);
++		if (have_vmstat)
++			printf("[iter %d] foll_pin: acquired=+%" PRIu64
++			       " released=+%" PRIu64 " (expected>=%" PRIu64 ")\n",
++			       i, acq2 - acq0, rel2 - rel0,
++			       expected_gup_pages);
++
++		ASSERT_EQ(vmlck_mapped,
++			  vmlck_before + expected_gup_bytes / SZ_1K);
++		ASSERT_EQ(vmlck_after, vmlck_before);
++		if (have_vmstat) {
++			ASSERT_GE(acq1 - acq0, expected_gup_pages);
++			ASSERT_GE(rel2 - rel0, expected_gup_pages);
++		}
 +	}
 +}
 +
- /*
-  * Attempt to pin pages.  We really don't want to track all the pfns and
-  * the iommu can only map chunks of consecutive pfns anyway, so get the
-@@ -718,6 +749,7 @@ static long vfio_pin_pages_remote(struct vfio_dma *dma, unsigned long vaddr,
- 	long ret, pinned = 0, lock_acct = 0;
- 	bool pfnmap = false;
- 	dma_addr_t iova = vaddr - dma->vaddr + dma->iova;
-+	dma_addr_t iova_start = iova;
- 
- 	/* This code path is only user initiated */
- 	if (!mm)
-@@ -821,6 +853,8 @@ static long vfio_pin_pages_remote(struct vfio_dma *dma, unsigned long vaddr,
- 
- out:
- 	ret = vfio_lock_acct(dma, lock_acct, false);
-+	if (!ret && pfnmap)
-+		ret = vfio_dma_add_pfnmap(dma, iova_start, pinned);
- 
- unpin_out:
- 	if (ret < 0) {
-@@ -831,32 +865,28 @@ static long vfio_pin_pages_remote(struct vfio_dma *dma, unsigned long vaddr,
- 		return ret;
- 	}
- 
--	dma->has_pfnmap |= pfnmap;
--	dma->has_gup_pinned |= !pfnmap;
--
- 	return pinned;
- }
- 
--static void vfio_unpin_pages_remote(struct vfio_dma *dma, unsigned long pfn,
--				    unsigned long npage)
-+static void vfio_unpin_pages_remote(struct vfio_dma *dma, dma_addr_t iova,
-+				    unsigned long pfn, unsigned long npage)
- {
--	if (dma->has_pfnmap) {
--		if (dma->has_gup_pinned) {
--			unsigned long i;
-+	unsigned long first = (iova - dma->iova) >> PAGE_SHIFT;
-+	unsigned long last = first + npage - 1;
-+	unsigned long next = first;
-+	struct interval_tree_node *node;
- 
--			/*
--			 * Because there is no way to tell if this DMA region
--			 * was PFNMAP or GUP-pinned, fall back to the
--			 * heuristic in put_pfn() of skipping invalid and
--			 * reserved pfns, which fails to unpin reserved pages
--			 * that were GUP-pinned.
--			 */
--			for (i = 0; i < npage; i++)
--				put_pfn(pfn++, dma->prot);
--		}
--	} else {
--		put_gup_pfns(pfn, npage, dma->prot);
-+	/* Unpin every page in [first, last] that is not in a PFNMAP range. */
-+	for (node = interval_tree_iter_first(&dma->pfnmap_ranges, first, last);
-+	     node; node = interval_tree_iter_next(node, first, last)) {
-+		if (node->start > next)
-+			put_gup_pfns(pfn + (next - first), node->start - next,
-+				     dma->prot);
-+		next = node->last + 1;
- 	}
++TEST_F(vfio_dma_mapping_devdax_test, devdax)
++{
++	void *vaddr;
 +
-+	if (next <= last)
-+		put_gup_pfns(pfn + (next - first), last - next + 1, dma->prot);
- }
- 
- static int vfio_pin_page_external(struct vfio_dma *dma, unsigned long vaddr,
-@@ -1095,6 +1125,7 @@ static void vfio_sync_unpin(struct vfio_dma *dma, struct vfio_domain *domain,
- 
- 	list_for_each_entry_safe(entry, next, regions, list) {
- 		vfio_unpin_pages_remote(dma,
-+					entry->iova,
- 					entry->phys >> PAGE_SHIFT,
- 					entry->len >> PAGE_SHIFT);
- 		list_del(&entry->list);
-@@ -1130,6 +1161,7 @@ static size_t unmap_unpin_fast(struct vfio_domain *domain,
- 		if (!unmapped) {
- 			kfree(entry);
- 		} else {
-+			entry->iova = iova;
- 			entry->phys = phys;
- 			entry->len  = unmapped;
- 			list_add_tail(&entry->list, unmapped_list);
-@@ -1157,7 +1189,7 @@ static size_t unmap_unpin_slow(struct vfio_domain *domain,
- 	size_t unmapped = iommu_unmap(domain->domain, iova, len);
- 
- 	if (unmapped) {
--		vfio_unpin_pages_remote(dma, phys >> PAGE_SHIFT,
-+		vfio_unpin_pages_remote(dma, iova, phys >> PAGE_SHIFT,
- 					unmapped >> PAGE_SHIFT);
- 		cond_resched();
- 	}
-@@ -1241,14 +1273,14 @@ static void vfio_unmap_unpin(struct vfio_iommu *iommu, struct vfio_dma *dma)
- 		vfio_sync_unpin(dma, domain, &unmapped_region_list,
- 				&iotlb_gather);
- 
--	dma->has_pfnmap = false;
--	dma->has_gup_pinned = false;
-+	vfio_dma_free_pfnmap(dma);
- }
- 
- static void vfio_remove_dma(struct vfio_iommu *iommu, struct vfio_dma *dma)
- {
- 	WARN_ON_ONCE(!RB_EMPTY_ROOT(&dma->pfn_list));
- 	vfio_unmap_unpin(iommu, dma);
-+	vfio_dma_free_pfnmap(dma);
- 	vfio_lock_acct(dma, -(long)dma->locked_vm, true);
- 	vfio_unlink_dma(iommu, dma);
- 	put_task_struct(dma->task);
-@@ -1623,7 +1655,8 @@ static int vfio_pin_map_dma(struct vfio_iommu *iommu, struct vfio_dma *dma,
- 		ret = vfio_iommu_map(iommu, iova + dma->size, pfn, npage,
- 				     dma->prot);
- 		if (ret) {
--			vfio_unpin_pages_remote(dma, pfn, npage);
-+			vfio_unpin_pages_remote(dma, iova + dma->size, pfn,
-+						npage);
- 			vfio_batch_unpin(&batch, dma);
- 			break;
- 		}
-@@ -1796,6 +1829,7 @@ static int vfio_dma_do_map(struct vfio_iommu *iommu,
- 	mmgrab(dma->mm);
- 
- 	dma->pfn_list = RB_ROOT;
-+	dma->pfnmap_ranges = RB_ROOT_CACHED;
- 
- 	/* Insert zero-sized and grow as we map chunks of it */
- 	vfio_link_dma(iommu, dma);
-@@ -1896,9 +1930,9 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
- 					GFP_KERNEL_ACCOUNT);
- 			if (ret) {
- 				if (!dma->iommu_mapped) {
--					vfio_unpin_pages_remote(dma,
--							phys >> PAGE_SHIFT,
--							size >> PAGE_SHIFT);
-+					vfio_unpin_pages_remote(dma, iova,
-+								phys >> PAGE_SHIFT,
-+								size >> PAGE_SHIFT);
- 					vfio_batch_unpin(&batch, dma);
- 				}
- 				goto unwind;
-@@ -1954,15 +1988,14 @@ static int vfio_iommu_replay(struct vfio_iommu *iommu,
- 			if (WARN_ON_ONCE(!unmapped))
- 				break;
- 
--			vfio_unpin_pages_remote(dma, phys >> PAGE_SHIFT,
-+			vfio_unpin_pages_remote(dma, iova, phys >> PAGE_SHIFT,
- 						unmapped >> PAGE_SHIFT);
- 			pos += unmapped;
- 		}
- 
- 		vfio_lock_acct(dma, vfio_dma_ext_locked(dma) -
- 			       (long)dma->locked_vm, true);
--		dma->has_pfnmap = false;
--		dma->has_gup_pinned = false;
-+		vfio_dma_free_pfnmap(dma);
- 	}
- 
- 	vfio_batch_fini(&batch);
++	/* DevDax (reserved GUP-pinned) */
++	vaddr = mmap(NULL, self->dax_size, PROT_READ | PROT_WRITE,
++		     MAP_SYNC | MAP_SHARED_VALIDATE, self->dax_fd, 0);
++	ASSERT_NE(vaddr, MAP_FAILED);
++
++	run_devdax_map_unmap(_metadata, self, vaddr, self->dax_size,
++			     self->dax_size);
++
++	ASSERT_EQ(munmap(vaddr, self->dax_size), 0);
++}
++
++TEST_F(vfio_dma_mapping_devdax_test, devdax_then_devmem)
++{
++	const u64 pg = getpagesize();
++	const u64 total = self->dax_size + pg;
++	char *base;
++	void *p;
++
++	if (!setup_devmem(_metadata, self))
++		return;
++
++	/* Reserve VA range aligned for DevDax at offset 0 */
++	base = mmap_reserve(total, self->dax_align, 0);
++
++	/* DevDax (reserved GUP-pinned) */
++	p = mmap(base, self->dax_size, PROT_READ | PROT_WRITE,
++		 MAP_SYNC | MAP_SHARED_VALIDATE | MAP_FIXED, self->dax_fd, 0);
++	ASSERT_EQ(p, base);
++
++	/* /dev/mem (VM_PFNMAP) following DevDax */
++	p = mmap(base + self->dax_size, pg, PROT_READ | PROT_WRITE,
++		 MAP_SHARED | MAP_FIXED, self->devmem_fd, self->devmem_offset);
++	ASSERT_EQ(p, base + self->dax_size);
++
++	run_devdax_map_unmap(_metadata, self, base, total, self->dax_size);
++
++	ASSERT_EQ(munmap(base, total), 0);
++}
++
++TEST_F(vfio_dma_mapping_devdax_test, devmem_then_devdax)
++{
++	const u64 pg = getpagesize();
++	const u64 total = pg + self->dax_size;
++	const u64 va_off = (self->dax_align - pg) % self->dax_align;
++	char *base;
++	void *p;
++
++	if (!setup_devmem(_metadata, self))
++		return;
++
++	/* Reserve VA range so base + pg is aligned for DevDax */
++	base = mmap_reserve(total, self->dax_align, va_off);
++
++	/* /dev/mem (VM_PFNMAP) at start */
++	p = mmap(base, pg, PROT_READ | PROT_WRITE,
++		 MAP_SHARED | MAP_FIXED, self->devmem_fd, self->devmem_offset);
++	ASSERT_EQ(p, base);
++
++	/* DevDax (reserved GUP-pinned) following /dev/mem */
++	p = mmap(base + pg, self->dax_size, PROT_READ | PROT_WRITE,
++		 MAP_SYNC | MAP_SHARED_VALIDATE | MAP_FIXED, self->dax_fd, 0);
++	ASSERT_EQ(p, base + pg);
++
++	run_devdax_map_unmap(_metadata, self, base, total, self->dax_size);
++
++	ASSERT_EQ(munmap(base, total), 0);
++}
++
++TEST_F(vfio_dma_mapping_devdax_test, devdax_devmem_anon)
++{
++	const u64 pg = getpagesize();
++	const u64 total = self->dax_size + 2 * pg;
++	char *base;
++	void *p;
++
++	if (!setup_devmem(_metadata, self))
++		return;
++
++	/* Reserve VA range aligned for DevDax at offset 0 */
++	base = mmap_reserve(total, self->dax_align, 0);
++
++	/* DevDax (reserved GUP-pinned) */
++	p = mmap(base, self->dax_size, PROT_READ | PROT_WRITE,
++		 MAP_SYNC | MAP_SHARED_VALIDATE | MAP_FIXED, self->dax_fd, 0);
++	ASSERT_EQ(p, base);
++
++	/* /dev/mem (VM_PFNMAP) in the middle */
++	p = mmap(base + self->dax_size, pg, PROT_READ | PROT_WRITE,
++		 MAP_SHARED | MAP_FIXED, self->devmem_fd, self->devmem_offset);
++	ASSERT_EQ(p, base + self->dax_size);
++
++	/* Anonymous RAM (normal GUP-pinned) at end */
++	p = mmap(base + self->dax_size + pg, pg, PROT_READ | PROT_WRITE,
++		 MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);
++	ASSERT_EQ(p, base + self->dax_size + pg);
++
++	run_devdax_map_unmap(_metadata, self, base, total, self->dax_size + pg);
++
++	ASSERT_EQ(munmap(base, total), 0);
++}
++
++TEST_F(vfio_dma_mapping_devdax_test, devdax_devmem_devdax)
++{
++	const u64 pg = getpagesize();
++	const u64 pad = self->dax_align - pg;
++	const u64 total = 2 * self->dax_size + self->dax_align;
++	char *base;
++	void *p;
++
++	if (!setup_devmem(_metadata, self))
++		return;
++
++	if (pad > SZ_64M)
++		SKIP(return, "DevDax alignment (0x%" PRIx64 ") too large for anon pad",
++		     self->dax_align);
++
++	/* Reserve VA range aligned for both DevDax mappings */
++	base = mmap_reserve(total, self->dax_align, 0);
++
++	/* First DevDax (reserved GUP-pinned) */
++	p = mmap(base, self->dax_size, PROT_READ | PROT_WRITE,
++		 MAP_SYNC | MAP_SHARED_VALIDATE | MAP_FIXED, self->dax_fd, 0);
++	ASSERT_EQ(p, base);
++
++	/* /dev/mem (VM_PFNMAP) between the two DevDax chunks */
++	p = mmap(base + self->dax_size, pg, PROT_READ | PROT_WRITE,
++		 MAP_SHARED | MAP_FIXED, self->devmem_fd, self->devmem_offset);
++	ASSERT_EQ(p, base + self->dax_size);
++
++	/* Anonymous padding to align the second DevDax mapping to dax_align */
++	if (pad) {
++		p = mmap(base + self->dax_size + pg, pad,
++			 PROT_READ | PROT_WRITE,
++			 MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0);
++		ASSERT_EQ(p, base + self->dax_size + pg);
++	}
++
++	/* Second DevDax (reserved GUP-pinned) */
++	p = mmap(base + self->dax_size + self->dax_align, self->dax_size,
++		 PROT_READ | PROT_WRITE,
++		 MAP_SYNC | MAP_SHARED_VALIDATE | MAP_FIXED, self->dax_fd, 0);
++	ASSERT_EQ(p, base + self->dax_size + self->dax_align);
++
++	run_devdax_map_unmap(_metadata, self, base, total,
++			     2 * self->dax_size + pad);
++
++	ASSERT_EQ(munmap(base, total), 0);
++}
++
++TEST_F(vfio_dma_mapping_devdax_test, devmem_coalesce_then_devdax)
++{
++	const u64 pg = getpagesize();
++	const u64 total = 2 * pg + self->dax_size;
++	const u64 va_off = (self->dax_align - (2 * pg) % self->dax_align) %
++			   self->dax_align;
++	char *base;
++	void *p;
++
++	if (!setup_devmem(_metadata, self))
++		return;
++
++	/* Reserve VA range so base + 2*pg is aligned for DevDax */
++	base = mmap_reserve(total, self->dax_align, va_off);
++
++	/*
++	 * Map two /dev/mem pages in reverse physical order so they are
++	 * physically discontiguous and force two vfio_pin_pages_remote()
++	 * calls, exercising adjacent PFNMAP range coalescing.
++	 */
++	/* First /dev/mem page (VM_PFNMAP, higher PFN) */
++	p = mmap(base, pg, PROT_READ | PROT_WRITE,
++		 MAP_SHARED | MAP_FIXED, self->devmem_fd,
++		 self->devmem_offset + pg);
++	ASSERT_EQ(p, base);
++
++	/* Second /dev/mem page (VM_PFNMAP, lower PFN) */
++	p = mmap(base + pg, pg, PROT_READ | PROT_WRITE,
++		 MAP_SHARED | MAP_FIXED, self->devmem_fd, self->devmem_offset);
++	ASSERT_EQ(p, base + pg);
++
++	/* DevDax (reserved GUP-pinned) following the coalesced PFNMAP range */
++	p = mmap(base + 2 * pg, self->dax_size, PROT_READ | PROT_WRITE,
++		 MAP_SYNC | MAP_SHARED_VALIDATE | MAP_FIXED, self->dax_fd, 0);
++	ASSERT_EQ(p, base + 2 * pg);
++
++	run_devdax_map_unmap(_metadata, self, base, total, self->dax_size);
++
++	ASSERT_EQ(munmap(base, total), 0);
++}
++
++TEST_F(vfio_dma_mapping_devdax_test, devmem_devdax_devmem)
++{
++	const u64 pg = getpagesize();
++	const u64 total = 2 * pg + self->dax_size;
++	const u64 va_off = (self->dax_align - pg) % self->dax_align;
++	char *base;
++	void *p;
++
++	if (!setup_devmem(_metadata, self))
++		return;
++
++	/* Reserve VA range so base + pg is aligned for DevDax */
++	base = mmap_reserve(total, self->dax_align, va_off);
++
++	/* First /dev/mem (VM_PFNMAP) at start */
++	p = mmap(base, pg, PROT_READ | PROT_WRITE,
++		 MAP_SHARED | MAP_FIXED, self->devmem_fd, self->devmem_offset);
++	ASSERT_EQ(p, base);
++
++	/* DevDax (reserved GUP-pinned) in the middle */
++	p = mmap(base + pg, self->dax_size, PROT_READ | PROT_WRITE,
++		 MAP_SYNC | MAP_SHARED_VALIDATE | MAP_FIXED, self->dax_fd, 0);
++	ASSERT_EQ(p, base + pg);
++
++	/* Second /dev/mem (VM_PFNMAP) at end, separate from the first */
++	p = mmap(base + pg + self->dax_size, pg, PROT_READ | PROT_WRITE,
++		 MAP_SHARED | MAP_FIXED, self->devmem_fd,
++		 self->devmem_offset + pg);
++	ASSERT_EQ(p, base + pg + self->dax_size);
++
++	run_devdax_map_unmap(_metadata, self, base, total, self->dax_size);
++
++	ASSERT_EQ(munmap(base, total), 0);
++}
++
++int main(int argc, char *argv[])
++{
++	device_bdf = vfio_selftests_get_bdf(&argc, argv);
++	return test_harness_run(argc, argv);
++}
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
