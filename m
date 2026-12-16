@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461560;
-	b=vR1xDpjDHk1jmtsveI9PwC4vTPGfE1bmM4i+xUEvPm1QdUDn098d4adD6SN1YezMQSF7
-	 LO6r+Pu4f3UphAIADwbeZcIBsyjye2kxDzUIGH9Fg2N3qdk+g92ZGdMAQ3g19gBwclwMD
-	 ry6MXMXVcqjg5+EhNm5JuyPq5+NZ2gtS28J5pY/dxDJR1ncWHlkPdTKQLyG/bADq5F15g
-	 ldmHKsBu+7e86QHcdWXV7+KUsSi6MUY79MERO4lWeVcdwFKKQ8dMyrsXObDBj4BtbEJj+
-	 RVbYSwo8SBKVpXwARdJ+DoDf3X4HT1zgtglRZCasIzK5F0m58hPonK3TK8TFAoTCnIA==
+	t=1797462152;
+	b=C9K6nbI8LiCkRbGvEBTX9nqF8zV3axq8a8Zh9VQU7aEQf9UJp/21Wld55bs6Ihibn2hy
+	 1i07iqm98D4UaGRlWJ+Uj03CLV6B5+2wshIjqJQGHkaGMx7iU0rsYpe2u3hc6dE8PwU4p
+	 EDfkprlnNWwSo73OcOVmiLfj4fXCpcnLzeuv9YeE5frWkgZDaypL4MNXhcImaxL3D/lgV
+	 vTC3mvRk6NZgUaFhOG7D/3F+IxA4ed1rDfvVqHSz8Ol5OcpTSAaNuNQLxSiVQbX3XEZwm
+	 znpDm47fAa94kzOSN44sIKXcZBeaiOsFDjc8zSRwbA7jVvbZvJy2KOOATXvB7EZkVYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=uhzht3EkbOch2C5w76H4wur3uouXd2sl9TpEYvGLnEo=;
-	b=qzviD2y7aOWiagzgKoytBX9dXpIy8KyZpvrncU+wpdXUa2SUHCeicXs35TUyAXbh2Roh
-	 5hJ3KNfXeGJy/aV5jDnnflb2/m4aNyNOHSXJS9u55tn5pl8PdI6UcT03C0S438aS2ytkr
-	 AzklVajpZEGQxOh4eLWG4HA/D472HRBUssPA6sO4hvxBtITIg2Ue6jZwCXneGBT1jG+6m
-	 9QxSvA2Ee6Q8Tmt7IdI6qRZ4aQgumokdn1fMGnFSG6+mi3/j9WCjWeW2ZNGIsy7dMnjVE
-	 5WNFEWia5n6K9ay6o2LRA1dYXUomwNHpX/4kwCBET9eQDuGFQMjCUKf1u0jL6IlBUKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462152;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ThJBaOyNUosvT1MdcTZtEU70rXK6t+PX2Vb2JuiH3po=;
+	b=Vdu/MLHR/cjKKNYsWH2Ynd8U/3kjMcGgHHOari2VKH4wb4rNiy/oSJNyZiu87cXx+GfM
+	 TLZw/rmPdRw8DVITcgdDC3p/JtYTaC0WNZiPhvu+J9rk1cFwkoGTFkqFzi/KfK9QD36uW
+	 CVmIDzU6Mf4s/qT3V89MO0v5tvC9TpEjr5GKg+r7DM4Z+GRZOEI43ykikA4YrSxGt4dJ3
+	 1xrtmFEufZXXt98RU642H3/JRcgNAfjLI3KD5y2slP+ulSGL+JMT4hDvLjteOpkKkZWPT
+	 1pEy8OlmXqODV+MkCrbea5KZNSftrThVsVQfH5mu26NFz1XTLc4XLdmqPnF9YKIoU/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--avagin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L1CzHAG2;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52509606A339
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 22:52:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52509606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--avagin.bounces.google.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SIAL9VQN;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 068E9606A324
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 23:02:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 068E9606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L1CzHAG2
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-57489477aabso146370b6e.1
-        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 14:52:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797461558; x=1798066358; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uhzht3EkbOch2C5w76H4wur3uouXd2sl9TpEYvGLnEo=;
-        b=L1CzHAG2ZOThEK6qX+HUFg5ALoASu96/JjVQiJpbp1y8U1NzJCMG2gg72+n/75HS31
-         U3vc5tUyBXGuAssQ3140fA4Lm1W6+YhIETa0kf8/PMMCMHcJWs+hdkpxdVjiwsW5qz7a
-         2lRi+AisxJF9IqJya3Q5kdFdKxznp7WBrHYQ5PYeKobkgPvlbOS855ESutTk4fVu7qoS
-         XEcN4x2o04+pV47ZG/h73ZXMSUc1OuOEXgr7Lv/5RVZuHCggdAegqFkLr2rA4GvIE7bJ
-         i42TNWoHNED+BI7D6jBHq/p9p+tweggS+JF8hUsYjCSh6p6tH5yzATcgq1L4VC2qOadf
-         W85Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797461558; x=1798066358;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uhzht3EkbOch2C5w76H4wur3uouXd2sl9TpEYvGLnEo=;
-        b=GpyfxdRmfZgrgniBYhoc6u9kgwHCOjZk5FIbR5fSgnyEV7qgG1GGO9ghZnsEkFt/qf
-         JEuVJgnz87DiW/vGeRC709/jM4GJ+kZVwfmAmVf1y89SieAzYs8tYvO0laPXkdDFpxHV
-         O4VxoONn7JxT2JCJQADnwyCSeQ+FmuPk/5gtexRYm9pdXrGl7lACHaSPrf4+YX2p9iQ2
-         Ano6N19isgj1L7pfXeuPHt5jC9iVyugCE2wRhTIV8+yODBcaljkiCbW1YVtdCjB+bHgW
-         01P3lLv1KHH5oi0CI6do3Zk8B+68pcw/YGzry6r/YYMcHO6WG7D2+gqhVSAdA/TN0IgZ
-         3YXg==
-X-Forwarded-Encrypted: i=1; AL+hErFHuqCv65UsNWFYATDnkg+Zsu5ZcJnzhCwZku5b+dwU5C6snTzKodRQlGOi2r7XqaNk4hk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7cN1i2WdID2jAwv3+t98iPUbVV2V8dydL3n94Kmb11XbwvVvU
-	swE3M+o0v1dCE+DcM2q0FFJy8UU6naRYZG414U1aE3ztZiXlzlx6fdslAUtRXJpwvLXiWKx8hn5
-	QiCTQIw==
-X-Received: from ilbej12-n2.prod.google.com ([2002:a05:6e02:4e0c:20b0:54f:e34c:ecb])
- (user=avagin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4f4e:b0:55c:856:8216
- with SMTP id 5614622812f47-582426743e4mr2947871b6e.37.1797461558101; Wed, 16
- Dec 2026 14:52:38 -0800 (PST)
-Date: Wed, 16 Dec 2026 22:52:16 +0000
-In-Reply-To: <cover.1797456751.git.avagin@google.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SIAL9VQN
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 908A81476;
+	Wed, 16 Dec 2026 15:02:28 -0800 (PST)
+Received: from [10.57.34.6] (unknown [10.57.34.6])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4A1E93F628;
+	Wed, 16 Dec 2026 15:02:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797462151; bh=/4X5njS3Z8B48uPaQ6netgSwlotc4G486+eaaZPlvfM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=SIAL9VQNNlih7CgiUEa7dhifsxML4hJSKq0JKyXDaVohZqY0noVA27LxxAFLelgI+
+	 7fvmh3d4zG66Zdd+2VsU8FHZMFLOf4aYY0mwzIPGNkLt5QV3PRTpIoYA4wKBei9VeA
+	 C73zaVrQ/rv5BpNW9wpIXSrXxH2dxnYwrusc5X8k=
+Message-ID: <3257b71c-c435-46f7-9c9c-0362b57400aa@arm.com>
+Date: Wed, 16 Dec 2026 23:02:28 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -78,293 +52,140 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1797456751.git.avagin@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216225235.1537849-3-avagin@google.com>
-Subject: [PATCH 3/3] KVM: selftests: Add test for failed kvm_gfn_to_hva_cache_init()
-From: Andrei Vagin <avagin@google.com>
-To: Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>
-Cc: loongarch@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, Andrei Vagin <avagin@google.com>, Jim Mattson <jmattson@google.com>, 
-	Yosry Ahmed <yosryahmed@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs
+Content-Language: en-GB
+To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
+ kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-8-steven.price@arm.com>
+ <sashiko-outbox-273494@kernel.org>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <sashiko-outbox-273494@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Add a KVM x86 selftest verifying that a failed
-kvm_gfn_to_hva_cache_init() leaves an already-initialized
-gfn_to_hva_cache intact:
+On 16/12/2026 16:39, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] KVM: arm64: realm_destroy_rtt_level() assumes shared RTT entries
+>    are non-live
+> --
+> 
+> commit 364f6a46ccdfa11c9d53bfa856e79c4295d42234
+> Author: Steven Price <steven.price@arm.com>
+> 
+> KVM: arm64: CCA: Destroy RTTs
+> 
+> This patch unmaps a Realm's protected stage-2 IPA range during teardown and
+> walks the Realm Translation Tables to destroy non-root RTTs before destroying
+> the Realm Descriptor.
+> 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index f9daec04ab1e5..dd518aed5cd06 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+> 
+> [ ... ]
+> 
+>> @@ -147,6 +171,115 @@ static int realm_create_rtt_levels(struct realm *realm, unsigned long ipa,
+>>   	return ret;
+>>   }
+>>   
+>> +static int realm_destroy_rtt_level(struct realm *realm, int level,
+>> +				   unsigned long start, unsigned long end)
+> 
+> [ ... ]
+> 
+>> +		case RMI_ERROR_RTT: {
+>> +			int err_level = RMI_RESULT_DATA_LEVEL(ret);
+>> +
+>> +			if (next_addr > addr) {
+>> +				/* Missing RTT, skip */
+>> +				break;
+>> +			}
+>> +			if (err_level < level &&
+>> +			    !kvm_realm_is_private_address(realm, addr)) {
+>> +				/* A shared block has no child RTT to destroy. */
+>> +				next_addr = ALIGN(addr + 1,
+>> +						  kvm_granule_size(err_level));
+>> +				break;
+>> +			}
+>> +			/*
+>> +			 * We destroy the RTT range for the full IPA space,
+>> +			 * after protected mappings are unmapped. A block mapping
+>> +			 * in the protected IPA space is unexpected here.
+>> +			 */
+>> +			if (WARN_ON(err_level != level))
+>> +				return -EBUSY;
+>> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
+>> +				return -EBUSY;
+>> +
+>> +			/*
+>> +			 * The table has active entries in it, recurse deeper
+>> +			 * and destroy the RTTs.
+>> +			 */
+>> +			next_addr = ALIGN(addr + 1, map_size);
+>> +			ret = realm_destroy_rtt_level(realm, level + 1, addr,
+>> +						      next_addr);
+>> +			if (ret)
+>> +				return ret;
+>> +			/*
+>> +			 * Now that the child RTTs are destroyed, retry at this
+>> +			 * level.
+>> +			 */
+>> +			next_addr = addr;
+>> +			break;
+>> +		}
+> 
+> [Severity: Low]
+> Does the RMI specification consider unprotected (shared) RTT entries to be
+> live for SMC_RMI_RTT_DESTROY?  This rests on an RMI architecture detail that
+> could not be confirmed from the kernel source.
 
-- gfn_to_hva_cache.vapic: verifies that after a valid
-  KVM_SET_VAPIC_ADDR and a subsequent failed KVM_SET_VAPIC_ADDR with an
-  unbacked GPA, both sync_to_vapic() and sync_from_vapic() continue to
-  work against the original VAPIC page.
-- gfn_to_hva_cache.vmx_link_ptr: verifies that after launching L2 with
-  a valid VMCS_LINK_POINTER and failing a resume with an unbacked
-  VMCS_LINK_POINTER (ENTRY_FAIL_VMCS_LINK_PTR), restoring the original
-  VMCS_LINK_POINTER succeeds instead of failing due to a corrupted
-  shadow_vmcs12_cache.
+No. This is caleld out in the RMM spec clearly: (RMM-v2.0-beta4)
 
-Signed-off-by: Andrei Vagin <avagin@google.com>
----
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- tools/testing/selftests/kvm/include/x86/vmx.h |   7 +
- .../selftests/kvm/x86/gfn_to_hva_cache_test.c | 217 ++++++++++++++++++
- 3 files changed, 225 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/x86/gfn_to_hva_cache_test.c
+D-YPSLW :
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 283c59d7649c..49c17c3fa618 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -83,6 +83,7 @@ TEST_GEN_PROGS_x86 += x86/evmcs_smm_controls_test
- TEST_GEN_PROGS_x86 += x86/exit_on_emulation_failure_test
- TEST_GEN_PROGS_x86 += x86/fastops_test
- TEST_GEN_PROGS_x86 += x86/fix_hypercall_test
-+TEST_GEN_PROGS_x86 += x86/gfn_to_hva_cache_test
- TEST_GEN_PROGS_x86 += x86/hwcr_msr_test
- TEST_GEN_PROGS_x86 += x86/hyperv_clock
- TEST_GEN_PROGS_x86 += x86/hyperv_cpuid
-diff --git a/tools/testing/selftests/kvm/include/x86/vmx.h b/tools/testing/selftests/kvm/include/x86/vmx.h
-index 8fd97434eee5..ff2c7e7312d0 100644
---- a/tools/testing/selftests/kvm/include/x86/vmx.h
-+++ b/tools/testing/selftests/kvm/include/x86/vmx.h
-@@ -101,6 +101,13 @@
- 
- #define EXIT_REASON_FAILED_VMENTRY	0x80000000
- 
-+enum vm_entry_failure_code {
-+	ENTRY_FAIL_DEFAULT		= 0,
-+	ENTRY_FAIL_PDPTE		= 2,
-+	ENTRY_FAIL_NMI			= 3,
-+	ENTRY_FAIL_VMCS_LINK_PTR	= 4,
-+};
-+
- enum vmcs_field {
- 	VIRTUAL_PROCESSOR_ID		= 0x00000000,
- 	POSTED_INTR_NV			= 0x00000002,
-diff --git a/tools/testing/selftests/kvm/x86/gfn_to_hva_cache_test.c b/tools/testing/selftests/kvm/x86/gfn_to_hva_cache_test.c
-new file mode 100644
-index 000000000000..81aa6477ae55
---- /dev/null
-+++ b/tools/testing/selftests/kvm/x86/gfn_to_hva_cache_test.c
-@@ -0,0 +1,217 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2026, Google LLC.
-+ *
-+ * Verify that a failed kvm_gfn_to_hva_cache_init() leaves the previously
-+ * initialized cache intact.
-+ */
-+#include <errno.h>
-+#include <linux/kvm.h>
-+
-+#include "apic.h"
-+#include "kvm_test_harness.h"
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "test_util.h"
-+#include "vmx.h"
-+
-+#define VAPIC_TPR_INITIAL	0x50
-+#define VAPIC_TPR_UPDATED	0x60
-+#define VAPIC_TPR_FROM_GUEST	0x80
-+
-+static void vapic_guest_code(u32 *vapic_gva)
-+{
-+	cli();
-+	xapic_enable();
-+	GUEST_SYNC(1);
-+
-+	/* Verify initial sync_to_vapic() populated the guest VAPIC word. */
-+	GUEST_ASSERT_EQ(READ_ONCE(*vapic_gva), VAPIC_TPR_INITIAL);
-+	GUEST_SYNC(2);
-+
-+	/*
-+	 * After a failed KVM_SET_VAPIC_ADDR, the old vapic_cache must still
-+	 * work in both directions (sync_to_vapic and sync_from_vapic).
-+	 */
-+	GUEST_ASSERT_EQ(READ_ONCE(*vapic_gva), VAPIC_TPR_UPDATED);
-+	WRITE_ONCE(*vapic_gva, VAPIC_TPR_FROM_GUEST);
-+	GUEST_DONE();
-+}
-+
-+static void vcpu_set_lapic_tpr(struct kvm_vcpu *vcpu, u32 tpr)
-+{
-+	struct kvm_lapic_state lapic;
-+
-+	vcpu_ioctl(vcpu, KVM_GET_LAPIC, &lapic);
-+	*((u32 *)&lapic.regs[APIC_TASKPRI]) = tpr;
-+	vcpu_ioctl(vcpu, KVM_SET_LAPIC, &lapic);
-+}
-+
-+static u32 vcpu_get_lapic_tpr(struct kvm_vcpu *vcpu)
-+{
-+	struct kvm_lapic_state lapic;
-+
-+	vcpu_ioctl(vcpu, KVM_GET_LAPIC, &lapic);
-+	return *((u32 *)&lapic.regs[APIC_TASKPRI]);
-+}
-+
-+static void run_until_sync(struct kvm_vcpu *vcpu, uint64_t expected_stage)
-+{
-+	struct ucall uc;
-+
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
-+
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+	case UCALL_SYNC:
-+		TEST_ASSERT_EQ(uc.args[1], expected_stage);
-+		return;
-+	default:
-+		TEST_FAIL("Unexpected ucall %lu (expected UCALL_SYNC %lu)",
-+			  uc.cmd, expected_stage);
-+	}
-+}
-+
-+static void run_until_done(struct kvm_vcpu *vcpu)
-+{
-+	struct ucall uc;
-+
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
-+
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+	case UCALL_DONE:
-+		return;
-+	default:
-+		TEST_FAIL("Unexpected ucall %lu (expected UCALL_DONE)", uc.cmd);
-+	}
-+}
-+
-+static void l2_vmx_guest_code(void)
-+{
-+	vmcall();
-+	vmcall();
-+}
-+
-+static void l1_vmx_guest_code(struct vmx_pages *vmx_pages, gpa_t unbacked_gpa)
-+{
-+	prepare_for_vmx_operation(vmx_pages);
-+	load_vmcs(vmx_pages);
-+	prepare_vmcs(vmx_pages, l2_vmx_guest_code);
-+
-+	/*
-+	 * load_vmcs() marks shadow_vmcs as a shadow VMCS (bit 31), which is
-+	 * only accepted when SECONDARY_EXEC_SHADOW_VMCS is enabled. Clear
-+	 * bit 31 so shadow_vmcs_gpa is a valid VMCS link pointer on any VMX
-+	 * host regardless of shadow VMCS support.
-+	 */
-+	*(u32 *)vmx_pages->shadow_vmcs = vmcs_revision();
-+	vmwrite(VMCS_LINK_POINTER, vmx_pages->shadow_vmcs_gpa);
-+
-+	/* Populate shadow_vmcs12_cache with the valid VMCS link pointer. */
-+	vmlaunch();
-+	GUEST_ASSERT_EQ(vmread(VM_EXIT_REASON), EXIT_REASON_VMCALL);
-+	vmwrite(GUEST_RIP, vmread(GUEST_RIP) + vmread(VM_EXIT_INSTRUCTION_LEN));
-+
-+	/*
-+	 * Try to resume L2 with an unbacked VMCS link pointer. This fails
-+	 * kvm_gfn_to_hva_cache_init() in nested_vmx_check_vmcs_link_ptr().
-+	 */
-+	vmwrite(VMCS_LINK_POINTER, unbacked_gpa);
-+	vmresume();
-+	GUEST_ASSERT_EQ(vmread(VM_EXIT_REASON),
-+			EXIT_REASON_FAILED_VMENTRY | EXIT_REASON_INVALID_STATE);
-+	GUEST_ASSERT_EQ(vmread(EXIT_QUALIFICATION), ENTRY_FAIL_VMCS_LINK_PTR);
-+
-+	/*
-+	 * Restore the original valid VMCS link pointer. Because ghc->gpa
-+	 * still equals shadow_vmcs_gpa, nested_vmx_check_vmcs_link_ptr() will
-+	 * skip re-init and fail if the failed init corrupted the cache.
-+	 */
-+	vmwrite(VMCS_LINK_POINTER, vmx_pages->shadow_vmcs_gpa);
-+	vmresume();
-+	GUEST_ASSERT_EQ(vmread(VM_EXIT_REASON), EXIT_REASON_VMCALL);
-+
-+	GUEST_DONE();
-+}
-+
-+KVM_ONE_VCPU_TEST_SUITE(gfn_to_hva_cache);
-+
-+TEST_F(gfn_to_hva_cache, vapic)
-+{
-+	struct kvm_vcpu *vcpu = self->vcpu;
-+	struct kvm_vm *vm = vcpu->vm;
-+	struct kvm_vapic_addr va = {};
-+	gva_t vapic_gva;
-+	gpa_t unbacked_gpa;
-+	u32 *vapic_hva;
-+	int ret;
-+
-+	if (!kvm_has_cap(KVM_CAP_VAPIC))
-+		SKIP(return, "KVM_CAP_VAPIC not supported");
-+
-+	vcpu_arch_set_entry_point(vcpu, vapic_guest_code);
-+	virt_pg_map(vm, APIC_DEFAULT_GPA, APIC_DEFAULT_GPA);
-+
-+	vapic_gva = vm_alloc_page(vm);
-+	vapic_hva = addr_gva2hva(vm, vapic_gva);
-+	*vapic_hva = 0;
-+
-+	unbacked_gpa = (vm->max_gfn - 1) << vm->page_shift;
-+	vcpu_args_set(vcpu, 1, vapic_gva);
-+
-+	/* Let the guest enable xAPIC so kvm_lapic_enabled() is true. */
-+	run_until_sync(vcpu, 1);
-+
-+	va.vapic_addr = addr_gva2gpa(vm, vapic_gva);
-+	vcpu_ioctl(vcpu, KVM_SET_VAPIC_ADDR, &va);
-+	vcpu_set_lapic_tpr(vcpu, VAPIC_TPR_INITIAL);
-+
-+	/* Baseline: verify VAPIC sync works before the failed re-init. */
-+	run_until_sync(vcpu, 2);
-+
-+	/* Attempt to re-init vapic_cache with an unbacked GPA; must fail. */
-+	va.vapic_addr = unbacked_gpa;
-+	ret = __vcpu_ioctl(vcpu, KVM_SET_VAPIC_ADDR, &va);
-+	TEST_ASSERT(ret == -1 && errno == EINVAL,
-+		    "KVM_SET_VAPIC_ADDR with unbacked GPA returned %d (errno %d)",
-+		    ret, errno);
-+
-+	/*
-+	 * Clear the guest word, change TPR, and re-enter the guest. If the
-+	 * failed re-init corrupted vapic_cache, sync_to_vapic() will fail and
-+	 * the guest will still observe 0 instead of VAPIC_TPR_UPDATED.
-+	 */
-+	*vapic_hva = 0;
-+	vcpu_set_lapic_tpr(vcpu, VAPIC_TPR_UPDATED);
-+	run_until_done(vcpu);
-+
-+	TEST_ASSERT_EQ(vcpu_get_lapic_tpr(vcpu), VAPIC_TPR_FROM_GUEST);
-+}
-+
-+TEST_F(gfn_to_hva_cache, vmx_link_ptr)
-+{
-+	struct kvm_vcpu *vcpu = self->vcpu;
-+	struct kvm_vm *vm = vcpu->vm;
-+	gva_t vmx_pages_gva;
-+	gpa_t unbacked_gpa;
-+
-+	if (!kvm_cpu_has(X86_FEATURE_VMX))
-+		SKIP(return, "VMX not supported");
-+
-+	vcpu_arch_set_entry_point(vcpu, l1_vmx_guest_code);
-+	vcpu_alloc_vmx(vm, &vmx_pages_gva);
-+	unbacked_gpa = (vm->max_gfn - 1) << vm->page_shift;
-+	vcpu_args_set(vcpu, 2, vmx_pages_gva, unbacked_gpa);
-+
-+	run_until_done(vcpu);
-+}
-+
-+int main(int argc, char *argv[])
-+{
-+	return test_harness_run(argc, argv);
-+}
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+An RTT is live if, for any of its entries, the RTTE state is any of the 
+following:
+• RTTE_DATA
+• RTTE_NARCH_DEV
+• RTTE_TABLE
+• VSMMU
+
+Further it calls out the case you are looking for :
+
+MXJNY  Note that an RTT can be non-live, even if one of its entries is 
+live. This would be the case for example if the RTT
+corresponds to an Unprotected IPA range and the state of one of its 
+entries is RTTE_MAPPED_NS.
+
+
+> 
+> The kernel-doc for rmi_rtt_destroy() in include/linux/arm-rmi-cmds.h states
+> that no entry may be in ASSIGNED or TABLE state without distinguishing
+> protected from unprotected entries, while kvm_realm_unmap_stage2_all() only
+
+ASSIGNED stands for protected entries, unprotected entries are 
+ASSIGNED_NS state.
+
+
+> unmaps KVM_FILTER_PRIVATE.
+> 
+
+
+Suzuki
+
+> If the RMM does treat shared entries as live, closing a Realm VM with a
+> shared block mapping below KVM_PGTABLE_LAST_LEVEL causes the level + 1 call
+> to skip the block and return 0, after which the parent sets next_addr = addr
+> and spins forever while holding kvm->arch.config_lock.
+> 
+> For a shared page mapping at KVM_PGTABLE_LAST_LEVEL, realm_destroy_rtt_level()
+> would instead hit WARN_ON(level == KVM_PGTABLE_LAST_LEVEL) and return -EBUSY,
+> aborting teardown and leaking the remaining RTTs and root RTT pages.
+> 
 
