@@ -1,63 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442235;
-	b=dy4o2zeAPTt6fbgfbbz3PnjOPpzzG8u/TkmN+fTu5D+hFK/UBjGKh/nKMwBll+Uq8VUx
-	 f0mFMw2hOZEGbksAieupibSzxFFeRNhARwwbtMJpCbzmsx1hDSIv+g+9/HC9c/FVgsXcn
-	 OkrcwILob1IvsDUQ3CNWusoUkNV/UcicbX8ChMPBQX41aRmzxVzH5kT86K2B55X7uZBHa
-	 cfPGsiG8FarQHBkRIniXU2LDXh1JSMsHrHW2VTpWpldZHRep0EMX31/puc5y1s3x3JYlh
-	 VkrdS+f00q4OJPRdCBQDmMFMyhLA9e2J0P6uCm8b97phvq08u29GmNUfILywbKcNkkw==
+	t=1797445690;
+	b=HtjaMZDO+cziDGIdx2kHgL67gfx6AHSpfVqdSNRaDHRT3QAK2/mFvsXrpupwnQXwzTIa
+	 nxZSfkzGVb6nHm652jEqkIj1UOUFUjP1MoxCWBEWHaTLmdmuvHFaduGD3xdtlM5xaoA7N
+	 37Ey7kw6S3u+N8kRCHPA1bF6wQx8gYyn9LEDljkgOVpR9BR/FFLc50BQa6pRHRt2+BmlT
+	 uCMLaIOI9CNKWjfsQvWCyGStwK7jLfsN1LWlN8c/TmYhRJjan/+6fsWnpDuQ/GPx51+wI
+	 fqRzI/TURksbqvUyH7c4/Ungfo22vA7DNVs0bCRl/rf8F+K0d8oxi/9EifDZrW5bdlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442235;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IqcrCqbcd2RatJSnyXJpJICbzqiocfQ8VXZTHWWIgy8=;
-	b=L/+M10PZG/XwhudgHn3o7WZO0jYgFeVx6zsF3y5xgPLIUPvtqbjRdeZO+oOj9XuRw1yl
-	 a4unnW0amEu4JTnNtC6ZQwm829QyvNH8J1LPH6Z2TP1wD9da3r8IgtpeOXITnF7p/3nlJ
-	 QejpE9MRYgeGst+vaNoipeKVQycog1s4O/Zs5V19Y7YhMDojm97WRyTiOoigxSOfYfaMU
-	 seqoJ0EoxO5Zax5my+kw8F2mpzYzv5R+PxgO5OIiA+VvgjvSxXPIcnzNBxHlkSxQ+U+if
-	 PcZrW66PsPQgFBkzA8T4TXTbyjsigQelyK2rjobsNKfYYNT6FQmMQOOej8WfIwmmAYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445690;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JUfIUh3iB/oZsdy3x6k454H6mjLk2WLIu0YNYi2uJoo=;
+	b=Y4oW23sKfqYrPyef44A22gg6FqFHCY5kEI70IlOuMmKE5JMuclypZUOA68Gi6yRv2ktR
+	 J1L51Ls5QNvPpG+6f4qbWuOj20IzvV/uXDqmmrNdxAFA9ta65dM6HettEiB19rIL0E3bq
+	 9m6GIM7d5TPLQF9IWB6ZxWfhicgvMgfunJVIsgxjm7ptcoPw3BkPB8vBCMcXpFhjGPCLx
+	 6Ka+/IHTASFv9CpamB8f1LY6A29nbfq28MGR4yx2gz6MrqBfM2b7wd1fuhorcwWQSjZwV
+	 s1OVQPCi7dwlBX3C14HbBBqh2VeFV6FazVniqd/t33SzI9izyruC5v82BYfjpsJnnrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+HcFitW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KOOsm26s;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A80B1606A321;
-	Wed, 16 Dec 2026 17:30:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9382C606A322;
+	Wed, 16 Dec 2026 18:28:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9382C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+HcFitW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BAD91F00936;
-	Wed, 16 Dec 2026 17:30:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797442235;
-	bh=IqcrCqbcd2RatJSnyXJpJICbzqiocfQ8VXZTHWWIgy8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K+HcFitWkYwhNJvHGP2iimyynoSU8aBCJrmpqsN5er6L8kTFHOPKgqudb6brmLIc8
-	 3ZqwyW9f4qDm3AEN/hNl6jms2luXSnpT2snDOfgrztDVUgdbJEgFZTNtA1MgJcqdG2
-	 D4ZZ8QMU30eKduHYBPeKvUJ0rnpd4A4vfd9iZDeL7bbdDSPlaWt/0JRiDbAbHcN7nC
-	 GfQqm8CGvUvvtHe+3LsNgc6SPrejs/r5ozqVQv1e2SzeTOR1+wgXKwqiHrtT+l+0jL
-	 ZdiLamv9nJS8pqGEv75wyi1eJBRSLFdWoSYcmC7Nv4EbqPxRxV5KsIGPUfeQlalnVq
-	 V5ggUYZrbSzDA==
-Date: Wed, 16 Dec 2026 11:30:31 -0600
-From: "Serge Hallyn (AMD)" <sergeh@kernel.org>
-To: Kim Phillips <kim.phillips@amd.com>
-Cc: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Nikunj A Dadhania <nikunj@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Michael Roth <michael.roth@amd.com>,
-	Borislav Petkov <borislav.petkov@amd.com>,
-	Borislav Petkov <bp@alien8.de>, Naveen Rao <naveen.rao@amd.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, tglx@kernel.org,
-	mingo@redhat.com, ardb@kernel.org, hpa@zytor.com,
-	linux-kernel@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
-	Nathan Fontenot <nathan.fontenot@amd.com>
-Subject: Re: [PATCH v3 0/3] x86/sev: Make guest termination reasons
- identifiable
-Message-ID: <ayLKt3BCita0Lb6F@shallyn-amd>
-References: <20261215234207.841214-1-kim.phillips@amd.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KOOsm26s
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797445690; x=1828981690;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=JUfIUh3iB/oZsdy3x6k454H6mjLk2WLIu0YNYi2uJoo=;
+  b=KOOsm26sYimnEhbx87bzuc4Ma8vYc2XtU7EQCZOVyuk+3LhA6bSB3sgJ
+   KTBgvbZXjaDjg9ZJfmz561u0L4xhfGv9OHQgY0OSNXZD1CBFioisctdG5
+   T1ru2YBtoSZkjRcM8W6mMFJ8D+3TE0dRkOHEt2x8m91+5HhwExT5RXwMG
+   Y/80SneLY6ypgoDLqq06Vw73Kjk6wTYg8624gADwtTAJTwvoIYXOSBaYH
+   YyZ9uoVWMpxOkFxm0f1Nj0bXjs9BAH+T7M/90vOv4SSyEM3HSSTi/AxSx
+   h04mwpbah0JXJIWWSU6v4+crZ2goLXLa5/y+d7YJxAEJ39Dv+dU11/xRc
+   A==;
+X-CSE-ConnectionGUID: xbCP6y8yRjSY060xNqpgpg==
+X-CSE-MsgGUID: FA1gQujyT2GoajyVT7ZKqQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6678496"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6678496"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:28:10 -0800
+X-CSE-ConnectionGUID: YEk1wKfNREy1RrtTnzvlRQ==
+X-CSE-MsgGUID: wYaxRSTMTqKRS9F3tM080g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17383847"
+Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:28:06 -0800
+Message-ID: <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
+Date: Wed, 16 Dec 2026 10:28:03 -0800
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -67,142 +73,107 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215234207.841214-1-kim.phillips@amd.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
+To: Sean Christopherson <seanjc@google.com>,
+ David Woodhouse <dwmw2@infradead.org>
+Cc: Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Ajay Kaher <ajay.kaher@broadcom.com>,
+ Alexey Makhalov <alexey.makhalov@broadcom.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>,
+ Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
+ <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+ Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
+ <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ Thomas Gleixner <tglx@linutronix.de>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <aqLv9GwBNymyHs8q@google.com>
+ <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
+ <auuJjiowddGlysWI@google.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <auuJjiowddGlysWI@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 05:42:04PM -0600, Kim Phillips wrote:
-> When an SEV-ES/SNP guest dies early, the only thing that reliably escapes
-> the guest is the GHCB MSR termination request: a 4-bit reason set and an
-> 8-bit reason code written to the GHCB MSR before the final VMGEXIT. There
-> is no console, no dmesg and no crash dump to fall back on - in a hosted
-> environment the guest owner often has nothing but that one code to work
-> with.
-> 
-> Today a large fraction of the termination sites in the guest-side SEV code
-> collapse onto a handful of values that say almost nothing about what went
-> wrong:
-> 
->  - Seven sites terminate with the generic (SEV_TERM_SET_GEN,
->    GHCB_SEV_ES_GEN_REQ) pair. A #VC the decompressor could not handle, a
->    #VC the 32-bit boot path could not handle, a #VC the running kernel
->    could not handle, a GHCB that could not be set up, and a GHCB protocol
->    negotiation that failed are all reported identically.
-> 
->  - do_vc_no_ghcb() and startup32_vc_handler(), the MSR-protocol #VC
->    handlers used before a GHCB exists, funnel every one of their failure
->    paths through a single label, so a CPUID table lookup failure, a failed
->    hypervisor CPUID fallback and a hypervisor lying about SEV being active
->    are indistinguishable.
-> 
->  - Both find_cc_blob() implementations report GHCB_SNP_UNSUPPORTED when
->    the Confidential Computing blob they found has a bad header magic. That
->    code otherwise means "the hypervisor does not support SNP", so a
->    firmware or bootloader bug inside the guest's own boot chain looks
->    exactly like an unsupported host - and points debugging at the wrong
->    party.
-> 
-> The cost of fixing this is low: the Linux-specific reason set
-> (SEV_TERM_SET_LINUX) exists precisely so the guest can report codes of its
-> own choosing, and the existing GHCB_TERM_* codes already follow this
-> pattern for more recently added features such as Secure TSC, SVSM and
-> Secure AVIC. These patches extend that convention to the older, more
-> generic sites, except where reason set 0 already names the failure.
-> 
-> Patch 1 replaces the seven generic callsites. Six of them move to new
-> Linux-specific codes: GHCB_TERM_VC_FAIL and GHCB_TERM_GHCB_SETUP. The five
-> #VC handling failures deliberately share one code, as they are the same
-> failure class observed at different stages of boot. The seventh, the
-> protocol negotiation failure in setup_ghcb(), moves to the architectural
-> (SEV_TERM_SET_GEN, GHCB_SEV_ES_PROT_UNSUPPORTED) pair instead - reason set
-> 0 already names this failure, sev_enable() in the decompressor reports
-> that pair for a failure of the very same sev_es_negotiate_protocol()
-> helper, and a VMM can decode it without knowing Linux's private reason
-> set.
-> 
-> Patch 2 splits the failure paths of do_vc_no_ghcb() and its 32-bit
-> counterpart startup32_vc_handler(), reusing the existing GHCB_TERM_CPUID
-> and GHCB_TERM_CPUID_HV codes - no new codes needed. The checks that reject
-> the #VC before any CPUID work is attempted keep reporting
-> GHCB_TERM_VC_FAIL.
-> 
-> Patch 3 adds GHCB_TERM_CC_BLOB for the invalid-blob-magic checks, leaving
-> the sites that genuinely mean "hypervisor does not support SNP",
-> including the CC-blob/SNP-enablement discrepancy check in sme_enable(),
-> on GHCB_SNP_UNSUPPORTED.
-> 
-> There is no functional change for a healthy guest: every modified site
-> already terminated the guest unconditionally, and only the reported reason
-> changes. Hypervisors that decode termination requests will see new codes
-> in the Linux reason set; that set is explicitly reserved for exactly this,
-> so no hypervisor can have been relying on the old values to mean anything
-> specific. The one site that stays in reason set 0 moves from the
-> catch-all GHCB_SEV_ES_GEN_REQ to GHCB_SEV_ES_PROT_UNSUPPORTED, which is
-> the architecturally defined code for that failure.
-> 
-> Changes since v2 [2]:
-> 
->  - Convert startup32_vc_handler() in mem_encrypt.S, the #VC handler
->    installed by startup_32() on the 32-bit boot path, which was missed in
->    v1 and v2. It writes the termination request to the GHCB MSR by hand
->    and so was still reporting the generic pair via a bare 0x100. Patch 1
->    moves it to GHCB_TERM_VC_FAIL and patch 2 gives it the same CPUID
->    split as do_vc_no_ghcb(): GHCB_TERM_CPUID_HV for a failed
->    sev_es_req_cpuid(), GHCB_TERM_CPUID for the two SEV sanity checks.
-> 
->    The reason codes are spelled out as literals there, with a comment
->    naming the macros they are built from: asm/sev-common.h declares C
->    types and cannot be included from assembly. This matches the file's
->    existing practice of hardcoding SVM_EXIT_CPUID as 0x72. Shout if you
->    would rather see sev-common.h made assembly-safe instead.
+On 11/4/26 11:37, Sean Christopherson wrote:
+> Note, this also provides meaningful hardening for SNP and TDX.  /me stares intently
+> in the direction of Dave and Boris.
 
-That seems better, and then you could also fix up the existing hardcoded
-numbers.
+We've got to find a way to do this that doesn't involve applying 51
+patches to tip in one go. Keep me honest here, but I _suspect_ you've
+never pulled 51 of someone else's patches into your tree at once,
+either. I'm a bit surprised you'd expect tip to do that.
 
->  - Patch 2: rather than v2's second fail_cpuid label and an open-coded
->    sev_es_terminate() call in the middle of do_vc_no_ghcb(), track the
->    reason in a local variable so the function keeps a single termination
->    point.
-> 
->  - The generic-site count in patch 1's commit message goes from six to
->    seven and the #VC failure count from four to five accordingly.
-> 
-> Changes since v1 [1]:
-> 
->  - Patch 1: drop the new GHCB_TERM_NEGOTIATE code. The protocol
->    negotiation failure in setup_ghcb() now reports the architectural
->    (SEV_TERM_SET_GEN, GHCB_SEV_ES_PROT_UNSUPPORTED) pair, which already
->    names that failure in reason set 0 and is what sev_enable() in the
->    decompressor reports for a failure of the same helper. The series now
->    adds three new Linux-specific codes instead of four.
-> 
->  - Rebased onto current master, which gained GHCB_TERM_VC_NO_GHCB (13) in
->    commit a7505e93b280 ("x86/sev: Handle DR7 accesses in the #VC handler
->    after GHCB teardown"). The new codes are renumbered accordingly:
->    GHCB_TERM_VC_FAIL is 14, GHCB_TERM_GHCB_SETUP is 15 and
->    GHCB_TERM_CC_BLOB is 16. GHCB_TERM_VC_NO_GHCB names the narrower case
->    of a #VC arriving with no GHCB available and an exit code that cannot
->    be handled in that state; that site keeps its own code and is left
->    alone, and patch 1's commit message now says so explicitly.
-> 
-> [1] https://lore.kernel.org/all/20261117223257.748178-1-kim.phillips@amd.com/
-> [2] https://lore.kernel.org/kvm/20261211184243.149740-1-kim.phillips@amd.com/
-> 
-> Kim Phillips (3):
->   x86/sev: Report distinct termination reasons for generic requests
->   x86/sev: Report distinct termination reasons in do_vc_no_ghcb()
->   x86/sev: Distinguish CC-blob failures from generic SNP-unsupported
-> 
->  arch/x86/boot/compressed/mem_encrypt.S   | 34 ++++++++++++++++++------
->  arch/x86/boot/compressed/sev-handle-vc.c |  4 +--
->  arch/x86/boot/compressed/sev.c           |  2 +-
->  arch/x86/boot/startup/sev-shared.c       | 13 ++++++---
->  arch/x86/boot/startup/sev-startup.c      |  2 +-
->  arch/x86/coco/sev/core.c                 |  2 +-
->  arch/x86/coco/sev/vc-handle.c            |  4 +--
->  arch/x86/include/asm/sev-common.h        |  3 +++
->  8 files changed, 46 insertions(+), 18 deletions(-)
-> 
-> -- 
-> 2.43.0
-> 
+That said, there does appear to be some good material here, including
+some no-brainers, like 02/51 and 05/51.
+
+I'm not sure why it takes ~51 patches to get TDX/SEV guests to ignore a
+potentially bogus host PV clock. Timekeeping also isn't my strong suit.
+
+So, how about this: As long as somebody who knows their stuff in this
+area, like:
+
+	TIMEKEEPING, CLOCKSOURCE CORE, NTP, ALARMTIMER
+	M:      John Stultz <jstultz@google.com>
+	M:      Thomas Gleixner <tglx@kernel.org>
+
+gives a broad thumbs up on this (not a detailed review), we can start
+peeling off the cleanups or other independent, reviewed pieces of this.
