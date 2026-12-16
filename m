@@ -1,104 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437160;
-	b=HYT4lR4X1Pno0BkojyVgArhWaSO5OpvWCrvsjFbHgEJRaIYt+n/3opzM1t93bst7d/Ka
-	 eoqFgD17MRexu709SnAWSXlKTqhDNI+pCBa6afxPDXuzylMli+RsSpa57Yo1fwatEVoBw
-	 sP+zZGRGL7pbWGUwiJqrqtzX13iWVXNk59QFwiXB9PAFX3dwKGTaJLSbSQGBZyW1TgJ95
-	 QhB3sZ6+ccCVCUa0k5Dqr21Ac/4a+kncPMtHAQf9oQDJ8BOHP57tFXujbiRy/yP45zWNC
-	 UL39tYVtdKhJ7hMmIjRDV5aZ4J7w98Dz3h1Jppj2egb6rdpgn9Zp5p63i+qkdGKkr3g==
+	t=1797437882;
+	b=vixjgVXnb0seZupwvIFg9vgyrLy/rE6RZuybD6RyUlVRKge+S91FcjhIk6lUiPfBsR2o
+	 IAB3GUP3wBLZ6NwiYPHF+9dBWegX0B56FS+bKditzAG+1pBfnQLPkbUeiyQ47p6fbHda9
+	 IMlL4MuXv3e/P2oQF5ZJKG2X43X2oDcIY0/NgCcfai/eM/smD+1v0yJNRccgLtctOREU4
+	 c4rruFrvAwK6L7BbgNaWllo14IDkhYCxHnyNBxGcF6WozNMQknF3eegITkVOm78X7o3G3
+	 c01mnzM5MCSY8BRlPTaYpmNIyam/BGZ4qOdga67f0pZNrnbO0SCwkO2vvGtmEZDVgCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437160;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Dj8kcccyAyrC3jmQPBRVH/b6MxyG6yvdt2SAzVRN/8A=;
-	b=0IHUADsGledn0oWffJGLxfDPc6w2u0hi2+HdaOejsdyuxF5X8CoKvMeUqWsFyjY3QJdk
-	 7jjLpOjI5GH+04UT5qMUAXpR2q4BEdCueqCIiTX0k/EZW5wW/wrbzS4MlnNMn/nRyxMyr
-	 4CZPBNmbMSTWjHgujjr5udvRTCHQ7Sg9rJmzamyj2C805bxPIkcYSZUVQLAnydb/cO4/g
-	 fhsb08TDDqy9A4vz6RdL+LzcAwi9DaxKMcUcSWu840Uxf1zh5vcE38nJ3ajNc/JxvCfMj
-	 3jk7YxUgSCMrW3ikcqsYVSfXeGxG3V0VeUWXzw1sa4m9+nxtzIwjcwXUc/uaVzlHA0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437882;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DA9u143UlB0+etyLmdPQ0dmi5WJTiEMIGWDZ8Etx6sM=;
+	b=noENH2CKczwEgKQ94luJJ5X0ILcjCFvDGmE27PgFvqkEinGE3ZoFftpgWSC+K1B8jg5r
+	 Muo4KrjBrJ/VWz64BtNddPRJDhsOnbNcs00457UrVonzy77c1w4FNWZ8Sl3XslJVH3dUl
+	 Em8a+kv0MDBZY+pNYfFKQ0iMy7LZMTSM7pNeimHQbyJlk+nHzlPfo8dwyIuwQiI5WeSn7
+	 btOqxgWjrXXtk6QPp9jn56CRcXgOJIu+pa4svyDxluujYkVTxHUJMLqItJLGCpQl7joLG
+	 /MEQ0uwipioHQNz7lo1Wjg6vVtGgG+Zb0j0KBp5Jocru9H8pXZkUDnN7f/NzdfiMAGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ufo6gFbF;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5CF606A32C
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 16:06:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E5CF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kRjPDw27;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2C35606A324;
+	Wed, 16 Dec 2026 16:18:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C35606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ufo6gFbF
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so2066532c88.0
-        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 08:06:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797437160; x=1798041960; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Dj8kcccyAyrC3jmQPBRVH/b6MxyG6yvdt2SAzVRN/8A=;
-        b=ufo6gFbFb3qV68Amidju1v3LSHGJrgv57zaTN9ssiUegvAnleFDj3UROFosLvfWoEA
-         jMj05b7wq3Fa8oUy7/fL0sVARaEVxwS0YlyxvYu8GrEeP/IrcTE+IGHeHEZpdQr4yYfv
-         cHWJGu35xwdbModO/EWT8iDUJ6qDLJj2Q4QzdpPvX+cnKKR7wt0VzRyxEeMGwr7gD6Uz
-         RZeQ615rKxU/Lzhnow1++meCyqr562g6jbOu2FLtnj1H/zrsfnkRSr+JmBDhWFZjoD19
-         LHuNAESUOYegR5JlI3BoU9edp2ZFoju4dVe/aFW/PeoIpRAgGvdTYn4vWIMBIL8EdezD
-         WxOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797437160; x=1798041960;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Dj8kcccyAyrC3jmQPBRVH/b6MxyG6yvdt2SAzVRN/8A=;
-        b=lCMSEwfmW2lqIabe10M0HY39hWFnrQFsQXNH/VyylkNW/etxqo0oohd75MYQ67nuvs
-         AMckEeMsZvqM7hmv9wa3uzNO5dllRLcYNtEM+ZSbVhEKypkKbMrSFYxs1kWInTvhvbFb
-         WsWmBjvr5/tJYoZIswT2hgrK11lrysXtjuJH0/Hb4vI9SAbkdhFHKmN0VI4RafdwsXho
-         tuVZiyP1nZJCGyenErJlOfdXMUs0z8CBiBv1DC0i97B5QhwHL5FCUvHviF6vNBLJXaP8
-         +VTwK+0PJsGwaVs/3DVGQj4aaeEIUzUMxNCatvrsOLhwXbUw6jbGdSUe5LVy4mRhj0Mp
-         KdtQ==
-X-Forwarded-Encrypted: i=1; AL+hErEiaFXAnptICROLivow+p/KNN4PpXVDmBzv0JK0RokEaF+RfTYzLWZ/En89iHOnBz2mffg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFz8kI/yzgcPl4Oo7koBWlz6I7sgTwMT0HNECgCEG0ikkiDhC0b
-	FSAp+n2vpdEfDjDeWQ8/7JUft9M37LJaEAQ2BKx47NoOmCB2bpZdpMNb
-X-Gm-Gg: AZFdTZe33eyZ1v2LNXwWS/RLhm69hL1NYgr0RMlK7WutouaVlB4nCXAbusiXcRbXn/I
-	FvdMarsg4TtL8PDvVXA/L4klh4TcZxHgolreWgR0YSteHWKW/uOPk6XododBbx0yRvjAjAm22mo
-	aCtPbshRWTZxkSPyrwiq8TArS+dunlzZGwkIFBLfwcOtzmlYNUZK2b5iLEvI97/XoyTJYZs3VAI
-	LdLELxHHHzWd9jfnk0jstuTtLr/oJp+okGt4vIrp6pWtWLJi0dP8Slm6QRKNdlzN5J5Vk6yl+/T
-	IxZRtBd8PteDcHgE3+BjHCULQIuCKGUQFXXyhsSaS15VeJbFrBPoQE31MRPcyoKpVqjdJkFdyXG
-	udndJPmSKmj0qMq9ReSjH4MjQ2KyvdyTGSCeQPukX/o+6gKnSRmuaarKSnKuZ7tCG/nuffL3A77
-	OKiYzexvR8jJodstdlV1tktBX6VWC7bXrH0HA/sJn12aPkWTttRhTIw8XUlEK0N8GmeESwGjoKY
-	Kwq912NzJmyFXkpClf6M+kesBowLjMCkz9OQ3vVJtHde2BA3xHp5s3UbYHiaIRXFpmdgIsIkLKA
-	yF06fd5QcPbwcX6FtLp7xyuTrUH6DwE6Ti65EBjNt9nn/35XgcEvkESaRnaiCR3bJkEOp+5unlv
-	9KxxjYvGy47YLTtekHrVMzCqdc/iNMY9J9N0=
-X-Received: by 2002:a05:7022:b14b:20b0:1b6:2c3a:ad13 with SMTP id a92af1059eb24-1b858f4cedfmr3142152c88.12.1797437159590;
-        Wed, 16 Dec 2026 08:05:59 -0800 (PST)
-Received: from localhost.localdomain (host86.190-225-170.telecom.net.ar. [190.225.170.86])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a9f3sm11572203c88.2.2026.12.16.08.05.56
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 08:05:59 -0800 (PST)
-From: Paulneja <paulnejaoff@gmail.com>
-To: mst@redhat.com,
-	jasowangio@gmail.com,
-	michael.christie@oracle.com,
-	mkp@kernel.org
-Cc: pbonzini@redhat.com,
-	stefanha@redhat.com,
-	eperezma@redhat.com,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	Paulneja <paulnejaoff@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] scsi: target: reject malformed passthrough protection scatterlists
-Date: Wed, 16 Dec 2026 13:05:33 -0300
-Message-ID: <20261216160533.26497-3-paulnejaoff@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216160533.26497-1-paulnejaoff@gmail.com>
-References: <20261216160533.26497-1-paulnejaoff@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kRjPDw27
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2CC84143D;
+	Wed, 16 Dec 2026 08:17:58 -0800 (PST)
+Received: from e122027.arm.com (unknown [10.57.33.226])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D6CA73F628;
+	Wed, 16 Dec 2026 08:17:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797437880; bh=jv9t7DezIsTt1RbEvIpe3bbo+NDXDdZZ8VmqTVlvEzs=;
+	h=From:To:Cc:Subject:Date:From;
+	b=kRjPDw27+s4J9OeH171GNGB5faJ0vqXhrffW2hNxH+FzNXBLU78AiEzrx/puNXCku
+	 wbMjeVo8SHt3qNxFuZ184OsWXXlL69gMBJVzpVnX2CDIHHPvYEaUHh3z20NBrf7uoI
+	 YdfxTzL1HG6s6CWcFwBc9SIA9vpbX5uZzSCsxgAk=
+From: Steven Price <steven.price@arm.com>
+To: kvm@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Cc: Steven Price <steven.price@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	James Morse <james.morse@arm.com>,
+	Oliver Upton <oliver.upton@linux.dev>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Joey Gouly <joey.gouly@arm.com>,
+	Alexandru Elisei <alexandru.elisei@arm.com>,
+	Christoffer Dall <christoffer.dall@arm.com>,
+	Fuad Tabba <tabba@google.com>,
+	linux-coco@lists.linux.dev,
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+	Gavin Shan <gshan@redhat.com>,
+	Shanker Donthineni <sdonthineni@nvidia.com>,
+	Alper Gun <alpergun@google.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Emi Kisanuki <fj0570is@fujitsu.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	WeiLin.Chang@arm.com,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Kohei Enju <enju.kohei@fujitsu.com>
+Subject: [PATCH v8 00/12] KVM: arm64: CCA: Prepare Realm memory management
+Date: Wed, 16 Dec 2026 16:17:34 +0000
+Message-ID: <20261216161749.161009-1-steven.price@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -110,78 +84,159 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-target_submit_prep() takes the protection scatterlist from the fabric
-without checking it. sbc_dif_generate() and sbc_dif_verify() walk it in
-tuples of 8 bytes and assume each entry holds whole tuples, and iblock
-expects one tuple per protected block and silently builds a short
-integrity payload otherwise. A fabric that forwards untrusted PI
-buffers, like vhost-scsi, can make the target core touch memory past the
-end of a scatterlist entry.
+This series adds the memory management plumbing for CCA, building on the
+basic RMM support [1]. Thanks to everyone who reviewed and tested the
+earlier versions. Because of the changes to the teardown paths I
+haven't kept the Tested-by tags and I'd appreciate it if you could double
+check everything still works.
 
-Once the CDB is parsed and cmd->prot_length is known, reject protection
-scatterlists that split a tuple across entries or are shorter than
-cmd->prot_length.
+The first patch is new and rejects unexpected stage-2 access-flag faults
+for both pKVM and CCA Realms. The remaining patches introduce internal
+Realm VM state, prepare Realm stage-2 setup and teardown, and provide
+RTT mapping and invalidation helpers.  Realm memslots are restricted to
+the lower half of the IPA space because the protected and shared halves
+alias each other. The final patch connects the helpers to KVM's stage-2
+MMU operations.
 
-Found with the help of an LLM. Reproduced, and the fix tested, under
-QEMU/KVM with KASAN. Details are in the cover letter.
+This is the memory management portion of the larger Realm host series.
+Realm descriptor creation, REC entry and exit, activation, and the new
+uAPI follow in the integration stack. This series alone does not enable
+Realm creation.
 
-Fixes: def2b339b422 ("target: Add protection SGLs to target_submit_cmd_map_sgls")
-Cc: stable@vger.kernel.org
-Signed-off-by: Paulneja <paulnejaoff@gmail.com>
----
-v2: No changes.
+The integration branch [2] includes Realm creation, REC entry and exit,
+and the remaining host support on top of this series. The MM branch [3]
+contains just this series.
 
- drivers/target/target_core_transport.c | 33 ++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+Changes since v7:
+- Split the protected-VM access-flag fault check into a preparatory patch
+  so it covers both pKVM and Realms before Realm MMU operations are added.
+- Move the DYING state transition into stage-2 teardown and unmap the
+  protected IPA half even after failed activation leaves a Realm DEAD.
+- Yield during the RTT teardown walk, and keep root RTT pages counted as
+  secondary page tables when they must remain pinned after an error.
+- Define the protected-IPA helper in the RTT teardown patch, before its
+  first use, so that intermediate patch builds.
+- Pin granules when RTT cleanup undelegation fails and RMM progress is
+  unknown. Limit runtime fault cleanup to granules actually reached by
+  delegation, and assert the stage-2 write lock is held there.
 
-diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
-index 4629c9343b..42c9a79c2f 100644
---- a/drivers/target/target_core_transport.c
-+++ b/drivers/target/target_core_transport.c
-@@ -1772,6 +1772,35 @@ int target_init_cmd(struct se_cmd *se_cmd, struct se_session *se_sess,
- }
- EXPORT_SYMBOL_GPL(target_init_cmd);
- 
-+/*
-+ * sbc_dif_*() and the backends handle PI one tuple at a time. Check that a
-+ * protection scatterlist from the fabric holds whole tuples and covers
-+ * every protected block.
-+ */
-+static sense_reason_t
-+target_check_prot_sgl(struct se_cmd *cmd, struct scatterlist *sgl,
-+		      u32 sgl_count)
-+{
-+	u32 tuple_size = cmd->se_dev->prot_length;
-+	struct scatterlist *sg;
-+	u64 len = 0;
-+	unsigned int i;
-+
-+	if (cmd->prot_type == TARGET_DIF_TYPE0_PROT || !tuple_size)
-+		return 0;
-+
-+	for_each_sg(sgl, sg, sgl_count, i) {
-+		if (sg->length % tuple_size)
-+			return TCM_INVALID_CDB_FIELD;
-+		len += sg->length;
-+	}
-+
-+	if (len < cmd->prot_length)
-+		return TCM_INVALID_CDB_FIELD;
-+
-+	return 0;
-+}
-+
- /**
-  * target_submit_prep - prepare cmd for submission
-  * @se_cmd: command descriptor to prep
-@@ -1819,6 +1848,10 @@ int target_submit_prep(struct se_cmd *se_cmd, unsigned char *cdb,
- 	 * if present.
- 	 */
- 	if (sgl_prot_count) {
-+		rc = target_check_prot_sgl(se_cmd, sgl_prot, sgl_prot_count);
-+		if (rc)
-+			goto generic_fail;
-+
- 		se_cmd->t_prot_sg = sgl_prot;
- 		se_cmd->t_prot_nents = sgl_prot_count;
- 		se_cmd->se_cmd_flags |= SCF_PASSTHROUGH_PROT_SG_TO_MEM_NOALLOC;
+Changes since v6:
+- Clarify which Realm lifecycle states are internal to KVM.
+- Account the SRO allocation to the VM. Improve private invalidation's
+  cache top-up retry and continue after an undelegation error.
+- Serialize final Realm teardown with configuration changes. Correct
+  the RTT walk at the end of a partial range, and retain references
+  to root RTT pages that may remain delegated on teardown failure.
+- Retry mapping an already delegated page instead of assuming another
+  vCPU installed its mapping. Pin remaining pages when failed
+  undelegation leaves progress unknown.
+- Warn and reject unexpected Realm access-flag faults.
+- Add Reviewed-by tags from Jonathan Cameron, Kohei Enju, Suzuki K
+  Poulose and Fuad Tabba.
+
+Changes since v5:
+- Drop the guest_memfd mmap patch altogether.
+- Move RTT teardown after the RTT mapping and invalidation helpers.
+  Private invalidation can top up its local cache after dropping
+  mmu_lock, then restart the RTT walk. Shared invalidation retains
+  atomic splits and its block-unmap fallback.
+- Move protected VM fault lock, cache, pre-fault and stage-2 debugfs
+  decisions into a separate VM flavour patch. The Realm fault and
+  stage-2 operations patches now focus on Realm-specific behaviour.
+- Add Reviewed-by tags from Suzuki K Poulose and Fuad Tabba.
+
+Changes since v4:
+- Permit private-only guest_memfd backing by dropping the arm64 memslot
+  check that previously required mmap-capable guest_memfd.
+- Restrict Realm memslots to the protected IPA half and advertise Realm
+  private-memory support in separate patches. Remove the early
+  post-creation Realm memslot change restriction; faults validate the
+  guest_memfd state when mappings are made.
+- Unmap only private mappings during Realm teardown. Drop RTT folding
+  during unmap; shared invalidation uses atomic splits and unmaps the
+  enclosing block if a split cannot be allocated.
+- Preserve completed RMI mappings on partial failure or interruption,
+  and account for partially mapped writable backing memory.
+- Skip stage-2 debugfs dumps for Realms because the host cannot read
+  their RTTs.
+
+Changes since v3:
+- Keep pKVM-specific protected VM handling in the nVHE path and move
+  stage-2 destruction dispatch before basic Realm infrastructure.
+- Derive the Realm RTT start level from VTCR, matching KVM's minimum
+  two-level stage-2 layout for narrow IPAs on 64K-page hosts.
+- Split Realm guest_memfd and userspace-backed faults into dedicated
+  paths, leaving the native fault handlers unchanged.
+- Unmap earlier shared mappings when a later RMI map call fails.
+- Clarify the early memslot validation rationale and the arm64-wide
+  effect of in-place guest_memfd conversion.
+
+Changes since v2:
+- Move RMM mode reservation and RMI availability and feature checks to
+  the integration stack.
+- Require mmap-capable guest_memfd backing for all arm64 VMs and route
+  all guest_memfd faults through gmem_abort().
+- Store the Realm Descriptor physical address from initial Realm setup,
+  and improve SRO cleanup and RTT teardown error handling.
+- Use a local MMU cache for RTT invalidation, handle failed splits, and
+  validate returned RTT levels.
+- Bound protected RMI mapping calls to the encoded range and tighten
+  RTT creation, retry, and error handling.
+- Split common stage-2 destruction dispatch into its own patch before
+  registering the Realm stage-2 MMU operations.
+
+Changes since v1:
+- Add a guest_memfd prerequisite patch that checks whether the backing
+  file supports mmap when preparing an arm64 memslot.
+- Combine the RMI availability and feature checks into one patch, and
+  move Realm vCPU feature restrictions to the integration stack.
+- Correct Realm IPA sizing and RTT teardown, including teardown before
+  activation, RTT accounting, and handling of missing or folded RTTs.
+- Rework RTT mapping to respect IPA and physical alignment, handle
+  partial RMI progress, and retry interrupted operations.
+- Preserve private mappings when a Realm guest_memfd memslot deletion is
+  rejected, and tighten Realm fault handling and stage-2 destruction.
+
+[1] https://lore.kernel.org/all/20261007073537.2454351-1-suzuki.poulose@arm.com/
+[2] https://gitlab.arm.com/linux-arm/linux-cca
+    branch: cca-host-mm/v8/integration
+[3] https://gitlab.arm.com/linux-arm/linux-cca
+    branch: cca-host-mm/v8/mm
+
+Steven Price (8):
+  KVM: arm64: Reject stage-2 access flag faults for protected VMs
+  KVM: arm64: Dispatch stage-2 destruction by VM flavor
+  KVM: arm64: CCA: Add basic infrastructure for creating a realm
+  KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
+  KVM: arm64: CCA: Destroy RTTs
+  KVM: arm64: CCA: Advertise private memory support for Realms
+  KVM: arm64: Select protected VM behaviour by VM flavour
+  KVM: arm64: CCA: Support runtime faulting of memory
+
+Suzuki K Poulose (4):
+  KVM: arm64: CCA: Introduce Realms
+  KVM: arm64: Pass range filter to stage2_unmap_range
+  KVM: arm64: CCA: Restrict Realm memslots to the lower IPA half
+  KVM: arm64: CCA: Add Realm stage-2 MMU operations
+
+ arch/arm64/include/asm/kvm_emulate.h |  29 +
+ arch/arm64/include/asm/kvm_host.h    |  27 +-
+ arch/arm64/include/asm/kvm_mmu.h     |   4 +-
+ arch/arm64/include/asm/kvm_rmi.h     | 107 ++++
+ arch/arm64/kvm/Kconfig               |   1 +
+ arch/arm64/kvm/Makefile              |   2 +-
+ arch/arm64/kvm/arm.c                 |  13 +-
+ arch/arm64/kvm/mmu.c                 | 322 +++++++++--
+ arch/arm64/kvm/pkvm.c                |   2 +-
+ arch/arm64/kvm/psci.c                |   3 +-
+ arch/arm64/kvm/ptdump.c              |   4 +-
+ arch/arm64/kvm/rmi.c                 | 837 +++++++++++++++++++++++++++
+ drivers/firmware/arm_rmm/rmi.c       |  10 -
+ include/linux/arm-rmi-cmds.h         |   8 +
+ 14 files changed, 1308 insertions(+), 61 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_rmi.h
+ create mode 100644 arch/arm64/kvm/rmi.c
+
+-- 
+2.43.0
+
