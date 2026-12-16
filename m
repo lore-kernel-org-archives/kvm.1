@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456481;
-	b=djBSV+K0nz3nvf8uAauP0MigbSbFHFU/uptR5tPJ3VbdjVYpMOxtkn6gwtitlsNOikGy
-	 EFhahumDqdI6mUUUaC8GzRGNus4mjXmRs9JRkCpq2BMrP1PVajvacjVuFLQ60bD1OIwyv
-	 bM6Eq+WBfo2wLbBiYfzseqUOxjJJN8hqS9eD4jEHJMPUvZvYAXW0CYDLH89Y6KUtw5DsA
-	 YJoSHbEb6H7YtOmHdENjHMeUNoETaHwOf049wUEdwRavhq3l+IX2sZaQW/OhJFXUmm2oW
-	 lbjxBvtsJt6JngcoKmyObYZFIOZzcRk/gI5i2dt+DKFjxrPs6mMlvafeYde+7iBj9oQ==
+	t=1797456537;
+	b=sporH8HqyFTgxNdV530qRXgW5GWmrXq6Ug6G9NozD/ytcHmW3jpraP8VIthz+0ln5His
+	 TOifCSjJDfNpyihQD4Dgvlzzt+69z7phrYguf13XjLn/PA3CBbThrwRDb7nMF7Xp0TdC8
+	 6vYt1PCG90LZ2YsAXQGQHODZz1vBMnpdMkw7VYY+dLHVKVTIrpfN1qGY67hqF/B1w3Szb
+	 +AzR1XCLK+/gKbvVi2jCduuQvKfXqmr7ZjWc++NsDtao+cELXZQ3r3A3BpplbVSj11c2v
+	 EA0ErWYFWZgKnvNMd9SkfLTr1bWLb+bjXxwloKOGthARyKrUFT5sY233oPFBNLJSJIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456481;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version;
-	bh=tGYx3OUvTUJoqMLfheZ/Ukj48GkiID3gZU8fKAFmZN8=;
-	b=jQ+/0zyQi+SoHOg0A7liaZElroCyih1Xymdt7bizfvRTzfv6Q93zutxb6KI3iipZf1a+
-	 Wn2EAmdYTNeZEBF3I7IstEyHiVwTjzVpXVinWgR6FM6JpkPcLeBfG2lb091EQ/CzhPJUY
-	 kc9CO/t15374t0T0BVyUTdWsJ6GpVzda7m1xSEyMKifBZ1KzqtmVzP5QxP4q1I88bOcrR
-	 urzz3S4tGZLXzh6wlLVRzcbClw6U+WhkBwPUrP8DmGgq2anpJpyUrrMLyqRipCCqurY8W
-	 LOXgoLkWmNDaEJ6mVoeS7qz196gDhkZqFOJkNekYGamu1+E+rqHPLH/zvshfT3nC/Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456537;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Y6IORffXw8T1qwi1rxj1ubCGRH8wi3ybLbNCotA0liY=;
+	b=fCgF9ogFKK1OLxD7QLQXJ1wV5yAXmdXhctsGzNuPAbBb1EgxiII+gTLImDJ2lpJ0Ak8r
+	 fM9S562XI44M7pw4D8prIlN2Ub9iOK4oOOCzeC+DvwsqMgKlk6ppVz6l9fNDSRS0AwTe6
+	 kN+2EiEAfpNZ9lJnnoWIQyFbM+mOQMX3wwqceWD690rdkLM1UBJ2YtD1UOJMah7/DfxZ2
+	 rfjgnNf1fxtTTHUGYBU8NK2LL8bOaoTzRrO7x/saWl49snCsfA3uN5PylRZOqvY0gnXWY
+	 U19kNnOn3ZENvai3dlFJm0LO/fXtWvMkcxSb3E/1hASCSn8X+r6sn6sNlh1YkiuSDQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="XT/l1vVr";
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odM0bgMu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACAC606A32A
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 21:27:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ACAC606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16EC2606A333
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 21:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=XT/l1vVr
-Received: from pps.filterd (m0109332.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK7KmQ2352219;
-	Wed, 16 Dec 2026 13:27:55 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=tGYx3OUvTUJ
-	oqMLfheZ/Ukj48GkiID3gZU8fKAFmZN8=; b=XT/l1vVrhddOnEyBpjCk4B4nB/L
-	pcWeo/Uh80XBdMlr+q7Pf9a81TBKyoda27+jg3EImzw7QPA8XqmzRbv9uZVEHsfQ
-	4zvgGVKPPTSup+C06oaJk25TzOFatRHOZLI0TPls40LoOHFxPRv4r4N02R6W39Yp
-	oGqThtX24E9MXwA/Hujhx5iZLbmxw/sDF9qE6uWR5lkCYC+4l4qx5v31FsQv1k+D
-	dDtVVEIqf/LX9Y3PW25TRRfdoWH5Ku6OWWYmd/6Z2upfLAxicvlmDgUVA/31j/K/
-	2SbRz9Qt63m9oXq9BsiLoBJ8ZixUkpVU8/laZW42rAJ1Z7zXOii6wnba9gA==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jk8h3kbh3-8
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 16 Dec 2026 13:27:55 -0800 (PST)
-Received: from localhost (2620:10d:c08b:7f::c847) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 16 Dec
- 2026 21:27:54 +0000
-Date: Wed, 16 Dec 2026 13:27:54 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <virtualization@lists.linux.dev>, <kvm@vger.kernel.org>,
-        "Michael S.
- Tsirkin" <mst@redhat.com>,
-        Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH net-next v9 5/7] vsock/virtio: support guest device
- network namespace
-Message-ID: <ayMCWv717svBWDrH@devvm29614.prn0.facebook.com>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
- <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
- <sashiko-outbox-271963@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odM0bgMu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3861F01562
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 21:28:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797456536;
+	bh=Y6IORffXw8T1qwi1rxj1ubCGRH8wi3ybLbNCotA0liY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=odM0bgMuTSwKsnAFWlRDeI7+eRUnF5xJCdURgfT3OW+VfnWOH+8XjWPuMRrT4M+jm
+	 iLNV7qQagJHGcmmabSgLDVMyFrjiZrxfgsM2BUkeIrUOxN6/HjvSXwaZUGTY1e5MP0
+	 VECkFWDczVexY9E/hUasNDkN/FubKXPKneZT4+7iOKtZdBAnw4bgDB6KRv3IEa5lSe
+	 To4aUPIMri/PhYaC8qygKzCFDsP44OmyCdDKK0klGFY+ZFPobRm3yTScmHjYNGxJcw
+	 viscs27QZ7/uqeafEM9u1qNTnvLbPggcLNxwOHZg00j6fxFFn/DKqihLl1lGDxCvvU
+	 Qo3p3V14gqlCA==
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55ca0025c1so20571166b.0
+        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 13:28:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG1ersDmWNYOnhwOT5xxqLTf8f18LG3grNUozjfBPpNoRhr0WYEmw1k18rNoOTVHUrS9PM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHE5q0hTf1jliUkCKk8IxknWS+j5TirAS8eZVvXK8Plu2j6HidP
+	nUfHN95C+Rxl9GZ5pC/nqQT/mkBqgJLWN3EbHNSvJT5W79gopa8Td9K5Szj43l7Lv4DGRY3Io2y
+	PFARabY+igw21A4xDGtu+6sHt5F+Gdeo=
+X-Received: by 2002:a17:907:e0d3:10b0:c56:7fdc:e368 with SMTP id
+ a640c23a62f3a-c567fdce571mr177685666b.13.1797456535666; Wed, 16 Dec 2026
+ 13:28:55 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -78,197 +59,70 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-271963@kernel.org>
-X-Proofpoint-ORIG-GUID: 18hi5toSTUiIj68KUvfvURX76mZ04Y6E
-X-Proofpoint-GUID: 18hi5toSTUiIj68KUvfvURX76mZ04Y6E
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NSBTYWx0ZWRfX6Zyonb6KO2Zy
- 3OXv4scPseT8vRfnLPFWzKE/WBaR3IBLQzkKz2+zDBTvGFgZ/yUbHbY0y5qIb1fL3yyup6wRMWv
- 7dboqjGJDFf/IP2eTIfIqg6/gwBtdz1NLorIxLJaxbhLbm6EQvPvl6G8SfD/jIQ2qqtkan5fCpk
- 5jcjkqlKB3fJtNj4tVEVCoJIrb34l+1w3GPwK8TExN7xAIkkxG4Yi0Al8Dpc72ZCHJS8L8GROx2
- Gr2ZTbR615O4RJSeUQT6cnah2S0gBcVA3mTAzLgXIVrWsGJ5+xm+k7xd5W49dQ2S1nHI5FKzKA3
- XpmCVjHCHRgKTvqaqSNcnJdDOb0ea76b/jotyAQrgUe3ZqZ5QQX9Kowyh5LBeGqccxWdAhIc0Sr
- blpYJNQDq1qyApl73qJXhlof2xu85OIUXA6RuNo5I3h8gEj/2wdbLBAAwWsMdMDqup/d9+TphlB
- vUg/b9O0J1w9fO7uvVQ==
-X-Authority-Analysis: v=2.4 cv=QaHzLcbv c=1 sm=1 tr=0 ts=6b23025b cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=xtH7KyWI9dI7BmFOsl-x:22 a=VwQbUJbxAAAA:8
- a=VabnemYjAAAA:8 a=wj4hh0zSqpuIzP7FobUA:9 a=CjuIK1q_8ugA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NSBTYWx0ZWRfX37pn9C3YDDsC
- aiTs0+JwnW1H/WKTvuMxQIbxP9x4dm/h/0HYaxcV08qG/0ho6F6w21XiT4yYAQsSQ/eNfz1SPKN
- +gnTXZalVenR2kY9dZck0S7PM8JdAWU=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
+References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
+ <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal>
+In-Reply-To: <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 16 Dec 2026 13:28:43 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
+X-Gm-Features: Aa3M54q78l8sjKHJfNtTHURkd8WhQrIV_fEkNURv4i2sjCfEJC6FCOtZcHS0sBI
+Message-ID: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
+Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
+ leaving nested
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
+	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 03:24:00AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] vsock/virtio: recv_listen() ignores send_response()
->   -ENETUNREACH race
-> - [Medium] vsock/virtio: swept TCP_CLOSE sockets resume sending after
->   g2h reassign
-> - [Medium] vsock/virtio: virtio_transport_send_skb() taps queued TX into
->   new netns
-> --
-> 
-> commit 7685a963d8bc235d7bcdda52dd30a2795faa2cb8
-> Author: Bobby Eshleman <bobbyeshleman@meta.com>
-> 
-> vsock/virtio: support guest device network namespace
-> 
-> This commit enables network namespace assignment for the virtio-vsock
-> guest-to-host device, routes RX and tap traffic using the assigned
-> namespace, and gates TX and handshake completion on device reachability.
-> 
-> > diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
-> > index 1ddb6839a8fbe..ba90815362120 100644
-> > --- a/net/vmw_vsock/virtio_transport.c
-> > +++ b/net/vmw_vsock/virtio_transport.c
-> > @@ -150,7 +150,9 @@ static int virtio_transport_send_skb(struct sk_buff *skb, struct virtqueue *vq,
-> >  	if (ret < 0)
-> >  		return ret;
-> >  
-> > -	virtio_transport_deliver_tap_pkt(skb, NULL);
-> > +	rcu_read_lock();
-> > +	virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu());
-> > +	rcu_read_unlock();
-> >  	return 0;
-> >  }
-> 
-> [Severity: Medium]
-> Can virtio_transport_send_skb() leak queued TX payloads from an isolated
-> local-mode namespace into the newly assigned namespace's vsockmon taps?
-> 
-> When the TX virtqueue is full or tx_lock is contended, TX packets from a
-> local-mode namespace net_A sit on vsock->send_pkt_queue.  Because
-> vsock_g2h_net_assign() swaps vsock_g2h_net without purging queued SKBs,
-> virtio_transport_send_pkt_work() drains them after the device moves to
-> net_B and tags the tap with vsock_g2h_net_rcu() (net_B) instead of
-> sock_net(skb->sk):
-> 
-> CPU0 (kworker)                    CPU1 (VSOCK_CMD_DEV_NETNS_SET)
->                                   vsock_g2h_net_assign(net_B)
->                                     vsock_g2h_net_swap(net_B)
->                                     vsock_g2h_reset_unreachable_sk()
-> virtio_transport_send_pkt_work()
->   skb = dequeue(send_pkt_queue)   /* skb->sk belongs to local net_A */
->   virtio_transport_send_skb(skb)
->     virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu())
->       <-- taps net_A payload into net_B's vsockmon devices
-> 
-> If net_B is init_net, an unprivileged user with a global-mode userns and
-> vsockmon device can capture private TX data from net_A, and the stale
-> packets are also still transmitted to the host after the move.  Passing
-> skb->sk ? sock_net(skb->sk) : vsock_g2h_net_rcu() to
-> virtio_transport_deliver_tap_pkt() avoids cross-namespace tap delivery,
-> and dropping unreachable queued SKBs on reassignment stops stale TX
-> transmission.
+On Wed, Dec 16, 2026 at 1:23=E2=80=AFPM Sean Christopherson <seanjc@google.=
+com> wrote:
+>
+> On Wed, Dec 09, 2026, Yosry Ahmed wrote:
+> > KVM flushes the TLB on nested VM-Enter and nested VM-Exit, but not when
+> > forcefully leaving nested. In this case, L2 TLB entries can leak into
+> > L1. Flush the TLB after forcefully exiting L2, similar to nested
+> > VM-Exits.
+> >
+> > Note that vmx_leave_nested() handles this correctly, as it reuses
+> > nested_vmx_vmexit(), which handles the necessary TLB flushes on an L2 -=
+>
+> > L1 transition.
+>
+> I would very strongly prefer to have svm_leave_nested() synthesize a nest=
+ed #VMEXIT,
+> and yes, send that to stable@.  As Sashiko pointed out[*] (and I'm pretty=
+ sure I've
+> pointed out the same TSC issues), there are more flaws lurking, probably =
+far more
+> than we realize.
+>
+> AFAICT, this doesn't have a hard dependency until the nSVM portion of the=
+ series,
+> so I'm thinking I'll grab these shortly after the 7.5 merge window:
+>
+>   KVM: nSVM: Drop svm->nested.initialized
+>   KVM: SVM: Only flush the fallback ASID when used by a different vCPU
+>   KVM: SVM: Use a static ASID per vCPU
+>   KVM: SEV: Explicitly initialize the per vCPU ASID on SEV VM migration
+>   KVM: SEV: Expose sev_get_asid() outside of sev.c
+>   KVM: SEV: Do ASID initialization at VMCB initialization
+>   KVM: SVM: Fallback to flush everything if FLUSHBYASID is not available
+>   KVM: SVM: Add helpers to set/clear ASID flush in VMCB
+>   KVM: x86/mmu: Support specifying reserved TLB tags
+>   KVM: VMX: Generalize VPID allocation to be vendor-neutral
+>   KVM: SVM: Document number of ASIDs CPUID setting
+>
+> and then let you iterate on the nSVM side of things.  Or I may post a new=
+ version
+> of just the above patches in order to pre-resolve conflicts with "Always =
+target L1
+> when handling steal-time PV TLB flushes" (which is what got me looking at=
+ this).
 
-Using sock_net(skb->sk) if available sounds reasonable to avoid the tap
-issue, will do in next rev. I don't think we have to worry about the
-queued pkts reaching the host after a net ns reassigment though... if
-the socket had access when the pkts were queued, then it is within
-policy to send them. We could add SKB purging, but this is more
-complexity with no real security win IMHO.
-
-pw-bot: cr
-
-> 
-> [ ... ]
-> 
-> > diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> > index 027fe41c676aa..c8049dd80cbcd 100644
-> > --- a/net/vmw_vsock/virtio_transport_common.c
-> > +++ b/net/vmw_vsock/virtio_transport_common.c
-> 
-> [ ... ]
-> 
-> > @@ -317,6 +320,9 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
-> >  	if (unlikely(!t_ops))
-> >  		return -EFAULT;
-> >  
-> > +	if (!vsock_g2h_reachable_sk(vsk))
-> > +		return -ENETUNREACH;
-> > +
-> >  	src_cid = t_ops->transport.get_local_cid();
-> >  	src_port = vsk->local_addr.svm_port;
-> >  	if (!info->remote_cid) {
-> 
-> [Severity: Medium]
-> Can a socket reset to TCP_CLOSE by a namespace move resume sending
-> control packets if the g2h device is later moved back to a reachable
-> namespace?
-> 
-> vsock_g2h_reset_unreachable_sk() sets sk->sk_state = TCP_CLOSE while
-> leaving sock->state as SS_CONNECTED.  Once the device is reassigned back
-> to init_net (or another namespace reachable by vsk),
-> vsock_g2h_reachable_sk() returns true again, so callers that do not check
-> sk->sk_state, such as vsock_shutdown() or
-> virtio_transport_notify_set_rcvlowat(), pass this guard and transmit
-> VIRTIO_VSOCK_OP_SHUTDOWN or VIRTIO_VSOCK_OP_CREDIT_UPDATE to the host
-> from the dead socket.
-
-This is also true of unplug/plug. This should be a separate fix for the
-shutdown/credit update paths.
-
-> 
-> [ ... ]
-> 
-> > @@ -1758,7 +1772,14 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
-> >  	if (virtio_transport_space_update(child, skb))
-> >  		child->sk_write_space(child);
-> >  
-> > -	vsock_insert_connected(vchild);
-> > +	if (!vsock_maybe_set_connected(vchild)) {
-> > +		release_sock(child);
-> > +		/* Only reached for g2h, whose send_pkt() ignores the netns. */
-> > +		virtio_transport_reset_no_sock(t, skb, sock_net(sk));
-> > +		sock_put(child);
-> > +		return -ENETUNREACH;
-> > +	}
-> > +
-> >  	vsock_enqueue_accept(sk, child);
-> >  	virtio_transport_send_response(vchild, skb);
-> 
-> [Severity: Medium]
-> Should virtio_transport_recv_listen() check the return value of
-> virtio_transport_send_response()?
-> 
-> If a g2h namespace assignment lands after vsock_maybe_set_connected()
-> releases vsock_table_lock, the sweep resets child to TCP_CLOSE and the
-> new reachability check in virtio_transport_send_pkt_info() makes
-> virtio_transport_send_response() fail with -ENETUNREACH:
-> 
-> CPU0 (rx_work)                    CPU1 (VSOCK_CMD_DEV_NETNS_SET)
-> virtio_transport_recv_listen()
->   vsock_maybe_set_connected(vchild)
->     /* TCP_ESTABLISHED, linked,
->        vsock_table_lock released */
->                                   vsock_g2h_net_assign()
->                                     vsock_g2h_net_swap()
->                                     vsock_g2h_reset_unreachable_sk()
->                                       child->sk_state = TCP_CLOSE
->   vsock_enqueue_accept(sk, child)
->   virtio_transport_send_response()
->     -> -ENETUNREACH (ignored)     <-- no OP_RESPONSE or OP_RST sent
-> 
-> Because the error is ignored, the host gets neither OP_RESPONSE nor
-> OP_RST and hangs until connect_timeout expires, while accept() wakes up
-> to return the dead child socket as SS_CONNECTED.  Sending
-> virtio_transport_reset_no_sock() when virtio_transport_send_response()
-> fails and avoiding enqueuing a reset child would prevent the peer from
-> hanging.
-
-This is expected, since it is the same behavior as if device unplug
-occurred in the same window. The peer will eventually timeout. We could
-modify the handling of virtio_transport_send_response()'s failure to
-attempt reset_no_sock(), but I'm not sure its really worth the
-complexity when peer timeout ends up in the same end state as OP_RST
-would.
-
-Best,
-Bobby
+IIUC, you want svm_leave_nested() to be reworked to synthesize a
+nested #VMEXIT as the stable backported fix *and* a prerequisite to
+the rest of the series (the nSVM) portion, and you'll grap patches
+2-12 in the meantime. Did I get that right?
