@@ -1,136 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440820;
-	b=lK3FYadeM+W2w8o101Cl9QLKqbYVSGoZj0t2Pxy28gsSI2Wm3m51HmibRpsFiDPEVL12
-	 ikHRt3m953Sfd5wLbAm8vQ8VMbWkhyZyinIfR5StbzAK/6IUKvt+1/KBt9k/gtq56SjhS
-	 gQOaPuICAWAN20X+u81jWFBrr9ok6k+cWiQ/vjKzB1MukOzJHOttO55UQc4yVAaxVrYVf
-	 BdvTGkylvsDlabVnQ8Z+oHbzFveo0dS0wuc7/7CEsmvFlgyfnGZgzc5ApCpstvjDn8eR2
-	 rPzvFbAf2PiW6l/nVMX6lT9MAsbOGaP5LVrR13aDABsaK1opsqY1N2II17DrZRHW8TQ==
+	t=1797441972;
+	b=W0yy7Y9diJlXX2MRdc5oiy5+gxqxSpuDhLmMcB+/+ObkCAK9yhW+ZRJDnJSq8wcxggJ9
+	 kzC40b3okWerEYQfMm1xpOG9zMDZmseA/R9f4//tH7ew+1e+7piEv5Bl2dJYWIXgxXTZ8
+	 klqI8rpuCJ1oUdIJZ5JCW3es//2tnpTs48pvLvS2cuw7cDu2M8A/lxKXkN8n1ObTXJ8w2
+	 9DuugMgs/Ujju+8ehJBe4hA3Ne1ZV/r97e1wsDgWSIhnp83Mp3I3o/QlKRQ+ckjvtDt9/
+	 gPmWHi5mPSrdGOGFTHn1PsybGs0MG83/vHg2TDgRFwZu69ieHruLNUtsQ/1IcOZpUgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440820;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=UaVZ3ow+GuBSv+d8hU925sZmglL3Kp0mIVpIsx22jb8=;
-	b=E7HyrRQM0q4uwfEwitrfDiV3lqlD5NGmiYeItXWIjv9+I1y59K85k00QJwa8Nb8TFJhJ
-	 Iyl5YZJ+rr5LaL5T6HVv6DvkHjtI/PESiPrGyNuFavUiRFxqCMwUvs/V0M9vp/lQzQltm
-	 2ctYNtudB8+bBOuWWpHq3xLRegr5/9t0wIEYSTEnuKqsbVHOHFtrJSIIXlM/OQoXyKYH3
-	 kRc26hFFKvKk0e98rpGJslQVM3TACc8bCOAImKe5vdV6JhtKTU6cRAp/WBYfDOcmzhEa3
-	 cmM3bp6mo4M9OkFB/Yky0pROxcGsdGSTI1vHKqTNi6dfeCXI3EHqBIn+Si+4eWr5scg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441972;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=wbL8SdiW6WyBHINLb0wXte9iHkG99Wfuuq/UmgaDM7E=;
+	b=zW4CSl4B3UDzsql4nRO9o30wabR45AYRXywWGOfeR8V0zF33FrWfFeD90gZzN0KIaudD
+	 TgSl289IbiLJ0VXJpOSmqD/zQ7BHL2gemE5ylW5QZoFU4TfGl9kPqPrMzNBOeqFS48rx3
+	 85ytMx6fkxjhyK53j9gtpVTvgtbCkKIUB4kWoc/9y5zi+NEZSmOOn8ZYDdgC5IdTaqLxw
+	 T08sD6n5kSnRC/PPa7rJXXl8fLmI4G5aeTxwE8mjYfO265enzPeWhd+CbUjPXRjVZqtHm
+	 TKy6d9HD+2wpsIQ55CkKmFMRhIFeWmG2vGpq6QKSoSHhVvKska2pfV/z++pvmYhQATQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=nPNSnIlP;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=HD5hKtRC;
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F7F606A326
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 17:07:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44F7F606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A5D0606A322;
+	Wed, 16 Dec 2026 17:26:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A5D0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=nPNSnIlP
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-492690dd5daso1793303f8f.1
-        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 09:07:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797440819; x=1798045619; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UaVZ3ow+GuBSv+d8hU925sZmglL3Kp0mIVpIsx22jb8=;
-        b=nPNSnIlP/IrY6N7x5vqc8L+s1X2dZSUmv3fVKpZrac8GcBIszpPNWa3JqQD5uwxReb
-         P84tXs0zEnSs90FBZUEOtAnFWM4B02SlEqey2WFkFJXpy981zBthQwv9CwuHV8p/WP0C
-         V4hjtNftPMboOlkPMEh8C49qzT6AS+w0hjw+A=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440819; x=1798045619;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=UaVZ3ow+GuBSv+d8hU925sZmglL3Kp0mIVpIsx22jb8=;
-        b=h8b0rmIf3cxOHYUlSjj3U87JMDKjnKPETzA7v9649FZPfKgBUPMJBkICrYPknj5pQB
-         dJUuubOt1HLA7h+bkeJFOXslgKKagwMlkBtdsaYexmUMWILWEbwYLlb00qLilZbW5+HO
-         ZjAHeI0iZFX4h7n11mreqDrBxl4B5iBQ0OYgIGotwUpqMDXn0/5u7FgxETM8gb63MRYn
-         IjOgnZap7EDBurmdpBc8kwpnrHECT8NDFrfJeSPKzUBlACJH2qoYAZFs/e3lpDEaDHEM
-         CPRcEjkak4j1FKD0ZnzojBIwwrCPafwdF9M7dWnxHezstkjiEREr6lq4XXIjV3b7Qwu9
-         njJw==
-X-Forwarded-Encrypted: i=1; AL+hErHStVI7E1iQQJwMC71vdgygdGRqIzp0JYMvB5eByq/UbzAMYVeWMlLdU8flVj+HvlX2UCQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaP4CorGZoLJOzlAwRY/hyPO8DQ0EQ+c4TqfqfGQ18DzWT7a9S
-	v2eJ8E7JheOWqVMSUSCImCoX6cgQJoMXVcH8BirUfOj3MI6MIIGCZqrNF6EahWIOgQ==
-X-Gm-Gg: AZFdTZdJ3koGFS78wUfYev26vc4lYMGEd+mzmI0nzkWTNqQ7/B1Eq9o/A3OyQMqx1tA
-	UUYJ3/wKrziWAQhKMYctyPOGykaVKIxJAQjwa7pBPOrvTKqolE8cIOGrpHr5eeHjNv7h9bLCvb/
-	PbYTn5UVQ7dzMIgjynmEWVmOv+1j/VjyoqWuu4juQ53mpX53VvI0EyOJf+AoHj5vUy90+ymdn4u
-	uk1gjKSpG3tJr4kyamGdvGywNdmkM6XZ+avZ10CJ5j2g9akybIAd7dy2SlYYVYRFbzk0zROXBZl
-	eq5s8mP56M4EnkzqeNFyyZBjmQ8tm6aeZN3CKFO6SkmWxO6InK9/TUJBUVcgF1IZFn0AZBji2lD
-	FGFEn0AvFCh25ze+44u75tHaxvrNdNI+I6puPuLr5WTubZnCXf9EBa73oG5oxcbfZgPtUuxEink
-	qbI5hhMTbnTwVDqPoeZeopJO7h1Hhq1U5oZBM7YqmZyJWUJM1e4Ztl8L5NwJnINutiqLIj6QrSs
-	et3joQwNe1lo2th+JiAQwkGDS78OimFP6JLctiK+W6dEFB1m/zXh6jKr1ve+HSkEzmopMjdyp4K
-	sV7C/NZFzLFy1VsOrv7JuoRDeqYxPoIVgwLVbZbqc5kWkB9gi4dUC9wOh7jaA3x4z+Swm54AUyQ
-	iH49nUxa0TA==
-X-Received: by 2002:a05:6000:18a6:b0:4d1:45e4:6e12 with SMTP id ffacd0b85a97d-4ea7a8868b4mr6466542f8f.3.1797440818490;
-        Wed, 16 Dec 2026 09:06:58 -0800 (PST)
-Received: from google.com ([2a00:79e0:285b:8:43a5:5ff1:c524:df1c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e530sm7175948f8f.10.2026.12.16.09.06.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:06:58 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:06:47 +0100
-From: Dmytro Maluka <dmaluka@chromium.org>
-To: Marc Zyngier <maz@kernel.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	Amit Machhiwal <amachhiw@linux.ibm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Colton Lewis <coltonlewis@google.com>,
-	Eric Auger <eauger@redhat.com>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Gautam Menghani <gautam@linux.ibm.com>,
-	Gavin Shan <gshan@redhat.com>, Gokul K <gokul02k@gmail.com>,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Hiroyuki Katsura <hk590@cam.ac.uk>,
-	Itaru Kitayama <itaru.kitayama@fujitsu.com>,
-	Jack Thomson <jackabt@amazon.com>, Jiaqi Yan <jiaqiyan@google.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Jonathan Davies <jonathan.davies@nutanix.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Leonardo Bras <leo.bras@arm.com>, Like Xu <likexu@tencent.com>,
-	Lorenzo Stoakes <ljs@kernel.org>, Mark Brown <broonie@kernel.org>,
-	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Sebastian Ene <sebastianene@google.com>,
-	Sebastian Ott <sebott@redhat.com>,
-	Shen Yongchao <grayhat@foxmail.com>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Stefan Teodorescu <fane@google.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Steven Price <steven.price@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Tharit Tangkijwanichakul <tharitt97@gmail.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Wang Han <wanghan@linux.alibaba.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>, Will Deacon <will@kernel.org>,
-	Yuan Yao <yaoyuan@linux.alibaba.com>,
-	Zenghui Yu <zenghui.yu@linux.dev>,
-	Zenghui Yu <yuzenghui@huawei.com>, kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org,
-	Chuanxiao Dong <chuanxiao.dong@intel.com>,
-	Grzegorz Jaszczyk <jaszczyk@chromium.org>,
-	Vineeth Pillai <vineeth@bitbyteword.org>,
-	Aashish Sharma <aashish@aashishsharma.net>
-Subject: Re: [GIT PULL] KVM/arm64 updates for Linux 7.4
-Message-ID: <ayLFJ7nnvZYeYCsR@google.com>
-References: <20261014162126.964330-1-maz@kernel.org>
- <CABgObfYVHtFGopM=vCY2vt2N-CON=_5BN4YFiZknwvyrgP5mfw@mail.gmail.com>
- <86qzhs1ay2.wl-maz@kernel.org>
- <CABgObfbkbEY_MuD7Y=Y1GYSrHjp=nKfE8-Vy+QHqKMyCVurJ9Q@mail.gmail.com>
- <86pkxc1acv.wl-maz@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=HD5hKtRC
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xdslN-006sZq-Vv; Wed, 16 Dec 2026 18:26:02 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=wbL8SdiW6WyBHINLb0wXte9iHkG99Wfuuq/UmgaDM7E=; b=HD5hKtRCTLXUnVAt4V1+UZhSdK
+	0i7zEbJT9PpekSosLDPtwSfKwOpCbvAM2VL+iNmNY4+GtSoBaDivkhxjACAnUDFuwNW6UTs7+MRtX
+	s2szLbWlrSYDNXYgA/ro83dBJEM69FrwnCwLTZi/S0MJZo4DDskwwtT/lsnAISC9HWMWp+EXdHZzw
+	iNmkOVXv+LRygsKGRytzOmn+6p5XZqk8AVGiDcUIUlEVN/VpAsRX2pfoLTW6JuCIOABY0nFBUDCU1
+	iZnrJ/pZKLodI8J8y0Zsk4e9G4FsdzTUgEUAUsiAvVnSCHkr/fVIKH2p2vPjie9Cyal/flpofMib8
+	TzC3ggpA==;
+Received: from [10.9.9.73] (helo=submission02.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xdslI-0005nC-02; Wed, 16 Dec 2026 18:25:56 +0100
+Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xdsl7-009rNu-0h;
+	Wed, 16 Dec 2026 18:25:45 +0100
+Message-ID: <b8c2ea4c-fe62-46e8-9f4b-c7a5e42dcd05@rbox.co>
+Date: Wed, 16 Dec 2026 18:25:43 +0100
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -140,45 +66,53 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <86pkxc1acv.wl-maz@kernel.org>
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
+ in reset_orphans
+To: Stefano Garzarella <sgarzare@redhat.com>
+Cc: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, kvm@vger.kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+ <93654266-4d33-4189-a96d-2445c7a061b2@rbox.co>
+ <ayFn7OQ7GudPFapx@sgarzare-redhat>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <ayFn7OQ7GudPFapx@sgarzare-redhat>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Oct 14, 2026 at 06:05:20PM +0100, Marc Zyngier wrote:
-> On Wed, 14 Oct 2026 17:56:40 +0100,
-> Paolo Bonzini <pbonzini@redhat.com> wrote:
-> > 
-> > On Wed, Oct 14, 2026 at 6:52 PM Marc Zyngier <maz@kernel.org> wrote:
-> > >
-> > > On Wed, 14 Oct 2026 17:30:50 +0100,
-> > > Looks pretty good to me:
-> > 
-> > Good, applied (I idly wonder what the x86 maintainers would think of
-> > KVM growing a memory allocator...).
+On 12/15/26 17:22, Stefano Garzarella wrote:
+> On Tue, Dec 15, 2026 at 04:59:40PM +0100, Michal Luczaj wrote:
+>> On 12/15/26 03:47, Bobby Eshleman wrote:
+>>> Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+>>> intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
+>>> vhost_vsock_reset_orphans(), which still sets sk_state to
+>>> SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
+>>>
+>>> Set sk_state to TCP_CLOSE. Like other cases of the peer going away
+>>> (e.g., RST), recv() now returns EOF instead of -ECONNRESET.
+>>
+>> Right :)
+>> https://lore.kernel.org/netdev/20261112-transport-reset-state-fix-v1-1-5698375f52a9@rbox.co/
 > 
-> If x86 ever grows something like pKVM, I have no doubt that this will
-> be a requirement, just like the whole caretaker thingy will eventually
-> grow into a full-blown hypervisor.
+> I saw this patch briefly this morning and told myself I'd take a closer 
+> look at the ML because I thought we'd already fixed it, and in fact...
+> Thanks for the link :-)
 > 
-> Bloat knows no boundary!
+> Why haven't we merged it? To send it to net-next?
+> ...
 
-FWIW in our out-of-tree pKVM/x86 implementation we are not using an
-allocator like this. We keep using the "legacy" method that arm64 used
-to use, i.e. the host allocates contiguous page-aligned memory for
-hypervisor's structures and donates them in-band in hypercalls. For x86
-use cases (i.e. without TrustZone in the picture, etc) that seems to
-work well enough so far.
+Yup. Sashiko was complaining about (un)related stuff, which I considered
+net-next material as well. Plus I remember netdev Maintainers trying to
+reduce the weight of pull requests.
 
-And we couldn't really use this arm64's allocator as is. Dynamically
-mapping and unmapping hypervisor VAs to arbitrary PAs requires flushing
-TLB for hyp stage-1 for all CPUs immediately upon an unmap, which we
-can't just do, since on x86 (at least on Intel) flushing a remote CPU's
-TLB requires sending an IPI to that CPU (or any other way to interrupt
-it), while interrupts are disabled in the hypervisor.
+That said, I really have no issue with landing it the way of this patch.
 
-So we have to avoid modifying any hyp stage-1 mappings at runtime (we
-can remove and re-add mappings, but not change them), in particular to
-avoid re-mapping a VA to a different PA. That might seem quite
-restrictive, but, well, pKVM is supposed to be a small simple
-specialized hypervisor.
+thanks,
+Michal
