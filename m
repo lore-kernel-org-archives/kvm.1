@@ -1,107 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797447243;
-	b=rzbIe/28GR26O5YYz6Kt+BAqwFptJdct0KzyiuwVJjEPV1EVMFCAcVB35UgcCISHPDrp
-	 bTSUiEs2tdF1rcWpqGcyI4Y2poU5/0p5aWTjlmihGFYhYTv4VaFl8uB82jfgSKtGnwOfq
-	 ilD/JYDPltiPXRwhwIaff98J0M7QpKsJk79sBHvpsAiXPQkK2GbhuYO/fGlNM+wpjzEjc
-	 uXCQJwHk+YnK9P1o3PLJ5vfEoQl8fEbUnC8DfQGZ2qVQZrIC1PYFcnDCcr3FK8Z12aShX
-	 Uykq3G0e0O4AQcPXNOpXei99Gdz549lopdDB9CgO7ZYFrxYX5MJf3zM8iVW7Ub2Fs0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447243;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=t6o8Hxjj6rb8LovHER/TQYlmHC9ttG9SDKRCDi4tybo=;
-	b=QIdYXUABP2Z8A9i1257nJuWqHgQq8/j+KaX31djABS5PJsL/ayN3/JKmRK9kurPtsVth
-	 F+SMaroQeevsyOnA12AyFO9J/XVen2Lloa0CWjXuuwWbRAABM8O5hadHWln3HmDr/3H5d
-	 pil6ozfYiS+K2nYZzmQiGpreEOQQloAKKV2CT2JDRQra7XWNhqQEVe3I4myvE8yDjMyKd
-	 82z2xddPDGKA7yNsXzgv0LU7YJCx+Z/0ZqI6gPdwDrrf76XSJG5OTSOy4aahIF3UyaN3j
-	 Pyqwf3FZco8m35WnBQgq6fPzO/5vGGnREkiJkPOfAKOiv10cnEqr6g0WmYkWm56Evsw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BHs+Ksm5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.44
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011044.outbound.protection.outlook.com [52.101.57.44])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797447254;
+	b=G6yuxkJPf4cOQTPdqj7hoLzgrVBYIqljbe3rzNHUTj5EDl+ko0DAaCkDqM+6FPHbVfFx
+	 LGn7tMDrUd6+4YCbLxveSiL5Iqt4EZSBj5y0A6+Pmzn2o5fi3pbjosAidr4IfwbuBmlB6
+	 7RzC+kFCleG9rv6ZmJCqdkx94diyBNj4vJejSDQnGvOtK8GYvTe3D9NhRS27dsTUuv/nm
+	 5OPeLvpCo2eVq9pEEqFv9KwJ3I7smPjAclrs91aGF1tZURFYU8Bmqdc0DJTsTJxJkOTVR
+	 L7iRbbtl/AFoQbtjO2C1CrqGOWKyk3l1ik+7Cpru4/LWz1ONRZvvGB5R4Uj5f5x8ITA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447254;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=8HRm6fC7OnYD4A1f3r2Dl2e9fEP/HeUPdmqrzMfHFtU=;
+	b=EvmzzXQLGTtcgWQajnr+0cqiDUeZaVNjbzcZg/R49kRAuZIbjgU0kQ/gOFbqdPXKIoiQ
+	 PnOWXkrqYV/MQfFyhwkTEpb5pE31ALyhZ9JV02e6nUoCmQ7Msznf7puvhNGJBj3bzAkE+
+	 f+tcHb9Qx7+8eQxX2ncak/JRYz9iIv9la0unJZEkZy3FOl6etzQOAhGZnuzcgJ0H9hn+D
+	 Maf/ZvzH1++x9Hs61WPGg1/o3LDlqWfUO9TkTZ58/D6XTBZiCcoRQPl+9XV79bDfZHKeb
+	 ATNxMCKXR3TpzDNKLbrbPKSyKuw9y/iNnThahCLpGomvEzrqQGOElJwVJR57EomdFow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqnUk7IA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B133B606A31D;
-	Wed, 16 Dec 2026 18:54:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B133B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F703606A32D;
+	Wed, 16 Dec 2026 18:54:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BHs+Ksm5
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=t81zAwU8aDjJwY+yQv0Y3SGJMklTbIq/tnQh5WLF0GdMOT2l05iytiWy0+dFnCJS3R9+7l2PzPPWmPTFi1Z5Qro234ARtBZx3greLw+/2liv3SXFL31Lj0RILXhgAX3w3EVlGs6VWbREfYmU1Dzv9ItCBaFR2IZgMa8JOE8p2/9D8tWw6VrLqvTtu9utvr0FhcoEYPruO3laRcZxM6UrnzxnL1POz9TG9fKUm6Nj6XC70ADjyk/Ewzx+TKmcPDtuE4d5JFdzSoEGP/4ed6RcWmxSwKoArVJjJKpGKDKWM/hVkyqUXCY8OfICgS4HaugyUU5SzK1p6TeXts7cyZKxlQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=t6o8Hxjj6rb8LovHER/TQYlmHC9ttG9SDKRCDi4tybo=;
- b=aCh1a2sc8UGumJw2UUOaUuA+jFp+7q+oOO27OJoGq8/xaeCjQVm+cvv9CK6VoFrdsKHklw0D2vatME8bNkbb+Nw+Sao5GrtUg+ngev5x6M9gyxrzxrs0Xvov/MGuC5a0CwmIemak0rzk96OsirmX6Pi/Mhg4z5XcwOqcLnv4Elw96W8/uQFH+D/WiuznFfsoTbQ7VBajLZHsDYuBkHqHY9LU+DqEscDA7hvxsi/VFouBzizOsnNmfrrRBGc2Wo3VEfmIn1BCTWQGrJb3f2U/nqxgAiGA1IOsdO1Wzy74Hy95x00UslmpexUqff6Bseg4E9zfOFpNomf7eHw8TVNSYw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=t6o8Hxjj6rb8LovHER/TQYlmHC9ttG9SDKRCDi4tybo=;
- b=BHs+Ksm5mdw2zU+ldK5mCL2JQac4ng76DnwTyJlj5dyYmJoJrfQk9wED/1d2QYlM/XGKCSmoZ4Aa0rHpqb/ydj4tamB6bb4fuY92beNv/cKLgAzijKSjpXXLBAge5mUwd6NxTlFMFOIGpfqIyXJKeIn6GBgcIdF5cxwzGPmQvIJnH/i21DiOexDA5+xlarU3fY8ESrTKjl8Y+UHekWllMa4Vb/mkpu7qDOww3SU5DR1m+zqEgCzXyU8EsLTmhqJyll7+80gdyvEbxZVC8vniYwF2MpCb/YdIeRocDq9JpdDKNx5kVXNhyc2CVNXXz+z4AJoZXAicl5VkYtmPhF2KyQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by BL3PR12MB6475.namprd12.prod.outlook.com
- (2603:10b6:208:3bb::22) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 18:53:47 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
- 18:53:47 +0000
-Date: Wed, 16 Dec 2026 14:53:45 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Kiryl Shutsemau <kas@kernel.org>,
-	kvm@vger.kernel.org, linux-coco@lists.linux.dev,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	Lukas Wunner <lukas@wunner.de>, Ingo Molnar <mingo@redhat.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
-	Jiri Pirko <jiri@nvidia.com>, patches@lists.linux.dev,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: Re: [PATCH tsm v2 4/4] attestation: Move AMD SEV Guest tsm_report
- driver
-Message-ID: <20261216185345.GA4979@nvidia.com>
-References: <4-v2-f24a29e72636+3bb3-att_start_jgg@nvidia.com>
- <ccee4c03-1a07-49bd-934f-fe75bf35b9cb@amd.com>
- <20261211153655.GA3036521@nvidia.com>
- <434a5d94-6c7f-47ff-84eb-4452e2281965@amd.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <434a5d94-6c7f-47ff-84eb-4452e2281965@amd.com>
-X-ClientProxiedBy: PH7P221CA0042.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:33c::10) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqnUk7IA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABB451F01565;
+	Wed, 16 Dec 2026 18:54:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797447253;
+	bh=8HRm6fC7OnYD4A1f3r2Dl2e9fEP/HeUPdmqrzMfHFtU=;
+	h=Date:From:To:Cc:Subject;
+	b=OqnUk7IAzYdEfKVLLOwPBDUO/5QvsRjgglGRrKNozNgnTn7j0+qNRFJUPv423FxbD
+	 Dv3yaSv+Oa80ghGay3Y2OW/0kgvcff+zlisOrsDj400h4L/deyvqiws50SzB9DOYBR
+	 YNkm7W4ZGtRgbSaDBLlfEwUC5Vnjym/MUkWXz+ujG4IH8YGQBjuO1vi7ODAclDIoy3
+	 5rD8bBu5egGsQI42QS9CWAiyvKcwqz6rFihb9r2Cp9VAJ+nnNvFl+gBxsLzC9pNbYX
+	 8GJgbVNYomDudpSLjZjGHlqhcuIBdeyr/6yd+zjlxLpjILEWxY7x43o1/ITZK+VoeN
+	 jsfSuGMogI7MA==
+Date: Wed, 16 Dec 2026 10:54:12 -0800
+From: Oliver Upton <oupton@kernel.org>
+To: Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>, linux-kernel@vger.kernel.org
+Subject: [GIT PULL] KVM/arm64 updates for 7.5
+Message-ID: <ayLeVEx03Kp3adBG@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -111,105 +61,198 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|BL3PR12MB6475:EE_
-X-MS-Office365-Filtering-Correlation-Id: af756cee-de89-4b29-1eb8-08df5ba5ea43
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|22082099003|18002099003|10067099003|261022075727099003|261026121527099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	UGTza7HtbLdGpyrzj+Z70Yj+rS45ncB2+gP0BVAdQ6MameosT1SPPt9+ZTCY3ZlV63d//8vlCBWVvCOhL+7sXJvXmNu2FzjVRbEIyoFLThhknmnyv2pN8RuU2Ipv33Ocov8QSaoxdHU+4bNye1fOj0xFG2rHvVancrmwWZ2PmmAlBKXIzP9UXsNp2kZZe2iaQZDz66U6kOwxQdJlkLJ3LUsSSzV30GC+x1MQhazdSb+b63jyH9FVdGCQ1uz4RUf7nfs08Ec8Dd9pMw4DLG0KKZvk6Lt28cSbvy1ofFkAcHfEe9iyp8izfWUJ4vFylhJ5IZW5ucYfbLYn5mmyfjIAZiJBtJZk6cL91Cx19JFMVvqShDWXzC/BUYmjsX1GoDgkD1qyisT0WD65NsYi0z+GLGw/HsWJZ8KPt5nJ13JFSDJmLZaXrMlujXvh2wt3LJAhH/+6EduMdywkOW9lyoN0X21rCSNn9ZZQ8kDYTD4N22gq8Kk1D7Gs6tSwYPfXZeA9uiTDk9hWPfMYaEE6k9SBqf5hsXm2eeYR9eKPGwN2GGgHg8nFxqP5tMBfrcYOdkau6ZIpjHE9V586LbP6gOm0YiEZPlRDgm64KAlWjXCQT1HPs0YU3gF8W3Nz+tKXjODsZFiVn7p+q1AHrqOXSGuHYeUrG6JwDLT9vv1Qj9dXkow=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(22082099003)(18002099003)(10067099003)(261022075727099003)(261026121527099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?07ZbPVYJnK4j1dzp/sYucQpUQzddQlmt+I2Z92+dluQBg3PGAkArjQJejcUN?=
- =?us-ascii?Q?PO/DT8YBJg6VmPoRwmB2lOke/ZxFZ4q/qcOUQtU2hwyYDQvqG4Up7w5ezThw?=
- =?us-ascii?Q?j4uuE/o/PnqCmhAacEhTq09HwR2T4BVdbujvXT+kvLK4W25EaErT0ATiGRcZ?=
- =?us-ascii?Q?H18TVxsCKYNc3Fc0Z0yg4LYw1N5aMKPFg6XZ8z7dg72nBuytfA45PozG3Ncp?=
- =?us-ascii?Q?vXEj7xePh+0A+WyqHfQmnN4hEG2WJTTQnNTm/xnpifSdiqKTOzVIR9peWXxU?=
- =?us-ascii?Q?zxOjl+ne8jTvtwxHrEc50gCVCKNPgP7Bv9xWPOFTF3yME0mqQp9u60VuFC68?=
- =?us-ascii?Q?a7fPIbTSpzUjUqVE+jJbvMPYpV54yDLhlpw+rEJGqVtQ8NNbpvoSuTvdgWez?=
- =?us-ascii?Q?uyxSF0/qT5E2RcSOqvKJh2S9hvcRBo7qWJCDUij4LQmHReOyK3tnY+yh6UW9?=
- =?us-ascii?Q?5woc5XL7/rx0wKgdHGC+PyX2patUiMw0jQ7STfYLPbKFYaoD2952WEzJqQv7?=
- =?us-ascii?Q?MiCGbX6eTnkLfpyswNCBg/X45o/KQhkekpe/1ftpP8fVaYlwe0YicwS4AEr/?=
- =?us-ascii?Q?17DC6M/mo/teNRjhIPcL13pYy5nYvGNwdwiPDQmn8+Fx9+mE+jJBELRsc7HY?=
- =?us-ascii?Q?M8xtRMAEwq6yjuR5BHPTjxBLYJglvB+PsQeigt/TPeRFG2exm3otRZhW7us+?=
- =?us-ascii?Q?zF93hpQpQ+EHYU64PZNJop/VHdcTSaAqkkSAmShNiAvJ99R70z78pjFOXI2I?=
- =?us-ascii?Q?jMxL7OIpOKNu2f/Zrgqr64g2p+dNB5y+2NI6VnjH19rAaPEEwEZR5Q+xpRMM?=
- =?us-ascii?Q?otZRHloLnbg/NUm3Xy2LExw86gGSMM6oSf/CfobTK/XkG9+puOnJICgGyqBV?=
- =?us-ascii?Q?frMtd52aojKWT9YwDb5wtKoxnf4qGqtp+2VU7E97dnjwlhzKTssMMVnsYejG?=
- =?us-ascii?Q?UUGzDSsqYdQPegzXePlbrHHevF3Bh7DEJhBztHAQ2t80Z8jfJV/c2eUp5aFK?=
- =?us-ascii?Q?s2H2yVzmygJmvPNFh8sl6mRBM6YTpl7H4+TpdWFwzT6kix6bM03banm1W8cp?=
- =?us-ascii?Q?vllpXYgcAlohXVKkONo/ykGoG2WpQlGbnN4u68j8XrnrjV6trlMKZVoLLx6O?=
- =?us-ascii?Q?zUVjlK7AsxmzC5NHfWY43hbjoJpXCWpDokiCgvCXItTYMEKyb89h1sdomOn7?=
- =?us-ascii?Q?f/lMUs7SUiTbTchuNI70gZ0M6hf5QI6Hh+NwRUQ9FVAT3A4ix9Ghu8TlpAiN?=
- =?us-ascii?Q?TKHviO15EJAnCxKZVwAIKG1G939CMd9J6kW3nUfvPQc4oPMVemnp4Qt73ezd?=
- =?us-ascii?Q?mChLmJOx6rx7bkCS+aHn5Le/l1NvnKAosPJqbA8HH+Awpmb+1pPlyGZyRlaK?=
- =?us-ascii?Q?lv78UDc+q+Zt4K8G70owhq3u/H+Nx17GoiGiUbJX3fpx1Xh19W0IRsLMKwbI?=
- =?us-ascii?Q?LIbE9e9YyN9DDlloyh6H1U7so3FaoODccj87t5O3S560GrHYvoZZz8nq3zMn?=
- =?us-ascii?Q?7UCNwgkcS15ivim9kHwwM1kBGzMkKawHEMoajE6EfaJeznzTsqQdZxVr4C/R?=
- =?us-ascii?Q?kxMYbkQ2aQa+JbmOR4az8nm2g2Gw0JGBOOMZN9KLrpUki4oBhEQ/XCd8tsQe?=
- =?us-ascii?Q?aN77+0zdY5mLnsOqENFSygJ1XTgx8HSgTAJ7oeTJixLjRWr30gHt6pBWMf87?=
- =?us-ascii?Q?J7fq2IerQwsicugY7Tk+OcghpkyMShfW8lST7VRdWhZEcPSL0KkHq3KYhLEL?=
- =?us-ascii?Q?cvGpmx/VSA=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: af756cee-de89-4b29-1eb8-08df5ba5ea43
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:53:46.9964
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Ar+GW+D11vOOo4oNbHih7f21iGDoYkioEX2ZewnuYvYIvGMV5D2CkAaE1HO0j21B
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6475
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Mon, Dec 14, 2026 at 08:00:37PM +1100, Alexey Kardashevskiy wrote:
-> > > There are also going to be TSM drivers for host and guest which I keep for now in host/guest folders in my working tree:
-> > 
-> > > ./amd/Makefile
-> > > ./amd/Kconfig
-> > > ./amd/sev-guest.c
-> > > ./amd/guest
-> > > ./amd/guest/Makefile
-> > > ./amd/guest/tio.c
-> > > ./amd/guest/Kconfig
-> > 
-> > I would just call this amd/sev-guest-tio.c, or guest-spdm is probably
-> > more consistent with other arches?
-> 
-> Alright.
-> 
-> > > ./amd/host/Makefile
-> > > ./amd/host/sev-dev-tio.c
-> 
-> This is a bunch of helpers which the TSM drivers calls to talk to
-> the PSP. The TSM driver kept changing over last years but this
-> helper file has not changed much, I'd like to keep it a separate
-> file (I guess I can still have a module from two .c in the same
-> folder? if not, I unwillingly merge them).
+Hi Paolo,
 
-Intel seems to be putting this in arch/ someplace. I think Aneesh was
-going to put it in a module beside the TSM driver. Arguably you should
-have a directory just for interfacing with the psp, but I suspect for
-now we can put this in the tsm directory, I assume like ARM there is
-going to be overlap between the attestation and viommu tasks?
+Here's the bulk of the KVM/arm64 changes for 7.5. Well, if you could call
+it that. The deluge of fixes continues which mixed poorly with bandwidth
+limitations, leading to this release being quite thin.
 
-> > So this could just be amd/sev-host-spdm.c?
-> 
-> What would this one do? I am not very clear on the proposed separation, this one will do attestation_spdm_ops? Now it is the same file as pci_tsm_ops.
+The biggest update we have here is the sysreg infrastructure is now shared
+with S390. Included here is the arm64 patch prefix which is on a topic
+branch appearing in both ours and the KVM/s390 pull [1]. Besides that, we've
+picked a bunch of new architectural features for protected VMs and various
+minor fixes and improvements throughout the shop.
 
-Yes, it should be split, the attestation driver is for spdm.
+I do not see the fix volume decreasing, so please anticipate several pull
+requests coming your way this release cycle. Also, I notice you haven't
+pulled Marc's final batch of fixes yet [2]. Ideally that goes into 7.4,
+if you want me to pull the fixes and re-tag then please let me know.
 
-tsm is to handle connect and the viommu.
-
-> > It is not so many files so I didn't think we needed more dirs?
-> 
-> Looks like it, yes. Thanks,
-
-Okay I picked up this series then
+Hope you get to have a restful holiday break. Please pull :)
 
 Thanks,
-Jason
+Oliver
+
+[1]: https://lore.kernel.org/kvm/20261210154702.50581-1-borntraeger@linux.ibm.com/
+[2]: https://lore.kernel.org/kvmarm/20261211135514.2777344-1-maz@kernel.org/
+
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
+
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/kvmarm/kvmarm.git/ tags/kvmarm-7.5
+
+for you to fetch changes up to fac859ecd6fe989a322ca8c9e8dfb2a3428bf207:
+
+  Merge branch 'kvm-arm64/optimize-pagesplit' into kvmarm/next (2026-12-15 22:00:06 -0800)
+
+----------------------------------------------------------------
+KVM/arm64 changes for 7.5
+
+ - Expand the set of CPU features exposed to protected VMs, adding
+   support for self-hosted debug and SVE alongside a laundry list of
+   previously hidden features that already have hypervisor support
+
+ - Minor restructuring of KVM/arm64's sysreg emulation and associated
+   headers so they can be shared with the arm64 variant of KVM on s390
+
+ - Optimize hugepage splitting by allowing page table walks to limit
+   how far down the hierarchy they descend, avoiding unnecessary visits
+   of level-3 PTEs and improving dirty log ioctl latency
+
+ - Additional stage-2 MMU optimizations, resuming page table teardown
+   at the next valid IPA and fast-failing PMD promotion for non-PMD
+   folios to avoid an unnecessary host stage-1 walk
+
+ - Improvements to pKVM hyp tracing, adding tracepoints for guest and
+   host HVCs along with ESR exception class reporting in hyp_enter
+
+ - Various fixes across KVM/arm64, including stricter enforcement of
+   disallowed AArch32 execution, clearing VDISR_EL2 when FEAT_RAS is
+   hidden, skipping empty TLBIs on unmap, enforcing the 16-bit INTID
+   limit on the GICv5 IRS, topping up the MMU memcache on stage-2
+   faults, and always trapping MPAM registers
+
+ - Debugging improvements to the set_id_regs selftest
+
+----------------------------------------------------------------
+Atish Patra (1):
+      KVM: arm64: Skip deferred TLB invalidation for empty unmaps
+
+Fuad Tabba (28):
+      KVM: arm64: Resume stage-2 teardown where the walk stopped
+      KVM: arm64: Resume a pKVM stage-2 teardown at the next mapping
+      KVM: arm64: Only allow ptrauth for a pVM on a system with full ptrauth
+      KVM: arm64: Don't advertise the host's MTE_frac to protected VMs
+      KVM: arm64: Add support for self-hosted debug in protected guests
+      KVM: arm64: Remove redundant kern_hyp_va() calls from the pKVM FP sync
+      KVM: arm64: Allocate a protected vCPU's SVE state at EL2
+      KVM: arm64: Advertise ID_AA64ZFR0_EL1 to protected VMs
+      KVM: arm64: Allow protected VMs to use SVE
+      KVM: arm64: Move the VM's FGU initialisation into config.c
+      KVM: arm64: Report an incomplete feature map with WARN_ON()
+      KVM: arm64: Advertise the GICv3 CPU interface to protected VMs on GICv5
+      KVM: arm64: Compute a protected vCPU's fine-grained traps at EL2
+      KVM: arm64: Advertise TCR2, SCTLR2, S1PIE and S1POE to protected VMs
+      KVM: arm64: Advertise MOPS to protected VMs
+      KVM: arm64: Advertise FPMR to protected VMs
+      KVM: arm64: Advertise HBC, CLRBHB, RPRFM, CSSC and LUT to protected VMs
+      KVM: arm64: Advertise FAMINMAX, LSFE, LSUI and FPRCVT to protected VMs
+      KVM: arm64: Advertise AFP and RPRES to protected VMs
+      KVM: arm64: Advertise ECBHB, TIDCP1, TTST and LVA to protected VMs
+      KVM: arm64: Advertise FP8 and F16MM to protected VMs
+      KVM: arm64: Advertise ECV, HAFT and ETS3 to protected VMs
+      KVM: arm64: Trap guest MPAM accesses whenever MPAM is implemented
+      KVM: arm64: gic-v5: Limit IRS_IDR2.ID_BITS to 16 bits
+      KVM: arm64: Kill the VM if a guest enters AArch32 when it isn't allowed
+      KVM: arm64: Remove AArch32 from the host's view of protected VMs
+      KVM: arm64: Update the host's copy of a protected vCPU's mode on every exit
+      KVM: arm64: Use the VM's ID_AA64PFR0_EL1 to check if AArch32 is allowed
+
+Leonardo Bras (3):
+      KVM: arm64: Avoid re-testing walk_continue
+      KVM: arm64: Add support for early termination of table walk recursion
+      KVM: arm64: Make stage2_split_walker() skip unnecessary walks
+
+Lorenzo Stoakes (ARM) (1):
+      KVM: arm64: Unconditionally top up the mmu memcache on user fault
+
+Marc Zyngier (1):
+      KVM: arm64: Mandate CONFIG_ARM64_RAS_EXTN for KVM support
+
+Mark Brown (3):
+      KVM: selftests: arm64: Report set_id_reg reads of test registers as tests
+      KVM: selftests: arm64: Report register reset tests individually
+      KVM: selftests: arm64: Make set_id_regs bitfield validity checks non-fatal
+
+Minhang Zhang (2):
+      KVM: arm64: Clear the guest's view of DISR_EL1 when RAS is hidden
+      KVM: arm64: Only clamp MTE_frac when the VM has MTE
+
+Oliver Upton (7):
+      Merge branch 'kvm-arm64/mmu-misc-7.5' into kvmarm/next
+      Merge branch 'kvm-arm64/pkvm-cpu-features' into kvmarm/next
+      Merge branch 'kvm-arm64/hyp-trace-7.5' into kvmarm/next
+      Merge branch 'kvm-arm64/selftests-7.5' into kvmarm/next
+      Merge branch 'kvm-arm64/sysregs-s390' into kvmarm/next
+      Merge branch 'kvm-arm64/fixes-7.5' into kvmarm/next
+      Merge branch 'kvm-arm64/optimize-pagesplit' into kvmarm/next
+
+Steffen Eiden (11):
+      KVM: arm64: Route VM ID register accesses through helpers
+      KVM: arm64: Refactor idreg caching into dedicated structure
+      KVM: arm64: Extract number of sys_reg_desc into a constant
+      arm64: sysreg: Convert OSLSR to automatic register generation
+      arm64: vdso: Define ARM64_S390_COMMON=1 for all vdso builds
+      arm64: Prepare headers for sysreg sharing with s390
+      arm64: Share system register related headers and functions with s390
+      KVM: s390: arm64: Prepare for sharing arm64 SVE and ftr-reg code
+      KVM: arm64: Prepare sys_regs.c for sharing with s390
+      KVM: arm64: Share system register code with s390
+      KVM: arm64: Remove unused gicv5 include
+
+Vincent Donnefort (6):
+      KVM: arm64: Fast fail transparent_hugepage_adjust() for non-PMD folios
+      KVM: arm64: Add missing exception classes to kvm_arm_exception_class
+      KVM: arm64: Use HYP_REASON_ERET_HOST on trace_hyp_exit from PSCI_CPU_ON
+      KVM: arm64: Add ESR class to the hyp_enter hyp event
+      KVM: arm64: Add guest_hvc hyp event
+      KVM: arm64: Add host_hvc hyp event
+
+ Documentation/arch/arm64/asymmetric-32bit.rst   |   4 +-
+ Documentation/virt/kvm/arm/pkvm.rst             |  13 +-
+ arch/arm64/include/asm/cache.h                  |   3 +
+ arch/arm64/include/asm/cputype.h                |   3 +
+ arch/arm64/include/asm/kvm_arm.h                |  13 +-
+ arch/arm64/include/asm/kvm_emulate.h            |   5 +-
+ arch/arm64/include/asm/kvm_host.h               | 105 ++++---
+ arch/arm64/include/asm/kvm_hyp.h                |   6 +
+ arch/arm64/include/asm/kvm_hypevents.h          |  55 +++-
+ arch/arm64/include/asm/kvm_pgtable.h            |  11 +-
+ arch/arm64/include/asm/kvm_pkvm.h               |  16 +-
+ arch/arm64/include/asm/spectre.h                |  13 +-
+ arch/arm64/include/asm/sysreg.h                 |  12 +-
+ arch/arm64/kernel/vdso32/Makefile               |   2 +
+ arch/arm64/kvm/Kconfig                          |   1 +
+ arch/arm64/kvm/arm.c                            |  34 ++-
+ arch/arm64/kvm/config.c                         |  36 ++-
+ arch/arm64/kvm/guest.c                          |  11 +-
+ arch/arm64/kvm/hyp/include/hyp/switch.h         |  10 +-
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h      |  15 +-
+ arch/arm64/kvm/hyp/include/nvhe/pkvm.h          |   1 +
+ arch/arm64/kvm/hyp/nvhe/Makefile                |   4 +-
+ arch/arm64/kvm/hyp/nvhe/hyp-main.c              |  31 +--
+ arch/arm64/kvm/hyp/nvhe/pkvm.c                  |  73 +++--
+ arch/arm64/kvm/hyp/nvhe/psci-relay.c            |   2 +-
+ arch/arm64/kvm/hyp/nvhe/switch.c                |  18 +-
+ arch/arm64/kvm/hyp/nvhe/sys_regs.c              | 355 ++++++++++++++++++++++--
+ arch/arm64/kvm/hyp/pgtable.c                    |  71 ++++-
+ arch/arm64/kvm/hyp_trace.c                      |  52 +++-
+ arch/arm64/kvm/mmu.c                            |  67 +++--
+ arch/arm64/kvm/pkvm.c                           |  11 +-
+ arch/arm64/kvm/reset.c                          |   2 +
+ arch/arm64/kvm/sys_regs.c                       | 144 ++++++----
+ arch/arm64/kvm/sys_regs.h                       |   1 +
+ arch/arm64/kvm/vgic/vgic-irs-v5.c               |   4 +
+ arch/arm64/tools/sysreg                         |  14 +
+ arch/s390/kvm/arm64/arm.c                       |   2 +
+ arch/s390/kvm/arm64/guest.c                     |   6 +
+ include/kvm/arm_arch_timer.h                    |   2 -
+ tools/arch/arm64/include/asm/sysreg.h           |  12 +-
+ tools/testing/selftests/kvm/arm64/set_id_regs.c | 152 +++++++---
+ 41 files changed, 1030 insertions(+), 362 deletions(-)
