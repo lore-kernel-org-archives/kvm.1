@@ -1,118 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457468;
-	b=oUutxb6KcvNZxOLTfJ94GiwxOFMFrTSffI+SNmTfpe60qwavHhQnSr24lVv+dc7jIc2N
-	 rslgR7a+1JI7mYeVIIcsjHMOzb/wA0+ExvFBxHjYsZPdL4GJ6l9jpPeQ7l7dZNZmCFwbi
-	 V4Gsyj2qWHH+Oxo+hy/Q7xv/ws1wPPVIk8pAYcptAW/jQWLHnPdiHpYDCBTNKM3D8bc8S
-	 xad8f8AyDL6kl7nQ86JZDrx/fgW9AxrTAipjue2RnHZp5zsCOOZAnTjcGtWPSlfGdxOZs
-	 onqXxOEdG7sKHH5wby5v1+k83dN2icr0MAYhj/gEJhHVY02Om/O8zU/tyLjptye63Bw==
+	t=1797457612;
+	b=iKnIYknkzbDGiRMgG18DNqhcTI1tSAMPGdsV7q5MDHWTfnSCJJj/23BIKz5YI0Q4OWgr
+	 FGe0At15dXysD4oFSr/WMVeBap/VjDdqODD3H5cBlMVSG4mrYj5Bd4+NQY7EeTF7PI7+b
+	 DqpInzGQY1mxs6EPK1vvZc8pBJ7n6AtcQZffO4Qv99hyICSt9GOIZn7EWQVtraN39Xgjq
+	 9OztshtbqFXVmny5EObTXCxFWsDqTnHdCSsXD/U4CaOTaBrNJguN+jpVCtSk/b/KexVB2
+	 cSLklCMprMbeFdRVSYDLIqWuSI2+fJ8odVgcimMCbmrrMlJiVX2s/FOcv9ESxgWpwvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457468;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=3zHipBPKF589T6u1nUkSrZayG9+q/WrJ9RtcMnMhuxg=;
-	b=DQQj1YA1QZXF0KIoyQyBwXpbrCqNFJKHrh6rw0NmDt3hKA+uMDgdMtwgis9Kg3acDa3O
-	 bgkXdmx8l0bXJni9r7qcdVJwjentwD91V2QRb1pm+q5XUF36T/3uBt33ZifX3tOjGc8RI
-	 u+1gzwKy7Z+xuBOWjCY35F+oLTtGv8CxSsTqhjt5yLZw3bnBTP2YwxGnNLvcNFHZlIFtI
-	 U5EVIdAoJnlnpkoLGB3PawnxjObpE++bKjwUGUmlHXaps82ivXWEKO6ODHbI0a3xTIZXO
-	 fmKDn+LBA2bL7WvKKagDXg6a0EV/334xPkSgoOrvzBC3ITb9K8O5zvvBcHMB/FxzTrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457612;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=K9+XvaLanTld9JEo9w5JRxFvLX2MeVZwRzRg4JAJ+kE=;
+	b=1i0dJCOOACc3zx0/+86FA9yP1scbYcrtnCxcnO73rPRX8KsWuFCnB3heYONpQqvCurgM
+	 rFjUHLwas6Fb9ki8xHxU4k7JhKx7bQxWXvSXKPx7Po0mAlTnf+JsDXC4poAR0Iz5VNQ+t
+	 Aeuh5L+sMQwKhW3uxrGaahRVAC9U6yD9tWvjhcl7ALKhGWqDmBfDSLSyE/4ndHWjn6lSl
+	 Er6mk3rERSge5yKAQCvDnB6nPR9XLeVk6xmejFcUot815F5Y+ZS5MWBEAPJytgEBV8yxG
+	 aEKf4+at8URAY+1ocywlIgybM+Zxoegv8uoQjsNTqNF+JsUDVtHSik3PTsTRHawGcCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFGPZmn9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KluUrc5M;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D3BF606A68C;
-	Wed, 16 Dec 2026 21:44:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC959606A327
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 21:46:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC959606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oFGPZmn9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED84A1F00936;
-	Wed, 16 Dec 2026 21:44:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797457468;
-	bh=3zHipBPKF589T6u1nUkSrZayG9+q/WrJ9RtcMnMhuxg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=oFGPZmn94yXcaZNVumGDYSWF9D0GGhxEtPfM/csP3BqqYTNhguzXKWvRkIllkh2X5
-	 QXhL0oWN4HaLEj2GDiasNrrUwObTuFjbrI6q83TGBpJSEKWJiL2Zbxaj6GDlY7IbNM
-	 tNXXlt4FoVdoBVRLCo5wd0m0yUBcoE7u/l7yhvfwO7Z/+et2+vJI2ypbYHxVqA7QQL
-	 oAI+3q+D6kP33O+XDe9TtsNTolI5FsakHu3YCe8MLyr+sJmbJWGNmIY02Q5aDo8Rkf
-	 JLXKDoJ+RN0rW667SRbOl/XKyWbFKVhAbukxOTWd2bDQH+DJKtE+qh4EvLHc6ni+Oo
-	 1u2bHPEE74L5g==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xdwnR-0000000CLis-1u9d;
-	Wed, 16 Dec 2026 21:44:25 +0000
-Date: Wed, 16 Dec 2026 21:48:21 +0000
-Message-ID: <874iccoq1m.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Dmytro Maluka <dmaluka@chromium.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	Amit Machhiwal <amachhiw@linux.ibm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Colton Lewis <coltonlewis@google.com>,
-	Eric Auger <eauger@redhat.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Gautam Menghani <gautam@linux.ibm.com>,
-	Gavin Shan <gshan@redhat.com>,
-	Gokul K <gokul02k@gmail.com>,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Hiroyuki Katsura <hk590@cam.ac.uk>,
-	Itaru Kitayama <itaru.kitayama@fujitsu.com>,
-	Jack Thomson <jackabt@amazon.com>,
-	Jiaqi Yan <jiaqiyan@google.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Jonathan Davies <jonathan.davies@nutanix.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Leonardo Bras <leo.bras@arm.com>,
-	Like Xu <likexu@tencent.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Mark Brown <broonie@kernel.org>,
-	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
-	Oliver Upton <oupton@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Sebastian Ene <sebastianene@google.com>,
-	Sebastian Ott <sebott@redhat.com>,
-	Shen Yongchao <grayhat@foxmail.com>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Stefan Teodorescu <fane@google.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Steven Price <steven.price@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Tharit Tangkijwanichakul <tharitt97@gmail.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Wang Han <wanghan@linux.alibaba.com>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Yuan Yao <yaoyuan@linux.alibaba.com>,
-	Zenghui Yu <zenghui.yu@linux.dev>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	Chuanxiao Dong <chuanxiao.dong@intel.com>,
-	Grzegorz Jaszczyk <jaszczyk@chromium.org>,
-	Vineeth Pillai <vineeth@bitbyteword.org>,
-	Aashish Sharma <aashish@aashishsharma.net>
-Subject: Re: [GIT PULL] KVM/arm64 updates for Linux 7.4
-In-Reply-To: <ayLFJ7nnvZYeYCsR@google.com>
-References: <20261014162126.964330-1-maz@kernel.org>
-	<CABgObfYVHtFGopM=vCY2vt2N-CON=_5BN4YFiZknwvyrgP5mfw@mail.gmail.com>
-	<86qzhs1ay2.wl-maz@kernel.org>
-	<CABgObfbkbEY_MuD7Y=Y1GYSrHjp=nKfE8-Vy+QHqKMyCVurJ9Q@mail.gmail.com>
-	<86pkxc1acv.wl-maz@kernel.org>
-	<ayLFJ7nnvZYeYCsR@google.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KluUrc5M
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0329e57eeso558735ad.3
+        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 13:46:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797457611; x=1798062411; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=K9+XvaLanTld9JEo9w5JRxFvLX2MeVZwRzRg4JAJ+kE=;
+        b=KluUrc5Mo2ciBHP7zIydMTlj2vpuCo7wOwOnuQcPnyjXYaEa7spvrq5vY5PHU2KxGt
+         l29dfgz01P6HHqiaOEoBlydvGNpn49ph1vbgZlANnijguzAC4CeiZ3LpLiOfxV9T5ksc
+         OcKMssAxxCcRndSYgWCQtz/mhazBuHksq6x2Ww0c+3sAsDvsxbExocR1QtvakqaMDwm1
+         RCkpK6SmhhQ0pDFSoCth+VOSH0JYsptxeF/pUcLATu/l02tL/W3l/6J8Zwlnrl2SZ+/0
+         ISjGSueBXidAlREA8+mZTeYfEzTVACVFQZ85eBHbynReL1h7A182e+55z+XDBPDoBtyp
+         rHng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797457611; x=1798062411;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=K9+XvaLanTld9JEo9w5JRxFvLX2MeVZwRzRg4JAJ+kE=;
+        b=yEDA9+NhpdEQBVKxk+fQ94AMsJPpbZC7oRQR1pNyFp40n+WrWe18ePz7VsdwWOd1vS
+         r9hERSocjfDw87X8WHF8gGZWI4HR0LHLxrG5VTijVMJboJVqge+S64TcoYw6RZBMYlqJ
+         WcrQxqUL0f00akyxt0zMh0G2qVVMP55HB2VWihsLIFFgA4sapi5Dfd8PUXotKcngwcDs
+         zE5YhKGSI/LrevsvwHFoapw43bVFxjHwJotsn8J7Ik0iJHRdKv8tjXCalSJ3mgqlLscg
+         Gx3sk0soswgU1XnZycFguUeX+0WL/4QcpUzyc4/WIsU0HLWpsiMo/y/Tb0/fPIVbvVEy
+         vWHA==
+X-Forwarded-Encrypted: i=1; AL+hErG6Z6I+jBTPLpRtEEZyk3sE5E2nY4WEMvc1qJaNV8BGN4VTmfc87Lta3aEAnNGReRRGfcw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEV1oSrtTEMC+ZPapqpY5B06ZDNlZk9zGtP9aNHW7d04RR01dgm
+	9DA7RswdGJnzc6Znd4YUOtCfoZjOq23H3qNXXZpVIlWDfj2zIgP/coG5uwzzWfK3vqFAOpAGN9M
+	yL/qoOQ==
+X-Received: from pga14.prod.google.com ([2002:a05:6a02:4f8e:b0:ce1:5921:fc59])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6372:45a4:b0:41e:2dc:26b8
+ with SMTP id adf61e73a8af0-428303f7218mr4362756637.40.1797457610839; Wed, 16
+ Dec 2026 13:46:50 -0800 (PST)
+Date: Wed, 16 Dec 2026 13:46:49 -0800
+In-Reply-To: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -121,75 +79,77 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=UTF-8
+Mime-Version: 1.0
+References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
+ <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal> <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
+Message-ID: <ayMGyaESW6l0qNkc@seanjc-mac.roam.internal>
+Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
+ leaving nested
+From: Sean Christopherson <seanjc@google.com>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
+	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: dmaluka@chromium.org, pbonzini@redhat.com, amachhiw@linux.ibm.com, catalin.marinas@arm.com, coltonlewis@google.com, eauger@redhat.com, fuad.tabba@linux.dev, gautam@linux.ibm.com, gshan@redhat.com, gokul02k@gmail.com, hemanth.selam@gmail.com, hk590@cam.ac.uk, itaru.kitayama@fujitsu.com, jackabt@amazon.com, jiaqiyan@google.com, joey.gouly@arm.com, jonathan.cameron@oss.qualcomm.com, jonathan.davies@nutanix.com, kmehltretter@gmail.com, leo.bras@arm.com, likexu@tencent.com, ljs@kernel.org, broonie@kernel.org, nsg@linux.ibm.com, oupton@kernel.org, rdunlap@infradead.org, sascha.bischoff@arm.com, seanjc@google.com, sebastianene@google.com, sebott@redhat.com, grayhat@foxmail.com, xueshuai@linux.alibaba.com, fane@google.com, seiden@linux.ibm.com, steven.price@arm.com, rostedt@goodmis.org, suzuki.poulose@arm.com, tharitt97@gmail.com, vdonnefort@google.com, wanghan@linux.alibaba.com, weilin.chang@arm.com, will@kernel.org, yaoyuan@linux.alibaba.com, zenghui.yu@linux.dev, yuzeng
- hui@huawei.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, chuanxiao.dong@intel.com, jaszczyk@chromium.org, vineeth@bitbyteword.org, aashish@aashishsharma.net
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Wed, 16 Dec 2026 17:06:47 +0000,
-Dmytro Maluka <dmaluka@chromium.org> wrote:
+On Wed, Dec 16, 2026, Yosry Ahmed wrote:
+> On Wed, Dec 16, 2026 at 1:23=E2=80=AFPM Sean Christopherson <seanjc@googl=
+e.com> wrote:
+> >
+> > On Wed, Dec 09, 2026, Yosry Ahmed wrote:
+> > > KVM flushes the TLB on nested VM-Enter and nested VM-Exit, but not wh=
+en
+> > > forcefully leaving nested. In this case, L2 TLB entries can leak into
+> > > L1. Flush the TLB after forcefully exiting L2, similar to nested
+> > > VM-Exits.
+> > >
+> > > Note that vmx_leave_nested() handles this correctly, as it reuses
+> > > nested_vmx_vmexit(), which handles the necessary TLB flushes on an L2=
+ ->
+> > > L1 transition.
+> >
+> > I would very strongly prefer to have svm_leave_nested() synthesize a ne=
+sted #VMEXIT,
+> > and yes, send that to stable@.  As Sashiko pointed out[*] (and I'm pret=
+ty sure I've
+> > pointed out the same TSC issues), there are more flaws lurking, probabl=
+y far more
+> > than we realize.
+> >
+> > AFAICT, this doesn't have a hard dependency until the nSVM portion of t=
+he series,
+> > so I'm thinking I'll grab these shortly after the 7.5 merge window:
+> >
+> >   KVM: nSVM: Drop svm->nested.initialized
+> >   KVM: SVM: Only flush the fallback ASID when used by a different vCPU
+> >   KVM: SVM: Use a static ASID per vCPU
+> >   KVM: SEV: Explicitly initialize the per vCPU ASID on SEV VM migration
+> >   KVM: SEV: Expose sev_get_asid() outside of sev.c
+> >   KVM: SEV: Do ASID initialization at VMCB initialization
+> >   KVM: SVM: Fallback to flush everything if FLUSHBYASID is not availabl=
+e
+> >   KVM: SVM: Add helpers to set/clear ASID flush in VMCB
+> >   KVM: x86/mmu: Support specifying reserved TLB tags
+> >   KVM: VMX: Generalize VPID allocation to be vendor-neutral
+> >   KVM: SVM: Document number of ASIDs CPUID setting
+> >
+> > and then let you iterate on the nSVM side of things.  Or I may post a n=
+ew version
+> > of just the above patches in order to pre-resolve conflicts with "Alway=
+s target L1
+> > when handling steal-time PV TLB flushes" (which is what got me looking =
+at this).
 >=20
-> On Wed, Oct 14, 2026 at 06:05:20PM +0100, Marc Zyngier wrote:
-> > On Wed, 14 Oct 2026 17:56:40 +0100,
-> > Paolo Bonzini <pbonzini@redhat.com> wrote:
-> > >=20
-> > > On Wed, Oct 14, 2026 at 6:52=E2=80=AFPM Marc Zyngier <maz@kernel.org>=
- wrote:
-> > > >
-> > > > On Wed, 14 Oct 2026 17:30:50 +0100,
-> > > > Looks pretty good to me:
-> > >=20
-> > > Good, applied (I idly wonder what the x86 maintainers would think of
-> > > KVM growing a memory allocator...).
-> >=20
-> > If x86 ever grows something like pKVM, I have no doubt that this will
-> > be a requirement, just like the whole caretaker thingy will eventually
-> > grow into a full-blown hypervisor.
-> >=20
-> > Bloat knows no boundary!
->=20
-> FWIW in our out-of-tree pKVM/x86 implementation we are not using an
-> allocator like this. We keep using the "legacy" method that arm64 used
-> to use, i.e. the host allocates contiguous page-aligned memory for
-> hypervisor's structures and donates them in-band in hypercalls. For x86
-> use cases (i.e. without TrustZone in the picture, etc) that seems to
-> work well enough so far.
+> IIUC, you want svm_leave_nested() to be reworked to synthesize a
+> nested #VMEXIT as the stable backported fix *and* a prerequisite to
+> the rest of the series (the nSVM) portion, and you'll grap patches
+> 2-12 in the meantime. Did I get that right?
 
-If you don't need it, that's absolutely fine. pKVM/arm64 has the need,
-and what it needs it gets. It is that simple.
-
-> And we couldn't really use this arm64's allocator as is. Dynamically
-> mapping and unmapping hypervisor VAs to arbitrary PAs requires flushing
-> TLB for hyp stage-1 for all CPUs immediately upon an unmap, which we
-> can't just do, since on x86 (at least on Intel) flushing a remote CPU's
-> TLB requires sending an IPI to that CPU (or any other way to interrupt
-> it), while interrupts are disabled in the hypervisor.
-
-Sorry, but I can't bring myself to care about lesser architectures ;-)
-
->=20
-> So we have to avoid modifying any hyp stage-1 mappings at runtime (we
-> can remove and re-add mappings, but not change them), in particular to
-> avoid re-mapping a VA to a different PA. That might seem quite
-> restrictive, but, well, pKVM is supposed to be a small simple
-> specialized hypervisor.
-
-No. pKVM is supposed to be a *useful* hypervisor, and not a limited
-toy. It is expected to be strictly equivalent to the "full fat" KVM,
-only with added CoCo guarantees. Every aspect of it that is not in
-line with KVM is a bug that will eventually have to be fixed.
-
-Maybe pKVM/x86 will one day be a thing (sorry, out of tree doesn't
-count) and be more restricted in what it does, but as I said above, I
-don't feel that I need to care about that.
-
-Thanks,
-
-	M.
-
---=20
-Jazz isn't dead. It just smells funny.
+Ya.  Unless you don't think it needs to be a prereq for the nSVM part of th=
+is
+series?  Honest question.  I haven't spent any meaningful time trying to un=
+derstand
+the implications, I just assumed that it's a hard prereq since it's patch 1=
+.
