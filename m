@@ -1,76 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797460372;
-	b=S/01YUq7I2ctGmn+OBHHu2U/mdXr6SNVPd/pHLNODf/zatkiIYW32OKwtVA2AyYR3+x2
-	 bSjookaoeN8dZpOQNdptd1uQyrDSLxZgjMokasXCJndEIq/JPzx+gtb2DqhN9X2tCvKYs
-	 FzHwxOTc5hp87keNkMY56BSd1H4ucTehwbYxZrM7f11BL3TNy42CVdvmit1WVBc/5Z8zV
-	 IFkSLPTmsADgLrzUsvzclfBSWlmX/fMNRuuFW+cE9pCWklveDBJYTcou7528mKzoNa79T
-	 SQzMCgX4Ufu1kMikCeYGGHo7qaMIeKiejaC8zIGNNWbbl3S9hUwIa+29aWeDLJ/43Pw==
+	t=1797460917;
+	b=gj7XV2vR0meNcWuiJHDoInre+AGOPPuOlrA7wPzOiFH1v7EkiU5TmK/KbKtH3ELMw6ew
+	 f6nf96q1TuaUBaFHOCoKLiFRH5O92oBeJTyu68jswt/1GKw7IchQIBjqmdGWmmiOt1wOz
+	 jYDDstHCuBs667dNlU3gLkEdUzZHreln8IMS1rkAJbskqXDCUa5aQudTZJCxhBfXxfV2O
+	 Zxj4SVvlxE5aNrA/3gbX4uYtio9aqgFS05yU/Sgx9RGi7NYGmW1RZaEqGMdy9xmmdsgja
+	 azeDA+FVTSvVnTbfmeOuU2Sdobe/SMANpjYp+o4QzTK6UYoRbP1AF+jbtTpV4NTT8fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460917;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mvzlKPkPWPGsdTfx/eSC3GOevvVkJBEJQQCatibUCo4=;
-	b=iPLSkS7l07QczQEvi83jEJLVzIeWKxsnIRDlO7CZuVGA1kF5v677+sNMVihlfe/ZowVA
-	 llBRGr0W2rPQiQqZ3oiwW9gBy41VXnTKiF7pFnz8vMhUpmrjWRRmZ/MTnxnowXgWkqWua
-	 R1p99DB9G3UmswJzU4ysBW4+MjRs+eY/uxtcPph9tIhUegENYJZfrYkZBuH8zDNA9GUSS
-	 9GArouqL8Ya82tbtFnCBDdMZP47kzKED1srDPMKVIuMTZAhSey5CJv7+HxBLFquKbtJpj
-	 YZQ8lj3+0Ag1amI1KXIyn6ysdZDSCcn46EscMnfk2io01epVJ/Jazgkcru9vY67QQfQ==
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=+P8mcGPf7ThNowAbmIw+orSdSCPre/3FGTqtFgoba4U=;
+	b=qAXpM8vvWGZPOgyKPDjjqrla5q90MJAv1L7Qxn1PUAhVhjxAUEaYp41vJaxBXBV306mP
+	 2lgzEX4rlEyKuowxKrKVSbWIFL3BjPVvPn4faJk2WysTfW5xIG6cLtYDNFrBRyHzYj0jw
+	 xX5fMu0+opiYas9wNTDtf7w6JasLEIG20fhvaILhu5LU4TChn83mNKmxdXXFw+Dhm8T9A
+	 vj9XAIMsX9araBC7GARbSL1qulCu8IY1kaqoVmK574CkPBIj8ShiWGh3T4dELQKlGzawt
+	 0JEXlemHxQP0pBwLNXFBaxElXHIgtfnFx2ViQ6mOIgZAUhO6aY2lLymY584c1Kj8BCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m5e38fPr;
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WG5PYUlX;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BFDD606A336
-	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 22:32:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BFDD606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450D1606A321
+	for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 22:41:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 450D1606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=m5e38fPr
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdb8c46e240so70555a12.1
-        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 14:32:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WG5PYUlX
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5804a635d4eso160135b6e.2
+        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 14:41:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797460371; x=1798065171; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mvzlKPkPWPGsdTfx/eSC3GOevvVkJBEJQQCatibUCo4=;
-        b=m5e38fPrfimTnTAcUoH1Jl9Rq4CvXWFSRABoBY2j8BsBRNHZM6LDQfPb5kyQQoSemv
-         39pusXe1hbV1hrPR5T80/pq081JQ1d8u6cL6u0pk0jZrpKoygzAq0NjT3E+KHea98vZ7
-         TauFnOBOq075E67pnmE0B+FweRGx8+8BKhtuBHVoJQ8118ZNlETQ3fqvS7UvzSyLL8NO
-         g6QDwX1dU+wKeEFksVdcQ9tO4IrIAddVPWiblgOj6WXjfJwXUBJHBidd9kAK3u7BTt3J
-         rV6MXlGUvnfB7NIx/Eb9kxol35PjbpWDKTKxtKwB6sVndjkai74m38Mo+72YylOGJFaM
-         Q5BQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797460371; x=1798065171;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797460916; x=1798065716; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mvzlKPkPWPGsdTfx/eSC3GOevvVkJBEJQQCatibUCo4=;
-        b=D/JDR0YaboQv15oVYsb38NNRQ9RX3SXSpGBjJFe5Tc48Oguq05bA+8BViJn+54Z3Mp
-         GD8LP8+dk26fL50sT0hKC1x4xdNKkW8ri6/fndRlkkgXClQVDoFBPkUsR8YJjgtPIiDs
-         lao7qMeO3LG6EoUMzOxKyk6slcGD0qbjkNvUDTibD2yQoxDjZ2tT9E/HV/w7IShwjRNd
-         cT+m14xqRqmhTzuh1clHdwSqkFDIEIZj4a1e4n0u/1rF5Kd+AMnj/WmTUN5PWMivCKe7
-         LHL+T0p/6Z71uTGPsbMF5R6eu7kck8CVq7/TKJ/DD8QwtKX66zvwd8lzVEu/YI2kZAqI
-         JQTA==
-X-Forwarded-Encrypted: i=1; AL+hErG7BOhQh34zBvpoB2X5wfcVO0T8i0+do47UsTa5vB6KZe/CMU1CEKMizX2sKlKVEhvBu7Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHN/h3EyMeJ9R3b6zyy2XFP9uI6AKkhblFXxLO3zO77OT6KyiKi
-	G3KI3JziPBemm5d+VxZ8Yf0CF89Aqx1AAwbb7hsokFBH4M77O5VHgwsvFPXYYdNkTisPOufNuIw
-	yObDfIA==
-X-Received: from pga4.prod.google.com ([2002:a05:6a02:4f84:b0:ce1:708c:b9f4])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:958f:b0:425:7c5d:d6a0
- with SMTP id adf61e73a8af0-428306f5163mr4411544637.49.1797460371291; Wed, 16
- Dec 2026 14:32:51 -0800 (PST)
-Date: Wed, 16 Dec 2026 14:32:50 -0800
-In-Reply-To: <874iccoq1m.wl-maz@kernel.org>
+        bh=+P8mcGPf7ThNowAbmIw+orSdSCPre/3FGTqtFgoba4U=;
+        b=WG5PYUlXE7m3Pg4gCdCe2Ig9QCrnXbfzj1WDKgOI8reORnman9NlE+wgec8Djbxbzv
+         8qdIiNcgsIDRb0KIIMCKsF6o/8eC+aZPbwb/7ftEDWS+ig+/WEwTNilDioAy8VVioBHv
+         YFmNhWlif58dbLfbEIPmR3zkd19tE5WXNhDC4uB2CNhr9dSHawfzpmJJtdA/aG4arAw9
+         XBzvcT8DqehAjAWRijovPdEZzDXTdUHkMb9L5cRHcL4Tn7sCHCGJEdNX/4QXPmShprwM
+         WUELi6TK0ZCVKnqu79ixLZYSS0nBqdmQgKPtLQhXT++bcMiDMUat6sTItTnR/Vk65H+A
+         rP1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797460916; x=1798065716;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+P8mcGPf7ThNowAbmIw+orSdSCPre/3FGTqtFgoba4U=;
+        b=Zg7PthAuP2mJtVjaZfHTI5Lbr3YSEmALRBoV3+39V1QnpkNaqbq0L9Kx+CtgExlg35
+         iZOrrr3Y5/jTSR2F68vZRkfzEiPjGI/+BlXsavtdhj0gY4KIVc55Id2+Ue9q6fM2I+KT
+         QX8C47drTJ/j6Vh2H4/QYBuS2AwQr2zS4XcJy7La4hVW1OaR+e2ZsVosv74+c3O4rMOT
+         7y4cRg3TiNmmworT2lMBr2swbv2AUttuZS14OOyR55U8jcrPHpLXYKEcibVoToUXgTa5
+         DPDuQ3+ophQW4y/XVGv8+s4ki8FC4DnGtMUQEvecZY1YcftxfgApLzhnEiWFl3frt2Rq
+         ud7A==
+X-Forwarded-Encrypted: i=1; AL+hErHpZXEGXia/d0ByPh9oL651vuv1Gk10OnwCLiGIrStippZYcFrmfzjw+da6RszUFpt5nqI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdISwH7awD13Z4xHacsRqfMFVdiAW2r+chYidSCdqmru30sJvZ
+	3DTtepOUfUyRAHR1v4ZrD5IURC2Qh6VaxYDGHpc+6yuQ0BoySKsSPV1mTnPbauv6sKhcKXY/7Do
+	bF7rWQQ==
+X-Received: from ila10-n2.prod.google.com ([2002:a05:6e02:520a:20b0:54f:a907:9e11])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1524:b0:549:572c:fd42
+ with SMTP id 5614622812f47-581f1f423d0mr3843723b6e.47.1797460915992; Wed, 16
+ Dec 2026 14:41:55 -0800 (PST)
+Date: Wed, 16 Dec 2026 14:41:54 -0800
+In-Reply-To: <CAO9r8zPEbS70oi2mvY11rbKZJNu2xuGrGSjy+6vHn8oLrDA3zg@mail.gmail.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -80,83 +78,59 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261014162126.964330-1-maz@kernel.org> <CABgObfYVHtFGopM=vCY2vt2N-CON=_5BN4YFiZknwvyrgP5mfw@mail.gmail.com>
- <86qzhs1ay2.wl-maz@kernel.org> <CABgObfbkbEY_MuD7Y=Y1GYSrHjp=nKfE8-Vy+QHqKMyCVurJ9Q@mail.gmail.com>
- <86pkxc1acv.wl-maz@kernel.org> <ayLFJ7nnvZYeYCsR@google.com> <874iccoq1m.wl-maz@kernel.org>
-Message-ID: <ayMRkl6no-xIeC3V@seanjc-mac.roam.internal>
-Subject: Re: [GIT PULL] KVM/arm64 updates for Linux 7.4
+References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
+ <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal> <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
+ <ayMGyaESW6l0qNkc@seanjc-mac.roam.internal> <CAO9r8zPEbS70oi2mvY11rbKZJNu2xuGrGSjy+6vHn8oLrDA3zg@mail.gmail.com>
+Message-ID: <ayMTsvQdRBc8BbS6@seanjc-mac.roam.internal>
+Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
+ leaving nested
 From: Sean Christopherson <seanjc@google.com>
-To: Marc Zyngier <maz@kernel.org>
-Cc: Dmytro Maluka <dmaluka@chromium.org>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Amit Machhiwal <amachhiw@linux.ibm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Colton Lewis <coltonlewis@google.com>, Eric Auger <eauger@redhat.com>, 
-	Fuad Tabba <fuad.tabba@linux.dev>, Gautam Menghani <gautam@linux.ibm.com>, 
-	Gavin Shan <gshan@redhat.com>, Gokul K <gokul02k@gmail.com>, 
-	Hemanth Selam <hemanth.selam@gmail.com>, Hiroyuki Katsura <hk590@cam.ac.uk>, 
-	Itaru Kitayama <itaru.kitayama@fujitsu.com>, Jack Thomson <jackabt@amazon.com>, 
-	Jiaqi Yan <jiaqiyan@google.com>, Joey Gouly <joey.gouly@arm.com>, 
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, 
-	Jonathan Davies <jonathan.davies@nutanix.com>, Karl Mehltretter <kmehltretter@gmail.com>, 
-	Leonardo Bras <leo.bras@arm.com>, Like Xu <likexu@tencent.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Mark Brown <broonie@kernel.org>, Nina Schoetterl-Glausch <nsg@linux.ibm.com>, Oliver Upton <oupton@kernel.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Sascha Bischoff <sascha.bischoff@arm.com>, 
-	Sebastian Ene <sebastianene@google.com>, Sebastian Ott <sebott@redhat.com>, 
-	Shen Yongchao <grayhat@foxmail.com>, Shuai Xue <xueshuai@linux.alibaba.com>, 
-	Stefan Teodorescu <fane@google.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Steven Price <steven.price@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Tharit Tangkijwanichakul <tharitt97@gmail.com>, 
-	Vincent Donnefort <vdonnefort@google.com>, Wang Han <wanghan@linux.alibaba.com>, 
-	Wei-Lin Chang <weilin.chang@arm.com>, Will Deacon <will@kernel.org>, 
-	Yuan Yao <yaoyuan@linux.alibaba.com>, Zenghui Yu <zenghui.yu@linux.dev>, 
-	Zenghui Yu <yuzenghui@huawei.com>, kvmarm@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
-	Chuanxiao Dong <chuanxiao.dong@intel.com>, Grzegorz Jaszczyk <jaszczyk@chromium.org>, 
-	Vineeth Pillai <vineeth@bitbyteword.org>, Aashish Sharma <aashish@aashishsharma.net>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
+	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-On Wed, Dec 16, 2026, Marc Zyngier wrote:
-> On Wed, 16 Dec 2026 17:06:47 +0000, Dmytro Maluka <dmaluka@chromium.org> =
-wrote:
-> >=20
-> > On Wed, Oct 14, 2026 at 06:05:20PM +0100, Marc Zyngier wrote:
-> > > On Wed, 14 Oct 2026 17:56:40 +0100,
-> > > Paolo Bonzini <pbonzini@redhat.com> wrote:
-> > > >=20
-> > > > On Wed, Oct 14, 2026 at 6:52=E2=80=AFPM Marc Zyngier <maz@kernel.or=
-g> wrote:
-> > > > >
-> > > > > On Wed, 14 Oct 2026 17:30:50 +0100,
-> > > > > Looks pretty good to me:
-> > > >=20
-> > > > Good, applied (I idly wonder what the x86 maintainers would think o=
-f
-> > > > KVM growing a memory allocator...).
-> > >=20
-> > > If x86 ever grows something like pKVM, I have no doubt that this will
-> > > be a requirement, just like the whole caretaker thingy will eventuall=
-y
-> > > grow into a full-blown hypervisor.
-> > >=20
-> > > Bloat knows no boundary!
-> >=20
-> > FWIW in our out-of-tree pKVM/x86 implementation we are not using an
-> > allocator like this. We keep using the "legacy" method that arm64 used
-> > to use, i.e. the host allocates contiguous page-aligned memory for
-> > hypervisor's structures and donates them in-band in hypercalls. For x86
-> > use cases (i.e. without TrustZone in the picture, etc) that seems to
-> > work well enough so far.
->=20
-> If you don't need it, that's absolutely fine. pKVM/arm64 has the need,
-> and what it needs it gets. It is that simple.
->=20
-> > And we couldn't really use this arm64's allocator as is. Dynamically
-> > mapping and unmapping hypervisor VAs to arbitrary PAs requires flushing
-> > TLB for hyp stage-1 for all CPUs immediately upon an unmap, which we
-> > can't just do, since on x86 (at least on Intel) flushing a remote CPU's
-> > TLB requires sending an IPI to that CPU (or any other way to interrupt
-> > it), while interrupts are disabled in the hypervisor.
->=20
-> Sorry, but I can't bring myself to care about lesser architectures ;-)
+On Wed, Dec 16, 2026, Yosry Ahmed wrote:
+> > > IIUC, you want svm_leave_nested() to be reworked to synthesize a
+> > > nested #VMEXIT as the stable backported fix *and* a prerequisite to
+> > > the rest of the series (the nSVM) portion, and you'll grap patches
+> > > 2-12 in the meantime. Did I get that right?
+> >
+> > Ya.  Unless you don't think it needs to be a prereq for the nSVM part of this
+> > series?  Honest question.  I haven't spent any meaningful time trying to understand
+> > the implications, I just assumed that it's a hard prereq since it's patch 1.
+> 
+> I don't think there is a dependency, I put this as patch #1 as it's a
+> stable backport, to make it easy to grab separately.
+> 
+> The bug fixed by this patch is that we don't do any pending flushes
+> for L1 if we force exit L2.
+> 
+> Without this series: L1 and L2 share the same ASID, so the missed TLB
+> flush may cause L1 to reuse L2's TLB entries.
+>
+> With this series: L1 and L2 do not share the ASID, the only flush that
+> might be pending for L1 when force leaving L2 is flushing L1's ASID
+> due to L1 using FLUSH_ALL_ASID on a nested VMRUN. This is a much
+> better problem than L1 reusing L2's ASID, especially that I don't
+> think any hypervisor would actually set FLUSH_ALL_ASID in the VMCB to
+> flush its own ASID.
+> 
+> So I think the effect of the bug is narrower with the nSVM part of the
+> series, if anything.
 
-LOL, love you too Marc :-)
+What about "KVM: nSVM: Always switch VMCB before leaving guest mode" though?
+That's what caught my eye.  Hmm, and to some extent, "KVM: nSVM: Service
+local TLB flushes before nested transitions", specifically the need to also
+do svm_set_nested_state() there.  I'm not just worried about functional and
+correctness dependencies, but also the resulting cognitive load of trying
+to review and reason about the nSVM changes knowing that the underlying code
+is flawed.
+
+I agree that from a correctness/safety perspective, using separate ASIDs for
+L1 vs. L2 is a big win.
+
+Regardless, I definitely think it makes sense to grab 2-12 "soon", and then
+do the nSVM stuff on top.
