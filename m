@@ -1,79 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797504018;
-	b=10ODu/h0lJ1Zq7BtJvG9qkBrgt8w74dly0AqPA2eozE8FEQQTm3zpERJX0T7MvEqTI2K
-	 1emHO/M5FTRCQMvVfholyS5p6rPCDEv7yQMKjp4/oWRz1+Ne7IzSqVIbpzJyp2IQEY3WM
-	 LlgaytVTLz2D8q38HuRtl5WqHsRAZlh8/uBK0hXO8GzmnKpFRyljVa7thDiG7tE1gVYMk
-	 chf9ljvHE8NItBvEQxhKgJwF+qLfz+F+dK4315uInog5BeNLIlAccFNlcK8KbxGnJEDSD
-	 j7qwMefqst6LSBdZOizDaBH5tdR3RcW6+HHOzyj8yKYCjn0n9W2VCQ8a3RILQFsMqSw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504018;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Hu1RA5u475W1XWtebQAZsEP2fmSVfrZWq4YMDSHoi3E=;
-	b=OVQGIpZ8OHwhVndeRruhiFW5vgla/sRYGCsKoY29yG8/od0j0mxa/cy0m0Oi9VkvK+Kp
-	 mDAfMhmm1Pkmp21oqGtWUlzqUOed2uTk3GWM25j3gEy0sLxZLtyzu2YCuK8sK2Ki+VaWq
-	 O+7NqmKlCyyVcOxi6VuPNumOa6/soIIJ73Q4L8vU3i6HatRYRfsBrI6aR1aTJrrRscsmK
-	 2u5Fuxn1vVfn7y78GksFphlo9Wha+/DWPTwDCt+GlKzJv7Qao0FKI9fBDoVKMs4GSoVlr
-	 OcaEb2aXH6fkS+7c8UBbiSVCwMA7IXHAlcG1lQwo2aq7myR8yFkvM9J2FcJv+KkL0OQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XxvShFkq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 404A5606A32C;
-	Thu, 17 Dec 2026 10:40:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797504047;
+	b=ySTE4a1r0eJQEdDSxsPUwp67NX7unTe6r1Igq98jk4Tj4jnG30cMoc3BFs5vjGUSK/VV
+	 f6Af6NAMoVpPXG1/akRNXwfj1MwT4GqUcu0LNdwhskMbUYZY7LP0BkFqlAC6FwbS2gvep
+	 aCHj8Eet58hNkIfcw02wNWFt3dC1YumWD3/W6LPvkS4h4Cfxk7WnbOkiw4pZs1lRgSSE3
+	 jjpVfNV010C4rU1InNUqHrhMXJ+ljYmQSbjIFvCDsozVAGCBMKh4kkD+40UXYyRftwCzK
+	 xKQkZNmEQLWre5oVP5noHnEs1OwuxGHH77GxiI2LHHsJrwuBqCVhTFPjvBchZ7kJW1w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504047;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=WPIz7kzWfLZ5nqD7SUmO3zYbvBzjSxApkFG374kYmc8=;
+	b=IosXJDGwpXgMY9L3PXgd+g+8/oSmC/+wArTbCoa6fNrE3Q6qKpHNPuLn5tkgiiR7lsna
+	 t2THnmSzwmP9IRmOsSOeoJEUiAKfB4OxF2lYjKJpdvIsgqiIkljFiHFZxPk4yn+J2H/Ba
+	 Wkx6+IpNLLj4ZGu0LEv5/mBmuGPThoY15u6GInTZcTXILBowIdSENyQ2yv9CWdbCN3l/B
+	 y2R8v3uKNifPdby65GWqT75hcB6NeNkyKII1uDUm6nBKFalhTNS0DzGx9VHyFfBoRlLIA
+	 QjsuJxOyYfpTyuLKlW7koQBk/ggrQQysuA5CFUToTHIzEcUm2mKvxGs9zWL4NJbkzDA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vv7zkf3W;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 77DDF606A31D
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 10:40:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77DDF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XxvShFkq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797504018;
-	b=aBigM0tU4cNn9ETlTowYSg6K6MUEoxlhbitJe14Zc3CyM7BdypkXhZ98W+VqVBhvnrJp
-	 qlx5l8HweIxiIn+YMZRqibDD+6wwucIgNxpU3gSOHYrf5CZ/hVJZVxafsVCH+bRed09El
-	 Oft1QO+Wh7YRySLAwt9Yl6kbF/WVJwdq4rxHOd9dBnqPnGRnwfMLTehf3W1gEs8xVwAPD
-	 YOVCGFIUZbnN39B28UY69MXuwslyhEBlwsZzJMIGbUXVWCTznAtqWaxy9Qpsb+MDbsv/A
-	 xrrAj5/E6Rz4qAcUWhuP65Zjirzkj40xx7meQtwpITOMFzsFsYCtyF6LMHGYmVLe2VQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797504018;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Hu1RA5u475W1XWtebQAZsEP2fmSVfrZWq4YMDSHoi3E=;
-	b=1IEUPEvCp3EYRHJZGxR7Iz5DnMloKtoPfck3I3gv+JfxZeaF0stPrZQEmEn4HhVcKxIs
-	 vRu2TsrYxh55ChMg2TunHflNKcYDE2TGGX0mqSoMu0+2DgTwFuplnM7jeSmnXP7UZ35rR
-	 ATFZu8mor1f30TkRfuLfrw8foS5jHs1mzVTxkh9qu/dxX5PazfjhshjrESrRVf5YzzQ61
-	 oDyOppdWNJ8xaurlLgWcUrRKvvwUtssQCKprI/dsZ1QnRPNh7ZlDVDNMNhgqre6TawVtZ
-	 7vZQ6q2V6iwQcuCUyu5R0Ds7ihz6W3SfHo7cLRTZ+KUqrdIgD+Nmh/S9v+8IilbMTQA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9070E1F01567;
-	Thu, 17 Dec 2026 10:40:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797504018;
-	bh=Hu1RA5u475W1XWtebQAZsEP2fmSVfrZWq4YMDSHoi3E=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XxvShFkqZ3YPBwzp3m+rnQG9ltUNg3aII6rsfoIAQPrsTYU5TYIfaAsayeGK1n5S/
-	 yDz3hbc4r6dQ2iuJizmw3a5drE8uGnzG0CpwBvskCv3+IyL1XqUjnd4f0Ig4sGCnDw
-	 35YIzqIRnCgp/vHR/FBdeNW77NSSfT1L5FdgyGc3433obDhpDgT5/6Qq6+3GIt3FRq
-	 4H6cElhMtvZOz7HQ1qLZBo1Ztx0uoXrLTEe8if3q3Sxz+XxxUgilpW1Q7W8yKHivLl
-	 +YDeAF3PtYnLYmaf7mOuLtVrygkPbOGoH0aBu/bsY6599ebTcFhwB2HpaRwbVoDKi7
-	 LzpBaW3kEdmIw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2295354BAD;
-	Thu, 17 Dec 2026 10:40:17 +0000 (UTC)
-From: Ahmed Abdelfattah via B4 Relay <devnull+me.ahmedabdelfattah.dev@kernel.org>
-Date: Thu, 17 Dec 2026 12:40:14 +0200
-Subject: [PATCH 1/2] KVM: x86: Apply the userspace MSR filter in the WRMSR
- fastpath
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vv7zkf3W
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B51A31476;
+	Thu, 17 Dec 2026 02:40:42 -0800 (PST)
+Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 50E693F628;
+	Thu, 17 Dec 2026 02:40:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797504045; bh=KcOhe8NztrQlKy8OXrwghPs7A9PnRw8FUR+LY81/bgM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=vv7zkf3WvXnzZT7+3ZKp9Hu7GmR4XbrxUL+nRo1L5u3KuN6BjXpgc3nuZXxLxBqU4
+	 n6xqIuoL80diLbLpbgDjbqG6BFAMhFM3GpBtXKUD0Gz7EJKn35J3nwmduUaJSKEJje
+	 Qy6YBTMDxPE2UuMaDroLJkq+fTHllgWx8i5EtNww=
+Message-ID: <145562fd-01d5-45c0-b616-86fd74cdb918@arm.com>
+Date: Thu, 17 Dec 2026 10:40:42 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -83,63 +53,91 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-kvm-msr-filter-fastpath-v1-1-0b71a18a249b@ahmedabdelfattah.dev>
-References: <20261217-kvm-msr-filter-fastpath-v1-0-0b71a18a249b@ahmedabdelfattah.dev>
-In-Reply-To: <20261217-kvm-msr-filter-fastpath-v1-0-0b71a18a249b@ahmedabdelfattah.dev>
-To: Sean Christopherson <seanjc@google.com>, 
- Paolo Bonzini <pbonzini@redhat.com>
-Cc: Alexander Graf <graf@amazon.com>, kvm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797504016; l=1311;
- i=me@ahmedabdelfattah.dev; s=20261106; h=from:subject:message-id;
- bh=axR5cIRBef/0OEeMlp+M04STgGSf7rSB8+KDTx5yW3w=;
- b=zeoL3X33/D4y4zaIeuWszEn3GPCEKjt2C3uZzt2D7jp1mLlvSRNlk81mcR8laa3Sdv6nixj9K
- eZ1e+sMfdHAC/qOR0QixglZwMGEQeQd/IBZU4tLhrxhU/+2wa+AmTnZ
-X-Developer-Key: i=me@ahmedabdelfattah.dev; a=ed25519;
- pk=DHEHKU4PddrkJ/iYMZpwyyXsFyIQ6ySjTttKLrt9YqI=
-X-Endpoint-Received: by B4 Relay for me@ahmedabdelfattah.dev/20261106 with
- auth_id=1438
-X-Original-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-Reply-To: me@ahmedabdelfattah.dev
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 05/12] KVM: arm64: CCA: Add basic infrastructure for
+ creating a realm
+To: Suzuki K Poulose <suzuki.poulose@arm.com>,
+ sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-6-steven.price@arm.com>
+ <sashiko-outbox-273479@kernel.org>
+ <1dedbcd7-7bfe-48b7-90e4-1f1ebfd82dc8@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <1dedbcd7-7bfe-48b7-90e4-1f1ebfd82dc8@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+On 17/12/2026 10:14, Suzuki K Poulose wrote:
+> On 16/12/2026 16:30, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Low] KVM: arm64: CCA: kvm_rmm_ipa_limit() omits
+>>    RMI_FEATURE_REGISTER_0_LPA2 check
+>> -- 
+>>
+>> commit 322fe6b1d9b3048e6843ae46490eff24494a8922
+>> Author: Steven Price <steven.price@arm.com>
+>>
+>> KVM: arm64: CCA: Add basic infrastructure for creating a realm
+>>
+>> This commit introduces skeleton functions for initializing and
+>> destroying a
+>> Realm VM, selects ARM_RMM_RMI in KVM Kconfig, and bounds Realm IPA sizes
+>> against both the KVM and RMM limits.
+>>
+>>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>>> new file mode 100644
+>>> index 0000000000000..a75f4c2512c0c
+>>> --- /dev/null
+>>> +++ b/arch/arm64/kvm/rmi.c
+>>> @@ -0,0 +1,56 @@
+>> [ ... ]
+>>> +u32 kvm_rmm_ipa_limit(void)
+>>> +{
+>>> +    return u64_get_bits(rmi_feat_reg(0), RMI_FEATURE_REGISTER_0_S2SZ);
+>>> +}
+>>
+>> [Severity: Low]
+>> Can RMM report RMI_FEATURE_REGISTER_0_S2SZ above 48 while
+>> RMI_FEATURE_REGISTER_0_LPA2 is clear?  This rests on an RMM specification
+>> detail that could not be confirmed from the kernel source, since
+>> arm64_init_rmi() reads RmiFeatureRegister0 before selecting the
+>> granule size.
+> 
+> We should trust the value returned by the RMM. The RMM must not
+> advertise the ipa limit it cannot honor with different configuration
+> from the host.
 
-Check the userspace MSR filter in __handle_fastpath_wrmsr() and leave the
-fastpath if the filter denies the write, so that the full WRMSR path
-handles it and applies the filter.
+Agreed.
 
-The fastpath handles writes to the x2APIC ICR and to MSR_IA32_TSC_DEADLINE
-without consulting the filter.  x2APIC MSRs can't be filtered, but
-MSR_IA32_TSC_DEADLINE can: if userspace denies writes to it with
-KVM_X86_SET_MSR_FILTER, a guest WRMSR still arms the TSC deadline timer,
-instead of exiting to userspace with KVM_MSR_EXIT_REASON_FILTER or
-injecting #GP.
+> i.e., on an LPA only system (i.e., 52bit with 64K, but otherwise 48bit),
+> the RMM should, either:
+> 
+>  Advertise 52bit IPA, and advertise RMI GRanule support 4K=0, 16K=0 OR
+>  Advertise 48bit IPA if 4K, 16K are supported.
+> 
+> For reference, the tf-RMM uses 4K for stage1, so it will stick to 48bit.
+> 
+> Suzuki
+> 
+> 
+>>
+>> If so, on a 4KB or 16KB host with CPU LPA2 support,
+>> get_kvm_ipa_limit() can
+>> return up to 52 while kvm_rmm_ipa_limit() returns the uncapped S2SZ
+>> value.
+>> Unlike kvm_set_ipa_limit(), it does not cap to 48 bits without LPA2, so
+>> kvm_init_ipa_range() would accept an IPA size above 48 that RMM cannot
+>> back.
 
-Fixes: 1a155254ff93 ("KVM: x86: Introduce MSR filtering")
-Signed-off-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
----
- arch/x86/kvm/msrs.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Sashiko is also wrong here if you look at the full branch.
+rmm_check_features() ensures that if the host supports LPA2 then the RMM
+must support it (otherwise we don't enable realm support). If LPA2 is
+disabled then kvm_init_ipa_range() will limit the reported IPA size to
+that of the host (i.e. the non-LPA2 size).
 
-diff --git a/arch/x86/kvm/msrs.c b/arch/x86/kvm/msrs.c
-index c58889cf36f5..a66632c4753a 100644
---- a/arch/x86/kvm/msrs.c
-+++ b/arch/x86/kvm/msrs.c
-@@ -924,7 +924,8 @@ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_emulate_msr_write);
- 
- static fastpath_t __handle_fastpath_wrmsr(struct kvm_vcpu *vcpu, u32 msr, u64 data)
- {
--	if (!kvm_pmu_is_fastpath_emulation_allowed(vcpu))
-+	if (!kvm_pmu_is_fastpath_emulation_allowed(vcpu) ||
-+	    !kvm_msr_allowed(vcpu, msr, KVM_MSR_FILTER_WRITE))
- 		return EXIT_FASTPATH_NONE;
- 
- 	switch (msr) {
-
--- 
-2.55.0
-
+Thanks,
+Steve
 
