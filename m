@@ -1,111 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502663;
-	b=BvojTtjjQhJWyy9q6ov4ezQgW0X++XpG8ok+Ij7+oChIJ1eaVgB3LNGyZdHNOaR2wz4G
-	 G38BoRnRSrP5yZX3dP/48GfyGzSThZGUNwPVwoP+olP8YOh8f29FnsF6/Vc/cxyqkqxh0
-	 AIe3Sn6YD8WUeE6OnsOK4Bruz0ch/10gn2Npq/Fz3mSmVDWKDdUufX6tBqryWRpVhl9g3
-	 hnnOSSkO2mZCsVOJtib6UVaYb/wai7OLu3LGqkd+rHV84caxihBZG3iWxF077S57QLZkr
-	 BP8HJtguUUEV4p7nE/sGHFTM6IR/Jz7ThRC4xBbsn/ZRfly1NdxoXuawrt552ieN19Q==
+	t=1797502780;
+	b=Do05DQNDIinNdAmkVw8Zn5+t5HNBsQLabEpCNsvB7hVD1VfU22zdnRqwMC6TaG2O6yFt
+	 ZVJtJeaXNTgG8u5RpZiO5vk3vv211WYYjAqMvUvyUMjI3rHG328+YCe7s7DTfTjMcSHRZ
+	 UlW4JwNWO0e5wNsLaTt6N4SdS93KK2uKiKPWWsqBLWe33KC2A88heLVzENVCkJ276hjco
+	 aCLNESTXyimwTvpgyj418bUoSwxPFZ+pc6/8+COrRSuM2BZf3l34eqOn2xgLLboGuG4tN
+	 NTrCIM01mDo3kJT3x4opASHKshsrpHx3LmCKLhHfR38RGs8IZD41U5cRcxpSt5ORisA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502663;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
-	b=zKXCkoCjOP5qXL2BnDlIw66+QsvdKn/Jw9I8LBkNLBZlzYXrv/v+upktIKsQYdvsUAQX
-	 tEOomb5wbEXYSiXqHWDBr9kBXRd3myY7oG7YdER/cjgaex6ECyl6YeFNsaC/2afpccdSw
-	 HZ4XJB2f7hvOcVlcJBnSAz9EVi56jXNdEDo1v4bg7r6OqIf3PYMbYsE1orgBjug7Mh0G2
-	 QkPi5RdmvjOFktYzKB15eQz8tAg7UQ+AsHfuVQkL+JCEjEYMmI8xFKrI3AOlbJkxCvonp
-	 REB5oxfd+qzvSWTjAmkSxV1NaPZrgQ51G9BViiwf5UhTexIwlTbuA2IKlfxENWfnMbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502780;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9CnNvE/VdDQL5KH016k0LSHUsOsqA97uF9BEBvRqkfI=;
+	b=shFWext0F4KYsbPPvHx7grVVCLxf0G/XKWxV19i3EbEMvIdV8UhyFjysuXOlatpi9007
+	 10jZU5goxmJJo9vh9eu/cNEm1Pl0Uuk7vNSgCGr2zSbaM4B6EwJUbouAjWYrJq1iZKNSe
+	 eJY2sGseIpHXkTLhamRzXt5UsQYCr8VJXV0y9tat5z5lO4F6p6XwjMJmcgOlYAY5Yl6JH
+	 gfXPO+NOkVF7Jvrl1ENGy68n/gIaDXhuR8eJKIW7hrH8HC4X/41UdpN3zU5bnPEQE8GBW
+	 rH+D+nd08wndaFErjmU2BPohOdKQalU1/ds9GKu3wwcX1XrYYDo4xR6KaEbN8JE2etQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akrsb+gr;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h27xnJYG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 292D8606A33A
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 10:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 292D8606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A2E606A32F;
+	Thu, 17 Dec 2026 10:19:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=akrsb+gr
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a9be758734so301832f8f.1
-        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 02:17:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797502661; x=1798107461; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
-        b=akrsb+gr06cji4HlwaufoKzCDlixBFfku6Fxlwn/cEc3IUIR8IgO+zZZo+JsozhLEQ
-         aSi+QWgXCIjhhVMebLdhmXqDf0ObmfhmCAU85uJ7sTY8bXNPH7/z6QvwuijDTyrN9dpS
-         WU72YjLx2DgV4yL9ugF5rq9x0zePbm7/LAH+yISMcXR5lJPHIMWZqPaMRvr8e0pdWv9D
-         0ryHYvlbZ8F5Lv9wA+IsuO+xYgJRJkf0kW4vyZKrg76G8uLaLibf6paccDu6hM0JvQVU
-         rUJF3S58FaAx4Sc6nu5W/bP2sFID8AD7/2iGPkyccrcfgCX+4dleIlGQixz+9+B1b/3z
-         bJng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797502661; x=1798107461;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HauGxkDczullf9HnOOB7qhHUNCzeDel/zHL5UfNxOxc=;
-        b=Je9rUpW9amiQ7x2qrtglu3j8hIid5iy6QCfdtyg+3zt0EqD7fQ9FhfAK0FZPnreFsq
-         dsZPz+ToFceViFxgu4N8eNNR8+DK3Rqb/iWz10cjlBbTN9AybxxXRb9PLIoGQ3yVjinO
-         Lzc5oPkkBSJ2ui9wu8OIz72MkzqWP3FSL/Eq9SUQjVyG2bN/6CAfpUHplkAmWm6UVGod
-         1RAc3UsM9NUi6b2wBlUyFo7RfNEH+3yhzKF7WM4Ad3P/h2vYFo24jLENGETIiWtU1Q+/
-         TU3lS1qE7crbAYBnazHYWWHBAVbYO2t9eLRveb5PLu5y8ejjOqR9i8TOVlljZWAga8Mf
-         L2Iw==
-X-Forwarded-Encrypted: i=1; AL+hErFGvbruW85jqrNFDHhUW8N8VB+lfcfQ+zuOvQlMuAMfS8pUxmQUekMfcHmD53fY3HSEUMw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2nwv1YDtsLWGpk/Vcok3pX744EnxPsA1mm/5Kq2vVc3aO63Oz
-	XPgsEiXUniNVcvR0kpTRfRO8hyEQumKTVbzde8jxUExhG5wS08I+Yw5v
-X-Gm-Gg: AZFdTZdsfh6vjpDP343lDrQcKFO1chr6sJXAlLBphqt/8p2ycVHguCtEsJ84pCo3My7
-	BV8Up9Hpg8Rc7LPHdGZG3qujChIdC3HjwMvKd+owXdd5wKBvk5k5MyUtFxOJFCbbfuycHdGYlN1
-	tntFpJ+6gByiN1Jgxl9PuRRGgvYrJFf5CxFPXQ3cx+7/roe3qGnqreAFcMzbTxgwi2t7QjNI8py
-	Ex73RzmTUjW0jtP5gtw8m4m5fIdwO3wp5nF085Oy8O/wVBLfdxvaY0ppgxsDd5omfh7hkEdbDC4
-	pUJaZtKw/GtVQDVnBVP87yCVrxmEuEQXbRA7kM6D7hGFHde1l6K/A9om5mRFW/yKroiCQtcIe2R
-	APYmNHvhbd0anYNZh53Mt4SCML36OrUyBT+yTohZWOzzo4W/GVnfQ4/+jyxFwW+WCydaie4YQfb
-	W9jiD0rz33hhCxG/kYXvY1joEldairo0SKeGdARABICE/QOhG5aV9jrDVv5aJigZg4AZrCzeRtl
-	azzuEUrNj4fb5GL/vpMi8Q0nrjMIarzBMCjzfIPmM5wywUOspWCFnoitceh8MF1E7mrVHsProvE
-	SxGyazMm4yGc7e3VJ5CalU/tTRyTTiLiRwYetF5Yj3OpmhYAvsqznqycXxU3Wnm5V5UMlh0/0Ii
-	92yW/NNj6bjNjlm8UkRbZ97c/gWZE1a7/39G+YwBwX41xw4vhAQ3JwKk7YVqSUyXACkAPED7v3B
-	xDGGl1GyWkwMX4Rw==
-X-Received: by 2002:a05:6000:310a:b0:4e1:934c:e029 with SMTP id ffacd0b85a97d-4ec1de5bea1mr2425916f8f.30.1797502660830;
-        Thu, 17 Dec 2026 02:17:40 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e7f7sm11681823f8f.9.2026.12.17.02.17.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:17:40 -0800 (PST)
-Date: Thu, 17 Dec 2026 13:17:36 +0300
-From: Dan Carpenter <error27@gmail.com>
-To: Richard Cheng <icheng@nvidia.com>
-Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
-	dave.jiang@intel.com, alison.schofield@intel.com,
-	vishal.l.verma@intel.com, djbw@kernel.org,
-	karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
-	ogabbay@kernel.org, yangxingui@huawei.com,
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
-	jeff.hugo@oss.qualcomm.com, iweiny@kernel.org, ming.li@zohomail.com,
-	carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
-	mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
-	qat-linux@intel.com, dmaengine@vger.kernel.org,
-	linux-media@vger.kernel.org, netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org,
-	linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org,
-	linux-staging@lists.linux.dev, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
-	newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com,
-	kobak@nvidia.com
-Subject: Re: [PATCH v4 0/7] PCI: Guard device accesses during reset recovery
-Message-ID: <ayO2wGVKedL8oW7a@stanley.mountain>
-References: <20261217091617.24097-1-icheng@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h27xnJYG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74DA01F01564;
+	Thu, 17 Dec 2026 10:19:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797502780;
+	bh=9CnNvE/VdDQL5KH016k0LSHUsOsqA97uF9BEBvRqkfI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=h27xnJYGj2xMFx1gBDPzBb2iHOSC/JLgtgqLZGzT9xkw3APd6gvaVowjCVM2BqtiN
+	 I4DGR1NUqBR5ftXFurNvxYCPf6o5EF0YMxh+fcdBtELODXP4iod2jJ3IvNQMtCAf7c
+	 MogE7fudtZXLmS6bDRTC8TjiILphfR0L20GJQ3YmWPGQf9WAYRUKrmDEk89ifwIVvu
+	 rGymGZ80ou2PfhFF7nTo6K0KvNgB3s6DDxzz1U793j24q0sQ5h0K5VRMPLeK85VPuQ
+	 G85bZDzcZyFiujnZ9bPPG4n1Mis/CLvma5TDdUFOnZrnJjPG8g4U8YyeTzxYF4/A3J
+	 yd14xn4BX1yIg==
+Message-ID: <sashiko-outbox-274974@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 02/40] nitro_enclaves: Add NE_ADD_ANY_VCPU
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
+ Bergmann" <arnd@arndb.de>
+Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Marek Szyprowski" <m.szyprowski@samsung.com>, "Robin
+ Murphy" <robin.murphy@arm.com>, "Paolo Bonzini" <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, "Stefan Hajnoczi" <stefanha@redhat.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <60eff6bd78ab07ef423375e6f4f86e5cf4ceeb12.1797067767.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
+ <60eff6bd78ab07ef423375e6f4f86e5cf4ceeb12.1797067767.git.graf@amazon.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -115,43 +68,78 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217091617.24097-1-icheng@nvidia.com>
+Date: Thu, 17 Dec 2026 10:19:39 +0000
 
-On Thu, Dec 17, 2026 at 05:16:10PM +0800, Richard Cheng wrote:
-> PCI state restoration may proceed even when a device is inaccessible.
-> Accessing the device in that state can cause additional errors,
-> including Downstream Port Containment (DPC), as observed during
-> MSI-X table restoration.
-> 
-> A PCI device may become inaccessible at any time for various reasons,
-> including surprise removal, power failure or DPC. Therefore, checking
-> device accessibility is inherently racy and can only be done on a
-> best-effort basis.
-> 
-> Reset and state restoration can fail independently. This series handles
-> the case for restoration failure, while leaving the reset part unchanged.
-> 
-> This patch series guards the restoration of PCI device state with
-> accessibility check and propagate the result so callers can decide
-> how to handle the situtiation by themselves.
-> 
-> The series is categorized in the following way:
-> 
-> Patch 1~2: Report inaccessible device and propagate the result
->            to the caller of restoration operation.
-> Patch 3: Pass restoration result to reset_done() and modify
->          the drivers without changing their behavior.
-> Patch 4~7: Modify the driver that will affect their original behavior
->            due to inaccessible device.
-> 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] nitro_enclaves: missing core rollback on NE_ADD_ANY_VCPU
+  failure
+--
 
-Part way through reviewing these commits, I realized that maybe the
-cover letter explains the motivation and it does...  I guess it's fine.
-What's the story with the MSI-X table restoration?  That one mention
-that something occured is the only description we have of the bug...
+commit 32a66dce1e878f33792123392ff0d5b40fa932d0
+Author: Alexander Graf <graf@amazon.com>
 
-regards,
-dan carpenter
+nitro_enclaves: Add NE_ADD_ANY_VCPU
 
+This commit adds the NE_ADD_ANY_VCPU extensible-argument ioctl to allocate
+a vCPU for an enclave from a specific NUMA node (or any node via
+NE_NUMA_ANY) and return the chosen vCPU id to userspace.
+
+> diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
+ro_enclaves/ne_misc_dev.c
+> index 18521e68493bb..8c3e8d0354e51 100644
+> --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
+> +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+
+[ ... ]
+
+> @@ -1711,6 +1734,73 @@ static long ne_enclave_do_ioctl(struct file *file,=
+ unsigned int cmd, unsigned lo
+
+[ ... ]
+
+> +	/* Extensible Argument ioctls */
+> +	switch (NE_EA_IOCTL(cmd)) {
+> +	case NE_EA_IOCTL(NE_ADD_ANY_VCPU): {
+
+[ ... ]
+
+> +		rc =3D ne_get_cpu_from_cpu_pool(ne_enclave, &vcpu_id, args.numa_node);
+> +		if (rc < 0) {
+> +			dev_err_ratelimited(ne_misc_dev.this_device,
+> +					    "Error in get CPU from pool [rc=3D%d node=3D%d]\n",
+> +					    rc, args.numa_node);
+> +
+> +			mutex_unlock(&ne_enclave->enclave_info_mutex);
+> +
+> +			return rc;
+> +		}
+> +
+> +		rc =3D ne_add_vcpu_ioctl(ne_enclave, vcpu_id);
+> +		if (rc < 0) {
+> +			mutex_unlock(&ne_enclave->enclave_info_mutex);
+> +
+> +			return rc;
+> +		}
+
+[Severity: Medium]
+Does this leave a newly reserved core stuck in
+ne_enclave->threads_per_core[] if ne_add_vcpu_ioctl() fails?
+
+When no undonated sibling remains on the requested node,
+ne_get_cpu_from_cpu_pool() -> ne_set_enclave_threads_per_core() moves a
+core out of ne_cpu_pool.avail_threads_per_core[] into
+ne_enclave->threads_per_core[].
+
+If ne_add_vcpu_ioctl() then fails (for example, on a SLOT_ADD_VCPU error),
+the core is never returned to ne_cpu_pool and vcpu_id is not set in
+ne_enclave->vcpu_ids.  The core stays unavailable to other enclaves until
+fd close, and ne_start_enclave_ioctl() fails with -NE_ERR_FULL_CORES_NOT_US=
+ED.
+
+Rolling back a freshly claimed core on ne_add_vcpu_ioctl() failure would
+keep the enclave and pool state consistent.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
+t.graf@amazon.com?part=3D2
