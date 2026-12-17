@@ -1,116 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.39
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797539403;
-	b=zXT3vAgOEJu0zhhdH7zY+H/lFBEjgsmOORo9XNgK1iW8QXRI0U1JzpzMOEbC7szr7Bli
-	 W2cFnSv8RJb/a2WTTDH1aMGX0IF1wNI+E3iyQkbwI+CmgJIwosFTyi3RHghcnsewE3m+S
-	 ZW8fPZ//HuzyVio8t9+TC7++j0LX+9SJytl7igoidW/5Ib24JlUBVgDDqtt/VaELCmSBu
-	 bapLWIxabdwL+fjWAPQJfhZnjnxrKvhrDq7OgNsKLJkMjb+xHWAgUjvO09plXZl8pE30O
-	 xEnL148iPUbwMqoZlXQgy2l3klVYf5J1QvtDtC6OXpZFcaIQKzoIrJfGhGx3mUhHhfw==
+	t=1797539784;
+	b=dF4grRNP3xukvD+36nX31HjcdfBNU2N5y1IFIfJ74qUxXzdU5dpujamW1nk5r3cwHowB
+	 w+pOw3FI4Kr1AUOSFLTnHAkuBCghY9YG62ritjCwe78OqMlJR/vwjDJ8MqEVct/2PCqjc
+	 orMyP2SrrB/sE4Q5VfxuVa1OeONdRCp3WQDPubkDt/p1ZWKZuLs1YCuJpOZuDANCpVVxf
+	 yauTvQOHmOLlN45RCq1LlGmCISVB36GGhgS+2xh7V6XAxhjREtK6/UgT4aQGCfcIvVWLE
+	 SKflXAiyFxQfk5Oval059Ut0D+5e77u2TIqDz9KqoKfbue+L+6bmds4gyMxN6GX9Muw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539403;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539784;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kOx7lOn14LPXFa39NyA8rMrRevuZ7T+Z8bY+ACVsnvk=;
-	b=1sxPKLBnfcLo8kRvHjk4lwK3MoWQgCXYBlQHexjmbXvHJDeOea5EsC0UGWsi+n9iavyC
-	 3d9hKV5PqnPTQf7wpWvSptycxM8JghknhQeGhZMAZcD9i5S8J0J7zHduJt1epFmZjBtLR
-	 yNfGA7wSr7AnGW3RbEJscBwHIVl6SVfeArMDoW63s61HmK9stpKLSjgCYiZEjAc61ocBD
-	 kmPaTrtZDIn7J1RLk3rZjQanogMO1ifIdN0fjkvsNhwz/ezwd8dJArk9bE/0Qieu4lvqU
-	 KoKTKmRjfUrueoLxvPtuiOLhPsHNQc0UMtul+66XUmAl7JLCa9p+Ulga9fW5KZxrYBQ==
+	bh=s2QelRsx/2uAb2eGoJh22ComlafICMZ1oRuGGp/g6Ks=;
+	b=I35BiTWTP/AzJPc+j11/VzS3k+z1uGBkTCQEPOcBSXuhtsUNC4UrvY2/tUSc1s+lCMu9
+	 rXR/pd07mpMcQx2HmGllULedGPZSDjNbsGvmcsygrGplNINFWhSHWt3DYQ+yTn5qtBd4K
+	 tcMFRM+YhHy1uwNmcP/M5svYFW088izAdiZsXbORrq5BHUTAvrsJbtqcxQc3r7WaV3xlZ
+	 bjZFp9RQRkj34+f2S4pQjzCoa5/sBzhQAC4IMUZvN9Nt6nz7RRRGE+iV5CeYh7Ea+2Ecd
+	 RPg3ls1xFyWvwnGNUFqD3C3VmvE3/RqcD+Yy4qXO7oag4DtM5nFVmMVA7YQW+TIvanw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bR9nksBM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.39
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013039.outbound.protection.outlook.com [40.107.201.39])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5AtUcY0M;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.32
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010032.outbound.protection.outlook.com [52.101.56.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C85606A31D;
-	Thu, 17 Dec 2026 20:30:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C85606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45C23606A332;
+	Thu, 17 Dec 2026 20:36:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45C23606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bR9nksBM
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5AtUcY0M
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Q/0rzDCMBHlJwEUYjtpFaMaEEKjRMjmqf13R+s0mcPHFIcFCKEsRBBRXWyIqr86n52HjqT2f7q2rtEeO8lpldfx3Whs4+MNXQgJ3ac+G/esWqSIktgQNBHT7u9EfImIYcLRpvCGJRDS6gsrKev+e3GQ79R4vm/dAMARJEIFIv/DpczTyLDcBvNaSYFGoBTj2SlVworEVFi9OEcxZj9+butDA4gFgjztaX+8+pfLkkyPhIaWPBHj3kdwxiTctKOhsn7Iqzn0YWXk/kJLvUvy9U+gST7BjGKNMdEaTnSGWtqGy9Zn2O9KqLuQ4stCxE4YOv7IUWa1mYn84ROYi5mudww==
+ b=S2freyMBB2mm+dlwigpVpE0mpAqPvtkVrrNIwTm56tpIhRfUH8HQFR6a535ow5HBa2dhr9jdGwaD7RNMyS7g7sayf9BEsYFt0Hxco1n74mGyC1Fz2vN+5zTyR2qbJ20WXLK6Cti0k3RBOC3vLjcIrj3+C/kDJn+kDiK5ExSxFDQHckoFRNiu2S1uT8P2JwRwA4v1KZfqoSm+NnUa4dBOF4HqgceIbpBWf6vzMjcwQB0r6yZOb3xTuNhgu8i4LN3SZZu5AyzJoAkeF1rkPhkPGdMS9bSCocMNO3DAC+QTXvoFIaXsuDVTXHgczccAgWEK5L9NtkCx2KngXtZRSDTIig==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kOx7lOn14LPXFa39NyA8rMrRevuZ7T+Z8bY+ACVsnvk=;
- b=Z8Csv5pNNHIUXr36jiDNRj5IQ+hTi6KqeD3dneoGWNhRTJQ7LeMSV3xfD5YSCNxB55dbDAI7ARMXY/4Mf+I7hU8ZM5xMo23zZcZoXf/65YqqPv0m5eZw5JChVLNRU6wedte79CgXChHZT/RXJhhnj+G8yWtJQPZaYQY4BXwV0TIXfohnacSKbDm8W3OVG0wMWIWAvou5EzV9baddeTJd+d6GkNVxkPPI7ImPIrCueA9zUzKssLSOErJi0d9Ra9CRsCEL17tGW6WzUHmt/WxOUeO1rgfdf+qypG7KQnlvLXx02uTB96WQjIwRdAsbRjhip2C6vEwR2JawqQWBrdWdyw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ bh=s2QelRsx/2uAb2eGoJh22ComlafICMZ1oRuGGp/g6Ks=;
+ b=DVK3CIJYEhYwljqWkI5FZ9ild3/ClMZePJhvbRqqQxusCocbPgm51SHOx/TxlFqKqS3Wx4qrpuj7rL19hQvbOHqRVMkAol+EvfqLUr+i/BYpu+FuhnIcso06D/JCsUN/C2bEBHVEcIT854fOZGM8qQzvIzztQgluVhAKxf/nFFpPueF1GbZU/JztlIJaGFZNslUq93QPNPTF6eoS2eXcX9NVeEe7BqNHzO4zq/xrAVX0/KnrSlnrSplfr4aWfj12v3lXNUE0npDQ9LtbrI/WWd9MJ3vNRQmUNLxQMeZiavaXyT2xlhJQqj7tjnGaeh6XEg0IWmIpnCGsdAmnGItczg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=wunner.de smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kOx7lOn14LPXFa39NyA8rMrRevuZ7T+Z8bY+ACVsnvk=;
- b=bR9nksBMzc9U+EBNmKQqd1ZgA2OnFJAO+9Kz5S6180tNYItiUFsKWx/jsELWgjgxzvP2c7MJhWjpx82B7Q0g0/nyQ/XnZ2jmFxk1Php7sJu5XDQFWEG3522/WRW3COaG3pFRZrx4Ed4wM4Ux/W1K0g4KN1ZG1cvkb4WN3EF2J9pqb1JPyHTSsx34HlpLJBSGQWKCKs58H367Snj9GTEMScG7cAPQvrbh3KMOg2M0LeNRsQ5Cq8UNzpMrqAWhf5qvqMQED4n7NMw9IAwSEtwztMXFgznPjs/a6776AOzK/7U0OsDEtzyelxdV1PrjlSgm8obAGRK9+ctbzDexWjF7dA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by IA4PR12MB721289.namprd12.prod.outlook.com (2603:10b6:207:10b::15) with
+ bh=s2QelRsx/2uAb2eGoJh22ComlafICMZ1oRuGGp/g6Ks=;
+ b=5AtUcY0MKYb1VBSbaQxlTEin9r5Po1cSxZ1w0C0ckEvoKfkgLxvl86ZU+RTLZ9k2lpeZRZfDMhvAnCv9iemp7g3BHlPiMTVxbjAilTitl6HVajuYtyDSuDuDMs7Sn/egirNPLzqprdtPAolrXcUiNLrBzZ2wT/iUeAxEZ/dIaF0=
+Received: from BYAPR21CA0006.namprd21.prod.outlook.com (2603:10b6:a03:114::16)
+ by LV2PR12MB903269.namprd12.prod.outlook.com (2603:10b6:408:40f::22) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 20:29:58 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
- 20:29:58 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Matthew Wilcox <willy@infradead.org>, Hugh Dickins <hughd@google.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
- Usama Arif <usama.arif@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>,
- linux-mm@kvack.org, kexec@lists.infradead.org,
- dri-devel@lists.freedesktop.org, kvm@vger.kernel.org,
- amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org,
- nvdimm@lists.linux.dev, dsterba@suse.cz
-Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios
- except hugetlb
-Date: Thu, 17 Dec 2026 15:29:56 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <8FF83E59-D39D-4080-A3F3-C736A986748F@nvidia.com>
-In-Reply-To: <sashiko-outbox-276125@kernel.org>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
- <sashiko-outbox-276125@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-X-ClientProxiedBy: MN0PR04CA0021.namprd04.prod.outlook.com
- (2603:10b6:208:52d::32) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 20:36:20 +0000
+Received: from CO1PEPF00018861.namprd02.prod.outlook.com
+ (2603:10b6:a03:114:cafe::42) by BYAPR21CA0006.outlook.office365.com
+ (2603:10b6:a03:114::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.5 via Frontend Transport; Thu, 17
+ Dec 2026 20:36:19 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CO1PEPF00018861.mail.protection.outlook.com (10.167.249.250) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 20:36:18 +0000
+Received: from BELBCREELEY01.amd.com (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
+ 2026 14:36:16 -0600
+From: Brett Creeley <brett.creeley@amd.com>
+Date: Thu, 17 Dec 2026 12:35:52 -0800
+Subject: [PATCH v2 1/3] PCI: Add PCI_VENDOR_ID_PENSANDO
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -120,183 +99,118 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261217-b4-pci-link-up-timeout-v2-1-4a120cfcc83f@amd.com>
+References: <20261217-b4-pci-link-up-timeout-v2-0-4a120cfcc83f@amd.com>
+In-Reply-To: <20261217-b4-pci-link-up-timeout-v2-0-4a120cfcc83f@amd.com>
+To: Bjorn Helgaas <bhelgaas@google.com>, Brett Creeley
+	<brett.creeley@amd.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Jason Gunthorpe
+	<jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>, Shameer Kolothum
+	<skolothumtho@nvidia.com>, Kevin Tian <kevin.tian@intel.com>, Alex Williamson
+	<alex@shazbot.org>
+CC: <linux-pci@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Lukas Wunner
+	<lukas@wunner.de>, =?utf-8?q?Ilpo_J=C3=A4rvinen?=
+	<ilpo.jarvinen@linux.intel.com>, Eric Joyner <eric.joyner@amd.com>, "Nikhil
+ P. Rao" <nikhil.rao@amd.com>, <netdev@vger.kernel.org>, <kvm@vger.kernel.org>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|IA4PR12MB721289:EE_
-X-MS-Office365-Filtering-Correlation-Id: af99fb8d-af41-4abb-6e43-08df5c7c84e1
+X-MS-TrafficTypeDiagnostic: CO1PEPF00018861:EE_|LV2PR12MB903269:EE_
+X-MS-Office365-Filtering-Correlation-Id: 067ce373-b76c-4bd6-6884-08df5c7d6771
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|22082099003|18002099003|261009223027099003|10067099003|56012099006|261028144727099003|261102123227099003|261022105027099003|261026140227099003|261022075727099003|6133799003|261026121527099003|11063799006|261021121427099003|4143699003|261021123027099003;
+	BCL:0;ARA:13230040|36860700016|82310400026|1800799024|7416014|376014|23010399003|11063799006|56012099006|921020|22082099003|18002099003|261021123027099003|261021135927099003|261021121427099003|261102123227099003|261009223027099003|10067099003|261026121527099003;
 X-Microsoft-Antispam-Message-Info:
-	lKS55gxcFEJ8Uajzjm7NUqT9TDOHUeZBGCVberMWgbBjtfj3Z3S8HV7xGWpAjgBMCbD3Dqk9iCEqPSmDE6TI1PmTuRWeZLZ8+m0LmmAw1G8zvdL2nwsF1lV251ZXt0Ryq12amdgLF+dHfZJ0GWWGSv1aeKpzud6m4BhrLm7hvHRND58+SekHYj1rkjR7lyHp7T8PSVNeviWVjyS09xVpUoDIZ6tHgLcCbR56yq6oY3k73o1+hGvYnDEfof1xIDEyK+0CBCmWdNtVdkVRFeYgA9glUJEaKW8r0oqa/F23vCdLmz+WoqeopuQx48A/O2hxyQJ+xFWN9FsWfv3m6Pq8TwSAAyXS4xO+2/e4c4aXSF/XGXaxyKPVKHYtYNCCxfBBtVhbNCzf06sSM38SOxBZ1/cPJzuBR/N3MHjIeBTGcJGuRGr2qVheJY8Jf9oQOzFdT0SX+OaZBt4yQjvEYaA8Gq/S0WY82alHPseBrNO4XlERrrAYRc1pNNT4lWTUAla6PknqElyLrzWvA2+5I1T4VORzIYfPlKa2lATfhMly0EuUyHUKgNz5iQTIovinbWUMts3XQtk5vy/4rfyTnQ2MoQ3KB6P1a9hIKc9hD81uWd1E3Sz5uZJTNaO6auW+VpBAeyYZ+QcclYznACvYrVZ2GjErOt1z8/mAXRRxNRVwn2Y=
+	z1otnEK6pMI0W52AkPD4VxyJPwMRGPcsYdGxd4iEc37euJTPeLGAnGwWJo5iy+jhC1l50ZdHcL9QXT4gNp1P8p2m27Y6/hobucuhVtx0uIdp6DWpFWvMfvVFUiiDvncHghzu04cmaRgGYRhNTPjYAhmAhEJrlL0Va+27L1gQoH6r0O0JEwz4b9EQIKteDR+16j+FQ/1rn5Bf6JwFPs7SRKXyHXkuAwz2CwprJifURxWoju1JujUgo+4PKWlT3NOhPH1LQBxonx3CQzXkmTXnUEpiAZuMZS29+1lqF/Euu47zCZmTuCUy5TU+ds1nTM84yau8/kqudCKgdYL5FfKOq6Cv2qWdnkGE2hib78tF2CssrlUsfa70tX1WhtVj0OqYWOytyuB0YOPhrPb4ipZv/SXAKDNrRNeLxAP+feauNFSFwoxkzft4+HJ6ujnMa8CtpQ09DM8JF2x7yrJrAmE+ha4TgfL5EE742lJpP75XKcEBe7kVPWQSLDLXmHWMmJSNmmePpg6out8Q8UzDACmVMq9zJV3ont5yt1849XxqxheFVRUxJClRRijR5OgV2LrxKHsQ7NKsl6yXS6n9CePgBdgBVrNspWAyL6tpPYbD9zLTME+/FoJaq8VD2q0ornI+MsrXYHQjAG57a9VJy46hDDelWTVUDH3gGfiSIpXHzDkj4v4URnS1S+yXPPZHaEoH9k9SiGpXPngPNjjKC5jpxSPLwaY3LoT3GQ4Y/Zwilm2N0kwZRsxlpnsCuKjEOCYU
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(22082099003)(18002099003)(261009223027099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261022075727099003)(6133799003)(261026121527099003)(11063799006)(261021121427099003)(4143699003)(261021123027099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(1800799024)(7416014)(376014)(23010399003)(11063799006)(56012099006)(921020)(22082099003)(18002099003)(261021123027099003)(261021135927099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SlFpMnRJV1NSYXBaQXJMcXFEaVFzUXZsVjNNdmtvTE1GNlJ1RnExRjNEbllU?=
- =?utf-8?B?UnhJVVhPTHdYUjEwajJCRVVtTW5PMEwwaUFkUHFUNDBmaHBFU1pMcE91ME5I?=
- =?utf-8?B?V1pwM2JKRTQzME55WFJuc0FQK2U0bjlzSUNBOEZzMnRJYTc3RlBnSHByLzFq?=
- =?utf-8?B?ejl6bzFOK3RGRGUxK3FzOVVmYlZCSWx0cTdLbUt4RTk5UEtnVlg4QmpzSkhm?=
- =?utf-8?B?clYxMWEwZ3YxNkpUMm4wc3Q4R00vZVZlSWI0aTMvOEtqNTEzMWluWkhSeEQr?=
- =?utf-8?B?SEdrQVBUNGJyNjJOM2w2LzYvSFhBUDRaYUg4aTZzZi9BZHlZdDJvYVMxV3B2?=
- =?utf-8?B?R2U4ekxTMldsSHNtbU0xOXRXeVZMZGlnKzQ3MFFpem5HZmRvVUhhcFBpOWhZ?=
- =?utf-8?B?VzNPKzVEWnJkS1l0VExmbk4vZGxpeEJpOHM1Z0NzZVZUZUZKNGdMZW1qZ1hC?=
- =?utf-8?B?SEViay9IajdQU01laDRZZDBxTUVpV0ZyaWlxSCtUVk1CQTJNc2JRZk1qSXho?=
- =?utf-8?B?aFpvZW1uMi80N042SVBVWi9meUlvUDdEVXFkajhQUHdqcEp5V1Y5clpMRjhU?=
- =?utf-8?B?SWdaUUx2RDMxcUNMWUNQcVAvNHVoZnQzdDNsSjIvNytNUkRlVFNHUzE3Vk1S?=
- =?utf-8?B?QmNSSW5TNnVxTjZRMFZYTHp6NDRZRWU0UzVvUG9GeVRUaDB4SmJ6aktRdDlp?=
- =?utf-8?B?dTN5SjROc1B6V3BIOWphNHYyL1J6dHJDZll2YnpjNWsxNlZqVDg2K1ZBSUs2?=
- =?utf-8?B?Sm9lRUZFcVFiZG1ydlUwcW95V3p3elpDTVRRWU1IaFpjS1hBdjNoK3VsclFE?=
- =?utf-8?B?TzBYOE1KSlFUL3ZGVTBNa3hNYnZkVnZrSDlPb3ViSEYrT2RodWJMaExyQTJK?=
- =?utf-8?B?S1Q4NUtRdXVpTExZd0ljZDNzZVBYdW5kSVl4cXdlNnJaeUZnbnpIMjAxd3Vt?=
- =?utf-8?B?QWhub05nbVlMUTVKR3U2akxqdE9zakQwRFpCZEEzYU81NXBOSkg2c0RCNjRC?=
- =?utf-8?B?QlR3c0tYN1QrUVNVeS9ZRDhrQWgvZGZCS3hQb0RVZFE1V0h6K2t2TUxZVGh6?=
- =?utf-8?B?ZFZOWDVnbDVBazF1cTdPaXN4V2lmQTNHKzRsOCtLMjE5TmFOeFE3cC9zR0J1?=
- =?utf-8?B?MTZnd1BIOGQ2UlJ4QW5FVU1hQ0ZVVEV6cW9aTkNKbkRHNFVNYkVzVUFFc3d2?=
- =?utf-8?B?R3FwQUdORHRWcnlocG9FMkhsR1FxdFJGK3ZsNDZZaEdwY1ptMG1PbFZsVUV3?=
- =?utf-8?B?VXFPdUxpUUtJcmozaGlOSzQyUStZcTRWSXVSTzBLNHJqMWFndFEzNXVFNWlD?=
- =?utf-8?B?cTl5OXBMY0lHV3phclkveWRoRGJBNXFVaXpBRnMxRVRGd0pkQmZGcmVkUVdH?=
- =?utf-8?B?cFZEWElqdDBvelZBV3g2V0FCL1QxOXRHYVBaKzd4WUxOZTBHMmpMNUpCK3d0?=
- =?utf-8?B?Zm1FQlZZREpZN2grQk5HbmhtcC9CWTYxQ0pDWlF6RFEyVkRWTFZQQnVZN1Bj?=
- =?utf-8?B?NmFIRnczSmJjaVJBd1p1b3U5Wmg5ZlJlQjhzeWVJZkRYNmZhd2NleERjMno3?=
- =?utf-8?B?WDVVK0JyUjNGemVLWE9EYXdtTEE1NDlDTzh0TmdpRnh1RHQwQU9leGRYZm1I?=
- =?utf-8?B?Tk15NnF4Z2xXbkw2alMrUHhmYURRN296b3BFcnpkd2N1K1AxYUhXNXl4d1N6?=
- =?utf-8?B?V05LQjU1ZGFqaXJGTTZkNThKY3lZdWJYbFloZ3lKVWFFQTU0UmV4dW85cmhq?=
- =?utf-8?B?RDRLdnhVTUl2YnNDaGxHUUdnRGtzNG1GOGZwNnBTbGtpVlp2d213WVNOaU9s?=
- =?utf-8?B?eS8vS2JQOG5yS2tmWkFwSGhheDJuditWb0orNXRoSVhMSWwrRk9jMUVheWQ4?=
- =?utf-8?B?em1FdUNram45bE5WcGtyckFoTFljSXlnU0I3UHA5Yk5QeEJVa0FHWHBlNW5C?=
- =?utf-8?B?NHlER1VMWDZKVldYZExZTjFpdER4bFVMV3l6VWF2WUsyUGhzaVNEaWtmTXdt?=
- =?utf-8?B?dmFROWhpRXdoOSt1bGQ4ek1vY2U4ZUMxT0lPMTZjU0ZzVWozaHFhN3g0TVpO?=
- =?utf-8?B?TTZIeVhTVElSR2N1L2M5L3VsS3d6UW8yQysram9wd1QwV2JjQjl1YjVPeUNQ?=
- =?utf-8?B?M3NzQ1ZadmxwV2ZEd05BZHI3TTM1SlNnRnQzUDBPcmJaTmVSaXNUYUxLQTho?=
- =?utf-8?B?VmpkVU5Id0FwVUc1UnFFODNRVU1kZXBDK1dMczBtbTgwdWIyaElWeEYvWG4y?=
- =?utf-8?B?YUh0ZVpiKzYyKzJDVlBOQVg5NDQ3RnF0RVBuVDJrMGpPbGgvWWZpS3lzWUFu?=
- =?utf-8?Q?OjsWMPRNkt/5cTqS6P?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: af99fb8d-af41-4abb-6e43-08df5c7c84e1
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 20:29:58.6434
+	soujwmHnvq7F4I9VrhlWj5+rvIpyKTv0nYclCzNMlI1pYd47TMQbrgflvstVVOHxmMNKt7Cmt3ZAYtp7xV9tslYgQFODc/XJWWxaZm2E5J1ZPztuvqlChPZUaj+KXdnQgoHAhcyol25rsTvIk84eCw344880xiwdG81lVKIzwlApw9WHLkWD2XlUgV0f57i6Np4sBTfVlo5HCBa42anMrnkCzpweqHTAFa9cDvzztSkVTDdH1iy1WEXXAnwakk+7NdOmsGN8Ehb0gkHqaDAvs4VA0kozuMR4P7VaCRDI3jvdgpMlKVQcaoEmKMRXHtJqo88l7pG3/TgZUaVgnR0T/mtdQKm3gKn9WDPFQbruiP1hCjXN5jHNvWQ2tFwooxmumn1WA76Lev1tLycBt96qh20AGhZGdHnEw6Bgx7Znf927FL97/i1OHhEz0VvIQTJ/
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 20:36:18.4750
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 13h+HuadI0A3I38wapoJ2cJmEhiDWCX5yhxcfFj4VeJZglRTmUoylpS9O798jekZ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB721289
+X-MS-Exchange-CrossTenant-Network-Message-Id: 067ce373-b76c-4bd6-6884-08df5c7d6771
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CO1PEPF00018861.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB903269
 
-On 17 Dec 2026, at 15:07, sashiko-bot@kernel.org wrote:
+The AMD Pensando vendor ID is defined locally by the ionic, pds_core
+and pds-vfio-pci drivers.  Add it to pci_ids.h so the PCI core can use
+it for a quirk, and drop the local definitions.  All of their users
+already include <linux/pci.h>.
 
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] mm: non-atomic __SetPageFolio() race in
->   memfd_luo_retrieve_folios()
-> - [Medium] mm: duplicate tail-page pass and un-hoistable loop in
->   page_rmappable_folio()
-> --
->
-> commit 67f268e3c05aa827b62f509390a5bc69ca92d30c
-> Author: Zi Yan <ziy@nvidia.com>
->
-> mm: add PG_folio for rmappable folios except hugetlb
->
-> This commit defines PG_folio along with PageFolio(), __SetPageFolio(), an=
-d
-> folio_test_rmappable(), sets PG_folio on every page of a folio in
-> page_rmappable_folio(), and propagates PG_folio when splitting large foli=
-os.
->
-> [ ... ]
->
->> diff --git a/mm/internal.h b/mm/internal.h
->> index 23c6b6d19b6af..eba5cff203763 100644
->> --- a/mm/internal.h
->> +++ b/mm/internal.h
->> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(st=
-ruct page *page)
->>  {
->>  	struct folio *folio =3D (struct folio *)page;
->>
->> -	if (folio && folio_test_large(folio))
->> -		folio_set_large_rmappable(folio);
->> +	if (folio) {
->> +		int i;
->> +
->> +		for (i =3D 0; i < folio_nr_pages(folio); i++)
->> +			__SetPageFolio(folio_page(folio, i));
->> +
->> +		if (folio_test_large(folio))
->> +			folio_set_large_rmappable(folio);
->> +	}
->>  	return folio;
->>  }
->
-> [Severity: Medium]
-> Can __SetPageFolio() race on page->flags.f when page_rmappable_folio() is
-> called from memfd_luo_retrieve_folios()?
->
-> Unlike callers using page_rmappable_folio_unfreeze(),
-> memfd_luo_retrieve_folios() calls page_rmappable_folio() directly on a
-> folio from kho_restore_folio().  kho_init_folio() already runs
-> set_page_count(page, 1) without PG_reserved, so the folio is live:
->
-> CPU0                                CPU1
-> memfd_luo_retrieve_folios()
->   kho_restore_folio()
->     kho_init_folio()
->       set_page_count(page, 1)
->   page_rmappable_folio()
->     __SetPageFolio(p)               memory_failure()
->       __set_bit(PG_folio, ...)        TestSetPageHWPoison(p)
->                                         <-- PG_hwpoison update lost
->
-> Because __SetPageFolio() uses non-atomic __set_bit(), it can clobber a
-> concurrent atomic flag update on any head or tail page.
->
-> A concurrent PFN walker such as do_migrate_range() can also succeed on
-> folio_try_get() before the loop finishes and see PG_folio missing or only
-> partially set, with no release barrier ordering the stores before
-> _refcount becomes non-zero.
->
-> Restoring KHO folios frozen and unfreezing them via
-> page_rmappable_folio_unfreeze() would close both races.
+Reviewed-by: Eric Joyner <eric.joyner@amd.com>
+Reviewed-by: Nikhil P. Rao <nikhil.rao@amd.com>
+Signed-off-by: Brett Creeley <brett.creeley@amd.com>
+---
+ drivers/net/ethernet/pensando/ionic/ionic.h | 2 --
+ drivers/vfio/pci/pds/pci_drv.c              | 1 -
+ include/linux/pci_ids.h                     | 2 ++
+ include/linux/pds/pds_core_if.h             | 1 -
+ 4 files changed, 2 insertions(+), 4 deletions(-)
 
-Ack. I might fix KHO to get rid of this issue.
+diff --git a/drivers/net/ethernet/pensando/ionic/ionic.h b/drivers/net/ethernet/pensando/ionic/ionic.h
+index 85198e6a806e..f82a39edfd31 100644
+--- a/drivers/net/ethernet/pensando/ionic/ionic.h
++++ b/drivers/net/ethernet/pensando/ionic/ionic.h
+@@ -13,8 +13,6 @@ struct ionic_lif;
+ #define IONIC_DRV_NAME		"ionic"
+ #define IONIC_DRV_DESCRIPTION	"Pensando Ethernet NIC Driver"
+ 
+-#define PCI_VENDOR_ID_PENSANDO			0x1dd8
+-
+ #define PCI_DEVICE_ID_PENSANDO_IONIC_ETH_PF	0x1002
+ #define PCI_DEVICE_ID_PENSANDO_IONIC_ETH_VF	0x1003
+ 
+diff --git a/drivers/vfio/pci/pds/pci_drv.c b/drivers/vfio/pci/pds/pci_drv.c
+index cf7e33d4d17b..505a846f00ea 100644
+--- a/drivers/vfio/pci/pds/pci_drv.c
++++ b/drivers/vfio/pci/pds/pci_drv.c
+@@ -20,7 +20,6 @@ VFIO_PCI_CORE_DEFINE_CALLBACKS(pds_vfio, struct pds_vfio_pci_device,
+ 			       vfio_coredev)
+ 
+ #define PDS_VFIO_DRV_DESCRIPTION	"AMD/Pensando VFIO Device Driver"
+-#define PCI_VENDOR_ID_PENSANDO		0x1dd8
+ 
+ static void pds_vfio_recovery(struct pds_vfio_pci_device *pds_vfio)
+ {
+diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
+index 030c86dd6d67..ee8831233bbb 100644
+--- a/include/linux/pci_ids.h
++++ b/include/linux/pci_ids.h
+@@ -2623,6 +2623,8 @@
+ 
+ #define PCI_VENDOR_ID_HXT		0x1dbf
+ 
++#define PCI_VENDOR_ID_PENSANDO		0x1dd8
++
+ #define PCI_VENDOR_ID_TEKRAM		0x1de1
+ #define PCI_DEVICE_ID_TEKRAM_DC290	0xdc29
+ 
+diff --git a/include/linux/pds/pds_core_if.h b/include/linux/pds/pds_core_if.h
+index 901e1e628f89..3e58b8fb072d 100644
+--- a/include/linux/pds/pds_core_if.h
++++ b/include/linux/pds/pds_core_if.h
+@@ -4,7 +4,6 @@
+ #ifndef _PDS_CORE_IF_H_
+ #define _PDS_CORE_IF_H_
+ 
+-#define PCI_VENDOR_ID_PENSANDO			0x1dd8
+ #define PCI_DEVICE_ID_PENSANDO_CORE_PF		0x100c
+ #define PCI_DEVICE_ID_VIRTIO_NET_TRANS		0x1000
+ #define PCI_DEVICE_ID_PENSANDO_IONIC_ETH_VF	0x1003
 
+-- 
+2.43.0
 
->
-> [Severity: Medium]
-> Does this loop add avoidable hot-path overhead to every rmappable folio
-> allocation by reloading folio_nr_pages(folio) on each iteration and
-> making a second pass over tail pages?
->
-> folio_nr_pages() checks PG_head via a volatile test_bit(), while
-> __SetPageFolio() runs __set_bit() (asm volatile with a memory clobber on
-> x86).  The compiler cannot hoist the loop bound, so even order-0
-> allocations reload folio->flags.f and branch repeatedly.
->
-> For large folios, hot allocators such as __folio_alloc_noprof() already
-> sweep all tail pages in __prep_compound_page() right before
-> page_rmappable_folio_unfreeze().  A second loop re-dirties every struct
-> page cacheline (32 KiB for an order-9 THP).
->
-> Setting PG_folio on page 0 first and branching once on folio_test_large()
-> with a cached count avoids the repeated loads on order-0, and folding
-
-Acked on this part, I will try to optimize it.
-
-> PG_folio into compound tail preparation would avoid the duplicate pass.
-
-No to this, since PG_folio is not for compound pages but rmappable folios.
-I deliberately set PG_folio in page_rmappable_folio(). I also plan to
-move all folio field initialization from prep_compound_*() functions
-to page_rmappable_folio() to further distinguish between folios and
-compound pages.
-
->
-> --=20
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_f=
-olio-v1-0-ee31b3b253a3@nvidia.com?part=3D13
-
-
-Best Regards,
-Yan, Zi
