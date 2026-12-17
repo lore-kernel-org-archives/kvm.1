@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535662;
-	b=XCLCtehPhzbRO/KXcwc4ZCujImwRdB3lvt2Jo3d2oE8GaGckFHlEOv2p+rI5dyLc6+rY
-	 8KouIo7/BsSvHZyWfVu0bgIzt8LXXpVGaMa/8l/KlF7PpesP3k9qLyoPxRvX6JfKXS3U+
-	 UMvr/h7qIuF9KbG9gpNR3AKlMFPNwrJflMjHMbcv++szjC2wVlUS+qATVKibAINksLLZ0
-	 ns8T/zaHItF1Mps2vzMRBDDGovxpM97f936ExLig26FwAUgfJ5Qq+PLX+rXi7FOuh8RLE
-	 +0PCHFsCL6UEoZ/Cie6jKme0UqeYQBjXGcP3FHRFS0M6MFzm1XfXKOttaENoDIYNDwg==
+	t=1797536801;
+	b=lMSNO0pOT6fsAxYM9E5Vxrb/xOcTHB+Br5OiF6nGnmJXbqN/2mpe4WIL3dlhjWZQVxVf
+	 fe8yYmMX5Hm1gZomAOCaZvO9kaLbeg+DMMMUxasRL9VPqT0dilpiMvlKV5xlgArIFjlbV
+	 XTaKtVvhKcgGlozLbOGBObrBHJzfTaR9tk5ZnbMJb6Z1MPZjJ9K36Lds4i0J8N5bcNClM
+	 R96oAdYQEJmV702qPfwx1GfloZHyKuS68oQ8JwaWWASl4UVn6sFhjWnhLPUR0/XsLtwrQ
+	 1ZKLqM/zigi/BF/bOxGMI3jr5qbS9uxPWQZlxOv4zTOi7opPzfkR+gi/CnRek/ptKBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535662;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IP3VJ+7Sa0tT/zxbWy9vy+8nB4qFhycGLIU3QZlmnBY=;
-	b=o324k1tcyM3xoMrOSRxW95mB+lXDgY/bm0fdmaCW5k30nZhSO5Ih9oOfTHvFISwFLWJ/
-	 DDxyvaIWA279HimPfSxpfMjRUOEmocQffSZugDVF8A1wfb9lpnPV4VDjj7eNxTu9+3um0
-	 6Txny2vklIBBlESa7l7zEdjsxDz3JDn6BTvXVynHYv7EiAr54O20tlMt4CNH5OYpv8xyi
-	 w9KS3pXGdGwBgnARH4A+YHQ9FL6m8Xwzlb2Eq2wGmx1ZNmUWJV2a8UTAORraNzG49VVoH
-	 PVEeNIdErJIgb9cjzUB2HxcS+pPuJ0i1nzZ4Jtd4Tnd/rvvmbvGa/dsyon1QbWSMypA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536801;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=kw0WlrD2Ns3rhK3017m2AiibAMnvMN0rIq0Z/OOYKKU=;
+	b=bB6fkjzv5rvdAib0XddFCqn9k442cjuxD7BGfZSszUdOtwnftjDvDfS1baGH1pHSf6gh
+	 yy1U6rCytWFclWE+7wgeOSK00FZ7nu16k63q/M29fP5F1QZUuYMz3nNULI9KHGUvtNXwh
+	 YBZiebX15/VwZwpptJQyu/3vuCIsDc+J9fLliwF/uinFGmj8UHuIZ//Td7zf4Ww3qe3YS
+	 MDomiCYvChbf20QzVSepxz6DXFihE06bc18hCiptDn3FxnTCHO9ksX0HppBVDVcSJ4ZrQ
+	 ppRu5/+6RhGsoPT9ZAGKe+PtcG9rqSMXurqnowGBI7g4y6b3Vu54Ib08Ueb30Zd4xbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCGG+35Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=czY6X4+7;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70BB606A6A8
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 19:27:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72255606A331
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 19:46:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72255606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCGG+35Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55FD61F000D9;
-	Thu, 17 Dec 2026 19:27:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797535662;
-	bh=IP3VJ+7Sa0tT/zxbWy9vy+8nB4qFhycGLIU3QZlmnBY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lCGG+35YssFVorkEyUXizKVk9h3wNKVKYT0d5qy4abrV0szU8EI8o0tKL0G1I5NWv
-	 jL8F8VDeSfG52AYFDekHAm0R3Gv4na/hYz/jgkXWgyygdXQBTQYJhORqivvNaXryUU
-	 mCxzYrJrdZmJGSZutYo/yiAMkQrtvM/bhrpVThMfTK1qH6BHHQRCvpTj1uL6IdbIXV
-	 svM/I9ECb33iz282UQQYY4J22wmZjpci0aQYXqGmJpMzEWmUH5ebyFjeVSQjxCXSxA
-	 LMJgOthVwjblCSkf4P75V9JjrMFipxGhM2V8oinjYojKjxu1AmpHKMTKYc7l82x9Dl
-	 q+w7ZJO3whlfg==
-Message-ID: <sashiko-outbox-276051@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] KVM: x86/mmu: Don't prefetch gPTEs that would create
- RWX=0 shadow EPT SPTEs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shanay Soni" <shanaysoni12@gmail.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261218-c1-rwx0-prefetch-v1-1-b52fdaeda8c5@gmail.com>
-References: <20261218-c1-rwx0-prefetch-v1-1-b52fdaeda8c5@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=czY6X4+7
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f01f296937so10246115ad.3
+        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 11:46:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797536801; x=1798141601; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kw0WlrD2Ns3rhK3017m2AiibAMnvMN0rIq0Z/OOYKKU=;
+        b=czY6X4+7iBvDi8q4re3Ehp4+LFMQpVhQj7RyMEODy3PxWT48bodDF3cALYPwEoslX/
+         jmIEuP7/bbvaZdOBJY+mMolX/mSRpT0k5zbHpVBOyW0djdOrXV9KLQ0+0wcnApdf5ZOx
+         PoP5FD9jztyHKRo5jSaIr0d2TtcYA6QiKsGNJbc1Mons2AjlFaKemdZ6W8Q/SW/obXZh
+         aI0C9dfQc6CpM1EsQ7c8bfn3ES+dMFFjFYZED8N/0+vzIcUKNr6yXE6RITW6urTTghUV
+         HBa71QeuBk1TaMuElzMgzmPvdv2UtZFx3h8YvT7d3u6i3yT8XxHL/DoUTAhj0eJwIVAP
+         R2oQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797536801; x=1798141601;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kw0WlrD2Ns3rhK3017m2AiibAMnvMN0rIq0Z/OOYKKU=;
+        b=iGiLqtoFFVSKHpk9Tjf05lHhQ9gpf1VafzVE+vsMuCcOk+pWZX9CwGLX6pTExg/Rks
+         UDLzYmC9puhqbnYV0zlfb21yTU647rU/Ic171gtaHzeESyiYtVdoh0c8dAGIgVhtwJL5
+         DqsDZgFI0NCxOKaAOQPLbjDAJvpzez8RP0mRBTXxAJ9nMgof/vI93f+hIFtPLuWbTE6t
+         w26Gm362nT33J+CEdZfElnmBwAxiGkeXWPgQa6Sqv5uu7HrJhf8Vm8IeiEPDiPpsXoYU
+         jJCQVQlIvjjOLqfcfzbCXWPQRvhrWiVjDQkZKYGFkWW2tAtuf9od4nisLJBBPNTzstU0
+         eDBw==
+X-Forwarded-Encrypted: i=1; AL+hErHmf/YqHDwOhQ4gN0y8uxUuZqSoHI7147v3QRrw203NMM0aRCoLiGBdN1SBSEc6DnGahZI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTGwwpz8XkEzmo/eoiKMCiMADPRjA8Y6HlCzwjzhqc2OWvD3RW
+	0VJPvb3TfumWApstbrazTh+HCiZ3vqmupSIXifN3ymZS7bWGBwV9GoHt3xLGacLIJA==
+X-Gm-Gg: AZFdTZdGN1UjpG5bpd76vFPAvfuofCogBsTCVvVAzxc+Vj7WhAv4OXTbEVRpnNKneaV
+	gnNqP3TiRPMSbVgPNwUn0ty8KEWLJpg86dT8zUqFuvH9/xZiqA+wt3QsJO1RqJR1oe4Ssk+sdKw
+	2+u0LJzTMfelAKRcww4t1c28J8KN4qdduSgUtunvjsBdl0hu67PGhBv42ScegpOv90mn4hIBFYu
+	Jpi8MbpweV8fB5Ft4uR3zrdJxvkOG21Cs2Egohb4+w/gU7BOkLzhTb+gi/I+aZJAvGy2lA2467J
+	aMsOzw/g4SOSL3Kj74r047BgUCVpMN2dahLkxZmBcv+Sliy31KGQdswVhZh5PXCvNfGfPIszhEg
+	GjHHpNkvi5Db+JgzGXbl8pIcH+PAPeT7RJ937zcRBmPmSXEP/RGh51GnbTSEfLdmoEOPlFd9qP2
+	h5jEC+fapYCLBCpsSxgyTpkXTetnOyztSCEiTV0zQh4a9ff0RCcbEnBmdubXPmJbl2W/809Y3Pw
+	LFa8Bc3UYsTTCB45SlM91wwPmGPxr8VdV1y2TEhs280UH4HwsJkEbGQa/+y0d6E5iTyZ53cH1s+
+	RGFpGoGH0f9lMjPT+k67xXAvVL+GoCzcAkHmbEKsX17Ym4UmqOSE6RyYlHb5yPGeg+WtxofXvat
+	AozkJ4N2tdg==
+X-Received: by 2002:a17:902:cec3:b0:2f5:3767:629d with SMTP id d9443c01a7336-2f5488db7eamr26995585ad.5.1797536800232;
+        Thu, 17 Dec 2026 11:46:40 -0800 (PST)
+Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9d8a8sm80253105ad.51.2026.12.17.11.46.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 11:46:39 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -59,76 +88,66 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 19:27:41 +0000
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 11:46:38 -0800
+Message-Id: <DNN9M5H2HD8M.1YV1OFS16DH31@google.com>
+Cc: "David Matlack" <dmatlack@google.com>, "Shuah Khan" <shuah@kernel.org>,
+ "James Houghton" <jthoughton@google.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
+ "Raghavendra Rao Ananta" <rananta@google.com>, "Simon Song"
+ <xinmengs@nvidia.com>, "Matt Evans" <matt@ozlabs.org>
+Subject: Re: [PATCH v4 2/3] vfio: selftests: Add vfio_pci_find_mem_bar()
+ helper
+From: "David Matlack" <dmatlack@google.com>
+To: "Mina Almasry" <almasrymina@google.com>, "Alex Williamson"
+ <alex@shazbot.org>, "Peter Xu" <peterx@redhat.com>, "Andrew Morton"
+ <akpm@linux-foundation.org>, <kvm@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
+X-Mailer: aerc 0.21.0
+References: <20261211190049.1029532-1-almasrymina@google.com>
+ <20261211190049.1029532-3-almasrymina@google.com>
+In-Reply-To: <20261211190049.1029532-3-almasrymina@google.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] KVM: x86/mmu: RWX=3D0 prefetch check always false on CONFIG_X86_32
-- [Low] KVM: x86/mmu: ignored EPT bit 10 bypasses RWX=3D0 prefetch check
-  without MBEC
---
+On Fri Dec 11, 2026 at 11:00 AM PST, Mina Almasry wrote:
+> Add vfio_pci_find_mem_bar() to libvfio to locate a BAR (or range within
+> a BAR) of at least min_size bytes that behaves like ordinary memory and
+> can be safely read and written without device-specific side effects.
 
-commit 50956a5c362703057364800523f80e87dc05d784
-Author: Shanay Soni <shanaysoni12@gmail.com>
+> +static bool vfio_pci_mem_bar_verify(struct vfio_pci_device *device,
+> +				    void *vaddr, u64 size)
 
-KVM: x86/mmu: Don't prefetch gPTEs that would create RWX=3D0 shadow EPT SPT=
-Es
+Since this returns a bool, name it vfio_pci_bar_is_ram() so the name
+reads as a condition.
 
-This commit adds a check in FNAME(prefetch_gpte)() to skip prefetching
-guest PTEs whose combined permissions with shadow_present_mask equal
-SHADOW_NONPRESENT_VALUE, avoiding RWX=3D0 shadow EPT SPTEs.
+> +bool vfio_pci_find_mem_bar(struct vfio_pci_device *device, u64 min_size,
+> +			   struct vfio_pci_mem_bar *mem_bar);
 
-> diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmp=
-l.h
-> index 939a10fc11107..794d5b38668fd 100644
-> --- a/arch/x86/kvm/mmu/paging_tmpl.h
-> +++ b/arch/x86/kvm/mmu/paging_tmpl.h
-> @@ -592,6 +592,16 @@ FNAME(prefetch_gpte)(struct kvm_vcpu *vcpu, struct k=
-vm_mmu_page *sp,
->  	pte_access =3D sp->role.access & FNAME(gpte_access)(gpte);
->  	FNAME(protect_clean_gpte)(vcpu->arch.mmu->w, &pte_access, gpte);
-> =20
-> +	/*
-> +	 * Don't prefetch the gPTE if the combined protections yield RWX=3D0, e=
-.g.
-> +	 * an execute-only EPT leaf under a read-only non-leaf entry.  With EPT
-> +	 * execute-only support, such an SPTE would be shadow-present but not
-> +	 * present from the CPU's perspective.  FNAME(sync_spte) drops SPTEs for
-> +	 * the same reason; treat the gPTE like any other unusable gPTE.
-> +	 */
-> +	if ((pte_access | shadow_present_mask) =3D=3D SHADOW_NONPRESENT_VALUE)
-> +		return false;
-> +
->  	return kvm_mmu_prefetch_sptes(vcpu, gfn, spte, 1, pte_access);
->  }
+Let's rename "mem_bar" to "ram_bar" throughout.
 
-[Severity: Low]
-Does this check always evaluate to false on CONFIG_X86_32 with EPT
-enabled?
+In PCI, a "Memory BAR" is any BAR that maps memory space (as opposed to
+I/O space), which is nearly every BAR, including ones full of device
+registers. What this helper is actually looking for is a BAR backed by
+RAM that can be read and written like ordinary memory, so "mem_bar"
+reads like it would match much more than it does.
 
-kvm_mmu_set_ept_masks() sets shadow_present_mask to
-VMX_EPT_SUPPRESS_VE_BIT (bit 63), whereas SHADOW_NONPRESENT_VALUE is
-0ULL on !CONFIG_X86_64.
+(I'm the one who originally suggested the name, sorry about that!)
 
-As a result, (pte_access | shadow_present_mask) never equals
-SHADOW_NONPRESENT_VALUE on 32-bit hosts, so KVM still prefetches RWX=3D0
-EPT entries, installs hardware-nonpresent SPTEs, and unnecessarily
-dirties host pages via kvm_release_page_dirty().
+> +	orig =3D READ_ONCE(*ptr);
+> +	for (i =3D 0; i < ARRAY_SIZE(patterns); i++) {
+> +		WRITE_ONCE(*ptr, patterns[i]);
+> +		if (READ_ONCE(*ptr) !=3D patterns[i]) {
 
-[Severity: Low]
-Can an ignored EPT bit 10 bypass this check when Mode-Based Execute
-Control (MBEC) is disabled?
+Use readl() / writel() to access the BAR instead of READ_ONCE() /
+WRITE_ONCE(), like the selftest drivers do for MMIO. Same for the BAR
+accesses in the next patch.
 
-FNAME(gpte_access)() maps VMX_EPT_USER_EXECUTABLE_MASK (bit 10) to
-ACC_USER_EXEC_MASK even when MBEC is off and hardware ignores bit 10,
-unlike FNAME(is_present_gpte)().
+> + * Return: true if a verified memory-backed BAR range was found, false
+> + * otherwise.
+> + */
+> +bool vfio_pci_find_mem_bar(struct vfio_pci_device *device, u64 min_size,
+> +			   struct vfio_pci_mem_bar *mem_bar)
 
-If L1 sets bit 10 on both a read-only non-leaf EPTE and a neighboring
-execute-only leaf EPTE without MBEC, pte_access evaluates to
-ACC_USER_EXEC_MASK.  This bypasses the guard, so KVM still installs a
-hardware RWX=3D0 shadow SPTE and dirties the host page.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-c1-rwx0-pr=
-efetch-v1-1-b52fdaeda8c5@gmail.com?part=3D1
+Return 0 on success and a negative errno on failure (e.g. -ENOENT if no
+matching BAR is found) instead of a bool. Use bool for functions that
+check a condition, and int for functions that do something and can fail.
