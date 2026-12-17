@@ -1,91 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.36.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512192;
-	b=Lls+Qj67Wa8PI1Jfs35VQKkAQ9CZBQ6ywbOEwKKaUbRFDfdU1v2TW6he663srwYMRMOY
-	 pN/hIAOKoUUmdSW6zjEn7fk2yxXIzD790D66nGJGIfAmTGk/T0R8yf7AvWaNqgqHS21A+
-	 adHT44V+iCSAorSe4b85kRHVJOSIVTp/l7cINAoHdggwh75zk/XRv+wT3p3eKL+ftRYYP
-	 vXgHgp2oNoKvW8fbRmCQ8ZLRYUXEHrOJLUC8V3tveQ+oSIHM8esGPR5bVpVAdP6Btn1yo
-	 cUUD1RxMb7Eou8XsON3TgGze8gyOKS30iTFpyVWxxU6GAkVnQrJvx/Bbmvwj8bfwhDw==
+	t=1797512370;
+	b=CXphgDSvP2D4PpzpJ2PKbaQNWeDGFaG6Jh6sepPFlfdT19wBhGI7DsRMebeaIsk90fG6
+	 JSNQEMIgodPCYHUU5PLg9nP3cN+9k0d9qVjjAEKnW/k1LIcd9ine9vFoVSCsJ1zxOvyHc
+	 Y8t2gW0nbFJTGtX4uXqVAABXNYMhQXDeZdngy92ds7o4paZPCRWGJZA9E9ryvwgj1XBbi
+	 bMqVCSHih44mKlWRI4idpSsduarNxlYkJ51LcvA8QUzZHvtAHiDiXLolo8qePSrCGA+oW
+	 0u2IsunMvBgk47TgMYGn2l/yIl0MMjWeWAOwZFGHXj4xsLpvRvdoGZU0fLVTSGFWG9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512192;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=GtJoOxvwA/8yogMm2thY6gjK8ITV8jRJVuvyfwyterQ=;
-	b=tWUjupdT3NOBmRSgzErKUyeygLrR9OQWd+YWluwZEGFW4qj/zNqsre4WToJDmeCe2/n0
-	 /QqU63/1z8+WhX6KvaIhSG45N0u/VVr88injDR0CyCXu7hkTxEBzp7X7x96EWrLfDcU/I
-	 X0zFsBzWmYb1/cS9tjuXUTb9dOlcZTV7UElFf1jy8nmy+MG/sPDOMYThU7QL4kFdA8vzQ
-	 xN7Qt8waJFcUifjCKLmqSEx6X6mHjnaC597pN5hcTDyZ3Y+Chh2psBvytAlKkgJcd67Jx
-	 2XBKhtLIfRcvW/VUESfGpYUY+TE6VDWIIiCEwWk9eLZaDhJKG2SodETgO269nbcENRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512370;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=envENBk63TmbN/ckUMAWKQ2/Nj9fW1/DR9Mq4sQWlSk=;
+	b=NjH58syAPwVY1G3+QsrzMx9QtEP3Eac4AMn+4KQPs9SGNWyx6sYNewpRSoIG6PdL+Ptx
+	 J6BWxYOD6VoZvgnrzB9NbjgbLG1zqBG8EcDXSgTrvUcZtVFlehDeZONX0kQuNgvcaFD19
+	 KbieRHQAFO/VOHIiEoTquy9IUT2qt8dx+Iwuqj99ngFfp34LAKY4ssCQdp32dPVV1nWUB
+	 fOThTS6yBEjjQFHPnTZjAW/+p+ig3JEhwgImLuMNRZCn8/JwQj+2a8i5N+5MvANWdBL42
+	 MsnsZTzNxidFjOTIwWakWwJJRZ1wVpmAic3sz31rRPBMADQMF8ytOPoZozUHvllynzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=N4c8zS5e;
-	arc=none smtp.remote-ip=139.138.36.225
-Received: from esa10.hc1455-7.c3s2.iphmx.com (esa10.hc1455-7.c3s2.iphmx.com [139.138.36.225])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HvIsUUTI;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 725C8606A31D
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 12:56:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 725C8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAE9606A31D;
+	Thu, 17 Dec 2026 12:59:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EAE9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=N4c8zS5e
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797512191; x=1829048191;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+F+EixSBAxDEIjmQNKfhh0VZkIOOK/tkKuFy44+t3GM=;
-  b=N4c8zS5emBwrzoW1Mc6gBKiil2ijlGt8EpYxwNGbkrjYh/GQoDQ+eVN5
-   fbycexBdAvNFM16a9X+X2HMq3PWslBUrJqkDWOiDo6GR6ktuqWRMb9tCr
-   ZlNLBrqUWSLGvZ+kzYU/z1gKasY4yyS2QDG2S2Ay7szqLb17CIMOBQyQq
-   tQMTDsIgkHC0qTKjcss55URCLssBVKcJPGfaWYvB+h1y5LVRJlcEcAwHa
-   Ir6Yjnx/1lW+sIhUrKXfdL4HX8nsoH/EvvO1W0XCzO6TDmGxocmdF61zn
-   ktZox9oaWt0Ddj2DT5Z8zgKP0eyJvNrTEcSCCNTZmUIBUKPQXyRHgv0ad
-   g==;
-X-CSE-ConnectionGUID: u6uQS0cATbmIDmPmWHqU2Q==
-X-CSE-MsgGUID: qRWf4sK2R2SZFYggMIam0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="252005492"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794841200"; 
-   d="scan'208";a="252005492"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa10.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 21:56:23 +0900
-Received: from az2uksmgm2.o.css.fujitsu.com (unknown [10.151.22.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id BC9B61C1C70A
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 12:56:23 +0000 (UTC)
-Received: from az2nlsmom1.o.css.fujitsu.com (unknown [10.150.26.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm2.o.css.fujitsu.com (Postfix) with ESMTPS id 75B5818002D1
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 12:56:23 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.239.116])
-	by az2nlsmom1.o.css.fujitsu.com (Postfix) with SMTP id 588D9821731;
-	Thu, 17 Dec 2026 12:56:20 +0000 (UTC)
-Date: Thu, 17 Dec 2026 21:56:08 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>
-Cc: Steven Price <steven.price@arm.com>, sashiko-reviews@lists.linux.dev, 
-	kvm@vger.kernel.org, kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>, 
-	Marc Zyngier <maz@kernel.org>
-Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Message-ID: <ayPbbNw7ZxseK0xc@FCCLS0092175.localdomain>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-11-steven.price@arm.com>
- <sashiko-outbox-260928@kernel.org>
- <axqkM0kkCn7dYNfJ@FCCLS0092175.localdomain>
- <7ac0e7eb-41c2-4699-8a88-9c125390b8cb@arm.com>
- <axtMARp_JffnfwSk@FCCLS0092175.localdomain>
- <978a0435-9b68-4b83-b9b1-689b4b508dcd@arm.com>
- <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
- <9091b366-b5ba-4ded-916c-b9e2e86b176b@arm.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HvIsUUTI
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBV9ge2347335;
+	Thu, 17 Dec 2026 12:59:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=envENB
+	k63TmbN/ckUMAWKQ2/Nj9fW1/DR9Mq4sQWlSk=; b=HvIsUUTI42r4cC7KrxX2SD
+	p7V6QSf+PMA7IOuwxCB7W0PqRTPMYV3Stvc5dLB+6fZ8KLdVPURIFx5j61KbLpTz
+	aatdsSqvcXcxxLFurXKRli4EH3RipSyWZnCwooLO/x4EEcW4V/6QNhGM27Wv/QzZ
+	CKBbg6ZTwkP+dliv6IC+I8IYiysYZinRzC7rOyJ2o9Pm5bOK529tO2K/wKouhqLl
+	neXe+3mv7Z0Ghvjnp8ecMjezCJ8nAtmLu97lM6cmhgt+duIOX4rDX08BMAgDeOyt
+	qKEfi1qGjSnl9Q7d/t5bayBFq6Z0avnx8YOwzH2MUBiSrCPIu7c/MzpCxM75r4Xw
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwk1af-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 12:59:24 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBYHI32512665;
+	Thu, 17 Dec 2026 12:59:23 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jmbh00y2d-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 12:59:23 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BHCxMC238208156
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 17 Dec 2026 12:59:23 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id CA3AF58056;
+	Thu, 17 Dec 2026 12:59:22 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8EA695805A;
+	Thu, 17 Dec 2026 12:59:22 +0000 (GMT)
+Received: from [9.16.42.19] (unknown [9.16.42.19])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 17 Dec 2026 12:59:22 +0000 (GMT)
+Message-ID: <e51134f5-243c-4288-a725-d064b840db08@linux.ibm.com>
+Date: Thu, 17 Dec 2026 06:59:22 -0600
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -95,57 +86,99 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <9091b366-b5ba-4ded-916c-b9e2e86b176b@arm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] vhost: fix potential used ring corruption during
+ migration
+Content-Language: en-US
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+        davem@davemloft.net, kvm@vger.kernel.org,
+        virtualization@lists.linux.dev, netdev@vger.kernel.org,
+        li.wang@windriver.com, michael.christie@oracle.com,
+        mjrosato@linux.ibm.com
+References: <20261216212859.455176-1-kshk@linux.ibm.com>
+ <OS3PR01MB10251425F94B85C352B3EC984E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+From: Konstantin Shkolnyy <kshk@linux.ibm.com>
+In-Reply-To: <OS3PR01MB10251425F94B85C352B3EC984E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b23dcac cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=9FA5dTSvAAAA:8 a=VnNF1IyMAAAA:8 a=EMlBudoB0bzwjXLLyWQA:9 a=QEXdDO2ut3YA:10
+ a=SJrKH111sO7Rm7Y-nST0:22
+X-Proofpoint-ORIG-GUID: vWcEBeGqk8ASAsJJdt61Hyc0ZUIqcylw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0OSBTYWx0ZWRfX9+7yGQ85lEdr
+ nAiGIogGnwc3DjuZzgvGozmcbr0OHAQW7/odVW1AnuZDoygOfXNhRAMbMPFse7KSDBcv+9MJ8yS
+ nnn9ZWWOlPMNqQ/bSlCNuQPI+rgzqUM=
+X-Proofpoint-GUID: cTEdUQRGKP_7oh7t56ILhobi9raSQAMZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0OSBTYWx0ZWRfX6ZNApkRHPaJv
+ UU4E4uT2F1jjZkLDB0CWh42kX3iaTSQrYpUgQssWmjLaq+kviF0VYiJZ0jYfliRm57dHvqe+2uZ
+ GqYDLi0/g7hOPMwXIUPaN8OzwzdBnv9lVRPi5rOpK+Y0EYAx+vvIjUPDABM/xEn9jrTSSgdfH4m
+ 1WdeHGlfRy4IEmF11K6gANINsfSzx/0flFxRyo8Q8RjCqenar/tQJn4q4sBxgMaJ2Dsv/fH+p2U
+ qjyb9A7Ws1dmn+BURnZ60pmeOU/NE5QFI1GfkWIqdaoFxMgvKSK8LEYhmfDLM6eEOcfJBiBtD7r
+ iVVzR8Tu50I3DjWQWeVWRkEv37WIG0lrp3pe7vbkAxIi1PT6sl+z8SbciMMsYBNc/x3ROEusw80
+ FZP/uAZb5x9Io4kuKZdjkaAoHPQWAvTJqKszvicJ6ImtJy6vH5GvOP19vfBs4d7sQqugZzlys9c
+ jztPzvGq2S7E4gMpJ+Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170049
 
-On 12/17 12:21, Suzuki K Poulose wrote:
-> Hi Kohei
-> [...]
-> > > > 
-> > > > I didn't see RMI_RTT_DATA_MAP return an error for that IPA range.
-> > > > 
-> > > > However, realm_map_protected() explicitly handles RMI_SUCCESS with
-> > > > out_top == ipa by setting ret = -EAGAIN and jumping to err_undelegate.
-> > > 
-> > > There are two things here :
-> > > 
-> > > 1. RMM must not return out_top == ipa if there already exists a mapping, it
-> > > should report the ranges that it matched.
-> > > 
-> > > 2. Lets say the first CPU succeeded in the Granule delegate and is in
-> > > the DATA_MAP. Since we use the write lock for faults, only one should
-> > > proceed with the DATA_MAP and complete it before the lock is released.
-> > > So, definitely the second CPU must not see the partial progress and
-> > > hit a RMI_BLOCKED or RMI_BUSY. So the second CPU must observe GRAN_DATA
-> > > like you said, but the RMM must behave as (1).
-> > 
-> > I agree with (2).
-> > 
-> > On (1), I agree that out_top must advance once the RMM has matched the
-> > entry. But TF-RMM checks for a pending IRQ **before** checking whether the
-> > first leaf entry matches the requested PA, so it can return RMI_SUCCESS
-> > with out_top == ipa even if the mapping already exists. My log doesn't
-> > show out_top, so I can't confirm that this was the path taken.
-> 
-> Just an update on this one. We had a discussion on this w.r.t the RMM
-> spec angle and confirmed that the behavior of the tf-RMM needs to be
-> fixed. i.e., tf-RMM must return RMI_BUSY instead of RMI_SUCCESS, when
-> it yields without making any "meaningful progress".
-> 
-> Section B4.2 RMI command return codes (RMM-v2.0-beta4) :
-> 
-> "
-> The command failed to make progress, for an IMPDEF reason.
-> The reason for the lack of progress may be temporary, and may be resolved
-> without requiring any action to be taken by the Host.
-> The command did not result in any changes of system state.
-> "
-> 
-> Steven has addressed this in the series, but wanted to update you
-> on the RMM behavioral change.
+Looks the same to me.
 
-Understood. Thanks for the update!
+On 261217 06:05, Jiaming Fan wrote:
+> Is this the same fix as Andrew's from last week ?
+> https://lore.kernel.org/all/20261211142519.94248-1-bugs@stellman-greene.com/
+> 
+>> The loop in log_used() always does only 1 iteration because
+>> successful log_write_hva() overwrites the loop limit with 0.
+>>
+>> Introduce a dedicated variable to store the loop limit.
+>>
+>> Fixes: 816db7663565 ("vhost: correctly check the return value of translate_desc() in log_used()")
+>> Signed-off-by: Konstantin Shkolnyy <kshk@linux.ibm.com>
+>> ---
+>>   drivers/vhost/vhost.c | 12 ++++++------
+>>   1 file changed, 6 insertions(+), 6 deletions(-)
+>>
+>> diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+>> index 241a2e2a6e24..224c9b8d03df 100644
+>> --- a/drivers/vhost/vhost.c
+>> +++ b/drivers/vhost/vhost.c
+>> @@ -2625,17 +2625,17 @@ static int log_write_hva(struct vhost_virtqueue *vq, u64 hva, u64 len)
+>>   static int log_used(struct vhost_virtqueue *vq, u64 used_offset, u64 len)
+>>   {
+>>   	struct iovec *iov = vq->log_iov;
+>> -	int i, ret;
+>> +	int i, niov, ret;
+>>
+>>   	if (!vq->iotlb)
+>>   		return log_write(vq->log_base, vq->log_addr + used_offset, len);
+>>
+>> -	ret = translate_desc(vq, (uintptr_t)vq->used + used_offset,
+>> -			     len, iov, 64, VHOST_ACCESS_WO);
+>> -	if (ret < 0)
+>> -		return ret;
+>> +	niov = translate_desc(vq, (uintptr_t)vq->used + used_offset,
+>> +			      len, iov, 64, VHOST_ACCESS_WO);
+>> +	if (niov < 0)
+>> +		return niov;
+>>
+>> -	for (i = 0; i < ret; i++) {
+>> +	for (i = 0; i < niov; i++) {
+>>   		ret = log_write_hva(vq,	(uintptr_t)iov[i].iov_base,
+>>   				    iov[i].iov_len);
+>>   		if (ret)
+>> --
+>> 2.34.1
+>>
+>>
 
-Thanks,
-Kohei
