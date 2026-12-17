@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501929;
-	b=27/bDB1Pm3A14mR4k2H1V6Bdeq0ZBP8A5UQMh4FWtJU0LGozYV7USJ1SgwFq+mX+PNhO
-	 lYkMAWIUuVjTeQi4yTmMgx7/Byt8SrBEdQ56XPvB2pQdN8m3xQVwUDigKbf1rU7BFIvnP
-	 g3Ly+SrNtO1780Kh9LZ0+ylony489A/iiTuxBXJeooNwkcDfRhkX3cgIoWvrY2wz8oz1L
-	 6yiwA8lLR6brauWGFHkJR9owvcgXCtfSdZQvQqfpjrQgDY4wWEKfpDPxZt1Qm+9l0kaEW
-	 PZlYjg2AY2IWv+5eu3cBANtE+nja6WPNwEeKXQsvHEA9ZyFnNNXX7MwPXDxtGBcBIHw==
+	t=1797502097;
+	b=O5WgXBHwWEd0+BrPJSW8PVUgQpeZVSCp983LjUPI8/1hyvVzxUOPXLLex46XQtQXM+YW
+	 LNz9TR892nV44kKu64vor2pV/D5QIIxAbG6GnPYTONI+59DrBEU+JW0y2FK6rLCAOX2Tt
+	 yJUk02pJklYYtd4HRHhctWHzIjjVkA3kDZuU8IK12su00QrCwdEIGJ3KVi5pLoeoFVd7n
+	 Zw9v9unlPtZjyt4kcg7KVFxl5QL4+Eu6BI7NiN0scxh8ySE3oerUJr2H12cArZGpVlJzI
+	 UajSUHc1n+YXYKQXvOA2yp5cndZq03o7S7A1EKoF4Sy40yyexD+yUSpA9tgk3MlV9fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502097;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=iai9SbgY8yWxux37/x2K9VPQOuPR67DcJFZH84qTWYk=;
-	b=fD+yNxpvVJPtnHtMySTWhkoWcfOvcrST4ULMSN/Fm2qEA4z9bnohUQkzz0nkjrlRiUd3
-	 uffxO7RYWyGKwlpI4XITSwwtgRdo/Ep3aNdikrKZ2QRNCDWbP4ebXOFR1jR0lxBmnAMDq
-	 NtsM8uwmAVYMNrS3w2D5ePQqSWg7EhBLxsqoy5z2wW4Md+az44JYjO17BYayIrv2gKLx9
-	 mq5kNxSHm0acl87N7RDS4umGfUrp7BArDsWZ2HFbdz3qPnlD5vhiMMyMYnnRO0LAw2iXA
-	 fJaHabWo6e+5N00SCELcGsDk2Z/FiFngStqMzaD/ikfKvwxVtqy6vZuZ7tKh7Q7nVWQ==
+	bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
+	b=BjnsdcgyrC0/bCe6eqpT+1xz818c5ebY8yeA20t/DHcPJnIcR0blXdXnROWUkU/X1CX3
+	 Go/OA6VL9QqNfSTNfCh0C6vcsziX6WWE86v8ot2W0iebaJk3g36T5SdMHstBU1FZz2zkU
+	 mLer15a4BwV8zjJsCeMPvVS+vQl+FY2XeE7Ivgqk41aKwfKzDCEyoFiFfiI7g4FYDUe7v
+	 FYR0gbDytL5McaHzYAyfr8j6Js/dzg6bdbPm0ouy6Kn+d7CVLuiWnX6wvfcqi7651y96S
+	 kvD2VLzI3pxuuePliUhjX/LVeVyBh88NafJjL25SXdEdoqlhB1j3N4erZ0q8g4cAxdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVpxd4i3;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dLlYOZ3b;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C006606A32C
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 10:05:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C006606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A635606A331
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 10:08:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A635606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVpxd4i3
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-49412eb1474so332094f8f.3
-        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 02:05:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dLlYOZ3b
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so320980f8f.3
+        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 02:08:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797501928; x=1798106728; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797502095; x=1798106895; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=iai9SbgY8yWxux37/x2K9VPQOuPR67DcJFZH84qTWYk=;
-        b=GVpxd4i3Zw9cf0XZeS15TCYj5ETymDSUlNXgmGbBbBaVwr9ccAqwk3jp7dn+RVtMOf
-         F/c8p1o9vOXtUJ/2bLTXXqAaiI3ibCkB1bs3qY1pSlthXidfSjBrwaNuaFo/axRs8snI
-         XWabtWwhN4/3YkoRhn2xw4s/IAD4ZbNdt/8f7oD+WQ4pQ0MZXvAbkQVo7HfTA0AUYI6L
-         ibU2mMgOmpDOoQ3q8VDjJDNrW84AwPire/dDGx+hctehrwPfHY267KevSzl04Ay6t8vN
-         VANKkryFFNxleRvTZJ2ZIyrogCBGZxmq94Pdn0bqgeBFiCf8Sn0Rck4bcoe+XTbt8Ihp
-         yhHw==
+        bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
+        b=dLlYOZ3b6mtkqsXBM5CNXU8CV9W4EfkRq3JZrlxcYvELe3ZojgWQx2vi/r/dFxRSoe
+         4q6f7QuzGdkEU+8c/dzxWDssIM+3r75yhe2FsqegJKJw7B8RUnI3TIW0/Udg+ILmkZzD
+         ulGt57NrAdZm7+stAg3yG5St3OuH4i2f4MTk2Epi1vvIN6MRv3G+1L6w0sQjn0FHA1pw
+         siVLt4wwjWWpvMsiC0NCZjubI+b+R7RTwI2RBDKeVK0FA0pGi4SUnjH1J45vgEWpmeFZ
+         cX/vihYe/K7sCeDQljhaWtGJO/3JHYgykZ93hAn6hwq3ylcplK+uYSfmuZEidijS4Ba1
+         EZbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797501928; x=1798106728;
+        d=1e100.net; s=20260707; t=1797502095; x=1798106895;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iai9SbgY8yWxux37/x2K9VPQOuPR67DcJFZH84qTWYk=;
-        b=YC7EsKLT81bx8ZSFJsB87XHaRKbGuI2JlYfJ/H7zvgpBqzH/keTAA6QcVzuXP3B1FN
-         /JoV3tDLHlaGUmpg7087GwCxp5TouFS+0rPkpNgRVNsAH59h6JZSqkdV0AJwytBdiHtV
-         3P02Tis1Ubk7dYivVIrn29hIjgR2gZ65TdVtb3nRf0lsVkm1QzJqpeGiflvrCVcNA31f
-         wW8WvGPXIyoSZrbAf8EukDn708bxoTNjNCTg3wtBY9xm3twbTKp0q8X2PW9acCtEL1Xc
-         9bvyqVE+aGhk7TzXw8D/VomPMdlFi/98To4i7hPOg+5IrHVblIWqX2H/YOKqV8ZkBhAT
-         Rlmg==
-X-Forwarded-Encrypted: i=1; AL+hErFyNHEwZlWa+XKlNywLDVn8tKA+lCnclxyj3jxiUYnsRqVZKU6giG0xJElyyJSmlH1oywM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJDqTQ/Lq9m2GueMSL/8bZcsg1EXpTN3DvZPAQxbzS6+y2yFXa
-	tvX2IPxqNdO06XK1FdddjwZjRrwu6U22MXWRqNAmPuGa97qPrA/2mGcy
-X-Gm-Gg: AZFdTZd5LM53kYMUVbewmYGfGzjfmveAbAsqv9eA3GZT274tMnxUdG5zO/F+Od1i7Sm
-	68gvqz+6g2Y6j/od0j0vN/JIgV+hT0XghltLN+te4++wR51b/GsmBaCSBlg+NNlWVT4Qe9dGb/x
-	8g4xdFTEPpb7zmMEtPRtetlg68wJiNrcIGQa7s3mOu9K3oOvvwDF/gbX0CPV3br91MXTW4SLr09
-	KdtmH8MZYX6KtSouIjFbF+t1Sm6KGUvnPaXiejZK3sr3S/LpR2mZZzs/lOZJoPN8SFh7l+ZvtWk
-	jTSGCoY5EYCaau8a7xL6F0g8jcuj23Fdl+2NcBYMJBr39ChmIULXguRmbhx5/CpQlIakOl37ceK
-	pLGEjn6IblI2XbTrF3ufDflH3k6nkIB9onlKzjDK0I5Vyqlnja9VLJDMXI/oCozSHcMbpaHiNCs
-	8Y+ibglfKmqYbgp7A7nOwTwFzyfHRILa77XOHx+JURsTEHa/BRDrZRAs98BBiuHtWttWCiSDXCe
-	ZMXm12USah1HPqg3EFbAqP32seVGiEIoUuHYTMTHFubxrpY7IMZqTYAztQmAviF3OTl6raO9lpe
-	IMDtYVVwdLrSg3yilxWwv75NwQFNzgEfrqQmw/Hs9T1+Im05nCaSjVahKWo6AwqFxyv++8X98PZ
-	vgXcePzP2zWYztgqjC/jYyw7I9LQBUCQBwJmhjsyqpvvuF/w6awNWgySAEySSwq6+Nb/9vXiuly
-	XS2jDx7IIsqzn2mg==
-X-Received: by 2002:a05:6000:1445:b0:4eb:65e7:b4b6 with SMTP id ffacd0b85a97d-4ec1d987fd0mr2318245f8f.44.1797501927657;
-        Thu, 17 Dec 2026 02:05:27 -0800 (PST)
+        bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
+        b=MyTfnCo3U0/U1l01wuH9HonARBhelSzTQop7F5tEK0nwc8IUN8tHQm1PcvHLs/qUke
+         fOxeFRHigg1yaJ5cZn1SmexDQRlr+fh2L6VU/UAVmirI2NMyxeLecbxOxhABZnmqYgYf
+         ADL/YOX/tl6YnqDjXB5GHkG+E4sCCVJv3iFIzDBpMxhIViW9mpOKGJnfXl5OBzdK5ytM
+         mqLKL88QGIoH+d87/HYV3RNxUHLRkCwdLXu6DsUsugEcI+DcbheMExkxvZ/BJNpDtGFc
+         pmYsppH8E2KMmh7nBelGIAHJlnClOBDUvQAxStZoEFEMiPR5QPwMD02vYQC6NaKEWME4
+         ropg==
+X-Forwarded-Encrypted: i=1; AL+hErEZK8qaRMiefOt/6pRq6nMbCZ94ozglN95Dt5ds1W7kBcwaEBD+Y1MxgVeBgmb1FCwVkQE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLTeJg2qmwE+ADGXzqJwut5jLwrkZNEVU4BYorBMr8j4Ll7zzh
+	7DeRnpcCuRuG20TsJqaRu4inTiASuSNBBJMu1ZmnFEq6EGSJQNVSnHvt
+X-Gm-Gg: AZFdTZcMx5mdz1ogJIgARPKitjp+MhIzBXzjRRumiJVrpEDZlFeHqC8DDwT0kXbz0vN
+	/2BlnrrstZPqBm9ievo+bQNEvnOLxP/IAefXXdffGTRLWa2jvAr7KlhvfAz2o5U77jSHDM6ejUM
+	007kEqAeDgvvs/cGE4yBAqP48w5NehEyPBaQhsuYK13g04/4V46anUm5pKyhzZikWP4SAcFU0Er
+	NtEBgClcf/3K2gOVRCsQoVJsqkjT8mpE0mqB+KQ35OM2VtySOVjiDg8z+0tkxsFiY08ZSYbU/U+
+	Pd5Ncv93qmDd+B1a+Didh+2PepaISKRCqNmiJInGA7vqWsHJwpuzqgwc6JfVAgVsTqJ+fqewR8O
+	I7HiGCN7dRghkfxW+IEqe+fP9A/UVGxzsJM6SkupjLf496WdaTEOaI8HwDf5N2Slr3LyK/N7U/e
+	CBtdlX0/k/cjSW5D7+Db7NcF1p0vifrapu5vRwShc2ko9GNJS/+P7QJL/GFGaWnqr6EkTzvnW22
+	2TljTMkmsykVy1F1YOwZH/eeObgYb5uqKDg1BFgzB+aOhNolu8DqiOZHhIskjF2+jHyJLzZ5Kxe
+	xrNVxQ7JzvBGp/UKIZODdvlNPC3Xe7HmXVbo5ZjP6CKYUUXLZqb7JVa3EQdOBIS/1W5b0f4BwTp
+	g86/LynUw7cRZHCnSi/MA5k9BXw7iFMnY97ByNFM1MhabGY++mpnX0pNcr/REMzCtBA7tJ89vfz
+	RYQS4ZPzSeqUTN4g==
+X-Received: by 2002:adf:e007:0:20b0:4a7:1428:13dd with SMTP id ffacd0b85a97d-4ec1ecd5f7emr1695616f8f.21.1797502094781;
+        Thu, 17 Dec 2026 02:08:14 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm11514839f8f.41.2026.12.17.02.05.26
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4648sm254441f8f.48.2026.12.17.02.08.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:05:27 -0800 (PST)
-Date: Thu, 17 Dec 2026 13:05:23 +0300
+        Thu, 17 Dec 2026 02:08:14 -0800 (PST)
+Date: Thu, 17 Dec 2026 13:08:10 +0300
 From: Dan Carpenter <error27@gmail.com>
 To: Richard Cheng <icheng@nvidia.com>
 Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
@@ -103,11 +103,11 @@ Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
 	virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
 	newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com,
 	kobak@nvidia.com
-Subject: Re: [PATCH v4 1/7] PCI: Report inaccessible devices during state
- restoration
-Message-ID: <ayOz44xa6bs0y2mW@stanley.mountain>
+Subject: Re: [PATCH v4 2/7] PCI: Propagate state restoration failures through
+ function reset
+Message-ID: <ayO0ilvHXE2GxnY9@stanley.mountain>
 References: <20261217091617.24097-1-icheng@nvidia.com>
- <20261217091617.24097-2-icheng@nvidia.com>
+ <20261217091617.24097-3-icheng@nvidia.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -119,29 +119,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217091617.24097-2-icheng@nvidia.com>
+In-Reply-To: <20261217091617.24097-3-icheng@nvidia.com>
 
-On Thu, Dec 17, 2026 at 05:16:11PM +0800, Richard Cheng wrote:
-> In pci_restore_state(), the origin assumption is that the device is
-> accessible throughout restoration process and the caller doesn't know
-> whether it fails or not.
+On Thu, Dec 17, 2026 at 05:16:12PM +0800, Richard Cheng wrote:
+> A successful reset does not guarantee successful state restoration.
+> Currently, PCI function reset interfaces return only the reset result
+> and may report success even when state restoration fails.
 > 
-> A device can become inaccessible at anytime. Continu restoration can
-> trigger additional errors in such case. Plus reset and state restoration
-> can fail independently, they do not guarantee the success or fail of each
-> other.
-> 
+> Return the restoration error if the reset succeeded.
+> Preserve reset error even both operation fail.
 
-What does this look like to the user?  This sounds like a bug fix but
-there isn't a Fixes tag...
+It's unclear what the motivation is for this.  Is this part of an
+incoming feature or does it fix a bug for users or is it just a
+correctness issue that doesn't have a known effect for runtime?
 
-> Check config space accessibility before and after the restoration.
-> Return -EIO if the check fails so the callers can decide how to handle
-> restoration failure.
-> 
-> Signed-off-by: Richard Cheng <icheng@nvidia.com>
+I'm all in favour of correctness fixes, but the commit message
+should be a bit more clear.
 
 regards,
 dan carpenter
-
 
