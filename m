@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542737;
-	b=NRKv182krOCjSmdmwxhHSepO9TXeoFe6HPdJmm307LM6+s+QoMO12dtjeDLd1cXzr7ws
-	 Mo9hHfrZqVvXnPRq2aIEmfIEZV3F2Fqi5XqtaVfVkgplW1okLpGUGCSg1nDuIgPhRMnxo
-	 5hrz+nGw03ue0kCsCZ+OmKGFCKAJ8+T8jVrMxtXKmH9bfveuWCcrOngIBLBXQ1ep5r/Tj
-	 OvTPGBVKP4OxcA2AApmi/5jXU0oWAXPJ+SwAsBdZVOPJ/QCxcfB6+TydH+20qtV1lopf9
-	 7l0ZiHjEoe3ViTSWx0AwcpUu2Q6ZychIY9kmfrA5n8KgfuuwvMah1YPkLx6qU1SgOZQ==
+	t=1797543012;
+	b=ltw92J/sxz6P8qP6PfPGK48NLqY6kCTq+Vl99dnam44AvBvxjgpcmZw8TxSXiCkTY+M1
+	 LVG3HOHdu+odviw/ny4zefoZRtksKz4R3o/MYg9BCAkBSOL+7WhWUl5upyRkcalKhcY4l
+	 EinnJ60Z5KUny9BXu4sshoYeKwIpMeLnonSTHFH0j7TPBfsa1fXK8Lr5bI+faO319+lLI
+	 J9hyKCeInbtlrNUNkvzV72o5sF6jjgi8d7YlCq8/lMySlM1wFAftANMdp4r8sxqzKOxoU
+	 VMhIr9sqoy9FM1xmiWDAMhzTtB7e8WDYQehVyb7YUQp4BAmgd1/z1VB/6REMIRgOZrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542737;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=f+mtmrIIn8w4MmfArqQtSAstHmaYEm2SFjZ1hjdCUvI=;
-	b=WWCGyJl31FOlpnGz2koipiElb6cN4PBr1Eu//VidnkyK/La2K4haGhSiE9fQn1UiGc2B
-	 FtDFxQZvYXsb0ji81Hc23rWXyp+2zHh9T9Gkn/Yv60Fvnkhm5jQR9d5sFIp0aVbhGgVLK
-	 zm+ieE6VWXULURRpdYBed5bcSfBVqyseuTdchzRKkb2hdw7j79MRS/jPeJjcbyBlmFVNm
-	 vLoqx1HTA4UJ5wIIGlWmwyy5Cdeg3AHnDbOWvFdo/fSJi2+UJzRU2a9S38Vi3r1jsd04+
-	 vP5kBcdJQXHD0Z6KbFtfCJguWt/mUUHoY76VL5j5nc5DRuCZK+lfQM06hUhepiBXb6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543012;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=L5r7O7cZV8NB0iEA87cuU9PpaE69VqiM7fLNMBSOAdQ=;
+	b=whVs1onG0ynCaLVZSzcaHELmplGgIhYJ39VUFesivNx9MWDsX276AQJxd1G8sffChTv8
+	 Y3UaBipjYReuLTB3S81ByGpgxGQBuCO7b8qCWao5Gllg4M3nj75TwrV96slRKdCq8JIQV
+	 5arSA00j2x85ecA3I1HWdd3ZohgfP/ICesz7EBbDTfdTw52eYVS+XEqoEDIIxGjq64Xmn
+	 T2KHiaLQQZ2uWrvAS4bwfElzxsZ3KZ6zWqMtnSpa3tHJOQF1D+tb/o46XrMq7ISJ1fVUu
+	 MIx+BC3YVYLJ6zuxZFZ/F2PTxKn4iV4iKbw7hzC46dKHvruqgwq94fPEtnsT32KX30w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EO6lgfla;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1wHU4rL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD848606A32C
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 21:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD848606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98894606A32C;
+	Thu, 17 Dec 2026 21:30:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EO6lgfla
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f037bc348dso8520225ad.0
-        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 13:25:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797542736; x=1798147536; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=f+mtmrIIn8w4MmfArqQtSAstHmaYEm2SFjZ1hjdCUvI=;
-        b=EO6lgflaewfwpWoX7RTarc/K3NFXPPtcBzU6V95YNeQ3SLkRnbciT7fZ2ueJXobPF0
-         hQZEmy/lOp3ZSRnJTY6o4puzPYpR8asYIPVe2rtvKYvZUyiAXtBHszXNHw2tdCFGfGgD
-         TVbno+JrWqRjZnQXo7BgwNCYALt2GOrqNnYO2nKvauv1+pNzAE5aH6ODbtEbyU1uh587
-         oXxlChlOpUgjPdGagpESG2cbz84ueGpMzaWN3VE62zmK1SNAXdQHfdcMqrErQ6sAOea/
-         eWu8jmp5JsZsWDgAK0ClC6YN+Gx9ZVPZ8xZmGqJ5sKyhgCwuMGvoqz1+f3j72+SZUnxC
-         LA6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797542736; x=1798147536;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f+mtmrIIn8w4MmfArqQtSAstHmaYEm2SFjZ1hjdCUvI=;
-        b=r5JKj3e1/8LwUsUWCxBSTxOd7IA/T9eTWRDw7aftDibvNt0iGjnMytaoHC9NIL4mBg
-         TD9POi2CigRI0NgWIA1k3M+JlpO4TpKvH8OFLqOnPkb6gW9AsNoJh0eFkXnL/EcoaTRc
-         C3ifK/giacwTYxq4MBBrGb4XtHcatW3rBaSTMp1wQR9WntU+6G7EG/Kp5obj9TKE8+7W
-         Pqlf9bZU3Kv+erfACbI82/qekbHZSUEkxmInybHzlJizLbsbHNplKfSvjq9NpBwmvYx4
-         oprBzId5lUxcYrl23++G2z4ornxMRF9d34W1fzjSm0L+afk56o5c9p1CnfHPgwhX1Igu
-         HYgw==
-X-Forwarded-Encrypted: i=1; AL+hErF1DxfNNHzwreoAtsmAWHsddZu8jACYOr493xpctf6RC8Gvve5FkPEjSmZ6+2+dd02Xyvg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJ6yqEtlDOsO7+jCf/z3/T29VAjczsllBiu1boWjXDIF8k6mhQ
-	Lz8bOZrDZlIGSxdVFzQCLm8HtlePGBzS8q3yVhplvAN39nLw1KSLqEY3EbBxeMgQkA==
-X-Gm-Gg: AZFdTZfVltPRzzZ6Z+pC6xXnqf9+jlFs5D7QwCnrEl+QPn+/1NETsGLvlne/V/z/s8G
-	HGQ27tVdXiyFXOFsQNbSy+eeOj1RfqrgWqPz+TU58L3HtoQjqWbPeUHbr1nDgU2fm4kZUNkPWq0
-	XV216XOxjLcNcg33TT206ae/DcOMg7NsarobBcL9hDU6g75UaIDT6t5H1TKvW4RU6zM7jSAoe33
-	GE+8l3nzA5HXR8PkqeBj6FVM+GhzMrwnyRjZTxkgHGMiUbaFMaxYoo+NxsR6zxUCepVH7QrBjv4
-	sQUFyhNr9noFboTw82TnPVMeFe/I1N5nWO1Z18yUBBkLs9OI3jf9s2kf4pD3an7fh9XAEhvvkxz
-	vrITbZ+gtGpkdlgqvbYGqjQ0rSd1SiNFEWpiZJzRcGHEBISB1W2iFWbzXV0+dXVh1UsmSuux9G+
-	xQWqvSecSB2eBml+NEJkQXLITuGbDuTajTiTY15WOMjSfzkQG4VJ1lMhRSAYViy7hZzupmJzhXv
-	OkEyoSzA/ARKx6RnDKdeSSudQq4QpHhqf/Q9w0jvn+NqOg4QfQjDP3U6fVQg5ZnGpihZpCjCujx
-	Hol5Bwb9EffjnD/zKxZXbrI2jnhOrRm6XNZ/ilBukl5Mo4nP6fDwwekTrHMs/YutPmw6UFKWRle
-	Ka6KGlgPLbA==
-X-Received: by 2002:a17:902:f792:b0:2f5:33a4:4671 with SMTP id d9443c01a7336-2f56b692cc5mr802555ad.52.1797542735506;
-        Thu, 17 Dec 2026 13:25:35 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56d11sm82262935ad.33.2026.12.17.13.25.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 13:25:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1wHU4rL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E3371F000D9;
+	Thu, 17 Dec 2026 21:30:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797543012;
+	bh=L5r7O7cZV8NB0iEA87cuU9PpaE69VqiM7fLNMBSOAdQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=W1wHU4rLS1/JPNZOrPK6o6Pz0e6OT3h+y7ZaWAezSM8AqUazwvOcA0t05raB19Iyu
+	 gL376CjBODnDpH4xZwhPKiZWt3Xvoxe0y0G5J1yRS4tQsciaTW+GuYVEqX38T0iYys
+	 UGdRs+gz+Fv9QIfOj30tapJCAG0BComS/aBaEcvTGhdHyFpGaTa3gPI8+cIIPjFOm+
+	 ULZfTqvwqh2miLLUkucM9UWMZxZIX18iK6YOnzFHYzJZeaDDQMsu6ydexw5wkuFPRW
+	 JYgCdP5Ec4HecWo80HXK4ko4qBdTfHZ1BqWk5ck/5stU/VSJAu4Vz1dd8Ft6ZLWURG
+	 OZA14kjay+vjA==
+Message-ID: <sashiko-outbox-276243@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] vhost: fix potential used ring corruption during
+ migration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Konstantin Shkolnyy" <kshk@linux.ibm.com>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261216212859.455176-1-kshk@linux.ibm.com>
+References: <20261216212859.455176-1-kshk@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -88,74 +60,39 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 17 Dec 2026 13:25:33 -0800
-Message-Id: <DNNBPVNBB9C9.C8HJEKDYWXVK@google.com>
-Subject: Re: [PATCH v4 3/3] vfio: selftests: Test BAR write faults after
- clear_refs
-From: "David Matlack" <dmatlack@google.com>
-To: "Mina Almasry" <almasrymina@google.com>, "Alex Williamson"
- <alex@shazbot.org>, "Peter Xu" <peterx@redhat.com>, "Andrew Morton"
- <akpm@linux-foundation.org>, <kvm@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
-Cc: "David Matlack" <dmatlack@google.com>, "Shuah Khan" <shuah@kernel.org>,
- "James Houghton" <jthoughton@google.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
- "Raghavendra Rao Ananta" <rananta@google.com>, "Simon Song"
- <xinmengs@nvidia.com>, "Matt Evans" <matt@ozlabs.org>
-X-Mailer: aerc 0.21.0
-References: <20261211190049.1029532-1-almasrymina@google.com>
- <20261211190049.1029532-4-almasrymina@google.com>
-In-Reply-To: <20261211190049.1029532-4-almasrymina@google.com>
+MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 21:30:11 +0000
 
-On Fri Dec 11, 2026 at 11:00 AM PST, Mina Almasry wrote:
-> +static int read_hpage_pmd_size(u64 *size)
-> +{
-> +	unsigned long long val;
-> +	FILE *f;
-> +	int ret;
-> +
-> +	f =3D fopen("/sys/kernel/mm/transparent_hugepage/hpage_pmd_size", "r");
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] vhost: Fixes trailer cites wrong commit for log_used() loop bug
+--
 
-+1 to Vipin's suggestion to move this into lib/sysfs.c, following the
-sysfs_*_get() naming there.
+commit 8c2c266c4cef88bb7da4e82bd44bad595090130f
+Author: Konstantin Shkolnyy <kshk@linux.ibm.com>
 
-> +static int read_vma_smaps_info(void *vaddr, struct vma_smaps_info *info)
+> vhost: fix potential used ring corruption during migration
+>
+> The loop in log_used() always does only 1 iteration because
+> successful log_write_hva() overwrites the loop limit with 0.
+>
+> Introduce a dedicated variable to store the loop limit.
+>
+> Fixes: 816db7663565 ("vhost: correctly check the return value of translat=
+e_desc() in log_used()")
+> Signed-off-by: Konstantin Shkolnyy <kshk@linux.ibm.com>
 
-[...]
+[Severity: Low]
+Should the Fixes: tag point to cc5e71075947 ("vhost: log dirty page
+correctly") instead?
 
-> +static void clear_soft_dirty_refs(void)
-> +{
-> +	int fd;
-> +
-> +	fd =3D open("/proc/self/clear_refs", O_WRONLY);
+Commit 816db7663565 ("vhost: correctly check the return value of
+translate_desc() in log_used()") only fixed the error check after
+translate_desc(), making the loop reachable.  Reusing ret for both the
+iovec count and log_write_hva() was introduced earlier:
 
-Same for the procfs accesses. Move read_vma_smaps_info() and
-clear_soft_dirty_refs() into a new lib/procfs.c (with libvfio/procfs.h),
-alongside lib/sysfs.c, so other tests can use them and the test itself
-stays focused on the fault sequences. Use a procfs_ prefix for them,
-like the sysfs_ helpers (e.g.  procfs_smaps_info_get() and
-procfs_clear_soft_dirty()).
+  Fixes: cc5e71075947 ("vhost: log dirty page correctly")
 
-> +	/*
-> +	 * clear_soft_dirty_refs() stripped write permissions from
-> +	 * vma->vm_page_prot on the unpopulated BAR mapping. Fault it read-only
-> +	 * first, then write to exercise in-place write-upgrade
-> +	 * (wp_huge_pmd/wp_huge_pud).
-> +	 */
-
-Don't refer to specific kernel functions or struct members (e.g.
-vma->vm_page_prot, wp_huge_pmd(), vmf_insert_pfn_pmd()) in selftest
-comments. They will get out of date as the kernel changes. Just describe
-the behavior being exercised, e.g.:
-
-	/*
-	 * Clearing soft-dirty write-protects the BAR mapping. Read from the
-	 * BAR first to fault in a read-only huge mapping, then write to it to
-	 * exercise upgrading that mapping to writable.
-	 */
-
-Same for the comment below about zapping the mappings and faulting with
-an initial write. Referencing the kernel functions in the commit message
-is fine though.
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216212859.4551=
+76-1-kshk@linux.ibm.com?part=3D1
