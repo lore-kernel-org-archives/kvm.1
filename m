@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543480;
-	b=1OvycMqs4EJ7XmmDZXtoTpOjeOfHoRdE/psiclBwOfNYXdMedEV9ZTeVZ3zzIXXAYgqZ
-	 WAXPzLwTm2cKqZhh4+ZhOQLswSgNonUg6Qr+TguxwLI8HlGLv+N4aHKxbFmg6UTS0g8Kv
-	 qHRMFAfTAM84cS2hosr0gOhe/aIvZFbxWLs8N6obeJYwWQ7C7i0pLXJoLi00dubc9k+J4
-	 bd996KE2lT0PFruuosYHbPdsyQB0vuGc7W3gOhZtQbL37Q+f/1lIkSfdPt/LxVJCO1+8K
-	 ymC+WeZDNO+L5IEsCwwFJWgbsQgbHpC3i91HMPAUWVk428MrTGn1ONm+jtI4pilRxSQ==
+	t=1797543482;
+	b=DWJix5RmX0/rcAhy8Lhyb+4UPrPTVp74dhvgDyXMhZSdblrQEMgK45GGbXLbc0eiuLsA
+	 XiBi6MNMiPxlyHZpI4QsEGY4lgglmlcU9fr4jEs/J04w4gOmyCOpC7yq3g87BRjvqIkaP
+	 p8eDej//Os3xZDrmnzD3Og8IzmnQSDdpUQz6Eo32/HSsooZjTo0zX0NtLX6+7VjU1IQ0G
+	 gHE8VuLqjl6O28zM7weUYbYU+sE3u7o1aLX8KL2vwRximtvjVZwpf2kh1Pltk21xlGVI9
+	 laH0YL4VgN7bDdVSVdNoQJnQq+CneKrTC6arWnIikKVaqTLNg/mBYtFVLL4bq+90WVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543482;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7v+mvtw7sgz+IJWlQXB8LNZwB+CzmnmW108BLvbr2BI=;
-	b=jo+Z0jfVG84X4xDv7NMjg6VqKycj8cJwnxhvN713hobA+tNMujy1gCdlxO39n3YNl+SQ
-	 dCKWG4XWahT72R87HYhO6qnUAhw3Qp9+Z865Aalyr7h4I0SlQVdKqcfj1jiOf3prPaiy5
-	 koaSxM8UwLkpF1HrBLd9buX+zI9fWkp8dP24RdmWy8iPUCKPhy/pg1bF0STpD2VDkHNKK
-	 zwfbDGAtO1Kpzf3XBp/ZSyI/yTJv9oeG1/8nZbVrd/0hx/OqvUfGRmTbSf+C5eXsf4vYt
-	 bM7nvkKO2AWwP5qF9HKm2SdU3SLqd+27R4QdxI+5g/3pTN7zCPwVnHF4Cc+SupMGiQA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+xgS/5jGpPMPPTrDvm4re8WWZpblsiEqi8yKxKF/m60=;
+	b=d6PtG8do4JwCOmjD/bseZDa8NDuJ8hoBGDbx8Qh5ons0gCDcFPgS/gK2ErPQrDi9lQI4
+	 rCrb213xvkkTmmhW6aDsdk3d1jzPkcBkmFr5LRT2w7sV7uGVVPoaUp6t1kBN/TCHsikOG
+	 60bHtexjwgrbhSR+ztXmWPHDOOBTpw4ef5N4832jTUNHFqgSOXTJGvzlkiXAOHTCHnYnF
+	 P+Emha8xFAHo3iqDzOEtEt0tYXV6gWsiRj3ERS+04oCfMtDABuGdctsJsOW9lK161eI8b
+	 BzDk4dTG3t5Jy4RCaCf6PhPKlfpCuO0PM/MYY4EclU7dgrybF3i+NIci3hAKxA6qh2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Par2Ifoz;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MUY1O6rl;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69731606A323
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 21:38:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69731606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E0B0606A331
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 21:38:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E0B0606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Par2Ifoz
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8b271e573adso581314b3a.2
-        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 13:38:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MUY1O6rl
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e647b688a3so969547b3a.0
+        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 13:38:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797543480; x=1798148280; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7v+mvtw7sgz+IJWlQXB8LNZwB+CzmnmW108BLvbr2BI=;
-        b=Par2IfozbI7SEds82rVLe/Yr3doVFtTxwF/MWKaPHGbig0pbYSyYEdVTrf6USyF5Ag
-         +Ow5UD9+Z9S8Ec1VU2XUWZy8wds/LX/HnejFKicEJnHhNy6V4fkNei9HBLjJVkhZwhIG
-         qzxRJ8g1L8Bs0T9aI8LVFgQGdZuCMlcFf2SLlpN91ufOpvJgC72Jf5022/mR9pFctDc7
-         A+d7Vvt3pmXeqCtbIsz6WprdH+Vgo/s+ymVDEjmH7Jl9ozDYvpnz3FQxFftbUrKTVkBA
-         RH5DGmT0CwpZy79vtlZGK92+F3FgaCqDiXrBkzLXjUpszIggaRjymlTkLqLCjTM4X0iP
-         4O3w==
+        d=linaro.org; s=google; t=1797543481; x=1798148281; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+xgS/5jGpPMPPTrDvm4re8WWZpblsiEqi8yKxKF/m60=;
+        b=MUY1O6rlB3/Wr+7nI9onzJkclFM8zZ5iDweUmygtRYFrJCoMqzVpPnr6Up88PJFthR
+         GKFmp1EEq0zlj9MWtXUZXKEEsjUf++oGv3vNuHD40hZcgKOsmMtrtI7hbVG6ei5sfNvI
+         n98qhGaIlgctATH2mgKIQCkGkPQxGdque8rSxl+VBGi1tb4Aydz7ucd//8gZ1EUIiJim
+         ZjByyNT9DjKgDFN70pZfSgKW8dz+F0CiRXauZeffYGQxGbU019GduUQwsSZxseq6E5Rn
+         sXBH9D3A9zPpBl6+iCZNunHoQY7yqPhwgQupYhB0g9uzk8gyKYWlbvFw15LSoMi5GxGo
+         An1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797543480; x=1798148280;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7v+mvtw7sgz+IJWlQXB8LNZwB+CzmnmW108BLvbr2BI=;
-        b=CmTwc4ObTVKNp90/8cJ1LCiDUaPmjNiE7PmMrqQkJbkTVWyKb9q1SZpa8/LPhrUXTB
-         Vcw1nnpVTv9A0IzdEsSoWkzACNZbF6+/G9ivmyFlGgLsltgIBmaFMFBmyIF15tTt2x6g
-         GM8y0K21qm0ExOJehDweHuJ4IkZVdcpzMCxOZhekAfaYYWXf/ZSdpA/qfkj1DxdP9lP9
-         2b+8+DBX2yT5nbMQTE7w5DQVSxpVLLYAnOg18EoInytDbSk413zm4dP2f9HitUhI18vF
-         5kYbR8R8WkhYwPeJJ85M14uLY8ZN2EoTaF+QLIFowqiJ5If1KKQ6MZ26PX+ZkYWjleVU
-         ulCA==
-X-Forwarded-Encrypted: i=1; AL+hErHkG4IL8cEHG0aDn29Wkw/AASDCWDnxCCo7ta+BqdJ8s4cDb0KDJa6QCFGhqa9AcXCvaWA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiMmjvvpUxK5BrH1UNyU2Xw1ewTqJtPj2FvYPWOeEwChwXlWh5
-	DPdZWSPVjhZ5ylF1DzHit0jNvB/7RV5K7nv3bDkM6qjknE8Cr73ra42qkHglAE/yf6Q=
-X-Gm-Gg: AZFdTZcG0rEmcJYOXwrLRCKUP6jfBOH2/9e+N618z8j6zxlDX7dKcN/0Y0OA2wY6I6E
-	YZR/KFkIij++cDhCsVEXAXswrwQ+DHYr/dWtDb5alYQ17x0u+bZLNFG6Cn7wK74W/93osx6tTU2
-	X2y1wE+jXMLK+fKVx7RfshqA8W92YfeROVwrbwpk0MgdFtu/BFNAHNBts/0Y5AiLu1qG/j/a+aQ
-	9KtkIdcHH+snYIasJY0+eFe0jDrKs7nDtTJ5NcPiuQ3Eg3v6tA9xpwLNPglVQ4Ub3cnw18sldNG
-	FOy9jR1V+p5t30fGZ2xkgOB/5+7fMIMgk0R/ufptQAQMljGqN7Ig7oG+mwqxfl9vtMjLQb403qb
-	+JWXjgKIUFSkyscenFt9Gn9GAbuIvtDSoNsKKXh3R6CRNT/weURBPJ2vAwlfro6xtyS3kDk/JrT
-	j/oLxn6yhzuBC9QEPqM0A1MKwPN/zlRmPfXfbNb294+PnwEqnIA47HQN8LwPdikAxNL6umDT+lF
-	7Rcv3KOvvXv0U7wHINJWGwhM7olM8ExEGBZvLUESh+9GE2maD5EXDDm0bqTM4+ve+NQP4aZ0gqD
-	BB8yJm/HPDtAY/ySuToFesd/UL72hPFMmjT6UItjigwWqNZaFCvqXKOEv3SytGnM4kT1awSYqq7
-	1
-X-Received: by 2002:a17:90b:224c:b0:3b5:728d:2d30 with SMTP id 98e67ed59e1d1-3b970299905mr2470280a91.40.1797543479570;
-        Thu, 17 Dec 2026 13:37:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797543481; x=1798148281;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+xgS/5jGpPMPPTrDvm4re8WWZpblsiEqi8yKxKF/m60=;
+        b=zBVBY3NI5jcl3NLuOMgla+iJJhGG70zxcJuxrIZR6K1M5W3dHqrUhnEZUaH86wGhmQ
+         BJhbSaPYKI6Wr6Xt7Pf9kRJY21bhY62LGP0xjC76hezQt7xnUBj7aKZLFWVVKE+4/mu4
+         A0AWqzCublWFnXBAhCucgqMoASDOqOjcSxIM1mhHbKKS8akSwz+5Dgn1J26bZPrV90Rh
+         QOguHp7wHIlkRuEwMeN8uMUNqZlLxC49FF5KvPgFCtGe4EpW7eRBxi6QelcWnsn7n6jg
+         0OnQ1wTKh090YNX+Yke/bGTFGIMyyOOzGSNkvUIlPPobJYJDZ9EFIiWveYbJ1ID9I50x
+         YZcg==
+X-Forwarded-Encrypted: i=1; AL+hErFW9M16xuC8Vy8Y+g3KJYb+vVIfAJ9ADypbCbS1sEy7BtftTWXiEa2p569nFp3S8hw3jkk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHj925TqrIXr6Xo08Mhpb9ys0KmQCB+MMVtbfuKO0W4+994DHkZ
+	Y9ugEHHtMcMWoE0ioYAbhMdKuvCtuJJBJ1VIevKhxELcMa7YQNT6RI1L4j/248jhXvs=
+X-Gm-Gg: AZFdTZf+T+w8BctbpkEpFlVidnY3JdttnfWtayfRjVxs5BlbZdgVIXAnlrm+MDx//R0
+	C5mi9c94DqFY4CdFnXRymvfUyt3WSXUwitEHqh0lVI396xcE539aOldAOX+hD58WT1chCGrGV4Z
+	9IL6ItOJ8jOy+jFadPNpbT7BNEklCrN4svwyzrc+JcemnbyaN5azxwKdepDbRM1JLwtjwGCmdeg
+	PFX5JvibmSr5wDUVnR0aWNJENGT5n54ByjrgbXv+U+JxAZMfR5O1xTpWy6gSH3dgRg8WrsVmFyX
+	g92Y9Pi/JF90vpXDBF+KjUaUjPdJwukEnzDmFyrPD8+sn8YxuRx+5Hzzus0Cpb8MXPClyhkRYVs
+	YljnuMEo2NzNGJDggCwk7+LBd0BJzjWFF1Wa0m3wUGhFinWjbg3m7RywvIccbo0xR4IkBZh5Bo0
+	GH81j6ZYuUpWc31VHH26oqih2q8+Nte4Q1HLe8xh1k6DAiHhLsbmL72lYbbBC2yqmlfxjXAl4ab
+	fA3gkJ+saAwUbqtVfFR3MbQWCcRL5J69zVHGSV43LihxRE7MSRK1Jx6MEHDhlewXKJf5iKZA1lc
+	jzOaSL3vFaAreeXYhQfB7EvRdFM0YvWeIze5FtOjMfHckYpkGBaPA2E6bmBkK2Kb2bC3yXzrt/2
+	9
+X-Received: by 2002:a17:90b:2f07:b0:3a0:e568:ed63 with SMTP id 98e67ed59e1d1-3b9700071a7mr1563323a91.8.1797543480940;
+        Thu, 17 Dec 2026 13:38:00 -0800 (PST)
 Received: from p14s.cg.shawcable.net ([2604:3d09:148c:c800:7411:473e:e9cc:6c79])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98910b424sm609991a91.0.2026.12.17.13.37.58
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98910b424sm609991a91.0.2026.12.17.13.37.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 13:37:59 -0800 (PST)
+        Thu, 17 Dec 2026 13:38:00 -0800 (PST)
 From: Mathieu Poirier <mathieu.poirier@linaro.org>
 To: berrange@redhat.com,
 	kchamart@redhat.com,
@@ -96,10 +96,12 @@ To: berrange@redhat.com,
 Cc: qemu-devel@nongnu.org,
 	qemu-arm@nongnu.org,
 	kvm@vger.kernel.org
-Subject: [PATCH v8 00/24] Add Realm support to QEMU-VMM 
-Date: Thu, 17 Dec 2026 15:37:33 -0600
-Message-ID: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
+Subject: [PATCH v8 01/24] [NOT-FOR-MERGE] linux-headers: Add RME related definitions
+Date: Thu, 17 Dec 2026 15:37:34 -0600
+Message-ID: <20261217213757.2945959-2-mathieu.poirier@linaro.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
+References: <20261217213757.2945959-1-mathieu.poirier@linaro.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -109,106 +111,67 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patchset provides minimal functionality to start a Realm VM
-from an Arm RME capable host using the following command line:
+From: Jean-Philippe Brucker <jean-philippe@linaro.org>
 
-qemu-system-aarch64 \
- -M confidential-guest-support=rme0,memory-backend=ram0 \
- -object rme-guest,id=rme0 \
- -object memory-backend-memfd,id=ram0,size=1G,share=on \
- -cpu host -M virt -enable-kvm -M gic-version=3,its=on -nodefaults ..
+This is a temporary patch intended for testing purposes only. It provides
+definitions related to supporting Realms by the QEMU-VMM.
 
-It is a refactoring of Jean-Philippe Brucker's initial work dating from a while
-back.  It is based on Steven Price's latest work [1] and the integration branch
-that comes with it.  It is also compatible with Michael Roth's third revision of
-his work on guest-memfd convert-in-place [2], rebased to QEMU master.
+Signed-off-by: Jean-Philippe Brucker <jean-philippe@linaro.org>
+Signed-off-by: Mathieu Poirier <mathieu.poirier@linaro.org>
+---
+ linux-headers/linux/kvm.h | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-It was tested on the QEMU SBSA machine.
-
-For convenience a repository is hosted here [3], along with the TF-A [4],
-RMM [5] and kernel [6].  Instructions to compile and run the entire stack are
-here [7].
-
-Of all the issues raised by Gavin in this post [8], only the last one, i.e (5),
-has yet to be addressed.  The other ones have either been fixed or commented on.
-
-[1]. https://lore.kernel.org/kvm/20261216161749.161009-1-steven.price@arm.com/ 
-[2]. https://lore.kernel.org/kvm/20261007134323.1606088-1-michael.roth@amd.com/
-[3]. https://gitlab.com/Linaro/cca-public/qemu/-/tree/upstream-v8?ref_type=heads
-[4]. https://gitlab.com/Linaro/cca-public/tf-a/trusted-firmware-a/-/tree/cca/v13?ref_type=heads
-[5]. https://gitlab.com/Linaro/cca-public/rmm/-/tree/cca/v20?ref_type=heads
-[6]. https://gitlab.com/Linaro/cca-public/linux/-/tree/upstream-v7?ref_type=heads
-[7]. https://gitlab.com/Linaro/cca-public/build-instructions
-[8]. https://lore.kernel.org/kvm/20260903193611.1058589-1-mathieu.poirier@linaro.org/T/#ma596f1f403f045262a39cbddd796349eb7d02e63
-
-v7: https://lore.kernel.org/kvm/20261209201627.358877-1-mathieu.poirier@linaro.org/
-v6: https://lore.kernel.org/kvm/20261109223110.1619504-1-mathieu.poirier@linaro.org/
-v5: https://lore.kernel.org/kvm/20261002202026.1204110-1-mathieu.poirier@linaro.org/
-v4: https://lore.kernel.org/kvm/20260903193611.1058589-1-mathieu.poirier@linaro.org/
-v3: https://lore.kernel.org/kvm/20260825220101.3443954-1-mathieu.poirier@linaro.org/
-v2: https://lore.kernel.org/kvm/20260728192630.240375-1-mathieu.poirier@linaro.org/
-v1: https://lists.gnu.org/archive/html/qemu-devel/2026-07/msg02307.html
-
-Changes for V8:
-- Added a missing `return` statement to patch 14/24 (Kohei)
-- Fix compilation failure when CONFIG_USER_ONLY is set in 13/24 (Markus) 
-
-Jean-Philippe Brucker (20):
-  [NOT-FOR-MERGE] linux-headers: Add RME related definitions
-  target/arm: Add confidential guest support
-  target/arm/kvm: Split kvm_arch_get/put_registers
-  target/arm/kvm-rme: Initialize vCPU
-  target/arm/kvm: Create scratch Realm VM when requested
-  target/arm/kvm: Use kvm_vm_check_extension() where necessary
-  target/arm/kvm-rme: Keep track of images loaded in Realm memory
-  target/arm/cpu: Set number of breakpoints and watchpoints in KVM
-  target/arm/cpu: Set number of PMU counters in KVM
-  target/arm/cpu: Don't read Realm registers
-  hw/arm/virt: Set proper conduit method for Realms
-  hw/arm/virt: Embed Realm VM type with IPA address space
-  hw/arm/virt: Reserve one bit of guest physical address for RME
-  hw/arm/virt: Disable DTB randomness for confidential VMs
-  hw/arm/virt: Move virt_flash_create() to machvirt_init()
-  hw/arm/virt: Use RAM instead of flash for confidential guest firmware
-  target/arm/kvm-rme: Add DMA remapping for the shared memory region
-  docs/interop/firmware.json: Add arm-rme firmware feature
-  hw/arm/boot: Load DTB as is for confidential VMs
-  hw/arm/boot: Skip bootloader for confidential guests
-
-Lorenzo Pieralisi (1):
-  target/arm/kvm: Add support for PSCI 0.2 to 'features' flag
-
-Mathieu Poirier (3):
-  target/arm/kvm-rme: Add mechanic to initialize realms
-  target/arm/kvm-rme: Populate Realm with runtime images
-  target/arm/cpu: Don't adjust virtual counter for Realms
-
- docs/interop/firmware.json                 |   5 +-
- docs/system/arm/virt.rst                   |   9 +-
- docs/system/confidential-guest-support.rst |   1 +
- hw/arm/boot.c                              |  70 +++-
- hw/arm/virt.c                              | 142 ++++++--
- hw/core/loader.c                           |  24 ++
- include/hw/arm/boot.h                      |   9 +
- include/hw/arm/virt.h                      |   2 +-
- include/hw/core/loader.h                   |  14 +
- linux-headers/linux/kvm.h                  |  18 +-
- qapi/qom.json                              |   1 +
- target/arm/arm-qmp-cmds.c                  |   1 +
- target/arm/cpu.c                           |   7 +
- target/arm/cpu.h                           |   7 +
- target/arm/cpu64.c                         | 135 +++++++
- target/arm/kvm-rme.c                       | 395 +++++++++++++++++++++
- target/arm/kvm-stub.c                      |   4 +
- target/arm/kvm.c                           | 223 +++++++++++-
- target/arm/kvm_arm.h                       |  10 +
- target/arm/meson.build                     |   5 +-
- 20 files changed, 1030 insertions(+), 52 deletions(-)
- create mode 100644 target/arm/kvm-rme.c
-
+diff --git a/linux-headers/linux/kvm.h b/linux-headers/linux/kvm.h
+index 7850bd464222..686c199e2558 100644
+--- a/linux-headers/linux/kvm.h
++++ b/linux-headers/linux/kvm.h
+@@ -689,14 +689,19 @@ struct kvm_enable_cap {
+  * address size for the VM. Bits[7-0] are reserved for the guest
+  * PA size shift (i.e, log2(PA_Size)). For backward compatibility,
+  * value 0 implies the default IPA size, 40bits.
++ *
++ * Bits[30-31] are reserved for the VM type
+  */
+ #define KVM_VM_TYPE_ARM_IPA_SIZE_MASK	0xffULL
+ #define KVM_VM_TYPE_ARM_IPA_SIZE(x)		\
+ 	((x) & KVM_VM_TYPE_ARM_IPA_SIZE_MASK)
+ 
++#define KVM_VM_TYPE_ARM_NORMAL		0
++#define KVM_VM_TYPE_ARM_REALM		(1UL << 30)
+ #define KVM_VM_TYPE_ARM_PROTECTED	(1UL << 31)
+ #define KVM_VM_TYPE_ARM_MASK		(KVM_VM_TYPE_ARM_IPA_SIZE_MASK | \
+-					 KVM_VM_TYPE_ARM_PROTECTED)
++					 KVM_VM_TYPE_ARM_PROTECTED | \
++					 KVM_VM_TYPE_ARM_REALM)
+ 
+ /*
+  * ioctls for /dev/kvm fds:
+@@ -988,6 +993,7 @@ struct kvm_enable_cap {
+ #define KVM_CAP_S390_HPAGE_2G 249
+ #define KVM_CAP_PPC_COMPAT_CAPS 250
+ #define KVM_CAP_GUEST_MEMFD_MEMORY_ATTRIBUTES 252
++#define KVM_CAP_ARM_RMI 253
+ 
+ struct kvm_irq_routing_irqchip {
+ 	__u32 irqchip;
+@@ -1674,4 +1680,14 @@ struct kvm_pre_fault_memory {
+ 	__u64 padding[5];
+ };
+ 
++#define KVM_ARM_RMI_POPULATE	  _IOWR(KVMIO, 0xd7, struct kvm_arm_rmi_populate)
++#define KVM_ARM_RMI_POPULATE_FLAGS_MEASURE     (1 << 0)
++struct kvm_arm_rmi_populate {
++	__u64 base;
++	__u64 size;
++	__u64 source_uaddr;
++	__u32 flags;
++	__u32 reserved;
++};
++
+ #endif /* __LINUX_KVM_H */
 -- 
 2.53.0
 
