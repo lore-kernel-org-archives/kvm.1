@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504786;
-	b=2/cu4lhyKKP1kxbZLt//v1IPelePo55+t/IrJa2UbDP2MD7/THAKSvkt4eLhOg7mCLxX
-	 ZzEiCeLlFBZJyrqmC1fKOnotiG6UEHTOBKMMa8EinxIQAI5C4jxTt7S/OzW38VTwZoRr5
-	 dc6XbqLjiDFyDfWTBQK3GcVGRQauPIIbhz27xUXyCKdvlr+D8n3hx8od4AWgEKM2FmpbJ
-	 5pRQISz/bcY9Z46c7VB3sA0HPUX3FtW10FSO/rD2UgKcMN6uF/ihrRGUI46epgvM6Uxca
-	 nV7Zoxz2PA94fLYVfo3B9OK0URL35cA899sq4fPNfa5ColxDyrxNqWC2QjpQNgSUSdA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504786;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tClyS+E2t8+i5U6dmaXOh1+KM524u/olIE/xEgy7oNw=;
-	b=X7EDcFcaunSCNsqEV347PPxq415n5jebfiCjnc2aEPvpJ7RPR5DgGdOUvL/MpnHCkoJa
-	 rcKO5hXNBgQFfYPL2LaeUJoTym8D8658T2WY811yabF5+X4eaHIW4l8WNiOaq1EDeVJuq
-	 SVtRe0DEcO497qy3iXHVQb/G7YpJObn7FYnsqpD9ZsTIaHAL/xrnfRajxSeMQD4qSOI8r
-	 XMTe75PX+c3LSiKg3syHayscd49TZXxP2FbpwlZ7XpMnBYq3uRmqvfMo/sv9XcnolW+1+
-	 m8NcAmI3bwfu814qIvslQUMwnQMn0366UxFyAhNo4YHVg8kOqUlUrQs4wjWJ3xh4hUg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYx0OdG7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797504922;
+	b=mE2BEdyMrz3xD5z2Oy0+b3TAqewRxffU3xiou07HhbNwD4agO9MfaRH+2Qf6vQNyEitD
+	 CfkeXlZ09l/OdrQXuvSuHermb3NMi4juf5B6bt/Uu4dmC5Xv01mcuKTc0JT6dJCY6gRPW
+	 pMBnm0QdNral54GvXXCn0Ra6Dd5s1pgEkp95MOiuP4KZ7P+7S8IZDm8U6Pdjyvh7bvRN3
+	 ZpcPmCaXTXynogxmSl8FjMIPNhieUb0o0cVQH9nysh/8qCUNXHaY/Pl8WXuG61vSZjVMW
+	 jWqz5tUd8dZ9Z93kP+dv226ZXIWzMhrfcPPNZEqs6O4oYCySmPtAYq7KQQHdyWzaKaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504922;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6ikxDEffXqioAL7AKGmlJqAGam/95UFxvcG43+8Jud0=;
+	b=qiRkRv1EE+IXxoXQnKJjAY2i8DcHrP5zxUbzgVs58xDosOQTeA7BsiCbUxiFzil5L4fo
+	 ilkbuEFlh27ZsKmGVhlDsy+mmDvLy2XnhEumQ5cvt2Um7RhUd6X/r3ltWCCLR7j3UBv3k
+	 DoZIbqLBVoOqWYzvOBUcE/kn3dCZe2NTC0gMyNOR5s9QrsjeppHvk20i6lvTEgPF3HFm9
+	 ztg3Cuq039RvPYMRXTGcyYd2GgOxRnQfBZlqInBRPdeqEHmaRVz2Zk4U9G59Px8TNl+QO
+	 niWb08qytD2Ec1SvpBSizm9KitTf0P4Ex/ZlniRXh/PUP0ja3ocWp7XEGsdQxDTy+dQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ta4xe8Zv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.14
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011014.outbound.protection.outlook.com [52.103.66.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE33606A32C
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 10:53:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5136F606A31D;
+	Thu, 17 Dec 2026 10:55:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5136F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYx0OdG7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 409D51F01573;
-	Thu, 17 Dec 2026 10:53:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797504786;
-	bh=tClyS+E2t8+i5U6dmaXOh1+KM524u/olIE/xEgy7oNw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gYx0OdG7pa4Hyh8vZX6qwmGliE89zM4fATS7KFszJCicREXCBWVd5SQL2BjBbVnLV
-	 aj83qb0eoUzy4zFMzw3QzwsVGUin8EnLl172B7XDPMKEabn657mJWknaLAt/ikI6Y9
-	 imv3o20GDOPG89Ol3XD4f24MHkj4+V3a/te+UWZXJw/t6BCn+4BPWgZMjAfB6OBlCY
-	 r7rDByNOFJNBqjKo6fVe6/rgB7YVQKmBarML3ugxLKIfDrfexq3ZET+Ndsh2At20SL
-	 28iPIV7C1g26bjljpwWwMpu1IU1pqjlT2PexrJDabea1a1VBj3oLb4aI7fu04NStxe
-	 FDzRK6FWt1nUg==
-Message-ID: <sashiko-outbox-275085@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] KVM: x86: Apply the userspace MSR filter in the
- WRMSR fastpath
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ahmed Abdelfattah" <me@ahmedabdelfattah.dev>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261217-kvm-msr-filter-fastpath-v1-1-0b71a18a249b@ahmedabdelfattah.dev>
-References: <20261217-kvm-msr-filter-fastpath-v1-0-0b71a18a249b@ahmedabdelfattah.dev>
- <20261217-kvm-msr-filter-fastpath-v1-1-0b71a18a249b@ahmedabdelfattah.dev>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ta4xe8Zv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QD2jjqhtHQX8cMVn6tfahEbSIqd2fn+LbUbKoxJ0QBZgfmk/g7tTjO/7n+n8Q6QVvqSav7DvM6TfRS5L/CYp5813CxgLOtxrHeAfq+TpoEVX07c0PwWXiQn4eijHMhLXKel4uyPuI4bkWyLHY6s61yyy+Z37TIFyJtZcFyEV4G3yLpCV8lDFp2zDBVVctn+rC22CgzZ2Fl75HNB5yaeBkBwmuG9E0A4M2/dQdY1vbLN3b3Mf+gJWIuAZDt3VosHFCFUJr2DA5NYbFjTh0OTruaQpJqFlrxrQ/Sj/UvXO/q5lnXMedQD9ZrY0nkSyHwdgOu+lEmYIWNN29F5sXukfJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6ikxDEffXqioAL7AKGmlJqAGam/95UFxvcG43+8Jud0=;
+ b=IxO7vXZkKdcemqlg0IX04VSHQTO/LSS2GoLDFm8+e6sZlInYRgDV//WJZg2/IJhzTlGQIXMrO5q/TE19W0JQBuSug5l90GVGMrLJePI9+i9TI0ub7h5kVK1Wb3q6Ry4Cxac0CF8+vp80Q26tHRNvX4ViOFbZg2GkHu110y2cBPdRKQ5cS+dwm9vw+woGIH3QE3Iu9rZYHCVYNyaIma3aqPIsURZ0qFNxwi5S+R1+a4/ZnZLoXB5eY9F8GITrRukzclCAUIdqNQqvwAxhGHOLI48Q57YHZQbshCvkG8PrIF9VJi+LhZndIaDx9Tf+fpPdzk9Ebb2bhs7VIXtT8PwxdQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6ikxDEffXqioAL7AKGmlJqAGam/95UFxvcG43+8Jud0=;
+ b=ta4xe8Zv5eg+n7gKp0FmsO3uLsBORjsTESs9HRVwLrBGbcHv5Pawi3axVqnN5NjCnldm4D5KEoRWEE/hlw+Kyyj6U3DZlMpKhgpHeR1ZOnH0Sl4Sr/deP9uhm8BZFFBBpJCZvlPVdkcSQSKilEwprg3vmYWOZ+NYFFy0HHIsTCQmPB5XFADbrzu7g98QT3otc1t8JONwgA0k8fR6UyPCZZt6v77F+r+26jCYYMa+Yi3p+bz4dsBF8ZSftxnf2yc+d6YUx6cPvpOyaYJFphwT9/TAlCVYz5pYwpVhjzvW5ggsWT127T3S/MOHDiMQafH0CoAxGKoGjJeGEc5e+zJvjA==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by OS3PR01MB10280.jpnprd01.prod.outlook.com (2603:1096:604:1e1::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
+ 2026 10:55:15 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 10:55:15 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: =?us-ascii?Q?Re:_[PATCH_net_v2]_vhost=5Fnet:_make_the_XDP_batch?=
+	=?us-ascii?Q?_path_drop_bad_TX_packets_like_sendmsg()?=
+Message-ID:
+ <OS3PR01MB10251111A97DD5EE5707BD336E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: <mst@redhat.com>
+Cc: <yanhaishuang@cmss.chinamobile.com>, <jasowangio@gmail.com>, 
+	<eperezma@redhat.com>, <davem@davemloft.net>, 
+	<edumazet@kernel.org>, <kuba@kernel.org>, 
+	<pabeni@redhat.com>, <horms@kernel.org>, 
+	<willemb@google.com>, <wangyunjian@huawei.com>, 
+	<zhaogongyi@bytedance.com>, <kvm@vger.kernel.org>, 
+	<virtualization@lists.linux.dev>, <netdev@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+In-Reply-To: <20261217040410-mutt-send-email-mst@kernel.org>
+References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
+	<20261217040410-mutt-send-email-mst@kernel.org>
+Date: Thu, 17 Dec 2026 10:55:10 +0000
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TPYP295CA0045.TWNP295.PROD.OUTLOOK.COM (2603:1096:7d0:7::6)
+ To OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <69d1d2c7-77e4-4d16-95f9-c3846fcc5c8a@milk.local>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,57 +102,171 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:53:05 +0000
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OS3PR01MB10280:EE_
+X-MS-Office365-Filtering-Correlation-Id: 46552920-4df0-4a56-eb56-08df5c2c3b7a
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|24021099003|55001999006|15080799012|25010399006|51005399006|4140399003|5072599009|8060799015|6090799003|23021999003|22091999003|24121999003|25031999004|19110799012|1602099012|40105399003|10035399007|440099028|4302099013|3412199025;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?Q1lkcGRPeno2d1VxUVNZRzlYbUVnNlYwdHF0cEVxcTRjaVlTT1FRRFVBcER0?=
+ =?utf-8?B?VlF0RlVJRCtpYThnWE5YS3RsNFYxOTVPL2xHaUV5bkRzbHl5M3UvbXk0MC9O?=
+ =?utf-8?B?aG1EcnM2aVBRY01obGMxMCttdUh4dkdXMFJRZDJxS2kwZVRqMXN5UnFJQmZI?=
+ =?utf-8?B?M1JaMVFvN3ZialJzdC8rdDFLRFFtWi9Jam1LNnZ4T0lFRnErczZjaTdla3dn?=
+ =?utf-8?B?Qm1HVDJaQzQxT2xYMmxJNGQ1Vnc4UWtHeHkxOHF4T21SVjBrSFlxS3k0dTJP?=
+ =?utf-8?B?alpQMUQ4aGVibm5PUG1TRUNtQ0NIRFY3QjJuaWxETmR6akt5UkZRditqdHh3?=
+ =?utf-8?B?M2lhcTlSZExUV09IS0hIMXRONWZpS3IydTBQQitGc2E5UzZRV1QwZVowc0ZW?=
+ =?utf-8?B?dGVNZXA3bjVKYUdYQ1FVcXZQUUg1MWV5SHUzN2Y0VjAyRXZEWEcraUR1cXBH?=
+ =?utf-8?B?amZVUXAzVnUvaDJBZ1BsUzhNQTNHUEFpTG4xMEdZOXNZN2htcW1PL3RUOEVx?=
+ =?utf-8?B?RHhTMjBqUUxxeDN3MXJHQ0w0VWliNXVjZlo3RmY1NzZBUm5mS29Ha1pRZUJ6?=
+ =?utf-8?B?OS9vSEh1RmJrbHltZUlFVExDdEU2c0UwcVB3aHpqZ05qV3pxZjAwd3c1elVS?=
+ =?utf-8?B?VmlkRGQyMlZ4clhZL3dzSUpzRDlXWXRybG1oTUE1UUJRS2V0ZGdWSURJQS9x?=
+ =?utf-8?B?UkE1UC96MTVlb0svTHlWMWJGNG1GU0ZLNmRvMFpNNDE4Y1hBZmd1T1l5WW1G?=
+ =?utf-8?B?K3o4RENtRmppaHcrTTVNZmcvWkYzcFF0OUpEa3JXZndrVnF2OVR1WEUxNm93?=
+ =?utf-8?B?d3ZiNlJSd1o4SUhkZUJTM01iSmc5N1p0Z1VoYmhqR0I3b1l1K240NUZzUTV0?=
+ =?utf-8?B?MFlyL0xJNE0xTU1MR2V4RlBzamN0RHozS1pPeGNHMzV6cVhQbnBLYmJyMjVk?=
+ =?utf-8?B?TFdVYWdtaW9yRXRkaE9yUC9iS2pPMS82QkFtSE5mYlVaQUVzTTBrM1krem5j?=
+ =?utf-8?B?eHJUc1RhZlg5bTZtdUFlNkV4U0Mrc2Ixb0JLb1F0WlhqZkUwOSsvb0Y0VGVJ?=
+ =?utf-8?B?SjFpSVRHSHV0bkVXbUsyMWxmME1GcXlpYUdUU0NIR3pHVVN1aW0zeWdFOUpO?=
+ =?utf-8?B?UUlqYXZzR0M0MUtKZGxGay9JMEk4b2tNMlFoYm04NjNPQUFRUE85TEd4bmZI?=
+ =?utf-8?B?REtZejcwUHplQW1WZDNqYUVhbW9vRjdnZEdXb3phQSt6elRQck4rK0FISFdm?=
+ =?utf-8?B?cU9NYXJ0TGVkc2I5ck9RTmdBTXhHWnVYVVc0NUx4cjdxY3ZnZW1hckVhVHNM?=
+ =?utf-8?B?OHBWaUFocHRhZU14K25nVU1ETTJkTy9tZk55cjNtYTJvL1ZmMHJ2Mk9BblNG?=
+ =?utf-8?B?dFVZRUxrMU43SWlWQUp4cVBRWlIzSzJNQ1JBQlZPZUtydHBGR2tKTXkyWnpQ?=
+ =?utf-8?B?c3FPOWtOZmtOdWJlSGJxKzFPK0tQMjNOSTIrV2Rjanh6MnZ2NDhYRHhSUFNp?=
+ =?utf-8?Q?KguRWiIvCCXB6nkv7SekiFuGcxq?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?LzJhS0ErRk52dTBkNU9MWVhvQUxXNkhYT1Z6MXp1Z29XSkFiSzh5dVdEemlr?=
+ =?utf-8?B?QzRibUgwTWFYT0xDeC83aktNa2dpWXNGcnl6T0d2UEwxNElKc0xjZEowNEZq?=
+ =?utf-8?B?cnd2UFRHUU1TNW1JNEcxKzE4NEkvVEIyKzlaUFZMM3hvdng3eUQzams5Y2Uv?=
+ =?utf-8?B?SXJaREU2cENwaTR6T2ZBeUtaT0x2TFY0a0F6WFhaSlEvQ1JyRitVWG8zSlQ3?=
+ =?utf-8?B?QU9YUjg1UXAyNG80L2FsWFowRnAza2lSUDhNYXdUK2wrRWp4STBmK2lFdzd6?=
+ =?utf-8?B?VjVKVzV3MXpFV01hZE5MWkZLamF2V0hTUC90NTlrOHRjKzliSHFwY2t4aDBi?=
+ =?utf-8?B?L2FFanZkd2tGSDJjUmluL2JCZmtPQkpnN01FNXo2VFlYKzREWGVkaW42VGpt?=
+ =?utf-8?B?MzNwTDZ3WktSN0RmN2cvMUVOcy9UQWM0ZmpGODFzb2pseU56MGg4RlE5Vjc2?=
+ =?utf-8?B?QWdNQ2NJMmx6eGE4dExCWGlGekt3MlU2aTFoeEVubDRCWHBMZE9LMEMwUnhJ?=
+ =?utf-8?B?K1BZbHFxd0dBdktQelJwSnBySVhzWlgyWG9HSHNsZkNNdHBFcktjKzZHRzVr?=
+ =?utf-8?B?a1Q5Um0yZlhJZldCTExpeUt3d2VOUnpSK0Zwa29WdGRyWFNOSFFNb3pUM0E0?=
+ =?utf-8?B?YlN6OS9VZW9vNTlqd1g3dkcwajBxNjBSdEdNKzJMNS9qVGljSmUzT3JOU2s1?=
+ =?utf-8?B?OHRhQjFxcmtBS3hZWThsc2htQWc4aEw0WnNBOHN0Y0dnQ2JYdkJab3JCYXdk?=
+ =?utf-8?B?cEozZlNUOXdoeER4ZXcvMnAwSCswL1JjeStpbXNsTjQ1NzdpdktYWFZUMnZl?=
+ =?utf-8?B?bzNidTBUcFR5WW5kbEdOQnpCVXZ0dHVkZTh3UHpNWTJhb1lHZnNPUHFYOU91?=
+ =?utf-8?B?TlJBd0x4enUrOFpTeU94dXZ6SXNpOG9xTnpGdUpHZUR3SHRESHhxblJIZDF5?=
+ =?utf-8?B?K2U5Lzh3ZjBCbWdHSElhNFhrWkhKN2ZtMFZtZGxSYWFZbVdNVUhvcndPSUZ5?=
+ =?utf-8?B?WGVocVZnclJ3VWNoU2tFNzdXRll3SzJJRzI1S3VxTE1mYSsxS0FKbE1CVXhG?=
+ =?utf-8?B?VXE1MlpvYzhMeG90K2RtVy8vbS9acWdWWmUxNStMMkxSODJMdmRjSThLV0pX?=
+ =?utf-8?B?SFdIVVlwN2lLZkFTUElVK2h2NWFVa0gvUlBHaDM5V2hubmVLWThteHRrRlAy?=
+ =?utf-8?B?WTV0ZysvVXRNZmwrN2UvOFFSemZzMTdGZ3ZGWEc2QTVaNklKTUh1dkRML1hN?=
+ =?utf-8?B?SGpKUkxmSHhxMUFNVitrWWFSUlpaMmpHL2xKaTRxb1YvNXBMTjUzTHpVSE93?=
+ =?utf-8?B?OHZBSEZKdGN5VlVXcjZtb2x2R3QzSUkxSnk3cmptMnptazlZeGJVZU1YeXFu?=
+ =?utf-8?B?YmRpRlJaQ1NNQTROSXFYUkVmOW5PWVZ0N21xcVFnWDNIVGdlOUhVcmdIUTh2?=
+ =?utf-8?B?SlN6K3B1YndBSEs0M0dxSWdyemljeXF5UnUrbUlOdWpKNnhqOUV2RGZOaXdX?=
+ =?utf-8?B?ZURxTCtTdGM5WnVVRExwWU1JZjZQMVNlNG8rMksxNDFRa21WdVNiRGk4VGhY?=
+ =?utf-8?B?bm4vU010SDRpYjFEamV6RUFTa2dUSDlvdW53ZXVzYjlKd2dsUnVpTkJya2Vi?=
+ =?utf-8?B?ZllhUGx3NUc3eHA1OCs2YU9odWFSbzBNcjVJSEduVjE4S0t3dkgzUm5sVjZC?=
+ =?utf-8?B?K3o1SkwxcFdnU1FpYTBMV3ZSK2pKakordXVzUnBBRUo3eG10RVpkKzB4T21D?=
+ =?utf-8?B?SHprbFBHL2hCaHJOYjlWdFRERnNkcnZTb25QaTJuYXpndnFwbHhBVjBveGNw?=
+ =?utf-8?B?cEdQUEZsbmdUK2NYLzBZbUQwdWhFaWdiejRTbmduYk1VWENXUW1ZZmxCaHM2?=
+ =?utf-8?Q?5YqwfIdkKcGER?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 46552920-4df0-4a56-eb56-08df5c2c3b7a
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:55:15.8581
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3PR01MB10280
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] KVM: x86: __handle_fastpath_wrmsr() calls kvm_msr_allowed()
-  unconditionally
---
+> On Tue, Dec 08, 2026 at 11:58:38PM -0800, Haishuang Yan wrote:
+> > With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
+> > A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
+> > e.g. one with a bad virtio-net header, is then retried forever and the
+> > TX queue stalls, while on the sendmsg() path tun rejects the same packe=
+t
+> > and vhost drops it.
+> >
+> > Drop it in the batch path too. -ENOMEM still falls back to the single
+> > packet path.
+> >
+> > Found by code review. Tested with a bad packet followed by a good one o=
+n
+> > /dev/vhost-net: the queue stalled before, both packets complete after.
+> >
+> > Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underl=
+ayer sockets")
+>
+>
+> More like dc9c9e72ff3b?
+>
+> > Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
+> > Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+> > ---
+> > v2:
+> > - Drop patch 1, the oversized frame is now rejected in tun [1].
+> > - Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
+> >   vhost_tx_batch() call before the drop (Sashiko).
+> >
+> > v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@=
+cmss.chinamobile.com/
+> > [1] https://lore.kernel.org/netdev/20261208064041.21819-2-zhaogongyi@by=
+tedance.com/
+> >
+> > The issue was found with the help of an AI coding assistant.
+> >
+> >  drivers/vhost/net.c | 9 ++++-----
+> >  1 file changed, 4 insertions(+), 5 deletions(-)
+> >
+> > diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+> > index 4b325e771645..438a0ef11a75 100644
+> > --- a/drivers/vhost/net.c
+> > +++ b/drivers/vhost/net.c
+> > @@ -824,11 +824,10 @@ static void handle_tx_copy(struct vhost_net *net,=
+ struct socket *sock)
+> >  			err =3D vhost_net_build_xdp(nvq, &msg.msg_iter);
+> >  			if (!err) {
+> >  				goto done;
+> > -			} else if (unlikely(err !=3D -ENOSPC)) {
+> > -				vhost_tx_batch(net, nvq, sock, &msg);
+> > -				vhost_discard_vq_desc(vq, 1, ndesc);
+> > -				vhost_net_enable_vq(net, vq);
+> > -				break;
+> > +			} else if (unlikely(err !=3D -ENOSPC && err !=3D -ENOMEM)) {
+> > +				/* Bad packet: drop it, as sendmsg() would. */
+> > +				pr_debug("Fail to build XDP buff: err %d\n", err);
+> > +				goto done;
+> >  			}
+> >
+> >  			if (nvq->batched_xdp) {
+>
+> The only issue is that we have an existing buglet:
+> sendmsg failures are retried but they increment the
+> dropped counter in tun.
+>
+> With this, it will happen more on -ENOMEM.
+>
+What I confused, is that if_link.h comments `rx_dropped` as "received but n=
+ot processed, e.g. due to lack of resources".  -ENOMEM is exactly that.
 
-commit c0a59a1549e51952a948fe8189c21b1f437f6ed1
-Author: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+I=E2=80=99m not sure if this actually counts as a bug, it is indeed a bit v=
+ague.
 
-KVM: x86: Apply the userspace MSR filter in the WRMSR fastpath
-
-This commit adds a kvm_msr_allowed() check to __handle_fastpath_wrmsr() so
-that WRMSR writes denied by the userspace MSR filter fall back to the slow
-path.
-
-> diff --git a/arch/x86/kvm/msrs.c b/arch/x86/kvm/msrs.c
-> index c58889cf36f55..a66632c4753a7 100644
-> --- a/arch/x86/kvm/msrs.c
-> +++ b/arch/x86/kvm/msrs.c
-> @@ -924,7 +924,8 @@ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_emulate_msr_write);
-> =20
->  static fastpath_t __handle_fastpath_wrmsr(struct kvm_vcpu *vcpu, u32 msr=
-, u64 data)
->  {
-> -	if (!kvm_pmu_is_fastpath_emulation_allowed(vcpu))
-> +	if (!kvm_pmu_is_fastpath_emulation_allowed(vcpu) ||
-> +	    !kvm_msr_allowed(vcpu, msr, KVM_MSR_FILTER_WRITE))
->  		return EXIT_FASTPATH_NONE;
-> =20
->  	switch (msr) {
-
-[Severity: Medium]
-Does calling kvm_msr_allowed() before switch (msr) add SRCU overhead to
-every WRMSR fastpath and non-fastpath exit?
-
-For any MSR outside the x2APIC range, kvm_msr_allowed() unconditionally
-takes and releases kvm->srcu (two full smp_mb() barriers) even when no MSR
-filter is configured, and scans the filter ranges when one is installed.
-Every MSR_IA32_TSC_DEADLINE timer-rearm fastpath exit now pays this cost.
-
-In addition, every non-fastpath, non-x2APIC WRMSR exit hits the default
-case and returns EXIT_FASTPATH_NONE, where kvm_emulate_msr_write() calls
-kvm_msr_allowed() a second time.
-
-Moving the check into the MSR_IA32_TSC_DEADLINE case avoids the duplicate
-lookup on non-fastpath exits, and caching whether writes to that MSR are
-allowed in kvm_vm_ioctl_set_msr_filter() (which already synchronizes SRCU
-and kicks vCPUs) would keep SRCU out of the fastpath altogether.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-kvm-msr-fi=
-lter-fastpath-v1-0-0b71a18a249b@ahmedabdelfattah.dev?part=3D1
+And, including that fix as well would seem to go beyond the scope of this p=
+atch.
+>
+> How to fix that? Probably a sendmsg flag saying "do not increment
+> on ENOMEM"?
+>
+>
+>
+>
+> > base-commit: d7125270506fc835861b11c289d2202fea9fc777
+> > --
+> > 2.43.0
+> >
+> >
+> >
+>
