@@ -1,74 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516677;
-	b=qJcG6FkeuEJ1LhSx3gXu77eWGSyj8KT8k45g0q+F1ZkFAShXvN5rC6EWRhmMGEYPdnjA
-	 QmMyNayq6TMdqYuUM8q3GCRqPkwTL2jjkdtKLEhiLPv0Xcu4f/QXVLBuN4g3iI3ZfcOk2
-	 9XasEq9wn3OcRP8rHJD/wrLKwgYCkzcfPvVYuzZD1mbIoHtPcfj9GMoYeuTZt1HCcKQ1q
-	 NxEz41JN/f0cIkH82JuuO6FH6EJnGMepGnDdxc3qyaEMdLAbXZwny/TVJqeAic0r+ieJ+
-	 +n+QAc50sEiRETdTtaOBS3mIMQ5DH+MxBH+1/VbZt9YOvSrOmTUMiQP3PXoDuQeyvwA==
+	t=1797516756;
+	b=XdvNcUXtV4COU5dEKbsg/WYTiyQDTyfr3IrngZ9QTG7qCTv4LxxwB7e9NAuOt7KpoUgH
+	 /m10OvXQL2Fo2IcfRJ6ylig0rE2HQ4SF7Qq5qngZjI/eUjqdC+pmfk3FviNVF9HjKC9Rs
+	 WVFf1kmU0v5/C/MGQmge6pQymPxZEAFbBYm9JJBSxsPDZ1iqTxUHAEU7EeAQ4viFI8EQA
+	 khJQkR7Kklv4SVeG+fF3p6C9vZJGIjwUsS4OXYggb0WKlEJqmRC8/j3S6kp8SYXGG0uDV
+	 3xiTZuOQSz3LnEThv9OQPEJXOirjn4iuOpWwlsmtarQcaIRmPXyfpVJsfuaYAJdLKdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516677;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=MUTkGbW9zV8xQqWwHkfFpydlxxyqZ9K/cOxvY4xwUD0=;
-	b=k9IX1u5GM5+gQLwnLjCN3BBAk6MRoI19UWJOrOXllqDh/U29qdOaiToWyPbNmmNDQGB5
-	 hGgO82Derunt531idtdM+ouqUnWXRdU4iRK35XSdANwo5jh8VofLH6JF7urWx4BIH4XsF
-	 LtPEF1cXuTqYsK89Ewt8dnDs7OFbwR7mp/afyoXsEoIRbWTpVxPJzutnMfbZtwNd1QM0R
-	 jPQyvszZq622DJtoB97Gr9F5wnEo1afbQMVsrrVPuJWtTF9BIUUCVdWBTs3OxDzdCgURe
-	 +yRZAUjTxG7sB/4BK6YEZxIn/HBezk4m3iLHe5n/Wiy4IRu53C0+bUq3t4UhlLLezfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516756;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=eHDi2oHBSBbDSIm+g3sa0n5amqVcK+Ev0DUm9ppuGZ0=;
+	b=2Jl9PH3fPeAwq40DxqDsarOqXN9B9IQABrP7A5jsVI/w/vQxqwMzToEB9vbmTvu88IP6
+	 KE8hLRL8ZaoJrFhuUl4QACHqEtHmmqR7XgdsP6YQuZpWK0PMLNzMcbGpmPV7gxl8zgY38
+	 b9zg+4wWiuhwETHXjr1cDfO1eqfKHBW9Sw7ZIOO0TV6kpfofMq5HrZ38QS44ZiXfGmIVo
+	 vcXcF3Na+SyVFvwzM/IU54IsfHzNVLxRcfkreDq0M1s9EjmhxuwxZFkU7tbEGRFvz24jk
+	 tqkeS2pqUBPcA8lRrZrjl5aqrIx7LXA0oniAD/ZiXEl+2kiKGQkLRaBn4DTOuqMCBwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MDap5CTK;
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Sc42bnAE;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE8F606A323
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 14:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFE8F606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A4AB606A32D
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 14:12:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A4AB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MDap5CTK
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0e3ffabe0so11068925ad.0
-        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 06:11:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797516676; x=1798121476; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MUTkGbW9zV8xQqWwHkfFpydlxxyqZ9K/cOxvY4xwUD0=;
-        b=MDap5CTKRsxFmV274UG6QitrCWDNp6VVgZJS2l/yBM77hLl/+ux/8PLE1yWMfzmcK+
-         6/QLYvLSeHSO18t77EUVywxzhg5Kp1rMzxZDCkA/H2WH83XuULL3+SHHdYuCe9X7GNrF
-         HAyGbTZqa+TWBraYTOsLQtLq4DUx8NIKImmaWre5N8X+lo1BTqbCEqjLTZqCQwaLnSVP
-         r/eCEuB8U7GzGDcPap2R3AFrPNR/PAE2/D/3e82SghwYpyEsM3Z3d4cWe4e08hHl6xZW
-         LrOCmJ6OQrFnHoqTKQkO68siW7GvRp0x1qUvIGdUPAxlVcoISzWlCUGp68u/6C7eYepp
-         wlCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797516676; x=1798121476;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MUTkGbW9zV8xQqWwHkfFpydlxxyqZ9K/cOxvY4xwUD0=;
-        b=hyVXLTje8ZFswqaC9rFesMnr4XfA3xgS7FQK2RCEkxDpRkHPk88PXvvbvf84beMgRa
-         Yl1hgD9O8PaaJXT3LfBsJvA9AUK2IyrhCyYdJjImjt9Ty9kxxciTUD1/CVw3iw1yMBpG
-         5yKeytYs49+aKtnPoZNmUZLGIXlIpFflFQzqw/kv291oiK5KjKat8t11B/THnPX3dSo7
-         VxcH4xuD+xSBaxl5uLb26hsPlEWuC1s8s4GXKyuBglknmg2zT5hmT4LMH/EJdNpXM3p5
-         kCPP3mvX+KYjODmGB96YfZCQQCwGCXVW20M3qgrCzQSRVePF3aCVhVEmHJx6jAN7vkI1
-         h/1g==
-X-Forwarded-Encrypted: i=1; AL+hErHHdgiA3RqUypNrbGycLNarYxzntAHBkcz/Xgv5nCCdz2F9nGpTIj5jVip5xGOshhY4v9E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmWidzZFcSNPtCvjt0d8aCgtsB/oGLvjjbKL+b2C1hC0+t7Bz5
-	rSLYKr6Mm4ZLyyR54qB/uXhxu+IM9xAVD/6K3ZGaOrxW6ChSDT6F/sX9JEBMCV/vr2K/nIvpnbN
-	3XBLQxg==
-X-Received: from plbmg5.prod.google.com ([2002:a17:903:3485:b0:2f0:37ba:7b3a])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:da92:b0:2e9:a16b:c251
- with SMTP id d9443c01a7336-2f5488dc775mr20498445ad.3.1797516675838; Thu, 17
- Dec 2026 06:11:15 -0800 (PST)
-Date: Thu, 17 Dec 2026 06:11:15 -0800
-In-Reply-To: <20261216225235.1537849-2-avagin@google.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Sc42bnAE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797516754;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=eHDi2oHBSBbDSIm+g3sa0n5amqVcK+Ev0DUm9ppuGZ0=;
+	b=Sc42bnAESl5hKr0hSa8kFRutKIhm4qJ8+FOAw+SX25FUkT3qk70nC4sgZ2ydCE6isUEltE
+	9x7K/vfoB0qCh1xNADzNE34AO80Duz472SyPax9Yp0RFxoSoMfGuZeDOD9quN4Zd3k1iAQ
+	XUxOiHdl0Cj90SZjXmZjKBL4ALuLoj8=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-322-QvhJwukKMKa7I9DcuQswzA-1; Thu,
+ 17 Dec 2026 14:12:31 +0000
+X-MC-Unique: QvhJwukKMKa7I9DcuQswzA-1
+X-Mimecast-MFC-AGG-ID: QvhJwukKMKa7I9DcuQswzA_1797516750
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8FDCB1956094;
+	Thu, 17 Dec 2026 14:12:30 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 726C51956095;
+	Thu, 17 Dec 2026 14:12:28 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org
+Cc: mlevitsk@redhat.com,
+	peterz@infradead.org,
+	stable@vger.kernel.org,
+	x86@kernel.org
+Subject: [PATCH] x86, bitops: add memory clobber to constant {clear,change}_bit
+Date: Thu, 17 Dec 2026 15:12:26 +0100
+Message-ID: <20261217141226.141768-1-pbonzini@redhat.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,56 +76,76 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1797456751.git.avagin@google.com> <20261216225235.1537849-2-avagin@google.com>
-Message-ID: <ayPtg-4uSI4MMwsi@seanjc-mac.roam.internal>
-Subject: Re: [PATCH 2/3] KVM: Don't corrupt gfn_to_hva_cache if
- kvm_gfn_to_hva_cache_init() fails
-From: Sean Christopherson <seanjc@google.com>
-To: Andrei Vagin <avagin@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
-	Jim Mattson <jmattson@google.com>, Yosry Ahmed <yosryahmed@google.com>
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-On Wed, Dec 16, 2026, Andrei Vagin wrote:
-> A failed kvm_gfn_to_hva_cache_init() leaves the cache partially
-> initialized for the new range (generation, hva, memslot), while ghc->gpa
-> and ghc->len still describe the old one. The cache looks like a valid
-> cache of the old range, but every access through it fails with -EFAULT
-> until the memslot generation changes.
-> 
-> This breaks callers that use ghc->gpa to decide whether the cache has to
-> be re-initialized, e.g. the nVMX VMCS link pointer cache: after a failed
-> init for an unbacked GPA, nested_vmx_check_vmcs_link_ptr() fails a valid
-> VMLAUNCH/VMRESUME with the old GPA.
+Back in the day (at the beginning of the git history) adding a memory
+barrier before or after clear_bit() used macros smp_mb__before_clear_bit()
+and smp_mb__after_clear_bit().  These were compiler barriers, matching the
+lack of a memory clobber in the constant branches of arch_clear_bit().
+Commit d00a569284b1 ("arch,x86: Convert smp_mb__*()") then renamed
+those two compiler-barrier macros into smp_mb__before_atomic() and
+smp_mb__after_atomic().
 
-I would much rather invalidate the GPA and HVA, e.g.
+Later, the memory clobbers were added to the non-constant cases by
+commit 5b77e95dd779 ("x86/asm: Use stricter assembly constraints in
+bitops"), because the existing memory operand isn't precise enough
+for btr/bts/btc instructions.  However, because that reason doesn't
+apply to the constant case, it was left unchanged.  At that point
+smp_mb__before_atomic() and smp_mb__after_atomic() still had compiler
+barriers though, and everything was fine.
 
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 40ad39e8b1c6..3c6f50d89953 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -3557,11 +3557,11 @@ static int __kvm_gfn_to_hva_cache_init(struct kvm_memslots *slots,
+In Linux 5.3, however, commit 69d927bba395 ("x86/atomic: Fix
+smp_mb__{before,after}_atomic()") did the opposite of what the subject
+says: it strengthened most atomic RMW ops to include a compiler barrier,
+and made smp_mb__before_atomic() and smp_mb__after_atomic() no-ops.
+Unfortunately, clear_bit() and change_bit() at that point still lacked
+a consistent memory clobber, which means that this sequence:
 
- 	/* Update ghc->generation before performing any error checks. */
- 	ghc->generation = slots->generation;
-+	ghc->gpa = INVALID_GPA;
-+	ghc->hva = KVM_HVA_ERR_BAD;
+    clear_bit(CONSTANT, p);
+    smp_mb__after_atomic();
+    if (READ_ONCE(q)) ...
 
--	if (start_gfn > end_gfn) {
--		ghc->hva = KVM_HVA_ERR_BAD;
-+	if (start_gfn > end_gfn)
- 		return -EINVAL;
--	}
+could now have its read moved before the clear_bit().
 
- 	/*
- 	 * If the requested region crosses two memslots, we still
+Do it now, for both arch_clear_bit() and arch_change_bit(), to avoid
+any reordering in the presence of clear_bit() + smp_mb__after_atomic().
 
-> It also breaks callers that keep using the old range after a failed init,
-> e.g. the Hyper-V VP assist page after a rejected write to MSR_KVM_PV_EOI_EN,
-> which shares the cache.
+Link: https://lore.kernel.org/kvm/sashiko-outbox-274390@kernel.org/
+Fixes: 69d927bba395 ("x86/atomic: Fix smp_mb__{before,after}_atomic()")
+Cc: peterz@infradead.org
+Cc: stable@vger.kernel.org
+Cc: x86@kernel.org
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+---
+ arch/x86/include/asm/bitops.h | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Do we care?  If we do care, overlaying the VP assist page on the PV EOI struct
-is a horrific hack that shouldn't exist, and kvm_lapic_set_pv_eoi() should be
-responsible for restoring its cache.
+diff --git a/arch/x86/include/asm/bitops.h b/arch/x86/include/asm/bitops.h
+index c2ce213f2b9b..dd57af6ab5af 100644
+--- a/arch/x86/include/asm/bitops.h
++++ b/arch/x86/include/asm/bitops.h
+@@ -74,7 +74,8 @@ arch_clear_bit(long nr, volatile unsigned long *addr)
+ 	if (__builtin_constant_p(nr)) {
+ 		asm_inline volatile(LOCK_PREFIX "andb %b1,%0"
+ 			: CONST_MASK_ADDR(nr, addr)
+-			: "iq" (~CONST_MASK(nr)));
++			: "iq" (~CONST_MASK(nr))
++			: "memory");
+ 	} else {
+ 		asm_inline volatile(LOCK_PREFIX __ASM_SIZE(btr) " %1,%0"
+ 			: : RLONG_ADDR(addr), "Ir" (nr) : "memory");
+@@ -123,7 +124,8 @@ arch_change_bit(long nr, volatile unsigned long *addr)
+ 	if (__builtin_constant_p(nr)) {
+ 		asm_inline volatile(LOCK_PREFIX "xorb %b1,%0"
+ 			: CONST_MASK_ADDR(nr, addr)
+-			: "iq" (CONST_MASK(nr)));
++			: "iq" (CONST_MASK(nr))
++			: "memory");
+ 	} else {
+ 		asm_inline volatile(LOCK_PREFIX __ASM_SIZE(btc) " %1,%0"
+ 			: : RLONG_ADDR(addr), "Ir" (nr) : "memory");
+-- 
+2.56.1
+
