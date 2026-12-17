@@ -1,94 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797509924;
-	b=BBs0QcEE41kUUwB49EkNaPHfoxKTst2qEl3jAdMQtQHuKT2rn72YCdqYYS2/P46VgzAP
-	 S24BOrezrh0MfNGCQeMFzVMtoetGbZkP+xJ+ATaqbNbcIlQZbPVPezAnE8odxt1MqyacW
-	 5UHlJjxl6y4sJLSsI+sf9YhCYbU+CJ2iCvKbnNFA3NLSckSGFV8iz3r660VxQBn/Hp1CO
-	 MjLGs06QsPM+BviwrgZCvb+Xo6t87LBYxTLQ6xhb13wwg85x6u9Z3pZLs4d2LxT4TV09U
-	 f1QjEdLhsbjRhTNfsH5hik15JAfT2oTgtJl/HC0tjQnj/F2D8YhMZqR3yL3TB05bPCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509924;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tmkoz0AZv+8fd2gbJBIheIgULmHOXEpYgLv1QX8J8n8=;
-	b=ZjZFl1H/m8tEXzBWGNQRBzWKgp9lCw2td6aIZN96bcYYKVzwjKRlKIp3YRtUCacN0VOo
-	 44EwkWcfTo/34u1bCSjB44371BefOR76XDvi575ngwXCRdNuMNgAlCfplGhHN4r7Bs9Ww
-	 Pjsfbrkfx2CE9U/QYpz8l9aZXA5DWpJ92xvj0loCg/FeeTJXWFum/UCyzfqTROsd3Jw3G
-	 N+EWgRZ+WEyZfTQfj+GM6wk3ghWeNrw2itPFDwGjoRNSe9Qga5m4Ydw9o0RyYfDTuU0g8
-	 8J+QoChTKGRuauOjekQ+VUjri9LRGkgNeNHVqRtU6nT9daGESuGeLrh28huiUZvl/PQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=JyoqIaEa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.24
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011024.outbound.protection.outlook.com [52.103.66.24])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE4D8606A323;
-	Thu, 17 Dec 2026 12:18:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE4D8606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797510084;
+	b=0dYGD+iTEJaWiNrT/fGqTrZk7nPfXwCp2nRi4yqKF8k/xx35GH2lfZqoEghycThutIbQ
+	 mobph2WS85hm4ckDuQ014O/CwZV6CYXe/zT+9KagVCEmO3kQk20FSH3ruP7LHG740NpXr
+	 duLp7MChgm3HbbsPklVxyRplGEt/7BQnfsDY1oE8wcdr0p3vVSUcBNvurecUuQ9b5oxNG
+	 +aXG3SU8GZjIc5p+3nGJ8rDZAnD8+yX5ANE3ESx399ERGGuvTNxI0CYrlhQjgDLPLvBo0
+	 jpHGbm8/qV9WD40cYca1993ewj9X+Idf3vgKxvSHv+RQELyHG8Ei1CdAhcTqPJ9igyw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510084;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=HjQuhAL4XViaU1fzyc+aGe05jMzhy3ay5Df5mKonAHI=;
+	b=Gv1KstAbTu4xSV3i87AJvJR1wofjuB16TqbeQCZDZiiOYOKbI8OamYO6PiollrzOf1d2
+	 Yj9Rcjd2S9ZLrCzu+pvwSsPozwxGG8bPD24/AGNVM8fL/261MEJWRfh6xS1VdCngRSd1h
+	 OBvoHBdSVWTT8TTo/k3y0Ot0ec/cnBpV55jjbeJSk7ZFwXOogqeUqpDYm4DAXkarTXHPc
+	 gorqcnkIrr984g1PlJx+q559F9RpdCMUJkRqBpWQg1XCTi9lqKnoSUdsBQxxV+yEVW0j3
+	 nZ87T7hfEVUqo4rw8mBrXqeE0K3ZFNFQNqTNvc8VGGwjzVFfjXaOmlPnyqSwhAS+SQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GkBpwB9+;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86BA9606A33D
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 12:21:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86BA9606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=JyoqIaEa
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dWTmbTImifsRslJWDQCmMC3J/5FIqrP906csuNlxN8ruG3C80jFl6zbZyds+Uj9EKUw4qdjOM/3xhMF9e3rBUVgzqKaMmsM0DqmVvY9fvfz16QFhF9e0r4SX6B6N3AwY8zoUHcunWru0J6yvuMIDOS3w1T4InHyldZlydAWKs9CVyBuo4NpMzC+Uz3pY9RJMbMjYEmjHd5QFfjS7sZlglMOLHHThAVAeJSzy5C3L6IXKicWm0hOK3NUEVZ8AiadgyRJZmC18IHlmuotuEQAkP3CzWNEMjgzQx3kZcQBZdYxRnnodotCxpeKn3vEcQ7bJHEWwFbqzeTt4b4/xevSepA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tmkoz0AZv+8fd2gbJBIheIgULmHOXEpYgLv1QX8J8n8=;
- b=EL9/2baxzqWm+TaQntPPWRTyCErzzs0bnrP+lmeCkBYuxIubvimgp+M5Eo8FJ30W/buY9VL6Tnl58Nv1rcOHNCAUUVyCXmeOIMh2rSCu4iaz275qJyb6QaVH73f73IGIZNLZ3/09+SaDy0xjMWbKFrWCHsQQVQ21IQOezGPdoAP6NkUvwuWim8anoUAJoEHhQhK0ZIrqJfc+icXv79TgZYtV5QufaQQ6QTkA4b2ievhpdjSY2vKH1k81WBv57BL9gd899TduHn8Tvq1pXR9RBQ0KP0FkdrtyMsopXINfnF5SdaArR8IbpoQZ1jmP6zNyyJMkb4a4mlItBfJVouZXfg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tmkoz0AZv+8fd2gbJBIheIgULmHOXEpYgLv1QX8J8n8=;
- b=JyoqIaEak8QEqpDKwdnM6mG5Y+6kIXNiO7WhUnV92m9Gk6jBaAtNZ4np9C5c2UoJweB/NELdSDJ0sSE13PKStI7HGKU/npsJiOUzIIVF2PZ1xeh8JtDntwVdt9U0IOim0Obt5NcA2nCyzacYePqmAmQsxjcArcrCqNKuosBJNeB9HGS6Vwu41IJ7qGAdULOAlgYKuyeCeIOmnFzPKGC/w9fNtjFm51aoWQj59gUuNt151T5ucXMqwCVG02BK2ksL5x/KYjKKXG6ujI/RC9rG+SS0xRYn/kEC3F+PO5B8mqXd9e9jj6maTMHsqG16zQN8VxglBadCcu7fTTf/r8Lsiw==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by TY4PR01MB16893.jpnprd01.prod.outlook.com (2603:1096:405:335::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
- 2026 12:18:39 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 12:18:39 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: Re: [PATCH] vhost: properly report invalid HVA in dirty page logging
-Message-ID:
- <OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: <kshk@linux.ibm.com>
-Cc: <mst@redhat.com>, <jasowangio@gmail.com>, 
-	<eperezma@redhat.com>, <davem@davemloft.net>, 
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, 
-	<netdev@vger.kernel.org>, <michael.christie@oracle.com>, 
-	<mjrosato@linux.ibm.com>
-In-Reply-To: <20261216213207.455768-1-kshk@linux.ibm.com>
-References: <20261216213207.455768-1-kshk@linux.ibm.com>
-Date: Thu, 17 Dec 2026 12:18:35 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TPYP295CA0033.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:7::17) To OS3PR01MB10251.jpnprd01.prod.outlook.com
- (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <a4cf0857-5b20-4a88-9f6f-5d3ae5594077@milk.local>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GkBpwB9+
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4024A19F6;
+	Thu, 17 Dec 2026 04:21:20 -0800 (PST)
+Received: from [10.57.34.6] (unknown [10.57.34.6])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EAFE83F628;
+	Thu, 17 Dec 2026 04:21:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797510082; bh=JeE9XAcbEHOVgvPc7UcbdnahhwqHcUuPfbMo8WprGNA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=GkBpwB9+AlREcj6FeKdYN0oEQKwPFZS6P0FjtnuOyYBsceCSSGBqXo5ucHVysby4Y
+	 QxDeT2knqoqE6ZTuASN0fQ0j+AbG/MH1z85IbQ/1DfOW4q1cbVX8/EKUL+PaG4jz8O
+	 /EjufgANDgSe7EGYMmzomarRAWuiLl0CXB1iUd+k=
+Message-ID: <9091b366-b5ba-4ded-916c-b9e2e86b176b@arm.com>
+Date: Thu, 17 Dec 2026 12:21:20 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -98,123 +53,163 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY4PR01MB16893:EE_
-X-MS-Office365-Filtering-Correlation-Id: a06c3188-3d21-4dcb-a5aa-08df5c37e1a3
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|19110799012|8060799015|51005399006|25010399006|55001999006|15080799012|24021099003|5072599009|23021999003|25031999004|22091999003|12121999013|24121999003|6090799003|41001999006|40105399003|3412199025|440099028;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?TVFjVExYcXVPMnpXMkliYTZPWGZMdkFUa2x1RXdrdncrcW9RQ2g5azBLSHBM?=
- =?utf-8?B?YW1EU1VRNUozMDFaT2NLM1J6MlhzRnlGakY0ZjQzUDYwRVZIY0tJZWpYYUNz?=
- =?utf-8?B?Zkt4SUljMGZ4Y0lFOXRoakkvVHo4RGdWR1FQdm83aXY4TWxFdUlyUHVyeVVM?=
- =?utf-8?B?THNUeWtwK3F6QWkwenpndUNaUkJsaEpyN2RXSGpnZm5BdWpFQWE2QkxrdmFz?=
- =?utf-8?B?MmxUcWx2OWJXcTV0ck9hK2lPTjRDaldXbDlOSjhyQldqTHZQTlNOWE9heUJp?=
- =?utf-8?B?Q001MkdhZExrZU0vS3VieGZ1eE1aUTgxa3habTVrdGp6MHViR0MyZEY2Z0tQ?=
- =?utf-8?B?d0o3MlJjaHBPZEtzRUNqaEJFYzBOR2hnMmdaeTVYVUJTK2xiSTNkNjJmY0F4?=
- =?utf-8?B?aFZRa3BPN1RZamsvQlYvbjlzczlkT3RqVktJdTdSR0Y4c0UxK3ZzMTRPN2RX?=
- =?utf-8?B?K2N0NkRuR2VkUVltYTl2K2hSeTFqcWdhbUQ5czFoWXEvZlhPTThmUXRPL0Fy?=
- =?utf-8?B?Z1VFWGVIUEhJTDluMGNBN1JEMEFROGJFanlxMm1VRFpaT1ZKbXJRK2lJQ1Z3?=
- =?utf-8?B?SUlBQWpDUzI1ZFllYmYwdE9pQ2oyVE5SY3YxSGdNVW1TZk9xTEZzZVV4Y2dB?=
- =?utf-8?B?Qm42T0l6K2RKZmg1V05abytUWmNGaEUxNkFwcmtqajFzeVBiZHAzcXFuS3RU?=
- =?utf-8?B?ZFByd0xDVTBvdnhGMDNFZDEza1BXdHFMS2lMVVdmdDhlaG9OMUMyUksrbHIx?=
- =?utf-8?B?cjNodkozMWJNeEc2cXJiMm9PRlFYQ0xuampsYXdTSnpnVE5jZGJRR1lkL2dr?=
- =?utf-8?B?R2Q5bnlkYkFQTVJ4dHBFeDE3UFhndHYzS2JZdU1WUEg5TWZwRHVFelp6VTlZ?=
- =?utf-8?B?VXlpK0xXenVzbW9hdnYwc08yQ2hEeHUzMWIrNytsaG5zNXdBTW5kZVBZR0Fz?=
- =?utf-8?B?ZlBVTXI3VW9RVndUdVJuUXZ4aXBBR0ZkOWxWd080Yk5kWUJvemhCTmFTaWdJ?=
- =?utf-8?B?S1JXZDdJYzU2M3dNSkZNcHN4QU02Sm03US83TVEyMlFPanpLdVFlWklid1pX?=
- =?utf-8?B?c21zeC9KTE41UW5GS1VYN1BqZmJWSTNIclVMTUUreEFjK2p0RC9LazlNNlFy?=
- =?utf-8?B?WFhBVjNjR3JaVnFzNnh3R1h5RFdtYVdGb1JwSXUwOHFqZ1FkRVd2YWhsT1ZI?=
- =?utf-8?B?dWVhRmFlUUk5SzcrbW14MGR5QkNndlNpZXdKWXhyRzJybEM1WFdvdVZjNGRh?=
- =?utf-8?B?YnlKYnVzMmxLekVqRDg3dk5PZVZteERjQXBBQ3Boc0hKcVRpeHBBN2pCcjVY?=
- =?utf-8?B?SHk3UUE3S25LdXBvOE5zQzF4Ti9HblNlTVRTdHpmMFZrZFJEdUN6amZBWDFi?=
- =?utf-8?B?by9qSThzQ3orMkZVaTQwTzVtZ1diOHRqTkFkQjlrK1c5aWFEeThZbHRXOFlp?=
- =?utf-8?B?c1F3TmxhOFI1SkdiTXloRndWckxiWE5yQVB3WWtleHpGV3dJZVRUdjYzbEhU?=
- =?utf-8?B?WWNGa21sbkU3bGt6cWFscUpKT1RPM1ZSM2Nma1oxQkJrSnZEemgvS1FpRzd3?=
- =?utf-8?B?aElBQT09?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eStSVng0aFhjZTNZSEg4NzgxZ3ZwaUhxVldURmprUHk3L2VXMzlXK09UdHZy?=
- =?utf-8?B?S29NbFRFWW1YQzMrQjVrMjBjNldpN2d6b0hvN2k5N1k4QWlZb0NyMWVqNkZD?=
- =?utf-8?B?QUo2OUlkN2VDZ0ZwNUNjaVJnL1hYRXJYY3BJQnBJaVhtbXJESE90RCtUVzVm?=
- =?utf-8?B?SVpDMVdmV2IzQUM3WVNrWU9lTjh5QjZDcEZhUUVlMUVZUmN2d2tyUS8yQ0ty?=
- =?utf-8?B?QWYveGcwUVpka2RNR2c0SktKMkpMQjdQZ04rT2x5d3N3a1lpaFFzOVFIVEc3?=
- =?utf-8?B?cHBGMHQ3WUdRYTdGQzZVK1JhRnBvT01iRk1SVmtWczdoTmsxTTc0T29OcVpO?=
- =?utf-8?B?OW9FOHRUUk5Rdk1iV0pOcWZMN1VsWWo0WENKZ3hKWjI0SG1YNmF5eG03aUR3?=
- =?utf-8?B?UzN1UlEvZDJXTnhHek9ETVU3UlhHTXRSais5bHkrSXdsZzI1d3JCMHRkVDRr?=
- =?utf-8?B?aitnSithS0Vzb2dNODlWaEZhL3AwQWVVNzFZOXE3K2svMW9mSlNQTWxpRkxr?=
- =?utf-8?B?MHhWUXhnUi9iQmpuZUc3bjRmNE5LelNMQmEvZVdmdGpjY3Z3L2IvcmtUTTdr?=
- =?utf-8?B?TktvbVZ2azd1Z0U1L0pxWXZTNmhzcGRpTmZ5K2EyU0dkaUZXdDhmaWhyVkcz?=
- =?utf-8?B?ZndCKy8xVTNzbUgzMlF0ZVljQm55TkxhWWVtWVB4NCt0WGk0RWNmUzB3Ukky?=
- =?utf-8?B?OTJjS01EWkZIdjU3Z0VxOXMzWE9wMExKb093dUpzT1EyWWZhSGd0NzFSeVU2?=
- =?utf-8?B?Ymg2TjFHZEJnMGsxeC96a1RFWGZGSUFkbWgraWlPcGVxYTkzZjByMGI3cExu?=
- =?utf-8?B?VFpqdVE1UlRVRWFTRENnZTVlRE1uNVBraTBUS0VPc1BZQjIySHFrRzNGaXV0?=
- =?utf-8?B?djlvTmRtbC80WE4xU29VNnVWMUExODREZkRUVDZXcDZiVE1wemhUUFczQTFU?=
- =?utf-8?B?WERPVHF1ZTgxbWU0Y3lQdHA1c0F4YTViQ1RVbFpVaWxtWnVkTFZXT0xUR2Ew?=
- =?utf-8?B?Q2h5SWZpNC9OS0dBTTA3c21qRjZaeTB6VGN5OUJDWGRTTy9qWDRQR1FJKzh4?=
- =?utf-8?B?cEdyd1A0M0h0VXQ0bWcxUE00b0ZtRGRrOElkMUxvWmFRNG5PV3ZiRkI5TGFl?=
- =?utf-8?B?RGE2bloyVU9OYmIrS0VIbjVpZ0E0TG9CTHE1Y0s4Z0NXWUxvU01KNjIzUDUy?=
- =?utf-8?B?UTREaytmRlFmZGR2bFZEK1pCK2ZPL2s2WVp3UUVQZkM2NkNxdlVYMkhJLy9T?=
- =?utf-8?B?RkorQkFCbW5HMHVHc3lEdW1LVHMrT1Y2L3hMMGZra3JvQnBhS3NCLytRM2JY?=
- =?utf-8?B?aHdTQldSRFVxaEU4QU1FTEdtUERCaEV3QSsrNy9RWnprTVBEUCtBVDhUMk1t?=
- =?utf-8?B?dStBNzl3RTkxZk5LVU1Xb2JHUm5pWGt5NWNiaDVEeUZwdVNnRHlpZXNSbzlW?=
- =?utf-8?B?RGR4K2pDeC9JZjcrT0k1RFhHUmJDV1hSclZxSzM2Y2VneUdGV1hUcjRhSFRl?=
- =?utf-8?B?RGV5d1FteERJdEJFWUhXWHNUV2QxaDAxRlJyeTlIb09pWlRKalgzeVgwckRE?=
- =?utf-8?B?eE5vVEFEL2NzeUFNRE10a3JDOWtNdUQ0aHhQeWxVelRmUFV2TG11SzgwZ09z?=
- =?utf-8?B?R0kzZDFnM0FLNXljTmI3Z2hSZVRFSnY4R0VjNDNKSHd5OHIrdDhteHVPWXds?=
- =?utf-8?B?aXIxNTRsU3dYeUVCLzQyUmNnbjhjZHU2VVloaUhSNWNjLzZCcDZEaTZpZEp0?=
- =?utf-8?B?V0VNWTA1aDZObDZCOTBBd1g3eUMwc2NvQUtHS2p2MXJzSGllbE13NEJpdTV5?=
- =?utf-8?B?QU5TRCtLVmFlTmYxZmkybGRJMnBTbXR1a0NMaUdMRjl2eS81QTF4cm5rWG1k?=
- =?utf-8?Q?t7Fk4td7KO+5C?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: a06c3188-3d21-4dcb-a5aa-08df5c37e1a3
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:18:39.2298
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB16893
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+Content-Language: en-GB
+To: Kohei Enju <enju.kohei@fujitsu.com>
+Cc: Steven Price <steven.price@arm.com>, sashiko-reviews@lists.linux.dev,
+ kvm@vger.kernel.org, kvmarm@lists.linux.dev, Oliver Upton
+ <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-11-steven.price@arm.com>
+ <sashiko-outbox-260928@kernel.org>
+ <axqkM0kkCn7dYNfJ@FCCLS0092175.localdomain>
+ <7ac0e7eb-41c2-4699-8a88-9c125390b8cb@arm.com>
+ <axtMARp_JffnfwSk@FCCLS0092175.localdomain>
+ <978a0435-9b68-4b83-b9b1-689b4b508dcd@arm.com>
+ <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-I don't understand what this fix does.
+Hi Kohei
 
-is it simply fixing a return value that no one is receiving?
+On 11/12/2026 10:40, Kohei Enju wrote:
+> On 12/11 10:19, Suzuki K Poulose wrote:
+>> On 11/12/2026 01:34, Kohei Enju wrote:
+>>> On 12/10 15:34, Suzuki K Poulose wrote:
+>>>> On 10/12/2026 13:28, Kohei Enju wrote:
+>>>>> On 12/10 11:39, sashiko-bot@kernel.org wrote:
+>>>>>> Thank you for your contribution! Sashiko AI review found 3 potential
+>>>>>> issues to consider:
+>>>>>> - [High] KVM: arm64: realm_map_protected() undelegates granules it did
+>>>>>>      not delegate
+>>>>>
+>>>>> Hi Steve,
+>>>>>
+>>>>> I tested this series on our hardware and believe this issue reported by
+>>>>> sashiko is valid.
+>>>>>
+>>>>> Please see the details below.
+>>>>>
+>>>>>> [ ... ]
+>>>>>>> +err_undelegate:
+>>>>>>> +	/*
+>>>>>>> +	 * Keep completed mappings: unmapping them would destroy their RIPAS.
+>>>>>>> +	 * A range which cannot be undelegated remains owned by the RMM.
+>>>>>>> +	 */
+>>>>>>> +	phys_top = phys + ipa_top - ipa;
+>>>>>>> +	if (WARN_ON(rmi_undelegate_range(phys, phys_top - phys))) {
+>>>>>>> +		/* Progress is unknown, so pin the whole range. */
+>>>>>>> +		for (; phys < phys_top; phys += PAGE_SIZE)
+>>>>>>> +			get_page(phys_to_page(phys));
+>>>>>>> +	}
+>>>>>>> +	return ret < 0 ? ret : -ENXIO;
+>>>>>>> +}
+>>>>>>
+>>>>>> [Severity: High]
+>>>>>> Can err_undelegate try to undelegate a live granule that this call did not
+>>>>>> delegate, firing a guest-drivable WARN_ON and leaking a folio reference?
+>>>>>
+>>>>> [Linux/KVM]
+>>>>>      [  563.866697] ------------[ cut here ]------------
+>>>>>      [  563.866726] WARNING: arch/arm64/kvm/rmi.c:838 at realm_map_ipa+0x464/0x598, CPU#49: CPU 35/KVM/5009
+>>>>>      [...]
+>>>>>      [  563.866965] pstate: 61402009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+>>>>>      [  563.866970] pc : realm_map_ipa+0x464/0x598
+>>>>>      [  563.866975] lr : realm_map_ipa+0x1dc/0x598
+>>>>>      [  563.866979] sp : ffff8000f4ddb550
+>>>>>      [  563.866982] x29: ffff8000f4ddb590 x28: fffffffffffffff5 x27: 0000086057fd8000
+>>>>>      [  563.866989] x26: ffff082f95330ec8 x25: 0000000000000000 x24: ffff082f95330000
+>>>>>      [  563.866995] x23: 0000000000000000 x22: 0000000107204000 x21: ffff8000f4ddb5f8
+>>>>>      [  563.867001] x20: 0000086057fd9000 x19: 0000000107205000 x18: ffff8000a4b69060
+>>>>>      [  563.867007] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+>>>>>      [  563.867012] x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+>>>>>      [  563.867018] x11: 0000000000000000 x10: 0000000000000000 x9 : 0000000000000000
+>>>>>      [  563.867024] x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
+>>>>>      [  563.867029] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+>>>>>      [  563.867035] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000001
+>>>>>      [  563.867042] Call trace:
+>>>>>      [  563.867046]  realm_map_ipa+0x464/0x598 (P)
+>>>>>      [  563.867052]  realm_mem_abort+0x284/0x3e0
+>>>>>      [  563.867080]  kvm_handle_guest_abort+0x484/0x708
+>>>>>      [  563.867085]  handle_exit+0xb8/0x208
+>>>>>      [  563.867095]  kvm_arch_vcpu_ioctl_run+0x274/0xcc8
+>>>>>      [  563.867100]  kvm_vcpu_ioctl+0x304/0x9d8
+>>>>>      [  563.867128]  __arm64_sys_ioctl+0xd4/0x168
+>>>>>      [  563.867146]  invoke_syscall+0xa8/0x130
+>>>>>      [  563.867160]  el0_svc_common.constprop.0+0x4c/0x140
+>>>>>      [  563.867164]  do_el0_svc+0x28/0x58
+>>>>>      [  563.867168]  el0_svc+0x48/0x310
+>>>>>      [  563.867186]  el0t_64_sync_handler+0xc0/0x108
+>>>>>      [  563.867191]  el0t_64_sync+0x1b8/0x1c0
+>>>>>      [  563.867199] ---[ end trace 0000000000000000 ]---
+>>>>>
+>>>>> [RMM]
+>>>>>      SMC_RMI_GRANULE_RANGE_DELEGATE    86057fd8000 86057fd9000 > RMI_ERROR_INPUT
+>>>>>      SMC_RMI_GRANULE_RANGE_UNDELEGATE  86057fd8000 86057fd9000 > RMI_ERROR_INPUT
+>>>>
+>>>> No, this is an RMM bug. RMI_GRANULE_RANGE_DELEGATE is supposed to skip
+>>>> granules in the UNDELEGATED state. See Failure condition `state`, which
+>>>> says:
+>>>>
+>>>> "While processing the target range, the RMM encountered a Granule whose
+>>>> state is neither GRAN_DELEGATED nor GRAN_UNDELEGATED."
+>>>
+>>> I'm not sure why we would expect the granule state to be in the
+>>> GRAN_UNDELEGATED (or GRAN_DELEGATED) here.
+>>>
+>>> If another vCPU has already completed RMI_RTT_DATA_MAP for the same IPA
+>>> using the same PA, wouldn't the granule be in GRAN_DATA state, in which
+>>> case RMI_ERROR_INPUT from RMI_GRANULE_RANGE_DELEGATE is expected?
+>>>
+>>>>
+>>>> The interesting question is, did RMI_RTT_DATA_MAP also fail ?
+>>>
+>>> I didn't see RMI_RTT_DATA_MAP return an error for that IPA range.
+>>>
+>>> However, realm_map_protected() explicitly handles RMI_SUCCESS with
+>>> out_top == ipa by setting ret = -EAGAIN and jumping to err_undelegate.
+>>
+>> There are two things here :
+>>
+>> 1. RMM must not return out_top == ipa if there already exists a mapping, it
+>> should report the ranges that it matched.
+>>
+>> 2. Lets say the first CPU succeeded in the Granule delegate and is in
+>> the DATA_MAP. Since we use the write lock for faults, only one should
+>> proceed with the DATA_MAP and complete it before the lock is released.
+>> So, definitely the second CPU must not see the partial progress and
+>> hit a RMI_BLOCKED or RMI_BUSY. So the second CPU must observe GRAN_DATA
+>> like you said, but the RMM must behave as (1).
+> 
+> I agree with (2).
+> 
+> On (1), I agree that out_top must advance once the RMM has matched the
+> entry. But TF-RMM checks for a pending IRQ **before** checking whether the
+> first leaf entry matches the requested PA, so it can return RMI_SUCCESS
+> with out_top == ipa even if the mapping already exists. My log doesn't
+> show out_top, so I can't confirm that this was the path taken.
 
-maybe this cannot be a bugfix and carry `Fixes` ?
+Just an update on this one. We had a discussion on this w.r.t the RMM
+spec angle and confirmed that the behavior of the tf-RMM needs to be
+fixed. i.e., tf-RMM must return RMI_BUSY instead of RMI_SUCCESS, when
+it yields without making any "meaningful progress".
 
-> The inner loop intends to check if a HVA falls into known memory regions
-> and return -EFAULT if the check fails. However, once one HVA has checked
-> out successfully, failed checks on subsequent HVAs fail to return -EFAULT
-> and instead silently ignore the HVA and proceed to the next one.
->
-> Clear the "success" flag at the start of each iteration.
->
-> Fixes: cc5e71075947 ("vhost: log dirty page correctly")
-> Signed-off-by: Konstantin Shkolnyy <kshk@linux.ibm.com>
-> ---
->  drivers/vhost/vhost.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-> index 241a2e2a6e24..5f8c5df01218 100644
-> --- a/drivers/vhost/vhost.c
-> +++ b/drivers/vhost/vhost.c
-> @@ -2589,9 +2589,10 @@ static int log_write_hva(struct vhost_virtqueue *v=
-q, u64 hva, u64 len)
->  	struct vhost_iotlb_map *u;
->  	u64 start, end, l, min;
->  	int r;
-> -	bool hit =3D false;
->=20
->  	while (len) {
-> +		bool hit =3D false;
-> +
->  		min =3D len;
->  		/* More than one GPAs can be mapped into a single HVA. So
->  		 * iterate all possible umems here to be safe.
-> --
-> 2.34.1
->
->
+Section B4.2 RMI command return codes (RMM-v2.0-beta4) :
+
+"
+The command failed to make progress, for an IMPDEF reason.
+The reason for the lack of progress may be temporary, and may be 
+resolved without requiring any action to be taken by the Host.
+The command did not result in any changes of system state.
+"
+
+Steven has addressed this in the series, but wanted to update you
+on the RMM behavioral change.
+
+
+Cheers
+Suzuki
