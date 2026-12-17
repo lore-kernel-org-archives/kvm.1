@@ -1,85 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535104;
-	b=xnYRgVRW2Ox58wnh0HMyUOVnvym6UAVHypUjZtwFzKss7qrx3S/YlPa3Xp59QAkYZse5
-	 SZW70PCT5FIieMHF2AHFB+rwgTWmhWEVYeL0aqg4tj7RBRSHPw5A/chr6msr4XFJfhrMg
-	 X5jTPS04VUSRiBhlMuyGXFnXBGKAVp8tn70hVzZRBPVbCXnZOSZPqLEbLouYl9bLj5mEt
-	 Aar1CTEYDsehjO1p3ZjieI9ESBH6zkOwnBwEiM3F3K7x2RcGbJZywRilkmcclO0mMCUIg
-	 y0JkLWnOKtjsjbjc8eRvz4DCd0BtK75AD/2PlUvb8GFNo/IDUxIK3WmMoBK/ZQmaROA==
+	t=1797535662;
+	b=XCLCtehPhzbRO/KXcwc4ZCujImwRdB3lvt2Jo3d2oE8GaGckFHlEOv2p+rI5dyLc6+rY
+	 8KouIo7/BsSvHZyWfVu0bgIzt8LXXpVGaMa/8l/KlF7PpesP3k9qLyoPxRvX6JfKXS3U+
+	 UMvr/h7qIuF9KbG9gpNR3AKlMFPNwrJflMjHMbcv++szjC2wVlUS+qATVKibAINksLLZ0
+	 ns8T/zaHItF1Mps2vzMRBDDGovxpM97f936ExLig26FwAUgfJ5Qq+PLX+rXi7FOuh8RLE
+	 +0PCHFsCL6UEoZ/Cie6jKme0UqeYQBjXGcP3FHRFS0M6MFzm1XfXKOttaENoDIYNDwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535104;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=TZJ3U9uxDHxppIwd0TDCCVlrB3J/KEx9Lesrs4BeOhM=;
-	b=obpJdoS4akBpDcZEvgySD9/bVm4AmL39l7p79cO0Vg5bjIsJ8Brb/e805PFS82bhv05b
-	 1AVIG+41GnJ0LGYcuiK0eAMX63g+i5WEoPg1jb8AxLpWiIgkceBjtGSBHMInbH6Bf4rPh
-	 6QHo2Benbx/skW/5939tkiOQmeXwDZk6WZko3t3k5w7dCNpAAI09IyHsKLvAK4fpJ4w99
-	 NdCMnOwro9EjI1hzk9nvl9BcLH5hHmL35pglnsL+ATjsRsxtNAfVOq94OQj9NvKBKaOLV
-	 87K7NBBxhWtV+WDqor78Tl5Z3t2ybsO5DGkpToyZqtEG24j11ooAHjqD0aZZlt8fnBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535662;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IP3VJ+7Sa0tT/zxbWy9vy+8nB4qFhycGLIU3QZlmnBY=;
+	b=o324k1tcyM3xoMrOSRxW95mB+lXDgY/bm0fdmaCW5k30nZhSO5Ih9oOfTHvFISwFLWJ/
+	 DDxyvaIWA279HimPfSxpfMjRUOEmocQffSZugDVF8A1wfb9lpnPV4VDjj7eNxTu9+3um0
+	 6Txny2vklIBBlESa7l7zEdjsxDz3JDn6BTvXVynHYv7EiAr54O20tlMt4CNH5OYpv8xyi
+	 w9KS3pXGdGwBgnARH4A+YHQ9FL6m8Xwzlb2Eq2wGmx1ZNmUWJV2a8UTAORraNzG49VVoH
+	 PVEeNIdErJIgb9cjzUB2HxcS+pPuJ0i1nzZ4Jtd4Tnd/rvvmbvGa/dsyon1QbWSMypA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="D+3JXxm/";
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCGG+35Y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02655606A68C
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 19:18:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02655606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A70BB606A6A8
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 19:27:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D+3JXxm/
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8f156ce1844so582282b3a.1
-        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 11:18:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797535103; x=1798139903; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=TZJ3U9uxDHxppIwd0TDCCVlrB3J/KEx9Lesrs4BeOhM=;
-        b=D+3JXxm/HDOKzCoBFyT9FE3deqi0gK63x6t0YjYBJnA6PRLiT53KsUBJpArK1JJPw9
-         HSCTaQGDJ0JoUoGkd8ZHgEx7YBfk2LfPXBBueS8fDXCV2s7RNqNvo+4TSEWvKzTLteOD
-         ple7HH5VXKAabQOclZeu5IxYWCV6hEUYvicQ78WlFnuxy0Rb95fWv3PeVCCoi0sAT9cG
-         0cr5E8ROaqOwQvl5XcyO41jCvThpcQbp/oUaeoaO2qjjhD9ucH1f42J9Iqzu36Uckib0
-         ZCszpCnbGAYHkJrJSnEfBJXIITSIviQKNhNlqWyRwNzFOqZJQyaBzFrfG7MOi0X+p/DR
-         diHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797535103; x=1798139903;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TZJ3U9uxDHxppIwd0TDCCVlrB3J/KEx9Lesrs4BeOhM=;
-        b=xOPxRdrx5MFCnhT7pPWGZJMDih/yvUCYio1vqJDIiI52yNTw6gOrJsE7iEz6cYYwLc
-         DwCW77jAhhHSUlT3dBzHw5cTgVgaiZbBqYHZFmb3VmZk2XbIsCPJ15WyjoXT0YBjkf7R
-         /mKiMpP9wkN+MTMwI1odhOQI19ZaD3tRyaOxhwsiglWnFhV4JAhDoEX2oZYhLXE01t6q
-         CqQXgqHI3hA+aQUv+y2SRzFgVR4Cpt31DyA4JpyKMHav5yNDsWbUC1++l+iuXJjxjWZG
-         5uBOCYJXBE3Y/7PzAL6X/9ZpMKMHNfcIxfcBU6GoiQz2fQLoRYtA2DP3EEVe1eIc8Qry
-         bWmg==
-X-Forwarded-Encrypted: i=1; AL+hErHcn6VjbOLazuuOuOwUs/xX9uPcFXiGCA4Eu/BVaydY/KGvi+vlJuhy+t8CX/t8Ba59YkA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3Fd4X143vqnFNhkyo6vdcfO1sleGMkjUGathvbFO3EjwE/YVe
-	z3yIqKWxWAavRs/Cj35pTJR8hStXxWfmJPw/tu2DvQfJFicU9Nq76KonXNDdaBHSWQ==
-X-Gm-Gg: AZFdTZcXm1VHAWT6YkbFMGeOQhT92iDpc9BcORzAKZbyLgMyR2MSrwYF6r4CAmkrksc
-	KH+HLJfP1RHWw/2EksHtx0DS6Av6v15TSyuxhCO02HPqTPDZ4tyB/IRC21P+l027Bly+wfON+EY
-	/mE3hzH0tw8toreGAHNneUIeVBReG0RiIFLk721KFdZWj3zUjF8sSTNIG6K9Yewnt7lMLgylbLq
-	s1G80rVuTtBBb0u3q6arAdJZIsXxSWnX5wCg6RGlnWUM2dvEGU78mt+aboccb+RSBWRh+B+WDrH
-	4ZY0SJnZCTr9I1ZHwelJxkUobrgqHzmeG6jfo8CZQZ1rVvLF7zASIP591tBzcEqVF96oC99GEvL
-	JgZCl9iHEAAeyec0CDpjj6HYqX+OwvNI5oNh2xR+8TLJvUDQJYT7cntlZTiHR6y06tkyEV1hna1
-	QNMgpeyfaS2SJHn2EasPxQrygqK9lH3SJqjdglIe7OU/XdYguMHUuafnQYom0sbiivHLZz9cO8W
-	i7Dbr/5EpFnGkyTswL7vVFKvq+j3qdOh1ONjB1c6HlWlhLsnlrEpZuyNAVL+IattDaYTxuV+A9x
-	RLFMT753pde4FbahxRri9GQEVpfdC6cDTeGJQBNga3m8L30IxlNNnufQ2Ya10c1mAyPUWs1Ffvj
-	vLWfS3yXhFg==
-X-Received: by 2002:a17:903:160c:b0:2df:90d4:7758 with SMTP id d9443c01a7336-2f548b4e0c1mr23973075ad.23.1797535102652;
-        Thu, 17 Dec 2026 11:18:22 -0800 (PST)
-Received: from localhost (33.79.127.34.bc.googleusercontent.com. [34.127.79.33])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28b30sm82532105ad.13.2026.12.17.11.18.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 11:18:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCGG+35Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55FD61F000D9;
+	Thu, 17 Dec 2026 19:27:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797535662;
+	bh=IP3VJ+7Sa0tT/zxbWy9vy+8nB4qFhycGLIU3QZlmnBY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lCGG+35YssFVorkEyUXizKVk9h3wNKVKYT0d5qy4abrV0szU8EI8o0tKL0G1I5NWv
+	 jL8F8VDeSfG52AYFDekHAm0R3Gv4na/hYz/jgkXWgyygdXQBTQYJhORqivvNaXryUU
+	 mCxzYrJrdZmJGSZutYo/yiAMkQrtvM/bhrpVThMfTK1qH6BHHQRCvpTj1uL6IdbIXV
+	 svM/I9ECb33iz282UQQYY4J22wmZjpci0aQYXqGmJpMzEWmUH5ebyFjeVSQjxCXSxA
+	 LMJgOthVwjblCSkf4P75V9JjrMFipxGhM2V8oinjYojKjxu1AmpHKMTKYc7l82x9Dl
+	 q+w7ZJO3whlfg==
+Message-ID: <sashiko-outbox-276051@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] KVM: x86/mmu: Don't prefetch gPTEs that would create
+ RWX=0 shadow EPT SPTEs
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shanay Soni" <shanaysoni12@gmail.com>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261218-c1-rwx0-prefetch-v1-1-b52fdaeda8c5@gmail.com>
+References: <20261218-c1-rwx0-prefetch-v1-1-b52fdaeda8c5@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -88,164 +59,76 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 17 Dec 2026 11:18:21 -0800
-Message-Id: <DNN90HLXOUJU.1EI44Y736A3EH@google.com>
-Cc: <linux-kselftest@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <kvm@vger.kernel.org>, <netdev@vger.kernel.org>,
- <linux-nfs@vger.kernel.org>, =?utf-8?q?Thomas_Wei=C3=9Fschuh?=
- <thomas.weissschuh@linutronix.de>, =?utf-8?q?Thomas_Wei=C3=9Fschuh?=
- <linux@weissschuh.net>
-Subject: Re: [PATCH v2 0/9] selftests: harness: Provide global metadata
- pointer to allow clean teardown from selftest libraries
-From: "David Matlack" <dmatlack@google.com>
-To: "Ackerley Tng" <ackerleytng@google.com>, "David Matlack"
- <dmatlack@google.com>, "Shuah Khan" <shuah@kernel.org>, "Kees Cook"
- <kees@kernel.org>, "Andy Lutomirski" <luto@amacapital.net>, "Will Drewry"
- <wad@chromium.org>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar"
- <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Darren Hart"
- <dvhart@infradead.org>, "Davidlohr Bueso" <dave@stgolabs.net>,
- =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, "Paolo Bonzini"
- <pbonzini@redhat.com>, "Sean Christopherson" <seanjc@google.com>, "Alex
- Williamson" <alex@shazbot.org>, "Kuniyuki Iwashima" <kuniyu@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Eric Dumazet"
- <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, "Paolo Abeni"
- <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>, "Simon
- Horman" <horms@kernel.org>, "Chuck Lever" <cel@kernel.org>, "Jeff Layton"
- <jlayton@kernel.org>, "NeilBrown" <neil@brown.name>, "Olga Kornievskaia"
- <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey"
- <tom@talpey.com>
-X-Mailer: aerc 0.21.0
-References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com> <DNI6212UBFNK.1BMAD5VGSF2GP@google.com> <CAEvNRgGmgcn7FLbMQ++eCr7YJvWLMGNTVuPLuPD2ZyMu8K=KyA@mail.gmail.com>
-In-Reply-To: <CAEvNRgGmgcn7FLbMQ++eCr7YJvWLMGNTVuPLuPD2ZyMu8K=KyA@mail.gmail.com>
+MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 19:27:41 +0000
 
-On Fri Dec 11, 2026 at 2:26 PM PST, Ackerley Tng wrote:
-> "David Matlack" <dmatlack@google.com> writes:
->
->> On Wed Dec 9, 2026 at 8:38 AM PST, Ackerley Tng via B4 Relay wrote:
->>> Hi,
->>>
->>> In an earlier RFC [1], I proposed having the kselftest harness expose a
->>> global pointer to the current test's _metadata so KVM selftests could r=
-un
->>> fixture teardown when an assertion fails inside shared library code.
->>>
->>> In that discussion, Kees welcomed tracking _metadata globally to avoid
->>> having to pass it down into deep helper functions [2].
->>>
->>> Since the kselftest harness runs each test sequentially in its own fork=
-ed
->>> process, there is at most one active _metadata per process. Tracking it=
- in
->>> a weak process-global pointer allows ASSERT_*(), EXPECT_*(), TH_LOG(), =
-and
->>> SKIP() to work from any helper function or thread without needing _meta=
-data
->>> in scope.
->>>
->>> To allow clean fixture teardown on early exits from anywhere, this seri=
-es
->>> also adds test_harness_exit() in kselftest.h, backed by a weak hook
->>> registered by kselftest_harness.h while a test is running. Tests that d=
-o
->>> not use the harness leave the hook unset and fall back directly to exit=
-().
->>> Because forked children should not tear down the parent test's fixture,=
- the
->>> harness also records the owning PID after fixture setup completes.
->>
->> Could you clarify the motivating use-case for test_harness_exit()?
->>
->> Since each TEST_F() runs in its own forked child process:
->>
->>  - Process-local resources (memory, mmaps, fds, including KVM VMs and
->>    VFIO devices) are already cleaned up by the kernel on exit().
->>
->>  - For host-wide / persistent state that survives child exit (like
->>    temporary files, netns/daemons, sysfs state, etc.),
->>    FIXTURE_TEARDOWN_PARENT() exists and handles exit(), signals, and
->>    timeouts.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] KVM: x86/mmu: RWX=3D0 prefetch check always false on CONFIG_X86_32
+- [Low] KVM: x86/mmu: ignored EPT bit 10 bypasses RWX=3D0 prefetch check
+  without MBEC
+--
 
-Correction: I was wrong about timeouts. On timeout the harness SIGKILLs
-the test's whole process group, which includes the process that runs
-FIXTURE_TEARDOWN_PARENT(), so the parent teardown never runs. It is also
-skipped if FIXTURE_SETUP() fails partway through (no_teardown is only
-cleared once setup completes).
+commit 50956a5c362703057364800523f80e87dc05d784
+Author: Shanay Soni <shanaysoni12@gmail.com>
 
->
-> TIL about FIXTURE_TEARDOWN_PARENT!
->
-> The motivation for this entire series was [1]. The test injects memory
-> failures to test the memory failure path, and we need to teardown so
-> that the test host doesn't keep thinking that there's a memory failure.
->
-> For that test,
->
->   * FIXTURE_SETUP creates KVM and guest_memfd
->   * Test injects memory failure
->   * FIXTURE_TEARDOWN cleans up KVM and guest_memfd and removes injected
->     memory failure
->
-> FIXTURE_TEARDOWN_PARENT() would work, mostly, for [1].
+KVM: x86/mmu: Don't prefetch gPTEs that would create RWX=3D0 shadow EPT SPT=
+Es
 
-I think FIXTURE_TEARDOWN_PARENT() is actually a better fit for [1] than
-in-child teardown. With FIXTURE_TEARDOWN_PARENT(), self is MAP_SHARED,
-so the child can record poisoned_pfn and the parent can unpoison it
-after the child has exited (and the VM and guest_memfd are already
-gone). It also handles the child getting killed unexpectedly, e.g.
-SIGBUS, which test_harness_exit() can't help with and seems like a
-real possibility for a memory failure test.
+This commit adds a check in FNAME(prefetch_gpte)() to skip prefetching
+guest PTEs whose combined permissions with shadow_present_mask equal
+SHADOW_NONPRESENT_VALUE, avoiding RWX=3D0 shadow EPT SPTEs.
 
-> Perhaps the second half of this series should have a different focus
-> then. At least for now FIXTURE_TEARDOWN and FIXTURE_TEARDOWN_PARENT are
-> mutually exclusive, so we have to compensate FIXTURE_TEARDOWN_PARENT by
-> manually closing those at the end of every test in the child, or just
-> always rely on process exit to clean it up for us.
->
-> What do you think of always calling FIXTURE_TEARDOWN in the child and
-> then FIXTURE_TEARDOWN_PARENT in the parent (both instead of mutually
-> exclusive)?
+> diff --git a/arch/x86/kvm/mmu/paging_tmpl.h b/arch/x86/kvm/mmu/paging_tmp=
+l.h
+> index 939a10fc11107..794d5b38668fd 100644
+> --- a/arch/x86/kvm/mmu/paging_tmpl.h
+> +++ b/arch/x86/kvm/mmu/paging_tmpl.h
+> @@ -592,6 +592,16 @@ FNAME(prefetch_gpte)(struct kvm_vcpu *vcpu, struct k=
+vm_mmu_page *sp,
+>  	pte_access =3D sp->role.access & FNAME(gpte_access)(gpte);
+>  	FNAME(protect_clean_gpte)(vcpu->arch.mmu->w, &pte_access, gpte);
+> =20
+> +	/*
+> +	 * Don't prefetch the gPTE if the combined protections yield RWX=3D0, e=
+.g.
+> +	 * an execute-only EPT leaf under a read-only non-leaf entry.  With EPT
+> +	 * execute-only support, such an SPTE would be shadow-present but not
+> +	 * present from the CPU's perspective.  FNAME(sync_spte) drops SPTEs for
+> +	 * the same reason; treat the gPTE like any other unusable gPTE.
+> +	 */
+> +	if ((pte_access | shadow_present_mask) =3D=3D SHADOW_NONPRESENT_VALUE)
+> +		return false;
+> +
+>  	return kvm_mmu_prefetch_sptes(vcpu, gfn, spte, 1, pte_access);
+>  }
 
-Relying on process exit seems fine to me. The close() and kvm_vm_free()
-in that teardown are not necessary since the kernel does that when the
-child exits.
+[Severity: Low]
+Does this check always evaluate to false on CONFIG_X86_32 with EPT
+enabled?
 
-So running both teardowns doesn't seem necessary right now. But what
-about making FIXTURE_TEARDOWN_PARENT() run unconditionally, i.e.  also
-on FIXTURE_SETUP() failure and on timeout? Then the rule would be
-simple: host-wide state gets cleaned up in FIXTURE_TEARDOWN_PARENT(),
-and it always runs, no matter how the child died. The parent is
-single-threaded and the child is dead by then, so there are no threading
-hazards, and library asserts can keep calling exit().
+kvm_mmu_set_ept_masks() sets shadow_present_mask to
+VMX_EPT_SUPPRESS_VE_BIT (bit 63), whereas SHADOW_NONPRESENT_VALUE is
+0ULL on !CONFIG_X86_64.
 
-Since self starts out zeroed, parent teardown can check how far setup
-got (e.g. if (self->poisoned_pfn)). Existing FIXTURE_TEARDOWN_PARENT()
-users (landlock, exec, mm) would need to be audited for assumptions that
-setup completed though. And for timeouts the harness would need to kill
-only the grandchild's process group and then let the middle process run
-the teardown (probably with its own timeout).
+As a result, (pte_access | shadow_present_mask) never equals
+SHADOW_NONPRESENT_VALUE on 32-bit hosts, so KVM still prefetches RWX=3D0
+EPT entries, installs hardware-nonpresent SPTEs, and unnecessarily
+dirties host pages via kvm_release_page_dirty().
 
->
-> We can't always do FIXTURE_SETUP in the parent since stuff like KVM
-> tests would break, the kvm created in the parent can't be used from the
-> child.
->
-> nfsd tests starts some listeners in FIXTURE_SETUP, which won't be
-> terminated on test failure. Chuck requested a cleanup on Jeff's patch in
-> [2]. We would want some kind of cleanup from the child (which started
-> the listener) on test failure. Or we could have a new
-> FIXTURE_SETUP_PARENT that starts the listener and
-> FIXTURE_TEARDOWN_PARENT has access to that fd to stop the listener?
->
-> Let me know if you still see value in patches 0-3 independently of the
-> later 5 patches. Thanks!
+[Severity: Low]
+Can an ignored EPT bit 10 bypass this check when Mode-Based Execute
+Control (MBEC) is disabled?
 
-I don't have a strong opinion on making _metadata global.
+FNAME(gpte_access)() maps VMX_EPT_USER_EXECUTABLE_MASK (bit 10) to
+ACC_USER_EXEC_MASK even when MBEC is off and hardware ignores bit 10,
+unlike FNAME(is_present_gpte)().
 
->
-> [1] https://lore.kernel.org/all/20260602-memory-failure-mf-delayed-fix-v4=
--6-a5bc7db5a9b2@google.com/
-> [2] https://lore.kernel.org/all/59d69859-6a41-40e6-957c-23159313956f@app.=
-fastmail.com/
+If L1 sets bit 10 on both a read-only non-leaf EPTE and a neighboring
+execute-only leaf EPTE without MBEC, pte_access evaluates to
+ACC_USER_EXEC_MASK.  This bypasses the guard, so KVM still installs a
+hardware RWX=3D0 shadow SPTE and dirties the host page.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-c1-rwx0-pr=
+efetch-v1-1-b52fdaeda8c5@gmail.com?part=3D1
