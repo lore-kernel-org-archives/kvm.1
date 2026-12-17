@@ -1,74 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515442;
-	b=RWRskKr1U9pBuxPRejQsR140qxoLfLnbpMCqVoN79T68LjiUb+Nl463ARIGG8guFLdmO
-	 J4WQp0PPlfk7gf/dWOJir9sYAVKlD22Y8t621EPFdl186jFmH6bS08YscKO+V1rgtvNF5
-	 G4bVcLXpTg/D5xBeubd89hODMymOUxDklkbk2gCnnVBnXNHt6oaQ5udCo2fK3ISqIDbWT
-	 hhqIeZWxdXzmFhyuRUeaaVrTIYXqjcd6iymlmYS+nZZUa5lzd4zqKfYKLs1BdZiDQ1q+3
-	 QX4ytXOm+dCsRLBTr/goTsnDr3sQotWnpboJOYcyZ+NcCtRCuxl4b6aGp1k9fOpBsuQ==
+	t=1797516021;
+	b=NztxDqu2Vh3eSq2F5WlYI172G2TEtffdVm2Xm7wo/k5qo24/OsbClkjaxT2WxE2Xq3wz
+	 h8QHUYECnsNqZjQQQExS2DHgvlu1DfAl2ZQnyKyO3EusPdiZiHsdt/b2n7QCS4bCe4unS
+	 IwMEiOfWMeDVx2c16RbJ0CeL3pl9zDNV3YK2AZTF4rXhiRL1hTTe4FIK+5fRhegjwCyhV
+	 i7zVI2ek2s/aw1/2WLwJ2C8yoa+2N3jc78TrIGUNuqLZF3HVsIZEpnM+kUtdyz4i/uBo5
+	 s5QwLyoFUWZpbWGLzULZ9l5DwAAt0lcV7zOoUQmp2TtIrl38ACM+GPk0hZpoAgCuxOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515442;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=RfzgpBnWRTTdGDX4zTXgHZS3KxhGwmPX/Q4qWtX6evs=;
-	b=d2OEP8LBJ3quRj0wI4dT4XDxL08C5cbhxax3oSJuT0hDEmJD7KcF/BiZEVl5y2SZ5MVa
-	 nWi53stJmFZ1a0YpO/Vtz7L+LSbnMClcstssSEu9pGH5TFDVuZjUKH8RjoChRR7hwjVZP
-	 rH1aYruHvv9u1cTFTuFKk60LsmRXY+dWRaFdIEiLg+Z4YBQXeVsfqxOI/dmMVB1qlz1+v
-	 sFXHeNxp0LagUGjW2zppmAedxidzC/pGqGqElkf1M4oN9bONLt7Vzh4gDmdeXNSqQa8wl
-	 FgAsTihkOuKqdTlvCBJKChPF5SyFzS+l0XRo89c4VsvveY0EUJeo1mvLNOQdzf6c3ZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516021;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=a1SY4IXpTBezp9Fsh79Omq3P10l62Y038tXFOpZ2rJQ=;
+	b=Ie8biqkgRv5R7fJ2mgAumpK4+S3VKvGgrjdUyYUFkdb4rKv/+QmT8JBya1J5YSiDKIUC
+	 rD3mI+236mWQjQqP126X3slIHs0q+1L6E6U335/vNM45TEkGdofwnrZmitPlkVH4df/nV
+	 iBK+3o1ga6PkbhOjPzxYoI+VIlMz7uVumbIUDKiTEE8wG9uO952/qyMTj4koKtW8Olg2h
+	 8OWdnWx7deYxd8Hk4rD27DLymR3fVWL1ym9+fYSbcjfIPwYvcmH/sJO+YLBmMDqe9OOiK
+	 Ofl1tXzlEx4EZ5sexl+Vf1GPT34MyIRXLVBRaLMUenez/UFTvRSPFUEf7cdYpQUdMtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nhPFQVk0;
-	arc=none smtp.remote-ip=209.85.214.200
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EEA606A323
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 13:50:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33EEA606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=W5JoHN2I;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C4AB606A323;
+	Thu, 17 Dec 2026 14:00:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C4AB606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nhPFQVk0
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0329e57eeso7919335ad.3
-        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 05:50:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797515441; x=1798120241; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RfzgpBnWRTTdGDX4zTXgHZS3KxhGwmPX/Q4qWtX6evs=;
-        b=nhPFQVk0wCJBPNHUbKkV8DIkUSnsfbEFqOcgyVXSAlQqJmDYfVRwaCrPStLA/tezOe
-         gE0Xu2AR78OnMIBweGB+oRd+bYtacL8ZtzUVmD2VfRp34sKUzJYyk2qx2BoKmP8SZ8bN
-         kEGIU7S7wPbBcVc2mIW4hf0tYAEShTyZ64YcqyMwd4NARQQ9dGkn6X2KBorACwFjCWXM
-         uwEdQzTULPAlvhSfET1qyb3uFI4Z/T7Jep7OnquuowVHsQBcIg4raSF9k4sipvN0UXZE
-         loBoRssOqVHj/iUHzp7v9Qy6TtxATF22BCOazISR6sykaWXooT+iUbTPXNdV9bEryzwA
-         yErQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797515441; x=1798120241;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RfzgpBnWRTTdGDX4zTXgHZS3KxhGwmPX/Q4qWtX6evs=;
-        b=wf1367nu/4NgCZUf3En8LQ4GI8EJMtq8cFJJgakZtuVBrpglpcUr3PZc5dVJIDsWpX
-         MYpW2hvIwMWfQod+fQde9v7bDpupKWPPVRcwkL2+h0JVye9KwfAxxzULX1dnplMg4XTH
-         LzJLGUMlYK/C6IrAqZ4zGvXQ107wegydGYVbxth1L6vdTirPiz+RZj8LfyUMcNn/20Nz
-         ViopNmlJIWVD5Ei+rZilDbZSIkon1jsnzWZ+VCZImo6cL+1vxgL/NIVtd8G3kvfQOEQx
-         U9w88j+S6b1eugDbEbwn/q+RCh2BAqUXrwSAm0OMonaqyZQN8c5fTJOHWMhSelyiypsZ
-         aM/Q==
-X-Forwarded-Encrypted: i=1; AL+hErHTPrBraUtSwMZSBxqkG4LEgsOwP/Y4uaCQFW7+NOFrdFUMMeYbEOAHMlEOzUwtzAKMZCE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFu8ic8BwcJVGlZzJn4l/036aLpnjdwH2i6gh0dVE1kXDlyVFJY
-	9ccZ9ebg7vT8LZa96niEBXxEsbTNLMZMn6eIMdU5TJdRtmWPFR7OoHdCj8BGs8TRd4jRrRy1kYC
-	7FcLaNw==
-X-Received: from plkk15.prod.google.com ([2002:a17:902:c40f:b0:2f0:447c:4e71])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:41c8:b0:2e4:adb3:c776
- with SMTP id d9443c01a7336-2f548a2ed5fmr20286375ad.24.1797515441181; Thu, 17
- Dec 2026 05:50:41 -0800 (PST)
-Date: Thu, 17 Dec 2026 05:50:40 -0800
-In-Reply-To: <010001a283b287df-b04c5967-53ba-4686-bcdd-3527f03a8ff0-000000@email.amazonses.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=W5JoHN2I
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EE71A143D;
+	Thu, 17 Dec 2026 06:00:16 -0800 (PST)
+Received: from [10.57.34.6] (unknown [10.57.34.6])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DCB393F632;
+	Thu, 17 Dec 2026 06:00:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797516019; bh=Q2sBU2w0RLkZPqU+hocAWyNJj0PmCSjIES+dWDrlKkU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=W5JoHN2IcpUCACJW9QdRDRqAeu6OYjGuUFMjCSc4sNuglFP9TbICBE5/cnEIuxXq/
+	 ZjOZyUPDBydnniJWVbdHEWFUtXJbDw0kFFSCqyg1/CYC8KQfx5/VB94JtsoWprxy8u
+	 AdkrSMd6en6TZIFPNAjXzSZma2YIG86+d8xynddw=
+Message-ID: <a621e01b-829b-4f29-b2cf-6b213dfdf1f9@arm.com>
+Date: Thu, 17 Dec 2026 14:00:14 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -77,40 +52,60 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217-kvm-msr-filter-fastpath-v1-0-0b71a18a249b@ahmedabdelfattah.dev>
- <20261217-kvm-msr-filter-fastpath-v1-1-0b71a18a249b@ahmedabdelfattah.dev>
- <sashiko-outbox-275085@kernel.org> <010001a283b287df-b04c5967-53ba-4686-bcdd-3527f03a8ff0-000000@email.amazonses.com>
-Message-ID: <ayPosHeWqK0erOzy@seanjc-mac.roam.internal>
-Subject: Re: [PATCH 1/2] KVM: x86: Apply the userspace MSR filter in the WRMSR fastpath
-From: Sean Christopherson <seanjc@google.com>
-To: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-Cc: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 06/12] KVM: arm64: CCA: Add Realm RTT mapping and
+ invalidation helpers
+Content-Language: en-GB
+To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-7-steven.price@arm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261216161749.161009-7-steven.price@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026, Ahmed Abdelfattah wrote:
-> On Thu, Dec 17, 2026 at 10:53:05AM +0000, sashiko-bot@kernel.org wrote:
-> > In addition, every non-fastpath, non-x2APIC WRMSR exit hits the default
-> > case and returns EXIT_FASTPATH_NONE, where kvm_emulate_msr_write() calls
-> > kvm_msr_allowed() a second time.
+On 16/12/2026 16:17, Steven Price wrote:
+> Add the RMI RTT creation and unmap helpers needed by CCA Realm stage-2
+> memory operations. REC exit handling and guest requested RIPAS changes
+> follow in the vCPU series.
 > 
-> Right, that second lookup is pointless.  x2APIC MSRs bypass the filter
-> anyway, so the check only matters for MSR_IA32_TSC_DEADLINE.  I'll move
-> it into that case in v2.
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 > 
-> > Moving the check into the MSR_IA32_TSC_DEADLINE case avoids the duplicate
-> > lookup on non-fastpath exits, and caching whether writes to that MSR are
-> > allowed in kvm_vm_ioctl_set_msr_filter() (which already synchronizes SRCU
-> > and kicks vCPUs) would keep SRCU out of the fastpath altogether.
-> 
-> I'd rather not add cached filter state for this.  What's left is one
-> SRCU read-side section per TSC deadline write handled in the fastpath,
-> which is small next to the VM-Exit itself, and every WRMSR that goes
-> through the full path already pays the same.  Happy to do it if the
-> maintainers prefer, though.
-> 
-> I'll wait a few days for other comments before sending v2.
 
-I think I'd prefer to retroactively disallow intercepting MSR_IA32_TSC_DEADLINE
-when TSC_DEADLINE is advertise to the guest and the local APIC is in-kernel.
-I don't even know if I'd bother with a code change, just update the docs.
+...
+
+> +void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
+> +				  unsigned long size, bool may_block,
+> +				  enum kvm_gfn_range_filter attr_filter)
+> +{
+> +	/*
+> +	 * MMU notifier callbacks only invalidate shared mappings, which can
+> +	 * fall back to unmapping a larger block if an atomic split fails.
+
+super minor nit: With this patch from Alexandru[0] (queued for v7.5),
+guest_memfd doesn't invoke MMU notifier callbacks. We still will get the 
+invalidate callbacks for conversions.
+
+[0] 
+https://lore.kernel.org/all/20260903160623.315525-1-alexandru.elisei@arm.com/
+
+
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
