@@ -1,51 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507567;
-	b=1B2ZVEGFoZ0jxkZcdHLwO+xIa1phhQvv5oVE787WBGpTIxbo0k+G6UfgtnNR392OnfAR
-	 rw2uJbnZg1vGSEogo70OJwmrzai4Ys7ecxMlBUDeBERUeuUjxNRZ3hBfEX3fJQxwF0plB
-	 ufOVQSujTwVV9rU0l3r8/tAkoOU0AjsyMSrzvnMlhonFVnvLX3cly8uTYZW9z7JEVSa13
-	 tm2VRkjjwFhrXK265CkYFOj+YZ7p/IIzCgOfB7nJdLTyXp8C/ZMwYNYDzd0c/Ipi8vWgX
-	 Hb5igUR7p1niDBwhvkun1Js5yEc6s7vWktdm7/moyT4wTt1JWAM2LY2CuaF7A/5dLlw==
+	t=1797508339;
+	b=Pi5D8/ExFmOn5RGm5YiKbqpv+EFD8h7+0E+YJ8XXiOB2dpG5hmhRJw+oMzHkR5UQouig
+	 wJasUxtuNWUt10fxcn1LThm681VgOa8jkEPpYgNC2tFVlXjXXSqRjfNzWHDcqb9mcZxkD
+	 fVRx0KFJf9EnaG5gEYXasDGeL+wZh9bI1xhPYyopcLoULkfaOnH8Eda73+4dtoLR2cXxs
+	 GsrwFGRQHjZEHxxBdEnVT8GWBsLfEzcIx4k0VKi7amleAkQbuu+C/GOBHBKgRqaRgRc0A
+	 vvGcLz3URVXK7CmdzHH8gwRZ6FnU0KNz9FFKl14q4FkZSDWyw8LTtHmV/WRrx4mESXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507567;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=CSHbdk3opg4guaqJ13b+nbOR2MJlsob7EUwT2i0Q8kI=;
-	b=wJpRiAhrW7ZtL5qoLxrPndIwanP5Wm0FbJ5sOY/pZlt6XiZL7uaqogZTtd8zJ1Bpdr3o
-	 QHMqh4rqJ23GWIgX2deysPjuU4nV2WbufbFwzpJiF41wS+LXXKouJ+JufH8XJpukXCPuq
-	 qxiSEs8MXWBdjs4XkdzEGiUYFzN5ql9T81Fdi65/GnwIJtj//M44Bc8tpHZXS0t8PIP+W
-	 wjLmELs5od2LiBBhHSTEFY/5RhaohrgUlbRlXzjke7fM2FmOlplvKMgjEP7pIq7uMatTT
-	 1YlnPV+DBAqHNX8+Lesv/2uXbdpn7oj+CuRett+sKVMPZy7rhuGqfgjN7x6PkRtAuAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508339;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7Z0xaBQ9fZ2lG7Imio8lIIWj0QAzPrdKz1jn86vpZ6Q=;
+	b=fawC+VORn7wLVhjopS2gl8Lz300DSibqs20LuJubYXBerDRz1Pxif0zzKgf4tmf68RRk
+	 s4dYMpFaGWWoEKParQ6vRxD9TePWWnEn0SQxTJEqoU2AiYAQthFL9yzR78ccM5HNAhz6p
+	 D+JP9QyblyAiFMiMURhdQnwIPZQLEQkO7KtZRBBc54xNxRFlXlfajOnSmb+QxhiPO4XcY
+	 UiRLW77lvQ5W0DlFNlqNZj8wDfks692O/KkUmRUO7y2fPDd5FvD3q/uWllSjpQOylTIQl
+	 VrozO8aYiP2x1t0RFRiTGtK+16W4dC1honjyrLm8WYtHPYshc3pWfop4ggKlx0cFFTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lfp24sXA;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B6A5606A331
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 11:39:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B6A5606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STCRwa0P;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5676E606A33F;
+	Thu, 17 Dec 2026 11:52:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lfp24sXA
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 30C0619F6;
-	Thu, 17 Dec 2026 03:39:24 -0800 (PST)
-Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 807E43F871;
-	Thu, 17 Dec 2026 03:39:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797507566; bh=YpPoBuSQWkxjRmnXOdKmreGv6vV3gbSfJuQt0mGQVwg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=lfp24sXAvXy0vC5E7wacxGMKlwIZM2VZdMrN9EzgUvWkX6bMEplEm3D6s/eaX0RNk
-	 rDG11r47l+H8LQt5pGsoGBI3D74NmmPlgLtb5D4GVSnfgKwGk2REkJHUe8ef2dQmVf
-	 BDuJ64v9yIxOczniX1JhrEkhbatxyb7n6dzMkjCw=
-From: Sascha Bischoff <sascha.bischoff@arm.com>
-Date: Thu, 17 Dec 2026 11:38:37 +0000
-Subject: [PATCH 10/10] KVM: selftests: Check irqfd resampling capability on
- VGICv5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STCRwa0P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03FB31F00936;
+	Thu, 17 Dec 2026 11:52:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797508339;
+	bh=7Z0xaBQ9fZ2lG7Imio8lIIWj0QAzPrdKz1jn86vpZ6Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=STCRwa0Pv5Ht2QBri4yxgI4eVbthau6mn3jZ1Giob+Jnhqdu9u2DMxIx8WxI/1Sr6
+	 GslQlUurEupbLd2pnLV5TpcAkvrDPOufPW5+r97PhQaANXKbo+mTMzwlgOw4lMwnKA
+	 jVmQDyDjVfVurMUH1Ac/xGnAaqshlL5Dfd4T+CFmL+HikgvQBwS+om6YhrZkXZiIIl
+	 3zMdFEdCtT0+oUrp9x1Z9VQMwlnudaGU2qndoROlZ/j2C4ZGcJhbPLwpPjVliVexuo
+	 NpGlYlrF9ja3Ej4j5GexKm0WPe1X8lXBFzRr2b5oE8GZBjkSzehOBj4YD8BV2hXClr
+	 yIm3zDYtML9Xg==
+Message-ID: <sashiko-outbox-275166@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
+ unsupported
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sascha Bischoff" <sascha.bischoff@arm.com>
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, "Oliver Upton" <oupton@kernel.org>, "Marc
+ Zyngier" <maz@kernel.org>
+In-Reply-To: <20261217-kvm-vgicv5-fixes-v1-9-4e187e919e8f@arm.com>
+References: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
+ <20261217-kvm-vgicv5-fixes-v1-9-4e187e919e8f@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -55,81 +62,101 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-kvm-vgicv5-fixes-v1-10-4e187e919e8f@arm.com>
-References: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
-In-Reply-To: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, kvmarm@lists.linux.dev, 
- kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Sascha Bischoff <sascha.bischoff@arm.com>
-X-Mailer: b4 0.15.2
+Date: Thu, 17 Dec 2026 11:52:18 +0000
 
-Userspace can use the VM's KVM_CAP_IRQFD_RESAMPLE result as soon
-as it creates a VGICv5. If KVM only changes the result during VGIC
-initialisation, userspace can still select a resampling path that
-won't work for that VM.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] KVM: arm64: KVM_IRQFD still allows KVM_IRQFD_FLAG_RESAMPLE on
+  VGICv5 VMs
+- [Medium] KVM: arm64: KVM_CAP_IRQFD_RESAMPLE advertised on GICv5-only
+  and no-VGIC hosts
+- [Low] KVM: arm64: data race on no_irqfd_resample in
+  kvm_vm_ioctl_check_extension()
+--
 
-Query the VM before and immediately after KVM_CREATE_DEVICE to
-check that support disappears at creation. Check the system query
-and the ordinary irqfd capability as controls. Initialise the
-VGICv5 before assigning and deassigning a plain irqfd, since
-assignment requires an initialised interrupt controller.
+commit d36217b4fefaa911db8d7b06c9412f9bbce8936f
+Author: Sascha Bischoff <sascha.bischoff@arm.com>
 
-Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
----
- tools/testing/selftests/kvm/arm64/vgic_v5.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+KVM: arm64: vgic-v5: Report irqfd resampling as unsupported
 
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_v5.c b/tools/testing/selftests/kvm/arm64/vgic_v5.c
-index 46af291b231c5..0e40b4661fb29 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_v5.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_v5.c
-@@ -2071,11 +2071,39 @@ static void test_vgic_v3_its_with_vgic_v5(void)
- 	kvm_vm_free(vm);
- }
- 
-+static void test_vgic_v5_irqfd_resample_cap(void)
-+{
-+	struct kvm_vm *vm = __vm_create(VM_SHAPE_DEFAULT, 1, 0);
-+	int gic_fd, eventfd;
-+
-+	TEST_ASSERT_EQ(vm_check_cap(vm, KVM_CAP_IRQFD_RESAMPLE), 1);
-+	gic_fd = kvm_create_device(vm, KVM_DEV_TYPE_ARM_VGIC_V5);
-+
-+	/* The capability changes as soon as userspace creates a VGICv5. */
-+	TEST_ASSERT_EQ(vm_check_cap(vm, KVM_CAP_IRQFD_RESAMPLE), 0);
-+	TEST_ASSERT_EQ(kvm_check_cap(KVM_CAP_IRQFD_RESAMPLE), 1);
-+	TEST_ASSERT_EQ(vm_check_cap(vm, KVM_CAP_IRQFD), 1);
-+
-+	vm_vcpu_add(vm, 0, NULL);
-+	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_CTRL,
-+			    KVM_DEV_ARM_VGIC_CTRL_INIT, NULL);
-+
-+	eventfd = kvm_new_eventfd();
-+	kvm_irqfd(vm, 0, eventfd, 0);
-+	kvm_irqfd(vm, 0, eventfd, KVM_IRQFD_FLAG_DEASSIGN);
-+	close(eventfd);
-+	close(gic_fd);
-+	kvm_vm_free(vm);
-+}
-+
- void run_tests(u32 gic_dev_type)
- {
- 	pr_info("Test VGICv5 and GICv3 ITS model mismatch\n");
- 	test_vgic_v3_its_with_vgic_v5();
- 
-+	pr_info("Test VGICv5 irqfd resampling capability\n");
-+	test_vgic_v5_irqfd_resample_cap();
-+
- 	pr_info("Test VGICv5 address attrs\n");
- 	test_vgic_v5_addr_attrs();
- 
+This commit adds a no_irqfd_resample flag to struct vgic_dist, sets it
+during VGICv5 creation, and uses it to report KVM_CAP_IRQFD_RESAMPLE as
+unsupported on VGICv5 VMs.
 
--- 
-2.34.1
+> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+> index 6db64bf201feb..5aee0280561a1 100644
+> --- a/arch/arm64/kvm/arm.c
+> +++ b/arch/arm64/kvm/arm.c
+> @@ -410,6 +410,9 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, lon=
+g ext)
+>  	case KVM_CAP_IRQCHIP:
+>  		r =3D vgic_present;
+>  		break;
+> +	case KVM_CAP_IRQFD_RESAMPLE:
+> +		r =3D !kvm || !kvm->arch.vgic.no_irqfd_resample;
+> +		break;
 
+[Severity: Medium]
+Should arm64 also override kvm_arch_irqfd_allowed() to reject
+KVM_IRQFD_FLAG_RESAMPLE when kvm->arch.vgic.no_irqfd_resample is set?
+
+Without an arm64 override, kvm_irqfd_assign() falls back to the weak
+default in virt/kvm/eventfd.c and still accepts KVM_IRQFD_FLAG_RESAMPLE on
+a VGICv5 VM when userspace probes KVM_IRQFD directly.
+
+Because VGICv5 never calls kvm_notify_acked_irq(), a level-triggered SPI
+asserted through that irqfd stays permanently asserted and resamplefd is
+never signaled.
+
+[Severity: Medium]
+Can this still advertise KVM_CAP_IRQFD_RESAMPLE on a GICv5-only host or a
+host without an in-kernel VGIC?
+
+When userspace queries /dev/kvm (kvm =3D=3D NULL) or queries a VM fd before
+KVM_CREATE_DEVICE, this returns 1 even if vgic_present is false or
+vgic_v5_probe() only registered KVM_DEV_TYPE_ARM_VGIC_V5 because
+ARM64_HAS_GICV5_LEGACY is absent.
+
+Userspace then assumes irqfd resampling is available even though no VM on
+the host can support it.  Gating this on vgic_present &&
+(kvm_vgic_global_state.type =3D=3D VGIC_V2 || vgic_host_has_gicv3()) in
+addition to the per-VM check would report 0 on those hosts.
+
+[ ... ]
+
+> diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-i=
+nit.c
+> index 7050e274b7420..0ae1ed7cd210f 100644
+> --- a/arch/arm64/kvm/vgic/vgic-init.c
+> +++ b/arch/arm64/kvm/vgic/vgic-init.c
+> @@ -217,6 +217,9 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
+>  		 * time they will be correct.
+>  		 */
+>  		kvm_timer_init_vm(kvm);
+> +
+> +		/* VGICv5 doesn't notify KVM when an interrupt is deactivated. */
+> +		kvm->arch.vgic.no_irqfd_resample =3D true;
+>  	}
+
+[Severity: Low]
+Is there a data race between this plain write to
+kvm->arch.vgic.no_irqfd_resample and the lockless read in
+kvm_vm_ioctl_check_extension()?
+
+CPU0                                 CPU1
+KVM_CREATE_DEVICE                    KVM_CHECK_EXTENSION
+  ...                                  kvm_vm_ioctl_check_extension()
+  kvm_vgic_create()
+    no_irqfd_resample =3D true             !kvm->arch.vgic.no_irqfd_resample
+                                           <-- data race (no locks held)
+
+kvm_vgic_create() runs under kvm->lock and kvm->arch.config_lock, while
+kvm_vm_ioctl() dispatches KVM_CHECK_EXTENSION with no locks held, so
+concurrent calls on the same VM fd trigger a KCSAN data race.
+
+Pairing WRITE_ONCE() here with READ_ONCE() in
+kvm_vm_ioctl_check_extension() eliminates the race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-kvm-vgicv5=
+-fixes-v1-0-4e187e919e8f@arm.com?part=3D9
