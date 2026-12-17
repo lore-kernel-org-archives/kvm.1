@@ -1,72 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538066;
-	b=zTvQPSTyiYgmrPDvid/ho/eIEVDQL4a9BzWLKdRmgGJyhZtWa+u1e6pgsJz82seRmfeW
-	 JhgjSH+zE09IZLEFSbKlDbFjy6rLWYTvG7axLg7dO5Ydb1OmPY/vcGWU7X3OILekJYGEo
-	 99AMBss033WhqcLsAkvGvF9sK232xGpfoyUr4TPMEEn8ai5wnq1mY8GWQmWoEKLWevcdN
-	 kc77Ac4lZ8jO3zm6Q3MHUWd+kiLY6wK3HgOj5f8Kht6hCgF4MLOIrGOCyNvdAzbVfh83q
-	 2+WVfqMWBHvzMczW2ItsPvVC4V/pGKg+jhbTmBPrd3mlNDKvQZ1bNt6m1ngitw5WLhQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538066;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9IF8lLtGzFGrsmsff7fha9SCprLngZM1TOzcuK4JaWo=;
-	b=RgWebXb7ukWCw4i5bnFmyzgHhmDSPhWVD50QnXC2bT8E0Am9r4J7ihxH6/WxYMl0lrS5
-	 MtqcRkwzYSEsKhkCP1PJ9Mh/61aQQio+lxc6J1ZE4xwYUFvASAtW6nk9f914m53iZ5/hm
-	 GmsFX2ccuQ6+IDkC2jFhOWTXQ825CtYu61Rh1EO0tWzsQwaoPCJEHmUJAKmIwYM2QaOYT
-	 hS1/wBLzOOPAKfGp3vgoWhrsk3CcuhGlv0W4aerVBuSew8wLm5ZC+AgQE+ow73QHe68/T
-	 1T8ngbU8fuWItNsjApFUuSjdk9OdveMh8sxgNX/4b3ny/JIWNN6HfOyF5J/BPA6p5vA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="j/AlQgRk";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.167.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797538247;
+	b=Vku4YvcWKAABv13wwUBr6cklXxNlLs/rxn8PYRoKbXqzN2/R+6yjg+oKT7HhBxDXsST1
+	 MSMKMFhGlZK3ckYPR+HZPGOluGMk9UCJXo7FobkyiM4yN2+LoZnjHiA4Ss0feFMRBGc+b
+	 upJJq1nuC4VXLUcYM7FRqf8OvU0rOlqzkjf7DOyFlcLfwurLlfofcOpCeKL5mBkDqrkMq
+	 0NDG9qZqFtxLK2ykCk53W69tp16J2cqkuNkBTRdvVVw24dokL2vI0ycdJgrDIRCWzaZ85
+	 Jb0Rzt+8QihS5M+zYBz6W4BAetxlhbwfU9q7dAhbWT2Sd9mAzqpS2ZFzVLlADBZgrOA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538247;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=+Mmb+rOOlvc+3HSiLjhpzT8FH4QF397jIC3plYMA1f4=;
+	b=ZHn3XuG8lnneLdf+6rNw3WZllUf1BJTa7q2WBQpBXrPiaELVBgrEdRPsepOz8qfMPgtN
+	 FZYaF7dnSQyJxl8+V2NbvfUnMkWRUPM51Xn9pLbsoz9Vl7RVBs7o/JR4C0bfXOiIvRIxs
+	 JmRyk104mV9Kz0nSYBFS0DBOwFStjy5NOYx36yXFsWR7tzpBWvu9WRX0brVghVDO9tNlO
+	 e7F8MBkhJdEpIENwhvjfEXLXciktg8tnEkiTykgOe07lIKjbyvj5/d66cfib2FtNkFNIi
+	 9apAXTgxcjDjLSpxxQ9SveE/TqlKrJgilBh3vZUMBnsJJVfnlApkEnN4ZVKePyzoN2A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MGLcPDf+;
+	arc=fail smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26336606A329;
-	Thu, 17 Dec 2026 20:07:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EEFD606A31D
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 20:10:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EEFD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j/AlQgRk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB7331F000DA;
-	Thu, 17 Dec 2026 20:07:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797538065;
-	bh=9IF8lLtGzFGrsmsff7fha9SCprLngZM1TOzcuK4JaWo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j/AlQgRkuXIRqQr2+uIpu8yFQPAPtrR/5yaUwbvkSWJaOqbUbmdGbnXZXUymdI+1t
-	 s4WQLc8IuiosndAuLtRi2ZqsVTazX//U/nGWCDLyOp1fJZPWYkjdezWApSN7p6W02o
-	 2Gz+OpGSsAyM5bDOjzkE149ZpjFJiZKLv6O9+hXtsjB/QNjg0/rXK9oOlMQlv2K3vZ
-	 Lq4FZ47jdMP82l95gJWHuVHBur6LgvpKULdLCOvP30XD1U7+oigLJDxez8eOskTDY1
-	 gYPrUV1khPeoH2EJ1YybE9j0tN/u380CsyFLAQTFhYG9UPWpbZjIai140bzVp5Z199
-	 DjmKBYStj3xKw==
-Message-ID: <sashiko-outbox-276134@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH for 7.6 22/26] mm: skip rmap operations for
- non-rmappable folios/pages
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zi Yan" <ziy@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
- R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
- Hocko" <mhocko@suse.com>, "Johannes Weiner" <hannes@cmpxchg.org>,
- =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Hugh
- Dickins" <hughd@google.com>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
- Salvador" <osalvador@suse.de>, "Alistair Popple" <apopple@nvidia.com>, "Balbir
- Singh" <balbirs@nvidia.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Barry
- Song" <baohua@kernel.org>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Byungchul
- Park" <byungchul@sk.com>, "Dev Jain" <dev.jain@arm.com>, "Gregory Price" <gourry@gourry.net>, "Harry
- Yoo" <harry@kernel.org>, "Jann Horn" <jannh@google.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Kiryl
- Shutsemau" <kas@kernel.org>, "Lance Yang" <lance.yang@linux.dev>, "Matthew
- Brost" <matthew.brost@intel.com>, "Nico Pache" <nico.pache@linux.dev>, "Pedro
- Falcato" <pfalcato@suse.de>, "Rakie Kim" <rakie.kim@sk.com>, "Rik van Riel" <riel@surriel.com>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Usama Arif" <usama.arif@linux.dev>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, kexec@lists.infradead.org, dri-devel@lists.freedesktop.org, kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org, nvdimm@lists.linux.dev, dsterba@suse.cz
-In-Reply-To: <20261216-add_pg_folio-v1-22-ee31b3b253a3@nvidia.com>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <20261216-add_pg_folio-v1-22-ee31b3b253a3@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MGLcPDf+
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c568849c81so248707e87.0
+        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 12:10:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797538245; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L6jjutkHFEYIhJMH5+aZ+eUyUWvg7mGo2WxlYi/LWXMSRpVgbBrDyJBEwawEZhjECZ
+         EIDLM8k+IYfU7a2B+dEb6wk5nsPX8XQQfldzcLgtzBJoFuKf2m0e5Jj39H5VhC1b7eyd
+         QT+PNrVSuZNZMRN8QL/06Klduj8nb+cnvCk5amPrwZlVyAcDHo+NuvEEtYx4fvOy3Hzy
+         Qxt05B8WoajxrZtim1U8ncHDLUdTT7OZNjkjR7fuzwSQAfJh4b2dvadt0TtywOrmWmh8
+         TFnBvlkUEZfLIP9QSLlCakIfADQSeFqHhqSYppy5He34CJ+61po51+QmJNhUc9J+0Mw2
+         Vlng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=+Mmb+rOOlvc+3HSiLjhpzT8FH4QF397jIC3plYMA1f4=;
+        fh=lREKCon0M+dDDn6DAuNj1KIcXWYYTatyh/xvZzeuBFk=;
+        b=rjNAgNpNNtt2G0fePBC2aslqrTzfsyMgibeKBSjjJLryk2YSGiopVggsbtQD4rKn34
+         FtK369WqVU0M13T1agxZ/iolx8Oj/9bEypyZeBW6b5DDpzTvrQ/rwIqX4mgNqPXAPQt9
+         gMd4ohAaCrwieGBMHwtgOVvFd4mHq6d8fnKOo1nRil1FX9xz9D6vxQCJCiAE0o8sJkEk
+         7peXnj5pkQBfMJ31rQKDWkMtfK3LYhUVyh3mi9zjEC6ZMPe/hJB7/EY2cJdquM8dEPwC
+         wnJnj24VEGRBROnxEc6sbF3zaT0xbpREtK0YrokpsJgWereLhQchdhE4BkQo8TGDJvt1
+         jm7A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797538245; x=1798143045; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+Mmb+rOOlvc+3HSiLjhpzT8FH4QF397jIC3plYMA1f4=;
+        b=MGLcPDf+mGYDg6TuvlkGXj3AgOCF2EUlzpYavm9GbwadKzYnsKWu0PEiADJZlxPrh3
+         CdJV3niBg5SWc3bNZsySm31s/rclmmnd7Ce9Ztz3C2vpMhDELpXe8m9FIYvOb9qP2BL2
+         +dPOeWRv+45aB1UxK7IqVgYo6b7KKDxybfuAmWUB93TAj98yrWLH0I+bsjMtltyG0++P
+         RBtkrx6fmmRJ0e699ECc54RC8TfLe2QR10P5s83YCKTRPp29/MKETkH72EqoXvJYnKww
+         23FTw66banQ7TQMmZDrQuWyVy5vQaM6MD0nAjkHI90V3gHBvqPO+r7mmsf0AsPXV7S1I
+         te7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797538245; x=1798143045;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+Mmb+rOOlvc+3HSiLjhpzT8FH4QF397jIC3plYMA1f4=;
+        b=gXDdXup7opIeNjW6CZKOSwTFXYpqrhovmUBzRx8Nk0QD4IuQefC4rUo6Obp3wZxyFN
+         F10suL3/QHOeDFBGsAM3hJvP8HIfHHs4N0VpdQrEZ7xAAxQMRKF2G6hcDFyRPWyOI/OG
+         omALMHZnzYH+oH0EzV++snZ+1yILEuTQvH7ll+yb8Dl+A3j9ScKB4ZNBa4vz+rS6IrUr
+         YZe77LF5w/oBxEfupkRmd5xF/j3FZb3wbWagLhosA6nIgbOfyxyMK7IPe9ofcmYRtBoJ
+         aetY4BnAltRY95BzqEzZ4u5iez70uFFixWrh39uTYWHDkPAklo+hvyeuxnWc8OMJ1lgc
+         GSww==
+X-Gm-Message-State: AB4q+uF8IfRIA6AvuUsPq3vAK9L5JujH1MMWMNrPFwYvd9PHS4YzM5Er
+	5kzW4e1cRWYFyZw0SRynHW7/oXIgV0PZEu8HF45/ekA1RTsp+TXdCFdRxqYFSVerCQn+ehZHUug
+	sI97bzEWM8+a/A0ha0bzsAn8TUpXlJq4=
+X-Gm-Gg: AZFdTZebeZaGHKd7rQxz8SHaKSR+fQVvPWyyUrLwHOic2bOGx1WuiBvs8FzuC42sKii
+	/QxD9sR+2eQZz9QruI2ogGiR2Qx98FpROOTvtfEnXpBEb9Uz3n+Tm5lCQ1FHjwBCm3dPCT7wF7q
+	hQ9pSFh0NrbeDgBK6Qb6JZwGoLFXnFkcv4Z5CohnyNeb4bpTk3KdwK+PXk6WOvEyr/2DLBLRJKt
+	t2f3w+1d9HUsQXyDqE9k76xkzbPTUq/WEiro/p8l27eEekhN/AkzWIQ54RW9vent51jAL5JzzmX
+	oZMe/sKhvo1nFnvrRTEsX2qkT7YmV8TOvAjTqgPxTcVsOfiR75wvvDJTIzTh049+ab8M3jD16q/
+	OVtcOXylt9mnOdU+TcACD0EhmEdKVqyQmm9jp4Oqe3ixfM71DJ8SyOTxcJAJoce0o6Xr2CeWw8f
+	yQurby7WZN+FBHfnlHD6gjmbExpzP3Ua9t6gSTKv8BKN2hrA3xnrRM7nJHk0uLiMDwJAUkdxYJ3
+	qd09DI8ADmJU67XT54r3RQFLGP5F42nALlnHH6ZOT/aG7XldmZQ0mNqSiZCCWnDXYGQViOgpkpX
+	SA==
+X-Received: by 2002:a05:6512:6191:b0:5be:3c86:f24a with SMTP id
+ 2adb3069b0e04-5c55af19dbamr891421e87.53.1797538245261; Thu, 17 Dec 2026
+ 12:10:45 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -76,182 +105,46 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:07:43 +0000
+References: <20261218-c1-rwx0-prefetch-v1-1-b52fdaeda8c5@gmail.com> <sashiko-outbox-276051@kernel.org>
+In-Reply-To: <sashiko-outbox-276051@kernel.org>
+From: Shanay Soni <shanaysoni12@gmail.com>
+Date: Fri, 18 Dec 2026 01:40:26 +0530
+X-Gm-Features: Aa3M54o87lZG2Cw3P22yfrqoWDqaSCXd0egMuo-_7-QXQTYtVlxSimTd_K4tW8k
+Message-ID: <CAGzeZ4agYPm2uZL2EVbZxVUknb4oMn6=MWbHnqXdfxKz7HBVvQ@mail.gmail.com>
+Subject: Re: [PATCH] KVM: x86/mmu: Don't prefetch gPTEs that would create
+ RWX=0 shadow EPT SPTEs
+To: sashiko-reviews@lists.linux.dev, seanjc@google.com, pbonzini@redhat.com
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] mm: zero mapcount breaks folio_maybe_mapped_shared() and
-  traps vDSO in NUMA
-- [Medium] mm: folio_maybe_mapped_shared() returns false for shared
-  non-rmappable folios
-- [Medium] mm: skipping rmap breaks folio_mapped() check in
-  unpoison_memory()
-- [Low] mm: madvise_cold_or_pageout_pte_range() fails to skip
-  non-rmappable folios
-- [Low] mm: zap_present_folio_ptes() sets *force_flush when delay_rmap
-  is false
---
+On Fri, Dec 18, 2026 at 00:57, sashiko-bot@kernel.org wrote:
+> - [Low] KVM: x86/mmu: RWX=0 prefetch check always false on CONFIG_X86_32
+> - [Low] KVM: x86/mmu: ignored EPT bit 10 bypasses RWX=0 prefetch check
+> without MBEC
 
-commit 76053ca8cfb2151023bd5151984f2f6d6dc4872f
-Author: Zi Yan <ziy@nvidia.com>
+Thanks for the review. Both points are correct, but they apply equally
+to the two existing users of the same expression, FNAME(sync_spte)() and
+the WARN in make_spte():
 
-mm: skip rmap operations for non-rmappable folios/pages
+  if ((pte_access | shadow_present_mask) == SHADOW_NONPRESENT_VALUE)
 
-This commit gates rmap add, dup, and remove calls on folio_test_rmappable()
-so non-rmappable user-mapped folios no longer update mapcount, while keeping
-refcount and RSS accounting unchanged.  It also falls back to PTEs in
-do_set_pmd(), skips mlock/munlock for non-rmappable folios, returns false
-from __folio_page_mapped_exclusively(), and updates the mapcount
-documentation.
+This patch deliberately mirrors what sync_spte() already does.
 
-> diff --git a/include/linux/mm.h b/include/linux/mm.h
-> index 33712dfffd373..7149d263f5324 100644
-> --- a/include/linux/mm.h
-> +++ b/include/linux/mm.h
+On 32-bit hosts, SHADOW_NONPRESENT_VALUE is 0 while the EPT
+shadow_present_mask is VMX_EPT_SUPPRESS_VE_BIT, so the comparison can
+never be true. That holds for sync_spte() and the WARN as well.
 
-[ ... ]
+On bit 10, FNAME(gpte_access)() sets ACC_USER_EXEC_MASK from bit 10 even
+when MBEC is disabled. So an R+XU non-leaf entry over an X+XU leaf
+gives pte_access == ACC_USER_EXEC_MASK: the new check is skipped and the
+WARN doesn't fire, but the SPTE is still not present from the CPU's
+perspective.
 
-> @@ -2155,7 +2158,11 @@ static inline int folio_mapcount(const struct foli=
-o *folio)
->   * folio_mapped - Is this folio mapped into userspace?
->   * @folio: The folio.
->   *
-> - * Return: True if any page in this folio is referenced by user page tab=
-les.
-> + * User mappings of non-rmappable folios other than hugetlb folios are n=
-ot
-> + * tracked and this function returns false for them.
-> + *
-> + * Return: True if any page in this folio has a tracked mapping in user =
-page
-> + * tables.
->   */
->  static inline bool folio_mapped(const struct folio *folio)
->  {
+I can send a v2 that adds a helper testing for "no hardware permission
+bits", which takes MBEC into account and doesn't depend on
+SHADOW_NONPRESENT_VALUE, and uses it in prefetch_gpte(), sync_spte() and
+make_spte(). Sean, Paolo, would you prefer that, or keep this patch
+minimal and do the helper as a follow-up?
 
-[Severity: Medium]
-Does returning false from folio_mapped() for non-rmappable folios break
-the guard in mm/memory-failure.c:unpoison_memory()?
-
-When tcp_zerocopy_receive() maps a non-rmappable RX page via
-vm_insert_pages() and frees the skb, the user PTE holds the sole
-remaining reference (folio_ref_count() =3D=3D 1).  If software-simulated
-memory_failure() sets PG_hwpoison and exits because the non-LRU page is
-not HWPoisonHandlable(), a later unpoison_memory() passes the
-folio_ref_count() > 1 check and now bypasses folio_mapped().
-
-unpoison_memory() then clears PG_hwpoison and drops the PTE's last
-reference, freeing the page to the buddy allocator while it is still
-mapped in user page tables.  That leads to a use-after-free and a
-double free when the VMA is unmapped.  Any replacement check in
-unpoison_memory() still needs to allow unpoisoning free buddy pages
-marked PageHWPoisonTakenOff(), which also lack PG_folio.
-
-[ ... ]
-
-> diff --git a/mm/memory.c b/mm/memory.c
-> index 225e0335685e0..e4ee75f6dd5d8 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-
-[ ... ]
-
-> @@ -1761,7 +1763,7 @@ static __always_inline void zap_present_folio_ptes(=
-struct mmu_gather *tlb,
->  		if (pte_dirty(ptent)) {
->  			folio_mark_dirty(folio);
->  			if (tlb_can_delay_rmap()) {
-> -				delay_rmap =3D true;
-> +				delay_rmap =3D folio_test_rmappable(folio);
->  				*force_flush =3D true;
->  			}
->  		}
-
-[Severity: Low]
-Should *force_flush =3D true also be gated on folio_test_rmappable(folio)?
-
-Leaving *force_flush set when delay_rmap is false causes zap_pte_range()
-to run a synchronous tlb_flush_mmu_tlbonly() under ptl, call
-tlb_flush_rmaps() as a no-op, and flush mmu_gather at every PMD boundary
-for dirty non-rmappable mappings.  Checking
-tlb_can_delay_rmap() && folio_test_rmappable(folio) avoids breaking
-mmu_gather batching.
-
-[ ... ]
-
-> @@ -2548,7 +2550,8 @@ static int insert_page_into_pte_locked(struct vm_ar=
-ea_struct *vma, pte_t *pte,
->  			pteval =3D maybe_mkwrite(pte_mkdirty(pteval), vma);
->  		}
->  		inc_mm_counter(vma->vm_mm, mm_counter_file(folio));
-> -		folio_add_file_rmap_pte(folio, page, vma);
-> +		if (folio_test_rmappable(folio))
-> +			folio_add_file_rmap_pte(folio, page, vma);
->  	}
->  	set_pte_at(vma->vm_mm, addr, pte, pteval);
->  	return 0;
-
-[Severity: Medium]
-Does leaving folio_mapcount() at 0 cause folio_maybe_mapped_shared() to
-return false for shared non-rmappable folios, regressing NUMA migration
-syscalls?
-
-vma_migratable() allows mappings created by remap_vmalloc_range() and
-vm_insert_page(), so shared non-rmappable folios reach
-mm/mempolicy.c:migrate_folio_add().  Instead of skipping them as shared,
-migrate_folio_add() now calls folio_isolate_lru(), fails on the non-LRU
-page, and increments nr_failed, causing mbind(MPOL_MF_STRICT |
-MPOL_MF_MOVE) to fail with -EIO and migrate_pages() to report unmigrated
-pages.
-
-In mm/migrate.c:__add_folio_for_migration(), move_pages() without
-MPOL_MF_MOVE_ALL also falls through to folio_isolate_lru() and reports
--EBUSY instead of -EACCES for shared non-rmappable folios including
-[vdso].
-
-[Severity: Low]
-In mm/madvise.c:madvise_cold_or_pageout_pte_range(), does
-folio_maybe_mapped_shared() returning false now send shared
-non-rmappable compound folios into split_folio()?
-
-For a partial-range MADV_COLD or MADV_PAGEOUT on a shared VM_MIXEDMAP
-VMA backed by high-order __GFP_COMP pages (such as an af_packet ring
-buffer), madvise_cold_or_pageout_pte_range() drops ptl and calls
-split_folio() before checking folio_test_lru().  folio_check_splittable()
-rejects the folio with -EBUSY, which falsely increments
-THP_SPLIT_PAGE_FAILED and MTHP_STAT_SPLIT_FAILED in __folio_split().
-
-[ ... ]
-
-> @@ -5932,7 +5942,7 @@ void set_pte_range(struct vm_fault *vmf, struct fol=
-io *folio,
->  			flush_tlb_page(vma, addr);
->  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
->  		folio_add_lru_vma(folio, vma);
-> -	} else {
-> +	} else if (folio_test_rmappable(folio)) {
->  		folio_add_file_rmap_ptes(folio, page, nr, vma);
->  	}
->  	set_ptes(vma->vm_mm, addr, vmf->pte, entry, nr);
-
-[Severity: Medium]
-Can leaving folio_mapcount() at 0 cause automatic NUMA balancing to
-repeatedly trap [vdso] with PROT_NONE faults?
-
-[vdso] is a shared CoW special mapping whose pages from vdso_fault() are
-non-rmappable and pass the VMA filters in task_numa_work().
-mm/mempolicy.c:folio_can_map_prot_numa() previously skipped [vdso] via
-vma_is_cow_mapping(vma) && folio_maybe_mapped_shared(folio), which now
-evaluates to false.
-
-As a result, change_prot_numa() marks [vdso] PTEs PROT_NONE on
-multi-node systems whenever fewer than GUP_PIN_COUNTING_BIAS processes
-map it.  Hot vDSO calls such as clock_gettime() then trap into
-do_numa_page(), fail folio_isolate_lru(), record TNF_MIGRATE_FAIL, and
-keep the VMA marked accessed so subsequent scan cycles re-trap it.
-numa_migrate_check() also loses TNF_SHARED classification for VM_SHARED
-non-rmappable VMAs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_fol=
-io-v1-0-ee31b3b253a3@nvidia.com?part=3D22
+Thanks,
+Shanay
