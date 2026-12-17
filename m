@@ -1,49 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504621;
-	b=SHZWMGj4GIXvW893ew6kx9w6R2GRk8Z3dymW9jdEDfZCLy9qhC1mcOnqinxOZpLvujOX
-	 0/q3dQt/bnavar6Bei3Co7j2+or9PuNGAPn0LYpHlnuKkXxZHOUD+Xa5WQDHb+4NtqGFl
-	 syTYdj8RxD3Gh2MkJZTB9splwHASN7bQS4O6eF7C8g7dwuAFM4B1icFYvo5tAwbNWfNEy
-	 f0TNxVXhfWEfKP+A6ZHvHxj/ict7l0XLPfTYZGzPAq8wUdzfD/1XEOvIPFO0oi7Bkdj0E
-	 ywAP2vE+SrfAhwc/ERxVVxw4zlIy6VbvTEaEC9v+5LCd3yb2jYoY7qD1X+bxkes6hwQ==
+	t=1797504786;
+	b=2/cu4lhyKKP1kxbZLt//v1IPelePo55+t/IrJa2UbDP2MD7/THAKSvkt4eLhOg7mCLxX
+	 ZzEiCeLlFBZJyrqmC1fKOnotiG6UEHTOBKMMa8EinxIQAI5C4jxTt7S/OzW38VTwZoRr5
+	 dc6XbqLjiDFyDfWTBQK3GcVGRQauPIIbhz27xUXyCKdvlr+D8n3hx8od4AWgEKM2FmpbJ
+	 5pRQISz/bcY9Z46c7VB3sA0HPUX3FtW10FSO/rD2UgKcMN6uF/ihrRGUI46epgvM6Uxca
+	 nV7Zoxz2PA94fLYVfo3B9OK0URL35cA899sq4fPNfa5ColxDyrxNqWC2QjpQNgSUSdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504621;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=tPgVAVG4tUVOL1R4ihKDDdr4aDvyObTA6Pax0yNc16Y=;
-	b=4Si8r6P6RfSWYIsV7N/F2Mlgb34jk/fqXgIrzES/jSd5g0gzrdNYZcKE/bnat1rI9DO5
-	 ae+YjfBfHvDeYtcMqgkF+R0ZxPQq9Mx2a90foU70dQ1P5Wz/gH6wYOJJ0W3VHzF2pAt8s
-	 4b72DxtlaUCtqGU/6HVDathMbJR5Sb6Cy2qu4uTloZhyKJ+MHQslxc3dZe9+A/C7+y6Ha
-	 xpIM5sZ/24bJzdXpsy7vKLWDJZ+IbTdLqm/Q2bvlpL+QbripbS+TfCC6vqhYMQTrKQa5N
-	 rXPPO6d9cvMpLe+n3TmDezdjSsPcSA3O6KS+DOkB7QBU0oBO+XYt7DaUFCtqXtX/eug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504786;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=tClyS+E2t8+i5U6dmaXOh1+KM524u/olIE/xEgy7oNw=;
+	b=X7EDcFcaunSCNsqEV347PPxq415n5jebfiCjnc2aEPvpJ7RPR5DgGdOUvL/MpnHCkoJa
+	 rcKO5hXNBgQFfYPL2LaeUJoTym8D8658T2WY811yabF5+X4eaHIW4l8WNiOaq1EDeVJuq
+	 SVtRe0DEcO497qy3iXHVQb/G7YpJObn7FYnsqpD9ZsTIaHAL/xrnfRajxSeMQD4qSOI8r
+	 XMTe75PX+c3LSiKg3syHayscd49TZXxP2FbpwlZ7XpMnBYq3uRmqvfMo/sv9XcnolW+1+
+	 m8NcAmI3bwfu814qIvslQUMwnQMn0366UxFyAhNo4YHVg8kOqUlUrQs4wjWJ3xh4hUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZD3cjA+z;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D8528606A31D;
-	Thu, 17 Dec 2026 10:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8528606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYx0OdG7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE33606A32C
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 10:53:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZD3cjA+z
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 670DE1476;
-	Thu, 17 Dec 2026 02:50:17 -0800 (PST)
-Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8796E3F628;
-	Thu, 17 Dec 2026 02:50:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797504620; bh=VmcwisQULRxHj0BEd9eO9EBh9fVfuHTEBAefw5Jf8G4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ZD3cjA+zUU4y54kANldM8AVnnRcVLDsQzny6nL2G7mBM1io1Maoma7Vds41VEPy4v
-	 pGcng6Ijqw6frs3pH2SIYFIfP7gsvlYRlMFV3dw0oQETetOoYrZ3RC9/X0mO4HPCmn
-	 QLzgSfZoqb4YYv8mYwJn+YpC6YBIPWEAUuisAZdY=
-Message-ID: <9d06e764-d0ba-44d6-b6c9-c492dbf2a467@arm.com>
-Date: Thu, 17 Dec 2026 10:50:12 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gYx0OdG7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 409D51F01573;
+	Thu, 17 Dec 2026 10:53:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797504786;
+	bh=tClyS+E2t8+i5U6dmaXOh1+KM524u/olIE/xEgy7oNw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gYx0OdG7pa4Hyh8vZX6qwmGliE89zM4fATS7KFszJCicREXCBWVd5SQL2BjBbVnLV
+	 aj83qb0eoUzy4zFMzw3QzwsVGUin8EnLl172B7XDPMKEabn657mJWknaLAt/ikI6Y9
+	 imv3o20GDOPG89Ol3XD4f24MHkj4+V3a/te+UWZXJw/t6BCn+4BPWgZMjAfB6OBlCY
+	 r7rDByNOFJNBqjKo6fVe6/rgB7YVQKmBarML3ugxLKIfDrfexq3ZET+Ndsh2At20SL
+	 28iPIV7C1g26bjljpwWwMpu1IU1pqjlT2PexrJDabea1a1VBj3oLb4aI7fu04NStxe
+	 FDzRK6FWt1nUg==
+Message-ID: <sashiko-outbox-275085@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] KVM: x86: Apply the userspace MSR filter in the
+ WRMSR fastpath
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ahmed Abdelfattah" <me@ahmedabdelfattah.dev>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261217-kvm-msr-filter-fastpath-v1-1-0b71a18a249b@ahmedabdelfattah.dev>
+References: <20261217-kvm-msr-filter-fastpath-v1-0-0b71a18a249b@ahmedabdelfattah.dev>
+ <20261217-kvm-msr-filter-fastpath-v1-1-0b71a18a249b@ahmedabdelfattah.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,68 +61,57 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 00/12] KVM: arm64: CCA: Prepare Realm memory management
-To: Kohei Enju <enju.kohei@fujitsu.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>
-References: <20261216161749.161009-1-steven.price@arm.com>
- <ayNvXadIuzzLMNSP@FCCLS0092175.localdomain>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <ayNvXadIuzzLMNSP@FCCLS0092175.localdomain>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Thu, 17 Dec 2026 10:53:05 +0000
 
-On 17/12/2026 05:17, Kohei Enju wrote:
-> On 12/16 16:17, Steven Price wrote:
->> This series adds the memory management plumbing for CCA, building on the
->> basic RMM support [1]. Thanks to everyone who reviewed and tested the
->> earlier versions. Because of the changes to the teardown paths I
->> haven't kept the Tested-by tags and I'd appreciate it if you could double
->> check everything still works.
->>
->> The first patch is new and rejects unexpected stage-2 access-flag faults
->> for both pKVM and CCA Realms. The remaining patches introduce internal
->> Realm VM state, prepare Realm stage-2 setup and teardown, and provide
->> RTT mapping and invalidation helpers.  Realm memslots are restricted to
->> the lower half of the IPA space because the protected and shared halves
->> alias each other. The final patch connects the helpers to KVM's stage-2
->> MMU operations.
->>
->> This is the memory management portion of the larger Realm host series.
->> Realm descriptor creation, REC entry and exit, activation, and the new
->> uAPI follow in the integration stack. This series alone does not enable
->> Realm creation.
->>
->> The integration branch [2] includes Realm creation, REC entry and exit,
->> and the remaining host support on top of this series. The MM branch [3]
->> contains just this series.
-> 
-> Hi Steve, thanks for updating the series.
-> 
-> I tested the v8 integration branch, booted Realm VMs, and ran some
-> workloads inside them on our real hardware. I haven't encountered any
-> issues so far.
-> 
-> For the series:
-> Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] KVM: x86: __handle_fastpath_wrmsr() calls kvm_msr_allowed()
+  unconditionally
+--
 
-Thanks once again for testing!
+commit c0a59a1549e51952a948fe8189c21b1f437f6ed1
+Author: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 
-Steve
+KVM: x86: Apply the userspace MSR filter in the WRMSR fastpath
 
+This commit adds a kvm_msr_allowed() check to __handle_fastpath_wrmsr() so
+that WRMSR writes denied by the userspace MSR filter fall back to the slow
+path.
+
+> diff --git a/arch/x86/kvm/msrs.c b/arch/x86/kvm/msrs.c
+> index c58889cf36f55..a66632c4753a7 100644
+> --- a/arch/x86/kvm/msrs.c
+> +++ b/arch/x86/kvm/msrs.c
+> @@ -924,7 +924,8 @@ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_emulate_msr_write);
+> =20
+>  static fastpath_t __handle_fastpath_wrmsr(struct kvm_vcpu *vcpu, u32 msr=
+, u64 data)
+>  {
+> -	if (!kvm_pmu_is_fastpath_emulation_allowed(vcpu))
+> +	if (!kvm_pmu_is_fastpath_emulation_allowed(vcpu) ||
+> +	    !kvm_msr_allowed(vcpu, msr, KVM_MSR_FILTER_WRITE))
+>  		return EXIT_FASTPATH_NONE;
+> =20
+>  	switch (msr) {
+
+[Severity: Medium]
+Does calling kvm_msr_allowed() before switch (msr) add SRCU overhead to
+every WRMSR fastpath and non-fastpath exit?
+
+For any MSR outside the x2APIC range, kvm_msr_allowed() unconditionally
+takes and releases kvm->srcu (two full smp_mb() barriers) even when no MSR
+filter is configured, and scans the filter ranges when one is installed.
+Every MSR_IA32_TSC_DEADLINE timer-rearm fastpath exit now pays this cost.
+
+In addition, every non-fastpath, non-x2APIC WRMSR exit hits the default
+case and returns EXIT_FASTPATH_NONE, where kvm_emulate_msr_write() calls
+kvm_msr_allowed() a second time.
+
+Moving the check into the MSR_IA32_TSC_DEADLINE case avoids the duplicate
+lookup on non-fastpath exits, and caching whether writes to that MSR are
+allowed in kvm_vm_ioctl_set_msr_filter() (which already synchronizes SRCU
+and kicks vCPUs) would keep SRCU out of the fastpath altogether.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-kvm-msr-fi=
+lter-fastpath-v1-0-0b71a18a249b@ahmedabdelfattah.dev?part=3D1
