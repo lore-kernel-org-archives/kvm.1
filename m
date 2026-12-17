@@ -1,107 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491459;
-	b=oiWTwDwcijZ38DnbPKLRyD9aOxitpg2LzZbSROAFG9P88+v32aJ/l3AUPV1/6iEOqXbL
-	 1/skwizFbGSwMCjnwqHEHkk682AGahs6nJgP+gW95pug3qqwuJULF+sDyY3MfCa0ZJm3d
-	 hcjHC8i29XU81T15ZRbSMEqkMQ/ICuXG/w12nMen8H61ztuBiUIPEzKw/cDtwlZka3nK2
-	 a9Lhv8z24OluHjgel2vsRVE+xEk5csCpRgq825HqymjQn+lXWNi6P6jxLCgfYN998y/NW
-	 Kqy0LnwYj85frIUM8x6ycLmo98dVrG+gOi3s1tx8tO+fSSE/a+800me/zWLiCK3mU6g==
+	t=1797494709;
+	b=Ke0HWvMby4fAe2EKa3urR+PMJqGikzTrHfuhx1cojuwJLPJV4/RlcnXSgVBd0Ni8jl/r
+	 HWCYfhrOXVJp+Q/abZ2dMIMFzYY8yNakP5udLGKkkxtoEMtfNUlYiG3Wle35fRpRs+f6S
+	 P7kEGe92fnxTu+sx2b1vJwQmnN0ro+k98baKulw30r/LAhsfFhcKzksBmdx6TySfLXCd1
+	 KfBmvDvj+WlungsmVzWlsa3YQFzNlHys1pYchEXA1Jr7LJrJwNuFkOsO2nmR8YNZ26Wto
+	 gzpdbY9hEcGhnmR508q/QSFq+eJ3JZrzJCOIrDK+4zDj6AzFvTF87C7R+dGZzj8bcKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491459;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=LPwnIQxpHRhv4ndJsRx0DsWqeLVoWl+pRLDWuTVnei4=;
-	b=W0H5ZR70bPCGS3fmzR/t5SDlqCXWd2RcwHxqbk0+rRX7VUz17uiJuFyMEwDGPottj3YL
-	 hV+71U1cuAYEsTciG3XK/hIxW7JCr5FxgJ42iivEgD97ETREkvi7PELRiLuF0diesPLCI
-	 6sWP+b8z639o/QlnsnNjaRCBGMRDc2EymClv66IauqJY7wGRWWM/uNeR8gg1itdCu71bs
-	 09C4tlOPIpnDdZOUu3/uRskWe2lMxw/p4xDjBn6XZ21qecoA2gDiqEKyLl8Ek/8jm89qP
-	 sPVnL4az4kA/Y69nE9YaF4KVWCUtvcD1VY5N7+espYJLSZ/CYZ9JPP1XZ+pxSnB5hfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494709;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=krIsAKs4cXVIepCdfQcq++kmlzHCOM9t2VWl7abku2g=;
+	b=kOxDvkcY3m2BHVLopJxHZ6dJL+6IUuQpYnDnlksQAxTaQtW7bRTOtOHPe8lOYm3c5by+
+	 GUiTGzHNX5Qup7nQVDhSmHjTUVaN9EulzEdTXLgtcMF0V5l6pvlhsTix2mIBlqx18gy5D
+	 pktz0gyzeim9+69Lj2TEJRFlsvYGPtDcbFDOXEx1talV4qVUk4i7Hnc+oSg6wzqj7kaxf
+	 yGOoIrviDMew+ZYikJcj0u3tQOPGkTHBllMmU/IdLbPrIbnluNcjxzwTEe+K7Udui+eKw
+	 FtCZvYIU74zQnS93qqsbympq0v+/zebvJCLOjrrvGHyBfYbfjdcr9aABha2X16wywdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KTe6Mm30;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=UTaoRyMK;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTvbby+S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C9B2606A31D
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 07:10:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C9B2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357F2606A32C;
+	Thu, 17 Dec 2026 08:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KTe6Mm30;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=UTaoRyMK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797491457;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LPwnIQxpHRhv4ndJsRx0DsWqeLVoWl+pRLDWuTVnei4=;
-	b=KTe6Mm304ZvGL3NDcQ4aUfTZdsigG9IdfpbgsKKT9JjWT4mkl9qzmZ7DtmczkwhPP5Aqoz
-	dkN5+UEqTL5qkFlW5sH6BEI23ziskq54/WS8b69hrPAdZ2CbzIcSSBCdvy2dk21fk5phVX
-	Q5AwkvT7TMO6ubG39EuQu0EBCZbk7mQ=
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com
- [209.85.210.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-6-zJQ6SjODOIKvjn67j731zQ-1; Thu, 17 Dec 2026 07:10:55 +0000
-X-MC-Unique: zJQ6SjODOIKvjn67j731zQ-1
-X-Mimecast-MFC-AGG-ID: zJQ6SjODOIKvjn67j731zQ_1797491455
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e3d18c5d8bso572523b3a.3
-        for <kvm@vger.kernel.org>; Wed, 16 Dec 2026 23:10:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797491454; x=1798096254; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LPwnIQxpHRhv4ndJsRx0DsWqeLVoWl+pRLDWuTVnei4=;
-        b=UTaoRyMKRd1HAVek2XBfm8ikBl5WZ5JSWC9r4Vsj1qCOO3N0PNXqFmqRERyZ4zeynT
-         sSy/Ww64THQzpYOH8TcRWgcNFWuemkeliCujYrQsC0TW7u8XqxsiCuqzspAfANzUw+L1
-         6s06aYw/rhYOyry3jfb0vgjEejiwSzYSmm2QkVpoaCyxJAwfaXZaMOyagsY0MbjEbgDA
-         98bTKs+uqllu3+nvEUv6LeqRavPuYsTb+dbcYrniAR3R8XttFfFy0Ky2hz8Z/kYIQ3Vr
-         EgZ0lNjBKS2HW2IA3CH9kK1pXgCatKQKdZhA1Ozm3ZtqzpHNztOJ+MRdXayHm134a8Wy
-         b+AQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797491454; x=1798096254;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LPwnIQxpHRhv4ndJsRx0DsWqeLVoWl+pRLDWuTVnei4=;
-        b=ekHbR6j6bF6CKlEuSlO38l1JTGPmioj0M2hq1QjqBOme6e0C1Xr5VGZe9iMTWhxmNn
-         4Nldkji3rkAiLMvmKXzD6JtUTwj8pyuxw/bPnmPjVNhElv5OColgYA7cbkcrn8ezNfrf
-         kCShEXfJE28WnpOhcDuzlulpjKtnBjwj2rzDd4mgi4suBeDJnEOLEYlupbAXcjZnPrGI
-         D2kgfj4WqsdbZM+4iBVCLdoivtpFGHHe1+2M6STRr2B+8ad9o/t/qdeCnYLUxQv9eqQC
-         b9QrC9kDqvr7EShhd99kgeuHmjZuQ9djmMhgmvUCrMJgsgxRYy3R7uUaiI7oQGv1TmAW
-         e3fA==
-X-Forwarded-Encrypted: i=1; AL+hErG/HBund6fRt0SaYk4WzgE6QxgjFp2bRNgBmXsxqoGtNvj1vgc69vjCtGwnwm4WH5IqZVM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWciAzpgrrZjiDTB/PjhmsdvtyggQpCc+pkMKHdmLP9BQU1/o2
-	BcC8TL/J7JFty3jl6D9cMu02EpHbaLAB3WgpJNbS7kKWprfRrLBO41N8dd9lQSibDl3HxJqoxNp
-	RaNJAcpdjHleIJzGlmJ3mpqeuFO93Lh4Qqr7Pt9VtVYG6bf257SCD2Q==
-X-Gm-Gg: AZFdTZfoOYb3dGtwx0y4FjNZpkvOvTS6lM5kJVfX1MlJp7CyzrY1GogNZrYIGGicR4g
-	bW1EStJksOgJXlMSuKH2Dpx5SINXeAqHSVTFOyjNzv/9oBWpVZcMXJLqAgHKOAlvcyencSZkY1u
-	PSRdyOpu73gxGBugj4Gpk4qqko1G/l2tAh/nc7Anmto1eADwTpgpksO6iMcUGc73LkPBRKwdgyU
-	9Ye7SHwUdblqSx1mhgFEVoUjAzSfRY2bO/bTr9es7ISUU0Iu0qvbps4lcSnEszudMi1YePG+m9x
-	wGl6V2mZOjO/BJcqWevErsimdDYQUMPSD+4+P1DolAjsrkjB39V8ZkdAiLbaLWDEj0/OO9A25Ax
-	5TUrlJmM3np9U6AueKBYnEEGXM2eE/dWNThXKrB564CFPhsvPbN2Jd170MlIKSf8oBFyJYAEpbK
-	WYyjMT0FP2pUY502CpeK6ukm2lFGTxbrIcEeIW
-X-Received: by 2002:a17:903:2308:b0:2f4:9703:a118 with SMTP id d9443c01a7336-2f548b6ec2fmr9099935ad.18.1797491454432;
-        Wed, 16 Dec 2026 23:10:54 -0800 (PST)
-X-Received: by 2002:a17:903:2308:b0:2f4:9703:a118 with SMTP id d9443c01a7336-2f548b6ec2fmr9098355ad.18.1797491449306;
-        Wed, 16 Dec 2026 23:10:49 -0800 (PST)
-Received: from smtpclient.apple ([106.219.132.68])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56697sm64478925ad.30.2026.12.16.23.10.46
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 16 Dec 2026 23:10:48 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTvbby+S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9CC31F00936;
+	Thu, 17 Dec 2026 08:05:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797494709;
+	bh=krIsAKs4cXVIepCdfQcq++kmlzHCOM9t2VWl7abku2g=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZTvbby+SvqWKATBbZzUph3DfuBBG2o+TzkE8Pdnt9aJOVyG0veidJsbIP9iyielpV
+	 SWfKzaXzCRwxRcKLuCxvl/T949eQ7z4PRNt9E1cjk0To3pGvyMIj3FeZZ6mtWSRD1u
+	 eltXSpJVW/8JsHxeftVwP8PHF+/fVXjbTuLJqhIEs6XNChlg6lI/roNekUNfMsHOZT
+	 KyDuklS0db78BZissb1bPGFZsYTevkEZkqFO94OiQbpkUMFLWb8MxLr51eRAZ0qzka
+	 b1uUNR+d0AfxnI18wfM6L7yDvxJzE61vE3EATFyMIv4+oVPJTjcxa55ZgAWUMwE4tz
+	 prwRfaNis8jyw==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xe6U5-0000000CVIC-3z56;
+	Thu, 17 Dec 2026 08:05:06 +0000
+Date: Thu, 17 Dec 2026 08:05:05 +0000
+Message-ID: <8633rwuyby.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Sean Christopherson <seanjc@google.com>
+Cc: Dmytro Maluka <dmaluka@chromium.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Amit Machhiwal <amachhiw@linux.ibm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Colton Lewis <coltonlewis@google.com>,
+	Eric Auger <eauger@redhat.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Gautam Menghani <gautam@linux.ibm.com>,
+	Gavin Shan <gshan@redhat.com>,
+	Gokul K <gokul02k@gmail.com>,
+	Hemanth Selam <hemanth.selam@gmail.com>,
+	Hiroyuki Katsura <hk590@cam.ac.uk>,
+	Itaru Kitayama <itaru.kitayama@fujitsu.com>,
+	Jack Thomson <jackabt@amazon.com>,
+	Jiaqi Yan <jiaqiyan@google.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Jonathan Davies <jonathan.davies@nutanix.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Leonardo Bras <leo.bras@arm.com>,
+	Like Xu <likexu@tencent.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
+	Nina Schoetterl-Glausch <nsg@linux.ibm.com>,
+	Oliver Upton <oupton@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sascha Bischoff <sascha.bischoff@arm.com>,
+	Sebastian Ene <sebastianene@google.com>,
+	Sebastian Ott <sebott@redhat.com>,
+	Shen Yongchao <grayhat@foxmail.com>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Stefan Teodorescu <fane@google.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Steven Price <steven.price@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Tharit Tangkijwanichakul <tharitt97@gmail.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Wang Han <wanghan@linux.alibaba.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Yuan Yao <yaoyuan@linux.alibaba.com>,
+	Zenghui Yu <zenghui.yu@linux.dev>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org,
+	Chuanxiao Dong <chuanxiao.dong@intel.com>,
+	Grzegorz Jaszczyk <jaszczyk@chromium.org>,
+	Vineeth Pillai <vineeth@bitbyteword.org>,
+	Aashish Sharma <aashish@aashishsharma.net>
+Subject: Re: [GIT PULL] KVM/arm64 updates for Linux 7.4
+In-Reply-To: <ayMRkl6no-xIeC3V@seanjc-mac.roam.internal>
+References: <20261014162126.964330-1-maz@kernel.org>
+	<CABgObfYVHtFGopM=vCY2vt2N-CON=_5BN4YFiZknwvyrgP5mfw@mail.gmail.com>
+	<86qzhs1ay2.wl-maz@kernel.org>
+	<CABgObfbkbEY_MuD7Y=Y1GYSrHjp=nKfE8-Vy+QHqKMyCVurJ9Q@mail.gmail.com>
+	<86pkxc1acv.wl-maz@kernel.org>
+	<ayLFJ7nnvZYeYCsR@google.com>
+	<874iccoq1m.wl-maz@kernel.org>
+	<ayMRkl6no-xIeC3V@seanjc-mac.roam.internal>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -110,53 +123,29 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.4\))
-Subject: Re: [PATCH v2] i386/sev: Fix AP launch measurement across
- confidential reset
-From: Ani Sinha <anisinha@redhat.com>
-In-Reply-To: <a374aurlqqfuek575f2xdymkqlokdknazef3inl4gdo5qb4w3z@vkhnqaw2biyq>
-Date: Thu, 17 Dec 2026 12:40:33 +0530
-Cc: qemu-devel <qemu-devel@nongnu.org>,
- qemu-stable@nongnu.org,
- Paolo Bonzini <pbonzini@redhat.com>,
- Marcelo Tosatti <mtosatti@redhat.com>,
- Zhao Liu <zhao1.liu@intel.com>,
- kvm@vger.kernel.org,
- Gerd Hoffmann <kraxel@redhat.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <E660E9A5-3B09-4D3F-A62D-29B620287B74@redhat.com>
-References: <20261208184129.24960-2-michael.roth@amd.com>
- <18FD7FAC-AC26-4118-AA2E-AE32B7DA96CA@redhat.com>
- <3s5i27z5pr2loimoesm4lsujb3wpcezl263gb64lcilg7zey4q@4vlaze3qrqqf>
- <73E70792-63F3-494D-A41C-F7F453DB92D6@redhat.com>
- <a374aurlqqfuek575f2xdymkqlokdknazef3inl4gdo5qb4w3z@vkhnqaw2biyq>
-To: Michael Roth <michael.roth@amd.com>
-X-Mailer: Apple Mail (2.3864.700.51.1.4)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: seanjc@google.com, dmaluka@chromium.org, pbonzini@redhat.com, amachhiw@linux.ibm.com, catalin.marinas@arm.com, coltonlewis@google.com, eauger@redhat.com, fuad.tabba@linux.dev, gautam@linux.ibm.com, gshan@redhat.com, gokul02k@gmail.com, hemanth.selam@gmail.com, hk590@cam.ac.uk, itaru.kitayama@fujitsu.com, jackabt@amazon.com, jiaqiyan@google.com, joey.gouly@arm.com, jonathan.cameron@oss.qualcomm.com, jonathan.davies@nutanix.com, kmehltretter@gmail.com, leo.bras@arm.com, likexu@tencent.com, ljs@kernel.org, broonie@kernel.org, nsg@linux.ibm.com, oupton@kernel.org, rdunlap@infradead.org, sascha.bischoff@arm.com, sebastianene@google.com, sebott@redhat.com, grayhat@foxmail.com, xueshuai@linux.alibaba.com, fane@google.com, seiden@linux.ibm.com, steven.price@arm.com, rostedt@goodmis.org, suzuki.poulose@arm.com, tharitt97@gmail.com, vdonnefort@google.com, wanghan@linux.alibaba.com, weilin.chang@arm.com, will@kernel.org, yaoyuan@linux.alibaba.com, zenghui.yu@linux.dev, yuzeng
+ hui@huawei.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, chuanxiao.dong@intel.com, jaszczyk@chromium.org, vineeth@bitbyteword.org, aashish@aashishsharma.net
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
+On Wed, 16 Dec 2026 22:32:50 +0000,
+Sean Christopherson <seanjc@google.com> wrote:
+> 
+> On Wed, Dec 16, 2026, Marc Zyngier wrote:
+> >
+> > Sorry, but I can't bring myself to care about lesser architectures ;-)
+> 
+> LOL, love you too Marc :-)
 
+Hey, for once, there is something that works (sort of) better on my
+shitty architecture than on yours. I'm not going to hold back! :D
 
-> On 12 Dec 2026, at 4:19=E2=80=AFAM, Michael Roth =
-<michael.roth@amd.com> wrote:
->=20
-> ATM I'm leaning towards just doing this for v3 as a minimal fix for =
-now:
->=20
->  diff --git a/target/i386/sev.c b/target/i386/sev.c
->  index 80c4263cff..738e7607b5 100644
->  --- a/target/i386/sev.c
->  +++ b/target/i386/sev.c
->  @@ -2137,6 +2137,7 @@ static void sev_handle_reset(Object *obj, =
-ResetType type)
->           return;
->       }
->=20
->  +    cpu_synchronize_all_post_init();
->       sev_add_kernel_loader_hashes(&sev_load_ctx, &error_fatal);
->=20
-> though it's a bit ugly that the kvm_reset_vmfd() sync and the one =
-you're
-> adding in igvm_reset_hold() become redundant, so let me know if you
-> think we should do something a bit cleaner.
+Happy holiday!
 
-Michael, do you want me to send a patch based on the discussion or are =
-you going to?=
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
