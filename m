@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522894;
-	b=Bt97lTYSLZI6TjnUe4jq/H7P4OmZdz3/rKkRUmJU5B0dEVo1KydTgcCSVLhxK+ZyokI6
-	 IMbaJwq0jt77WxvTwLlVHBvceQRdV3wi0ZGeryHqeCFAloSjl2GgVwryX48UvSVeUy0Cs
-	 NkGdl6KsMt4Z5URn8ibo9/reAZZIfjFcvXn7Ql7/Tz5X2IwO5ZWRPyCHjIuzlj2jvpcZL
-	 oufu8ymJXzgY5EMOsK1h+/S2KtUk1hs0Ei1KcNmxrAl/HltHYgppGv1JNqs366XZY5oIb
-	 B7bd04p3AzQIhD3z2SpZZcHnXMm9966ts97f7Jh392urKh7MAjN2b/gF1TTdhyOR4tw==
+	t=1797524199;
+	b=juniSfjwzjKJ29WPRefwcFauzkXo/MMvndycnqG/alSGFz3zBTLOYU8H5MoVh3zcgS0J
+	 lRmbxyuk9MnZq/zYkjqgPqoHOEhob3Btt2hqM6OsFwaYNP6XXkI5Xfv0mkhtkNSHMJLlL
+	 gfbUnZ6rjQSR2SqzAv0IjsLP343DFgDDVY3YfXqp2UiwZuL0Pe/UPIP0S7DtwjQnri1pw
+	 /E2E5qZjFDX7mpap9uU9WGnVA8k6ZvfTSAY9+8HaZ5nQBsJ29sIORiiRmcZA9nUeA8mjj
+	 n2WPVhTOnkkO16+34DtjbXkC7VAKa0BtWHQgyK2+so+ksv0+q/cGzgI10ri9ItKWxOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524199;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9L9hBtx4eG/2WrktIVip53N8fDZIuANFQHNafJIHTmc=;
-	b=WShpyeSQbe8adWxTYF2jP92vrPRUpFu5vCUpRp/nPR12bb97ptti3M1S8NF6TbL0JKyP
-	 R949DjEoDdDdeEvWDgKAzzMqkEdnmkSNy6OJe7GOWOBytcy7lIJgk7kVBI/b9VkiMeeiD
-	 jJo//tQzFVfBj4rqEv746MpQmRWVJkBeZR3Zk1bHIOWdYpMpMMOTyFz0K6hTS5hU7+xsC
-	 w26X0LHr3m3BeGiyE4WNZxh52wO+Dv8Ifw/Wpj4POsM3xxxubwv5th849zlLwDdG3ZlFH
-	 qquLGZnb4T4Qyysq7JasXvsDtpu97vsmiLJf9N0o48iMgyqLriZz4yx85eXlUNNxXeg==
+	bh=g6FrbNJT0CMIdvdmKb7i9m2AHVSpopaOxWiOZUCAgsI=;
+	b=sf0ElL8/aZbP6Y9n9FB5LUrB6fb2n8/1thJGjyjwdxelSrtYRzkXVy12YVfrtZKF2Hsz
+	 8zfEY4PY3K7t4xwNSlKsCR4nYaFQiRAFmshDDiLpETclECIJutu2BTM+tN7c/Aju8nM/F
+	 VUtQ4VFK+VJfb80NNQI8mKmQfonXu8aD0WtPM/92DVEQUhCDlpZepxy4XFQqKu90TDG+b
+	 Q3k3/u750YfK0izB52oJc3PlGAAwDW1hNRYiLw0cDgx56Z4Y8t6+yRt022PLvwomheWLU
+	 VeeHyU3mbM08mLa/u83x/jPxDLHKXdVh80DLdXTqJG0k603Asuulu4AdyfOSoA9gzGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jd979LPr;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iHSRqQR4;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 68468606A323
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 15:54:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68468606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 083F0606A334;
+	Thu, 17 Dec 2026 16:16:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 083F0606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jd979LPr
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=iHSRqQR4
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 240F7143D;
-	Thu, 17 Dec 2026 07:54:50 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7E608143D;
+	Thu, 17 Dec 2026 08:16:34 -0800 (PST)
 Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 017D93F632;
-	Thu, 17 Dec 2026 07:54:51 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 00DBD3F628;
+	Thu, 17 Dec 2026 08:16:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797522892; bh=wpDfuujEEI86Peh6OCn7Q745j62u79/Ae/LPMYIagAg=;
+	t=1797524197; bh=GolL4fGOgMW4X9B0tsrML1wwLK3Udf69Yab2zoRcm+I=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Jd979LPrmBBvFRQaYiI2oSaOmI8nw26UrXj+oS3KqTa2jt2b6uFZH1Y2d+WF9B/lF
-	 1w+oXz5G7qfGeTPJ6b4bp1DpjwXxBmYh7QWGwclkOf6Dbt3axK6ka48eb6N38JyTQL
-	 Pgy1Mx/sSiQWzmzp+YIXPxGfAX0pbU0KeMJ6lzKg=
-Message-ID: <75b6351a-5b0a-4f18-bc5a-b009d6f05ec0@arm.com>
-Date: Thu, 17 Dec 2026 15:54:49 +0000
+	b=iHSRqQR4oGn5xz5sDmTtAo8uXanUUsKNEGmSb8pGK80GSmB2r0FhP1QaTBZqSTO8Y
+	 Jtyl7Yr3Nr8EvzKqVcYdT0+nQgXOH9R2xC8Iuk+GRIzlBUdryfzlgLVZWp/6Enfz7n
+	 VUj1CXEyUVuWI603IrdUEyHCB2MXkZOlNvHZ4h2s=
+Message-ID: <6df3a9c6-6b59-415b-8459-15d6c3546e0a@arm.com>
+Date: Thu, 17 Dec 2026 16:16:29 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -54,217 +54,146 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 11/12] KVM: arm64: CCA: Support runtime faulting of
- memory
-To: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
+Subject: Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, kvm@vger.kernel.org,
  kvmarm@lists.linux.dev
-Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 References: <20261216161749.161009-1-steven.price@arm.com>
- <20261216161749.161009-12-steven.price@arm.com>
- <sashiko-outbox-273515@kernel.org>
+ <20261216161749.161009-8-steven.price@arm.com>
+ <b5105b8e-b122-4764-9695-1948bfdf36ef@arm.com>
 From: Steven Price <steven.price@arm.com>
 Content-Language: en-GB
-In-Reply-To: <sashiko-outbox-273515@kernel.org>
+In-Reply-To: <b5105b8e-b122-4764-9695-1948bfdf36ef@arm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 16/12/2026 16:45, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 6 potential
-> issues to consider:
-> - [Medium] KVM: arm64: realm_map_protected() discards
->   rmi_delegate_range() error code
-> - [Medium] KVM: arm64: realm_map_unprotected() ignores
->   realm_unmap_shared_range() failures
-> - [Medium] KVM: arm64: realm_create_rtt_levels() turns RMI_BLOCKED into
->   WARN + fatal error
-> - [Low] KVM: arm64: does realm_gmem_abort() miss exclusive/atomic fault
->   handling?
-> - [Low] KVM: arm64: can private perm faults hit VM_WARN_ON_ONCE in
->   realm_gmem_abort()?
-> - [Low] KVM: arm64: realm_map_unprotected() may unmap live shared
->   mappings on races
-> --
+On 17/12/2026 11:11, Suzuki K Poulose wrote:
+> Hi Steven
 > 
-> commit 48a2373de69488995d7b81011d0018c024accaf2
-> Author: Steven Price <steven.price@arm.com>
+> On 16/12/2026 16:17, Steven Price wrote:
+>> The RMM owns the stage 2 page tables for a realm, and KVM must request
+>> that the RMM creates/destroys entries as necessary. The physical pages
+>> to store the page tables are delegated to the realm as required, and can
+>> be undelegated when no longer used.
+>>
+>> Creating new RTTs is the easy part, destroying them is a little more
+>> tricky. The result of realm_rtt_destroy() can be used to effectively
+>> walk the tree and destroy the entries (undelegating pages that were
+>> given to the realm).
+>>
+>> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. During
+>> stage-2 teardown, mark a NEW or ACTIVE Realm DYING and unmap the
+>> protected
+>> IPA half. Also unmap it when failed activation has already marked the
+>> Realm DEAD. After the RECs have been destroyed, use REALM_TERMINATE to
+>> move the Realm to ZOMBIE, then destroy non-root RTTs before destroying
+>> the RD. Unprotected entries are not live and need no explicit unmap.
+>> On successful teardown, undelegate the root RTTs only after the RD has
+>> gone away. If teardown fails, retain references to root RTT pages that
+>> may still be delegated while releasing host bookkeeping.
 > 
-> KVM: arm64: CCA: Support runtime faulting of memory
+> The patch looks good to me overall. Since we have to repost this in the
+> next cycle, one minor nit below.
 > 
-> This commit adds runtime stage-2 fault handling for Realm VMs, delegating
-> and mapping private guest_memfd pages via the RMM and mapping shared pages
-> as unprotected memory.
 > 
->> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
->> index 655e021ed8516..997d4001ca841 100644
->> --- a/arch/arm64/kvm/mmu.c
+>>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+>> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+>>
 > 
-> [ ... ]
+> ...
 > 
->> @@ -1889,6 +1897,64 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
->>  	return ret;
->>  }
->>  
->> +static int realm_gmem_abort(const struct kvm_s2_fault_desc *s2fd)
->> +{
+>> +
+>>   void kvm_uninit_stage2_mmu(struct kvm *kvm)
+>>   {
+>> -    kvm_free_stage2_pgd(&kvm->arch.mmu);
+>> +    if (kvm_realm_is_created(kvm))
+>> +        kvm_realm_uninit_stage2(&kvm->arch.mmu);
+>> +    else
+>> +        kvm_free_stage2_pgd(&kvm->arch.mmu);
 > 
-> [ ... ]
 > 
->> +	gfn = kvm_gfn_from_fault(kvm, s2fd->fault_ipa);
->> +	is_private = kvm_realm_is_private_address(&kvm->arch.realm,
->> +						  s2fd->fault_ipa);
->> +	VM_WARN_ON_ONCE(write_fault && exec_fault);
->> +	VM_WARN_ON_ONCE(is_private && kvm_s2_fault_is_perm(s2fd));
+> ^^^ Could we free the stage2 pgd for Realm in a single place, in
+> kvm_destroy_realm() ? See below.
 > 
-> [Severity: Low]
-> Can the RMM ever deliver a stage-2 permission fault (ESR_ELx_FSC_PERM) to
-> the host for a protected IPA, for example with RMI S2AP permission controls?
-> This rests on an RMM architectural detail that this review could not confirm.
-
-No, the RMM should never deliver such a fault. Rules CYRMT and MTZMC
-cover the situations when a REC exit can occur. Stage 2 permission
-faults only cause a REC-exit for an Unprotected IPA.
-
-> If the RMM can report such a fault, a Realm guest can trigger this
-> VM_WARN_ON_ONCE() (panicking a host with CONFIG_DEBUG_VM and
-> panic_on_warn=1), and execution then falls through to realm_map_protected()
-> on the already-mapped page.
-> 
-> [ ... ]
-> 
->> +	kvm_fault_lock(kvm);
->> +	if (mmu_invalidate_retry(kvm, mmu_seq)) {
->> +		ret = -EAGAIN;
->> +	} else {
->> +		ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, PAGE_SIZE,
->> +				    prot, memcache, &mapped_top);
->> +		if (mapped_top > s2fd->fault_ipa)
->> +			ret = 0;
->> +	}
->> +	kvm_fault_unlock(kvm);
-> 
-> [Severity: Low]
-> Does the RMM forward a stage-2 unsupported exclusive or atomic access fault
-> (ESR_ELx_FSC_EXCL_ATOMIC) to the host in rec_exit.esr rather than handling
-> it internally?  This rests on an RMM architectural detail that this review
-> could not confirm.
-
-As above, no the RMM should not forward these.
-
-> kvm_handle_guest_abort() lets esr_fsc_is_excl_atomic_fault() reach
-> vm_mem_abort().  Unlike user_mem_abort() -> kvm_s2_fault_compute_prot(),
-> which calls kvm_inject_dabt_excl_atomic(), realm_gmem_abort() falls through
-> to realm_map_ipa() on an already-mapped page.
-> 
-> If reachable, a shared guest_memfd fault would unmap and remap the page in
-> an infinite loop under write_lock(&kvm->mmu_lock), while a private fault
-> would fail with -ENXIO or loop.
-> 
->> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->> index dd518aed5cd06..42fef721d3a9f 100644
->> --- a/arch/arm64/kvm/rmi.c
->> +++ b/arch/arm64/kvm/rmi.c
->> @@ -480,6 +480,291 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
->>  	}
->>  }
->>  
-> 
-> [ ... ]
-> 
->> +	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
->> +		if (delegated_phys == phys) {
->> +			/*
->> +			 * Another vCPU likely raced to delegate and map the page, but
->> +			 * it may also be delegated without a mapping after an error.
->> +			 * Try to map the page rather than assume it is already mapped.
->> +			 */
->> +			map_size = PAGE_SIZE;
->> +		} else {
->> +			/* Partial delegation - map as much as we can */
->> +			map_size = delegated_phys - phys;
->> +		}
->> +	}
-> 
-> [Severity: Medium]
-> Should realm_map_protected() inspect the return value of
-> rmi_delegate_range() when delegated_phys == phys?
-> 
-> rmi_delegate_range() can fail on the first granule with transient
-> RMI_BLOCKED (after rmi_smccc_invoke() exhausts its retries) or a negative
-> error such as -ECANCELED, leaving the granule undelegated.
-> 
-> Discarding the error proceeds to rmi_rtt_data_map() on an undelegated
-> granule and fails KVM_RUN with -ENXIO, instead of returning -EAGAIN so
-> realm_gmem_abort() can drop mmu_lock and retry (or propagating the negative
-> error).
-
-These are unlikely conditions, but I guess we could handle them by
-returning -EAGAIN (in the case of RMI_BLOCKED). -ECANCELED shouldn't
-happen - the only case is a buggy RMM which requests memory for a
-non-memory transferring operation. So I think just bubbling up the
-result code is fine in those situations.
-
-> [ ... ]
-> 
->> +			ret = realm_create_rtt_levels(realm, ipa, level,
->> +						      req_level,
->> +						      memcache);
->> +			if (ret)
->> +				goto err_undelegate;
-> 
-> [Severity: Medium]
-> Can transient RMI_BLOCKED during RTT creation here (and in
-> realm_map_unprotected()) fail KVM_RUN instead of retrying?
-> 
-> In realm_create_rtt_levels(), RMI_BLOCKED from rmi_rtt_create() triggers
-> WARN(1) and returns -ENXIO, and RMI_BLOCKED from rmi_delegate_page() in
-> alloc_delegated_granule() returns PHYS_ADDR_MAX, which becomes -ENOMEM.
-> 
-> Because realm_gmem_abort() and realm_s2_fault_map() only retry on -EAGAIN,
-> propagating -ENXIO or -ENOMEM aborts KVM_RUN instead of dropping mmu_lock
-> and retrying.
-
-Again, this is unlikely - RMI_BLOCKED is already retried (up to a
-limit). But I guess I can plumb this through to return -EAGAIN.
-
-> [ ... ]
-> 
->> +			/* Replace an existing mapping to update its permissions. */
->> +			if (level >= req_level) {
->> +				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
->> +							 memcache);
->> +				continue;
->> +			}
-> 
-> [Severity: Medium]
-> What happens here if realm_unmap_shared_range() fails on RMI_BLOCKED or a
-> negative SRO error?
-> 
-> realm_unmap_shared_range() returns void, fires WARN_ON, and exits without
-> unmapping the conflicting entry.  realm_map_unprotected() then retries
-> rmi_rtt_unprot_map() until retries exceed REALM_MAP_MAX_RETRIES, firing
-> WARN_ON each time and failing KVM_RUN with -ENXIO instead of -EAGAIN.
-
-Yep, again I can update the code to handle a RMI_BLOCKED and return -EAGAIN.
-
-> [Severity: Low]
-> Does SMC_RMI_RTT_UNPROT_MAP return RMI_ERROR_RTT with level >= req_level
-> when an identical unprotected mapping already exists at ipa, rather than
-> succeeding idempotently?  This rests on an RMM architectural detail that
-> this review could not confirm.
-> 
-> Neither realm_gmem_abort() nor realm_s2_fault_map() tells
-> realm_map_unprotected() whether the fault is a permission fault or a
-> translation fault, and installing a mapping does not bump
-> kvm->mmu_invalidate_seq.
-> 
-> If the RMM returns RMI_ERROR_RTT on an existing identical mapping, two
-> vCPUs racing on a translation fault for the same shared IPA will cause the
-> second vCPU to unmap the live shared mapping under write_lock(&kvm->mmu_lock)
-> and invalidate stage-2 TLBs only to reinstall the identical entry.
+>     if (kvm_vm_is_realm(kvm))
+>         kvm_realm_uninit_stage2(&kvm->arch.mmu);
+>     else
+>         kvm_free_stage2_pgd(&kvm->arch.mmu);
 > 
 
-This isn't a bug - it's a potential optimisation. But as far as I can
-see it would be a rare situation so I don't think it's worth optimising for.
+That doesn't handle the cases where kvm_arch_init_vm() can fail after
+allocating the stage2 tables (but before kvm_init_realm()) - in that
+case we don't call kvm_destroy_realm() and it would seem a little odd to
+do so.
 
+Obviously we could further special case in kvm_arch_init_vm(), but what
+I've got seems neater overall.
+
+>>       kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+>>   }
+>>   
+> 
+> ...
+> 
+>> @@ -351,26 +484,58 @@ void kvm_destroy_realm(struct kvm *kvm)
+>>   {
+>>       struct realm *realm = &kvm->arch.realm;
+>>       size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
+>> +    phys_addr_t pgd_phys;
+>> +    phys_addr_t phys;
+>> +
+>> +    /*
+>> +     * Serialize final Realm destruction with Realm creation and
+>> stage-2 unmapping,
+> 
+> minor nit: s/stage-2 unmapping/stage-2 tear down/ ?
+> 
+> This could be confused with stage2 unmapping triggered by other things
+> (e.g., conversions)
+
+Ack.
+
+Thanks,
 Steve
+
+> 
+>> +     * which also access Realm state under config_lock.
+>> +     */
+>> +    mutex_lock(&kvm->arch.config_lock);
+>>         if (!kvm_realm_is_created(kvm))
+>>           goto out_free_sro;
+> 
+> goto out_free_pgd;
+> 
+> ...
+> 
+>> +out_free_pgd:
+>> +    /* Release host bookkeeping and any unreferenced root RTT pages. */
+>> +    kvm_free_stage2_pgd(&kvm->arch.mmu);
+>>   out_free_sro:
+>>       kfree(realm->sro);
+>>       realm->sro = NULL;
+>> +    mutex_unlock(&kvm->arch.config_lock);
+>>   }
+>>     int kvm_init_realm(struct kvm *kvm)
+> 
+> With that
+> 
+> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> 
 
