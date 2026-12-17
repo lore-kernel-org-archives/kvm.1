@@ -1,79 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515334;
-	b=vozbVtQLZ1wWRqoZs7dlBNstncvpq4+rv3jgLi34WHls0nRsHi2e/iPMgM6Y+yPL5dmR
-	 niwXoMZ1zpEo9St2dO4eD9cITdZq6Gvm5wg/eceKUgS00fJTeubVMXUUGjHWYe8hQQ73s
-	 JI3q2lRXkyWGQURpgeK0ip1+Y0qGr70n3/i3LmsS3MxvTYljWQpYTt/mXSD8LonJykW55
-	 sQzFFZ8YAm8D67hA3bjz5ZkEbS3z1YgPgD0YdtHGj1En+l6cpjKgDT07EIjLWjnr93mCL
-	 vvRJBboBVf8eWsEwNL53jUiZ2wVvV9bKDCzGdtF5Ubxg/IS3rmpe95jgcMj3rBjoBPQ==
+	t=1797515442;
+	b=RWRskKr1U9pBuxPRejQsR140qxoLfLnbpMCqVoN79T68LjiUb+Nl463ARIGG8guFLdmO
+	 J4WQp0PPlfk7gf/dWOJir9sYAVKlD22Y8t621EPFdl186jFmH6bS08YscKO+V1rgtvNF5
+	 G4bVcLXpTg/D5xBeubd89hODMymOUxDklkbk2gCnnVBnXNHt6oaQ5udCo2fK3ISqIDbWT
+	 hhqIeZWxdXzmFhyuRUeaaVrTIYXqjcd6iymlmYS+nZZUa5lzd4zqKfYKLs1BdZiDQ1q+3
+	 QX4ytXOm+dCsRLBTr/goTsnDr3sQotWnpboJOYcyZ+NcCtRCuxl4b6aGp1k9fOpBsuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515334;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=OfRDRmVKOUkELL2QVPB0o0rm2TlEGMWYl2Rt0JHRVXM=;
-	b=oR9fOPZok1eXLFBysKvJ7qhgywOKaa5XjYUq+gaiSfieyW/5ezkjy4Lh9NGcDfog+R2U
-	 0kk87F+9jUD9ewf2wYceXjHsHK5J/ChpGLD/IY40FHmpYeiZv+xVuo4P7nu50HFZfAnUU
-	 oS2Ig6pN3tTJDQeLkMXzm76qKa+5x4+pRBpBnYY+cdbRx4J0pwVHZv86t3TfDfM1Z2fcl
-	 DGpUzSMPd9iuIJIjkTojzu7BB7jJqSwFNG2A3WlvqIm88U1qq7axA5Fw46oQLz4BcuIwm
-	 36hZB3ds13+7ISQlYICP2MDdtqcD4+uky+Xxjy5kFs/ez17cv4+KYr812TnAOw4hsxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515442;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=RfzgpBnWRTTdGDX4zTXgHZS3KxhGwmPX/Q4qWtX6evs=;
+	b=d2OEP8LBJ3quRj0wI4dT4XDxL08C5cbhxax3oSJuT0hDEmJD7KcF/BiZEVl5y2SZ5MVa
+	 nWi53stJmFZ1a0YpO/Vtz7L+LSbnMClcstssSEu9pGH5TFDVuZjUKH8RjoChRR7hwjVZP
+	 rH1aYruHvv9u1cTFTuFKk60LsmRXY+dWRaFdIEiLg+Z4YBQXeVsfqxOI/dmMVB1qlz1+v
+	 sFXHeNxp0LagUGjW2zppmAedxidzC/pGqGqElkf1M4oN9bONLt7Vzh4gDmdeXNSqQa8wl
+	 FgAsTihkOuKqdTlvCBJKChPF5SyFzS+l0XRo89c4VsvveY0EUJeo1mvLNOQdzf6c3ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QkHhfFS2;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nhPFQVk0;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31188606A31D
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 13:48:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31188606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EEA606A323
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 13:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33EEA606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QkHhfFS2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797515333;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OfRDRmVKOUkELL2QVPB0o0rm2TlEGMWYl2Rt0JHRVXM=;
-	b=QkHhfFS2FKGAFJCQn1OYZvOerqfSQOy3ldyLCzX9LGNXWQ0BhaqBCPe98X7Giw2FBo4YwF
-	O1VA26Qz2TPxAT01K9d/zmamCDnIhiOf9T1qSzj+7e3q0Zj1L6rk4Cq6kK9F/MURvv14wp
-	MAqidgVYLe4J9TpbQZmSfACW/VvQNUU=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-653-wbS3ao5YMseqIz1R6-i0lQ-1; Thu,
- 17 Dec 2026 13:48:49 +0000
-X-MC-Unique: wbS3ao5YMseqIz1R6-i0lQ-1
-X-Mimecast-MFC-AGG-ID: wbS3ao5YMseqIz1R6-i0lQ_1797515327
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 974D4180047B;
-	Thu, 17 Dec 2026 13:48:47 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 236CF1800BFE;
-	Thu, 17 Dec 2026 13:48:44 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: David Sauerwein <dssauerw@amazon.de>
-Cc: Sean Christopherson <seanjc@google.com>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Woodhouse <dwmw@amazon.co.uk>,
-	nh-open-source@amazon.com,
-	Darshit Shah <darnshah@amazon.de>,
-	Mina Petrovic <petmin@amazon.de>
-Subject: Re: [RFC PATCH] KVM: Let userspace lock down KVM_ENABLE_CAP
-Date: Thu, 17 Dec 2026 14:48:43 +0100
-Message-ID: <20261217134843.129053-1-pbonzini@redhat.com>
-In-Reply-To: <20261217132631.62269-1-dssauerw@amazon.de>
-References: <20261217132631.62269-1-dssauerw@amazon.de>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nhPFQVk0
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0329e57eeso7919335ad.3
+        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 05:50:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797515441; x=1798120241; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RfzgpBnWRTTdGDX4zTXgHZS3KxhGwmPX/Q4qWtX6evs=;
+        b=nhPFQVk0wCJBPNHUbKkV8DIkUSnsfbEFqOcgyVXSAlQqJmDYfVRwaCrPStLA/tezOe
+         gE0Xu2AR78OnMIBweGB+oRd+bYtacL8ZtzUVmD2VfRp34sKUzJYyk2qx2BoKmP8SZ8bN
+         kEGIU7S7wPbBcVc2mIW4hf0tYAEShTyZ64YcqyMwd4NARQQ9dGkn6X2KBorACwFjCWXM
+         uwEdQzTULPAlvhSfET1qyb3uFI4Z/T7Jep7OnquuowVHsQBcIg4raSF9k4sipvN0UXZE
+         loBoRssOqVHj/iUHzp7v9Qy6TtxATF22BCOazISR6sykaWXooT+iUbTPXNdV9bEryzwA
+         yErQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797515441; x=1798120241;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RfzgpBnWRTTdGDX4zTXgHZS3KxhGwmPX/Q4qWtX6evs=;
+        b=wf1367nu/4NgCZUf3En8LQ4GI8EJMtq8cFJJgakZtuVBrpglpcUr3PZc5dVJIDsWpX
+         MYpW2hvIwMWfQod+fQde9v7bDpupKWPPVRcwkL2+h0JVye9KwfAxxzULX1dnplMg4XTH
+         LzJLGUMlYK/C6IrAqZ4zGvXQ107wegydGYVbxth1L6vdTirPiz+RZj8LfyUMcNn/20Nz
+         ViopNmlJIWVD5Ei+rZilDbZSIkon1jsnzWZ+VCZImo6cL+1vxgL/NIVtd8G3kvfQOEQx
+         U9w88j+S6b1eugDbEbwn/q+RCh2BAqUXrwSAm0OMonaqyZQN8c5fTJOHWMhSelyiypsZ
+         aM/Q==
+X-Forwarded-Encrypted: i=1; AL+hErHTPrBraUtSwMZSBxqkG4LEgsOwP/Y4uaCQFW7+NOFrdFUMMeYbEOAHMlEOzUwtzAKMZCE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFu8ic8BwcJVGlZzJn4l/036aLpnjdwH2i6gh0dVE1kXDlyVFJY
+	9ccZ9ebg7vT8LZa96niEBXxEsbTNLMZMn6eIMdU5TJdRtmWPFR7OoHdCj8BGs8TRd4jRrRy1kYC
+	7FcLaNw==
+X-Received: from plkk15.prod.google.com ([2002:a17:902:c40f:b0:2f0:447c:4e71])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:41c8:b0:2e4:adb3:c776
+ with SMTP id d9443c01a7336-2f548a2ed5fmr20286375ad.24.1797515441181; Thu, 17
+ Dec 2026 05:50:41 -0800 (PST)
+Date: Thu, 17 Dec 2026 05:50:40 -0800
+In-Reply-To: <010001a283b287df-b04c5967-53ba-4686-bcdd-3527f03a8ff0-000000@email.amazonses.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -82,35 +77,40 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+Mime-Version: 1.0
+References: <20261217-kvm-msr-filter-fastpath-v1-0-0b71a18a249b@ahmedabdelfattah.dev>
+ <20261217-kvm-msr-filter-fastpath-v1-1-0b71a18a249b@ahmedabdelfattah.dev>
+ <sashiko-outbox-275085@kernel.org> <010001a283b287df-b04c5967-53ba-4686-bcdd-3527f03a8ff0-000000@email.amazonses.com>
+Message-ID: <ayPosHeWqK0erOzy@seanjc-mac.roam.internal>
+Subject: Re: [PATCH 1/2] KVM: x86: Apply the userspace MSR filter in the WRMSR fastpath
+From: Sean Christopherson <seanjc@google.com>
+To: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+Cc: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-On Thu, 17 Dec 2026 13:26:31 +0000, David Sauerwein wrote:
-> Once a VM is set up and running, typically only a few KVM capabilities
-> need to be toggled on and off. A VMM that sandboxes itself would like to
-> refuse the rest from that point on, so that a VMM compromised later
-> cannot grant itself capabilities the VM was never configured with.
->
-> A seccomp filter cannot express this. KVM_ENABLE_CAP is one ioctl number
-> for every capability, and which capability is being enabled sits in
-> struct kvm_enable_cap behind the ioctl's pointer argument, where a
-> filter cannot reach. Denying the ioctl outright would also deny the
-> capabilities a VMM legitimately toggles while the VM runs, such as
-> KVM_CAP_MANUAL_DIRTY_LOG_PROTECT2.
+On Thu, Dec 17, 2026, Ahmed Abdelfattah wrote:
+> On Thu, Dec 17, 2026 at 10:53:05AM +0000, sashiko-bot@kernel.org wrote:
+> > In addition, every non-fastpath, non-x2APIC WRMSR exit hits the default
+> > case and returns EXIT_FASTPATH_NONE, where kvm_emulate_msr_write() calls
+> > kvm_msr_allowed() a second time.
+> 
+> Right, that second lookup is pointless.  x2APIC MSRs bypass the filter
+> anyway, so the check only matters for MSR_IA32_TSC_DEADLINE.  I'll move
+> it into that case in v2.
+> 
+> > Moving the check into the MSR_IA32_TSC_DEADLINE case avoids the duplicate
+> > lookup on non-fastpath exits, and caching whether writes to that MSR are
+> > allowed in kvm_vm_ioctl_set_msr_filter() (which already synchronizes SRCU
+> > and kicks vCPUs) would keep SRCU out of the fastpath altogether.
+> 
+> I'd rather not add cached filter state for this.  What's left is one
+> SRCU read-side section per TSC deadline write handled in the fastpath,
+> which is small next to the VM-Exit itself, and every WRMSR that goes
+> through the full path already pays the same.  Happy to do it if the
+> maintainers prefer, though.
+> 
+> I'll wait a few days for other comments before sending v2.
 
-What is the usecase for toggling it?  That said, if there's one
-I would make it an in-kernel, unmodifiable list of capabilities,
-triggered by KVM_CAP_LOCK_ENABLE_CAP itself (and of course including
-KVM_CAP_LOCK_ENABLE_CAP itself).
-
-Paolo
-
-> KVM_CAP_LOCK_ENABLE_CAP only locks down KVM_ENABLE_CAP. Capabilities
-> enabled beforehand stay enabled. Behaviour is unchanged for a VM that
-> never installs an allowlist.
->
-> The allowlist bitmap is KVM_ENABLE_CAP_ALLOWLIST_BITS (512) wide. That
-> also caps the KVM_CAP_* numbers it can express; the highest capability
-> today is 253.
-
+I think I'd prefer to retroactively disallow intercepting MSR_IA32_TSC_DEADLINE
+when TSC_DEADLINE is advertise to the guest and the local APIC is in-kernel.
+I don't even know if I'd bother with a code change, just update the docs.
