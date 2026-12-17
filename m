@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507560;
-	b=ZNy4P1OnEklfh4Y4zQYrRJpTyXunZeqsvGQV+U38xSEVpv5rHIwwCgfC4aZHn9TaMNF0
-	 yTSlitqLVT8aSnv6w8Wx7O+2TjohR2R8snFRG7TIbqxenEZdrMFwvVecWbdQDkQufqmyE
-	 UfgVzUDYC/7j9LweNyF/kufcrpzbZklOx+r+KBru54nt01jb83A8OrRvy7pPby85pbagK
-	 Ee4sMHHQcNpIY7YkWChqbumbWRNRXTxUG1pIGVFRpNr5DnVnk0Jzd8+qfMXOjVxkhdCvz
-	 PMz7txapvdFujqo3Akd9HWQODm+rUc11MC+CSv7UIBOdbfKSaYgoJ58s8KzZmqx+Tyw==
+	t=1797507561;
+	b=wEWD7x+NkubP1czPXB86ihWSsf8uX9KhmoItQzBkjYEAvb34LTHfHCvuz8PctCgjlF+o
+	 Gwd/Kno+2ErhD0NIrIqObuTOY9+of2HSnNniO7gDOpfTxRu9xoYOYX75Uaf2PXwtPu3tn
+	 FJJlPMOxBNcrMJCPL5twMFVeV+2JGWV8CyKVjsN+znnpeDiW1GjteUHll9piD0y8VoU6E
+	 zUQvdLc1N5MwtRSiDJNehjpwn/f1HFpSjD5sT9VyIMMGXTtb3IXRas+13GryLohUJm7eV
+	 b1r0Vr2jhgord+cQcc6RtLg5a/v8r+OOIEMP+S+4Z++f3zwkwsQH308JntumVQcwtCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507561;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ztjGIZi4VuhNBsaLGUzqy3LKECKmOApFUOk0WwFKS6E=;
-	b=w1D0XiGKDMjsqNf8+94BaJ1SEsFn1P1fW/f/qnhZj57Qi9O0UltUJcJlQZXtWhGjHjC/
-	 tVOZMTIGk7YyOb/QYShd/3BTGbv44r7nsc7VBxn+cp8zO2Y0J4R9t5vY4d1kBH1pH1ZG5
-	 d3vxdNl4DTIQ40SDtYUJzrndLK/ic/Eiiw1g1oZMK5L2pZC9W1khW3jDcpk+w0VkC4Fm7
-	 WeY9Q8n5e3ezk60g+fmktXry4eo4P9uGZ/map1PptHPJuyvQXnofAN3ZvxlMUaaXLZFoE
-	 8qnbmL93X0zHAXe6oLgfo1SlOqpzpqSLf0HHy95LnpyEhJIRVYfmGFAIJI8KpYc+uVQ==
+	bh=I/qgTEWzxqjldVYh4tj29jx6KCTjmLzima6AEFI2VT4=;
+	b=MegeEBlqw2quDGvRqfxKl81kr2n2xAAev2+Z67Zrokx23z9jvFxfcW6J6yYow5JbG3N6
+	 YU1bamV9SEQLbgc6fMh8f93YdsLe06hPDFwdu8n7nhgpEaaPJy/GiqujcNp1Jo59hN0AO
+	 2YbiCBtM7jM32VpDxZgT3tIBfb2TTL/zWsMw3JqO87ATgwfEIpqR2YzPfeikUP/r6E6XD
+	 Av1/u380LiPurWDeP8/VXtX6a8OVeJd5wgGt29klzZnAM3NVZCu2gzr5UkcNtOyYzBIEe
+	 4U+/oX/D9MFa0PrL8BTSSkPO4LA3lr8yET36pQb4v4ENJSgmaEuqqrER8uuTT+bzh0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AjBzIp4h;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dz+tPg4J;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EEDF3606A33F
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 11:39:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEDF3606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AD78E606A68C
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 11:39:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD78E606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AjBzIp4h
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dz+tPg4J
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BB4ED1AC1;
-	Thu, 17 Dec 2026 03:39:15 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6D3B81575;
+	Thu, 17 Dec 2026 03:39:17 -0800 (PST)
 Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 124D73F86F;
-	Thu, 17 Dec 2026 03:39:16 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B4DBC3F86F;
+	Thu, 17 Dec 2026 03:39:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797507558; bh=kUsTkuTxfK9j6EDz9IBuY02w1geLlmV09EcwrpQkLxw=;
+	t=1797507560; bh=HydD2gmh4dpQJ/6+wNqtDFauJiULLFnZCHDR/7uhkQE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=AjBzIp4h7+YvX1d8SAlZSvd75bXM5+j/D7KPEz9l8eAgmJ5xV71KMgyXF98eM0JFZ
-	 odOIWQJmY2oVepFp7UN5MiK/tJETAoIl/0rzhp+6Mmgw2Q2rUDua6yO1fkvIPwO0cZ
-	 FlVIgDRtBWN+OMomkguXvQWykoXpr7v/v2grFmb8=
+	b=dz+tPg4JAgFhu1VmYJGhVY2efqoaCX0VlHt5eLyXGMqicQUhEbxFFD3hn6lWRyoTf
+	 KBaMgeKMrcdokJPIYOyGAL3hFkOmzcDK4y3qvhABwHstp/y9F6uEcCboB8MRi/cOd8
+	 BfVGJA/ZggChTdgiXu2GSCMAAfbZy2MDf1QZ7Mvg=
 From: Sascha Bischoff <sascha.bischoff@arm.com>
-Date: Thu, 17 Dec 2026 11:38:32 +0000
-Subject: [PATCH 05/10] KVM: arm64: gic-v5: Simplify validation of the guest
- IST format
+Date: Thu, 17 Dec 2026 11:38:33 +0000
+Subject: [PATCH 06/10] KVM: arm64: gic-v5: Add a helper for RAZ/WI IRS
+ registers
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -57,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-kvm-vgicv5-fixes-v1-5-4e187e919e8f@arm.com>
+Message-Id: <20261217-kvm-vgicv5-fixes-v1-6-4e187e919e8f@arm.com>
 References: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
 In-Reply-To: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
@@ -69,59 +69,198 @@ Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
  Sascha Bischoff <sascha.bischoff@arm.com>
 X-Mailer: b4 0.15.2
 
-The virtual IRS advertises linear ISTs without metadata. Userspace
-restore also rejects IDR2 values that advertise two levels or
-metadata.
+The descriptors for unimplemented IRS registers repeat the same
+read-as-zero and write-ignore handlers.
 
-Check that IST_CFGR selects a linear table with 4-byte entries.
-Keep checking the LPI ID width against the limits advertised in
-IDR2.
+Wrap those handlers in a descriptor helper and keep each register's
+existing width and access sizes.
 
 Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 ---
- arch/arm64/kvm/vgic/vgic-irs-v5.c | 26 ++++++--------------------
- 1 file changed, 6 insertions(+), 20 deletions(-)
+ arch/arm64/kvm/vgic/vgic-irs-v5.c | 129 +++++++++++++++-----------------------
+ 1 file changed, 50 insertions(+), 79 deletions(-)
 
 diff --git a/arch/arm64/kvm/vgic/vgic-irs-v5.c b/arch/arm64/kvm/vgic/vgic-irs-v5.c
-index 2fee7132f8a23..8860b9987c75e 100644
+index 8860b9987c75e..3f8d1bd0e6848 100644
 --- a/arch/arm64/kvm/vgic/vgic-irs-v5.c
 +++ b/arch/arm64/kvm/vgic/vgic-irs-v5.c
-@@ -334,29 +334,15 @@ static void vgic_v5_mmio_write_irs_spi(struct kvm_vcpu *vcpu, gpa_t addr,
- 
- static bool vgic_v5_ist_cfgr_valid(struct vgic_v5_irs *irs)
- {
--	unsigned int expected_istsz;
-+	unsigned int lpi_id_bits = irs->ist_cfgr.lpi_id_bits;
- 
--	if (irs->ist_cfgr.lpi_id_bits < irs->idr2.min_lpi_id_bits ||
--	    irs->ist_cfgr.lpi_id_bits > irs->idr2.id_bits)
-+	if (lpi_id_bits < irs->idr2.min_lpi_id_bits ||
-+	    lpi_id_bits > irs->idr2.id_bits)
- 		return false;
- 
--	if (!irs->idr2.istmd)
--		expected_istsz = GICV5_IRS_IST_CFGR_ISTSZ_4;
--	else if (irs->ist_cfgr.lpi_id_bits >= irs->idr2.istmd_sz)
--		expected_istsz = GICV5_IRS_IST_CFGR_ISTSZ_16;
--	else
--		expected_istsz = GICV5_IRS_IST_CFGR_ISTSZ_8;
--
--	if (irs->ist_cfgr.istsz != expected_istsz)
--		return false;
--
--	if (irs->ist_cfgr.structure && !irs->idr2.ist_levels)
--		return false;
--
--	if (!irs->ist_cfgr.structure)
--		return true;
--
--	return irs->ist_cfgr.l2sz == irs->idr2.ist_l2sz;
-+	/* IDR2 advertises only linear ISTs without metadata. */
-+	return irs->ist_cfgr.istsz == GICV5_IRS_IST_CFGR_ISTSZ_4 &&
-+	       !irs->ist_cfgr.structure;
+@@ -702,6 +702,10 @@ static int vgic_v5_mmio_uaccess_write_irs(struct kvm_vcpu *vcpu, gpa_t addr,
+ 	return 0;
  }
  
- static u64 vgic_v5_read_irs_ist_baser(struct vgic_v5_irs *irs)
++#define REGISTER_IRS_V5_RAZ_WI(off, length, acc)				\
++	REGISTER_DESC_WITH_LENGTH(off, vgic_mmio_read_raz,		\
++				  vgic_mmio_write_wi, length, acc)
++
+ static const struct vgic_register_region vgic_v5_irs_registers[] = {
+ 	/*
+ 	 * This is the IRS_CONFIG_FRAME.
+@@ -718,10 +722,8 @@ static const struct vgic_register_region vgic_v5_irs_registers[] = {
+ 					  vgic_mmio_write_wi, NULL,
+ 					  vgic_v5_mmio_uaccess_write_irs, 4,
+ 					  VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_IDR3, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_IDR4, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_IDR3, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_IDR4, 4, VGIC_ACCESS_32bit),
+ 	REGISTER_DESC_WITH_LENGTH_UACCESS(GICV5_IRS_IDR5, vgic_v5_mmio_read_irs_misc,
+ 					  vgic_mmio_write_wi, NULL,
+ 					  vgic_v5_mmio_uaccess_write_irs, 4,
+@@ -750,26 +752,21 @@ static const struct vgic_register_region vgic_v5_irs_registers[] = {
+ 	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_CR1, vgic_v5_mmio_read_irs_misc,
+ 				  vgic_v5_mmio_write_irs_misc, 4,
+ 				  VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_SYNCR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4,
+-				  VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_SYNCR, 4, VGIC_ACCESS_32bit),
+ 	REGISTER_DESC_WITH_LENGTH_UACCESS(GICV5_IRS_SYNC_STATUSR,
+ 					  vgic_v5_mmio_read_irs_misc,
+ 					  vgic_mmio_write_wi,
+ 					  vgic_v5_mmio_uaccess_read_irs_status,
+ 					  vgic_mmio_uaccess_write_wi, 4,
+ 					  VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_SPI_VMR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_SPI_VMR, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+ 	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_SPI_SELR, vgic_v5_mmio_read_irs_spi,
+ 				  vgic_v5_mmio_write_irs_spi, 4,
+ 				  VGIC_ACCESS_32bit),
+ 	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_SPI_DOMAINR, vgic_v5_mmio_read_irs_spi,
+ 				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_SPI_RESAMPLER, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4,
+-				  VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_SPI_RESAMPLER, 4, VGIC_ACCESS_32bit),
+ 	REGISTER_DESC_WITH_LENGTH_UACCESS(GICV5_IRS_SPI_CFGR,
+ 					  vgic_v5_mmio_read_irs_spi,
+ 					  vgic_v5_mmio_write_irs_spi, NULL,
+@@ -810,81 +807,55 @@ static const struct vgic_register_region vgic_v5_irs_registers[] = {
+ 					  vgic_v5_mmio_uaccess_read_irs_status,
+ 					  vgic_mmio_uaccess_write_wi, 4,
+ 					  VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_MAP_L2_ISTR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_MAP_L2_ISTR, 4, VGIC_ACCESS_32bit),
+ 
+ 	/*
+ 	 * The following registers are only for running VMs. They are not yet
+ 	 * supported as we don't currently support nested, so expose them as
+ 	 * read-as-zero/write-ignored.
+ 	 */
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VMT_BASER, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VMT_CFGR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VMT_STATUSR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VPE_SELR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VPE_DBR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VPE_HPPIR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VPE_CR0, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VPE_STATUSR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VM_DBR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VM_SELR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VM_STATUSR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VMAP_L2_VMTR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VMAP_VMR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VMAP_VISTR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VMAP_L2_VISTR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_VMAP_VPER, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_SAVE_VMR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_SAVE_VM_STATUSR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VMT_BASER, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VMT_CFGR, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VMT_STATUSR, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VPE_SELR, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VPE_DBR, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VPE_HPPIR, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VPE_CR0, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VPE_STATUSR, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VM_DBR, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VM_SELR, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VM_STATUSR, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VMAP_L2_VMTR, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VMAP_VMR, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VMAP_VISTR, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VMAP_L2_VISTR, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_VMAP_VPER, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_SAVE_VMR, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_SAVE_VM_STATUSR, 4, VGIC_ACCESS_32bit),
+ 
+ 	/* MEC, MPAM, SWERR - all unimplemented */
+ 
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_MEC_IDR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_MEC_MECID_R, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_MPAM_IDR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_MPAM_PARTID_R, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 4, VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_SWERR_STATUSR, vgic_mmio_read_raz,
+-				  vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_SWERR_SYNDROMER0,
+-				  vgic_mmio_read_raz, vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+-	REGISTER_DESC_WITH_LENGTH(GICV5_IRS_SWERR_SYNDROMER1,
+-				  vgic_mmio_read_raz, vgic_mmio_write_wi, 8,
+-				  VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_MEC_IDR, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_MEC_MECID_R, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_MPAM_IDR, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_MPAM_PARTID_R, 4, VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_SWERR_STATUSR, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_SWERR_SYNDROMER0, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
++	REGISTER_IRS_V5_RAZ_WI(GICV5_IRS_SWERR_SYNDROMER1, 8,
++			       VGIC_ACCESS_64bit | VGIC_ACCESS_32bit),
+ 
+ 	/* CoreSight identification registers */
+ 	REGISTER_DESC_WITH_LENGTH(GICV5_CORESIGHT_DEVARCH,
 
 -- 
 2.34.1
