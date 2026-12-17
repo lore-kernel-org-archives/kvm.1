@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520533;
-	b=q2//4yKEH5yYWWBE2tbGJrvGGlbKlzrTCY0tH+4uEMiFR6WUiFNOWIf0mdWAtJxhKxul
-	 PkjSxoac07Uics3L/tXxsWFbsFAlRjHXtgcniai9u+13k8WM9xi5Sz7T38AXZNoaGNuF6
-	 95gL36hE5DaMH7m7uzsP4aqITNidQEWMrmdaDLP/F5eoswUfIBsq9y6bP8o8W+d/sWOBJ
-	 SClk6MrX22YAba9nLlN+0TRJFt88pNW/9+X46beeTWmGZlBwHEUqk8R0zc9nc8WHDfOZI
-	 mn5QnHzxQrKX9DvaLLkCWSALt7dZUOSffRlWyRem4PXy/xocS3cSVARopv9s2Ydk+rQ==
+	t=1797520682;
+	b=GBDKCRB+dUdgX2cWUXicfGUnZmjIJJjmV9jXlAjWS1G30gHZLHzJR9WOekyd9u6YZUX3
+	 IgCYbLtDI94EfuaYipkeicCJ+nr2wg6iulIskGv8SnhH+OkieF5wlzWRQsv3vIRRHEHPz
+	 kQxs6/6bZi8SPIO4pE4z8HzBbEdcWLOELYEXNCyysxYtZFYKNYQHNJirCWkzzYvgz59Zx
+	 pFKNYbMI7HMnj2yBNAFqDmh8aSJpuLXI+HnLIWVbsRHVxpKJJxet2Ln8t8pQ6S80yUj7j
+	 I+pXUhl+Xc2EpOI6/km7uU+lJKSx05YLOBzMwxJxTuu3PS1cfOTnQwJnQcUySGd7fnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520682;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=USdEDCwfruDaTQt/E2JHL7odMAHyYmdDfK0mJdHsnw4=;
-	b=VKKMo1zrwZwEGWfal3/0NtQwqy405FVtAQAQoRd+NpoBEA51czukmU9vOtcN6pjzDlAL
-	 AG45Y2f7jRYYGJeYxbZ29ibLLrzGvU3H0vxUnnYSMKc16p01lMfIU+gbt2GQD4pzJKqQ/
-	 g4OQEJv8yyEqyZugfGcwwGGzaSLSNKeLkjBhZnN2NvQQikOTllWYXmA+//cAmIl4U3wPX
-	 snmQkkZ7IxYjQbTySQoEpexjJ0GDPX+4UJqZhb2UdxrNPmGQG97ieVjmAV5EhUtRKMPGA
-	 dvH5N4NRm/n7IhZalHriy2MJPmyv8t9RBm0gMIam6WCCr5i+Z9YCJdwnvHDAh97PD2g==
+	bh=kFw31rXuAumhBdqmaQFoLjRRBm2fWhikQsMr0W/gaOo=;
+	b=n2DxiVMnHtPA9PxDDminRyOvtL3b89DIU3yW3bAJmoATfzw66CLn6Bh+ntgOO8iMsyqq
+	 b2zdprbskP9vrZNQs8o6wODdbl65fuRZVUNpconhXtWDAnQiIuYOIGOF4y3pDnqgMmbF3
+	 Xb3VQFuztyCTGGl7v3Z+EOm6/oRrWFYpQdikajuYlsTVeQAUH2ZpCGjDL6Ki+kHPcV35m
+	 Qykvk7q+kWJHT0jVt8uymb3brzi++BUON5mnP58sCfU7kUc+KaR/g+ddigyPk2yrX9CdE
+	 cI2phiVMama27NFeFhzNeu6DJBqygHvTHWOFMQdaUNDhqkv95ZDyL+xYgXiHX2J64Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YywFtHaK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9jS4do5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18D7606A323
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 15:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8083606A688
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 15:18:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YywFtHaK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B56F1F000D9;
-	Thu, 17 Dec 2026 15:15:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9jS4do5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13C11F00AEB;
+	Thu, 17 Dec 2026 15:18:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520533;
-	bh=USdEDCwfruDaTQt/E2JHL7odMAHyYmdDfK0mJdHsnw4=;
+	s=k20260515; t=1797520682;
+	bh=kFw31rXuAumhBdqmaQFoLjRRBm2fWhikQsMr0W/gaOo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YywFtHaKHJENUPsOBSuG8sv7CPUEAvRFuM601mrl9uJRL6n/00S7o0x+i0iBXxTwa
-	 zyROXKZHfhc3JgpOTU0PAvxjzvs8Ou0WuCVFd+d5J4uUJEE34d7rCk+dmQur5MIIXr
-	 FgEgWUO0oHn3SDdleOIXIvZP0cx5JcKHQlNPXHdkBtilRW0JsRjLUGM3/D8saq/CAD
-	 WJS2c02clVAuBq/Mxgdx1ZpuCXkM7YWzUuJT6JEOiYpyFS1S8g3IbRGPQagOHiYcNb
-	 zcl9dP3TZtqfM8q3upkXrVhKeI7HlufN2fK+yeZlLbBxRdYfDBX10CafaCyoHs3kce
-	 UrvpPtI3tgYHQ==
-Message-ID: <sashiko-outbox-275534@kernel.org>
+	b=W9jS4do5wC4248u4hWF2Cjwy7SKUmJDxkyT3jCzROpTSKY2QZ6iSZLM6vi0VGRTsx
+	 Ht3LQbYtLGU7+extqDdbYw7ZGSXIfhqJle22T1SoaUWzMPJvzYgej86FsS/7i7C/8K
+	 NSZXL6w93vteol1foVNeVJTKy/ljOJ4k9JyHs8ptayN2zB8O9mZ54HyHRmxAtUbeLZ
+	 yZ1ZPLOYSmodafLtGjb77LF8IAPdWNWrnvVjHwxn1/lW8qQFNR/oggnqod6QZB5J5B
+	 Z81A4D5O3LI3kt/YeIs1B8W1bFHScB0NyxTnzefgEtUhWegnu0pRuvCGASGpgJ7XxL
+	 hp78svynjTF9w==
+Message-ID: <sashiko-outbox-275543@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] KVM: SVM: Wake vCPUs with pending IRQs when the GA
- log overflows
+Subject: Re: [PATCH 1/2] iommu/amd: Notify KVM when the guest APIC log
+ overflows
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Guanghui Feng" <guanghuifeng@linux.alibaba.com>
 Cc: kvm@vger.kernel.org
-In-Reply-To: <20261217144344.508071-3-guanghuifeng@linux.alibaba.com>
+In-Reply-To: <20261217144344.508071-2-guanghuifeng@linux.alibaba.com>
 References: <20261217144344.508071-1-guanghuifeng@linux.alibaba.com>
- <20261217144344.508071-3-guanghuifeng@linux.alibaba.com>
+ <20261217144344.508071-2-guanghuifeng@linux.alibaba.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
@@ -61,150 +61,84 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 15:15:33 +0000
+Date: Thu, 17 Dec 2026 15:18:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] KVM: SVM: GA log overflow scan holds kvm_lock across
-  cond_resched()
-- [Medium] KVM: x86: kvm_wake_vcpus_with_pending_irr() scans running and
-  non-AVIC vCPUs
-- [Medium] iommu/amd: KVM overflow scan races ahead of GALogRun after
-  restart
+- [Medium] iommu/amd: notify GA overflow before confirming GALogRun in
+  hardware
+- [Low] iommu/amd: misplaced __rcu qualifier on
+  iommu_ga_log_overflow_notifier
 --
 
-commit a88ecc648139b0470ba56d9842b16ef5753b4121
+commit c23dac7dbeb323239800c6c93c093699a2417205
 Author: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 
-KVM: SVM: Wake vCPUs with pending IRQs when the GA log overflows
+iommu/amd: Notify KVM when the guest APIC log overflows
 
-This commit registers an AMD IOMMU GA log overflow notifier that schedules a
-work item to walk all VMs and wake any vCPU with a pending IRR bit in its
-vAPIC backing page.
+This commit adds an RCU-protected notifier for AMD IOMMU guest APIC log
+overflows and invokes it after restarting the GA log in the GA interrupt
+thread.
 
-> diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
-> index 68baefabe0f56..f4656a4cf6918 100644
-> --- a/arch/x86/kvm/lapic.c
-> +++ b/arch/x86/kvm/lapic.c
-> @@ -834,6 +834,48 @@ int kvm_lapic_find_highest_irr(struct kvm_vcpu *vcpu)
-
-[ ... ]
-
-> +static void kvm_wake_vcpus_with_pending_irr(struct kvm *kvm)
-> +{
-> +	struct kvm_vcpu *vcpu;
-> +	unsigned long i;
-> +
-> +	/*
-> +	 * Read the backing page directly: irr_pending is only a software hint
-> +	 * that hardware posting does not update.
-> +	 */
-> +	kvm_for_each_vcpu(i, vcpu, kvm) {
-> +		if (lapic_in_kernel(vcpu) &&
-> +		    lapic_has_pending_irr(vcpu->arch.apic))
-> +			kvm_vcpu_wake_up(vcpu);
-> +	}
-> +}
-
-[Severity: Medium]
-Should this filter out non-blocking and non-AVIC vCPUs before reading
-apic->regs?
-
-Reading up to eight IRR words across two cachelines on every running vCPU
-snoops hot vAPIC backing pages across sockets, and any pending IRR bit then
-takes the full smp_mb() path in rcuwait_wake_up().  Blocking vCPUs in
-unrelated non-AVIC or non-passthrough VMs with masked IRR bits also take
-spurious wakeups.
-
-Only blocking vCPUs with active AVIC and posted IOMMU IRTEs can miss a GA
-log entry on overflow, so checking kvm_vcpu_is_blocking() and
-kvm_vcpu_apicv_active() (or VM passthrough/AVIC state) before touching
-apic->regs avoids both.
-
-> +
-> +void kvm_lapic_wake_vcpus_with_pending_irr(void)
-> +{
-> +	struct kvm *kvm;
-> +
-> +	guard(mutex)(&kvm_lock);
-> +	list_for_each_entry(kvm, &vm_list, vm_list) {
-> +		kvm_wake_vcpus_with_pending_irr(kvm);
-> +		cond_resched();	/* yields the CPU, not kvm_lock */
-> +	}
-> +}
-
-[Severity: High]
-Can an untrusted passthrough guest starve kvm_lock across the host through
-this scan?
-
-avic_vcpu_blocking() leaves IsRunning=3D0 and GALogIntr=3D1 armed even after
-cli; hlt, where kvm_vcpu_check_block() stays false and wakeups loop back to
-schedule() without calling avic_vcpu_unblocking().  MSI-X traffic from an
-assigned device can then repeatedly overflow the 512-entry GA log.
-
-Because avic_ga_log_overflow_notifier() re-queues avic_ga_log_overflow_work
-with no rate limit, overflows during a scan trigger back-to-back full walks.
-Holding kvm_lock across cond_resched() stalls other global callers such as
-pvclock_gtod_update_fn() and __kvmclock_cpufreq_notifier() under contention.
-
-Rate-limiting the overflow work item and avoiding holding kvm_lock across
-cond_resched() would bound the contention.
+> diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+> index 0f04013f590d4..4b43bc5680c00 100644
+> --- a/drivers/iommu/amd/iommu.c
+> +++ b/drivers/iommu/amd/iommu.c
 
 [ ... ]
 
-> diff --git a/arch/x86/kvm/svm/avic.c b/arch/x86/kvm/svm/avic.c
-> index 96ca39c0045f1..2427072d39a1f 100644
-> --- a/arch/x86/kvm/svm/avic.c
-> +++ b/arch/x86/kvm/svm/avic.c
-
-[ ... ]
-
-> @@ -279,6 +280,19 @@ static int avic_ga_log_notifier(u32 ga_tag)
->  	return 0;
+> @@ -1053,6 +1054,34 @@ int amd_iommu_register_ga_log_notifier(int (*notif=
+ier)(u32))
 >  }
+>  EXPORT_SYMBOL(amd_iommu_register_ga_log_notifier);
 > =20
-> +static void avic_ga_log_overflow_scan(struct work_struct *work)
+> +static void (* __rcu iommu_ga_log_overflow_notifier)(void);
+
+[Severity: Low]
+Should __rcu go before the asterisk here?
+
+Placing __rcu after * attaches noderef and address_space(__rcu) to the
+pointer variable rather than the pointed-to function type, triggering
+sparse warnings in rcu_assign_pointer() and rcu_dereference() (and
+misplacing the BTF type tag).
+
+Using static void (__rcu *iommu_ga_log_overflow_notifier)(void); matches
+what rcu_check_sparse() expects.
+
+[ ... ]
+
+> +static void amd_iommu_ga_log_overflow_handler(struct amd_iommu *iommu)
 > +{
-> +	kvm_lapic_wake_vcpus_with_pending_irr();
-> +}
-> +
-> +static DECLARE_WORK(avic_ga_log_overflow_work, avic_ga_log_overflow_scan=
-);
-> +
-> +static void avic_ga_log_overflow_notifier(void)
-> +{
-> +	/* One work item coalesces overflows without delaying the scan. */
-> +	queue_work(system_dfl_long_wq, &avic_ga_log_overflow_work);
+> +	amd_iommu_restart_ga_log(iommu);
+> +	/* Dropped entries still leave their interrupts pending in vAPIC IRR. */
+> +	iommu_notify_ga_log_overflow();
 > +}
 
 [Severity: Medium]
-Can the overflow scan inspect APIC_IRR before the IOMMU finishes restarting
-the GA log, leaving a blocking vCPU halted with a pending interrupt?
+Can iommu_notify_ga_log_overflow() run before hardware has actually
+restarted the GA log?
 
-amd_iommu_ga_log_overflow_handler() calls iommu_notify_ga_log_overflow()
-right after amd_iommu_restart_ga_log().  Inside amd_iommu_restart_log(),
-iommu_feature_enable(iommu, cntrl_log) ends with a posted writeq() to
-MMIO_CONTROL_OFFSET without polling MMIO_STATUS_GALOG_RUN_MASK =3D=3D 1 (un=
-like
-iommu_ga_log_enable()):
+amd_iommu_restart_ga_log() -> amd_iommu_restart_log() ends with a posted
+writeq() to MMIO_CONTROL_OFFSET via iommu_feature_enable() and does not
+poll MMIO_STATUS_GALOG_RUN_MASK.  Unlike iommu_ga_log_enable(), it does
+not wait for hardware to assert GALogRun.
 
-CPU0 (IOMMU IRQ)                  CPU1 (kworker)
-amd_iommu_ga_log_overflow_handler()
-  amd_iommu_restart_ga_log()
-    writeq(CONTROL_GALOG_EN)  /* posted; GALogRun still 0 */
-  iommu_notify_ga_log_overflow()
-    queue_work(...)
-                                  avic_ga_log_overflow_scan()
-                                    lapic_has_pending_irr() -> false
-  [IOMMU posts MSI to vCPU while GALogRun =3D=3D 0: sets IRR, drops GA log]
-  [hardware asserts GALogRun =3D=3D 1]  <-- vCPU misses wakeup and stays ha=
-lted
+GA IRQ thread                     KVM / IOMMU hardware
+amd_iommu_restart_ga_log()
+  writeq(MMIO_CONTROL_OFFSET)     (posted; GALogRun still 0)
+iommu_notify_ga_log_overflow()    KVM scans vAPIC IRR
+                                  device IRQ sets IRR, GA entry dropped
+                                    <-- wakeup lost
+                                  hardware sets GALogRun =3D 1
 
-If status & status_run_mask is still set, amd_iommu_restart_log() also
-returns early without restarting the log while the overflow handler still
-runs the scan.  Polling MMIO_STATUS_GALOG_RUN_MASK in the restart path
-before notifying KVM would close this window.
+In that window, a blocked AVIC vCPU whose IRR is updated after KVM's
+scan misses its wakeup and stays stranded until another event arrives.
+The same happens if amd_iommu_restart_log() returns early while the log
+is still halting.
+
+Polling MMIO_STATUS_GALOG_RUN_MASK with a timeout before notifying would
+close this window while still notifying unconditionally on timeout.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217144344.5080=
-71-1-guanghuifeng@linux.alibaba.com?part=3D2
+71-1-guanghuifeng@linux.alibaba.com?part=3D1
