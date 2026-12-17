@@ -1,120 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522584;
-	b=lDCAsQZSFt5UKeB8jRsJ0DAmcsGrKkch43K04LH3XsgNsxRuLK092biIwF4ykhu+P1fR
-	 lZI9eXkrAwoIl5WagzG4Ye+AK+C26n6AbXGwgwqvhj33Y+vEvoa75Jg7YZ2w6C1Hmp+5T
-	 JlhhQzB24oRSydb+pG2+X4rld2jQ0j98oUzkXkPDEd0Q2Js16V5Mjy48YyP4cmzXYsTbz
-	 Y47dGXWENaoUFRiriI+0xp9FKjJ4Gr/va/tOsxReGpwqBiT6nV1afqc7nQT7Hn1j00cGP
-	 X4BV64ct9Chs35v3EY9choA0B8+F9jzZ6ebRdDP42iOVjKZzfnd4A/xD4WNyrslNhPA==
+	t=1797522894;
+	b=Bt97lTYSLZI6TjnUe4jq/H7P4OmZdz3/rKkRUmJU5B0dEVo1KydTgcCSVLhxK+ZyokI6
+	 IMbaJwq0jt77WxvTwLlVHBvceQRdV3wi0ZGeryHqeCFAloSjl2GgVwryX48UvSVeUy0Cs
+	 NkGdl6KsMt4Z5URn8ibo9/reAZZIfjFcvXn7Ql7/Tz5X2IwO5ZWRPyCHjIuzlj2jvpcZL
+	 oufu8ymJXzgY5EMOsK1h+/S2KtUk1hs0Ei1KcNmxrAl/HltHYgppGv1JNqs366XZY5oIb
+	 B7bd04p3AzQIhD3z2SpZZcHnXMm9966ts97f7Jh392urKh7MAjN2b/gF1TTdhyOR4tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522584;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 From:To:Cc:Subject:Date:Message-ID:X-Change-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=YPRQMF2WeJTjXcCZffOtcuFZgSV6nS7EtjuN9cTSsMM=;
-	b=NC00ddlkZmYU+dzPQs2dSI9+rExhhCOVbJf/WGlO3vWOjEpVXofZtwoK64ZjnYk8jq7v
-	 pCdzrBjPmL4tVrZbw0XshV2+HUKGwGgXE33cCXCk5YwiQ7XHUVCTpTxjr22YDzJ9ymxUF
-	 xAgbPbZMmqYzg3oJmNTAaGvtaAZOvQleBLzcHtiE6B8v89cHVTp6mb7RHMGsy99+KmQFU
-	 CiNcUT2UnIzOQAUgha5tc7lJDMIi7H3GMe4bAr69RlSqe2RxrvnKuZmzPRCwn07m1lZfE
-	 ytEscDnk+cxyaVntrRJrSIxFstIYU6f+/6ac1WlqQsycwjTbcXTjNlVB5X+KeHJgz7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522894;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9L9hBtx4eG/2WrktIVip53N8fDZIuANFQHNafJIHTmc=;
+	b=WShpyeSQbe8adWxTYF2jP92vrPRUpFu5vCUpRp/nPR12bb97ptti3M1S8NF6TbL0JKyP
+	 R949DjEoDdDdeEvWDgKAzzMqkEdnmkSNy6OJe7GOWOBytcy7lIJgk7kVBI/b9VkiMeeiD
+	 jJo//tQzFVfBj4rqEv746MpQmRWVJkBeZR3Zk1bHIOWdYpMpMMOTyFz0K6hTS5hU7+xsC
+	 w26X0LHr3m3BeGiyE4WNZxh52wO+Dv8Ifw/Wpj4POsM3xxxubwv5th849zlLwDdG3ZlFH
+	 qquLGZnb4T4Qyysq7JasXvsDtpu97vsmiLJf9N0o48iMgyqLriZz4yx85eXlUNNxXeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=YNJPAVaa;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ls1osmkd;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318CE606A337
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 15:49:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 318CE606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jd979LPr;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 68468606A323
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 15:54:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68468606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=YNJPAVaa;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Ls1osmkd
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 7BE7C1300549
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 10:49:43 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:49:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797522582; x=1797526182; bh=YP
-	RQMF2WeJTjXcCZffOtcuFZgSV6nS7EtjuN9cTSsMM=; b=YNJPAVaa0d+wwbkJ0b
-	W4v538MJ6LG3OD/FIBgSjys8jo9oIXLfPv20+mWtOSI34Fz0A7TseyS/NuH7gwHF
-	45wxsAav5NmPNpjHeDh1wMEbwIc3b+9q7umDYLhSppHRq2MQz7xU5NsBDmvNG2Gn
-	bJbkvnhmLMogXuskZo076cXXYCKceFfpkMQvlrvlb/+Y3+dRO5tHYrwWmLb0aKv6
-	6BP4O1/OLZU6jsKe+BG/Fy2cCS//J8BN+aIbn8G1BgLD0E0n6J4bmAUs0QwpNa3H
-	kH7IFERnHAhet9UI09EiC/GbbntFJfoT/dqD27CDLp1dQ+zCehh/GfltKqBfUvi3
-	B+EA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797522582; x=1797526182; bh=YPRQMF2WeJTjXcCZffOtcuFZgSV6
-	nS7EtjuN9cTSsMM=; b=Ls1osmkdemM38v62FK+agzeCRgOuhfp0b97eaWqNBLSN
-	N2uqrFfVpwnhoerOpy5I8OPVS8ADoa/1+AvKjGr702YzjblWNUo3mAxHUipN8aGL
-	c8FPK7hDFcQ830D8aNa0UAXpx2oGKSG+EZpxnkFynhPGmHvjoSxhmFlI0sfrtNQw
-	s1nQgvkD7dEmlt92xJb2beTEVMx9GMIVeMljbRs6h1YWCyATBjoMFDnA44zHhWkC
-	UVjg7fhhiBVmtHCo9iZDKrQdsjESgOTNqeA3awedqirXRXBJbJ6xG1rHfL+9woHg
-	KyvJa2RT8L40vQ0iPi38Zdjee6wsqTOhyiDtOrriGQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797522582; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:P+MzUShKgNElbE7CTd50DG+YFzdvBW1BD6v5Hbz8sKbas/z
-	RgQao/9pN5YdMkueCET+swzIc6TjcmZr2AwC8StNAJ474jAQ94H5j4YP402gQTRn
-	2S9bfBWUpXx0PDd2LYYFzCbTgcioA5SUi2EkoFFBX5ryaXk5FoVMDK5BicYTMz9w
-	m3mvXWrlLxcFCL/AbEPD8z4cXG/PqtKZi6SiAEIsaOcL0epefBymy5m+RgzOpc5+
-	eb+RG0+N/GCAZSpsSXFqgcPB+AIrIVazRcP0uaJyn2hbHgsGKckkwu3kGxU0fyrz
-	6An/8iOHOUFzGx+aHt6YsaoWBCpGIoD9DPP8L9Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:XdPZzUiOXNqMhn+wkK+HySeHFnScrurJBIdVQ6Dl+ZM=:j0gPL6q6hYJJno233IC48vrq7l7hLs68TzQEbJTdC4I=;
-X-ME-Sender: <xms:lgQka-o-CaoLQsSZZUDGGf316XcJjNEhEnsUTb-2HRMUMG5DUBBpmg>
-    <xme:lgQka3fZvHv1--ATkgDSVqC9_IiiGwhuAL4gdtdqPVxuYVpkopUYEuiSypxJ4jzYy
-    fDW9wmHHHkBrTvlmOgRedjngzFIWNs3XAoh3jOXcj7FMAfFTkzw3adPfA>
-X-ME-Proxy-Cause: dmFkZTFqUm5mjIrphFE4h2ny8bT3SsWNnIUgqWjCBNh/tzNx6XdyHuIvVYQn6MY0Bvr4ZC
-    Vi9kvmbSjeJ0gyMPBRQ38CbRP4Mlz+0DnhLJMTIaCLElB7wfHAqercew5YWonQ2o2TfX/I
-    +R8kLbVSMeU/TNX3Uhb3il/dRm8TQAOUj/OIuTPryg7U7sprwzxG8BqTaJBUbbra8lMeDX
-    4GV8akklU3pIueeFYUzBUDgy/8deP8s4ZqPo3HnlIY45iv4IxAhX9wB0pbCufJQS/1LdeV
-    GQ/ZRE7gXVJjwSjQE8GdGROlJkZSmKLeKkTTzibZPPqIG6/ytP82SsFXnn3Qi9zFZ3ewgP
-    lcQKPaTrF55Vy5gBRtHJZYMkscGMsebBEprRdNcNuST87nY5EnW33WJ7CnSRpg7ycRXUOw
-    Q+SXXUR8sk0J7cVy8IkEC3KOQpf1vMWK9oggQEsEllOICyP14bBWJIkp1+EOxfU0lAGJKR
-    5jWmAt5kQ9ep00gfT5hnKA3Rx7bWGnHgGKLjJ7hSr5c+4wYjTVaFmGm0z1XWVrtn1XS1xy
-    ryViEAOx7Ok3//ApWopJhGVUHQWvDDDScKltC6hs/v3G8JJ6NhBPaAWwtJXUOK8/YEciWL
-    D0JGIB4b99WpulwWLE6RcBIP4K9oqSNi9RTbryFqOT7kX70cERipNecaawhw
-X-ME-Proxy: <xmx:lgQka_3xsN-C48Pn3MIbpiC4__YZz9Q2sxNn-rxFrrJNdf-IMfBDtw>
-    <xmx:lgQka3Cw-LYtAK2Q-Rro4xur93p378oDhulVSyf2c4on8aHKphvPag>
-    <xmx:lgQka7cH4XMbKEdr0DoaluAmGmv1kpISAxwLfKLmm0bw_uWBjTD1PA>
-    <xmx:lgQka07040nB_rGvQ8WarBqlQKgfu-86F3HuUxOomFaC_x0QeRBUTQ>
-    <xmx:lgQkaxHy2M8A-8XsBeFtl7MmzBVAO9KzQC2TQmRFxHHAs1kcHZRq5L4e>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 40941B6006E; Thu, 17 Dec 2026 10:49:42 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
-From: Josef Bacik <josef@bacik.io>
-To:
- Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: David Woodhouse <dwmw2@infradead.org>, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] KVM: x86: Keep the master clock off if the host is a VM on kvm-clock
-Date: Thu, 17 Dec 2026 15:45:44 +0000
-Message-ID: <20261217-b4-kvm-clock-host-v1-1-ea1d2b74fc17@bacik.io>
-X-Change-ID: 20261217-b4-kvm-clock-host-8bf502940875
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jd979LPr
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 240F7143D;
+	Thu, 17 Dec 2026 07:54:50 -0800 (PST)
+Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 017D93F632;
+	Thu, 17 Dec 2026 07:54:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797522892; bh=wpDfuujEEI86Peh6OCn7Q745j62u79/Ae/LPMYIagAg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Jd979LPrmBBvFRQaYiI2oSaOmI8nw26UrXj+oS3KqTa2jt2b6uFZH1Y2d+WF9B/lF
+	 1w+oXz5G7qfGeTPJ6b4bp1DpjwXxBmYh7QWGwclkOf6Dbt3axK6ka48eb6N38JyTQL
+	 Pgy1Mx/sSiQWzmzp+YIXPxGfAX0pbU0KeMJ6lzKg=
+Message-ID: <75b6351a-5b0a-4f18-bc5a-b009d6f05ec0@arm.com>
+Date: Thu, 17 Dec 2026 15:54:49 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -124,58 +53,218 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 11/12] KVM: arm64: CCA: Support runtime faulting of
+ memory
+To: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-12-steven.price@arm.com>
+ <sashiko-outbox-273515@kernel.org>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <sashiko-outbox-273515@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-In a nested virtualization setup, if the outer VM (L1) runs on kvm-clock,
-keep the master clock off.  Otherwise its KVM can get into a loop that
-interrupts all vCPUs of all inner VMs (L2) at every timer tick.  That makes
-the inner VMs slower, no matter which clock they use themselves.
+On 16/12/2026 16:45, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issues to consider:
+> - [Medium] KVM: arm64: realm_map_protected() discards
+>   rmi_delegate_range() error code
+> - [Medium] KVM: arm64: realm_map_unprotected() ignores
+>   realm_unmap_shared_range() failures
+> - [Medium] KVM: arm64: realm_create_rtt_levels() turns RMI_BLOCKED into
+>   WARN + fatal error
+> - [Low] KVM: arm64: does realm_gmem_abort() miss exclusive/atomic fault
+>   handling?
+> - [Low] KVM: arm64: can private perm faults hit VM_WARN_ON_ONCE in
+>   realm_gmem_abort()?
+> - [Low] KVM: arm64: realm_map_unprotected() may unmap live shared
+>   mappings on races
+> --
+> 
+> commit 48a2373de69488995d7b81011d0018c024accaf2
+> Author: Steven Price <steven.price@arm.com>
+> 
+> KVM: arm64: CCA: Support runtime faulting of memory
+> 
+> This commit adds runtime stage-2 fault handling for Realm VMs, delegating
+> and mapping private guest_memfd pages via the RMM and mapping shared pages
+> as unprotected memory.
+> 
+>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>> index 655e021ed8516..997d4001ca841 100644
+>> --- a/arch/arm64/kvm/mmu.c
+> 
+> [ ... ]
+> 
+>> @@ -1889,6 +1897,64 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
+>>  	return ret;
+>>  }
+>>  
+>> +static int realm_gmem_abort(const struct kvm_s2_fault_desc *s2fd)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	gfn = kvm_gfn_from_fault(kvm, s2fd->fault_ipa);
+>> +	is_private = kvm_realm_is_private_address(&kvm->arch.realm,
+>> +						  s2fd->fault_ipa);
+>> +	VM_WARN_ON_ONCE(write_fault && exec_fault);
+>> +	VM_WARN_ON_ONCE(is_private && kvm_s2_fault_is_perm(s2fd));
+> 
+> [Severity: Low]
+> Can the RMM ever deliver a stage-2 permission fault (ESR_ELx_FSC_PERM) to
+> the host for a protected IPA, for example with RMI S2AP permission controls?
+> This rests on an RMM architectural detail that this review could not confirm.
 
-KVM gives a VM a master clock, which is a time base that all its vCPUs
-share, but only if the host has a stable TSC.  Here the host is the outer
-VM.  KVM has two checks for that, and since ef7d809987c9 changed one of them
-they disagree about kvm-clock:
+No, the RMM should never deliver such a fault. Rules CYRMT and MTZMC
+cover the situations when a REC exit can occur. Stage 2 permission
+faults only cause a REC-exit for an Unprotected IPA.
 
- - When KVM updates the master clock of an inner VM, kvm-clock is good
-   enough now, because it reports a TSC value.  So the master clock goes on.
- - At each timer tick of the outer VM, it's not good enough.  So if any
-   inner VM has its master clock on, KVM interrupts all running vCPUs of all
-   inner VMs for an update that's meant to turn it off.
+> If the RMM can report such a fault, a Realm guest can trigger this
+> VM_WARN_ON_ONCE() (panicking a host with CONFIG_DEBUG_VM and
+> panic_on_warn=1), and execution then falls through to realm_map_protected()
+> on the already-mapped page.
+> 
+> [ ... ]
+> 
+>> +	kvm_fault_lock(kvm);
+>> +	if (mmu_invalidate_retry(kvm, mmu_seq)) {
+>> +		ret = -EAGAIN;
+>> +	} else {
+>> +		ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, PAGE_SIZE,
+>> +				    prot, memcache, &mapped_top);
+>> +		if (mapped_top > s2fd->fault_ipa)
+>> +			ret = 0;
+>> +	}
+>> +	kvm_fault_unlock(kvm);
+> 
+> [Severity: Low]
+> Does the RMM forward a stage-2 unsupported exclusive or atomic access fault
+> (ESR_ELx_FSC_EXCL_ATOMIC) to the host in rec_exit.esr rather than handling
+> it internally?  This rests on an RMM architectural detail that this review
+> could not confirm.
 
-That update uses the first check, so the master clock stays on, and the
-next tick does the same again.  On Intel, with HZ=1000 in the outer VM, an
-inner VM with 24 vCPUs got 7 to 9% less work done than with this patch.
+As above, no the RMM should not forward these.
 
-It takes one update to start that.  KVM_SET_CLOCK does one when an inner VM
-is restored.  An inner VM can also cause one itself, by switching vCPU0 from
-the old kvmclock MSR to the new one, and so slow down the others.
+> kvm_handle_guest_abort() lets esr_fsc_is_excl_atomic_fault() reach
+> vm_mem_abort().  Unlike user_mem_abort() -> kvm_s2_fault_compute_prot(),
+> which calls kvm_inject_dabt_excl_atomic(), realm_gmem_abort() falls through
+> to realm_map_ipa() on an already-mapped page.
+> 
+> If reachable, a shared guest_memfd fault would unmap and remap the page in
+> an infinite loop under write_lock(&kvm->mmu_lock), while a private fault
+> would fail with -ENXIO or loop.
+> 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index dd518aed5cd06..42fef721d3a9f 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+>> @@ -480,6 +480,291 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
+>>  	}
+>>  }
+>>  
+> 
+> [ ... ]
+> 
+>> +	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
+>> +		if (delegated_phys == phys) {
+>> +			/*
+>> +			 * Another vCPU likely raced to delegate and map the page, but
+>> +			 * it may also be delegated without a mapping after an error.
+>> +			 * Try to map the page rather than assume it is already mapped.
+>> +			 */
+>> +			map_size = PAGE_SIZE;
+>> +		} else {
+>> +			/* Partial delegation - map as much as we can */
+>> +			map_size = delegated_phys - phys;
+>> +		}
+>> +	}
+> 
+> [Severity: Medium]
+> Should realm_map_protected() inspect the return value of
+> rmi_delegate_range() when delegated_phys == phys?
+> 
+> rmi_delegate_range() can fail on the first granule with transient
+> RMI_BLOCKED (after rmi_smccc_invoke() exhausts its retries) or a negative
+> error such as -ECANCELED, leaving the granule undelegated.
+> 
+> Discarding the error proceeds to rmi_rtt_data_map() on an undelegated
+> granule and fails KVM_RUN with -ENXIO, instead of returning -EAGAIN so
+> realm_gmem_abort() can drop mmu_lock and retry (or propagating the negative
+> error).
 
-Make the first check reject kvm-clock again, like before that commit,
-because kvm-clock doesn't guarantee that the TSC is stable.
+These are unlikely conditions, but I guess we could handle them by
+returning -EAGAIN (in the case of RMI_BLOCKED). -ECANCELED shouldn't
+happen - the only case is a buggy RMM which requests memory for a
+non-memory transferring operation. So I think just bubbling up the
+result code is fine in those situations.
 
-Fixes: ef7d809987c9 ("KVM: x86: Use kernel timekeeping snapshots for getting kvmclock time since boot")
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- arch/x86/kvm/x86.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> [ ... ]
+> 
+>> +			ret = realm_create_rtt_levels(realm, ipa, level,
+>> +						      req_level,
+>> +						      memcache);
+>> +			if (ret)
+>> +				goto err_undelegate;
+> 
+> [Severity: Medium]
+> Can transient RMI_BLOCKED during RTT creation here (and in
+> realm_map_unprotected()) fail KVM_RUN instead of retrying?
+> 
+> In realm_create_rtt_levels(), RMI_BLOCKED from rmi_rtt_create() triggers
+> WARN(1) and returns -ENXIO, and RMI_BLOCKED from rmi_delegate_page() in
+> alloc_delegated_granule() returns PHYS_ADDR_MAX, which becomes -ENOMEM.
+> 
+> Because realm_gmem_abort() and realm_s2_fault_map() only retry on -EAGAIN,
+> propagating -ENXIO or -ENOMEM aborts KVM_RUN instead of dropping mmu_lock
+> and retrying.
 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index d99ba2cb239ea..0b9486606741f 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -1455,7 +1455,12 @@ static bool kvm_snapshot_has_tsc(struct system_time_snapshot *snap,
- 		return true;
- 	}
- 
--	if (snap->hw_csid == CSID_X86_TSC && snap->hw_cycles) {
-+	/*
-+	 * kvm-clock also reports a TSC value, but doesn't guarantee that the
-+	 * TSC is stable.  Reject it to match gtod_is_based_on_tsc().
-+	 */
-+	if (snap->cs_id != CSID_X86_KVM_CLK &&
-+	    snap->hw_csid == CSID_X86_TSC && snap->hw_cycles) {
- 		*tsc_timestamp = snap->hw_cycles;
- 		return true;
- 	}
----
-base-commit: d82c92691a1e001ae75083f7d4eb9350d4a8ec27
-change-id: 20261217-b4-kvm-clock-host-8bf502940875
+Again, this is unlikely - RMI_BLOCKED is already retried (up to a
+limit). But I guess I can plumb this through to return -EAGAIN.
+
+> [ ... ]
+> 
+>> +			/* Replace an existing mapping to update its permissions. */
+>> +			if (level >= req_level) {
+>> +				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
+>> +							 memcache);
+>> +				continue;
+>> +			}
+> 
+> [Severity: Medium]
+> What happens here if realm_unmap_shared_range() fails on RMI_BLOCKED or a
+> negative SRO error?
+> 
+> realm_unmap_shared_range() returns void, fires WARN_ON, and exits without
+> unmapping the conflicting entry.  realm_map_unprotected() then retries
+> rmi_rtt_unprot_map() until retries exceed REALM_MAP_MAX_RETRIES, firing
+> WARN_ON each time and failing KVM_RUN with -ENXIO instead of -EAGAIN.
+
+Yep, again I can update the code to handle a RMI_BLOCKED and return -EAGAIN.
+
+> [Severity: Low]
+> Does SMC_RMI_RTT_UNPROT_MAP return RMI_ERROR_RTT with level >= req_level
+> when an identical unprotected mapping already exists at ipa, rather than
+> succeeding idempotently?  This rests on an RMM architectural detail that
+> this review could not confirm.
+> 
+> Neither realm_gmem_abort() nor realm_s2_fault_map() tells
+> realm_map_unprotected() whether the fault is a permission fault or a
+> translation fault, and installing a mapping does not bump
+> kvm->mmu_invalidate_seq.
+> 
+> If the RMM returns RMI_ERROR_RTT on an existing identical mapping, two
+> vCPUs racing on a translation fault for the same shared IPA will cause the
+> second vCPU to unmap the live shared mapping under write_lock(&kvm->mmu_lock)
+> and invalidate stage-2 TLBs only to reinstall the identical entry.
+> 
+
+This isn't a bug - it's a potential optimisation. But as far as I can
+see it would be a rare situation so I don't think it's worth optimising for.
+
+Steve
+
