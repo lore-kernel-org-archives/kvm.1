@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507566;
-	b=T/yVY4uPAo6FXUBDowFPl4Izf0sEqyNI8T4GW1WCH8R5q0Sv8hBml4K9ka3m3xfZfaXe
-	 oXzbjteAKwBB/+qNtr1vwUNJQU7pGgPh+UJ/SbPJehYR6IYemwynHMtFLSacm495imNit
-	 gJePLQeSoO/uz6eGt13AwYbTYPPRgqmQDd9GvvtSfUG9iEEfflhLgm4jeMatmR1uUQQCb
-	 PPxrBYXkdI358/m1PqAbyRAfo6cEHye34ydnWkk9R8y/UFLlOvev7EaSeb26TZhOkx3HR
-	 QgvW5BEszOWTwLx4dpBXi1SxRSEXqc6b4/hy5Gj4Xuj69VCc5B0btQTgetDYo81hRaQ==
+	t=1797507567;
+	b=1B2ZVEGFoZ0jxkZcdHLwO+xIa1phhQvv5oVE787WBGpTIxbo0k+G6UfgtnNR392OnfAR
+	 rw2uJbnZg1vGSEogo70OJwmrzai4Ys7ecxMlBUDeBERUeuUjxNRZ3hBfEX3fJQxwF0plB
+	 ufOVQSujTwVV9rU0l3r8/tAkoOU0AjsyMSrzvnMlhonFVnvLX3cly8uTYZW9z7JEVSa13
+	 tm2VRkjjwFhrXK265CkYFOj+YZ7p/IIzCgOfB7nJdLTyXp8C/ZMwYNYDzd0c/Ipi8vWgX
+	 Hb5igUR7p1niDBwhvkun1Js5yEc6s7vWktdm7/moyT4wTt1JWAM2LY2CuaF7A/5dLlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507567;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ucbkTwrNcDeBaM2zso/4aYHBHixdj/4GAHhBo21BBh8=;
-	b=28twCvRwgpiiqqV32j7BgO232bWfD5cYxy6+Z0rbu5xHLe4cqAyxBXBGcn1oL1kdLTEm
-	 KuEQYOs+DR2axfXq19gW+CfFeyI3yj4QlJ39g1x7JD3lcZqRjxNZZSe32Boopu8cYyZQa
-	 vOCqcZDnd4v8zLoTXq5Ch19R92nqKyIm1/L3QFRKP2WrN4kwuZIZw61Mza/LGFNM1OAYB
-	 04+q7gE4DeE3tZeSy8shJwdhgPnlzB4ayP0WvuQycU1quASRVi5CrUCVLIEwN2LQzbV8Y
-	 Tqo59RXVFIPfDpVvc+bed+MzW5ihFnRTjp5C0eI24jczaxjUbxBs22VvVCMSU1IZc7A==
+	bh=CSHbdk3opg4guaqJ13b+nbOR2MJlsob7EUwT2i0Q8kI=;
+	b=wJpRiAhrW7ZtL5qoLxrPndIwanP5Wm0FbJ5sOY/pZlt6XiZL7uaqogZTtd8zJ1Bpdr3o
+	 QHMqh4rqJ23GWIgX2deysPjuU4nV2WbufbFwzpJiF41wS+LXXKouJ+JufH8XJpukXCPuq
+	 qxiSEs8MXWBdjs4XkdzEGiUYFzN5ql9T81Fdi65/GnwIJtj//M44Bc8tpHZXS0t8PIP+W
+	 wjLmELs5od2LiBBhHSTEFY/5RhaohrgUlbRlXzjke7fM2FmOlplvKMgjEP7pIq7uMatTT
+	 1YlnPV+DBAqHNX8+Lesv/2uXbdpn7oj+CuRett+sKVMPZy7rhuGqfgjN7x6PkRtAuAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=O25m6hFO;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lfp24sXA;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B88A1606A32E
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 11:39:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B88A1606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B6A5606A331
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 11:39:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B6A5606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=O25m6hFO
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lfp24sXA
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 83B001A25;
-	Thu, 17 Dec 2026 03:39:22 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 30C0619F6;
+	Thu, 17 Dec 2026 03:39:24 -0800 (PST)
 Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D3B823F86F;
-	Thu, 17 Dec 2026 03:39:23 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 807E43F871;
+	Thu, 17 Dec 2026 03:39:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797507565; bh=BvLYO9dqJUl4/HsYdVCz0gBnnZK8IoKJUptDLDoKnBc=;
+	t=1797507566; bh=YpPoBuSQWkxjRmnXOdKmreGv6vV3gbSfJuQt0mGQVwg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=O25m6hFOnv3r3Wq+sFdyTqeB1qyXs54jqRtqVMnKnhqWmpYWOgzKIL6D4jJYXAdbj
-	 D75vDTb2Ei2iO7IQ4kNCZIDZyiYecpCwVc1con+xWGxhft8gtSKb+ertVzzJAQ4heP
-	 BV1zUyv3/OIe71FbOjxHJHEJ6WLjttkGFRkJOIic=
+	b=lfp24sXAvXy0vC5E7wacxGMKlwIZM2VZdMrN9EzgUvWkX6bMEplEm3D6s/eaX0RNk
+	 rDG11r47l+H8LQt5pGsoGBI3D74NmmPlgLtb5D4GVSnfgKwGk2REkJHUe8ef2dQmVf
+	 BDuJ64v9yIxOczniX1JhrEkhbatxyb7n6dzMkjCw=
 From: Sascha Bischoff <sascha.bischoff@arm.com>
-Date: Thu, 17 Dec 2026 11:38:36 +0000
-Subject: [PATCH 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
- unsupported
+Date: Thu, 17 Dec 2026 11:38:37 +0000
+Subject: [PATCH 10/10] KVM: selftests: Check irqfd resampling capability on
+ VGICv5
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -57,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-kvm-vgicv5-fixes-v1-9-4e187e919e8f@arm.com>
+Message-Id: <20261217-kvm-vgicv5-fixes-v1-10-4e187e919e8f@arm.com>
 References: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
 In-Reply-To: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
@@ -69,72 +69,65 @@ Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
  Sascha Bischoff <sascha.bischoff@arm.com>
 X-Mailer: b4 0.15.2
 
-KVM advertises KVM_CAP_IRQFD_RESAMPLE for VGICv5 VMs. With GICv5,
-hardware handles guest interrupt deactivation and there is no
-maintenance interrupt to notify KVM. KVM therefore can't deassert
-the resampled interrupt and signal the resamplefd, even though
-userspace was told it could use this path.
+Userspace can use the VM's KVM_CAP_IRQFD_RESAMPLE result as soon
+as it creates a VGICv5. If KVM only changes the result during VGIC
+initialisation, userspace can still select a resampling path that
+won't work for that VM.
 
-Set no_irqfd_resample at the end of successful VGICv5 creation
-and use it to answer the VM capability query. Userspace can then
-choose an interrupt path as soon as KVM_CREATE_DEVICE succeeds,
-before it initialises the VGIC.
+Query the VM before and immediately after KVM_CREATE_DEVICE to
+check that support disappears at creation. Check the system query
+and the ordinary irqfd capability as controls. Initialise the
+VGICv5 before assigning and deassigning a plain irqfd, since
+assignment requires an initialised interrupt controller.
 
-Fixes: 9b7aa05533f1b ("KVM: arm64: gic-v5: Probe for GICv5 device")
 Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 ---
- arch/arm64/kvm/arm.c            | 4 +++-
- arch/arm64/kvm/vgic/vgic-init.c | 3 +++
- include/kvm/arm_vgic.h          | 1 +
- 3 files changed, 7 insertions(+), 1 deletion(-)
+ tools/testing/selftests/kvm/arm64/vgic_v5.c | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 6db64bf201feb..5aee0280561a1 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -410,6 +410,9 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
- 	case KVM_CAP_IRQCHIP:
- 		r = vgic_present;
- 		break;
-+	case KVM_CAP_IRQFD_RESAMPLE:
-+		r = !kvm || !kvm->arch.vgic.no_irqfd_resample;
-+		break;
- 	case KVM_CAP_IOEVENTFD:
- 	case KVM_CAP_USER_MEMORY:
- 	case KVM_CAP_DESTROY_MEMORY_REGION_WORKS:
-@@ -427,7 +430,6 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
- 	case KVM_CAP_VCPU_ATTRIBUTES:
- 	case KVM_CAP_PTP_KVM:
- 	case KVM_CAP_ARM_SYSTEM_SUSPEND:
--	case KVM_CAP_IRQFD_RESAMPLE:
- 	case KVM_CAP_COUNTER_OFFSET:
- 	case KVM_CAP_ARM_WRITABLE_IMP_ID_REGS:
- 	case KVM_CAP_ARM_SEA_TO_USER:
-diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
-index 7050e274b7420..0ae1ed7cd210f 100644
---- a/arch/arm64/kvm/vgic/vgic-init.c
-+++ b/arch/arm64/kvm/vgic/vgic-init.c
-@@ -217,6 +217,9 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
- 		 * time they will be correct.
- 		 */
- 		kvm_timer_init_vm(kvm);
+diff --git a/tools/testing/selftests/kvm/arm64/vgic_v5.c b/tools/testing/selftests/kvm/arm64/vgic_v5.c
+index 46af291b231c5..0e40b4661fb29 100644
+--- a/tools/testing/selftests/kvm/arm64/vgic_v5.c
++++ b/tools/testing/selftests/kvm/arm64/vgic_v5.c
+@@ -2071,11 +2071,39 @@ static void test_vgic_v3_its_with_vgic_v5(void)
+ 	kvm_vm_free(vm);
+ }
+ 
++static void test_vgic_v5_irqfd_resample_cap(void)
++{
++	struct kvm_vm *vm = __vm_create(VM_SHAPE_DEFAULT, 1, 0);
++	int gic_fd, eventfd;
 +
-+		/* VGICv5 doesn't notify KVM when an interrupt is deactivated. */
-+		kvm->arch.vgic.no_irqfd_resample = true;
- 	}
++	TEST_ASSERT_EQ(vm_check_cap(vm, KVM_CAP_IRQFD_RESAMPLE), 1);
++	gic_fd = kvm_create_device(vm, KVM_DEV_TYPE_ARM_VGIC_V5);
++
++	/* The capability changes as soon as userspace creates a VGICv5. */
++	TEST_ASSERT_EQ(vm_check_cap(vm, KVM_CAP_IRQFD_RESAMPLE), 0);
++	TEST_ASSERT_EQ(kvm_check_cap(KVM_CAP_IRQFD_RESAMPLE), 1);
++	TEST_ASSERT_EQ(vm_check_cap(vm, KVM_CAP_IRQFD), 1);
++
++	vm_vcpu_add(vm, 0, NULL);
++	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_CTRL,
++			    KVM_DEV_ARM_VGIC_CTRL_INIT, NULL);
++
++	eventfd = kvm_new_eventfd();
++	kvm_irqfd(vm, 0, eventfd, 0);
++	kvm_irqfd(vm, 0, eventfd, KVM_IRQFD_FLAG_DEASSIGN);
++	close(eventfd);
++	close(gic_fd);
++	kvm_vm_free(vm);
++}
++
+ void run_tests(u32 gic_dev_type)
+ {
+ 	pr_info("Test VGICv5 and GICv3 ITS model mismatch\n");
+ 	test_vgic_v3_its_with_vgic_v5();
  
- 	goto out_unlock;
-diff --git a/include/kvm/arm_vgic.h b/include/kvm/arm_vgic.h
-index 02921824b005c..9008a7dd0b9c1 100644
---- a/include/kvm/arm_vgic.h
-+++ b/include/kvm/arm_vgic.h
-@@ -459,6 +459,7 @@ struct vgic_dist {
- 
- 	/* Do injected MSIs require an additional device ID? */
- 	bool			msis_require_devid;
-+	bool			no_irqfd_resample;
- 
- 	int			nr_spis;
++	pr_info("Test VGICv5 irqfd resampling capability\n");
++	test_vgic_v5_irqfd_resample_cap();
++
+ 	pr_info("Test VGICv5 address attrs\n");
+ 	test_vgic_v5_addr_attrs();
  
 
 -- 
