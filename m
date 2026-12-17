@@ -1,108 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499898;
-	b=GsY8dNV27pN+MljtD7Hcmk708b/o9rqOyeIxxn7t347R3KByNIhCCtqUQJap7NVstSpj
-	 rcsYOgp88U+3igGIwscifKn01qDn1GejqHKBWZejIw/ERqIZUy8xnhYPA5fL8ydRF6i3d
-	 pkC6IPNDjug4JfapgMTHnuLL5qSmLUjjM8ioPsDfl/6wzMDKIq4ORPouK3IItIAYI8Jp8
-	 25rQ36LkZrurhcevX4oMwAvEfCGzkzJwZfO6rEkDojVgcrBpmVrwCW7mgzEULT9CyKQQ3
-	 AhaBZuj7j8yNw770gd7WA4qWf5l+b3iycHtQq0DUu/6iAOL1JAf2DYIKD/ezaQbwv5g==
+	t=1797501490;
+	b=Pn+Ya0sAKq2oa2u1ZJe81md3HqPr3Rls3szQH8JIwpxL0LOUlMzOpXfuGFwBQsVufttv
+	 irVb6LdGJLtOtg9D5qcak0AiYMd9AFa8oyaX/oRDTuqz0hfkpw87CR6IRmzVwTid4OexM
+	 OLD6m/J51FnwEpYojnSjHEV7w5+DAlIY1eMKQEyg2SuFb+MSlz+YdgVVNiUNtlbpUgRXQ
+	 CAqoKFoKbO98jhB0nmmutgKAx3qO5SYin8t7tKQUsNInTZZYb0dz95yWIOWoDN+x77hI/
+	 4s1+zieBglGebAgWhDIICwqcfeAbkO5aB3hW/2GIXfb0SzB/MVK7+RQouFXwQAzY6mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499898;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yjfUWRYItVVeEZrxNnAy52GIn2PtgopHj50/glULCSc=;
-	b=Hqt0LXQ0B5azkN9+xUdiUH/RgXV/d4O0OQyATpDLTYgqIidChEqWPe5GBrEOpPtn52Fj
-	 JapmtOLEerXTYL8Aul9X0+hyxNRdSkr9Kj/k0c5JqJMDLvgY/07NYE37YEdCtMRIWGiKF
-	 y0u5FH9M3Aa15Dy/cnrXSSn4//3kR2F0OOo8zEgcjKGuIfJNG+LKenawaJEzeA/gwuug3
-	 NeBHxsuwd0KFiAKe417Xps0rbQzqLSpQUKOORXqaQG61RKOUIqx6f6wpdsrbsYs4wRUqH
-	 zhPUFaG9CODT+5cnN3g2Dmt7ZcCaI5GCzCSaT+QJWBJHZkCUVTei160KLV8XMYsUr0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501490;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=owKnw823MAJuOa5xEwGSSLsROWebfyoNOWCVvilG0pY=;
+	b=T9GzAFxcq8LVXWO01FCA1XTTcple86e0hQ/YTwHDYvlIhPapVu6nLy/P4tShhS4yIUt2
+	 a6Fv2/3O44PBJcc0wIihAAEK30Zr7JjQWSjNBsiNkthjqpf6d0TF3YxDwFDWYxUgQWllZ
+	 LtnbDhsFlTe7j4/U9niN5E995TMhgtW05jrrtTnbucQPwC1wltyF0uvcS4na146hVj2I1
+	 rzSWNDBMDIUsW3LJL+wfR/LrZ+CXFzWI3weNF/KUeWrBh9haaQx0FvzeOpwXFEyl763bU
+	 XhpuYFrPa8bOoHMVyvL3tQGZHzHRzPnVQlv1mJpOVh5s4I8YWiZt5XeYiOer2MKHnkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AmlbCVPF;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jUEuFs5G;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LHWpZruk;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD5F606A331
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 09:31:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD5F606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC88606A31D;
+	Thu, 17 Dec 2026 09:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC88606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AmlbCVPF;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=jUEuFs5G
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797499897;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yjfUWRYItVVeEZrxNnAy52GIn2PtgopHj50/glULCSc=;
-	b=AmlbCVPFaGvIFruD9MBCEshj1ag8QBWfb+EmAQECL76ksVMEeYsPBaQebvqobJds0WMGC2
-	rB+wdFN/fJzyd0K+n9Hz5k8YOGHbPxD+rj07Y2jv13+d1amdjnGW6Vxki8C5autxX0uArS
-	UVm2S3vbctKx6ldcO3rcgvvG195ppF8=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-231-kVt5xxCTMHuBK8p5kNcs-Q-1; Thu, 17 Dec 2026 09:31:35 +0000
-X-MC-Unique: kVt5xxCTMHuBK8p5kNcs-Q-1
-X-Mimecast-MFC-AGG-ID: kVt5xxCTMHuBK8p5kNcs-Q_1797499894
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4ec47f25787so147841f8f.0
-        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 01:31:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797499894; x=1798104694; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yjfUWRYItVVeEZrxNnAy52GIn2PtgopHj50/glULCSc=;
-        b=jUEuFs5GwUdlQUwlu9R545ViyHq7SIKS0/cZ0GOcy31z75AvVhq2G8F7zbPr+J3WD0
-         7dGACCpD5YWPx0XxV96UbZkA6qpGTxY6rJHcP8H+c9m8uudxBVkfDIhOHmCOHHBY/1BX
-         GuhbyQNz9n5PDYA/LWmZkOJq9ughnSkOIXiUUVBQ+KR5aOwu2dthdO28j8544iA21F5h
-         h5QmyugiEZEMLrB16xMRQocTBRSC72hdhkT36xqpZDuZxDY9jf+kCiltBcxhICkU3JjS
-         OEop9wu0707elVFSWCKuPEtnhYtOc5zGMF6jfLIkZ99hi2GYjUwOR43T1e/SaEpcVndX
-         045Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499894; x=1798104694;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yjfUWRYItVVeEZrxNnAy52GIn2PtgopHj50/glULCSc=;
-        b=B60jGzN1aPwUNCPvfSGpCjzIaTiWoVV3Jn4PWNz10tqfIJTrRLddE512Oi6s0WyMOb
-         s762BWHp2iCOVapvpKGZliHWAd2b5JhaCminyWGMzqg0tyk/fnflTt0g/HGVEZtxZVIk
-         4P/NPq79uH/uVOPj+z179Wdm1sA4b8kgh1FC4F0fWxDm6cxoDw5buzC+gAzgga08lRoS
-         bZDBedKBBMbOUesTBPm6usut9Vd76dTdTVxSJ6hO75Zgt954m81IbH6U9WifT881NSQ4
-         kPfVSrOxPioVeqF72nvEpIhWPOq+lI9/R+9Z0Hs+XFu62LSP8L6HlhaTLBxSgGK1bO6I
-         6N+g==
-X-Forwarded-Encrypted: i=1; AL+hErGXwkSV/uVicCbPUXMhZYBKy+T0l+g7CxsXjSDmaY6kSfXjE2ZYMERd90C2OVJEKQFQPnc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOo1NR7MRN1TGD3tqYDyCRatsWR4wTzdmJPxVRyFdtHrLbI7Ha
-	8MBXyd3czHed4TV1AwLRyBocq69MukpPa4alTjuk8tWaU4cqH0N0NoU3/UEN6VW42O6VVUm/IqD
-	F88n1eib1h96ZffRNkKkRQyxG0/LMTIWK87efKwsRxcjbIecyX8MzGg==
-X-Gm-Gg: AZFdTZeMxIHZkmmvLvndDWo3Jinpc97xdNX0iXiPHB2M8Tlz7/SO5haehBe/pggEasQ
-	VpBn9c9Qd6J4CV0ML72MYvjE3MUBCnWf+65iwBME6erKthLUcbEyT9F9QHCSj89IhPejKQ0g5yx
-	bb0A/4P+vA+7fs1TLUhsjbV8l6JNjgBraOMy7X/6nLqMuj0pMEg5cuwp8HdB7t889uOGUozH/As
-	frsYwP9b9M8jkm+9/+ruyIoMgUsPmg9yG0s606kgXmKZ83G3CPPn9CSXJj6hk4epKaHA3y4jYzA
-	UIo86wE/kNH246P8bQYp5thBBTOa0o5VudK5BivkHqf/suk9mC46snZu1qHK1CJkzeNZO99JyVR
-	S1Eq83+kfSUUEJO4rZKNI80NNlFH8Cc/hhdrKCkHMhtVXf0l/GIk5lrzlcjtT3mHi2xk6OcXT70
-	CVmrWt4K4wCx//+sM339HpmyE2v7ukPtIoB5nWb4zByxTTY3G++PGaW14=
-X-Received: by 2002:a5d:5f45:0:b0:4d8:d2c2:eef9 with SMTP id ffacd0b85a97d-4ec1a8834f6mr2431403f8f.5.1797499894160;
-        Thu, 17 Dec 2026 01:31:34 -0800 (PST)
-X-Received: by 2002:a5d:5f45:0:b0:4d8:d2c2:eef9 with SMTP id ffacd0b85a97d-4ec1a8834f6mr2431376f8f.5.1797499893744;
-        Thu, 17 Dec 2026 01:31:33 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm11167866f8f.31.2026.12.17.01.31.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 01:31:32 -0800 (PST)
-Message-ID: <f1ebbb11-0556-4a83-882c-b5890ce097a2@redhat.com>
-Date: Thu, 17 Dec 2026 10:31:29 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LHWpZruk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797501489; x=1829037489;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=bt7EN8VXR1zQK1lUg0auNDTEX5E4nGxPkCsDNN3lkGc=;
+  b=LHWpZrukJ2HqhiZcJoQHXsu36AoxX6xRbtFjqKSIQExHjQJ2Jx2+4dfh
+   bFM6QLxZKwY4NX1HYLat/Ekj+winAt6OaVQIwAQYDUNkVS5jiOi2vFzxQ
+   JuSogljd4FOZleX16TOx1JGfC3cQPwYUcJQuzUp7kghlfBbJS1ZN2oRMu
+   +CbSPAf5EpFdsvuHM5LTK/MTpauiPOx8eo90r3o6j5/a5LVGFjgQt7kPo
+   Eo5xcwkk8MTi49a/oaTJR4AuCF9c41dkX0IliPDOC0zNsp4HXCDIJAuFN
+   jDjCreA+qG5hQiBAF6F683HuLouL8XEnTBiCPM30Z9a3Oc9J4jo1b9m2f
+   A==;
+X-CSE-ConnectionGUID: s+09xo94SaKceqS6lNbUPg==
+X-CSE-MsgGUID: 31l8+od1SZuDiwIER0ojXA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="1377889"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="1377889"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 01:57:57 -0800
+X-CSE-ConnectionGUID: 5/wiF4/jRjqowJxd/j2SFg==
+X-CSE-MsgGUID: 8ftBmKOmRyqTsVM3jCtMIg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17493528"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by orviesa008.jf.intel.com with ESMTP; 17 Dec 2026 01:57:54 -0800
+Date: Thu, 17 Dec 2026 17:44:52 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
+Cc: "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"x86@kernel.org" <x86@kernel.org>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
+	"Hansen, Dave" <dave.hansen@intel.com>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
+	"Hunter, Adrian" <adrian.hunter@intel.com>,
+	"tony.lindgren@linux.intel.com" <tony.lindgren@linux.intel.com>,
+	"kas@kernel.org" <kas@kernel.org>, "Xu, Yilun" <yilun.xu@intel.com>,
+	"artem.bityutskiy@linux.intel.com" <artem.bityutskiy@linux.intel.com>,
+	"nik.borisov@suse.com" <nik.borisov@suse.com>,
+	"Mehta, Sohil" <sohil.mehta@intel.com>,
+	"Duan, Zhenzhong" <zhenzhong.duan@intel.com>,
+	"Gao, Chao" <chao.gao@intel.com>,
+	"Fang, Peter" <peter.fang@intel.com>,
+	"Maloor, Kishen" <kishen.maloor@intel.com>
+Subject: Re: [PATCH v6 4/6] x86/virt/tdx: Don't enable any add-on feature
+ when DPAMT is on
+Message-ID: <ayOvFD6WGHvsjFMH@yilunxu-OptiPlex-7050>
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-4-f6d8510fe498@linux.intel.com>
+ <c9b9bb654c2f72cafa27cf539b7ba99c929652f2.camel@intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -112,64 +97,56 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX
- packets like sendmsg()
-To: Willem de Bruijn <willemb@google.com>,
- Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
- "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Simon Horman <horms@kernel.org>, Jiaming Fan <fan.jiaming@hotmail.com>,
- Yunjian Wang <wangyunjian@huawei.com>, Zhao Gongyi
- <zhaogongyi@bytedance.com>, kvm@vger.kernel.org,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
- <willemb.1b75332dc151b@google.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <willemb.1b75332dc151b@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c9b9bb654c2f72cafa27cf539b7ba99c929652f2.camel@intel.com>
 
-On 12/17/26 01:44, Willem de Bruijn wrote:
-> Haishuang Yan wrote:
->> With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
->> A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
->> e.g. one with a bad virtio-net header, is then retried forever and the
->> TX queue stalls, while on the sendmsg() path tun rejects the same packet
->> and vhost drops it.
->>
->> Drop it in the batch path too. -ENOMEM still falls back to the single
->> packet path.
->>
->> Found by code review. Tested with a bad packet followed by a good one on
->> /dev/vhost-net: the queue stalled before, both packets complete after.
->>
->> Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
->> Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
->> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
->> ---
->> v2:
->> - Drop patch 1, the oversized frame is now rejected in tun [1].
->> - Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
->>    vhost_tx_batch() call before the drop (Sashiko).
+> Change looks good. But there shouldn't really be much needed to explain this
+> patch. I think the only things to know are:
+>  - extension memory needs pamt backing
+>  - Skip supporting the dpamt combo for simplicity
+>  - Not enabling any extensions prevents needing to add any memory for them.
 > 
-> Michael (mst): opinion on v2?
-According to v1 discussion:
+> It is sufficient to understand the change I think? How about something like this
+> for a log then:
+> 
+> x86/virt/tdx: Don't enable any add-on feature when DPAMT is on
+> 
+> Like other memory handed to the TDX module at runtime, the TDX module tracks
+> extension memory with the PAMT. This means when Dynamic PAMT (DPAMT) is enabled,
+> the kernel could need to provide DPAMT backing memory to cover the extension
+> memory it gives to the module.
 
-https://lore.kernel.org/netdev/20261208044922-mutt-send-email-mst@kernel.org/#t
+I want to keep the 4KB page statement for DPAMT.
 
-this looks like net-next material, am I correct?
+> 
+> Simplify the initial implementation of extensions by skipping that DPAMT
+> maintenance work. Just don't enable any TDX extensions when DPAMT is in use,
+> which is currently whenever supported. Rely on that the TDX module will not
+> request any memory for extensions when none are configured and just force the
+> supported list to zero in that case.
+> 
+> Don't worry about bisectability because the extensions can't
+> be enabled yet until some subsequent kernel change enables a feature
+> that uses them.
+> 
+> ---
+> Please consider edits. It was just a quick attempt to cut it down.
 
-Also sashiko noted a potential behavior change/regression:
+Generally good to me, thanks for writing up the log!
 
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com
+Edited a little:
 
-which looks avoidable.
+    Like other memory handed to the TDX module at runtime, the TDX module
+    tracks extension memory with the PAMT. Moreover, the TDX module manages
+    this memory as a list of 4KB pages. This means when Dynamic PAMT (DPAMT)
+    is enabled, the kernel needs to provide DPAMT backing memory to cover
+    the extension memory it gives to the module.
 
-/P
+    Simplify the initial implementation of extensions by skipping that DPAMT
+    maintenance work. When DPAMT is in use, just don't enable any TDX
+    extensions so that the TDX module will not request any memory of this
+    type, avoiding DPAMT-missing errors. For simplicity, force the supported
+    add-on feature list to zero in that case.
 
-  this looks
+    Don't worry about bisectability...
