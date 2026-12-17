@@ -1,76 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534409;
-	b=csRViNNz5MkhlXs1OSAbev01S4CHkQ+UPBcpaP1USMRT8ikmtxVX7jvTLqNG2SjK8ids
-	 Y92KmWtxLCSb6d41p9zTkvsxXWlk7/j7t4Hjtbj3UlyWdith03ap+CL+XBwdmoxhjoh8W
-	 1GfAiMGcMfV5AZaM40Jja5PZ4qsv3ky8/julG+MPsOzS6mvzQ/o9zlS6vS8UIYrPFKMyS
-	 f5PScTjF/Q2Z0Ikg+gu1XhA16AgFDWL3eLRcWQBABiATwsZw2VGYm1jmzHREgOgF74NVF
-	 wklLlTLd8ckwefkS+7+Ekpm5nUT2JxZspyt4QotZ1A0QX5TnRxZdtk9EljkInja21bA==
+	t=1797534671;
+	b=PFE3VuA8+6sdhlPfLniaRAs1f5Bcs162NwKZ9bHqkH7kNOBz1Zd445n6O+rx+RFzOVyq
+	 lhISlCrfQoeQDclqe54AkOANU1R/QwERGECesYCmCuSnf26NJUMzz87IukDQGW9RmJ9Ou
+	 XnoCRC/idPCz5PQ9s4eCLO6s0kZ2tvFv+AJ70L5yMPThC3f105TZnZF3jkDLcMgGB5w38
+	 /7Sv4hrZOyzRNbB/tncjpq0XwG8DvwwpvkqR6RK5DIF83k5pK2jiX3AMd6TmLfeGWA2tE
+	 H2/oo1u8+N4ZWmqZ9qZMeQDFCBpZFXhxsP2YNY5mc2/ltK0LY28Fp/ecNTNDElWE77g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534671;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cI0oJBHDqxALczUSZahVHfxDth5gE2narjWkoZFM5ZI=;
-	b=4quuTH1wSeMhHooQ4e3WvXyZIk5JRolYATCXKTZ3jSxNJV/HNmUVLjM+G8SbUHH+JILD
-	 1pA738X6AJYynizKbDwi9XHkzFBUhrYg2Q49OHRmK0U7V3fuM05jtN+vrMNf5zsa/P/5c
-	 8uH4la78/8gLDH4rtP2pRkEjqjNCzhS/sMC8T4ZTRkPxRAa0NepPqGgjYWCSle+7HNuCR
-	 BdFG4H1YKWObhSc8mHZwtmShxMAD5X9Q1w8Y0CTPT3qOQBHGLVIqn05lic56cVc7xVADZ
-	 qjBzI1oj5KvQg1p8yumbGeki1x1VWnZmv6s3ISitVBco7rAVLrwirKgLHmb3BAB1Iig==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=BJQ2+o/lBP6+1MoEJieZk0FtzO9RR61uPmxSLNK2TCk=;
+	b=2wkkFP/3X55LhuYumcE9CkSVtY2VO6laPMlYj7VXogMJ9lickPHmusb7GK9i5YZZ6q4P
+	 3Ytp04F+FeEhgLYcRc9mYNQhzF5RSSwarMT5XcX/+Gj55H5+458rJRbv676buwwIHu/Qw
+	 F02Tx32lBAWvkNwqjhCfFXD5O9Bf8W7/yQsG7x7auTUbk/YBhvJmrlapfyObArllYVI/7
+	 JGG4/pxS+eI+Ll6LcTSphb4hLhdg6EzFtBbyMj7LsdDvWaDqx1igZfdcqBTxZ+Cy0qm5r
+	 ekoeyy8RPleVlbyN4vu5OZ0s+YL6XQ7ZKadVP1Atx+IvlIK7zo1EYLKVEbohq1POmlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Eynikrsw;
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMSirU2T;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3ED606A31D
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 19:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC3ED606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8736606A31D
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 19:11:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8736606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Eynikrsw
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce13e2bc8efso645335a12.3
-        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 11:06:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oMSirU2T
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-9213922de73so12966856d6.1
+        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 11:11:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797534408; x=1798139208; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=cI0oJBHDqxALczUSZahVHfxDth5gE2narjWkoZFM5ZI=;
-        b=Eynikrsw7MptDw1h5BNBOeDPOa1JbjwuM44SagjU67C8hPIj29y/8FfosZmgF75mW3
-         8+zD5xt971WYXar14T6AIsOtAhyhVJ989AiG/idyGrmDlB2tjT45IXu5D1y89cnE0oac
-         sqi/OqeTJGaGUUceueFQVgV7vIkLsBPKPC1f8w/u521+6ldPrWsdyhOJSWol6yMcEJaI
-         EbB+xyaez6qOqqP6PC1JKVUsrZuGsmIIfiq20sgzWk3wGJyaw9OGsn5WjdMJ7+9cK9M7
-         5Y8ZNHYgl00FrDU1blamD1oM0nCUcZmrv8y9qnwZD9IBOqut2brSiH6/PQRXAdgGr7he
-         c0Mw==
+        d=gmail.com; s=20260707; t=1797534670; x=1798139470; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BJQ2+o/lBP6+1MoEJieZk0FtzO9RR61uPmxSLNK2TCk=;
+        b=oMSirU2TfnlgvoE9A6/QGvM5WoA5hOwlxH/dYkVd/yXPxGyeIm/Gnd4iL3IiSyUTsE
+         E/LtuMee6fh7tGju6i/fia6MoCqIpuq7cku9laEukvlCI4o08Z4KnxEwYoEj/oty9/R6
+         dNRMbiGzTKlMRsw/1YXIpqVRajqIKIcNDL0fUonQDq4DXO3CYZgCDSwfrIbynN8UQpkp
+         K7NHDfM0pCTkRNFrefFKdYQGNRFS5+3Xf1woP9vK77qDOgoEuRgasqOdu3RmvFdBu/2S
+         swpqdn82HXolHDnNDXzIesMHPmWeslnYYnojl0S4EZet6PAhwsaQ6mR+IsSXA03BMaW8
+         abXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797534408; x=1798139208;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cI0oJBHDqxALczUSZahVHfxDth5gE2narjWkoZFM5ZI=;
-        b=lmEvcNqFLoBY2/o15zrVmYO+K19eHdOmy7sGnkV2W01gXfoo5gAzdIpq++Q7z9wCrl
-         8G/QnrB85Fm8Rp/n/uquQ5+TOPg5O5r/uKFfM/t8pvBMOOB0wIzUTd9C7qA8nYqMR/vC
-         1+yJQXoG5uICAJ0kqUv3stGcRPytEd8/Y6VfTOIXljM8PudWGtdx//n3MbVm2eNx+SiX
-         zO9lsND2mQzBRbt2/Y1TzLern2OxVAx35ZOcmhXCzUvn34+GrjsK8gjuc2yy2mxYIJdh
-         1tiuG39MneX60E9O2Uc00TNlMUwaB3kF/ZgXobj4o02QPvNLFMn97GBTx/pMrFLzTssV
-         GORQ==
-X-Forwarded-Encrypted: i=1; AL+hErF2v69JOX2wMBrIP2tDLreORhnOobBnWuE/FRF8sPKR+d6Z9pA+SXCgY5LRCIok51uFfNk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzrmF9DKCGn3YY7wJDGmUMlwKZbuzFO+NViN+5SReCdWkRfBdo
-	gBdJ1NXyaZ4WCKnsdTXL3NacP0t7b7HgtyD2AQEBL+jH/7dJKorUl10Rhtq3qGCVJ7L/V8pxT6D
-	aFbQy3g==
-X-Received: from pgzz9.prod.google.com ([2002:a05:6a02:6829:b0:ce3:cbb8:ae46])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a21:3282:b0:42a:2412:a5e3
- with SMTP id adf61e73a8af0-42a2412a65emr2498346637.32.1797534407985; Thu, 17
- Dec 2026 11:06:47 -0800 (PST)
-Date: Thu, 17 Dec 2026 11:06:47 -0800
-In-Reply-To: <CAEWA0a4izUuxntpiDtd42Y=gmRk9C0oLkh-gCpp85LOcXJk2Sw@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1797534670; x=1798139470;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BJQ2+o/lBP6+1MoEJieZk0FtzO9RR61uPmxSLNK2TCk=;
+        b=GM88Fx1Gf0xlcEbv7oWM7Y8+H1AjBr3jSQa1Z3mU/aUtNnLQEER7OYQOjplavO28vu
+         yqz4UbDXZX+IQKoFs+lj6xao2FpbH5knTJiAN1f1vpb7DXgiW5YgQx4zH7SlKi8GfgWu
+         gQbPpMEcva8R8SH1Gn13wl0i8NjpoYgV17lBcZTMP/Y8lE9rgW/bCqT74S0/JXtT0hbp
+         aGFSednjWUKK39N884hh8wwBh/XrJ+JhTgao0tbs6M0b9E+sI2DDAe0OUlIE8TLca5ba
+         Zf965Gy4RBN7xATrsQCUgS2qqSM2JYb4ai4QG+Dnpl7yYgfaZ1UW5F2BQhKcbJ5V8oyv
+         LL0Q==
+X-Gm-Message-State: AB4q+uGjVYsJO63S6ymW7Ft9HWh4Sk7ss1H2me9hB59/hkKTjP0uSnPZ
+	czTeRN45IU5aGcIAV5u3NyzT8ksMp5vP29J0NYHZdkmtre/haudDC+bn
+X-Gm-Gg: AZFdTZfFnc8N+UljeWeW30rwBCZ+NmP3BJCWq6aO17Tkkq37Md9Qx++IA9TDtFoFRQm
+	pZg+PTD4jkvE8tSJfnx5FAArkmxA/WoObDKxgXHy3ypH0xceKVxh3f3+RtwD7vVPuHTtPkQWCXt
+	MnNzjGChdKcL1vIzo0rewEIBvthidZ7ht6jzmRUdkPCR+PH6qIGlITzu3pBdOFHeiyKFcScMwNQ
+	P+GWLPftYqhjePg+nbKaY4ZDs6/GTSB/rzWHY68aw9cjILJrAvRHkO4rPIbsj3JDLndo21l7eEu
+	q2eLXjknneCa+CmCpEMq1c8pXWlOESHStXTXpEKekIZlo+IL26K0IdnwtakgwWQvVNnZJeNvaRz
+	0iQtxA5bvXhM/heTmNfWsvDcG4sN39uQr3vxwDKOdqJs/5ASM6WVFSSVYBcAeFMqMBJsysPEK/o
+	EeFHFR5/7DNaIZeOQUCmyZ5OTVlVQBzBOLrHW5OVZPz+MWv9VLcgSn8ODkCeUVmFwS79KEeUh/k
+	4vOcWfODF6yz1yriJ+hBGxIESqkav3z1sNpos7ZDCwZAO0v402QWd8OjWU3O47mBoZDWo1SoX4H
+	EUdLXT8CSLsQJvOi039F1/o/zY1w/5M/9/MDDJlhIpn9B6oiPlAyxcP3a6Jglz0wpwQfpMDpFzy
+	TTZXGKhnUAfgyycCMgKGVBe2haw==
+X-Received: by 2002:a05:622a:452:b0:536:72b4:b84a with SMTP id d75a77b69052e-56050a34fe9mr45828761cf.42.1797534669661;
+        Thu, 17 Dec 2026 11:11:09 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09d058sm51741381cf.12.2026.12.17.11.11.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 11:11:08 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] vhost-vdpa: fix 32-bit truncation in vhost_vdpa_va_map()
+Date: Thu, 17 Dec 2026 22:11:06 +0300
+Message-ID: <20261217191106.18-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -79,105 +96,45 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1797456751.git.avagin@google.com> <20261216225235.1537849-2-avagin@google.com>
- <ayPtg-4uSI4MMwsi@seanjc-mac.roam.internal> <CAEWA0a4izUuxntpiDtd42Y=gmRk9C0oLkh-gCpp85LOcXJk2Sw@mail.gmail.com>
-Message-ID: <ayQyx_byBAYV3E6v@seanjc-mac.roam.internal>
-Subject: Re: [PATCH 2/3] KVM: Don't corrupt gfn_to_hva_cache if
- kvm_gfn_to_hva_cache_init() fails
-From: Sean Christopherson <seanjc@google.com>
-To: Andrei Vagin <avagin@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
-	Jim Mattson <jmattson@google.com>, Yosry Ahmed <yosryahmed@google.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026, Andrei Vagin wrote:
-> On Thu, Dec 17, 2026 at 6:11=E2=80=AFAM Sean Christopherson <seanjc@googl=
-e.com> wrote:
-> >
-> > On Wed, Dec 16, 2026, Andrei Vagin wrote:
-> > > A failed kvm_gfn_to_hva_cache_init() leaves the cache partially
-> > > initialized for the new range (generation, hva, memslot), while ghc->=
-gpa
-> > > and ghc->len still describe the old one. The cache looks like a valid
-> > > cache of the old range, but every access through it fails with -EFAUL=
-T
-> > > until the memslot generation changes.
-> > >
-> > > This breaks callers that use ghc->gpa to decide whether the cache has=
- to
-> > > be re-initialized, e.g. the nVMX VMCS link pointer cache: after a fai=
-led
-> > > init for an unbacked GPA, nested_vmx_check_vmcs_link_ptr() fails a va=
-lid
-> > > VMLAUNCH/VMRESUME with the old GPA.
-> >
-> > I would much rather invalidate the GPA and HVA, e.g.
-> >
-> > diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-> > index 40ad39e8b1c6..3c6f50d89953 100644
-> > --- a/virt/kvm/kvm_main.c
-> > +++ b/virt/kvm/kvm_main.c
-> > @@ -3557,11 +3557,11 @@ static int __kvm_gfn_to_hva_cache_init(struct k=
-vm_memslots *slots,
-> >
-> >         /* Update ghc->generation before performing any error checks. *=
-/
-> >         ghc->generation =3D slots->generation;
-> > +       ghc->gpa =3D INVALID_GPA;
-> > +       ghc->hva =3D KVM_HVA_ERR_BAD;
->=20
-> We can't clobber ghc->gpa in __kvm_gfn_to_hva_cache_init(), because
-> kvm_{read,write}_guest_offset_cached() pass ghc->gpa back into it on a
-> memslot generation mismatch.
+vhost_vdpa_va_map() computes the file offset of a mapped virtual address
+as:
 
-Yeah, I belatedly realized that too. :-(
+    offset = (vma->vm_pgoff << PAGE_SHIFT) + uaddr - vma->vm_start;
 
-> If we decide to go this way, we will need to invalidate ghc->gpa in
-> kvm_gfn_to_hva_cache_init(). Yosry suggested doing that too. Please
-> read the comment below, maybe it will convince you that leaving *ghc
-> untouched is actually what most callers expect.
->=20
-> >
-> > -       if (start_gfn > end_gfn) {
-> > -               ghc->hva =3D KVM_HVA_ERR_BAD;
-> > +       if (start_gfn > end_gfn)
-> >                 return -EINVAL;
-> > -       }
-> >
-> >         /*
-> >          * If the requested region crosses two memslots, we still
-> >
-> > > It also breaks callers that keep using the old range after a failed i=
-nit,
-> > > e.g. the Hyper-V VP assist page after a rejected write to MSR_KVM_PV_=
-EOI_EN,
-> > > which shares the cache.
-> >
-> > Do we care?  If we do care, overlaying the VP assist page on the PV EOI=
- struct
-> > is a horrific hack that shouldn't exist, and kvm_lapic_set_pv_eoi() sho=
-uld be
-> > responsible for restoring its cache.
->=20
-> It isn't just the Hyper-V VP assist page: kvm_pv_enable_async_pf(),
-> kvm_lapic_set_pv_eoi() (even for plain MSR_KVM_PV_EOI_EN), and
-> kvm_lapic_set_vapic_addr() all leave their state unchanged on a failed
-> kvm_gfn_to_hva_cache_init() and continue using the previously active
-> cache. In all cases, they follow the same idea that a failing operation
-> shouldn't silently break an already-enabled feature.
->=20
-> With the current change, no callers need to be modified. Invalidating
-> ghc on failure would require updating multiple callers to preserve or
-> restore their caches, which feels like a clue that it isn't what callers
-> actually expect (regardless of what was originally intended :)).
->=20
-> I don't have a strong opinion here and am ready to rework the patch if
-> you think invalidating on failure is the better approach.
+The shift is performed in unsigned long before being widened to u64
+when added to uaddr.  On 32-bit kernels, a VMA mapped at a file offset
+at or above 4 GiB therefore produces a truncated map_file->offset.
+VDUSE exposes this offset through VDUSE_IOTLB_GET_FD and
+VDUSE_IOTLB_GET_FD2, and the vDPA backend uses it to locate the file
+mapping backing an IOVA; the caller can therefore access the wrong part
+of the file.
 
-Nah.  I hate the (existing) code, but I agree that unwinding in
-kvm_gfn_to_hva_cache_init() on failure is the least awful fix without non-t=
-rivial
-rewrite.
+Cast vma->vm_pgoff to u64 before shifting.
+
+Fixes: d8945ec41120 ("vdpa: Support transferring virtual addressing during DMA mapping")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+---
+ drivers/vhost/vdpa.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
+index ac67e7eef7b1..ab35a3330bbb 100644
+--- a/drivers/vhost/vdpa.c
++++ b/drivers/vhost/vdpa.c
+@@ -1167,7 +1167,8 @@ static int vhost_vdpa_va_map(struct vhost_vdpa *v,
+ 			ret = -ENOMEM;
+ 			break;
+ 		}
+-		offset = (vma->vm_pgoff << PAGE_SHIFT) + uaddr - vma->vm_start;
++		offset = ((u64)vma->vm_pgoff << PAGE_SHIFT) +
++			 (uaddr - vma->vm_start);
+ 		map_file->offset = offset;
+ 		map_file->file = get_file(vma->vm_file);
+ 		ret = vhost_vdpa_map(v, iotlb, map_iova, map_size, uaddr,
+-- 
+2.43.0
+
