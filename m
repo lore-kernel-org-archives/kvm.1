@@ -1,101 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797507101;
-	b=wF87WDrREpg96aHKWr8ggWp0Pi8bixYWt9coHUFKEOdPCCd0eTSQKjJlgvsQxwXUpo7v
-	 KnUUu2UXR3K3wqdG3770PMQr8mUJxM26GkL/SQjCI6gleWs0YK1ulTNmj9N/OF3tSk6PV
-	 806Pe1vDagg4xOrC2GiyQwk8uST9rkbXQiDvpqyEWvUNS7JXv/dnECXKooMPYNq2bufwr
-	 1jEyGtL94SH/LlnnLtWcGrZC1VnpDEPCcTlFzJUIxBVffL7aBwC+eWEBomjYdCRRn3o0d
-	 yjSG//KVoi8dczvyBSyb0FUzYSkInz9Sp6SQ0AJV+FmZgUJjn48zoewLUhia+MBkUgg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507101;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Axu+8+EkHe+lPV+pIfGL+2dRJP33j90ZzMyycMmuZz8=;
-	b=frq6DPx9B4n4NnG/JdQq7Kisb5AF1zfHH6/xFPPVchwyj95vxvUu+U4BWH49ehmjOdrI
-	 YdWp/som40fR4TEeJ/qFq17sK/4aC7ABUzcCsRSp17ei3h9BshFPEOHLTnQO4R+m8pVOZ
-	 uQSsq7Ydiy2zFyHIN7LluGi/dKo79rMAfkCCE9NxVUh1bf7epB2BzuYkjZ2HZaFHAq0NQ
-	 OjBOribvI1jo0IX4QwOZaPANqhl2Vemy5D/M0rlfntNUAwOQFTjBtAjfM4tNqrH/Ied5l
-	 TrMKCBCasH6g4EizFtBpy3GofRv12IlYXHIjsU1zYa544DuHgFZLtmB2ue233tZXrBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eHCSFj7p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB39606A329
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 11:31:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BB39606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797507552;
+	b=U4lkvD5OwETBKrUdeUiWfTxjgBa33JE582X5TFF4SPFRpJh0BSwKr4XyxDPJ/HMxZdy1
+	 IfyJPd9M1GCi0uSuUU/5b/meC4wLSJzz9Un5Rz+K+/89nFOnknc+kvm7NUfAs3ktvIvcv
+	 TWUOeJhN71ogdS8a4uElLaju7fdeVoEdxGSRECsRH90659ohb1HohxToqR9X+Sou9Mhgz
+	 laBFuz73TXdRKmckLaYwwrX4hKJ0G7aUpBpbec/7mgz3SwVYPhCZnOX3PZV4aCyFAZUJ6
+	 n1qIECWWPfBgcy4RolAWBGmBd7b89iY9AKLPHrdNh0hN0tQMImSUiKICougLri5/qJA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507552;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=Wv/0ctNPP7m4vS4KuCYRujV+ClOkzw80fAdfmTbpkQ0=;
+	b=yNwEgjYda3GV5vAaM179WUI5MCqrngvOQAGC6hhjz9FNNNYxgHfTLtCJrZXxMpkpR5IL
+	 sFHEvYVbLMgF3JnvFBlR17XsotGiSNo7+qqWV2yY5rGtLbXo3Xwdb/sVcad3r5cju6AzN
+	 nwvz2Jy4adP/6bkBthTTUy8fp5L3p8EDZdetsatMX0lZ82Iso0Wap5OGUAfET6YoWb1jQ
+	 /RYS+IKWO8jfIMq0Hqs+DRnK6xDiFH2cvLTcRdg72+0k6DvZpYIP7iyuDh4BEpEcaLHxS
+	 qwAi942Jp3xxP7UOsNYvssfciX7szazhblQOjwLmG5CbQXwaoEF8Sc4h1GPw2va9pJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kvnyTTXG;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80D24606A32F
+	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 11:39:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D24606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eHCSFj7p
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso6090845e9.0
-        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 03:31:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797507100; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YDNJ8HdpKVNQ+tDXVJfG/Km/BM4SUilTBD6XHgFI5+UZVDr7xH78Y8U3GTi/3xPLXG
-         0BUvbDzEqTLCwEdzDteRjR6/aRekz3Iq2xJwG6XivA67kbJTwKI3+s24KWuDuFyWhPC0
-         5JSJ4rohcGuF12TElER13inyRJti0iPcyTago7wqDVKWaOfOfTXgjc68hYQegeyLOXAU
-         0mG+qP7atYKQhG1MumDx1vLGBMkd7PAs5i6HWjkAHno2p9roYaysebteHVDVt61WpmDP
-         lt4dP52p7JGLrHzuVmcZjRrb7qI0VY8GYdgS0KilJe0X9U/Il9q1ZSpLg9ZlmOIw2K61
-         +fPw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Axu+8+EkHe+lPV+pIfGL+2dRJP33j90ZzMyycMmuZz8=;
-        fh=eevMJmbMD26AV5hLb2kobzMqcC+/xtv2ISsn2n7LLS8=;
-        b=otfmpmcgoDEJpgXOmXFa2fNXQA9Y2gtnDghbrc4ctre/iDusKt151If78UOQ+d6Yd+
-         n/Y1TxuIo0bwuFPyI2KIO9uWgEM0nRCEmimm9Bta/4qjcFr+HZGhLmr14QG9NYMgfFMr
-         lAYd/mtcOJ3ZgO0Tsqs+ALYgJNlI+zaxoUXx/wr3yvIKHQ7ily1tgh0utP38im31Ejl6
-         MgeQHQsEYsT4twQMuxexT04kYmr8Ye2GA0eMHA+wjzO3U7dshyAtmE+7rauoIG0gwLZl
-         NAFupaWFqZwGMJZEKTH8jJEOTm3JsrAW1NEupaxeOug3zCTNQMdtV42vsFDkUQ6ZS8t0
-         /Hcg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797507100; x=1798111900; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Axu+8+EkHe+lPV+pIfGL+2dRJP33j90ZzMyycMmuZz8=;
-        b=eHCSFj7p6VGPQSdft6AAAVF2kLUiuY+7VX2zCTXVv+tptNUV3zlhRbM53OGbRMF+rp
-         Jmljg4gSp7IXfRBRDxCkQHlqLY+lrLpQZhBAh9MQtFHkSISlgWEoHpAra54i/qKaYFqk
-         Gl9RmRdnB25RyU23Wrp2SSRpoN5oAPmDApLiJVmISY2spwWkFSDXu7LKtXpfhb7Y0rG0
-         PdnRnnjDFQf95MJTGtgxAqoNtUphcXIhXJHZhLQ81TiTauCmJqUKri1gE0+oB7QC6STM
-         xf5bOpRTsDyiqSbdKBPA3/ycKJK7ZsfvWNqjSHBkOUI4q50xndePWmZFgnuJNCNdH1Gq
-         A/XQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797507100; x=1798111900;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Axu+8+EkHe+lPV+pIfGL+2dRJP33j90ZzMyycMmuZz8=;
-        b=HaRiT7Y+jFVDQ++6mUj+uTCWhyN+7/zbo2N03ItpC4B4sCfeFDR/Y8FGZoUTCcja0l
-         D3EzGbgIZlYucg7zMwvqwqIoaOPp+UAW0RseDUfGLlheD9W8vgKN14ogUkip9qx8uSBh
-         1qFhdkdK/qaQi+aMTcYl/rCUy+Qq3C53m9mcNlwR8D2mHApthXrYyOmYpyX8CCggd1+P
-         DG0/jNubQ+dbooodk6/jyB7pHAmdfik9fxy30hguHLKNYXHzC4zwQve/UBl21rkApjgA
-         AIfAu1CZ2RNnAT+cyuz38d16fyJ8wVF+O1osa7c7k1Wcmrw0Gog+1bVKlGvY26yxMwsG
-         A7Qg==
-X-Forwarded-Encrypted: i=1; AL+hErH+7uOBScIm65RSL7758t3FX+EBRt3/PnMs3LE/l6j6lT7Kw6oZ9OjhC4DEzqh575tecfE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFU9vMy9Te4NCCRZl8P+jeMsCcvhZolb/aOiOLtatx6V7QPxtIi
-	9bLLbwU6ObkJ4mbxmVNeo04+8ULio8XXDGKAROryKwJaYJj/5ifFisKULlEICCSt4rN24eK2c9f
-	KYVqCp1hZZaTWcSv/Pm15vpR7Vw4RtUc=
-X-Gm-Gg: AZFdTZdiMVH41SmFN8TN8U3WoQUwHGFhoJU6Gl+DtCSGKgXcT1WdNm67UsZvM5+XY/d
-	1yBwH+p9meol6BOuGm97DiJeDyli+KqWkBNsiDi0Lts1FjE08gA1xvHrH+7XzwjckBxSG6IYkY5
-	+sMT8PdEMssjkxO9A2oxX3qf2YPxpjnjKJXplsDDfK2h2H57YUs1423AOOmzFns1duIobmf6j1y
-	HhjSWRoHTJXbZ6dh1B/Yb81yK91D98ItRJRKPbX4P1iNQYa0NJBPwuvhJzWGfKn2Qwo7EB+SsI2
-	H6FOYN7DSokL03VvQ/gKvVdlfQIXrt4rVP+r1myUcCFRUO9j1QoQXhRic6u24nVR11N82MOr0n+
-	ncnUlYlCp6jIDP/iRwqKqsKyKXBNFuzlPU3LB5P/tItBinXCXkhuO12fFIQRaJKKi2iIHqKqfda
-	X/fPGz85vORVmwg6l5f64UhGOAeIlXE4MVZ5Mw
-X-Received: by 2002:a05:600c:37c4:b0:4bd:9136:4190 with SMTP id
- 5b1f17b1804b1-4bd9e11a7c1mr25048245e9.11.1797507099274; Thu, 17 Dec 2026
- 03:31:39 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kvnyTTXG
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 352121476;
+	Thu, 17 Dec 2026 03:39:07 -0800 (PST)
+Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 823AA3F86F;
+	Thu, 17 Dec 2026 03:39:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797507549; bh=WS6etH3xV+UI+bxne+P12zh7q3yh8ZajLDp007vp3OE=;
+	h=From:Subject:Date:To:Cc:From;
+	b=kvnyTTXGsSj+clcg+5PmupYWx4j0sef8QO1iyWafkb4ExdlwvMUrS/Z7uVB5Mf+i4
+	 Bvabr0mwvAoHoOx6qEvm8ON2R1QyEF1wtqOpCZTr+5xzPWjQu9XYVD0iEHR0MVF2HG
+	 Ym+LbKgk0uusJ43lrRuRbyyXBFkD8EW/BRXN+dnU=
+From: Sascha Bischoff <sascha.bischoff@arm.com>
+Subject: [PATCH 00/10] KVM: arm64: Fix VGICv5 IRS setup and irqfd
+ capability reporting
+Date: Thu, 17 Dec 2026 11:38:27 +0000
+Message-Id: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -105,149 +56,110 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201205558.1318-1-shyckless@gmail.com> <20261204101403.6ab8973b@shazbot.org>
-In-Reply-To: <20261204101403.6ab8973b@shazbot.org>
-From: Wong Steve <shyckless@gmail.com>
-Date: Thu, 17 Dec 2026 19:31:26 +0800
-X-Gm-Features: Aa3M54o10knwFcut2c31YTS2EeLPJmrUlwWGcPenJXoGL9DFv2k2Z81zvd2eHao
-Message-ID: <CA+X8SdjU4o6jTjO67t=4yLLs7YMCyh5vtkW0UtYtJ2GJ_mMFNQ@mail.gmail.com>
-Subject: Re: [PATCH v2] vfio/spapr: Check the whole IOVA range in VFIO_IOMMU_MAP_DMA
-To: maddy@linux.ibm.com, tpearson@raptorengineering.com
-Cc: linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Alex Williamson <alex@shazbot.org>, mpe@ellerman.id.au, 
-	chleroy@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALPJI2sC/yXMUQrCMBCE4auUfe6CWWwDXkV8aOK0rmKVbA1Cy
+ d0b6+PH8M9KhqQwOjUrJWQ1fc0Vrm0o3oZ5Auu1muQgvRN35Ed+cp405o5H/cJ49OikF+8DAtX
+ snbAPtTpf/rZPuCMuvx8qZQN2FYe/dAAAAA==
+X-Change-ID: 20261214-kvm-vgicv5-fixes-f7e526277beb
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, kvmarm@lists.linux.dev, 
+ kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Sascha Bischoff <sascha.bischoff@arm.com>
+X-Mailer: b4 0.15.2
 
-Hi Madhavan, Timothy,
+This series fixes three issues in VGICv5. The virtual IRS can
+advertise a wider physical address range than KVM supports. VPE setup
+writes the virtual 1ofN control even when the host IRS lacks that
+feature. KVM also advertises irqfd resampling on the VM fd even though
+hardware handles interrupt deactivation without notifying KVM. The
+series also simplifies the virtual IRS register emulation and adds
+selftests for the PA range and irqfd capability.
 
-  Gentle ping on this one. Alex is fine with it. Madhavan, could you
-  take a look at the change to iommu_tce_put_param_check() in
-  arch/powerpc/include/asm/iommu.h, which now takes the number of
-  pages? Timothy, could you review the vfio_iommu_spapr_tce.c part?
+Patch 1 adds a PA range helper for the IRS and ITS. KVM gives us the
+address width in bits, and the helper picks the largest PA_RANGE
+encoding that fits within that limit.
 
-  Thanks,
-  Suyuan
+Patch 2 uses the helper for the virtual IRS. The sanitised CPU PARange
+can be wider than the address range KVM can support for a guest. Use
+KVM's limit to choose the default IRS_IDR0.PA_RANGE and reject values
+above that limit when userspace restores IDR0.
 
-Alex Williamson <alex@shazbot.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=885=E6=97=
-=A5=E5=91=A8=E5=85=AD 01:14=E5=86=99=E9=81=93=EF=BC=9A
->
->
-> LGTM.
->
-> PowerPC folks, please ack the macro change.
->
-> Timothy, please review.  Thanks,
->
-> Alex
->
-> On Wed,  2 Dec 2026 04:55:58 +0800
-> Suyuan Wang <shyckless@gmail.com> wrote:
->
-> > From: Suyuan Wang <stevewong@hust.edu.cn>
-> >
-> > VFIO_IOMMU_MAP_DMA checks the request with iommu_tce_put_param_check(),
-> > which only checks one page against the DMA window:
-> >
-> >     #define iommu_tce_put_param_check(tbl, ioba, gpa)          \
-> >             (iommu_tce_check_ioba((tbl)->it_page_shift,        \
-> >                             (tbl)->it_offset, (tbl)->it_size,  \
-> >                             (ioba), 1) ||                      \
-> >
-> > tce_iommu_ioctl() then maps the whole size:
-> >
-> >     ret =3D iommu_tce_put_param_check(tbl, param.iova, param.vaddr);
-> >     ...
-> >     ret =3D tce_iommu_build(container, tbl,
-> >                     param.iova >> tbl->it_page_shift,
-> >                     param.vaddr,
-> >                     param.size >> tbl->it_page_shift,
-> >                     direction);
-> >
-> > tce_iommu_build() and tce_iommu_build_v2() write one TCE per page,
-> > entry + i for i up to the page count, and nothing below them checks the
-> > index. On PowerNV, iommu_tce_xchg_no_kill() goes through pnv_tce_xchg()
-> > to pnv_tce(), which for a single level table ends with
-> >
-> >     return tmp + idx;
-> >
-> > where tmp is it_base. So a mapping that starts inside the window and
-> > runs past its end writes TCEs past the end of the table. Each of them
-> > holds the host physical address of one of the caller's pages plus
-> > permission bits. v2 also stores the caller's userspace addresses past
-> > the end of it_userspace, through the same pnv_tce() lookup.
-> >
-> > To get there the caller needs an enabled SPAPR TCE container with a
-> > group attached and valid memory behind the whole range (preregistered
-> > for v2), which is what QEMU sets up for device passthrough.
-> >
-> > VFIO_IOMMU_UNMAP_DMA already checks the whole range, as
-> > iommu_tce_clear_param_check() takes a page count. Give
-> > iommu_tce_put_param_check() an npages argument too, and pass the number
-> > of pages being mapped. tce_iommu_ioctl() is its only caller.
-> >
-> > This relies on commit 0b271f7d7f5e ("powerpc/iommu: Fix the overflow
-> > validation in iommu_tce_check_ioba"), before which
-> > iommu_tce_check_ioba() ignored npages, so stable trees need that commit
-> > too.
-> >
-> > Found with a static analysis tool and checked by hand.
-> >
-> > Fixes: 5ffd229c0273 ("powerpc/vfio: Implement IOMMU driver for VFIO")
-> > Cc: stable@vger.kernel.org
-> > Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> > Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> > Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> > ---
-> > Compile tested only (powerpc64le, powernv_defconfig, W=3D1), I don't
-> > have a PowerNV machine to try passthrough.
-> >
-> > Changes in v2:
-> > - Extend iommu_tce_put_param_check() with an npages argument instead
-> >   of adding a second iommu_tce_check_ioba() call (Alex).
-> > - Cc powerpc folks, the macro is in arch/powerpc/include/asm/iommu.h.
-> >
-> > v1: https://lore.kernel.org/all/20261113-vfio-spapr-v1-1-e3107da71f5c@g=
-mail.com/
-> > ---
-> >  arch/powerpc/include/asm/iommu.h    | 4 ++--
-> >  drivers/vfio/vfio_iommu_spapr_tce.c | 3 ++-
-> >  2 files changed, 4 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/arch/powerpc/include/asm/iommu.h b/arch/powerpc/include/as=
-m/iommu.h
-> > index eafdd63cd6c4..33583dfca9e8 100644
-> > --- a/arch/powerpc/include/asm/iommu.h
-> > +++ b/arch/powerpc/include/asm/iommu.h
-> > @@ -306,10 +306,10 @@ extern int iommu_tce_check_gpa(unsigned long page=
-_shift,
-> >               (iommu_tce_check_ioba((tbl)->it_page_shift,       \
-> >                               (tbl)->it_offset, (tbl)->it_size, \
-> >                               (ioba), (npages)) || (tce_value))
-> > -#define iommu_tce_put_param_check(tbl, ioba, gpa)                 \
-> > +#define iommu_tce_put_param_check(tbl, ioba, gpa, npages)         \
-> >               (iommu_tce_check_ioba((tbl)->it_page_shift,       \
-> >                               (tbl)->it_offset, (tbl)->it_size, \
-> > -                             (ioba), 1) ||                     \
-> > +                             (ioba), (npages)) ||              \
-> >               iommu_tce_check_gpa((tbl)->it_page_shift, (gpa)))
-> >
-> >  extern void iommu_flush_tce(struct iommu_table *tbl);
-> > diff --git a/drivers/vfio/vfio_iommu_spapr_tce.c b/drivers/vfio/vfio_io=
-mmu_spapr_tce.c
-> > index 1c0eec228cc6..f92db3c2f02d 100644
-> > --- a/drivers/vfio/vfio_iommu_spapr_tce.c
-> > +++ b/drivers/vfio/vfio_iommu_spapr_tce.c
-> > @@ -948,7 +948,8 @@ static long tce_iommu_ioctl(void *iommu_data,
-> >                               return -EINVAL;
-> >               }
-> >
-> > -             ret =3D iommu_tce_put_param_check(tbl, param.iova, param.=
-vaddr);
-> > +             ret =3D iommu_tce_put_param_check(tbl, param.iova, param.=
-vaddr,
-> > +                             param.size >> tbl->it_page_shift);
-> >               if (ret)
-> >                       return ret;
-> >
->
+Patch 3 checks the default PA range against KVM_CAP_ARM_VM_IPA_SIZE
+and tries each encoding through the IRS register attributes. Accepted
+values should read back as written. Rejected writes should leave IDR0
+intact.
+
+Patch 4 simplifies SPI selection. The virtual IRS owns every SPI
+starting at ID zero, so its SPI count is the exclusive upper bound for
+SPI_SELR.  The same check rejects every ID when there are no SPIs.
+
+Patch 5 simplifies IST_CFGR validation to match what the virtual IRS
+advertises. It checks for a linear table with 4-byte entries and keeps
+checking the LPI ID width against the limits in IDR2.
+
+Patch 6 introduces a descriptor helper for unimplemented IRS registers
+that read as zero and ignore writes.
+
+Patch 7 keeps the virtual IRS registers in their encoded form. A split
+write to IST_BASER can then merge the new half directly into the
+stored value, and migration can compare the masked register values
+directly.
+
+Patch 8 checks for virtual 1ofN support before writing IRS_VPE_CR0.DPS
+during VPE setup. When the host IRS supports targeted routing only,
+there is no DPS write to wait for before setting up the doorbell.
+
+Patch 9 reports irqfd resampling as unavailable on the VM fd as soon
+as VGICv5 creation succeeds. Hardware handles interrupt deactivation
+without notifying KVM, so KVM has no way to deassert the resampled
+interrupt and signal the resamplefd.
+
+Patch 10 checks the resampling capability before and immediately after
+VGICv5 creation. It also checks that the system fd still reports
+resampling support and that ordinary irqfd assignment and deassignment
+work after VGICv5 initialisation.
+
+These changes are based on the kvmarm-7.5 tag in the KVM/arm64 tree.
+
+I built each patch in turn and ran the arm64 KVM vgic_v5 selftests on
+the Arm GICv5 FVP. The tests passed at each step, including the new
+IRS PA range and irqfd resampling checks.
+
+Thanks,
+Sascha
+
+---
+Sascha Bischoff (10):
+      KVM: arm64: gic-v5: Add a shared PA range helper
+      KVM: arm64: gic-v5: Derive IRS PA range from KVM's address limit
+      KVM: selftests: Check VGICv5 IRS PA range
+      KVM: arm64: gic-v5: Simplify SPI selection for the single virtual IRS
+      KVM: arm64: gic-v5: Simplify validation of the guest IST format
+      KVM: arm64: gic-v5: Add a helper for RAZ/WI IRS registers
+      KVM: arm64: gic-v5: Store encoded IRS register values
+      KVM: arm64: gic-v5: Gate VPE selection control on virtual 1ofN
+      KVM: arm64: vgic-v5: Report irqfd resampling as unsupported
+      KVM: selftests: Check irqfd resampling capability on VGICv5
+
+ arch/arm64/kvm/arm.c                               |   4 +-
+ arch/arm64/kvm/vgic/vgic-init.c                    |   3 +
+ arch/arm64/kvm/vgic/vgic-irs-v5.c                  | 521 +++++++--------------
+ arch/arm64/kvm/vgic/vgic-v5-tables.c               |   7 +-
+ arch/arm64/kvm/vgic/vgic-v5.c                      |  34 +-
+ arch/arm64/kvm/vgic/vgic.h                         |   1 +
+ include/kvm/arm_vgic.h                             |  84 +---
+ tools/testing/selftests/kvm/arm64/vgic_v5.c        |  67 +++
+ tools/testing/selftests/kvm/include/arm64/gic_v5.h |   1 +
+ 9 files changed, 290 insertions(+), 432 deletions(-)
+---
+base-commit: fac859ecd6fe989a322ca8c9e8dfb2a3428bf207
+change-id: 20261214-kvm-vgicv5-fixes-f7e526277beb
+
+Best regards,
+--  
+Sascha Bischoff <sascha.bischoff@arm.com>
+
