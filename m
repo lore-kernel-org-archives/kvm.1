@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518715;
-	b=Eyi0QUAQ5/OP9uyHA+97iC8MdzkAETdTkoUmcfFdL0NURaTLQjB45KtXGK5r4pjvuiL/
-	 ErHI0spMYDeogB4dyD0I5XjIMgrv4zO/5xZZM43E3UXJaNiDZSSVRYBu8JrY5iyXoQDru
-	 dMFjuUlXAFQ7814kUT0I5Is+Q6FCqJ9uztSWc0s89hMufinueqpwBNdiOLBeHQH+x5sln
-	 fnwUwTnyl8TUIXdrtNkOySvCFElJ1GpQfvkASpnk8kDeUHo47DF/uEBW6PqcPQfhNxdGi
-	 o+iGP2msKPXbNsIyTxYxCt0ZNsmGmYyk4pq+FOcKOcrcBOvpVj5ahxZAjNSfI/gsZZA==
+	t=1797518760;
+	b=RkB4qYHibOKZsgoCKu6NhLRUYPTQC3T2i9lHWXKPQtZ2RWlPEJmqRAi3Ek43N5KMKipG
+	 ZGLhR9bmgjAD8t8NQKheN2TqCSb0MSz+rvqk9edP8P6FPUDMXAgtVhcvrAt95yyLf8uoH
+	 N4O2i2fX30X7+vJ2/t9jLCcy9VI0YfxZvG6W2/GjbjxEA8ye/uomWb55CmRC65o64pfzv
+	 Lmg5rIgkEwEotGAio1ypYfzMWeSzckUOAteahnJf1G2rWvJbQYIWOVLnKB7drodir+dzT
+	 eCf0MyVJ8q12X9QNIejsrdihEKevZPUmjnqrhFSG4de284nINzIFmy4mmoET2wQZRAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518760;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RhVKTt38SjE/qZFxIk2+l4TkN/rciXqGw0p+ZE76ObA=;
-	b=GUkH/nhFr1TkihAnK2nsR8d6JPi5cX4tKLIQS/VhY9aPkqxs8TtUWCu4k03H42Hn2scj
-	 imOcYJK5QzGCz119vOC7hzQQr9vwPrRQahq0y4kPyrLyZI1t0Hvrq9GEHd8M9oMztjq7Y
-	 FkiY0b0swxxCswb0lF3TbIsJLmdJyzTI4w5qCB+Fxz8kC1nkpQp6+jdMe0zAIRq4cTz3k
-	 HGK06Q2ifNeJZSSiBhH1iCyD3Z1RE4Ej3wUGvfdcXqRG7No5ynqrVizDWuwn5E+jLb3TF
-	 XQNJ3FTtqCRmqaV/Ho/A8Sb1OQtp3nOi3zFnasHxPHjUN8vWp0rp3NUMxJ6Z1fLniJQ==
+	bh=Hnj5bkn45/Tbnw2tk91X9CLbO9hDsEsjnlXW1sTnr4k=;
+	b=qUmGXuwEPQZc/to/0gkTW72XNF7WoaKSldKwkmVbtTRUg6kwVzTSx9LTvNvkPE4Qa3PM
+	 /OxpJKpWzF3Sz/dUMwGCcNKGN9/7207jTG4O7e/gDVkkM3Tew0KAAqUaEeQPSAp5zzIJh
+	 ZFemCzeWY1CS1p7DZSCvmNPzIEvBJnUuyooBHjNNVuYTUSGbQtJbWNHfHEzVcO/KESd3G
+	 TqL22MGY8mdsFPiR1BHznrPLp4QOwzCITdCQTYQR07Y/sRtCJFA+FHhIkr+fsJQTvGQ68
+	 0bj/EXKc1Nwp9qkGIjvmjXwOx8V47JCia1NPLoCOFVgIk9cRS4cC3AyW6JuN0I5yk+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hGNWxlpK;
-	arc=none smtp.remote-ip=115.124.30.119
-Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GbnJRLrI;
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03537606A332;
-	Thu, 17 Dec 2026 14:45:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03537606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1717F606A323;
+	Thu, 17 Dec 2026 14:45:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1717F606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hGNWxlpK
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GbnJRLrI
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797518703; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=RhVKTt38SjE/qZFxIk2+l4TkN/rciXqGw0p+ZE76ObA=;
-	b=hGNWxlpKNUj6JDhEAAaBg+CVfdUnu33hbu736Fgt4oguJ/KSKPYv5StkYMo5dS+73XvJ+7UT4JxKBQNDWQyekHyr8EH8SJsZuWGTp9bH570q+ioNVzdwyqzkkQraD+AG1YR8Lhy+TIz4Qd+IfuXcTbb5S6orYEwLEJdzoTQlb7c=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R801e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XHbphSJ_1797518652;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHbphSJ_1797518652 cluster:ay36)
+	t=1797518750; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=Hnj5bkn45/Tbnw2tk91X9CLbO9hDsEsjnlXW1sTnr4k=;
+	b=GbnJRLrIoV+YOjLScelBRuNrDXBq0QecJc0o3LAfjjgWkvgujZMLkaFLikJl3BxFUtkz8br6Si+XWLtP5szvcu+zcA2x93PlpgnVCUvGtP7zWC5oXMk1ti62esb0XGA8OGVz8yZfN6uKKDbs9JhQKybAtwzGHDUQVVpVVs0tFho=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R421e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XHbphi7_1797518702;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHbphi7_1797518702 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 22:45:02 +0800
+          Thu, 17 Dec 2026 22:45:48 +0800
 From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 To: seanjc@google.com,
 	pbonzini@redhat.com,
@@ -60,10 +60,12 @@ Cc: x86@kernel.org,
 	linux-kernel@vger.kernel.org,
 	iommu@lists.linux.dev,
 	Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Subject: [PATCH 0/2] iommu/amd, KVM: SVM: Recover vCPU wakeups lost on GA log overflow
-Date: Thu, 17 Dec 2026 22:43:42 +0800
-Message-ID: <20261217144344.508071-1-guanghuifeng@linux.alibaba.com>
+Subject: [PATCH 1/2] iommu/amd: Notify KVM when the guest APIC log overflows
+Date: Thu, 17 Dec 2026 22:43:43 +0800
+Message-ID: <20261217144344.508071-2-guanghuifeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261217144344.508071-1-guanghuifeng@linux.alibaba.com>
+References: <20261217144344.508071-1-guanghuifeng@linux.alibaba.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -75,46 +77,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The AMD IOMMU GA log is a single 512-entry ring shared by all VMs on
-an IOMMU.  On overflow the IOMMU discards new log entries, but it
-always updates the vAPIC backing page IRR, so the pending interrupt
-itself is not lost.  What is lost is the wakeup notification carried
-by the discarded entry: a blocked vCPU is never told to wake up and
-re-evaluate its IRR, and restarting the log does not recover it.
+When the GA log overflows, the IOMMU discards new log entries but still
+updates the vAPIC backing page IRR (IOMMU spec 48882 Rev 3.10, MMIO
+Offset 2020h[GALOverflow]), so the interrupt itself is not lost.  What
+is lost is the wakeup notification carried by the discarded entry: the
+target vCPU may be blocked and nothing tells KVM to wake it.
+Restarting the log alone never recovers those wakeups, a gap left by
+commit af47b0a24058 ("iommu/amd: Handle GALog overflows").
 
-This series recovers those wakeups:
+Add amd_iommu_register_ga_log_overflow_notifier() and route the GA
+overflow_handler through a wrapper that restarts the log and then
+notifies unconditionally: the callback runs after the restart attempt,
+whether or not the log was successfully restarted, since the discarded
+wakeups need compensating either way.  Only the GA path is wrapped.
+The notifier is published with rcu_assign_pointer() and called under
+rcu_read_lock(), so synchronize_rcu() in the unregister path waits for
+in-flight threaded GA log IRQ handlers before the callback can
+disappear.
 
-  Patch 1 (iommu/amd) adds an overflow notifier so the IOMMU driver
-  can tell KVM that GA log entries were discarded.
-
-  Patch 2 (KVM: SVM) registers a callback that scans all VMs and
-  wakes any vCPU whose in-kernel LAPIC has IRR bits set.  It must be
-  applied after patch 1, which exports the registration symbol.
-
-A related fix, "iommu/amd: Wait for the log to halt before restarting
-it", has been posted separately:
-
-  https://lore.kernel.org/all/20261215131618.3120610-1-guanghuifeng@linux.alibaba.com/
-
-It fixes the log restart itself stalling silently; this series
-compensates for entries already discarded.  The two are complementary
-and apply independently.
-
-Patch 2 touches KVM code and needs an ack from the KVM maintainers.
-
-Guanghui Feng (2):
-  iommu/amd: Notify KVM when the guest APIC log overflows
-  KVM: SVM: Wake vCPUs with pending IRQs when the GA log overflows
-
- arch/x86/kvm/lapic.c      | 42 +++++++++++++++++++++++++++++++++++++++
- arch/x86/kvm/lapic.h      |  1 +
- arch/x86/kvm/svm/avic.c   | 24 ++++++++++++++++++++--
- drivers/iommu/amd/iommu.c | 31 ++++++++++++++++++++++++++++-
+Fixes: af47b0a24058 ("iommu/amd: Handle GALog overflows")
+Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+---
+ drivers/iommu/amd/iommu.c | 31 ++++++++++++++++++++++++++++++-
  include/linux/amd-iommu.h |  4 ++++
- 5 files changed, 99 insertions(+), 3 deletions(-)
+ 2 files changed, 34 insertions(+), 1 deletion(-)
 
-
-base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+index 0f04013f590d..4b43bc5680c0 100644
+--- a/drivers/iommu/amd/iommu.c
++++ b/drivers/iommu/amd/iommu.c
+@@ -25,6 +25,7 @@
+ #include <linux/delay.h>
+ #include <linux/amd-iommu.h>
+ #include <linux/notifier.h>
++#include <linux/rcupdate.h>
+ #include <linux/export.h>
+ #include <linux/irq.h>
+ #include <linux/irqchip/irq-msi-lib.h>
+@@ -1053,6 +1054,34 @@ int amd_iommu_register_ga_log_notifier(int (*notifier)(u32))
+ }
+ EXPORT_SYMBOL(amd_iommu_register_ga_log_notifier);
+ 
++static void (* __rcu iommu_ga_log_overflow_notifier)(void);
++
++void amd_iommu_register_ga_log_overflow_notifier(void (*notifier)(void))
++{
++	rcu_assign_pointer(iommu_ga_log_overflow_notifier, notifier);
++	if (!notifier)
++		synchronize_rcu();
++}
++EXPORT_SYMBOL_GPL(amd_iommu_register_ga_log_overflow_notifier);
++
++static void iommu_notify_ga_log_overflow(void)
++{
++	void (*notifier)(void);
++
++	rcu_read_lock();
++	notifier = rcu_dereference(iommu_ga_log_overflow_notifier);
++	if (notifier)
++		notifier();
++	rcu_read_unlock();
++}
++
++static void amd_iommu_ga_log_overflow_handler(struct amd_iommu *iommu)
++{
++	amd_iommu_restart_ga_log(iommu);
++	/* Dropped entries still leave their interrupts pending in vAPIC IRR. */
++	iommu_notify_ga_log_overflow();
++}
++
+ static void iommu_poll_ga_log(struct amd_iommu *iommu)
+ {
+ 	u32 head, tail;
+@@ -1169,7 +1198,7 @@ irqreturn_t amd_iommu_int_thread_galog(int irq, void *data)
+ #ifdef CONFIG_IRQ_REMAP
+ 	amd_iommu_handle_irq(data, "GA", MMIO_STATUS_GALOG_INT_MASK,
+ 			     MMIO_STATUS_GALOG_OVERFLOW_MASK,
+-			     iommu_poll_ga_log, amd_iommu_restart_ga_log);
++			     iommu_poll_ga_log, amd_iommu_ga_log_overflow_handler);
+ #endif
+ 
+ 	return IRQ_HANDLED;
+diff --git a/include/linux/amd-iommu.h b/include/linux/amd-iommu.h
+index 5c9dcf720f84..dd3df4bbfaea 100644
+--- a/include/linux/amd-iommu.h
++++ b/include/linux/amd-iommu.h
+@@ -29,6 +29,7 @@ static inline void amd_iommu_detect(void) { }
+ 
+ /* IOMMU AVIC Function */
+ extern int amd_iommu_register_ga_log_notifier(int (*notifier)(u32));
++void amd_iommu_register_ga_log_overflow_notifier(void (*notifier)(void));
+ 
+ extern int amd_iommu_update_ga(void *data, int cpu, bool ga_log_intr);
+ extern int amd_iommu_activate_guest_mode(void *data, int cpu, bool ga_log_intr);
+@@ -42,6 +43,9 @@ amd_iommu_register_ga_log_notifier(int (*notifier)(u32))
+ 	return 0;
+ }
+ 
++static inline void
++amd_iommu_register_ga_log_overflow_notifier(void (*notifier)(void)) { }
++
+ static inline int amd_iommu_update_ga(void *data, int cpu, bool ga_log_intr)
+ {
+ 	return 0;
 -- 
 2.43.7
 
