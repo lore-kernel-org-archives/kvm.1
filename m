@@ -1,107 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797606369;
-	b=wlHJ6wT++R6cfSILZgnelwBd+TBZwZgUov5s07hqCyvq53VJZR/ylpgel1iwI8WgOY3N
-	 5iBoQ4bf57V41lCCIKYiMjMlW/NqlkuW4dRHe0qzG6UHSiNLRDeyfRnGzH4c4Txa1kvVP
-	 rkAj7qyy76beQHLgfVWO3pEN+LRCgBcsa4BufGIWzA//GiN6cmVudDdmaB0wWPy71fPlh
-	 XXJp2IAdA+v84T3GFnWQGtA47q5vVwyUoRvk3/tl2D5/uoWgWtq7yYmuduoEVN4fcSR3K
-	 +MIauOl7Ot6WvVNw34lcW/NsmjhjL+PRcygZV8UTd1UnIp4/XfImuTpOtDL3qqZwe0Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606369;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Gq2BTtL8GD6us8iX0hiB8SFayTWSkEoF3G+iDN5sp7E=;
-	b=qOOjrzMUfs9RNSkYAuOmqP0GxA3+GhifK5Zd6iFM2FK2ib44b9AvSs65+NXyBR8aEdub
-	 o1G+2vsFLE6JL66FWKIbFYFntpW5lq2N+/o9aQ1P40d2OJ7kmsf3JKaBMUlZV22MqKkEx
-	 MZ9DurmUwj0pvCxt8kMZhNHZzZ9OVJ0PWW5jdUXCPEPcSZl2dURdi9LwQxcUAIdzv3vFN
-	 DV8fSYOjmf3ab2PwGs1BNCpjIbuK9o6PV7ud9A/CUfPHpf09vViWRyZugxiNHoGGpmvrD
-	 0CV0TVcgjBNCV158YDE+jodryyK6R6rV8ssVRI6u2GSeyrxX83eJzR8SxWxmMijuPPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GG5Q85dY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE72E606A331
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 15:06:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE72E606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797606404;
+	b=b8PEbAy5Kz075xgFy+Xu16Vr6X7vpxCx23QZMO2OtK4opMq7lX6eKsRRk67X2Gp+MIKC
+	 3v5otyexwSwho9E3JjslWdrfL/8AD3dkBpri3bu0k76OBTkI4mKwmz/6fny9ThPcxlcuY
+	 MmoTD6TPXYm9hsl8+ySeu68tI6XcjFar0/xBsejcZE9Cp+zEZNPy6sw6gDZKIL6xnuvQY
+	 1YXBWyopgKPjQCr609IeBuKP4xW/UDT/8WuY9Gtvc5YqzAmAAOlSIUUzNeZyHiS/AsKku
+	 +djF7/a0mIa/KlJEC7tutXJXHzHi95v1CIQWxdgCIG64isd/OJ+FszYrAcc0zPFU0FQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606404;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=JsxjYd6y95ox8fZ9E1NgJvtBipSMHoHtPAsOPIJE4Fs=;
+	b=YH/x6kdGOMpQ11ot+9dBF9ksXpTOXF0LeNU1J/R4mW0qX9xB24o4BQcamKZ7TxZvgcJX
+	 eotSDntkLilo+T9+CrhdgO94ExL5zHWYvODeP1/ZOoKLsC1qFy4owny4LPdkHxDlaIJKe
+	 earaR44bzAGAp0PytcHCznFYTL5H9x0brgbe2xOiZSunct7FvKNWxjcpDR/sNBt9WSkxk
+	 bqUe+uVR+Ccg9bNeP+BKAXqB8P8oYozofuWQ+brjQYbrqVsbjSXmOkn/cf+26NHn9tgg1
+	 91x2X0DWuuQFXd8rVb7rCF7meI84nFknPx3vm2my2sKkiN9KrPtNJRYEO/qtdRppowA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uX2wWBng;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3B0A606A331;
+	Fri, 18 Dec 2026 15:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B0A606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GG5Q85dY
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9243cfe7ea3so17959096d6.1
-        for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 07:06:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797606368; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hRdYGV+7Pdytl5t5pLEqR+rCyWOYO9BfuX7n+D873bmw/ELwzI6qkUdKTeE9himzMM
-         qAjzF+NT1rPocFTHMaUZal11aH65IGlMA+OkdpDzmgC6LA+uXVwXggU8OWc5/gtZH+Kv
-         Zk4PZDiG9aWQyi0uHFwhXEtQo3fZ/95O/iCjFzHw8yxYBrRL1Ye9PNdKJgGgUkLry9L0
-         bhpO+XkEfKvWPUmEBajD1UFt2qlvPqKfxfvqcurQpfx/mC7FAJ19/+kFlHMywKLPxH4M
-         rbnX5MBJqItNt0ejr2gOLEhwQd0ICQBq9WmyAYr7Px93uuHPUuTphf199Q6lHayUCsdR
-         pxRw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=Gq2BTtL8GD6us8iX0hiB8SFayTWSkEoF3G+iDN5sp7E=;
-        fh=zdAWnTJIauoprPDI5Q0HmEOBkYiCWMt6fGwv8zuLIZc=;
-        b=JRyxnA9jYNrH9ibMSNTk+RqhyqzyfO3T94DKxYTJzF/3xuXO93hSC/9yUU03rxDMtf
-         tlFg2FurjxdVDNfnYubndKMU0a0GgBnKvqiKDGIRxEK/zHs2x76d9RUsBE0aMxhkUNGd
-         AQFv/mdWJaznBTGVAuSwJXf/Cs2RnjOCf8gnym1rp0cN91taJ5Qc6AOe2afExcB3hEHV
-         5xhC2epKItXXCCZXmm6rlrwATZD7RQtTP26ayB46o9Fez6nv5B5gGAhIWOt2ZgEzGhWe
-         r/rufxXZsf8XYzJEVXwzgLpRLL48UeqsI5yW4agSD+8TzdUA+H6PGQJTczsRRLa44ecA
-         BlcA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797606368; x=1798211168; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gq2BTtL8GD6us8iX0hiB8SFayTWSkEoF3G+iDN5sp7E=;
-        b=GG5Q85dYBhDC9NU5XJ7wOhEYLNXrjS7Nmm1xCODeGCvFEKzKVkUSjYlc9Pox4xVMPJ
-         KepyMdc1G2ngbcehn0zB2u1C+hmzQ3U6ykrDLBOyYqx+ih3GpBLcagHBghg4DrQPIVOg
-         ybRehsyEdoucup7CGLU1s8we01Xx8TtkLYdiXGl/zA4Grag20c7P+jzFfgS7Ic8LYhnz
-         tFcvCtLxAsvZZLRInASrpDjQd20KvDU1Qqv9Hl33dI8cQguLDnrxmjuOt37Cbir59RPY
-         tlgf/h0cByp8R3pjXO6gTwYyFLrNdjsbONDjD5uuZjAN18XIuv8OnzN0a0x1z1QWQJGv
-         fcdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606368; x=1798211168;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Gq2BTtL8GD6us8iX0hiB8SFayTWSkEoF3G+iDN5sp7E=;
-        b=F12BjaKNEmI41Op+WPtd6+VgSwB+a5/87bep4Mc+7wVcvalyGuFU5brsLXEcUpa2mc
-         kaI1vbzsO4lpefqobGirGpB50J4YWLpag+aoiYTvu6R71NE0nGKR9/RXRXlCZ+5RyftL
-         gph0q1MJ7Fy6gqcCt3GaPdVi6+jQrhmPGLgCZdlzKvYPufazgqFI0CKLky1vff5pbBPS
-         W2SiQWLhiPMpyoLQqBfm5axw+7Tav/ydpQFeBmHjXrPTO81WskfWkIsxAxf32JwdnZ2C
-         rByV9N3Q9K3BbOSUczSgZErb2RbechsKXtEKqtt7A4CMufRCFiXxyytHtFrd7dn2UsL6
-         xrzA==
-X-Forwarded-Encrypted: i=1; AL+hErGNQrwYdKQCh+SyNOYyIfGH0wO37QzPcm3BPjGVklpklNxXe8fuv6HWQxHT7W/+ZAqtSUo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyyK894TlT3XjgZvjYDdYy7XInJ8EX4fG4x3pyDQaeSSIMX+hA
-	uhrGj9BvPH3CVyftd8Lw+aBWpaRQMNKCTvrZg+3dXEnsY54ys04qdBY7jKxEvxuu52x+HAlYMQp
-	WeQRymojNkbX5vqeIBvflLkdXBqKqculUZHCm2JJ1
-X-Gm-Gg: AZFdTZcjR7LGqTA/PF4ESKIrMhbqHdchQSJ4+uRFXhLkuA/7mwQgWOeRIiTjwS3h1tX
-	4SWjH8EQlA+f+CpoTOtscZzQL6LqEu0oQSdFMkhmMGhHh28M+TBkaoKJmhh9hnEnzbCvp0/Zlfl
-	vY4GRaRDv8ifhxFHV0gFr211dGbLQb3GN0EujJifBlCjZeCzTnfYKL6B1Ewsl5eoC+RlrLrvIbM
-	+8cyxY/WS9pcEAJVo7G9lotVVnm9g/yAodXZdmCpW0lPOGUTVkhNipv4BwpIdQNQtmmfiC7ZbkQ
-	uf7HULug4LU0BsjOAsGJySQanfzp0tdHJ+KVeydWTqk3hzqEsgB2lqfOHj3zuowrJSDT4jPwgj3
-	MSYvx5rJsgj6PN4mOyiA6SFMHZ/R04NuRxOtVik2k39pN1j6b9oDUdN6u6sxo81ToH2bbkIGPiQ
-	4BmyqyQpULytg=
-X-Received: by 2002:a05:6214:1c44:b0:923:e6e0:dbf9 with SMTP id
- 6a1803df08f44-924532cf18amr110273886d6.7.1797606366454; Fri, 18 Dec 2026
- 07:06:06 -0800 (PST)
-Received: from 176938342045 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 07:06:05 -0800
-From: Ackerley Tng <ackerleytng@google.com>
-In-Reply-To: <DNN90HLXOUJU.1EI44Y736A3EH@google.com>
-References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
- <DNI6212UBFNK.1BMAD5VGSF2GP@google.com> <CAEvNRgGmgcn7FLbMQ++eCr7YJvWLMGNTVuPLuPD2ZyMu8K=KyA@mail.gmail.com>
- <DNN90HLXOUJU.1EI44Y736A3EH@google.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uX2wWBng
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4A0541476;
+	Fri, 18 Dec 2026 07:06:40 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id EDC793F86F;
+	Fri, 18 Dec 2026 07:06:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797606403; bh=YnbPXicoGurZzyZOlC07YqR14rri+5BKU3mPuB8z5tM=;
+	h=From:To:Cc:Subject:Date:From;
+	b=uX2wWBngBZFvH+MGmSpoK78mSNl7ySQ/l+3f2wN9HxAmlVzR2aXyZheKkzqdNz3MZ
+	 ADpF0fzT3oX8JcjV+W4fdYfAtAObdhQUdbG2rctwdq89NcHHiCateYnww6jDFQRhnH
+	 23wazTrC56slOy0z7ng1Vz9pOy1Piy/X24ugUvLI=
+From: Jia He <justin.he@arm.com>
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	iommu@lists.linux.dev
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Alex Williamson <alex@shazbot.org>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] iommu: Allow hardware MSI regions on unmanaged domains without an MSI cookie
+Date: Fri, 18 Dec 2026 15:06:24 +0000
+Message-Id: <20261218150624.2231800-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -111,178 +68,85 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 07:06:05 -0800
-X-Gm-Features: Aa3M54q4bkkdhvaGXxuY15AF7S7Zhqy1ZzwY9A2qJTxQbJ1vl0oSQde8AcUPx7A
-Message-ID: <CAEvNRgH4FcHb8sj5_or3mSQencf0vmZ_6Y7yhdUCavnDSPfLhg@mail.gmail.com>
-Subject: Re: [PATCH v2 0/9] selftests: harness: Provide global metadata
- pointer to allow clean teardown from selftest libraries
-To: David Matlack <dmatlack@google.com>, Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>, 
-	Davidlohr Bueso <dave@stgolabs.net>, =?UTF-8?Q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, 
-	Alex Williamson <alex@shazbot.org>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Chuck Lever <cel@kernel.org>, 
-	Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, 
-	Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
-Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, netdev@vger.kernel.org, linux-nfs@vger.kernel.org, 
-	=?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
-	=?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-"David Matlack" <dmatlack@google.com> writes:
+When VFIO type1 creates an unmanaged domain for a group with an
+IOMMU_RESV_MSI region, it skips iommu_get_msi_cookie(). Writes to
+that region bypass the IOMMU. On arm64, virtio-iommu can report the
+ITS doorbell as IOMMU_RESV_MSI.
 
-> On Fri Dec 11, 2026 at 2:26 PM PST, Ackerley Tng wrote:
->> "David Matlack" <dmatlack@google.com> writes:
->>
->>> On Wed Dec 9, 2026 at 8:38 AM PST, Ackerley Tng via B4 Relay wrote:
->>>> Hi,
->>>>
->>>> In an earlier RFC [1], I proposed having the kselftest harness expose a
->>>> global pointer to the current test's _metadata so KVM selftests could run
->>>> fixture teardown when an assertion fails inside shared library code.
->>>>
->>>> In that discussion, Kees welcomed tracking _metadata globally to avoid
->>>> having to pass it down into deep helper functions [2].
->>>>
->>>> Since the kselftest harness runs each test sequentially in its own forked
->>>> process, there is at most one active _metadata per process. Tracking it in
->>>> a weak process-global pointer allows ASSERT_*(), EXPECT_*(), TH_LOG(), and
->>>> SKIP() to work from any helper function or thread without needing _metadata
->>>> in scope.
->>>>
->>>> To allow clean fixture teardown on early exits from anywhere, this series
->>>> also adds test_harness_exit() in kselftest.h, backed by a weak hook
->>>> registered by kselftest_harness.h while a test is running. Tests that do
->>>> not use the harness leave the hook unset and fall back directly to exit().
->>>> Because forked children should not tear down the parent test's fixture, the
->>>> harness also records the owning PID after fixture setup completes.
->>>
->>> Could you clarify the motivating use-case for test_harness_exit()?
->>>
->>> Since each TEST_F() runs in its own forked child process:
->>>
->>>  - Process-local resources (memory, mmaps, fds, including KVM VMs and
->>>    VFIO devices) are already cleaned up by the kernel on exit().
->>>
->>>  - For host-wide / persistent state that survives child exit (like
->>>    temporary files, netns/daemons, sysfs state, etc.),
->>>    FIXTURE_TEARDOWN_PARENT() exists and handles exit(), signals, and
->>>    timeouts.
->
-> Correction: I was wrong about timeouts. On timeout the harness SIGKILLs
-> the test's whole process group, which includes the process that runs
-> FIXTURE_TEARDOWN_PARENT(), so the parent teardown never runs.
+Before commit 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain"),
+iommu_dma_prepare_msi() returned success if the domain had no sw_msi
+callback. It now returns -EOPNOTSUPP for this domain because it has
+no cookie. This causes its_irq_domain_alloc() to fail. For the first
+MSI-X vector, msi_handle_pci_fail() turns the error into -ENOSPC,
+which VFIO_DEVICE_SET_IRQS returns to userspace.
 
-Skipping FIXTURE_TEARDOWN_PARENT() on timeout sounds like a bug to me.
+Installing a fault handler changes the cookie type from
+IOMMU_COOKIE_NONE to IOMMU_COOKIE_FAULT_HANDLER without setting up
+an MSI mapping. For either cookie type, allow the device to use the
+doorbell address directly only if the domain is unmanaged and the
+address falls within one of the device's IOMMU_RESV_MSI regions.
 
-> It is also
-> skipped if FIXTURE_SETUP() fails partway through (no_teardown is only
-> cleared once setup completes).
->
+Fixes: 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jia He <justin.he@arm.com>
+---
+I tested VFIO_TYPE1_IOMMU with one MSI-X vector on virtio-net-pci
+in an arm64 KVM guest running v7.4-rc7. With virtio-iommu,
+VFIO_DEVICE_SET_IRQS returned -ENOSPC before the fix and 0 after it.
 
-Is the protocol that FIXTURE_SETUP() should try to cleanup after itself?
+I also checked the software MSI mapping path (IOMMU_RESV_SW_MSI)
+with SMMUv3. VFIO_DEVICE_SET_IRQS returned 0 with the fix applied.
 
->>
->> TIL about FIXTURE_TEARDOWN_PARENT!
->>
->> The motivation for this entire series was [1]. The test injects memory
->> failures to test the memory failure path, and we need to teardown so
->> that the test host doesn't keep thinking that there's a memory failure.
->>
->> For that test,
->>
->>   * FIXTURE_SETUP creates KVM and guest_memfd
->>   * Test injects memory failure
->>   * FIXTURE_TEARDOWN cleans up KVM and guest_memfd and removes injected
->>     memory failure
->>
->> FIXTURE_TEARDOWN_PARENT() would work, mostly, for [1].
->
-> I think FIXTURE_TEARDOWN_PARENT() is actually a better fit for [1] than
-> in-child teardown. With FIXTURE_TEARDOWN_PARENT(), self is MAP_SHARED,
-> so the child can record poisoned_pfn and the parent can unpoison it
-> after the child has exited (and the VM and guest_memfd are already
-> gone). It also handles the child getting killed unexpectedly, e.g.
-> SIGBUS, which test_harness_exit() can't help with and seems like a
-> real possibility for a memory failure test.
->
+ drivers/iommu/iommu.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-Makes sense, I agree with you.
+diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+index b486b8bbd1fc..767e8fbd3c77 100644
+--- a/drivers/iommu/iommu.c
++++ b/drivers/iommu/iommu.c
+@@ -4223,6 +4223,25 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+ EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_done);
+ 
+ #if IS_ENABLED(CONFIG_IRQ_MSI_IOMMU)
++static bool iommu_is_hw_msi_addr(struct device *dev, phys_addr_t msi_addr)
++{
++	struct iommu_resv_region *region;
++	LIST_HEAD(resv_regions);
++	bool found = false;
++
++	iommu_get_resv_regions(dev, &resv_regions);
++	list_for_each_entry(region, &resv_regions, list) {
++		if (region->type == IOMMU_RESV_MSI &&
++		    msi_addr >= region->start &&
++		    msi_addr - region->start < region->length) {
++			found = true;
++			break;
++		}
++	}
++	iommu_put_resv_regions(dev, &resv_regions);
++	return found;
++}
++
+ /**
+  * iommu_dma_prepare_msi() - Map the MSI page in the IOMMU domain
+  * @desc: MSI descriptor, will store the MSI page
+@@ -4258,6 +4277,12 @@ int iommu_dma_prepare_msi(struct msi_desc *desc, phys_addr_t msi_addr)
+ 		case IOMMU_COOKIE_IOMMUFD:
+ 			ret = iommufd_sw_msi(group->domain, desc, msi_addr);
+ 			break;
++		case IOMMU_COOKIE_NONE:
++		case IOMMU_COOKIE_FAULT_HANDLER:
++			if (group->domain->type != IOMMU_DOMAIN_UNMANAGED ||
++			    !iommu_is_hw_msi_addr(dev, msi_addr))
++				ret = -EOPNOTSUPP;
++			break;
+ 		default:
+ 			ret = -EOPNOTSUPP;
+ 			break;
 
->> Perhaps the second half of this series should have a different focus
->> then. At least for now FIXTURE_TEARDOWN and FIXTURE_TEARDOWN_PARENT are
->> mutually exclusive, so we have to compensate FIXTURE_TEARDOWN_PARENT by
->> manually closing those at the end of every test in the child, or just
->> always rely on process exit to clean it up for us.
->>
->> What do you think of always calling FIXTURE_TEARDOWN in the child and
->> then FIXTURE_TEARDOWN_PARENT in the parent (both instead of mutually
->> exclusive)?
->
-> Relying on process exit seems fine to me. The close() and kvm_vm_free()
-> in that teardown are not necessary since the kernel does that when the
-> child exits.
->
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.34.1
 
-This feels a little dirty to me :P.
-
-I think if people were running the test within some kind of
-valgrind-like memory checker we would have false failures, though you
-could say the test failure itself is the root cause.
-
-Also see [NFSD_TESTS] below where the cleanup can't be done in the
-parent.
-
-I personally don't have either use case so I'm okay to just focus on
-making _metadata global if others don't have an opinion.
-
-> So running both teardowns doesn't seem necessary right now. But what
-> about making FIXTURE_TEARDOWN_PARENT() run unconditionally, i.e.  also
-> on FIXTURE_SETUP() failure and on timeout? Then the rule would be
-> simple: host-wide state gets cleaned up in FIXTURE_TEARDOWN_PARENT(),
-> and it always runs, no matter how the child died. The parent is
-> single-threaded and the child is dead by then, so there are no threading
-> hazards, and library asserts can keep calling exit().
->
-
-Calling FIXTURE_TEARDOWN_PARENT() on timeout makes sense.
-
-> Since self starts out zeroed, parent teardown can check how far setup
-> got (e.g. if (self->poisoned_pfn)). Existing FIXTURE_TEARDOWN_PARENT()
-> users (landlock, exec, mm) would need to be audited for assumptions that
-> setup completed though.
-
-Yes, and yes it's kind of a change in SETUP/TEARDOWN protocol so we'd
-need to audit existing users.
-
-> And for timeouts the harness would need to kill
-> only the grandchild's process group and then let the middle process run
-> the teardown (probably with its own timeout).
->
->>
->> We can't always do FIXTURE_SETUP in the parent since stuff like KVM
->> tests would break, the kvm created in the parent can't be used from the
->> child.
->>
-
-[NFSD_TESTS]
->> nfsd tests starts some listeners in FIXTURE_SETUP, which won't be
->> terminated on test failure. Chuck requested a cleanup on Jeff's patch in
->> [2]. We would want some kind of cleanup from the child (which started
->> the listener) on test failure. Or we could have a new
->> FIXTURE_SETUP_PARENT that starts the listener and
->> FIXTURE_TEARDOWN_PARENT has access to that fd to stop the listener?
->>
->> Let me know if you still see value in patches 0-3 independently of the
->> later 5 patches. Thanks!
->
-> I don't have a strong opinion on making _metadata global.
->
->>
->> [1] https://lore.kernel.org/all/20260602-memory-failure-mf-delayed-fix-v4-6-a5bc7db5a9b2@google.com/
->> [2] https://lore.kernel.org/all/59d69859-6a41-40e6-957c-23159313956f@app.fastmail.com/
