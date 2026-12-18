@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797605701;
-	b=zlRueTyAC2u7bkbREG8CNB26gDs9LDYYivDo+AzCt6ES+Ttye3NicJMuGTsy6ZiJt6kJ
-	 aXSkbyKkz9MLXXpAaf8mQkXHtPOTSNuAAgOmOT05jX6fqk9YlvcJcV0Zxg86kEH8FPufz
-	 A+QsRb/PFe9gEJy+SXjxnWVVf6Pq22jBlasgbgBhFszdKmKaqbPF6aGrmbTyZGWgu4ZPS
-	 c6aGSfB67/v8NQEwe7S2HmCImMMaETTbjI+pJOhd1GVRMeQjXsFW5xH0/kAuWDBc4w3+P
-	 MFPUvnFGM4abxmeXky8Tkcb0Npp6Ox6ISj/PV2bgQ/nB0x8IG6CtqL5GncVHQXS/W8A==
+	b=T61K//i1S5dxlL0dD4xwuLBm/d8Lwhz/gnunBAV+kf1LIGsts+ZzwL5wx7+N9Y+D7yOM
+	 fY2Kqq9tke6LIJii7MU5NclL+EFxn7OduTiJWNzZlGZ4WcpAtitc4gYJW/5wqWlyBBcxT
+	 5rH1+wbJtROV95Ddill18dyf876yUMCbUrD+OF6mCdoRhDMEb/smXadk0uTMOE7NwZW/K
+	 Vq29WoIGoCNMds8GlG4psahRPaeFdTibiCqcMLo7v3YNIszh7aHIdAQjBaRL3J59sTg0a
+	 UyiGA+22KYwqi0Jd9b15ksAafNMYWP5KDYJ37csThX0yoYDo1UhQh1+wPl2fwoGJPfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797605701;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
 	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=e/690bgeIoGdWQRqNX+tRYu4E3wlp/ERRnKW8e7HYLU=;
-	b=auOHzjdoKtAJRjZICRnHaQDD9o6zvtXZuK/MH0fw/EDyticbhF2dlr37jHXUqLMiOPDX
-	 afUE+5IQEUY9vVU5ojIEVUE2vgXwAGH29hKeoNQPeyVyurlH2QF6slS/z7xXwPTWwOo8+
-	 8m/vx2Iv2nTKcsEkaVHWtAaazKnqCnMPB1Xysv5BJ1u6Hrl2d56vFMnhnZ6tiokCYeJHv
-	 UeUgDAv6UPBp5frgdC4dvQ9XvqzdZr6AfijJafMqdkWO2/vZMqOeEsdUvXHvE8oIvHMqy
-	 QQzMAgNbitOb74GGxC4b2tsdVd2eblVkU87MqBlzRYolxoY4rGaNHYRXJr7cm3gL6dQ==
+	bh=Jc8A7fDfc0rhiAhUFgozHB6B3+7vSV5k1IWPkf2MyEo=;
+	b=pwiQerSVMcLVXug/XhlGDJRUUk+ixNUO2cY5evy/BsQ9UHfMDVIynab1wNnTlR76G2dy
+	 b3NRHIPUUaO2KFmRok0SJz4pqqgkI42BGLMlDCDYX1hBvOWCHRBqyNfwoaDWi7sYgVfML
+	 ccud2goGw5x85lmTipcHsC1H8l5gyB23JfXYMPxn8G4dLF+slSVFmJ0dq2+rNCq1nsRaG
+	 fD/kFmoqDJCrbRI/HkOdbN/IvUqqyUoa9jqDUyP/YGIoons1o4o2B6eQ4RNzC3kqPXaS0
+	 6oGiraFoggQx5ZdsHhDQVQiVZidaRXwPQDVpvm9M6OVroxZDju+HjGzInNDRg3sz9Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFALtgOX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcQZ5Se9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F90606A33B;
-	Fri, 18 Dec 2026 14:55:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CA6A606A337;
+	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFALtgOX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E84691F00AEA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcQZ5Se9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F4E1F000DB;
 	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797605701;
-	bh=e/690bgeIoGdWQRqNX+tRYu4E3wlp/ERRnKW8e7HYLU=;
+	s=k20260515; t=1797605700;
+	bh=Jc8A7fDfc0rhiAhUFgozHB6B3+7vSV5k1IWPkf2MyEo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NFALtgOXJikrPBtA3Ukx6syO7IEnz0Dc5uGK5z6/cbZ4WNkJ9KzjhEVJRbLEAJ8F4
-	 lWlmF5SQxstcmVz+vFnzgv2Dbn9judU+79BIpJEDC8DlaxFXBxIx8SwaAkBPpJAunC
-	 or5JJnmxxurPIQaS35iMwdRegm9i0wz/7R+aX9tdhDPyxwyYZSIIzdVHsl0T2qNxMd
-	 h04MzEGwQhzLlXkf/Q9rRFhv18ccN/uFs74RmQ4Tu5r1ecka6TcT0FN6MCglGxBwA9
-	 dR7qm6S/IVcYMJ5hnlIlMAeEFinrlZq9ibi1dK94IU+DSGBa1iujs/n5G6B9Y7zIZm
-	 GVbhlswFIlvwg==
+	b=LcQZ5Se9V2t1qzYri5+rOT1jTniynwZJzrQX7WcVVgpKdXvo2B3BQjsR3UlWQY55M
+	 9j+/Kx6Kssr+A0lMry2+n8i6s49uYh68pDpxYfIZwOwuEbVfCXYP6IqJpasVictKMu
+	 AlAodXDV6K8sFAaq/Rt71TyZ4xDCvf1/RRR7ny5qtDfeHCDzmE6qLN73HJpmoHN/IY
+	 CRpxByWpIMu1OwJEPEKc0I08PbXu4Iqsr02GRX6gmX/tiA9vY3xgf3kIEwUtJLDm/g
+	 sHjVr3OsW+5QIwnOr/2mOEaSz39r+4IRWR2hclGMpXVooifS3w/1UUGgU2Xh5yM2D0
+	 GI1OSmJWAyUrw==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xeZMJ-0000000DBAg-0jna;
-	Fri, 18 Dec 2026 14:54:59 +0000
+	id 1xeZMI-0000000DBAg-1Lv3;
+	Fri, 18 Dec 2026 14:54:58 +0000
 From: Marc Zyngier <maz@kernel.org>
 To: kvmarm@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
@@ -59,9 +59,9 @@ Cc: Steffen Eiden <seiden@linux.ibm.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Sascha Bischoff <sascha.bischoff@arm.com>,
 	Jia He <justin.he@arm.com>
-Subject: [PATCH 6/8] KVM: arm64: Use KVM_REQ_UNBLOCK as WFI exit method
-Date: Fri, 18 Dec 2026 14:54:52 +0000
-Message-ID: <20261218145455.3631025-7-maz@kernel.org>
+Subject: [PATCH 2/8] KVM: arm64: Disentangle vgic_{put,load}()'s handling of WFI
+Date: Fri, 18 Dec 2026 14:54:48 +0000
+Message-ID: <20261218145455.3631025-3-maz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261218145455.3631025-1-maz@kernel.org>
 References: <20261218145455.3631025-1-maz@kernel.org>
@@ -80,88 +80,146 @@ X-SA-Exim-Rcpt-To: kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
 X-SA-Exim-Mail-From: maz@kernel.org
 X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-From: Sascha Bischoff <sascha.bischoff@arm.com>
+Our handling of WFI is amazingly complicated, with hacks all over
+the place to deal with the fact that we always end-up loading and
+saving the state at least *twice*, due to the way the schedule()
+call nests inside the WFI handler.
 
-The common halt loop consumes KVM_REQ_UNBLOCK when a vCPU is blocked.
-The request can also arrive after a vCPU has left the halt loop, or
-while it is running. In those cases arm64 leaves the request pending,
-so each pass through the run loop finds work that it cannot clear.
+Move most of that handling into the vgic_put and vgic_load phases,
+with some added documentation to explain the state machine. This will
+allow some nice cleanups down the line.
 
-Consume KVM_REQ_UNBLOCK in the normal arm64 request path as well. The
-halt loop still consumes it when the vCPU is blocked, while a running
-vCPU can now make progress after receiving the request.
-
-This can be further used to guarantee that we wake-up from WFI when
-is it necessary to reload the state after enabling the vgic.
-
-Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 Signed-off-by: Marc Zyngier <maz@kernel.org>
 ---
- arch/arm64/kvm/arm.c       |  3 +++
- arch/arm64/kvm/vgic/vgic.c | 23 +++++++++++++++++++++++
- arch/arm64/kvm/vgic/vgic.h |  1 +
- 3 files changed, 27 insertions(+)
+ arch/arm64/kvm/arm.c          | 12 ++++--------
+ arch/arm64/kvm/vgic/vgic-v4.c |  3 ---
+ arch/arm64/kvm/vgic/vgic.c    | 28 ++++++++++++++++++++++++++--
+ arch/arm64/kvm/vgic/vgic.h    |  6 ++++++
+ include/kvm/arm_vgic.h        |  3 ---
+ 5 files changed, 36 insertions(+), 16 deletions(-)
 
 diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index ad3a22eee2046..b33e9ef0e862a 100644
+index a6d6c39a10f07..b46af9cb35ab4 100644
 --- a/arch/arm64/kvm/arm.c
 +++ b/arch/arm64/kvm/arm.c
-@@ -1264,6 +1264,9 @@ static int check_vcpu_requests(struct kvm_vcpu *vcpu)
- 		if (kvm_test_request(KVM_REQ_VM_DEAD, vcpu))
- 			return -EIO;
+@@ -1206,18 +1206,14 @@ void kvm_vcpu_wfi(struct kvm_vcpu *vcpu)
+ 	 * For the same reason, we want to tell GICv4 that we need
+ 	 * doorbells to be signalled, should an interrupt become pending.
+ 	 */
+-	preempt_disable();
+-	vcpu_set_flag(vcpu, IN_WFI);
+-	kvm_vgic_put(vcpu);
+-	preempt_enable();
++	scoped_guard(preempt)
++		__vgic_put(vcpu, true);
  
-+		/* The halt path consumes this when blocked. Clear it otherwise. */
-+		kvm_check_request(KVM_REQ_UNBLOCK, vcpu);
-+
- 		if (kvm_check_request(KVM_REQ_SLEEP, vcpu))
- 			kvm_vcpu_sleep(vcpu);
+ 	kvm_vcpu_halt(vcpu);
+ 	vcpu_clear_flag(vcpu, IN_WFIT);
  
+-	preempt_disable();
+-	vcpu_clear_flag(vcpu, IN_WFI);
+-	kvm_vgic_load(vcpu);
+-	preempt_enable();
++	scoped_guard(preempt)
++		__vgic_load(vcpu, true);
+ }
+ 
+ static int kvm_vcpu_suspend(struct kvm_vcpu *vcpu)
+diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
+index 1b7623f098e2f..a2672af98885f 100644
+--- a/arch/arm64/kvm/vgic/vgic-v4.c
++++ b/arch/arm64/kvm/vgic/vgic-v4.c
+@@ -376,9 +376,6 @@ int vgic_v4_load(struct kvm_vcpu *vcpu)
+ 	if (!vgic_supports_direct_irqs(vcpu->kvm) || vpe->resident)
+ 		return 0;
+ 
+-	if (vcpu_get_flag(vcpu, IN_WFI))
+-		return 0;
+-
+ 	/*
+ 	 * Before making the VPE resident, make sure the redistributor
+ 	 * corresponding to our current CPU expects us here. See the
 diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
-index 39042f0878791..a234bb2fc3f23 100644
+index 58397881e5f31..39042f0878791 100644
 --- a/arch/arm64/kvm/vgic/vgic.c
 +++ b/arch/arm64/kvm/vgic/vgic.c
-@@ -1274,6 +1274,29 @@ void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi)
+@@ -1194,10 +1194,22 @@ void kvm_vgic_flush_hwstate(struct kvm_vcpu *vcpu)
+ 		vgic_v4_commit(vcpu);
+ }
+ 
+-void kvm_vgic_load(struct kvm_vcpu *vcpu)
++void __vgic_load(struct kvm_vcpu *vcpu, bool exiting_wfi)
+ {
+ 	const struct vgic_dist *dist = &vcpu->kvm->arch.vgic;
+ 
++	/*
++	 *	InW	ExW	What
++	 *	0	0	load (standard load)
++	 *	0	1	???? (not in WFI, but exiting WFI???)
++	 *	1	0	skip (load from s.i while unblocking)
++	 *	1	1	load (load from becoming resident in WFI)
++	 */
++	if (vcpu_get_flag(vcpu, IN_WFI) && !exiting_wfi)
++		return;
++	if (exiting_wfi)
++		vcpu_clear_flag(vcpu, IN_WFI);
++
+ 	if (unlikely(!irqchip_in_kernel(vcpu->kvm) || !vgic_initialized(vcpu->kvm))) {
+ 		if (has_vhe() && static_branch_unlikely(&kvm_vgic_global_state.gicv3_cpuif))
+ 			__vgic_v3_activate_traps(&vcpu->arch.vgic_cpu.vgic_v3);
+@@ -1222,10 +1234,22 @@ void kvm_vgic_load(struct kvm_vcpu *vcpu)
  	}
  }
  
-+void __vgic_reload(struct kvm *kvm)
-+{
-+	const struct vgic_dist *vgic = &kvm->arch.vgic;
-+	unsigned int request = KVM_REQ_RELOAD_GIC;
-+
-+	/*
-+	 * On enable, queue reload without a kick, then broadcast UNBLOCK
-+	 * once so WFI'd vCPUs leave the halt loop before reloading.  On
-+	 * disable, reload alone is sufficient.
-+	 */
-+	if (vgic->enabled) {
-+		struct kvm_vcpu *vcpu;
-+		unsigned long i;
-+
-+		kvm_for_each_vcpu(i, vcpu, kvm)
-+			kvm_make_request(KVM_REQ_RELOAD_GIC, vcpu);
-+
-+		request = KVM_REQ_UNBLOCK;
-+	}
-+
-+	kvm_make_all_cpus_request(kvm, request);
-+}
-+
- int kvm_vgic_vcpu_pending_irq(struct kvm_vcpu *vcpu)
+-void kvm_vgic_put(struct kvm_vcpu *vcpu)
++void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi)
  {
- 	struct vgic_cpu *vgic_cpu = &vcpu->arch.vgic_cpu;
+ 	const struct vgic_dist *dist = &vcpu->kvm->arch.vgic;
+ 
++	/*
++	 *	InW	EnW	What
++	 *	0	0	save (standard put)
++	 *	0	1	save (put from becoming non-resident in WFI)
++	 *	1	0	skip (put from s.o. while blocking)
++	 *	1	1	???? (in WFI, but entering WFI???)
++	 */
++	if (vcpu_get_flag(vcpu, IN_WFI) && !entering_wfi)
++		return;
++	if (entering_wfi)
++		vcpu_set_flag(vcpu, IN_WFI);
++
+ 	if (unlikely(!irqchip_in_kernel(vcpu->kvm) || !vgic_initialized(vcpu->kvm))) {
+ 		if (has_vhe() && static_branch_unlikely(&kvm_vgic_global_state.gicv3_cpuif))
+ 			__vgic_v3_deactivate_traps(&vcpu->arch.vgic_cpu.vgic_v3);
 diff --git a/arch/arm64/kvm/vgic/vgic.h b/arch/arm64/kvm/vgic/vgic.h
-index 4668c2aaafb63..093a51ea50b25 100644
+index 71c481ddd98d6..4668c2aaafb63 100644
 --- a/arch/arm64/kvm/vgic/vgic.h
 +++ b/arch/arm64/kvm/vgic/vgic.h
-@@ -539,6 +539,7 @@ void vgic_its_debug_destroy(struct kvm_device *dev);
+@@ -537,4 +537,10 @@ static inline bool vgic_supports_direct_irqs(struct kvm *kvm)
+ int vgic_its_debug_init(struct kvm_device *dev);
+ void vgic_its_debug_destroy(struct kvm_device *dev);
  
- void __vgic_load(struct kvm_vcpu *vcpu, bool exiting_wfi);
- void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi);
-+void __vgic_reload(struct kvm *kvm);
++void __vgic_load(struct kvm_vcpu *vcpu, bool exiting_wfi);
++void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi);
++
++#define kvm_vgic_load(v)	__vgic_load(v, false);
++#define kvm_vgic_put(v)		__vgic_put(v, false);
++
+ #endif
+diff --git a/include/kvm/arm_vgic.h b/include/kvm/arm_vgic.h
+index 4b2c41917b77c..1df138895ed8b 100644
+--- a/include/kvm/arm_vgic.h
++++ b/include/kvm/arm_vgic.h
+@@ -706,9 +706,6 @@ bool kvm_vgic_map_is_active(struct kvm_vcpu *vcpu, unsigned int vintid);
  
- #define kvm_vgic_load(v)	__vgic_load(v, false);
- #define kvm_vgic_put(v)		__vgic_put(v, false);
+ int kvm_vgic_vcpu_pending_irq(struct kvm_vcpu *vcpu);
+ 
+-void kvm_vgic_load(struct kvm_vcpu *vcpu);
+-void kvm_vgic_put(struct kvm_vcpu *vcpu);
+-
+ u16 vgic_v3_get_eisr(struct kvm_vcpu *vcpu);
+ u16 vgic_v3_get_elrsr(struct kvm_vcpu *vcpu);
+ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu);
 -- 
 2.47.3
 
