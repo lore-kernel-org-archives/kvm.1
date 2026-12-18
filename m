@@ -1,124 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797569991;
-	b=lN5oUa1HOnTsD3p01wVfDF28kjA0NaYi63LefBZG+i4hjE3tC6TMXpHSjHIxjvil+QZA
-	 +4U4Dflg6Sllodo3KR1CJvWMECDtkXf6Za+RIKQyVsTTtBoo3NoJ3aS++sMtGp8cLO0Cf
-	 cERy/dxUToRN90xQVDZs31nfbXFmtK2R10zYP1ydIcWa8e3frWgOsWdhkg5JfSm3XbfHB
-	 +bk/NwRUUjsmpuLzyuGByCNpMpNHAa7gJvDOS0jrmCvzf+AEznvwP8Xc/C2931ZL0EiPN
-	 JAZ14Oy6vRMFDY8W7rrVliTN6TuvwCb4IgWGgVKYEZya2/+JaT0R9mjQ5iWbtTxu39w==
+	t=1797576299;
+	b=2B8fiC2wF4Fm7nKizwDs4EvUttoOiMnlCEkNYGyguxe3ganLuamKYE3qUyx/ed/zdIun
+	 VA/QXpB6MihWomtB5TS85Oc7qg4U3neG2rQR+SwOJKSx5e2gJrbfnTHLkt40nSF0izTmQ
+	 JHqmYzkqj0450F9zdV5opgTYRJBUP1ZbGsOq57oGqU+VO4g/RHKkhLoPC+K1ZlwziGWhb
+	 c7NYcYHLtEcDtxoD4Y/wyak209aUDA3btQPIdlvFEUhs4iLtKVswvGytWYKYG5lF1XBcR
+	 0c9BS2eOB2kHa3Y9pPtZCjinAbDwgbeOPPyU5fU35zLFJTcLZJcArnMgXQZNvOkwhYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797569991;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LkURYk1a59lpeAPeo0l//EV1T0Migoiqh8DZE2DADLI=;
-	b=zt7dK82dq8/P8wyQp6aSpe4HVjYQS6U8L8JfDqsrOCd0ygQ4u8EmvzzviZD7jE0MwlCh
-	 pNIf7RwmtvNPz4gFjqz4wWzLMJf36irY/iMhPGEXD4kHIGXE8b6VSwyUFOAcrkAO7w9sB
-	 kwa6TxcMJygOl63GpGjvOQ4TBvB0Li8swd+AsGvB+X7ofa1w4oI+S6ZitwWj0n8ALIVBG
-	 BY/bPDtPX3S9TkTpoyhFkRJPV9Qg1Yc0vvH0suJewrJkFA4PnrtUUu15o3UZ/E3Qy9iiU
-	 urrAkf1x6JmiGR4tI7vu19OLiQChuVVLpp4MVtbG11SJIlno2Gye2jjHuy2Lfpd26BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576299;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:From:
+	 To:References:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=vfnrMWu+GpDjyCLZg9gWnqVAfQP22yGxuJUPSy+1myc=;
+	b=N0odHuVb9/zJMmqGmTOtVK4pMaus3mmv6zcvN70krgUE5NyfH8LPlk+VkFwbEpu9AAh+
+	 jAn3ML0CZarPldjWzGWNAK+W3de9uaoOs8/w2NVh4bQEiKc2MRpw0UF3WoLlKEYwcUAgZ
+	 yL8mEjArkKeejljR8ITqE3UB3lHmGz40wjaoHbuKKkJ/2wCUXo7G5LHkSCg9vbEbRvt6j
+	 FtonckvzTxYwvXQgdLZcTI8RZBQo9zJLvTLbik/EFAWwipudLqezbK3juZHsg4Uj1k+Mn
+	 KHHpTbA8mSChbv3Hn3I7m9ZPBSjgbNLhkq+h6a9TUSYlXAMIsRb/3ZbpYpznbViuVCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=hCXLB8K1;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0IqzN64n;
-	arc=none smtp.remote-ip=103.168.172.156
-Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=49vPEJZx;
+	arc=none smtp.remote-ip=113.46.200.224
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09CBE606A31D
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 04:59:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09CBE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCDD3606A32D
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 06:44:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCDD3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=hCXLB8K1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0IqzN64n
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 8B47414001D9
-	for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 23:59:49 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Thu, 17 Dec 2026 23:59:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797569989;
-	 x=1797656389; bh=LkURYk1a59lpeAPeo0l//EV1T0Migoiqh8DZE2DADLI=; b=
-	hCXLB8K1sDFCUOxHUBQIg8LcTNDgOwI0c9jBp1CzEg+UnLmvLBSMAgp9TAs7k4Js
-	lBSyYt94IHKNM7bPE2BSZMaYNhi2unTHqcl0vFGx5YI8bJ9Vthcf3OjjvAisCdt0
-	4X45RrhQ0GR8Uf19X9fTc+WgfDlbh/b48UZYhMYdjZ05gJV2x5XbKkX6+PXvRhsD
-	D9XHknKKizY1D4H+6gaiqgAmJN1mgsArtUrhisrKRJ/jfwqpONwfwvoNSV2RTJ6b
-	WjT+pG/ULMlJTP4yHDJfTkvbQkYNQgCYdSUIVo7nd16d3ryIKg2UXEuHCtmh/+FK
-	z14Ams76GyheOdoB2hS3YQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797569989; x=
-	1797656389; bh=LkURYk1a59lpeAPeo0l//EV1T0Migoiqh8DZE2DADLI=; b=0
-	IqzN64nH4BxjDKBzFVjrgoUSjC0d2owqmYiDSIMN7b8hl7WD9IQMTi04VXmryd26
-	lKQSgbwD5tdej7Lbaf2SaqZVhRqbmL8ewM77qo6oBGT0kszZhLUeZy77R2LqcHA8
-	b3UcjzH9IO9INLGZ0Dcp1LQuBYeT8vFtjMO40cHmWrGCQx+iy5c1Y6aTw53TPm6V
-	kDqyA4+Fdw89EFadQ7JMXwgBNg4MXyG2SiLtbArFe718f1YOQuU0fgizJRFYbiJR
-	JcHC4sEsOad8YOKGzAXXb5ihqgSvd1ngTzpDmmrq3uqwGgh4NiO76RSMTZUONfLE
-	Re+ONGxeC630VNUdK4c6Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797569989; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+; rt=PGt2bUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Rm+w9H0f9+JFiFFFodBGuUYh7+bT3ERZstm8P1eU/h3AQ1S
-	4kqpT9nLJqnVAFaLQspqs40wfkox/HmiLHbR+ndjYgujx/St/8KwU/jY+kNsoTxB
-	aVKpjmisqQSkPvbBcMWobA2+gsecLk7ckneQicTf58FAxQPGzocN2TDegyJbvjou
-	vBodxIXpA9DhlkgXjUQDc17FH45GPuKM6o3O6cpEIGMfux/gebuNQGs0dUdQNngl
-	TG9AXWXvH4T09dYU1UXWZ6cBS1L5ofWdX/ero1AoCiQrHo684giIUI7IuT+NwNdv
-	JvG7ZT2VbQDzSWyrA6SedEqBmSm7FX+ebx9PWog==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:2aWMxoY5JIbSW1PGVspM3Kom3HpCf6GybbxQs2EFD6M=:GS2kUYKaplHODHe4Xk5w+GO91NOxNEhqnIdb5GJhxDw=;
-X-ME-Sender: <xms:xb0ka3mfIod9GhSukTOMV1iTrf9JrUzjph3fkNyqrWqNu81h00xImA>
-    <xme:xb0kax1dv_mPljs7YQC9UdPLMbdRKbV6rpilLM2F1I_o_uLP_Mo8Z18Q2ZKGLlOaL
-    SI2-SgygvSFgk5Cu2KinR7zvNFDPtujVXXQBoX5xxPqgFBrrDy-5xA>
-X-ME-Received: <xmr:xb0kayrByK4Gc2cXitH9-kX72giTF3fUkrCW1BYcCbSeLKuWk7wzDOrYhDt66w>
-X-ME-Proxy-Cause: dmFkZTFR6JJCXLb+1Z94WvcI144QnrqpWGGnZmH6fSYzb5EnAlrkpxNdIArXc9kDxl00jX
-    PN6SmDwJO9MbfOqwV/fNi5ZoaJzywKmNUIpRWfb0ZAB0n0xDIZof942258E845dlhFYrH3
-    gj3potJn9qrOyDunBLrrGoTZicEOLGk58gIevSNETTFkRHY4IFAMnCSl9vlj46bEtEYZAw
-    ZcZTRB4Jb6VtkQOqdHKDUR9B0YzFIDJD/TeTghuU4viBg2IwJtCCCP7FC8IFRDJgns6hAx
-    Rp2mcKSqhDq7DsaP8bekI65c72a7/4kpeTIWYYCU04ndvWKgnIOGI95PdVUao0Jo7PmlYm
-    bt7csTaJhQmGJhr+q+Lvl7ddAtED4Xo7sg623qfpf0wvo9tr8D4sSITr84bjQB2asW7r7W
-    Ll/82LegPsQvNTru7q2FANk1fY3npUycV6AhAS0BPjEgoHqkHePZjfY1rv+eS7YwKBMrSe
-    FQwAC3H/9DAlPswdKn1ml8hf/x40jLw1Bn66aD3JUyzvxxQk1AG0wcxk+IR/8b9pF7gbPA
-    kA+qrGHlC+tOHlG6BtMSn9mACm/8BOE3nSUeo1ZPA4i4PNTmm1llJPTsSCNob6tMf9fUpF
-    iHgGTi/vPI+TWuzBzxXlqfj1iFQhA8Ux95lLcX+cvyI1TmrkNk6z6i+zdKoQ
-X-ME-Proxy: <xmx:xb0ka-cI3iBx4JXBedP4DOiPEG1BiKTt5eZ1lKEYt6iuymVe7Hwbjw>
-    <xmx:xb0kaxqKvq7w8FVGsxgfwEFVFDvxAk-IEAhImArdI922UCv_Ys49Jw>
-    <xmx:xb0ka_F2wsFcp6JrVW4XgRlJaf1ly5UVpB71EQdyxYYccq77hFQ9yg>
-    <xmx:xb0kaxs-wGLH-nE5FHQQKDt6ahh0s4HX5-v4nU58UKxVPSPV0ugHYw>
-    <xmx:xb0kayE-nHoHWOFtWzr9fsheqSRh8hBrvgfDWahMIyr1lkiMdcnoxmg8>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 23:59:48 -0500 (EST)
-Date: Thu, 17 Dec 2026 21:59:47 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: liulongfang <liulongfang@huawei.com>
-Cc: <kvm@vger.kernel.org>, alex@shazbot.org, "Simon Song (SW-GPU)"
- <xinmengs@nvidia.com>
-Subject: Re: [PATCH v2 2/2] hisi_acc_vfio_pci: report the size of BAR2
- through get_bar_len()
-Message-ID: <20261217215947.29c3dc31@shazbot.org>
-In-Reply-To: <99337632-9406-8ebd-bfd6-0a60198cc5b9@huawei.com>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=49vPEJZx
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=vfnrMWu+GpDjyCLZg9gWnqVAfQP22yGxuJUPSy+1myc=;
+	b=49vPEJZx/0k0pz8+LPoTQYxdqChj3hSeQuekgRDqymyYeCNjpWQ2HGQQUJgAGUlbFpsTdAQL8
+	uCezGH0Z6B3McI+hP/3pN7bzFHF5kZfe0hHI1T2elsK8wExLTcvqZ7QNHCfQRrswAPQD2+Ux7xU
+	czokQMNF0sed3SDv3IN8LOI=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jrJ4q21jzz1cySZ;
+	Fri, 18 Dec 2026 14:43:07 +0800 (CST)
+Received: from whupemk100014.china.huawei.com (unknown [7.152.184.20])
+	by mail.maildlp.com (Postfix) with ESMTPS id 3714C40563;
+	Fri, 18 Dec 2026 14:44:47 +0800 (CST)
+Received: from [10.67.121.110] (10.67.121.110) by
+ whupemk100014.china.huawei.com (7.152.184.20) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 18 Dec 2026 14:44:46 +0800
+Subject: Re: [PATCH v2 2/2] hisi_acc_vfio_pci: report the size of BAR2 through
+ get_bar_len()
+From: liulongfang <liulongfang@huawei.com>
+To: Alex Williamson <alex.williamson@redhat.com>, <kvm@vger.kernel.org>
 References: <20261211165300.3649359-1-xinmengs@nvidia.com>
-	<20261211165300.3649359-3-xinmengs@nvidia.com>
-	<20261214112338.7ffdf6e3@shazbot.org>
-	<99337632-9406-8ebd-bfd6-0a60198cc5b9@huawei.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+ <20261211165300.3649359-3-xinmengs@nvidia.com>
+ <20261214112338.7ffdf6e3@shazbot.org>
+ <99337632-9406-8ebd-bfd6-0a60198cc5b9@huawei.com>
+Message-ID: <7b5c5155-2cab-8b44-7ec3-3f638954068a@huawei.com>
+Date: Fri, 18 Dec 2026 14:44:45 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:60.0) Gecko/20100101
+ Thunderbird/60.8.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -128,55 +72,253 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <99337632-9406-8ebd-bfd6-0a60198cc5b9@huawei.com>
+Content-Type: text/plain; charset="gbk"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ whupemk100014.china.huawei.com (7.152.184.20)
 
-On Fri, 18 Dec 2026 11:56:14 +0800
-liulongfang <liulongfang@huawei.com> wrote:
-
+On 2026/12/18 11:56, liulongfang wrote:
 > On 2026/12/15 2:23, Alex Williamson wrote:
-> >=20
-> > Hi Longfang,
-> >=20
-> > This series looks good to me and offers a significant cleanup, removing
-> > all the custom handling of read/write/mmap, and closing gaps in config
-> > space BAR sizing and ioeventfd.  I intend to merge the vfio-pci-core
-> > support for v7.5 and I'll bring this along unless you object or insist
-> > on a precursor that drops ioeventfd ioctls as a stable fix.  Thanks,
-> >  =20
-> Sorry for the late reply. This approach has a problem. When I fixed that =
-issue earlier,
+>>
+>> Hi Longfang,
+>>
+>> This series looks good to me and offers a significant cleanup, removing
+>> all the custom handling of read/write/mmap, and closing gaps in config
+>> space BAR sizing and ioeventfd.  I intend to merge the vfio-pci-core
+>> support for v7.5 and I'll bring this along unless you object or insist
+>> on a precursor that drops ioeventfd ioctls as a stable fix.  Thanks,
+>>
+> Sorry for the late reply. This approach has a problem. When I fixed that issue earlier,
 > I did consider this fallback to the emulated access method.
-> However, this emulation method has a limitation: it only supports
-> 8-byte read/write operations. For some complex devices (such as our
-> hisilicon device), a direct 16-byte read/write is required, and
-> 8-byte read/write causes problems =E2=80=94 it directly leads to a
-> driver-load crash: "synchronous external abort in
-> hisi_qm_wait_mb_ready, ESR =3D 0x96000010, faulting instruction ldp
-> (0xa9400460)."
->=20
+> However, this emulation method has a limitation: it only supports 8-byte read/write operations.
+> For some complex devices (such as our hisilicon device), a direct 16-byte read/write is required,
+> and 8-byte read/write causes problems
+> ¡ª it directly leads to a driver-load crash:
+> "synchronous external abort in hisi_qm_wait_mb_ready, ESR = 0x96000010, faulting instruction ldp (0xa9400460)."
+> 
 > Therefore, this solution is incomplete.
+> 
+> Thanks.
+> Longfang!
+> 
+>> Alex
+>>
+>> On Fri, 11 Dec 2026 08:52:58 -0800
+>> Simon Song <xinmengs@nvidia.com> wrote:
+>>
+>>> In VF-control migration mode the upper half of BAR2 holds the
+>>> migration control registers. The driver limits the region info, read,
+>>> write and mmap to the lower half itself, but the BAR sizing that VFIO
+>>> shows in the configuration space still uses the physical size, and an
+>>> ioeventfd is accepted in the hidden half.
+>>>
 
-Hi Longfang,
+Hi Alex:
 
-I'm a little lost.  My read of the changes here is that the exposed BAR
-size is the same as the current mainline code, including the PAGE_SIZE
-constraint for reducing the BAR size for migration.  The BAR should
-therefore have the same access through mmap.
+A few additional clarifications: after switching to the code in `vfio_pci_core`,
+there are actually some differences in how the BAR size protection is handled.
 
-The read/write access has always used the vfio-pci-core handlers, only
-bound by the reduced BAR size, now in the core rather than the variant
-driver.  None of these have ever supported 16-byte access.
+For the read/write path, in the hisilicon driver, when QEMU attempts to `mmap` at least
+one page (`req_len >= PAGE_SIZE`), it triggers the `req_start + req_len > end` check
+and directly returns `-EINVAL`.
+This causes the device driver to no longer perform the subsequent read/write operations
+¡ª effectively rejecting the device mapping outright.
+The new behavior in `vfio_pci_core`, however, does not intercept this case; it continues
+into the read/write handling, which leads to the device driver crash.
 
-The ioeventfd also only supports up to 8-byte writes, but this series
-is only limiting it to the exposed half of the BAR.  It's not a new
-access mechanism.
+Thanks.
+Longfang!
 
-The only other effect is that this change enables the emulated BAR
-sizing in config space, but it's governed by the same resulting BAR
-size, which appears to be identical to mainline.
 
-Which if these is your concern, and can you identify exactly how the
-device is exposed differently?  Thanks,
-
-Alex
+>>> Report the size with get_bar_len(), so that the VFIO PCI core applies
+>>> it on these paths too, and remove the driver's own handlers. The
+>>> region flags and capabilities of BAR2 then follow the core's normal
+>>> BAR handling.
+>>>
+>>> Fixes: 6abdce51af1a ("hisi_acc_vfio_pci: Restrict access to VF dev BAR2 migration region")
+>>> Suggested-by: Alex Williamson <alex@shazbot.org>
+>>> Signed-off-by: Simon Song <xinmengs@nvidia.com>
+>>> ---
+>>>  .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    | 126 +++---------------
+>>>  1 file changed, 20 insertions(+), 106 deletions(-)
+>>>
+>>> diff --git a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+>>> index c82c59246a3f..dbb500a754c7 100644
+>>> --- a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+>>> +++ b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
+>>> @@ -1212,7 +1212,7 @@ static int hisi_acc_vf_qm_init(struct hisi_acc_vf_core_device *hisi_acc_vdev)
+>>>  		 * But unnecessarily exposing the migration BAR region to the Guest
+>>>  		 * has the potential to prevent/corrupt the Guest migration. Hence,
+>>>  		 * we restrict access to the migration control space from
+>>> -		 * Guest(Please see mmap/ioctl/read/write override functions).
+>>> +		 * Guest (please see hisi_acc_get_bar_len()).
+>>>  		 *
+>>>  		 * Please note that it is OK to expose the entire VF BAR if migration
+>>>  		 * is not supported or required as this cannot affect the ACC PF
+>>> @@ -1268,122 +1268,33 @@ static struct hisi_qm *hisi_acc_get_pf_qm(struct pci_dev *pdev)
+>>>  	return !IS_ERR(pf_qm) ? pf_qm : NULL;
+>>>  }
+>>>  
+>>> -static size_t hisi_acc_get_resource_len(struct vfio_pci_core_device *vdev,
+>>> -					unsigned int index)
+>>> +static resource_size_t hisi_acc_get_bar_len(struct vfio_pci_core_device *vdev,
+>>> +					    int bar)
+>>>  {
+>>>  	struct hisi_acc_vf_core_device *hisi_acc_vdev =
+>>> -			hisi_acc_drvdata(vdev->pdev);
+>>> +		container_of(vdev, struct hisi_acc_vf_core_device, core_device);
+>>> +	resource_size_t len = pci_resource_len(vdev->pdev, bar);
+>>>  
+>>>  	/*
+>>>  	 * On the old HW_ACC_MIG_VF_CTRL mode device, the ACC VF device
+>>>  	 * BAR2 region encompasses both functional register space
+>>>  	 * and migration control register space.
+>>>  	 * only the functional region should be report to Guest.
+>>> -	 */
+>>> -	if (hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
+>>> -		return (pci_resource_len(vdev->pdev, index) >> 1);
+>>> -	/*
+>>> +	 *
+>>>  	 * On the new HW device, the migration control register
+>>>  	 * has been moved to the PF device BAR2 region.
+>>>  	 * The VF device BAR2 is entirely functional register space.
+>>>  	 */
+>>> -	return pci_resource_len(vdev->pdev, index);
+>>> -}
+>>> -
+>>> -static int hisi_acc_pci_rw_access_check(struct vfio_device *core_vdev,
+>>> -					size_t count, loff_t *ppos,
+>>> -					size_t *new_count)
+>>> -{
+>>> -	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
+>>> -	struct vfio_pci_core_device *vdev =
+>>> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
+>>> -
+>>> -	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
+>>> -		loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
+>>> -		resource_size_t end;
+>>> -
+>>> -		end = hisi_acc_get_resource_len(vdev, index);
+>>> -		/* Check if access is for migration control region */
+>>> -		if (pos >= end)
+>>> -			return -EINVAL;
+>>> -
+>>> -		*new_count = min(count, (size_t)(end - pos));
+>>> -	}
+>>> -
+>>> -	return 0;
+>>> -}
+>>> -
+>>> -static int hisi_acc_vfio_pci_mmap(struct vfio_device *core_vdev,
+>>> -				  struct vm_area_struct *vma)
+>>> -{
+>>> -	struct vfio_pci_core_device *vdev =
+>>> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
+>>> -	unsigned int index;
+>>> -
+>>> -	index = vma->vm_pgoff >> (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT);
+>>> -	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
+>>> -		u64 req_len, pgoff, req_start;
+>>> -		resource_size_t end;
+>>> -
+>>> -		end = hisi_acc_get_resource_len(vdev, index);
+>>> -		req_len = vma->vm_end - vma->vm_start;
+>>> -		pgoff = vma->vm_pgoff &
+>>> -			((1U << (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT)) - 1);
+>>> -		req_start = pgoff << PAGE_SHIFT;
+>>> -
+>>> -		if (req_start + req_len > end)
+>>> -			return -EINVAL;
+>>> -	}
+>>> -
+>>> -	return vfio_pci_core_mmap(core_vdev, vma);
+>>> -}
+>>> -
+>>> -static ssize_t hisi_acc_vfio_pci_write(struct vfio_device *core_vdev,
+>>> -				       const char __user *buf, size_t count,
+>>> -				       loff_t *ppos)
+>>> -{
+>>> -	size_t new_count = count;
+>>> -	int ret;
+>>> +	if (bar == VFIO_PCI_BAR2_REGION_INDEX &&
+>>> +	    hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
+>>> +		return len >> 1;
+>>>  
+>>> -	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
+>>> -	if (ret)
+>>> -		return ret;
+>>> -
+>>> -	return vfio_pci_core_write(core_vdev, buf, new_count, ppos);
+>>> -}
+>>> -
+>>> -static ssize_t hisi_acc_vfio_pci_read(struct vfio_device *core_vdev,
+>>> -				      char __user *buf, size_t count,
+>>> -				      loff_t *ppos)
+>>> -{
+>>> -	size_t new_count = count;
+>>> -	int ret;
+>>> -
+>>> -	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
+>>> -	if (ret)
+>>> -		return ret;
+>>> -
+>>> -	return vfio_pci_core_read(core_vdev, buf, new_count, ppos);
+>>> +	return len;
+>>>  }
+>>>  
+>>> -static int hisi_acc_vfio_ioctl_get_region(struct vfio_device *core_vdev,
+>>> -					  struct vfio_region_info *info,
+>>> -					  struct vfio_info_cap *caps)
+>>> -{
+>>> -	struct vfio_pci_core_device *vdev =
+>>> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
+>>> -
+>>> -	if (info->index != VFIO_PCI_BAR2_REGION_INDEX)
+>>> -		return vfio_pci_ioctl_get_region_info(core_vdev, info, caps);
+>>> -
+>>> -	info->offset = VFIO_PCI_INDEX_TO_OFFSET(info->index);
+>>> -
+>>> -	info->size = hisi_acc_get_resource_len(vdev, info->index);
+>>> -
+>>> -	info->flags = VFIO_REGION_INFO_FLAG_READ | VFIO_REGION_INFO_FLAG_WRITE |
+>>> -		     VFIO_REGION_INFO_FLAG_MMAP;
+>>> -	return 0;
+>>> -}
+>>> +static const struct vfio_pci_device_ops hisi_acc_vfio_pci_dev_ops = {
+>>> +	.get_bar_len = hisi_acc_get_bar_len,
+>>> +};
+>>>  
+>>>  static int hisi_acc_vf_debug_check(struct seq_file *seq, struct vfio_device *vdev)
+>>>  {
+>>> @@ -1578,11 +1489,11 @@ static const struct vfio_device_ops hisi_acc_vfio_pci_migrn_ops = {
+>>>  	.open_device = hisi_acc_vfio_pci_open_device,
+>>>  	.close_device = hisi_acc_vfio_pci_close_device,
+>>>  	.ioctl = vfio_pci_core_ioctl,
+>>> -	.get_region_info_caps = hisi_acc_vfio_ioctl_get_region,
+>>> +	.get_region_info_caps = vfio_pci_ioctl_get_region_info,
+>>>  	.device_feature = vfio_pci_core_ioctl_feature,
+>>> -	.read = hisi_acc_vfio_pci_read,
+>>> -	.write = hisi_acc_vfio_pci_write,
+>>> -	.mmap = hisi_acc_vfio_pci_mmap,
+>>> +	.read = vfio_pci_core_read,
+>>> +	.write = vfio_pci_core_write,
+>>> +	.mmap = vfio_pci_core_mmap,
+>>>  	.request = vfio_pci_core_request,
+>>>  	.match = vfio_pci_core_match,
+>>>  	.match_token_uuid = vfio_pci_core_match_token_uuid,
+>>> @@ -1694,6 +1605,9 @@ static int hisi_acc_vfio_pci_probe(struct pci_dev *pdev, const struct pci_device
+>>>  		return PTR_ERR(hisi_acc_vdev);
+>>>  
+>>>  	hisi_acc_vdev->drv_mode = drv_mode;
+>>> +	/* Only the migration ops hide the migration control registers */
+>>> +	if (ops == &hisi_acc_vfio_pci_migrn_ops)
+>>> +		hisi_acc_vdev->core_device.pci_ops = &hisi_acc_vfio_pci_dev_ops;
+>>>  
+>>>  	dev_set_drvdata(&pdev->dev, hisi_acc_vdev);
+>>>  	ret = vfio_pci_core_register_device(&hisi_acc_vdev->core_device);
+>>
+>>
+>>
+>> .
+>>
