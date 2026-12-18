@@ -1,73 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797554544;
-	b=jfcbOCsbxy3Rt/joRgvzlBPYNyFfguBELlyuEsS2qfz+reBHbK/scffix9n2hktZVxhC
-	 kZiZVhJhkwPISeqFlDUmmI52K5urrKDiFXSoG/89xNKS0FbbbicPTnV+fQBxLLpNAEFKZ
-	 fu0TPFBtkN1cZajQ5Veufkv4BH4piSu5cw+H499PRUQacrddWKYvXR8Wi+5IN+9mWPyeM
-	 lCVZHYg8jFCykdGCIGNyIrTfmXUkS2SKAvMc0hMi5CIcD3JKBUFSFoe5v6BXWZarWKCej
-	 HwM8idZVXutBxDAW54OKuZ82j5Mc6bjWAS4NmMigzmZU5Js04KuOd3O9F2IfuCzmGQw==
+	t=1797561638;
+	b=iWOR2hueaZlxXV2y33de+JU5kA+u8zxrHP38rAc9V0iwYEstT073fxgS4QUsQCDjz8EU
+	 ylPnm52gyaL810GHqSMlU0aLoLwEvc8eW2GYjHHGTB3twrrB3Hk6XK/ETCSn6Lz0L3GXu
+	 jza6GaQs/bCcx1yHPEHeN2yI8gUzFfPgGxN5/puTzqEmlq7rO4y+wOQ6KyMbXNrdO2qn4
+	 zbO061ciYk9Epl6mHD6wReIHIYdAtuYYrV6Y2n69ysSM9iOVsz9LG0EQHMK38jsAfuJlg
+	 V42etnvzOgAxL+FeTcH6LLfHfwAu6mVpScckFAKk0P9RRl44AI/SiMMaZ1u8G0Z2LYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797554544;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Reply-To:Date:
-	 Mime-Version:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=3VTnbl5u4VpXr1wTDht/DGdKDvt7ueGnZgdjBq8N6ac=;
-	b=xW4vggISMLwUqbhnaSKr8NMFrdsH1hYFcR+quUBlEQqC5zVm16+FU7X7HcPdjtefpeOL
-	 VwRWkGE2oL9qVqhBgMf7iIqA1JXWa9gUwAJ0dkXDPopF6clx8EzpoICxDg+cO0hJMxCSl
-	 jayy653fVoM3GM6RvfeJ/MpQLoZH00b/M2i0K1Vn8zyFzWiYJZAD+0bJrEPKvlbYWKdGd
-	 wKIwY2dMBqe37KsOr7RDfmntZW2r4cZtxTTfSeqxiH/0fGC06miaGfuL8g8mr8Yy3uySm
-	 uwWP5G2RqdO2PfbMQYPoF7iBm7LHMLNx6fOB2Tz7Vasz7e887mdr/HalU/cuXbChZXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797561638;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=f8eFHUic9iencaceFGZQP+HqrRCm6rm2xZlMzOqRmXc=;
+	b=oh3YLReAhQMFbEgT1l9lTMj2Y1WRX1sE9+AA/ZEpeP5xETfet9w/M+SHEBUIXI4VFnOZ
+	 gQpoTLauQjPtaLEDV4s7/nfZk3NcesAB2BY4f3q0PeN4sKP7t7Mf1WU2oKXjrMw4b8T53
+	 YDwfz0NrWig8DTrM49oGl71QggWX7RfO7qe2pyCpOJBDIxD0daN8xUkpQFHkHsHFNWnw5
+	 ngy0KIpm3arJpLaNs12k6PbNKz8mqLdlK7OUzuaMPUB9cgy3n8xulZeN1LHY3VJ3JR6Mb
+	 TQ85C7f8NZ8Iji/UYc910Z7vUlsXBVezIBK5MFQReEuo5bgUHly463ptT3JnO/1rKhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d8xgNm7J;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6028606A323
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 00:42:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6028606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=LTcezGHU;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCB8E606A31D;
+	Fri, 18 Dec 2026 02:40:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCB8E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d8xgNm7J
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b59530b9beso1224064a91.3
-        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 16:42:23 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=LTcezGHU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797554543; x=1798159343; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :reply-to:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3VTnbl5u4VpXr1wTDht/DGdKDvt7ueGnZgdjBq8N6ac=;
-        b=d8xgNm7JSgzVPG9P49LqYQ5Atvu7/Ky9hOdMkQFsl+XtSx9NNhlDXSTlNPw68+LrhQ
-         EfemvCi9UIMRzYgpezVL/J/PYSQEcNMJ4IvsZRjo4TKXT+kmBVEOPnatFDxUMWcO76Jp
-         nQjWJ/3xNxPTtXwqFuJeCK1ZmBgoKceMdlmjEwG07A/w91aV1q5tsVuF7mXF6SzcHBXo
-         uMlFhS36BgSi9iedwpiyF9CO2xYBw4mzhl7wYdrDU3QrAjECWRLkCRTEbvtVvtuj7KaN
-         Boug3z4rDZ5e6zRFfGPbOTOVycUXlTrpgUNay4paG2eOm3en77hsEox/RShpSNPlRUuw
-         Hc4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797554543; x=1798159343;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :reply-to:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3VTnbl5u4VpXr1wTDht/DGdKDvt7ueGnZgdjBq8N6ac=;
-        b=RuPhgggYGPmBYL2Z6XewkOVLMO+nRE/1jFRnikrp7EdvnP8Juh5eS+4MRot0kuky49
-         UzK+iWqGiC/9mG3hr8+TAnDD/CRg4P5JMM2+26vDm8y1rgEBa92W0tNc6AUonTI6uPGL
-         9hw3d5cGwtYa+/mPaQjiy8hWQKpxbxJ77Q1d3IgtJFU1Gure96qaNKUwuqHp75f+RWfO
-         Eam0RdDOfve4GU3SKnQVo337n6P0la5yC6qOQlDXBCVnnO827vpkzki9ky09a+vHe7Ar
-         O8+6tWUQGo0vYrFM1QQG/LMANew9DMZ6EettstIoK9G1O65ncattlMQh/xqtIhKR8Kfe
-         eQ1w==
-X-Forwarded-Encrypted: i=1; AL+hErGvqWNEbTyXNwZAxZj1J6HRNFrs8p6OxLzn/0jHpZr232x5bcbqB5yxIJnaE5m7ju1tWCU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtfYHsLXrVa/uHQB1WmteMWpV7WLHIoP6Y2t0xc6UanCFXVEUX
-	QcKqXdDMezh5A/5Z7qQ/CJOZ5JntMbRBFUUwVbwGWZ6soW5Ofs5lIqY+1q2FMCJoovOFRkbClvB
-	NO2DR+w==
-X-Received: from pjzg21.prod.google.com ([2002:a17:90a:e595:b0:3b4:51c7:396f])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:2685:b0:3b3:b36e:8c40
- with SMTP id 98e67ed59e1d1-3b9701f3965mr2516729a91.62.1797554542751; Thu, 17
- Dec 2026 16:42:22 -0800 (PST)
-Reply-To: Sean Christopherson <seanjc@google.com>
-Date: Thu, 17 Dec 2026 16:41:44 -0800
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=LTcezGHUQQt8gABMyCrhTOIxuOx2PmU0FsQMsgehEAHG4gSzcca6rX42PjojOZOVOMOGSnhCJoa+T
+	 ADLt8ArWt3xUreujE/ejPmzGPpciBcdr+NM6jYzqyE8QiunOzEMWI2nJDvpcPfRnqdzw79/zCuVnur
+	 g0aPjTeNuL7/FiOM=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b249d0b325-c1cc8;
+	Fri, 18 Dec 2026 10:40:12 +0800 (CST)
+X-RM-TRANSID:2ee86b249d0b325-c1cc8
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b249cf823b-cb957;
+	Fri, 18 Dec 2026 10:40:12 +0800 (CST)
+X-RM-TRANSID:2ee36b249cf823b-cb957
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	Jiaming Fan <fan.jiaming@hotmail.com>,
+	Yunjian Wang <wangyunjian@huawei.com>,
+	Zhao Gongyi <zhaogongyi@bytedance.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	bpf@vger.kernel.org,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v3] vhost_net: make the XDP batch path drop bad TX packets like sendmsg()
+Date: Thu, 17 Dec 2026 18:39:52 -0800
+Message-ID: <20261218023952.23072-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -76,61 +86,65 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218004144.10618-1-seanjc@google.com>
-Subject: [PATCH] KVM: selftests: Finalize vCPUs in the pre-fault dirty ring testcase
-From: Sean Christopherson <seanjc@google.com>
-To: Paolo Bonzini <pbonzini@redhat.com>
-Cc: Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Mark Brown <broonie@kernel.org>, Oliver Upton <oupton@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Finalize vCPUs in the pre-fault memory test's dirty ring testcase to fix
-a collision with an in-flight bug fix on arm64[*] (and for good hygiene).
-Once KVM arm64 requires vCPUs to be initialized when pre-faulting, trying
-to pre-fault will fail with -EBUSY if the test doesn't init the VM's vGIC.
+Commit dc9c9e72ff3b ("vhost_net: avoid tx queue stuck when sendmsg
+fails") made handle_tx_copy() drop a packet that tun rejects instead of
+retrying it forever, but not on the XDP batch path used with unlimited
+sndbuf. A packet that vhost_net_build_xdp() rejects with -EINVAL or
+-EFAULT, e.g. one with a bad virtio-net header, is still retried forever
+there and the TX queue stalls.
 
-  ==== Test Assertion Failure ====
-    pre_fault_memory_test.c:334: !ret
-    pid=23429 tid=23429 errno=16 - Device or resource busy
-       1	0x400977: test_pre_fault_dirty_ring at pre_fault_memory_test.c:334 (discriminator 20)
-       2	 (inlined by) main at pre_fault_memory_test.c:424
-       3	0x416987: __libc_start_call_main at libc-start.o:0
-       4	0x416dfb: __libc_start_main at ??:0
-       5	0x400faf: _start at ??:0
-    KVM_PRE_FAULT_MEMORY failed, rc: -1 errno: 16 (Device or resource busy)
+Drop it there too. -ENOMEM is still retried later and -ENOSPC still
+takes the single packet path, as before.
 
-Link: https://lore.kernel.org/all/20261207142851.3709151-3-justin.he@arm.com [*]
-Fixes: 0a4c6ef2d632 ("KVM: selftests: Test KVM_PRE_FAULT_MEMORY against a full dirty ring")
-Reported-by: Mark Brown <broonie@kernel.org>
-Closes: https://lore.kernel.org/all/05bb7edd-f998-4d04-ae1e-7be485380172@sirena.org.uk
-Cc: Oliver Upton <oupton@kernel.org>
-Signed-off-by: Sean Christopherson <seanjc@google.com>
+Found by code review. Tested with a bad packet followed by a good one on
+/dev/vhost-net: the queue stalled before, both packets complete after.
+
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
+v3:
+- Target net-next and drop the Fixes tag (Paolo), refer to dc9c9e72ff3b
+  in the changelog instead (Michael).
+- Keep the -ENOMEM retry as before, so memory pressure no longer sends
+  more packets through sendmsg() (Michael, Paolo).
+- Drop unlikely() (David).
+- Drop Jiaming's Reviewed-by, as the -ENOMEM handling changed.
 
-I'm going to chuck this on top of kvm-x86/next as soon as the lore link is
-viable so that linux-next stops failing, but I'll ask Paolo to grab it
-directly for the "official" commit.
+v2: https://lore.kernel.org/netdev/20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com/
+v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com/
 
- tools/testing/selftests/kvm/pre_fault_memory_test.c | 2 ++
- 1 file changed, 2 insertions(+)
+The issue was found with the help of an AI coding assistant.
 
-diff --git a/tools/testing/selftests/kvm/pre_fault_memory_test.c b/tools/testing/selftests/kvm/pre_fault_memory_test.c
-index 9588781fc540..1f4a7eedc916 100644
---- a/tools/testing/selftests/kvm/pre_fault_memory_test.c
-+++ b/tools/testing/selftests/kvm/pre_fault_memory_test.c
-@@ -312,6 +312,8 @@ static void test_pre_fault_dirty_ring(void)
- 	vm = vm_create(1);
- 	vm_enable_dirty_ring(vm, TEST_RING_SIZE);
- 	vcpu = vm_vcpu_add(vm, 0, NULL);
-+	kvm_arch_vm_finalize_vcpus(vm);
-+
- 	gfns = vcpu_map_dirty_ring(vcpu);
+ drivers/vhost/net.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+index 2adfe3678f76..2701f6c325b0 100644
+--- a/drivers/vhost/net.c
++++ b/drivers/vhost/net.c
+@@ -820,11 +820,15 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
+ 			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
+ 			if (!err) {
+ 				goto done;
+-			} else if (unlikely(err != -ENOSPC)) {
++			} else if (err == -ENOMEM) {
+ 				vhost_tx_batch(net, nvq, sock, &msg);
+ 				vhost_discard_vq_desc(vq, 1, ndesc);
+ 				vhost_net_enable_vq(net, vq);
+ 				break;
++			} else if (err != -ENOSPC) {
++				/* Bad packet: drop it, as sendmsg() would. */
++				pr_debug("Fail to build XDP buff: err %d\n", err);
++				goto done;
+ 			}
  
- 	/* A ring entry is a host page. */
+ 			if (nvq->batched_xdp) {
 
-base-commit: f03e9a4f0579f53cb258933107a4788bc67c98b5
+base-commit: 69a014e502b42d2fcc3e5d2e2340b06bbf0f7ebc
 -- 
-2.98.0.rc1.299.g237ac43ce3-goog
+2.43.0
+
+
 
