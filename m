@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626193;
-	b=zbQr4DXQalI47wblsTLEcNTf0Xg7DIt9/iEtsOBm+YcAIgBAoftVXFNDFT24lNazyMxw
-	 LzLIGncOLPhXF/DZmJHS4A7zbkQXsUfYBnncGsN+K/hsFcqLnE+coZIfpqQ3BzCB4RGJv
-	 lHtcGEQFuzVKFui5ImKKmYYhRqNPzZ3phPOIaeCPpxRVqoR6BeeFrfGQZxyDMbOQluHIM
-	 WVag+GagXAaZo8Pnu/pJCx9HxOaVgJwJ81ozDq7ksejVBwFjgj/2SY1N8fRjG+XNCmnvg
-	 0CjJLlQMg70+5wNvejY2reTFfFJ/Oua7rDB7E/AQDYGkcPGoT0Mc1osl+0FjaPapPgQ==
+	t=1797626608;
+	b=gQrBFaVVWC7ylM+JKNkCIK115sxxMLgFppyiVGVWzQCHNY4f8G43/IR7GsKEd6BEH8N7
+	 cO/SOtg4zW8Si/E7X+QClpA8UvUX8wzcqxqDB0oL77iZ5XROH+s+6gJGAzsyCVXXWw09U
+	 IRsM7CsCHq8sc3Ot0jY+Mxsowq2i5AJ6QXV/LG7C2LXiR+r63kF/9p7lOOficsuBPck55
+	 ae580bQwyb6PtM47/eH9EvBx2SoTbiFpyB1F9Fqitt7md/44fZjBthqjb6rgSYmf9oXt7
+	 HC+q4Itr84BEoYjS19S1ZJ/Jd+Vz3l3n+20qgqWbp4w16hD83OAZXFR/QNI6KMyJGKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626193;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NyLt5NfsmM8WyLntsj7OVEmG2Qg64re823SLdhX8/DA=;
-	b=ovKAeq4Eg6MfvR1zvQzKrbTlmKDN+sA7NiZ9LoLm3+Q/UaNEqCE52gq9rcYypRS0Q071
-	 MA73Ibpi/gwni+FciNRnqeBlszcp6m7/mpnI4j1Hwkvh0pZ/o5A/vtfAQKcXkVFo9C+gn
-	 i4w1SYshvFGyFKAtcjBsxKouGT8YqFQuTxD9NKIuYPJVi6Aub4XSGYBM58aPHBrAS6ZOI
-	 3lVxvGFpsdyybCNoC5wCZEGmyifePD7XwVpLT3DmLtJXKKqryNl+YByGrUR8a36uzbOKH
-	 Gt0WLmnVoxm7Z2FY/dXf2xNoQqt2EEwFssGRmiz5dDw8BVTtyVii4Eb/ElWvv2lNTsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626608;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=sS/LzthjkeksU8ByeAd9APgOw4E6B2hooIKMjEv0KBc=;
+	b=1tzekgbx8VrfAQsR0twXdrfGfKPWbg6dHi4NSr5HvO3fLURhmRKpncn8IcY1us3r5u4Z
+	 5yiqJc1iTl72G4sYzyWo5cmIvkfTdiJYmD7MPk7dCZfGdei5VfBDxPYTNf6iTDPbyfETh
+	 w7TkTvIhFOQ8axacK5iy0huGaImvpaTy9T5cnQB/FZoM+1ME5MyZIPh7mtvmdNNRIvU/Q
+	 301zqgKl2tOL/ze7irhJN/gw97wBAI0c3nRADm4Pf2lxLwlCGbPmxNY7yhQclc5gqHiQI
+	 uufEHOne643bekg0PJA8r+JaF4d1nIAro3IOKsbTDVX+OZ55rbl0GFe53uRZPWTXJ7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3989DXY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TGDff+dy;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7DB606A32F;
-	Fri, 18 Dec 2026 20:36:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2070606A32E;
+	Fri, 18 Dec 2026 20:43:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2070606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3989DXY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04C681F000DA;
-	Fri, 18 Dec 2026 20:36:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797626193;
-	bh=NyLt5NfsmM8WyLntsj7OVEmG2Qg64re823SLdhX8/DA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e3989DXY6GwYiJrinlBXN6+YxHXPKsf5OrYHt9TgIiwQDezTwKsOZHkbM+rsSB9vB
-	 FUhz6X3dJoU259HHftOIpla+yEWM1d5pxnikUOpSCrbLvHgSdlwl388deVkZOcG27o
-	 MVFoi+ZKbFFKHX6aaxUEzACRcJ5dxPzd5SWkWCWL4C+2djy/ndl9OwuEISk75MpGNu
-	 njPIbFD6FgN+J6xKgp5LNoTKEAgpeneoqb1jWNpAqH+hwEllUQ3CwoFyA9pWPZQpy4
-	 aQbOeSJpuvNG7UJ1Q6NUrzmx9M3B5VaIAyWPJxraGDXOLhYQ3sWhvjVI5R+ocvAFpM
-	 1BDuVkmASh66g==
-Message-ID: <sashiko-outbox-278644@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] PCI: Allow quirks to extend the link-up wait
- after reset
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Brett Creeley" <brett.creeley@amd.com>
-Cc: linux-pci@vger.kernel.org, kvm@vger.kernel.org
-In-Reply-To: <20261217-b4-pci-link-up-timeout-v2-2-4a120cfcc83f@amd.com>
-References: <20261217-b4-pci-link-up-timeout-v2-0-4a120cfcc83f@amd.com>
- <20261217-b4-pci-link-up-timeout-v2-2-4a120cfcc83f@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TGDff+dy
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 6EFFD4E41A2F;
+	Fri, 18 Dec 2026 20:43:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1D7A76044E;
+	Fri, 18 Dec 2026 20:43:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3D58C103C195C;
+	Fri, 18 Dec 2026 21:42:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797626597; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=sS/LzthjkeksU8ByeAd9APgOw4E6B2hooIKMjEv0KBc=;
+	b=TGDff+dyYIS6Dx+jLUt5fZYXFyzifE84dIzw+nWlpexmmxFInVzcQKjJf+ZUCSKkLxKkuf
+	sMiumjr/C3tgrBo5QUkbjkpeGe2t3GGA4JQmSZtFdcaJgDZ9aV45fgIeIOGuGvb6n5MSdQ
+	XgePFPzJPoVeMQIg9BB9hmk6CIHBsKR3Ra+B51mxLXgrdzuCEYD41ZJRQW6nTmELFasEb8
+	ywq8F2QxuIw3UMWvxpm5u/jaoCfeBUogL0/m7Q3/ncQTSjOm+cvtW5KU1E4IwcIwQLmmqB
+	YtjAzHe6LL2Gjj84+XlrbavOz5o8N49lkTWVvUcS1TH2bCVgcKvp09pV6XNRNQ==
+From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
+Subject: [PATCH 00/21] MIPS: add PREEMPT_RT support
+Date: Fri, 18 Dec 2026 21:42:52 +0100
+Message-Id: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -61,173 +62,168 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:36:32 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAMyaJWsC/yXM3QpAQBCG4VvRHNsyiy1uRQ78DEZh21lScu8Wh
+ 09f33uBkGMSKKMLHB0svK0BGEfQTc06kuI+GHSiDWo0ynm1sBVlHdFi/WvdYJabIiXMegjHMA1
+ 8ftGq/i17O1Pn3xLc9wOhx6PWdgAAAA==
+X-Change-ID: 20261216-rt-mips-preempt-rt-2a145693e14d
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Paul Burton <paulburton@kernel.org>, James Hogan <jhogan@kernel.org>, 
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, 
+ James Clark <james.clark@linaro.org>, Dengcheng Zhu <dzhu@wavecomp.com>, 
+ "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Kevin Cernekee <cernekee@gmail.com>, Jonas Gorski <jonas.gorski@gmail.com>, 
+ John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>, 
+ Jiaxun Yang <jiaxun.yang@flygoat.com>, Wu Zhangjin <wuzhangjin@gmail.com>, 
+ David Daney <ddaney@caviumnetworks.com>, 
+ Atsushi Nemoto <anemo@mba.ocn.ne.jp>, Huacai Chen <chenhuacai@kernel.org>, 
+ Paolo Bonzini <pbonzini@redhat.com>, Sanjay Lal <sanjayl@kymasys.com>, 
+ Kevin Brodsky <kevin.brodsky@arm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Qi Zheng <qi.zheng@linux.dev>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
+ kvm@vger.kernel.org, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ stable+noautosel@kernel.org, Paul Burton <paulburton@kernel.org>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] PCI/DPC: hardcoded 4 s timeout in pci_dpc_recovered() breaks
-  link_up_delay
-- [Medium] PCI: pcie_wait_for_link_delay() ignores link_up_delay without
-  DLLLARC
-- [Medium] PCI: zero d3cold_delay bypasses link_up_delay on secondary
-  bus wait
-- [Medium] PCI: pcie_wait_for_link_status() multiplies link_up_delay on
-  retrain
-- [Medium] PCI: Downstream Port link_up_delay persists stale after child
-  removal
---
+Hello all,
 
-commit 5a5ad7e3798c7a76ce733e990fab9608aefa96cd
-Author: Brett Creeley <brett.creeley@amd.com>
+Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
+They have clocked a few hours~days each, running part time with runtime
+checks (to detect bugs) and part time without (to measure latency).
 
-PCI: Allow quirks to extend the link-up wait after reset
+Cyclictest worst latency numbers are good, going from 12ms to 115µs
+worst case on EyeQ5. EyeQ6H goes from 35ms to 190µs. System workload
+was a mix of idle / hackbench / mbw / iperf3 both ways.
 
-This commit adds a link_up_delay field to struct pci_dev so quirks on a
-Downstream Port can override the 1 s PCIE_LINK_RETRAIN_TIMEOUT_MS limit
-when pcie_wait_for_link_status() waits for the link to become active.
+   # cyclictest -m -S -p90 -i200 -h400 -q -D600
 
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-> index d12a793ea8560..4b6b4955217a2 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-> @@ -4597,11 +4597,13 @@ static int pci_pm_reset(struct pci_dev *dev, bool=
- probe)
->   * @active: Waiting for active or inactive?
->   *
->   * Return 0 if successful, or -ETIMEDOUT if status has not changed within
-> - * PCIE_LINK_RETRAIN_TIMEOUT_MS milliseconds.
-> + * PCIE_LINK_RETRAIN_TIMEOUT_MS milliseconds, or @pdev->link_up_delay
-> + * milliseconds if set when waiting for the link to become active.
->   */
->  static int pcie_wait_for_link_status(struct pci_dev *pdev,
->  				     bool use_lt, bool active)
->  {
-> +	unsigned int timeout_ms =3D PCIE_LINK_RETRAIN_TIMEOUT_MS;
->  	u16 lnksta_mask, lnksta_match;
->  	unsigned long end_jiffies;
->  	u16 lnksta;
-> @@ -4609,7 +4611,11 @@ static int pcie_wait_for_link_status(struct pci_de=
-v *pdev,
->  	lnksta_mask =3D use_lt ? PCI_EXP_LNKSTA_LT : PCI_EXP_LNKSTA_DLLLA;
->  	lnksta_match =3D active ? lnksta_mask : 0;
-> =20
-> -	end_jiffies =3D jiffies + msecs_to_jiffies(PCIE_LINK_RETRAIN_TIMEOUT_MS=
-);
-> +	/* A quirk may allow more time only for the link to come up */
-> +	if (active && !use_lt && pdev->link_up_delay)
-> +		timeout_ms =3D pdev->link_up_delay;
-> +
-> +	end_jiffies =3D jiffies + msecs_to_jiffies(timeout_ms);
->  	do {
->  		pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta);
->  		if ((lnksta & lnksta_mask) =3D=3D lnksta_match)
+Please note that a good chunk of this series is not strictly required
+for *my usecase*. The goal was to make a read-through arch/mips/ and
+fix glaring issues. Hopefully others can test and report back; I can
+give pointers to anyone unfamiliar if needed.
 
-[Severity: High]
-Does pci_dpc_recovered() still time out after 4000 ms when link_up_delay
-extends DPC recovery past 4 seconds?
+Below is a list of patches. A star means it is code I can run on my
+targets. The rest is all theoretical (because platform-specific code).
 
-On a port with both DPC and native PCIe hotplug, dpc_reset_link() does not
-hold pciehp's ctrl->reset_lock.  pciehp_ist() synchronizes with DPC solely
-through pci_dpc_recovered(), which waits on dpc_completed_waitqueue with a
-hardcoded 4000 ms timeout.
+   # Raw spinlocks
+   mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw spinlocks    *
+   MIPS: module: make dbe_lock a raw spinlock                        *
+   MIPS: sysrq: make show_lock a raw spinlock                        *
+   MIPS: perf: convert pmuint_rwlock to a raw spinlock
+   MIPS: BMIPS: make ipi_lock a raw spinlock
+   MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
+   MIPS: lantiq: irq: fix irq_set_handler API misuse
+   MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
+   MIPS: Loongson2EF: lemote-2f: make the EC locks raw spinlocks
 
-dpc_reset_link()                    pciehp_ist()
-  set PCI_DPC_RECOVERING
-  pci_bridge_wait_for_secondary_bus()
-    pcie_wait_for_link_status()
-      (waits > 4000 ms)             pci_dpc_recovered()
-                                      wait_event_timeout(..., 4000 ms)
-                                      returns false  <-- times out early
-                                    pciehp_handle_presence_or_link_change()
-                                      pciehp_disable_slot()
+   # Atomic context fixes
+   MIPS: traps: enable interrupts before sending SIGBUS on bus error  *
+   MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
+   MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
 
-Once link training exceeds 4 s, pciehp_ist() tears down and powers off the
-slot while dpc_reset_link() is still waiting.  If dpc_reset_link() then
-succeeds later, PCI_DPC_RECOVERED is left set with no waiter to clear it
-and can suppress a later unrelated link-down event.  Scaling the timeout
-in pci_dpc_recovered() with pdev->link_up_delay would keep the two in sync.
+   # IRQ threading fixes
+   MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO_THREAD
+   MIPS: SNI: fix the ISA cascade interrupts with forced threading
+   MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
+   MIPS: SGI-IP22: mark the EISA cascade interrupt IRQF_NO_THREAD
 
-[Severity: Medium]
-Should link_up_delay apply inside pcie_wait_for_link_status(), where
-pcie_retrain_link(pdev, false) also inherits it?
+   # KVM
+   MIPS: KVM: free GPA page tables with free_page()
+   MIPS: KVM: make the CP0_Count hrtimer expire in hard interrupt context
+   MIPS: KVM: handle pending work before entering the guest
 
-pcie_retrain_link(pdev, false) passes (false, true) to
-pcie_wait_for_link_status(), breaking its kernel-doc contract of
-PCIE_LINK_RETRAIN_TIMEOUT_MS.  After pcie_wait_for_link_delay() times out
-on a full link_up_delay wait, it calls pcie_failed_link_retrain().
+   # Config
+   MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK                       *
+   MIPS: Allow to enable PREEMPT_RT                                   *
 
-On a port with LBMS seen, pcie_failed_link_retrain() calls
-pcie_set_target_speed(..., false) -> pcie_retrain_link(..., false) up to
-twice, turning a dead-device recovery stall into 2x to 3x link_up_delay.
-Passing the timeout explicitly to pcie_wait_for_link_status() avoids both.
+Note about the first patch: it comes from Vladimir Kondratiev's
+series [0]. It is here to make sure the series is standalone and we can
+discuss patches needed for PREEMPT_RT easily, as it is key.
 
-> @@ -4876,6 +4882,9 @@ int pci_bridge_wait_for_secondary_bus(struct pci_de=
-v *dev, char *reset_type)
->  				    PCIE_RESET_READY_POLL_MS - PCI_RESET_WAIT);
->  	}
-> =20
-> +	if (dev->link_up_delay)
-> +		pci_dbg(dev, "allowing up to %u ms for downstream link to come up\n",
-> +			dev->link_up_delay);
->  	pci_dbg(dev, "waiting %d ms for downstream link, after activation\n",
->  		delay);
->  	if (!pcie_wait_for_link_delay(dev, true, delay)) {
+My testing was done with more patches than that:
+ - some fixes on gpio-nomadik [1], the platform's GPIO controller.
+ - MIPS hotplug fixes, to be sent soon.
+ - MACB patches to improve IRQ management, to be sent soon.
 
-[Severity: Medium]
-Does pcie_wait_for_link_delay() ignore link_up_delay when the port does
-not support Data Link Layer Link Active reporting?
+[0]: https://lore.kernel.org/lkml/20261123-i6500-cm3-pmu-v4-1-5a9f5351688f@mobileye.com/
+[1]: https://lore.kernel.org/all/20261218-rt-gpio-nomadik-v1-0-20f2845369c3@bootlin.com/
 
-When !pdev->link_active_reporting, pcie_wait_for_link_delay() sleeps
-PCIE_LINK_RETRAIN_TIMEOUT_MS + delay and returns true without calling
-pcie_wait_for_link_status().  Despite the pci_dbg() above, downstream
-config accesses start after 1000 ms + delay instead of link_up_delay.
+Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+---
+Paul Burton (1):
+      mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw spinlocks
 
-pciehp_check_link_status() hits the same branch on hotplug ports without
-link_active_reporting and can fail slot bring-up while the link is still
-training.  Sleeping (pdev->link_up_delay ?: PCIE_LINK_RETRAIN_TIMEOUT_MS)
-+ delay when active is true would honor the quirk.
+Théo Lebrun (20):
+      MIPS: module: make dbe_lock a raw spinlock
+      MIPS: sysrq: make show_lock a raw spinlock
+      MIPS: perf: convert pmuint_rwlock to a raw spinlock
+      MIPS: BMIPS: make ipi_lock a raw spinlock
+      MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
+      MIPS: lantiq: irq: fix irq_set_handler API misuse
+      MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
+      MIPS: Loongson2EF: lemote-2f: make the EC locks raw spinlocks
+      MIPS: traps: enable interrupts before sending SIGBUS on bus error
+      MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
+      MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
+      MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO_THREAD
+      MIPS: SNI: fix the ISA cascade interrupts with forced threading
+      MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
+      MIPS: SGI-IP22: mark the EISA cascade interrupt IRQF_NO_THREAD
+      MIPS: KVM: free GPA page tables with free_page()
+      MIPS: KVM: make the CP0_Count hrtimer expire in hard interrupt context
+      MIPS: KVM: handle pending work before entering the guest
+      MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK
+      MIPS: Allow to enable PREEMPT_RT
 
-[Severity: Medium]
-Can an early return in pci_bridge_wait_for_secondary_bus() bypass
-dev->link_up_delay when downstream d3cold_delay is 0?
+ arch/mips/Kconfig                            |  2 +
+ arch/mips/bcm63xx/irq.c                      | 32 +++++++--------
+ arch/mips/include/asm/kvm_host.h             |  1 +
+ arch/mips/kernel/mips-cm.c                   | 20 ++++-----
+ arch/mips/kernel/mips-cpc.c                  | 12 +++---
+ arch/mips/kernel/module.c                    | 14 +++----
+ arch/mips/kernel/perf_event_mipsxx.c         | 14 +++----
+ arch/mips/kernel/smp-bmips.c                 | 10 ++---
+ arch/mips/kernel/sysrq.c                     |  6 +--
+ arch/mips/kernel/traps.c                     |  1 +
+ arch/mips/kvm/Kconfig                        |  1 +
+ arch/mips/kvm/emulate.c                      |  5 ++-
+ arch/mips/kvm/mips.c                         | 61 ++++++++++++++++++++++------
+ arch/mips/kvm/mmu.c                          | 37 +++++++++++++++--
+ arch/mips/lantiq/irq.c                       |  8 ++--
+ arch/mips/loongson2ef/lemote-2f/ec_kb3310b.c | 16 ++++----
+ arch/mips/mm/tlb-r4k.c                       | 35 +++++++++++-----
+ arch/mips/pci/msi-octeon.c                   | 24 +++++++----
+ arch/mips/sgi-ip22/ip22-eisa.c               |  3 +-
+ arch/mips/sgi-ip22/ip22-mc.c                 |  7 ++--
+ arch/mips/sni/a20r.c                         |  4 ++
+ arch/mips/sni/irq.c                          |  3 +-
+ arch/mips/sni/pcit.c                         |  8 ++--
+ arch/mips/sni/rm200.c                        |  6 +--
+ arch/mips/txx9/generic/pci.c                 |  2 +-
+ 25 files changed, 215 insertions(+), 117 deletions(-)
+---
+base-commit: da5c1bea5c12208394c0c1ec005aa60618563de1
+change-id: 20261216-rt-mips-preempt-rt-2a145693e14d
 
-Earlier in pci_bridge_wait_for_secondary_bus(), if
-pci_bus_max_d3cold_delay(dev->subordinate) returns 0, the function returns
-0 immediately without calling pcie_wait_for_link_delay().
+Best regards,
+--  
+Théo Lebrun <theo.lebrun@bootlin.com>
 
-On ACPI systems where pci_acpi_optimize_delay() sets d3cold_delay to 0
-(for example when host-bridge _DSM Function 8 sets ignore_reset_delay),
-reset and resume skip the link-up wait and fail downstream accesses.
-Checking if (!delay && !dev->link_up_delay) would avoid skipping the wait.
-
-> diff --git a/include/linux/pci.h b/include/linux/pci.h
-> index 84056ae028859..b1aec132e4165 100644
-> --- a/include/linux/pci.h
-> +++ b/include/linux/pci.h
-> @@ -437,6 +437,7 @@ struct pci_dev {
->  	unsigned int	no_bw_notif:1;	/* BW notifications may cause issues */
->  	unsigned int	d3hot_delay;	/* D3hot->D0 transition time in ms */
->  	unsigned int	d3cold_delay;	/* D3cold->D0 transition time in ms */
-> +	unsigned int	link_up_delay;	/* Max link-up wait in ms, 0 =3D default */
-> =20
->  	u16		l1ss;		/* L1SS Capability pointer */
->  #ifdef CONFIG_PCIEASPM
-
-[Severity: Medium]
-Does storing link_up_delay on the Downstream Port leave a stale timeout
-after the quirked child device is removed?
-
-When a downstream device is hot-unplugged or removed via sysfs, neither
-pci_destroy_dev() nor pciehp's remove_board() clears or recalculates
-link_up_delay on the parent port.  Subsequent empty-slot checks or resets
-for a different replacement card in that slot inherit the old multi-second
-timeout.
-
-Since child struct pci_dev entries already persist across DPC, Secondary
-Bus Reset, and D3cold->D0 transitions, storing link_up_delay on the child
-and aggregating it like pci_bus_max_d3cold_delay() (or clearing it on
-removal) would avoid leaking quirk state across devices.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-b4-pci-lin=
-k-up-timeout-v2-0-4a120cfcc83f@amd.com?part=3D2
