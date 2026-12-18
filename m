@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607309;
-	b=WQ0UV4K3Ie8v8viPNI193ADTsJjWn6YXCC7jyaFyWQ2TulCmPZtf/JcPVYeKpf6sN9B0
-	 /o5tPbDRs5uBa+iRsPSwHEObjqxCAJNX7GTMJxPWeBuSYGUUZN6ODJo8dAmgFWo7+0L2j
-	 Kv3+KoyGUjdhzq7OB/rzrM9ZRaMRoaMirOCcG+CBrUGG0D6AAlTaBACwaATYe+sSFJlJe
-	 Z/efxmFg5l1bEXXNRZOrgyfAAHj3qe8n9Z9TbfyOAUjkD2edvZYqyhMeA2/awNiIdxPs+
-	 fgLoD1fv/bvqtevoqpeXg2zzevylfkkVXaTfS3VeAHhtDfoWctvZ6F/XoB7erY7MlDw==
+	t=1797607501;
+	b=dKux61PKCIiPk+Ti4ov56wCV5LYwDx3Cs3E8FRAUT2Mg60WM9EDVpLdyYrYaWAP9jTSV
+	 /AJqmRky8qEQYUfjldOzqej0f0sAxQ4PCcsccerLX1UqvrldOckHxF9wqjGaWGAZ3UwaV
+	 jS4Yt/3vJ67v0Zi0Nw5Zna39W+S6hqIWc9Jcm9AdbGzizyn0O2umlf1PMbawJ2tY3yAnw
+	 hQcHiVcIiY8Rk/rdpOB5oOF6LEXo197tLDRNmNwHPx3Rt+f5gh2+0YgGRW6iJOY/U4EN/
+	 LgRzAGB4H+L4o4O7w8B6orSYwpzADn4JeKo8Uk6txgYNbyBtGKUJMDyUFNcNQ2IbwWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607309;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sbwMQHwDdSpcSlwAt5Fb7oxHiq6Dc+9zCe3uMNinIP8=;
-	b=cywweGhPpLyd8pB0bYV8xbpQLLswhlhD3PWZTKk+sva9gKGFDxqxJSBr6D26znZux234
-	 /vIoL/yMQURFSgAsZCkRt87fnEM4WnQ6/Oxl5zosCwQKCvv9+dxw4TQ7EXxvLXjgoolQs
-	 xbuSTxtpATX/87DoLYgJ6Jj3UZ+tVALl15ZPoS6VdhSCRegBJ6xIL638iEnyVCwnmm+eu
-	 Ohn5en/Z/sDY2aHJPR1HeZVzNSxXc62rw4c/5BAHirZAyGlCTBTdQbPhtv1P2grymcL56
-	 UE5zAtXtiWmemUof/sgJZo7TqXMC8T0nmY3axuDvSdD2EePOF1Nb9CkBZNveoI4fjUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607501;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=12uv4nT4bHMkkNvAvufekzFgRsMYUIY4XJHkSFGVaCA=;
+	b=FuLwrkoKSdzmjH8I2dCqgCwKxECS3nynt+7uGlIACU2NwREAboH6eDyS7DvAb6LUSWqC
+	 V5fI5zorkppvyrXmJ3T1uOhQVCP25OQ4YVqUBXUXqXK+bIEpM61xuQVxqUYRfO8U+LyMZ
+	 MilfNBPOGvBtvEGWRrX5JjmINratZlqMSXXPkPQ3b2sQHeWofKX36m3MKWKPZXHEPvfuF
+	 L7jew7QE9jsg/H4bs+GRVr1YRK6rgcbaKjqbwAJ4Ph1UxKKFKxev0ceg8IF6576EUzaes
+	 tgt9UkJK03hd1qOPhfr+SZAkbNeEwPPdWWngWXRnQ9ipYiFjkcYeFJBh2hZuFYAfyjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0EwuDLX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nmbx8+Z3;
+	arc=none smtp.remote-ip=95.215.58.46
+Received: from mta1.migadu.com (out-46.mta1.migadu.com [95.215.58.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC25606A6A0
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 15:21:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D35606A685
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 15:24:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D35606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0EwuDLX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 695A11F000DB;
-	Fri, 18 Dec 2026 15:21:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797607309;
-	bh=sbwMQHwDdSpcSlwAt5Fb7oxHiq6Dc+9zCe3uMNinIP8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F0EwuDLXb6gVHDOl8PrBwqp1kaba/JNXOoeQmBVRMf1V0wzkGAMTBSJbiXqlzitUU
-	 QiTBgstDlQ7PbsyNmOapujtxs0Qtb/BNk3sQdJbknh7HsRqwrNmLiJu8AyHWGRbVyn
-	 pHC0f1PkkHjesqevGgaHMEQIiy2J3Yr1BwTDI2S8Ngqd5qMT/L4ASaXtm2NY+sgl2/
-	 DWHfZYE1irpwIsOGr5Bjs1EpC3gyURv4dMiSPPzLwS8DhLiZpGbdQIV1g3asUh7cfb
-	 4eTPPVFipGP4BrNpSiTukNOUq0N5kmSZ5Qvr3CZ94vxqVvSiJaZhoAPM8lsCkaOHTE
-	 1aXHsRqJpFNxw==
-Message-ID: <sashiko-outbox-278002@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] iommu: Allow hardware MSI regions on unmanaged domains
- without an MSI cookie
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia He" <justin.he@arm.com>
-Cc: kvm@vger.kernel.org
-In-Reply-To: <20261218150624.2231800-1-justin.he@arm.com>
-References: <20261218150624.2231800-1-justin.he@arm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nmbx8+Z3
+X-Envelope-To: kvm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=V+9ecfcFzXxdiHVDHFuQGwF18J7GWrUErfavClKOAv4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797607497; v=1; x=1798212297;
+ b=Nmbx8+Z3qBTq1aqLh/Sm9n7QBWJxFkhrtdZ7KqHKNpHwmxLecCo7EaDSFqtYTDwH2IdI4gYN
+ ITod1hwg2GNWgaxN7BynZYHLXeL8qAQab9IUce1hkq/2WcyA2CvNoSCWJ5JKYjMVyxx4WdkMZ5e
+ /2kKzLekV/L4YGu4tBX6o2LA=
+X-Envelope-To: kvm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ca88f77eb7efb790;
+	Fri, 18 Dec 2026 15:24:57 +0000
+X-Mizu-Trace-ID: ca88f77eb7efb790
+X-Migadu-Flow: FLOW_OUT
+From: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>
+To: kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org
+Cc: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
+	Andrew Jones <andrew.jones@linux.dev>,
+	Anup Patel <anup@brainfault.org>,
+	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
+Subject: [kvm-unit-tests PATCH v2 0/9] riscv: sbi-sse: extend SSE testsuite coverage
+Date: Fri, 18 Dec 2026 16:24:36 +0100
+Message-ID: <20261218152445.465486-1-clement.leger@linux.dev>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -60,100 +66,57 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 15:21:48 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] iommu: iommu_dma_prepare_msi() allows MSI setup on fallback
-  blocking_domain
-- [Medium] iommu: per-vector resv-region alloc and firmware scan in
-  iommu_dma_prepare_msi()
---
+While testing the SBI SSE KVM implementation, some gaps in the SSE
+testsuite were found. This series tries to address them by adding
+new tests:
+- ENTRY_PC/ENTRY_ARG readback after registration
+- sstatus SIE/SPIE save and restore across event handling
+- multi-attribute write error ordering and atomicity
+- enable/disable/unregister state machine error cases
+- complete() no-op behaviour, run for each event in the loop
+- all reserved/platform event ID ranges rejected with INVALID_PARAM
+- SSE events masked at boot on all harts
+- lower-priority handler resume after higher-priority preemption
+- resume at handler-modified SEPC (divert test using a small assembly
+  stub in riscv/sbi-asm.S)
 
-commit 8aef59f0ed3c2ce63354bcda3c36d89ae09dee06
-Author: Jia He <justin.he@arm.com>
+Verified with QEMU and under nested KVM with the RISC-V SBI SSE
+implementation.
 
-iommu: Allow hardware MSI regions on unmanaged domains without an MSI cookie
+---
+v2:
+ - Use regs->sepc in divert test instead of modifying INTERRUPTED_SEPC
+ - Rename sse_arg_has_higher_priority to sse_arg_has_lower_priority()
+ - Fix SIE being restored wrongly even if a failure happened before
+   setting SIE
+ - Use a custom ecall wrapper for divert test that set t0/t1 as clobbers
+ - Tests all reserved event id ranges but not the plat ones
 
-This commit updates iommu_dma_prepare_msi() to allow IOMMU_COOKIE_NONE and
-IOMMU_COOKIE_FAULT_HANDLER domains to succeed when the domain is unmanaged
-and the MSI address falls within a device IOMMU_RESV_MSI region.
+Clément Léger (9):
+  riscv: sbi-sse: Check ENTRY_PC and ENTRY_ARG attributes after
+    registration
+  riscv: sbi-sse: Test sstatus SIE/SPIE save and restore across SSE
+    events
+  riscv: sbi-sse: Test multi-attribute write error ordering and
+    atomicity
+  riscv: sbi-sse: Test enable/disable state machine error cases
+  riscv: sbi-sse: Test complete no-op when event is enabled but not
+    running
+  riscv: sbi-sse: Test all reserved event ID ranges
+  riscv: sbi-sse: Check that software events are masked at boot on all
+    harts
+  riscv: sbi-sse: Check lower priority handler resume after preemption
+  riscv: sbi-sse: Test resume at a modified sepc value
 
-> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-> index b486b8bbd1fcd..767e8fbd3c77d 100644
-> --- a/drivers/iommu/iommu.c
-> +++ b/drivers/iommu/iommu.c
-> @@ -4223,6 +4223,25 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
->  EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_done);
-> =20
->  #if IS_ENABLED(CONFIG_IRQ_MSI_IOMMU)
-> +static bool iommu_is_hw_msi_addr(struct device *dev, phys_addr_t msi_add=
-r)
-> +{
-> +	struct iommu_resv_region *region;
-> +	LIST_HEAD(resv_regions);
-> +	bool found =3D false;
-> +
-> +	iommu_get_resv_regions(dev, &resv_regions);
-> +	list_for_each_entry(region, &resv_regions, list) {
-> +		if (region->type =3D=3D IOMMU_RESV_MSI &&
-> +		    msi_addr >=3D region->start &&
-> +		    msi_addr - region->start < region->length) {
-> +			found =3D true;
-> +			break;
-> +		}
-> +	}
-> +	iommu_put_resv_regions(dev, &resv_regions);
-> +	return found;
-> +}
+ lib/riscv/asm/csr.h |   1 +
+ lib/riscv/asm/sbi.h |   1 +
+ lib/riscv/sbi.c     |   5 ++
+ riscv/sbi-asm.S     |  27 ++++++
+ riscv/sbi-sse.c     | 212 +++++++++++++++++++++++++++++++++++++++++++-
+ 5 files changed, 243 insertions(+), 3 deletions(-)
 
-[Severity: Medium]
-Should iommu_is_hw_msi_addr() rebuild and scan the full reserved-region list
-on every MSI vector?
-
-For MSI-X, __msi_domain_alloc_irqs() calls iommu_dma_prepare_msi() once per
-vector (up to 2048 per PCIe device) under group->mutex.  Each call allocates
-and frees the full reserved-region list, and on ACPI IORT systems also
-acquires global IORT locks and walks the IORT table.
-
-Could the hardware MSI region be cached instead of querying
-iommu_get_resv_regions() on every vector?
-
-[ ... ]
-
-> @@ -4258,6 +4277,12 @@ int iommu_dma_prepare_msi(struct msi_desc *desc, p=
-hys_addr_t msi_addr)
->  		case IOMMU_COOKIE_IOMMUFD:
->  			ret =3D iommufd_sw_msi(group->domain, desc, msi_addr);
->  			break;
-> +		case IOMMU_COOKIE_NONE:
-> +		case IOMMU_COOKIE_FAULT_HANDLER:
-> +			if (group->domain->type !=3D IOMMU_DOMAIN_UNMANAGED ||
-> +			    !iommu_is_hw_msi_addr(dev, msi_addr))
-> +				ret =3D -EOPNOTSUPP;
-> +			break;
->  		default:
->  			ret =3D -EOPNOTSUPP;
->  			break;
-
-[Severity: Medium]
-Does this allow MSI setup while the group is attached to a fallback
-group->blocking_domain?
-
-When an IOMMU driver leaves ops->blocked_domain unset (including
-virtio-iommu), __iommu_group_alloc_blocking_domain() allocates an empty
-IOMMU_DOMAIN_UNMANAGED domain with IOMMU_COOKIE_NONE as
-group->blocking_domain.
-
-With VFIO cdev, VFIO_DEVICE_BIND_IOMMUFD attaches group->blocking_domain and
-grants ioctl access before an IOAS is attached.  VFIO_DEVICE_SET_IRQS can
-then reach iommu_dma_prepare_msi() and program hardware-bypassing MSI
-doorbells while the group is supposed to be blocked.
-
-Rejecting group->domain =3D=3D group->blocking_domain here would match driv=
-ers
-that implement ops->blocked_domain.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218150624.2231=
-800-1-justin.he@arm.com?part=3D1
+-- 
+Clément Léger
