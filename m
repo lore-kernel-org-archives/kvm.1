@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586062;
-	b=RHOH+GU2d/p8bhNTjqtXqFPx0JXpcEUjOIcO8dC8DfJkKj5V48alj4HlOgLCGZKT2PNl
-	 as9eYbF8N4y8e5qX1dax52BJw1PdtWqUI0XfAeeeO5eINAAGSsWEZTwEbECpdLinsPLXz
-	 wPsGjtZLUzFvePWSnYJnE+CmZf49jXduyZgN5QB6THQQRdos/J4b/lpQ4JZw4XZHx2fAQ
-	 5db0UxDIwugqfbU8WeHhEBGJIQBFUL2Ah7Ac1bL4YcpIit/xqTM5NcxIUSFDOFHMba4gR
-	 0vZfs74/zAtfzM1eBYylDtveuolArPXeCpMCq+VkmBEmghFOomwupv9qYMcQnA/TdWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586062;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=H0snSggd8KEg6EQGueXIRVKBIFeVgLpktBT1teIuVAw=;
-	b=KsYlJWgighxF7r9q6lCCc0DU5ruJ08HE2m9/A0mI+mMUjr9QWo3pN6sh0GQUYVPlpzmD
-	 OtXaIv+eAG4lHCJRfhe8LxHEOFS3OWeY8OhTvG24xVorpbDC6qRSX0oynir5HCC34LOip
-	 uAgcQVGmwi2UUbLBeuAlFD7p443fUHhPUJqaFTjjT1lZrogb8p/+bC6/LGLTn8OYJFfKu
-	 Gm/ZHjfduBAVvFG1JCugbflUqYYjY7GyzVshbb7AGIxmLRqsq2qR5YBmWzdGFTw/GaDQH
-	 9z0pCaG9HF1aTu+jeyE/egVMDe5KQW2274uNMVudagjSd6ZGX4Lu4i8gBxEos7CgGdA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqJKgbEr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797588157;
+	b=qc29jjd/3RCSNz6R1rCMQCVOz5v89zVIES7R3ayKLBW0Ar3G5CsOfWpX9mKpVKWelbUy
+	 TVQvuLnpGEalcGPr977YcF+nc+SpOZTJmG1ySRlaUh91DF52NAxR2yJDN6QhUbsAQkp0z
+	 nUZ4rpcCIZjW3UWkZ0U3A3DmTyLYX/d903LRFqJlvZXKqGzIVB+RjYBjeBp1zujcS0VMZ
+	 t97F3/Foch8OuX8Ao9GpGGOiWCWOVOwatlMPu/486beZnIKsi7SYRN6rMuwXzm++43ruO
+	 0BmblA6A+5dKm4tIsfoFpMZljWsIaKH6z5MuZ/A5fCCzr5Zk3t1a1ueODytDYSrKK6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588157;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=YD5epqDyY68yaRkPsOchN1JfL7WjZ1LnFjrof4cj3PI=;
+	b=bfPVHAM8RzPO5+Vxr3iLKT0A6tpCJicyhlJ2qSumh0SCNajqUXhLGqyYIIVwOsFnpyG9
+	 KjTi6CSNAAq8LixunIalVs8bXhNcB1z3gaeX68jD/GWpXyAYSsoelUso6e0zHpbHaqdPq
+	 NBGKCspZ198Wzgp3nR6gvTM7NRpInuvg9zuuZZeLg4UTmXM61V+Z8MLiCC3bBb7Spbnds
+	 evjW3kqbHDEBl8UMHcyyv/JgHQuT29vlVYnRdwfH3RVKrRdWKROOetTOdM/YNdsf8z7MI
+	 AsGwhZexAbeM+fJ6WFlYpvcAQeyuqlppEG1MMv+zUxndSp09eHaVgWLex6ikKud1vgA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=TpQlnfgw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.2
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazolkn19010002.outbound.protection.outlook.com [52.103.66.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00516606A32E;
-	Fri, 18 Dec 2026 09:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE442606A332;
+	Fri, 18 Dec 2026 10:02:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE442606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqJKgbEr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2BA61F000DA;
-	Fri, 18 Dec 2026 09:27:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797586061;
-	bh=H0snSggd8KEg6EQGueXIRVKBIFeVgLpktBT1teIuVAw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hqJKgbEr4BMZULXeHQaK5n9f44Kqm/SSdMAcZZoKU2zhXc2+uE0mJ9O+m3/fbbGgh
-	 5t6UOxfeS7HFu09+6BMlcc2SQRriXphMZL7F+l5nZJhjfHseO/Jtq6xb15soxOL9hM
-	 otEDbwJwV5mTr5PpjCdLFq+WU1C70PBtNZ8p6KQY5wcIDQzi8j1aS8nnll8eiCJuDc
-	 OtfwGnQYfDQOBY48Sem30hY4/akponEYE3w2bII4Iq3f0kGNUfwJbx8esG/5ru0D3i
-	 TnSXBNpG5ZczyivaziFcprC/TLput7aqe5JskAmHfKqU/Oym/Q5j5kTCcPoRWhKdwX
-	 4Ycz0va0nZx9g==
-Message-ID: <sashiko-outbox-277173@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
- failure after reset
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Richard Cheng" <icheng@nvidia.com>, bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org, dave.jiang@intel.com, alison.schofield@intel.com, vishal.l.verma@intel.com, djbw@kernel.org, karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com, ogabbay@kernel.org, yangxingui@huawei.com, James.Bottomley@HansenPartnership.com, mkp@kernel.org, jeff.hugo@oss.qualcomm.com
-Cc: iweiny@kernel.org, ming.li@zohomail.com, carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org, linux-cxl@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-crypto@vger.kernel.org, qat-linux@intel.com, dmaengine@vger.kernel.org, intel-wired-lan@lists.osuosl.org, linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org, kvm@vger.kernel.org, virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org, newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com, kobak@nvidia.com, vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261217091617.24097-7-icheng@nvidia.com>
-References: <20261217091617.24097-1-icheng@nvidia.com>
- <20261217091617.24097-7-icheng@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=TpQlnfgw
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qQA1lTJB5R9rQ1/Rms+o/2kXmzDkSGKyCGXmGh5eJdmc9uxjFTLHJw3NuFxNjnfUC1cE5eSI20kSR0DwiVyFGI/n+OZS6/q3kZw6etUb/MC9wx3NEtP83XEOr26xDy48XwffC6qcDcGYy25JgfgEQWeg7ecd6M95lKoBTE7Nt+5yisHBuc0HaIKCIUzsiy/oPncpYQXfsNLVSgYJTu+L0/i/JGgu9R02POQeohJScp9FasT4SxMqUKWFB3Po1kB1se6klnOdrnpBRrK5AZd8hQh/Lq45nitHeiG0bnTOoAC9uHC0k1LkmejLTuGVa6a55rgoFuoYKdj3Vpmhv7tLvg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=YD5epqDyY68yaRkPsOchN1JfL7WjZ1LnFjrof4cj3PI=;
+ b=BTukjSbgrW3skYBYFFsTXqNkJtdcfxU262RVBSZmJ9XMDEc9aCCC+EUk/IflRG5IUJi71nIKKhwA8AzzWY4BGVvhIGu+CUWzNPPh3GggHjPI0emk/i9OxX3ZI5Nhe3ZAq4x60HQGf2UyIvkT0D0JaWAG0fFr6jdb1Ys2RMWK9drzyChcB0a3MY3NLjoNvIDjkNfC+WUPhGCMUEijJwi50zovV0F8CsYVxwh0UjlklANVMTX8B5XVHNAe4ccUobbkCkvjveOtxApQgAgpaIx6VrOeBiJFtdXUN0BnU4yH1B9b2oEOAWnhPkqqg65k7az0JXJvpk9vPaCb7+NRMkkUhw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=YD5epqDyY68yaRkPsOchN1JfL7WjZ1LnFjrof4cj3PI=;
+ b=TpQlnfgwV2gp8M5YHCWQXdFz5QWMeSAYFcDINVENA4QTo8YphcFLVsBh8TF8xr74tvboinPA8jPGVtH1Ca/1XWGY85EkDo4UnIb2kkCEpvvFWBK1i64NnvHRCwCS1Id7uWwJP91Y+PpyRqGbSn5sCPHrigjH4DaOsgBHGCzaNtEA3SnB6w34f0TS+I40s07NXg/b+HpwR6zk3dy8yMbOzJPXCz76wJ3arzw3PlpCO3ykrUuoYJIMemS+sGQjRYUUT1wVsMzsafjosrloi8iVsit0fFNsTgRr5WrdL3zmCY4TI9OyLTVjyzZAvnAqABuFsX7IYf9tW4+EGnmDcQokLw==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by OSCPR01MB15814.jpnprd01.prod.outlook.com (2603:1096:604:3f0::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
+ 2026 10:02:31 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 10:02:31 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: Re: [PATCH] vhost: properly report invalid HVA in dirty page logging
+Message-ID:
+ <OS3PR01MB10251378CA8584C9ABB87BCD2E75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: <kshk@linux.ibm.com>
+Cc: <fan.jiaming@hotmail.com>, <mst@redhat.com>, 
+	<jasowangio@gmail.com>, <eperezma@redhat.com>, 
+	<davem@davemloft.net>, <kvm@vger.kernel.org>, 
+	<virtualization@lists.linux.dev>, <netdev@vger.kernel.org>, 
+	<michael.christie@oracle.com>, <mjrosato@linux.ibm.com>
+In-Reply-To: <d5d18c61-c07b-4bf1-8e27-91fa9703c406@linux.ibm.com>
+References: <20261216213207.455768-1-kshk@linux.ibm.com>
+	<OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	<d5d18c61-c07b-4bf1-8e27-91fa9703c406@linux.ibm.com>
+Date: Fri, 18 Dec 2026 10:02:26 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TPYP295CA0026.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:a::20) To OS3PR01MB10251.jpnprd01.prod.outlook.com
+ (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <b6549518-211d-4780-9f73-410e81a035ee@milk.local>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -62,54 +100,126 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:27:39 +0000
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OSCPR01MB15814:EE_
+X-MS-Office365-Filtering-Correlation-Id: aba41576-ec1b-4fb5-8b85-08df5cee0796
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|41001999006|55001999006|24021099003|25010399006|51005399006|19110799012|5072599009|22091999003|6090799003|23021999003|8060799015|25031999004|24121999003|12121999013|15080799012|1602099012|40105399003|4302099013|10035399007|3412199025|440099028|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?N3RkcnlabnlHdGc4bU5vU0lzMjVDeDJkSzhOcVlleGhWU2VMRTV0ZGFjQ3Nk?=
+ =?utf-8?B?TVhGWHB5eWQ3THQ0alpGTlRaN3NtaUd6dlE5Y3M3NVh6cWpsdzBlOWtpN3Y0?=
+ =?utf-8?B?OWN0MFJRUldVOVJmNmJmMWNlMWdGVVg5Um1SbmZzRDFJQWhoL1dUZmhDRlhk?=
+ =?utf-8?B?cnF3T3JCTGg1c09yQVpremJOaEh6ZndVZDMyZVUvMjRmNmlIWlhEa3dyZHJ5?=
+ =?utf-8?B?N2JST3VITGhiQkVQdVBFTDRoRnJoNjRmdVkvNnB3SlZIYmlRRVgwZXMrZFJX?=
+ =?utf-8?B?YVVsUFd2UHU1NjkvWkR5azJxKzA0SUhyV0VzZk8yRGozTFZNMzNUWHNKVGtB?=
+ =?utf-8?B?YmxzSmFsOXJvalJhS1Z5RjdwNEdJRVlTUkJSY0xhbjdMVDI2ZGR4bVp6L0xR?=
+ =?utf-8?B?L2l6bEwxSXFJNjNaUVl1bURKRHViYnA5dDNLS0c0VW9wY3VKMkV5UytleVVy?=
+ =?utf-8?B?QlF0RUs1VnBZK3daaFFYK1Z5QVc1Y0g3eHJsM1lWZWJ1Tm9aRU83T2J0WERB?=
+ =?utf-8?B?UHRjNUg4R0x5YXJCSlEyMXZxdGhuSERhVjhBMXZ5dU9oYkF3bE1iNTBQNCtH?=
+ =?utf-8?B?R042SUR6ZnZYb2F3dkE2eHF5RTVxQUhvQjV6WHVxNUxkS0lWY1ZENUFuV2pZ?=
+ =?utf-8?B?ZGhGYWVkTlU5RU4vN21VekQ5TmsxUFlRMStLVEYweXJZWC9vcE1PNjdlOXZt?=
+ =?utf-8?B?M01WcXgydm15eXhBeXRGWWN1U2JleXVCTjRzdDNYS2ZNaEwyOGlldk5WUjlD?=
+ =?utf-8?B?aHNSeFRZT0JFYi94RkdqT2dkYk9qRHZkemExeEwrMVUxek9kUWVUTmlGMTlq?=
+ =?utf-8?B?amZXa0RGYlFLdmovK2IzOGxpSWxJbE4vMkp6N3RmQlpFczBxcVIzK2VkNk5r?=
+ =?utf-8?B?aVljWEdnQ0pQL0M3d2c4SHc0eG1JeEVSbmJ0Zkh3WnhML252aVlLT0xraHF4?=
+ =?utf-8?B?YkJ3eUFHTDVJVG5DV1JHRHoxbXh0SWRiRituSW5GK2Fuc0lRblhIZ2h2MXNK?=
+ =?utf-8?B?bUNVWEdGYktJcnkrc3dvaVpYZnF2b0piaVdDZXNHRFIrdnBFTGlSV1dJeVlZ?=
+ =?utf-8?B?QU4xZEJLcmwrVVF5K1BGd2kxeENvYVpFREpuOEcwQWxhRVJmVGxsY2syQm9K?=
+ =?utf-8?B?T2NYekNCVjNFZUs3b3FNaGF6WVBsVHhtZ2hJVG0yZERMdGNHUHk1Y0k3VkQ2?=
+ =?utf-8?B?RWJqQW5CaXcrYmtHZ2pJRHhMZS9qVk1oZEx0MlNWMTNoR3VVVDlTTjNaSklL?=
+ =?utf-8?B?b0szQlgvN3h6RlZuTFBocHIvRjhHSGZBVm5lVkY5a1JzZVg1UXpCVTRSc0xK?=
+ =?utf-8?B?SExvZ3BjdWJVL3U5a0l5bjl1RFpFQ09WZDc5THNHSGtwUlZGdU5Jdlk2cHU1?=
+ =?utf-8?B?MlZvN2haZXh0M0ZkOE40VG9GSGkydThhNm9SRE04TUdHYWROT0dPOUJJVEI1?=
+ =?utf-8?B?emhTNU5OVkUrTFMwZjd0SjNNSGhZQlNTd0dhLzliaWYvWXg3TTJGeUVoYWx4?=
+ =?utf-8?B?NmRUTDg0cnh0K25RK0pWRUIvWjNjNE5DbjNBYUlyTUVZQnkwK2cwcFFwbUVp?=
+ =?utf-8?B?YWxQVC83cDVFdkdkVnI5UXQzb2RKdURmSHplNis2NjBrem5sbUUyOHYrZHRI?=
+ =?utf-8?Q?mNxqi7mtiQXOeKEaEXuNWxiSyJ+wEhpATX0ZQvJGlOlM=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZVc3NGNqR3FhQktkL0Vsa283NFRLTmlnd1NSU3hnSDhZaUYwYlpvRW5iRmw4?=
+ =?utf-8?B?SzhBb3BoV1kyQnh6RFdLZ2FQZ0NialNyT2tlTzg1c1FlQ1NvOVJ3NDIza1Fx?=
+ =?utf-8?B?bFVrQVV5VTRjY3JLNk5zdzNlNFZEVkhWSVJWajM3c1VGQ2JSWmhySmlITHk4?=
+ =?utf-8?B?WDA0SHpPT1pLZTZONGFHcitBekt6SjloeTFpakhDTXI1ZDlDUFZkZnU4TGdZ?=
+ =?utf-8?B?NFl6Z09zSlkxZU5hcm9xQjNyWTZBT1NFWXdoRFFDN2J0cTFUQ3Fqc2lsNzZ2?=
+ =?utf-8?B?c05TZ2hOaERiOVZlVXNURE5ta2l3NzNDMHdNelBtRmVuVmt3ZkV1N0t3akQ4?=
+ =?utf-8?B?aFhKSkRrMWIvMVd0UDVkUUxCOEQxSmo5TEpGdi94OWtoelZsVzVpcStiVkxs?=
+ =?utf-8?B?ZXhlYkRYNG82MWRrM05vdkpnZmJhWTNNUWNkVHlkdDAvRHRncDJ4WncwQTNv?=
+ =?utf-8?B?L2UvRFNMWldyL1pYcjUvRjNOSlA0K1REYTEyYUpQNzdBeVpGM21lUm4wemxQ?=
+ =?utf-8?B?dkpRbnNCY1p2OXRaNEtHYTZZMnFIVG51aFc3KzR0V2hKSjhqMDZEUFRJVm56?=
+ =?utf-8?B?cW0yRGpVQS83cDNkSEpic04va3hVU3IzdER3YVIzb3I4YXIxdnJuQXJMUzR6?=
+ =?utf-8?B?Q3VITHArZkc3RC9vQ2gzb21RNEswZVRQclZRN3BOdU1TRGFTYjNWRXA1dkN3?=
+ =?utf-8?B?V2tacWhJNFdOR3RrS1pTMHNXRUlQNG8yd3lSeW9GSUhWcFpiTHFXODJxZXkr?=
+ =?utf-8?B?aGliMHNsd05jS3l2VFpNUGMzUWNUbEpHVEtDbGtiNXppWi82bSs0aFFJWkVs?=
+ =?utf-8?B?cmRFY2oxeXpqRWlBb1YvNEcvZ1RVeGxlRnprVElIRXFqRG1xaVFBZzR2NmZl?=
+ =?utf-8?B?OGlWWDQxUHhTanNGM1lackRmbi8zK2xQLzhnVCtyNmxQVWhUNXM5THh1ejhG?=
+ =?utf-8?B?Q0dDYm8wa2ZGdTB0ekd4dkFsYzAyK1NuM1R5WmJQbG5qcXBmeVN1ZHhMUVV0?=
+ =?utf-8?B?Vit1T1R1YitaNHJBYlFOQWFlUTV4U1hVZVVINVVEOEJubklPeFpXbnVsOW5l?=
+ =?utf-8?B?U3NBemF0U0FOQ0hNRzZxb0ltaTZ0NzNOSjUrRXBuWFdkL2lmODJwZ2tYaUZl?=
+ =?utf-8?B?SW9Sb1hJdlN5NGN4TXBmaHV1NTl0eGtSckVSZmJWUHhTQ0xtMFpqRVQ5b3dy?=
+ =?utf-8?B?elJuemE4blNEOUNDS1VlMWRLS0lnOUZyanExbThQT3AxTGdTVEVsbExkNzJN?=
+ =?utf-8?B?OUJJOGZDUmV3a2duZkI2cWJwaTgwMlIzNkwxWjVOMjRCYXVpSTkrUlRBOWR1?=
+ =?utf-8?B?UkRsVjM3QVE2TS9SdU90UWRBSE1aTHI4Z0xuZnJrQVFGUnM3b2hUUEVXZ1lw?=
+ =?utf-8?B?bkh2a3ROcWIvdFhjSGtUUGlibzRMODJpdldIUlNpM0dqbllob0IyWWlYR1Vm?=
+ =?utf-8?B?VndUTHZKK0FhL2RxMm84TVNYc3l5eEJkMEszOEJaMUFJUU5BcTZnRFVDL0xj?=
+ =?utf-8?B?eXRXbmYyMXFDOXpRRjlyMllKTmF5RU0zb0VQYldOdHJBRldiNVJLQjJvTHo3?=
+ =?utf-8?B?cmlqTlZVeE9rUFNTaGcvSlE2STNuaWhCL1VVRUhYNndDeFVXNHZoQngxZWNp?=
+ =?utf-8?B?ODBIallXc2JSV3lOcGRXYXF5a3hENUpFUENacE5hT2Y3UXJCSEhwMTFWeE93?=
+ =?utf-8?B?bzJSalhkUm5pM2dqZFc5ODhiRnpDY29IRUltWExOWlc3bGplSXJXM1pXdHhQ?=
+ =?utf-8?B?WldZN1VPY1lsc0twOSs2bWRqMzV2OVB6alpwalNMTUl1a1RqWlB6UVVCZXVV?=
+ =?utf-8?B?WVpCUU0yYUdUNm1Qdndoa3Y3YmJ5QzNtdm5YK25WSzhDcTRzVmt1U1ZlbDlR?=
+ =?utf-8?B?elJ4akczcFY4aGt2dm9CRlp6RTR3MC8yejcvZWFJeVY3Tnc9PQ==?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: aba41576-ec1b-4fb5-8b85-08df5cee0796
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 10:02:31.2850
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCPR01MB15814
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] scsi: hisi_sas: uninitialized rc in hisi_sas_reset_done_v3_hw()
---
+> On 261217 06:18, Jiaming Fan wrote:
+> > I don't understand what this fix does.
+> >
+> > is it simply fixing a return value that no one is receiving?
+> >
+> > maybe this cannot be a bugfix and carry `Fixes` ?
+> >
+> I agree, this patch is no good. After spending more time with
+> log_write_hva() I have more questions than answers.
+>
+> The function is passed a HVA range as hva and len and its job is to call
+> log_write() for corresponding GPA ranges.
+>
+> The outer loop, at the end of each iteration, increments hva and
+> decrements len by the same amount.
+> Then it does the next iteration on the resulting, now smaller, HVA range
+> - a "tail" of the previous range.
+> This continues until len drops to 0.
+>
+> Inside each iteration, an inner loop walks a list of HVA ranges
+> umem->list and, for each, intersects it with the above (hva, len) range,
+> then translates the intersection to a GPA range and calls log_write() on
+> it. This part I understand.
+>
+> But I don't understand the purpose of the outer loop - why do we need to
+> iterate on an ever-shrinking HVA range?
+There ?
 
-commit 5e9ab05644c0fb5d71e04e2ba886d78d304f6245
-Author: Richard Cheng <icheng@nvidia.com>
+MST requested that, and v4 added the loop:
 
-scsi: hisi_sas: Handle PCI state restoration failure after reset
-
-This commit updates hisi_sas_reset_done_v3_hw() to skip controller
-reinitialization when PCI state restoration fails and take the existing
-failure cleanup path instead.
-
-> diff --git a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c b/drivers/scsi/hisi_s=
-as/hisi_sas_v3_hw.c
-> index 15c8b75caa10f..d455b43b6197e 100644
-> --- a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-> +++ b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-> @@ -5161,11 +5161,12 @@ static void hisi_sas_reset_done_v3_hw(struct pci_=
-dev *pdev, int restore_status)
->  	struct device *dev =3D hisi_hba->dev;
->  	int rc;
-> =20
-> -	hisi_sas_init_mem(hisi_hba);
-> -
-> -	rc =3D hw_init_v3_hw(hisi_hba);
-> +	if (!restore_status) {
-> +		hisi_sas_init_mem(hisi_hba);
-> +		rc =3D hw_init_v3_hw(hisi_hba);
-> +	}
->  	if (rc) {
-> -		dev_err(dev, "FLR: hw init failed rc=3D%d\n", rc);
-> +		dev_err(dev, "FLR: recovery failed rc=3D%d\n", rc);
-
-[Severity: High]
-Is rc left uninitialized when restore_status is non-zero?
-
-When rc happens to be 0 (always under CONFIG_INIT_STACK_ALL_ZERO=3Dy), the
-error path is skipped and hisi_sas_controller_reset_done() runs on an
-uninitialized controller.  When it is non-zero, dev_err() logs stack
-garbage instead of restore_status.
-
-Initializing rc to restore_status would fix both cases and avoid a
--Wmaybe-uninitialized build warning.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217091617.2409=
-7-1-icheng@nvidia.com?part=3D6
+https://lore.kernel.org/all/20190114125357-mutt-send-email-mst@kernel.org/
+https://lore.kernel.org/all/20190116085442.3836-1-jasowang@redhat.com/
+> Wouldn't the very first iteration already call log_write() for every
+> existing intersection and completely finish the work already?
+>
+> Another question - what, if anything, needs to be done if intersections
+> with umem->list don't completely cover the HVA range passed to the
+> function? Right now it returns -EFAULT only when absolutely no
+> intersections exist, otherwise it just silently processes whatever
+> intersections exist.
+>
+>
