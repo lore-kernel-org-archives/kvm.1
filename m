@@ -1,67 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797566180;
-	b=YbovIjfZtBQ9wmu4rFMfOgMT2uwr3/CStYNe6+MdNkdjpidkMU5gwHQlutNTzltwI1o1
-	 5nvWrzMp+6rpJxByRcfneafm0YGzlu4Vkk6L6aEJLEiowpu76J4PuVCIYb1oeh+DjSEgQ
-	 6FrV9k8zYuZOcgaZDQS8RMyXeYsMI4W+jr/VZ3UH41UBMaLG3ZhH1Vmgzf2JLQqiUUPxL
-	 De82ISk0HuBYU63sysbEIsB5ZOerBnzx+99s6Cyd7ceNsValCUl0xCCMO+C7ts9CKLIB3
-	 MAnwTVfVkw49xge4rurgKRfwLPTRwsCLiA24n/EINM4UdfrXvvY2skBVbTRZnGj2NSw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797566180;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:
-	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=qlyVvwqi/gaf0yvrRBqyKlHomeH0oGq7n5z8yz3e1iU=;
-	b=pv2hhBsVOZAInqmb3ANOi8Q5Oa22J7c/b6FUclC8jeUH4wE3Vdm+3FrT7/kWFewQXM65
-	 PCvgqMGsNzUdL6F4OThnuDpzKybOHVhIBHk/4zi1/sIzcQwAkByXRTBNRmENawxnc5nGu
-	 8QAJQS0WOwTMFQIJvE3UdH0hlIuDffXDO2ovZKi/8gjQ4FrRoxkJpfo2MPUkCI3/aOrPG
-	 xhfSkD3IrNilXoeIkOXbY6vDXbrtfO1gtOZiawRP141mjGsmh+7V6pR0Pep1NqqnYD82V
-	 RUQOhLo+1E+iEQOuhZcFC86Nd5QsvjQQnYbZz6E6CJCVzP32K8sOvKWUDxdNEzd+ZOQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=T92Ozq9P;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797566693;
+	b=I+oQWFRM4Dt0/+TA3IEt+Lny/9wOVUld1xq2VzMYUEXMyTbPP67ZiQN4I92nWd7vCWn9
+	 IEt5piqVVxD6BTEadS56o2i/Rp3rVAiwLtS4FNnpSzrOOBoI98FO+SnxgFEuu+3O4bZsg
+	 YWdEkNH6IPU0RFuVwldmkgUKmzr6NMTB6rcRMDAR71DGBk8T0vs03PDAkPuUz8NkSPNc3
+	 JuBqqZBH3INj1wTLHvHE6JOYYczO3lt6YV4EA1Msc9IVDzgo9qTeoXRAiMcaBMMTv62yX
+	 PGrizUKJ4PT0K8wkwT3fGiFKZQmr9CSERJ0B8/mdH+nDewiAE/OVelspsF6zaMVaZrQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797566693;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wk3KW6/GhpfhY9VWo+j3qZwJL6Qd7MO/Ju/qKFcUtsY=;
+	b=kIaq+obJgb6XZJbh2M29xEoJL5co0RPAwVBTWuEjTqjzBot32D9AAuAXCoACQ84fYTd7
+	 IZeaxEIkzTp8pboKNZ7kdyDjCZGNoQ2N7FMTXM0hUSv49mzSIln6HO1bElszoCjIJURx4
+	 H7IpaxeIx0ENMmL0mWK3AVnbHgyV4JefywZru0S6+jh5XHRcykQSfciHHP+nsj964x7r/
+	 ZaMoKK80HTNc7eCuuuEy5evNlvpjmu/OealYYHMyBCQphampA7hAmRL8Tl7i1JwadWAl+
+	 IqADNghTgAVcjOcfBR7leSTTRrtAOB+6dMt92jOad5gc00fdRdxRZGZOXUc571Y0U3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=DM1ISvpt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02359606A31D
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 03:56:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02359606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F571606A31D
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 04:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F571606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=T92Ozq9P
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=qlyVvwqi/gaf0yvrRBqyKlHomeH0oGq7n5z8yz3e1iU=;
-	b=T92Ozq9PRAmv+rKHKtjJmFpmD8T93gZ8py+WiOODkdlA0OKkeOJs/+A3qv8klNDwL9Ec/GEF6
-	BOWiCqXysjtorUveXANyPxp0dk1aIhUvdOEi7r6nVdCIBX77O2KhTqzAfi3iNCxMQq44lW4svnn
-	hsJJ49DcSBysO2ol+NGXiLA=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jrDLJ5FjYzpSvh
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 11:54:32 +0800 (CST)
-Received: from whupemk100014.china.huawei.com (unknown [7.152.184.20])
-	by mail.maildlp.com (Postfix) with ESMTPS id 9D65E4057D
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 11:56:15 +0800 (CST)
-Received: from [10.67.121.110] (10.67.121.110) by
- whupemk100014.china.huawei.com (7.152.184.20) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 18 Dec 2026 11:56:14 +0800
-Subject: Re: [PATCH v2 2/2] hisi_acc_vfio_pci: report the size of BAR2 through
- get_bar_len()
-To: <kvm@vger.kernel.org>
-References: <20261211165300.3649359-1-xinmengs@nvidia.com>
- <20261211165300.3649359-3-xinmengs@nvidia.com>
- <20261214112338.7ffdf6e3@shazbot.org>
-From: liulongfang <liulongfang@huawei.com>
-Message-ID: <99337632-9406-8ebd-bfd6-0a60198cc5b9@huawei.com>
-Date: Fri, 18 Dec 2026 11:56:14 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:60.0) Gecko/20100101
- Thunderbird/60.8.0
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=DM1ISvpt
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so10852305e9.1
+        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 20:04:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797566691; cv=none;
+        d=google.com; s=arc-20260327;
+        b=K5/2CrXfUy463lYnzN4M8lsvwdDCajad5Y59PK1YxPPGzJv0cv2FqBC/rufyj1KtTP
+         WWdNmVBrEGcpExQX0R5/HJ+XHsSFat8nDUaxw3hsKXHtzyfuzOUSEaqwzMRw3gDXgsH6
+         H9EXfV1Ou8pp/zVjs2yVj3scDbRkuVCvJnISaDr5JtVs5y2Kcux+nHueNd379dJ0jhHI
+         ESYxIgufvyRcO/s1tUWVOjHK99140a1iY+dbTT3M02u1x/tBKcWv91ArAHsUw0k/PX40
+         +ZCOHd43orubyNqkQdIqRfhvUGyWmCIMQuY+xd7JyMJ4FlE+y2ju7H8yQc66z/CRy9Kr
+         x/Gg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wk3KW6/GhpfhY9VWo+j3qZwJL6Qd7MO/Ju/qKFcUtsY=;
+        fh=cWgwhJNiFBs9WCdtDVDzYvPN16cRgoHKcYVFf63img4=;
+        b=cnDIUNMxZH7mmWU4BCrDJlcJcIMOb0g2rj4uWaBIwqMu2r98wkTzaVo/+1cvAAGAOq
+         yS2iCCIlHVts/XSGK+SyNb+dsq9+sLOnKXb9OKpjsSk+AbLE+3HBhDgC9mdTdkhOKmXy
+         cLgcxyo36gD/j5Gw92Vg0aSwFTsY5gGUaLSfUE/Ta1j6LVmxv3OjtyMjnYVMmEfLcQJp
+         lWIKA8BtKXGd1EPd7Id56IJLv0aRDSy2sOiZwEYM7hrPgS65qLp/I/kRsnAeVqdIWbo4
+         W7hNxaAgStcE1POPu1z2nRp9Rk+6XsvTTglR4HHw6TMEGZUYLIb/lO9bjP3eLaO6+SeP
+         5wQA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=brainfault.org; s=google; t=1797566691; x=1798171491; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wk3KW6/GhpfhY9VWo+j3qZwJL6Qd7MO/Ju/qKFcUtsY=;
+        b=DM1ISvptFGKajKeCyz+mIEth+MbX2IL+h3BV8NhRB5h3ZanorgM5CXqcwobi+qODTN
+         jqb7t81kqnN6KFuhvK4NfgFOisWMzVPM+iHnd/YbkKW90dwUUZK4Z2iOBpqlC+pfYulz
+         6yboxzX8SjA5dK9RxygRZ00IFEtcqM9N5Yy0JEaG8UfUpyDE5QzatpHiXNf/iK4fmOUk
+         L64O058y7wflFaqUhr7UkjNYSZJ5sC+tWOfCI+41SjLmLV3UQPqf8T4QbthRtiMbtZfR
+         en1nOnkHsE8Nrm9AdGWDMFahtf1QvFNHVML4F/VZXAFhv9xRG2O236ViBkL23MbOUb44
+         2C0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797566691; x=1798171491;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wk3KW6/GhpfhY9VWo+j3qZwJL6Qd7MO/Ju/qKFcUtsY=;
+        b=l9ZII6foFF9aylqN/gMjazgeFYD+hjLfczZm4FYnmiF4KLkCCgqqXd3Qk1SXewYxLP
+         ARPmdnlLviAWUOfzmFcZ5FkldAN0pMXnuH+f3qQRN32llbTkdvQdu+ABonxneF5b+x+F
+         HaLEEXELrgmL54gPWDu0uj0NnjDrBgYHJ9GPzS6SThuNhGz5ljyV4v2D/ajqScoI32nM
+         HzkL65LPiKYSVb1A1lu4l9lMMC2N4Cs3Ysy+fLxYYOY4WJ9ojHUIFwcoiQhVXDX6faPG
+         xDnXNVol2vdbYw8ULcy9jtMFbUI5Sz3+HzWt7TVRXeY+JAoAJsr4hdudynp3H+Hb9f/M
+         /Qag==
+X-Forwarded-Encrypted: i=1; AL+hErGpJz1+e6iuGZsjb28DpMzLjm/1+KtYubzTE93HhnGzBYH8rxq27wv6FPI10t7w1rEiFxU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNOiHVSN/7w1aPxoWeqW3N81W1IjktdP7WNOfSUe0pnieJ4WGp
+	YnY1FR5wXZfAOF3ffP+tRYzmf4x3eOESR20y/YVoXToUsGszNNUcTLOPepMxs0v/9yOKsGb6H8H
+	wVzNwSw10imoIqHpUq2C80qJMX8kRPYfF+2pxujC/Og==
+X-Gm-Gg: AZFdTZdkd+mu280TWaz/uAINlfN0xkzxAUWvO+fuRVcJlQZI4+R2hS/WDMoFPIpPCjK
+	keYazsFqMA8WdIkOiHA4xHdsV1NMzwWfE2xt3YCez7IWvu7dTzgCqmOLD/1Iy4EMU5agz1WCn+d
+	nttif7/Wb1BTJyAQBXjxla9LWvuClYHj4orYk8SycMmr7eUEp9LD5Tl86UQQ9bUhA5kl1qIwkyt
+	Cw+NIz1TyErPPw/y/pQgfwi8daOfzRaiVooXmDuJrtUhhIfby1GF0Hr43KRM2LzO4pvXRAhp7jQ
+	gyoVLNEik0EIhiN/v5OaPWFzbcvZqq7axQHbEQcv6A2HOH3TFoD99Hb5SaDuyQmeOj64qL1TRqt
+	HiYRfRJTEjiC40BZqWcbHDrtzRhG4elAYzA9WzKxhjNIrzw3U8uvXwrsOKQcc/bbmThqOltbH/q
+	jIXcYoA1B1i6yhRAX21MBs0kSHMwnETQQoSY2e3dQ84zjN8Fa0opyxnFlfCk2WVxjKo3oMOVYRa
+	h4P
+X-Received: by 2002:a05:600c:1394:b0:4bd:9564:39bd with SMTP id
+ 5b1f17b1804b1-4bd9e0dbd56mr68378385e9.29.1797566691092; Thu, 17 Dec 2026
+ 20:04:51 -0800 (PST)
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -71,234 +106,87 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261214112338.7ffdf6e3@shazbot.org>
-Content-Type: text/plain; charset="gbk"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- whupemk100014.china.huawei.com (7.152.184.20)
+References: <20261207121017.2781650-1-anup.patel@oss.qualcomm.com>
+ <CAAhSdy20uA7f6RB1sNfNZrWRw+OGLo7p=7hapJN=81mmzR=mkA@mail.gmail.com> <20261217183907.GA599975@ax162>
+In-Reply-To: <20261217183907.GA599975@ax162>
+From: Anup Patel <anup@brainfault.org>
+Date: Fri, 18 Dec 2026 09:34:39 +0530
+X-Gm-Features: Aa3M54oWLLGpDIr8d1zaKhtUIaPwA8LqLVHzjIk1BoqwqEDS8rjInjGTZqSjL9k
+Message-ID: <CAAhSdy0aMdhv2E6acD-EN6R=nxmmdDLXdBLyhGXBbjVGvP2GSg@mail.gmail.com>
+Subject: Re: [PATCH v3 1/2] RISC-V: KVM: Flush TLBs before dropping mmu_lock
+ when yielding
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Anup Patel <anup.patel@oss.qualcomm.com>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Paul Walmsley <pjw@kernel.org>, Atish Patra <atish.patra@linux.dev>, 
+	Andrew Jones <andrew.jones@linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, 
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Kyle Zeng <kylebot@openai.com>, stable@vger.kernel.org, 
+	Clement Leger <clement.leger@linux.dev>, Sean Christopherson <seanjc@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026/12/15 2:23, Alex Williamson wrote:
-> 
-> Hi Longfang,
-> 
-> This series looks good to me and offers a significant cleanup, removing
-> all the custom handling of read/write/mmap, and closing gaps in config
-> space BAR sizing and ioeventfd.  I intend to merge the vfio-pci-core
-> support for v7.5 and I'll bring this along unless you object or insist
-> on a precursor that drops ioeventfd ioctls as a stable fix.  Thanks,
-> 
-Sorry for the late reply. This approach has a problem. When I fixed that issue earlier,
-I did consider this fallback to the emulated access method.
-However, this emulation method has a limitation: it only supports 8-byte read/write operations.
-For some complex devices (such as our hisilicon device), a direct 16-byte read/write is required,
-and 8-byte read/write causes problems
-¡ª it directly leads to a driver-load crash:
-"synchronous external abort in hisi_qm_wait_mb_ready, ESR = 0x96000010, faulting instruction ldp (0xa9400460)."
+On Fri, Dec 18, 2026 at 12:09=E2=80=AFAM Nathan Chancellor <nathan@kernel.o=
+rg> wrote:
+>
+> Hi Anup,
+>
+> On Tue, Dec 08, 2026 at 08:34:05PM +0530, Anup Patel wrote:
+> > On Mon, Dec 7, 2026 at 5:43=E2=80=AFPM Anup Patel <anup.patel@oss.qualc=
+omm.com> wrote:
+> > >
+> > > From: Kyle Zeng <kylebot@openai.com>
+> > >
+> > > When unmapping a GPA range, flush TLBs for the processed GPA range *b=
+efore*
+> > > dropping mmu_lock. The ENTIRE point of holding mmu_lock is to ensure =
+other
+> > > MMU operations will either see the present stage-2 PTEs, or can rely =
+on any
+> > > references to the old PTEs being fully zapped.
+> ...
+> > Queued this patch for Linux-7.5
+> ...
+> > > diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+> > > index e92d564f9c77..1f86f80dac9b 100644
+> > > --- a/arch/riscv/kvm/mmu.c
+> > > +++ b/arch/riscv/kvm/mmu.c
+> > > @@ -205,16 +207,14 @@ void kvm_arch_flush_shadow_memslot(struct kvm *=
+kvm,
+> > >         gpa_t gpa =3D slot->base_gfn << PAGE_SHIFT;
+> > >         phys_addr_t size =3D slot->npages << PAGE_SHIFT;
+> > >         struct kvm_gstage gstage;
+> > > -       bool flush;
+> > >
+> > >         kvm_riscv_gstage_init(&gstage, kvm);
+> > > +       gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
+> > > +       gstage.yield =3D riscv_mmu_resched_rwlock_write;
+> > >
+> > >         write_lock(&kvm->mmu_lock);
+> > > -       flush =3D kvm_riscv_gstage_unmap_range(&gstage, gpa, size, fa=
+lse);
+> > > +       kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
+> > >         write_unlock(&kvm->mmu_lock);
+> > > -       if (flush)
+> > > -               kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+> > > -                                           size >> PAGE_SHIFT);
+> > >  }
+> > >
+> > >  static void mmu_split_memory_region(struct kvm *kvm, int slot)
+>
+> The version of this patch applied to your KVM tree that is now flowing
+> into -next (664c6a508d930cafd9d3c7d7d63d693eed30a180) is missing the
+> first deletion line of this hunk, resulting in the following build
+> warning in next-20261217:
+>
+>   arch/riscv/kvm/mmu.c: In function 'kvm_arch_flush_shadow_memslot':
+>   arch/riscv/kvm/mmu.c:210:14: warning: unused variable 'flush' [-Wunused=
+-variable]
+>     210 |         bool flush;
+>         |              ^~~~~
 
-Therefore, this solution is incomplete.
+Thanks for reporting. There was a last minute rebase of riscv_kvm_next
+upon 7.4-rc6 to avoid a conflict. Unfortunately, I missed dropping the
+"bool flush" line in rebase. I will inform Paolo about this.
 
-Thanks.
-Longfang!
-
-> Alex
-> 
-> On Fri, 11 Dec 2026 08:52:58 -0800
-> Simon Song <xinmengs@nvidia.com> wrote:
-> 
->> In VF-control migration mode the upper half of BAR2 holds the
->> migration control registers. The driver limits the region info, read,
->> write and mmap to the lower half itself, but the BAR sizing that VFIO
->> shows in the configuration space still uses the physical size, and an
->> ioeventfd is accepted in the hidden half.
->>
->> Report the size with get_bar_len(), so that the VFIO PCI core applies
->> it on these paths too, and remove the driver's own handlers. The
->> region flags and capabilities of BAR2 then follow the core's normal
->> BAR handling.
->>
->> Fixes: 6abdce51af1a ("hisi_acc_vfio_pci: Restrict access to VF dev BAR2 migration region")
->> Suggested-by: Alex Williamson <alex@shazbot.org>
->> Signed-off-by: Simon Song <xinmengs@nvidia.com>
->> ---
->>  .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    | 126 +++---------------
->>  1 file changed, 20 insertions(+), 106 deletions(-)
->>
->> diff --git a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
->> index c82c59246a3f..dbb500a754c7 100644
->> --- a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
->> +++ b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
->> @@ -1212,7 +1212,7 @@ static int hisi_acc_vf_qm_init(struct hisi_acc_vf_core_device *hisi_acc_vdev)
->>  		 * But unnecessarily exposing the migration BAR region to the Guest
->>  		 * has the potential to prevent/corrupt the Guest migration. Hence,
->>  		 * we restrict access to the migration control space from
->> -		 * Guest(Please see mmap/ioctl/read/write override functions).
->> +		 * Guest (please see hisi_acc_get_bar_len()).
->>  		 *
->>  		 * Please note that it is OK to expose the entire VF BAR if migration
->>  		 * is not supported or required as this cannot affect the ACC PF
->> @@ -1268,122 +1268,33 @@ static struct hisi_qm *hisi_acc_get_pf_qm(struct pci_dev *pdev)
->>  	return !IS_ERR(pf_qm) ? pf_qm : NULL;
->>  }
->>  
->> -static size_t hisi_acc_get_resource_len(struct vfio_pci_core_device *vdev,
->> -					unsigned int index)
->> +static resource_size_t hisi_acc_get_bar_len(struct vfio_pci_core_device *vdev,
->> +					    int bar)
->>  {
->>  	struct hisi_acc_vf_core_device *hisi_acc_vdev =
->> -			hisi_acc_drvdata(vdev->pdev);
->> +		container_of(vdev, struct hisi_acc_vf_core_device, core_device);
->> +	resource_size_t len = pci_resource_len(vdev->pdev, bar);
->>  
->>  	/*
->>  	 * On the old HW_ACC_MIG_VF_CTRL mode device, the ACC VF device
->>  	 * BAR2 region encompasses both functional register space
->>  	 * and migration control register space.
->>  	 * only the functional region should be report to Guest.
->> -	 */
->> -	if (hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
->> -		return (pci_resource_len(vdev->pdev, index) >> 1);
->> -	/*
->> +	 *
->>  	 * On the new HW device, the migration control register
->>  	 * has been moved to the PF device BAR2 region.
->>  	 * The VF device BAR2 is entirely functional register space.
->>  	 */
->> -	return pci_resource_len(vdev->pdev, index);
->> -}
->> -
->> -static int hisi_acc_pci_rw_access_check(struct vfio_device *core_vdev,
->> -					size_t count, loff_t *ppos,
->> -					size_t *new_count)
->> -{
->> -	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
->> -	struct vfio_pci_core_device *vdev =
->> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
->> -
->> -	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
->> -		loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
->> -		resource_size_t end;
->> -
->> -		end = hisi_acc_get_resource_len(vdev, index);
->> -		/* Check if access is for migration control region */
->> -		if (pos >= end)
->> -			return -EINVAL;
->> -
->> -		*new_count = min(count, (size_t)(end - pos));
->> -	}
->> -
->> -	return 0;
->> -}
->> -
->> -static int hisi_acc_vfio_pci_mmap(struct vfio_device *core_vdev,
->> -				  struct vm_area_struct *vma)
->> -{
->> -	struct vfio_pci_core_device *vdev =
->> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
->> -	unsigned int index;
->> -
->> -	index = vma->vm_pgoff >> (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT);
->> -	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
->> -		u64 req_len, pgoff, req_start;
->> -		resource_size_t end;
->> -
->> -		end = hisi_acc_get_resource_len(vdev, index);
->> -		req_len = vma->vm_end - vma->vm_start;
->> -		pgoff = vma->vm_pgoff &
->> -			((1U << (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT)) - 1);
->> -		req_start = pgoff << PAGE_SHIFT;
->> -
->> -		if (req_start + req_len > end)
->> -			return -EINVAL;
->> -	}
->> -
->> -	return vfio_pci_core_mmap(core_vdev, vma);
->> -}
->> -
->> -static ssize_t hisi_acc_vfio_pci_write(struct vfio_device *core_vdev,
->> -				       const char __user *buf, size_t count,
->> -				       loff_t *ppos)
->> -{
->> -	size_t new_count = count;
->> -	int ret;
->> +	if (bar == VFIO_PCI_BAR2_REGION_INDEX &&
->> +	    hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
->> +		return len >> 1;
->>  
->> -	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
->> -	if (ret)
->> -		return ret;
->> -
->> -	return vfio_pci_core_write(core_vdev, buf, new_count, ppos);
->> -}
->> -
->> -static ssize_t hisi_acc_vfio_pci_read(struct vfio_device *core_vdev,
->> -				      char __user *buf, size_t count,
->> -				      loff_t *ppos)
->> -{
->> -	size_t new_count = count;
->> -	int ret;
->> -
->> -	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
->> -	if (ret)
->> -		return ret;
->> -
->> -	return vfio_pci_core_read(core_vdev, buf, new_count, ppos);
->> +	return len;
->>  }
->>  
->> -static int hisi_acc_vfio_ioctl_get_region(struct vfio_device *core_vdev,
->> -					  struct vfio_region_info *info,
->> -					  struct vfio_info_cap *caps)
->> -{
->> -	struct vfio_pci_core_device *vdev =
->> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
->> -
->> -	if (info->index != VFIO_PCI_BAR2_REGION_INDEX)
->> -		return vfio_pci_ioctl_get_region_info(core_vdev, info, caps);
->> -
->> -	info->offset = VFIO_PCI_INDEX_TO_OFFSET(info->index);
->> -
->> -	info->size = hisi_acc_get_resource_len(vdev, info->index);
->> -
->> -	info->flags = VFIO_REGION_INFO_FLAG_READ | VFIO_REGION_INFO_FLAG_WRITE |
->> -		     VFIO_REGION_INFO_FLAG_MMAP;
->> -	return 0;
->> -}
->> +static const struct vfio_pci_device_ops hisi_acc_vfio_pci_dev_ops = {
->> +	.get_bar_len = hisi_acc_get_bar_len,
->> +};
->>  
->>  static int hisi_acc_vf_debug_check(struct seq_file *seq, struct vfio_device *vdev)
->>  {
->> @@ -1578,11 +1489,11 @@ static const struct vfio_device_ops hisi_acc_vfio_pci_migrn_ops = {
->>  	.open_device = hisi_acc_vfio_pci_open_device,
->>  	.close_device = hisi_acc_vfio_pci_close_device,
->>  	.ioctl = vfio_pci_core_ioctl,
->> -	.get_region_info_caps = hisi_acc_vfio_ioctl_get_region,
->> +	.get_region_info_caps = vfio_pci_ioctl_get_region_info,
->>  	.device_feature = vfio_pci_core_ioctl_feature,
->> -	.read = hisi_acc_vfio_pci_read,
->> -	.write = hisi_acc_vfio_pci_write,
->> -	.mmap = hisi_acc_vfio_pci_mmap,
->> +	.read = vfio_pci_core_read,
->> +	.write = vfio_pci_core_write,
->> +	.mmap = vfio_pci_core_mmap,
->>  	.request = vfio_pci_core_request,
->>  	.match = vfio_pci_core_match,
->>  	.match_token_uuid = vfio_pci_core_match_token_uuid,
->> @@ -1694,6 +1605,9 @@ static int hisi_acc_vfio_pci_probe(struct pci_dev *pdev, const struct pci_device
->>  		return PTR_ERR(hisi_acc_vdev);
->>  
->>  	hisi_acc_vdev->drv_mode = drv_mode;
->> +	/* Only the migration ops hide the migration control registers */
->> +	if (ops == &hisi_acc_vfio_pci_migrn_ops)
->> +		hisi_acc_vdev->core_device.pci_ops = &hisi_acc_vfio_pci_dev_ops;
->>  
->>  	dev_set_drvdata(&pdev->dev, hisi_acc_vdev);
->>  	ret = vfio_pci_core_register_device(&hisi_acc_vdev->core_device);
-> 
-> 
-> 
-> .
-> 
+Regards,
+Anup
