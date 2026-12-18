@@ -1,75 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621227;
-	b=tX/3nhUYn+BQFz7ry0ypU8MqEldzSMtZk+yItB5tV2twJX+ziK+9kErfDr3Fr93hxgTH
-	 HxTDiG/F5HDirWd7o/GVyNz5+FCf+M39CAFB/9y59ZvdGAFx2XyeX/n+cPrrOrq+ola8h
-	 ISBdj6ox5OTAZ/Y9QK/WI6mDsXUFYJ//K+eLVNe6TCXEQ9G29Csl2vs7hFfFwWNLMAn+6
-	 vbnise1REBtVmmZwZU5qifJ3Ium6rkIqH49xgrhAVmtPfD234Dh7/NLf2+UiTqrNeI5AA
-	 XgkNwjET/rp0e0noJDu2e09TUTxrLgBXJEytf0g1zRnxa9LCmLReIeMFb/mVjCQl3+w==
+	t=1797621790;
+	b=kjKmy4srslltV+aHjBsnqUPDsAddWp0cNVqwfy9nIUBfgy8D1/J7TxatFUdiV8UwCAcF
+	 1jtMR3WHXwnqhgeyI55bA6jpjwKDNlucgsFM18Nj8W/EqyDO6CZfSOpNdP14n1fKqC+58
+	 J+p+IUGj2RZhdvf0y7duMeIELNBGpPdCUylal8J2j8Oqqc6+83WisgnytBr3mMq1TSBw5
+	 UqGazCIoBE3CzEOE3GzDQl0LNtaJ0MDe1aPYvHa+kozWaqh3gFZGFNKm9p0qN66x93JHT
+	 mRLXtzfFbdf7lsJHfo5+kKz8V/zljlYX0xjYQaaC/QxkfDn5vTM6mAA+XgT+wBqpntA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621790;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=+qbvpmIXQoaekiPRvppyqU/6TYEZ7QepCvZ7nc/gdA8=;
-	b=NXZbxOF4ICd0GZRWhiCJqYqAB5mQaIcWxTEVa7Q5Ab4HH+55KsCIfX80w310laoaMuPF
-	 QYSPOuho8cKbnvdFQ6rnrmPXKM2+unVbM+RDR0ESrxUHR1dZVmRaB7D1/ZS6LDQhp038z
-	 dXUBbJCzKpt+/EsH0xfdsXX+k8Ckhn4Q7RFr3rJ1Prk5l1ceKelU/c3qZ60uHt063hZK9
-	 jdp+XRBC51LvluH0VKaf9eUyijXo5mbix3qb2jqLkNm4yXX42bdXujSZCKb8NYIrVvO5I
-	 T81N1jM8Py4yGkfdUNT9/Ga6NaBxH1I2GTMHxOtpyogKmA09vo3JQwUganzNQLFKVQQ==
+	bh=Bt9cMs+av6X1zUnhRGBFDKX/5Sg2FqB8ai9OWb+yN6s=;
+	b=TVsPDRrbxUv2onDHUU7p30/RzQcaoBWZ36wWJiteOWLzdQwH9JdgvJi4bOOWRMBpqMsw
+	 PbM3bwGM96JijpNUcydBeyHcUJJ2U3YXZHrQblJ4jFRmKNQI/zDFXvRs1NMMNxpNZuCFJ
+	 j4UkkOMZq5za20PhPCgzDUvNfrXwutm9uuo3cGuPUWjAnusvuZ56iRDkf6wop9vNwPP8Z
+	 FNiR/4f5DDTPc7GIhQUTrb5CF4b6B7v1gTD2YAGFtE333cbps7Auk3OYErxV/AYtNGNFR
+	 +oOU1AZjLf6rVPJ2fv+n6s/tibiX+YH6z4IFYaARj/hjeZn+UhftJA9BJ+IBxxyTIZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jNvbgmyb;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WEQSUmVE;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA29C606A32D
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 19:13:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA29C606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C308C606B259
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 19:23:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C308C606B259
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jNvbgmyb
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WEQSUmVE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797621225;
+	s=mimecast20190719; t=1797621788;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=+qbvpmIXQoaekiPRvppyqU/6TYEZ7QepCvZ7nc/gdA8=;
-	b=jNvbgmybioc4Kn3JnfQEyQ/m1eyO005Q/rtF1aF5zm/MxvuChSBHa+Py5HNp3dW/cYrPYM
-	Bm6FKMy42DFMFr6IcHacFupWoxv+lLpnlX6IfaCLTN5f3eYkx85DOpWZRDGcVKhJ72yqHm
-	4Oa88i9vfrNtiiQll12clqDDeHv7/3o=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+	bh=Bt9cMs+av6X1zUnhRGBFDKX/5Sg2FqB8ai9OWb+yN6s=;
+	b=WEQSUmVEp/efCGVeMD5n4j2478d2VczvoFppHoHeqAf85/ms7mGApdiVJqoH8g07Brz1Bl
+	D0G8CjLRLfrilJCi956wn2uWdjJZ8poahcW2E7MJ0J49lnZdfnD67gG2DWggpxeSi7PdUO
+	C0pbuk7q8hiYSrJ2LUMpZNgLcDAvxdo=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-240-a4jK8zcwOS2mvYXwwjHPxg-1; Fri,
- 18 Dec 2026 19:13:39 +0000
-X-MC-Unique: a4jK8zcwOS2mvYXwwjHPxg-1
-X-Mimecast-MFC-AGG-ID: a4jK8zcwOS2mvYXwwjHPxg_1797621218
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-564-1NPbJ8MYMEeisaWxxCllLA-1; Fri,
+ 18 Dec 2026 19:23:06 +0000
+X-MC-Unique: 1NPbJ8MYMEeisaWxxCllLA-1
+X-Mimecast-MFC-AGG-ID: 1NPbJ8MYMEeisaWxxCllLA_1797621785
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 735581800361;
-	Fri, 18 Dec 2026 19:13:38 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 902F11965629;
+	Fri, 18 Dec 2026 19:23:05 +0000 (UTC)
 Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 97C121800257;
-	Fri, 18 Dec 2026 19:13:36 +0000 (UTC)
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5D8251956086;
+	Fri, 18 Dec 2026 19:23:04 +0000 (UTC)
 From: Paolo Bonzini <pbonzini@redhat.com>
-To: Maxim Levitsky <mlevitsk@redhat.com>
-Cc: kvm@vger.kernel.org,
-	x86@kernel.org,
-	Sean Christopherson <seanjc@google.com>
-Subject: Re: [PATCH v6 0/5] KVM: nVMX: fix nested APICv emulation for windows guests
-Date: Fri, 18 Dec 2026 20:13:34 +0100
-Message-ID: <20261218191334.369055-1-pbonzini@redhat.com>
-In-Reply-To: <20261217024854.400060-1-mlevitsk@redhat.com>
-References: <20261217024854.400060-1-mlevitsk@redhat.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvm@vger.kernel.org
+Subject: Re: [PATCH v3 5/6] KVM: x86: register asynchronous page fault waits with interrupts disabled
+Date: Fri, 18 Dec 2026 20:23:02 +0100
+Message-ID: <20261218192302.379167-1-pbonzini@redhat.com>
+In-Reply-To: <sashiko-outbox-278453@kernel.org>
+References: <20261218183818.345789-1-pbonzini@redhat.com> <20261218183818.345789-6-pbonzini@redhat.com> <sashiko-outbox-278453@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -80,36 +78,56 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-On Wed, 16 Dec 2026 21:48:49 -0500, Maxim Levitsky wrote:
-> V6: plug the corner case regarding the VM exit, right after setting nested state.
-
-The only major issue reported is this:
-
-[Severity: Medium]
-Can returning -EBUSY on KVM_REQ_GET_NESTED_STATE_PAGES livelock vcpu_run()
-for a restored L2 vCPU in Wait-for-SIPI state?
-
-> If vmx_set_nested_state() queues KVM_REQ_GET_NESTED_STATE_PAGES while the
-> L2 vCPU has mp_state == KVM_MP_STATE_INIT_RECEIVED and
-> vmcs12->posted_intr_nv is pending in LAPIC IRR, vcpu_run() calls
-> vcpu_block() instead of vcpu_enter_guest().  In vcpu_block(),
-> kvm_arch_vcpu_runnable() sees the pending interrupt (vmx_interrupt_blocked()
-> returns false in guest mode when nested_exit_on_intr() is true), skips
-> blocking, and calls kvm_check_nested_events().
+On Fri, 18 Dec 2026 18:52:37 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] KVM: SVM: deferred apf_reason.flags reset panics on
+>   trace_kvm_exit() faults
+> - [Low] KVM: x86: unconditional stack zero-init of host_apf_node in
+>   vcpu_enter_guest()
+> --
 >
-> Because vmx_check_nested_events() returns -EBUSY without clearing IRR,
-> vcpu_block() ignores -EBUSY, leaves mp_state as KVM_MP_STATE_INIT_RECEIVED,
-> and returns 1.  vcpu_run() then loops back into vcpu_block() indefinitely
-> without ever reaching vcpu_enter_guest(), which is the only place
-> KVM_REQ_GET_NESTED_STATE_PAGES is serviced.
+> commit 1c8dabef697a6e74b4aeb9d47e8b698fbec3116c
+> Author: Paolo Bonzini <pbonzini@redhat.com>
+>
+> KVM: x86: register asynchronous page fault waits with interrupts disabled
+>
+> This commit moves host asynchronous page fault detection and waiter queuing
+> into the IRQ-disabled exit path (handle_exit_irqoff) via a new
+> EXIT_FASTPATH_APF fastpath, and removes vcpu->arch.apf.host_apf_flags.
+>
+> Link: https://patch.msgid.link/auqAsEk9o6buPNiR@google.com
+>
+> [ ... ]
+>
+>> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+>> index cfb529a76d1f0..f4d3e5f2a4884 100644
+>> --- a/arch/x86/kvm/svm/svm.c
+>> +++ b/arch/x86/kvm/svm/svm.c
+>
+> [ ... ]
+>
+>> @@ -4752,11 +4751,6 @@ static __no_kcsan fastpath_t svm_vcpu_run(struct kvm_vcpu *vcpu, u64 run_flags)
+>>  	 */
+>>  	sync_cr8_to_lapic(vcpu);
+>>  
+>> -	/* if exit due to PF check for async PF */
+>> -	if (svm->vmcb->control.exit_code == SVM_EXIT_EXCP_BASE + PF_VECTOR)
+>> -		vcpu->arch.apf.host_apf_flags =
+>> -			kvm_read_and_reset_apf_flags();
+>> -
+>>  	kvm_clear_available_registers(vcpu, SVM_REGS_LAZY_LOAD_SET);
+>>  
+>>  	trace_kvm_exit(vcpu, KVM_ISA_SVM);
+>
+> [Severity: High]
+> Can deferring kvm_read_and_reset_apf_flags() past trace_kvm_exit() panic an
+> L1 SVM host?
 
-I think this is generally speaking a preexisting issue with Wait-for-SIPI
-in that NMIs, SMIs, etc. are not blocked and cause the vCPU to spin in
-vcpu_block().  That does not even need nesting.
-
-I will post a v7 that fixes the small bisection issue (for inclusion in -rc2).
+For better or worse, this has always been true for VMX, which does the
+reset in handle_exception_irqoff(), called from vt_handle_exit_irqoff().
 
 Paolo
 
