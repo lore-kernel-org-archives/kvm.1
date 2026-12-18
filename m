@@ -1,68 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602705;
-	b=AKhoS2Q/lIq+1PeSA8jclLsYx0hDt8kYEIsUAR4IGQ9CqDJ6hlJfAXy5yMZYHJN7LtdW
-	 9fLbzqu1TUz62UBjU6GFBuj9NFRuVDsRzKxY2xJ7QoD23ZRbUbbmlAZB2DIdPHBDwkIO2
-	 43kokHoh8hXwFF7oa2IOfcRn/RVwSmcTa9OEvxvM8dYxRgo8ShDEUDuL5uJFOTSD2yuCc
-	 VzipCvVfE0dF6jJlZ6mlzDoe4KHF5ycNgr/cCldeNxw6mgfRzI0cCmmS41NnDjvIqw0LJ
-	 RoaZ4uMbDabZwwmo1wpFvbzJH4qg5/OlStDkYQhiCUTsepJUI4bOqAkor5et3ocJfFg==
+	t=1797602738;
+	b=j+wLttF47yx+1CXmW39zFH3yyD4VDGKcI79B6dB359mvOEmX5lkPoKvm+jOOrNPsLKhT
+	 r7Flc6VqF2VIZarpABXVvxiGxv1w/KkxLOpIrWAp1jzWIAR60+yDB7BRo6620GWrlukg5
+	 T6nBB1Dcuh0r3sw7MPJqMRRdQ6tubZiTySAzoab/cXxlH3oexokqSLg3kl8xWJwAS0rL4
+	 egCu8g4hDxrM5HR2FpIyDNPMBIMXP/Qq3gvRuhwwXyMLj3d/XkDheOtXeYKtclvfvv0Ac
+	 SuKkXLFa/uat3JJahes60IKH9yTaVYfO9kWVYiTzSn8NRleBXFJpvoVcteN1WS5sMEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602705;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/Ad126rKwAQzyuJw+Y1lGwJkJySMSjBSvEEdFG1fU1Y=;
-	b=xhgp6AE2bzijBPiwlXThtMgwxisx0nP04MNdi3ttPLjwglPPDy+ukeDt8DiEtQvF0jlt
-	 mbfeM2eTXa3+qvdrFdVSYsj/Vs//9AQoylBrg4SDbqtcYP5yFlYwY5schaAGQWTO2+uI2
-	 sYo8WqSoEM2MlZcRxz+cARI6dBy9Ze49LkXizetpdeQs2EJqbRdNgnX+TCgDIp6OCeFN/
-	 Tko/+DNAttXF1+nSuQBHNz6MI+sXh7mPZUkFzxKMdjpVpCZeohVfyW4X2bDpvt9jIyqTN
-	 fijpL3TALzMsTrP0MHYSxtIoG0gOkwPLiKIl7VL3ll0OJ4tnGyRH/zLp47Q9jmJWMVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602738;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Subject:From:To:
+	 Cc:Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=sKILHskUcf0wBnvy5vaK1ekBLmjxcyq0xIz0bw2xdZ4=;
+	b=17KEHBNVsUBA6TPA3vmLW6i/x3LjX2M3Bq6+U6/ImVkpUJcKM5Eeu964wYaCfDBmk8iL
+	 QEKCG29ajDroIJaSXeOaQ6wT6+IGFmcWGyJJTxRzsSTeiL/cscewqFMkjY0KdvXHBq0QT
+	 pR0USUGskVlnjCVx5PdHvldDzpq8bhfem/nyF6NG5LAbH537Ri8/83yS+8BtdWIl401kL
+	 fBH3rAmaYzYUBSIk9pj9t41OgVumzTe5MlkvM2B+LlW/WUiMtoxFZR8828D6rGYMeoM3d
+	 TdRCdp4rUM4YnrpcyCsZDnM7LxGQ2Ut55X5ecVYHrnqjaRZMKPAzCkbUo19tgffA+7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="tW/ZsLNK";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76A5F606A688;
-	Fri, 18 Dec 2026 14:05:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A5F606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tW/ZsLNK
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 823A51476;
-	Fri, 18 Dec 2026 06:04:59 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4DF953F632;
-	Fri, 18 Dec 2026 06:04:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797602702; bh=FYUOtxE57CruB1KGuB2DAhVroXrf9dITqsk68B208IU=;
-	h=From:To:Cc:Subject:Date:From;
-	b=tW/ZsLNKX3M8s3IsaJcSEqqMTYwB09ps9HlRIUlqgj1g+fm9g8EUr6+mNFkICAnN4
-	 JRitC0nn2PlCbD9L3SGbQ+Oj4OiFL17T7otuFqOQAD1VZarELCXLAxqWy85+Edl/wx
-	 pXN3VyiOOaAbzmn5x5XfmBdWYzXF6qIf1+sGXMB0=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] KVM: selftests: arm64: Test pre-fault -EINTR and 32-bit EL1 SEA before first run
-Date: Fri, 18 Dec 2026 14:04:34 +0000
-Message-Id: <20261218140434.2101122-1-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.154
+Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C15606A6A2;
+	Fri, 18 Dec 2026 14:05:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09C15606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.235])
+	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jrTt03GxhzsTxm;
+	Fri, 18 Dec 2026 22:04:24 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.157])
+	by mail.maildlp.com (Postfix) with ESMTP id 2759840562;
+	Fri, 18 Dec 2026 22:05:33 +0800 (CST)
+Received: from [10.204.63.22] (unknown [10.204.63.22])
+	by dep2_app1 (Coremail) with UTF8SMTPA id nRC2B0DmlOCYPSVruSsbAA--.22175S2;
+	Fri, 18 Dec 2026 15:05:32 +0100 (CET)
+Message-ID: <4a90aeaab09ff623384a55d81d9f156d9f9b25e2.camel@huaweicloud.com>
+Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
+ support
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+To: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org,
+  kvm@vger.kernel.org, linux-doc@vger.kernel.org, jgg@ziepe.ca, 
+ david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+ rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, 
+ drdeeglaze@gmail.com, James.Bottomley@HansenPartnership.com, aik@amd.com, 
+ jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+ jic23@kernel.org,  alistair.francis@wdc.com, ankita@nvidia.com,
+ suzuki.poulose@arm.com,  kas@kernel.org, rick.p.edgecombe@intel.com,
+ elena.reshetova@intel.com,  dave.hansen@linux.intel.com,
+ sathyanarayanan.kuppuswamy@linux.intel.com,  peter.fang@intel.com,
+ jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+ aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+ sergii.dmytruk@3mdeb.com, linux-integrity@vger.kernel.org, GONG Ruiqi
+ <gongruiqi1@huawei.com>
+Date: Fri, 18 Dec 2026 15:05:09 +0100
+In-Reply-To: <20261113160838.2512652-1-jiri@resnulli.us>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1 
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,268 +74,380 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:nRC2B0DmlOCYPSVruSsbAA--.22175S2
+X-Coremail-Antispam: 1UD129KBjvAXoW3ZFy7tw4UZFW5GF48ZF4kCrg_yoW8WF48uo
+	Z7Aw43u3929r17Ar4DCF1DAF15XFWDCFs7Jw4jqrn8Ga4aqFy5tayUXw1rZw12kF45KrWk
+	Ja48Jw4UGws7Xas5n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUY27kC6x804xWl14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK
+	8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4
+	AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF
+	7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv6xkF7I
+	0E14v26r4j6r4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
+	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
+	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
+	14v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8
+	Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07
+	j6a0PUUUUU=
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQARDWskqn1V-AAAss
 
-Extend nv_pre_fault_memory_test with two cases before the first KVM_RUN:
+On Fri, 2026-11-13 at 17:08 +0100, Jiri Pirko wrote:
+> From: Jiri Pirko <jiri@nvidia.com>
+>=20
+> Linux has several attestation interfaces, each tied to one technology.
+> Extending a measurement takes device-specific flows for TPM, CCA, TDX
+> and SEV, none of them discoverable, and requesting a signed quote takes
+> another set, SPDM included. A new root of trust has no logical home
+> short of squeezing it into tsm_report and tsm_mr: tsm_report covers
+> reports alone, the MRs went to tsm_mr, and SPDM fits neither.
 
-- KVM_PRE_FAULT_MEMORY with a pending SIGALRM (including before SVE
-  finalisation), checking that -EINTR leaves range.gpa and range.size
-  unchanged and the vCPU usable afterwards.
-- KVM_SET_VCPU_EVENTS injecting an SEA on a 32-bit EL1 vCPU, checking
-  that the AArch32 data abort is committed instead of dropped under VHE
-  or nVHE, and that all-zero events remain a no-op on a separate vCPU.
++ linux-integrity, Ruiqi
 
-Suggested-by: Fuad Tabba <fuad.tabba@linux.dev>
-Signed-off-by: Jia He <justin.he@arm.com>
----
-Tested on:
-- Neoverse-N2 (VHE, SVE): EL1 -EINTR hit; pre-finalisation SVE -EINTR
-  window missed (skipped).
-- QEMU TCG (VHE and nVHE, AArch32 EL1, SVE): EL1 -EINTR, pre-finalisation
-  SVE -EINTR, and 32-bit SEA all hit and pass.
-Based on kvmarm-fixes-7.4-4.
+My first impression is that, while it is definitely nice to try to
+generalize different mechanisms in one model, this process adds a lot
+of complexity and makes the review more difficult.
 
- .../kvm/arm64/nv_pre_fault_memory_test.c      | 198 +++++++++++++++++-
- 1 file changed, 197 insertions(+), 1 deletion(-)
+I had a look at your full patch set, where you added a lot of logic
+in IMA. It is really hard to separate what is needed from what is not
+strictly necessary, like selecting the RoT in the IMA policy. Also,
+the IMA measurement list, its securityfs interface and the kexec
+carry-over move into the attestation journal, which is a significant
+change for IMA that deserves a separate discussion. For example,
+staging the measurements to user space is not supported with the
+attestation journal, so the measurement list can only grow.
 
-diff --git a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-index 00a669897df7..b8aa625dab8e 100644
---- a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-+++ b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-@@ -6,6 +6,8 @@
-  */
- #include <pthread.h>
- #include <sched.h>
-+#include <signal.h>
-+#include <sys/time.h>
- 
- #include "kvm_syscalls.h"
- #include "kvm_util.h"
-@@ -20,6 +22,14 @@
- #define TEST_MEM_SIZE		SZ_2M
- #define TEST_MEM_GPA		SZ_1G
- 
-+#define PSR_AA32_MODE_MASK	0x0000001f
-+#define PSR_AA32_MODE_SVC	0x00000013
-+#define PSR_AA32_MODE_ABT	0x00000017
-+#define COMPAT_LR_ABT		20
-+#define AA32_DABT_VECT_OFFSET	0x10
-+#define AA32_DABT_RET_OFFSET	8
-+#define DFSR_FSC_EXTABT_NLPAE	0x08
-+
- static void guest_el1_touch_and_done(void)
- {
- 	u64 offset;
-@@ -464,20 +474,206 @@ static void test_pre_first_run_set_events(void)
- 	kvm_vm_free(vm);
- }
- 
-+static void sigalrm_handler(int sig)
-+{
-+}
-+
-+static int pre_fault_with_sigalrm(struct kvm_vcpu *vcpu,
-+				  struct kvm_pre_fault_memory *range,
-+				  unsigned long delay_us, int *err_out)
-+{
-+	struct itimerval it = { .it_value = { .tv_usec = delay_us } };
-+	struct itimerval zero = { };
-+	int ret;
-+
-+	TEST_ASSERT(!setitimer(ITIMER_REAL, &it, NULL), "setitimer failed");
-+	ret = __vcpu_ioctl(vcpu, KVM_PRE_FAULT_MEMORY, range);
-+	*err_out = errno;
-+	TEST_ASSERT(!setitimer(ITIMER_REAL, &zero, NULL), "setitimer failed");
-+	return ret;
-+}
-+
-+static void test_pre_first_run_prefault_eintr(void)
-+{
-+	struct sigaction sa = { .sa_handler = sigalrm_handler };
-+	struct sigaction old_sa;
-+	size_t page_size = getpagesize();
-+	sigset_t sigset, old_mask;
-+	bool got_eintr = false;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	int i, ret, err;
-+
-+	pr_info("Testing pre-first-run KVM_PRE_FAULT_MEMORY with pending signal\n");
-+	sigemptyset(&sa.sa_mask);
-+	TEST_ASSERT(!sigaction(SIGALRM, &sa, &old_sa), "sigaction failed");
-+
-+	sigemptyset(&sigset);
-+	sigaddset(&sigset, SIGALRM);
-+	TEST_ASSERT(!pthread_sigmask(SIG_UNBLOCK, &sigset, &old_mask),
-+		    "pthread_sigmask failed");
-+
-+	for (i = 0; i < 64; i++) {
-+		struct kvm_pre_fault_memory range = {
-+			.gpa = TEST_MEM_GPA,
-+			.size = TEST_MEM_SIZE,
-+		};
-+
-+		vm = setup_test_vm(false, false, guest_el1_touch_and_done, &vcpu);
-+		ret = pre_fault_with_sigalrm(vcpu, &range, 1UL << (i % 12), &err);
-+
-+		if (ret == -1) {
-+			if (err == EAGAIN) {
-+				kvm_vm_free(vm);
-+				continue;
-+			}
-+
-+			TEST_ASSERT(err == EINTR,
-+				    "Expected -EINTR, got ret=%d errno=%d", ret, err);
-+			TEST_ASSERT_EQ(range.gpa, TEST_MEM_GPA);
-+			TEST_ASSERT_EQ(range.size, TEST_MEM_SIZE);
-+			got_eintr = true;
-+
-+			pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
-+			vcpu_run(vcpu);
-+			expect_ucall_done(vcpu);
-+			kvm_vm_free(vm);
-+			break;
-+		}
-+
-+		TEST_ASSERT(!ret, "Expected 0 from KVM_PRE_FAULT_MEMORY, got ret=%d", ret);
-+		TEST_ASSERT(range.size < TEST_MEM_SIZE, "Expected pre-fault progress");
-+		kvm_vm_free(vm);
-+	}
-+
-+	if (!got_eintr)
-+		pr_info("Did not hit EL1 -EINTR window, skipping check\n");
-+
-+	if (kvm_check_cap(KVM_CAP_ARM_SVE)) {
-+		int feature = KVM_ARM_VCPU_SVE;
-+		bool got_sve_eintr = false;
-+
-+		pr_info("Testing pre-first-run KVM_PRE_FAULT_MEMORY -EINTR before SVE finalisation\n");
-+		vm = setup_test_vm(false, true, guest_el1_touch_and_done, &vcpu);
-+
-+		/* Unfinalised SVE returns -EPERM, so -EINTR proves early signal check. */
-+		for (i = 0; i < 512; i++) {
-+			struct kvm_pre_fault_memory range = {
-+				.gpa = TEST_MEM_GPA,
-+				.size = page_size,
-+			};
-+
-+			ret = pre_fault_with_sigalrm(vcpu, &range, 1UL << (i % 12), &err);
-+			TEST_ASSERT(ret == -1 && (err == EINTR || err == EPERM),
-+				    "Expected -EINTR or -EPERM, got ret=%d errno=%d",
-+				    ret, err);
-+			TEST_ASSERT_EQ(range.gpa, TEST_MEM_GPA);
-+			TEST_ASSERT_EQ(range.size, page_size);
-+			if (err == EINTR) {
-+				got_sve_eintr = true;
-+				break;
-+			}
-+		}
-+
-+		if (!got_sve_eintr)
-+			pr_info("Did not hit SVE -EINTR window, skipping check\n");
-+
-+		vcpu_ioctl(vcpu, KVM_ARM_VCPU_FINALIZE, &feature);
-+		pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
-+		vcpu_run(vcpu);
-+		expect_ucall_done(vcpu);
-+		kvm_vm_free(vm);
-+	}
-+
-+	TEST_ASSERT(!pthread_sigmask(SIG_SETMASK, &old_mask, NULL), "pthread_sigmask failed");
-+	TEST_ASSERT(!sigaction(SIGALRM, &old_sa, NULL), "sigaction failed");
-+}
-+
-+static struct kvm_vm *setup_32bit_vcpu(struct kvm_vcpu **vcpu_out)
-+{
-+	struct kvm_vcpu_init init;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	vm = vm_create_barebones();
-+	vm_ioctl(vm, KVM_ARM_PREFERRED_TARGET, &init);
-+	init.features[0] |= BIT(KVM_ARM_VCPU_EL1_32BIT);
-+
-+	vcpu = __vm_vcpu_add(vm, 0);
-+	vcpu_ioctl(vcpu, KVM_ARM_VCPU_INIT, &init);
-+
-+	*vcpu_out = vcpu;
-+	return vm;
-+}
-+
-+static void test_pre_first_run_set_events_32bit(void)
-+{
-+	const u64 orig_pc = 0x1000;
-+	const u64 vbar = 0x2000;
-+	struct kvm_vcpu_events events = { };
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	pr_info("Testing pre-first-run KVM_SET_VCPU_EVENTS on 32-bit EL1 vCPU\n");
-+
-+	vm = setup_32bit_vcpu(&vcpu);
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pc), orig_pc);
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_VBAR_EL1), vbar);
-+
-+	events.exception.ext_dabt_pending = 1;
-+	vcpu_ioctl(vcpu, KVM_SET_VCPU_EVENTS, &events);
-+
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate)) & PSR_AA32_MODE_MASK,
-+		       PSR_AA32_MODE_ABT);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)),
-+		       vbar + AA32_DABT_VECT_OFFSET);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.regs[COMPAT_LR_ABT])),
-+		       orig_pc + AA32_DABT_RET_OFFSET);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(spsr[KVM_SPSR_ABT])) & PSR_AA32_MODE_MASK,
-+		       PSR_AA32_MODE_SVC);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ESR_EL1)),
-+		       DFSR_FSC_EXTABT_NLPAE);
-+
-+	kvm_vm_free(vm);
-+
-+	/* Separate vCPU: all-zero events leave state intact and STD_BMAP writable. */
-+	vm = setup_32bit_vcpu(&vcpu);
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pc), orig_pc);
-+
-+	memset(&events, 0, sizeof(events));
-+	vcpu_ioctl(vcpu, KVM_SET_VCPU_EVENTS, &events);
-+
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate)) & PSR_AA32_MODE_MASK,
-+		       PSR_AA32_MODE_SVC);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)), orig_pc);
-+	TEST_ASSERT(vcpu_get_reg(vcpu, KVM_REG_ARM_STD_BMAP) != 0,
-+		    "Expected non-zero KVM_REG_ARM_STD_BMAP");
-+	vcpu_set_reg(vcpu, KVM_REG_ARM_STD_BMAP, 0);
-+
-+	kvm_vm_free(vm);
-+}
-+
- int main(void)
- {
- 	bool has_prefault = kvm_check_cap(KVM_CAP_PRE_FAULT_MEMORY);
-+	bool has_el1_32bit = kvm_check_cap(KVM_CAP_ARM_EL1_32BIT);
- 	bool has_el2 = test_supports_el2();
- 
--	TEST_REQUIRE(has_prefault || has_el2);
-+	TEST_REQUIRE(has_prefault || has_el1_32bit || has_el2);
- 
- 	if (has_prefault) {
- 		test_pre_first_run_el1();
-+		test_pre_first_run_prefault_eintr();
- 		test_thread_handoff(false);
- 	} else {
- 		pr_info("KVM_CAP_PRE_FAULT_MEMORY not supported, skipping pre-fault tests\n");
- 	}
- 
-+	if (has_el1_32bit)
-+		test_pre_first_run_set_events_32bit();
-+	else
-+		pr_info("AArch32 EL1 not supported, skipping 32-bit SEA test\n");
-+
- 	if (!has_el2) {
- 		pr_info("EL2 not supported, skipping nested tests\n");
- 		return 0;
+I also understand your final goal of allowing users to get the
+evidence for attestation without having them understand the details
+of each RoT. However, I'm not convinced that all that code needs to be
+in the kernel.
 
-base-commit: 7cf596e390fba9539a7473e2e2caaf35a1c1cfcc
--- 
-2.34.1
+First, a RoT needs to be registered very early, before IMA starts or
+in general before the first measurement arrives. Requiring the core
+to be built-in is not enough: the providers must be guaranteed to be
+registered before IMA initializes too (tdx-guest can still be a
+module). Currently, if the selected RoT is not registered yet, IMA
+initialization fails.
+
+I agree with the general idea that the RoT selection should be outside
+IMA, but the framework should be really minimal: it should encompass
+only the real RoTs, allow enumerating the PCRs and their banks, and
+offer the PCR read/extend primitives. For now, it is fine that IMA
+uses all the available RoTs without any selection, with the PCR
+mapped to each RoT's register (like the UEFI CC PCR to MR mapping,
+e.g. PCR 10 to RTMR2 on TDX). The ability of IMA to use all of them
+indistinctly should be the precondition to move on to the rest.
+
+IMA also requires PCR extends to stay fully synchronous and lean.
+They must never be queued (that would violate the measure before load
+paradigm), and nothing heavy should run in the measurement path: in
+your series, every measurement allocates and copies an event per
+subscriber while holding ima_extend_list_mutex.
+
+Unmapped TPM algorithms (those without an enum hash_algo) must be
+handled as well: currently, the core accepts only enum hash_algo
+values, so such banks cannot be described.
+
+The next step is the unified log. I understand the need to coordinate
+PCR extends on shared PCRs, so that the log can be verified. But
+coordination requires everyone to use the same interface, agree on the
+log format, etc. That removes a lot of the current flexibility, and
+every attestation solution probably already has its own mechanism to
+achieve the same goal.
+
+At first, I would aim instead at the much easier goal of maintaining
+an ordered list of the RoT/PCR #/digests extended. A way to do that
+without any change in user space could be to monitor PCR extends
+through /dev/tpm and record the arguments in a linked list (just a
+hint, we can discuss the method). This is feasible since the digests
+of TPM2_PCR_Extend cannot be encrypted, and TPM2_PCR_Event returns the
+per-bank digests in the response. For the other RoTs, PCR extends can
+be intercepted in a similar way, at their native interface.
+
+Each application can then still maintain its own event log, and a
+user space collector gathers the logs from the various sources and
+presents them in the right order to the requestor.
+
+I think only maintaining the ordered list of RoT/PCR #/digests extended
+should be in the kernel (along with an option to stage it to user
+space, like IMA does now), and the rest should be moved to user space.
+
+Thanks
+
+Roberto
+
+> This series adds a common attestation subsystem. Its goal is to support
+> platform, TEE and device roots of trust through one model, including
+> TPM2, TDX, SEV-SNP, Arm CCA, FIRME, Caliptra and PCI/TSM-backed
+> devices, so that a program extends a register or asks for evidence
+> without knowing the hardware behind it. This first series implements
+> the common subsystem and a TDX provider. The native TDX interfaces,
+> /dev/tdx_guest, tsm_report and tsm_mr, stay as they are.
+>=20
+> RFC v1 [1] posted this and CTLV as one patchset. For convenience, v2
+> splits it in two, and this series applies on top of the CTLV series,
+> posted alongside as
+>=20
+>   [PATCH RFC v2 00/15] ctlv: Add a schema-driven TLV uAPI for character d=
+evices
+>=20
+> Each attestation device has a node, /dev/attestation/attestationN,
+> that speaks CTLV: a request is checked against the family's schema and
+> executed at once, rather than assembled through several files. The
+> base family, ctlv-attestation, has what every provider shares, so a
+> tool written against it works with any provider. TDX's family,
+> ctlv-attestation-tdx, inherits it and adds no ops. It fills the base
+> family's extension points: device-get's info with the TD's MRCONFIGID,
+> MROWNER and MROWNERCONFIG, and evidence-vendor-format with the two TDX
+> Quote formats.
+>=20
+> The base family's ops, as ctlvgen --signatures prints them, with the
+> purpose of each:
+>=20
+>   # What the device supports, fixed for its life, and its family's fields=
+.
+>   device-get() ->
+>       { caps: { evidence?: { objects[16]: { id, class, formats[4]?,
+>                                             vendor-formats[4]?, max-lengt=
+h,
+>                                             challenge-lengths[8]?: { leng=
+th?,
+>                                                                      min-=
+length?,
+>                                                                      max-=
+length? } } },
+>                 mr?: { flags } }, info: device-info }
+>=20
+>   # Evidence: each object named, written to a blob the caller supplies,
+>   # a signed one made by the call over the challenge.
+>   evidence-get(challenge?, objects[16]: { id, data: out blob }) ->
+>       { results[16]: { format?, vendor-format?, length }, mr-generation? =
+}
+>=20
+>   # Describe every MR, or the one an ID names.
+>   mr-get(id?) -> { items[]: { id, mr-desc } }
+>=20
+>   # One MR's values, a digest per bank, and the MR generation they
+>   # reflect.
+>   mr-read(id) -> { mr-generation, mr-values[hash-algo]: mr-value }
+>=20
+>   # Extend banks of one MR by the caller's digests.
+>   mr-extend(id, mr-values[hash-algo]: mr-value) -> { mr-generation }
+>=20
+> An mr-desc is an MR's name, its banks, what it allows and its register
+> index, and an mr-value one bank's hash algorithm and digest. The
+> userspace ABI gives each op's request, reply, errors and access.
+>=20
+> On TDX, evidence-get returns the Quote over a 64-byte challenge,
+> labelled a legacy or a DICE one, and, where ACPI describes it, the
+> CCEL event log. The MRs are MRTD, which cannot be extended, and RTMR0
+> to RTMR3, all SHA-384. With ctlvctl from the CTLV series and
+> CTLV_SPEC_DIR pointing at Documentation/ctlv/specs, the simulator's
+> output, rewritten for a TD, its lengths left out:
+>=20
+>   # The device and its family chain.
+>   $ ctlvctl list
+>   attestation/attestation0        ctlv/ctlv-attestation/ctlv-attestation-=
+tdx
+>=20
+>   # What it supports.
+>   $ ctlvctl exec attestation/attestation0 device-get
+>   # device-get, 1 fragment, generation 0
+>     device-get caps
+>       device-get caps.evidence
+>         device-get caps.evidence.objects
+>           device-get caps.evidence.objects.id 0
+>           device-get caps.evidence.objects.class signed
+>           device-get caps.evidence.objects.vendor-formats quote
+>           device-get caps.evidence.objects.vendor-formats quote-dice
+>           device-get caps.evidence.objects.max-length 131048
+>           device-get caps.evidence.objects.challenge-lengths
+>             device-get caps.evidence.objects.challenge-lengths.length 64
+>         device-get caps.evidence.objects
+>           device-get caps.evidence.objects.id 1
+>           device-get caps.evidence.objects.class event-log
+>           device-get caps.evidence.objects.formats ccel
+>           device-get caps.evidence.objects.max-length ...
+>       device-get caps.mr
+>         device-get caps.mr.flags extend
+>     device-get info
+>       device-info.mrconfigid hex:0000000000000000000000000000000000000000=
+00000000000000000000000000000000000000000000000000000000
+>       device-info.mrowner hex:0000000000000000000000000000000000000000000=
+00000000000000000000000000000000000000000000000000000
+>       device-info.mrownerconfig hex:0000000000000000000000000000000000000=
+00000000000000000000000000000000000000000000000000000000000
+>=20
+>   # A Quote over a 64-byte nonce, written to quote.bin.
+>   $ nonce=3D$(openssl rand -hex 64)
+>   $ ctlvctl exec attestation/attestation0 evidence-get --json \
+>           '{"challenge":"hex:'"$nonce"'",
+>             "objects":[{"id":0,"data":{"file":"quote.bin"}}]}'
+>   # evidence-get, 1 fragment, generation 0
+>     mr-generation 0
+>     evidence-get results
+>       evidence-get results.vendor-format quote
+>       evidence-get results.length ...
+>=20
+>   # Every MR.
+>   $ ctlvctl exec attestation/attestation0 mr-get
+>   # mr-get, 1 fragment, generation 0
+>     mr-get items
+>       mr-get items.id 0
+>       mr-desc.name mrtd
+>       mr-desc.supported-hash-algorithms HASH_ALGO_SHA384
+>       mr-desc.caps 0
+>     mr-get items
+>       mr-get items.id 1
+>       mr-desc.name rtmr0
+>       mr-desc.supported-hash-algorithms HASH_ALGO_SHA384
+>       mr-desc.register-index 0
+>       mr-desc.caps extend
+>     ...
+>=20
+>   # The value of RTMR0, MR 1.
+>   $ ctlvctl exec attestation/attestation0 mr-read id=3D1
+>   # mr-read, 1 fragment, generation 0
+>     mr-generation 0
+>     mr-values
+>       mr-value.hash-algo HASH_ALGO_SHA384
+>       mr-value.data hex:b57a300eac0c9b8593bafbadee812f8915456913c28010dab=
+20d700446169bdd56e1af87ce94d66c8fd2d456b3e42826
+>=20
+>   # Extend RTMR3, MR 4, by a file's SHA-384 digest.
+>   $ digest=3D$(sha384sum app.img | cut -d' ' -f1)
+>   $ ctlvctl exec attestation/attestation0 mr-extend --json \
+>           '{"id":4,"mr-values":[{"hash-algo":"HASH_ALGO_SHA384",
+>                                  "data":"hex:'"$digest"'"}]}'
+>   # mr-extend, 1 fragment, generation 0
+>     mr-generation 1
+>=20
+> This series is the first part. The branch [2] has the whole work,
+> building on it: CTLV's events, the MR journal with IMA as its first
+> user, memfd and dma-buf evidence blobs, an mr-extend that hashes the
+> caller's data, evidence acceptance and device security, a simulation
+> provider, KUnit tests and selftests.
+>=20
+> The series adds 3480 lines:
+>=20
+>   attestation core, C               1340
+>   generated files                    770
+>   TDX provider, C                    470
+>   docs                               462
+>   family specifications              206
+>   ABI snapshots                      170
+>   registry, build                     62
+>=20
+> Changes since RFC v1, each patch listing its own:
+>=20
+> - Each evidence object has an ID, a class, signed or event-log, and
+>   the formats it may have: from evidence-format for a layout a
+>   standard defines, from evidence-vendor-format, whose values the
+>   device's family gives, for a vendor's. A signed object lists the
+>   challenge lengths it takes.
+> - evidence-get names objects by ID, may omit the challenge, and takes
+>   output blobs of any length, failing with the length one needs.
+> - TDX labels each Quote, returns the CCEL log, and leaves the
+>   TDREPORT to /dev/tdx_guest.
+> - The MR journal and its notifications are left out, until IMA uses
+>   the subsystem.
+> - mr-extend may extend some of an MR's banks, and every MR can be
+>   read.
+> - mr-get, a query, describes every MR or the one its optional id
+>   names, and mr-dump is gone.
+> - Attestation has its own class and /dev/attestation/ nodes, and the
+>   TDX provider is part of tdx-guest instead of a module of its own.
+> - The specs are written as op trees and records, with a comment on
+>   every item, and a userspace ABI document describes the family.
+>=20
+> The patches:
+>=20
+>   1      the base family's specification and generated files
+>   2      the userspace ABI
+>   3-5    the provider and instance core, the MRs, and the CTLV ops
+>   6      how to write a provider
+>   7      tdx-guest's native attestation service, for the provider
+>   8-9    the TDX family's specification and implementation
+>=20
+> Note to reviewers: the uAPI, in 1 and 2, and the provider API, in 3
+> and 6, matter most at this stage.
+>=20
+> [1] https://lore.kernel.org/all/20261015145053.3664509-1-jiri@resnulli.us=
+/
+> [2] https://github.com/jpirko/linux_mlxsw/commits/wip_attestation_all_2
+>=20
+> Jiri Pirko (9):
+>   attestation: Add the base family specification and generated files
+>   Documentation: attestation: Add userspace ABI
+>   attestation: Prepare provider and instance core
+>   attestation: Prepare measurement registers
+>   attestation: Add CTLV operation handling
+>   Documentation: attestation: Describe how to write a provider
+>   tdx-guest: Expose the native attestation service API
+>   attestation: Add the TDX family specification and generated files
+>   attestation: Add the TDX family implementation
+>=20
+>  .../ctlv/abi/ctlv-attestation-tdx.yaml        |  21 +
+>  Documentation/ctlv/abi/ctlv-attestation.yaml  | 147 +++++
+>  Documentation/ctlv/abi/families.registry.yaml |   2 +
+>  Documentation/ctlv/families.yaml              |   2 +
+>  Documentation/ctlv/generated-files.yaml       |  14 +
+>  .../ctlv/specs/ctlv-attestation-tdx.yaml      |  25 +
+>  .../ctlv/specs/ctlv-attestation.yaml          | 181 +++++++
+>  Documentation/driver-api/attestation.rst      |  99 ++++
+>  Documentation/driver-api/index.rst            |   1 +
+>  .../userspace-api/attestation-tdx.rst         |  59 +++
+>  Documentation/userspace-api/attestation.rst   | 294 ++++++++++
+>  Documentation/userspace-api/index.rst         |   1 +
+>  Documentation/virt/coco/tdx-guest.rst         |   8 +
+>  MAINTAINERS                                   |  13 +
+>  drivers/Kconfig                               |   2 +
+>  drivers/Makefile                              |   1 +
+>  drivers/attestation/Kconfig                   |  16 +
+>  drivers/attestation/Makefile                  |   5 +
+>  drivers/attestation/core/core.c               | 500 ++++++++++++++++++
+>  drivers/attestation/core/ctlv.c               | 499 +++++++++++++++++
+>  drivers/attestation/core/internal.h           |  34 ++
+>  drivers/attestation/core/mr.c                 |  64 +++
+>  .../generated/ctlv_attestation_gen.c          | 179 +++++++
+>  .../generated/ctlv_attestation_gen.h          | 204 +++++++
+>  drivers/virt/coco/tdx-guest/Kconfig           |   4 +-
+>  drivers/virt/coco/tdx-guest/Makefile          |   6 +
+>  drivers/virt/coco/tdx-guest/attestation.c     | 313 +++++++++++
+>  .../coco/tdx-guest/ctlv_attestation_tdx_gen.c |  65 +++
+>  .../coco/tdx-guest/ctlv_attestation_tdx_gen.h |  44 ++
+>  drivers/virt/coco/tdx-guest/internal.h        |  48 ++
+>  .../coco/tdx-guest/{tdx-guest.c =3D> main.c}    | 137 ++++-
+>  include/linux/attestation.h                   | 243 +++++++++
+>  include/uapi/ctlv/ctlv_attestation_gen.h      | 234 ++++++++
+>  include/uapi/ctlv/ctlv_attestation_tdx_gen.h  |  42 ++
+>  include/uapi/ctlv/ctlv_families_gen.h         |   2 +
+>  35 files changed, 3480 insertions(+), 29 deletions(-)
+>  create mode 100644 Documentation/ctlv/abi/ctlv-attestation-tdx.yaml
+>  create mode 100644 Documentation/ctlv/abi/ctlv-attestation.yaml
+>  create mode 100644 Documentation/ctlv/specs/ctlv-attestation-tdx.yaml
+>  create mode 100644 Documentation/ctlv/specs/ctlv-attestation.yaml
+>  create mode 100644 Documentation/driver-api/attestation.rst
+>  create mode 100644 Documentation/userspace-api/attestation-tdx.rst
+>  create mode 100644 Documentation/userspace-api/attestation.rst
+>  create mode 100644 drivers/attestation/Kconfig
+>  create mode 100644 drivers/attestation/Makefile
+>  create mode 100644 drivers/attestation/core/core.c
+>  create mode 100644 drivers/attestation/core/ctlv.c
+>  create mode 100644 drivers/attestation/core/internal.h
+>  create mode 100644 drivers/attestation/core/mr.c
+>  create mode 100644 drivers/attestation/generated/ctlv_attestation_gen.c
+>  create mode 100644 drivers/attestation/generated/ctlv_attestation_gen.h
+>  create mode 100644 drivers/virt/coco/tdx-guest/attestation.c
+>  create mode 100644 drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.=
+c
+>  create mode 100644 drivers/virt/coco/tdx-guest/ctlv_attestation_tdx_gen.=
+h
+>  create mode 100644 drivers/virt/coco/tdx-guest/internal.h
+>  rename drivers/virt/coco/tdx-guest/{tdx-guest.c =3D> main.c} (79%)
+>  create mode 100644 include/linux/attestation.h
+>  create mode 100644 include/uapi/ctlv/ctlv_attestation_gen.h
+>  create mode 100644 include/uapi/ctlv/ctlv_attestation_tdx_gen.h
+>=20
 
