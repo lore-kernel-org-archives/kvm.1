@@ -1,82 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617364;
-	b=TAGaGcpUEifjdD+wN1IA7aXIB4ErwPvdoUaYPFeJ7qe9YVOaAKbpOLE1oRc1RyZhtXx7
-	 +Cx4WrFTdPm5nGC3shbQ3YbeX5TDrufJUo9qEfYUux8DVuJQeMxZLahVTbIfvvAnyiPC0
-	 PMdwij8KNl0pbKvGj9W+R4wrgZb9xfumzI2nhAbUQswCyUvYdNoriB1T4zoAVM4QgbIry
-	 3ydb397L52d5/fDiMa6s3PkQK7ZKcHTR6lNlG1NOiapm5DephpYoni7regqrKr/C/0Ikw
-	 EoLG+OsHtQZklGBv8FWkUoGOUW6AFZ0Z73mTDyfTTi0fcTTjzBQFVxMGwdOaisRbO/A==
+	t=1797617422;
+	b=AdPz9z11k5jjf+bA/1KXqvDavOxglbnG74iLV7J7wt61QesEUW2zSK+ZATGfw6nDsWb4
+	 M88wb8cHM7k/slhKgZQPW3v5B7WIyRJikCKLP0D0BLAtk02VphkMLzcFJYDjRsmdOP44D
+	 TDiX20qkU0jfEbwzRUiXr571QzdwmdVdRdjrhD8BT9aVJm0SWuVSPrnd1T1qnhNG2dAwR
+	 oDCs6f/yDkGjh00cwwtufeGbPM+cBxV4C+BVcXphf1WCVyY8VXrRd4fSlMW0yvBYSUy3j
+	 wIEFq6EDuqR2xgGkzHu/pChnHZDu8Qc7HZsTMfbm2T1fgt99QmrYico/0zAl0mqHBBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617364;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=LA1zekCb38+2GOu1YLSVvMjCwLOk6yGPSo+rRZ7Z6Bo=;
-	b=rrG00lsW9nU3VnD+IiIuGlEiIodYk6ulm8ThjM+uH2MPrie0Ab7uyt8u6G/f7CZ9OCzb
-	 TLyKXtjsNEY1JxRi8j3aBT+fItTJYZoOeH/rBgXSNr+Fbgt7e1NyBX2jeK1VCLZ/NhX7K
-	 f7iRcLH6I6KpnqbpC5BgnmYOLwkMk/IUHiZk7p7I3EsLj6/ykda3awWRNFCf0jbQP2dK7
-	 vqSYufhRJfW0fptSTJ6qyfR5oa3j4HVRK3GvPNGwscjnZE1uR0Glv4pndZrD28VJjp2El
-	 cTTUypbuJwzagmX0NPYpyk5Y6eW6n9CeO00Nm9qmEWMcgWC34iOYshLgPMgomJ8GeyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617422;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=k9ukoLGI1SBaWyox8HcnZD4gsLJisVi1NTZYu41IF9A=;
+	b=PVBHtZlW6I6eoJlp0anQNF7MKGt93zShf1UTotzl4XW6umu+OdcAlpzEdx5thWMq8Zs3
+	 dlbBYGBfx49pV+XbKqFDZnfdhCihAePNY41xL3xZpGq5PhhcLLUJt70ZNXoh4F+iawmx9
+	 CjwGla43SBXN0HWaThSRs3QTz/eO9IGENADSb14IhgYV/evfyIvodsYuThrHFpvrWaiLx
+	 eYlNErFA8ZXbktoJ/tHqenpvH1efAuCUW68wJ2wMfIGFwhoJp0SeKZ8S5LxM7PrvN73Zb
+	 a/9CJ6xqJ2LPVrm6NC850e4V1Q4LHeKco+2ZYq7MZrbD/3COpXkugwEd+Iq5nkRcexA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gqlNAjK+;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dhSmPpUL;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991FC606A32D;
-	Fri, 18 Dec 2026 18:09:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 991FC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F077606A32D;
+	Fri, 18 Dec 2026 18:10:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F077606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gqlNAjK+
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG0778082135;
-	Fri, 18 Dec 2026 18:09:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=LA1zek
-	Cb38+2GOu1YLSVvMjCwLOk6yGPSo+rRZ7Z6Bo=; b=gqlNAjK+oNgIBtE13tlxnf
-	J28yN55zdGGmzm8dGb6G3StfRWyE7ObFR7BFwnPPRiEAWMwVYEKFPrWe2XIoRrgX
-	zt4Kz1CEYmZ/3DmK/cEzryPu52OPJy+xSbgsJd9WR//+3rPlajSGlaoXwmtBhNKR
-	U4DnKL3/zJYMy4EhZEYCGroQ4Kp6tIboscTw/GfG5FQ3XNxk54O+n9xtZ2hgsGuO
-	+c5U1jUIl/vyLaJuWPjxqddxNT56yPwWq8gz2g0QVY6vUFsno26Hjv1fdOSBNVzM
-	lxAmmHouroHB3nEJGu6xNDctSRhXrw/j+TJU8wWpZkZozPEOf9QAOA++/jpJnazg
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyen26rb-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 18:09:03 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG4Mh13284621;
-	Fri, 18 Dec 2026 18:09:02 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmhp95b6u-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 18:09:02 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BII87wa12518042
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 18:08:07 GMT
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7318E58055;
-	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3B17D58061;
-	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
-Received: from [9.61.240.249] (unknown [9.61.240.249])
-	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
-Message-ID: <42686e91-9b9d-4605-b59d-125490578e98@linux.ibm.com>
-Date: Fri, 18 Dec 2026 12:09:01 -0600
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dhSmPpUL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797617422; x=1829153422;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=k9ukoLGI1SBaWyox8HcnZD4gsLJisVi1NTZYu41IF9A=;
+  b=dhSmPpULJcEALRfJ+Iz82vTjwTPr0zrvJIAP253eSTayiTwOrvIhD/sP
+   doIFoNT/b2SrVnp+WIGBwBRRzOwlOcu/wxBesSM70EGeMGoNGLL+7BFe5
+   sb2ml29FfCTh+j6oLe0poQeJiipOw1N91wkuDrZl7VeD6WTGPxMvdAkbo
+   3TOoPijhmUHfos9j/u/MXGXdIZXVNQLx3VSPju/AlIdF6zGcdAZqHDd9E
+   7eI/KnDHvpJ16CquU+JNCHpYcXtAVlT+nJJ6twjbABV718i/ZK5VT8KR3
+   kwAOaalW16IdwmJxvb2J8KuGJkbK7SMZDhbns+U7zrLhrBWwgp5DzVakJ
+   Q==;
+X-CSE-ConnectionGUID: 2RzPaTkSRKK4Q0t5QRXUOg==
+X-CSE-MsgGUID: QZRUxqrQQ32A/QLQiYZ7uw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6676578"
+X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
+   d="scan'208";a="6676578"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 10:10:21 -0800
+X-CSE-ConnectionGUID: kMxY6hPgQAyrQjietM1kng==
+X-CSE-MsgGUID: 9dVtJhu/TI6A0+NCv9hCCw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,113,1794902400"; 
+   d="scan'208";a="18003176"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa008.fm.intel.com with ESMTP; 18 Dec 2026 10:10:14 -0800
+Date: Sat, 19 Dec 2026 01:57:02 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>
+Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
+	"Hansen, Dave" <dave.hansen@intel.com>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+	"robin.murphy@arm.com" <robin.murphy@arm.com>,
+	"baolu.lu@linux.intel.com" <baolu.lu@linux.intel.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
+	"mingo@redhat.com" <mingo@redhat.com>,
+	"kas@kernel.org" <kas@kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"Tian, Kevin" <kevin.tian@intel.com>,
+	"joro@8bytes.org" <joro@8bytes.org>,
+	"will@kernel.org" <will@kernel.org>,
+	"hpa@zytor.com" <hpa@zytor.com>,
+	"tglx@kernel.org" <tglx@kernel.org>,
+	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
+	"jgg@ziepe.ca" <jgg@ziepe.ca>, "x86@kernel.org" <x86@kernel.org>
+Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
+ stack setup
+Message-ID: <ayVz7vTG8lGPJsrp@yilunxu-OptiPlex-7050>
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-4-baolu.lu@linux.intel.com>
+ <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
+ <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
+ <d6f53817380cf149684937097cc8b4d527464031.camel@intel.com>
+ <ayIMB+bbJw+jVQ4a@yilunxu-OptiPlex-7050>
+ <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -86,125 +102,51 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] vhost: properly report invalid HVA in dirty page logging
-Content-Language: en-US
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
-        davem@davemloft.net, kvm@vger.kernel.org,
-        virtualization@lists.linux.dev, netdev@vger.kernel.org,
-        michael.christie@oracle.com, mjrosato@linux.ibm.com
-References: <20261216213207.455768-1-kshk@linux.ibm.com>
- <OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
- <d5d18c61-c07b-4bf1-8e27-91fa9703c406@linux.ibm.com>
- <OS3PR01MB10251378CA8584C9ABB87BCD2E75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-From: Konstantin Shkolnyy <kshk@linux.ibm.com>
-In-Reply-To: <OS3PR01MB10251378CA8584C9ABB87BCD2E75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA3MSBTYWx0ZWRfXyizV1OSGOk6W
- tQAxFKr5+C6QbYJ9aZVqwXUw84uu8b4/tXpgu05HR7BtBKUgqsYqhvS8KzGHw3OAU7/wq6hcNo5
- PV15aKzQV9PP9wbKcWBJ643FETP1v0M=
-X-Proofpoint-GUID: 4EMP86t5vJCutfrjTvbxe5JGwgSGy8_M
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b2576c0 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=20KFwNOVAAAA:8 a=S0uuDp5ZTJSeLfBImG4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: KNLT63rthJL9zF80jvQ-VSvBc9uCULGl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA3MSBTYWx0ZWRfX1dw6BFV5AZ4j
- YV5e6ckw2fsdBsvh6Q6g1LDjR6qozJEf8r+qmJdKA0ifXSjdMSwtmK0xvhm/Z0nHpJFypLeZuHA
- wp8vgdY/D5C5b6KPiMDfeWmVhQyW0zVR+eSHxN4KDDtDmHbpvBxIN8z9qLKOpftLMWQwTO859Ql
- Y6vikxvlv8+He5IUM1EdXcV4LO12y5d2oBHPiWULutMe07KO+jfcm50LweDuy+D2F01CG1xAqtH
- 0LQF7bNrcDYYZ6I2PjoLcgexTJU/+ZWnwJeLYKfOoF8E34l2htJ4d5oZisgjJGC+p63JNrDPF5p
- t8Sepod5wLr4MUF3eUfGU3mUy6/JX41Qh0l6ywNlGdbaBjUx76nSh2AObKslA0hV2Ch/Tdw/O9a
- 3VSnZ/pZ203PMH0f0/RpV2g/172OPuN/ZaSq5v5hVHXpGDOAvrKgpm3rNjAaxN5EDURZTq9pr7/
- jhcsL4KeSKD38wewxYw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180071
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <51b1dbc373ef477cb65b57eec5aac6e458ac593b.camel@intel.com>
 
-On 261218 04:02, Jiaming Fan wrote:
->> On 261217 06:18, Jiaming Fan wrote:
->>> I don't understand what this fix does.
->>>
->>> is it simply fixing a return value that no one is receiving?
->>>
->>> maybe this cannot be a bugfix and carry `Fixes` ?
->>>
->> I agree, this patch is no good. After spending more time with
->> log_write_hva() I have more questions than answers.
->>
->> The function is passed a HVA range as hva and len and its job is to call
->> log_write() for corresponding GPA ranges.
->>
->> The outer loop, at the end of each iteration, increments hva and
->> decrements len by the same amount.
->> Then it does the next iteration on the resulting, now smaller, HVA range
->> - a "tail" of the previous range.
->> This continues until len drops to 0.
->>
->> Inside each iteration, an inner loop walks a list of HVA ranges
->> umem->list and, for each, intersects it with the above (hva, len) range,
->> then translates the intersection to a GPA range and calls log_write() on
->> it. This part I understand.
->>
->> But I don't understand the purpose of the outer loop - why do we need to
->> iterate on an ever-shrinking HVA range?
-> There ?
+On Wed, Dec 16, 2026 at 02:32:53PM +0000, Edgecombe, Rick P wrote:
+> On Wed, 2026-12-16 at 11:56 +0800, Xu Yilun wrote:
+> > > 
+> > > So struct tdx_iommu_mt_param can be broken up into two registers that point
+> > > at
+> > > different page array lists.
+> > 
+> > Compared to "x pages of 4K", does "x pages of order y" have much use
+> > cases?
 > 
-> MST requested that, and v4 added the loop:
+> It was intended to address this tdx_iommu_mt_param, where the length is encoded
+> the page list elements. Basically it can cover the case of passing larger
+> physically contiguous chunks of variable length.
 > 
-> https://lore.kernel.org/all/20190114125357-mutt-send-email-mst@kernel.org/
-> https://lore.kernel.org/all/20190116085442.3836-1-jasowang@redhat.com/
->> Wouldn't the very first iteration already call log_write() for every
->> existing intersection and completely finish the work already?
->>
->> Another question - what, if anything, needs to be done if intersections
->> with umem->list don't completely cover the HVA range passed to the
->> function? Right now it returns -EFAULT only when absolutely no
->> intersections exist, otherwise it just silently processes whatever
->> intersections exist.
->>
->>
+> >  At least the kernel doesn't have helpers of this kind. So I doubt
+> > if we really need to define an ABI like that.
+> > 
+> > TDH.IOMMU.SETUP is the only case that requires 2 pages of order y. As
+> > the starter, can we just use 2 registers, instead of one register pointing
+> > to one container page?  something like:
+> > 
+> > 	rdx:	invalidation queue,		a page of order y
+> > 	r8:	invalidation queue metadata,	a page of order y
+> > 	r9:	other IOMMU metadata,		HPA_LIST_INFO
+> 
+> Hmm, yea that works too. But as a "one struct to meet every use case" thing, it
+> might be worth making it flexible. Or at least mark some bits reserved so we
+> could make it flexible in the future.
 
-OK, according to your links, the initial implementation (v2) of 
-log_write_hva() didn't have the outer loop.
+OK. I think we can extend the HPA_LIST_ENTRY. Define some
+now-reserved0-bits to indicate the page order, so that it is a superset
+of the current order-0 HPA_LIST_ENTRY, and can hold future ord-y pages.
 
-Michael S. Tsirkin commented on it:
-   "But there's one point left here: if len crosses a region boundary,
-   but doesn't all fall within a region, we don't consistently report 
--EFAULT.
+The IOMMU_MT is already heading this way, but it defines the bits as
+"number pages", not page-order:
 
-   So I suspect we need to start by finding a region that contains hva.
-   If there are many of these - move right to the end of the
-   leftmost one and then repeat until we run out of len
-   or fail to find a region and exit with -EFAULT."
+	HPA and size of the 1st contiguous buffer page:
+	Bits 0-11: NUM_PAGES
+	Bits 12-N: HPA
 
-(It sounds like he wants -EFAULT whenever the HVA range passed to 
-log_write_hva() has any area not covered by ranges in umem->list.)
-
-In response, v3 added the outer loop, with a "check and log the case of 
-range overlap" comment. But, it looks like this new v3 (still the 
-current implementation) is identical to v2 in when it returns -EFAULT. 
--EFAULT is still only returned when there is no coverage at all, and v3 
-still forgives partial coverage.
-
-It looks like trying to combine log_write()'s with coverage checking in 
-the same pass results in complicated code.
-
-Maybe it would be easier to do all log_write()'s as a first step 
-(exactly as v2 does), and then follow with coverage checking as a 
-separate step?
-
-But introducing an exhaustive check now might break something...
-A minimal cleanup could be to just return it to v2 - it'd be simpler and 
-produce the same effects faster.
-
+Change the NUM_PAGES fields to PAGE_ORDER (maybe 5 bits are enough),
+make it the generic HPA_LIST_ENTRY definition. Then TDH.IOMMU.SETUP
+could use HPA_LIST_INFO as the argument too.
