@@ -1,49 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797548115;
-	b=S4JnutReXUMGUlw1s5/iPq1gm0cBTHWP19PKdiVOQ6ERVsU1dCBgHbo6uqewMnWBCGpJ
-	 lz996gUoA2EiFq/yamtO2t5q16I1AehlZ+FezyL9xHsONUyxLcqKt1BFQ0pVX3i1kPfav
-	 g0TW2HKJACUSxZKks/QD4bv61oLa41ti7Sdzs4oLVrYM66CBfRFBCNQOVA4D3ksvfUmWq
-	 wh7RCmXa8zeTW3uL2oKa4Fvc8dPfAtPQ45FCF7znVih9Mb09lSjJWr3cggRn3tVFYY9NU
-	 tm9SkZBs4vQ462wrTF4k14qX7EHLJoOI9q+J4L9FoJ42B1KB0BLxI7v9E3brHNDT5qg==
+	t=1797554093;
+	b=Vpl2isjKPQY47ZcmHrNdMS8tvhLavjtWiz7vvh/7Ivl2PvKMlrmqnXCx9+uz1Pn0So7E
+	 hnXTqIzz8KlS2diBQx4PT7/XuOHnTLa1imNZg3IW5sZgkCy89GYTjamSVrfbBPaxbiLmk
+	 M1LZIQ1evmNV3E1TITuU26plRe0m/G1b4lHwQx2o0/Yfnupu1KTwZtgUS5nGV/NybI8Oy
+	 wZK2GU5TNUTmr/zftQpZi3YuW1Qswe10yBPCZLOEBJTzUg1zIjLzctRvi4R5gI9WpsiIh
+	 bX8fp7qg8YV/xpmEYy/Wj7Um8F/UB2eZLmDCqaJfUgugH8uCkwIyzT3yNdZDK/Ib3MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548115;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=++4TmwHw1xPtx64Ol+HvwIbg1aQY+HbZBsXXjk7dYAA=;
-	b=FUF3URAWbPW3obC8gZifhNGDhPmJlDOjtgjWi6Pl0z7D1SDWIfc2jDJjsGxSGHAHc+OH
-	 /MI5l98ER68jYtx1Sw124lAi5BhX6vnAdbHmQXcCUl7TgfRw5e2/v+dg0il92z+4sANNP
-	 GYXWEK3Uht0/FR66tbG1C5IUjAf33rP5rbvtjc845rJaGGh+Yy7+awyb7NiL/iCl5m3Y4
-	 k7foCnu5s2Yc5GGUniiNIGQIK7FDfwYUxQds4VDBVfARnWchgNhTV1tIKKn5CL95vTn6K
-	 HNEMDNy9kRx8EE8Ee3STwSDk1CIpS7OqV0OzsBCCkAvPgp6J8/73l6h3XD7WvjY2f/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797554093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=O1HSo4kz374vftAjO3AVLyYt1A//YfluIIAhhGiSvgE=;
+	b=tZ8DOtK+KyACx2OTeVw3YBvje0Y5BhVsbEmm9XRcUOP0AMhxULOhNB1CWsH6GJ82F9q7
+	 CLj+LtuECpy2zjKPkNjOdFYJr7/Z+no3LAoVtmEhirXeI9EESASiAlgP2sfHVa7HEoyRk
+	 jEkhJWy1dxqiGgzKxuIUWpBIlxUY7HBy/1KhpIQr7+4ccTuajo9KN3InO5Z8sEyF2hFlv
+	 JatjGHW3JGNEKGs09eOgOqt0rew4eJbNNXeTbJBbYFcecWxyknXmGd06uVZzXfR4KZqYb
+	 xtSSCuz3WQQggl07z//zkj98h7gnhkoD2C50RFWj/aUmy//Y2Gw6lWiW6+OaB4fkr/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CsTqHcNS;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1120B606A329;
-	Thu, 17 Dec 2026 22:55:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1120B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7g5QU3L;
+	arc=none smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB622606A32C
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 00:34:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB622606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=CsTqHcNS
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5FC3C143D;
-	Thu, 17 Dec 2026 14:55:09 -0800 (PST)
-Received: from [10.57.32.195] (unknown [10.57.32.195])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 3B8AC3F628;
-	Thu, 17 Dec 2026 14:55:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797548112; bh=UPkBRB6PHnSyJCShk0Jz6f0r6ZyFkqEyOuwQoU52fNg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=CsTqHcNSMib3fIHPuyRBYBfiHnyB72sdbCvDyTo6KxZTDPcaZKyXXfa4N2KkcyP++
-	 k7bn63QNShI2EtwI2nK3y/E9mMnJpCpKtjwvLXSxrhvxGAs+i0KQAvWJDQTBccDnPz
-	 UdxFaq5BbrujSLshwxc2UIJhPio2mASy37XhACFU=
-Message-ID: <6bea8903-d3e9-49b3-8fa9-d1859a2dc3f0@arm.com>
-Date: Thu, 17 Dec 2026 22:55:06 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W7g5QU3L
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-9243cfe7ea3so11794676d6.1
+        for <kvm@vger.kernel.org>; Thu, 17 Dec 2026 16:34:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797554092; x=1798158892; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=O1HSo4kz374vftAjO3AVLyYt1A//YfluIIAhhGiSvgE=;
+        b=W7g5QU3LTThvBBb0JU1VOWpVcOOsqO6jQvQ7narAJF1W1UvkY2JdyHNRuBkNIfv2Lh
+         ddFsK9wTfAgOPqn1l0dUyFv6Vv7oZ9Rh25z2uxBcJoVOi6s834kII1cf1hcpSeeBKynq
+         ls+MaFWhNKChxOU6/+y3ltb1EnWpMOOVfWdFFC+OTRPQOCBctSuyzVwJZrQNEHySp9fD
+         nU0p2o44zvDPwlcRhfhE7ERoygtVSu9JyulI4Ugaqar4RWF9mGMQnGLJbn5SrNzd+OzV
+         ZnNGzdqnSByPzdRuPPm/Jqh+KNJPWSrnQykgTMLZP5KhZz61w6x/148+aHifNqUTCCVA
+         QEGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797554092; x=1798158892;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=O1HSo4kz374vftAjO3AVLyYt1A//YfluIIAhhGiSvgE=;
+        b=rl5B8bpgqFZhiXblL9yNpoEZ7T/F0xpZKnguTV2Lc20zwc3BF3ECOGGvqKoNiiTwje
+         yOgbRYjJUZjOO235taQgtohjSi+f+T9ehA9YwY1kHo1ALdynjZL6vreLRfMWrpbdo2Rt
+         RaU5asHHMb3tpn+LJiFsSZL6WBPAMSaPP+8Zi6/2VbJibFSXOw/5SK++rbHB2JCGerww
+         08OluvEiA1p4+XWsHBAvmmpnI9PwwXwcoBIqURkD7GpLUvOGA9Q9p4whXJ4MB+vSDL8M
+         5VgD576rTJLQFvoLfGu0kBSt6KfvBrKAKbAf3+RLvz89cRgEuOOjO/fbijEZFiASI+Hj
+         wtEw==
+X-Forwarded-Encrypted: i=1; AL+hErEWIL4/zk/PpGTIoFgFU0ajI9UoBiqmXD1ads0PNz416ucCxEzX9rwePqQ0VQlUBFcqK/E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkmQSV9snz5CgwNLHpx9oAfqe1JZJlmlrl3VOO9N7nDL32pnDz
+	7l10sQ1pUjKi6JU9lPIxl86NMmBFejNU+NHv1GW2afUlQaXzyBwB/yX6
+X-Gm-Gg: AZFdTZdJWqLJtgLx2zgt8H27uCGBq3dluvAFUGsJ1ynSQPspn2etBmiBb8Eucvx4611
+	qfeRbk1guTRd8KQ3pEIZFGYSTl60MNyLO2VQIFjlEegLR75pkdZ1jVxRYcKi9jCf94/WaS517/g
+	VYrvV5RcqZ17icRXlCurbG9e6+v3aLf6M4fkwsbMlpG6B9nq2laqm/AezYoQTpXZMjQFxnGBZjC
+	/0WiCemp/6IzDgoBYbfRQew1X+Oc+fzs44ubSEsgyRhWAPZCpT7NYTzyA0qJ4kJqUDrMZvtcarT
+	3gvsgbsw9dfXhUqL7Riz3xAJdIMAtHTGQoyg652A9avGEkXZ7qw+OM8oKW448sePc+LUMNS6FQm
+	nyOlljkmmj2Yt8LkDdNk9gX0t6JHcsAewlXdmlx5r5zEjtReK6x8FT2epeEDIdJKB9/S5BTHzqq
+	cN/la73ty2U06Jt65SJNTZNOuPXkjpuSqtsJr2rEkY0skP0gSuu1kfvw3bxTgNeC+PfIbQBQk4s
+	jTAjbuO3RqZjINrZSdOLuni5aS3EX931T6EuOemS8G7eFyP0AKr6GZtZbYxoChSq+uYvAHbRuTN
+	wI8GGWTKn3A8EDNsIYmlnxB9vmrTp3MnkAx5JyKi1IsBAarJrGTDng1b4mrdSgWftxo2SiKIUem
+	xSfmk8uxTeR4gShqJ9r9ennSDVgkvsun1EyFXFu5pX41D6JU=
+X-Received: by 2002:a05:6214:5f05:b0:923:decb:89b3 with SMTP id 6a1803df08f44-9245336f4b3mr72980596d6.22.1797554091755;
+        Thu, 17 Dec 2026 16:34:51 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92435824798sm56914146d6.32.2026.12.17.16.34.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 16:34:51 -0800 (PST)
+Date: Fri, 18 Dec 2026 03:34:49 +0300
+Message-ID: <68dd59dfd04fb43c61d2d1ddfbaf9984.ndokutovich@gmail.com>
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	Eugenio =?utf-8?Q?P=C3=A9rez?= <eperezma@redhat.com>,
+	kvm@vger.kernel.org, virtualization@lists.linux.dev,
+	netdev@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] vhost-vdpa: fix 32-bit truncation in vhost_vdpa_va_map()
+In-Reply-To: <20261217164132-mutt-send-email-mst@kernel.org>
+References: <20261217191106.18-1-ndokutovich@gmail.com>
+ <20261217164132-mutt-send-email-mst@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,105 +101,48 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs
-Content-Language: en-GB
-To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-References: <20261216161749.161009-1-steven.price@arm.com>
- <20261216161749.161009-8-steven.price@arm.com>
- <b5105b8e-b122-4764-9695-1948bfdf36ef@arm.com>
- <6df3a9c6-6b59-415b-8459-15d6c3546e0a@arm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <6df3a9c6-6b59-415b-8459-15d6c3546e0a@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On 17/12/2026 16:16, Steven Price wrote:
-> On 17/12/2026 11:11, Suzuki K Poulose wrote:
->> Hi Steven
->>
->> On 16/12/2026 16:17, Steven Price wrote:
->>> The RMM owns the stage 2 page tables for a realm, and KVM must request
->>> that the RMM creates/destroys entries as necessary. The physical pages
->>> to store the page tables are delegated to the realm as required, and can
->>> be undelegated when no longer used.
->>>
->>> Creating new RTTs is the easy part, destroying them is a little more
->>> tricky. The result of realm_rtt_destroy() can be used to effectively
->>> walk the tree and destroy the entries (undelegating pages that were
->>> given to the realm).
->>>
->>> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. During
->>> stage-2 teardown, mark a NEW or ACTIVE Realm DYING and unmap the
->>> protected
->>> IPA half. Also unmap it when failed activation has already marked the
->>> Realm DEAD. After the RECs have been destroyed, use REALM_TERMINATE to
->>> move the Realm to ZOMBIE, then destroy non-root RTTs before destroying
->>> the RD. Unprotected entries are not live and need no explicit unmap.
->>> On successful teardown, undelegate the root RTTs only after the RD has
->>> gone away. If teardown fails, retain references to root RTT pages that
->>> may still be delegated while releasing host bookkeeping.
->>
->> The patch looks good to me overall. Since we have to repost this in the
->> next cycle, one minor nit below.
->>
->>
->>>
->>> Signed-off-by: Steven Price <steven.price@arm.com>
->>> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
->>>
->>
->> ...
->>
->>> +
->>>    void kvm_uninit_stage2_mmu(struct kvm *kvm)
->>>    {
->>> -    kvm_free_stage2_pgd(&kvm->arch.mmu);
->>> +    if (kvm_realm_is_created(kvm))
->>> +        kvm_realm_uninit_stage2(&kvm->arch.mmu);
->>> +    else
->>> +        kvm_free_stage2_pgd(&kvm->arch.mmu);
->>
->>
->> ^^^ Could we free the stage2 pgd for Realm in a single place, in
->> kvm_destroy_realm() ? See below.
->>
->>      if (kvm_vm_is_realm(kvm))
->>          kvm_realm_uninit_stage2(&kvm->arch.mmu);
->>      else
->>          kvm_free_stage2_pgd(&kvm->arch.mmu);
->>
-> 
-> That doesn't handle the cases where kvm_arch_init_vm() can fail after
-> allocating the stage2 tables (but before kvm_init_realm()) - in that
-> case we don't call kvm_destroy_realm() and it would seem a little odd to
-> do so.
-> 
-> Obviously we could further special case in kvm_arch_init_vm(), but what
-> I've got seems neater overall.
+On Thu, 17 Dec 2026 16:41:52 -0500, "Michael S. Tsirkin" <mst@redhat.com> wrote:
+> And? What happens then?
 
-Oh, I see. i.e., if the kvm_arch_init_vm() fails, we don't get a 
-kvm_arch_destroy_vm() call and thus no kvm_destroy_realm(). Instead
-there is only kvm_uninit_stage2_mmu() from the cleanup path.
+Hi Michael,
 
-Yep, I agree, what we have is the cleaner one.
+The wrong offset reaches the VDUSE backend through VDUSE_IOTLB_GET_FD /
+VDUSE_IOTLB_GET_FD2 and makes the backend access the wrong part of the same
+backing file.
 
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+I reproduced this on an i386 kernel (7.4.0-rc7-00213-gf6d1bb828be5, same
+tree with and without the fix) with a VDUSE block device and vhost-vdpa in
+VA mode.  A tmpfs file contains 0xaa on page 0 and 0xbb at file offset
+4 GiB; one 4 KiB page at file offset 4 GiB is mapped MAP_SHARED in the
+vhost-vdpa owner (pgoff 0x100000) and registered with VHOST_IOTLB_UPDATE.
+VDUSE_IOTLB_GET_FD then reports:
 
+  before: offset 0x0, and mmap2() of the returned fd at that offset reads
+          0xaa (page 0) instead of 0xbb (page at 4 GiB)
+  after:  offset 0x100000000, and the same mmap2() reads 0xbb
 
+I also mapped the returned fd MAP_SHARED with PROT_WRITE and wrote 0xcc at
+the returned offset: before the fix the page at file offset 0 changed
+(file low=0xcc, high=0xbb), while after the fix the page at file offset
+4 GiB changed (file low=0xaa, high=0xcc).
+
+vduse_domain_set_map() copies map_file->offset into the device IOTLB and
+vduse_dev_iotlb_entry() returns it to userspace; this is the same mapping
+documented for VDUSE backends in Documentation/userspace-api/vduse.rst
+(iova_to_va()), where the returned fd is mapped at entry.offset.  A VDUSE
+backend using the returned fd and offset therefore reads and writes the
+wrong part of the backing file (4 GiB earlier in the backing file in this
+test).  Both VHOST_IOTLB_UPDATE and VDUSE_IOTLB_GET_FD succeeded in both
+runs.  Device reads from guest buffers can therefore silently fetch the
+wrong data, and device writes can corrupt unrelated data in the file.
+Eligible shared file-backed mappings whose VMA starts at a file offset of
+4 GiB or more hit this in the 32-bit vhost-vdpa VA path (e.g. an owner
+mapping a window into a larger shared RAM file).  Only 32-bit
+kernels are affected.  I can send the small freestanding i386 reproducer
+if useful.
+
+Thanks,
+Nikolai
