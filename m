@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626703;
-	b=xXO2p+UqaCiSp2rQj7TR/MtjbUrj9QUMH85s8lLRwnJ7JlcvZIacdQxROeZCG9d09/F8
-	 c4dcJIFI3+huli+s6ouOb79DPeRBQS6TgH6zRd7RWhGoDMi9ICqJxtoH7J1n/zDMhaVkE
-	 KYjdq9MlcmB0xj74vpGXDzk/BaOlQEDhd3GXwUlgTdXqS4PMpEXzOqiTYE2R/j+4u7yb+
-	 UKVULLa9mXw6sy+Hs1k+72URP32nOgDCGwyhba90V2083N54QX5y+svc2U9oeG2hi05nG
-	 l/vFt/rvjcA32zfJ/099O8JSXjwbuAQT38n2f7lzIytJ1hmgTXEKZ0UgB6Fme8tFwAQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626703;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797627607;
+	b=G8Ina4rKNnayrcWnFoOS3U0LskXhbB/vwhE6U0V5i879kS/3Bje0C3ZoM6at6DN0yADi
+	 H2CYXDxYLmAGbqDpp/OH5A9ja8igUY3vU+QprQd/6mm+a2+4cOkegMEKuObVSs/LVVzOK
+	 Jkiiyjxb+oVJjT147BND6GRNS9olTM9wasYRqndvO8+su9byC9J6wjZlTaiRZ6jORrVUa
+	 ZcPVLSuwqGlLWfNVlXDFDo18B0vmu3xOOuhi9vR2u3oRuNd3Tdxp05E9qBzqA2dmlaPpU
+	 HT1kGhr5qRhdSXSe6fQy6z50Zw/0ewOUXQZe8cbcXf/PIa5IZ3qMy/hxSqdAGqAoD9g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627607;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Dtmmu9o5YGUWJp/L9x3LU737kI1MTiP/20AlDSG+rFE=;
+	b=M71LyqlJWEEoVoo+UCgt6/z5Bzp+JW9Fo1PnLi6wqonOoDvgIpl81ssN+R+DGZqe0R7/
+	 UCOpeRkKQ7XR++I/rvidD/Gc2eO2sZeC+YRE6K6h59J61tDcnT7xx28l6ikaPoVOtCkBK
+	 QXPQMluD3zNSE4DZO+Sxhr4R1UAmEkVYEPt+nttnk+uENIhxnEbilJN/RperlQZhi7FoU
+	 P6Miiu0RFIc51S97WH0LzMj7CFWOxBPC6t2t0g8z77KaGNS9nMq7ghZbF/cQvlxbqE1cQ
+	 xLzW0c+7jpjegwBLFx0P1HxOUFhNtp3a+noui4nVUYeImq497ZFIFhnN5695Rqv9Hhw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Qa/gwX6r";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B6D8606A331;
+	Fri, 18 Dec 2026 21:00:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qa/gwX6r
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797627606;
+	b=D12STjdFR4N8S64px6WlyD+k/gxb+7JcQL0LwCYfdMTshxYJ/coT3oHn+lZlMi46yKeU
+	 G+dNG+5mQLYdW1uz+wvJzaqCgHweHaQqMkCLgrI7mAeVp6LnRhwL3ZlV5o5hIm5bqdJRe
+	 XhI/YGnGJDrBWo4YzkuZBMFRB85t/6cn0lcmDZVW7AI+S0KPvxUUeZtTjbQc+W/n4HzYA
+	 m7lhG8boNwTL+SnFoW023Qr4NogzKL//4LIb+3oykVZM19VC5A+G06O1hI0hDImKm+qM0
+	 Ejhb8cPX8nZ61zpbbI+q/p7SX7YRNuz+j9S2o8QW/FUjvsUhTvTgMZy2Lv+po4H6n5g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797627606;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=0UFMB7vg/psQFsaUqatu+p4JUydPFKSbhFHb54QwN7g=;
-	b=qX39MgRGpFIY1J495JcjOsQxrhHgBQbzURd9ZmHiuU5bhPGvxpyGl2SL684tupgD+zkF
-	 N99BmKzLEFjxO+9+hlBZTc5XrfyidmDwClsls4GuDlzAlGAdnIkEqopKNwAZVThnM+Nk/
-	 P1NjH9anbcT/3rUKkY9ohRAU+Be68G6Yg+MvY7TeRXmOdPEvngbArCCUOWJ1AtvTeHPQ3
-	 9vZ7Oy7JhkyzQmd4w17Zm/NQNGcfyodsXYPV6HYqA3hYxZ5bLr3RFnTxn90ck5lqen0uF
-	 pXWKFKaLwL7mZkgPCkLdBkOHu/B5iN4TRRqrjX8UoFfYRwo//BVvNpmaOZA/4//M6Ew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="RDUn/KTm";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Dtmmu9o5YGUWJp/L9x3LU737kI1MTiP/20AlDSG+rFE=;
+	b=wK5d7iYG+lJc63dtbtAwIhJEV3dLRtpDROe3BfoRrINYGrZLJKOCFYHoU1nOJtUU2gl2
+	 gZ/JOWoFCHsyJsdDm01wuBjHuFxcnHTZuPrpqSPEsQHtOFUXyjgV2hhQ9WvyEtr2a/91B
+	 hpMdKTssLW5GAFidF+/ghlYE4rrztnDeFSQnDDID1CT6Fx4rZFJOXB7+NDBzyuvlmIofe
+	 sdRumw0BiM3mprYs/wAGc8IP2r1HSoPx/uhgA/6M7Dr406u0r5gorJ8yzFL8EwnZk0lil
+	 S1aAEcDTPLoueLaDmNKu9YLAHK3CMudifkIxH2YIXq60iqY0ZAsOpOgn17Z0gnXvShg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4362860A2607;
-	Fri, 18 Dec 2026 20:45:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4362860A2607
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RDUn/KTm
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 06D02C11F40;
-	Fri, 18 Dec 2026 20:45:20 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2E50E6044E;
-	Fri, 18 Dec 2026 20:45:01 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D9E43103C1167;
-	Fri, 18 Dec 2026 21:44:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797626698; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=0UFMB7vg/psQFsaUqatu+p4JUydPFKSbhFHb54QwN7g=;
-	b=RDUn/KTmkg+KdxD0uSdMVvrlIewX/wrfxNL7HXotjQ8W/DV9M8q9mh2dcY4VOcuAhfndUL
-	w3+FJzpOxTNrYfjNg5iyis8ZmfAA14B5V110ddRJ1y51Q3gUZBLHaypsj6uTjRabqF/Nji
-	0dzG4ZIjWcR5qGR1T/EYMWCWE0IzZxLaXv1e5+zaiZ/kPUpUmpEU2O5Ha7t0BVqXhEmP62
-	cA0IakbO9WTYp2NXBg1pMYJmt68YJ+2TEMBDZPp61Ai2edeNfVxNwxeDxnpYjo9BDBeUhp
-	99boiYcojobS6GM7LzZBeYWHa3MtTHdxjdWS2QRJnCbUAS2TS9kl5pqTFtGQ3A==
-From: =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-Date: Fri, 18 Dec 2026 21:43:02 +0100
-Subject: [PATCH 10/21] MIPS: traps: enable interrupts before sending SIGBUS
- on bus error
+	by smtp.kernel.org (Postfix) with ESMTPS id 519281F000DB;
+	Fri, 18 Dec 2026 21:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797627606;
+	bh=Dtmmu9o5YGUWJp/L9x3LU737kI1MTiP/20AlDSG+rFE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Qa/gwX6riTTVHn2eOVbA5SqpqxqPZprWQoYEOIyH/Nh2hZwaLKLjSgjUmc9t3exI6
+	 GDgl6LgPi3SjUrCzuByPUP8DD+X8F6wUhB5LGJRICs0nxCvDlDI1zN8rqUMi4x02HE
+	 UKbDQDFBpCEQ/RiV9xFnUITGhYITLRdzP9xn+c7fRWv82a+zE8DIvUm+/PTol2fs0m
+	 00mv7BMwDqKdlsQ0V5t8Rgy0HHWWs/gJ2fnoNTMHJ0V6UYq0OSLGyO5m50IltYCIUp
+	 eSiMiZjbrCyylBQLzxmwurzIZcnZuGHwpQ6U5l2tRS+2uUIsnrNDH52QwQvs/s5+gY
+	 j+dfPtoFOq7Tg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D3018554C7;
+	Fri, 18 Dec 2026 21:00:05 +0000 (UTC)
+From: Ahmed Abdelfattah via B4 Relay <devnull+me.ahmedabdelfattah.dev@kernel.org>
+Date: Fri, 18 Dec 2026 23:00:03 +0200
+Subject: [PATCH v3 1/3] KVM: x86: Bail from the WRMSR fastpath if the local
+ APIC isn't in-kernel
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -65,73 +84,73 @@ List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-rt-mips-preempt-rt-v1-10-860f28dc63e9@bootlin.com>
-References: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
-In-Reply-To: <20261218-rt-mips-preempt-rt-v1-0-860f28dc63e9@bootlin.com>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Paul Burton <paulburton@kernel.org>, James Hogan <jhogan@kernel.org>, 
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, Dengcheng Zhu <dzhu@wavecomp.com>, 
- "Maciej W. Rozycki" <macro@orcam.me.uk>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Kevin Cernekee <cernekee@gmail.com>, Jonas Gorski <jonas.gorski@gmail.com>, 
- John Crispin <john@phrozen.org>, Petr Cvek <petrcvekcz@gmail.com>, 
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Wu Zhangjin <wuzhangjin@gmail.com>, 
- David Daney <ddaney@caviumnetworks.com>, 
- Atsushi Nemoto <anemo@mba.ocn.ne.jp>, Huacai Chen <chenhuacai@kernel.org>, 
- Paolo Bonzini <pbonzini@redhat.com>, Sanjay Lal <sanjayl@kymasys.com>, 
- Kevin Brodsky <kevin.brodsky@arm.com>, 
- Alexander Gordeev <agordeev@linux.ibm.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Qi Zheng <qi.zheng@linux.dev>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
- kvm@vger.kernel.org, Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
- Gregory CLEMENT <gregory.clement@bootlin.com>, 
- =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Message-Id: <20261218-kvm-msr-filter-fastpath-v3-1-6ad3cd764325@ahmedabdelfattah.dev>
+References: <20261218-kvm-msr-filter-fastpath-v3-0-6ad3cd764325@ahmedabdelfattah.dev>
+In-Reply-To: <20261218-kvm-msr-filter-fastpath-v3-0-6ad3cd764325@ahmedabdelfattah.dev>
+To: Sean Christopherson <seanjc@google.com>, 
+ Paolo Bonzini <pbonzini@redhat.com>
+Cc: Alexander Graf <graf@amazon.com>, kvm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Sashiko Bot <sashiko-bot@kernel.org>, 
+ Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797627604; l=1836;
+ i=me@ahmedabdelfattah.dev; s=20261106; h=from:subject:message-id;
+ bh=hFITCnPXs9tlIXEzWS8EwJzSkKP3R7szKWx6I2bbAy8=;
+ b=gQrCy8fzmQR+wRWFbXxgASJJDDsh6gWE6HAhAEWfAEp9PhATk2zmykiGPhhWl7vxuYiI23o0H
+ Lq3U4/P8bsmDgfRgSPco4sc24Hrs9tTxeH7+HZkeSUhIXbF5pbVgQwb
+X-Developer-Key: i=me@ahmedabdelfattah.dev; a=ed25519;
+ pk=DHEHKU4PddrkJ/iYMZpwyyXsFyIQ6ySjTttKLrt9YqI=
+X-Endpoint-Received: by B4 Relay for me@ahmedabdelfattah.dev/20261106 with
+ auth_id=1438
+X-Original-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+Reply-To: me@ahmedabdelfattah.dev
+Content-Transfer-Encoding: 7bit
 
-do_be() runs with interrupts disabled and ends by sending a SIGBUS
-signal to userspace if the bus error came from User Mode.
+From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 
-Sending a signal on PREEMPT_RT systems must be done with interrupts
-enabled because of sighand->siglock; re-enable them just before the
-force_sig(SIGBUS) call. Notice this is already done by do_fpe() and
-do_msa_fpe().
+Bail from the WRMSR fastpath if the local APIC isn't emulated in-kernel,
+as there is nothing for the fastpath to do without one: both MSRs that
+it handles, the x2APIC ICR and MSR_IA32_TSC_DEADLINE, belong to the
+local APIC.  Today only the x2APIC ICR case checks for an in-kernel
+local APIC.
 
-local_irq_enable() is put before die_if_kernel() to shrink the
-irqs-off section a tiny bit.
+Without one, kvm_set_lapic_tscdeadline_msr() drops the write to
+MSR_IA32_TSC_DEADLINE, but the fastpath still skips the instruction
+without consulting the userspace MSR filter.  A filter that denies
+writes to the MSR is thus ignored: the guest doesn't get a #GP, and a
+VMM that emulates the local APIC in userspace can't intercept the write
+to emulate the TSC deadline timer.
 
-Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+Fixes: 1a155254ff93 ("KVM: x86: Introduce MSR filtering")
+Reported-by: Sashiko Bot <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-277968@kernel.org
+Suggested-by: Sean Christopherson <seanjc@google.com>
+Signed-off-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 ---
- arch/mips/kernel/traps.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/x86/kvm/msrs.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/arch/mips/kernel/traps.c b/arch/mips/kernel/traps.c
-index 19a8946e14ae..868c51b20535 100644
---- a/arch/mips/kernel/traps.c
-+++ b/arch/mips/kernel/traps.c
-@@ -490,6 +490,7 @@ asmlinkage void do_be(struct pt_regs *regs)
- 		       SIGBUS) == NOTIFY_STOP)
- 		goto out;
+diff --git a/arch/x86/kvm/msrs.c b/arch/x86/kvm/msrs.c
+index c58889cf36f5..ab5307682c4f 100644
+--- a/arch/x86/kvm/msrs.c
++++ b/arch/x86/kvm/msrs.c
+@@ -927,9 +927,13 @@ static fastpath_t __handle_fastpath_wrmsr(struct kvm_vcpu *vcpu, u32 msr, u64 da
+ 	if (!kvm_pmu_is_fastpath_emulation_allowed(vcpu))
+ 		return EXIT_FASTPATH_NONE;
  
-+	local_irq_enable();
- 	die_if_kernel("Oops", regs);
- 	force_sig(SIGBUS);
- 
++	/* All fastpath MSRs are contingent on an in-kernel local APIC. */
++	if (!lapic_in_kernel(vcpu))
++		return EXIT_FASTPATH_NONE;
++
+ 	switch (msr) {
+ 	case APIC_BASE_MSR + (APIC_ICR >> 4):
+-		if (!lapic_in_kernel(vcpu) || !apic_x2apic_mode(vcpu->arch.apic) ||
++		if (!apic_x2apic_mode(vcpu->arch.apic) ||
+ 		    kvm_x2apic_icr_write_fast(vcpu->arch.apic, data))
+ 			return EXIT_FASTPATH_NONE;
+ 		break;
 
 -- 
-2.56.1
+2.55.0
+
 
