@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605447;
-	b=UD792EhPt5BO8uCUBd5g5hrlIJt0Jjh4mr3enQP/n3z68l/2CwnXUAbGwI+K1j961D1G
-	 IlWj14OPIkhq1vSIUjUj9RU/7IWjah71RPnyrq8BkkyD3XTaPh52HhUCKsDOA1d1oihkk
-	 HwGQxZ0IMwZmv0wIyCQ9tmELf11QWM34FJYNGaJCuYMLoF8CZbNSgMc8sILyOf+K1mWDr
-	 x5/R0Rnva7/16OK5LxCMakbKmkzCYX8V9cY58csH4Vhu/ohrOqA7OW4cDZCMLUjIPhcl4
-	 2UJxPiJubQW+LKs3MhPjeGQJBLVrNAiR8Q+nI/7P5lRc5tBZx0zswHImJ+QVRiytQRQ==
+	t=1797605671;
+	b=rFuHrC+XX3k7HQyXEcCfAGzKEbwXC1XU4FBLe3qLGAhWPOh7SEjL7m2J/0xt2g2MgDWs
+	 iJ6ZOylyNEeVQOJjXNMgAwEwEvvUCzRpwnR+F2+8kf42i+vunK4uLzQTbgw1l+tKmh6VK
+	 WcEVzSv87Sv9iKll6LInv5Rgne/n4s30EBbp1SMq/PjLLaFeHxR565mBQkb66Koz5LrPc
+	 KoMrXGttwIVs/yfxa71U19wI7u1qn0m52FiedISygNyIM16WNdLsk2e19xqENIa/Kw8VT
+	 SnvetL6leh7VLuOX8C5jnq0eFV+Pb0HG8kYbWE1xJ/vjr9pBWCD3Ho/LNrZkNU2+NBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605447;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=6m3Q/hK/V5oBlu8w+5EYL5QjDMiDxZhRsBSAWrP56d8=;
-	b=kMp3LKYseR0Lw7JwpH6me5//Uh+lGw+BP5SU1azgewmXl3XKoFuoxQjlrt6w5zUwt6pN
-	 KY8U7HsKfyREzohG8q+1c9T9eo9Di33Zp7nJllKYXTZpSeNVwzkp6+1srqKPv9I4Wm9iO
-	 QBsIgvJCwUZmOFbvyE1BPoWsZaPBltGq6w11BuxL8Z3RyDTww1Pz8S1KaIPQCC10kUJ+O
-	 kd0y8vnciw8Q63Au/ZuAaa9VJF/FnxHkPtXZJ7hFLlM9cq1w4d6aNkXUuUVvfvuK5A9wB
-	 NQ4AwoclHwn0XN5NmJ5mjNIotJplpHAvAYS2TJvrdmxdAbIH30dCK41DMzXw1pMjWoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605671;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Wnqsw/3EJn4IsMJ/mSv2HBU4g8VHidw6qg8FRCJEXK0=;
+	b=Nezvo6Mx9o9pe7mb7/kqT+2CCw62Fnv4BAa4lpFPv4FBjUYf8KtKtONn8Qvlds+NONQb
+	 ADYDIdXfR/Y4a6CwIeMujxPEqK5HAf+Mi+y7kHvuHxfe1DnJU3g9ESkhRT74aOZaDmz5A
+	 RlvOkPijkh+PLJuaMcr9ndzxTDQmbQM7g0E7fyobk+pbrsxCnaPc82jQI0zR1m72cR6xJ
+	 ZApWneOsMUbmDLlFIb1INfP0I7NuFkfbpPGIyNZ0UnyYz8W8S8UUCgmNu7R/TtFitrN4b
+	 TzLYaggXhEg0bq70TF2juZda0rA1art2HP2qNeaobnpOWDC+ejNGlAZ8iXdeUnqoHAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rIZAZ16g;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F60A606A32E
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 14:50:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F60A606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCRrHGD9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E88A606A32E
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 14:54:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rIZAZ16g
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0C9D21476;
-	Fri, 18 Dec 2026 06:50:43 -0800 (PST)
-Received: from [10.0.136.87] (M0PRX50XMG.cambridge.arm.com [10.0.136.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E6D2B3F628;
-	Fri, 18 Dec 2026 06:50:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797605445; bh=qa5nPqu3z+dinYfskLZ1m1/90pgX+sX09UjYrYM8eB8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=rIZAZ16gB15UUuaF+6CNkUux/1ine/Etj9S2ekB0lyNXV3ym7Jx4EJ/f5pYE8fr2d
-	 wvLT0mgRm5bCE6DPJuO0lHmhtrkXhvnoG96ey9lch3Ly5Ahsjif08dzvhcEkIUXF0A
-	 KRwq9AycbNR4td/5pTzua7rc0KF1ZJXEF0oeBfPk=
-Message-ID: <12b41606-5ca2-4c15-a3e2-2633a547448a@arm.com>
-Date: Fri, 18 Dec 2026 14:50:43 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCRrHGD9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D09C51F000DB;
+	Fri, 18 Dec 2026 14:54:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797605670;
+	bh=Wnqsw/3EJn4IsMJ/mSv2HBU4g8VHidw6qg8FRCJEXK0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YCRrHGD9BrENenx4VmJrffF6SizoujqnGbcU2zkrE7yZ/8Y8FwaR3Nc43TmV5vPtl
+	 EHr7C0aFiaL1BxpL4sKwxgIi6u2SfX7/TKR119pMVxFF8OKcCeEpn8jGRoNM594hRT
+	 88HoBcEDKtliaCb/3PjRWT7nEP3DeXoPTQBLoLNcW5IvMygnNgjcww8Sst00jpSxNP
+	 xuOxMTjyN9xp8D+NDnrs10E8vCnSBL61XqQVZrSo8ylzd7unto1Atr1IPw4qme5mVG
+	 nEg//uwIawjR7cE9v2c4i7xsdBI8VOcqbX1dORWMkcqwH943XJU6g5FGaKO77W2FUU
+	 F3SJONfGzTdpA==
+Message-ID: <sashiko-outbox-277968@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] KVM: x86: Document that MSR_IA32_TSC_DEADLINE can't
+ always be filtered
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ahmed Abdelfattah" <me@ahmedabdelfattah.dev>
+Cc: kvm@vger.kernel.org
+In-Reply-To: <20261218-kvm-msr-filter-fastpath-v2-1-c57d1ac0b7d1@ahmedabdelfattah.dev>
+References: <20261218-kvm-msr-filter-fastpath-v2-1-c57d1ac0b7d1@ahmedabdelfattah.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -53,125 +60,70 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
- unsupported
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
- Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
- <20261217-kvm-vgicv5-fixes-v1-9-4e187e919e8f@arm.com>
- <sashiko-outbox-275166@kernel.org>
-Content-Language: en-GB
-From: Sascha Bischoff <sascha.bischoff@arm.com>
-In-Reply-To: <sashiko-outbox-275166@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 14:54:30 +0000
 
-On 17/12/2026 11:52, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] KVM: arm64: KVM_IRQFD still allows KVM_IRQFD_FLAG_RESAMPLE on
->    VGICv5 VMs
-> - [Medium] KVM: arm64: KVM_CAP_IRQFD_RESAMPLE advertised on GICv5-only
->    and no-VGIC hosts
-> - [Low] KVM: arm64: data race on no_irqfd_resample in
->    kvm_vm_ioctl_check_extension()
-> --
-> 
-> commit d36217b4fefaa911db8d7b06c9412f9bbce8936f
-> Author: Sascha Bischoff <sascha.bischoff@arm.com>
-> 
-> KVM: arm64: vgic-v5: Report irqfd resampling as unsupported
-> 
-> This commit adds a no_irqfd_resample flag to struct vgic_dist, sets it
-> during VGICv5 creation, and uses it to report KVM_CAP_IRQFD_RESAMPLE as
-> unsupported on VGICv5 VMs.
-> 
->> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
->> index 6db64bf201feb..5aee0280561a1 100644
->> --- a/arch/arm64/kvm/arm.c
->> +++ b/arch/arm64/kvm/arm.c
->> @@ -410,6 +410,9 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
->>   	case KVM_CAP_IRQCHIP:
->>   		r = vgic_present;
->>   		break;
->> +	case KVM_CAP_IRQFD_RESAMPLE:
->> +		r = !kvm || !kvm->arch.vgic.no_irqfd_resample;
->> +		break;
-> 
-> [Severity: Medium]
-> Should arm64 also override kvm_arch_irqfd_allowed() to reject
-> KVM_IRQFD_FLAG_RESAMPLE when kvm->arch.vgic.no_irqfd_resample is set?
-> 
-> Without an arm64 override, kvm_irqfd_assign() falls back to the weak
-> default in virt/kvm/eventfd.c and still accepts KVM_IRQFD_FLAG_RESAMPLE on
-> a VGICv5 VM when userspace probes KVM_IRQFD directly.
-> 
-> Because VGICv5 never calls kvm_notify_acked_irq(), a level-triggered SPI
-> asserted through that irqfd stays permanently asserted and resamplefd is
-> never signaled.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] KVM: x86: TSC deadline filter doc contradicts
+  __handle_fastpath_wrmsr()
+--
 
-Yes, kvm_arch_irqfd_allowed() should be overridden to reject any 
-attempts to use resamplefd. I've added an override for it.
+commit 5a2cb4ace8cfe8539c6731427f1f4e1f06c5e508
+Author: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
 
-> 
-> [Severity: Medium]
-> Can this still advertise KVM_CAP_IRQFD_RESAMPLE on a GICv5-only host or a
-> host without an in-kernel VGIC?
-> 
-> When userspace queries /dev/kvm (kvm == NULL) or queries a VM fd before
-> KVM_CREATE_DEVICE, this returns 1 even if vgic_present is false or
-> vgic_v5_probe() only registered KVM_DEV_TYPE_ARM_VGIC_V5 because
-> ARM64_HAS_GICV5_LEGACY is absent.
-> 
-> Userspace then assumes irqfd resampling is available even though no VM on
-> the host can support it.  Gating this on vgic_present &&
-> (kvm_vgic_global_state.type == VGIC_V2 || vgic_host_has_gicv3()) in
-> addition to the per-VM check would report 0 on those hosts.
+KVM: x86: Document that MSR_IA32_TSC_DEADLINE can't always be filtered
 
-No, that's overcomplicated and not needed. The existing behaviour is 
-that we always report it as being supported. Now, once GICv5 is created 
-we mark it as unsupported. There's no need to overcomplicate this - it 
-is supported by the arm64 KVM implementation in general, but not with GICv5.
+This commit adds a warning under KVM_X86_SET_MSR_FILTER documenting that
+MSR_IA32_TSC_DEADLINE accesses cannot be filtered when the local APIC is
+emulated in-kernel and TSC deadline mode is advertised to the guest.
 
-> 
-> [ ... ]
-> 
->> diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
->> index 7050e274b7420..0ae1ed7cd210f 100644
->> --- a/arch/arm64/kvm/vgic/vgic-init.c
->> +++ b/arch/arm64/kvm/vgic/vgic-init.c
->> @@ -217,6 +217,9 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
->>   		 * time they will be correct.
->>   		 */
->>   		kvm_timer_init_vm(kvm);
->> +
->> +		/* VGICv5 doesn't notify KVM when an interrupt is deactivated. */
->> +		kvm->arch.vgic.no_irqfd_resample = true;
->>   	}
-> 
-> [Severity: Low]
-> Is there a data race between this plain write to
-> kvm->arch.vgic.no_irqfd_resample and the lockless read in
-> kvm_vm_ioctl_check_extension()?
-> 
-> CPU0                                 CPU1
-> KVM_CREATE_DEVICE                    KVM_CHECK_EXTENSION
->    ...                                  kvm_vm_ioctl_check_extension()
->    kvm_vgic_create()
->      no_irqfd_resample = true             !kvm->arch.vgic.no_irqfd_resample
->                                             <-- data race (no locks held)
-> 
-> kvm_vgic_create() runs under kvm->lock and kvm->arch.config_lock, while
-> kvm_vm_ioctl() dispatches KVM_CHECK_EXTENSION with no locks held, so
-> concurrent calls on the same VM fd trigger a KCSAN data race.
-> 
-> Pairing WRITE_ONCE() here with READ_ONCE() in
-> kvm_vm_ioctl_check_extension() eliminates the race.
-> 
-This really isn't needed unless userspace is actively trying to break 
-things for itself. It gains us nothing real by doing this.
+Link: https://lore.kernel.org/all/ayPosHeWqK0erOzy@seanjc-mac.roam.internal
 
-Thanks,
-Sascha
+> diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.=
+rst
+> index 03d5e1241196a..f454033badda9 100644
+> --- a/Documentation/virt/kvm/api.rst
+> +++ b/Documentation/virt/kvm/api.rst
+> @@ -4355,6 +4355,10 @@ an error.
+>     x2APIC MSR accesses cannot be filtered (KVM silently ignores filters =
+that
+>     cover any x2APIC MSRs).
+> =20
+> +   MSR_IA32_TSC_DEADLINE accesses cannot be filtered if the local APIC is
+> +   emulated in-kernel and TSC deadline mode is advertised to the guest (=
+KVM
+> +   may or may not honor such filters).
+
+[Severity: Low]
+Does __handle_fastpath_wrmsr() actually honor MSR_IA32_TSC_DEADLINE filters
+when the local APIC is in userspace or TSC deadline mode is omitted from
+guest CPUID?
+
+Unlike the adjacent APIC_ICR case, __handle_fastpath_wrmsr() handles
+MSR_IA32_TSC_DEADLINE unconditionally without checking lapic_in_kernel() or
+whether TSC deadline mode is enabled:
+
+arch/x86/kvm/msrs.c:__handle_fastpath_wrmsr() {
+    ...
+	case MSR_IA32_TSC_DEADLINE:
+		kvm_set_lapic_tscdeadline_msr(vcpu, data);
+		break;
+    ...
+}
+
+kvm_set_lapic_tscdeadline_msr() silently returns void when
+!kvm_apic_present(vcpu) or !apic_lvtt_tscdeadline(apic), so
+__handle_fastpath_wrmsr() still skips the instruction and returns
+EXIT_FASTPATH_REENTER_GUEST instead of falling back to kvm_msr_allowed().
+
+As a result, L1 WRMSR writes to MSR_IA32_TSC_DEADLINE bypass a userspace
+deny filter even with a userspace local APIC or without
+X86_FEATURE_TSC_DEADLINE_TIMER advertised, neither injecting #GP nor exiting
+to userspace.
+
+Should __handle_fastpath_wrmsr() return EXIT_FASTPATH_NONE in those cases,
+or should this warning drop the in-kernel APIC and CPUID conditions?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-kvm-msr-fi=
+lter-fastpath-v2-1-c57d1ac0b7d1@ahmedabdelfattah.dev?part=3D1
