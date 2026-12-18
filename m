@@ -1,68 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576299;
-	b=2B8fiC2wF4Fm7nKizwDs4EvUttoOiMnlCEkNYGyguxe3ganLuamKYE3qUyx/ed/zdIun
-	 VA/QXpB6MihWomtB5TS85Oc7qg4U3neG2rQR+SwOJKSx5e2gJrbfnTHLkt40nSF0izTmQ
-	 JHqmYzkqj0450F9zdV5opgTYRJBUP1ZbGsOq57oGqU+VO4g/RHKkhLoPC+K1ZlwziGWhb
-	 c7NYcYHLtEcDtxoD4Y/wyak209aUDA3btQPIdlvFEUhs4iLtKVswvGytWYKYG5lF1XBcR
-	 0c9BS2eOB2kHa3Y9pPtZCjinAbDwgbeOPPyU5fU35zLFJTcLZJcArnMgXQZNvOkwhYw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576299;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:From:
-	 To:References:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=vfnrMWu+GpDjyCLZg9gWnqVAfQP22yGxuJUPSy+1myc=;
-	b=N0odHuVb9/zJMmqGmTOtVK4pMaus3mmv6zcvN70krgUE5NyfH8LPlk+VkFwbEpu9AAh+
-	 jAn3ML0CZarPldjWzGWNAK+W3de9uaoOs8/w2NVh4bQEiKc2MRpw0UF3WoLlKEYwcUAgZ
-	 yL8mEjArkKeejljR8ITqE3UB3lHmGz40wjaoHbuKKkJ/2wCUXo7G5LHkSCg9vbEbRvt6j
-	 FtonckvzTxYwvXQgdLZcTI8RZBQo9zJLvTLbik/EFAWwipudLqezbK3juZHsg4Uj1k+Mn
-	 KHHpTbA8mSChbv3Hn3I7m9ZPBSjgbNLhkq+h6a9TUSYlXAMIsRb/3ZbpYpznbViuVCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=49vPEJZx;
-	arc=none smtp.remote-ip=113.46.200.224
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.31
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797578663;
+	b=d/iUbhosI8Cj2ck7zy+6Gx/FnUTUB2no61zWjvwx1bi5WosEoQTl9+C8iUJvH7tt0HVV
+	 c6OXyz2tVgYl+Fzz3HqAQhasOtlI+3Vcl8v7KUU1vEj6BBbT6dGAb8H7tIlik+x+QGhA0
+	 sqandSnxe2Rlz83eg85fgNdP2S/VSujfvQ9gxk7tkp4OvfMcst9iE4l9X4otVJclHw8Nl
+	 WVS5jQLSg7gVLgNLs9StUT8erqCEiSWLxsW5PUdxqYuCMrDS6M1jLhXYDHAwxCOYAXGhD
+	 Xm593yHVNwOdG1xb+Mk47qaE0zUD3mHZtihfBhxd2k+sSpWCbp1Yp13eIDen9SA3iwQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578663;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZvcYQPwP+LAyzRgwDl/qfJkfmTyHhpOp4+wJ6mr6VvQ=;
+	b=i7nxQMZd4KM8rJlJPCThQKpXPCBTVEzlnYRmn+x8Vh0GmfvPDN2hNH8CU3N19xlUgJVB
+	 pYy6Kgd5a+qL67NMPTBLBQAB1Qj3TE6FdDYi9yEPyfUrKtve4uCFljHSps+xlv7Fa7diJ
+	 zZQZ4hycuFkYKVFz8xlnC0EhkFCw51L6a3p+cCgijJ95b5b1BV/c/i/Sae+XJdws0ekv9
+	 Je/C78WAH5gdfzhOkLW6SRo4RVUqxkUYLzssl4bXMV4VB0PAaIHBydEzI9/+yjQE/WIZM
+	 MacG98cT0owtUuqXg1goRXGaG5CD/ZAhjxKt4Qlac9jCV/pxM7x8ExY/FrBvj9PVQ8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BejWV0YE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.31
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013031.outbound.protection.outlook.com [40.93.196.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCDD3606A32D
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 06:44:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCDD3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46835606A32D;
+	Fri, 18 Dec 2026 07:24:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46835606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=49vPEJZx
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=vfnrMWu+GpDjyCLZg9gWnqVAfQP22yGxuJUPSy+1myc=;
-	b=49vPEJZx/0k0pz8+LPoTQYxdqChj3hSeQuekgRDqymyYeCNjpWQ2HGQQUJgAGUlbFpsTdAQL8
-	uCezGH0Z6B3McI+hP/3pN7bzFHF5kZfe0hHI1T2elsK8wExLTcvqZ7QNHCfQRrswAPQD2+Ux7xU
-	czokQMNF0sed3SDv3IN8LOI=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jrJ4q21jzz1cySZ;
-	Fri, 18 Dec 2026 14:43:07 +0800 (CST)
-Received: from whupemk100014.china.huawei.com (unknown [7.152.184.20])
-	by mail.maildlp.com (Postfix) with ESMTPS id 3714C40563;
-	Fri, 18 Dec 2026 14:44:47 +0800 (CST)
-Received: from [10.67.121.110] (10.67.121.110) by
- whupemk100014.china.huawei.com (7.152.184.20) with Microsoft SMTP Server
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BejWV0YE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Zehvxw4+OOcgraUVAMlzCK0v++yj3FREbFRUEg8IUvzPUnHiizR3g/nZ0Ha3GsYcCyRqCgGSwT1hRMIKMvtNUPzrZdgKAw+mwfwYySJddPGVfgPLKQimZz5pKa1B2oQ1A8v4U0kRS0SnPrNo9Ol/wI5SZdtarbtwoCsHt7V8wEzImF992862Vitei4U1BN9EJ+fQTHTP16+n772P9h+xqhEGNRTl8h01Y0WQl0FuHsua92H+Ybd0VkuyOzbBc4wJbrdgxLkgpAcyg1V2RsN+9kwumYtP7cr8rn/4yMHuxpegKM1gYDFIDnQi647WEqf0dFZGLJRCxPGc+VrCyCDQmg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZvcYQPwP+LAyzRgwDl/qfJkfmTyHhpOp4+wJ6mr6VvQ=;
+ b=dYB+Uq349E+7kRnA9oz7vGAAbLOgz++6qP+OTvm31N6GzGSvKOFrD8T4iJLj3LNJ9CBpEOj5RM7WBDwKpDQ17lMtv+VYgbJYsranVs4IDessKGHMLNNJUQQY2CAJqmxzm0pULL8YRvapXcfxR3kzh0CG/OCFFoo7bls6JvT6HLcDq6k4FeqXbNcIT7czENnCBZUDwu+JQBFo8uXS/kBPeNDoRGbkmMtOg2lUullBJpB2xQ4w3BUFj5gsuWHHYYMtexG56XHVkge8B3BJ63sAazbDOxiXHA4fH8kLre5l0XeOnN/Jc8mh4nFySZlkufXWHcWcbep9HoHnXXXcndO/Ng==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZvcYQPwP+LAyzRgwDl/qfJkfmTyHhpOp4+wJ6mr6VvQ=;
+ b=BejWV0YEkaS90w9OUx46G+TFTuVRJ102GubAFWSH0CHphCKshyg3OmTcnJEJRYRJ1XDm5zKUnTCSx9so2mRzvIQThePEmM6jqakt8qwGDVO6XJN76dehop7+ZU5oarPrYsWzCXwtrAc8vbsNd/TYH3vzwHY6lYTPY+B/vqtXtQEYr4vHK9KI/TnG9tXvuh//kqKlu1xd1ZQ2gc41o1XLxj0n4L5+kbhD0agRbyUZAJa8ig8RriZ+UeIV5FJUcL9SgsMt6ZuJzf68uGuRYh+4OEluOltlxHFm9tj9lovtDTDZtgnT24EjP71T6Tdd+0vicL8k0cchSegcKa+0v9sxew==
+Received: from CH3P221CA0002.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:1e7::25)
+ by BL4PR12MB9533.namprd12.prod.outlook.com (2603:10b6:208:58f::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 07:24:18 +0000
+Received: from CH01EPF000BE947.namprd02.prod.outlook.com
+ (2603:10b6:610:1e7:cafe::7a) by CH3P221CA0002.outlook.office365.com
+ (2603:10b6:610:1e7::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 07:24:18 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ CH01EPF000BE947.mail.protection.outlook.com (10.167.244.139) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 07:24:17 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 23:24:01 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.230.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 18 Dec 2026 14:44:46 +0800
-Subject: Re: [PATCH v2 2/2] hisi_acc_vfio_pci: report the size of BAR2 through
- get_bar_len()
-From: liulongfang <liulongfang@huawei.com>
-To: Alex Williamson <alex.williamson@redhat.com>, <kvm@vger.kernel.org>
-References: <20261211165300.3649359-1-xinmengs@nvidia.com>
- <20261211165300.3649359-3-xinmengs@nvidia.com>
- <20261214112338.7ffdf6e3@shazbot.org>
- <99337632-9406-8ebd-bfd6-0a60198cc5b9@huawei.com>
-Message-ID: <7b5c5155-2cab-8b44-7ec3-3f638954068a@huawei.com>
-Date: Fri, 18 Dec 2026 14:44:45 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:60.0) Gecko/20100101
- Thunderbird/60.8.0
+ 15.2.2562.58; Thu, 17 Dec 2026 23:23:46 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v5 0/1] gpu: nova-core: add fwctl driver for firmware control interface
+Date: Fri, 18 Dec 2026 12:53:31 +0530
+Message-ID: <cover.1797576992.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -72,253 +124,120 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <99337632-9406-8ebd-bfd6-0a60198cc5b9@huawei.com>
-Content-Type: text/plain; charset="gbk"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- whupemk100014.china.huawei.com (7.152.184.20)
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH01EPF000BE947:EE_|BL4PR12MB9533:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5ac6617e-73c9-4612-25d7-08df5cd7ed6a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|18002099003|10067099003|260925022911599003|260925021911599003|260925021311599003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|6133799003|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	Hw7y4eAREeyrt3PoX2wrJPFLc/Y5IHj4e7difidUcJ6EjvT6zRF0F5ogy6Udgxz5Uws0JgVxOhC4vb/fO7nQy6gpsjitzGXhcGZ6mziNwU4FC8l97XsmlxDikLObafibiMEa/LVj6iXYkAy+sWUlLicftt+AyRBIgXYvhv40aZC4h7dzCtj8k63fjFrtuxKfTqXhxPCsIn0jkJggMSb+FfNsSB0nISmkj8PHhxKi2rBnrb+1J0M9d447QkXP+yyTysRMFE3RGFygHv/v5e+onyhhEb/b2HJcQ34pxWQahbvvM2WjCo2536Tl3RO4hpOMA59uasvPlVojHP91bjqABrli7Dy/ccwz8TBigXPNqSjJf4cQNhg5a3Zz04Ig7SiZ9BnFfAuhBkM/FY6MI1k6R2jpCHezSJjEyyKd7VtvMnaR4w2KMRTHNUvRtqcbnyjodFzcwJU7AO4IGm2qcDsc/xvdlfxLFYbNmz5M2x61Z/3O6L/pz8YgEN2W8VCWV0FLEXoq6KVwHQ0ibAC7nUnnnrRxBtHO+p1CwncNZk/tWlSAZ8m8z5wWVCPbqLWyNXELrwEabRMwGJWBiD51KRpo5llFn0MD8cCVZuS0+zm0tQvN2vtOjWCb8Mxfk7se/AjUe3uPn1elsIArNBgopcW/flZopDq/lxzSYJeAhCNsEb0kbF9bwAWY3ylCqRI2e+ik47uc7zBmdPTuM1HlpTm0wQ==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(18002099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	3G1uKPD/tKnanJ1fAlH6dXMXDi6O2rmd3GDq/kuUF0+VUWyZ3VvzAqJWvTF7X/s4uPlYJK1dT8kW/W8737Y8MiANG9Q3cZjdWSi1grrKc/A5CnqI2tZAJKzxCklOvRIP3jd9dksF2pRLGou+VsdQ9LMFkDp26SL4rvpF/WJ+4rgcdwyiTl8buWGkXFTWYD4ZXAejrePq1Lym9QSGfHsUKE7cG+0L+mqZOSKIIOb35WMIC685T8jH602FOcF6nYJ0X7POqq7DnH+oW6rpVC5ZWcOVfV8nCiH9nNjG1AvlJXHnLqV1H5YM8mlBzbD/ZwFJX7KrwEE/ekbkYOEsyUa2FbKsJyI1OV7LXcqqs/RJj/DR2PRBhTa1R8Zj+LkTLWhiBzAFTLUi+sqrLsR6XyEFm0r5PPwfxsGra9b83PJD+PwJbbHiRL4+MR4d0XKOIkA6
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:24:17.9676
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5ac6617e-73c9-4612-25d7-08df5cd7ed6a
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH01EPF000BE947.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL4PR12MB9533
 
-On 2026/12/18 11:56, liulongfang wrote:
-> On 2026/12/15 2:23, Alex Williamson wrote:
->>
->> Hi Longfang,
->>
->> This series looks good to me and offers a significant cleanup, removing
->> all the custom handling of read/write/mmap, and closing gaps in config
->> space BAR sizing and ioeventfd.  I intend to merge the vfio-pci-core
->> support for v7.5 and I'll bring this along unless you object or insist
->> on a precursor that drops ioeventfd ioctls as a stable fix.  Thanks,
->>
-> Sorry for the late reply. This approach has a problem. When I fixed that issue earlier,
-> I did consider this fallback to the emulated access method.
-> However, this emulation method has a limitation: it only supports 8-byte read/write operations.
-> For some complex devices (such as our hisilicon device), a direct 16-byte read/write is required,
-> and 8-byte read/write causes problems
-> ¡ª it directly leads to a driver-load crash:
-> "synchronous external abort in hisi_qm_wait_mb_ready, ESR = 0x96000010, faulting instruction ldp (0xa9400460)."
-> 
-> Therefore, this solution is incomplete.
-> 
-> Thanks.
-> Longfang!
-> 
->> Alex
->>
->> On Fri, 11 Dec 2026 08:52:58 -0800
->> Simon Song <xinmengs@nvidia.com> wrote:
->>
->>> In VF-control migration mode the upper half of BAR2 holds the
->>> migration control registers. The driver limits the region info, read,
->>> write and mmap to the lower half itself, but the BAR sizing that VFIO
->>> shows in the configuration space still uses the physical size, and an
->>> ioeventfd is accepted in the hidden half.
->>>
+Add a fwctl endpoint to nova-core for the GSP GMC API commands used to
+manage vGPU types on a physical GPU.
 
-Hi Alex:
+The request path is:
 
-A few additional clarifications: after switching to the code in `vfio_pci_core`,
-there are actually some differences in how the BAR size protection is handled.
+  userspace
+      |
+      | FWCTL_RPC (FWCTL_RPC_CONFIGURATION)
+      v
+  nova-core command allowlist
+      |
+      | typed GMC request
+      v
+  GSP command queue -> GSP-RM
 
-For the read/write path, in the hisilicon driver, when QEMU attempts to `mmap` at least
-one page (`req_len >= PAGE_SIZE`), it triggers the `req_start + req_len > end` check
-and directly returns `-EINVAL`.
-This causes the device driver to no longer perform the subsequent read/write operations
-¡ª effectively rejecting the device mapping outright.
-The new behavior in `vfio_pci_core`, however, does not intercept this case; it continues
-into the read/write handling, which leads to the device driver crash.
+Userspace supplies the native GMC command ID and command-specific
+payload. nova-core constructs the transport headers and permits only the
+seven vGPU management commands for adding, querying, assigning and
+deassigning vGPU types. Other commands and scopes are rejected.
 
-Thanks.
-Longfang!
+The eight-byte request header contains a native-endian command_id and a
+status field that must be zero on input. The response echoes command_id
+and returns the firmware NV_STATUS in status. A successful firmware
+response includes the command-specific payload, if present. A nonzero
+firmware status returns the header alone through a successful ioctl.
+Linux errno reports request validation or transport failures.
+
+Changes since v4 [2]
+
+  - Read command_id as the native-endian UAPI field.
+  - Return the GSP NV_STATUS to userspace in the response header.
+  - Copy replies up to 16 KiB into a single KVVec with room for the
+    FWCTL header and firmware payload.
+  - Require FWCTL=y for DRM_NOVA as well as NOVA_CORE so the DRM Kconfig
+    selection respects the Nova Core dependency.
+
+This series is based on: [PATCH v8 00/32] Introduce NVIDIA vGPU manager [1]
+
+The integration tree, including the r000 prerequisites and companion
+VFIO driver, is at:
+
+https://github.com/alokk-nvidia/nova-core/tree/nova-vgpu-wip-20261218
+
+Userspace tools
+
+https://github.com/alokk-nvidia/vgpu-tools/tree/m1-nvkv/fwctl
+
+Previous versions
+
+v4 posting: [2]
+v3 posting: [3]
+v2 posting: [4]
+v1 posting: [5]
+
+[1]
+https://lore.kernel.org/nova-gpu/cover.1797530386.git.alkumar@nvidia.com/
+[2]
+https://lore.kernel.org/nova-gpu/cover.1796197508.git.alkumar@nvidia.com/
+[3]
+https://lore.kernel.org/nova-gpu/20261124144204.19072-1-alkumar@nvidia.com/
+[4]
+https://lore.kernel.org/nova-gpu/cover.1793906674.git.alkumar@nvidia.com/
+[5]
+https://lore.kernel.org/rust-for-linux/20260305190936.398590-1-zhiw@nvidia.com/
 
 
->>> Report the size with get_bar_len(), so that the VFIO PCI core applies
->>> it on these paths too, and remove the driver's own handlers. The
->>> region flags and capabilities of BAR2 then follow the core's normal
->>> BAR handling.
->>>
->>> Fixes: 6abdce51af1a ("hisi_acc_vfio_pci: Restrict access to VF dev BAR2 migration region")
->>> Suggested-by: Alex Williamson <alex@shazbot.org>
->>> Signed-off-by: Simon Song <xinmengs@nvidia.com>
->>> ---
->>>  .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    | 126 +++---------------
->>>  1 file changed, 20 insertions(+), 106 deletions(-)
->>>
->>> diff --git a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
->>> index c82c59246a3f..dbb500a754c7 100644
->>> --- a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
->>> +++ b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
->>> @@ -1212,7 +1212,7 @@ static int hisi_acc_vf_qm_init(struct hisi_acc_vf_core_device *hisi_acc_vdev)
->>>  		 * But unnecessarily exposing the migration BAR region to the Guest
->>>  		 * has the potential to prevent/corrupt the Guest migration. Hence,
->>>  		 * we restrict access to the migration control space from
->>> -		 * Guest(Please see mmap/ioctl/read/write override functions).
->>> +		 * Guest (please see hisi_acc_get_bar_len()).
->>>  		 *
->>>  		 * Please note that it is OK to expose the entire VF BAR if migration
->>>  		 * is not supported or required as this cannot affect the ACC PF
->>> @@ -1268,122 +1268,33 @@ static struct hisi_qm *hisi_acc_get_pf_qm(struct pci_dev *pdev)
->>>  	return !IS_ERR(pf_qm) ? pf_qm : NULL;
->>>  }
->>>  
->>> -static size_t hisi_acc_get_resource_len(struct vfio_pci_core_device *vdev,
->>> -					unsigned int index)
->>> +static resource_size_t hisi_acc_get_bar_len(struct vfio_pci_core_device *vdev,
->>> +					    int bar)
->>>  {
->>>  	struct hisi_acc_vf_core_device *hisi_acc_vdev =
->>> -			hisi_acc_drvdata(vdev->pdev);
->>> +		container_of(vdev, struct hisi_acc_vf_core_device, core_device);
->>> +	resource_size_t len = pci_resource_len(vdev->pdev, bar);
->>>  
->>>  	/*
->>>  	 * On the old HW_ACC_MIG_VF_CTRL mode device, the ACC VF device
->>>  	 * BAR2 region encompasses both functional register space
->>>  	 * and migration control register space.
->>>  	 * only the functional region should be report to Guest.
->>> -	 */
->>> -	if (hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
->>> -		return (pci_resource_len(vdev->pdev, index) >> 1);
->>> -	/*
->>> +	 *
->>>  	 * On the new HW device, the migration control register
->>>  	 * has been moved to the PF device BAR2 region.
->>>  	 * The VF device BAR2 is entirely functional register space.
->>>  	 */
->>> -	return pci_resource_len(vdev->pdev, index);
->>> -}
->>> -
->>> -static int hisi_acc_pci_rw_access_check(struct vfio_device *core_vdev,
->>> -					size_t count, loff_t *ppos,
->>> -					size_t *new_count)
->>> -{
->>> -	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
->>> -	struct vfio_pci_core_device *vdev =
->>> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
->>> -
->>> -	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
->>> -		loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
->>> -		resource_size_t end;
->>> -
->>> -		end = hisi_acc_get_resource_len(vdev, index);
->>> -		/* Check if access is for migration control region */
->>> -		if (pos >= end)
->>> -			return -EINVAL;
->>> -
->>> -		*new_count = min(count, (size_t)(end - pos));
->>> -	}
->>> -
->>> -	return 0;
->>> -}
->>> -
->>> -static int hisi_acc_vfio_pci_mmap(struct vfio_device *core_vdev,
->>> -				  struct vm_area_struct *vma)
->>> -{
->>> -	struct vfio_pci_core_device *vdev =
->>> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
->>> -	unsigned int index;
->>> -
->>> -	index = vma->vm_pgoff >> (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT);
->>> -	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
->>> -		u64 req_len, pgoff, req_start;
->>> -		resource_size_t end;
->>> -
->>> -		end = hisi_acc_get_resource_len(vdev, index);
->>> -		req_len = vma->vm_end - vma->vm_start;
->>> -		pgoff = vma->vm_pgoff &
->>> -			((1U << (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT)) - 1);
->>> -		req_start = pgoff << PAGE_SHIFT;
->>> -
->>> -		if (req_start + req_len > end)
->>> -			return -EINVAL;
->>> -	}
->>> -
->>> -	return vfio_pci_core_mmap(core_vdev, vma);
->>> -}
->>> -
->>> -static ssize_t hisi_acc_vfio_pci_write(struct vfio_device *core_vdev,
->>> -				       const char __user *buf, size_t count,
->>> -				       loff_t *ppos)
->>> -{
->>> -	size_t new_count = count;
->>> -	int ret;
->>> +	if (bar == VFIO_PCI_BAR2_REGION_INDEX &&
->>> +	    hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
->>> +		return len >> 1;
->>>  
->>> -	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
->>> -	if (ret)
->>> -		return ret;
->>> -
->>> -	return vfio_pci_core_write(core_vdev, buf, new_count, ppos);
->>> -}
->>> -
->>> -static ssize_t hisi_acc_vfio_pci_read(struct vfio_device *core_vdev,
->>> -				      char __user *buf, size_t count,
->>> -				      loff_t *ppos)
->>> -{
->>> -	size_t new_count = count;
->>> -	int ret;
->>> -
->>> -	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
->>> -	if (ret)
->>> -		return ret;
->>> -
->>> -	return vfio_pci_core_read(core_vdev, buf, new_count, ppos);
->>> +	return len;
->>>  }
->>>  
->>> -static int hisi_acc_vfio_ioctl_get_region(struct vfio_device *core_vdev,
->>> -					  struct vfio_region_info *info,
->>> -					  struct vfio_info_cap *caps)
->>> -{
->>> -	struct vfio_pci_core_device *vdev =
->>> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
->>> -
->>> -	if (info->index != VFIO_PCI_BAR2_REGION_INDEX)
->>> -		return vfio_pci_ioctl_get_region_info(core_vdev, info, caps);
->>> -
->>> -	info->offset = VFIO_PCI_INDEX_TO_OFFSET(info->index);
->>> -
->>> -	info->size = hisi_acc_get_resource_len(vdev, info->index);
->>> -
->>> -	info->flags = VFIO_REGION_INFO_FLAG_READ | VFIO_REGION_INFO_FLAG_WRITE |
->>> -		     VFIO_REGION_INFO_FLAG_MMAP;
->>> -	return 0;
->>> -}
->>> +static const struct vfio_pci_device_ops hisi_acc_vfio_pci_dev_ops = {
->>> +	.get_bar_len = hisi_acc_get_bar_len,
->>> +};
->>>  
->>>  static int hisi_acc_vf_debug_check(struct seq_file *seq, struct vfio_device *vdev)
->>>  {
->>> @@ -1578,11 +1489,11 @@ static const struct vfio_device_ops hisi_acc_vfio_pci_migrn_ops = {
->>>  	.open_device = hisi_acc_vfio_pci_open_device,
->>>  	.close_device = hisi_acc_vfio_pci_close_device,
->>>  	.ioctl = vfio_pci_core_ioctl,
->>> -	.get_region_info_caps = hisi_acc_vfio_ioctl_get_region,
->>> +	.get_region_info_caps = vfio_pci_ioctl_get_region_info,
->>>  	.device_feature = vfio_pci_core_ioctl_feature,
->>> -	.read = hisi_acc_vfio_pci_read,
->>> -	.write = hisi_acc_vfio_pci_write,
->>> -	.mmap = hisi_acc_vfio_pci_mmap,
->>> +	.read = vfio_pci_core_read,
->>> +	.write = vfio_pci_core_write,
->>> +	.mmap = vfio_pci_core_mmap,
->>>  	.request = vfio_pci_core_request,
->>>  	.match = vfio_pci_core_match,
->>>  	.match_token_uuid = vfio_pci_core_match_token_uuid,
->>> @@ -1694,6 +1605,9 @@ static int hisi_acc_vfio_pci_probe(struct pci_dev *pdev, const struct pci_device
->>>  		return PTR_ERR(hisi_acc_vdev);
->>>  
->>>  	hisi_acc_vdev->drv_mode = drv_mode;
->>> +	/* Only the migration ops hide the migration control registers */
->>> +	if (ops == &hisi_acc_vfio_pci_migrn_ops)
->>> +		hisi_acc_vdev->core_device.pci_ops = &hisi_acc_vfio_pci_dev_ops;
->>>  
->>>  	dev_set_drvdata(&pdev->dev, hisi_acc_vdev);
->>>  	ret = vfio_pci_core_register_device(&hisi_acc_vdev->core_device);
->>
->>
->>
->> .
->>
+Zhi Wang (1):
+  gpu: nova-core: add fwctl driver for firmware control interface
+
+ MAINTAINERS                        |   1 +
+ drivers/gpu/drm/nova/Kconfig       |   1 +
+ drivers/gpu/nova-core/Kconfig      |   2 +
+ drivers/gpu/nova-core/driver.rs    |  23 ++++
+ drivers/gpu/nova-core/fwctl.rs     | 181 +++++++++++++++++++++++++++++
+ drivers/gpu/nova-core/gsp/fw.rs    |   5 +
+ drivers/gpu/nova-core/nova_core.rs |   2 +
+ include/uapi/fwctl/fwctl.h         |   1 +
+ include/uapi/fwctl/nova-core.h     |  36 ++++++
+ rust/kernel/fwctl.rs               |   2 +
+ rust/uapi/uapi_helper.h            |   2 +
+ 11 files changed, 256 insertions(+)
+ create mode 100644 drivers/gpu/nova-core/fwctl.rs
+ create mode 100644 include/uapi/fwctl/nova-core.h
+
+
+base-commit: dfa13f7b6acc81ec2088c3beded4ee2ea9bd0536
