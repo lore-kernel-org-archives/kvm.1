@@ -1,120 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797612583;
-	b=OdCSu67FZWS9uyVeu56Pctn1fTT2DELxH0hGUJvr1xro0fc1QYgN5bwrDEOQ1aXv7TA9
-	 Nol240TSTOAnlNh2J5DdB0WBEpHMvV0Ydpvqn6R6fzZmF5vg8R3ZY8Ra31r4rzH94xgoJ
-	 EorDI7yJRRcTFT0ZRz1UjZBG7LuWTVnp66mksHyrRD3qfybhuZ043ggrDmcwPgbDjaJ5O
-	 vwbxuz7Prn3BHSk4ITRl/P/duSEV5nVXB32688H7JZtjSC5YaGqm7/jOAXvtzOXcqDYDu
-	 OaPuNPJ/xemm1Eyie8VrpTyKvif14go+KDz20w7C11RS6K0fk8pBm2DIy5wpzrzrGtQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612583;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5QMxeE5KrWtOxGiTCJ5ORmxaBX6T2FYjJBtJ88/Dtgo=;
-	b=A3MQhvtTPvmoJyxl7RiGM4p66hVy1isBNdaaalIfFEJzLKolGsdq7NOa6jq1bYOidDot
-	 +HJDN7wf0Lyz1V4zUxxgMqoXiTsX+BoSRc7XOGMMHCAVsQSLRYZaGGV5vB8MFUdSHFTfj
-	 JJX8hADCdduyJFWYnoFZQ4vLC77uzpfdzkKH+CCPI71uH0/0k1xfOqE3cFQDqHHRt8sMU
-	 Tu72t9WeNFL2DYIjjkkOFTOzN33YZbQX5UVpyIdM5DvtCGtw2HEHf06GmocwnDysvNI9F
-	 fhbJWyfXtwNU/jMPT2thLf89DCBAc+uhW0biJcw4KBjp5BysZ6cfJ691aBJYg7pTFhA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mr4+hk6h;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sss63fbl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797612600;
+	b=M7d6Y5+r1qNxYOlTuNk4Ae1qNOtyyG9x7gukh0N8/nML3p9irVwCw+MF96rZE0OIg9Pm
+	 csagZNlDECq6EhI1CE3H7pzskxetHB5Uam4x35SAIRqjhMQrjfdg5XsaH4eiq4nzyhnr3
+	 x6vkJ6mieL7d//YHk3C3rf8MGCj778r3+4CEYmo3FQc72/czVm0x91HDszPOZRX6h4kR3
+	 A7CgKi5utLiE0wBVSsfVAUHhEMW6FlZnJM12SNMOe7fND8vpl/esS3l3M5gkRO2ifW0lg
+	 eDuWAz4daG8LY9Trb0+ZwasUVvgYF56FiNrN0Wv0LMvOatgH7bopsse0XeSTitVwl+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612600;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=EDd3drPDZyDbWF7RccU6yM0xgMsQR2AsCEcotYmjbUQ=;
+	b=lcx0773MWTtOJHw4HLwJAL7WRd3JFtL6FUZjJqiMVHvi1KkiDTwLMRFI0T4Go0WT9vPK
+	 Bz7Dqp+XnpH1qecIozNevQGkK4yCrQq37I6EUEL5+ZA1E0RcUuA+xVS9UcETI+Drmf+26
+	 lBjpH4yRn7RkMYCl1sDop7OfixOS99vaBez1wxCTrOFQU+UNwr51iTSvXEhCHDgHZt6k0
+	 QBVFs1qPcwHgxSWJFq99LuF+AnR3dUoU1ox6w9DSMpej4jAp+DbjIIgMVEPFt2mfXWL6q
+	 RBM22mLEvayzpRNgwxpAVcCp8WqX/CLnopvzJRp43f7bMd+l57arvQE9w9djmplUNdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hau13e9f;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3443606A32E
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 16:49:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3443606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BD0606A331
+	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 16:49:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22BD0606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mr4+hk6h;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sss63fbl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797612581;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5QMxeE5KrWtOxGiTCJ5ORmxaBX6T2FYjJBtJ88/Dtgo=;
-	b=Mr4+hk6hldvLg6mxax1N8837iwblJKOu+3DHTwOkgiK3X0u6LgqlWNRR0Z7PpfcwfNwIip
-	XutenrzJFGw4r2smyhHOwlQGbb9MEJ2SwUokx2ZGnVngVRC3xhWCc8+h/0fh7NVDybrnmE
-	O0vkj312aoJKGIwNPkI5xP/mKpqtx+A=
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com
- [209.85.214.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-634-ss-okOFuM0GKux5XbYP5MA-1; Fri, 18 Dec 2026 16:49:38 +0000
-X-MC-Unique: ss-okOFuM0GKux5XbYP5MA-1
-X-Mimecast-MFC-AGG-ID: ss-okOFuM0GKux5XbYP5MA_1797612578
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f033dc37cfso21642595ad.0
-        for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 08:49:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797612578; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IJZWuxGXjJz06rR5Gxx0gfQt4/8z5gSB54JxrfIUi5/dJMb7qlqHsPJQ6BtWCP9cnu
-         B8q7Q9AJKyvKFRGuJVw8il0oM7QUm+VWyD3dvdZfiz4VepysbaLVlSKa4J0pBaRWNpdR
-         IP84fOjpe7XF7rBDYtVjKGwVtW6RmwfikXa2PmTenTDwPgKaaDgit3cahSI9DU7O+was
-         n5rEvvvL0QAkN4d5bmWL7E6ElDn0GbbZlpJ20yMfY12YMHFDqh8zPx5MAInQ4QBN5Msv
-         1qkFh4monEUzCHA1KIgXYg5m+7VJVo3bzUkNBDKwvE2QOdR6OL9BALiH68hYjuFI66ax
-         GuJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5QMxeE5KrWtOxGiTCJ5ORmxaBX6T2FYjJBtJ88/Dtgo=;
-        fh=qaYm4b6GKYlZ0T3gtLZ7fjEfCEC8jMv5XzYe6fOhw1Y=;
-        b=XrB4l+XqgEK6IuKnySzFsuyVK2dWrsL8Hj9MbLQH3syBU3KloK/pT5Uwr84GJjE+Tx
-         1vfd//VtkXTByNeSnHzlyiTWenZ7N+BYYB/Ol/tJiHZ8wCPrSLWYg3/dXcBgzXaC+KjY
-         WFiXKKN76U3xII6Iic7ncaSJJK6qq2Os5T7p7wpQY+4mhNFyu3QfNsLGXmoqnXnUbxTF
-         AcITU0NlIa4uALaXuGodFD7uFtuKz+eSE5JevRWeXjU8i5GhYcYrKv+lDIA7k6uHk6a9
-         XDmzwAcC7V6ydxQGpEweqjjWQOzREB4BeopAymeZjeMXPrXbYg9+9K1zTy/krh/eP6U9
-         9Aag==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hau13e9f
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b959e3574aso1745870a91.0
+        for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 08:49:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797612578; x=1798217378; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5QMxeE5KrWtOxGiTCJ5ORmxaBX6T2FYjJBtJ88/Dtgo=;
-        b=sss63fblXOhFXmc+UX46Q45QoV+7rf1NY+PJjASZclf3H0fH/8Osv61dk8gCKdhuQ3
-         d3LEI9xCuNb/F2iBT+e5BRI1rk9KNnk/HHelj6IRGWcVsd1aDimOpcD9Y8k/QYlU+Yxc
-         6ptQCBiSaLgWKhyk2O8YKZhwmp1QY7cwdzTByaEhFyX4uykowVwbVAk+wQsQKFS2ag3e
-         xfPTf6B3V9qE+1Abn8OY3C1tlPrFsqFxQdMicKPKdpSbYHgx3kdu+2AF+MI4h/ftPPz2
-         P7sbNo9CahLGVF4+JgSlJVrvuNctbctKe65Gd8KnvB9w48ZLwXZN3eBeEhljZLvvvwP6
-         MgoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612578; x=1798217378;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797612591; x=1798217391; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5QMxeE5KrWtOxGiTCJ5ORmxaBX6T2FYjJBtJ88/Dtgo=;
-        b=zilsVlEjLYIU/YtVbBLcQUSwFi287kCye1jZv4O3wWXDmgLValAbxmAauhWCOXGkTC
-         7B3pCKzEm4ooTfSGRFAND+WrfZC5x4GCFjJjsxWPpB1aHA2L3gNyNPAghhkQsxZONU+z
-         yKtMCPyCQZVU64M9xsQ3rpI+MwM+Op0R6IAn6S7/iSLQAX8fkhvjSiLRzsTqNdhJgERU
-         d3PI9k3gOjludA76rZAfjxfbA4ZIfo7boGoOlFbYYGPb/tOcp1uVTuVyJqw6n6tX+f9R
-         IEDGZk9effudtL8MjHKOstQGGOgdqvkorTL27zi6ve9ITmA2IW40379Ferl4bqdtN9Tn
-         ruaQ==
-X-Gm-Message-State: AB4q+uGq8MGXvO5jF+IY6yJLazxCVuvEKKYhUdm7dMG4H+HFHSuc3L/Q
-	ZZoXCfQUiiy9FeEZfldik+AY9ziuBjyhZdDhv8VU28a5H6kBYYVSTghLXRRGcinMlNW5xMz1DsI
-	SoQ0sBmuG5YUG9jVzJdG39nU8PcY0BeR6fGMFRVv/i0aq1u7obKJgi07MhG5/M8aPlaS97D4XfV
-	Z1leirhdocd6ApIWdq57voc3aLNXAo
-X-Gm-Gg: AZFdTZdWXn1qGC83d4OxW8DvSjMQx0UCpQ3pKtFdoXkhfzO28pRwBjXkdWL/dbo1k2r
-	D/E12rYp57zdrysFRr5IogCRJ3glPY2csWUZqKpNNU2jl2VuYLj1HWtK6Rvc3kk618+R5ixNaqS
-	2fHDme0khAdI/CuXsK2iwFJZv9L7L72yRVuu3O2nExSx8ZY0tYNxC64dl4scMbRYh8IVv+BwD4s
-	r1Ne4dylKKcU40ZZcg0DjWZm6yDMbwdZIBx/uH7Y+YnMdJhl0er6HPCiZh8FveRhchOcJ1KNtkr
-	79vBINrWhwzvotMnj28lrH6IVESkdKs=
-X-Received: by 2002:a17:903:3245:b0:2e9:9a19:c5b with SMTP id d9443c01a7336-2f548ca1c3bmr53282255ad.47.1797612577645;
-        Fri, 18 Dec 2026 08:49:37 -0800 (PST)
-X-Received: by 2002:a17:903:3245:b0:2e9:9a19:c5b with SMTP id
- d9443c01a7336-2f548ca1c3bmr53282095ad.47.1797612577142; Fri, 18 Dec 2026
- 08:49:37 -0800 (PST)
+        bh=EDd3drPDZyDbWF7RccU6yM0xgMsQR2AsCEcotYmjbUQ=;
+        b=hau13e9fopLwCQnldOr95mjlQa7rHvU1+cG8z89uGmKkNEzBmGyMHzSLoCx8uOHeod
+         XMThaMHcyzp5pt+Y0Fd9Jf4r/rj2/fWchRCVXNfsmIYosc/UXXPgkDVlo8J514y+mzfY
+         Ry5J6Gv2HCBIDsiTD/CB1AIaeGESvf4THte4D/FeXTsg3nk5gDQnaZrc09bpN4/1PXbT
+         gHEuJ58RadSSJo2jzavCyiZs03TzIS/djjpFGNuYOjZ9Hqohc/IQpftQibN54Y4hy9Vl
+         i28JSbU0BJ8jDkZ3cX7psTtl51Om1ORNv6p+tlTQI10OLvVXs34N3/vhX2i6jUOGrM0w
+         im1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797612591; x=1798217391;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EDd3drPDZyDbWF7RccU6yM0xgMsQR2AsCEcotYmjbUQ=;
+        b=Oj2ucbHb2Iet8Itob9NZTcj0dYNxa9b5GldRwI6PGtWh3lGOr31fRRzg1+8IIw6UGi
+         tZSnjhmcnsmZxK1BWw7zy4kMsk8NAkPbBTK3d6/mPNNkuSzM45znUIGrOZzpfuB5UDBG
+         3Qus9Gv66nHDtL+KvkX8ExVMb5t23g+piu/XYOAMnU5JxTeJeOfx7Jitn/5W6pOI2qHP
+         jJZEppxQhNVK3ALlctowNPvJhsRtGEE7Id8pwxIVb/U9itE259UGPU4EN3vMNJYimnqj
+         2F6jbCHdFrx60tWsEDls6g7wwhTlAwK4olmqypntNdN40fm+H4uzgToh/tJHuqFSIi5l
+         HNTA==
+X-Forwarded-Encrypted: i=1; AL+hErGobhA1hUW3ibJBWtTe8wnn1HmBl31ia/ufv4yJvF75VHZRIJUjsaRBaZpPlQDDhuir3A0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzn4b5ghZBgj//QeW41+PdFDvWsuSONZyeW5O81fcu6iHdGYDr
+	pQH2glIpxTS7u8PhfuuLwDaKsWoW2xfoXZOE5p0ikH/AqfUIHnhnjkzOUpL8Sy76V4RBfEhZx3i
+	GgVboZQ==
+X-Received: from pjut1.prod.google.com ([2002:a17:90a:d501:b0:3b4:d6a5:d3c1])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:1fc8:b0:3b9:48dd:29b7
+ with SMTP id 98e67ed59e1d1-3b96fad11f8mr5078905a91.5.1797612591359; Fri, 18
+ Dec 2026 08:49:51 -0800 (PST)
+Date: Fri, 18 Dec 2026 08:49:49 -0800
+In-Reply-To: <sashiko-outbox-278201@kernel.org>
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -123,88 +77,96 @@ List-Subscribe: <mailto:kvm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261216042525.65520-1-seanjc@google.com> <20261216042525.65520-6-seanjc@google.com>
-In-Reply-To: <20261216042525.65520-6-seanjc@google.com>
-From: Paolo Bonzini <pbonzini@redhat.com>
-Date: Fri, 18 Dec 2026 17:49:25 +0100
-X-Gm-Features: Aa3M54opZTKt3UQ5zwfYNc5eAnsbVwtJoWD45m3iWcmTKbKS92yPTjsIVwA0dAE
-Message-ID: <CABgObfbbdPhRpOS7AGR4aZwrbG1wiAGd_4=pJD3JV55OAdjsqw@mail.gmail.com>
-Subject: Re: [GIT PULL] KVM: x86: SVM changes for 7.5
-To: Sean Christopherson <seanjc@google.com>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261218163505.93385-1-nanx95726@gmail.com> <sashiko-outbox-278201@kernel.org>
+Message-ID: <ayVkLbGe0N3z7dFs@seanjc-mac.roam.internal>
+Subject: Re: [PATCH] KVM: x86/mmu: Wait for lockless SPTE walkers before
+ freeing shadow pages
+From: Sean Christopherson <seanjc@google.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: nanx95726@gmail.com, kvm@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-On Wed, Dec 16, 2026 at 5:25=E2=80=AFAM Sean Christopherson <seanjc@google.=
-com> wrote:
->
-> Jim found himself a good AI model (and a few fix from others as well).
->
-> The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63=
-fb:
->
->   Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
->
-> are available in the Git repository at:
->
->   https://github.com/kvm-x86/linux.git tags/kvm-x86-svm-7.5
->
-> for you to fetch changes up to 985f2fff3ee540d9faec6ddf1385eaed11620533:
->
->   KVM: SVM: Set V_IGN_TPR when enabling a dummy V_IRQ for an IRQ window (=
-2026-12-03 08:41:08 -0800)
+On Fri, Dec 18, 2026, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] KVM: x86/mmu: kvm_mmu_commit_zap_page() kicks running vCPUs with IPI
+> - [Low] KVM: x86/mmu: kvm_mmu_may_use_lockless_walk() is redundant and duplicated
+> --
 
-Pulled, thanks.
+...
 
-Paolo
+> [Severity: Low]
+> Is kvm_mmu_may_use_lockless_walk() needed at all?  It duplicates
+> kvm_memslots_have_rmaps() in arch/x86/kvm/mmu.h, and its predicate is
+> already guaranteed true at its only call site in kvm_mmu_commit_zap_page().
+> 
+> Shadow MMU pages are only allocated when !tdp_mmu_enabled or after
+> mmu_first_shadow_root_alloc() sets shadow_root_allocated, while TDP MMU
+> pages are never placed on invalid_list.  Once kvm_mmu_commit_zap_page()
+> gets past list_empty(invalid_list), the check is always true.
+> 
+> > @@ -2832,6 +2842,10 @@ static void kvm_mmu_commit_zap_page(struct kvm *kvm,
+> >  	 */
+> >  	kvm_flush_remote_tlbs(kvm);
+> >  
+> > +	/* Wait for lockless SPTE walkers, as arch TLB flushes don't. */
+> > +	if (kvm_x86_ops.flush_remote_tlbs && kvm_mmu_may_use_lockless_walk(kvm))
+> > +		kvm_make_all_cpus_request(kvm, KVM_REQ_OUTSIDE_GUEST_MODE);
+> > +
+> >  	list_for_each_entry_safe(sp, nsp, invalid_list, link) {
+> >  		WARN_ON_ONCE(!sp->role.invalid || sp->root_count);
+> >  		kvm_mmu_free_shadow_page(sp);
+> 
+> [Severity: Medium]
+> Does KVM_REQ_OUTSIDE_GUEST_MODE kick every running IN_GUEST_MODE vCPU with
+> a synchronous IPI here?
+> 
+> KVM_REQ_OUTSIDE_GUEST_MODE sets KVM_REQUEST_WAIT, so
+> kvm_request_needs_ipi() transitions every IN_GUEST_MODE vCPU to
+> EXITING_GUEST_MODE and sends a synchronous broadcast IPI while mmu_lock is
+> held for write.
+> 
+> Lockless walkers only run in READING_SHADOW_PAGE_TABLES, while
+> IN_GUEST_MODE vCPUs already had their TLBs flushed.  On Hyper-V L1 hosts
+> (VMX and SVM), hot zap paths like kvm_mmu_track_write() now pay both the
+> hypercall and a broadcast IPI, negating the enlightened TLB flush.
+> 
+> Also, checking kvm_x86_ops.flush_remote_tlbs does not show whether
+> kvm_arch_flush_remote_tlbs() succeeded, contrary to the commit message.
+> When kvm_flush_remote_tlbs() falls back to KVM_REQ_TLB_FLUSH, this still
+> runs and can send a second IPI to vCPUs that re-entered guest mode.
+> 
+> Finally, the comment above kvm_flush_remote_tlbs() still says it waits for
+> vCPUs to exit guest mode and lockless shadow page table walks, which
+> contradicts the new comment below it.
+> 
+> Could this wait only on vCPUs in READING_SHADOW_PAGE_TABLES after a
+> successful arch remote TLB flush, and skip the extra wait when
+> kvm_flush_remote_tlbs() fell back to KVM_REQ_TLB_FLUSH?
 
-> ----------------------------------------------------------------
-> KVM SVM changes for 7.5
->
->  - Drop KVM's completely broken emulation of MSR_VM_CR and simply treat i=
-t as
->    locked at all times.
->
->  - Sync CR8 from the VMCB to the local APIC after marking the VMCB clean =
-so
->    that KVM doesn't clobber the dirty bit if the sync itself updates the =
-VMCB.
->
->  - Add missing VMRUN consistency checks for CET, and actually disable
->    interception of CET shadow stack MSRs for L2 (when appropriate/safe).
->
->  - Fix a number of minor bugs.
->
-> ----------------------------------------------------------------
-> Chris Oo (1):
->       KVM: SVM: Sync CR8 to the local APIC after marking the VMCB clean
->
-> Jim Mattson (9):
->       KVM: SVM: Stub out MSR_VM_CR to return VM_CR.LOCK and ignore writes
->       KVM: nSVM: Mark all of vmcb01 dirty when restoring nested state
->       KVM: nSVM: Set NMI_VECTOR in synthesized NMI exit_int_info
->       KVM: SVM: Set NMI_VECTOR in event_inj in svm_inject_nmi()
->       KVM: nSVM: Gate CET state copy in svm_copy_vmrun_state() on guest S=
-HSTK
->       KVM: nSVM: Mark VMCB_CET dirty on active VMCB in svm_set_msr()
->       KVM: nSVM: Add CET shadow stack MSRs to merge_msrs[]
->       KVM: nSVM: Add missing CET VMRUN consistency checks
->       KVM: SVM: Set V_IGN_TPR when enabling a dummy V_IRQ for an IRQ wind=
-ow
->
-> Priyanka Mani (1):
->       KVM: nSVM: Check full nested state size before writing to user buff=
-er
->
-> Sean Christopherson (1):
->       KVM: SEV: Ratelimit all #VMGEXIT-induced info and error messages
->
->  Documentation/virt/kvm/x86/errata.rst |  9 ++++++-
->  arch/x86/kvm/svm/nested.c             | 35 ++++++++++++++++++++-----
->  arch/x86/kvm/svm/sev.c                | 28 ++++++++++----------
->  arch/x86/kvm/svm/svm.c                | 49 ++++++++++-------------------=
-------
->  arch/x86/kvm/svm/svm.h                |  1 -
->  5 files changed, 64 insertions(+), 58 deletions(-)
->
+Heh, Sashiko beat me to the punch.  +1 to everything Sashiko said.  And I would
+much rather fix this in __hv_flush_remote_tlbs_range() anyways, e.g.
+
+diff --git a/arch/x86/kvm/kvm_onhyperv.c b/arch/x86/kvm/kvm_onhyperv.c
+index ee53e75a60cb..f906fea19b0c 100644
+--- a/arch/x86/kvm/kvm_onhyperv.c
++++ b/arch/x86/kvm/kvm_onhyperv.c
+@@ -9,6 +9,7 @@
+
+ #include "hyperv.h"
+ #include "kvm_onhyperv.h"
++#include "mmu.h"
+
+ struct kvm_hv_tlb_range {
+ 	u64 start_gfn;
+@@ -89,6 +90,10 @@ static int __hv_flush_remote_tlbs_range(struct kvm *kvm,
+ 	}
+
+ 	spin_unlock(&kvm_arch->hv_root_tdp_lock);
++
++	if (!ret && kvm_memslots_have_rmaps(kvm))
++		<do something here>
++
+ 	return ret;
+ }
