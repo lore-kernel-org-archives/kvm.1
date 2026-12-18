@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608271;
-	b=3DRW5DVibrbU4AMsaNXOxYTGE9ChrkbNIdPbclFYOuVZ16OQkd0jSuL64zbWap3OMJ/G
-	 Z2bu9wmMPpHlBpiBwO6oezpDz9DmCoaiinmATnpR0TG5GxnLNdeUNLm11ArVM8yHgxpTp
-	 5OxebgacS/r+yU65bXv3/UB36zh+TtJWZwr9mGwL6U2lvUoQ1KZ300g78IhVbZIdgADKI
-	 z5+JZhOrAh693qIZ6P0gctaWow3fjhj6Mstf0zyEpXEc2voNTNDr6wHkhcDb4XDBPGkT4
-	 dmkhU/qu4Viv80dWGKjbRXg7fSAemYxESVMjsHPr3RR4Um5+OGlBecmXlItsNw3h7Ww==
+	t=1797609377;
+	b=5TSeFT352R0k7ksNHGSHbaI+/4ps+Ri7nk5QOKke11Vm7DHfUe59bj0l4jddmwZrZ7h6
+	 NaIlSE11sou0eBlHbAFpQQxL2TSb127XKi3mRq4mBRsrqSjhP9bbZ9HG0Mygk2GV/ZglU
+	 i5RHdauYpKeqMWACYto/4EM31Sc5vphFrMkq77xGpoR13ctnIUCs5UPBioUOIvsi/2Qne
+	 Bz+/jeYqZue8i4cpD/4zSeSTv3+YP3qi/mK0pdIPms8n5CEqHI1ioTEi30QbYDpeKrA+4
+	 E29vP7Rj21kf2stV1GxYL6luksclXIk/LDgp7jhAqu7kJ8ZlHKyO484OOcy6VSm/lBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608271;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=yvKxCSGr4i4MLBkAz+tIwRuSbsnsSf+dKd9qVobIZPI=;
-	b=BydaMEmwGJtNo1AoVuBhDDI5JqcAi3b34lukL8ytYVsMJ3sds5cbtP+sEb34dMnFXrDa
-	 aEv98RTTUsykBcDlbJw2NQHvLGzCNHLk2LrelpYweoIlmVlc+ATKgy+pSqrNORREQTf+Q
-	 +qjOlj/E2WjdoQY3FGluyzDkXiKimSVPbe8CB9Nr/I438r7AoOU1Hy0VqmHYDH1/TdD5B
-	 EeF5xXayK5tzJoTud4OkyHHTCd2znCs4GoTsJDK8OQ6NhRWDNDR0KHji4D2AVBw7jz6II
-	 7ifVI6PdYutAUzrIHSixpEfERuqTkjhbISBVrgNXMq+6wNeD6fUgLua76Fvt1aUyPSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609377;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=k+/gNTzB3SAbqNxZVVQtNxxDMymPHFwQk60k30uugQU=;
+	b=2VJo/34Ekt2vDqVY5sJhNX0DpmZ0NGlL6c8hALd0gj9ynYU921p18eE6uIbuGOKebK0W
+	 U//UQjwbBXuqG91tGtpQ9Sj52TraoSs77KgAcdYbawKLgayWvHOvIPOdmYz1BiqLmUZ6Y
+	 N+RL6iRn/QAJtkdhjzAEUpInC/HCl9HdmIqgAwVJ1KOg5aM283G46BI7jlk22OywfGcZ9
+	 azkBt1NPAcnYdEEZuCAjt67zMoEyYXlZ5OmWImEZmXxumsTJVJ3z7KsD2eH4POJez7CeA
+	 C1fsIlMf76+J1TLGbVghdWa64zmoaf8rvElJoCUuUrOVFuel+V0t2Ae7TFyAazO8yJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ro4Z5lxo;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VCgd8HzF;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8292C606A332
-	for <kvm@vger.kernel.org>; Fri, 18 Dec 2026 15:37:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8292C606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2768F606A32F;
+	Fri, 18 Dec 2026 15:56:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2768F606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ro4Z5lxo
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VCgd8HzF
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4D7631476;
-	Fri, 18 Dec 2026 07:37:47 -0800 (PST)
-Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6C8543F86F;
-	Fri, 18 Dec 2026 07:37:48 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8C8071476;
+	Fri, 18 Dec 2026 07:56:13 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id ABF543F86F;
+	Fri, 18 Dec 2026 07:56:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797608270; bh=wjyPGnZmcdVTNqm7HCgDmgMiPbli9cHwyRxIK2JlfBA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Ro4Z5lxoybELxkcuFljk6vuYiVg3aYQm0o2t4VhKB+86Iqx6ReW8yoHY4K1xLn8Lh
-	 rnQcIxjgGFwADVjlb4UkTIubPwwZDPa8zC7X76B//p0fyU+Z1lv49mSGPFu7wvqewt
-	 b1tyzZ34/ltW7FT4C3wcsFRaNfFGoo6KVMdolmJY=
-From: Sascha Bischoff <sascha.bischoff@arm.com>
-Date: Fri, 18 Dec 2026 15:37:00 +0000
-Subject: [PATCH v2 10/10] KVM: selftests: Check irqfd resampling capability
- on VGICv5
+	t=1797609376; bh=T9WnwrGlwTSoqEaRW29Gej4/Jhu4hLEhxj+L3hIF1QI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VCgd8HzFH6g+aTEdg6LKue2onyZSo1pq4YhXR+7Eujpy/037O1ZKNJBJX3iuNjdao
+	 v8QpR2TChPbGNcdZ3zq+buudbZKTunbS+vwb8jykjBP9yDw7N11Z6rVAWpEcXIfThm
+	 SNLTdPH4ernWua3vSYAsn9Nq+dbcy7vrbnfdc4Js=
+Message-ID: <7f45c1b0-d7f4-456c-b177-a29c59f858fc@arm.com>
+Date: Fri, 18 Dec 2026 15:56:13 +0000
 X-Mailing-List: kvm@vger.kernel.org
 List-Id: <kvm.vger.kernel.org>
 List-Post: <mailto:kvm@vger.kernel.org>
@@ -55,92 +53,116 @@ List-Unsubscribe: <mailto:kvm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:kvm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iommu: Allow hardware MSI regions on unmanaged domains
+ without an MSI cookie
+To: Jia He <justin.he@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, iommu@lists.linux.dev
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Kevin Tian <kevin.tian@intel.com>,
+ Nicolin Chen <nicolinc@nvidia.com>, Alex Williamson <alex@shazbot.org>,
+ kvm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261218150624.2231800-1-justin.he@arm.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261218150624.2231800-1-justin.he@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-kvm-vgicv5-fixes-v2-10-99358ca7fa6b@arm.com>
-References: <20261218-kvm-vgicv5-fixes-v2-0-99358ca7fa6b@arm.com>
-In-Reply-To: <20261218-kvm-vgicv5-fixes-v2-0-99358ca7fa6b@arm.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, kvmarm@lists.linux.dev, 
- kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Sascha Bischoff <sascha.bischoff@arm.com>
-X-Mailer: b4 0.15.2
 
-Userspace can use the VM's KVM_CAP_IRQFD_RESAMPLE result as soon
-as it creates a VGICv5. If KVM only changes the result during VGIC
-initialisation, userspace can still select a resampling path that
-won't work for that VM.
+On 18/12/2026 3:06 pm, Jia He wrote:
+> When VFIO type1 creates an unmanaged domain for a group with an
+> IOMMU_RESV_MSI region, it skips iommu_get_msi_cookie(). Writes to
+> that region bypass the IOMMU. On arm64, virtio-iommu can report the
+> ITS doorbell as IOMMU_RESV_MSI.
+> 
+> Before commit 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain"),
+> iommu_dma_prepare_msi() returned success if the domain had no sw_msi
+> callback. It now returns -EOPNOTSUPP for this domain because it has
+> no cookie. This causes its_irq_domain_alloc() to fail. For the first
+> MSI-X vector, msi_handle_pci_fail() turns the error into -ENOSPC,
+> which VFIO_DEVICE_SET_IRQS returns to userspace.
+> 
+> Installing a fault handler changes the cookie type from
+> IOMMU_COOKIE_NONE to IOMMU_COOKIE_FAULT_HANDLER without setting up
+> an MSI mapping. For either cookie type, allow the device to use the
+> doorbell address directly only if the domain is unmanaged and the
+> address falls within one of the device's IOMMU_RESV_MSI regions.
+> 
+> Fixes: 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+> I tested VFIO_TYPE1_IOMMU with one MSI-X vector on virtio-net-pci
+> in an arm64 KVM guest running v7.4-rc7. With virtio-iommu,
+> VFIO_DEVICE_SET_IRQS returned -ENOSPC before the fix and 0 after it.
+> 
+> I also checked the software MSI mapping path (IOMMU_RESV_SW_MSI)
+> with SMMUv3. VFIO_DEVICE_SET_IRQS returned 0 with the fix applied.
+> 
+>   drivers/iommu/iommu.c | 25 +++++++++++++++++++++++++
+>   1 file changed, 25 insertions(+)
+> 
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index b486b8bbd1fc..767e8fbd3c77 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
+> @@ -4223,6 +4223,25 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+>   EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_done);
+>   
+>   #if IS_ENABLED(CONFIG_IRQ_MSI_IOMMU)
+> +static bool iommu_is_hw_msi_addr(struct device *dev, phys_addr_t msi_addr)
+> +{
+> +	struct iommu_resv_region *region;
+> +	LIST_HEAD(resv_regions);
+> +	bool found = false;
+> +
+> +	iommu_get_resv_regions(dev, &resv_regions);
+> +	list_for_each_entry(region, &resv_regions, list) {
+> +		if (region->type == IOMMU_RESV_MSI &&
+> +		    msi_addr >= region->start &&
+> +		    msi_addr - region->start < region->length) {
+> +			found = true;
+> +			break;
+> +		}
+> +	}
+> +	iommu_put_resv_regions(dev, &resv_regions);
+> +	return found;
+> +}
+> +
+>   /**
+>    * iommu_dma_prepare_msi() - Map the MSI page in the IOMMU domain
+>    * @desc: MSI descriptor, will store the MSI page
+> @@ -4258,6 +4277,12 @@ int iommu_dma_prepare_msi(struct msi_desc *desc, phys_addr_t msi_addr)
+>   		case IOMMU_COOKIE_IOMMUFD:
+>   			ret = iommufd_sw_msi(group->domain, desc, msi_addr);
+>   			break;
+> +		case IOMMU_COOKIE_NONE:
+> +		case IOMMU_COOKIE_FAULT_HANDLER:
+> +			if (group->domain->type != IOMMU_DOMAIN_UNMANAGED ||
+> +			    !iommu_is_hw_msi_addr(dev, msi_addr))
+> +				ret = -EOPNOTSUPP;
+> +			break;
+>   		default:
+>   			ret = -EOPNOTSUPP;
 
-Query the VM before and immediately after KVM_CREATE_DEVICE to
-check that support disappears at creation. Check the system query
-and the ordinary irqfd capability as controls.
+Just remove this line. I'm not sure why it was ever added - if there's 
+no MSI cookie, that just means there's clearly nothing for us to do 
+here. That shouldn't be an error. Sure it might sometimes be the case 
+that someone forgot to set up a cookie that they do need, and now their 
+MSI will go wrong (which they should probably notice fairly quickly...), 
+but it could equally be that for whatever reason they don't need one.
 
-Initialise the VGICv5 before testing assignment, which requires an
-initialised interrupt controller. Check that a resampling assignment
-with two valid eventfds fails with EINVAL, then assign and deassign
-a plain irqfd on the same GSI.
+On Arm at least we're liable to start seeing more things with GIC stream 
+interfaces where they can just send an EventID payload directly to an 
+ITS without it ever being an actual memory transaction, so they don't 
+need an SMMU mapping or address swizzling but they also don't need a 
+HW_MSI IOVA reservation either since normal memory accesses don't go 
+anywhere near that path (since it's right at the source where the device 
+itself knows when it's signalling an interrupt.)
 
-Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
----
- tools/testing/selftests/kvm/arm64/vgic_v5.c | 36 +++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+Thanks,
+Robin.
 
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_v5.c b/tools/testing/selftests/kvm/arm64/vgic_v5.c
-index 46af291b231c5..d9ed84e096106 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_v5.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_v5.c
-@@ -2071,11 +2071,47 @@ static void test_vgic_v3_its_with_vgic_v5(void)
- 	kvm_vm_free(vm);
- }
- 
-+static void test_vgic_v5_irqfd_resample_cap(void)
-+{
-+	struct kvm_vm *vm = __vm_create(VM_SHAPE_DEFAULT, 1, 0);
-+	struct kvm_irqfd irqfd = { .flags = KVM_IRQFD_FLAG_RESAMPLE };
-+	int gic_fd, ret;
-+
-+	TEST_ASSERT_EQ(vm_check_cap(vm, KVM_CAP_IRQFD_RESAMPLE), 1);
-+	gic_fd = kvm_create_device(vm, KVM_DEV_TYPE_ARM_VGIC_V5);
-+
-+	/* Check the capability before initializing the VGICv5. */
-+	TEST_ASSERT_EQ(vm_check_cap(vm, KVM_CAP_IRQFD_RESAMPLE), 0);
-+	TEST_ASSERT_EQ(kvm_check_cap(KVM_CAP_IRQFD_RESAMPLE), 1);
-+	TEST_ASSERT_EQ(vm_check_cap(vm, KVM_CAP_IRQFD), 1);
-+
-+	vm_vcpu_add(vm, 0, NULL);
-+	kvm_device_attr_set(gic_fd, KVM_DEV_ARM_VGIC_GRP_CTRL,
-+			    KVM_DEV_ARM_VGIC_CTRL_INIT, NULL);
-+
-+	irqfd.fd = kvm_new_eventfd();
-+	irqfd.resamplefd = kvm_new_eventfd();
-+	ret = __vm_ioctl(vm, KVM_IRQFD, &irqfd);
-+	TEST_ASSERT(ret == -1 && errno == EINVAL,
-+		    "Expected KVM_IRQFD with resampling to fail with EINVAL, got ret = %d, errno = %d",
-+		    ret, errno);
-+	close(irqfd.resamplefd);
-+
-+	kvm_irqfd(vm, 0, irqfd.fd, 0);
-+	kvm_irqfd(vm, 0, irqfd.fd, KVM_IRQFD_FLAG_DEASSIGN);
-+	close(irqfd.fd);
-+	close(gic_fd);
-+	kvm_vm_free(vm);
-+}
-+
- void run_tests(u32 gic_dev_type)
- {
- 	pr_info("Test VGICv5 and GICv3 ITS model mismatch\n");
- 	test_vgic_v3_its_with_vgic_v5();
- 
-+	pr_info("Test VGICv5 irqfd resampling capability\n");
-+	test_vgic_v5_irqfd_resample_cap();
-+
- 	pr_info("Test VGICv5 address attrs\n");
- 	test_vgic_v5_addr_attrs();
- 
-
--- 
-2.34.1
+>   			break;
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 
